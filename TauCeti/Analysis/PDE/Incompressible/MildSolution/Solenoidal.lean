@@ -9,21 +9,26 @@ public import TauCeti.Analysis.PDE.Incompressible.MildSolution.Basic
 public import TauCeti.Analysis.PDE.Incompressible.Solenoidal
 import TauCeti.Analysis.PDE.Incompressible.Convolution
 import TauCeti.Analysis.PDE.Incompressible.OseenKernel.LerayProjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mild solutions with solenoidal initial data are solenoidal
 
 The integral equation of a mild solution of the Navier–Stokes equations makes sense for every
-initial datum. The Duhamel term `∫₀ᵗ e^{ν(t-s)Δ} ℙ div (u ⊗ v)(s) ds` is always solenoidal, because
-convolution with the Oseen kernel is, and the solenoidal fields form a closed subspace. The heat
-flow preserves solenoidal fields. A mild solution is therefore solenoidal if its initial datum is.
+initial datum. The Duhamel term
+$`\int_0^t e^{\nu(t-s)\Delta} \mathbb{P} \operatorname{div} (u \otimes v)(s) \, ds` is always
+solenoidal, because convolution with the Oseen kernel is, and the solenoidal fields form a closed
+subspace. The heat flow preserves solenoidal fields. A mild solution is therefore solenoidal if its
+initial datum is.
 
 ## Main results
 
-* `TauCeti.oseenDuhamel_mem_solenoidalLp`: the Duhamel term is solenoidal.
-* `TauCeti.IsNavierStokesMildSolutionAE.ae_mem_solenoidalLp`,
-  `TauCeti.IsNavierStokesMildSolution.mem_solenoidalLp`: mild solutions with solenoidal initial data
-  are solenoidal.
+* {forward}`TauCeti.oseenDuhamel_mem_solenoidalLp`: the Duhamel term is solenoidal.
+* {forward}`TauCeti.IsNavierStokesMildSolutionAE.ae_mem_solenoidalLp`,
+  {forward}`TauCeti.IsNavierStokesMildSolution.mem_solenoidalLp`: mild solutions with solenoidal
+  initial data are solenoidal.
 -/
 
 public section
@@ -37,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)]
   [ENNReal.HolderTriple r r p] {ν T t : ℝ}
 
-/-- **The Duhamel term is solenoidal.** -/
+/-- *The Duhamel term is solenoidal.* -/
 theorem oseenDuhamel_mem_solenoidalLp (hpq : p ≤ q) (ν : ℝ)
     (u v : ℝ → Lp E r (volume : Measure E)) (t : ℝ) :
     oseenDuhamel hpq ν u v t ∈ solenoidalLp E q volume := by
@@ -69,7 +74,7 @@ private theorem mem_solenoidalLp_of_ae_eq (hu₀ : u₀ ∈ solenoidalLp E p₀ 
   exact mem_solenoidalLp_iff.2 (((mem_solenoidalLp_iff.1 hheat).sub (mem_solenoidalLp_iff.1 hD))
     |>.congr_ae (ae_restrict_of_ae hv.symm))
 
-/-- **Mild solutions at almost every time with solenoidal initial data are solenoidal** at almost
+/-- *Mild solutions at almost every time with solenoidal initial data are solenoidal* at almost
 every time. -/
 theorem IsNavierStokesMildSolutionAE.ae_mem_solenoidalLp
     (hu : IsNavierStokesMildSolutionAE p hp₀ ν T u₀ u) (hu₀ : u₀ ∈ solenoidalLp E p₀ volume) :
@@ -77,7 +82,7 @@ theorem IsNavierStokesMildSolutionAE.ae_mem_solenoidalLp
   ((isNavierStokesMildSolutionAE_iff hp₀).1 hu).mono fun _ ht ↦
     mem_solenoidalLp_of_ae_eq hu₀ (oseenDuhamel_mem_solenoidalLp _ ν u u _) ht
 
-/-- **Mild solutions with solenoidal initial data are solenoidal** at every time in `(0, T]`. -/
+/-- *Mild solutions with solenoidal initial data are solenoidal* at every time in $`(0, T]`. -/
 theorem IsNavierStokesMildSolution.mem_solenoidalLp
     (hu : IsNavierStokesMildSolution p hp₀ ν T u₀ u) (hu₀ : u₀ ∈ solenoidalLp E p₀ volume)
     (ht : t ∈ Ioc 0 T) : u t ∈ solenoidalLp E r volume :=

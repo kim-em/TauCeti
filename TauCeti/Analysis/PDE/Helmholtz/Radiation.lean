@@ -17,26 +17,34 @@ import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Geometry.Euclidean.Volume.Divergence
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sommerfeld condition and mean square on spheres
 
-For a complex solution of the Helmholtz equation outside a ball the imaginary part of the
-flux `∫ conj(u) ∂ᵣu` through a concentric sphere is independent of its radius. This is the
-flux of the divergence-free real field `Re(u) ∇Im(u) - Im(u) ∇Re(u)`.
+For a complex solution of the Helmholtz equation outside a ball the imaginary part of the flux
+$`\int \overline{u}\, \partial_r u` through a concentric sphere is independent of its radius. This
+is the flux of the divergence-free real field
+$`\operatorname{Re}(u) \nabla\operatorname{Im}(u) - \operatorname{Im}(u) \nabla\operatorname{Re}(u)`.
 
-The Sommerfeld condition makes the sphere integral of `|∂ᵣu - iku|²` tend to zero. The
-conserved flux therefore controls the sphere integrals of both `|∂ᵣu|²` and `k²|u|²`. This
-bound is used to discard the outer sphere in Green's representation of a radiating field.
+The Sommerfeld condition makes the sphere integral of $`|\partial_r u - iku|^2` tend to zero. The
+conserved flux therefore controls the sphere integrals of both $`|\partial_r u|^2` and $`k^2|u|^2`.
+This bound is used to discard the outer sphere in Green's representation of a radiating field.
 
-The main results for `IsHelmholtzOn` are `IsHelmholtzOn.im_integral_conj_mul_radialDeriv_eq`
-and, under `IsRadiating`, `IsHelmholtzOn.exists_bound_integral_norm_sq` and
-`IsHelmholtzOn.tendsto_integral_norm_sq`. The last identifies the limiting surface integral
-of `|u|²` with the conserved imaginary flux divided by the nonzero wave number.
+The main results for {forward}`TauCeti.IsHelmholtzOn` are
+{forward (full := TauCeti.IsHelmholtzOn.im_integral_conj_mul_radialDeriv_eq)}`IsHelmholtzOn.im_integral_conj_mul_radialDeriv_eq`
+and, under {forward (full := TauCeti.IsRadiating)}`IsRadiating`,
+{forward (full := TauCeti.IsHelmholtzOn.exists_bound_integral_norm_sq)}`IsHelmholtzOn.exists_bound_integral_norm_sq`
+and
+{forward (full := TauCeti.IsHelmholtzOn.tendsto_integral_norm_sq)}`IsHelmholtzOn.tendsto_integral_norm_sq`.
+The last identifies the limiting surface integral of $`|u|^2` with the conserved imaginary flux
+divided by the nonzero wave number.
 
 ## References
 
-* D. Colton and R. Kress, *Inverse Acoustic and Electromagnetic Scattering Theory*,
+* D. Colton and R. Kress, _Inverse Acoustic and Electromagnetic Scattering Theory_,
   4th ed., Springer, 2019, Chapter 2, in particular the proof of Theorem 2.5.
 -/
 
@@ -54,8 +62,8 @@ section
 
 variable [NormedSpace ℝ V]
 
-/-- The **Sommerfeld radiation condition** for the time dependence `exp(-ikt)`.
-In finite dimension `d ≥ 1` the residual `∂ᵣu - iku` is `o(|x|^(-(d-1)/2))`
+/-- The *Sommerfeld radiation condition* for the time dependence $`\exp(-ikt)`.
+In finite dimension $`d \ge 1` the residual $`\partial_r u - iku` is $`o(|x|^{-(d-1)/2})`
 uniformly in direction. -/
 def IsRadiating (k : ℝ) (u : V → ℂ) : Prop :=
   Tendsto (fun x ↦ (‖x‖ ^ (((finrank ℝ V - 1 : ℕ) : ℝ) / 2) : ℝ) •
@@ -101,7 +109,8 @@ end
 
 variable [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The real vector field whose radial component is `Im(conj(u) ∂ᵣu)`. -/
+/-- The real vector field whose radial component is
+$`\operatorname{Im}(\overline{u}\, \partial_r u)`. -/
 private noncomputable def current (u : V → ℂ) (x : V) : V :=
   (Complex.reCLM ∘ u) x • ∇ (Complex.imCLM ∘ u) x -
     (Complex.imCLM ∘ u) x • ∇ (Complex.reCLM ∘ u) x
@@ -169,8 +178,8 @@ private theorem IsHelmholtzOn.im_integral_eq_current
   rw [sub_zero, inner_current_div_norm (hd.differentiableAt (by simp))]
   exact Complex.imCLM_apply _
 
-/-- **Conservation of imaginary flux.** For a solution outside a ball, the imaginary
-part of the integral of `conj(u) ∂ᵣu` is the same on any two exterior spheres. No radiation
+/-- *Conservation of imaginary flux.* For a solution outside a ball, the imaginary part of the
+integral of $`\overline{u}\, \partial_r u` is the same on any two exterior spheres. No radiation
 condition is needed. -/
 theorem IsHelmholtzOn.im_integral_conj_mul_radialDeriv_eq
     (hu : IsHelmholtzOn k u {x | R₀ < ‖x‖}) (hr : R₀ < r) (hs : R₀ < s) :
@@ -192,7 +201,7 @@ theorem IsHelmholtzOn.im_integral_conj_mul_radialDeriv_eq
         (hu.laplacian x (h (fun hy ↦ hx.2 (ball_subset_closedBall hy))))] at he
   exact (sub_eq_zero.mp he.symm).symm
 
-/-- **The spherical energy identity.** The difference between the radial energy and
+/-- *The spherical energy identity.* The difference between the radial energy and
 the mean square Sommerfeld residual is twice the wave number times the imaginary flux.
 This identity only uses continuity of the two traces. -/
 theorem integral_sphere_norm_radialDeriv_sq_add (k : ℝ) (hu : ContinuousOn u (sphere 0 r))
@@ -218,7 +227,7 @@ theorem integral_sphere_norm_radialDeriv_sq_add (k : ℝ) (hu : ContinuousOn u (
     Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im]
   ring
 
-/-- **Decay in mean square of the Sommerfeld residual.** Its squared norm decays
+/-- *Decay in mean square of the Sommerfeld residual.* Its squared norm decays
 faster than the reciprocal area, so the surface integral tends to zero. -/
 theorem IsRadiating.tendsto_integral_norm_radialDeriv_sub_sq (hrad : IsRadiating k u) :
     Tendsto (fun r ↦ ∫ x, ‖fderiv ℝ u x (‖x‖⁻¹ • x) - Complex.I * k * u x‖ ^ 2
@@ -245,7 +254,7 @@ theorem IsRadiating.tendsto_integral_norm_radialDeriv_sub_sq (hrad : IsRadiating
   rw [boundaryMeasure_ball _ hr.ne']
 
 /-- For a radiating solution the total radial energy on large spheres tends to
-`2k` times the imaginary flux through any fixed exterior sphere. -/
+$`2k` times the imaginary flux through any fixed exterior sphere. -/
 theorem IsHelmholtzOn.tendsto_integral_norm_radialDeriv_sq_add
     (hu : IsHelmholtzOn k u {x | R₀ < ‖x‖}) (hrad : IsRadiating k u) (hs : R₀ < s) :
     Tendsto (fun r ↦ ∫ x, (‖fderiv ℝ u x (‖x‖⁻¹ • x)‖ ^ 2 + k ^ 2 * ‖u x‖ ^ 2)
@@ -261,8 +270,8 @@ theorem IsHelmholtzOn.tendsto_integral_norm_radialDeriv_sq_add
   rw [integral_sphere_norm_radialDeriv_sq_add k (hu.continuousOn_sphere hr)
     (hu.continuousOn_sphere_radialDeriv hr), hu.im_integral_conj_mul_radialDeriv_eq hr hs]
 
-/-- **Bounded mean square on exterior spheres.** For a radiating solution at nonzero
-wave number the surface integrals of `|u|²` are uniformly bounded for all radii above
+/-- *Bounded mean square on exterior spheres.* For a radiating solution at nonzero
+wave number the surface integrals of $`|u|^2` are uniformly bounded for all radii above
 any fixed exterior radius. -/
 theorem IsHelmholtzOn.exists_bound_integral_norm_sq
     (hu : IsHelmholtzOn k u {x | R₀ < ‖x‖}) (hrad : IsRadiating k u)
@@ -293,8 +302,8 @@ theorem IsHelmholtzOn.exists_bound_integral_norm_sq
   have ib := hb.integrableOn_sphere_euclideanHausdorffMeasure.const_mul (k ^ 2)
   exact integral_mono ib (ia.add ib) fun x ↦ le_add_of_nonneg_left (sq_nonneg _)
 
-/-- The error in replacing the imaginary flux by `k ∫ |u|²` is bounded by the
-product of the surface `L²` norms of the field and the Sommerfeld residual. -/
+/-- The error in replacing the imaginary flux by $`k \int |u|^2` is bounded by the
+product of the surface $`L^2` norms of the field and the Sommerfeld residual. -/
 private theorem IsHelmholtzOn.sq_im_integral_sub_le
     (hu : IsHelmholtzOn k u {x | R₀ < ‖x‖}) (hr : R₀ < r) :
     ((∫ x, conj (u x) * fderiv ℝ u x (‖x‖⁻¹ • x) ∂boundaryMeasure (ball 0 r)).im -
@@ -338,9 +347,9 @@ private theorem IsHelmholtzOn.sq_im_integral_sub_le
   simp only [norm_mul, Complex.norm_conj]
   exact sq_integral_mul_le_integral_sq_mul_integral_sq hu₂.norm hw₂.norm
 
-/-- **The limiting mean square.** For a radiating Helmholtz solution at nonzero wave number
-`k`, the surface integral of `|u|²` tends to the imaginary flux through any exterior sphere
-divided by `k`.
+/-- *The limiting mean square.* For a radiating Helmholtz solution at nonzero wave number
+{lean}`k`, the surface integral of $`|u|^2` tends to the imaginary flux through any exterior sphere
+divided by {lean}`k`.
 In particular, zero flux gives the vanishing mean square in Rellich's lemma. -/
 theorem IsHelmholtzOn.tendsto_integral_norm_sq
     (hu : IsHelmholtzOn k u {x | R₀ < ‖x‖}) (hrad : IsRadiating k u)

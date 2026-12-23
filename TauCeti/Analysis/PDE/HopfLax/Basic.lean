@@ -13,75 +13,88 @@ public import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import TauCeti.Analysis.Convex.Perspective
 import TauCeti.Analysis.Convex.StrictConvexSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf–Lax formula and its subsolution inequality
 
-For a Lagrangian `L : E → ℝ` and an initial datum `φ : E → ℝ` on a real vector space, the
-*Hopf–Lax formula*
+For a Lagrangian $`L : E \to \mathbb{R}` and an initial datum $`\varphi : E \to \mathbb{R}` on a
+real vector space, the _Hopf–Lax formula_
 
-`u (t, x) = inf_y (φ y + t L ((x - y) / t))`
+$`u (t, x) = \inf_y (\varphi y + t L ((x - y) / t))`
 
-defines, for `t > 0`, the value function of the control problem with running cost `L` and initial
-cost `φ`. For convex `L` it is the candidate solution of the Hamilton–Jacobi equation
-`∂ₜ u + H (∇ₓ u) = 0` with `H` the convex conjugate of `L`. This file proves the inequality that
-makes `u` a subsolution of that equation without any differentiability:
+defines, for $`t > 0`, the value function of the control problem with running cost $`L` and initial
+cost $`\varphi`. For convex $`L` it is the candidate solution of the Hamilton–Jacobi equation
+$`\partial_t u + H(\nabla_x u) = 0` with $`H` the convex conjugate of $`L`. This file proves the
+inequality that makes $`u` a subsolution of that equation without any differentiability:
 
-`u (t + h, x + h w) ≤ u (t, x) + h L w` for `t > 0`, `h ≥ 0` and every velocity `w`.
+$`u(t + h, x + h w) \le u(t, x) + h L(w)` for $`t > 0`, $`h \ge 0` and every velocity $`w`.
 
-It is the statement that moving at velocity `w` for time `h` costs at most `h L w`. At a point where
-`u` is differentiable it gives `∂ₜ u + ⟨∇ₓ u, w⟩ ≤ L w` for every `w`, that is
-`∂ₜ u + H (∇ₓ u) ≤ 0`, and the inequality survives averaging `u` against a probability kernel in
-space-time. This is the form in which Hopf–Lax functions are tested against solutions of the
-continuity equation to bound transport costs by the kinetic action, as in the lower bound of the
-Benamou–Brenier formula for the cost `L w = ‖w‖ ^ p`.
+It is the statement that moving at velocity $`w` for time $`h` costs at most $`h L(w)`. At a point
+where $`u` is differentiable it gives $`\partial_t u + \langle \nabla_x u, w \rangle \le L(w)` for
+every $`w`, that is $`\partial_t u + H(\nabla_x u) \le 0`, and the inequality survives averaging
+$`u` against a probability kernel in space-time. This is the form in which Hopf–Lax functions are
+tested against solutions of the continuity equation to bound transport costs by the kinetic action,
+as in the lower bound of the Benamou–Brenier formula for the cost $`L w = \|w\|^p`.
 
-The infimum is taken in `ℝ`, so the results assume the penalized values `φ y + t L (t⁻¹ (x - y))`
-bounded below. This holds for `t ≥ 0` when `φ` and `L` are bounded below, which most results
-assume. At `t = 0` the formula degenerates to the infimum of `φ`; the Hopf–Lax function
-recovers `φ` as a limit `t → 0⁺` only under additional hypotheses. That limit, and times `t ≤ 0`,
-are not studied here. Lipschitz initial data, which need not be bounded below, are treated in
-`TauCeti.Analysis.PDE.HopfLax.Lipschitz`.
+The infimum is taken in $`\mathbb{R}`, so the results assume the penalized values
+$`\varphi y + t L (t^{-1} (x - y))` bounded below. This holds for $`t \ge 0` when $`\varphi` and
+$`L` are bounded below, which most results assume. At $`t = 0` the formula degenerates to the
+infimum of $`\varphi`; the Hopf–Lax function recovers $`\varphi` as a limit $`t \to 0^+` only under
+additional hypotheses. That limit, and times $`t \le 0`, are not studied here. Lipschitz initial
+data, which need not be bounded below, are treated in
+{module -checked}`TauCeti.Analysis.PDE.HopfLax.Lipschitz`.
 
 ## Main definitions
 
-* `TauCeti.hopfLax L φ t x`: the Hopf–Lax value `inf_y (φ y + t L (t⁻¹ (x - y)))`.
+* $`\operatorname{hopfLax}(L, \varphi, t, x)`: the Hopf–Lax value
+  $`\inf_y (\varphi y + t L (t^{-1} (x - y)))`.
 
 ## Main results
 
-* `TauCeti.bddBelow_range_hopfLax_penalty`: for `φ` and `L` bounded below and `t ≥ 0`, the penalized
-  values are bounded below. The next three items, `TauCeti.hopfLax_le_add_mul` and
-  `TauCeti.hopfLax_add_add_smul_le`, assume only this bound, so that they also apply to Lipschitz
-  data.
-* `TauCeti.hopfLax_le` and `TauCeti.le_hopfLax_iff`: the Hopf–Lax value is the greatest lower bound
-  of the penalized values.
-* `TauCeti.hopfLax_mono`: the Hopf–Lax value is monotone in the Lagrangian and initial datum.
-* `TauCeti.hopfLax_add_const` and `TauCeti.abs_hopfLax_sub_hopfLax_le`: adding a constant to the
-  datum adds it to the Hopf–Lax value, and the formula is a contraction for the supremum distance
-  of data.
-* `TauCeti.hopfLax_le_add_mul` and `TauCeti.add_mul_le_hopfLax`: the bounds
-  `m + t l ≤ u (t, x) ≤ φ x + t L 0` for lower bounds `m` of `φ` and `l` of `L`.
-* `TauCeti.hopfLax_add_add_smul_le`: the subsolution inequality
-  `u (t + h, x + h w) ≤ u (t, x) + h L w` for convex `L`.
-* `TauCeti.antitoneOn_hopfLax`: for convex `L` with `L 0 ≤ 0`, `u (t, x)` decreases in `t > 0`.
-* `TauCeti.upperSemicontinuousOn_hopfLax`: for continuous `L`, `u` is jointly upper semicontinuous
-  on the open half-space `t > 0`.
-* `TauCeti.hopfLax_norm_rpow` and `TauCeti.hopfLax_norm_rpow_add_add_smul_le`: for the cost
-  `L w = ‖w‖ ^ p`, the formula reads `u (t, x) = inf_y (φ y + ‖x - y‖ ^ p / t ^ (p - 1))`, and the
-  subsolution inequality holds in real seminormed spaces for `1 ≤ p`.
-* `TauCeti.le_hopfLax_norm_rpow_neg_div`: for this cost, a feasible pair `φ ⊕ ψ` gives
-  `ψ / κ ≤ u` for the Hopf–Lax value `u` of `-φ / κ`.
-* `TauCeti.hopfLax_norm_rpow_le_self`: for this cost, `u` at a time `t ≥ 0` lies below `φ`.
-* `TauCeti.abs_hopfLax_norm_rpow_le`: for this cost, `u` stays within the bounds of `φ`.
-* `TauCeti.lowerSemicontinuousOn_hopfLax_norm_rpow` and `TauCeti.continuousOn_hopfLax_norm_rpow`:
-  in a proper space, for `1 ≤ p`, `u` is lower semicontinuous on `t > 0` when `φ` is lower
-  semicontinuous and bounded below, and continuous there when `φ` is continuous and bounded below.
+* {forward}`TauCeti.bddBelow_range_hopfLax_penalty`: for $`\varphi` and $`L` bounded below and
+  $`t \ge 0`, the penalized values are bounded below. The next three items,
+  {forward}`TauCeti.hopfLax_le_add_mul` and {forward}`TauCeti.hopfLax_add_add_smul_le`, assume only
+  this bound, so that they also apply to Lipschitz data.
+* {forward}`TauCeti.hopfLax_le` and {forward}`TauCeti.le_hopfLax_iff`: the Hopf–Lax value is the
+  greatest lower bound of the penalized values.
+* {forward}`TauCeti.hopfLax_mono`: the Hopf–Lax value is monotone in the Lagrangian and initial
+  datum.
+* {forward}`TauCeti.hopfLax_add_const` and {forward}`TauCeti.abs_hopfLax_sub_hopfLax_le`: adding a
+  constant to the datum adds it to the Hopf–Lax value, and the formula is a contraction for the
+  supremum distance of data.
+* {forward}`TauCeti.hopfLax_le_add_mul` and {forward}`TauCeti.add_mul_le_hopfLax`: the bounds
+  $`m + t l \le u (t, x) \le \varphi x + t L 0` for lower bounds $`m` of $`\varphi` and $`l` of
+  $`L`.
+* {forward}`TauCeti.hopfLax_add_add_smul_le`: the subsolution inequality
+  $`u(t + h, x + h w) \le u(t, x) + h L(w)` for convex $`L`.
+* {forward}`TauCeti.antitoneOn_hopfLax`: for convex $`L` with $`L 0 \le 0`, $`u(t, x)` decreases in
+  $`t > 0`.
+* {forward}`TauCeti.upperSemicontinuousOn_hopfLax`: for continuous $`L`, $`u` is jointly upper
+  semicontinuous on the open half-space $`t > 0`.
+* {forward}`TauCeti.hopfLax_norm_rpow` and {forward}`TauCeti.hopfLax_norm_rpow_add_add_smul_le`: for
+  the cost $`L w = \|w\|^p`, the formula reads
+  $`u (t, x) = \inf_y (\varphi y + \|x - y\|^p / t^{p - 1})`, and the subsolution inequality holds
+  in real seminormed spaces for $`1 \le p`.
+* {forward}`TauCeti.le_hopfLax_norm_rpow_neg_div`: for this cost, a feasible pair
+  $`\varphi \oplus \psi` gives $`\psi / \kappa \le u` for the Hopf–Lax value $`u` of
+  $`-\varphi / \kappa`.
+* {forward}`TauCeti.hopfLax_norm_rpow_le_self`: for this cost, $`u` at a time $`t \ge 0` lies below
+  $`\varphi`.
+* {forward}`TauCeti.abs_hopfLax_norm_rpow_le`: for this cost, $`u` stays within the bounds of
+  $`\varphi`.
+* {forward}`TauCeti.lowerSemicontinuousOn_hopfLax_norm_rpow` and
+  {forward}`TauCeti.continuousOn_hopfLax_norm_rpow`: in a proper space, for $`1 \le p`, $`u` is
+  lower semicontinuous on $`t > 0` when $`\varphi` is lower semicontinuous and bounded below, and
+  continuous there when $`\varphi` is continuous and bounded below.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Graduate Studies in Mathematics 19,
   American Mathematical Society 2010, §3.3.2, on the Hopf–Lax formula.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 7.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 7.
 -/
 
 public section
@@ -96,9 +109,10 @@ section Module
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {L φ : E → ℝ} {t h : ℝ}
 
-/-- The *Hopf–Lax value* `inf_y (φ y + t L (t⁻¹ (x - y)))` of the initial datum `φ` for the
-Lagrangian `L` at time `t` and position `x`. The infimum is taken in `ℝ`; it is the honest infimum
-when `φ` and `L` are bounded below and `t ≥ 0`. -/
+/-- The _Hopf–Lax value_ $`\inf_y (\varphi y + t L (t^{-1} (x - y)))` of the initial datum {lean}`φ`
+for the Lagrangian {lean}`L` at time {lean}`t` and position {lean}`x`. The infimum is taken in
+$`\mathbb{R}`; it is the honest infimum when {lean}`φ` and {lean}`L` are bounded below and
+$`t \ge 0`. -/
 def hopfLax (L φ : E → ℝ) (t : ℝ) (x : E) : ℝ :=
   ⨅ y, φ y + t * L (t⁻¹ • (x - y))
 
@@ -107,12 +121,13 @@ theorem hopfLax_def (L φ : E → ℝ) (t : ℝ) (x : E) :
     hopfLax L φ t x = ⨅ y, φ y + t * L (t⁻¹ • (x - y)) :=
   (rfl)
 
-/-- At time `1` the Hopf–Lax value is the infimal convolution `inf_y (φ y + L (x - y))`. -/
+/-- At time $`1` the Hopf–Lax value is the infimal convolution $`\inf_y (\varphi y + L (x - y))`. -/
 @[simp]
 theorem hopfLax_one (L φ : E → ℝ) (x : E) : hopfLax L φ 1 x = ⨅ y, φ y + L (x - y) := by
   simp [hopfLax_def]
 
-/-- For `t ≥ 0` and `φ`, `L` bounded below, the penalized values are bounded below. -/
+/-- For $`t \ge 0` and {lean}`φ`, {lean}`L` bounded below, the penalized values are bounded below.
+-/
 theorem bddBelow_range_hopfLax_penalty (hφ : BddBelow (range φ)) (hL : BddBelow (range L))
     (ht : 0 ≤ t) (x : E) : BddBelow (range fun y ↦ φ y + t * L (t⁻¹ • (x - y))) := by
   obtain ⟨m, hm⟩ := hφ
@@ -121,7 +136,7 @@ theorem bddBelow_range_hopfLax_penalty (hφ : BddBelow (range φ)) (hL : BddBelo
     add_le_add (hm (mem_range_self y)) (mul_le_mul_of_nonneg_left (hl (mem_range_self _)) ht)⟩
 
 /-- When the penalized values are bounded below, the Hopf–Lax value is at most the penalized value
-at any point `y`. -/
+at any point {lean}`y`. -/
 theorem hopfLax_le {x : E} (hb : BddBelow (range fun y ↦ φ y + t * L (t⁻¹ • (x - y)))) (y : E) :
     hopfLax L φ t x ≤ φ y + t * L (t⁻¹ • (x - y)) :=
   ciInf_le hb y
@@ -139,13 +154,13 @@ theorem le_hopfLax_iff {c : ℝ} {x : E}
   ⟨fun hc y ↦ hc.trans (hopfLax_le hb y), le_hopfLax⟩
 
 /-- When the penalized values are bounded below, the Hopf–Lax value lies below the initial datum
-plus the cost `t L 0` of staying put. -/
+plus the cost {lean}`t * L 0` of staying put. -/
 theorem hopfLax_le_add_mul {x : E} (hb : BddBelow (range fun y ↦ φ y + t * L (t⁻¹ • (x - y)))) :
     hopfLax L φ t x ≤ φ x + t * L 0 := by
   simpa using hopfLax_le hb x
 
-/-- When the penalized values of `L` and `φ` are bounded below, the Hopf–Lax value at a time
-`t ≥ 0` is monotone in the Lagrangian and initial datum. -/
+/-- When the penalized values of {lean}`L` and {lean}`φ` are bounded below, the Hopf–Lax value at a
+time $`t \ge 0` is monotone in the Lagrangian and initial datum. -/
 theorem hopfLax_mono {K ψ : E → ℝ} {x : E}
     (hb : BddBelow (range fun y ↦ φ y + t * L (t⁻¹ • (x - y)))) (ht : 0 ≤ t) (hLK : L ≤ K)
     (hφψ : φ ≤ ψ) : hopfLax L φ t x ≤ hopfLax K ψ t x :=
@@ -163,9 +178,9 @@ theorem hopfLax_add_const {x : E} (hb : BddBelow (range fun y ↦ φ y + t * L (
   rw [← sub_le_iff_le_add]
   exact le_hopfLax fun y ↦ by linarith [hopfLax_le (φ := fun y ↦ φ y + c) hbc y]
 
-/-- **Contraction.** If the initial data `φ` and `ψ` are within uniform distance `c` of each other
-and the penalized values of `φ` are bounded below, the Hopf–Lax values are within `c` of each
-other. -/
+/-- *Contraction.* If the initial data {lean}`φ` and {lean}`ψ` are within uniform distance {lean}`c`
+of each other and the penalized values of {lean}`φ` are bounded below, the Hopf–Lax values are
+within {lean}`c` of each other. -/
 theorem abs_hopfLax_sub_hopfLax_le {ψ : E → ℝ} {c : ℝ} {x : E}
     (hb : BddBelow (range fun y ↦ φ y + t * L (t⁻¹ • (x - y)))) (hc : ∀ y, |φ y - ψ y| ≤ c) :
     |hopfLax L φ t x - hopfLax L ψ t x| ≤ c := by
@@ -179,16 +194,16 @@ theorem abs_hopfLax_sub_hopfLax_le {ψ : E → ℝ} {c : ℝ} {x : E}
   · linarith [hopfLax_le hb y, (abs_sub_le_iff.1 (hc y)).1]
   · linarith [hopfLax_le hbψ y, (abs_sub_le_iff.1 (hc y)).2]
 
-/-- For lower bounds `m` of `φ` and `l` of `L`, the Hopf–Lax value at time `t ≥ 0` is at least
-`m + t l`. -/
+/-- For lower bounds {lean}`m` of {lean}`φ` and {lean}`l` of {lean}`L`, the Hopf–Lax value at time
+$`t \ge 0` is at least {lean}`m + t * l`. -/
 theorem add_mul_le_hopfLax {m l : ℝ} (hm : ∀ y, m ≤ φ y) (hl : ∀ w, l ≤ L w) (ht : 0 ≤ t)
     (x : E) : m + t * l ≤ hopfLax L φ t x :=
   le_hopfLax fun y ↦ add_le_add (hm y) (mul_le_mul_of_nonneg_left (hl _) ht)
 
-/-- **The Hopf–Lax subsolution inequality.** For a convex Lagrangian `L`, moving from `(t, x)` at
-velocity `w` for time `h ≥ 0` raises the Hopf–Lax value by at most `h L w`:
-`u (t + h, x + h w) ≤ u (t, x) + h L w` for `t > 0`, provided the penalized values at
-`(t + h, x + h w)` are bounded below. -/
+/-- *The Hopf–Lax subsolution inequality.* For a convex Lagrangian {lean}`L`, moving from $`(t, x)`
+at velocity {lean}`w` for time $`h \ge 0` raises the Hopf–Lax value by at most $`h L(w)`:
+$`u(t + h, x + h w) \le u(t, x) + h L(w)` for $`t > 0`, provided the penalized values at
+$`(t + h, x + h w)` are bounded below. -/
 theorem hopfLax_add_add_smul_le {x w : E}
     (hb : BddBelow (range fun y ↦ φ y + (t + h) * L ((t + h)⁻¹ • (x + h • w - y))))
     (hLc : ConvexOn ℝ univ L) (ht : 0 < t) (hh : 0 ≤ h) :
@@ -199,16 +214,16 @@ theorem hopfLax_add_add_smul_le {x w : E}
   rw [sub_add_eq_add_sub] at hconv
   linarith [hopfLax_le hb y]
 
-/-- For a convex Lagrangian, the Hopf–Lax value grows by at most `h L 0` from time `t > 0` to time
-`t + h`. -/
+/-- For a convex Lagrangian, the Hopf–Lax value grows by at most {lean}`h * L 0` from time $`t > 0`
+to time $`t + h`. -/
 theorem hopfLax_add_le (hφ : BddBelow (range φ)) (hL : BddBelow (range L))
     (hLc : ConvexOn ℝ univ L) (ht : 0 < t) (hh : 0 ≤ h) (x : E) :
     hopfLax L φ (t + h) x ≤ hopfLax L φ t x + h * L 0 := by
   simpa using hopfLax_add_add_smul_le (w := 0)
     (bddBelow_range_hopfLax_penalty hφ hL (add_pos_of_pos_of_nonneg ht hh).le _) hLc ht hh
 
-/-- For a convex Lagrangian with `L 0 ≤ 0`, the Hopf–Lax value at a fixed point decreases in time
-`t > 0`. -/
+/-- For a convex Lagrangian with {lean}`L 0 ≤ 0`, the Hopf–Lax value at a fixed point decreases in
+time $`t > 0`. -/
 theorem antitoneOn_hopfLax (hφ : BddBelow (range φ)) (hL : BddBelow (range L))
     (hLc : ConvexOn ℝ univ L) (hL0 : L 0 ≤ 0) (x : E) :
     AntitoneOn (hopfLax L φ · x) (Ioi 0) := by
@@ -218,8 +233,8 @@ theorem antitoneOn_hopfLax (hφ : BddBelow (range φ)) (hL : BddBelow (range L))
   exact h.trans (add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hst) hL0))
 
 /-- For a continuous Lagrangian, the Hopf–Lax value is jointly upper semicontinuous in time and
-space on the open half-space `t > 0`, as an infimum of continuous functions. No regularity of `φ` is
-needed. -/
+space on the open half-space $`t > 0`, as an infimum of continuous functions. No regularity of
+{lean}`φ` is needed. -/
 theorem upperSemicontinuousOn_hopfLax [TopologicalSpace E] [IsTopologicalAddGroup E]
     [ContinuousSMul ℝ E] (hφ : BddBelow (range φ)) (hL : BddBelow (range L))
     (hLc : Continuous L) :
@@ -235,8 +250,8 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {φ : E → ℝ} {t h p : ℝ}
 
-/-- For the cost `L w = ‖w‖ ^ p`, the Hopf–Lax value at time `t > 0` is
-`inf_y (φ y + ‖x - y‖ ^ p / t ^ (p - 1))`. -/
+/-- For the cost $`L w = \|w\|^p`, the Hopf–Lax value at time $`t > 0` is
+$`\inf_y (\varphi y + \|x - y\|^p / t^{p - 1})`. -/
 theorem hopfLax_norm_rpow (φ : E → ℝ) (ht : 0 < t) (x : E) :
     hopfLax (‖·‖ ^ p) φ t x = ⨅ y, φ y + ‖x - y‖ ^ p / t ^ (p - 1) := by
   refine iInf_congr fun y ↦ ?_
@@ -246,8 +261,9 @@ theorem hopfLax_norm_rpow (φ : E → ℝ) (ht : 0 < t) (x : E) :
     Real.rpow_sub_one ht.ne']
   field_simp
 
-/-- For the cost `L w = ‖w‖ ^ p`, if `φ x + ψ y ≤ ‖x - y‖ ^ p` for all `x y`, then at a time `t > 0`
-the Hopf–Lax value of `-φ / κ`, with `κ = t ^ (p - 1)`, lies above `ψ / κ`. -/
+/-- For the cost $`L w = \|w\|^p`, if $`\varphi x + \psi y \le \|x - y\|^p` for all $`x, y`, then at
+a time $`t > 0` the Hopf–Lax value of $`-\varphi / \kappa`, with $`\kappa = t^{p - 1}`, lies above
+$`\psi / \kappa`. -/
 theorem le_hopfLax_norm_rpow_neg_div {ψ : E → ℝ} (ht : 0 < t)
     (hφψ : ∀ x y, φ x + ψ y ≤ ‖x - y‖ ^ p) (y : E) :
     ψ y / t ^ (p - 1) ≤ hopfLax (‖·‖ ^ p) (fun x ↦ -φ x / t ^ (p - 1)) t y := by
@@ -260,9 +276,9 @@ theorem le_hopfLax_norm_rpow_neg_div {ψ : E → ℝ} (ht : 0 < t)
         exact hφψ x y
     _ = -φ x / t ^ (p - 1) + ‖y - x‖ ^ p / t ^ (p - 1) := by ring
 
-/-- **The Hopf–Lax subsolution inequality for the `p`-th power cost.** In a real seminormed space,
-for `1 ≤ p` and `φ` bounded below, `u (t + h, x + h w) ≤ u (t, x) + h ‖w‖ ^ p` for `t > 0` and
-`h ≥ 0`. -/
+/-- *The Hopf–Lax subsolution inequality for the {lean}`p`-th power cost.* In a real seminormed
+space, for $`1 \le p` and {lean}`φ` bounded below, $`u (t + h, x + h w) \le u (t, x) + h \|w\|^p`
+for $`t > 0` and $`h \ge 0`. -/
 theorem hopfLax_norm_rpow_add_add_smul_le (hp : 1 ≤ p) (hφ : BddBelow (range φ)) (ht : 0 < t)
     (hh : 0 ≤ h) (x w : E) :
     hopfLax (‖·‖ ^ p) φ (t + h) (x + h • w) ≤ hopfLax (‖·‖ ^ p) φ t x + h * ‖w‖ ^ p :=
@@ -270,16 +286,16 @@ theorem hopfLax_norm_rpow_add_add_smul_le (hp : 1 ≤ p) (hφ : BddBelow (range 
     ⟨0, forall_mem_range.2 fun _ ↦ by positivity⟩ (add_pos_of_pos_of_nonneg ht hh).le _)
     (convexOn_norm_rpow (E := E) hp) ht hh
 
-/-- For the cost `L w = ‖w‖ ^ p` with `p ≠ 0`, the Hopf–Lax value at a time `t ≥ 0` lies below the
-initial datum `φ`. -/
+/-- For the cost $`L w = \|w\|^p` with $`p \ne 0`, the Hopf–Lax value at a time $`t \ge 0` lies
+below the initial datum {lean}`φ`. -/
 theorem hopfLax_norm_rpow_le_self (hp : p ≠ 0) (hφ : BddBelow (range φ)) (ht : 0 ≤ t) (x : E) :
     hopfLax (‖·‖ ^ p) φ t x ≤ φ x := by
   simpa [Real.zero_rpow hp] using hopfLax_le_add_mul (L := fun w : E ↦ ‖w‖ ^ p)
     (bddBelow_range_hopfLax_penalty hφ
       ⟨0, forall_mem_range.2 fun w ↦ Real.rpow_nonneg (norm_nonneg w) p⟩ ht x)
 
-/-- For the cost `L w = ‖w‖ ^ p` with `p ≠ 0`, the Hopf–Lax value at a time `t ≥ 0` stays within
-any bound `C` of the initial datum: `|φ| ≤ C` gives `|u (t, x)| ≤ C`. -/
+/-- For the cost $`L w = \|w\|^p` with $`p \ne 0`, the Hopf–Lax value at a time $`t \ge 0` stays
+within any bound {lean}`C` of the initial datum: $`|\varphi| \le C` gives $`|u (t, x)| \le C`. -/
 theorem abs_hopfLax_norm_rpow_le (hp : p ≠ 0) {C : ℝ} (hφC : ∀ y, |φ y| ≤ C) (ht : 0 ≤ t)
     (x : E) : |hopfLax (‖·‖ ^ p) φ t x| ≤ C := by
   refine abs_le.2 ⟨?_, ?_⟩
@@ -289,10 +305,11 @@ theorem abs_hopfLax_norm_rpow_le (hp : p ≠ 0) {C : ℝ} (hφC : ∀ y, |φ y| 
       ht x).trans (abs_le.1 (hφC x)).2
 
 omit [NormedSpace ℝ E] in
-/-- Far-field bound for the Hopf–Lax functional with the `p`-th power cost: if the time `t` lies in
-`(0, 2 * t₀]`, the point `x` is within `1` of `x₀`, and `y` is farther than
-`2 + |c - m| * (2 * t₀) ^ (p - 1)` from `x₀`, then the penalty `‖x - y‖ ^ p / t ^ (p - 1)` alone
-makes `φ y + ‖x - y‖ ^ p / t ^ (p - 1)` at least `c`, provided `m` is a lower bound of `φ`. -/
+/-- Far-field bound for the Hopf–Lax functional with the {lean}`p`-th power cost: if the time
+{lean}`t` lies in $`(0, 2 \cdot t_0]`, the point {lean}`x` is within $`1` of {lean}`x₀`, and
+{lean}`y` is farther than $`2 + |c - m| \cdot (2 \cdot t_0)^{p - 1}` from {lean}`x₀`, then the
+penalty $`\|x - y\|^p / t^{p - 1}` alone makes {lean}`φ y + ‖x - y‖ ^ p / t ^ (p - 1)` at least
+{lean}`c`, provided {lean}`m` is a lower bound of {lean}`φ`. -/
 private lemma le_add_norm_rpow_div_of_far {t₀ t m c : ℝ} {x₀ x y : E} (hp : 1 ≤ p)
     (hm' : ∀ y, m ≤ φ y) (ht : 0 < t) (hS : t ≤ 2 * t₀) (hx : ‖x - x₀‖ < 1)
     (hy : 2 + |c - m| * (2 * t₀) ^ (p - 1) < ‖y - x₀‖) :
@@ -315,10 +332,10 @@ private lemma le_add_norm_rpow_div_of_far {t₀ t m c : ℝ} {x₀ x y : E} (hp 
     _ ≤ m + ‖x - y‖ ^ p / t ^ (p - 1) := by gcongr
     _ ≤ φ y + ‖x - y‖ ^ p / t ^ (p - 1) := by linarith [hm' y]
 
-/-- **Lower semicontinuity of the Hopf–Lax value for the `p`-th power cost.** In a proper real
-seminormed space, for `1 ≤ p` and a lower semicontinuous initial datum `φ` bounded below, the
-Hopf–Lax value `u (t, x) = inf_y (φ y + ‖x - y‖ ^ p / t ^ (p - 1))` is jointly lower
-semicontinuous on the open half-space `t > 0`. -/
+/-- *Lower semicontinuity of the Hopf–Lax value for the {lean}`p`-th power cost.* In a proper real
+seminormed space, for $`1 \le p` and a lower semicontinuous initial datum {lean}`φ` bounded below,
+the Hopf–Lax value $`u (t, x) = \inf_y (\varphi y + \|x - y\|^p / t^{p - 1})` is jointly lower
+semicontinuous on the open half-space $`t > 0`. -/
 theorem lowerSemicontinuousOn_hopfLax_norm_rpow [ProperSpace E] (hp : 1 ≤ p)
     (hφ : LowerSemicontinuous φ) (hφb : BddBelow (range φ)) :
     LowerSemicontinuousOn (fun q : ℝ × E ↦ hopfLax (‖·‖ ^ p) φ q.1 q.2) {q | 0 < q.1} := by
@@ -370,10 +387,10 @@ theorem lowerSemicontinuousOn_hopfLax_norm_rpow [ProperSpace E] (hp : 1 ≤ p)
   simp only [F, max_eq_left hτ'.le]
   exact le_add_norm_rpow_div_of_far hp hm' (hτ.trans hτ') hS.le hx hy
 
-/-- **Continuity of the Hopf–Lax value for the `p`-th power cost.** In a proper real seminormed
-space, for `1 ≤ p` and a continuous initial datum `φ` bounded below, the Hopf–Lax value
-`u (t, x) = inf_y (φ y + ‖x - y‖ ^ p / t ^ (p - 1))` is jointly continuous on the open half-space
-`t > 0`. -/
+/-- *Continuity of the Hopf–Lax value for the {lean}`p`-th power cost.* In a proper real seminormed
+space, for $`1 \le p` and a continuous initial datum {lean}`φ` bounded below, the Hopf–Lax value
+$`u (t, x) = \inf_y (\varphi y + \|x - y\|^p / t^{p - 1})` is jointly continuous on the open
+half-space $`t > 0`. -/
 theorem continuousOn_hopfLax_norm_rpow [ProperSpace E] (hp : 1 ≤ p) (hφ : Continuous φ)
     (hφb : BddBelow (range φ)) :
     ContinuousOn (fun q : ℝ × E ↦ hopfLax (‖·‖ ^ p) φ q.1 q.2) {q | 0 < q.1} :=

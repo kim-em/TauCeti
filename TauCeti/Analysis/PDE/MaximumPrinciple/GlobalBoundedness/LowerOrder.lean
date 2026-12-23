@@ -12,77 +12,88 @@ import TauCeti.Analysis.PDE.EnergyForm.LowerOrder
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global boundedness of weak subsolutions with a drift
 
-Let `Ω ⊆ ℝⁿ` be open with finite measure, let `a` be measurable and uniformly elliptic on `Ω`
-with constants `0 < λ ≤ Λ`, let `b ∈ L^q(Ω; ℝⁿ)` be a drift, and let `c` be bounded, measurable
-and nonnegative, where `q > n` and `q > 2`. This file proves the weak maximum principle with data
-for weak subsolutions of the operator with a drift (Gilbarg–Trudinger, Theorem 8.16, with the
-integrability of the lower-order coefficients allowed by the remark following it): if `u ∈ H¹(Ω)`
+Let $`\Omega \subseteq \mathbb{R}^n` be open with finite measure, let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let
+$`b \in L^q(\Omega; \mathbb{R}^n)` be a drift, and let $`c` be bounded, measurable and nonnegative,
+where $`q > n` and $`q > 2`. This file proves the weak maximum principle with data for weak
+subsolutions of the operator with a drift (Gilbarg–Trudinger, Theorem 8.16, with the integrability
+of the lower-order coefficients allowed by the remark following it): if $`u \in H^1(\Omega)`
 satisfies
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` in `Ω`, with `g ∈ L^{q/2}(Ω)`, `F ∈ L^q(Ω; ℝⁿ)`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le g + \partial_i F^i` in $`\Omega`,
+with $`g \in L^{q/2}(\Omega)`, $`F \in L^q(\Omega; \mathbb{R}^n)`,
 
-weakly, and `u ≤ k` on `∂Ω` for a level `k ≥ 0`, then
+weakly, and $`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, then
 
-`u ≤ k + C (‖g‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`
+$`u \le k + C (\|g\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`
 
-almost everywhere, with `C` depending only on `n`, `q`, a bound for `‖b‖_q |Ω| ^ (1/n - 1/q) / λ`
-and the normalization of the Haar measure (`TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`).
-No smallness of the drift is assumed. For a bounded drift, `‖b‖ ≤ β`, the dimensionless size is at
-most `β |Ω| ^ (1/n) / λ` (`TauCeti.PDE.exists_ae_value_le_add_of_drift`). Such a bound, uniform over
-a class of coefficients, is the quantitative maximum principle that comparison arguments for
-divergence-form equations need. In the proof of Hopf's boundary point lemma for weak solutions by
-Rosales the first-order coefficient `cⁱ ∂ᵢu` of his Lemma 3.2 is such an `L^q` drift; the zero-order
-coefficient in `L^{q/2}` and the first-order coefficient in divergence form of that lemma are not
-treated here. Without drift the bound is Stampacchia's bound of
-`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic`.
+almost everywhere, with $`C` depending only on $`n`, $`q`, a bound for
+$`\|b\|_q |\Omega|^{1/n - 1/q} / \lambda` and the normalization of the Haar measure
+({forward}`TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`). No smallness of the drift is
+assumed. For a bounded drift, $`\|b\| \le \beta`, the dimensionless size is at most
+$`\beta |\Omega|^{1/n} / \lambda` ({forward}`TauCeti.PDE.exists_ae_value_le_add_of_drift`). Such a
+bound, uniform over a class of coefficients, is the quantitative maximum principle that comparison
+arguments for divergence-form equations need. In the proof of Hopf's boundary point lemma for weak
+solutions by Rosales the first-order coefficient $`c^i \partial_i u` of his Lemma 3.2 is such an
+$`L^q` drift; the zero-order coefficient in $`L^{q/2}` and the first-order coefficient in divergence
+form of that lemma are not treated here. Without drift the bound is Stampacchia's bound of
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic`.
 
 ## The argument
 
-* **Stampacchia's bound from an energy inequality.** If every truncation `w = (u - l)⁺`, `l ≥ k`,
-  satisfies `λ ‖∇w‖² ≤ ∫ g w - ∫ ⟪F, ∇w⟫`, then Hölder's and the Sobolev inequality and
-  Stampacchia's lemma bound `u`
-  (`TauCeti.PDE.exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le`). This is
-  Stampacchia's argument of `TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic`,
-  with both kinds of data at once, and it is proved there.
-* **Boundedness.** Testing against `w` leaves the drift term `∫ ‖b‖ ‖∇w‖ |w|`, which by Hölder's
-  inequality with the exponents `p, 2, s`, `1/p + 1/s = 1/2`, `p ≤ q`, is at most
-  `S ‖b‖_{Lᵖ({u > l})} ‖∇w‖²` for the Sobolev constant `S` of `‖w‖_s ≤ S ‖∇w‖₂`. It is absorbed
-  once `‖b‖_{Lᵖ({u > l})}` is small. This happens above some level, since `|Ω| < ∞` and `p < ∞`,
-  so `u` is essentially bounded above; the bound depends on `u`.
-* **Removing the drift.** Let `M` bound `w = (u - k)⁺` and `κ > 0`. The transform `z = Φ(w)`,
-  with `Φ' = G`, `G(t) = (A - t)/((A - t)² + κ²) - A/(A² + κ²)` and `A = M + 2κ`, satisfies
-  `G' ≥ 3/4 G²` on `[0, M]`. Testing the equation of `u` against `G(w) (z - l)⁺` produces the term
-  `G'(w) (z - l)⁺ ⟨a ∇w, ∇w⟩`, which absorbs the drift pointwise, and `z` satisfies the energy
-  inequality of the first step without drift, with the scalar datum `‖b‖²/λ + ‖g‖/κ + ‖F‖²/(λκ²)`
-  in `L^{q/2}` and the datum `G(w) F`, of size `‖F‖/κ`, in divergence form. For `κ` the size of the
-  data, Stampacchia's bound gives `z ≤ C₁`, and since `Φ` grows like `log (A/κ)` near `M`, taking
-  `M` to be the essential supremum of `w` gives `M ≤ C κ`.
+* *Stampacchia's bound from an energy inequality.* If every truncation $`w = (u - l)^+`, $`l \ge k`,
+  satisfies $`\lambda \|\nabla w\|^2 \le \int g w - \int \langle F, \nabla w\rangle`, then Hölder's
+  and the Sobolev inequality and Stampacchia's lemma bound $`u`
+  ({name}`TauCeti.PDE.exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le`). This
+  is Stampacchia's argument of
+  {module}`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic`, with both kinds of data
+  at once, and it is proved there.
+* *Boundedness.* Testing against $`w` leaves the drift term $`\int \|b\| \|\nabla w\| |w|`, which by
+  Hölder's inequality with the exponents $`p, 2, s`, $`1/p + 1/s = 1/2`, $`p \le q`, is at most
+  $`S \|b\|_{L^p(\{u > l\})} \|\nabla w\|^2` for the Sobolev constant $`S` of
+  $`\|w\|_s \le S \|\nabla w\|_2`. It is absorbed once $`\|b\|_{L^p(\{u > l\})}` is small. This
+  happens above some level, since $`|\Omega| < \infty` and $`p < \infty`, so $`u` is essentially
+  bounded above; the bound depends on $`u`.
+* *Removing the drift.* Let $`M` bound $`w = (u - k)^+` and $`\kappa > 0`. The transform
+  $`z = \Phi(w)`, with $`\Phi' = G`, $`G(t) = (A - t)/((A - t)^2 + \kappa^2) - A/(A^2 + \kappa^2)`
+  and $`A = M + 2\kappa`, satisfies $`G' \ge 3/4 G^2` on $`[0, M]`. Testing the equation of $`u`
+  against $`G(w) (z - l)^+` produces the term
+  $`G'(w) (z - l)^+ \langle a \nabla w, \nabla w\rangle`, which absorbs the drift pointwise, and
+  $`z` satisfies the energy inequality of the first step without drift, with the scalar datum
+  $`\|b\|^2/\lambda + \|g\|/\kappa + \|F\|^2/(\lambda\kappa^2)` in $`L^{q/2}` and the datum
+  $`G(w) F`, of size $`\|F\|/\kappa`, in divergence form. For $`\kappa` the size of the data,
+  Stampacchia's bound gives $`z \le C_1`, and since $`\Phi` grows like $`\log (A/\kappa)` near $`M`,
+  taking $`M` to be the essential supremum of $`w` gives $`M \le C \kappa`.
 
-The weak formulation with an unbounded drift is written as `a₀(u, v) + ∫_Ω ⟪b, ∇u⟫ v`, where `a₀` is
-the energy form of `-∂ᵢ(aⁱʲ ∂ⱼ·) + c`, as in
-`TauCeti.Analysis.PDE.MaximumPrinciple.LpDrift`; for a bounded drift it is the energy form of the
-whole operator.
+The weak formulation with an unbounded drift is written as
+$`a_0(u, v) + \int_\Omega \langle b, \nabla u\rangle v`, where $`a_0` is the energy form of
+$`-\partial_i(a^{ij} \partial_j \cdot) + c`, as in
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.LpDrift`; for a bounded drift it is the
+energy form of the whole operator.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`: the weak maximum principle with data for a
-  drift in `L^q`.
-* `TauCeti.PDE.exists_ae_value_le_add_of_drift`: the same for a bounded drift.
-* `TauCeti.PDE.exists_ae_abs_value_le_add_of_sub_mem_w1p0Submodule`: the two-sided bound for weak
-  solutions with a bounded drift that take bounded boundary values.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`: the weak maximum principle with data
+  for a drift in $`L^q`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_of_drift`: the same for a bounded drift.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_add_of_sub_mem_w1p0Submodule`: the two-sided bound
+  for weak solutions with a bounded drift that take bounded boundary values.
 
 For zero-boundary solutions on balls with divergence or mixed data, see
-`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.DirichletBall`.
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.DirichletBall`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.15 and Theorem 8.16.
-* L. Rosales, *Generalizing Hopf's boundary point lemma*, Canad. Math. Bull. (2019),
+* L. Rosales, _Generalizing Hopf's boundary point lemma_, Canad. Math. Bull. (2019),
   arXiv:1806.07003, Lemma 3.2.
 * G. Stampacchia, *Le problème de Dirichlet pour les équations elliptiques du second ordre à
   coefficients discontinus*, Ann. Inst. Fourier 15 (1965).
@@ -107,12 +118,13 @@ section Drift
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ} {lam Lam gamma : ℝ}
 
-/-- The energy inequality of a truncation of a subsolution with a drift `b ∈ Lᵖ`, at a level where
-the drift can be absorbed. Testing the subsolution inequality against `w = (u - l)⁺` gives
-`λ ‖∇w‖² - ∫ ‖b‖ ‖∇w‖ |w| ≤ ∫ g w - ∫ ⟪F, ∇w⟫`, and Hölder's inequality on `A = {u > l}` with the
-Sobolev inequality `‖w‖_s ≤ S ‖∇w‖₂`, `1/p + 1/s = 1/2`, bounds the drift term by
-`S ‖b‖_{Lᵖ(A)} ‖∇w‖²`. Once this is at most `λ/2 ‖∇w‖²`, the truncation satisfies the energy
-inequality with `λ/2` in place of `λ`. -/
+/-- The energy inequality of a truncation of a subsolution with a drift $`b \in L^p`, at a level
+where the drift can be absorbed. Testing the subsolution inequality against $`w = (u - l)^+` gives
+$`\lambda \|\nabla w\|^2 - \int \|b\| \|\nabla w\| |w| \le \int g w - \int \langle F, \nabla w\rangle`,
+and Hölder's inequality on $`A = \{u > l\}` with the Sobolev inequality
+$`\|w\|_s \le S \|\nabla w\|_2`, $`1/p + 1/s = 1/2`, bounds the drift term by
+$`S \|b\|_{L^p(A)} \|\nabla w\|^2`. Once this is at most $`\lambda/2 \|\nabla w\|^2`, the truncation
+satisfies the energy inequality with $`\lambda/2` in place of $`\lambda`. -/
 private theorem half_mul_norm_gradient_posPartAbove_sq_le_of_drift
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -195,12 +207,14 @@ private theorem half_mul_norm_gradient_posPartAbove_sq_le_of_drift
   have hdrift := (ENNReal.ofReal_le_ofReal_iff (by have := h.pos; positivity)).1 hholder
   linarith
 
-/-- Weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` with a drift `b ∈ L^q`, `q > n`,
-`c ≥ 0` and `u ≤ k` on `∂Ω` are essentially bounded above on a set `Ω` of finite measure. At levels
-`l` with `‖b‖_{L^q({u > l})}` small, which exist since `|Ω| < ∞`, the drift is absorbed
-(`half_mul_norm_gradient_posPartAbove_sq_le_of_drift`), and Stampacchia's bound applies above
-such a level. The bound obtained depends on `u`; the quantitative bound is
-`TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`. -/
+/-- Weak subsolutions of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le g + \partial_i F^i` with a drift
+$`b \in L^q`, $`q > n`, $`c \ge 0` and $`u \le k` on $`\partial\Omega` are essentially bounded above
+on a set $`\Omega` of finite measure. At levels $`l` with $`\|b\|_{L^q(\{u > l\})}` small, which
+exist since $`|\Omega| < \infty`, the drift is absorbed
+({name}`half_mul_norm_gradient_posPartAbove_sq_le_of_drift`), and Stampacchia's bound applies above
+such a level. The bound obtained depends on {lean}`u`; the quantitative bound is
+{forward}`TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`. -/
 private theorem exists_ae_value_le_of_drift [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -293,21 +307,23 @@ end Drift
 
 /-! ### The transformation that removes the drift
 
-For `A, κ > 0` let `G(t) = (A - t) / ((A - t)² + κ²) - A / (A² + κ²)` and let `Φ` be its primitive
-with `Φ(0) = 0`. On `[0, A - 2κ]` the function `G` is nonnegative and at most `1/(2κ)`, its
-derivative is at most `1/(4κ²)`, and `G' ≥ 3/4 G²`. The last inequality is what lets the second
-derivative term of the chain rule absorb the drift. -/
+For $`A, \kappa > 0` let $`G(t) = (A - t) / ((A - t)^2 + \kappa^2) - A / (A^2 + \kappa^2)` and let
+$`\Phi` be its primitive with $`\Phi(0) = 0`. On $`[0, A - 2\kappa]` the function $`G` is
+nonnegative and at most $`1/(2\kappa)`, its derivative is at most $`1/(4\kappa^2)`, and
+$`G' \ge 3/4 G^2`. The last inequality is what lets the second derivative term of the chain rule
+absorb the drift. -/
 
-/-- The weight `G(t) = (A - t) / ((A - t)² + κ²) - A / (A² + κ²)`. -/
+/-- The weight $`G(t) = (A - t) / ((A - t)^2 + \kappa^2) - A / (A^2 + \kappa^2)`. -/
 private def driftWeight (A κ t : ℝ) : ℝ :=
   (A - t) / ((A - t) ^ 2 + κ ^ 2) - A / (A ^ 2 + κ ^ 2)
 
-/-- The derivative `G'(t) = ((A - t)² - κ²) / ((A - t)² + κ²)²` of the weight. -/
+/-- The derivative $`G'(t) = ((A - t)^2 - \kappa^2) / ((A - t)^2 + \kappa^2)^2` of the weight. -/
 private def driftWeightDeriv (A κ t : ℝ) : ℝ :=
   ((A - t) ^ 2 - κ ^ 2) / ((A - t) ^ 2 + κ ^ 2) ^ 2
 
-/-- The primitive `Φ(t) = (log (A² + κ²) - log ((A - t)² + κ²)) / 2 - A t / (A² + κ²)` of the
-weight, with `Φ(0) = 0`. -/
+/-- The primitive
+$`\Phi(t) = (\log (A^2 + \kappa^2) - \log ((A - t)^2 + \kappa^2)) / 2 - A t / (A^2 + \kappa^2)` of
+the weight, with $`\Phi(0) = 0`. -/
 private def driftTransform (A κ t : ℝ) : ℝ :=
   2⁻¹ * (Real.log (A ^ 2 + κ ^ 2) - Real.log ((A - t) ^ 2 + κ ^ 2)) - A / (A ^ 2 + κ ^ 2) * t
 
@@ -363,7 +379,8 @@ private theorem driftWeight_zero : driftWeight A κ 0 = 0 := by
 private theorem driftTransform_zero : driftTransform A κ 0 = 0 := by
   simp [driftTransform]
 
-/-- The factored form `G(t) = t (A (A - t) - κ²) / (((A - t)² + κ²) (A² + κ²))`. -/
+/-- The factored form
+$`G(t) = t (A (A - t) - \kappa^2) / (((A - t)^2 + \kappa^2) (A^2 + \kappa^2))`. -/
 private theorem driftWeight_eq (hκ : 0 < κ) (t : ℝ) :
     driftWeight A κ t = t * (A * (A - t) - κ ^ 2) / (((A - t) ^ 2 + κ ^ 2) * (A ^ 2 + κ ^ 2)) := by
   have := (sq_add_sq_pos hκ (A - t)).ne'
@@ -422,7 +439,8 @@ private theorem mul_driftWeight_sq_le_driftWeightDeriv (hκ : 0 < κ) {t : ℝ} 
         gcongr
         nlinarith
 
-/-- `0 ≤ Φ(t) ≤ t/(2κ)` on `[0, A - 2κ]`, since `0 ≤ Φ' ≤ 1/(2κ)` there and `Φ(0) = 0`. -/
+/-- $`0 \le \Phi(t) \le t/(2\kappa)` on $`[0, A - 2\kappa]`, since $`0 \le \Phi' \le 1/(2\kappa)`
+there and $`\Phi(0) = 0`. -/
 private theorem driftTransform_mem_Icc (hκ : 0 < κ) {t : ℝ} (ht : 0 ≤ t) (htA : t ≤ A - 2 * κ) :
     0 ≤ driftTransform A κ t ∧ driftTransform A κ t ≤ t / (2 * κ) := by
   have hA : 0 ≤ A := by linarith
@@ -451,8 +469,9 @@ private theorem driftTransform_mem_Icc (hκ : 0 < κ) {t : ℝ} (ht : 0 ≤ t) (
     simp only [zero_div, driftTransform_zero, sub_zero, sub_nonneg] at this
     exact this
 
-/-- Near the top of `[0, A - 2κ]` the transform is large:
-`Φ(t) ≥ (log (A² + κ²) - log (8 κ²)) / 2 - 1` when `0 ≤ t ≤ A` and `(A - t)² ≤ 7κ²`. -/
+/-- Near the top of $`[0, A - 2\kappa]` the transform is large:
+$`\Phi(t) \ge (\log (A^2 + \kappa^2) - \log (8 \kappa^2)) / 2 - 1` when $`0 \le t \le A` and
+$`(A - t)^2 \le 7\kappa^2`. -/
 private theorem le_driftTransform (hκ : 0 < κ) {t : ℝ} (ht : 0 ≤ t) (htA : t ≤ A)
     (hclose : (A - t) ^ 2 ≤ 7 * κ ^ 2) :
     2⁻¹ * (Real.log (A ^ 2 + κ ^ 2) - Real.log (8 * κ ^ 2)) - 1 ≤ driftTransform A κ t := by
@@ -467,9 +486,11 @@ private theorem le_driftTransform (hκ : 0 < κ) {t : ℝ} (ht : 0 ≤ t) (htA :
 
 end Transform
 
-/-- The scalar inequality behind the transformation: with `0 ≤ G ≤ 1/(2κ)`,
-`3/4 G² ≤ G' ≤ 1/(4κ²)`, `|B| ≤ β e` and `|P| ≤ F e`, the drift term `B G` and the term `G' P`
-coming from the datum in divergence form are absorbed by `λ G' e²` up to constants. -/
+/-- The scalar inequality behind the transformation: with $`0 \le G \le 1/(2\kappa)`,
+$`3/4 G^2 \le G' \le 1/(4\kappa^2)`, $`|B| \le \beta e` and $`|P| \le F e`, the drift term
+{lean}`B * G` and the term {lean}`G' * P` coming from the datum in divergence form are absorbed by
+$`\lambda G' e^2` up to constants.
+-/
 private theorem key_ineq {lam beta κ G G' e Fn g B P : ℝ} (hlam : 0 < lam) (hκ : 0 < κ)
     (hG0 : 0 ≤ G) (hG : G ≤ (2 * κ)⁻¹)
     (hGd : 3 / 4 * G ^ 2 ≤ G') (hGd' : G' ≤ (4 * κ ^ 2)⁻¹) (hB : |B| ≤ beta * e)
@@ -510,10 +531,11 @@ private theorem key_ineq {lam beta κ G G' e Fn g B P : ℝ} (hlam : 0 < lam) (h
     linarith
   linarith
 
-/-- The pointwise inequality of the transformation where `v = Φ(w) - l` is positive. With
-`v = h > 0`, `0 < G ≤ 1/(2κ)`, `3/4 G² ≤ G' ≤ 1/(4κ²)`, `λ e² ≤ Q`, `|B| ≤ β e`, `|P| ≤ F e` and
-`m ≥ 0`, the density `λ (G e)²` of the transformed energy is at most the transformed data tested
-against `v`, plus the density of `a(u, θ)` for `θ = G h`, minus the data tested against `θ`. -/
+/-- The pointwise inequality of the transformation where $`v = \Phi(w) - l` is positive. With
+$`v = h > 0`, $`0 < G \le 1/(2\kappa)`, $`3/4 G^2 \le G' \le 1/(4\kappa^2)`, $`\lambda e^2 \le Q`,
+$`|B| \le \beta e`, $`|P| \le F e` and $`m \ge 0`, the density $`\lambda (G e)^2` of the transformed
+energy is at most the transformed data tested against $`v`, plus the density of $`a(u, \theta)` for
+$`\theta = G h`, minus the data tested against $`\theta`. -/
 private theorem key_ineq_density {lam beta κ G G' h e Fn g B P Q m : ℝ} (hlam : 0 < lam)
     (hκ : 0 < κ) (hG : 0 < G) (hGle : G ≤ (2 * κ)⁻¹) (hGd : 3 / 4 * G ^ 2 ≤ G')
     (hGd' : G' ≤ (4 * κ ^ 2)⁻¹) (hh : 0 < h) (hQ : lam * e ^ 2 ≤ Q) (hB : |B| ≤ beta * e)
@@ -527,9 +549,10 @@ private theorem key_ineq_density {lam beta κ G G' h e Fn g B P Q m : ℝ} (hlam
     mul_nonneg (sq_nonneg G) (sub_nonneg.2 hQ)]
 
 omit [DecidableEq ι] in
-/-- The test function `θ = (G(w) (Φ(w) - l))⁺` of the transformation, for `0 ≤ w ≤ M`,
-`w ∈ H¹₀(Ω)` and `l ≥ 0`: it lies in `H¹₀(Ω)`, is bounded by `M/(4κ²)`, and its gradient is
-`(G'(w) (Φ(w) - l) + G(w)²) ∇w` where `G(w) (Φ(w) - l) > 0` and zero elsewhere. -/
+/-- The test function $`\theta = (G(w) (\Phi(w) - l))^+` of the transformation, for
+$`0 \le w \le M`, $`w \in H^1_0(\Omega)` and $`l \ge 0`: it lies in $`H^1_0(\Omega)`, is bounded by
+$`M/(4\kappa^2)`, and its gradient is $`(G'(w) (\Phi(w) - l) + G(w)^2) \nabla w` where
+$`G(w) (\Phi(w) - l) > 0` and zero elsewhere. -/
 private theorem exists_driftTest {M κ l : ℝ} (hM : 0 ≤ M) (hκ : 0 < κ) (hl : 0 ≤ l)
     {w : W1p mu Omega 2} (hw : w ∈ w1p0Submodule mu Omega 2)
     (hw0 : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ W1p.value w x)
@@ -608,17 +631,20 @@ section TransformEnergy
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ} {lam Lam gamma : ℝ}
 
-/-- **The transformed truncation satisfies an energy inequality without drift.** Let `u` be a
-weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` with `b ∈ L²`, `c ≥ 0` and
-`w = (u - k)⁺ ∈ H¹₀(Ω)`, `0 ≤ w ≤ M`, and let `z = Φ(w)` for the transform `Φ` with parameters
-`A = M + 2κ` and `κ > 0`. At every level `l ≥ 0` the truncation `v = (z - l)⁺` satisfies
+/-- *The transformed truncation satisfies an energy inequality without drift.* Let {lean}`u` be a
+weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le g + \partial_i F^i` with
+$`b \in L^2`, $`c \ge 0` and $`w = (u - k)^+ \in H^1_0(\Omega)`, $`0 \le w \le M`, and let
+$`z = \Phi(w)` for the transform $`\Phi` with parameters $`A = M + 2\kappa` and $`\kappa > 0`. At
+every level $`l \ge 0` the truncation $`v = (z - l)^+` satisfies
 
-`λ ‖∇v‖² ≤ ∫ (‖b‖²/λ + ‖g‖/κ + ‖F‖²/(λκ²)) v - ∫ ⟪G(w) F, ∇v⟫`.
+$`\lambda \|\nabla v\|^2 \le \int (\|b\|^2/\lambda + \|g\|/\kappa + \|F\|^2/(\lambda\kappa^2)) v - \int \langle G(w) F, \nabla v\rangle`.
 
-The proof tests the subsolution inequality against `θ = G(w) v`, a bounded function of `w`. Where
-`v > 0`, `∇θ = (G'(w) v + G(w)²) ∇w` and `∇v = G(w) ∇w`, so the principal part of `a(u, θ)` is
-that of `a(z, v)` plus `G'(w) v ⟨a ∇w, ∇w⟩`, which absorbs the drift pointwise
-(`key_ineq_density`). -/
+The proof tests the subsolution inequality against $`\theta = G(w) v`, a bounded function of $`w`.
+Where $`v > 0`, $`\nabla\theta = (G'(w) v + G(w)^2) \nabla w` and $`\nabla v = G(w) \nabla w`, so
+the principal part of $`a(u, \theta)` is that of $`a(z, v)` plus
+$`G'(w) v \langle a \nabla w, \nabla w\rangle`, which absorbs the drift pointwise
+({name}`key_ineq_density`). -/
 private theorem mul_norm_gradient_posPartAbove_sq_le_of_driftTransform
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -808,8 +834,9 @@ private theorem mul_norm_gradient_posPartAbove_sq_le_of_driftTransform
 end TransformEnergy
 
 omit [DecidableEq ι] [mu.IsAddHaarMeasure] in
-/-- The scalar datum `‖b‖²/λ + ‖g‖/κ + ‖F‖²/(λκ²)` of the transformed problem lies in `L^{q/2}`,
-with `‖·‖_{q/2} ≤ ‖b‖_q²/λ + ‖g‖_{q/2}/κ + ‖F‖_q²/(λκ²)`. -/
+/-- The scalar datum $`\|b\|^2/\lambda + \|g\|/\kappa + \|F\|^2/(\lambda\kappa^2)` of the
+transformed problem lies in $`L^{q/2}`, with
+$`\|\cdot\|_{q/2} \le \|b\|_q^2/\lambda + \|g\|_{q/2}/\kappa + \|F\|_q^2/(\lambda\kappa^2)`. -/
 private theorem memLp_and_toReal_eLpNorm_le_of_drift {q : ℝ≥0} (hq : 2 ≤ (q : ℝ))
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (hb : MemLp b q (mu.restrict Omega))
     {g : EuclideanSpace ℝ ι → ℝ} (hg : MemLp g (q / 2 : ℝ≥0) (mu.restrict Omega))
@@ -877,9 +904,9 @@ private theorem memLp_and_toReal_eLpNorm_le_of_drift {q : ℝ≥0} (hq : 2 ≤ (
     (by finiteness), ENNReal.toReal_ofReal (by positivity), ENNReal.toReal_ofReal (by positivity),
     ENNReal.toReal_ofReal (by positivity)]
 
-/-- If the transform with parameters `A = m + 2κ` and `κ` is at most `C₁` at a point `t` with
-`m - κ/2 < t ≤ m`, then `m ≤ 3 e^(C₁ + 1) κ`: the transform grows like `log (A / κ)` near the top
-of its range. -/
+/-- If the transform with parameters $`A = m + 2\kappa` and {lean}`κ` is at most {lean}`C₁` at a
+point {lean}`t` with $`m - \kappa/2 < t \le m`, then $`m \le 3 e^{C_1 + 1} \kappa`: the transform
+grows like $`\log (A / \kappa)` near the top of its range. -/
 private theorem le_mul_of_driftTransform_le {m κ C₁ t : ℝ} (hκ : 0 < κ) (ht0 : 0 ≤ t)
     (hlow : m - κ / 2 < t) (htm : t ≤ m) (hΦ : driftTransform (m + 2 * κ) κ t ≤ C₁) :
     m ≤ 3 * Real.exp (C₁ + 1) * κ := by
@@ -892,15 +919,16 @@ private theorem le_mul_of_driftTransform_le {m κ C₁ t : ℝ} (hκ : 0 < κ) (
   have hE := Real.exp_pos (C₁ + 1)
   nlinarith [sq_nonneg (3 * Real.exp (C₁ + 1) * κ - m), mul_pos hE hκ]
 
-/-- **The transform of a subsolution is bounded.** For a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` with `b ∈ L^q` and `w = (u - k)⁺ ≤ M`, and `κ > 0`,
-Stampacchia's bound for `z = Φ(w)` (`mul_norm_gradient_posPartAbove_sq_le_of_driftTransform`)
-gives
+/-- *The transform of a subsolution is bounded.* For a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le g + \partial_i F^i` with
+$`b \in L^q` and $`w = (u - k)^+ \le M`, and $`\kappa > 0`, Stampacchia's bound for $`z = \Phi(w)`
+({name}`mul_norm_gradient_posPartAbove_sq_le_of_driftTransform`) gives
 
-`Φ(w) ≤ C (β̂² + a/κ + (f/κ)² + f/κ)`,
+$`\Phi(w) \le C (\hat{\beta}^2 + a/\kappa + (f/\kappa)^2 + f/\kappa)`,
 
-where `β̂ = ‖b‖_q |Ω| ^ (1/n - 1/q) / λ`, `a = ‖g‖_{q/2} |Ω| ^ (2/n - 2/q) / λ` and
-`f = ‖F‖_q |Ω| ^ (1/n - 1/q) / λ`, with `C` depending only on `n`, `q` and `mu`. -/
+where $`\hat\beta = \|b\|_q |\Omega|^{1/n - 1/q} / \lambda`,
+$`a = \|g\|_{q/2} |\Omega|^{2/n - 2/q} / \lambda` and $`f = \|F\|_q |\Omega|^{1/n - 1/q} / \lambda`,
+with $`C` depending only on $`n`, {lean}`q` and {lean}`mu`. -/
 private theorem exists_ae_driftTransform_le [Nonempty ι] {q : ℝ≥0} (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -1011,30 +1039,34 @@ private theorem exists_ae_driftTransform_le [Nonempty ι] {q : ℝ≥0} (hq : 2 
 
 /-! ### The global bound -/
 
-/-- **Global boundedness of weak subsolutions with a drift in `L^q` and data** (Gilbarg–Trudinger,
-Theorem 8.16 with the integrability of the remark following it; the drift case of Rosales,
-Lemma 3.2). Let `n ≥ 1` be
-the dimension, let `q > n` with `q > 2`, and let `B ≥ 0` bound the dimensionless size of the drift.
-There is `C > 0`, depending only on `n`, `q`, `B` and the normalization of the additive Haar measure
-`mu`, with the following property. Let `Ω` have finite measure, let `a` be measurable and uniformly
-elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `b ∈ L^q(Ω; ℝⁿ)` be a drift with
-`‖b‖_q |Ω| ^ (1/n - 1/q) ≤ B λ`, let `c` be bounded, measurable and nonnegative, and let
-`g ∈ L^{q/2}(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`. If `u ∈ H¹(Ω)` is a weak subsolution of
+/-- *Global boundedness of weak subsolutions with a drift in $`L^q` and data* (Gilbarg–Trudinger,
+Theorem 8.16 with the integrability of the remark following it; the drift case of Rosales, Lemma
+3.2). Let $`n \ge 1` be the dimension, let $`q > n` with $`q > 2`, and let $`B \ge 0` bound the
+dimensionless size of the drift. There is $`C > 0`, depending only on $`n`, {lean}`q`, {lean}`B` and
+the normalization of the additive Haar measure {lean}`mu`, with the following property. Let
+$`\Omega` have finite measure, let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`0 < \lambda \le \Lambda`, let $`b \in L^q(\Omega; \mathbb{R}^n)` be a drift with
+$`\|b\|_q |\Omega|^{1/n - 1/q} \le B \lambda`, let $`c` be bounded, measurable and nonnegative, and
+let $`g \in L^{q/2}(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^n)`. If $`u \in H^1(\Omega)` is a
+weak subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le g + \partial_i F^i` in $`\Omega`,
 
-that is `a₀(u, v) + ∫_Ω ⟪b, ∇u⟫ v ≤ ∫_Ω g v - ∫_Ω ⟪F, ∇v⟫` for every nonnegative `v ∈ H¹₀(Ω)`,
-where `a₀` is the energy form of `-∂ᵢ(aⁱʲ ∂ⱼ·) + c`, and `u ≤ k` on `∂Ω` for a level `k ≥ 0`, in
-the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then almost everywhere in `Ω`
+that is
+$`a_0(u, v) + \int_\Omega \langle b, \nabla u\rangle v \le \int_\Omega g v - \int_\Omega \langle F, \nabla v\rangle`
+for every nonnegative $`v \in H^1_0(\Omega)`, where $`a_0` is the energy form of
+$`-\partial_i(a^{ij} \partial_j \cdot) + c`, and $`u \le k` on $`\partial\Omega` for a level
+$`k \ge 0`, in the sense that $`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + C (‖g‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`.
+$`u \le k + C (\|g\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`.
 
-No smallness of the drift is assumed: `B` is arbitrary and only enters the constant, and the bound
-is invariant under dilations of `Ω`. Since `q > n`, the drift integral converges for every
-`v ∈ H¹₀(Ω)` by the Sobolev inequality, so the hypothesis is the usual weak formulation. For a
-bounded drift this is `TauCeti.PDE.exists_ae_value_le_add_of_drift`, and without
-drift it is `TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow` and its divergence-form
-analogue. -/
+No smallness of the drift is assumed: {lean}`B` is arbitrary and only enters the constant, and the
+bound is invariant under dilations of $`\Omega`. Since $`q > n`, the drift integral converges for
+every $`v \in H^1_0(\Omega)` by the Sobolev inequality, so the hypothesis is the usual weak
+formulation. For a bounded drift this is {forward}`TauCeti.PDE.exists_ae_value_le_add_of_drift`, and
+without drift it is
+{name (scope := "TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic")}`TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow`
+and its divergence-form analogue. -/
 theorem exists_ae_value_le_add_of_memLp_drift [Nonempty ι] {q : ℝ≥0} (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) (B : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -1133,24 +1165,26 @@ theorem exists_ae_value_le_add_of_memLp_drift [Nonempty ι] {q : ℝ≥0} (hq : 
   rw [h₂] at h₁
   linarith [le_max_left (W1p.value u x - k) 0]
 
-/-- **Global boundedness of weak subsolutions with a bounded drift and data** (Gilbarg–Trudinger,
-Theorem 8.16, for bounded coefficients). Let `n ≥ 1` be the dimension, let `q > n` with `q > 2`,
-and let `B ≥ 0` bound the dimensionless drift size. There is `C > 0`, depending only on `n`, `q`,
-`B` and the normalization of the additive Haar measure `mu`, with the following property. Let `Ω`
-have finite measure, let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `b` be a measurable drift with `‖b‖ ≤ β` and `β |Ω| ^ (1/n) ≤ B λ`, let `c` be
-bounded, measurable and nonnegative, and let `g ∈ L^{q/2}(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`. If `u ∈ H¹(Ω)`
-is a weak subsolution of
+/-- *Global boundedness of weak subsolutions with a bounded drift and data* (Gilbarg–Trudinger,
+Theorem 8.16, for bounded coefficients). Let $`n \ge 1` be the dimension, let $`q > n` with
+$`q > 2`, and let $`B \ge 0` bound the dimensionless drift size. There is $`C > 0`, depending only
+on $`n`, {lean}`q`, {lean}`B` and the normalization of the additive Haar measure {lean}`mu`, with
+the following property. Let $`\Omega` have finite measure, let $`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let $`b` be a measurable drift with
+$`\|b\| \le \beta` and $`\beta |\Omega|^{1/n} \le B \lambda`, let $`c` be bounded, measurable and
+nonnegative, and let $`g \in L^{q/2}(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^n)`. If
+$`u \in H^1(\Omega)` is a weak subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le g + \partial_i F^i` in $`\Omega`,
 
-that is `a(u, v) ≤ ∫_Ω g v - ∫_Ω ⟪F, ∇v⟫` for every nonnegative `v ∈ H¹₀(Ω)`, and `u ≤ k` on `∂Ω`
-for a level `k ≥ 0`, in the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then almost everywhere in `Ω`
+that is $`a(u, v) \le \int_\Omega g v - \int_\Omega \langle F, \nabla v\rangle` for every
+nonnegative $`v \in H^1_0(\Omega)`, and $`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, in
+the sense that $`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + C (‖g‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`.
+$`u \le k + C (\|g\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`.
 
-This is the case of a bounded drift of `TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`, since
-`‖b‖_q ≤ β |Ω| ^ (1/q)`. -/
+This is the case of a bounded drift of {name}`TauCeti.PDE.exists_ae_value_le_add_of_memLp_drift`,
+since $`\|b\|_q \le \beta |\Omega|^{1/q}`. -/
 theorem exists_ae_value_le_add_of_drift [Nonempty ι] {q : ℝ≥0} (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) (B : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -1213,25 +1247,28 @@ theorem exists_ae_value_le_add_of_drift [Nonempty ι] {q : ℝ≥0} (hq : 2 < (q
     (memLp_top_of_bound hb _ hb_ae) (memLp_top_of_bound hc _ hc_ae)]
   exact hu v hv
 
-/-- **Global boundedness of weak solutions with bounded boundary values** (Gilbarg–Trudinger,
-Theorem 8.16, two-sided). Let `n ≥ 1` be the dimension, let `q > n` with `q > 2`, and let `B ≥ 0`
-bound the dimensionless drift size. There is `C > 0`, depending only on `n`, `q`, `B` and the
-normalization of the additive Haar measure `mu`, with the following property. Let `Ω` have finite
-measure, let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `b` be
-a measurable drift with `‖b‖ ≤ β` and `β |Ω| ^ (1/n) ≤ B λ`, let `c` be bounded, measurable and
-nonnegative, and let `f ∈ L^{q/2}(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`. If `u ∈ H¹(Ω)` is a weak solution of
+/-- *Global boundedness of weak solutions with bounded boundary values* (Gilbarg–Trudinger, Theorem
+8.16, two-sided). Let $`n \ge 1` be the dimension, let $`q > n` with $`q > 2`, and let $`B \ge 0`
+bound the dimensionless drift size. There is $`C > 0`, depending only on $`n`, {lean}`q`, {lean}`B`
+and the normalization of the additive Haar measure {lean}`mu`, with the following property. Let
+$`\Omega` have finite measure, let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`0 < \lambda \le \Lambda`, let $`b` be a measurable drift with $`\|b\| \le \beta` and
+$`\beta |\Omega|^{1/n} \le B \lambda`, let $`c` be bounded, measurable and nonnegative, and let
+$`f \in L^{q/2}(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^n)`. If $`u \in H^1(\Omega)` is a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i` in $`\Omega`,
 
-that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`, which takes the boundary values
-of some `g ∈ H¹(Ω)`, `u - g ∈ H¹₀(Ω)`, with `|g| ≤ k` almost everywhere in `Ω`, then almost
-everywhere in `Ω`
+that is $`a(u, v) = \int_\Omega f v - \int_\Omega \langle F, \nabla v\rangle` for every
+$`v \in H^1_0(\Omega)`, which takes the boundary values of some $`g \in H^1(\Omega)`,
+$`u - g \in H^1_0(\Omega)`, with $`|g| \le k` almost everywhere in $`\Omega`, then almost everywhere
+in $`\Omega`
 
-`|u| ≤ k + C (‖f‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`.
+$`|u| \le k + C (\|f\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`.
 
-This is `TauCeti.PDE.exists_ae_value_le_add_of_drift` applied to `u` and to `-u` at the level `k`;
-the boundary values of `u` are at most `k` because those of `g` are
-(`TauCeti.W1p.posPartAbove_mem_w1p0Submodule_of_sub_mem`). -/
+This is {name}`TauCeti.PDE.exists_ae_value_le_add_of_drift` applied to $`u` and to $`-u` at the
+level $`k`; the boundary values of $`u` are at most $`k` because those of $`g` are
+({name}`TauCeti.W1p.posPartAbove_mem_w1p0Submodule_of_sub_mem`). -/
 theorem exists_ae_abs_value_le_add_of_sub_mem_w1p0Submodule [Nonempty ι] {q : ℝ≥0}
     (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) (B : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}

@@ -10,44 +10,50 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Compactness.LocalComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harnack's inequality in every dimension
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`. This file proves
-**Harnack's inequality** for nonnegative harmonic functions `u : E → ℝ`: on a compact subset `K`
-of a preconnected open set `U`, the values of `u` are comparable,
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`. This file proves
+*Harnack's inequality* for nonnegative harmonic functions $`u : E \to \mathbb{R}`: on a compact
+subset $`K` of a preconnected open set $`U`, the values of $`u` are comparable,
 
-`u x ≤ C * u y` for all `x, y ∈ K`,
+$`u(x) \le C \cdot u(y)` for all $`x, y \in K`,
 
-with a constant `C` that depends only on `K` and `U`, not on `u`. Equivalently,
-`sup_K u ≤ C * inf_K u`.
+with a constant $`C` that depends only on $`K` and $`U`, not on $`u`. Equivalently,
+$`\sup_K u \le C \cdot \inf_K u`.
 
 The argument is the classical one through the mean-value property on balls
-(`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq`). If `closedBall x r ⊆ closedBall y s`,
-then for `u ≥ 0` the integral of `u` over `ball x r` is at most its integral over `ball y s`,
-and the mean-value property turns this into `r ^ n * u x ≤ s ^ n * u y`. Choosing the balls as
-in Gilbarg–Trudinger gives the local estimate `u x ≤ 3 ^ n * u y` for `x, y ∈ ball c r` when `u`
-is harmonic and nonnegative on `ball c (4 * r)`. The global inequality follows by chaining the
-local one: along the preconnected set `U` for comparability of any two points, and over a finite
-cover of `K` for uniformity of the constant.
+({name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_eq`). If
+$`\operatorname{closedBall}(x, r) \subseteq \operatorname{closedBall}(y, s)`, then for $`u \ge 0`
+the integral of $`u` over $`\operatorname{ball}(x, r)` is at most its integral over
+$`\operatorname{ball}(y, s)`, and the mean-value property turns this into
+$`r^n \cdot u(x) \le s^n \cdot u(y)`. Choosing the balls as in Gilbarg–Trudinger gives the local
+estimate $`u(x) \le 3^n \cdot u(y)` for $`x, y \in \operatorname{ball}(c, r)` when $`u` is harmonic
+and nonnegative on $`\operatorname{ball}(c, 4 \cdot r)`. The global inequality follows by chaining
+the local one: along the preconnected set $`U` for comparability of any two points, and over a
+finite cover of $`K` for uniformity of the constant.
 
 The planar inequality with the sharp Poisson-kernel constant is
-`TauCeti.Analysis.PDE.Harnack.Planar`.
+{module -checked}`TauCeti.Analysis.PDE.Harnack.Planar`.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicOnNhd.le_div_pow_mul_of_nonneg`: nested balls compare values,
-  `u x ≤ (s / r) ^ n * u y` when `r + dist x y ≤ s`.
-* `InnerProductSpace.HarmonicOnNhd.le_three_pow_mul_of_nonneg`: the local Harnack inequality
-  `u x ≤ 3 ^ n * u y` on `ball c r`, for `u` harmonic and nonnegative on `ball c (4 * r)`.
-* `IsCompact.harnack_inequality`: **Harnack's inequality** on a compact subset of a
+* {forward}`InnerProductSpace.HarmonicOnNhd.le_div_pow_mul_of_nonneg`: nested balls compare values,
+  $`u(x) \le (s / r)^n \cdot u(y)` when $`r + \operatorname{dist} x y \le s`.
+* {forward}`InnerProductSpace.HarmonicOnNhd.le_three_pow_mul_of_nonneg`: the local Harnack
+  inequality $`u(x) \le 3^n \cdot u(y)` on $`\operatorname{ball}(c, r)`, for $`u` harmonic and
+  nonnegative on $`\operatorname{ball}(c, 4 \cdot r)`.
+* {forward}`IsCompact.harnack_inequality`: *Harnack's inequality* on a compact subset of a
   preconnected open set.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.2, Theorem 11.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.2, Theorem 11.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 2.5.
 -/
 
@@ -60,10 +66,12 @@ open Filter InnerProductSpace MeasureTheory Metric Module Set Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {u : E → ℝ} {x y c : E} {r s : ℝ}
 
-/-- **Nested balls compare the values of a nonnegative harmonic function.** If `u` is harmonic
-on a neighbourhood of `closedBall y s` and nonnegative on `ball y s`, and `closedBall x r` lies
-inside `closedBall y s` in the sense that `r + dist x y ≤ s`, then
-`u x ≤ (s / r) ^ n * u y`, where `n` is the dimension of `E`. -/
+/-- *Nested balls compare the values of a nonnegative harmonic function.* If {lean}`u` is harmonic
+on a neighbourhood of {lean}`closedBall y s` and nonnegative on {lean}`ball y s`, and
+{lean}`closedBall x r` lies inside {lean}`closedBall y s` in the sense that
+{lean}`r + dist x y ≤ s`, then $`u(x) \le (s / r)^n \cdot u(y)`, where $`n` is the dimension of
+{lean}`E`.
+-/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.le_div_pow_mul_of_nonneg
     (hu : HarmonicOnNhd u (closedBall y s)) (hnonneg : ∀ z ∈ ball y s, 0 ≤ u z) (hr : 0 < r)
     (hxy : r + dist x y ≤ s) :
@@ -87,9 +95,9 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.le_div_pow_mul_of_nonneg
   refine le_of_mul_le_mul_left ?_ hB
   nlinarith [hle]
 
-/-- **The local Harnack inequality.** If `u` is harmonic and nonnegative on `ball c (4 * r)`, then
-any two of its values on `ball c r` are within the factor `3 ^ n` of each other, where `n` is the
-dimension of `E`. -/
+/-- *The local Harnack inequality.* If {lean}`u` is harmonic and nonnegative on
+{lean}`ball c (4 * r)`, then any two of its values on {lean}`ball c r` are within the factor $`3^n`
+of each other, where $`n` is the dimension of {lean}`E`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.le_three_pow_mul_of_nonneg
     (hu : HarmonicOnNhd u (ball c (4 * r))) (hnonneg : ∀ z ∈ ball c (4 * r), 0 ≤ u z)
     (hx : x ∈ ball c r) (hy : y ∈ ball c r) :
@@ -103,10 +111,10 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.le_three_pow_mul_of_nonneg
     (fun z hz ↦ hnonneg z (hsub (ball_subset_closedBall hz))) hr hxy
   rwa [mul_div_cancel_right₀ 3 hr.ne'] at this
 
-/-- **Harnack's inequality.** Let `K` be a compact subset of a preconnected open set `U`. There
-is a constant `C`, depending only on `K` and `U`, such that every function `u` harmonic and
-nonnegative on `U` satisfies `u x ≤ C * u y` for all `x, y ∈ K`; that is,
-`sup_K u ≤ C * inf_K u`. -/
+/-- *Harnack's inequality.* Let {lean}`K` be a compact subset of a preconnected open set {lean}`U`.
+There is a constant $`C`, depending only on {lean}`K` and {lean}`U`, such that every function $`u`
+harmonic and nonnegative on {lean}`U` satisfies $`u(x) \le C \cdot u(y)` for all $`x, y \in K`; that
+is, $`\sup_K u \le C \cdot \inf_K u`. -/
 theorem _root_.IsCompact.harnack_inequality {K U : Set E} (hK : IsCompact K) (hU : IsOpen U)
     (hUc : IsPreconnected U) (hKU : K ⊆ U) :
     ∃ C, 0 ≤ C ∧ ∀ u : E → ℝ, HarmonicOnNhd u U → (∀ z ∈ U, 0 ≤ u z) →

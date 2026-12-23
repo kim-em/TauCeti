@@ -9,55 +9,67 @@ public import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Lp
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 import TauCeti.Analysis.Distribution.TestFunction.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray projection of a divergence
 
-Let `E` be a finite-dimensional real inner product space and `1 < p < ∞`. For a matrix field
-`F ∈ Lᵖ(E; E →L[ℝ] E)`, with divergence `(div F)ⱼ = ∑ₖ ∂ₖFⱼₖ` taken in the second index, the
-Leray projection and the pressure operator `Π` are related by
+Let $`E` be a finite-dimensional real inner product space and $`1 < p < \infty`. For a matrix field
+$`F \in L^p`, a function on $`E` whose values are continuous $`\mathbb{R}`-linear maps from $`E` to
+$`E`, with divergence $`(\operatorname{div} F)_j = \sum_k \partial_k F_{jk}` taken in the second
+index, the Leray projection and the pressure operator $`\Pi` are related by
 
-`ℙ div F = div F + ∇(ΠF)` in distributions.
+$`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)` in distributions.
 
-So the gradient part `(1 - ℙ) div F` of a divergence is the gradient `-∇(ΠF)`. This identity
-turns a weak formulation of the Navier–Stokes or Stokes equations against solenoidal test fields,
-with the nonlinearity `div (u ⊗ u)` or a force `div F`, into the equations in distributions with
-the pressure `Π(u ⊗ u)` or `-ΠF`.
+So the gradient part $`(1 - \mathbb{P}) \operatorname{div} F` of a divergence is the gradient
+$`-\nabla(\Pi F)`. This identity turns a weak formulation of the Navier–Stokes or Stokes equations
+against solenoidal test fields, with the nonlinearity $`\operatorname{div}(u \otimes u)` or a force
+$`\operatorname{div}(F)`, into the equations in distributions with the pressure $`\Pi(u \otimes u)`
+or $`-\Pi F`.
 
-The field `div F` is a distribution, so `ℙ div F` is understood through the commutation of `ℙ`
-with derivatives: it is `∑ₖ ∂ₖ ℙ(F eₖ)`, where `F eₖ` is the `k`-th column of `F`. Tested against
-a test vector field `φ`, the identity reads
+The field $`\operatorname{div}(F)` is a distribution, so $`\mathbb{P} \operatorname{div} F` is
+understood through the commutation of $`\mathbb{P}` with derivatives: it is
+$`\sum_k \partial_k \mathbb{P}(F e_k)`, where $`F e_k` is the $`k`-th column of $`F`. Tested against
+a test vector field $`\varphi`, the identity reads
 
-`∑ₖ ∫ ⟪∂ₖφ, ℙ(F eₖ)⟫ = ∑ₖ ∫ ⟪∂ₖφ, F eₖ⟫ + ∫ div φ · ΠF`
+$`\sum_k \int \langle \partial_k \varphi, \mathbb{P}(F e_k) \rangle = \sum_k \int \langle \partial_k \varphi, F e_k \rangle + \int \operatorname{div} \varphi \cdot \Pi F`
 
-(`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`). When `F` has a weak derivative in
-`Lᵖ`, the divergence `div F` lies in `Lᵖ`, and the identity says that `ΠF` has the weak gradient
-`ℙ div F - div F` (`TauCeti.hasWeakFDerivOn_pressureOperator`).
+({forward}`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`). When $`F` has a weak
+derivative in $`L^p`, the divergence $`\operatorname{div}(F)` lies in $`L^p`, and the identity says
+that $`\Pi F` has the weak gradient $`\mathbb{P} \operatorname{div} F - \operatorname{div} F`
+({forward}`TauCeti.hasWeakFDerivOn_pressureOperator`).
 
 ## The argument
 
-The pressure operator commutes with weak derivatives, so for weakly differentiable `F` the
-derivative `∂_v ΠF` is `Π(∂_v F)`. By the formula `⟪v, ℙu⟫ = ⟪v, u⟫ + Π(v ⊗ u)` for the Leray
-projection, the claim `∂_v ΠF = ⟪v, ℙ div F - div F⟫` is therefore `Π(∂_v F) = Π(v ⊗ div F)`.
-Both sides lie in `Lᵖ`, and both solve the Poisson equation `-Δq = ∂_v ∂ⱼ∂ₖFⱼₖ`, so in positive
-dimension they agree by the uniqueness of `Lᵖ` solutions of the Poisson equation. (In dimension
-zero, where constants lie in `Lᵖ` and are harmonic, there is nothing to prove: the space `E` is
-trivial, so every matrix field vanishes.) The tested identity follows for
-weakly differentiable `F` by integrating by parts, and for every `F ∈ Lᵖ` by density, since both
-sides are continuous in `F`.
+The pressure operator commutes with weak derivatives, so for weakly differentiable $`F` the
+derivative $`\partial_v \Pi F` is $`\Pi(\partial_v F)`. By the formula
+$`\langle v, \mathbb{P} u \rangle = \langle v, u \rangle + \Pi(v \otimes u)` for the Leray
+projection, the claim
+$`\partial_v \Pi F = \langle v, \mathbb{P} \operatorname{div} F - \operatorname{div} F \rangle` is
+therefore $`\Pi(\partial_v F) = \Pi(v \otimes \operatorname{div} F)`. Both sides lie in $`L^p`, and
+both solve the Poisson equation $`-\Delta q = \partial_v \partial_j \partial_k F_{jk}`, so in
+positive dimension they agree by the uniqueness of $`L^p` solutions of the Poisson equation. (In
+dimension zero, where constants lie in $`L^p` and are harmonic, there is nothing to prove: the space
+$`E` is trivial, so every matrix field vanishes.) The tested identity follows for weakly
+differentiable $`F` by integrating by parts, and for every $`F \in L^p` by density, since both sides
+are continuous in $`F`.
 
 ## Main declarations
 
-* `TauCeti.hasWeakFDerivOn_pressureOperator`: for weakly differentiable `F`,
-  `∇(ΠF) = ℙ div F - div F`.
-* `TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`: `ℙ div F = div F + ∇(ΠF)` in
-  distributions, for every `F ∈ Lᵖ`.
-* `TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp_smul_eq_zero`: the check
-  `ℙ div (f · 1) = 0`; the divergence of the matrix field `f · 1` is the gradient `∇f`.
+* {forward}`TauCeti.hasWeakFDerivOn_pressureOperator`: for weakly differentiable $`F`,
+  $`\nabla(\Pi F) = \mathbb{P} \operatorname{div} F - \operatorname{div} F`.
+* {forward}`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`:
+  $`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)` in distributions, for
+  every $`F \in L^p`.
+* {forward}`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp_smul_eq_zero`: the check
+  $`\mathbb{P} \operatorname{div}(f \cdot 1) = 0`; the divergence of the matrix field $`f \cdot 1`
+  is the gradient $`\nabla f`.
 
 ## References
 
-* T. Tao, *254A, Notes 2: Weak solutions of the Navier–Stokes equations*, 2018, the weak
+* T. Tao, _254A, Notes 2: Weak solutions of the Navier–Stokes equations_, 2018, the weak
   formulation of the Navier–Stokes equations through the Leray projection.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
@@ -78,10 +90,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The weak gradient of the pressure -/
 
-/-- **The pressure of a weakly differentiable matrix field.** Let `F ∈ Lᵖ`, `1 < p < ∞`, have
-weak derivatives `F' k ∈ Lᵖ` in the directions `eₖ` of an orthonormal basis, and let `g ∈ Lᵖ` be
-its divergence, `g = ∑ₖ F' k eₖ`. Then `ΠF` is weakly differentiable with weak gradient
-`ℙg - g`: that is, `ℙ div F = div F + ∇(ΠF)`. -/
+/-- *The pressure of a weakly differentiable matrix field.* Let $`F \in L^p`, $`1 < p < \infty`,
+have weak derivatives $`F' k \in L^p` in the directions $`e_k` of an orthonormal basis, and let
+$`g \in L^p` be its divergence, $`g = \sum_k F'(k)\, e_k`. Then $`\Pi F` is weakly differentiable
+with weak gradient $`\mathbb{P} g - g`: that is,
+$`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)`. -/
 theorem hasWeakFDerivOn_pressureOperator (hp₁ : 1 < p) (hp : p ≠ ∞)
     (b : OrthonormalBasis ι ℝ E) {F : Lp (E →L[ℝ] E) p (volume : Measure E)}
     {F' : ι → Lp (E →L[ℝ] E) p (volume : Measure E)}
@@ -116,8 +129,8 @@ theorem hasWeakFDerivOn_pressureOperator (hp₁ : 1 < p) (hp : p ≠ ∞)
 
 /-! ### The Leray projection of a divergence -/
 
-/-- The identity `ℙ div F = div F + ∇(ΠF)` for weakly differentiable `F`, tested against a test
-vector field. -/
+/-- The identity $`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)` for
+weakly differentiable {lean}`F`, tested against a test vector field. -/
 private theorem sum_integral_inner_lineDerivOp_lerayProjectionLp_of_hasWeakLineDerivOn
     (hp₁ : 1 < p) (hp : p ≠ ∞) (b : OrthonormalBasis ι ℝ E)
     {F : Lp (E →L[ℝ] E) p (volume : Measure E)} {F' : ι → Lp (E →L[ℝ] E) p (volume : Measure E)}
@@ -166,10 +179,13 @@ private theorem sum_integral_inner_lineDerivOp_lerayProjectionLp_of_hasWeakLineD
   simp only [Finset.sum_neg_distrib, ← map_sum, map_sub, g]
   ring
 
-/-- **The Leray projection of a divergence**: `ℙ div F = div F + ∇(ΠF)` in distributions, for
-every matrix field `F ∈ Lᵖ`, `1 < p < ∞`. Here `ℙ div F` is `∑ₖ ∂ₖ ℙ(F eₖ)` in an orthonormal
-basis `eₖ`, where `F eₖ` is the `k`-th column of `F`. Tested against a test vector field `φ`, the
-identity reads `∑ₖ ∫ ⟪∂ₖφ, ℙ(F eₖ)⟫ = ∑ₖ ∫ ⟪∂ₖφ, F eₖ⟫ + ∫ div φ · ΠF`. -/
+/-- *The Leray projection of a divergence*:
+$`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)` in distributions, for
+every matrix field $`F \in L^p`, $`1 < p < \infty`. Here $`\mathbb{P} \operatorname{div} F` is
+$`\sum_k \partial_k \mathbb{P}(F e_k)` in an orthonormal basis $`e_k`, where $`F e_k` is the $`k`-th
+column of {lean}`F`. Tested against a test vector field {lean}`φ`, the identity reads
+$`\sum_k \int \langle \partial_k \varphi, \mathbb{P}(F e_k) \rangle = \sum_k \int \langle \partial_k \varphi, F e_k \rangle + \int \operatorname{div} \varphi \cdot \Pi F`.
+-/
 theorem sum_integral_inner_lineDerivOp_lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞)
     (b : OrthonormalBasis ι ℝ E) (F : Lp (E →L[ℝ] E) p (volume : Measure E))
     (φ : 𝓓((⊤ : Opens E), E)) :
@@ -218,11 +234,13 @@ theorem sum_integral_inner_lineDerivOp_lerayProjectionLp (hp₁ : 1 < p) (hp : p
   rw [hL, hR]
   exact sum_integral_inner_lineDerivOp_lerayProjectionLp_of_hasWeakLineDerivOn hp₁ hp b hdT φ
 
-/-- **The Leray projection of the divergence of `f · 1` vanishes.** The divergence of the matrix
-field `f · 1`, a scalar `f ∈ Lᵖ` times the identity, is the gradient `∇f`, and `ℙ div (f · 1) = 0`:
-in an orthonormal basis `eₖ`, `∑ₖ ∫ ⟪∂ₖφ, ℙ(f eₖ)⟫ = 0` for every test vector field `φ`. In
-`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp` this is the cancellation of
-`div (f · 1) = ∇f` against `∇Π(f · 1) = -∇f`. -/
+/-- *The Leray projection of the divergence of $`f \cdot 1` vanishes.* The divergence of the matrix
+field $`f \cdot 1`, a scalar $`f \in L^p` times the identity, is the gradient $`\nabla f`, and
+$`\mathbb{P} \operatorname{div}(f \cdot 1) = 0`: in an orthonormal basis $`e_k`,
+$`\sum_k \int \langle \partial_k \varphi, \mathbb{P}(f e_k) \rangle = 0` for every test vector field
+{lean}`φ`. In {name}`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp` this is the
+cancellation of $`\operatorname{div}(f \cdot 1) = \nabla f` against
+$`\nabla\Pi(f \cdot 1) = -\nabla f`. -/
 theorem sum_integral_inner_lineDerivOp_lerayProjectionLp_smul_eq_zero (hp₁ : 1 < p)
     (hp : p ≠ ∞) (b : OrthonormalBasis ι ℝ E) (f : Lp ℝ p (volume : Measure E))
     (φ : 𝓓((⊤ : Opens E), E)) :

@@ -10,37 +10,42 @@ public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The far field of a planar Biot–Savart velocity
 
-In an oriented Euclidean plane with Biot–Savart kernel `K x = J x / (2π ‖x‖²)`
-(`Orientation.biotSavartKernel`), let `ω` be an integrable vorticity supported in the closed ball
-of radius `R` about the origin, and let `u = ω ⋆ K` be its velocity. Far from the support, `u`
-looks like the field of a point vortex of strength `∫ ω`: for `‖x‖ ≥ 2R`,
+In an oriented Euclidean plane with Biot–Savart kernel $`K(x) = J(x) / (2\pi \|x\|^2)`
+({name}`Orientation.biotSavartKernel`), let $`\omega` be an integrable vorticity supported in the
+closed ball of radius $`R` about the origin, and let $`u = \omega \star K` be its velocity. Far from
+the support, $`u` looks like the field of a point vortex of strength $`\int \omega`: for
+$`\|x\| \ge 2R`,
 
-`‖u x - (∫ ω) K x‖ ≤ R ‖ω‖₁ / (π ‖x‖²)`.
+$`\|u(x) - (\int \omega) K(x)\| \le R \|\omega\|_1 / (\pi \|x\|^2)`.
 
-Since `‖K x‖ = 1 / (2π ‖x‖)` and `x ↦ ‖x‖⁻¹` is not square integrable near infinity in the plane,
-while `x ↦ ‖x‖⁻²` is, the velocity of a bounded compactly supported vorticity has finite energy
-exactly when the total vorticity vanishes.
+Since $`\|K x\| = 1 / (2\pi \|x\|)` and $`x \mapsto \|x\|^{-1}` is not square integrable near
+infinity in the plane, while $`x \mapsto \|x\|^{-2}` is, the velocity of a bounded compactly
+supported vorticity has finite energy exactly when the total vorticity vanishes.
 
 ## Main results
 
-* `Orientation.norm_convolution_biotSavartKernel_sub_integral_smul_le`: the quantitative far-field
-  bound above.
-* `Orientation.isBigO_convolution_biotSavartKernel_sub_integral_smul`: for compactly supported
-  integrable `ω`, `u x - (∫ ω) K x = O(‖x‖⁻²)` as `‖x‖ → ∞`.
-* `Orientation.not_memLp_restrict_compl_closedBall_smul_biotSavartKernel`: a point vortex of
-  nonzero strength has infinite energy outside every ball.
-* `Orientation.integral_eq_zero_of_memLp_convolution_biotSavartKernel`: if `u` is square
-  integrable, then `∫ ω = 0`.
-* `Orientation.memLp_convolution_biotSavartKernel_iff`: for bounded compactly supported `ω`,
-  `u ∈ L²` if and only if `∫ ω = 0`.
+* {forward}`Orientation.norm_convolution_biotSavartKernel_sub_integral_smul_le`: the quantitative
+  far-field bound above.
+* {forward}`Orientation.isBigO_convolution_biotSavartKernel_sub_integral_smul`: for compactly
+  supported integrable $`\omega`, $`u(x) - (\int \omega) K(x) = O(\|x\|^{-2})` as
+  $`\|x\| \to \infty`.
+* {forward}`Orientation.not_memLp_restrict_compl_closedBall_smul_biotSavartKernel`: a point vortex
+  of nonzero strength has infinite energy outside every ball.
+* {forward}`Orientation.integral_eq_zero_of_memLp_convolution_biotSavartKernel`: if $`u` is square
+  integrable, then $`\int \omega = 0`.
+* {forward}`Orientation.memLp_convolution_biotSavartKernel_iff`: for bounded compactly supported
+  $`\omega`, $`u \in L^2` if and only if $`\int \omega = 0`.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press (2002), Proposition 2.1.
 -/
 
@@ -60,8 +65,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {ω : E → ℝ} {R M : ℝ}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For `y` in the support of `ω` and `‖x‖ ≥ 2R`, the kernel `K (x - y)` differs from `K x` by
-at most `R / (π ‖x‖²)`. -/
+/-- For {lean}`y` in the support of {lean}`ω` and $`\|x\| \ge 2R`, the kernel $`K(x - y)` differs
+from $`K(x)` by at most $`R / (\pi \|x\|^2)`. -/
 private lemma norm_smul_biotSavartKernel_sub_le (hsupp : support ω ⊆ closedBall 0 R) {x : E}
     (hx : 2 * R ≤ ‖x‖) (y : E) :
     ‖ω y • (o.biotSavartKernel (x - y) - o.biotSavartKernel x)‖ ≤
@@ -77,10 +82,10 @@ private lemma norm_smul_biotSavartKernel_sub_le (hsupp : support ω ⊆ closedBa
   gcongr
   exact h.trans (by gcongr)
 
-/-- **The far field of a planar Biot–Savart velocity.** Let `ω` be integrable and supported in
-the closed ball of radius `R` about the origin. For `‖x‖ ≥ 2R`, the velocity `u = ω ⋆ K` differs
-from the field `(∫ ω) K x` of a point vortex of the same total vorticity by at most
-`R ‖ω‖₁ / (π ‖x‖²)`. -/
+/-- *The far field of a planar Biot–Savart velocity.* Let {lean}`ω` be integrable and supported in
+the closed ball of radius {lean}`R` about the origin. For $`\|x\| \ge 2R`, the velocity
+$`u = \omega \star K` differs from the field $`(\int \omega) K(x)` of a point vortex of the same
+total vorticity by at most $`R \|\omega\|_1 / (\pi \|x\|^2)`. -/
 theorem norm_convolution_biotSavartKernel_sub_integral_smul_le (hω : Integrable ω)
     (hsupp : support ω ⊆ closedBall 0 R) {x : E} (hx : 2 * R ≤ ‖x‖) :
     ‖(ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x - (∫ y, ω y) • o.biotSavartKernel x‖ ≤
@@ -101,8 +106,9 @@ theorem norm_convolution_biotSavartKernel_sub_integral_smul_le (hω : Integrable
   exact norm_integral_le_of_norm_le (hω.norm.const_mul _)
     (.of_forall (o.norm_smul_biotSavartKernel_sub_le hsupp hx))
 
-/-- For a compactly supported integrable vorticity `ω`, the velocity `u = ω ⋆ K` is the field of a
-point vortex of strength `∫ ω` up to `O(‖x‖⁻²)` as `‖x‖ → ∞`. -/
+/-- For a compactly supported integrable vorticity {lean}`ω`, the velocity $`u = \omega \star K` is
+the field of a point vortex of strength $`\int \omega` up to $`O(\|x\|^{-2})` as
+$`\|x\| \to \infty`. -/
 theorem isBigO_convolution_biotSavartKernel_sub_integral_smul (hω : Integrable ω)
     (hc : HasCompactSupport ω) :
     (fun x ↦ (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x - (∫ y, ω y) • o.biotSavartKernel x)
@@ -114,9 +120,9 @@ theorem isBigO_convolution_biotSavartKernel_sub_integral_smul (hω : Integrable 
   refine (o.norm_convolution_biotSavartKernel_sub_integral_smul_le hω hsupp hx).trans_eq ?_
   rw [norm_inv, norm_pow, norm_norm, div_mul_eq_div_div, div_eq_mul_inv _ (‖x‖ ^ 2)]
 
-/-- A compactly supported integrable vorticity lies in a ball of some radius `R ≥ 1`, and for
-`‖x‖ ≥ 2R` its velocity differs from the point vortex by at most a multiple of `(1 + ‖x‖)⁻²`, a
-function that is square integrable in the plane. -/
+/-- A compactly supported integrable vorticity lies in a ball of some radius $`R \ge 1`, and for
+$`\|x\| \ge 2R` its velocity differs from the point vortex by at most a multiple of
+$`(1 + \|x\|)^{-2}`, a function that is square integrable in the plane. -/
 private lemma exists_norm_convolution_biotSavartKernel_sub_integral_smul_le (hω : Integrable ω)
     (hc : HasCompactSupport ω) :
     ∃ R, 1 ≤ R ∧ ∀ x : E, 2 * R ≤ ‖x‖ →
@@ -134,10 +140,10 @@ private lemma exists_norm_convolution_biotSavartKernel_sub_integral_smul_le (hω
         nlinarith
     _ = 4 * R * (∫ y, ‖ω y‖) / π * ((1 + ‖x‖) ^ 2)⁻¹ := by rw [inv_div]; ring
 
-/-- **A point vortex has infinite energy near infinity.** For `c ≠ 0`, the velocity `c K` of a
-point vortex of strength `c` is not square integrable outside any closed ball about the origin, for
-any additive Haar measure: its energy density `c² / (4π² ‖x‖²)` is not integrable at infinity in
-the plane. -/
+/-- *A point vortex has infinite energy near infinity.* For $`c \ne 0`, the velocity $`c K` of a
+point vortex of strength {lean}`c` is not square integrable outside any closed ball about the
+origin, for any additive Haar measure: its energy density $`c^2 / (4\pi^2 \|x\|^2)` is not
+integrable at infinity in the plane. -/
 theorem not_memLp_restrict_compl_closedBall_smul_biotSavartKernel {μ : Measure E}
     [μ.IsAddHaarMeasure] {c : ℝ} (hc : c ≠ 0) (ρ : ℝ) :
     ¬ MemLp (fun x ↦ c • o.biotSavartKernel x) 2 (μ.restrict (closedBall 0 ρ)ᶜ) := by
@@ -161,9 +167,10 @@ theorem not_memLp_restrict_compl_closedBall_smul_biotSavartKernel {μ : Measure 
   rw [(Fact.out : Module.finrank ℝ E = 2)] at h
   norm_num at h
 
-/-- **A finite-energy Biot–Savart velocity has zero total vorticity.** If `ω` is integrable and
-compactly supported and its velocity `ω ⋆ K` is square integrable for some additive Haar measure,
-then `∫ ω = 0`: otherwise the velocity decays only like `|∫ ω| / (2π ‖x‖)`. -/
+/-- *A finite-energy Biot–Savart velocity has zero total vorticity.* If {lean}`ω` is integrable and
+compactly supported and its velocity $`\omega \star K` is square integrable for some additive Haar
+measure, then $`\int \omega = 0`: otherwise the velocity decays only like
+$`|\int \omega| / (2\pi \|x\|)`. -/
 theorem integral_eq_zero_of_memLp_convolution_biotSavartKernel {μ : Measure E}
     [μ.IsAddHaarMeasure] (hω : Integrable ω) (hc : HasCompactSupport ω)
     (hu : MemLp (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) 2 μ) : ∫ y, ω y = 0 := by
@@ -187,9 +194,10 @@ theorem integral_eq_zero_of_memLp_convolution_biotSavartKernel {μ : Measure E}
   exact o.not_memLp_restrict_compl_closedBall_smul_biotSavartKernel hc0 (2 * R)
     (((hu.restrict F).sub hdiff).ae_eq (.of_forall fun x ↦ by simp))
 
-/-- **A Biot–Savart velocity with zero total vorticity has finite energy.** If `ω` is integrable,
-bounded and compactly supported with `∫ ω = 0`, then its velocity `ω ⋆ K` is square integrable for
-every additive Haar measure: it is bounded, and it is `O(‖x‖⁻²)` at infinity. -/
+/-- *A Biot–Savart velocity with zero total vorticity has finite energy.* If {lean}`ω` is
+integrable, bounded and compactly supported with $`\int \omega = 0`, then its velocity
+$`\omega \star K` is square integrable for every additive Haar measure: it is bounded, and it is
+$`O(\|x\|^{-2})` at infinity. -/
 theorem memLp_convolution_biotSavartKernel_of_integral_eq_zero {μ : Measure E}
     [μ.IsAddHaarMeasure] (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M) (hc : HasCompactSupport ω)
     (h0 : ∫ y, ω y = 0) : MemLp (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) 2 μ := by
@@ -215,10 +223,10 @@ theorem memLp_convolution_biotSavartKernel_of_integral_eq_zero {μ : Measure E}
     have hA : 0 ≤ 4 * R * A / π := by positivity
     nlinarith [o.norm_convolution_biotSavartKernel_le hω hM x]
 
-/-- **The planar velocity of a bounded compactly supported vorticity has finite energy exactly
-when the total vorticity vanishes.** For `ω` integrable, bounded and compactly supported, its
-velocity `ω ⋆ K` is square integrable, for any additive Haar measure, if and only if
-`∫ ω = 0`. -/
+/-- *The planar velocity of a bounded compactly supported vorticity has finite energy exactly
+when the total vorticity vanishes.* For {lean}`ω` integrable, bounded and compactly supported, its
+velocity $`\omega \star K` is square integrable, for any additive Haar measure, if and only if
+$`\int \omega = 0`. -/
 theorem memLp_convolution_biotSavartKernel_iff {μ : Measure E} [μ.IsAddHaarMeasure]
     (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M) (hc : HasCompactSupport ω) :
     MemLp (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) 2 μ ↔ ∫ y, ω y = 0 :=

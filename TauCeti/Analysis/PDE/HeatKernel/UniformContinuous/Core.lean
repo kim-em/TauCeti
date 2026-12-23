@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Semigroups.Generator.Closed
 import TauCeti.Analysis.Semigroups.Generator.Invariance
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
 
+set_option doc.verso true
+
 /-!
 # A smooth core for the heat generator on bounded uniformly continuous functions
 
@@ -22,9 +24,9 @@ by distributional Laplacians.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (the diffusion semigroup).
-* L. C. Evans, *Partial Differential Equations*, Section 7.4.
+* L. C. Evans, _Partial Differential Equations_, Section 7.4.
 -/
 
 public section

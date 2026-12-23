@@ -9,52 +9,69 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Basic
 public import TauCeti.Analysis.PDE.Parabolic.Holder.One
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded parabolic Hölder spaces of order at most two
 
-The general parabolic Hölder scale `ParabolicCkHolderSpace k α E F hab` exists at every order
-`k : ℕ` on a nondegenerate closed slab `E × [a, b]`, storing continuous multilinear mixed
-derivatives `D_t^r D_x^m u` for `2 r + m ≤ k` together with `α`-Hölder top-order fields
-(`2 r + m = k`) and uniform `(1 + α) / 2`-Hölder time slices one order below (`2 r + m = k - 1`).
-At orders `k = 0`, `k = 1` and `k = 2`, the low-order spaces `HolderSpace α (slab a b) F`,
-`ParabolicC1HolderSpace α E F a b` and `ParabolicC2HolderSpace α E F hab` describe the same
-functions using curried Fréchet derivatives.
+The general parabolic Hölder scale $`\operatorname{ParabolicCkHolderSpace}(k, \alpha, E, F, hab)`
+exists at every order $`k : \mathbb{N}` on a nondegenerate closed slab $`E \times [a, b]`, storing
+continuous multilinear mixed derivatives $`D_t^r D_x^m u` for $`2 r + m \le k` together with
+$`\alpha`-Hölder top-order fields ($`2 r + m = k`) and uniform $`(1 + \alpha) / 2`-Hölder time
+slices one order below ($`2 r + m = k - 1`). At orders $`k = 0`, $`k = 1` and $`k = 2`, the
+low-order spaces $`\operatorname{HolderSpace}(\alpha, \operatorname{slab}(a, b), F)`,
+$`\operatorname{ParabolicC1HolderSpace}(\alpha, E, F, a, b)` and
+$`\operatorname{ParabolicC2HolderSpace}(\alpha, E, F, hab)` describe the same functions using
+curried Fréchet derivatives.
 
-This file constructs the continuous linear equivalences between `ParabolicCkHolderSpace k` for
-`k ≤ 2` and these three low-order spaces, preserving the underlying function and all recorded
-derivative fields, and proves the exact norm identities and norm-equivalence bounds:
+This file constructs the continuous linear equivalences between
+{forward_lean (ns := TauCeti.ParabolicCkHolderSpace)}`ParabolicCkHolderSpace k` for $`k \le 2` and
+these three low-order spaces, preserving the underlying function and all recorded derivative fields,
+and proves the exact norm identities and norm-equivalence bounds:
 
-* At order `k = 0`, `ParabolicCkHolderSpace 0` counts `‖u‖_∞` in both the `(0, 0)` bounded field
-  and the `(0, 0)` Hölder field: `‖f‖ = ‖valueL f‖ + ‖equivHolderSpace f‖`, giving sharp bounds
-  `‖equivHolderSpace f‖ ≤ ‖f‖ ≤ 2 * ‖equivHolderSpace f‖` (attained at `2` on nonzero constants).
-* At order `k = 1`, `ParabolicCkHolderSpace 1` records `(0, 1)` both as a bounded field and as a
-  Hölder field while matching the `(0, 0)` time-slice norm:
-  `‖f‖ = ‖equivParabolicC1HolderSpace f‖ + ‖spatialFDerivBCF f‖`. Comparing the time-slice norm
-  with `‖u‖_∞ + [u]_{t,(1+α)/2}` gives sharp bounds `1` and `2` against
-  `ParabolicC1HolderSpace.fullNorm` (attained at `2` on nonzero constants), and hence bounds `1`
-  and `2` against the Banach norm `‖equivParabolicC1HolderSpace f‖` (where `1` is attained on
-  nonzero spatially constant maps, while the upper bound `2` is not sharp).
-* At order `k = 2`, `ParabolicCkHolderSpace 2` adds the `(0, 1)` gradient time slices and the
-  `(0, 2)` and `(1, 0)` supremum norms: `‖f‖ = ‖equivParabolicC2HolderSpace f‖ +
-  ‖timeSliceL 0 1 f‖ + ‖mixedDerivL 0 2 f‖ + ‖mixedDerivL 1 0 f‖`. Controlling the temporal
-  `(1 + α) / 2`-seminorm of `D_x u` via `ParabolicC2HolderSpace.timeEHolderNorm_spatialFDeriv_le`
-  yields sharp bounds `1` and `2` against both the reduced norm and
-  `ParabolicC2HolderSpace.fullNorm` (approached at `2` on `u(x, t) = t - a` as `b → a⁺`).
+* At order $`k = 0`, {forward_lean (ns := TauCeti.ParabolicCkHolderSpace)}`ParabolicCkHolderSpace 0`
+  counts $`\|u\|_{\infty}` in both the $`(0, 0)` bounded field and the $`(0, 0)` Hölder field:
+  $`\|f\| = \|\operatorname{valueL}(f)\| + \|\operatorname{equivHolderSpace}(f)\|`, giving sharp
+  bounds
+  $`\|\operatorname{equivHolderSpace}(f)\| \le \|f\| \le 2 \|\operatorname{equivHolderSpace}(f)\|`
+  (attained at $`2` on nonzero constants).
+* At order $`k = 1`, {forward_lean (ns := TauCeti.ParabolicCkHolderSpace)}`ParabolicCkHolderSpace 1`
+  records $`(0, 1)` both as a bounded field and as a Hölder field while matching the $`(0, 0)`
+  time-slice norm:
+  $`\|f\| = \|\operatorname{equivParabolicC1HolderSpace}(f)\| + \|\operatorname{spatialFDerivBCF}(f)\|`.
+  Comparing the time-slice norm with $`\|u\|_{\infty} + [u]_{t,(1+\alpha)/2}` gives sharp bounds
+  $`1` and $`2` against
+  {name (full := TauCeti.ParabolicC1HolderSpace.fullNorm)}`ParabolicC1HolderSpace.fullNorm`
+  (attained at $`2` on nonzero constants), and hence bounds $`1` and $`2` against the Banach norm
+  $`\|\operatorname{equivParabolicC1HolderSpace}(f)\|` (where $`1` is attained on nonzero spatially
+  constant maps, while the upper bound $`2` is not sharp).
+* At order $`k = 2`, {forward_lean (ns := TauCeti.ParabolicCkHolderSpace)}`ParabolicCkHolderSpace 2`
+  adds the $`(0, 1)` gradient time slices and the $`(0, 2)` and $`(1, 0)` supremum norms:
+  $`\|f\| = \|\operatorname{equivParabolicC2HolderSpace}(f)\| + \|\operatorname{timeSliceL}(0, 1, f)\| + \|\operatorname{mixedDerivL}(0, 2, f)\| + \|\operatorname{mixedDerivL}(1, 0, f)\|`.
+  Controlling the temporal $`(1 + \alpha) / 2`-seminorm of $`D_x u` via
+  {name (full := TauCeti.ParabolicC2HolderSpace.timeEHolderNorm_spatialFDeriv_le)}`ParabolicC2HolderSpace.timeEHolderNorm_spatialFDeriv_le`
+  yields sharp bounds $`1` and $`2` against both the reduced norm and
+  {name (full := TauCeti.ParabolicC2HolderSpace.fullNorm)}`ParabolicC2HolderSpace.fullNorm`
+  (approached at $`2` on $`u(x, t) = t - a` as $`b \to a^+`).
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.equivHolderSpace`: continuous linear equivalence
-  `ParabolicCkHolderSpace 0 α E F hab ≃L[ℝ] HolderSpace α (slab (E := E) a b) F`.
-* `TauCeti.ParabolicCkHolderSpace.equivParabolicC1HolderSpace`: continuous linear equivalence
-  `ParabolicCkHolderSpace 1 α E F hab ≃L[ℝ] ParabolicC1HolderSpace α E F a b`.
-* `TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace`: continuous linear equivalence
-  `ParabolicCkHolderSpace 2 α E F hab ≃L[ℝ] ParabolicC2HolderSpace α E F hab`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.equivHolderSpace`: continuous linear equivalence from
+  $`\operatorname{ParabolicCkHolderSpace}(0, \alpha, E, F, hab)` to
+  $`\operatorname{HolderSpace}(\alpha, \operatorname{slab}(a, b), F)` over $`\mathbb{R}`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.equivParabolicC1HolderSpace`: continuous linear
+  equivalence from $`\operatorname{ParabolicCkHolderSpace}(1, \alpha, E, F, hab)` to
+  $`\operatorname{ParabolicC1HolderSpace}(\alpha, E, F, a, b)` over $`\mathbb{R}`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace`: continuous linear
+  equivalence from $`\operatorname{ParabolicCkHolderSpace}(2, \alpha, E, F, hab)` to
+  $`\operatorname{ParabolicC2HolderSpace}(\alpha, E, F, hab)` over $`\mathbb{R}`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -190,10 +207,10 @@ private theorem norm_ofHolderSpace_le (g : HolderSpace α (slab (E := E) a b) F)
     HolderSpace.ext fun p ↦ by rw [toHolderSpace_apply, ofHolderSpace_apply]
   simpa only [hg] using norm_le_two_mul_toHolderSpace (ofHolderSpace (hab := hab) g)
 
-/-- Bounded parabolic Hölder maps of order zero are the bounded parabolically `α`-Hölder maps on
-the slab. The equivalence preserves the underlying map, with exact norm relation
-`ParabolicCkHolderSpace.norm_eq_norm_valueL_add_norm_equivHolderSpace` and sharp constants `1` and
-`2`. -/
+/-- Bounded parabolic Hölder maps of order zero are the bounded parabolically {lean}`α`-Hölder maps
+on the slab. The equivalence preserves the underlying map, with exact norm relation
+{forward}`ParabolicCkHolderSpace.norm_eq_norm_valueL_add_norm_equivHolderSpace` and sharp constants
+$`1` and $`2`. -/
 def equivHolderSpace :
     ParabolicCkHolderSpace 0 α E F hab ≃L[ℝ] HolderSpace α (slab (E := E) a b) F :=
   LinearEquiv.toContinuousLinearEquivOfBounds
@@ -217,20 +234,21 @@ theorem coe_equivHolderSpace_symm (g : HolderSpace α (slab (E := E) a b) F) :
     ⇑((equivHolderSpace (hab := hab)).symm g) = g :=
   funext (ofHolderSpace_apply g)
 
-/-- The underlying bounded continuous function of `equivHolderSpace f` is `valueL f`. -/
+/-- The underlying bounded continuous function of {lean}`equivHolderSpace f` is {lean}`valueL f`. -/
 @[simp]
 theorem toBoundedContinuousFunction_equivHolderSpace (f : ParabolicCkHolderSpace 0 α E F hab) :
     (equivHolderSpace f).toBoundedContinuousFunction = valueL f :=
   toBoundedContinuousFunction_toHolderSpace f
 
-/-- The value field of `(equivHolderSpace).symm g` is `g.toBoundedContinuousFunction`. -/
+/-- The value field of {lean}`(equivHolderSpace).symm g` is {lean}`g.toBoundedContinuousFunction`.
+-/
 @[simp]
 theorem valueL_equivHolderSpace_symm (g : HolderSpace α (slab (E := E) a b) F) :
     valueL ((equivHolderSpace (hab := hab)).symm g) = g.toBoundedContinuousFunction :=
   DFunLike.ext _ _ fun p ↦ by simp
 
 /-- The field of the inverse identification with the parabolic Hölder space is the value, read as
-a `0`-multilinear map. -/
+a $`0`-multilinear map. -/
 @[simp]
 theorem mixedDerivL_equivHolderSpace_symm_apply (g : HolderSpace α (slab (E := E) a b) F)
     (p : slab (E := E) a b) :
@@ -239,23 +257,26 @@ theorem mixedDerivL_equivHolderSpace_symm_apply (g : HolderSpace α (slab (E := 
   ext v
   simp
 
-/-- At order zero, the `ParabolicCkHolderSpace` norm equals `‖valueL f‖ + ‖equivHolderSpace f‖`,
-counting the supremum norm twice and the parabolic `α`-Hölder seminorm once. -/
+/-- At order zero, the {name}`ParabolicCkHolderSpace` norm equals
+{lean}`‖valueL f‖ + ‖equivHolderSpace f‖`, counting the supremum norm twice and the parabolic
+{lean}`α`-Hölder seminorm once. -/
 theorem norm_eq_norm_valueL_add_norm_equivHolderSpace (f : ParabolicCkHolderSpace 0 α E F hab) :
     ‖f‖ = ‖valueL f‖ + ‖equivHolderSpace f‖ :=
   norm_eq_toHolderSpace f
 
-/-- The `HolderSpace` norm is bounded by the order-zero `ParabolicCkHolderSpace` norm. -/
+/-- The {name}`HolderSpace` norm is bounded by the order-zero {name}`ParabolicCkHolderSpace` norm.
+-/
 theorem norm_equivHolderSpace_le (f : ParabolicCkHolderSpace 0 α E F hab) :
     ‖equivHolderSpace f‖ ≤ ‖f‖ :=
   norm_toHolderSpace_le f
 
-/-- The order-zero `ParabolicCkHolderSpace` norm is at most twice the `HolderSpace` norm. -/
+/-- The order-zero {name}`ParabolicCkHolderSpace` norm is at most twice the {name}`HolderSpace`
+norm. -/
 theorem norm_le_two_mul_norm_equivHolderSpace (f : ParabolicCkHolderSpace 0 α E F hab) :
     ‖f‖ ≤ 2 * ‖equivHolderSpace f‖ :=
   norm_le_two_mul_toHolderSpace f
 
-/-- The inverse order-zero equivalence has norm bound `2`. -/
+/-- The inverse order-zero equivalence has norm bound $`2`. -/
 theorem norm_equivHolderSpace_symm_le (g : HolderSpace α (slab (E := E) a b) F) :
     ‖(equivHolderSpace (hab := hab)).symm g‖ ≤ 2 * ‖g‖ :=
   norm_ofHolderSpace_le g
@@ -403,11 +424,12 @@ private theorem norm_ofParabolicC1HolderSpace_le (g : ParabolicC1HolderSpace α 
       (ParabolicC1HolderSpace.fullNorm_le_norm_le (toParabolicC1HolderSpace f)).1 zero_le_two)
   rwa [hg] at h
 
-/-- Bounded parabolic Hölder maps of order one in `ParabolicCkHolderSpace` are the elements of
-`ParabolicC1HolderSpace`. The equivalence preserves the underlying map and spatial gradient, with
-exact norm identity `norm_eq_norm_equivParabolicC1HolderSpace_add_norm_spatialFDerivBCF`,
-norm-equivalence bounds `1` and `2` against the `ParabolicC1HolderSpace` Banach norm, and sharp
-bounds `1` and `2` against `ParabolicC1HolderSpace.fullNorm`. -/
+/-- Bounded parabolic Hölder maps of order one in {name}`ParabolicCkHolderSpace` are the elements of
+{name}`ParabolicC1HolderSpace`. The equivalence preserves the underlying map and spatial gradient,
+with exact norm identity
+{forward}`norm_eq_norm_equivParabolicC1HolderSpace_add_norm_spatialFDerivBCF`, norm-equivalence
+bounds $`1` and $`2` against the {name}`ParabolicC1HolderSpace` Banach norm, and sharp bounds $`1`
+and $`2` against {name}`ParabolicC1HolderSpace.fullNorm`. -/
 def equivParabolicC1HolderSpace :
     ParabolicCkHolderSpace 1 α E F hab ≃L[ℝ] ParabolicC1HolderSpace α E F a b :=
   LinearEquiv.toContinuousLinearEquivOfBounds
@@ -448,7 +470,8 @@ theorem valueL_equivParabolicC1HolderSpace_symm (g : ParabolicC1HolderSpace α E
     valueL ((equivParabolicC1HolderSpace (hab := hab)).symm g) = ParabolicC1HolderSpace.valueL g :=
   DFunLike.ext _ _ fun p ↦ by simp
 
-/-- The order-one equivalence maps `spatialFDerivBCF` to `ParabolicC1HolderSpace.spatialFDerivL`. -/
+/-- The order-one equivalence maps {name}`spatialFDerivBCF` to
+{name}`ParabolicC1HolderSpace.spatialFDerivL`. -/
 @[simp]
 theorem spatialFDerivL_equivParabolicC1HolderSpace_apply (f : ParabolicCkHolderSpace 1 α E F hab)
     (p : slab (E := E) a b) :
@@ -457,8 +480,8 @@ theorem spatialFDerivL_equivParabolicC1HolderSpace_apply (f : ParabolicCkHolderS
   rw [equivParabolicC1HolderSpace_eq, toParabolicC1HolderSpace,
     ParabolicC1HolderSpace.spatialFDerivL_mk, spatialFDerivHolder_apply]
 
-/-- Forgetting the Hölder bound on the gradient of `equivParabolicC1HolderSpace f` recovers
-`spatialFDerivBCF f`. -/
+/-- Forgetting the Hölder bound on the gradient of {lean}`equivParabolicC1HolderSpace f` recovers
+{lean}`spatialFDerivBCF f`. -/
 @[simp]
 theorem toBoundedContinuousFunction_spatialFDerivL_equivParabolicC1HolderSpace
     (f : ParabolicCkHolderSpace 1 α E F hab) :
@@ -468,8 +491,8 @@ theorem toBoundedContinuousFunction_spatialFDerivL_equivParabolicC1HolderSpace
     rw [HolderSpace.toBoundedContinuousFunction_apply,
       spatialFDerivL_equivParabolicC1HolderSpace_apply]
 
-/-- The curried gradient field of `(equivParabolicC1HolderSpace).symm g` is the underlying bounded
-continuous function of `ParabolicC1HolderSpace.spatialFDerivL g`. -/
+/-- The curried gradient field of {lean}`(equivParabolicC1HolderSpace).symm g` is the underlying
+bounded continuous function of {lean}`ParabolicC1HolderSpace.spatialFDerivL g`. -/
 @[simp]
 theorem spatialFDerivBCF_equivParabolicC1HolderSpace_symm (g : ParabolicC1HolderSpace α E F a b) :
     spatialFDerivBCF ((equivParabolicC1HolderSpace (hab := hab)).symm g) =
@@ -478,43 +501,48 @@ theorem spatialFDerivBCF_equivParabolicC1HolderSpace_symm (g : ParabolicC1Holder
     ((equivParabolicC1HolderSpace (hab := hab)).symm g)
   rwa [ContinuousLinearEquiv.apply_symm_apply, eq_comm] at h
 
-/-- The `ℓ^∞` norm of the family of Hölder time slices agrees across the order-one equivalence. -/
+/-- The $`\mathcal{l}^{\infty}` norm of the family of Hölder time slices agrees across the order-one
+equivalence. -/
 theorem norm_timeSliceL_equivParabolicC1HolderSpace (f : ParabolicCkHolderSpace 1 α E F hab) :
     ‖ParabolicC1HolderSpace.timeSliceL (equivParabolicC1HolderSpace f)‖ = ‖timeSliceL 0 0 f‖ := by
   rw [equivParabolicC1HolderSpace_eq]; exact norm_timeSliceL_toParabolicC1HolderSpace f
 
-/-- At order one, the `ParabolicCkHolderSpace` norm exceeds the `ParabolicC1HolderSpace` norm by
-the supremum norm of the spatial gradient. -/
+/-- At order one, the {name}`ParabolicCkHolderSpace` norm exceeds the {name}`ParabolicC1HolderSpace`
+norm by the supremum norm of the spatial gradient. -/
 theorem norm_eq_norm_equivParabolicC1HolderSpace_add_norm_spatialFDerivBCF
     (f : ParabolicCkHolderSpace 1 α E F hab) :
     ‖f‖ = ‖equivParabolicC1HolderSpace f‖ + ‖spatialFDerivBCF f‖ := by
   rw [equivParabolicC1HolderSpace_eq]; exact norm_eq_toParabolicC1HolderSpace f
 
-/-- The `ParabolicC1HolderSpace` norm is at most the order-one `ParabolicCkHolderSpace` norm. -/
+/-- The {name}`ParabolicC1HolderSpace` norm is at most the order-one {name}`ParabolicCkHolderSpace`
+norm. -/
 theorem norm_equivParabolicC1HolderSpace_le (f : ParabolicCkHolderSpace 1 α E F hab) :
     ‖equivParabolicC1HolderSpace f‖ ≤ ‖f‖ := by
   rw [equivParabolicC1HolderSpace_eq]; exact norm_toParabolicC1HolderSpace_le f
 
-/-- The full order-one parabolic norm is at most the `ParabolicCkHolderSpace 1` norm. -/
+/-- The full order-one parabolic norm is at most the {lean}`ParabolicCkHolderSpace 1` norm. -/
 theorem fullNorm_equivParabolicC1HolderSpace_le (f : ParabolicCkHolderSpace 1 α E F hab) :
     ParabolicC1HolderSpace.fullNorm (equivParabolicC1HolderSpace f) ≤ ‖f‖ :=
   (ParabolicC1HolderSpace.fullNorm_le_norm_le (equivParabolicC1HolderSpace f)).1.trans
     (norm_equivParabolicC1HolderSpace_le f)
 
-/-- The `ParabolicCkHolderSpace 1` norm is at most twice `ParabolicC1HolderSpace.fullNorm`. -/
+/-- The {lean}`ParabolicCkHolderSpace 1` norm is at most twice
+{name}`ParabolicC1HolderSpace.fullNorm`. -/
 theorem norm_le_two_mul_fullNorm_equivParabolicC1HolderSpace
     (f : ParabolicCkHolderSpace 1 α E F hab) :
     ‖f‖ ≤ 2 * ParabolicC1HolderSpace.fullNorm (equivParabolicC1HolderSpace f) := by
   rw [equivParabolicC1HolderSpace_eq]; exact norm_le_two_mul_fullNorm_toParabolicC1HolderSpace f
 
-/-- The `ParabolicCkHolderSpace 1` norm is at most twice the `ParabolicC1HolderSpace` norm. -/
+/-- The {lean}`ParabolicCkHolderSpace 1` norm is at most twice the {name}`ParabolicC1HolderSpace`
+norm. -/
 theorem norm_le_two_mul_norm_equivParabolicC1HolderSpace (f : ParabolicCkHolderSpace 1 α E F hab) :
     ‖f‖ ≤ 2 * ‖equivParabolicC1HolderSpace f‖ :=
   (norm_le_two_mul_fullNorm_equivParabolicC1HolderSpace f).trans
     (mul_le_mul_of_nonneg_left
       (ParabolicC1HolderSpace.fullNorm_le_norm_le (equivParabolicC1HolderSpace f)).1 zero_le_two)
 
-/-- The inverse order-one equivalence has norm bound `2` against `ParabolicC1HolderSpace.fullNorm`.
+/-- The inverse order-one equivalence has norm bound $`2` against
+{name}`ParabolicC1HolderSpace.fullNorm`.
 -/
 theorem norm_equivParabolicC1HolderSpace_symm_le_two_mul_fullNorm
     (g : ParabolicC1HolderSpace α E F a b) :
@@ -524,7 +552,7 @@ theorem norm_equivParabolicC1HolderSpace_symm_le_two_mul_fullNorm
     norm_le_two_mul_fullNorm_equivParabolicC1HolderSpace
       ((equivParabolicC1HolderSpace (hab := hab)).symm g)
 
-/-- The inverse order-one equivalence has norm bound `2`. -/
+/-- The inverse order-one equivalence has norm bound $`2`. -/
 theorem norm_equivParabolicC1HolderSpace_symm_le (g : ParabolicC1HolderSpace α E F a b) :
     ‖(equivParabolicC1HolderSpace (hab := hab)).symm g‖ ≤ 2 * ‖g‖ :=
   norm_ofParabolicC1HolderSpace_le g
@@ -784,10 +812,10 @@ private theorem norm_ofParabolicC2HolderSpace_le (g : ParabolicC2HolderSpace α 
       rw [toParabolicC2HolderSpace_apply, ofParabolicC2HolderSpace_apply]
   simpa only [hg] using norm_le_two_mul_toParabolicC2HolderSpace (ofParabolicC2HolderSpace g)
 
-/-- Bounded parabolic Hölder maps of order two in `ParabolicCkHolderSpace` are the elements of
-`ParabolicC2HolderSpace`. The equivalence preserves the underlying map and all spatial and temporal
-derivative fields, with exact norm identity `norm_eq_norm_equivParabolicC2HolderSpace_add` and
-sharp constants `1` and `2`. -/
+/-- Bounded parabolic Hölder maps of order two in {name}`ParabolicCkHolderSpace` are the elements of
+{name}`ParabolicC2HolderSpace`. The equivalence preserves the underlying map and all spatial and
+temporal derivative fields, with exact norm identity
+{forward}`norm_eq_norm_equivParabolicC2HolderSpace_add` and sharp constants $`1` and $`2`. -/
 def equivParabolicC2HolderSpace :
     ParabolicCkHolderSpace 2 α E F hab ≃L[ℝ] ParabolicC2HolderSpace α E F hab :=
   LinearEquiv.toContinuousLinearEquivOfBounds
@@ -828,15 +856,16 @@ theorem valueL_equivParabolicC2HolderSpace_symm (g : ParabolicC2HolderSpace α E
     valueL (equivParabolicC2HolderSpace.symm g) = ParabolicC2HolderSpace.valueL g :=
   DFunLike.ext _ _ fun p ↦ by simp
 
-/-- The order-two equivalence maps `spatialFDerivBCF` to `ParabolicC2HolderSpace.spatialFDerivL`. -/
+/-- The order-two equivalence maps {name}`spatialFDerivBCF` to
+{name}`ParabolicC2HolderSpace.spatialFDerivL`. -/
 @[simp]
 theorem spatialFDerivL_equivParabolicC2HolderSpace (f : ParabolicCkHolderSpace 2 α E F hab) :
     ParabolicC2HolderSpace.spatialFDerivL (equivParabolicC2HolderSpace f) = spatialFDerivBCF f := by
   rw [equivParabolicC2HolderSpace_eq, toParabolicC2HolderSpace,
     ParabolicC2HolderSpace.spatialFDerivL_mk]
 
-/-- The inverse order-two equivalence maps `ParabolicC2HolderSpace.spatialFDerivL` to
-`spatialFDerivBCF`. -/
+/-- The inverse order-two equivalence maps {name}`ParabolicC2HolderSpace.spatialFDerivL` to
+{name}`spatialFDerivBCF`. -/
 @[simp]
 theorem spatialFDerivBCF_equivParabolicC2HolderSpace_symm (g : ParabolicC2HolderSpace α E F hab) :
     spatialFDerivBCF (equivParabolicC2HolderSpace.symm g) =
@@ -844,8 +873,8 @@ theorem spatialFDerivBCF_equivParabolicC2HolderSpace_symm (g : ParabolicC2Holder
   have h := spatialFDerivL_equivParabolicC2HolderSpace (equivParabolicC2HolderSpace.symm g)
   rwa [ContinuousLinearEquiv.apply_symm_apply, eq_comm] at h
 
-/-- The `(0, 1)` mixed derivative field of `equivParabolicC2HolderSpace.symm g` is the uncurried
-spatial gradient of `g`. -/
+/-- The $`(0, 1)` mixed derivative field of {lean}`equivParabolicC2HolderSpace.symm g` is the
+uncurried spatial gradient of {lean}`g`. -/
 @[simp]
 theorem mixedDerivL_zero_one_equivParabolicC2HolderSpace_symm_apply
     (g : ParabolicC2HolderSpace α E F hab) (p : slab (E := E) a b) :
@@ -855,7 +884,7 @@ theorem mixedDerivL_zero_one_equivParabolicC2HolderSpace_symm_apply
   rw [spatialFDerivBCF_apply] at h
   exact (LinearIsometryEquiv.eq_symm_apply _).2 h
 
-/-- The spatial Hessian of `equivParabolicC2HolderSpace f` is the curried `(0, 2)` mixed
+/-- The spatial Hessian of {lean}`equivParabolicC2HolderSpace f` is the curried $`(0, 2)` mixed
 derivative field. -/
 @[simp]
 theorem spatialSecondFDerivL_equivParabolicC2HolderSpace_apply
@@ -865,8 +894,8 @@ theorem spatialSecondFDerivL_equivParabolicC2HolderSpace_apply
   rw [equivParabolicC2HolderSpace_eq, toParabolicC2HolderSpace,
     ParabolicC2HolderSpace.spatialSecondFDerivL_mk, spatialSecondFDerivHolder_apply]
 
-/-- The `(0, 2)` mixed derivative field of `equivParabolicC2HolderSpace.symm g` is the uncurried
-spatial Hessian of `g`. -/
+/-- The $`(0, 2)` mixed derivative field of {lean}`equivParabolicC2HolderSpace.symm g` is the
+uncurried spatial Hessian of {lean}`g`. -/
 @[simp]
 theorem mixedDerivL_zero_two_equivParabolicC2HolderSpace_symm_apply
     (g : ParabolicC2HolderSpace α E F hab) (p : slab (E := E) a b) :
@@ -878,8 +907,8 @@ theorem mixedDerivL_zero_two_equivParabolicC2HolderSpace_symm_apply
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   exact (LinearIsometryEquiv.eq_symm_apply _).2 h.symm
 
-/-- The time derivative of `equivParabolicC2HolderSpace f` is the `(1, 0)` mixed derivative field
-evaluated at `0`. -/
+/-- The time derivative of {lean}`equivParabolicC2HolderSpace f` is the $`(1, 0)` mixed derivative
+field evaluated at $`0`. -/
 @[simp]
 theorem timeDerivL_equivParabolicC2HolderSpace_apply (f : ParabolicCkHolderSpace 2 α E F hab)
     (p : slab (E := E) a b) :
@@ -889,8 +918,8 @@ theorem timeDerivL_equivParabolicC2HolderSpace_apply (f : ParabolicCkHolderSpace
     ParabolicC2HolderSpace.timeDerivL_mk, timeDerivHolder_apply,
     ContinuousMultilinearMap.curry0_apply]
 
-/-- Evaluating the `(1, 0)` mixed derivative field of `equivParabolicC2HolderSpace.symm g` gives
-`ParabolicC2HolderSpace.timeDerivL g`. -/
+/-- Evaluating the $`(1, 0)` mixed derivative field of {lean}`equivParabolicC2HolderSpace.symm g`
+gives {lean}`ParabolicC2HolderSpace.timeDerivL g`. -/
 @[simp]
 theorem mixedDerivL_one_zero_equivParabolicC2HolderSpace_symm_apply
     (g : ParabolicC2HolderSpace α E F hab) (p : slab (E := E) a b) (v : Fin 0 → E) :
@@ -900,7 +929,7 @@ theorem mixedDerivL_one_zero_equivParabolicC2HolderSpace_symm_apply
   rw [ContinuousLinearEquiv.apply_symm_apply, ← Subsingleton.elim v 0] at h
   exact h.symm
 
-/-- The Hölder norm of the curried spatial Hessian agrees with `‖mixedDerivHolderL 0 2 f‖`. -/
+/-- The Hölder norm of the curried spatial Hessian agrees with {lean}`‖mixedDerivHolderL 0 2 f‖`. -/
 theorem norm_spatialSecondFDerivL_equivParabolicC2HolderSpace
     (f : ParabolicCkHolderSpace 2 α E F hab) :
     ‖ParabolicC2HolderSpace.spatialSecondFDerivL (equivParabolicC2HolderSpace f)‖ =
@@ -909,7 +938,7 @@ theorem norm_spatialSecondFDerivL_equivParabolicC2HolderSpace
     ParabolicC2HolderSpace.spatialSecondFDerivL_mk]
   exact HolderSpace.norm_compLeftL_linearIsometry _ _
 
-/-- The Hölder norm of the time derivative agrees with `‖mixedDerivHolderL 1 0 f‖`. -/
+/-- The Hölder norm of the time derivative agrees with {lean}`‖mixedDerivHolderL 1 0 f‖`. -/
 theorem norm_timeDerivL_equivParabolicC2HolderSpace (f : ParabolicCkHolderSpace 2 α E F hab) :
     ‖ParabolicC2HolderSpace.timeDerivL (equivParabolicC2HolderSpace f)‖ =
       ‖mixedDerivHolderL 1 0 f‖ := by
@@ -917,32 +946,34 @@ theorem norm_timeDerivL_equivParabolicC2HolderSpace (f : ParabolicCkHolderSpace 
     ParabolicC2HolderSpace.timeDerivL_mk]
   exact HolderSpace.norm_compLeftL_linearIsometry _ _
 
-/-- At order two, the `ParabolicCkHolderSpace` norm equals the reduced `ParabolicC2HolderSpace`
-norm plus the gradient time-slice norm and the supremum norms of the `(0, 2)` and `(1, 0)`
-derivative fields. -/
+/-- At order two, the {name}`ParabolicCkHolderSpace` norm equals the reduced
+{name}`ParabolicC2HolderSpace` norm plus the gradient time-slice norm and the supremum norms of the
+$`(0, 2)` and $`(1, 0)` derivative fields. -/
 theorem norm_eq_norm_equivParabolicC2HolderSpace_add (f : ParabolicCkHolderSpace 2 α E F hab) :
     ‖f‖ = ‖equivParabolicC2HolderSpace f‖ + ‖timeSliceL 0 1 f‖ +
       ‖mixedDerivL 0 2 f‖ + ‖mixedDerivL 1 0 f‖ := by
   rw [equivParabolicC2HolderSpace_eq]; exact norm_eq_toParabolicC2HolderSpace f
 
-/-- The full order-two parabolic norm is at most the `ParabolicCkHolderSpace 2` norm. -/
+/-- The full order-two parabolic norm is at most the {lean}`ParabolicCkHolderSpace 2` norm. -/
 theorem fullNorm_equivParabolicC2HolderSpace_le (f : ParabolicCkHolderSpace 2 α E F hab) :
     ParabolicC2HolderSpace.fullNorm (equivParabolicC2HolderSpace f) ≤ ‖f‖ := by
   rw [equivParabolicC2HolderSpace_eq]; exact fullNorm_toParabolicC2HolderSpace_le f
 
-/-- The reduced `ParabolicC2HolderSpace` norm is at most the `ParabolicCkHolderSpace 2` norm. -/
+/-- The reduced {name}`ParabolicC2HolderSpace` norm is at most the {lean}`ParabolicCkHolderSpace 2`
+norm. -/
 theorem norm_equivParabolicC2HolderSpace_le (f : ParabolicCkHolderSpace 2 α E F hab) :
     ‖equivParabolicC2HolderSpace f‖ ≤ ‖f‖ := by
   rw [equivParabolicC2HolderSpace_eq]; exact norm_toParabolicC2HolderSpace_le f
 
-/-- The `ParabolicCkHolderSpace 2` norm is at most twice the reduced `ParabolicC2HolderSpace`
-norm. -/
+/-- The {lean}`ParabolicCkHolderSpace 2` norm is at most twice the reduced
+{name}`ParabolicC2HolderSpace` norm. -/
 theorem norm_le_two_mul_norm_equivParabolicC2HolderSpace
     (f : ParabolicCkHolderSpace 2 α E F hab) :
     ‖f‖ ≤ 2 * ‖equivParabolicC2HolderSpace f‖ := by
   rw [equivParabolicC2HolderSpace_eq]; exact norm_le_two_mul_toParabolicC2HolderSpace f
 
-/-- The `ParabolicCkHolderSpace 2` norm is at most twice `ParabolicC2HolderSpace.fullNorm`. -/
+/-- The {lean}`ParabolicCkHolderSpace 2` norm is at most twice
+{name}`ParabolicC2HolderSpace.fullNorm`. -/
 theorem norm_le_two_mul_fullNorm_equivParabolicC2HolderSpace
     (f : ParabolicCkHolderSpace 2 α E F hab) :
     ‖f‖ ≤ 2 * ParabolicC2HolderSpace.fullNorm (equivParabolicC2HolderSpace f) :=
@@ -950,12 +981,13 @@ theorem norm_le_two_mul_fullNorm_equivParabolicC2HolderSpace
     (mul_le_mul_of_nonneg_left
       (ParabolicC2HolderSpace.norm_le_fullNorm_le (equivParabolicC2HolderSpace f)).1 zero_le_two)
 
-/-- The inverse order-two equivalence has norm bound `2` against the reduced norm. -/
+/-- The inverse order-two equivalence has norm bound $`2` against the reduced norm. -/
 theorem norm_equivParabolicC2HolderSpace_symm_le (g : ParabolicC2HolderSpace α E F hab) :
     ‖equivParabolicC2HolderSpace.symm g‖ ≤ 2 * ‖g‖ :=
   norm_ofParabolicC2HolderSpace_le g
 
-/-- The full order-two norm of `g` is at most the norm of `equivParabolicC2HolderSpace.symm g`. -/
+/-- The full order-two norm of {lean}`g` is at most the norm of
+{lean}`equivParabolicC2HolderSpace.symm g`. -/
 theorem fullNorm_le_norm_equivParabolicC2HolderSpace_symm (g : ParabolicC2HolderSpace α E F hab) :
     ParabolicC2HolderSpace.fullNorm g ≤ ‖equivParabolicC2HolderSpace.symm g‖ := by
   simpa using fullNorm_equivParabolicC2HolderSpace_le (equivParabolicC2HolderSpace.symm g)

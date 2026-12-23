@@ -7,17 +7,20 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import TauCeti.Analysis.PDE.HopfLax.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of the Hopf–Lax value
 
-For the cost `L w = ‖w‖ ^ p` with `0 < p` and a bounded initial datum, the Hopf–Lax value at a
+For the cost $`L w = \|w\|^p` with $`0 < p` and a bounded initial datum, the Hopf–Lax value at a
 positive time is bounded and upper semicontinuous, hence measurable, and so integrable against a
 finite measure.
 
 ## Main results
 
-* `TauCeti.integrable_hopfLax_norm_rpow`: for the cost `‖w‖ ^ p` with `0 < p`, in a real
+* {forward}`TauCeti.integrable_hopfLax_norm_rpow`: for the cost $`\|w\|^p` with $`0 < p`, in a real
   seminormed space, the Hopf–Lax value of a bounded function at a positive time is integrable
   against a finite measure.
 -/
@@ -31,7 +34,7 @@ namespace TauCeti
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace E]
 
-/-- For the cost `L w = ‖w‖ ^ p` with `0 < p`, in a real seminormed space, the Hopf–Lax value of a
+/-- For the cost $`L w = \|w\|^p` with $`0 < p`, in a real seminormed space, the Hopf–Lax value of a
 bounded function at a positive time is integrable against a finite measure. -/
 theorem integrable_hopfLax_norm_rpow {p : ℝ} (hp : 0 < p) {g : E → ℝ} {C : ℝ}
     (hgC : ∀ x, |g x| ≤ C) {s : ℝ} (hs : 0 < s) (μ : Measure E)

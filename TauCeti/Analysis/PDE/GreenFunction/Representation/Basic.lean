@@ -8,40 +8,45 @@ module
 public import TauCeti.Analysis.PDE.DirichletProblem.Poincare
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green kernels of the Dirichlet Laplacian by duality
 
-Let `Ω ⊆ ℝⁿ` be a bounded open set and let `G` be a symmetric kernel on `Ω`. Suppose that `G`
-inverts the Dirichlet Laplacian on smooth data: for every smooth `ψ` with compact support in `Ω`,
-the weak solution `w ∈ H¹₀(Ω)` of `-Δw = ψ` in `Ω`, `w = 0` on `∂Ω`, is the Green potential
-`w(x) = ∫ G(x, y) ψ(y) dy`. Then `G` inverts it on every `f ∈ L²(Ω)` for which
-`(x, y) ↦ G(x, y) f(y)` is integrable on `Ω × Ω`: the weak solution of `-Δu = f` is
+Let $`\Omega \subseteq \mathbb{R}^n` be a bounded open set and let $`G` be a symmetric kernel on
+$`\Omega`. Suppose that $`G` inverts the Dirichlet Laplacian on smooth data: for every smooth
+$`\psi` with compact support in $`\Omega`, the weak solution $`w \in H^1_0(\Omega)` of
+$`-\Delta w = \psi` in $`\Omega`, $`w = 0` on $`\partial\Omega`, is the Green potential
+$`w(x) = \int G(x, y) \psi(y) \, dy`. Then $`G` inverts it on every $`f \in L^2(\Omega)` for which
+$`(x, y) \mapsto G(x, y) f(y)` is integrable on $`\Omega \times \Omega`: the weak solution of
+$`-\Delta u = f` is
 
-`u(x) = ∫_Ω G(x, y) f(y) dy` for almost every `x ∈ Ω`
+$`u(x) = \int_{\Omega} G(x, y) f(y) dy` for almost every $`x \in \Omega`
 
-(`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_mul_of_forall_contDiff`).
+({forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_mul_of_forall_contDiff`).
 
-The argument is by duality. Let `ψ` be a test function on `Ω` and `w` the weak solution with datum
-`ψ`, which is the Green potential of `ψ`. Testing the equation of `w` with `u`, that of `u` with
-`w`, and using the symmetry of the Dirichlet form,
+The argument is by duality. Let $`\psi` be a test function on $`\Omega` and $`w` the weak solution
+with datum $`\psi`, which is the Green potential of $`\psi`. Testing the equation of $`w` with $`u`,
+that of $`u` with $`w`, and using the symmetry of the Dirichlet form,
 
-`∫_Ω ψ u = a(w, u) = a(u, w) = ∫_Ω f w = ∫_Ω f(x) ∫_Ω G(x, y) ψ(y) dy dx`,
+$`\int_{\Omega} \psi u = a(w, u) = a(u, w) = \int_{\Omega} f w = \int_{\Omega} f(x) \int_{\Omega} G(x, y) \psi(y) dy dx`,
 
-and by Fubini's theorem and the symmetry of `G` the last integral is
-`∫_Ω ψ(y) ∫_Ω G(y, x) f(x) dx dy`. As `ψ` ranges over the test functions on `Ω`, `u` agrees almost
-everywhere with the Green potential of `f`.
+and by Fubini's theorem and the symmetry of $`G` the last integral is
+$`\int_{\Omega} \psi(y) \int_{\Omega} G(y, x) f(x) dx dy`. As $`\psi` ranges over the test functions
+on $`\Omega`, $`u` agrees almost everywhere with the Green potential of $`f`.
 
 This reduces Green's representation formula on a domain to the case of smooth data, where the
 Green potential is a classical solution; it is applied to the unit ball in every dimension
-(`TauCeti.Analysis.PDE.GreenFunction.Representation.Ball.Basic` and
-`TauCeti.Analysis.PDE.GreenFunction.Representation.Disk`).
+({module -checked}`TauCeti.Analysis.PDE.GreenFunction.Representation.Ball.Basic` and
+{module -checked}`TauCeti.Analysis.PDE.GreenFunction.Representation.Disk`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.4 (Green's function) and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.4 (Green's function) and
   Section 6.2 (weak solutions).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Sections 2.4 and 8.2.
 -/
 
@@ -56,10 +61,10 @@ open scoped ContDiff
 
 variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- **The duality identity.** If `u` is the weak solution of `-Δu = f` on `Ω` and the weak
-solution of `-Δw = ψ` for a test function `ψ` is the Green potential of `ψ`, then
-`∫_Ω ψ u = ∫_Ω f(x) ∫ G(x, y) ψ(y) dy dx`: test the equation of `u` with `w` and that of `w`
-with `u`. -/
+/-- *The duality identity.* If {lean}`u` is the weak solution of $`-\Delta u = f` on $`\Omega` and
+the weak solution of $`-\Delta w = \psi` for a test function {lean}`ψ` is the Green potential of
+{lean}`ψ`, then $`\int_\Omega \psi u = \int_\Omega f(x) \int G(x, y) \psi(y) \, dy \, dx`: test the
+equation of {lean}`u` with $`w` and that of $`w` with {lean}`u`. -/
 private theorem IsWeakSolutionDirichlet.setIntegral_mul_value_eq
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ ball z R)
@@ -90,14 +95,16 @@ private theorem IsWeakSolutionDirichlet.setIntegral_mul_value_eq
         filter_upwards [hrep w hw] with x hx
         rw [hx]
 
-/-- **Green kernels represent the weak solutions with `L²` data.** Let `Ω` be a bounded open
-subset of `ℝⁿ⁺¹` and let `G` be a symmetric kernel that represents the weak solutions of the
-Dirichlet problem for `-Δ` on `Ω` with smooth data: for every smooth `ψ` with compact support in
-`Ω`, the weak solution `w ∈ H¹₀(Ω)` of `-Δw = ψ` is `w(x) = ∫ G(x, y) ψ(y) dy` for almost every
-`x ∈ Ω`. If `f ∈ L²(Ω)` is such that `(x, y) ↦ G(x, y) f(y)` is integrable on `Ω × Ω`, then the
-weak solution `u` of `-Δu = f` in `Ω`, `u = 0` on `∂Ω`, is the Green potential of `f`:
+/-- *Green kernels represent the weak solutions with $`L^2` data.* Let $`\Omega` be a bounded open
+subset of $`\mathbb{R}^{n+1}` and let {lean}`G` be a symmetric kernel that represents the weak
+solutions of the Dirichlet problem for $`-\Delta` on $`\Omega` with smooth data: for every smooth
+$`\psi` with compact support in $`\Omega`, the weak solution $`w \in H^1_0(\Omega)` of
+$`-\Delta w = \psi` is $`w(x) = \int G(x, y) \psi(y) \, dy` for almost every $`x \in \Omega`. If
+$`f \in L^2(\Omega)` is such that $`(x, y) \mapsto G(x, y) f(y)` is integrable on
+$`\Omega \times \Omega`, then the weak solution {lean}`u` of $`-\Delta u = f` in $`\Omega`, $`u = 0`
+on $`\partial\Omega`, is the Green potential of {lean}`f`:
 
-`u(x) = ∫_Ω G(x, y) f(y) dy` for almost every `x ∈ Ω`. -/
+$`u(x) = \int_{\Omega} G(x, y) f(y) dy` for almost every $`x \in \Omega`. -/
 theorem IsWeakSolutionDirichlet.value_ae_eq_setIntegral_mul_of_forall_contDiff
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ ball z R)

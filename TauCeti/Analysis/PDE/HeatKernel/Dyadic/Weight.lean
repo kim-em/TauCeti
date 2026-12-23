@@ -8,35 +8,41 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Algebra.Order.Field.Power
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A dyadic sum of heat symbols comparable to the frequency
 
-For `N ∈ ℕ` and `r ≥ 0` let
+For $`N \in \mathbb{N}` and $`r \ge 0` let
 
-`w_N(r) = ∑_{|k| ≤ N} 2^k (1 - exp(-(r / 2^k)²))`.
+$`w_N(r) = \sum_{|k| \le N} 2^k (1 - \exp(-(r / 2^k)^2))`.
 
-Each term is a heat symbol: `1 - exp(-(r / 2^k)²)` is the Fourier symbol, at frequency `‖ξ‖ = r`,
-of `f ↦ f - e^{tΔ} f` at the time `t = 4^{-k} / (4π²)`, and it is small at the frequencies
-`r ≪ 2^k` and close to `1` at the frequencies `r ≫ 2^k`. Summed with the weights `2^k`, the terms
-reconstruct the frequency `r` itself, up to constants that do not depend on `N`:
+Each term is a heat symbol: $`1 - \exp(-(r / 2^k)^2)` is the Fourier symbol, at frequency
+$`\|\xi\| = r`, of $`f \mapsto f - e^{t\Delta} f` at the time $`t = 4^{-k} / (4\pi^2)`, and it is
+small at the frequencies $`r \ll 2^k` and close to $`1` at the frequencies $`r \gg 2^k`. Summed with
+the weights $`2^k`, the terms reconstruct the frequency $`r` itself, up to constants that do not
+depend on $`N`:
 
-* `TauCeti.dyadicHeatWeight_le`: `w_N(r) ≤ 4 r`;
-* `TauCeti.exists_le_dyadicHeatWeight`: for `r > 0` there is an `N` with
-  `(1 - e⁻¹) r / 2 ≤ w_N(r)`;
-* `TauCeti.dyadicHeatWeight_mono`: `w_N(r)` increases with `N`.
+* {forward}`TauCeti.dyadicHeatWeight_le`: $`w_N(r) \le 4 r`;
+* {forward}`TauCeti.exists_le_dyadicHeatWeight`: for $`r > 0` there is an $`N` with
+  $`(1 - e^{-1}) r / 2 \le w_N(r)`;
+* {forward}`TauCeti.dyadicHeatWeight_mono`: $`w_N(r)` increases with $`N`.
 
-Integrated against `‖f̂‖²`, the weight `r` gives the homogeneous Sobolev seminorm
-`|f|²_{\dot H^{1/2}}` up to the factor `2π`, while each term of `w_N` is a difference of `L²`
-norms of heat flows. This is how `TauCeti.Analysis.PDE.Incompressible.LinearStokes.HalfEnergy`
-reaches `\dot H^{1/2}` from energy equalities in `L²`.
+Integrated against $`\|\hat{f}\|^2`, the weight $`r` gives the homogeneous Sobolev seminorm
+$`|f|^2_{\dot H^{1/2}}` up to the factor $`2\pi`, while each term of $`w_N` is a difference of
+$`L^2` norms of heat flows. This is how
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.LinearStokes.HalfEnergy` reaches
+$`\dot H^{1/2}` from energy equalities in $`L^2`.
 
 ## The argument
 
-Since `1 - exp(-y) ≤ min(1, y)`, the term of index `k` is at most
-`min(2^k, r² 2^{-k}) = r min(2^k / r, (2^k / r)⁻¹)`, and these sum to at most `4 r`
-(`TauCeti.sum_min_zpow_mul_rpow_neg_le`). For the lower bound, let `2^{k₀} ≤ r < 2^{k₀ + 1}`; the
-single term `k = k₀` is at least `2^{k₀} (1 - e⁻¹) > (1 - e⁻¹) r / 2`.
+Since $`1 - \exp(-y) \le \min(1, y)`, the term of index $`k` is at most
+$`\min(2^k, r^2 2^{-k}) = r \min(2^k / r, (2^k / r)^{-1})`, and these sum to at most $`4 r`
+({name}`TauCeti.sum_min_zpow_mul_rpow_neg_le`). For the lower bound, let
+$`2^{k_0} \le r < 2^{k_0 + 1}`; the single term $`k = k_0` is at least
+$`2^{k_0} (1 - e^{-1}) > (1 - e^{-1}) r / 2`.
 -/
 
 public section
@@ -47,7 +53,7 @@ namespace TauCeti
 
 open Real Finset
 
-/-- The **dyadic heat weight** `w_N(r) = ∑_{|k| ≤ N} 2^k (1 - exp(-(r / 2^k)²))`. -/
+/-- The *dyadic heat weight* $`w_N(r) = \sum_{|k| \le N} 2^k (1 - \exp(-(r / 2^k)^2))`. -/
 def dyadicHeatWeight (N : ℕ) (r : ℝ) : ℝ :=
   ∑ k ∈ Icc (-(N : ℤ)) N, (2 : ℝ) ^ k * (1 - exp (-(r / 2 ^ k) ^ 2))
 
@@ -61,7 +67,7 @@ theorem continuous_dyadicHeatWeight (N : ℕ) : Continuous fun r ↦ dyadicHeatW
   simp only [dyadicHeatWeight_def]
   fun_prop
 
-/-- Each term `2^k (1 - exp(-(r / 2^k)²))` of the dyadic heat weight is nonnegative. -/
+/-- Each term $`2^k (1 - \exp(-(r / 2^k)^2))` of the dyadic heat weight is nonnegative. -/
 theorem zpow_mul_one_sub_exp_nonneg (k : ℤ) (r : ℝ) :
     0 ≤ (2 : ℝ) ^ k * (1 - exp (-(r / 2 ^ k) ^ 2)) :=
   mul_nonneg (by positivity) (sub_nonneg.2 (exp_le_one_iff.2 (neg_nonpos.2 (by positivity))))
@@ -70,18 +76,18 @@ theorem zpow_mul_one_sub_exp_nonneg (k : ℤ) (r : ℝ) :
 theorem dyadicHeatWeight_nonneg (N : ℕ) (r : ℝ) : 0 ≤ dyadicHeatWeight N r :=
   sum_nonneg fun k _ ↦ zpow_mul_one_sub_exp_nonneg k r
 
-/-- The dyadic heat weight increases with `N`. -/
+/-- The dyadic heat weight increases with $`N`. -/
 theorem dyadicHeatWeight_mono (r : ℝ) : Monotone fun N ↦ dyadicHeatWeight N r := by
   intro M N hMN
   refine sum_le_sum_of_subset_of_nonneg (Icc_subset_Icc (by simpa using hMN) (by simpa using hMN))
     fun k _ _ ↦ zpow_mul_one_sub_exp_nonneg k r
 
-/-- At frequency `0` the dyadic heat weight vanishes. -/
+/-- At frequency $`0` the dyadic heat weight vanishes. -/
 @[simp]
 theorem dyadicHeatWeight_zero_right (N : ℕ) : dyadicHeatWeight N 0 = 0 := by
   simp [dyadicHeatWeight]
 
-/-- **The dyadic heat weight is at most `4 r`.** -/
+/-- *The dyadic heat weight is at most $`4 r`.* -/
 theorem dyadicHeatWeight_le (N : ℕ) {r : ℝ} (hr : 0 ≤ r) : dyadicHeatWeight N r ≤ 4 * r := by
   rcases hr.eq_or_lt with rfl | hr
   · simp
@@ -107,8 +113,8 @@ theorem dyadicHeatWeight_le (N : ℕ) {r : ℝ} (hr : 0 ≤ r) : dyadicHeatWeigh
         rw [rpow_neg_one]
         ring
 
-/-- **The dyadic heat weight eventually exceeds a multiple of the frequency.** For `r > 0` there is
-an `N` with `(1 - e⁻¹) r / 2 ≤ w_N(r)`. -/
+/-- *The dyadic heat weight eventually exceeds a multiple of the frequency.* For $`r > 0` there is
+an $`N` with $`(1 - e^{-1}) r / 2 \le w_N(r)`. -/
 theorem exists_le_dyadicHeatWeight {r : ℝ} (hr : 0 < r) :
     ∃ N : ℕ, (1 - exp (-1)) * r / 2 ≤ dyadicHeatWeight N r := by
   obtain ⟨k₀, hk₀, hk₀'⟩ := exists_mem_Ico_zpow hr one_lt_two

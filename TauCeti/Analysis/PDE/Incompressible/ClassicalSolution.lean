@@ -18,47 +18,54 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Deriv
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical solutions of the Navier–Stokes equations are Leray–Hopf solutions
 
-Let `E` be a real inner product space of dimension `d ∈ {2, 3, 4}`, with Lebesgue measure. A
-classical solution `(U, P)` of the Navier–Stokes equations
+Let $`E` be a real inner product space of dimension $`d \in \{2, 3, 4\}`, with Lebesgue measure. A
+classical solution $`(U, P)` of the Navier–Stokes equations
 
-`∂ₜU + (U·∇)U + ∇P = νΔU + f`, `div U = 0`
+$`\partial_t U + (U \cdot \nabla) U + \nabla P = \nu \Delta U + f`, $`\operatorname{div}(U) = 0`
 
-on `(a, b) × E`, with `U(t)` of class `C²` and `P(t)` of class `C¹` in space, that has finite
-energy and dissipation, is a Leray–Hopf solution, and it satisfies the energy *equality*
+on $`(a, b) \times E`, with $`U(t)` of class $`C^2` and $`P(t)` of class $`C^1` in space, that has
+finite energy and dissipation, is a Leray–Hopf solution, and it satisfies the energy _equality_
 
-`‖U(t)‖² + 2ν ∫ₐᵗ ‖∇U‖² = ‖U(a)‖² + 2 ∫ₐᵗ ⟪f, U⟫`.
+$`\|U(t)\|^2 + 2\nu \int_a^t \|\nabla U\|^2 = \|U(a)\|^2 + 2 \int_a^t \langle f, U \rangle`.
 
-Finite energy and dissipation are expressed through a path `u : ℝ → H¹_σ(E)`, continuous on
-`[a, b]`, whose values are represented by the fields `U(t)` and whose classes in `L²` have a
-time derivative at each time of `(a, b)`. This holds when `U ∈ C¹([a, b]; H¹)`. The momentum
-equation is required at almost every point of space, so the force `f(t) ∈ L²` may be any
-representative, and it is stated as a pointwise time derivative of `U(·, x)`.
+Finite energy and dissipation are expressed through a path $`u : \mathbb{R} \to H^1_{\sigma}(E)`,
+continuous on $`[a, b]`, whose values are represented by the fields $`U(t)` and whose classes in
+$`L^2` have a time derivative at each time of $`(a, b)`. This holds when $`U \in C^1([a, b]; H^1)`.
+The momentum equation is required at almost every point of space, so the force $`f(t) \in L^2` may
+be any representative, and it is stated as a pointwise time derivative of $`U(\cdot, x)`.
 
-The proof tests the momentum equation against a solenoidal test field `φ` and integrates by parts:
-the time derivative of `U` in `L²` is its pointwise derivative
-(`TauCeti.ae_eq_of_hasDerivAt_Lp`), `∫ ⟪ΔU, φ⟫ = -∫ ⟪∇U, ∇φ⟫` by Green's first identity,
-`∫ ⟪(U·∇)U, φ⟫ = -∫ ⟪U, (U·∇)φ⟫` because `U` is divergence-free, and the pressure drops out
-because `φ` is. At each time this is the weak formulation. The difference between its two sides is
-a continuous linear functional on `H¹_σ(E)`, so by the density of solenoidal test fields it
-vanishes at `U(t)` itself, where the convective term `∫ ⟪(U·∇)U, U⟫` is zero. This is the
-identity `½ d/dt ‖U‖² = ⟪f, U⟫ - ν ‖∇U‖²`, whose integral is the energy equality. The dimension
-enters through Ladyzhenskaya's inequality, which makes the convective form continuous on `H¹`.
+The proof tests the momentum equation against a solenoidal test field $`\varphi` and integrates by
+parts: the time derivative of $`U` in $`L^2` is its pointwise derivative
+({name}`TauCeti.ae_eq_of_hasDerivAt_Lp`),
+$`\int \langle \Delta U, \varphi \rangle = -\int \langle \nabla U, \nabla \varphi \rangle` by
+Green's first identity,
+$`\int \langle (U \cdot \nabla) U, \varphi \rangle = -\int \langle U, (U \cdot \nabla) \varphi \rangle`
+because $`U` is divergence-free, and the pressure drops out because $`\varphi` is. At each time this
+is the weak formulation. The difference between its two sides is a continuous linear functional on
+$`H^1_{\sigma}(E)`, so by the density of solenoidal test fields it vanishes at $`U(t)` itself, where
+the convective term $`\int \langle (U \cdot \nabla) U, U \rangle` is zero. This is the identity
+$`\frac{1}{2} \frac{d}{dt} \|U\|^2 = \langle f, U \rangle - \nu \|\nabla U\|^2`, whose integral is
+the energy equality. The dimension enters through Ladyzhenskaya's inequality, which makes the
+convective form continuous on $`H^1`.
 
 ## Main declarations
 
-* `TauCeti.norm_sq_add_two_mul_integral_eq_of_hasDerivAt`: the energy equality of a classical
-  solution with finite energy and dissipation.
-* `TauCeti.isLerayHopfSolution_of_hasDerivAt`: such a solution is a Leray–Hopf solution.
+* {forward}`TauCeti.norm_sq_add_two_mul_integral_eq_of_hasDerivAt`: the energy equality of a
+  classical solution with finite energy and dissipation.
+* {forward}`TauCeti.isLerayHopfSolution_of_hasDerivAt`: such a solution is a Leray–Hopf solution.
 
 ## References
 
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter III, §1 (classical solutions are weak solutions).
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. **63**
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. *63*
   (1934), 193–248.
 -/
 
@@ -82,8 +89,9 @@ variable {w : SolenoidalW1p E 2 (volume : Measure E)} {W : E → E} (hW : ContDi
   (hw : (toLpL E 2 volume w : E → E) =ᵐ[volume] W) (φ : 𝓓((⊤ : Opens E), E))
 include hW hw
 
-/-- Green's first identity for a field of `H¹_σ(E)` represented by a `C²` field `W`:
-`∫ ⟪ΔW, φ⟫ = -∫ ⟪∇w, ∇φ⟫`. -/
+/-- Green's first identity for a field of $`H^1_{\sigma}(E)` represented by a $`C^2` field
+{lean}`W`:
+$`\int \langle \Delta W, \varphi \rangle = -\int \langle \nabla w, \nabla \varphi \rangle`. -/
 private theorem integral_inner_laplacian_eq :
     ∫ x, ⟪Δ W x, φ x⟫_ℝ =
       -∫ x, (weakFDerivL E 2 volume w x).hilbertSchmidtInner (fderiv ℝ (φ : E → E) x) := by
@@ -95,8 +103,10 @@ private theorem integral_inner_laplacian_eq :
       ).integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacian (μ := volume) φ,
     neg_neg]
 
-/-- The convective term in divergence form for a field of `H¹_σ(E)` represented by a `C²` field
-`W`: `∫ ⟪(W·∇)W, φ⟫ = -∫ ⟪w, (w·∇)φ⟫`, since `W` is divergence-free. -/
+/-- The convective term in divergence form for a field of $`H^1_{\sigma}(E)` represented by a $`C^2`
+field {lean}`W`:
+$`\int \langle (W \cdot \nabla) W, \varphi \rangle = -\int \langle w, (w \cdot \nabla) \varphi \rangle`,
+since {lean}`W` is divergence-free. -/
 private theorem integral_inner_fderiv_apply_eq (hd : finrank ℝ E ∈ Icc 2 4) :
     ∫ x, ⟪fderiv ℝ W x (W x), φ x⟫_ℝ =
       -∫ x, ⟪(toLpL E 2 volume w : Lp E 2 (volume : Measure E)) x,
@@ -124,9 +134,10 @@ variable (hd : finrank ℝ E ∈ Icc 2 4)
     HasDerivAt (U · x) (ν • Δ (U t) x + f t x - fderiv ℝ (U t) x (U t x) - ∇ (P t) x) t)
 include hd hu' hUu hU hP heq
 
-/-- **The weak formulation at a fixed time.** Testing the momentum equation against a solenoidal
-test field `φ` and integrating by parts gives
-`⟪∂ₜu, φ⟫ = ∫ ⟪f, φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ + ∫ ⟪u, (u·∇)φ⟫`. -/
+/-- *The weak formulation at a fixed time.* Testing the momentum equation against a solenoidal test
+field {lean}`φ` and integrating by parts gives
+$`\langle \partial_t u, \varphi \rangle = \int \langle f, \varphi \rangle - \nu \int \langle \nabla u, \nabla \varphi \rangle + \int \langle u, (u \cdot \nabla) \varphi \rangle`.
+-/
 private theorem integral_inner_deriv_eq {t : ℝ} (ht : t ∈ Ioo a b) {φ : 𝓓((⊤ : Opens E), E)}
     (hφ : φ ∈ TestFunction.solenoidalSubmodule (⊤ : Opens E)) :
     ∫ x, ⟪u' t x, φ x⟫_ℝ = ∫ x, ⟪f t x, φ x⟫_ℝ ∂volume -
@@ -169,10 +180,11 @@ private theorem integral_inner_deriv_eq {t : ℝ} (ht : t ∈ Ioo a b) {φ : �
           TestFunction.integral_inner_gradient_eq_zero_of_mem_solenoidalSubmodule hφ (hP t ht)]
         ring
 
-/-- **The energy identity at a fixed time.** Testing the equation against the solution itself
-gives `⟪∂ₜu, u⟫ = ⟪f, u⟫ - ν ‖∇u‖²`. The difference of the two sides of the weak formulation is a
-continuous linear functional on `H¹_σ(E)` that vanishes on the dense set of solenoidal test fields,
-and the convective term `b(u, u, u)` vanishes. -/
+/-- *The energy identity at a fixed time.* Testing the equation against the solution itself gives
+$`\langle \partial_t u, u \rangle = \langle f, u \rangle - \nu \|\nabla u\|^2`. The difference of
+the two sides of the weak formulation is a continuous linear functional on $`H^1_{\sigma}(E)` that
+vanishes on the dense set of solenoidal test fields, and the convective term $`b(u, u, u)` vanishes.
+-/
 private theorem inner_deriv_self_eq {t : ℝ} (ht : t ∈ Ioo a b) :
     ⟪u' t, (toLpL E 2 volume (u t) : Lp E 2 (volume : Measure E))⟫_ℝ =
       ⟪f t, (toLpL E 2 volume (u t) : Lp E 2 (volume : Measure E))⟫_ℝ -
@@ -207,19 +219,21 @@ private theorem inner_deriv_self_eq {t : ℝ} (ht : t ∈ Ioo a b) :
   linarith
 
 omit hd hu' hUu hU hP heq in
-/-- The classes in `L²` of a path in `H¹_σ(E)` continuous on a set are continuous on it. -/
+/-- The classes in $`L^2` of a path in $`H^1_{\sigma}(E)` continuous on a set are continuous on it.
+-/
 private theorem continuousOn_coe_toLpL {s : Set ℝ} (hu : ContinuousOn u s) :
     ContinuousOn (fun t ↦ (toLpL E 2 volume (u t) : Lp E 2 (volume : Measure E))) s :=
   (continuous_subtypeVal.comp (toLpL E 2 volume).continuous).comp_continuousOn hu
 
-/-- **The energy equality for classical solutions.** Let `d ∈ {2, 3, 4}`, and let
-`u : ℝ → H¹_σ(E)` be continuous on `[a, b]`, with classes in `L²` that have time derivative `u' t`
-at each time of `(a, b)`. Suppose that at each such time `u t` is represented by a field `U t` of
-class `C²`, and that `U` solves the Navier–Stokes equations
-`∂ₜU + (U·∇)U + ∇P = νΔU + f` at almost every point, for a pressure `P t` of class `C¹`. If
-`f ∈ L¹(a, b; L²)`, then for every `t ∈ [a, b]`,
-`‖u(t)‖² + 2ν ∫ₐᵗ ‖∇u‖² = ‖u(a)‖² + 2 ∫ₐᵗ ⟪f, u⟫`,
-where `‖∇u‖²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal. -/
+/-- *The energy equality for classical solutions.* Let $`d \in \{2, 3, 4\}`, and let
+$`u : \mathbb{R} \to H^1_{\sigma}(E)` be continuous on $`[a, b]`, with classes in $`L^2` that have
+time derivative {lean}`u' t` at each time of $`(a, b)`. Suppose that at each such time {lean}`u t`
+is represented by a field {lean}`U t` of class $`C^2`, and that {lean}`U` solves the Navier–Stokes
+equations $`\partial_t U + (U \cdot \nabla) U + \nabla P = \nu \Delta U + f` at almost every point,
+for a pressure {lean}`P t` of class $`C^1`. If $`f \in L^1(a, b; L^2)`, then for every
+$`t \in [a, b]`,
+$`\|u(t)\|^2 + 2\nu \int_a^t \|\nabla u\|^2 = \|u(a)\|^2 + 2 \int_a^t \langle f, u \rangle`, where
+$`\|\nabla u\|^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. -/
 theorem norm_sq_add_two_mul_integral_eq_of_hasDerivAt (hu : ContinuousOn u (Icc a b))
     (hf : IntegrableOn f (Ioo a b)) {t : ℝ} (ht : t ∈ Icc a b) :
     ‖toLpL E 2 volume (u t)‖ ^ 2 + 2 * ν * ∫ s in a..t, gradientForm volume (u s) (u s) =
@@ -260,8 +274,8 @@ theorem norm_sq_add_two_mul_integral_eq_of_hasDerivAt (hu : ContinuousOn u (Icc 
   linarith
 
 omit hu' hUu hU hP heq in
-/-- The right side of the weak formulation, written with the forms on `H¹_σ(E)`, is integrable in
-time: up to the force term it is continuous on `[a, b]`. -/
+/-- The right side of the weak formulation, written with the forms on $`H^1_{\sigma}(E)`, is
+integrable in time: up to the force term it is continuous on $`[a, b]`. -/
 private theorem integrableOn_inner_sub_gradientForm_add_convectiveForm
     (hu : ContinuousOn u (Icc a b)) (hf : IntegrableOn f (Ioo a b))
     (g : Lp E 2 (volume : Measure E)) (φ' : SolenoidalW1p E 2 (volume : Measure E)) :
@@ -321,7 +335,8 @@ private theorem hasWeakLineDerivOn_integral_inner (hu : ContinuousOn u (Icc a b)
       convectiveForm_eq_integral hd h₂]
 
 omit hd hu' hUu hU hP heq in
-/-- The pairing of a path continuous on `[a, b]` with a test field tends to its value at `a`. -/
+/-- The pairing of a path continuous on $`[a, b]` with a test field tends to its value at {lean}`a`.
+-/
 private theorem tendsto_integral_inner (hab : a < b) (hu : ContinuousOn u (Icc a b))
     (φ : 𝓓((⊤ : Opens E), E)) :
     Tendsto
@@ -334,13 +349,14 @@ private theorem tendsto_integral_inner (hab : a < b) (hu : ContinuousOn u (Icc a
   exact (((hwc.inner continuousOn_const) a (left_mem_Icc.2 hab.le)).mono_of_mem_nhdsWithin
     (Icc_mem_nhdsGT hab)).tendsto.mono_left inf_le_left
 
-/-- **Classical solutions are Leray–Hopf solutions.** Let `d ∈ {2, 3, 4}` and `a < b`, and let
-`u : ℝ → H¹_σ(E)` be continuous on `[a, b]` with `u(a) = u₀`, with classes in `L²` that have time
-derivative `u' t` at each time of `(a, b)`. Suppose that at each such time `u t` is represented by a
-field `U t` of class `C²`, and that `U` solves the Navier–Stokes equations
-`∂ₜU + (U·∇)U + ∇P = νΔU + f` at almost every point, for a pressure `P t` of class `C¹`. If
-`f ∈ L¹(a, b; L²)`, then `u` is a Leray–Hopf solution on `(a, b)`. It satisfies the energy
-equality, `TauCeti.norm_sq_add_two_mul_integral_eq_of_hasDerivAt`. -/
+/-- *Classical solutions are Leray–Hopf solutions.* Let $`d \in \{2, 3, 4\}` and $`a < b`, and let
+$`u : \mathbb{R} \to H^1_{\sigma}(E)` be continuous on $`[a, b]` with $`u(a) = u_0`, with classes in
+$`L^2` that have time derivative $`u'(t)` at each time of $`(a, b)`. Suppose that at each such time
+$`u(t)` is represented by a field $`U(t)` of class $`C^2`, and that {lean}`U` solves the
+Navier–Stokes equations $`\partial_t U + (U \cdot \nabla) U + \nabla P = \nu \Delta U + f` at almost
+every point, for a pressure $`P(t)` of class $`C^1`. If $`f \in L^1(a, b; L^2)`, then {lean}`u` is a
+Leray–Hopf solution on $`(a, b)`. It satisfies the energy equality,
+{name}`TauCeti.norm_sq_add_two_mul_integral_eq_of_hasDerivAt`. -/
 theorem isLerayHopfSolution_of_hasDerivAt (hab : a < b) (hu : ContinuousOn u (Icc a b))
     {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
     (hua : toLpL E 2 volume (u a) = u₀) (hf : IntegrableOn f (Ioo a b)) :

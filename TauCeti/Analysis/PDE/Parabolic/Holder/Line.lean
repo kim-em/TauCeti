@@ -11,41 +11,50 @@ import TauCeti.Analysis.Matrix.QuadraticBounds
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Prod
 import TauCeti.Analysis.PDE.Parabolic.Holder.Solvability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic Cauchy problems on the real line
 
 On the line, the coefficient fields of the parabolic operator
-`P u = ∂ₜu - A·D_x²u - B·D_xu - C·u` on `ℝ × [a, b]` are determined by scalar fields. A Hessian
-`H : ℝ →L[ℝ] ℝ →L[ℝ] ℝ` is `H 1 1` times the product `(h, k) ↦ h k`, a gradient `D` is `D 1`
-times the identity, and a value `y` is `y` times `1`. Hence `P` is the one-dimensional operator
-`∂ₜ - a ∂ₓ² - b ∂ₓ - c` with the scalar coefficients `a = A(·)(h, k ↦ h k)`, `b = B(·)(id)` and
-`c = C(·)(1)`. The coordinate `ℝ¹ = EuclideanSpace ℝ (Fin 1) ≃ ℝ` identifies it with the
-Euclidean operator with these coefficients, which transfers the well-posedness of the Cauchy
-problem with variable Hölder coefficients from `ℝ¹` to the line:
+$`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u` on $`\mathbb{R} \times [a, b]`
+are determined by scalar fields. A Hessian $`H` of type {lean}`ℝ →L[ℝ] ℝ →L[ℝ] ℝ` is $`H(1, 1)`
+times the product $`(h, k) \mapsto h k`, a gradient $`D` is $`D(1)` times the identity, and a value
+$`y` is $`y` times $`1`. Hence $`P` is the one-dimensional operator
+$`\partial_t - a \partial_x^2 - b \partial_x - c` with the scalar coefficients
+$`a = A(\cdot)(h, k \mapsto h k)`, $`b = B(\cdot)(id)` and $`c = C(\cdot)(1)`. The coordinate
+$`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ (Fin 1)` $`\simeq \mathbb{R}` identifies it with the
+Euclidean operator with these coefficients, which transfers the well-posedness of the Cauchy problem
+with variable Hölder coefficients from $`\mathbb{R}^1` to the line:
 
-* if `lam ≤ a` with `0 < lam`, the initial-data map `u ↦ (P u, u(·, 0))` on `ℝ × [0, T]` is an
-  isomorphism of Banach spaces from `C_b^{2+α,1+α/2}` onto `C_b^{α,α/2} × C_b^{2,α}`
-  (`ParabolicC2HolderSpace.realInitialDataCLE`,
-  `ParabolicC2HolderSpace.isInvertible_parabolicOperatorL_prod_spatialTraceL_real`);
-* by time reversal, so is the terminal-data map `u ↦ (P_back u, u(·, t₁))` of the backward
-  operator `P_back u = ∂ₜu + A·D_x²u + B·D_xu + C·u` on every slab `ℝ × [t₀, t₁]`
-  (`ParabolicC2HolderSpace.realTerminalDataCLE`,
-  `ParabolicC2HolderSpace.isInvertible_backwardParabolicOperatorL_prod_spatialTraceL_real`);
-* for `0 < lam ≤ a`, `‖A‖, ‖B‖, ‖C‖ ≤ K`, and horizon/duration at most `T₀`, both solution
-  operators are uniformly bounded in operator norm and Lipschitz in `(A, B, C)`
-  (`ParabolicC2HolderSpace.exists_norm_realInitialDataCLE_symm_le`,
-  `ParabolicC2HolderSpace.exists_norm_realInitialDataCLE_symm_sub_le`,
-  `ParabolicC2HolderSpace.exists_norm_realTerminalDataCLE_symm_le`,
-  `ParabolicC2HolderSpace.exists_norm_realTerminalDataCLE_symm_sub_le`).
+* if $`\mathit{lam} \le a` with $`0 < \mathit{lam}`, the initial-data map
+  $`u \mapsto (P u, u(\cdot, 0))` on $`\mathbb{R} \times [0, T]` is an isomorphism of Banach spaces
+  from $`C_b^{2+\alpha,1+\alpha/2}` onto $`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.realInitialDataCLE)}`ParabolicC2HolderSpace.realInitialDataCLE`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.isInvertible_parabolicOperatorL_prod_spatialTraceL_real)}`ParabolicC2HolderSpace.isInvertible_parabolicOperatorL_prod_spatialTraceL_real`);
+* by time reversal, so is the terminal-data map $`u \mapsto (P_{\mathrm{back}} u, u(\cdot, t_1))` of
+  the backward operator
+  $`P_{\mathrm{back}} u = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` on every slab
+  $`\mathbb{R} \times [t_0, t_1]`
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.realTerminalDataCLE)}`ParabolicC2HolderSpace.realTerminalDataCLE`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.isInvertible_backwardParabolicOperatorL_prod_spatialTraceL_real)}`ParabolicC2HolderSpace.isInvertible_backwardParabolicOperatorL_prod_spatialTraceL_real`);
+* for $`0 < \mathit{lam} \le a`, $`\|A\|, \|B\|, \|C\| \le K`, and horizon/duration at most $`T_0`,
+  both solution operators are uniformly bounded in operator norm and Lipschitz in $`(A, B, C)`
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_realInitialDataCLE_symm_le)}`ParabolicC2HolderSpace.exists_norm_realInitialDataCLE_symm_le`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_realInitialDataCLE_symm_sub_le)}`ParabolicC2HolderSpace.exists_norm_realInitialDataCLE_symm_sub_le`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_realTerminalDataCLE_symm_le)}`ParabolicC2HolderSpace.exists_norm_realTerminalDataCLE_symm_le`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_realTerminalDataCLE_symm_sub_le)}`ParabolicC2HolderSpace.exists_norm_realTerminalDataCLE_symm_sub_le`).
 
-As for the Euclidean theorems, `0 < α < 1`, and no sign condition on the lower-order coefficients
-is needed. One-dimensional problems, such as the weighted pricing equation in log-spot
-coordinates, are naturally stated with these coefficient fields on `ℝ` rather than on `ℝ¹`.
+As for the Euclidean theorems, $`0 < \alpha < 1`, and no sign condition on the lower-order
+coefficients is needed. One-dimensional problems, such as the weighted pricing equation in log-spot
+coordinates, are naturally stated with these coefficient fields on $`\mathbb{R}` rather than on
+$`\mathbb{R}^1`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
 -/
 
 public section
@@ -59,19 +68,21 @@ open scoped NNReal
 variable {α : ℝ≥0}
 
 /-- A local shortcut for the norm on Hessians on the line. Without it, instance search for the
-operator norm on `(ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ`, the coefficient space of the second-order term,
-fails, for the reason explained in `TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
+operator norm on {lean}`(ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ`, the coefficient space of the second-order
+term, fails, for the reason explained in {module}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`.
+-/
 local instance : NormedAddCommGroup (ℝ →L[ℝ] ℝ →L[ℝ] ℝ) := inferInstance
 /-- A local shortcut for scalar operations on Hessians on the line, needed for the same reason. -/
 local instance : NormedSpace ℝ (ℝ →L[ℝ] ℝ →L[ℝ] ℝ) := inferInstance
 
-/-! ### Scalar coefficients on `ℝ¹` -/
+/-! ### Scalar coefficients on $`\mathbb{R}^1` -/
 
 section Transport
 
 variable {a b : ℝ} {hab : a < b}
 
-/-- The coordinate `x ↦ x 0` of `ℝ¹ = EuclideanSpace ℝ (Fin 1)`, as a linear isometry. -/
+/-- The coordinate $`x \mapsto x 0` of $`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ (Fin 1)`, as a
+linear isometry. -/
 private abbrev coordLIE : EuclideanSpace ℝ (Fin 1) ≃ₗᵢ[ℝ] ℝ :=
   (OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm
 
@@ -80,8 +91,8 @@ private theorem coordLIE_single (i : Fin 1) : coordLIE (EuclideanSpace.single i 
   exact (OrthonormalBasis.singleton_repr_symm (ι := Fin 1) (𝕜 := ℝ)
     (EuclideanSpace.single default 1)).trans (by simp)
 
-/-- The scalar field `p ↦ A (x₀ p, t) w` on the slab over `ℝ¹`, for a coefficient field `A` on the
-slab over the line and a fixed argument `w`. -/
+/-- The scalar field $`p \mapsto A(x_0(p), t)(w)` on the slab over $`\mathbb{R}^1`, for a
+coefficient field {lean}`A` on the slab over the line and a fixed argument {lean}`w`. -/
 private def evalCoord {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (A : HolderSpace α (slab (E := ℝ) a b) (G →L[ℝ] ℝ)) (w : G) :
     HolderSpace α (slab (E := EuclideanSpace ℝ (Fin 1)) a b) ℝ :=
@@ -134,7 +145,7 @@ private theorem ellipticity_evalCoord
   rw [Matrix.toQuadraticForm'_eq_mul_norm_sq]
   exact mul_le_mul_of_nonneg_right (by simpa [evalA, evalCoord_apply] using hA _) (sq_nonneg _)
 
-/-- **The forward operator on the line is the Euclidean operator on `ℝ¹`.** -/
+/-- *The forward operator on the line is the Euclidean operator on $`\mathbb{R}^1`.* -/
 private theorem euclideanParabolicOperatorL_compSpatialL_coord (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := ℝ) a b) ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ))
     (B : HolderSpace α (slab (E := ℝ) a b) ((ℝ →L[ℝ] ℝ) →L[ℝ] ℝ))
@@ -159,7 +170,8 @@ private theorem euclideanParabolicOperatorL_compSpatialL_coord (hα : α ≤ 1)
   rw [hA, hB, hC]
   ring
 
-/-- Data transport `(f, g) ↦ (f ∘ (x₀ × id), g ∘ x₀)` from `ℝ` to `ℝ¹`, as a linear isometry. -/
+/-- Data transport $`(f, g) \mapsto (f \circ (x_0 \times id), g \circ x_0)` from $`\mathbb{R}` to
+$`\mathbb{R}^1`, as a linear isometry. -/
 private def dataCoordBridgeLIE (a b : ℝ) :
     (HolderSpace α (slab (E := ℝ) a b) ℝ × CkHolderSpace 2 α ℝ ℝ) ≃ₗᵢ[ℝ]
       (HolderSpace α (slab (E := EuclideanSpace ℝ (Fin 1)) a b) ℝ ×
@@ -175,10 +187,12 @@ section InitialData
 
 variable {T : ℝ≥0}
 
-/-- **The initial-data isomorphism on the line.** For `0 < α < 1`, `0 < T`, and coefficient
-fields `A`, `B`, `C` in `C_b^{α,α/2}(ℝ × [0, T])` with `0 < lam ≤ A p (h, k ↦ h k)`, the map
-`u ↦ (∂ₜu - A·D_x²u - B·D_xu - C·u, u(·, 0))` as a Banach-space isomorphism onto
-`C_b^{α,α/2}(ℝ × [0, T]) × C_b^{2,α}(ℝ)`. -/
+/-- *The initial-data isomorphism on the line.* For $`0 < \alpha < 1`, $`0 < T`, and coefficient
+fields {lean}`A`, {lean}`B`, {lean}`C` in $`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [0, T])` with
+$`0 < \mathit{lam} \le A(p)(h, k \mapsto h k)`, the map
+$`u \mapsto (\partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u, u(\cdot, 0))` as a
+Banach-space isomorphism onto
+$`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [0, T]) \times C_b^{2,\alpha}(\mathbb{R})`. -/
 def realInitialDataCLE (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     (A : HolderSpace α (slab (E := ℝ) 0 T) ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ))
     (B : HolderSpace α (slab (E := ℝ) 0 T) ((ℝ →L[ℝ] ℝ) →L[ℝ] ℝ))
@@ -199,7 +213,7 @@ variable {hα₀ : 0 < α} {hα₁ : α < 1} {hT : (0 : ℝ) < T}
   {C : HolderSpace α (slab (E := ℝ) 0 T) (ℝ →L[ℝ] ℝ)}
   {hA : ∃ lam : ℝ, 0 < lam ∧ ∀ p, lam ≤ A p (ContinuousLinearMap.mul ℝ ℝ)}
 
-/-- The initial-data isomorphism on the line sends `u` to `(P u, u(·, 0))`. -/
+/-- The initial-data isomorphism on the line sends {lean}`u` to $`(P u, u(\cdot, 0))`. -/
 @[simp] theorem realInitialDataCLE_apply (u : ParabolicC2HolderSpace α ℝ ℝ hT) :
     realInitialDataCLE hα₀ hα₁ hT A B C hA u =
       (parabolicOperatorL hα₁.le A B C u,
@@ -215,7 +229,7 @@ variable {hα₀ : 0 < α} {hα₁ : α < 1} {hT : (0 : ℝ) < T}
       euclideanParabolicOperatorL_compSpatialL_coord hα₁.le A B C u
   · simp [dataCoordBridgeLIE, spatialTraceL_compSpatialL]
 
-/-- The inverse of `realInitialDataCLE` satisfies the forward PDE with forcing `d.1`. -/
+/-- The inverse of {name}`realInitialDataCLE` satisfies the forward PDE with forcing {lean}`d.1`. -/
 @[simp] theorem parabolicOperatorL_realInitialDataCLE_symm_apply
     (d : HolderSpace α (slab (E := ℝ) 0 T) ℝ × CkHolderSpace 2 α ℝ ℝ) :
     parabolicOperatorL hα₁.le A B C
@@ -223,7 +237,7 @@ variable {hα₀ : 0 < α} {hα₁ : α < 1} {hT : (0 : ℝ) < T}
   congrArg Prod.fst <| (realInitialDataCLE_apply _).symm.trans
     ((realInitialDataCLE hα₀ hα₁ hT A B C hA).apply_symm_apply d)
 
-/-- The inverse of `realInitialDataCLE` has initial trace `d.2`. -/
+/-- The inverse of {name}`realInitialDataCLE` has initial trace {lean}`d.2`. -/
 @[simp] theorem spatialTraceL_realInitialDataCLE_symm_apply
     (d : HolderSpace α (slab (E := ℝ) 0 T) ℝ × CkHolderSpace 2 α ℝ ℝ) :
     spatialTraceL ⟨0, left_mem_Icc.2 hT.le⟩
@@ -233,11 +247,13 @@ variable {hα₀ : 0 < α} {hα₁ : α < 1} {hT : (0 : ℝ) < T}
 
 end InitialDataEval
 
-/-- **The Cauchy problem on the line is well posed.** For `0 < α < 1`, a horizon `T > 0` and
-coefficient fields `A`, `B`, `C` in `C_b^{α,α/2}(ℝ × [0, T])` whose second-order part is uniformly
-parabolic, `lam ≤ A p (h, k ↦ h k)` with `0 < lam`, the initial-data map
-`u ↦ (∂ₜu - A·D_x²u - B·D_xu - C·u, u(·, 0))` is an isomorphism of Banach spaces from
-`C_b^{2+α,1+α/2}` onto `C_b^{α,α/2} × C_b^{2,α}`. -/
+/-- *The Cauchy problem on the line is well posed.* For $`0 < \alpha < 1`, a horizon $`T > 0` and
+coefficient fields {lean}`A`, {lean}`B`, {lean}`C` in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [0, T])` whose second-order part is uniformly parabolic,
+$`\mathit{lam} \le A(p)(h, k \mapsto h k)` with {lean}`0 < lam`, the initial-data map
+$`u \mapsto (\partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u, u(\cdot, 0))` is an
+isomorphism of Banach spaces from $`C_b^{2+\alpha,1+\alpha/2}` onto
+$`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`. -/
 theorem isInvertible_parabolicOperatorL_prod_spatialTraceL_real (hα₀ : 0 < α) (hα₁ : α < 1)
     {T : ℝ≥0} (hT : (0 : ℝ) < T)
     {A : HolderSpace α (slab (E := ℝ) 0 T) ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ)}
@@ -263,10 +279,10 @@ private theorem realInitialDataCLE_symm_eq {T : ℝ≥0} (hα₀ : 0 < α) (hα�
   ContinuousLinearMap.ext fun d ↦ by
     simp [realInitialDataCLE]
 
-/-- **Uniform Schauder estimate for the initial-value problem on the line.** For `0 < α < 1`, an
-ellipticity constant `lam > 0`, a bound `K` on the Hölder norms of the coefficients and a bound `T₀`
-on the horizon, the solution operators of the initial-value problems on `ℝ × [0, T]`, `T ≤ T₀`, are
-bounded uniformly in operator norm. -/
+/-- *Uniform Schauder estimate for the initial-value problem on the line.* For $`0 < \alpha < 1`, an
+ellipticity constant {lean}`lam > 0`, a bound {lean}`K` on the Hölder norms of the coefficients and
+a bound {lean}`T₀` on the horizon, the solution operators of the initial-value problems on
+$`\mathbb{R} \times [0, T]`, $`T \le T_0`, are bounded uniformly in operator norm. -/
 theorem exists_norm_realInitialDataCLE_symm_le (hα₀ : 0 < α) (hα₁ : α < 1) {lam : ℝ}
     (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -288,9 +304,10 @@ theorem exists_norm_realInitialDataCLE_symm_le (hα₀ : 0 < α) (hα₁ : α < 
     (fun _ ↦ (norm_evalCoord_le B ContinuousLinearMap.norm_id_le).trans hBk)
     ((norm_evalCoord_le C₀ norm_one.le).trans hCk)
 
-/-- **Lipschitz dependence of the line initial-value solution operator on `(A, B, C)`.** Under the
-bounds of `exists_norm_realInitialDataCLE_symm_le`, the solution operators for `(A, B, C)` and
-`(A', B', C')` differ in operator norm by at most `C (‖A - A'‖ + ‖B - B'‖ + ‖C - C'‖)`. -/
+/-- *Lipschitz dependence of the line initial-value solution operator on $`(A, B, C)`.* Under the
+bounds of {name}`exists_norm_realInitialDataCLE_symm_le`, the solution operators for $`(A, B, C)`
+and $`(A', B', C')` differ in operator norm by at most $`C (\|A - A'\| + \|B - B'\| + \|C - C'\|)`.
+-/
 theorem exists_norm_realInitialDataCLE_symm_sub_le (hα₀ : 0 < α) (hα₁ : α < 1) {lam : ℝ}
     (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -355,8 +372,8 @@ private abbrev revC2LIE (ht : t₀ < t₁) :
   timeReverseLIE (hab := ht) (a' := 0) (b' := (slabDuration ht : ℝ)) t₁ (sub_self t₁).symm
     (coe_slabDuration ht)
 
-/-- Terminal-data transport `(f, g) ↦ (-f ∘ timeReverse, g)` from `[t₀, t₁]` to `[0, t₁ - t₀]`, as a
-linear isometry. -/
+/-- Terminal-data transport $`(f, g) \mapsto (-f \circ \operatorname{timeReverse}, g)` from
+$`[t_0, t_1]` to $`[0, t_1 - t_0]`, as a linear isometry. -/
 private def terminalDataBridgeLIE (ht : t₀ < t₁) :
     (HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ × CkHolderSpace 2 α ℝ ℝ) ≃ₗᵢ[ℝ]
       (HolderSpace α (slab (E := ℝ) 0 (slabDuration ht)) ℝ × CkHolderSpace 2 α ℝ ℝ) :=
@@ -371,10 +388,13 @@ private theorem ellipticity_revHolder (ht : t₀ < t₁)
   rw [revHolderLIE, HolderSpace.slabTimeReverseLIE_apply]
   exact hA _
 
-/-- **The terminal-data isomorphism on the line.** For `0 < α < 1`, `t₀ < t₁`, and coefficient
-fields `A`, `B`, `C` in `C_b^{α,α/2}(ℝ × [t₀, t₁])` with `0 < lam ≤ A p (h, k ↦ h k)`, the map
-`u ↦ (∂ₜu + A·D_x²u + B·D_xu + C·u, u(·, t₁))` as a Banach-space isomorphism onto
-`C_b^{α,α/2}(ℝ × [t₀, t₁]) × C_b^{2,α}(ℝ)`. -/
+/-- *The terminal-data isomorphism on the line.* For $`0 < \alpha < 1`, $`t_0 < t_1`, and
+coefficient fields {lean}`A`, {lean}`B`, {lean}`C` in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [t_0, t_1])` with
+$`0 < \mathit{lam} \le A(p)(h, k \mapsto h k)`, the map
+$`u \mapsto (\partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u, u(\cdot, t_1))` as a
+Banach-space isomorphism onto
+$`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [t_0, t_1]) \times C_b^{2,\alpha}(\mathbb{R})`. -/
 def realTerminalDataCLE (hα₀ : 0 < α) (hα₁ : α < 1) (ht : t₀ < t₁)
     (A : HolderSpace α (slab (E := ℝ) t₀ t₁) ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ))
     (B : HolderSpace α (slab (E := ℝ) t₀ t₁) ((ℝ →L[ℝ] ℝ) →L[ℝ] ℝ))
@@ -396,7 +416,8 @@ variable {hα₀ : 0 < α} {hα₁ : α < 1} {ht : t₀ < t₁}
   {C : HolderSpace α (slab (E := ℝ) t₀ t₁) (ℝ →L[ℝ] ℝ)}
   {hA : ∃ lam : ℝ, 0 < lam ∧ ∀ p, lam ≤ A p (ContinuousLinearMap.mul ℝ ℝ)}
 
-/-- The terminal-data isomorphism on the line sends `u` to `(P_back u, u(·, t₁))`. -/
+/-- The terminal-data isomorphism on the line sends {lean}`u` to
+$`(P_{\mathrm{back}} u, u(\cdot, t_1))`. -/
 @[simp] theorem realTerminalDataCLE_apply (u : ParabolicC2HolderSpace α ℝ ℝ ht) :
     realTerminalDataCLE hα₀ hα₁ ht A B C hA u =
       (backwardParabolicOperatorL hα₁.le A B C u,
@@ -415,15 +436,16 @@ variable {hα₀ : 0 < α} {hα₁ : α < 1} {ht : t₀ < t₁}
       spatialTraceL_timeReverseLIE_left (T := t₁) (ha := (sub_self t₁).symm)
         (hb := coe_slabDuration ht) u
 
-/-- The underlying continuous linear map of `realTerminalDataCLE` is the product of the backward
-parabolic operator on the line and the terminal spatial trace. -/
+/-- The underlying continuous linear map of {name}`realTerminalDataCLE` is the product of the
+backward parabolic operator on the line and the terminal spatial trace. -/
 theorem realTerminalDataCLE_toContinuousLinearMap :
     (realTerminalDataCLE hα₀ hα₁ ht A B C hA).toContinuousLinearMap =
       (backwardParabolicOperatorL (ht := ht) hα₁.le A B C).prod
         (spatialTraceL (F := ℝ) ⟨t₁, right_mem_Icc.2 ht.le⟩) :=
   ContinuousLinearMap.ext fun u ↦ by simp
 
-/-- The inverse of `realTerminalDataCLE` satisfies the backward PDE with forcing `d.1`. -/
+/-- The inverse of {name}`realTerminalDataCLE` satisfies the backward PDE with forcing {lean}`d.1`.
+-/
 @[simp] theorem backwardParabolicOperatorL_realTerminalDataCLE_symm_apply
     (d : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ × CkHolderSpace 2 α ℝ ℝ) :
     backwardParabolicOperatorL hα₁.le A B C
@@ -431,7 +453,7 @@ theorem realTerminalDataCLE_toContinuousLinearMap :
   congrArg Prod.fst <| (realTerminalDataCLE_apply _).symm.trans
     ((realTerminalDataCLE hα₀ hα₁ ht A B C hA).apply_symm_apply d)
 
-/-- The inverse of `realTerminalDataCLE` has terminal trace `d.2`. -/
+/-- The inverse of {name}`realTerminalDataCLE` has terminal trace {lean}`d.2`. -/
 @[simp] theorem spatialTraceL_realTerminalDataCLE_symm_apply
     (d : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ × CkHolderSpace 2 α ℝ ℝ) :
     spatialTraceL ⟨t₁, right_mem_Icc.2 ht.le⟩
@@ -439,7 +461,7 @@ theorem realTerminalDataCLE_toContinuousLinearMap :
   congrArg Prod.snd <| (realTerminalDataCLE_apply _).symm.trans
     ((realTerminalDataCLE hα₀ hα₁ ht A B C hA).apply_symm_apply d)
 
-/-- The inverse of `realTerminalDataCLE` takes value `d.2 x` at `(x, t₁)`. -/
+/-- The inverse of {name}`realTerminalDataCLE` takes value {lean}`d.2 x` at $`(x, t_1)`. -/
 @[simp] theorem realTerminalDataCLE_symm_apply_slabMk_right
     (d : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ × CkHolderSpace 2 α ℝ ℝ) (x : ℝ) :
     (realTerminalDataCLE hα₀ hα₁ ht A B C hA).symm d
@@ -448,11 +470,13 @@ theorem realTerminalDataCLE_toContinuousLinearMap :
 
 end TerminalDataEval
 
-/-- **The terminal-value problem on the line is well posed.** For `0 < α < 1`, a slab
-`ℝ × [t₀, t₁]` and coefficient fields `A`, `B`, `C` in `C_b^{α,α/2}` with
-`lam ≤ A p (h, k ↦ h k)` and `0 < lam`, the terminal-data map
-`u ↦ (∂ₜu + A·D_x²u + B·D_xu + C·u, u(·, t₁))` is an isomorphism of Banach spaces from
-`C_b^{2+α,1+α/2}` onto `C_b^{α,α/2} × C_b^{2,α}`. -/
+/-- *The terminal-value problem on the line is well posed.* For $`0 < \alpha < 1`, a slab
+$`\mathbb{R} \times [t_0, t_1]` and coefficient fields {lean}`A`, {lean}`B`, {lean}`C` in
+$`C_b^{\alpha,\alpha/2}` with $`\mathit{lam} \le A(p)(h, k \mapsto h k)` and {lean}`0 < lam`, the
+terminal-data map
+$`u \mapsto (\partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u, u(\cdot, t_1))` is an
+isomorphism of Banach spaces from $`C_b^{2+\alpha,1+\alpha/2}` onto
+$`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`. -/
 theorem isInvertible_backwardParabolicOperatorL_prod_spatialTraceL_real (hα₀ : 0 < α)
     (hα₁ : α < 1) {t₀ t₁ : ℝ} (ht : t₀ < t₁)
     {A : HolderSpace α (slab (E := ℝ) t₀ t₁) ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ)}
@@ -479,10 +503,10 @@ private theorem realTerminalDataCLE_symm_eq (hα₀ : 0 < α) (hα₁ : α < 1) 
   ContinuousLinearMap.ext fun d ↦ by
     simp [realTerminalDataCLE]
 
-/-- **Uniform Schauder estimate for the terminal-value problem on the line.** For `0 < α < 1`,
-an ellipticity constant `lam > 0`, a bound `K` on the Hölder norms of the coefficients and a bound
-`T₀` on the slab duration, the solution operators of the terminal-value problems on `ℝ × [t₀, t₁]`,
-`t₁ - t₀ ≤ T₀`, are bounded uniformly in operator norm. -/
+/-- *Uniform Schauder estimate for the terminal-value problem on the line.* For $`0 < \alpha < 1`,
+an ellipticity constant {lean}`lam > 0`, a bound {lean}`K` on the Hölder norms of the coefficients
+and a bound {lean}`T₀` on the slab duration, the solution operators of the terminal-value problems
+on $`\mathbb{R} \times [t_0, t_1]`, $`t_1 - t_0 \le T_0`, are bounded uniformly in operator norm. -/
 theorem exists_norm_realTerminalDataCLE_symm_le (hα₀ : 0 < α) (hα₁ : α < 1) {lam : ℝ}
     (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {t₀ t₁ : ℝ} (ht : t₀ < t₁), t₁ - t₀ ≤ T₀ →
@@ -504,9 +528,10 @@ theorem exists_norm_realTerminalDataCLE_symm_le (hα₀ : 0 < α) (hα₁ : α <
     (((revHolderLIE ht).norm_map B).le.trans hBk)
     (((revHolderLIE ht).norm_map C₀).le.trans hCk)
 
-/-- **Lipschitz dependence of the line terminal-value solution operator on `(A, B, C)`.** Under
-the bounds of `exists_norm_realTerminalDataCLE_symm_le`, the solution operators for `(A, B, C)` and
-`(A', B', C')` differ in operator norm by at most `C (‖A - A'‖ + ‖B - B'‖ + ‖C - C'‖)`. -/
+/-- *Lipschitz dependence of the line terminal-value solution operator on $`(A, B, C)`.* Under the
+bounds of {name}`exists_norm_realTerminalDataCLE_symm_le`, the solution operators for $`(A, B, C)`
+and $`(A', B', C')` differ in operator norm by at most $`C (\|A - A'\| + \|B - B'\| + \|C - C'\|)`.
+-/
 theorem exists_norm_realTerminalDataCLE_symm_sub_le (hα₀ : 0 < α) (hα₁ : α < 1) {lam : ℝ}
     (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {t₀ t₁ : ℝ} (ht : t₀ < t₁), t₁ - t₀ ≤ T₀ →

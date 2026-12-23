@@ -10,69 +10,74 @@ import TauCeti.Algebra.Order.Ring.TimeStep
 import TauCeti.Analysis.Sobolev.BesselPotential.Ehrling
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the Fourier-truncated Navier–Stokes equations
 
-Let `s > d / 2 + 1`, `ν ≥ 0` and `b ∈ Hˢ` real solenoidal with `2 C T ‖b‖ ≤ 1`, `C` the constant
-of the Riccati bound (`TauCeti.exists_isTruncatedNavierStokesSolution`). The solutions `u n` of
-the Fourier-truncated Navier–Stokes equations at the levels `n` with data `P_n b` are a Cauchy
-sequence in `C([0, T]; Hˢ)`
-(`TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`), and the modulus is
-uniform in the data near `b` (`TauCeti.exists_norm_sub_lt_of_isTruncatedNavierStokesSolution`).
+Let $`s > d / 2 + 1`, $`\nu \ge 0` and $`b \in H^s` real solenoidal with $`2 C T \|b\| \le 1`, $`C`
+the constant of the Riccati bound ({name}`TauCeti.exists_isTruncatedNavierStokesSolution`). The
+solutions $`u(n)` of the Fourier-truncated Navier–Stokes equations at the levels $`n` with data
+$`P_n b` are a Cauchy sequence in $`C([0, T]; H^s)`
+({forward}`TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`), and the modulus
+is uniform in the data near $`b`
+({forward}`TauCeti.exists_norm_sub_lt_of_isTruncatedNavierStokesSolution`).
 
-The `Hˢ` stability estimate loses one derivative, so the argument is that of Bona and Smith. Fix
-`m ≤ n` and compare `u n` with the solution `v` at level `n` with the smoother data `P_m b`.
-Interpolating the `L²` stability estimate against the `Hˢ` bounds,
-`‖u n(t) - v(t)‖_{Hˢ} ≤ (δ + C T (δ e^{CRT})^{1/s} (2R)^{(s-1)/s} ‖b‖ e^{CRT}) e^{CRT}`,
-`δ = ‖b - P_m b‖_{Hˢ}`
-(`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM`):
-the derivative that `v` gains, `‖P_m b‖_{H^{s+1}} ≤ (1 + m²)^{1/2} ‖b‖`, is paid for by the
-`L²` closeness of the data, `‖P_n b - P_m b‖_{L²} ≤ (1 + m²)^{-s/2} δ`. This bound tends to `0` as
-`m → ∞` uniformly in `n`. For fixed `m`, the solutions with the smooth data `P_m b` at the levels
-`n ≤ n'` differ in `Hˢ` by `O((1 + n²)^{-s/(2(s+1))})`
-(`TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le`).
+The $`H^s` stability estimate loses one derivative, so the argument is that of Bona and Smith. Fix
+$`m \le n` and compare $`u(n)` with the solution $`v` at level $`n` with the smoother data $`P_m b`.
+Interpolating the $`L^2` stability estimate against the $`H^s` bounds,
+$`\|u(n)(t) - v(t)\|_{H^s} \le (\delta + C T (\delta e^{CRT})^{1/s} (2R)^{(s-1)/s} \|b\| e^{CRT}) e^{CRT}`,
+$`\delta = \|b - P_m b\|_{H^s}`
+({forward}`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM`): the
+derivative that $`v` gains, $`\|P_m b\|_{H^{s+1}} \le (1 + m^2)^{1/2} \|b\|`, is paid for by the
+$`L^2` closeness of the data, $`\|P_n b - P_m b\|_{L^2} \le (1 + m^2)^{-s/2} \delta`. This bound
+tends to $`0` as $`m \to \infty` uniformly in $`n`. For fixed $`m`, the solutions with the smooth
+data $`P_m b` at the levels $`n \le n'` differ in $`H^s` by $`O((1 + n^2)^{-s/(2(s+1))})`
+({forward}`TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le`).
 
-In `L²` no derivative is lost, and neither `T` nor the data need be small: if the solutions at the
-levels `n` exist on `[0, T]`, are bounded in `Hˢ` uniformly in `n` and have data converging in
-`L²`, they converge in `C([0, T]; L²)`
-(`TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution_of_tendsto`),
-since two of them, at levels `n ≤ n'`, differ in `L²` on `[0, T]` by at most `e^{CRT}` times
-the sum of their distance at time `0` and `O((1 + n²)^{(1-s)/2})`. This applies to the data
-`S_n u₀`, the band-limited real solenoidal parts of `u₀ ∈ Hˢ`
-(`TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution`).
+In $`L^2` no derivative is lost, and neither $`T` nor the data need be small: if the solutions at
+the levels $`n` exist on $`[0, T]`, are bounded in $`H^s` uniformly in $`n` and have data converging
+in $`L^2`, they converge in $`C([0, T]; L^2)`
+({forward}`TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution_of_tendsto`),
+since two of them, at levels $`n \le n'`, differ in $`L^2` on $`[0, T]` by at most $`e^{CRT}` times
+the sum of their distance at time $`0` and $`O((1 + n^2)^{(1-s)/2})`. This applies to the data
+$`S_n u_0`, the band-limited real solenoidal parts of $`u_0 \in H^s`
+({forward}`TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution`).
 
 ## Main declarations
 
-* `TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution`: `Hˢ` stability at one
-  level with the `H^{s-1}` distance interpolated between `L²` and `Hˢ`.
-* `TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le`: two levels, the same
-  data.
-* `TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM`: the Bona–Smith
-  comparison with the smoother data `P_m b`.
-* `TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`: the Cauchy property.
-* `TauCeti.exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution_of_le`: the `L²`
-  distance at two levels, from `Hˢ` bounds alone.
-* `TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution_of_tendsto`:
-  solutions bounded in `Hˢ` on `[0, T]` with data converging in `L²` converge in `L²`, uniformly
-  on `[0, T]`.
-* `TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution`: the case of
-  the data `S_n u₀`.
-* `TauCeti.exists_norm_sub_lt_of_isTruncatedNavierStokesSolution`: continuity of the truncated
-  solution maps, uniformly in the level.
+* {forward}`TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution`: $`H^s` stability at
+  one level with the $`H^{s-1}` distance interpolated between $`L^2` and $`H^s`.
+* {forward}`TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le`: two levels,
+  the same data.
+* {forward}`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM`: the
+  Bona–Smith comparison with the smoother data $`P_m b`.
+* {forward}`TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`: the Cauchy
+  property.
+* {forward}`TauCeti.exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution_of_le`: the
+  $`L^2` distance at two levels, from $`H^s` bounds alone.
+* {forward}`TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution_of_tendsto`:
+  solutions bounded in $`H^s` on $`[0, T]` with data converging in $`L^2` converge in $`L^2`,
+  uniformly on $`[0, T]`.
+* {forward}`TauCeti.exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution`: the
+  case of the data $`S_n u_0`.
+* {forward}`TauCeti.exists_norm_sub_lt_of_isTruncatedNavierStokesSolution`: continuity of the
+  truncated solution maps, uniformly in the level.
 
 ## References
 
-* T. Kato, *Nonstationary flows of viscous and ideal fluids in `ℝ³`*, J. Funct. Anal. **9** (1972),
-  296–305.
+* T. Kato, _Nonstationary flows of viscous and ideal fluids in $`\mathbb{R}^3`_, J. Funct. Anal. *9*
+  (1972), 296–305.
 * T. Kato, *Quasi-linear equations of evolution, with applications to partial differential
-  equations*, Lecture Notes in Math. **448**, Springer, 1975, 25–70.
-* J. L. Bona and R. Smith, *The initial-value problem for the Korteweg–de Vries equation*, Philos.
-  Trans. Roy. Soc. London Ser. A **278** (1975), 555–601 (the regularized data `P_m b`).
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+  equations*, Lecture Notes in Math. *448*, Springer, 1975, 25–70.
+* J. L. Bona and R. Smith, _The initial-value problem for the Korteweg–de Vries equation_, Philos.
+  Trans. Roy. Soc. London Ser. A *278* (1975), 555–601 (the regularized data $`P_m b`).
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 3.
 * J. Bedrossian and V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
-  Navier–Stokes Equations*, Graduate Studies in Math. **225**, AMS, 2022, Chapter 4.
+  Navier–Stokes Equations*, Graduate Studies in Math. *225*, AMS, 2022, Chapter 4.
 -/
 
 public section
@@ -91,15 +96,15 @@ open BesselPotentialSpace
 
 local notation "E_ℂ" => WithLp 2 (Complexification E)
 
-/-- **`Hˢ` stability of truncated solutions, after Bona–Smith.** Let `s > d / 2 + 1`. There is
-`C ≥ 0` such that for `ν ≥ 0` and solutions `x, y` on `[0, T]` of the truncated equations at the
-same level `N` with `‖x‖_{Hˢ}, ‖y‖_{Hˢ} ≤ R` and `‖P_N y(0)‖_{H^{s+1}} ≤ L`, on `[0, T]`
+/-- *$`H^s` stability of truncated solutions, after Bona–Smith.* Let $`s > d / 2 + 1`. There is
+$`C \ge 0` such that for $`\nu \ge 0` and solutions $`x, y` on $`[0, T]` of the truncated equations
+at the same level $`N` with $`\|x\|_{H^s}, \|y\|_{H^s} \le R` and $`\|P_N y(0)\|_{H^{s+1}} \le L`,
+on $`[0, T]`
 
-`‖x(t) - y(t)‖ ≤ (‖x(0) - y(0)‖ + C T (‖x(0) - y(0)‖_{L²} e^{CRT})^{1/s} (2R)^{(s-1)/s} L e^{CRT})
-  e^{CRT}`.
+$`\|x(t) - y(t)\| \le (\|x(0) - y(0)\| + C T (\|x(0) - y(0)\|_{L^2} e^{CRT})^{1/s} (2R)^{(s-1)/s} L e^{CRT}) e^{CRT}`.
 
-The `L²` distance controls the `H^{s-1}` distance by interpolation, and this is the factor that the
-term losing one derivative needs. -/
+The $`L^2` distance controls the $`H^{s-1}` distance by interpolation, and this is the factor that
+the term losing one derivative needs. -/
 theorem exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν N T R L : ℝ} {x y : ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν →
@@ -155,15 +160,17 @@ theorem exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution
         mul_le_mul (mul_le_mul_of_nonneg_right (by linarith) hc) ht.2 ht.1 (by positivity)
     _ = _ := by ring
 
-/-- A band-limited field at level `n` has the same lift to `H^{s+1}` at every level `n' ≥ n`. -/
+/-- A band-limited field at level {lean}`n` has the same lift to $`H^{s+1}` at every level
+$`n' \ge n`. -/
 private theorem truncationCLM_eq_of_le_of_truncatedSolenoidalRealProjectionCLM_eq {n n' : ℝ}
     (h : n ≤ n') {a : H^{s}(E, E_ℂ)} (ha : truncatedSolenoidalRealProjectionCLM n s a = a) :
     truncationCLM n' (s + 1) s a = truncationCLM n (s + 1) s a := by
   obtain ⟨hN, -, -⟩ := truncatedSolenoidalRealProjectionCLM_eq_self_iff.1 ha
   rw [← truncationCLM_truncationCLM_of_le (s := s) h a, hN]
 
-/-- The interpolation inequality `‖a - b‖_{Hˢ} ≤ ‖a - b‖_{L²}^{1/(s+1)} ‖a - b‖_{H^{s+1}}^{s/(s+1)}`
-for band-limited real solenoidal fields `a` at level `n` and `b` at level `n' ≥ n`. -/
+/-- The interpolation inequality
+$`\|a - b\|_{H^s} \le \|a - b\|_{L^2}^{1/(s+1)} \|a - b\|_{H^{s+1}}^{s/(s+1)}` for band-limited real
+solenoidal fields {lean}`a` at level {lean}`n` and {lean}`b` at level $`n' \ge n`. -/
 private theorem norm_sub_le_rpow_of_le (h0 : 0 ≤ s) {n n' : ℝ} (hnn : n ≤ n')
     {a b : H^{s}(E, E_ℂ)} (ha : truncatedSolenoidalRealProjectionCLM n s a = a)
     (hb : truncatedSolenoidalRealProjectionCLM n' s b = b) :
@@ -189,8 +196,8 @@ private theorem norm_sub_le_rpow_of_le (h0 : 0 ≤ s) {n n' : ℝ} (hnn : n ≤ 
   exact h.trans (mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow (norm_nonneg _) hzn (div_nonneg h0 hs1.le)) (by positivity))
 
-/-- The remainder of the `L²` stability estimate for one viscosity and two levels `n ≤ n'`: the
-frequencies of the convective term between `n` and `n'`. -/
+/-- The remainder of the $`L^2` stability estimate for one viscosity and two levels $`n \le n'`: the
+frequencies of the convective term between {lean}`n` and {lean}`n'`. -/
 private theorem norm_truncationCLM_sub_truncationCLM_convectiveCLM_le
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) {ν n n' R K : ℝ} (hn : 0 ≤ n) (hnn : n ≤ n')
     {x : H^{s}(E, E_ℂ)} (hR0 : 0 ≤ R) (hR : ‖x‖ ≤ R) (hK : ‖truncationCLM n (s + 1) s x‖ ≤ K) :
@@ -212,15 +219,16 @@ private theorem norm_truncationCLM_sub_truncationCLM_convectiveCLM_le
   exact mul_le_mul (mul_le_mul_of_nonneg_left hR (convectiveCLM hs0).opNorm_nonneg) hK
     (norm_nonneg _) (mul_nonneg (convectiveCLM hs0).opNorm_nonneg hR0)
 
-/-- **Truncated solutions at two levels with the same data.** Let `s > d / 2 + 1`. There is
-`C ≥ 0` such that for `0 ≤ n ≤ n'`, `ν ≥ 0` and solutions `x, y` on `[0, T]` of the truncated
-equations at levels `n` and `n'` with `x(0) = y(0)`, `‖x‖_{Hˢ}, ‖y‖_{Hˢ} ≤ R` and
-`‖P_n x(0)‖_{H^{s+1}} ≤ L`, on `[0, T]`
+/-- *Truncated solutions at two levels with the same data.* Let $`s > d / 2 + 1`. There is
+$`C \ge 0` such that for $`0 \le n \le n'`, $`\nu \ge 0` and solutions $`x, y` on $`[0, T]` of the
+truncated equations at levels $`n` and $`n'` with $`x(0) = y(0)`, $`\|x\|_{H^s}, \|y\|_{H^s} \le R`
+and $`\|P_n x(0)\|_{H^{s+1}} \le L`, on $`[0, T]`
 
-`‖x(t) - y(t)‖ ≤ ((1 + n²)^{-s/2} C R L T e^{CRT})^{1/(s+1)} (2 L e^{CRT})^{s/(s+1)}`.
+$`\|x(t) - y(t)\| \le ((1 + n^2)^{-s/2} C R L T e^{CRT})^{1/(s+1)} (2 L e^{CRT})^{s/(s+1)}`.
 
-The `L²` distance is of order `(1 + n²)^{-s/2}`, the size of the frequencies above `n` of the
-convective term, and interpolation against the `H^{s+1}` bounds turns this into `Hˢ` smallness. -/
+The $`L^2` distance is of order $`(1 + n^2)^{-s/2}`, the size of the frequencies above $`n` of the
+convective term, and interpolation against the $`H^{s+1}` bounds turns this into $`H^s` smallness.
+-/
 theorem exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν n n' T R L : ℝ} {x y : ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν → 0 ≤ n → n ≤ n' →
@@ -279,16 +287,17 @@ theorem exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le
       (Real.rpow_le_rpow (by positivity) hsum (by positivity)) (by positivity)
       (Real.rpow_nonneg (by positivity) _))
 
-/-- **Comparison with smoother data.** Let `s > d / 2 + 1`. There is `C ≥ 0` such that for
-`0 ≤ m ≤ n`, `ν ≥ 0` and solutions `x, y` on `[0, T]` of the truncated equations at level `n` with
-data `x(0) = P_n b`, `y(0) = P_m b` and `‖x‖_{Hˢ}, ‖y‖_{Hˢ} ≤ R`, on `[0, T]`, with
-`δ = ‖b - P_m b‖_{Hˢ}`,
+/-- *Comparison with smoother data.* Let $`s > d / 2 + 1`. There is $`C \ge 0` such that for
+$`0 \le m \le n`, $`\nu \ge 0` and solutions $`x, y` on $`[0, T]` of the truncated equations at
+level $`n` with data $`x(0) = P_n b`, $`y(0) = P_m b` and $`\|x\|_{H^s}, \|y\|_{H^s} \le R`, on
+$`[0, T]`, with $`\delta = \|b - P_m b\|_{H^s}`,
 
-`‖x(t) - y(t)‖ ≤ (δ + C T (δ e^{CRT})^{1/s} (2R)^{(s-1)/s} ‖b‖ e^{CRT}) e^{CRT}`.
+$`\|x(t) - y(t)\| \le (\delta + C T (\delta e^{CRT})^{1/s} (2R)^{(s-1)/s} \|b\| e^{CRT}) e^{CRT}`.
 
-This is the bound of Bona and Smith: `y` is smoother, `‖P_m b‖_{H^{s+1}} ≤ (1 + m²)^{1/2} ‖b‖`,
-but its data are closer to those of `x` in `L²`, `‖P_n b - P_m b‖_{L²} ≤ (1 + m²)^{-s/2} δ`, and
-the two powers of `1 + m²` cancel. -/
+This is the bound of Bona and Smith: $`y` is smoother,
+$`\|P_m b\|_{H^{s+1}} \le (1 + m^2)^{1/2} \|b\|`, but its data are closer to those of $`x` in
+$`L^2`, $`\|P_n b - P_m b\|_{L^2} \le (1 + m^2)^{-s/2} \delta`, and the two powers of $`1 + m^2`
+cancel. -/
 theorem exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν m n T R : ℝ} {b : H^{s}(E, E_ℂ)} {x y : ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν →
@@ -338,8 +347,8 @@ theorem exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM
 
 /-! ### The Cauchy property -/
 
-/-- The solutions of the truncated equations at every level `n` with the smoother data `P_m b`,
-`m ≤ n`. -/
+/-- The solutions of the truncated equations at every level $`n` with the smoother data $`P_m b`,
+$`m \le n`. -/
 private theorem exists_isTruncatedNavierStokesSolution_truncationCLM
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) {C : ℝ} (hC : 0 ≤ C)
     (hex : ∀ {ν : ℝ}, 0 ≤ ν → ∀ (N : ℝ) {u₀ : H^{s}(E, E_ℂ)},
@@ -365,17 +374,17 @@ private theorem exists_isTruncatedNavierStokesSolution_truncationCLM
   refine ⟨v, fun n m hmn ↦ ?_, hv, fun n m t ht ↦ (hvb n m t ht).2.trans (by linarith [hd n m])⟩
   rw [hv0, truncatedSolenoidalRealProjectionCLM_eq_of_le (by exact_mod_cast hmn) (hS m)]
 
-/-- **The truncated solutions form a Cauchy sequence in `C([0, T]; Hˢ)`.** Let `s > d / 2 + 1`
-and let `C` be the constant of the Riccati bound (`TauCeti.exists_isTruncatedNavierStokesSolution`).
-For `ν ≥ 0`, a real solenoidal field `b ∈ Hˢ` and `2 C T ‖b‖ ≤ 1`, solutions `u n` on `[0, T]` of
-the truncated equations at the levels `n` with data `P_n b` and `‖u n‖ ≤ 2 ‖b‖` are uniformly
-Cauchy on `[0, T]`.
+/-- *The truncated solutions form a Cauchy sequence in $`C([0, T]; H^s)`.* Let $`s > d / 2 + 1` and
+let $`C` be the constant of the Riccati bound
+({name}`TauCeti.exists_isTruncatedNavierStokesSolution`). For $`\nu \ge 0`, a real solenoidal field
+$`b \in H^s` and $`2 C T \|b\| \le 1`, solutions $`u(n)` on $`[0, T]` of the truncated equations at
+the levels $`n` with data $`P_n b` and $`\|u n\| \le 2 \|b\|` are uniformly Cauchy on $`[0, T]`.
 
-This is the argument of Bona and Smith: `u n` is close to the solution at level `n` with the
-smoother data `P_m b`, uniformly in `n ≥ m`
-(`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM`), and for fixed
-`m` these converge as `n → ∞`
-(`TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le`). -/
+This is the argument of Bona and Smith: $`u(n)` is close to the solution at level $`n` with the
+smoother data $`P_m b`, uniformly in $`n \ge m`
+({name}`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution_truncationCLM`), and for fixed
+$`m` these converge as $`n \to \infty`
+({name}`TauCeti.exists_norm_sub_le_rpow_of_isTruncatedNavierStokesSolution_of_le`). -/
 theorem exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν T : ℝ} {b : H^{s}(E, E_ℂ)} {u : ℕ → ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν →
@@ -431,16 +440,17 @@ theorem exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution
     norm_sub_rev (v n' m₀ t) (u n' t), hAn n (le_of_max_le_left hn) t ht,
     hAn n' (le_of_max_le_left hn') t ht]
 
-/-! ### Convergence in `L²` under an `Hˢ` bound -/
+/-! ### Convergence in $`L^2` under an $`H^s` bound -/
 
-/-- **The `L²` distance of truncated solutions bounded in `Hˢ`.** Let `s > d / 2 + 1`. There is
-`C ≥ 0` such that for `ν ≥ 0`, `0 ≤ n ≤ n'` and solutions `x, y` on `[0, T]` of the truncated
-equations at levels `n` and `n'` with `‖x‖_{Hˢ}, ‖y‖_{Hˢ} ≤ R`, on `[0, T]`
+/-- *The $`L^2` distance of truncated solutions bounded in $`H^s`.* Let $`s > d / 2 + 1`. There is
+$`C \ge 0` such that for $`\nu \ge 0`, $`0 \le n \le n'` and solutions $`x, y` on $`[0, T]` of the
+truncated equations at levels $`n` and $`n'` with $`\|x\|_{H^s}, \|y\|_{H^s} \le R`, on $`[0, T]`
 
-`‖x(t) - y(t)‖_{L²} ≤ (‖x(0) - y(0)‖_{L²} + C R² (1 + n²)^{(1-s)/2} t) e^{C R t}`.
+$`\|x(t) - y(t)\|_{L^2} \le (\|x(0) - y(0)\|_{L^2} + C R^2 (1 + n^2)^{(1-s)/2} t) e^{C R t}`.
 
-Only `Hˢ` bounds are used: the lift `P_n x ∈ H^{s+1}` in the convective term costs
-`(1 + n²)^{1/2}`, and the frequencies of that term above `n` gain `(1 + n²)^{-s/2}` in `L²`. -/
+Only $`H^s` bounds are used: the lift $`P_n x \in H^{s+1}` in the convective term costs
+$`(1 + n^2)^{1/2}`, and the frequencies of that term above $`n` gain $`(1 + n^2)^{-s/2}` in $`L^2`.
+-/
 theorem exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution_of_le
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν n n' T R : ℝ} {x y : ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν → 0 ≤ n → n ≤ n' →
@@ -472,14 +482,15 @@ theorem exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution_of_le
   refine h.trans ?_
   gcongr <;> linarith
 
-/-- **Convergence of the truncated solutions in `C([0, T]; L²)`.** Let `s > d / 2 + 1` and
-`ν ≥ 0`. If, for every `n : ℕ`, `u n` solves the truncated equations at level `n` on `[0, T]`, all
-of them are bounded by `R` in `Hˢ`, and their data `u n 0` converge in `L²` to `w₀`, then they
-converge in `L²`, uniformly on `[0, T]`, to a continuous path `w` with `w 0 = w₀`.
+/-- *Convergence of the truncated solutions in $`C([0, T]; L^2)`.* Let $`s > d / 2 + 1` and
+$`\nu \ge 0`. If, for every $`n : \mathbb{N}`, $`u(n)` solves the truncated equations at level $`n`
+on $`[0, T]`, all of them are bounded by {lean}`R` in $`H^s`, and their data $`u(n)(0)` converge in
+$`L^2` to {lean}`w₀`, then they converge in $`L^2`, uniformly on $`[0, T]`, to a continuous path
+$`w` with $`w 0 = w_0`.
 
-Neither `T` nor the data are required to be small, in contrast to
-`TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`, which gives convergence in
-`Hˢ`. -/
+Neither {lean}`T` nor the data are required to be small, in contrast to
+{name}`TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`, which gives
+convergence in $`H^s`. -/
 theorem exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution_of_tendsto
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) {ν T R : ℝ} (hν : 0 ≤ ν)
     {u : ℕ → ℝ → H^{s}(E, E_ℂ)}
@@ -543,11 +554,11 @@ theorem exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution
   refine ⟨w, hunif.continuousOn (Frequently.of_forall fun n ↦ ?_), hu₀.limUnder_eq, hunif⟩
   exact L.continuous.comp_continuousOn fun t ht ↦ ((hu n).hasDerivWithinAt t ht).continuousWithinAt
 
-/-- **Convergence of the truncated solutions in `C([0, T]; L²)`** for the data `S_n u₀`. Let
-`s > d / 2 + 1`, `ν ≥ 0` and `u₀ ∈ Hˢ`. If, for every `n : ℕ`, `u n` solves the truncated equations
-at level `n` on `[0, T]` with data `S_n u₀`, and all of them are bounded by `R` in `Hˢ`, then they
-converge in `L²`, uniformly on `[0, T]`, to a continuous path `w` with `w 0 = ℙ (Re u₀)`, the real
-solenoidal part of `u₀`. -/
+/-- *Convergence of the truncated solutions in $`C([0, T]; L^2)`* for the data $`S_n u_0`. Let
+$`s > d / 2 + 1`, $`\nu \ge 0` and $`u_0 \in H^s`. If, for every $`n : \mathbb{N}`, $`u(n)` solves
+the truncated equations at level $`n` on $`[0, T]` with data $`S_n u_0`, and all of them are bounded
+by {lean}`R` in $`H^s`, then they converge in $`L^2`, uniformly on $`[0, T]`, to a continuous path
+$`w` with $`w(0) = \mathbb{P}(\operatorname{Re} u_0)`, the real solenoidal part of {lean}`u₀`. -/
 theorem exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) {ν T R : ℝ} (hν : 0 ≤ ν) (u₀ : H^{s}(E, E_ℂ))
     {u : ℕ → ℝ → H^{s}(E, E_ℂ)}
@@ -569,7 +580,7 @@ theorem exists_tendstoUniformlyOn_inclusionLp_of_isTruncatedNavierStokesSolution
 /-! ### Continuous dependence on the data -/
 
 /-- The middle term of the continuity estimate: solutions at the same level with the smoother
-data `P_m b'` and `P_m b`. -/
+data $`P_m b'` and $`P_m b`. -/
 private theorem norm_sub_lt_of_bonaSmith (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) {CL : ℝ}
     (hCL : 0 ≤ CL)
     (hL : ∀ {ν N T R L : ℝ} {x y : ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν →
@@ -614,14 +625,14 @@ private theorem norm_sub_lt_of_bonaSmith (hs : (finrank ℝ E : ℝ) + 2 < 2 * s
   have hR0 : 0 ≤ R := (norm_nonneg _).trans (hR _ b (by linarith) (hvb n m) t ht)
   gcongr
 
-/-- **Continuity of the truncated solution maps, uniformly in the level.** Let `s > d / 2 + 1`
-and let `C` be the constant of the Riccati bound. Let `u n` be solutions on `[0, T]` of the
-truncated equations at the levels `n` with data `P_n b`, for a real solenoidal `b ∈ Hˢ` with
-`2 C T ‖b‖ ≤ 1`, and `‖u n‖ ≤ 2 ‖b‖`. For every `ε > 0` there are `η > 0` and `m` such that, if
-`u' n` are such solutions with data `P_n b'` for a real solenoidal `b'` with
-`2 C T ‖b'‖ ≤ 1` and `‖b' - b‖ < η`, then `‖u' n(t) - u n(t)‖ < ε` for all `n ≥ m` and
-`t ∈ [0, T]`. The proof compares both with the solutions with the smoother data `P_m b'` and
-`P_m b`. -/
+/-- *Continuity of the truncated solution maps, uniformly in the level.* Let $`s > d / 2 + 1` and
+let $`C` be the constant of the Riccati bound. Let $`u(n)` be solutions on $`[0, T]` of the
+truncated equations at the levels $`n` with data $`P_n b`, for a real solenoidal $`b \in H^s` with
+$`2 C T \|b\| \le 1`, and $`\|u n\| \le 2 \|b\|`. For every $`\varepsilon > 0` there are $`\eta > 0`
+and $`m` such that, if $`u'(n)` are such solutions with data $`P_n b'` for a real solenoidal $`b'`
+with $`2 C T \|b'\| \le 1` and $`\|b' - b\| < \eta`, then $`\|u' n(t) - u n(t)\| < \varepsilon` for
+all $`n \ge m` and $`t \in [0, T]`. The proof compares both with the solutions with the smoother
+data $`P_m b'` and $`P_m b`. -/
 theorem exists_norm_sub_lt_of_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν T : ℝ} {b : H^{s}(E, E_ℂ)} {u : ℕ → ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν →

@@ -13,39 +13,48 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.RestrictIoo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularized solutions with initial values in `H¹`
+# Regularized solutions with initial values in $`H^1`
 
-For a scalar kernel `ρ ∈ L²(E; ℝ)` and `w ∈ H¹_σ(E)`, the mollified velocity `ρ ⋆ w` is bounded,
-so the convective term `((ρ ⋆ w) · ∇) w` of Leray's regularized equations is a field in `L²(E; E)`,
-`TauCeti.SolenoidalW1p.lerayConvection`. A weak solution of the regularized equations is then a weak
-solution of the linear Stokes system with the force `f - ((ρ ⋆ u) · ∇) u`, and the maximal
-regularity of the linear Stokes system applies to it.
+For a scalar kernel $`\rho \in L^2(E; \mathbb{R})` and $`w \in H^1_{\sigma}(E)`, the mollified
+velocity $`\rho \star w` is bounded, so the convective term $`((\rho \star w) \cdot \nabla) w` of
+Leray's regularized equations is a field in $`L^2(E; E)`,
+{forward}`TauCeti.SolenoidalW1p.lerayConvection`. A weak solution of the regularized equations is
+then a weak solution of the linear Stokes system with the force
+$`f - ((\rho \star u) \cdot \nabla) u`, and the maximal regularity of the linear Stokes system
+applies to it.
 
-In dimension two this gives bounds on `‖∇u‖_{L^∞(L²)}` and `‖Δu‖_{L²(L²)}` that do not depend on the
-kernel, as long as `‖ρ‖₁ ≤ 1`: the nonlinear term of the `H¹` energy identity is absorbed by
-Ladyzhenskaya's inequality, and Grönwall's inequality closes the estimate.
+In dimension two this gives bounds on $`\|\nabla u\|_{L^{\infty}(L^2)}` and
+$`\|\Delta u\|_{L^2(L^2)}` that do not depend on the kernel, as long as $`\|\rho\|_1 \le 1`: the
+nonlinear term of the $`H^1` energy identity is absorbed by Ladyzhenskaya's inequality, and
+Grönwall's inequality closes the estimate.
 
 ## Main results
 
-* `TauCeti.SolenoidalW1p.lerayConvection`: the field `((ρ ⋆ w) · ∇) w`, with
-  `TauCeti.SolenoidalW1p.inner_lerayConvection_toLpL`: it represents Leray's regularized convective
-  term on `H¹_σ(E)`.
-* `TauCeti.IsLerayRegularizedSolution.isLinearStokesSolution`: a weak solution of the regularized
-  equations solves the linear Stokes system with the force `f - ((ρ ⋆ u) · ∇) u`.
-* `TauCeti.SolenoidalW1p.two_mul_abs_inner_lerayConvection_le_of_finrank_eq_two`: in dimension
-  two, `2 |⟪Δw, ((ρ ⋆ w) · ∇) w⟫| ≤ ν ‖Δw‖² + 32 ν⁻³ ‖w‖² ‖∇w‖⁴` when `‖ρ‖₁ ≤ 1`.
-* `TauCeti.IsLerayRegularizedSolution.exists_bound_of_finrank_eq_two`: in dimension two, with an
-  initial value in `H¹_σ` and a force in `L²(L²)`, the solutions of the regularized equations
-  satisfy `‖∇u(t)‖² ≤ K` for almost every `t` and `∫ ‖Δu‖² ≤ K`, with `K` independent of the
-  kernel.
+* {forward}`TauCeti.SolenoidalW1p.lerayConvection`: the field $`((\rho \star w) \cdot \nabla) w`,
+  with {forward}`TauCeti.SolenoidalW1p.inner_lerayConvection_toLpL`: it represents Leray's
+  regularized convective term on $`H^1_{\sigma}(E)`.
+* {forward}`TauCeti.IsLerayRegularizedSolution.isLinearStokesSolution`: a weak solution of the
+  regularized equations solves the linear Stokes system with the force
+  $`f - ((\rho \star u) \cdot \nabla) u`.
+* {forward}`TauCeti.SolenoidalW1p.two_mul_abs_inner_lerayConvection_le_of_finrank_eq_two`: in
+  dimension two,
+  $`2 |\langle \Delta w, ((\rho \star w) \cdot \nabla) w \rangle| \le \nu \|\Delta w\|^2 + 32 \nu^{-3} \|w\|^2 \|\nabla w\|^4`
+  when $`\|\rho\|_1 \le 1`.
+* {forward}`TauCeti.IsLerayRegularizedSolution.exists_bound_of_finrank_eq_two`: in dimension two,
+  with an initial value in $`H^1_{\sigma}` and a force in $`L^2(L^2)`, the solutions of the
+  regularized equations satisfy $`\|\nabla u(t)\|^2 \le K` for almost every $`t` and
+  $`\int \|\Delta u\|^2 \le K`, with $`K` independent of the kernel.
 
 ## References
 
-* O. A. Ladyzhenskaya, *The Mathematical Theory of Viscous Incompressible Flow*, 2nd ed., Gordon and
+* O. A. Ladyzhenskaya, _The Mathematical Theory of Viscous Incompressible Flow_, 2nd ed., Gordon and
   Breach, 1969, Chapter 6, §4.
-* J. C. Robinson, J. L. Rodrigo, W. Sadowski, *The Three-Dimensional Navier–Stokes Equations*,
+* J. C. Robinson, J. L. Rodrigo, W. Sadowski, _The Three-Dimensional Navier–Stokes Equations_,
   Cambridge University Press, 2016, §6.1.
 -/
 
@@ -67,20 +76,20 @@ section Convection
 
 variable {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Leray's regularized convective field.** For a scalar kernel `ρ ∈ L²(E; ℝ)` and `w ∈ H¹_σ(E)`,
-the field `((ρ ⋆ w) · ∇) w` in `L²(E; E)`: the mollified velocity `ρ ⋆ w` is bounded and `∇w` is
-square integrable. -/
+/-- *Leray's regularized convective field.* For a scalar kernel $`\rho \in L^2(E; \mathbb{R})` and
+$`w \in H^1_{\sigma}(E)`, the field $`((\rho \star w) \cdot \nabla) w` in $`L^2(E; E)`: the
+mollified velocity $`\rho \star w` is bounded and $`\nabla w` is square integrable. -/
 def lerayConvection (ρ : Lp ℝ 2 μ) (w : SolenoidalW1p E 2 μ) : Lp E 2 μ :=
   (ContinuousLinearMap.id ℝ (E →L[ℝ] E)).holderL μ 2 ∞ 2 (weakFDerivL E 2 μ w)
     (lerayVelocityL ρ (toLpL E 2 μ w : Lp E 2 μ))
 
-/-- Leray's regularized convective field is `x ↦ ∇w(x) ((ρ ⋆ w)(x))`. -/
+/-- Leray's regularized convective field is $`x \mapsto \nabla w(x) ((\rho \star w)(x))`. -/
 theorem coeFn_lerayConvection (ρ : Lp ℝ 2 μ) (w : SolenoidalW1p E 2 μ) :
     lerayConvection ρ w =ᵐ[μ] fun x ↦
       weakFDerivL E 2 μ w x (lerayVelocityL ρ (toLpL E 2 μ w : Lp E 2 μ) x) :=
   (ContinuousLinearMap.id ℝ (E →L[ℝ] E)).coeFn_holder _ _
 
-/-- `‖((ρ ⋆ w) · ∇) w‖₂ ≤ ‖ρ‖₂ ‖w‖₂ ‖∇w‖₂`. -/
+/-- $`\|((\rho \star w) \cdot \nabla) w\|_2 \le \|\rho\|_2 \|w\|_2 \|\nabla w\|_2`. -/
 theorem norm_lerayConvection_le (ρ : Lp ℝ 2 μ) (w : SolenoidalW1p E 2 μ) :
     ‖lerayConvection ρ w‖ ≤ ‖ρ‖ * ‖toLpL E 2 μ w‖ * ‖weakFDerivL E 2 μ w‖ := by
   refine ((ContinuousLinearMap.id ℝ (E →L[ℝ] E)).norm_holder_apply_apply_le _ _).trans ?_
@@ -92,15 +101,16 @@ theorem norm_lerayConvection_le (ρ : Lp ℝ 2 μ) (w : SolenoidalW1p E 2 μ) :
         rw [Submodule.norm_coe]
         ring
 
-/-- Leray's regularized convective field depends continuously on `w ∈ H¹_σ(E)`. -/
+/-- Leray's regularized convective field depends continuously on $`w \in H^1_{\sigma}(E)`. -/
 theorem continuous_lerayConvection (ρ : Lp ℝ 2 μ) :
     Continuous (lerayConvection (E := E) ρ) :=
   ((ContinuousLinearMap.id ℝ (E →L[ℝ] E)).holderL μ 2 ∞ 2).continuous₂.comp
     ((weakFDerivL E 2 μ).continuous.prodMk ((lerayVelocityL ρ).continuous.comp
       (continuous_subtypeVal.comp (toLpL E 2 μ).continuous)))
 
-/-- **The convective field represents the convective term.** Tested against `v ∈ H¹_σ(E)`, the
-field `((ρ ⋆ w) · ∇) w` gives Leray's regularized convective term `ℙ ((ρ ⋆ w) · ∇) w`. -/
+/-- *The convective field represents the convective term.* Tested against $`v \in H^1_{\sigma}(E)`,
+the field $`((\rho \star w) \cdot \nabla) w` gives Leray's regularized convective term
+$`\mathbb{P} ((\rho \star w) \cdot \nabla) w`. -/
 theorem inner_lerayConvection_toLpL (ρ : Lp ℝ 2 μ) (w v : SolenoidalW1p E 2 μ) :
     ⟪lerayConvection ρ w, (toLpL E 2 μ v : Lp E 2 μ)⟫_ℝ =
       lerayConvectiveL ρ (toLpL E 2 μ w) (toLpL E 2 μ w) v := by
@@ -117,10 +127,12 @@ end Convection
 
 section Planar
 
-/-- **The nonlinear term of the `H¹` estimate in the plane.** In dimension two, let `ν > 0`, let the
-kernel satisfy `‖ρ‖₁ ≤ 1`, and let `w ∈ H¹_σ(E)` have Laplacian `L ∈ L²`. Then
-`2 |⟪L, ((ρ ⋆ w) · ∇) w⟫| ≤ ν ‖L‖² + 32 ν⁻³ ‖w‖² ‖∇w‖⁴`: the Hessian of `w` is controlled by `L`,
-and `‖ρ ⋆ w‖₄ ≤ ‖w‖₄` with Ladyzhenskaya's inequality `‖w‖₄² ≤ ‖w‖₂ ‖∇w‖₂`. -/
+/-- *The nonlinear term of the $`H^1` estimate in the plane.* In dimension two, let $`\nu > 0`, let
+the kernel satisfy $`\|\rho\|_1 \le 1`, and let $`w \in H^1_{\sigma}(E)` have Laplacian
+$`L \in L^2`. Then
+$`2 |\langle L, ((\rho \star w) \cdot \nabla) w \rangle| \le \nu \|L\|^2 + 32 \nu^{-3} \|w\|^2 \|\nabla w\|^4`:
+the Hessian of {lean}`w` is controlled by {lean}`L`, and $`\|\rho \star w\|_4 \le \|w\|_4` with
+Ladyzhenskaya's inequality $`\|w\|_4^2 \le \|w\|_2 \|\nabla w\|_2`. -/
 theorem two_mul_abs_inner_lerayConvection_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {ν : ℝ}
     (hν : 0 < ν) {ρ : Lp ℝ 2 (volume : Measure E)} (hρ : eLpNorm ρ 1 volume ≤ 1)
     (w : SolenoidalW1p E 2 volume) {L : Lp E 2 (volume : Measure E)}
@@ -175,12 +187,13 @@ theorem two_mul_abs_inner_lerayConvection_le_of_finrank_eq_two (hE : finrank ℝ
           ‖weakFDerivL E 2 volume w‖ ^ 2 := by gcongr
     _ = _ := by ring
 
-/-- **The pointwise `H¹` energy inequality in the plane.** In dimension two, let `ν > 0`,
-`‖ρ‖₁ ≤ 1`, `w ∈ H¹_σ(E)` and `f ∈ L²`, and let `D ∈ L²_σ` be such that
-`L = ν⁻¹ (D - ℙ (f - ((ρ ⋆ w) · ∇) w))` is the Laplacian of `w`. Then
-`2 ⟪ℙ (f - ((ρ ⋆ w) · ∇) w) - D, D⟫ + ν² ‖L‖² ≤ 2 ‖f‖² + 256 ν⁻² ‖w‖² ‖∇w‖⁴`. Along a solution of
-the regularized equations `D` is the time derivative, and the left side bounds
-`d/dt (ν ‖∇w‖²) + ν² ‖Δw‖²`. -/
+/-- *The pointwise $`H^1` energy inequality in the plane.* In dimension two, let $`\nu > 0`,
+$`\|\rho\|_1 \le 1`, $`w \in H^1_{\sigma}(E)` and $`f \in L^2`, and let $`D \in L^2_{\sigma}` be
+such that $`L = \nu^{-1} (D - \mathbb{P} (f - ((\rho \star w) \cdot \nabla) w))` is the Laplacian of
+{lean}`w`. Then
+$`2 \langle \mathbb{P} (f - ((\rho \star w) \cdot \nabla) w) - D, D \rangle + \nu^2 \|L\|^2 \le 2 \|f\|^2 + 256 \nu^{-2} \|w\|^2 \|\nabla w\|^4`.
+Along a solution of the regularized equations {lean}`D` is the time derivative, and the left side
+bounds $`\frac{d}{dt} (\nu \|\nabla w\|^2) + \nu^2 \|\Delta w\|^2`. -/
 theorem two_mul_inner_sub_add_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {ν : ℝ} (hν : 0 < ν)
     {ρ : Lp ℝ 2 (volume : Measure E)} (hρ : eLpNorm ρ 1 volume ≤ 1) (w : SolenoidalW1p E 2 volume)
     (f : Lp E 2 (volume : Measure E)) (D : (solenoidalLp E 2 (volume : Measure E)).toSubmodule)
@@ -242,9 +255,9 @@ section Stokes
 variable {μ : Measure E} [μ.IsAddHaarMeasure] {ν a b : ℝ} {ρ : Lp ℝ 2 μ} {f : ℝ → Lp E 2 μ}
   {u : ℝ → SolenoidalW1p E 2 μ} {w : ℝ → (solenoidalLp E 2 μ).toSubmodule}
 
-/-- **A regularized solution solves the linear Stokes system.** A weak solution `u` of Leray's
+/-- *A regularized solution solves the linear Stokes system.* A weak solution {lean}`u` of Leray's
 regularized equations is a weak solution of the linear Stokes system with the force
-`f - ((ρ ⋆ u) · ∇) u` and no matrix force. -/
+$`f - ((\rho \star u) \cdot \nabla) u` and no matrix force. -/
 theorem isLinearStokesSolution (h : IsLerayRegularizedSolution ν ρ f a b u) :
     IsLinearStokesSolution ν (fun t ↦ f t - lerayConvection ρ (u t)) 0 a b u :=
   ⟨h.memLp, fun v ↦ (h.hasWeakLineDerivOn v).congr_ae_deriv (.of_forall fun t ↦ by
@@ -252,7 +265,7 @@ theorem isLinearStokesSolution (h : IsLerayRegularizedSolution ν ρ f a b u) :
     ring)⟩
 
 /-- Along a weak solution of Leray's regularized equations with a continuous representative on
-`[a, b]`, the convective field `((ρ ⋆ u) · ∇) u` lies in `L²(a, b; L²)`. -/
+$`[a, b]`, the convective field $`((\rho \star u) \cdot \nabla) u` lies in $`L^2(a, b; L^2)`. -/
 theorem memLp_lerayConvection_comp (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -282,8 +295,9 @@ variable {ν a b : ℝ} {ρ : Lp ℝ 2 (volume : Measure E)} {f : ℝ → Lp E 2
   {u : ℝ → SolenoidalW1p E 2 volume}
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
-/-- The weak Stokes equation `ν ∫ ⟪∇w, ∇v'⟫ = ⟪ℙg - D, v'⟫` identifies the Laplacian of `w` as
-`ν⁻¹ (D - ℙg)`. -/
+/-- The weak Stokes equation
+$`\nu \int \langle \nabla w, \nabla v' \rangle = \langle \mathbb{P} g - D, v' \rangle` identifies
+the Laplacian of {lean}`w` as $`\nu^{-1} (D - \mathbb{P} g)`. -/
 private theorem mem_graph_of_forall_gradientForm_eq (hν : 0 < ν) {w : SolenoidalW1p E 2 volume}
     {g : Lp E 2 (volume : Measure E)} {D : (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
     (h : ∀ v', ν * gradientForm volume w v' =
@@ -304,13 +318,14 @@ private theorem mem_graph_of_forall_gradientForm_eq (hν : 0 < ν) {w : Solenoid
       (solenoidalLp E 2 (volume : Measure E)).toSubmodule).property, Submodule.coe_smul,
     Submodule.coe_sub, coe_solenoidalProjection] at hΔ
 
-/-- The dissipation `t ↦ ‖∇u(t)‖²` of a regularized solution is integrable on `(a, b)`. -/
+/-- The dissipation $`t \mapsto \|\nabla u(t)\|^2` of a regularized solution is integrable on
+$`(a, b)`. -/
 private theorem integrable_gradientForm_comp (h : IsLerayRegularizedSolution ν ρ f a b u) :
     Integrable (fun t ↦ gradientForm volume (u t) (u t)) (volume.restrict (Ioo a b)) :=
   MemLp.integrable_apply ((gradientForm volume).comp_memLp' h.memLp) h.memLp
 
-/-- The pointwise `H¹` energy inequality along a regularized solution in the plane, with
-`‖u(t)‖₂ ≤ M` from the energy bound and `‖∇u‖₂² ≤ ∫ ‖∇u‖²_{HS}`. -/
+/-- The pointwise $`H^1` energy inequality along a regularized solution in the plane, with
+$`\|u(t)\|_2 \le M` from the energy bound and $`\|\nabla u\|_2^2 \le \int \|\nabla u\|^2_{HS}`. -/
 private theorem ae_two_mul_inner_add_le (hE : finrank ℝ E = 2) (hν : 0 < ν)
     (hρ : eLpNorm ρ 1 volume ≤ 1) (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
@@ -343,10 +358,12 @@ private theorem ae_two_mul_inner_add_le (hE : finrank ℝ E = 2) (hν : 0 < ν)
       rw [← hvt]
       field_simp
 
-/-- **The integrated `H¹` energy inequality** along a regularized solution in the plane with an
-initial value `v₀ ∈ H¹_σ`. The solution has a representative `v` continuous in `H¹_σ` and a
-Laplacian `L ∈ L²(a, b; L²)`, and `ν ‖∇v(t)‖² + ν² ∫ₐᵗ ‖L‖²` is at most
-`ν ‖∇v₀‖² + 2 ∫ₐᵗ ‖f‖² + ∫ₐᵗ β (ν ‖∇v‖²)` with `β = 256 ν⁻³ M² ‖∇u‖²`. -/
+/-- *The integrated $`H^1` energy inequality* along a regularized solution in the plane with an
+initial value $`v_0 \in H^1_{\sigma}`. The solution has a representative $`v` continuous in
+$`H^1_{\sigma}` and a Laplacian $`L \in L^2(a, b; L^2)`, and
+$`\nu \|\nabla v(t)\|^2 + \nu^2 \int_a^t \|L\|^2` is at most
+$`\nu \|\nabla v_0\|^2 + 2 \int_a^t \|f\|^2 + \int_a^t \beta (\nu \|\nabla v\|^2)` with
+$`\beta = 256 \nu^{-3} M^2 \|\nabla u\|^2`. -/
 private theorem energy_le (hE : finrank ℝ E = 2) (hν : 0 < ν) (hρ : eLpNorm ρ 1 volume ≤ 1)
     (h : IsLerayRegularizedSolution ν ρ f a b u) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -410,7 +427,7 @@ private theorem energy_le (hE : finrank ℝ E = 2) (hν : 0 < ν) (hρ : eLpNorm
   beta_reduce
   linarith
 
-/-- The dissipation of a regularized solution on `(a, b)` is at most `M² / (2ν)`. -/
+/-- The dissipation of a regularized solution on $`(a, b)` is at most $`M^2 / (2\nu)`. -/
 private theorem integral_gradientForm_le (hν : 0 < ν) (hab : a ≤ b)
     (h : IsLerayRegularizedSolution ν ρ f a b u) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -421,8 +438,9 @@ private theorem integral_gradientForm_le (hν : 0 < ν) (hab : a ≤ b)
   rw [le_div_iff₀ (by positivity)]
   nlinarith [sq_nonneg ‖w b‖]
 
-/-- The coefficient `β = 256 ν⁻³ M² ‖∇u‖²` of the `H¹` energy inequality is integrable on
-`[a, b]`, with `∫ₐᵇ β ≤ 128 M⁴ / ν⁴`, where `M = ‖w a‖ + ∫ₐᵇ ‖f‖`. -/
+/-- The coefficient $`\beta = 256 \nu^{-3} M^2 \|\nabla u\|^2` of the $`H^1` energy inequality is
+integrable on $`[a, b]`, with $`\int_a^b \beta \le 128 M^4 / \nu^4`, where
+$`M = \|w(a)\| + \int_a^b \|f\|`. -/
 private theorem integrableOn_coeff_and_integral_le (hν : 0 < ν) (hab : a ≤ b)
     (h : IsLerayRegularizedSolution ν ρ f a b u) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -439,12 +457,13 @@ private theorem integrableOn_coeff_and_integral_le (hν : 0 < ν) (hab : a ≤ b
   calc _ ≤ 256 / ν ^ 3 * M ^ 2 * (M ^ 2 / (2 * ν)) := by gcongr
     _ = _ := by field_simp; ring
 
-/-- **Bounds in the plane that do not depend on the kernel.** In dimension two, let `ν > 0`,
-`a ≤ b`, `f ∈ L²(a, b; L²)` and `v₀ ∈ H¹_σ(E)`. There is a constant `K` such that every weak
-solution `u` of Leray's regularized equations on `(a, b)` with a kernel `‖ρ‖₁ ≤ 1` and a continuous
-representative with initial value `v₀` satisfies `‖∇u(t)‖² ≤ K` for almost every `t`, and has a
-Laplacian `Δu ∈ L²(a, b; L²)` with `∫ₐᵇ ‖Δu‖² ≤ K`. Here `‖∇u‖²` is
-`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. -/
+/-- *Bounds in the plane that do not depend on the kernel.* In dimension two, let $`\nu > 0`,
+$`a \le b`, $`f \in L^2(a, b; L^2)` and $`v_0 \in H^1_{\sigma}(E)`. There is a constant $`K` such
+that every weak solution $`u` of Leray's regularized equations on $`(a, b)` with a kernel
+$`\|\rho\|_1 \le 1` and a continuous representative with initial value {lean}`v₀` satisfies
+$`\|\nabla u(t)\|^2 \le K` for almost every $`t`, and has a Laplacian $`\Delta u \in L^2(a, b; L^2)`
+with $`\int_a^b \|\Delta u\|^2 \le K`. Here $`\|\nabla u\|^2` is
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. -/
 theorem exists_bound_of_finrank_eq_two (hE : finrank ℝ E = 2) (hν : 0 < ν) (hab : a ≤ b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (v₀ : SolenoidalW1p E 2 volume) :
     ∃ K : ℝ, ∀ (ρ : Lp ℝ 2 (volume : Measure E)) (u : ℝ → SolenoidalW1p E 2 volume)

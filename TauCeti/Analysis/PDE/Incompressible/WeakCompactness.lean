@@ -15,52 +15,64 @@ import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 import TauCeti.MeasureTheory.Function.Lp.ProdLp
 import TauCeti.MeasureTheory.Function.Lp.UniformConvex
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak compactness in `Lᵖ(ν; W^{1,q}_σ)`
+# Weak compactness in $`L^p(\nu; W^{1,q}_{\sigma})`
 
-Let `E` be a finite-dimensional real inner product space with a measure `μ`, and let
-`1 < p, q < ∞`. The solenoidal Sobolev space `W^{1,q}_σ(E)` is reflexive, and so is the Bochner
-space `Lᵖ(ν; W^{1,q}_σ(E))` over any measure `ν`. Consequently a sequence bounded in
-`Lᵖ(ν; W^{1,q}_σ(E))` has a subsequence converging weakly there. For `p = q = 2` and `ν` Lebesgue
-measure on a time interval this is weak compactness of bounded sets of `L²(a, b; H¹_σ(E))`, the
-space of the dissipation bound of the Navier–Stokes energy inequality: approximate solutions with
-a uniform energy bound converge weakly in `L²(a, b; H¹_σ(E))` along a subsequence.
+Let $`E` be a finite-dimensional real inner product space with a measure $`\mu`, and let
+$`1 < p, q < \infty`. The solenoidal Sobolev space $`W^{1,q}_{\sigma}(E)` is reflexive, and so is
+the Bochner space $`L^p(\nu; W^{1,q}_{\sigma}(E))` over any measure $`\nu`. Consequently a sequence
+bounded in $`L^p(\nu; W^{1,q}_{\sigma}(E))` has a subsequence converging weakly there. For
+$`p = q = 2` and $`\nu` Lebesgue measure on a time interval this is weak compactness of bounded sets
+of $`L^2(a, b; H^1_{\sigma}(E))`, the space of the dissipation bound of the Navier–Stokes energy
+inequality: approximate solutions with a uniform energy bound converge weakly in
+$`L^2(a, b; H^1_{\sigma}(E))` along a subsequence.
 
-The norm of `W^{1,q}_σ(E)` measures the derivative with pointwise operator norms, so it is not
-uniformly convex and the Milman–Pettis theorem does not apply to it directly. Instead the map
-`u ↦ (u, C ∘ ∇u)`, where `C` identifies `E →L[ℝ] E` with a Euclidean space, embeds
-`W^{1,q}_σ(E)` into `L^q(μ; E × ℝⁿ)` with the Euclidean norm on `E × ℝⁿ`. This target is uniformly
-convex, and the embedding is antilipschitz, so reflexivity transfers to `W^{1,q}_σ(E)`
-(`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_antilipschitz`) and, by composing with
-the embedding pointwise in time, to `Lᵖ(ν; W^{1,q}_σ(E))`
-(`MeasureTheory.Lp.surjective_inclusionInDoubleDual_of_antilipschitz`).
+The norm of $`W^{1,q}_{\sigma}(E)` measures the derivative with pointwise operator norms, so it is
+not uniformly convex and the Milman–Pettis theorem does not apply to it directly. Instead the map
+$`u \mapsto (u, C \circ \nabla u)`, where $`C` identifies the space of continuous
+$`\mathbb{R}`-linear maps from $`E` to $`E` with a Euclidean space, embeds $`W^{1,q}_{\sigma}(E)`
+into $`L^q(\mu; E \times \mathbb{R}^n)` with the Euclidean norm on $`E \times \mathbb{R}^n`. This
+target is uniformly convex, and the embedding is antilipschitz, so reflexivity transfers to
+$`W^{1,q}_{\sigma}(E)`
+({name}`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_antilipschitz`) and, by composing
+with the embedding pointwise in time, to $`L^p(\nu; W^{1,q}_{\sigma}(E))`
+({name}`MeasureTheory.Lp.surjective_inclusionInDoubleDual_of_antilipschitz`).
 
-Three general facts about weak limits in `Lᵖ` complete the picture for approximate solutions.
-Weak limits in `L²(a, b; H¹_σ(E))` agree with the strong local limits given by the Aubin–Lions
-theorem (`ContinuousLinearMap.tendsto_eLpNorm_comp_sub_of_tendsto_toWeakSpace`). Essential bounds,
-such as the energy bound in `L^∞(a, b; L²)`, pass to weak limits
-(`MeasureTheory.Lp.ae_mem_of_tendsto_toWeakSpace`). The dissipation integral
-`∫ₛ ∫ ‖∇u‖²_HS = ∫ₛ gradientForm μ u u`, with pointwise Hilbert–Schmidt norms
-(`TauCeti.gradientForm_apply_self`), is weakly lower semicontinuous
-(`TauCeti.exists_setIntegral_lower_comparison`).
+Three general facts about weak limits in $`L^p` complete the picture for approximate solutions. Weak
+limits in $`L^2(a, b; H^1_{\sigma}(E))` agree with the strong local limits given by the Aubin–Lions
+theorem
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.WeakConvergence")}`ContinuousLinearMap.tendsto_eLpNorm_comp_sub_of_tendsto_toWeakSpace`).
+Essential bounds, such as the energy bound in $`L^\infty(a, b; L^2)`, pass to weak limits
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.AeMem")}`MeasureTheory.Lp.ae_mem_of_tendsto_toWeakSpace`).
+The dissipation integral
+$`\int_s \int \|\nabla u\|^2_{\mathrm{HS}} = \int_s \operatorname{gradientForm}(\mu, u, u)`, with
+pointwise Hilbert–Schmidt norms
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.LinearStokes")}`TauCeti.gradientForm_apply_self`),
+is weakly lower semicontinuous
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.Integral.Semicontinuity")}`TauCeti.exists_setIntegral_lower_comparison`).
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.surjective_inclusionInDoubleDual`: `W^{1,q}_σ(E)` is reflexive.
-* `TauCeti.SolenoidalW1p.surjective_inclusionInDoubleDual_Lp`: `Lᵖ(ν; W^{1,q}_σ(E))` is reflexive.
-* `TauCeti.SolenoidalW1p.tendsto_subseq_toWeakSpace_of_eLpNorm_le`: a sequence bounded in
-  `Lᵖ(ν; W^{1,q}_σ(E))` has a weakly convergent subsequence.
-* `TauCeti.SolenoidalW1p.norm_weakFDerivL_le_of_tendsto`: bounds on the gradient pass to limits in
-  `L²(E; E)` of fields in `H¹_σ(E)`.
+* {forward}`TauCeti.SolenoidalW1p.surjective_inclusionInDoubleDual`: $`W^{1,q}_{\sigma}(E)` is
+  reflexive.
+* {forward}`TauCeti.SolenoidalW1p.surjective_inclusionInDoubleDual_Lp`:
+  $`L^p(\nu; W^{1,q}_{\sigma}(E))` is reflexive.
+* {forward}`TauCeti.SolenoidalW1p.tendsto_subseq_toWeakSpace_of_eLpNorm_le`: a sequence bounded in
+  $`L^p(\nu; W^{1,q}_{\sigma}(E))` has a weakly convergent subsequence.
+* {forward}`TauCeti.SolenoidalW1p.norm_weakFDerivL_le_of_tendsto`: bounds on the gradient pass to
+  limits in $`L^2(E; E)` of fields in $`H^1_{\sigma}(E)`.
 
 ## References
 
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter III, §3 (the weak limits in the proof of Theorem 3.1).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
-  2011, Proposition 9.1 (reflexivity of `W^{1,p}` through an isometric embedding into a product of
-  `Lᵖ` spaces).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer,
+  2011, Proposition 9.1 (reflexivity of $`W^{1,p}` through an isometric embedding into a product of
+  $`L^p` spaces).
 -/
 
 public section
@@ -79,31 +91,33 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace SolenoidalW1p
 
 variable (E) in
-/-- The Euclidean space `E × ℝⁿ`, `n = dim (E →L[ℝ] E)`, into which the pair of a field and its
-derivative is mapped. -/
+/-- The Euclidean space $`E \times \mathbb{R}^n`, $`n` the dimension of {lean}`E →L[ℝ] E`, into
+which the pair of a field and its derivative is mapped. -/
 private abbrev Pair : Type _ :=
   WithLp 2 (E × EuclideanSpace ℝ (Fin (finrank ℝ (E →L[ℝ] E))))
 
 variable (E) in
-/-- A linear identification of the derivatives `E →L[ℝ] E` with a Euclidean space. -/
+/-- A linear identification of the derivatives {lean}`E →L[ℝ] E` with a Euclidean space. -/
 private abbrev euclideanEquiv :
     (E →L[ℝ] E) ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ (E →L[ℝ] E))) :=
   toEuclidean
 
 variable (E) in
-/-- `euclideanEquiv` as a continuous linear map. -/
+/-- {name}`euclideanEquiv` as a continuous linear map. -/
 private abbrev euclideanL :
     (E →L[ℝ] E) →L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ (E →L[ℝ] E))) :=
   (euclideanEquiv E).toContinuousLinearMap
 
 variable (E q μ) in
-/-- The embedding `u ↦ (u, C ∘ ∇u)` of `W^{1,q}_σ(E)` into `L^q(μ; E × ℝⁿ)`. -/
+/-- The embedding $`u \mapsto (u, C \circ \nabla u)` of $`W^{1,q}_{\sigma}(E)` into
+$`L^q(\mu; E \times \mathbb{R}^n)`. -/
 private def pairL : SolenoidalW1p E q μ →L[ℝ] Lp (Pair E) q μ :=
   (Lp.withLpProdEquiv ℝ 2 μ).symm.toContinuousLinearMap.comp
     (((solenoidalLp E q μ).toSubmodule.subtypeL.comp (toLpL E q μ)).prod
       (((euclideanL E).compLpL q μ).comp (weakFDerivL E q μ)))
 
-/-- The components of `pairL u` are the field `u` and its transformed derivative. -/
+/-- The components of {lean}`pairL E q μ u` are the field {lean}`u` and its transformed derivative.
+-/
 private theorem withLpProdEquiv_pairL (u : SolenoidalW1p E q μ) :
     Lp.withLpProdEquiv ℝ 2 μ (pairL E q μ u) =
       ((toLpL E q μ u : Lp E q μ),
@@ -112,8 +126,8 @@ private theorem withLpProdEquiv_pairL (u : SolenoidalW1p E q μ) :
     ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearMap.prod_apply,
     Submodule.subtypeL_apply]
 
-/-- The embedding `pairL` is antilipschitz: the norm of `u` is controlled by the norms of the field
-and of the transformed derivative. -/
+/-- The embedding {name}`pairL` is antilipschitz: the norm of $`u` is controlled by the norms of the
+field and of the transformed derivative. -/
 private theorem exists_antilipschitzWith_pairL : ∃ K, AntilipschitzWith K (pairL E q μ) := by
   set e := (Lp.withLpProdEquiv ℝ 2 μ (E := E) (F := EuclideanSpace ℝ (Fin (finrank ℝ (E →L[ℝ] E))))
     (p := q)).toContinuousLinearMap
@@ -148,7 +162,7 @@ private theorem exists_antilipschitzWith_pairL : ∃ K, AntilipschitzWith K (pai
     _ = ↑((1 + ‖C'‖₊) * ‖e‖₊) * ‖pairL E q μ u‖ := by push_cast; ring
 
 variable (E q μ) in
-/-- **`W^{1,q}_σ(E)` is reflexive** for `1 < q < ∞`. -/
+/-- *$`W^{1,q}_{\sigma}(E)` is reflexive* for $`1 < q < \infty`. -/
 theorem surjective_inclusionInDoubleDual (hq : 1 < q) (hq_top : q ≠ ∞) :
     Function.Surjective (inclusionInDoubleDual ℝ (SolenoidalW1p E q μ)) := by
   obtain ⟨K, hK⟩ := exists_antilipschitzWith_pairL (E := E) (q := q) (μ := μ)
@@ -156,7 +170,8 @@ theorem surjective_inclusionInDoubleDual (hq : 1 < q) (hq_top : q ≠ ∞) :
     (Lp.surjective_inclusionInDoubleDual hq hq_top)
 
 variable (E q μ) in
-/-- **`Lᵖ(ν; W^{1,q}_σ(E))` is reflexive** for `1 < p, q < ∞` and every measure `ν`. -/
+/-- *$`L^p(\nu; W^{1,q}_{\sigma}(E))` is reflexive* for $`1 < p, q < \infty` and every measure
+{lean}`ν`. -/
 theorem surjective_inclusionInDoubleDual_Lp {α : Type*} [MeasurableSpace α] (ν : Measure α)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) (hq : 1 < q) (hq_top : q ≠ ∞) :
     Function.Surjective (inclusionInDoubleDual ℝ (Lp (SolenoidalW1p E q μ) p ν)) := by
@@ -164,9 +179,9 @@ theorem surjective_inclusionInDoubleDual_Lp {α : Type*} [MeasurableSpace α] (�
   have := Lp.uniformConvexSpace (E := Pair E) (μ := μ) hq hq_top
   exact Lp.surjective_inclusionInDoubleDual_of_antilipschitz hp hp_top (pairL E q μ) hK
 
-/-- **Weak compactness in `Lᵖ(ν; W^{1,q}_σ(E))`.** For `1 < p, q < ∞`, a sequence of functions
-`u n : α → W^{1,q}_σ(E)` bounded in `Lᵖ(ν; W^{1,q}_σ(E))` has a subsequence converging weakly in
-`Lᵖ(ν; W^{1,q}_σ(E))` to some `v` in that space. -/
+/-- *Weak compactness in $`L^p(\nu; W^{1,q}_{\sigma}(E))`.* For $`1 < p, q < \infty`, a sequence of
+functions $`u n : \alpha \to W^{1,q}_{\sigma}(E)` bounded in $`L^p(\nu; W^{1,q}_{\sigma}(E))` has a
+subsequence converging weakly in $`L^p(\nu; W^{1,q}_{\sigma}(E))` to some $`v` in that space. -/
 theorem tendsto_subseq_toWeakSpace_of_eLpNorm_le {α : Type*} [MeasurableSpace α] {ν : Measure α}
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) (hq : 1 < q) (hq_top : q ≠ ∞)
     {u : ℕ → α → SolenoidalW1p E q μ} (hu : ∀ n, MemLp (u n) p ν) {M : ℝ≥0}
@@ -183,10 +198,10 @@ theorem tendsto_subseq_toWeakSpace_of_eLpNorm_le {α : Type*} [MeasurableSpace �
     (surjective_inclusionInDoubleDual_Lp E q μ ν hp hp_top hq hq_top) hb
   exact ⟨g, Lp.memLp g, φ, hφ, by rwa [Lp.toLp_coeFn]⟩
 
-/-- **The gradient bound passes to strong limits.** Let `wₙ → W` in `L²(E; E)`, with `wₙ` and `W`
-in `H¹_σ(E)`. If `‖∇wₙ‖₂ ≤ C` for infinitely many `n`, then `‖∇W‖₂ ≤ C`: these `wₙ` are bounded in
-`H¹_σ`, a weak limit point of them is `W`, and the norm of the gradient is weakly lower
-semicontinuous. -/
+/-- *The gradient bound passes to strong limits.* Let $`w_n \to W` in $`L^2(E; E)`, with $`w_n` and
+{lean}`W` in $`H^1_{\sigma}(E)`. If $`\|\nabla w_n\|_2 \le C` for infinitely many $`n`, then
+$`\|\nabla W\|_2 \le C`: these $`w_n` are bounded in $`H^1_{\sigma}`, a weak limit point of them is
+{lean}`W`, and the norm of the gradient is weakly lower semicontinuous. -/
 theorem norm_weakFDerivL_le_of_tendsto [BorelSpace E] {W : SolenoidalW1p E 2 μ}
     {w : ℕ → SolenoidalW1p E 2 μ}
     (hw : Tendsto (fun n ↦ (toLpL E 2 μ (w n) : Lp E 2 μ)) atTop (𝓝 (toLpL E 2 μ W : Lp E 2 μ)))

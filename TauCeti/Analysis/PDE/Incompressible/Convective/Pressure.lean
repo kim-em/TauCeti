@@ -13,90 +13,104 @@ import TauCeti.Analysis.PDE.Incompressible.HelmholtzWeyl
 import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Sobolev
 import TauCeti.Analysis.PDE.Incompressible.LinearStokes.Pressure
 import TauCeti.MeasureTheory.Function.Lp.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pressure of the convective term in the energy class
 
-Let `E` be a real inner product space of dimension `d ≥ 2`. The pressure of an incompressible
-flow with velocity `u` and no force solves `-Δp = ∂ⱼ∂ₖ(uⱼuₖ)`, and the pressure operator
-`TauCeti.pressureOperator` gives its solution `p = Π(u ⊗ u) = ∑ⱼₖ RⱼRₖ(uⱼuₖ)`. This file shows that
-for `u` in the energy class `L^∞(0, T; L²) ∩ L²(0, T; H¹)` of the Navier–Stokes equations, this
-pressure lies in `L^r` of space-time for
+Let $`E` be a real inner product space of dimension $`d \ge 2`. The pressure of an incompressible
+flow with velocity $`u` and no force solves $`-\Delta p = \partial_j \partial_k (u_j u_k)`, and the
+pressure operator {name}`TauCeti.pressureOperator` gives its solution
+$`p = \Pi(u \otimes u) = \sum_{jk} R_j R_k (u_j u_k)`. This file shows that for $`u` in the energy
+class $`L^{\infty}(0, T; L^2) \cap L^2(0, T; H^1)` of the Navier–Stokes equations, this pressure
+lies in $`L^r` of space-time for
 
-`r = 1 + 2 / d`,
+$`r = 1 + 2 / d`,
 
-that is in `L²((0, T) × E)` for `d = 2` and in `L^{5/3}((0, T) × E)` for `d = 3`. These are the
-pressure exponents in the distributional form `∂ₜu + div(u ⊗ u) + ∇p = νΔu + f` of the equations.
+that is in $`L^2((0, T) \times E)` for $`d = 2` and in $`L^{5/3}((0, T) \times E)` for $`d = 3`.
+These are the pressure exponents in the distributional form
+$`\partial_t u + \operatorname{div}(u \otimes u) + \nabla p = \nu \Delta u + f` of the equations.
 
-For `u ∈ H¹(E; E)` the pressure is `TauCeti.WeakDerivStep.convectivePressure`. Since `d ≥ 2`, the
-field lies in `L^{2r}` with `2r = 2 + 4 / d` (`TauCeti.WeakDerivStep.toLpTwoAddFourDivL`), so
-`u ⊗ u ∈ L^r` by Hölder's inequality, and `Π` is bounded on `L^r` because `1 < r < ∞`. The pressure
-is characterized by its Poisson equation among functions in any Lebesgue space `Lˢ`, `1 ≤ s < ∞`
-(`TauCeti.WeakDerivStep.ae_eq_convectivePressure_iff`). It satisfies
+For $`u \in H^1(E; E)` the pressure is {forward}`TauCeti.WeakDerivStep.convectivePressure`. Since
+$`d \ge 2`, the field lies in $`L^{2r}` with $`2r = 2 + 4 / d`
+({name}`TauCeti.WeakDerivStep.toLpTwoAddFourDivL`), so $`u \otimes u \in L^r` by Hölder's
+inequality, and $`\Pi` is bounded on $`L^r` because $`1 < r < \infty`. The pressure is characterized
+by its Poisson equation among functions in any Lebesgue space $`L^s`, $`1 \le s < \infty`
+({forward}`TauCeti.WeakDerivStep.ae_eq_convectivePressure_iff`). It satisfies
 
-`‖Π(u ⊗ u)‖_r ≤ ‖Π‖ ‖u‖_{2r}² ≤ ‖Π‖ C(d)² ‖u‖₂ ^ (4 / (d + 2)) ‖∇u‖₂ ^ (2d / (d + 2))`,
+$`\|\Pi(u \otimes u)\|_r \le \|\Pi\| \|u\|_{2r}^2 \le \|\Pi\| C(d)^2 \|u\|_2^{4 / (d + 2)} \|\nabla u\|_2^{2d / (d + 2)}`,
 
-where `‖Π‖` is the norm of the pressure operator on `L^r` and `C(d) = TauCeti.energyClassConst d`.
-For a family `u(t)`, the `r`-th power of the pressure is controlled by `‖u(t)‖₂ ^ (4 / d)` times
-`‖∇u(t)‖₂²`, so in time it is bounded by the energy norms:
+where $`\|\Pi\|` is the norm of the pressure operator on $`L^r` and $`C(d)` =
+{name}`TauCeti.energyClassConst` $`d`. For a family $`u(t)`, the $`r`-th power of the pressure is
+controlled by $`\|u(t)\|_2^{4 / d}` times $`\|\nabla u(t)\|_2^2`, so in time it is bounded by the
+energy norms:
 
-`‖Π(u ⊗ u)‖_{L^r(L^r)} ≤ ‖Π‖ ‖u‖_{L^{2r}(L^{2r})}² ≤
-  ‖Π‖ (C(d) ‖u‖_{L^∞(L²)} ^ (2 / (d + 2)) ‖∇u‖_{L²(L²)} ^ (d / (d + 2)))²`.
+$`\|\Pi(u \otimes u)\|_{L^r(L^r)} \le \|\Pi\| \|u\|_{L^{2r}(L^{2r})}^2 \le \|\Pi\| \left(C(d) \|u\|_{L^{\infty}(L^2)}^{2 / (d + 2)} \|\nabla u\|_{L^2(L^2)}^{d / (d + 2)}\right)^2`.
 
 ## The equations with pressure
 
-The weak formulation `TauCeti.IsNavierStokesWeakSolution` is tested only against solenoidal
-fields, which do not see the pressure. Tested against all test vector fields `φ`, the equations
-`∂ₜu + div(u ⊗ u) + ∇p = νΔu + f` read
+The weak formulation {name}`TauCeti.IsNavierStokesWeakSolution` is tested only against solenoidal
+fields, which do not see the pressure. Tested against all test vector fields $`\varphi`, the
+equations $`\partial_t u + \operatorname{div}(u \otimes u) + \nabla p = \nu \Delta u + f` read
 
-`d/dt ∫ ⟪u, φ⟫ = ∫ ⟪f, φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ + ∫ ⟪u, (u·∇)φ⟫ + ∫ div φ · p`
+$`\frac{d}{dt} \int \langle u, \varphi \rangle = \int \langle f, \varphi \rangle - \nu \int \langle \nabla u, \nabla \varphi \rangle + \int \langle u, (u \cdot \nabla) \varphi \rangle + \int \operatorname{div} \varphi \cdot p`
 
-weakly in time (`TauCeti.IsNavierStokesSolutionWithPressure`). In dimension `d ∈ {2, 3, 4}`,
-every weak solution with a force `f ∈ L¹(a, b; L²)` solves them with the pressure
-`p = Π(u ⊗ u) + q`, where `∇q = f - ℙf` is the gradient part of the force, and with
-`p = Π(u ⊗ u)` once `f` is replaced by `ℙf`. The pressure `Π(u ⊗ u)` lies in
-`L^{1 + 2/d}((a, b) × E)`, but the correction `q` is chosen separately at each time (it is fixed
-only up to a constant `c(t)`), and no space-time measurable choice of `q` is constructed here.
-Conversely, a family in the energy class that attains its initial value weakly and solves the
-equations with `ℙf` and `Π(u ⊗ u)` is a weak solution, so the two formulations are equivalent.
+weakly in time ({forward}`TauCeti.IsNavierStokesSolutionWithPressure`). In dimension
+$`d \in \{2, 3, 4\}`, every weak solution with a force $`f \in L^1(a, b; L^2)` solves them with the
+pressure $`p = \Pi(u \otimes u) + q`, where $`\nabla q = f - \mathbb{P}f` is the gradient part of
+the force, and with $`p = \Pi(u \otimes u)` once $`f` is replaced by $`\mathbb{P}f`. The pressure
+$`\Pi(u \otimes u)` lies in $`L^{1 + 2/d}((a, b) \times E)`, but the correction $`q` is chosen
+separately at each time (it is fixed only up to a constant $`c(t)`), and no space-time measurable
+choice of $`q` is constructed here. Conversely, a family in the energy class that attains its
+initial value weakly and solves the equations with $`\mathbb{P}f` and $`\Pi(u \otimes u)` is a weak
+solution, so the two formulations are equivalent.
 
-The proof tests the time derivative of `u` in the dual of `H¹_σ(E)` against `v = ℙφ`, which lies
-in `H¹_σ(E)`. The columns of `∇u` are solenoidal, so `∫ ⟪∇u, ∇ℙφ⟫ = ∫ ⟪∇u, ∇φ⟫`. For the
-convective term, `ℙ div F = div F + ∇(ΠF)` in distributions
-(`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`), applied to `F = u ⊗ u ∈ L²`
-(since `u ∈ L⁴`), produces the pressure term `∫ div φ · Π(u ⊗ u)`.
+The proof tests the time derivative of $`u` in the dual of $`H^1_{\sigma}(E)` against
+$`v = \mathbb{P}\varphi`, which lies in $`H^1_{\sigma}(E)`. The columns of $`\nabla u` are
+solenoidal, so
+$`\int \langle \nabla u, \nabla \mathbb{P}\varphi \rangle = \int \langle \nabla u, \nabla \varphi \rangle`.
+For the convective term, $`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)`
+in distributions
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.LerayProjection.Divergence")}`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`),
+applied to $`F = u \otimes u \in L^2` (since $`u \in L^4`), produces the pressure term
+$`\int \operatorname{div} \varphi \cdot \Pi(u \otimes u)`.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.convectivePressure`: the pressure `Π(u ⊗ u) ∈ L^{1 + 2/d}` of
-  `u ∈ H¹(E; E)`, `d ≥ 2`.
-* `TauCeti.WeakDerivStep.integral_laplacian_mul_convectivePressure`,
-  `TauCeti.WeakDerivStep.ae_eq_convectivePressure_iff`: the Poisson equation `-Δp = ∂ⱼ∂ₖ(uⱼuₖ)`,
-  which characterizes the pressure.
-* `TauCeti.WeakDerivStep.convectivePressure_ae_eq_pressureOperator`: the pressure computed in any
-  other `Lᵖ`, `1 < p < ∞`, containing `u ⊗ u`.
-* `TauCeti.WeakDerivStep.norm_convectivePressure_le`,
-  `TauCeti.WeakDerivStep.norm_convectivePressure_le_mul_rpow`: the bounds by `‖u‖_{2 + 4/d}²` and
-  by the norms of `u` and `∇u` in `L²`.
-* `TauCeti.WeakDerivStep.eLpNorm_convectivePressure_comp_le`,
-  `TauCeti.WeakDerivStep.memLp_convectivePressure_comp`: the energy class controls the pressure
-  in `L^{1 + 2/d}(L^{1 + 2/d})`.
-* `TauCeti.IsNavierStokesWeakSolution.memLp_convectivePressure`,
-  `TauCeti.IsNavierStokesWeakSolution.exists_memLp_prod_ae_ae_eq_convectivePressure`: the pressure
-  `Π(u ⊗ u)` of a weak solution on `(a, b)` lies in `L^{1 + 2/d}((a, b) × E)`.
-* `TauCeti.IsNavierStokesSolutionWithPressure`: the Navier–Stokes equations with a pressure,
-  tested against all test vector fields.
-* `TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure_add` and
-  `TauCeti.IsNavierStokesWeakSolution.exists_isNavierStokesSolutionWithPressure_add`: a weak
-  solution solves the equations with the pressure `Π(u ⊗ u) + q`, `∇q = f - ℙf`.
-* `TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure` and
-  `TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSolutionWithPressure`: with `ℙf` in place
-  of `f`, the pressure is `Π(u ⊗ u)`, and this formulation is equivalent to the weak one.
+* {forward}`TauCeti.WeakDerivStep.convectivePressure`: the pressure
+  $`\Pi(u \otimes u) \in L^{1 + 2/d}` of $`u \in H^1(E; E)`, $`d \ge 2`.
+* {forward}`TauCeti.WeakDerivStep.integral_laplacian_mul_convectivePressure`,
+  {forward}`TauCeti.WeakDerivStep.ae_eq_convectivePressure_iff`: the Poisson equation
+  $`-\Delta p = \partial_j \partial_k (u_j u_k)`, which characterizes the pressure.
+* {forward}`TauCeti.WeakDerivStep.convectivePressure_ae_eq_pressureOperator`: the pressure computed
+  in any other $`L^p`, $`1 < p < \infty`, containing $`u \otimes u`.
+* {forward}`TauCeti.WeakDerivStep.norm_convectivePressure_le`,
+  {forward}`TauCeti.WeakDerivStep.norm_convectivePressure_le_mul_rpow`: the bounds by
+  $`\|u\|_{2 + 4/d}^2` and by the norms of $`u` and $`\nabla u` in $`L^2`.
+* {forward}`TauCeti.WeakDerivStep.eLpNorm_convectivePressure_comp_le`,
+  {forward}`TauCeti.WeakDerivStep.memLp_convectivePressure_comp`: the energy class controls the
+  pressure in $`L^{1 + 2/d}(L^{1 + 2/d})`.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.memLp_convectivePressure`,
+  {forward}`TauCeti.IsNavierStokesWeakSolution.exists_memLp_prod_ae_ae_eq_convectivePressure`: the
+  pressure $`\Pi(u \otimes u)` of a weak solution on $`(a, b)` lies in
+  $`L^{1 + 2/d}((a, b) \times E)`.
+* {forward}`TauCeti.IsNavierStokesSolutionWithPressure`: the Navier–Stokes equations with a
+  pressure, tested against all test vector fields.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure_add` and
+  {forward}`TauCeti.IsNavierStokesWeakSolution.exists_isNavierStokesSolutionWithPressure_add`: a
+  weak solution solves the equations with the pressure $`\Pi(u \otimes u) + q`,
+  $`\nabla q = f - \mathbb{P}f`.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure` and
+  {forward}`TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSolutionWithPressure`: with
+  $`\mathbb{P}f` in place of $`f`, the pressure is $`\Pi(u \otimes u)`, and this formulation is
+  equivalent to the weak one.
 
 ## References
 
-* T. Tao, *254A, Notes 2: Weak solutions of the Navier–Stokes equations*, 2018.
-* G. P. Galdi, *An introduction to the Navier–Stokes initial-boundary value problem*, in
+* T. Tao, _254A, Notes 2: Weak solutions of the Navier–Stokes equations_, 2018.
+* G. P. Galdi, _An introduction to the Navier–Stokes initial-boundary value problem_, in
   Fundamental Directions in Mathematical Fluid Mechanics, Birkhäuser, 2000, 1–70.
 -/
 
@@ -114,9 +128,9 @@ namespace WeakDerivStep
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The pressure of the convective term**, `Π(u ⊗ u) = ∑ⱼₖ RⱼRₖ(uⱼuₖ)` for `u ∈ H¹(E; E)` in
-dimension `d ≥ 2`. The tensor `u ⊗ u` lies in `L^{1 + 2/d}` because `u ∈ L^{2 + 4/d}`, and `Π` is
-the pressure operator on `L^{1 + 2/d}`. -/
+/-- *The pressure of the convective term*, $`\Pi(u \otimes u) = \sum_{jk} R_j R_k (u_j u_k)` for
+$`u \in H^1(E; E)` in dimension $`d \ge 2`. The tensor $`u \otimes u` lies in $`L^{1 + 2/d}` because
+$`u \in L^{2 + 4/d}`, and $`\Pi` is the pressure operator on $`L^{1 + 2/d}`. -/
 def convectivePressure (hd : 2 ≤ finrank ℝ E)
     (u : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp E 2 ((volume : Measure E).restrict (⊤ : Opens E))))) :
@@ -130,7 +144,8 @@ variable (hd : 2 ≤ finrank ℝ E)
   (u : WeakDerivStep volume ⊤ 2
     (ContinuousLinearMap.id ℝ (Lp E 2 ((volume : Measure E).restrict (⊤ : Opens E)))))
 
-/-- The tensor `u ⊗ u` paired with the Hessian of a test function is `⟪u, D(∇φ) u⟫`. -/
+/-- The tensor $`u \otimes u` paired with the Hessian of a test function is
+$`\langle u, D(\nabla \varphi) u \rangle`. -/
 private theorem integral_trace_holder_rankOne (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ x, LinearMap.trace ℝ E (fderiv ℝ (∇ (φ : E → ℝ)) x ∘L
         (rankOne ℝ : E →L[ℝ] E →L[ℝ] E →L[ℝ] E).holder (1 + 2 / finrank ℝ E)
@@ -142,16 +157,18 @@ private theorem integral_trace_holder_rankOne (φ : 𝓓((⊤ : Opens E), ℝ)) 
     with x h₁ h₂
   rw [h₁, h₂, comp_rankOne, trace_rankOne]
 
-/-- **The Poisson equation for the pressure**, `-Δp = ∂ⱼ∂ₖ(uⱼuₖ)` in distributions:
-`∫ Δφ p = -∫ ⟪u, D(∇φ) u⟫` for every test function `φ`. -/
+/-- *The Poisson equation for the pressure*, $`-\Delta p = \partial_j \partial_k (u_j u_k)` in
+distributions: $`\int \Delta \varphi \, p = -\int \langle u, D(\nabla \varphi) u \rangle` for every
+test function {lean}`φ`. -/
 theorem integral_laplacian_mul_convectivePressure (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x * convectivePressure hd u x =
       -∫ x, ⟪prev _ u x, fderiv ℝ (∇ (φ : E → ℝ)) x (prev _ u x)⟫ := by
   rw [convectivePressure, integral_laplacian_mul_pressureOperator,
     integral_trace_holder_rankOne]
 
-/-- **The pressure is characterized by its Poisson equation.** The pressure `Π(u ⊗ u)` is the only
-function in a Lebesgue space `Lˢ`, `1 ≤ s < ∞`, that solves `-Δp = ∂ⱼ∂ₖ(uⱼuₖ)` in distributions.
+/-- *The pressure is characterized by its Poisson equation.* The pressure $`\Pi(u \otimes u)` is the
+only function in a Lebesgue space $`L^s`, $`1 \le s < \infty`, that solves
+$`-\Delta p = \partial_j \partial_k (u_j u_k)` in distributions.
 -/
 theorem ae_eq_convectivePressure_iff {q : E → ℝ} {s : ℝ≥0∞} (hs₁ : 1 ≤ s) (hs : s ≠ ∞)
     (hq : MemLp q s volume) :
@@ -162,8 +179,9 @@ theorem ae_eq_convectivePressure_iff {q : E → ℝ} {s : ℝ≥0∞} (hs₁ : 1
   rw [convectivePressure, ae_eq_pressureOperator_iff _ _ _ hs₁ hs hq]
   simp only [integral_trace_holder_rankOne]
 
-/-- **The pressure in other Lebesgue spaces.** If the tensor `u ⊗ u` is represented by `F ∈ Lᵖ`,
-`1 < p < ∞`, then `Π(u ⊗ u)` is the pressure operator on `Lᵖ` applied to `F`. -/
+/-- *The pressure in other Lebesgue spaces.* If the tensor $`u \otimes u` is represented by
+$`F \in L^p`, $`1 < p < \infty`, then $`\Pi(u \otimes u)` is the pressure operator on $`L^p` applied
+to {lean}`F`. -/
 theorem convectivePressure_ae_eq_pressureOperator {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp₁ : 1 < p)
     (hp : p ≠ ∞) {F : Lp (E →L[ℝ] E) p (volume : Measure E)}
     (hF : F =ᵐ[volume] fun x ↦ rankOne ℝ (prev _ u x) (prev _ u x)) :
@@ -174,8 +192,9 @@ theorem convectivePressure_ae_eq_pressureOperator {p : ℝ≥0∞} [Fact (1 ≤ 
     with x h₁ h₂ h₃
   rw [h₁, h₂, h₃]
 
-/-- **Hölder's inequality for the pressure**: `‖Π(u ⊗ u)‖_r ≤ ‖Π‖ ‖u‖_{2r}²` for `r = 1 + 2/d`,
-where `‖Π‖` is the norm of the pressure operator on `L^r`, which depends only on `E`. -/
+/-- *Hölder's inequality for the pressure*: $`\|\Pi(u \otimes u)\|_r \le \|\Pi\| \|u\|_{2r}^2` for
+$`r = 1 + 2/d`, where $`\|\Pi\|` is the norm of the pressure operator on $`L^r`, which depends only
+on {lean}`E`. -/
 theorem norm_convectivePressure_le :
     ‖convectivePressure hd u‖ ≤
       ‖pressureOperator (E := E) (ENNReal.one_lt_one_add_two_div_natCast (finrank ℝ E))
@@ -184,9 +203,9 @@ theorem norm_convectivePressure_le :
   exact norm_pressureOperator_le_of_ae_eq_rankOne _ _ _ _
     ((rankOne ℝ : E →L[ℝ] E →L[ℝ] E →L[ℝ] E).coeFn_holder _ _)
 
-/-- **The pressure in terms of the energy norms**:
-`‖Π(u ⊗ u)‖_r ≤ ‖Π‖ (C(d) ‖u‖₂ ^ (2 / (d + 2)) ‖∇u‖₂ ^ (d / (d + 2)))²` for `r = 1 + 2/d`, with
-`C(d) = TauCeti.energyClassConst d`. -/
+/-- *The pressure in terms of the energy norms*:
+$`\|\Pi(u \otimes u)\|_r \le \|\Pi\| \left(C(d) \|u\|_2^{2 / (d + 2)} \|\nabla u\|_2^{d / (d + 2)}\right)^2`
+for $`r = 1 + 2/d`, with $`C(d)` = {name}`TauCeti.energyClassConst` $`d`. -/
 theorem norm_convectivePressure_le_mul_rpow :
     ‖convectivePressure hd u‖ ≤
       ‖pressureOperator (E := E) (ENNReal.one_lt_one_add_two_div_natCast (finrank ℝ E))
@@ -197,7 +216,7 @@ theorem norm_convectivePressure_le_mul_rpow :
   gcongr
   exact norm_toLpTwoAddFourDivL_apply_le hd u
 
-/-- The pressure depends continuously on `u ∈ H¹(E; E)`. -/
+/-- The pressure depends continuously on $`u \in H^1(E; E)`. -/
 theorem continuous_convectivePressure :
     Continuous (convectivePressure (E := E) hd) := by
   have h : convectivePressure (E := E) hd = fun u ↦ pressureOperator
@@ -217,11 +236,11 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {u : α → WeakDerivStep volume ⊤ 2
     (ContinuousLinearMap.id ℝ (Lp E 2 ((volume : Measure E).restrict (⊤ : Opens E))))}
 
-/-- **The energy class controls the pressure in space-time.** An almost everywhere strongly
-measurable family `u(t)` in `H¹(E; E)`, indexed by a measure space, satisfies
-`‖Π(u ⊗ u)‖_{L^r(L^r)} ≤ ‖Π‖ (C(d) ‖u‖_{L^∞(L²)} ^ (2 / (d + 2)) ‖∇u‖_{L²(L²)} ^ (d / (d + 2)))²`
-for `r = 1 + 2/d`, where `‖Π‖` is the norm of the pressure operator on `L^r` and
-`C(d) = TauCeti.energyClassConst d`. -/
+/-- *The energy class controls the pressure in space-time.* An almost everywhere strongly measurable
+family $`u(t)` in $`H^1(E; E)`, indexed by a measure space, satisfies
+$`\|\Pi(u \otimes u)\|_{L^r(L^r)} \le \|\Pi\| \left(C(d) \|u\|_{L^{\infty}(L^2)}^{2 / (d + 2)} \|\nabla u\|_{L^2(L^2)}^{d / (d + 2)}\right)^2`
+for $`r = 1 + 2/d`, where $`\|\Pi\|` is the norm of the pressure operator on $`L^r` and $`C(d)` =
+{name}`TauCeti.energyClassConst` $`d`. -/
 theorem eLpNorm_convectivePressure_comp_le (hu : AEStronglyMeasurable u μ) :
     eLpNorm (fun t ↦ convectivePressure hd (u t)) (1 + 2 / finrank ℝ E) μ ≤
       ENNReal.ofReal ‖pressureOperator (E := E)
@@ -253,9 +272,10 @@ theorem eLpNorm_convectivePressure_comp_le (hu : AEStronglyMeasurable u μ) :
         gcongr
         exact eLpNorm_toLpTwoAddFourDivL_comp_le hd hu
 
-/-- **The pressure of the energy class lies in `L^{1 + 2/d}(L^{1 + 2/d})`**: for an almost
-everywhere strongly measurable family `u(t)` in `H¹(E; E)` with `u ∈ L^∞(L²)` and `∇u ∈ L²(L²)`, the
-pressure `t ↦ Π(u(t) ⊗ u(t))` lies in `L^{1 + 2/d}(L^{1 + 2/d})`. -/
+/-- *The pressure of the energy class lies in $`L^{1 + 2/d}(L^{1 + 2/d})`*: for an almost everywhere
+strongly measurable family $`u(t)` in $`H^1(E; E)` with $`u \in L^{\infty}(L^2)` and
+$`\nabla u \in L^2(L^2)`, the pressure $`t \mapsto \Pi(u(t) \otimes u(t))` lies in
+$`L^{1 + 2/d}(L^{1 + 2/d})`. -/
 theorem memLp_convectivePressure_comp (hu : AEStronglyMeasurable u μ)
     (hu2 : MemLp (fun t ↦ prev _ (u t)) ∞ μ) (hU : MemLp (fun t ↦ weakFDeriv _ (u t)) 2 μ) :
     MemLp (fun t ↦ convectivePressure hd (u t)) (1 + 2 / finrank ℝ E) μ := by
@@ -279,9 +299,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace IsNavierStokesWeakSolution
 
-/-- **The pressure of a weak solution** of the Navier–Stokes equations on `(a, b)`, in dimension
-`d ≥ 2`: `t ↦ Π(u(t) ⊗ u(t))` lies in `L^{1 + 2/d}(a, b; L^{1 + 2/d}(E))`, so in
-`L²(a, b; L²(E))` for `d = 2` and in `L^{5/3}(a, b; L^{5/3}(E))` for `d = 3`. -/
+/-- *The pressure of a weak solution* of the Navier–Stokes equations on $`(a, b)`, in dimension
+$`d \ge 2`: $`t \mapsto \Pi(u(t) \otimes u(t))` lies in $`L^{1 + 2/d}(a, b; L^{1 + 2/d}(E))`, so in
+$`L^2(a, b; L^2(E))` for $`d = 2` and in $`L^{5/3}(a, b; L^{5/3}(E))` for $`d = 3`. -/
 theorem memLp_convectivePressure (hd : 2 ≤ finrank ℝ E)
     (h : IsNavierStokesWeakSolution ν f u₀ a b u) :
     MemLp (fun t ↦ WeakDerivStep.convectivePressure hd (SolenoidalW1p.subtypeₗᵢ E 2 volume (u t)))
@@ -301,10 +321,10 @@ theorem memLp_convectivePressure (hd : 2 ≤ finrank ℝ E)
     rw [← (SolenoidalW1p.subtypeₗᵢ E 2 volume).norm_map (u t)]
     exact WeakDerivStep.norm_weakFDeriv_le _ _
 
-/-- **The pressure of a weak solution as a function of space-time.** In dimension `d ≥ 2`, the
-pressure `Π(u(t) ⊗ u(t))` of a weak solution of the Navier–Stokes equations on `(a, b)` is
-represented by a function `p ∈ L^{1 + 2/d}((a, b) × E)`: in `L²((a, b) × E)` for `d = 2` and in
-`L^{5/3}((a, b) × E)` for `d = 3`. -/
+/-- *The pressure of a weak solution as a function of space-time.* In dimension $`d \ge 2`, the
+pressure $`\Pi(u(t) \otimes u(t))` of a weak solution of the Navier–Stokes equations on $`(a, b)` is
+represented by a function $`p \in L^{1 + 2/d}((a, b) \times E)`: in $`L^2((a, b) \times E)` for
+$`d = 2` and in $`L^{5/3}((a, b) \times E)` for $`d = 3`. -/
 theorem exists_memLp_prod_ae_ae_eq_convectivePressure (hd : 2 ≤ finrank ℝ E)
     (h : IsNavierStokesWeakSolution ν f u₀ a b u) :
     ∃ p : ℝ × E → ℝ, MemLp p (1 + 2 / finrank ℝ E) ((volume.restrict (Ioo a b)).prod volume) ∧
@@ -323,11 +343,13 @@ section Pressure
 open ContinuousLinearMap SolenoidalW1p
 open scoped LineDeriv
 
-/-- **`ℙ div (g ⊗ g)` tested against a test field.** Let `v ∈ H¹_σ(E)` be the Leray projection of a
-test field `φ`, in the sense that its weak derivative is, column by column, the Leray projection of
-`Dφ`, and let `F ∈ L²` be the class of `g ⊗ g`. Then
-`∫ ⟪(g · ∇) v, g⟫ = ∫ ⟪g, (g · ∇) φ⟫ + ∫ div φ · ΠF`: this is `ℙ div F = div F + ∇(ΠF)`, the case
-`G = g ⊗ g` of `TauCeti.SolenoidalW1p.divergenceL_apply_eq_of_compLpL_eq`. -/
+/-- *$`\mathbb{P} \operatorname{div} (g \otimes g)` tested against a test field.* Let
+$`v \in H^1_{\sigma}(E)` be the Leray projection of a test field {lean}`φ`, in the sense that its
+weak derivative is, column by column, the Leray projection of $`D\varphi`, and let $`F \in L^2` be
+the class of $`g \otimes g`. Then
+$`\int \langle (g \cdot \nabla) v, g \rangle = \int \langle g, (g \cdot \nabla) \varphi \rangle + \int \operatorname{div} \varphi \cdot \Pi F`:
+this is $`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)`, the case
+$`G = g \otimes g` of {name}`TauCeti.SolenoidalW1p.divergenceL_apply_eq_of_compLpL_eq`. -/
 private theorem integral_inner_weakFDerivL_apply_eq (φ : 𝓓((⊤ : Opens E), E))
     {v : SolenoidalW1p E 2 (volume : Measure E)}
     (hv : ∀ w, (apply ℝ E w).compLpL 2 volume (weakFDerivL E 2 volume v) =
@@ -354,11 +376,12 @@ private theorem integral_inner_weakFDerivL_apply_eq (φ : 𝓓((⊤ : Opens E), 
   rw [hcomm]
   linarith
 
-/-- **The convective term against the Leray projection of a test field.** Let `v ∈ H¹_σ(E)` be the
-Leray projection of a test field `φ`, in the sense that its weak derivative is, column by column,
-the Leray projection of `Dφ`. Then
-`B(u, u) v = -∫ ⟪u, (u · ∇) φ⟫ - ∫ div φ · Π(u ⊗ u)`:
-the pressure `Π(u ⊗ u)` accounts for the gradient part of `φ`, which `ℙ` removes. -/
+/-- *The convective term against the Leray projection of a test field.* Let $`v \in H^1_{\sigma}(E)`
+be the Leray projection of a test field {lean}`φ`, in the sense that its weak derivative is, column
+by column, the Leray projection of $`D\varphi`. Then
+$`B(u, u) v = -\int \langle u, (u \cdot \nabla) \varphi \rangle - \int \operatorname{div} \varphi \cdot \Pi(u \otimes u)`:
+the pressure $`\Pi(u \otimes u)` accounts for the gradient part of {lean}`φ`, which $`\mathbb{P}`
+removes. -/
 private theorem convectiveFormL_apply_eq_of_compLpL_eq (hd : finrank ℝ E ∈ Icc 2 4)
     (u v : SolenoidalW1p E 2 (volume : Measure E)) (φ : 𝓓((⊤ : Opens E), E))
     (hv : ∀ w, (apply ℝ E w).compLpL 2 volume (weakFDerivL E 2 volume v) =
@@ -392,22 +415,25 @@ private theorem convectiveFormL_apply_eq_of_compLpL_eq (hd : finrank ℝ E ∈ I
     integral_inner_weakFDerivL_apply_eq φ hv hF, hP]
   ring
 
-/-- **The Navier–Stokes equations with a pressure**, `∂ₜu + div(u ⊗ u) + ∇p = νΔu + f` on
-`(a, b) × E`, tested against time-independent fields: for every test vector field `φ`, solenoidal
-or not, the function `t ↦ ∫ ⟪u t, φ⟫` has the weak derivative
+/-- *The Navier–Stokes equations with a pressure*,
+$`\partial_t u + \operatorname{div}(u \otimes u) + \nabla p = \nu \Delta u + f` on
+$`(a, b) \times E`, tested against time-independent fields: for every test vector field $`\varphi`,
+solenoidal or not, the function $`t \mapsto \int \langle u(t), \varphi \rangle` has the weak
+derivative
 
-`∫ ⟪f, φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ + ∫ ⟪u, (u·∇)φ⟫ + ∫ div φ · p`
+$`\int \langle f, \varphi \rangle - \nu \int \langle \nabla u, \nabla \varphi \rangle + \int \langle u, (u \cdot \nabla) \varphi \rangle + \int \operatorname{div} \varphi \cdot p`
 
-on `(a, b)`. Matrices are paired by the Hilbert–Schmidt inner product, and
-`∫ ⟪u, (u·∇)φ⟫ = ∫ ⟪u ⊗ u, ∇φ⟫` is the convective term in divergence form. That is, the
-equation holds in distributions on `(a, b) × E` when tested against the products `ψ(t) φ(x)` of a
-scalar test function `ψ` on `(a, b)` and a test vector field `φ`. The predicate itself places no
-space-time integrability condition on `p`. Unlike the weak formulation
-`TauCeti.IsNavierStokesWeakSolution`, which is tested only against solenoidal fields, this one sees
-the pressure. -/
+on $`(a, b)`. Matrices are paired by the Hilbert–Schmidt inner product, and
+$`\int \langle u, (u \cdot \nabla) \varphi \rangle = \int \langle u \otimes u, \nabla \varphi \rangle`
+is the convective term in divergence form. That is, the equation holds in distributions on
+$`(a, b) \times E` when tested against the products $`\psi(t) \varphi(x)` of a scalar test function
+$`\psi` on $`(a, b)` and a test vector field $`\varphi`. The predicate itself places no space-time
+integrability condition on {lean}`p`. Unlike the weak formulation
+{name}`TauCeti.IsNavierStokesWeakSolution`, which is tested only against solenoidal fields, this one
+sees the pressure. -/
 structure IsNavierStokesSolutionWithPressure (ν : ℝ) (f : ℝ → Lp E 2 (volume : Measure E))
     (p : ℝ → E → ℝ) (a b : ℝ) (u : ℝ → SolenoidalW1p E 2 (volume : Measure E)) : Prop where
-  /-- The equation, tested against a test vector field `φ`. -/
+  /-- The equation, tested against a test vector field {lean}`φ`. -/
   hasWeakLineDerivOn (φ : 𝓓((⊤ : Opens E), E)) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
       (fun t ↦ ∫ x, ⟪(toLpL E 2 volume (u t) : Lp E 2 (volume : Measure E)) x, φ x⟫)
@@ -419,12 +445,14 @@ structure IsNavierStokesSolutionWithPressure (ν : ℝ) (f : ℝ → Lp E 2 (vol
 
 namespace IsNavierStokesWeakSolution
 
-/-- **Weak solutions solve the Navier–Stokes equations with the pressure `Π(u ⊗ u)`.** In
-dimension `d ∈ {2, 3, 4}`, a weak solution `u` on `(a, b)` with force `f ∈ L¹(a, b; L²)` solves
-`∂ₜu + div(u ⊗ u) + ∇Π(u ⊗ u) = νΔu + ℙf` against every test vector field, solenoidal or not,
-where `Π(u ⊗ u)` is `TauCeti.WeakDerivStep.convectivePressure`. The gradient part `f - ℙf` of the
-force is a further gradient term of the pressure
-(`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure_add`). -/
+/-- *Weak solutions solve the Navier–Stokes equations with the pressure $`\Pi(u \otimes u)`.* In
+dimension $`d \in \{2, 3, 4\}`, a weak solution {lean}`u` on $`(a, b)` with force
+$`f \in L^1(a, b; L^2)` solves
+$`\partial_t u + \operatorname{div}(u \otimes u) + \nabla \Pi(u \otimes u) = \nu \Delta u + \mathbb{P}f`
+against every test vector field, solenoidal or not, where $`\Pi(u \otimes u)` is
+{name}`TauCeti.WeakDerivStep.convectivePressure`. The gradient part $`f - \mathbb{P}f` of the force
+is a further gradient term of the pressure
+({forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure_add`). -/
 theorem isNavierStokesSolutionWithPressure (hd : finrank ℝ E ∈ Icc 2 4)
     (h : IsNavierStokesWeakSolution ν f u₀ a b u) (hf : IntegrableOn f (Ioo a b)) :
     IsNavierStokesSolutionWithPressure ν (fun t ↦ lerayProjection volume (f t))
@@ -461,11 +489,13 @@ theorem isNavierStokesSolutionWithPressure (hd : finrank ℝ E ∈ Icc 2 4)
       convectiveFormL_apply_eq_of_compLpL_eq hd (u t) v φ hvD]
     ring
 
-/-- **Weak solutions solve the Navier–Stokes equations with the pressure `p = Π(u ⊗ u) + q`**,
-where `∇q = f - ℙf`. In dimension `d ∈ {2, 3, 4}`, let `u` be a weak solution on `(a, b)` with
-force `f ∈ L¹(a, b; L²)`, and let `q t` have the weak gradient `f t - ℙ(f t)` for `t ∈ (a, b)`, as
-the Helmholtz–Weyl decomposition provides. Then `u` solves `∂ₜu + div(u ⊗ u) + ∇p = νΔu + f`
-against every test vector field. -/
+/-- *Weak solutions solve the Navier–Stokes equations with the pressure
+$`p = \Pi(u \otimes u) + q`*, where $`\nabla q = f - \mathbb{P}f`. In dimension
+$`d \in \{2, 3, 4\}`, let {lean}`u` be a weak solution on $`(a, b)` with force
+$`f \in L^1(a, b; L^2)`, and let $`q(t)` have the weak gradient $`f t - \mathbb{P}(f t)` for
+$`t \in (a, b)`, as the Helmholtz–Weyl decomposition provides. Then {lean}`u` solves
+$`\partial_t u + \operatorname{div}(u \otimes u) + \nabla p = \nu \Delta u + f` against every test
+vector field. -/
 theorem isNavierStokesSolutionWithPressure_add (hd : finrank ℝ E ∈ Icc 2 4)
     (h : IsNavierStokesWeakSolution ν f u₀ a b u) (hf : IntegrableOn f (Ioo a b))
     {q : ℝ → E → ℝ} (hq : ∀ t ∈ Ioo a b, HasWeakFDerivOn volume ⊤ (q t)
@@ -491,12 +521,13 @@ theorem isNavierStokesSolutionWithPressure_add (hd : finrank ℝ E ∈ Icc 2 4)
   simp only [mul_add, integral_add hP hQ, hq', hsub]
   ring
 
-/-- **The pressure of a weak solution exists, time by time.** In dimension `d ∈ {2, 3, 4}`, a weak
-solution `u` on `(a, b)` with force `f ∈ L¹(a, b; L²)` solves `∂ₜu + div(u ⊗ u) + ∇p = νΔu + f`
-against every test vector field, with the pressure `p = Π(u ⊗ u) + q` for some `q` with
-`∇q = f - ℙf` at every time. Each `q t` is chosen separately, and is fixed only up to an additive
-constant, so this gives no space-time measurability or local integrability of `q` on
-`(a, b) × E`; a jointly measurable choice is not constructed here. -/
+/-- *The pressure of a weak solution exists, time by time.* In dimension $`d \in \{2, 3, 4\}`, a
+weak solution {lean}`u` on $`(a, b)` with force $`f \in L^1(a, b; L^2)` solves
+$`\partial_t u + \operatorname{div}(u \otimes u) + \nabla p = \nu \Delta u + f` against every test
+vector field, with the pressure $`p = \Pi(u \otimes u) + q` for some $`q` with
+$`\nabla q = f - \mathbb{P}f` at every time. Each $`q(t)` is chosen separately, and is fixed only up
+to an additive constant, so this gives no space-time measurability or local integrability of $`q` on
+$`(a, b) \times E`; a jointly measurable choice is not constructed here. -/
 theorem exists_isNavierStokesSolutionWithPressure_add (hd : finrank ℝ E ∈ Icc 2 4)
     (h : IsNavierStokesWeakSolution ν f u₀ a b u) (hf : IntegrableOn f (Ioo a b)) :
     ∃ q : ℝ → E → ℝ, (∀ t, HasWeakFDerivOn volume ⊤ (q t)
@@ -511,12 +542,13 @@ theorem exists_isNavierStokesSolutionWithPressure_add (hd : finrank ℝ E ∈ Ic
 end IsNavierStokesWeakSolution
 
 open Filter Topology in
-/-- **The formulation with pressure is equivalent to the definition of weak solutions.** In
-dimension `d ∈ {2, 3, 4}` and for a force `f ∈ L¹(a, b; L²)`, a family `u` in `H¹_σ(E)` is a weak
-solution of the Navier–Stokes equations on `(a, b)` exactly when it lies in the energy class,
-attains `u₀` weakly, and solves `∂ₜu + div(u ⊗ u) + ∇Π(u ⊗ u) = νΔu + ℙf` against every test
-vector field, solenoidal or not. Against solenoidal test fields the pressure term vanishes and
-`ℙf` pairs like `f`. -/
+/-- *The formulation with pressure is equivalent to the definition of weak solutions.* In dimension
+$`d \in \{2, 3, 4\}` and for a force $`f \in L^1(a, b; L^2)`, a family {lean}`u` in
+$`H^1_{\sigma}(E)` is a weak solution of the Navier–Stokes equations on $`(a, b)` exactly when it
+lies in the energy class, attains {lean}`u₀` weakly, and solves
+$`\partial_t u + \operatorname{div}(u \otimes u) + \nabla \Pi(u \otimes u) = \nu \Delta u + \mathbb{P}f`
+against every test vector field, solenoidal or not. Against solenoidal test fields the pressure term
+vanishes and $`\mathbb{P}f` pairs like {lean}`f`. -/
 theorem isNavierStokesWeakSolution_iff_isNavierStokesSolutionWithPressure
     (hd : finrank ℝ E ∈ Icc 2 4) (hf : IntegrableOn f (Ioo a b)) :
     IsNavierStokesWeakSolution ν f u₀ a b u ↔

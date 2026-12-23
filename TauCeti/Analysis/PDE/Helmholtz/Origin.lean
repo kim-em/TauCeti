@@ -13,26 +13,29 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.Basic
 import TauCeti.Geometry.Euclidean.Volume.Sphere
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Helmholtz kernel at the source
 
-`TauCeti.tendsto_helmholtzKernel_nhds_zero` gives the two limits needed to shrink the
-inner sphere in Green's formula. In dimension `d ≥ 2`, multiplying by `r^(d-1)` makes the
+{forward}`TauCeti.tendsto_helmholtzKernel_nhds_zero` gives the two limits needed to shrink the
+inner sphere in Green's formula. In dimension $`d \ge 2`, multiplying by $`r^{d-1}` makes the
 kernel tend to zero and its outward radial derivative tend to the negative reciprocal of
 the area of the unit sphere. Both the kernel and its derivative are locally integrable.
 
-The Wronskian avoids separate treatments of the logarithmic and power singularities.
-Write `J_ν(kr) = r^ν A(r)` with `A(r) = (k/2)^ν Ω_d(k, r) / Γ(d/2)`, where the zonal
-Bessel function `TauCeti.besselZonal` is smooth and equals one at zero. For
-`Q = H⁽¹⁾_ν(kr) / J_ν(kr)`, DLMF 10.5.3 (`Complex.hasDerivAt_hankelH1_div_besselJ`)
-gives `r^(d-1) Q' = 2i / (π A²)`.
-Consequently `r^(d-1) Q → 0` by l'Hôpital's rule, and in the derivative of `A Q` only
-the term `A Q'` contributes to the limiting flux.
+The Wronskian avoids separate treatments of the logarithmic and power singularities. Write
+$`J_{\nu}(kr) = r^{\nu} A(r)` with $`A(r) = (k/2)^{\nu} \Omega_d(k, r) / \Gamma(d/2)`, where the
+zonal Bessel function {name}`TauCeti.besselZonal` is smooth and equals one at zero. For
+$`Q = H^{(1)}_{\nu}(kr) / J_{\nu}(kr)`, DLMF 10.5.3
+({name}`Complex.hasDerivAt_hankelH1_div_besselJ`) gives $`r^{d-1} Q' = 2i / (\pi A^2)`. Consequently
+$`r^{d-1} Q \to 0` by l'Hôpital's rule, and in the derivative of $`A Q` only the term $`A Q'`
+contributes to the limiting flux.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, <https://dlmf.nist.gov/10.5.E3>.
+* NIST Digital Library of Mathematical Functions, {url}`https://dlmf.nist.gov/10.5.E3`.
 -/
 
 public section
@@ -221,9 +224,11 @@ private theorem tendsto_sourceProfile (hd : 2 ≤ finrank ℝ V) (hk : 0 < k) :
   rw [hder]
   ring
 
-/-- **Behaviour at the source of the outgoing Helmholtz kernel.** With `r = ‖x‖` and
-`d = finrank ℝ V ≥ 2`, `r^(d-1) Φ_k → 0` and `r^(d-1) ∂_r Φ_k → -1/|S^(d-1)|`.
-The kernel and its full Fréchet derivative are locally integrable. -/
+/-- *Behaviour at the source of the outgoing Helmholtz kernel.* With $`r = \|x\|` and
+$`d = \operatorname{finrank}(\mathbb{R}, V) \ge 2`, $`r^{d-1} \Phi_k \to 0` and
+$`r^{d-1} \partial_r \Phi_k \to -1/|S^{d-1}|`. The kernel and its full Fréchet derivative are
+locally integrable.
+-/
 theorem tendsto_helmholtzKernel_nhds_zero (hd : 2 ≤ finrank ℝ V) (hk : 0 < k) :
     Tendsto (fun x : V ↦ (‖x‖ : ℂ) ^ (finrank ℝ V - 1) * helmholtzKernel V k x)
       (𝓝[≠] 0) (𝓝 0) ∧

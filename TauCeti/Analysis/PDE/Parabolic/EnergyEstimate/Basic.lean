@@ -12,64 +12,76 @@ import TauCeti.Analysis.ODE.Gronwall.Integrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy estimate and uniqueness for linear parabolic equations
 
-Let `V ↪ H ↪ V*` be a Gelfand triple, given by a continuous linear map `ι : V →L[ℝ] H` from a
-Banach space into a real inner product space (`ContinuousLinearMap.gelfandDual`). An abstract
-linear parabolic equation on a time interval `(a, b)` is
+Let $`V \hookrightarrow H \hookrightarrow V^*` be a Gelfand triple, given by a continuous linear map
+$`\iota \colon V \to H` from a Banach space into a real inner product space
+({name}`ContinuousLinearMap.gelfandDual`). An abstract linear parabolic equation on a time interval
+$`(a, b)` is
 
-`u' + A(t) u = f`,
+$`u' + A(t) u = f`,
 
-where `A(t) : V →L[ℝ] V*` is a family of bounded operators, `f ∈ L²(a, b; V*)`, and a weak
-solution is a `u ∈ L²(a, b; V)` whose image `ι.gelfandDual ∘ ι ∘ u` in `V*` has a weak time
-derivative `u' ∈ L²(a, b; V*)` satisfying the equation for almost every `t`. By
-`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual`, `ι ∘ u` then has a
-representative `w` continuous on `[a, b]`, which gives meaning to the initial value `w a`.
+where $`A(t) \colon V \to V^*` is a family of bounded operators, $`f \in L^2(a, b; V^*)`, and a weak
+solution is a $`u \in L^2(a, b; V)` whose image $`\iota^* \circ \iota \circ u`, with $`\iota^*`
+given by {name}`ContinuousLinearMap.gelfandDual` (written ι.gelfandDual), in $`V^*` has a weak time
+derivative $`u' \in L^2(a, b; V^*)` satisfying the equation for almost every $`t`. By
+{name}`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual`, $`\iota \circ u` then
+has a representative $`w` continuous on $`[a, b]`, which gives meaning to the initial value $`w(a)`.
 
-For `L = -∂ᵢ(aⁱʲ(x, t) ∂ⱼ ·) + …` on a domain `Ω`, the triple is `H¹₀(Ω) ↪ L²(Ω) ↪ H⁻¹(Ω)` and
-`A(t)` is the energy form of `L` at time `t`.
+For $`L = -\partial_i(a^{ij}(x, t) \partial_j \cdot) + \dots` on a domain $`\Omega`, the triple is
+$`H^1_0(\Omega) \hookrightarrow L^2(\Omega) \hookrightarrow H^{-1}(\Omega)` and $`A(t)` is the
+energy form of $`L` at time $`t`.
 
-Assume that `A(t)` satisfies **Gårding's inequality** `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` for some
-`α > 0` and `β ≥ 0`. The energy identity `d/dt ‖w‖² = 2 u'(u) = 2 f(u) - 2 A(t) u u`, Young's
-inequality `2 f(u) ≤ α⁻¹ ‖f‖² + α ‖u‖²` and Grönwall's inequality give the **energy estimate**
+Assume that $`A(t)` satisfies *Gårding's inequality*
+$`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t)(v)(v)` for some $`\alpha > 0` and $`\beta \ge 0`.
+The energy identity $`\frac{d}{dt} \|w\|^2 = 2 u'(u) = 2 f(u) - 2 A(t)(u)(u)`, Young's inequality
+$`2 f(u) \le \alpha^{-1} \|f\|^2 + \alpha \|u\|^2` and Grönwall's inequality give the *energy
+estimate*
 
-`‖w t‖² + α ∫ₐᵗ ‖u‖² ≤ exp (2 β (t - a)) (‖w a‖² + α⁻¹ ∫ₐᵗ ‖f‖²)`
+$`\|w(t)\|^2 + \alpha \int_a^t \|u\|^2 \le \exp(2 \beta (t - a)) \left(\|w(a)\|^2 + \alpha^{-1} \int_a^t \|f\|^2\right)`
 
-for every `t ∈ [a, b]` (`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`).
-The estimate needs the equation only as the inequality `u'(u) + A(t) u u ≤ f(u)`, tested with the
-solution, so terms `g` with `g(u) ≤ 0` can be left out of the right-hand side.
-Applied to the difference of two solutions, it shows that a weak solution is determined by its
-initial value and the right-hand side: their continuous representatives agree on `[a, b]`
-(`TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual`), and the solutions themselves agree almost
-everywhere on `(a, b)` (`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`), even when `ι` is not
-injective.
+for every $`t \in [a, b]`
+({forward}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`). The estimate
+needs the equation only as the inequality $`u'(u) + A(t) u u \le f(u)`, tested with the solution, so
+terms $`g` with $`g(u) \le 0` can be left out of the right-hand side. Applied to the difference of
+two solutions, it shows that a weak solution is determined by its initial value and the right-hand
+side: their continuous representatives agree on $`[a, b]`
+({forward}`TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual`), and the solutions themselves agree
+almost everywhere on $`(a, b)` ({forward}`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`), even
+when $`\iota` is not injective.
 
-No measurability of `t ↦ A(t)` is assumed: the equation and the integrability of `u'(u)` and
-`f(u)` already make `t ↦ A(t) u(t) u(t)` integrable.
+No measurability of $`t \mapsto A(t)` is assumed: the equation and the integrability of $`u'(u)` and
+$`f(u)` already make $`t \mapsto A(t) u(t) u(t)` integrable.
 
 ## Main declarations
 
-* `TauCeti.two_mul_apply_le_of_garding`: the pointwise energy balance.
-* `TauCeti.HasWeakLineDerivOn.norm_sq_add_two_mul_integral_eq_of_gelfandDual`: the energy
-  identity `‖w t‖² + 2 ∫ₛᵗ A(r) u u = ‖w s‖² + 2 ∫ₛᵗ f(u)`, for the equation tested with `u`.
-* `TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`: the energy estimate.
-* `TauCeti.HasWeakLineDerivOn.norm_sub_sq_add_mul_integral_le_of_gelfandDual`: the energy estimate
-  for the difference of two weak solutions, which is continuous dependence on the data.
-* `TauCeti.HasWeakLineDerivOn.norm_sub_sq_le_of_gelfandDual`: for two weak solutions with the same
-  initial value, `‖w₁ t - w₂ t‖²` is bounded by `∫ₐᵗ ‖f₁ - f₂‖²` with a constant independent of `t`.
-* `TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual`: two weak solutions with the same initial
-  value have the same continuous representative.
-* `TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`: two weak solutions with the same initial
-  value agree almost everywhere.
-* `TauCeti.HasWeakLineDerivOn.sq_mul_integral_norm_sub_sq_le_of_gelfandDual`: the energy
-  estimate bounds the `L²` distance of a weak solution from an approximate solution.
+* {forward}`TauCeti.two_mul_apply_le_of_garding`: the pointwise energy balance.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sq_add_two_mul_integral_eq_of_gelfandDual`: the energy
+  identity $`\|w(t)\|^2 + 2 \int_s^t A(r)(u)(u) = \|w(s)\|^2 + 2 \int_s^t f(u)`, for the equation
+  tested with $`u`.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`: the energy
+  estimate.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sub_sq_add_mul_integral_le_of_gelfandDual`: the energy
+  estimate for the difference of two weak solutions, which is continuous dependence on the data.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sub_sq_le_of_gelfandDual`: for two weak solutions with
+  the same initial value, $`\|w_1(t) - w_2(t)\|^2` is bounded by $`\int_a^t \|f_1 - f_2\|^2` with a
+  constant independent of $`t`.
+* {forward}`TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual`: two weak solutions with the same
+  initial value have the same continuous representative.
+* {forward}`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`: two weak solutions with the same
+  initial value agree almost everywhere.
+* {forward}`TauCeti.HasWeakLineDerivOn.sq_mul_integral_norm_sub_sq_le_of_gelfandDual`: the energy
+  estimate bounds the $`L^2` distance of a weak solution from an approximate solution.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2, Theorem 2 and Theorem 4.
-* E. Zeidler, *Nonlinear Functional Analysis and its Applications II/A*, Chapter 23.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2, Theorem 2 and Theorem 4.
+* E. Zeidler, _Nonlinear Functional Analysis and its Applications II/A_, Chapter 23.
 -/
 
 public section
@@ -83,9 +95,10 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {A : ℝ → V →L[ℝ] StrongDual ℝ V}
   {a b α β : ℝ} {u : ℝ → V} {u' f : ℝ → StrongDual ℝ V} {w : ℝ → H}
 
-/-- The pointwise energy balance: if `B` satisfies Gårding's inequality and `d x + B x x ≤ g x`,
-then `2 d x ≤ α⁻¹ ‖g‖² - α ‖x‖² + 2 β ‖ι x‖²`, by Young's inequality
-`2 g x ≤ α⁻¹ ‖g‖² + α ‖x‖²`. -/
+/-- The pointwise energy balance: if {lean}`B` satisfies Gårding's inequality and
+{lean}`d x + B x x ≤ g x`, then
+$`2 d(x) \le \alpha^{-1} \|g\|^2 - \alpha \|x\|^2 + 2 \beta \|\iota(x)\|^2`, by Young's inequality
+$`2 g(x) \le \alpha^{-1} \|g\|^2 + \alpha \|x\|^2`. -/
 theorem two_mul_apply_le_of_garding {B : V →L[ℝ] StrongDual ℝ V} {x : V} {d g : StrongDual ℝ V}
     (hα : 0 < α) (hB : ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ B v v) (hle : d x + B x x ≤ g x) :
     2 * d x ≤ α⁻¹ * ‖g‖ ^ 2 - α * ‖x‖ ^ 2 + 2 * β * ‖ι x‖ ^ 2 := by
@@ -96,8 +109,9 @@ theorem two_mul_apply_le_of_garding {B : V →L[ℝ] StrongDual ℝ V} {x : V} {
   nlinarith [hB x, hgx, hyoung, hαα, hle]
 
 omit [InnerProductSpace ℝ H] in
-/-- Integrating the pointwise energy balance `2 u'(u) ≤ α⁻¹ ‖f‖² - α ‖u‖² + 2 β ‖w‖²`, valid almost
-everywhere on `(a, b)`, over `(a, s)` with `s ∈ [a, b]`. -/
+/-- Integrating the pointwise energy balance
+$`2 u'(u) \le \alpha^{-1} \|f\|^2 - \alpha \|u\|^2 + 2 \beta \|w\|^2`, valid almost everywhere on
+$`(a, b)`, over $`(a, s)` with $`s \in [a, b]`. -/
 private theorem integral_two_mul_apply_le_of_ae_le
     (hp : IntegrableOn (fun r ↦ 2 * u' r (u r)) (Ioo a b))
     (hu2 : IntegrableOn (fun r ↦ ‖u r‖ ^ 2) (Ioo a b))
@@ -129,17 +143,17 @@ private theorem integral_two_mul_apply_le_of_ae_le
 
 variable [CompleteSpace V]
 
-/-- **The energy identity for linear parabolic equations.** Let `ι : V →L[ℝ] H` define a Gelfand
-triple, and let `u ∈ L²(a, b; V)` be such that `t ↦ ι.gelfandDual (ι (u t))` has weak derivative
-`u' ∈ L²(a, b; V*)`, with `w` continuous on `[a, b]` and equal to `ι ∘ u` almost everywhere on
-`(a, b)`. If `u'(t)(u(t)) + e(t) = g(t)` for almost every `t ∈ (a, b)`, with `g` integrable on
-`(a, b)`, then for all `s, t ∈ [a, b]`,
+/-- *The energy identity for linear parabolic equations.* Let {lean}`ι : V →L[ℝ] H` define a Gelfand
+triple, and let $`u \in L^2(a, b; V)` be such that {lean}`fun t ↦ ι.gelfandDual (ι (u t))` has weak
+derivative $`u' \in L^2(a, b; V^*)`, with {lean}`w` continuous on $`[a, b]` and equal to
+$`\iota \circ u` almost everywhere on $`(a, b)`. If $`u'(t)(u(t)) + e(t) = g(t)` for almost every
+$`t \in (a, b)`, with {lean}`g` integrable on $`(a, b)`, then for all $`s, t \in [a, b]`,
 
-`‖w t‖² + 2 ∫ₛᵗ e = ‖w s‖² + 2 ∫ₛᵗ g`.
+$`\|w(t)\|^2 + 2 \int_s^t e = \|w(s)\|^2 + 2 \int_s^t g`.
 
-For a weak solution of `u' + A(t) u = f` this is the equation tested with `u(t)`:
-`e(t) = A(t) u(t) u(t)` and `g(t) = f(t)(u(t))`. No boundedness, measurability or Gårding
-inequality is needed for `e`, which need not come from a family of bounded operators. -/
+For a weak solution of $`u' + A(t) u = f` this is the equation tested with $`u(t)`:
+$`e(t) = A(t)(u(t))(u(t))` and $`g(t) = f(t)(u(t))`. No boundedness, measurability or Gårding
+inequality is needed for {lean}`e`, which need not come from a family of bounded operators. -/
 theorem HasWeakLineDerivOn.norm_sq_add_two_mul_integral_eq_of_gelfandDual {e g : ℝ → ℝ}
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t))) u' 1)
     (hu : MemLp u 2 (volume.restrict (Ioo a b))) (hu' : MemLp u' 2 (volume.restrict (Ioo a b)))
@@ -163,16 +177,19 @@ theorem HasWeakLineDerivOn.norm_sq_add_two_mul_integral_eq_of_gelfandDual {e g :
     (hg.intervalIntegrable_of_mem_Icc hs ht) (hp.intervalIntegrable_of_mem_Icc hs ht)]
   linarith
 
-/-- **The energy estimate for linear parabolic equations.** Let `ι : V →L[ℝ] H` define a Gelfand
-triple, and let `A(t)` satisfy Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0`
-and `β ≥ 0` for almost every `t ∈ (a, b)`. Let `u ∈ L²(a, b; V)` be such that
-`t ↦ ι.gelfandDual (ι (u t))` has weak derivative `u' ∈ L²(a, b; V*)` with
-`u'(u) + A(t) u u ≤ f(u)` almost everywhere on `(a, b)`, for some `f ∈ L²(a, b; V*)`, and let `w`
-be continuous on `[a, b]` and equal to `ι ∘ u` almost everywhere on `(a, b)`. Then for every
-`t ∈ [a, b]`, `‖w t‖² + α ∫ₐᵗ ‖u‖² ≤ exp (2 β (t - a)) (‖w a‖² + α⁻¹ ∫ₐᵗ ‖f‖²)`.
+/-- *The energy estimate for linear parabolic equations.* Let {lean}`ι : V →L[ℝ] H` define a Gelfand
+triple, and let $`A(t)` satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t)(v)(v)` with $`\alpha > 0` and $`\beta \ge 0` for
+almost every $`t \in (a, b)`. Let $`u \in L^2(a, b; V)` be such that
+{lean}`fun t ↦ ι.gelfandDual (ι (u t))` has weak derivative $`u' \in L^2(a, b; V^*)` with
+$`u'(u) + A(t) u u \le f(u)` almost everywhere on $`(a, b)`, for some $`f \in L^2(a, b; V^*)`, and
+let {lean}`w` be continuous on $`[a, b]` and equal to $`\iota \circ u` almost everywhere on
+$`(a, b)`. Then for every $`t \in [a, b]`,
+$`\|w(t)\|^2 + \alpha \int_a^t \|u\|^2 \le \exp(2 \beta (t - a)) \left(\|w(a)\|^2 + \alpha^{-1} \int_a^t \|f\|^2\right)`.
 
-The hypothesis holds for a weak solution of `u' + A(t) u = f`, which is the equation tested with
-`u`, but also when terms with a sign, such as a dissipative nonlinearity, are left out of `f`. -/
+The hypothesis holds for a weak solution of $`u' + A(t) u = f`, which is the equation tested with
+{lean}`u`, but also when terms with a sign, such as a dissipative nonlinearity, are left out of
+{lean}`f`. -/
 theorem HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t))) u' 1)
     (hu : MemLp u 2 (volume.restrict (Ioo a b))) (hu' : MemLp u' 2 (volume.restrict (Ioo a b)))
@@ -234,13 +251,16 @@ theorem HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual
     (hbound t (right_mem_Icc.2 ht.1))
   simpa only [hχ_def, mul_comm (exp _)] using this
 
-/-- **Comparison of a weak solution with an approximate solution.** Let `u` be a weak solution
-of `u' + A(t) u = ι* g`, `u(a) = v₀`, with `g ∈ L²(a, b; H)` and coercive `A(t)`,
-`α ‖v‖² ≤ A(t) v v`. Let `uh`, continuous on `[a, b]` with `uh(a) = v₀` and weak derivative
-`D ∈ L²(a, b; V)`, solve `ι* ι D + Ah(t) ub = ι* gh` for some `ub ∈ L²(a, b; V)`,
-`gh ∈ L²(a, b; H)` and operators `Ah(t)` with `‖A(t)‖ ≤ Λ` and `‖A(t) - Ah(t)‖ ≤ ε₁`. Then the
-energy estimate for `uh - u` gives
-`α² ∫ ‖uh - u‖² ≤ 3 (‖ι‖² ∫ ‖gh - g‖² + Λ² ∫ ‖uh - ub‖² + ε₁² ∫ ‖ub‖²)`. -/
+/-- *Comparison of a weak solution with an approximate solution.* Let {lean}`u` be a weak solution
+of $`u' + A(t) u = \iota^* g`, $`u(a) = v_0`, with $`g \in L^2(a, b; H)` and coercive $`A(t)`,
+$`\alpha \|v\|^2 \le A(t)(v)(v)`. Let {lean}`uh`, continuous on $`[a, b]` with $`uh(a) = v_0` and
+weak derivative $`D \in L^2(a, b; V)`, solve
+$`\iota^* \iota D + \mathit{Ah}(t)\, \mathit{ub} = \iota^* \mathit{gh}` for some
+$`\mathit{ub} \in L^2(a, b; V)`, $`\mathit{gh} \in L^2(a, b; H)` and operators $`\mathit{Ah}(t)`
+with $`\|A(t)\| \le \Lambda` and $`\|A(t) - \mathit{Ah}(t)\| \le \varepsilon_1`. Then the energy
+estimate for {lean}`uh - u` gives
+$`\alpha^2 \int \|\mathit{uh} - u\|^2 \le 3 \left(\|\iota\|^2 \int \|\mathit{gh} - g\|^2 + \Lambda^2 \int \|\mathit{uh} - \mathit{ub}\|^2 + \varepsilon_1^2 \int \|\mathit{ub}\|^2\right)`.
+-/
 theorem HasWeakLineDerivOn.sq_mul_integral_norm_sub_sq_le_of_gelfandDual
     {Ah : ℝ → V →L[ℝ] StrongDual ℝ V} {Λ ε₁ : ℝ} (hα : 0 < α) (hab : a ≤ b)
     (hA : ∀ t ∈ Ioo a b, ∀ v, α * ‖v‖ ^ 2 ≤ A t v v)
@@ -303,13 +323,14 @@ theorem HasWeakLineDerivOn.sq_mul_integral_norm_sub_sq_le_of_gelfandDual
         (A t - Ah t) (ub t)‖ ^ 2 := by linarith
   linarith [(le_inv_mul_iff₀ hα).1 key]
 
-/-- **Continuous dependence for linear parabolic equations.** Let `ι : V →L[ℝ] H` define a Gelfand
-triple, and let `A(t)` satisfy Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and
-`β ≥ 0` for almost every `t ∈ (a, b)`. If `u₁` and `u₂` are weak solutions in `L²(a, b; V)` of
-`uᵢ' + A(t) uᵢ = fᵢ` on `(a, b)`, with continuous representatives `w₁` and `w₂` on `[a, b]`, then
-`‖w₁ t - w₂ t‖² + α ∫ₐᵗ ‖u₁ - u₂‖² ≤
-  exp (2 β (t - a)) (‖w₁ a - w₂ a‖² + α⁻¹ ∫ₐᵗ ‖f₁ - f₂‖²)`
-for every `t ∈ [a, b]`. Only the difference `f₁ - f₂` has to be square integrable. -/
+/-- *Continuous dependence for linear parabolic equations.* Let {lean}`ι : V →L[ℝ] H` define a
+Gelfand triple, and let $`A(t)` satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t)(v)(v)` with $`\alpha > 0` and $`\beta \ge 0` for
+almost every $`t \in (a, b)`. If {lean}`u₁` and {lean}`u₂` are weak solutions in $`L^2(a, b; V)` of
+$`u_i' + A(t) u_i = f_i` on $`(a, b)`, with continuous representatives {lean}`w₁` and {lean}`w₂` on
+$`[a, b]`, then
+$`\|w_1(t) - w_2(t)\|^2 + \alpha \int_a^t \|u_1 - u_2\|^2 \le \exp(2 \beta (t - a)) \left(\|w_1(a) - w_2(a)\|^2 + \alpha^{-1} \int_a^t \|f_1 - f_2\|^2\right)`
+for every $`t \in [a, b]`. Only the difference $`f_1 - f_2` has to be square integrable. -/
 theorem HasWeakLineDerivOn.norm_sub_sq_add_mul_integral_le_of_gelfandDual {u₁ u₂ : ℝ → V}
     {u₁' u₂' f₁ f₂ : ℝ → StrongDual ℝ V} {w₁ w₂ : ℝ → H}
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u₁ t))) u₁' 1)
@@ -341,11 +362,11 @@ theorem HasWeakLineDerivOn.norm_sub_sq_add_mul_integral_le_of_gelfandDual {u₁ 
     (hu₁'.sub hu₂') hf hα hβ hA (heq.mono fun t ht ↦ by rw [← add_apply, ht])
     (hw₁.sub hw₂) hae ht
 
-/-- **Continuous dependence for linear parabolic equations with the same initial value.** Under the
-hypotheses of `TauCeti.HasWeakLineDerivOn.norm_sub_sq_add_mul_integral_le_of_gelfandDual`, if the
-continuous representatives agree at `a`, then
-`‖w₁ t - w₂ t‖² ≤ exp (2 β (b - a)) α⁻¹ ∫ₐᵗ ‖f₁ - f₂‖²` for every `t ∈ [a, b]`. The constant does
-not depend on `t`. -/
+/-- *Continuous dependence for linear parabolic equations with the same initial value.* Under the
+hypotheses of {name}`TauCeti.HasWeakLineDerivOn.norm_sub_sq_add_mul_integral_le_of_gelfandDual`, if
+the continuous representatives agree at {lean}`a`, then
+$`\|w_1(t) - w_2(t)\|^2 \le \exp(2 \beta (b - a)) \alpha^{-1} \int_a^t \|f_1 - f_2\|^2` for every
+$`t \in [a, b]`. The constant does not depend on {lean}`t`. -/
 theorem HasWeakLineDerivOn.norm_sub_sq_le_of_gelfandDual {u₁ u₂ : ℝ → V}
     {u₁' u₂' f₁ f₂ : ℝ → StrongDual ℝ V} {w₁ w₂ : ℝ → H}
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u₁ t))) u₁' 1)
@@ -373,7 +394,7 @@ theorem HasWeakLineDerivOn.norm_sub_sq_le_of_gelfandDual {u₁ u₂ : ℝ → V}
   exact ht.2
 
 /-- The energy estimate for the difference of two weak solutions with the same initial value and
-right-hand side: `‖w₁ t - w₂ t‖² + α ∫ₐᵗ ‖u₁ - u₂‖² ≤ 0` on `[a, b]`. -/
+right-hand side: $`\|w_1(t) - w_2(t)\|^2 + \alpha \int_a^t \|u_1 - u_2\|^2 \le 0` on $`[a, b]`. -/
 private theorem norm_sq_add_mul_integral_sub_nonpos {u₁ u₂ : ℝ → V}
     {u₁' u₂' : ℝ → StrongDual ℝ V} {w₁ w₂ : ℝ → H}
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u₁ t))) u₁' 1)
@@ -394,12 +415,12 @@ private theorem norm_sq_add_mul_integral_sub_nonpos {u₁ u₂ : ℝ → V}
   simpa [h₀] using h₁.norm_sub_sq_add_mul_integral_le_of_gelfandDual h₂ hu₁ hu₁' hu₂ hu₂' hf hα hβ
     hA heq₁ heq₂ hw₁ hae₁ hw₂ hae₂ ht
 
-/-- **Uniqueness for linear parabolic equations: continuous representatives.** Let `ι : V →L[ℝ] H`
-define a Gelfand triple, and let `A(t)` satisfy Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0` for almost every `t ∈ (a, b)`. If `u₁` and
-`u₂` are weak solutions in `L²(a, b; V)` of `u' + A(t) u = f` on `(a, b)`, and their continuous
-representatives `w₁`, `w₂` on `[a, b]` have the same initial value `w₁ a = w₂ a`, then `w₁ = w₂` on
-`[a, b]`. -/
+/-- *Uniqueness for linear parabolic equations: continuous representatives.* Let
+{lean}`ι : V →L[ℝ] H` define a Gelfand triple, and let $`A(t)` satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t)(v)(v)` with $`\alpha > 0` and $`\beta \ge 0` for
+almost every $`t \in (a, b)`. If {lean}`u₁` and {lean}`u₂` are weak solutions in $`L^2(a, b; V)` of
+$`u' + A(t) u = f` on $`(a, b)`, and their continuous representatives {lean}`w₁`, {lean}`w₂` on
+$`[a, b]` have the same initial value {lean}`w₁ a = w₂ a`, then $`w_1 = w_2` on $`[a, b]`. -/
 theorem HasWeakLineDerivOn.eqOn_of_gelfandDual {u₁ u₂ : ℝ → V} {u₁' u₂' : ℝ → StrongDual ℝ V}
     {w₁ w₂ : ℝ → H}
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u₁ t))) u₁' 1)
@@ -422,12 +443,13 @@ theorem HasWeakLineDerivOn.eqOn_of_gelfandDual {u₁ u₂ : ℝ → V} {u₁' u�
   have : ‖w₁ t - w₂ t‖ ^ 2 = 0 := le_antisymm (by linarith) (by positivity)
   simpa [sub_eq_zero] using this
 
-/-- **Uniqueness for linear parabolic equations.** Let `ι : V →L[ℝ] H` define a Gelfand triple, and
-let `A(t)` satisfy Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0` for
-almost every `t ∈ (a, b)`. If `u₁` and `u₂` are weak solutions in `L²(a, b; V)` of
-`u' + A(t) u = f` on `(a, b)`, and their continuous representatives `w₁`, `w₂` on `[a, b]` have the
-same initial value `w₁ a = w₂ a`, then `u₁ = u₂` almost everywhere on `(a, b)`. This holds even when
-`ι` is not injective. -/
+/-- *Uniqueness for linear parabolic equations.* Let {lean}`ι : V →L[ℝ] H` define a Gelfand triple,
+and let $`A(t)` satisfy Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t)(v)(v)`
+with $`\alpha > 0` and $`\beta \ge 0` for almost every $`t \in (a, b)`. If {lean}`u₁` and {lean}`u₂`
+are weak solutions in $`L^2(a, b; V)` of $`u' + A(t) u = f` on $`(a, b)`, and their continuous
+representatives {lean}`w₁`, {lean}`w₂` on $`[a, b]` have the same initial value {lean}`w₁ a = w₂ a`,
+then $`u_1 = u_2` almost everywhere on $`(a, b)`. This holds even when {lean}`ι` is not injective.
+-/
 theorem HasWeakLineDerivOn.ae_eq_of_gelfandDual {u₁ u₂ : ℝ → V} {u₁' u₂' : ℝ → StrongDual ℝ V}
     {w₁ w₂ : ℝ → H}
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u₁ t))) u₁' 1)

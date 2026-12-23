@@ -9,49 +9,55 @@ public import TauCeti.Analysis.PDE.HeatKernel.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 import TauCeti.Analysis.Holder.Laplacian
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy heat potential in the order-two parabolic Hölder space
 
-For an initial datum `g ∈ C_b^{2,α}(E)` and a slab `E × [a, b]` with `0 ≤ a < b`, the Cauchy
-heat potential `u(t, x) = ∫ K_1(y) g(x - √t • y) dy` (`TauCeti.heatCauchyPotential`) belongs to
-the bounded order-two parabolic Hölder space `C_b^{2+α,1+α/2}(E × [a, b])`, and
-`g ↦ u` is a bounded linear map `TauCeti.heatCauchyPotentialL` with operator norm at most
-`(1 + dim E) (1 + M_α)`, where `M_α = ∫ ‖y‖^α K_1(y) dy` is `TauCeti.heatKernelMoment`. The
+For an initial datum $`g \in C_b^{2,\alpha}(E)` and a slab $`E \times [a, b]` with $`0 \le a < b`,
+the Cauchy heat potential $`u(t, x) = \int K_1(y) g(x - \sqrt{t} \cdot y) \, dy`
+({name}`TauCeti.heatCauchyPotential`) belongs to the bounded order-two parabolic Hölder space
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])`, and $`g \mapsto u` is a bounded linear map
+{forward}`TauCeti.heatCauchyPotentialL` with operator norm at most $`(1 + \dim E) (1 + M_{\alpha})`,
+where $`M_{\alpha} = \int \|y\|^{\alpha} K_1(y) \, dy` is {name}`TauCeti.heatKernelMoment`. The
 bound does not depend on the slab.
 
-Each field of `u` is the Cauchy potential of the corresponding derivative of the datum: the
-spatial gradient and Hessian are the Cauchy potentials of `Dg` and `D²g`, and the time derivative
-is the Cauchy potential of `Δg`, also at the initial time `t = 0` when `a = 0`. The supremum
-bounds then follow from the maximum principle `TauCeti.norm_heatCauchyPotential_le`, and the
+Each field of $`u` is the Cauchy potential of the corresponding derivative of the datum: the spatial
+gradient and Hessian are the Cauchy potentials of $`Dg` and $`D^2g`, and the time derivative is the
+Cauchy potential of $`\Delta g`, also at the initial time $`t = 0` when $`a = 0`. The supremum
+bounds then follow from the maximum principle {name}`TauCeti.norm_heatCauchyPotential_le`, and the
 parabolic Hölder seminorms of the two top-order fields from the parabolic Hölder estimate
-`TauCeti.holderWith_heatCauchyPotential` applied to `D²g` and `Δg`. In particular `u` solves the
-heat equation `∂ₜu = Δu` on the closed slab, and when `a = 0` and `F` is complete its initial trace
-is `g`.
+{name}`TauCeti.holderWith_heatCauchyPotential` applied to $`D^2g` and $`\Delta g`. In particular
+$`u` solves the heat equation $`\partial_t u = \Delta u` on the closed slab, and when $`a = 0` and
+$`F` is complete its initial trace is $`g`.
 
 This is the initial-data part of the solution operator of the Cauchy problem
-`∂ₜu - Δu = f`, `u(·, 0) = g` in parabolic Hölder spaces, whose solution is the sum of the Cauchy
-potential of `g` and the Duhamel potential of `f`.
+$`\partial_t u - \Delta u = f`, $`u(\cdot, 0) = g` in parabolic Hölder spaces, whose solution is the
+sum of the Cauchy potential of $`g` and the Duhamel potential of $`f`.
 
 ## Main declarations
 
-* `TauCeti.slabHeatCauchyPotential`: the Cauchy potential of a bounded continuous field,
+* {forward}`TauCeti.slabHeatCauchyPotential`: the Cauchy potential of a bounded continuous field,
   restricted to a slab, as a bounded continuous function.
-* `TauCeti.heatCauchyPotentialL`: the Cauchy potential as a continuous linear map
-  `C_b^{2,α}(E) → C_b^{2+α,1+α/2}(E × [a, b])`.
-* `TauCeti.heatCauchyPotentialL_apply` and its companions: the four fields of the potential.
-* `TauCeti.timeDerivL_heatCauchyPotentialL_eq_laplacian`: the heat equation `∂ₜu = Δu`, and
-  `TauCeti.timeDerivL_heatCauchyPotentialL_eq_traceL`, its form `∂ₜu = tr D²u` in terms of the
-  Hessian field.
-* `TauCeti.norm_heatCauchyPotentialL_le`: the operator-norm bound `(1 + dim E) (1 + M_α)`.
-* `TauCeti.spatialTraceL_heatCauchyPotentialL_left`: for complete `F`, the initial trace of the
-  potential is `g`.
+* {forward}`TauCeti.heatCauchyPotentialL`: the Cauchy potential as a continuous linear map
+  $`C_b^{2,\alpha}(E) \to C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])`.
+* {forward}`TauCeti.heatCauchyPotentialL_apply` and its companions: the four fields of the
+  potential.
+* {forward}`TauCeti.timeDerivL_heatCauchyPotentialL_eq_laplacian`: the heat equation
+  $`\partial_t u = \Delta u`, and {forward}`TauCeti.timeDerivL_heatCauchyPotentialL_eq_traceL`, its
+  form $`\partial_t u = \operatorname{tr} D^2 u` in terms of the Hessian field.
+* {forward}`TauCeti.norm_heatCauchyPotentialL_le`: the operator-norm bound
+  $`(1 + \dim E) (1 + M_{\alpha})`.
+* {forward}`TauCeti.spatialTraceL_heatCauchyPotentialL_left`: for complete $`F`, the initial trace
+  of the potential is $`g`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4
   (the heat equation in parabolic Hölder spaces).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1.
 -/
 
 public section
@@ -74,8 +80,8 @@ section SlabPotential
 
 variable {h : E → G} {M : ℝ} {K : ℝ≥0}
 
-/-- The Cauchy potential of a bounded continuous field, restricted to the slab `E × [a, b]`, as a
-bounded continuous function. -/
+/-- The Cauchy potential of a bounded continuous field, restricted to the slab $`E \times [a, b]`,
+as a bounded continuous function. -/
 def slabHeatCauchyPotential (h : E → G) (hc : Continuous h) (hM : ∀ y, ‖h y‖ ≤ M) :
     slab (E := E) a b →ᵇ G :=
   BoundedContinuousFunction.ofNormedAddCommGroup
@@ -86,7 +92,7 @@ def slabHeatCauchyPotential (h : E → G) (hc : Continuous h) (hM : ∀ y, ‖h 
         (continuous_space.comp continuous_subtypeVal)))
     M fun _ ↦ norm_heatCauchyPotential_le hM _ _
 
-/-- The value of `TauCeti.slabHeatCauchyPotential` at a point of the slab. -/
+/-- The value of {name}`TauCeti.slabHeatCauchyPotential` at a point of the slab. -/
 @[simp]
 theorem slabHeatCauchyPotential_apply (hc : Continuous h) (hM : ∀ y, ‖h y‖ ≤ M)
     (p : slab (E := E) a b) :
@@ -94,13 +100,15 @@ theorem slabHeatCauchyPotential_apply (hc : Continuous h) (hM : ∀ y, ‖h y‖
       heatCauchyPotential h (p : ParabolicSpaceTime E).time (p : ParabolicSpaceTime E).space :=
   (rfl)
 
-/-- The supremum norm of `TauCeti.slabHeatCauchyPotential` is at most the bound of the field. -/
+/-- The supremum norm of {name}`TauCeti.slabHeatCauchyPotential` is at most the bound of the field.
+-/
 theorem norm_slabHeatCauchyPotential_le (hc : Continuous h) (hM : ∀ y, ‖h y‖ ≤ M) :
     ‖slabHeatCauchyPotential (a := a) (b := b) h hc hM‖ ≤ M :=
   BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ ((norm_nonneg _).trans (hM 0)) _
 
-/-- `TauCeti.slabHeatCauchyPotential` of an `α`-Hölder field of constant `K` is parabolically
-`α`-Hölder with constant `K (1 + M_α)`, where `M_α` is `TauCeti.heatKernelMoment`. -/
+/-- {name}`TauCeti.slabHeatCauchyPotential` of an {lean}`α`-Hölder field of constant {lean}`K` is
+parabolically {lean}`α`-Hölder with constant $`K (1 + M_{\alpha})`, where $`M_{\alpha}` is
+{name}`TauCeti.heatKernelMoment`. -/
 theorem holderWith_slabHeatCauchyPotential (hc : Continuous h) (hM : ∀ y, ‖h y‖ ≤ M)
     (hK : HolderWith K α h) :
     HolderWith (K * (1 + heatKernelMoment E α)) α
@@ -108,7 +116,7 @@ theorem holderWith_slabHeatCauchyPotential (hc : Continuous h) (hM : ∀ y, ‖h
   ((holderWith_heatCauchyPotential hK hc).holderOnWith _).holderWith
 
 /-- The Cauchy potential of a bounded continuous Hölder field, restricted to the slab
-`E × [a, b]`, as an element of the bounded Hölder space. -/
+$`E \times [a, b]`, as an element of the bounded Hölder space. -/
 private def slabPotentialHolder (h : E → G) (hc : Continuous h) (hM : ∀ y, ‖h y‖ ≤ M)
     (hK : HolderWith K α h) : HolderSpace α (slab (E := E) a b) G :=
   HolderSpace.ofBoundedContinuousFunction (slabHeatCauchyPotential h hc hM)
@@ -137,8 +145,8 @@ end SlabPotential
 
 variable (hab : a < b) (ha : 0 ≤ a)
 
-/-- The Cauchy potential of a `C_b^{2,α}` datum, as an element of the order-two parabolic Hölder
-space on `E × [a, b]`. -/
+/-- The Cauchy potential of a $`C_b^{2,\alpha}` datum, as an element of the order-two parabolic
+Hölder space on $`E \times [a, b]`. -/
 private def potential (g : CkHolderSpace 2 α E F) : ParabolicC2HolderSpace α E F hab :=
   ParabolicC2HolderSpace.mk
     (slabHeatCauchyPotential g g.contDiff.continuous g.norm_apply_le_iteratedFDeriv_zero)
@@ -205,10 +213,11 @@ private theorem norm_potential_le (g : CkHolderSpace 2 α E F) :
     mul_nonneg (mul_nonneg hd hm) hS₁,
     mul_nonneg hm hS₂, mul_nonneg (mul_nonneg hd hm) hS₂, mul_nonneg hd hH]
 
-/-- **The Cauchy heat potential in `C_b^{2+α,1+α/2}`.** For `0 ≤ a < b`, the Cauchy heat potential
-`u(t, x) = ∫ K_1(y) g(x - √t • y) dy` of a datum `g ∈ C_b^{2,α}(E)`, restricted to the slab
-`E × [a, b]`, as a continuous linear map into the bounded order-two parabolic Hölder space. Its
-operator norm is at most `(1 + dim E) (1 + M_α)` (`TauCeti.norm_heatCauchyPotentialL_le`). -/
+/-- *The Cauchy heat potential in $`C_b^{2+\alpha,1+\alpha/2}`.* For $`0 \le a < b`, the Cauchy heat
+potential $`u(t, x) = \int K_1(y) g(x - \sqrt{t} \cdot y) \, dy` of a datum
+$`g \in C_b^{2,\alpha}(E)`, restricted to the slab $`E \times [a, b]`, as a continuous linear map
+into the bounded order-two parabolic Hölder space. Its operator norm is at most
+$`(1 + \dim E) (1 + M_{\alpha})` ({forward}`TauCeti.norm_heatCauchyPotentialL_le`). -/
 def heatCauchyPotentialL : CkHolderSpace 2 α E F →L[ℝ] ParabolicC2HolderSpace α E F hab :=
   LinearMap.mkContinuous
     { toFun := potential hab ha
@@ -238,7 +247,7 @@ theorem heatCauchyPotentialL_apply (g : CkHolderSpace 2 α E F) (p : slab (E := 
       heatCauchyPotential g (p : ParabolicSpaceTime E).time (p : ParabolicSpaceTime E).space := by
   rw [heatCauchyPotentialL_eq_potential, potential_apply]
 
-/-- The spatial gradient of the potential is the Cauchy potential of `Dg`. -/
+/-- The spatial gradient of the potential is the Cauchy potential of $`Dg`. -/
 @[simp]
 theorem spatialFDerivL_heatCauchyPotentialL (g : CkHolderSpace 2 α E F)
     (p : slab (E := E) a b) :
@@ -247,7 +256,7 @@ theorem spatialFDerivL_heatCauchyPotentialL (g : CkHolderSpace 2 α E F)
   rw [heatCauchyPotentialL_eq_potential, potential, spatialFDerivL_mk,
     slabHeatCauchyPotential_apply]
 
-/-- The spatial Hessian of the potential is the Cauchy potential of `D²g`. -/
+/-- The spatial Hessian of the potential is the Cauchy potential of $`D^2g`. -/
 @[simp]
 theorem spatialSecondFDerivL_heatCauchyPotentialL (g : CkHolderSpace 2 α E F)
     (p : slab (E := E) a b) :
@@ -257,15 +266,15 @@ theorem spatialSecondFDerivL_heatCauchyPotentialL (g : CkHolderSpace 2 α E F)
   rw [heatCauchyPotentialL_eq_potential, potential, spatialSecondFDerivL_mk,
     slabPotentialHolder_apply]
 
-/-- The time derivative of the potential is the Cauchy potential of `Δg`, also at the endpoints of
-the slab. -/
+/-- The time derivative of the potential is the Cauchy potential of $`\Delta g`, also at the
+endpoints of the slab. -/
 @[simp]
 theorem timeDerivL_heatCauchyPotentialL (g : CkHolderSpace 2 α E F) (p : slab (E := E) a b) :
     timeDerivL (heatCauchyPotentialL hab ha g) p = heatCauchyPotential (Δ (g : E → F))
       (p : ParabolicSpaceTime E).time (p : ParabolicSpaceTime E).space := by
   rw [heatCauchyPotentialL_eq_potential, potential, timeDerivL_mk, slabPotentialHolder_apply]
 
-/-- **The heat equation.** The time derivative of the Cauchy potential is the spatial Laplacian of
+/-- *The heat equation.* The time derivative of the Cauchy potential is the spatial Laplacian of
 its time slice, at every point of the closed slab. -/
 theorem timeDerivL_heatCauchyPotentialL_eq_laplacian (g : CkHolderSpace 2 α E F)
     (p : slab (E := E) a b) :
@@ -277,7 +286,7 @@ theorem timeDerivL_heatCauchyPotentialL_eq_laplacian (g : CkHolderSpace 2 α E F
   rw [laplacian_heatCauchyPotential g.contDiff g.norm_fderiv_le_iteratedFDeriv_one
     g.norm_fderiv_fderiv_le_iteratedFDeriv_two]
 
-/-- **The heat equation, trace form.** The time derivative of the Cauchy potential is the trace of
+/-- *The heat equation, trace form.* The time derivative of the Cauchy potential is the trace of
 its spatial Hessian field, at every point of the closed slab. -/
 theorem timeDerivL_heatCauchyPotentialL_eq_traceL (g : CkHolderSpace 2 α E F)
     (p : slab (E := E) a b) :
@@ -287,9 +296,9 @@ theorem timeDerivL_heatCauchyPotentialL_eq_traceL (g : CkHolderSpace 2 α E F)
     slabMk_space_slabTime]
 
 variable (hab ha) in
-/-- The operator norm of the Cauchy potential is at most `(1 + dim E) (1 + M_α)`, where
-`M_α = ∫ ‖y‖^α K_1(y) dy` is `TauCeti.heatKernelMoment`; in particular it is independent of the
-slab. -/
+/-- The operator norm of the Cauchy potential is at most $`(1 + \dim E) (1 + M_{\alpha})`, where
+$`M_{\alpha} = \int \|y\|^{\alpha} K_1(y) \, dy` is {name}`TauCeti.heatKernelMoment`; in particular
+it is independent of the slab. -/
 theorem norm_heatCauchyPotentialL_le :
     ‖heatCauchyPotentialL (α := α) (E := E) (F := F) hab ha‖ ≤
       (1 + Module.finrank ℝ E) * (1 + heatKernelMoment E α) :=
@@ -297,8 +306,8 @@ theorem norm_heatCauchyPotentialL_le :
     rw [heatCauchyPotentialL_eq_potential]
     exact norm_potential_le hab ha g
 
-/-- **Attainment of the initial datum.** On the slab `E × [0, b]`, the initial trace of the Cauchy
-potential of `g` is `g`. -/
+/-- *Attainment of the initial datum.* On the slab $`E \times [0, b]`, the initial trace of the
+Cauchy potential of {lean}`g` is {lean}`g`. -/
 theorem spatialTraceL_heatCauchyPotentialL_left [CompleteSpace F] (hb : 0 < b)
     (g : CkHolderSpace 2 α E F) :
     spatialTraceL ⟨0, left_mem_Icc.2 hb.le⟩ (heatCauchyPotentialL hb le_rfl g) = g := by

@@ -10,57 +10,64 @@ public import TauCeti.Analysis.PDE.Incompressible.WeakSolution
 public import TauCeti.Data.ENNReal.Holder
 import TauCeti.Analysis.PDE.Incompressible.MildSolution.LinearStokes
 import TauCeti.Analysis.PDE.Incompressible.MildSolution.ProdiSerrin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of the Navier–Stokes equations in the plane are mild solutions
 
-Let `E` be a real inner product space of dimension two with Lebesgue measure and let `ν > 0`. This
-file proves that a weak solution `u` of the Navier–Stokes equations on `(0, T) × E` with no force
-and initial value `u₀ ∈ L²_σ(E)` (`TauCeti.IsNavierStokesWeakSolution`) is a mild solution:
+Let $`E` be a real inner product space of dimension two with Lebesgue measure and let $`\nu > 0`.
+This file proves that a weak solution $`u` of the Navier–Stokes equations on $`(0, T) \times E` with
+no force and initial value $`u_0 \in L^2_{\sigma}(E)` ({name}`TauCeti.IsNavierStokesWeakSolution`)
+is a mild solution:
 
-`u(t) = e^{νtΔ} u₀ - ∫₀ᵗ e^{ν(t-s)Δ} ℙ div (u ⊗ u)(s) ds`
+$`u(t) = e^{\nu t\Delta} u_0 - \int_0^t e^{\nu(t-s)\Delta} \mathbb{P} \operatorname{div} (u \otimes u)(s) \, ds`
 
-for almost every `t ∈ (0, T)`, with the Duhamel integral taken in `L⁴(E; E)`
-(`TauCeti.IsNavierStokesMildSolutionAE`). By Ladyzhenskaya's inequality the solution lies in
-`L⁴(0, T; L⁴)` (`TauCeti.IsNavierStokesWeakSolution.memLp_four_of_finrank_eq_two`), which in
-the plane is the Prodi–Serrin class `2/4 + 2/4 = 1`, so it is the only mild solution there with
-the datum `u₀`. Together with the continuity of planar weak solutions in
-`L²` (`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_ae_eq_of_finrank_eq_two`), this
-identifies the weak solution with the mild solution in `C([0, T]; L²) ∩ L⁴((0, T) × E)`.
+for almost every $`t \in (0, T)`, with the Duhamel integral taken in $`L^4(E; E)`
+({name}`TauCeti.IsNavierStokesMildSolutionAE`). By Ladyzhenskaya's inequality the solution lies in
+$`L^4(0, T; L^4)` ({name}`TauCeti.IsNavierStokesWeakSolution.memLp_four_of_finrank_eq_two`), which
+in the plane is the Prodi–Serrin class $`2/4 + 2/4 = 1`, so it is the only mild solution there with
+the datum $`u_0`. Together with the continuity of planar weak solutions in $`L^2`
+({name}`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_ae_eq_of_finrank_eq_two`), this
+identifies the weak solution with the mild solution in $`C([0, T]; L^2) \cap L^4((0, T) \times E)`.
 
-The `L⁴`-valued path of the theorems is any `U` with `U(t) = u(t)` almost everywhere for almost
-every `t`. The embedding `TauCeti.WeakDerivStep.toLpFourL` of `H¹(E; E)` into `L⁴` provides one.
+The $`L^4`-valued path of the theorems is any $`U` with $`U(t) = u(t)` almost everywhere for almost
+every $`t`. The embedding {name}`TauCeti.WeakDerivStep.toLpFourL` of $`H^1(E; E)` into $`L^4`
+provides one.
 
 ## Main results
 
-* `TauCeti.IsNavierStokesWeakSolution.isNavierStokesMildSolutionAE_of_finrank_eq_two`: in the
-  plane a weak solution with no force is a mild solution at almost every time.
-* `TauCeti.IsNavierStokesWeakSolution.ae_eq_of_isNavierStokesMildSolutionAE_of_finrank_eq_two`:
-  it is the only mild solution in `L⁴(0, T; L⁴)` with its initial datum.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesMildSolutionAE_of_finrank_eq_two`: in
+  the plane a weak solution with no force is a mild solution at almost every time.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.ae_eq_of_isNavierStokesMildSolutionAE_of_finrank_eq_two`:
+  it is the only mild solution in $`L^4(0, T; L^4)` with its initial datum.
 
 ## The argument
 
-Since `div u = 0`, the convective term `B(u, u) = ℙ (u · ∇) u` is the functional
-`v ↦ -∫ ⟪u ⊗ u, ∇v⟫` on `H¹_σ(E)`, which is `div (u ⊗ u)`
-(`TauCeti.SolenoidalW1p.convectiveFormL_apply_apply_eq_divergenceL`). So the Gelfand-triple
-equation `∂ₜu = νΔu - B(u, u)` of a weak solution says that `u` solves the linear Stokes system
-with the matrix force `F = -(u ⊗ u)`
-(`TauCeti.IsNavierStokesWeakSolution.isLinearStokesSolution`). In the plane
-`F ∈ L²(0, T; L²)` by Ladyzhenskaya's inequality, so Duhamel's formula for the linear Stokes
+Since $`\operatorname{div}(u) = 0`, the convective term $`B(u, u) = \mathbb{P} (u \cdot \nabla) u`
+is the functional $`v \mapsto -\int \langle u \otimes u, \nabla v \rangle` on $`H^1_{\sigma}(E)`,
+which is $`\operatorname{div}(u \otimes u)`
+({name}`TauCeti.SolenoidalW1p.convectiveFormL_apply_apply_eq_divergenceL`). So the Gelfand-triple
+equation $`\partial_t u = \nu\Delta u - B(u, u)` of a weak solution says that $`u` solves the linear
+Stokes system with the matrix force $`F = -(u \otimes u)`
+({name}`TauCeti.IsNavierStokesWeakSolution.isLinearStokesSolution`). In the plane
+$`F \in L^2(0, T; L^2)` by Ladyzhenskaya's inequality, so Duhamel's formula for the linear Stokes
 system with a divergence force
-(`TauCeti.IsLinearStokesSolution.coe_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`) gives
-the integral equation in `L²` at every time at which its Duhamel integral converges in `L²`. The
-operator `e^{τΔ} ℙ div` has norm of order `τ^{-1/2}` from `L²` to `L²` and `τ^{-3/4}` from `L²` to
-`L⁴`. Both are bounded by a multiple of `τ^{-3/4}` for `τ < T`, so both Duhamel integrals
-converge at almost every time (`TauCeti.ae_intervalIntegrable_oseenConvolutionL_tensorLpL_four`)
-and agree there (`TauCeti.oseenDuhamel_ae_eq`).
+({name}`TauCeti.IsLinearStokesSolution.coe_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`)
+gives the integral equation in $`L^2` at every time at which its Duhamel integral converges in
+$`L^2`. The operator $`e^{\tau\Delta} \mathbb{P} \operatorname{div}` has norm of order
+$`\tau^{-1/2}` from $`L^2` to $`L^2` and $`\tau^{-3/4}` from $`L^2` to $`L^4`. Both are bounded by a
+multiple of $`\tau^{-3/4}` for $`\tau < T`, so both Duhamel integrals converge at almost every time
+({name}`TauCeti.ae_intervalIntegrable_oseenConvolutionL_tensorLpL_four`) and agree there
+({name}`TauCeti.oseenDuhamel_ae_eq`).
 
 ## References
 
-* G. P. Galdi, *An introduction to the Navier–Stokes initial-boundary value problem*, in
+* G. P. Galdi, _An introduction to the Navier–Stokes initial-boundary value problem_, in
   Fundamental Directions in Mathematical Fluid Mechanics, Birkhäuser, 2000, 1–70, Theorem 4.1
   (uniqueness and regularity of planar weak solutions).
-* P. G. Lemarié-Rieusset, *The Navier–Stokes Problem in the 21st Century*, 2nd ed., CRC Press,
+* P. G. Lemarié-Rieusset, _The Navier–Stokes Problem in the 21st Century_, 2nd ed., CRC Press,
   2023, Chapter 12 (weak solutions and the integral equation).
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787, §2.1
@@ -85,12 +92,13 @@ variable {ν a b T : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
   {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
   {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)} {U : ℝ → Lp E 4 (volume : Measure E)}
 
-/-- **Weak solutions in the plane are mild solutions.** In dimension two, let `ν > 0` and let `u` be
-a weak solution of the Navier–Stokes equations on `(0, T)` with no force and initial value
-`u₀ ∈ L²_σ(E)`. Every `L⁴` path `U` that agrees with `u` almost everywhere in space at almost every
-time, such as its image under `TauCeti.WeakDerivStep.toLpFourL`, solves the integral equation
-`U(t) = e^{νtΔ} u₀ - ∫₀ᵗ e^{ν(t-s)Δ} ℙ div (U ⊗ U)(s) ds` at almost every `t ∈ (0, T)`, with the
-integral in `L⁴`. -/
+/-- *Weak solutions in the plane are mild solutions.* In dimension two, let $`\nu > 0` and let
+{lean}`u` be a weak solution of the Navier–Stokes equations on $`(0, T)` with no force and initial
+value $`u_0 \in L^2_{\sigma}(E)`. Every $`L^4` path {lean}`U` that agrees with {lean}`u` almost
+everywhere in space at almost every time, such as its image under
+{name}`TauCeti.WeakDerivStep.toLpFourL`, solves the integral equation
+$`U(t) = e^{\nu t\Delta} u_0 - \int_0^t e^{\nu(t-s)\Delta} \mathbb{P} \operatorname{div} (U \otimes U)(s) \, ds`
+at almost every $`t \in (0, T)`, with the integral in $`L^4`. -/
 theorem isNavierStokesMildSolutionAE_of_finrank_eq_two (hd : finrank ℝ E = 2) (hν : 0 < ν)
     (h : IsNavierStokesWeakSolution ν 0 u₀ 0 T u)
     (huU : ∀ᵐ t ∂volume.restrict (Ioo 0 T),
@@ -131,11 +139,11 @@ theorem isNavierStokesMildSolutionAE_of_finrank_eq_two (hd : finrank ℝ E = 2) 
     ht.1.le h₂ h₄] with x hx
   rw [Pi.sub_apply, Pi.sub_apply, hx]
 
-/-- **Uniqueness of mild solutions in the plane.** In dimension two, let `ν > 0` and let `u` be a
-weak solution of the Navier–Stokes equations on `(0, T)` with no force and initial value
-`u₀ ∈ L²_σ(E)`, and `U` an `L⁴` path that agrees with `u` almost everywhere in space at almost every
-time. Every mild solution `V ∈ L⁴(0, T; L⁴)` at almost every time with the datum `u₀` agrees with
-`U` at almost every time. -/
+/-- *Uniqueness of mild solutions in the plane.* In dimension two, let $`\nu > 0` and let {lean}`u`
+be a weak solution of the Navier–Stokes equations on $`(0, T)` with no force and initial value
+$`u_0 \in L^2_{\sigma}(E)`, and {lean}`U` an $`L^4` path that agrees with {lean}`u` almost
+everywhere in space at almost every time. Every mild solution $`V \in L^4(0, T; L^4)` at almost
+every time with the datum {lean}`u₀` agrees with {lean}`U` at almost every time. -/
 theorem ae_eq_of_isNavierStokesMildSolutionAE_of_finrank_eq_two (hd : finrank ℝ E = 2)
     (hν : 0 < ν) (h : IsNavierStokesWeakSolution ν 0 u₀ 0 T u)
     (huU : ∀ᵐ t ∂volume.restrict (Ioo 0 T),

@@ -9,11 +9,13 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Potential
 public import TauCeti.Analysis.Convolution.Holder
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian
 
+set_option doc.verso true
+
 /-!
 # Fixed-disc Hölder bounds for the planar Newtonian potential
 
 On a fixed output disc the logarithmic kernel may be truncated at the sum of the input and
-output radii. Its finite `L¹` norm then controls the potential's supremum and Hölder constant.
+output radii. Its finite $`L^1` norm then controls the potential's supremum and Hölder constant.
 The constants depend on the two discs, not on derivatives of the source.
 -/
 
@@ -43,7 +45,7 @@ theorem planarNewtonianKernel_convolution_eq_indicator
   apply integral_congr_ae
   exact ae_of_all _ fun z ↦ (indicator_kernel_smul_sub_eq hs hw z).symm
 
-/-- The `L¹` norm of the truncated logarithmic kernel bounds the Newtonian potential on
+/-- The $`L^1` norm of the truncated logarithmic kernel bounds the Newtonian potential on
 a fixed output disc. -/
 theorem norm_planarNewtonianKernel_convolution_le
     (hs : Function.support f ⊆ closedBall c r) {M : ℝ} (hM : ∀ z, ‖f z‖ ≤ M)

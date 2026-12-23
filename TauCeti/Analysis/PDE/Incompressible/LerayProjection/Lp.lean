@@ -16,54 +16,62 @@ import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Dual
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.AEScalarTests
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Leray projection on `Lᵖ`
+# The Leray projection on $`L^p`
 
-Let `E` be a finite-dimensional real inner product space of dimension `d`. For `1 < p < ∞`, the
-Leray projection extends from `L² ∩ Lᵖ` to a bounded projection of `Lᵖ(E; E)` onto the closed
-subspace of solenoidal fields, and its kernel is the closure in `Lᵖ` of the gradients of test
-functions. This is the **Helmholtz decomposition** of `Lᵖ(E; E)`.
+Let $`E` be a finite-dimensional real inner product space of dimension $`d`. For $`1 < p < \infty`,
+the Leray projection extends from $`L^2 \cap L^p` to a bounded projection of $`L^p(E; E)` onto the
+closed subspace of solenoidal fields, and its kernel is the closure in $`L^p` of the gradients of
+test functions. This is the *Helmholtz decomposition* of $`L^p(E; E)`.
 
-The projection is constructed from the pressure operator `Π`. In the direction of `v ∈ E`,
+The projection is constructed from the pressure operator $`\Pi`. In the direction of $`v \in E`,
 
-`⟪v, ℙu⟫ = ⟪v, u⟫ + Π (v ⊗ u)`,
+$`\langle v, \mathbb{P}u \rangle = \langle v, u \rangle + \Pi (v \otimes u)`,
 
-which is the formula `(ℙu)ⱼ = uⱼ + ∑ₖ Rⱼ Rₖ uₖ` with the Riesz transforms.
+which is the formula $`(\mathbb{P}u)_j = u_j + \sum_k R_j R_k u_k` with the Riesz transforms.
 
 ## The argument
 
-The function `Π (v ⊗ u)` is the only solution of `-Δq = ∂_v (div u)` in a Lebesgue space
-(`TauCeti.ae_eq_pressureOperator_rankOne_iff`). If `u` is solenoidal then this solution is `0`,
-and if `u` is a weak gradient then it is `-⟪v, u⟫`. So `ℙ` fixes the solenoidal fields and
-annihilates the weak gradients. For `p = 2`, the Helmholtz–Weyl decomposition then shows that `ℙ`
-is the orthogonal projection `TauCeti.lerayProjection`.
+The function $`\Pi (v \otimes u)` is the only solution of
+$`-\Delta q = \partial_v (\operatorname{div} u)` in a Lebesgue space
+({name}`TauCeti.ae_eq_pressureOperator_rankOne_iff`). If $`u` is solenoidal then this solution is
+$`0`, and if $`u` is a weak gradient then it is $`-\langle v, u \rangle`. So $`\mathbb{P}` fixes the
+solenoidal fields and annihilates the weak gradients. For $`p = 2`, the Helmholtz–Weyl decomposition
+then shows that $`\mathbb{P}` is the orthogonal projection {name}`TauCeti.lerayProjection`.
 
-The operators for different `p` agree, since the pressure operators do. That `ℙu` is solenoidal,
-and that the projections on `Lᵖ` and on the dual space `L^q` are adjoint, therefore follow from
-the case `p = 2`, because `L² ∩ Lᵖ` is dense in `Lᵖ`. Finally, a functional on `Lᵖ` that vanishes
-on the test gradients is the pairing with a solenoidal field `w ∈ L^q`. If `ℙu = 0`, its value at
-`u` is `∫ ⟪w, u⟫ = ∫ ⟪ℙw, u⟫ = ∫ ⟪w, ℙu⟫ = 0`, so `u` is a limit of test gradients.
+The operators for different $`p` agree, since the pressure operators do. That $`\mathbb{P}u` is
+solenoidal, and that the projections on $`L^p` and on the dual space $`L^q` are adjoint, therefore
+follow from the case $`p = 2`, because $`L^2 \cap L^p` is dense in $`L^p`. Finally, a functional on
+$`L^p` that vanishes on the test gradients is the pairing with a solenoidal field $`w \in L^q`. If
+$`\mathbb{P}u = 0`, its value at $`u` is
+$`\int \langle w, u \rangle = \int \langle \mathbb{P}w, u \rangle = \int \langle w, \mathbb{P}u \rangle = 0`,
+so $`u` is a limit of test gradients.
 
 ## Main declarations
 
-* `TauCeti.lerayProjectionLp`: the Leray projection on `Lᵖ(E; E)`, `1 < p < ∞`, with
-  `TauCeti.innerSL_compLp_lerayProjectionLp` its formula in terms of the pressure operator and
-  `TauCeti.norm_lerayProjectionLp_le` the bound `‖ℙ‖ ≤ 1 + d ‖Π‖`.
-* `TauCeti.lerayProjectionLp_ae_eq`, `TauCeti.lerayProjectionLp_two` and
-  `TauCeti.lerayProjectionLp_ae_eq_lerayProjection`: the projections for different exponents
-  agree, and for `p = 2` the projection is the orthogonal one.
-* `TauCeti.range_lerayProjectionLp` and `TauCeti.ker_lerayProjectionLp`: the range is the space
-  of solenoidal fields and the kernel is the closure of the test gradients.
-* `TauCeti.lerayProjectionLp_lerayProjectionLp`: the projection is idempotent.
-* `TauCeti.lerayProjectionLp_translateLp` and `TauCeti.HasWeakLineDerivOn.lerayProjectionLp`: the
-  projection commutes with translations, hence with weak derivatives.
-* `TauCeti.integral_inner_lerayProjectionLp_left_eq_right`: the projections on `Lᵖ` and `L^q`,
-  `1/p + 1/q = 1`, are adjoint.
+* {forward}`TauCeti.lerayProjectionLp`: the Leray projection on $`L^p(E; E)`, $`1 < p < \infty`,
+  with {forward}`TauCeti.innerSL_compLp_lerayProjectionLp` its formula in terms of the pressure
+  operator and {forward}`TauCeti.norm_lerayProjectionLp_le` the bound
+  $`\|\mathbb{P}\| \le 1 + d \|\Pi\|`.
+* {forward}`TauCeti.lerayProjectionLp_ae_eq`, {forward}`TauCeti.lerayProjectionLp_two` and
+  {forward}`TauCeti.lerayProjectionLp_ae_eq_lerayProjection`: the projections for different
+  exponents agree, and for $`p = 2` the projection is the orthogonal one.
+* {forward}`TauCeti.range_lerayProjectionLp` and {forward}`TauCeti.ker_lerayProjectionLp`: the range
+  is the space of solenoidal fields and the kernel is the closure of the test gradients.
+* {forward}`TauCeti.lerayProjectionLp_lerayProjectionLp`: the projection is idempotent.
+* {forward}`TauCeti.lerayProjectionLp_translateLp` and
+  {forward}`TauCeti.HasWeakLineDerivOn.lerayProjectionLp`: the projection commutes with
+  translations, hence with weak derivatives.
+* {forward}`TauCeti.integral_inner_lerayProjectionLp_left_eq_right`: the projections on $`L^p` and
+  $`L^q`, $`1/p + 1/q = 1`, are adjoint.
 
 ## References
 
-* T. Tao, *254A, Notes 2: Weak solutions of the Navier–Stokes equations*, 2018, Proposition 13.
+* T. Tao, _254A, Notes 2: Weak solutions of the Navier–Stokes equations_, 2018, Proposition 13.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
   Mathematical Society, 2022, §1.3.
@@ -81,10 +89,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The **Leray projection** `ℙ` on `Lᵖ(E; E)`, `1 < p < ∞`: the bounded projection onto the
-solenoidal fields whose kernel is the closure of the test gradients. It is
-`ℙu = u + ∑ᵢ Π (eᵢ ⊗ u) eᵢ`, with `Π` the pressure operator and `eᵢ` the standard orthonormal basis;
-`TauCeti.innerSL_compLp_lerayProjectionLp` is the formula without a basis. -/
+/-- The *Leray projection* $`\mathbb{P}` on $`L^p(E; E)`, $`1 < p < \infty`: the bounded projection
+onto the solenoidal fields whose kernel is the closure of the test gradients. It is
+$`\mathbb{P}u = u + \sum_i \Pi (e_i \otimes u) e_i`, with $`\Pi` the pressure operator and $`e_i`
+the standard orthonormal basis; {forward}`TauCeti.innerSL_compLp_lerayProjectionLp` is the formula
+without a basis. -/
 def lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞) :
     Lp E p (volume : Measure E) →L[ℝ] Lp E p (volume : Measure E) :=
   ContinuousLinearMap.id ℝ _ + ∑ i,
@@ -92,8 +101,8 @@ def lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞) :
       pressureOperator hp₁ hp ∘L
         (rankOne ℝ (stdOrthonormalBasis ℝ E i) : E →L[ℝ] E →L[ℝ] E).compLpL p volume
 
-/-- **The Leray projection in terms of the pressure operator**: for every vector `v`,
-`⟪v, ℙu⟫ = ⟪v, u⟫ + Π (v ⊗ u)`. -/
+/-- *The Leray projection in terms of the pressure operator*: for every vector {lean}`v`,
+$`\langle v, \mathbb{P}u \rangle = \langle v, u \rangle + \Pi (v \otimes u)`. -/
 theorem innerSL_compLp_lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞) (v : E)
     (u : Lp E p (volume : Measure E)) :
     (innerSL ℝ v).compLp (lerayProjectionLp hp₁ hp u) = (innerSL ℝ v).compLp u +
@@ -124,9 +133,9 @@ theorem innerSL_compLp_lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞) (v : E
     simp [T, b]
   simpa only [ContinuousLinearMap.compLpL_apply, T, LinearMap.coe_mk, AddHom.coe_mk] using h
 
-/-- The Leray projection on `Lᵖ` is bounded, with `‖ℙ‖ ≤ 1 + d ‖Π‖`. Here `d` is the dimension of
-`E`, and `‖Π‖` is the operator norm of the pressure operator on `Lᵖ`, which depends only on `E`
-and `p`. -/
+/-- The Leray projection on $`L^p` is bounded, with $`\|\mathbb{P}\| \le 1 + d \|\Pi\|`. Here $`d`
+is the dimension of {lean}`E`, and $`\|\Pi\|` is the operator norm of the pressure operator on
+$`L^p`, which depends only on {lean}`E` and {lean}`p`. -/
 theorem norm_lerayProjectionLp_le (hp₁ : 1 < p) (hp : p ≠ ∞) :
     ‖lerayProjectionLp (E := E) hp₁ hp‖ ≤
       1 + Module.finrank ℝ E * ‖pressureOperator (E := E) hp₁ hp‖ := by
@@ -153,7 +162,7 @@ theorem norm_lerayProjectionLp_le (hp₁ : 1 < p) (hp : p ≠ ∞) :
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   ring
 
-/-- **The Leray projection on `Lᵖ` commutes with translations**, since the pressure operator
+/-- *The Leray projection on $`L^p` commutes with translations*, since the pressure operator
 does. -/
 theorem lerayProjectionLp_translateLp (hp₁ : 1 < p) (hp : p ≠ ∞) (a : E)
     (u : Lp E p (volume : Measure E)) :
@@ -163,17 +172,17 @@ theorem lerayProjectionLp_translateLp (hp₁ : 1 < p) (hp : p ≠ ∞) (a : E)
     ContinuousLinearMap.id_apply, ContinuousLinearMap.compLpL_translateLp,
     pressureOperator_translateLp, LinearIsometryEquiv.map_add, map_sum]
 
-/-- **The Leray projection on `Lᵖ` commutes with weak derivatives**: if `u ∈ Lᵖ` has weak
-derivative `u' ∈ Lᵖ` in the direction `v` on the whole space, then `ℙu` has weak derivative
-`ℙu'`. -/
+/-- *The Leray projection on $`L^p` commutes with weak derivatives*: if $`u \in L^p` has weak
+derivative $`u' \in L^p` in the direction {lean}`v` on the whole space, then $`\mathbb{P}u` has weak
+derivative $`\mathbb{P}u'`. -/
 theorem HasWeakLineDerivOn.lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞)
     {u u' : Lp E p (volume : Measure E)} {v : E} (h : HasWeakLineDerivOn volume ⊤ u u' v) :
     HasWeakLineDerivOn volume ⊤ (TauCeti.lerayProjectionLp hp₁ hp u)
       (TauCeti.lerayProjectionLp hp₁ hp u') v :=
   h.map_of_translateLp _ (lerayProjectionLp_translateLp hp₁ hp) hp hp
 
-/-- The pointwise form of `TauCeti.innerSL_compLp_lerayProjectionLp`: almost everywhere,
-`⟪v, ℙu⟫ = ⟪v, u⟫ + Π(v ⊗ u)`. -/
+/-- The pointwise form of {name}`TauCeti.innerSL_compLp_lerayProjectionLp`: almost everywhere,
+$`\langle v, \mathbb{P}u \rangle = \langle v, u \rangle + \Pi(v \otimes u)`. -/
 theorem inner_lerayProjectionLp_ae_eq (hp₁ : 1 < p) (hp : p ≠ ∞) (v : E)
     (u : Lp E p (volume : Measure E)) :
     (fun x ↦ ⟪v, lerayProjectionLp hp₁ hp u x⟫) =ᵐ[volume] fun x ↦ ⟪v, u x⟫ +
@@ -184,8 +193,8 @@ theorem inner_lerayProjectionLp_ae_eq (hp₁ : 1 < p) (hp : p ≠ ∞) (v : E)
   rw [innerSL_apply_apply] at h₁ h₂
   rw [← h₁, innerSL_compLp_lerayProjectionLp, h₃, Pi.add_apply, h₂]
 
-/-- **The Leray projection does not depend on the exponent**: if `u ∈ Lᵖ ∩ L^q`, then the Leray
-projections on `Lᵖ` and on `L^q` send `u` to the same field. -/
+/-- *The Leray projection does not depend on the exponent*: if $`u \in L^p \cap L^q`, then the Leray
+projections on $`L^p` and on $`L^q` send {lean}`u` to the same field. -/
 theorem lerayProjectionLp_ae_eq (hp₁ : 1 < p) (hp : p ≠ ∞) (hq₁ : 1 < q) (hq : q ≠ ∞)
     {u : Lp E p (volume : Measure E)} {v : Lp E q (volume : Measure E)} (huv : u =ᵐ[volume] v) :
     lerayProjectionLp hp₁ hp u =ᵐ[volume] lerayProjectionLp hq₁ hq v := by
@@ -200,7 +209,7 @@ theorem lerayProjectionLp_ae_eq (hp₁ : 1 < p) (hp : p ≠ ∞) (hq₁ : 1 < q)
   rw [h₁, h₂, h₃, h₄]
 
 /-- The Leray projection fixes the solenoidal fields, which is one direction of
-`TauCeti.lerayProjectionLp_eq_self_iff`. -/
+{forward}`TauCeti.lerayProjectionLp_eq_self_iff`. -/
 private theorem lerayProjectionLp_of_mem_solenoidalLp (hp₁ : 1 < p) (hp : p ≠ ∞)
     {u : Lp E p (volume : Measure E)} (hu : u ∈ solenoidalLp E p volume) :
     lerayProjectionLp hp₁ hp u = u := by
@@ -214,7 +223,7 @@ private theorem lerayProjectionLp_of_mem_solenoidalLp (hp₁ : 1 < p) (hp : p �
   filter_upwards [inner_lerayProjectionLp_ae_eq hp₁ hp v u, h0] with x h₁ h₂
   rw [h₁, ← h₂, add_zero]
 
-/-- **The Leray projection annihilates the weak gradients in `Lᵖ`.** -/
+/-- *The Leray projection annihilates the weak gradients in $`L^p`.* -/
 theorem HasWeakFDerivOn.lerayProjectionLp_eq_zero (hp₁ : 1 < p) (hp : p ≠ ∞) {π : E → ℝ}
     {w : Lp E p (volume : Measure E)}
     (hπ : HasWeakFDerivOn volume ⊤ π fun x ↦ innerSL ℝ (w x)) :
@@ -235,7 +244,7 @@ theorem HasWeakFDerivOn.lerayProjectionLp_eq_zero (hp₁ : 1 < p) (hp : p ≠ �
   rw [h₁, ← h₂, h₃]
   simp
 
-/-- The Leray projection annihilates the class in `Lᵖ` of a bundled test gradient. -/
+/-- The Leray projection annihilates the class in $`L^p` of a bundled test gradient. -/
 @[simp]
 theorem lerayProjectionLp_ambientToLp_gradientCLM (hp₁ : 1 < p) (hp : p ≠ ∞)
     (φ : 𝓓((⊤ : Opens E), ℝ)) :
@@ -248,7 +257,7 @@ theorem lerayProjectionLp_ambientToLp_gradientCLM (hp₁ : 1 < p) (hp : p ≠ �
     (TestFunction.gradientCLM φ)] with x hx
   rw [hx, TestFunction.gradientCLM_apply]
 
-/-- On `L²`, the Leray projection is the orthogonal projection onto the solenoidal fields. -/
+/-- On $`L^2`, the Leray projection is the orthogonal projection onto the solenoidal fields. -/
 @[simp]
 theorem lerayProjectionLp_two :
     lerayProjectionLp ENNReal.one_lt_two ENNReal.ofNat_ne_top =
@@ -260,8 +269,8 @@ theorem lerayProjectionLp_two :
   rwa [map_sub, lerayProjectionLp_of_mem_solenoidalLp _ _ (lerayProjection_apply_mem u),
     sub_eq_zero] at h
 
-/-- **The Leray projection on `Lᵖ` extends the one on `L²`**: the two agree almost everywhere on
-every `u ∈ L² ∩ Lᵖ`. -/
+/-- *The Leray projection on $`L^p` extends the one on $`L^2`*: the two agree almost everywhere on
+every $`u \in L^2 \cap L^p`. -/
 theorem lerayProjectionLp_ae_eq_lerayProjection (hp₁ : 1 < p) (hp : p ≠ ∞)
     {u : Lp E p (volume : Measure E)} {v : Lp E 2 (volume : Measure E)} (huv : u =ᵐ[volume] v) :
     lerayProjectionLp hp₁ hp u =ᵐ[volume] lerayProjection volume v := by
@@ -303,7 +312,7 @@ theorem range_lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞) :
   exact ⟨fun ⟨w, hw⟩ ↦ hw ▸ lerayProjectionLp_apply_mem hp₁ hp w,
     fun h ↦ ⟨u, lerayProjectionLp_of_mem_solenoidalLp hp₁ hp h⟩⟩
 
-/-- On `L²`, the adjointness relation is the self-adjointness of the orthogonal projection. -/
+/-- On $`L^2`, the adjointness relation is the self-adjointness of the orthogonal projection. -/
 private theorem integral_inner_lerayProjectionLp_of_memLp_two (hp₁ : 1 < p) (hp : p ≠ ∞)
     (hq₁ : 1 < q) (hq : q ≠ ∞) {u : Lp E p (volume : Measure E)}
     {v : Lp E q (volume : Measure E)} (hu : MemLp u 2 volume) (hv : MemLp v 2 volume) :
@@ -318,8 +327,9 @@ private theorem integral_inner_lerayProjectionLp_of_memLp_two (hp₁ : 1 < p) (h
       hu.coeFn_toLp] with x h₁ h₂
     rw [h₁, h₂]
 
-/-- **The Leray projections on `Lᵖ` and on its dual `L^q` are adjoint**: if `1/p + 1/q = 1`, then
-`∫ ⟪ℙu, v⟫ = ∫ ⟪u, ℙv⟫` for all `u ∈ Lᵖ` and `v ∈ L^q`. -/
+/-- *The Leray projections on $`L^p` and on its dual $`L^q` are adjoint*: if $`1/p + 1/q = 1`, then
+$`\int \langle \mathbb{P}u, v \rangle = \int \langle u, \mathbb{P}v \rangle` for all $`u \in L^p`
+and $`v \in L^q`. -/
 theorem integral_inner_lerayProjectionLp_left_eq_right [p.HolderConjugate q] (hp₁ : 1 < p)
     (hp : p ≠ ∞) (hq₁ : 1 < q) (hq : q ≠ ∞) (u : Lp E p (volume : Measure E))
     (v : Lp E q (volume : Measure E)) :
@@ -336,8 +346,8 @@ theorem integral_inner_lerayProjectionLp_left_eq_right [p.HolderConjugate q] (hp
   refine Lp.continuousLinearMap_ext_of_memLp hp (r := 2) fun u hu ↦ ?_
   simpa [real_inner_comm] using integral_inner_lerayProjectionLp_of_memLp_two hp₁ hp hq₁ hq hu hv
 
-/-- **The Helmholtz decomposition of `Lᵖ`**: the kernel of the Leray projection is the closure in
-`Lᵖ` of the gradients of test functions. -/
+/-- *The Helmholtz decomposition of $`L^p`*: the kernel of the Leray projection is the closure in
+$`L^p` of the gradients of test functions. -/
 @[simp]
 theorem ker_lerayProjectionLp (hp₁ : 1 < p) (hp : p ≠ ∞) :
     (lerayProjectionLp (E := E) hp₁ hp).ker =

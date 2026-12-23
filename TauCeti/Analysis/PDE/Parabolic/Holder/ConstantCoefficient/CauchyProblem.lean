@@ -8,48 +8,54 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.ConstantCoefficient.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.DuhamelPotential.Basic
 import TauCeti.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inhomogeneous constant-coefficient parabolic Cauchy problem
 
-Let `A` be a constant matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and write
-`P_A u = ∂ₜu - ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` on the slab `ℝⁿ × [0, T]`. For `0 < α < 1`, forcing
-`f ∈ C_b^{α,α/2}` and initial datum `g ∈ C_b^{2,α}`, the Cauchy problem
+Let $`A` be a constant matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and
+$`0 < \lambda`, and write $`P_A u = \partial_t u - \sum_{ij} A_{ij} \partial_i \partial_j u` on the
+slab $`\mathbb{R}^n \times [0, T]`. For $`0 < \alpha < 1`, forcing $`f \in C_b^{\alpha,\alpha/2}`
+and initial datum $`g \in C_b^{2,\alpha}`, the Cauchy problem
 
-`P_A u = f`,  `u(·, 0) = g`
+$`P_A u = f`,  $`u(\cdot, 0) = g`
 
-has a unique solution `u` in the bounded order-two parabolic Hölder space `C_b^{2+α,1+α/2}`. The
-solution depends linearly on `(f, g)`, with operator norm at most `C (1 + T)`, where `C` depends
-only on `λ`, `Λ`, `α` and the dimension. Equivalently, `u ↦ (P_A u, u(·, 0))` is a bijection
-`C_b^{2+α,1+α/2} → C_b^{α,α/2} × C_b^{2,α}`, and every `u` satisfies the a priori estimate
+has a unique solution $`u` in the bounded order-two parabolic Hölder space
+$`C_b^{2+\alpha,1+\alpha/2}`. The solution depends linearly on $`(f, g)`, with operator norm at most
+$`C(1 + T)`, where $`C` depends only on $`\lambda`, $`\Lambda`, $`\alpha` and the dimension.
+Equivalently, $`u \mapsto (P_A u, u(\cdot, 0))` is a bijection
+$`C_b^{2+\alpha,1+\alpha/2} \to C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`, and every $`u`
+satisfies the a priori estimate
 
-`‖u‖_{2+α,par} ≤ C (1 + T) (‖P_A u‖_{α,par} + ‖u(·, 0)‖_{2,α})`.
+$`\|u\|_{2+\alpha,\mathrm{par}} \le C(1 + T)(\|P_A u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha})`.
 
-No symmetry of `A` is needed. This constant-coefficient estimate is the model that the Schauder
+No symmetry of $`A` is needed. This constant-coefficient estimate is the model that the Schauder
 theory for variable coefficients perturbs by freezing the coefficients, and the heat operator
-`A = 1` is the starting point of the method of continuity.
+$`A = 1` is the starting point of the method of continuity.
 
-The solution is the sum of the solution of the homogeneous problem with datum `g`
-(`TauCeti.ParabolicC2HolderSpace.exists_solutionOperator_euclideanParabolicOperatorL_const`) and
-the Duhamel heat potential of `f` (`TauCeti.heatDuhamelPotentialL`), transported through the
-linear change of spatial variables that turns `P_A` into the heat operator
-(`exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq`, in the namespace
-`TauCeti.ParabolicC2HolderSpace`).
-Uniqueness is that of the homogeneous problem.
+The solution is the sum of the solution of the homogeneous problem with datum $`g`
+({name}`TauCeti.ParabolicC2HolderSpace.exists_solutionOperator_euclideanParabolicOperatorL_const`)
+and the Duhamel heat potential of $`f` ({name}`TauCeti.heatDuhamelPotentialL`), transported through
+the linear change of spatial variables that turns $`P_A` into the heat operator
+({name (full := TauCeti.ParabolicC2HolderSpace.exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq)}`exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq`,
+in the namespace {name}`TauCeti.ParabolicC2HolderSpace`). Uniqueness is that of the homogeneous
+problem.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.exists_solutionOperator_euclideanParabolicOperatorL_const_prod`:
-  the bounded solution operator `(f, g) ↦ u`, uniform over the ellipticity class.
-* `TauCeti.ParabolicC2HolderSpace.bijective_euclideanParabolicOperatorL_const_prod_spatialTraceL`:
-  `u ↦ (P_A u, u(·, 0))` is bijective.
-* `TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`: the a priori
-  estimate.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_solutionOperator_euclideanParabolicOperatorL_const_prod`:
+  the bounded solution operator $`(f, g) \mapsto u`, uniform over the ellipticity class.
+* {forward}`TauCeti.ParabolicC2HolderSpace.bijective_euclideanParabolicOperatorL_const_prod_spatialTraceL`:
+  $`u \mapsto (P_A u, u(\cdot, 0))` is bijective.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`: the a
+  priori estimate.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (linear reduction of a constant elliptic principal part).
 -/
 
@@ -63,8 +69,8 @@ open scoped NNReal
 
 variable {α : ℝ≥0} {ι : Type*} [Fintype ι] {T : ℝ≥0}
 
-/-- The Duhamel heat potential transported by a linear change of spatial variables `e`:
-`f ↦ D(f ∘ (e × id)) ∘ (e⁻¹ × id)`. -/
+/-- The Duhamel heat potential transported by a linear change of spatial variables {lean}`e`:
+$`f \mapsto D(f \circ (e \times id)) \circ (e^{-1} \times id)`. -/
 private def transportedDuhamelL (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     (e : EuclideanSpace ℝ ι ≃L[ℝ] EuclideanSpace ℝ ι) :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ →L[ℝ]
@@ -126,13 +132,16 @@ private theorem norm_transportedDuhamelL_le (hα₀ : 0 < α) (hα₁ : α < 1) 
           hα₀ hα₁ hT‖ * K ^ (α : ℝ)) := by gcongr
     _ = _ := by ring
 
-/-- **The bounded solution operator of the constant-coefficient Cauchy problem.** For
-`0 < α < 1` and fixed ellipticity bounds `0 < lam` and `Lam`, there is a constant `C` such that for
-every matrix `A` with `lam ‖ξ‖² ≤ ξᵀ A ξ ≤ Lam ‖ξ‖²` and every horizon `T > 0` the problem
-`∂ₜu - ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f`, `u(·, 0) = g` on `ℝⁿ × [0, T]` has, for all forcing
-`f ∈ C_b^{α,α/2}` and initial data `g ∈ C_b^{2,α}`, exactly one solution
-`u ∈ C_b^{2+α,1+α/2}`, namely `L (f, g)` for a continuous linear map `L` of norm at most
-`C (1 + T)`. No symmetry of the matrix is needed: only its symmetric part enters the operator. -/
+/-- *The bounded solution operator of the constant-coefficient Cauchy problem.* For
+$`0 < \alpha < 1` and fixed ellipticity bounds {lean}`0 < lam` and {lean}`Lam`, there is a constant
+$`C` such that for every matrix $`A` with
+$`\operatorname{lam} \|\xi\|^2 \le \xi^T A \xi \le \operatorname{Lam} \|\xi\|^2` and every horizon
+$`T > 0` the problem $`\partial_t u - \sum_{ij} A_{ij} \partial_i \partial_j u = f`,
+$`u(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T]` has, for all forcing
+$`f \in C_b^{\alpha,\alpha/2}` and initial data $`g \in C_b^{2,\alpha}`, exactly one solution
+$`u \in C_b^{2+\alpha,1+\alpha/2}`, namely $`L(f, g)` for a continuous linear map $`L` of norm at
+most $`C(1 + T)`. No symmetry of the matrix is needed: only its symmetric part enters the operator.
+-/
 theorem exists_solutionOperator_euclideanParabolicOperatorL_const_prod [DecidableEq ι]
     (hα₀ : 0 < α) (hα₁ : α < 1) {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ A : Matrix ι ι ℝ,
@@ -193,10 +202,13 @@ theorem exists_solutionOperator_euclideanParabolicOperatorL_const_prod [Decidabl
       have h := (hL₀u g (L₀ g)).2 rfl
       exact ⟨by rw [map_add, h.1, hPD, add_zero], by simp [h.2, htrD]⟩
 
-/-- **The constant-coefficient Cauchy problem is well posed.** For `0 < α < 1`, a matrix `A`
-with `lam ‖ξ‖² ≤ ξᵀ A ξ`, `0 < lam`, and a horizon `T > 0`, the map
-`u ↦ (∂ₜu - ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu, u(·, 0))` from `C_b^{2+α,1+α/2}(ℝⁿ × [0, T])` to
-`C_b^{α,α/2}(ℝⁿ × [0, T]) × C_b^{2,α}(ℝⁿ)` is bijective. -/
+/-- *The constant-coefficient Cauchy problem is well posed.* For $`0 < \alpha < 1`, a matrix
+{lean}`A` with $`\operatorname{lam} \|\xi\|^2 \le \xi^T A \xi`, {lean}`0 < lam`, and a horizon
+$`T > 0`, the map
+$`u \mapsto (\partial_t u - \sum_{ij} A_{ij} \partial_i \partial_j u, u(\cdot, 0))` from
+$`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` to
+$`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T]) \times C_b^{2,\alpha}(\mathbb{R}^n)` is
+bijective. -/
 theorem bijective_euclideanParabolicOperatorL_const_prod_spatialTraceL [DecidableEq ι]
     (hα₀ : 0 < α) (hα₁ : α < 1) {A : Matrix ι ι ℝ} {lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -216,11 +228,12 @@ theorem bijective_euclideanParabolicOperatorL_const_prod_spatialTraceL [Decidabl
   · obtain ⟨h₁, h₂⟩ := (hL fg.1 fg.2 (L fg)).2 rfl
     simp only [ContinuousLinearMap.prod_apply, h₁, h₂]
 
-/-- **The constant-coefficient Schauder estimate.** For `0 < α < 1` and fixed ellipticity bounds
-`0 < lam` and `Lam`, there is a constant `C` such that for every matrix `A` with
-`lam ‖ξ‖² ≤ ξᵀ A ξ ≤ Lam ‖ξ‖²`, every horizon `T > 0` and every `u ∈ C_b^{2+α,1+α/2}` on
-`ℝⁿ × [0, T]`,
-`‖u‖ ≤ C (1 + T) (‖∂ₜu - ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu‖ + ‖u(·, 0)‖)`. -/
+/-- *The constant-coefficient Schauder estimate.* For $`0 < \alpha < 1` and fixed ellipticity bounds
+{lean}`0 < lam` and {lean}`Lam`, there is a constant $`C` such that for every matrix $`A` with
+$`\operatorname{lam} \|\xi\|^2 \le \xi^T A \xi \le \operatorname{Lam} \|\xi\|^2`, every horizon
+$`T > 0` and every $`u \in C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R}^n \times [0, T]`,
+$`\|u\| \le C(1 + T)(\|\partial_t u - \sum_{ij} A_{ij} \partial_i \partial_j u\| + \|u(\cdot, 0)\|)`.
+-/
 theorem exists_norm_le_euclideanParabolicOperatorL_const [DecidableEq ι]
     (hα₀ : 0 < α) (hα₁ : α < 1) {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ A : Matrix ι ι ℝ,

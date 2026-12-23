@@ -11,23 +11,25 @@ public import TauCeti.Analysis.Holder.Normed
 public import TauCeti.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 
+set_option doc.verso true
+
 /-!
 # Bounded order-two parabolic Hölder maps
 
 `ParabolicC2HolderSpace α E F hab` consists of bounded maps on the closed slab
-`E × [a,b]` with bounded continuous spatial gradient, parabolically Hölder spatial Hessian
-and time derivative. The time derivative is the native derivative within `[a,b]`, so its
+$`E \times [a,b]` with bounded continuous spatial gradient, parabolically Hölder spatial Hessian
+and time derivative. The time derivative is the native derivative within $`[a,b]`, so its
 endpoint values are the continuous one-sided derivatives. All derivative fields are uniquely
 determined by the underlying map.
 
 The norm sums the four supremum norms and the parabolic Hölder seminorms of the two top-order
 fields. It is equivalent to the full parabolic norm, which additionally includes the temporal
-`(1+α)/2` seminorm of the gradient. Completeness follows from closedness of the spatial and
+$`(1+\alpha)/2` seminorm of the gradient. Completeness follows from closedness of the spatial and
 time derivative identities under uniform convergence.
 
-The construction follows the closed derivative graph used in `TauCeti.Analysis.Holder.Two`.
-For the parabolic norm convention, see A. Lunardi, *Linear and nonlinear diffusion problems*,
-Cortona lecture notes, 2004, Chapter 3.
+The construction follows the closed derivative graph used in
+{module -checked}`TauCeti.Analysis.Holder.Two`. For the parabolic norm convention, see A. Lunardi,
+_Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3.
 -/
 
 public section
@@ -80,7 +82,7 @@ private def timeJetL : Jet α E F a b →L[ℝ] HolderSpace α (slab (E := E) a 
   (WithLp.sndL 1 ℝ _ _).comp (WithLp.sndL 1 ℝ _ _)
 
 /-- The canonical extension of a slab map to a total time slice, constant outside the interval.
-Only its values on `[a,b]` enter derivatives within the slab. -/
+Only its values on $`[a,b]` enter derivatives within the slab. -/
 def timeExtension (hab : a ≤ b) (f : slab (E := E) a b → F) (x : E) (t : ℝ) : F :=
   f (slabMk x (projIcc a b hab t))
 
@@ -345,8 +347,8 @@ theorem deriv_eq (f : ParabolicC2HolderSpace α E F hab) (x : E) (t : Icc a b)
       timeDerivL f (slabMk x t) :=
   ((f.hasTimeDerivWithinAt x t).hasDerivAt (Icc_mem_nhds ht.1 ht.2)).deriv
 
-/-- For each fixed `x`, the map `t ↦ u(x, t)` is Lipschitz, with the `C^{α,α/2}` norm of the time
-derivative as constant:
+/-- For each fixed {lean}`x`, the map $`t \mapsto u(x, t)` is Lipschitz, with the
+$`C^{\alpha,\alpha/2}` norm of the time derivative as constant:
 `‖u(x, t) - u(x, s)‖ ≤ ‖∂ₜu‖_{C^{α,α/2}} |t - s|`. -/
 theorem norm_apply_slabMk_sub_le (f : ParabolicC2HolderSpace α E F hab) (x : E)
     (t s : Icc a b) :
@@ -359,8 +361,8 @@ theorem norm_apply_slabMk_sub_le (f : ParabolicC2HolderSpace α E F hab) (x : E)
     (fun τ _ ↦ HolderSpace.norm_apply_le _ _) s.property t.property
   rwa [timeExtension_of_mem, timeExtension_of_mem, Real.norm_eq_abs] at h
 
-/-- For each fixed `t`, the spatial gradient `x ↦ D_xu(x, t)` is Lipschitz, with the supremum of
-the Hessian as constant: `‖D_xu(y, t) - D_xu(z, t)‖ ≤ ‖D_x²u‖_∞ ‖y - z‖`. -/
+/-- For each fixed {lean}`t`, the spatial gradient `x ↦ D_xu(x, t)` is Lipschitz, with the supremum
+of the Hessian as constant: `‖D_xu(y, t) - D_xu(z, t)‖ ≤ ‖D_x²u‖_∞ ‖y - z‖`. -/
 theorem lipschitzWith_spatialFDerivL_slabMk (f : ParabolicC2HolderSpace α E F hab) (t : Icc a b) :
     LipschitzWith ‖(spatialSecondFDerivL f).toBoundedContinuousFunction‖₊
       fun y ↦ spatialFDerivL f (slabMk y t) :=
@@ -369,8 +371,8 @@ theorem lipschitzWith_spatialFDerivL_slabMk (f : ParabolicC2HolderSpace α E F h
       rw [f.fderiv_spatialFDeriv_eq, ← HolderSpace.toBoundedContinuousFunction_apply]
       exact BoundedContinuousFunction.nnNorm_coe_le_nnNorm _ _
 
-/-- For each fixed `t`, the map `x ↦ u(x, t)` is Lipschitz, with the supremum of the spatial
-gradient as constant: `‖u(y, t) - u(z, t)‖ ≤ ‖D_xu‖_∞ ‖y - z‖`. -/
+/-- For each fixed {lean}`t`, the map $`x \mapsto u(x, t)` is Lipschitz, with the supremum of the
+spatial gradient as constant: `‖u(y, t) - u(z, t)‖ ≤ ‖D_xu‖_∞ ‖y - z‖`. -/
 theorem lipschitzWith_apply_slabMk (f : ParabolicC2HolderSpace α E F hab) (t : Icc a b) :
     LipschitzWith ‖spatialFDerivL f‖₊ fun y ↦ f (slabMk y t) :=
   lipschitzWith_of_nnNorm_fderiv_le (fun y ↦ (f.hasSpatialFDerivAt t y).differentiableAt)
@@ -378,7 +380,7 @@ theorem lipschitzWith_apply_slabMk (f : ParabolicC2HolderSpace α E F hab) (t : 
       rw [f.fderiv_eq]
       exact BoundedContinuousFunction.nnNorm_coe_le_nnNorm _ _
 
-/-! ### Locality of the derivative fields -/
+/-! ## Locality of the derivative fields -/
 
 section Locality
 
@@ -425,9 +427,9 @@ theorem eqOn_timeDerivL_of_eqOn (hU : IsOpen U) (h : EqOn f g U) :
   rw [← f.derivWithin_eq, ← g.derivWithin_eq,
     hev.derivWithin_eq (by rw [timeExtension_of_mem, timeExtension_of_mem]; exact h hp)]
 
-/-- A map vanishing at parabolic distance greater than `r` from `z` has spatial Hessian vanishing
-there. This is the support condition under which a principal coefficient can be frozen at `z`
-(`TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le`). -/
+/-- A map vanishing at parabolic distance greater than {lean}`r` from {lean}`z` has spatial Hessian
+vanishing there. This is the support condition under which a principal coefficient can be frozen at
+{lean}`z` (`TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le`). -/
 theorem spatialSecondFDerivL_eq_zero_of_forall_lt_dist {z : slab (E := E) a b} {r : ℝ}
     (h : ∀ q, r < dist q z → f q = 0) (p : slab (E := E) a b) (hp : r < dist p z) :
     spatialSecondFDerivL f p = 0 := by
@@ -600,22 +602,23 @@ theorem norm_iteratedFDeriv_two (f : ParabolicC2HolderSpace α E F hab)
       ‖spatialSecondFDerivL f (slabMk x t)‖ := by
   rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one, f.fderiv_fderiv_eq]
 
-/-- The spatial slices of the extension of `u` constant in time have the gradient `D_x u`. -/
+/-- The spatial slices of the extension of $`u` constant in time have the gradient $`D_x u`. -/
 theorem hasFDerivAt_timeExtension (f : ParabolicC2HolderSpace α E F hab) {t : ℝ}
     (ht : t ∈ Icc a b) (y : E) :
     HasFDerivAt (fun z ↦ timeExtension hab.le f z t)
       (timeExtension hab.le (spatialFDerivL f) y t) y := by
   simpa [timeExtension_def, projIcc_of_mem hab.le ht] using f.hasSpatialFDerivAt ⟨t, ht⟩ y
 
-/-- The spatial slices of the extension of `D_x u` constant in time have the gradient `D_x² u`. -/
+/-- The spatial slices of the extension of $`D_x u` constant in time have the gradient $`D_x^2 u`.
+-/
 theorem hasFDerivAt_timeExtension_spatialFDerivL (f : ParabolicC2HolderSpace α E F hab) {t : ℝ}
     (ht : t ∈ Icc a b) (y : E) :
     HasFDerivAt (fun z ↦ timeExtension hab.le (spatialFDerivL f) z t)
       (timeExtension hab.le (spatialSecondFDerivL f) y t) y := by
   simpa [timeExtension_def, projIcc_of_mem hab.le ht] using f.hasSpatialSecondFDerivAt ⟨t, ht⟩ y
 
-/-- The time slices of the extension of `u` constant in time have the time derivative `∂ₜ u` on
-`[a, b]`. -/
+/-- The time slices of the extension of $`u` constant in time have the time derivative `∂ₜ u` on
+$`[a, b]`. -/
 theorem hasDerivWithinAt_timeExtension (f : ParabolicC2HolderSpace α E F hab) (x : E)
     {s : ℝ} (hs : s ∈ Icc a b) :
     HasDerivWithinAt (timeExtension hab.le f x) (timeExtension hab.le (timeDerivL f) x s)
@@ -645,8 +648,8 @@ theorem timeEHolderNorm_spatialFDeriv_lt_top (f : ParabolicC2HolderSpace α E F 
     ⟨(spatialSecondFDerivL f).memHolder.eHolderNorm_lt_top,
       (timeDerivL f).memHolder.eHolderNorm_lt_top⟩)
 
-/-- The temporal `(1 + α) / 2`-seminorm of the gradient, as a real number, is at most the sum of
-the Hölder norms of the Hessian and of the time derivative. -/
+/-- The temporal $`(1 + \alpha) / 2`-seminorm of the gradient, as a real number, is at most the sum
+of the Hölder norms of the Hessian and of the time derivative. -/
 theorem toReal_timeEHolderNorm_spatialFDeriv_le (f : ParabolicC2HolderSpace α E F hab) :
     (timeEHolderNorm ((1 + α) / 2) (spatialFDerivL f : _ → _)).toReal ≤
       ‖spatialSecondFDerivL f‖ + ‖timeDerivL f‖ := by

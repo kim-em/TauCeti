@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Sobolev
 public import TauCeti.Analysis.Sobolev.AubinLions.WholeSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Aubin–Lions theorem for solenoidal fields
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E`. Weak
-solutions of the Navier–Stokes equations and their approximations take values in `H¹_σ(E)`, and
-their time derivatives are estimated in the dual `(H¹_σ(E))*` of the Gelfand triple
-`H¹_σ(E) ↪ L²_σ(E) ↪ (H¹_σ(E))*`, because the equations are tested against solenoidal fields
-only. The local Aubin–Lions theorem on the whole space
-(`TauCeti.exists_subseq_forall_isBounded_tendsto_eLpNorm_restrictOfSubsetL_of_hasWeakLineDerivOn`)
-asks instead for time derivatives in `H⁻¹(E; E)`, the dual of the full space `H¹(E; E)`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E`. Weak
+solutions of the Navier–Stokes equations and their approximations take values in $`H^1_{\sigma}(E)`,
+and their time derivatives are estimated in the dual $`(H^1_{\sigma}(E))^*` of the Gelfand triple
+$`H^1_{\sigma}(E) \hookrightarrow L^2_{\sigma}(E) \hookrightarrow (H^1_{\sigma}(E))^*`, because the
+equations are tested against solenoidal fields only. The local Aubin–Lions theorem on the whole
+space
+({name}`TauCeti.exists_subseq_forall_isBounded_tendsto_eLpNorm_restrictOfSubsetL_of_hasWeakLineDerivOn`)
+asks instead for time derivatives in $`H^{-1}(E; E)`, the dual of the full space $`H^1(E; E)`.
 
-The Leray projection `ℙ : H¹(E; E) → H¹_σ(E)` bridges the two duals. For `v ∈ H¹_σ(E)` and
-`w ∈ H¹(E; E)`, `∫ ⟪v, w⟫ = ∫ ⟪v, ℙw⟫`
-(`TauCeti.SolenoidalW1p.gelfandDual_prev_subtypeₗᵢ`), so a path in `H¹_σ(E)` whose pairing with
-`H¹_σ(E)` has the weak time derivative `u'` has, as a path in `H¹(E; E)`, the weak time derivative
-`u' ∘ ℙ` in `H⁻¹(E; E)` (`TauCeti.SolenoidalW1p.hasWeakLineDerivOn_gelfandDual_prev_subtypeₗᵢ`).
-Its size is controlled by the norm of `ℙ` on `H¹`.
+The Leray projection $`\mathbb{P} : H^1(E; E) \to H^1_{\sigma}(E)` bridges the two duals. For
+$`v \in H^1_{\sigma}(E)` and $`w \in H^1(E; E)`,
+$`\int \langle v, w \rangle = \int \langle v, \mathbb{P} w \rangle`
+({name}`TauCeti.SolenoidalW1p.gelfandDual_prev_subtypeₗᵢ`), so a path in $`H^1_{\sigma}(E)` whose
+pairing with $`H^1_{\sigma}(E)` has the weak time derivative $`u'` has, as a path in $`H^1(E; E)`,
+the weak time derivative $`u' \circ \mathbb{P}` in $`H^{-1}(E; E)`
+({forward}`TauCeti.SolenoidalW1p.hasWeakLineDerivOn_gelfandDual_prev_subtypeₗᵢ`). Its size is
+controlled by the norm of $`\mathbb{P}` on $`H^1`.
 
 This gives the compactness step of Leray's construction of weak solutions: a sequence bounded in
-`Lᵖ(a, b; H¹_σ(E))` whose time derivatives are bounded in `Lʳ(a, b; (H¹_σ(E))*)`, `r > 1`, has a
-subsequence converging in `Lᵖ(a, b; L²(B; E))` for every bounded set `B ⊆ E`
-(`TauCeti.SolenoidalW1p.exists_subseq_forall_isBounded_tendsto_eLpNorm_of_hasWeakLineDerivOn`).
+$`L^p(a, b; H^1_{\sigma}(E))` whose time derivatives are bounded in
+$`L^r(a, b; (H^1_{\sigma}(E))^*)`, $`r > 1`, has a subsequence converging in $`L^p(a, b; L^2(B; E))`
+for every bounded set $`B \subseteq E`
+({forward}`TauCeti.SolenoidalW1p.exists_subseq_forall_isBounded_tendsto_eLpNorm_of_hasWeakLineDerivOn`).
 
 ## References
 
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. 63 (1934),
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. 63 (1934),
   193–248.
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter III, §1 and §3.
-* J. Simon, *Compact sets in the space `Lᵖ(0, T; B)`*, Ann. Mat. Pura Appl. **146** (1987),
+* J. Simon, _Compact sets in the space $`L^p(0, T; B)`_, Ann. Mat. Pura Appl. *146* (1987),
   65–96.
 -/
 
@@ -55,9 +62,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace SolenoidalW1p
 
-/-- **Time derivatives in `(H¹_σ)*` are time derivatives in `H⁻¹`.** If the pairing of a path
-`u` in `H¹_σ(E)` with `H¹_σ(E)` has the weak derivative `u'` in `(H¹_σ(E))*`, then its pairing with
-the full space `H¹(E; E)`, `w ↦ ∫ ⟪u, w⟫`, has the weak derivative `w ↦ u' (ℙw)`. -/
+/-- *Time derivatives in $`(H^1_{\sigma})^*` are time derivatives in $`H^{-1}`.* If the pairing of a
+path {lean}`u` in $`H^1_{\sigma}(E)` with $`H^1_{\sigma}(E)` has the weak derivative {lean}`u'` in
+$`(H^1_{\sigma}(E))^*`, then its pairing with the full space $`H^1(E; E)`,
+$`w \mapsto \int \langle u, w \rangle`, has the weak derivative $`w \mapsto u'(\mathbb{P} w)`. -/
 theorem hasWeakLineDerivOn_gelfandDual_prev_subtypeₗᵢ {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [MeasurableSpace X] [OpensMeasurableSpace X] {ν : Measure X} {Ω : Opens X}
     {s : X} {u : X → SolenoidalW1p E 2 μ} {u' : X → StrongDual ℝ (SolenoidalW1p E 2 μ)}
@@ -81,8 +89,8 @@ theorem hasWeakLineDerivOn_gelfandDual_prev_subtypeₗᵢ {X : Type*} [NormedAdd
   -- The linear map applied to `ℓ` is `ℓ.comp ℙ` by its `toFun` field.
   exact h'
 
-/-- Precomposition with `ℙ` maps `Lʳ(ν; (H¹_σ(E))*)` to `Lʳ(ν; H⁻¹(E; E))`, with norm at most the
-norm of `ℙ` on `H¹(E; E)`. -/
+/-- Precomposition with $`\mathbb{P}` maps $`L^r(\nu; (H^1_{\sigma}(E))^*)` to
+$`L^r(\nu; H^{-1}(E; E))`, with norm at most the norm of $`\mathbb{P}` on $`H^1(E; E)`. -/
 private theorem eLpNorm_comp_lerayProjectionL_le {X : Type*} [MeasurableSpace X] {ν : Measure X}
     {r : ℝ≥0∞} (u' : X → StrongDual ℝ (SolenoidalW1p E 2 μ)) :
     eLpNorm (fun t ↦ (u' t).comp (lerayProjectionL μ)) r ν ≤
@@ -98,9 +106,9 @@ private theorem eLpNorm_comp_lerayProjectionL_le {X : Type*} [MeasurableSpace X]
   rw [← ofReal_norm, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (LinearMap.mkContinuous_norm_le _ (norm_nonneg _) _)
 
-/-- The restriction to `B` of the field of `v ∈ H¹_σ(E)`, computed in `H¹(E; E)` over
-`μ.restrict ⊤` as in the Aubin–Lions theorem on the whole space, is the restriction to `B` of its
-class in `L²(μ; E)`. -/
+/-- The restriction to {lean}`B` of the field of $`v \in H^1_{\sigma}(E)`, computed in $`H^1(E; E)`
+over {lean}`μ.restrict ⊤` as in the Aubin–Lions theorem on the whole space, is the restriction to
+{lean}`B` of its class in $`L^2(\mu; E)`. -/
 private theorem restrictOfSubsetL_prev_subtypeₗᵢ (B : Set E) (v : SolenoidalW1p E 2 μ) :
     Lp.restrictOfSubsetL (t := ((⊤ : Opens E) : Set E)) (subset_univ B)
         (WeakDerivStep.prev _ (subtypeₗᵢ E 2 μ v)) =
@@ -111,11 +119,12 @@ private theorem restrictOfSubsetL_prev_subtypeₗᵢ (B : Set E) (v : Solenoidal
     LpToLpRestrictCLM_coeFn ℝ B (toLpL E 2 μ v : Lp E 2 μ)] with x h₁ h₂
   rw [h₁, h₂, coe_toLpL_apply, WeakDerivStep.coeFn_topBaseL, ContinuousLinearMap.id_apply]
 
-/-- **The Aubin–Lions theorem for solenoidal fields.** Let `1 ≤ p ≤ ∞` and `1 < r ≤ ∞`. Let
-`u n` be bounded in `Lᵖ(a, b; H¹_σ(E))`, and let the `(H¹_σ(E))*`-valued functions
-`t ↦ (v ↦ ∫ ⟪u n t, v⟫)` have weak time derivatives `u' n` on `(a, b)` bounded in
-`Lʳ(a, b; (H¹_σ(E))*)`. Then for one subsequence of `u n`, the restrictions of the fields to `B`
-converge in `Lᵖ(a, b; L²(B; E))` for every bounded set `B ⊆ E`. -/
+/-- *The Aubin–Lions theorem for solenoidal fields.* Let $`1 \le p \le \infty` and
+$`1 < r \le \infty`. Let $`u(n)` be bounded in $`L^p(a, b; H^1_{\sigma}(E))`, and let the
+$`(H^1_{\sigma}(E))^*`-valued functions $`t \mapsto (v \mapsto \int \langle u(n, t), v \rangle)`
+have weak time derivatives $`u'(n)` on $`(a, b)` bounded in $`L^r(a, b; (H^1_{\sigma}(E))^*)`. Then
+for one subsequence of $`u(n)`, the restrictions of the fields to $`B` converge in
+$`L^p(a, b; L^2(B; E))` for every bounded set $`B \subseteq E`. -/
 theorem exists_subseq_forall_isBounded_tendsto_eLpNorm_of_hasWeakLineDerivOn {p r : ℝ≥0∞}
     {a b : ℝ} {M M' : ℝ≥0} {u : ℕ → ℝ → SolenoidalW1p E 2 μ}
     {u' : ℕ → ℝ → StrongDual ℝ (SolenoidalW1p E 2 μ)} (hp : 1 ≤ p) (hr : 1 < r)

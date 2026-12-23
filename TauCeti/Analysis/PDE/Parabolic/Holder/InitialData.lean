@@ -8,16 +8,20 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 public import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import Mathlib.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbations of the parabolic initial-data operator
 
-The operator `initialDataL` sends a bounded order-two parabolic Hölder function to its
-forcing and initial spatial trace. Its difference for two coefficient triples has exactly the
-norm of the difference of their parabolic operators: the initial traces cancel.
+The operator {forward (full := TauCeti.ParabolicC2HolderSpace.initialDataL)}`initialDataL` sends a
+bounded order-two parabolic Hölder function to its forcing and initial spatial trace. Its difference
+for two coefficient triples has exactly the norm of the difference of their parabolic operators: the
+initial traces cancel.
 
 Consequently, invertibility persists whenever the coefficient perturbation, measured by
-`‖A - A'‖ + 24 (‖B - B'‖ + ‖C - C'‖)`, is smaller than the reciprocal of a bound for the
+$`\|A - A'\| + 24 (\|B - B'\| + \|C - C'\|)`, is smaller than the reciprocal of a bound for the
 old solution operator. The new inverse has the quantitative Neumann bound. This supplies the
 openness step in continuation of parabolic Cauchy problems, without assuming an a priori
 estimate for the perturbed equation.
@@ -25,12 +29,12 @@ estimate for the perturbed equation.
 The heat initial-data isomorphism can serve as the reference problem. The statements include
 the one-sided endpoint time derivatives of the closed-slab spaces.
 
-The perturbation argument uses `ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt` and
+The perturbation argument uses {name}`ContinuousLinearMap.IsInvertible.of_mul_norm_sub_lt` and
 its inverse-norm estimate.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Chapter 4 (continuation of the parabolic Cauchy problem).
 -/
 
@@ -116,7 +120,7 @@ theorem norm_initialDataL_sub_le :
 
 variable [CompleteSpace F]
 
-/-- **Openness of solvability in Hölder coefficient norm.** A sufficiently small perturbation
+/-- *Openness of solvability in Hölder coefficient norm.* A sufficiently small perturbation
 of an invertible initial-data operator remains invertible. No ellipticity assumption is needed
 in addition to invertibility of the reference problem. -/
 theorem isInvertible_initialDataL_of_mul_norm_sub_lt
@@ -128,8 +132,8 @@ theorem isInvertible_initialDataL_of_mul_norm_sub_lt
   exact (mul_le_mul_of_nonneg_left (norm_initialDataL_sub_le hα)
     ((norm_nonneg _).trans hM)).trans_lt hsmall
 
-/-- **The quantitative solution-operator bound after perturbation.** With coefficient distance
-`δ`, the inverse norm is at most `M / (1 - M δ)`. -/
+/-- *The quantitative solution-operator bound after perturbation.* With coefficient distance
+$`\delta`, the inverse norm is at most $`M / (1 - M \delta)`. -/
 theorem norm_inverse_initialDataL_le_of_mul_norm_sub_lt
     (h : (initialDataL (ht := ht) hα A B C).IsInvertible) {M : ℝ}
     (hM : ‖(initialDataL (ht := ht) hα A B C).inverse‖ ≤ M)

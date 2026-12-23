@@ -9,44 +9,50 @@ public import TauCeti.Analysis.PDE.HeatKernel.Dyadic.Energy
 public import TauCeti.Analysis.PDE.Incompressible.LinearStokes.Heat
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.RestrictIoo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An energy estimate in `\dot H^{1/2}` for the linear Stokes system
+# An energy estimate in $`\dot H^{1/2}` for the linear Stokes system
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure, `ν > 0`, and let
-`u` be a weak solution on `(a, b)` of the linear Stokes system `∂ₜu - νΔu + ∇p = div F`, with
-continuous representative `w` in `L²_σ(E)`. Suppose that the force `F` acts on the solenoidal
-fields `y` with `|y|_{\dot H^{1/2}}` finite through a bound
-`|⟨div F(r), y⟩| ≤ G(r) (‖y‖₂ + |y|_{\dot H^{1/2}})` with `G ∈ L²(a, b)`. Then for every
-`t ∈ [a, b]`,
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure, $`\nu > 0`, and let
+$`u` be a weak solution on $`(a, b)` of the linear Stokes system
+$`\partial_t u - \nu \Delta u + \nabla p = \operatorname{div} F`, with continuous representative
+$`w` in $`L^2_{\sigma}(E)`. Suppose that the force $`F` acts on the solenoidal fields $`y` with
+$`|y|_{\dot H^{1/2}}` finite through a bound
+$`|\langle \operatorname{div} F(r), y \rangle| \le G(r) (\|y\|_2 + |y|_{\dot H^{1/2}})` with
+$`G \in L^2(a, b)`. Then for every $`t \in [a, b]`,
 
-`|w(t)|²_{\dot H^{1/2}} + ν ∫ₐᵗ |u|²_{\dot H^{3/2}}`
-`≤ C (|w(a)|²_{\dot H^{1/2}} + ν ∫ₐᵗ ‖∇u‖₂² + (2 / ν) ∫ₐᵗ G²)`
+$`|w(t)|^2_{\dot H^{1/2}} + \nu \int_a^t |u|^2_{\dot H^{3/2}}`
+$`\le C (|w(a)|^2_{\dot H^{1/2}} + \nu \int_a^t \|\nabla u\|_2^2 + (2 / \nu) \int_a^t G^2)`
 
-with `C = 8 / (1 - e⁻¹)` (`TauCeti.IsLinearStokesSolution.eHomogeneousSobolevNorm_sq_add_le`).
-In the application to the Navier–Stokes equations `F = -u ⊗ u`, and the bound holds with
-`G ≈ ‖u‖₆ ‖∇u‖₂` by the embedding of `H^{1/2}` into `L³`
-(`TauCeti.Analysis.PDE.Incompressible.MildSolution.HalfRegularity`).
+with $`C = 8 / (1 - e^{-1})`
+({forward}`TauCeti.IsLinearStokesSolution.eHomogeneousSobolevNorm_sq_add_le`). In the application to
+the Navier–Stokes equations $`F = -u \otimes u`, and the bound holds with
+$`G \approx \|u\|_6 \|\nabla u\|_2` by the embedding of $`H^{1/2}` into $`L^3`
+({module -checked}`TauCeti.Analysis.PDE.Incompressible.MildSolution.HalfRegularity`).
 
 ## The argument
 
-The weak formulation only gives energy equalities in `L²`. The heat flow `e^{τΔ} u` is again a weak
-solution (`TauCeti.IsLinearStokesSolution.heat`), so subtracting its energy equality from that of
-`u` gives an identity for `‖w‖² - ‖e^{τΔ} w‖²`, the part of the energy at frequencies
-`‖ξ‖ ≳ τ^{-1/2}`
-(`TauCeti.IsLinearStokesSolution.norm_sq_sub_norm_heatSemigroup_sq_add_integral_eq`).
-Summing these identities over the dyadic times `τ_k` with the weights `2^k`, `|k| ≤ N`, gives the
-identity
+The weak formulation only gives energy equalities in $`L^2`. The heat flow $`e^{\tau \Delta} u` is
+again a weak solution ({name}`TauCeti.IsLinearStokesSolution.heat`), so subtracting its energy
+equality from that of $`u` gives an identity for $`\|w\|^2 - \|e^{\tau \Delta} w\|^2`, the part of
+the energy at frequencies $`\|\xi\| \gtrsim \tau^{-1/2}`
+({forward}`TauCeti.IsLinearStokesSolution.norm_sq_sub_norm_heatSemigroup_sq_add_integral_eq`).
+Summing these identities over the dyadic times $`\tau_k` with the weights $`2^k`, $`|k| \le N`,
+gives the identity
 
-`Q_N(w(t)) + 2ν ∫ₐᵗ ⟪∇u, ∇A_N u⟫ = Q_N(w(a)) + 2 ∫ₐᵗ ⟨div F, A_N u⟩`
+$`Q_N(w(t)) + 2\nu \int_a^t \langle\!\langle \nabla u, \nabla A_N u \rangle\!\rangle = Q_N(w(a)) + 2 \int_a^t \langle \operatorname{div} F, A_N u \rangle`
 
-for the dyadic heat energy `Q_N` and the dyadic heat difference `A_N` of
-`TauCeti.Analysis.PDE.HeatKernel.Dyadic.Energy`
-(`TauCeti.IsLinearStokesSolution.dyadicHeatEnergy_add_integral_eq`). On the Fourier side `Q_N` and
-`⟪∇v, ∇A_N v⟫` are integrals against a weight `w_N(‖ξ‖)` comparable to `‖ξ‖` for large `N`, and
-`A_N` is the multiplier `w_N(‖ξ‖)`. So the force term is controlled by `G`, `‖∇u‖₂` and the
-dissipation term, which absorbs it. Every quantity in the identity for fixed `N` is finite; the
-supremum over `N` is taken at the end, by monotone convergence.
+for the dyadic heat energy $`Q_N` and the dyadic heat difference $`A_N` of
+{module}`TauCeti.Analysis.PDE.HeatKernel.Dyadic.Energy`
+({forward}`TauCeti.IsLinearStokesSolution.dyadicHeatEnergy_add_integral_eq`). On the Fourier side
+$`Q_N` and $`\langle\!\langle \nabla v, \nabla A_N v \rangle\!\rangle` are integrals against a
+weight $`w_N(\|\xi\|)` comparable to $`\|\xi\|` for large $`N`, and $`A_N` is the multiplier
+$`w_N(\|\xi\|)`. So the force term is controlled by $`G`, $`\|\nabla u\|_2` and the dissipation
+term, which absorbs it. Every quantity in the identity for fixed $`N` is finite; the supremum over
+$`N` is taken at the end, by monotone convergence.
 -/
 
 public section
@@ -64,8 +70,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace SolenoidalW1p
 
 variable (E) in
-/-- The **dyadic heat difference** `A_N v = ∑_{|k| ≤ N} 2^k (v - e^{2τ_k Δ} v)` on `H¹_σ(E)`, the
-counterpart of `TauCeti.dyadicHeatDiff` (`TauCeti.SolenoidalW1p.coe_toLpL_dyadicHeatDiff`). -/
+/-- The *dyadic heat difference* $`A_N v = \sum_{|k| \le N} 2^k (v - e^{2\tau_k \Delta} v)` on
+$`H^1_{\sigma}(E)`, the counterpart of {name}`TauCeti.dyadicHeatDiff`
+({forward}`TauCeti.SolenoidalW1p.coe_toLpL_dyadicHeatDiff`). -/
 def dyadicHeatDiff (N : ℕ) :
     SolenoidalW1p E 2 (volume : Measure E) →L[ℝ] SolenoidalW1p E 2 (volume : Measure E) :=
   ∑ k ∈ Icc (-(N : ℤ)) N,
@@ -76,8 +83,8 @@ theorem dyadicHeatDiff_apply (N : ℕ) (v : SolenoidalW1p E 2 (volume : Measure 
       ∑ k ∈ Icc (-(N : ℤ)) N, (2 : ℝ) ^ k • (v - heat E (2 * dyadicHeatTime k) v) := by
   simp [dyadicHeatDiff]
 
-/-- The class in `L²` of the dyadic heat difference on `H¹_σ(E)` is the dyadic heat difference of
-the class. -/
+/-- The class in $`L^2` of the dyadic heat difference on $`H^1_{\sigma}(E)` is the dyadic heat
+difference of the class. -/
 theorem coe_toLpL_dyadicHeatDiff (N : ℕ) (v : SolenoidalW1p E 2 (volume : Measure E)) :
     (toLpL E 2 volume (dyadicHeatDiff E N v) : Lp E 2 (volume : Measure E)) =
       TauCeti.dyadicHeatDiff N (toLpL E 2 volume v : Lp E 2 (volume : Measure E)) := by
@@ -94,8 +101,9 @@ theorem gradientForm_heat_two_mul {ι : Type*} [Fintype ι] (b : OrthonormalBasi
   congr 2
   exact compLpL_heatSemigroup _ τ _ _
 
-/-- **The gradient form against a dyadic heat difference** is the sum of the dyadic heat energies
-of the partial derivatives: `⟪∇v, ∇A_N v⟫ = ∑ᵢ Q_N(∂ᵢ v)`. -/
+/-- *The gradient form against a dyadic heat difference* is the sum of the dyadic heat energies of
+the partial derivatives:
+$`\langle\!\langle \nabla v, \nabla A_N v \rangle\!\rangle = \sum_i Q_N(\partial_i v)`. -/
 theorem gradientForm_dyadicHeatDiff {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (N : ℕ) (v : SolenoidalW1p E 2 (volume : Measure E)) :
     gradientForm volume v (dyadicHeatDiff E N v) =
@@ -126,11 +134,11 @@ variable {ν a b : ℝ} {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}
   {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
-/-- **The energy at high frequencies.** Let `u` be a weak solution of the linear Stokes system on
-`(a, b)` with no force `f` and the matrix force `F ∈ L²`, and let `w` be its continuous
-representative. For every `τ ≥ 0` and `s, t ∈ [a, b]`,
-`D_τ(w(t)) + 2ν ∫ₛᵗ ⟪∇u, ∇(u - e^{2τΔ} u)⟫ = D_τ(w(s)) + 2 ∫ₛᵗ ⟨div F, u - e^{2τΔ} u⟩`,
-where `D_τ(x) = ‖x‖² - ‖e^{τΔ} x‖²`. -/
+/-- *The energy at high frequencies.* Let {lean}`u` be a weak solution of the linear Stokes system
+on $`(a, b)` with no force $`f` and the matrix force $`F \in L^2`, and let {lean}`w` be its
+continuous representative. For every $`\tau \ge 0` and $`s, t \in [a, b]`,
+$`D_\tau(w(t)) + 2\nu \int_s^t \langle\!\langle \nabla u, \nabla(u - e^{2\tau\Delta} u) \rangle\!\rangle = D_\tau(w(s)) + 2 \int_s^t \langle \operatorname{div} F, u - e^{2\tau\Delta} u \rangle`,
+where $`D_\tau(x) = \|x\|^2 - \|e^{\tau\Delta} x\|^2`. -/
 theorem IsLinearStokesSolution.norm_sq_sub_norm_heatSemigroup_sq_add_integral_eq
     (h : IsLinearStokesSolution ν 0 F a b u) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -178,10 +186,11 @@ theorem IsLinearStokesSolution.norm_sq_sub_norm_heatSemigroup_sq_add_integral_eq
       (intervalIntegrable_of_bilin _ hF hhu hs ht)]
   linarith
 
-/-- **The dyadic energy identity.** Under the assumptions of
-`TauCeti.IsLinearStokesSolution.norm_sq_sub_norm_heatSemigroup_sq_add_integral_eq`, for every
-`N ∈ ℕ` and `s, t ∈ [a, b]`,
-`Q_N(w(t)) + 2ν ∫ₛᵗ ⟪∇u, ∇A_N u⟫ = Q_N(w(s)) + 2 ∫ₛᵗ ⟨div F, A_N u⟩`. -/
+/-- *The dyadic energy identity.* Under the assumptions of
+{name}`TauCeti.IsLinearStokesSolution.norm_sq_sub_norm_heatSemigroup_sq_add_integral_eq`, for every
+$`N \in \mathbb{N}` and $`s, t \in [a, b]`,
+$`Q_N(w(t)) + 2\nu \int_s^t \langle\!\langle \nabla u, \nabla A_N u \rangle\!\rangle = Q_N(w(s)) + 2 \int_s^t \langle \operatorname{div} F, A_N u \rangle`.
+-/
 theorem IsLinearStokesSolution.dyadicHeatEnergy_add_integral_eq
     (h : IsLinearStokesSolution ν 0 F a b u) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -217,7 +226,8 @@ theorem IsLinearStokesSolution.dyadicHeatEnergy_add_integral_eq
   have e := h.norm_sq_sub_norm_heatSemigroup_sq_add_integral_eq hF hw hae (dyadicHeatTime k) hs ht
   linear_combination (2 : ℝ) ^ k * e
 
-/-- The dyadic heat difference `A_N v` of `v ∈ H¹_σ(E)` has finite `\dot H^{1/2}` seminorm. -/
+/-- The dyadic heat difference $`A_N v` of $`v \in H^1_{\sigma}(E)` has finite $`\dot H^{1/2}`
+seminorm. -/
 theorem SolenoidalW1p.eHomogeneousSobolevNorm_dyadicHeatDiff_ne_top (N : ℕ)
     (v : SolenoidalW1p E 2 (volume : Measure E)) :
     Lp.eHomogeneousSobolevNorm (complexificationOfRealLpₗᵢ E E (toLpL E 2 volume
@@ -230,8 +240,8 @@ theorem SolenoidalW1p.eHomogeneousSobolevNorm_dyadicHeatDiff_ne_top (N : ℕ)
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, ENNReal.top_pow, top_le_iff] at h
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top h
 
-/-- Young's inequality with the weight `π ν / 2`: if `x² ≤ c`, then
-`2 |G| x ≤ (2 / π) (G² / ν) + (π ν / 2) c`. -/
+/-- Young's inequality with the weight $`\pi \nu / 2`: if $`x^2 \le c`, then
+$`2 |G| x \le (2 / \pi) (G^2 / \nu) + (\pi \nu / 2) c`. -/
 private theorem two_mul_abs_mul_le_of_sq_le (hν : 0 < ν) {G x c : ℝ} (hx : x ^ 2 ≤ c) :
     2 * |G| * x ≤ 2 / π * (G ^ 2 / ν) + π * ν / 2 * c :=
   calc 2 * |G| * x ≤ (π * ν / 2)⁻¹ * |G| ^ 2 + (π * ν / 2)⁻¹⁻¹ * x ^ 2 :=
@@ -242,8 +252,10 @@ private theorem two_mul_abs_mul_le_of_sq_le (hν : 0 < ν) {G x c : ℝ} (hx : x
         field_simp
 
 /-- The pointwise bound on the force term in the dyadic energy identity: if
-`|⟨div F, y⟩| ≤ G (‖y‖₂ + |y|_{\dot H^{1/2}})` for all `y` with `|y|_{\dot H^{1/2}}` finite, then
-`2 ⟨div F, A_N v⟩ ≤ ν ⟪∇v, ∇A_N v⟫ + (2 / π) (ν ‖∇v‖₂² + (2 / ν) G²)`. -/
+$`|\langle \operatorname{div} F, y \rangle| \le G (\|y\|_2 + |y|_{\dot H^{1/2}})` for all $`y` with
+$`|y|_{\dot H^{1/2}}` finite, then
+$`2 \langle \operatorname{div} F, A_N v \rangle \le \nu \langle\!\langle \nabla v, \nabla A_N v \rangle\!\rangle + (2 / \pi) (\nu \|\nabla v\|_2^2 + (2 / \nu) G^2)`.
+-/
 private theorem two_mul_divergenceL_dyadicHeatDiff_le (hν : 0 < ν)
     {F₀ : Lp (E →L[ℝ] E) 2 (volume : Measure E)} {G : ℝ} (N : ℕ)
     (hFG : ∀ y : SolenoidalW1p E 2 (volume : Measure E), Lp.eHomogeneousSobolevNorm
@@ -295,12 +307,14 @@ private theorem two_mul_divergenceL_dyadicHeatDiff_le (hν : 0 < ν)
       2 / π * (ν * gradientForm volume v v + 2 / ν * G ^ 2) := by ring
   linarith
 
-/-- **The dyadic energy inequality.** Let `ν > 0` and let `u` be a weak solution of the linear
-Stokes system on `(a, b)` with no force `f`, the matrix force `F ∈ L²`, and continuous
-representative `w`. Suppose that `|⟨div F(r), y⟩| ≤ G(r) (‖y‖₂ + |y|_{\dot H^{1/2}})` for almost
-every `r` and every `y ∈ H¹_σ(E)` with `|y|_{\dot H^{1/2}}` finite, with `G ∈ L²(a, b)`. Then for
-every `N ∈ ℕ` and `t ∈ [a, b]`,
-`Q_N(w(t)) + ν ∫ₐᵗ ⟪∇u, ∇A_N u⟫ ≤ Q_N(w(a)) + (2 / π) (ν ∫ₐᵗ ‖∇u‖₂² + (2 / ν) ∫ₐᵗ G²)`. -/
+/-- *The dyadic energy inequality.* Let $`\nu > 0` and let {lean}`u` be a weak solution of the
+linear Stokes system on $`(a, b)` with no force $`f`, the matrix force $`F \in L^2`, and continuous
+representative {lean}`w`. Suppose that
+$`|\langle \operatorname{div} F(r), y \rangle| \le G(r) (\|y\|_2 + |y|_{\dot H^{1/2}})` for almost
+every $`r` and every $`y \in H^1_{\sigma}(E)` with $`|y|_{\dot H^{1/2}}` finite, with
+$`G \in L^2(a, b)`. Then for every $`N \in \mathbb{N}` and $`t \in [a, b]`,
+$`Q_N(w(t)) + \nu \int_a^t \langle\!\langle \nabla u, \nabla A_N u \rangle\!\rangle \le Q_N(w(a)) + (2 / \pi) (\nu \int_a^t \|\nabla u\|_2^2 + (2 / \nu) \int_a^t G^2)`.
+-/
 theorem IsLinearStokesSolution.dyadicHeatEnergy_add_integral_le
     (h : IsLinearStokesSolution ν 0 F a b u) (hν : 0 < ν)
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
@@ -350,8 +364,8 @@ theorem IsLinearStokesSolution.dyadicHeatEnergy_add_integral_le
   set Y := ν * D + 2 / ν * GG
   linarith
 
-/-- The pairing `⟪∇u, ∇A_N u⟫` of a path `u ∈ L²(a, b; H¹_σ)` is integrable on `(a, t)` for
-`t ≤ b`. -/
+/-- The pairing $`\langle\!\langle \nabla u, \nabla A_N u \rangle\!\rangle` of a path
+$`u \in L^2(a, b; H^1_{\sigma})` is integrable on $`(a, t)` for $`t \le b`. -/
 private theorem integrableOn_gradientForm_dyadicHeatDiff
     (hu : MemLp u 2 (volume.restrict (Ioo a b))) (N : ℕ) {t : ℝ} (ht : t ≤ b) :
     IntegrableOn (fun r ↦ gradientForm volume (u r) (SolenoidalW1p.dyadicHeatDiff E N (u r)))
@@ -360,10 +374,11 @@ private theorem integrableOn_gradientForm_dyadicHeatDiff
     ((gradientForm volume).memLp_of_bilin 1 hu
       ((SolenoidalW1p.dyadicHeatDiff E N).comp_memLp' hu))) (Ioo_subset_Ioo_right ht)
 
-/-- The dyadic energy inequality in extended reals, after the supremum over `N`: under the
-hypotheses of `TauCeti.IsLinearStokesSolution.dyadicHeatEnergy_add_integral_le`, the suprema over
-`N` of `Q_N(w(t))` and of `ν ∫ₐᵗ ⟪∇u, ∇A_N u⟫` add up to at most
-`(2 / π) (|w(a)|²_{\dot H^{1/2}} + ν ∫ₐᵗ ‖∇u‖₂² + (2 / ν) ∫ₐᵗ G²)`. -/
+/-- The dyadic energy inequality in extended reals, after the supremum over $`N`: under the
+hypotheses of {name}`TauCeti.IsLinearStokesSolution.dyadicHeatEnergy_add_integral_le`, the suprema
+over $`N` of $`Q_N(w(t))` and of
+$`\nu \int_a^t \langle\!\langle \nabla u, \nabla A_N u \rangle\!\rangle` add up to at most
+$`(2 / \pi) (|w(a)|^2_{\dot H^{1/2}} + \nu \int_a^t \|\nabla u\|_2^2 + (2 / \nu) \int_a^t G^2)`. -/
 private theorem IsLinearStokesSolution.iSup_add_iSup_le
     (h : IsLinearStokesSolution ν 0 F a b u) (hν : 0 < ν)
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
@@ -430,8 +445,11 @@ private theorem IsLinearStokesSolution.iSup_add_iSup_le
   rw [ENNReal.iSup_add_iSup_of_monotone hA hB]
   exact iSup_le hN
 
-/-- The supremum over `N` of `ν ∫ₐᵗ ⟪∇u, ∇A_N u⟫` controls `ν ∫ₐᵗ |u|²_{\dot H^{3/2}}`:
-`((1 - e⁻¹) / (4π)) ν ∫ₐᵗ |u|²_{\dot H^{3/2}} ≤ sup_N ν ∫ₐᵗ ⟪∇u, ∇A_N u⟫`. -/
+/-- The supremum over $`N` of
+$`\nu \int_a^t \langle\!\langle \nabla u, \nabla A_N u \rangle\!\rangle` controls
+$`\nu \int_a^t |u|^2_{\dot H^{3/2}}`:
+$`((1 - e^{-1}) / (4\pi)) \nu \int_a^t |u|^2_{\dot H^{3/2}} \le \sup_N \nu \int_a^t \langle\!\langle \nabla u, \nabla A_N u \rangle\!\rangle`.
+-/
 private theorem ofReal_mul_lintegral_eHomogeneousSobolevNorm_le_iSup
     (hu : MemLp u 2 (volume.restrict (Ioo a b))) {t : ℝ} (ht : t ∈ Icc a b) :
     ENNReal.ofReal ((1 - exp (-1)) / (4 * π)) * (ENNReal.ofReal ν *
@@ -463,15 +481,15 @@ private theorem ofReal_mul_lintegral_eHomogeneousSobolevNorm_le_iSup
             ENNReal.ofReal_le_ofReal (gradientForm_dyadicHeatDiff_mono (u r) hMN)),
           ENNReal.mul_iSup]
 
-/-- **The `\dot H^{1/2}` energy estimate for the linear Stokes system.** Let `ν > 0` and let `u` be
-a weak solution of the linear Stokes system on `(a, b)` with no force `f`, the matrix force
-`F ∈ L²`, and continuous representative `w`. Suppose that
-`|⟨div F(r), y⟩| ≤ G(r) (‖y‖₂ + |y|_{\dot H^{1/2}})`
-for almost every `r` and every `y ∈ H¹_σ(E)` with `|y|_{\dot H^{1/2}}` finite, with
-`G ∈ L²(a, b)`. Then for every `t ∈ [a, b]`,
-`|w(t)|²_{\dot H^{1/2}} + ν ∫ₐᵗ |u|²_{\dot H^{3/2}}` is at most `8 / (1 - e⁻¹)` times
-`|w(a)|²_{\dot H^{1/2}} + ν ∫ₐᵗ ‖∇u‖₂² + (2 / ν) ∫ₐᵗ G²`. Seminorms of real fields are those of
-their complexifications. -/
+/-- *The $`\dot H^{1/2}` energy estimate for the linear Stokes system.* Let $`\nu > 0` and let
+{lean}`u` be a weak solution of the linear Stokes system on $`(a, b)` with no force $`f`, the matrix
+force $`F \in L^2`, and continuous representative {lean}`w`. Suppose that
+$`|\langle \operatorname{div} F(r), y \rangle| \le G(r) (\|y\|_2 + |y|_{\dot H^{1/2}})` for almost
+every $`r` and every $`y \in H^1_{\sigma}(E)` with $`|y|_{\dot H^{1/2}}` finite, with
+$`G \in L^2(a, b)`. Then for every $`t \in [a, b]`,
+$`|w(t)|^2_{\dot H^{1/2}} + \nu \int_a^t |u|^2_{\dot H^{3/2}}` is at most $`8 / (1 - e^{-1})` times
+$`|w(a)|^2_{\dot H^{1/2}} + \nu \int_a^t \|\nabla u\|_2^2 + (2 / \nu) \int_a^t G^2`. Seminorms of
+real fields are those of their complexifications. -/
 theorem IsLinearStokesSolution.eHomogeneousSobolevNorm_sq_add_le
     (h : IsLinearStokesSolution ν 0 F a b u) (hν : 0 < ν)
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))

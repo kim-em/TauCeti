@@ -17,37 +17,42 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.Analysis.SpecialFunctions.Log.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The distributional Laplacian of `log |f|²` across the zeros of `f`
+# The distributional Laplacian of $`\log |f|^2` across the zeros of $`f`
 
-Let `f : ℂ → ℂ` have finitely many zeros, and near every point `z` factor as
-`f(w) = (w - z) ^ n(z) v(w)` with `v` of class `C²` at `z` and `v(z) ≠ 0`; the exponent `n(z)` is
-the multiplicity of the zero `z`, and it is `0` where `f` does not vanish. Suppose that away from
-the zeros the Laplacian of `log |f|²` is a continuous function `L`. Then, as distributions,
+Let $`f : \mathbb{C} \to \mathbb{C}` have finitely many zeros, and near every point $`z` factor as
+$`f(w) = (w - z)^n(z) v(w)` with $`v` of class $`C^2` at $`z` and $`v(z) \ne 0`; the exponent
+$`n(z)` is the multiplicity of the zero $`z`, and it is $`0` where $`f` does not vanish. Suppose
+that away from the zeros the Laplacian of $`\log |f|^2` is a continuous function $`L`. Then, as
+distributions,
 
-`Δ log |f|² = L + 4π ∑_z n(z) δ_z`
+$`\Delta \log |f|^2 = L + 4\pi \sum_z n(z) \delta_z`
 
-(`TauCeti.integral_laplacian_mul_log_norm_sq`). Indeed near a zero `z`, `log |f|²` differs from
-the `C²` function `log |v|²` by `2 n(z) log |w - z|`, which is `-4π n(z)` times the planar
-Newtonian kernel `G(w - z)` (`TauCeti.planarNewtonianKernel`), a fundamental solution of `-Δ`
-(`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`). Adding `4π ∑_z n(z) G(· - z)` to
-`log |f|²` therefore removes every singularity and leaves a `C²` function, whose Laplacian is `L`
-away from the zeros, since the kernel terms are harmonic there, and so everywhere by continuity;
-Green's second identity applies to it.
+({forward}`TauCeti.integral_laplacian_mul_log_norm_sq`). Indeed near a zero $`z`, $`\log |f|^2`
+differs from the $`C^2` function $`\log |v|^2` by $`2 n(z) \log |w - z|`, which is $`-4\pi n(z)`
+times the planar Newtonian kernel $`G(w - z)` ({name}`TauCeti.planarNewtonianKernel`), a fundamental
+solution of $`-\Delta` ({name}`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`). Adding
+$`4\pi \sum_z n(z) G(\cdot - z)` to $`\log |f|^2` therefore removes every singularity and leaves a
+$`C^2` function, whose Laplacian is $`L` away from the zeros, since the kernel terms are harmonic
+there, and so everywhere by continuity; Green's second identity applies to it.
 
 This is the argument principle in the form used for the vortex equations and for holomorphic
-sections of Hermitian lines: if `α` is holomorphic for the connection `i b`, then off its zeros
-`Δ log |α|² = 2 db(∂ₛ, ∂ₜ)`, and the identity counts the zeros of `α` against test functions.
+sections of Hermitian lines: if $`\alpha` is holomorphic for the connection $`i b`, then off its
+zeros $`\Delta \log |\alpha|^2 = 2\, db(\partial_s, \partial_t)`, and the identity counts the zeros
+of $`\alpha` against test functions.
 
 ## Main results
 
-* `TauCeti.integral_laplacian_mul_log_norm_sq`: `Δ log |f|² = L + 4π ∑_z n(z) δ_z` as
-  distributions.
+* {forward}`TauCeti.integral_laplacian_mul_log_norm_sq`:
+  $`\Delta \log |f|^2 = L + 4\pi \sum_z n(z) \delta_z` as distributions.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -62,14 +67,15 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ} {n : ℂ → ℕ}
 
-/-- Local factorizations with `C²` factors make `n` a zero multiplicity function of `f`. -/
+/-- Local factorizations with $`C^2` factors make {lean}`n` a zero multiplicity function of
+{lean}`f`. -/
 private theorem isZeroMultiplicity_of_contDiffAt
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContDiffAt ℝ 2 v z ∧ v z ≠ 0 ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w) :
     IsZeroMultiplicity f n :=
   isZeroMultiplicity_iff.2 fun z ↦ (hn z).imp fun _ h ↦ ⟨h.1.continuousAt, h.2⟩
 
-/-- A function with `C²` local factorizations at every point is `C²` at every point where it does
-not vanish. -/
+/-- A function with $`C^2` local factorizations at every point is $`C^2` at every point where it
+does not vanish. -/
 private theorem contDiffAt_of_ne_zero
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContDiffAt ℝ 2 v z ∧ v z ≠ 0 ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
     {z : ℂ} (hz : f z ≠ 0) : ContDiffAt ℝ 2 f z := by
@@ -78,9 +84,10 @@ private theorem contDiffAt_of_ne_zero
   filter_upwards [hfac] with w hw
   rw [hw, (isZeroMultiplicity_of_contDiffAt hn).eq_zero_iff.2 hz, pow_zero, one_mul]
 
-/-- Near each point `z₀`, and off `z₀`, the function `log |f|² + 4π ∑ n_z G(· - z)` agrees with a
-function `C²` at `z₀`: writing `f = (w - z₀) ^ n z₀ * v` with `v` of class `C²`, the singular part
-`2 n_{z₀} log |w - z₀| = -4π n_{z₀} G(w - z₀)` of `log |f|²` cancels. -/
+/-- Near each point {lean}`z₀`, and off {lean}`z₀`, the function
+$`\log |f|^2 + 4\pi \sum n_z G(\cdot - z)` agrees with a function $`C^2` at {lean}`z₀`: writing
+$`f = (w - z_0)^{n(z_0)} v` with $`v` of class $`C^2`, the singular part
+$`2 n_{z_0} \log |w - z_0| = -4\pi n_{z_0} G(w - z_0)` of $`\log |f|^2` cancels. -/
 private theorem exists_contDiffAt_eventuallyEq_log_norm_sq_add
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContDiffAt ℝ 2 v z ∧ v z ≠ 0 ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
     (hfin : {z | f z = 0}.Finite) (z₀ : ℂ) :
@@ -117,8 +124,9 @@ private theorem exists_contDiffAt_eventuallyEq_log_norm_sq_add
   field_simp
   ring
 
-/-- The regular part of `log |f|²`: adding `4π ∑ n_z G(· - z)`, for the planar Newtonian kernel
-`G`, to `log |f|²` off the zeros gives a `C²` function whose Laplacian is `L`. -/
+/-- The regular part of $`\log |f|^2`: adding $`4\pi \sum n_z G(\cdot - z)`, for the planar
+Newtonian kernel $`G`, to $`\log |f|^2` off the zeros gives a $`C^2` function whose Laplacian is
+{lean}`L`. -/
 private theorem exists_contDiff_laplacian_eq_log_norm_sq_add
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContDiffAt ℝ 2 v z ∧ v z ≠ 0 ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
     (hfin : {z | f z = 0}.Finite) {L : ℂ → ℝ} (hL : Continuous L)
@@ -156,11 +164,12 @@ private theorem exists_contDiff_laplacian_eq_log_norm_sq_add
       (hKh w hw').2.self_of_nhds, Pi.zero_apply, add_zero]
   exact ⟨g, hg, hgΔ, fun w hw ↦ hgu w (huc w hw).continuousAt⟩
 
-/-- **The distributional Laplacian of `log |f|²`.** Let `f : ℂ → ℂ` have finitely many zeros and,
-near every point `z`, factor as `f(w) = (w - z) ^ n z * v(w)` with `v` of class `C²` at `z` and
-`v(z) ≠ 0`. If the Laplacian of `log |f|²` is a continuous function `L` away from the zeros, then
-`Δ log |f|² = L + 4π ∑ n_z δ_z` as distributions: for every test function `φ`,
-`∫ Δφ log |f|² = ∫ φ L + 4π ∑ᶠ z, n_z φ(z)`. -/
+/-- *The distributional Laplacian of $`\log |f|^2`.* Let $`f : \mathbb{C} \to \mathbb{C}` have
+finitely many zeros and, near every point $`z`, factor as $`f(w) = (w - z)^{n(z)} v(w)` with $`v` of
+class $`C^2` at $`z` and $`v(z) \ne 0`. If the Laplacian of $`\log |f|^2` is a continuous function
+{lean}`L` away from the zeros, then $`\Delta \log |f|^2 = L + 4\pi \sum n_z \delta_z` as
+distributions: for every test function {lean}`φ`,
+$`\int \Delta\varphi \log |f|^2 = \int \varphi L + 4\pi \sum_z n_z \varphi(z)`. -/
 theorem integral_laplacian_mul_log_norm_sq
     (hn : ∀ z, ∃ v : ℂ → ℂ, ContDiffAt ℝ 2 v z ∧ v z ≠ 0 ∧ ∀ᶠ w in 𝓝 z, f w = (w - z) ^ n z * v w)
     (hfin : {z | f z = 0}.Finite) {L : ℂ → ℝ} (hL : Continuous L)

@@ -15,50 +15,59 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Convolution
 import TauCeti.Analysis.PDE.Regularity.Hessian.Poisson
 import TauCeti.Analysis.Sobolev.WeakDeriv.Convolution.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Potentials of a fundamental solution of the Laplacian lie in `W^{2,p}_loc`
+# Potentials of a fundamental solution of the Laplacian lie in $`W^{2,p}_{\mathrm{loc}}`
 
-Let `E` be a finite-dimensional real inner product space and let `K : E → ℝ` be a fundamental
-solution of `-Δ` with a weak derivative `K'`, both locally integrable: integration by parts
-against `K` holds across its singularity,
+Let $`E` be a finite-dimensional real inner product space and let $`K : E \to \mathbb{R}` be a
+fundamental solution of $`-\Delta` with a weak derivative $`K'`, both locally integrable:
+integration by parts against $`K` holds across its singularity,
 
-`∫ ∂ᵥg (x) K(x - t) dx = -∫ g(x) K'(x - t) v dx`,
+$`\int \partial_v g(x) K(x - t)\,dx = -\int g(x) K'(x - t) v\,dx`,
 
-and `-ΔK = δ`, in the form `∫ Δφ (x) K(x - t) dx = -φ(t)`, for every pole `t` and all
-smooth functions `g` and `φ` with compact support. For `1 ≤ p` and `f ∈ Lᵖ(E)` with compact
-support, the potential `K ⋆ f` lies in `W^{1,p}(U)` on every bounded open set `U`, with weak
-gradient `K' ⋆ f` (`TauCeti.exists_w1p_value_gradient_ae_eq_convolution`); this needs only the
-integration by parts. For `1 < p < ∞` the potential moreover has second weak derivatives in `Lᵖ`
-on every bounded open set `U`: it is the value of an element `w` of `W^{2,p}(U)`, and `w`
-solves Poisson's equation `-Δw = f` strongly, the trace of its weak Hessian being `-f` almost
-everywhere in `U` (`TauCeti.exists_wkp_two_value_ae_eq_convolution`).
+and $`-\Delta K = \delta`, in the form $`\int \Delta\varphi(x) K(x - t)\,dx = -\varphi(t)`, for
+every pole $`t` and all smooth functions $`g` and $`\varphi` with compact support. For $`1 \le p`
+and $`f \in L^p(E)` with compact support, the potential $`K \star f` lies in $`W^{1,p}(U)` on every
+bounded open set $`U`, with weak gradient $`K' \star f`
+({forward}`TauCeti.exists_w1p_value_gradient_ae_eq_convolution`); this needs only the integration by
+parts. For $`1 < p < \infty` the potential moreover has second weak derivatives in $`L^p` on every
+bounded open set $`U`: it is the value of an element $`w` of $`W^{2,p}(U)`, and $`w` solves
+Poisson's equation $`-\Delta w = f` strongly, the trace of its weak Hessian being $`-f` almost
+everywhere in $`U` ({forward}`TauCeti.exists_wkp_two_value_ae_eq_convolution`).
 
-The Newtonian kernels are such fundamental solutions, in the form `TauCeti.newtonianKernel n` on
-`ℝⁿ` for `n ≠ 0, 2` and `TauCeti.planarNewtonianKernel` on `ℂ`. The corresponding statements are
-`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution` and
-`TauCeti.exists_wkp_two_value_ae_eq_planarNewtonianKernel_convolution`. Together they are the
-regularity half of the constant-coefficient Calderón–Zygmund theory of the Laplacian in every
-positive dimension.
+The Newtonian kernels are such fundamental solutions, in the form
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic")}`TauCeti.newtonianKernel`
+$`n` on $`\mathbb{R}^n` for $`n \ne 0, 2` and
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic")}`TauCeti.planarNewtonianKernel`
+on $`\mathbb{C}`. The corresponding statements are
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Sobolev")}`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution`
+and
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Sobolev")}`TauCeti.exists_wkp_two_value_ae_eq_planarNewtonianKernel_convolution`.
+Together they are the regularity half of the constant-coefficient Calderón–Zygmund theory of the
+Laplacian in every positive dimension.
 
 ## The argument
 
-The potential is weakly differentiable with gradient `K' ⋆ f`
-(`TauCeti.hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub`), and both it and its
-gradient lie in `Lᵖ` on bounded sets by Young's inequality
-(`HasCompactSupport.memLp_convolution_right_of_isBounded`). So it lies in `W^{1,p}` of a ball
-containing `U`. Pairing it with `Δφ` and exchanging the integrals
-moves the Laplacian onto the kernel, where `-ΔK = δ` gives `-Δ(K ⋆ f) = f` in the sense of
-distributions (`TauCeti.integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub`).
-Interior `W^{2,p}` regularity for Poisson's equation
-(`TauCeti.W1p.exists_wkp_two_value_ae_eq_of_integral_laplacian_smul_eq`) then gives the second
-derivatives on `U`.
+The potential is weakly differentiable with gradient $`K' \star f`
+({name}`TauCeti.hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub`), and both it and its
+gradient lie in $`L^p` on bounded sets by Young's inequality
+({name}`HasCompactSupport.memLp_convolution_right_of_isBounded`). So it lies in $`W^{1,p}` of a ball
+containing $`U`. Pairing it with $`\Delta\varphi` and exchanging the integrals moves the Laplacian
+onto the kernel, where $`-\Delta K = \delta` gives $`-\Delta(K \star f) = f` in the sense of
+distributions
+({name}`TauCeti.integral_laplacian_mul_convolution_of_forall_integral_laplacian_mul_sub`). Interior
+$`W^{2,p}` regularity for Poisson's equation
+({name}`TauCeti.W1p.exists_wkp_two_value_ae_eq_of_integral_laplacian_smul_eq`) then gives the second
+derivatives on $`U`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.3.
 -/
 
@@ -74,12 +83,12 @@ open scoped Convolution ContDiff Distributions Laplacian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The potential of a locally integrable kernel lies in `W^{1,p}_loc`.** Let `K` be locally
-integrable with locally integrable weak derivative `K'`, in the sense that
-`∫ ∂ᵥg (x) K(x - t) dx = -∫ g(x) K'(x - t) v dx` for every smooth `g` with compact support. Let
-`1 ≤ p` and let `f ∈ Lᵖ(E)` have compact support. On every bounded open set `U`, the potential
-`K ⋆ f` is the value of an element `u` of `W^{1,p}(U)` whose weak gradient is the potential
-`K' ⋆ f`. -/
+/-- *The potential of a locally integrable kernel lies in $`W^{1,p}_{\mathrm{loc}}`.* Let {lean}`K`
+be locally integrable with locally integrable weak derivative {lean}`K'`, in the sense that
+$`\int \partial_v g(x) K(x - t)\,dx = -\int g(x) K'(x - t) v\,dx` for every smooth $`g` with compact
+support. Let $`1 \le p` and let $`f \in L^p(E)` have compact support. On every bounded open set
+{lean}`U`, the potential {lean}`K ⋆ f` is the value of an element $`u` of $`W^{1,p}(U)` whose weak
+gradient is the potential $`K' \star f`. -/
 theorem exists_w1p_value_gradient_ae_eq_convolution {K : E → ℝ} {K' : E → E →L[ℝ] ℝ}
     (hK : LocallyIntegrable K) (hK' : LocallyIntegrable K')
     (hibp : ∀ g : E → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → ∀ v t,
@@ -97,13 +106,14 @@ theorem exists_w1p_value_gradient_ae_eq_convolution {K : E → ℝ} {K' : E → 
     (hfc.memLp_convolution_right_of_isBounded _ hK' hf Fact.out hU)
     (hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub hK hK' hibp hfi hfc U)
 
-/-- **The potential of a fundamental solution of `-Δ` lies in `W^{2,p}_loc`.** Let `K` be locally
-integrable with locally integrable weak derivative `K'`, in the sense that
-`∫ ∂ᵥg (x) K(x - t) dx = -∫ g(x) K'(x - t) v dx` for every smooth `g` with compact support,
-and let `-ΔK = δ`: `∫ Δφ (x) K(x - t) dx = -φ(t)` for every smooth `φ` with compact support.
-Let `1 < p < ∞` and let `f ∈ Lᵖ(E)` have compact support. On every bounded open set `U`, the
-potential `K ⋆ f` is the value of an element `w` of `W^{2,p}(U)`, and `w` solves Poisson's equation
-`-Δw = f` strongly: the trace of its weak Hessian is `-f` almost everywhere in `U`. -/
+/-- *The potential of a fundamental solution of $`-\Delta` lies in $`W^{2,p}_{\mathrm{loc}}`.* Let
+{lean}`K` be locally integrable with locally integrable weak derivative {lean}`K'`, in the sense
+that $`\int \partial_v g(x) K(x - t)\,dx = -\int g(x) K'(x - t) v\,dx` for every smooth $`g` with
+compact support, and let $`-\Delta K = \delta`: $`\int \Delta\varphi(x) K(x - t)\,dx = -\varphi(t)`
+for every smooth $`\varphi` with compact support. Let $`1 < p < \infty` and let $`f \in L^p(E)` have
+compact support. On every bounded open set {lean}`U`, the potential {lean}`K ⋆ f` is the value of an
+element $`w` of $`W^{2,p}(U)`, and $`w` solves Poisson's equation $`-\Delta w = f` strongly: the
+trace of its weak Hessian is $`-f` almost everywhere in {lean}`U`. -/
 theorem exists_wkp_two_value_ae_eq_convolution {K : E → ℝ} {K' : E → E →L[ℝ] ℝ}
     (hK : LocallyIntegrable K) (hK' : LocallyIntegrable K')
     (hibp : ∀ g : E → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → ∀ v t,

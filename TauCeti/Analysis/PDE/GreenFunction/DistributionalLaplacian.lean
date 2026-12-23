@@ -15,24 +15,28 @@ import TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributional Laplacian of the Green kernels of the unit ball and of a disc
 
-For a pole in the closed unit ball, the Green kernel is the Newtonian fundamental solution
-minus a correction harmonic throughout the ball. Thus its distributional negative Laplacian
-is the Dirac mass at the pole (`TauCeti.integral_laplacian_mul_ballGreenKernel`). This is the
-interior equation for the Dirichlet Green function; its zero boundary values are proved with the
-kernel construction.
+For a pole in the closed unit ball, the Green kernel is the Newtonian fundamental solution minus a
+correction harmonic throughout the ball. Thus its distributional negative Laplacian is the Dirac
+mass at the pole ({forward}`TauCeti.integral_laplacian_mul_ballGreenKernel`). This is the interior
+equation for the Dirichlet Green function; its zero boundary values are proved with the kernel
+construction.
 
-The same holds for the Green kernel `TauCeti.planarGreenKernelDisk c ρ` of the planar disc
-`ball c ρ` with its pole `w` in the disc: it is `Φ(· - w) + (2π)⁻¹ log ρ` plus a function
-harmonic in the disc, where `Φ = TauCeti.planarNewtonianKernel`, so
-`∫ G(w, a) Δφ(a) da = -φ(w)` for every test function `φ` on the disc
-(`TauCeti.integral_planarGreenKernelDisk_mul_laplacian`).
+The same holds for the Green kernel {forward_lean}`TauCeti.planarGreenKernelDisk c ρ` of the planar
+disc $`\operatorname{ball}(c, \rho)` with its pole $`w` in the disc: it is
+$`\Phi(\cdot - w) + (2\pi)^{-1} \log \rho` plus a function harmonic in the disc, where
+{forward_lean}`Φ = TauCeti.planarNewtonianKernel`, so
+$`\int G(w, a)\, \Delta\varphi(a)\, da = -\varphi(w)` for every test function $`\varphi` on the disc
+({forward}`TauCeti.integral_planarGreenKernelDisk_mul_laplacian`).
 
 This weak Green equation characterizes the kernel's interior response to a point source;
-see Evans, *Partial Differential Equations*, Section 2.2.
+see Evans, _Partial Differential Equations_, Section 2.2.
 -/
 
 public section
@@ -46,7 +50,7 @@ open scoped Distributions RealInnerProductSpace
 
 variable {n : ℕ}
 
-/-- For `n = 1` or `n ≥ 3`, the unit-ball Green kernel has distributional negative Laplacian
+/-- For $`n = 1` or $`n \ge 3`, the unit-ball Green kernel has distributional negative Laplacian
 equal to a Dirac mass at its pole. The test function is supported strictly inside the ball, so no
 boundary term appears. -/
 @[simp]
@@ -95,9 +99,10 @@ theorem integral_laplacian_mul_ballGreenKernel (hn : n ≠ 2) (hn0 : n ≠ 0)
   exact integral_laplacian_mul_newtonianKernel_sub hn hn0 (φ.contDiff.of_le (by norm_num))
     φ.hasCompactSupport x
 
-/-- **The Green kernel inverts the Laplacian against test functions.** For a test function `φ`
-supported in the disc and a pole `w` in the disc, `∫ G(w, a) Δφ(a) da = -φ(w)`: the
-distributional Laplacian of `G(w, ·)` in the disc is `-δ_w`. -/
+/-- *The Green kernel inverts the Laplacian against test functions.* For a test function {lean}`φ`
+supported in the disc and a pole {lean}`w` in the disc,
+$`\int G(w, a)\, \Delta\varphi(a)\, da = -\varphi(w)`: the distributional Laplacian of
+$`G(w, \cdot)` in the disc is $`-\delta_w`. -/
 theorem integral_planarGreenKernelDisk_mul_laplacian {c : ℂ} {ρ : ℝ} {Ω : Opens ℂ}
     (hΩ : (Ω : Set ℂ) ⊆ ball c ρ) (φ : 𝓓(Ω, ℝ)) {w : ℂ} (hw : w ∈ ball c ρ) :
     ∫ a, planarGreenKernelDisk c ρ w a * Δ (φ : ℂ → ℝ) a = -(φ : ℂ → ℝ) w := by

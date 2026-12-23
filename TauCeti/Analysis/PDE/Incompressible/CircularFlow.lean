@@ -19,43 +19,51 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Geometry.Euclidean.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circular flows in an oriented Euclidean plane
 
-Let `J` be the quarter turn `o.rightAngleRotation` of an oriented Euclidean plane `E`. For a real
-function `ρ`, the **circular flow** with angular velocity profile `ρ` is the velocity field
+Let $`J` be the quarter turn {name}`Orientation.rightAngleRotation` of an orientation $`o` of a
+Euclidean plane $`E`. For a real function $`\rho`, the *circular flow* with angular
+velocity profile $`\rho` is the velocity field
 
-`u(x) = ρ(‖x‖²) J x`,
+$`u(x) = \rho(\|x\|^2) J x`,
 
-which rotates the circle of radius `r` about the origin rigidly at angular velocity `ρ(r²)`. Its
-flow lines are these circles. Rigid rotation (`ρ = 1`) and the Lamb–Oseen vortex are circular
-flows, and so is the point vortex (`ρ(s) = Γ / (2π s)`) away from the origin.
+which rotates the circle of radius $`r` about the origin rigidly at angular velocity $`\rho(r^2)`.
+Its flow lines are these circles. Rigid rotation ($`\rho = 1`) and the Lamb–Oseen vortex are
+circular flows, and so is the point vortex ($`\rho(s) = \Gamma / (2\pi s)`) away from the origin.
 
-The differential calculus of such a field is governed by the function `B(s) = s ρ(s)`, which is
-`1 / (2π)` times the circulation of `u` around the circle `‖x‖² = s`. This file proves:
+The differential calculus of such a field is governed by the function $`B(s) = s \rho(s)`, which is
+$`1 / (2\pi)` times the circulation of $`u` around the circle $`\|x\|^2 = s`. This file proves:
 
-* `Orientation.trace_fderiv_circularFlow`, `Orientation.isSolenoidalOn_circularFlow`: `u` is
-  divergence free.
-* `Orientation.fderiv_circularFlow_sub_adjoint`, `Orientation.scalarVorticity_circularFlow`: its
-  vorticity tensor is `∇u - (∇u)† = 2 B'(‖x‖²) J`, so its scalar vorticity is `ω(x) = 2 B'(‖x‖²)`.
-* `Orientation.fderiv_circularFlow_apply_self`: its convective term is the centripetal
-  acceleration `(u · ∇) u = -ρ(‖x‖²)² x`.
-* `Orientation.fderiv_circularFlow_apply_self_add_gradient_circularPressure`: this acceleration is
-  balanced by the radial pressure `p(x) = ½ ∫₀^{‖x‖²} ρ²` of `TauCeti.circularPressure`:
-  `(u · ∇) u + ∇p = 0`. So every circular flow with a continuous profile `ρ` that is
-  differentiable at `‖x‖²` satisfies the stationary Euler equations at `x`.
-* `Orientation.laplacian_circularFlow`: its vector Laplacian is `Δu(x) = 4 B''(‖x‖²) J x`.
-* `Orientation.isFlowOn_circularFlow`: its flow turns each point `x` about the origin at the
-  constant angular velocity `ρ(‖x‖²)`.
+* {forward}`Orientation.trace_fderiv_circularFlow`,
+  {forward}`Orientation.isSolenoidalOn_circularFlow`: $`u` is divergence free.
+* {forward}`Orientation.fderiv_circularFlow_sub_adjoint`,
+  {forward}`Orientation.scalarVorticity_circularFlow`: its vorticity tensor is
+  $`\nabla u - (\nabla u)^\dagger = 2 B'(\|x\|^2) J`, so its scalar vorticity is
+  $`\omega(x) = 2 B'(\|x\|^2)`.
+* {forward}`Orientation.fderiv_circularFlow_apply_self`: its convective term is the centripetal
+  acceleration $`(u \cdot \nabla) u = -\rho(\|x\|^2)^2 x`.
+* {forward}`Orientation.fderiv_circularFlow_apply_self_add_gradient_circularPressure`: this
+  acceleration is balanced by the radial pressure $`p(x) = \frac{1}{2} \int_0^{\|x\|^2} \rho^2` of
+  {forward}`TauCeti.circularPressure`: $`(u \cdot \nabla) u + \nabla p = 0`. So every circular flow
+  with a continuous profile $`\rho` that is differentiable at $`\|x\|^2` satisfies the stationary
+  Euler equations at $`x`.
+* {forward}`Orientation.laplacian_circularFlow`: its vector Laplacian is
+  $`\Delta u(x) = 4 B''(\|x\|^2) J x`.
+* {forward}`Orientation.isFlowOn_circularFlow`: its flow turns each point $`x` about the origin at
+  the constant angular velocity $`\rho(\|x\|^2)`.
 
-All identities are pointwise. The identities for the velocity field use the regularity of `ρ`
-only at `‖x‖²`; the pressure identities instead assume `ρ` continuous everywhere, since
-`p(x)` integrates `ρ²` over `[0, ‖x‖²]`.
+All identities are pointwise. The identities for the velocity field use the regularity of $`\rho`
+only at $`\|x\|^2`; the pressure identities instead assume $`\rho` continuous everywhere, since
+$`p(x)` integrates $`\rho^2` over $`[0, \|x\|^2]`.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press, 2002, §2.2.1 (radial vorticity and circular flows).
 -/
 
@@ -70,8 +78,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The radial pressure `p(x) = ½ ∫₀^{‖x‖²} ρ(r)² dr` balancing the centripetal acceleration of the
-circular flow with angular velocity profile `ρ`. -/
+/-- The radial pressure $`p(x) = \frac{1}{2} \int_0^{\|x\|^2} \rho(r)^2 \, dr` balancing the
+centripetal acceleration of the circular flow with angular velocity profile {lean}`ρ`. -/
 def circularPressure (ρ : ℝ → ℝ) (x : E) : ℝ :=
   (∫ r in (0 : ℝ)..‖x‖ ^ 2, ρ r ^ 2) / 2
 
@@ -79,7 +87,7 @@ theorem circularPressure_apply (ρ : ℝ → ℝ) (x : E) :
     circularPressure ρ x = (∫ r in (0 : ℝ)..‖x‖ ^ 2, ρ r ^ 2) / 2 :=
   (rfl)
 
-/-- The gradient of the circular pressure is `∇p(x) = ρ(‖x‖²)² x`. -/
+/-- The gradient of the circular pressure is $`\nabla p(x) = \rho(\|x\|^2)^2 x`. -/
 theorem hasGradientAt_circularPressure [InnerProductSpace ℝ E] [CompleteSpace E] {ρ : ℝ → ℝ}
     (hρ : Continuous ρ) (x : E) : HasGradientAt (circularPressure ρ) (ρ (‖x‖ ^ 2) ^ 2 • x) x := by
   have hF : HasDerivAt (fun s ↦ ∫ r in (0 : ℝ)..s, ρ r ^ 2) (ρ (‖x‖ ^ 2) ^ 2) (‖x‖ ^ 2) :=
@@ -110,9 +118,9 @@ local notation "J" => o.rightAngleRotation
 
 attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
-/-- The **circular flow** with angular velocity profile `ρ`: the velocity field
-`x ↦ ρ(‖x‖²) J x`, which turns the circle of radius `r` about the origin rigidly at angular
-velocity `ρ(r²)`, counterclockwise for the orientation `o` where `ρ > 0`. -/
+/-- The *circular flow* with angular velocity profile {lean}`ρ`: the velocity field
+$`x \mapsto \rho(\|x\|^2) J x`, which turns the circle of radius $`r` about the origin rigidly at
+angular velocity $`\rho(r^2)`, counterclockwise for the orientation {lean}`o` where $`\rho > 0`. -/
 def circularFlow (ρ : ℝ → ℝ) (x : E) : E :=
   ρ (‖x‖ ^ 2) • J x
 
@@ -143,7 +151,8 @@ theorem contDiffAt_circularFlow {n : WithTop ℕ∞} {ρ : ℝ → ℝ} {x : E}
   (hρ.comp x (contDiff_norm_sq ℝ).contDiffAt).smul
     (o.rightAngleRotation.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contDiffAt)
 
-/-- The derivative of a circular flow: `Du(x) h = ρ(‖x‖²) J h + 2 ρ'(‖x‖²) ⟪x, h⟫ J x`. -/
+/-- The derivative of a circular flow:
+$`Du(x) h = \rho(\|x\|^2) J h + 2 \rho'(\|x\|^2) \langle x, h \rangle J x`. -/
 theorem hasFDerivAt_circularFlow {ρ : ℝ → ℝ} {ρ' : ℝ} {x : E}
     (hρ : HasDerivAt ρ ρ' (‖x‖ ^ 2)) :
     HasFDerivAt (o.circularFlow ρ)
@@ -156,7 +165,7 @@ theorem hasFDerivAt_circularFlow {ρ : ℝ → ℝ} {ρ' : ℝ} {x : E}
   ext h
   simp [mul_comm, mul_left_comm]
 
-/-- The derivative of a circular flow in the direction `h`. -/
+/-- The derivative of a circular flow in the direction {lean}`h`. -/
 theorem fderiv_circularFlow_apply {ρ : ℝ → ℝ} {x : E} (hρ : DifferentiableAt ℝ ρ (‖x‖ ^ 2))
     (h : E) :
     fderiv ℝ (o.circularFlow ρ) x h =
@@ -164,7 +173,7 @@ theorem fderiv_circularFlow_apply {ρ : ℝ → ℝ} {x : E} (hρ : Differentiab
   rw [(o.hasFDerivAt_circularFlow hρ.hasDerivAt).fderiv]
   simp
 
-/-- A circular flow is divergence free: `tr (Du(x)) = 0`. -/
+/-- A circular flow is divergence free: $`\operatorname{tr}(Du(x)) = 0`. -/
 theorem trace_fderiv_circularFlow {ρ : ℝ → ℝ} {x : E} (hρ : DifferentiableAt ℝ ρ (‖x‖ ^ 2)) :
     LinearMap.trace ℝ E (fderiv ℝ (o.circularFlow ρ) x) = 0 := by
   set b := stdOrthonormalBasis ℝ E
@@ -179,7 +188,7 @@ theorem trace_fderiv_circularFlow {ρ : ℝ → ℝ} {x : E} (hρ : Differentiab
   simp_rw [hterm, ← Finset.mul_sum, b.sum_inner_mul_inner, inner_rightAngleRotation_right,
     areaForm_apply_self, neg_zero, mul_zero]
 
-/-- A circular flow with a `C¹` profile is solenoidal on the whole plane, for every additive Haar
+/-- A circular flow with a $`C^1` profile is solenoidal on the whole plane, for every additive Haar
 measure. -/
 theorem isSolenoidalOn_circularFlow [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
     [μ.IsAddHaarMeasure] {ρ : ℝ → ℝ} (hρ : ContDiff ℝ 1 ρ) :
@@ -188,7 +197,7 @@ theorem isSolenoidalOn_circularFlow [MeasurableSpace E] [BorelSpace E] {μ : Mea
     o.trace_fderiv_circularFlow (hρ.differentiable one_ne_zero _)
 
 /-- The convective term of a circular flow is its centripetal acceleration:
-`(u · ∇) u (x) = Du(x) (u(x)) = -ρ(‖x‖²)² x`. -/
+$`(u \cdot \nabla) u (x) = Du(x) (u(x)) = -\rho(\|x\|^2)^2 x`. -/
 theorem fderiv_circularFlow_apply_self {ρ : ℝ → ℝ} {x : E}
     (hρ : DifferentiableAt ℝ ρ (‖x‖ ^ 2)) :
     fderiv ℝ (o.circularFlow ρ) x (o.circularFlow ρ x) = -(ρ (‖x‖ ^ 2) ^ 2 • x) := by
@@ -197,17 +206,17 @@ theorem fderiv_circularFlow_apply_self {ρ : ℝ → ℝ} {x : E}
     rightAngleRotation_rightAngleRotation, smul_smul]
   simp [sq]
 
-/-- **Circular flows are stationary Euler flows.** The centripetal acceleration of a circular flow
-is balanced by the gradient of the circular pressure: `(u · ∇) u + ∇p = 0`. -/
+/-- *Circular flows are stationary Euler flows.* The centripetal acceleration of a circular flow
+is balanced by the gradient of the circular pressure: $`(u \cdot \nabla) u + \nabla p = 0`. -/
 theorem fderiv_circularFlow_apply_self_add_gradient_circularPressure {ρ : ℝ → ℝ} {x : E}
     (hρ : Continuous ρ) (hρx : DifferentiableAt ℝ ρ (‖x‖ ^ 2)) :
     fderiv ℝ (o.circularFlow ρ) x (o.circularFlow ρ x) + ∇ (circularPressure ρ) x = 0 := by
   rw [o.fderiv_circularFlow_apply_self hρx, (hasGradientAt_circularPressure hρ x).gradient,
     neg_add_cancel]
 
-/-- **The vorticity of a circular flow.** The antisymmetric part of the derivative of a circular
-flow is `Du(x) - Du(x)† = 2 B'(‖x‖²) J` with `B(s) = s ρ(s)`: the scalar vorticity is
-`ω(x) = 2 B'(‖x‖²) = 2 ρ(‖x‖²) + 2 ‖x‖² ρ'(‖x‖²)`. -/
+/-- *The vorticity of a circular flow.* The antisymmetric part of the derivative of a circular
+flow is $`Du(x) - Du(x)^\dagger = 2 B'(\|x\|^2) J` with $`B(s) = s \rho(s)`: the scalar vorticity is
+$`\omega(x) = 2 B'(\|x\|^2) = 2 \rho(\|x\|^2) + 2 \|x\|^2 \rho'(\|x\|^2)`. -/
 theorem fderiv_circularFlow_sub_adjoint {ρ : ℝ → ℝ} {x : E}
     (hρ : DifferentiableAt ℝ ρ (‖x‖ ^ 2)) :
     fderiv ℝ (o.circularFlow ρ) x - ContinuousLinearMap.adjoint (fderiv ℝ (o.circularFlow ρ) x) =
@@ -226,7 +235,8 @@ theorem fderiv_circularFlow_sub_adjoint {ρ : ℝ → ℝ} {x : E}
   rw [o.areaForm_swap h x]
   linear_combination 2 * deriv ρ (‖x‖ ^ 2) * h2
 
-/-- **The scalar vorticity of a circular flow** is `ω(x) = 2 B'(‖x‖²)` with `B(s) = s ρ(s)`. -/
+/-- *The scalar vorticity of a circular flow* is $`\omega(x) = 2 B'(\|x\|^2)` with
+$`B(s) = s \rho(s)`. -/
 theorem scalarVorticity_circularFlow {ρ : ℝ → ℝ} {x : E} (hρ : DifferentiableAt ℝ ρ (‖x‖ ^ 2)) :
     o.scalarVorticity (o.circularFlow ρ) x = 2 * deriv (fun s ↦ s * ρ s) (‖x‖ ^ 2) := by
   obtain ⟨e, he⟩ : ∃ e : E, ‖e‖ = 1 :=
@@ -236,9 +246,9 @@ theorem scalarVorticity_circularFlow {ρ : ℝ → ℝ} {x : E} (hρ : Different
   rw [vorticity_eq_fderiv_sub_adjoint, o.fderiv_circularFlow_sub_adjoint hρ] at h
   simpa [real_inner_smul_left, he] using h.symm
 
-/-- **The flow of a circular flow.** Each point `x` turns about the origin at the constant angular
-velocity `ρ(‖x‖²)`: the flow map from time `a` to time `t` is the rotation of `x` by the angle
-`(t - a) ρ(‖x‖²)`. -/
+/-- *The flow of a circular flow.* Each point $`x` turns about the origin at the constant angular
+velocity $`\rho(\|x\|^2)`: the flow map from time {lean}`a` to time $`t` is the rotation of $`x` by
+the angle $`(t - a) \rho(\|x\|^2)`. -/
 theorem isFlowOn_circularFlow (ρ : ℝ → ℝ) (a b : ℝ) :
     IsFlowOn (fun _ : ℝ ↦ o.circularFlow ρ)
       (fun t x ↦ o.rotation (((t - a) * ρ (‖x‖ ^ 2) : ℝ) : Real.Angle) x) a b where
@@ -252,8 +262,8 @@ theorem isFlowOn_circularFlow (ρ : ℝ → ℝ) (a b : ℝ) :
     refine (o.hasDerivAt_rotation hθ (hasDerivAt_const t x)).hasDerivWithinAt.congr_deriv ?_
     simp [c]
 
-/-- **The Laplacian of a circular flow.** With `B(s) = s ρ(s)`,
-`Δu(x) = 4 B''(‖x‖²) J x = (8 ρ'(‖x‖²) + 4 ‖x‖² ρ''(‖x‖²)) J x`. -/
+/-- *The Laplacian of a circular flow.* With $`B(s) = s \rho(s)`,
+$`\Delta u(x) = 4 B''(\|x\|^2) J x = (8 \rho'(\|x\|^2) + 4 \|x\|^2 \rho''(\|x\|^2)) J x`. -/
 theorem laplacian_circularFlow {ρ : ℝ → ℝ} {x : E} (hρ : ContDiffAt ℝ 2 ρ (‖x‖ ^ 2)) :
     Δ (o.circularFlow ρ) x = (4 * deriv (deriv fun s ↦ s * ρ s) (‖x‖ ^ 2)) • J x := by
   -- The second derivative of the circulation function `B(s) = s ρ(s)` is `2 ρ' + s ρ''`.

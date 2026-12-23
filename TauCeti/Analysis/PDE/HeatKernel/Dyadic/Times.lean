@@ -9,24 +9,28 @@ public import TauCeti.Analysis.PDE.HeatKernel.Fourier
 public import TauCeti.Analysis.Sobolev.Homogeneous.Basic
 import TauCeti.Analysis.PDE.HeatKernel.HomogeneousSobolev
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square functions of the heat flow at dyadic times
 
-For `f ∈ L²(E; F)`, with `F` a complex Hilbert space, this file sums two quantities attached to the
-heat flow `e^{tΔ} f` over the dyadic times `t = 4^{-k}`, `k ≥ 0`, which correspond to the spatial
-scales `2^{-k}`:
+For $`f \in L^2(E; F)`, with $`F` a complex Hilbert space, this file sums two quantities attached to
+the heat flow $`e^{t\Delta} f` over the dyadic times $`t = 4^{-k}`, $`k \ge 0`, which correspond to
+the spatial scales $`2^{-k}`:
 
-* the gradients satisfy `∑ₖ 4^{-k} |e^{4^{-k} Δ} f|²_{\dot H^1} ≤ ‖f‖₂²`
-  (`TauCeti.sum_mul_eHomogeneousSobolevNorm_heatSemigroup_sq_le`);
-* on the frequencies at most `2^k R` the heat average is close to `f`: the pieces of
-  `f - e^{4^{-k} Δ} f` at these frequencies have square sum at most `(4 / 3) exp(4π² R²) ‖f‖₂²`
-  (`TauCeti.sum_norm_fourierMultiplierCLM_sub_heatSemigroup_sq_le`).
+* the gradients satisfy $`\sum_k 4^{-k} |e^{4^{-k} \Delta} f|^2_{\dot H^1} \le \|f\|_2^2`
+  ({forward}`TauCeti.sum_mul_eHomogeneousSobolevNorm_heatSemigroup_sq_le`);
+* on the frequencies at most $`2^k R` the heat average is close to $`f`: the pieces of
+  $`f - e^{4^{-k} \Delta} f` at these frequencies have square sum at most
+  $`(4 / 3) \exp(4\pi^2 R^2) \|f\|_2^2`
+  ({forward}`TauCeti.sum_norm_fourierMultiplierCLM_sub_heatSemigroup_sq_le`).
 
-So at each scale the heat average of `f` can be moved by a distance of the order of the scale, or
-can replace `f` against functions of frequency at most `2^k R`, at a cost that is square-summable
+So at each scale the heat average of $`f` can be moved by a distance of the order of the scale, or
+can replace $`f` against functions of frequency at most $`2^k R`, at a cost that is square-summable
 over the scales. Both bounds are computed on the Fourier side by Plancherel's theorem. There they
-reduce to `∑ₖ x 4^{-k} exp(-x 4^{-k}) ≤ 4 / 3` for `x ≥ 0`, which telescopes.
+reduce to $`\sum_k x 4^{-k} \exp(-x 4^{-k}) \le 4 / 3` for $`x \ge 0`, which telescopes.
 -/
 
 public section
@@ -38,8 +42,9 @@ namespace TauCeti
 open MeasureTheory Real
 open scoped ENNReal NNReal FourierTransform InnerProductSpace
 
-/-- For `x ≥ 0` the sum over `k` of `x 4^{-k} exp(-x 4^{-k})` is at most `4 / 3`: each term is at
-most `4 / 3` times `exp(-x 4^{-(k+1)}) - exp(-x 4^{-k})`, and these differences telescope. -/
+/-- For $`x \ge 0` the sum over $`k` of $`x 4^{-k} \exp(-x 4^{-k})` is at most $`4 / 3`: each term
+is at most $`4 / 3` times $`\exp(-x 4^{-(k+1)}) - \exp(-x 4^{-k})`, and these differences telescope.
+-/
 private theorem sum_mul_exp_neg_le {x : ℝ} (hx : 0 ≤ x) (n : ℕ) :
     ∑ k ∈ Finset.range n, x * (1 / 4) ^ k * exp (-(x * (1 / 4) ^ k)) ≤ 4 / 3 := by
   have hstep (y : ℝ) : y * exp (-y) ≤ 4 / 3 * (exp (-(y / 4)) - exp (-y)) := by
@@ -60,7 +65,7 @@ private theorem sum_mul_exp_neg_le {x : ℝ} (hx : 0 ≤ x) (n : ℕ) :
         have h₁ : exp (-(x * (1 / 4) ^ n)) ≤ 1 := exp_le_one_iff.2 (neg_nonpos.2 (by positivity))
         linarith [exp_pos (-x)]
 
-/-- For `0 ≤ y ≤ S`, `(1 - exp(-y))²` is at most `exp S` times `y exp(-y)`. -/
+/-- For $`0 \le y \le S`, $`(1 - \exp(-y))^2` is at most $`\exp S` times $`y \exp(-y)`. -/
 private theorem one_sub_exp_neg_sq_le {y S : ℝ} (hy : 0 ≤ y) (hyS : y ≤ S) :
     (1 - exp (-y)) ^ 2 ≤ exp S * (y * exp (-y)) := by
   have h₁ : 0 ≤ 1 - exp (-y) := sub_nonneg.2 (exp_le_one_iff.2 (neg_nonpos.2 hy))
@@ -75,8 +80,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- The pointwise bound on the Fourier side, at a frequency of size `r`, for
-`TauCeti.sum_norm_fourierMultiplierCLM_sub_heatSemigroup_sq_le`. -/
+/-- The pointwise bound on the Fourier side, at a frequency of size {lean}`r`, for
+{forward}`TauCeti.sum_norm_fourierMultiplierCLM_sub_heatSemigroup_sq_le`. -/
 private theorem norm_smul_sub_exp_smul_sq_le {R : ℝ} (φ : F) {k : ℕ} {a : ℂ} (ha : ‖a‖ ≤ 1)
     {r : ℝ} (hr : 0 ≤ r) (har : 2 ^ k * R < r → a = 0) (t : ℝ≥0) (ht : t = (1 / 4) ^ k) :
     ‖a • (φ - exp (-(4 * π ^ 2 * t * r ^ 2)) • φ)‖ ^ 2 ≤
@@ -110,8 +115,8 @@ private theorem norm_smul_sub_exp_smul_sq_le {R : ℝ} (φ : F) {k : ℕ} {a : �
         exact one_sub_exp_neg_sq_le (by positivity) hyS
     _ = exp (4 * π ^ 2 * R ^ 2) * (y * exp (-y) * ‖φ‖ ^ 2) := by ring
 
-/-- **The gradients of the heat flow at the dyadic times are square-summable.** For `f ∈ L²`,
-`∑ₖ 4^{-k} |e^{4^{-k} Δ} f|²_{\dot H^1} ≤ ‖f‖₂²`. -/
+/-- *The gradients of the heat flow at the dyadic times are square-summable.* For $`f \in L^2`,
+$`\sum_k 4^{-k} |e^{4^{-k} \Delta} f|^2_{\dot H^1} \le \|f\|_2^2`. -/
 theorem sum_mul_eHomogeneousSobolevNorm_heatSemigroup_sq_le (f : Lp F 2 (volume : Measure E))
     (n : ℕ) :
     ∑ k ∈ Finset.range n, ENNReal.ofReal ((1 / 4) ^ k) * Lp.eHomogeneousSobolevNorm
@@ -137,10 +142,10 @@ theorem sum_mul_eHomogeneousSobolevNorm_heatSemigroup_sq_le (f : Lp F 2 (volume 
   refine ENNReal.ofReal_le_one.2 ?_
   linarith [sum_mul_exp_neg_le (by positivity : 0 ≤ 8 * π ^ 2 * ‖ξ‖ ^ 2) n]
 
-/-- **The heat flow at the dyadic times on low frequencies.** Let `f ∈ L²` and let the symbols
-`mₖ`, bounded by `1`, vanish at frequencies larger than `2^k R`. On the frequencies that `mₖ`
-keeps, `f` and its heat average at the time `4^{-k}` differ by a square-summable sequence:
-`∑ₖ ‖T_{mₖ} (f - e^{4^{-k} Δ} f)‖₂² ≤ (4 / 3) exp(4π² R²) ‖f‖₂²`. -/
+/-- *The heat flow at the dyadic times on low frequencies.* Let $`f \in L^2` and let the symbols
+$`m_k`, bounded by $`1`, vanish at frequencies larger than $`2^k R`. On the frequencies that $`m_k`
+keeps, {lean}`f` and its heat average at the time $`4^{-k}` differ by a square-summable sequence:
+$`\sum_k \|T_{m_k} (f - e^{4^{-k} \Delta} f)\|_2^2 \le (4 / 3) \exp(4\pi^2 R^2) \|f\|_2^2`. -/
 theorem sum_norm_fourierMultiplierCLM_sub_heatSemigroup_sq_le {R : ℝ}
     {m : ℕ → Lp ℂ ∞ (volume : Measure E)} (hm : ∀ k, ∀ᵐ ξ, ‖m k ξ‖ ≤ 1)
     (hmR : ∀ k, ∀ᵐ ξ, 2 ^ k * R < ‖ξ‖ → m k ξ = 0) (f : Lp F 2 (volume : Measure E)) (n : ℕ) :

@@ -11,42 +11,52 @@ import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.PDE.Incompressible.HelmholtzWeyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decay of the Leray projection of a compactly supported field
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E` of
-dimension `d`, let `φ : E → ℝ` be a compactly supported `C¹` function and `e ∈ E`. The field
-`φ e` has compact support, but in dimension `d ≥ 2`, when `∫ φ ≠ 0` and `e ≠ 0`, its Leray
-projection `ℙ(φ e)` does not. Its Helmholtz–Weyl decomposition is explicit:
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E` of
+dimension $`d`, let $`\varphi : E \to \mathbb{R}` be a compactly supported $`C^1` function and
+$`e \in E`. The field $`\varphi e` has compact support, but in dimension $`d \ge 2`, when
+$`\int \varphi \ne 0` and $`e \ne 0`, its Leray projection $`\mathbb{P}(\varphi e)` does not. Its
+Helmholtz–Weyl decomposition is explicit:
 
-`ℙ(φ e) = φ e - ∂_e (φ ⋆ G)`,
+$`\mathbb{P}(\varphi e) = \varphi e - \partial_e (\varphi \star G)`,
 
-where `G x = x / (d μ(B(0, 1)) ‖x‖ᵈ)` is the divergence kernel (`TauCeti.divergenceKernel`)
-(`TauCeti.coeFn_lerayProjection_smul_const`). Indeed `∂_e (φ ⋆ G) = ∇⟪φ ⋆ G, e⟫`, because the
-derivative of `φ ⋆ G` is symmetric, and it is square integrable; and `φ e - ∂_e (φ ⋆ G)` is
-solenoidal, because both terms have divergence `∂_e φ`.
+where $`G(x) = \frac{x}{d \, \mu(B(0, 1)) \, \|x\|^d}` is the divergence kernel
+({name}`TauCeti.divergenceKernel`) ({forward}`TauCeti.coeFn_lerayProjection_smul_const`). Indeed
+$`\partial_e (\varphi \star G) = \nabla \langle \varphi \star G, e \rangle`, because the derivative
+of $`\varphi \star G` is symmetric, and it is square integrable; and
+$`\varphi e - \partial_e (\varphi \star G)` is solenoidal, because both terms have divergence
+$`\partial_e \varphi`.
 
-Off twice a ball containing the support of `φ` this is `ℙ(φ e) = -∂_e (φ ⋆ G)`
-(`TauCeti.coeFn_lerayProjection_smul_const_of_two_mul_lt_norm`), and the far field of the potential
-`φ ⋆ G` (`TauCeti.norm_fderiv_convolution_divergenceKernel_sub_le`) gives
+Off twice a ball containing the support of $`\varphi` this is
+$`\mathbb{P}(\varphi e) = -\partial_e (\varphi \star G)`
+({forward}`TauCeti.coeFn_lerayProjection_smul_const_of_two_mul_lt_norm`), and the far field of the
+potential $`\varphi \star G` ({name}`TauCeti.norm_fderiv_convolution_divergenceKernel_sub_le`) gives
 
-`ℙ(φ e)(x) = -(∫ φ) DG(x) e + O(‖x‖ ^ (-d - 1))` as `‖x‖ → ∞`
+$`\mathbb{P}(\varphi e)(x) = -\left(\int \varphi\right) DG(x) e + O(\|x\|^{-d - 1})` as
+$`\|x\| \to \infty`
 
-(`TauCeti.norm_lerayProjection_smul_const_add_le`). The leading term is the field of a dipole,
-homogeneous of degree `-d`, and in dimension `d ≥ 2` it is at least
-`(d μ(B(0, 1)))⁻¹ |∫ φ| ‖e‖ ‖x‖ ^ (-d)`
-(`TauCeti.mul_norm_le_norm_fderiv_divergenceKernel_apply`). In every dimension `ℙ(φ e)` is
-`O(‖x‖ ^ (-d))` (`TauCeti.norm_lerayProjection_smul_const_le`), and in dimension `d ≥ 2`, for
-large `‖x‖`, it is at least half the above lower bound on the norm of the leading term
-(`TauCeti.exists_mul_le_norm_lerayProjection_smul_const`). So, in dimension `d ≥ 2`, `ℙ(φ e)`
-decays exactly like `‖x‖ ^ (-d)` when `∫ φ ≠ 0` and `e ≠ 0`. In that case, since `‖x‖ ^ (-d)` is
-not integrable at infinity, `ℙ(φ e)` is not integrable although `φ e` is: this slow decay is what
+({forward}`TauCeti.norm_lerayProjection_smul_const_add_le`). The leading term is the field of a
+dipole, homogeneous of degree $`-d`, and in dimension $`d \ge 2` it is at least
+$`(d \, \mu(B(0, 1)))^{-1} \left|\int \varphi\right| \|e\| \|x\|^{-d}`
+({name}`TauCeti.mul_norm_le_norm_fderiv_divergenceKernel_apply`). In every dimension
+$`\mathbb{P}(\varphi e)` is $`O(\|x\|^{-d})`
+({forward}`TauCeti.norm_lerayProjection_smul_const_le`), and in dimension $`d \ge 2`, for large
+$`\|x\|`, it is at least half the above lower bound on the norm of the leading term
+({forward}`TauCeti.exists_mul_le_norm_lerayProjection_smul_const`). So, in dimension $`d \ge 2`,
+$`\mathbb{P}(\varphi e)` decays exactly like $`\|x\|^{-d}` when $`\int \varphi \ne 0` and
+$`e \ne 0`. In that case, since $`\|x\|^{-d}` is not integrable at infinity,
+$`\mathbb{P}(\varphi e)` is not integrable although $`\varphi e` is: this slow decay is what
 prevents the Leray projection from preserving integrability.
 
 ## References
 
-* G. P. Galdi, *An Introduction to the Mathematical Theory of the Navier–Stokes Equations*,
+* G. P. Galdi, _An Introduction to the Mathematical Theory of the Navier–Stokes Equations_,
   2nd ed., Springer, 2011, Section III.1 (the Helmholtz–Weyl decomposition).
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
@@ -63,10 +73,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {φ : E → ℝ}
 
-/-- **The Leray projection of `φ e`.** For a compactly supported `C¹` function `φ` and a vector
-`e`, the Leray projection of the field `φ e` is `φ e - ∂_e (φ ⋆ G)`, where `G` is the divergence
-kernel. Equivalently, the Helmholtz–Weyl decomposition of `φ e` is
-`φ e = ℙ(φ e) + ∇⟪φ ⋆ G, e⟫`. -/
+/-- *The Leray projection of {lean}`φ e`.* For a compactly supported $`C^1` function {lean}`φ` and a
+vector {lean}`e`, the Leray projection of the field {lean}`φ e` is
+$`\varphi e - \partial_e (\varphi \star G)`, where $`G` is the divergence kernel. Equivalently, the
+Helmholtz–Weyl decomposition of {lean}`φ e` is
+$`\varphi e = \mathbb{P}(\varphi e) + \nabla \langle \varphi \star G, e \rangle`. -/
 theorem coeFn_lerayProjection_smul_const (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ)
     (e : E) {u : Lp E 2 μ} (hu : u =ᵐ[μ] fun x ↦ φ x • e) :
     lerayProjection μ u =ᵐ[μ] fun x ↦
@@ -121,10 +132,11 @@ theorem coeFn_lerayProjection_smul_const (hφ : ContDiff ℝ 1 φ) (hφc : HasCo
   rw [(lerayProjection_eq_iff_exists_hasWeakFDerivOn hsol).2 ⟨_, hq⟩]
   exact hv
 
-/-- **The Leray projection of `φ e` off the support of `φ`.** Let `φ` be a `C¹` function
-vanishing outside the closed ball of radius `R` about the origin, and `e` a vector. For almost every
-`x` with `‖x‖ > 2 R`, the Leray projection of `φ e` is `ℙ(φ e)(x) = -∂_e (φ ⋆ G)(x)`, where `G` is
-the divergence kernel. -/
+/-- *The Leray projection of {lean}`φ e` off the support of {lean}`φ`.* Let {lean}`φ` be a $`C^1`
+function vanishing outside the closed ball of radius {lean}`R` about the origin, and {lean}`e` a
+vector. For almost every $`x` with $`\|x\| > 2 R`, the Leray projection of {lean}`φ e` is
+$`\mathbb{P}(\varphi e)(x) = -\partial_e (\varphi \star G)(x)`, where $`G` is the divergence kernel.
+-/
 theorem coeFn_lerayProjection_smul_const_of_two_mul_lt_norm (hφ : ContDiff ℝ 1 φ) {R : ℝ}
     (hR : tsupport φ ⊆ closedBall 0 R) (e : E) {u : Lp E 2 μ} (hu : u =ᵐ[μ] fun x ↦ φ x • e) :
     ∀ᵐ x ∂μ, 2 * R < ‖x‖ → lerayProjection μ u x =
@@ -136,12 +148,13 @@ theorem coeFn_lerayProjection_smul_const_of_two_mul_lt_norm (hφ : ContDiff ℝ 
     linarith [mem_closedBall_zero_iff.1 (hR h), norm_nonneg x]
   rw [hx, hφx, zero_smul, zero_sub]
 
-/-- **The far field of the Leray projection of `φ e`.** Let `φ` be a `C¹` function vanishing
-outside the closed ball of radius `R` about the origin, and `e` a vector. For almost every `x` with
-`‖x‖ > 2 R`, the Leray projection of `φ e` is the dipole field `-(∫ φ) DG(x) e`, where `G` is the
-divergence kernel, up to an error `O(‖x‖ ^ (-d - 1))`:
+/-- *The far field of the Leray projection of {lean}`φ e`.* Let {lean}`φ` be a $`C^1` function
+vanishing outside the closed ball of radius {lean}`R` about the origin, and {lean}`e` a vector. For
+almost every $`x` with $`\|x\| > 2 R`, the Leray projection of {lean}`φ e` is the dipole field
+$`-\left(\int \varphi\right) DG(x) e`, where $`G` is the divergence kernel, up to an error
+$`O(\|x\|^{-d - 1})`:
 
-`‖ℙ(φ e)(x) + (∫ φ) DG(x) e‖ ≤ (d μ(B(0, 1)))⁻¹ (d + 2)² 2 ^ (d + 2) R (∫ |φ|) ‖e‖ ‖x‖ ^ (-d - 1)`.
+$`\left\|\mathbb{P}(\varphi e)(x) + \left(\int \varphi\right) DG(x) e\right\| \le (d \, \mu(B(0, 1)))^{-1} (d + 2)^2 \, 2^{d + 2} R \left(\int |\varphi|\right) \|e\| \|x\|^{-d - 1}`.
 -/
 theorem norm_lerayProjection_smul_const_add_le (hφ : ContDiff ℝ 1 φ) {R : ℝ}
     (hR : tsupport φ ⊆ closedBall 0 R) (e : E) {u : Lp E 2 μ} (hu : u =ᵐ[μ] fun x ↦ φ x • e) :
@@ -163,11 +176,12 @@ theorem norm_lerayProjection_smul_const_add_le (hφ : ContDiff ℝ 1 φ) {R : �
   gcongr
   exact norm_fderiv_convolution_divergenceKernel_sub_le hφ.continuous hR hxR
 
-/-- **The Leray projection of `φ e` is `O(‖x‖ ^ (-d))`.** Let `φ` be a `C¹` function vanishing
-outside the closed ball of radius `R` about the origin, and `e` a vector. For almost every `x` with
-`‖x‖ > 2 R`,
+/-- *The Leray projection of {lean}`φ e` is $`O(\|x\|^{-d})`.* Let {lean}`φ` be a $`C^1` function
+vanishing outside the closed ball of radius {lean}`R` about the origin, and {lean}`e` a vector. For
+almost every $`x` with $`\|x\| > 2 R`,
 
-`‖ℙ(φ e)(x)‖ ≤ (d μ(B(0, 1)))⁻¹ (1 + d) 2 ^ d (∫ |φ|) ‖e‖ ‖x‖ ^ (-d)`. -/
+$`\|\mathbb{P}(\varphi e)(x)\| \le (d \, \mu(B(0, 1)))^{-1} (1 + d) \, 2^d \left(\int |\varphi|\right) \|e\| \|x\|^{-d}`.
+-/
 theorem norm_lerayProjection_smul_const_le (hφ : ContDiff ℝ 1 φ) {R : ℝ}
     (hR : tsupport φ ⊆ closedBall 0 R) (e : E) {u : Lp E 2 μ} (hu : u =ᵐ[μ] fun x ↦ φ x • e) :
     ∀ᵐ x ∂μ, 2 * R < ‖x‖ →
@@ -181,15 +195,18 @@ theorem norm_lerayProjection_smul_const_le (hφ : ContDiff ℝ 1 φ) {R : ℝ}
   gcongr
   exact norm_fderiv_convolution_divergenceKernel_le hφ.continuous hR hxR
 
-/-- **A lower bound for the Leray projection of `φ e` far away.** In dimension at least two, for a
-compactly supported `C¹` function `φ` and a vector `e`, the Leray projection of `φ e` is far away
-at least half the lower bound `(d μ(B(0, 1)))⁻¹ |∫ φ| ‖e‖ ‖x‖ ^ (-d)` on the norm of its leading
-term `-(∫ φ) DG(x) e`: for some radius `R'` and almost every `x` with `‖x‖ ≥ R'`,
+/-- *A lower bound for the Leray projection of {lean}`φ e` far away.* In dimension at least two, for
+a compactly supported $`C^1` function {lean}`φ` and a vector {lean}`e`, the Leray projection of
+{lean}`φ e` is far away at least half the lower bound
+$`(d \, \mu(B(0, 1)))^{-1} \left|\int \varphi\right| \|e\| \|x\|^{-d}` on the norm of its leading
+term $`-\left(\int \varphi\right) DG(x) e`: for some radius $`R'` and almost every $`x` with
+$`\|x\| \ge R'`,
 
-`(d μ(B(0, 1)))⁻¹ |∫ φ| ‖e‖ ‖x‖ ^ (-d) / 2 ≤ ‖ℙ(φ e)(x)‖`.
+$`(d \, \mu(B(0, 1)))^{-1} \left|\int \varphi\right| \|e\| \|x\|^{-d} / 2 \le \|\mathbb{P}(\varphi e)(x)\|`.
 
-The left-hand side is positive when `∫ φ ≠ 0` and `e ≠ 0`, and then `ℙ(φ e)` decays no faster
-than `‖x‖ ^ (-d)`. In dimension one the Leray projection vanishes. -/
+The left-hand side is positive when $`\int \varphi \ne 0` and $`e \ne 0`, and then
+$`\mathbb{P}(\varphi e)` decays no faster than $`\|x\|^{-d}`. In dimension one the Leray projection
+vanishes. -/
 theorem exists_mul_le_norm_lerayProjection_smul_const (hd : 2 ≤ finrank ℝ E)
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (e : E) {u : Lp E 2 μ}
     (hu : u =ᵐ[μ] fun x ↦ φ x • e) :

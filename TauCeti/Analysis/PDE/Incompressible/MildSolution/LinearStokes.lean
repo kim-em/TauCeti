@@ -16,63 +16,71 @@ import TauCeti.Data.ENNReal.Mul
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duhamel's formula for the linear Stokes system with a divergence force
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure and let `ν > 0`. A
-weak solution `u` of the linear Stokes system
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure and let $`\nu > 0`.
+A weak solution $`u` of the linear Stokes system
 
-`∂ₜu - νΔu + ∇p = f + div F`, `div u = 0` on `(a, b) × E`
+$`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)`, $`\operatorname{div}(u) = 0`
+on $`(a, b) \times E`
 
-(`TauCeti.IsLinearStokesSolution`), with `f ∈ L¹(a, b; L²(E; E))` and a matrix field
-`F ∈ L²(a, b; L²)`, is given by Duhamel's formula
+({name}`TauCeti.IsLinearStokesSolution`), with $`f \in L^1(a, b; L^2(E; E))` and a matrix field
+$`F \in L^2(a, b; L^2)`, is given by Duhamel's formula
 
-`u(t) = S_ν(t - a) u(a) + ∫ₐᵗ S_ν(t - s) ℙf(s) ds + ∫ₐᵗ S_ν(t - s) ℙ div F(s) ds`,
+$`u(t) = S_{\nu}(t - a) u(a) + \int_a^t S_{\nu}(t - s) \mathbb{P} f(s) \, ds + \int_a^t S_{\nu}(t - s) \mathbb{P} \operatorname{div} F(s) \, ds`,
 
-where `S_ν` is the Stokes semigroup and `S_ν(τ) ℙ div = e^{ντΔ} ℙ div` is convolution with the
-Oseen kernel `O_{ντ}` (`TauCeti.oseenConvolutionL`). For `F = 0` this is
-`TauCeti.IsLinearStokesSolution.eqOn_stokesSemigroup_add_setIntegral`; this file adds the term
-`div F`. This is the form in which the nonlinear term `div (u ⊗ u)` of the Navier–Stokes equations
-enters the comparison of weak and mild solutions.
+where $`S_{\nu}` is the Stokes semigroup and
+$`S_{\nu}(\tau) \mathbb{P} \operatorname{div} = e^{\nu\tau\Delta} \mathbb{P} \operatorname{div}` is
+convolution with the Oseen kernel $`O_{\nu\tau}` ({name}`TauCeti.oseenConvolutionL`). For $`F = 0`
+this is {name}`TauCeti.IsLinearStokesSolution.eqOn_stokesSemigroup_add_setIntegral`; this file adds
+the term $`\operatorname{div}(F)`. This is the form in which the nonlinear term
+$`\operatorname{div}(u \otimes u)` of the Navier–Stokes equations enters the comparison of weak and
+mild solutions.
 
-The operator `O_τ ⋆ ·` has norm of order `τ^{-1/2}` on `L²`, which is not square integrable near
-`τ = 0`, so for `F ∈ L²(a, b; L²)` the last integral need not converge as a Bochner integral in
-`L²`. It converges in the weak sense: against `φ ∈ L²_σ(E)`,
-`⟪O_{ν(t-s)} ⋆ F(s), φ⟫ = -∫ ⟪F(s), ∇S_ν(t - s) φ⟫_HS`
-(`TauCeti.inner_oseenConvolutionL_eq_neg_integral_hilbertSchmidtInner`), and the energy identity
-`∫₀^∞ ‖∇S_ν(τ) φ‖₂² dτ = ‖φ‖₂² / (2ν)` of the Stokes semigroup makes the scalar integral absolutely
-convergent.
+The operator $`O_{\tau} \star \cdot` has norm of order $`\tau^{-1/2}` on $`L^2`, which is not square
+integrable near $`\tau = 0`, so for $`F \in L^2(a, b; L^2)` the last integral need not converge as a
+Bochner integral in $`L^2`. It converges in the weak sense: against $`\varphi \in L^2_{\sigma}(E)`,
+$`\langle O_{\nu(t-s)} \star F(s), \varphi \rangle = -\int \langle F(s), \nabla S_{\nu}(t - s) \varphi \rangle_{\mathrm{HS}}`
+({name}`TauCeti.inner_oseenConvolutionL_eq_neg_integral_hilbertSchmidtInner`), and the energy
+identity $`\int_0^\infty \|\nabla S_{\nu}(\tau) \varphi\|_2^2 \, d\tau = \|\varphi\|_2^2 / (2\nu)`
+of the Stokes semigroup makes the scalar integral absolutely convergent.
 
 ## Main results
 
-* `TauCeti.IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`:
-  Duhamel's formula tested against every `φ ∈ L²_σ(E)`.
-* `TauCeti.IsLinearStokesSolution.coe_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`:
-  Duhamel's formula in `L²`, when the Oseen term is Bochner integrable.
-* `TauCeti.integrableOn_inner_oseenConvolutionL`: the scalar Oseen term
-  `s ↦ ⟪O_{ν(t-s)} ⋆ F(s), φ⟫` is integrable on `(a, t]` for `F ∈ L²(a, t; L²)`.
+* {forward}`TauCeti.IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`:
+  Duhamel's formula tested against every $`\varphi \in L^2_{\sigma}(E)`.
+* {forward}`TauCeti.IsLinearStokesSolution.coe_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`:
+  Duhamel's formula in $`L^2`, when the Oseen term is Bochner integrable.
+* {forward}`TauCeti.integrableOn_inner_oseenConvolutionL`: the scalar Oseen term
+  $`s \mapsto \langle O_{\nu(t-s)} \star F(s), \varphi \rangle` is integrable on $`(a, t]` for
+  $`F \in L^2(a, t; L^2)`.
 
 ## The argument
 
-Tested against `φ`, both sides depend continuously on `F ∈ L²(a, b; L²)`: the solution by the
-energy estimate `TauCeti.IsLinearStokesSolution.norm_add_sqrt_le` for the difference of two
-solutions, and the Oseen term by the energy identity above. Forces that are simple in time with
-`C¹` compactly supported values are dense
-(`MeasureTheory.MemLp.exists_contDiff_sum_fderiv_eLpNorm_sub_le`). For such a force, `div F = g` is
-an integrable function of time with values in `L²` that represents the functional `div F`
-(`TauCeti.SolenoidalW1p.divergenceL_apply_eq_inner_of_contDiff`), so the solution is also the weak
-solution with the force `f + g` and no matrix forcing, Duhamel's formula for `F = 0` applies, and
-`S_ν(τ) ℙ g = O_{ντ} ⋆ F`
-(`TauCeti.oseenConvolutionL_eq_lerayProjection_heatSemigroup_of_contDiff`).
+Tested against $`\varphi`, both sides depend continuously on $`F \in L^2(a, b; L^2)`: the solution
+by the energy estimate {name}`TauCeti.IsLinearStokesSolution.norm_add_sqrt_le` for the difference of
+two solutions, and the Oseen term by the energy identity above. Forces that are simple in time with
+$`C^1` compactly supported values are dense
+({name}`MeasureTheory.MemLp.exists_contDiff_sum_fderiv_eLpNorm_sub_le`). For such a force,
+$`\operatorname{div}(F) = g` is an integrable function of time with values in $`L^2` that represents
+the functional $`\operatorname{div}(F)`
+({name}`TauCeti.SolenoidalW1p.divergenceL_apply_eq_inner_of_contDiff`), so the solution is also the
+weak solution with the force $`f + g` and no matrix forcing, Duhamel's formula for $`F = 0` applies,
+and $`S_{\nu}(\tau) \mathbb{P} g = O_{\nu\tau} \star F`
+({name}`TauCeti.oseenConvolutionL_eq_lerayProjection_heatSemigroup_of_contDiff`).
 
 ## References
 
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787, §2.1
   (the Oseen kernel and Duhamel's formula for the Stokes system).
-* T. Tao, *254A, Notes 1: Local well-posedness of the Navier–Stokes equations*, 2018, Exercise 27
-  (the energy estimate for the heat equation with a forcing `div F`).
+* T. Tao, _254A, Notes 1: Local well-posedness of the Navier–Stokes equations_, 2018, Exercise 27
+  (the energy estimate for the heat equation with a forcing $`\operatorname{div}(F)`).
 -/
 
 public section
@@ -87,10 +95,11 @@ open scoped ENNReal NNReal InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The pointwise bound for the Oseen term.** For `τ > 0`, a matrix field `G ∈ L²`, a solenoidal
-`φ ∈ L²_σ` and a weak derivative `D ∈ L²` of `e^{τΔ} φ`, `|⟪O_τ ⋆ G, φ⟫| ≤ d ‖G‖₂ ‖D‖₂`, with
-pointwise operator norms for `G` and Hilbert–Schmidt norms for `D`, where `d` is the dimension of
-`E`. -/
+/-- *The pointwise bound for the Oseen term.* For $`\tau > 0`, a matrix field $`G \in L^2`, a
+solenoidal $`\varphi \in L^2_{\sigma}` and a weak derivative $`D \in L^2` of
+$`e^{\tau\Delta} \varphi`, $`|\langle O_{\tau} \star G, \varphi \rangle| \le d \|G\|_2 \|D\|_2`,
+with pointwise operator norms for {lean}`G` and Hilbert–Schmidt norms for {lean}`D`, where $`d` is
+the dimension of {lean}`E`. -/
 private theorem enorm_inner_oseenConvolutionL_le {τ : ℝ≥0} (hτ : τ ≠ 0)
     (G : Lp (E →L[ℝ] E) 2 (volume : Measure E)) {φ : Lp E 2 (volume : Measure E)}
     (hφ : φ ∈ solenoidalLp E 2 volume) {D : E → E →L[ℝ] E} (hD : MemLp D 2 volume)
@@ -122,11 +131,13 @@ private theorem enorm_inner_oseenConvolutionL_le {τ : ℝ≥0} (hτ : τ ≠ 0)
           (Lp.aestronglyMeasurable _) hD.aestronglyMeasurable (.of_forall fun x ↦ hHS _ _)
     _ ≤ _ := mul_le_mul_right hDN _
 
-/-- **The energy bound for the Oseen term of Duhamel's formula.** For `ν > 0`, a solenoidal
-`φ ∈ L²_σ`, a family `H` of matrix fields in `L²` and a set `s₀ ⊆ (-∞, t)`,
-`∫_{s₀} |⟪O_{ν(t-s)} ⋆ H(s), φ⟫| ds ≤ d (k ∫_{s₀} ‖H‖² + k⁻¹ ‖φ‖² / (2ν))` for every
-`0 < k < ∞`, where `d` is the dimension of `E`. The second term is the energy identity
-`∫₀^∞ ‖∇S_ν(τ) φ‖₂² dτ = ‖φ‖₂² / (2ν)` of the Stokes semigroup. -/
+/-- *The energy bound for the Oseen term of Duhamel's formula.* For $`\nu > 0`, a solenoidal
+$`\varphi \in L^2_{\sigma}`, a family {lean}`H` of matrix fields in $`L^2` and a set
+$`s_0 \subseteq (-\infty, t)`,
+$`\int_{s_0} |\langle O_{\nu(t-s)} \star H(s), \varphi \rangle| \, ds \le d \left(k \int_{s_0} \|H\|^2 + k^{-1} \|\varphi\|^2 / (2\nu)\right)`
+for every $`0 < k < \infty`, where $`d` is the dimension of {lean}`E`. The second term is the energy
+identity $`\int_0^\infty \|\nabla S_{\nu}(\tau) \varphi\|_2^2 \, d\tau = \|\varphi\|_2^2 / (2\nu)`
+of the Stokes semigroup. -/
 private theorem lintegral_enorm_inner_oseenConvolutionL_le [Nontrivial E] {ν : ℝ≥0} (hν : ν ≠ 0)
     (φ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule) (t : ℝ)
     {H : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)} {s₀ : Set ℝ} (hs₀ : s₀ ⊆ Iio t)
@@ -182,8 +193,9 @@ private theorem lintegral_enorm_inner_oseenConvolutionL_le [Nontrivial E] {ν : 
           lintegral_const_mul' _ _ hk', lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 hk)]
     _ ≤ _ := by gcongr
 
-/-- **The Oseen term of Duhamel's formula is integrable.** For `ν > 0`, a solenoidal `φ ∈ L²_σ` and
-`H ∈ L²(a, t; L²)`, the function `s ↦ ⟪O_{ν(t-s)} ⋆ H(s), φ⟫` is integrable on `(a, t]`. -/
+/-- *The Oseen term of Duhamel's formula is integrable.* For $`\nu > 0`, a solenoidal
+$`\varphi \in L^2_{\sigma}` and $`H \in L^2(a, t; L^2)`, the function
+$`s \mapsto \langle O_{\nu(t-s)} \star H(s), \varphi \rangle` is integrable on $`(a, t]`. -/
 theorem integrableOn_inner_oseenConvolutionL {ν : ℝ≥0} (hν : ν ≠ 0)
     (φ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule) {a t : ℝ}
     {H : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)} (hH : MemLp H 2 (volume.restrict (Ioo a t))) :
@@ -219,11 +231,12 @@ theorem integrableOn_inner_oseenConvolutionL {ν : ℝ≥0} (hν : ν ≠ 0)
   have : ‖φ‖ₑ ≠ ⊤ := eNorm_ne_top
   finiteness
 
-/-- **Duhamel's formula for a smooth divergence force.** Let `F` take `C¹` compactly supported
-values whose divergences form `g ∈ L¹(a, b; L²)`. The continuous representative `w` of a weak
-solution of the linear Stokes system with force `f + g` and no matrix forcing then satisfies the
-Duhamel formula with the Oseen term `∫ ⟪O_{ν(t-s)} ⋆ F(s), φ⟫ ds` in place of
-`∫ S(t - s) ℙ g(s) ds`, tested against every `φ ∈ L²_σ`. -/
+/-- *Duhamel's formula for a smooth divergence force.* Let {lean}`F` take $`C^1` compactly supported
+values whose divergences form $`g \in L^1(a, b; L^2)`. The continuous representative {lean}`w` of a
+weak solution of the linear Stokes system with force $`f + g` and no matrix forcing then satisfies
+the Duhamel formula with the Oseen term
+$`\int \langle O_{\nu(t-s)} \star F(s), \varphi \rangle \, ds` in place of
+$`\int S(t - s) \mathbb{P} g(s) \, ds`, tested against every $`\varphi \in L^2_{\sigma}`. -/
 private theorem inner_eq_of_contDiff {ν : ℝ≥0} (hν : ν ≠ 0) {a b t : ℝ} (ht : t ∈ Icc a b)
     {f g : ℝ → Lp E 2 (volume : Measure E)} {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}
     (hf : IntegrableOn f (Ioo a b)) (hg : IntegrableOn g (Ioo a b))
@@ -262,8 +275,8 @@ private theorem inner_eq_of_contDiff {ν : ℝ≥0} (hν : ν ≠ 0) {a b t : �
     ← oseenConvolutionL_eq_lerayProjection_heatSemigroup_of_contDiff hτ' hG _ hFG hgG,
     NNReal.coe_mul, Real.coe_toNNReal _ (sub_nonneg.2 hs.2.le)]
 
-/-- `∫ₐᵗ ∫ ‖H(r)‖²_HS ≤ d ‖H‖²_{L²(a, b; L²)}` for `t ∈ [a, b]`, where `d` is the dimension of `E`
-and the norm on the right uses pointwise operator norms. -/
+/-- $`\int_a^t \int \|H(r)\|_{\mathrm{HS}}^2 \le d \|H\|_{L^2(a, b; L^2)}^2` for $`t \in [a, b]`,
+where $`d` is the dimension of {lean}`E` and the norm on the right uses pointwise operator norms. -/
 private theorem intervalIntegral_integral_sq_hilbertSchmidtNorm_le {a b t : ℝ} (ht : t ∈ Icc a b)
     {H : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)} (hH : MemLp H 2 (volume.restrict (Ioo a b))) :
     ∫ r in a..t, ∫ x, (H r x).hilbertSchmidtNorm ^ 2 ≤
@@ -291,9 +304,9 @@ private theorem intervalIntegral_integral_sq_hilbertSchmidtNorm_le {a b t : ℝ}
           hH.eLpNorm_two_eq_ofReal_sqrt_integral, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
           Real.sq_sqrt (integral_nonneg fun r ↦ by positivity)]
 
-/-- Weak solutions of the linear Stokes system for the forces `(f, F)` and `(f, F')` whose
-continuous representatives agree at `a` differ at every `t ∈ [a, b]` by at most
-`3 √(d / ν) ‖F - F'‖_{L²(a, b; L²)}`, where `d` is the dimension of `E`. -/
+/-- Weak solutions of the linear Stokes system for the forces $`(f, F)` and $`(f, F')` whose
+continuous representatives agree at {lean}`a` differ at every $`t \in [a, b]` by at most
+$`3 \sqrt{d / \nu} \, \|F - F'\|_{L^2(a, b; L^2)}`, where $`d` is the dimension of {lean}`E`. -/
 private theorem norm_sub_le_of_isLinearStokesSolution {ν : ℝ} (hν : 0 < ν) {a b t : ℝ}
     (ht : t ∈ Icc a b) {f : ℝ → Lp E 2 (volume : Measure E)}
     {F F' : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}
@@ -324,8 +337,9 @@ private theorem norm_sub_le_of_isLinearStokesSolution {ν : ℝ} (hν : 0 < ν) 
         linarith
     _ ≤ _ := by gcongr
 
-/-- The Oseen term is small for small forces: `|∫ₐᵗ ⟪O_{ν(t-s)} ⋆ H(s), φ⟫ ds| ≤
-d δ (1 + ‖φ‖² / (2ν))` when `‖H‖_{L²(a, b; L²)} ≤ δ`, where `d` is the dimension of `E`. -/
+/-- The Oseen term is small for small forces:
+$`\left|\int_a^t \langle O_{\nu(t-s)} \star H(s), \varphi \rangle \, ds\right| \le d \delta \left(1 + \|\varphi\|^2 / (2\nu)\right)`
+when $`\|H\|_{L^2(a, b; L^2)} \le \delta`, where $`d` is the dimension of {lean}`E`. -/
 private theorem abs_integral_inner_oseenConvolutionL_le [Nontrivial E] {ν : ℝ≥0} (hν : ν ≠ 0)
     (φ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule) {a b t : ℝ} (ht : t ∈ Icc a b)
     {H : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)} (hH : MemLp H 2 (volume.restrict (Ioo a b)))
@@ -356,11 +370,11 @@ private theorem abs_integral_inner_oseenConvolutionL_le [Nontrivial E] {ν : ℝ
     ENNReal.ofReal_natCast, ENNReal.ofReal_one, ofReal_norm]
   ring
 
-/-- **The error of a smooth approximation.** Under the hypotheses of
-`TauCeti.IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`, the
-difference of the two sides of Duhamel's formula is at most `δ K` for every `δ > 0`, with `K`
-independent of `δ`: approximate `F` within `δ` by a smooth force `F'`, for which the formula holds,
-and bound the changes of both sides. -/
+/-- *The error of a smooth approximation.* Under the hypotheses of
+{forward}`TauCeti.IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`,
+the difference of the two sides of Duhamel's formula is at most $`\delta K` for every $`\delta > 0`,
+with $`K` independent of {lean}`δ`: approximate {lean}`F` within {lean}`δ` by a smooth force $`F'`,
+for which the formula holds, and bound the changes of both sides. -/
 private theorem abs_inner_sub_inner_sub_integral_le [Nontrivial E] {ν : ℝ≥0} (hν : ν ≠ 0)
     {a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
     {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}
@@ -430,20 +444,23 @@ private theorem abs_inner_sub_inner_sub_integral_le [Nontrivial E] {ν : ℝ≥0
         exact hB.trans (by gcongr)
     _ = _ := by ring
 
-/-- **Duhamel's formula for the linear Stokes system with a divergence force.** Let `ν > 0`,
-`f ∈ L¹(a, b; L²(E; E))` and `F ∈ L²(a, b; L²)` a matrix field. The continuous representative `w`
-of a weak solution of `∂ₜu - νΔu + ∇p = f + div F`, `div u = 0` on `(a, b)` satisfies, for every
-`t ∈ [a, b]` and every solenoidal `φ ∈ L²_σ(E)`,
+/-- *Duhamel's formula for the linear Stokes system with a divergence force.* Let $`\nu > 0`,
+$`f \in L^1(a, b; L^2(E; E))` and $`F \in L^2(a, b; L^2)` a matrix field. The continuous
+representative {lean}`w` of a weak solution of
+$`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)`, $`\operatorname{div}(u) = 0`
+on $`(a, b)` satisfies, for every $`t \in [a, b]` and every solenoidal
+$`\varphi \in L^2_{\sigma}(E)`,
 
-`⟪w t, φ⟫ = ⟪S_ν(t - a) (w a) + ∫_{(a,t]} S_ν(t - s) ℙf(s) ds, φ⟫ +
-  ∫_{(a,t]} ⟪O_{ν(t-s)} ⋆ F(s), φ⟫ ds`,
+$`\langle w(t), \varphi \rangle = \left\langle S_{\nu}(t - a) w(a) + \int_{(a,t]} S_{\nu}(t - s) \mathbb{P} f(s) \, ds, \varphi \right\rangle + \int_{(a,t]} \langle O_{\nu(t-s)} \star F(s), \varphi \rangle \, ds`,
 
-where `S_ν` is the Stokes semigroup and `O_τ ⋆ ·` (`TauCeti.oseenConvolutionL`) is the operator
-`e^{τΔ} ℙ div`. So the solution is given by Duhamel's formula
-`u(t) = S_ν(t - a) u(a) + ∫ₐᵗ S_ν(t - s) ℙ(f + div F)(s) ds`, with the contribution of `div F`
-taken in the weak sense: the scalar integral converges absolutely, while the operators
-`O_{ν(t-s)} ⋆ ·` have norms of order `(t - s)^{-1/2}`, which are not square integrable, so
-`∫ O_{ν(t-s)} ⋆ F(s) ds` need not converge as a Bochner integral in `L²`. -/
+where $`S_{\nu}` is the Stokes semigroup and $`O_{\tau} \star \cdot`
+({name}`TauCeti.oseenConvolutionL`) is the operator $`e^{\tau\Delta} \mathbb{P} \operatorname{div}`.
+So the solution is given by Duhamel's formula
+$`u(t) = S_{\nu}(t - a) u(a) + \int_a^t S_{\nu}(t - s) \mathbb{P}(f + \operatorname{div} F)(s) \, ds`,
+with the contribution of $`\operatorname{div}(F)` taken in the weak sense: the scalar integral
+converges absolutely, while the operators $`O_{\nu(t-s)} \star \cdot` have norms of order
+$`(t - s)^{-1/2}`, which are not square integrable, so $`\int O_{\nu(t-s)} \star F(s) \, ds` need
+not converge as a Bochner integral in $`L^2`. -/
 theorem IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL {ν : ℝ≥0}
     (hν : ν ≠ 0) {a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
     {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}
@@ -478,13 +495,15 @@ theorem IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenCon
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)] at h1
   nlinarith [abs_pos.2 hne, hK]
 
-/-- **Duhamel's formula in `L²`.** Under the hypotheses of
-`TauCeti.IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`, if
-the Oseen term `s ↦ O_{ν(t-s)} ⋆ F(s)` is integrable on `(a, t]` as an `L²`-valued function, then
+/-- *Duhamel's formula in $`L^2`.* Under the hypotheses of
+{name}`TauCeti.IsLinearStokesSolution.inner_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL`,
+if the Oseen term $`s \mapsto O_{\nu(t-s)} \star F(s)` is integrable on $`(a, t]` as an
+$`L^2`-valued function, then
 
-`w t = S_ν(t - a) (w a) + ∫_{(a,t]} S_ν(t - s) ℙf(s) ds + ∫_{(a,t]} O_{ν(t-s)} ⋆ F(s) ds`
+$`w(t) = S_{\nu}(t - a) w(a) + \int_{(a,t]} S_{\nu}(t - s) \mathbb{P} f(s) \, ds + \int_{(a,t]} O_{\nu(t-s)} \star F(s) \, ds`
 
-in `L²`, where `S_ν` is the Stokes semigroup and `O_τ ⋆ ·` is the operator `e^{τΔ} ℙ div`. -/
+in $`L^2`, where $`S_{\nu}` is the Stokes semigroup and $`O_{\tau} \star \cdot` is the operator
+$`e^{\tau\Delta} \mathbb{P} \operatorname{div}`. -/
 theorem IsLinearStokesSolution.coe_eq_stokesSemigroup_add_setIntegral_oseenConvolutionL
     {ν : ℝ≥0} (hν : ν ≠ 0) {a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
     {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}

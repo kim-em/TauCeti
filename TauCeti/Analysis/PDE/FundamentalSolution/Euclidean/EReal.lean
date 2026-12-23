@@ -9,40 +9,47 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extended-real fundamental solution of `-Δ` on `ℝⁿ`
+# The extended-real fundamental solution of $`-\Delta` on $`\mathbb{R}^n`
 
-This file defines the fundamental solution `Φ = TauCeti.fundamentalSolution n` of `-Δ` on
-`EuclideanSpace ℝ (Fin n)` as an `EReal`-valued function in every dimension: it is `⊤` at the
-origin, the Newtonian kernel `TauCeti.newtonianKernel n` elsewhere for `n ≠ 2`, and
-`-(2π)⁻¹ log ‖x‖` elsewhere for `n = 2`. This is the form of `Φ` used in potential theory, for
-harmonic minorants, Green functions and Newtonian potentials.
+This file defines the fundamental solution $`\Phi` = {forward_lean}`TauCeti.fundamentalSolution n`
+of $`-\Delta` on {forward_lean}`EuclideanSpace ℝ (Fin n)` as an {name}`EReal`-valued function in
+every dimension: it is {lean}`(⊤ : EReal)` at the origin, the Newtonian kernel
+{forward_lean}`TauCeti.newtonianKernel n` elsewhere for $`n \ne 2`, and $`-(2\pi)^{-1} \log \|x\|`
+elsewhere for $`n = 2`. This is the form of $`\Phi` used in potential theory, for harmonic
+minorants, Green functions and Newtonian potentials.
 
 ## Main definitions
 
-* `TauCeti.fundamentalSolution n`: the fundamental solution of `-Δ`, valued in `EReal`.
-* `TauCeti.fundamentalSolutionKernel n`: the real kernel `Φ` agrees with off the origin.
+* {forward_lean}`TauCeti.fundamentalSolution n`: the fundamental solution of $`-\Delta`, valued in
+  {name}`EReal`.
+* {forward_lean}`TauCeti.fundamentalSolutionKernel n`: the real kernel $`\Phi` agrees with off the
+  origin.
 
 ## Main statements
 
-* `TauCeti.fundamentalSolution_zero`: `Φ(0) = ⊤`.
-* `TauCeti.fundamentalSolution_of_ne_zero`, `TauCeti.fundamentalSolution_two_of_ne_zero`: the
-  values away from the origin.
-* `TauCeti.fundamentalSolution_eq_coe_fundamentalSolutionKernel`: away from the origin `Φ` is
-  its real kernel.
-* `TauCeti.antitoneOn_neg_inv_two_pi_mul_log`: the planar kernel `-(2π)⁻¹ log r` decreases in
-  the radius `r > 0`.
-* `TauCeti.exists_coe_le_fundamentalSolution_of_isBounded`: in every dimension, `Φ` has a real
-  lower bound on each bounded set. This is what makes bounded open sets Greenian, the constant
-  being a harmonic minorant.
-* `TauCeti.continuous_fundamentalSolution`: for `n ≥ 2`, `Φ` is continuous into `EReal`, since it
-  tends to `⊤ = Φ(0)` at the origin. In dimension one the value `⊤` at the origin is not even
-  lower semicontinuous, the Newtonian kernel `-|x| / 2` being bounded near `0`.
+* {forward}`TauCeti.fundamentalSolution_zero`: $`\Phi(0) = \top`.
+* {forward}`TauCeti.fundamentalSolution_of_ne_zero`,
+  {forward}`TauCeti.fundamentalSolution_two_of_ne_zero`: the values away from the origin.
+* {forward}`TauCeti.fundamentalSolution_eq_coe_fundamentalSolutionKernel`: away from the origin
+  $`\Phi` is its real kernel.
+* {forward}`TauCeti.antitoneOn_neg_inv_two_pi_mul_log`: the planar kernel $`-(2\pi)^{-1} \log r`
+  decreases in the radius $`r > 0`.
+* {forward}`TauCeti.exists_coe_le_fundamentalSolution_of_isBounded`: in every dimension, $`\Phi` has
+  a real lower bound on each bounded set. This is what makes bounded open sets Greenian, the
+  constant being a harmonic minorant.
+* {forward}`TauCeti.continuous_fundamentalSolution`: for $`n \ge 2`, $`\Phi` is continuous into
+  {name}`EReal`, since it tends to $`\top = \Phi(0)` at the origin. In dimension one the value
+  {lean}`(⊤ : EReal)` at the origin is not even lower semicontinuous, the Newtonian kernel
+  $`-|x| / 2` being bounded near $`0`.
 
 ## References
 
-* D. H. Armitage and S. J. Gardiner, *Classical Potential Theory*, Springer Monographs in
+* D. H. Armitage and S. J. Gardiner, _Classical Potential Theory_, Springer Monographs in
   Mathematics, Springer, 2001, Section 3.1.
 -/
 
@@ -54,14 +61,15 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The fundamental solution of `-Δ` on `ℝⁿ`: `⊤` at the origin, `newtonianKernel n` elsewhere
-for `n ≠ 2`, and `-(2π)⁻¹ log ‖x‖` elsewhere for `n = 2`. -/
+/-- The fundamental solution of $`-\Delta` on $`\mathbb{R}^n`: {lean}`(⊤ : EReal)` at the origin,
+{lean}`newtonianKernel n` elsewhere for $`n \ne 2`, and $`-(2\pi)^{-1} \log \|x\|` elsewhere for
+$`n = 2`. -/
 def fundamentalSolution (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) : EReal :=
   if x = 0 then ⊤
   else if n = 2 then ((-(2 * Real.pi)⁻¹ * Real.log ‖x‖ : ℝ) : EReal)
   else (newtonianKernel n x : EReal)
 
-/-- Unfolding `TauCeti.fundamentalSolution`. -/
+/-- Unfolding {name}`TauCeti.fundamentalSolution`. -/
 theorem fundamentalSolution_def (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) :
     fundamentalSolution n x =
       if x = 0 then ⊤
@@ -69,7 +77,7 @@ theorem fundamentalSolution_def (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) :
       else (newtonianKernel n x : EReal) :=
   (rfl)
 
-/-- The fundamental solution is `⊤` at the origin. -/
+/-- The fundamental solution is {lean}`(⊤ : EReal)` at the origin. -/
 @[simp]
 theorem fundamentalSolution_zero (n : ℕ) : fundamentalSolution n 0 = ⊤ := by
   simp [fundamentalSolution_def]
@@ -80,19 +88,19 @@ theorem fundamentalSolution_of_ne_zero (hn : n ≠ 2) {x : EuclideanSpace ℝ (F
     fundamentalSolution n x = newtonianKernel n x := by
   simp [fundamentalSolution_def, hx, hn]
 
-/-- Away from the origin in the plane, the fundamental solution is `-(2π)⁻¹ log ‖x‖`. -/
+/-- Away from the origin in the plane, the fundamental solution is $`-(2\pi)^{-1} \log \|x\|`. -/
 theorem fundamentalSolution_two_of_ne_zero {x : EuclideanSpace ℝ (Fin 2)} (hx : x ≠ 0) :
     fundamentalSolution 2 x = ((-(2 * Real.pi)⁻¹ * Real.log ‖x‖ : ℝ) : EReal) := by
   simp [fundamentalSolution_def, hx]
 
-/-- The real kernel of the fundamental solution: `-(2π)⁻¹ log ‖x‖` for `n = 2` and
-`newtonianKernel n x` otherwise. It agrees with `TauCeti.fundamentalSolution n` away from the
-origin (`TauCeti.fundamentalSolution_eq_coe_fundamentalSolutionKernel`), where `Φ` takes the value
-`⊤` instead. -/
+/-- The real kernel of the fundamental solution: $`-(2\pi)^{-1} \log \|x\|` for $`n = 2` and
+{lean}`newtonianKernel n x` otherwise. It agrees with {lean}`TauCeti.fundamentalSolution n` away
+from the origin ({forward}`TauCeti.fundamentalSolution_eq_coe_fundamentalSolutionKernel`), where
+$`\Phi` takes the value {lean}`(⊤ : EReal)` instead. -/
 def fundamentalSolutionKernel (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   if n = 2 then -(2 * Real.pi)⁻¹ * Real.log ‖x‖ else newtonianKernel n x
 
-/-- Unfolding `TauCeti.fundamentalSolutionKernel`. -/
+/-- Unfolding {name}`TauCeti.fundamentalSolutionKernel`. -/
 theorem fundamentalSolutionKernel_def (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) :
     fundamentalSolutionKernel n x =
       if n = 2 then -(2 * Real.pi)⁻¹ * Real.log ‖x‖ else newtonianKernel n x :=
@@ -110,20 +118,20 @@ theorem fundamentalSolution_eq_coe_fundamentalSolutionKernel {x : EuclideanSpace
   rw [fundamentalSolution_def, fundamentalSolutionKernel]
   split_ifs <;> first | rfl | contradiction
 
-/-- The kernel `y ↦ k(x - y)` is symmetric in `x` and `y`. -/
+/-- The kernel $`y \mapsto k(x - y)` is symmetric in {lean}`x` and $`y`. -/
 theorem fundamentalSolutionKernel_sub_comm (n : ℕ) (x a : EuclideanSpace ℝ (Fin n)) :
     fundamentalSolutionKernel n (x - a) = fundamentalSolutionKernel n (a - x) := by
   rw [fundamentalSolutionKernel, fundamentalSolutionKernel, norm_sub_rev,
     newtonianKernel_sub_comm n x a]
 
-/-- The planar kernel `r ↦ -(2π)⁻¹ log r` is antitone on `(0, ∞)`. -/
+/-- The planar kernel $`r \mapsto -(2\pi)^{-1} \log r` is antitone on $`(0, \infty)`. -/
 theorem antitoneOn_neg_inv_two_pi_mul_log :
     AntitoneOn (fun r : ℝ ↦ -(2 * Real.pi)⁻¹ * Real.log r) (Set.Ioi 0) :=
   fun _ hr _ _ hrs ↦ mul_le_mul_of_nonpos_left (Real.log_le_log hr hrs)
     (neg_nonpos.2 (by positivity))
 
-/-- **The fundamental solution is bounded below on bounded sets**, in every dimension: on a bounded
-set `s` there is a real `c` with `c ≤ Φ(v)` for all `v ∈ s`. -/
+/-- *The fundamental solution is bounded below on bounded sets*, in every dimension: on a bounded
+set {lean}`s` there is a real $`c` with $`c \le \Phi(v)` for all $`v \in s`. -/
 theorem exists_coe_le_fundamentalSolution_of_isBounded {s : Set (EuclideanSpace ℝ (Fin n))}
     (hs : Bornology.IsBounded s) : ∃ c : ℝ, ∀ v ∈ s, (c : EReal) ≤ fundamentalSolution n v := by
   -- For `n ≥ 3` the kernel is positive, for `n = 2` it decreases in `‖v‖`, and for `n ≤ 1` its
@@ -157,8 +165,8 @@ theorem exists_coe_le_fundamentalSolution_of_isBounded {s : Set (EuclideanSpace 
     (Real.rpow_le_rpow (norm_nonneg v) (hvR v hv) (by linarith)) hk)
 
 open Filter Topology in
-/-- **The fundamental solution is continuous** as an `EReal`-valued function for `n ≥ 2`: it is a
-continuous real function off the origin and tends to `⊤ = Φ(0)` there. -/
+/-- *The fundamental solution is continuous* as an {name}`EReal`-valued function for $`n \ge 2`: it
+is a continuous real function off the origin and tends to $`\top = \Phi(0)` there. -/
 theorem continuous_fundamentalSolution (hn : 2 ≤ n) : Continuous (fundamentalSolution n) := by
   -- Off the origin `Φ` is its real kernel, continuous there and tending to `+∞` at the origin.
   have hkc : ∀ v, v ≠ 0 → ContinuousAt (fundamentalSolutionKernel n) v := fun v hv ↦ by

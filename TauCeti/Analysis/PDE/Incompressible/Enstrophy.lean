@@ -16,97 +16,111 @@ import TauCeti.Analysis.PDE.Incompressible.StokesSemigroup
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.HessianEnergy
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.RestrictIoo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The enstrophy of strong solutions
 
-Let `E` be a real inner product space of dimension two or three with Lebesgue measure and let
-`ν > 0`. This file proves the `H¹` energy identity of a strong solution `u` of the Navier–Stokes
-equations with no force and initial value in `H¹_σ(E)`, in dimensions three and two. In dimension
-three it reads
+Let $`E` be a real inner product space of dimension two or three with Lebesgue measure and let
+$`\nu > 0`. This file proves the $`H^1` energy identity of a strong solution $`u` of the
+Navier–Stokes equations with no force and initial value in $`H^1_{\sigma}(E)`, in dimensions three
+and two. In dimension three it reads
 
-`‖∇u(t)‖₂² + 2ν ∫ₛᵗ ‖Δu‖₂² = ‖∇u(s)‖₂² + 2 ∫ₛᵗ ∫ ⟪(u · ∇) u, Δu⟫`,
+$`\|\nabla u(t)\|_2^2 + 2\nu \int_s^t \|\Delta u\|_2^2 = \|\nabla u(s)\|_2^2 + 2 \int_s^t \int \langle (u \cdot \nabla) u, \Delta u \rangle`,
 
-(`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq`), and
-with it the differential inequality for the enstrophy `y = ‖∇u‖₂²`,
+({forward}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq`),
+and with it the differential inequality for the enstrophy $`y = \|\nabla u\|_2^2`,
 
-`d/dt y + ν ‖Δu‖₂² ≤ C ν⁻³ y³`, `C = 162 c⁶`,
+$`\frac{d}{dt} y + \nu \|\Delta u\|_2^2 \le C \nu^{-3} y^3`, $`C = 162 c^6`,
 
 in integrated form
-(`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_le`),
-where `c = TauCeti.sobolevConst 3 2` is the constant of Sobolev's inequality `‖u‖₆ ≤ c ‖∇u‖₂`. Here
-`‖∇u‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal, with pointwise Hilbert–Schmidt
-norms, and the solution is taken in its representative continuous with values in `H¹_σ(E)`. We
-write `‖Du‖₂` for the norm in `L²` of the weak derivative `TauCeti.SolenoidalW1p.weakFDerivL` with
-pointwise operator norms; `‖Du‖₂² ≤ ‖∇u‖₂²`
-(`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`).
+({forward}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_le`),
+where {forward_lean}`c = TauCeti.sobolevConst 3 2` is the constant of Sobolev's inequality
+$`\|u\|_6 \le c \|\nabla u\|_2`. Here $`\|\nabla u\|_2^2` is
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal, with pointwise Hilbert–Schmidt norms,
+and the solution is taken in its representative continuous with values in $`H^1_{\sigma}(E)`. We
+write $`\|Du\|_2` for the norm in $`L^2` of the weak derivative
+{name}`TauCeti.SolenoidalW1p.weakFDerivL` with pointwise operator norms;
+$`\|Du\|_2^2 \le \|\nabla u\|_2^2`
+({name}`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`).
 
-In dimension two the convective term is orthogonal to the Laplacian, `∫ ⟪(u · ∇) u, Δu⟫ = 0`, and
-the identity becomes
+In dimension two the convective term is orthogonal to the Laplacian,
+$`\int \langle (u \cdot \nabla) u, \Delta u \rangle = 0`, and the identity becomes
 
-`‖∇u(t)‖₂² + 2ν ∫ₛᵗ ‖Δu‖₂² = ‖∇u(s)‖₂²`
+$`\|\nabla u(t)\|_2^2 + 2\nu \int_s^t \|\Delta u\|_2^2 = \|\nabla u(s)\|_2^2`
 
-(`exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two`, in the namespace
-`TauCeti.IsNavierStokesStrongSolution`). In the plane `‖∇u‖₂` is the `L²` norm of the scalar
-vorticity (`TauCeti.SolenoidalW1p.integral_sq_hilbertSchmidtNorm_weakFDeriv_eq_integral_sq`), so
-the enstrophy decreases. With the energy equality
-`2ν ∫ₐᵗ ‖∇u‖₂² ≤ ‖u(a)‖₂²` it gives the decay `‖∇u(t)‖₂² ≤ ‖u(a)‖₂² / (2ν (t - a))`
-(`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`).
+({forward (full := TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two)}`exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two`,
+in the namespace {name}`TauCeti.IsNavierStokesStrongSolution`). In the plane $`\|\nabla u\|_2` is
+the $`L^2` norm of the scalar vorticity
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.GradientEnergy")}`TauCeti.SolenoidalW1p.integral_sq_hilbertSchmidtNorm_weakFDeriv_eq_integral_sq`),
+so the enstrophy decreases. With the energy equality
+$`2\nu \int_a^t \|\nabla u\|_2^2 \le \|u(a)\|_2^2` it gives the decay
+$`\|\nabla u(t)\|_2^2 \le \|u(a)\|_2^2 / (2\nu (t - a))`
+({forward}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`).
 
 ## The argument
 
-A field `u ∈ H¹_σ(E)` whose weak Laplacian `L` lies in `L²` satisfies `∫ ⟪∇u, ∇v⟫ = -⟪L, v⟫` for
-every `v ∈ H¹_σ(E)` (`TauCeti.SolenoidalW1p.gradientForm_eq_neg_inner_of_mem_graph`). Such a field
-has a Hessian `V ∈ L²` whose trace is `L`
-(`TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`).
+A field $`u \in H^1_{\sigma}(E)` whose weak Laplacian $`L` lies in $`L^2` satisfies
+$`\int \langle \nabla u, \nabla v \rangle = -\langle L, v \rangle` for every
+$`v \in H^1_{\sigma}(E)` ({name}`TauCeti.SolenoidalW1p.gradientForm_eq_neg_inner_of_mem_graph`).
+Such a field has a Hessian $`V \in L^2` whose trace is $`L`
+({name}`TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`).
 
-In dimension three the convective term `(u · ∇) u` of a strong solution then lies in `L²` with
-`‖(u · ∇) u‖₂² ≤ 9 c³ ‖Du‖₂³ ‖Δu‖₂` (`TauCeti.eLpNorm_apply_le_of_finrank_eq_three`), so in
-`L²(a, b; L²)`. Its Leray projection is measurable in time because the Gelfand embedding of
-`L²_σ(E)` into the dual of `H¹_σ(E)` is a measurable embedding, and its image there is the
-convective form `B(u, u)`. So `u` solves the linear Stokes system with the force `-ℙ (u · ∇) u`,
-and maximal regularity (`TauCeti.IsLinearStokesSolution.exists_memLp_hasWeakLineDerivOn`) gives the
-second energy identity `ν ‖∇u(t)‖₂² - ν ‖∇u(s)‖₂² = 2 ∫ₛᵗ ⟪ℙf - ∂ₜu, ∂ₜu⟫` with
-`∂ₜu = νΔu + ℙf`, which is the `H¹` energy identity. The convective term against the Laplacian is
-absorbed into the dissipation by `TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three`.
+In dimension three the convective term $`(u \cdot \nabla) u` of a strong solution then lies in
+$`L^2` with $`\|(u \cdot \nabla) u\|_2^2 \le 9 c^3 \|Du\|_2^3 \|\Delta u\|_2`
+({name}`TauCeti.eLpNorm_apply_le_of_finrank_eq_three`), so in $`L^2(a, b; L^2)`. Its Leray
+projection is measurable in time because the Gelfand embedding of $`L^2_{\sigma}(E)` into the dual
+of $`H^1_{\sigma}(E)` is a measurable embedding, and its image there is the convective form
+$`B(u, u)`. So $`u` solves the linear Stokes system with the force
+$`-\mathbb{P} (u \cdot \nabla) u`, and maximal regularity
+({name}`TauCeti.IsLinearStokesSolution.exists_memLp_hasWeakLineDerivOn`) gives the second energy
+identity
+$`\nu \|\nabla u(t)\|_2^2 - \nu \|\nabla u(s)\|_2^2 = 2 \int_s^t \langle \mathbb{P} f - \partial_t u, \partial_t u \rangle`
+with $`\partial_t u = \nu \Delta u + \mathbb{P} f`, which is the $`H^1` energy identity. The
+convective term against the Laplacian is absorbed into the dissipation by
+{name}`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three`.
 
-In dimension two the same argument applies, with `‖(u · ∇) u‖₂² ≤ 4 ‖u‖₂ ‖Du‖₂² ‖Δu‖₂` from
-Ladyzhenskaya's inequality (`TauCeti.eLpNorm_apply_sq_le_of_finrank_eq_two`), and the convective
-term against the Laplacian vanishes
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two`).
+In dimension two the same argument applies, with
+$`\|(u \cdot \nabla) u\|_2^2 \le 4 \|u\|_2 \|Du\|_2^2 \|\Delta u\|_2` from Ladyzhenskaya's
+inequality ({name}`TauCeti.eLpNorm_apply_sq_le_of_finrank_eq_two`), and the convective term against
+the Laplacian vanishes
+({name}`TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two`).
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.memLp_apply_and_sq_le_of_mem_graph`: in dimension three, the convective
-  term of a field of `H¹_σ(E)` with Laplacian `L ∈ L²` lies in `L²`, with
-  `‖(u · ∇) u‖₂² ≤ 9 c³ ‖Du‖₂³ ‖L‖₂`.
-* `TauCeti.SolenoidalW1p.two_mul_integral_inner_le_of_mem_graph`: in dimension three,
-  `2 ∫ ⟪(u · ∇) u, Δu⟫ ≤ ν ‖Δu‖₂² + 162 c⁶ ν⁻³ ‖Du‖₂⁶`.
-* `TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq`: the
-  `H¹` energy identity of strong solutions in dimension three.
-* `TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_le`: in
-  dimension three, the differential inequality `d/dt ‖∇u‖₂² + ν ‖Δu‖₂² ≤ 162 c⁶ ν⁻³ ‖∇u‖₂⁶`,
+* {forward}`TauCeti.SolenoidalW1p.memLp_apply_and_sq_le_of_mem_graph`: in dimension three, the
+  convective term of a field of $`H^1_{\sigma}(E)` with Laplacian $`L \in L^2` lies in $`L^2`, with
+  $`\|(u \cdot \nabla) u\|_2^2 \le 9 c^3 \|Du\|_2^3 \|L\|_2`.
+* {forward}`TauCeti.SolenoidalW1p.two_mul_integral_inner_le_of_mem_graph`: in dimension three,
+  $`2 \int \langle (u \cdot \nabla) u, \Delta u \rangle \le \nu \|\Delta u\|_2^2 + 162 c^6 \nu^{-3} \|Du\|_2^6`.
+* {forward}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq`:
+  the $`H^1` energy identity of strong solutions in dimension three.
+* {forward}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_le`:
+  in dimension three, the differential inequality
+  $`\frac{d}{dt} \|\nabla u\|_2^2 + \nu \|\Delta u\|_2^2 \le 162 c^6 \nu^{-3} \|\nabla u\|_2^6`,
   integrated.
-* `TauCeti.SolenoidalW1p.memLp_apply_and_sq_le_of_mem_graph_of_finrank_eq_two`: in dimension two,
-  `‖(u · ∇) u‖₂² ≤ 4 ‖u‖₂ ‖Du‖₂² ‖L‖₂`.
-* `TauCeti.SolenoidalW1p.integral_inner_eq_zero_of_mem_graph_of_finrank_eq_two`: in dimension two,
-  `∫ ⟪(u · ∇) u, Δu⟫ = 0`.
-* `exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two`, in the namespace
-  `TauCeti.IsNavierStokesStrongSolution`: the `H¹` energy identity of strong solutions in the
-  plane.
-* `TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`:
-  the decay `‖∇u(t)‖₂² ≤ ‖u(a)‖₂² / (2ν (t - a))` in the plane.
+* {forward}`TauCeti.SolenoidalW1p.memLp_apply_and_sq_le_of_mem_graph_of_finrank_eq_two`: in
+  dimension two, $`\|(u \cdot \nabla) u\|_2^2 \le 4 \|u\|_2 \|Du\|_2^2 \|L\|_2`.
+* {forward}`TauCeti.SolenoidalW1p.integral_inner_eq_zero_of_mem_graph_of_finrank_eq_two`: in
+  dimension two, $`\int \langle (u \cdot \nabla) u, \Delta u \rangle = 0`.
+* {forward (full := TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two)}`exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two`,
+  in the namespace {name}`TauCeti.IsNavierStokesStrongSolution`: the $`H^1` energy identity of
+  strong solutions in the plane.
+* {forward}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`:
+  the decay $`\|\nabla u(t)\|_2^2 \le \|u(a)\|_2^2 / (2\nu (t - a))` in the plane.
 
 ## References
 
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of "Sur le mouvement d'un liquide visqueux emplissant l'espace"*, arXiv:1708.09787,
-  Section 3 (strong solutions and the differential inequality for `‖∇u‖₂²`).
-* J. C. Robinson, J. L. Rodrigo, W. Sadowski, *The Three-Dimensional Navier–Stokes Equations*,
+  Section 3 (strong solutions and the differential inequality for $`\|\nabla u\|_2^2`).
+* J. C. Robinson, J. L. Rodrigo, W. Sadowski, _The Three-Dimensional Navier–Stokes Equations_,
   Cambridge University Press, 2016, Chapter 6.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and Navier–Stokes
   Equations*, American Mathematical Society, 2022, Section 4.1 (the vorticity energy identity and
-  the decay of `‖∇u‖₂` in two dimensions).
+  the decay of $`\|\nabla u\|_2` in two dimensions).
 -/
 
 public section
@@ -121,15 +135,15 @@ open scoped ENNReal NNReal InnerProductSpace Interval
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-! ### Fields with a Laplacian in `L²` -/
+/-! ### Fields with a Laplacian in $`L^2` -/
 
 namespace SolenoidalW1p
 
 variable {u : SolenoidalW1p E 2 (volume : Measure E)} {L : Lp E 2 (volume : Measure E)}
 
-/-- A field of `H¹_σ(E)` with Laplacian `L ∈ L²` has a Hessian `V ∈ L²` whose trace in the standard
-orthonormal basis is `L`
-(`TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`). -/
+/-- A field of $`H^1_{\sigma}(E)` with Laplacian $`L \in L^2` has a Hessian $`V \in L^2` whose trace
+in the standard orthonormal basis is {lean}`L`
+({name}`TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`). -/
 private theorem exists_hessian_of_mem_graph
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
       (weakLaplacianLp E E 2).graph) :
@@ -140,11 +154,13 @@ private theorem exists_hessian_of_mem_graph
     (hasWeakFDerivOn u).exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp (ae_eq_refl _) hL
   exact ⟨V, hV₂, hV, htr (stdOrthonormalBasis ℝ E)⟩
 
-/-- **The convective term of a field with a Laplacian in `L²`**, in dimension three. If
-`u ∈ H¹_σ(E)` has weak Laplacian `L ∈ L²`, then `(u · ∇) u ∈ L²` with
-`‖(u · ∇) u‖₂² ≤ 9 c³ ‖Du‖₂³ ‖L‖₂`, where `c = TauCeti.sobolevConst 3 2` and `‖Du‖₂` is the norm
-of `TauCeti.SolenoidalW1p.weakFDerivL` in `L²`, with pointwise operator norms; it is at most
-`√(gradientForm u u)` (`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`). -/
+/-- *The convective term of a field with a Laplacian in $`L^2`*, in dimension three. If
+$`u \in H^1_{\sigma}(E)` has weak Laplacian $`L \in L^2`, then $`(u \cdot \nabla) u \in L^2` with
+$`\|(u \cdot \nabla) u\|_2^2 \le 9 c^3 \|Du\|_2^3 \|L\|_2`, where
+{forward_lean}`c = TauCeti.sobolevConst 3 2` and $`\|Du\|_2` is the norm of
+{name}`TauCeti.SolenoidalW1p.weakFDerivL` in $`L^2`, with pointwise operator norms; it is at most
+$`\sqrt{\operatorname{gradientForm}(u, u)}`
+({name}`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`). -/
 theorem memLp_apply_and_sq_le_of_mem_graph (hE : finrank ℝ E = 3)
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
       (weakLaplacianLp E E 2).graph) :
@@ -193,15 +209,17 @@ theorem memLp_apply_and_sq_le_of_mem_graph (hE : finrank ℝ E = 3)
         ring
     _ ≤ 9 * (sobolevConst 3 2 : ℝ) ^ 3 * ‖U‖ ^ 3 * ‖L‖ := by gcongr
 
-/-- **The convective term against the Laplacian**, in dimension three. If `u ∈ H¹_σ(E)` has weak
-Laplacian `L ∈ L²`, then for every `ν > 0`
+/-- *The convective term against the Laplacian*, in dimension three. If $`u \in H^1_{\sigma}(E)` has
+weak Laplacian $`L \in L^2`, then for every $`\nu > 0`
 
-`2 ∫ ⟪(u · ∇) u, L⟫ ≤ ν ‖L‖₂² + 162 c⁶ ν⁻³ ‖Du‖₂⁶`,
+$`2 \int \langle (u \cdot \nabla) u, L \rangle \le \nu \|L\|_2^2 + 162 c^6 \nu^{-3} \|Du\|_2^6`,
 
-where `c = TauCeti.sobolevConst 3 2` and `‖Du‖₂` is the norm of
-`TauCeti.SolenoidalW1p.weakFDerivL` in `L²`, with pointwise operator norms; it is at most
-`√(gradientForm u u)` (`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`)
-(`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three` with the Hessian of `u`). -/
+where {forward_lean}`c = TauCeti.sobolevConst 3 2` and $`\|Du\|_2` is the norm of
+{name}`TauCeti.SolenoidalW1p.weakFDerivL` in $`L^2`, with pointwise operator norms; it is at most
+$`\sqrt{\operatorname{gradientForm}(u, u)}`
+({name}`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`)
+({name}`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three` with the Hessian of
+{lean}`u`). -/
 theorem two_mul_integral_inner_le_of_mem_graph (hE : finrank ℝ E = 3)
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
       (weakLaplacianLp E E 2).graph) {ν : ℝ} (hν : 0 < ν) :
@@ -219,11 +237,12 @@ theorem two_mul_integral_inner_le_of_mem_graph (hE : finrank ℝ E = 3)
   rw [hI]
   exact (mul_le_mul_of_nonneg_left (le_abs_self _) zero_le_two).trans key
 
-/-- **The convective term of a field with a Laplacian in `L²`**, in dimension two. If
-`u ∈ H¹_σ(E)` has weak Laplacian `L ∈ L²`, then `(u · ∇) u ∈ L²` with
-`‖(u · ∇) u‖₂² ≤ 4 ‖u‖₂ ‖Du‖₂² ‖L‖₂`, where `‖Du‖₂` is the norm of
-`TauCeti.SolenoidalW1p.weakFDerivL` in `L²`, with pointwise operator norms; it is at most
-`√(gradientForm u u)` (`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`). -/
+/-- *The convective term of a field with a Laplacian in $`L^2`*, in dimension two. If
+$`u \in H^1_{\sigma}(E)` has weak Laplacian $`L \in L^2`, then $`(u \cdot \nabla) u \in L^2` with
+$`\|(u \cdot \nabla) u\|_2^2 \le 4 \|u\|_2 \|Du\|_2^2 \|L\|_2`, where $`\|Du\|_2` is the norm of
+{name}`TauCeti.SolenoidalW1p.weakFDerivL` in $`L^2`, with pointwise operator norms; it is at most
+$`\sqrt{\operatorname{gradientForm}(u, u)}`
+({name}`TauCeti.SolenoidalW1p.norm_weakFDerivL_sq_le_gradientForm`). -/
 theorem memLp_apply_and_sq_le_of_mem_graph_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
       (weakLaplacianLp E E 2).graph) :
@@ -261,10 +280,11 @@ theorem memLp_apply_and_sq_le_of_mem_graph_of_finrank_eq_two (hE : finrank ℝ E
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofNat, ← Lp.norm_def]
     using hN
 
-/-- **The convective term is orthogonal to the Laplacian**, in dimension two. If `u ∈ H¹_σ(E)` has
-weak Laplacian `L ∈ L²`, then `∫ ⟪(u · ∇) u, L⟫ = 0`
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two` with the
-Hessian of `u`). -/
+/-- *The convective term is orthogonal to the Laplacian*, in dimension two. If
+$`u \in H^1_{\sigma}(E)` has weak Laplacian $`L \in L^2`, then
+$`\int \langle (u \cdot \nabla) u, L \rangle = 0`
+({name}`TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two` with
+the Hessian of {lean}`u`). -/
 theorem integral_inner_eq_zero_of_mem_graph_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
       (weakLaplacianLp E E 2).graph) :
@@ -277,7 +297,8 @@ theorem integral_inner_eq_zero_of_mem_graph_of_finrank_eq_two (hE : finrank ℝ 
     (hasWeakFDerivOn u) hV (Lp.memLp _) (Lp.memLp _) hV₂ (stdOrthonormalBasis ℝ E)]
   exact integral_congr_ae (by filter_upwards [hΔ] with x hx; rw [hx])
 
-/-- If `Δu = L ∈ L²` and `c` represents `(u · ∇) u`, then `∫ ⟪(u · ∇) u, L⟫ = -⟪L, ℙ(-c)⟫`. -/
+/-- If $`\Delta u = L \in L^2` and {lean}`c` represents $`(u \cdot \nabla) u`, then
+$`\int \langle (u \cdot \nabla) u, L \rangle = -\langle L, \mathbb{P}(-c) \rangle`. -/
 private theorem integral_inner_eq_neg_inner_lerayProjection
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
       (weakLaplacianLp E E 2).graph) {c : Lp E 2 (volume : Measure E)}
@@ -292,7 +313,8 @@ private theorem integral_inner_eq_neg_inner_lerayProjection
   filter_upwards [hc] with x hx
   rw [hx, real_inner_comm]
 
-/-- If `c` represents `(u · ∇) u`, the image of `ℙ(-c)` in the dual of `H¹_σ(E)` is `-B(u, u)`. -/
+/-- If {lean}`c` represents $`(u \cdot \nabla) u`, the image of $`\mathbb{P}(-c)` in the dual of
+$`H^1_{\sigma}(E)` is $`-B(u, u)`. -/
 private theorem gelfandDual_solenoidalProjection_neg_eq (hd : finrank ℝ E ∈ Icc 2 4)
     {c : Lp E 2 (volume : Measure E)}
     (hc : c =ᵐ[volume] fun x ↦ weakFDerivL E 2 volume u x
@@ -307,9 +329,12 @@ private theorem gelfandDual_solenoidalProjection_neg_eq (hd : finrank ℝ E ∈ 
   filter_upwards [hc] with x hx
   rw [hx]
 
-/-- If `Δu = L ∈ L²`, `c` represents `(u · ∇) u`, and `d ∈ L²_σ` satisfies
-`ν ∫ ⟪∇u, ∇v⟫ = ⟪ℙ(ℙ(-c)) - d, v⟫` for every `v ∈ H¹_σ`, then `d = ℙ(-c) + ν L`, so
-`⟪ℙ(ℙ(-c)) - d, d⟫ = ν ∫ ⟪(u · ∇) u, L⟫ - ν² ‖L‖₂²`. -/
+/-- If $`\Delta u = L \in L^2`, {lean}`c` represents $`(u \cdot \nabla) u`, and
+$`d \in L^2_{\sigma}` satisfies
+$`\nu \int \langle \nabla u, \nabla v \rangle = \langle \mathbb{P}(\mathbb{P}(-c)) - d, v \rangle`
+for every $`v \in H^1_{\sigma}`, then $`d = \mathbb{P}(-c) + \nu L`, so
+$`\langle \mathbb{P}(\mathbb{P}(-c)) - d, d \rangle = \nu \int \langle (u \cdot \nabla) u, L \rangle - \nu^2 \|L\|_2^2`.
+-/
 private theorem inner_sub_eq_of_forall_gradientForm_eq {ν : ℝ}
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
       (weakLaplacianLp E E 2).graph) {c : Lp E 2 (volume : Measure E)}
@@ -367,9 +392,9 @@ end SolenoidalW1p
 
 /-! ### Measurability in time -/
 
-/-- A function of time with values in `L²_σ(E)` is almost everywhere strongly measurable if its
-image in the dual of `H¹_σ(E)` is: the Gelfand embedding is continuous and injective, so it is a
-measurable embedding of the Polish space `L²_σ(E)`. -/
+/-- A function of time with values in $`L^2_{\sigma}(E)` is almost everywhere strongly measurable if
+its image in the dual of $`H^1_{\sigma}(E)` is: the Gelfand embedding is continuous and injective,
+so it is a measurable embedding of the Polish space $`L^2_{\sigma}(E)`. -/
 private theorem aestronglyMeasurable_of_gelfandDual {μ : Measure ℝ}
     {g : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
     (hg : AEStronglyMeasurable (fun t ↦ (toLpL E 2 (volume : Measure E)).gelfandDual (g t)) μ) :
@@ -385,15 +410,16 @@ private theorem aestronglyMeasurable_of_gelfandDual {μ : Measure ℝ}
       gelfandDual_toLpL_injective
   exact (hι.aemeasurable_comp_iff.1 hg.aemeasurable).aestronglyMeasurable
 
-/-! ### The `H¹` energy identity -/
+/-! ### The $`H^1` energy identity -/
 
 namespace IsNavierStokesStrongSolution
 
 variable {ν a b : ℝ} {v₀ : SolenoidalW1p E 2 (volume : Measure E)}
   {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)} {L : ℝ → Lp E 2 (volume : Measure E)}
 
-/-- If the convective term `(u · ∇) u` lies in `L²` with `‖(u · ∇) u‖₂² ≤ C ‖L‖₂` at almost every
-time, it is represented by a path `c` in `L²`. -/
+/-- If the convective term $`(u \cdot \nabla) u` lies in $`L^2` with
+$`\|(u \cdot \nabla) u\|_2^2 \le C \|L\|_2` at almost every time, it is represented by a path $`c`
+in $`L^2`. -/
 private theorem exists_convective_and_norm_sq_le {C : ℝ}
     (hC : ∀ᵐ t ∂volume.restrict (Ioo a b), MemLp (fun x ↦ weakFDerivL E 2 volume (u t) x
         ((toLpL E 2 volume (u t) : Lp E 2 (volume : Measure E)) x)) 2 volume ∧
@@ -411,8 +437,8 @@ private theorem exists_convective_and_norm_sq_le {C : ℝ}
   simp only [dite_eq_left hm]
   exact ⟨hm.coeFn_toLp, by rwa [Lp.norm_def, eLpNorm_congr_ae hm.coeFn_toLp]⟩
 
-/-- With the force `ℙ f`, `f = -(u · ∇) u ∈ L²(a, b; L²)`, a strong solution solves the linear
-Stokes system. -/
+/-- With the force $`\mathbb{P} f`, $`f = -(u \cdot \nabla) u \in L^2(a, b; L^2)`, a strong solution
+solves the linear Stokes system. -/
 private theorem memLp_and_isLinearStokesSolution (hd : finrank ℝ E ∈ Icc 2 4)
     (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u)
     (hL2 : MemLp L 2 (volume.restrict (Ioo a b))) {c : ℝ → Lp E 2 (volume : Measure E)} {C : ℝ}
@@ -460,9 +486,10 @@ private theorem memLp_and_isLinearStokesSolution (hd : finrank ℝ E ∈ Icc 2 4
     Pi.zero_apply, map_zero, zero_apply]
   linarith
 
-/-- The `H¹` energy identity, with the integrability of its terms, for a strong solution in a
-dimension `d ∈ {2, 3, 4}` whose convective term satisfies `‖(u · ∇) u‖₂² ≤ C ‖L‖₂` at almost
-every time, given its continuous representative `w` in `L²_σ`. -/
+/-- The $`H^1` energy identity, with the integrability of its terms, for a strong solution in a
+dimension $`d \in \{2, 3, 4\}` whose convective term satisfies
+$`\|(u \cdot \nabla) u\|_2^2 \le C \|L\|_2` at almost every time, given its continuous
+representative {lean}`w` in $`L^2_{\sigma}`. -/
 private theorem exists_continuousOn_and_integrableOn_and_eq (hd : finrank ℝ E ∈ Icc 2 4)
     (hν : 0 < ν) (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u)
     (hL : ∀ᵐ t ∂volume.restrict (Ioo a b),
@@ -527,7 +554,7 @@ private theorem exists_continuousOn_and_integrableOn_and_eq (hd : finrank ℝ E 
   refine mul_left_cancel₀ hν.ne' ?_
   linear_combination h1
 
-/-- The hypotheses of the `H¹` energy identity in dimension three. -/
+/-- The hypotheses of the $`H^1` energy identity in dimension three. -/
 private theorem exists_continuousOn_and_integrableOn_and_eq_of_finrank_eq_three
     (hE : finrank ℝ E = 3) (hν : 0 < ν)
     (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u)
@@ -557,15 +584,15 @@ private theorem exists_continuousOn_and_integrableOn_and_eq_of_finrank_eq_three
   obtain ⟨hm, hle⟩ := SolenoidalW1p.memLp_apply_and_sq_le_of_mem_graph hE ht
   exact ⟨hm, hle.trans (by gcongr)⟩
 
-/-- **The `H¹` energy identity of strong solutions.** Let `E` have dimension three, `ν > 0`, and
-let `u` be a strong solution of the Navier–Stokes equations on `(a, b)` with no force and initial
-value `v₀ ∈ H¹_σ(E)`, with weak Laplacian `L` at almost every time. Then `u` agrees almost
-everywhere on `(a, b)` with a path `v` continuous on `[a, b]` with values in `H¹_σ(E)`, `v a = v₀`,
-and for all `s, t ∈ [a, b]`
+/-- *The $`H^1` energy identity of strong solutions.* Let {lean}`E` have dimension three,
+$`\nu > 0`, and let {lean}`u` be a strong solution of the Navier–Stokes equations on $`(a, b)` with
+no force and initial value $`v_0 \in H^1_{\sigma}(E)`, with weak Laplacian {lean}`L` at almost every
+time. Then {lean}`u` agrees almost everywhere on $`(a, b)` with a path $`v` continuous on $`[a, b]`
+with values in $`H^1_{\sigma}(E)`, $`v a = v_0`, and for all $`s, t \in [a, b]`
 
-`‖∇v(t)‖₂² + 2ν ∫ₛᵗ ‖L‖₂² = ‖∇v(s)‖₂² + 2 ∫ₛᵗ ∫ ⟪(u · ∇) u, L⟫`,
+$`\|\nabla v(t)\|_2^2 + 2\nu \int_s^t \|L\|_2^2 = \|\nabla v(s)\|_2^2 + 2 \int_s^t \int \langle (u \cdot \nabla) u, L \rangle`,
 
-where `‖∇v‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal. -/
+where $`\|\nabla v\|_2^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. -/
 theorem exists_continuousOn_and_gradientForm_add_integral_eq (hE : finrank ℝ E = 3) (hν : 0 < ν)
     (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u)
     (hL : ∀ᵐ t ∂volume.restrict (Ioo a b),
@@ -581,16 +608,18 @@ theorem exists_continuousOn_and_gradientForm_add_integral_eq (hE : finrank ℝ E
     exists_continuousOn_and_integrableOn_and_eq_of_finrank_eq_three hE hν h hL
   exact ⟨v, hv, huv, hva, hid⟩
 
-/-- **The differential inequality for the enstrophy.** Let `E` have dimension three, `ν > 0`, and
-let `u` be a strong solution of the Navier–Stokes equations on `(a, b)` with no force and initial
-value `v₀ ∈ H¹_σ(E)`, with weak Laplacian `L` at almost every time. Then `u` agrees almost
-everywhere on `(a, b)` with a path `v` continuous on `[a, b]` with values in `H¹_σ(E)`, `v a = v₀`,
-and the enstrophy `y = ‖∇v‖₂²` satisfies, for `a ≤ s ≤ t ≤ b`,
+/-- *The differential inequality for the enstrophy.* Let {lean}`E` have dimension three, $`\nu > 0`,
+and let {lean}`u` be a strong solution of the Navier–Stokes equations on $`(a, b)` with no force and
+initial value $`v_0 \in H^1_{\sigma}(E)`, with weak Laplacian {lean}`L` at almost every time. Then
+{lean}`u` agrees almost everywhere on $`(a, b)` with a path $`v` continuous on $`[a, b]` with values
+in $`H^1_{\sigma}(E)`, $`v a = v_0`, and the enstrophy $`y = \|\nabla v\|_2^2` satisfies, for
+$`a \le s \le t \le b`,
 
-`y(t) + ν ∫ₛᵗ ‖L‖₂² ≤ y(s) + 162 c⁶ ν⁻³ ∫ₛᵗ y³`,
+$`y(t) + \nu \int_s^t \|L\|_2^2 \le y(s) + 162 c^6 \nu^{-3} \int_s^t y^3`,
 
-the integrated form of `d/dt ‖∇u‖₂² + ν ‖Δu‖₂² ≤ C ν⁻³ ‖∇u‖₂⁶`, with the absolute constant
-`C = 162 c⁶`, `c = TauCeti.sobolevConst 3 2`. -/
+the integrated form of
+$`\frac{d}{dt} \|\nabla u\|_2^2 + \nu \|\Delta u\|_2^2 \le C \nu^{-3} \|\nabla u\|_2^6`, with the
+absolute constant $`C = 162 c^6`, {forward_lean}`c = TauCeti.sobolevConst 3 2`. -/
 theorem exists_continuousOn_and_gradientForm_add_integral_le (hE : finrank ℝ E = 3) (hν : 0 < ν)
     (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u)
     (hL : ∀ᵐ t ∂volume.restrict (Ioo a b),
@@ -638,7 +667,7 @@ theorem exists_continuousOn_and_gradientForm_add_integral_le (hE : finrank ℝ E
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hmono
   linarith
 
-/-- The hypotheses of the `H¹` energy identity in dimension two. -/
+/-- The hypotheses of the $`H^1` energy identity in dimension two. -/
 private theorem exists_continuousOn_and_integrableOn_and_eq_of_finrank_eq_two
     (hE : finrank ℝ E = 2) (hν : 0 < ν)
     (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u)
@@ -667,22 +696,22 @@ private theorem exists_continuousOn_and_integrableOn_and_eq_of_finrank_eq_two
   obtain ⟨hm, hle⟩ := SolenoidalW1p.memLp_apply_and_sq_le_of_mem_graph_of_finrank_eq_two hE ht
   exact ⟨hm, hle.trans (by gcongr; exact mul_nonneg four_pos.le lpNorm_nonneg)⟩
 
-/-- **The `H¹` energy identity of strong solutions in the plane.** Let `E` have dimension two,
-`ν > 0`, and let `u` be a strong solution of the Navier–Stokes equations on `(a, b)` with no force
-and initial value `v₀ ∈ H¹_σ(E)`, with weak Laplacian `L` at almost every time. Then `u` agrees
-almost everywhere on `(a, b)` with a path `v` continuous on `[a, b]` with values in `H¹_σ(E)`,
-`v a = v₀`, and for all `s, t ∈ [a, b]`
+/-- *The $`H^1` energy identity of strong solutions in the plane.* Let {lean}`E` have dimension two,
+$`\nu > 0`, and let {lean}`u` be a strong solution of the Navier–Stokes equations on $`(a, b)` with
+no force and initial value $`v_0 \in H^1_{\sigma}(E)`, with weak Laplacian {lean}`L` at almost every
+time. Then {lean}`u` agrees almost everywhere on $`(a, b)` with a path $`v` continuous on $`[a, b]`
+with values in $`H^1_{\sigma}(E)`, $`v a = v_0`, and for all $`s, t \in [a, b]`
 
-`‖∇v(t)‖₂² + 2ν ∫ₛᵗ ‖L‖₂² = ‖∇v(s)‖₂²`,
+$`\|\nabla v(t)\|_2^2 + 2\nu \int_s^t \|L\|_2^2 = \|\nabla v(s)\|_2^2`,
 
-where `‖∇v‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal. In the plane the convective
-term is orthogonal to the Laplacian
-(`TauCeti.SolenoidalW1p.integral_inner_eq_zero_of_mem_graph_of_finrank_eq_two`), so the nonlinear
-term of the identity in dimension three
-(`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq`)
-vanishes. Since `‖∇v‖₂` is the `L²` norm of the scalar vorticity of `v`
-(`TauCeti.SolenoidalW1p.integral_sq_hilbertSchmidtNorm_weakFDeriv_eq_integral_sq`), the enstrophy
-`‖∇v(t)‖₂²` decreases in time. -/
+where $`\|\nabla v\|_2^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. In the
+plane the convective term is orthogonal to the Laplacian
+({name}`TauCeti.SolenoidalW1p.integral_inner_eq_zero_of_mem_graph_of_finrank_eq_two`), so the
+nonlinear term of the identity in dimension three
+({name}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_add_integral_eq`)
+vanishes. Since $`\|\nabla v\|_2` is the $`L^2` norm of the scalar vorticity of $`v`
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.GradientEnergy")}`TauCeti.SolenoidalW1p.integral_sq_hilbertSchmidtNorm_weakFDeriv_eq_integral_sq`),
+the enstrophy $`\|\nabla v(t)\|_2^2` decreases in time. -/
 theorem exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two
     (hE : finrank ℝ E = 2) (hν : 0 < ν)
     (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u)
@@ -704,17 +733,20 @@ theorem exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two
     (ae_restrict_uIoc_of_ae_restrict_Ioo hs ht h0), intervalIntegral.integral_zero, mul_zero,
     add_zero]
 
-/-- **Decay of the enstrophy in the plane.** Let `E` have dimension two, `ν > 0`, and let `u` be a
-strong solution of the Navier–Stokes equations on `(a, b)` with no force and initial value
-`v₀ ∈ H¹_σ(E)`. Then `u` agrees almost everywhere on `(a, b)` with a path `v` continuous on
-`[a, b]` with values in `H¹_σ(E)`, `v a = v₀`, and for every `t ∈ (a, b]`
+/-- *Decay of the enstrophy in the plane.* Let {lean}`E` have dimension two, $`\nu > 0`, and let
+{lean}`u` be a strong solution of the Navier–Stokes equations on $`(a, b)` with no force and initial
+value $`v_0 \in H^1_{\sigma}(E)`. Then {lean}`u` agrees almost everywhere on $`(a, b)` with a path
+$`v` continuous on $`[a, b]` with values in $`H^1_{\sigma}(E)`, $`v a = v_0`, and for every
+$`t \in (a, b]`
 
-`‖∇v(t)‖₂² ≤ ‖v₀‖₂² / (2ν (t - a))`,
+$`\|\nabla v(t)\|_2^2 \le \|v_0\|_2^2 / (2\nu (t - a))`,
 
-where `‖∇v‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal: the energy equality bounds
-`2ν ∫ₐᵗ ‖∇v‖₂²` by `‖v₀‖₂²`, and `‖∇v‖₂²` decreases in time by the `H¹` energy identity in
-the plane, `exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two`, so
-`(t - a) ‖∇v(t)‖₂² ≤ ∫ₐᵗ ‖∇v‖₂²`. The bound depends on `v₀` only through its `L²` norm. -/
+where $`\|\nabla v\|_2^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal: the energy
+equality bounds $`2\nu \int_a^t \|\nabla v\|_2^2` by $`\|v_0\|_2^2`, and $`\|\nabla v\|_2^2`
+decreases in time by the $`H^1` energy identity in the plane,
+{name}`exists_continuousOn_and_gradientForm_add_integral_eq_of_finrank_eq_two`, so
+$`(t - a) \|\nabla v(t)\|_2^2 \le \int_a^t \|\nabla v\|_2^2`. The bound depends on {lean}`v₀` only
+through its $`L^2` norm. -/
 theorem exists_continuousOn_and_gradientForm_le_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (hν : 0 < ν) (h : IsNavierStokesStrongSolution ν 0 (toLpL E 2 volume v₀) a b u) :
     ∃ v : ℝ → SolenoidalW1p E 2 (volume : Measure E), ContinuousOn v (Icc a b) ∧

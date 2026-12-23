@@ -8,31 +8,36 @@ module
 public import TauCeti.Analysis.PDE.FullyNonlinear.HessianCone
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PDeriv
 import Mathlib.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positivity of the partial derivatives of `σ_k` on `Γ_k`
+# Positivity of the partial derivatives of $`\sigma_k` on $`\Gamma_k`
 
-For `λ` in the Hessian cone `Γ_{k+1} ⊆ ℝⁿ`, every `σ_{k;i}(λ)`, the `k`-th elementary symmetric
-function of the entries of `λ` other than `λᵢ`, is positive
-(`TauCeti.eval_update_zero_esymm_pos_of_mem_hessianCone`). Equivalently, the partial derivatives
-`∂ᵢ σ_{k+1} = σ_{k;i}` are positive on `Γ_{k+1}`
-(`TauCeti.eval_pderiv_esymm_pos_of_mem_hessianCone`).
-Consequently zeroing a coordinate sends `Γ_{k+1}` into `Γ_k`
-(`TauCeti.update_zero_mem_hessianCone`).
+For $`\lambda` in the Hessian cone $`\Gamma_{k+1} \subseteq \mathbb{R}^n`, every
+$`\sigma_{k;i}(\lambda)`, the $`k`-th elementary symmetric function of the entries of $`\lambda`
+other than $`\lambda_i`, is positive
+({forward}`TauCeti.eval_update_zero_esymm_pos_of_mem_hessianCone`). Equivalently, the partial
+derivatives $`\partial_i \sigma_{k+1} = \sigma_{k;i}` are positive on $`\Gamma_{k+1}`
+({forward}`TauCeti.eval_pderiv_esymm_pos_of_mem_hessianCone`). Consequently zeroing a coordinate
+sends $`\Gamma_{k+1}` into $`\Gamma_k` ({forward}`TauCeti.update_zero_mem_hessianCone`).
 
-The proof restricts `σ_{k+1}` to the line `λ + t eᵢ`, on which it is affine,
-`σ_{k+1}(λ + t eᵢ) = (λᵢ + t) σ_{k;i}(λ) + σ_{k+1;i}(λ)`. The coordinate vector `eᵢ` lies in the
-closure of the open convex cone `Γ_{k+1}`, so the half-line `t ≥ 0` stays in `Γ_{k+1}`
-(`TauCeti.add_mem_hessianCone_of_nonneg`), where `σ_{k+1} > 0`; hence the slope `σ_{k;i}(λ)` is
-nonnegative. If it were zero, `σ_{k+1}` would be the positive constant `σ_{k+1}(λ)` on the whole
-line, and the line would lie in `Γ_{k+1}`: the set of its points in `Γ_{k+1}` is open, and closed
+The proof restricts $`\sigma_{k+1}` to the line $`\lambda + t e_i`, on which it is affine,
+$`\sigma_{k+1}(\lambda + t e_i) = (\lambda_i + t) \sigma_{k;i}(\lambda) + \sigma_{k+1;i}(\lambda)`.
+The coordinate vector $`e_i` lies in the closure of the open convex cone $`\Gamma_{k+1}`, so the
+half-line $`t \ge 0` stays in $`\Gamma_{k+1}` ({name}`TauCeti.add_mem_hessianCone_of_nonneg`), where
+$`\sigma_{k+1} > 0`; hence the slope $`\sigma_{k;i}(\lambda)` is nonnegative. If it were zero,
+$`\sigma_{k+1}` would be the positive constant $`\sigma_{k+1}(\lambda)` on the whole line, and the
+line would lie in $`\Gamma_{k+1}`: the set of its points in $`\Gamma_{k+1}` is open, and closed
 because a point of the closure of a Gårding cone where the polynomial does not vanish lies in the
-cone. But `σ_1(λ + t eᵢ) = σ_1(λ) + t` is negative for `t < -σ_1(λ)`, while `Γ_{k+1} ⊆ Γ_1`.
+cone. But $`\sigma_1(\lambda + t e_i) = \sigma_1(\lambda) + t` is negative for
+$`t < -\sigma_1(\lambda)`, while $`\Gamma_{k+1} \subseteq \Gamma_1`.
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), §2.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), §2.
 -/
 
 public section
@@ -43,8 +48,9 @@ namespace TauCeti
 
 variable {n k : ℕ}
 
-/-- **`σ_{k;i} > 0` on `Γ_{k+1}`.** For `λ` in the Hessian cone `Γ_{k+1}`, the `k`-th elementary
-symmetric function of the entries of `λ` other than `λᵢ` is positive. -/
+/-- *$`\sigma_{k;i} > 0` on $`\Gamma_{k+1}`.* For $`\lambda` in the Hessian cone $`\Gamma_{k+1}`,
+the {lean}`k`-th elementary symmetric function of the entries of $`\lambda` other than $`\lambda_i`
+is positive. -/
 theorem eval_update_zero_esymm_pos_of_mem_hessianCone {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n (k + 1)) (i : Fin n) :
     0 < eval (update μ i 0) (esymm (Fin n) ℝ k) := by
@@ -91,15 +97,15 @@ theorem eval_update_zero_esymm_pos_of_mem_hessianCone {μ : Fin n → ℝ}
   simp [Finset.sum_add_distrib, Pi.single_apply] at this
   linarith
 
-/-- **`∂ᵢ σ_{k+1} > 0` on `Γ_{k+1}`.** The partial derivatives of the elementary symmetric
-polynomial `σ_{k+1}` are positive on the Hessian cone `Γ_{k+1}`. -/
+/-- *$`\partial_i \sigma_{k+1} > 0` on $`\Gamma_{k+1}`.* The partial derivatives of the elementary
+symmetric polynomial $`\sigma_{k+1}` are positive on the Hessian cone $`\Gamma_{k+1}`. -/
 theorem eval_pderiv_esymm_pos_of_mem_hessianCone {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n (k + 1)) (i : Fin n) :
     0 < eval μ (pderiv i (esymm (Fin n) ℝ (k + 1))) := by
   rw [eval_pderiv_esymm_succ]
   exact eval_update_zero_esymm_pos_of_mem_hessianCone hμ i
 
-/-- Zeroing a coordinate sends `Γ_{k+1}` into `Γ_k`. -/
+/-- Zeroing a coordinate sends $`\Gamma_{k+1}` into $`\Gamma_k`. -/
 theorem update_zero_mem_hessianCone {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n (k + 1)) (i : Fin n) :
     update μ i 0 ∈ hessianCone n k :=

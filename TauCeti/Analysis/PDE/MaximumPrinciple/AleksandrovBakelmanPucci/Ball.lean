@@ -9,49 +9,67 @@ public import TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Bas
 public import TauCeti.Analysis.PDE.TorsionFunction.Ball
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equality case of the Aleksandrov–Bakelman–Pucci estimate on the unit ball
 
-On `ℝⁿ = EuclideanSpace ℝ ι`, `n ≥ 1`, let `v` be the torsion function of the unit ball `B`, the
-concave paraboloid
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, $`n \ge 1`, let $`v` be the
+torsion function of the unit ball $`B`, the concave paraboloid
 
-`v(x) = (1 - ‖x‖²) / (2n)` (`TauCeti.PDE.ballTorsionFunction`),
+$`v(x) = (1 - \|x\|^2) / (2n)` ({name}`TauCeti.PDE.ballTorsionFunction`),
 
-which solves `-Δv = 1` in `B` and vanishes on the unit sphere. It is the negative of the convex
-function `u = (‖x‖² - 1) / (2n)`, with `Δu = 1`, and attains its maximum `1 / (2n)` at the
-origin. Its gradient, Hessian and Laplacian are computed in
-`TauCeti/Analysis/PDE/TorsionFunction/Ball.lean`. This file computes the remaining quantities in
-the Aleksandrov–Bakelman–Pucci argument for `v` on the unit ball `B`, and shows that the measure
+which solves $`-\Delta v = 1` in $`B` and vanishes on the unit sphere. It is the negative of the
+convex function $`u = (\|x\|^2 - 1) / (2n)`, with $`\Delta u = 1`, and attains its maximum
+$`1 / (2n)` at the origin. Its gradient, Hessian and Laplacian are computed in
+{module}`TauCeti.Analysis.PDE.TorsionFunction.Ball`. This file computes the remaining quantities in
+the Aleksandrov–Bakelman–Pucci argument for $`v` on the unit ball $`B`, and shows that the measure
 inequality at its heart is an equality here.
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the namespace TauCeti.PDE.
 
-* Since `v` is concave, every affine function tangent to it lies above it, so its upper contact
-  set on any set `Ω` is all of `Ω` (`upperContactSet_ballTorsionFunction`).
-* Its gradient is `∇v(x) = -x / n` (`gradient_ballTorsionFunction`), so the gradient image of the
-  contact set `B` is the ball of radius `1 / n` (`image_gradient_ballTorsionFunction_ball`).
-* Its Hessian operator is `-1 / n` times the identity (`hessianOperator_ballTorsionFunction`), so
-  `|det D²v| = n⁻ⁿ` (`abs_det_hessianOperator_ballTorsionFunction`) and `Δv = -1`
-  (`sum_fderiv_fderiv_ballTorsionFunction`, `laplacian_ballTorsionFunction`).
-* Hence, for every additive Haar measure `μ`, both sides of the change-of-variables inequality
-  `μ (∇v(Γ⁺)) ≤ ∫_{Γ⁺} |det D²v| dμ`
-  (`addHaar_image_gradient_le_lintegral_abs_det_hessianOperator`) are `n⁻ⁿ μ(B)`
-  (`addHaar_image_gradient_ballTorsionFunction_ball` and
-  `setLIntegral_abs_det_hessianOperator_ballTorsionFunction_ball`): the inequality is an equality
-  (`addHaar_image_gradient_upperContactSet_ballTorsionFunction_ball`), since the gradient
-  `x ↦ -x / n` is injective with constant Jacobian determinant.
-* The Aleksandrov–Bakelman–Pucci estimate (`le_add_mul_eLpNorm_negPart_div_det_rpow`), with
-  `a = I`, `D* = 1` and `f = -1`, bounds `v` by `diam B / (n |B|^{1/n}) · |B|^{1/n} = 2 / n`
-  (`ballTorsionFunction_le_two_div_card`), consistent with the true maximum `1 / (2n)`
-  (`ballTorsionFunction_zero`, `ballTorsionFunction_le`). The loss of the factor `4` comes from
-  the first step of the argument, which only uses that the gradient image contains the ball of
-  radius `v(0) / diam B = 1 / (4n)` (`ball_subset_image_gradient_upperContactSet`), not the whole
-  ball of radius `1 / n`.
+* Since $`v` is concave, every affine function tangent to it lies above it, so its upper contact set
+  on any set $`\Omega` is all of $`\Omega`
+  ({forward (full := TauCeti.PDE.upperContactSet_ballTorsionFunction)}`upperContactSet_ballTorsionFunction`).
+* Its gradient is $`\nabla v(x) = -x / n`
+  ({name (full := TauCeti.PDE.gradient_ballTorsionFunction)}`gradient_ballTorsionFunction`), so the
+  gradient image of the contact set $`B` is the ball of radius $`1 / n`
+  ({forward (full := TauCeti.PDE.image_gradient_ballTorsionFunction_ball)}`image_gradient_ballTorsionFunction_ball`).
+* Its Hessian operator is $`-1 / n` times the identity
+  ({name (full := TauCeti.PDE.hessianOperator_ballTorsionFunction)}`hessianOperator_ballTorsionFunction`),
+  so $`|\det D^2v| = n^{-n}`
+  ({name (full := TauCeti.PDE.abs_det_hessianOperator_ballTorsionFunction)}`abs_det_hessianOperator_ballTorsionFunction`)
+  and $`\Delta v = -1`
+  ({name (full := TauCeti.PDE.sum_fderiv_fderiv_ballTorsionFunction)}`sum_fderiv_fderiv_ballTorsionFunction`,
+  {name (full := TauCeti.PDE.laplacian_ballTorsionFunction)}`laplacian_ballTorsionFunction`).
+* Hence, for every additive Haar measure $`\mu`, both sides of the change-of-variables inequality
+  $`\mu(\nabla v(\Gamma^+)) \le \int_{\Gamma^+} |\det D^2 v| \, d\mu`
+  ({name (full := TauCeti.PDE.addHaar_image_gradient_le_lintegral_abs_det_hessianOperator)}`addHaar_image_gradient_le_lintegral_abs_det_hessianOperator`)
+  are $`n^{-n} \mu(B)`
+  ({forward (full := TauCeti.PDE.addHaar_image_gradient_ballTorsionFunction_ball)}`addHaar_image_gradient_ballTorsionFunction_ball`
+  and
+  {forward (full := TauCeti.PDE.setLIntegral_abs_det_hessianOperator_ballTorsionFunction_ball)}`setLIntegral_abs_det_hessianOperator_ballTorsionFunction_ball`):
+  the inequality is an equality
+  ({forward (full := TauCeti.PDE.addHaar_image_gradient_upperContactSet_ballTorsionFunction_ball)}`addHaar_image_gradient_upperContactSet_ballTorsionFunction_ball`),
+  since the gradient $`x \mapsto -x / n` is injective with constant Jacobian determinant.
+* The Aleksandrov–Bakelman–Pucci estimate
+  ({name (full := TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow)}`le_add_mul_eLpNorm_negPart_div_det_rpow`),
+  with $`a = I`, $`D^* = 1` and $`f = -1`, bounds $`v` by
+  $`\operatorname{diam} B / (n |B|^{1/n}) \cdot |B|^{1/n} = 2 / n`
+  ({forward (full := TauCeti.PDE.ballTorsionFunction_le_two_div_card)}`ballTorsionFunction_le_two_div_card`),
+  consistent with the true maximum $`1 / (2n)`
+  ({name (full := TauCeti.PDE.ballTorsionFunction_zero)}`ballTorsionFunction_zero`,
+  {name (full := TauCeti.PDE.ballTorsionFunction_le)}`ballTorsionFunction_le`). The loss of the
+  factor $`4` comes from the first step of the argument, which only uses that the gradient image
+  contains the ball of radius $`v(0) / \operatorname{diam} B = 1 / (4n)`
+  ({name (full := TauCeti.PDE.ball_subset_image_gradient_upperContactSet)}`ball_subset_image_gradient_upperContactSet`),
+  not the whole ball of radius $`1 / n`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.1 (Lemmas 9.2 and 9.3, Theorem 9.1).
 -/
 
@@ -68,8 +86,8 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The torsion function lies below each of its tangent planes**:
-`v(x) = v(y) + ⟪∇v(y), x - y⟫ - ‖x - y‖² / (2n)`. -/
+/-- *The torsion function lies below each of its tangent planes*:
+$`v(x) = v(y) + \langle \nabla v(y), x - y \rangle - \|x - y\|^2 / (2n)`. -/
 theorem ballTorsionFunction_eq_add_inner_sub (x y : EuclideanSpace ℝ ι) :
     ballTorsionFunction ι x = ballTorsionFunction ι y +
       ⟪∇ (ballTorsionFunction ι) y, x - y⟫_ℝ - ‖x - y‖ ^ 2 / (2 * Fintype.card ι) := by
@@ -77,8 +95,8 @@ theorem ballTorsionFunction_eq_add_inner_sub (x y : EuclideanSpace ℝ ι) :
     norm_sub_sq_real, inner_sub_right, real_inner_self_eq_norm_sq, real_inner_comm y x]
   ring
 
-/-- **The upper contact set of the torsion function is the whole set**: since `v` is concave, the
-tangent plane at every point of `Ω` lies above `v` on all of `Ω`. -/
+/-- *The upper contact set of the torsion function is the whole set*: since $`v` is concave, the
+tangent plane at every point of {lean}`Ω` lies above $`v` on all of {lean}`Ω`. -/
 @[simp]
 theorem upperContactSet_ballTorsionFunction (Ω : Set (EuclideanSpace ℝ ι)) :
     upperContactSet (ballTorsionFunction ι) Ω = Ω := by
@@ -88,8 +106,8 @@ theorem upperContactSet_ballTorsionFunction (Ω : Set (EuclideanSpace ℝ ι)) :
   have : 0 ≤ ‖x - y‖ ^ 2 / (2 * Fintype.card ι) := by positivity
   linarith
 
-/-- **The gradient image of the unit ball** under the torsion function is the ball of radius
-`1 / n`. -/
+/-- *The gradient image of the unit ball* under the torsion function is the ball of radius
+$`1 / n`. -/
 theorem image_gradient_ballTorsionFunction_ball [Nonempty ι] :
     ∇ (ballTorsionFunction ι) '' ball 0 1 = ball 0 (Fintype.card ι : ℝ)⁻¹ := by
   have hn : (Fintype.card ι : ℝ)⁻¹ ≠ 0 :=
@@ -99,8 +117,8 @@ theorem image_gradient_ballTorsionFunction_ball [Nonempty ι] :
 
 variable (μ : Measure (EuclideanSpace ℝ ι)) [μ.IsAddHaarMeasure]
 
-/-- The measure of the gradient image of the unit ball under the torsion function is `n⁻ⁿ μ(B)`.
-In dimension `0` both sides are the measure of the single point of the space. -/
+/-- The measure of the gradient image of the unit ball under the torsion function is
+$`n^{-n} \mu(B)`. In dimension $`0` both sides are the measure of the single point of the space. -/
 theorem addHaar_image_gradient_ballTorsionFunction_ball :
     μ (∇ (ballTorsionFunction ι) '' ball 0 1) =
       ENNReal.ofReal ((Fintype.card ι : ℝ)⁻¹ ^ Fintype.card ι) * μ (ball 0 1) := by
@@ -116,18 +134,18 @@ theorem addHaar_image_gradient_ballTorsionFunction_ball :
 
 omit [μ.IsAddHaarMeasure] in
 /-- The integral of the absolute Hessian determinant of the torsion function over the unit ball
-is `n⁻ⁿ μ(B)`. -/
+is $`n^{-n} \mu(B)`. -/
 theorem setLIntegral_abs_det_hessianOperator_ballTorsionFunction_ball :
     ∫⁻ y in ball 0 1, ENNReal.ofReal |(hessianOperator (ballTorsionFunction ι) y).det| ∂μ =
       ENNReal.ofReal ((Fintype.card ι : ℝ)⁻¹ ^ Fintype.card ι) * μ (ball 0 1) := by
   simp_rw [abs_det_hessianOperator_ballTorsionFunction]
   exact setLIntegral_const _ _
 
-/-- **The equality case of the Aleksandrov measure estimate.** For the torsion function on the unit
+/-- *The equality case of the Aleksandrov measure estimate.* For the torsion function on the unit
 ball, the change-of-variables inequality
-`μ (∇v(Γ⁺)) ≤ ∫_{Γ⁺} |det D²v| dμ`
-(`TauCeti.PDE.addHaar_image_gradient_le_lintegral_abs_det_hessianOperator`) over the upper contact
-set `Γ⁺` is an equality, both sides being `n⁻ⁿ μ(B)`. -/
+$`\mu(\nabla v(\Gamma^+)) \le \int_{\Gamma^+} |\det D^2 v| \, d\mu`
+({name}`TauCeti.PDE.addHaar_image_gradient_le_lintegral_abs_det_hessianOperator`) over the upper
+contact set $`\Gamma^+` is an equality, both sides being $`n^{-n} \mu(B)`. -/
 theorem addHaar_image_gradient_upperContactSet_ballTorsionFunction_ball :
     μ (∇ (ballTorsionFunction ι) '' upperContactSet (ballTorsionFunction ι) (ball 0 1)) =
       ∫⁻ y in upperContactSet (ballTorsionFunction ι) (ball 0 1),
@@ -135,11 +153,11 @@ theorem addHaar_image_gradient_upperContactSet_ballTorsionFunction_ball :
   rw [upperContactSet_ballTorsionFunction, addHaar_image_gradient_ballTorsionFunction_ball,
     setLIntegral_abs_det_hessianOperator_ballTorsionFunction_ball]
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate for the torsion function.** On the unit ball, with
-`a = I`, `D* = 1` and `f = -1`, the estimate
-`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow` gives
-`v ≤ diam B / (n |B|^{1/n}) · |B|^{1/n} = 2 / n`. The true maximum is `1 / (2n)`
-(`TauCeti.PDE.ballTorsionFunction_le`). -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate for the torsion function.* On the unit ball, with
+$`a = I`, $`D^* = 1` and $`f = -1`, the estimate
+{name}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow` gives
+$`v \le \operatorname{diam} B / (n |B|^{1/n}) \cdot |B|^{1/n} = 2 / n`. The true maximum is
+$`1 / (2n)` ({name}`TauCeti.PDE.ballTorsionFunction_le`). -/
 theorem ballTorsionFunction_le_two_div_card {x : EuclideanSpace ℝ ι}
     (hx : x ∈ ball 0 1) : ballTorsionFunction ι x ≤ 2 / Fintype.card ι := by
   classical

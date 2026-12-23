@@ -9,43 +9,50 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Restriction
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.Holder.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight of the positive-time Schauder estimate is sharp
 
 The positive-time Schauder estimate
-(`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`)
-says that for `0 < δ < T` the restriction of `u` to `ℝⁿ × [δ, T]` satisfies
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.PositiveTime.Basic")}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`)
+says that for $`0 < \delta < T` the restriction of $`u` to $`\mathbb{R}^n \times [\delta, T]`
+satisfies
 
-`δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≤ C (‖P u‖_{α,par} + sup |u(·, 0)|)`.
+$`\delta^{1 + \alpha/2} \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \le C \left(\|P u\|_{\alpha,\mathrm{par}} + \sup |u(\cdot, 0)|\right)`.
 
-This file shows that the exponent `1 + α/2` of the weight cannot be lowered, already for the heat
-equation. The witnesses are the plane waves `u(x, t) = exp (-t ‖ξ‖²) cos ⟪ξ, x⟫`, which solve the
-heat equation with initial values bounded by `1`. Their time derivative
-`∂ₜu = -‖ξ‖² exp (-t ‖ξ‖²) cos ⟪ξ, x⟫` changes by `2 ‖ξ‖² exp (-a ‖ξ‖²)` at time `a` over the
-spatial distance `π / ‖ξ‖`, half a period, so on every slab `E × [a, b]`
+This file shows that the exponent $`1 + \alpha/2` of the weight cannot be lowered, already for the
+heat equation. The witnesses are the plane waves
+$`u(x, t) = \exp(-t \|\xi\|^2) \cos\langle \xi, x\rangle`, which solve the heat equation with
+initial values bounded by $`1`. Their time derivative
+$`\partial_t u = -\|\xi\|^2 \exp(-t \|\xi\|^2) \cos\langle \xi, x\rangle` changes by
+$`2 \|\xi\|^2 \exp(-a \|\xi\|^2)` at time $`a` over the spatial distance $`\pi / \|\xi\|`, half a
+period, so on every slab $`E \times [a, b]`
 
-`2 exp (-a ‖ξ‖²) ‖ξ‖^(2 + α) ≤ π^α ‖u‖_{2+α,par;[a,b]}`
+$`2 \exp(-a \|\xi\|^2) \|\xi\|^{2 + \alpha} \le \pi^\alpha \|u\|_{2+\alpha,\mathrm{par};[a,b]}`
 
-(`TauCeti.ParabolicC2HolderSpace.le_pi_rpow_mul_norm_of_coe_eq_exp_neg_mul_cos_inner`).
-At the frequency `‖ξ‖² = 1 / δ` the right weight therefore leaves a quantity bounded below
-independently of `δ`: on a nontrivial space, for every `0 < δ < T` there is a datum `g` bounded by
-`1` whose heat flow satisfies `δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≥ 2 / (e π^α)`
-(`TauCeti.ParabolicC2HolderSpace.exists_le_rpow_mul_norm_restrictL_heatCauchyPotentialL`).
-Consequently, for every `γ < 1 + α/2` no constant `C` gives
-`δ^γ ‖u‖_{2+α,par;[δ,T]} ≤ C (‖P u‖_{α,par} + sup |u(·, 0)|)` for the heat operator `P` on `ℝⁿ`,
-`n ≥ 1`; this is
-`TauCeti.ParabolicC2HolderSpace.not_exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`.
+({forward}`TauCeti.ParabolicC2HolderSpace.le_pi_rpow_mul_norm_of_coe_eq_exp_neg_mul_cos_inner`). At
+the frequency $`\|\xi\|^2 = 1 / \delta` the right weight therefore leaves a quantity bounded below
+independently of $`\delta`: on a nontrivial space, for every $`0 < \delta < T` there is a datum $`g`
+bounded by $`1` whose heat flow satisfies
+$`\delta^{1 + \alpha/2} \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \ge 2 / (e \pi^\alpha)`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_le_rpow_mul_norm_restrictL_heatCauchyPotentialL`).
+Consequently, for every $`\gamma < 1 + \alpha/2` no constant $`C` gives
+$`\delta^\gamma \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \le C \left(\|P u\|_{\alpha,\mathrm{par}} + \sup |u(\cdot, 0)|\right)`
+for the heat operator $`P` on $`\mathbb{R}^n`, $`n \ge 1`; this is
+{forward}`TauCeti.ParabolicC2HolderSpace.not_exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`.
 
-For a Lipschitz datum the same weight leaves the factor `√δ`
-(`TauCeti.exists_le_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`); the
-plane waves show that for merely bounded data nothing is left over.
+For a Lipschitz datum the same weight leaves the factor $`\sqrt{\delta}`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.HolderDatum")}`TauCeti.exists_le_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`);
+the plane waves show that for merely bounded data nothing is left over.
 
 ## References
 
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser,
-  1995, Chapter 5 (Hölder estimates with weights in time near `t = 0`).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964, Chapter 3.
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser,
+  1995, Chapter 5 (Hölder estimates with weights in time near $`t = 0`).
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964, Chapter 3.
 -/
 
 public section
@@ -62,9 +69,10 @@ section PlaneWave
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {a b : ℝ}
   {hab : a < b} {ξ : E}
 
-/-- **The time derivative of a plane wave.** If an element `v` of `C_b^{2+α,1+α/2}(E × [a, b])` is
-the plane wave `exp (-t ‖ξ‖²) cos ⟪ξ, x⟫`, then its time derivative field is
-`-‖ξ‖² exp (-t ‖ξ‖²) cos ⟪ξ, x⟫`, also at the endpoints of the slab. -/
+/-- *The time derivative of a plane wave.* If an element {lean}`v` of
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])` is the plane wave
+$`\exp(-t \|\xi\|^2) \cos\langle \xi, x\rangle`, then its time derivative field is
+$`-\|\xi\|^2 \exp(-t \|\xi\|^2) \cos\langle \xi, x\rangle`, also at the endpoints of the slab. -/
 theorem timeDerivL_slabMk_of_coe_eq_exp_neg_mul_cos_inner (v : ParabolicC2HolderSpace α E ℝ hab)
     (hv : ∀ p, v p = exp (-((p : ParabolicSpaceTime E).time * ‖ξ‖ ^ 2)) *
       cos ⟪ξ, (p : ParabolicSpaceTime E).space⟫) (x : E) (t : Icc a b) :
@@ -83,10 +91,12 @@ theorem timeDerivL_slabMk_of_coe_eq_exp_neg_mul_cos_inner (v : ParabolicC2Holder
   exact (uniqueDiffOn_Icc hab t t.property).eq_deriv _ (v.hasTimeDerivWithinAt x t)
     (hd.congr hslice (hslice t.property))
 
-/-- **The norm of a plane wave on a slab.** An element `v` of `C_b^{2+α,1+α/2}(E × [a, b])` that is
-the plane wave `exp (-t ‖ξ‖²) cos ⟪ξ, x⟫` has norm
-`‖v‖ ≥ 2 π^(-α) exp (-a ‖ξ‖²) ‖ξ‖^(2 + α)`: at time `a` its time derivative changes by
-`2 ‖ξ‖² exp (-a ‖ξ‖²)` over the spatial distance `π / ‖ξ‖`. -/
+/-- *The norm of a plane wave on a slab.* An element {lean}`v` of
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])` that is the plane wave
+$`\exp(-t \|\xi\|^2) \cos\langle \xi, x\rangle` has norm
+$`\|v\| \ge 2 \pi^{-\alpha} \exp(-a \|\xi\|^2) \|\xi\|^{2 + \alpha}`: at time {lean}`a` its time
+derivative changes by $`2 \|\xi\|^2 \exp(-a \|\xi\|^2)` over the spatial distance $`\pi / \|\xi\|`.
+-/
 theorem le_pi_rpow_mul_norm_of_coe_eq_exp_neg_mul_cos_inner (v : ParabolicC2HolderSpace α E ℝ hab)
     (hv : ∀ p, v p = exp (-((p : ParabolicSpaceTime E).time * ‖ξ‖ ^ 2)) *
       cos ⟪ξ, (p : ParabolicSpaceTime E).space⟫) :
@@ -129,10 +139,12 @@ section HeatFlow
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The weighted norm of a plane wave at the scale `δ`.** On a nontrivial space, for `α ≤ 1` and
-`0 < δ < T` there is a datum `g ∈ C_b^{2,α}(E)` bounded by `1`, the plane wave `cos ⟪ξ, ·⟫` with
-`‖ξ‖² = 1 / δ`, whose heat flow `u` on `E × [0, T]` satisfies
-`δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≥ 2 / (e π^α)`. The lower bound is independent of `δ`. -/
+/-- *The weighted norm of a plane wave at the scale {lean}`δ`.* On a nontrivial space, for
+$`\alpha \le 1` and $`0 < \delta < T` there is a datum $`g \in C_b^{2,\alpha}(E)` bounded by $`1`,
+the plane wave $`\cos\langle \xi, \cdot\rangle` with $`\|\xi\|^2 = 1 / \delta`, whose heat flow $`u`
+on $`E \times [0, T]` satisfies
+$`\delta^{1 + \alpha/2} \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \ge 2 / (e \pi^\alpha)`. The lower
+bound is independent of {lean}`δ`. -/
 theorem exists_le_rpow_mul_norm_restrictL_heatCauchyPotentialL [Nontrivial E] (hα : α ≤ 1)
     {T : ℝ} (hT : 0 < T) {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T) :
     ∃ g : CkHolderSpace 2 α E ℝ, (∀ x, |g x| ≤ 1) ∧
@@ -169,13 +181,14 @@ section Euclidean
 
 variable {α : ℝ≥0} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The weight `δ^(1 + α/2)` cannot be lowered.** On `ℝⁿ`, `n ≥ 1`, for `α ≤ 1`, `T > 0` and every
-exponent `γ < 1 + α/2`, there is no constant `C` such that every `u ∈ C_b^{2+α,1+α/2}(ℝⁿ × [0, T])`
-with initial values bounded by `M` satisfies, for all `0 < δ < T`,
-`δ^γ ‖u‖_{2+α,par;[δ,T]} ≤ C (‖∂ₜu - Δu‖_{α,par} + M)`. So the weight of the positive-time
-Schauder estimate
-`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL` is
-sharp, already for the heat operator. -/
+/-- *The weight $`\delta^{1 + \alpha/2}` cannot be lowered.* On $`\mathbb{R}^n`, $`n \ge 1`, for
+$`\alpha \le 1`, $`T > 0` and every exponent $`\gamma < 1 + \alpha/2`, there is no constant $`C`
+such that every $`u \in C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` with initial values
+bounded by $`M` satisfies, for all $`0 < \delta < T`,
+$`\delta^\gamma \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \le C \left(\|\partial_t u - \Delta u\|_{\alpha,\mathrm{par}} + M\right)`.
+So the weight of the positive-time Schauder estimate
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.PositiveTime.Basic")}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`
+is sharp, already for the heat operator. -/
 theorem not_exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL [Nonempty ι]
     (hα : α ≤ 1) {T : ℝ≥0} (hT : (0 : ℝ) < T) {γ : ℝ} (hγ : γ < 1 + (α : ℝ) / 2) :
     ¬∃ C : ℝ, ∀ (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ hT) {M : ℝ},

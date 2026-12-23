@@ -10,77 +10,91 @@ public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.NonDivergence
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.InnerProductSpace.Young
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison principle for parabolic equations on the whole space
 
-On the slab `Q = [0, T] × ℝⁿ`, with `ℝⁿ = EuclideanSpace ℝ ι`, consider the parabolic operator in
-non-divergence form
+On the slab $`Q = [0, T] \times \mathbb{R}^n`, with
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, consider the parabolic operator
+in non-divergence form
 
-`P u = ∂ₜu - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - \sum_{i,j} a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-with time-dependent coefficients `a : ℝ → ℝⁿ → Matrix ι ι ℝ`, `b : ℝ → ℝⁿ → ℝⁿ` and
-`c : ℝ → ℝⁿ → ℝ`. A function `u : ℝ → ℝⁿ → ℝ` (time first, so `u t` is the spatial slice at time
-`t`) is a classical solution when it is continuous on `Q`, `C²` in space and differentiable in time
-for `0 < t < T`. In Lean `∂ᵢ∂ⱼu` at `(t, x)` is
-`fderiv ℝ (fderiv ℝ (u t)) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)`, `bⁱ ∂ᵢu` is
-`fderiv ℝ (u t) x (b t x)` and `∂ₜu` is `deriv (fun s ↦ u s x) t`, as in
-`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic` and
-`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic`.
+with time-dependent coefficients
+$`a : \mathbb{R} \to \mathbb{R}^n \to \operatorname{Matrix}(\iota, \iota, \mathbb{R})`,
+$`b : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}^n` and
+$`c : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`. A function
+$`u : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}` (time first, so $`u(t)` is the spatial slice at
+time $`t`) is a classical solution when it is continuous on $`Q`, $`C^2` in space and differentiable
+in time for $`0 < t < T`. In Lean $`\partial_i \partial_j u` at $`(t, x)` is
+$`\operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, u(t)), x, e_i, e_j)` with
+$`e_i = \operatorname{EuclideanSpace.single}(i, 1)`,
+$`b^i \partial_i u` is $`\operatorname{fderiv}(\mathbb{R}, u(t), x, b(t, x))` and $`\partial_t u` is
+$`\operatorname{deriv}(s \mapsto u(s, x), t)`, as in
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic` and
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic`.
 
-The coefficients are only required to satisfy, for `0 < t < T`,
+The coefficients are only required to satisfy, for $`0 < t < T`,
 
-* `0 ≤ ξᵀ a(t, x) ξ` (degenerate ellipticity) and `tr a(t, x) ≤ Λ (1 + ‖x‖²)`;
-* `‖b(t, x)‖ ≤ β (1 + ‖x‖)`;
-* `c(t, x) ≤ γ`, an upper bound only.
+* $`0 \le \xi^T a(t, x) \xi` (degenerate ellipticity) and
+  $`\operatorname{tr} a(t, x) \le \Lambda (1 + \|x\|^2)`;
+* $`\|b(t, x)\| \le \beta (1 + \|x\|)`;
+* $`c(t, x) \le \gamma`, an upper bound only.
 
 No regularity of the coefficients is needed, since the argument is pointwise. These growth
-conditions contain bounded coefficients: a uniformly elliptic `a` with `ξᵀ a ξ ≤ Λ' ‖ξ‖²` has
-`tr a ≤ n Λ'`, and `tr a ≤ Λ`, `‖b‖ ≤ β` imply the bounds above with the same `Λ`, `β`. They
-also allow unbounded coefficients such as the Ornstein–Uhlenbeck drift `b(x) = -x`. If a
-classical solution `u`, bounded above, satisfies `P u ≤ F` and `u(·, 0) ≤ M`, where `0 ≤ γ`,
-`0 ≤ M` and `0 ≤ F`, then
+conditions contain bounded coefficients: a uniformly elliptic $`a` with
+$`\xi^T a \xi \le \Lambda' \|\xi\|^2` has $`tr a \le n \Lambda'`, and $`tr a \le \Lambda`,
+$`\|b\| \le \beta` imply the bounds above with the same $`\Lambda`, $`\beta`. They also allow
+unbounded coefficients such as the Ornstein–Uhlenbeck drift $`b(x) = -x`. If a classical solution
+$`u`, bounded above, satisfies $`P u \le F` and $`u(\cdot, 0) \le M`, where $`0 \le \gamma`,
+$`0 \le M` and $`0 \le F`, then
 
-`u(t, x) ≤ exp (γ t) (M + t F)`.
+$`u(t, x) \le \exp(\gamma(t), M + t(F))`.
 
-Taking `γ = C₊ = max (0, sup c)`, `M = sup u(·, 0)⁺` and `F = sup (P u)⁺` gives
-`sup u⁺ ≤ exp (C₊ T) (sup u(·, 0)⁺ + T sup (P u)⁺)`. The comparison principle and uniqueness for
-the Cauchy problem among classical solutions with bounded difference follow. These are the
-whole-space analogues of the maximum principle on bounded cylinders
-(`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.NonDivergence`); on `ℝⁿ` the parabolic boundary
-is the initial slice alone, and the boundedness hypothesis replaces the lateral boundary
-condition.
+Taking $`\gamma = C_+ = \max(0, \sup c)`, $`M = \sup u(\cdot, 0)^+` and $`F = \sup (P u)^+` gives
+$`\sup u^+ \le \exp (C_+ T) (\sup u(\cdot, 0)^+ + T \sup (P u)^+)`. The comparison principle and
+uniqueness for the Cauchy problem among classical solutions with bounded difference follow. These
+are the whole-space analogues of the maximum principle on bounded cylinders
+({module}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.NonDivergence`); on $`\mathbb{R}^n` the
+parabolic boundary is the initial slice alone, and the boundedness hypothesis replaces the lateral
+boundary condition.
 
 ## The argument
 
-First let `c ≤ 0`, `P u ≤ 0` and `u(·, 0) ≤ 0`. The barrier `ψ(t, x) = exp (K t) (1 + ‖x‖²)` with
-`K = 2 |Λ| + 3 |β| + 1` satisfies `P ψ > 0` wherever `u > 0`, because
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼ‖x‖² = 2 tr a ≤ 2 |Λ| (1 + ‖x‖²)` and `2 ⟪x, b⟫ ≤ 3 |β| (1 + ‖x‖²)`. Since `u` is
-bounded above, `u - ε ψ` is negative outside a ball, so if it were positive somewhere on
-`[0, τ] × ℝⁿ` it would attain a positive maximum on a compact cylinder, at a point with `t > 0`.
-There its spatial gradient vanishes, its principal part is nonpositive and its time derivative is
-nonnegative, which contradicts `P (u - ε ψ) < 0`. Letting `ε → 0` gives `u ≤ 0`. The general
-bound follows by applying this to `exp (-γ t) u - (M + t F)`, which satisfies the same kind of
-inequality with the zeroth-order coefficient `c - γ ≤ 0`.
+First let $`c \le 0`, $`P u \le 0` and $`u(\cdot, 0) \le 0`. The barrier
+$`\psi(t, x) = \exp(K t) (1 + \|x\|^2)` with $`K = 2 |\Lambda| + 3 |\beta| + 1` satisfies
+$`P \psi > 0` wherever $`u > 0`, because
+$`\sum_{i,j} a^{ij} \partial_i \partial_j \|x\|^2 = 2 \operatorname{tr} a \le 2 |\Lambda| (1 + \|x\|^2)`
+and $`2 \langle x, b \rangle \le 3 |\beta| (1 + \|x\|^2)`. Since $`u` is bounded above,
+$`u - \varepsilon \psi` is negative outside a ball, so if it were positive somewhere on
+$`[0, \tau] \times \mathbb{R}^n` it would attain a positive maximum on a compact cylinder, at a
+point with $`t > 0`. There its spatial gradient vanishes, its principal part is nonpositive and its
+time derivative is nonnegative, which contradicts $`P(u - \varepsilon \psi) < 0`. Letting
+$`\varepsilon \to 0` gives $`u \le 0`. The general bound follows by applying this to
+$`\exp(-\gamma t) u - (M + t F)`, which satisfies the same kind of inequality with the zeroth-order
+coefficient $`c - \gamma \le 0`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`:
-  **the a priori bound** `u ≤ exp (γ t) (M + t F)` for subsolutions `P u ≤ F`.
-* `abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`:
-  the two-sided bound for `|P u| ≤ F`.
-* `le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_initial`:
-  **the comparison principle**.
-* `eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_initial`:
+* {forward (full := TauCeti.PDE.le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add)}`le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`:
+  *the a priori bound* $`u \le \exp(\gamma(t), M + t(F))` for subsolutions $`P u \le F`.
+* {forward (full := TauCeti.PDE.abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le)}`abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`:
+  the two-sided bound for $`|P u| \le F`.
+* {forward (full := TauCeti.PDE.le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_initial)}`le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_initial`:
+  *the comparison principle*.
+* {forward (full := TauCeti.PDE.eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_initial)}`eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_initial`:
   uniqueness for the Cauchy problem among classical solutions with bounded difference.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 4
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 4
   (Theorem 9 and its corollaries).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004),
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004),
   Chapter 4.
 -/
 
@@ -98,9 +112,10 @@ variable {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : ℝ → EuclideanSpace ℝ ι → ℝ}
   {u v : ℝ → EuclideanSpace ℝ ι → ℝ} {T Lam β γ : ℝ}
 
-/-- The barrier step of the maximum principle: if `c ≤ 0` and `P u ≤ 0`, then at a point
-`(t₀, x₀)` of the open slab where `u` is positive, the function `u - ε exp (K t) (1 + ‖x‖²)` with
-`K = 2 |Λ| + 3 |β| + 1` does not attain its maximum over `[0, t₀] × ℝⁿ`. -/
+/-- The barrier step of the maximum principle: if $`c \le 0` and $`P u \le 0`, then at a point
+$`(t_0, x_0)` of the open slab where {lean}`u` is positive, the function
+$`u - \varepsilon \exp(K t) (1 + \|x\|^2)` with $`K = 2 |\Lambda| + 3 |\beta| + 1` does not attain
+its maximum over $`[0, t_0] \times \mathbb{R}^n`. -/
 private theorem not_forall_sub_mul_exp_mul_le
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (htr : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, (a t x).trace ≤ Lam * (1 + ‖x‖ ^ 2))
@@ -158,9 +173,9 @@ private theorem not_forall_sub_mul_exp_mul_le
   have hpos : 0 < ε * e * (1 + q ^ 2) := by positivity
   nlinarith [mul_le_mul_of_nonneg_left htr' hεe.le, mul_le_mul_of_nonneg_left hinner hεe.le]
 
-/-- The perturbed bound behind the maximum principle: if `c ≤ 0`, `P u ≤ 0` and `u(·, 0) ≤ 0`,
-then `u ≤ ε exp (K t) (1 + ‖x‖²)` below the top slice, for every `ε > 0`, where
-`K = 2 |Λ| + 3 |β| + 1`. -/
+/-- The perturbed bound behind the maximum principle: if $`c \le 0`, $`P u \le 0` and
+$`u(\cdot, 0) \le 0`, then $`u \le \varepsilon \exp(K t) (1 + \|x\|^2)` below the top slice, for
+every $`\varepsilon > 0`, where $`K = 2 |\Lambda| + 3 |\beta| + 1`. -/
 private theorem le_mul_exp_mul_of_deriv_le_of_nonpos
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (htr : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, (a t x).trace ≤ Lam * (1 + ‖x‖ ^ 2))
@@ -226,8 +241,9 @@ private theorem le_mul_exp_mul_of_deriv_le_of_nonpos
   exact not_forall_sub_mul_exp_mul_le ha htr hb hc hcd hdiff hsub hε
     ⟨hpos, ht₀.2.trans_lt ht₁.2⟩ hu₀ fun s hs y ↦ hglob ⟨hs.1, hs.2.trans ht₀.2⟩ y
 
-/-- The maximum principle for `P` when `c ≤ 0`: a classical solution of `P u ≤ 0` that is
-bounded above on `[0, T] × ℝⁿ` and nonpositive on the initial slice is nonpositive. -/
+/-- The maximum principle for $`P` when $`c \le 0`: a classical solution of $`P u \le 0` that is
+bounded above on $`[0, T] \times \mathbb{R}^n` and nonpositive on the initial slice is nonpositive.
+-/
 private theorem nonpos_of_deriv_le_of_nonpos
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (htr : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, (a t x).trace ≤ Lam * (1 + ‖x‖ ^ 2))
@@ -250,12 +266,14 @@ private theorem nonpos_of_deriv_le_of_nonpos
   rw [zero_add]
   exact le_mul_exp_mul_of_deriv_le_of_nonpos ha htr hb hc hcont hbdd hcd hdiff hsub hinit hε hs x
 
-/-- **The a priori bound for parabolic equations on the whole space.** Let
-`P u = ∂ₜu - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` where, for `0 < t < T`, the matrix `a(t, x)` has
-nonnegative quadratic form and trace at most `Λ (1 + ‖x‖²)`, `‖b(t, x)‖ ≤ β (1 + ‖x‖)` and
-`c(t, x) ≤ γ` with `0 ≤ γ`. Let `u` be continuous on `[0, T] × ℝⁿ` and bounded above there, `C²`
-in space and differentiable in time for `0 < t < T`, with `P u ≤ F` there and `u(·, 0) ≤ M`,
-where `0 ≤ M` and `0 ≤ F`. Then `u(t, x) ≤ exp (γ t) (M + t F)` on `[0, T] × ℝⁿ`. -/
+/-- *The a priori bound for parabolic equations on the whole space.* Let
+$`P u = \partial_t u - \sum_{i,j} a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` where,
+for $`0 < t < T`, the matrix $`a(t, x)` has nonnegative quadratic form and trace at most
+$`\Lambda (1 + \|x\|^2)`, $`\|b(t, x)\| \le \beta (1 + \|x\|)` and $`c(t, x) \le \gamma` with
+$`0 \le \gamma`. Let {lean}`u` be continuous on $`[0, T] \times \mathbb{R}^n` and bounded above
+there, $`C^2` in space and differentiable in time for $`0 < t < T`, with $`P u \le F` there and
+$`u(\cdot, 0) \le M`, where $`0 \le M` and $`0 \le F`. Then $`u(t, x) \le \exp(\gamma(t), M + t(F))`
+on $`[0, T] \times \mathbb{R}^n`. -/
 theorem le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (htr : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, (a t x).trace ≤ Lam * (1 + ‖x‖ ^ 2))
@@ -305,12 +323,12 @@ theorem le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_
   have h := hwle ht x
   rwa [hw, sub_nonpos, Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)] at h
 
-/-- **The two-sided a priori bound for parabolic equations on the whole space.** Under the
-hypotheses on `a`, `b`, `c` of
-`le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`, a function `u`
-that is continuous and bounded on `[0, T] × ℝⁿ`, `C²` in space and differentiable in time for
-`0 < t < T`, with `|P u| ≤ F` there and `|u(·, 0)| ≤ M`, satisfies
-`|u(t, x)| ≤ exp (γ t) (M + t F)`. -/
+/-- *The two-sided a priori bound for parabolic equations on the whole space.* Under the hypotheses
+on {lean}`a`, {lean}`b`, {lean}`c` of
+{name}`le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`, a function
+{lean}`u` that is continuous and bounded on $`[0, T] \times \mathbb{R}^n`, $`C^2` in space and
+differentiable in time for $`0 < t < T`, with $`|P u| \le F` there and $`|u(\cdot, 0)| \le M`,
+satisfies $`|u(t, x)| \le \exp (\gamma t) (M + t F)`. -/
 theorem abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (htr : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, (a t x).trace ≤ Lam * (1 + ‖x‖ ^ 2))
@@ -357,11 +375,12 @@ theorem abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fd
   simp only [Pi.neg_apply] at hge
   exact abs_le.mpr ⟨by linarith, hle⟩
 
-/-- **The comparison principle for parabolic equations on the whole space.** Let `a`, `b` be as
-in `le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add` and let `c` be
-bounded above for `0 < t < T`. Let `u` and `v` be continuous on `[0, T] × ℝⁿ`, `C²` in space and
-differentiable in time for `0 < t < T`, with `u - v` bounded above. If
-`P u ≤ P v` for `0 < t < T` and `u(·, 0) ≤ v(·, 0)`, then `u ≤ v` on `[0, T] × ℝⁿ`. -/
+/-- *The comparison principle for parabolic equations on the whole space.* Let {lean}`a`, {lean}`b`
+be as in {name}`le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add` and
+let {lean}`c` be bounded above for $`0 < t < T`. Let {lean}`u` and {lean}`v` be continuous on
+$`[0, T] \times \mathbb{R}^n`, $`C^2` in space and differentiable in time for $`0 < t < T`, with
+$`u - v` bounded above. If $`P u \le P v` for $`0 < t < T` and $`u(\cdot, 0) \le v(\cdot, 0)`, then
+$`u \le v` on $`[0, T] \times \mathbb{R}^n`. -/
 theorem le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_initial
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (htr : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, (a t x).trace ≤ Lam * (1 + ‖x‖ ^ 2))
@@ -411,10 +430,11 @@ theorem le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_initia
   rw [hw, mul_zero, add_zero, mul_zero] at this
   linarith
 
-/-- **Uniqueness for the Cauchy problem on the whole space.** With `a`, `b`, `c` as in
-`le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_initial`, two functions that are
-continuous on `[0, T] × ℝⁿ` with bounded difference there, `C²` in space and differentiable in
-time for `0 < t < T`, with `P u = P v` there and `u(·, 0) = v(·, 0)`, agree on `[0, T] × ℝⁿ`. -/
+/-- *Uniqueness for the Cauchy problem on the whole space.* With {lean}`a`, {lean}`b`, {lean}`c` as
+in {name}`le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_initial`, two functions
+that are continuous on $`[0, T] \times \mathbb{R}^n` with bounded difference there, $`C^2` in space
+and differentiable in time for $`0 < t < T`, with $`P u = P v` there and
+$`u(\cdot, 0) = v(\cdot, 0)`, agree on $`[0, T] \times \mathbb{R}^n`. -/
 theorem eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_initial
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (htr : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, (a t x).trace ≤ Lam * (1 + ‖x‖ ^ 2))

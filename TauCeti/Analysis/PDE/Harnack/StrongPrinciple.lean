@@ -8,13 +8,16 @@ module
 public import TauCeti.Analysis.PDE.Harnack.Planar
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong maximum principle for planar harmonic functions
 
 This file globalizes the zero case of the planar Harnack inequality from a disk to a preconnected
-set containing a neighborhood of the distinguished point.  The local disk result gives vanishing
-on a neighborhood, and Mathlib's `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` propagates
+set containing a neighborhood of the distinguished point. The local disk result gives vanishing on a
+neighborhood, and Mathlib's {name}`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` propagates
 that equality throughout the preconnected set.
 
 Applying this zero-propagation result to differences gives the strong comparison principle and
@@ -27,24 +30,29 @@ Differential Equations*, Chapter 2, Section 2.2.
 
 ## Main declarations
 
-* `TauCeti.eq_zero_on_of_harmonicOnNhd_of_nonneg_of_eq_zero`: a nonnegative harmonic function
-  on a preconnected set that vanishes at an interior point vanishes everywhere on the set.
-* `TauCeti.eqOn_of_harmonicOnNhd_of_le_of_eq`: the strong comparison principle for planar
+* {forward}`TauCeti.eq_zero_on_of_harmonicOnNhd_of_nonneg_of_eq_zero`: a nonnegative harmonic
+  function on a preconnected set that vanishes at an interior point vanishes everywhere on the set.
+* {forward}`TauCeti.eqOn_of_harmonicOnNhd_of_le_of_eq`: the strong comparison principle for planar
   harmonic functions.
-* `TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMax`: the local strong maximum principle.
-* `TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMin`: the local strong minimum principle.
-* `TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn`: the domain-relative local strong
+* {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMax`: the local strong maximum principle.
+* {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMin`: the local strong minimum principle.
+* {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn`: the domain-relative local strong
   maximum principle.
-* `TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMinOn`: the domain-relative local strong
+* {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMinOn`: the domain-relative local strong
   minimum principle.
-* `TauCeti.eqOn_const_of_harmonicOnNhd_of_isMaxOn`: the strong maximum principle.
-* `TauCeti.eqOn_const_of_harmonicOnNhd_of_isMinOn`: the strong minimum principle.
+* {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isMaxOn`: the strong maximum principle.
+* {forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isMinOn`: the strong minimum principle.
 
-For direct use on open domains, each local-extremum theorem also has an `_of_isOpen` consumer
-form accepting `IsOpen Ω` and `a ∈ Ω` in place of the more general hypothesis `Ω ∈ 𝓝 a`. The
-open-domain forms of the vanishing, comparison and global-extremum theorems hold in every
-finite-dimensional real inner product space, and are proved from Hopf's lemma in
-`TauCeti.Analysis.InnerProductSpace.Laplacian.StrongMaximumPrinciple`.
+For direct use on open domains, each local-extremum theorem also has a consumer form
+({forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMax_of_isOpen`,
+{forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMin_of_isOpen`,
+{forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn_of_isOpen` and
+{forward}`TauCeti.eqOn_const_of_harmonicOnNhd_of_isLocalMinOn_of_isOpen`) accepting
+$`\operatorname{IsOpen}(\Omega)` and $`a \in \Omega` in place of the more general hypothesis
+$`\Omega \in \mathcal{N} a`. The open-domain forms of the vanishing, comparison and global-extremum
+theorems hold in every finite-dimensional real inner product space, and are proved from
+Hopf's lemma in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Laplacian.StrongMaximumPrinciple`.
 -/
 
 public section
@@ -77,10 +85,10 @@ theorem eq_zero_on_of_harmonicOnNhd_of_nonneg_of_eq_zero
   filter_upwards [ball_mem_nhds a hr] with z hz
   exact hzero hz
 
-/-- **Strong comparison principle for planar harmonic functions.**
+/-- *Strong comparison principle for planar harmonic functions.*
 
-Let `f` and `g` be harmonic on a preconnected set that is a neighborhood of `a`.  If `f ≤ g`
-throughout the set and they agree at `a`, then they agree throughout the set. -/
+Let {lean}`f` and {lean}`g` be harmonic on a preconnected set that is a neighborhood of {lean}`a`.
+If $`f \le g` throughout the set and they agree at {lean}`a`, then they agree throughout the set. -/
 theorem eqOn_of_harmonicOnNhd_of_le_of_eq
     (hΩa : Ω ∈ 𝓝 a) (hΩconn : IsPreconnected Ω) (hf : HarmonicOnNhd f Ω)
     (hg : HarmonicOnNhd g Ω) (hfg : ∀ z ∈ Ω, f z ≤ g z) (hfg_a : f a = g a) :
@@ -98,7 +106,7 @@ theorem eqOn_of_harmonicOnNhd_of_le_of_eq
   have hz_zero := hzero hz
   exact (sub_eq_zero.mp (by simpa only [Pi.sub_apply, Pi.zero_apply] using hz_zero)).symm
 
-/-- **Local strong maximum principle for planar harmonic functions.**
+/-- *Local strong maximum principle for planar harmonic functions.*
 
 A real-valued harmonic function on a preconnected planar set that contains a neighborhood of a
 local maximum point is constant throughout the set. -/
@@ -118,14 +126,14 @@ theorem eqOn_const_of_harmonicOnNhd_of_isLocalMax
   filter_upwards [ball_mem_nhds a hr] with z hz
   exact hconst hz
 
-/-- Open-domain form of `eqOn_const_of_harmonicOnNhd_of_isLocalMax`. -/
+/-- Open-domain form of {name}`eqOn_const_of_harmonicOnNhd_of_isLocalMax`. -/
 theorem eqOn_const_of_harmonicOnNhd_of_isLocalMax_of_isOpen
     (hΩopen : IsOpen Ω) (ha : a ∈ Ω) (hΩconn : IsPreconnected Ω)
     (hf : HarmonicOnNhd f Ω) (hmax : IsLocalMax f a) :
     EqOn f (const ℂ (f a)) Ω :=
   eqOn_const_of_harmonicOnNhd_of_isLocalMax (hΩopen.mem_nhds ha) hΩconn hf hmax
 
-/-- **Local strong minimum principle for planar harmonic functions.**
+/-- *Local strong minimum principle for planar harmonic functions.*
 
 A real-valued harmonic function on a preconnected planar set that contains a neighborhood of a
 local minimum point is constant throughout the set. -/
@@ -136,14 +144,14 @@ theorem eqOn_const_of_harmonicOnNhd_of_isLocalMin
   intro z hz
   simpa only [Pi.neg_apply, Function.const_apply, neg_inj] using hneg hz
 
-/-- Open-domain form of `eqOn_const_of_harmonicOnNhd_of_isLocalMin`. -/
+/-- Open-domain form of {name}`eqOn_const_of_harmonicOnNhd_of_isLocalMin`. -/
 theorem eqOn_const_of_harmonicOnNhd_of_isLocalMin_of_isOpen
     (hΩopen : IsOpen Ω) (ha : a ∈ Ω) (hΩconn : IsPreconnected Ω)
     (hf : HarmonicOnNhd f Ω) (hmin : IsLocalMin f a) :
     EqOn f (const ℂ (f a)) Ω :=
   eqOn_const_of_harmonicOnNhd_of_isLocalMin (hΩopen.mem_nhds ha) hΩconn hf hmin
 
-/-- **Domain-relative local strong maximum principle for planar harmonic functions.**
+/-- *Domain-relative local strong maximum principle for planar harmonic functions.*
 
 A real-valued harmonic function on a preconnected planar set that contains a neighborhood of a
 relative local maximum point is constant throughout the set. -/
@@ -152,14 +160,14 @@ theorem eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn
     (hmax : IsLocalMaxOn f Ω a) : EqOn f (const ℂ (f a)) Ω :=
   eqOn_const_of_harmonicOnNhd_of_isLocalMax hΩa hΩconn hf (hmax.isLocalMax hΩa)
 
-/-- Open-domain form of `eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn`. -/
+/-- Open-domain form of {name}`eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn`. -/
 theorem eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn_of_isOpen
     (hΩopen : IsOpen Ω) (ha : a ∈ Ω) (hΩconn : IsPreconnected Ω)
     (hf : HarmonicOnNhd f Ω) (hmax : IsLocalMaxOn f Ω a) :
     EqOn f (const ℂ (f a)) Ω :=
   eqOn_const_of_harmonicOnNhd_of_isLocalMaxOn (hΩopen.mem_nhds ha) hΩconn hf hmax
 
-/-- **Domain-relative local strong minimum principle for planar harmonic functions.**
+/-- *Domain-relative local strong minimum principle for planar harmonic functions.*
 
 A real-valued harmonic function on a preconnected planar set that contains a neighborhood of a
 relative local minimum point is constant throughout the set. -/
@@ -168,14 +176,14 @@ theorem eqOn_const_of_harmonicOnNhd_of_isLocalMinOn
     (hmin : IsLocalMinOn f Ω a) : EqOn f (const ℂ (f a)) Ω :=
   eqOn_const_of_harmonicOnNhd_of_isLocalMin hΩa hΩconn hf (hmin.isLocalMin hΩa)
 
-/-- Open-domain form of `eqOn_const_of_harmonicOnNhd_of_isLocalMinOn`. -/
+/-- Open-domain form of {name}`eqOn_const_of_harmonicOnNhd_of_isLocalMinOn`. -/
 theorem eqOn_const_of_harmonicOnNhd_of_isLocalMinOn_of_isOpen
     (hΩopen : IsOpen Ω) (ha : a ∈ Ω) (hΩconn : IsPreconnected Ω)
     (hf : HarmonicOnNhd f Ω) (hmin : IsLocalMinOn f Ω a) :
     EqOn f (const ℂ (f a)) Ω :=
   eqOn_const_of_harmonicOnNhd_of_isLocalMinOn (hΩopen.mem_nhds ha) hΩconn hf hmin
 
-/-- **Strong maximum principle for planar harmonic functions, global-extremum form.**
+/-- *Strong maximum principle for planar harmonic functions, global-extremum form.*
 
 A real-valued harmonic function on a preconnected planar set that contains a neighborhood of an
 attained maximum point is constant throughout the set. -/
@@ -185,7 +193,7 @@ theorem eqOn_const_of_harmonicOnNhd_of_isMaxOn
   exact eqOn_const_of_harmonicOnNhd_of_isLocalMax hΩa hΩconn hf
     (hmax.isLocalMax hΩa)
 
-/-- **Strong minimum principle for planar harmonic functions, global-extremum form.**
+/-- *Strong minimum principle for planar harmonic functions, global-extremum form.*
 
 A real-valued harmonic function on a preconnected planar set that contains a neighborhood of an
 attained minimum point is constant throughout the set. -/

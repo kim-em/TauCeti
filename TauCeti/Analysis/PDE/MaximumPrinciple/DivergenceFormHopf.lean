@@ -26,52 +26,60 @@ import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Representative
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf's boundary-point lemma on the unit annulus
 
 This file proves Hopf's boundary-point lemma for divergence-form weak supersolutions in a normal
-form, on the annulus `D = {1/2 < ‖z‖ < 1}` of `ℝ^{n+1}` (`TauCeti.PDE.unitAnnulus`), with
-coefficients close to a constant matrix and small lower-order terms. The general lemma at a point
-of the sphere of an interior ball, in
-`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Ball`, is reduced to it by rescaling.
-The version with a flux term `eⁱ u` inside the divergence, in
-`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Flux`
-(`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_add_setIntegral_flux_nonneg`), is in
-turn reduced to the lemma on a ball by a change of unknown.
+form, on the annulus $`D = \{1/2 < \|z\| < 1\}` of $`\mathbb{R}^{n+1}`
+({forward}`TauCeti.PDE.unitAnnulus`), with coefficients close to a constant matrix and small
+lower-order terms. The general lemma at a point of the sphere of an interior ball, in
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Ball`, is reduced to it
+by rescaling. The version with a flux term $`e^i u` inside the divergence, in
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Flux`
+({name (scope := "TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Flux")}`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_add_setIntegral_flux_nonneg`),
+is in turn reduced to the lemma on a ball by a change of unknown.
 
-Let `b` be uniformly elliptic and `α`-Hölder, `0 < α < 1`, close to a matrix `A`, let `β ∈ L^q(D)`
-be a drift and `0 ≤ c ∈ L^{q/2}(D)` a mass coefficient in the Morrey space `L^{1, n + α}(D)`,
-`q > max 2 (n + 1)`, with all three small. Let `uε` be a weak supersolution of
-`-div (b ∇uε) + β · ∇uε + c uε ≥ 0` on `D` with a continuous representative `ĝ` such that
-`ĝ ≥ s₀` on the outer sphere, `ĝ ≥ s₀ + θ Φ` on the inner sphere and `c s₀ ≤ 0`, where
-`Φ(z) = e^{-κ‖z‖²} - e^{-κ}` is the Gaussian barrier (`TauCeti.PDE.gaussBarrier`). Then `ĝ` grows
-linearly into `D` at every point `ν` of the outer sphere:
-`s₀ + θ κ e^{-κ} t / 2 ≤ ĝ ((1 - t) ν)` for `0 < t < 1/2`
-(`TauCeti.PDE.exists_add_mul_le_of_forall_energyFormH1_nonneg_unitAnnulus`).
+Let $`b` be uniformly elliptic and $`\alpha`-Hölder, $`0 < \alpha < 1`, close to a matrix $`A`, let
+$`\beta \in L^q(D)` be a drift and $`0 \le c \in L^{q/2}(D)` a mass coefficient in the Morrey space
+$`L^{1, n + \alpha}(D)`, {forward_lean}`q > max 2 (n + 1)`, with all three small. Let
+$`u_\varepsilon` be a weak supersolution of
+$`-\operatorname{div}(b \nabla u_\varepsilon) + \beta \cdot \nabla u_\varepsilon + c u_\varepsilon \ge 0`
+on $`D` with a continuous representative {forward_lean}`ĝ` such that $`\hat{g} \ge s_0` on the outer
+sphere, $`\hat{g} \ge s_0 + \theta \Phi` on the inner sphere and $`c s_0 \le 0`, where
+$`\Phi(z) = e^{-\kappa\|z\|^2} - e^{-\kappa}` is the Gaussian barrier
+({forward}`TauCeti.PDE.gaussBarrier`). Then {forward_lean}`ĝ` grows linearly into $`D` at every
+point $`\nu` of the outer sphere: $`s_0 + \theta \kappa e^{-\kappa} t / 2 \le \hat{g}((1 - t) \nu)`
+for $`0 < t < 1/2`
+({forward}`TauCeti.PDE.exists_add_mul_le_of_forall_energyFormH1_nonneg_unitAnnulus`).
 
 ## The argument
 
-For `κ` large, the Gaussian subsolution bound gives `div (A ∇Φ) ≥ 0`;
-unlike Rosales we use this explicit barrier, so `A` need not be symmetric. Lax–Milgram gives
-corrections `ψ, χ ∈ H¹₀(D)` with `-div (b ∇ψ) = div ((b - A) ∇Φ)` and
-`-div (b ∇χ) = -((B + 2) |β| + 2 c)`, where `B` bounds `|∇Φ|`. Morrey's global `C^{1,α}` estimate
-on `D` with data in `L^q` and in the Morrey space
-(`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_isBounded_of_morreyNormPow_le`), fed by the
-energy bounds, makes `∇ψ` and `∇χ` small, so that `s₀ + θ (Φ + ψ + χ)` is a weak subsolution:
-`χ` absorbs the drift term `β · ∇(Φ + ψ + χ)` and the mass term `c (Φ + ψ + χ)`. The weak
-comparison principle with a drift in `L^q` and an unbounded nonnegative mass coefficient
-(`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_measure_ne_top`) gives
-`s₀ + θ (Φ + ψ + χ) ≤ ĝ` on `D`, and the corrections have Lipschitz representatives vanishing at `ν`
-with small constants.
+For $`\kappa` large, the Gaussian subsolution bound gives $`\operatorname{div}(A \nabla\Phi) \ge 0`;
+unlike Rosales we use this explicit barrier, so $`A` need not be symmetric. Lax–Milgram gives
+corrections $`\psi, \chi \in H^1_0(D)` with
+$`-\operatorname{div}(b \nabla\psi) = \operatorname{div}((b - A) \nabla\Phi)` and
+$`-\operatorname{div}(b \nabla\chi) = -((B + 2) |\beta| + 2 c)`, where $`B` bounds $`|\nabla\Phi|`.
+Morrey's global $`C^{1,\alpha}` estimate on $`D` with data in $`L^q` and in the Morrey space
+({name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_isBounded_of_morreyNormPow_le`), fed by
+the energy bounds, makes $`\nabla\psi` and $`\nabla\chi` small, so that
+$`s_0 + \theta (\Phi + \psi + \chi)` is a weak subsolution: $`\chi` absorbs the drift term
+$`\beta \cdot \nabla(\Phi + \psi + \chi)` and the mass term $`c (\Phi + \psi + \chi)`. The weak
+comparison principle with a drift in $`L^q` and an unbounded nonnegative mass coefficient
+({name}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_measure_ne_top`) gives
+$`s_0 + \theta (\Phi + \psi + \chi) \le \hat{g}` on $`D`, and the corrections have Lipschitz
+representatives vanishing at $`\nu` with small constants.
 
 ## References
 
-* L. Rosales, *Generalizing Hopf's boundary point lemma*, Canad. Math. Bull. **62** (2019),
+* L. Rosales, _Generalizing Hopf's boundary point lemma_, Canad. Math. Bull. *62* (2019),
   arXiv:1806.07003, Lemmas 3.1 and 3.2 and the proof of Theorem 4.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 3.4 (the classical barrier), Theorem 8.1 and the remark after Theorem 8.16 (the weak
-  maximum principle with drifts in `L^q`) and Theorem 8.33 (the global `C^{1,α}` estimate).
+  maximum principle with drifts in $`L^q`) and Theorem 8.33 (the global $`C^{1,\alpha}` estimate).
 -/
 
 public section
@@ -91,8 +99,8 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
 /-! ### The unit annulus and its boundary chart at a point of the outer sphere -/
 
-/-- The open annulus `{z | 1/2 < ‖z‖ < 1}` of `ℝⁿ⁺¹`, on which Hopf's lemma is proved in normal
-form. -/
+/-- The open annulus $`\{z \mid 1/2 < \|z\| < 1\}` of $`\mathbb{R}^{n+1}`, on which Hopf's lemma is
+proved in normal form. -/
 def unitAnnulus : Opens E :=
   ⟨ball 0 1 ∩ (closedBall 0 (1 / 2))ᶜ, isOpen_ball.inter isClosed_closedBall.isOpen_compl⟩
 
@@ -102,7 +110,7 @@ theorem coe_unitAnnulus :
     (unitAnnulus (n := n) : Set E) = ball 0 1 ∩ (closedBall 0 (1 / 2))ᶜ :=
   (rfl)
 
-/-- A point lies in the unit annulus exactly when its norm lies in `(1/2, 1)`. -/
+/-- A point lies in the unit annulus exactly when its norm lies in $`(1/2, 1)`. -/
 theorem mem_unitAnnulus {z : E} :
     z ∈ (unitAnnulus (n := n) : Set E) ↔ ‖z‖ < 1 ∧ 1 / 2 < ‖z‖ := by
   simp [coe_unitAnnulus]
@@ -131,13 +139,14 @@ private theorem aestronglyMeasurable_restrict_unitAnnulus
 
 /-! ### The Gaussian barrier on the annulus -/
 
-/-- The Gaussian barrier `exp (-κ ‖z‖²) - exp (-κ)`, which vanishes on the unit sphere. For each
-constant matrix `A` elliptic with constant `λ > 0` and trace at most `T`, it satisfies
-`div (A ∇Φ) ≥ 0` on `unitAnnulus` once `κ ≥ 1` and `2 |T| ≤ λ κ`. -/
+/-- The Gaussian barrier $`\exp(-\kappa \|z\|^2) - \exp(-\kappa)`, which vanishes on the unit
+sphere. For each constant matrix $`A` elliptic with constant $`\lambda > 0` and trace at most $`T`,
+it satisfies $`\operatorname{div}(A \nabla\Phi) \ge 0` on {name}`unitAnnulus` once $`\kappa \ge 1`
+and $`2 |T| \le \lambda \kappa`. -/
 def gaussBarrier (κ : ℝ) (z : E) : ℝ :=
   Real.exp (-κ * ‖z‖ ^ 2) - Real.exp (-κ)
 
-/-- The defining formula of `gaussBarrier`. -/
+/-- The defining formula of {name}`gaussBarrier`. -/
 theorem gaussBarrier_apply (κ : ℝ) (z : E) :
     gaussBarrier κ z = Real.exp (-κ * ‖z‖ ^ 2) - Real.exp (-κ) :=
   (rfl)
@@ -210,8 +219,8 @@ private theorem exists_holderOnWith_gradient_gaussBarrier (κ : ℝ) {α : ℝ�
     (fun z hz => (hB z hz).trans (Real.le_coe_toNNReal B)) hα,
     fun z hz => (hB z hz).trans (Real.le_coe_toNNReal B)⟩
 
-/-- The correction field `(b - A) ∇Φ`: the defect of the barrier `Φ` for the frozen matrix `A`
-when tested against the coefficients `b`. -/
+/-- The correction field $`(b - A) \nabla\Phi`: the defect of the barrier $`\Phi` for the frozen
+matrix {lean}`A` when tested against the coefficients {lean}`b`. -/
 private def correctionField (b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (κ : ℝ) (z : E) : E :=
   Matrix.toEuclideanCLM (𝕜 := ℝ) (b z - A) (∇ (gaussBarrier κ) z)
@@ -223,10 +232,11 @@ private theorem inner_correctionField (b : E → Matrix (Fin (n + 1)) (Fin (n + 
   rw [correctionField, real_inner_comm, Matrix.inner_toEuclideanCLM, matrixBilinearForm_apply,
     matrixBilinearForm_apply, Matrix.sub_mulVec, dotProduct_sub]
 
-/-- The correction field is small with the oscillation of `b` about `A`: if
-`‖b - A‖ ≤ η` and `b` is `α`-Hölder with constant at most `η` on the closed unit ball, the field
-is bounded by `η B` and `α`-Hölder with constant `η (K + B)`, for the bound `B` and Hölder
-constant `K` of the gradient of the barrier. -/
+/-- The correction field is small with the oscillation of {lean}`b` about {lean}`A`: if
+$`\|b - A\| \le \eta` and {lean}`b` is {lean}`α`-Hölder with constant at most {lean}`η` on the
+closed unit ball, the field is bounded by $`\eta B` and {lean}`α`-Hölder with constant
+$`\eta (K + B)`, for the bound {lean}`B` and Hölder constant {lean}`K` of the gradient of the
+barrier. -/
 private theorem holderOnWith_correctionField {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {κ : ℝ} {α K B Kb : ℝ≥0} {η : ℝ}
     (hK : HolderOnWith K α (∇ (gaussBarrier (n := n) κ)) (closedBall 0 1))
@@ -263,8 +273,8 @@ private theorem holderOnWith_correctionField {b : E → Matrix (Fin (n + 1)) (Fi
     rw [hnorm, matrixBilinearForm_sub]
     exact mul_le_mul (hbA z hz) (hB z hz) (norm_nonneg _) hη
 
-/-- The energy form of coefficients uniformly elliptic on the annulus is coercive on `H¹₀`, with
-constant `λ / 10` from the Poincaré inequality in the unit ball. -/
+/-- The energy form of coefficients uniformly elliptic on the annulus is coercive on $`H^1_0`, with
+constant $`\lambda / 10` from the Poincaré inequality in the unit ball. -/
 private theorem div_ten_mul_norm_sq_le_energyFormH1 {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {lam Lam : ℝ} (hb : UniformlyEllipticOn (unitAnnulus (n := n) : Set E) b lam Lam)
     (hm : AEStronglyMeasurable b (volume.restrict (unitAnnulus (n := n) : Set E)))
@@ -280,9 +290,10 @@ private theorem div_ten_mul_norm_sq_le_energyFormH1 {b : E → Matrix (Fin (n + 
   field_simp
   ring
 
-/-- **The correction.** For coefficients `b`, uniformly elliptic and continuous on the closed unit
-ball, there is `ψ ∈ H¹₀` of the annulus solving `-div (b ∇ψ) = div ((b - A) ∇Φ)`, with
-`‖ψ‖ ≤ (λ / 10)⁻¹ ‖(b - A) ∇Φ‖_{L²}`. -/
+/-- *The correction.* For coefficients {lean}`b`, uniformly elliptic and continuous on the closed
+unit ball, there is $`\psi \in H^1_0` of the annulus solving
+$`-\operatorname{div}(b \nabla\psi) = \operatorname{div}((b - A) \nabla\Phi)`, with
+$`\|\psi\| \le (\lambda / 10)^{-1} \|(b - A) \nabla\Phi\|_{L^2}`. -/
 private theorem exists_correction_of_uniformlyEllipticOn
     {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {κ lam Lam : ℝ} (hb : UniformlyEllipticOn (closedBall (0 : E) 1) b lam Lam)
@@ -327,14 +338,15 @@ private theorem exists_correction_of_uniformlyEllipticOn
     _ = 10 / lam * ‖hHL.toLp (correctionField b A κ)‖ := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hL2 (by positivity)
 
-/-- **The `C^{1,β}` estimate on the annulus.** For exponents as in
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_isBounded`, there is `C ≥ 0` such that for
-coefficients `b`, uniformly elliptic on the closed unit ball and `α`-Hölder there with constant at
-most one, every solution `w ∈ H¹₀` on the annulus of `-div (b ∇w) = f - div G`, with `G`
-`α`-Hölder with constant `K_G` on the closed unit ball and `f ∈ L^q`, has gradient bounded by
-`C (K_G + ‖f‖_{L^q} + ‖w‖)` almost everywhere. The annulus has smooth boundary
-(`TauCeti.exists_affineIsometryEquiv_graph_of_mem_frontier_annulus`), so this is the global
-estimate on a domain with `C^{1,α}` boundary. -/
+/-- *The $`C^{1,\beta}` estimate on the annulus.* For exponents as in
+{name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_isBounded`, there is $`C \ge 0` such that
+for coefficients $`b`, uniformly elliptic on the closed unit ball and {lean}`α`-Hölder there with
+constant at most one, every solution $`w \in H^1_0` on the annulus of
+$`-\operatorname{div}(b \nabla w) = f - \operatorname{div}(G)`, with $`G` {lean}`α`-Hölder with
+constant $`K_G` on the closed unit ball and $`f \in L^q`, has gradient bounded by
+$`C (K_G + \|f\|_{L^q} + \|w\|)` almost everywhere. The annulus has smooth boundary
+({name}`TauCeti.exists_affineIsometryEquiv_graph_of_mem_frontier_annulus`), so this is the global
+estimate on a domain with $`C^{1,\alpha}` boundary. -/
 private theorem exists_ae_norm_gradient_le {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α)
     (hα1 : α ≤ 1) {q : ℝ≥0∞} (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)
     (lam Lam : ℝ) :
@@ -366,9 +378,9 @@ private theorem exists_ae_norm_gradient_le {α β : ℝ≥0} (hβ : 0 < β) (hβ
   rw [hz]
   exact hgb z (subset_closure hzD)
 
-/-- A function `w ∈ H¹₀` of the annulus with gradient bounded by `L` has a representative that is
-`L`-Lipschitz on `B(ν, 3)`, which contains the closed unit ball, vanishes at the point `ν` of the
-unit sphere, and is therefore bounded by `2 L` on the closed unit ball. -/
+/-- A function $`w \in H^1_0` of the annulus with gradient bounded by {lean}`L` has a representative
+that is {lean}`L`-Lipschitz on $`B(\nu, 3)`, which contains the closed unit ball, vanishes at the
+point {lean}`ν` of the unit sphere, and is therefore bounded by $`2 L` on the closed unit ball. -/
 private theorem exists_lipschitzOnWith_of_ae_norm_gradient_le (ν : E) (hν : ‖ν‖ = 1) {L : ℝ}
     (hL : 0 ≤ L) (w : W1p0 volume (unitAnnulus (n := n)) 2)
     (hw : ∀ᵐ z ∂volume.restrict (unitAnnulus (n := n) : Set E),
@@ -390,14 +402,15 @@ private theorem exists_lipschitzOnWith_of_ae_norm_gradient_le (ν : E) (hν : �
   rw [h0, dist_zero_right, Real.norm_eq_abs, Real.coe_toNNReal _ hL] at hd
   nlinarith
 
-/-- **The correction of the barrier.** Fix a point `ν` of the unit sphere, an exponent
-`0 < α ≤ 1`, ellipticity constants and `κ`. There is `C ≥ 0` such that for every coefficient field
-`b`, uniformly elliptic on the closed unit ball with these constants and `α`-Hölder there with
-constant at most `η ≤ 1`, and every matrix `A` with `‖b - A‖ ≤ η` there, the correction
-`ψ ∈ H¹₀` of `exists_correction_of_uniformlyEllipticOn` has gradient bounded by `C η` almost
-everywhere, and a representative that is `C η`-Lipschitz on `B(ν, 3)`, vanishes at `ν`, and is
-bounded by `C η` on the closed unit ball. This combines the energy bound for `ψ` with the
-`C^{1,β}` estimate on the annulus. -/
+/-- *The correction of the barrier.* Fix a point {lean}`ν` of the unit sphere, an exponent
+$`0 < \alpha \le 1`, ellipticity constants and {lean}`κ`. There is $`C \ge 0` such that for every
+coefficient field $`b`, uniformly elliptic on the closed unit ball with these constants and
+{lean}`α`-Hölder there with constant at most $`\eta \le 1`, and every matrix $`A` with
+$`\|b - A\| \le \eta` there, the correction $`\psi \in H^1_0` of
+{name}`exists_correction_of_uniformlyEllipticOn` has gradient bounded by $`C \eta` almost
+everywhere, and a representative that is $`C \eta`-Lipschitz on $`B(\nu, 3)`, vanishes at {lean}`ν`,
+and is bounded by $`C \eta` on the closed unit ball. This combines the energy bound for $`\psi` with
+the $`C^{1,\beta}` estimate on the annulus. -/
 private theorem exists_correction (ν : E) (hν : ‖ν‖ = 1) {α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1)
     {lam : ℝ} (hlam : 0 < lam) (Lam κ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -459,9 +472,9 @@ private theorem exists_correction (ν : E) (hν : ‖ν‖ = 1) {α : ℝ≥0} (
   filter_upwards [hgrad'] with z hz
   linarith
 
-/-- The exponent `q / 2` of the mass coefficient, for `q > max 2 (n + 1)`: it is finite, larger than
-one, and larger than the dual Sobolev exponent `2 (n + 1) / (n + 3)`, so that `L^{q/2}` functions
-act on `H¹₀`. -/
+/-- The exponent $`q / 2` of the mass coefficient, for {lean}`q > max 2 (n + 1)`: it is finite,
+larger than one, and larger than the dual Sobolev exponent $`2 (n + 1) / (n + 3)`, so that
+$`L^{q/2}` functions act on $`H^1_0`. -/
 theorem coe_toNNReal_div_two_and_one_lt_and_finrank_mul_sub_lt {q : ℝ≥0∞} (hq2 : 2 < q)
     (hqn : (n : ℝ) + 1 < q.toReal) :
     ((q / 2).toNNReal : ℝ≥0∞) = q / 2 ∧ 1 < (q / 2).toNNReal ∧
@@ -479,14 +492,14 @@ theorem coe_toNNReal_div_two_and_one_lt_and_finrank_mul_sub_lt {q : ℝ≥0∞} 
     push_cast
     exact mul_two_sub_lt_two_mul_of_lt_two_mul (by positivity) (by linarith) (by linarith)
 
-/-- The cast form `card (Fin (n + 1)) < q` of `n + 1 < q`, as the comparison principle and the
-Sobolev embedding state it. -/
+/-- The cast form $`\operatorname{card}(\operatorname{Fin}(n + 1)) < q` of $`n + 1 < q`, as the
+comparison principle and the Sobolev embedding state it. -/
 private theorem card_fin_lt_toReal {q : ℝ≥0∞} (hqn : (n : ℝ) + 1 < q.toReal) :
     ((Fintype.card (Fin (n + 1)) : ℕ) : ℝ) < q.toReal := by
   rw [Fintype.card_fin]; push_cast; exact hqn
 
-/-- For `c ∈ L^{q/2}` of the annulus, `q > max 2 (n + 1)`, an essentially bounded `u` and
-`v ∈ H¹₀` of the annulus, the mass pairing `c u v` is integrable. -/
+/-- For $`c \in L^{q/2}` of the annulus, {lean}`q > max 2 (n + 1)`, an essentially bounded {lean}`u`
+and $`v \in H^1_0` of the annulus, the mass pairing $`c u v` is integrable. -/
 private theorem integrable_mul_mul_value {q : ℝ≥0∞} (hq2 : 2 < q) (hqn : (n : ℝ) + 1 < q.toReal)
     {c u : E → ℝ} (hc : MemLp c (q / 2) (volume.restrict (unitAnnulus (n := n) : Set E)))
     (hu : MemLp u ⊤ (volume.restrict (unitAnnulus (n := n) : Set E)))
@@ -500,11 +513,11 @@ private theorem integrable_mul_mul_value {q : ℝ≥0∞} (hq2 : 2 < q) (hqn : (
     exact hc.fun_mul hu
   exact W1p0.integrable_mul_value_of_memLp volume_unitAnnulus_ne_top hr1 hrn hcu v
 
-/-- **The solution with a nonnegative datum in `L^q + L^{q/2}`.** Fix ellipticity constants and
-an exponent `q > max 2 (n + 1)`. There is `C ≥ 0` such that for coefficients `b`, uniformly
-elliptic and continuous on the closed unit ball, and nonnegative `f ∈ L^q`, `h ∈ L^{q/2}` of the
-annulus, the solution `χ ∈ H¹₀` of `-div (b ∇χ) = -(f + h)` on the annulus is nonpositive and has
-`‖χ‖ ≤ C (‖f‖_{L^q} + ‖h‖_{L^{q/2}})`. -/
+/-- *The solution with a nonnegative datum in $`L^q + L^{q/2}`.* Fix ellipticity constants and an
+exponent {lean}`q > max 2 (n + 1)`. There is $`C \ge 0` such that for coefficients $`b`, uniformly
+elliptic and continuous on the closed unit ball, and nonnegative $`f \in L^q`, $`h \in L^{q/2}` of
+the annulus, the solution $`\chi \in H^1_0` of $`-\operatorname{div}(b \nabla\chi) = -(f + h)` on
+the annulus is nonpositive and has $`\|\chi\| \le C (\|f\|_{L^q} + \|h\|_{L^{q/2}})`. -/
 private theorem exists_nonpos_solution {q : ℝ≥0∞} (hq2 : 2 < q) (hqn : (n : ℝ) + 1 < q.toReal)
     {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {f h : E → ℝ},
@@ -577,13 +590,14 @@ private theorem exists_nonpos_solution {q : ℝ≥0∞} (hq2 : 2 < q) (hqn : (n 
         gcongr
         nlinarith [hFn, (by positivity : 0 ≤ V * e), (by positivity : 0 ≤ a)]
 
-/-- **The correction for the drift and the mass.** Fix an exponent
-`0 < α < 1`, ellipticity constants and an exponent `q > max 2 (n + 1)`. There is `C ≥ 0` such that
-for every coefficient field `b`, uniformly elliptic on the closed unit ball with these constants
-and `α`-Hölder there with constant at most one, every nonnegative `f ∈ L^q` of the annulus and
-every nonnegative `h ∈ L^{q/2}` of the annulus with Morrey norm `‖h‖_{L^{1, n + α}} ≤ K_h`, the
-solution `χ ∈ H¹₀` of `-div (b ∇χ) = -(f + h)` on the annulus is nonpositive, has gradient bounded
-by `L = C (‖f‖_{L^q} + ‖h‖_{L^{q/2}} + K_h)` almost everywhere. -/
+/-- *The correction for the drift and the mass.* Fix an exponent $`0 < \alpha < 1`, ellipticity
+constants and an exponent {lean}`q > max 2 (n + 1)`. There is $`C \ge 0` such that for every
+coefficient field $`b`, uniformly elliptic on the closed unit ball with these constants and
+{lean}`α`-Hölder there with constant at most one, every nonnegative $`f \in L^q` of the annulus and
+every nonnegative $`h \in L^{q/2}` of the annulus with Morrey norm
+$`\|h\|_{L^{1, n + \alpha}} \le K_h`, the solution $`\chi \in H^1_0` of
+$`-\operatorname{div}(b \nabla\chi) = -(f + h)` on the annulus is nonpositive, has gradient bounded
+by $`L = C (\|f\|_{L^q} + \|h\|_{L^{q/2}} + K_h)` almost everywhere. -/
 private theorem exists_drift_correction {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {q : ℝ≥0∞} (hq2 : 2 < q) (hqn : (n : ℝ) + 1 < q.toReal) {lam : ℝ}
     (hlam : 0 < lam) (Lam : ℝ) :
@@ -671,11 +685,12 @@ private theorem exists_drift_correction {α : ℝ≥0} (hα : 0 < α)
         nlinarith [(by positivity : 0 ≤ e), (by positivity : 0 ≤ C₀ * (Kh : ℝ))]
   exact ⟨χ, hχ', hneg, hgrad⟩
 
-/-- **The correction for a drift and a mass coefficient.** In the setting of
-`exists_drift_correction`, fix `B ≥ 0`. There is `C ≥ 0` such that for every drift `β ∈ L^q` and
-every mass coefficient `0 ≤ c ∈ L^{q/2}` of the annulus with Morrey norm `‖c‖_{L^{1, n + α}} ≤ K_c`,
-the correction `χ` for the weight `(B + 2) |β| + 2 c` has the conclusions of
-`exists_drift_correction` with `L = C (B + 2) (‖β‖_{L^q} + ‖c‖_{L^{q/2}} + K_c)`. -/
+/-- *The correction for a drift and a mass coefficient.* In the setting of
+{name}`exists_drift_correction`, fix $`B \ge 0`. There is $`C \ge 0` such that for every drift
+$`\beta \in L^q` and every mass coefficient $`0 \le c \in L^{q/2}` of the annulus with Morrey norm
+$`\|c\|_{L^{1, n + \alpha}} \le K_c`, the correction $`\chi` for the weight $`(B + 2) |\beta| + 2 c`
+has the conclusions of {name}`exists_drift_correction` with
+$`L = C (B + 2) (\|\beta\|_{L^q} + \|c\|_{L^{q/2}} + K_c)`. -/
 private theorem exists_drift_mass_correction {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {q : ℝ≥0∞} (hq2 : 2 < q) (hqn : (n : ℝ) + 1 < q.toReal) {lam : ℝ}
     (hlam : 0 < lam) (Lam : ℝ) {B : ℝ} (hB0 : 0 ≤ B) :
@@ -740,8 +755,8 @@ private theorem exists_drift_mass_correction {α : ℝ≥0} (hα : 0 < α)
 
 /-! ### The comparison -/
 
-/-- The corrected barrier `W + ψ` has, for the coefficients `b`, the energy that the barrier `W`
-has for the frozen matrix `A`. -/
+/-- The corrected barrier $`W + \psi` has, for the coefficients {lean}`b`, the energy that the
+barrier {lean}`W` has for the frozen matrix {lean}`A`. -/
 private theorem energyFormH1_add_correction {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {κ : ℝ}
     (hcb : MemLp (fun z => energyIntegrand (b z) ((0 : E → E) z) ((0 : E → ℝ) z)) ⊤
@@ -772,21 +787,21 @@ private theorem energyFormH1_add_correction {b : E → Matrix (Fin (n + 1)) (Fin
   rw [energyFormH1_add_left hcb, hψ v, ← hpair, hsub]
   ring
 
-/-- Along the inward normal at a point `ν` of the unit sphere the Gaussian barrier grows at least
-linearly: `κ e^{-κ} t ≤ Φ((1 - t) ν)` for `0 ≤ t ≤ 1`. -/
+/-- Along the inward normal at a point {lean}`ν` of the unit sphere the Gaussian barrier grows at
+least linearly: $`\kappa e^{-\kappa} t \le \Phi((1 - t) \nu)` for $`0 \le t \le 1`. -/
 private theorem mul_le_gaussBarrier_smul {κ : ℝ} (hκ : 0 ≤ κ) {ν : E} (hν : ‖ν‖ = 1) {t : ℝ}
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : κ * Real.exp (-κ) * t ≤ gaussBarrier κ ((1 - t) • ν) := by
   rw [gaussBarrier, norm_smul, hν, mul_one, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
   simpa using mul_exp_neg_mul_sq_mul_le_exp_neg_mul_sub_sq_sub hκ ht0 ht1
 
-/-- On the closed unit ball the Gaussian barrier is at most `1`. -/
+/-- On the closed unit ball the Gaussian barrier is at most $`1`. -/
 private theorem gaussBarrier_le_one {κ : ℝ} (hκ : 0 ≤ κ) (z : E) : gaussBarrier κ z ≤ 1 := by
   have h1 : Real.exp (-κ * ‖z‖ ^ 2) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith [norm_nonneg z])
   have h2 := Real.exp_pos (-κ)
   rw [gaussBarrier]
   linarith
 
-/-- The value of the corrected barrier `θ (W + ψ + χ) + s₀` on the annulus. -/
+/-- The value of the corrected barrier $`\theta (W + \psi + \chi) + s_0` on the annulus. -/
 private theorem value_smul_add_add_const_ae {κ : ℝ} {W : W1p volume (unitAnnulus (n := n)) 2}
     (hWv : W1p.value W =ᵐ[volume.restrict (unitAnnulus (n := n) : Set E)] gaussBarrier κ)
     (θ : ℝ) (ψ χ : W1p volume (unitAnnulus (n := n)) 2) (s₀ : ℝ) :
@@ -796,7 +811,7 @@ private theorem value_smul_add_add_const_ae {κ : ℝ} {W : W1p volume (unitAnnu
     W1p.value_add_ae (W + ψ) χ, W1p.value_add_ae W ψ, hWv] with z e1 e2 e3 e4 e5
   simp only [e1, e2, Pi.smul_apply, smul_eq_mul, e3, Pi.add_apply, e4, e5]
 
-/-- The gradient of the corrected barrier `θ (W + ψ + χ) + s₀` on the annulus. -/
+/-- The gradient of the corrected barrier $`\theta (W + \psi + \chi) + s_0` on the annulus. -/
 private theorem gradient_smul_add_add_const_ae {κ : ℝ} {W : W1p volume (unitAnnulus (n := n)) 2}
     (hWg : W1p.gradient W =ᵐ[volume.restrict (unitAnnulus (n := n) : Set E)]
       ∇ (gaussBarrier κ)) (θ : ℝ) (ψ χ : W1p volume (unitAnnulus (n := n)) 2) (s₀ : ℝ) :
@@ -808,7 +823,7 @@ private theorem gradient_smul_add_add_const_ae {κ : ℝ} {W : W1p volume (unitA
     W1p.gradient_add_ae W ψ, hWg] with z e1 e2 e3 e4
   simp only [e1, Pi.smul_apply, e2, Pi.add_apply, e3, e4]
 
-/-- On the closed unit ball the Gaussian barrier lies between `-1` and `1`. -/
+/-- On the closed unit ball the Gaussian barrier lies between $`-1` and $`1`. -/
 private theorem abs_gaussBarrier_le_one {κ : ℝ} (hκ : 0 ≤ κ) (z : E) : |gaussBarrier κ z| ≤ 1 := by
   refine abs_le.2 ⟨?_, gaussBarrier_le_one hκ z⟩
   have h1 := Real.exp_pos (-κ * ‖z‖ ^ 2)
@@ -816,8 +831,8 @@ private theorem abs_gaussBarrier_le_one {κ : ℝ} (hκ : 0 ≤ κ) (z : E) : |g
   rw [gaussBarrier]
   linarith
 
-/-- The corrected barrier `θ (W + ψ + χ) + s₀` is essentially bounded when `|ψ| ≤ 1` and
-`|χ| ≤ 2`. -/
+/-- The corrected barrier $`\theta (W + \psi + \chi) + s_0` is essentially bounded when
+$`|\psi| \le 1` and $`|\chi| \le 2`. -/
 private theorem memLp_top_value_smul_add_add_const {κ : ℝ} (hκ : 0 ≤ κ)
     {W : W1p volume (unitAnnulus (n := n)) 2}
     (hWv : W1p.value W =ᵐ[volume.restrict (unitAnnulus (n := n) : Set E)] gaussBarrier κ)
@@ -839,8 +854,9 @@ private theorem memLp_top_value_smul_add_add_const {κ : ℝ} (hκ : 0 ≤ κ)
         gcongr
         exact (abs_add_three _ _ _).trans (by linarith)
 
-/-- **The drift term.** For a drift `β ∈ L^q`, `q ≥ 2`, and `V` with `|∇V| ≤ θ K` almost everywhere,
-the drift pairing of `V` against `w ≥ 0` in `H¹₀` is integrable and at most `θ ∫ K |β| w`. -/
+/-- *The drift term.* For a drift $`\beta \in L^q`, $`q \ge 2`, and {lean}`V` with
+$`|\nabla V| \le \theta K` almost everywhere, the drift pairing of {lean}`V` against $`w \ge 0` in
+$`H^1_0` is integrable and at most $`\theta \int K |\beta| w`. -/
 private theorem integrable_and_setIntegral_inner_le {β : E → E} {q : ℝ≥0∞}
     (hβ : MemLp β q (volume.restrict (unitAnnulus (n := n) : Set E))) (hq2 : 2 ≤ q)
     {V : W1p volume (unitAnnulus (n := n)) 2} {θ K : ℝ}
@@ -883,10 +899,10 @@ private theorem integrable_and_setIntegral_inner_le {β : E → E} {q : ℝ≥0�
   filter_upwards [hpt, hw] with z h1 h2
   exact (mul_le_mul_of_nonneg_right (Real.le_norm_self _) h2).trans h1
 
-/-- **The mass term.** For `0 ≤ c ∈ L^{q/2}` and the corrected barrier
-`V = s₀ + θ (Φ + ψ + χ)` with `θ ≥ 0`, `|ψ| ≤ 1`, `-2 ≤ χ ≤ 0` and `c s₀ ≤ 0`, the pairings
-`c w` and `c V w` against `w ≥ 0` in `H¹₀` are integrable and `∫ c V w ≤ 2 θ ∫ c w`, since
-`Φ ≤ 1`. -/
+/-- *The mass term.* For $`0 \le c \in L^{q/2}` and the corrected barrier
+$`V = s_0 + \theta (\Phi + \psi + \chi)` with $`\theta \ge 0`, $`|\psi| \le 1`, $`-2 \le \chi \le 0`
+and $`c s_0 \le 0`, the pairings $`c w` and $`c V w` against $`w \ge 0` in $`H^1_0` are integrable
+and $`\int c V w \le 2 \theta \int c w`, since $`\Phi \le 1`. -/
 private theorem integrable_and_setIntegral_mass_le {c : E → ℝ} {q : ℝ≥0∞} (hq2 : 2 < q)
     (hqn : (n : ℝ) + 1 < q.toReal)
     (hcq : MemLp c (q / 2) (volume.restrict (unitAnnulus (n := n) : Set E)))
@@ -935,13 +951,16 @@ private theorem integrable_and_setIntegral_mass_le {c : E → ℝ} {q : ℝ≥0�
       mul_le_mul_of_nonneg_right hpt e7
     _ = _ := by ring
 
-/-- **The corrected barrier is a weak subsolution with a drift and a mass term.** Let `|∇Φ| ≤ B`
-on the closed unit ball, and let the corrections satisfy `|ψ| ≤ 1`, `|∇ψ| ≤ 1`, `|χ| ≤ 2` and
-`|∇χ| ≤ 1`, where `χ ≤ 0` solves `-div (b ∇χ) = -((B + 2) |β| + 2 c)`. For a drift `β ∈ L^q` and a
-mass coefficient `0 ≤ c ∈ L^{q/2}`, `q > max 2 (n + 1)`, with `c s₀ ≤ 0`, the function
-`s₀ + θ (Φ + ψ + χ)`, `θ ≥ 0`, satisfies `-div (b ∇·) + β · ∇· + c · ≤ 0` weakly on the annulus.
-The correction `χ` absorbs the drift, since `|β · ∇(Φ + ψ + χ)| ≤ (B + 2) |β|`, and the mass,
-since `c (Φ + ψ + χ) ≤ 2 c`. -/
+/-- *The corrected barrier is a weak subsolution with a drift and a mass term.* Let
+$`|\nabla\Phi| \le B` on the closed unit ball, and let the corrections satisfy $`|\psi| \le 1`,
+$`|\nabla\psi| \le 1`, $`|\chi| \le 2` and $`|\nabla\chi| \le 1`, where $`\chi \le 0` solves
+$`-\operatorname{div}(b \nabla\chi) = -((B + 2) |\beta| + 2 c)`. For a drift $`\beta \in L^q` and a
+mass coefficient $`0 \le c \in L^{q/2}`, {lean}`q > max 2 (n + 1)`, with $`c s_0 \le 0`, the
+function $`s_0 + \theta (\Phi + \psi + \chi)`, $`\theta \ge 0`, satisfies
+$`-\operatorname{div}(b \nabla\cdot) + \beta \cdot \nabla\cdot + c \cdot \le 0` weakly on the
+annulus. The correction {lean}`χ` absorbs the drift, since
+$`|\beta \cdot \nabla(\Phi + \psi + \chi)| \le (B + 2) |\beta|`, and the mass, since
+$`c (\Phi + \psi + \chi) \le 2 c`. -/
 private theorem energyFormH1_add_mul_correction_nonpos
     {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {β : E → E} {c : E → ℝ} {κ lam Lam T B : ℝ} {q : ℝ≥0∞}
@@ -1038,9 +1057,9 @@ private theorem energyFormH1_add_mul_correction_nonpos
   rw [energyFormH1_eq_principal_add_setIntegral_of_integrable hcb hdriftInt hmassInt, hsplit, hprin]
   linarith [mul_nonpos_of_nonneg_of_nonpos hθ hE]
 
-/-- Under the hypotheses of `energyFormH1_add_mul_correction_nonpos`, the energy form of an
-essentially bounded `u` splits into its principal part, the drift pairing and the mass pairing, as
-the comparison principle with an unbounded mass coefficient takes it. -/
+/-- Under the hypotheses of {name}`energyFormH1_add_mul_correction_nonpos`, the energy form of an
+essentially bounded {lean}`u` splits into its principal part, the drift pairing and the mass
+pairing, as the comparison principle with an unbounded mass coefficient takes it. -/
 private theorem energyFormH1_eq_split {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {β : E → E}
     {c : E → ℝ} {q : ℝ≥0∞}
     (hcb : MemLp (fun z => energyIntegrand (b z) ((0 : E → E) z) ((0 : E → ℝ) z)) ⊤
@@ -1080,9 +1099,10 @@ private theorem energyFormH1_eq_split {b : E → Matrix (Fin (n + 1)) (Fin (n + 
   rw [energyFormH1_eq_principal_add_setIntegral_of_integrable hcb hdrift hmass, hsum]
   simp only [Pi.zero_apply, inner_zero_left, mul_zero, integral_zero, add_zero, add_assoc]
 
-/-- **Boundary values of the comparison.** If `ĝ ≥ s₀` on the outer sphere and `ĝ ≥ s₀ + θ Φ` on
-the inner sphere, then `(s₀ + θ (Φ + ψ + χ) - uε)⁺` vanishes on the boundary of the annulus in the
-Sobolev sense, since the corrections `ψ, χ ∈ H¹₀` do. -/
+/-- *Boundary values of the comparison.* If $`\hat{g} \ge s_0` on the outer sphere and
+$`\hat{g} \ge s_0 + \theta \Phi` on the inner sphere, then
+$`(s_0 + \theta (\Phi + \psi + \chi) - u_\varepsilon)^+` vanishes on the boundary of the annulus in
+the Sobolev sense, since the corrections $`\psi, \chi \in H^1_0` do. -/
 private theorem posPart_sub_mem_w1p0Submodule {κ : ℝ} {W : W1p volume (unitAnnulus (n := n)) 2}
     (hWv : W1p.value W =ᵐ[volume.restrict (unitAnnulus (n := n) : Set E)] gaussBarrier κ)
     (θ : ℝ) (ψ χ : W1p0 volume (unitAnnulus (n := n)) 2) (s₀ : ℝ)
@@ -1120,14 +1140,17 @@ private theorem posPart_sub_mem_w1p0Submodule {κ : ℝ} {W : W1p volume (unitAn
     simp only [e1, Pi.sub_apply, e2, Pi.add_apply, e3, e4, Pi.smul_apply, smul_eq_mul, e5, e6]
     ring
 
-/-- **The comparison on the annulus.** Let `uε ∈ H¹` of the annulus be a weak supersolution of
-`-div (b ∇uε) + β · ∇uε + c uε ≥ 0` for coefficients `b`, uniformly elliptic and continuous on the
-closed unit ball, a drift `β ∈ L^q` with `q > max 2 (n + 1)` and a mass coefficient
-`0 ≤ c ∈ L^{q/2}`, and let `uε` equal almost everywhere a function `ĝ` continuous there. If
-`ĝ ≥ s₀` on the outer sphere and `ĝ ≥ s₀ + θ Φ` on the inner sphere, with `θ ≥ 0` and `c s₀ ≤ 0`,
-then `s₀ + θ (Φ + ψ + χ) ≤ ĝ` almost everywhere on the annulus, for corrections `ψ` and `χ` as in
-`energyFormH1_add_mul_correction_nonpos`. This is the weak comparison principle with a drift in
-`L^q` and an unbounded nonnegative mass coefficient. -/
+/-- *The comparison on the annulus.* Let $`u_\varepsilon \in H^1` of the annulus be a weak
+supersolution of
+$`-\operatorname{div}(b \nabla u_\varepsilon) + \beta \cdot \nabla u_\varepsilon + c u_\varepsilon \ge 0`
+for coefficients {lean}`b`, uniformly elliptic and continuous on the closed unit ball, a drift
+$`\beta \in L^q` with {lean}`q > max 2 (n + 1)` and a mass coefficient $`0 \le c \in L^{q/2}`, and
+let {lean}`uε` equal almost everywhere a function {lean}`ĝ` continuous there. If $`\hat{g} \ge s_0`
+on the outer sphere and $`\hat{g} \ge s_0 + \theta \Phi` on the inner sphere, with $`\theta \ge 0`
+and $`c s_0 \le 0`, then $`s_0 + \theta (\Phi + \psi + \chi) \le \hat{g}` almost everywhere on the
+annulus, for corrections {lean}`ψ` and {lean}`χ` as in
+{name}`energyFormH1_add_mul_correction_nonpos`. This is the weak comparison principle with a drift
+in $`L^q` and an unbounded nonnegative mass coefficient. -/
 private theorem ae_add_mul_le_of_supersolution {b : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {β : E → E} {c : E → ℝ} {κ lam Lam T B : ℝ}
     {q : ℝ≥0∞} (hb : UniformlyEllipticOn (closedBall (0 : E) 1) b lam Lam)
@@ -1216,12 +1239,14 @@ private theorem ae_add_mul_le_of_supersolution {b : E → Matrix (Fin (n + 1)) (
   rw [e2, e7] at h
   linarith
 
-/-- **From the comparison to linear growth.** Let `ĝ` be continuous on the closed unit ball, let
-`ψ'` and `χ'` be Lipschitz on `B(ν, 3)` with constants `L₁, L₂ ≥ 0`, `L₁ + L₂ ≤ κ e^{-κ} / 2`, and
-vanish at the point `ν` of the unit sphere, and let `s₀ + θ (Φ + ψ' + χ') ≤ ĝ` almost everywhere on
-the annulus, `θ ≥ 0`. Then `s₀ + θ κ e^{-κ} t / 2 ≤ ĝ ((1 - t) ν)` for `0 < t < 1/2`: the
-inequality holds everywhere on the annulus by continuity, the barrier grows like `κ e^{-κ} t`
-along the inward normal, and the corrections lose at most `(L₁ + L₂) t`. -/
+/-- *From the comparison to linear growth.* Let {lean}`ĝ` be continuous on the closed unit ball, let
+{lean}`ψ'` and {lean}`χ'` be Lipschitz on $`B(\nu, 3)` with constants $`L_1, L_2 \ge 0`,
+$`L_1 + L_2 \le \kappa e^{-\kappa} / 2`, and vanish at the point {lean}`ν` of the unit sphere, and
+let $`s_0 + \theta (\Phi + \psi' + \chi') \le \hat{g}` almost everywhere on the annulus,
+$`\theta \ge 0`. Then $`s_0 + \theta \kappa e^{-\kappa} t / 2 \le \hat{g}((1 - t) \nu)` for
+$`0 < t < 1/2`: the inequality holds everywhere on the annulus by continuity, the barrier grows like
+$`\kappa e^{-\kappa} t` along the inward normal, and the corrections lose at most $`(L_1 + L_2) t`.
+-/
 private theorem add_mul_le_of_ae_add_mul_le (ν : E) (hν : ‖ν‖ = 1) {κ : ℝ} (hκ : 1 ≤ κ)
     {ψ' χ' ĝ : E → ℝ} {L₁ L₂ s₀ θ : ℝ} (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂)
     (hL : L₁ + L₂ ≤ κ * Real.exp (-κ) / 2) (hψ : LipschitzOnWith L₁.toNNReal ψ' (ball ν 3))
@@ -1265,18 +1290,22 @@ private theorem add_mul_le_of_ae_add_mul_le (ν : E) (hν : ‖ν‖ = 1) {κ : 
       gaussBarrier κ ((1 - t) • ν) + ψ' ((1 - t) • ν) + χ' ((1 - t) • ν) := by linarith
   linarith [mul_le_mul_of_nonneg_left hgrow hθ]
 
-/-- **Hopf's lemma on the annulus.** Fix a point `ν` of the unit sphere, an exponent `0 < α < 1`,
-an exponent `q > max 2 (n + 1)`, ellipticity constants `λ > 0`, `Λ` and `κ ≥ 1`. There are
-`C, D ≥ 0` with the following property. On the annulus `{1/2 < ‖z‖ < 1}`, let `b` be uniformly
-elliptic and `α`-Hölder with constant `K_b ≤ η ≤ 1` on the closed unit ball, with `‖b - A‖ ≤ η`
-for a matrix `A` elliptic with constant `λ`, `tr A ≤ T` and `2 |T| ≤ λ κ`, closely enough that
-`C η ≤ min 1 (κ e^{-κ} / 4)`. Let `β ∈ L^q` be a drift and `0 ≤ c ∈ L^{q/2}` a mass coefficient
-with Morrey norm `‖c‖_{L^{1, n + α}} ≤ K_c`, small in the sense
-`D (‖β‖_{L^q} + ‖c‖_{L^{q/2}} + K_c) ≤ min 1 (κ e^{-κ} / 4)`. Then a weak supersolution of
-`-div (b ∇uε) + β · ∇uε + c uε ≥ 0` on the annulus whose continuous representative `ĝ` is at least
-`s₀` on the outer sphere and at least `s₀ + θ Φ` on the inner sphere, with `θ ≥ 0`, `c s₀ ≤ 0`
-and `Φ = gaussBarrier κ`, grows linearly into the annulus along the inward normal at `ν`:
-`s₀ + θ κ e^{-κ} t / 2 ≤ ĝ ((1 - t) ν)` for `0 < t < 1/2`. -/
+/-- *Hopf's lemma on the annulus.* Fix a point {lean}`ν` of the unit sphere, an exponent
+$`0 < \alpha < 1`, an exponent {lean}`q > max 2 (n + 1)`, ellipticity constants $`\lambda > 0`,
+$`\Lambda` and $`\kappa \ge 1`. There are $`C, D \ge 0` with the following property. On the annulus
+$`\{1/2 < \|z\| < 1\}`, let $`b` be uniformly elliptic and {lean}`α`-Hölder with constant
+$`K_b \le \eta \le 1` on the closed unit ball, with $`\|b - A\| \le \eta` for a matrix $`A` elliptic
+with constant $`\lambda`, $`tr A \le T` and $`2 |T| \le \lambda \kappa`, closely enough that
+$`C \eta \le \min 1 (\kappa e^{-\kappa} / 4)`. Let $`\beta \in L^q` be a drift and
+$`0 \le c \in L^{q/2}` a mass coefficient with Morrey norm $`\|c\|_{L^{1, n + \alpha}} \le K_c`,
+small in the sense
+$`D (\|\beta\|_{L^q} + \|c\|_{L^{q/2}} + K_c) \le \min(1, \kappa e^{-\kappa} / 4)`. Then a weak
+supersolution of
+$`-\operatorname{div}(b \nabla u_\varepsilon) + \beta \cdot \nabla u_\varepsilon + c u_\varepsilon \ge 0`
+on the annulus whose continuous representative {forward_lean}`ĝ` is at least $`s_0` on the outer
+sphere and at least $`s_0 + \theta \Phi` on the inner sphere, with $`\theta \ge 0`, $`c s_0 \le 0`
+and {forward_lean}`Φ = gaussBarrier κ`, grows linearly into the annulus along the inward normal at
+{lean}`ν`: $`s_0 + \theta \kappa e^{-\kappa} t / 2 \le \hat{g}((1 - t) \nu)` for $`0 < t < 1/2`. -/
 theorem exists_add_mul_le_of_forall_energyFormH1_nonneg_unitAnnulus (ν : E) (hν : ‖ν‖ = 1)
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {q : ℝ≥0∞} (hq2 : 2 < q)
     (hqn : (n : ℝ) + 1 < q.toReal) {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) {κ : ℝ} (hκ : 1 ≤ κ) :

@@ -22,51 +22,55 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Comp
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weak Hessian of a field whose Laplacian lies in `L²`
+# The weak Hessian of a field whose Laplacian lies in $`L^2`
 
-Let `E` and `F` be finite-dimensional real inner product spaces, with Lebesgue measure on `E`. A
-field `u` of `H¹(E; F)` whose Laplacian in the sense of distributions lies in `L²` lies in `H²`:
-its weak derivative `U` has a weak derivative `V ∈ L²`, and `Δu = ∑ᵢ V (bᵢ) (bᵢ)` in every
-orthonormal basis `(bᵢ)` of `E`
-(`TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`). Componentwise
-this is the identification of the domain of the heat generator with `W^{2,2}(E)`
-(`TauCeti.mem_domain_heatSemigroup_iff_exists_wkp`), which rests on the Calderón–Zygmund estimates.
-With `TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply` the whole Hessian is then
-controlled in `L²` by the Laplacian. On the Fourier side, the tempered Laplacian of the
-complexification of such a field is the complexification of its `L²` Laplacian
-(`TauCeti.HasWeakFDerivOn.laplacian_compLpₗᵢ_complexificationOfRealₗᵢ_eq`).
+Let $`E` and $`F` be finite-dimensional real inner product spaces, with Lebesgue measure on $`E`. A
+field $`u` of $`H^1(E; F)` whose Laplacian in the sense of distributions lies in $`L^2` lies in
+$`H^2`: its weak derivative $`U` has a weak derivative $`V \in L^2`, and
+$`\Delta u = \sum_i V(b_i)(b_i)` in every orthonormal basis $`(b_i)` of $`E`
+({forward}`TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`).
+Componentwise this is the identification of the domain of the heat generator with $`W^{2,2}(E)`
+({name}`TauCeti.mem_domain_heatSemigroup_iff_exists_wkp`), which rests on the Calderón–Zygmund
+estimates. With
+{name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.HessianEnergy")}`TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply`
+the whole Hessian is then controlled in $`L^2` by the Laplacian. On the Fourier side, the tempered
+Laplacian of the complexification of such a field is the complexification of its $`L^2` Laplacian
+({forward}`TauCeti.HasWeakFDerivOn.laplacian_compLpₗᵢ_complexificationOfRealₗᵢ_eq`).
 
-For a function of time with values in `Lᵖ`, `1 ≤ p < ∞`, the Laplacian at each time is the limit
-of the difference quotients `n (e^{Δ/n} u - u)` of the heat semigroup
-(`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). So a time-dependent Laplacian of a
+For a function of time with values in $`L^p`, $`1 \le p < \infty`, the Laplacian at each time is the
+limit of the difference quotients $`n (e^{\Delta/n} u - u)` of the heat semigroup
+({name}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). So a time-dependent Laplacian of a
 measurable path is measurable
-(`TauCeti.aestronglyMeasurable_of_ae_mem_graph_weakLaplacianLp`), which is what puts the
+({forward}`TauCeti.aestronglyMeasurable_of_ae_mem_graph_weakLaplacianLp`), which is what puts the
 Laplacian of a strong solution of an evolution equation in a Bochner space.
 
-The graph of the Laplacian on `L²` is closed and convex, hence weakly closed. So if `wₙ → W` in
-`L²` and the Laplacians `Δwₙ` stay bounded along a subsequence, then `W` has a Laplacian in `L²`,
-with `‖ΔW‖₂² ≤ liminf ‖Δwₙ‖₂²`
-(`TauCeti.exists_mem_graph_weakLaplacianLp_ofReal_norm_sq_le_liminf`). This is how `H²` bounds
-pass to strong limits in compactness arguments.
+The graph of the Laplacian on $`L^2` is closed and convex, hence weakly closed. So if $`w_n \to W`
+in $`L^2` and the Laplacians $`\Delta w_n` stay bounded along a subsequence, then $`W` has a
+Laplacian in $`L^2`, with $`\|\Delta W\|_2^2 \le \liminf \|\Delta w_n\|_2^2`
+({forward}`TauCeti.exists_mem_graph_weakLaplacianLp_ofReal_norm_sq_le_liminf`). This is how $`H^2`
+bounds pass to strong limits in compactness arguments.
 
 ## Main statements
 
-* `TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`: a field of `H¹`
-  whose Laplacian lies in `L²` has a weak Hessian in `L²` whose trace is the Laplacian.
-* `TauCeti.HasWeakFDerivOn.laplacian_compLpₗᵢ_complexificationOfRealₗᵢ_eq`: for such a field the
-  Laplacian of the complexification, as a tempered distribution, is the complexification of the
-  `L²` Laplacian.
-* `TauCeti.aestronglyMeasurable_of_ae_mem_graph_weakLaplacianLp`: the Laplacian of a measurable
-  path in `Lᵖ` is measurable.
-* `TauCeti.exists_mem_graph_weakLaplacianLp_norm_le_of_tendsto`,
-  `TauCeti.exists_mem_graph_weakLaplacianLp_ofReal_norm_sq_le_liminf`: bounds on the Laplacian
-  pass to strong limits in `L²`.
+* {forward}`TauCeti.HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp`: a field of
+  $`H^1` whose Laplacian lies in $`L^2` has a weak Hessian in $`L^2` whose trace is the Laplacian.
+* {forward}`TauCeti.HasWeakFDerivOn.laplacian_compLpₗᵢ_complexificationOfRealₗᵢ_eq`: for such a
+  field the Laplacian of the complexification, as a tempered distribution, is the complexification
+  of the $`L^2` Laplacian.
+* {forward}`TauCeti.aestronglyMeasurable_of_ae_mem_graph_weakLaplacianLp`: the Laplacian of a
+  measurable path in $`L^p` is measurable.
+* {forward}`TauCeti.exists_mem_graph_weakLaplacianLp_norm_le_of_tendsto`,
+  {forward}`TauCeti.exists_mem_graph_weakLaplacianLp_ofReal_norm_sq_le_liminf`: bounds on the
+  Laplacian pass to strong limits in $`L^2`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1.
+* L. C. Evans, _Partial Differential Equations_, §6.3.1.
 -/
 
 public section
@@ -81,9 +85,9 @@ open scoped ENNReal InnerProductSpace
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **A real function whose Laplacian lies in `L²` is in `H²`.** If `f ∈ L²(E)` has the Laplacian
-`g ∈ L²(E)` in the sense of distributions, then `f` has a weak gradient `G` with a weak derivative
-`H ∈ L²` whose trace is `g` almost everywhere. -/
+/-- *A real function whose Laplacian lies in $`L^2` is in $`H^2`.* If $`f \in L^2(E)` has the
+Laplacian $`g \in L^2(E)` in the sense of distributions, then {lean}`f` has a weak gradient $`G`
+with a weak derivative $`H \in L^2` whose trace is {lean}`g` almost everywhere. -/
 private theorem exists_hasWeakFDerivOn_gradient_of_mem_graph {f g : Lp ℝ 2 (volume : Measure E)}
     (hfg : (f, g) ∈ (weakLaplacianLp E ℝ 2).graph) :
     ∃ (G : E → E) (H : E → E →L[ℝ] E),
@@ -116,10 +120,10 @@ private theorem exists_hasWeakFDerivOn_gradient_of_mem_graph {f g : Lp ℝ 2 (vo
 
 variable [FiniteDimensional ℝ F]
 
-/-- **A field of `H¹` whose Laplacian lies in `L²` is in `H²`.** Let `u : E → F` have a weak
-derivative `U` on the whole space, and let its class `f ∈ L²(E; F)` have the Laplacian `g ∈ L²`
-in the sense of distributions. Then `U` has a weak derivative `V ∈ L²`, and
-`∑ᵢ V (bᵢ) (bᵢ) = g` almost everywhere for every orthonormal basis `(bᵢ)` of `E`. -/
+/-- *A field of $`H^1` whose Laplacian lies in $`L^2` is in $`H^2`.* Let $`u : E \to F` have a weak
+derivative {lean}`U` on the whole space, and let its class $`f \in L^2(E; F)` have the Laplacian
+$`g \in L^2` in the sense of distributions. Then {lean}`U` has a weak derivative $`V \in L^2`, and
+$`\sum_i V(b_i)(b_i) = g` almost everywhere for every orthonormal basis $`(b_i)` of {lean}`E`. -/
 theorem HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp {u : E → F}
     {U : E → E →L[ℝ] F} (hu : HasWeakFDerivOn volume ⊤ u U) {f g : Lp F 2 (volume : Measure E)}
     (hf : ⇑f =ᵐ[volume] u) (hfg : (f, g) ∈ (weakLaplacianLp E F 2).graph) :
@@ -172,11 +176,11 @@ theorem HasWeakFDerivOn.exists_hasWeakFDerivOn_of_mem_graph_weakLaplacianLp {u :
     simp_rw [← Finset.sum_smul, htrace]
     exact c.sum_repr' (g x)
 
-/-- **The Laplacian of a measurable path is measurable.** Let `1 ≤ p < ∞`, and let `f` and `g`
-be functions on a measure space `α` with values in `Lᵖ(E; F)`, with `f` almost everywhere strongly
-measurable and `g s` the Laplacian of `f s` for almost every `s`. Then `g` is almost everywhere
-strongly measurable: it is the almost-everywhere limit of the difference quotients
-`n (e^{Δ/n} f - f)` of the heat semigroup. -/
+/-- *The Laplacian of a measurable path is measurable.* Let $`1 \le p < \infty`, and let {lean}`f`
+and {lean}`g` be functions on a measure space {lean}`α` with values in $`L^p(E; F)`, with {lean}`f`
+almost everywhere strongly measurable and $`g(s)` the Laplacian of $`f(s)` for almost every $`s`.
+Then {lean}`g` is almost everywhere strongly measurable: it is the almost-everywhere limit of the
+difference quotients $`n (e^{\Delta/n} f - f)` of the heat semigroup. -/
 theorem aestronglyMeasurable_of_ae_mem_graph_weakLaplacianLp {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {α : Type*}
     [MeasurableSpace α] {ν : Measure α} {f g : α → Lp F p (volume : Measure E)}
@@ -201,9 +205,10 @@ section Limit
 omit [FiniteDimensional ℝ F]
 variable [CompleteSpace F]
 
-/-- **Bounds on the Laplacian pass to limits.** Let `wₙ → W` in `L²(E; F)`, and let `Lₙ` be the
-Laplacian of `wₙ`. If `‖Lₙ‖₂ ≤ C` for infinitely many `n`, then `W` has a Laplacian `ℓ ∈ L²` with
-`‖ℓ‖₂ ≤ C`: a weak limit point of these `Lₙ`, since the graph of the Laplacian is weakly closed. -/
+/-- *Bounds on the Laplacian pass to limits.* Let $`w_n \to W` in $`L^2(E; F)`, and let $`L_n` be
+the Laplacian of $`w_n`. If $`\|L_n\|_2 \le C` for infinitely many $`n`, then {lean}`W` has a
+Laplacian $`\mathcal{l} \in L^2` with $`\|\ell\|_2 \le C`: a weak limit point of these $`L_n`, since
+the graph of the Laplacian is weakly closed. -/
 theorem exists_mem_graph_weakLaplacianLp_norm_le_of_tendsto {W : Lp F 2 (volume : Measure E)}
     {w L : ℕ → Lp F 2 (volume : Measure E)} (hw : Tendsto w atTop (𝓝 W))
     (hg : ∀ n, (w n, L n) ∈ (weakLaplacianLp E F 2).graph) {C : ℝ}
@@ -238,9 +243,9 @@ theorem exists_mem_graph_weakLaplacianLp_norm_le_of_tendsto {W : Lp F 2 (volume 
     (E := Lp F 2 (volume : Measure E))).isClosed_preimage C
   simpa using hball.mem_of_tendsto hlim (.of_forall fun n ↦ by simpa using hψC (χ n))
 
-/-- **The Laplacian of a limit is bounded by the lower limit.** Let `wₙ → W` in `L²(E; F)`, and
-let `Lₙ` be the Laplacian of `wₙ`, with `liminf ‖Lₙ‖₂² < ∞`. Then `W` has a Laplacian `ℓ ∈ L²`,
-and `‖ℓ‖₂² ≤ liminf ‖Lₙ‖₂²`. -/
+/-- *The Laplacian of a limit is bounded by the lower limit.* Let $`w_n \to W` in $`L^2(E; F)`, and
+let $`L_n` be the Laplacian of $`w_n`, with $`\liminf \|L_n\|_2^2 < \infty`. Then {lean}`W` has a
+Laplacian $`\mathcal{l} \in L^2`, and $`\|\ell\|_2^2 \le \liminf \|L_n\|_2^2`. -/
 theorem exists_mem_graph_weakLaplacianLp_ofReal_norm_sq_le_liminf
     {W : Lp F 2 (volume : Measure E)} {w L : ℕ → Lp F 2 (volume : Measure E)}
     (hw : Tendsto w atTop (𝓝 W)) (hg : ∀ n, (w n, L n) ∈ (weakLaplacianLp E F 2).graph)
@@ -272,9 +277,9 @@ section Complexification
 open TemperedDistribution
 open scoped Laplacian
 
-/-- **The tempered Laplacian of a complexified field.** If a real field `f ∈ L²(E; F)` has an `L²`
-gradient and its distributional Laplacian `g` lies in `L²`, then the Laplacian of the tempered
-distribution `f + 0 i` is `g + 0 i`. -/
+/-- *The tempered Laplacian of a complexified field.* If a real field $`f \in L^2(E; F)` has an
+$`L^2` gradient and its distributional Laplacian {lean}`g` lies in $`L^2`, then the Laplacian of the
+tempered distribution $`f + 0 i` is $`g + 0 i`. -/
 theorem HasWeakFDerivOn.laplacian_compLpₗᵢ_complexificationOfRealₗᵢ_eq
     {f g : Lp F 2 (volume : Measure E)} {D : Lp (E →L[ℝ] F) 2 (volume : Measure E)}
     (hD : HasWeakFDerivOn volume ⊤ f D) (hfg : (f, g) ∈ (weakLaplacianLp E F 2).graph) :

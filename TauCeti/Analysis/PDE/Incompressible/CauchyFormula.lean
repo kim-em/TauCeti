@@ -14,47 +14,53 @@ import TauCeti.Analysis.Calculus.FDeriv.ExactPullback
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.PDE.Incompressible.Circulation
 import TauCeti.Dynamics.Flow.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's vorticity formula
 
-Let the velocity field `u` and the pressure `p` satisfy the momentum equation of the Euler
-equations, `∂ₜu + (u·∇)u + ∇p = 0`, on a time interval `[a, b]`, and let `X` be the flow of `u`
-with `X a = id`. **Cauchy's formula** states that the vorticity tensor `Ω = ∇u - (∇u)†` is
-transported by the flow as a two-form:
+Let the velocity field $`u` and the pressure $`p` satisfy the momentum equation of the Euler
+equations, $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0`, on a time interval $`[a, b]`, and
+let $`X` be the flow of $`u` with $`X_a = \operatorname{id}`. *Cauchy's formula* states that the
+vorticity tensor $`\Omega = \nabla u - (\nabla u)^\dagger` is transported by the flow as a two-form:
 
-`(DX_t(x))† Ω_t(X_t x) DX_t(x) = Ω_a(x)`.
+$`(DX_t(x))^\dagger \Omega_t(X_t x) DX_t(x) = \Omega_a(x)`.
 
-If `u` is divergence-free, then `det DX_t = 1`, and the formula takes its classical forms:
+If $`u` is divergence-free, then $`\det DX_t = 1`, and the formula takes its classical forms:
 
-* in the plane, the scalar vorticity is constant along trajectories, `ω_t(X_t x) = ω_a(x)`;
-* in `ℝ³`, where `Ω h = ω × h`, the vorticity vector is stretched by the deformation of the fluid,
-  `ω_t(X_t x) = DX_t(x) ω_a(x)`.
+* in the plane, the scalar vorticity is constant along trajectories,
+  $`\omega_t(X_t x) = \omega_a(x)`;
+* in $`\mathbb{R}^3`, where $`\Omega h = \omega \times h`, the vorticity vector is stretched by the
+  deformation of the fluid, $`\omega_t(X_t x) = DX_t(x) \omega_a(x)`.
 
 Since the flow of a divergence-free field also preserves volume, the distribution of the scalar
 vorticity of a planar flow is conserved, and with it the integral of every function of the
-vorticity and every `L^q` norm of the vorticity, `q = ∞` included.
+vorticity and every $`L^q` norm of the vorticity, $`q = \infty` included.
 
 Differentiating the momentum equation to obtain the vorticity equation
-(`TauCeti.deriv_vorticity_add_fderiv_vorticity_add_comp_fderiv_add_adjoint_comp_eq_zero`) uses a
-`C²` velocity. Here the velocity has one continuous derivative in space and the pressure has a
+({name}`TauCeti.deriv_vorticity_add_fderiv_vorticity_add_comp_fderiv_add_adjoint_comp_eq_zero`) uses
+a $`C^2` velocity. Here the velocity has one continuous derivative in space and the pressure has a
 continuous gradient. Cauchy's formula is the equality of the exterior derivatives of the two sides
-of Weber's formula (`TauCeti.IsFlowOn.exists_hasFDerivAt_innerSL_comp_fderiv_sub_innerSL`).
+of Weber's formula ({name}`TauCeti.IsFlowOn.exists_hasFDerivAt_innerSL_comp_fderiv_sub_innerSL`).
 
 ## Main results
 
-* `TauCeti.IsFlowOn.adjoint_comp_vorticity_comp_fderiv`: Cauchy's formula in every dimension.
-* `TauCeti.IsFlowOn.det_fderiv_smul_eq_fderiv_apply` and
-  `TauCeti.IsFlowOn.eq_fderiv_apply_of_vorticity_eq`: Cauchy's formula in `ℝ³`.
-* `Orientation.scalarVorticity_mul_det_fderiv` and `Orientation.scalarVorticity_flow_eq`: Cauchy's
-  formula in the plane.
-* `Orientation.map_scalarVorticity_eq`, `Orientation.integral_comp_scalarVorticity_eq` and
-  `Orientation.eLpNorm_scalarVorticity_eq`: conservation of the distribution, of the integrals of
-  functions and of the `L^q` norms of the scalar vorticity.
+* {forward}`TauCeti.IsFlowOn.adjoint_comp_vorticity_comp_fderiv`: Cauchy's formula in every
+  dimension.
+* {forward}`TauCeti.IsFlowOn.det_fderiv_smul_eq_fderiv_apply` and
+  {forward}`TauCeti.IsFlowOn.eq_fderiv_apply_of_vorticity_eq`: Cauchy's formula in $`\mathbb{R}^3`.
+* {forward}`Orientation.scalarVorticity_mul_det_fderiv` and
+  {forward}`Orientation.scalarVorticity_flow_eq`: Cauchy's formula in the plane.
+* {forward}`Orientation.map_scalarVorticity_eq`,
+  {forward}`Orientation.integral_comp_scalarVorticity_eq` and
+  {forward}`Orientation.eLpNorm_scalarVorticity_eq`: conservation of the distribution, of the
+  integrals of functions and of the $`L^q` norms of the scalar vorticity.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Proposition 1.8 and Section 1.6.
 -/
 
@@ -78,10 +84,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
     (-(fderiv ℝ (u s) x (u s x) + ∇ (p s) x)) (Icc a b) s)
 
 include hX hLip hu hu' hp hp' heq in
-/-- **Cauchy's vorticity formula.** Let the velocity `u` and the pressure `p` satisfy
-`∂ₜu + (u·∇)u + ∇p = 0` on `[a, b]`, and let `X` be the flow of `u`. The vorticity tensor is
-transported by the flow as a two-form: `(DX_t)† Ω_t(X_t x) DX_t = Ω_a(x)`, where `DX_t` is the
-derivative of `X t` at `x`. No incompressibility is needed. -/
+/-- *Cauchy's vorticity formula.* Let the velocity {lean}`u` and the pressure {lean}`p` satisfy
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` on $`[a, b]`, and let {lean}`X` be the flow of
+{lean}`u`. The vorticity tensor is transported by the flow as a two-form:
+$`(DX_t)^\dagger \Omega_t(X_t x) DX_t = \Omega_a(x)`, where $`DX_t` is the derivative of {lean}`X t`
+at {lean}`x`. No incompressibility is needed. -/
 theorem adjoint_comp_vorticity_comp_fderiv (ht : t ∈ Icc a b) (x : E) :
     adjoint (fderiv ℝ (X t) x) ∘L vorticity (u t) (X t x) ∘L fderiv ℝ (X t) x =
       vorticity (u a) x := by
@@ -118,10 +125,11 @@ variable {u X : ℝ → ℝ³ → ℝ³} {p : ℝ → ℝ³ → ℝ} {a b t : �
 
 include hX hLip hu hu' hp hp' heq
 
-/-- **Cauchy's vorticity formula in `ℝ³`, for a compressible velocity.** Let the velocity `u` and
-the pressure `p` satisfy `∂ₜu + (u·∇)u + ∇p = 0` on `[a, b]`, and let `X` be the flow of `u`. If
-`ω₀` and `ω` are the vorticity vectors at `x` at time `a` and at `X t x` at time `t`, so that the
-vorticity tensor is the cross product with them, then `det DX_t(x) • ω = DX_t(x) ω₀`. -/
+/-- *Cauchy's vorticity formula in $`\mathbb{R}^3`, for a compressible velocity.* Let the velocity
+{lean}`u` and the pressure {lean}`p` satisfy $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` on
+$`[a, b]`, and let {lean}`X` be the flow of {lean}`u`. If {lean}`ω₀` and {lean}`ω` are the vorticity
+vectors at {lean}`x` at time {lean}`a` and at {lean}`X t x` at time {lean}`t`, so that the vorticity
+tensor is the cross product with them, then $`\det DX_t(x) \cdot \omega = DX_t(x) \omega_0`. -/
 theorem det_fderiv_smul_eq_fderiv_apply (ht : t ∈ Icc a b) {x ω₀ ω : ℝ³}
     (hω₀ : ∀ h, vorticity (u a) x h = euclideanCrossProduct ω₀ h)
     (hω : ∀ h, vorticity (u t) (X t x) h = euclideanCrossProduct ω h) :
@@ -147,10 +155,11 @@ theorem det_fderiv_smul_eq_fderiv_apply (ht : t ∈ Icc a b) {x ω₀ ω : ℝ³
     real_inner_smul_left, ← key]
   exact hmap.symm
 
-/-- **Cauchy's vorticity formula in `ℝ³`.** Let the divergence-free velocity `u` and the pressure
-`p` satisfy the Euler equations on `[a, b]`, and let `X` be the flow of `u`. If `ω₀` and `ω` are
-the vorticity vectors at `x` at time `a` and at `X t x` at time `t`, so that the vorticity tensor
-is the cross product with them, then `ω = DX_t(x) ω₀`. -/
+/-- *Cauchy's vorticity formula in $`\mathbb{R}^3`.* Let the divergence-free velocity {lean}`u` and
+the pressure {lean}`p` satisfy the Euler equations on $`[a, b]`, and let {lean}`X` be the flow of
+{lean}`u`. If {lean}`ω₀` and {lean}`ω` are the vorticity vectors at {lean}`x` at time {lean}`a` and
+at {lean}`X t x` at time {lean}`t`, so that the vorticity tensor is the cross product with them,
+then $`\omega = DX_t(x) \omega_0`. -/
 theorem eq_fderiv_apply_of_vorticity_eq
     (hdiv : ∀ s ∈ Icc a b, ∀ x, LinearMap.trace ℝ ℝ³ (fderiv ℝ (u s) x : ℝ³ →ₗ[ℝ] ℝ³) = 0)
     (ht : t ∈ Icc a b) {x ω₀ ω : ℝ³}
@@ -187,9 +196,10 @@ variable (hX : IsFlowOn u X a b) (hLip : ∀ s ∈ Icc a b, LipschitzWith K (u s
 
 include hX hLip hu hu' hp hp' heq
 
-/-- **Cauchy's vorticity formula in the plane, for a compressible velocity.** Let the velocity `u`
-and the pressure `p` satisfy `∂ₜu + (u·∇)u + ∇p = 0` on `[a, b]`, and let `X` be the flow of `u`.
-Then the scalar vorticity satisfies `ω_t(X_t x) det DX_t(x) = ω_a(x)`. -/
+/-- *Cauchy's vorticity formula in the plane, for a compressible velocity.* Let the velocity
+{lean}`u` and the pressure {lean}`p` satisfy $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` on
+$`[a, b]`, and let {lean}`X` be the flow of {lean}`u`. Then the scalar vorticity satisfies
+$`\omega_t(X_t x) \det DX_t(x) = \omega_a(x)`. -/
 theorem scalarVorticity_mul_det_fderiv (ht : t ∈ Icc a b) (x : E) :
     o.scalarVorticity (u t) (X t x) * (fderiv ℝ (X t) x).det = o.scalarVorticity (u a) x := by
   obtain ⟨e, he⟩ : ∃ e : E, ‖e‖ = 1 :=
@@ -210,17 +220,18 @@ theorem scalarVorticity_mul_det_fderiv (ht : t ∈ Icc a b) (x : E) :
 
 include hdiv
 
-/-- **The vorticity of a planar flow is constant along trajectories.** Let the divergence-free
-velocity `u` and the pressure `p` satisfy the Euler equations on `[a, b]`, and let `X` be the flow
-of `u`. Then the scalar vorticity satisfies `ω_t(X_t x) = ω_a(x)`. -/
+/-- *The vorticity of a planar flow is constant along trajectories.* Let the divergence-free
+velocity {lean}`u` and the pressure {lean}`p` satisfy the Euler equations on $`[a, b]`, and let
+{lean}`X` be the flow of {lean}`u`. Then the scalar vorticity satisfies
+$`\omega_t(X_t x) = \omega_a(x)`. -/
 theorem scalarVorticity_flow_eq (ht : t ∈ Icc a b) (x : E) :
     o.scalarVorticity (u t) (X t x) = o.scalarVorticity (u a) x := by
   have h := o.scalarVorticity_mul_det_fderiv hX hLip hu hu' hp hp' heq ht x
   rwa [hX.det_fderiv_eq_one (fun y ↦ HasDerivWithinAt.continuousOn fun s hs ↦ heq s hs y)
     hLip hu hu' hdiv ht, mul_one] at h
 
-/-- The scalar vorticity at the initial time is the scalar vorticity at time `t` composed with the
-time map `X t` of the flow, which is a measurable embedding and preserves volume. -/
+/-- The scalar vorticity at the initial time is the scalar vorticity at time {lean}`t` composed with
+the time map {lean}`X t` of the flow, which is a measurable embedding and preserves volume. -/
 private theorem measurePreserving_and_measurableEmbedding_and_comp_eq [MeasurableSpace E]
     [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (ht : t ∈ Icc a b) :
     MeasurePreserving (X t) μ μ ∧ MeasurableEmbedding (X t) ∧
@@ -232,7 +243,7 @@ private theorem measurePreserving_and_measurableEmbedding_and_comp_eq [Measurabl
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Conservation of the distribution of the vorticity.** For a planar solution of the Euler
+/-- *Conservation of the distribution of the vorticity.* For a planar solution of the Euler
 equations, the distribution of the scalar vorticity does not depend on time. -/
 theorem map_scalarVorticity_eq (ht : t ∈ Icc a b) :
     μ.map (o.scalarVorticity (u t)) = μ.map (o.scalarVorticity (u a)) := by
@@ -242,8 +253,8 @@ theorem map_scalarVorticity_eq (ht : t ∈ Icc a b) :
     hμ.map_eq]
   exact continuousOn_univ.1 (hu'.uncurry_left (f := fun s ↦ fderiv ℝ (u s)) t ht)
 
-/-- For a planar solution of the Euler equations, a function `Φ` of the scalar vorticity is
-integrable at time `t` exactly when it is integrable at the initial time. -/
+/-- For a planar solution of the Euler equations, a function {lean}`Φ` of the scalar vorticity is
+integrable at time {lean}`t` exactly when it is integrable at the initial time. -/
 theorem integrable_comp_scalarVorticity_iff (ht : t ∈ Icc a b) {G : Type*} [NormedAddCommGroup G]
     (Φ : ℝ → G) :
     Integrable (fun x ↦ Φ (o.scalarVorticity (u t) x)) μ ↔
@@ -253,8 +264,8 @@ theorem integrable_comp_scalarVorticity_iff (ht : t ∈ Icc a b) {G : Type*} [No
   rw [← hω]
   exact (hμ.integrable_comp_emb hemb).symm
 
-/-- **Conservation of the integrals of functions of the vorticity.** For a planar solution of the
-Euler equations, the integral of a function `Φ` of the scalar vorticity does not depend on
+/-- *Conservation of the integrals of functions of the vorticity.* For a planar solution of the
+Euler equations, the integral of a function {lean}`Φ` of the scalar vorticity does not depend on
 time. -/
 theorem integral_comp_scalarVorticity_eq (ht : t ∈ Icc a b) {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (Φ : ℝ → G) :
@@ -264,8 +275,9 @@ theorem integral_comp_scalarVorticity_eq (ht : t ∈ Icc a b) {G : Type*} [Norme
   rw [← hω]
   exact (hμ.integral_comp hemb _).symm
 
-/-- **Conservation of the `L^q` norms of the vorticity.** For a planar solution of the Euler
-equations, the `L^q` norm of the scalar vorticity, `0 ≤ q ≤ ∞`, does not depend on time. -/
+/-- *Conservation of the $`L^q` norms of the vorticity.* For a planar solution of the Euler
+equations, the $`L^q` norm of the scalar vorticity, $`0 \le q \le \infty`, does not depend on time.
+-/
 theorem eLpNorm_scalarVorticity_eq (ht : t ∈ Icc a b) (q : ℝ≥0∞) :
     eLpNorm (o.scalarVorticity (u t)) q μ = eLpNorm (o.scalarVorticity (u a)) q μ := by
   obtain ⟨hμ, -, hω⟩ := o.measurePreserving_and_measurableEmbedding_and_comp_eq hX hLip hu hu'

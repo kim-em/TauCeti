@@ -9,85 +9,95 @@ public import TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic
 import TauCeti.Analysis.PDE.MaximumPrinciple.Drift
 import TauCeti.Analysis.Sobolev.W1p.LevelSet
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Global boundedness of weak subsolutions with small lower-order coefficients in `L^q`
+# Global boundedness of weak subsolutions with small lower-order coefficients in $`L^q`
 
-Let `Ω ⊆ ℝⁿ` be open with finite measure, let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ`, and let `q > max(2, n)`. Consider the operator
+Let $`\Omega \subseteq \mathbb{R}^n` be open with finite measure, let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`q > \max(2, n)`. Consider the operator
 
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u`
+$`L u = -\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u`
 
-with lower-order coefficients that need not be bounded: `b, e ∈ L^q(Ω; ℝⁿ)` and
-`c ∈ L^{q/2}(Ω)`, subject to the weak sign condition `∫ c φ + ⟪e, ∇φ⟫ ≥ 0` for every nonnegative
-`φ ∈ H¹₀(Ω)`, that is `-∂ᵢeⁱ + c ≥ 0` weakly. This file proves the weak maximum principle with
-data for weak subsolutions of `L u ≤ g + ∂ᵢFⁱ`, `g ∈ L^{q/2}(Ω)`, `F ∈ L^q(Ω; ℝⁿ)`, meaning
+with lower-order coefficients that need not be bounded: $`b, e \in L^q(\Omega; \mathbb{R}^n)` and
+$`c \in L^{q/2}(\Omega)`, subject to the weak sign condition
+$`\int c \varphi + \langle e, \nabla\varphi \rangle \ge 0` for every nonnegative
+$`\varphi \in H^1_0(\Omega)`, that is $`-\partial_i e^i + c \ge 0` weakly. This file proves the weak
+maximum principle with data for weak subsolutions of $`L u \le g + \partial_i F^i`,
+$`g \in L^{q/2}(\Omega)`, $`F \in L^q(\Omega; \mathbb{R}^n)`, meaning
 
-`∫ ⟪a ∇u, ∇φ⟫ + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ + ∫ c u φ ≤ ∫ g φ - ∫ ⟪F, ∇φ⟫`
+$`\int \langle a \nabla u, \nabla\varphi \rangle + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi + \int c u \varphi \le \int g \varphi - \int \langle F, \nabla\varphi \rangle`
 
-for every nonnegative `φ ∈ H¹₀(Ω)`, when the lower-order coefficients are small in the
-scale-invariant norms
+for every nonnegative $`\varphi \in H^1_0(\Omega)`, when the lower-order coefficients are small in
+the scale-invariant norms
 
-`(‖b‖_q + ‖e‖_q) |Ω| ^ (1/n - 1/q) + ‖c‖_{q/2} |Ω| ^ (2/n - 2/q) ≤ η λ`,
+$`(\|b\|_q + \|e\|_q) |\Omega|^{1/n - 1/q} + \|c\|_{q/2} |\Omega|^{2/n - 2/q} \le \eta \lambda`,
 
-with `η > 0` depending only on `n`, `q` and the normalization of the Haar measure: if `u ≤ k` on
-`∂Ω` for a level `k ≥ 0`, in the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then almost everywhere in `Ω`
+with $`\eta > 0` depending only on $`n`, $`q` and the normalization of the Haar measure: if
+$`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, in the sense that
+$`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + C (‖g‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`
+$`u \le k + C (\|g\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`
 
-(`TauCeti.PDE.exists_ae_value_le_add_of_small_lowerOrder`). In the sign convention of Rosales,
-whose operator is `∂ᵢ(aⁱʲ ∂ⱼu + bⁱ u) + cⁱ ∂ᵢu + d u`, the coefficients here are `e = b_R`,
-`b = -c_R` and `c = -d_R`, and the sign condition is his weak non-positivity of `(b_R, d_R)`.
+({forward}`TauCeti.PDE.exists_ae_value_le_add_of_small_lowerOrder`). In the sign convention of
+Rosales, whose operator is $`\partial_i(a^{ij} \partial_j u + b^i u) + c^i \partial_i u + d u`, the
+coefficients here are $`e = b_R`, $`b = -c_R` and $`c = -d_R`, and the sign condition is his weak
+non-positivity of $`(b_R, d_R)`.
 
-Since `q > n`, the smallness hypothesis is what dilation produces. If `u` is a subsolution on a
-ball of radius `ρ`, then `u(x₀ + ρ ·)` is a subsolution on the unit ball for the coefficients
-`ρ b(x₀ + ρ ·)`, `ρ e(x₀ + ρ ·)` and `ρ² c(x₀ + ρ ·)`. Up to a dimensional factor, their
-scale-invariant norms are those of `b`, `e` and `c` on the ball of radius `ρ`, namely
-`ρ ^ (1 - n/q) ‖b‖_{L^q(B_ρ)}` and `ρ ^ (2 - 2n/q) ‖c‖_{L^{q/2}(B_ρ)}`, which tend to zero with
-`ρ`. This is how the
+Since $`q > n`, the smallness hypothesis is what dilation produces. If $`u` is a subsolution on a
+ball of radius $`\rho`, then $`u(x_0 + \rho \cdot)` is a subsolution on the unit ball for the
+coefficients $`\rho b(x_0 + \rho \cdot)`, $`\rho e(x_0 + \rho \cdot)` and
+$`\rho^2 c(x_0 + \rho \cdot)`. Up to a dimensional factor, their scale-invariant norms are those of
+$`b`, $`e` and $`c` on the ball of radius $`\rho`, namely $`\rho^{1 - n/q} \|b\|_{L^q(B_{\rho})}`
+and $`\rho^{2 - 2n/q} \|c\|_{L^{q/2}(B_{\rho})}`, which tend to zero with $`\rho`. This is how the
 maximum principle enters the proof of Hopf's boundary point lemma for weak supersolutions of
-divergence-form equations with Hölder principal coefficients and lower-order coefficients in `L^q`
+divergence-form equations with Hölder principal coefficients and lower-order coefficients in $`L^q`
 by Rosales: after rescaling a boundary neighbourhood, the lower-order coefficients of the rescaled
 operator are as small as needed.
 
 ## The argument
 
-For a level `l ≥ k`, test the subsolution inequality against `w = (u - l)⁺ ∈ H¹₀(Ω)`. Above the
-level `u = w + l`, and below it `w` and `∇w` vanish, so the lower-order terms split into terms in
-`w` alone and `l` times the sign condition tested against `w`, which is nonnegative. The terms in
-`w` are bounded by Hölder's inequality in three factors
-(`TauCeti.integral_norm_mul_norm_mul_norm_le`) and the Sobolev inequality `‖w‖_s ≤ S ‖∇w‖₂` with
-`1/q + 1/s = 1/2`:
+For a level $`l \ge k`, test the subsolution inequality against $`w = (u - l)^+ \in H^1_0(\Omega)`.
+Above the level $`u = w + l`, and below it $`w` and $`\nabla w` vanish, so the lower-order terms
+split into terms in $`w` alone and $`l` times the sign condition tested against $`w`, which is
+nonnegative. The terms in $`w` are bounded by Hölder's inequality in three factors
+({name}`TauCeti.integral_norm_mul_norm_mul_norm_le`) and the Sobolev inequality
+$`\|w\|_s \le S \|\nabla w\|_2` with $`1/q + 1/s = 1/2`:
 
-`|∫ w ⟪e, ∇w⟫| ≤ ‖e‖_q S ‖∇w‖₂²`, `|∫ ⟪b, ∇w⟫ w| ≤ ‖b‖_q S ‖∇w‖₂²` and
-`|∫ c w²| ≤ ‖c‖_{q/2} S² ‖∇w‖₂²`.
+$`\left|\int w \langle e, \nabla w \rangle\right| \le \|e\|_q S \|\nabla w\|_2^2`,
+$`\left|\int \langle b, \nabla w \rangle w\right| \le \|b\|_q S \|\nabla w\|_2^2` and
+$`\left|\int c w^2\right| \le \|c\|_{q/2} S^2 \|\nabla w\|_2^2`.
 
-When `(‖b‖_q + ‖e‖_q) S + ‖c‖_{q/2} S² ≤ λ/2` they are absorbed by ellipticity, and the truncation
-satisfies `λ/2 ‖∇w‖₂² ≤ ∫ g w - ∫ ⟪F, ∇w⟫`. Stampacchia's bound
-`TauCeti.PDE.exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le` turns this
-energy inequality into the bound on `u`. On a set of finite measure the Sobolev constant is
-`S = K |Ω| ^ (1/n - 1/q)`
-(`TauCeti.PDE.exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow`), which gives the
+When $`(\|b\|_q + \|e\|_q) S + \|c\|_{q/2} S^2 \le \lambda/2` they are absorbed by ellipticity, and
+the truncation satisfies
+$`\lambda/2 \|\nabla w\|_2^2 \le \int g w - \int \langle F, \nabla w \rangle`. Stampacchia's bound
+{name}`TauCeti.PDE.exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le` turns this
+energy inequality into the bound on $`u`. On a set of finite measure the Sobolev constant is
+$`S = K |\Omega|^{1/n - 1/q}`
+({name}`TauCeti.PDE.exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow`), which gives the
 scale-invariant smallness condition.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_ae_value_le_add_of_small_lowerOrder`: the weak maximum principle with data
-  for lower-order coefficients `b, e ∈ L^q` and `c ∈ L^{q/2}` that are small in the
-  scale-invariant norms, `q > max(2, n)`.
-* `TauCeti.PDE.exists_ae_abs_value_le_of_small_lowerOrder`: the two-sided bound for weak solutions
-  of the Dirichlet problem with zero boundary values.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_of_small_lowerOrder`: the weak maximum principle with
+  data for lower-order coefficients $`b, e \in L^q` and $`c \in L^{q/2}` that are small in the
+  scale-invariant norms, $`q > \max(2, n)`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_of_small_lowerOrder`: the two-sided bound for weak
+  solutions of the Dirichlet problem with zero boundary values.
 
 Bounded drifts that are not small are treated in
-`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.LowerOrder`, and the weak maximum
-principle without data for a drift in `L^q` that is not small in
-`TauCeti.Analysis.PDE.MaximumPrinciple.LpDrift`.
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.LowerOrder`, and the weak
+maximum principle without data for a drift in $`L^q` that is not small in
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.LpDrift`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.16 and the remark on lower-order coefficients in `L^q` that follows it.
-* L. Rosales, *Generalizing Hopf's boundary point lemma*, Canad. Math. Bull. (2019),
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.16 and the remark on lower-order coefficients in $`L^q` that follows it.
+* L. Rosales, _Generalizing Hopf's boundary point lemma_, Canad. Math. Bull. (2019),
   arXiv:1806.07003, Lemma 3.2 and the proof of Theorem 4.1.
 * G. Stampacchia, *Le problème de Dirichlet pour les équations elliptiques du second ordre à
   coefficients discontinus*, Ann. Inst. Fourier 15 (1965).
@@ -108,7 +118,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {c : EuclideanSpace ℝ ι → ℝ} {lam Lam : ℝ}
 
 omit [DecidableEq ι] in
-/-- The pointwise bound of a first-order term: `|f ⟪d, G⟫| ≤ ‖d‖ ‖G‖ |f|`. -/
+/-- The pointwise bound of a first-order term: $`|f \langle d, G \rangle| \le \|d\| \|G\| |f|`. -/
 private theorem norm_mul_inner_le (f : ℝ) (d G : EuclideanSpace ℝ ι) :
     ‖f * ⟪d, G⟫‖ ≤ ‖d‖ * (‖G‖ * ‖f‖) := by
   rw [norm_mul]
@@ -116,7 +126,8 @@ private theorem norm_mul_inner_le (f : ℝ) (d G : EuclideanSpace ℝ ι) :
 
 omit [DecidableEq ι] in
 /-- Hölder's inequality and the Sobolev inequality for a first-order lower-order term:
-`-∫ w ⟪d, ∇w⟫ ≤ ‖d‖_p S ‖∇w‖₂²` when `1/p + 1/t = 1/2` and `‖w‖_t ≤ S ‖∇w‖₂`. -/
+$`-\int w \langle d, \nabla w \rangle \le \|d\|_p S \|\nabla w\|_2^2` when $`1/p + 1/t = 1/2` and
+$`\|w\|_t \le S \|\nabla w\|_2`. -/
 private theorem neg_integral_value_mul_inner_gradient_le {p t : ℝ≥0∞}
     (hpt : p⁻¹ + t⁻¹ = 2⁻¹) {S : ℝ≥0} {w : W1p mu Omega 2}
     (hS : eLpNorm (W1p.value w) t (mu.restrict Omega) ≤ S * ‖W1p.gradient w‖ₑ)
@@ -146,7 +157,8 @@ private theorem neg_integral_value_mul_inner_gradient_le {p t : ℝ≥0∞}
 
 omit [DecidableEq ι] in
 /-- Hölder's inequality and the Sobolev inequality for the zeroth-order term:
-`-∫ c w² ≤ ‖c‖_r S² ‖∇w‖₂²` when `1/r + 2/t = 1` and `‖w‖_t ≤ S ‖∇w‖₂`. -/
+$`-\int c w^2 \le \|c\|_r S^2 \|\nabla w\|_2^2` when $`1/r + 2/t = 1` and
+$`\|w\|_t \le S \|\nabla w\|_2`. -/
 private theorem neg_integral_mul_value_mul_value_le {r t : ℝ≥0∞}
     (hrt : r⁻¹ + t⁻¹ + t⁻¹ = 1) {S : ℝ≥0} {w : W1p mu Omega 2}
     (hS : eLpNorm (W1p.value w) t (mu.restrict Omega) ≤ S * ‖W1p.gradient w‖ₑ)
@@ -173,11 +185,12 @@ private theorem neg_integral_mul_value_mul_value_le {r t : ℝ≥0∞}
     _ = _ := by ring
 
 omit [DecidableEq ι] in
-/-- **The lower-order energy is absorbed.** If `‖v‖_t ≤ S ‖∇v‖₂`, `b, e ∈ Lᵖ` and `c ∈ Lʳ` with
-`1/p + 1/t = 1/2` and `1/r + 2/t = 1`, then the lower-order part of the energy of `v` is bounded
-below:
+/-- *The lower-order energy is absorbed.* If $`\|v\|_t \le S \|\nabla v\|_2`, $`b, e \in L^p` and
+$`c \in L^r` with $`1/p + 1/t = 1/2` and $`1/r + 2/t = 1`, then the lower-order part of the energy
+of {lean}`v` is bounded below:
 
-`-(∫ v ⟪e, ∇v⟫ + ∫ ⟪b, ∇v⟫ v + ∫ c v²) ≤ ((‖b‖_p + ‖e‖_p) S + ‖c‖_r S²) ‖∇v‖₂²`. -/
+$`-\left(\int v \langle e, \nabla v \rangle + \int \langle b, \nabla v \rangle v + \int c v^2\right) \le ((\|b\|_p + \|e\|_p) S + \|c\|_r S^2) \|\nabla v\|_2^2`.
+-/
 private theorem neg_integral_lowerOrder_le {p r t : ℝ≥0∞} (hpt : p⁻¹ + t⁻¹ = 2⁻¹)
     (hrt : r⁻¹ + t⁻¹ + t⁻¹ = 1) {S : ℝ≥0} {v : W1p mu Omega 2}
     (hS : eLpNorm (W1p.value v) t (mu.restrict Omega) ≤ S * ‖W1p.gradient v‖ₑ)
@@ -196,8 +209,9 @@ private theorem neg_integral_lowerOrder_le {p r t : ℝ≥0∞} (hpt : p⁻¹ + 
     neg_integral_mul_value_mul_value_le hrt hS hc]
 
 omit [DecidableEq ι] in
-/-- The integrability of the lower-order terms tested against `v ∈ Lᵗ ∩ H¹(Ω)`, on a set of finite
-measure, for `e ∈ Lᵖ` and `c ∈ Lʳ` with `1/p + 1/t = 1/2` and `1/r + 2/t = 1`. -/
+/-- The integrability of the lower-order terms tested against $`v \in L^t \cap H^1(\Omega)`, on a
+set of finite measure, for $`e \in L^p` and $`c \in L^r` with $`1/p + 1/t = 1/2` and
+$`1/r + 2/t = 1`. -/
 private theorem integrable_lowerOrder (hOmega : mu Omega ≠ ∞) {p r t : ℝ≥0∞}
     (hpt : p⁻¹ + t⁻¹ = 2⁻¹) (hrt : r⁻¹ + t⁻¹ + t⁻¹ = 1) (he : MemLp e p (mu.restrict Omega))
     (hc : MemLp c r (mu.restrict Omega)) {v : W1p mu Omega 2}
@@ -228,13 +242,13 @@ private theorem integrable_lowerOrder (hOmega : mu Omega ≠ ∞) {p r t : ℝ�
       (ae_of_all _ fun x ↦ by rw [norm_mul, norm_mul, mul_assoc])
 
 omit [DecidableEq ι] in
-/-- **The lower-order terms tested against a truncation.** Let `l ≥ 0`, let `w = (u - l)⁺` lie in
-`Lᵗ(Ω)` on a set `Ω` of finite measure, and let `e ∈ Lᵖ` and `c ∈ Lʳ` with `1/p + 1/t = 1/2` and
-`1/r + 2/t = 1`. Since `u = w + l` above the level and `w`, `∇w` vanish below it, the
-lower-order terms of the weak form of `u` tested against `w` are those of `w` tested against
-itself plus `l` times the sign condition tested against `w`:
+/-- *The lower-order terms tested against a truncation.* Let $`l \ge 0`, let $`w = (u - l)^+` lie in
+$`L^t(\Omega)` on a set $`\Omega` of finite measure, and let $`e \in L^p` and $`c \in L^r` with
+$`1/p + 1/t = 1/2` and $`1/r + 2/t = 1`. Since $`u = w + l` above the level and $`w`, $`\nabla w`
+vanish below it, the lower-order terms of the weak form of {lean}`u` tested against $`w` are those
+of $`w` tested against itself plus {lean}`l` times the sign condition tested against $`w`:
 
-`∫ u ⟪e, ∇w⟫ + ∫ ⟪b, ∇u⟫ w + ∫ c u w = ∫ w ⟪e, ∇w⟫ + ∫ ⟪b, ∇w⟫ w + ∫ c w² + l ∫ (c w + ⟪e, ∇w⟫)`.
+$`\int u \langle e, \nabla w \rangle + \int \langle b, \nabla u \rangle w + \int c u w = \int w \langle e, \nabla w \rangle + \int \langle b, \nabla w \rangle w + \int c w^2 + l \int (c w + \langle e, \nabla w \rangle)`.
 -/
 private theorem integral_lowerOrder_posPartAbove_eq (hOmega : mu Omega ≠ ∞)
     {p r t : ℝ≥0∞} (hpt : p⁻¹ + t⁻¹ = 2⁻¹) (hrt : r⁻¹ + t⁻¹ + t⁻¹ = 1)
@@ -282,11 +296,14 @@ private theorem integral_lowerOrder_posPartAbove_eq (hOmega : mu Omega ≠ ∞)
     integral_add hint_cw hint_e]
   ring
 
-/-- **The energy inequality of a truncation with small lower-order coefficients.** Let `u` be a
-weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` with `(u - k)⁺ ∈ H¹₀(Ω)`, under
-the sign condition, with `b, e ∈ Lᵖ`, `c ∈ Lʳ` and a Sobolev inequality `‖v‖_t ≤ S ‖∇v‖₂`, where
-`1/p + 1/t = 1/2` and `1/r + 2/t = 1`. If `(‖b‖_p + ‖e‖_p) S + ‖c‖_r S² ≤ λ/2`, then at every level
-`l ≥ k` the truncation `w = (u - l)⁺` satisfies `λ/2 ‖∇w‖₂² ≤ ∫ g w - ∫ ⟪F, ∇w⟫`. -/
+/-- *The energy inequality of a truncation with small lower-order coefficients.* Let {lean}`u` be a
+weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u \le g + \partial_i F^i` with
+$`(u - k)^+ \in H^1_0(\Omega)`, under the sign condition, with $`b, e \in L^p`, $`c \in L^r` and a
+Sobolev inequality $`\|v\|_t \le S \|\nabla v\|_2`, where $`1/p + 1/t = 1/2` and $`1/r + 2/t = 1`.
+If $`(\|b\|_p + \|e\|_p) S + \|c\|_r S^2 \le \lambda/2`, then at every level $`l \ge k` the
+truncation $`w = (u - l)^+` satisfies
+$`\lambda/2 \|\nabla w\|_2^2 \le \int g w - \int \langle F, \nabla w \rangle`. -/
 private theorem half_mul_norm_gradient_posPartAbove_sq_le_of_small_lowerOrder
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hOmega : mu Omega ≠ ∞)
@@ -349,8 +366,8 @@ private theorem half_mul_norm_gradient_posPartAbove_sq_le_of_small_lowerOrder
   nlinarith [mul_le_mul_of_nonneg_right hsmall (sq_nonneg ‖W1p.gradient w‖),
     mul_nonneg hl hsign_w]
 
-/-- The exponents of the scale-invariant bounds: for `q > 2` and `1/s = 1/2 - 1/q`, the relations
-`1/q + 1/s = 1/2` and `2/q + 2/s = 1` hold in `ℝ≥0∞`. -/
+/-- The exponents of the scale-invariant bounds: for $`q > 2` and $`1/s = 1/2 - 1/q`, the relations
+$`1/q + 1/s = 1/2` and $`2/q + 2/s = 1` hold in $`\mathbb{R}\ge0\infty`. -/
 private theorem inv_add_inv_eq_of_inv_eq_sub {q s : ℝ≥0} (hq : 2 < (q : ℝ))
     (hs : (s : ℝ)⁻¹ = 2⁻¹ - (q : ℝ)⁻¹) :
     (q : ℝ≥0∞)⁻¹ + (s : ℝ≥0∞)⁻¹ = 2⁻¹ ∧
@@ -371,8 +388,9 @@ private theorem inv_add_inv_eq_of_inv_eq_sub {q s : ℝ≥0} (hq : 2 < (q : ℝ)
     simp [ENNReal.toReal_add, hq0, hs0, hs]
     ring
 
-/-- The scale-invariant smallness condition gives the smallness condition with the Sobolev
-constant `K P`: if `B P + D P² ≤ λ / (2 (K + K²))`, then `B (K P) + D (K P)² ≤ λ / 2`. -/
+/-- The scale-invariant smallness condition gives the smallness condition with the Sobolev constant
+{lean}`K * P`: if $`B P + D P^2 \le \lambda / (2 (K + K^2))`, then
+$`B (K P) + D (K P)^2 \le \lambda / 2`. -/
 private theorem add_mul_add_sq_mul_le_half {K B D P lam : ℝ} (hK : 0 < K) (hB : 0 ≤ B)
     (hD : 0 ≤ D) (hP : 0 ≤ P) (hsmall : B * P + D * P ^ 2 ≤ (2 * (K + K ^ 2))⁻¹ * lam) :
     B * (K * P) + D * (K * P) ^ 2 ≤ lam / 2 := by
@@ -382,27 +400,32 @@ private theorem add_mul_add_sq_mul_le_half {K B D P lam : ℝ} (hK : 0 < K) (hB 
     _ ≤ (K + K ^ 2) * ((2 * (K + K ^ 2))⁻¹ * lam) := by gcongr
     _ = lam / 2 := by field_simp
 
-/-- **The weak maximum principle with data for small lower-order coefficients in `L^q`**
-(Gilbarg–Trudinger, Theorem 8.16 and the remark that follows it; Rosales, Lemma 3.2). Let `n ≥ 1`
-be the dimension and let `q > max(2, n)`. There are `η > 0` and `C > 0`, depending only on `n`,
-`q` and the normalization of the additive Haar measure `mu`, with the following property. Let `Ω`
-have finite measure, let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `b, e ∈ L^q(Ω; ℝⁿ)` and `c ∈ L^{q/2}(Ω)` satisfy the weak sign condition
-`∫ c φ + ⟪e, ∇φ⟫ ≥ 0` for every nonnegative `φ ∈ H¹₀(Ω)` and the smallness condition
+/-- *The weak maximum principle with data for small lower-order coefficients in $`L^q`*
+(Gilbarg–Trudinger, Theorem 8.16 and the remark that follows it; Rosales, Lemma 3.2). Let $`n \ge 1`
+be the dimension and let $`q > \max(2, n)`. There are $`\eta > 0` and $`C > 0`, depending only on
+$`n`, {lean}`q` and the normalization of the additive Haar measure {lean}`mu`, with the following
+property. Let $`\Omega` have finite measure, let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda`, let $`b, e \in L^q(\Omega; \mathbb{R}^n)` and
+$`c \in L^{q/2}(\Omega)` satisfy the weak sign condition
+$`\int c \varphi + \langle e, \nabla\varphi \rangle \ge 0` for every nonnegative
+$`\varphi \in H^1_0(\Omega)` and the smallness condition
 
-`(‖b‖_q + ‖e‖_q) |Ω| ^ (1/n - 1/q) + ‖c‖_{q/2} |Ω| ^ (2/n - 2/q) ≤ η λ`,
+$`(\|b\|_q + \|e\|_q) |\Omega|^{1/n - 1/q} + \|c\|_{q/2} |\Omega|^{2/n - 2/q} \le \eta \lambda`,
 
-and let `g ∈ L^{q/2}(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`. If `u ∈ H¹(Ω)` is a weak subsolution of
+and let $`g \in L^{q/2}(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^n)`. If $`u \in H^1(\Omega)` is
+a weak subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u ≤ g + ∂ᵢFⁱ` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u \le g + \partial_i F^i` in
+$`\Omega`,
 
-that is `∫ ⟪a ∇u, ∇φ⟫ + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ + ∫ c u φ ≤ ∫ g φ - ∫ ⟪F, ∇φ⟫` for every
-nonnegative `φ ∈ H¹₀(Ω)`, and `u ≤ k` on `∂Ω` for a level `k ≥ 0`, in the sense that
-`(u - k)⁺ ∈ H¹₀(Ω)`, then almost everywhere in `Ω`
+that is
+$`\int \langle a \nabla u, \nabla\varphi \rangle + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi + \int c u \varphi \le \int g \varphi - \int \langle F, \nabla\varphi \rangle`
+for every nonnegative $`\varphi \in H^1_0(\Omega)`, and $`u \le k` on $`\partial\Omega` for a level
+$`k \ge 0`, in the sense that $`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + C (‖g‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`.
+$`u \le k + C (\|g\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`.
 
-The smallness condition and the bound are invariant under dilations of `Ω`. -/
+The smallness condition and the bound are invariant under dilations of $`\Omega`. -/
 theorem exists_ae_value_le_add_of_small_lowerOrder [Nonempty ι] {q : ℝ≥0} (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ η C : ℝ, 0 < η ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -479,7 +502,9 @@ theorem exists_ae_value_le_add_of_small_lowerOrder [Nonempty ι] {q : ℝ≥0} (
   ring
 
 omit [DecidableEq ι] in
-/-- The weak form `∫ ⟪a ∇u, ∇φ⟫ + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ + ∫ c u φ` is odd in `u`. -/
+/-- The weak form
+$`\int \langle a \nabla u, \nabla\varphi \rangle + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi + \int c u \varphi`
+is odd in {lean}`u`. -/
 private theorem weakForm_neg (u φ : W1p mu Omega 2) :
     energyFormH1 a 0 0 (-u) φ + ∫ x in Omega, W1p.value (-u) x * ⟪e x, W1p.gradient φ x⟫ ∂mu +
         ∫ x in Omega, ⟪b x, W1p.gradient (-u) x⟫ * W1p.value φ x ∂mu +
@@ -513,19 +538,22 @@ private theorem weakForm_neg (u φ : W1p mu Omega 2) :
   rw [energyFormH1_neg_left, h₁, h₂, h₃]
   ring
 
-/-- **The two-sided bound for weak solutions with small lower-order coefficients in `L^q`.** There
-are constants `η, C > 0`, depending only on `n`, `q` and `mu`, such that under the hypotheses of
-`TauCeti.PDE.exists_ae_value_le_add_of_small_lowerOrder` with these constants, a weak solution
-`u ∈ H¹₀(Ω)` of the Dirichlet problem
+/-- *The two-sided bound for weak solutions with small lower-order coefficients in $`L^q`.* There
+are constants $`\eta, C > 0`, depending only on $`n`, {lean}`q` and {lean}`mu`, such that under the
+hypotheses of {name}`TauCeti.PDE.exists_ae_value_le_add_of_small_lowerOrder` with these constants, a
+weak solution $`u \in H^1_0(\Omega)` of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u = g + ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u = g + \partial_i F^i` in
+$`\Omega`, $`u = 0` on $`\partial\Omega`,
 
-that is `∫ ⟪a ∇u, ∇φ⟫ + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ + ∫ c u φ = ∫ g φ - ∫ ⟪F, ∇φ⟫` for every
-`φ ∈ H¹₀(Ω)`, satisfies almost everywhere in `Ω`
+that is
+$`\int \langle a \nabla u, \nabla\varphi \rangle + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi + \int c u \varphi = \int g \varphi - \int \langle F, \nabla\varphi \rangle`
+for every $`\varphi \in H^1_0(\Omega)`, satisfies almost everywhere in $`\Omega`
 
-`|u| ≤ C (‖g‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`.
+$`|u| \le C (\|g\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`.
 
-The bound from below is the bound from above for `-u`, a weak solution with data `-g` and `-F`. -/
+The bound from below is the bound from above for $`-u`, a weak solution with data $`-g` and $`-F`.
+-/
 theorem exists_ae_abs_value_le_of_small_lowerOrder [Nonempty ι] {q : ℝ≥0} (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ η C : ℝ, 0 < η ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}

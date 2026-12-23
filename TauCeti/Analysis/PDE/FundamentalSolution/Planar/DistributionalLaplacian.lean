@@ -19,54 +19,64 @@ import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The planar Newtonian kernel is a fundamental solution of `-Δ`
+# The planar Newtonian kernel is a fundamental solution of $`-\Delta`
 
-The logarithmic kernel `G(z) = -(2π)⁻¹ log ‖z‖` on the plane `ℂ` satisfies the distributional
-identity `-Δ G = δ₀`: for every `C²` function `f : ℂ → ℝ` with compact support,
+The logarithmic kernel $`G(z) = -(2\pi)^{-1} \log \|z\|` on the plane $`\mathbb{C}` satisfies the
+distributional identity $`-\Delta G = \delta_0`: for every $`C^2` function
+$`f : \mathbb{C} \to \mathbb{R}` with compact support,
 
-`∫ z, Δ f z * G z = -f 0`,
+$`\int \Delta f(z)\, G(z)\, dz = -f(0)`,
 
-and, with the pole moved to `a`, `∫ z, Δ f z * G (z - a) = -f a`. This is the two-dimensional
-counterpart of `TauCeti.integral_laplacian_mul_newtonianKernel` for `ℝⁿ`, `n = 1` or `n ≥ 3`, and
-it is the identity that makes the planar Newtonian potential `G ⋆ f` solve Poisson's equation.
+and, with the pole moved to $`a`, $`\int \Delta f(z)\, G(z - a)\, dz = -f(a)`. This is the
+two-dimensional counterpart of
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian")}`TauCeti.integral_laplacian_mul_newtonianKernel`
+for $`\mathbb{R}^n`, $`n = 1` or $`n \ge 3`, and it is the identity that makes the planar Newtonian
+potential $`G \star f` solve Poisson's equation.
 
 The argument has the same two steps as in higher dimensions.
 
-* **The weak gradient.** `G` and its derivative `-(2π)⁻¹ ‖z‖⁻² ⟪z, ·⟫` are locally integrable, and
-  integration by parts against `G` holds across the pole: for a `C¹` function `g` with compact
-  support, `∫ G ∂ᵥg = -∫ (∂ᵥG) g`. The kernel is replaced by the smooth regularizations
-  `-(4π)⁻¹ (log (‖z‖² + t) - log (1 + t))`, which are dominated by `|G|` and converge to `G` as
-  `t → 0⁺`, and dominated convergence passes to the limit. In particular `G` is weakly
-  differentiable on every open set, with weak derivative its classical one.
-* **The flux.** Summing over an orthonormal basis turns `∫ Δ f G` into
-  `-∫ ∇G · ∇f = (2π)⁻¹ ∫ ‖z‖⁻² f' z z`, which the radial fundamental theorem of calculus
-  `TauCeti.integral_norm_rpow_neg_finrank_mul_fderiv_apply_self` evaluates to `-f 0`.
+* *The weak gradient.* $`G` and its derivative $`-(2\pi)^{-1} \|z\|^{-2} \langle z, \cdot \rangle`
+  are locally integrable, and integration by parts against $`G` holds across the pole: for a $`C^1`
+  function $`g` with compact support, $`\int G\, \partial_v g = -\int (\partial_v G)\, g`. The
+  kernel is replaced by the smooth regularizations
+  $`-(4\pi)^{-1} \left(\log(\|z\|^2 + t) - \log(1 + t)\right)`, which are dominated by $`|G|` and
+  converge to $`G` as $`t \to 0^+`, and dominated convergence passes to the limit. In particular
+  $`G` is weakly differentiable on every open set, with weak derivative its classical one.
+* *The flux.* Summing over an orthonormal basis turns $`\int \Delta f\, G` into
+  $`-\int \nabla G \cdot \nabla f = (2\pi)^{-1} \int \|z\|^{-2} f'(z)(z)`, which the radial
+  fundamental theorem of calculus
+  {name}`TauCeti.integral_norm_rpow_neg_finrank_mul_fderiv_apply_self` evaluates to $`-f(0)`.
 
 ## Main declarations
 
-* `TauCeti.locallyIntegrable_planarNewtonianKernel`: `G` is locally integrable, and
-  `TauCeti.locallyIntegrable_planarNewtonianKernel_comp` in the coordinates of a linear isometry.
-* `TauCeti.locallyIntegrable_fderiv_planarNewtonianKernel`: so is its derivative.
-* `TauCeti.integral_planarNewtonianKernel_mul_fderiv_eq_neg_fderiv_mul`: integration by parts
-  against `G`, and `TauCeti.integral_planarNewtonianKernel_sub_mul_fderiv_eq_neg_fderiv_mul` with
-  the pole at `a`.
-* `TauCeti.hasWeakFDerivOn_planarNewtonianKernel`: the classical derivative of `G` is its weak
-  derivative.
-* `TauCeti.hasWeakFDerivOn_log_norm`: the weak gradient of `log ‖z‖` is `z / ‖z‖²`.
-* `TauCeti.integral_log_norm_mul_laplacian`: `Δ log ‖z‖ = ∂ₛ(s / ‖z‖²) + ∂ₜ(t / ‖z‖²)`
-  weakly.
-* `TauCeti.integral_laplacian_mul_planarNewtonianKernel`: `-Δ G = δ₀`.
-* `TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`: the same identity with the pole
-  at `a`.
-* `TauCeti.rieszMeasure_log_norm_sub`: the Riesz measure `TauCeti.rieszMeasure` of
-  `log ‖z - c‖` on `ℂ` is `2π δ_c`.
+* {forward}`TauCeti.locallyIntegrable_planarNewtonianKernel`: $`G` is locally integrable, and
+  {forward}`TauCeti.locallyIntegrable_planarNewtonianKernel_comp` in the coordinates of a linear
+  isometry.
+* {forward}`TauCeti.locallyIntegrable_fderiv_planarNewtonianKernel`: so is its derivative.
+* {forward}`TauCeti.integral_planarNewtonianKernel_mul_fderiv_eq_neg_fderiv_mul`: integration by
+  parts against $`G`, and
+  {forward}`TauCeti.integral_planarNewtonianKernel_sub_mul_fderiv_eq_neg_fderiv_mul` with the pole
+  at $`a`.
+* {forward}`TauCeti.hasWeakFDerivOn_planarNewtonianKernel`: the classical derivative of $`G` is its
+  weak derivative.
+* {forward}`TauCeti.hasWeakFDerivOn_log_norm`: the weak gradient of $`\log \|z\|` is $`z / \|z\|^2`.
+* {forward}`TauCeti.integral_log_norm_mul_laplacian`:
+  $`\Delta \log \|z\| = \partial_s(s / \|z\|^2) + \partial_t(t / \|z\|^2)` weakly.
+* {forward}`TauCeti.integral_laplacian_mul_planarNewtonianKernel`: $`-\Delta G = \delta_0`.
+* {forward}`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`: the same identity with the
+  pole at $`a`.
+* {forward}`TauCeti.rieszMeasure_log_norm_sub`: the Riesz measure {name}`TauCeti.rieszMeasure` of
+  $`\log \|z - c\|` on $`\mathbb{C}` is $`2\pi \delta_c`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.1, Theorem 1 (the case `n = 2`).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.1, Theorem 1 (the case $`n = 2`).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.4.
 -/
 
@@ -87,8 +97,8 @@ theorem locallyIntegrable_planarNewtonianKernel : LocallyIntegrable planarNewton
   rw [h]
   exact locallyIntegrable_log_norm.smul (-(2 * Real.pi)⁻¹)
 
-/-- The planar Newtonian kernel in the coordinates of a linear isometry `e : E ≃ ℂ` is locally
-integrable. -/
+/-- The planar Newtonian kernel in the coordinates of a linear isometry $`e : E \simeq \mathbb{C}`
+is locally integrable. -/
 theorem locallyIntegrable_planarNewtonianKernel_comp {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (e : E ≃ₗᵢ[ℝ] ℂ) : LocallyIntegrable (planarNewtonianKernel ∘ e) := by
@@ -97,7 +107,7 @@ theorem locallyIntegrable_planarNewtonianKernel_comp {E : Type*} [NormedAddCommG
   exact (locallyIntegrable_map_homeomorph e.toHomeomorph).1 h
 
 /-- The Fréchet derivative of the planar Newtonian kernel is locally integrable: its norm is
-`(2π ‖z‖)⁻¹`, an integrable singularity in two dimensions. -/
+$`(2\pi \|z\|)^{-1}`, an integrable singularity in two dimensions. -/
 theorem locallyIntegrable_fderiv_planarNewtonianKernel :
     LocallyIntegrable (fderiv ℝ planarNewtonianKernel) := by
   refine locallyIntegrable_of_norm_le_rpow (μ := volume) (by simp) (C := (2 * Real.pi)⁻¹)
@@ -105,13 +115,13 @@ theorem locallyIntegrable_fderiv_planarNewtonianKernel :
   filter_upwards with z
   rw [norm_fderiv_planarNewtonianKernel, Real.rpow_neg_one, mul_inv]
 
-/-- The planar Newtonian kernel regularized at scale `t`:
-`-(4π)⁻¹ (log (‖z‖² + t) - log (1 + t))`. Subtracting the constant `log (1 + t)` makes the
-absolute value at most `|G|` for every `t ≥ 0`. -/
+/-- The planar Newtonian kernel regularized at scale {lean}`t`:
+$`-(4\pi)^{-1} \left(\log(\|z\|^2 + t) - \log(1 + t)\right)`. Subtracting the constant
+$`\log (1 + t)` makes the absolute value at most $`|G|` for every $`t \ge 0`. -/
 private def regKernel (t : ℝ) (z : ℂ) : ℝ :=
   -(4 * Real.pi)⁻¹ * (Real.log (‖z‖ ^ 2 + t) - Real.log (1 + t))
 
-/-- The derivative of the regularized kernel in the direction `v`. -/
+/-- The derivative of the regularized kernel in the direction {lean}`v`. -/
 private def regKernelDeriv (v : ℂ) (t : ℝ) (z : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * (‖z‖ ^ 2 + t)⁻¹ * ⟪z, v⟫
 
@@ -145,8 +155,8 @@ private lemma continuous_regKernelDeriv (v : ℂ) {t : ℝ} (ht : 0 < t) :
     fun _ ↦ (add_pos_of_nonneg_of_pos (sq_nonneg _) ht).ne')).mul
       (continuous_id.inner continuous_const)
 
-/-- For `r > 0` and `t ≥ 0`, `|log (r + t) - log (1 + t)| ≤ |log r|`: the quotient
-`(r + t) / (1 + t)` lies between `r` and `1`. -/
+/-- For $`r > 0` and $`t \ge 0`, $`|\log (r + t) - \log (1 + t)| \le |\log r|`: the quotient
+$`(r + t) / (1 + t)` lies between {lean}`r` and $`1`. -/
 private lemma abs_log_add_sub_log_one_add_le {r t : ℝ} (hr : 0 < r) (ht : 0 ≤ t) :
     |Real.log (r + t) - Real.log (1 + t)| ≤ |Real.log r| := by
   have hrt : 0 < r + t := by linarith
@@ -171,7 +181,7 @@ private lemma abs_regKernel_le {t : ℝ} (ht : 0 ≤ t) {z : ℂ} (hz : z ≠ 0)
   simp only [regKernel, abs_mul, add_zero, Real.log_one, sub_zero]
   exact mul_le_mul_of_nonneg_left h (abs_nonneg _)
 
-/-- The derivatives of the regularized kernels are dominated by the regularization at `t = 0`,
+/-- The derivatives of the regularized kernels are dominated by the regularization at $`t = 0`,
 which is the derivative of the kernel, away from the origin. -/
 private lemma abs_regKernelDeriv_le (v : ℂ) {t : ℝ} (ht : 0 ≤ t) {z : ℂ} (hz : z ≠ 0) :
     |regKernelDeriv v t z| ≤ |regKernelDeriv v 0 z| := by
@@ -209,8 +219,10 @@ private lemma integrable_fderiv_planarNewtonianKernel_mul (v : ℂ) {w : ℂ →
     (locallyIntegrable_fderiv_planarNewtonianKernel.integrable_smul_left_of_hasCompactSupport hw
       hc).apply_continuousLinearMap v
 
-/-- **Integration by parts against the planar Newtonian kernel.** For a `C¹` function `g` with
-compact support on `ℂ`, `∫ G ∂ᵥg = -∫ (∂ᵥG) g`, although `G` is singular at the origin. -/
+/-- *Integration by parts against the planar Newtonian kernel.* For a $`C^1` function {lean}`g` with
+compact support on $`\mathbb{C}`, $`\int G\, \partial_v g = -\int (\partial_v G)\, g`, although $`G`
+is singular at the origin.
+-/
 theorem integral_planarNewtonianKernel_mul_fderiv_eq_neg_fderiv_mul {g : ℂ → ℝ}
     (hg : ContDiff ℝ 1 g) (hc : HasCompactSupport g) (v : ℂ) :
     ∫ z, planarNewtonianKernel z * fderiv ℝ g z v =
@@ -253,8 +265,9 @@ theorem integral_planarNewtonianKernel_mul_fderiv_eq_neg_fderiv_mul {g : ℂ →
   rw [integral_congr_ae hderiv]
   exact tendsto_nhds_unique (hL.congr' hibp) hR.neg
 
-/-- Integration by parts against the logarithmic kernel with its pole moved to `a`: for a `C¹`
-function `g` with compact support, `∫ G(z - a) ∂ᵥg = -∫ (∂ᵥG)(z - a) g`. -/
+/-- Integration by parts against the logarithmic kernel with its pole moved to {lean}`a`: for a
+$`C^1` function {lean}`g` with compact support,
+$`\int G(z - a)\, \partial_v g = -\int (\partial_v G)(z - a)\, g`. -/
 theorem integral_planarNewtonianKernel_sub_mul_fderiv_eq_neg_fderiv_mul {g : ℂ → ℝ}
     (hg : ContDiff ℝ 1 g) (hc : HasCompactSupport g) (v a : ℂ) :
     ∫ z, planarNewtonianKernel (z - a) * fderiv ℝ g z v =
@@ -266,8 +279,9 @@ theorem integral_planarNewtonianKernel_sub_mul_fderiv_eq_neg_fderiv_mul {g : ℂ
     ← integral_add_right_eq_self (fun z ↦ fderiv ℝ planarNewtonianKernel (z - a) v * g z) a]
   simpa only [add_sub_cancel_right] using h
 
-/-- **The planar Newtonian kernel is weakly differentiable.** On every open subset of `ℂ`, the
-classical derivative of `G`, which exists away from the origin, is a weak derivative of `G`. -/
+/-- *The planar Newtonian kernel is weakly differentiable.* On every open subset of $`\mathbb{C}`,
+the classical derivative of $`G`, which exists away from the origin, is a weak derivative of $`G`.
+-/
 theorem hasWeakFDerivOn_planarNewtonianKernel (Ω : Opens ℂ) :
     HasWeakFDerivOn volume Ω planarNewtonianKernel (fderiv ℝ planarNewtonianKernel) :=
   hasWeakFDerivOn_of_forall_integral_fderiv_smul locallyIntegrable_planarNewtonianKernel
@@ -275,7 +289,9 @@ theorem hasWeakFDerivOn_planarNewtonianKernel (Ω : Opens ℂ) :
       simpa only [smul_eq_mul, mul_comm] using
         integral_planarNewtonianKernel_mul_fderiv_eq_neg_fderiv_mul (hg.of_le (by simp)) hc v) Ω
 
-/-- Away from the pole, the gradient pairing `∇G · ∇f` is `-(2π)⁻¹ ‖z‖⁻² f' z z`. -/
+/-- Away from the pole, the gradient pairing $`\nabla G \cdot \nabla f` is
+$`-(2\pi)^{-1} \|z\|^{-2} f'(z)(z)`.
+-/
 private lemma sum_fderiv_planarNewtonianKernel_mul_fderiv (b : OrthonormalBasis (Fin 2) ℝ ℂ)
     (f : ℂ → ℝ) (z : ℂ) :
     ∑ i, fderiv ℝ planarNewtonianKernel z (b i) * fderiv ℝ f z (b i) =
@@ -288,9 +304,9 @@ private lemma sum_fderiv_planarNewtonianKernel_mul_fderiv (b : OrthonormalBasis 
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- **The planar Newtonian kernel is a fundamental solution of `-Δ`.** For every `C²` function
-`f` with compact support on `ℂ`, `∫ Δ f · G = -f 0`; that is, `-Δ G = δ₀` in the sense of
-distributions. -/
+/-- *The planar Newtonian kernel is a fundamental solution of $`-\Delta`.* For every $`C^2` function
+{lean}`f` with compact support on $`\mathbb{C}`, $`\int \Delta f \cdot G = -f(0)`; that is,
+$`-\Delta G = \delta_0` in the sense of distributions. -/
 theorem integral_laplacian_mul_planarNewtonianKernel {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) :
     ∫ z, Δ f z * planarNewtonianKernel z = -f 0 := by
@@ -311,8 +327,9 @@ theorem integral_laplacian_mul_planarNewtonianKernel {f : ℂ → ℝ} (hf : Con
   rw [hrad]
   field_simp
 
-/-- **The planar Newtonian kernel with pole `a` is a fundamental solution of `-Δ`.** For every
-`C²` function `f` with compact support on `ℂ`, `∫ Δ f · G(· - a) = -f a`. -/
+/-- *The planar Newtonian kernel with pole {lean}`a` is a fundamental solution of $`-\Delta`.* For
+every $`C^2` function {lean}`f` with compact support on $`\mathbb{C}`,
+$`\int \Delta f \cdot G(\cdot - a) = -f(a)`. -/
 theorem integral_laplacian_mul_planarNewtonianKernel_sub {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) (a : ℂ) :
     ∫ z, Δ f z * planarNewtonianKernel (z - a) = -f a := by
@@ -322,8 +339,9 @@ theorem integral_laplacian_mul_planarNewtonianKernel_sub {f : ℂ → ℝ} (hf :
   rw [← h, ← integral_add_right_eq_self _ a]
   simp
 
-/-- For a `C²` function `f` with compact support on `ℂ`, the integrand `Δ f · G(· - a)` of the
-distributional identity `-Δ G(· - a) = δₐ` is integrable. -/
+/-- For a $`C^2` function {lean}`f` with compact support on $`\mathbb{C}`, the integrand
+$`\Delta f \cdot G(\cdot - a)` of the distributional identity $`-\Delta G(\cdot - a) = \delta_a` is
+integrable. -/
 theorem integrable_laplacian_mul_planarNewtonianKernel_sub {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) (a : ℂ) :
     Integrable fun z ↦ Δ f z * planarNewtonianKernel (z - a) := by
@@ -336,11 +354,13 @@ theorem integrable_laplacian_mul_planarNewtonianKernel_sub {f : ℂ → ℝ} (hf
 
 section LogNorm
 
-/-- **The distributional Laplacian of `log ‖z - c‖` is `2π δ_c`.** For every `C²` function `f`
-with compact support on `ℂ`, `∫ Δf(z) log ‖z - c‖ dz = 2π f(c)`. This rescales
-`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`, since `log ‖z‖ = -2π G(z)`; it is
-the Dirac case of `MeasureTheory.Measure.integral_laplacian_mul_logarithmicPotential`, which is
-proved downstream of this file. -/
+/-- *The distributional Laplacian of $`\log \|z - c\|` is $`2\pi \delta_c`.* For every $`C^2`
+function {lean}`f` with compact support on $`\mathbb{C}`,
+$`\int \Delta f(z) \log \|z - c\|\, dz = 2\pi f(c)`. This rescales
+{name}`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`, since $`\log \|z\| = -2\pi G(z)`;
+it is the Dirac case of
+{name (scope := "TauCeti.MeasureTheory.Measure.LogarithmicPotential.Basic")}`MeasureTheory.Measure.integral_laplacian_mul_logarithmicPotential`,
+which is proved downstream of this file. -/
 theorem integral_laplacian_mul_log_norm_sub {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) (c : ℂ) :
     ∫ z, Δ f z * Real.log ‖z - c‖ = 2 * Real.pi * f c := by
@@ -352,9 +372,11 @@ theorem integral_laplacian_mul_log_norm_sub {f : ℂ → ℝ} (hf : ContDiff ℝ
 
 open scoped Distributions Gradient
 
-/-- **The weak gradient of `log ‖z‖`.** On every open subset of the plane, `log ‖z‖` has weak
-derivative `‖z‖⁻² ⟪z, ·⟫`, that is, weak gradient `z / ‖z‖²`, matching its classical derivative
-away from the origin (`hasFDerivAt_log_norm_of_ne`); the derivative is `0` at the origin. -/
+/-- *The weak gradient of $`\log \|z\|`.* On every open subset of the plane, $`\log \|z\|` has weak
+derivative $`\|z\|^{-2} \langle z, \cdot \rangle`, that is, weak gradient $`z / \|z\|^2`, matching
+its classical derivative away from the origin
+({name (scope := "TauCeti.Analysis.InnerProductSpace.NormPow")}`TauCeti.hasFDerivAt_log_norm_of_ne`);
+the derivative is $`0` at the origin. -/
 theorem hasWeakFDerivOn_log_norm (Ω : Opens ℂ) :
     HasWeakFDerivOn volume Ω (fun z : ℂ ↦ Real.log ‖z‖)
       fun z ↦ (‖z‖ ^ 2)⁻¹ • innerSL ℝ z := by
@@ -371,9 +393,12 @@ theorem hasWeakFDerivOn_log_norm (Ω : Opens ℂ) :
     innerSL_apply_apply, smul_eq_mul]
   field_simp
 
-/-- **The weak divergence-form identity for `log ‖z‖`.** For every test function `φ` on an open
-set `Ω`, `∫ log ‖z‖ Δφ = -∫ (f ∂ₛφ + g ∂ₜφ)` with `f = s / ‖z‖²` and `g = t / ‖z‖²`; that is,
-`Δ log ‖z‖ = ∂ₛf + ∂ₜg` weakly, with `(f, g)` the weak gradient of `log ‖z‖`. -/
+/-- *The weak divergence-form identity for $`\log \|z\|`.* For every test function {lean}`φ` on an
+open set {lean}`Ω`,
+$`\int \log \|z\|\, \Delta\varphi = -\int (f\, \partial_s\varphi + g\, \partial_t\varphi)` with
+$`f = s / \|z\|^2` and $`g = t / \|z\|^2`; that is,
+$`\Delta \log \|z\| = \partial_s f + \partial_t g` weakly, with $`(f, g)` the weak gradient of
+$`\log \|z\|`. -/
 theorem integral_log_norm_mul_laplacian (Ω : Opens ℂ) (φ : 𝓓(Ω, ℝ)) :
     ∫ z, Real.log ‖z‖ * Δ (φ : ℂ → ℝ) z =
       -∫ z, (z.re / ‖z‖ ^ 2 * fderiv ℝ (φ : ℂ → ℝ) z 1 +
@@ -391,9 +416,9 @@ theorem integral_log_norm_mul_laplacian (Ω : Opens ℂ) (φ : 𝓓(Ω, ℝ)) :
   simp only [smul_eq_mul]
   ring
 
-/-- **The Riesz measure of `log ‖z - c‖` is `2π δ_c`.** The distributional identity
-`∫ Δf log ‖z - c‖ = 2π f(c)` (`TauCeti.integral_laplacian_mul_log_norm_sub`) identifies the Riesz
-measure `TauCeti.rieszMeasure` of `log ‖z - c‖` on `ℂ`. -/
+/-- *The Riesz measure of $`\log \|z - c\|` is $`2\pi \delta_c`.* The distributional identity
+$`\int \Delta f \log \|z - c\| = 2\pi f(c)` ({name}`TauCeti.integral_laplacian_mul_log_norm_sub`)
+identifies the Riesz measure {name}`TauCeti.rieszMeasure` of $`\log \|z - c\|` on $`\mathbb{C}`. -/
 theorem rieszMeasure_log_norm_sub (c : ℂ) :
     rieszMeasure volume ⊤ (fun z : ℂ ↦ Real.log ‖z - c‖) =
       ENNReal.ofReal (2 * Real.pi) • Measure.dirac (⟨c, by simp⟩ : (⊤ : Opens ℂ)) := by

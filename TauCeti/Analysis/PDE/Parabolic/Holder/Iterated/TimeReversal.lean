@@ -9,44 +9,49 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reversal of bounded parabolic Hölder maps of every order
 
-Let `R (x, s) = (x, T - s)`, which maps the slab `E × [a', b']`, where `a' = T - b` and
-`b' = T - a`, isometrically onto `E × [a, b]`. For a map `u` in the bounded parabolic Hölder space
-`C_{par,b}^{k+α}` on `E × [a, b]` (`TauCeti.ParabolicCkHolderSpace`), the reversed map `u ∘ R`
-lies in the same space on `E × [a', b']`, and its mixed derivatives are
+Let $`R(x, s) = (x, T - s)`, which maps the slab $`E \times [a', b']`, where $`a' = T - b` and
+$`b' = T - a`, isometrically onto $`E \times [a, b]`. For a map $`u` in the bounded parabolic Hölder
+space $`C_{\mathrm{par},b}^{k+\alpha}` on $`E \times [a, b]`
+({name}`TauCeti.ParabolicCkHolderSpace`), the reversed map $`u \circ R` lies in the same space on
+$`E \times [a', b']`, and its mixed derivatives are
 
-`D_t^r D_x^m (u ∘ R) = (-1)^r (D_t^r D_x^m u) ∘ R`:
+$`D_t^r D_x^m (u \circ R) = (-1)^r (D_t^r D_x^m u) \circ R`:
 
-spatial derivatives commute with `R`, and each time derivative, including the one-sided ones at
-the endpoints of the slab, changes sign. The top-order Hölder fields and the time slices one
-order below are reversed in the same way. Since `R` is an isometry, and so is the reversal
-`t ↦ T - t` of the time interval, and the signs do not change norms, `u ↦ u ∘ R` is a linear
-isometric equivalence (`TauCeti.ParabolicCkHolderSpace.timeReverseLIE`), whose inverse is time
-reversal about `T` in the opposite direction.
+spatial derivatives commute with $`R`, and each time derivative, including the one-sided ones at the
+endpoints of the slab, changes sign. The top-order Hölder fields and the time slices one order below
+are reversed in the same way. Since $`R` is an isometry, and so is the reversal $`t \mapsto T - t`
+of the time interval, and the signs do not change norms, $`u \mapsto u \circ R` is a linear
+isometric equivalence ({forward}`TauCeti.ParabolicCkHolderSpace.timeReverseLIE`), whose inverse is
+time reversal about $`T` in the opposite direction.
 
-Time reversal turns a backward parabolic equation `∂ₜu + L u = f` with data at the terminal time
-`b` into a forward equation with data at the initial time `a'`, so it transfers the theory of
-the initial-value problem in every order to terminal-value problems. On the order-two carrier
-`TauCeti.ParabolicC2HolderSpace` the same map is `TauCeti.ParabolicC2HolderSpace.timeReverseLIE`.
+Time reversal turns a backward parabolic equation $`\partial_t u + L u = f` with data at the
+terminal time $`b` into a forward equation with data at the initial time $`a'`, so it transfers the
+theory of the initial-value problem in every order to terminal-value problems. On the order-two
+carrier {name}`TauCeti.ParabolicC2HolderSpace` the same map is
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Restriction")}`TauCeti.ParabolicC2HolderSpace.timeReverseLIE`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.timeReverseLIE`: time reversal about `T`, with
-  `TauCeti.ParabolicCkHolderSpace.timeReverseLIE_apply` and the inverse
-  `TauCeti.ParabolicCkHolderSpace.timeReverseLIE_symm`.
-* `TauCeti.ParabolicCkHolderSpace.coe_compLipschitzL_slabTimeReverse_eq_timeReverseLIE`: on the
-  values, it is composition with `R` on Hölder maps.
-* `TauCeti.ParabolicCkHolderSpace.mixedDerivL_timeReverseLIE`: its mixed derivatives.
-* `TauCeti.ParabolicCkHolderSpace.timeSliceL_timeReverseLIE` and
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_timeReverseLIE`: its time slices and its
-  top-order Hölder fields.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeReverseLIE`: time reversal about $`T`, with
+  {forward}`TauCeti.ParabolicCkHolderSpace.timeReverseLIE_apply` and the inverse
+  {forward}`TauCeti.ParabolicCkHolderSpace.timeReverseLIE_symm`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.coe_compLipschitzL_slabTimeReverse_eq_timeReverseLIE`: on
+  the values, it is composition with $`R` on Hölder maps.
+* {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_timeReverseLIE`: its mixed derivatives.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeSliceL_timeReverseLIE` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_timeReverseLIE`: its time slices and
+  its top-order Hölder fields.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3.
 -/
 
 public section
@@ -64,7 +69,7 @@ namespace ParabolicCkHolderSpace
 
 variable {a' b' : ℝ} (T : ℝ) (ha : a' = T - b) (hb : b' = T - a)
 
-/-- The fields `(-1) ^ r (D_t^r D_x^m u) ∘ R` of the time reversal of `u`. -/
+/-- The fields $`(-1)^r (D_t^r D_x^m u) \circ R` of the time reversal of $`u`. -/
 private def reverseField (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) :
     slab (E := E) a' b' →ᵇ (E [×m]→L[ℝ] F) :=
   (-1 : ℝ) ^ r • (mixedDerivL r m f).compContinuous ⟨_, (slabTimeReverse T ha hb).continuous⟩
@@ -74,7 +79,7 @@ private theorem reverseField_apply (f : ParabolicCkHolderSpace k α E F hab) (r 
     reverseField T ha hb f r m p = (-1 : ℝ) ^ r • mixedDerivL r m f (slabTimeReverse T ha hb p) :=
   (rfl)
 
-/-- The spatial derivative identities of the reversed fields: `R` keeps the spatial variable. -/
+/-- The spatial derivative identities of the reversed fields: $`R` keeps the spatial variable. -/
 private theorem hasFDerivAt_reverseField (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 ≤ k) (t : Icc a' b') (x : E) :
     HasFDerivAt (fun y ↦ reverseField T ha hb f r m (slabMk y t))
@@ -103,7 +108,7 @@ private theorem hasDerivWithinAt_reverseField (f : ParabolicCkHolderSpace k α E
       projIcc_of_mem hab.le (sub_mem_Icc_of_eq_sub T ha hb hs)]
   · rw [reverseField_apply, slabTimeReverse_slabMk, iccTimeReverse_apply, smul_smul, ← pow_succ]
 
-/-- The reversed fields of order `k - 1` have uniformly Hölder time slices, because the time
+/-- The reversed fields of order $`k - 1` have uniformly Hölder time slices, because the time
 reversal of the interval is an isometry. -/
 private theorem exists_holderWith_reverseField (f : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m + 1 = k) :
@@ -116,7 +121,8 @@ private theorem exists_holderWith_reverseField (f : ParabolicCkHolderSpace k α 
     (iccTimeReverse T ha hb).isometry.lipschitzWith).smul ((-1 : ℝ) ^ r) using 2 with t
   simp [reverseField_apply, timeSliceL_apply f h, iccTimeReverse_apply]
 
-/-- The reversed fields of order `k` are parabolically `α`-Hölder, because `R` is an isometry. -/
+/-- The reversed fields of order {lean}`k` are parabolically {lean}`α`-Hölder, because $`R` is an
+isometry. -/
 private theorem memHolder_reverseField (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m = k) :
     MemHolder α (reverseField T ha hb f r m : slab (E := E) a' b' → E [×m]→L[ℝ] F) := by
@@ -128,7 +134,7 @@ private theorem memHolder_reverseField (f : ParabolicCkHolderSpace k α E F hab)
     ← HolderSpace.toBoundedContinuousFunction_apply,
     toBoundedContinuousFunction_mixedDerivHolderL f h]
 
-/-- The time reversal `u ∘ R` of a parabolic Hölder map of order `k`. -/
+/-- The time reversal $`u \circ R` of a parabolic Hölder map of order {lean}`k`. -/
 private def reverse (f : ParabolicCkHolderSpace k α E F hab) :
     ParabolicCkHolderSpace k α E F (ha ▸ hb ▸ sub_lt_sub_left hab T) :=
   mk (reverseField T ha hb f) (fun _ _ h t x ↦ hasFDerivAt_reverseField T ha hb f h t x)
@@ -191,10 +197,10 @@ private theorem norm_reverse_le (f : ParabolicCkHolderSpace k α E F hab) :
   · rw [mixedDerivHolderL_reverse, norm_neg_one_pow_smul]
     exact ((HolderSpace.compLipschitzL _ _).le_of_opNorm_le hH _).trans (one_mul _).le
 
-/-- Time reversal about `T`: the map `u ↦ u ∘ R` with `R (x, s) = (x, T - s)`, from bounded
-parabolic Hölder maps of order `k` on `E × [a, b]` to those on `E × [a', b']`, where `a' = T - b`
-and `b' = T - a`. It is a linear isometric equivalence, whose inverse is time reversal about `T`
-in the opposite direction. -/
+/-- Time reversal about {lean}`T`: the map $`u \mapsto u \circ R` with $`R(x, s) = (x, T - s)`, from
+bounded parabolic Hölder maps of order {lean}`k` on $`E \times [a, b]` to those on
+$`E \times [a', b']`, where $`a' = T - b` and $`b' = T - a`. It is a linear isometric equivalence,
+whose inverse is time reversal about {lean}`T` in the opposite direction. -/
 def timeReverseLIE : ParabolicCkHolderSpace k α E F hab ≃ₗᵢ[ℝ]
     ParabolicCkHolderSpace k α E F (ha ▸ hb ▸ sub_lt_sub_left hab T) :=
   LinearIsometryEquiv.ofBounds
@@ -227,8 +233,8 @@ theorem timeReverseLIE_apply (f : ParabolicCkHolderSpace k α E F hab)
     (p : slab (E := E) a' b') : timeReverseLIE T ha hb f p = f (slabTimeReverse T ha hb p) := by
   rw [timeReverseLIE_eq_reverse, reverse_apply]
 
-/-- If a Hölder map `f'` has the values of `f`, then its composition with `R` has the values of
-`timeReverseLIE T ha hb f`. -/
+/-- If a Hölder map {lean}`f'` has the values of {lean}`f`, then its composition with $`R` has the
+values of {lean}`timeReverseLIE T ha hb f`. -/
 theorem coe_compLipschitzL_slabTimeReverse_eq_timeReverseLIE
     {f : ParabolicCkHolderSpace k α E F hab} {f' : HolderSpace α (slab (E := E) a b) F}
     (h : ⇑f' = ⇑f) :
@@ -236,7 +242,8 @@ theorem coe_compLipschitzL_slabTimeReverse_eq_timeReverseLIE
       ⇑(timeReverseLIE T ha hb f) :=
   funext fun p ↦ by simp [h]
 
-/-- The mixed derivatives of the time reversal: `D_t^r D_x^m (u ∘ R) = (-1)^r (D_t^r D_x^m u) ∘ R`.
+/-- The mixed derivatives of the time reversal:
+$`D_t^r D_x^m (u \circ R) = (-1)^r (D_t^r D_x^m u) \circ R`.
 -/
 @[simp]
 theorem mixedDerivL_timeReverseLIE (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ)
@@ -244,7 +251,7 @@ theorem mixedDerivL_timeReverseLIE (f : ParabolicCkHolderSpace k α E F hab) (r 
       (-1 : ℝ) ^ r • mixedDerivL r m f (slabTimeReverse T ha hb p) := by
   rw [timeReverseLIE_eq_reverse, mixedDerivL_reverse]
 
-/-- The time slices of the time reversal are the reversed time slices, with the sign `(-1) ^ r`.
+/-- The time slices of the time reversal are the reversed time slices, with the sign $`(-1)^r`.
 -/
 @[simp]
 theorem timeSliceL_timeReverseLIE (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) (x : E) :
@@ -254,7 +261,7 @@ theorem timeSliceL_timeReverseLIE (f : ParabolicCkHolderSpace k α E F hab) (r m
   rw [timeReverseLIE_eq_reverse, timeSliceL_reverse]
 
 /-- The top-order Hölder fields of the time reversal are the reversed Hölder fields, with the
-sign `(-1) ^ r`. -/
+sign $`(-1)^r`. -/
 @[simp]
 theorem mixedDerivHolderL_timeReverseLIE (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) :
     mixedDerivHolderL r m (timeReverseLIE T ha hb f) = (-1 : ℝ) ^ r •

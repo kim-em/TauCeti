@@ -12,54 +12,61 @@ import TauCeti.Analysis.PDE.Incompressible.Planar.SobolevRegularity
 import TauCeti.Analysis.PDE.Incompressible.Planar.StrongSolution
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Instantaneous smoothing for the Navier–Stokes equations in the plane
 
-Let `E` have dimension two, `ν > 0`, and let `u` be a weak solution of the Navier–Stokes equations
-on `(a, b)` with no force and an initial value `u₀ ∈ L²_σ(E)` only. Let `w` be its representative
-continuous on `[a, b]` with values in `L²_σ(E)`
-(`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_ae_eq_of_finrank_eq_two`). This file
+Let $`E` have dimension two, $`\nu > 0`, and let $`u` be a weak solution of the Navier–Stokes
+equations on $`(a, b)` with no force and an initial value $`u_0 \in L^2_{\sigma}(E)` only. Let $`w`
+be its representative continuous on $`[a, b]` with values in $`L^2_{\sigma}(E)`
+({name}`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_ae_eq_of_finrank_eq_two`). This file
 proves that the solution becomes regular at once:
 
-* for every `t ∈ (a, b]`, `w t` lies in `H¹_σ(E)`, the resulting path is continuous on `(a, b]`
-  with values in `H¹_σ(E)`, and its enstrophy decays like the inverse of the elapsed time,
+* for every $`t \in (a, b]`, $`w(t)` lies in $`H^1_{\sigma}(E)`, the resulting path is continuous on
+  $`(a, b]` with values in $`H^1_{\sigma}(E)`, and its enstrophy decays like the inverse of the
+  elapsed time,
 
-  `‖∇u(t)‖₂² ≤ ‖u₀‖₂² / (2ν (t - a))`
+  $`\|\nabla u(t)\|_2^2 \le \|u_0\|_2^2 / (2\nu (t - a))`
 
-  (`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`),
-  where `‖∇u‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal;
-* for every `s ∈ (a, b)`, `u` is a strong solution on `(s, b)` with initial value `w s`
-  (`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_mono_left_of_finrank_eq_two`);
-* for every `t ∈ (a, b]` and every real `σ`, `w t` lies in `H^σ`
-  (`TauCeti.IsNavierStokesWeakSolution.besselEnergy_ne_top_of_finrank_eq_two`, with the `H^σ`
-  energy `TauCeti.besselEnergy`, and
-  `TauCeti.IsNavierStokesWeakSolution.memSobolev_of_finrank_eq_two` for Mathlib's
+  ({forward}`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`),
+  where $`\|\nabla u\|_2^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal;
+* for every $`s \in (a, b)`, $`u` is a strong solution on $`(s, b)` with initial value $`w(s)`
+  ({forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_mono_left_of_finrank_eq_two`);
+* for every $`t \in (a, b]` and every real $`\sigma`, $`w(t)` lies in $`H^{\sigma}`
+  ({forward}`TauCeti.IsNavierStokesWeakSolution.besselEnergy_ne_top_of_finrank_eq_two`, with the
+  $`H^{\sigma}` energy {name}`TauCeti.besselEnergy`, and
+  {forward}`TauCeti.IsNavierStokesWeakSolution.memSobolev_of_finrank_eq_two` for Mathlib's
   Bessel-potential spaces).
 
 ## The argument
 
-Since `u ∈ L²(a, b; H¹_σ)`, almost every time `s ∈ (a, b)` has `w s = u(s) ∈ H¹_σ(E)`. From such
-a time `u` is a weak solution with initial value in `H¹_σ(E)`
-(`TauCeti.IsNavierStokesWeakSolution.mono_left`), hence a strong solution
-(`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`), whose
-enstrophy satisfies `‖∇u(t)‖₂² ≤ ‖w s‖₂² / (2ν (t - s))`
-(`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`).
-That decay comes from `2ν ∫ₛᵗ ‖∇u‖₂² ≤ ‖w s‖₂²` and the fact that `‖∇u‖₂` does not increase.
-The energy equality gives `‖w s‖₂ ≤ ‖u₀‖₂`, and letting such times `s` tend to `a` gives the
-bound.
+Since $`u \in L^2(a, b; H^1_{\sigma})`, almost every time $`s \in (a, b)` has
+$`w s = u(s) \in H^1_{\sigma}(E)`. From such a time $`u` is a weak solution with initial value in
+$`H^1_{\sigma}(E)` ({name}`TauCeti.IsNavierStokesWeakSolution.mono_left`), hence a strong solution
+({name}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`), whose
+enstrophy satisfies $`\|\nabla u(t)\|_2^2 \le \|w(s)\|_2^2 / (2\nu (t - s))`
+({name}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`).
+That decay comes from $`2\nu \int_s^t \|\nabla u\|_2^2 \le \|w(s)\|_2^2` and the fact that
+$`\|\nabla u\|_2` does not increase. The energy equality gives $`\|w(s)\|_2 \le \|u_0\|_2`, and
+letting such times $`s` tend to $`a` gives the bound.
 
-Higher regularity follows by induction on the order. If `w t ∈ H^σ` for every `t > a`, with
-`σ ≥ 1`, then from any `t' > a` the solution stays in `H^σ` and has `u ∈ L²(t', b; H^{σ+1})`
-(`TauCeti.IsNavierStokesWeakSolution.exists_besselEnergy_le_of_finrank_eq_two`), so almost every
-later time is in `H^{σ+1}`; restarting there gives `w t ∈ H^{σ+1}` for every `t > a`.
+Higher regularity follows by induction on the order. If $`w t \in H^{\sigma}` for every $`t > a`,
+with $`\sigma \ge 1`, then from any $`t' > a` the solution stays in $`H^{\sigma}` and has
+$`u \in L^2(t', b; H^{\sigma+1})`
+({name}`TauCeti.IsNavierStokesWeakSolution.exists_besselEnergy_le_of_finrank_eq_two`), so almost
+every later time is in $`H^{\sigma+1}`; restarting there gives $`w t \in H^{\sigma+1}` for every
+$`t > a`.
 
 ## References
 
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and Navier–Stokes
   Equations: An Introduction*, Graduate Studies in Mathematics 225, American Mathematical Society,
-  2022, Theorem 4.5 (planar weak solutions with no force) and Section 4.1 (the decay of `‖∇u‖₂`).
-* O. A. Ladyzhenskaya, *The Mathematical Theory of Viscous Incompressible Flow*, 2nd ed., Gordon
+  2022, Theorem 4.5 (planar weak solutions with no force) and Section 4.1 (the decay of
+  $`\|\nabla u\|_2`).
+* O. A. Ladyzhenskaya, _The Mathematical Theory of Viscous Incompressible Flow_, 2nd ed., Gordon
   and Breach, 1969, Chapter 6.
 -/
 
@@ -81,7 +88,7 @@ variable {ν a b : ℝ} {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmod
   {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
-/-- Two representatives of `u` continuous on `[s, c]`, `s < c`, agree on `[s, c]`. -/
+/-- Two representatives of {lean}`u` continuous on $`[s, c]`, $`s < c`, agree on $`[s, c]`. -/
 private theorem eqOn_Icc_of_ae_eq {s c : ℝ} (hsc : s < c)
     {w' : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
     (hw : ContinuousOn w (Icc s c)) (hw' : ContinuousOn w' (Icc s c))
@@ -92,14 +99,15 @@ private theorem eqOn_Icc_of_ae_eq {s c : ℝ} (hsc : s < c)
   rw [← Measure.restrict_congr_set Ioo_ae_eq_Icc]
   exact hwu.symm.trans hw'u
 
-/-- A representative continuous on `[a, b]` is weakly continuous on `[a, b]`, as
-`TauCeti.IsNavierStokesWeakSolution.mono_left` asks. -/
+/-- A representative continuous on $`[a, b]` is weakly continuous on $`[a, b]`, as
+{name}`TauCeti.IsNavierStokesWeakSolution.mono_left` asks. -/
 private theorem continuousOn_inner (hw : ContinuousOn w (Icc a b)) (g : Lp E 2 volume) :
     ContinuousOn (fun t ↦ ⟪(w t : Lp E 2 (volume : Measure E)), g⟫_ℝ) (Icc a b) :=
   (continuous_subtypeVal.comp_continuousOn hw).inner continuousOn_const
 
-/-- From almost every time `s ∈ (a, b)` the solution restarts as a strong solution with initial
-value `w s ∈ H¹_σ(E)`, whose enstrophy decays from time `s` with the initial energy `‖u₀‖₂²`. -/
+/-- From almost every time $`s \in (a, b)` the solution restarts as a strong solution with initial
+value $`w s \in H^1_{\sigma}(E)`, whose enstrophy decays from time $`s` with the initial energy
+$`\|u_0\|_2^2`. -/
 private theorem ae_exists_gradientForm_le (hE : finrank ℝ E = 2) (hν : 0 < ν)
     (h : IsNavierStokesWeakSolution ν 0 u₀ a b u) (hw : ContinuousOn w (Icc a b))
     (hwu : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -137,17 +145,20 @@ private theorem ae_exists_gradientForm_le (hE : finrank ℝ E = 2) (hν : 0 < ν
   rw [hs']
   gcongr
 
-/-- **Instantaneous `H¹` regularity and decay of the enstrophy in the plane.** Let `E` have
-dimension two, `ν > 0`, and let `u` be a weak solution of the Navier–Stokes equations on `(a, b)`
-with no force and initial value `u₀ ∈ L²_σ(E)`, with representative `w` continuous on `[a, b]` with
-values in `L²_σ(E)`. Then for every `t ∈ (a, b]`, `w t` lies in `H¹_σ(E)`: there is a path `v`
-in `H¹_σ(E)`, continuous on `(a, b]`, with `v t = w t` there, and
+/-- *Instantaneous $`H^1` regularity and decay of the enstrophy in the plane.* Let {lean}`E` have
+dimension two, $`\nu > 0`, and let {lean}`u` be a weak solution of the Navier–Stokes equations on
+$`(a, b)` with no force and initial value $`u_0 \in L^2_{\sigma}(E)`, with representative {lean}`w`
+continuous on $`[a, b]` with values in $`L^2_{\sigma}(E)`. Then for every $`t \in (a, b]`, $`w(t)`
+lies in $`H^1_{\sigma}(E)`: there is a path $`v` in $`H^1_{\sigma}(E)`, continuous on $`(a, b]`,
+with $`v(t) = w(t)` there, and
 
-`‖∇v(t)‖₂² ≤ ‖u₀‖₂² / (2ν (t - a))`,
+$`\|\nabla v(t)\|_2^2 \le \|u_0\|_2^2 / (2\nu (t - a))`,
 
-where `‖∇v‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal, which in the plane is the
-squared `L²` norm of the scalar vorticity. For initial values in `H¹_σ(E)` this is
-`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`. -/
+where $`\|\nabla v\|_2^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal, which in
+the plane is the squared $`L^2` norm of the scalar vorticity. For initial values in
+$`H^1_{\sigma}(E)` this is
+{name}`TauCeti.IsNavierStokesStrongSolution.exists_continuousOn_and_gradientForm_le_of_finrank_eq_two`.
+-/
 theorem exists_continuousOn_and_gradientForm_le_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (hν : 0 < ν) (h : IsNavierStokesWeakSolution ν 0 u₀ a b u) (hw : ContinuousOn w (Icc a b))
     (hwu : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -193,11 +204,12 @@ theorem exists_continuousOn_and_gradientForm_le_of_finrank_eq_two (hE : finrank 
     rw [heq has hv' ⟨hst.le, ht.2⟩]
     exact hle t ⟨hst, ht.2⟩
 
-/-- **Planar weak solutions are strong from every positive time.** Let `E` have dimension two,
-`ν > 0`, and let `u` be a weak solution of the Navier–Stokes equations on `(a, b)` with no force
-and initial value `u₀ ∈ L²_σ(E)`, with representative `w` continuous on `[a, b]` with values in
-`L²_σ(E)`. Then for every `s ∈ (a, b)`, `u` is a strong solution on `(s, b)` with initial value
-`w s`: its gradient lies in `L^∞(s, b; L²)` and its Laplacian in `L²(s, b; L²)`. -/
+/-- *Planar weak solutions are strong from every positive time.* Let {lean}`E` have dimension two,
+$`\nu > 0`, and let {lean}`u` be a weak solution of the Navier–Stokes equations on $`(a, b)` with no
+force and initial value $`u_0 \in L^2_{\sigma}(E)`, with representative {lean}`w` continuous on
+$`[a, b]` with values in $`L^2_{\sigma}(E)`. Then for every $`s \in (a, b)`, {lean}`u` is a strong
+solution on $`(s, b)` with initial value {lean}`w s`: its gradient lies in $`L^\infty(s, b; L^2)`
+and its Laplacian in $`L^2(s, b; L^2)`. -/
 theorem isNavierStokesStrongSolution_mono_left_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (hν : 0 < ν) (h : IsNavierStokesWeakSolution ν 0 u₀ a b u) (hw : ContinuousOn w (Icc a b))
     (hwu : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) {s : ℝ}
@@ -207,8 +219,8 @@ theorem isNavierStokesStrongSolution_mono_left_of_finrank_eq_two (hE : finrank �
   rw [← hv s ⟨hs.1, hs.2.le⟩] at h' ⊢
   exact h'.isNavierStokesStrongSolution_of_finrank_eq_two hE hν hs.2 MemLp.zero
 
-/-- One derivative more: if `w t ∈ H^σ` for every `t ∈ (a, b]`, with `σ ≥ 1`, then
-`w t ∈ H^{σ+1}` for every `t ∈ (a, b]`. -/
+/-- One derivative more: if $`w t \in H^{\sigma}` for every $`t \in (a, b]`, with $`\sigma \ge 1`,
+then $`w t \in H^{\sigma+1}` for every $`t \in (a, b]`. -/
 private theorem besselEnergy_add_one_ne_top (hE : finrank ℝ E = 2) (hν : 0 < ν)
     (h : IsNavierStokesWeakSolution ν 0 u₀ a b u) (hw : ContinuousOn w (Icc a b))
     (hwu : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) {σ : ℝ}
@@ -242,11 +254,11 @@ private theorem besselEnergy_add_one_ne_top (hE : finrank ℝ E = 2) (hν : 0 < 
     (ae_restrict_of_ae_restrict_of_subset (Ioo_subset_Ioo_left hrI.1.le) hwu) hw'u htr]
   exact ne_top_of_le_ne_top ENNReal.coe_ne_top (hC' t htr)
 
-/-- **Instantaneous smoothing in the plane.** Let `E` have dimension two, `ν > 0`, and let `u` be a
-weak solution of the Navier–Stokes equations on `(a, b)` with no force and initial value
-`u₀ ∈ L²_σ(E)`, with representative `w` continuous on `[a, b]` with values in `L²_σ(E)`. Then for
-every `t ∈ (a, b]` and every real `σ`, `w t` lies in `H^σ`: its energy `TauCeti.besselEnergy σ`
-is finite. -/
+/-- *Instantaneous smoothing in the plane.* Let {lean}`E` have dimension two, $`\nu > 0`, and let
+{lean}`u` be a weak solution of the Navier–Stokes equations on $`(a, b)` with no force and initial
+value $`u_0 \in L^2_{\sigma}(E)`, with representative {lean}`w` continuous on $`[a, b]` with values
+in $`L^2_{\sigma}(E)`. Then for every $`t \in (a, b]` and every real {lean}`σ`, {lean}`w t` lies in
+$`H^{\sigma}`: its energy {name}`TauCeti.besselEnergy` at order {lean}`σ` is finite. -/
 theorem besselEnergy_ne_top_of_finrank_eq_two (hE : finrank ℝ E = 2) (hν : 0 < ν)
     (h : IsNavierStokesWeakSolution ν 0 u₀ a b u) (hw : ContinuousOn w (Icc a b))
     (hwu : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) (σ : ℝ) {t : ℝ}
@@ -266,9 +278,10 @@ theorem besselEnergy_ne_top_of_finrank_eq_two (hE : finrank ℝ E = 2) (hν : 0 
   obtain ⟨n, hn'⟩ := exists_nat_ge σ
   exact ne_top_of_le_ne_top (hn n t ht) (besselEnergy_mono (by linarith) _)
 
-/-- **Instantaneous smoothing in the plane, in Mathlib's Bessel-potential spaces.** Under the
-hypotheses of `TauCeti.IsNavierStokesWeakSolution.besselEnergy_ne_top_of_finrank_eq_two`, the
-complexification of `w t` lies in `H^σ` for every `t ∈ (a, b]` and every real `σ`. -/
+/-- *Instantaneous smoothing in the plane, in Mathlib's Bessel-potential spaces.* Under the
+hypotheses of {name}`TauCeti.IsNavierStokesWeakSolution.besselEnergy_ne_top_of_finrank_eq_two`, the
+complexification of {lean}`w t` lies in $`H^{\sigma}` for every $`t \in (a, b]` and every real
+{lean}`σ`. -/
 theorem memSobolev_of_finrank_eq_two (hE : finrank ℝ E = 2) (hν : 0 < ν)
     (h : IsNavierStokesWeakSolution ν 0 u₀ a b u) (hw : ContinuousOn w (Icc a b))
     (hwu : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) (σ : ℝ) {t : ℝ}

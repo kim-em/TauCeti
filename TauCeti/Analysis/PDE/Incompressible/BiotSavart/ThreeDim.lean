@@ -10,34 +10,38 @@ public import TauCeti.Analysis.InnerProductSpace.Euclidean.CrossProduct
 public import TauCeti.Analysis.PDE.Incompressible.BiotSavart.Law
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Biot–Savart law in three dimensions
 
-In three dimensions the vorticity tensor `Ω = ∇u - (∇u)†` of a velocity field is the cross
-product with the vorticity vector, `Ω h = ω × h` with `ω = curl u`
-(`TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct`). The Biot–Savart law of every dimension
-then becomes the classical formula
+In three dimensions the vorticity tensor $`\Omega = \nabla u - (\nabla u)^\dagger` of a velocity
+field is the cross product with the vorticity vector, $`\Omega h = \omega \times h` with
+$`\omega = \operatorname{curl}(u)` ({name}`TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct`). The
+Biot–Savart law of every dimension then becomes the classical formula
 
-`u x = (4π)⁻¹ ∫ ω y × (x - y) / ‖x - y‖³ dy` for almost every `x`,
+$`u(x) = (4\pi)^{-1} \int \omega(y) \times (x - y) / \|x - y\|^3 \, dy` for almost every $`x`,
 
-for a solenoidal field `u ∈ Lᵖ`, `1 ≤ p < ∞`, with a weak derivative and an integrable vorticity
-(`TauCeti.HasWeakFDerivOn.ae_eq_integral_euclideanCrossProduct`).
+for a solenoidal field $`u \in L^p`, $`1 \le p < \infty`, with a weak derivative and an integrable
+vorticity ({forward}`TauCeti.HasWeakFDerivOn.ae_eq_integral_euclideanCrossProduct`).
 
-The orientation of the formula, `ω y × (x - y)` rather than `(x - y) × ω y`, is the right-hand
-rule. Let `ω y = g y • a` be parallel to a fixed axis `a`, with `g ≥ 0` of positive total mass and
-vanishing outside the tube `‖a ⨯₃ y‖ ≤ r` around the line `ℝ a`. Then the Biot–Savart integral is
-orthogonal to `a` at every point (`TauCeti.inner_integral_euclideanCrossProduct_smul_eq_zero`),
-and at every point `x` outside the tube it has a positive component along `a ⨯₃ x`
-(`TauCeti.inner_integral_euclideanCrossProduct_smul_pos`): it turns counterclockwise about `a`. For
-`a = e₃` the direction `a ⨯₃ x` is `(-x₂, x₁, 0)`. These statements concern the integral, which is
-defined for every integrable `ω`. A field `g • a` with `g` integrable and nonzero is not itself the
-vorticity of a velocity field, since a vorticity is divergence-free and `g` would have to be
-constant along every line parallel to `a`.
+The orientation of the formula, $`\omega y \times (x - y)` rather than $`(x - y) \times \omega y`,
+is the right-hand rule. Let $`\omega y = g y \cdot a` be parallel to a fixed axis $`a`, with
+$`g \ge 0` of positive total mass and vanishing outside the tube $`\|a \times_3 y\| \le r` around
+the line $`\mathbb{R} a`. Then the Biot–Savart integral is orthogonal to $`a` at every point
+({forward}`TauCeti.inner_integral_euclideanCrossProduct_smul_eq_zero`), and at every point $`x`
+outside the tube it has a positive component along $`a \times_3 x`
+({forward}`TauCeti.inner_integral_euclideanCrossProduct_smul_pos`): it turns counterclockwise about
+$`a`. For $`a = e_3` the direction $`a \times_3 x` is $`(-x_2, x_1, 0)`. These statements concern
+the integral, which is defined for every integrable $`\omega`. A field $`g \cdot a` with $`g`
+integrable and nonzero is not itself the vorticity of a velocity field, since a vorticity is
+divergence-free and $`g` would have to be constant along every line parallel to $`a`.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press (2002), Proposition 2.16.
 -/
 
@@ -50,7 +54,7 @@ namespace TauCeti
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-/-- In three dimensions the divergence kernel is `x / (4π ‖x‖³)`. -/
+/-- In three dimensions the divergence kernel is $`x / (4\pi \|x\|^3)`. -/
 theorem divergenceKernel_euclideanSpace_three (x : ℝ³) :
     divergenceKernel volume x = (4 * Real.pi * ‖x‖ ^ 3)⁻¹ • x := by
   rw [divergenceKernel_apply, EuclideanSpace.volume_real_ball_fin_three 0 zero_le_one, one_pow,
@@ -60,12 +64,13 @@ theorem divergenceKernel_euclideanSpace_three (x : ℝ³) :
   push_cast
   ring
 
-/-- **The Biot–Savart law in three dimensions.** Let `u ∈ Lᵖ`, `1 ≤ p < ∞`, be a solenoidal
-field on `ℝ³` with weak derivative `U`, and let `ω` be an integrable vorticity vector of `u`,
-that is, `(U - U†) v = ω × v` for every `v`, almost everywhere. Then
-`u x = (4π)⁻¹ ∫ ω y × (x - y) / ‖x - y‖³ dy` for almost every `x`. By
-`TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct`, the hypothesis on `ω` says that
-`ω = curl u`. -/
+/-- *The Biot–Savart law in three dimensions.* Let $`u \in L^p`, $`1 \le p < \infty`, be a
+solenoidal field on $`\mathbb{R}^3` with weak derivative {lean}`U`, and let {lean}`ω` be an
+integrable vorticity vector of {lean}`u`, that is, $`(U - U^\dagger) v = \omega \times v` for every
+$`v`, almost everywhere. Then
+$`u(x) = (4\pi)^{-1} \int \omega(y) \times (x - y) / \|x - y\|^3 \, dy` for almost every $`x`. By
+{name}`TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct`, the hypothesis on {lean}`ω` says that
+$`\omega = \operatorname{curl}(u)`. -/
 theorem HasWeakFDerivOn.ae_eq_integral_euclideanCrossProduct {u ω : ℝ³ → ℝ³}
     {U : ℝ³ → ℝ³ →L[ℝ] ℝ³} (hU : HasWeakFDerivOn volume ⊤ u U)
     (hu : IsSolenoidalOn volume ⊤ u) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ⊤) (hup : MemLp u p)
@@ -91,9 +96,10 @@ theorem HasWeakFDerivOn.ae_eq_integral_euclideanCrossProduct {u ω : ℝ³ → �
 
 /-! ### The sense of rotation about an axis -/
 
-/-- **The Biot–Savart integral of a field parallel to an axis has no axial component.** If
-`ω y = g y • a` for a fixed axis `a`, then `(4π)⁻¹ ∫ ω y × (x - y) / ‖x - y‖³ dy` is orthogonal to
-`a` at every point `x`. -/
+/-- *The Biot–Savart integral of a field parallel to an axis has no axial component.* If
+$`\omega y = g y \cdot a` for a fixed axis {lean}`a`, then
+$`(4\pi)^{-1} \int \omega(y) \times (x - y) / \|x - y\|^3 \, dy` is orthogonal to {lean}`a` at every
+point {lean}`x`. -/
 theorem inner_integral_euclideanCrossProduct_smul_eq_zero (g : ℝ³ → ℝ) (a x : ℝ³) :
     ⟪(4 * Real.pi)⁻¹ • ∫ y, (‖x - y‖ ^ 3)⁻¹ • euclideanCrossProduct (g y • a) (x - y), a⟫_ℝ =
       0 := by
@@ -104,8 +110,9 @@ theorem inner_integral_euclideanCrossProduct_smul_eq_zero (g : ℝ³ → ℝ) (a
       inner_self_euclideanCrossProduct, mul_zero, integral_zero]
   · rw [integral_undef hi, inner_zero_left, mul_zero]
 
-/-- Seen from a point `x` outside the tube `‖a ⨯₃ y‖ ≤ r`, a point `y` of the tube satisfies
-`‖a ⨯₃ x‖ - r ≤ ‖a ⨯₃ (x - y)‖` and `‖a ⨯₃ x‖ (‖a ⨯₃ x‖ - r) ≤ ⟪a ⨯₃ x, a ⨯₃ (x - y)⟫`. -/
+/-- Seen from a point {lean}`x` outside the tube $`\|a \times_3 y\| \le r`, a point {lean}`y` of the
+tube satisfies $`\|a \times_3 x\| - r \le \|a \times_3 (x - y)\|` and
+$`\|a \times_3 x\| (\|a \times_3 x\| - r) \le \langle a \times_3 x, a \times_3 (x - y) \rangle`. -/
 private theorem sub_le_norm_and_mul_sub_le_inner_euclideanCrossProduct_sub {a x y : ℝ³} {r : ℝ}
     (hy : ‖euclideanCrossProduct a y‖ ≤ r) :
     ‖euclideanCrossProduct a x‖ - r ≤ ‖euclideanCrossProduct a (x - y)‖ ∧
@@ -117,8 +124,8 @@ private theorem sub_le_norm_and_mul_sub_le_inner_euclideanCrossProduct_sub {a x 
   nlinarith [real_inner_le_norm (euclideanCrossProduct a x) (euclideanCrossProduct a y),
     norm_nonneg (euclideanCrossProduct a x)]
 
-/-- Where `a ⨯₃ w` has norm at least `δ > 0`, the Biot–Savart kernel `‖w‖⁻³ (a ⨯₃ w)` has norm at
-most `‖a‖³ / δ²`. -/
+/-- Where $`a \times_3 w` has norm at least $`\delta > 0`, the Biot–Savart kernel
+$`\|w\|^{-3} (a \times_3 w)` has norm at most $`\|a\|^3 / \delta^2`. -/
 private theorem norm_inv_pow_smul_euclideanCrossProduct_le {a w : ℝ³} {δ : ℝ} (hδ : 0 < δ)
     (hw : δ ≤ ‖euclideanCrossProduct a w‖) :
     ‖(‖w‖ ^ 3)⁻¹ • euclideanCrossProduct a w‖ ≤ ‖a‖ ^ 3 / δ ^ 2 := by
@@ -131,12 +138,13 @@ private theorem norm_inv_pow_smul_euclideanCrossProduct_le {a w : ℝ³} {δ : �
     _ ≤ (‖a‖ * ‖w‖) ^ 3 := by gcongr
     _ = ‖w‖ ^ 3 * ‖a‖ ^ 3 := by ring
 
-/-- **The Biot–Savart integral turns counterclockwise about the axis of a tube.** Let
-`ω y = g y • a` for a fixed axis `a`, with `g ≥ 0` of positive total mass, vanishing outside the
-tube `‖a ⨯₃ y‖ ≤ r` around the line `ℝ a`. At every point `x` outside the tube, `r < ‖a ⨯₃ x‖`,
-the integral `(4π)⁻¹ ∫ ω y × (x - y) / ‖x - y‖³ dy` has a positive component along `a ⨯₃ x`. For
-a unit vector `a`, `‖a ⨯₃ y‖` is the distance from `y` to the axis; for `a = e₃`,
-`a ⨯₃ x = (-x₂, x₁, 0)`. -/
+/-- *The Biot–Savart integral turns counterclockwise about the axis of a tube.* Let
+$`\omega y = g y \cdot a` for a fixed axis {lean}`a`, with $`g \ge 0` of positive total mass,
+vanishing outside the tube $`\|a \times_3 y\| \le r` around the line $`\mathbb{R} a`. At every point
+{lean}`x` outside the tube, $`r < \|a \times_3 x\|`, the integral
+$`(4\pi)^{-1} \int \omega(y) \times (x - y) / \|x - y\|^3 \, dy` has a positive component along
+$`a \times_3 x`. For a unit vector {lean}`a`, $`\|a \times_3 y\|` is the distance from $`y` to the
+axis; for $`a = e_3`, $`a \times_3 x = (-x_2, x_1, 0)`. -/
 theorem inner_integral_euclideanCrossProduct_smul_pos {g : ℝ³ → ℝ} {a x : ℝ³} {r : ℝ}
     (hg₀ : 0 ≤ᵐ[volume] g) (hgr : ∀ᵐ y, r < ‖euclideanCrossProduct a y‖ → g y = 0)
     (hpos : 0 < ∫ y, g y) (hx : r < ‖euclideanCrossProduct a x‖) :

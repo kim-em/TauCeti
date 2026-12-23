@@ -8,47 +8,57 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Translation
 import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.Matrix.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial derivatives of solutions of the parabolic Cauchy problem
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`\mathbb{R}^n \times [0, T]`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have coefficients in `C_b^{α,α/2}`, `0 < α < 1`, with `a` uniformly elliptic, and let
-`u ∈ C_b^{2+α,1+α/2}` solve `P u = f`. Fix a direction `e`. Differentiating the equation along
-`e` gives the equation for `∂ₑu`, with the differentiated coefficients as lower-order data:
+have coefficients in $`C_b^{\alpha,\alpha/2}`, $`0 < \alpha < 1`, with $`a` uniformly elliptic, and
+let $`u \in C_b^{2+\alpha,1+\alpha/2}` solve $`P u = f`. Fix a direction $`e`. Differentiating the
+equation along $`e` gives the equation for $`\partial_e u`, with the differentiated coefficients as
+lower-order data:
 
-`P (∂ₑu) = ∂ₑf + (∂ₑaⁱʲ) ∂ᵢ∂ⱼu + (∂ₑbⁱ) ∂ᵢu + (∂ₑc) u`.
+$`P (\partial_e u) = \partial_e f + (\partial_e a^{ij}) \partial_i \partial_j u + (\partial_e b^i) \partial_i u + (\partial_e c) u`.
 
-This file proves that this formal computation is correct in the Hölder class, without assuming
-any third derivative of `u`. If the derivatives `∂ₑaⁱʲ`, `∂ₑbⁱ`, `∂ₑc`, `∂ₑf` exist and lie in
-`C_b^{α,α/2}`, and the initial trace has `∂ₑu(·, 0) = g'` in `C_b^{2,α}`, then `∂ₑu` is the
-`C_b^{2+α,1+α/2}` solution of the differentiated Cauchy problem with initial datum `g'`
-(`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_apply_eq_spatialFDerivL_apply`).
-In particular `∂ₑu` has two spatial derivatives and one time derivative in `C_b^{α,α/2}`. This is
-the step from order `k = 0` to order `k = 1` of the higher-order parabolic Schauder theory: the
-equation for a spatial derivative is the base problem with lower-order data.
+This file proves that this formal computation is correct in the Hölder class, without assuming any
+third derivative of $`u`. If the derivatives $`\partial_e a^{ij}`, $`\partial_e b^i`,
+$`\partial_e c`, $`\partial_e f` exist and lie in $`C_b^{\alpha,\alpha/2}`, and the initial trace
+has $`\partial_e u(\cdot, 0) = g'` in $`C_b^{2,\alpha}`, then $`\partial_e u` is the
+$`C_b^{2+\alpha,1+\alpha/2}` solution of the differentiated Cauchy problem with initial datum $`g'`
+({forward}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_apply_eq_spatialFDerivL_apply`).
+In particular $`\partial_e u` has two spatial derivatives and one time derivative in
+$`C_b^{\alpha,\alpha/2}`. This is the step from order $`k = 0` to order $`k = 1` of the higher-order
+parabolic Schauder theory: the equation for a spatial derivative is the base problem with
+lower-order data.
 
 ## The argument
 
-Let `v` be the solution of the differentiated problem, given by the solution operator
-`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`, and for `h ≠ 0` compare it with the
-difference quotient `δₕu = h⁻¹ (u(· + h e, ·) - u)`, which lies in `C_b^{2+α,1+α/2}` because
-translations do. Translating the equation shows that `P (δₕu) - P v` is a sum of terms such as
-`h⁻¹ (aⁱʲ(· + h e) - aⁱʲ) ∂ᵢ∂ⱼu(· + h e) - ∂ₑaⁱʲ ∂ᵢ∂ⱼu`. A first-order Taylor estimate with the
-Hölder continuous derivative `∂ₑaⁱʲ` and the Hölder continuity of `∂ᵢ∂ⱼu` make all of them
-`O(|h|^α)` uniformly, and similarly the initial values differ by `O(|h|)`. The maximum principle
-in the form of the a priori bound
-`TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le`
-then gives `δₕu → v` uniformly as `h → 0`. Since `δₕu → ∂ₑu` pointwise, `v = ∂ₑu`. The
-comparison argument avoids the compactness step of the usual proof by difference quotients.
+Let $`v` be the solution of the differentiated problem, given by the solution operator
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`, and for $`h \ne 0` compare it with
+the difference quotient $`\delta_hu = h^{-1} (u(\cdot + h e, \cdot) - u)`, which lies in
+$`C_b^{2+\alpha,1+\alpha/2}` because translations do. Translating the equation shows that
+$`P (\delta_hu) - P v` is a sum of terms such as
+$`h^{-1} (a^{ij}(\cdot + h e) - a^{ij}) \partial_i \partial_j u(\cdot + h e) - \partial_e a^{ij} \partial_i \partial_j u`.
+A first-order Taylor estimate with the Hölder continuous derivative $`\partial_e a^{ij}` and the
+Hölder continuity of $`\partial_i \partial_j u` make all of them $`O(|h|^{\alpha})` uniformly, and
+similarly the initial values differ by $`O(|h|)`. The maximum principle in the form of the a priori
+bound
+{name}`TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le`
+then gives $`\delta_hu \to v` uniformly as $`h \to 0`. Since $`\delta_h u \to \partial_e u`
+pointwise, $`v = \partial_e u`. The comparison argument avoids the compactness step of the usual
+proof by difference quotients.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -69,8 +79,8 @@ section Slab
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   {t₀ t₁ : ℝ}
 
-/-- The first-order Taylor estimate along `e` for the time slice of a scalar parabolic Hölder map
-whose derivative along `e` is a parabolic Hölder map. -/
+/-- The first-order Taylor estimate along {lean}`e` for the time slice of a scalar parabolic Hölder
+map whose derivative along {lean}`e` is a parabolic Hölder map. -/
 private theorem abs_sub_sub_mul_le_of_hasLineDerivAt [NormedSpace ℝ E]
     {F F' : HolderSpace α (slab (E := E) t₀ t₁) ℝ} {e : E} {s : Icc t₀ t₁}
     (hF : ∀ x, HasLineDerivAt ℝ (fun y ↦ F (slabMk y s)) (F' (slabMk x s)) x e) (y : E) (h : ℝ) :
@@ -79,10 +89,11 @@ private theorem abs_sub_sub_mul_le_of_hasLineDerivAt [NormedSpace ℝ E]
   simpa [Real.norm_eq_abs, smul_eq_mul] using
     (F'.holderWith_slabMk s).norm_sub_sub_smul_le_of_hasLineDerivAt hF y h
 
-/-- One term of the forcing of a difference quotient. For a scalar parabolic Hölder map `F` with
-derivative `F'` along `e` and a function `m` on the slab with `|m (y + h e)| ≤ M` and
-`|m (y + h e) - m y| ≤ D` at time `s`, the defect
-`(F (y + h e) - F y) m (y + h e) - h F' y m y` is at most `|h| ‖F'‖ (‖h • e‖ ^ α M + D)`. -/
+/-- One term of the forcing of a difference quotient. For a scalar parabolic Hölder map {lean}`F`
+with derivative {lean}`F'` along {lean}`e` and a function {lean}`m` on the slab with
+$`|m (y + h e)| \le M` and $`|m (y + h e) - m y| \le D` at time {lean}`s`, the defect
+$`(F(y + h e) - F(y)) \, m(y + h e) - h \, F'(y) \, m(y)` is at most
+$`|h| \|F'\| (\|h \cdot e\|^{\alpha} M + D)`. -/
 private theorem abs_sub_mul_sub_mul_le_of_hasLineDerivAt [NormedSpace ℝ E]
     {F F' : HolderSpace α (slab (E := E) t₀ t₁) ℝ} {e : E} {s : Icc t₀ t₁}
     (hF : ∀ x, HasLineDerivAt ℝ (fun y ↦ F (slabMk y s)) (F' (slabMk x s)) x e)
@@ -116,16 +127,16 @@ section Euclidean
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- A local shortcut for the norm on Euclidean Hessians, for the reason explained in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
+{module}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
 private local instance instNormedAddCommGroupEuclideanHessianSpatialDerivative :
     NormedAddCommGroup (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
   inferInstance
 
 variable {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- Translating the solution but not the coefficients: `P (u(· + w, ·))` at `(y, s)` is `P u` at
-`(y + w, s)` plus the differences of the coefficients at the two points against the derivatives
-of `u` at `(y + w, s)`. -/
+/-- Translating the solution but not the coefficients: $`P (u(\cdot + w, \cdot))` at $`(y, s)` is
+$`P u` at $`(y + w, s)` plus the differences of the coefficients at the two points against the
+derivatives of {lean}`u` at $`(y + w, s)`. -/
 private theorem euclideanParabolicOperatorL_translateLIE_apply (hα : α ≤ 1)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -145,9 +156,9 @@ private theorem euclideanParabolicOperatorL_translateLIE_apply (hα : α ≤ 1)
     slabSpaceMap_slabMk, IsometryEquiv.addRight_apply, sub_mul, Finset.sum_sub_distrib]
   ring
 
-/-- The forcing of `δₕu - v`, where `δₕu = h⁻¹ (u(· + h e, ·) - u)` and `v` solves the
-differentiated equation: a sum of difference quotients of the coefficients and the forcing,
-against the derivatives of `u` at the translated point, minus their limits. -/
+/-- The forcing of $`\delta_hu - v`, where $`\delta_hu = h^{-1} (u(\cdot + h e, \cdot) - u)` and
+{lean}`v` solves the differentiated equation: a sum of difference quotients of the coefficients and
+the forcing, against the derivatives of {lean}`u` at the translated point, minus their limits. -/
 private theorem euclideanParabolicOperatorL_smul_translateLIE_sub_sub_apply (hα : α ≤ 1)
     {a a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
     {b b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
@@ -183,8 +194,8 @@ private theorem euclideanParabolicOperatorL_smul_translateLIE_sub_sub_apply (hα
     Finset.sum_sub_distrib, Finset.mul_sum]
   ring
 
-/-- The Hessian entries of `u` are bounded by `‖D_x²u‖`, and they change by at most
-`‖D_x²u‖ ‖w‖ ^ α` under a spatial translation by `w`. -/
+/-- The Hessian entries of {lean}`u` are bounded by $`\|D_x^2u\|`, and they change by at most
+$`\|D_x^2u\| \|w\|^{\alpha}` under a spatial translation by {lean}`w`. -/
 private theorem abs_spatialSecondFDerivL_apply_le
     (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht) (y w : EuclideanSpace ℝ ι)
     (s : Icc t₀ t₁) (i j : ι) :
@@ -202,8 +213,8 @@ private theorem abs_spatialSecondFDerivL_apply_le
   refine h₁.trans ?_
   simpa [dist_eq_norm] using ((spatialSecondFDerivL u).holderWith_slabMk s).dist_le (y + w) y
 
-/-- The gradient entries of `u` are bounded by `‖D_xu‖`, and they change by at most
-`‖D_x²u‖ ‖w‖` under a spatial translation by `w`. -/
+/-- The gradient entries of {lean}`u` are bounded by $`\|D_x u\|`, and they change by at most
+$`\|D_x^2u\| \|w\|` under a spatial translation by {lean}`w`. -/
 private theorem abs_spatialFDerivL_apply_le (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht)
     (y w : EuclideanSpace ℝ ι) (s : Icc t₀ t₁) (i : ι) :
     |spatialFDerivL u (slabMk (y + w) s) (EuclideanSpace.single i 1)| ≤ ‖spatialFDerivL u‖ ∧
@@ -220,10 +231,10 @@ private theorem abs_spatialFDerivL_apply_le (u : ParabolicC2HolderSpace α (Eucl
   gcongr
   exact (spatialSecondFDerivL u).norm_toBoundedContinuousFunction_le
 
-/-- **The forcing of `δₕu - v` tends to zero uniformly.** With the hypotheses of
-`euclideanParabolicOperatorL_smul_translateLIE_sub_sub_apply`, and derivatives of the coefficients
-and the forcing along `e` in `C_b^{α,α/2}`, the forcing of `δₕu - v` is bounded by `K ‖h • e‖` for
-a function `K` tending to zero at zero. -/
+/-- *The forcing of $`\delta_hu - v` tends to zero uniformly.* With the hypotheses of
+{name}`euclideanParabolicOperatorL_smul_translateLIE_sub_sub_apply`, and derivatives of the
+coefficients and the forcing along {lean}`e` in $`C_b^{\alpha,\alpha/2}`, the forcing of
+$`\delta_hu - v` is bounded by $`K \|h \cdot e\|` for a function $`K` tending to zero at zero. -/
 private theorem exists_tendsto_and_abs_euclideanParabolicOperatorL_smul_translateLIE_sub_sub_le
     (hα : α ≤ 1) (hα₀ : 0 < α)
     {a a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
@@ -281,9 +292,9 @@ private theorem exists_tendsto_and_abs_euclideanParabolicOperatorL_smul_translat
   ring
 
 omit [DecidableEq ι] in
-/-- **The initial values of `δₕu - v` are `O(|h|)`.** If the derivative of the initial trace of
-`u` along `e` is `g' ∈ C_b^{2,α}` and `v` has initial trace `g'`, then `δₕu - v` at the initial
-time is bounded by `‖D g'‖ ‖h • e‖`. -/
+/-- *The initial values of $`\delta_hu - v` are $`O(|h|)`.* If the derivative of the initial trace
+of {lean}`u` along {lean}`e` is $`g' \in C_b^{2,\alpha}` and {lean}`v` has initial trace {lean}`g'`,
+then $`\delta_hu - v` at the initial time is bounded by $`\|D g'\| \|h \cdot e\|`. -/
 private theorem abs_smul_translateLIE_sub_sub_apply_le
     {u v : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht} {e : EuclideanSpace ℝ ι}
     {g' : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ}
@@ -308,13 +319,16 @@ private theorem abs_smul_translateLIE_sub_sub_apply_le
         rw [abs_inv, inv_mul_le_iff₀ (abs_pos.2 hh)]
         linarith
 
-/-- **The spatial derivative of a solution solves the differentiated Cauchy problem.** Let
-`0 < α < 1`, let `aⁱʲ`, `bⁱ`, `c` be coefficients in `C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly
-elliptic, and let `u ∈ C_b^{2+α,1+α/2}` solve `∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u = f`. Fix a
-direction `e`, and suppose that `a`, `b`, `c` and `f` have derivatives `a'`, `b'`, `c'`, `f'`
-along `e` in `C_b^{α,α/2}`, and that the derivative of the initial trace along `e` is
-`g' ∈ C_b^{2,α}`. Then `∂ₑu` is the solution in `C_b^{2+α,1+α/2}` of the Cauchy problem
-`P v = f' + a'ⁱʲ ∂ᵢ∂ⱼu + b'ⁱ ∂ᵢu + c' u`, `v(·, 0) = g'`. -/
+/-- *The spatial derivative of a solution solves the differentiated Cauchy problem.* Let
+$`0 < \alpha < 1`, let $`a^{ij}`, $`b^i`, {lean}`c` be coefficients in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with {lean}`a` uniformly elliptic, and let
+$`u \in C_b^{2+\alpha,1+\alpha/2}` solve
+$`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f`. Fix a direction
+{lean}`e`, and suppose that {lean}`a`, {lean}`b`, {lean}`c` and {lean}`f` have derivatives
+{lean}`a'`, {lean}`b'`, {lean}`c'`, {lean}`f'` along {lean}`e` in $`C_b^{\alpha,\alpha/2}`, and that
+the derivative of the initial trace along {lean}`e` is $`g' \in C_b^{2,\alpha}`. Then
+$`\partial_e u` is the solution in $`C_b^{2+\alpha,1+\alpha/2}` of the Cauchy problem
+$`P v = f' + a'^{ij} \partial_i \partial_j u + b'^i \partial_i u + c' u`, $`v(\cdot, 0) = g'`. -/
 theorem euclideanInitialDataCLE_symm_apply_eq_spatialFDerivL_apply {T : ℝ≥0} (hα₀ : 0 < α)
     (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}

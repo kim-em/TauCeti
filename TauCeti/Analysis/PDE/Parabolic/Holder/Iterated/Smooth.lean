@@ -14,59 +14,66 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Holder.Iterated
 import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps with bounded derivatives in the parabolic Hölder spaces
 
-Let `f : E × ℝ → F` be a map on ordinary space-time of class `C^{k+1}` whose derivatives of
-orders `0, …, k + 1` are bounded. This file proves that the restriction of `f` to every closed
-slab `E × [a, b]` lies in the bounded parabolic Hölder space `C_{par,b}^{k+α}`, for every `α ≤ 1`
-(`TauCeti.ParabolicCkHolderSpace.exists_coe_eq_of_contDiff`). A field `D_t^r D_x^m f` of parabolic
-order `2 r + m ≤ k` involves only `r + m ≤ k` ordinary derivatives, and one more bounded
-derivative makes it Lipschitz, hence Hölder for the parabolic distance and in time.
+Let $`f : E \times \mathbb{R} \to F` be a map on ordinary space-time of class $`C^{k+1}` whose
+derivatives of orders $`0, \ldots, k + 1` are bounded. This file proves that the restriction of $`f`
+to every closed slab $`E \times [a, b]` lies in the bounded parabolic Hölder space
+$`C_{par,b}^{k+\alpha}`, for every $`\alpha \le 1`
+({forward}`TauCeti.ParabolicCkHolderSpace.exists_coe_eq_of_contDiff`). A field $`D_t^r D_x^m f` of
+parabolic order $`2 r + m \le k` involves only $`r + m \le k` ordinary derivatives, and one more
+bounded derivative makes it Lipschitz, hence Hölder for the parabolic distance and in time.
 
 As a consequence, data with bounded derivatives give regular solutions of the parabolic Cauchy
-problem. On `ℝⁿ × [0, T]` let `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` have coefficients in
-`C_b^{α,α/2}`, `0 < α < 1`, with `a` uniformly elliptic, and let `u` be the solution in
-`C_b^{2+α,1+α/2}` of `P u = f`, `u(·, 0) = g`. If the coefficients and the forcing are
-restrictions of maps of class `C^{k+1}` on `ℝⁿ × ℝ`, and the initial datum is of class `C^{k+3}`
-on `ℝⁿ`, all with bounded derivatives through these orders, then `u` lies in `C_{par,b}^{k+2+α}`
-(`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply_of_contDiff`).
-The initial datum lies in `C_b^{k+2,α}` by `TauCeti.CkHolderSpace.exists_coe_eq_of_contDiff`, and
-the higher regularity theorem
-`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply` applies. In
+problem. On $`\mathbb{R}^n \times [0, T]` let
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` have coefficients in
+$`C_b^{\alpha,\alpha/2}`, $`0 < \alpha < 1`, with $`a` uniformly elliptic, and let $`u` be the
+solution in $`C_b^{2+\alpha,1+\alpha/2}` of $`P u = f`, $`u(\cdot, 0) = g`. If the coefficients and
+the forcing are restrictions of maps of class $`C^{k+1}` on $`\mathbb{R}^n \times \mathbb{R}`, and
+the initial datum is of class $`C^{k+3}` on $`\mathbb{R}^n`, all with bounded derivatives through
+these orders, then $`u` lies in $`C_{par,b}^{k+2+\alpha}`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply_of_contDiff`).
+The initial datum lies in $`C_b^{k+2,\alpha}` by
+{name}`TauCeti.CkHolderSpace.exists_coe_eq_of_contDiff`, and the higher regularity theorem
+{name}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply` applies. In
 particular, smooth coefficients, forcing and initial datum with bounded derivatives of every order
-give a solution in every finite-order space `C_{par,b}^{k+2+α}`. The same holds for the
-terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`
-(`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanTerminalDataCLE_symm_apply_of_contDiff`).
+give a solution in every finite-order space $`C_{par,b}^{k+2+\alpha}`. The same holds for the
+terminal-value problem
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanTerminalDataCLE_symm_apply_of_contDiff`).
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.exists_coe_eq_of_contDiff`: a `C^{k+1}` map on `E × ℝ` with
-  bounded derivatives through order `k + 1` restricts to an element of `C_{par,b}^{k+α}` on every
-  slab.
-* `TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply_of_contDiff`:
-  the solution of the Cauchy problem with such data lies in `C_{par,b}^{k+2+α}`.
-* `TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanTerminalDataCLE_symm_apply_of_contDiff`:
+* {forward}`TauCeti.ParabolicCkHolderSpace.exists_coe_eq_of_contDiff`: a $`C^{k+1}` map on
+  $`E \times \mathbb{R}` with bounded derivatives through order $`k + 1` restricts to an element of
+  $`C_{par,b}^{k+\alpha}` on every slab.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply_of_contDiff`:
+  the solution of the Cauchy problem with such data lies in $`C_{par,b}^{k+2+\alpha}`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanTerminalDataCLE_symm_apply_of_contDiff`:
   the same for the solution of the terminal-value problem.
 
 ## The argument
 
-The proof is by induction on `k` in steps of two, for all maps with values in the spaces of
-continuous multilinear maps `E [×m]→L[ℝ] F` at once, since differentiating in space adds one
-argument. At orders `0` and `1` the fields are built directly: a map with bounded first
-derivative is Lipschitz, hence parabolically `α`-Hölder
-(`TauCeti.ParabolicSpaceTime.exists_holderWith_comp_coords`) and `(1 + α) / 2`-Hölder in time
-(`TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`). For the step from `k` to `k + 2`, the
-spatial derivative `D_x f` and the time derivative `∂ₜf` are again bounded maps with bounded
-derivatives, of one order less. By induction they lie in `C_{par,b}^{(k+1)+α}` and
-`C_{par,b}^{k+α}`, and a map whose spatial and time derivatives lie there lies in
-`C_{par,b}^{(k+2)+α}` (`TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`).
+The proof is by induction on $`k` in steps of two, for all maps with values in the spaces of
+continuous multilinear maps from $`E^m` to $`F` at once, since differentiating in space adds one
+argument. At orders $`0` and $`1` the fields are built directly: a map with bounded first derivative
+is Lipschitz, hence parabolically $`\alpha`-Hölder
+({name}`TauCeti.ParabolicSpaceTime.exists_holderWith_comp_coords`) and $`(1 + \alpha) / 2`-Hölder in
+time ({name}`TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`). For the step from $`k` to $`k + 2`,
+the spatial derivative $`D_x f` and the time derivative $`\partial_t f` are again bounded maps with
+bounded derivatives, of one order less. By induction they lie in $`C_{par,b}^{(k+1)+\alpha}` and
+$`C_{par,b}^{k+\alpha}`, and a map whose spatial and time derivatives lie there lies in
+$`C_{par,b}^{(k+2)+\alpha}` ({name}`TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`).
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -87,8 +94,8 @@ variable {α : ℝ≥0} {hab : a < b}
 
 /-! ### Derivative fields of maps with bounded derivatives -/
 
-/-- The restriction to a slab of a continuous map on `E × ℝ` bounded by `M`, as a bounded continuous
-map. -/
+/-- The restriction to a slab of a continuous map on $`E \times \mathbb{R}` bounded by {lean}`M`, as
+a bounded continuous map. -/
 private def restrictSlab {V : Type*} [NormedAddCommGroup V] (f : E × ℝ → V) (hf : Continuous f)
     {M : ℝ} (hM : ∀ z, ‖f z‖ ≤ M) : slab (E := E) a b →ᵇ V :=
   BoundedContinuousFunction.ofNormedAddCommGroup
@@ -102,8 +109,8 @@ private theorem restrictSlab_apply {V : Type*} [NormedAddCommGroup V] {f : E × 
       f ((p : ParabolicSpaceTime E).space, (p : ParabolicSpaceTime E).time) :=
   (rfl)
 
-/-- A `C¹` map on `E × ℝ` with bounded value and derivative restricts to every slab as an
-element of the parabolic Hölder space `C_b^{α,α/2}`, for `α ≤ 1`. -/
+/-- A $`C^1` map on $`E \times \mathbb{R}` with bounded value and derivative restricts to every slab
+as an element of the parabolic Hölder space $`C_b^{\alpha,\alpha/2}`, for $`\alpha \le 1`. -/
 private theorem exists_holderSpace_coe_eq_of_contDiff {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (hα : α ≤ 1) {f : E × ℝ → V} (hf : ContDiff ℝ 1 f)
     (hbdd : ∀ i ≤ 1, ∃ C, ∀ z, ‖iteratedFDeriv ℝ i f z‖ ≤ C) :
@@ -127,8 +134,8 @@ private theorem exists_holderSpace_coe_eq_of_contDiff {V : Type*} [NormedAddComm
     funext (HolderSpace.ofBoundedContinuousFunction_apply _ _)⟩
 
 variable (α hab E F) in
-/-- The statement proved by induction on the order `k`, for maps with values in the spaces of
-continuous multilinear maps `E [×m]→L[ℝ] F` for all `m` at once. -/
+/-- The statement proved by induction on the order {lean}`k`, for maps with values in the spaces of
+continuous multilinear maps from $`E^m` to $`F` for all $`m` at once. -/
 private def ContDiffMotive (k : ℕ) : Prop :=
   ∀ (m : ℕ) (f : E × ℝ → E [×m]→L[ℝ] F), ContDiff ℝ (k + 1 : ℕ) f →
     (∀ i ≤ k + 1, ∃ C, ∀ z, ‖iteratedFDeriv ℝ i f z‖ ≤ C) →
@@ -228,10 +235,10 @@ private theorem contDiffMotive_add_two {k : ℕ} (hk : ContDiffMotive E F α hab
   exact ⟨ofSpatialFDerivTimeDeriv u G H hG hHd,
     funext fun p ↦ by rw [ofSpatialFDerivTimeDeriv_apply, restrictSlab_apply]⟩
 
-/-- **Smooth maps with bounded derivatives are parabolically Hölder of every order.** Let
-`f : E × ℝ → F` be of class `C^{k+1}` with bounded derivatives of orders `0, …, k + 1`. Then for
-`α ≤ 1` its restriction to every closed slab `E × [a, b]` lies in the bounded parabolic Hölder
-space `C_{par,b}^{k+α}`. -/
+/-- *Smooth maps with bounded derivatives are parabolically Hölder of every order.* Let
+$`f : E \times \mathbb{R} \to F` be of class $`C^{k+1}` with bounded derivatives of orders
+$`0, \ldots, k + 1`. Then for $`\alpha \le 1` its restriction to every closed slab
+$`E \times [a, b]` lies in the bounded parabolic Hölder space $`C_{par,b}^{k+\alpha}`. -/
 theorem exists_coe_eq_of_contDiff (hα : α ≤ 1) (k : ℕ) {f : E × ℝ → F}
     (hf : ContDiff ℝ (k + 1 : ℕ) f) (hbdd : ∀ i ≤ k + 1, ∃ C, ∀ z, ‖iteratedFDeriv ℝ i f z‖ ≤ C) :
     ∃ u : ParabolicCkHolderSpace k α E F hab,
@@ -265,8 +272,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0} {hT : (0 : ℝ
     lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ}
 
 omit [DecidableEq ι] in
-/-- A coefficient that is the restriction to the slab of a `C^{k+1}` map on `ℝⁿ × ℝ` with bounded
-derivatives through order `k + 1` lies in `C_{par,b}^{k+α}`. -/
+/-- A coefficient that is the restriction to the slab of a $`C^{k+1}` map on
+$`\mathbb{R}^n \times \mathbb{R}` with bounded derivatives through order $`k + 1` lies in
+$`C_{par,b}^{k+\alpha}`. -/
 private theorem exists_coe_eq_of_eq_contDiff (hα : α ≤ 1) {k : ℕ}
     {v : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     (hv : ∃ V : EuclideanSpace ℝ ι × ℝ → ℝ, ContDiff ℝ (k + 1 : ℕ) V ∧
@@ -277,14 +285,15 @@ private theorem exists_coe_eq_of_eq_contDiff (hα : α ≤ 1) {k : ℕ}
   obtain ⟨W, hW⟩ := ParabolicCkHolderSpace.exists_coe_eq_of_contDiff hα k hV hVb
   exact ⟨W, hW.trans (funext fun p ↦ (hvV p).symm)⟩
 
-/-- **Data with bounded derivatives give solutions of every finite order.** Let `0 < α < 1`, let
-`aⁱʲ`, `bⁱ`, `c` be coefficients in `C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly elliptic, and
-let `u` be the solution in `C_b^{2+α,1+α/2}` of `∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u = f`,
-`u(·, 0) = g`. If the coefficients and the forcing are restrictions to the slab of `C^{k+1}` maps
-on `ℝⁿ × ℝ` with bounded derivatives through order `k + 1`, and the initial datum is a `C^{k+3}`
-map with bounded derivatives through order `k + 3`, then `u` lies in `C_{par,b}^{k+2+α}`.
-Smooth data with bounded derivatives of every order satisfy these hypotheses for every `k`, so
-their solution lies in every space `C_{par,b}^{k+2+α}`. -/
+/-- *Data with bounded derivatives give solutions of every finite order.* Let $`0 < \alpha < 1`, let
+$`a^{ij}`, $`b^i`, {lean}`c` be coefficients in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])`
+with {lean}`a` uniformly elliptic, and let $`u` be the solution in $`C_b^{2+\alpha,1+\alpha/2}` of
+$`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f`, $`u(\cdot, 0) = g`.
+If the coefficients and the forcing are restrictions to the slab of $`C^{k+1}` maps on
+$`\mathbb{R}^n \times \mathbb{R}` with bounded derivatives through order $`k + 1`, and the initial
+datum is a $`C^{k+3}` map with bounded derivatives through order $`k + 3`, then $`u` lies in
+$`C_{par,b}^{k+2+\alpha}`. Smooth data with bounded derivatives of every order satisfy these
+hypotheses for every {lean}`k`, so their solution lies in every space $`C_{par,b}^{k+2+\alpha}`. -/
 theorem exists_coe_eq_euclideanInitialDataCLE_symm_apply_of_contDiff (hα₀ : 0 < α)
     (hα₁ : α < 1) (k : ℕ)
     (hak : ∀ i j, ∃ A : EuclideanSpace ℝ ι × ℝ → ℝ, ContDiff ℝ (k + 1 : ℕ) A ∧
@@ -313,14 +322,16 @@ theorem exists_coe_eq_euclideanInitialDataCLE_symm_apply_of_contDiff (hα₀ : 0
     (exists_coe_eq_of_eq_contDiff hα₁.le hck) (exists_coe_eq_of_eq_contDiff hα₁.le hfk)
     ⟨G, hG.trans hgG₀.symm⟩
 
-/-- **Terminal data with bounded derivatives give solutions of every finite order.** Let
-`0 < α < 1`, let `aⁱʲ`, `bⁱ`, `c` be coefficients in `C_b^{α,α/2}(ℝⁿ × [0, T])` with `a`
-uniformly elliptic, and let `u` be the solution in `C_b^{2+α,1+α/2}` of
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`. If the coefficients and the forcing are
-restrictions to the slab of `C^{k+1}` maps on `ℝⁿ × ℝ` with bounded derivatives through order
-`k + 1`, and the terminal datum is a `C^{k+3}` map with bounded derivatives through order `k + 3`,
-then `u` lies in `C_{par,b}^{k+2+α}`. Smooth data with bounded derivatives of every order satisfy
-these hypotheses for every `k`, so their solution lies in every space `C_{par,b}^{k+2+α}`. -/
+/-- *Terminal data with bounded derivatives give solutions of every finite order.* Let
+$`0 < \alpha < 1`, let $`a^{ij}`, $`b^i`, {lean}`c` be coefficients in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with {lean}`a` uniformly elliptic, and let $`u`
+be the solution in $`C_b^{2+\alpha,1+\alpha/2}` of
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g`.
+If the coefficients and the forcing are restrictions to the slab of $`C^{k+1}` maps on
+$`\mathbb{R}^n \times \mathbb{R}` with bounded derivatives through order $`k + 1`, and the terminal
+datum is a $`C^{k+3}` map with bounded derivatives through order $`k + 3`, then $`u` lies in
+$`C_{par,b}^{k+2+\alpha}`. Smooth data with bounded derivatives of every order satisfy these
+hypotheses for every {lean}`k`, so their solution lies in every space $`C_{par,b}^{k+2+\alpha}`. -/
 theorem exists_coe_eq_euclideanTerminalDataCLE_symm_apply_of_contDiff (hα₀ : 0 < α)
     (hα₁ : α < 1) (k : ℕ)
     (hak : ∀ i j, ∃ A : EuclideanSpace ℝ ι × ℝ → ℝ, ContDiff ℝ (k + 1 : ℕ) A ∧

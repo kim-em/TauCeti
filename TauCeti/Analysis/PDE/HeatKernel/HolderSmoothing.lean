@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Analysis.PDE.HeatKernel.HeatEquation
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic Hölder bounds at positive times for the heat flow of Hölder data
 
-Let `g` be an essentially bounded function on a finite-dimensional real inner product space `E`
-which is `β`-Hölder with constant `H`, and let `u(t, ·) = K_t ⋆ g` be its heat flow. For every
-order `m ≥ 1` the spatial derivatives of `u` blow up at the initial time at the rate fixed by
-parabolic scaling and the regularity of the datum, `‖D^m u(t, x)‖ ≤ C H t^((β - m)/2)`
-(`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`). This file proves
-the matching Hölder bound on the slab `t ≥ δ`: for `β ≤ m` and `0 ≤ α ≤ 1`,
+Let $`g` be an essentially bounded function on a finite-dimensional real inner product space $`E`
+which is $`\beta`-Hölder with constant $`H`, and let $`u(t, \cdot) = K_t \star g` be its heat flow.
+For every order $`m \ge 1` the spatial derivatives of $`u` blow up at the initial time at the rate
+fixed by parabolic scaling and the regularity of the datum,
+$`\|D^m u(t, x)\| \le C H t^{(\beta - m)/2}`
+({name}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`). This file
+proves the matching Hölder bound on the slab $`t \ge \delta`: for $`\beta \le m` and
+$`0 \le \alpha \le 1`,
 
-`‖D^m u(t, x) - D^m u(s, y)‖ ≤ C H δ^((β - m - α)/2) (‖x - y‖ + √|t - s|)^α` for `t, s ≥ δ`
+$`\|D^m u(t, x) - D^m u(s, y)\| \le C H \delta^{(\beta - m - \alpha)/2} (\|x - y\| + \sqrt{|}t - s|)^{\alpha}`
+for $`t, s \ge \delta`
 
-(`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_rpow_of_holderWith`), so
-`D^m u` is parabolically `α`-Hölder there with seminorm of order `δ^((β - m - α)/2)`. The constant
-depends only on `m`, `β`, `α` and the dimension, not on `g` or `δ`. For a Lipschitz datum and
-`m = 2` the seminorm is of order `δ^(-(1 + α)/2)`, below the order `δ^(-(1 + α/2))` that the
-parabolic Schauder estimates at positive times allow for merely bounded data
-(`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`).
+({forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_rpow_of_holderWith`),
+so $`D^m u` is parabolically $`\alpha`-Hölder there with seminorm of order
+$`\delta^{(\beta - m - \alpha)/2}`. The constant depends only on $`m`, $`\beta`, $`\alpha` and the
+dimension, not on $`g` or $`\delta`. For a Lipschitz datum and $`m = 2` the seminorm is of order
+$`\delta^{-(1 + \alpha)/2}`, below the order $`\delta^{-(1 + \alpha/2)}` that the parabolic Schauder
+estimates at positive times allow for merely bounded data
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.PositiveTime.Basic")}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`).
 
 ## The argument
 
-The bound on `D^m u` at order `m + 1` and the mean value inequality make `D^m u(t, ·)` Lipschitz
-with constant of order `t^((β - m - 1)/2)`
-(`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_norm`). The kernel bounds
-on time differences make `D^m u(·, x)` Lipschitz on `[a, 2a]` with constant of order
-`a^((β - m)/2 - 1)`
-(`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`), and beyond
-`2a` the bound on `D^m u` itself is smaller. Interpolating each Lipschitz bound with the bound on
-the size of `D^m u` (`Real.le_mul_rpow_mul_rpow_of_le_of_le`) gives the Hölder bound, in space
-with the exponent `α` and in time with the exponent `α / 2`.
+The bound on $`D^m u` at order $`m + 1` and the mean value inequality make $`D^m u(t, \cdot)`
+Lipschitz with constant of order $`t^{(\beta - m - 1)/2}`
+({name}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_norm`). The kernel
+bounds on time differences make $`D^m u(\cdot, x)` Lipschitz on $`[a, 2a]` with constant of order
+$`a^{(\beta - m)/2 - 1}`
+({name}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`), and beyond
+$`2a` the bound on $`D^m u` itself is smaller. Interpolating each Lipschitz bound with the bound on
+the size of $`D^m u` ({name}`Real.le_mul_rpow_mul_rpow_of_le_of_le`) gives the Hölder bound, in
+space with the exponent $`\alpha` and in time with the exponent $`\alpha / 2`.
 
 ## References
 
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser,
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser,
   1995, Chapter 3 (the heat semigroup on Hölder spaces and its smoothing estimates).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964,
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964,
   Chapter 1 (bounds on the derivatives of the fundamental solution).
 -/
 
@@ -57,8 +64,8 @@ open scoped Convolution NNReal
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- For `β ≤ m`, the increments of `D^m (K_t ⋆ g)` between times `t ≥ s` and arbitrary points are
-at most `C H s^((β - m)/2)`, by the bound on each term. -/
+/-- For $`\beta \le m`, the increments of $`D^m (K_t \star g)` between times $`t \ge s` and
+arbitrary points are at most $`C H s^{(\beta - m)/2}`, by the bound on each term. -/
 private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le {m : ℕ} (hm : m ≠ 0)
     {β : ℝ≥0} (hβ : (β : ℝ) ≤ m) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H β g →
@@ -77,8 +84,8 @@ private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le {m : �
         add_le_add (hsup hM hH (hs.trans_le hst) x) (hsup hM hH hs y)
     _ ≤ 2 * C₀ * H * s ^ (((β : ℝ) - m) / 2) := by linarith
 
-/-- The spatial derivative `D^m (K_t ⋆ g)` of order `m ≥ 1` is Lipschitz in time on `[a, ∞)`
-with constant `C H a^((β - m)/2 - 1)`, for `β ≤ m`. -/
+/-- The spatial derivative $`D^m (K_t \star g)` of order $`m \ge 1` is Lipschitz in time on
+$`[a, \infty)` with constant $`C H a^{(\beta - m)/2 - 1}`, for $`\beta \le m`. -/
 private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_sub {m : ℕ}
     (hm : m ≠ 0) {β : ℝ≥0} (hβ : (β : ℝ) ≤ m) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H β g →
@@ -107,8 +114,8 @@ private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_sub
           · exact le_max_right _ _
           · linarith
 
-/-- The spatial increments of `D^m (K_t ⋆ g)` at a time `t ≥ δ` are at most
-`C H δ^((β - m - α)/2) ‖x - y‖^α`. -/
+/-- The spatial increments of $`D^m (K_t \star g)` at a time $`t \ge \delta` are at most
+$`C H \delta^{(\beta - m - \alpha)/2} \|x - y\|^{\alpha}`. -/
 private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_rpow_norm {m : ℕ}
     (hm : m ≠ 0) {β : ℝ≥0} (hβ : (β : ℝ) ≤ m) {α : ℝ} (hα₀ : 0 ≤ α) (hα₁ : α ≤ 1) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H β g →
@@ -139,8 +146,8 @@ private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_rpo
   exact h.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
     (rpow_le_rpow_of_nonpos hδ ht (by linarith)) (mul_nonneg hK H.coe_nonneg)) (by positivity))
 
-/-- The temporal increments of `D^m (K_t ⋆ g)` between times `δ ≤ s ≤ t` are at most
-`C H δ^((β - m - α)/2) (t - s)^(α/2)`. -/
+/-- The temporal increments of $`D^m (K_t \star g)` between times $`\delta \le s \le t` are at most
+$`C H \delta^{(\beta - m - \alpha)/2} (t - s)^{\alpha/2}`. -/
 private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_rpow_sub {m : ℕ}
     (hm : m ≠ 0) {β : ℝ≥0} (hβ : (β : ℝ) ≤ m) {α : ℝ} (hα₀ : 0 ≤ α) (hα₁ : α ≤ 1) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H β g →
@@ -169,15 +176,16 @@ private theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_rpo
   exact h.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
     (rpow_le_rpow_of_nonpos hδ hs (by linarith)) (mul_nonneg hK H.coe_nonneg)) (by positivity))
 
-/-- **Parabolic Hölder bound at positive times for the heat flow of Hölder data.** For every
-order `m ≥ 1`, every exponent `β ≤ m` and every `0 ≤ α ≤ 1` there is a constant `C`, depending
-only on `m`, `β`, `α` and the dimension, such that for every essentially bounded `g` which is
-`β`-Hölder with constant `H`, every `δ > 0`, all times `t, s ≥ δ` and all points `x, y`,
+/-- *Parabolic Hölder bound at positive times for the heat flow of Hölder data.* For every order
+$`m \ge 1`, every exponent $`\beta \le m` and every $`0 \le \alpha \le 1` there is a constant $`C`,
+depending only on {lean}`m`, {lean}`β`, {lean}`α` and the dimension, such that for every essentially
+bounded $`g` which is {lean}`β`-Hölder with constant $`H`, every $`\delta > 0`, all times
+$`t, s \ge \delta` and all points $`x, y`,
 
-`‖D^m (K_t ⋆ g)(x) - D^m (K_s ⋆ g)(y)‖ ≤ C H δ^((β - m - α)/2) (‖x - y‖ + √|t - s|)^α`.
+$`\|D^m (K_t \star g)(x) - D^m (K_s \star g)(y)\| \le C H \delta^{(\beta - m - \alpha)/2} (\|x - y\| + \sqrt{|t - s|})^{\alpha}`.
 
-So on the slab `t ≥ δ` the derivative `D^m u` of the heat flow `u(t, ·) = K_t ⋆ g` is
-parabolically `α`-Hölder with seminorm of order `δ^((β - m - α)/2)`. -/
+So on the slab $`t \ge \delta` the derivative $`D^m u` of the heat flow $`u(t, \cdot) = K_t \star g`
+is parabolically {lean}`α`-Hölder with seminorm of order $`\delta^{(\beta - m - \alpha)/2}`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_rpow_of_holderWith {m : ℕ}
     (hm : m ≠ 0) {β : ℝ≥0} (hβ : (β : ℝ) ≤ m) {α : ℝ} (hα₀ : 0 ≤ α) (hα₁ : α ≤ 1) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H β g →

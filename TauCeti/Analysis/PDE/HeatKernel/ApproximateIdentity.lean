@@ -10,45 +10,52 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import TauCeti.Analysis.PDE.HeatKernel.Basic
 import TauCeti.Analysis.Convolution.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat kernel is an approximate identity
 
-For a bounded measurable function `g` on a finite-dimensional real inner product space `E`, the
-function `u(t, x) = (K_t ⋆ g)(x)`, where `K_t` is the heat kernel, is the candidate solution of the
-Cauchy problem `∂ₜu = Δu`, `u(0, ·) = g`. This file proves that `u` attains its initial datum:
+For a bounded measurable function $`g` on a finite-dimensional real inner product space $`E`, the
+function $`u(t, x) = (K_t \star g)(x)`, where $`K_t` is the heat kernel, is the candidate solution
+of the Cauchy problem $`\partial_t u = \Delta u`, $`u(0, \cdot) = g`. This file proves that $`u`
+attains its initial datum:
 
-* the convolution is bounded by the same constant as `g` (`K_t ⋆ ·` is an `L^∞` contraction);
-* if `g` is continuous at `x₀`, then `u(t, x) → g(x₀)` as `(t, x) → (0⁺, x₀)`;
-* if `g` is bounded and uniformly continuous, then `K_t ⋆ g → g` uniformly as `t → 0⁺`.
+* the convolution is bounded by the same constant as $`g` ($`K_t \star \cdot` is an $`L^{\infty}`
+  contraction);
+* if $`g` is continuous at $`x_0`, then $`u(t, x) \to g(x_0)` as $`(t, x) \to (0^+, x_0)`;
+* if $`g` is bounded and uniformly continuous, then $`K_t \star g \to g` uniformly as $`t \to 0^+`.
 
-The heat kernel is the dilation `K_t(x) = c ^ n K_1(c • x)` with `c = 1 / √t`
-(`TauCeti.heatKernel_eq_mul_heatKernel_one_smul`), so as `t → 0⁺`
-its mass concentrates at the origin (`TauCeti.tendsto_setIntegral_compl_ball_heatKernel`). This
-follows from Mathlib's peak-function theorem
-`MeasureTheory.tendsto_integral_comp_smul_smul_of_integrable`. The three statements above then come
-from a single estimate, `TauCeti.norm_heatKernel_convolution_sub_le`, which splits the convolution
-integral into the parts near and far from the origin.
+The heat kernel is the dilation $`K_t(x) = c^n K_1(c \cdot x)` with $`c = 1 / \sqrt{t}`
+({name}`TauCeti.heatKernel_eq_mul_heatKernel_one_smul`), so as $`t \to 0^+` its mass concentrates at
+the origin ({forward}`TauCeti.tendsto_setIntegral_compl_ball_heatKernel`). This follows from
+Mathlib's peak-function theorem
+{name (scope := "Mathlib.MeasureTheory.Integral.PeakFunction")}`MeasureTheory.tendsto_integral_comp_smul_smul_of_integrable`.
+The three statements above then come from a single estimate,
+{forward}`TauCeti.norm_heatKernel_convolution_sub_le`, which splits the convolution integral into
+the parts near and far from the origin.
 
-Mathlib's `Real.tendsto_integral_gaussian_smul'` is the pointwise limit at a fixed point for an
-*integrable* datum, which it needs for Fourier inversion. The Cauchy problem instead takes bounded
-data, which need not be integrable, and needs the joint limit in `(t, x)`.
+Mathlib's {name}`Real.tendsto_integral_gaussian_smul'` is the pointwise limit at a fixed point for
+an _integrable_ datum, which it needs for Fourier inversion. The Cauchy problem instead takes
+bounded data, which need not be integrable, and needs the joint limit in $`(t, x)`.
 
 ## Main declarations
 
-* `TauCeti.tendsto_setIntegral_compl_ball_heatKernel`: the mass of `K_t` outside any ball about
-  the origin tends to zero as `t → 0⁺`.
-* `TauCeti.norm_heatKernel_convolution_le`: `‖(K_t ⋆ g)(x)‖ ≤ M` when `‖g‖ ≤ M` a.e.
-* `TauCeti.norm_heatKernel_convolution_sub_le`: the approximate-identity estimate.
-* `TauCeti.tendsto_heatKernel_convolution`: `(K_t ⋆ g)(x) → g(x₀)` as `(t, x) → (0⁺, x₀)` at a
-  point of continuity of `g`.
-* `TauCeti.tendstoUniformly_heatKernel_convolution`: `K_t ⋆ g → g` uniformly for bounded
-  uniformly continuous `g`.
+* {forward}`TauCeti.tendsto_setIntegral_compl_ball_heatKernel`: the mass of $`K_t` outside any ball
+  about the origin tends to zero as $`t \to 0^+`.
+* {forward}`TauCeti.norm_heatKernel_convolution_le`: $`\|(K_t \star g)(x)\| \le M` when
+  $`\|g\| \le M` a.e.
+* {forward}`TauCeti.norm_heatKernel_convolution_sub_le`: the approximate-identity estimate.
+* {forward}`TauCeti.tendsto_heatKernel_convolution`: $`(K_t \star g)(x) \to g(x_0)` as
+  $`(t, x) \to (0^+, x_0)` at a point of continuity of $`g`.
+* {forward}`TauCeti.tendstoUniformly_heatKernel_convolution`: $`K_t \star g \to g` uniformly for
+  bounded uniformly continuous $`g`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.3.1, Theorem 1.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter I,
+* L. C. Evans, _Partial Differential Equations_, Section 2.3.1, Theorem 1.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter I,
   Section 1 (approximate identities).
 -/
 
@@ -64,9 +71,9 @@ open scoped BoundedContinuousFunction Convolution
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- At unit time the heat kernel decays faster than any power: `‖x‖ ^ k K_1(x) → 0` as
-`‖x‖ → ∞` for every `k`. For `k = dim E` this is the decay hypothesis of Mathlib's peak-function
-theorem. -/
+/-- At unit time the heat kernel decays faster than any power: $`\|x\|^k K_1(x) \to 0` as
+$`\|x\| \to \infty` for every {lean}`k`. For $`k = \dim E` this is the decay hypothesis of Mathlib's
+peak-function theorem. -/
 theorem tendsto_norm_pow_mul_heatKernel_one (k : ℕ) :
     Tendsto (fun x : E => ‖x‖ ^ k * heatKernel 1 x) (Bornology.cobounded E) (𝓝 0) := by
   have hnorm := (tendsto_norm_cobounded_atTop (E := E)).mono_right atTop_le_cocompact
@@ -79,7 +86,7 @@ theorem tendsto_norm_pow_mul_heatKernel_one (k : ℕ) :
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Concentration of the heat kernel.** As `t → 0⁺`, the mass of `K_t` outside any ball about
+/-- *Concentration of the heat kernel.* As $`t \to 0^+`, the mass of $`K_t` outside any ball about
 the origin tends to zero. -/
 theorem tendsto_setIntegral_compl_ball_heatKernel {r : ℝ} (hr : 0 < r) :
     Tendsto (fun t => ∫ z in (ball (0 : E) r)ᶜ, heatKernel t z) (𝓝[>] 0) (𝓝 0) := by
@@ -111,8 +118,8 @@ theorem tendsto_setIntegral_compl_ball_heatKernel {r : ℝ} (hr : 0 < r) :
   dsimp only
   rw [setIntegral_compl measurableSet_ball (integrable_heatKernel ht), integral_heatKernel ht]
 
-/-- **The heat semigroup is an `L^∞` contraction.** If `‖g‖ ≤ M` almost everywhere, then
-`‖(K_t ⋆ g)(x)‖ ≤ M` for every `t > 0` and every `x`. -/
+/-- *The heat semigroup is an $`L^{\infty}` contraction.* If $`\|g\| \le M` almost everywhere, then
+$`\|(K_t \star g)(x)\| \le M` for every $`t > 0` and every {lean}`x`. -/
 theorem norm_heatKernel_convolution_le {t : ℝ} (ht : 0 < t) {g : E → F} {M : ℝ}
     (hM : ∀ᵐ y, ‖g y‖ ≤ M) (x : E) : ‖(heatKernel t ⋆ g) x‖ ≤ M := by
   simpa only [convolution_def, ContinuousLinearMap.lsmul_apply,
@@ -120,9 +127,10 @@ theorem norm_heatKernel_convolution_le {t : ℝ} (ht : 0 < t) {g : E → F} {M :
     norm_integral_kernel_smul_sub_le (integrable_heatKernel ht)
       ((quasiMeasurePreserving_sub_left_of_right_invariant volume x).ae hM)
 
-/-- **The approximate-identity estimate for the heat kernel.** Let `‖g‖ ≤ M` almost everywhere,
-and suppose `‖g(x - z) - a‖ ≤ ε` for all `z` in the ball of radius `r` about the origin. Then
-`‖(K_t ⋆ g)(x) - a‖ ≤ ε + (M + ‖a‖) ∫_{‖z‖ ≥ r} K_t(z) dz`. -/
+/-- *The approximate-identity estimate for the heat kernel.* Let $`\|g\| \le M` almost everywhere,
+and suppose $`\|g(x - z) - a\| \le \varepsilon` for all $`z` in the ball of radius {lean}`r` about
+the origin. Then
+$`\|(K_t \star g)(x) - a\| \le \varepsilon + (M + \|a\|) \int_{\|z\| \ge r} K_t(z) \, dz`. -/
 theorem norm_heatKernel_convolution_sub_le [CompleteSpace F] {t : ℝ} (ht : 0 < t) {g : E → F}
     (hg : AEStronglyMeasurable g) {M : ℝ} (hM : ∀ᵐ y, ‖g y‖ ≤ M) (x : E) (a : F) {r ε : ℝ}
     (hε₀ : 0 ≤ ε) (hε : ∀ z ∈ ball (0 : E) r, ‖g (x - z) - a‖ ≤ ε) :
@@ -159,9 +167,10 @@ theorem norm_heatKernel_convolution_sub_le [CompleteSpace F] {t : ℝ} (ht : 0 <
       integral_const_mul, integral_heatKernel ht, mul_one,
       integral_indicator measurableSet_ball.compl]
 
-/-- **The initial condition of the heat equation.** Let `g` be measurable and essentially bounded,
-and continuous at `x₀`. Then `(K_t ⋆ g)(x) → g(x₀)` as `(t, x) → (0⁺, x₀)`: the function
-`u(t, x) = (K_t ⋆ g)(x)` attains the initial datum `g` at `x₀`. -/
+/-- *The initial condition of the heat equation.* Let {lean}`g` be measurable and essentially
+bounded, and continuous at {lean}`x₀`. Then $`(K_t \star g)(x) \to g(x_0)` as
+$`(t, x) \to (0^+, x_0)`: the function $`u(t, x) = (K_t \star g)(x)` attains the initial datum
+{lean}`g` at {lean}`x₀`. -/
 theorem tendsto_heatKernel_convolution [CompleteSpace F] {g : E → F}
     (hg : AEStronglyMeasurable g) {M : ℝ} (hM : ∀ᵐ y, ‖g y‖ ≤ M) {x₀ : E}
     (hx₀ : ContinuousAt g x₀) :
@@ -185,8 +194,8 @@ theorem tendsto_heatKernel_convolution [CompleteSpace F] {g : E → F}
         exact norm_sub_le _ _
     _ < δ := by linarith
 
-/-- **Uniform convergence to the initial datum.** For a bounded uniformly continuous `g`,
-`K_t ⋆ g → g` uniformly on `E` as `t → 0⁺`. -/
+/-- *Uniform convergence to the initial datum.* For a bounded uniformly continuous {lean}`g`,
+$`K_t \star g \to g` uniformly on {lean}`E` as $`t \to 0^+`. -/
 theorem tendstoUniformly_heatKernel_convolution [CompleteSpace F] (g : E →ᵇ F)
     (hg : UniformContinuous g) :
     TendstoUniformly (fun t => heatKernel t ⋆ ⇑g) g (𝓝[>] 0) := by

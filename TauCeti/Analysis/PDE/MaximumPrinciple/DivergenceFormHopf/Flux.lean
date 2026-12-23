@@ -20,51 +20,59 @@ import TauCeti.Analysis.Calculus.Rademacher
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Analysis.SpecialFunctions.Exp.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf's boundary-point lemma with a flux term inside the divergence
 
-Let `B = ball y R` be a ball in an open set `Ω ⊆ ℝ^{n+1}` and let `x₀` lie on its bounding sphere.
-This file proves Hopf's boundary-point lemma for weak supersolutions of
+Let $`B = \operatorname{ball}(y, R)` be a ball in an open set $`\Omega \subseteq \mathbb{R}^{n+1}`
+and let $`x_0` lie on its bounding sphere. This file proves Hopf's boundary-point lemma for weak
+supersolutions of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + βⁱ ∂ᵢu + c u ≥ 0`,
+$`-\partial_i(a^{ij} \partial_j u + e^i u) + \beta^i \partial_i u + c u \ge 0`,
 
-with `a` uniformly elliptic and Hölder on the closed ball, a Hölder flux coefficient `e`, a drift
-`β ∈ L^q` and a zeroth-order coefficient `c ∈ L^{q/2}` in the Morrey space `L^{1, n + γ}`,
-`q > max(2, n + 1)`, under the weak sign condition `-∂ᵢeⁱ + c ≥ 0`: a supersolution that is
-continuous on the closed ball with a strict minimum `g x₀ ≤ 0` at `x₀` leaves `x₀` at a positive
-linear rate along the inward normal
-(`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_add_setIntegral_flux_nonneg`). This is
-Rosales's Theorem 4.1 on a ball, including his first-order term `bⁱ u` inside the divergence; the
-case `e = 0` is `TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_memLp`.
+with $`a` uniformly elliptic and Hölder on the closed ball, a Hölder flux coefficient $`e`, a drift
+$`\beta \in L^q` and a zeroth-order coefficient $`c \in L^{q/2}` in the Morrey space
+$`L^{1, n + \gamma}`, $`q > \max(2, n + 1)`, under the weak sign condition
+$`-\partial_i e^i + c \ge 0`: a supersolution that is continuous on the closed ball with a strict
+minimum $`g x_0 \le 0` at $`x_0` leaves $`x_0` at a positive linear rate along the inward normal
+({forward}`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_add_setIntegral_flux_nonneg`).
+This is Rosales's Theorem 4.1 on a ball, including his first-order term $`b^i u` inside the
+divergence; the case $`e = 0` is
+{name}`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_memLp`.
 
 ## The argument
 
 The flux term is absorbed into the principal part by a change of unknown.
 
-* **The weight.** Let `h ∈ H¹₀(B)` solve `-∂ᵢ(aⁱʲ ∂ⱼh) = -div e`. By the global Schauder estimate
-  on the ball, `∇h` agrees with a field `G` that is Hölder and bounded on the closed ball, and `h`
-  with a function `H` that is Lipschitz there. The field `σ = e - a G` is bounded with weak
-  divergence zero, so `∫_B w ⟪σ, ∇φ⟫ + ∫_B ⟪σ, ∇w⟫ φ = 0` for `w ∈ H¹(B)` and `φ ∈ H¹₀(B)`
-  (in the namespace `TauCeti.W1p`,
-  `setIntegral_value_mul_inner_gradient_add_setIntegral_inner_gradient_mul_value_eq_zero`).
-* **The change of unknown.** With `s₀ = g x₀`, the function `v = e^H (u - s₀)` lies in `H¹(B)`
-  (`TauCeti.W1p.exists_value_gradient_ae_eq_mul_of_lipschitzOnWith`), and
-  `a ∇u + e (u - s₀) = e^{-H} a ∇v + σ (u - s₀)`. Using the sign condition for the shift by
-  `s₀ ≤ 0` and the divergence identity for the `σ` terms, `v ≥ 0` is a weak supersolution of
-  `-∂ᵢ(e^{-H} aⁱʲ ∂ⱼv) + e^{-H} (β - σ)ⁱ ∂ᵢv + c' v ≥ 0` with
-  `c' = (e^{-H} (c - ⟪β - σ, G⟫))⁺`, which has no flux term, a drift in `L^q` and a nonnegative
-  zeroth-order coefficient in `L^{q/2}` and in a Morrey space, since `L^q` lies in
-  `L^{1, n + 1 - (n + 1)/q}`.
-* **Hopf's lemma for `v`.** The lemma without flux term applies to `v`, whose minimum `0` is
-  attained at `x₀`, and `g - s₀ = e^{-H} v` inherits the linear growth.
+* *The weight.* Let $`h \in H^1_0(B)` solve
+  $`-\partial_i(a^{ij} \partial_j h) = -\operatorname{div} e`. By the global Schauder estimate on
+  the ball, $`\nabla h` agrees with a field $`G` that is Hölder and bounded on the closed ball, and
+  $`h` with a function $`H` that is Lipschitz there. The field $`\sigma = e - a G` is bounded with
+  weak divergence zero, so
+  $`\int_B w \langle \sigma, \nabla \varphi \rangle + \int_B \langle \sigma, \nabla w \rangle \varphi = 0`
+  for $`w \in H^1(B)` and $`\varphi \in H^1_0(B)` (in the namespace {name}`TauCeti.W1p`,
+  {name (full := TauCeti.W1p.setIntegral_value_mul_inner_gradient_add_setIntegral_inner_gradient_mul_value_eq_zero)}`setIntegral_value_mul_inner_gradient_add_setIntegral_inner_gradient_mul_value_eq_zero`).
+* *The change of unknown.* With $`s_0 = g x_0`, the function $`v = e^H (u - s_0)` lies in $`H^1(B)`
+  ({name}`TauCeti.W1p.exists_value_gradient_ae_eq_mul_of_lipschitzOnWith`), and
+  $`a \nabla u + e (u - s_0) = e^{-H} a \nabla v + \sigma (u - s_0)`. Using the sign condition for
+  the shift by $`s_0 \le 0` and the divergence identity for the $`\sigma` terms, $`v \ge 0` is a
+  weak supersolution of
+  $`-\partial_i(e^{-H} a^{ij} \partial_j v) + e^{-H} (\beta - \sigma)^i \partial_i v + c' v \ge 0`
+  with $`c' = (e^{-H} (c - \langle \beta - \sigma, G \rangle))^+`, which has no flux term, a drift
+  in $`L^q` and a nonnegative zeroth-order coefficient in $`L^{q/2}` and in a Morrey space, since
+  $`L^q` lies in $`L^{1, n + 1 - (n + 1)/q}`.
+* *Hopf's lemma for $`v`.* The lemma without flux term applies to $`v`, whose minimum $`0` is
+  attained at $`x_0`, and $`g - s_0 = e^{-H} v` inherits the linear growth.
 
 ## References
 
-* L. Rosales, *Generalizing Hopf's boundary point lemma*, Canad. Math. Bull. **62** (2019),
+* L. Rosales, _Generalizing Hopf's boundary point lemma_, Canad. Math. Bull. *62* (2019),
   arXiv:1806.07003, Theorem 4.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.1 (the sign condition `(8.8)`) and Theorem 8.33 (the global `C^{1,α}` estimate).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.1 (the sign condition $`(8.8)`) and Theorem 8.33 (the global $`C^{1,\alpha}` estimate).
 -/
 
 public section
@@ -83,12 +91,17 @@ section ChangeOfUnknown
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {U : Opens (EuclideanSpace ℝ ι)}
 
-/-- **The change of unknown `v = e^H (u - s₀)`.** Let `σ = e - a G`, in the sense
-`⟪σ, η⟫ = ⟪e, η⟫ - ⟨η, a G⟩`, and suppose that `∫ (u - s₀) ⟪σ, ∇φ⟫ + ∫ ⟪σ, ∇u⟫ φ = 0`. If `u` is a
-weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + βⁱ ∂ᵢu + c u ≥ 0`, the sign condition holds, `s₀ ≤ 0`
-and `u ≥ s₀`, then `v = e^H (u - s₀)` with `∇v = e^H (∇u + (u - s₀) G)` is a weak supersolution of
-`-∂ᵢ(e^{-H} aⁱʲ ∂ⱼv) + e^{-H} (β - σ)ⁱ ∂ᵢv + c' v ≥ 0` with `c' = (e^{-H} (c - ⟪β - σ, G⟫))⁺`,
-tested against `φ`. The flux term has been absorbed into the principal part. -/
+/-- *The change of unknown $`v = e^H (u - s_0)`.* Let $`\sigma = e - a G`, in the sense
+$`\langle \sigma, \eta \rangle = \langle e, \eta \rangle - \langle \eta, a G \rangle`, and suppose
+that
+$`\int (u - s_0) \langle \sigma, \nabla \varphi \rangle + \int \langle \sigma, \nabla u \rangle \varphi = 0`.
+If {lean}`u` is a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u + e^i u) + \beta^i \partial_i u + c u \ge 0`, the sign condition
+holds, $`s_0 \le 0` and $`u \ge s_0`, then $`v = e^H (u - s_0)` with
+$`\nabla v = e^H (\nabla u + (u - s_0) G)` is a weak supersolution of
+$`-\partial_i(e^{-H} a^{ij} \partial_j v) + e^{-H} (\beta - \sigma)^i \partial_i v + c' v \ge 0`
+with $`c' = (e^{-H} (c - \langle \beta - \sigma, G \rangle))^+`, tested against {lean}`φ`. The flux
+term has been absorbed into the principal part. -/
 private theorem energyFormH1_exp_mul_nonneg {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {β e σ G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c H : EuclideanSpace ℝ ι → ℝ} {s₀ : ℝ}
     (hs₀ : s₀ ≤ 0)
@@ -170,11 +183,12 @@ variable {n : ℕ}
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The weight of the change of unknown.** For coefficients `a`, uniformly elliptic and Hölder on
-`closedBall y R`, and a Hölder field `e` there, the solution `h ∈ H¹₀(B)` of
-`-∂ᵢ(aⁱʲ ∂ⱼh) = -div e` on `B = ball y R` has a gradient `G` that is continuous and bounded on the
-closed ball, by the global Schauder estimate, and a representative `H` that is Lipschitz on the
-closed ball. So `a ∇H - e` is a bounded field of weak divergence zero on `B`. -/
+/-- *The weight of the change of unknown.* For coefficients {lean}`a`, uniformly elliptic and Hölder
+on {lean}`closedBall y R`, and a Hölder field {lean}`e` there, the solution $`h \in H^1_0(B)` of
+$`-\partial_i(a^{ij} \partial_j h) = -\operatorname{div} e` on $`B = \operatorname{ball}(y, R)` has
+a gradient $`G` that is continuous and bounded on the closed ball, by the global Schauder estimate,
+and a representative $`H` that is Lipschitz on the closed ball. So $`a \nabla H - e` is a bounded
+field of weak divergence zero on $`B`. -/
 private theorem exists_lipschitzOnWith_forall_setIntegral_matrixBilinearForm_eq
     {a : 𝔼 → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {e : 𝔼 → 𝔼} {y : 𝔼} {R lam Lam : ℝ}
     {α Ka Ke : ℝ≥0} (hα : 0 < α) (hR : 0 < R)
@@ -254,11 +268,12 @@ private theorem exists_lipschitzOnWith_forall_setIntegral_matrixBilinearForm_eq
   filter_upwards [hGae] with x hx
   simp [energyIntegrand_apply, jetField_apply, hx]
 
-/-- **The zeroth-order coefficient of the transformed equation.** On `B = ball y R`, let `|w| ≤ W`,
-let `G` be bounded by `MG`, let `b ∈ L^q(B)` with `n + 1 < q`, and let `c ∈ L^{q/2}(B)` lie in the
-Morrey space `L^{1, n + γ}(B)` for some `γ > 0`. Then `(w (c - ⟪b, G⟫))⁺` lies in `L^{q/2}(B)` and
-in the Morrey space `L^{1, n + γ'}(B)` for some `γ' > 0`, since `L^q(B)` lies in
-`L^{1, n + 1 - (n + 1)/q}(B)`. -/
+/-- *The zeroth-order coefficient of the transformed equation.* On $`B = \operatorname{ball}(y, R)`,
+let $`|w| \le W`, let {lean}`G` be bounded by {lean}`MG`, let $`b \in L^q(B)` with $`n + 1 < q`, and
+let $`c \in L^{q/2}(B)` lie in the Morrey space $`L^{1, n + \gamma}(B)` for some $`\gamma > 0`. Then
+$`(w (c - \langle b, G \rangle))^+` lies in $`L^{q/2}(B)` and in the Morrey space
+$`L^{1, n + \gamma'}(B)` for some $`\gamma' > 0`, since $`L^q(B)` lies in
+$`L^{1, n + 1 - (n + 1)/q}(B)`. -/
 private theorem exists_pos_memLp_and_morreyNormPow_max_mul_sub_inner_ne_top {w c : 𝔼 → ℝ}
     {b G : 𝔼 → 𝔼} {y : 𝔼} {R W MG : ℝ} {γ : ℝ≥0} {q : ℝ≥0∞} (hR : 0 < R)
     (hqn : (n : ℝ) + 1 < q.toReal) (hwm : AEStronglyMeasurable w (volume.restrict (ball y R)))
@@ -345,10 +360,13 @@ private theorem exists_pos_memLp_and_morreyNormPow_max_mul_sub_inner_ne_top {w c
   simp only [div_one, ENNReal.rpow_one] at h
   exact ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hM1, hM2⟩) h
 
-/-- **The divergence-free field.** Let `a`, `e` and `G` be continuous on `closedBall y R`, with
-`∫_B ⟨∇ψ, a G⟩ = ∫_B ⟪e, ∇ψ⟫` for every `ψ ∈ H¹₀(B)` on `B = ball y R`. Then `e` and the field
-`σ = e - a G`, in the sense `⟪σ, η⟫ = ⟪e, η⟫ - ⟨η, a G⟩`, are bounded on `B`, and `σ` is of weak
-divergence zero. -/
+/-- *The divergence-free field.* Let {lean}`a`, {lean}`e` and {lean}`G` be continuous on
+{lean}`closedBall y R`, with
+$`\int_B \langle \nabla \psi, a G \rangle = \int_B \langle e, \nabla \psi \rangle` for every
+$`\psi \in H^1_0(B)` on $`B = \operatorname{ball}(y, R)`. Then {lean}`e` and the field
+$`\sigma = e - a G`, in the sense
+$`\langle \sigma, \eta \rangle = \langle e, \eta \rangle - \langle \eta, a G \rangle`, are bounded
+on $`B`, and $`\sigma` is of weak divergence zero. -/
 private theorem exists_memLp_top_forall_setIntegral_inner_gradient_eq_zero
     {a : 𝔼 → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {e G : 𝔼 → 𝔼} {y : 𝔼} {R : ℝ}
     (ha : ContinuousOn (fun x => matrixBilinearForm (a x)) (closedBall y R))
@@ -396,13 +414,16 @@ private theorem exists_memLp_top_forall_setIntegral_inner_gradient_eq_zero
   rw [integral_sub h1 h2, sub_eq_self] at h3
   exact h3
 
-/-- **The supersolution property of `v`.** On an open set `U` of finite measure, let `u ∈ H¹(U)`
-be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + βⁱ ∂ᵢu + c u ≥ 0` with bounded `a`, `e` and `u`,
-`β ∈ L^q(U)` and `c ∈ L^{q/2}(U)`, `q > max(2, n + 1)`, under the weak sign condition
-`-∂ᵢeⁱ + c ≥ 0`. Let `σ = e - a G` be bounded of weak divergence zero, let `s₀ ≤ 0` with
-`u ≥ s₀`, let `w = u - s₀` and let `v = e^H w` with `∇ e^H = e^H G`. Then `v` is a weak
-supersolution of `-∂ᵢ(e^{-H} aⁱʲ ∂ⱼv) + e^{-H} (β - σ)ⁱ ∂ᵢv + c' v ≥ 0` with
-`c' = (e^{-H} (c - ⟪β - σ, G⟫))⁺`. -/
+/-- *The supersolution property of {lean}`v`.* On an open set {lean}`U` of finite measure, let
+$`u \in H^1(U)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u + e^i u) + \beta^i \partial_i u + c u \ge 0` with bounded
+{lean}`a`, {lean}`e` and {lean}`u`, $`\beta \in L^q(U)` and $`c \in L^{q/2}(U)`,
+$`q > \max(2, n + 1)`, under the weak sign condition $`-\partial_i e^i + c \ge 0`. Let
+$`\sigma = e - a G` be bounded of weak divergence zero, let $`s_0 \le 0` with $`u \ge s_0`, let
+$`w = u - s_0` and let $`v = e^H w` with $`\nabla e^H = e^H G`. Then {lean}`v` is a weak
+supersolution of
+$`-\partial_i(e^{-H} a^{ij} \partial_j v) + e^{-H} (\beta - \sigma)^i \partial_i v + c' v \ge 0`
+with $`c' = (e^{-H} (c - \langle \beta - \sigma, G \rangle))^+`. -/
 private theorem forall_energyFormH1_exp_mul_nonneg {U : Opens 𝔼}
     {a : 𝔼 → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {β e σ G : 𝔼 → 𝔼} {c H : 𝔼 → ℝ} {s₀ : ℝ}
     {q : ℝ≥0∞} (hfin : volume (U : Set 𝔼) ≠ ⊤) (hq2 : 2 < q) (hqn : (n : ℝ) + 1 < q.toReal)
@@ -487,7 +508,8 @@ private theorem forall_energyFormH1_exp_mul_nonneg {U : Opens 𝔼}
   · filter_upwards [hvg, hwv, hgψ] with x h1 h2 h3
     rw [h1, hwg, h2, h3, smul_add, smul_comm (W1p.value u x - s₀)]
 
-/-- A linear lower bound `ε t ≤ e^h d` with `ε, t > 0` and `h ≤ M` gives `ε e^{-M} t ≤ d`. -/
+/-- A linear lower bound $`\varepsilon t \le e^h d` with $`\varepsilon, t > 0` and $`h \le M` gives
+$`\varepsilon e^{-M} t \le d`. -/
 private theorem mul_exp_neg_mul_le_of_mul_le_exp_mul {ε t h d M : ℝ} (hε : 0 < ε) (ht : 0 < t)
     (hhM : h ≤ M) (hle : ε * t ≤ Real.exp h * d) : ε * Real.exp (-M) * t ≤ d := by
   have hd : 0 < d := pos_of_mul_pos_right ((mul_pos hε ht).trans_le hle) (Real.exp_pos h).le
@@ -496,23 +518,30 @@ private theorem mul_exp_neg_mul_le_of_mul_le_exp_mul {ε t h d M : ℝ} (hε : 0
         (hle.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 hhM) hd.le)) (Real.exp_pos _).le
     _ = d := by rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
 
-/-- **Hopf's lemma with a flux term inside the divergence.** Let `B = ball y R ⊆ Ω ⊆ ℝⁿ⁺¹` and
-let `x₀` lie on its bounding sphere. Let `a` be uniformly elliptic on `B` with constants `λ, Λ`, not
-necessarily symmetric, and `α`-Hölder on `closedBall y R`, let the flux coefficient `e` be
-`α`-Hölder on `closedBall y R`, let the drift `β` lie in `L^q(B)` for a finite exponent
-`max(2, n + 1) < q < ∞`, and let the zeroth-order coefficient `c` lie in `L^{q/2}(B)` and in the
-Morrey space `L^{1, n + γ}(B)` for some `γ > 0`. Suppose the weak sign condition
-`∫_B c φ + ⟪e, ∇φ⟫ ≥ 0` for every nonnegative `φ ∈ H¹₀(B)`, that is `-∂ᵢeⁱ + c ≥ 0` weakly. Let
-`u ∈ H¹(Ω)` be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + βⁱ ∂ᵢu + c u ≥ 0`, in the sense
-that `energyFormH1 a β c u φ + ∫_Ω u ⟪e, ∇φ⟫ ≥ 0` for every nonnegative `φ ∈ H¹₀(Ω)`, equal almost
-everywhere on `B` to a function `g` continuous on `closedBall y R` with `g x₀ < g x` for every
-`x ∈ B` and `g x₀ ≤ 0`. Then, with `ν = (x₀ - y) / R` the outer unit normal of `B` at `x₀`,
-`ε t ≤ g (x₀ - t ν) - g x₀` for some `ε > 0` and all small `t > 0`.
+/-- *Hopf's lemma with a flux term inside the divergence.* Let
+$`B = \operatorname{ball}(y, R) \subseteq \Omega \subseteq \mathbb{R}^{n+1}` and let {lean}`x₀` lie
+on its bounding sphere. Let {lean}`a` be uniformly elliptic on $`B` with constants
+$`\lambda, \Lambda`, not necessarily symmetric, and {lean}`α`-Hölder on {lean}`closedBall y R`, let
+the flux coefficient {lean}`e` be {lean}`α`-Hölder on {lean}`closedBall y R`, let the drift
+{lean}`β` lie in $`L^q(B)` for a finite exponent $`\max(2, n + 1) < q < \infty`, and let the
+zeroth-order coefficient {lean}`c` lie in $`L^{q/2}(B)` and in the Morrey space
+$`L^{1, n + \gamma}(B)` for some $`\gamma > 0`. Suppose the weak sign condition
+$`\int_B c \varphi + \langle e, \nabla \varphi \rangle \ge 0` for every nonnegative
+$`\varphi \in H^1_0(B)`, that is $`-\partial_i e^i + c \ge 0` weakly. Let $`u \in H^1(\Omega)` be a
+weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u + e^i u) + \beta^i \partial_i u + c u \ge 0`, in the sense that
+$`\operatorname{energyFormH1}(a, \beta, c, u, \varphi) + \int_\Omega u \langle e, \nabla \varphi \rangle \ge 0`
+for every nonnegative $`\varphi \in H^1_0(\Omega)`, equal almost everywhere on $`B` to a function
+{lean}`g` continuous on {lean}`closedBall y R` with $`g x_0 < g x` for every $`x \in B` and
+{lean}`g x₀ ≤ 0`. Then, with $`\nu = (x_0 - y) / R` the outer unit normal of $`B` at {lean}`x₀`,
+$`\varepsilon t \le g(x_0 - t \nu) - g(x_0)` for some $`\varepsilon > 0` and all small $`t > 0`.
 
-In Rosales's sign convention, whose operator is `∂ᵢ(aⁱʲ ∂ⱼu + bⁱ u) + cⁱ ∂ᵢu + d u`, the
-coefficients here are `e = b`, `β = -c` and `c = -d`, and the sign condition is his weak
-non-positivity of `(b, d)`; this is his Theorem 4.1 for a ball, without the symmetry of `a` at the
-boundary point, except that `q > 2` is also required, which matters only in dimension one. -/
+In Rosales's sign convention, whose operator is
+$`\partial_i(a^{ij} \partial_j u + b^i u) + c^i \partial_i u + d u`, the coefficients here are
+$`e = b`, $`\beta = -c` and $`c = -d`, and the sign condition is his weak non-positivity of
+$`(b, d)`; this is his Theorem 4.1 for a ball, without the symmetry of {lean}`a` at the boundary
+point, except that $`q > 2` is also required, which matters only in dimension one.
+-/
 theorem exists_pos_mul_le_sub_of_forall_energyFormH1_add_setIntegral_flux_nonneg {Ω : Opens 𝔼}
     {u : W1p volume Ω 2} {a : 𝔼 → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {β e : 𝔼 → 𝔼}
     {c g : 𝔼 → ℝ} {y x₀ : 𝔼} {R lam Lam : ℝ} {α γ Ka Ke : ℝ≥0} {q : ℝ≥0∞} (hα : 0 < α)

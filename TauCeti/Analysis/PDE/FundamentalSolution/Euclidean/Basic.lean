@@ -12,47 +12,55 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newtonian kernel away from dimension two
 
-For `n = 1` and `3 ≤ n`, this file defines the Newtonian kernel for the negative Laplacian on
-`EuclideanSpace ℝ (Fin n)`:
+For $`n = 1` and $`3 \le n`, this file defines the Newtonian kernel for the negative Laplacian on
+{forward_lean}`EuclideanSpace ℝ (Fin n)`:
 
-`Gₙ(x) = (n (n - 2) ωₙ)⁻¹ ‖x‖²⁻ⁿ`,
+$`G_n(x) = (n (n - 2) \omega_n)^{-1} \|x\|^{2-n}`,
 
-where `ωₙ` is the volume of the Euclidean unit ball.  It proves the full Fréchet derivative
-formula and the pointwise equation `Δ Gₙ = 0` away from the pole, together with translated
-versions for a pole at an arbitrary point.  Although `Gₙ` is harmonic away from the origin, it
-has no harmonic extension across it: it tends to `+∞` there for `n ≥ 3`, and it is not
-differentiable there for `n = 1`.  The dimension-one specialization is `-|x| / 2` and
-the dimension-three specialization recovers the classical kernel `1 / (4π‖x‖)`.  The planar
-kernel is the logarithmic one, `TauCeti.planarNewtonianKernel`.
+where $`\omega_n` is the volume of the Euclidean unit ball. It proves the full Fréchet derivative
+formula and the pointwise equation $`\Delta G_n = 0` away from the pole, together with translated
+versions for a pole at an arbitrary point. Although $`G_n` is harmonic away from the origin, it has
+no harmonic extension across it: it tends to $`+\infty` there for $`n \ge 3`, and it is not
+differentiable there for $`n = 1`. The dimension-one specialization is $`-|x| / 2` and the
+dimension-three specialization recovers the classical kernel $`1 / (4\pi\|x\|)`. The planar kernel
+is the logarithmic one,
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic")}`TauCeti.planarNewtonianKernel`.
 
-The normalization and formulas follow Evans, *Partial Differential Equations*, Section 2.2.
-The distributional identity `-Δ Gₙ = δ₀` is proved from the derivative formula here in
-`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian`.
+The normalization and formulas follow Evans, _Partial Differential Equations_, Section 2.2.
+The distributional identity $`-\Delta G_n = \delta_0` is proved from the derivative formula here in
+{module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian`.
 
 ## Main declarations
 
-* `TauCeti.newtonianKernel`: the normalized kernel in dimension `n = 1` or `n ≥ 3`.
-* `TauCeti.continuous_newtonianKernel_of_le_two`: for `n ≤ 2` the kernel is continuous.
-* `TauCeti.hasFDerivAt_newtonianKernel`: its derivative away from the origin.
-* `TauCeti.newtonianKernel_nonneg`, `TauCeti.inv_mul_measureReal_ball_pos`: the signs of the
-  kernel and of its normalizing coefficient for `n ≥ 3`.
-* `TauCeti.tendsto_newtonianKernel_nhdsNE_zero_atTop`,
-  `TauCeti.tendsto_newtonianKernel_cocompact`: for `n ≥ 3` the kernel tends to `+∞` at its pole
-  and to `0` at infinity.
-* `TauCeti.rpow_mul_newtonianKernel_inv_smul`: the kernel is homogeneous of degree `2 - n`.
-* `TauCeti.newtonianKernel_smul_sub_le`: along a ray, the kernel with a pole of smaller norm
-  decreases.
-* `TauCeti.norm_fderiv_newtonianKernel`: the `‖x‖ ^ (1 - n)` operator norm of that derivative.
-* `TauCeti.laplacian_newtonianKernel`: the pointwise equation `Δ Gₙ = 0` away from the origin.
-* `TauCeti.not_harmonicAt_zero_of_eventuallyEq_newtonianKernel`: the pole is not removable; no
-  function harmonic at the origin agrees with `Gₙ` on a punctured neighbourhood of it.
-* `TauCeti.harmonicAt_newtonianKernel_sub`: harmonicity of the kernel with a translated pole.
-* `TauCeti.newtonianKernel_one`, `TauCeti.newtonianKernel_three`: the familiar one- and
-  three-dimensional formulas.
+* {forward}`TauCeti.newtonianKernel`: the normalized kernel in dimension $`n = 1` or $`n \ge 3`.
+* {forward}`TauCeti.continuous_newtonianKernel_of_le_two`: for $`n \le 2` the kernel is continuous.
+* {forward}`TauCeti.hasFDerivAt_newtonianKernel`: its derivative away from the origin.
+* {forward}`TauCeti.newtonianKernel_nonneg`, {forward}`TauCeti.inv_mul_measureReal_ball_pos`: the
+  signs of the kernel and of its normalizing coefficient for $`n \ge 3`.
+* {forward}`TauCeti.tendsto_newtonianKernel_nhdsNE_zero_atTop`,
+  {forward}`TauCeti.tendsto_newtonianKernel_cocompact`: for $`n \ge 3` the kernel tends to
+  $`+\infty` at its pole and to $`0` at infinity.
+* {forward}`TauCeti.rpow_mul_newtonianKernel_inv_smul`: the kernel is homogeneous of degree
+  $`2 - n`.
+* {forward}`TauCeti.newtonianKernel_smul_sub_le`: along a ray, the kernel with a pole of smaller
+  norm decreases.
+* {forward}`TauCeti.norm_fderiv_newtonianKernel`: the $`\|x\|^{1 - n}` operator norm of that
+  derivative.
+* {forward}`TauCeti.laplacian_newtonianKernel`: the pointwise equation $`\Delta G_n = 0` away from
+  the origin.
+* {forward}`TauCeti.not_harmonicAt_zero_of_eventuallyEq_newtonianKernel`: the pole is not removable;
+  no function harmonic at the origin agrees with $`G_n` on a punctured neighbourhood of it.
+* {forward}`TauCeti.harmonicAt_newtonianKernel_sub`: harmonicity of the kernel with a translated
+  pole.
+* {forward}`TauCeti.newtonianKernel_one`, {forward}`TauCeti.newtonianKernel_three`: the familiar
+  one- and three-dimensional formulas.
 -/
 
 public section
@@ -65,20 +73,20 @@ open Filter InnerProductSpace Laplacian MeasureTheory Metric Topology
 
 open scoped RealInnerProductSpace
 
-/-- The Newtonian kernel for the negative Laplacian on `ℝⁿ`.
+/-- The Newtonian kernel for the negative Laplacian on $`\mathbb{R}^n`.
 
-For `n = 1` and `3 ≤ n`, this normalization is the fundamental solution.  For `3 ≤ n` the
-exponent `2 - n` is negative, and Lean's convention for a negative real power of zero makes the
+For $`n = 1` and $`3 \le n`, this normalization is the fundamental solution.  For $`3 \le n` the
+exponent $`2 - n` is negative, and Lean's convention for a negative real power of zero makes the
 kernel take the value zero at the pole.  In dimensions zero and two the normalizing constant is
-`0⁻¹ = 0`, so the kernel vanishes identically.  Results that need a particular dimensional
+$`0^{-1} = 0`, so the kernel vanishes identically.  Results that need a particular dimensional
 regime state it as a hypothesis rather than carrying it in the definition. -/
 def newtonianKernel (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ((n : ℝ) * ((n : ℝ) - 2) *
       volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
     ‖x‖ ^ (2 - (n : ℝ))
 
-/-- The defining formula for the Newtonian kernel.  The body of `TauCeti.newtonianKernel` is not
-`@[expose]`d, so this is the form in which other modules reach the definition. -/
+/-- The defining formula for the Newtonian kernel. The body of {name}`TauCeti.newtonianKernel` is
+not {attr}`@[expose]`d, so this is the form in which other modules reach the definition. -/
 theorem newtonianKernel_def (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) :
     newtonianKernel n x =
       ((n : ℝ) * ((n : ℝ) - 2) *
@@ -92,7 +100,7 @@ theorem measurable_newtonianKernel (n : ℕ) : Measurable (newtonianKernel n) :=
   rw [funext (newtonianKernel_def n)]
   fun_prop
 
-/-- For `n ≤ 2` the exponent `2 - n` is nonnegative, so the Newtonian kernel is continuous. -/
+/-- For $`n \le 2` the exponent $`2 - n` is nonnegative, so the Newtonian kernel is continuous. -/
 theorem continuous_newtonianKernel_of_le_two {n : ℕ} (hn : n ≤ 2) :
     Continuous (newtonianKernel n) := by
   have hn2 : (n : ℝ) ≤ 2 := by exact_mod_cast hn
@@ -110,14 +118,14 @@ theorem newtonianKernel_zero (n : ℕ) :
       exact sub_ne_zero.mpr (by exact_mod_cast hn.symm)
     simp [newtonianKernel, Real.zero_rpow hexp]
 
-/-- In dimension two the normalizing constant of the Newtonian kernel is `0⁻¹ = 0`, so the totalized
-kernel `TauCeti.newtonianKernel 2` is the zero function. -/
+/-- In dimension two the normalizing constant of the Newtonian kernel is $`0^{-1} = 0`, so the
+totalized kernel {lean}`TauCeti.newtonianKernel 2` is the zero function. -/
 @[simp]
 theorem newtonianKernel_two : newtonianKernel 2 = 0 :=
   funext fun y ↦ by simp [newtonianKernel_def]
 
 /-- In dimension zero the Euclidean space is a single point, the pole, so the totalized kernel
-`TauCeti.newtonianKernel 0` is the zero function. -/
+{lean}`TauCeti.newtonianKernel 0` is the zero function. -/
 @[simp]
 theorem newtonianKernel_dim_zero : newtonianKernel 0 = 0 :=
   funext fun x ↦ by rw [Subsingleton.elim x 0, newtonianKernel_zero, Pi.zero_apply]
@@ -140,7 +148,7 @@ theorem newtonianKernel_eq_of_norm_eq (n : ℕ) {x y : EuclideanSpace ℝ (Fin n
     (h : ‖x‖ = ‖y‖) : newtonianKernel n x = newtonianKernel n y := by
   rw [newtonianKernel_def, newtonianKernel_def, h]
 
-/-- Real dilation scales the Newtonian kernel with radial homogeneity `2 - n`. -/
+/-- Real dilation scales the Newtonian kernel with radial homogeneity $`2 - n`. -/
 theorem newtonianKernel_smul (n : ℕ) (r : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     newtonianKernel n (r • x) = ‖r‖ ^ (2 - (n : ℝ)) * newtonianKernel n x := by
@@ -148,8 +156,8 @@ theorem newtonianKernel_smul (n : ℕ) (r : ℝ)
     Real.mul_rpow (norm_nonneg r) (norm_nonneg x)]
   ring
 
-/-- **Homogeneity of the Newtonian kernel** under a positive dilation, in every dimension:
-`R^(2 - n) Φ(R⁻¹ • z) = Φ(z)` for `R > 0`. -/
+/-- *Homogeneity of the Newtonian kernel* under a positive dilation, in every dimension:
+$`R^{2 - n} \Phi(R^{-1} \cdot z) = \Phi(z)` for $`R > 0`. -/
 theorem rpow_mul_newtonianKernel_inv_smul (n : ℕ) {R : ℝ} (hR : 0 < R)
     (z : EuclideanSpace ℝ (Fin n)) :
     R ^ (2 - (n : ℝ)) * newtonianKernel n (R⁻¹ • z) = newtonianKernel n z := by
@@ -218,8 +226,8 @@ theorem newtonianKernel_lt_newtonianKernel_of_norm_lt (n : ℕ) (hn : n ≠ 2)
   exact newtonianKernel_rpow_sq_lt n hn (pos_of_ne_euclideanSpace hx)
     (by positivity) (by nlinarith [norm_nonneg x, norm_nonneg y])
 
-/-- For `n ≥ 3` the normalizing coefficient `(n (n - 2) ωₙ)⁻¹` of the Newtonian kernel is
-positive. -/
+/-- For $`n \ge 3` the normalizing coefficient $`(n (n - 2) \omega_n)^{-1}` of the Newtonian kernel
+is positive. -/
 theorem inv_mul_measureReal_ball_pos (n : ℕ) (hn : 3 ≤ n) :
     0 < ((n : ℝ) * ((n : ℝ) - 2) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ := by
   have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
@@ -227,16 +235,17 @@ theorem inv_mul_measureReal_ball_pos (n : ℕ) (hn : 3 ≤ n) :
   have hn2 : (0 : ℝ) < n - 2 := by linarith
   exact inv_pos.2 (mul_pos (mul_pos hn0 hn2) (volume_real_unitBall_pos n))
 
-/-- For `n ≥ 3` the Newtonian kernel is nonnegative. -/
+/-- For $`n \ge 3` the Newtonian kernel is nonnegative. -/
 theorem newtonianKernel_nonneg (n : ℕ) (hn : 3 ≤ n) (y : EuclideanSpace ℝ (Fin n)) :
     0 ≤ newtonianKernel n y := by
   rcases eq_or_ne y 0 with rfl | hy
   · simp
   · exact (newtonianKernel_pos n hn hy).le
 
-/-- Along the ray `u ↦ u • a`, `u ≥ 1`, the kernel with a pole `b` of norm at most `‖a‖`
-decreases: `‖u • a - b‖` increases with `u`. The displacement `u • a - b` at the smaller
-parameter must not be zero, because the kernel is `0` at the pole. -/
+/-- Along the ray $`u \mapsto u \cdot a`, $`u \ge 1`, the kernel with a pole {lean}`b` of norm at
+most $`\|a\|` decreases: $`\|u \cdot a - b\|` increases with {lean}`u`. The displacement
+$`u \cdot a - b` at the smaller parameter must not be zero, because the kernel is $`0` at the pole.
+-/
 theorem newtonianKernel_smul_sub_le (n : ℕ) {a b : EuclideanSpace ℝ (Fin n)}
     (hab : ‖b‖ ≤ ‖a‖) {u v : ℝ} (hu : 1 ≤ u) (huv : u ≤ v) (hne : u • a - b ≠ 0) :
     newtonianKernel n (v • a - b) ≤ newtonianKernel n (u • a - b) := by
@@ -274,7 +283,7 @@ theorem hasFDerivAt_newtonianKernel (n : ℕ) (hn : n ≠ 2)
   field_simp
   ring
 
-/-- In dimensions `n ≥ 3` the Newtonian kernel tends to `+∞` at its pole. -/
+/-- In dimensions $`n \ge 3` the Newtonian kernel tends to $`+\infty` at its pole. -/
 theorem tendsto_newtonianKernel_nhdsNE_zero_atTop (n : ℕ) (hn : 3 ≤ n) :
     Tendsto (newtonianKernel n) (𝓝[≠] (0 : EuclideanSpace ℝ (Fin n))) atTop := by
   have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
@@ -289,7 +298,7 @@ theorem tendsto_newtonianKernel_nhdsNE_zero_atTop (n : ℕ) (hn : 3 ≤ n) :
   rw [funext (newtonianKernel_def n)]
   exact hpow.const_mul_atTop hC
 
-/-- In dimensions `n ≥ 3` the Newtonian kernel tends to `0` at infinity. -/
+/-- In dimensions $`n \ge 3` the Newtonian kernel tends to $`0` at infinity. -/
 theorem tendsto_newtonianKernel_cocompact (n : ℕ) (hn : 3 ≤ n) :
     Tendsto (newtonianKernel n) (cocompact (EuclideanSpace ℝ (Fin n))) (𝓝 0) := by
   have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
@@ -301,8 +310,8 @@ theorem tendsto_newtonianKernel_cocompact (n : ℕ) (hn : 3 ≤ n) :
   simpa only [mul_zero] using hpow.const_mul _
 
 /-- Away from dimension two and dimension zero, the Newtonian kernel is not differentiable at its
-pole: it is unbounded there in dimensions `n ≥ 3`, but takes the value `0` at the origin, and it is
-a multiple of the norm in dimension one. -/
+pole: it is unbounded there in dimensions $`n \ge 3`, but takes the value $`0` at the origin, and it
+is a multiple of the norm in dimension one. -/
 theorem not_differentiableAt_newtonianKernel_zero (n : ℕ) (hn : n ≠ 2) (hn0 : n ≠ 0) :
     ¬DifferentiableAt ℝ (newtonianKernel n) (0 : EuclideanSpace ℝ (Fin n)) := by
   intro h
@@ -326,7 +335,7 @@ theorem not_differentiableAt_newtonianKernel_zero (n : ℕ) (hn : n ≠ 2) (hn0 
     exact not_tendsto_nhds_of_tendsto_atTop (tendsto_newtonianKernel_nhdsNE_zero_atTop n h3) _ hc
 
 /-- The Fréchet derivative of the Newtonian kernel as a continuous linear functional. At the pole,
-where the kernel is not differentiable (or the space is trivial), both sides are `0`. -/
+where the kernel is not differentiable (or the space is trivial), both sides are $`0`. -/
 theorem fderiv_newtonianKernel (n : ℕ) (hn : n ≠ 2) (x : EuclideanSpace ℝ (Fin n)) :
     fderiv ℝ (newtonianKernel n) x =
       (-(((n : ℝ) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹) *
@@ -351,7 +360,8 @@ theorem fderiv_newtonianKernel_apply (n : ℕ) (hn : n ≠ 2)
   ring
 
 /-- The gradient of the Newtonian kernel at its pole is zero, by the junk-value conventions: in
-dimension two the kernel is `0`, and otherwise the gradient formula holds at `0` with value `0`. -/
+dimension two the kernel is $`0`, and otherwise the gradient formula holds at $`0` with value $`0`.
+-/
 @[simp]
 theorem fderiv_newtonianKernel_zero (n : ℕ) : fderiv ℝ (newtonianKernel n) 0 = 0 := by
   rcases eq_or_ne n 2 with rfl | hn
@@ -359,7 +369,7 @@ theorem fderiv_newtonianKernel_zero (n : ℕ) : fderiv ℝ (newtonianKernel n) 0
   · ext v
     simp [fderiv_newtonianKernel_apply n hn 0 v]
 
-/-- The operator norm of the derivative of the Newtonian kernel decays like `‖x‖ ^ (1 - n)`. -/
+/-- The operator norm of the derivative of the Newtonian kernel decays like $`\|x\|^{1 - n}`. -/
 @[simp]
 theorem norm_fderiv_newtonianKernel (n : ℕ) (hn : n ≠ 2)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) :
@@ -380,7 +390,7 @@ theorem norm_fderiv_newtonianKernel (n : ℕ) (hn : n ≠ 2)
   ring
 
 /-- The operator norm of the derivative of the Newtonian kernel is at most
-`(n ωₙ)⁻¹ r ^ (1 - n)` at every point of norm at least `r > 0`. -/
+$`(n \omega_n)^{-1} r^{1 - n}` at every point of norm at least $`r > 0`. -/
 theorem norm_fderiv_newtonianKernel_le (n : ℕ) (hn : n ≠ 2)
     {x : EuclideanSpace ℝ (Fin n)} {r : ℝ} (hr : 0 < r) (hx : r ≤ ‖x‖) :
     ‖fderiv ℝ (newtonianKernel n) x‖ ≤
@@ -445,12 +455,12 @@ theorem harmonicOnNhd_newtonianKernel (n : ℕ) :
   intro x hx
   exact harmonicAt_newtonianKernel n (Set.mem_compl_singleton_iff.mp hx)
 
-/-- **The pole of the Newtonian kernel is not removable.** Away from dimensions zero and two, no
-function harmonic at the origin agrees with the Newtonian kernel on a punctured neighbourhood of
-the origin, although the kernel is harmonic on the punctured space
-(`TauCeti.harmonicOnNhd_newtonianKernel`). In dimensions `n ≥ 3` the kernel tends to `+∞` at the
-pole, while a harmonic function is continuous; in dimension one it is a nonzero multiple of `‖x‖`,
-which is not differentiable at the origin. -/
+/-- *The pole of the Newtonian kernel is not removable.* Away from dimensions zero and two, no
+function harmonic at the origin agrees with the Newtonian kernel on a punctured neighbourhood of the
+origin, although the kernel is harmonic on the punctured space
+({name}`TauCeti.harmonicOnNhd_newtonianKernel`). In dimensions $`n \ge 3` the kernel tends to
+$`+\infty` at the pole, while a harmonic function is continuous; in dimension one it is a nonzero
+multiple of $`\|x\|`, which is not differentiable at the origin. -/
 theorem not_harmonicAt_zero_of_eventuallyEq_newtonianKernel (n : ℕ) (hn : n ≠ 2) (hn0 : n ≠ 0)
     {h : EuclideanSpace ℝ (Fin n) → ℝ} (hh : h =ᶠ[𝓝[≠] 0] newtonianKernel n) :
     ¬HarmonicAt h 0 := by
@@ -473,7 +483,7 @@ theorem not_harmonicAt_zero_of_eventuallyEq_newtonianKernel (n : ℕ) (hn : n �
       ((tendsto_newtonianKernel_nhdsNE_zero_atTop n h3).congr' hh.symm) _
       (hc.tendsto.mono_left nhdsWithin_le_nhds)
 
-/-- A Newtonian kernel with pole at `a` is harmonic away from that pole. -/
+/-- A Newtonian kernel with pole at {lean}`a` is harmonic away from that pole. -/
 theorem harmonicAt_newtonianKernel_sub (n : ℕ)
     {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) :
     HarmonicAt (fun y ↦ newtonianKernel n (y - a)) x := by
@@ -481,13 +491,14 @@ theorem harmonicAt_newtonianKernel_sub (n : ℕ)
     (harmonicAt_comp_add_right_iff (f := newtonianKernel n) (x := x) (a := -a)).2
       (harmonicAt_newtonianKernel n (sub_ne_zero.mpr hxa))
 
-/-- A Newtonian kernel with pole at `a` is twice continuously differentiable away from `a`. -/
+/-- A Newtonian kernel with pole at {lean}`a` is twice continuously differentiable away from
+{lean}`a`. -/
 theorem contDiffAt_newtonianKernel_sub (n : ℕ)
     {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) :
     ContDiffAt ℝ 2 (fun y ↦ newtonianKernel n (y - a)) x :=
   (harmonicAt_newtonianKernel_sub n hxa).1
 
-/-- A Newtonian kernel with pole at `a` has the translated Fréchet derivative. -/
+/-- A Newtonian kernel with pole at {lean}`a` has the translated Fréchet derivative. -/
 theorem hasFDerivAt_newtonianKernel_sub (n : ℕ) (hn : n ≠ 2)
     {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) :
     HasFDerivAt (fun y ↦ newtonianKernel n (y - a))
@@ -496,7 +507,7 @@ theorem hasFDerivAt_newtonianKernel_sub (n : ℕ) (hn : n ≠ 2)
   rw [hasFDerivAt_comp_sub]
   exact hasFDerivAt_newtonianKernel n hn (sub_ne_zero.mpr hxa)
 
-/-- The Fréchet derivative of a Newtonian kernel with pole at `a`. -/
+/-- The Fréchet derivative of a Newtonian kernel with pole at {lean}`a`. -/
 theorem fderiv_newtonianKernel_sub (n : ℕ) (hn : n ≠ 2)
     (x a : EuclideanSpace ℝ (Fin n)) :
     fderiv ℝ (fun y ↦ newtonianKernel n (y - a)) x =
@@ -515,7 +526,7 @@ theorem fderiv_newtonianKernel_sub_apply (n : ℕ) (hn : n ≠ 2)
   simp only [smul_apply, smul_eq_mul, innerSL_apply_apply]
   ring
 
-/-- The operator norm of the derivative of a Newtonian kernel with pole at `a`. -/
+/-- The operator norm of the derivative of a Newtonian kernel with pole at {lean}`a`. -/
 @[simp]
 theorem norm_fderiv_newtonianKernel_sub (n : ℕ) (hn : n ≠ 2)
     {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) :
@@ -532,14 +543,15 @@ theorem laplacian_newtonianKernel_sub (n : ℕ)
     Δ (fun y ↦ newtonianKernel n (y - a)) x = 0 :=
   (harmonicAt_newtonianKernel_sub n hxa).2.self_of_nhds
 
-/-- A Newtonian kernel with pole at `a` is harmonic on the complement of the pole. -/
+/-- A Newtonian kernel with pole at {lean}`a` is harmonic on the complement of the pole. -/
 theorem harmonicOnNhd_newtonianKernel_sub (n : ℕ)
     (a : EuclideanSpace ℝ (Fin n)) :
     HarmonicOnNhd (fun x ↦ newtonianKernel n (x - a)) ({a}ᶜ : Set _) := by
   intro x hx
   exact harmonicAt_newtonianKernel_sub n (Set.mem_compl_singleton_iff.mp hx)
 
-/-- In dimension one the Newtonian kernel is `-|x| / 2`, whose second derivative is `-δ₀`. -/
+/-- In dimension one the Newtonian kernel is $`-|x| / 2`, whose second derivative is $`-\delta_0`.
+-/
 theorem newtonianKernel_one (x : EuclideanSpace ℝ (Fin 1)) :
     newtonianKernel 1 x = -‖x‖ / 2 := by
   rw [newtonianKernel_def,
@@ -547,7 +559,7 @@ theorem newtonianKernel_one (x : EuclideanSpace ℝ (Fin 1)) :
   norm_num
   ring
 
-/-- In dimension three the Newtonian kernel is the classical function `1 / (4π‖x‖)`. -/
+/-- In dimension three the Newtonian kernel is the classical function $`1 / (4\pi\|x\|)`. -/
 theorem newtonianKernel_three (x : EuclideanSpace ℝ (Fin 3)) :
     newtonianKernel 3 x = (4 * Real.pi * ‖x‖)⁻¹ := by
   rw [newtonianKernel_def, EuclideanSpace.volume_real_ball_fin_three 0 zero_le_one, one_pow,

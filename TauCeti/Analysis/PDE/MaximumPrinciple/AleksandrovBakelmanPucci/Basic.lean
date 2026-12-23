@@ -18,66 +18,77 @@ import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Aleksandrov–Bakelman–Pucci maximum principle
 
-Let `Ω` be a bounded open subset of `ℝⁿ = EuclideanSpace ℝ ι`, `n ≥ 1`, and let `u` be continuous
-on `closure Ω` and `C²` in `Ω`. Let `a` be a field of matrices and `f` a function such that, on
-the upper contact set `Γ⁺ = TauCeti.PDE.upperContactSet u Ω`, the matrices `a` are positive
-definite and
+Let $`\Omega` be a bounded open subset of
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, $`n \ge 1`, and let $`u` be
+continuous on $`\operatorname{closure}(\Omega)` and $`C^2` in $`\Omega`. Let $`a` be a field of
+matrices and $`f` a function such that, on the upper contact set $`\Gamma^+` =
+{name}`TauCeti.PDE.upperContactSet` of $`u` and $`\Omega`, the matrices $`a` are positive definite
+and
 
-`f ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu`,
+$`f \le \sum_{ij} a^{ij} \partial_i \partial_j u`,
 
-and let `m` bound `u` on `frontier Ω`. Write `D* = (det a)^{1/n}`, `f⁻ = max (-f) 0` and `ωₙ`
-for the volume of the unit ball, and suppose that `f⁻ / D*` lies in `Lⁿ(Γ⁺)`. The
-Aleksandrov–Bakelman–Pucci estimate bounds `u` on `Ω` by
+and let $`m` bound $`u` on $`\operatorname{frontier}(\Omega)`. Write $`D^* = (\det a)^{1/n}`,
+$`f^- = \max (-f) 0` and $`\omega_n` for the volume of the unit ball, and suppose that $`f^- / D^*`
+lies in $`L^n(\Gamma^+)`. The Aleksandrov–Bakelman–Pucci estimate bounds $`u` on $`\Omega` by
 
-`u ≤ m + diam Ω / (n ωₙ^{1/n}) ‖f⁻ / D*‖_{Lⁿ(Γ⁺)}`
+$`u \le m + \operatorname{diam} \Omega / (n \omega_n^{1/n}) \|f^- / D^*\|_{L^n(\Gamma^+)}`
 
-(Gilbarg–Trudinger, Lemma 9.3 and Theorem 9.1, for operators without drift). Nothing is assumed
-of `a` and `f` off the contact set, and the coefficients need no regularity. The measure form
-`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet` needs no measurability of `a` or `f`
-at all; the `Lⁿ` form needs only the integrability of `f⁻ / D*` on `Γ⁺` stated above.
+(Gilbarg–Trudinger, Lemma 9.3 and Theorem 9.1, for operators without drift). Nothing is assumed of
+$`a` and $`f` off the contact set, and the coefficients need no regularity. The measure form
+{forward}`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet` needs no measurability of $`a` or
+$`f` at all; the $`L^n` form needs only the integrability of $`f^- / D^*` on $`\Gamma^+` stated
+above.
 
 The proof combines the Aleksandrov measure estimate
-`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_hessianOperator` with a pointwise bound on the
-contact set. There the negated Hessian matrix `M` is positive semidefinite, so the
-determinant–trace inequality `det a det M ≤ (tr (a M) / n)ⁿ` and `tr (a M) ≤ f⁻` give
-`|det D²u| ≤ (f⁻ / n)ⁿ / det a`. The pointwise bound
-(`TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det`) is stated for any operator `T` with
-`-T` positive in place of `D²u`, so that it applies equally to the weak Hessian of a `W^{2,n}`
-function (`TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Sobolev`).
+{name}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_hessianOperator` with a pointwise bound on the
+contact set. There the negated Hessian matrix $`M` is positive semidefinite, so the
+determinant–trace inequality $`\det a \det M \le (tr (a M) / n)^n` and $`tr(a(M)) \le f^-` give
+$`|\det D^2u| \le (f^- / n)^n / \det a`. The pointwise bound
+({forward}`TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det`) is stated for any operator $`T`
+with $`-T` positive in place of $`D^2u`, so that it applies equally to the weak Hessian of a
+$`W^{2,n}` function
+({module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Sobolev`).
 
 ## Main declarations
 
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos_of_mem_upperContactSet`: on the contact set, the
-  principal part `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` is nonpositive for every `A` with nonnegative quadratic form.
-* `TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det`: for `-T` positive, `A` positive
-  definite and `c ≤ ∑ᵢⱼ Aᵢⱼ (T eⱼ)ᵢ`, the bound `|det T| ≤ (c⁻ / n)ⁿ / det A`.
-* `TauCeti.PDE.abs_det_hessianOperator_mul_det_le_of_mem_upperContactSet`: the pointwise bound
-  `|det D²u| det A ≤ (-∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu / n)ⁿ` on the contact set, for positive semidefinite `A`.
-* `TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet`: the
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos_of_mem_upperContactSet`: on the contact set,
+  the principal part $`\sum_{ij} A_{ij} \partial_i \partial_j u` is nonpositive for every $`A` with
+  nonnegative quadratic form.
+* {forward}`TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det`: for $`-T` positive, $`A` positive
+  definite and $`c \le \sum_{ij} A_{ij} (T e_j)_i`, the bound $`|\det T| \le (c^- / n)^n / \det A`.
+* {forward}`TauCeti.PDE.abs_det_hessianOperator_mul_det_le_of_mem_upperContactSet`: the pointwise
+  bound $`|\det D^2u| \det A \le (-\sum_{ij} A_{ij} \partial_i \partial_j u / n)^n` on the contact
+  set, for positive semidefinite $`A`.
+* {forward}`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet`: the
   Aleksandrov–Bakelman–Pucci estimate in measure form,
-  `|B(0, (u x - m) / diam Ω)| ≤ ∫_{Γ⁺} (f⁻ / n)ⁿ / det a`.
-* `TauCeti.PDE.setLIntegral_ofReal_negPart_div_card_pow_div_det_eq`: the right-hand side of the
-  measure form is `n⁻ⁿ ‖f⁻ / (det a)^{1/n}‖ⁿ_{Lⁿ(Γ)}`.
-* `TauCeti.PDE.aestronglyMeasurable_sum_mul_apply_single`,
-  `TauCeti.PDE.aestronglyMeasurable_negPart_div_det_rpow`: for measurable coefficients, the
-  principal part `∑ᵢⱼ aⁱʲ (T eⱼ)ᵢ` of a measurable operator field and the quotient
-  `F⁻ / (det a)^{1/n}` are measurable.
-* `TauCeti.PDE.negPart_div_det_rpow_le`: under `∑ᵢⱼ |aⁱʲ| ≤ K (det a)^{1/n}`, perturbing the
-  Hessian by `T - S` changes `(∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu)⁻ / (det a)^{1/n}` by at most `K ‖T - S‖`.
-* `TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_volume_ball_le`: the `Lⁿ` form follows
-  from the measure form; it is shared with the estimate for strong solutions in
-  `TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Sobolev`.
-* `TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow`: **the Aleksandrov–Bakelman–Pucci
-  estimate** `u ≤ m + diam Ω / (n ωₙ^{1/n}) ‖f⁻ / (det a)^{1/n}‖_{Lⁿ(Γ⁺)}`, for
-  `f⁻ / (det a)^{1/n} ∈ Lⁿ(Γ⁺)`.
+  $`|B(0, (u x - m) / \operatorname{diam} \Omega)| \le \int_{\Gamma^+} (f^- / n)^n / \det a`.
+* {forward}`TauCeti.PDE.setLIntegral_ofReal_negPart_div_card_pow_div_det_eq`: the right-hand side of
+  the measure form is $`n^{-n} \|f^- / (\det a)^{1/n}\|^n_{L^n(\Gamma)}`.
+* {forward}`TauCeti.PDE.aestronglyMeasurable_sum_mul_apply_single`,
+  {forward}`TauCeti.PDE.aestronglyMeasurable_negPart_div_det_rpow`: for measurable coefficients, the
+  principal part $`\sum_{ij} a^{ij} (T e_j)_i` of a measurable operator field and the quotient
+  $`F^- / (\det a)^{1/n}` are measurable.
+* {forward}`TauCeti.PDE.negPart_div_det_rpow_le`: under $`\sum_{ij} |a^{ij}| \le K (\det a)^{1/n}`,
+  perturbing the Hessian by $`T - S` changes
+  $`(\sum_{ij} a^{ij} \partial_i \partial_j u)^- / (\det a)^{1/n}` by at most $`K \|T - S\|`.
+* {forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_volume_ball_le`: the $`L^n` form
+  follows from the measure form; it is shared with the estimate for strong solutions in
+  {module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Sobolev`.
+* {forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow`: *the Aleksandrov–Bakelman–Pucci
+  estimate*
+  $`u \le m + \operatorname{diam} \Omega / (n \omega_n^{1/n}) \|f^- / (\det a)^{1/n}\|_{L^n(\Gamma^+)}`,
+  for $`f^- / (\det a)^{1/n} \in L^n(\Gamma^+)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.1 (Lemmas 9.2 and 9.3, Theorem 9.1).
 * A. D. Aleksandrov, *Uniqueness conditions and estimates for the solution of the Dirichlet
   problem*, Vestnik Leningrad. Univ. 18 (1963), 5–29.
@@ -98,9 +109,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : Set (EuclideanSpace �
   {u f : EuclideanSpace ℝ ι → ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {m : ℝ}
   {x y : EuclideanSpace ℝ ι}
 
-/-- **The principal part on the upper contact set.** If the matrix `A` has nonnegative quadratic
-form and `u` is `C²` on an open set `Ω`, then `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu(y) ≤ 0` at every point `y` of the
-upper contact set. -/
+/-- *The principal part on the upper contact set.* If the matrix {lean}`A` has nonnegative quadratic
+form and {lean}`u` is $`C^2` on an open set {lean}`Ω`, then
+$`\sum_{ij} A_{ij} \partial_i \partial_j u(y) \le 0` at every point {lean}`y` of the upper contact
+set. -/
 theorem sum_mul_fderiv_fderiv_nonpos_of_mem_upperContactSet (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 2 u Ω) (hy : y ∈ upperContactSet u Ω) {A : Matrix ι ι ℝ}
     (hA : ∀ ξ : EuclideanSpace ℝ ι, 0 ≤ A.toQuadraticForm' ξ) :
@@ -109,10 +121,11 @@ theorem sum_mul_fderiv_fderiv_nonpos_of_mem_upperContactSet (hΩ : IsOpen Ω)
   sum_mul_fderiv_fderiv_nonpos hA (hu.contDiffAt (hΩ.mem_nhds (upperContactSet_subset hy)))
     (fderiv_fderiv_self_nonpos_of_mem_upperContactSet hΩ hu hy)
 
-/-- **The pointwise bound by the elliptic operator.** If `-T` is a positive operator on `ℝⁿ`, `A`
-is positive definite and `c ≤ ∑ᵢⱼ Aᵢⱼ (T eⱼ)ᵢ`, then `|det T| ≤ (c⁻ / n)ⁿ / det A`. Applied to the
-Hessian `T = D²u` on the upper contact set, with `c = f`, it bounds the integrand of the
-Aleksandrov measure estimate by that of the Aleksandrov–Bakelman–Pucci estimate. -/
+/-- *The pointwise bound by the elliptic operator.* If $`-T` is a positive operator on
+$`\mathbb{R}^n`, {lean}`A` is positive definite and $`c \le \sum_{ij} A_{ij} (T e_j)_i`, then
+$`|\det T| \le (c^- / n)^n / \det A`. Applied to the Hessian $`T = D^2u` on the upper contact set,
+with $`c = f`, it bounds the integrand of the Aleksandrov measure estimate by that of the
+Aleksandrov–Bakelman–Pucci estimate. -/
 theorem abs_det_le_negPart_div_card_pow_div_det
     {T : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι} (hT : (-T).IsPositive) {A : Matrix ι ι ℝ}
     (hA : A.PosDef) {c : ℝ} (hc : c ≤ ∑ i, ∑ j, A i j * T (EuclideanSpace.single j 1) i) :
@@ -128,9 +141,10 @@ theorem abs_det_le_negPart_div_card_pow_div_det
     (div_nonneg hS (Nat.cast_nonneg _)) (div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)) _))
   exact (neg_le_neg hc).trans (neg_le_negPart _)
 
-/-- **The determinant bound on the upper contact set.** If `u` is `C²` on an open set `Ω` and
-`A` is positive semidefinite, then at every point `y` of the upper contact set,
-`|det D²u(y)| det A ≤ (-∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu(y) / n)ⁿ`, where `n` is the dimension. -/
+/-- *The determinant bound on the upper contact set.* If {lean}`u` is $`C^2` on an open set
+{lean}`Ω` and {lean}`A` is positive semidefinite, then at every point {lean}`y` of the upper contact
+set, $`|\det D^2u(y)| \det A \le (-\sum_{ij} A_{ij} \partial_i \partial_j u(y) / n)^n`, where $`n`
+is the dimension. -/
 theorem abs_det_hessianOperator_mul_det_le_of_mem_upperContactSet (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 2 u Ω) (hy : y ∈ upperContactSet u Ω) {A : Matrix ι ι ℝ}
     (hA : A.PosSemidef) :
@@ -144,11 +158,12 @@ theorem abs_det_hessianOperator_mul_det_le_of_mem_upperContactSet (hΩ : IsOpen 
     hessianOperator_single_apply (hu.contDiffAt (hΩ.mem_nhds (upperContactSet_subset hy))),
     mul_neg, Finset.sum_neg_distrib] using h
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate, measure form** (Gilbarg–Trudinger, Lemma 9.3
-without drift). Let `Ω` be bounded and open, let `u` be continuous on `closure Ω` and `C²` in
-`Ω`, and let `m` bound `u` on `frontier Ω`. If on the upper contact set `Γ⁺` the matrices `a y`
-are positive definite and `f y ≤ ∑ᵢⱼ aⁱʲ(y) ∂ᵢ∂ⱼu(y)`, then for `x ∈ Ω`,
-`|B(0, (u x - m) / diam Ω)| ≤ ∫_{Γ⁺} (f⁻ / n)ⁿ / det a`. -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate, measure form* (Gilbarg–Trudinger, Lemma 9.3 without
+drift). Let {lean}`Ω` be bounded and open, let {lean}`u` be continuous on {lean}`closure Ω` and
+$`C^2` in {lean}`Ω`, and let {lean}`m` bound {lean}`u` on {lean}`frontier Ω`. If on the upper
+contact set $`\Gamma^+` the matrices $`a(y)` are positive definite and
+$`f(y) \le \sum_{ij} a^{ij}(y) \partial_i \partial_j u(y)`, then for $`x \in \Omega`,
+$`|B(0, (u x - m) / \operatorname{diam} \Omega)| \le \int_{\Gamma^+} (f^- / n)^n / \det a`. -/
 theorem volume_ball_le_setLIntegral_upperContactSet
     (hΩb : Bornology.IsBounded Ω) (hΩ : IsOpen Ω) (hcont : ContinuousOn u (closure Ω))
     (hu : ContDiffOn ℝ 2 u Ω) (ha : ∀ y ∈ upperContactSet u Ω, (a y).PosDef)
@@ -166,8 +181,8 @@ theorem volume_ball_le_setLIntegral_upperContactSet
   simpa only [ContinuousLinearMap.coe_coe, hessianOperator_single_apply
     (hu.contDiffAt (hΩ.mem_nhds (upperContactSet_subset hy)))] using hf y hy
 
-/-- The right-hand side of the measure form is `n⁻ⁿ ‖f⁻ / (det a)^{1/n}‖_{Lⁿ(Γ)}ⁿ`, for any set
-`Γ` on which `a` is almost everywhere positive definite. -/
+/-- The right-hand side of the measure form is $`n^{-n} \|f^- / (\det a)^{1/n}\|_{L^n(\Gamma)}^n`,
+for any set {lean}`Γ` on which {lean}`a` is almost everywhere positive definite. -/
 theorem setLIntegral_ofReal_negPart_div_card_pow_div_det_eq [Nonempty ι]
     {Γ : Set (EuclideanSpace ℝ ι)}
     (ha : ∀ᵐ y ∂(volume.restrict Γ), (a y).PosDef)
@@ -192,8 +207,8 @@ theorem setLIntegral_ofReal_negPart_div_card_pow_div_det_eq [Nonempty ι]
   simp only [g, div_pow, Real.rpow_inv_natCast_pow hdet.le hn]
   field_simp
 
-/-- For a measurable coefficient field `a` and a measurable field `T` of operators, the principal
-part `y ↦ ∑ᵢⱼ aⁱʲ(y) (T(y) eⱼ)ᵢ` is measurable. -/
+/-- For a measurable coefficient field {lean}`a` and a measurable field {lean}`T` of operators, the
+principal part $`y \mapsto \sum_{ij} a^{ij}(y) (T(y) e_j)_i` is measurable. -/
 theorem aestronglyMeasurable_sum_mul_apply_single {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {a : X → Matrix ι ι ℝ}
     {T : X → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
@@ -207,7 +222,7 @@ theorem aestronglyMeasurable_sum_mul_apply_single {X : Type*} [MeasurableSpace X
     (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ ι)
       (EuclideanSpace.single j (1 : ℝ))).continuous).comp_aestronglyMeasurable hT
 
-/-- For measurable `a` and `F`, the quotient `F⁻ / (det a)^{1/n}` is measurable. -/
+/-- For measurable {lean}`a` and {lean}`F`, the quotient $`F^- / (\det a)^{1/n}` is measurable. -/
 theorem aestronglyMeasurable_negPart_div_det_rpow {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {a : X → Matrix ι ι ℝ} {F : X → ℝ}
     (ha : AEStronglyMeasurable a μ) (hF : AEStronglyMeasurable F μ) :
@@ -217,9 +232,10 @@ theorem aestronglyMeasurable_negPart_div_det_rpow {X : Type*} [MeasurableSpace X
   exact ((Real.continuous_rpow_const (by positivity)).comp
     (continuous_id.matrix_det)).comp_aestronglyMeasurable ha |>.aemeasurable
 
-/-- **The principal part under perturbation of the Hessian.** If `A` is positive definite with
-`∑ᵢⱼ |Aᵢⱼ| ≤ K D*`, `D* = (det A)^{1/n}`, then replacing the operator `S` by `T` in the principal
-part `P(S) = ∑ᵢⱼ Aᵢⱼ (S eⱼ)ᵢ` changes `P⁻ / D*` by at most `K ‖T - S‖`. -/
+/-- *The principal part under perturbation of the Hessian.* If {lean}`A` is positive definite with
+$`\sum_{ij} |A_{ij}| \le K D^*`, $`D^* = (\det A)^{1/n}`, then replacing the operator {lean}`S` by
+{lean}`T` in the principal part $`P(S) = \sum_{ij} A_{ij} (S e_j)_i` changes $`P^- / D^*` by at most
+$`K \|T - S\|`. -/
 theorem negPart_div_det_rpow_le {A : Matrix ι ι ℝ} (hA : A.PosDef) {K : ℝ}
     (hK : ∑ i, ∑ j, |A i j| ≤ K * A.det ^ (Fintype.card ι : ℝ)⁻¹)
     (T S : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι) :
@@ -242,11 +258,14 @@ theorem negPart_div_det_rpow_le {A : Matrix ι ι ℝ} (hA : A.PosDef) {K : ℝ}
   calc PT⁻ / D ≤ (PS⁻ + K * D * ‖T - S‖) / D := div_le_div_of_nonneg_right hneg hD.le
     _ = PS⁻ / D + K * ‖T - S‖ := by field_simp
 
-/-- **From the measure form to the `Lⁿ` form.** Let `Ω` be bounded and open, `x ∈ Ω`, and let
-`a` be almost everywhere positive definite on a set `Γ` with `f⁻ / D* ∈ Lⁿ(Γ)`,
-`D* = (det a)^{1/n}`. If a real number `t` satisfies the measure estimate
-`|B(0, (t - m) / diam Ω)| ≤ ∫_Γ (f⁻ / n)ⁿ / det a`, then
-`t ≤ m + diam Ω / (n ωₙ^{1/n}) ‖f⁻ / D*‖_{Lⁿ(Γ)}`, where `ωₙ` is the volume of the unit ball. -/
+/-- *From the measure form to the $`L^n` form.* Let {lean}`Ω` be bounded and open, $`x \in \Omega`,
+and let {lean}`a` be almost everywhere positive definite on a set {lean}`Γ` with
+$`f^- / D^* \in L^n(\Gamma)`, $`D^* = (\det a)^{1/n}`. If a real number {lean}`t` satisfies the
+measure estimate
+$`|B(0, (t - m) / \operatorname{diam} \Omega)| \le \int_{\Gamma} (f^- / n)^n / \det a`, then
+$`t \le m + \operatorname{diam} \Omega / (n \omega_n^{1/n}) \|f^- / D^*\|_{L^n(\Gamma)}`, where
+$`\omega_n` is the volume of the unit ball.
+-/
 theorem le_add_mul_eLpNorm_negPart_div_det_rpow_of_volume_ball_le [Nonempty ι]
     (hΩb : Bornology.IsBounded Ω) (hΩ : IsOpen Ω) (hx : x ∈ Ω) {Γ : Set (EuclideanSpace ℝ ι)}
     {t : ℝ} (ha : ∀ᵐ y ∂(volume.restrict Γ), (a y).PosDef)
@@ -295,12 +314,14 @@ theorem le_add_mul_eLpNorm_negPart_div_det_rpow_of_volume_ball_le [Nonempty ι]
     _ ≤ diam Ω * n * (N / n) := by gcongr
     _ = diam Ω * N := by field_simp
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate** (Gilbarg–Trudinger, Lemma 9.3 and Theorem 9.1
-without drift). Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be bounded and open, let `u` be continuous on `closure Ω`
-and `C²` in `Ω`, and let `m` bound `u` on `frontier Ω`. Suppose that on the upper contact set
-`Γ⁺` the matrices `a y` are positive definite and `f y ≤ ∑ᵢⱼ aⁱʲ(y) ∂ᵢ∂ⱼu(y)`, and that
-`f⁻ / D*`, with `D* = (det a)^{1/n}`, lies in `Lⁿ(Γ⁺)`. Then on `Ω`,
-`u ≤ m + diam Ω / (n ωₙ^{1/n}) ‖f⁻ / D*‖_{Lⁿ(Γ⁺)}`, where `ωₙ` is the volume of the unit ball. -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate* (Gilbarg–Trudinger, Lemma 9.3 and Theorem 9.1 without
+drift). Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be bounded and open, let {lean}`u` be
+continuous on {lean}`closure Ω` and $`C^2` in {lean}`Ω`, and let {lean}`m` bound {lean}`u` on
+{lean}`frontier Ω`. Suppose that on the upper contact set $`\Gamma^+` the matrices $`a(y)` are
+positive definite and $`f(y) \le \sum_{ij} a^{ij}(y) \partial_i \partial_j u(y)`, and that
+$`f^- / D^*`, with $`D^* = (\det a)^{1/n}`, lies in $`L^n(\Gamma^+)`. Then on {lean}`Ω`,
+$`u \le m + \operatorname{diam} \Omega / (n \omega_n^{1/n}) \|f^- / D^*\|_{L^n(\Gamma^+)}`, where
+$`\omega_n` is the volume of the unit ball. -/
 theorem le_add_mul_eLpNorm_negPart_div_det_rpow [Nonempty ι] (hΩb : Bornology.IsBounded Ω)
     (hΩ : IsOpen Ω) (hcont : ContinuousOn u (closure Ω)) (hu : ContDiffOn ℝ 2 u Ω)
     (ha : ∀ y ∈ upperContactSet u Ω, (a y).PosDef)

@@ -15,32 +15,41 @@ import TauCeti.Analysis.PDE.Incompressible.Convective.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Matrix
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing planar fields with curls of test functions
 
-Let `E` be an oriented Euclidean plane with quarter turn `J`. The curl `-J ∇χ` of a scalar test
-function `χ` (`Orientation.curlCLM`) is a solenoidal test field
-(`Orientation.curlCLM_mem_solenoidalSubmodule`), and pairing a velocity field `v`
-with weak derivative `V` against it extracts the weak scalar vorticity `ω = -trace (J V)`
-(`Orientation.weakScalarVorticity`):
+Let $`E` be an oriented Euclidean plane with quarter turn $`J`. The curl $`-J \nabla\chi` of a
+scalar test function $`\chi` ({name}`Orientation.curlCLM`) is a solenoidal test field
+({name}`Orientation.curlCLM_mem_solenoidalSubmodule`), and pairing a velocity field $`v` with weak
+derivative $`V` against it extracts the weak scalar vorticity
+$`\omega = -\operatorname{trace}(J(V))` ({name}`Orientation.weakScalarVorticity`):
 
-* `-J v` has weak divergence `ω` (`Orientation.hasWeakDivergenceOn_neg_rightAngleRotation`), so
-  `∫ ⟪v, -J ∇χ⟫ = ∫ ω χ` (`Orientation.integral_inner_curlCLM`), since
-  `⟪v, -J ∇χ⟫ = -⟪-J v, ∇χ⟫`;
-* `∫ ⟪V, D(-J ∇χ)⟫_HS = -∫ ω Δχ` (`Orientation.integral_hilbertSchmidtInner_fderiv_curlCLM`),
-  since the curl commutes with the Laplacian;
-* `∫ ⟪v, D(-J ∇χ) (v)⟫ = ∫ ω ⟪v, ∇χ⟫` for a solenoidal `v ∈ L² ∩ L⁴` with `V ∈ L²`
-  (`Orientation.integral_inner_fderiv_curlCLM_apply`). By the antisymmetry of the convective form
-  this is `-∫ ⟪(v · ∇) v, -J ∇χ⟫`, and `V = V† + ω J` splits the convective term into the gradient
-  `V† v = ½ ∇‖v‖²`, which pairs to zero with the solenoidal field `-J ∇χ`, and the Lamb vector
-  `ω J v`, which gives `ω ⟪v, ∇χ⟫`.
+* $`-J v` has weak divergence $`\omega`
+  ({forward}`Orientation.hasWeakDivergenceOn_neg_rightAngleRotation`), so
+  $`\int \langle v, -J \nabla\chi\rangle = \int \omega \chi`
+  ({forward}`Orientation.integral_inner_curlCLM`), since
+  $`\langle v, -J \nabla\chi\rangle = -\langle -J v, \nabla\chi\rangle`;
+* $`\int \langle V, D(-J \nabla\chi)\rangle_{\mathrm{HS}} = -\int \omega \Delta\chi`
+  ({forward}`Orientation.integral_hilbertSchmidtInner_fderiv_curlCLM`), since the curl commutes with
+  the Laplacian;
+* $`\int \langle v, D(-J \nabla\chi)(v)\rangle = \int \omega \langle v, \nabla\chi\rangle` for a
+  solenoidal $`v \in L^2 \cap L^4` with $`V \in L^2`
+  ({forward}`Orientation.integral_inner_fderiv_curlCLM_apply`). By the antisymmetry of the
+  convective form this is $`-\int \langle (v \cdot \nabla) v, -J \nabla\chi\rangle`, and
+  $`V = V^\dagger + \omega J` splits the convective term into the gradient
+  $`V^\dagger v = \frac{1}{2} \nabla\|v\|^2`, which pairs to zero with the solenoidal field
+  $`-J \nabla\chi`, and the Lamb vector $`\omega J v`, which gives
+  $`\omega \langle v, \nabla\chi\rangle`.
 
 These are the spatial terms of the weak vorticity equation in the plane.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 2 (the vorticity-stream formulation in two dimensions).
 -/
 
@@ -58,7 +67,7 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 local notation "J" => (o.rightAngleRotation : E →L[ℝ] E)
 
-/-- The weak scalar vorticity of an `Lᵖ` derivative field lies in `Lᵖ`. -/
+/-- The weak scalar vorticity of an $`L^p` derivative field lies in $`L^p`. -/
 theorem _root_.MeasureTheory.MemLp.weakScalarVorticity [MeasurableSpace E] {μ : Measure E}
     {p : ℝ≥0∞} {U : E → E →L[ℝ] E} (hU : MemLp U p μ) : MemLp (o.weakScalarVorticity U) p μ := by
   have h := ((traceCLM ℝ E).comp (compL ℝ E E E J)).comp_memLp' hU
@@ -71,17 +80,18 @@ theorem _root_.MeasureTheory.MemLp.weakScalarVorticity [MeasurableSpace E] {μ :
 variable {Ω : Opens E} [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {v : E → E}
   {V : E → E →L[ℝ] E}
 
-/-- **The weak scalar vorticity is the weak divergence of `-J v`.** A field `v` with weak
-derivative `V` on `Ω` has vorticity `ω = -trace (J V)` in the sense of distributions: `-J v` has
-weak divergence `ω` on `Ω`. This is the weak form of `Orientation.scalarVorticity`. -/
+/-- *The weak scalar vorticity is the weak divergence of $`-J v`.* A field {lean}`v` with weak
+derivative {lean}`V` on {lean}`Ω` has vorticity $`\omega = -\operatorname{trace}(J(V))` in the sense
+of distributions: $`-J v` has weak divergence $`\omega` on {lean}`Ω`. This is the weak form of
+{name}`Orientation.scalarVorticity`. -/
 theorem hasWeakDivergenceOn_neg_rightAngleRotation (hv : HasWeakFDerivOn μ Ω v V) :
     HasWeakDivergenceOn μ Ω (fun x ↦ -J (v x)) (o.weakScalarVorticity V) := by
   rw [funext (o.weakScalarVorticity_def V)]
   simpa using (hv.clm_comp (-J)).hasWeakDivergenceOn
 
-/-- **Pairing with a curl.** A field `v` with weak derivative `V` on `Ω` satisfies
-`∫ ⟪v, -J ∇χ⟫ = ∫ ω χ` for every test function `χ` on `Ω`, where `ω = -trace (J V)` is its weak
-scalar vorticity. -/
+/-- *Pairing with a curl.* A field {lean}`v` with weak derivative {lean}`V` on {lean}`Ω` satisfies
+$`\int \langle v, -J \nabla\chi\rangle = \int \omega \chi` for every test function {lean}`χ` on
+{lean}`Ω`, where $`\omega = -\operatorname{trace}(J(V))` is its weak scalar vorticity. -/
 theorem integral_inner_curlCLM (hv : HasWeakFDerivOn μ Ω v V) (χ : 𝓓(Ω, ℝ)) :
     ∫ x, ⟪v x, o.curlCLM χ x⟫_ℝ ∂μ = ∫ x, o.weakScalarVorticity V x * χ x ∂μ := by
   have h :=
@@ -91,8 +101,9 @@ theorem integral_inner_curlCLM (hv : HasWeakFDerivOn μ Ω v V) (χ : 𝓓(Ω, �
     simp [o.inner_rightAngleRotation_swap]
   simp_rw [hpt, integral_neg, h, neg_neg, mul_comm]
 
-/-- **The viscous term against a curl.** A field `v` with weak derivative `V` on `Ω` satisfies
-`∫ ⟪V, D(-J ∇χ)⟫_HS = -∫ ω Δχ` for every test function `χ` on `Ω`, where `ω = -trace (J V)`. -/
+/-- *The viscous term against a curl.* A field {lean}`v` with weak derivative {lean}`V` on {lean}`Ω`
+satisfies $`\int \langle V, D(-J \nabla\chi)\rangle_{\mathrm{HS}} = -\int \omega \Delta\chi` for
+every test function {lean}`χ` on {lean}`Ω`, where $`\omega = -\operatorname{trace}(J(V))`. -/
 theorem integral_hilbertSchmidtInner_fderiv_curlCLM (hv : HasWeakFDerivOn μ Ω v V)
     (χ : 𝓓(Ω, ℝ)) :
     ∫ x, (V x).hilbertSchmidtInner (fderiv ℝ (o.curlCLM χ : E → E) x) ∂μ =
@@ -100,10 +111,12 @@ theorem integral_hilbertSchmidtInner_fderiv_curlCLM (hv : HasWeakFDerivOn μ Ω 
   rw [hv.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacianCLM,
     laplacianCLM_curlCLM, o.integral_inner_curlCLM hv]
 
-/-- **The convective term against a curl.** A divergence-free field `v ∈ L² ∩ L⁴` with weak
-derivative `V ∈ L²` on the whole space satisfies `∫ ⟪v, D(-J ∇χ) (v)⟫ = ∫ ω ⟪v, ∇χ⟫` for every
-test function `χ`, where `ω = -trace (J V)`. Since `v` is divergence-free, this is the weak form
-of `-v · ∇ω`, that is, `∫ (v · ∇ω) χ = -∫ ω ⟪v, ∇χ⟫`. -/
+/-- *The convective term against a curl.* A divergence-free field $`v \in L^2 \cap L^4` with weak
+derivative $`V \in L^2` on the whole space satisfies
+$`\int \langle v, D(-J \nabla\chi)(v)\rangle = \int \omega \langle v, \nabla\chi\rangle` for every
+test function {lean}`χ`, where $`\omega = -\operatorname{trace}(J(V))`. Since {lean}`v` is
+divergence-free, this is the weak form of $`-v \cdot \nabla\omega`, that is,
+$`\int (v \cdot \nabla\omega) \chi = -\int \omega \langle v, \nabla\chi\rangle`. -/
 theorem integral_inner_fderiv_curlCLM_apply [μ.IsAddHaarMeasure] (hsol : IsSolenoidalOn μ ⊤ v)
     (hv : HasWeakFDerivOn μ ⊤ v V) (hv2 : MemLp v 2 μ) (hv4 : MemLp v 4 μ) (hV2 : MemLp V 2 μ)
     (χ : 𝓓((⊤ : Opens E), ℝ)) :

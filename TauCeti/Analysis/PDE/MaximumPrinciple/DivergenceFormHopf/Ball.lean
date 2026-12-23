@@ -8,61 +8,70 @@ module
 public import TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Bounds
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf's boundary-point lemma for divergence-form equations with Hölder coefficients
 
-Let `B = ball y R` be a ball in an open set `Ω ⊆ ℝ^{n+1}` and let `x₀` lie on its bounding sphere.
-Let `a` be uniformly elliptic on `B` with constants `0 < λ ≤ Λ`, not necessarily symmetric, and
-`α`-Hölder on `closedBall y R` for some `α > 0`, and let `b` be a measurable drift, bounded on `B`.
-Let `u ∈ H¹(Ω)` be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu ≥ 0` in `Ω`, that is
-`energyFormH1 a b 0 u v ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`; when the drift pairing
-`∫_Ω (b · ∇u) v` is integrable, this is the usual weak inequality `a(u, v) + ∫_Ω (b · ∇u) v ≥ 0`
-(`TauCeti.PDE.energyFormH1_eq_energyFormH1_zero_add_setIntegral_inner_of_integrable`). Suppose
-that `u` agrees almost everywhere on `B` with a function `g` continuous on `closedBall y R`,
-`g x₀ < g x` on `B`.
-**Hopf's lemma** (`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg`) says that
-`g` leaves `x₀` at a positive linear rate along the inward normal `-ν`, `ν = (x₀ - y) / R`:
-`ε t ≤ g (x₀ - t ν) - g x₀` for some `ε > 0` and all small `t > 0`.
+Let $`B = \operatorname{ball}(y, R)` be a ball in an open set $`\Omega \subseteq \mathbb{R}^{n+1}`
+and let $`x_0` lie on its bounding sphere. Let $`a` be uniformly elliptic on $`B` with constants
+$`0 < \lambda \le \Lambda`, not necessarily symmetric, and $`\alpha`-Hölder on
+$`\operatorname{closedBall}(y, R)` for some $`\alpha > 0`, and let $`b` be a measurable drift,
+bounded on $`B`. Let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u \ge 0` in $`\Omega`, that is
+$`\operatorname{energyFormH1}(a, b, 0, u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`;
+when the drift pairing $`\int_{\Omega} (b \cdot \nabla u) v` is integrable, this is the usual weak
+inequality $`a(u, v) + \int_{\Omega} (b \cdot \nabla u) v \ge 0`
+({name}`TauCeti.PDE.energyFormH1_eq_energyFormH1_zero_add_setIntegral_inner_of_integrable`). Suppose
+that $`u` agrees almost everywhere on $`B` with a function $`g` continuous on
+$`\operatorname{closedBall}(y, R)`, $`g x_0 < g x` on $`B`. *Hopf's lemma*
+({forward}`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg`) says that $`g` leaves
+$`x_0` at a positive linear rate along the inward normal $`-\nu`, $`\nu = (x_0 - y) / R`:
+$`\varepsilon t \le g(x_0 - t \nu) - g(x_0)` for some $`\varepsilon > 0` and all small $`t > 0`.
 
-The same holds with lower-order terms. For a drift `β ∈ L^q(B)` with a finite exponent
-`max(2, n + 1) < q < ∞`, and a zeroth-order coefficient `c ≥ 0` in `L^{q/2}(B)` and in the Morrey
-space `L^{1, n + γ}(B)` for some `γ > 0`, a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + βⁱ ∂ᵢu + c u ≥ 0`, in the same sense `energyFormH1 a β c u v ≥ 0`, satisfies the
-same conclusion as soon as `c g(x₀) ≤ 0`
-(`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_memLp`). In Rosales's sign
-convention these are the terms `cⁱ Dᵢu` with `cⁱ ∈ L^q` and `d u` with `d ≤ 0` in
-`L^{q/2} ∩ L^{1,α}`. This is the class of his Theorem 4.1 with no lower-order term inside the
-divergence, except that `q > 2` is also required, which matters only in dimension one. A bounded
-coefficient lies in both spaces. With a bounded drift, a bounded `c` of either sign is allowed when
-`g x₀ = 0`
-(`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_nonpos`). The sign condition
-is needed: on `(0, 2)`, `cosh` solves `-u'' + u = 0` and has its minimum `1` over `[0, 2)` only at
-`0`, where its derivative vanishes. The Hölder continuity of `a` cannot be dropped, by Meyers'
-example (`TauCeti.Analysis.PDE.MaximumPrinciple.HalfDisk`); in non-divergence form no regularity
-of the coefficients is needed
-(`TauCeti.PDE.exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`).
+The same holds with lower-order terms. For a drift $`\beta \in L^q(B)` with a finite exponent
+$`\max(2, n + 1) < q < \infty`, and a zeroth-order coefficient $`c \ge 0` in $`L^{q/2}(B)` and in
+the Morrey space $`L^{1, n + \gamma}(B)` for some $`\gamma > 0`, a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + \beta^i \partial_i u + c u \ge 0`, in the same sense
+$`\operatorname{energyFormH1}(a, \beta, c, u, v) \ge 0`, satisfies the same conclusion as soon as
+$`c g(x_0) \le 0`
+({forward}`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_memLp`). In Rosales's
+sign convention these are the terms $`c^i D_iu` with $`c^i \in L^q` and $`d u` with $`d \le 0` in
+$`L^{q/2} \cap L^{1,\alpha}`. This is the class of his Theorem 4.1 with no lower-order term inside
+the divergence, except that $`q > 2` is also required, which matters only in dimension one. A
+bounded coefficient lies in both spaces. With a bounded drift, a bounded $`c` of either sign is
+allowed when $`g x_0 = 0`
+({forward}`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_nonpos`). The sign
+condition is needed: on $`(0, 2)`, {name}`Real.cosh` solves $`-u'' + u = 0` and has its minimum $`1`
+over $`[0, 2)` only at $`0`, where its derivative vanishes. The Hölder continuity of $`a` cannot be
+dropped, by Meyers' example ({module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.HalfDisk`); in
+non-divergence form no regularity of the coefficients is needed
+({name (scope := "TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma")}`TauCeti.PDE.exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`).
 
-The proofs rescale a small ball tangent to `B` at `x₀` to the unit annulus and apply Hopf's lemma
-in normal form there (`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf`). Under
-the blow-up the drift and the mass become small in `L^q` and `L^{q/2}` because `q > n + 1`, and
-the Morrey norm of the mass is multiplied by a positive power of `ε`.
+The proofs rescale a small ball tangent to $`B` at $`x_0` to the unit annulus and apply Hopf's lemma
+in normal form there ({module}`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf`). Under
+the blow-up the drift and the mass become small in $`L^q` and $`L^{q/2}` because $`q > n + 1`, and
+the Morrey norm of the mass is multiplied by a positive power of $`\varepsilon`.
 
 The first-order term inside the divergence is treated in
-`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Flux`: for supersolutions of
-`-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + βⁱ ∂ᵢu + c u ≥ 0` with a Hölder flux coefficient `e`, under the sign
-condition `-∂ᵢeⁱ + c ≥ 0` and `g x₀ ≤ 0`, the same conclusion holds
-(`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_add_setIntegral_flux_nonneg`). That
-proof reduces to the results here by the change of unknown `v = e^H (u - g x₀)`, which removes
-the flux term. Together they cover the class of Rosales's Theorem 4.1 on a ball, again with `q > 2`.
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Flux`: for supersolutions
+of $`-\partial_i(a^{ij} \partial_j u + e^i u) + \beta^i \partial_i u + c u \ge 0` with a Hölder flux
+coefficient $`e`, under the sign condition $`-\partial_i e^i + c \ge 0` and $`g x_0 \le 0`, the same
+conclusion holds
+({name (scope := "TauCeti.Analysis.PDE.MaximumPrinciple.DivergenceFormHopf.Flux")}`TauCeti.PDE.exists_pos_mul_le_sub_of_forall_energyFormH1_add_setIntegral_flux_nonneg`).
+That proof reduces to the results here by the change of unknown $`v = e^H (u - g(x_0))`, which
+removes the flux term. Together they cover the class of Rosales's Theorem 4.1 on a ball, again with
+$`q > 2`.
 
 ## References
 
-* L. Rosales, *Generalizing Hopf's boundary point lemma*, Canad. Math. Bull. **62** (2019),
+* L. Rosales, _Generalizing Hopf's boundary point lemma_, Canad. Math. Bull. *62* (2019),
   arXiv:1806.07003, Theorem 4.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 3.4 (the classical boundary-point lemma), Theorem 8.1 and the remark after Theorem 8.16
-  (the weak maximum principle with drifts in `L^q`).
+  (the weak maximum principle with drifts in $`L^q`).
 -/
 
 public section
@@ -82,11 +91,12 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
 /-! ### Hopf's lemma -/
 
-/-- **Rescaled coefficients.** For a point `y + R ν` of the sphere `∂B(y, R)` and `0 < ε ≤ R`, the
-homothety `T z = ε z + y + (R - ε) ν` maps the closed unit ball into `closedBall y R`, with
-`T ν = y + R ν`, and the open unit ball into `ball y R`. The coefficients `a ∘ T` keep the
-ellipticity constants, are `α`-Hölder with constant `K_a ε^α`, and stay within `K_a (2 ε)^α` of the
-frozen coefficient `a (y + R ν)`. -/
+/-- *Rescaled coefficients.* For a point $`y + R \nu` of the sphere $`\partial B(y, R)` and
+$`0 < \varepsilon \le R`, the homothety $`T z = \varepsilon z + y + (R - \varepsilon) \nu` maps the
+closed unit ball into {lean}`closedBall y R`, with $`T \nu = y + R \nu`, and the open unit ball into
+{lean}`ball y R`. The coefficients $`a \circ T` keep the ellipticity constants, are {lean}`α`-Hölder
+with constant $`K_a \varepsilon^{\alpha}`, and stay within $`K_a (2 \varepsilon)^{\alpha}` of the
+frozen coefficient $`a(y + R \nu)`. -/
 private theorem rescaled_coefficient {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {y ν : E}
     {R lam Lam : ℝ} {α Ka : ℝ≥0} (hν : ‖ν‖ = 1)
     (hell : UniformlyEllipticOn (closedBall y R) a lam Lam)
@@ -138,7 +148,8 @@ private theorem rescaled_coefficient {a : E → Matrix (Fin (n + 1)) (Fin (n + 1
       linarith)
     nlinarith
 
-/-- A scale `ε ∈ (0, R]` at which `η = K (2 ε)^α` satisfies `η ≤ 1` and `C η ≤ m / 2`. -/
+/-- A scale $`\varepsilon \in (0, R]` at which $`\eta = K (2 \varepsilon)^{\alpha}` satisfies
+$`\eta \le 1` and $`C \eta \le m / 2`. -/
 private theorem exists_scale {K C m R α : ℝ} (hK : 0 ≤ K) (hC : 0 ≤ C) (hm : 0 < m) (hR : 0 < R)
     (hα : 0 < α) : ∃ ε, 0 < ε ∧ ε ≤ R ∧ K * (2 * ε) ^ α ≤ 1 ∧ C * (K * (2 * ε) ^ α) ≤ m / 2 := by
   set δ := min 1 (m / (2 * (C + 1)))
@@ -158,8 +169,9 @@ private theorem exists_scale {K C m R α : ℝ} (hK : 0 ≤ K) (hC : 0 ≤ C) (h
   exact ⟨hη.trans (min_le_left _ _), by nlinarith [mul_nonneg hK (Real.rpow_nonneg
     (by positivity : (0 : ℝ) ≤ 2 * min R (r / 2)) α)]⟩
 
-/-- **Undoing the rescaling.** Linear growth of `g` along `t ↦ x₀ - ε t ν` for `0 < t < τ` is linear
-growth along `s ↦ x₀ - s ν` for `0 < s < ε τ`. -/
+/-- *Undoing the rescaling.* Linear growth of {lean}`g` along $`t \mapsto x_0 - \varepsilon t \nu`
+for $`0 < t < \tau` is linear growth along $`s \mapsto x_0 - s \nu` for $`0 < s < \varepsilon \tau`.
+-/
 private theorem exists_pos_mul_le_sub_of_rescaled {g : E → ℝ} {x₀ ν : E} {ε τ c : ℝ}
     (hε : 0 < ε) (hτ : 0 < τ) (hc : 0 < c)
     (h : ∀ t ∈ Ioo 0 τ, g x₀ + c * t ≤ g (x₀ - (ε * t) • ν)) :
@@ -170,11 +182,11 @@ private theorem exists_pos_mul_le_sub_of_rescaled {g : E → ℝ} {x₀ ν : E} 
   have hrw : c / ε * s = c * (s / ε) := by ring
   linarith
 
-/-- **Boundary values on the annulus.** If `g` is continuous on `closedBall y R`, larger on
-`ball y R` than at the point `y + R ν` of its sphere, and `T` maps the closed unit ball into
-`closedBall y R` and the open unit ball into `ball y R`, then `g ∘ T` is at least `g (y + R ν)` on
-the unit sphere, and at least `g (y + R ν) + θ Φ` on the sphere of radius `1/2`, for some `θ > 0`
-and every `κ > 0`. -/
+/-- *Boundary values on the annulus.* If {lean}`g` is continuous on {lean}`closedBall y R`, larger
+on {lean}`ball y R` than at the point $`y + R \nu` of its sphere, and {lean}`T` maps the closed unit
+ball into {lean}`closedBall y R` and the open unit ball into {lean}`ball y R`, then $`g \circ T` is
+at least $`g(y + R \nu)` on the unit sphere, and at least $`g(y + R \nu) + \theta \Phi` on the
+sphere of radius $`1/2`, for some $`\theta > 0` and every $`\kappa > 0`. -/
 private theorem exists_pos_add_mul_gaussBarrier_le {g : E → ℝ} {y x₀ : E} {R : ℝ} (hR : 0 < R)
     (hg : ContinuousOn g (closedBall y R)) (hmin : ∀ x ∈ ball y R, g x₀ < g x) {T : E → E}
     (hT : Continuous T) (hTc : MapsTo T (closedBall 0 1) (closedBall y R))
@@ -200,9 +212,10 @@ private theorem exists_pos_add_mul_gaussBarrier_le {g : E → ℝ} {y x₀ : E} 
   rw [hΦ, div_mul_cancel₀ _ hm₀.ne']
   linarith [isMinOn_iff.1 hmin₀ z hz]
 
-/-- **Rescaled `L^q` functions.** If `F ∈ L^q(B(y, R))` and the homothety `T z = ε z + p`, `ε > 0`,
-maps the annulus into `B(y, R)`, then for `s ≥ 0` the function `s (F ∘ T)` lies in `L^q` of the
-annulus, with norm at most `s ε^{-(n + 1) / q} ‖F‖_{L^q}`. -/
+/-- *Rescaled $`L^q` functions.* If $`F \in L^q(B(y, R))` and the homothety
+$`T z = \varepsilon z + p`, $`\varepsilon > 0`, maps the annulus into $`B(y, R)`, then for
+$`s \ge 0` the function $`s (F \circ T)` lies in $`L^q` of the annulus, with norm at most
+$`s \varepsilon^{-(n + 1) / q} \|F\|_{L^q}`. -/
 private theorem memLp_rescaled {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {F : E → G}
     {y p : E} {R ε s : ℝ} {q : ℝ≥0∞} (hF : MemLp F q (volume.restrict (ball y R))) (hε : 0 < ε)
     (hs : 0 ≤ s)
@@ -225,9 +238,10 @@ private theorem memLp_rescaled {G : Type*} [NormedAddCommGroup G] [NormedSpace �
   rw [show -((n : ℝ) + 1) / q.toReal = (-((n + 1 : ℕ) : ℝ)) * q.toReal⁻¹ by push_cast; ring,
     Real.rpow_mul hε.le, Real.rpow_neg hε.le, Real.rpow_natCast]
 
-/-- **Rescaled mass coefficient in a Morrey space.** If the homothety `T z = ε z + p`, `ε > 0`, maps
-the annulus into `B(y, R)`, then the Morrey norm `‖·‖_{L^{1, n + α}}` of `ε² c ∘ T` on the annulus
-is at most `ε^{1 + α}` times that of `c` on `B(y, R)`. -/
+/-- *Rescaled mass coefficient in a Morrey space.* If the homothety $`T z = \varepsilon z + p`,
+$`\varepsilon > 0`, maps the annulus into $`B(y, R)`, then the Morrey norm
+$`\|\cdot\|_{L^{1, n + \alpha}}` of $`\varepsilon^2 c \circ T` on the annulus is at most
+$`\varepsilon^{1 + \alpha}` times that of {lean}`c` on $`B(y, R)`. -/
 private theorem morreyNormPow_rescaled_le {c : E → ℝ} {y p : E} {R ε : ℝ} {α : ℝ≥0} (hε : 0 < ε)
     (hmaps : MapsTo (fun z : E => ε • z + p) (unitAnnulus (n := n) : Set E) (ball y R)) :
     morreyNormPow volume (unitAnnulus (n := n) : Set E) 1 (n + α)
@@ -255,7 +269,8 @@ private theorem morreyNormPow_rescaled_le {c : E → ℝ} {y p : E} {R ε : ℝ}
         push_cast
         ring
 
-/-- For `δ > 0`, `K ≥ 0` and `m > 0`, every small enough `ε > 0` has `ε^δ K ≤ m`. -/
+/-- For $`\delta > 0`, $`K \ge 0` and $`m > 0`, every small enough $`\varepsilon > 0` has
+$`\varepsilon^{\delta} K \le m`. -/
 private theorem exists_pos_forall_rpow_mul_le {δ K m : ℝ} (hδ : 0 < δ) (hK : 0 ≤ K) (hm : 0 < m) :
     ∃ ε₀ > 0, ∀ ε, 0 < ε → ε ≤ ε₀ → ε ^ δ * K ≤ m := by
   refine ⟨(m / (K + 1)) ^ δ⁻¹, by positivity, fun ε hε hεε₀ => ?_⟩
@@ -266,8 +281,9 @@ private theorem exists_pos_forall_rpow_mul_le {δ K m : ℝ} (hδ : 0 < δ) (hK 
       rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
       nlinarith
 
-/-- A scale `ε ∈ (0, R]` as in `exists_scale` at which moreover
-`D (ε^{δ₁} N₁ + ε^{δ₂} N₂ + ε^{δ₃} N₃) ≤ m` for exponents `δᵢ > 0` and `Nᵢ ≥ 0`. -/
+/-- A scale $`\varepsilon \in (0, R]` as in {name}`exists_scale` at which moreover
+$`D (\varepsilon^{\delta_1} N_1 + \varepsilon^{\delta_2} N_2 + \varepsilon^{\delta_3} N_3) \le m`
+for exponents $`\delta_i > 0` and $`N_i \ge 0`. -/
 private theorem exists_scale_of_rpow {K C m R α D δ₁ δ₂ δ₃ N₁ N₂ N₃ : ℝ} (hK : 0 ≤ K) (hC : 0 ≤ C)
     (hm : 0 < m) (hR : 0 < R) (hα : 0 < α) (hD : 0 ≤ D) (hδ₁ : 0 < δ₁) (hδ₂ : 0 < δ₂)
     (hδ₃ : 0 < δ₃) (hN₁ : 0 ≤ N₁) (hN₂ : 0 ≤ N₂) (hN₃ : 0 ≤ N₃) :
@@ -293,11 +309,13 @@ private theorem exists_scale_of_rpow {K C m R α D δ₁ δ₂ δ₃ N₁ N₂ N
         rw [div_le_iff₀ (by positivity)]
         nlinarith
 
-/-- **The rescaled lower-order terms.** Let `β ∈ L^q(B(y, R))` and `c ∈ L^{q/2}(B(y, R))` with
-Morrey norm `‖c‖_{L^{1, n + α}} ≤ M`, and let the homothety `T z = ε z + p`, `ε > 0`, map the
-annulus into `B(y, R)`. Then on the annulus `ε β ∘ T ∈ L^q`, `ε² c ∘ T ∈ L^{q/2}` with Morrey norm
-at most `ε^{1 + α} M`, and the sum of the three norms is at most
-`ε^{1 - (n + 1)/q} ‖β‖_{L^q} + ε^{2 - 2 (n + 1)/q} ‖c‖_{L^{q/2}} + ε^{1 + α} M`. -/
+/-- *The rescaled lower-order terms.* Let $`\beta \in L^q(B(y, R))` and $`c \in L^{q/2}(B(y, R))`
+with Morrey norm $`\|c\|_{L^{1, n + \alpha}} \le M`, and let the homothety
+$`T z = \varepsilon z + p`, $`\varepsilon > 0`, map the annulus into $`B(y, R)`. Then on the annulus
+$`\varepsilon \beta \circ T \in L^q`, $`\varepsilon^2 c \circ T \in L^{q/2}` with Morrey norm at
+most $`\varepsilon^{1 + \alpha} M`, and the sum of the three norms is at most
+$`\varepsilon^{1 - (n + 1)/q} \|\beta\|_{L^q} + \varepsilon^{2 - 2 (n + 1)/q} \|c\|_{L^{q/2}} + \varepsilon^{1 + \alpha} M`.
+-/
 private theorem rescaled_lower_order {β : E → E} {c : E → ℝ} {y p : E} {R ε : ℝ} {q : ℝ≥0∞}
     {α M : ℝ≥0} (hβ : MemLp β q (volume.restrict (ball y R)))
     (hcq : MemLp c (q / 2) (volume.restrict (ball y R)))
@@ -342,26 +360,30 @@ Morrey norm `‖ε² c ∘ T‖_{L^{1, n + α}}` is `ε^{1 + α}` times that of 
 (`TauCeti.MeasureTheory.morreyNormPow_comp_add_smul`). Hopf's lemma on the annulus
 (`TauCeti.PDE.exists_add_mul_le_of_forall_energyFormH1_nonneg_unitAnnulus`) then gives linear
 growth of `u ∘ T` along the inward normal at `ν`, which is linear growth of `g` at `x₀`. -/
-/-- **Hopf's lemma with a drift and a mass term, under the sign condition `c g(x₀) ≤ 0`.** Let
-`B = ball y R ⊆ Ω ⊆ ℝⁿ⁺¹` and let `x₀` lie on its bounding sphere. Let `a` be uniformly elliptic on
-`B` with constants `λ, Λ`, not necessarily symmetric, and `α`-Hölder on `closedBall y R`, `α > 0`,
-let the drift `β` lie in `L^q(B)` for a finite exponent `max(2, n + 1) < q < ∞`, and let the mass
-coefficient `c ≥ 0` lie in `L^{q/2}(B)` and in the Morrey space `L^{1, n + γ}(B)` for some
-`γ > 0`. Let `u ∈ H¹(Ω)` be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + βⁱ ∂ᵢu + c u ≥ 0` in `Ω`, in
-the sense that `energyFormH1 a β c u v ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, which is the usual
-split weak inequality when the drift and mass pairings are integrable. Let `u` be equal almost
-everywhere on `B` to a function `g` continuous on `closedBall y R` with `g x₀ < g x` for every
-`x ∈ B`, and suppose that `c g(x₀) ≤ 0` on `B`, for instance `g x₀ ≤ 0`. Then, with
-`ν = (x₀ - y) / R` the outer unit normal of `B` at `x₀`, `ε t ≤ g (x₀ - t ν) - g x₀` for some
-`ε > 0` and all small `t > 0`.
+/-- *Hopf's lemma with a drift and a mass term, under the sign condition $`c g(x_0) \le 0`.* Let
+$`B = \operatorname{ball}(y, R) \subseteq \Omega \subseteq \mathbb{R}^{n+1}` and let {lean}`x₀` lie
+on its bounding sphere. Let {lean}`a` be uniformly elliptic on $`B` with constants
+$`\lambda, \Lambda`, not necessarily symmetric, and {lean}`α`-Hölder on {lean}`closedBall y R`,
+$`\alpha > 0`, let the drift {lean}`β` lie in $`L^q(B)` for a finite exponent
+$`\max(2, n + 1) < q < \infty`, and let the mass coefficient $`c \ge 0` lie in $`L^{q/2}(B)` and in
+the Morrey space $`L^{1, n + \gamma}(B)` for some $`\gamma > 0`. Let $`u \in H^1(\Omega)` be a weak
+supersolution of $`-\partial_i(a^{ij} \partial_j u) + \beta^i \partial_i u + c u \ge 0` in
+{lean}`Ω`, in the sense that $`\operatorname{energyFormH1}(a, \beta, c, u, v) \ge 0` for every
+nonnegative $`v \in H^1_0(\Omega)`, which is the usual split weak inequality when the drift and mass
+pairings are integrable. Let {lean}`u` be equal almost everywhere on $`B` to a function {lean}`g`
+continuous on {lean}`closedBall y R` with $`g x_0 < g x` for every $`x \in B`, and suppose that
+$`c g(x_0) \le 0` on $`B`, for instance {lean}`g x₀ ≤ 0`. Then, with $`\nu = (x_0 - y) / R` the
+outer unit normal of $`B` at {lean}`x₀`, $`\varepsilon t \le g(x_0 - t \nu) - g(x_0)` for some
+$`\varepsilon > 0` and all small $`t > 0`.
 
 This is Rosales's Theorem 4.1 in the case with no lower-order term inside the divergence: in his
-sign convention the drift is `cⁱ ∈ L^q` and the zeroth-order coefficient is `d = -c ≤ 0` in
-`L^{q/2} ∩ L^{1, n + γ}`, his `L^{q/2} ∩ L^{1,α}` in dimension `n + 1`. The bound `q > n + 1` is a
-scaling condition, and `q > 2`, which matters only in dimension one, is a hypothesis of the weak
-comparison principle with a drift in `L^q`. The sign condition cannot be dropped: on the interval
-`(0, 2)`, `cosh` solves `-u'' + u = 0`, and its minimum `cosh 0 = 1` over `[0, 2)` is attained
-only at the boundary point `0`, where its derivative vanishes. -/
+sign convention the drift is $`c^i \in L^q` and the zeroth-order coefficient is $`d = -c \le 0` in
+$`L^{q/2} \cap L^{1, n + \gamma}`, his $`L^{q/2} \cap L^{1,\alpha}` in dimension $`n + 1`. The bound
+$`q > n + 1` is a scaling condition, and $`q > 2`, which matters only in dimension one, is a
+hypothesis of the weak comparison principle with a drift in $`L^q`. The sign condition cannot be
+dropped: on the interval $`(0, 2)`, {name}`Real.cosh` solves $`-u'' + u = 0`, and its minimum
+$`\operatorname{cosh}(0) = 1` over $`[0, 2)` is attained only at the boundary point $`0`, where its
+derivative vanishes. -/
 theorem exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_memLp {Ω : Opens E}
     {u : W1p volume Ω 2} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {β : E → E}
     {c g : E → ℝ} {y x₀ : E} {R lam Lam : ℝ} {α γ Ka : ℝ≥0} {q : ℝ≥0∞} (hα : 0 < α)
@@ -468,8 +490,8 @@ theorem exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_memLp {Ω : Opens
   have h := hlin t ht
   rwa [Function.comp_apply, hpt] at h
 
-/-- A measurable coefficient bounded on `ball y R` lies in `L^{(n + 3)/2}` there and in the Morrey
-space `L^{1, n + 1/2}` there. -/
+/-- A measurable coefficient bounded on {lean}`ball y R` lies in $`L^{(n + 3)/2}` there and in the
+Morrey space $`L^{1, n + 1/2}` there. -/
 private theorem memLp_and_morreyNormPow_ne_top_of_bound {c : E → ℝ} {y : E} {R M : ℝ}
     (hcm : AEStronglyMeasurable c (volume.restrict (ball y R)))
     (hcM : ∀ x ∈ ball y R, |c x| ≤ M) :
@@ -493,7 +515,8 @@ private theorem memLp_and_morreyNormPow_ne_top_of_bound {c : E → ℝ} {y : E} 
     field_simp
     ring
 
-/-- A drift bounded on `ball y R` lies in `L^{n+3}` there, and `n + 3 > max 2 (n + 1)`. -/
+/-- A drift bounded on {lean}`ball y R` lies in $`L^{n+3}` there, and {lean}`n + 3 > max 2 (n + 1)`.
+-/
 private theorem memLp_exponent_add_three {b : E → E} {y : E} {R Bb : ℝ}
     (hbm : AEStronglyMeasurable b (volume.restrict (ball y R))) (hbB : ∀ x ∈ ball y R, ‖b x‖ ≤ Bb) :
     MemLp b ((n + 3 : ℕ) : ℝ≥0∞) (volume.restrict (ball y R)) ∧ 2 < ((n + 3 : ℕ) : ℝ≥0∞) ∧
@@ -504,15 +527,18 @@ private theorem memLp_exponent_add_three {b : E → E} {y : E} {R Bb : ℝ}
     (ae_of_all _ hbB))).mono_exponent le_top, by exact_mod_cast (by omega : 2 < n + 3),
     by rw [ENNReal.toReal_natCast]; push_cast; linarith⟩
 
-/-- **Hopf's boundary-point lemma for divergence-form equations with Hölder coefficients.** Let
-`B = ball y R ⊆ Ω` and let `x₀` lie on its bounding sphere. Let `a` be uniformly elliptic on `B`
-with constants `λ, Λ`, not necessarily symmetric, and `α`-Hölder on `closedBall y R`, `α > 0`, and
-let `b` be a measurable drift with `‖b‖ ≤ B_b` on `B`. Let `u ∈ H¹(Ω)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu ≥ 0` in `Ω`, that is `energyFormH1 a b 0 u v ≥ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`, equal almost everywhere on `B` to a function `g` continuous on `closedBall y R` with
-`g x₀ < g x` for every `x ∈ B`. Then `g` leaves its minimum `x₀` at a positive linear rate along
-the inward normal: with `ν = (x₀ - y) / R` the outer unit normal of `B` at `x₀`,
-`ε t ≤ g (x₀ - t ν) - g x₀` for some `ε > 0` and all small `t > 0`. -/
+/-- *Hopf's boundary-point lemma for divergence-form equations with Hölder coefficients.* Let
+$`B = \operatorname{ball}(y, R) \subseteq \Omega` and let {lean}`x₀` lie on its bounding sphere. Let
+{lean}`a` be uniformly elliptic on $`B` with constants $`\lambda, \Lambda`, not necessarily
+symmetric, and {lean}`α`-Hölder on {lean}`closedBall y R`, $`\alpha > 0`, and let {lean}`b` be a
+measurable drift with $`\|b\| \le B_b` on $`B`. Let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u \ge 0` in {lean}`Ω`, that is
+$`\operatorname{energyFormH1}(a, b, 0, u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`,
+equal almost everywhere on $`B` to a function {lean}`g` continuous on {lean}`closedBall y R` with
+$`g x_0 < g x` for every $`x \in B`. Then {lean}`g` leaves its minimum {lean}`x₀` at a positive
+linear rate along the inward normal: with $`\nu = (x_0 - y) / R` the outer unit normal of $`B` at
+{lean}`x₀`, $`\varepsilon t \le g(x_0 - t \nu) - g(x_0)` for some $`\varepsilon > 0` and all small
+$`t > 0`. -/
 theorem exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg {Ω : Opens E}
     {u : W1p volume Ω 2} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {g : E → ℝ}
     {y x₀ : E} {R lam Lam Bb : ℝ} {α Ka : ℝ≥0} (hα : 0 < α) (hR : 0 < R) (hx₀ : x₀ ∈ sphere y R)
@@ -532,21 +558,25 @@ theorem exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg {Ω : Opens E}
     (by rw [morreyNormPow_zero one_pos]; exact ENNReal.zero_ne_top) hu hg hug hmin
     (fun _ _ => by simp)
 
-/-- **Hopf's boundary-point lemma for divergence-form equations with a drift and a mass term.**
-Let `B = ball y R ⊆ Ω` and let `x₀` lie on its bounding sphere. Let `a` be uniformly elliptic on
-`B` with constants `λ, Λ`, not necessarily symmetric, and `α`-Hölder on `closedBall y R`, `α > 0`,
-let `b` be a measurable drift with `‖b‖ ≤ B_b` on `B`, and let `c` be measurable with `|c| ≤ M` on
-`B`. Let `u ∈ H¹(Ω)` be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` in `Ω`, that is
-`a(u, v) + ∫ (b · ∇u) v + ∫ c u v ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, equal almost everywhere
-on `B` to a function `g` continuous on `closedBall y R` with `g x₀ < g x` for every `x ∈ B` and
-`g x₀ ≤ 0`. Suppose moreover that `c ≥ 0` on `B` or `g x₀ = 0`. Then, with `ν = (x₀ - y) / R` the
-outer unit normal of `B` at `x₀`, `ε t ≤ g (x₀ - t ν) - g x₀` for some `ε > 0` and all small
-`t > 0`.
+/-- *Hopf's boundary-point lemma for divergence-form equations with a drift and a mass term.* Let
+$`B = \operatorname{ball}(y, R) \subseteq \Omega` and let {lean}`x₀` lie on its bounding sphere. Let
+{lean}`a` be uniformly elliptic on $`B` with constants $`\lambda, \Lambda`, not necessarily
+symmetric, and {lean}`α`-Hölder on {lean}`closedBall y R`, $`\alpha > 0`, let {lean}`b` be a
+measurable drift with $`\|b\| \le B_b` on $`B`, and let {lean}`c` be measurable with $`|c| \le M` on
+$`B`. Let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` in {lean}`Ω`, that is
+$`a(u, v) + \int (b \cdot \nabla u) v + \int c u v \ge 0` for every nonnegative
+$`v \in H^1_0(\Omega)`, equal almost everywhere on $`B` to a function {lean}`g` continuous on
+{lean}`closedBall y R` with $`g x_0 < g x` for every $`x \in B` and {lean}`g x₀ ≤ 0`. Suppose
+moreover that $`c \ge 0` on $`B` or {lean}`g x₀ = 0`. Then, with $`\nu = (x_0 - y) / R` the outer
+unit normal of $`B` at {lean}`x₀`, $`\varepsilon t \le g(x_0 - t \nu) - g(x_0)` for some
+$`\varepsilon > 0` and all small $`t > 0`.
 
-When `g x₀ = 0`, `u ≥ 0` on `B`, so the negative part of `c` may be dropped and `c` may have
-either sign. The sign condition `g x₀ ≤ 0` cannot be dropped: on the interval `(0, 2)`, `cosh`
-solves `-u'' + u = 0`, and its minimum `cosh 0 = 1` over `[0, 2)` is attained only at the boundary
-point `0`, where its derivative vanishes. -/
+When {lean}`g x₀ = 0`, $`u \ge 0` on $`B`, so the negative part of {lean}`c` may be dropped and
+{lean}`c` may have either sign. The sign condition {lean}`g x₀ ≤ 0` cannot be dropped: on the
+interval $`(0, 2)`, {name}`Real.cosh` solves $`-u'' + u = 0`, and its minimum
+$`\operatorname{cosh}(0) = 1` over $`[0, 2)` is attained only at the boundary point $`0`, where its
+derivative vanishes. -/
 theorem exists_pos_mul_le_sub_of_forall_energyFormH1_nonneg_of_nonpos {Ω : Opens E}
     {u : W1p volume Ω 2} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E}
     {c g : E → ℝ} {y x₀ : E} {R lam Lam Bb M : ℝ} {α Ka : ℝ≥0} (hα : 0 < α) (hR : 0 < R)

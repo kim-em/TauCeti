@@ -9,6 +9,9 @@ public import TauCeti.Analysis.PDE.GreenFunction.Planar
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Dilation
 public import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Topology.MetricSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar Green kernel on a disk
@@ -19,15 +22,16 @@ and zero on its boundary. Its singular part is the scaled planar Newtonian kerne
 the difference is harmonic throughout the disk. These properties allow the kernel to be
 used in Green-potential representations on balls with arbitrary center and radius.
 
-The kernel is symmetric in its pole and its point (`TauCeti.planarGreenKernelDisk_comm`), and with
-its pole at the centre it is `(2π)⁻¹ log (R / ‖z - c‖)`
-(`TauCeti.planarGreenKernelDisk_center_left`). For a pole `a` and a point `z ≠ a` of the closed
-disk it is nonnegative (`TauCeti.planarGreenKernelDisk_nonneg`) and at most
-`(2π)⁻¹ log (2R / ‖z - a‖)` (`TauCeti.planarGreenKernelDisk_le`), so it is dominated by the
-Newtonian kernel up to a constant (`TauCeti.abs_planarGreenKernelDisk_le`).
+The kernel is symmetric in its pole and its point ({forward}`TauCeti.planarGreenKernelDisk_comm`),
+and with its pole at the centre it is $`(2\pi)^{-1} \log (R / \|z - c\|)`
+({forward}`TauCeti.planarGreenKernelDisk_center_left`). For a pole $`a` and a point $`z \ne a` of
+the closed disk it is nonnegative ({forward}`TauCeti.planarGreenKernelDisk_nonneg`) and at most
+$`(2\pi)^{-1} \log (2R / \|z - a\|)` ({forward}`TauCeti.planarGreenKernelDisk_le`), so it is
+dominated by the Newtonian kernel up to a constant
+({forward}`TauCeti.abs_planarGreenKernelDisk_le`).
 
 The normalization follows the standard method-of-images formula in Evans,
-*Partial Differential Equations*, Chapter 2, Section 2.2.
+_Partial Differential Equations_, Chapter 2, Section 2.2.
 -/
 
 public section
@@ -38,8 +42,9 @@ namespace TauCeti
 
 open InnerProductSpace
 
-/-- The Dirichlet Green kernel of the disk `Metric.ball c R`, obtained from the unit-disk
-kernel by the similarity `z ↦ R⁻¹ • (z - c)`. The parameter `R` is intended to be positive. -/
+/-- The Dirichlet Green kernel of the disk {lean}`Metric.ball c R`, obtained from the unit-disk
+kernel by the similarity $`z \mapsto R^{-1} \cdot (z - c)`. The parameter {lean}`R` is intended to
+be positive. -/
 def planarGreenKernelDisk (c : ℂ) (R : ℝ) (a z : ℂ) : ℝ :=
   planarGreenKernel (R⁻¹ • (a - c)) (R⁻¹ • (z - c))
 
@@ -160,7 +165,8 @@ theorem differentiableAt_planarGreenKernelDisk {c a z : ℂ} {R : ℝ}
   simpa only [Function.comp_def] using
     (differentiableAt_planarGreenKernel hne hca).comp z hcoord
 
-/-- With its pole at the centre, the disk kernel is `G(c, z) = (2π)⁻¹ log (R / ‖z - c‖)`. -/
+/-- With its pole at the centre, the disk kernel is $`G(c, z) = (2\pi)^{-1} \log (R / \|z - c\|)`.
+-/
 @[simp] theorem planarGreenKernelDisk_center_left (c : ℂ) (R : ℝ) (z : ℂ) :
     planarGreenKernelDisk c R c z = (2 * Real.pi)⁻¹ * Real.log (R / ‖z - c‖) := by
   rw [planarGreenKernelDisk_def, sub_self, smul_zero, planarGreenKernel_zero_left]
@@ -173,8 +179,8 @@ theorem differentiableAt_planarGreenKernelDisk {c a z : ℂ} {R : ℝ}
     planarNewtonianKernel_def, Real.log_div hR hz']
   ring
 
-/-- Evaluated at the centre, the disk kernel with pole `a` is
-`G(a, c) = (2π)⁻¹ log (R / ‖a - c‖)`. -/
+/-- Evaluated at the centre, the disk kernel with pole {lean}`a` is
+$`G(a, c) = (2\pi)^{-1} \log (R / \|a - c\|)`. -/
 @[simp] theorem planarGreenKernelDisk_center_right (c : ℂ) (R : ℝ) (a : ℂ) :
     planarGreenKernelDisk c R a c = (2 * Real.pi)⁻¹ * Real.log (R / ‖a - c‖) := by
   rw [planarGreenKernelDisk_comm, planarGreenKernelDisk_center_left]
@@ -193,8 +199,8 @@ theorem planarGreenKernelDisk_nonneg {c a z : ℂ} {R : ℝ} (ha : ‖a - c‖ �
   · rw [planarGreenKernelDisk_comm]
     exact (planarGreenKernelDisk_eq_zero_of_norm_sub_eq hR ha).ge
 
-/-- On the diagonal of the closed disk the kernel is nonpositive: `G(z, z) = -Φ(1 - ‖z'‖²)` for
-the normalized point `z' = R⁻¹ • (z - c)`, and `0 ≤ 1 - ‖z'‖² ≤ 1`. -/
+/-- On the diagonal of the closed disk the kernel is nonpositive: $`G(z, z) = -\Phi(1 - \|z'\|^2)`
+for the normalized point $`z' = R^{-1} \cdot (z - c)`, and $`0 \le 1 - \|z'\|^2 \le 1`. -/
 theorem planarGreenKernelDisk_self_nonpos {c z : ℂ} {R : ℝ} (hz : ‖z - c‖ ≤ R) :
     planarGreenKernelDisk c R z z ≤ 0 := by
   set z' := R⁻¹ • (z - c)
@@ -210,10 +216,10 @@ theorem planarGreenKernelDisk_self_nonpos {c z : ℂ} {R : ℝ} (hz : ‖z - c�
     Real.norm_of_nonneg (by nlinarith [norm_nonneg z'])]
   nlinarith [norm_nonneg z']
 
-/-- **The logarithmic bound on the disk kernel.** For a pole `a` and a point `z` of the closed
-disk, `G(a, z) ≤ (2π)⁻¹ log (2R / ‖z - a‖)`. Away from the pole this is the unit-disk bound
-`TauCeti.planarGreenKernel_le` in normalized coordinates, and at the pole both sides are at most
-`0` (the right side is `log 0 = 0`). -/
+/-- *The logarithmic bound on the disk kernel.* For a pole {lean}`a` and a point {lean}`z` of the
+closed disk, $`G(a, z) \le (2\pi)^{-1} \log (2R / \|z - a\|)`. Away from the pole this is the
+unit-disk bound {name}`TauCeti.planarGreenKernel_le` in normalized coordinates, and at the pole both
+sides are at most $`0` (the right side is $`\log 0 = 0`). -/
 theorem planarGreenKernelDisk_le {c a z : ℂ} {R : ℝ} (ha : ‖a - c‖ ≤ R) (hz : ‖z - c‖ ≤ R) :
     planarGreenKernelDisk c R a z ≤ (2 * Real.pi)⁻¹ * Real.log (2 * R / ‖z - a‖) := by
   rcases eq_or_ne z a with rfl | hza
@@ -233,9 +239,10 @@ theorem planarGreenKernelDisk_le {c a z : ℂ} {R : ℝ} (ha : ‖a - c‖ ≤ R
   rw [Real.log_div (by positivity) hd, Real.log_mul two_ne_zero hR.ne']
   linarith
 
-/-- **The disk kernel is dominated by the Newtonian kernel.** For a pole `a` and a point `z ≠ a`
-of the closed disk, `|G(a, z)| ≤ |Φ(z - a)| + |(2π)⁻¹ log (2R)|`, where
-`Φ = TauCeti.planarNewtonianKernel`. So the disk kernel is as integrable as `Φ`. -/
+/-- *The disk kernel is dominated by the Newtonian kernel.* For a pole {lean}`a` and a point
+$`z \ne a` of the closed disk, $`|G(a, z)| \le |\Phi(z - a)| + |(2\pi)^{-1} \log (2R)|`, where
+{forward_lean}`Φ = TauCeti.planarNewtonianKernel`. So the disk kernel is as integrable as $`\Phi`.
+-/
 theorem abs_planarGreenKernelDisk_le {c a z : ℂ} {R : ℝ} (ha : ‖a - c‖ ≤ R)
     (hz : ‖z - c‖ ≤ R) (hza : z ≠ a) :
     |planarGreenKernelDisk c R a z| ≤

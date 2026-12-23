@@ -8,62 +8,66 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.LowOrder
 public import TauCeti.Analysis.Holder.LowOrder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-independent maps in the parabolic Hölder spaces of every order
 
-A bounded `C^{k,α}` map `g` on space, viewed as the time-independent map `(x, t) ↦ g x` on a
-nondegenerate closed time slab `E × [a, b]`, is a bounded parabolic Hölder map of order `k`, and
-this lift
+A bounded $`C^{k,\alpha}` map $`g` on space, viewed as the time-independent map
+$`(x, t) \mapsto g x` on a nondegenerate closed time slab $`E \times [a, b]`, is a bounded parabolic
+Hölder map of order $`k`, and this lift
 
-`C_b^{k,α}(E) → C_{par,b}^{k+α}(E × [a, b])`
+$`C_b^{k,\alpha}(E) \to C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b])`
 
-is a bounded linear map of norm at most `2` (`TauCeti.CkHolderSpace.compSlabSpaceL`,
-`TauCeti.CkHolderSpace.norm_compSlabSpaceL_le`), independent of the slab. Its mixed derivatives
-are the spatial derivatives of `g`, `D_t^0 D_x^m (g ∘ π) = D^m g ∘ π` for `m ≤ k`, where `π` is
-the spatial position, and every field with a time derivative vanishes. This is the order-`k`
-form of `TauCeti.HolderSpace.compSlabSpaceL`, which treats the order zero: time-independent data
-such as the initial value `u₀ ∈ C_b^{k+2,α}` of a Cauchy problem, coefficients that do not depend
-on time, and the derivatives of the logarithm of a spatial weight, which enter the conjugated
-coefficients of a weighted parabolic operator, are thereby elements of the data spaces of the
-parabolic Schauder theory of order `k`.
+is a bounded linear map of norm at most $`2` ({forward}`TauCeti.CkHolderSpace.compSlabSpaceL`,
+{forward}`TauCeti.CkHolderSpace.norm_compSlabSpaceL_le`), independent of the slab. Its mixed
+derivatives are the spatial derivatives of $`g`, $`D_t^0 D_x^m (g \circ \pi) = D^m g \circ \pi` for
+$`m \le k`, where $`\pi` is the spatial position, and every field with a time derivative vanishes.
+This is the order-$`k` form of {name}`TauCeti.HolderSpace.compSlabSpaceL`, which treats the order
+zero: time-independent data such as the initial value $`u_0 \in C_b^{k+2,\alpha}` of a Cauchy
+problem, coefficients that do not depend on time, and the derivatives of the logarithm of a spatial
+weight, which enter the conjugated coefficients of a weighted parabolic operator, are thereby
+elements of the data spaces of the parabolic Schauder theory of order $`k`.
 
 ## The argument
 
-The fields `D r m` of `g ∘ π` are `D^m g ∘ π` for `r = 0` and zero for `r ≥ 1`, and they satisfy
-the conditions of `TauCeti.ParabolicCkHolderSpace.mk`:
+The fields $`D(r, m)` of $`g \circ \pi` are $`D^m g \circ \pi` for $`r = 0` and zero for $`r \ge 1`,
+and they satisfy the conditions of {name}`TauCeti.ParabolicCkHolderSpace.mk`:
 
-* the spatial derivative of `D^m g` is `D^(m+1) g`, curried on the left (Mathlib's
-  `fderiv_iteratedFDeriv`), for `m < k`;
+* the spatial derivative of $`D^m g` is $`D^{m+1} g`, curried on the left (Mathlib's
+  {name}`fderiv_iteratedFDeriv`), for $`m < k`;
 * every field is constant in time, so its time derivative is the zero field;
 * the time slices of every field are constant, hence Hölder of every exponent with constant zero;
-* the only nonzero field of top order is `D^k g ∘ π`, which is `α`-Hölder with the constant of
-  `D^k g` because `π` is `1`-Lipschitz for the parabolic distance
-  (`TauCeti.ParabolicSpaceTime.lipschitzWith_slabSpace`).
+* the only nonzero field of top order is $`D^k g \circ \pi`, which is $`\alpha`-Hölder with the
+  constant of $`D^k g` because $`\pi` is $`1`-Lipschitz for the parabolic distance
+  ({name}`TauCeti.ParabolicSpaceTime.lipschitzWith_slabSpace`).
 
-No hypothesis on `α` is needed. The norm is the sum, over `m ≤ k`, of the supremum norms of the
-fields `D^m g ∘ π`, the norm of the constant time slices of `D^(k-1) g ∘ π` and the Hölder norm of
-`D^k g ∘ π`; each is controlled by the corresponding part of the `C^{k,α}` norm of `g`, and
-`D^(k-1) g` and `D^k g` are counted twice, which gives the factor `2`.
+No hypothesis on $`\alpha` is needed. The norm is the sum, over $`m \le k`, of the supremum norms of
+the fields $`D^m g \circ \pi`, the norm of the constant time slices of $`D^{k-1} g \circ \pi` and
+the Hölder norm of $`D^k g \circ \pi`; each is controlled by the corresponding part of the
+$`C^{k,\alpha}` norm of $`g`, and $`D^{k-1} g` and $`D^k g` are counted twice, which gives the
+factor $`2`.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpace.compSlabSpaceL`: the time-independent lift
-  `C_b^{k,α}(E) → C_{par,b}^{k+α}(E × [a, b])`.
-* `TauCeti.CkHolderSpace.compSlabSpaceL_apply`: its value at `(x, t)` is `g x`.
-* `TauCeti.CkHolderSpace.mixedDerivL_zero_compSlabSpaceL_apply` and
-  `TauCeti.CkHolderSpace.mixedDerivL_succ_compSlabSpaceL`: its mixed derivatives, and
-  `TauCeti.CkHolderSpace.mixedDerivHolderL_zero_compSlabSpaceL`: its top-order Hölder field is the
-  order-zero lift of the Hölder field `D^k g`.
-* `TauCeti.CkHolderSpace.equivHolderSpace_compSlabSpaceL`: at order zero it is the order-zero lift
-  `TauCeti.HolderSpace.compSlabSpaceL`.
-* `TauCeti.CkHolderSpace.norm_compSlabSpaceL_le`: its operator norm is at most `2`; and
-  `TauCeti.CkHolderSpace.compSlabSpaceL_injective`.
+* {forward}`TauCeti.CkHolderSpace.compSlabSpaceL`: the time-independent lift
+  $`C_b^{k,\alpha}(E) \to C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b])`.
+* {forward}`TauCeti.CkHolderSpace.compSlabSpaceL_apply`: its value at $`(x, t)` is $`g(x)`.
+* {forward}`TauCeti.CkHolderSpace.mixedDerivL_zero_compSlabSpaceL_apply` and
+  {forward}`TauCeti.CkHolderSpace.mixedDerivL_succ_compSlabSpaceL`: its mixed derivatives, and
+  {forward}`TauCeti.CkHolderSpace.mixedDerivHolderL_zero_compSlabSpaceL`: its top-order Hölder field
+  is the order-zero lift of the Hölder field $`D^k g`.
+* {forward}`TauCeti.CkHolderSpace.equivHolderSpace_compSlabSpaceL`: at order zero it is the
+  order-zero lift {name}`TauCeti.HolderSpace.compSlabSpaceL`.
+* {forward}`TauCeti.CkHolderSpace.norm_compSlabSpaceL_le`: its operator norm is at most $`2`; and
+  {forward}`TauCeti.CkHolderSpace.compSlabSpaceL_injective`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3
-  (the parabolic Hölder spaces `C^{k+α,(k+α)/2}`).
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3
+  (the parabolic Hölder spaces $`C^{k+\alpha,(k+\alpha)/2}`).
 -/
 
 public section
@@ -79,12 +83,12 @@ open scoped NNReal BoundedContinuousFunction
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- The spatial position on the slab `E × [a, b]`, as a continuous map. -/
+/-- The spatial position on the slab $`E \times [a, b]`, as a continuous map. -/
 private def slabSpace : C(slab (E := E) a b, E) :=
   ⟨fun p ↦ (p : ParabolicSpaceTime E).space, lipschitzWith_slabSpace.continuous⟩
 
-/-- The field `D_t^r D_x^m` of the time-independent map `g ∘ π`: the field `D^m g ∘ π` when
-`r = 0` and `m ≤ k`, and zero otherwise. -/
+/-- The field $`D_t^r D_x^m` of the time-independent map $`g \circ \pi`: the field
+$`D^m g \circ \pi` when $`r = 0` and $`m \le k`, and zero otherwise. -/
 private def slabField (g : CkHolderSpace k α E F) (r m : ℕ) :
     slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F) :=
   if h : r = 0 ∧ m ≤ k then (g.iteratedFDeriv ⟨m, Nat.lt_succ_of_le h.2⟩).compContinuous slabSpace
@@ -107,7 +111,7 @@ private theorem norm_slabField_succ (g : CkHolderSpace k α E F) (r m : ℕ) :
   le_antisymm ((BoundedContinuousFunction.norm_le le_rfl).2 fun p ↦ by simp [slabField_succ])
     (by positivity)
 
-/-- Every field of `g ∘ π` is constant along each time slice. -/
+/-- Every field of $`g \circ \pi` is constant along each time slice. -/
 private theorem slabField_slabMk (g : CkHolderSpace k α E F) (r m : ℕ) (x : E)
     (t s : Icc a b) : slabField g r m (slabMk x t) = slabField g r m (slabMk x s) := by
   rcases r with _ | r
@@ -117,13 +121,14 @@ private theorem slabField_slabMk (g : CkHolderSpace k α E F) (r m : ℕ) (x : E
         Pi.zero_apply, Pi.zero_apply]
   · rw [slabField_succ, FunLike.coe_zero, Pi.zero_apply, Pi.zero_apply]
 
-/-- The norm of the field `D^m g ∘ π` is at most that of `D^m g`. -/
+/-- The norm of the field $`D^m g \circ \pi` is at most that of $`D^m g`. -/
 private theorem norm_slabField_zero_le (g : CkHolderSpace k α E F) {m : ℕ} (hm : m ≤ k) :
     ‖slabField (a := a) (b := b) g 0 m‖ ≤ ‖g.iteratedFDeriv ⟨m, Nat.lt_succ_of_le hm⟩‖ := by
   rw [slabField, dite_eq_left ⟨rfl, hm⟩]
   exact BoundedContinuousFunction.norm_compContinuous_le _ _
 
-/-- The top-order field `D^k g ∘ π` is `α`-Hölder with the Hölder constant of `D^k g`. -/
+/-- The top-order field $`D^k g \circ \pi` is {lean}`α`-Hölder with the Hölder constant of $`D^k g`.
+-/
 private theorem holderWith_slabField_zero (g : CkHolderSpace k α E F) :
     HolderWith (nnHolderNorm α (_root_.iteratedFDeriv ℝ k g)) α
       (slabField (a := a) (b := b) g 0 k) := by
@@ -132,7 +137,7 @@ private theorem holderWith_slabField_zero (g : CkHolderSpace k α E F) :
   convert h using 1
   exact funext fun p ↦ slabField_zero_apply g le_rfl p
 
-/-- The time-independent map `g ∘ π` as an element of `C_{par,b}^{k+α}`. -/
+/-- The time-independent map $`g \circ \pi` as an element of $`C_{\mathrm{par},b}^{k+\alpha}`. -/
 private def compSlabSpace (g : CkHolderSpace k α E F) : ParabolicCkHolderSpace k α E F hab :=
   mk (slabField g)
     (fun r m h t x ↦ by
@@ -175,9 +180,9 @@ private theorem compSlabSpace_apply (g : CkHolderSpace k α E F) (p : slab (E :=
   rw [compSlabSpace, mk_apply, slabField_zero_apply g (Nat.zero_le k)]
   simp
 
-/-- The contribution of the pair `(r, m)` to the norm of `g ∘ π`: twice the supremum norm of
-`D^m g` and, at the top order, the Hölder constant of `D^k g`, when `r = 0`; nothing when
-`r ≥ 1`. -/
+/-- The contribution of the pair $`(r, m)` to the norm of $`g \circ \pi`: twice the supremum norm of
+$`D^m g` and, at the top order, the Hölder constant of $`D^k g`, when $`r = 0`; nothing when
+$`r \ge 1`. -/
 private theorem norm_add_norm_add_norm_compSlabSpace_le (g : CkHolderSpace k α E F) {r m : ℕ}
     (h : 2 * r + m ≤ k) :
     ‖mixedDerivL r m (compSlabSpace (hab := hab) g)‖ +
@@ -226,8 +231,8 @@ private theorem norm_add_norm_add_norm_compSlabSpace_le (g : CkHolderSpace k α 
       add_zero] at hS hH ⊢
     linarith [norm_nonneg (timeSliceL (r + 1) m u), norm_nonneg (mixedDerivHolderL (r + 1) m u)]
 
-/-- Summing over the pairs `(r, m)` with `2 r + m ≤ k` a function that vanishes unless `r = 0`
-sums it over `m ≤ k`. -/
+/-- Summing over the pairs $`(r, m)` with $`2 r + m \le k` a function that vanishes unless $`r = 0`
+sums it over $`m \le k`. -/
 private theorem sum_parabolicDerivPairs_ite_eq (G : ℕ → ℝ) :
     ∑ p ∈ parabolicDerivPairs k, (if p.1 = 0 then G p.2 else 0) =
       ∑ m ∈ Finset.range (k + 1), G m := by
@@ -246,7 +251,7 @@ private theorem sum_parabolicDerivPairs_ite_eq (G : ℕ → ℝ) :
   rw [hfilter, Finset.sum_map]
   simp only [Function.Embedding.sectR_apply]
 
-/-- The norm of `g ∘ π` is at most twice the `C^{k,α}` norm of `g`. -/
+/-- The norm of $`g \circ \pi` is at most twice the $`C^{k,\alpha}` norm of {lean}`g`. -/
 private theorem norm_compSlabSpace_le (g : CkHolderSpace k α E F) :
     ‖compSlabSpace (hab := hab) g‖ ≤ 2 * ‖g‖ := by
   set H : ℝ := (nnHolderNorm α (_root_.iteratedFDeriv ℝ k g) : ℝ)
@@ -280,11 +285,13 @@ private theorem norm_compSlabSpace_le (g : CkHolderSpace k α E F) :
         linarith
 
 variable (hab) in
-/-- **Time-independent maps of every order.** A bounded `C^{k,α}` map `g` on space, viewed as the
-time-independent map `(x, t) ↦ g x` on the slab `E × [a, b]`, is a bounded parabolic Hölder map
-of order `k`: its mixed derivatives `D_t^r D_x^m` are `D^m g` for `r = 0` and vanish for `r ≥ 1`.
-This lift `C_b^{k,α}(E) → C_{par,b}^{k+α}(E × [a, b])` is a bounded linear map of norm at most
-`2` (`CkHolderSpace.norm_compSlabSpaceL_le`). At order zero it is `HolderSpace.compSlabSpaceL`. -/
+/-- *Time-independent maps of every order.* A bounded $`C^{k,\alpha}` map $`g` on space, viewed as
+the time-independent map $`(x, t) \mapsto g x` on the slab $`E \times [a, b]`, is a bounded
+parabolic Hölder map of order {lean}`k`: its mixed derivatives $`D_t^r D_x^m` are $`D^m g` for
+$`r = 0` and vanish for $`r \ge 1`. This lift
+$`C_b^{k,\alpha}(E) \to C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b])` is a bounded linear map of
+norm at most $`2` ({forward}`CkHolderSpace.norm_compSlabSpaceL_le`). At order zero it is
+{name}`HolderSpace.compSlabSpaceL`. -/
 def compSlabSpaceL : CkHolderSpace k α E F →L[ℝ] ParabolicCkHolderSpace k α E F hab :=
   LinearMap.mkContinuous
     { toFun := compSlabSpace
@@ -296,14 +303,14 @@ def compSlabSpaceL : CkHolderSpace k α E F →L[ℝ] ParabolicCkHolderSpace k �
           CkHolderSpace.coe_smul, RingHom.id_apply] }
     2 norm_compSlabSpace_le
 
-/-- The time-independent lift of `g` takes the value `g x` at `(x, t)`. -/
+/-- The time-independent lift of {lean}`g` takes the value $`g(x)` at $`(x, t)`. -/
 @[simp]
 theorem compSlabSpaceL_apply (g : CkHolderSpace k α E F) (p : slab (E := E) a b) :
     compSlabSpaceL hab g p = g (p : ParabolicSpaceTime E).space :=
   compSlabSpace_apply g p
 
-/-- The purely spatial fields `D_x^m` of the time-independent lift of `g` are the iterated
-derivatives `D^m g`, for `m ≤ k`. -/
+/-- The purely spatial fields $`D_x^m` of the time-independent lift of {lean}`g` are the iterated
+derivatives $`D^m g`, for $`m \le k`. -/
 @[simp]
 theorem mixedDerivL_zero_compSlabSpaceL_apply (g : CkHolderSpace k α E F) {m : ℕ} (hm : m ≤ k)
     (p : slab (E := E) a b) :
@@ -312,7 +319,7 @@ theorem mixedDerivL_zero_compSlabSpaceL_apply (g : CkHolderSpace k α E F) {m : 
   rw [← slabField_zero_apply g hm p]
   exact DFunLike.congr_fun (mixedDerivL_compSlabSpace g (by omega)) p
 
-/-- The time-independent lift of `g` has no time derivatives: every field `D_t^(r+1) D_x^m`
+/-- The time-independent lift of {lean}`g` has no time derivatives: every field $`D_t^{r+1} D_x^m`
 vanishes. -/
 @[simp]
 theorem mixedDerivL_succ_compSlabSpaceL (g : CkHolderSpace k α E F) (r m : ℕ) :
@@ -322,9 +329,9 @@ theorem mixedDerivL_succ_compSlabSpaceL (g : CkHolderSpace k α E F) (r m : ℕ)
     exact mixedDerivL_compSlabSpace g h
   · rw [mixedDerivL_of_lt (by omega), zero_apply]
 
-/-- The top-order Hölder field `D_x^k` of the time-independent lift of `g` is the
-time-independent lift of the Hölder field `D^k g`, through the order-zero lift
-`HolderSpace.compSlabSpaceL`. -/
+/-- The top-order Hölder field $`D_x^k` of the time-independent lift of {lean}`g` is the
+time-independent lift of the Hölder field $`D^k g`, through the order-zero lift
+{name}`HolderSpace.compSlabSpaceL`. -/
 @[simp]
 theorem mixedDerivHolderL_zero_compSlabSpaceL (g : CkHolderSpace k α E F) :
     mixedDerivHolderL 0 k (compSlabSpaceL hab g) =
@@ -335,9 +342,10 @@ theorem mixedDerivHolderL_zero_compSlabSpaceL (g : CkHolderSpace k α E F) :
     mixedDerivL_zero_compSlabSpaceL_apply g le_rfl, HolderSpace.compSlabSpaceL_apply,
     iteratedFDerivHolder_apply]
 
-/-- At order zero the time-independent lift is the order-zero lift `HolderSpace.compSlabSpaceL`,
-through the identifications `CkHolderSpace.equivHolderSpace` and
-`ParabolicCkHolderSpace.equivHolderSpace` with the bounded Hölder spaces. -/
+/-- At order zero the time-independent lift is the order-zero lift
+{name}`HolderSpace.compSlabSpaceL`, through the identifications
+{name}`CkHolderSpace.equivHolderSpace` and {name}`ParabolicCkHolderSpace.equivHolderSpace` with the
+bounded Hölder spaces. -/
 @[simp]
 theorem equivHolderSpace_compSlabSpaceL (g : CkHolderSpace 0 α E F) :
     ParabolicCkHolderSpace.equivHolderSpace (compSlabSpaceL hab g) =
@@ -346,13 +354,15 @@ theorem equivHolderSpace_compSlabSpaceL (g : CkHolderSpace 0 α E F) :
     rw [ParabolicCkHolderSpace.equivHolderSpace_apply, compSlabSpaceL_apply,
       HolderSpace.compSlabSpaceL_apply, CkHolderSpace.equivHolderSpace_apply]
 
-/-- **The norm of the time-independent lift.** The lift `C_b^{k,α}(E) → C_{par,b}^{k+α}` has norm
-at most `2`, for every order `k`, exponent `α` and slab. -/
+/-- *The norm of the time-independent lift.* The lift
+$`C_b^{k,\alpha}(E) \to C_{\mathrm{par},b}^{k+\alpha}` has norm at most $`2`, for every order
+{lean}`k`, exponent {lean}`α` and slab. -/
 theorem norm_compSlabSpaceL_le :
     ‖compSlabSpaceL (k := k) (α := α) (E := E) (F := F) hab‖ ≤ 2 :=
   LinearMap.mkContinuous_norm_le _ (by norm_num) _
 
-/-- The norm of the time-independent lift of `g` is at most twice the `C^{k,α}` norm of `g`. -/
+/-- The norm of the time-independent lift of {lean}`g` is at most twice the $`C^{k,\alpha}` norm of
+{lean}`g`. -/
 theorem norm_compSlabSpaceL_apply_le (g : CkHolderSpace k α E F) :
     ‖compSlabSpaceL hab g‖ ≤ 2 * ‖g‖ :=
   norm_compSlabSpace_le g

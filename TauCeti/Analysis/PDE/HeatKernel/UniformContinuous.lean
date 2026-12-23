@@ -10,30 +10,33 @@ public import TauCeti.Analysis.PDE.HeatKernel.ApproximateIdentity
 public import TauCeti.Topology.ContinuousMap.Bounded.UniformContinuous
 public import TauCeti.Analysis.Holder.UniformContinuous
 import TauCeti.Analysis.Holder.Iterated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heat regularization of bounded uniformly continuous data
 
 Restricting the bounded continuous heat operator from
-`TauCeti.Analysis.PDE.HeatKernel.BoundedContinuous` to the closed subspace of bounded uniformly
-continuous functions gives `TauCeti.heatCauchyPotentialBUC`.
+{module}`TauCeti.Analysis.PDE.HeatKernel.BoundedContinuous` to the closed subspace of bounded
+uniformly continuous functions gives {forward}`TauCeti.heatCauchyPotentialBUC`.
 
-On that subspace the regularizations converge in supremum norm to the initial datum. In
-particular, smooth functions with bounded derivatives of every order are dense there, with no
-increase of the supremum norm. Since a bounded field with a bounded derivative is Hölder, bounded
-`C^{k+1,α}` functions are dense there for `α ≤ 1` (`TauCeti.CkHolderSpace.denseRange_toBUC`). Such
-approximants allow comparison estimates for smooth-data parabolic problems to pass to uniformly
-continuous initial traces. This file asserts neither
-solvability for variable coefficients nor a uniform bound on derivatives as time tends to zero.
+On that subspace the regularizations converge in supremum norm to the initial datum. In particular,
+smooth functions with bounded derivatives of every order are dense there, with no increase of the
+supremum norm. Since a bounded field with a bounded derivative is Hölder, bounded $`C^{k+1,\alpha}`
+functions are dense there for $`\alpha \le 1` ({forward}`TauCeti.CkHolderSpace.denseRange_toBUC`).
+Such approximants allow comparison estimates for smooth-data parabolic problems to pass to uniformly
+continuous initial traces. This file asserts neither solvability for variable coefficients nor a
+uniform bound on derivatives as time tends to zero.
 
 The analytic inputs are the derivative bounds for heat convolutions in
-`TauCeti.Analysis.PDE.HeatKernel.HeatEquation` and the uniform approximate-identity theorem
-`TauCeti.tendstoUniformly_heatKernel_convolution`.
+{module}`TauCeti.Analysis.PDE.HeatKernel.HeatEquation` and the uniform approximate-identity theorem
+{name}`TauCeti.tendstoUniformly_heatKernel_convolution`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004), Chapter 4.
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004), Chapter 4.
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (diffusion on bounded uniformly continuous functions).
 -/
 
@@ -94,8 +97,8 @@ theorem norm_heatCauchyPotentialBUC_le (t : ℝ) :
   exact (heatCauchyPotentialBCF (E := E) (F := F) t).le_of_opNorm_le
     (norm_heatCauchyPotentialBCF_le t) g.val
 
-/-- **Uniform attainment of the initial trace.** Heat regularizations of bounded uniformly
-continuous data converge in the inherited supremum norm as `t → 0⁺`. -/
+/-- *Uniform attainment of the initial trace.* Heat regularizations of bounded uniformly
+continuous data converge in the inherited supremum norm as $`t \to 0^+`. -/
 theorem tendsto_heatCauchyPotentialBUC (g : uniformContinuousSubmodule ℝ E F) :
     Tendsto (fun t : ℝ => heatCauchyPotentialBUC t g) (𝓝[>] 0) (𝓝 g) := by
   rw [tendsto_subtype_rng]
@@ -107,7 +110,7 @@ theorem tendsto_heatCauchyPotentialBUC (g : uniformContinuousSubmodule ℝ E F) 
   exact (tendstoUniformly_congr heq).mpr (tendstoUniformly_heatKernel_convolution g.val
     ((mem_uniformContinuousSubmodule _).1 g.property))
 
-/-- **Smooth approximation of bounded uniformly continuous data.** For every positive tolerance
+/-- *Smooth approximation of bounded uniformly continuous data.* For every positive tolerance
 there is a bounded uniformly continuous, smooth approximant with bounded derivatives of every
 order. Its supremum norm does not exceed that of the datum. -/
 theorem exists_contDiff_bounded_derivatives_approximation
@@ -131,9 +134,9 @@ namespace CkHolderSpace
 
 variable {k : ℕ} {α : ℝ≥0}
 
-/-- **Density of `C_b^{k+1,α}` in `BUC`.** On a finite-dimensional real inner product space, every
-bounded uniformly continuous function is a uniform limit of bounded `C^{k+1,α}` functions, for
-`α ≤ 1`. -/
+/-- *Density of $`C_b^{k+1,\alpha}` in $`\operatorname{BUC}`.* On a finite-dimensional real inner
+product space, every bounded uniformly continuous function is a uniform limit of bounded
+$`C^{k+1,\alpha}` functions, for $`\alpha \le 1`. -/
 theorem denseRange_toBUC (hα : α ≤ 1) :
     DenseRange (toBUC (k := k) (α := α) (E := E) (F := F)) := by
   intro w

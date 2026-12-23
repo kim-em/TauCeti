@@ -16,54 +16,59 @@ import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's representation formula on a ball of any centre and radius
 
-Let `B = B(c, R)`, `R > 0`, be a ball in `ℝⁿ`, `n = 1` or `n ≥ 3`, and let
-`G = TauCeti.rescaledBallGreenKernel n c R` be its Dirichlet Green kernel,
-`G(x, y) = Φ(y - x) - φ(x, y)`, with `Φ` the Newtonian kernel and `φ` the corrector
-`TauCeti.rescaledBallGreenCorrector n c R`. The weak solution `u ∈ H¹₀(B)` of `-Δu = f` in `B`,
-`u = 0` on `∂B`, is the Green potential
+Let $`B = B(c, R)`, $`R > 0`, be a ball in $`\mathbb{R}^n`, $`n = 1` or $`n \ge 3`, and let $`G`,
+given by {name}`TauCeti.rescaledBallGreenKernel` applied to $`n`, $`c` and $`R` be its Dirichlet
+Green kernel, $`G(x, y) = \Phi(y - x) - \varphi(x, y)`, with $`\Phi` the Newtonian kernel and
+$`\varphi` the corrector {forward_lean}`TauCeti.rescaledBallGreenCorrector n c R`. The weak solution
+$`u \in H^1_0(B)` of $`-\Delta u = f` in $`B`, $`u = 0` on $`\partial B`, is the Green potential
 
-`u(x) = ∫_B G(x, y) f(y) dy`
+$`u(x) = \int_B G(x, y) f(y) dy`
 
-for almost every `x ∈ B`, for every `f ∈ L²(B)`
-(`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_rescaledBallGreenKernel_mul`).
+for almost every $`x \in B`, for every $`f \in L^2(B)`
+({forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_rescaledBallGreenKernel_mul`).
 
-For `f` continuous with `tsupport f ⊆ B`, the harmonic correction `h(x) = ∫ φ(x, y) f(y) dy` is
-harmonic in `B` (`TauCeti.harmonicOnNhd_integral_rescaledBallGreenCorrector_mul`), continuous on
-the closed ball (`TauCeti.continuousOn_integral_rescaledBallGreenCorrector_mul`) and equal to the
-Newtonian potential `Φ ⋆ f` on the sphere
-(`TauCeti.integral_rescaledBallGreenCorrector_mul_eq_convolution`), because `φ(x, ·) = Φ(· - x)`
-for `‖x - c‖ = R`. So on the closed ball
+For $`f` continuous with $`\operatorname{tsupport}(f) \subseteq B`, the harmonic correction
+$`h(x) = \int \varphi(x, y) f(y) \, dy` is harmonic in $`B`
+({forward}`TauCeti.harmonicOnNhd_integral_rescaledBallGreenCorrector_mul`), continuous on the closed
+ball ({forward}`TauCeti.continuousOn_integral_rescaledBallGreenCorrector_mul`) and equal to the
+Newtonian potential $`\Phi \star f` on the sphere
+({forward}`TauCeti.integral_rescaledBallGreenCorrector_mul_eq_convolution`), because
+$`\varphi(x, \cdot) = \Phi(\cdot - x)` for $`\|x - c\| = R`. So on the closed ball
 
-`∫ G(x, y) f(y) dy = (Φ ⋆ f)(x) - h(x)`
+$`\int G(x, y) f(y) \, dy = (\Phi \star f)(x) - h(x)`
 
-(`TauCeti.integral_rescaledBallGreenKernel_mul_eq_sub`): the Green potential is the Newtonian
-potential corrected by the harmonic function with the same boundary values. For `f` of class `C²`
-the comparison of classical and weak solutions on a ball
-(`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_newtonianKernel_convolution_sub`) identifies the
-Green potential with the weak solution
-(`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_integral_rescaledBallGreenKernel_mul`). For
-`f ∈ L²(B)` the representation follows by duality
-(`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_mul_of_forall_contDiff`): the
-kernel is symmetric and `|G(x, y)| ≤ |Φ(x - y)| + C` on the ball
-(`TauCeti.exists_abs_rescaledBallGreenKernel_le`), so the Green operator acts on `L¹(B)`
-(`TauCeti.integrable_rescaledBallGreenKernel_mul`). For a pole in the closed ball, `G(x, ·)` is
-itself integrable on `B` (`TauCeti.integrableOn_rescaledBallGreenKernel`). In the coordinates
-`y = c + R • z` of the unit ball, the Green potential on `B` is `R²` times a Green potential of
-`TauCeti.ballGreenKernel` (`TauCeti.setIntegral_rescaledBallGreenKernel_mul_eq`).
+({forward}`TauCeti.integral_rescaledBallGreenKernel_mul_eq_sub`): the Green potential is the
+Newtonian potential corrected by the harmonic function with the same boundary values. For $`f` of
+class $`C^2` the comparison of classical and weak solutions on a ball
+({name}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_newtonianKernel_convolution_sub`) identifies
+the Green potential with the weak solution
+({forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_integral_rescaledBallGreenKernel_mul`).
+For $`f \in L^2(B)` the representation follows by duality
+({name}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_mul_of_forall_contDiff`): the
+kernel is symmetric and $`|G(x, y)| \le |\Phi(x - y)| + C` on the ball
+({name}`TauCeti.exists_abs_rescaledBallGreenKernel_le`), so the Green operator acts on $`L^1(B)`
+({forward}`TauCeti.integrable_rescaledBallGreenKernel_mul`). For a pole in the closed ball,
+$`G(x, \cdot)` is itself integrable on $`B`
+({forward}`TauCeti.integrableOn_rescaledBallGreenKernel`). In the coordinates $`y = c + R \cdot z`
+of the unit ball, the Green potential on $`B` is $`R^2` times a Green potential of
+{name}`TauCeti.ballGreenKernel` ({forward}`TauCeti.setIntegral_rescaledBallGreenKernel_mul_eq`).
 
-For `c = 0` and `R = 1` these are the statements of
-`TauCeti.Analysis.PDE.GreenFunction.Representation.Ball.Basic` for `TauCeti.ballGreenKernel`
-(`TauCeti.rescaledBallGreenKernel_zero_one`).
+For $`c = 0` and $`R = 1` these are the statements of
+{module -checked}`TauCeti.Analysis.PDE.GreenFunction.Representation.Ball.Basic` for
+{name}`TauCeti.ballGreenKernel` ({name}`TauCeti.rescaledBallGreenKernel_zero_one`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.4 (Green's function, and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.4 (Green's function, and
   Theorem 12 on the representation formula).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Sections 2.4 and 2.5.
 -/
 
@@ -74,14 +79,14 @@ namespace TauCeti
 open InnerProductSpace Laplacian _root_.MeasureTheory Metric Set Filter Topology
 open scoped Convolution
 
-/-! ### The Green operator on `L¹` of the ball -/
+/-! ### The Green operator on $`L^1` of the ball -/
 
 section Integrals
 
 variable {n : ℕ}
 
-/-- **The Green operator on `L¹` of the ball `B(c, R)`.** For `g` integrable on the ball, the
-function `(x, y) ↦ G(x, y) g(y)` is integrable on the square of the ball. -/
+/-- *The Green operator on $`L^1` of the ball $`B(c, R)`.* For {lean}`g` integrable on the ball, the
+function $`(x, y) \mapsto G(x, y) g(y)` is integrable on the square of the ball. -/
 theorem integrable_rescaledBallGreenKernel_mul {c : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     {g : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} (hg : IntegrableOn g (ball c R)) :
     Integrable (Function.uncurry fun x y => rescaledBallGreenKernel (n + 1) c R x y * g y)
@@ -91,8 +96,8 @@ theorem integrable_rescaledBallGreenKernel_mul {c : EuclideanSpace ℝ (Fin (n +
     measurableSet_ball isBounded_ball
     (measurable_rescaledBallGreenKernel _ c R).aestronglyMeasurable hC hg
 
-/-- For a pole in the closed ball `‖x - c‖ ≤ R`, the Green kernel of `B(c, R)` is integrable on the
-ball. -/
+/-- For a pole in the closed ball $`\|x - c\| \le R`, the Green kernel of $`B(c, R)` is integrable
+on the ball. -/
 theorem integrableOn_rescaledBallGreenKernel {c x : EuclideanSpace ℝ (Fin n)} {R : ℝ}
     (hx : ‖x - c‖ ≤ R) :
     IntegrableOn (rescaledBallGreenKernel n c R x) (ball c R) := by
@@ -114,14 +119,14 @@ theorem integrableOn_rescaledBallGreenKernel {c x : EuclideanSpace ℝ (Fin n)} 
   exact (integrableOn_ball_newtonianKernel_sub x c R).sub
     ((hcorr.integrableOn_compact (isCompact_closedBall c R)).mono_set ball_subset_closedBall)
 
-/-- **The Green potential of `ball c R` in the coordinates of the unit ball.** For `0 ≤ R`, the
-substitution `y = c + R • z` turns the Green potential of `g` on `ball c R` into `R²` times the
-Green potential on the unit ball `B` of `z ↦ g (c + R • z)`:
+/-- *The Green potential of {lean}`ball c R` in the coordinates of the unit ball.* For $`0 \le R`,
+the substitution $`y = c + R \cdot z` turns the Green potential of {lean}`g` on {lean}`ball c R`
+into $`R^2` times the Green potential on the unit ball $`B` of $`z \mapsto g (c + R \cdot z)`:
 
-`∫_{B(c,R)} G_{c,R}(x, y) g(y) dy = R² ∫_B G(R⁻¹ • (x - c), z) g(c + R • z) dz`,
+$`\int_{B(c,R)} G_{c,R}(x, y) g(y) dy = R^2 \int_B G(R^{-1} \cdot (x - c), z) g(c + R \cdot z) dz`,
 
-where `G_{c,R} = TauCeti.rescaledBallGreenKernel n c R` and `G = TauCeti.ballGreenKernel n`. No
-integrability of `g` is needed. -/
+where $`G_{c,R}` $`=` {lean}`TauCeti.rescaledBallGreenKernel n c R` and $`G` $`=`
+{lean}`TauCeti.ballGreenKernel n`. No integrability of {lean}`g` is needed. -/
 theorem setIntegral_rescaledBallGreenKernel_mul_eq {c : EuclideanSpace ℝ (Fin n)} {R : ℝ}
     (hR : 0 ≤ R) (g : EuclideanSpace ℝ (Fin n) → ℝ) (x : EuclideanSpace ℝ (Fin n)) :
     ∫ y in ball c R, rescaledBallGreenKernel n c R x y * g y =
@@ -148,8 +153,8 @@ section Smooth
 
 variable {n : ℕ} {c : EuclideanSpace ℝ (Fin n)} {R : ℝ} {f : EuclideanSpace ℝ (Fin n) → ℝ}
 
-/-- The integrand `φ(x, y) f(y)` of the harmonic correction is continuous on
-`closedBall c R × ℝⁿ`. -/
+/-- The integrand $`\varphi(x, y) f(y)` of the harmonic correction is continuous on
+$`\operatorname{closedBall}(c, R) \times \mathbb{R}^n`. -/
 private theorem continuousOn_rescaledBallGreenCorrector_mul (hf : Continuous f)
     (hsupp : tsupport f ⊆ ball c R) :
     ContinuousOn (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) =>
@@ -157,8 +162,9 @@ private theorem continuousOn_rescaledBallGreenCorrector_mul (hf : Continuous f)
   simpa only [smul_eq_mul] using hf.continuousOn_smul_comp_snd_of_continuousAt fun x hx y hy =>
     continuousAt_rescaledBallGreenCorrector (norm_sub_mul_norm_sub_lt_sq hx (hsupp hy)).ne
 
-/-- **The harmonic correction is continuous up to the boundary.** For `f` continuous with
-`tsupport f` inside `B(c, R)`, `x ↦ ∫ φ(x, y) f(y) dy` is continuous on the closed ball. -/
+/-- *The harmonic correction is continuous up to the boundary.* For {lean}`f` continuous with
+{lean}`tsupport f` inside $`B(c, R)`, $`x \mapsto \int \varphi(x, y) f(y) \, dy` is continuous on
+the closed ball. -/
 theorem continuousOn_integral_rescaledBallGreenCorrector_mul (hf : Continuous f)
     (hsupp : tsupport f ⊆ ball c R) :
     ContinuousOn (fun x => ∫ y, rescaledBallGreenCorrector n c R x y * f y) (closedBall c R) :=
@@ -166,8 +172,8 @@ theorem continuousOn_integral_rescaledBallGreenCorrector_mul (hf : Continuous f)
     (continuousOn_rescaledBallGreenCorrector_mul hf hsupp) fun _ _ _ hy => by
       rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
-/-- **The harmonic correction is harmonic.** For `f` continuous with `tsupport f` inside
-`B(c, R)`, `x ↦ ∫ φ(x, y) f(y) dy` is harmonic in `B(c, R)`. -/
+/-- *The harmonic correction is harmonic.* For {lean}`f` continuous with {lean}`tsupport f` inside
+$`B(c, R)`, $`x \mapsto \int \varphi(x, y) f(y) \, dy` is harmonic in $`B(c, R)`. -/
 theorem harmonicOnNhd_integral_rescaledBallGreenCorrector_mul (hf : Continuous f)
     (hsupp : tsupport f ⊆ ball c R) :
     HarmonicOnNhd (fun x => ∫ y, rescaledBallGreenCorrector n c R x y * f y) (ball c R) :=
@@ -179,8 +185,9 @@ theorem harmonicOnNhd_integral_rescaledBallGreenCorrector_mul (hf : Continuous f
     fun y hy => harmonicOnNhd_rescaledBallGreenCorrector_left
       (by rw [← dist_eq_norm]; exact (mem_ball.1 (hsupp hy)).le)
 
-/-- **Boundary values of the harmonic correction.** On the sphere `‖x - c‖ = R` the corrector is
-the Newtonian kernel, so the harmonic correction equals the Newtonian potential `Φ ⋆ f` there. -/
+/-- *Boundary values of the harmonic correction.* On the sphere $`\|x - c\| = R` the corrector is
+the Newtonian kernel, so the harmonic correction equals the Newtonian potential $`\Phi \star f`
+there. -/
 theorem integral_rescaledBallGreenCorrector_mul_eq_convolution (hR : 0 < R)
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x - c‖ = R) :
     ∫ y, rescaledBallGreenCorrector n c R x y * f y = (newtonianKernel n ⋆ f) x := by
@@ -189,10 +196,10 @@ theorem integral_rescaledBallGreenCorrector_mul_eq_convolution (hR : 0 < R)
   simp only [rescaledBallGreenCorrector_eq_newtonianKernel_sub_of_norm_sub_eq_left hR hx,
     newtonianKernel_sub_comm _ x y, ContinuousLinearMap.lsmul_apply, smul_eq_mul]
 
-/-- **The Green potential is the corrected Newtonian potential.** For `f` continuous with
-`tsupport f` inside `B(c, R)` and `x` in the closed ball,
-`∫ G(x, y) f(y) dy = (Φ ⋆ f)(x) - ∫ φ(x, y) f(y) dy`. The subtracted term is harmonic in the
-ball, continuous on its closure and equal to `Φ ⋆ f` on the sphere. -/
+/-- *The Green potential is the corrected Newtonian potential.* For {lean}`f` continuous with
+{lean}`tsupport f` inside $`B(c, R)` and {lean}`x` in the closed ball,
+$`\int G(x, y) f(y) \, dy = (\Phi \star f)(x) - \int \varphi(x, y) f(y) \, dy`. The subtracted term
+is harmonic in the ball, continuous on its closure and equal to $`\Phi \star f` on the sphere. -/
 theorem integral_rescaledBallGreenKernel_mul_eq_sub (hf : Continuous f)
     (hsupp : tsupport f ⊆ ball c R) {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x - c‖ ≤ R) :
     ∫ y, rescaledBallGreenKernel n c R x y * f y =
@@ -212,9 +219,10 @@ theorem integral_rescaledBallGreenKernel_mul_eq_sub (hf : Continuous f)
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
   simp only [rescaledBallGreenKernel_def, newtonianKernel_sub_comm _ x y, sub_mul]
 
-/-- **The Green potential is smooth in the ball.** For `f` of class `C^k` with `tsupport f` inside
-`B(c, R)`, `x ↦ ∫ G(x, y) f(y) dy` is of class `C^k` in the ball: it is the Newtonian potential
-`Φ ⋆ f`, of class `C^k`, minus a harmonic, hence analytic, correction. -/
+/-- *The Green potential is smooth in the ball.* For {lean}`f` of class $`C^k` with
+{lean}`tsupport f` inside $`B(c, R)`, $`x \mapsto \int G(x, y) f(y) \, dy` is of class $`C^k` in the
+ball: it is the Newtonian potential $`\Phi \star f`, of class $`C^k`, minus a harmonic, hence
+analytic, correction. -/
 theorem contDiffOn_integral_rescaledBallGreenKernel_mul {k : ℕ∞} (hf : ContDiff ℝ k f)
     (hsupp : tsupport f ⊆ ball c R) :
     ContDiffOn ℝ k (fun x => ∫ y, rescaledBallGreenKernel n c R x y * f y) (ball c R) :=
@@ -225,9 +233,10 @@ theorem contDiffOn_integral_rescaledBallGreenKernel_mul {k : ℕ∞} (hf : ContD
     integral_rescaledBallGreenKernel_mul_eq_sub hf.continuous hsupp
       (by rw [← dist_eq_norm]; exact (mem_ball.1 hx).le)
 
-/-- **The Green potential is continuous up to the boundary.** For `f` continuous with
-`tsupport f` inside `B(c, R)`, `x ↦ ∫ G(x, y) f(y) dy` is continuous on the closed ball. It
-vanishes on the sphere, by `TauCeti.integral_rescaledBallGreenKernel_mul_eq_zero_of_norm_sub_eq`. -/
+/-- *The Green potential is continuous up to the boundary.* For {lean}`f` continuous with
+{lean}`tsupport f` inside $`B(c, R)`, $`x \mapsto \int G(x, y) f(y) \, dy` is continuous on the
+closed ball. It vanishes on the sphere, by
+{forward}`TauCeti.integral_rescaledBallGreenKernel_mul_eq_zero_of_norm_sub_eq`. -/
 theorem continuousOn_integral_rescaledBallGreenKernel_mul (hf : Continuous f)
     (hsupp : tsupport f ⊆ ball c R) :
     ContinuousOn (fun x => ∫ y, rescaledBallGreenKernel n c R x y * f y) (closedBall c R) :=
@@ -237,20 +246,21 @@ theorem continuousOn_integral_rescaledBallGreenKernel_mul (hf : Continuous f)
     integral_rescaledBallGreenKernel_mul_eq_sub hf hsupp
       (by rw [← dist_eq_norm]; exact mem_closedBall.1 hx)
 
-/-- **The Green potential vanishes on the boundary.** For every `f`, the Green potential
-`x ↦ ∫ G(x, y) f(y) dy` is zero on the sphere `‖x - c‖ = R`, since `G(x, ·) = 0` there. -/
+/-- *The Green potential vanishes on the boundary.* For every {lean}`f`, the Green potential
+$`x \mapsto \int G(x, y) f(y) \, dy` is zero on the sphere $`\|x - c\| = R`, since
+$`G(x, \cdot) = 0` there. -/
 theorem integral_rescaledBallGreenKernel_mul_eq_zero_of_norm_sub_eq (hR : 0 < R)
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x - c‖ = R) :
     ∫ y, rescaledBallGreenKernel n c R x y * f y = 0 := by
   simp [rescaledBallGreenKernel_eq_zero_of_norm_sub_eq_left hR hx]
 
-/-- **The Green potential solves Poisson's equation.** For `n = 1` or `n ≥ 3` and `f` of class
-`C²` with `tsupport f` inside the ball `B(c, R)` of `ℝⁿ`, the Green potential
-`v(x) = ∫ G(x, y) f(y) dy` satisfies `-Δv = f` in the ball. With
-`TauCeti.contDiffOn_integral_rescaledBallGreenKernel_mul`,
-`TauCeti.continuousOn_integral_rescaledBallGreenKernel_mul` and
-`TauCeti.integral_rescaledBallGreenKernel_mul_eq_zero_of_norm_sub_eq`, `v` is the classical solution
-of the Dirichlet problem `-Δv = f` in the ball, `v = 0` on the sphere. -/
+/-- *The Green potential solves Poisson's equation.* For $`n = 1` or $`n \ge 3` and {lean}`f` of
+class $`C^2` with {lean}`tsupport f` inside the ball $`B(c, R)` of $`\mathbb{R}^n`, the Green
+potential $`v(x) = \int G(x, y) f(y) \, dy` satisfies $`-\Delta v = f` in the ball. With
+{name}`TauCeti.contDiffOn_integral_rescaledBallGreenKernel_mul`,
+{name}`TauCeti.continuousOn_integral_rescaledBallGreenKernel_mul` and
+{name}`TauCeti.integral_rescaledBallGreenKernel_mul_eq_zero_of_norm_sub_eq`, $`v` is the classical
+solution of the Dirichlet problem $`-\Delta v = f` in the ball, $`v = 0` on the sphere. -/
 theorem laplacian_integral_rescaledBallGreenKernel_mul (hn : n ≠ 2) (hn0 : n ≠ 0)
     (hf : ContDiff ℝ 2 f) (hsupp : tsupport f ⊆ ball c R) {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ∈ ball c R) :
@@ -280,10 +290,11 @@ section Weak
 variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {c : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
 
-/-- **Green's representation formula on `B(c, R)` for smooth data.** Let `n ≠ 1`, so that the
-dimension `n + 1` is `1` or at least `3`, and let `f` be of class `C²` with `tsupport f` inside
-the ball `B = B(c, R)`. The weak solution `u ∈ H¹₀(B)` of `-Δu = f` in `B`, `u = 0` on `∂B`, is
-the Green potential of `f`: `u(x) = ∫ G(x, y) f(y) dy` for almost every `x ∈ B`. -/
+/-- *Green's representation formula on $`B(c, R)` for smooth data.* Let $`n \ne 1`, so that the
+dimension $`n + 1` is $`1` or at least $`3`, and let {lean}`f` be of class $`C^2` with
+{lean}`tsupport f` inside the ball $`B = B(c, R)`. The weak solution $`u \in H^1_0(B)` of
+$`-\Delta u = f` in $`B`, $`u = 0` on $`\partial B`, is the Green potential of {lean}`f`:
+$`u(x) = \int G(x, y) f(y) \, dy` for almost every $`x \in B`. -/
 theorem IsWeakSolutionDirichlet.value_ae_eq_integral_rescaledBallGreenKernel_mul (hn : n ≠ 1)
     {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} (hf : ContDiff ℝ 2 f)
     (hsupp : tsupport f ⊆ ball c R)
@@ -310,11 +321,12 @@ theorem IsWeakSolutionDirichlet.value_ae_eq_integral_rescaledBallGreenKernel_mul
   rw [hΩ, mem_ball, dist_eq_norm] at hx
   exact (integral_rescaledBallGreenKernel_mul_eq_sub hf.continuous hsupp hx.le).symm
 
-/-- **Green's representation formula on `B(c, R)`.** Let `n ≠ 1`, so that the dimension `n + 1`
-is `1` or at least `3`, and let `B = B(c, R)` with `R > 0`. For every `f ∈ L²(B)`, the weak
-solution `u ∈ H¹₀(B)` of `-Δu = f` in `B`, `u = 0` on `∂B`, is the Green potential of `f`:
+/-- *Green's representation formula on $`B(c, R)`.* Let $`n \ne 1`, so that the dimension $`n + 1`
+is $`1` or at least $`3`, and let $`B = B(c, R)` with $`R > 0`. For every $`f \in L^2(B)`, the weak
+solution $`u \in H^1_0(B)` of $`-\Delta u = f` in $`B`, $`u = 0` on $`\partial B`, is the Green
+potential of {lean}`f`:
 
-`u(x) = ∫_B G(x, y) f(y) dy` for almost every `x ∈ B`. -/
+$`u(x) = \int_B G(x, y) f(y) dy` for almost every $`x \in B`. -/
 theorem IsWeakSolutionDirichlet.value_ae_eq_setIntegral_rescaledBallGreenKernel_mul (hn : n ≠ 1)
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball c R)
     {f : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))}

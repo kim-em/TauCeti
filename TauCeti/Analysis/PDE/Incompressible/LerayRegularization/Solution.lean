@@ -11,71 +11,81 @@ import TauCeti.Analysis.PDE.Parabolic.Semilinear
 import TauCeti.Analysis.Sobolev.WeakDeriv.Coordinates
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of Leray's regularized Navier–Stokes equations
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, for
-example Lebesgue measure, and let `ν > 0`. Leray constructs weak solutions of the Navier–Stokes
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, for
+example Lebesgue measure, and let $`\nu > 0`. Leray constructs weak solutions of the Navier–Stokes
 equations as limits of solutions of the regularized equations
 
-`∂ₜu + ℙ ((ρ ⋆ u) · ∇) u = ν Δu + ℙf`, `div u = 0`, `u(a) = u₀`,
+$`\partial_t u + \mathbb{P}((\rho \star u) \cdot \nabla) u = \nu \Delta u + \mathbb{P} f`,
+$`\operatorname{div}(u) = 0`, $`u(a) = u_0`,
 
-on `(a, b) × E`, in which the velocity that transports `u` is the mollification `ρ ⋆ u` of `u` by a
-scalar kernel `ρ ∈ L²(E; ℝ)`, for a force `f ∈ L²(a, b; L²(E; E))` and an initial value
-`u₀ ∈ L²_σ(E)`. This file proves that the regularized equations are globally well posed in the
-energy class: for every `u₀` there is exactly one weak solution with a representative continuous in
-time with values in `L²_σ(E)`, it exists on `[a, ∞)` when `f` is square integrable on every bounded
+on $`(a, b) \times E`, in which the velocity that transports $`u` is the mollification
+$`\rho \star u` of $`u` by a scalar kernel $`\rho \in L^2(E; \mathbb{R})`, for a force
+$`f \in L^2(a, b; L^2(E; E))` and an initial value $`u_0 \in L^2_{\sigma}(E)`. This file proves that
+the regularized equations are globally well posed in the energy class: for every $`u_0` there is
+exactly one weak solution with a representative continuous in time with values in
+$`L^2_{\sigma}(E)`, it exists on $`[a, \infty)` when $`f` is square integrable on every bounded
 interval, and it satisfies the energy equality
 
-`‖u(t)‖² + 2ν ∫ₛᵗ ‖∇u‖² = ‖u(s)‖² + 2 ∫ₛᵗ ⟪f, u⟫`.
+$`\|u(t)\|^2 + 2\nu \int_s^t \|\nabla u\|^2 = \|u(s)\|^2 + 2 \int_s^t \langle f, u \rangle`.
 
 The convective term drops out of the energy equality, so the energy of the regularized solutions is
-bounded independently of `ρ`. These are the approximate solutions whose limit, as `ρ` runs through
-a mollifying sequence, is a Leray–Hopf solution.
+bounded independently of $`\rho`. These are the approximate solutions whose limit, as $`\rho` runs
+through a mollifying sequence, is a Leray–Hopf solution.
 
-A weak solution (`TauCeti.IsLerayRegularizedSolution`) is a `u ∈ L²(a, b; H¹_σ(E))` such that, for
-every `v ∈ H¹_σ(E)`,
+A weak solution ({forward}`TauCeti.IsLerayRegularizedSolution`) is a
+$`u \in L^2(a, b; H^1_{\sigma}(E))` such that, for every $`v \in H^1_{\sigma}(E)`,
 
-`d/dt ∫ ⟪u, v⟫ = ∫ ⟪f, v⟫ - ν ∫ ⟪∇u, ∇v⟫ + ∫ ⟪u, ((ρ ⋆ u) · ∇) v⟫`
+$`\frac{d}{dt} \int \langle u, v \rangle = \int \langle f, v \rangle - \nu \int \langle \nabla u, \nabla v \rangle + \int \langle u, ((\rho \star u) \cdot \nabla) v \rangle`
 
-holds weakly on `(a, b)`, where matrices are paired by the Hilbert–Schmidt inner product. The last
-term is `-⟪ℙ ((ρ ⋆ u) · ∇) u, v⟫` after an integration by parts, written with Leray's regularized
-convective term `TauCeti.SolenoidalW1p.lerayConvectiveL`. It is defined for every `u ∈ L²_σ(E)`,
-because `ρ ⋆ u` is bounded. For `ρ = 0` the equations are the linear Stokes system
-(`TauCeti.isLerayRegularizedSolution_zero_iff`).
+holds weakly on $`(a, b)`, where matrices are paired by the Hilbert–Schmidt inner product. The last
+term is $`-\langle \mathbb{P}((\rho \star u) \cdot \nabla) u, v \rangle` after an integration by
+parts, written with Leray's regularized convective term
+{name}`TauCeti.SolenoidalW1p.lerayConvectiveL`. It is defined for every $`u \in L^2_{\sigma}(E)`,
+because $`\rho \star u` is bounded. For $`\rho = 0` the equations are the linear Stokes system
+({forward}`TauCeti.isLerayRegularizedSolution_zero_iff`).
 
 ## Main declarations
 
-* `TauCeti.IsLerayRegularizedSolution`: weak solutions of the regularized equations.
-* `TauCeti.exists_isLerayRegularizedSolution`: **existence** on a bounded interval `[a, b]`, for
-  every initial value `u₀ ∈ L²_σ(E)`, with a representative `w` continuous on `[a, b]` with values
-  in `L²_σ(E)` and `w a = u₀`.
-* `TauCeti.IsLerayRegularizedSolution.hasWeakLineDerivOn_gelfandDual`: the time derivative
-  `ℙf - ℙ ((ρ ⋆ u) · ∇) u - ν A u` in the dual of `H¹_σ(E)`.
-* `TauCeti.IsLerayRegularizedSolution.eqOn_and_ae_eq`: **uniqueness** among weak solutions with a
-  continuous representative.
-* `TauCeti.IsLerayRegularizedSolution.norm_sq_add_two_mul_integral_eq`: the **energy equality**.
-* `TauCeti.exists_forall_isLerayRegularizedSolution`: **global existence** on `[a, ∞)`.
+* {forward}`TauCeti.IsLerayRegularizedSolution`: weak solutions of the regularized equations.
+* {forward}`TauCeti.exists_isLerayRegularizedSolution`: *existence* on a bounded interval $`[a, b]`,
+  for every initial value $`u_0 \in L^2_{\sigma}(E)`, with a representative $`w` continuous on
+  $`[a, b]` with values in $`L^2_{\sigma}(E)` and $`w a = u_0`.
+* {forward}`TauCeti.IsLerayRegularizedSolution.hasWeakLineDerivOn_gelfandDual`: the time derivative
+  $`\mathbb{P} f - \mathbb{P}((\rho \star u) \cdot \nabla) u - \nu A u` in the dual of
+  $`H^1_{\sigma}(E)`.
+* {forward}`TauCeti.IsLerayRegularizedSolution.eqOn_and_ae_eq`: *uniqueness* among weak solutions
+  with a continuous representative.
+* {forward}`TauCeti.IsLerayRegularizedSolution.norm_sq_add_two_mul_integral_eq`: the *energy
+  equality*.
+* {forward}`TauCeti.exists_forall_isLerayRegularizedSolution`: *global existence* on $`[a, \infty)`.
 
 ## The argument
 
-In the Gelfand triple `H¹_σ(E) ↪ L²_σ(E) ↪ (H¹_σ(E))*` the equations are the abstract semilinear
-parabolic equation `u' + ν A u = ℙf + N(u)`, where `A` is the gradient form and
-`N(u) = -ℙ ((ρ ⋆ u) · ∇) u`. The nonlinearity is quadratic and bounded on `L²_σ(E)`, so it is
-Lipschitz on bounded sets, and it is dissipative: `N(v) v = 0` for `v ∈ H¹_σ(E)`, because `ρ ⋆ v`
-is solenoidal. So the semilinear theory of `TauCeti.Analysis.PDE.Parabolic.Semilinear` gives
-existence on every bounded interval and uniqueness. The solutions on `[a, a + n]` agree on their
-common intervals, and together they give the solution on `[a, ∞)`.
+In the Gelfand triple
+$`H^1_{\sigma}(E) \hookrightarrow L^2_{\sigma}(E) \hookrightarrow (H^1_{\sigma}(E))^*` the equations
+are the abstract semilinear parabolic equation $`u' + \nu A u = \mathbb{P} f + N(u)`, where $`A` is
+the gradient form and $`N(u) = -\mathbb{P}((\rho \star u) \cdot \nabla) u`. The nonlinearity is
+quadratic and bounded on $`L^2_{\sigma}(E)`, so it is Lipschitz on bounded sets, and it is
+dissipative: $`N(v) v = 0` for $`v \in H^1_{\sigma}(E)`, because $`\rho \star v` is solenoidal. So
+the semilinear theory of {module}`TauCeti.Analysis.PDE.Parabolic.Semilinear` gives existence on
+every bounded interval and uniqueness. The solutions on $`[a, a + n]` agree on their common
+intervals, and together they give the solution on $`[a, \infty)`.
 
 ## References
 
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. **63**
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. *63*
   (1934), 193–248.
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
   Theorem 4.2 (global existence and the energy equality for the regularized equations).
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter III, §1 (evolution equations in a Gelfand triple).
 -/
 
@@ -91,22 +101,28 @@ open scoped ENNReal NNReal InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Weak solutions of Leray's regularized Navier–Stokes equations**
-`∂ₜu + ℙ ((ρ ⋆ u) · ∇) u = ν Δu + ℙf`, `div u = 0` on `(a, b) × E`, for a scalar kernel
-`ρ ∈ L²(E; ℝ)`: functions `u ∈ L²(a, b; H¹_σ(E))` that satisfy the equation weakly in time when
-tested against any `v ∈ H¹_σ(E)`. The convective term `ℙ ((ρ ⋆ u) · ∇) u` acts on `v` by
-`TauCeti.SolenoidalW1p.lerayConvectiveL`, as `-∫ ⟪u, ((ρ ⋆ u) · ∇) v⟫`
-(`TauCeti.SolenoidalW1p.lerayConvectiveL_apply_apply_apply`). The pressure does not appear, because
-`v` is solenoidal. The measure `μ` on `E` must be an additive Haar measure.
+/-- *Weak solutions of Leray's regularized Navier–Stokes equations*
+$`\partial_t u + \mathbb{P}((\rho \star u) \cdot \nabla) u = \nu \Delta u + \mathbb{P} f`,
+$`\operatorname{div}(u) = 0` on $`(a, b) \times E`, for a scalar kernel
+$`\rho \in L^2(E; \mathbb{R})`: functions $`u \in L^2(a, b; H^1_{\sigma}(E))` that satisfy the
+equation weakly in time when tested against any $`v \in H^1_{\sigma}(E)`. The convective term
+$`\mathbb{P}((\rho \star u) \cdot \nabla) u` acts on $`v` by
+{name}`TauCeti.SolenoidalW1p.lerayConvectiveL`, as
+$`-\int \langle u, ((\rho \star u) \cdot \nabla) v \rangle`
+({name}`TauCeti.SolenoidalW1p.lerayConvectiveL_apply_apply_apply`). The pressure does not appear,
+because $`v` is solenoidal. The measure {lean}`μ` on {lean}`E` must be an additive Haar measure.
 
-The initial value is not part of the definition. It is the value at `a` of a continuous
-representative, which exists for the solutions of `TauCeti.exists_isLerayRegularizedSolution`. -/
+The initial value is not part of the definition. It is the value at {lean}`a` of a continuous
+representative, which exists for the solutions of
+{forward}`TauCeti.exists_isLerayRegularizedSolution`. -/
 structure IsLerayRegularizedSolution (ν : ℝ) (ρ : Lp ℝ 2 μ) (f : ℝ → Lp E 2 μ) (a b : ℝ)
     (u : ℝ → SolenoidalW1p E 2 μ) : Prop where
-  /-- A weak solution lies in `L²(a, b; H¹_σ(E))`. -/
+  /-- A weak solution lies in $`L^2(a, b; H^1_{\sigma}(E))`. -/
   memLp : MemLp u 2 (volume.restrict (Ioo a b))
-  /-- For every `v ∈ H¹_σ(E)`, the function `∫ ⟪u, v⟫` of time has weak derivative
-  `∫ ⟪f, v⟫ - ν ∫ ⟪∇u, ∇v⟫ - ⟪ℙ ((ρ ⋆ u) · ∇) u, v⟫` on `(a, b)`. -/
+  /-- For every $`v \in H^1_{\sigma}(E)`, the function $`\int \langle u, v \rangle` of time has weak
+  derivative
+  $`\int \langle f, v \rangle - \nu \int \langle \nabla u, \nabla v \rangle - \langle \mathbb{P}((\rho \star u) \cdot \nabla) u, v \rangle`
+  on $`(a, b)`. -/
   hasWeakLineDerivOn (v : SolenoidalW1p E 2 μ) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
       (fun t ↦ ⟪(toLpL E 2 μ (u t) : Lp E 2 μ), toLpL E 2 μ v⟫_ℝ)
@@ -116,9 +132,9 @@ structure IsLerayRegularizedSolution (ν : ℝ) (ρ : Lp ℝ 2 μ) (f : ℝ → 
 variable {ν a b : ℝ} {ρ : Lp ℝ 2 μ} {f : ℝ → Lp E 2 μ} {u u₁ u₂ : ℝ → SolenoidalW1p E 2 μ}
   {w w₁ w₂ : ℝ → (solenoidalLp E 2 μ).toSubmodule}
 
-/-- **Without the convective term, the regularized equations are the linear Stokes system.** For
-the kernel `ρ = 0`, the weak solutions are those of the linear Stokes system with the force `f` and
-no matrix force. -/
+/-- *Without the convective term, the regularized equations are the linear Stokes system.* For the
+kernel $`\rho = 0`, the weak solutions are those of the linear Stokes system with the force
+{lean}`f` and no matrix force. -/
 theorem isLerayRegularizedSolution_zero_iff :
     IsLerayRegularizedSolution ν (0 : Lp ℝ 2 μ) f a b u ↔ IsLinearStokesSolution ν f 0 a b u := by
   refine ⟨fun h ↦ ⟨h.memLp, fun v ↦ ?_⟩, fun h ↦ ⟨h.memLp, fun v ↦ ?_⟩⟩ <;>
@@ -126,16 +142,16 @@ theorem isLerayRegularizedSolution_zero_iff :
 
 namespace IsLerayRegularizedSolution
 
-/-- **Restriction in time.** A weak solution on `(a, b)` is a weak solution on every subinterval
-`(a', b')`. -/
+/-- *Restriction in time.* A weak solution on $`(a, b)` is a weak solution on every subinterval
+$`(a', b')`. -/
 theorem mono (h : IsLerayRegularizedSolution ν ρ f a b u) {a' b' : ℝ} (ha : a ≤ a')
     (hb : b' ≤ b) : IsLerayRegularizedSolution ν ρ f a' b' u where
   memLp := h.memLp.mono_measure (Measure.restrict_mono (Ioo_subset_Ioo ha hb) le_rfl)
   hasWeakLineDerivOn v :=
     (h.hasWeakLineDerivOn v).mono (Ω' := ⟨Ioo a' b', isOpen_Ioo⟩) (Ioo_subset_Ioo ha hb)
 
-/-- Being a weak solution depends only on the class of `u` up to equality almost everywhere on
-`(a, b)`. -/
+/-- Being a weak solution depends only on the class of $`u` up to equality almost everywhere on
+$`(a, b)`. -/
 theorem congr_ae (h : IsLerayRegularizedSolution ν ρ f a b u₁)
     (hu : u₁ =ᵐ[volume.restrict (Ioo a b)] u₂) : IsLerayRegularizedSolution ν ρ f a b u₂ where
   memLp := h.memLp.ae_eq hu
@@ -143,10 +159,11 @@ theorem congr_ae (h : IsLerayRegularizedSolution ν ρ f a b u₁)
     refine ((h.hasWeakLineDerivOn v).congr_ae ?_).congr_ae_deriv ?_ <;>
       filter_upwards [hu] with t ht <;> rw [ht]
 
-/-- **The time derivative of a regularized solution.** If `f ∈ L²(a, b; L²)`, then a weak solution
-`u`, as a function with values in the dual of `H¹_σ(E)` through the Gelfand triple, has the weak
-time derivative `ℙf - ℙ ((ρ ⋆ u) · ∇) u - ν A u` on `(a, b)`, where `A` is the gradient form
-`TauCeti.SolenoidalW1p.gradientForm`. -/
+/-- *The time derivative of a regularized solution.* If $`f \in L^2(a, b; L^2)`, then a weak
+solution {lean}`u`, as a function with values in the dual of $`H^1_{\sigma}(E)` through the Gelfand
+triple, has the weak time derivative
+$`\mathbb{P} f - \mathbb{P}((\rho \star u) \cdot \nabla) u - \nu A u` on $`(a, b)`, where $`A` is
+the gradient form {name}`TauCeti.SolenoidalW1p.gradientForm`. -/
 theorem hasWeakLineDerivOn_gelfandDual (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
@@ -173,7 +190,7 @@ theorem hasWeakLineDerivOn_gelfandDual (h : IsLerayRegularizedSolution ν ρ f a
     ring
 
 /-- The time derivative of a weak solution with a continuous representative lies in
-`L²(a, b; (H¹_σ)*)`. -/
+$`L^2(a, b; (H^1_{\sigma})^*)`. -/
 theorem memLp_deriv (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -189,9 +206,9 @@ theorem memLp_deriv (h : IsLerayRegularizedSolution ν ρ f a b u)
   filter_upwards [hae] with t ht
   rw [ht]
 
-/-- **Uniqueness for Leray's regularized equations.** For `ν > 0` and `f ∈ L²(a, b; L²)`, if the
-continuous representatives of two weak solutions agree at `a`, then they agree on `[a, b]`, and the
-solutions agree almost everywhere on `(a, b)`. -/
+/-- *Uniqueness for Leray's regularized equations.* For $`\nu > 0` and $`f \in L^2(a, b; L^2)`, if
+the continuous representatives of two weak solutions agree at {lean}`a`, then they agree on
+$`[a, b]`, and the solutions agree almost everywhere on $`(a, b)`. -/
 theorem eqOn_and_ae_eq (hν : 0 < ν) (h₁ : IsLerayRegularizedSolution ν ρ f a b u₁)
     (h₂ : IsLerayRegularizedSolution ν ρ f a b u₂) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hw₁ : ContinuousOn w₁ (Icc a b))
@@ -216,19 +233,21 @@ theorem eqOn_and_ae_eq (hν : 0 < ν) (h₁ : IsLerayRegularizedSolution ν ρ f
   · filter_upwards [hae₂] with t ht
     rw [sub_add_cancel, ht]
 
-/-- The force term `⟪f, u⟫` of a weak solution of Leray's regularized equations is integrable on
-`(a, b)` for `f ∈ L²(a, b; L²)`. -/
+/-- The force term $`\langle f, u \rangle` of a weak solution of Leray's regularized equations is
+integrable on $`(a, b)` for $`f \in L^2(a, b; L^2)`. -/
 theorem integrableOn_inner (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) :
     IntegrableOn (fun r ↦ ⟪f r, (toLpL E 2 μ (u r) : Lp E 2 μ)⟫_ℝ) (Ioo a b) :=
   memLp_one_iff_integrable.1 ((innerSL ℝ).memLp_of_bilin 1 hf
     ((Submodule.subtypeL _ ∘L toLpL E 2 μ).comp_memLp' h.memLp))
 
-/-- **The energy equality for Leray's regularized equations.** For `f ∈ L²(a, b; L²)`, the
-continuous representative `w` of a weak solution `u` satisfies, for all `s, t ∈ [a, b]`,
-`‖w t‖² + 2ν ∫ₛᵗ ‖∇u‖² = ‖w s‖² + 2 ∫ₛᵗ ⟪f, u⟫`, with `L²` norms and inner products in space. Here
-`‖∇u‖²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal. The convective term does not
-contribute, so the identity does not depend on the kernel `ρ`. -/
+/-- *The energy equality for Leray's regularized equations.* For $`f \in L^2(a, b; L^2)`, the
+continuous representative {lean}`w` of a weak solution {lean}`u` satisfies, for all
+$`s, t \in [a, b]`,
+$`\|w(t)\|^2 + 2\nu \int_s^t \|\nabla u\|^2 = \|w(s)\|^2 + 2 \int_s^t \langle f, u \rangle`, with
+$`L^2` norms and inner products in space. Here $`\|\nabla u\|^2` is
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. The convective term does not contribute,
+so the identity does not depend on the kernel {lean}`ρ`. -/
 theorem norm_sq_add_two_mul_integral_eq (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) {s t : ℝ}
@@ -250,11 +269,11 @@ theorem norm_sq_add_two_mul_integral_eq (h : IsLerayRegularizedSolution ν ρ f 
 
 end IsLerayRegularizedSolution
 
-/-- **Existence for Leray's regularized equations.** For `ν > 0`, a scalar kernel `ρ ∈ L²(E; ℝ)`,
-`f ∈ L²(a, b; L²(E; E))` and `u₀ ∈ L²_σ(E)` there is a weak solution on `(a, b)` whose continuous
-representative `w` starts at `w a = u₀`. Neither the data nor the interval has to be small. The
-solution is unique among weak solutions with a continuous representative, by
-`TauCeti.IsLerayRegularizedSolution.eqOn_and_ae_eq`. -/
+/-- *Existence for Leray's regularized equations.* For $`\nu > 0`, a scalar kernel
+$`\rho \in L^2(E; \mathbb{R})`, $`f \in L^2(a, b; L^2(E; E))` and $`u_0 \in L^2_{\sigma}(E)` there
+is a weak solution on $`(a, b)` whose continuous representative $`w` starts at $`w a = u_0`. Neither
+the data nor the interval has to be small. The solution is unique among weak solutions with a
+continuous representative, by {name}`TauCeti.IsLerayRegularizedSolution.eqOn_and_ae_eq`. -/
 theorem exists_isLerayRegularizedSolution (hν : 0 < ν) (hab : a ≤ b) (ρ : Lp ℝ 2 μ)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (u₀ : (solenoidalLp E 2 μ).toSubmodule) :
     ∃ (u : ℝ → SolenoidalW1p E 2 μ) (w : ℝ → (solenoidalLp E 2 μ).toSubmodule),
@@ -278,7 +297,7 @@ theorem exists_isLerayRegularizedSolution (hν : 0 < ν) (hab : a ≤ b) (ρ : L
       gelfandDual_toLpL_solenoidalProjection_apply, ht]
     ring
 
-/-- The solutions on `[a, a + m]` and `[a, a + n]` agree on the shorter interval. -/
+/-- The solutions on $`[a, a + m]` and $`[a, a + n]` agree on the shorter interval. -/
 private theorem eqOn_and_ae_eq_of_le (hν : 0 < ν)
     (hf : ∀ b, MemLp f 2 (volume.restrict (Ioo a b)))
     {U : ℕ → ℝ → SolenoidalW1p E 2 μ} {W : ℕ → ℝ → (solenoidalLp E 2 μ).toSubmodule}
@@ -292,13 +311,13 @@ private theorem eqOn_and_ae_eq_of_le (hν : 0 < ν)
     ((hW n).mono (Icc_subset_Icc_right hle))
     (ae_restrict_of_ae_restrict_of_subset (Ioo_subset_Ioo_right hle) (hae n)) (hW₀ m n)
 
-/-- **Global existence for Leray's regularized equations.** For `ν > 0`, a scalar kernel
-`ρ ∈ L²(E; ℝ)`, a force `f` square integrable on every bounded interval and `u₀ ∈ L²_σ(E)` there is
-a function `u` that is a weak solution on `(a, b)` for every `b`, with a representative `w`
-continuous on `[a, ∞)` with values in `L²_σ(E)` and `w a = u₀`. On each `[a, b]` it is unique
-among weak solutions with a continuous representative, by
-`TauCeti.IsLerayRegularizedSolution.eqOn_and_ae_eq`, and it satisfies the energy equality
-`TauCeti.IsLerayRegularizedSolution.norm_sq_add_two_mul_integral_eq`. -/
+/-- *Global existence for Leray's regularized equations.* For $`\nu > 0`, a scalar kernel
+$`\rho \in L^2(E; \mathbb{R})`, a force {lean}`f` square integrable on every bounded interval and
+$`u_0 \in L^2_{\sigma}(E)` there is a function $`u` that is a weak solution on $`(a, b)` for every
+$`b`, with a representative $`w` continuous on $`[a, \infty)` with values in $`L^2_{\sigma}(E)` and
+$`w a = u_0`. On each $`[a, b]` it is unique among weak solutions with a continuous representative,
+by {name}`TauCeti.IsLerayRegularizedSolution.eqOn_and_ae_eq`, and it satisfies the energy equality
+{name}`TauCeti.IsLerayRegularizedSolution.norm_sq_add_two_mul_integral_eq`. -/
 theorem exists_forall_isLerayRegularizedSolution (hν : 0 < ν) (ρ : Lp ℝ 2 μ)
     (hf : ∀ b, MemLp f 2 (volume.restrict (Ioo a b))) (u₀ : (solenoidalLp E 2 μ).toSubmodule) :
     ∃ (u : ℝ → SolenoidalW1p E 2 μ) (w : ℝ → (solenoidalLp E 2 μ).toSubmodule),

@@ -12,48 +12,56 @@ import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Laplacian
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newtonian potential of Hölder continuous data
 
-Let `n ≥ 3` and let `f : ℝⁿ → ℝ` have compact support and be `α`-Hölder, `0 < α ≤ 1`. The
-Newtonian potential `w = Gₙ ⋆ f` was known to solve Poisson's equation for `C²` data
-(`TauCeti.laplacian_newtonianKernel_convolution`). This file extends it to Hölder data, which is
-the setting of the classical Schauder theory:
+Let $`n \ge 3` and let $`f : \mathbb{R}^n \to \mathbb{R}` have compact support and be
+$`\alpha`-Hölder, $`0 < \alpha \le 1`. The Newtonian potential $`w = G_n \star f` was known to solve
+Poisson's equation for $`C^2` data ({name}`TauCeti.laplacian_newtonianKernel_convolution`). This
+file extends it to Hölder data, which is the setting of the classical Schauder theory:
 
-* `w` is `C²` (`TauCeti.contDiff_newtonianKernel_convolution_of_holderWith`) and solves `-Δw = f` at
-  every point (`TauCeti.laplacian_newtonianKernel_convolution_of_holderWith`), as in
-  Gilbarg–Trudinger, Lemma 4.2;
-* for `0 < α < 1` its Hessian is globally `α`-Hölder with `[D²w]_α ≤ C [f]_α`, where `C` depends
-  only on `n` and `α` (`TauCeti.exists_holderWith_iteratedFDeriv_two_newtonianKernel_convolution`),
-  the whole-space form of Gilbarg–Trudinger, Lemma 4.4.
+* $`w` is $`C^2` ({forward}`TauCeti.contDiff_newtonianKernel_convolution_of_holderWith`) and solves
+  $`-\Delta w = f` at every point
+  ({forward}`TauCeti.laplacian_newtonianKernel_convolution_of_holderWith`), as in Gilbarg–Trudinger,
+  Lemma 4.2;
+* for $`0 < \alpha < 1` its Hessian is globally $`\alpha`-Hölder with
+  $`[D^2w]_{\alpha} \le C [f]_{\alpha}`, where $`C` depends only on $`n` and $`\alpha`
+  ({forward}`TauCeti.exists_holderWith_iteratedFDeriv_two_newtonianKernel_convolution`), the
+  whole-space form of Gilbarg–Trudinger, Lemma 4.4.
 
-Continuity of `f` alone does not suffice: there is continuous data for which Poisson's equation
-has no `C²` solution near the origin
-(`TauCeti.PDE.not_exists_contDiffOn_laplacian_eq_laplacianQuadraticSqrtNegLog`). The argument uses
-that the potential of bounded data vanishing outside a ball is bounded
-(`TauCeti.exists_norm_newtonianKernel_convolution_le`); this is where `n ≥ 3` enters. The plane,
-with the logarithmic kernel `TauCeti.planarNewtonianKernel`, is not treated here.
+Continuity of $`f` alone does not suffice: there is continuous data for which Poisson's equation has
+no $`C^2` solution near the origin
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.ContinuousData")}`TauCeti.PDE.not_exists_contDiffOn_laplacian_eq_laplacianQuadraticSqrtNegLog`).
+The argument uses that the potential of bounded data vanishing outside a ball is bounded
+({name}`TauCeti.exists_norm_newtonianKernel_convolution_le`); this is where $`n \ge 3` enters. The
+plane, with the logarithmic kernel
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic")}`TauCeti.planarNewtonianKernel`,
+is not treated here.
 
 ## The argument
 
-Mollification gives smooth `g k`, supported in one ball, `α`-Hölder with the constant of `f` and
-converging to `f` uniformly (`TauCeti.exists_contDiff_support_subset_holderWith_tendstoUniformly`).
-Their potentials `w k = Gₙ ⋆ g k` are smooth, and their derivatives, which are potentials of the
-derivatives of `g k`, are bounded. So they lie in the Banach space `C_b^{2,β}` for `β = α / 2`. The
-global Schauder estimate (`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv`) bounds the
-`C_b^{2,β}` norm of `w k - w l` by `[g k - g l]_β + sup |w k - w l|`. The second term is at most
-a constant times `sup |g k - g l|`. The first tends to zero by interpolating between the
-common `α`-Hölder bound and uniform convergence. So the `w k` form a Cauchy sequence. Its limit
-is `w`, which is therefore `C²`, and `Δw = -f` follows from `Δ(w k) = -g k` in the limit. The
-global estimate at the exponent `α` gives one Hölder constant for all `D²(w k)`, which passes to
-`D²w`. The scale-invariant estimate for the Laplacian
-(`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_holderWith_laplacian`) then removes the
-dependence on the size of `w`.
+Mollification gives smooth $`g(k)`, supported in one ball, $`\alpha`-Hölder with the constant of
+$`f` and converging to $`f` uniformly
+({name}`TauCeti.exists_contDiff_support_subset_holderWith_tendstoUniformly`). Their potentials
+$`w(k) = G_n \star g(k)` are smooth, and their derivatives, which are potentials of the derivatives
+of $`g(k)`, are bounded. So they lie in the Banach space $`C_b^{2,\beta}` for $`\beta = \alpha / 2`.
+The global Schauder estimate ({name}`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv`) bounds
+the $`C_b^{2,\beta}` norm of $`w(k) - w(l)` by $`[g k - g l]_{\beta} + \sup |w k - w l|`. The second
+term is at most a constant times $`\sup |g(k) - g(l)|`. The first tends to zero by interpolating
+between the common $`\alpha`-Hölder bound and uniform convergence. So the $`w(k)` form a Cauchy
+sequence. Its limit is $`w`, which is therefore $`C^2`, and $`\Delta w = -f` follows from
+$`\Delta(w k) = -g k` in the limit. The global estimate at the exponent $`\alpha` gives one Hölder
+constant for all $`D^2(w k)`, which passes to $`D^2w`. The scale-invariant estimate for the
+Laplacian ({name}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_holderWith_laplacian`) then
+removes the dependence on the size of $`w`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 4.2, Lemmas 4.2 and 4.4.
 -/
 
@@ -68,8 +76,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The scalar case of `TauCeti.exists_norm_newtonianKernel_convolution_le`: the potential of a
-function bounded by `D` and vanishing outside `closedBall 0 R` is bounded by `D C`. -/
+/-- The scalar case of {name}`TauCeti.exists_norm_newtonianKernel_convolution_le`: the potential of
+a function bounded by $`D` and vanishing outside {lean}`closedBall 0 R` is bounded by $`D C`. -/
 private theorem exists_norm_newtonianKernel_convolution_le_mul (hn : 3 ≤ n) (R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {g : EuclideanSpace ℝ (Fin n) → ℝ} {D : ℝ},
       (∀ y, ‖g y‖ ≤ D) → Function.support g ⊆ closedBall 0 R →
@@ -85,8 +93,8 @@ section Smooth
 
 variable {g : EuclideanSpace ℝ (Fin n) → ℝ}
 
-/-- For `n ≥ 3`, the Hessian of the Newtonian potential of a smooth function with compact support
-is bounded and Lipschitz, so it is `β`-Hölder for every `β ≤ 1`. -/
+/-- For $`n \ge 3`, the Hessian of the Newtonian potential of a smooth function with compact support
+is bounded and Lipschitz, so it is {lean}`β`-Hölder for every $`\beta \le 1`. -/
 private theorem memHolder_iteratedFDeriv_two_newtonianKernel_convolution (hn : 3 ≤ n)
     (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) {β : ℝ≥0} (hβ : β ≤ 1) :
     MemHolder β (iteratedFDeriv ℝ 2 (newtonianKernel n ⋆ g)) := by
@@ -109,10 +117,11 @@ variable {m : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (m + 1))
 
-/-- **The Schauder estimate for potentials of smooth data, by interpolation.** For `n = m + 1 ≥ 3`,
-`R`, and exponents `0 < β < α`, `β < 1`, there is a constant `C` such that the potential of every
-smooth `g` vanishing outside `closedBall 0 R`, `α`-Hölder with constant `K` and bounded by `D`, lies
-in `C_b^{2,β}` with norm at most `C (K δ^(α - β) + D δ^(-β) + D)` for every `δ > 0`. -/
+/-- *The Schauder estimate for potentials of smooth data, by interpolation.* For $`n = m + 1 \ge 3`,
+{lean}`R`, and exponents $`0 < \beta < \alpha`, $`\beta < 1`, there is a constant $`C` such that the
+potential of every smooth $`g` vanishing outside {lean}`closedBall 0 R`, {lean}`α`-Hölder with
+constant $`K` and bounded by $`D`, lies in $`C_b^{2,\beta}` with norm at most
+$`C (K \delta^{\alpha - \beta} + D \delta^{-\beta} + D)` for every $`\delta > 0`. -/
 private theorem exists_norm_le_of_newtonianKernel_convolution (hn : 3 ≤ m + 1) (R : ℝ)
     {α β : ℝ≥0} (hβ : 0 < β) (hβα : β < α) (hβ1 : β < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {g : E → ℝ} {K : ℝ≥0} {D δ : ℝ}, ContDiff ℝ ∞ g →
@@ -161,10 +170,10 @@ private theorem exists_norm_le_of_newtonianKernel_convolution (hn : 3 ≤ m + 1)
           exact mul_le_mul_of_nonneg_right (by linarith) hD0
     _ = C₁ * (2 + C₀) * (K * δ ^ ((α : ℝ) - β) + D * δ ^ (-(β : ℝ)) + D) := by ring
 
-/-- **The potentials of convergent smooth data form a Cauchy sequence in `C_b^{2,β}`.** Let `g k`
-be smooth, vanish outside one ball, be `α`-Hölder with one constant `H`, and converge uniformly.
-Then their potentials, as elements of `C_b^{2,β}` for `0 < β < α` and `β < 1`, form a Cauchy
-sequence. -/
+/-- *The potentials of convergent smooth data form a Cauchy sequence in $`C_b^{2,\beta}`.* Let
+$`g(k)` be smooth, vanish outside one ball, be {lean}`α`-Hölder with one constant {lean}`H`, and
+converge uniformly. Then their potentials, as elements of $`C_b^{2,\beta}` for $`0 < \beta < \alpha`
+and $`\beta < 1`, form a Cauchy sequence. -/
 private theorem exists_cauchySeq_newtonianKernel_convolution (hn : 3 ≤ m + 1) {R : ℝ}
     {α β H : ℝ≥0} {M : ℝ} (hβ : 0 < β) (hβα : β < α) (hβ1 : β < 1) {g : ℕ → E → ℝ}
     {f : E → ℝ} (hgs : ∀ k, ContDiff ℝ ∞ (g k))
@@ -217,10 +226,10 @@ private theorem exists_cauchySeq_newtonianKernel_convolution (hn : 3 ≤ m + 1) 
     _ < ε / 2 + ε / 2 := add_lt_add_of_le_of_lt hδε hAη
     _ = ε := add_halves ε
 
-/-- **The limit of the potentials is the potential of the limit.** If the potentials of data
-`g k` converge in `C_b^{2,β}` and the data converge uniformly to a continuous `f`, all vanishing
-outside one ball, then the limit is `Gₙ ⋆ f`, the Hessians converge pointwise, and
-`Δ(Gₙ ⋆ g k) = -g k` passes to `Δ(Gₙ ⋆ f) = -f`. -/
+/-- *The limit of the potentials is the potential of the limit.* If the potentials of data $`g(k)`
+converge in $`C_b^{2,\beta}` and the data converge uniformly to a continuous {lean}`f`, all
+vanishing outside one ball, then the limit is $`G_n \star f`, the Hessians converge pointwise, and
+$`\Delta(G_n \star g(k)) = -g(k)` passes to $`\Delta(G_n \star f) = -f`. -/
 private theorem coe_eq_and_tendsto_iteratedFDeriv_two_of_tendsto (hn : 3 ≤ m + 1) {R : ℝ}
     {β : ℝ≥0} {g : ℕ → E → ℝ} {f : E → ℝ} (hgcont : ∀ k, Continuous (g k))
     (hgsupp : ∀ k, Function.support (g k) ⊆ closedBall 0 R) (hfcont : Continuous f)
@@ -275,9 +284,9 @@ private theorem coe_eq_and_tendsto_iteratedFDeriv_two_of_tendsto (hn : 3 ≤ m +
 
 end Approximation
 
-/-- **The Newtonian potential of Hölder data.** For `n ≥ 3`, `0 < α < 1` and `f` `α`-Hölder with
-compact support, `Gₙ ⋆ f` is `C²` and bounded, solves `-Δ(Gₙ ⋆ f) = f`, and has a globally
-`α`-Hölder Hessian. -/
+/-- *The Newtonian potential of Hölder data.* For $`n \ge 3`, $`0 < \alpha < 1` and {lean}`f`
+{lean}`α`-Hölder with compact support, $`G_n \star f` is $`C^2` and bounded, solves
+$`-\Delta(G_n \star f) = f`, and has a globally {lean}`α`-Hölder Hessian. -/
 private theorem newtonianKernel_convolution_of_holderWith_aux (hn : 3 ≤ n)
     {f : EuclideanSpace ℝ (Fin n) → ℝ} {H α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     (hf : HolderWith H α f) (hc : HasCompactSupport f) :
@@ -330,8 +339,8 @@ private theorem newtonianKernel_convolution_of_holderWith_aux (hn : 3 ≤ n)
   exact ⟨hVf ▸ V.contDiff, hΔ, ⟨N, hNu hM hfsupp⟩, ⟨_, HolderWith.of_tendsto hlimD
     (Eventually.of_forall hHk)⟩⟩
 
-/-- The `C²` regularity and Poisson's equation for `α ≤ 1`, from the case of the exponent
-`α / 2 < 1`: a bounded `α`-Hölder function is `α / 2`-Hölder. -/
+/-- The $`C^2` regularity and Poisson's equation for $`\alpha \le 1`, from the case of the exponent
+$`\alpha / 2 < 1`: a bounded {lean}`α`-Hölder function is $`\alpha / 2`-Hölder. -/
 private theorem contDiff_and_laplacian_newtonianKernel_convolution_of_holderWith (hn : 3 ≤ n)
     {f : EuclideanSpace ℝ (Fin n) → ℝ} {H α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1)
     (hf : HolderWith H α f) (hc : HasCompactSupport f) :
@@ -344,27 +353,28 @@ private theorem contDiff_and_laplacian_newtonianKernel_convolution_of_holderWith
     newtonianKernel_convolution_of_holderWith_aux hn hβ (hβα.trans_le hα1) hf' hc
   exact ⟨h1, h2⟩
 
-/-- **The Newtonian potential of Hölder data is `C²`.** For `n ≥ 3` and `f` `α`-Hölder with
-compact support, `0 < α ≤ 1`, the Newtonian potential `Gₙ ⋆ f` is of class `C²`. -/
+/-- *The Newtonian potential of Hölder data is $`C^2`.* For $`n \ge 3` and {lean}`f`
+{lean}`α`-Hölder with compact support, $`0 < \alpha \le 1`, the Newtonian potential $`G_n \star f`
+is of class $`C^2`. -/
 theorem contDiff_newtonianKernel_convolution_of_holderWith (hn : 3 ≤ n)
     {f : EuclideanSpace ℝ (Fin n) → ℝ} {H α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1)
     (hf : HolderWith H α f) (hc : HasCompactSupport f) :
     ContDiff ℝ 2 (newtonianKernel n ⋆ f) :=
   (contDiff_and_laplacian_newtonianKernel_convolution_of_holderWith hn hα hα1 hf hc).1
 
-/-- **The Newtonian potential of Hölder data solves Poisson's equation.** For `n ≥ 3` and `f`
-`α`-Hölder with compact support, `0 < α ≤ 1`, the Newtonian potential `u = Gₙ ⋆ f` satisfies
-`-Δu = f` at every point. -/
+/-- *The Newtonian potential of Hölder data solves Poisson's equation.* For $`n \ge 3` and {lean}`f`
+{lean}`α`-Hölder with compact support, $`0 < \alpha \le 1`, the Newtonian potential
+$`u = G_n \star f` satisfies $`-\Delta u = f` at every point. -/
 theorem laplacian_newtonianKernel_convolution_of_holderWith (hn : 3 ≤ n)
     {f : EuclideanSpace ℝ (Fin n) → ℝ} {H α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1)
     (hf : HolderWith H α f) (hc : HasCompactSupport f) :
     Δ (newtonianKernel n ⋆ f) = -f :=
   (contDiff_and_laplacian_newtonianKernel_convolution_of_holderWith hn hα hα1 hf hc).2
 
-/-- **The Schauder estimate for the Newtonian potential.** For `n ≥ 3` and `0 < α < 1` there is
-a constant `C`, depending only on `n` and `α`, such that for every `f` with compact support that
-is `α`-Hölder with constant `H`, the Hessian of the Newtonian potential `Gₙ ⋆ f` is `α`-Hölder
-on all of `ℝⁿ` with constant `C H`. -/
+/-- *The Schauder estimate for the Newtonian potential.* For $`n \ge 3` and $`0 < \alpha < 1` there
+is a constant $`C`, depending only on {lean}`n` and {lean}`α`, such that for every $`f` with compact
+support that is {lean}`α`-Hölder with constant $`H`, the Hessian of the Newtonian potential
+$`G_n \star f` is {lean}`α`-Hölder on all of $`\mathbb{R}^n` with constant $`C H`. -/
 theorem exists_holderWith_iteratedFDeriv_two_newtonianKernel_convolution (hn : 3 ≤ n)
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ≥0, ∀ {f : EuclideanSpace ℝ (Fin n) → ℝ} {H : ℝ≥0}, HolderWith H α f →

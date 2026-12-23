@@ -9,57 +9,68 @@ public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import TauCeti.Analysis.Calculus.BumpFunction.Oscillation
 import TauCeti.Analysis.Matrix.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform attainment of the initial data by a modulus of continuity
 
-On the slab `Q = [0, T] × ℝⁿ`, with `ℝⁿ = EuclideanSpace ℝ ι`, consider the parabolic operator
+On the slab $`Q = [0, T] \times \mathbb{R}^n`, with
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, consider the parabolic operator
 
-`P u = ∂ₜu - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - \sum_{ij} a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-with coefficients that, for `0 < t < T`, satisfy `0 ≤ ξᵀ a(t, x) ξ`, `|aⁱʲ(t, x)| ≤ Λ`,
-`‖b(t, x)‖ ≤ β` and `|c(t, x)| ≤ γ`. No regularity of the coefficients is needed. This file proves
-that a bounded classical solution approaches its initial data `g = u(0, ·)` at a rate governed by
-a modulus of continuity `ω` of `g` alone: there is a constant `C`, depending only on `ι`, `T`, `Λ`,
-`β` and `γ`, such that
+with coefficients that, for $`0 < t < T`, satisfy $`0 \le \xi^T a(t, x) \xi`,
+$`|a^{ij}(t, x)| \le \Lambda`, $`\|b(t, x)\| \le \beta` and $`|c(t, x)| \le \gamma`. No regularity
+of the coefficients is needed. This file proves that a bounded classical solution approaches its
+initial data $`g = u(0, \cdot)` at a rate governed by a modulus of continuity $`\omega` of $`g`
+alone: there is a constant $`C`, depending only on $`\iota`, $`T`, $`\Lambda`, $`\beta` and
+$`\gamma`, such that
 
-`|u(t, x) - g(x)| ≤ C (ω(√t) + t (sup |g| + sup |P u|))`
+$`|u(t, x) - g(x)| \le C (\omega(\sqrt{t}) + t (\sup |g| + \sup |P u|))`
 
-for `0 < t ≤ T`. Here `ω` is nondecreasing on `[0, ∞)` and `|g(x) - g(y)| ≤ ω(‖x - y‖)`. Since `C`
-does not depend on the solution, a family of solutions whose data share one modulus `ω` with
-`ω(r) → 0` as `r → 0⁺`, and whose data and forcing are uniformly bounded, attains its initial
-data uniformly over the whole family. This is the estimate behind the construction of solutions
-with bounded uniformly continuous initial data as limits of solutions with smooth data.
+for $`0 < t \le T`. Here $`\omega` is nondecreasing on $`[0, \infty)` and
+$`|g(x) - g(y)| \le \omega(\|x - y\|)`. Since $`C` does not depend on the solution, a family of
+solutions whose data share one modulus $`\omega` with $`\omega(r) \to 0` as $`r \to 0^+`, and whose
+data and forcing are uniformly bounded, attains its initial data uniformly over the whole family.
+This is the estimate behind the construction of solutions with bounded uniformly continuous initial
+data as limits of solutions with smooth data.
 
 ## The argument
 
-Mollify `g` at scale `ε = √t₀`: this gives a smooth `h` with `|h - g| ≤ ω(ε)`,
-`‖Dh‖ ≤ C₀ ω(ε) / ε` and `‖D²h‖ ≤ C₀ ω(ε) / ε²`
-(`TauCeti.exists_contDiff_norm_sub_le_and_norm_fderiv_le`). The difference `v = u - h` is a
-classical solution of `P v = P u + ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼh + bⁱ ∂ᵢh + c h`, whose right side is at most
-`sup |P u| + C (ω(ε) / ε² + ω(ε) / ε + sup |g| + ω(ε))`, and `|v(0, ·)| ≤ ω(ε)`. The two-sided a
-priori bound of the comparison principle on `[0, t₀] × ℝⁿ`
-(`abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`)
-gives `|v(t₀, ·)| ≤ exp (|γ| t₀) (ω(ε) + t₀ sup |P v|)`, and `t₀ / ε² = 1` turns the size
-`ω(ε) / ε²` of `P h` into `ω(ε)`.
+Mollify $`g` at scale $`\varepsilon = \sqrt{t}_0`: this gives a smooth $`h` with
+$`|h - g| \le \omega(\varepsilon)`, $`\|Dh\| \le C_0 \omega(\varepsilon) / \varepsilon` and
+$`\|D^2h\| \le C_0 \omega(\varepsilon) / \varepsilon^2`
+({name}`TauCeti.exists_contDiff_norm_sub_le_and_norm_fderiv_le`). The difference $`v = u - h` is a
+classical solution of
+$`P v = P u + \sum_{ij} a^{ij} \partial_i \partial_j h + b^i \partial_i h + c h`, whose right side
+is at most
+$`\sup |P u| + C (\omega(\varepsilon) / \varepsilon^2 + \omega(\varepsilon) / \varepsilon + \sup |g| + \omega(\varepsilon))`,
+and $`|v(0, \cdot)| \le \omega(\varepsilon)`. The two-sided a priori bound of the comparison
+principle on $`[0, t_0] \times \mathbb{R}^n`
+({name (full := TauCeti.PDE.abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le)}`abs_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`)
+gives $`|v(t_0, \cdot)| \le \exp (|\gamma| t_0) (\omega(\varepsilon) + t_0 \sup |P v|)`, and
+$`t_0 / \varepsilon^2 = 1` turns the size $`\omega(\varepsilon) / \varepsilon^2` of $`P h` into
+$`\omega(\varepsilon)`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `abs_sub_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`:
-  a classical solution stays close to a time-independent `C²` function `h` that is close to its
-  initial data, with an explicit bound in terms of the first two derivatives of `h`.
-* `exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`:
-  **the modulus estimate** `|u(t, ·) - g| ≤ C (ω(√t) + t (sup |g| + sup |P u|))`.
-* `tendstoUniformly_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`: a family of
-  solutions with a common modulus attains its initial data uniformly.
+* {forward (full := TauCeti.PDE.abs_sub_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le)}`abs_sub_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`:
+  a classical solution stays close to a time-independent $`C^2` function $`h` that is close to its
+  initial data, with an explicit bound in terms of the first two derivatives of $`h`.
+* {forward (full := TauCeti.PDE.exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le)}`exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`:
+  *the modulus estimate* $`|u(t, \cdot) - g| \le C (\omega(\sqrt{t}) + t (\sup |g| + \sup |P u|))`.
+* {forward (full := TauCeti.PDE.tendstoUniformly_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le)}`tendstoUniformly_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`:
+  a family of solutions with a common modulus attains its initial data uniformly.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004),
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004),
   Chapter 4 (the Cauchy problem with uniformly continuous initial data).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 4
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 4
   (the maximum principle on the whole space).
 -/
 
@@ -78,10 +89,10 @@ variable {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : ℝ → EuclideanSpace ℝ ι → ℝ}
   {u : ℝ → EuclideanSpace ℝ ι → ℝ} {T Lam β γ : ℝ}
 
-/-- **The forcing of `u - h`.** If `v = u - h`, with `h` a `C²` function with `|h| ≤ N`,
-`‖Dh‖ ≤ D₁` and `‖D²h‖ ≤ D₂`, then `P v` differs from `P u` by at most
-`(card ι)² Λ D₂ + β D₁ + |γ| N`, so `|P u| ≤ F` gives
-`|P v| ≤ F + (card ι)² Λ D₂ + β D₁ + |γ| N`. -/
+/-- *The forcing of $`u - h`.* If $`v = u - h`, with {lean}`h` a $`C^2` function with $`|h| \le N`,
+$`\|Dh\| \le D_1` and $`\|D^2h\| \le D_2`, then $`P v` differs from $`P u` by at most
+$`(\operatorname{card} \iota)^2 \Lambda D_2 + \beta D_1 + |\gamma| N`, so $`|P u| \le F` gives
+$`|P v| \le F + (\operatorname{card} \iota)^2 \Lambda D_2 + \beta D_1 + |\gamma| N`. -/
 private theorem abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_sub_le
     (haLam : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x i j, |a t x i j| ≤ Lam)
     (hb : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, ‖b t x‖ ≤ β)
@@ -125,13 +136,15 @@ private theorem abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_sub_le
   rw [abs_le] at h2 h1 h0 hPu ⊢
   constructor <;> nlinarith
 
-/-- **Comparison of a solution with a time-independent function.** Let the coefficients satisfy,
-for `0 < t < T`, `0 ≤ ξᵀ a(t, x) ξ`, `|aⁱʲ(t, x)| ≤ Λ`, `‖b(t, x)‖ ≤ β` and `|c(t, x)| ≤ γ`. Let
-`u` be continuous and bounded on `[0, T] × ℝⁿ`, `C²` in space and differentiable in time for
-`0 < t < T`, with `|P u| ≤ F` there. Let `h` be a `C²` function with `|h| ≤ N`, `‖Dh‖ ≤ D₁`,
-`‖D²h‖ ≤ D₂` and `|u(0, ·) - h| ≤ w`. Then for `0 < t₀ ≤ T`,
+/-- *Comparison of a solution with a time-independent function.* Let the coefficients satisfy, for
+$`0 < t < T`, $`0 \le \xi^T a(t, x) \xi`, $`|a^{ij}(t, x)| \le \Lambda`, $`\|b(t, x)\| \le \beta`
+and $`|c(t, x)| \le \gamma`. Let {lean}`u` be continuous and bounded on
+$`[0, T] \times \mathbb{R}^n`, $`C^2` in space and differentiable in time for $`0 < t < T`, with
+$`|P u| \le F` there. Let {lean}`h` be a $`C^2` function with $`|h| \le N`, $`\|Dh\| \le D_1`,
+$`\|D^2h\| \le D_2` and $`|u(0, \cdot) - h| \le w`. Then for $`0 < t_0 \le T`,
 
-`|u(t₀, x) - h(x)| ≤ exp (|γ| t₀) (w + t₀ (F + (card ι)² Λ D₂ + β D₁ + |γ| N))`. -/
+$`|u(t_0, x) - h(x)| \le \exp (|\gamma| t_0) (w + t_0 (F + (\operatorname{card} \iota)^2 \Lambda D_2 + \beta D_1 + |\gamma| N))`.
+-/
 theorem abs_sub_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x (ξ : EuclideanSpace ℝ ι), 0 ≤ (a t x).toQuadraticForm' ξ)
     (haLam : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x i j, |a t x i j| ≤ Lam)
@@ -203,10 +216,11 @@ theorem abs_sub_le_exp_mul_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_ad
     hvbdd.1 hcd' hdiff' hPv (fun y ↦ by rw [hv]; exact hw y) ⟨ht₀.1.le, le_rfl⟩ x
   rwa [hv] at hbound
 
-/-- **Absorbing the powers of `ε` into `t₀ = ε²`.** With `ε = √t₀ ≤ √T` and `m ≥ 0`, the terms
-`w / ε²` and `w / ε` (with `w = ω(ε)` the modulus of continuity at scale `ε`) in the estimate
-produced by mollifying at scale `ε` are bounded by multiples of `w`, the factor `t₀` turning
-`ε⁻²` and `ε⁻¹` into constants. -/
+/-- *Absorbing the powers of {lean}`ε` into $`t_0 = \varepsilon^2`.* With
+$`\varepsilon = \sqrt{t}_0 \le \sqrt{T}` and $`m \ge 0`, the terms $`w / \varepsilon^2` and
+$`w / \varepsilon` (with $`w = \omega(\varepsilon)` the modulus of continuity at scale {lean}`ε`) in
+the estimate produced by mollifying at scale {lean}`ε` are bounded by multiples of {lean}`w`, the
+factor {lean}`t₀` turning $`\varepsilon^{-2}` and $`\varepsilon^{-1}` into constants. -/
 private theorem add_mul_le_mul_add_mul_of_sq_eq {T t₀ ε C₀ w M F m Lam β γ : ℝ} (hm : 0 ≤ m)
     (hC₀ : 0 ≤ C₀) (hw0 : 0 ≤ w) (hM0 : 0 ≤ M) (hF0 : 0 ≤ F) (ht₀ : t₀ ∈ Ioc 0 T) (hε : 0 < ε)
     (hεsq : ε ^ 2 = t₀) :
@@ -240,14 +254,16 @@ private theorem add_mul_le_mul_add_mul_of_sq_eq {T t₀ ε C₀ w M F m Lam β �
       mul_nonneg (mul_nonneg (abs_nonneg γ) ht₀.1.le) hF0]
   nlinarith [mul_nonneg ht₀.1.le hM0]
 
-/-- **Uniform attainment of the initial data by a modulus of continuity.** There is a constant
-`C`, depending only on `ι`, `T`, `Λ`, `β` and `γ`, with the following property. Let the
-coefficients satisfy, for `0 < t < T`, `0 ≤ ξᵀ a(t, x) ξ`, `|aⁱʲ(t, x)| ≤ Λ`, `‖b(t, x)‖ ≤ β` and
-`|c(t, x)| ≤ γ`. Let `u` be continuous and bounded on `[0, T] × ℝⁿ`, `C²` in space and
-differentiable in time for `0 < t < T`, with `|P u| ≤ F` there and `|u(0, ·)| ≤ M`. Let `ω` be
-nondecreasing on `[0, ∞)` with `|u(0, x) - u(0, y)| ≤ ω(‖x - y‖)`. Then for `0 < t ≤ T`,
+/-- *Uniform attainment of the initial data by a modulus of continuity.* There is a constant $`C`,
+depending only on {lean}`ι`, {lean}`T`, $`\Lambda`, {lean}`β` and {lean}`γ`, with the following
+property. Let the coefficients satisfy, for $`0 < t < T`, $`0 \le \xi^T a(t, x) \xi`,
+$`|a^{ij}(t, x)| \le \Lambda`, $`\|b(t, x)\| \le \beta` and $`|c(t, x)| \le \gamma`. Let $`u` be
+continuous and bounded on $`[0, T] \times \mathbb{R}^n`, $`C^2` in space and differentiable in time
+for $`0 < t < T`, with $`|P u| \le F` there and $`|u(0, \cdot)| \le M`. Let $`\omega` be
+nondecreasing on $`[0, \infty)` with $`|u(0, x) - u(0, y)| \le \omega(\|x - y\|)`. Then for
+$`0 < t \le T`,
 
-`|u(t, x) - u(0, x)| ≤ C (ω(√t) + t (M + F))`. -/
+$`|u(t, x) - u(0, x)| \le C (\omega(\sqrt{t}) + t (M + F))`. -/
 theorem exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le
     (T Lam β γ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -320,13 +336,13 @@ theorem exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add
         mul_nonneg (mul_nonneg hE.le hK) hw0, mul_nonneg (mul_nonneg hE.le (abs_nonneg γ)) htMF,
         mul_nonneg (mul_nonneg hE.le (abs_nonneg γ)) hw0]
 
-/-- **A family of solutions attains its initial data uniformly.** Let `u k`, for `k : κ`, be
-classical solutions on `[0, T] × ℝⁿ`, `0 < T`, as in
-`exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`, with
-coefficients `a k`, `b k`, `c k` obeying common bounds `Λ`, `β`, `γ`, with `|P (u k)| ≤ F` and
-`|u k (0, ·)| ≤ M`. If the initial data share a modulus of continuity `ω`, nondecreasing on
-`[0, ∞)` with `ω(r) → 0` as `r → 0⁺`, then `u k (t, x) → u k (0, x)` as `t → 0⁺`, uniformly in
-`k` and `x`. -/
+/-- *A family of solutions attains its initial data uniformly.* Let $`u(k)`, for $`k : \kappa`, be
+classical solutions on $`[0, T] \times \mathbb{R}^n`, $`0 < T`, as in
+{name}`exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`,
+with coefficients $`a(k)`, $`b(k)`, $`c(k)` obeying common bounds $`\Lambda`, {lean}`β`, {lean}`γ`,
+with $`|P (u k)| \le F` and $`|u k (0, \cdot)| \le M`. If the initial data share a modulus of
+continuity {lean}`ω`, nondecreasing on $`[0, \infty)` with $`\omega(r) \to 0` as $`r \to 0^+`, then
+$`u k (t, x) \to u k (0, x)` as $`t \to 0^+`, uniformly in $`k` and $`x`. -/
 theorem tendstoUniformly_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le
     {κ : Type*} {a : κ → ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : κ → ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : κ → ℝ → EuclideanSpace ℝ ι → ℝ}

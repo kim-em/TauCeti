@@ -12,11 +12,13 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Gradient
 import Mathlib.Analysis.Complex.Harmonic.Poisson
 
+set_option doc.verso true
+
 /-!
 # Planar Poisson kernels and the Euclidean ball kernel
 
 The outward radial derivative of the Dirichlet Green kernel on a planar disk is the negative
-of Mathlib's Poisson kernel, divided by `2π`, when the radius is parametrized from zero to one.
+of Mathlib's Poisson kernel, divided by $`2\pi`, when the radius is parametrized from zero to one.
 This identifies the boundary term in Green's representation formula with the existing Poisson
 kernel, both on the unit disk and after translation and dilation.
 
@@ -25,7 +27,7 @@ kernel with Mathlib's complex kernel.  Consequently its circle average is normal
 pole in the disk, and it gives the Poisson representation of harmonic functions with respect to
 arc length on the unit circle.
 
-The normalization follows Evans, *Partial Differential Equations*, Chapter 2, §2.2.
+The normalization follows Evans, _Partial Differential Equations_, Chapter 2, §2.2.
 -/
 
 public section
@@ -62,7 +64,7 @@ private theorem planarGreenKernel_boundary_inner_sub {a z : ℂ} (hz : ‖z‖ =
   nlinarith [hcore]
 
 /-- On the boundary of the unit disk, the outward radial derivative of the Green kernel
-with pole `a` is the negative of the Poisson kernel divided by `2π`. -/
+with pole {lean}`a` is the negative of the Poisson kernel divided by $`2\pi`. -/
 theorem hasDerivAt_planarGreenKernel_radial {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ = 1) :
     HasDerivAt (fun t : ℝ => planarGreenKernel a (t • z))
       (-(poissonKernel 0 a z) / (2 * Real.pi)) 1 := by
@@ -102,7 +104,7 @@ theorem hasDerivAt_planarGreenKernel_radial {a z : ℂ} (ha : ‖a‖ < 1) (hz :
     ring
 
 /-- The spatial derivative of the unit-disk Green kernel on the outward unit normal equals
-the negative Poisson kernel divided by `2π`. -/
+the negative Poisson kernel divided by $`2\pi`. -/
 @[simp] theorem fderiv_planarGreenKernel_normal {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ = 1) :
     (fderiv ℝ (planarGreenKernel a) z) z =
       -(poissonKernel 0 a z) / (2 * Real.pi) := by
@@ -117,9 +119,9 @@ the negative Poisson kernel divided by `2π`. -/
     exact (hasDerivAt_planarGreenKernel_radial ha hz).deriv
   simpa only [Function.comp_def, one_smul, hcurve_deriv, hradial] using hd.symm
 
-/-- On the boundary of any positive-radius disk, the derivative of the Green kernel along
-the radius from the center to the boundary point is the negative of Mathlib's Poisson kernel
-divided by `2π`. The derivative uses the dimensionless radial parameter `t`; the unit outward normal
+/-- On the boundary of any positive-radius disk, the derivative of the Green kernel along the radius
+from the center to the boundary point is the negative of Mathlib's Poisson kernel divided by
+$`2\pi`. The derivative uses the dimensionless radial parameter $`t`; the unit outward normal
 derivative is obtained by dividing by the disk radius. -/
 theorem hasDerivAt_planarGreenKernelDisk_radial {c a z : ℂ} {R : ℝ}
     (hR : 0 < R) (ha : ‖a - c‖ < R) (hz : ‖z - c‖ = R) :
@@ -138,7 +140,7 @@ theorem hasDerivAt_planarGreenKernelDisk_radial {c a z : ℂ} {R : ℝ}
   exact hasDerivAt_planarGreenKernel_radial ((norm_inv_smul_lt_one_iff hR).2 ha) hz'
 
 /-- The spatial derivative of the disk Green kernel on the outward unit normal is the
-negative Poisson kernel divided by `2πR`. -/
+negative Poisson kernel divided by $`2\pi R`. -/
 @[simp] theorem fderiv_planarGreenKernelDisk_normal {c a z : ℂ} {R : ℝ}
     (hR : 0 < R) (ha : ‖a - c‖ < R) (hz : ‖z - c‖ = R) :
     (fderiv ℝ (planarGreenKernelDisk c R a) z) ((R : ℂ)⁻¹ * (z - c)) =
@@ -164,11 +166,11 @@ negative Poisson kernel divided by `2πR`. -/
   simp only [div_eq_mul_inv, mul_inv_rev]
   ring
 
-/-! ### Compatibility with the Euclidean-ball Poisson kernel -/
+/-! ## Compatibility with the Euclidean-ball Poisson kernel -/
 
 /-- In two dimensions, the Euclidean-ball Poisson kernel, transported along the standard
-orthonormal coordinates of `ℂ`, is Mathlib's Poisson kernel divided by the circumference
-`2π` of the unit circle. -/
+orthonormal coordinates of $`\mathbb{C}`, is Mathlib's Poisson kernel divided by the circumference
+$`2\pi` of the unit circle. -/
 theorem ballPoissonKernel_two_repr {a z : ℂ} (hz : ‖z‖ = 1) :
     2 * Real.pi * ballPoissonKernel 2
         (Complex.orthonormalBasisOneI.repr a) (Complex.orthonormalBasisOneI.repr z) =
@@ -181,9 +183,10 @@ theorem ballPoissonKernel_two_repr {a z : ℂ} (hz : ‖z‖ = 1) :
   rw [← map_sub, LinearIsometryEquiv.norm_map, norm_sub_rev]
   field_simp [Real.pi_ne_zero]
 
-/-- Scaling by the two-dimensional ball Poisson kernel under `circleAverage` is `(2π)⁻¹` times
-scaling by Mathlib's Poisson kernel. This form applies to arbitrary vector-valued boundary data;
-no harmonicity or integrability hypothesis is needed for the identity. -/
+/-- Scaling by the two-dimensional ball Poisson kernel under
+{name (full := Real.circleAverage)}`circleAverage` is $`(2\pi)^{-1}` times scaling by Mathlib's
+Poisson kernel. This form applies to arbitrary vector-valued boundary data; no harmonicity or
+integrability hypothesis is needed for the identity. -/
 theorem circleAverage_ballPoissonKernel_two_fun_smul_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (f : ℂ → E) {a : ℂ} :
     Real.circleAverage (fun z =>
@@ -206,9 +209,10 @@ theorem circleAverage_ballPoissonKernel_two_fun_smul_eq {E : Type*} [NormedAddCo
         Real.circleAverage (fun z => poissonKernel 0 a z • f z) 0 1 :=
       Real.circleAverage_fun_smul
 
-/-- The two-dimensional ball Poisson kernel represents a function harmonic on the open unit disk
-and continuous on its closure by integration against arc length on the unit circle. Since
-`circleAverage` is normalized by `2π`, the right side carries the reciprocal factor. -/
+/-- The two-dimensional ball Poisson kernel represents a function harmonic on the open unit disk and
+continuous on its closure by integration against arc length on the unit circle. Since
+{name (full := Real.circleAverage)}`circleAverage` is normalized by $`2\pi`, the right side carries
+the reciprocal factor. -/
 theorem circleAverage_ballPoissonKernel_two_fun_mul {f : ℂ → ℝ} {a : ℂ}
     (hf : HarmonicContOnCl f (Metric.ball 0 1)) (ha : ‖a‖ < 1) :
     Real.circleAverage (fun z =>
@@ -220,7 +224,7 @@ theorem circleAverage_ballPoissonKernel_two_fun_mul {f : ℂ → ℝ} {a : ℂ}
   rw [← Pi.smul_def' (poissonKernel 0 a) f, hf.circleAverage_poissonKernel_smul hw] at h
   simpa only [smul_eq_mul] using h
 
-/-- The circle average of the two-dimensional ball Poisson kernel is `(2π)⁻¹`; equivalently,
+/-- The circle average of the two-dimensional ball Poisson kernel is $`(2\pi)^{-1}`; equivalently,
 its integral against arc length on the unit circle is one. -/
 theorem circleAverage_ballPoissonKernel_two {a : ℂ} (ha : ‖a‖ < 1) :
     Real.circleAverage (fun z => ballPoissonKernel 2

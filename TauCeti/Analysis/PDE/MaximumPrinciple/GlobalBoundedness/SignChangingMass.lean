@@ -12,54 +12,63 @@ import TauCeti.MeasureTheory.Function.Lp.Linfty.FixedPoint
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet problem on a small ball with a mass coefficient of either sign
 
-Let `B = B(x₀, ρ) ⊆ ℝⁿ`, let `a` be measurable and uniformly elliptic on `B` with constants
-`0 < λ ≤ Λ`, and let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `B`, with no
-condition on the sign of `c`. For `f ∈ Lʳ(B)`, `r > max(1, n/2)`, and `F ∈ L^q(B; ℝⁿ)`,
-`q > max(2, n)`, consider the Dirichlet problem
+Let $`B = B(x_0, \rho) \subseteq \mathbb{R}^n`, let $`a` be measurable and uniformly elliptic on
+$`B` with constants $`0 < \lambda \le \Lambda`, and let $`b` and $`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` on $`B`, with no condition on the sign of $`c`. For
+$`f \in L^r(B)`, $`r > \max(1, n/2)`, and $`F \in L^q(B; \mathbb{R}^n)`, $`q > \max(2, n)`, consider
+the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw + c w = f + ∂ᵢFⁱ` in `B`, `w = 0` on `∂B`.
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w + c w = f + \partial_i F^i` in $`B`, $`w = 0`
+on $`\partial B`.
 
 This file proves that when the ball is small against the lower-order coefficients,
-`βρ ≤ ηλ` and `γρ² ≤ ηλ` for a constant `η > 0` depending only on `n`, `r`, `q` and the
-normalization of the Haar measure, the problem has a weak solution `w ∈ H¹₀(B)` with
+$`\beta\rho \le \eta\lambda` and $`\gamma\rho^2 \le \eta\lambda` for a constant $`\eta > 0`
+depending only on $`n`, $`r`, $`q` and the normalization of the Haar measure, the problem has a weak
+solution $`w \in H^1_0(B)` with
 
-`|w| ≤ K (ρ^(2 - n/r) ‖f‖_{Lʳ(B)} + ρ^(1 - n/q) ‖F‖_{L^q(B)}) / λ` almost everywhere on `B`
+$`|w| \le K (\rho^{2 - n/r} \|f\|_{L^r(B)} + \rho^{1 - n/q} \|F\|_{L^q(B)}) / \lambda` almost
+everywhere on $`B`
 
-(in the `TauCeti.PDE` namespace,
-`exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_of_mul_sq_le`).
-For `c ≥ 0` this holds on every ball with `2βρ ≤ λ` (in the `TauCeti.PDE` namespace,
-`exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder`), by
-Stampacchia's truncation method. Without a sign on `c`, testing against the truncations
-`(w - l)⁺` leaves the term `l ∫ c (w - l)⁺`, which has no sign, so the truncation method does not
-apply directly. The smallness of `γρ²` replaces the sign condition: it is what splits a weak
-solution of the equation with data and a mass term of either sign into a bounded part and a
+(in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_of_mul_sq_le)}`exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_of_mul_sq_le`).
+For $`c \ge 0` this holds on every ball with $`2\beta\rho \le \lambda` (in the TauCeti.PDE
+namespace,
+{name (full := TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder)}`exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder`),
+by Stampacchia's truncation method. Without a sign on $`c`, testing against the truncations
+$`(w - l)^+` leaves the term $`l \int c (w - l)^+`, which has no sign, so the truncation method does
+not apply directly. The smallness of $`\gamma\rho^2` replaces the sign condition: it is what splits
+a weak solution of the equation with data and a mass term of either sign into a bounded part and a
 solution of the homogeneous equation, the step by which De Giorgi's local boundedness passes from
 the homogeneous equation to the equation with data (Gilbarg–Trudinger, Theorem 8.17).
 
 ## The argument
 
 The mass term is moved to the right-hand side and the resulting map is a contraction of
-`L∞(B)`. For `z ∈ L∞(B)` let `S z ∈ H¹₀(B)` be a solution with the bound above of
+$`L^\infty(B)`. For $`z \in L^\infty(B)` let $`S z \in H^1_0(B)` be a solution with the bound above
+of
 
-`-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw = (f - c z) + ∂ᵢFⁱ`,
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w = (f - c z) + \partial_i F^i`,
 
-which exists since the mass coefficient of this equation is `0`. The difference `S z₁ - S z₂`
-solves the same equation with the bounded datum `c (z₂ - z₁)` and no divergence term, so
-Stampacchia's bound for arbitrary solutions in `H¹₀(B)`
-(`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift`) bounds it by
-`K₂ ρ² γ ‖z₁ - z₂‖_{L∞} / λ`, at most `‖z₁ - z₂‖_{L∞} / 2` when `K₂ γρ² ≤ λ / 2`. Banach's fixed
-point theorem gives `z = S z` almost everywhere, and then `w = S z` solves the equation with the
-mass term, since `c z = c w`. The fixed point is at distance at most `2 ‖S 0‖_{L∞}` from `0`,
-which gives the bound with `K = 2 K₁`, `K₁` the constant for the datum `f + ∂ᵢFⁱ` without mass
-term.
+which exists since the mass coefficient of this equation is $`0`. The difference $`S z_1 - S z_2`
+solves the same equation with the bounded datum $`c (z_2 - z_1)` and no divergence term, so
+Stampacchia's bound for arbitrary solutions in $`H^1_0(B)`
+({name}`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift`) bounds it by
+$`K_2 \rho^2 \gamma \|z_1 - z_2\|_{L^\infty} / \lambda`, at most $`\|z_1 - z_2\|_{L^\infty} / 2`
+when $`K_2 \gamma\rho^2 \le \lambda / 2`. Banach's fixed point theorem gives $`z = S z` almost
+everywhere, and then $`w = S z` solves the equation with the mass term, since $`c z = c w`. The
+fixed point is at distance at most $`2 \|S 0\|_{L^\infty}` from $`0`, which gives the bound with
+$`K = 2 K_1`, $`K_1` the constant for the datum $`f + \partial_i F^i` without mass term.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.15 and 8.17.
 * G. Stampacchia, *Le problème de Dirichlet pour les équations elliptiques du second ordre à
   coefficients discontinus*, Ann. Inst. Fourier 15 (1965), 189–258.
@@ -77,11 +86,12 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **Stampacchia's bound on a small ball for a bounded datum.** Let `n ≥ 1` be the dimension and
-let `r > 1` with `r > n/2`. There is `K > 0`, depending only on `n`, `r` and the normalization of
-`mu`, such that every weak solution `w ∈ H¹₀(B)` of `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw = g` on
-`B = B(x₀, ρ)`, with `a` uniformly elliptic, `‖b‖ ≤ β`, `2βρ ≤ λ` and `|g| ≤ M` almost everywhere
-on `B`, satisfies `|w| ≤ K ρ² M / λ` almost everywhere on `B`. -/
+/-- *Stampacchia's bound on a small ball for a bounded datum.* Let $`n \ge 1` be the dimension and
+let $`r > 1` with $`r > n/2`. There is $`K > 0`, depending only on $`n`, {lean}`r` and the
+normalization of {lean}`mu`, such that every weak solution $`w \in H^1_0(B)` of
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w = g` on $`B = B(x_0, \rho)`, with $`a`
+uniformly elliptic, $`\|b\| \le \beta`, $`2\beta\rho \le \lambda` and $`|g| \le M` almost everywhere
+on $`B`, satisfies $`|w| \le K \rho^2 M / \lambda` almost everywhere on $`B`. -/
 private theorem exists_ae_abs_value_le_mul_sq_mul_div_of_ae_abs_le [Nonempty ι] {r : ℝ≥0}
     (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) :
     ∃ K : ℝ, 0 < K ∧ ∀ {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -140,9 +150,10 @@ private theorem exists_ae_abs_value_le_mul_sq_mul_div_of_ae_abs_le [Nonempty ι]
     _ = _ := by rw [Real.rpow_two]; ring
 
 omit [DecidableEq ι] in
-/-- The difference of two weak solutions of `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw = (f - c zₖ) + ∂ᵢFⁱ`, `k = 1, 2`,
-solves `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw = c (z₂ - z₁)`, when both data lie in `Lʳ(U)` with `r > 1` and
-`n (2 - r) < 2 r`, so that they pair with `H¹₀(U)`. -/
+/-- The difference of two weak solutions of
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w = (f - c z_k) + \partial_i F^i`, $`k = 1, 2`,
+solves $`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w = c (z_2 - z_1)`, when both data lie in
+$`L^r(U)` with $`r > 1` and $`n (2 - r) < 2 r`, so that they pair with $`H^1_0(U)`. -/
 private theorem energyFormH1_sub_eq_setIntegral_mul_sub [Nonempty ι]
     {U : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f z₁ z₂ : EuclideanSpace ℝ ι → ℝ}
@@ -168,9 +179,11 @@ private theorem energyFormH1_sub_eq_setIntegral_mul_sub [Nonempty ι]
   exact integral_congr_ae (.of_forall fun x => by ring)
 
 omit [DecidableEq ι] in
-/-- If `w` solves `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw = (f - c z) + ∂ᵢFⁱ` on `U` and `w = z` almost everywhere,
-then `w` solves `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw + c w = f + ∂ᵢFⁱ`, when `f` and `c z` lie in `Lʳ(U)` with
-`r > 1` and `n (2 - r) < 2 r`. -/
+/-- If {lean}`w` solves
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w = (f - c z) + \partial_i F^i` on {lean}`U` and
+$`w = z` almost everywhere, then {lean}`w` solves
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w + c w = f + \partial_i F^i`, when {lean}`f`
+and $`c z` lie in $`L^r(U)` with $`r > 1` and $`n (2 - r) < 2 r`. -/
 private theorem energyFormH1_eq_setIntegral_sub_setIntegral_inner_of_ae_eq [Nonempty ι]
     {U : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f z : EuclideanSpace ℝ ι → ℝ}
@@ -198,13 +211,15 @@ private theorem energyFormH1_eq_setIntegral_sub_setIntegral_inner_of_ae_eq [None
     (W1p0.integrable_mul_value_of_memLp hUfin hr hrn' hcz v)]
   ring
 
-/-- **The contraction estimate.** Let `n ≥ 1` be the dimension and let `r > 1` with `r > n/2`.
-There is `η ∈ (0, 1/2]`, depending only on `n`, `r` and the normalization of `mu`, such that the
-following holds on `B = B(x₀, ρ)` with `a` uniformly elliptic, `‖b‖ ≤ β`, `|c| ≤ γ`, `βρ ≤ ηλ` and
-`γρ² ≤ ηλ`. If `w₁, w₂ ∈ H¹₀(B)` solve `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw = (f - c zₖ) + ∂ᵢFⁱ` for
-`z₁, z₂ ∈ L∞(B)`, then
+/-- *The contraction estimate.* Let $`n \ge 1` be the dimension and let $`r > 1` with $`r > n/2`.
+There is $`\eta \in (0, 1/2]`, depending only on $`n`, {lean}`r` and the normalization of
+{lean}`mu`, such that the following holds on $`B = B(x_0, \rho)` with $`a` uniformly elliptic,
+$`\|b\| \le \beta`, $`|c| \le \gamma`, $`\beta\rho \le \eta\lambda` and
+$`\gamma\rho^2 \le \eta\lambda`. If $`w_1, w_2 \in H^1_0(B)` solve
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w = (f - c z_k) + \partial_i F^i` for
+$`z_1, z_2 \in L^\infty(B)`, then
 
-`|w₁ - w₂| ≤ ‖z₁ - z₂‖_{L∞(B)} / 2` almost everywhere on `B`. -/
+$`|w_1 - w_2| \le \|z_1 - z_2\|_{L^\infty(B)} / 2` almost everywhere on $`B`. -/
 private theorem exists_ae_abs_value_sub_value_le [Nonempty ι] {r : ℝ≥0} (hr : 1 < r)
     (hrn : (Fintype.card ι : ℝ) < 2 * r) :
     ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧ ∀ {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -273,19 +288,23 @@ private theorem exists_ae_abs_value_sub_value_le [Nonempty ι] {r : ℝ≥0} (hr
   rw [div_le_iff₀ hlam]
   nlinarith [norm_nonneg (z₁ - z₂)]
 
-/-- **The Dirichlet problem with a mass coefficient of either sign on a small ball, with a
-bound.** Let `n ≥ 1` be the dimension, let `r > 1` with `r > n/2`, and let `q > 2` with `q > n`.
-There are `η > 0` and `K > 0`, depending only on `n`, `r`, `q` and the normalization of `mu`, such
-that the following holds. Let `a` be measurable and uniformly elliptic on `B = B(x₀, ρ)` with
-constants `λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `B`, `c` of either
-sign, with `βρ ≤ ηλ` and `γρ² ≤ ηλ`, and let `f ∈ Lʳ(B)` and `F ∈ L^q(B; ℝⁿ)`. Then the Dirichlet
-problem `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw + c w = f + ∂ᵢFⁱ` in `B`, `w = 0` on `∂B`, has a weak solution
-`w ∈ H¹₀(B)`, that is `a(w, v) = ∫_B f v - ∫_B ⟪F, ∇v⟫` for every `v ∈ H¹₀(B)`, with
+/-- *The Dirichlet problem with a mass coefficient of either sign on a small ball, with a bound.*
+Let $`n \ge 1` be the dimension, let $`r > 1` with $`r > n/2`, and let $`q > 2` with $`q > n`. There
+are $`\eta > 0` and $`K > 0`, depending only on $`n`, {lean}`r`, {lean}`q` and the normalization of
+{lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`B = B(x_0, \rho)` with constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` on $`B`, $`c` of either sign, with
+$`\beta\rho \le \eta\lambda` and $`\gamma\rho^2 \le \eta\lambda`, and let $`f \in L^r(B)` and
+$`F \in L^q(B; \mathbb{R}^n)`. Then the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w + c w = f + \partial_i F^i` in $`B`, $`w = 0`
+on $`\partial B`, has a weak solution $`w \in H^1_0(B)`, that is
+$`a(w, v) = \int_B f v - \int_B \langle F, \nabla v \rangle` for every $`v \in H^1_0(B)`, with
 
-`|w| ≤ K (ρ^(2 - n/r) ‖f‖_{Lʳ(B)} + ρ^(1 - n/q) ‖F‖_{L^q(B)}) / λ` almost everywhere on `B`.
+$`|w| \le K (\rho^{2 - n/r} \|f\|_{L^r(B)} + \rho^{1 - n/q} \|F\|_{L^q(B)}) / \lambda` almost
+everywhere on $`B`.
 
-For `c ≥ 0` the smallness of `γρ²` is not needed:
-`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder`.
+For $`c \ge 0` the smallness of $`\gamma\rho^2` is not needed:
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder`.
 -/
 theorem exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_of_mul_sq_le
     [Nonempty ι] {r q : ℝ≥0} (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r)

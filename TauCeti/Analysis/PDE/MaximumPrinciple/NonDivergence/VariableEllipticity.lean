@@ -8,72 +8,80 @@ module
 public import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum principles with a variable ellipticity function
 
-Let `K` be a compact subset of `ℝⁿ = EuclideanSpace ℝ ι`. On the interior of `K` consider the
-operator in non-divergence form
+Let $`K` be a compact subset of $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`.
+On the interior of $`K` consider the operator in non-divergence form
 
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu`
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u`
 
-with zeroth-order coefficient `c`, where `a` is elliptic with respect to a positive function `λ`,
+with zeroth-order coefficient $`c`, where $`a` is elliptic with respect to a positive function
+$`\lambda`,
 
-`λ(x) ‖ξ‖² ≤ ξᵀ a(x) ξ`,
+$`\lambda(x) \|\xi\|^2 \le \xi^T a(x) \xi`,
 
-and the drift satisfies the structural condition `‖b(x)‖ ≤ β λ(x)`, that is, `|b| / λ` is bounded.
-This is the setting of Gilbarg–Trudinger's weak maximum principle (Theorem 3.1), in which `λ` is
-the smallest eigenvalue of the symmetric part of `a`. Nothing bounds `λ` away from zero: the
-operator may degenerate towards `frontier K`, and `a` and `b` may be unbounded, as long as `b` is
-controlled by `λ`. For a constant `λ` these are the principles of
-`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic`, with `β` there equal to `β λ` here.
+and the drift satisfies the structural condition $`\|b(x)\| \le \beta \lambda(x)`, that is,
+$`|b| / \lambda` is bounded. This is the setting of Gilbarg–Trudinger's weak maximum principle
+(Theorem 3.1), in which $`\lambda` is the smallest eigenvalue of the symmetric part of $`a`. Nothing
+bounds $`\lambda` away from zero: the operator may degenerate towards $`\operatorname{frontier}(K)`,
+and $`a` and $`b` may be unbounded, as long as $`b` is controlled by $`\lambda`. For a constant
+$`\lambda` these are the principles of
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic`, with $`\beta` there equal to
+$`\beta \lambda` here.
 
 This file proves:
 
-* **the weak maximum principle** for `c = 0`
-  (`TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier`, Gilbarg–Trudinger,
-  Theorem 3.1): if `0 ≤ L f` in the interior of `K`, then every bound for `f` on `frontier K`
-  bounds `f` on `K`;
-* **the weak maximum principle** for `c ≥ 0`, with the subsolution condition written `c f ≤ L f`
-  (`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`,
-  Gilbarg–Trudinger, Corollary 3.2, whose sign convention for `c` is the opposite one): every
-  nonnegative bound for `f` on `frontier K` bounds `f` on `K`;
-* **the comparison principle** and **uniqueness for the Dirichlet problem** for
-  `L u - c u` (Gilbarg–Trudinger, Corollary 3.3);
-* the same four principles in Gilbarg–Trudinger's form, on a bounded open set `Ω` for
-  `f ∈ C²(Ω) ∩ C⁰(closure Ω)`, with every hypothesis imposed on `Ω` only and the boundary values
-  taken on `frontier Ω`: the theorems with the suffix `_of_isOpen`, for instance
-  `TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier_of_isOpen`. The
-  principles on `K` are their case `Ω = interior K`;
-* **the a priori bound** (Gilbarg–Trudinger, Theorem 3.7): if `|L f - c f| ≤ F λ` in the interior
-  of `K`, that is `sup |L f - c f| / λ ≤ F`, then
-  `sup_K |f| ≤ sup_{frontier K} |f| + (exp ((β + 1) diam K) - 1) F`, with a constant depending
-  only on `β` and the diameter of `K`. The one-sided form is
-  `TauCeti.PDE.le_add_of_mul_sub_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`;
-* **the strong maximum principle** (Gilbarg–Trudinger, Theorem 3.5) on a preconnected open set
-  `U`, where only the ratios `tr a / λ`, `‖b‖ / λ` and `c / λ` need to be bounded above near each
-  point of `U`: a subsolution `c f ≤ L f` with `c ≥ 0` attaining a nonnegative maximum over `U` in
-  `U` is constant, as is a function with `0 ≤ L f` attaining its maximum over `U` in `U`, and the
-  **strong comparison principle** holds for `L u - c u` with no sign condition on `c`. The first
-  and the last are
-`TauCeti.PDE.eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn_of_isBoundedUnder_div`
+* *the weak maximum principle* for $`c = 0`
+  ({forward}`TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier`,
+  Gilbarg–Trudinger, Theorem 3.1): if $`0 \le L f` in the interior of $`K`, then every bound for
+  $`f` on $`\operatorname{frontier}(K)` bounds $`f` on $`K`;
+* *the weak maximum principle* for $`c \ge 0`, with the subsolution condition written $`c f \le L f`
+  ({forward}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`,
+  Gilbarg–Trudinger, Corollary 3.2, whose sign convention for $`c` is the opposite one): every
+  nonnegative bound for $`f` on $`\operatorname{frontier}(K)` bounds $`f` on $`K`;
+* *the comparison principle* and *uniqueness for the Dirichlet problem* for
+  $`L u - c u` (Gilbarg–Trudinger, Corollary 3.3);
+* the same four principles in Gilbarg–Trudinger's form, on a bounded open set $`\Omega` for
+  $`f \in C^2(\Omega) \cap C^0(\operatorname{closure}(\Omega))`, with every hypothesis imposed on
+  $`\Omega` only and the boundary values taken on $`\operatorname{frontier}(\Omega)`: the theorems
+  with the suffix {lit}`_of_isOpen`, for instance
+  {forward}`TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier_of_isOpen`. The
+  principles on $`K` are their case $`\Omega = \operatorname{interior}(K)`;
+* *the a priori bound* (Gilbarg–Trudinger, Theorem 3.7): if $`|L f - c f| \le F \lambda` in the
+  interior of $`K`, that is $`\sup |L f - c f| / \lambda \le F`, then
+  $`\sup_K |f| \le \sup_{\operatorname{frontier}(K)} |f| + (\exp ((\beta + 1) \operatorname{diam} K) - 1) F`,
+  with a constant depending only on $`\beta` and the diameter of $`K`. The one-sided form is
+  {forward}`TauCeti.PDE.le_add_of_mul_sub_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`;
+* *the strong maximum principle* (Gilbarg–Trudinger, Theorem 3.5) on a preconnected open set $`U`,
+  where only the ratios $`\operatorname{tr} a / \lambda`, $`\|b\| / \lambda` and $`c / \lambda` need
+  to be bounded above near each point of $`U`: a subsolution $`c f \le L f` with $`c \ge 0`
+  attaining a nonnegative maximum over $`U` in $`U` is constant, as is a function with $`0 \le L f`
+  attaining its maximum over $`U` in $`U`, and the *strong comparison principle* holds for
+  $`L u - c u` with no sign condition on $`c`. The first and the last are
+  {forward}`TauCeti.PDE.eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn_of_isBoundedUnder_div`
   and
-`TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq_of_isBoundedUnder_div`.
+  {forward}`TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq_of_isBoundedUnder_div`.
 
 ## The argument
 
-Dividing the operator by `λ(x)` at each point replaces the coefficients by `a / λ`, `b / λ` and
-`c / λ` (`TauCeti.PDE.sum_smul_mul_fderiv_fderiv_add_fderiv_smul`). The new principal coefficient
-is elliptic with constant `1`, the new drift is bounded by `β`, the new zeroth-order coefficient
-has the sign of `c`, and since `λ > 0` the sub- and supersolutions are the same. The principles
-with a constant ellipticity constant then apply: the weak principles of
-`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic`, and the strong principles of
-`TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma`, which need the divided coefficients only to be
-locally bounded. No regularity of `λ` is needed, since the argument is pointwise.
+Dividing the operator by $`\lambda(x)` at each point replaces the coefficients by $`a / \lambda`,
+$`b / \lambda` and $`c / \lambda` ({name}`TauCeti.PDE.sum_smul_mul_fderiv_fderiv_add_fderiv_smul`).
+The new principal coefficient is elliptic with constant $`1`, the new drift is bounded by $`\beta`,
+the new zeroth-order coefficient has the sign of $`c`, and since $`\lambda > 0` the sub- and
+supersolutions are the same. The principles with a constant ellipticity constant then apply: the
+weak principles of {module}`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic`, and the
+strong principles of {module}`TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma`, which need the
+divided coefficients only to be locally bounded. No regularity of $`\lambda` is needed, since the
+argument is pointwise.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 3.1 (Theorem 3.1 and Corollaries 3.2 and 3.3), Section 3.2 (Theorem 3.5) and
   Section 3.3 (Theorem 3.7).
 -/
@@ -90,8 +98,9 @@ open Filter Function Matrix Set Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Dividing coefficients `A` and `v` with `l ‖ξ‖² ≤ ξᵀ A ξ` and `‖v‖ ≤ β l`, for `l > 0`, by `l`
-gives a matrix that is elliptic with constant `1` and a vector of norm at most `β`. -/
+/-- Dividing coefficients {lean}`A` and {lean}`v` with $`l \|\xi\|^2 \le \xi^T A \xi` and
+$`\|v\| \le \beta l`, for $`l > 0`, by {lean}`l` gives a matrix that is elliptic with constant $`1`
+and a vector of norm at most {lean}`β`. -/
 private theorem one_mul_norm_sq_le_toQuadraticForm'_inv_smul_and_norm_inv_smul_le
     {A : Matrix ι ι ℝ} {v : EuclideanSpace ℝ ι} {l β : ℝ} (hl : 0 < l)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, l * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ) (hv : ‖v‖ ≤ β * l) :
@@ -102,11 +111,14 @@ private theorem one_mul_norm_sq_le_toQuadraticForm'_inv_smul_and_norm_inv_smul_l
 
 variable [Nonempty ι]
 
-/-- **The weak maximum principle with a variable ellipticity function on a bounded open set.** Let
-`Ω` be a bounded open set, and on `Ω` let `λ > 0` be a function with `λ ‖ξ‖² ≤ ξᵀ a ξ`, let
-`‖b‖ ≤ β λ` and `c ≥ 0`. If `f` is continuous on `closure Ω`, `C²` on `Ω`, and satisfies
-`c f ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there, then every nonnegative bound `m` for `f` on `frontier Ω`
-bounds `f` on `closure Ω` (Gilbarg–Trudinger, Corollary 3.2, for `f ∈ C²(Ω) ∩ C⁰(closure Ω)`). -/
+/-- *The weak maximum principle with a variable ellipticity function on a bounded open set.* Let
+{lean}`Ω` be a bounded open set, and on {lean}`Ω` let $`\lambda > 0` be a function with
+$`\lambda \|\xi\|^2 \le \xi^T a \xi`, let $`\|b\| \le \beta \lambda` and $`c \ge 0`. If {lean}`f` is
+continuous on {lean}`closure Ω`, $`C^2` on {lean}`Ω`, and satisfies
+$`c f \le \sum_{ij} a^{ij} \partial_i \partial_j f + b^i \partial_i f` there, then every nonnegative
+bound {lean}`m` for {lean}`f` on {lean}`frontier Ω` bounds {lean}`f` on {lean}`closure Ω`
+(Gilbarg–Trudinger, Corollary 3.2, for
+$`f \in C^2(\Omega) \cap C^0(\operatorname{closure}(\Omega))`). -/
 theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul_of_isOpen
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -132,10 +144,12 @@ theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul
       exact mul_le_mul_of_nonneg_left (hsub hx) (inv_nonneg.2 (hlam hx).le))
     hbdry
 
-/-- **The weak maximum principle with a variable ellipticity function.** Let `K` be compact, and
-on its interior let `λ > 0` be a function with `λ ‖ξ‖² ≤ ξᵀ a ξ`, let `‖b‖ ≤ β λ` and `c ≥ 0`. If
-`f` is continuous on `K`, `C²` on its interior, and satisfies `c f ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf`
-there, then every nonnegative bound `m` for `f` on `frontier K` bounds `f` on `K`. -/
+/-- *The weak maximum principle with a variable ellipticity function.* Let {lean}`K` be compact, and
+on its interior let $`\lambda > 0` be a function with $`\lambda \|\xi\|^2 \le \xi^T a \xi`, let
+$`\|b\| \le \beta \lambda` and $`c \ge 0`. If {lean}`f` is continuous on {lean}`K`, $`C^2` on its
+interior, and satisfies $`c f \le \sum_{ij} a^{ij} \partial_i \partial_j f + b^i \partial_i f`
+there, then every nonnegative bound {lean}`m` for {lean}`f` on {lean}`frontier K` bounds {lean}`f`
+on {lean}`K`. -/
 theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f lam : EuclideanSpace ℝ ι → ℝ} {β m : ℝ}
@@ -154,11 +168,14 @@ theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul
       isOpen_interior (hK.isBounded.subset interior_subset) hlam ha hb hc hm
       (hcont.mono hK.isClosed.closure_interior_subset) hcd hsub) hbdry
 
-/-- **The weak maximum principle without zeroth-order term on a bounded open set.** Let `Ω` be a
-bounded open set, and on `Ω` let `λ > 0` be a function with `λ ‖ξ‖² ≤ ξᵀ a ξ` and let
-`‖b‖ ≤ β λ`. If `f` is continuous on `closure Ω`, `C²` on `Ω`, and satisfies
-`0 ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there, then every bound `m` for `f` on `frontier Ω`, of either sign,
-bounds `f` on `closure Ω` (Gilbarg–Trudinger, Theorem 3.1, for `f ∈ C²(Ω) ∩ C⁰(closure Ω)`). -/
+/-- *The weak maximum principle without zeroth-order term on a bounded open set.* Let {lean}`Ω` be a
+bounded open set, and on {lean}`Ω` let $`\lambda > 0` be a function with
+$`\lambda \|\xi\|^2 \le \xi^T a \xi` and let $`\|b\| \le \beta \lambda`. If {lean}`f` is continuous
+on {lean}`closure Ω`, $`C^2` on {lean}`Ω`, and satisfies
+$`0 \le \sum_{ij} a^{ij} \partial_i \partial_j f + b^i \partial_i f` there, then every bound
+{lean}`m` for {lean}`f` on {lean}`frontier Ω`, of either sign, bounds {lean}`f` on {lean}`closure Ω`
+(Gilbarg–Trudinger, Theorem 3.1, for $`f \in C^2(\Omega) \cap C^0(\operatorname{closure}(\Omega))`).
+-/
 theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier_of_isOpen
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -181,10 +198,12 @@ theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier_of_isOpen
     (fun y hy ↦ sub_nonpos.mpr (hbdry hy)) hx
   exact sub_nonpos.mp h
 
-/-- **The weak maximum principle without zeroth-order term.** Let `K` be compact, and on its
-interior let `λ > 0` be a function with `λ ‖ξ‖² ≤ ξᵀ a ξ` and let `‖b‖ ≤ β λ`. If `f` is
-continuous on `K`, `C²` on its interior, and satisfies `0 ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there, then
-every bound `m` for `f` on `frontier K`, of either sign, bounds `f` on `K`. -/
+/-- *The weak maximum principle without zeroth-order term.* Let {lean}`K` be compact, and on its
+interior let $`\lambda > 0` be a function with $`\lambda \|\xi\|^2 \le \xi^T a \xi` and let
+$`\|b\| \le \beta \lambda`. If {lean}`f` is continuous on {lean}`K`, $`C^2` on its interior, and
+satisfies $`0 \le \sum_{ij} a^{ij} \partial_i \partial_j f + b^i \partial_i f` there, then every
+bound {lean}`m` for {lean}`f` on {lean}`frontier K`, of either sign, bounds {lean}`f` on {lean}`K`.
+-/
 theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {f lam : EuclideanSpace ℝ ι → ℝ} {β m : ℝ}
@@ -203,11 +222,12 @@ theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_le_frontier
       (hK.isBounded.subset interior_subset) hlam ha hb
       (hcont.mono hK.isClosed.closure_interior_subset) hcd hsub) hbdry
 
-/-- **The comparison principle with a variable ellipticity function on a bounded open set.**
-Write `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu - c u` with `a`, `b`, `c` and `λ` as in
-`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul_of_isOpen`. If `f` and
-`g` are continuous on `closure Ω` and `C²` on `Ω`, `L g ≤ L f` there and `f ≤ g` on
-`frontier Ω`, then `f ≤ g` on `closure Ω`. -/
+/-- *The comparison principle with a variable ellipticity function on a bounded open set.* Write
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u - c u` with {lean}`a`,
+{lean}`b`, {lean}`c` and $`\lambda` as in
+{name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul_of_isOpen`. If
+{lean}`f` and {lean}`g` are continuous on {lean}`closure Ω` and $`C^2` on {lean}`Ω`, $`L g \le L f`
+there and $`f \le g` on {lean}`frontier Ω`, then $`f \le g` on {lean}`closure Ω`. -/
 theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul_of_isOpen
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -237,11 +257,12 @@ theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm
       exact mul_le_mul_of_nonneg_left (hL hx) (inv_nonneg.2 (hlam hx).le))
     hbdry
 
-/-- **The comparison principle with a variable ellipticity function.** Write
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu - c u` with `a`, `b`, `c` and `λ` as in
-`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`. If `f` and `g` are
-continuous on `K` and `C²` on its interior, `L g ≤ L f` there and `f ≤ g` on `frontier K`, then
-`f ≤ g` on `K`. -/
+/-- *The comparison principle with a variable ellipticity function.* Write
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u - c u` with {lean}`a`,
+{lean}`b`, {lean}`c` and $`\lambda` as in
+{name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`. If {lean}`f` and
+{lean}`g` are continuous on {lean}`K` and $`C^2` on its interior, $`L g \le L f` there and
+$`f \le g` on {lean}`frontier K`, then $`f \le g` on {lean}`K`. -/
 theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f g lam : EuclideanSpace ℝ ι → ℝ} {β : ℝ}
@@ -265,11 +286,11 @@ theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm
       (hfcont.mono hK.isClosed.closure_interior_subset)
       (hgcont.mono hK.isClosed.closure_interior_subset) hfcd hgcd hL) hbdry
 
-/-- **Uniqueness for the Dirichlet problem with a variable ellipticity function on a bounded open
-set.** With `L` as in
-`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul_of_isOpen`, two
-functions that are continuous on `closure Ω`, `C²` on `Ω`, have the same values of `L` there and
-agree on `frontier Ω` agree on `closure Ω`. -/
+/-- *Uniqueness for the Dirichlet problem with a variable ellipticity function on a bounded open
+set.* With $`L` as in
+{name}`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul_of_isOpen`,
+two functions that are continuous on {lean}`closure Ω`, $`C^2` on {lean}`Ω`, have the same values of
+$`L` there and agree on {lean}`frontier Ω` agree on {lean}`closure Ω`. -/
 theorem
     eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_norm_le_mul_of_isOpen
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
@@ -290,10 +311,10 @@ theorem
   (le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul_of_isOpen hΩo hΩ
     hlam ha hb hc hgcont hfcont hgcd hfcd (fun _ hy ↦ (hL hy).le) (fun _ hy ↦ (hbdry hy).ge) hx)
 
-/-- **Uniqueness for the Dirichlet problem with a variable ellipticity function.** With `L` as in
-`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul`, two functions
-that are continuous on `K`, `C²` on its interior, have the same values of `L` there and agree on
-`frontier K` agree on `K`. -/
+/-- *Uniqueness for the Dirichlet problem with a variable ellipticity function.* With $`L` as in
+{name}`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul`, two
+functions that are continuous on {lean}`K`, $`C^2` on its interior, have the same values of $`L`
+there and agree on {lean}`frontier K` agree on {lean}`K`. -/
 theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_norm_le_mul
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f g lam : EuclideanSpace ℝ ι → ℝ} {β : ℝ}
@@ -315,15 +336,18 @@ theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_
   (le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_norm_le_mul hK hlam ha hb
     hc hgcont hfcont hgcd hfcd (fun _ hy ↦ (hL hy).le) (fun _ hy ↦ (hbdry hy).ge) hx)
 
-/-- **The a priori bound with a variable ellipticity function.** Let `a`, `b`, `c` and `λ` be as
-in `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`, and let `f`,
-continuous on `K` and `C²` on its interior, satisfy `c f - F λ ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there
-for a constant `F ≥ 0`. Then every nonnegative bound `m` for `f` on `frontier K` gives
+/-- *The a priori bound with a variable ellipticity function.* Let {lean}`a`, {lean}`b`, {lean}`c`
+and $`\lambda` be as in
+{name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`, and let {lean}`f`,
+continuous on {lean}`K` and $`C^2` on its interior, satisfy
+$`c f - F \lambda \le \sum_{ij} a^{ij} \partial_i \partial_j f + b^i \partial_i f` there for a
+constant $`F \ge 0`. Then every nonnegative bound {lean}`m` for {lean}`f` on {lean}`frontier K`
+gives
 
-`f ≤ m + (exp ((β + 1) diam K) - 1) F` on `K`.
+$`f \le m + (\exp ((\beta + 1) \operatorname{diam} K) - 1) F` on {lean}`K`.
 
-The constant depends only on `β` and the diameter of `K`. The hypothesis `0 ≤ β`, automatic when
-`K` has interior points, keeps the bound valid when it has none. -/
+The constant depends only on {lean}`β` and the diameter of {lean}`K`. The hypothesis $`0 \le \beta`,
+automatic when {lean}`K` has interior points, keeps the bound valid when it has none. -/
 theorem le_add_of_mul_sub_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f lam : EuclideanSpace ℝ ι → ℝ}
@@ -356,12 +380,14 @@ theorem le_add_of_mul_sub_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier
     hbdry hx
   simpa only [div_one] using h
 
-/-- **The a priori bound on `sup |u|` with a variable ellipticity function.** Let `a`, `b`, `c`
-and `λ` be as in `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`, and
-let `f`, continuous on `K` and `C²` on its interior, satisfy
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf - c f| ≤ F λ` there. Then every bound `M` for `|f|` on `frontier K` gives
+/-- *The a priori bound on $`\sup |u|` with a variable ellipticity function.* Let {lean}`a`,
+{lean}`b`, {lean}`c` and $`\lambda` be as in
+{name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_norm_le_mul`, and let {lean}`f`,
+continuous on {lean}`K` and $`C^2` on its interior, satisfy
+$`\left|\sum_{ij} a^{ij} \partial_i \partial_j f + b^i \partial_i f - c f\right| \le F \lambda`
+there. Then every bound {lean}`M` for $`|f|` on {lean}`frontier K` gives
 
-`|f| ≤ M + (exp ((β + 1) diam K) - 1) F` on `K`. -/
+$`|f| \le M + (\exp ((\beta + 1) \operatorname{diam} K) - 1) F` on {lean}`K`. -/
 theorem abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_mul_abs_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f lam : EuclideanSpace ℝ ι → ℝ}
@@ -396,17 +422,19 @@ theorem abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_mul_abs_le
 /-! ### The strong maximum principle -/
 
 omit [Nonempty ι] in
-/-- **The strong maximum principle with a variable ellipticity function** (Gilbarg–Trudinger,
-Theorem 3.5). Let `U` be a preconnected open set, and on `U` let `λ > 0` be a function with
-`λ ‖ξ‖² ≤ ξᵀ a ξ`, let `c ≥ 0`, and let the ratios `tr a / λ`, `‖b‖ / λ` and `c / λ` be bounded
-above on a neighbourhood of each point of `U`. A function that is `C²` on `U`, is a subsolution
-`c u ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` there, and attains a nonnegative maximum over `U` at a point
-`p ∈ U`, is constant on `U`.
+/-- *The strong maximum principle with a variable ellipticity function* (Gilbarg–Trudinger, Theorem
+3.5). Let {lean}`U` be a preconnected open set, and on {lean}`U` let $`\lambda > 0` be a function
+with $`\lambda \|\xi\|^2 \le \xi^T a \xi`, let $`c \ge 0`, and let the ratios
+$`\operatorname{tr} a / \lambda`, $`\|b\| / \lambda` and $`c / \lambda` be bounded above on a
+neighbourhood of each point of {lean}`U`. A function that is $`C^2` on {lean}`U`, is a subsolution
+$`c u \le \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` there, and attains a
+nonnegative maximum over {lean}`U` at a point $`p \in U`, is constant on {lean}`U`.
 
-Nothing bounds `λ` away from zero, even locally, and `a`, `b` and `c` may be locally unbounded,
-as long as they are controlled by `λ`. When `λ` lies between two positive constants near each
-point of `U`, the ratio bounds amount to local upper bounds on `tr a`, `‖b‖` and `c`, and the
-hypotheses become those of `eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn`. -/
+Nothing bounds $`\lambda` away from zero, even locally, and {lean}`a`, {lean}`b` and {lean}`c` may
+be locally unbounded, as long as they are controlled by $`\lambda`. When $`\lambda` lies between two
+positive constants near each point of {lean}`U`, the ratio bounds amount to local upper bounds on
+$`\operatorname{tr} a`, $`\|b\|` and {lean}`c`, and the hypotheses become those of
+{name}`eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn`. -/
 theorem eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn_of_isBoundedUnder_div
     {U : Set (EuclideanSpace ℝ ι)} {p : EuclideanSpace ℝ ι}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -438,12 +466,14 @@ theorem eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn_of_isBo
     hnonneg hmax
 
 omit [Nonempty ι] in
-/-- **The strong comparison principle with a variable ellipticity function.** Write
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu - c u` with `a`, `b`, `λ` and the local bounds on `tr a / λ`,
-`‖b‖ / λ` and `c / λ` as in
-`eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn_of_isBoundedUnder_div`, but with
-no sign condition on `c`. Let `u` and `v` be `C²` on the preconnected open set `U` with `L v ≤ L u`
-there. If `u ≤ v` on `U` and they agree at a point of `U`, then they agree on all of `U`. -/
+/-- *The strong comparison principle with a variable ellipticity function.* Write
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u - c u` with {lean}`a`,
+{lean}`b`, $`\lambda` and the local bounds on $`\operatorname{tr} a / \lambda`, $`\|b\| / \lambda`
+and $`c / \lambda` as in
+{name}`eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn_of_isBoundedUnder_div`, but
+with no sign condition on {lean}`c`. Let {lean}`u` and {lean}`v` be $`C^2` on the preconnected open
+set {lean}`U` with $`L v \le L u` there. If $`u \le v` on {lean}`U` and they agree at a point of
+{lean}`U`, then they agree on all of {lean}`U`. -/
 theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq_of_isBoundedUnder_div
     {U : Set (EuclideanSpace ℝ ι)} {p : EuclideanSpace ℝ ι}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -477,11 +507,12 @@ theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq_of_isBou
     hle heq
 
 omit [Nonempty ι] in
-/-- **The strong maximum principle without zeroth-order term, with a variable ellipticity
-function** (Gilbarg–Trudinger, Theorem 3.5). Let `U` be a preconnected open set, and on `U` let
-`λ > 0` be a function with `λ ‖ξ‖² ≤ ξᵀ a ξ` such that `tr a / λ` and `‖b‖ / λ` are locally bounded
-above. A function that is `C²` on `U` with `0 ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` there and attains its
-maximum over `U` at a point `p ∈ U` is constant on `U`. -/
+/-- *The strong maximum principle without zeroth-order term, with a variable ellipticity function*
+(Gilbarg–Trudinger, Theorem 3.5). Let {lean}`U` be a preconnected open set, and on {lean}`U` let
+$`\lambda > 0` be a function with $`\lambda \|\xi\|^2 \le \xi^T a \xi` such that
+$`\operatorname{tr} a / \lambda` and $`\|b\| / \lambda` are locally bounded above. A function that
+is $`C^2` on {lean}`U` with $`0 \le \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u`
+there and attains its maximum over {lean}`U` at a point $`p \in U` is constant on {lean}`U`. -/
 theorem eqOn_const_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_of_isMaxOn_of_isBoundedUnder_div
     {U : Set (EuclideanSpace ℝ ι)} {p : EuclideanSpace ℝ ι}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}

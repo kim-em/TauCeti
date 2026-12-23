@@ -7,42 +7,50 @@ module
 
 public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace
 import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison principle for parabolic equations on the whole line
 
-On the slab `[0, T] × ℝ` consider the one-dimensional parabolic operator
+On the slab $`[0, T] \times \mathbb{R}` consider the one-dimensional parabolic operator
 
-`P u = ∂ₜu - a ∂ₓ²u - b ∂ₓu - c u`
+$`P u = \partial_t u - a \partial_x^2 u - b \partial_x u - c u`
 
-with time-dependent coefficients `a b c : ℝ → ℝ → ℝ`. As in
-`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace`, functions `u : ℝ → ℝ → ℝ` take the
-time first, so `u t` is the spatial slice at time `t`. Here the spatial derivatives are the
-ordinary ones, `∂ₓu = deriv (u t) x` and `∂ₓ²u = deriv (deriv (u t)) x`.
+with time-dependent coefficients $`a b c : \mathbb{R} \to \mathbb{R} \to \mathbb{R}`. As in
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace`, functions
+$`u : \mathbb{R} \to \mathbb{R} \to \mathbb{R}` take the time first, so $`u(t)` is the spatial slice
+at time $`t`. Here the spatial derivatives are the ordinary ones,
+$`\partial_x u = \operatorname{deriv}(u(t), x)` and
+$`\partial_x^2 u = \operatorname{deriv}(\operatorname{deriv}(u(t)), x)`.
 
-The coefficients are only required to satisfy, for `0 < t < T`, the growth conditions
-`0 ≤ a(t, x) ≤ Λ (1 + x²)`, `|b(t, x)| ≤ β (1 + |x|)` and the upper bound `c(t, x) ≤ γ`; in
-particular bounded coefficients with `a ≥ 0` are allowed, and `a` may vanish. Then the comparison
-principle holds among classical solutions whose difference is bounded above: if `P u ≤ P v` for
-`0 < t < T` and `u(·, 0) ≤ v(·, 0)`, then `u ≤ v` on `[0, T] × ℝ`. Uniqueness for the Cauchy
-problem among classical solutions with bounded difference follows.
+The coefficients are only required to satisfy, for $`0 < t < T`, the growth conditions
+$`0 \le a(t, x) \le \Lambda (1 + x^2)`, $`|b(t, x)| \le \beta (1 + |x|)` and the upper bound
+$`c(t, x) \le \gamma`; in particular bounded coefficients with $`a \ge 0` are allowed, and $`a` may
+vanish. Then the comparison principle holds among classical solutions whose difference is bounded
+above: if $`P u \le P v` for $`0 < t < T` and $`u(\cdot, 0) \le v(\cdot, 0)`, then $`u \le v` on
+$`[0, T] \times \mathbb{R}`. Uniqueness for the Cauchy problem among classical solutions with
+bounded difference follows.
 
-These are the statements of the whole-space comparison principle for `ℝⁿ = EuclideanSpace ℝ ι`
-with `ι = Fin 1`, transported along the identification `EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ`, under
-which the Hessian and gradient terms of the `n`-dimensional operator become `a ∂ₓ²u` and `b ∂ₓu`.
+These are the statements of the whole-space comparison principle for
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` with {forward_lean}`ι = Fin 1`,
+transported along the identification {lean}`EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ`, under which the
+Hessian and gradient terms of the $`n`-dimensional operator become $`a \partial_x^2 u` and
+$`b \partial_x u`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the namespace TauCeti.PDE.
 
-* `le_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_le_of_le_initial`:
-  **the comparison principle** on the whole line.
-* `eq_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_eq_of_eq_initial`:
+* {forward (full := TauCeti.PDE.le_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_le_of_le_initial)}`le_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_le_of_le_initial`:
+  *the comparison principle* on the whole line.
+* {forward (full := TauCeti.PDE.eq_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_eq_of_eq_initial)}`eq_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_eq_of_eq_initial`:
   uniqueness for the Cauchy problem among classical solutions with bounded difference.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 4.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 4.
 -/
 
 public section
@@ -61,12 +69,13 @@ variable {a b c : ℝ → ℝ → ℝ} {u v : ℝ → ℝ → ℝ} {T Lam β γ 
 private abbrev coord : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
   PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ
 
-/-- **The comparison principle for parabolic equations on the whole line.** Let
-`P u = ∂ₜu - a ∂ₓ²u - b ∂ₓu - c u`, where for `0 < t < T` the coefficients satisfy
-`0 ≤ a(t, x) ≤ Λ (1 + x²)`, `|b(t, x)| ≤ β (1 + |x|)` and `c(t, x) ≤ γ`. Let `u` and `v` be
-continuous on `[0, T] × ℝ`, `C²` in space and differentiable in time for `0 < t < T`, with `u - v`
-bounded above. If `P u ≤ P v` for `0 < t < T` and `u(·, 0) ≤ v(·, 0)`, then `u ≤ v` on
-`[0, T] × ℝ`. -/
+/-- *The comparison principle for parabolic equations on the whole line.* Let
+$`P u = \partial_t u - a \partial_x^2 u - b \partial_x u - c u`, where for $`0 < t < T` the
+coefficients satisfy $`0 \le a(t, x) \le \Lambda (1 + x^2)`, $`|b(t, x)| \le \beta (1 + |x|)` and
+$`c(t, x) \le \gamma`. Let {lean}`u` and {lean}`v` be continuous on $`[0, T] \times \mathbb{R}`,
+$`C^2` in space and differentiable in time for $`0 < t < T`, with $`u - v` bounded above. If
+$`P u \le P v` for $`0 < t < T` and $`u(\cdot, 0) \le v(\cdot, 0)`, then $`u \le v` on
+$`[0, T] \times \mathbb{R}`. -/
 theorem le_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_le_of_le_initial
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, 0 ≤ a t x)
     (ha' : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, a t x ≤ Lam * (1 + x ^ 2))
@@ -129,10 +138,11 @@ theorem le_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_le_of_le_initial
   intro t ht x
   simpa using h ht (coord.symm x)
 
-/-- **Uniqueness for the Cauchy problem on the whole line.** With `a`, `b`, `c` as in
-`le_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_le_of_le_initial`, two functions that are
-continuous on `[0, T] × ℝ` with bounded difference there, `C²` in space and differentiable in time
-for `0 < t < T`, with `P u = P v` there and `u(·, 0) = v(·, 0)`, agree on `[0, T] × ℝ`. -/
+/-- *Uniqueness for the Cauchy problem on the whole line.* With {lean}`a`, {lean}`b`, {lean}`c` as
+in {name}`le_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_le_of_le_initial`, two functions
+that are continuous on $`[0, T] \times \mathbb{R}` with bounded difference there, $`C^2` in space
+and differentiable in time for $`0 < t < T`, with $`P u = P v` there and
+$`u(\cdot, 0) = v(\cdot, 0)`, agree on $`[0, T] \times \mathbb{R}`. -/
 theorem eq_of_deriv_sub_mul_deriv_deriv_add_mul_deriv_add_mul_eq_of_eq_initial
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, 0 ≤ a t x)
     (ha' : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, a t x ≤ Lam * (1 + x ^ 2))

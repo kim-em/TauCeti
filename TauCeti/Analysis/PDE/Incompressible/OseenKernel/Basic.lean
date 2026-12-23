@@ -13,70 +13,78 @@ import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.PDE.HeatKernel.TimeIntegral
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Oseen kernel
 
-On a finite-dimensional real inner product space `E` of dimension `d`, the **Oseen kernel** `O_t`
+On a finite-dimensional real inner product space $`E` of dimension $`d`, the *Oseen kernel* $`O_t`
 is an explicit kernel, with values in the linear maps from matrices to vectors, that is convolved
-with matrix fields `F : E → E →L[ℝ] E`. The value `O_t(x) A` at a matrix `A` is built from the
-Gaussian heat kernel `K_t(x)` and the two time integrals `∫_t^∞ K_s(x)/s² ds` and
-`∫_t^∞ K_s(x)/s³ ds`. The formula comes from the matrix kernel `K_t 1 + ∫_t^∞ ∇²K_s ds`, whose
-symbol is `e^{-4π²t‖ξ‖²}(1 - ξ ⊗ ξ/‖ξ‖²)`.
+with matrix fields $`F : E \to (E \to_{L[\mathbb{R}]} E)`. The value $`O_t(x) A` at a matrix
+$`A` is built from the Gaussian heat kernel $`K_t(x)` and the two time integrals
+$`\int_t^{\infty} K_s(x)/s^2 ds` and $`\int_t^{\infty} K_s(x)/s^3 ds`. The formula comes from
+the matrix kernel $`K_t 1 + \int_t^{\infty} \nabla^2 K_s \, ds`, whose symbol is
+$`e^{-4\pi^2 t\|\xi\|^2}(1 - \xi \otimes \xi/\|\xi\|^2)`.
 
-This file defines `O_t` by its formula. It proves that `O_t` annihilates the identity matrix and
-vanishes in dimension one, and that `O_t` is smooth, with the decay estimates of all its
-derivatives. Since `O_t` is integrable, convolution with it is bounded from `Lᵖ` to `L^q` for all
-`1 ≤ p ≤ q ≤ ∞`. This includes the endpoints where, for `d ≥ 2`, the Leray projection `ℙ` is
-unbounded. These estimates drive the bilinear estimates for mild solutions of the Navier–Stokes
-equations.
+This file defines $`O_t` by its formula. It proves that $`O_t` annihilates the identity matrix and
+vanishes in dimension one, and that $`O_t` is smooth, with the decay estimates of all its
+derivatives. Since $`O_t` is integrable, convolution with it is bounded from $`L^p` to $`L^q` for
+all $`1 \le p \le q \le \infty`. This includes the endpoints where, for $`d \ge 2`, the Leray
+projection $`\mathbb{P}` is unbounded. These estimates drive the bilinear estimates for mild
+solutions of the Navier–Stokes equations.
 
 The results in this file do not use the Leray projection.
-`TauCeti.Analysis.PDE.Incompressible.OseenKernel.LerayProjection` proves that `O_t ⋆ F` is
-`ℙ e^{tΔ} div F` when `F` and its weak divergence, taken in the second index, are in `L²`.
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.OseenKernel.LerayProjection` proves that
+$`O_t \star F` is $`\mathbb{P} e^{t\Delta} \operatorname{div} F` when $`F` and its weak divergence,
+taken in the second index, are in $`L^2`.
 
 ## Main declarations
 
-* `TauCeti.oseenKernel`, `TauCeti.oseenKernel_apply`: the kernel and its defining formula.
-* `TauCeti.oseenKernel_apply_id`: `O_t` annihilates the identity matrix, which corresponds to
-  `div (φ 1) = ∇φ` and `ℙ ∇φ = 0`; `TauCeti.oseenKernel_eq_zero_of_finrank_eq_one`: on the line,
-  where `ℙ = 0`, the kernel vanishes.
-* `TauCeti.oseenKernel_eq_smul_oseenKernel_one`: parabolic scaling,
-  `O_t(x) = t^(-(d+1)/2) O_1(x/√t)`.
-* `TauCeti.contDiff_oseenKernel`, `TauCeti.isSymbolAtInfinity_oseenKernel`: `O_t` is smooth, and
-  it is a symbol of order `-(d + 1)` at infinity.
-* `TauCeti.continuous_oseenKernel`, `TauCeti.continuousAt_oseenKernel_time`: continuity in the
-  space variable and in time.
-* `TauCeti.exists_norm_iteratedFDeriv_oseenKernel_le`:
-  `‖D^k O_t(x)‖ ≤ C (‖x‖ + √t)^(-(d + 1 + k))` for every `k`; the case `k = 0` is
-  `TauCeti.exists_norm_oseenKernel_le`.
-* `TauCeti.exists_eLpNorm_oseenKernel_le`: `‖O_t‖_r ≤ C t^(-1/2 - (d/2)(1 - 1/r))` for
-  `1 ≤ r ≤ ∞`; at `r = 1` this is the integrability `‖O_t‖₁ ≤ C t^(-1/2)`. In particular
-  `O_t ∈ Lʳ` (`TauCeti.memLp_oseenKernel`).
-* `TauCeti.exists_eLpNorm_oseenKernel_convolution_le`: the `Lᵖ`–`L^q` estimate
-  `‖O_t ⋆ F‖_q ≤ C t^(-1/2 - (d/2)(1/p - 1/q)) ‖F‖_p`.
+* {forward}`TauCeti.oseenKernel`, {forward}`TauCeti.oseenKernel_apply`: the kernel and its defining
+  formula.
+* {forward}`TauCeti.oseenKernel_apply_id`: $`O_t` annihilates the identity matrix, which corresponds
+  to $`\operatorname{div}(\varphi(1)) = \nabla\varphi` and $`\mathbb{P} \nabla\varphi = 0`;
+  {forward}`TauCeti.oseenKernel_eq_zero_of_finrank_eq_one`: on the line, where $`\mathbb{P} = 0`,
+  the kernel vanishes.
+* {forward}`TauCeti.oseenKernel_eq_smul_oseenKernel_one`: parabolic scaling,
+  $`O_t(x) = t^{-(d+1)/2} O_1(x/\sqrt{t})`.
+* {forward}`TauCeti.contDiff_oseenKernel`, {forward}`TauCeti.isSymbolAtInfinity_oseenKernel`: $`O_t`
+  is smooth, and it is a symbol of order $`-(d + 1)` at infinity.
+* {forward}`TauCeti.continuous_oseenKernel`, {forward}`TauCeti.continuousAt_oseenKernel_time`:
+  continuity in the space variable and in time.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_oseenKernel_le`:
+  $`\|D^k O_t(x)\| \le C (\|x\| + \sqrt{t})^{-(d + 1 + k)}` for every $`k`; the case $`k = 0` is
+  {forward}`TauCeti.exists_norm_oseenKernel_le`.
+* {forward}`TauCeti.exists_eLpNorm_oseenKernel_le`: $`\|O_t\|_r \le C t^{-1/2 - (d/2)(1 - 1/r)}` for
+  $`1 \le r \le \infty`; at $`r = 1` this is the integrability $`\|O_t\|_1 \le C t^{-1/2}`. In
+  particular $`O_t \in L^r` ({forward}`TauCeti.memLp_oseenKernel`).
+* {forward}`TauCeti.exists_eLpNorm_oseenKernel_convolution_le`: the $`L^p`–$`L^q` estimate
+  $`\|O_t \star F\|_q \le C t^{-1/2 - (d/2)(1/p - 1/q)} \|F\|_p`.
 
-In each estimate the constant `C` is chosen for the space `E`, and for the order `k` of the
-derivative, before `t`, `x`, `r`, `p`, `q` and `F`.
+In each estimate the constant $`C` is chosen for the space $`E`, and for the order $`k` of the
+derivative, before $`t`, $`x`, $`r`, $`p`, $`q` and $`F`.
 
 ## Implementation notes
 
 The time integrals of the heat kernel are symbols at infinity
-(`TauCeti.isSymbolAtInfinity_integral_heatKernel_div_pow`), and the heat equation `∂ₛK_s = ΔK_s`
-writes `K_t(x)/(2t)` through them (`TauCeti.integral_heatKernel_div_pow_succ_sub`); the same
-identity is the cancellation in `TauCeti.oseenKernel_apply_id`. Since products of symbols add their
-orders, `O_t` is a symbol of order `-(d + 1)`. At `t = 1` this bounds the derivatives by powers of
-`1 + ‖x‖`, parabolic scaling gives the bounds at every time, and the `Lʳ` bounds on the weight
-`(‖x‖ + √t)^(-(d + 1))` (`TauCeti.exists_eLpNorm_rpow_neg_norm_add_le`) give the `Lʳ` bounds on
-`O_t`.
+({name}`TauCeti.isSymbolAtInfinity_integral_heatKernel_div_pow`), and the heat equation
+$`\partial_s K_s = \Delta K_s` writes $`K_t(x)/(2t)` through them
+({name}`TauCeti.integral_heatKernel_div_pow_succ_sub`); the same identity is the cancellation in
+{forward}`TauCeti.oseenKernel_apply_id`. Since products of symbols add their orders, $`O_t` is a
+symbol of order $`-(d + 1)`. At $`t = 1` this bounds the derivatives by powers of $`1 + \|x\|`,
+parabolic scaling gives the bounds at every time, and the $`L^r` bounds on the weight
+$`(\|x\| + \sqrt{t})^{-(d + 1)}` ({name}`TauCeti.exists_eLpNorm_rpow_neg_norm_add_le`) give the
+$`L^r` bounds on $`O_t`.
 
 ## References
 
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
-  (1.13)–(1.14), for `d = 3`.
-* C. Wang, *Introduction of the Navier–Stokes equations*, lecture notes, Beijing Normal
-  University, 2013, Lemma 6.10, for every `d`.
+  (1.13)–(1.14), for $`d = 3`.
+* C. Wang, _Introduction of the Navier–Stokes equations_, lecture notes, Beijing Normal
+  University, 2013, Lemma 6.10, for every $`d`.
 -/
 
 public section
@@ -94,14 +102,14 @@ section Kernel
 
 variable [FiniteDimensional ℝ E]
 
-/-- The **Oseen kernel** `O_t(x)`, a linear map from matrices to vectors. It comes from the
-matrix kernel `K_t 1 + ∫_t^∞ ∇²K_s ds`, whose symbol is `e^{-4π²t‖ξ‖²}(1 - ξ ⊗ ξ/‖ξ‖²)`, by
-moving onto this kernel the divergence in the second index, `(div F)ⱼ = ∂ₖFⱼₖ`, of a matrix field
-`F : E → E →L[ℝ] E`. The value `O_t(x) A` is then the sum of `A(∇K_t(x))` and of
-`∫_t^∞ ∇³K_s(x) ds` contracted with `A`. With the Gaussian `K_s` this is
-`-(K_t(x)/(2t)) A x + (∫_t^∞ K_s(x)/s² ds / 4) (tr A x + A x + A† x)
-  - (∫_t^∞ K_s(x)/s³ ds / 8) ⟪x, A x⟫ x`,
-which is the definition used here. It is meaningful for `t > 0`. -/
+/-- The *Oseen kernel* $`O_t(x)`, a linear map from matrices to vectors. It comes from the matrix
+kernel $`K_t 1 + \int_t^{\infty} \nabla^2 K_s \, ds`, whose symbol is
+$`e^{-4\pi^2 t\|\xi\|^2}(1 - \xi \otimes \xi/\|\xi\|^2)`, by moving onto this kernel the divergence
+in the second index, $`(\operatorname{div} F)_j = \partial_k F_{jk}`, of a matrix field $`F` of type
+{lean}`E → E →L[ℝ] E`. The value $`O_t(x) A` is then the sum of $`A(\nabla K_t(x))` and of
+$`\int_t^{\infty} \nabla^3 K_s(x) \, ds` contracted with $`A`. With the Gaussian $`K_s` this is
+$`-(K_t(x)/(2t)) A x + \left(\int_t^{\infty} K_s(x)/s^2 \, ds / 4\right) (\operatorname{tr} A \, x + A x + A^{\dagger} x) - \left(\int_t^{\infty} K_s(x)/s^3 \, ds / 8\right) \langle x, A x \rangle x`,
+which is the definition used here. It is meaningful for $`t > 0`. -/
 def oseenKernel (t : ℝ) (x : E) : (E →L[ℝ] E) →L[ℝ] E :=
   let ev := ContinuousLinearMap.apply ℝ E x
   let adj : (E →L[ℝ] E) →L[ℝ] E →L[ℝ] E := (starL' ℝ).toContinuousLinearMap
@@ -121,8 +129,9 @@ theorem oseenKernel_apply (t : ℝ) (x : E) (A : E →L[ℝ] E) :
     ContinuousLinearMap.apply_apply, ContinuousLinearEquiv.coe_coe,
     starL'_apply, ContinuousLinearMap.star_eq_adjoint, innerSL_apply_apply, mul_smul]
 
-/-- The Oseen kernel annihilates the identity matrix. This corresponds to `div (φ 1) = ∇φ` and
-`ℙ ∇φ = 0` for the Leray projection `ℙ`. -/
+/-- The Oseen kernel annihilates the identity matrix. This corresponds to
+$`\operatorname{div}(\varphi(1)) = \nabla\varphi` and $`\mathbb{P} \nabla\varphi = 0` for the Leray
+projection $`\mathbb{P}`. -/
 @[simp]
 theorem oseenKernel_apply_id {t : ℝ} (ht : 0 < t) (x : E) :
     oseenKernel t x (ContinuousLinearMap.id ℝ E) = 0 := by
@@ -154,8 +163,9 @@ theorem oseenKernel_eq_zero_of_finrank_eq_one (hE : Module.finrank ℝ E = 1) {t
     exact hc
   rw [hA, map_smul, oseenKernel_apply_id ht, smul_zero, zero_apply]
 
-/-- **Parabolic scaling of the Oseen kernel.** For `t > 0`,
-`O_t(x) = (√t)⁻¹ ^ (d + 1) O_1((√t)⁻¹ • x)`, that is `O_t(x) = t^(-(d+1)/2) O_1(x/√t)`. -/
+/-- *Parabolic scaling of the Oseen kernel.* For $`t > 0`,
+$`O_t(x) = (\sqrt{t}{)^{-1}}^{d + 1} O_1((\sqrt{t})^{-1} \cdot x)`, that is
+$`O_t(x) = t^{-(d+1)/2} O_1(x/\sqrt{t})`. -/
 theorem oseenKernel_eq_smul_oseenKernel_one {t : ℝ} (ht : 0 < t) (x : E) :
     oseenKernel t x =
       (√t)⁻¹ ^ (Module.finrank ℝ E + 1) • oseenKernel 1 ((√t)⁻¹ • x) := by
@@ -175,7 +185,7 @@ theorem oseenKernel_eq_smul_oseenKernel_one {t : ℝ} (ht : 0 < t) (x : E) :
   set I₃ := ∫ s in Ioi 1, heatKernel s y / s ^ 3
   match_scalars <;> field_simp
 
-/-- **The Oseen kernel is smooth** in the space variable at every positive time. -/
+/-- *The Oseen kernel is smooth* in the space variable at every positive time. -/
 theorem contDiff_oseenKernel {t : ℝ} (ht : 0 < t) {n : ℕ∞} :
     ContDiff ℝ n (oseenKernel t : E → (E →L[ℝ] E) →L[ℝ] E) := by
   refine contDiff_clm_apply_iff.2 fun A => ?_
@@ -203,8 +213,8 @@ theorem continuousAt_oseenKernel_time {t : ℝ} (ht : 0 < t) (x : E) :
   exact (hsqrt.pow _).smul
     ((continuous_oseenKernel one_pos).continuousAt.comp (hsqrt.smul continuousAt_const))
 
-/-- **The Oseen kernel is a symbol of order `-(d + 1)` at infinity**: for `t > 0`, its `j`-th
-derivative is `O(‖x‖^(-(d + 1) - j))` as `x → ∞`, for every `j`. -/
+/-- *The Oseen kernel is a symbol of order $`-(d + 1)` at infinity*: for $`t > 0`, its $`j`-th
+derivative is $`O(\|x\|^{-(d + 1) - j})` as $`x \to \infty`, for every $`j`. -/
 theorem isSymbolAtInfinity_oseenKernel {t : ℝ} (ht : 0 < t) (k : ℕ) :
     IsSymbolAtInfinity k (-(Module.finrank ℝ E + 1 : ℝ))
       (oseenKernel t : E → (E →L[ℝ] E) →L[ℝ] E) := by
@@ -255,9 +265,9 @@ theorem isSymbolAtInfinity_oseenKernel {t : ℝ} (ht : 0 < t) (k : ℕ) :
   simp [oseenKernel_apply, ev, M, B, ContinuousLinearMap.star_eq_adjoint, div_eq_inv_mul,
     mul_smul]
 
-/-- **Pointwise bounds on the derivatives of the Oseen kernel.** For every `k` there is a constant
-`C`, independent of `t` and `x`, such that `‖D^k O_t(x)‖ ≤ C (‖x‖ + √t)^(-(d + 1 + k))` for all
-`t > 0` and `x`. -/
+/-- *Pointwise bounds on the derivatives of the Oseen kernel.* For every {lean}`k` there is a
+constant $`C`, independent of $`t` and $`x`, such that
+$`\|D^k O_t(x)\| \le C (\|x\| + \sqrt{t})^{-(d + 1 + k)}` for all $`t > 0` and $`x`. -/
 theorem exists_norm_iteratedFDeriv_oseenKernel_le (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ x : E,
       ‖iteratedFDeriv ℝ k (oseenKernel t : E → (E →L[ℝ] E) →L[ℝ] E) x‖ ≤
@@ -273,8 +283,8 @@ theorem exists_norm_iteratedFDeriv_oseenKernel_le (k : ℕ) :
   rw [neg_add']
   exact norm_iteratedFDeriv_le_of_eq_rpow_smul_comp_smul (sqrt_pos.2 ht) hscale (hC _)
 
-/-- **Pointwise bound on the Oseen kernel.** There is a constant `C`, independent of `t` and `x`,
-such that `‖O_t(x)‖ ≤ C (‖x‖ + √t)^(-(d + 1))` for all `t > 0` and `x`. -/
+/-- *Pointwise bound on the Oseen kernel.* There is a constant $`C`, independent of $`t` and $`x`,
+such that $`\|O_t(x)\| \le C (\|x\| + \sqrt{t})^{-(d + 1)}` for all $`t > 0` and $`x`. -/
 theorem exists_norm_oseenKernel_le :
     ∃ C, 0 ≤ C ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ x : E,
       ‖oseenKernel t x‖ ≤ C * (‖x‖ + √t) ^ (-(Module.finrank ℝ E + 1 : ℝ)) := by
@@ -282,9 +292,9 @@ theorem exists_norm_oseenKernel_le :
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **`Lʳ` bounds on the Oseen kernel.** There is a constant `C`, independent of `t` and `r`,
-such that `‖O_t‖_r ≤ C t^(-1/2 - (d/2)(1 - 1/r))` for all `t > 0` and `1 ≤ r ≤ ∞`.
-At `r = 1` this is the integrability `‖O_t‖₁ ≤ C t^(-1/2)`. -/
+/-- *$`L^r` bounds on the Oseen kernel.* There is a constant $`C`, independent of $`t` and $`r`,
+such that $`\|O_t\|_r \le C t^{-1/2 - (d/2)(1 - 1/r)}` for all $`t > 0` and $`1 \le r \le \infty`.
+At $`r = 1` this is the integrability $`\|O_t\|_1 \le C t^{-1/2}`. -/
 theorem exists_eLpNorm_oseenKernel_le :
     ∃ C, 0 ≤ C ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ ⦃r : ℝ≥0∞⦄, 1 ≤ r →
       eLpNorm (oseenKernel t : E → (E →L[ℝ] E) →L[ℝ] E) r volume ≤
@@ -313,18 +323,20 @@ theorem exists_eLpNorm_oseenKernel_le :
         gcongr
         exact hMb (sqrt_pos.2 ht) hr
 
-/-- At every positive time the Oseen kernel lies in `Lʳ` for every `1 ≤ r ≤ ∞`. -/
+/-- At every positive time the Oseen kernel lies in $`L^r` for every $`1 \le r \le \infty`. -/
 theorem memLp_oseenKernel {t : ℝ} (ht : 0 < t) {r : ℝ≥0∞} (hr : 1 ≤ r) :
     MemLp (oseenKernel t : E → (E →L[ℝ] E) →L[ℝ] E) r volume := by
   obtain ⟨C, -, hC⟩ := exists_eLpNorm_oseenKernel_le (E := E)
   exact (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hr).ne').2
     ((hC ht hr).trans_lt ENNReal.ofReal_lt_top)
 
-/-- **The `Lᵖ`–`L^q` estimate for convolution with the Oseen kernel.** There is a constant
-`C`, independent of `t`, `p`, `q` and `F`, such that, for all `t > 0`, all `1 ≤ p ≤ q ≤ ∞` and
-every almost everywhere strongly measurable matrix field `F`,
-`‖O_t ⋆ F‖_q ≤ C t^(-1/2 - (d/2)(1/p - 1/q)) ‖F‖_p`. The endpoints `p = 1` and `q = ∞` are
-included, although for `d ≥ 2` the Leray projection is unbounded on `L¹` and on `L^∞`. -/
+/-- *The $`L^p`–$`L^q` estimate for convolution with the Oseen kernel.* There is a constant $`C`,
+independent of $`t`, $`p`, $`q` and $`F`, such that, for all $`t > 0`, all
+$`1 \le p \le q \le \infty` and every almost everywhere strongly measurable matrix field $`F`,
+$`\|O_t \star F\|_q \le C t^{-1/2 - (d/2)(1/p - 1/q)} \|F\|_p`. The endpoints $`p = 1` and
+$`q = \infty` are included, although for $`d \ge 2` the Leray projection is unbounded on $`L^1` and
+on $`L^{\infty}`.
+-/
 theorem exists_eLpNorm_oseenKernel_convolution_le :
     ∃ C, 0 ≤ C ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ ⦃p q : ℝ≥0∞⦄, 1 ≤ p → p ≤ q →
       ∀ ⦃F : E → E →L[ℝ] E⦄, AEStronglyMeasurable F volume →

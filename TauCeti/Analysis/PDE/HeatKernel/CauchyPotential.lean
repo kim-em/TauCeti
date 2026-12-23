@@ -18,92 +18,106 @@ import TauCeti.Analysis.PDE.HeatKernel.ApproximateIdentity
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy heat potential, its derivatives and its parabolic Hölder estimate
 
-For a suitable initial datum `g`, for instance a bounded continuous one, the classical solution of
-the heat equation `∂ₜu = Δu` on `E × [0, ∞)` with initial datum `g` is the *Cauchy potential*
-`u(t, x) = (K_t ⋆ g)(x)`, where `K_t` is the heat kernel. Substituting `z = √t • y` in the
-convolution integral writes it as
+For a suitable initial datum $`g`, for instance a bounded continuous one, the classical solution of
+the heat equation $`\partial_t u = \Delta u` on $`E \times [0, \infty)` with initial datum $`g` is
+the _Cauchy potential_ $`u(t, x) = (K_t \star g)(x)`, where $`K_t` is the heat kernel. Substituting
+$`z = \sqrt{t} \cdot y` in the convolution integral writes it as
 
-`u(t, x) = ∫ K_1(y) g(x - √t • y) dy`,
+$`u(t, x) = \int K_1(y) g(x - \sqrt{t} \cdot y) \, dy`,
 
-an average of translates of `g` against the fixed probability density `K_1`. This formula is the
-definition `TauCeti.heatCauchyPotential` used here. It makes sense for every real `t`:
-`TauCeti.heatCauchyPotential_eq_convolution` identifies it with `K_t ⋆ g` for `t > 0`, and when `F`
-is complete `TauCeti.heatCauchyPotential_of_nonpos` gives `u(t, ·) = g` for `t ≤ 0`, because `K_1`
-has mass one. If the translates of `g` are not integrable against `K_1`, the Bochner integral takes
-the junk value `0`, so the potential is meaningful only under integrability assumptions, such as
-the continuity and Hölder hypotheses of the estimates below
-(`TauCeti.integrable_heatKernel_one_smul_sub_smul`).
+an average of translates of $`g` against the fixed probability density $`K_1`. This formula is the
+definition {forward}`TauCeti.heatCauchyPotential` used here. It makes sense for every real $`t`:
+{forward}`TauCeti.heatCauchyPotential_eq_convolution` identifies it with $`K_t \star g` for
+$`t > 0`, and when $`F` is complete {forward}`TauCeti.heatCauchyPotential_of_nonpos` gives
+$`u(t, \cdot) = g` for $`t \le 0`, because $`K_1` has mass one. If the translates of $`g` are not
+integrable against $`K_1`, the Bochner integral takes the junk value $`0`, so the potential is
+meaningful only under integrability assumptions, such as the continuity and Hölder hypotheses of the
+estimates below ({forward}`TauCeti.integrable_heatKernel_one_smul_sub_smul`).
 
-In this form the Hölder estimates are immediate. If `g` is `α`-Hölder with constant `H`, then for
-all `t, s` and `x, x'`
+In this form the Hölder estimates are immediate. If $`g` is $`\alpha`-Hölder with constant $`H`,
+then for all $`t, s` and $`x, x'`
 
-`‖g(x - √t • y) - g(x' - √s • y)‖ ≤ H (‖x - x'‖ + |√t - √s| ‖y‖)^α`,
+$`\|g(x - \sqrt{t} \cdot y) - g(x' - \sqrt{s} \cdot y)\| \le H (\|x - x'\| + |\sqrt{t} - \sqrt{s}| \|y\|)^{\alpha}`,
 
-and `|√t - √s| ≤ √|t - s|`. Integrating against `K_1` shows that `u` is `α`-Hölder with respect to
-the parabolic distance `‖x - x'‖ + √|t - s|`, with constant `H (1 + M_α)`, where
-`M_α = ∫ ‖y‖^α K_1(y) dy` is `TauCeti.heatKernelMoment`. The constant depends only on `H`, `α` and
-the dimension, and in particular not on the time. Separately, every time slice `u(t, ·)` is
-`α`-Hölder with the constant `H` of the datum, and `u` is `α / 2`-Hölder in time with constant
-`H M_α`; the latter bounds the rate `‖u(t, ·) - g‖ ≤ H M_α t^(α/2)` of attainment of the initial
-datum.
+and $`|\sqrt{t} - \sqrt{s}| \le \sqrt{|}t - s|`. Integrating against $`K_1` shows that $`u` is
+$`\alpha`-Hölder with respect to the parabolic distance $`\|x - x'\| + \sqrt{|}t - s|`, with
+constant $`H (1 + M_{\alpha})`, where $`M_{\alpha} = \int \|y\|^{\alpha} K_1(y) \, dy` is
+{name}`TauCeti.heatKernelMoment`. The constant depends only on $`H`, $`\alpha` and the dimension,
+and in particular not on the time. Separately, every time slice $`u(t, \cdot)` is $`\alpha`-Hölder
+with the constant $`H` of the datum, and $`u` is $`\alpha / 2`-Hölder in time with constant
+$`H M_{\alpha}`; the latter bounds the rate $`\|u(t, \cdot) - g\| \le H M_{\alpha} t^{\alpha/2}` of
+attainment of the initial datum.
 
 These are the estimates behind the top-order seminorms of the Cauchy potential in the parabolic
-space `C^{2+α,1+α/2}`, where they are applied to the second spatial derivatives and the Laplacian
-of the datum. For this the derivatives pass under the integral sign: if `g` has a bounded
-continuous derivative, then `D_x u` is the Cauchy potential of `Dg`, so for a `C²` datum with
-bounded derivatives `Δu(t, ·)` is the Cauchy potential of `Δg`. If `g` is moreover bounded, then
-`∂ₜu = Δu` for `t > 0`, and the one-sided time derivative at `t = 0` is the Cauchy potential of
-`Δg` at time `0`, which is `Δg` when `F` is complete (for incomplete `F` the potential is `0`).
+space $`C^{2+\alpha,1+\alpha/2}`, where they are applied to the second spatial derivatives and the
+Laplacian of the datum. For this the derivatives pass under the integral sign: if $`g` has a bounded
+continuous derivative, then $`D_x u` is the Cauchy potential of $`Dg`, so for a $`C^2` datum with
+bounded derivatives $`\Delta u(t, \cdot)` is the Cauchy potential of $`\Delta g`. If $`g` is
+moreover bounded, then $`\partial_t u = \Delta u` for $`t > 0`, and the one-sided time derivative at
+$`t = 0` is the Cauchy potential of $`\Delta g` at time $`0`, which is $`\Delta g` when $`F` is
+complete (for incomplete $`F` the potential is $`0`).
 
 ## Main declarations
 
-* `TauCeti.heatCauchyPotential`: the Cauchy potential `∫ K_1(y) g(x - √t • y) dy`.
-* `TauCeti.heatCauchyPotential_of_nonpos`, `TauCeti.heatCauchyPotential_zero`: the initial datum.
-* `TauCeti.heatCauchyPotential_eq_convolution`, `TauCeti.heatCauchyPotential_eq_convolution_fun`:
-  agreement with `K_t ⋆ g` for `t > 0`, pointwise and as functions, and
-  `TauCeti.heatCauchyPotential_eq_integral`: the same as `∫ K_t(x - y) g(y) dy`.
-* `TauCeti.heatCauchyPotential_cos_inner`: the heat flow of a cosine plane wave,
-  `exp (-t ‖ξ‖²) cos ⟪ξ, ·⟫`.
-* `TauCeti.norm_heatCauchyPotential_le`: the maximum principle `‖u‖ ≤ sup ‖g‖`.
-* `TauCeti.holderWith_heatCauchyPotential`: the parabolic Hölder estimate.
-* `HolderWith.heatCauchyPotential`: the spatial Hölder estimate of each time slice.
-* `TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le`: the temporal Hölder estimate.
-* `TauCeti.norm_heatCauchyPotential_sub_le`: the rate of attainment of the initial datum.
-* `TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le_of_holderWith_fderiv`: the temporal
-  `(1 + α)/2`-Hölder estimate for data with an `α`-Hölder derivative.
-* `TauCeti.heatCauchyPotential_add`, `TauCeti.heatCauchyPotential_smul`: linearity in the datum,
-  and `TauCeti.heatCauchyPotential_comp_continuousLinearEquiv`: equivariance under continuous
-  linear equivalences of the values.
-* `TauCeti.continuous_heatCauchyPotential`: joint continuity in time and space for bounded
+* {forward}`TauCeti.heatCauchyPotential`: the Cauchy potential
+  $`\int K_1(y) g(x - \sqrt{t} \cdot y) \, dy`.
+* {forward}`TauCeti.heatCauchyPotential_of_nonpos`, {forward}`TauCeti.heatCauchyPotential_zero`: the
+  initial datum.
+* {forward}`TauCeti.heatCauchyPotential_eq_convolution`,
+  {forward}`TauCeti.heatCauchyPotential_eq_convolution_fun`: agreement with $`K_t \star g` for
+  $`t > 0`, pointwise and as functions, and {forward}`TauCeti.heatCauchyPotential_eq_integral`: the
+  same as $`\int K_t(x - y) g(y) \, dy`.
+* {forward}`TauCeti.heatCauchyPotential_cos_inner`: the heat flow of a cosine plane wave,
+  $`\exp(-t \|\xi\|^2) \cos \langle \xi, \cdot \rangle`.
+* {forward}`TauCeti.norm_heatCauchyPotential_le`: the maximum principle $`\|u\| \le \sup \|g\|`.
+* {forward}`TauCeti.holderWith_heatCauchyPotential`: the parabolic Hölder estimate.
+* {forward}`HolderWith.heatCauchyPotential`: the spatial Hölder estimate of each time slice.
+* {forward}`TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le`: the temporal Hölder
+  estimate.
+* {forward}`TauCeti.norm_heatCauchyPotential_sub_le`: the rate of attainment of the initial datum.
+* {forward}`TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le_of_holderWith_fderiv`: the
+  temporal $`(1 + \alpha)/2`-Hölder estimate for data with an $`\alpha`-Hölder derivative.
+* {forward}`TauCeti.heatCauchyPotential_add`, {forward}`TauCeti.heatCauchyPotential_smul`: linearity
+  in the datum, and {forward}`TauCeti.heatCauchyPotential_comp_continuousLinearEquiv`: equivariance
+  under continuous linear equivalences of the values.
+* {forward}`TauCeti.continuous_heatCauchyPotential`: joint continuity in time and space for bounded
   continuous data.
-* `TauCeti.hasFDerivAt_heatCauchyPotential`, `TauCeti.fderiv_heatCauchyPotential`: the spatial
-  derivative is the Cauchy potential of the derivative.
-* `TauCeti.laplacian_heatCauchyPotential`: the Laplacian is the Cauchy potential of the Laplacian.
-* `TauCeti.hasDerivAt_heatCauchyPotential`: **the heat equation** `∂ₜu = Δu` for `t > 0`, and
-  `TauCeti.hasDerivAt_heatCauchyPotential_of_ae_norm_le`, its form for essentially
-  bounded data.
-* `TauCeti.hasDerivWithinAt_heatCauchyPotential`: the time derivative within `[0, ∞)`, including
-  the one-sided derivative at the initial time, which is `Δg` when `F` is complete.
-* `TauCeti.exists_norm_iteratedFDeriv_heatCauchyPotential_le`: for `β`-Hölder data with constant
-  `H`, the derivatives of order `m ≥ 1` of `u(τ)` are `O(H τ^((β - m) / 2))`.
-* `TauCeti.exists_norm_laplacian_heatCauchyPotential_le`: for Hölder data, the Laplacian at
-  time `t > 0`, hence the time derivative, is `O(H t^(α/2 - 1))`.
-* `TauCeti.exists_norm_heatCauchyPotential_sub_heatCauchyPotential_le_mul`: for Hölder data, the
-  potential is Lipschitz in time away from `t = 0`, with constant `O(|t|^(α/2 - 1))`.
-* `TauCeti.contDiff_heatCauchyPotential`: for essentially bounded data, every time slice `u(τ)`,
-  `τ > 0`, is smooth.
-* `TauCeti.exists_holderWith_iteratedFDeriv_two_heatCauchyPotential`: for `β`-Hölder data, the
-  Hessian of `u(τ)` is `α`-Hölder with constant `O(H τ^((β - 2 - α) / 2))`, for `α ≤ 1`.
+* {forward}`TauCeti.hasFDerivAt_heatCauchyPotential`, {forward}`TauCeti.fderiv_heatCauchyPotential`:
+  the spatial derivative is the Cauchy potential of the derivative.
+* {forward}`TauCeti.laplacian_heatCauchyPotential`: the Laplacian is the Cauchy potential of the
+  Laplacian.
+* {forward}`TauCeti.hasDerivAt_heatCauchyPotential`: *the heat equation* $`\partial_t u = \Delta u`
+  for $`t > 0`, and {forward}`TauCeti.hasDerivAt_heatCauchyPotential_of_ae_norm_le`, its form for
+  essentially bounded data.
+* {forward}`TauCeti.hasDerivWithinAt_heatCauchyPotential`: the time derivative within
+  $`[0, \infty)`, including the one-sided derivative at the initial time, which is $`\Delta g` when
+  $`F` is complete.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatCauchyPotential_le`: for $`\beta`-Hölder data
+  with constant $`H`, the derivatives of order $`m \ge 1` of $`u(\tau)` are
+  $`O(H \tau^{(\beta - m) / 2})`.
+* {forward}`TauCeti.exists_norm_laplacian_heatCauchyPotential_le`: for Hölder data, the Laplacian at
+  time $`t > 0`, hence the time derivative, is $`O(H t^{\alpha/2 - 1})`.
+* {forward}`TauCeti.exists_norm_heatCauchyPotential_sub_heatCauchyPotential_le_mul`: for Hölder
+  data, the potential is Lipschitz in time away from $`t = 0`, with constant
+  $`O(|t|^{\alpha/2 - 1})`.
+* {forward}`TauCeti.contDiff_heatCauchyPotential`: for essentially bounded data, every time slice
+  $`u(\tau)`, $`\tau > 0`, is smooth.
+* {forward}`TauCeti.exists_holderWith_iteratedFDeriv_two_heatCauchyPotential`: for $`\beta`-Hölder
+  data, the Hessian of $`u(\tau)` is $`\alpha`-Hölder with constant
+  $`O(H \tau^{(\beta - 2 - \alpha) / 2})`, for $`\alpha \le 1`.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1 (the Cauchy problem
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1 (the Cauchy problem
   for the heat equation).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4
   (the heat equation in parabolic Hölder spaces).
 -/
 
@@ -119,12 +133,13 @@ open scoped Convolution NNReal RealInnerProductSpace
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **Cauchy heat potential** of `g`, `u(t, x) = ∫ K_1(y) g(x - √t • y) dy`. For `t > 0` it is
-the heat convolution `(K_t ⋆ g)(x)` (`TauCeti.heatCauchyPotential_eq_convolution`), which for
-suitable data is the classical solution of the heat equation with initial datum `g`
-(`TauCeti.hasDerivAt_heatCauchyPotential`). When `F` is complete it is `g(x)` for `t ≤ 0`
-(`TauCeti.heatCauchyPotential_of_nonpos`). If the translates of `g` are not integrable against
-`K_1`, the integral takes the junk value `0`. -/
+/-- The *Cauchy heat potential* of {lean}`g`,
+$`u(t, x) = \int K_1(y) g(x - \sqrt{t} \cdot y) \, dy`. For $`t > 0` it is the heat convolution
+$`(K_t \star g)(x)` ({forward}`TauCeti.heatCauchyPotential_eq_convolution`), which for suitable data
+is the classical solution of the heat equation with initial datum {lean}`g`
+({forward}`TauCeti.hasDerivAt_heatCauchyPotential`). When {lean}`F` is complete it is $`g(x)` for
+$`t \le 0` ({forward}`TauCeti.heatCauchyPotential_of_nonpos`). If the translates of {lean}`g` are
+not integrable against $`K_1`, the integral takes the junk value $`0`. -/
 def heatCauchyPotential (g : E → F) (t : ℝ) (x : E) : F :=
   ∫ y, heatKernel 1 y • g (x - √t • y)
 
@@ -133,14 +148,14 @@ theorem heatCauchyPotential_def (g : E → F) (t : ℝ) (x : E) :
     heatCauchyPotential g t x = ∫ y, heatKernel 1 y • g (x - √t • y) :=
   (rfl)
 
-/-- If `F` is not complete, the Cauchy heat potential vanishes, by the junk value of the Bochner
-integral. -/
+/-- If {lean}`F` is not complete, the Cauchy heat potential vanishes, by the junk value of the
+Bochner integral. -/
 theorem heatCauchyPotential_eq_zero_of_not_completeSpace (hF : ¬CompleteSpace F) (g : E → F)
     (t : ℝ) :
     heatCauchyPotential g t = 0 :=
   funext fun x => by rw [heatCauchyPotential_def]; exact integral_of_not_completeSpace hF
 
-/-- **The initial datum.** For `t ≤ 0` the Cauchy heat potential of `g` is `g`. -/
+/-- *The initial datum.* For $`t \le 0` the Cauchy heat potential of {lean}`g` is {lean}`g`. -/
 theorem heatCauchyPotential_of_nonpos [CompleteSpace F] (g : E → F) {t : ℝ} (ht : t ≤ 0)
     (x : E) :
     heatCauchyPotential g t x = g x := by
@@ -148,12 +163,12 @@ theorem heatCauchyPotential_of_nonpos [CompleteSpace F] (g : E → F) {t : ℝ} 
   simp only [zero_smul, sub_zero]
   rw [integral_smul_const, integral_heatKernel one_pos, one_smul]
 
-/-- **The initial datum.** At time zero the Cauchy heat potential of `g` is `g`. -/
+/-- *The initial datum.* At time zero the Cauchy heat potential of {lean}`g` is {lean}`g`. -/
 @[simp]
 theorem heatCauchyPotential_zero [CompleteSpace F] (g : E → F) : heatCauchyPotential g 0 = g :=
   funext <| heatCauchyPotential_of_nonpos g le_rfl
 
-/-- For `t > 0` the Cauchy heat potential is the heat convolution `K_t ⋆ g`. -/
+/-- For $`t > 0` the Cauchy heat potential is the heat convolution $`K_t \star g`. -/
 theorem heatCauchyPotential_eq_convolution (g : E → F) {t : ℝ} (ht : 0 < t) (x : E) :
     heatCauchyPotential g t x = (heatKernel t ⋆ g) x := by
   have hst : 0 < √t := sqrt_pos.2 ht
@@ -166,21 +181,21 @@ theorem heatCauchyPotential_eq_convolution (g : E → F) {t : ℝ} (ht : 0 < t) 
   rw [integral_smul, hsub, smul_smul, ← mul_pow, inv_mul_cancel₀ hst.ne', one_pow, one_smul,
     heatCauchyPotential_def]
 
-/-- For `t > 0` the time slice `u(t, ·)` of the Cauchy heat potential is the heat convolution
-`K_t ⋆ g`, as a function. -/
+/-- For $`t > 0` the time slice $`u(t, \cdot)` of the Cauchy heat potential is the heat convolution
+$`K_t \star g`, as a function. -/
 theorem heatCauchyPotential_eq_convolution_fun (g : E → F) {t : ℝ} (ht : 0 < t) :
     heatCauchyPotential g t = heatKernel t ⋆ g :=
   funext <| heatCauchyPotential_eq_convolution g ht
 
-/-- For `t > 0` the Cauchy heat potential is the Gauss–Weierstrass integral
-`∫ K_t(x - y) g(y) dy`. -/
+/-- For $`t > 0` the Cauchy heat potential is the Gauss–Weierstrass integral
+$`\int K_t(x - y) g(y) \, dy`. -/
 theorem heatCauchyPotential_eq_integral (g : E → F) {t : ℝ} (ht : 0 < t) (x : E) :
     heatCauchyPotential g t x = ∫ y, heatKernel t (x - y) • g y := by
   rw [heatCauchyPotential_eq_convolution g ht, convolution_eq_swap]
   simp only [ContinuousLinearMap.lsmul_apply]
 
-/-- **The heat flow of a cosine plane wave.** For `t ≥ 0`, the Cauchy heat potential of
-`cos ⟪ξ, ·⟫` is `exp (-t ‖ξ‖²) cos ⟪ξ, ·⟫`. -/
+/-- *The heat flow of a cosine plane wave.* For $`t \ge 0`, the Cauchy heat potential of
+$`\cos \langle \xi, \cdot \rangle` is $`\exp(-t \|\xi\|^2) \cos \langle \xi, \cdot \rangle`. -/
 theorem heatCauchyPotential_cos_inner (ξ : E) {t : ℝ} (ht : 0 ≤ t) (x : E) :
     heatCauchyPotential (fun y ↦ cos ⟪ξ, y⟫) t x = exp (-(t * ‖ξ‖ ^ 2)) * cos ⟪ξ, x⟫ := by
   rcases ht.eq_or_lt with rfl | ht
@@ -188,8 +203,8 @@ theorem heatCauchyPotential_cos_inner (ξ : E) {t : ℝ} (ht : 0 ≤ t) (x : E) 
     simp
   · rw [heatCauchyPotential_eq_convolution _ ht, heatKernel_convolution_cos_inner ht]
 
-/-- **The maximum principle.** If `‖g‖ ≤ M` everywhere, then `‖u(t, x)‖ ≤ M` for the Cauchy heat
-potential `u` of `g`, at every time `t` and point `x`. -/
+/-- *The maximum principle.* If $`\|g\| \le M` everywhere, then $`\|u(t, x)\| \le M` for the Cauchy
+heat potential $`u` of {lean}`g`, at every time {lean}`t` and point {lean}`x`. -/
 theorem norm_heatCauchyPotential_le {g : E → F} {M : ℝ} (hM : ∀ y, ‖g y‖ ≤ M) (t : ℝ) (x : E) :
     ‖heatCauchyPotential g t x‖ ≤ M := by
   -- `u(t, x)` is the heat convolution at time one and position zero of `z ↦ g (x + √t • z)`.
@@ -200,8 +215,8 @@ theorem norm_heatCauchyPotential_le {g : E → F} {M : ℝ} (hM : ∀ y, ‖g y�
 
 variable {g : E → F} {H α : ℝ≥0}
 
-/-- A Hölder function grows at most like `‖y‖^α` along each line through `x`, so its translates
-are integrable against `K_1`. -/
+/-- A Hölder function grows at most like $`\|y\|^{\alpha}` along each line through {lean}`x`, so its
+translates are integrable against $`K_1`. -/
 theorem integrable_heatKernel_one_smul_sub_smul (hg : HolderWith H α g) (hgc : Continuous g)
     (x : E) (c : ℝ) :
     Integrable fun y : E => heatKernel 1 y • g (x - c • y) := by
@@ -223,7 +238,7 @@ theorem integrable_heatKernel_one_smul_sub_smul (hg : HolderWith H α g) (hgc : 
     _ = heatKernel 1 y * ‖g x‖ + H * |c| ^ (α : ℝ) * (‖y‖ ^ (α : ℝ) * heatKernel 1 y) := by ring
 
 /-- The difference of two values of the Cauchy potential is bounded by integrating a pointwise
-bound `A + B ‖y‖^α` on the difference of the integrands against `K_1`. -/
+bound $`A + B \|y\|^{\alpha}` on the difference of the integrands against $`K_1`. -/
 private theorem norm_heatCauchyPotential_sub_le_of_le (hg : HolderWith H α g)
     (hgc : Continuous g) {t s : ℝ} {x x' : E} {A B : ℝ}
     (hAB : ∀ y, ‖g (x - √t • y) - g (x' - √s • y)‖ ≤ A + B * ‖y‖ ^ (α : ℝ)) :
@@ -248,8 +263,8 @@ private theorem norm_heatCauchyPotential_sub_le_of_le (hg : HolderWith H α g)
           coe_heatKernelMoment]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedSpace ℝ F] in
-/-- The pointwise Hölder bound on the integrand of the Cauchy potential: the arguments of `g`
-differ by `(x - x') - (√t - √s) • y`. -/
+/-- The pointwise Hölder bound on the integrand of the Cauchy potential: the arguments of {lean}`g`
+differ by $`(x - x') - (\sqrt{t} - \sqrt{s}) \cdot y`. -/
 private theorem norm_sub_le_of_holderWith (hg : HolderWith H α g) (t s : ℝ) (x x' y : E) :
     ‖g (x - √t • y) - g (x' - √s • y)‖ ≤ H * ‖(x - x') - (√t - √s) • y‖ ^ (α : ℝ) := by
   have h := hg.dist_le (x - √t • y) (x' - √s • y)
@@ -258,11 +273,12 @@ private theorem norm_sub_le_of_holderWith (hg : HolderWith H α g) (t s : ℝ) (
     abel
   rwa [dist_eq_norm, dist_eq_norm, ← hxy] at h
 
-/-- **The parabolic Hölder estimate of the Cauchy heat potential.** If `g` is continuous and
-`α`-Hölder with constant `H`, its Cauchy potential is `α`-Hölder on parabolic space-time, whose
-distance is `‖x - x'‖ + √|t - s|`, with constant `H (1 + M_α)`. Here
-`M_α = ∫ ‖y‖^α K_1(y) dy` is `TauCeti.heatKernelMoment`, which depends only on `α` and the
-dimension. Continuity is automatic when `α > 0` (`HolderWith.continuous`). -/
+/-- *The parabolic Hölder estimate of the Cauchy heat potential.* If {lean}`g` is continuous and
+{lean}`α`-Hölder with constant {lean}`H`, its Cauchy potential is {lean}`α`-Hölder on parabolic
+space-time, whose distance is $`\|x - x'\| + \sqrt{|}t - s|`, with constant $`H (1 + M_{\alpha})`.
+Here $`M_{\alpha} = \int \|y\|^{\alpha} K_1(y) \, dy` is {name}`TauCeti.heatKernelMoment`, which
+depends only on {lean}`α` and the dimension. Continuity is automatic when $`\alpha > 0`
+({name}`HolderWith.continuous`). -/
 theorem holderWith_heatCauchyPotential (hg : HolderWith H α g) (hgc : Continuous g) :
     HolderWith (H * (1 + heatKernelMoment E α)) α
       fun p : ParabolicSpaceTime E => heatCauchyPotential g p.time p.space := by
@@ -303,9 +319,9 @@ theorem holderWith_heatCauchyPotential (hg : HolderWith H α g) (hgc : Continuou
   push_cast
   ring
 
-/-- **The spatial Hölder estimate of the Cauchy heat potential.** If `g` is continuous and
-`α`-Hölder with constant `H`, then so is every time slice of its Cauchy potential, with the same
-constant. -/
+/-- *The spatial Hölder estimate of the Cauchy heat potential.* If {lean}`g` is continuous and
+{lean}`α`-Hölder with constant {lean}`H`, then so is every time slice of its Cauchy potential, with
+the same constant. -/
 theorem _root_.HolderWith.heatCauchyPotential (hg : HolderWith H α g) (hgc : Continuous g)
     (t : ℝ) : HolderWith H α (heatCauchyPotential g t) := by
   rw [← holderOnWith_univ]
@@ -315,10 +331,10 @@ theorem _root_.HolderWith.heatCauchyPotential (hg : HolderWith H α g) (hgc : Co
     (by rw [zero_mul, add_zero])
   simpa using norm_sub_le_of_holderWith hg t t x x' y
 
-/-- **The temporal Hölder estimate of the Cauchy heat potential.** If `g` is continuous and
-`α`-Hölder with constant `H`, its Cauchy potential `u` satisfies
-`‖u(t, x) - u(s, x)‖ ≤ H M_α |t - s|^(α/2)`, where `M_α = ∫ ‖y‖^α K_1(y) dy` is
-`TauCeti.heatKernelMoment`. -/
+/-- *The temporal Hölder estimate of the Cauchy heat potential.* If {lean}`g` is continuous and
+{lean}`α`-Hölder with constant {lean}`H`, its Cauchy potential $`u` satisfies
+$`\|u(t, x) - u(s, x)\| \le H M_{\alpha} |t - s|^{\alpha/2}`, where
+$`M_{\alpha} = \int \|y\|^{\alpha} K_1(y) \, dy` is {name}`TauCeti.heatKernelMoment`. -/
 theorem norm_heatCauchyPotential_sub_heatCauchyPotential_le (hg : HolderWith H α g)
     (hgc : Continuous g) (t s : ℝ) (x : E) :
     ‖heatCauchyPotential g t x - heatCauchyPotential g s x‖ ≤
@@ -332,9 +348,10 @@ theorem norm_heatCauchyPotential_sub_heatCauchyPotential_le (hg : HolderWith H �
   gcongr
   exact abs_sqrt_sub_sqrt_le t s
 
-/-- **Attainment of the initial datum at a rate.** If `g` is continuous and `α`-Hölder with
-constant `H`, its Cauchy potential `u` satisfies `‖u(t, x) - g(x)‖ ≤ H M_α t^(α/2)` for `t ≥ 0`,
-where `M_α = ∫ ‖y‖^α K_1(y) dy` is `TauCeti.heatKernelMoment`. -/
+/-- *Attainment of the initial datum at a rate.* If {lean}`g` is continuous and {lean}`α`-Hölder
+with constant {lean}`H`, its Cauchy potential $`u` satisfies
+$`\|u(t, x) - g(x)\| \le H M_{\alpha} t^{\alpha/2}` for $`t \ge 0`, where
+$`M_{\alpha} = \int \|y\|^{\alpha} K_1(y) \, dy` is {name}`TauCeti.heatKernelMoment`. -/
 theorem norm_heatCauchyPotential_sub_le [CompleteSpace F] (hg : HolderWith H α g)
     (hgc : Continuous g) {t : ℝ} (ht : 0 ≤ t) (x : E) :
     ‖heatCauchyPotential g t x - g x‖ ≤ H * heatKernelMoment E α * t ^ ((α : ℝ) / 2) := by
@@ -344,7 +361,7 @@ theorem norm_heatCauchyPotential_sub_le [CompleteSpace F] (hg : HolderWith H α 
 
 variable {M M₀ M₁ M₂ : ℝ}
 
-/-- The translates of a bounded continuous function are integrable against `K_1`. -/
+/-- The translates of a bounded continuous function are integrable against $`K_1`. -/
 theorem integrable_heatKernel_one_smul_sub_smul_of_norm_le (hgc : Continuous g)
     (hM : ∀ y, ‖g y‖ ≤ M) (x : E) (c : ℝ) :
     Integrable fun y : E => heatKernel 1 y • g (x - c • y) := by
@@ -371,8 +388,8 @@ theorem heatCauchyPotential_smul (c : ℝ) (g : E → F) (t : ℝ) (x : E) :
   exact integral_smul c _
 
 /-- The Cauchy heat potential commutes with continuous linear equivalences of the values:
-`L ∘ g` has Cauchy potential `L u`. No integrability is needed: a continuous linear equivalence
-commutes with the Bochner integral. -/
+$`L \circ g` has Cauchy potential $`L u`. No integrability is needed: a continuous linear
+equivalence commutes with the Bochner integral. -/
 theorem heatCauchyPotential_comp_continuousLinearEquiv {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (L : F ≃L[ℝ] G) (g : E → F) (t : ℝ) (x : E) :
     heatCauchyPotential (L ∘ g) t x = L (heatCauchyPotential g t x) := by
@@ -380,7 +397,7 @@ theorem heatCauchyPotential_comp_continuousLinearEquiv {G : Type*} [NormedAddCom
     ContinuousLinearEquiv.integral_comp_comm]
 
 /-- The Cauchy heat potential of a bounded continuous function is jointly continuous in time and
-space, including across `t = 0`. -/
+space, including across $`t = 0`. -/
 theorem continuous_heatCauchyPotential (hgc : Continuous g) (hM : ∀ y, ‖g y‖ ≤ M) :
     Continuous fun z : ℝ × E => heatCauchyPotential g z.1 z.2 := by
   refine continuous_of_dominated (bound := fun y => heatKernel 1 y * M)
@@ -392,8 +409,9 @@ theorem continuous_heatCauchyPotential (hgc : Continuous g) (hM : ∀ y, ‖g y�
   rw [norm_smul, norm_of_nonneg (heatKernel_pos one_pos y).le]
   exact mul_le_mul_of_nonneg_left (hM _) (heatKernel_pos one_pos y).le
 
-/-- **Spatial derivative of the Cauchy heat potential.** If `g` has a continuous bounded derivative
-`g'`, then the spatial derivative of its Cauchy potential is the Cauchy potential of `g'`. -/
+/-- *Spatial derivative of the Cauchy heat potential.* If {lean}`g` has a continuous bounded
+derivative {lean}`g'`, then the spatial derivative of its Cauchy potential is the Cauchy potential
+of {lean}`g'`. -/
 theorem hasFDerivAt_heatCauchyPotential {g' : E → E →L[ℝ] F} (hg : ∀ y, HasFDerivAt g (g' y) y)
     (hg' : Continuous g') (hM : ∀ y, ‖g' y‖ ≤ M) (t : ℝ) (x : E) :
     HasFDerivAt (heatCauchyPotential g t) (heatCauchyPotential g' t x) x := by
@@ -419,7 +437,7 @@ theorem hasFDerivAt_heatCauchyPotential {g' : E → E →L[ℝ] F} (hg : ∀ y, 
   rw [norm_smul, norm_of_nonneg (heatKernel_pos one_pos y).le]
   exact mul_le_mul_of_nonneg_left (hM _) (heatKernel_pos one_pos y).le
 
-/-- The spatial derivative of the Cauchy potential of a `C¹` function with bounded derivative is
+/-- The spatial derivative of the Cauchy potential of a $`C^1` function with bounded derivative is
 the Cauchy potential of its derivative. -/
 theorem fderiv_heatCauchyPotential (hg : ContDiff ℝ 1 g) (hM : ∀ y, ‖fderiv ℝ g y‖ ≤ M) (t : ℝ) :
     fderiv ℝ (heatCauchyPotential g t) = heatCauchyPotential (fderiv ℝ g) t :=
@@ -427,7 +445,7 @@ theorem fderiv_heatCauchyPotential (hg : ContDiff ℝ 1 g) (hM : ∀ y, ‖fderi
     (fun y => (hg.differentiable one_ne_zero y).hasFDerivAt) (hg.continuous_fderiv one_ne_zero) hM t
     x).fderiv
 
-/-- **The Laplacian of the Cauchy heat potential.** For a `C²` function with bounded first and
+/-- *The Laplacian of the Cauchy heat potential.* For a $`C^2` function with bounded first and
 second derivatives, the Laplacian of each time slice of the Cauchy potential is the Cauchy
 potential of the Laplacian. -/
 theorem laplacian_heatCauchyPotential (hg : ContDiff ℝ 2 g)
@@ -447,9 +465,10 @@ theorem laplacian_heatCauchyPotential (hg : ContDiff ℝ 2 g)
         x _)]
   simp only [map_smul, laplacian_eq_traceL]
 
-/-- **The heat equation for rough data.** For `g` essentially bounded and `t > 0`, the time
+/-- *The heat equation for rough data.* For {lean}`g` essentially bounded and $`t > 0`, the time
 derivative of the Cauchy potential is the Laplacian of its time slice,
-`∂ₜu(t, x) = Δ (u(t, ·)) x`. No regularity of the datum is needed at positive times. -/
+$`\partial_t u(t, x) = \Delta (u(t, \cdot))(x)`. No regularity of the datum is needed at positive
+times. -/
 theorem hasDerivAt_heatCauchyPotential_of_ae_norm_le
     (hM : ∀ᵐ y, ‖g y‖ ≤ M) {t : ℝ} (ht : 0 < t) (x : E) :
     HasDerivAt (fun s => heatCauchyPotential g s x) (Δ (heatCauchyPotential g t) x) t := by
@@ -460,10 +479,10 @@ theorem hasDerivAt_heatCauchyPotential_of_ae_norm_le
   exact h.congr_of_eventuallyEq (Filter.eventually_of_mem (Ioi_mem_nhds ht)
     fun s hs => heatCauchyPotential_eq_convolution g hs x)
 
-/-- **The Cauchy heat potential solves the heat equation.** For a bounded `C²` function with
-bounded first and second derivatives and `t > 0`, the time derivative of the Cauchy potential is
+/-- *The Cauchy heat potential solves the heat equation.* For a bounded $`C^2` function with
+bounded first and second derivatives and $`t > 0`, the time derivative of the Cauchy potential is
 the Cauchy potential of the Laplacian, which is also its spatial Laplacian
-(`TauCeti.laplacian_heatCauchyPotential`). -/
+({name}`TauCeti.laplacian_heatCauchyPotential`). -/
 theorem hasDerivAt_heatCauchyPotential (hg : ContDiff ℝ 2 g)
     (h₀ : ∀ y, ‖g y‖ ≤ M₀) (h₁ : ∀ y, ‖fderiv ℝ g y‖ ≤ M₁)
     (h₂ : ∀ y, ‖fderiv ℝ (fderiv ℝ g) y‖ ≤ M₂) {t : ℝ} (ht : 0 < t) (x : E) :
@@ -472,10 +491,11 @@ theorem hasDerivAt_heatCauchyPotential (hg : ContDiff ℝ 2 g)
     (ae_of_all _ h₀) ht x
   rwa [laplacian_heatCauchyPotential hg h₁ h₂] at h
 
-/-- **The heat equation up to the initial time.** For a bounded `C²` function with bounded first
-and second derivatives, the Cauchy potential has time derivative `heatCauchyPotential (Δ g) t x`
-within `[0, ∞)` at every `t ≥ 0`. At `t = 0` this is the one-sided derivative `Δ g x` when `F` is
-complete; for incomplete `F` the potential, and so its derivative, is `0`. -/
+/-- *The heat equation up to the initial time.* For a bounded $`C^2` function with bounded first and
+second derivatives, the Cauchy potential has time derivative {lean}`heatCauchyPotential (Δ g) t x`
+within $`[0, \infty)` at every $`t \ge 0`. At $`t = 0` this is the one-sided derivative
+{lean}`Δ g x` when {lean}`F` is complete; for incomplete {lean}`F` the potential, and so its
+derivative, is $`0`. -/
 theorem hasDerivWithinAt_heatCauchyPotential (hg : ContDiff ℝ 2 g)
     (h₀ : ∀ y, ‖g y‖ ≤ M₀) (h₁ : ∀ y, ‖fderiv ℝ g y‖ ≤ M₁)
     (h₂ : ∀ y, ‖fderiv ℝ (fderiv ℝ g) y‖ ≤ M₂) {t : ℝ} (ht : 0 ≤ t) (x : E) :
@@ -498,10 +518,10 @@ theorem hasDerivWithinAt_heatCauchyPotential (hg : ContDiff ℝ 2 g)
 
 /-! ### Derivative bounds and the time-Lipschitz bound away from the initial time -/
 
-/-- **Derivative bounds for the heat flow of a Hölder datum.** For an essentially bounded
-`β`-Hölder datum `g` with constant `H`, every spatial derivative of order `m ≥ 1` of
-`u(τ) = K_τ ⋆ g` satisfies `‖D^m u(τ)‖ ≤ C H τ^((β - m) / 2)`, with `C` depending only on `m`,
-`β` and the dimension. -/
+/-- *Derivative bounds for the heat flow of a Hölder datum.* For an essentially bounded
+{lean}`β`-Hölder datum $`g` with constant $`H`, every spatial derivative of order $`m \ge 1` of
+$`u(\tau) = K_\tau \star g` satisfies $`\|D^m u(\tau)\| \le C H \tau^{(\beta - m) / 2}`, with $`C`
+depending only on {lean}`m`, {lean}`β` and the dimension. -/
 theorem exists_norm_iteratedFDeriv_heatCauchyPotential_le (β : ℝ≥0) {m : ℕ} (hm : m ≠ 0) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H β g →
       ∀ {τ : ℝ}, 0 < τ → ∀ x,
@@ -512,12 +532,12 @@ theorem exists_norm_iteratedFDeriv_heatCauchyPotential_le (β : ℝ≥0) {m : �
   rw [heatCauchyPotential_eq_convolution_fun g hτ]
   exact hC hM hH hτ x
 
-/-- **The Laplacian of the Cauchy potential of Hölder data.** There is a constant `C ≥ 0`,
-depending only on `α` and the dimension, with the following property. If `g` is
-essentially bounded and `α`-Hölder with constant `H`, then for `t > 0`,
-`‖Δu(t, ·)(x)‖ ≤ C H t^(α/2 - 1)`. By the heat equation
-(`TauCeti.hasDerivAt_heatCauchyPotential_of_ae_norm_le`) this also bounds the time
-derivative. The bound on `g` does not enter the estimate. -/
+/-- *The Laplacian of the Cauchy potential of Hölder data.* There is a constant $`C \ge 0`,
+depending only on {lean}`α` and the dimension, with the following property. If $`g` is
+essentially bounded and {lean}`α`-Hölder with constant $`H`, then for $`t > 0`,
+$`\|\Delta u(t, \cdot)(x)\| \le C H t^{\alpha/2 - 1}`. By the heat equation
+({name}`TauCeti.hasDerivAt_heatCauchyPotential_of_ae_norm_le`) this also bounds the time
+derivative. The bound on $`g` does not enter the estimate. -/
 theorem exists_norm_laplacian_heatCauchyPotential_le :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) →
       HolderWith H α g → ∀ {t : ℝ}, 0 < t → ∀ x : E,
@@ -528,10 +548,10 @@ theorem exists_norm_laplacian_heatCauchyPotential_le :
   convert hC hM hH ht x using 3
   ring
 
-/-- **The time-Lipschitz bound of the Cauchy potential at positive times.** If `g` is essentially
-bounded, `0 ≤ β ≤ 1` and the norm of the Laplacian of `u(r, ·)` at `x` is at most `D r^(β - 1)`
-for every `r > 0`, then `‖u(b, x) - u(a, x)‖ ≤ 2 D |b - a| a^(β - 1)` for `0 < a` and
-`a / 2 ≤ b`. -/
+/-- *The time-Lipschitz bound of the Cauchy potential at positive times.* If {lean}`g` is
+essentially bounded, $`0 \le \beta \le 1` and the norm of the Laplacian of $`u(r, \cdot)` at
+{lean}`x` is at most $`D r^{\beta - 1}` for every $`r > 0`, then
+$`\|u(b, x) - u(a, x)\| \le 2 D |b - a| a^{\beta - 1}` for $`0 < a` and $`a / 2 \le b`. -/
 private theorem norm_heatCauchyPotential_sub_le_of_half_le {D β : ℝ} (hβ₀ : 0 ≤ β)
     (hβ₁ : β ≤ 1) (hM : ∀ᵐ y, ‖g y‖ ≤ M) {x : E}
     (hΔ : ∀ r, 0 < r → ‖Δ (heatCauchyPotential g r) x‖ ≤ D * r ^ (β - 1)) {a b : ℝ} (ha : 0 < a)
@@ -559,15 +579,15 @@ private theorem norm_heatCauchyPotential_sub_le_of_half_le {D β : ℝ} (hβ₀ 
     _ ≤ D * (|b - a| * (2 * a ^ (β - 1))) := by gcongr
     _ = 2 * D * (|b - a| * a ^ (β - 1)) := by ring
 
-/-- **The time-Lipschitz bound of the Cauchy potential.** For `α ≤ 2` there is a constant `C`,
-depending only on `α` and the dimension, with the following property. If `g` is bounded,
-continuous and `α`-Hölder with constant `H`, then for every `a ≠ 0` and every `b`,
-`‖u(b, x) - u(a, x)‖ ≤ C H |b - a| |a|^(α/2 - 1)`.
+/-- *The time-Lipschitz bound of the Cauchy potential.* For $`\alpha \le 2` there is a constant
+$`C`, depending only on {lean}`α` and the dimension, with the following property. If $`g` is
+bounded, continuous and {lean}`α`-Hölder with constant $`H`, then for every $`a \ne 0` and every
+$`b`, $`\|u(b, x) - u(a, x)\| \le C H |b - a| |a|^{\alpha/2 - 1}`.
 
-So the potential is Lipschitz in time near every `a ≠ 0`, with a constant that blows up at most
-like `|a|^(α/2 - 1)` as `a → 0`; the time derivative at positive times is `O(H t^(α/2 - 1))`
-(`TauCeti.exists_norm_laplacian_heatCauchyPotential_le`). The bound on `g` does not enter the
-estimate. -/
+So the potential is Lipschitz in time near every $`a \ne 0`, with a constant that blows up at most
+like $`|a|^{\alpha/2 - 1}` as $`a \to 0`; the time derivative at positive times is
+$`O(H t^{\alpha/2 - 1})` ({name}`TauCeti.exists_norm_laplacian_heatCauchyPotential_le`). The bound
+on $`g` does not enter the estimate. -/
 theorem exists_norm_heatCauchyPotential_sub_heatCauchyPotential_le_mul
     (hα : α ≤ 2) :
     ∃ C, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, HolderWith H α g → Continuous g →
@@ -631,12 +651,14 @@ theorem exists_norm_heatCauchyPotential_sub_heatCauchyPotential_le_mul
 
 /-! ### The temporal Hölder estimate for data with a Hölder derivative -/
 
-/-- **The temporal Hölder estimate of the Cauchy heat potential of `C^{1,α}` data.** If `g` is
-bounded and differentiable with an `α`-Hölder derivative of constant `H`, and `α ≤ 1`, its Cauchy
-potential `u` satisfies `‖u(t, x) - u(s, x)‖ ≤ H M_{1+α} |t - s|^((1 + α)/2)`, where
-`M_{1+α} = ∫ ‖y‖^(1+α) K_1(y) dy` is `TauCeti.heatKernelMoment`. The linear part of the increment
-of `g` integrates to zero against the even kernel `K_1`, which is what gains the exponent
-`(1 + α)/2` over the `α/2` of `TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le`. -/
+/-- *The temporal Hölder estimate of the Cauchy heat potential of $`C^{1,\alpha}` data.* If
+{lean}`g` is bounded and differentiable with an {lean}`α`-Hölder derivative of constant {lean}`H`,
+and $`\alpha \le 1`, its Cauchy potential $`u` satisfies
+$`\|u(t, x) - u(s, x)\| \le H M_{1+\alpha} |t - s|^{(1 + \alpha)/2}`, where
+$`M_{1+\alpha} = \int \|y\|^{1+\alpha} K_1(y) \, dy` is {name}`TauCeti.heatKernelMoment`. The linear
+part of the increment of {lean}`g` integrates to zero against the even kernel $`K_1`, which is what
+gains the exponent $`(1 + \alpha)/2` over the $`\alpha/2` of
+{name}`TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le`. -/
 theorem norm_heatCauchyPotential_sub_heatCauchyPotential_le_of_holderWith_fderiv
     {g' : E → E →L[ℝ] F} (hg : ∀ y, HasFDerivAt g (g' y) y) (hg' : HolderWith H α g')
     (hα : α ≤ 1) (hM : ∀ y, ‖g y‖ ≤ M) (t s : ℝ) (x : E) :
@@ -695,11 +717,12 @@ theorem norm_heatCauchyPotential_sub_heatCauchyPotential_le_of_holderWith_fderiv
 
 /-! ### Positive-time bounds for Hölder data
 
-At a positive time `τ` the heat flow of an essentially bounded `β`-Hölder datum is smooth, and its
-derivatives of order `m ≥ 1` are `O(τ^((β - m) / 2))`, as for the heat kernel against the weight
-`‖z‖^β` (`TauCeti.exists_norm_iteratedFDeriv_heatCauchyPotential_le` above).
-Interpolating the bounds of orders two and three at the parabolic scale `√τ` makes the Hessian
-`α`-Hölder with constant `O(τ^((β - 2 - α) / 2))`. -/
+At a positive time $`\tau` the heat flow of an essentially bounded $`\beta`-Hölder datum is smooth,
+and its derivatives of order $`m \ge 1` are $`O(\tau^{(\beta - m) / 2})`, as for the heat kernel
+against the weight $`\|z\|^{\beta}`
+({forward}`TauCeti.exists_norm_iteratedFDeriv_heatCauchyPotential_le` above). Interpolating the
+bounds of orders two and three at the parabolic scale $`\sqrt{\tau}` makes the Hessian
+$`\alpha`-Hölder with constant $`O(\tau^{(\beta - 2 - \alpha) / 2})`. -/
 
 section HolderData
 
@@ -711,10 +734,11 @@ theorem contDiff_heatCauchyPotential {g : E → F} {M : ℝ} (hM : ∀ᵐ y, ‖
   rw [heatCauchyPotential_eq_convolution_fun g hτ]
   exact contDiff_heatKernel_convolution hτ hM
 
-/-- **The Hessian of the heat flow of a Hölder datum is Hölder.** For an essentially bounded
-`β`-Hölder datum `g` with constant `H` and `α ≤ 1`, the second derivative of `u(τ) = K_τ ⋆ g`
-is `α`-Hölder in space with constant `C H τ^((β - 2 - α) / 2)`, with `C` depending only on `α`,
-`β` and the dimension. -/
+/-- *The Hessian of the heat flow of a Hölder datum is Hölder.* For an essentially bounded
+{lean}`β`-Hölder datum $`g` with constant $`H` and $`\alpha \le 1`, the second derivative of
+$`u(\tau) = K_\tau \star g` is {lean}`α`-Hölder in space with constant
+$`C H \tau^{(\beta - 2 - \alpha) / 2}`, with $`C` depending only on {lean}`α`, {lean}`β` and the
+dimension. -/
 theorem exists_holderWith_iteratedFDeriv_two_heatCauchyPotential (α β : ℝ≥0) (hα : α ≤ 1) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H β g →
       ∀ {τ : ℝ}, 0 < τ → HolderWith (C * H * τ ^ (((β : ℝ) - 2 - α) / 2)).toNNReal α

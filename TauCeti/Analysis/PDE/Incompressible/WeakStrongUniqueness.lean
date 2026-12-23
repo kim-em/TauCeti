@@ -16,65 +16,72 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak–strong uniqueness for the Navier–Stokes equations
 
-Let `E` have dimension `d ∈ {2, 3, 4}`, let `d < r ≤ ∞` and `2 / q + d / r = 1`, so that
-`L^q(a, b; Lʳ)` is a Prodi–Serrin class. Let `u` be a Leray–Hopf solution of the Navier–Stokes
-equations with viscosity `ν > 0`, force `f ∈ L¹(a, b; L²)` and initial value `u₀`, and let `v` be a
-weak solution with the same force and initial value `v₀` that lies in the Prodi–Serrin class. Then
+Let $`E` have dimension $`d \in \{2, 3, 4\}`, let $`d < r \le \infty` and $`2 / q + d / r = 1`, so
+that $`L^q(a, b; L^r)` is a Prodi–Serrin class. Let $`u` be a Leray–Hopf solution of the
+Navier–Stokes equations with viscosity $`\nu > 0`, force $`f \in L^1(a, b; L^2)` and initial value
+$`u_0`, and let $`v` be a weak solution with the same force and initial value $`v_0` that lies in
+the Prodi–Serrin class. Then
 
-`‖u(t) - v(t)‖₂² ≤ ‖u₀ - v₀‖₂² exp (C ν^{1 - q} ∫ₐᵗ ‖v‖_r^q)`
+$`\|u(t) - v(t)\|_2^2 \le \|u_0 - v_0\|_2^2 \exp\left(C \nu^{1 - q} \int_a^t \|v\|_r^q\right)`
 
-for almost every `t ∈ (a, b)`, with a constant `C` that depends only on `E`, `r` and `q`
-(`TauCeti.exists_ae_norm_sub_sq_le_mul_exp_of_memLp`). The same bound, with another constant,
-holds for `‖u(t) - v(t)‖₂² + ν ∫ₐᵗ ‖∇(u - v)‖₂²`
-(`TauCeti.exists_ae_norm_sub_sq_add_integral_le_mul_exp_of_memLp`). In particular a Leray–Hopf
-solution with the same data as a weak solution in the Prodi–Serrin class agrees with it at almost
-every time in `(a, b)` (`TauCeti.IsLerayHopfSolution.ae_eq_of_memLp`): weak–strong uniqueness. It
-suffices that
-on every `(a, b')` with `b' < b` the weak solution agrees almost everywhere with a function in
-`L^q(a, b'; Lʳ)` (`TauCeti.IsLerayHopfSolution.ae_eq_of_forall_lt_memLp`). A strong solution in
-dimension three lies in the class `(q, r) = (4, 6)`, so every Leray–Hopf solution with its data
-agrees with it at almost every time in `(a, b)`
-(`TauCeti.IsNavierStokesStrongSolution.ae_eq_of_isLerayHopfSolution`).
+for almost every $`t \in (a, b)`, with a constant $`C` that depends only on $`E`, $`r` and $`q`
+({forward}`TauCeti.exists_ae_norm_sub_sq_le_mul_exp_of_memLp`). The same bound, with another
+constant, holds for $`\|u(t) - v(t)\|_2^2 + \nu \int_a^t \|\nabla(u - v)\|_2^2`
+({forward}`TauCeti.exists_ae_norm_sub_sq_add_integral_le_mul_exp_of_memLp`). In particular a
+Leray–Hopf solution with the same data as a weak solution in the Prodi–Serrin class agrees with it
+at almost every time in $`(a, b)` ({forward}`TauCeti.IsLerayHopfSolution.ae_eq_of_memLp`):
+weak–strong uniqueness. It suffices that on every $`(a, b')` with $`b' < b` the weak solution agrees
+almost everywhere with a function in $`L^q(a, b'; L^r)`
+({forward}`TauCeti.IsLerayHopfSolution.ae_eq_of_forall_lt_memLp`). A strong solution in dimension
+three lies in the class $`(q, r) = (4, 6)`, so every Leray–Hopf solution with its data agrees with
+it at almost every time in $`(a, b)`
+({forward}`TauCeti.IsNavierStokesStrongSolution.ae_eq_of_isLerayHopfSolution`).
 
 ## Proof
 
-Write `z = u - v`. The weak solution `v` satisfies the energy equality
-(`TauCeti.IsNavierStokesWeakSolution.norm_sq_add_two_mul_integral_eq_of_memLp`) and `u` the energy
-inequality, and `‖z‖² = ‖u‖² - ‖v‖² - 2 ⟪z, v⟫`. The cross term `⟪z, v⟫` is where the classes of `u`
-and `v` meet: the time derivative of `z` is `-ν A z + B(v, v) - B(u, u)`, and the energy bounds
-control the convective term `B(u, u)` of the Leray–Hopf solution only in `L^{4/d}((H¹_σ)*)`, which
-in dimension three does not give `L²((H¹_σ)*)`. Paired with `v`, however, it is controlled through
-the `Lʳ` norm of `v`,
+Write $`z = u - v`. The weak solution $`v` satisfies the energy equality
+({name}`TauCeti.IsNavierStokesWeakSolution.norm_sq_add_two_mul_integral_eq_of_memLp`) and $`u` the
+energy inequality, and $`\|z\|^2 = \|u\|^2 - \|v\|^2 - 2 \langle z, v \rangle`. The cross term
+$`\langle z, v \rangle` is where the classes of $`u` and $`v` meet: the time derivative of $`z` is
+$`-\nu A z + B(v, v) - B(u, u)`, and the energy bounds control the convective term $`B(u, u)` of the
+Leray–Hopf solution only in $`L^{4/d}((H^1_{\sigma})^*)`, which in dimension three does not give
+$`L^2((H^1_{\sigma})^*)`. Paired with $`v`, however, it is controlled through the $`L^r` norm of
+$`v`,
 
-`|B(u, u) v| = |b(u, v, u)| ≤ C ‖v‖_r ‖u‖₂^{1 - d/r} ‖∇u‖₂^{1 + d/r}`,
+$`|B(u, u) v| = |b(u, v, u)| \le C \|v\|_r \|u\|_2^{1 - d/r} \|\nabla u\|_2^{1 + d/r}`,
 
-and the right side is integrable in time by Hölder's inequality, since `‖∇u‖₂^{1 + d/r}` lies in
-`L^{2/(1 + d/r)}` and `‖v‖_r` in its dual exponent `L^q`. The weak product rule in the Gelfand
-triple with a rough derivative (`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`),
-applied with the subspace of pairs `(φ, ψ) ∈ H¹_σ × Lʳ` that are the same field, gives the
-derivative of `⟪z, v⟫`; its initial value comes from the strong attainment of the initial values
-(`TauCeti.IsLerayHopfSolution.tendsto_norm_sub`). After the forces and the symmetric terms cancel,
+and the right side is integrable in time by Hölder's inequality, since $`\|\nabla u\|_2^{1 + d/r}`
+lies in $`L^{2/(1 + d/r)}` and $`\|v\|_r` in its dual exponent $`L^q`. The weak product rule in the
+Gelfand triple with a rough derivative
+({name}`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`), applied with the subspace of
+pairs $`(\varphi, \psi) \in H^1_{\sigma} \times L^r` that are the same field, gives the derivative
+of $`\langle z, v \rangle`; its initial value comes from the strong attainment of the initial values
+({name}`TauCeti.IsLerayHopfSolution.tendsto_norm_sub`). After the forces and the symmetric terms
+cancel,
 
-`‖z(t)‖² ≤ ‖u₀ - v₀‖² + ∫ₐᵗ (-2ν ‖∇z‖² - 2 b(z, v, z))`,
+$`\|z(t)\|^2 \le \|u_0 - v_0\|^2 + \int_a^t \left(-2\nu \|\nabla z\|^2 - 2 b(z, v, z)\right)`,
 
 and the absorbed Prodi–Serrin bound
-(`TauCeti.SolenoidalW1p.exists_norm_convectiveFormL_apply_le_add`)
-`|b(z, v, z)| ≤ ν ‖∇z‖² + C ν^{1-q} ‖v‖_r^q ‖z‖²` and Grönwall's inequality
-(`TauCeti.le_mul_exp_integral_of_le_add_integral_mul`) finish the proof. Absorbing with `ν / 2` in
-place of `ν` keeps `ν ∫ₐᵗ ‖∇z‖²` on the left, and Grönwall's inequality for
-`‖z(t)‖² + ν ∫ₐᵗ ‖∇z‖²` gives the bound with dissipation.
+({name}`TauCeti.SolenoidalW1p.exists_norm_convectiveFormL_apply_le_add`)
+$`|b(z, v, z)| \le \nu \|\nabla z\|^2 + C \nu^{1-q} \|v\|_r^q \|z\|^2` and Grönwall's inequality
+({name}`TauCeti.le_mul_exp_integral_of_le_add_integral_mul`) finish the proof. Absorbing with
+$`\nu / 2` in place of $`\nu` keeps $`\nu \int_a^t \|\nabla z\|^2` on the left, and Grönwall's
+inequality for $`\|z(t)\|^2 + \nu \int_a^t \|\nabla z\|^2` gives the bound with dissipation.
 
 ## References
 
-* G. Prodi, *Un teorema di unicità per le equazioni di Navier–Stokes*, Ann. Mat. Pura Appl. 48
+* G. Prodi, _Un teorema di unicità per le equazioni di Navier–Stokes_, Ann. Mat. Pura Appl. 48
   (1959), 173–182.
-* J. Serrin, *The initial value problem for the Navier–Stokes equations*, in Nonlinear Problems,
+* J. Serrin, _The initial value problem for the Navier–Stokes equations_, in Nonlinear Problems,
   University of Wisconsin Press, 1963, 69–98.
-* G. P. Galdi, *An introduction to the Navier–Stokes initial-boundary value problem*, in
+* G. P. Galdi, _An introduction to the Navier–Stokes initial-boundary value problem_, in
   Fundamental Directions in Mathematical Fluid Mechanics, Birkhäuser, 2000, 1–70: Theorem 4.2(i).
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
@@ -93,12 +100,13 @@ open scoped ENNReal NNReal InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-! ### Fields in `H¹_σ` that also lie in `Lʳ` -/
+/-! ### Fields in $`H^1_{\sigma}` that also lie in $`L^r` -/
 
 section SameField
 
 variable (E) in
-/-- The pairs of a field in `H¹_σ(E)` and a class in `Lʳ(E; E)` that are the same field. -/
+/-- The pairs of a field in $`H^1_{\sigma}(E)` and a class in $`L^r(E; E)` that are the same field.
+-/
 private def sameField (r : ℝ≥0∞) :
     Submodule ℝ (SolenoidalW1p E 2 (volume : Measure E) × Lp E r (volume : Measure E)) where
   carrier := {z | ⇑(toLpL E 2 volume z.1 : Lp E 2 (volume : Measure E)) =ᵐ[volume] ⇑z.2}
@@ -138,7 +146,7 @@ variable {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
   {u v : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
   {r : ℝ≥0∞} [Fact (1 ≤ r)] {q : ℝ≥0} {w : ℝ → Lp E r (volume : Measure E)}
 
-/-- The difference of two weak solutions is essentially bounded in time with values in `L²`. -/
+/-- The difference of two weak solutions is essentially bounded in time with values in $`L^2`. -/
 private theorem memLp_toLpL_sub_top (hu : IsNavierStokesWeakSolution ν f u₀ a b u)
     (hv : IsNavierStokesWeakSolution ν f v₀ a b v) :
     MemLp (fun t ↦ toLpL E 2 volume (u t) - toLpL E 2 volume (v t)) ∞
@@ -149,17 +157,19 @@ private theorem memLp_toLpL_sub_top (hu : IsNavierStokesWeakSolution ν f u₀ a
     (.of_forall fun t ↦ le_of_eq (by
       simp only [Pi.sub_apply, ← Submodule.coe_sub, Submodule.norm_coe]))
 
-/-- The time derivative of the cross term `⟪u - v, v⟫` at fields `U`, `V` and force `F`:
-`(-ν A (U - V) + B(V, V) - B(U, U)) V + (-ν A V - B(V, V)) (U - V) + ⟪ℙF, U - V⟫`. -/
+/-- The time derivative of the cross term $`\langle u - v, v \rangle` at fields {lean}`U`, {lean}`V`
+and force {lean}`F`:
+$`(-\nu A(U - V) + B(V, V) - B(U, U)) V + (-\nu A V - B(V, V)) (U - V) + \langle \mathbb{P}F, U - V \rangle`.
+-/
 private def crossDeriv (hd : finrank ℝ E ∈ Icc 2 4) (ν : ℝ)
     (U V : SolenoidalW1p E 2 (volume : Measure E)) (F : Lp E 2 (volume : Measure E)) : ℝ :=
   (-(ν • gradientForm volume) (U - V) + convectiveFormL hd V V + -convectiveFormL hd U U) V +
     ((-(ν • gradientForm volume) V - convectiveFormL hd V V) (U - V) +
       ⟪solenoidalProjection volume F, toLpL E 2 volume (U - V)⟫_ℝ)
 
-/-- **The derivative of the cross term.** For weak solutions `u` and `v` with the same force,
-`v` in the Prodi–Serrin class, the function `⟪u - v, v⟫` has the weak derivative
-`TauCeti.crossDeriv`, which is integrable on `(a, b)`. -/
+/-- *The derivative of the cross term.* For weak solutions {lean}`u` and {lean}`v` with the same
+force, {lean}`v` in the Prodi–Serrin class, the function $`\langle u - v, v \rangle` has the weak
+derivative {name}`TauCeti.crossDeriv`, which is integrable on $`(a, b)`. -/
 private theorem hasWeakLineDerivOn_inner_sub (hd : finrank ℝ E ∈ Icc 2 4)
     (hr : (finrank ℝ E : ℝ≥0∞) < r) (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1)
     (hu : IsNavierStokesWeakSolution ν f u₀ a b u) (hv : IsNavierStokesWeakSolution ν f v₀ a b v)
@@ -211,9 +221,10 @@ private theorem hasWeakLineDerivOn_inner_sub (hd : finrank ℝ E ∈ Icc 2 4)
       (hv.hasWeakLineDerivOn_gelfandDual hd hf) hzL hιz hv.memLp hd₁ hd₂ hg hw hκ hvw' hk,
     hkm.integrable_apply_add_of_le_mul hzL hιz hv.memLp hd₁ hd₂ hg hw hκ hvw' hk⟩
 
-/-- **The cross term from the initial values.** For a Leray–Hopf solution `u` and a weak solution
-`v` in the Prodi–Serrin class with the same force, for almost every `t ∈ (a, b)`,
-`⟪u t - v t, v t⟫ = ⟪u₀ - v₀, v₀⟫ + ∫ₐᵗ TauCeti.crossDeriv`. -/
+/-- *The cross term from the initial values.* For a Leray–Hopf solution {lean}`u` and a weak
+solution {lean}`v` in the Prodi–Serrin class with the same force, for almost every $`t \in (a, b)`,
+$`\langle u(t) - v(t), v(t) \rangle` equals $`\langle u_0 - v_0, v_0 \rangle` plus the integral over
+$`(a, t)` of {name}`TauCeti.crossDeriv`. -/
 private theorem ae_inner_sub_eq_add_integral (hd : finrank ℝ E ∈ Icc 2 4)
     (hr : (finrank ℝ E : ℝ≥0∞) < r) (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1)
     (hab : a < b) (hu : IsLerayHopfSolution ν f u₀ a b u)
@@ -256,11 +267,11 @@ private theorem ae_inner_sub_eq_add_integral (hd : finrank ℝ E ∈ Icc 2 4)
 /-! ### The energy estimate for the difference -/
 
 omit [Fact (1 ≤ r)] in
-/-- The pointwise estimate in the energy balance of `U - V`: the integrand
-`2 ⟪F, U⟫ - 2ν ‖∇U‖² - (2 ⟪F, V⟫ - 2ν ‖∇V‖²) - 2 TauCeti.crossDeriv` equals
-`-2ν ‖∇(U - V)‖² - 2 b(U - V, V, U - V)`. By an absorbed Prodi–Serrin bound
-`|b(z, V, z)| ≤ κ ‖∇z‖² + C ‖W‖^q ‖z‖²`, it is at most
-`2C ‖W‖^q ‖U - V‖² - 2(ν - κ) ‖∇(U - V)‖²`. -/
+/-- The pointwise estimate in the energy balance of $`U - V`: the integrand
+$`2 \langle F, U \rangle - 2\nu \|\nabla U\|^2 - (2 \langle F, V \rangle - 2\nu \|\nabla V\|^2)`
+minus twice {name}`TauCeti.crossDeriv` equals $`-2\nu \|\nabla(U - V)\|^2 - 2 b(U - V, V, U - V)`.
+By an absorbed Prodi–Serrin bound $`|b(z, V, z)| \le \kappa \|\nabla z\|^2 + C \|W\|^q \|z\|^2`, it
+is at most $`2C \|W\|^q \|U - V\|^2 - 2(\nu - \kappa) \|\nabla(U - V)\|^2`. -/
 private theorem two_mul_inner_sub_crossDeriv_le (hd : finrank ℝ E ∈ Icc 2 4) {κ C : ℝ}
     (hC : ∀ (z v : SolenoidalW1p E 2 (volume : Measure E)) (W : Lp E r (volume : Measure E)),
       ⇑(toLpL E 2 volume v : Lp E 2 (volume : Measure E)) =ᵐ[volume] ⇑W →
@@ -306,10 +317,10 @@ private theorem two_mul_inner_sub_crossDeriv_le (hd : finrank ℝ E ∈ Icc 2 4)
   rw [hF, hA, hX, hz, add_sub_cancel_right]
   linarith [neg_abs_le (convectiveFormL hd z V z)]
 
-/-- **The integrated pointwise estimate.** For weak solutions `u` and `v` with the same force, `v`
-in the Prodi–Serrin class, and `t ∈ (a, b)`: the integral over `(a, t)` of the estimate
-`TauCeti.two_mul_inner_sub_crossDeriv_le`, with the left side split into the terms of the energy
-balances of `u`, `v` and `⟪u - v, v⟫`. -/
+/-- *The integrated pointwise estimate.* For weak solutions {lean}`u` and {lean}`v` with the same
+force, {lean}`v` in the Prodi–Serrin class, and $`t \in (a, b)`: the integral over $`(a, t)` of the
+estimate {name}`TauCeti.two_mul_inner_sub_crossDeriv_le`, with the left side split into the terms of
+the energy balances of {lean}`u`, {lean}`v` and $`\langle u - v, v \rangle`. -/
 private theorem integral_two_mul_inner_sub_crossDeriv_le (hd : finrank ℝ E ∈ Icc 2 4)
     (hr : (finrank ℝ E : ℝ≥0∞) < r) (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) {κ C : ℝ}
     (hC : ∀ (z v : SolenoidalW1p E 2 (volume : Measure E)) (W : Lp E r (volume : Measure E)),
@@ -372,12 +383,12 @@ private theorem integral_two_mul_inner_sub_crossDeriv_le (hd : finrank ℝ E ∈
     with s hs
   exact two_mul_inner_sub_crossDeriv_le hd hC (u s) (v s) (f s) (w s) hs
 
-/-- **The energy inequality for the difference.** For a Leray–Hopf solution `u` and a weak solution
-`v` in the Prodi–Serrin class with the same force, for almost every `t ∈ (a, b)`,
-`‖u t - v t‖² + 2(ν - κ) ∫ₐᵗ ‖∇(u - v)‖² ≤ ‖u₀ - v₀‖² + ∫ₐᵗ 2C ‖w‖^q ‖u - v‖²`: the energy
-inequality of `u`, the energy equality of `v` and the identity for the cross term, combined with
-the integrated pointwise
-estimate `TauCeti.integral_two_mul_inner_sub_crossDeriv_le`. -/
+/-- *The energy inequality for the difference.* For a Leray–Hopf solution {lean}`u` and a weak
+solution {lean}`v` in the Prodi–Serrin class with the same force, for almost every $`t \in (a, b)`,
+$`\|u(t) - v(t)\|^2 + 2(\nu - \kappa) \int_a^t \|\nabla(u - v)\|^2 \le \|u_0 - v_0\|^2 + \int_a^t 2C \|w\|^q \|u - v\|^2`:
+the energy inequality of {lean}`u`, the energy equality of {lean}`v` and the identity for the cross
+term, combined with the integrated pointwise estimate
+{name}`TauCeti.integral_two_mul_inner_sub_crossDeriv_le`. -/
 private theorem ae_norm_sub_sq_add_dissipation_le_add_integral (hd : finrank ℝ E ∈ Icc 2 4)
     (hr : (finrank ℝ E : ℝ≥0∞) < r) (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) {κ C : ℝ}
     (hC : ∀ (z v : SolenoidalW1p E 2 (volume : Measure E)) (W : Lp E r (volume : Measure E)),
@@ -420,13 +431,14 @@ variable {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
   {u v : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
   {r : ℝ≥0∞} [Fact (1 ≤ r)] {q : ℝ≥0} {w : ℝ → Lp E r (volume : Measure E)}
 
-/-- **Weak–strong stability with dissipation.** In dimension `d ∈ {2, 3, 4}`, let `d < r ≤ ∞` and
-`2 / q + d / r = 1`. There is a constant `C ≥ 0`, depending only on `E`, `r` and `q`, such that the
-following holds. Let `u` be a Leray–Hopf solution and `v` a weak solution with viscosity `ν > 0`,
-the same force `f ∈ L¹(a, b; L²)` and initial values `u₀` and `v₀`, and let `v` agree almost
-everywhere on `(a, b)` with a function `w ∈ L^q(a, b; Lʳ)`. Then for almost every `t ∈ (a, b)`,
-`‖u t - v t‖² + ν ∫ₐᵗ ‖∇(u - v)‖² ≤ ‖u₀ - v₀‖² exp (C ν^{1-q} ∫ₐᵗ ‖w‖_r^q)`
-in `L²`. -/
+/-- *Weak–strong stability with dissipation.* In dimension $`d \in \{2, 3, 4\}`, let
+$`d < r \le \infty` and $`2 / q + d / r = 1`. There is a constant $`C \ge 0`, depending only on
+{lean}`E`, {lean}`r` and {lean}`q`, such that the following holds. Let $`u` be a Leray–Hopf solution
+and $`v` a weak solution with viscosity $`\nu > 0`, the same force $`f \in L^1(a, b; L^2)` and
+initial values $`u_0` and $`v_0`, and let $`v` agree almost everywhere on $`(a, b)` with a function
+$`w \in L^q(a, b; L^r)`. Then for almost every $`t \in (a, b)`,
+$`\|u(t) - v(t)\|^2 + \nu \int_a^t \|\nabla(u - v)\|^2 \le \|u_0 - v_0\|^2 \exp\left(C \nu^{1-q} \int_a^t \|w\|_r^q\right)`
+in $`L^2`. -/
 theorem exists_ae_norm_sub_sq_add_integral_le_mul_exp_of_memLp (hd : finrank ℝ E ∈ Icc 2 4)
     (hr : (finrank ℝ E : ℝ≥0∞) < r) (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
@@ -487,14 +499,14 @@ theorem exists_ae_norm_sub_sq_add_integral_le_mul_exp_of_memLp (hd : finrank ℝ
     hgr] with t h
   simpa only [intervalIntegral.integral_const_mul, hK] using h
 
-/-- **Weak–strong stability for the Navier–Stokes equations.** In dimension `d ∈ {2, 3, 4}`, let
-`d < r ≤ ∞` and `2 / q + d / r = 1`. There is a constant `C ≥ 0`, depending only on `E`, `r` and
-`q`, such that the following holds. Let `u` be a Leray–Hopf solution and `v` a weak solution with
-viscosity `ν > 0`, the same force `f ∈ L¹(a, b; L²)` and initial values `u₀` and `v₀`, and let `v`
-agree almost everywhere on `(a, b)` with a function `w ∈ L^q(a, b; Lʳ)`. Then for almost every
-`t ∈ (a, b)`,
-`‖u t - v t‖² ≤ ‖u₀ - v₀‖² exp (C ν^{1-q} ∫ₐᵗ ‖w‖_r^q)`
-in `L²`. -/
+/-- *Weak–strong stability for the Navier–Stokes equations.* In dimension $`d \in \{2, 3, 4\}`, let
+$`d < r \le \infty` and $`2 / q + d / r = 1`. There is a constant $`C \ge 0`, depending only on
+{lean}`E`, {lean}`r` and {lean}`q`, such that the following holds. Let $`u` be a Leray–Hopf solution
+and $`v` a weak solution with viscosity $`\nu > 0`, the same force $`f \in L^1(a, b; L^2)` and
+initial values $`u_0` and $`v_0`, and let $`v` agree almost everywhere on $`(a, b)` with a function
+$`w \in L^q(a, b; L^r)`. Then for almost every $`t \in (a, b)`,
+$`\|u(t) - v(t)\|^2 \le \|u_0 - v_0\|^2 \exp\left(C \nu^{1-q} \int_a^t \|w\|_r^q\right)` in $`L^2`.
+-/
 theorem exists_ae_norm_sub_sq_le_mul_exp_of_memLp (hd : finrank ℝ E ∈ Icc 2 4)
     (hr : (finrank ℝ E : ℝ≥0∞) < r) (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
@@ -512,11 +524,11 @@ theorem exists_ae_norm_sub_sq_le_mul_exp_of_memLp (hd : finrank ℝ E ∈ Icc 2 
   exact le_trans (le_add_of_nonneg_right (mul_nonneg hν.le
     (intervalIntegral.integral_nonneg ht.1.le fun s _ ↦ gradientForm_self_nonneg _))) h
 
-/-- **Weak–strong uniqueness for the Navier–Stokes equations.** In dimension `d ∈ {2, 3, 4}`, let
-`d < r ≤ ∞` and `2 / q + d / r = 1`. A Leray–Hopf solution and a weak solution with viscosity
-`ν > 0`, the same force `f ∈ L¹(a, b; L²)` and the same initial value agree almost everywhere on
-`(a, b)` if the weak solution agrees almost everywhere on `(a, b)` with a function
-`w ∈ L^q(a, b; Lʳ)`. -/
+/-- *Weak–strong uniqueness for the Navier–Stokes equations.* In dimension $`d \in \{2, 3, 4\}`, let
+$`d < r \le \infty` and $`2 / q + d / r = 1`. A Leray–Hopf solution and a weak solution with
+viscosity $`\nu > 0`, the same force $`f \in L^1(a, b; L^2)` and the same initial value agree almost
+everywhere on $`(a, b)` if the weak solution agrees almost everywhere on $`(a, b)` with a function
+$`w \in L^q(a, b; L^r)`. -/
 theorem IsLerayHopfSolution.ae_eq_of_memLp (hd : finrank ℝ E ∈ Icc 2 4) (hν : 0 < ν)
     (hu : IsLerayHopfSolution ν f u₀ a b u) (hv : IsNavierStokesWeakSolution ν f u₀ a b v)
     (hf : IntegrableOn f (Ioo a b)) (hr : (finrank ℝ E : ℝ≥0∞) < r)
@@ -530,12 +542,12 @@ theorem IsLerayHopfSolution.ae_eq_of_memLp (hd : finrank ℝ E ∈ Icc 2 4) (hν
   exact toLpL_injective (sub_eq_zero.1 (norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1
     (le_antisymm ht (sq_nonneg _)))))
 
-/-- **Weak–strong uniqueness on a half-open interval.** In dimension `d ∈ {2, 3, 4}`, let
-`d < r ≤ ∞` and `2 / q + d / r = 1`. Let `u` be a Leray–Hopf solution and `v` a weak solution on
-`(a, b)` with viscosity `ν > 0`, the same force and the same initial value, where the force lies in
-`L¹(a, b'; L²)` for every `b' < b`. If for every `b' < b` the weak solution `v` agrees almost
-everywhere on `(a, b')` with some function in `L^q(a, b'; Lʳ)`, then `u` and `v` agree almost
-everywhere on `(a, b)`. -/
+/-- *Weak–strong uniqueness on a half-open interval.* In dimension $`d \in \{2, 3, 4\}`, let
+$`d < r \le \infty` and $`2 / q + d / r = 1`. Let {lean}`u` be a Leray–Hopf solution and {lean}`v` a
+weak solution on $`(a, b)` with viscosity $`\nu > 0`, the same force and the same initial value,
+where the force lies in $`L^1(a, b'; L^2)` for every $`b' < b`. If for every $`b' < b` the weak
+solution {lean}`v` agrees almost everywhere on $`(a, b')` with some function in $`L^q(a, b'; L^r)`,
+then {lean}`u` and {lean}`v` agree almost everywhere on $`(a, b)`. -/
 theorem IsLerayHopfSolution.ae_eq_of_forall_lt_memLp (hd : finrank ℝ E ∈ Icc 2 4) (hν : 0 < ν)
     (hu : IsLerayHopfSolution ν f u₀ a b u) (hv : IsNavierStokesWeakSolution ν f u₀ a b v)
     (hf : ∀ b' < b, IntegrableOn f (Ioo a b')) (hr : (finrank ℝ E : ℝ≥0∞) < r)
@@ -557,11 +569,11 @@ theorem IsLerayHopfSolution.ae_eq_of_forall_lt_memLp (hd : finrank ℝ E ∈ Icc
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt (sub_pos.2 ht.2)
   exact h n (by linarith)
 
-/-- **Strong solutions in dimension three are unique among Leray–Hopf solutions.** In dimension
-three a strong solution with viscosity `ν > 0` and force `f ∈ L¹(a, b; L²)` agrees almost
-everywhere on `(a, b)` with every Leray–Hopf solution with the same force and initial value: it
-lies in the Prodi–Serrin class `(q, r) = (4, 6)`
-(`TauCeti.IsNavierStokesStrongSolution.exists_memLp_four_six`). -/
+/-- *Strong solutions in dimension three are unique among Leray–Hopf solutions.* In dimension
+three a strong solution with viscosity $`\nu > 0` and force $`f \in L^1(a, b; L^2)` agrees almost
+everywhere on $`(a, b)` with every Leray–Hopf solution with the same force and initial value: it
+lies in the Prodi–Serrin class $`(q, r) = (4, 6)`
+({name}`TauCeti.IsNavierStokesStrongSolution.exists_memLp_four_six`). -/
 theorem IsNavierStokesStrongSolution.ae_eq_of_isLerayHopfSolution (hd : finrank ℝ E = 3)
     (hν : 0 < ν) (hv : IsNavierStokesStrongSolution ν f u₀ a b v)
     (hu : IsLerayHopfSolution ν f u₀ a b u) (hf : IntegrableOn f (Ioo a b)) :

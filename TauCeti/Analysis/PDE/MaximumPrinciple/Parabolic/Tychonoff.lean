@@ -6,50 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tychonoff's comparison principle for the heat equation on the line
 
-Functions `u : ℝ → ℝ → ℝ` take the time first, so `u t` is the spatial slice at time `t`; the
-heat operator is `∂ₜu - ∂ₓ²u`, with `∂ₜu = deriv (fun s ↦ u s x) t` and
-`∂ₓ²u = iteratedDeriv 2 (u t) x`.
+Functions $`u : \mathbb{R} \to \mathbb{R} \to \mathbb{R}` take the time first, so $`u(t)` is the
+spatial slice at time $`t`; the heat operator is $`\partial_t u - \partial_x^2 u`, with
+$`\partial_t u` = {forward_lean (ns := TauCeti.PDE)}`deriv (fun s ↦ (u : ℝ → ℝ → ℝ) s (x : ℝ)) t`
+and $`\partial_x^2 u` =
+{forward_lean (ns := TauCeti.PDE)}`iteratedDeriv 2 ((u : ℝ → ℝ → ℝ) t) (x : ℝ)`.
 
-On the whole line the Cauchy problem for the heat equation has many solutions with the same
-initial values, so a comparison principle needs a growth condition at spatial infinity. Tychonoff's
-class is that of functions bounded by `C exp (a x²)`. A subsolution `∂ₜu ≤ ∂ₓ²u` on `(0, T) × ℝ`
-which is continuous on `[0, T) × ℝ`, satisfies the one-sided bound `u ≤ C exp (a x²)` there and is
-`≤ 0` at time `0` is `≤ 0` on `[0, T) × ℝ`. Consequently a solution in Tychonoff's class is
-determined by its initial values. The whole-line comparison principle of
-`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeLine` needs a bounded difference; here
-the difference may grow like `exp (a x²)`. Some growth condition is necessary: Tychonoff's series
-is a nonzero solution with zero initial values.
+On the whole line the Cauchy problem for the heat equation has many solutions with the same initial
+values, so a comparison principle needs a growth condition at spatial infinity. Tychonoff's class is
+that of functions bounded by $`C \exp(a x^2)`. A subsolution $`\partial_t u \le \partial_x^2 u` on
+$`(0, T) \times \mathbb{R}` which is continuous on $`[0, T) \times \mathbb{R}`, satisfies the
+one-sided bound $`u \le C \exp(a x^2)` there and is $`\le 0` at time $`0` is $`\le 0` on
+$`[0, T) \times \mathbb{R}`. Consequently a solution in Tychonoff's class is determined by its
+initial values. The whole-line comparison principle of
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeLine` needs a bounded
+difference; here the difference may grow like $`\exp(a(x^2))`. Some growth condition is necessary:
+Tychonoff's series is a nonzero solution with zero initial values.
 
 ## The argument
 
-Put `b = |a| + 1`. The function `ψ(t, x) = exp ((b + 16 b² t) x² + 4 b t)` is a supersolution,
-`∂ₓ²ψ ≤ ∂ₜψ`, for `0 ≤ t ≤ 1 / (16 b)`, and `exp (b x²) ≤ ψ(t, x)` for `t ≥ 0`. For `ε > 0` the
-function `u - ε ψ` is a subsolution which is `≤ 0` at time `0` and, since `b > a`, at every point
-`(t, x)` with `|x|` large. The weak maximum principle on a bounded cylinder
-(`TauCeti.le_of_deriv_le_laplacian_le_parabolicBoundary`) gives `u ≤ ε ψ` on the strip of
-duration `1 / (16 b)`, and `ε → 0` gives `u ≤ 0` there. Restarting at the top of that strip,
-finitely many steps of the same length cover `[0, T)`.
+Put $`b = |a| + 1`. The function $`\psi(t, x) = \exp ((b + 16 b^2 t) x^2 + 4 b t)` is a
+supersolution, $`\partial_x^2 \psi \le \partial_t \psi`, for $`0 \le t \le 1 / (16 b)`, and
+$`\exp(b(x^2)) \le \psi(t, x)` for $`t \ge 0`. For $`\varepsilon > 0` the function
+$`u - \varepsilon \psi` is a subsolution which is $`\le 0` at time $`0` and, since $`b > a`, at
+every point $`(t, x)` with $`|x|` large. The weak maximum principle on a bounded cylinder
+({name}`TauCeti.le_of_deriv_le_laplacian_le_parabolicBoundary`) gives $`u \le \varepsilon \psi` on
+the strip of duration $`1 / (16 b)`, and $`\varepsilon \to 0` gives $`u \le 0` there. Restarting at
+the top of that strip, finitely many steps of the same length cover $`[0, T)`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `nonpos_of_deriv_le_iteratedDeriv_two_of_le_mul_exp`: **Tychonoff's comparison principle**,
-  in the form `u ≤ 0`.
-* `le_of_deriv_sub_iteratedDeriv_two_le_of_sub_le_mul_exp`: the comparison principle `u ≤ v` for
-  `∂ₜu - ∂ₓ²u ≤ ∂ₜv - ∂ₓ²v` when `u - v ≤ C exp (a x²)`.
-* `eq_of_deriv_sub_iteratedDeriv_two_eq_of_abs_sub_le_mul_exp`: uniqueness for the Cauchy problem
-  in Tychonoff's class.
+* {forward (full := TauCeti.PDE.nonpos_of_deriv_le_iteratedDeriv_two_of_le_mul_exp)}`nonpos_of_deriv_le_iteratedDeriv_two_of_le_mul_exp`:
+  *Tychonoff's comparison principle*, in the form $`u \le 0`.
+* {forward (full := TauCeti.PDE.le_of_deriv_sub_iteratedDeriv_two_le_of_sub_le_mul_exp)}`le_of_deriv_sub_iteratedDeriv_two_le_of_sub_le_mul_exp`:
+  the comparison principle $`u \le v` for
+  $`\partial_t u - \partial_x^2 u \le \partial_t v - \partial_x^2 v` when
+  $`u - v \le C \exp(a x^2)`.
+* {forward (full := TauCeti.PDE.eq_of_deriv_sub_iteratedDeriv_two_eq_of_abs_sub_le_mul_exp)}`eq_of_deriv_sub_iteratedDeriv_two_eq_of_abs_sub_le_mul_exp`:
+  uniqueness for the Cauchy problem in Tychonoff's class.
 
 ## References
 
-* A. Tychonoff, *Théorèmes d'unicité pour l'équation de la chaleur*, Mat. Sb. 42 (1935),
+* A. Tychonoff, _Théorèmes d'unicité pour l'équation de la chaleur_, Mat. Sb. 42 (1935),
   199–216.
-* S. Angenent, *The heat equation — existence and uniqueness*, lecture notes for Math 819,
+* S. Angenent, _The heat equation — existence and uniqueness_, lecture notes for Math 819,
   University of Wisconsin, 2016, maximum principle theorem.
 -/
 
@@ -65,8 +74,8 @@ open Set InnerProductSpace Laplacian
 
 variable {u v : ℝ → ℝ → ℝ} {T C a b : ℝ}
 
-/-- The barrier `ψ(t, x) = exp ((b + 16 b² t) x² + 4 b t)`, a supersolution of the heat equation
-for `0 ≤ t ≤ 1 / (16 b)`. -/
+/-- The barrier $`\psi(t, x) = \exp ((b + 16 b^2 t) x^2 + 4 b t)`, a supersolution of the heat
+equation for $`0 \le t \le 1 / (16 b)`. -/
 private def gaussianBarrier (b t x : ℝ) : ℝ :=
   Real.exp ((b + 16 * b ^ 2 * t) * x ^ 2 + 4 * b * t)
 
@@ -115,7 +124,7 @@ private theorem iteratedDeriv_two_gaussianBarrier (b t x : ℝ) :
     ring
   rw [iteratedDeriv_succ, iteratedDeriv_one, hd, h2.deriv]
 
-/-- The barrier is a supersolution of the heat equation for `0 ≤ t ≤ 1 / (16 b)`. -/
+/-- The barrier is a supersolution of the heat equation for $`0 \le t \le 1 / (16 b)`. -/
 private theorem iteratedDeriv_two_gaussianBarrier_le (hb : 0 < b) {t : ℝ} (ht : 0 ≤ t)
     (htb : t ≤ 1 / (16 * b)) (x : ℝ) :
     iteratedDeriv 2 (gaussianBarrier b t) x ≤
@@ -135,8 +144,8 @@ private theorem exp_mul_sq_le_gaussianBarrier (hb : 0 ≤ b) {t : ℝ} (ht : 0 �
   Real.exp_le_exp.2 <| by
     nlinarith [mul_nonneg (mul_nonneg (sq_nonneg b) ht) (sq_nonneg x), mul_nonneg hb ht]
 
-/-- Far out, `C exp (a y²)` lies below `η exp (b y²)` when `a < b` and `η > 0`: explicitly, for
-`|C| / (η (b - a)) ≤ y²`. -/
+/-- Far out, $`C \exp(a y^2)` lies below $`\eta \exp(b y^2)` when $`a < b` and $`\eta > 0`:
+explicitly, for $`|C| / (\eta (b - a)) \le y^2`. -/
 private theorem mul_exp_le_mul_exp_of_div_le_sq (hab : a < b) {η : ℝ} (hη : 0 < η) {y : ℝ}
     (hy : |C| / (η * (b - a)) ≤ y ^ 2) :
     C * Real.exp (a * y ^ 2) ≤ η * Real.exp (b * y ^ 2) := by
@@ -147,8 +156,8 @@ private theorem mul_exp_le_mul_exp_of_div_le_sq (hab : a < b) {η : ℝ} (hη : 
         mul_le_mul_of_nonneg_right h (Real.exp_pos _).le
     _ = η * Real.exp (b * y ^ 2) := by rw [mul_assoc, ← Real.exp_add]; ring_nf
 
-/-- One step of Tychonoff's argument: the comparison holds on `[0, τ] × ℝ` when `τ < T` and the
-step `τ` is at most `1 / (16 b)` for some `b > max a 0`. -/
+/-- One step of Tychonoff's argument: the comparison holds on $`[0, \tau] \times \mathbb{R}` when
+$`\tau < T` and the step {lean}`τ` is at most $`1 / (16 b)` for some {lean}`b > max a 0`. -/
 private theorem nonpos_of_le_one_div {τ : ℝ} (hb : 0 < b) (hab : a < b) (hτT : τ < T)
     (hτb : τ ≤ 1 / (16 * b))
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
@@ -207,10 +216,11 @@ private theorem nonpos_of_le_one_div {τ : ℝ} (hb : 0 < b) (hab : a < b) (hτT
     ht hxR
   linarith
 
-/-- **Tychonoff's comparison principle for the heat equation on the line.** Let `u` be continuous
-on `[0, T) × ℝ`, differentiable in time and `C²` in space at every point of `(0, T) × ℝ`, and a
-subsolution there, `∂ₜu ≤ ∂ₓ²u`. If `u ≤ C exp (a x²)` on `(0, T) × ℝ` and `u(0, ·) ≤ 0`, then
-`u ≤ 0` on `[0, T) × ℝ`. -/
+/-- *Tychonoff's comparison principle for the heat equation on the line.* Let {lean}`u` be
+continuous on $`[0, T) \times \mathbb{R}`, differentiable in time and $`C^2` in space at every point
+of $`(0, T) \times \mathbb{R}`, and a subsolution there, $`\partial_t u \le \partial_x^2 u`. If
+$`u \le C \exp(a x^2)` on $`(0, T) \times \mathbb{R}` and $`u(0, \cdot) \le 0`, then $`u \le 0` on
+$`[0, T) \times \mathbb{R}`. -/
 theorem nonpos_of_deriv_le_iteratedDeriv_two_of_le_mul_exp
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, ContDiffAt ℝ 2 (u t) x)
@@ -258,10 +268,11 @@ theorem nonpos_of_deriv_le_iteratedDeriv_two_of_le_mul_exp
   obtain ⟨n, hn⟩ := exists_nat_ge (t / δ)
   exact key n ht (by rwa [div_le_iff₀ hδ] at hn) x
 
-/-- **The comparison principle in Tychonoff's class.** Let `u` and `v` be continuous on
-`[0, T) × ℝ`, differentiable in time and `C²` in space at every point of `(0, T) × ℝ`, with
-`∂ₜu - ∂ₓ²u ≤ ∂ₜv - ∂ₓ²v` there. If `u - v ≤ C exp (a x²)` on `(0, T) × ℝ` and
-`u(0, ·) ≤ v(0, ·)`, then `u ≤ v` on `[0, T) × ℝ`. -/
+/-- *The comparison principle in Tychonoff's class.* Let {lean}`u` and {lean}`v` be continuous on
+$`[0, T) \times \mathbb{R}`, differentiable in time and $`C^2` in space at every point of
+$`(0, T) \times \mathbb{R}`, with $`\partial_t u - \partial_x^2 u \le \partial_t v - \partial_x^2 v`
+there. If $`u - v \le C \exp(a x^2)` on $`(0, T) \times \mathbb{R}` and
+$`u(0, \cdot) \le v(0, \cdot)`, then $`u \le v` on $`[0, T) \times \mathbb{R}`. -/
 theorem le_of_deriv_sub_iteratedDeriv_two_le_of_sub_le_mul_exp
     (hucont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hvcont : ContinuousOn (Function.uncurry v) (Ico 0 T ×ˢ univ))
@@ -282,10 +293,12 @@ theorem le_of_deriv_sub_iteratedDeriv_two_le_of_sub_le_mul_exp
   rw [deriv_fun_sub (hudiff hs y) (hvdiff hs y), iteratedDeriv_fun_sub (hucd hs y) (hvcd hs y)]
   linarith [hP hs y]
 
-/-- **Uniqueness for the Cauchy problem in Tychonoff's class.** Let `u` and `v` be continuous on
-`[0, T) × ℝ`, differentiable in time and `C²` in space at every point of `(0, T) × ℝ`, with
-`∂ₜu - ∂ₓ²u = ∂ₜv - ∂ₓ²v` there (for instance two solutions of the heat equation). If
-`|u - v| ≤ C exp (a x²)` on `(0, T) × ℝ` and `u(0, ·) = v(0, ·)`, then `u = v` on `[0, T) × ℝ`. -/
+/-- *Uniqueness for the Cauchy problem in Tychonoff's class.* Let {lean}`u` and {lean}`v` be
+continuous on $`[0, T) \times \mathbb{R}`, differentiable in time and $`C^2` in space at every point
+of $`(0, T) \times \mathbb{R}`, with
+$`\partial_t u - \partial_x^2 u = \partial_t v - \partial_x^2 v` there (for instance two solutions
+of the heat equation). If $`|u - v| \le C \exp (a x^2)` on $`(0, T) \times \mathbb{R}` and
+$`u(0, \cdot) = v(0, \cdot)`, then $`u = v` on $`[0, T) \times \mathbb{R}`. -/
 theorem eq_of_deriv_sub_iteratedDeriv_two_eq_of_abs_sub_le_mul_exp
     (hucont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hvcont : ContinuousOn (Function.uncurry v) (Ico 0 T ×ˢ univ))

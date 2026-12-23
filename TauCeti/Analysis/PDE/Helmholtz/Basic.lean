@@ -9,11 +9,14 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 import TauCeti.Analysis.Normed.Group.BallSphere
 
+set_option doc.verso true
+
 /-!
 # Classical solutions of the Helmholtz equation
 
-`IsHelmholtzOn k u U` expresses the equation `Δu + k²u = 0` using the ambient Laplacian.
-On open sets the solutions are closed under complex linear combinations.
+{forward}`TauCeti.IsHelmholtzOn` applied to $`k`, $`u` and $`U` expresses the equation
+$`\Delta u + k^2 u = 0` using the ambient Laplacian. On open sets the solutions are closed under
+complex linear combinations.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {k : ℝ} {u v : V → ℂ} {U : Set V}
 
-/-- A classical solution of the Helmholtz equation `Δu + k²u = 0` on `U`. -/
+/-- A classical solution of the Helmholtz equation $`\Delta u + k^2 u = 0` on {lean}`U`. -/
 structure IsHelmholtzOn (k : ℝ) (u : V → ℂ) (U : Set V) : Prop where
   /-- Twice continuous differentiability on the domain. -/
   contDiffOn : ContDiffOn ℝ 2 u U

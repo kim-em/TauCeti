@@ -14,20 +14,23 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import TauCeti.Analysis.Distribution.TestFunction.Gradient
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.MeasureTheory.Function.Lp.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solenoidal subspaces
 
-In `Lᵖ`, the solenoidal fields form the intersection of the kernels of the continuous pairings
-`TauCeti.testGradientPairingCLM` with scalar test gradients. At `p = 2`, these pairings are
-Hilbert space inner products, so the closed subspace is the orthogonal complement of the closed
-span of the test gradients, given by `TauCeti.wassersteinTangentSpace`, and its orthogonal
-complement is that closed span (`TauCeti.orthogonal_solenoidalLp_two`).
+In $`L^p`, the solenoidal fields form the intersection of the kernels of the continuous pairings
+{forward}`TauCeti.testGradientPairingCLM` with scalar test gradients. At $`p = 2`, these pairings
+are Hilbert space inner products, so the closed subspace is the orthogonal complement of the closed
+span of the test gradients, given by {name}`TauCeti.wassersteinTangentSpace`, and its orthogonal
+complement is that closed span ({forward}`TauCeti.orthogonal_solenoidalLp_two`).
 
-The class in `Lᵖ` of a test field lies in the solenoidal subspace exactly when the test field has
-zero divergence (`TauCeti.ambientToLp_mem_solenoidalLp_iff`).
+The class in $`L^p` of a test field lies in the solenoidal subspace exactly when the test field has
+zero divergence ({forward}`TauCeti.ambientToLp_mem_solenoidalLp_iff`).
 Weak derivatives of solenoidal fields are solenoidal
-(`TauCeti.HasWeakLineDerivOn.mem_solenoidalLp`).
+({forward}`TauCeti.HasWeakLineDerivOn.mem_solenoidalLp`).
 -/
 
 public section
@@ -45,22 +48,24 @@ section Lp
 variable [CompleteSpace E] (E) (p : ℝ≥0∞) [Fact (1 ≤ p)]
   (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
 
-/-- The continuous linear functional `u ↦ ∫ ⟪u, ∇φ⟫ dμ` on `Lᵖ(μ; E)` pairing a field with the
-gradient of a scalar test function `φ`, for every `1 ≤ p ≤ ∞`. -/
+/-- The continuous linear functional $`u \mapsto \int \langle u, \nabla\varphi \rangle \, d\mu` on
+$`L^p(\mu; E)` pairing a field with the gradient of a scalar test function {lean}`φ`, for every
+$`1 \le p \le \infty`. -/
 noncomputable def testGradientPairingCLM (φ : 𝓓((⊤ : Opens E), ℝ)) : Lp E p μ →L[ℝ] ℝ :=
   haveI : (ENNReal.conjExponent p).HolderConjugate p :=
     (ENNReal.HolderConjugate.conjExponent Fact.out).symm
   MemLp.innerLpCLM ℝ ((TestFunction.gradientCLM φ).continuous.memLp_of_hasCompactSupport
     (p := p.conjExponent) (μ := μ) (TestFunction.gradientCLM φ).hasCompactSupport)
 
-/-- The closed subspace of `Lᵖ(μ; E)` annihilating scalar test gradients.
-It is defined by continuous pairings with test gradients, including at `p = 1` and `p = ∞`. -/
+/-- The closed subspace of $`L^p(\mu; E)` annihilating scalar test gradients. It is defined by
+continuous pairings with test gradients, including at $`p = 1` and $`p = \infty`. -/
 noncomputable def solenoidalLp : ClosedSubmodule ℝ (Lp E p μ) :=
   ⨅ φ : 𝓓((⊤ : Opens E), ℝ), (⊥ : ClosedSubmodule ℝ ℝ).comap (testGradientPairingCLM E p μ φ)
 
 variable {E p μ}
 
-/-- The test-gradient pairing of `u` is the integral of `⟪u, ∇φ⟫`. -/
+/-- The test-gradient pairing of {lean}`u` is the integral of $`\langle u, \nabla\varphi \rangle`.
+-/
 theorem testGradientPairingCLM_apply (φ : 𝓓((⊤ : Opens E), ℝ)) (u : Lp E p μ) :
     testGradientPairingCLM E p μ φ u = ∫ x, ⟪u x, ∇ (φ : E → ℝ) x⟫_ℝ ∂μ := by
   simp_rw [testGradientPairingCLM, MemLp.innerLpCLM_apply, TestFunction.gradientCLM_apply,
@@ -80,9 +85,10 @@ theorem mem_solenoidalLp_iff_integral_inner_eq_zero {u : Lp E p μ} :
       ∀ φ : 𝓓((⊤ : Opens E), ℝ), ∫ x, ⟪u x, ∇ (φ : E → ℝ) x⟫_ℝ ∂μ = 0 := by
   simp only [mem_solenoidalLp_iff_testGradientPairingCLM_eq_zero, testGradientPairingCLM_apply]
 
-/-- **Weak derivatives of solenoidal fields are solenoidal:** if `u ∈ Lᵖ_σ` has weak derivative
-`u' ∈ Lᵖ` in the direction `v` on the whole space, then `u' ∈ Lᵖ_σ`. Testing `u'` against `∇φ`
-amounts to testing `u` against `∂ᵥ∇φ = ∇∂ᵥφ`. -/
+/-- *Weak derivatives of solenoidal fields are solenoidal:* if $`u \in L^p_{\sigma}` has weak
+derivative $`u' \in L^p` in the direction {lean}`v` on the whole space, then $`u' \in L^p_{\sigma}`.
+Testing {lean}`u'` against $`\nabla\varphi` amounts to testing {lean}`u` against
+$`\partial_v \nabla\varphi = \nabla \partial_v \varphi`. -/
 theorem HasWeakLineDerivOn.mem_solenoidalLp [FiniteDimensional ℝ E] {u u' : Lp E p μ} {v : E}
     (h : HasWeakLineDerivOn μ ⊤ u u' v) (hu : u ∈ solenoidalLp E p μ) :
     u' ∈ solenoidalLp E p μ := by
@@ -122,7 +128,7 @@ theorem mem_solenoidalLp_iff [CompleteSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     ((Lp.memLp u).locallyIntegrable Fact.out).locallyIntegrableOn _
   rw [mem_solenoidalLp_iff_integral_inner_eq_zero, isSolenoidalOn_iff, and_iff_right hu]
 
-/-- The class in `Lᵖ` of a test field is solenoidal exactly when the test field is. -/
+/-- The class in $`L^p` of a test field is solenoidal exactly when the test field is. -/
 theorem ambientToLp_mem_solenoidalLp_iff [FiniteDimensional ℝ E] [BorelSpace E] {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {μ : Measure E} [μ.IsAddHaarMeasure] {φ : 𝓓((⊤ : Opens E), E)} :
     TestFunction.ambientToLp ℝ p μ φ ∈ solenoidalLp E p μ ↔
@@ -132,8 +138,8 @@ theorem ambientToLp_mem_solenoidalLp_iff [FiniteDimensional ℝ E] [BorelSpace E
   rw [mem_solenoidalLp_iff, TestFunction.mem_solenoidalSubmodule_iff_isSolenoidalOn (μ := μ)]
   exact ⟨fun hφ ↦ hφ.congr_ae h, fun hφ ↦ hφ.congr_ae (.symm h)⟩
 
-/-- The solenoidal `L²(μ)` fields are orthogonal to the closed span of the test gradients,
-which is `wassersteinTangentSpace μ`. -/
+/-- The solenoidal $`L^2(\mu)` fields are orthogonal to the closed span of the test gradients,
+which is {lean}`wassersteinTangentSpace μ`. -/
 theorem solenoidalLp_two_eq_orthogonal_wassersteinTangentSpace [FiniteDimensional ℝ E]
     (μ : Measure E) [IsFiniteMeasureOnCompacts μ] :
     (solenoidalLp E 2 μ).toSubmodule = (wassersteinTangentSpace μ)ᗮ := by
@@ -147,8 +153,8 @@ theorem solenoidalLp_two_eq_orthogonal_wassersteinTangentSpace [FiniteDimensiona
   · intro h φ
     simpa [inner_gradient_right] using h φ φ.contDiff φ.hasCompactSupport
 
-/-- **Helmholtz–Weyl, abstract form.** The orthogonal complement of the solenoidal fields in
-`L²(μ; E)` is the closure of the gradients of smooth compactly supported functions. -/
+/-- *Helmholtz–Weyl, abstract form.* The orthogonal complement of the solenoidal fields in
+$`L^2(\mu; E)` is the closure of the gradients of smooth compactly supported functions. -/
 theorem orthogonal_solenoidalLp_two [FiniteDimensional ℝ E] (μ : Measure E)
     [IsFiniteMeasureOnCompacts μ] :
     (solenoidalLp E 2 μ).toSubmoduleᗮ = wassersteinTangentSpace μ := by

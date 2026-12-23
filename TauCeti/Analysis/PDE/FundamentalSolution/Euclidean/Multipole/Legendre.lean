@@ -10,38 +10,42 @@ public import Mathlib.RingTheory.Polynomial.ShiftedLegendre
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.SpecialFunctions.Legendre.GeneratingFunction
 import TauCeti.Analysis.SpecialFunctions.Legendre.SchlafliLaplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior multipole expansion in Legendre polynomials
 
-Let `ρ` be an integrable density on `ℝ³` vanishing outside the closed ball of radius `a`. At every
-point `x` with `‖x‖ > a` its Newtonian potential is the sum of the **multipole expansion**
+Let $`\rho` be an integrable density on $`\mathbb{R}^3` vanishing outside the closed ball of radius
+$`a`. At every point $`x` with $`\|x\| > a` its Newtonian potential is the sum of the *multipole
+expansion*
 
-`∫ ρ(y) / (4π‖x - y‖) dy = ∑ₗ (4π)⁻¹ ‖x‖^(-(l + 1)) ∫ ρ(y) ‖y‖ˡ Pₗ(⟪x, y⟫ / (‖x‖ ‖y‖)) dy`,
+$`\int \rho(y) / (4\pi\|x - y\|)\, dy = \sum_l (4\pi)^{-1} \|x\|^{-(l + 1)} \int \rho(y) \|y\|^l P_l(\langle x, y\rangle / (\|x\| \|y\|))\, dy`,
 
-with `Pₗ` the Legendre polynomial, Mathlib's `Polynomial.shiftedLegendre l` evaluated at
-`(1 - t)/2`. At `y = 0` the argument of `Pₗ` is the junk value `0`, which is harmless: it
-multiplies `‖y‖ˡ = 0` for `l ≥ 1`, and `P₀ = 1`.
+with $`P_l` the Legendre polynomial, Mathlib's {forward_lean}`Polynomial.shiftedLegendre l`
+evaluated at $`(1 - t)/2`. At $`y = 0` the argument of $`P_l` is the junk value $`0`, which is
+harmless: it multiplies $`\|y\|^l = 0` for $`l \ge 1`, and $`P_0 = 1`.
 
 ## Main results
 
-* `TauCeti.hasSum_inv_norm_sub_legP`: the expansion of the inverse distance,
-  `‖x - y‖⁻¹ = ∑ₗ ‖x‖^(-(l + 1)) ‖y‖ˡ Pₗ(⟪x, y⟫ / (‖x‖ ‖y‖))` for `‖y‖ < ‖x‖`, in every real inner
-  product space.
-* `TauCeti.hasSum_multipole`: the exterior multipole expansion of the Newtonian potential.
+* {forward}`TauCeti.hasSum_inv_norm_sub_legP`: the expansion of the inverse distance,
+  $`\|x - y\|^{-1} = \sum_l \|x\|^{-(l + 1)} \|y\|^l P_l(\langle x, y\rangle / (\|x\| \|y\|))` for
+  $`\|y\| < \|x\|`, in every real inner product space.
+* {forward}`TauCeti.hasSum_multipole`: the exterior multipole expansion of the Newtonian potential.
 
 ## Method
 
-With `t = ⟪x, y⟫ / (‖x‖ ‖y‖) ∈ [-1, 1]` and `h = ‖y‖ / ‖x‖ < 1`, the law of cosines reads
-`‖x - y‖ = ‖x‖ (1 - 2th + h²)^(1/2)`, and the generating function of the Legendre polynomials
-(`Real.hasSum_legP_mul_pow_of_abs_le_one`) expands the inverse distance. The bound `|Pₗ| ≤ 1` on
-`[-1, 1]` (`Real.abs_legP_le_one`) dominates the `l`-th term by
-`|ρ(y)| (a / ‖x‖)ˡ / (4π‖x‖)`, and the
-series is integrated termwise (`MeasureTheory.hasSum_integral_of_dominated_convergence`).
+With $`t = \langle x, y\rangle / (\|x\| \|y\|) \in [-1, 1]` and $`h = \|y\| / \|x\| < 1`, the law of
+cosines reads $`\|x - y\| = \|x\| (1 - 2th + h^2)^{1/2}`, and the generating function of the
+Legendre polynomials ({name}`Real.hasSum_legP_mul_pow_of_abs_le_one`) expands the inverse distance.
+The bound $`|P_l| \le 1` on $`[-1, 1]` ({name}`Real.abs_legP_le_one`) dominates the $`l`-th term by
+$`|\rho(y)| (a / \|x\|)^l / (4\pi\|x\|)`, and the series is integrated termwise
+({name}`MeasureTheory.hasSum_integral_of_dominated_convergence`).
 
 ## References
 
-* O. D. Kellogg, *Foundations of Potential Theory*, Springer, 1929, Ch. V, §2, p. 124, and §7,
+* O. D. Kellogg, _Foundations of Potential Theory_, Springer, 1929, Ch. V, §2, p. 124, and §7,
   Theorem V, p. 143.
 -/
 
@@ -54,9 +58,10 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **The expansion of the inverse distance in Legendre polynomials**: for `‖y‖ < ‖x‖` in a real
-inner product space, `‖x - y‖⁻¹ = ∑ₗ ‖x‖^(-(l + 1)) ‖y‖ˡ Pₗ(⟪x, y⟫ / (‖x‖ ‖y‖))`.
-In `ℝ³`, dividing by `4π` gives the Newtonian kernel. -/
+/-- *The expansion of the inverse distance in Legendre polynomials*: for $`\|y\| < \|x\|` in a real
+inner product space,
+$`\|x - y\|^{-1} = \sum_l \|x\|^{-(l + 1)} \|y\|^l P_l(\langle x, y\rangle / (\|x\| \|y\|))`. In
+$`\mathbb{R}^3`, dividing by $`4\pi` gives the Newtonian kernel. -/
 theorem hasSum_inv_norm_sub_legP {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {x y : E} (hy : ‖y‖ < ‖x‖) :
     HasSum (fun l : ℕ ↦ (‖x‖ ^ (l + 1))⁻¹ * ‖y‖ ^ l *
@@ -90,11 +95,12 @@ theorem hasSum_inv_norm_sub_legP {E : Type*} [NormedAddCommGroup E] [InnerProduc
     rw [show ((2 : ℕ) : ℝ) * (-1 / 2) = -1 by norm_num, Real.rpow_neg_one, inv_div]
     field_simp
 
-/-- **The exterior multipole expansion** (Kellogg, Ch. V, §§2 and 7): let `ρ` be integrable on
-`ℝ³` and vanish where `‖y‖ > a`. At every `x` with `‖x‖ > a` the Newtonian potential
-`∫ ρ(y) / (4π‖x - y‖) dy` is the sum over `l` of
-`(4π)⁻¹ ‖x‖^(-(l + 1)) ∫ ρ(y) ‖y‖ˡ Pₗ(⟪x, y⟫ / (‖x‖ ‖y‖)) dy`, with `Pₗ` the Legendre
-polynomial. -/
+/-- *The exterior multipole expansion* (Kellogg, Ch. V, §§2 and 7): let {lean}`ρ` be integrable on
+$`\mathbb{R}^3` and vanish where $`\|y\| > a`. At every {lean}`x` with $`\|x\| > a` the Newtonian
+potential $`\int \rho(y) / (4\pi\|x - y\|)\, dy` is the sum over $`l` of
+$`(4\pi)^{-1} \|x\|^{-(l + 1)} \int \rho(y) \|y\|^l P_l(\langle x, y\rangle / (\|x\| \|y\|))\, dy`,
+with $`P_l` the Legendre polynomial.
+-/
 theorem hasSum_multipole {ρ : EuclideanSpace ℝ (Fin 3) → ℝ} (hρ : Integrable ρ) {a : ℝ}
     (hsupp : ∀ y, a < ‖y‖ → ρ y = 0) {x : EuclideanSpace ℝ (Fin 3)} (hx : a < ‖x‖) :
     HasSum (fun l : ℕ ↦ (4 * Real.pi)⁻¹ * (‖x‖ ^ (l + 1))⁻¹ *

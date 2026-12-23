@@ -14,55 +14,64 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Matrix
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Triangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The space-time weak formulation of the Navier–Stokes equations
 
-A weak solution of the Navier–Stokes equations `∂ₜu + (u·∇)u + ∇p = νΔu + f`, `div u = 0`,
-`u(a) = u₀` on `(a, b) × E` (`TauCeti.IsNavierStokesWeakSolution`) is defined by testing the
-equations against time-independent solenoidal test fields `φ`, in the sense of distributions on
-`(a, b)`. This file proves that the definition is equivalent to the classical space-time weak
-formulation,
+A weak solution of the Navier–Stokes equations
+$`\partial_t u + (u\cdot\nabla)u + \nabla p = \nu\Delta u + f`, $`\operatorname{div}(u) = 0`,
+$`u(a) = u_0` on $`(a, b) \times E` ({name}`TauCeti.IsNavierStokesWeakSolution`) is defined by
+testing the equations against time-independent solenoidal test fields $`\varphi`, in the sense of
+distributions on $`(a, b)`. This file proves that the definition is equivalent to the classical
+space-time weak formulation,
 
-`-∫ₐᵇ ∫ ⟪u, ∂ₜΦ⟫ + ν ∫ₐᵇ ∫ ⟪∇u, ∇Φ⟫ - ∫ₐᵇ ∫ ⟪u, (u·∇)Φ⟫ = ∫ ⟪u₀, Φ (a, ·)⟫ + ∫ₐᵇ ∫ ⟪f, Φ⟫`,
+$`-\int_a^b \int \langle u, \partial_t\Phi\rangle + \nu \int_a^b \int \langle \nabla u, \nabla\Phi\rangle - \int_a^b \int \langle u, (u\cdot\nabla)\Phi\rangle = \int \langle u_0, \Phi(a, \cdot)\rangle + \int_a^b \int \langle f, \Phi\rangle`,
 
-for every smooth compactly supported field `Φ` on `ℝ × E` whose time slices `Φ (t, ·)` are
-divergence-free and whose support lies in `(-∞, b) × E`
-(`TauCeti.IsNavierStokesSpaceTimeWeakSolution`). For a divergence-free `u` the convective term
-`-∫ ⟪u, (u·∇)Φ⟫` is `∫ ⟪(u·∇)u, Φ⟫`, and the formulation is the one of Leray and Hopf.
+for every smooth compactly supported field $`\Phi` on $`\mathbb{R} \times E` whose time slices
+$`\Phi (t, \cdot)` are divergence-free and whose support lies in $`(-\infty, b) \times E`
+({forward}`TauCeti.IsNavierStokesSpaceTimeWeakSolution`). For a divergence-free $`u` the convective
+term $`-\int \langle u, (u\cdot\nabla)\Phi\rangle` is $`\int \langle (u\cdot\nabla)u, \Phi\rangle`,
+and the formulation is the one of Leray and Hopf.
 
-For `a ≤ b` and `f ∈ L¹(a, b; L²)`, the space-time formulation follows from the definition for
-every field `Φ` that vanishes at time `b`
-(`TauCeti.IsNavierStokesWeakSolution.neg_integral_integral_inner_add_eq`).
-The definition gives, along a weakly continuous representative `w` of `u` with `w a = u₀`, the
-identity `∫ ⟪w t, φ⟫ = ∫ ⟪u₀, φ⟫ + ∫ₐᵗ D(r, φ) dr` for each solenoidal test field `φ`, where
-`D(r, φ) = ∫ ⟪f r, φ⟫ - ν ∫ ⟪∇u r, ∇φ⟫ + ∫ ⟪u r, (u r·∇)φ⟫`. It is applied to the time slices of
-`∂ₜΦ`, which are solenoidal because mixed partial derivatives commute
-(`TestFunction.sliceRight_lineDerivOp_prod_zero_mem_solenoidalSubmodule`). Integrating in `t`,
-Fubini's theorem on the triangle `a ≤ r ≤ t ≤ b` and the fundamental theorem of calculus for
-`t ↦ D(r, Φ (t, ·))` give the formulation. The pairings with the locally integrable fields `f r`,
-`∇u r` and `u r ⊗ u r` are differentiated in time under the integral sign
-(`TauCeti.hasDerivAt_integral_inner_of_contDiff_of_hasCompactSupport`), in an orthonormal basis.
+For $`a \le b` and $`f \in L^1(a, b; L^2)`, the space-time formulation follows from the definition
+for every field $`\Phi` that vanishes at time $`b`
+({forward}`TauCeti.IsNavierStokesWeakSolution.neg_integral_integral_inner_add_eq`). The definition
+gives, along a weakly continuous representative $`w` of $`u` with $`w a = u_0`, the identity
+$`\int \langle w(t), \varphi\rangle = \int \langle u_0, \varphi\rangle + \int_a^t D(r, \varphi)\,dr`
+for each solenoidal test field $`\varphi`, where
+$`D(r, \varphi) = \int \langle f(r), \varphi\rangle - \nu \int \langle \nabla u(r), \nabla\varphi\rangle + \int \langle u(r), (u(r)\cdot\nabla)\varphi\rangle`.
+It is applied to the time slices of $`\partial_t\Phi`, which are solenoidal because mixed partial
+derivatives commute ({name}`TestFunction.sliceRight_lineDerivOp_prod_zero_mem_solenoidalSubmodule`).
+Integrating in $`t`, Fubini's theorem on the triangle $`a \le r \le t \le b` and the fundamental
+theorem of calculus for $`t \mapsto D(r, \Phi (t, \cdot))` give the formulation. The pairings with
+the locally integrable fields $`f(r)`, $`\nabla u r` and $`u r \otimes u r` are differentiated in
+time under the integral sign
+({name}`TauCeti.hasDerivAt_integral_inner_of_contDiff_of_hasCompactSupport`), in an orthonormal
+basis.
 
-Conversely, testing the space-time formulation with the products `Φ (t, x) = ψ t • φ x` gives the
-weak time derivative of `t ↦ ∫ ⟪u t, φ⟫`, and a bump `ψ` equal to one at `a` gives the initial
-value (`TauCeti.IsNavierStokesSpaceTimeWeakSolution.isNavierStokesWeakSolution`).
+Conversely, testing the space-time formulation with the products
+$`\Phi (t, x) = \psi t \cdot \varphi x` gives the weak time derivative of
+$`t \mapsto \int \langle u(t), \varphi\rangle`, and a bump $`\psi` equal to one at $`a` gives the
+initial value ({forward}`TauCeti.IsNavierStokesSpaceTimeWeakSolution.isNavierStokesWeakSolution`).
 
 ## Main declarations
 
-* `TauCeti.IsNavierStokesSpaceTimeWeakSolution`: the space-time weak formulation.
-* `TauCeti.IsNavierStokesWeakSolution.neg_integral_integral_inner_add_eq`: for `a ≤ b` and
-  `f ∈ L¹(a, b; L²)`, a weak solution satisfies the space-time formulation for every test field
-  vanishing at time `b`.
-* `TauCeti.IsNavierStokesWeakSolution.isNavierStokesSpaceTimeWeakSolution` and
-  `TauCeti.IsNavierStokesSpaceTimeWeakSolution.isNavierStokesWeakSolution`: the two implications,
-  both for `f ∈ L¹(a, b; L²)` and the second for `a < b`.
-* `TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSpaceTimeWeakSolution`: for `a < b` and
-  `f ∈ L¹(a, b; L²)`, the two formulations are equivalent.
+* {forward}`TauCeti.IsNavierStokesSpaceTimeWeakSolution`: the space-time weak formulation.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.neg_integral_integral_inner_add_eq`: for $`a \le b`
+  and $`f \in L^1(a, b; L^2)`, a weak solution satisfies the space-time formulation for every test
+  field vanishing at time $`b`.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSpaceTimeWeakSolution` and
+  {forward}`TauCeti.IsNavierStokesSpaceTimeWeakSolution.isNavierStokesWeakSolution`: the two
+  implications, both for $`f \in L^1(a, b; L^2)` and the second for $`a < b`.
+* {forward}`TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSpaceTimeWeakSolution`: for
+  $`a < b` and $`f \in L^1(a, b; L^2)`, the two formulations are equivalent.
 
 ## References
 
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter III, §1.1 (the weak formulation and its equivalence with the formulation in the sense of
   distributions in time, Lemma 1.1).
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
@@ -86,24 +95,27 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable (ν : ℝ) (f : ℝ → Lp E 2 μ) (u₀ : (solenoidalLp E 2 μ).toSubmodule) (a b : ℝ)
   (u : ℝ → SolenoidalW1p E 2 μ) in
-/-- **The space-time weak formulation of the Navier–Stokes equations**
-`∂ₜu + (u·∇)u + ∇p = νΔu + f`, `div u = 0`, `u(a) = u₀` on `[a, b) × E`: `u` lies in the energy
-class `L²(a, b; H¹_σ(E)) ∩ L^∞(a, b; L²(E; E))`, and for every smooth compactly supported field
-`Φ` on `ℝ × E` with support in `(-∞, b) × E` whose time slices `Φ (t, ·)` are divergence-free,
+/-- *The space-time weak formulation of the Navier–Stokes equations*
+$`\partial_t u + (u\cdot\nabla)u + \nabla p = \nu\Delta u + f`, $`\operatorname{div}(u) = 0`,
+$`u(a) = u_0` on $`[a, b) \times E`: {lean}`u` lies in the energy class
+$`L^2(a, b; H^1_\sigma(E)) \cap L^\infty(a, b; L^2(E; E))`, and for every smooth compactly supported
+field $`\Phi` on $`\mathbb{R} \times E` with support in $`(-\infty, b) \times E` whose time slices
+$`\Phi (t, \cdot)` are divergence-free,
 
-`-∫ₐᵇ ∫ ⟪u, ∂ₜΦ⟫ + ν ∫ₐᵇ ∫ ⟪∇u, ∇Φ⟫ - ∫ₐᵇ ∫ ⟪u, (u·∇)Φ⟫ = ∫ ⟪u₀, Φ (a, ·)⟫ + ∫ₐᵇ ∫ ⟪f, Φ⟫`.
+$`-\int_a^b \int \langle u, \partial_t\Phi\rangle + \nu \int_a^b \int \langle \nabla u, \nabla\Phi\rangle - \int_a^b \int \langle u, (u\cdot\nabla)\Phi\rangle = \int \langle u_0, \Phi(a, \cdot)\rangle + \int_a^b \int \langle f, \Phi\rangle`.
 
-Here `∂ₜΦ (t, x) = DΦ (t, x) (1, 0)`, `∇Φ (t, x)` is the derivative of `y ↦ Φ (t, y)` at `x`,
-`(u·∇)Φ = ∇Φ u`, and matrices are paired by the Hilbert–Schmidt inner product. For `a < b` and
-`f ∈ L¹(a, b; L²)` this is equivalent to `TauCeti.IsNavierStokesWeakSolution`
-(`TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSpaceTimeWeakSolution`). -/
+Here $`\partial_t\Phi(t, x) = D\Phi(t, x)(1, 0)`, $`\nabla\Phi (t, x)` is the derivative of
+$`y \mapsto \Phi (t, y)` at $`x`, $`(u\cdot\nabla)\Phi = \nabla\Phi u`, and matrices are paired by
+the Hilbert–Schmidt inner product. For $`a < b` and $`f \in L^1(a, b; L^2)` this is equivalent to
+{name}`TauCeti.IsNavierStokesWeakSolution`
+({forward}`TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSpaceTimeWeakSolution`). -/
 structure IsNavierStokesSpaceTimeWeakSolution : Prop where
-  /-- The solution lies in `L²(a, b; H¹_σ(E))`. -/
+  /-- The solution lies in $`L^2(a, b; H^1_\sigma(E))`. -/
   memLp : MemLp u 2 (volume.restrict (Ioo a b))
-  /-- The solution lies in `L^∞(a, b; L²(E; E))`. -/
+  /-- The solution lies in $`L^\infty(a, b; L^2(E; E))`. -/
   memLp_top : MemLp (fun t ↦ (toLpL E 2 μ (u t) : Lp E 2 μ)) ∞ (volume.restrict (Ioo a b))
   /-- The space-time weak formulation, tested with a smooth compactly supported field with
-  divergence-free time slices and support in `(-∞, b) × E`. -/
+  divergence-free time slices and support in $`(-\infty, b) \times E`. -/
   neg_integral_integral_inner_add_eq ⦃Φ : ℝ × E → E⦄ (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ)
     (hΦc : HasCompactSupport Φ) (hΦs : tsupport Φ ⊆ Iio b ×ˢ univ)
     (hdiv : ∀ t x, LinearMap.trace ℝ E (fderiv ℝ (fun y ↦ Φ (t, y)) x) = 0) :
@@ -117,8 +129,9 @@ structure IsNavierStokesSpaceTimeWeakSolution : Prop where
 section SpaceTimeForm
 
 variable (μ) in
-/-- The time derivative `∫ ⟪f, φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ + ∫ ⟪u, (u·∇)φ⟫` of `t ↦ ∫ ⟪u t, φ⟫` in the weak
-formulation, at time `r`. -/
+/-- The time derivative
+$`\int \langle f, \varphi\rangle - \nu \int \langle \nabla u, \nabla\varphi\rangle + \int \langle u, (u\cdot\nabla)\varphi\rangle`
+of $`t \mapsto \int \langle u(t), \varphi\rangle` in the weak formulation, at time {lean}`r`. -/
 private noncomputable def weakDeriv (ν : ℝ) (f : ℝ → Lp E 2 μ) (u : ℝ → SolenoidalW1p E 2 μ)
     (r : ℝ) (φ : 𝓓((⊤ : Opens E), E)) : ℝ :=
   ∫ x, ⟪f r x, φ x⟫_ℝ ∂μ -
@@ -126,7 +139,7 @@ private noncomputable def weakDeriv (ν : ℝ) (f : ℝ → Lp E 2 μ) (u : ℝ 
     ∫ x, ⟪(toLpL E 2 μ (u r) : Lp E 2 μ) x,
       fderiv ℝ (φ : E → E) x ((toLpL E 2 μ (u r) : Lp E 2 μ) x)⟫_ℝ ∂μ
 
-/-- The time slice `x ↦ Φ (t, x)` of a test field on space-time. -/
+/-- The time slice $`x \mapsto \Phi (t, x)` of a test field on space-time. -/
 private noncomputable def slice (Φ : 𝓓((⊤ : Opens (ℝ × E)), E)) (t : ℝ) :
     𝓓((⊤ : Opens E), E) :=
   TestFunction.sliceRight (mapsTo_univ _ _) Φ t
@@ -138,8 +151,10 @@ private theorem slice_apply (Φ : 𝓓((⊤ : Opens (ℝ × E)), E)) (t : ℝ) (
 
 variable {ν : ℝ} {f : ℝ → Lp E 2 μ} {u : ℝ → SolenoidalW1p E 2 μ}
 
-/-- The weak-formulation derivative at time `r` pairs locally integrable fields with a test field
-`φ` and with its directional derivatives `∂_{b i} φ` in an orthonormal basis `b`. -/
+/-- The weak-formulation derivative at time {lean}`r` pairs locally integrable fields with a test
+field $`\varphi` and with its directional derivatives $`\partial_{b(i)} \varphi` in an orthonormal
+basis {lean}`b`.
+-/
 private theorem exists_weakDeriv_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (r : ℝ) :
     ∃ (w : E → E) (G W : ι → E → E), LocallyIntegrable w μ ∧ (∀ i, LocallyIntegrable (G i) μ) ∧
@@ -171,7 +186,7 @@ private theorem exists_weakDeriv_eq_sum {ι : Type*} [Fintype ι] (b : Orthonorm
 
 omit [μ.IsAddHaarMeasure] [FiniteDimensional ℝ E] in
 /-- Pairing a locally integrable field with the time slices of a space-time test field is
-differentiable in time, with derivative the pairing with the slices of `∂ₜΨ`. -/
+differentiable in time, with derivative the pairing with the slices of $`\partial_t\Psi`. -/
 private theorem hasDerivAt_integral_inner_slice {w : E → E} (hw : LocallyIntegrable w μ)
     (Ψ : 𝓓((⊤ : Opens (ℝ × E)), E)) (τ : ℝ) :
     HasDerivAt (fun τ ↦ ∫ x, ⟪w x, slice Ψ τ x⟫_ℝ ∂μ)
@@ -181,13 +196,14 @@ private theorem hasDerivAt_integral_inner_slice {w : E → E} (hw : LocallyInteg
     Ψ.hasCompactSupport hw τ
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Differentiating a slice in a spatial direction `v` is slicing the derivative along `(0, v)`. -/
+/-- Differentiating a slice in a spatial direction {lean}`v` is slicing the derivative along
+$`(0, v)`. -/
 private theorem lineDerivOp_slice (Ψ : 𝓓((⊤ : Opens (ℝ × E)), E)) (v : E) (τ : ℝ) :
     ∂_{v} (slice Ψ τ) = slice (∂_{((0 : ℝ), v)} Ψ) τ :=
   (TestFunction.sliceRight_lineDerivOp_zero_prod Ψ v τ).symm
 
-/-- The weak-formulation derivative at time `r` of the slices of a space-time test field is
-differentiable in the slicing time, with derivative its value on the slices of `∂ₜΦ`. -/
+/-- The weak-formulation derivative at time {lean}`r` of the slices of a space-time test field is
+differentiable in the slicing time, with derivative its value on the slices of $`\partial_t\Phi`. -/
 private theorem hasDerivAt_weakDeriv_slice (r : ℝ) (Φ : 𝓓((⊤ : Opens (ℝ × E)), E)) (τ : ℝ) :
     HasDerivAt (fun τ ↦ weakDeriv μ ν f u r (slice Φ τ))
       (weakDeriv μ ν f u r (slice (∂_{((1 : ℝ), (0 : E))} Φ) τ)) τ := by
@@ -200,8 +216,9 @@ private theorem hasDerivAt_weakDeriv_slice (r : ℝ) (Φ : 𝓓((⊤ : Opens (�
     (HasDerivAt.fun_sum fun i _ ↦ hasDerivAt_integral_inner_slice (hW i) _ τ)
 
 omit [FiniteDimensional ℝ E] in
-/-- Pairings `∫ ⟪y s, Ψ t⟫` of an integrable path `y` in `L²` with the time slices of a space-time
-test field are integrable on the square `[a, b]²` and on the diagonal. -/
+/-- Pairings $`\int \langle y(s), \Psi(t)\rangle` of an integrable path {lean}`y` in $`L^2` with the
+time slices of a space-time test field are integrable on the square $`[a, b]^2` and on the diagonal.
+-/
 private theorem integrableOn_inner_slice {a b : ℝ} {y : ℝ → Lp E 2 μ}
     (hy : IntegrableOn y (Ioo a b)) (Ψ : 𝓓((⊤ : Opens (ℝ × E)), E)) :
     IntegrableOn (fun p : ℝ × ℝ ↦ ∫ x, ⟪y p.2 x, slice Ψ p.1 x⟫_ℝ ∂μ) (Icc a b ×ˢ Icc a b) ∧
@@ -217,9 +234,9 @@ private theorem integrableOn_inner_slice {a b : ℝ} {y : ℝ → Lp E 2 μ}
     continuous_inner (fun _ ↦ norm_nonneg _) norm_inner_le_norm hy'.aestronglyMeasurable
     hy'.norm hz).mono_set Ioo_subset_Icc_self⟩
 
-/-- For `u` essentially bounded in `L²`, the convective pairings `∫ ⟪u s, (u s·∇) Ψ t⟫` with the
-time slices of a space-time test field are integrable on the square `[a, b]²` and on the
-diagonal. -/
+/-- For {lean}`u` essentially bounded in $`L^2`, the convective pairings
+$`\int \langle u(s), (u(s)\cdot\nabla) \Psi(t)\rangle` with the time slices of a space-time test
+field are integrable on the square $`[a, b]^2` and on the diagonal. -/
 private theorem integrableOn_inner_fderiv_slice {a b : ℝ}
     (hu : MemLp (fun t ↦ (toLpL E 2 μ (u t) : Lp E 2 μ)) ∞ (volume.restrict (Ioo a b)))
     (Ψ : 𝓓((⊤ : Opens (ℝ × E)), E)) :
@@ -276,8 +293,8 @@ private theorem integral_integral_inner_slice_lineDerivOp {w : E → E}
     ((continuous_iff_continuousAt.2 fun τ ↦
       (hasDerivAt_integral_inner_slice hw _ τ).continuousAt).intervalIntegrable s t)
 
-/-- The fundamental theorem of calculus for the weak-formulation derivative at time `r` along the
-time slices of a space-time test field. -/
+/-- The fundamental theorem of calculus for the weak-formulation derivative at time {lean}`r` along
+the time slices of a space-time test field. -/
 private theorem integral_weakDeriv_slice_lineDerivOp (r : ℝ) (Φ : 𝓓((⊤ : Opens (ℝ × E)), E))
     (s t : ℝ) :
     ∫ τ in s..t, weakDeriv μ ν f u r (slice (∂_{((1 : ℝ), (0 : E))} Φ) τ) =
@@ -287,7 +304,8 @@ private theorem integral_weakDeriv_slice_lineDerivOp (r : ℝ) (Φ : 𝓓((⊤ :
       (hasDerivAt_weakDeriv_slice r _ τ).continuousAt).intervalIntegrable s t)
 
 /-- The weak-formulation derivative with the viscous term integrated by parts:
-`∫ ⟪f, φ⟫ + ν ∫ ⟪u, Δφ⟫ + ∫ ⟪u, (u·∇)φ⟫`. -/
+$`\int \langle f, \varphi\rangle + \nu \int \langle u, \Delta\varphi\rangle + \int \langle u, (u\cdot\nabla)\varphi\rangle`.
+-/
 private theorem weakDeriv_eq_add (r : ℝ) (φ : 𝓓((⊤ : Opens E), E)) :
     weakDeriv μ ν f u r φ = ∫ x, ⟪f r x, φ x⟫_ℝ ∂μ +
       ν * ∫ x, ⟪(toLpL E 2 μ (u r) : Lp E 2 μ) x, LineDeriv.laplacianCLM ℝ E _ φ x⟫_ℝ ∂μ +
@@ -298,9 +316,10 @@ private theorem weakDeriv_eq_add (r : ℝ) (φ : 𝓓((⊤ : Opens E), E)) :
       (hasWeakFDerivOn (u r)) φ]
   ring
 
-/-- **Splitting the weak-formulation derivative.** If the three terms of the weak formulation, for
-test fields `φ t` and weighted by `c t`, are integrable on `s`, then
-`∫ c weakDeriv(φ) = ∫ c ∫ ⟪f, φ⟫ - ν ∫ c ∫ ⟪∇u, ∇φ⟫ + ∫ c ∫ ⟪u, (u·∇)φ⟫` on `s`. -/
+/-- *Splitting the weak-formulation derivative.* If the three terms of the weak formulation, for
+test fields $`\varphi t` and weighted by $`c(t)`, are integrable on {lean}`s`, then
+$`\int c \operatorname{weakDeriv}(\varphi) = \int c \int \langle f, \varphi\rangle - \nu \int c \int \langle \nabla u, \nabla\varphi\rangle + \int c \int \langle u, (u\cdot\nabla)\varphi\rangle`
+on {lean}`s`. -/
 private theorem integral_mul_weakDeriv {s : Set ℝ} (c : ℝ → ℝ) (φ : ℝ → 𝓓((⊤ : Opens E), E))
     (h₁ : IntegrableOn (fun t ↦ c t * ∫ x, ⟪f t x, φ t x⟫_ℝ ∂μ) s)
     (h₂ : IntegrableOn (fun t ↦ c t * ∫ x, (weakFDerivL E 2 μ (u t) x).hilbertSchmidtInner
@@ -324,9 +343,9 @@ private theorem integral_mul_weakDeriv {s : Set ℝ} (c : ℝ → ℝ) (φ : ℝ
 
 variable {a b : ℝ} {u₀ : (solenoidalLp E 2 μ).toSubmodule}
 
-/-- For `u` essentially bounded in `L²` and `f ∈ L¹(a, b; L²)`, the weak-formulation derivative at
-time `s` of the time slice at time `t` of a space-time test field is integrable on the square
-`[a, b]²`. -/
+/-- For {lean}`u` essentially bounded in $`L^2` and $`f \in L^1(a, b; L^2)`, the weak-formulation
+derivative at time $`s` of the time slice at time $`t` of a space-time test field is integrable on
+the square $`[a, b]^2`. -/
 private theorem integrableOn_weakDeriv_slice
     (hu : MemLp (fun t ↦ (toLpL E 2 μ (u t) : Lp E 2 μ)) ∞ (volume.restrict (Ioo a b)))
     (hf : IntegrableOn f (Ioo a b)) (Ψ : 𝓓((⊤ : Opens (ℝ × E)), E)) :
@@ -339,9 +358,11 @@ private theorem integrableOn_weakDeriv_slice
   simp only [weakDeriv_eq_add, slice, TestFunction.laplacianCLM_sliceRight b']
   exact (h₁.add (h₂.const_mul ν)).add h₃
 
-/-- **The weak formulation integrated in time.** Along a weakly continuous representative `w` of a
-weak solution with `w a = u₀`, for every solenoidal test field `φ` and every `t ∈ [a, b]`,
-`∫ ⟪w t, φ⟫ = ∫ ⟪u₀, φ⟫ + ∫ₐᵗ (∫ ⟪f, φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ + ∫ ⟪u, (u·∇)φ⟫)`. -/
+/-- *The weak formulation integrated in time.* Along a weakly continuous representative {lean}`w` of
+a weak solution with {lean}`w a = u₀`, for every solenoidal test field {lean}`φ` and every
+$`t \in [a, b]`,
+$`\int \langle w(t), \varphi\rangle = \int \langle u_0, \varphi\rangle + \int_a^t \left(\int \langle f, \varphi\rangle - \nu \int \langle \nabla u, \nabla\varphi\rangle + \int \langle u, (u\cdot\nabla)\varphi\rangle\right)`.
+-/
 private theorem integral_inner_eq_add_integral_weakDeriv
     (h : IsNavierStokesWeakSolution ν f u₀ a b u) (hf : IntegrableOn f (Ioo a b))
     {w : ℝ → (solenoidalLp E 2 μ).toSubmodule}
@@ -359,9 +380,11 @@ private theorem integral_inner_eq_add_integral_weakDeriv
   simp only [weakDeriv]
   linarith
 
-/-- **The space-time weak formulation, for test fields on `ℝ × E`.** For a weak solution with
-`f ∈ L¹(a, b; L²)`, `a ≤ b` and a space-time test field `Φ` with solenoidal time slices vanishing
-at time `b`, `∫ₐᵇ ∫ ⟪u, ∂ₜΦ⟫ = -∫ ⟪u₀, Φ a⟫ - ∫ₐᵇ (∫ ⟪f, Φ⟫ - ν ∫ ⟪∇u, ∇Φ⟫ + ∫ ⟪u, (u·∇)Φ⟫)`. -/
+/-- *The space-time weak formulation, for test fields on $`\mathbb{R} \times E`.* For a weak
+solution with $`f \in L^1(a, b; L^2)`, $`a \le b` and a space-time test field {lean}`Φ` with
+solenoidal time slices vanishing at time {lean}`b`,
+$`\int_a^b \int \langle u, \partial_t\Phi\rangle = -\int \langle u_0, \Phi(a)\rangle - \int_a^b \left(\int \langle f, \Phi\rangle - \nu \int \langle \nabla u, \nabla\Phi\rangle + \int \langle u, (u\cdot\nabla)\Phi\rangle\right)`.
+-/
 private theorem integral_integral_inner_slice_lineDerivOp_eq
     (h : IsNavierStokesWeakSolution ν f u₀ a b u) (hf : IntegrableOn f (Ioo a b)) (hab : a ≤ b)
     {Φ : 𝓓((⊤ : Opens (ℝ × E)), E)} (hΦ : ∀ t, slice Φ t ∈ TestFunction.solenoidalSubmodule ⊤)
@@ -418,16 +441,17 @@ namespace IsNavierStokesWeakSolution
 variable {ν a b : ℝ} {f : ℝ → Lp E 2 μ} {u₀ : (solenoidalLp E 2 μ).toSubmodule}
   {u : ℝ → SolenoidalW1p E 2 μ}
 
-/-- **The space-time weak formulation of the Navier–Stokes equations.** Let `u` be a weak solution
-on `(a, b)` with `a ≤ b`, force `f ∈ L¹(a, b; L²)` and initial value `u₀`. Then for every smooth
-compactly supported field `Φ` on `ℝ × E` whose time slices `Φ (t, ·)` are divergence-free and which
-vanishes at time `b`,
+/-- *The space-time weak formulation of the Navier–Stokes equations.* Let {lean}`u` be a weak
+solution on $`(a, b)` with $`a \le b`, force $`f \in L^1(a, b; L^2)` and initial value {lean}`u₀`.
+Then for every smooth compactly supported field {lean}`Φ` on $`\mathbb{R} \times E` whose time
+slices $`\Phi (t, \cdot)` are divergence-free and which vanishes at time {lean}`b`,
 
-`-∫ₐᵇ ∫ ⟪u, ∂ₜΦ⟫ + ν ∫ₐᵇ ∫ ⟪∇u, ∇Φ⟫ - ∫ₐᵇ ∫ ⟪u, (u·∇)Φ⟫ = ∫ ⟪u₀, Φ (a, ·)⟫ + ∫ₐᵇ ∫ ⟪f, Φ⟫`,
+$`-\int_a^b \int \langle u, \partial_t\Phi\rangle + \nu \int_a^b \int \langle \nabla u, \nabla\Phi\rangle - \int_a^b \int \langle u, (u\cdot\nabla)\Phi\rangle = \int \langle u_0, \Phi(a, \cdot)\rangle + \int_a^b \int \langle f, \Phi\rangle`,
 
-where `∂ₜΦ (t, x) = DΦ (t, x) (1, 0)` and `∇Φ`, `(u·∇)Φ` are the spatial derivative of
-`y ↦ Φ (t, y)` and its value at `u`. For `u` divergence-free, `-∫ ⟪u, (u·∇)Φ⟫` is the convective
-term `∫ ⟪(u·∇)u, Φ⟫`. -/
+where $`\partial_t\Phi(t, x) = D\Phi(t, x)(1, 0)` and $`\nabla\Phi`, $`(u\cdot\nabla)\Phi` are the
+spatial derivative of $`y \mapsto \Phi (t, y)` and its value at {lean}`u`. For {lean}`u`
+divergence-free, $`-\int \langle u, (u\cdot\nabla)\Phi\rangle` is the convective term
+$`\int \langle (u\cdot\nabla)u, \Phi\rangle`. -/
 theorem neg_integral_integral_inner_add_eq (h : IsNavierStokesWeakSolution ν f u₀ a b u)
     (hf : IntegrableOn f (Ioo a b)) (hab : a ≤ b) {Φ : ℝ × E → E}
     (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : HasCompactSupport Φ)
@@ -470,7 +494,7 @@ theorem neg_integral_integral_inner_add_eq (h : IsNavierStokesWeakSolution ν f 
   simp only [slice_apply, TestFunction.lineDerivOp_apply_eq_fderiv, hsl, hΨ] at core
   linarith
 
-/-- **A weak solution satisfies the space-time weak formulation.** For `f ∈ L¹(a, b; L²)`, a weak
+/-- *A weak solution satisfies the space-time weak formulation.* For $`f \in L^1(a, b; L^2)`, a weak
 solution is a solution of the space-time weak formulation. -/
 theorem isNavierStokesSpaceTimeWeakSolution (h : IsNavierStokesWeakSolution ν f u₀ a b u)
     (hf : IntegrableOn f (Ioo a b)) : IsNavierStokesSpaceTimeWeakSolution ν f u₀ a b u where
@@ -492,10 +516,11 @@ section Converse
 variable {ν a b : ℝ} {f : ℝ → Lp E 2 μ} {u₀ : (solenoidalLp E 2 μ).toSubmodule}
   {u : ℝ → SolenoidalW1p E 2 μ}
 
-/-- **The space-time weak formulation tested with products.** If `u` satisfies the space-time weak
-formulation, then for every solenoidal test field `φ` and every smooth compactly supported `ψ`
-vanishing near time `b`, `∫ₐᵇ ψ' ∫ ⟪u, φ⟫ = -ψ a ∫ ⟪u₀, φ⟫ - ∫ₐᵇ ψ (∫ ⟪f, φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ +
-∫ ⟪u, (u·∇)φ⟫)`. -/
+/-- *The space-time weak formulation tested with products.* If {lean}`u` satisfies the space-time
+weak formulation, then for every solenoidal test field {lean}`φ` and every smooth compactly
+supported {lean}`ψ` vanishing near time {lean}`b`,
+$`\int_a^b \psi' \int \langle u, \varphi\rangle = -\psi(a) \int \langle u_0, \varphi\rangle - \int_a^b \psi \left(\int \langle f, \varphi\rangle - \nu \int \langle \nabla u, \nabla\varphi\rangle + \int \langle u, (u\cdot\nabla)\varphi\rangle\right)`.
+-/
 private theorem integral_deriv_mul_eq (h : IsNavierStokesSpaceTimeWeakSolution ν f u₀ a b u)
     (hf : IntegrableOn f (Ioo a b))
     {φ : 𝓓((⊤ : Opens E), E)} (hφ : φ ∈ TestFunction.solenoidalSubmodule ⊤) {ψ : ℝ → ℝ}
@@ -543,9 +568,9 @@ private theorem integral_deriv_mul_eq (h : IsNavierStokesSpaceTimeWeakSolution �
   rw [integral_mul_weakDeriv ψ (fun _ ↦ φ) (hb h₁) (hb h₂) (hb h₃)]
   linarith
 
-/-- For a solution of the space-time weak formulation with `f ∈ L¹(a, b; L²)` and `a < b`, the
-pairing `t ↦ ∫ ⟪u t, φ⟫` with a solenoidal test field has the weak derivative of the weak
-formulation on `(a, b)`, given its integrability `hD`. -/
+/-- For a solution of the space-time weak formulation with $`f \in L^1(a, b; L^2)` and $`a < b`, the
+pairing $`t \mapsto \int \langle u(t), \varphi\rangle` with a solenoidal test field has the weak
+derivative of the weak formulation on $`(a, b)`, given its integrability {lean}`hD`. -/
 private theorem hasWeakLineDerivOn_integral_inner
     (h : IsNavierStokesSpaceTimeWeakSolution ν f u₀ a b u) (hab : a < b)
     (hf : IntegrableOn f (Ioo a b)) {φ : 𝓓((⊤ : Opens E), E)}
@@ -570,9 +595,10 @@ private theorem hasWeakLineDerivOn_integral_inner
     intervalIntegral.integral_eq_integral_Ioo_of_le hab.le]
   simpa only [smul_eq_mul] using key
 
-/-- **The space-time weak formulation implies the weak formulation.** For `a < b` and
-`f ∈ L¹(a, b; L²)`, a solution of the space-time weak formulation is a weak solution. Only the
-products `Φ (t, x) = ψ t • φ x` of a function of time and a solenoidal test field are used. -/
+/-- *The space-time weak formulation implies the weak formulation.* For $`a < b` and
+$`f \in L^1(a, b; L^2)`, a solution of the space-time weak formulation is a weak solution. Only the
+products $`\Phi (t, x) = \psi t \cdot \varphi x` of a function of time and a solenoidal test field
+are used. -/
 theorem IsNavierStokesSpaceTimeWeakSolution.isNavierStokesWeakSolution
     (h : IsNavierStokesSpaceTimeWeakSolution ν f u₀ a b u) (hab : a < b)
     (hf : IntegrableOn f (Ioo a b)) :
@@ -609,9 +635,9 @@ theorem IsNavierStokesSpaceTimeWeakSolution.isNavierStokesWeakSolution
   filter_upwards [hgv.filter_mono (nhdsGT_inf_ae_le_ae_restrict_Ioo hab)] with t ht
   exact ht.symm
 
-/-- **The two weak formulations of the Navier–Stokes equations are equivalent.** For `a < b` and
-`f ∈ L¹(a, b; L²)`, `u` is a weak solution, tested with time-independent solenoidal test fields
-in the sense of distributions on `(a, b)`, exactly when it solves the space-time weak
+/-- *The two weak formulations of the Navier–Stokes equations are equivalent.* For $`a < b` and
+$`f \in L^1(a, b; L^2)`, {lean}`u` is a weak solution, tested with time-independent solenoidal test
+fields in the sense of distributions on $`(a, b)`, exactly when it solves the space-time weak
 formulation. -/
 theorem isNavierStokesWeakSolution_iff_isNavierStokesSpaceTimeWeakSolution (hab : a < b)
     (hf : IntegrableOn f (Ioo a b)) :

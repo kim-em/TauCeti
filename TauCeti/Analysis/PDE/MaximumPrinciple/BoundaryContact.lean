@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma
 public import TauCeti.Analysis.Normed.Affine.AddTorsor.TangentBall
 
+set_option doc.verso true
+
 /-!
 # Boundary contact for elliptic subsolutions
 

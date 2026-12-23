@@ -14,49 +14,57 @@ import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Potential
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.ShellPotential
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss's law for the Newtonian potential on spheres
 
-Let `Gₙ = TauCeti.newtonianKernel n` be the Newtonian kernel of `ℝⁿ`, `n ≥ 3`, let `σ` be the
-surface measure `volume.toSphere` on the unit sphere `S`, and let `u = Gₙ ⋆ ρ` be the Newtonian
-potential of a density `ρ`. **Gauss's law** says that the outward flux of the gradient of `u`
-through a sphere is minus the mass the sphere encloses: for `ρ` of class `C¹` with compact
-support, every centre `c` and every radius `R > 0`,
+Let $`G_n`, that is {name}`TauCeti.newtonianKernel` applied to $`n`, be the Newtonian kernel of
+$`\mathbb{R}^n`, $`n \ge 3`, let $`\sigma` be the surface measure
+{name}`MeasureTheory.Measure.toSphere` of {name}`MeasureTheory.volume` on the unit sphere $`S`, and
+let $`u = G_n \star \rho` be the Newtonian potential of a density $`\rho`. *Gauss's law* says that
+the outward flux of the gradient of $`u` through a sphere is minus the mass the sphere encloses: for
+$`\rho` of class $`C^1` with compact support, every centre $`c` and every radius $`R > 0`,
 
-`R^(n - 1) ∫_S Du(c + R θ) θ dσ(θ) = -∫_{ball c R} ρ`.
+$`R^{n - 1} \int_S Du(c + R \theta)\, \theta \, d\sigma(\theta) = -\int_{\operatorname{ball}(c, R)} \rho`.
 
-The sphere may meet the support of `ρ`. For a unit point mass at the centre in place of `ρ` this
-is the flux identity `TauCeti.integral_fderiv_newtonianKernel_sub_sphere_normal`.
+The sphere may meet the support of $`\rho`. For a unit point mass at the centre in place of $`\rho`
+this is the flux identity
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Flux")}`TauCeti.integral_fderiv_newtonianKernel_sub_sphere_normal`.
 
 ## The argument
 
-The spherical mean `m(R) = ∫_S u(c + R θ) dσ(θ)` of the potential is computed by Fubini's theorem
-and Newton's shell theorem (`TauCeti.integral_newtonianKernel_sub_smul_sphere`): the shell of
-radius `R` about `c` sees the point `y` as `max(‖y - c‖, R)^(2 - n) / (n - 2)`, so
+The spherical mean $`m(R) = \int_S u(c + R \theta) \, d\sigma(\theta)` of the potential is computed
+by Fubini's theorem and Newton's shell theorem
+({name}`TauCeti.integral_newtonianKernel_sub_smul_sphere`): the shell of radius $`R` about $`c` sees
+the point $`y` as $`\max(\|y - c\|, R)^{2 - n} / (n - 2)`, so
 
-`m(R) = (n - 2)⁻¹ ∫ max(‖y - c‖, R)^(2 - n) ρ(y) dy`
+$`m(R) = (n - 2)^{-1} \int \max(\|y - c\|, R)^{2 - n} \rho(y) \, dy`
 
-for every integrable `ρ`. The integrand is Lipschitz in `R` away from `0`, and differentiable in
-`R` off the sphere `‖y - c‖ = R`, which is Lebesgue-null, with derivative `(2 - n) R^(1 - n) ρ(y)`
-inside the ball and `0` outside. Differentiating under the integral sign gives
-`m'(R) = -R^(1 - n) ∫_{ball c R} ρ`, for every integrable `ρ`. When `ρ` is `C¹` with compact
-support, `u` is `C¹`, and differentiating `m` under the integral over the sphere
-(`ContDiff.hasDerivAt_integral_toSphere_add_smul`) gives `m'(R) = ∫_S Du(c + R θ) θ dσ(θ)`.
+for every integrable $`\rho`. The integrand is Lipschitz in $`R` away from $`0`, and differentiable
+in $`R` off the sphere $`\|y - c\| = R`, which is Lebesgue-null, with derivative
+$`(2 - n) R^{1 - n} \rho(y)` inside the ball and $`0` outside. Differentiating under the integral
+sign gives $`m'(R) = -R^{1 - n} \int_{\operatorname{ball}(c, R)} \rho`, for every integrable
+$`\rho`. When $`\rho` is $`C^1` with compact support, $`u` is $`C^1`, and differentiating $`m` under
+the integral over the sphere ({name}`ContDiff.hasDerivAt_integral_toSphere_add_smul`) gives
+$`m'(R) = \int_S Du(c + R \theta)\, \theta \, d\sigma(\theta)`.
 
 ## Main declarations
 
-* `TauCeti.hasDerivAt_integral_max_norm_sub_rpow_smul`: the radial derivative of
-  `r ↦ ∫ max(‖y - c‖, r)^p ρ(y) dy` for `p ≤ 0`.
-* `TauCeti.integral_toSphere_newtonianKernel_convolution_add_smul`: the spherical mean of the
-  Newtonian potential of an integrable density.
-* `TauCeti.hasDerivAt_integral_toSphere_newtonianKernel_convolution_add_smul`: Gauss's law in
-  integrated form, `m'(R) = -R^(1 - n) ∫_{ball c R} ρ`, for integrable `ρ`.
-* `TauCeti.flux_newtonianKernel_convolution_sphere`: Gauss's law on spheres.
+* {forward}`TauCeti.hasDerivAt_integral_max_norm_sub_rpow_smul`: the radial derivative of
+  $`r \mapsto \int \max(\|y - c\|, r)^p \rho(y) \, dy` for $`p \le 0`.
+* {forward}`TauCeti.integral_toSphere_newtonianKernel_convolution_add_smul`: the spherical mean of
+  the Newtonian potential of an integrable density.
+* {forward}`TauCeti.hasDerivAt_integral_toSphere_newtonianKernel_convolution_add_smul`: Gauss's law
+  in integrated form, $`m'(R) = -R^{1 - n} \int_{\operatorname{ball}(c, R)} \rho`, for integrable
+  $`\rho`.
+* {forward}`TauCeti.flux_newtonianKernel_convolution_sphere`: Gauss's law on spheres.
 
 ## References
 
-* O. D. Kellogg, *Foundations of Potential Theory*, Springer, 1929, Ch. II, Section 7,
+* O. D. Kellogg, _Foundations of Potential Theory_, Springer, 1929, Ch. II, Section 7,
   pp. 42-43 (Gauss's theorem).
 -/
 
@@ -73,10 +81,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The radial derivative of a truncated potential.** For `p ≤ 0`, `ρ` integrable and `R > 0`,
-the map `r ↦ ∫ max(‖y - c‖, r)^p ρ(y) dy` has derivative `p R^(p - 1) ∫_{ball c R} ρ` at `R`.
-For `p = 2 - n` this is, up to the factor `(n - 2)⁻¹`, the radial derivative of the spherical
-mean of the Newtonian potential, `TauCeti.integral_toSphere_newtonianKernel_convolution_add_smul`.
+/-- *The radial derivative of a truncated potential.* For $`p \le 0`, {lean}`ρ` integrable and
+$`R > 0`, the map $`r \mapsto \int \max(\|y - c\|, r)^p \rho(y) \, dy` has derivative
+$`p R^{p - 1} \int_{\operatorname{ball}(c, R)} \rho` at {lean}`R`. For $`p = 2 - n` this is, up to
+the factor $`(n - 2)^{-1}`, the radial derivative of the spherical mean of the Newtonian potential,
+{forward}`TauCeti.integral_toSphere_newtonianKernel_convolution_add_smul`.
 -/
 theorem hasDerivAt_integral_max_norm_sub_rpow_smul {p : ℝ} (hp : p ≤ 0) {ρ : E → F}
     (hρ : Integrable ρ μ) (c : E) {R : ℝ} (hR : 0 < R) :
@@ -129,15 +138,16 @@ end Truncated
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The kernel of the shell of radius `R` about `c`, seen from `y`, is the shell kernel of radius
-`R` about the origin seen from `y - c`. -/
+/-- The kernel of the shell of radius {lean}`R` about {lean}`c`, seen from {lean}`y`, is the shell
+kernel of radius {lean}`R` about the origin seen from $`y - c`. -/
 private theorem newtonianKernel_add_smul_sub (c y θ : EuclideanSpace ℝ (Fin n)) (R : ℝ) :
     newtonianKernel n (c + R • θ - y) = newtonianKernel n (y - c - R • θ) :=
   newtonianKernel_eq_of_norm_eq n <| by rw [← norm_neg]; congr 1; abel
 
-/-- At the centre, the spherical mean of the Newtonian potential is `σ(S) (Gₙ ⋆ ρ)(c)`, which is
-`(n - 2)⁻¹ ∫ ‖y - c‖^(2 - n) ρ(y) dy`. Both sides are Bochner integrals of the same function up to
-a constant factor, so no integrability is needed. -/
+/-- At the centre, the spherical mean of the Newtonian potential is
+$`\sigma(S) \, (G_n \star \rho)(c)`, which is $`(n - 2)^{-1} \int \|y - c\|^{2 - n} \rho(y) \, dy`.
+Both sides are Bochner integrals of the same function up to a constant factor, so no integrability
+is needed. -/
 private theorem integral_toSphere_newtonianKernel_convolution_add_zero_smul [CompleteSpace F]
     (ρ : EuclideanSpace ℝ (Fin n) → F) (c : EuclideanSpace ℝ (Fin n)) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1,
@@ -151,12 +161,12 @@ private theorem integral_toSphere_newtonianKernel_convolution_add_zero_smul [Com
   simp only [smul_smul, toSphere_real_univ_mul_newtonianKernel, max_eq_left (norm_nonneg _),
     norm_sub_rev c y, div_eq_inv_mul]
 
-/-- **The spherical mean of the Newtonian potential.** For `n ≥ 3`, `ρ` integrable and `R ≥ 0`,
-the integral of the Newtonian potential `Gₙ ⋆ ρ` over the sphere of radius `R` about `c`,
-parametrized by the unit sphere with its surface measure, is
-`(n - 2)⁻¹ ∫ max(‖y - c‖, R)^(2 - n) ρ(y) dy`: by Newton's shell theorem, the mass inside the
-sphere contributes as if it were at the centre, and the mass outside as if it were spread over
-the sphere through it. -/
+/-- *The spherical mean of the Newtonian potential.* For $`n \ge 3`, {lean}`ρ` integrable and
+$`R \ge 0`, the integral of the Newtonian potential $`G_n \star \rho` over the sphere of radius
+{lean}`R` about {lean}`c`, parametrized by the unit sphere with its surface measure, is
+$`(n - 2)^{-1} \int \max(\|y - c\|, R)^{2 - n} \rho(y) \, dy`: by Newton's shell theorem, the mass
+inside the sphere contributes as if it were at the centre, and the mass outside as if it were spread
+over the sphere through it. -/
 theorem integral_toSphere_newtonianKernel_convolution_add_smul (hn : 3 ≤ n)
     {ρ : EuclideanSpace ℝ (Fin n) → F} (hρ : Integrable ρ) (c : EuclideanSpace ℝ (Fin n)) {R : ℝ}
     (hR : 0 ≤ R) :
@@ -204,9 +214,9 @@ theorem integral_toSphere_newtonianKernel_convolution_add_smul (hn : 3 ≤ n)
   simp_rw [integral_smul_const, hshell, div_eq_inv_mul, mul_smul]
   rw [integral_smul]
 
-/-- **Gauss's law, integrated form.** For `n ≥ 3`, `ρ` integrable and `R > 0`, the spherical mean
-`m(r) = ∫_S (Gₙ ⋆ ρ)(c + r θ) dσ(θ)` of the Newtonian potential has derivative
-`-R^(1 - n) ∫_{ball c R} ρ` at `R`. -/
+/-- *Gauss's law, integrated form.* For $`n \ge 3`, {lean}`ρ` integrable and $`R > 0`, the spherical
+mean $`m(r) = \int_S (G_n \star \rho)(c + r \theta) \, d\sigma(\theta)` of the Newtonian potential
+has derivative $`-R^{1 - n} \int_{\operatorname{ball}(c, R)} \rho` at {lean}`R`. -/
 theorem hasDerivAt_integral_toSphere_newtonianKernel_convolution_add_smul (hn : 3 ≤ n)
     {ρ : EuclideanSpace ℝ (Fin n) → F} (hρ : Integrable ρ) (c : EuclideanSpace ℝ (Fin n)) {R : ℝ}
     (hR : 0 < R) :
@@ -224,11 +234,12 @@ theorem hasDerivAt_integral_toSphere_newtonianKernel_convolution_add_smul (hn : 
   filter_upwards [lt_mem_nhds hR] with r hr
   exact integral_toSphere_newtonianKernel_convolution_add_smul hn hρ c hr.le
 
-/-- **Gauss's law on spheres.** For `n ≥ 3` and `ρ` of class `C¹` with compact support, the
-outward flux of the gradient of the Newtonian potential `u = Gₙ ⋆ ρ` through the sphere of
-radius `R > 0` about `c` is minus the mass inside it:
-`R^(n - 1) ∫_S Du(c + R θ) θ dσ(θ) = -∫_{ball c R} ρ`, where `σ` is the surface measure of the
-unit sphere. The sphere may meet the support of `ρ`. -/
+/-- *Gauss's law on spheres.* For $`n \ge 3` and {lean}`ρ` of class $`C^1` with compact support, the
+outward flux of the gradient of the Newtonian potential $`u = G_n \star \rho` through the sphere of
+radius $`R > 0` about {lean}`c` is minus the mass inside it:
+$`R^{n - 1} \int_S Du(c + R \theta)\, \theta \, d\sigma(\theta) = -\int_{\operatorname{ball}(c, R)} \rho`,
+where $`\sigma` is the surface measure of the unit sphere. The sphere may meet the support of
+{lean}`ρ`. -/
 theorem flux_newtonianKernel_convolution_sphere (hn : 3 ≤ n)
     {ρ : EuclideanSpace ℝ (Fin n) → F} (hρ : ContDiff ℝ 1 ρ) (hc : HasCompactSupport ρ)
     (c : EuclideanSpace ℝ (Fin n)) {R : ℝ} (hR : 0 < R) :

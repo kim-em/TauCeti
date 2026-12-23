@@ -19,71 +19,79 @@ import TauCeti.Analysis.PDE.Regularity.HarmonicReplacement
 import TauCeti.Analysis.PDE.WeakLaplacian
 import TauCeti.Analysis.Sobolev.WeakDeriv.Convolution.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newtonian potential of square-integrable data
 
-Let `n = 1` or `n ≥ 3`, let `Gₙ = TauCeti.newtonianKernel n` be the Newtonian kernel of `ℝⁿ`,
-and let `f` be integrable with compact support. The Newtonian potential `Gₙ ⋆ f`,
-`(Gₙ ⋆ f) x = ∫ Gₙ(x - y) f(y) dy`, of a `C²` function `f` is a classical solution of Poisson's
-equation `-Δu = f` (`TauCeti.laplacian_newtonianKernel_convolution`). This file shows that for
-rough data it is a weak solution:
+Let $`n = 1` or $`n \ge 3`, let $`G_n` (that is, {name}`TauCeti.newtonianKernel` $`n`) be the
+Newtonian kernel of $`\mathbb{R}^n`, and let $`f` be integrable with compact support. The Newtonian
+potential $`G_n \star f`, $`(G_n \star f)(x) = \int G_n(x - y) f(y)\, dy`, of a $`C^2` function $`f`
+is a classical solution of Poisson's equation $`-\Delta u = f`
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Potential")}`TauCeti.laplacian_newtonianKernel_convolution`).
+This file shows that for rough data it is a weak solution:
 
-* `Gₙ ⋆ f` is weakly differentiable on every open set, with weak derivative `∇Gₙ ⋆ f`, the
-  convolution of `f` with the locally integrable derivative of the kernel
-  (`TauCeti.hasWeakFDerivOn_newtonianKernel_convolution`);
-* `-Δ(Gₙ ⋆ f) = f` in the sense of distributions: `∫ Δφ (Gₙ ⋆ f) = -∫ φ f` for every `C²`
-  function `φ` with compact support (`TauCeti.integral_laplacian_mul_newtonianKernel_convolution`);
-* if `f ∈ L²`, then on every bounded open set `Ω` the potential lies in `H¹(Ω)` and satisfies
-  `∫_Ω ∇v · ∇(Gₙ ⋆ f) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`
-  (`TauCeti.PDE.exists_value_ae_eq_newtonianKernel_convolution_and_energyFormH1_eq`).
+* $`G_n \star f` is weakly differentiable on every open set, with weak derivative
+  $`\nabla G_n \star f`, the convolution of $`f` with the locally integrable derivative of the
+  kernel ({forward}`TauCeti.hasWeakFDerivOn_newtonianKernel_convolution`);
+* $`-\Delta(G_n \star f) = f` in the sense of distributions:
+  $`\int \Delta\varphi \, (G_n \star f) = -\int \varphi f` for every $`C^2` function $`\varphi` with
+  compact support ({forward}`TauCeti.integral_laplacian_mul_newtonianKernel_convolution`);
+* if $`f \in L^2`, then on every bounded open set $`\Omega` the potential lies in $`H^1(\Omega)` and
+  satisfies $`\int_{\Omega} \nabla v \cdot \nabla(G_n \star f) = \int_{\Omega} f v` for every
+  $`v \in H^1_0(\Omega)`
+  ({forward}`TauCeti.PDE.exists_value_ae_eq_newtonianKernel_convolution_and_energyFormH1_eq`).
 
-The last statement gives the **Green representation of the weak Dirichlet solution for `L²`
-data**. Let `u ∈ H¹₀(Ω)` be the weak solution of `-Δu = f` in `Ω`, `u = 0` on `∂Ω`, given by the
-Lax--Milgram theorem. The difference `Gₙ ⋆ f - u` lies in `H¹(Ω)` and solves `Δh = 0` weakly, so by
-Weyl's lemma it agrees almost everywhere with a harmonic function `h`, and
+The last statement gives the *Green representation of the weak Dirichlet solution for $`L^2` data*.
+Let $`u \in H^1_0(\Omega)` be the weak solution of $`-\Delta u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`, given by the Lax--Milgram theorem. The difference $`G_n \star f - u` lies in
+$`H^1(\Omega)` and solves $`\Delta h = 0` weakly, so by Weyl's lemma it agrees almost everywhere
+with a harmonic function $`h`, and
 
-`u = Gₙ ⋆ f - h` almost everywhere on `Ω`
+$`u = G_n \star f - h` almost everywhere on $`\Omega`
 
-(`TauCeti.PDE.IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq_of_memLp`). Since
-`u ∈ H¹₀(Ω)`, the harmonic correction `h` has the boundary values of the Newtonian potential, as
-the theorem also states: `h - Gₙ ⋆ f ∈ H¹₀(Ω)`, which is the trace condition `h = Gₙ ⋆ f` on `∂Ω`
-when `Ω` is a bounded Lipschitz domain
-(`TauCeti.W1p.mem_w1p0Submodule_iff_frontierTrace_eq_zero`). So `h` is the
-harmonic replacement of `Gₙ ⋆ f`, which is unique
-(`TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq`). For `C²` data with
-compact support and `Ω` a ball the same representation holds with `h` continuous up to the
-sphere and equal to `Gₙ ⋆ f` there
-(`TauCeti.PDE.IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq`); here neither
-smoothness of the data nor regularity of `∂Ω` is used.
+({forward}`TauCeti.PDE.IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq_of_memLp`). Since
+$`u \in H^1_0(\Omega)`, the harmonic correction $`h` has the boundary values of the Newtonian
+potential, as the theorem also states: $`h - G_n \star f \in H^1_0(\Omega)`, which is the trace
+condition $`h = G_n \star f` on $`\partial\Omega` when $`\Omega` is a bounded Lipschitz domain
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Frontier")}`TauCeti.W1p.mem_w1p0Submodule_iff_frontierTrace_eq_zero`).
+So $`h` is the harmonic replacement of $`G_n \star f`, which is unique
+({name}`TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq`). For $`C^2` data
+with compact support and $`\Omega` a ball the same representation holds with $`h` continuous up to
+the sphere and equal to $`G_n \star f` there
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DirichletBall")}`TauCeti.PDE.IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq`);
+here neither smoothness of the data nor regularity of $`\partial\Omega` is used.
 
 ## The argument
 
 The kernel is locally integrable with locally integrable derivative
-(`TauCeti.locallyIntegrable_newtonianKernel`, `TauCeti.locallyIntegrable_fderiv_newtonianKernel`),
-and integration by parts against it holds across the pole
-(`TauCeti.integral_fderiv_mul_newtonianKernel_sub`). Pairing the potential with a test function
-`ψ` and exchanging the integrals
-(`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`),
+({name}`TauCeti.locallyIntegrable_newtonianKernel`,
+{name}`TauCeti.locallyIntegrable_fderiv_newtonianKernel`), and integration by parts against it holds
+across the pole ({name}`TauCeti.integral_fderiv_mul_newtonianKernel_sub`). Pairing the potential
+with a test function $`\psi` and exchanging the integrals
+({name (scope := "TauCeti.Analysis.Convolution.Basic")}`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`),
 
-`∫ ψ (Gₙ ⋆ f) = ∫ f(y) (∫ ψ(x) Gₙ(x - y) dx) dy`,
+$`\int \psi \, (G_n \star f) = \int f(y) \left(\int \psi(x) G_n(x - y)\, dx\right) dy`,
 
-moves every derivative from the potential onto the kernel with pole `y`. With `ψ = ∂ᵥφ` this gives
-the weak derivative (`TauCeti.hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub`),
-and with `ψ = Δφ` the distributional identity `-ΔGₙ = δ`
-(`TauCeti.integral_laplacian_mul_newtonianKernel_sub`) gives Poisson's equation. Square
+moves every derivative from the potential onto the kernel with pole $`y`. With
+$`\psi = \partial_v \varphi` this gives the weak derivative
+({name}`TauCeti.hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub`), and with
+$`\psi = \Delta\varphi` the distributional identity $`-\Delta G_n = \delta`
+({name}`TauCeti.integral_laplacian_mul_newtonianKernel_sub`) gives Poisson's equation. Square
 integrability on bounded sets is Young's inequality applied to the kernel cut off to a ball
-(`HasCompactSupport.memLp_convolution_right_of_isBounded`). Poisson's equation against the test
-functions on `Ω` then gives the weak formulation against `H¹₀(Ω)`
-(`TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_of_forall_integral_laplacian_smul_eq`).
+({name}`HasCompactSupport.memLp_convolution_right_of_isBounded`). Poisson's equation against the
+test functions on $`\Omega` then gives the weak formulation against $`H^1_0(\Omega)`
+({name}`TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_of_forall_integral_laplacian_smul_eq`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.1 (the Newtonian potential)
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.1 (the Newtonian potential)
   and Section 6.2 (weak solutions).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.1 (the gradient of the Newtonian potential is the potential of the kernel's gradient).
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Theorem 6.21 (the Newtonian potential of locally
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Theorem 6.21 (the Newtonian potential of locally
   integrable data solves Poisson's equation in the sense of distributions).
 -/
 
@@ -98,10 +106,10 @@ open scoped Convolution Distributions Gradient InnerProductSpace
 
 variable {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ}
 
-/-- **The Newtonian potential is weakly differentiable.** In every dimension, for `f` integrable
-with compact support, the derivative of the Newtonian potential `Gₙ ⋆ f` on every open set is,
-weakly, the convolution `∇Gₙ ⋆ f`, `x ↦ ∫ f(x - y) • DGₙ(y) dy`, of `f` with the locally
-integrable derivative of the kernel. -/
+/-- *The Newtonian potential is weakly differentiable.* In every dimension, for {lean}`f` integrable
+with compact support, the derivative of the Newtonian potential $`G_n \star f` on every open set is,
+weakly, the convolution $`\nabla G_n \star f`, $`x \mapsto \int f(x - y) \cdot DG_n(y)\, dy`, of
+{lean}`f` with the locally integrable derivative of the kernel. -/
 theorem hasWeakFDerivOn_newtonianKernel_convolution (hf : Integrable f)
     (hfc : HasCompactSupport f) (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     HasWeakFDerivOn volume Ω (newtonianKernel n ⋆ f)
@@ -111,9 +119,10 @@ theorem hasWeakFDerivOn_newtonianKernel_convolution (hf : Integrable f)
     (fun _ hg hgc v t ↦ integral_fderiv_mul_newtonianKernel_sub (hg.of_le (by simp)) hgc v t)
     hf hfc Ω
 
-/-- **The Newtonian potential solves Poisson's equation in the sense of distributions.** For
-`n = 1` or `n ≥ 3` and `f` integrable with compact support, `-Δ(Gₙ ⋆ f) = f` weakly: for every
-`C²` function `φ` with compact support, `∫ Δφ (Gₙ ⋆ f) = -∫ φ f`. -/
+/-- *The Newtonian potential solves Poisson's equation in the sense of distributions.* For $`n = 1`
+or $`n \ge 3` and {lean}`f` integrable with compact support, $`-\Delta(G_n \star f) = f` weakly: for
+every $`C^2` function {lean}`φ` with compact support,
+$`\int \Delta\varphi \, (G_n \star f) = -\int \varphi f`. -/
 theorem integral_laplacian_mul_newtonianKernel_convolution (hn : n ≠ 2) (hn0 : n ≠ 0)
     (hf : Integrable f) (hfc : HasCompactSupport f) {φ : EuclideanSpace ℝ (Fin n) → ℝ}
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) :
@@ -124,11 +133,13 @@ theorem integral_laplacian_mul_newtonianKernel_convolution (hn : n ≠ 2) (hn0 :
 
 namespace PDE
 
-/-- **The Newtonian potential of `L²` data is a weak solution of Poisson's equation in `H¹`.** Let
-`n = 1` or `n ≥ 3`, let `Ω ⊆ ℝⁿ` be a bounded open set and let `f ∈ L²(ℝⁿ)` have compact support.
-Then the Newtonian potential `Gₙ ⋆ f` is represented on `Ω` by an element `w` of `H¹(Ω)`, whose
-weak gradient is the convolution `∇Gₙ ⋆ f`, and `w` solves `-Δw = f` weakly in `Ω`:
-`∫_Ω ∇v · ∇w = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. No boundary condition is imposed on `w`. -/
+/-- *The Newtonian potential of $`L^2` data is a weak solution of Poisson's equation in $`H^1`.* Let
+$`n = 1` or $`n \ge 3`, let $`\Omega \subseteq \mathbb{R}^n` be a bounded open set and let
+$`f \in L^2(\mathbb{R}^n)` have compact support. Then the Newtonian potential $`G_n \star f` is
+represented on $`\Omega` by an element $`w` of $`H^1(\Omega)`, whose weak gradient is the
+convolution $`\nabla G_n \star f`, and $`w` solves $`-\Delta w = f` weakly in $`\Omega`:
+$`\int_{\Omega} \nabla v \cdot \nabla w = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`. No
+boundary condition is imposed on $`w`. -/
 theorem exists_value_ae_eq_newtonianKernel_convolution_and_energyFormH1_eq (hn : n ≠ 2)
     (hn0 : n ≠ 0) {Omega : Opens (EuclideanSpace ℝ (Fin n))}
     (hOmega : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin n))))
@@ -151,13 +162,14 @@ theorem exists_value_ae_eq_newtonianKernel_convolution_and_energyFormH1_eq (hn :
   simpa only [smul_eq_mul] using integral_laplacian_mul_newtonianKernel_convolution hn hn0 hfi hfc
     (φ.contDiff.of_le (by simp)) φ.hasCompactSupport
 
-/-- **The Green representation of the weak Dirichlet solution for `L²` data.** Let `n = 1` or
-`n ≥ 3`, let `Ω ⊆ ℝⁿ` be a bounded open set, let `f ∈ L²(ℝⁿ)` have compact support and let
-`g ∈ L²(Ω)` agree with `f` on `Ω`. If `u ∈ H¹₀(Ω)` is the weak solution of `-Δu = g` in `Ω`,
-`u = 0` on `∂Ω`, then `u` is the Newtonian potential corrected by a harmonic function: there is
-`h`, harmonic on `Ω`, with `u = Gₙ ⋆ f - h` almost everywhere on `Ω`, and `h` has the boundary
-values of `Gₙ ⋆ f` in the Sobolev sense: both lie in `H¹(Ω)`, represented by some `w` and `H`, with
-`w - H ∈ H¹₀(Ω)`. -/
+/-- *The Green representation of the weak Dirichlet solution for $`L^2` data.* Let $`n = 1` or
+$`n \ge 3`, let $`\Omega \subseteq \mathbb{R}^n` be a bounded open set, let
+$`f \in L^2(\mathbb{R}^n)` have compact support and let $`g \in L^2(\Omega)` agree with {lean}`f` on
+$`\Omega`. If $`u \in H^1_0(\Omega)` is the weak solution of $`-\Delta u = g` in $`\Omega`, $`u = 0`
+on $`\partial\Omega`, then {lean}`u` is the Newtonian potential corrected by a harmonic function:
+there is $`h`, harmonic on $`\Omega`, with $`u = G_n \star f - h` almost everywhere on $`\Omega`,
+and $`h` has the boundary values of $`G_n \star f` in the Sobolev sense: both lie in $`H^1(\Omega)`,
+represented by some $`w` and $`H`, with $`w - H \in H^1_0(\Omega)`. -/
 theorem IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq_of_memLp (hn : n ≠ 2)
     (hn0 : n ≠ 0) {Omega : Opens (EuclideanSpace ℝ (Fin n))}
     (hOmega : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin n))))

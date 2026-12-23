@@ -10,82 +10,93 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.StrongOperatorConvergence
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pettis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of Galerkin approximations of linear parabolic equations
 
-Let `ι : V →L[ℝ] H` define a Gelfand triple `V ↪ H ↪ V*` (`ContinuousLinearMap.gelfandDual`), let
-`A(t) : V →L[ℝ] V*` satisfy Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` and `‖A(t)‖ ≤ Λ`,
-with `t ↦ A(t) v w` measurable for all `v, w`, and let `u ∈ L²(a, b; V)` be a weak solution of
+Let a continuous linear map $`\iota \colon V \to H` define a Gelfand triple
+$`V \hookrightarrow H \hookrightarrow V^*` ({name}`ContinuousLinearMap.gelfandDual`), let $`A(t)`, a
+continuous linear map from $`V` to $`V^*`, satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v)(v)` and $`\|A(t)\| \le \Lambda`, with
+$`t \mapsto A(t) v w` measurable for all $`v, w`, and let $`u \in L^2(a, b; V)` be a weak solution
+of
 
-`u' + A(t) u = f`,
+$`u' + A(t) u = f`,
 
-with continuous representative `w` of `ι ∘ u` on `[a, b]`. Let `S : W →ₗᵢ[ℝ] V` be a linear
-isometry from a Banach space, such as the inclusion of a closed subspace of `V`. The **Galerkin
-approximation** of `u` in `W` is a weak solution `u_W ∈ L²(a, b; W)` of the equation tested only
-against `S(W)`:
+with continuous representative $`w` of $`\iota \circ u` on $`[a, b]`. Let $`S \colon W \to V` be a
+linear isometry from a Banach space, such as the inclusion of a closed subspace of $`V`. The
+*Galerkin approximation* of $`u` in $`W` is a weak solution $`u_W \in L^2(a, b; W)` of the equation
+tested only against $`S(W)`:
 
-`u_W'(k) + A(t) (S u_W) (S k) = f(t) (S k)` for every `k ∈ W`,
+$`u_W'(k) + A(t) (S u_W) (S k) = f(t) (S k)` for every $`k \in W`,
 
-where `u_W'` is the weak derivative of `u_W` in the Gelfand triple `W ↪ H ↪ W*` of `ι ∘ S`. For
-finite-dimensional `W` and injective `ι ∘ S` it exists by
-`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional`.
+where $`u_W'` is the weak derivative of $`u_W` in the Gelfand triple
+$`W \hookrightarrow H \hookrightarrow W^*` of $`\iota \circ S`. For finite-dimensional $`W` and
+injective $`\iota \circ S` it exists by
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Galerkin.Basic")}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional`.
 
-Let `Q : H →L[ℝ] H` and `P : V →L[ℝ] W` be any maps with `ι (S (P v)) = Q (ι v)` and
-`⟪Q h, ι (S k)⟫ = ⟪h, ι (S k)⟫` for `k ∈ W`. For finite-dimensional `W` the orthogonal projection
-`Q` of `H` onto `ι(S(W))` with a lift `P` of it to `W` is an example
-(`ContinuousLinearMap.exists_apply_eq_and_inner_eq`); the two identities do not force `Q` to be
-this projection. This file proves the **error estimate**
+Let $`Q`, a continuous linear map from $`H` to $`H`, and $`P`, a continuous linear map from $`V` to
+$`W`, be any maps with $`\iota(S(P(v))) = Q(\iota(v))` and
+$`\langle Q(h), \iota(S(k)) \rangle = \langle h, \iota(S(k)) \rangle` for $`k \in W`. For
+finite-dimensional $`W` the orthogonal projection $`Q` of $`H` onto $`\iota(S(W))` with a lift $`P`
+of it to $`W` is an example
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Projection.Lift")}`ContinuousLinearMap.exists_apply_eq_and_inner_eq`);
+the two identities do not force $`Q` to be this projection. This file proves the *error estimate*
 
-`‖Q w(t) - w_W(t)‖² + α ∫ₐᵗ ‖P u - u_W‖²`
-`  ≤ exp (2 β (t - a)) (‖Q w(a) - w_W(a)‖² + α⁻¹ Λ² ∫ₐᵗ ‖u - S P u‖²)`
+$`\|Q w(t) - w_W(t)\|^2 + \alpha \int_a^t \|P u - u_W\|^2`
+$`\quad \le \exp(2 \beta (t - a)) \left(\|Q w(a) - w_W(a)\|^2 + \alpha^{-1} \Lambda^2 \int_a^t \|u - S P u\|^2\right)`
 
-for `t ∈ [a, b]`, where `w_W` is the continuous representative of `ι ∘ S ∘ u_W`
-(`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin`). The Galerkin error is
-controlled by the error of the initial value and by the error `u - S P u` of approximating `u`
+for $`t \in [a, b]`, where $`w_W` is the continuous representative of $`\iota \circ S \circ u_W`
+({forward}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin`). The Galerkin error
+is controlled by the error of the initial value and by the error $`u - S P u` of approximating $`u`
 by the projections. This is the parabolic counterpart of Céa's lemma
-`LinearMap.norm_sub_le_div_mul_norm_sub`.
+{name (scope := "TauCeti.Analysis.Normed.Operator.Coercive")}`LinearMap.norm_sub_le_div_mul_norm_sub`.
 
-Consequently, for a sequence of Galerkin spaces `W m` whose projections `S m ∘ P m` converge
-pointwise to the identity of `V`, the Galerkin approximations `u_m` converge to `u`: in
-`L²(a, b; V)`, and the errors `Q m w(t) - w_m(t)` tend to `0` in `H` uniformly on `[a, b]`,
-whenever they do at `t = a`
-(`TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin`).
-This is the convergence of the **Galerkin method**. The hypothesis `S m (P m v) → v` holds, for
-example, when `W m` is spanned by the first `m` elements of an orthonormal basis of `H` made of
-eigenvectors of a symmetric coercive form on `V`, such as the Dirichlet eigenfunctions of the
-Laplacian in `H¹₀(Ω)`: the orthogonal projection in `H` onto their span is then also the
+Consequently, for a sequence of Galerkin spaces $`W(m)` whose projections $`S m \circ P m` converge
+pointwise to the identity of $`V`, the Galerkin approximations $`u_m` converge to $`u`: in
+$`L^2(a, b; V)`, and the errors $`Q m w(t) - w_m(t)` tend to $`0` in $`H` uniformly on $`[a, b]`,
+whenever they do at $`t = a`
+({forward}`TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin`).
+This is the convergence of the *Galerkin method*. The hypothesis $`S(m)(P(m)(v)) \to v` holds, for
+example, when $`W(m)` is spanned by the first $`m` elements of an orthonormal basis of $`H` made of
+eigenvectors of a symmetric coercive form on $`V`, such as the Dirichlet eigenfunctions of the
+Laplacian in $`H^1_0(\Omega)`: the orthogonal projection in $`H` onto their span is then also the
 orthogonal projection for the energy inner product.
 
 ## The argument
 
-The error `e = P u - u_W` takes values in `W`. For `k ∈ W`,
-`⟪ι (S (P u)), ι (S k)⟫ = ⟪ι u, ι (S k)⟫`, so `S P u` and `u` have the same time derivative
-tested against `S(W)`, and `e` solves the Galerkin equation with right-hand side
-`F(t) = A(t) (S P u - u) ∘ S`, where `‖F(t)‖ ≤ Λ ‖u - S P u‖`. Only weak measurability of
-`A` is assumed, which is what operators with bounded measurable coefficients satisfy; `F` is
-square integrable by Pettis' theorem when `W*` is separable, as for every finite-dimensional
-Galerkin space (`MeasureTheory.MemLp.clm_apply_of_forall_aestronglyMeasurable`). The energy
-estimate in the Gelfand triple `W ↪ H ↪ W*`
-(`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`) bounds `e`, whose
-continuous representative is `Q w - w_W`; Gårding's inequality holds on `W` with the same
-constants since `S` is an isometry. For the convergence, the Banach–Steinhaus theorem bounds the
-norms of the projections uniformly, and dominated convergence gives `∫ ‖u - S m (P m u)‖² → 0`
-(`MeasureTheory.MemLp.tendsto_integral_norm_sub_sq_of_tendsto_pointwise`).
+The error $`e = P u - u_W` takes values in $`W`. For $`k \in W`,
+$`\langle \iota(S(P(u))), \iota(S(k)) \rangle = \langle \iota(u), \iota(S(k)) \rangle`, so $`S P u`
+and $`u` have the same time derivative tested against $`S(W)`, and $`e` solves the Galerkin equation
+with right-hand side $`F(t) = A(t) (S P u - u) \circ S`, where
+$`\|F(t)\| \le \Lambda \|u - S P u\|`. Only weak measurability of $`A` is assumed, which is what
+operators with bounded measurable coefficients satisfy; $`F` is square integrable by Pettis' theorem
+when $`W^*` is separable, as for every finite-dimensional Galerkin space
+({name}`MeasureTheory.MemLp.clm_apply_of_forall_aestronglyMeasurable`). The energy estimate in the
+Gelfand triple $`W \hookrightarrow H \hookrightarrow W^*`
+({name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`) bounds $`e`, whose
+continuous representative is $`Q w - w_W`; Gårding's inequality holds on $`W` with the same
+constants since $`S` is an isometry. For the convergence, the Banach–Steinhaus theorem bounds the
+norms of the projections uniformly, and dominated convergence gives
+$`\int \|u - S(m)(P(m)(u))\|^2 \to 0`
+({name}`MeasureTheory.MemLp.tendsto_integral_norm_sub_sq_of_tendsto_pointwise`).
 
 ## Main declarations
 
-* `TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin`: the error estimate.
-* `TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin`:
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin`: the error estimate.
+* {forward}`TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin`:
   convergence of the Galerkin approximations.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2.
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer Series in
-  Computational Mathematics **25**, Springer, 2006, Chapter 1 (the error estimate through the
-  projection `P u`).
-* E. Zeidler, *Nonlinear Functional Analysis and its Applications II/A*, Chapter 23.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2.
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer Series in
+  Computational Mathematics *25*, Springer, 2006, Chapter 1 (the error estimate through the
+  projection $`P u`).
+* E. Zeidler, _Nonlinear Functional Analysis and its Applications II/A_, Chapter 23.
 -/
 
 public section
@@ -100,20 +111,24 @@ variable {V W H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {A : ℝ → V →L[ℝ] StrongDual ℝ V} {a b α β Λ : ℝ} {u : ℝ → V} {u' f : ℝ → StrongDual ℝ V}
   {w : ℝ → H}
 
-/-- **The error estimate for Galerkin approximations of linear parabolic equations.** Let
-`A(t)` satisfy Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v`, with `α > 0` and `β ≥ 0`, and
-`‖A(t)‖ ≤ Λ` for almost every `t ∈ (a, b)`, with `t ↦ A(t) v w` measurable for all `v, w`, and let
-`u ∈ L²(a, b; V)` be a weak solution of `u' + A(t) u = f`, with `w` continuous on `[a, b]` and equal
-to `ι ∘ u` almost everywhere. Let `S : W →ₗᵢ[ℝ] V` be a linear isometry from a Banach space whose
-dual is separable, as it is for finite-dimensional `W`, and let `P : V →L[ℝ] W` and
-`Q : H →L[ℝ] H` satisfy `ι (S (P v)) = Q (ι v)` and `⟪Q h, ι (S k)⟫ = ⟪h, ι (S k)⟫`. Let
-`u_W ∈ L²(a, b; W)` be a Galerkin approximation: `t ↦ (ι ∘ S).gelfandDual (ι (S (u_W t)))` has weak
-derivative `u_W' ∈ L²(a, b; W*)` with `u_W'(k) + A(t) (S u_W) (S k) = f(t) (S k)` for every
-`k ∈ W`, and let `w_W` be continuous on `[a, b]` and equal to `ι ∘ S ∘ u_W` almost everywhere. Then
-for every `t ∈ [a, b]`,
+/-- *The error estimate for Galerkin approximations of linear parabolic equations.* Let $`A(t)`
+satisfy Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v)(v)`, with
+$`\alpha > 0` and $`\beta \ge 0`, and $`\|A(t)\| \le \Lambda` for almost every $`t \in (a, b)`, with
+$`t \mapsto A(t) v w` measurable for all $`v, w`, and let $`u \in L^2(a, b; V)` be a weak solution
+of $`u' + A(t) u = f`, with {lean}`w` continuous on $`[a, b]` and equal to $`\iota \circ u` almost
+everywhere. Let {lean}`S : W →ₗᵢ[ℝ] V` be a linear isometry from a Banach space whose dual is
+separable, as it is for finite-dimensional {lean}`W`, and let {lean}`P : V →L[ℝ] W` and
+{lean}`Q : H →L[ℝ] H` satisfy $`\iota(S(P(v))) = Q(\iota(v))` and
+$`\langle Q(h), \iota(S(k)) \rangle = \langle h, \iota(S(k)) \rangle`. Let $`u_W \in L^2(a, b; W)`
+be a Galerkin approximation: the map $`t \mapsto \iota(S(u_W(t)))`, viewed in $`W^*` through the
+Gelfand triple of $`\iota \circ S` ({name}`ContinuousLinearMap.gelfandDual`), has weak derivative
+$`u_W' \in L^2(a, b; W^*)` with $`u_W'(k) + A(t) (S u_W) (S k) = f(t) (S k)` for every $`k \in W`,
+and let $`w_W` be continuous on $`[a, b]` and equal to $`\iota \circ S \circ u_W` almost everywhere.
+Then for every $`t \in [a, b]`,
 
-`‖Q w(t) - w_W(t)‖² + α ∫ₐᵗ ‖P u - u_W‖²`
-`  ≤ exp (2 β (t - a)) (‖Q w(a) - w_W(a)‖² + α⁻¹ Λ² ∫ₐᵗ ‖u - S P u‖²)`. -/
+$`\|Q w(t) - w_W(t)\|^2 + \alpha \int_a^t \|P u - u_W\|^2`
+$`\quad \le \exp(2 \beta (t - a)) \left(\|Q w(a) - w_W(a)\|^2 + \alpha^{-1} \Lambda^2 \int_a^t \|u - S P u\|^2\right)`.
+-/
 theorem HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin [NormedAddCommGroup W]
     [NormedSpace ℝ W] [CompleteSpace W] [SeparableSpace (StrongDual ℝ W)] {S : W →ₗᵢ[ℝ] V}
     {P : V →L[ℝ] W} {Q : H →L[ℝ] H}
@@ -192,18 +207,20 @@ theorem HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin [NormedAddCom
   refine hest.trans (mul_le_mul_of_nonneg_left ?_ (exp_pos _).le)
   linarith [mul_le_mul_of_nonneg_left hFt (inv_nonneg.2 hα.le)]
 
-/-- **Convergence of the Galerkin method for linear parabolic equations.** Let `A(t)` satisfy
-Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v`, with `α > 0` and `β ≥ 0`, and `‖A(t)‖ ≤ Λ`
-for almost every `t ∈ (a, b)`, with `t ↦ A(t) v w` measurable for all `v, w`, and let
-`u ∈ L²(a, b; V)` be a weak solution of `u' + A(t) u = f`, with `w` continuous on `[a, b]` and
-equal to `ι ∘ u` almost everywhere. For each `m`, let `S m : W m →ₗᵢ[ℝ] V` be a linear isometry
-from a Banach space with separable dual, let `P m : V →L[ℝ] W m` and `Q m : H →L[ℝ] H` satisfy
-`ι (S m (P m v)) = Q m (ι v)` and `⟪Q m h, ι (S m k)⟫ = ⟪h, ι (S m k)⟫`, and let `u_m` be a
-Galerkin approximation of `u` in `W m`, as in
-`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin`, with continuous
-representative `w_m` of `ι ∘ S m ∘ u_m`. If `S m (P m v) → v` for every `v ∈ V` and the initial
-errors `Q m w(a) - w_m(a)` tend to `0`, then `S m ∘ u_m → u` in `L²(a, b; V)`, and
-`Q m w(t) - w_m(t) → 0` in `H` uniformly for `t ∈ [a, b]`. -/
+/-- *Convergence of the Galerkin method for linear parabolic equations.* Let $`A(t)` satisfy
+Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v)(v)`, with $`\alpha > 0` and
+$`\beta \ge 0`, and $`\|A(t)\| \le \Lambda` for almost every $`t \in (a, b)`, with
+$`t \mapsto A(t) v w` measurable for all $`v, w`, and let $`u \in L^2(a, b; V)` be a weak solution
+of $`u' + A(t) u = f`, with {lean}`w` continuous on $`[a, b]` and equal to $`\iota \circ u` almost
+everywhere. For each $`m`, let $`S(m) \colon W(m) \to V` be a linear isometry from a Banach space
+with separable dual, let $`P(m)`, a continuous linear map from $`V` to $`W(m)`, and $`Q(m)`, a
+continuous linear map from $`H` to $`H`, satisfy {lean}`∀ m v, ι (S m (P m v)) = Q m (ι v)` and
+{lean}`∀ m h k, ⟪Q m h, ι (S m k)⟫_ℝ = ⟪h, ι (S m k)⟫_ℝ`, and let $`u_m` be a Galerkin approximation
+of {lean}`u` in $`W(m)`, as in
+{name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin`, with continuous
+representative $`w_m` of $`\iota \circ S m \circ u_m`. If $`S(m)(P(m)(v)) \to v` for every
+$`v \in V` and the initial errors $`Q m w(a) - w_m(a)` tend to $`0`, then $`S m \circ u_m \to u` in
+$`L^2(a, b; V)`, and $`Q m w(t) - w_m(t) \to 0` in {lean}`H` uniformly for $`t \in [a, b]`. -/
 theorem HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin
     [CompleteSpace V] {W : ℕ → Type*} [∀ m, NormedAddCommGroup (W m)]
     [∀ m, NormedSpace ℝ (W m)] [∀ m, CompleteSpace (W m)]

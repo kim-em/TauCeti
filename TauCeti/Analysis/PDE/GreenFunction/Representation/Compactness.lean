@@ -9,45 +9,50 @@ public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 public import TauCeti.Analysis.PDE.GreenFunction.Representation.L1
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.LevyProkhorovMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak compactness of Green potentials on the unit ball
 
-Let `B` be the unit ball of `ℝⁿ` and `G = TauCeti.ballGreenKernel n` its Dirichlet Green kernel.
-For a measure `ν` on `ℝⁿ`, finite on `B`, its Green potential on `B` is the `L¹(B)`-valued integral
-`∫ 1_B(y) G(y, ·) dν(y)` of `TauCeti.ballGreenKernelL1 n`, the function `x ↦ ∫_B G(x, y) dν(y)`.
+Let $`B` be the unit ball of $`\mathbb{R}^n` and $`G` = {forward_lean}`TauCeti.ballGreenKernel n`
+its Dirichlet Green kernel. For a measure $`\nu` on $`\mathbb{R}^n`, finite on $`B`, its Green
+potential on $`B` is the $`L^1(B)`-valued integral $`\int \mathbf{1}_B(y)\, G(y, \cdot)\, d\nu(y)`
+of {forward_lean}`TauCeti.ballGreenKernelL1 n`, the function $`x \mapsto \int_B G(x, y)\, d\nu(y)`.
 
-This file proves that Green potentials depend continuously on the measure for weak convergence
-of finite measures (`TauCeti.continuous_integral_ballGreenKernelL1`), and that the Green potentials
-of a sequence of measures with uniformly bounded mass on `B` have a subsequence converging in
-`L¹(B)` (`TauCeti.exists_subseq_tendsto_integral_ballGreenKernelL1`). The limit is the Green
-potential of a weak limit of the restrictions of the measures to `B`, a finite measure carried by
-the closed ball.
+This file proves that Green potentials depend continuously on the measure for weak convergence of
+finite measures ({forward}`TauCeti.continuous_integral_ballGreenKernelL1`), and that the Green
+potentials of a sequence of measures with uniformly bounded mass on $`B` have a subsequence
+converging in $`L^1(B)` ({forward}`TauCeti.exists_subseq_tendsto_integral_ballGreenKernelL1`). The
+limit is the Green potential of a weak limit of the restrictions of the measures to $`B`, a finite
+measure carried by the closed ball.
 
-This is the compactness behind Hartogs' lemma for subharmonic functions. A sequence of
-subharmonic functions bounded in `L¹_loc` has Riesz measures of locally bounded mass, and by the
-Riesz representation each function is a harmonic Poisson part minus the Green potential of its
-Riesz measure on a ball. The Green potentials of a subsequence then converge in `L¹` on that ball.
+This is the compactness behind Hartogs' lemma for subharmonic functions. A sequence of subharmonic
+functions bounded in $`L^1_{\mathrm{loc}}` has Riesz measures of locally bounded mass, and by the
+Riesz representation each function is a harmonic Poisson part minus the Green potential of its Riesz
+measure on a ball. The Green potentials of a subsequence then converge in $`L^1` on that ball.
 
-Both results rest on the continuity of `TauCeti.ballGreenKernelL1 n` as a map of `ℝⁿ` into `L¹(B)`,
-which vanishes outside `B`. A bounded continuous map into a Banach space integrates continuously
-against weakly convergent finite measures, and Prokhorov's theorem makes finite measures of bounded
-mass carried by the compact closed ball sequentially compact. As for `TauCeti.ballGreenKernelL1`,
-dimension two is degenerate: `TauCeti.ballGreenKernel 2` vanishes identically, and the Green kernel
-of the disk is `TauCeti.planarGreenKernelDisk`.
+Both results rest on the continuity of {forward_lean}`TauCeti.ballGreenKernelL1 n` as a map of
+$`\mathbb{R}^n` into $`L^1(B)`, which vanishes outside $`B`. A bounded continuous map into a Banach
+space integrates continuously against weakly convergent finite measures, and Prokhorov's theorem
+makes finite measures of bounded mass carried by the compact closed ball sequentially compact. As
+for {name}`TauCeti.ballGreenKernelL1`, dimension two is degenerate:
+{lean}`TauCeti.ballGreenKernel 2` vanishes identically, and the Green kernel of the disk is
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Disk")}`TauCeti.planarGreenKernelDisk`.
 
 ## Main declarations
 
-* `TauCeti.continuous_integral_ballGreenKernelL1`: the Green potential of a finite measure is
-  continuous in the measure, for the topology of weak convergence.
-* `TauCeti.exists_subseq_tendsto_integral_ballGreenKernelL1`: Green potentials of measures with
-  uniformly bounded mass on the unit ball have a subsequence converging in `L¹(B)`.
+* {forward}`TauCeti.continuous_integral_ballGreenKernelL1`: the Green potential of a finite measure
+  is continuous in the measure, for the topology of weak convergence.
+* {forward}`TauCeti.exists_subseq_tendsto_integral_ballGreenKernelL1`: Green potentials of measures
+  with uniformly bounded mass on the unit ball have a subsequence converging in $`L^1(B)`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4 (Proposition 4.21,
-  compactness of families of subharmonic functions in `L¹_loc`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 4.1.9.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4 (Proposition 4.21,
+  compactness of families of subharmonic functions in $`L^1_{\mathrm{loc}}`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 4.1.9.
 -/
 
 public section
@@ -59,9 +64,10 @@ open scoped NNReal BoundedContinuousFunction
 
 variable {n : ℕ}
 
-/-- **Green potentials are continuous in the measure.** The Green potential on the unit ball `B`
-of a finite measure `μ` on `ℝⁿ`, the `L¹(B)`-valued integral `∫ 1_B(y) G(y, ·) dμ(y)`, depends
-continuously on `μ` for the topology of weak convergence of finite measures. -/
+/-- *Green potentials are continuous in the measure.* The Green potential on the unit ball $`B` of a
+finite measure $`\mu` on $`\mathbb{R}^n`, the $`L^1(B)`-valued integral
+$`\int \mathbf{1}_B(y)\, G(y, \cdot)\, d\mu(y)`, depends continuously on $`\mu` for the topology of
+weak convergence of finite measures. -/
 theorem continuous_integral_ballGreenKernelL1 (n : ℕ) :
     Continuous fun μ : FiniteMeasure (EuclideanSpace ℝ (Fin n)) =>
       ∫ y, ballGreenKernelL1 n y ∂μ := by
@@ -72,11 +78,12 @@ theorem continuous_integral_ballGreenKernelL1 (n : ℕ) :
   exact FiniteMeasure.continuous_integral_of_continuous_of_norm_le C
     (continuous_ballGreenKernelL1 n) hC
 
-/-- **Weak compactness of Green potentials.** Let `ν k` be measures on `ℝⁿ` whose masses on the unit
-ball `B` are bounded by a common constant `C`. Then along a subsequence `ν (φ k)`, the Green
-potentials `∫ 1_B(y) G(y, ·) dν (φ k)(y)` converge in `L¹(B)` to the Green potential of a finite
-measure `μ` carried by the closed ball, with mass at most `C`. The measure `μ` is the weak limit of
-the restrictions of the `ν (φ k)` to `B`. -/
+/-- *Weak compactness of Green potentials.* Let $`\nu k` be measures on $`\mathbb{R}^n` whose masses
+on the unit ball $`B` are bounded by a common constant {lean}`C`. Then along a subsequence
+$`\nu(\varphi(k))`, the Green potentials $`\int \mathbf{1}_B(y)\, G(y, \cdot)\, d\nu(\varphi(k))(y)`
+converge in $`L^1(B)` to the Green potential of a finite measure $`\mu` carried by the closed ball,
+with mass at most {lean}`C`. The measure $`\mu` is the weak limit of the restrictions of the
+$`\nu(\varphi(k))` to $`B`. -/
 theorem exists_subseq_tendsto_integral_ballGreenKernelL1
     {ν : ℕ → Measure (EuclideanSpace ℝ (Fin n))} {C : ℝ≥0} (hν : ∀ k, ν k (ball 0 1) ≤ C) :
     ∃ (μ : FiniteMeasure (EuclideanSpace ℝ (Fin n))) (φ : ℕ → ℕ), StrictMono φ ∧

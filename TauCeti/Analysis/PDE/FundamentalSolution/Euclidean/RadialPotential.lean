@@ -11,46 +11,51 @@ import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.ShellPotential
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's theorem for radial densities
 
-Let `Gₙ = TauCeti.newtonianKernel n` be the Newtonian kernel of `ℝⁿ`, `n ≥ 3`, and let `ωₙ` be the
-volume of the unit ball. Newton's shell theorem (`TauCeti.integral_newtonianKernel_sub_smul_sphere`)
-and integration in polar coordinates give Newton's theorem for a radial density: for `n ≥ 3` and
-`y ↦ g ‖y‖` integrable,
+Let $`G_n` = {name}`TauCeti.newtonianKernel` applied to $`n` be the Newtonian kernel of
+$`\mathbb{R}^n`, $`n \ge 3`, and let $`\omega_n` be the volume of the unit ball. Newton's shell
+theorem ({name}`TauCeti.integral_newtonianKernel_sub_smul_sphere`) and integration in polar
+coordinates give Newton's theorem for a radial density: for $`n \ge 3` and $`y \mapsto g \|y\|`
+integrable,
 
-`∫ Gₙ(x - y) g(‖y‖) dy = ∫ (n (n - 2) ωₙ)⁻¹ max(‖x‖, ‖y‖)^(2 - n) g(‖y‖) dy`.
+$`\int G_n(x - y)\, g(\|y\|)\, dy = \int (n (n - 2) \omega_n)^{-1} \max(\|x\|, \|y\|)^{2 - n} g(\|y\|)\, dy`.
 
-The mass inside the sphere through `x` acts as a point mass at the origin. Each shell of radius
-`r > ‖x‖` contributes a constant at all points inside it, but the sum of the shells with `r > ‖x‖`
-changes with `‖x‖`. For `x ≠ 0` both integrands are integrable, so both sides converge absolutely.
-At `x = 0` the two integrands agree, but the potential can diverge: it converges absolutely
-exactly when `y ↦ ‖y‖^(2 - n) g(‖y‖)` is integrable. If this fails, both sides are Lean's Bochner
-integral of a function that is not integrable, which is `0`.
+The mass inside the sphere through $`x` acts as a point mass at the origin. Each shell of radius
+$`r > \|x\|` contributes a constant at all points inside it, but the sum of the shells with
+$`r > \|x\|` changes with $`\|x\|`. For $`x \ne 0` both integrands are integrable, so both sides
+converge absolutely. At $`x = 0` the two integrands agree, but the potential can diverge: it
+converges absolutely exactly when $`y \mapsto \|y\|^{2 - n} g(\|y\|)` is integrable. If this fails,
+both sides are Lean's Bochner integral of a function that is not integrable, which is $`0`.
 
 ## The argument
 
-For `x ≠ 0` the truncated kernel is at most `(n (n - 2) ωₙ)⁻¹ ‖x‖^(2 - n)`, so the right
-integrand is integrable. On the sphere of radius `r > 0` both integrands have the sphere integral
-`max(‖x‖, r)^(2 - n) g(r) / (n - 2)`, by the shell theorem. The same identity for `|g|` and
-Tonelli's theorem on the product of the sphere and the half-line
-(`TauCeti.integrable_iff_integrable_prod_toSphere`) make the left integrand integrable, and
-integration in polar coordinates gives the equality. At `x = 0` the two integrands agree, so the
-identity holds also when neither integrand is integrable: then both sides are `0`.
+For $`x \ne 0` the truncated kernel is at most $`(n (n - 2) \omega_n)^{-1} \|x\|^{2 - n}`, so the
+right integrand is integrable. On the sphere of radius $`r > 0` both integrands have the sphere
+integral $`\max(\|x\|, r)^{2 - n} g(r) / (n - 2)`, by the shell theorem. The same identity for
+$`|g|` and Tonelli's theorem on the product of the sphere and the half-line
+({name}`TauCeti.integrable_iff_integrable_prod_toSphere`) make the left integrand integrable, and
+integration in polar coordinates gives the equality. At $`x = 0` the two integrands agree, so the
+identity holds also when neither integrand is integrable: then both sides are $`0`.
 
 ## Main statements
 
-* `TauCeti.integrable_max_rpow_mul_radial`: for `x ≠ 0` the truncated integrand is integrable.
-* `TauCeti.integrable_newtonianKernel_sub_mul_radial`: the potential integrand is integrable when
-  the truncated integrand is integrable.
-* `TauCeti.integral_newtonianKernel_mul_radial`: Newton's theorem for radial densities.
-* `TauCeti.integral_newtonianKernel_mul_radial_of_integrable`: the same identity when the
+* {forward}`TauCeti.integrable_max_rpow_mul_radial`: for $`x \ne 0` the truncated integrand is
+  integrable.
+* {forward}`TauCeti.integrable_newtonianKernel_sub_mul_radial`: the potential integrand is
+  integrable when the truncated integrand is integrable.
+* {forward}`TauCeti.integral_newtonianKernel_mul_radial`: Newton's theorem for radial densities.
+* {forward}`TauCeti.integral_newtonianKernel_mul_radial_of_integrable`: the same identity when the
   truncated integrand is integrable.
 
 ## References
 
-* O. D. Kellogg, *Foundations of Potential Theory*, Springer, 1929, Ch. I, Section 4, pp. 6-8.
+* O. D. Kellogg, _Foundations of Potential Theory_, Springer, 1929, Ch. I, Section 4, pp. 6-8.
 -/
 
 public section
@@ -61,9 +66,10 @@ open MeasureTheory Metric Set Filter Topology
 
 variable {n : ℕ}
 
-/-- The potential of the uniform measure with density `g r` on the sphere of radius `r ≥ 0`,
-against the Newtonian kernel and against the truncated kernel
-`(n (n - 2) ωₙ)⁻¹ max(‖x‖, ‖y‖)^(2 - n)`, agree: both are `max(‖x‖, r)^(2 - n) g(r) / (n - 2)`. -/
+/-- The potential of the uniform measure with density {lean}`g r` on the sphere of radius
+$`r \ge 0`, against the Newtonian kernel and against the truncated kernel
+$`(n (n - 2) \omega_n)^{-1} \max(\|x\|, \|y\|)^{2 - n}`, agree: both are
+$`\max(\|x\|, r)^{2 - n} g(r) / (n - 2)`. -/
 private theorem integral_toSphere_newtonianKernel_sub_smul_mul (hn : 0 < n)
     (x : EuclideanSpace ℝ (Fin n)) (g : ℝ → ℝ) {r : ℝ} (hr : 0 ≤ r) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1,
@@ -79,8 +85,9 @@ private theorem integral_toSphere_newtonianKernel_sub_smul_mul (hn : 0 < n)
     ← toSphere_real_univ_mul_inv_measureReal_ball_mul (n := n) (by omega)]
   ring
 
-/-- For `x ≠ 0` the truncated kernel `(n (n - 2) ωₙ)⁻¹ max(‖x‖, ‖y‖)^(2 - n)` is bounded by
-`(n (n - 2) ωₙ)⁻¹ ‖x‖^(2 - n)`, so its product with an integrable radial density is integrable. -/
+/-- For $`x \ne 0` the truncated kernel $`(n (n - 2) \omega_n)^{-1} \max(\|x\|, \|y\|)^{2 - n}` is
+bounded by $`(n (n - 2) \omega_n)^{-1} \|x\|^{2 - n}`, so its product with an integrable radial
+density is integrable. -/
 theorem integrable_max_rpow_mul_radial (hn : 3 ≤ n) {g : ℝ → ℝ}
     (hg : Integrable fun y : EuclideanSpace ℝ (Fin n) ↦ g ‖y‖) {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ≠ 0) :
@@ -98,17 +105,17 @@ theorem integrable_max_rpow_mul_radial (hn : 3 ≤ n) {g : ℝ → ℝ}
   rw [norm_mul, Real.norm_of_nonneg hc, Real.norm_of_nonneg (max_norm_rpow_pos hx _ y).le]
   exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hx' (le_max_left _ _) hexp) hc
 
-/-- At `x = 0` the two integrands of Newton's theorem for radial densities agree. -/
+/-- At $`x = 0` the two integrands of Newton's theorem for radial densities agree. -/
 private theorem newtonianKernel_zero_sub_mul_radial (g : ℝ → ℝ) (y : EuclideanSpace ℝ (Fin n)) :
     newtonianKernel n (0 - y) * g ‖y‖ =
       ((n : ℝ) * ((n : ℝ) - 2) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
         max ‖(0 : EuclideanSpace ℝ (Fin n))‖ ‖y‖ ^ (2 - (n : ℝ)) * g ‖y‖ := by
   rw [zero_sub, newtonianKernel_def, norm_neg, norm_zero, max_eq_right (norm_nonneg y)]
 
-/-- If the truncated integrand `y ↦ (n (n - 2) ωₙ)⁻¹ max(‖x‖, ‖y‖)^(2 - n) g ‖y‖` is
-integrable, then the Newtonian potential integrand `y ↦ Gₙ(x - y) g ‖y‖` is integrable: in polar
-coordinates the sphere integrals of their absolute values agree. At `x = 0` the two integrands
-agree. -/
+/-- If the truncated integrand
+$`y \mapsto (n (n - 2) \omega_n)^{-1} \max(\|x\|, \|y\|)^{2 - n} g \|y\|` is integrable, then the
+Newtonian potential integrand $`y \mapsto G_n(x - y) g \|y\|` is integrable: in polar coordinates
+the sphere integrals of their absolute values agree. At $`x = 0` the two integrands agree. -/
 theorem integrable_newtonianKernel_sub_mul_radial (hn : 3 ≤ n) {g : ℝ → ℝ}
     {x : EuclideanSpace ℝ (Fin n)}
     (hH : Integrable fun y : EuclideanSpace ℝ (Fin n) ↦
@@ -145,11 +152,12 @@ theorem integrable_newtonianKernel_sub_mul_radial (hn : 3 ≤ n) {g : ℝ → �
     exact (integral_toSphere_newtonianKernel_sub_smul_mul (by omega) x (fun t ↦ |g t|)
       r.property.le).symm
 
-/-- **Newton's theorem for radial densities, weighted form.** For `n ≥ 3`, if the truncated
-integrand `y ↦ (n (n - 2) ωₙ)⁻¹ max(‖x‖, ‖y‖)^(2 - n) g ‖y‖` is integrable, then the Newtonian
-potential of the radial density `g ‖y‖` at `x` is its integral. The hypothesis holds for some
-densities `g ‖y‖` that are not integrable, for example `g r = r⁻³` for `r > 1` and `0` elsewhere in
-dimension `3`. At `x = 0` it is the absolute convergence of the potential. -/
+/-- *Newton's theorem for radial densities, weighted form.* For $`n \ge 3`, if the truncated
+integrand $`y \mapsto (n (n - 2) \omega_n)^{-1} \max(\|x\|, \|y\|)^{2 - n} g \|y\|` is integrable,
+then the Newtonian potential of the radial density $`g \|y\|` at {lean}`x` is its integral. The
+hypothesis holds for some densities $`g \|y\|` that are not integrable, for example $`g r = r^{-3}`
+for $`r > 1` and $`0` elsewhere in dimension $`3`. At $`x = 0` it is the absolute convergence of the
+potential. -/
 theorem integral_newtonianKernel_mul_radial_of_integrable (hn : 3 ≤ n) {g : ℝ → ℝ}
     {x : EuclideanSpace ℝ (Fin n)}
     (hH : Integrable fun y : EuclideanSpace ℝ (Fin n) ↦
@@ -167,16 +175,16 @@ theorem integral_newtonianKernel_mul_radial_of_integrable (hn : 3 ≤ n) {g : �
   exact setIntegral_congr_fun measurableSet_Ioi fun r hr ↦ by
     simp only [integral_toSphere_newtonianKernel_sub_smul_mul (by omega) x g (mem_Ioi.1 hr).le]
 
-/-- **Newton's theorem for radial densities.** For `n ≥ 3` and `y ↦ g ‖y‖` integrable, the
-Newtonian potential of the radial density `g ‖y‖` at `x` is the integral of the truncated kernel
-`(n (n - 2) ωₙ)⁻¹ max(‖x‖, ‖y‖)^(2 - n)` against it. The mass inside the sphere through `x` acts
-as a point mass at the origin, and each shell of radius `r > ‖x‖` contributes a constant at all
-points inside it.
+/-- *Newton's theorem for radial densities.* For $`n \ge 3` and $`y \mapsto g \|y\|` integrable, the
+Newtonian potential of the radial density $`g \|y\|` at {lean}`x` is the integral of the truncated
+kernel $`(n (n - 2) \omega_n)^{-1} \max(\|x\|, \|y\|)^{2 - n}` against it. The mass inside the
+sphere through {lean}`x` acts as a point mass at the origin, and each shell of radius $`r > \|x\|`
+contributes a constant at all points inside it.
 
-For `x ≠ 0` both integrands are integrable. At `x = 0` the two integrands agree, but the potential
-can diverge: it converges absolutely exactly when `y ↦ ‖y‖^(2 - n) g ‖y‖` is integrable. If this
-fails, the identity is between Lean's Bochner integrals of a function that is not integrable, both
-`0`. -/
+For $`x \ne 0` both integrands are integrable. At $`x = 0` the two integrands agree, but the
+potential can diverge: it converges absolutely exactly when $`y \mapsto \|y\|^{2 - n} g \|y\|` is
+integrable. If this fails, the identity is between Lean's Bochner integrals of a function that is
+not integrable, both $`0`. -/
 theorem integral_newtonianKernel_mul_radial (hn : 3 ≤ n) {g : ℝ → ℝ}
     (hg : Integrable fun y : EuclideanSpace ℝ (Fin n) ↦ g ‖y‖) (x : EuclideanSpace ℝ (Fin n)) :
     ∫ y, newtonianKernel n (x - y) * g ‖y‖ =

@@ -9,32 +9,36 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import Mathlib.Analysis.Distribution.Distribution
 -- Used only by the local-integrability proofs below.
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distribution induced by the Euclidean Newtonian kernel
 
-The totalized `n`-dimensional Newtonian kernel and its Fréchet derivative are locally integrable
+The totalized $`n`-dimensional Newtonian kernel and its Fréchet derivative are locally integrable
 in every dimension: the kernel and derivative are zero in dimensions zero and two, the
 one-dimensional kernel is continuous, and the higher-dimensional singularities are integrable.
 This file packages that fact with Mathlib's canonical distribution induced by a locally
 integrable function.  The resulting distribution is the object to which the distributional
-identity `-Δ Gₙ = δ₀` applies.
+identity $`-\Delta G_n = \delta_0` applies.
 
 The normalization and decay estimate are the standard ones from Evans, *Partial Differential
-Equations*, Section 2.2.  The kernel and its derivative have locally integrable singularities;
-their local integrability is the input for the distributional identity `-Δ Gₙ = δ₀`, proved in
-`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian`.
+Equations*, Section 2.2. The kernel and its derivative have locally integrable singularities; their
+local integrability is the input for the distributional identity $`-\Delta G_n = \delta_0`, proved
+in {module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian`.
 
 ## Main declarations
 
-* `TauCeti.locallyIntegrable_newtonianKernel`: local integrability of `Gₙ`.
-* `TauCeti.locallyIntegrable_fderiv_newtonianKernel`: local integrability of its derivative.
-* `TauCeti.integrable_indicator_ball_newtonianKernel`,
-  `TauCeti.integrable_indicator_ball_fderiv_newtonianKernel`: `Gₙ` and its derivative, cut off to
-  a ball, are integrable.
-* `TauCeti.newtonianKernelDistribution`: the distribution induced by `Gₙ` on all of Euclidean
-  space in dimensions `n ≥ 3`.
-* `TauCeti.newtonianKernelDistribution_apply`: its test-function pairing.
+* {forward}`TauCeti.locallyIntegrable_newtonianKernel`: local integrability of $`G_n`.
+* {forward}`TauCeti.locallyIntegrable_fderiv_newtonianKernel`: local integrability of its
+  derivative.
+* {forward}`TauCeti.integrable_indicator_ball_newtonianKernel`,
+  {forward}`TauCeti.integrable_indicator_ball_fderiv_newtonianKernel`: $`G_n` and its derivative,
+  cut off to a ball, are integrable.
+* {forward}`TauCeti.newtonianKernelDistribution`: the distribution induced by $`G_n` on all of
+  Euclidean space in dimensions $`n \ge 3`.
+* {forward}`TauCeti.newtonianKernelDistribution_apply`: its test-function pairing.
 -/
 
 public section
@@ -69,7 +73,7 @@ private lemma newtonianKernel_norm_le_rpow (n : ℕ) (hn : 3 ≤ n) (x : Euclide
 /-- The Newtonian kernel is locally integrable in every dimension.
 
 In dimensions zero and two it is identically zero; in dimension one the totalized kernel is
-continuous, and in dimensions at least three its radial singularity has order `n - 2`, strictly
+continuous, and in dimensions at least three its radial singularity has order $`n - 2`, strictly
 below the ambient dimension. -/
 theorem locallyIntegrable_newtonianKernel (n : ℕ) :
     LocallyIntegrable (newtonianKernel n) := by
@@ -128,7 +132,7 @@ private lemma locallyIntegrable_fderiv_newtonianKernel_of_eq_zero_or_two (n : �
 /-- The Fréchet derivative of the Newtonian kernel is locally integrable in every dimension.
 
 In dimensions zero and two it is identically zero; in dimensions one and at least three its
-radial order is `1 - n`, strictly below the ambient dimension. -/
+radial order is $`1 - n`, strictly below the ambient dimension. -/
 theorem locallyIntegrable_fderiv_newtonianKernel (n : ℕ) :
     LocallyIntegrable (fun x => fderiv ℝ (newtonianKernel n) x) := by
   by_cases h : n = 0 ∨ n = 2
@@ -182,7 +186,7 @@ theorem integrable_indicator_ball_fderiv_newtonianKernel (n : ℕ) (c : Euclidea
     |>.mono_set ball_subset_closedBall |>.integrable_indicator measurableSet_ball
 
 /-- The distribution induced by the Newtonian kernel on all of Euclidean space in dimensions
-`n ≥ 3`.  The dimension hypothesis reserves this name for the higher-dimensional fundamental
+$`n \ge 3`.  The dimension hypothesis reserves this name for the higher-dimensional fundamental
 solution, since the totalized kernel formula is defined in every dimension. -/
 noncomputable def newtonianKernelDistribution (n : ℕ) (_hn : 3 ≤ n) :
     𝓓'((⊤ : Opens (EuclideanSpace ℝ (Fin n))), ℝ) :=

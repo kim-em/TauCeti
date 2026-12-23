@@ -22,64 +22,72 @@ import TauCeti.Analysis.PDE.PoissonIntegral.Ball
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's representation on a disc and Jensen's formula
 
-Let `D = ball c ρ ⊆ ℂ` be a disc of positive radius and `G(w, a) = planarGreenKernelDisk c ρ w a`
-its Dirichlet Green kernel with pole `w`, evaluated at `a`. Let `v` be of class `C²` on a
-neighbourhood of the closed disc, and let `h` be harmonic on `D`, continuous on the closed disc and
-equal to `v` on the circle `∂D` (such an `h` exists by
-`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`). Then, for every `a` in
-the closed disc,
+Let $`D = \operatorname{ball}(c, \rho) \subseteq \mathbb{C}` be a disc of positive radius and
+$`G(w, a) = \operatorname{planarGreenKernelDisk}(c, \rho, w, a)` its Dirichlet Green kernel with
+pole $`w`, evaluated at $`a`. Let $`v` be of class $`C^2` on a neighbourhood of the closed disc, and
+let $`h` be harmonic on $`D`, continuous on the closed disc and equal to $`v` on the circle
+$`\partial D` (such an $`h` exists by
+{name}`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`). Then, for every $`a`
+in the closed disc,
 
-`v(a) = h(a) - ∫_D G(w, a) Δv(w) dw`
-(`TauCeti.eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian`).
-As `h` is the Poisson integral of its values on the circle, which are those of `v`, at every `a`
+$`v(a) = h(a) - \int_D G(w, a) \Delta v(w)\, dw`
+({forward}`TauCeti.eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian`).
+As $`h` is the Poisson integral of its values on the circle, which are those of $`v`, at every $`a`
 in the open disc
 
-`v(a) = P_{c,ρ}[v](a) - ∫_D G(w, a) Δv(w) dw`
-(`TauCeti.eq_planarPoissonIntegral_sub_setIntegral_planarGreenKernelDisk_mul_laplacian`).
+$`v(a) = P_{c,\rho}[v](a) - \int_D G(w, a) \Delta v(w)\, dw`
+({forward}`TauCeti.eq_planarPoissonIntegral_sub_setIntegral_planarGreenKernelDisk_mul_laplacian`).
 
-At the centre the kernel is `G(w, c) = (2π)⁻¹ log (ρ / ‖w - c‖)` and `h(c)` is the circle average
-of `v` by the mean-value property, which gives **Jensen's formula** for `C²` functions,
+At the centre the kernel is $`G(w, c) = (2\pi)^{-1} \log (\rho / \|w - c\|)` and $`h(c)` is the
+circle average of $`v` by the mean-value property, which gives *Jensen's formula* for $`C^2`
+functions,
 
-`v(c) = circleAverage v c ρ - (2π)⁻¹ ∫_D log (ρ / ‖w - c‖) Δv(w) dw`
-(`TauCeti.eq_circleAverage_sub_setIntegral_log_mul_laplacian`).
+$`v(c) = \operatorname{circleAverage}(v, c, \rho) - (2\pi)^{-1} \int_D \log(\rho / \|w - c\|) \Delta v(w)\, dw`
+({forward}`TauCeti.eq_circleAverage_sub_setIntegral_log_mul_laplacian`).
 
-These are the representation formulas behind the exponential integrability of subharmonic
-functions of one complex variable: the Laplacian of a subharmonic `v` is a nonnegative density,
-Jensen's formula bounds its mass by `circleAverage v c ρ - v(c)`, and the representation writes
-`v` as a harmonic function minus the Green potential of this density.
+These are the representation formulas behind the exponential integrability of subharmonic functions
+of one complex variable: the Laplacian of a subharmonic $`v` is a nonnegative density, Jensen's
+formula bounds its mass by $`\operatorname{circleAverage}(v, c, \rho) - v(c)`, and the
+representation writes $`v` as a harmonic function minus the Green potential of this density.
 
 ## The argument
 
-For a bounded measurable `g` on `D`, the Green potential `q(a) = ∫_D G(w, a) g(w) dw`
+For a bounded measurable $`g` on $`D`, the Green potential $`q(a) = \int_D G(w, a) g(w) dw`
 
-* is continuous on the closed disc (`TauCeti.continuousOn_setIntegral_planarGreenKernelDisk_mul`),
-  since `0 ≤ G(w, a) ≤ |Φ(a - w)| + C` (`TauCeti.abs_planarGreenKernelDisk_le`) with the locally
-  integrable Newtonian kernel `Φ = TauCeti.planarNewtonianKernel`, and `G(w, ·)` is continuous off
-  its pole (`MeasureTheory.LocallyIntegrable.continuousOn_setIntegral_mul_of_abs_le`);
+* is continuous on the closed disc
+  ({forward}`TauCeti.continuousOn_setIntegral_planarGreenKernelDisk_mul`), since
+  $`0 \le G(w, a) \le |\Phi(a - w)| + C` ({name}`TauCeti.abs_planarGreenKernelDisk_le`) with the
+  locally integrable Newtonian kernel {forward_lean}`Φ = TauCeti.planarNewtonianKernel`, and
+  $`G(w, \cdot)` is continuous off its pole
+  ({name}`MeasureTheory.LocallyIntegrable.continuousOn_setIntegral_mul_of_abs_le`);
 * vanishes on the circle, where the kernel vanishes
-  (`TauCeti.setIntegral_planarGreenKernelDisk_mul_eq_zero`);
-* has distributional Laplacian `-g` in `D`
-  (`TauCeti.integral_laplacian_mul_setIntegral_planarGreenKernelDisk_mul`). Indeed
-  `∫ G(w, a) Δφ(a) da = -φ(w)` for every test function `φ` on `D`
-  (`TauCeti.integral_planarGreenKernelDisk_mul_laplacian`), because `G(w, ·)` is
-  `Φ(· - w) + (2π)⁻¹ log ρ` plus a function harmonic in `D`
-  (`TauCeti.harmonicAt_planarGreenKernelDisk_sub_newtonianKernel`), and Fubini's theorem for the
-  symmetric kernel `G` (`MeasureTheory.Integrable.setIntegral_mul_integral_mul_comm`) moves the
-  Laplacian onto the kernel.
+  ({forward}`TauCeti.setIntegral_planarGreenKernelDisk_mul_eq_zero`);
+* has distributional Laplacian $`-g` in $`D`
+  ({forward}`TauCeti.integral_laplacian_mul_setIntegral_planarGreenKernelDisk_mul`). Indeed
+  $`\int G(w, a) \Delta\varphi(a)\, da = -\varphi(w)` for every test function $`\varphi` on $`D`
+  ({name}`TauCeti.integral_planarGreenKernelDisk_mul_laplacian`), because $`G(w, \cdot)` is
+  $`\Phi(\cdot - w) + (2\pi)^{-1} \log \rho` plus a function harmonic in $`D`
+  ({name}`TauCeti.harmonicAt_planarGreenKernelDisk_sub_newtonianKernel`), and Fubini's theorem for
+  the symmetric kernel $`G` ({name}`MeasureTheory.Integrable.setIntegral_mul_integral_mul_comm`)
+  moves the Laplacian onto the kernel.
 
-So `v + q - h` is continuous on `D` and weakly harmonic there, hence harmonic by Weyl's lemma
-(`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`). It is continuous on the closed disc and zero on the
-circle, so it vanishes by the comparison principle (`TauCeti.SubharmonicOn.le_of_le_sphere`).
+So $`v + q - h` is continuous on $`D` and weakly harmonic there, hence harmonic by Weyl's lemma
+({name}`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`). It is continuous on the closed disc and zero
+on the circle, so it vanishes by the comparison principle
+({name}`TauCeti.SubharmonicOn.le_of_le_sphere`).
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, 2012, Chapter I, §4.B,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, 2012, Chapter I, §4.B,
   Proposition 4.22, for the Green representation of subharmonic functions on balls.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.4.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.4.
 -/
 
 public section
@@ -98,20 +106,20 @@ section Potential
 
 variable {g : ℂ → ℝ} {B : ℝ}
 
-/-- The disk kernel with pole `w`, as a function of `w` at a fixed point `a`, is strongly
+/-- The disk kernel with pole $`w`, as a function of $`w` at a fixed point {lean}`a`, is strongly
 measurable. -/
 private theorem aestronglyMeasurable_planarGreenKernelDisk_left (a : ℂ) {μ : Measure ℂ} :
     AEStronglyMeasurable (fun w ↦ planarGreenKernelDisk c ρ w a) μ :=
   ((measurable_planarGreenKernelDisk c ρ).comp
     (measurable_id.prodMk measurable_const)).aestronglyMeasurable
 
-/-- Almost every point of the disc lies in the disc and differs from a given point `a`, the pole
-of the kernel `G(·, a)`. -/
+/-- Almost every point of the disc lies in the disc and differs from a given point {lean}`a`, the
+pole of the kernel $`G(\cdot, a)`. -/
 private theorem ae_mem_ball_and_ne (a : ℂ) :
     ∀ᵐ w ∂volume.restrict (ball c ρ), w ∈ ball c ρ ∧ w ≠ a :=
   (ae_restrict_mem measurableSet_ball).and (ae_restrict_of_ae (volume.ae_ne a))
 
-/-- The majorant `w ↦ |Φ(a - w)| + C` of the disk kernel is integrable on every disc. -/
+/-- The majorant $`w \mapsto |\Phi(a - w)| + C` of the disk kernel is integrable on every disc. -/
 private theorem integrableOn_abs_planarNewtonianKernel_sub_add (a : ℂ) (C : ℝ) :
     IntegrableOn (fun w ↦ |planarNewtonianKernel (a - w)| + C) (ball c ρ) := by
   have hN : IntegrableOn (fun w ↦ planarNewtonianKernel (a - w)) (closedBall c ρ) :=
@@ -119,8 +127,9 @@ private theorem integrableOn_abs_planarNewtonianKernel_sub_add (a : ℂ) (C : �
       (isCompact_closedBall c ρ)
   exact (hN.mono_set ball_subset_closedBall).abs.add (integrableOn_const measure_ball_lt_top.ne)
 
-/-- **The disk kernel against a bounded density is integrable.** For `a` in the closed disc and `g`
-bounded and measurable on the disc, `w ↦ G(w, a) g(w)` is integrable on the disc. -/
+/-- *The disk kernel against a bounded density is integrable.* For {lean}`a` in the closed disc and
+{lean}`g` bounded and measurable on the disc, $`w \mapsto G(w, a) g(w)` is integrable on the disc.
+-/
 theorem integrableOn_planarGreenKernelDisk_mul
     (hgm : AEStronglyMeasurable g (volume.restrict (ball c ρ)))
     (hgB : ∀ w ∈ ball c ρ, ‖g w‖ ≤ B) {a : ℂ} (ha : a ∈ closedBall c ρ) :
@@ -134,16 +143,16 @@ theorem integrableOn_planarGreenKernelDisk_mul
     (mem_closedBall_iff_norm.1 ha) fun h ↦ hwa h.symm) (hgB w hw) (norm_nonneg _)
     (add_nonneg (abs_nonneg _) (abs_nonneg _))
 
-/-- **The disk kernel is integrable in its second argument.** For a pole `y` in the closed disc,
-`G(y, ·)` is integrable on the disc. -/
+/-- *The disk kernel is integrable in its second argument.* For a pole {lean}`y` in the closed disc,
+$`G(y, \cdot)` is integrable on the disc. -/
 theorem integrableOn_planarGreenKernelDisk {y : ℂ} (hy : y ∈ closedBall c ρ) :
     IntegrableOn (planarGreenKernelDisk c ρ y) (ball c ρ) := by
   have h := integrableOn_planarGreenKernelDisk_mul (g := fun _ ↦ (1 : ℝ)) (B := 1)
     aestronglyMeasurable_const (fun _ _ ↦ by simp) hy
   simpa only [mul_one, planarGreenKernelDisk_comm c ρ _ y] using h
 
-/-- **The Green potential vanishes on the circle.** For `a` on the boundary circle,
-`∫_D G(w, a) g(w) dw = 0`, since the kernel vanishes there. -/
+/-- *The Green potential vanishes on the circle.* For {lean}`a` on the boundary circle,
+$`\int_D G(w, a) g(w) dw = 0`, since the kernel vanishes there. -/
 theorem setIntegral_planarGreenKernelDisk_mul_eq_zero (g : ℂ → ℝ) {a : ℂ}
     (ha : a ∈ sphere c ρ) :
     ∫ w in ball c ρ, planarGreenKernelDisk c ρ w a * g w = 0 := by
@@ -151,8 +160,8 @@ theorem setIntegral_planarGreenKernelDisk_mul_eq_zero (g : ℂ → ℝ) {a : ℂ
   · rw [ball_eq_empty.2 hρ, Measure.restrict_empty, integral_zero_measure]
   · simp [planarGreenKernelDisk_eq_zero_of_norm_sub_eq hρ (mem_sphere_iff_norm.1 ha)]
 
-/-- **Continuity of the Green potential.** For `g` bounded and measurable on the disc, the Green
-potential `a ↦ ∫_D G(w, a) g(w) dw` is continuous on the closed disc. -/
+/-- *Continuity of the Green potential.* For {lean}`g` bounded and measurable on the disc, the Green
+potential $`a \mapsto \int_D G(w, a) g(w) dw` is continuous on the closed disc. -/
 theorem continuousOn_setIntegral_planarGreenKernelDisk_mul
     (hgm : AEStronglyMeasurable g (volume.restrict (ball c ρ)))
     (hgB : ∀ w ∈ ball c ρ, ‖g w‖ ≤ B) :
@@ -177,9 +186,10 @@ section Laplacian
 
 variable {g : ℂ → ℝ}
 
-/-- **The distributional Laplacian of the Green potential.** For `g` integrable on the disc, the
-Green potential `q(a) = ∫_D G(w, a) g(w) dw` satisfies `∫ Δφ q = -∫ φ g` for every test
-function `φ` supported in the disc: `-Δq = g` in the sense of distributions on the disc. -/
+/-- *The distributional Laplacian of the Green potential.* For {lean}`g` integrable on the disc, the
+Green potential $`q(a) = \int_D G(w, a) g(w) dw` satisfies
+$`\int \Delta\varphi \, q = -\int \varphi \, g` for every test function {lean}`φ` supported in the
+disc: $`-\Delta q = g` in the sense of distributions on the disc. -/
 theorem integral_laplacian_mul_setIntegral_planarGreenKernelDisk_mul
     (hg : IntegrableOn g (ball c ρ)) {Ω : Opens ℂ} (hΩ : (Ω : Set ℂ) ⊆ ball c ρ)
     (φ : 𝓓(Ω, ℝ)) :
@@ -230,13 +240,15 @@ section Representation
 
 variable {v : ℂ → ℝ}
 
-/-- **Green's representation formula on a disc.** Let `v` be `C²` on a neighbourhood of the closed
-disc `closedBall c ρ`, and let `h` be harmonic on the open disc, continuous on the closed disc and
-equal to `v` on the circle. Then at every point `a` of the closed disc
+/-- *Green's representation formula on a disc.* Let {lean}`v` be $`C^2` on a neighbourhood of the
+closed disc {lean}`closedBall c ρ`, and let {lean}`h` be harmonic on the open disc, continuous on
+the closed disc and equal to {lean}`v` on the circle. Then at every point {lean}`a` of the closed
+disc
 
-`v(a) = h(a) - ∫_D G(w, a) Δv(w) dw`,
+$`v(a) = h(a) - \int_D G(w, a) \Delta v(w)\, dw`,
 
-where `G = TauCeti.planarGreenKernelDisk c ρ` is the Green kernel of the disc, with pole `w`. -/
+where {forward_lean}`G = TauCeti.planarGreenKernelDisk c ρ` is the Green kernel of the disc, with
+pole $`w`. -/
 theorem eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian
     (hv : ∀ x ∈ closedBall c ρ, ContDiffAt ℝ 2 v x) {h : ℂ → ℝ}
     (hh : HarmonicOnNhd h (ball c ρ)) (hhc : ContinuousOn h (closedBall c ρ))
@@ -287,15 +299,16 @@ theorem eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian
   simp only [u, Pi.neg_apply] at h₁ h₂
   linarith
 
-/-- **Green's representation formula on a disc through the Poisson integral.** Let `v` be `C²` on
-a neighbourhood of the closed disc `closedBall c ρ`. Then at every point `a` of the open disc
+/-- *Green's representation formula on a disc through the Poisson integral.* Let {lean}`v` be $`C^2`
+on a neighbourhood of the closed disc {lean}`closedBall c ρ`. Then at every point {lean}`a` of the
+open disc
 
-`v(a) = P_{c,ρ}[v](a) - ∫_D G(w, a) Δv(w) dw`,
+$`v(a) = P_{c,\rho}[v](a) - \int_D G(w, a) \Delta v(w)\, dw`,
 
-where `P_{c,ρ}[v] = TauCeti.planarPoissonIntegral v c ρ` is the Poisson integral of the values of
-`v` on the circle and `G = TauCeti.planarGreenKernelDisk c ρ` the Green kernel of the disc, with
-pole `w`: `v` is the harmonic extension of its boundary values minus the Green potential of its
-Laplacian. -/
+where $`P_{c,\rho}[v]` = {lean}`TauCeti.planarPoissonIntegral v c ρ` is the Poisson integral of the
+values of {lean}`v` on the circle and {forward_lean}`G = TauCeti.planarGreenKernelDisk c ρ` the
+Green kernel of the disc, with pole $`w`: {lean}`v` is the harmonic extension of its boundary values
+minus the Green potential of its Laplacian. -/
 theorem eq_planarPoissonIntegral_sub_setIntegral_planarGreenKernelDisk_mul_laplacian
     (hv : ∀ x ∈ closedBall c ρ, ContDiffAt ℝ 2 v x) {a : ℂ} (ha : a ∈ ball c ρ) :
     v a = planarPoissonIntegral v c ρ a -
@@ -310,11 +323,12 @@ theorem eq_planarPoissonIntegral_sub_setIntegral_planarGreenKernelDisk_mul_lapla
     (ball_subset_closedBall ha), ← hcl.circleAverage_poissonKernel_smul ha,
     ← planarPoissonIntegral_def, planarPoissonIntegral_congr_sphere (by rwa [abs_of_pos hρ])]
 
-/-- **Jensen's formula for `C²` functions.** If `v` is `C²` on a neighbourhood of the closed disc
-`closedBall c ρ`, then its value at the centre is its circle average minus the logarithmic
-potential of its Laplacian:
+/-- *Jensen's formula for $`C^2` functions.* If {lean}`v` is $`C^2` on a neighbourhood of the closed
+disc {lean}`closedBall c ρ`, then its value at the centre is its circle average minus the
+logarithmic potential of its Laplacian:
 
-`v(c) = circleAverage v c ρ - (2π)⁻¹ ∫_D log (ρ / ‖w - c‖) Δv(w) dw`. -/
+$`v(c) = \operatorname{circleAverage}(v, c, \rho) - (2\pi)^{-1} \int_D \log(\rho / \|w - c\|) \Delta v(w)\, dw`.
+-/
 theorem eq_circleAverage_sub_setIntegral_log_mul_laplacian (hρ : 0 ≤ ρ)
     (hv : ∀ x ∈ closedBall c ρ, ContDiffAt ℝ 2 v x) :
     v c = circleAverage v c ρ -

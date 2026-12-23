@@ -12,57 +12,63 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Cutoff
 import TauCeti.Analysis.Normed.Group.Bounded
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives of solutions of Poisson's equation as Riesz transforms
 
-Let `E` be a finite-dimensional real inner product space of dimension `d`. On Schwartz functions,
-`∂_v ∂_w = T_{m_{v,w}} ∘ Δ`, where `T_{m_{v,w}}` is the `L²` Fourier multiplier with symbol
-`⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` (`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`),
-and `T_{m_{v,w}} = -R_v R_w` for the Riesz transforms `R_v`
-(`TauCeti.rieszTransform_compL_rieszTransform`).
-The solutions of Poisson's equation `-Δu = f` that matter, the Newtonian potentials, are not
-Schwartz functions: they decay like `‖x‖ ^ (2 - d)` for `d ≥ 3` and grow like `log ‖x‖` in the
-plane. This file shows that the identity survives for every smooth solution that does not grow
-too fast. If `f` has compact support, `Δu = -f`, and
+Let $`E` be a finite-dimensional real inner product space of dimension $`d`. On Schwartz functions,
+$`\partial_v \partial_w = T_{m_{v,w}} \circ \Delta`, where $`T_{m_{v,w}}` is the $`L^2` Fourier
+multiplier with symbol $`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2`
+({name}`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`), and
+$`T_{m_{v,w}} = -R_v R_w` for the Riesz transforms $`R_v`
+({name}`TauCeti.rieszTransform_compL_rieszTransform`). The solutions of Poisson's equation
+$`-\Delta u = f` that matter, the Newtonian potentials, are not Schwartz functions: they decay like
+$`\|x\|^{2 - d}` for $`d \ge 3` and grow like $`\log \|x\|` in the plane. This file shows that the
+identity survives for every smooth solution that does not grow too fast. If $`f` has compact
+support, $`\Delta u = -f`, and
 
-`‖x‖ ^ (d/2 - 2) ‖u x‖ → 0` and `‖x‖ ^ (d/2 - 1) ‖Du x‖ → 0` as `x → ∞`,
+$`\|x\|^{d/2 - 2} \|u x\| \to 0` and $`\|x\|^{d/2 - 1} \|Du x\| \to 0` as $`x \to \infty`,
 
-then `T_{m_{v,w}} f = -D²u(v, w)` almost everywhere
-(`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`), that is,
+then $`T_{m_{v,w}} f = -D^2u(v, w)` almost everywhere
+({forward}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`), that is,
 
-`D²u(v, w) = R_v R_w f`
+$`D^2u(v, w) = R_v R_w f`
 
-(`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_of_laplacian_eq_neg`). The Newtonian potentials
-satisfy the growth conditions in every dimension: they decay for `d ≥ 3`, grow logarithmically for
-`d = 2` and linearly for `d = 1`. Some growth condition is needed: adding the harmonic polynomial
-`x₁ x₂` to `u` does not change `f`, but it changes `D²u(e₁, e₂)` by `1`.
+({forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_of_laplacian_eq_neg`). The Newtonian
+potentials satisfy the growth conditions in every dimension: they decay for $`d \ge 3`, grow
+logarithmically for $`d = 2` and linearly for $`d = 1`. Some growth condition is needed: adding the
+harmonic polynomial $`x_1 x_2` to $`u` does not change $`f`, but it changes $`D^2u(e_1, e_2)` by
+$`1`.
 
 ## The argument
 
-Truncate `u` by a cutoff `χ_R` equal to `1` on `ball 0 R` and to `0` off `closedBall 0 (2R)`, with
-`‖Dχ_R‖ = O(1/R)` and `|Δχ_R| = O(1/R²)`
-(`TauCeti.exists_forall_contDiff_cutoff_ball_norm_laplacian_le`). The truncation `χ_R u` is a
-Schwartz function, and once `R` exceeds the support of `f`,
+Truncate $`u` by a cutoff $`\chi_R` equal to $`1` on $`\operatorname{ball}(0, R)` and to $`0` off
+$`\operatorname{closedBall}(0, 2R)`, with $`\|D\chi_R\| = O(1/R)` and $`|\Delta\chi_R| = O(1/R^2)`
+({name}`TauCeti.exists_forall_contDiff_cutoff_ball_norm_laplacian_le`). The truncation $`\chi_R u`
+is a Schwartz function, and once $`R` exceeds the support of $`f`,
 
-`Δ(χ_R u) + f = 2 Du(∇χ_R) + (Δχ_R) u`
+$`\Delta(\chi_R u) + f = 2 Du(\nabla\chi_R) + (\Delta\chi_R) u`
 
-vanishes off the annulus `R ≤ ‖x‖ ≤ 2R`. On the annulus it is `o(R ^ (-d/2))` by the growth
-conditions, and the annulus has volume `O(R ^ d)`, so `Δ(χ_R u) → -f` in `L²`. Applying
-`T_{m_{v,w}}` and passing to an almost everywhere convergent subsequence gives the identity, since
-`χ_R u` agrees with `u` near each point once `R` is large.
+vanishes off the annulus $`R \le \|x\| \le 2R`. On the annulus it is $`o(R^{-d/2})` by the growth
+conditions, and the annulus has volume $`O(R^d)`, so $`\Delta(\chi_R u) \to -f` in $`L^2`. Applying
+$`T_{m_{v,w}}` and passing to an almost everywhere convergent subsequence gives the identity, since
+$`\chi_R u` agrees with $`u` near each point once $`R` is large.
 
 ## Main declarations
 
-* `TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`:
-  `T_{m_{v,w}} f = -D²u(v, w)`.
-* `TauCeti.coeFn_rieszTransform_rieszTransform_toLp_of_laplacian_eq_neg`: `R_v R_w f = D²u(v, w)`.
+* {forward}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`:
+  $`T_{m_{v,w}} f = -D^2u(v, w)`.
+* {forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_of_laplacian_eq_neg`:
+  $`R_v R_w f = D^2u(v, w)`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.4.
 -/
 
@@ -75,8 +81,8 @@ namespace TauCeti
 open ContinuousLinearMap Filter InnerProductSpace MeasureTheory Metric Module Set Topology
 open scoped ContDiff Laplacian Gradient LineDeriv SchwartzMap
 
-/-- A growth bound `‖x‖ ^ (-a) g x ≤ δ` beyond a radius `R' ≤ R` bounds `g` on the annulus
-`R ≤ ‖x‖ ≤ 2R` by `δ 2 ^ |a| R ^ a`. -/
+/-- A growth bound $`\|x\|^{-a} g x \le \delta` beyond a radius $`R' \le R` bounds {lean}`g` on the
+annulus $`R \le \|x\| \le 2R` by $`\delta 2^{|a|} R^a`. -/
 private theorem le_mul_two_rpow_abs_mul_rpow_of_rpow_neg_mul_le {E : Type*}
     [NormedAddCommGroup E] {g : E → ℝ} {R R' δ a : ℝ} (hR : 0 < R) (hR' : R' ≤ R)
     (hg0 : ∀ x, 0 ≤ g x) (hg : ∀ x : E, R' ≤ ‖x‖ → ‖x‖ ^ (-a) * g x ≤ δ) :
@@ -95,11 +101,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedA
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The truncation error.** Let `Δu = -f` with `f` vanishing off `closedBall 0 R₀`, and let `χ`
-be a cutoff equal to `1` on `ball 0 R` and to `0` off `closedBall 0 (2R)`, with `‖Dχ‖ ≤ C / R`
-and `|Δχ| ≤ C / R²`, where `R₀ < R`. If `‖u‖ ≤ a` and `‖Du‖ ≤ b` on the annulus
-`R ≤ ‖x‖ ≤ 2R`, then `Δ(χ u) + f = 2 Du(∇χ) + (Δχ) u` is bounded by `2 b C / R + a C / R²` there,
-and it vanishes off the annulus. -/
+/-- *The truncation error.* Let $`\Delta u = -f` with {lean}`f` vanishing off
+{lean}`closedBall 0 R₀`, and let {lean}`χ` be a cutoff equal to $`1` on {lean}`ball 0 R` and to $`0`
+off $`\operatorname{closedBall}(0, 2R)`, with $`\|D\chi\| \le C / R` and
+$`|\Delta\chi| \le C / R^2`, where $`R_0 < R`. If $`\|u\| \le a` and $`\|Du\| \le b` on the annulus
+$`R \le \|x\| \le 2R`, then $`\Delta(\chi u) + f = 2 Du(\nabla\chi) + (\Delta\chi) u` is bounded by
+$`2 b C / R + a C / R^2` there, and it vanishes off the annulus. -/
 private theorem norm_laplacian_smul_add_le (hu : ContDiff ℝ ∞ u) (hΔ : Δ u = -f)
     {R₀ R C a b : ℝ} (hf : ∀ y : E, R₀ < ‖y‖ → f y = 0) (hR₀ : R₀ < R) (hR : 0 < R)
     {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ1 : ∀ x, ‖x‖ < R → χ =ᶠ[𝓝 x] fun _ => 1)
@@ -145,7 +152,8 @@ private theorem norm_laplacian_smul_add_le (hu : ContDiff ℝ ∞ u) (hΔ : Δ u
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The volume of `closedBall 0 (2R)` scales like `R ^ d`: its square root cancels `R ^ (-d/2)`. -/
+/-- The volume of $`\operatorname{closedBall}(0, 2R)` scales like $`R^d`: its square root cancels
+$`R^{-d/2}`. -/
 private theorem rpow_neg_mul_measureReal_closedBall_rpow {R : ℝ} (hR : 0 < R) :
     R ^ (-((finrank ℝ E : ℝ) / 2)) * volume.real (closedBall (0 : E) (2 * R)) ^ (1 / 2 : ℝ) =
       2 ^ ((finrank ℝ E : ℝ) / 2) * volume.real (ball (0 : E) 1) ^ (1 / 2 : ℝ) := by
@@ -157,9 +165,9 @@ private theorem rpow_neg_mul_measureReal_closedBall_rpow {R : ℝ} (hR : 0 < R) 
     ← Real.rpow_mul (by positivity), Real.mul_rpow zero_le_two hR.le, mul_one_div]
   linear_combination (2 ^ (d / 2) * volume.real (ball (0 : E) 1) ^ (1 / 2 : ℝ)) * hRd
 
-/-- **The `L²` truncation error.** Under the hypotheses of `norm_laplacian_smul_add_le`, the
-`L²` norm of `Δ(χ u) + f` is at most the pointwise bound `2 b C / R + a C / R²` times the square
-root of the volume of `closedBall 0 (2R)`. -/
+/-- *The $`L^2` truncation error.* Under the hypotheses of {name}`norm_laplacian_smul_add_le`, the
+$`L^2` norm of $`\Delta(\chi u) + f` is at most the pointwise bound $`2 b C / R + a C / R^2` times
+the square root of the volume of $`\operatorname{closedBall}(0, 2R)`. -/
 private theorem norm_toLp_laplacian_add_le (hu : ContDiff ℝ ∞ u) (hΔ : Δ u = -f)
     (hf : MemLp f 2 volume) {R₀ R C a b : ℝ} (hf0 : ∀ y : E, R₀ < ‖y‖ → f y = 0) (hR₀ : R₀ < R)
     (hR : 0 < R) {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
@@ -187,9 +195,12 @@ private theorem norm_toLp_laplacian_add_le (hu : ContDiff ℝ ∞ u) (hΔ : Δ u
   · rw [norm_indicatorConstLp two_ne_zero ENNReal.ofNat_ne_top, Real.norm_of_nonneg hc0,
       ENNReal.toReal_ofNat]
 
-/-- With the growth bounds `a = δ 2 ^ |2 - d/2| R ^ (2 - d/2)` on `u` and
-`b = δ 2 ^ |1 - d/2| R ^ (1 - d/2)` on `Du`, the `L²` bound of `norm_toLp_laplacian_add_le` is
-`δ C (2 · 2 ^ |1 - d/2| + 2 ^ |2 - d/2|) 2 ^ (d/2) |B(0, 1)| ^ (1/2)`, independent of `R`. -/
+/-- With the growth bounds $`a = \delta 2^{|2 - d/2|} R^{2 - d/2}` on $`u` and
+$`b = \delta 2^{|1 - d/2|} R^{1 - d/2}` on $`Du`, the $`L^2` bound of
+{name}`norm_toLp_laplacian_add_le` is
+$`\delta C (2 \cdot 2^{|1 - d/2|} + 2^{|2 - d/2|}) 2^{d/2} |B(0, 1)|^{1/2}`, independent of
+{lean}`R`.
+-/
 private theorem truncation_bound_mul_measureReal_closedBall_rpow {R δ C : ℝ} (hR : 0 < R) :
     (2 * (δ * 2 ^ |1 - (finrank ℝ E : ℝ) / 2| * R ^ (1 - (finrank ℝ E : ℝ) / 2) * (C / R)) +
       C / R ^ 2 * (δ * 2 ^ |2 - (finrank ℝ E : ℝ) / 2| * R ^ (2 - (finrank ℝ E : ℝ) / 2))) *
@@ -213,10 +224,10 @@ private theorem truncation_bound_mul_measureReal_closedBall_rpow {R δ C : ℝ} 
     field_simp
   rw [hc, mul_assoc, rpow_neg_mul_measureReal_closedBall_rpow hR]
 
-/-- **Schwartz truncations of a solution of Poisson's equation.** If `Δu = -f` with `f` of compact
-support and `u` satisfies the growth conditions, there are Schwartz functions `Sₘ` that agree with
-`u` near every point of `ball 0 m` and whose Laplacians tend to `-f` in `L²`. They are `χ_R u` for
-cutoffs `χ_R` at radii `R ≥ m`. -/
+/-- *Schwartz truncations of a solution of Poisson's equation.* If $`\Delta u = -f` with {lean}`f`
+of compact support and {lean}`u` satisfies the growth conditions, there are Schwartz functions
+$`S_m` that agree with {lean}`u` near every point of {forward_lean}`ball 0 m` and whose Laplacians
+tend to $`-f` in $`L^2`. They are $`\chi_R u` for cutoffs $`\chi_R` at radii $`R \ge m`. -/
 private theorem exists_schwartzMap_eventuallyEq_tendsto_toLp_laplacian_add
     (hu : ContDiff ℝ ∞ u) (hΔ : Δ u = -f) (hf : MemLp f 2 volume) (hc : HasCompactSupport f)
     (hu₀ : Tendsto (fun x => ‖x‖ ^ ((finrank ℝ E : ℝ) / 2 - 2) * ‖u x‖) (cocompact E) (𝓝 0))
@@ -274,11 +285,12 @@ private theorem exists_schwartzMap_eventuallyEq_tendsto_toLp_laplacian_add
 
 variable [CompleteSpace F]
 
-/-- **The Hessian multiplier on a solution of Poisson's equation.** Let `u` be smooth with
-`Δu = -f`, where `f` has compact support, and suppose that `‖x‖ ^ (d/2 - 2) ‖u x‖` and
-`‖x‖ ^ (d/2 - 1) ‖Du x‖` tend to zero at infinity, `d` the dimension. Then the Fourier multiplier
-`T_{m_{v,w}}` with symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` sends `f` to `-D²u(v, w)`. Since `-Δu = f`, this
-says that `T_{m_{v,w}} = ∂_v ∂_w Δ⁻¹` on `f`, with `Δ⁻¹ f = -u`. -/
+/-- *The Hessian multiplier on a solution of Poisson's equation.* Let {lean}`u` be smooth with
+$`\Delta u = -f`, where {lean}`f` has compact support, and suppose that $`\|x\|^{d/2 - 2} \|u x\|`
+and $`\|x\|^{d/2 - 1} \|Du x\|` tend to zero at infinity, $`d` the dimension. Then the Fourier
+multiplier $`T_{m_{v,w}}` with symbol $`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2`
+sends {lean}`f` to $`-D^2u(v, w)`. Since $`-\Delta u = f`, this says that
+$`T_{m_{v,w}} = \partial_v \partial_w \Delta^{-1}` on {lean}`f`, with $`\Delta^{-1} f = -u`. -/
 theorem coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg
     (hu : ContDiff ℝ ∞ u) (hΔ : Δ u = -f) (hf : MemLp f 2 volume) (hc : HasCompactSupport f)
     (hu₀ : Tendsto (fun x => ‖x‖ ^ ((finrank ℝ E : ℝ) / 2 - 2) * ‖u x‖) (cocompact E) (𝓝 0))
@@ -325,10 +337,10 @@ theorem coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg
   have h := tendsto_nhds_unique (tendsto_const_nhds.congr' (hev.mono fun i hi => hi.symm)) hx
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **Second derivatives of a solution of Poisson's equation are Riesz transforms.** Let `u` be
-smooth with `Δu = -f`, where `f` has compact support, and suppose that `‖x‖ ^ (d/2 - 2) ‖u x‖` and
-`‖x‖ ^ (d/2 - 1) ‖Du x‖` tend to zero at infinity, `d` the dimension. Then
-`D²u(v, w) = R_v R_w f` almost everywhere. -/
+/-- *Second derivatives of a solution of Poisson's equation are Riesz transforms.* Let {lean}`u` be
+smooth with $`\Delta u = -f`, where {lean}`f` has compact support, and suppose that
+$`\|x\|^{d/2 - 2} \|u x\|` and $`\|x\|^{d/2 - 1} \|Du x\|` tend to zero at infinity, $`d` the
+dimension. Then $`D^2u(v, w) = R_v R_w f` almost everywhere. -/
 theorem coeFn_rieszTransform_rieszTransform_toLp_of_laplacian_eq_neg
     (hu : ContDiff ℝ ∞ u) (hΔ : Δ u = -f) (hf : MemLp f 2 volume) (hc : HasCompactSupport f)
     (hu₀ : Tendsto (fun x => ‖x‖ ^ ((finrank ℝ E : ℝ) / 2 - 2) * ‖u x‖) (cocompact E) (𝓝 0))

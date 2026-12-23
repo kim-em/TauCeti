@@ -15,49 +15,59 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Complexification
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Analysis.PDE.Incompressible.Fourier
 import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient of a solenoidal field in terms of its vorticity
 
-Let `E` be a finite-dimensional real inner product space, and let `u ∈ L²(E; E)` be solenoidal with
-weak derivative `U ∈ L²`, so that `u ∈ H¹_σ`. Its vorticity tensor is `Ω = U - U†`, with entries
-`Ωⱼₐ = ∂ₐuⱼ - ∂ⱼuₐ` in an orthonormal basis. Since `div u = 0`, `Δuⱼ = ∑ₐ ∂ₐ Ωⱼₐ`, so the
-derivative of `u` is recovered from `Ω` by operators of order zero:
+Let $`E` be a finite-dimensional real inner product space, and let $`u \in L^2(E; E)` be solenoidal
+with weak derivative $`U \in L^2`, so that $`u \in H^1_{\sigma}`. Its vorticity tensor is
+$`\Omega = U - U^{\dagger}`, with entries $`\Omega_{ja} = \partial_a u_j - \partial_j u_a` in an
+orthonormal basis. Since $`\operatorname{div}(u) = 0`,
+$`\Delta u_j = \sum_a \partial_a \Omega_{ja}`, so the derivative of $`u` is recovered from $`\Omega`
+by operators of order zero:
 
-`∂ₖuⱼ = ∂ₖ Δ⁻¹ ∑ₐ ∂ₐ Ωⱼₐ = -∑ₐ Rₖ Rₐ Ωⱼₐ`,
+$`\partial_k u_j = \partial_k \Delta^{-1} \sum_a \partial_a \Omega_{ja} = -\sum_a R_k R_a \Omega_{ja}`,
 
-where `Rₖ` is the Riesz transform with symbol `-i ξₖ / ‖ξ‖`. On the Fourier side this is the
-identity `ξₖ ûⱼ = ∑ₐ (ξₖ ξₐ / ‖ξ‖²) (ξₐ ûⱼ - ξⱼ ûₐ)`, which holds because `∑ₐ ξₐ ûₐ = 0`.
+where $`R_k` is the Riesz transform with symbol $`-i \xi_k / \|\xi\|`. On the Fourier side this is
+the identity
+$`\xi_k \hat{u}_j = \sum_a (\xi_k \xi_a / \|\xi\|^2) (\xi_a \hat{u}_j - \xi_j \hat{u}_a)`, which
+holds because $`\sum_a \xi_a \hat{u}_a = 0`.
 
-The Riesz transforms are bounded on `Lᵖ` for `1 < p < ∞`, so the gradient of a solenoidal field
-is controlled by its vorticity in every such `Lᵖ`:
+The Riesz transforms are bounded on $`L^p` for $`1 < p < \infty`, so the gradient of a solenoidal
+field is controlled by its vorticity in every such $`L^p`:
 
-`‖∇u‖_p ≤ C ‖Ω‖_p`,
+$`\|\nabla u\|_p \le C \|\Omega\|_p`,
 
-with `C` depending only on `E` and `p`. In particular `∇u ∈ Lᵖ` whenever `Ω ∈ Lᵖ`. The hypothesis
-`u ∈ L²` excludes the nonzero linear fields `u x = A x` with `A` symmetric and traceless, which are
-solenoidal and irrotational. The Riesz transforms are not bounded on `L^∞`; at `p = ∞` the
-corresponding estimate is the logarithmic one of Beale, Kato and Majda
-(`TauCeti.exists_lpNorm_weakFDeriv_top_le_mul_posLog`).
+with $`C` depending only on $`E` and $`p`. In particular $`\nabla u \in L^p` whenever
+$`\Omega \in L^p`. The hypothesis $`u \in L^2` excludes the nonzero linear fields $`u(x) = A x` with
+$`A` symmetric and traceless, which are solenoidal and irrotational. The Riesz transforms are not
+bounded on $`L^{\infty}`; at $`p = \infty` the corresponding estimate is the logarithmic one of
+Beale, Kato and Majda
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.LogGradientEstimate")}`TauCeti.exists_lpNorm_weakFDeriv_top_le_mul_posLog`).
 
 Pointwise norms of operators are operator norms. Entries of real fields are regarded as complex
 functions, so that the Riesz transforms act on them.
 
 ## Main statements
 
-* `TauCeti.IsSolenoidalOn.compLp_weakFDeriv_eq_neg_sum_rieszTransform`: the identity
-  `⟪e, U v⟫ = -∑ₖ R_v Rₖ ⟪e, Ω bₖ⟫` for an orthonormal basis `bₖ` and vectors `e`, `v`.
-* `TauCeti.exists_eLpNorm_weakFDeriv_le_eLpNorm_sub_adjoint`: the bound
-  `‖U‖_p ≤ C ‖U - U†‖_p` for `1 < p < ∞`.
-* `TauCeti.IsSolenoidalOn.memLp_weakFDeriv_of_memLp_sub_adjoint`: `U ∈ Lᵖ` whenever `U - U† ∈ Lᵖ`.
+* {forward}`TauCeti.IsSolenoidalOn.compLp_weakFDeriv_eq_neg_sum_rieszTransform`: the identity
+  $`\langle e, U v\rangle = -\sum_k R_v R_k \langle e, \Omega b_k\rangle` for an orthonormal basis
+  $`b_k` and vectors $`e`, $`v`.
+* {forward}`TauCeti.exists_eLpNorm_weakFDeriv_le_eLpNorm_sub_adjoint`: the bound
+  $`\|U\|_p \le C \|U - U^{\dagger}\|_p` for $`1 < p < \infty`.
+* {forward}`TauCeti.IsSolenoidalOn.memLp_weakFDeriv_of_memLp_sub_adjoint`: $`U \in L^p` whenever
+  $`U - U^{\dagger} \in L^p`.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press (2002), Chapter 2 (the Biot–Savart law, and the velocity gradient as a singular integral
   of the vorticity).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Princeton
-  University Press (1970), Chapter III, §1 (the Riesz transforms on `Lᵖ`).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Princeton
+  University Press (1970), Chapter III, §1 (the Riesz transforms on $`L^p`).
 -/
 
 public section
@@ -74,7 +84,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
   {u : Lp E 2 (volume : Measure E)} {U : E → E →L[ℝ] E}
 
 /-- A solenoidal field on the Fourier side, in the coordinates of an orthonormal basis:
-`∑ₖ ⟪ξ, bₖ⟫ ûₖ(ξ) = 0` for almost every `ξ`. -/
+$`\sum_k \langle \xi, b_k\rangle \hat{u}_k(\xi) = 0` for almost every $`\xi`. -/
 private theorem IsSolenoidalOn.ae_sum_inner_mul_fourier_eq_zero (hdiv : IsSolenoidalOn volume ⊤ u)
     (b : OrthonormalBasis ι ℝ E) :
     ∀ᵐ ξ, ∑ k, (⟪ξ, b k⟫ : ℂ) * 𝓕 ((Complex.ofRealCLM ∘L innerSL ℝ (b k)).compLp u) ξ = 0 := by
@@ -84,11 +94,13 @@ private theorem IsSolenoidalOn.ae_sum_inner_mul_fourier_eq_zero (hdiv : IsSoleno
   rw [← h₁, b.inner_toLp_ofReal_eq_sum ξ]
   exact Finset.sum_congr rfl fun k _ ↦ by rw [h₂ k]
 
-/-- **The derivative of a solenoidal field in terms of its vorticity.** Let `u ∈ L²(E; E)` be
-solenoidal with weak derivative `U ∈ L²`. For every orthonormal basis `bₖ` and all vectors `e` and
-`v`, the entry `⟪e, U v⟫ = ∂_v ⟪e, u⟫` is `-∑ₖ R_v Rₖ ⟪e, Ω bₖ⟫`, where `Ω = U - U†` has entries
-`⟪e, Ω bₖ⟫ = ⟪e, U bₖ⟫ - ⟪bₖ, U e⟫`. For `e = bⱼ` and `v = bₖ` this is `∂ₖuⱼ = -∑ₐ Rₖ Rₐ Ωⱼₐ`.
-The entries are regarded as complex functions. -/
+/-- *The derivative of a solenoidal field in terms of its vorticity.* Let $`u \in L^2(E; E)` be
+solenoidal with weak derivative $`U \in L^2`. For every orthonormal basis $`b_k` and all vectors
+{lean}`e` and {lean}`v`, the entry $`\langle e, U v\rangle = \partial_v \langle e, u\rangle` is
+$`-\sum_k R_v R_k \langle e, \Omega b_k\rangle`, where $`\Omega = U - U^{\dagger}` has entries
+$`\langle e, \Omega b_k\rangle = \langle e, U b_k\rangle - \langle b_k, U e\rangle`. For $`e = b_j`
+and $`v = b_k` this is $`\partial_k u_j = -\sum_a R_k R_a \Omega_{ja}`. The entries are regarded as
+complex functions. -/
 theorem IsSolenoidalOn.compLp_weakFDeriv_eq_neg_sum_rieszTransform
     (hdiv : IsSolenoidalOn volume ⊤ u) (hU : HasWeakFDerivOn volume ⊤ u U)
     (hU₂ : MemLp U 2 volume) (b : OrthonormalBasis ι ℝ E) (e v : E) :
@@ -140,7 +152,7 @@ theorem IsSolenoidalOn.compLp_weakFDeriv_eq_neg_sum_rieszTransform
         push_cast
         ring
 
-/-- The `Lᵖ` bound for one entry of the derivative, from the Riesz-transform identity. -/
+/-- The $`L^p` bound for one entry of the derivative, from the Riesz-transform identity. -/
 private theorem eLpNorm_inner_weakFDeriv_le {p : ℝ≥0∞} (hp : 1 ≤ p) {C : ℝ≥0}
     (hC : ∀ (v : E) (f : Lp ℂ 2 (volume : Measure E)),
       eLpNorm (rieszTransform ℂ v f) p volume ≤ C * ‖v‖₊ * eLpNorm f p volume)
@@ -185,10 +197,10 @@ private theorem eLpNorm_inner_weakFDeriv_le {p : ℝ≥0∞} (hp : 1 ≤ p) {C :
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
 
-/-- **The `Lᵖ` bound for the gradient of a solenoidal field by its vorticity.** For
-`1 < p < ∞` there is a constant `C`, depending only on `E` and `p`, such that every solenoidal
-`u ∈ L²(E; E)` with weak derivative `U ∈ L²` satisfies `‖U‖_p ≤ C ‖U - U†‖_p`. The pointwise
-norms are operator norms. -/
+/-- *The $`L^p` bound for the gradient of a solenoidal field by its vorticity.* For
+$`1 < p < \infty` there is a constant $`C`, depending only on {lean}`E` and {lean}`p`, such that
+every solenoidal $`u \in L^2(E; E)` with weak derivative $`U \in L^2` satisfies
+$`\|U\|_p \le C \|U - U^{\dagger}\|_p`. The pointwise norms are operator norms. -/
 theorem exists_eLpNorm_weakFDeriv_le_eLpNorm_sub_adjoint {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ {u : Lp E 2 (volume : Measure E)} {U : E → E →L[ℝ] E},
@@ -226,8 +238,9 @@ theorem exists_eLpNorm_weakFDeriv_le_eLpNorm_sub_adjoint {p : ℝ≥0∞} (hp : 
         push_cast
         ring
 
-/-- **The gradient of a solenoidal field is in `Lᵖ` when its vorticity is.** For `1 < p < ∞`, if
-`u ∈ L²(E; E)` is solenoidal with weak derivative `U ∈ L²` and `U - U† ∈ Lᵖ`, then `U ∈ Lᵖ`. -/
+/-- *The gradient of a solenoidal field is in $`L^p` when its vorticity is.* For $`1 < p < \infty`,
+if $`u \in L^2(E; E)` is solenoidal with weak derivative $`U \in L^2` and
+$`U - U^{\dagger} \in L^p`, then $`U \in L^p`. -/
 theorem IsSolenoidalOn.memLp_weakFDeriv_of_memLp_sub_adjoint {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ ∞) (hdiv : IsSolenoidalOn volume ⊤ u) (hU : HasWeakFDerivOn volume ⊤ u U)
     (hU₂ : MemLp U 2 volume) (hΩ : MemLp (fun x ↦ U x - adjoint (U x)) p volume) :

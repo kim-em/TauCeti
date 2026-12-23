@@ -10,57 +10,61 @@ import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Distribution
 import TauCeti.Analysis.PDE.GreenFunction.Superharmonic
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green potentials of a ball: integrability and the Green kernel
 
-Let `B = B(c, R)` be a ball of `ℝⁿ` and `G = TauCeti.greenFunction B` its Green function, valued in
-`[0, ⊤]`: off the diagonal it is the Green kernel `TauCeti.rescaledBallGreenKernel n c R` of the
-ball (`TauCeti.greenFunction_ball`), and on the diagonal it is `⊤`
-(`TauCeti.greenFunction_ball_self`). For a measure `ν` finite on `B`, the **Green potential**
-of `ν` is
+Let $`B = B(c, R)` be a ball of $`\mathbb{R}^n` and {forward_lean}`G = TauCeti.greenFunction B` its
+Green function, valued in $`[0, \top]`: off the diagonal it is the Green kernel
+{forward_lean}`TauCeti.rescaledBallGreenKernel n c R` of the ball
+({name}`TauCeti.greenFunction_ball`), and on the diagonal it is $`\top`
+({name}`TauCeti.greenFunction_ball_self`). For a measure $`\nu` finite on $`B`, the *Green
+potential* of $`\nu` is
 
-`x ↦ ∫_B G(x, y) dν(y)`.
+$`x \mapsto \int_B G(x, y)\, d\nu(y)`.
 
-For `n ≥ 3` the Green potential is superharmonic on `B`
-(`TauCeti.isSuperharmonicOn_setLIntegral_greenFunction_ball`, in
-`TauCeti.Analysis.PDE.GreenFunction.Superharmonic`). Outside dimensions zero and two, this file
-shows that it satisfies the super-mean-value inequality on balls
-(`TauCeti.setLIntegral_ball_setLIntegral_greenFunction_ball_le`), that it is integrable on `B`
-(`TauCeti.setLIntegral_setLIntegral_greenFunction_ball_lt_top`), and that at almost every point
-of `B` it is the real-valued potential `∫_B G_{c,R}(x, y) dν(y)` built from the Green kernel
-`G_{c,R} = TauCeti.rescaledBallGreenKernel n c R`
-(`TauCeti.ae_setLIntegral_greenFunction_ball_eq_ofReal_setIntegral`), which takes a finite value
-on the diagonal instead of `⊤`.
+For $`n \ge 3` the Green potential is superharmonic on $`B`
+({name}`TauCeti.isSuperharmonicOn_setLIntegral_greenFunction_ball`, in
+{module}`TauCeti.Analysis.PDE.GreenFunction.Superharmonic`). Outside dimensions zero and two, this
+file shows that it satisfies the super-mean-value inequality on balls
+({forward}`TauCeti.setLIntegral_ball_setLIntegral_greenFunction_ball_le`), that it is integrable on
+$`B` ({forward}`TauCeti.setLIntegral_setLIntegral_greenFunction_ball_lt_top`), and that at almost
+every point of $`B` it is the real-valued potential $`\int_B G_{c,R}(x, y)\, d\nu(y)` built from the
+Green kernel $`G_{c,R}` $`=` {forward_lean}`TauCeti.rescaledBallGreenKernel n c R`
+({forward}`TauCeti.ae_setLIntegral_greenFunction_ball_eq_ofReal_setIntegral`), which takes a finite
+value on the diagonal instead of $`\top`.
 
-This is what upgrades an almost-everywhere Riesz representation `s = P[s] + ∫_B G(·, y) dν(y)` of
-a superharmonic function `s` with Riesz measure `ν` to an identity at every point of `B`: both
-sides are superharmonic, and superharmonic functions equal almost everywhere are equal
-(`TauCeti.IsSuperharmonicOn.eqOn_of_ae_eq`).
+This is what upgrades an almost-everywhere Riesz representation
+$`s = P[s] + \int_B G(\cdot, y)\, d\nu(y)` of a superharmonic function $`s` with Riesz measure
+$`\nu` to an identity at every point of $`B`: both sides are superharmonic, and superharmonic
+functions equal almost everywhere are equal ({name}`TauCeti.IsSuperharmonicOn.eqOn_of_ae_eq`).
 
 ## The argument
 
-The super-mean-value inequality of `G(·, y)` on a ball with closure in `B`
-(`TauCeti.setLIntegral_ball_greenFunction_ball_le`) passes to the potential by Tonelli's theorem,
-applied to a jointly measurable version of `G` and the symmetry `G(x, y) = G(y, x)`
-(`TauCeti.greenFunction_ball_comm`). Integrability comes from the bound
-`|G(x, y)| ≤ |Φ(x - y)| + C` (`TauCeti.exists_abs_rescaledBallGreenKernel_le`), with `Φ` the
-locally integrable Newtonian kernel.
+The super-mean-value inequality of $`G(\cdot, y)` on a ball with closure in $`B`
+({name}`TauCeti.setLIntegral_ball_greenFunction_ball_le`) passes to the potential by Tonelli's
+theorem, applied to a jointly measurable version of $`G` and the symmetry $`G(x, y) = G(y, x)`
+({name}`TauCeti.greenFunction_ball_comm`). Integrability comes from the bound
+$`|G(x, y)| \le |\Phi(x - y)| + C` ({name}`TauCeti.exists_abs_rescaledBallGreenKernel_le`), with
+$`\Phi` the locally integrable Newtonian kernel.
 
 ## Main statements
 
-* `TauCeti.setLIntegral_ball_setLIntegral_greenFunction_ball_le`: the super-mean-value
+* {forward}`TauCeti.setLIntegral_ball_setLIntegral_greenFunction_ball_le`: the super-mean-value
   inequality of Green potentials on balls.
-* `TauCeti.setLIntegral_setLIntegral_greenFunction_ball_lt_top`: Green potentials are integrable
-  on the ball.
-* `TauCeti.ae_setLIntegral_greenFunction_ball_eq_ofReal_setIntegral`: almost everywhere on the
-  ball the Green potential is the integral of the Green kernel.
+* {forward}`TauCeti.setLIntegral_setLIntegral_greenFunction_ball_lt_top`: Green potentials are
+  integrable on the ball.
+* {forward}`TauCeti.ae_setLIntegral_greenFunction_ball_eq_ofReal_setIntegral`: almost everywhere on
+  the ball the Green potential is the integral of the Green kernel.
 
 ## References
 
-* D. H. Armitage and S. J. Gardiner, *Classical Potential Theory*, Springer Monographs in
+* D. H. Armitage and S. J. Gardiner, _Classical Potential Theory_, Springer Monographs in
   Mathematics, Springer, 2001, Chapter 4 (Green functions and Green potentials).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Proposition 4.22
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Proposition 4.22
   (the Riesz representation on balls).
 -/
 
@@ -75,8 +79,8 @@ namespace TauCeti
 
 variable {n : ℕ} {c : EuclideanSpace ℝ (Fin n)} {R : ℝ}
 
-/-- The Green function of `B(c, R)` on the product of the ball with itself: `⊤` on the diagonal
-and the Green kernel elsewhere. Unlike `TauCeti.greenFunction`, it is visibly jointly
+/-- The Green function of $`B(c, R)` on the product of the ball with itself: $`\top` on the diagonal
+and the Green kernel elsewhere. Unlike {name}`TauCeti.greenFunction`, it is visibly jointly
 measurable. -/
 private def ballGreenFunctionAux (n : ℕ) (c : EuclideanSpace ℝ (Fin n)) (R : ℝ)
     (x y : EuclideanSpace ℝ (Fin n)) : ℝ≥0∞ :=
@@ -104,9 +108,9 @@ private theorem ballGreenFunctionAux_eq_greenFunction_ball (hn : n ≠ 2) (hn0 :
     ballGreenFunctionAux n c R x y = greenFunction (ball c R) y x := by
   rw [← greenFunction_ball_eq_ballGreenFunctionAux hn hn0 hx hy, greenFunction_ball_comm hn hx hy]
 
-/-- **Tonelli's theorem for Green potentials.** For a measurable `S ⊆ B(c, R)`, the integral over
-`S` of the Green potential of `ν` is the integral against `ν` of the integrals of the Green function
-over `S`, with pole and variable exchanged. -/
+/-- *Tonelli's theorem for Green potentials.* For a measurable $`S \subseteq B(c, R)`, the integral
+over {lean}`S` of the Green potential of {lean}`ν` is the integral against {lean}`ν` of the
+integrals of the Green function over {lean}`S`, with pole and variable exchanged. -/
 private theorem setLIntegral_setLIntegral_greenFunction_ball_swap (hn : n ≠ 2) (hn0 : n ≠ 0)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} [SFinite (ν.restrict (ball c R))]
     {S : Set (EuclideanSpace ℝ (Fin n))} (hS : MeasurableSet S) (hSB : S ⊆ ball c R) :
@@ -123,8 +127,8 @@ private theorem setLIntegral_setLIntegral_greenFunction_ball_swap (hn : n ≠ 2)
         setLIntegral_congr_fun measurableSet_ball fun _ hy ↦ setLIntegral_congr_fun hS
           fun _ hx ↦ ballGreenFunctionAux_eq_greenFunction_ball hn hn0 (hSB hx) hy
 
-/-- The integral of the Green function of `B(c, R)` over the ball is bounded uniformly in the
-pole, since `|G(x, y)| ≤ |Φ(x - y)| + C` with `Φ` locally integrable. -/
+/-- The integral of the Green function of $`B(c, R)` over the ball is bounded uniformly in the
+pole, since $`|G(x, y)| \le |\Phi(x - y)| + C` with $`\Phi` locally integrable. -/
 private theorem exists_setLIntegral_greenFunction_ball_le (hn : n ≠ 2) (hn0 : n ≠ 0)
     (c : EuclideanSpace ℝ (Fin n)) (R : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ x ∈ ball c R, ∫⁻ y in ball c R, greenFunction (ball c R) x y ≤ C := by
@@ -144,8 +148,9 @@ private theorem exists_setLIntegral_greenFunction_ball_le (hn : n ≠ 2) (hn0 : 
   rw [greenFunction_ball hn hx hy fun h ↦ hyx (h ▸ rfl), Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (le_abs_self _)
 
-/-- **Green potentials of a ball are integrable on it.** Outside dimensions zero and two, for a
-measure `ν` finite on `B(c, R)`, `∫_{B(c,R)} ∫_{B(c,R)} G(x, y) dν(y) dx < ⊤`. -/
+/-- *Green potentials of a ball are integrable on it.* Outside dimensions zero and two, for a
+measure {lean}`ν` finite on $`B(c, R)`,
+$`\int_{B(c,R)} \int_{B(c,R)} G(x, y)\, d\nu(y)\, dx < \top`. -/
 theorem setLIntegral_setLIntegral_greenFunction_ball_lt_top (hn : n ≠ 2) (hn0 : n ≠ 0)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} (hν : ν (ball c R) ≠ ∞) :
     ∫⁻ x in ball c R, ∫⁻ y in ball c R, greenFunction (ball c R) x y ∂ν < ∞ := by
@@ -159,7 +164,7 @@ theorem setLIntegral_setLIntegral_greenFunction_ball_lt_top (hn : n ≠ 2) (hn0 
         rw [setLIntegral_const]
         exact ENNReal.mul_lt_top hC.lt_top hν.lt_top
 
-/-- The Green potential of a measure finite on `B(c, R)` is a.e. measurable on the ball. -/
+/-- The Green potential of a measure finite on $`B(c, R)` is a.e. measurable on the ball. -/
 private theorem aemeasurable_setLIntegral_greenFunction_ball (hn : n ≠ 2) (hn0 : n ≠ 0)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} (hν : ν (ball c R) ≠ ∞) :
     AEMeasurable (fun x ↦ ∫⁻ y in ball c R, greenFunction (ball c R) x y ∂ν)
@@ -171,9 +176,10 @@ private theorem aemeasurable_setLIntegral_greenFunction_ball (hn : n ≠ 2) (hn0
   exact setLIntegral_congr_fun measurableSet_ball fun y hy ↦
     (greenFunction_ball_eq_ballGreenFunctionAux hn hn0 hx hy).symm
 
-/-- **The super-mean-value inequality for Green potentials of a ball.** Outside dimensions zero
-and two, for a measure `ν` s-finite on `B(c, R)` and a closed ball `closedBall x r ⊆ B(c, R)`,
-the Green potential `p(z) = ∫_{B(c,R)} G(z, y) dν(y)` satisfies `∫_{B(x, r)} p ≤ |B(x, r)| p(x)`.
+/-- *The super-mean-value inequality for Green potentials of a ball.* Outside dimensions zero and
+two, for a measure {lean}`ν` s-finite on $`B(c, R)` and a closed ball
+$`\operatorname{closedBall}(x, r) \subseteq B(c, R)`, the Green potential
+$`p(z) = \int_{B(c,R)} G(z, y)\, d\nu(y)` satisfies $`\int_{B(x, r)} p \le |B(x, r)| p(x)`.
 -/
 theorem setLIntegral_ball_setLIntegral_greenFunction_ball_le (hn : n ≠ 2) (hn0 : n ≠ 0)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} [SFinite (ν.restrict (ball c R))]
@@ -193,9 +199,10 @@ theorem setLIntegral_ball_setLIntegral_greenFunction_ball_le (hn : n ≠ 2) (hn0
     _ = volume (ball x r) * ∫⁻ y in ball c R, greenFunction (ball c R) x y ∂ν :=
         lintegral_const_mul' _ _ measure_ball_lt_top.ne
 
-/-- **Green potentials of a ball through the Green kernel.** Outside dimensions zero and two, for
-a measure `ν` finite on `B(c, R)` and almost every `x` in the ball, the Green potential of `ν` at
-`x` is the integral of the Green kernel `TauCeti.rescaledBallGreenKernel n c R x` against `ν`. -/
+/-- *Green potentials of a ball through the Green kernel.* Outside dimensions zero and two, for a
+measure {lean}`ν` finite on $`B(c, R)` and almost every $`x` in the ball, the Green potential of
+{lean}`ν` at $`x` is the integral of the Green kernel
+{forward_lean}`TauCeti.rescaledBallGreenKernel n c R x` against {lean}`ν`. -/
 theorem ae_setLIntegral_greenFunction_ball_eq_ofReal_setIntegral (hn : n ≠ 2) (hn0 : n ≠ 0)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} (hν : ν (ball c R) ≠ ∞) :
     ∀ᵐ x ∂volume.restrict (ball c R), ∫⁻ y in ball c R, greenFunction (ball c R) x y ∂ν =

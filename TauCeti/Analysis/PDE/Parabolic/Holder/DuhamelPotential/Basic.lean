@@ -11,64 +11,75 @@ public import TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.HeatEquation
 public import TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Holder
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duhamel heat potential as a bounded map on a slab
 
-`heatDuhamelPotentialHolderL` sends bounded parabolic Hölder forcing on `E × [0,T]` to its
-Duhamel heat potential in the same space. Its operator norm is at most
-`T (2 + M_α) + max(1,T)`, where `M_α` is the heat-kernel moment. Its initial value is zero,
-and, for complete codomains, constant forcing `c` produces exactly `t • c`.
+{forward (full := TauCeti.heatDuhamelPotentialHolderL)}`heatDuhamelPotentialHolderL` sends bounded
+parabolic Hölder forcing on $`E \times [0,T]` to its Duhamel heat potential in the same space. Its
+operator norm is at most $`T (2 + M_{\alpha}) + \max(1,T)`, where $`M_{\alpha}` is the heat-kernel
+moment. Its initial value is zero, and, for complete codomains, constant forcing $`c` produces
+exactly $`t \cdot c`.
 
 This is the value component of the classical inhomogeneous heat solution operator. Spatial
 Hölder regularity of the forcing controls the value's parabolic seminorm; time regularity is
 not needed for that estimate.
 
-`heatDuhamelPotentialFDerivL` is the gradient component. It sends bounded continuous forcing on
-`E × [0,T]` to the spatial gradient `D w` of its Duhamel potential `w`, as a bounded continuous
-field on the slab, with operator norm at most `C √T` for a constant `C` independent of `T`. Its
-continuity is `TauCeti.continuousOn_fderiv_heatDuhamelPotential`; no Hölder regularity of the
-forcing is needed, and no completeness of the codomain (for incomplete codomains the potential,
-hence the operator, is zero). It is the spatial derivative of the Duhamel potential
-(`hasFDerivAt_heatDuhamelPotentialFDerivL`); for Hölder forcing it is therefore the spatial
-derivative of the value field (`hasFDerivAt_heatDuhamelPotentialHolderL`), which is the gradient
-identity required of a map in the order-two space `ParabolicC2HolderSpace`.
+{forward (full := TauCeti.heatDuhamelPotentialFDerivL)}`heatDuhamelPotentialFDerivL` is the gradient
+component. It sends bounded continuous forcing on $`E \times [0,T]` to the spatial gradient $`Dw` of
+its Duhamel potential $`w`, as a bounded continuous field on the slab, with operator norm at most
+$`C \sqrt{T}` for a constant $`C` independent of $`T`. Its continuity is
+{name}`TauCeti.continuousOn_fderiv_heatDuhamelPotential`; no Hölder regularity of the forcing is
+needed, and no completeness of the codomain (for incomplete codomains the potential, hence the
+operator, is zero). It is the spatial derivative of the Duhamel potential
+({forward (full := TauCeti.hasFDerivAt_heatDuhamelPotentialFDerivL)}`hasFDerivAt_heatDuhamelPotentialFDerivL`);
+for Hölder forcing it is therefore the spatial derivative of the value field
+({forward (full := TauCeti.hasFDerivAt_heatDuhamelPotentialHolderL)}`hasFDerivAt_heatDuhamelPotentialHolderL`),
+which is the gradient identity required of a map in the order-two space
+{forward_lean (ns := TauCeti.ParabolicC2HolderSpace)}`ParabolicC2HolderSpace`.
 
-`heatDuhamelPotentialL` assembles the solution operator of `∂ₜw = Δw + f`, `w(·, 0) = 0`, in
-parabolic Hölder spaces: for `0 < α < 1`, `T > 0` and complete codomains, it sends forcing in
-`C_b^{α,α/2}(E × [0,T])` to its Duhamel potential in the order-two space
-`C_b^{2+α,1+α/2}(E × [0,T])`, with operator norm at most `C (1 + T)` for a constant `C` depending
-only on `α`, `E` and `F`. Its spatial Hessian is parabolically `α`-Hölder because the Hessian of
-the potential is `α`-Hölder in space (this needs `α < 1`) and `α / 2`-Hölder in time, with
-constants proportional to the Hölder norm of the forcing; its time derivative is `Δw + f`, also
-at the endpoints of the slab. It is the forcing part of the solution operator of the Cauchy
-problem `∂ₜu - Δu = f`, `u(·, 0) = g`, whose initial-data part is the Cauchy potential
-`TauCeti.heatCauchyPotentialL`.
+{forward (full := TauCeti.heatDuhamelPotentialL)}`heatDuhamelPotentialL` assembles the solution
+operator of $`\partial_t w = \Delta w + f`, $`w(\cdot, 0) = 0`, in parabolic Hölder spaces: for
+$`0 < \alpha < 1`, $`T > 0` and complete codomains, it sends forcing in
+$`C_b^{\alpha,\alpha/2}(E \times [0,T])` to its Duhamel potential in the order-two space
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [0,T])`, with operator norm at most $`C(1 + T)` for a constant
+$`C` depending only on $`\alpha`, $`E` and $`F`. Its spatial Hessian is parabolically
+$`\alpha`-Hölder because the Hessian of the potential is $`\alpha`-Hölder in space (this needs
+$`\alpha < 1`) and $`\alpha / 2`-Hölder in time, with constants proportional to the Hölder norm of
+the forcing; its time derivative is $`\Delta w + f`, also at the endpoints of the slab. It is the
+forcing part of the solution operator of the Cauchy problem $`\partial_t u - \Delta u = f`,
+$`u(\cdot, 0) = g`, whose initial-data part is the Cauchy potential
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.CauchyPotential")}`TauCeti.heatCauchyPotentialL`.
 
 ## Main declarations
 
-* `TauCeti.heatDuhamelPotentialHolderL`: the Duhamel potential as a bounded operator on
-  `C_b^{α,α/2}`.
-* `TauCeti.heatDuhamelPotentialFDerivL`: its spatial gradient, as a bounded operator from bounded
-  continuous forcing to bounded continuous gradient fields.
-* `TauCeti.exists_norm_heatDuhamelPotentialFDerivL_le`: the gradient operator has norm `O(√T)`.
-* `TauCeti.hasFDerivAt_heatDuhamelPotentialFDerivL`,
-  `TauCeti.hasFDerivAt_heatDuhamelPotentialHolderL`: the gradient field is the spatial derivative
-  of the Duhamel potential, and of the value field for Hölder forcing.
-* `TauCeti.heatDuhamelPotentialL`: the Duhamel potential as a bounded linear map
-  `C_b^{α,α/2} → C_b^{2+α,1+α/2}` on `E × [0,T]`, with its four fields
-  (`TauCeti.heatDuhamelPotentialL_apply` and its companions).
-* `TauCeti.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`: the inhomogeneous heat equation
-  `∂ₜw = Δw + f` on the closed slab.
-* `TauCeti.spatialTraceL_heatDuhamelPotentialL_zero`: the initial trace is zero.
-* `TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_heatDuhamelPotentialL`: on
-  `ℝⁿ`, the scalar heat operator `∂ₜ - Δ` sends the Duhamel potential of `f` back to `f`.
-* `TauCeti.exists_norm_heatDuhamelPotentialL_le`: the operator norm is `O(1 + T)`.
+* {forward}`TauCeti.heatDuhamelPotentialHolderL`: the Duhamel potential as a bounded operator on
+  $`C_b^{\alpha,\alpha/2}`.
+* {forward}`TauCeti.heatDuhamelPotentialFDerivL`: its spatial gradient, as a bounded operator from
+  bounded continuous forcing to bounded continuous gradient fields.
+* {forward}`TauCeti.exists_norm_heatDuhamelPotentialFDerivL_le`: the gradient operator has norm
+  $`O(\sqrt{T})`.
+* {forward}`TauCeti.hasFDerivAt_heatDuhamelPotentialFDerivL`,
+  {forward}`TauCeti.hasFDerivAt_heatDuhamelPotentialHolderL`: the gradient field is the spatial
+  derivative of the Duhamel potential, and of the value field for Hölder forcing.
+* {forward}`TauCeti.heatDuhamelPotentialL`: the Duhamel potential as a bounded linear map
+  $`C_b^{\alpha,\alpha/2} \to C_b^{2+\alpha,1+\alpha/2}` on $`E \times [0,T]`, with its four fields
+  ({forward}`TauCeti.heatDuhamelPotentialL_apply` and its companions).
+* {forward}`TauCeti.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`: the inhomogeneous heat
+  equation $`\partial_t w = \Delta w + f` on the closed slab.
+* {forward}`TauCeti.spatialTraceL_heatDuhamelPotentialL_zero`: the initial trace is zero.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_heatDuhamelPotentialL`: on
+  $`\mathbb{R}^n`, the scalar heat operator $`\partial_t - \Delta` sends the Duhamel potential of
+  $`f` back to $`f`.
+* {forward}`TauCeti.exists_norm_heatDuhamelPotentialL_le`: the operator norm is $`O(1 + T)`.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1, Section 3.
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1, Section 3.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
 -/
 
 public section
@@ -177,8 +188,8 @@ private theorem heatDuhamelPotential_timeExtension_smul (c : ℝ) (f : slab (E :
   exact heatDuhamelPotential_smul c _ t x
 
 /-- The Duhamel heat potential as a bounded linear endomorphism of the bounded parabolic
-`α`-Hölder space on `E × [0,T]`, for `0 < α ≤ 2`. Its values are independent of the constant
-extension of the forcing outside the slab used in the formula. -/
+{lean}`α`-Hölder space on $`E \times [0,T]`, for $`0 < \alpha \le 2`. Its values are independent of
+the constant extension of the forcing outside the slab used in the formula. -/
 def heatDuhamelPotentialHolderL (hα : 0 < α) (hα₂ : α ≤ 2) :
     HolderSpace α (slab (E := E) 0 T) F →L[ℝ] HolderSpace α (slab (E := E) 0 T) F :=
   LinearMap.mkContinuous
@@ -200,7 +211,7 @@ def heatDuhamelPotentialHolderL (hα : 0 < α) (hα₂ : α ≤ 2) :
     (norm_potential_le hα hα₂)
 
 /-- Evaluation of the bounded Hölder Duhamel operator. The clamped extension only uses the
-given forcing at times in `[0,t]` when evaluating at a slab point of time `t`. -/
+given forcing at times in $`[0,t]` when evaluating at a slab point of time $`t`. -/
 @[simp]
 theorem heatDuhamelPotentialHolderL_apply (hα : 0 < α) (hα₂ : α ≤ 2)
     (f : HolderSpace α (slab (E := E) 0 T) F) (p : slab (E := E) 0 T) :
@@ -236,7 +247,7 @@ private theorem differentiable_potential (f : slab (E := E) 0 T →ᵇ F) {t : �
       (ae_of_all _ fun s => ae_of_all _ fun x => norm_timeExtension_le T.coe_nonneg f s x)
       ht).differentiable one_ne_zero
 
-/-- A nonnegative constant in the gradient bound `‖D w(t, x)‖ ≤ C M √t`. -/
+/-- A nonnegative constant in the gradient bound $`\|D w(t, x)\| \le C M \sqrt{t}`. -/
 private theorem exists_nonneg_norm_fderiv_le :
     ∃ C, 0 ≤ C ∧ ∀ (T : ℝ≥0) (f : slab (E := E) 0 T →ᵇ F) (p : slab (E := E) 0 T),
       ‖fderiv ℝ (heatDuhamelPotential (fun s x => timeExtension T.coe_nonneg f x s)
@@ -297,10 +308,10 @@ private theorem norm_gradient_le (f : slab (E := E) 0 T →ᵇ F) :
       rw [gradient_apply, mul_right_comm]
       exact norm_fderiv_le f p
 
-/-- **The gradient of the Duhamel potential** as a bounded linear map from bounded continuous
-forcing on the slab `E × [0,T]` to bounded continuous gradient fields on the same slab:
-`f ↦ ((x, t) ↦ D w(t, x))`, where `w` is the Duhamel heat potential of `f`, extended constantly
-in time outside `[0,T]`. -/
+/-- *The gradient of the Duhamel potential* as a bounded linear map from bounded continuous forcing
+on the slab $`E \times [0,T]` to bounded continuous gradient fields on the same slab:
+$`f \mapsto ((x, t) \mapsto D w(t, x))`, where $`w` is the Duhamel heat potential of $`f`, extended
+constantly in time outside $`[0,T]`. -/
 def heatDuhamelPotentialFDerivL :
     (slab (E := E) 0 T →ᵇ F) →L[ℝ] (slab (E := E) 0 T →ᵇ (E →L[ℝ] F)) :=
   LinearMap.mkContinuous
@@ -331,16 +342,16 @@ theorem heatDuhamelPotentialFDerivL_apply (f : slab (E := E) 0 T →ᵇ F)
         (p : ParabolicSpaceTime E).time) (p : ParabolicSpaceTime E).space :=
   (rfl)
 
-/-- **The gradient bound.** The norm of the gradient operator on `E × [0,T]` is at most
-`C √T`, with `C` depending only on `E` and `F`. -/
+/-- *The gradient bound.* The norm of the gradient operator on $`E \times [0,T]` is at most
+$`C \sqrt{T}`, with $`C` depending only on {lean}`E` and {lean}`F`. -/
 theorem exists_norm_heatDuhamelPotentialFDerivL_le :
     ∃ C, ∀ T : ℝ≥0, ‖heatDuhamelPotentialFDerivL (E := E) (F := F) (T := T)‖ ≤ C * √T :=
   ⟨gradientConstant (E := E) (F := F), fun T => ContinuousLinearMap.opNorm_le_bound _
     (by have := gradientConstant_nonneg (E := E) (F := F); positivity) norm_gradient_le⟩
 
-/-- **The gradient field is the spatial derivative of the Duhamel potential.** For bounded
-continuous forcing `f`, the gradient operator applied to `f` is the spatial derivative of the
-Duhamel potential of the clamped extension of `f`, on every time slice of the slab. -/
+/-- *The gradient field is the spatial derivative of the Duhamel potential.* For bounded continuous
+forcing {lean}`f`, the gradient operator applied to {lean}`f` is the spatial derivative of the
+Duhamel potential of the clamped extension of {lean}`f`, on every time slice of the slab. -/
 theorem hasFDerivAt_heatDuhamelPotentialFDerivL (f : slab (E := E) 0 T →ᵇ F)
     (t : Icc (0 : ℝ) T) (x : E) :
     HasFDerivAt (heatDuhamelPotential (fun s x => timeExtension T.coe_nonneg f x s) t)
@@ -348,9 +359,9 @@ theorem hasFDerivAt_heatDuhamelPotentialFDerivL (f : slab (E := E) 0 T →ᵇ F)
   rw [heatDuhamelPotentialFDerivL_apply, space_slabMk, time_slabMk]
   exact ((differentiable_potential f t.property.1) x).hasFDerivAt
 
-/-- **The gradient field is the spatial derivative of the value field.** For Hölder forcing
-`f`, the value field of the Duhamel operator has spatial derivative given by the gradient
-operator applied to `f`, on every time slice of the slab. -/
+/-- *The gradient field is the spatial derivative of the value field.* For Hölder forcing
+{lean}`f`, the value field of the Duhamel operator has spatial derivative given by the gradient
+operator applied to {lean}`f`, on every time slice of the slab. -/
 theorem hasFDerivAt_heatDuhamelPotentialHolderL (hα : 0 < α) (hα₂ : α ≤ 2)
     (f : HolderSpace α (slab (E := E) 0 T) F) (t : Icc (0 : ℝ) T) (x : E) :
     HasFDerivAt (fun y => heatDuhamelPotentialHolderL hα hα₂ f (slabMk y t))
@@ -419,8 +430,9 @@ private theorem hessian_slabMk (f : HolderSpace α (slab (E := E) 0 T) F) (x : E
     hessian f (slabMk x t) = fderiv ℝ (fderiv ℝ (heatDuhamelPotential (forcing f) t)) x := by
   rw [hessian, space_slabMk, time_slabMk]
 
-/-- One constant controls both the supremum and the parabolic `α`-Hölder seminorm of the Hessian:
-`‖D²w‖_∞ ≤ C ‖f‖ T^(α/2)` and `[D²w]_{α,par} ≤ C ‖f‖`. -/
+/-- One constant controls both the supremum and the parabolic {lean}`α`-Hölder seminorm of the
+Hessian: $`\|D^2w\|_{\infty} \le C \|f\| T^{\alpha/2}` and
+$`[D^2w]_{\alpha,\mathrm{par}} \le C \|f\|`. -/
 private theorem exists_hessian_bounds (hα₀ : 0 < α) (hα₁ : α < 1) :
     ∃ C : ℝ≥0, ∀ (T : ℝ≥0) (f : HolderSpace α (slab (E := E) 0 T) F),
       (∀ p, ‖hessian f p‖ ≤ C * ‖f‖ * (T : ℝ) ^ ((α : ℝ) / 2)) ∧
@@ -476,7 +488,8 @@ private theorem exists_hessian_bounds (hα₀ : 0 < α) (hα₁ : α < 1) :
     gcongr
     exact le_max_right _ _
 
-/-- The constant of `exists_hessian_bounds`, depending only on `α`, `E` and `F`. -/
+/-- The constant of {name}`exists_hessian_bounds`, depending only on {lean}`α`, {lean}`E` and
+{lean}`F`. -/
 private def hessianConstant (hα₀ : 0 < α) (hα₁ : α < 1) : ℝ≥0 :=
   Classical.choose (exists_hessian_bounds (E := E) (F := F) hα₀ hα₁)
 
@@ -529,7 +542,7 @@ private local instance hessianNormedAddCommGroup : NormedAddCommGroup (E →L[�
 /-- A local shortcut for scalar operations on Hessians, needed for the same reason. -/
 private local instance hessianNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) := inferInstance
 
-/-- The time-derivative field `Δw + f` of the Duhamel potential, as an element of the bounded
+/-- The time-derivative field $`\Delta w + f` of the Duhamel potential, as an element of the bounded
 parabolic Hölder space. -/
 private def timeField (hα₀ : 0 < α) (hα₁ : α < 1) (f : HolderSpace α (slab (E := E) 0 T) F) :
     HolderSpace α (slab (E := E) 0 T) F :=
@@ -565,7 +578,8 @@ private theorem hasFDerivAt_fderiv (hα₀ : 0 < α) (f : HolderSpace α (slab (
     (ae_of_all _ fun s => holderWith_forcing f s) hα₀ ht
   exact ((h.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x).hasFDerivAt
 
-/-- The constant of the operator-norm bound, depending only on `α`, `E` and `F`. -/
+/-- The constant of the operator-norm bound, depending only on {lean}`α`, {lean}`E` and {lean}`F`.
+-/
 private def duhamelConstant (hα₀ : 0 < α) (hα₁ : α < 1) : ℝ :=
   2 + gradientConstant (E := E) (F := F) +
     2 * (‖traceL (E := E) (F := F)‖ + 1) * (hessianConstant (E := E) (F := F) hα₀ hα₁ : ℝ)
@@ -657,13 +671,14 @@ private theorem norm_potentialTwo_le (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (
 
 variable (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
 
-/-- **The Duhamel heat potential in `C_b^{2+α,1+α/2}`.** For `0 < α < 1` and `T > 0`, the Duhamel
-potential `w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds` of forcing `f ∈ C_b^{α,α/2}(E × [0, T])`,
-extended constantly in time outside the slab, as a continuous linear map into the bounded
-order-two parabolic Hölder space on `E × [0, T]`. It solves the inhomogeneous heat equation
-`∂ₜw = Δw + f` (`TauCeti.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`) with zero initial
-trace (`TauCeti.spatialTraceL_heatDuhamelPotentialL_zero`), and its operator norm is `O(1 + T)`
-(`TauCeti.exists_norm_heatDuhamelPotentialL_le`). -/
+/-- *The Duhamel heat potential in $`C_b^{2+\alpha,1+\alpha/2}`.* For $`0 < \alpha < 1` and
+$`T > 0`, the Duhamel potential $`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds` of
+forcing $`f \in C_b^{\alpha,\alpha/2}(E \times [0, T])`, extended constantly in time outside the
+slab, as a continuous linear map into the bounded order-two parabolic Hölder space on
+$`E \times [0, T]`. It solves the inhomogeneous heat equation $`\partial_t w = \Delta w + f`
+({forward}`TauCeti.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`) with zero initial trace
+({forward}`TauCeti.spatialTraceL_heatDuhamelPotentialL_zero`), and its operator norm is $`O(1 + T)`
+({forward}`TauCeti.exists_norm_heatDuhamelPotentialL_le`). -/
 def heatDuhamelPotentialL :
     HolderSpace α (slab (E := E) 0 T) F →L[ℝ] ParabolicC2HolderSpace α E F hT :=
   LinearMap.mkContinuous
@@ -715,7 +730,8 @@ theorem spatialSecondFDerivL_heatDuhamelPotentialL (f : HolderSpace α (slab (E 
   rw [heatDuhamelPotentialL_eq_potentialTwo, potentialTwo, spatialSecondFDerivL_mk,
     hessianHolder_apply, hessian]
 
-/-- The time derivative of the Duhamel operator is `Δw + f`, also at the endpoints of the slab. -/
+/-- The time derivative of the Duhamel operator is $`\Delta w + f`, also at the endpoints of the
+slab. -/
 @[simp]
 theorem timeDerivL_heatDuhamelPotentialL (f : HolderSpace α (slab (E := E) 0 T) F)
     (p : slab (E := E) 0 T) :
@@ -724,8 +740,9 @@ theorem timeDerivL_heatDuhamelPotentialL (f : HolderSpace α (slab (E := E) 0 T)
         (p : ParabolicSpaceTime E).time) (p : ParabolicSpaceTime E).space + f p := by
   rw [heatDuhamelPotentialL_eq_potentialTwo, potentialTwo, timeDerivL_mk, timeField_apply]
 
-/-- **The inhomogeneous heat equation.** The time derivative of the Duhamel potential `w` of `f`
-is `Δw + f` at every point of the closed slab, where `Δw` is the Laplacian of the time slice. -/
+/-- *The inhomogeneous heat equation.* The time derivative of the Duhamel potential $`w` of
+{lean}`f` is $`\Delta w + f` at every point of the closed slab, where $`\Delta w` is the Laplacian
+of the time slice. -/
 theorem timeDerivL_heatDuhamelPotentialL_eq_laplacian_add
     (f : HolderSpace α (slab (E := E) 0 T) F) (p : slab (E := E) 0 T) :
     timeDerivL (heatDuhamelPotentialL hα₀ hα₁ hT f) p =
@@ -734,7 +751,7 @@ theorem timeDerivL_heatDuhamelPotentialL_eq_laplacian_add
   simp only [timeDerivL_heatDuhamelPotentialL, heatDuhamelPotentialL_apply, space_slabMk,
     time_slabMk, coe_slabTime]
 
-/-- **Zero initial trace.** The time slice of the Duhamel operator at `t = 0` vanishes. -/
+/-- *Zero initial trace.* The time slice of the Duhamel operator at $`t = 0` vanishes. -/
 @[simp]
 theorem spatialTraceL_heatDuhamelPotentialL_zero (f : HolderSpace α (slab (E := E) 0 T) F) :
     spatialTraceL ⟨0, left_mem_Icc.2 hT.le⟩ (heatDuhamelPotentialL hα₀ hα₁ hT f) = 0 := by
@@ -742,8 +759,9 @@ theorem spatialTraceL_heatDuhamelPotentialL_zero (f : HolderSpace α (slab (E :=
   simp
 
 variable (α E F) in
-/-- **The operator-norm bound.** There is a constant `C`, depending only on `α`, `E` and `F`, such
-that the Duhamel operator on `E × [0, T]` has norm at most `C (1 + T)` for every horizon `T > 0`. -/
+/-- *The operator-norm bound.* There is a constant $`C`, depending only on {lean}`α`, {lean}`E` and
+{lean}`F`, such that the Duhamel operator on $`E \times [0, T]` has norm at most $`C(1 + T)` for
+every horizon $`T > 0`. -/
 theorem exists_norm_heatDuhamelPotentialL_le (hα₀ : 0 < α) (hα₁ : α < 1) :
     ∃ C, ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T),
       ‖heatDuhamelPotentialL (E := E) (F := F) hα₀ hα₁ hT‖ ≤ C * (1 + T) :=
@@ -756,9 +774,9 @@ theorem exists_norm_heatDuhamelPotentialL_le (hα₀ : 0 < α) (hα₁ : α < 1)
 
 end OrderTwo
 
-/-- **The inhomogeneous heat equation for the heat operator.** On `ℝⁿ`, the scalar Euclidean heat
-operator `∂ₜ - Δ` sends the Duhamel potential of `f` to `f`, including at both endpoints of the
-time slab. -/
+/-- *The inhomogeneous heat equation for the heat operator.* On $`\mathbb{R}^n`, the scalar
+Euclidean heat operator $`\partial_t - \Delta` sends the Duhamel potential of {lean}`f` to
+{lean}`f`, including at both endpoints of the time slab. -/
 theorem ParabolicC2HolderSpace.euclideanParabolicOperatorL_heatDuhamelPotentialL
     {ι : Type*} [Fintype ι] [DecidableEq ι] (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ) :

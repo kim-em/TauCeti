@@ -9,55 +9,64 @@ public import TauCeti.Analysis.Sobolev.GagliardoNirenberg.L2
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.HessianEnergy
 import TauCeti.MeasureTheory.Function.Lp.Duality
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The convective term of a field in `H²` in dimension three
+# The convective term of a field in $`H^2` in dimension three
 
-Let `E` be a real inner product space of dimension three with its Lebesgue measure. This file
-bounds the convective term `(u · ∇) v = V (u)` of the Navier–Stokes equations in `L²` when `v` has
-two derivatives in `L²`, and derives the nonlinear part of the `H¹` energy estimate for strong
-solutions.
+Let $`E` be a real inner product space of dimension three with its Lebesgue measure. This file
+bounds the convective term $`(u \cdot \nabla) v = V (u)` of the Navier–Stokes equations in $`L^2`
+when $`v` has two derivatives in $`L^2`, and derives the nonlinear part of the $`H^1` energy
+estimate for strong solutions.
 
-For `u ∈ L²` with weak derivative `U ∈ L²`, and `V ∈ L²` with weak derivative `W ∈ L²` (for
-instance the derivative and the Hessian of a field `v ∈ H²`),
+For $`u \in L^2` with weak derivative $`U \in L^2`, and $`V \in L^2` with weak derivative
+$`W \in L^2` (for instance the derivative and the Hessian of a field $`v \in H^2`),
 
-`‖(u · ∇) v‖₂ ≤ 3 C ^ (3 / 2) ‖∇u‖₂ ‖∇v‖₂ ^ (1 / 2) ‖∇²v‖₂ ^ (1 / 2)`,
+$`\|(u \cdot \nabla) v\|_2 \le 3 C^{3/2} \|\nabla u\|_2 \|\nabla v\|_2^{1/2} \|\nabla^2 v\|_2^{1/2}`,
 
-with the absolute constant `C = TauCeti.sobolevConst 3 2`
-(`TauCeti.eLpNorm_apply_le_of_finrank_eq_three`). The proof is Hölder's inequality
-`‖(u · ∇) v‖₂ ≤ ‖∇v‖₃ ‖u‖₆`, the Sobolev inequality `‖u‖₆ ≤ C ‖∇u‖₂` and the Gagliardo–Nirenberg
-inequality `‖∇v‖₃ ≤ 3 C ^ (1 / 2) ‖∇v‖₂ ^ (1 / 2) ‖∇²v‖₂ ^ (1 / 2)` for the operator-valued field
-`∇v` (`TauCeti.HasWeakFDerivOn.eLpNorm_le_finrank_mul_eLpNorm_rpow_mul_eLpNorm_rpow`).
+with the absolute constant {forward_lean}`C = TauCeti.sobolevConst 3 2`
+({forward}`TauCeti.eLpNorm_apply_le_of_finrank_eq_three`). The proof is Hölder's inequality
+$`\|(u \cdot \nabla) v\|_2 \le \|\nabla v\|_3 \|u\|_6`, the Sobolev inequality
+$`\|u\|_6 \le C \|\nabla u\|_2` and the Gagliardo–Nirenberg inequality
+$`\|\nabla v\|_3 \le 3 C^{1/2} \|\nabla v\|_2^{1/2} \|\nabla^2 v\|_2^{1/2}` for the operator-valued
+field $`\nabla v`
+({name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_finrank_mul_eLpNorm_rpow_mul_eLpNorm_rpow`).
 
-For a strong solution `u` of the Navier–Stokes equations, testing the equation against `-Δu` gives
-`d/dt ‖∇u‖₂² + 2ν ‖Δu‖₂² = 2 ∫ ⟪(u · ∇) u, Δu⟫`, since the pressure drops out against the
-solenoidal field `Δu`. The nonlinear term is absorbed into the dissipation:
+For a strong solution $`u` of the Navier–Stokes equations, testing the equation against $`-\Delta u`
+gives
+$`\frac{d}{dt} \|\nabla u\|_2^2 + 2\nu \|\Delta u\|_2^2 = 2 \int \langle (u \cdot \nabla) u, \Delta u \rangle`,
+since the pressure drops out against the solenoidal field $`\Delta u`. The nonlinear term is
+absorbed into the dissipation:
 
-`2 |∫ ⟪(u · ∇) u, Δu⟫| ≤ ν ‖Δu‖₂² + 162 C⁶ ν⁻³ ‖∇u‖₂⁶`
+$`2 \left|\int \langle (u \cdot \nabla) u, \Delta u \rangle\right| \le \nu \|\Delta u\|_2^2 + 162 C^6 \nu^{-3} \|\nabla u\|_2^6`
 
-for every `ν > 0` (`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three`). The
-absorption itself, the Cauchy–Schwarz inequality followed by Young's inequality twice, holds in
-every dimension: `‖f‖₂² ≤ A ‖g‖₂` gives `2 |∫ ⟪f, g⟫| ≤ ν ‖g‖₂² + 2 A² ν⁻³`
-(`TauCeti.two_mul_abs_integral_inner_le_of_sq_le_mul`). Here `Δu`
-is the trace of the weak Hessian in an orthonormal basis, which controls the whole Hessian in `L²`
-(`TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply`). Combined with the energy identity
-above, which this file does not prove, the bound gives the differential inequality
-`d/dt ‖∇u‖₂² + ν ‖Δu‖₂² ≤ 162 C⁶ ν⁻³ ‖∇u‖₂⁶`. That inequality is behind the existence time
-`T = c ν³ / ‖∇u₀‖₂⁴` of strong solutions with `H¹` data and Leray's lower bound
-`‖∇u(t)‖₂ ≥ c ν^(3/4) (T* - t)^(-1/4)` on the blow-up rate.
+for every $`\nu > 0` ({forward}`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three`).
+The absorption itself, the Cauchy–Schwarz inequality followed by Young's inequality twice, holds in
+every dimension: $`\|f\|_2^2 \le A \|g\|_2` gives
+$`2 \left|\int \langle f, g \rangle\right| \le \nu \|g\|_2^2 + 2 A^2 \nu^{-3}`
+({name}`TauCeti.two_mul_abs_integral_inner_le_of_sq_le_mul`). Here $`\Delta u` is the trace of the
+weak Hessian in an orthonormal basis, which controls the whole Hessian in $`L^2`
+({name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply`). Combined with the energy
+identity above, which this file does not prove, the bound gives the differential inequality
+$`\frac{d}{dt} \|\nabla u\|_2^2 + \nu \|\Delta u\|_2^2 \le 162 C^6 \nu^{-3} \|\nabla u\|_2^6`. That
+inequality is behind the existence time $`T = c \nu^3 / \|\nabla u_0\|_2^4` of strong solutions with
+$`H^1` data and Leray's lower bound $`\|\nabla u(t)\|_2 \ge c \nu^{3/4} (T^* - t)^{-1/4}` on the
+blow-up rate.
 
 ## Main statements
 
-* `TauCeti.eLpNorm_apply_le_of_finrank_eq_three`: the `L²` bound of the convective term.
-* `TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three`: the convective term against
-  the Laplacian, absorbed into the dissipation.
+* {forward}`TauCeti.eLpNorm_apply_le_of_finrank_eq_three`: the $`L^2` bound of the convective term.
+* {forward}`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_three`: the convective term
+  against the Laplacian, absorbed into the dissipation.
 
 ## References
 
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
   Section 3.
-* J. C. Robinson, J. L. Rodrigo, W. Sadowski, *The Three-Dimensional Navier–Stokes Equations*,
+* J. C. Robinson, J. L. Rodrigo, W. Sadowski, _The Three-Dimensional Navier–Stokes Equations_,
   Cambridge University Press, 2016, Chapter 6.
 -/
 
@@ -74,15 +83,17 @@ variable {E F ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [CompleteSpace F] [Fintype ι]
 
-/-- **The convective term of a field in `H²`**, in dimension three. Let `u ∈ L²` have a weak
-derivative `U ∈ L²`, and let `V ∈ L²`, a field of operators `E →L[ℝ] F`, have a weak derivative
-`W ∈ L²`. Then the convective term `(u · ∇) v = V (u)` satisfies
+/-- *The convective term of a field in $`H^2`*, in dimension three. Let $`u \in L^2` have a weak
+derivative $`U \in L^2`, and let $`V \in L^2`, a field of operators {lean}`E →L[ℝ] F`, have a weak
+derivative $`W \in L^2`. Then the convective term $`(u \cdot \nabla) v = V (u)` satisfies
 
-`‖V (u)‖₂ ≤ 3 C ^ (3 / 2) ‖U‖₂ ‖V‖₂ ^ (1 / 2) ‖W‖₂ ^ (1 / 2)`
+$`\|V(u)\|_2 \le 3 C^{3/2} \|U\|_2 \|V\|_2^{1/2} \|W\|_2^{1/2}`
 
-with the absolute constant `C = TauCeti.sobolevConst 3 2` and pointwise operator norms. When `V`
-and `W` are the derivative and the Hessian of a field `v ∈ H²`, this is
-`‖(u · ∇) v‖₂ ≤ 3 C ^ (3 / 2) ‖∇u‖₂ ‖∇v‖₂ ^ (1 / 2) ‖∇²v‖₂ ^ (1 / 2)`. -/
+with the absolute constant {forward_lean}`C = TauCeti.sobolevConst 3 2` and pointwise operator
+norms. When {lean}`V` and {lean}`W` are the derivative and the Hessian of a field $`v \in H^2`, this
+is
+$`\|(u \cdot \nabla) v\|_2 \le 3 C^{3/2} \|\nabla u\|_2 \|\nabla v\|_2^{1/2} \|\nabla^2 v\|_2^{1/2}`.
+-/
 theorem eLpNorm_apply_le_of_finrank_eq_three (hE : finrank ℝ E = 3) {u : E → E}
     {U : E → E →L[ℝ] E} {V : E → E →L[ℝ] F} {W : E → E →L[ℝ] E →L[ℝ] F}
     (hu : HasWeakFDerivOn volume ⊤ u U) (hu2 : MemLp u 2) (hU2 : MemLp U 2)
@@ -123,10 +134,10 @@ theorem eLpNorm_apply_le_of_finrank_eq_three (hE : finrank ℝ E = 3) {u : E →
         norm_num
         ring
 
-/-- Squaring the bound of `eLpNorm_apply_le_of_finrank_eq_three`: if the convective term has
-`L²` norm `N ≤ 3 K ^ (3 / 2) a ^ (3 / 2) w ^ (1 / 2)`, where `a` and `w` are the `L²` norms of the
-first and second derivatives and `w ≤ d`, the `L²` norm of the Laplacian, then
-`N² ≤ 9 K³ a³ d`. -/
+/-- Squaring the bound of {name}`eLpNorm_apply_le_of_finrank_eq_three`: if the convective term has
+$`L^2` norm $`N \le 3 K^{3 / 2} a^{3 / 2} w^{1 / 2}`, where {lean}`a` and {lean}`w` are the $`L^2`
+norms of the first and second derivatives and $`w \le d`, the $`L^2` norm of the Laplacian, then
+$`N^2 \le 9 K^3 a^3 d`. -/
 private theorem sq_le_of_le {K N a w d : ℝ} (hK : 0 ≤ K) (hN₀ : 0 ≤ N) (ha : 0 ≤ a)
     (hw₀ : 0 ≤ w) (hw : w ≤ d)
     (hN : N ≤ 3 * K ^ (3 / 2 : ℝ) * a * a ^ (1 / 2 : ℝ) * w ^ (1 / 2 : ℝ)) :
@@ -143,15 +154,16 @@ private theorem sq_le_of_le {K N a w d : ℝ} (hK : 0 ≤ K) (hN₀ : 0 ≤ N) (
         ring
     _ ≤ 9 * (K ^ 3 * a ^ 3) * d := by gcongr
 
-/-- **The convective term against the Laplacian**, in dimension three. Let `u ∈ L²` have a weak
-derivative `U ∈ L²` with a weak derivative `V ∈ L²`, and let `Δu = ∑ᵢ V (bᵢ) (bᵢ)` in an
-orthonormal basis `(bᵢ)`. For every `ν > 0`,
+/-- *The convective term against the Laplacian*, in dimension three. Let $`u \in L^2` have a weak
+derivative $`U \in L^2` with a weak derivative $`V \in L^2`, and let
+$`\Delta u = \sum_i V(b_i)(b_i)` in an orthonormal basis $`(b_i)`. For every $`\nu > 0`,
 
-`2 |∫ ⟪(u · ∇) u, Δu⟫| ≤ ν ‖Δu‖₂² + 162 C⁶ ν⁻³ ‖U‖₂⁶`
+$`2 \left|\int \langle (u \cdot \nabla) u, \Delta u \rangle\right| \le \nu \|\Delta u\|_2^2 + 162 C^6 \nu^{-3} \|U\|_2^6`
 
-with the absolute constant `C = TauCeti.sobolevConst 3 2`. This is the nonlinear part of the
-energy estimate `d/dt ‖∇u‖₂² + ν ‖Δu‖₂² ≤ 162 C⁶ ν⁻³ ‖∇u‖₂⁶` for strong solutions of the
-Navier–Stokes equations. -/
+with the absolute constant {forward_lean}`C = TauCeti.sobolevConst 3 2`. This is the nonlinear part
+of the energy estimate
+$`\frac{d}{dt} \|\nabla u\|_2^2 + \nu \|\Delta u\|_2^2 \le 162 C^6 \nu^{-3} \|\nabla u\|_2^6` for
+strong solutions of the Navier–Stokes equations. -/
 theorem two_mul_abs_integral_inner_apply_le_of_finrank_eq_three (hE : finrank ℝ E = 3)
     {ν : ℝ} (hν : 0 < ν) {u : E → E} {U : E → E →L[ℝ] E} {V : E → E →L[ℝ] E →L[ℝ] E}
     (hu : HasWeakFDerivOn volume ⊤ u U) (hU : HasWeakFDerivOn volume ⊤ U V) (hu2 : MemLp u 2)

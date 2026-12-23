@@ -17,69 +17,78 @@ import TauCeti.Dynamics.Flow.LogLipschitz
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.PosLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Lagrangian vorticities in the plane
 
-Let `ω₀` be a scalar vorticity in an oriented Euclidean plane. A *Lagrangian* evolution of `ω₀`
-on `[a, b]` is a family of vorticities `ω t` together with a flow `φ` of their Biot–Savart
-velocities `u t = ω t ⋆ K` such that the vorticity is carried by the flow:
-`ω t (φ t x) = ω₀ x` for almost every `x`. These are the solutions of the two-dimensional Euler
-equations in vorticity form that Yudovich's theory constructs. This file proves that, for
-vorticities bounded in `L¹ ∩ L^∞` whose velocities are continuous in time at each point, a
-Lagrangian evolution is determined by `ω₀`: two of them have the same flow on `[a, b]`
-(`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`) and the same vorticity at each time
-(`Orientation.ae_eq_of_isFlowOn_convolution_biotSavartKernel`).
+Let $`\omega_0` be a scalar vorticity in an oriented Euclidean plane. A _Lagrangian_ evolution of
+$`\omega_0` on $`[a, b]` is a family of vorticities $`\omega t` together with a flow $`\varphi` of
+their Biot–Savart velocities $`u(t) = \omega(t) \star K` such that the vorticity is carried by the
+flow: $`\omega(t, \varphi(t, x)) = \omega_0(x)` for almost every $`x`. These are the solutions of
+the two-dimensional Euler equations in vorticity form that Yudovich's theory constructs. This file
+proves that, for vorticities bounded in $`L^1 \cap L^{\infty}` whose velocities are continuous in
+time at each point, a Lagrangian evolution is determined by $`\omega_0`: two of them have the same
+flow on $`[a, b]` ({forward}`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`) and the
+same vorticity at each time ({forward}`Orientation.ae_eq_of_isFlowOn_convolution_biotSavartKernel`).
 
 Since each time map preserves area, the velocity can be written in Lagrangian coordinates,
-`u t p = ∫ ω₀ x K (p - φ t x) dx`
-(`Orientation.convolution_biotSavartKernel_eq_integral_comp`, the Biot–Savart case of
-`MeasureTheory.MeasurePreserving.convolution_eq_integral_comp`).
+$`u(t, p) = \int \omega_0(x) K(p - \varphi(t, x)) \, dx`
+({forward}`Orientation.convolution_biotSavartKernel_eq_integral_comp`, the Biot–Savart case of
+{name}`MeasureTheory.MeasurePreserving.convolution_eq_integral_comp`).
 
-At a single time, two vorticities carried from `ω₀` by area-preserving maps `φ₁` and `φ₂` have
-velocities whose difference along the two families of positions, in the mean weighted by `|ω₀|`,
-is at most `14 (A + M) (A + 1) ℓ(D)`, where `D = ∫ |ω₀ x| ‖φ₁ x - φ₂ x‖ dx`
-(`Orientation.lintegral_enorm_mul_edist_convolution_biotSavartKernel_le`). This stability estimate
-drives the uniqueness argument below. Its uniform counterpart: if `φ₁` and `φ₂` lie within `δ` of
-each other everywhere, then the two velocities differ by at most `26 (A + M) ℓ(δ)` at every point
-(`Orientation.norm_convolution_biotSavartKernel_sub_le_of_dist_le`). This drives the construction
-of Yudovich's solutions by Picard iteration
-(`TauCeti.Analysis.PDE.Incompressible.Yudovich.Existence`).
+At a single time, two vorticities carried from $`\omega_0` by area-preserving maps $`\varphi_1` and
+$`\varphi_2` have velocities whose difference along the two families of positions, in the mean
+weighted by $`|\omega_0|`, is at most $`14 (A + M) (A + 1) \mathcal{l}(D)`, where
+$`D = \int |\omega_0(x)| \|\varphi_1(x) - \varphi_2(x)\| \, dx`
+({forward}`Orientation.lintegral_enorm_mul_edist_convolution_biotSavartKernel_le`). This stability
+estimate drives the uniqueness argument below. Its uniform counterpart: if $`\varphi_1` and
+$`\varphi_2` lie within $`\delta` of each other everywhere, then the two velocities differ by at
+most $`26 (A + M) \mathcal{l}(\delta)` at every point
+({forward}`Orientation.norm_convolution_biotSavartKernel_sub_le_of_dist_le`). This drives the
+construction of Yudovich's solutions by Picard iteration
+({module -checked}`TauCeti.Analysis.PDE.Incompressible.Yudovich.Existence`).
 
 ## The argument
 
-Let `(ω₁, φ₁)` and `(ω₂, φ₂)` be two Lagrangian evolutions of `ω₀`, with `‖ωᵢ t‖₁ ≤ A` and
-`|ωᵢ t| ≤ M`, and let
+Let $`(\omega_1, \varphi_1)` and $`(\omega_2, \varphi_2)` be two Lagrangian evolutions of
+$`\omega_0`, with $`\|\omega_i(t)\|_1 \le A` and $`|\omega_i t| \le M`, and let
 
-`D t = ∫ |ω₀ x| ‖φ₁ t x - φ₂ t x‖ dx`
+$`D(t) = \int |\omega_0(x)| \|\varphi_1(t, x) - \varphi_2(t, x)\| \, dx`
 
 be the mean distance of the two flows, weighted by the initial vorticity. It is finite and
-continuous in time (`TauCeti.IsFlowOn.continuousOn_integral_norm_mul_dist`). Along each
-trajectory, `‖φ₁ t x - φ₂ t x‖ ≤ ∫ₐᵗ ‖u₁ s (φ₁ s x) - u₂ s (φ₂ s x)‖ ds`, and averaging against
-`|ω₀|` gives the same bound for `D t` (`TauCeti.IsFlowOn.ofReal_integral_norm_mul_dist_le`).
-Split the integrand at
-`u₁ s (φ₂ s x)`:
+continuous in time ({name}`TauCeti.IsFlowOn.continuousOn_integral_norm_mul_dist`). Along each
+trajectory,
+$`\|\varphi_1(t, x) - \varphi_2(t, x)\| \le \int_a^t \|u_1(s, \varphi_1(s, x)) - u_2(s, \varphi_2(s, x))\| \, ds`,
+and averaging against $`|\omega_0|` gives the same bound for $`D(t)`
+({name}`TauCeti.IsFlowOn.ofReal_integral_norm_mul_dist_le`). Split the integrand at
+$`u_1(s, \varphi_2(s, x))`:
 
-* `‖u₁ s (φ₁ s x) - u₁ s (φ₂ s x)‖ ≤ C ℓ(‖φ₁ s x - φ₂ s x‖)`, since `u₁ s` is log-Lipschitz,
-  with `C = 7 (A + M)` and `ℓ(r) = r (1 + log⁺ r⁻¹)`;
-* in Lagrangian coordinates `u₁ s p - u₂ s p = ∫ ω₀ y (K (p - φ₁ s y) - K (p - φ₂ s y)) dy`.
-  Integrating against `|ω₀|` at `p = φ₂ s x`, exchanging the two integrals and returning to
-  Eulerian coordinates for `ω₂ s` bounds this term by the weighted variation of the kernel
-  (`Orientation.integral_norm_mul_norm_biotSavartKernel_sub_le`), again `C ℓ(‖φ₁ s y - φ₂ s y‖)`
-  after integration against `|ω₀ y|`.
+* $`\|u_1 s (\varphi_1 s x) - u_1 s (\varphi_2 s x)\| \le C \mathcal{l}(\|\varphi_1 s x - \varphi_2 s x\|)`,
+  since $`u_1 s` is log-Lipschitz, with $`C = 7 (A + M)` and
+  $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`;
+* in Lagrangian coordinates
+  $`u_1(s, p) - u_2(s, p) = \int \omega_0(y) (K(p - \varphi_1(s, y)) - K(p - \varphi_2(s, y))) \, dy`.
+  Integrating against $`|\omega_0|` at $`p = \varphi_2 s x`, exchanging the two integrals and
+  returning to Eulerian coordinates for $`\omega_2 s` bounds this term by the weighted variation of
+  the kernel ({name}`Orientation.integral_norm_mul_norm_biotSavartKernel_sub_le`), again
+  $`C \mathcal{l}(\|\varphi_1 s y - \varphi_2 s y\|)` after integration against $`|\omega_0 y|`.
 
-The modulus `ℓ` is not concave, but `ℓ(r) ≤ (1 - log ε) (r + ε)` for `ε ∈ (0, 1]`
-(`Real.mul_one_add_posLog_inv_le`), and the choice `ε = min (D s) 1` gives
-`∫ |ω₀| ℓ(‖φ₁ s - φ₂ s‖) ≤ (A + 1) ℓ(D s)`
-(`MeasureTheory.Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le`). Hence
-`D t ≤ ∫ₐᵗ 2 C (A + 1) ℓ(D s) ds`, and Osgood's lemma
-(`TauCeti.eqOn_zero_of_le_integral_mul_one_add_posLog_inv`) gives `D = 0`. Then the two velocities
-agree, so the flows agree by uniqueness of the flow of a log-Lipschitz field, and the vorticities
-agree because the time maps preserve area.
+The modulus $`\mathcal{l}` is not concave, but
+$`\mathcal{l}(r) \le (1 - \log \varepsilon) (r + \varepsilon)` for $`\varepsilon \in (0, 1]`
+({name}`Real.mul_one_add_posLog_inv_le`), and the choice $`\varepsilon = \min(D(s), 1)` gives
+$`\int |\omega_0| \mathcal{l}(\|\varphi_1(s) - \varphi_2(s)\|) \le (A + 1) \mathcal{l}(D(s))`
+({name}`MeasureTheory.Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le`). Hence
+$`D(t) \le \int_a^t 2 C (A + 1) \mathcal{l}(D(s)) \, ds`, and Osgood's lemma
+({name}`TauCeti.eqOn_zero_of_le_integral_mul_one_add_posLog_inv`) gives $`D = 0`. Then the two
+velocities agree, so the flows agree by uniqueness of the flow of a log-Lipschitz field, and the
+vorticities agree because the time maps preserve area.
 
 ## References
 
-* C. Marchioro and M. Pulvirenti, *Mathematical Theory of Incompressible Nonviscous Fluids*,
+* C. Marchioro and M. Pulvirenti, _Mathematical Theory of Incompressible Nonviscous Fluids_,
   Springer (1994), Chapter 2: the Lagrangian formulation of Yudovich's theorem and the stability
   estimate for the mean distance of two flows.
 * G. Crippa and G. Stefani, *An elementary proof of existence and uniqueness for the Euler flow
@@ -102,10 +111,11 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] [MeasurableSpace E] [BorelSpace E] (o : Orientation ℝ E (Fin 2))
 
-/-- **The velocity in Lagrangian coordinates.** Let `φ` preserve area and carry the vorticity `ω₀`
-to `ω`, in the sense that `ω (φ x) = ω₀ x` for almost every `x`. Then the velocity of `ω` is
-`(K ⋆ ω) p = ∫ ω₀ x K (p - φ x) dx`: each particle contributes from its current position `φ x`
-with the vorticity it carries. -/
+/-- *The velocity in Lagrangian coordinates.* Let {lean}`φ` preserve area and carry the vorticity
+{lean}`ω₀` to {lean}`ω`, in the sense that $`\omega(\varphi(x)) = \omega_0(x)` for almost every
+$`x`. Then the velocity of {lean}`ω` is
+$`(K \star \omega)(p) = \int \omega_0(x) K(p - \varphi(x)) \, dx`: each particle contributes from
+its current position $`\varphi x` with the vorticity it carries. -/
 theorem convolution_biotSavartKernel_eq_integral_comp {ω ω₀ : E → ℝ} {φ : E → E}
     (hφ : MeasurePreserving φ) (hω : AEStronglyMeasurable ω) (h : ω ∘ φ =ᵐ[volume] ω₀) (p : E) :
     (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) p = ∫ x, ω₀ x • o.biotSavartKernel (p - φ x) := by
@@ -116,8 +126,9 @@ section Uniqueness
 
 variable {ω₀ ω₁ ω₂ : E → ℝ} {φ₁ φ₂ : E → E} {A M : ℝ}
 
-/-- The weighted variation of the kernel, in `ℝ≥0∞` and with both kernels reflected:
-`∫ |ω z| ‖K (z - x) - K (z - y)‖ dz ≤ 7 (A + M) ℓ(‖x - y‖)`. -/
+/-- The weighted variation of the kernel, in $`\mathbb{R}\ge0\infty` and with both kernels
+reflected: $`\int |\omega(z)| \|K(z - x) - K(z - y)\| \, dz \le 7 (A + M) \mathcal{l}(\|x - y\|)`.
+-/
 private lemma lintegral_enorm_mul_enorm_biotSavartKernel_sub_le {ω : E → ℝ} (hω : Integrable ω)
     (hA : ∫ z, ‖ω z‖ ≤ A) (hM : ∀ᵐ z, ‖ω z‖ ≤ M) (x y : E) :
     ∫⁻ z, ‖ω z‖ₑ * ‖o.biotSavartKernel (z - x) - o.biotSavartKernel (z - y)‖ₑ ≤
@@ -140,8 +151,9 @@ private lemma lintegral_enorm_mul_enorm_biotSavartKernel_sub_le {ω : E → ℝ}
         ENNReal.ofReal_le_ofReal ((o.integral_norm_mul_norm_biotSavartKernel_sub_le hω hM x y).trans
           (mul_le_mul_of_nonneg_right (by linarith) hℓ))
 
-/-- The velocities of two vorticities carried from `ω₀` by area-preserving maps `φ₁` and `φ₂`
-differ at `p` by at most `∫ |ω₀ x| ‖K (p - φ₁ x) - K (p - φ₂ x)‖ dx`. -/
+/-- The velocities of two vorticities carried from {lean}`ω₀` by area-preserving maps {lean}`φ₁` and
+{lean}`φ₂` differ at {lean}`p` by at most
+$`\int |\omega_0(x)| \|K(p - \varphi_1(x)) - K(p - \varphi_2(x))\| \, dx`. -/
 private lemma enorm_convolution_biotSavartKernel_sub_le (hφ₁ : MeasurePreserving φ₁)
     (hφ₂ : MeasurePreserving φ₂) (hω₁ : Integrable ω₁) (hω₂ : Integrable ω₂)
     (hM₁ : ∀ᵐ z, ‖ω₁ z‖ ≤ M) (hM₂ : ∀ᵐ z, ‖ω₂ z‖ ≤ M) (h₁ : ω₁ ∘ φ₁ =ᵐ[volume] ω₀)
@@ -162,9 +174,11 @@ private lemma enorm_convolution_biotSavartKernel_sub_le (hφ₁ : MeasurePreserv
   refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq (lintegral_congr fun x ↦ ?_))
   rw [← smul_sub, eNorm_smul]
 
-/-- The two velocities at the same positions `φ₂ x`, in the mean weighted by `|ω₀|`: write them in
-Lagrangian coordinates, exchange the two integrals, and return to Eulerian coordinates for `ω₂`.
-The result is at most `∫ |ω₀ x| C ℓ(‖φ₁ x - φ₂ x‖) dx`, with `C = 7 (A + M)`. -/
+/-- The two velocities at the same positions $`\varphi_2 x`, in the mean weighted by $`|\omega_0|`:
+write them in Lagrangian coordinates, exchange the two integrals, and return to Eulerian coordinates
+for {lean}`ω₂`. The result is at most
+$`\int |\omega_0(x)| C \mathcal{l}(\|\varphi_1(x) - \varphi_2(x)\|) \, dx`, with $`C = 7 (A + M)`.
+-/
 private lemma lintegral_enorm_mul_edist_convolution_comp_le (hφ₁ : MeasurePreserving φ₁)
     (hφ₂ : MeasurePreserving φ₂) (hω₁ : Integrable ω₁) (hω₂ : Integrable ω₂)
     (hA₂ : ∫ z, ‖ω₂ z‖ ≤ A) (hM₁ : ∀ᵐ z, ‖ω₁ z‖ ≤ M) (hM₂ : ∀ᵐ z, ‖ω₂ z‖ ≤ M)
@@ -208,10 +222,11 @@ private lemma lintegral_enorm_mul_edist_convolution_comp_le (hφ₁ : MeasurePre
               simp only [hy]
           _ ≤ _ := o.lintegral_enorm_mul_enorm_biotSavartKernel_sub_le hω₂ hA₂ hM₂ _ _
 
-/-- **The stability estimate at one time.** For two vorticities carried from `ω₀` by
-area-preserving maps `φ₁` and `φ₂`, the velocities along the two families of positions differ,
-in the mean weighted by `|ω₀|`, by at most `2 ∫ |ω₀ x| C ℓ(‖φ₁ x - φ₂ x‖) dx`, with
-`C = 7 (A + M)`. -/
+/-- *The stability estimate at one time.* For two vorticities carried from {lean}`ω₀` by
+area-preserving maps {lean}`φ₁` and {lean}`φ₂`, the velocities along the two families of positions
+differ, in the mean weighted by $`|\omega_0|`, by at most
+$`2 \int |\omega_0(x)| C \mathcal{l}(\|\varphi_1(x) - \varphi_2(x)\|) \, dx`, with $`C = 7 (A + M)`.
+-/
 private lemma lintegral_enorm_mul_edist_convolution_le_two_mul (hφ₁ : MeasurePreserving φ₁)
     (hφ₂ : MeasurePreserving φ₂) (hω₁ : Integrable ω₁) (hω₂ : Integrable ω₂)
     (hA₁ : ∫ z, ‖ω₁ z‖ ≤ A) (hA₂ : ∫ z, ‖ω₂ z‖ ≤ A) (hM₁ : ∀ᵐ z, ‖ω₁ z‖ ≤ M)
@@ -246,13 +261,15 @@ private lemma lintegral_enorm_mul_edist_convolution_le_two_mul (hφ₁ : Measure
         exact add_le_add le_rfl
           (o.lintegral_enorm_mul_edist_convolution_comp_le hφ₁ hφ₂ hω₁ hω₂ hA₂ hM₁ hM₂ h₁ h₂)
 
-/-- **The stability estimate at one time.** Let `ω₁` and `ω₂` be vorticities bounded in `L¹` by
-`A` and in `L^∞` by `M`, carried from `ω₀` by area-preserving maps `φ₁` and `φ₂`:
-`ωᵢ (φᵢ x) = ω₀ x` for almost every `x`. With the mean distance
-`D = ∫ |ω₀ x| ‖φ₁ x - φ₂ x‖ dx` of the two families of positions, the velocities `uᵢ = ωᵢ ⋆ K`
-along them differ, in the mean weighted by `|ω₀|`, by
-`∫ |ω₀ x| ‖u₁ (φ₁ x) - u₂ (φ₂ x)‖ dx ≤ 14 (A + M) (A + 1) ℓ(D)`, with `ℓ(r) = r (1 + log⁺ r⁻¹)`.
-This is the estimate behind the uniqueness of Lagrangian solutions. -/
+/-- *The stability estimate at one time.* Let {lean}`ω₁` and {lean}`ω₂` be vorticities bounded in
+$`L^1` by {lean}`A` and in $`L^{\infty}` by {lean}`M`, carried from {lean}`ω₀` by area-preserving
+maps {lean}`φ₁` and {lean}`φ₂`: $`\omega_i(\varphi_i(x)) = \omega_0(x)` for almost every $`x`. With
+the mean distance $`D = \int |\omega_0(x)| \|\varphi_1(x) - \varphi_2(x)\| \, dx` of the two
+families of positions, the velocities $`u_i = \omega_i \star K` along them differ, in the mean
+weighted by $`|\omega_0|`, by
+$`\int |\omega_0(x)| \|u_1(\varphi_1(x)) - u_2(\varphi_2(x))\| \, dx \le 14 (A + M) (A + 1) \mathcal{l}(D)`,
+with $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`. This is the estimate behind the uniqueness of
+Lagrangian solutions. -/
 theorem lintegral_enorm_mul_edist_convolution_biotSavartKernel_le (hφ₁ : MeasurePreserving φ₁)
     (hφ₂ : MeasurePreserving φ₂) (hω₁ : Integrable ω₁) (hω₂ : Integrable ω₂)
     (hA₁ : ∫ z, ‖ω₁ z‖ ≤ A) (hA₂ : ∫ z, ‖ω₂ z‖ ≤ A) (hM₁ : ∀ᵐ z, ‖ω₁ z‖ ≤ M)
@@ -296,17 +313,17 @@ theorem lintegral_enorm_mul_edist_convolution_biotSavartKernel_le (hφ₁ : Meas
           (by positivity)]
         ring_nf
 
-/-- The norm of the Biot–Savart kernel has integral `R` over the ball of radius `R` about its
-pole, as a lower integral. -/
+/-- The norm of the Biot–Savart kernel has integral {lean}`R` over the ball of radius {lean}`R`
+about its pole, as a lower integral. -/
 private lemma lintegral_indicator_ball_enorm_biotSavartKernel (p : E) {R : ℝ} (hR : 0 ≤ R) :
     ∫⁻ z, (ball p R).indicator (fun z ↦ ‖o.biotSavartKernel (p - z)‖ₑ) z = ENNReal.ofReal R := by
   rw [lintegral_indicator measurableSet_ball,
     ← ofReal_integral_norm_eq_lintegral_eNorm (o.integrableOn_biotSavartKernel_sub_ball p R),
     o.integral_norm_biotSavartKernel_sub_ball p hR]
 
-/-- Integrated against the weight `|ω₀|` carried by an area-preserving map `φ` to a vorticity
-bounded by `M`, the kernel `‖K (p - ·)‖` on the ball of radius `R` about `p` contributes at most
-`M R`. -/
+/-- Integrated against the weight $`|\omega_0|` carried by an area-preserving map {lean}`φ` to a
+vorticity bounded by {lean}`M`, the kernel $`\|K (p - \cdot)\|` on the ball of radius {lean}`R`
+about {lean}`p` contributes at most {lean}`M * R`. -/
 private lemma lintegral_enorm_mul_indicator_ball_le {ω : E → ℝ} {φ : E → E}
     (hφ : MeasurePreserving φ) (hM : ∀ᵐ z, ‖ω z‖ ≤ M) (h : ω ∘ φ =ᵐ[volume] ω₀) (p : E)
     {R : ℝ} (hR : 0 ≤ R) :
@@ -328,10 +345,11 @@ private lemma lintegral_enorm_mul_indicator_ball_le {ω : E → ℝ} {φ : E →
 
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- A pointwise bound for the kernel at two positions `z` and `z'` at distance at most `δ > 0`.
-Near the pole, where `z` lies within `2δ` of `p`, both kernels are kept, and `z'` lies within
-`3δ` of `p`. Away from it the difference is at most three times that of the kernels centred at
-`p` and at a fixed point `p - d` with `‖d‖ = δ`. -/
+/-- A pointwise bound for the kernel at two positions {lean}`z` and {lean}`z'` at distance at most
+$`\delta > 0`. Near the pole, where {lean}`z` lies within $`2\delta` of {lean}`p`, both kernels are
+kept, and {lean}`z'` lies within $`3\delta` of {lean}`p`. Away from it the difference is at most
+three times that of the kernels centred at {lean}`p` and at a fixed point $`p - d` with
+$`\|d\| = \delta`. -/
 private lemma enorm_biotSavartKernel_sub_le_indicator {p z z' d : E} {δ : ℝ} (hδ : 0 < δ)
     (hd : ‖d‖ = δ) (hzz' : dist z z' ≤ δ) :
     ‖o.biotSavartKernel (p - z) - o.biotSavartKernel (p - z')‖ₑ ≤
@@ -384,7 +402,9 @@ private lemma enorm_biotSavartKernel_sub_le_indicator {p z z' d : E} {δ : ℝ} 
     exact ENNReal.ofReal_le_ofReal hreal
 
 /-- The arithmetic that collects the three contributions to the kernel difference at displaced
-positions: `M (2 δ) + M (3 δ) + 3 · 7 (A + M) ℓ(δ) ≤ 26 (A + M) ℓ(δ)`, since `δ ≤ ℓ(δ)`. -/
+positions:
+$`M (2 \delta) + M (3 \delta) + 3 \cdot 7 (A + M) \mathcal{l}(\delta) \le 26 (A + M) \mathcal{l}(\delta)`,
+since $`\delta \le \mathcal{l}(\delta)`. -/
 private lemma ofReal_add_add_mul_le (hA : 0 ≤ A) (hM : 0 ≤ M) {δ : ℝ} (hδ : 0 ≤ δ) :
     ENNReal.ofReal (M * (2 * δ)) + ENNReal.ofReal (M * (3 * δ)) +
         3 * ENNReal.ofReal (7 * (A + M) * (δ * (1 + log⁺ δ⁻¹))) ≤
@@ -399,10 +419,13 @@ private lemma ofReal_add_add_mul_le (hA : 0 ≤ A) (hM : 0 ≤ M) {δ : ℝ} (h�
   refine ENNReal.ofReal_le_ofReal ?_
   nlinarith [mul_le_mul_of_nonneg_left hℓ hM, mul_nonneg hA (mul_one_add_posLog_inv_nonneg hδ)]
 
-/-- **The kernels at displaced positions.** Let `φ₁` and `φ₂` be area-preserving maps carrying
-`ω₀` to vorticities `ω₁` and `ω₂` bounded by `M`, with `∫ |ω₁| ≤ A`, and let them move no
-particle apart by more than `δ`: `dist (φ₁ x) (φ₂ x) ≤ δ` for every `x`. Then at every point `p`,
-`∫ |ω₀ x| ‖K (p - φ₁ x) - K (p - φ₂ x)‖ dx ≤ 26 (A + M) ℓ(δ)`, with `ℓ(r) = r (1 + log⁺ r⁻¹)`. -/
+/-- *The kernels at displaced positions.* Let {lean}`φ₁` and {lean}`φ₂` be area-preserving maps
+carrying {lean}`ω₀` to vorticities {lean}`ω₁` and {lean}`ω₂` bounded by {lean}`M`, with
+{lean}`∫ z, ‖ω₁ z‖ ≤ A`, and let them move no particle apart by more than {lean}`δ`:
+$`\operatorname{dist}(\varphi_1(x), \varphi_2(x)) \le \delta` for every $`x`. Then at every point
+{lean}`p`,
+$`\int |\omega_0(x)| \|K(p - \varphi_1(x)) - K(p - \varphi_2(x))\| \, dx \le 26 (A + M) \mathcal{l}(\delta)`,
+with $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`. -/
 theorem lintegral_enorm_mul_enorm_biotSavartKernel_sub_le_of_dist_le
     (hφ₁ : MeasurePreserving φ₁) (hφ₂ : MeasurePreserving φ₂) (hω₁ : Integrable ω₁)
     (hA₁ : ∫ z, ‖ω₁ z‖ ≤ A) (hM₁ : ∀ᵐ z, ‖ω₁ z‖ ≤ M) (hM₂ : ∀ᵐ z, ‖ω₂ z‖ ≤ M)
@@ -459,11 +482,12 @@ theorem lintegral_enorm_mul_enorm_biotSavartKernel_sub_le_of_dist_le
     _ ≤ ENNReal.ofReal (26 * (A + M) * (δ * (1 + log⁺ δ⁻¹))) :=
       ofReal_add_add_mul_le hA0 (nonneg_of_ae_abs_le hM₁) hδ₀.le
 
-/-- **The uniform stability estimate.** Let `φ₁` and `φ₂` be area-preserving maps carrying `ω₀` to
-vorticities `ω₁` and `ω₂` bounded in `L¹ ∩ L^∞`, with `∫ |ω₁| ≤ A` and `|ωᵢ| ≤ M`, and let them
-move no particle apart by more than `δ`: `dist (φ₁ x) (φ₂ x) ≤ δ` for every `x`. Then the
-velocities `uᵢ = ωᵢ ⋆ K` differ at every point by at most `26 (A + M) ℓ(δ)`, with
-`ℓ(r) = r (1 + log⁺ r⁻¹)`. -/
+/-- *The uniform stability estimate.* Let {lean}`φ₁` and {lean}`φ₂` be area-preserving maps carrying
+{lean}`ω₀` to vorticities {lean}`ω₁` and {lean}`ω₂` bounded in $`L^1 \cap L^{\infty}`, with
+{lean}`∫ z, ‖ω₁ z‖ ≤ A` and $`|\omega_i| \le M`, and let them move no particle apart by more than
+{lean}`δ`: $`\operatorname{dist}(\varphi_1(x), \varphi_2(x)) \le \delta` for every $`x`. Then the
+velocities $`u_i = \omega_i \star K` differ at every point by at most
+$`26 (A + M) \mathcal{l}(\delta)`, with $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`. -/
 theorem norm_convolution_biotSavartKernel_sub_le_of_dist_le (hφ₁ : MeasurePreserving φ₁)
     (hφ₂ : MeasurePreserving φ₂) (hω₁ : Integrable ω₁) (hω₂ : Integrable ω₂)
     (hA₁ : ∫ z, ‖ω₁ z‖ ≤ A) (hM₁ : ∀ᵐ z, ‖ω₁ z‖ ≤ M) (hM₂ : ∀ᵐ z, ‖ω₂ z‖ ≤ M)
@@ -496,9 +520,9 @@ private lemma convolution_biotSavartKernel_eq_of_integral_eq_zero (hφ₁ : Meas
   · simp [norm_eq_zero.1 h]
   · simp [dist_eq_zero.1 h]
 
-/-- **The integral inequality for the mean distance.** For two Lagrangian evolutions of `ω₀`, the
-mean distance `D t = ∫ |ω₀ x| ‖φ₁ t x - φ₂ t x‖ dx` satisfies
-`D t ≤ ∫ₐᵗ 14 (A + M) (A + 1) ℓ(D s) ds` on `[a, b]`. -/
+/-- *The integral inequality for the mean distance.* For two Lagrangian evolutions of {lean}`ω₀`,
+the mean distance $`D(t) = \int |\omega_0(x)| \|\varphi_1(t, x) - \varphi_2(t, x)\| \, dx` satisfies
+$`D(t) \le \int_a^t 14 (A + M) (A + 1) \mathcal{l}(D(s)) \, ds` on $`[a, b]`. -/
 private lemma integral_norm_mul_dist_le_integral {a b : ℝ} {ω₁ ω₂ : ℝ → E → ℝ}
     {φ₁ φ₂ : ℝ → E → E} (hω₁ : ∀ s ∈ Icc a b, Integrable (ω₁ s))
     (hω₂ : ∀ s ∈ Icc a b, Integrable (ω₂ s)) (hA₁ : ∀ s ∈ Icc a b, ∫ y, ‖ω₁ s y‖ ≤ A)
@@ -551,9 +575,10 @@ end Uniqueness
 
 variable {ω₀ : E → ℝ} {ω₁ ω₂ : ℝ → E → ℝ} {φ₁ φ₂ : ℝ → E → E} {A M a b : ℝ}
 
-/-- The consequences of the hypotheses of the uniqueness theorems for one evolution `(ω, φ)`: the
-velocities are log-Lipschitz with constant `7 (A + M)` and bounded by `√(2 A M / π)`, the time
-maps of the flow preserve area, and the velocity along the flow is jointly continuous. -/
+/-- The consequences of the hypotheses of the uniqueness theorems for one evolution
+$`(\omega, \varphi)`: the velocities are log-Lipschitz with constant {lean}`7 * (A + M)` and bounded
+by $`\sqrt{2 A M / \pi}`, the time maps of the flow preserve area, and the velocity along the flow
+is jointly continuous. -/
 private lemma isFlowOn_convolution_biotSavartKernel_facts {ω : ℝ → E → ℝ} {φ : ℝ → E → E}
     (hω : ∀ s ∈ Icc a b, Integrable (ω s)) (hA : ∀ s ∈ Icc a b, ∫ y, ‖ω s y‖ ≤ A)
     (hM : ∀ s ∈ Icc a b, ∀ᵐ y, ‖ω s y‖ ≤ M) (hM0 : 0 ≤ M)
@@ -578,11 +603,12 @@ private lemma isFlowOn_convolution_biotSavartKernel_facts {ω : ℝ → E → �
       (continuousOn_fst.prodMk (hφ.continuousOn_of_logLipschitzWith hLL))
       fun q hq ↦ ⟨hq.1, mem_univ _⟩
 
-/-- **Uniqueness of Lagrangian flows.** For `s ∈ [a, b]` let the vorticities `ω₁ s` and `ω₂ s` be
-bounded in `L¹` by `A` and in `L^∞` by `M`, with Biot–Savart velocities `uᵢ s = ωᵢ s ⋆ K`
-continuous in `s` at every point. Let `φᵢ` be a flow of `uᵢ` on `[a, b]` that carries the
-vorticity, `ωᵢ t (φᵢ t x) = ω₀ x` for almost every `x` and every `t ∈ [a, b]`. Then `φ₁ = φ₂` on
-`[a, b]`. -/
+/-- *Uniqueness of Lagrangian flows.* For $`s \in [a, b]` let the vorticities $`\omega_1 s` and
+$`\omega_2 s` be bounded in $`L^1` by {lean}`A` and in $`L^{\infty}` by {lean}`M`, with Biot–Savart
+velocities $`u_i(s) = \omega_i(s) \star K` continuous in $`s` at every point. Let $`\varphi_i` be a
+flow of $`u_i` on $`[a, b]` that carries the vorticity,
+$`\omega_i(t, \varphi_i(t, x)) = \omega_0(x)` for almost every {lean}`x` and every $`t \in [a, b]`.
+Then $`\varphi_1 = \varphi_2` on $`[a, b]`. -/
 theorem eqOn_of_isFlowOn_convolution_biotSavartKernel
     (hω₁ : ∀ s ∈ Icc a b, Integrable (ω₁ s)) (hω₂ : ∀ s ∈ Icc a b, Integrable (ω₂ s))
     (hA₁ : ∀ s ∈ Icc a b, ∫ y, ‖ω₁ s y‖ ≤ A) (hA₂ : ∀ s ∈ Icc a b, ∫ y, ‖ω₂ s y‖ ≤ A)
@@ -628,9 +654,9 @@ theorem eqOn_of_isFlowOn_convolution_biotSavartKernel
   exact hφ₁.eqOn_of_logLipschitzWith hLL₁
     ⟨hφ₂.initial, fun x s hs ↦ by rw [hu s hs]; exact hφ₂.isIntegralCurveOn x s hs⟩ ht
 
-/-- **Uniqueness of Lagrangian vorticities.** Under the hypotheses of
-`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`, the vorticities agree almost
-everywhere at every time `t ∈ [a, b]`. -/
+/-- *Uniqueness of Lagrangian vorticities.* Under the hypotheses of
+{name}`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`, the vorticities agree almost
+everywhere at every time $`t \in [a, b]`. -/
 theorem ae_eq_of_isFlowOn_convolution_biotSavartKernel
     (hω₁ : ∀ s ∈ Icc a b, Integrable (ω₁ s)) (hω₂ : ∀ s ∈ Icc a b, Integrable (ω₂ s))
     (hA₁ : ∀ s ∈ Icc a b, ∫ y, ‖ω₁ s y‖ ≤ A) (hA₂ : ∀ s ∈ Icc a b, ∫ y, ‖ω₂ s y‖ ≤ A)

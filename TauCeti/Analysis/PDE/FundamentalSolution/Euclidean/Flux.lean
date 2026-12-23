@@ -7,27 +7,34 @@ module
 
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flux of the Newtonian kernel in Euclidean space
 
-For every dimension `n ≠ 0` and `n ≠ 2`, this file computes the outward normal derivative of
-the normalized Newtonian kernel on a sphere. Integrating against the canonical measure on the
-unit sphere, with the radial surface Jacobian, gives total flux `-1` through every sphere
-centered at the pole. This is the boundary form of the normalization in the distributional
-identity `-Δ Gₙ = δ₀`. The case `n = 2` is excluded because the normalization of
-`newtonianKernel` degenerates there. The logarithmic planar kernel is developed separately on
-`ℂ` as `planarNewtonianKernel` in `TauCeti.Analysis.PDE.FundamentalSolution.Planar.Flux`.
+For every dimension $`n \ne 0` and $`n \ne 2`, this file computes the outward normal derivative of
+the normalized Newtonian kernel on a sphere. Integrating against the canonical measure on the unit
+sphere, with the radial surface Jacobian, gives total flux $`-1` through every sphere centered at
+the pole. This is the boundary form of the normalization in the distributional identity
+$`-\Delta G_n = \delta_0`. The case $`n = 2` is excluded because the normalization of
+{forward_lean (ns := TauCeti)}`newtonianKernel` degenerates there. The logarithmic planar kernel is
+developed separately on $`\mathbb{C}` as
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Flux")}`TauCeti.planarNewtonianKernel`
+in {module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Planar.Flux`.
 
-The measure `volume.toSphere` is Mathlib's polar-coordinate surface measure. Its total mass is
-`n` times the volume of the Euclidean unit ball.
+The measure
+{name (scope := "Mathlib.MeasureTheory.Constructions.HaarToSphere")}`MeasureTheory.Measure.toSphere`
+of {name}`MeasureTheory.MeasureSpace.volume` is Mathlib's polar-coordinate surface measure. Its
+total mass is $`n` times the volume of the Euclidean unit ball.
 
 ## Main declarations
 
-* `TauCeti.fderiv_newtonianKernel_sub_apply_sphere_normal`: the outward normal derivative on a
-  sphere.
-* `TauCeti.integral_fderiv_newtonianKernel_sub_sphere_normal`: the total sphere flux is
-  `-1`.
+* {forward}`TauCeti.fderiv_newtonianKernel_sub_apply_sphere_normal`: the outward normal derivative
+  on a sphere.
+* {forward}`TauCeti.integral_fderiv_newtonianKernel_sub_sphere_normal`: the total sphere flux is
+  $`-1`.
 -/
 
 public section
@@ -40,8 +47,8 @@ open MeasureTheory Metric
 
 open scoped RealInnerProductSpace
 
-/-- On the sphere of radius `r` centered at its pole, the outward normal derivative of the
-Newtonian kernel is constant and equals `-(n ωₙ)⁻¹ r^(1-n)`. -/
+/-- On the sphere of radius {lean}`r` centered at its pole, the outward normal derivative of the
+Newtonian kernel is constant and equals $`-(n \omega_n)^{-1} r^{1-n}`. -/
 @[simp]
 theorem fderiv_newtonianKernel_sub_apply_sphere_normal (n : ℕ) (hn2 : n ≠ 2)
     {a : EuclideanSpace ℝ (Fin n)} {r : ℝ} (hr : 0 < r)
@@ -60,8 +67,8 @@ theorem fderiv_newtonianKernel_sub_apply_sphere_normal (n : ℕ) (hn2 : n ≠ 2)
     rw [← Real.rpow_add_one hr.ne', neg_add_eq_sub]
   rw [mul_assoc, hpow]
 
-/-- The outward flux of the Newtonian kernel through any sphere centered at its pole is `-1`.
-The factor `r ^ ((n : ℝ) - 1)` is the surface Jacobian for radial scaling from the unit
+/-- The outward flux of the Newtonian kernel through any sphere centered at its pole is $`-1`.
+The factor $`r^{(n : \mathbb{R}) - 1}` is the surface Jacobian for radial scaling from the unit
 sphere. -/
 theorem integral_fderiv_newtonianKernel_sub_sphere_normal
     (n : ℕ) (hn0 : n ≠ 0) (hn2 : n ≠ 2)

@@ -18,66 +18,77 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Duality
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The convective term of a field in `H²` in dimension two
+# The convective term of a field in $`H^2` in dimension two
 
-Let `E` be a real inner product space of dimension two with its Lebesgue measure. This file
-bounds the convective term `(b · ∇) v = V (b)` of the Navier–Stokes equations in `L²` when `v` has
-two derivatives in `L²`, and derives the nonlinear part of the `H¹` energy estimate in the plane.
+Let $`E` be a real inner product space of dimension two with its Lebesgue measure. This file bounds
+the convective term $`(b \cdot \nabla) v = V (b)` of the Navier–Stokes equations in $`L^2` when $`v`
+has two derivatives in $`L^2`, and derives the nonlinear part of the $`H^1` energy estimate in the
+plane.
 
-Ladyzhenskaya's inequality for fields of operators, `‖V‖₄² ≤ 4 ‖V‖₂ ‖W‖₂` for `V` with weak
-derivative `W` (`TauCeti.HasWeakFDerivOn.eLpNorm_four_sq_le_four_mul_of_finrank_eq_two`), together
-with Hölder's inequality `‖V (b)‖₂ ≤ ‖V‖₄ ‖b‖₄`, bounds the convective term
-(`TauCeti.eLpNorm_apply_sq_le_of_finrank_eq_two`):
+Ladyzhenskaya's inequality for fields of operators, $`\|V\|_4^2 \le 4 \|V\|_2 \|W\|_2` for $`V` with
+weak derivative $`W`
+({name}`TauCeti.HasWeakFDerivOn.eLpNorm_four_sq_le_four_mul_of_finrank_eq_two`), together with
+Hölder's inequality $`\|V(b)\|_2 \le \|V\|_4 \|b\|_4`, bounds the convective term
+({forward}`TauCeti.eLpNorm_apply_sq_le_of_finrank_eq_two`):
 
-`‖V (b)‖₂² ≤ 4 ‖b‖₄² ‖V‖₂ ‖W‖₂`.
+$`\|V(b)\|_2^2 \le 4 \|b\|_4^2 \|V\|_2 \|W\|_2`.
 
-For the derivative `U` and the Hessian `V` of a field `u ∈ H²`, with `Δu = ∑ᵢ V (eᵢ) (eᵢ)`, the
-Hessian is controlled by the Laplacian
-(`TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply`), and the Cauchy–Schwarz and Young
-inequalities, through the dimension-independent absorption
-`TauCeti.two_mul_abs_integral_inner_le_of_sq_le_mul`, absorb the convective term into the
-dissipation (`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_two`): for every `ν > 0`,
+For the derivative $`U` and the Hessian $`V` of a field $`u \in H^2`, with
+$`\Delta u = \sum_i V(e_i)(e_i)`, the Hessian is controlled by the Laplacian
+({name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply`), and the Cauchy–Schwarz and
+Young inequalities, through the dimension-independent absorption
+{name}`TauCeti.two_mul_abs_integral_inner_le_of_sq_le_mul`, absorb the convective term into the
+dissipation ({forward}`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_two`): for every
+$`\nu > 0`,
 
-`2 |∫ ⟪(b · ∇) u, Δu⟫| ≤ ν ‖Δu‖₂² + 32 ν⁻³ ‖b‖₄⁴ ‖∇u‖₂²`.
+$`2 \left|\int \langle (b \cdot \nabla) u, \Delta u \rangle\right| \le \nu \|\Delta u\|_2^2 + 32 \nu^{-3} \|b\|_4^4 \|\nabla u\|_2^2`.
 
-For `b = u` Ladyzhenskaya's inequality turns the last term into `32 ν⁻³ ‖u‖₂² ‖∇u‖₂⁴`. This is
-the bound behind the global `H¹` estimate of the two-dimensional Navier–Stokes equations, and it
-applies equally to a mollified transporting field `b = ρ ⋆ u`, since `‖ρ ⋆ u‖₄ ≤ ‖ρ‖₁ ‖u‖₄`.
+For $`b = u` Ladyzhenskaya's inequality turns the last term into
+$`32 \nu^{-3} \|u\|_2^2 \|\nabla u\|_2^4`. This is the bound behind the global $`H^1` estimate of
+the two-dimensional Navier–Stokes equations, and it applies equally to a mollified transporting
+field $`b = \rho \star u`, since $`\|\rho \star u\|_4 \le \|\rho\|_1 \|u\|_4`.
 
-For the convective term of a divergence-free field `u ∈ H²` itself the nonlinear term vanishes
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two`):
+For the convective term of a divergence-free field $`u \in H^2` itself the nonlinear term vanishes
+({forward}`TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two`):
 
-`∫ ⟪(u · ∇) u, Δu⟫ = 0`.
+$`\int \langle (u \cdot \nabla) u, \Delta u \rangle = 0`.
 
-The field `x ↦ ∑ᵢ ⟪(u · ∇) u, ∂ᵢu⟫ eᵢ` is integrable with integrable weak divergence
-`∑ᵢ ⟪∂ᵢ((u · ∇) u), ∂ᵢu⟫ + ⟪(u · ∇) u, Δu⟫`, so the integral of that divergence vanishes
-(`TauCeti.HasWeakDivergenceOn.integral_eq_zero`). By the symmetry of the Hessian,
-`∂ᵢ((u · ∇) u) = (u · ∇) ∂ᵢu + ∇u (∂ᵢu)`. The terms `⟪(u · ∇) ∂ᵢu, ∂ᵢu⟫` integrate to zero
-because `u` is divergence-free (`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero`), and
-the terms `⟪∇u (∂ᵢu), ∂ᵢu⟫` add up to `trace ((∇u)⋆ (∇u)²)`, which vanishes pointwise for the
-trace-free operator `∇u` of a plane
-(`ContinuousLinearMap.sum_inner_apply_apply_eq_zero_of_trace_eq_zero`). This is
-the cancellation behind the `H¹` energy identity of the two-dimensional Navier–Stokes equations,
-in which the enstrophy `‖∇u‖₂²` decreases.
+The field $`x \mapsto \sum_i \langle (u \cdot \nabla) u, \partial_i u \rangle e_i` is integrable
+with integrable weak divergence
+$`\sum_i \langle \partial_i((u \cdot \nabla) u), \partial_i u \rangle + \langle (u \cdot \nabla) u, \Delta u \rangle`,
+so the integral of that divergence vanishes ({name}`TauCeti.HasWeakDivergenceOn.integral_eq_zero`).
+By the symmetry of the Hessian,
+$`\partial_i((u \cdot \nabla) u) = (u \cdot \nabla) \partial_i u + \nabla u(\partial_i u)`. The
+terms $`\langle (u \cdot \nabla) \partial_i u, \partial_i u \rangle` integrate to zero because $`u`
+is divergence-free ({name}`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero`), and the terms
+$`\langle \nabla u(\partial_i u), \partial_i u \rangle` add up to
+$`\operatorname{trace}((\nabla u)^\star (\nabla u)^2)`, which vanishes pointwise for the trace-free
+operator $`\nabla u` of a plane
+({name}`ContinuousLinearMap.sum_inner_apply_apply_eq_zero_of_trace_eq_zero`). This is the
+cancellation behind the $`H^1` energy identity of the two-dimensional Navier–Stokes equations, in
+which the enstrophy $`\|\nabla u\|_2^2` decreases.
 
 ## Main statements
 
-* `TauCeti.eLpNorm_apply_sq_le_of_finrank_eq_two`: the `L²` bound of the convective term.
-* `TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_two`: the convective term against
-  the Laplacian, absorbed into the dissipation.
-* `TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two`: for a
-  divergence-free field the convective term is orthogonal to the Laplacian.
+* {forward}`TauCeti.eLpNorm_apply_sq_le_of_finrank_eq_two`: the $`L^2` bound of the convective term.
+* {forward}`TauCeti.two_mul_abs_integral_inner_apply_le_of_finrank_eq_two`: the convective term
+  against the Laplacian, absorbed into the dissipation.
+* {forward}`TauCeti.IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two`:
+  for a divergence-free field the convective term is orthogonal to the Laplacian.
 
 ## References
 
-* O. A. Ladyzhenskaya, *The Mathematical Theory of Viscous Incompressible Flow*, Gordon and
+* O. A. Ladyzhenskaya, _The Mathematical Theory of Viscous Incompressible Flow_, Gordon and
   Breach, 1969, Chapter 1, §1, Lemma 1, and Chapter 6, §4.
-* J. C. Robinson, J. L. Rodrigo, W. Sadowski, *The Three-Dimensional Navier–Stokes Equations*,
+* J. C. Robinson, J. L. Rodrigo, W. Sadowski, _The Three-Dimensional Navier–Stokes Equations_,
   Cambridge University Press, 2016, §6.1.
-* R. Temam, *Infinite-Dimensional Dynamical Systems in Mechanics and Physics*, 2nd ed., Springer,
-  1997, Chapter III (the orthogonality `b(u, u, Au) = 0` for space-periodic flows in two
+* R. Temam, _Infinite-Dimensional Dynamical Systems in Mechanics and Physics_, 2nd ed., Springer,
+  1997, Chapter III (the orthogonality $`b(u, u, Au) = 0` for space-periodic flows in two
   dimensions).
 -/
 
@@ -94,14 +105,15 @@ variable {E F ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [CompleteSpace F] [Fintype ι]
 
-/-- **The convective term of a field in `H²`**, in dimension two. Let `V ∈ L²`, a field of
-operators `E →L[ℝ] F`, have a weak derivative `W ∈ L²`, and let `b` be strongly measurable. Then
-the convective term `(b · ∇) v = V (b)` satisfies
+/-- *The convective term of a field in $`H^2`*, in dimension two. Let $`V \in L^2`, a field of
+operators {lean}`E →L[ℝ] F`, have a weak derivative $`W \in L^2`, and let {lean}`b` be strongly
+measurable. Then the convective term $`(b \cdot \nabla) v = V (b)` satisfies
 
-`‖V (b)‖₂² ≤ 4 ‖b‖₄² ‖V‖₂ ‖W‖₂`
+$`\|V(b)\|_2^2 \le 4 \|b\|_4^2 \|V\|_2 \|W\|_2`
 
-with pointwise operator norms. When `V` and `W` are the derivative and the Hessian of a field
-`v ∈ H²`, this is `‖(b · ∇) v‖₂² ≤ 4 ‖b‖₄² ‖∇v‖₂ ‖∇²v‖₂`. -/
+with pointwise operator norms. When {lean}`V` and {lean}`W` are the derivative and the Hessian of a
+field $`v \in H^2`, this is
+$`\|(b \cdot \nabla) v\|_2^2 \le 4 \|b\|_4^2 \|\nabla v\|_2 \|\nabla^2 v\|_2`. -/
 theorem eLpNorm_apply_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {V : E → E →L[ℝ] F}
     {W : E → E →L[ℝ] E →L[ℝ] F} {b : E → E} (hV : HasWeakFDerivOn volume ⊤ V W)
     (hV2 : MemLp V 2) (hW2 : MemLp W 2) (hb : AEStronglyMeasurable b volume) :
@@ -120,16 +132,17 @@ theorem eLpNorm_apply_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {V : E �
     _ = _ := by ring
 
 omit [CompleteSpace F] in
-/-- **The convective term against the Laplacian**, in dimension two. Let `u : E → F`, with values
-in a finite-dimensional real inner product space, have a weak derivative `U ∈ L²` with a weak
-derivative `V ∈ L²`, let `Δu = ∑ᵢ V (eᵢ) (eᵢ)` in an orthonormal basis `(eᵢ)`, and let `b : E → E`
-lie in `L⁴`. For every `ν > 0`,
+/-- *The convective term against the Laplacian*, in dimension two. Let $`u : E \to F`, with values
+in a finite-dimensional real inner product space, have a weak derivative $`U \in L^2` with a weak
+derivative $`V \in L^2`, let $`\Delta u = \sum_i V(e_i)(e_i)` in an orthonormal basis $`(e_i)`, and
+let $`b : E \to E` lie in $`L^4`. For every $`\nu > 0`,
 
-`2 |∫ ⟪(b · ∇) u, Δu⟫| ≤ ν ‖Δu‖₂² + 32 ν⁻³ ‖b‖₄⁴ ‖U‖₂²`.
+$`2 \left|\int \langle (b \cdot \nabla) u, \Delta u \rangle\right| \le \nu \|\Delta u\|_2^2 + 32 \nu^{-3} \|b\|_4^4 \|U\|_2^2`.
 
-For `F = E` and `b = u`, Ladyzhenskaya's inequality `‖u‖₄² ≤ ‖u‖₂ ‖U‖₂` makes the last term
-`32 ν⁻³ ‖u‖₂² ‖U‖₂⁴`: this is the nonlinear part of the energy estimate
-`d/dt ‖∇u‖₂² + ν ‖Δu‖₂² ≤ 32 ν⁻³ ‖u‖₂² ‖∇u‖₂⁴` of the two-dimensional Navier–Stokes equations. -/
+For $`F = E` and $`b = u`, Ladyzhenskaya's inequality $`\|u\|_4^2 \le \|u\|_2 \|U\|_2` makes the
+last term $`32 \nu^{-3} \|u\|_2^2 \|U\|_2^4`: this is the nonlinear part of the energy estimate
+$`\frac{d}{dt} \|\nabla u\|_2^2 + \nu \|\Delta u\|_2^2 \le 32 \nu^{-3} \|u\|_2^2 \|\nabla u\|_2^4`
+of the two-dimensional Navier–Stokes equations. -/
 theorem two_mul_abs_integral_inner_apply_le_of_finrank_eq_two [FiniteDimensional ℝ F]
     (hE : finrank ℝ E = 2) {ν : ℝ} (hν : 0 < ν) {u : E → F} {b : E → E} {U : E → E →L[ℝ] F}
     {V : E → E →L[ℝ] E →L[ℝ] F}
@@ -170,8 +183,8 @@ section Cancellation
 
 variable {u : E → E} {U : E → E →L[ℝ] E} {V : E → E →L[ℝ] E →L[ℝ] E}
 
-/-- The weak derivative along `e` of `x ↦ ⟪U x (u x), U x e⟫`, for a field `u ∈ L⁴` with
-derivative `U ∈ L⁴` and Hessian `V ∈ L²`. -/
+/-- The weak derivative along {lean}`e` of {lean}`fun x ↦ ⟪U x (u x), U x e⟫_ℝ`, for a field
+$`u \in L^4` with derivative $`U \in L^4` and Hessian $`V \in L^2`. -/
 private theorem hasWeakLineDerivOn_inner_apply (hu : HasWeakFDerivOn volume ⊤ u U)
     (hU : HasWeakFDerivOn volume ⊤ U V) (hu4 : MemLp u 4) (hU4 : MemLp U 4) (hV2 : MemLp V 2)
     (e : E) :
@@ -213,9 +226,9 @@ private theorem hasWeakLineDerivOn_inner_apply (hu : HasWeakFDerivOn volume ⊤ 
   simpa only [hB, inner_add_left, A, ContinuousLinearMap.id_apply, ContinuousLinearMap.apply_apply]
     using hψ
 
-/-- For a divergence-free field `u`, `∫ ⟪V e (u), U e⟫ = 0`: by the symmetry of the Hessian
-`V e (u) = V (u) e` is the convective derivative of the column `U e`, and the convective form
-vanishes on its diagonal. -/
+/-- For a divergence-free field {lean}`u`, $`\int \langle V(e)(u), U(e) \rangle = 0`: by the
+symmetry of the Hessian $`V(e)(u) = V(u)(e)` is the convective derivative of the column {lean}`U e`,
+and the convective form vanishes on its diagonal. -/
 private theorem integral_inner_apply_apply_eq_zero (hdiv : IsSolenoidalOn volume ⊤ u)
     (hu : HasWeakFDerivOn volume ⊤ u U) (hU : HasWeakFDerivOn volume ⊤ U V) (hu4 : MemLp u 4)
     (hU2 : MemLp U 2) (hU4 : MemLp U 4) (hV2 : MemLp V 2) (e : E) :
@@ -231,18 +244,20 @@ private theorem integral_inner_apply_apply_eq_zero (hdiv : IsSolenoidalOn volume
   -- The symmetry of the Hessian: `V e (u) = V (u) e`.
   rw [← ContinuousLinearMap.flip_apply (V x) (u x) e, hx]
 
-/-- **The convective term is orthogonal to the Laplacian in the plane.** Let `E` have dimension
-two, and let a divergence-free field `u ∈ L²(E; E)` have a weak derivative `U ∈ L²` with a weak
-derivative `V ∈ L²`, so that `Δu = ∑ᵢ V (eᵢ) (eᵢ)` in an orthonormal basis `(eᵢ)`. Then
+/-- *The convective term is orthogonal to the Laplacian in the plane.* Let {lean}`E` have dimension
+two, and let a divergence-free field $`u \in L^2(E; E)` have a weak derivative $`U \in L^2` with a
+weak derivative $`V \in L^2`, so that $`\Delta u = \sum_i V(e_i)(e_i)` in an orthonormal basis
+$`(e_i)`. Then
 
-`∫ ⟪(u · ∇) u, Δu⟫ = 0`.
+$`\int \langle (u \cdot \nabla) u, \Delta u \rangle = 0`.
 
-This is the cancellation behind the `H¹` energy identity of the two-dimensional Navier–Stokes
-equations: integrating by parts, `∫ ⟪(u · ∇) u, Δu⟫ = -∑ᵢ ∫ ⟪(u · ∇) ∂ᵢu, ∂ᵢu⟫ -
-∫ tr ((∇u)⋆ (∇u)²)`, where the first term vanishes because `u` is divergence-free and the second
-pointwise because `∇u` is a trace-free operator of a plane
-(`ContinuousLinearMap.trace_star_mul_mul_eq_zero`). Ladyzhenskaya's inequality puts `u` and `U`
-in `L⁴`, which makes every term integrable. -/
+This is the cancellation behind the $`H^1` energy identity of the two-dimensional Navier–Stokes
+equations: integrating by parts,
+$`\int \langle (u \cdot \nabla) u, \Delta u \rangle = -\sum_i \int \langle (u \cdot \nabla) \partial_i u, \partial_i u \rangle - \int \operatorname{tr}((\nabla u)^\star (\nabla u)^2)`,
+where the first term vanishes because {lean}`u` is divergence-free and the second pointwise because
+$`\nabla u` is a trace-free operator of a plane
+({name}`ContinuousLinearMap.trace_star_mul_mul_eq_zero`). Ladyzhenskaya's inequality puts {lean}`u`
+and {lean}`U` in $`L^4`, which makes every term integrable. -/
 theorem IsSolenoidalOn.integral_inner_apply_sum_apply_apply_eq_zero_of_finrank_eq_two
     (hdiv : IsSolenoidalOn volume ⊤ u) (hE : finrank ℝ E = 2) (hu : HasWeakFDerivOn volume ⊤ u U)
     (hU : HasWeakFDerivOn volume ⊤ U V) (hu2 : MemLp u 2) (hU2 : MemLp U 2) (hV2 : MemLp V 2)

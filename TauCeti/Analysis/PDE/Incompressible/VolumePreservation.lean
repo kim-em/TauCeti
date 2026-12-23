@@ -15,30 +15,34 @@ import TauCeti.Analysis.PDE.Incompressible.Convolution
 import TauCeti.Dynamics.Flow.LogLipschitz
 import TauCeti.Dynamics.Flow.Volume
 import TauCeti.MeasureTheory.Measure.UniformLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow of a solenoidal log-Lipschitz field preserves volume
 
-Let `v : ℝ → E → E` be a time-dependent field on a finite-dimensional inner product space which,
-on a time interval `[a, b]`, is continuous in time and log-Lipschitz in space, with a uniform
-constant. By `TauCeti.exists_isFlowOn_of_logLipschitzWith` it has a flow. If every `v s` is
-solenoidal, that is, has weak divergence zero, then the time maps of the flow preserve volume
-(`TauCeti.IsFlowOn.measurePreserving_of_isSolenoidalOn`). The field need not be differentiable,
-and the time maps need not be Lipschitz, so neither Liouville's formula nor a change of
-variables applies to them directly.
+Let $`v : \mathbb{R} \to E \to E` be a time-dependent field on a finite-dimensional inner product
+space which, on a time interval $`[a, b]`, is continuous in time and log-Lipschitz in space, with a
+uniform constant. By {name}`TauCeti.exists_isFlowOn_of_logLipschitzWith` it has a flow. If every
+$`v(s)` is solenoidal, that is, has weak divergence zero, then the time maps of the flow preserve
+volume ({forward}`TauCeti.IsFlowOn.measurePreserving_of_isSolenoidalOn`). The field need not be
+differentiable, and the time maps need not be Lipschitz, so neither Liouville's formula nor a change
+of variables applies to them directly.
 
 ## The argument
 
-The mollified fields `ρ ⋆ v s` are smooth in space, Lipschitz uniformly in `s`, and classically
-divergence-free, so their flows preserve volume (`TauCeti.IsFlowOn.measurePreserving`). Their
-Lipschitz constants may tend to infinity as the support of `ρ` shrinks, but the fields converge
-uniformly to `v`, hence their flows converge uniformly to the flow of `v`
-(`TauCeti.IsFlowOn.tendstoUniformlyOn_of_logLipschitzWith`). A uniform limit of measure preserving
-maps is measure preserving (`MeasureTheory.MeasurePreserving.of_tendstoUniformly`).
+The mollified fields $`\rho \star v(s)` are smooth in space, Lipschitz uniformly in $`s`, and
+classically divergence-free, so their flows preserve volume
+({name}`TauCeti.IsFlowOn.measurePreserving`). Their Lipschitz constants may tend to infinity as the
+support of $`\rho` shrinks, but the fields converge uniformly to $`v`, hence their flows converge
+uniformly to the flow of $`v` ({name}`TauCeti.IsFlowOn.tendstoUniformlyOn_of_logLipschitzWith`). A
+uniform limit of measure preserving maps is measure preserving
+({name}`MeasureTheory.MeasurePreserving.of_tendstoUniformly`).
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8, §8.2.
 * G. Crippa, G. Stefani, *An elementary proof of existence and uniqueness for the Euler flow in
   localized Yudovich spaces*, arXiv:2110.15648.
@@ -56,9 +60,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {v φ : ℝ → E → E} {a b t : ℝ}
 
-/-- **The flow of a solenoidal log-Lipschitz field preserves volume.** Let `v` be continuous in
-time and log-Lipschitz in space on `[a, b]`, with a uniform constant, and let `v s` have weak
-divergence zero for every `s ∈ [a, b]`. Then each time map on `[a, b]` of the flow of `v`
+/-- *The flow of a solenoidal log-Lipschitz field preserves volume.* Let {lean}`v` be continuous in
+time and log-Lipschitz in space on $`[a, b]`, with a uniform constant, and let $`v(s)` have weak
+divergence zero for every $`s \in [a, b]`. Then each time map on $`[a, b]` of the flow of {lean}`v`
 preserves every additive Haar measure. -/
 theorem IsFlowOn.measurePreserving_of_isSolenoidalOn (hφ : IsFlowOn v φ a b)
     (hcont : ∀ x, ContinuousOn (v · x) (Icc a b)) (hLL : ∀ s ∈ Icc a b, LogLipschitzWith C (v s))

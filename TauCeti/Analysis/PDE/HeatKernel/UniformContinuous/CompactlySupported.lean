@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Analysis.PDE.HeatKernel.UniformContinuous.Core
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactly supported functions and the heat generator on `BUC`
+# Compactly supported functions and the heat generator on $`\operatorname{BUC}`
 
-On the Banach space `BUC(E, F)` of bounded uniformly continuous functions on a finite-dimensional
-real inner product space `E`, the smooth compactly supported functions are separated from the core
-of smooth functions with bounded derivatives
-(`TauCeti.generator_heatSemigroupBUC_hasCore_smoothBoundedDerivativesSubmodule`) by the constants.
-Unlike the spaces `Lᵖ` for finite `p`, the space `BUC` contains the constants, on which the heat
-semigroup acts as the identity: a constant `c` lies in the domain of the generator with `Δ c = 0`
-(`TauCeti.mem_graph_generator_heatSemigroupBUC_of_eq_const`).
+On the Banach space $`\operatorname{BUC}(E, F)` of bounded uniformly continuous functions on a
+finite-dimensional real inner product space $`E`, the smooth compactly supported functions are
+separated from the core of smooth functions with bounded derivatives
+({name}`TauCeti.generator_heatSemigroupBUC_hasCore_smoothBoundedDerivativesSubmodule`) by the
+constants. Unlike the spaces $`L^p` for finite $`p`, the space $`\operatorname{BUC}` contains the
+constants, on which the heat semigroup acts as the identity: a constant $`c` lies in the domain of
+the generator with $`\Delta c = 0`
+({name}`TauCeti.mem_graph_generator_heatSemigroupBUC_of_eq_const`).
 
 The smooth compactly supported functions lie in the domain of the generator
-(`TauCeti.smoothCompactlySupportedSubmodule_le_domain_generator_heatSemigroupBUC`), but when `E` and
-`F` are nontrivial they are not dense in `BUC`
-(`BoundedContinuousFunction.not_dense_smoothCompactlySupportedSubmodule`) and they are not a core of
-the generator
-(`TauCeti.not_hasCore_generator_heatSemigroupBUC_smoothCompactlySupportedSubmodule`). More
+({forward}`TauCeti.smoothCompactlySupportedSubmodule_le_domain_generator_heatSemigroupBUC`), but
+when $`E` and $`F` are nontrivial they are not dense in $`\operatorname{BUC}`
+({name}`BoundedContinuousFunction.not_dense_smoothCompactlySupportedSubmodule`) and they are not a
+core of the generator
+({forward}`TauCeti.not_hasCore_generator_heatSemigroupBUC_smoothCompactlySupportedSubmodule`). More
 generally, no subspace of functions tending to zero at infinity is a core
-(`TauCeti.not_hasCore_generator_heatSemigroupBUC_of_forall_tendsto_cocompact`): the closure of the
-graph of the generator restricted to such a subspace consists of pairs whose first entry vanishes at
-infinity, and so it misses the pair `(c, 0)` of a nonzero constant `c`.
+({forward}`TauCeti.not_hasCore_generator_heatSemigroupBUC_of_forall_tendsto_cocompact`): the closure
+of the graph of the generator restricted to such a subspace consists of pairs whose first entry
+vanishes at infinity, and so it misses the pair $`(c, 0)` of a nonzero constant $`c`.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (the diffusion semigroup on bounded uniformly continuous functions).
 -/
 
@@ -49,7 +53,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- Smooth compactly supported functions lie in the domain of the heat generator on `BUC`. -/
+/-- Smooth compactly supported functions lie in the domain of the heat generator on
+$`\operatorname{BUC}`. -/
 theorem smoothCompactlySupportedSubmodule_le_domain_generator_heatSemigroupBUC :
     smoothCompactlySupportedSubmodule ℝ E F ≤
       (heatSemigroupBUC (E := E) (F := F)).generator.domain := fun _ hf => by
@@ -57,9 +62,10 @@ theorem smoothCompactlySupportedSubmodule_le_domain_generator_heatSemigroupBUC :
   exact (exists_generator_heatSemigroupBUC_eq_laplacian
     (smoothCompactlySupportedSubmodule_le_smoothBoundedDerivativesSubmodule ℝ E F hf)).choose
 
-/-- **Functions vanishing at infinity are not a core of the heat generator on `BUC`.** No subspace
-of bounded uniformly continuous functions that all tend to zero at infinity is a core: the
-closure of the graph of the restricted generator misses the pair `(c, 0)` of a nonzero constant. -/
+/-- *Functions vanishing at infinity are not a core of the heat generator on $`\operatorname{BUC}`.*
+No subspace of bounded uniformly continuous functions that all tend to zero at infinity is a core:
+the closure of the graph of the restricted generator misses the pair $`(c, 0)` of a nonzero
+constant. -/
 theorem not_hasCore_generator_heatSemigroupBUC_of_forall_tendsto_cocompact [Nontrivial E]
     [Nontrivial F] {S : Submodule ℝ (uniformContinuousSubmodule ℝ E F)}
     (hS : ∀ f ∈ S, Tendsto (f.val : E → F) (cocompact E) (𝓝 0)) :
@@ -81,9 +87,9 @@ theorem not_hasCore_generator_heatSemigroupBUC_of_forall_tendsto_cocompact [Nont
       exact (Submodule.mem_inf.1 y.property).1
   exact const_notMem_closure_of_forall_tendsto_cocompact (by simpa using hS) hc hf
 
-/-- **Smooth compactly supported functions are not a core of the heat generator on `BUC`**,
-although they lie in its domain
-(`TauCeti.smoothCompactlySupportedSubmodule_le_domain_generator_heatSemigroupBUC`). -/
+/-- *Smooth compactly supported functions are not a core of the heat generator on
+$`\operatorname{BUC}`*, although they lie in its domain
+({name}`TauCeti.smoothCompactlySupportedSubmodule_le_domain_generator_heatSemigroupBUC`). -/
 theorem not_hasCore_generator_heatSemigroupBUC_smoothCompactlySupportedSubmodule [Nontrivial E]
     [Nontrivial F] :
     ¬ (heatSemigroupBUC (E := E) (F := F)).generator.HasCore

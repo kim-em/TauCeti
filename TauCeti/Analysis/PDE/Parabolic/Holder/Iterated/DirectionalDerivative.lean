@@ -15,68 +15,77 @@ import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.CompLeft
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial differentiation in the parabolic Hölder scale
 
-For a direction `h ∈ E`, the spatial directional derivative `u ↦ ∂_h u = D_x u · h` maps the
-bounded parabolic Hölder space `C_{par,b}^{k+1+α}` on a nondegenerate closed slab `E × [a, b]`
-into `C_{par,b}^{k+α}` on the same slab, with `‖∂_h u‖ ≤ ‖h‖ ‖u‖`. In the parabolic scaling a
-spatial derivative has order one, so this is the step down by one order; a time derivative has
-order two.
+For a direction $`h \in E`, the spatial directional derivative
+$`u \mapsto \partial_h u = D_x u \cdot h` maps the bounded parabolic Hölder space
+$`C_{\mathrm{par},b}^{k+1+\alpha}` on a nondegenerate closed slab $`E \times [a, b]` into
+$`C_{\mathrm{par},b}^{k+\alpha}` on the same slab, with $`\|\partial_h u\| \le \|h\| \|u\|`. In the
+parabolic scaling a spatial derivative has order one, so this is the step down by one order; a time
+derivative has order two.
 
-The mixed derivative fields of `∂_h u` are those of `u` with one more spatial derivative, taken
-in the direction `h` in the last argument:
+The mixed derivative fields of $`\partial_h u` are those of $`u` with one more spatial derivative,
+taken in the direction $`h` in the last argument:
 
-`D_t^r D_x^m (∂_h u) (x, t) (h₁, …, h_m) = D_t^r D_x^(m+1) u (x, t) (h₁, …, h_m, h)`
+$`D_t^r D_x^m (\partial_h u)(x, t)(h_1, \ldots, h_m) = D_t^r D_x^{m+1} u(x, t)(h_1, \ldots, h_m, h)`
 
-(`TauCeti.ParabolicCkHolderSpace.mixedDerivL_spatialLineDerivL_apply`). The same holds for the
-top-order parabolic Hölder fields and for the uniform temporal Hölder slices one order below the
-top, and the value of `∂_h u` at `(x, t)` is the derivative of `u (·, t)` at `x` in the direction
-`h` (`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_slabMk`), that is, the spatial derivative
-`TauCeti.ParabolicCkHolderSpace.spatialFDerivL` applied to `h`
-(`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_apply_eq_spatialFDerivL`). Spatial
+({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_spatialLineDerivL_apply`). The same holds for
+the top-order parabolic Hölder fields and for the uniform temporal Hölder slices one order below the
+top, and the value of $`\partial_h u` at $`(x, t)` is the derivative of $`u (\cdot, t)` at $`x` in
+the direction $`h` ({forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_slabMk`), that is,
+the spatial derivative {name}`TauCeti.ParabolicCkHolderSpace.spatialFDerivL` applied to $`h`
+({forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_apply_eq_spatialFDerivL`). Spatial
 differentiation commutes with the time derivative
-(`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL`), and spatial derivatives in two
-directions commute (`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`).
+({forward}`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL`), and spatial derivatives in
+two directions commute ({forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`).
 
 In the higher-order Schauder theory spatial differentiation is how the order is lowered: the
-derivative `∂_i u` of a solution of a parabolic equation in a coordinate direction solves the
-differentiated equation, whose data are one order lower.
+derivative $`\partial_i u` of a solution of a parabolic equation in a coordinate direction solves
+the differentiated equation, whose data are one order lower.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.spatialLineDerivL`: the directional derivative
-  `∂_h : C_{par,b}^{k+1+α} →L[ℝ] C_{par,b}^{k+α}`.
-* `TauCeti.ParabolicCkHolderSpace.mixedDerivL_spatialLineDerivL`,
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_spatialLineDerivL` and
-  `TauCeti.ParabolicCkHolderSpace.timeSliceL_spatialLineDerivL`: its derivative fields, Hölder
-  fields and time slices, as compositions with
-  `ContinuousMultilinearMap.applyLastL`; their `_apply` forms evaluate them.
-* `TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_slabMk`: the values are directional
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL`: the directional derivative
+  $`\partial_h`, a continuous $`\mathbb{R}`-linear map from $`C_{\mathrm{par},b}^{k+1+\alpha}` to
+  $`C_{\mathrm{par},b}^{k+\alpha}`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_spatialLineDerivL`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_spatialLineDerivL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.timeSliceL_spatialLineDerivL`: its derivative fields,
+  Hölder fields and time slices, as compositions with {name}`ContinuousMultilinearMap.applyLastL`;
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_spatialLineDerivL_apply`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_spatialLineDerivL_apply` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.timeSliceL_spatialLineDerivL_apply` evaluate them.
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_slabMk`: the values are directional
   derivatives in space.
-* `TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_apply_eq_spatialFDerivL`: the values are those
-  of the spatial derivative applied to `h`.
-* `TauCeti.ParabolicCkHolderSpace.hasSpatialLineDerivAt` and
-  `TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_slabMk_eq_lineDeriv`: the time slices have
-  line derivative `∂_h u`.
-* `TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL`: `∂ₜ (∂_h u) = ∂_h (∂ₜu)`.
-* `TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`: `∂_h (∂_{h'} u) = ∂_{h'} (∂_h u)`.
-* `TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_add` and
-  `TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_smul`: linearity in the direction.
-* `TauCeti.ParabolicCkHolderSpace.norm_spatialLineDerivL_le`: the operator norm of `∂_h` is at
-  most `‖h‖`.
-* `TauCeti.ParabolicCkHolderSpace.spatialTraceL_spatialLineDerivL` and
-  `TauCeti.ParabolicCkHolderSpace.norm_spatialTraceL_spatialLineDerivL_le`: the spatial traces of
-  `∂_h u` are the derivatives in the direction `h` of the spatial traces of `u`.
-* `TauCeti.ParabolicCkHolderSpace.norm_spatialFDerivL_apply_le_sum`: on `ℝⁿ`, the spatial
-  gradient is bounded by the directional derivatives in the coordinate directions.
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_apply_eq_spatialFDerivL`: the values
+  are those of the spatial derivative applied to $`h`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.hasSpatialLineDerivAt` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_slabMk_eq_lineDeriv`: the time slices
+  have line derivative $`\partial_h u`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL`:
+  $`\partial_t (\partial_h u) = \partial_h (\partial_t u)`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`:
+  $`\partial_h (\partial_{h'} u) = \partial_{h'} (\partial_h u)`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_add` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_smul`: linearity in the direction.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_spatialLineDerivL_le`: the operator norm of
+  $`\partial_h` is at most $`\|h\|`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialTraceL_spatialLineDerivL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.norm_spatialTraceL_spatialLineDerivL_le`: the spatial
+  traces of $`\partial_h u` are the derivatives in the direction $`h` of the spatial traces of $`u`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_spatialFDerivL_apply_le_sum`: on $`\mathbb{R}^n`,
+  the spatial gradient is bounded by the directional derivatives in the coordinate directions.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Chapter 3 (parabolic Hölder spaces).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -92,8 +101,8 @@ open scoped ENNReal NNReal BoundedContinuousFunction
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- The fields of the directional derivative: the fields of `u` with one more spatial
-derivative, in the direction `h` in the last argument. -/
+/-- The fields of the directional derivative: the fields of $`u` with one more spatial
+derivative, in the direction {lean}`h` in the last argument. -/
 private def lineDerivField (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab) (r m : ℕ) :
     slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F) :=
   (applyLastL ℝ F m h).compLeftContinuousBounded _ (mixedDerivL r (m + 1) f)
@@ -200,9 +209,10 @@ private theorem lineDeriv_apply (h : E) (f : ParabolicCkHolderSpace (k + 1) α E
   rw [← mixedDerivL_zero_zero_apply (lineDeriv h f) p 0, mixedDerivL_lineDeriv,
     lineDerivField_apply, applyLastL_apply, hv]
 
-/-- **Spatial differentiation** in the direction `h`, `u ↦ ∂_h u = D_x u · h`, from
-`C_{par,b}^{k+1+α}` to `C_{par,b}^{k+α}` on the same closed slab. It lowers the parabolic order by
-one, and its operator norm is at most `‖h‖` (`norm_spatialLineDerivL_le`). -/
+/-- *Spatial differentiation* in the direction {lean}`h`, $`u \mapsto \partial_h u = D_x u \cdot h`,
+from $`C_{\mathrm{par},b}^{k+1+\alpha}` to $`C_{\mathrm{par},b}^{k+\alpha}` on the same closed slab.
+It lowers the parabolic order by one, and its operator norm is at most $`\|h\|`
+({forward}`norm_spatialLineDerivL_le`). -/
 def spatialLineDerivL (h : E) : ParabolicCkHolderSpace (k + 1) α E F hab →L[ℝ]
     ParabolicCkHolderSpace k α E F hab :=
   LinearMap.mkContinuous
@@ -219,31 +229,31 @@ private theorem spatialLineDerivL_eq_lineDeriv (h : E)
     (f : ParabolicCkHolderSpace (k + 1) α E F hab) : spatialLineDerivL h f = lineDeriv h f := by
   rw [spatialLineDerivL, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- The derivative fields of `∂_h u` are those of `u` with one more spatial derivative, composed
-with evaluation in the direction `h` in the last argument. -/
+/-- The derivative fields of $`\partial_h u` are those of $`u` with one more spatial derivative,
+composed with evaluation in the direction {lean}`h` in the last argument. -/
 theorem mixedDerivL_spatialLineDerivL (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab)
     (r m : ℕ) : mixedDerivL r m (spatialLineDerivL h f) =
       (applyLastL ℝ F m h).compLeftContinuousBounded _ (mixedDerivL r (m + 1) f) := by
   rw [spatialLineDerivL_eq_lineDeriv, mixedDerivL_lineDeriv]
   rfl
 
-/-- The top-order parabolic Hölder fields of `∂_h u` are those of `u` with one more spatial
-derivative, composed with evaluation in the direction `h` in the last argument. -/
+/-- The top-order parabolic Hölder fields of $`\partial_h u` are those of $`u` with one more spatial
+derivative, composed with evaluation in the direction {lean}`h` in the last argument. -/
 theorem mixedDerivHolderL_spatialLineDerivL (h : E)
     (f : ParabolicCkHolderSpace (k + 1) α E F hab) (r m : ℕ) :
     mixedDerivHolderL r m (spatialLineDerivL h f) =
       HolderSpace.compLeftL (applyLastL ℝ F m h) (mixedDerivHolderL r (m + 1) f) := by
   rw [spatialLineDerivL_eq_lineDeriv, mixedDerivHolderL_lineDeriv]
 
-/-- The uniformly Hölder time slices of `∂_h u` at `x` are those of `u` with one more spatial
-derivative, composed with evaluation in the direction `h` in the last argument. -/
+/-- The uniformly Hölder time slices of $`\partial_h u` at {lean}`x` are those of $`u` with one more
+spatial derivative, composed with evaluation in the direction {lean}`h` in the last argument. -/
 theorem timeSliceL_spatialLineDerivL (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab)
     (r m : ℕ) (x : E) : timeSliceL r m (spatialLineDerivL h f) x =
       HolderSpace.compLeftL (applyLastL ℝ F m h) (timeSliceL r (m + 1) f x) := by
   rw [spatialLineDerivL_eq_lineDeriv, timeSliceL_lineDeriv]
 
-/-- The derivative fields of `∂_h u` are those of `u` with one more spatial derivative, in the
-direction `h` in the last argument. -/
+/-- The derivative fields of $`\partial_h u` are those of $`u` with one more spatial derivative, in
+the direction {lean}`h` in the last argument. -/
 @[simp]
 theorem mixedDerivL_spatialLineDerivL_apply (h : E)
     (f : ParabolicCkHolderSpace (k + 1) α E F hab) (r m : ℕ) (p : slab (E := E) a b)
@@ -252,8 +262,8 @@ theorem mixedDerivL_spatialLineDerivL_apply (h : E)
   rw [mixedDerivL_spatialLineDerivL, ContinuousLinearMap.compLeftContinuousBounded_apply,
     applyLastL_apply]
 
-/-- The top-order parabolic Hölder fields of `∂_h u` are those of `u` with one more spatial
-derivative, in the direction `h` in the last argument. -/
+/-- The top-order parabolic Hölder fields of $`\partial_h u` are those of $`u` with one more spatial
+derivative, in the direction {lean}`h` in the last argument. -/
 @[simp]
 theorem mixedDerivHolderL_spatialLineDerivL_apply (h : E)
     (f : ParabolicCkHolderSpace (k + 1) α E F hab) (r m : ℕ) (p : slab (E := E) a b)
@@ -262,51 +272,51 @@ theorem mixedDerivHolderL_spatialLineDerivL_apply (h : E)
       mixedDerivHolderL r (m + 1) f p (Fin.snoc v h) := by
   rw [mixedDerivHolderL_spatialLineDerivL, HolderSpace.compLeftL_apply, applyLastL_apply]
 
-/-- The uniformly Hölder time slices of `∂_h u` are those of `u` with one more spatial
-derivative, in the direction `h` in the last argument. -/
+/-- The uniformly Hölder time slices of $`\partial_h u` are those of $`u` with one more spatial
+derivative, in the direction {lean}`h` in the last argument. -/
 @[simp]
 theorem timeSliceL_spatialLineDerivL_apply (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab)
     (r m : ℕ) (x : E) (t : Icc a b) (v : Fin m → E) :
     timeSliceL r m (spatialLineDerivL h f) x t v = timeSliceL r (m + 1) f x t (Fin.snoc v h) := by
   rw [timeSliceL_spatialLineDerivL, HolderSpace.compLeftL_apply, applyLastL_apply]
 
-/-- The value of `∂_h u` is the first spatial derivative field of `u` on the constant tuple
-`h`. -/
+/-- The value of $`\partial_h u` is the first spatial derivative field of $`u` on the constant tuple
+{lean}`h`. -/
 @[simp]
 theorem spatialLineDerivL_apply (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab)
     (p : slab (E := E) a b) : spatialLineDerivL h f p = mixedDerivL 0 1 f p (fun _ ↦ h) := by
   rw [spatialLineDerivL_eq_lineDeriv, lineDeriv_apply]
 
-/-- The value of `∂_h u` at `(x, t)` is the derivative of `u (·, t)` at `x` in the direction
-`h`. -/
+/-- The value of $`\partial_h u` at $`(x, t)` is the derivative of $`u (\cdot, t)` at {lean}`x` in
+the direction {lean}`h`. -/
 theorem spatialLineDerivL_slabMk (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab) (x : E)
     (t : Icc a b) :
     spatialLineDerivL h f (slabMk x t) = fderiv ℝ (fun y ↦ f (slabMk y t)) x h := by
   rw [spatialLineDerivL_apply, mixedDerivL_zero_slabMk f (by omega), iteratedFDeriv_one_apply]
 
-/-- The value of `∂_h u` is the spatial derivative of `u` applied to `h`. -/
+/-- The value of $`\partial_h u` is the spatial derivative of $`u` applied to {lean}`h`. -/
 theorem spatialLineDerivL_apply_eq_spatialFDerivL (h : E)
     (f : ParabolicCkHolderSpace (k + 1) α E F hab) (p : slab (E := E) a b) :
     spatialLineDerivL h f p = spatialFDerivL k α E F hab f p h := by
   obtain ⟨x, t, rfl⟩ : ∃ x t, slabMk x t = p := ⟨_, _, slabMk_space_slabTime p⟩
   rw [spatialLineDerivL_slabMk, spatialFDerivL_slabMk]
 
-/-- The time slices of `u` have line derivative `∂_h u` in the direction `h`. -/
+/-- The time slices of $`u` have line derivative $`\partial_h u` in the direction {lean}`h`. -/
 theorem hasSpatialLineDerivAt (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab)
     (t : Icc a b) (x : E) :
     HasLineDerivAt ℝ (fun y ↦ f (slabMk y t)) (spatialLineDerivL h f (slabMk x t)) x h := by
   rw [spatialLineDerivL_apply_eq_spatialFDerivL]
   exact (f.hasSpatialFDerivAt t x).hasLineDerivAt h
 
-/-- The value of `∂_h u` at `(x, t)` is the line derivative of `u (·, t)` at `x` in the
-direction `h`. -/
+/-- The value of $`\partial_h u` at $`(x, t)` is the line derivative of $`u (\cdot, t)` at {lean}`x`
+in the direction {lean}`h`. -/
 theorem spatialLineDerivL_slabMk_eq_lineDeriv (h : E)
     (f : ParabolicCkHolderSpace (k + 1) α E F hab) (x : E) (t : Icc a b) :
     spatialLineDerivL h f (slabMk x t) = lineDeriv ℝ (fun y ↦ f (slabMk y t)) x h :=
   (hasSpatialLineDerivAt h f t x).lineDeriv.symm
 
-/-- **Spatial and time derivatives commute**: `∂ₜ (∂_h u) = ∂_h (∂ₜu)` for
-`u ∈ C_{par,b}^{(k+3)+α}`. -/
+/-- *Spatial and time derivatives commute*: $`\partial_t (\partial_h u) = \partial_h (\partial_t u)`
+for $`u \in C_{\mathrm{par},b}^{(k+3)+\alpha}`. -/
 theorem timeDerivL_spatialLineDerivL (h : E) (u : ParabolicCkHolderSpace (k + 3) α E F hab) :
     timeDerivL k α E F hab (spatialLineDerivL h u) =
       spatialLineDerivL h (timeDerivL (k + 1) α E F hab u) := by
@@ -316,8 +326,9 @@ theorem timeDerivL_spatialLineDerivL (h : E) (u : ParabolicCkHolderSpace (k + 3)
     mixedDerivL_timeDerivL, mixedDerivL_spatialLineDerivL_apply,
     mixedDerivL_spatialLineDerivL_apply, mixedDerivL_timeDerivL]
 
-/-- **Spatial derivatives commute**: `∂_h (∂_{h'} u) = ∂_{h'} (∂_h u)` for
-`u ∈ C_{par,b}^{(k+2)+α}`, by the symmetry of the second derivative of the time slices. -/
+/-- *Spatial derivatives commute*: $`\partial_h (\partial_{h'} u) = \partial_{h'} (\partial_h u)`
+for $`u \in C_{\mathrm{par},b}^{(k+2)+\alpha}`, by the symmetry of the second derivative of the time
+slices. -/
 theorem spatialLineDerivL_comm (h h' : E) (u : ParabolicCkHolderSpace (k + 2) α E F hab) :
     spatialLineDerivL h (spatialLineDerivL h' u) =
       spatialLineDerivL h' (spatialLineDerivL h u) := by
@@ -350,20 +361,20 @@ theorem spatialLineDerivL_smul (c : ℝ) (h : E) :
   simp only [smul_apply, coe_smul, Pi.smul_apply, spatialLineDerivL_slabMk,
     map_smul]
 
-/-- Spatial differentiation in the direction `h` multiplies the parabolic Hölder norm by at most
-`‖h‖`. -/
+/-- Spatial differentiation in the direction {lean}`h` multiplies the parabolic Hölder norm by at
+most $`\|h\|`. -/
 theorem norm_spatialLineDerivL_apply_le (h : E) (f : ParabolicCkHolderSpace (k + 1) α E F hab) :
     ‖spatialLineDerivL h f‖ ≤ ‖h‖ * ‖f‖ := by
   rw [spatialLineDerivL_eq_lineDeriv]
   exact norm_lineDeriv_le h f
 
-/-- The operator norm of spatial differentiation in the direction `h` is at most `‖h‖`. -/
+/-- The operator norm of spatial differentiation in the direction {lean}`h` is at most $`\|h\|`. -/
 theorem norm_spatialLineDerivL_le (h : E) :
     ‖spatialLineDerivL (k := k) (α := α) (F := F) (hab := hab) h‖ ≤ ‖h‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg h) _
 
-/-- The spatial trace of `∂_h u` at a time `t` is the derivative of the spatial trace of `u` at
-`t` in the direction `h`. -/
+/-- The spatial trace of $`\partial_h u` at a time {lean}`t` is the derivative of the spatial trace
+of {lean}`u` at {lean}`t` in the direction {lean}`h`. -/
 @[simp]
 theorem spatialTraceL_spatialLineDerivL (h : E) (u : ParabolicCkHolderSpace (k + 1) α E F hab)
     (t : Icc a b) :
@@ -374,7 +385,7 @@ theorem spatialTraceL_spatialLineDerivL (h : E) (u : ParabolicCkHolderSpace (k +
       CkHolderSpace.compLeftL_apply, ContinuousLinearMap.apply_apply, CkHolderSpace.fderivL_apply,
       coe_spatialTraceL]
 
-/-- The spatial traces of `∂_h u` are bounded by `‖h‖` times those of `u`. -/
+/-- The spatial traces of $`\partial_h u` are bounded by $`\|h\|` times those of {lean}`u`. -/
 theorem norm_spatialTraceL_spatialLineDerivL_le (h : E)
     (u : ParabolicCkHolderSpace (k + 1) α E F hab) (t : Icc a b) :
     ‖spatialTraceL t (spatialLineDerivL h u)‖ ≤ ‖h‖ * ‖spatialTraceL t u‖ := by
@@ -387,8 +398,9 @@ theorem norm_spatialTraceL_spatialLineDerivL_le (h : E)
   exact (ContinuousLinearMap.le_of_opNorm_le _ CkHolderSpace.norm_fderivL_le_one _).trans
     (one_mul _).le
 
-/-- On `ℝⁿ = EuclideanSpace ℝ ι`, the spatial gradient of a scalar map is bounded by its
-directional derivatives in the coordinate directions: `‖D_x u‖ ≤ ∑ₗ ‖∂ₗ u‖`. -/
+/-- On $`\mathbb{R}^n` = {lean}`EuclideanSpace ℝ ι`, the spatial gradient of a scalar map is bounded
+by its directional derivatives in the coordinate directions:
+$`\|D_x u\| \le \sum_l \|\partial_l u\|`. -/
 theorem norm_spatialFDerivL_apply_le_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
     (u : ParabolicCkHolderSpace (k + 1) α (EuclideanSpace ℝ ι) ℝ hab) :
     ‖spatialFDerivL k α (EuclideanSpace ℝ ι) ℝ hab u‖ ≤

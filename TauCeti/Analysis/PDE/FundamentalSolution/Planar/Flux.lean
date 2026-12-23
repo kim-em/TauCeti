@@ -8,21 +8,25 @@ module
 public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Gradient
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flux of the planar Newtonian kernel
 
-This file computes the outward normal derivative of the planar Newtonian kernel on a circle.
-The resulting flux is `-1`, as required for the fundamental solution of the negative Laplacian.
-This calculation fixes the normalization of `planarNewtonianKernel` and is the boundary
-calculation needed for its later distributional identity `-Δ G = δ₀`.
+This file computes the outward normal derivative of the planar Newtonian kernel on a circle. The
+resulting flux is $`-1`, as required for the fundamental solution of the negative Laplacian. This
+calculation fixes the normalization of {forward_lean (ns := TauCeti)}`planarNewtonianKernel` and is
+the boundary calculation needed for its later distributional identity $`-\Delta G = \delta_0`.
 
 ## Main declarations
 
-* `TauCeti.fderiv_planarNewtonianKernel_self`: the radial derivative of the kernel.
-* `TauCeti.fderiv_planarNewtonianKernel_sub_circle_normal`: its outward normal derivative on a
-  circle centered at the pole.
-* `TauCeti.integral_fderiv_planarNewtonianKernel_sub_circle_normal`: the total circle flux is `-1`.
+* {forward}`TauCeti.fderiv_planarNewtonianKernel_self`: the radial derivative of the kernel.
+* {forward}`TauCeti.fderiv_planarNewtonianKernel_sub_circle_normal`: its outward normal derivative
+  on a circle centered at the pole.
+* {forward}`TauCeti.integral_fderiv_planarNewtonianKernel_sub_circle_normal`: the total circle flux
+  is $`-1`.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace TauCeti
 
 open scoped Interval
 
-/-- The derivative of the planar Newtonian kernel in the radial direction is `-(2π)⁻¹`. -/
+/-- The derivative of the planar Newtonian kernel in the radial direction is $`-(2\pi)^{-1}`. -/
 @[simp]
 theorem fderiv_planarNewtonianKernel_self {z : ℂ} (hz : z ≠ 0) :
     fderiv ℝ planarNewtonianKernel z z = -(2 * Real.pi)⁻¹ := by
@@ -41,7 +45,7 @@ theorem fderiv_planarNewtonianKernel_self {z : ℂ} (hz : z ≠ 0) :
   field_simp
 
 /-- The derivative of a translated planar Newtonian kernel in the radial direction from its pole
-is `-(2π)⁻¹`. -/
+is $`-(2\pi)^{-1}`. -/
 @[simp]
 theorem fderiv_planarNewtonianKernel_sub_self {z a : ℂ} (hza : z ≠ a) :
     fderiv ℝ (fun w ↦ planarNewtonianKernel (w - a)) z (z - a) =
@@ -49,8 +53,8 @@ theorem fderiv_planarNewtonianKernel_sub_self {z a : ℂ} (hza : z ≠ a) :
   rw [fderiv_comp_sub]
   exact fderiv_planarNewtonianKernel_self (sub_ne_zero.mpr hza)
 
-/-- On the circle of radius `r`, the outward normal derivative of the planar Newtonian kernel is
-`-(2πr)⁻¹`. -/
+/-- On the circle of radius {lean}`r`, the outward normal derivative of the planar Newtonian kernel
+is $`-(2\pi r)^{-1}`. -/
 @[simp]
 theorem fderiv_planarNewtonianKernel_sub_circle_normal {a : ℂ} {r θ : ℝ} (hr : 0 < r) :
     fderiv ℝ (fun w ↦ planarNewtonianKernel (w - a)) (circleMap a r θ)
@@ -64,8 +68,8 @@ theorem fderiv_planarNewtonianKernel_sub_circle_normal {a : ℂ} {r θ : ℝ} (h
   simp only [smul_eq_mul]
   field_simp
 
-/-- On the circle of radius `r` centered at the origin, the outward normal derivative of the
-planar Newtonian kernel is `-(2πr)⁻¹`. -/
+/-- On the circle of radius {lean}`r` centered at the origin, the outward normal derivative of the
+planar Newtonian kernel is $`-(2\pi r)^{-1}`. -/
 @[simp]
 theorem fderiv_planarNewtonianKernel_circle_normal {r θ : ℝ} (hr : 0 < r) :
     fderiv ℝ planarNewtonianKernel (circleMap 0 r θ)
@@ -90,7 +94,7 @@ theorem radius_mul_fderiv_planarNewtonianKernel_circle_normal {r θ : ℝ} (hr :
     radius_mul_fderiv_planarNewtonianKernel_sub_circle_normal (a := 0) (θ := θ) hr
 
 /-- The outward flux of the planar Newtonian kernel through any circle centered at its pole is
-`-1`. The factor `r` is the arclength Jacobian in the angular parametrization. -/
+$`-1`. The factor {lean}`r` is the arclength Jacobian in the angular parametrization. -/
 theorem integral_fderiv_planarNewtonianKernel_sub_circle_normal {a : ℂ} {r : ℝ} (hr : 0 < r) :
     r * ∫ θ : ℝ in 0..2 * Real.pi,
         fderiv ℝ (fun w ↦ planarNewtonianKernel (w - a)) (circleMap a r θ)
@@ -101,7 +105,7 @@ theorem integral_fderiv_planarNewtonianKernel_sub_circle_normal {a : ℂ} {r : �
   field_simp
 
 /-- The outward flux of the planar Newtonian kernel through any circle centered at the origin is
-`-1`. The factor `r` is the arclength Jacobian in the angular parametrization. -/
+$`-1`. The factor {lean}`r` is the arclength Jacobian in the angular parametrization. -/
 theorem integral_fderiv_planarNewtonianKernel_circle_normal {r : ℝ} (hr : 0 < r) :
     r * ∫ θ : ℝ in 0..2 * Real.pi,
         fderiv ℝ planarNewtonianKernel (circleMap 0 r θ)

@@ -9,61 +9,70 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Restriction
 import TauCeti.Analysis.PDE.HeatKernel.BoundedContinuous
 import TauCeti.Analysis.PDE.HeatKernel.TraceExamples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat flow of a Hölder datum at positive times
 
-Let `g` be a bounded continuous datum on a finite-dimensional real inner product space `E`, with
-values in a Banach space, bounded by `M` and `β`-Hölder with constant `H`, and let `0 ≤ α ≤ 1`.
-Its heat flow `u(t) = K_t ⋆ g` (`TauCeti.heatCauchyPotential`) lies in the order-two parabolic
-Hölder space `C_b^{2+α,1+α/2}` on every slab `E × [δ, T]` away from the initial time, with a norm
-bounded by explicit powers of `δ`.
+Let $`g` be a bounded continuous datum on a finite-dimensional real inner product space $`E`, with
+values in a Banach space, bounded by $`M` and $`\beta`-Hölder with constant $`H`, and let
+$`0 \le \alpha \le 1`. Its heat flow $`u(t) = K_t \star g` ({name}`TauCeti.heatCauchyPotential`)
+lies in the order-two parabolic Hölder space $`C_b^{2+\alpha,1+\alpha/2}` on every slab
+$`E \times [\delta, T]` away from the initial time, with a norm bounded by explicit powers of
+$`\delta`.
 
-* Each time slice `u(τ)`, `τ > 0`, lies in `C_b^{2,α}(E)` with
-  `‖u(τ)‖ ≤ M + C H (τ^((β - 1) / 2) + τ^((β - 2) / 2) + τ^((β - 2 - α) / 2))`
-  (`TauCeti.exists_ckHolderSpace_heatCauchyPotential`).
-* On the slab `E × [δ, T]`, `0 < δ < T`, the flow is an element `v` of `C_b^{2+α,1+α/2}` with
-  `‖v‖ ≤ C (M + H (δ^((β - 1) / 2) + δ^((β - 2) / 2) + δ^((β - 2 - α) / 2)))`, where `C` depends
-  only on `α`, `β` and the dimension (`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential`).
+* Each time slice $`u(\tau)`, $`\tau > 0`, lies in $`C_b^{2,\alpha}(E)` with
+  $`\|u(\tau)\| \le M + C H (\tau^{(\beta - 1) / 2} + \tau^{(\beta - 2) / 2} + \tau^{(\beta - 2 - \alpha) / 2})`
+  ({forward}`TauCeti.exists_ckHolderSpace_heatCauchyPotential`).
+* On the slab $`E \times [\delta, T]`, $`0 < \delta < T`, the flow is an element $`v` of
+  $`C_b^{2+\alpha,1+\alpha/2}` with
+  $`\|v\| \le C (M + H (\delta^{(\beta - 1) / 2} + \delta^{(\beta - 2) / 2} + \delta^{(\beta - 2 - \alpha) / 2}))`,
+  where $`C` depends only on $`\alpha`, $`\beta` and the dimension
+  ({forward}`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential`).
 
-For merely bounded data, `β = 0` and `H = 2 M`, the dominant power for small `δ` is
-`δ^(-(1 + α/2))`, matching the weight `δ^(1 + α/2)` of the positive-time Schauder estimate
-`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`.
-For a Lipschitz datum, `β = 1`, it is `δ^(-(1 + α) / 2)`.
+For merely bounded data, $`\beta = 0` and $`H = 2 M`, the dominant power for small $`\delta` is
+$`\delta^{-(1 + \alpha/2)}`, matching the weight $`\delta^{1 + \alpha/2}` of the positive-time
+Schauder estimate
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.PositiveTime.Basic")}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`.
+For a Lipschitz datum, $`\beta = 1`, it is $`\delta^{-(1 + \alpha) / 2}`.
 
-## The Lipschitz datum `min ‖x‖ 1`
+## The Lipschitz datum $`\min \|x\| 1`
 
-For `g(x) = min ‖x‖ 1`, which is `1`-Lipschitz and bounded by `1`, the restriction `v` of the flow
-to `E × [δ, T]` has `‖v‖ ≤ C δ^(-(1 + α) / 2)`
-(`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`), so the weighted norm
-`δ^(1 + α/2) ‖v‖` is at most `C √δ` and tends to `0`
-(`TauCeti.exists_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one_le`).
-On a nontrivial space these rates are attained: for small `δ` the parabolic Hölder seminorm
-of the Hessian is `[D²v]_{α,par} ≥ c δ^(-(1 + α) / 2)`
-(`TauCeti.exists_le_nnHolderNorm_spatialSecondFDerivL_heatCauchyPotential_min_norm_one`), since
-already the Hessian of the time slice `u(δ)` has no smaller Hölder constant
-(`TauCeti.exists_le_of_holderWith_iteratedFDeriv_two_heatCauchyPotential_min_norm_one`), and so
-`δ^(1 + α/2) ‖v‖ ≥ c √δ`
-(`TauCeti.exists_le_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`). The
-weight `δ^(1 + α/2)` therefore leaves exactly the factor `√δ` for this datum.
+For $`g(x) = \min \|x\| 1`, which is $`1`-Lipschitz and bounded by $`1`, the restriction $`v` of the
+flow to $`E \times [\delta, T]` has $`\|v\| \le C \delta^{-(1 + \alpha) / 2}`
+({forward}`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`), so the weighted
+norm $`\delta^{1 + \alpha/2} \|v\|` is at most $`C \sqrt{\delta}` and tends to $`0`
+({forward}`TauCeti.exists_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one_le`).
+On a nontrivial space these rates are attained: for small $`\delta` the parabolic Hölder seminorm of
+the Hessian is $`[D^2 v]_{\alpha,\mathrm{par}} \ge c \delta^{-(1 + \alpha) / 2}`
+({forward}`TauCeti.exists_le_nnHolderNorm_spatialSecondFDerivL_heatCauchyPotential_min_norm_one`),
+since already the Hessian of the time slice $`u(\delta)` has no smaller Hölder constant
+({name}`TauCeti.exists_le_of_holderWith_iteratedFDeriv_two_heatCauchyPotential_min_norm_one`), and
+so $`\delta^{1 + \alpha/2} \|v\| \ge c \sqrt{\delta}`
+({forward}`TauCeti.exists_le_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`).
+The weight $`\delta^{1 + \alpha/2}` therefore leaves exactly the factor $`\sqrt{\delta}` for this
+datum.
 
 ## The argument
 
-The derivative bounds at a fixed time are those of the heat kernel against the weight `‖z‖^β`
-(`TauCeti.exists_norm_iteratedFDeriv_heatCauchyPotential_le`), and interpolating the second and
-third derivatives at the parabolic scale `√τ` makes the Hessian `α`-Hölder
-(`TauCeti.exists_holderWith_iteratedFDeriv_two_heatCauchyPotential`). On the slab, by the semigroup
-law (`TauCeti.heatCauchyPotentialBCF_add`), the flow from `g` is the flow from the slice
-`u(δ / 2) ∈ C_b^{2,α}` started at time `δ / 2`. That is the Cauchy potential
-`TauCeti.heatCauchyPotentialL` of `u(δ / 2)` on `E × [δ / 2, T - δ / 2]`, moved forward in time by
-two time reversals (`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential_sub`), whose norm is
-at most `(1 + dim E) (1 + M_α) ‖u(δ / 2)‖`.
+The derivative bounds at a fixed time are those of the heat kernel against the weight
+$`\|z\|^{\beta}` ({name}`TauCeti.exists_norm_iteratedFDeriv_heatCauchyPotential_le`), and
+interpolating the second and third derivatives at the parabolic scale $`\sqrt{\tau}` makes the
+Hessian $`\alpha`-Hölder ({name}`TauCeti.exists_holderWith_iteratedFDeriv_two_heatCauchyPotential`).
+On the slab, by the semigroup law ({name}`TauCeti.heatCauchyPotentialBCF_add`), the flow from $`g`
+is the flow from the slice $`u(\delta / 2) \in C_b^{2,\alpha}` started at time $`\delta / 2`. That
+is the Cauchy potential {name}`TauCeti.heatCauchyPotentialL` of $`u(\delta / 2)` on
+$`E \times [\delta / 2, T - \delta / 2]`, moved forward in time by two time reversals
+({forward}`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential_sub`), whose norm is at most
+$`(1 + \dim E) (1 + M_{\alpha}) \|u(\delta / 2)\|`.
 
 ## References
 
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser,
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser,
   1995, Chapter 3 (the heat semigroup in spaces of bounded Hölder functions).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964, Chapter 1.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964, Chapter 1.
 -/
 
 public section
@@ -78,13 +87,13 @@ open scoped NNReal ContDiff Convolution BoundedContinuousFunction
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-! ### The time slices in `C_b^{2,α}` -/
+/-! ### The time slices in $`C_b^{2,\alpha}` -/
 
-/-- **The heat flow of a Hölder datum lies in `C_b^{2,α}` at positive times.** For a bounded
-`β`-Hölder datum `g` with constants `M` and `H`, and `α ≤ 1`, the time slice `u(τ) = K_τ ⋆ g` at
-`τ > 0` is an element of `C_b^{2,α}(E)` with
-`‖u(τ)‖_{C^{2,α}} ≤ M + C H (τ^((β - 1) / 2) + τ^((β - 2) / 2) + τ^((β - 2 - α) / 2))`,
-with `C` depending only on `α`, `β` and the dimension. -/
+/-- *The heat flow of a Hölder datum lies in $`C_b^{2,\alpha}` at positive times.* For a bounded
+{lean}`β`-Hölder datum $`g` with constants $`M` and $`H`, and $`\alpha \le 1`, the time slice
+$`u(\tau) = K_\tau \star g` at $`\tau > 0` is an element of $`C_b^{2,\alpha}(E)` with
+$`\|u(\tau)\|_{C^{2,\alpha}} \le M + C H (\tau^{(\beta - 1) / 2} + \tau^{(\beta - 2) / 2} + \tau^{(\beta - 2 - \alpha) / 2})`,
+with {name}`C` depending only on {lean}`α`, {lean}`β` and the dimension. -/
 theorem exists_ckHolderSpace_heatCauchyPotential (α β : ℝ≥0) (hα : α ≤ 1) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ y, ‖g y‖ ≤ M) → HolderWith H β g →
       ∀ {τ : ℝ}, 0 < τ → ∃ G : CkHolderSpace 2 α E F, ⇑G = heatCauchyPotential g τ ∧
@@ -143,11 +152,13 @@ theorem exists_ckHolderSpace_heatCauchyPotential (α β : ℝ≥0) (hα : α ≤
 
 /-! ### The heat flow on a slab away from the initial time -/
 
-/-- **The Cauchy potential started at time `s`.** For `G ∈ C_b^{2,α}(E)` and `s ≤ δ < T`, the
-map `(x, t) ↦ (K_{t - s} ⋆ G)(x)` on the slab `E × [δ, T]` is an element `v` of
-`C_b^{2+α,1+α/2}(E × [δ, T])` with `‖v‖ ≤ (1 + dim E) (1 + M_α) ‖G‖`, where
-`M_α = ∫ ‖y‖^α K_1(y) dy` is `TauCeti.heatKernelMoment`. It is the Cauchy potential
-`TauCeti.heatCauchyPotentialL` on `E × [δ - s, T - s]`, moved forward in time by `s`. -/
+/-- *The Cauchy potential started at time {lean}`s`.* For $`G \in C_b^{2,\alpha}(E)` and
+$`s \le \delta < T`, the map $`(x, t) \mapsto (K_{t - s} \star G)(x)` on the slab
+$`E \times [\delta, T]` is an element $`v` of $`C_b^{2+\alpha,1+\alpha/2}(E \times [\delta, T])`
+with $`\|v\| \le (1 + \dim E) (1 + M_{\alpha}) \|G\|`, where
+$`M_\alpha = \int \|y\|^\alpha K_1(y) \, dy` is {name}`TauCeti.heatKernelMoment`. It is the Cauchy
+potential {name}`TauCeti.heatCauchyPotentialL` on $`E \times [\delta - s, T - s]`, moved forward in
+time by {lean}`s`. -/
 theorem exists_parabolicC2HolderSpace_heatCauchyPotential_sub {α : ℝ≥0}
     (G : CkHolderSpace 2 α E F) {s δ T : ℝ} (hsδ : s ≤ δ) (hδT : δ < T) :
     ∃ v : ParabolicC2HolderSpace α E F hδT,
@@ -172,14 +183,14 @@ theorem exists_parabolicC2HolderSpace_heatCauchyPotential_sub {α : ℝ≥0}
     convert (heatCauchyPotentialL hab ha).le_of_opNorm_le
       (norm_heatCauchyPotentialL_le hab ha) G using 1
 
-/-- **The heat flow of a Hölder datum on `E × [δ, T]`.** For a bounded continuous `β`-Hölder datum
-`g` with constants `M` and `H`, `α ≤ 1` and `0 < δ < T`, the heat flow `u(t) = K_t ⋆ g` restricted
-to the slab `E × [δ, T]` is an element `v` of the order-two parabolic Hölder space
-`C_b^{2+α,1+α/2}(E × [δ, T])` with
+/-- *The heat flow of a Hölder datum on $`E \times [\delta, T]`.* For a bounded continuous
+{lean}`β`-Hölder datum $`g` with constants $`M` and $`H`, $`\alpha \le 1` and $`0 < \delta < T`, the
+heat flow $`u(t) = K_t \star g` restricted to the slab $`E \times [\delta, T]` is an element $`v` of
+the order-two parabolic Hölder space $`C_b^{2+\alpha,1+\alpha/2}(E \times [\delta, T])` with
 
-`‖v‖ ≤ C (M + H (δ^((β - 1) / 2) + δ^((β - 2) / 2) + δ^((β - 2 - α) / 2)))`,
+$`\|v\| \le C (M + H (\delta^{(\beta - 1) / 2} + \delta^{(\beta - 2) / 2} + \delta^{(\beta - 2 - \alpha) / 2}))`,
 
-with `C` depending only on `α`, `β` and the dimension, not on `T`. -/
+with {name}`C` depending only on {lean}`α`, {lean}`β` and the dimension, not on $`T`. -/
 theorem exists_parabolicC2HolderSpace_heatCauchyPotential [CompleteSpace F] (α β : ℝ≥0)
     (hα : α ≤ 1) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, Continuous g → (∀ y, ‖g y‖ ≤ M) →
@@ -233,14 +244,15 @@ theorem exists_parabolicC2HolderSpace_heatCauchyPotential [CompleteSpace F] (α 
         le_add_of_nonneg_right (by positivity)
       _ = K * (1 + C₀ * c) * (M + H * S) := by ring
 
-/-! ### The Lipschitz datum `min ‖x‖ 1` -/
+/-! ### The Lipschitz datum $`\min \|x\| 1` -/
 
 section MinNormOne
 
-/-- **The heat flow of `min ‖x‖ 1` on `E × [δ, T]`.** For `α ≤ 1` and a horizon `T`, there is a
-constant `C` such that for every `0 < δ < T` the heat flow `u(t) = K_t ⋆ min ‖·‖ 1` restricted to
-`E × [δ, T]` is an element `v` of `C_b^{2+α,1+α/2}(E × [δ, T])` with
-`‖v‖ ≤ C δ^(-(1 + α) / 2)`. -/
+/-- *The heat flow of $`\min \|x\| 1` on $`E \times [\delta, T]`.* For $`\alpha \le 1` and a horizon
+{lean}`T`, there is a constant {name}`C` such that for every $`0 < \delta < T` the heat flow
+$`u(t) = K_t \star \min \|\cdot\| 1` restricted to $`E \times [\delta, T]` is an element $`v` of
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [\delta, T])` with $`\|v\| \le C \delta^{-(1 + \alpha) / 2}`.
+-/
 theorem exists_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one (α : ℝ≥0) (hα : α ≤ 1)
     (T : ℝ) :
     ∃ C ≥ 0, ∀ {δ : ℝ} (_ : 0 < δ) (hδT : δ < T), ∃ v : ParabolicC2HolderSpace α E ℝ hδT,
@@ -274,9 +286,10 @@ theorem exists_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one (α : ℝ
         gcongr
     _ = C₀ * (2 * |T| ^ ((1 + (α : ℝ)) / 2) + |T| ^ ((α : ℝ) / 2) + 1) * D := by ring
 
-/-- **The weighted norm of the heat flow of `min ‖x‖ 1` vanishes as `δ → 0`.** With the weight
-`δ^(1 + α/2)` of the positive-time Schauder estimate, the restriction `v` of the heat flow of
-`min ‖x‖ 1` to `E × [δ, T]` satisfies `δ^(1 + α/2) ‖v‖ ≤ C √δ` for `0 < δ < T`. -/
+/-- *The weighted norm of the heat flow of $`\min \|x\| 1` vanishes as $`\delta \to 0`.* With the
+weight $`\delta^{1 + \alpha/2}` of the positive-time Schauder estimate, the restriction $`v` of the
+heat flow of $`\min \|x\| 1` to $`E \times [\delta, T]` satisfies
+$`\delta^{1 + \alpha/2} \|v\| \le C \sqrt{\delta}` for $`0 < \delta < T`. -/
 theorem exists_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one_le
     (α : ℝ≥0) (hα : α ≤ 1) (T : ℝ) :
     ∃ C ≥ 0, ∀ {δ : ℝ} (_ : 0 < δ) (hδT : δ < T), ∃ v : ParabolicC2HolderSpace α E ℝ hδT,
@@ -294,13 +307,14 @@ theorem exists_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm
     _ = C * √δ := by
         rw [← Real.rpow_add hδ, Real.sqrt_eq_rpow]; ring_nf
 
-/-- **The Hessian seminorm of the heat flow of `min ‖x‖ 1` on `E × [δ, T]` is at least of order
-`δ^(-(1 + α)/2)`.** On a nontrivial space, for small `δ > 0` and every `T > δ`, the restriction `v`
-of the heat flow of `min ‖x‖ 1` to `E × [δ, T]` has parabolic `α`-Hölder seminorm of its spatial
-Hessian `[D²v]_{α,par} ≥ c δ^(-(1 + α)/2)`. Together with
-`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`, which bounds the whole
-norm `‖v‖` by `C δ^(-(1 + α)/2)`, for `α ≤ 1` this seminorm is of order exactly
-`δ^(-(1 + α)/2)`. -/
+/-- *The Hessian seminorm of the heat flow of $`\min \|x\| 1` on $`E \times [\delta, T]` is at least
+of order $`\delta^{-(1 + \alpha)/2}`.* On a nontrivial space, for small $`\delta > 0` and every
+$`T > \delta`, the restriction $`v` of the heat flow of $`\min \|x\| 1` to $`E \times [\delta, T]`
+has parabolic {lean}`α`-Hölder seminorm of its spatial Hessian
+$`[D^2 v]_{\alpha,\mathrm{par}} \ge c \delta^{-(1 + \alpha)/2}`. Together with
+{name}`TauCeti.exists_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one`, which bounds the
+whole norm $`\|v\|` by $`C \delta^{-(1 + \alpha)/2}`, for $`\alpha \le 1` this seminorm is of order
+exactly $`\delta^{-(1 + \alpha)/2}`. -/
 theorem exists_le_nnHolderNorm_spatialSecondFDerivL_heatCauchyPotential_min_norm_one
     [Nontrivial E] (α : ℝ≥0) :
     ∃ c > 0, ∃ δ₀ > 0, ∀ {δ T : ℝ}, 0 < δ → δ ≤ δ₀ → ∀ (hδT : δ < T)
@@ -318,11 +332,12 @@ theorem exists_le_nnHolderNorm_spatialSecondFDerivL_heatCauchyPotential_min_norm
     funext fun x ↦ by rw [hv, time_slabMk, space_slabMk]
   simpa only [hslice] using v.holderWith_iteratedFDeriv_two_spatialSlice t
 
-/-- **The weighted norm of the heat flow of `min ‖x‖ 1` is at least of order `√δ`.** On a
-nontrivial space, for small `δ > 0` and every `T > δ`, the restriction `v` of the heat flow of
-`min ‖x‖ 1` to `E × [δ, T]` satisfies `δ^(1 + α/2) ‖v‖ ≥ c √δ`. Together with
-`TauCeti.exists_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one_le`, for
-`α ≤ 1` the weighted norm is bounded above and below by multiples of `√δ`. -/
+/-- *The weighted norm of the heat flow of $`\min \|x\| 1` is at least of order $`\sqrt{\delta}`.*
+On a nontrivial space, for small $`\delta > 0` and every $`T > \delta`, the restriction $`v` of the
+heat flow of $`\min \|x\| 1` to $`E \times [\delta, T]` satisfies
+$`\delta^{1 + \alpha/2} \|v\| \ge c \sqrt{\delta}`. Together with
+{name}`TauCeti.exists_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one_le`, for
+$`\alpha \le 1` the weighted norm is bounded above and below by multiples of $`\sqrt{\delta}`. -/
 theorem exists_le_rpow_mul_norm_parabolicC2HolderSpace_heatCauchyPotential_min_norm_one
     [Nontrivial E] (α : ℝ≥0) :
     ∃ c > 0, ∃ δ₀ > 0, ∀ {δ T : ℝ}, 0 < δ → δ ≤ δ₀ → ∀ (hδT : δ < T)

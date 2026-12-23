@@ -6,31 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Differentiation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant maps in the parabolic Hölder spaces of every order
 
-A constant map `(x, t) ↦ c` on a slab `E × [a, b]` lies in the bounded parabolic Hölder space
-`C_{par,b}^{k+α}` of every order `k` (`TauCeti.ParabolicCkHolderSpace.const`): its field
-`D_t^0 D_x^0` is `c` and all its other mixed derivatives vanish. Its norm is at most `2 ‖c‖`
-(`TauCeti.ParabolicCkHolderSpace.norm_const_le`): for `k ≤ 1` the norm counts the supremum of the
-value once as a bounded field and once more in a Hölder norm, and for `k ≥ 2` it is `‖c‖`.
+A constant map $`(x, t) \mapsto c` on a slab $`E \times [a, b]` lies in the bounded parabolic Hölder
+space $`C_{\mathrm{par},b}^{k+\alpha}` of every order $`k`
+({forward}`TauCeti.ParabolicCkHolderSpace.const`): its field $`D_t^0 D_x^0` is $`c` and all its
+other mixed derivatives vanish. Its norm is at most $`2 \|c\|`
+({forward}`TauCeti.ParabolicCkHolderSpace.norm_const_le`): for $`k \le 1` the norm counts the
+supremum of the value once as a bounded field and once more in a Hölder norm, and for $`k \ge 2` it
+is $`\|c\|`.
 
-Constant maps are the coefficients of constant-coefficient operators. For instance the heat
-operator `∂ₜ - Δ` is the parabolic operator whose second-order coefficient is the constant trace
-functional on Hessians, as for the constant maps `TauCeti.HolderSpace.const` of order zero and
-`TauCeti.ParabolicC2HolderSpace.const` of order two.
+Constant maps are the coefficients of constant-coefficient operators. For instance the heat operator
+$`\partial_t - \Delta` is the parabolic operator whose second-order coefficient is the constant
+trace functional on Hessians, as for the constant maps {name}`TauCeti.HolderSpace.const` of order
+zero and {name}`TauCeti.ParabolicC2HolderSpace.const` of order two.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.const`: the constant map `c` as an element of `C_{par,b}^{k+α}`.
-* `TauCeti.ParabolicCkHolderSpace.const_apply`,
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivL_zero_zero_const_apply`,
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivL_succ_const` and
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivL_const_succ`: its values and its fields.
-* `TauCeti.ParabolicCkHolderSpace.timeDerivL_const` and
-  `TauCeti.ParabolicCkHolderSpace.spatialFDerivL_const`: its derivatives vanish.
-* `TauCeti.ParabolicCkHolderSpace.norm_const_le`: the bound `‖const c‖ ≤ 2 ‖c‖`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.const`: the constant map $`c` as an element of
+  $`C_{\mathrm{par},b}^{k+\alpha}`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.const_apply`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_zero_zero_const_apply`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_succ_const` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_const_succ`: its values and its fields.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeDerivL_const` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.spatialFDerivL_const`: its derivatives vanish.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_const_le`: the bound
+  $`\|\operatorname{const}(c)\| \le 2 \|c\|`.
 -/
 
 public section
@@ -47,8 +54,8 @@ namespace ParabolicCkHolderSpace
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- The fields of a constant map `c`: the constant `c`, read as a `0`-multilinear map, at the pair
-`(0, 0)`, and zero at every other pair. -/
+/-- The fields of a constant map {lean}`c`: the constant {lean}`c`, read as a $`0`-multilinear map,
+at the pair $`(0, 0)`, and zero at every other pair. -/
 private def constField (c : F) : ℕ → ∀ m : ℕ, slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F)
   | 0, 0 => BoundedContinuousFunction.const _ ((continuousMultilinearCurryFin0 ℝ E F).symm c)
   | 0, _ + 1 => 0
@@ -83,8 +90,8 @@ private theorem holderWith_zero_constField (c : F) (r m : ℕ) {X : Type*} [Pseu
     HolderWith 0 β fun x ↦ constField c r m (g x) :=
   holderWith_zero_iff.2 fun _ _ ↦ constField_apply_eq c r m _ _
 
-/-- **Constant maps** belong to the bounded parabolic Hölder space of every order: the map
-`(x, t) ↦ c` has the field `D_t^0 D_x^0 = c` and all other fields zero. -/
+/-- *Constant maps* belong to the bounded parabolic Hölder space of every order: the map
+$`(x, t) \mapsto c` has the field $`D_t^0 D_x^0 = c` and all other fields zero. -/
 def const (c : F) : ParabolicCkHolderSpace k α E F hab :=
   mk (constField c)
     (fun r m _ t x ↦ by
@@ -114,7 +121,7 @@ theorem const_apply (c : F) (p : slab (E := E) a b) :
   rw [const, mk_apply, constField_zero_zero_apply]
   simp
 
-/-- The field `D_t^0 D_x^0` of a constant map is the constant, read as a `0`-multilinear map. -/
+/-- The field $`D_t^0 D_x^0` of a constant map is the constant, read as a $`0`-multilinear map. -/
 @[simp]
 theorem mixedDerivL_zero_zero_const_apply (c : F) (p : slab (E := E) a b) :
     mixedDerivL 0 0 (const c : ParabolicCkHolderSpace k α E F hab) p =
@@ -151,10 +158,10 @@ theorem spatialFDerivL_const (c : F) :
   ext p
   simp [spatialFDerivL_apply, mixedDerivL_const_succ c 0 0]
 
-/-- A constant map has norm at most twice the norm of its value, uniformly in `k`. The factor `2`
-is needed only for `k ≤ 1`, where the norm counts the supremum of the value once as a bounded field
-and once more in a Hölder norm (of the field itself for `k = 0`, of its time slices for `k = 1`).
-For `k ≥ 2` the value enters only as a bounded field, and the norm is `‖c‖`. -/
+/-- A constant map has norm at most twice the norm of its value, uniformly in {lean}`k`. The factor
+$`2` is needed only for $`k \le 1`, where the norm counts the supremum of the value once as a
+bounded field and once more in a Hölder norm (of the field itself for $`k = 0`, of its time slices
+for $`k = 1`). For $`k \ge 2` the value enters only as a bounded field, and the norm is $`\|c\|`. -/
 theorem norm_const_le (c : F) : ‖(const c : ParabolicCkHolderSpace k α E F hab)‖ ≤ 2 * ‖c‖ := by
   have hfield (p : ℕ × ℕ) (hp : p ∈ parabolicDerivPairs k) :
       mixedDerivL p.1 p.2 (const c : ParabolicCkHolderSpace k α E F hab) =

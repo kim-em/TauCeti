@@ -9,42 +9,49 @@ public import TauCeti.Analysis.PDE.Incompressible.LinearStokes.Convolution
 public import TauCeti.Analysis.Sobolev.BesselPotential.Energy.Basic
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Hˢ` energy estimate for the linear Stokes system
+# The $`H^s` energy estimate for the linear Stokes system
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure, `ν > 0`, and let
-`u` be a weak solution on `(a, b)` of the linear Stokes system `∂ₜu - νΔu + ∇p = div F` with a
-matrix force `F ∈ L²(a, b; L²)` and continuous representative `w` in `L²_σ(E)`. For every real
-`s` and `t ∈ [a, b]`,
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure, $`\nu > 0`, and let
+$`u` be a weak solution on $`(a, b)` of the linear Stokes system
+$`\partial_t u - \nu \Delta u + \nabla p = \operatorname{div} F` with a matrix force
+$`F \in L^2(a, b; L^2)` and continuous representative $`w` in $`L^2_{\sigma}(E)`. For every real
+$`s` and $`t \in [a, b]`,
 
-`‖w(t)‖²_{Hˢ} + ν ∫ₐᵗ ∑ᵢ ‖∂ᵢ u‖²_{Hˢ} ≤ ‖w(a)‖²_{Hˢ} + ν⁻¹ ∫ₐᵗ ∑ᵢ ‖F bᵢ‖²_{Hˢ}`
+$`\|w(t)\|^2_{H^s} + \nu \int_a^t \sum_i \|\partial_i u\|^2_{H^s} \le \|w(a)\|^2_{H^s} + \nu^{-1} \int_a^t \sum_i \|F b_i\|^2_{H^s}`
 
-(`TauCeti.IsLinearStokesSolution.besselEnergy_add_mul_lintegral_le`), with the `Hˢ` energies
-`TauCeti.besselEnergy` and an orthonormal basis `(bᵢ)` of `E`. The quantities are extended reals,
-so the estimate says in particular that `w(t) ∈ Hˢ` and `∇u ∈ L²(a, b; Hˢ)` when `w(a) ∈ Hˢ` and
-`F ∈ L²(a, b; Hˢ)`. Since `∑ᵢ ‖∂ᵢ u‖²_{Hˢ}` is `(2π)²` times `‖u‖²_{H^{s+1}} - ‖u‖²_{Hˢ}`
-(`TauCeti.besselEnergy_add_one`), this is the gain of one derivative of the parabolic system.
+({forward}`TauCeti.IsLinearStokesSolution.besselEnergy_add_mul_lintegral_le`), with the $`H^s`
+energies {name}`TauCeti.besselEnergy` and an orthonormal basis $`(b_i)` of $`E`. The quantities are
+extended reals, so the estimate says in particular that $`w(t) \in H^s` and
+$`\nabla u \in L^2(a, b; H^s)` when $`w(a) \in H^s` and $`F \in L^2(a, b; H^s)`. Since
+$`\sum_i \|\partial_i u\|^2_{H^s}` is $`(2\pi)^2` times $`\|u\|^2_{H^{s+1}} - \|u\|^2_{H^s}`
+({name}`TauCeti.besselEnergy_add_one`), this is the gain of one derivative of the parabolic system.
 
 ## The argument
 
-The weak formulation gives energy equalities only in `L²`. Convolution with an even integrable
-kernel `k` maps weak solutions to weak solutions (`TauCeti.IsLinearStokesSolution.convolution`), so
-the energy equality for `k ⋆ u` and Young's inequality
-`2 |⟪k ⋆ F, ∇(k ⋆ u)⟫| ≤ ν ‖∇(k ⋆ u)‖² + ν⁻¹ ‖k ⋆ F‖²` give
+The weak formulation gives energy equalities only in $`L^2`. Convolution with an even integrable
+kernel $`k` maps weak solutions to weak solutions
+({name}`TauCeti.IsLinearStokesSolution.convolution`), so the energy equality for $`k \star u` and
+Young's inequality
+$`2 |\langle k \star F, \nabla(k \star u)\rangle| \le \nu \|\nabla(k \star u)\|^2 + \nu^{-1} \|k \star F\|^2`
+give
 
-`‖k ⋆ w(t)‖² + ν ∫ₐᵗ ‖∇(k ⋆ u)‖² ≤ ‖k ⋆ w(a)‖² + ν⁻¹ ∫ₐᵗ ‖k ⋆ F‖²`
+$`\|k \star w(t)\|^2 + \nu \int_a^t \|\nabla(k \star u)\|^2 \le \|k \star w(a)\|^2 + \nu^{-1} \int_a^t \|k \star F\|^2`
 
-(`TauCeti.IsLinearStokesSolution.norm_sq_convolutionLp_add_integral_le`). For the smoothed Bessel
-kernels `kₙ` of `TauCeti.Analysis.Sobolev.BesselPotential.Energy.Basic` every term is finite, the
-right side is at most the right side of the `Hˢ` estimate, and the left side increases with `n` to
-the left side of the `Hˢ` estimate, by monotone convergence.
+({forward}`TauCeti.IsLinearStokesSolution.norm_sq_convolutionLp_add_integral_le`). For the smoothed
+Bessel kernels $`k_n` of {module}`TauCeti.Analysis.Sobolev.BesselPotential.Energy.Basic` every term
+is finite, the right side is at most the right side of the $`H^s` estimate, and the left side
+increases with $`n` to the left side of the $`H^s` estimate, by monotone convergence.
 
 ## References
 
 * J. Bedrossian and V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
-  Mathematical Society, 2022, Theorems 2.1 and 3.2, for `Hˢ` energy estimates.
+  Mathematical Society, 2022, Theorems 2.1 and 3.2, for $`H^s` energy estimates.
 -/
 
 public section
@@ -66,7 +73,9 @@ variable {ν a b : ℝ} {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
 /-- The force term of the energy equality, bounded by Young's inequality and integrated over
-`(a, t)`: `2 ∫ₐᵗ ⟨div F, u⟩ ≤ ν ∫ₐᵗ ‖∇u‖² + ν⁻¹ ∫ₐᵗ ∑ᵢ ‖F bᵢ‖²`. -/
+$`(a, t)`:
+$`2 \int_a^t \langle \operatorname{div} F, u\rangle \le \nu \int_a^t \|\nabla u\|^2 + \nu^{-1} \int_a^t \sum_i \|F b_i\|^2`.
+-/
 private theorem IsLinearStokesSolution.two_mul_integral_divergenceL_le
     (h : IsLinearStokesSolution ν 0 F a b u) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
     (hν : 0 < ν) (bE : OrthonormalBasis ι ℝ E) {t : ℝ} (ht : t ∈ Icc a b) :
@@ -93,11 +102,12 @@ private theorem IsLinearStokesSolution.two_mul_integral_divergenceL_le
     ((hII hD).const_mul ν) ((hII hCs).const_mul ν⁻¹), intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul] at hm
 
-/-- **The energy inequality after convolution.** Let `ν > 0` and let `u` be a weak solution of the
-linear Stokes system on `(a, b)` with no force `f`, the matrix force `F ∈ L²` and continuous
-representative `w`. For every even integrable kernel `k`, every orthonormal basis `(bᵢ)` of `E`
-and every `t ∈ [a, b]`,
-`‖k ⋆ w(t)‖² + ν ∫ₐᵗ ∑ᵢ ‖k ⋆ ∂ᵢ u‖² ≤ ‖k ⋆ w(a)‖² + ν⁻¹ ∫ₐᵗ ∑ᵢ ‖k ⋆ F bᵢ‖²`. -/
+/-- *The energy inequality after convolution.* Let $`\nu > 0` and let {lean}`u` be a weak solution
+of the linear Stokes system on $`(a, b)` with no force $`f`, the matrix force $`F \in L^2` and
+continuous representative {lean}`w`. For every even integrable kernel {lean}`k`, every orthonormal
+basis $`(b_i)` of {lean}`E` and every $`t \in [a, b]`,
+$`\|k \star w(t)\|^2 + \nu \int_a^t \sum_i \|k \star \partial_i u\|^2 \le \|k \star w(a)\|^2 + \nu^{-1} \int_a^t \sum_i \|k \star F b_i\|^2`.
+-/
 theorem IsLinearStokesSolution.norm_sq_convolutionLp_add_integral_le
     (h : IsLinearStokesSolution ν 0 F a b u) (hν : 0 < ν)
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
@@ -156,7 +166,7 @@ theorem IsLinearStokesSolution.norm_sq_convolutionLp_add_integral_le
 
 /-! ### The limit along the smoothed Bessel kernels -/
 
-/-- The convolved columns of an `L²`-in-time matrix field have integrable squared norms. -/
+/-- The convolved columns of an $`L^2`-in-time matrix field have integrable squared norms. -/
 private theorem integrableOn_sum_norm_sq_convolutionLp (bE : OrthonormalBasis ι ℝ E)
     {G : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)} (hG : MemLp G 2 (volume.restrict (Ioo a b)))
     (k : E → ℝ) :
@@ -197,12 +207,12 @@ private theorem lintegral_sum_besselEnergy_eq_iSup (bE : OrthonormalBasis ι ℝ
       (Ioo_subset_Ioo_right ht.2)).aemeasurable.ennreal_ofReal.congr
       (ae_of_all _ fun r ↦ ENNReal.ofReal_sum_of_nonneg fun i _ ↦ by positivity)
 
-/-- **The `Hˢ` energy estimate for the linear Stokes system.** Let `ν > 0` and let `u` be a weak
-solution of the linear Stokes system on `(a, b)` with no force `f`, the matrix force `F ∈ L²` and
-continuous representative `w`. For every real `s`, every orthonormal basis `(bᵢ)` of `E` and every
-`t ∈ [a, b]`,
-`‖w(t)‖²_{Hˢ} + ν ∫ₐᵗ ∑ᵢ ‖∂ᵢ u‖²_{Hˢ} ≤ ‖w(a)‖²_{Hˢ} + ν⁻¹ ∫ₐᵗ ∑ᵢ ‖F bᵢ‖²_{Hˢ}`
-in `[0, ∞]`, with `∂ᵢ u = (∇u) bᵢ`. -/
+/-- *The $`H^s` energy estimate for the linear Stokes system.* Let $`\nu > 0` and let {lean}`u` be a
+weak solution of the linear Stokes system on $`(a, b)` with no force $`f`, the matrix force
+$`F \in L^2` and continuous representative {lean}`w`. For every real {lean}`s`, every orthonormal
+basis $`(b_i)` of {lean}`E` and every $`t \in [a, b]`,
+$`\|w(t)\|^2_{H^s} + \nu \int_a^t \sum_i \|\partial_i u\|^2_{H^s} \le \|w(a)\|^2_{H^s} + \nu^{-1} \int_a^t \sum_i \|F b_i\|^2_{H^s}`
+in $`[0, \infty]`, with $`\partial_i u = (\nabla u) b_i`. -/
 theorem IsLinearStokesSolution.besselEnergy_add_mul_lintegral_le
     (h : IsLinearStokesSolution ν 0 F a b u) (hν : 0 < ν)
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))

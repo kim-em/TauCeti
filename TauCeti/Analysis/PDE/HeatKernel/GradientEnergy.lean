@@ -11,37 +11,44 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 import TauCeti.Analysis.PDE.HeatKernel.HomogeneousSobolev
 import TauCeti.Analysis.PDE.HeatKernel.Smoothing
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient of the heat flow of real functions
 
-At a positive time `t` the heat flow `e^{tΔ} f` of a function `f ∈ Lᵖ(E; F)`, `1 ≤ p < ∞`, has a
-weak gradient in `Lᵖ`. This file records that fact for values in a Banach space, and for `p = 2`
-and values in a real Hilbert space it proves two quantitative statements with explicit constants,
-using the Fourier transform. Here `‖∇u‖₂` is the `L²` norm of the pointwise
-Hilbert–Schmidt norm of a weak derivative `∇u` on the whole space. It does not depend on the choice
-of the weak derivative, which is unique almost everywhere.
+At a positive time $`t` the heat flow $`e^{t\Delta} f` of a function $`f \in L^p(E; F)`,
+$`1 \le p < \infty`, has a weak gradient in $`L^p`. This file records that fact for values in a
+Banach space, and for $`p = 2` and values in a real Hilbert space it proves two quantitative
+statements with explicit constants, using the Fourier transform. Here $`\|\nabla u\|_2` is the
+$`L^2` norm of the pointwise Hilbert–Schmidt norm of a weak derivative $`\nabla u` on the whole
+space. It does not depend on the choice of the weak derivative, which is unique almost everywhere.
 
-* The smoothing estimate `‖∇e^{tΔ} f‖₂ ≤ (2et)^{-1/2} ‖f‖₂` for `t > 0`. The constant is the
-  maximum of `ρ exp(-tρ²)` over `ρ ≥ 0` (`TauCeti.isGreatest_rpow_mul_exp_neg_mul_sq`).
-* The energy identity `∫₀^∞ ‖∇e^{νtΔ} f‖₂² dt = ‖f‖₂² / (2ν)` for `ν > 0`, in dimension at least
-  one. On the Fourier side it is `∫₀^∞ 4π²‖ξ‖² exp(-8π²ν‖ξ‖²t) dt = 1/(2ν)` for `ξ ≠ 0`.
+* The smoothing estimate $`\|\nabla e^{t\Delta} f\|_2 \le (2et)^{-1/2} \|f\|_2` for $`t > 0`. The
+  constant is the maximum of $`\rho \exp(-t\rho^2)` over $`\rho \ge 0`
+  ({name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.RpowMul")}`TauCeti.isGreatest_rpow_mul_exp_neg_mul_sq`).
+* The energy identity $`\int_0^\infty \|\nabla e^{\nu t\Delta} f\|_2^2 \, dt = \|f\|_2^2 / (2\nu)`
+  for $`\nu > 0`, in dimension at least one. On the Fourier side it is
+  $`\int_0^\infty 4\pi^2\|\xi\|^2 \exp(-8\pi^2\nu\|\xi\|^2 t) \, dt = 1/(2\nu)` for $`\xi \ne 0`.
 
 Both follow from the corresponding statements for functions with values in a complex Hilbert space,
-in terms of the homogeneous Sobolev seminorms `|f|_{\dot H^0}` and `|f|_{\dot H^1}`, applied to the
-complexification of `f`. With `F = E` they apply to velocity fields.
+in terms of the homogeneous Sobolev seminorms $`|f|_{\dot H^0}` and $`|f|_{\dot H^1}`, applied to
+the complexification of $`f`. With $`F = E` they apply to velocity fields.
 
 ## Main declarations
 
-* `TauCeti.exists_hasWeakFDerivOn_heatSemigroup`: the weak gradient of `e^{tΔ} f`, in `Lᵖ`.
-* `TauCeti.eLpNorm_hilbertSchmidtNorm_le_of_hasWeakFDerivOn_heatSemigroup`: the smoothing estimate.
-* `TauCeti.lintegral_eLpNorm_hilbertSchmidtNorm_sq_eq_of_hasWeakFDerivOn_heatSemigroup`: the energy
-  identity.
+* {forward}`TauCeti.exists_hasWeakFDerivOn_heatSemigroup`: the weak gradient of $`e^{t\Delta} f`, in
+  $`L^p`.
+* {forward}`TauCeti.eLpNorm_hilbertSchmidtNorm_le_of_hasWeakFDerivOn_heatSemigroup`: the smoothing
+  estimate.
+* {forward}`TauCeti.lintegral_eLpNorm_hilbertSchmidtNorm_sq_eq_of_hasWeakFDerivOn_heatSemigroup`:
+  the energy identity.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.3 (the heat equation).
-* T. Tao, *254A, Notes 1: Local well-posedness of the Navier–Stokes equations*, 2018 (the energy
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.3 (the heat equation).
+* T. Tao, _254A, Notes 1: Local well-posedness of the Navier–Stokes equations_, 2018 (the energy
   estimates for the heat equation).
 -/
 
@@ -57,8 +64,9 @@ open scoped ENNReal NNReal
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]
 
-/-- **The weak gradient of the heat flow.** At a positive time `t`, the heat flow `e^{tΔ} f` of
-`f ∈ Lᵖ(E; F)`, `1 ≤ p < ∞`, has a weak derivative in `Lᵖ` on the whole space. -/
+/-- *The weak gradient of the heat flow.* At a positive time {lean}`t`, the heat flow
+$`e^{t\Delta} f` of $`f \in L^p(E; F)`, $`1 \le p < \infty`, has a weak derivative in $`L^p` on the
+whole space. -/
 theorem exists_hasWeakFDerivOn_heatSemigroup [NormedSpace ℝ F] [CompleteSpace F] {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {t : ℝ≥0} (ht : t ≠ 0) (f : Lp F p (volume : Measure E)) :
     ∃ D : E → E →L[ℝ] F, MemLp D p volume ∧
@@ -79,9 +87,10 @@ theorem exists_hasWeakFDerivOn_heatSemigroup [NormedSpace ℝ F] [CompleteSpace 
 
 variable [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- For a weak derivative `D` of the heat flow `e^{tΔ} f` of `f ∈ L²(E; F)` at a positive time, the
-`L²` norm of `x ↦ ‖D x‖_HS` is the seminorm `|e^{tΔ} f_ℂ|_{\dot H^1}`, where `f_ℂ` is the
-complexification of `f`. -/
+/-- For a weak derivative {lean}`D` of the heat flow $`e^{t\Delta} f` of $`f \in L^2(E; F)` at a
+positive time, the $`L^2` norm of $`x \mapsto \|D(x)\|_{\mathrm{HS}}` is the seminorm
+$`|e^{t\Delta} f_{\mathbb{C}}|_{\dot H^1}`, where $`f_{\mathbb{C}}` is the complexification of
+{lean}`f`. -/
 private theorem eHomogeneousSobolevNorm_heatSemigroup_one_eq {t : ℝ≥0} (ht : t ≠ 0)
     {f : Lp F 2 (volume : Measure E)} {D : E → E →L[ℝ] F}
     (hD : HasWeakFDerivOn volume ⊤ (heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f) D) :
@@ -97,9 +106,10 @@ private theorem eHomogeneousSobolevNorm_heatSemigroup_one_eq {t : ℝ≥0} (ht :
     LinearIsometry.coe_toContinuousLinearMap] at h
   rw [h]
 
-/-- **The gradient estimate for the heat flow on `L²`.** For `t > 0` and `f ∈ L²(E; F)`, with `F` a
-real Hilbert space, every weak derivative `∇e^{tΔ} f` of the heat flow
-satisfies `‖∇e^{tΔ} f‖₂ ≤ (2et)^{-1/2} ‖f‖₂`, with the pointwise Hilbert–Schmidt norm. -/
+/-- *The gradient estimate for the heat flow on $`L^2`.* For $`t > 0` and $`f \in L^2(E; F)`, with
+{lean}`F` a real Hilbert space, every weak derivative $`\nabla e^{t\Delta} f` of the heat flow
+satisfies $`\|\nabla e^{t\Delta} f\|_2 \le (2et)^{-1/2} \|f\|_2`, with the pointwise Hilbert–Schmidt
+norm. -/
 theorem eLpNorm_hilbertSchmidtNorm_le_of_hasWeakFDerivOn_heatSemigroup {t : ℝ≥0} (ht : t ≠ 0)
     {f : Lp F 2 (volume : Measure E)} {D : E → E →L[ℝ] F}
     (hD : HasWeakFDerivOn volume ⊤ (heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f) D) :
@@ -112,10 +122,11 @@ theorem eLpNorm_hilbertSchmidtNorm_le_of_hasWeakFDerivOn_heatSemigroup {t : ℝ�
     ← rpow_neg (by positivity)] at h
   exact h
 
-/-- **The energy identity of the heat flow on `L²`.** Let `ν > 0` and `f ∈ L²(E; F)`, with `F` a
-real Hilbert space and `E` of dimension at least one. If `D t` is a weak derivative of `e^{νtΔ} f`
-for every `t > 0`, then `∫₀^∞ ‖D t‖₂² dt = ‖f‖₂² / (2ν)`, with the pointwise Hilbert–Schmidt
-norm. -/
+/-- *The energy identity of the heat flow on $`L^2`.* Let $`\nu > 0` and $`f \in L^2(E; F)`, with
+{lean}`F` a real Hilbert space and {lean}`E` of dimension at least one. If $`D(t)` is a weak
+derivative of $`e^{\nu t\Delta} f` for every $`t > 0`, then
+$`\int_0^\infty \|D(t)\|_2^2 \, dt = \|f\|_2^2 / (2\nu)`, with the pointwise Hilbert–Schmidt norm.
+-/
 theorem lintegral_eLpNorm_hilbertSchmidtNorm_sq_eq_of_hasWeakFDerivOn_heatSemigroup [Nontrivial E]
     {ν : ℝ} (hν : 0 < ν) {f : Lp F 2 (volume : Measure E)} {D : ℝ → E → E →L[ℝ] F}
     (hD : ∀ t, 0 < t → HasWeakFDerivOn volume ⊤

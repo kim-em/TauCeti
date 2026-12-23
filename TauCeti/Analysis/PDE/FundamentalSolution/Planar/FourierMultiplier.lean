@@ -8,56 +8,66 @@ module
 public import TauCeti.Analysis.PDE.FundamentalSolution.FourierMultiplier
 public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Potential
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives of the planar Newtonian potential as Riesz transforms
 
-For `φ : ℂ → F` smooth with compact support, the planar Newtonian potential
-`u = G ⋆ φ`, `G z = -(2π)⁻¹ log ‖z‖` (`TauCeti.planarNewtonianKernel`), solves `-Δu = φ`. This file
-shows that its second derivatives are compositions of Riesz transforms of `φ`:
+For $`\varphi : \mathbb{C} \to F` smooth with compact support, the planar Newtonian potential
+$`u = G \star \varphi`, $`G z = -(2\pi)^{-1} \log \|z\|` ({name}`TauCeti.planarNewtonianKernel`),
+solves $`-\Delta u = \varphi`. This file shows that its second derivatives are compositions of Riesz
+transforms of $`\varphi`:
 
-`D²u(v, w) = R_v R_w φ` almost everywhere
-(`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel`).
+$`D^2u(v, w) = R_v R_w \varphi` almost everywhere
+({forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel`).
 
-This is the planar case of the identity `∂ᵢ∂ⱼ(Φ ⋆ φ) = RᵢRⱼ φ` for the fundamental solution `Φ` of
-`-Δ`; for `n = 1` and `n ≥ 3` it is
-`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel`. On the Fourier side both
-sides have symbol `-⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` times that of `φ`, but in the plane the potential does
-not decay: it grows like `G z • ∫ φ`
-(`TauCeti.tendsto_planarNewtonianKernel_convolution_sub_cocompact`). The identity holds because
-this growth is slow enough for
-`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_of_laplacian_eq_neg`, which asks in dimension two
-for `u z / ‖z‖ → 0` and `Du z → 0` at infinity:
+This is the planar case of the identity
+$`\partial_i \partial_j (\Phi \star \varphi) = R_i R_j \varphi` for the fundamental solution $`\Phi`
+of $`-\Delta`; for $`n = 1` and $`n \ge 3` it is
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.FourierMultiplier")}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel`.
+On the Fourier side both sides have symbol
+$`-\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` times that of $`\varphi`, but in the
+plane the potential does not decay: it grows like $`G(z) \cdot \int \varphi`
+({name}`TauCeti.tendsto_planarNewtonianKernel_convolution_sub_cocompact`). The identity holds
+because this growth is slow enough for
+{name}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_of_laplacian_eq_neg`, which asks in
+dimension two for $`u z / \|z\| \to 0` and $`Du(z) \to 0` at infinity:
 
-* `‖u z‖ ≤ ‖u z - G z • ∫ φ‖ + (2π)⁻¹ |log ‖z‖| ‖∫ φ‖`, and `log ‖z‖ / ‖z‖ → 0`;
-* `Du = G ⋆ Dφ`, and `Dφ` has integral zero, so `Du z = (G ⋆ Dφ) z - G z • ∫ Dφ → 0`
-  (`TauCeti.tendsto_fderiv_planarNewtonianKernel_convolution_cocompact`).
+* $`\|u(z)\| \le \|u(z) - G(z) \cdot \int \varphi\| + (2\pi)^{-1} |\log \|z\|| \, \|\int \varphi\|`,
+  and $`\log \|z\| / \|z\| \to 0`;
+* $`Du = G \star D\varphi`, and $`D\varphi` has integral zero, so
+  $`Du(z) = (G \star D\varphi)(z) - G(z) \cdot \int D\varphi \to 0`
+  ({name}`TauCeti.tendsto_fderiv_planarNewtonianKernel_convolution_cocompact`).
 
-The identity holds on every two-dimensional real inner product space `E`, such as
-`EuclideanSpace ℝ (Fin 2)`, and not only on `ℂ`. For a linear isometry `e : E ≃ ℂ` the Newtonian
-potential on `E` is `u = (G ∘ e) ⋆ φ`, with kernel `(G ∘ e) x = -(2π)⁻¹ log ‖x‖`; it is the planar
-potential of `φ ∘ e⁻¹` read in the coordinates `e`
-(`TauCeti.planarNewtonianKernel_comp_convolution`), so it has the same growth at infinity, and
-`D²u(v, w) = R_v R_w φ` on `E`
-(`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel_comp`). In the form
-`T_{m_{v,w}} φ = -D²u(v, w)` for the Hessian multiplier with symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` this is
-`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_planarNewtonianKernel_comp`.
+The identity holds on every two-dimensional real inner product space $`E`, such as
+{lean}`EuclideanSpace ℝ (Fin 2)`, and not only on $`\mathbb{C}`. For a linear isometry
+$`e : E \simeq \mathbb{C}` the Newtonian potential on $`E` is $`u = (G \circ e) \star \varphi`, with
+kernel $`(G \circ e) x = -(2\pi)^{-1} \log \|x\|`; it is the planar potential of
+$`\varphi \circ e^{-1}` read in the coordinates $`e`
+({name}`TauCeti.planarNewtonianKernel_comp_convolution`), so it has the same growth at infinity, and
+$`D^2u(v, w) = R_v R_w \varphi` on $`E`
+({forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel_comp`). In the
+form $`T_{m_{v,w}} \varphi = -D^2u(v, w)` for the Hessian multiplier with symbol
+$`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` this is
+{forward}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_planarNewtonianKernel_comp`.
 
 ## Main declarations
 
-* `TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel_comp`:
-  `D²((G ∘ e) ⋆ φ)(v, w) = R_v R_w φ` on a two-dimensional space `E`, for a linear isometry
-  `e : E ≃ ℂ`.
-* `TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_planarNewtonianKernel_comp`:
-  `T_{m_{v,w}} φ = -D²((G ∘ e) ⋆ φ)(v, w)`.
-* `TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel`:
-  `D²(G ⋆ φ)(v, w) = R_v R_w φ` on `ℂ`.
+* {forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel_comp`:
+  $`D^2((G \circ e) \star \varphi)(v, w) = R_v R_w \varphi` on a two-dimensional space $`E`, for a
+  linear isometry $`e : E \simeq \mathbb{C}`.
+* {forward}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_planarNewtonianKernel_comp`:
+  $`T_{m_{v,w}} \varphi = -D^2((G \circ e) \star \varphi)(v, w)`.
+* {forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel`:
+  $`D^2(G \star \varphi)(v, w) = R_v R_w \varphi` on $`\mathbb{C}`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.4.
 -/
 
@@ -72,8 +82,9 @@ open scoped Convolution ContDiff Laplacian
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {φ : ℂ → F}
 
-/-- The planar Newtonian potential grows sublinearly: `‖G ⋆ φ‖ / ‖z‖ → 0` at infinity, because
-it differs from `G z • ∫ φ` by a function tending to zero and `log ‖z‖ / ‖z‖ → 0`. -/
+/-- The planar Newtonian potential grows sublinearly: $`\|G \star \varphi\| / \|z\| \to 0` at
+infinity, because it differs from $`G(z) \cdot \int \varphi` by a function tending to zero and
+$`\log \|z\| / \|z\| \to 0`. -/
 private theorem tendsto_rpow_mul_norm_planarNewtonianKernel_convolution
     (hc : HasCompactSupport φ) :
     Tendsto (fun z => ‖z‖ ^ ((finrank ℝ ℂ : ℝ) / 2 - 2) * ‖(planarNewtonianKernel ⋆ φ) z‖)
@@ -114,8 +125,9 @@ section LinearIsometryEquiv
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (e : E ≃ₗᵢ[ℝ] ℂ) {g : E → F}
 
-/-- On a two-dimensional space identified with `ℂ` by `e`, the potential `(G ∘ e) ⋆ g` grows
-sublinearly, since it is the planar potential of `g ∘ e⁻¹` read in the coordinates `e`. -/
+/-- On a two-dimensional space identified with $`\mathbb{C}` by {lean}`e`, the potential
+$`(G \circ e) \star g` grows sublinearly, since it is the planar potential of $`g \circ e^{-1}` read
+in the coordinates {lean}`e`. -/
 private theorem tendsto_rpow_mul_norm_planarNewtonianKernel_comp_convolution
     (hc : HasCompactSupport g) :
     Tendsto (fun x => ‖x‖ ^ ((finrank ℝ E : ℝ) / 2 - 2) * ‖((planarNewtonianKernel ∘ e) ⋆ g) x‖)
@@ -126,8 +138,8 @@ private theorem tendsto_rpow_mul_norm_planarNewtonianKernel_comp_convolution
     fun x => ?_
   simp
 
-/-- On a two-dimensional space identified with `ℂ` by `e`, the derivative of the potential
-`(G ∘ e) ⋆ g` tends to zero at infinity. -/
+/-- On a two-dimensional space identified with $`\mathbb{C}` by {lean}`e`, the derivative of the
+potential $`(G \circ e) \star g` tends to zero at infinity. -/
 private theorem tendsto_norm_fderiv_planarNewtonianKernel_comp_convolution
     (hg : ContDiff ℝ 1 g) (hc : HasCompactSupport g) :
     Tendsto (fun x => ‖x‖ ^ ((finrank ℝ E : ℝ) / 2 - 1) *
@@ -144,11 +156,13 @@ private theorem tendsto_norm_fderiv_planarNewtonianKernel_comp_convolution
 
 variable [CompleteSpace F]
 
-/-- **The Hessian multiplier on the planar Newtonian potential.** On a real inner product space
-`E` identified with `ℂ` by a linear isometry `e`, such as `EuclideanSpace ℝ (Fin 2)`, let `φ` be
-smooth with compact support. The Fourier multiplier `T_{m_{v,w}}` with symbol
-`⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` sends `φ` to `-D²u(v, w)` almost everywhere, where `u = (G ∘ e) ⋆ φ` is the
-Newtonian potential with kernel `(G ∘ e) x = -(2π)⁻¹ log ‖x‖`, the solution of `-Δu = φ`. -/
+/-- *The Hessian multiplier on the planar Newtonian potential.* On a real inner product space
+{lean}`E` identified with $`\mathbb{C}` by a linear isometry {lean}`e`, such as
+{lean}`EuclideanSpace ℝ (Fin 2)`, let $`\varphi` be smooth with compact support. The Fourier
+multiplier $`T_{m_{v,w}}` with symbol $`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2`
+sends $`\varphi` to $`-D^2u(v, w)` almost everywhere, where $`u = (G \circ e) \star \varphi` is the
+Newtonian potential with kernel $`(G \circ e) x = -(2\pi)^{-1} \log \|x\|`, the solution of
+$`-\Delta u = \varphi`. -/
 theorem coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_planarNewtonianKernel_comp
     (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) (v w : E) :
     Lp.fourierMultiplierCLM F (hessianSymbolLp v w)
@@ -160,14 +174,16 @@ theorem coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_planarNewtonianKernel_co
     (tendsto_rpow_mul_norm_planarNewtonianKernel_comp_convolution e hc)
     (tendsto_norm_fderiv_planarNewtonianKernel_comp_convolution e (hg.of_le (by simp)) hc) v w
 
-/-- **Second derivatives of the planar Newtonian potential are Riesz transforms**, on every real
-inner product space `E` identified with `ℂ` by a linear isometry `e`, such as
-`EuclideanSpace ℝ (Fin 2)`. For `φ` smooth with compact support on `E`, the Newtonian potential
-`u = (G ∘ e) ⋆ φ`, with kernel `(G ∘ e) x = -(2π)⁻¹ log ‖x‖`, has second derivatives
+/-- *Second derivatives of the planar Newtonian potential are Riesz transforms*, on every real inner
+product space {lean}`E` identified with $`\mathbb{C}` by a linear isometry {lean}`e`, such as
+{lean}`EuclideanSpace ℝ (Fin 2)`. For $`\varphi` smooth with compact support on {lean}`E`, the
+Newtonian potential $`u = (G \circ e) \star \varphi`, with kernel
+$`(G \circ e) x = -(2\pi)^{-1} \log \|x\|`, has second derivatives
 
-`D²u(v, w) = R_v R_w φ`
+$`D^2u(v, w) = R_v R_w \varphi`
 
-almost everywhere, where `R_v` is the Riesz transform with symbol `-i ⟪ξ, v⟫ / ‖ξ‖`. -/
+almost everywhere, where $`R_v` is the Riesz transform with symbol
+$`-i \langle \xi, v \rangle / \|\xi\|`. -/
 theorem coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel_comp
     (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) (v w : E) :
     rieszTransform F v (rieszTransform F w
@@ -183,13 +199,15 @@ end LinearIsometryEquiv
 
 variable [CompleteSpace F]
 
-/-- **Second derivatives of the planar Newtonian potential are Riesz transforms.** For `φ`
-smooth with compact support on `ℂ`, the Newtonian potential `u = G ⋆ φ`, the solution of
-`-Δu = φ` with the logarithmic kernel `G z = -(2π)⁻¹ log ‖z‖`, has second derivatives
+/-- *Second derivatives of the planar Newtonian potential are Riesz transforms.* For {lean}`φ`
+smooth with compact support on $`\mathbb{C}`, the Newtonian potential $`u = G \star \varphi`, the
+solution of $`-\Delta u = \varphi` with the logarithmic kernel $`G z = -(2\pi)^{-1} \log \|z\|`, has
+second derivatives
 
-`D²u(v, w) = R_v R_w φ`
+$`D^2u(v, w) = R_v R_w \varphi`
 
-almost everywhere, where `R_v` is the Riesz transform with symbol `-i ⟪ξ, v⟫ / ‖ξ‖`. -/
+almost everywhere, where $`R_v` is the Riesz transform with symbol
+$`-i \langle \xi, v \rangle / \|\xi\|`. -/
 theorem coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel (hφ : ContDiff ℝ ∞ φ)
     (hc : HasCompactSupport φ) (v w : ℂ) :
     rieszTransform F v (rieszTransform F w

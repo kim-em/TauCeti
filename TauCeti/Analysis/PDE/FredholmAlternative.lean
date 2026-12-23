@@ -35,22 +35,24 @@ perturbation is the scalar mass shift.  This is the standard reduction of a Går
 coercive form by adding a sufficiently large constant.
 
 More generally, drop coercivity and let the energy form satisfy *Gårding's inequality*
-$`C_0\|w\|^2_{H^1} \le B(w, w) + \beta\|w\|^2_{L^2}` on $`H^1_0(\Omega)`, with $`C_0 > 0` and no sign condition on
-$`\beta`. Then for every $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem
+$`C_0\|w\|^2_{H^1} \le B(w, w) + \beta\|w\|^2_{L^2}` on $`H^1_0(\Omega)`, with $`C_0 > 0` and no
+sign condition on $`\beta`. Then for every $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem
 $`B(u, \cdot) = \mathcal{l}` is solvable exactly when $`\mathcal{l}` vanishes on the *weak adjoint
-kernel* $`\{w \in H^1_0(\Omega) \mid \forall v,\ B(v, w) = 0\}`, the space of weak solutions of the homogeneous adjoint
-problem; for $`L^2` forcing $`f` the condition reads $`\int_{\Omega} f w = 0`. For a non-symmetric
-principal coefficient or a nonzero drift the adjoint kernel differs from the kernel
-$`\{u \mid \forall v,\ B(u, v) = 0\}`, but the two have the same finite dimension. So if the homogeneous problem
-has only the trivial solution, every problem $`B(u, \cdot) = \mathcal{l}` has exactly one solution,
-although $`B` need not be coercive. Every uniformly elliptic operator with bounded measurable
-coefficients satisfies Gårding's inequality on a bounded domain, under either ellipticity predicate.
+kernel* $`\{w \in H^1_0(\Omega) \mid \forall v,\ B(v, w) = 0\}`, the space of weak solutions of the
+homogeneous adjoint problem; for $`L^2` forcing $`f` the condition reads $`\int_{\Omega} f w = 0`.
+For a non-symmetric principal coefficient or a nonzero drift the adjoint kernel differs from the
+kernel $`\{u \mid \forall v,\ B(u, v) = 0\}`, but the two have the same finite dimension. So if the
+homogeneous problem has only the trivial solution, every problem $`B(u, \cdot) = \mathcal{l}` has
+exactly one solution, although $`B` need not be coercive. Every uniformly elliptic operator with
+bounded measurable coefficients satisfies Gårding's inequality on a bounded domain, under either
+ellipticity predicate.
 
 For boundary values $`g \in H^1(\Omega)`, the problem $`B(u, \cdot) = \mathcal{l}` with
 $`u - g \in H^1_0(\Omega)` is the problem $`B(w, \cdot) = \mathcal{l} - B(g, \cdot)` for
 $`w = u - g \in H^1_0(\Omega)`, so it is solvable exactly when $`\mathcal{l} w = B(g, w)` for every
 $`w` in the adjoint kernel. Its solution set, when nonempty, is a translate of the kernel
-$`\{w \in H^1_0(\Omega) \mid \forall v,\ B(w, v) = 0\}`: solutions are unique up to this finite-dimensional space.
+$`\{w \in H^1_0(\Omega) \mid \forall v,\ B(w, v) = 0\}`: solutions are unique up to this
+finite-dimensional space.
 
 Boundedness of $`\Omega` enters only through the compactness of $`H^1_0(\Omega) \to L^2(\Omega)`. On
 $`\mathbb{R}^n`, $`n \le 2`, the Laplacian satisfies Gårding's inequality and has zero adjoint
@@ -88,12 +90,14 @@ kernel, yet $`-\Delta u = f` has no solution $`u \in H^1(\mathbb{R}^n)` when $`\
   and
   {forward}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq`,
   their versions with boundary values.
-* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_forall_energyFormH1_eq_iff`, {forward}`TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_forall_energyFormH1_eq`,
-  {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_iff` and
-  {forward}`TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq` in the namespace
-  {name}`TauCeti.PDE.IsUniformlyEllipticAE`: the same four statements for an inverse-coercive
-  principal coefficient, not necessarily symmetric, and lower-order coefficients bounded almost
-  everywhere, through Gårding's inequality
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_forall_energyFormH1_eq_iff`,
+  {forward}`TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_forall_energyFormH1_eq`,
+  {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_iff`
+  and
+  {forward}`TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq`
+  in the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`: the same four statements for an
+  inverse-coercive principal coefficient, not necessarily symmetric, and lower-order coefficients
+  bounded almost everywhere, through Gårding's inequality
   {name}`TauCeti.PDE.IsUniformlyEllipticAE.garding_energyFormH1_self_norm_of_norm_le`.
 
 ## References
@@ -151,8 +155,8 @@ theorem isCompactOperator_dirichletMassOperator
   exact W1p0.isCompactOperator_valueL (by simp) hOmega
 
 /-- The weak Dirichlet equation obtained by shifting the base operator's mass coefficient by the
-constant $`-\kappa`.  It says $`B(u,v) - \kappa\langle u,v\rangle_{L^2} = \langle f,v\rangle_{L^2}` for every
-$`v \in H^1_0(\Omega)`. -/
+constant $`-\kappa`. It says $`B(u,v) - \kappa\langle u,v\rangle_{L^2} = \langle f,v\rangle_{L^2}`
+for every $`v \in H^1_0(\Omega)`. -/
 def IsWeakSolutionDirichletMassShift (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ)
     (kappa : ℝ) (f : Lp ℝ 2 (mu.restrict Omega)) (u : W1p0 mu Omega 2) : Prop :=
@@ -177,7 +181,7 @@ theorem isWeakSolutionDirichletMassShift_iff (kappa : ℝ)
 
 This named specialization is not a simp lemma because
 {name}`isWeakSolutionDirichletMassShift_iff` already reduces its left-hand side; registering both
-lemmas would violate the {name}`Batteries.Tactic.Lint.simpNF` linter. -/
+lemmas would violate the simpNF linter. -/
 theorem isWeakSolutionDirichletMassShift_zero_iff (f : Lp ℝ 2 (mu.restrict Omega))
     (u : W1p0 mu Omega 2) :
     IsWeakSolutionDirichletMassShift a b c 0 f u ↔ IsWeakSolutionDirichlet a b c f u := by
@@ -272,10 +276,10 @@ open scoped Pointwise in
 /-- *The solution set is a translate of the kernel.* Let $`u_0 \in H^1(\Omega)` solve
 $`B(u_0, \cdot) = \mathcal{l}` on $`H^1_0(\Omega)` with boundary values {lean}`g`, that is
 $`u_0 - g \in H^1_0(\Omega)`. Then the solutions $`u` with the same boundary values are exactly the
-functions $`u_0 + w` with $`w` in the kernel $`\{w \in H^1_0(\Omega) \mid \forall v,\ B(w, v) = 0\}` of weak solutions of
-the homogeneous problem. So two solutions differ by an element of the kernel, and the solution is
-unique when the kernel is zero. Nothing is assumed about the coefficients beyond boundedness; under
-Gårding's inequality on a bounded set the kernel is finite dimensional
+functions $`u_0 + w` with $`w` in the kernel $`\{w \in H^1_0(\Omega) \mid \forall v,\ B(w, v) = 0\}`
+of weak solutions of the homogeneous problem. So two solutions differ by an element of the kernel,
+and the solution is unique when the kernel is zero. Nothing is assumed about the coefficients beyond
+boundedness; under Gårding's inequality on a bounded set the kernel is finite dimensional
 ({forward}`TauCeti.PDE.finiteDimensional_ker_energyFormH1L0_of_garding`). -/
 theorem setOf_sub_mem_w1p0Submodule_forall_energyFormH1_eq_eq_vadd
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -325,10 +329,10 @@ variable (hOmega : IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
 include hOmega hC₀ hgarding
 
 /-- *The Fredholm compatibility condition for the Dirichlet problem.* On a bounded open set, let the
-energy form $`B` of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` satisfy Gårding's inequality
-$`C_0\|w\|^2_{H^1} \le B(w, w) + \beta\|w\|^2_{L^2}` on $`H^1_0(\Omega)`, with $`C_0 > 0`. For
-$`\mathcal{l} \in H^{-1}(\Omega)` the weak problem $`B(u, \cdot) = \mathcal{l}` has a solution
-$`u \in H^1_0(\Omega)` exactly when {lean}`ℓ` vanishes on the weak adjoint kernel
+energy form $`B` of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` satisfy Gårding's
+inequality $`C_0\|w\|^2_{H^1} \le B(w, w) + \beta\|w\|^2_{L^2}` on $`H^1_0(\Omega)`, with
+$`C_0 > 0`. For $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem $`B(u, \cdot) = \mathcal{l}` has
+a solution $`u \in H^1_0(\Omega)` exactly when {lean}`ℓ` vanishes on the weak adjoint kernel
 $`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
 theorem exists_forall_energyFormH1L0_eq_iff_of_garding (ℓ : StrongDual ℝ (W1p0 mu Omega 2)) :
     (∃ u : W1p0 mu Omega 2, ∀ v, energyFormH1L0 hcoeff u v = ℓ v) ↔
@@ -385,9 +389,10 @@ theorem existsUnique_forall_energyFormH1L0_eq_of_garding
 set, let $`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)`. The weak problem
 $`B(u, \cdot) = \mathcal{l}` on $`H^1_0(\Omega)` with boundary values {lean}`g`, that is
 $`u - g \in H^1_0(\Omega)`, has a solution $`u \in H^1(\Omega)` exactly when
-$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel $`\{w \mid \forall v,\ B(v, w) = 0\}`. This
-is the compatibility condition for the functional $`\mathcal{l} - B(g, \cdot)`, whose solutions
-$`w \in H^1_0(\Omega)` give the solutions $`u = g + w`. -/
+$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
+$`\{w \mid \forall v,\ B(v, w) = 0\}`. This is the compatibility condition for the functional
+$`\mathcal{l} - B(g, \cdot)`, whose solutions $`w \in H^1_0(\Omega)` give the solutions
+$`u = g + w`. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_iff_of_garding
     (g : W1p mu Omega 2) (ℓ : StrongDual ℝ (W1p0 mu Omega 2)) :
     (∃ u : W1p mu Omega 2, u - g ∈ w1p0Submodule mu Omega 2 ∧
@@ -442,9 +447,9 @@ private theorem garding_energyFormH1L0
 let {lean}`a` be measurable and inverse-coercive, not necessarily symmetric, and let {lean}`b` and
 {lean}`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere, with no
 sign condition on {lean}`c` and no smallness of {lean}`b`. For $`\mathcal{l} \in H^{-1}(\Omega)` the
-weak problem $`B(u, \cdot) = \mathcal{l}` for $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has a solution
-$`u \in H^1_0(\Omega)` exactly when {lean}`ℓ` vanishes on the weak adjoint kernel
-$`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
+weak problem $`B(u, \cdot) = \mathcal{l}` for
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has a solution $`u \in H^1_0(\Omega)`
+exactly when {lean}`ℓ` vanishes on the weak adjoint kernel $`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
 theorem exists_forall_energyFormH1_eq_iff
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -466,9 +471,10 @@ theorem exists_forall_energyFormH1_eq_iff
 
 /-- *Uniqueness implies existence for inverse-coercive operators.* On a bounded open set, let
 {lean}`a` be measurable and inverse-coercive and let {lean}`b` and {lean}`c` be measurable and
-essentially bounded. If the homogeneous Dirichlet problem for $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only
-the trivial weak solution, then for every $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem
-$`B(u, \cdot) = \mathcal{l}` has exactly one solution $`u \in H^1_0(\Omega)`. -/
+essentially bounded. If the homogeneous Dirichlet problem for
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the trivial weak solution,
+then for every $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem $`B(u, \cdot) = \mathcal{l}` has
+exactly one solution $`u \in H^1_0(\Omega)`. -/
 theorem existsUnique_forall_energyFormH1_eq
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -494,8 +500,9 @@ open set, let {lean}`a` be measurable and inverse-coercive, not necessarily symm
 {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` almost
 everywhere. For $`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem
 $`L u = \mathcal{l}` in $`\Omega`, $`u = g` on $`\partial\Omega`, for
-$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`, has a solution exactly when $`\mathcal{l} w = B(g, w)` for
-every $`w` in the weak adjoint kernel $`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`, has a solution exactly when
+$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
+$`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_iff
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -518,9 +525,10 @@ theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_iff
 /-- *Uniqueness implies existence for inverse-coercive operators, with boundary values.* On a
 bounded open set, let {lean}`a` be measurable and inverse-coercive and let {lean}`b` and {lean}`c`
 be measurable and essentially bounded. If the homogeneous Dirichlet problem for
-$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the trivial weak solution, then for every
-$`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)` there is exactly one $`u \in H^1(\Omega)`
-with $`u - g \in H^1_0(\Omega)` and $`B(u, v) = \mathcal{l} v` for every $`v \in H^1_0(\Omega)`. -/
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the trivial weak solution,
+then for every $`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)` there is exactly one
+$`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
+$`v \in H^1_0(\Omega)`. -/
 theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -549,9 +557,9 @@ variable [DecidableEq ι] {lam Lam beta gamma : ℝ}
 /-- *The Fredholm compatibility condition for uniformly elliptic operators.* On a bounded open set,
 let {lean}`a` be uniformly elliptic and let {lean}`b` and {lean}`c` be bounded and measurable, with
 no sign condition on {lean}`c` and no smallness of {lean}`b`. For $`\mathcal{l} \in H^{-1}(\Omega)`
-the weak problem $`B(u, \cdot) = \mathcal{l}` for $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has a solution
-$`u \in H^1_0(\Omega)` exactly when {lean}`ℓ` vanishes on the weak adjoint kernel
-$`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
+the weak problem $`B(u, \cdot) = \mathcal{l}` for
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has a solution $`u \in H^1_0(\Omega)`
+exactly when {lean}`ℓ` vanishes on the weak adjoint kernel $`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
 theorem exists_forall_energyFormH1_eq_iff
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -573,9 +581,9 @@ theorem exists_forall_energyFormH1_eq_iff
 
 /-- *Uniqueness implies existence for uniformly elliptic operators.* On a bounded open set, let
 {lean}`a` be uniformly elliptic and let {lean}`b` and {lean}`c` be bounded and measurable. If the
-homogeneous Dirichlet problem for $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the trivial weak solution,
-then for every $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem $`B(u, \cdot) = \mathcal{l}` has
-exactly one solution $`u \in H^1_0(\Omega)`. -/
+homogeneous Dirichlet problem for $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has
+only the trivial weak solution, then for every $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem
+$`B(u, \cdot) = \mathcal{l}` has exactly one solution $`u \in H^1_0(\Omega)`. -/
 theorem existsUnique_forall_energyFormH1_eq
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -599,8 +607,9 @@ theorem existsUnique_forall_energyFormH1_eq
 bounded open set, let {lean}`a` be uniformly elliptic and let {lean}`b` and {lean}`c` be bounded and
 measurable, with no sign condition on {lean}`c` and no smallness of {lean}`b`. For
 $`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)` the weak problem $`L u = \mathcal{l}` in
-$`\Omega`, $`u = g` on $`\partial\Omega`, for $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`, has a solution
-exactly when $`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
+$`\Omega`, $`u = g` on $`\partial\Omega`, for
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`, has a solution exactly when
+$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
 $`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_iff
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -624,10 +633,11 @@ theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_iff
 
 /-- *Uniqueness implies existence for uniformly elliptic operators, with boundary values.* On a
 bounded open set, let {lean}`a` be uniformly elliptic and let {lean}`b` and {lean}`c` be bounded and
-measurable. If the homogeneous Dirichlet problem for $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the
-trivial weak solution, then for every $`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)`
-there is exactly one $`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and
-$`B(u, v) = \mathcal{l} v` for every $`v \in H^1_0(\Omega)`. -/
+measurable. If the homogeneous Dirichlet problem for
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the trivial weak solution,
+then for every $`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)` there is exactly one
+$`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
+$`v \in H^1_0(\Omega)`. -/
 theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))

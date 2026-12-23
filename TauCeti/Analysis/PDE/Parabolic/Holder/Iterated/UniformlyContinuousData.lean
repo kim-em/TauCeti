@@ -9,81 +9,95 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.PositiveTime
 public import TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData
 import TauCeti.Analysis.Holder.Inclusion
 import TauCeti.Analysis.PDE.HeatKernel.UniformContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly continuous initial data at every order
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`\mathbb{R}^n \times [0, T]`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have scalar coefficients in the parabolic Hölder space `C_{par,b}^{k+α}`, `0 < α < 1`, with `a`
-uniformly elliptic. For a forcing `f ∈ C_{par,b}^{k+α}` and an initial datum `g` that is only
-bounded and uniformly continuous, the Cauchy problem `P u = f`, `u(·, 0) = g` has the solution
-`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`, a bounded continuous function on the
-slab obtained from the classical solutions by continuity in the supremum norm of `g`. That solution
-lies in `C_b^{2+α,1+α/2}` on every slab `ℝⁿ × [δ, T]`, `0 < δ < T`. This file shows that it is as
-regular there as the coefficients and the forcing allow: it lies in `C_{par,b}^{k+2+α}` on
-`ℝⁿ × [δ, T]`, with
+have scalar coefficients in the parabolic Hölder space $`C_{par,b}^{k+\alpha}`, $`0 < \alpha < 1`,
+with $`a` uniformly elliptic. For a forcing $`f \in C_{par,b}^{k+\alpha}` and an initial datum $`g`
+that is only bounded and uniformly continuous, the Cauchy problem $`P u = f`, $`u(\cdot, 0) = g` has
+the solution {name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`, a bounded continuous
+function on the slab obtained from the classical solutions by continuity in the supremum norm of
+$`g`. That solution lies in $`C_b^{2+\alpha,1+\alpha/2}` on every slab
+$`\mathbb{R}^n \times [\delta, T]`, $`0 < \delta < T`. This file shows that it is as regular there
+as the coefficients and the forcing allow: it lies in $`C_{par,b}^{k+2+\alpha}` on
+$`\mathbb{R}^n \times [\delta, T]`, with
 
-`‖u‖_{k+2+α;[δ,T]} ≤ C max (‖f‖_{k+α}, sup |g|)`,
+$`\|u\|_{k+2+\alpha;[\delta,T]} \le C \max(\|f\|_{k+\alpha}, \sup |g|)`,
 
-where `C` depends only on `n`, `k`, `α`, `δ`, the ellipticity constant, a bound on the norms of
-the coefficients in `C_{par,b}^{k+α}` and a bound on the horizon. Only the supremum of the initial
-datum enters: no derivative of `g` is needed at positive times.
+where $`C` depends only on $`n`, $`k`, $`\alpha`, $`\delta`, the ellipticity constant, a bound on
+the norms of the coefficients in $`C_{par,b}^{k+\alpha}` and a bound on the horizon. Only the
+supremum of the initial datum enters: no derivative of $`g` is needed at positive times.
 
-* `TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL`: the solution on
-  `ℝⁿ × [δ, T]`, as a continuous linear map
-  `C_{par,b}^{k+α}(ℝⁿ × [0, T]) × BUC(ℝⁿ) →L[ℝ] C_{par,b}^{k+2+α}(ℝⁿ × [δ, T])`.
-* `TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL_toBUC`: on initial data in
-  `C_b^{k+2,α}` it is the restriction of the solution of order `k + 2` on the whole slab
-  (`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE`).
-* `TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL_apply`: its values are those
-  of `TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`, with the coefficients and the
-  forcing read in `C_b^{α,α/2}` (`TauCeti.ParabolicCkHolderSpace.exists_holderSpace_coeff_coe_eq`
-  supplies such coefficients). So the maximum principle, the uniform attainment of the initial
-  datum and the uniqueness among bounded classical solutions proved there apply to it.
-* `TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_euclideanCauchySolutionBUCRestrictL`: it
-  solves `P u = f` on `ℝⁿ × [δ, T]`.
-* `TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanCauchySolutionBUCRestrictL_le`: the
+* {forward}`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL`: the solution on
+  $`\mathbb{R}^n \times [\delta, T]`, as a continuous linear map over $`\mathbb{R}` from
+  $`C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T]) \times \operatorname{BUC}(\mathbb{R}^n)` to
+  $`C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [\delta, T])`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL_toBUC`: on initial
+  data in $`C_b^{k+2,\alpha}` it is the restriction of the solution of order $`k + 2` on the whole
+  slab ({name}`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE`).
+* {forward}`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL_apply`: its values
+  are those of {name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`, with the
+  coefficients and the forcing read in $`C_b^{\alpha,\alpha/2}`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.exists_holderSpace_coeff_coe_eq` supplies such
+  coefficients). So the maximum principle, the uniform attainment of the initial datum and the
+  uniqueness among bounded classical solutions proved there apply to it.
+* {forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_euclideanCauchySolutionBUCRestrictL`:
+  it solves $`P u = f` on $`\mathbb{R}^n \times [\delta, T]`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanCauchySolutionBUCRestrictL_le`: the
   estimate above, uniformly in the coefficients and in the horizon.
 
-The terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` with `g` bounded and
-uniformly continuous is treated in the same way before the terminal time: its solution, the
-extended solution `TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`, lies in
-`C_{par,b}^{k+2+α}` on `ℝⁿ × [0, T - δ]`, with
-`‖u‖_{k+2+α;[0,T-δ]} ≤ C max (‖f‖_{k+α}, sup |g|)`.
+The terminal-value problem
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g`
+with $`g` bounded and uniformly continuous is treated in the same way before the terminal time: its
+solution, the extended solution {name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`,
+lies in $`C_{par,b}^{k+2+\alpha}` on $`\mathbb{R}^n \times [0, T - \delta]`, with
+$`\|u\|_{k+2+\alpha;[0,T-\delta]} \le C \max(\|f\|_{k+\alpha}, \sup |g|)`.
 
-* `TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL`: the solution on
-  `ℝⁿ × [0, T - δ]`, as a continuous linear map
-  `C_{par,b}^{k+α}(ℝⁿ × [0, T]) × BUC(ℝⁿ) →L[ℝ] C_{par,b}^{k+2+α}(ℝⁿ × [0, T - δ])`, with
-  `euclideanTerminalSolutionBUCRestrictL_toBUC`, `euclideanTerminalSolutionBUCRestrictL_apply`,
-  `backwardParabolicOperatorL_euclideanTerminalSolutionBUCRestrictL` and
-  `exists_norm_euclideanTerminalSolutionBUCRestrictL_le` as for the Cauchy problem.
+* {forward}`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL`: the solution on
+  $`\mathbb{R}^n \times [0, T - \delta]`, as a continuous linear map over $`\mathbb{R}` from
+  $`C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T]) \times \operatorname{BUC}(\mathbb{R}^n)` to
+  $`C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [0, T - \delta])`, with
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL_toBUC)}`euclideanTerminalSolutionBUCRestrictL_toBUC`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL_apply)}`euclideanTerminalSolutionBUCRestrictL_apply`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_euclideanTerminalSolutionBUCRestrictL)}`backwardParabolicOperatorL_euclideanTerminalSolutionBUCRestrictL`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanTerminalSolutionBUCRestrictL_le)}`exists_norm_euclideanTerminalSolutionBUCRestrictL_le`
+  as for the Cauchy problem.
 
 ## The argument
 
-On data `(f, g)` with `g ∈ C_b^{k+2,α}` the solution of order `k + 2` exists on the whole slab,
-and the Schauder estimate of order `k` at positive times
-(`TauCeti.ParabolicCkHolderSpace.exists_norm_restrictL_le_parabolicOperatorL`) bounds its
-restriction to `ℝⁿ × [δ, T]` by `‖f‖_{k+α}` and `sup |g|`. The data `C_{par,b}^{k+α} × C_b^{k+2,α}`
-are dense in `C_{par,b}^{k+α} × BUC` (`TauCeti.CkHolderSpace.denseRange_toBUC`), so the restricted
-solution map extends by continuity, and the identities that hold on the dense data, the equation
-and the agreement of values with the extended solution of order two, pass to the limit. The values
-agree on the dense data because the solution of order `k + 2` has the values of the solution in
-`C_b^{2+α,1+α/2}`
-(`TauCeti.ParabolicCkHolderSpace.coe_euclideanInitialDataCLE_symm_eq_parabolicC2HolderSpace`).
+On data $`(f, g)` with $`g \in C_b^{k+2,\alpha}` the solution of order $`k + 2` exists on the whole
+slab, and the Schauder estimate of order $`k` at positive times
+({name}`TauCeti.ParabolicCkHolderSpace.exists_norm_restrictL_le_parabolicOperatorL`) bounds its
+restriction to $`\mathbb{R}^n \times [\delta, T]` by $`\|f\|_{k+\alpha}` and $`\sup |g|`. The data
+$`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}` are dense in
+$`C_{par,b}^{k+\alpha} \times \operatorname{BUC}` ({name}`TauCeti.CkHolderSpace.denseRange_toBUC`),
+so the restricted solution map extends by continuity, and the identities that hold on the dense
+data, the equation and the agreement of values with the extended solution of order two, pass to the
+limit. The values agree on the dense data because the solution of order $`k + 2` has the values of
+the solution in $`C_b^{2+\alpha,1+\alpha/2}`
+({name}`TauCeti.ParabolicCkHolderSpace.coe_euclideanInitialDataCLE_symm_eq_parabolicC2HolderSpace`).
 
-The time reversal `R (x, s) = (x, T - s)` (`TauCeti.ParabolicCkHolderSpace.timeReverseLIE`) turns
-the terminal-value problem into the Cauchy problem with the coefficients `aⁱʲ ∘ R`, `bⁱ ∘ R`,
-`c ∘ R` and the data `(-f ∘ R, g)`, and `ℝⁿ × [0, T - δ]` into `ℝⁿ × [δ, T]`; it is an isometry of
+The time reversal $`R(x, s) = (x, T - s)` ({name}`TauCeti.ParabolicCkHolderSpace.timeReverseLIE`)
+turns the terminal-value problem into the Cauchy problem with the coefficients $`a^{ij} \circ R`,
+$`b^i \circ R`, $`c \circ R` and the data $`(-f \circ R, g)`, and
+$`\mathbb{R}^n \times [0, T - \delta]` into $`\mathbb{R}^n \times [\delta, T]`; it is an isometry of
 the coefficient, data and solution spaces, so the estimate keeps its constant.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (solutions with continuous initial data as limits of solutions with smooth data).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964, Chapter 3
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964, Chapter 3
   (Schauder estimates away from the initial time) and Chapter 2, Section 4 (backward equations and
   time reversal).
 -/
@@ -106,8 +120,8 @@ variable {ι : Type*} [Fintype ι] {k : ℕ} {α T : ℝ≥0} {hT : (0 : ℝ) < 
 
 /-! ### The data map -/
 
-/-- The data map `(f, g) ↦ (f, g)` from `C_{par,b}^{k+α} × C_b^{k+2,α}` to
-`C_{par,b}^{k+α} × BUC`, along which the solution operator extends. -/
+/-- The data map $`(f, g) \mapsto (f, g)` from $`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}` to
+$`C_{par,b}^{k+\alpha} \times \operatorname{BUC}`, along which the solution operator extends. -/
 private def cauchyDataToBUC :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
       CkHolderSpace (k + 2) α (EuclideanSpace ℝ ι) ℝ →ₗ[ℝ]
@@ -121,7 +135,7 @@ private theorem cauchyDataToBUC_apply
     cauchyDataToBUC d = (d.1, toBUC d.2) :=
   (rfl)
 
-/-- The data map has dense range, since `C_b^{k+2,α}` is dense in `BUC`. -/
+/-- The data map has dense range, since $`C_b^{k+2,\alpha}` is dense in $`\operatorname{BUC}`. -/
 private theorem denseRange_cauchyDataToBUC (hα : α ≤ 1) :
     DenseRange (cauchyDataToBUC (k := k) (α := α) (ι := ι) (hT := hT)) := by
   rw [cauchyDataToBUC, LinearMap.coe_prodMap, LinearMap.id_coe, ContinuousLinearMap.coe_coe]
@@ -133,8 +147,8 @@ section PositiveTime
 
 variable [DecidableEq ι] (hα₀ : 0 < α) (hα₁ : α < 1)
 
-/-- The classical solution `(f, g) ↦ u` of the Cauchy problem with initial datum in
-`C_b^{k+2,α}`, restricted to `ℝⁿ × [δ, T]`. -/
+/-- The classical solution $`(f, g) \mapsto u` of the Cauchy problem with initial datum in
+$`C_b^{k+2,\alpha}`, restricted to $`\mathbb{R}^n \times [\delta, T]`. -/
 private def restrictedSolution
     (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -149,7 +163,8 @@ private def restrictedSolution
     (euclideanInitialDataCLE hα₀ hα₁ a b c ha).symm.toContinuousLinearMap).toLinearMap
 
 /-- The Schauder estimate at positive times for the classical solutions, in the norm of the data
-space `C_{par,b}^{k+α} × BUC`: `‖u‖_{k+2+α;[δ,T]} ≤ C max (‖f‖_{k+α}, sup |g|)`, uniformly over the
+space $`C_{par,b}^{k+\alpha} \times \operatorname{BUC}`:
+$`\|u\|_{k+2+\alpha;[\delta,T]} \le C \max(\|f\|_{k+\alpha}, \sup |g|)`, uniformly over the
 coefficients and horizons in the given bounds. -/
 private theorem exists_norm_restrictedSolution_le {lam : ℝ} (hlam : 0 < lam) (k : ℕ)
     (K T₀ : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
@@ -189,14 +204,17 @@ variable (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) 
     lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
   {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
 
-/-- **The solution with uniformly continuous initial data at positive times, at every order.**
-For `0 < α < 1`, coefficients `aⁱʲ`, `bⁱ`, `c` in `C_{par,b}^{k+α}(ℝⁿ × [0, T])` with `a`
-uniformly elliptic, and `0 < δ < T`, the restriction to `ℝⁿ × [δ, T]` of the solution of the
-Cauchy problem `P u = f`, `u(·, 0) = g` with bounded uniformly continuous initial datum `g`, as a
-continuous linear map `C_{par,b}^{k+α}(ℝⁿ × [0, T]) × BUC(ℝⁿ) →L[ℝ] C_{par,b}^{k+2+α}(ℝⁿ × [δ, T])`.
-Its values are those of `TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`
-(`euclideanCauchySolutionBUCRestrictL_apply`), and it solves `P u = f`
-(`parabolicOperatorL_euclideanCauchySolutionBUCRestrictL`). -/
+/-- *The solution with uniformly continuous initial data at positive times, at every order.* For
+$`0 < \alpha < 1`, coefficients $`a^{ij}`, $`b^i`, {lean}`c` in
+$`C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T])` with {lean}`a` uniformly elliptic, and
+$`0 < \delta < T`, the restriction to $`\mathbb{R}^n \times [\delta, T]` of the solution of the
+Cauchy problem $`P u = f`, $`u(\cdot, 0) = g` with bounded uniformly continuous initial datum $`g`,
+as a continuous linear map over $`\mathbb{R}` from
+$`C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T]) \times \operatorname{BUC}(\mathbb{R}^n)` to
+$`C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [\delta, T])`. Its values are those of
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`
+({forward}`euclideanCauchySolutionBUCRestrictL_apply`), and it solves $`P u = f`
+({forward}`parabolicOperatorL_euclideanCauchySolutionBUCRestrictL`). -/
 def euclideanCauchySolutionBUCRestrictL :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -221,9 +239,9 @@ private theorem euclideanCauchySolutionBUCRestrictL_cauchyDataToBUC
       (fun i ↦ (norm_le_pi_norm b i).trans (le_sup_right.trans le_sup_left : ‖b‖₊ ≤ _))
       (le_sup_right : ‖c‖₊ ≤ _)⟩) d
 
-/-- **Agreement with the classical solution.** On an initial datum `g ∈ C_b^{k+2,α}`, the solution
-at positive times is the restriction to `ℝⁿ × [δ, T]` of the solution in `C_{par,b}^{k+2+α}` of
-`P u = f`, `u(·, 0) = g`. -/
+/-- *Agreement with the classical solution.* On an initial datum $`g \in C_b^{k+2,\alpha}`, the
+solution at positive times is the restriction to $`\mathbb{R}^n \times [\delta, T]` of the solution
+in $`C_{par,b}^{k+2+\alpha}` of $`P u = f`, $`u(\cdot, 0) = g`. -/
 @[simp]
 theorem euclideanCauchySolutionBUCRestrictL_toBUC
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -234,11 +252,13 @@ theorem euclideanCauchySolutionBUCRestrictL_toBUC
 
 variable (a b c) in
 include ha in
-/-- **The coefficients and the forcing read in `C_b^{α,α/2}`.** For `α ≤ 1`, coefficients `aⁱʲ`,
-`bⁱ`, `c` and a forcing `f` in `C_{par,b}^{k+α}(ℝⁿ × [0, T])`, with `a` uniformly elliptic, have
-counterparts `a'`, `b'`, `c'`, `f'` in `C_b^{α,α/2}` with the same values, and `a'` is uniformly
-elliptic. These are the witnesses that `euclideanCauchySolutionBUCRestrictL_apply` and
-`euclideanTerminalSolutionBUCRestrictL_apply` take. -/
+/-- *The coefficients and the forcing read in $`C_b^{\alpha,\alpha/2}`.* For $`\alpha \le 1`,
+coefficients $`a^{ij}`, $`b^i`, {lean}`c` and a forcing {lean}`f` in
+$`C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T])`, with {lean}`a` uniformly elliptic, have
+counterparts $`a'`, $`b'`, $`c'`, $`f'` in $`C_b^{\alpha,\alpha/2}` with the same values, and $`a'`
+is uniformly elliptic. These are the witnesses that
+{forward}`euclideanCauchySolutionBUCRestrictL_apply` and
+{forward}`euclideanTerminalSolutionBUCRestrictL_apply` take. -/
 theorem exists_holderSpace_coeff_coe_eq (hα : α ≤ 1)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT) :
     ∃ (a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -256,11 +276,11 @@ theorem exists_holderSpace_coeff_coe_eq (hα : α ≤ 1)
   exact ⟨a', b', c', f', ⟨lam, hlam, fun p ξ ↦ by simpa only [haa'] using h p ξ⟩, haa', hbb', hcc',
     hff'⟩
 
-/-- **The values are those of the extended solution.** On `ℝⁿ × [δ, T]`, the values of
-`euclideanCauchySolutionBUCRestrictL` are those of the solution
-`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` with bounded uniformly continuous
-initial datum, for coefficients `a'`, `b'`, `c'` and a forcing `f'` in `C_b^{α,α/2}` with the
-values of `a`, `b`, `c` and `f`. -/
+/-- *The values are those of the extended solution.* On $`\mathbb{R}^n \times [\delta, T]`, the
+values of {name}`euclideanCauchySolutionBUCRestrictL` are those of the solution
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` with bounded uniformly continuous
+initial datum, for coefficients {lean}`a'`, {lean}`b'`, {lean}`c'` and a forcing {lean}`f'` in
+$`C_b^{\alpha,\alpha/2}` with the values of {lean}`a`, {lean}`b`, {lean}`c` and {lean}`f`. -/
 theorem euclideanCauchySolutionBUCRestrictL_apply
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -295,9 +315,9 @@ theorem euclideanCauchySolutionBUCRestrictL_apply
     exact congrFun (coe_euclideanInitialDataCLE_symm_eq_parabolicC2HolderSpace hα₀ hα₁ a b c ha ha'
       haa' hbb' hcc' hff' hg') _
 
-/-- **The solution is a classical solution at positive times.** On `ℝⁿ × [δ, T]`,
-`euclideanCauchySolutionBUCRestrictL` solves `P u = f`, where `P` has the coefficients `aⁱʲ`, `bⁱ`,
-`c` restricted to `ℝⁿ × [δ, T]`. -/
+/-- *The solution is a classical solution at positive times.* On $`\mathbb{R}^n \times [\delta, T]`,
+{name}`euclideanCauchySolutionBUCRestrictL` solves $`P u = f`, where $`P` has the coefficients
+$`a^{ij}`, $`b^i`, {lean}`c` restricted to $`\mathbb{R}^n \times [\delta, T]`. -/
 theorem parabolicOperatorL_euclideanCauchySolutionBUCRestrictL
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :
@@ -321,15 +341,17 @@ theorem parabolicOperatorL_euclideanCauchySolutionBUCRestrictL
     ← restrictL_euclideanFirstOrderCoeff, ← restrictL_euclideanZerothOrderCoeff,
     parabolicOperatorL_restrictL, parabolicOperatorL_euclideanInitialDataCLE_symm_apply]
 
-/-- **Schauder estimate at positive times for uniformly continuous initial data, at every
-order.** For `0 < α < 1`, an ellipticity constant `λ > 0`, `k : ℕ`, a bound `K` on the norms of the
-coefficients in `C_{par,b}^{k+α}`, a bound `T₀` on the horizon and a time `δ > 0`, there is a
-constant `C` such that the solution `u` of `P u = f`, `u(·, 0) = g` on `ℝⁿ × [0, T]`,
-`δ < T ≤ T₀`, with `f ∈ C_{par,b}^{k+α}` and `g ∈ BUC(ℝⁿ)` satisfies
+/-- *Schauder estimate at positive times for uniformly continuous initial data, at every order.* For
+$`0 < \alpha < 1`, an ellipticity constant $`\lambda > 0`, $`k : \mathbb{N}`, a bound {lean}`K` on
+the norms of the coefficients in $`C_{par,b}^{k+\alpha}`, a bound {lean}`T₀` on the horizon and a
+time $`\delta > 0`, there is a constant {name}`C` such that the solution $`u` of $`P u = f`,
+$`u(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T]`, $`\delta < T \le T_0`, with
+$`f \in C_{par,b}^{k+\alpha}` and $`g \in \operatorname{BUC}(\mathbb{R}^n)` satisfies
 
-`‖u‖_{k+2+α;[δ,T]} ≤ C max (‖f‖_{k+α}, sup |g|)`,
+$`\|u\|_{k+2+\alpha;[\delta,T]} \le C \max(\|f\|_{k+\alpha}, \sup |g|)`,
 
-where `‖u‖_{k+2+α;[δ,T]}` is the norm of `u` in `C_{par,b}^{k+2+α}(ℝⁿ × [δ, T])`. -/
+where $`\|u\|_{k+2+\alpha;[\delta,T]}` is the norm of $`u` in
+$`C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [\delta, T])`. -/
 theorem exists_norm_euclideanCauchySolutionBUCRestrictL_le {lam : ℝ} (hlam : 0 < lam) (k : ℕ)
     (K T₀ : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → ∀ hδT : δ < T,
@@ -352,13 +374,16 @@ end PositiveTime
 
 /-! ### Terminal-value problems before the terminal time
 
-Time reversal `R (x, s) = (x, T - s)` turns the terminal-value problem into a Cauchy problem and
-`ℝⁿ × [0, T - δ]` into `ℝⁿ × [δ, T]`, as in the order-two theory
-(`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUCRestrictL`). -/
+Time reversal $`R(x, s) = (x, T - s)` turns the terminal-value problem into a Cauchy problem and
+$`\mathbb{R}^n \times [0, T - \delta]` into $`\mathbb{R}^n \times [\delta, T]`, as in the order-two
+theory
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData.Terminal.Regularity")}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUCRestrictL`).
+-/
 
 section Terminal
 
-/-- The terminal data `(f, g)` reversed in time: `(-f ∘ R, g)` with `R (x, s) = (x, T - s)`. -/
+/-- The terminal data $`(f, g)` reversed in time: $`(-f \circ R, g)` with $`R(x, s) = (x, T - s)`.
+-/
 private def terminalDataReverseL :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -391,17 +416,19 @@ variable [DecidableEq ι] (hα₀ : 0 < α) (hα₁ : α < 1)
     lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
   {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
 
-/-- **The terminal-value solution before the terminal time, at every order.** For `0 < α < 1`,
-coefficients `aⁱʲ`, `bⁱ`, `c` in `C_{par,b}^{k+α}(ℝⁿ × [0, T])` with `a` uniformly elliptic, and
-`0 < δ < T`, the restriction to `ℝⁿ × [0, T - δ]` of the solution of the terminal-value problem
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` with bounded uniformly continuous terminal
-datum `g`, as a continuous linear map
-`C_{par,b}^{k+α}(ℝⁿ × [0, T]) × BUC(ℝⁿ) →L[ℝ] C_{par,b}^{k+2+α}(ℝⁿ × [0, T - δ])`. It is the time
-reversal `R (x, s) = (x, T - s)` of `euclideanCauchySolutionBUCRestrictL` with the coefficients
-`aⁱʲ ∘ R`, `bⁱ ∘ R`, `c ∘ R` and the data `(-f ∘ R, g)`. Its values are those of
-`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`
-(`euclideanTerminalSolutionBUCRestrictL_apply`), and it solves the backward equation
-(`backwardParabolicOperatorL_euclideanTerminalSolutionBUCRestrictL`). -/
+/-- *The terminal-value solution before the terminal time, at every order.* For $`0 < \alpha < 1`,
+coefficients $`a^{ij}`, $`b^i`, {lean}`c` in $`C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T])`
+with {lean}`a` uniformly elliptic, and $`0 < \delta < T`, the restriction to
+$`\mathbb{R}^n \times [0, T - \delta]` of the solution of the terminal-value problem
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g`
+with bounded uniformly continuous terminal datum $`g`, as a continuous linear map over $`\mathbb{R}`
+from $`C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T]) \times \operatorname{BUC}(\mathbb{R}^n)` to
+$`C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [0, T - \delta])`. It is the time reversal
+$`R(x, s) = (x, T - s)` of {name}`euclideanCauchySolutionBUCRestrictL` with the coefficients
+$`a^{ij} \circ R`, $`b^i \circ R`, $`c \circ R` and the data $`(-f \circ R, g)`. Its values are
+those of {name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`
+({forward}`euclideanTerminalSolutionBUCRestrictL_apply`), and it solves the backward equation
+({forward}`backwardParabolicOperatorL_euclideanTerminalSolutionBUCRestrictL`). -/
 def euclideanTerminalSolutionBUCRestrictL :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -418,7 +445,7 @@ variable {a b c}
 
 /-- The terminal-value solution before the terminal time is the time reversal of the solution at
 positive times of the reversed Cauchy problem with the reversed data. Stated for each datum, and
-proved by `rfl`, so that `euclideanTerminalSolutionBUCRestrictL` is never unfolded. -/
+proved by {name}`rfl`, so that {name}`euclideanTerminalSolutionBUCRestrictL` is never unfolded. -/
 private theorem euclideanTerminalSolutionBUCRestrictL_apply_prod
     (d : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :
@@ -432,8 +459,8 @@ private theorem euclideanTerminalSolutionBUCRestrictL_apply_prod
           (ellipticity_timeReverseLIE ha) hδ hδT (terminalDataReverseL d)) :=
   (rfl)
 
-/-- The terminal-value solution before the terminal time at `p` is the solution at positive times
-of the reversed Cauchy problem, with data `(-f ∘ R, g)`, at `R p`. -/
+/-- The terminal-value solution before the terminal time at {lean}`p` is the solution at positive
+times of the reversed Cauchy problem, with data $`(-f \circ R, g)`, at $`R(p)`. -/
 private theorem euclideanTerminalSolutionBUCRestrictL_apply_eq
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ)
@@ -449,9 +476,11 @@ private theorem euclideanTerminalSolutionBUCRestrictL_apply_eq
   rw [euclideanTerminalSolutionBUCRestrictL_apply_prod, timeReverseLIE_apply,
     terminalDataReverseL_apply]
 
-/-- **Agreement with the classical solution.** On a terminal datum `g ∈ C_b^{k+2,α}`, the
-solution before the terminal time is the restriction to `ℝⁿ × [0, T - δ]` of the solution in
-`C_{par,b}^{k+2+α}(ℝⁿ × [0, T])` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`. -/
+/-- *Agreement with the classical solution.* On a terminal datum $`g \in C_b^{k+2,\alpha}`, the
+solution before the terminal time is the restriction to $`\mathbb{R}^n \times [0, T - \delta]` of
+the solution in $`C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [0, T])` of
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g`.
+-/
 @[simp]
 theorem euclideanTerminalSolutionBUCRestrictL_toBUC
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -466,11 +495,12 @@ theorem euclideanTerminalSolutionBUCRestrictL_toBUC
   congr 1
   ext <;> simp
 
-/-- **The values are those of the extended solution.** On `ℝⁿ × [0, T - δ]`, the values of
-`euclideanTerminalSolutionBUCRestrictL` are those of the solution
-`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC` with bounded uniformly continuous
-terminal datum, for coefficients `a'`, `b'`, `c'` and a forcing `f'` in `C_b^{α,α/2}` with the
-values of `a`, `b`, `c` and `f`. -/
+/-- *The values are those of the extended solution.* On $`\mathbb{R}^n \times [0, T - \delta]`, the
+values of {name}`euclideanTerminalSolutionBUCRestrictL` are those of the solution
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC` with bounded uniformly
+continuous terminal datum, for coefficients {lean}`a'`, {lean}`b'`, {lean}`c'` and a forcing
+{lean}`f'` in $`C_b^{\alpha,\alpha/2}` with the values of {lean}`a`, {lean}`b`, {lean}`c` and
+{lean}`f`. -/
 theorem euclideanTerminalSolutionBUCRestrictL_apply
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -498,9 +528,11 @@ theorem euclideanTerminalSolutionBUCRestrictL_apply
   congr 1
   ext <;> simp
 
-/-- **The solution is a classical solution before the terminal time.** On `ℝⁿ × [0, T - δ]`,
-`euclideanTerminalSolutionBUCRestrictL` solves `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, where the
-coefficients `aⁱʲ`, `bⁱ`, `c` are restricted to `ℝⁿ × [0, T - δ]`. -/
+/-- *The solution is a classical solution before the terminal time.* On
+$`\mathbb{R}^n \times [0, T - \delta]`, {name}`euclideanTerminalSolutionBUCRestrictL` solves
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, where the
+coefficients $`a^{ij}`, $`b^i`, {lean}`c` are restricted to $`\mathbb{R}^n \times [0, T - \delta]`.
+-/
 theorem backwardParabolicOperatorL_euclideanTerminalSolutionBUCRestrictL
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :
@@ -531,15 +563,18 @@ theorem backwardParabolicOperatorL_euclideanTerminalSolutionBUCRestrictL
     backwardParabolicOperatorL_restrictL,
     backwardParabolicOperatorL_euclideanTerminalDataCLE_symm_apply]
 
-/-- **Schauder estimate before the terminal time for uniformly continuous terminal data, at every
-order.** For `0 < α < 1`, an ellipticity constant `λ > 0`, `k : ℕ`, a bound `K` on the norms of
-the coefficients in `C_{par,b}^{k+α}`, a bound `T₀` on the horizon and a time `δ > 0`, there is a
-constant `C` such that the solution `u` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` on
-`ℝⁿ × [0, T]`, `δ < T ≤ T₀`, with `f ∈ C_{par,b}^{k+α}` and `g ∈ BUC(ℝⁿ)` satisfies
+/-- *Schauder estimate before the terminal time for uniformly continuous terminal data, at every
+order.* For $`0 < \alpha < 1`, an ellipticity constant $`\lambda > 0`, $`k : \mathbb{N}`, a bound
+{lean}`K` on the norms of the coefficients in $`C_{par,b}^{k+\alpha}`, a bound {lean}`T₀` on the
+horizon and a time $`\delta > 0`, there is a constant {name}`C` such that the solution $`u` of
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g` on
+$`\mathbb{R}^n \times [0, T]`, $`\delta < T \le T_0`, with $`f \in C_{par,b}^{k+\alpha}` and
+$`g \in \operatorname{BUC}(\mathbb{R}^n)` satisfies
 
-`‖u‖_{k+2+α;[0,T-δ]} ≤ C max (‖f‖_{k+α}, sup |g|)`,
+$`\|u\|_{k+2+\alpha;[0,T-\delta]} \le C \max(\|f\|_{k+\alpha}, \sup |g|)`,
 
-where `‖u‖_{k+2+α;[0,T-δ]}` is the norm of `u` in `C_{par,b}^{k+2+α}(ℝⁿ × [0, T - δ])`. -/
+where $`\|u\|_{k+2+\alpha;[0,T-\delta]}` is the norm of $`u` in
+$`C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [0, T - \delta])`. -/
 theorem exists_norm_euclideanTerminalSolutionBUCRestrictL_le {lam : ℝ} (hlam : 0 < lam) (k : ℕ)
     (K T₀ : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → ∀ hδT : δ < T,

@@ -9,52 +9,58 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Basic
 import TauCeti.Analysis.Calculus.FDeriv.MixedPartial
 import TauCeti.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic Hölder maps from their first derivatives
 
-A bounded continuous map `u` on the slab `E × [a, b]` whose spatial derivative `D_x u` lies in the
-parabolic Hölder space `C_{par,b}^{(k+1)+α}` and whose time derivative `∂ₜu` within `[a, b]` lies
-in `C_{par,b}^{k+α}` lies in `C_{par,b}^{(k+2)+α}`
-(`TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`), with
+A bounded continuous map $`u` on the slab $`E \times [a, b]` whose spatial derivative $`D_x u` lies
+in the parabolic Hölder space $`C_{\mathrm{par},b}^{(k+1)+\alpha}` and whose time derivative
+$`\partial_t u` within $`[a, b]` lies in $`C_{\mathrm{par},b}^{k+\alpha}` lies in
+$`C_{\mathrm{par},b}^{(k+2)+\alpha}`
+({forward}`TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`), with
 
-`‖u‖_{(k+2)+α} ≤ 4 (k + 3)² (‖u‖_∞ + ‖D_x u‖_{(k+1)+α} + ‖∂ₜu‖_{k+α})`
+$`\|u\|_{(k+2)+\alpha} \le 4 (k + 3)^2 (\|u\|_\infty + \|D_x u\|_{(k+1)+\alpha} + \|\partial_t u\|_{k+\alpha})`
 
-(`TauCeti.ParabolicCkHolderSpace.norm_ofSpatialFDerivTimeDeriv_le`). In the parabolic scaling a
-spatial derivative lowers the order by one and a time derivative by two, so this is the converse of
-differentiation. It is the step that raises the order in the higher regularity theory of parabolic
-equations: for a solution of `∂ₜu = aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u + f`, regularity of `D_x u` one
-order up makes the right-hand side, hence `∂ₜu`, regular two orders below the target, and the
-construction here then places `u` itself at the target order.
+({forward}`TauCeti.ParabolicCkHolderSpace.norm_ofSpatialFDerivTimeDeriv_le`). In the parabolic
+scaling a spatial derivative lowers the order by one and a time derivative by two, so this is the
+converse of differentiation. It is the step that raises the order in the higher regularity theory of
+parabolic equations: for a solution of
+$`\partial_t u = a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u + f`, regularity of
+$`D_x u` one order up makes the right-hand side, hence $`\partial_t u`, regular two orders below the
+target, and the construction here then places $`u` itself at the target order.
 
 ## The argument
 
-The fields `D_t^r D_x^m u` of the new map are read off its derivatives: `D_x^(m+1) u` from the
-field `D_x^m` of `G = D_x u` with its last variable uncurried, and `D_t^(r+1) D_x^m u` from the
-field `D_t^r D_x^m` of `H = ∂ₜu`. The spatial derivative identities required by
-`TauCeti.ParabolicCkHolderSpace.mk` hold within each of the two families, and so do the time
+The fields $`D_t^r D_x^m u` of the new map are read off its derivatives: $`D_x^{m+1} u` from the
+field $`D_x^m` of $`G = D_x u` with its last variable uncurried, and $`D_t^{r+1} D_x^m u` from the
+field $`D_t^r D_x^m` of $`H = \partial_t u`. The spatial derivative identities required by
+{name}`TauCeti.ParabolicCkHolderSpace.mk` hold within each of the two families, and so do the time
 derivative identities for the fields without spatial derivatives. The remaining time derivative
-identities cross between the families: the time derivative of `D_x^(m+1) u`, read off `G`, must be
-the field `D_x^(m+1) ∂ₜu` read off `H`. This is the theorem of Schwarz and Peano on mixed
-space-time derivatives, with one-sided time derivatives at the ends of `[a, b]`, applied on the
-lower set of parabolic orders `2 r + m ≤ k + 2`
-(`TauCeti.hasDerivWithinAt_mixedDeriv_of_isLowerSet`); its continuity hypothesis holds because the
-fields with a time derivative are those of `H`. The Hölder conditions at the top two orders are
-those of `G` and `H`.
+identities cross between the families: the time derivative of $`D_x^{m+1} u`, read off $`G`, must be
+the field $`D_x^{m+1} \partial_t u` read off $`H`. This is the theorem of Schwarz and Peano on mixed
+space-time derivatives, with one-sided time derivatives at the ends of $`[a, b]`, applied on the
+lower set of parabolic orders $`2 r + m \le k + 2`
+({name}`TauCeti.hasDerivWithinAt_mixedDeriv_of_isLowerSet`); its continuity hypothesis holds because
+the fields with a time derivative are those of $`H`. The Hölder conditions at the top two orders are
+those of $`G` and $`H`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`: the element of
-  `C_{par,b}^{(k+2)+α}` with value `u`, spatial derivative `G` and time derivative `H`.
-* `TauCeti.ParabolicCkHolderSpace.mixedDerivL_zero_succ_ofSpatialFDerivTimeDeriv` and
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivL_succ_ofSpatialFDerivTimeDeriv`: its fields.
-* `TauCeti.ParabolicCkHolderSpace.norm_ofSpatialFDerivTimeDeriv_le`: its norm estimate.
+* {forward}`TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`: the element of
+  $`C_{\mathrm{par},b}^{(k+2)+\alpha}` with value $`u`, spatial derivative $`G` and time derivative
+  $`H`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_zero_succ_ofSpatialFDerivTimeDeriv` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_succ_ofSpatialFDerivTimeDeriv`: its fields.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_ofSpatialFDerivTimeDeriv_le`: its norm estimate.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3
-  (the parabolic Hölder spaces `C^{k+α,(k+α)/2}`).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3
+  (the parabolic Hölder spaces $`C^{k+\alpha,(k+\alpha)/2}`).
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -76,8 +82,8 @@ variable {k : ℕ} {α : ℝ≥0} {hab : a < b}
 /-! ### Currying the last variable -/
 
 variable (E F) in
-/-- Joining the last of `m + 1` variables (uncurrying on the right), as a continuous linear map: an
-`m`-multilinear map with values in `E →L[ℝ] F` read as an `(m + 1)`-multilinear map. -/
+/-- Joining the last of $`m + 1` variables (uncurrying on the right), as a continuous linear map: an
+{lean}`m`-multilinear map with values in {lean}`E →L[ℝ] F` read as an $`(m + 1)`-multilinear map. -/
 private abbrev uncurryRightL (m : ℕ) : (E [×m]→L[ℝ] (E →L[ℝ] F)) →L[ℝ] E [×(m + 1)]→L[ℝ] F :=
   (continuousMultilinearCurryRightEquiv' ℝ m E F).symm.toLinearIsometry.toContinuousLinearMap
 
@@ -85,16 +91,16 @@ private theorem uncurryRightL_apply {m : ℕ} (M : E [×m]→L[ℝ] (E →L[ℝ]
     uncurryRightL E F m M = (continuousMultilinearCurryRightEquiv' ℝ m E F).symm M :=
   (rfl)
 
-/-- Separating the first variable commutes with `uncurryRightL`. -/
+/-- Separating the first variable commutes with {name}`uncurryRightL`. -/
 private theorem curryLeft_uncurryRightL_succ {m : ℕ} (M : E [×(m + 1)]→L[ℝ] (E →L[ℝ] F)) :
     (uncurryRightL E F (m + 1) M).curryLeft = (uncurryRightL E F m).comp M.curryLeft :=
   ContinuousLinearMap.ext M.curryLeft_continuousMultilinearCurryRightEquiv'_symm
 
 /-! ### The fields -/
 
-/-- The fields of the map with value `u`, spatial derivative `G` and time derivative `H`: the
-spatial derivatives `D_x^(m+1) u` are read off `G`, and the fields with a time derivative off
-`H`. -/
+/-- The fields of the map with value {lean}`u`, spatial derivative {lean}`G` and time derivative
+{lean}`H`: the spatial derivatives $`D_x^{m+1} u` are read off {lean}`G`, and the fields with a time
+derivative off {lean}`H`. -/
 private def ofDerivFields (u : slab (E := E) a b →ᵇ F)
     (G : ParabolicCkHolderSpace (k + 1) α E (E →L[ℝ] F) hab)
     (H : ParabolicCkHolderSpace k α E F hab) :
@@ -146,8 +152,8 @@ private theorem hasFDerivAt_ofDerivFields (r m : ℕ) (h : 2 * r + m + 1 ≤ k +
   · exact hasFDerivAt_mixedDerivL H (r := r) (m := m) (by omega) t x
 
 omit hG in
-/-- The time derivatives of the fields without spatial derivatives: of `u` itself it is `H`, and
-the others are fields of `H`. -/
+/-- The time derivatives of the fields without spatial derivatives: of {lean}`u` itself it is
+{lean}`H`, and the others are fields of {lean}`H`. -/
 private theorem hasDerivWithinAt_ofDerivFields_zero (r : ℕ) (h : 2 * r + 2 ≤ k + 2) (x : E)
     (t : Icc a b) :
     HasDerivWithinAt (ParabolicC2HolderSpace.timeExtension hab.le (ofDerivFields u G H r 0) x)
@@ -160,11 +166,11 @@ private theorem hasDerivWithinAt_ofDerivFields_zero (r : ℕ) (h : 2 * r + 2 ≤
       |>.hasFDerivAt.comp_hasDerivWithinAt (t : ℝ) (hH x t)
   · exact hasDerivWithinAt_mixedDerivL H (r := r) (m := 0) (by omega) x t
 
-/-- **The mixed derivatives commute.** The time derivatives of the fields read off `G` are the
-fields read off `H`: by the theorem of Schwarz and Peano on the lower set of parabolic orders
-`2 r + m ≤ k + 2` (`TauCeti.hasDerivWithinAt_mixedDeriv_of_isLowerSet`), it suffices that the
-fields are related by spatial derivatives, that the fields without spatial derivatives are related
-by time derivatives, and that the fields with a time derivative are continuous. -/
+/-- *The mixed derivatives commute.* The time derivatives of the fields read off {lean}`G` are the
+fields read off {lean}`H`: by the theorem of Schwarz and Peano on the lower set of parabolic orders
+$`2 r + m \le k + 2` ({name}`TauCeti.hasDerivWithinAt_mixedDeriv_of_isLowerSet`), it suffices that
+the fields are related by spatial derivatives, that the fields without spatial derivatives are
+related by time derivatives, and that the fields with a time derivative are continuous. -/
 private theorem hasDerivWithinAt_ofDerivFields (r m : ℕ) (h : 2 * r + m + 2 ≤ k + 2) (x : E)
     (t : Icc a b) :
     HasDerivWithinAt (ParabolicC2HolderSpace.timeExtension hab.le (ofDerivFields u G H r m) x)
@@ -191,7 +197,7 @@ private theorem hasDerivWithinAt_ofDerivFields (r m : ℕ) (h : 2 * r + m + 2 �
       (ofDerivFields u G H (r + 1) (n + 1)).continuous).comp continuous_swap).continuousOn
 
 omit hG hH in
-/-- The time Hölder bound of the spatial derivatives `D_x^(m+1) u` read off `G`. -/
+/-- The time Hölder bound of the spatial derivatives $`D_x^{m+1} u` read off {lean}`G`. -/
 private theorem holderWith_ofDerivFields_zero_succ_slabMk (m : ℕ) (h : m + 2 = k + 2) (x : E) :
     HolderWith ‖timeSliceL 0 m G‖₊ ((1 + α) / 2)
       fun t : Icc a b ↦ ofDerivFields u G H 0 (m + 1) (slabMk x t) :=
@@ -199,7 +205,7 @@ private theorem holderWith_ofDerivFields_zero_succ_slabMk (m : ℕ) (h : m + 2 =
     (holderWith_mixedDerivL_slabMk G (r := 0) (m := m) (by omega) x)
 
 omit hG hH in
-/-- The spatial Hölder bound of the spatial derivatives `D_x^(m+1) u` read off `G`. -/
+/-- The spatial Hölder bound of the spatial derivatives $`D_x^{m+1} u` read off {lean}`G`. -/
 private theorem holderWith_ofDerivFields_zero_succ (m : ℕ) (h : m + 1 = k + 2) :
     HolderWith ‖mixedDerivHolderL 0 m G‖₊ α
       (ofDerivFields u G H 0 (m + 1) : slab (E := E) a b → E [×(m + 1)]→L[ℝ] F) :=
@@ -229,13 +235,14 @@ private theorem memHolder_ofDerivFields (r m : ℕ) (h : 2 * r + m = k + 2) :
 
 omit hG hH in
 variable (u G H) in
-/-- **A parabolic Hölder map from its first derivatives.** A bounded continuous map `u` on the
-slab `E × [a, b]` whose spatial derivative `G = D_x u` lies in `C_{par,b}^{(k+1)+α}` and whose time
-derivative `H = ∂ₜu` within `[a, b]` lies in `C_{par,b}^{k+α}` lies in `C_{par,b}^{(k+2)+α}`.
-Spatial differentiation lowers the parabolic order by one and time differentiation by two, so this
-is the converse of differentiating. Its fields are read off `G` and `H`
-(`ParabolicCkHolderSpace.mixedDerivL_zero_succ_ofSpatialFDerivTimeDeriv`,
-`ParabolicCkHolderSpace.mixedDerivL_succ_ofSpatialFDerivTimeDeriv`). -/
+/-- *A parabolic Hölder map from its first derivatives.* A bounded continuous map {lean}`u` on the
+slab $`E \times [a, b]` whose spatial derivative $`G = D_x u` lies in
+$`C_{\mathrm{par},b}^{(k+1)+\alpha}` and whose time derivative $`H = \partial_t u` within $`[a, b]`
+lies in $`C_{\mathrm{par},b}^{k+\alpha}` lies in $`C_{\mathrm{par},b}^{(k+2)+\alpha}`. Spatial
+differentiation lowers the parabolic order by one and time differentiation by two, so this is the
+converse of differentiating. Its fields are read off {lean}`G` and {lean}`H`
+({forward}`ParabolicCkHolderSpace.mixedDerivL_zero_succ_ofSpatialFDerivTimeDeriv`,
+{forward}`ParabolicCkHolderSpace.mixedDerivL_succ_ofSpatialFDerivTimeDeriv`). -/
 def ofSpatialFDerivTimeDeriv
     (hG : ∀ (t : Icc a b) (x : E), HasFDerivAt (fun y ↦ u (slabMk y t)) (G (slabMk x t)) x)
     (hH : ∀ (x : E) (t : Icc a b), HasDerivWithinAt
@@ -251,13 +258,13 @@ theorem ofSpatialFDerivTimeDeriv_apply (p : slab (E := E) a b) :
   rw [ofSpatialFDerivTimeDeriv, mk_apply, ofDerivFields_zero_zero_apply]
   exact (continuousMultilinearCurryFin0 ℝ E F).apply_symm_apply (u p)
 
-/-- The fields of the map built from its first derivatives are `ofDerivFields`. -/
+/-- The fields of the map built from its first derivatives are {name}`ofDerivFields`. -/
 private theorem mixedDerivL_ofSpatialFDerivTimeDeriv {r m : ℕ} (h : 2 * r + m ≤ k + 2) :
     mixedDerivL r m (ofSpatialFDerivTimeDeriv u G H hG hH) = ofDerivFields u G H r m := by
   rw [ofSpatialFDerivTimeDeriv, mixedDerivL_mk _ _ _ _ h]
 
-/-- The spatial derivatives `D_x^(m+1) u` of the map built from its first derivatives are the
-fields `D_x^m G` of its spatial derivative `G`, with the last variable uncurried. -/
+/-- The spatial derivatives $`D_x^{m+1} u` of the map built from its first derivatives are the
+fields $`D_x^m G` of its spatial derivative {lean}`G`, with the last variable uncurried. -/
 @[simp]
 theorem mixedDerivL_zero_succ_ofSpatialFDerivTimeDeriv {m : ℕ} (hm : m ≤ k + 1)
     (p : slab (E := E) a b) :
@@ -266,15 +273,15 @@ theorem mixedDerivL_zero_succ_ofSpatialFDerivTimeDeriv {m : ℕ} (hm : m ≤ k +
   rw [mixedDerivL_ofSpatialFDerivTimeDeriv hG hH (by omega), ofDerivFields_zero_succ_apply,
     uncurryRightL_apply]
 
-/-- The fields `D_t^(r+1) D_x^m u` of the map built from its first derivatives are the fields
-`D_t^r D_x^m H` of its time derivative `H`. -/
+/-- The fields $`D_t^{r+1} D_x^m u` of the map built from its first derivatives are the fields
+$`D_t^r D_x^m H` of its time derivative {lean}`H`. -/
 @[simp]
 theorem mixedDerivL_succ_ofSpatialFDerivTimeDeriv {r m : ℕ} (h : 2 * r + m ≤ k) :
     mixedDerivL (r + 1) m (ofSpatialFDerivTimeDeriv u G H hG hH) = mixedDerivL r m H := by
   rw [mixedDerivL_ofSpatialFDerivTimeDeriv hG hH (by omega), ofDerivFields_succ]
 
-/-- The contribution of each pair `(r, m)` to the norm of the map built from its first
-derivatives is at most `4 (‖u‖ + ‖G‖ + ‖H‖)`. -/
+/-- The contribution of each pair $`(r, m)` to the norm of the map built from its first
+derivatives is at most $`4 (\|u\| + \|G\| + \|H\|)`. -/
 private theorem norm_add_norm_add_norm_ofSpatialFDerivTimeDeriv_le :
     ∀ p ∈ parabolicDerivPairs (k + 2),
       ‖mixedDerivL p.1 p.2 (ofSpatialFDerivTimeDeriv u G H hG hH)‖ +
@@ -322,9 +329,9 @@ private theorem norm_add_norm_add_norm_ofSpatialFDerivTimeDeriv_le :
     · rw [hfield, ofDerivFields_succ]
       exact (holderWith_mixedDerivL H (by omega)).mono le_add_self
 
-/-- **The norm estimate.** The order-`(k + 2)` norm of the map built from its first derivatives is
+/-- *The norm estimate.* The order-$`(k + 2)` norm of the map built from its first derivatives is
 controlled by the supremum of the map and the norms of its spatial and time derivatives in the
-spaces of orders `k + 1` and `k`. -/
+spaces of orders $`k + 1` and {lean}`k`. -/
 theorem norm_ofSpatialFDerivTimeDeriv_le :
     ‖ofSpatialFDerivTimeDeriv u G H hG hH‖ ≤ 4 * (k + 3) ^ 2 * (‖u‖ + ‖G‖ + ‖H‖) := by
   have hc : ((parabolicDerivPairs (k + 2)).card : ℝ) ≤ (k + 3) ^ 2 := by

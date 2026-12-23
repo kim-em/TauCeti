@@ -12,53 +12,58 @@ import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Analytic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior multipole expansion of the Newtonian kernel
 
-The Newtonian kernel `Gₙ(y) = (n (n - 2) ωₙ)⁻¹ ‖y‖²⁻ⁿ` is real analytic away from its pole, and
-its power series at a point `a ≠ 0` converges on a ball whose radius is a fixed multiple `c ‖a‖`,
-with `0 < c < 1`, so that the ball excludes the pole
-(`TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel`). The constant depends only on
-the dimension: `Gₙ` is invariant under orthogonal maps and homogeneous under dilations, so every
-point `a ≠ 0` is carried to a fixed unit vector by a dilation composed with a reflection, which
-rescales the radius of convergence by `‖a‖`. The statements hold in every dimension; in dimension
-two the totalized kernel `TauCeti.newtonianKernel 2` is zero, and the logarithmic kernel of the
-plane is treated in `TauCeti.Analysis.PDE.FundamentalSolution.Planar.Multipole`.
+The Newtonian kernel $`G_n(y) = (n (n - 2) \omega_n)^{-1} \|y\|^{2-n}` is real analytic away from
+its pole, and its power series at a point $`a \ne 0` converges on a ball whose radius is a fixed
+multiple $`c \|a\|`, with $`0 < c < 1`, so that the ball excludes the pole
+({forward}`TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel`). The constant depends only
+on the dimension: $`G_n` is invariant under orthogonal maps and homogeneous under dilations, so
+every point $`a \ne 0` is carried to a fixed unit vector by a dilation composed with a reflection,
+which rescales the radius of convergence by $`\|a\|`. The statements hold in every dimension; in
+dimension two the totalized kernel {lean}`TauCeti.newtonianKernel 2` is zero, and the logarithmic
+kernel of the plane is treated in
+{module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Planar.Multipole`.
 
-Expanding `y ↦ Gₙ(x - y)` about the origin gives the **exterior multipole expansion**: for
-`‖y‖` below a fixed multiple of `‖x‖`,
+Expanding $`y \mapsto G_n(x - y)` about the origin gives the *exterior multipole expansion*: for
+$`\|y\|` below a fixed multiple of $`\|x\|`,
 
-`Gₙ(x - y) = ∑ₖ Pₖ(y)`,
+$`G_n(x - y) = \sum_k P_k(y)`,
 
-where `Pₖ` is a homogeneous polynomial function of degree `k` which is harmonic on the whole space
-(`TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel_sub`). Its terms are harmonic
-because they are the Taylor terms of a harmonic function
-(`HasFPowerSeriesAt.harmonicAt_apply`). Consequently, on a ball of radius a fixed multiple of
-`‖x‖`, the kernel with pole `x` is the limit of the partial sums of this expansion, polynomial
-functions of degree at most `N` harmonic everywhere, uniformly together with all derivatives
-(`exists_harmonicAt_mem_polynomialsDegLE_tendstoUniformlyOn_iteratedFDeriv_newtonianKernel_sub`).
+where $`P_k` is a homogeneous polynomial function of degree $`k` which is harmonic on the whole
+space ({forward}`TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel_sub`). Its terms are
+harmonic because they are the Taylor terms of a harmonic function
+({name}`HasFPowerSeriesAt.harmonicAt_apply`). Consequently, on a ball of radius a fixed multiple of
+$`\|x\|`, the kernel with pole $`x` is the limit of the partial sums of this expansion, polynomial
+functions of degree at most $`N` harmonic everywhere, uniformly together with all derivatives
+({forward (full := TauCeti.exists_harmonicAt_mem_polynomialsDegLE_tendstoUniformlyOn_iteratedFDeriv_newtonianKernel_sub)}`exists_harmonicAt_mem_polynomialsDegLE_tendstoUniformlyOn_iteratedFDeriv_newtonianKernel_sub`).
 The convergence of the derivatives comes from the interior derivative estimates for harmonic
-functions via `HasFPowerSeriesOnBall.tendstoUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`.
-Hence a functional on functions on the closed ball of the approximation theorem, continuous for
-uniform convergence of the derivatives up to some finite order, which annihilates the polynomial
-functions harmonic everywhere, also annihilates `y ↦ Gₙ(x - y)`; this is the step at infinity in
-the duality proof of harmonic Runge approximation.
+functions via
+{name}`HasFPowerSeriesOnBall.tendstoUniformlyOn_iteratedFDeriv_partialSum_of_harmonicAt`. Hence a
+functional on functions on the closed ball of the approximation theorem, continuous for uniform
+convergence of the derivatives up to some finite order, which annihilates the polynomial functions
+harmonic everywhere, also annihilates $`y \mapsto G_n(x - y)`; this is the step at infinity in the
+duality proof of harmonic Runge approximation.
 
 ## Main declarations
 
-* `TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel`: the kernel has a power series
-  at each `a ≠ 0` converging on a ball of radius `c ‖a‖`, where `0 < c < 1`.
-* `TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel_sub`: the exterior multipole
-  expansion `Gₙ(x - y) = ∑ₖ Pₖ(y)` with harmonic homogeneous terms.
-* `exists_harmonicAt_mem_polynomialsDegLE_tendstoUniformlyOn_iteratedFDeriv_newtonianKernel_sub`:
+* {forward}`TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel`: the kernel has a power
+  series at each $`a \ne 0` converging on a ball of radius $`c \|a\|`, where $`0 < c < 1`.
+* {forward}`TauCeti.exists_forall_hasFPowerSeriesOnBall_newtonianKernel_sub`: the exterior multipole
+  expansion $`G_n(x - y) = \sum_k P_k(y)` with harmonic homogeneous terms.
+* {forward (full := TauCeti.exists_harmonicAt_mem_polynomialsDegLE_tendstoUniformlyOn_iteratedFDeriv_newtonianKernel_sub)}`exists_harmonicAt_mem_polynomialsDegLE_tendstoUniformlyOn_iteratedFDeriv_newtonianKernel_sub`:
   approximation of the kernel with a distant pole by polynomial functions harmonic everywhere,
   uniformly with all derivatives.
 
 ## References
 
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Chapters 5 and 10.
-* O. D. Kellogg, *Foundations of Potential Theory*, Chapter V.
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Chapters 5 and 10.
+* O. D. Kellogg, _Foundations of Potential Theory_, Chapter V.
 -/
 
 public section
@@ -68,9 +73,9 @@ open scoped NNReal ENNReal
 
 namespace TauCeti
 
-/-- **The Newtonian kernel has power series on balls proportional to the distance to the pole.**
-There is a constant `0 < c < 1`, depending only on the dimension, such that at every point
-`a ≠ 0` the kernel `Gₙ` has a power series converging on the ball of radius `c ‖a‖` about `a`. -/
+/-- *The Newtonian kernel has power series on balls proportional to the distance to the pole.* There
+is a constant $`0 < c < 1`, depending only on the dimension, such that at every point $`a \ne 0` the
+kernel $`G_n` has a power series converging on the ball of radius $`c \|a\|` about $`a`. -/
 theorem exists_forall_hasFPowerSeriesOnBall_newtonianKernel (n : ℕ) :
     ∃ c : ℝ≥0, 0 < c ∧ c < 1 ∧ ∀ a : EuclideanSpace ℝ (Fin n), a ≠ 0 →
       ∃ p : FormalMultilinearSeries ℝ (EuclideanSpace ℝ (Fin n)) ℝ,
@@ -120,10 +125,12 @@ theorem exists_forall_hasFPowerSeriesOnBall_newtonianKernel (n : ℕ) :
     _ = c := by rw [mul_assoc, ENNReal.mul_inv_cancel ha' ENNReal.coe_ne_top, mul_one]
     _ ≤ r := (lt_min_iff.1 hcr).1.le
 
-/-- **The exterior multipole expansion of the Newtonian kernel.** There is a constant
-`0 < c < 1`, depending only on the dimension, such that for every pole `x ≠ 0` the function
-`y ↦ Gₙ(x - y)` has a power series `∑ₖ Pₖ` at the origin converging on the ball of radius
-`c ‖x‖`, whose homogeneous terms `Pₖ(y) = pₖ (y, …, y)` are harmonic on the whole space. -/
+/-- *The exterior multipole expansion of the Newtonian kernel.* There is a constant $`0 < c < 1`,
+depending only on the dimension, such that for every pole $`x \ne 0` the function
+$`y \mapsto G_n(x - y)` has a power series $`\sum_k P_k` at the origin converging on the ball of
+radius $`c \|x\|`, whose homogeneous terms $`P_k(y) = p_k (y, \ldots, y)` are harmonic on the whole
+space.
+-/
 theorem exists_forall_hasFPowerSeriesOnBall_newtonianKernel_sub (n : ℕ) :
     ∃ c : ℝ≥0, 0 < c ∧ c < 1 ∧ ∀ x : EuclideanSpace ℝ (Fin n), x ≠ 0 →
       ∃ p : FormalMultilinearSeries ℝ (EuclideanSpace ℝ (Fin n)) ℝ,
@@ -140,11 +147,11 @@ theorem exists_forall_hasFPowerSeriesOnBall_newtonianKernel_sub (n : ℕ) :
   refine ⟨p, hp0, fun k z ↦ hp0.hasFPowerSeriesAt.harmonicAt_apply ?_ k z⟩
   simpa [hfun] using harmonicAt_newtonianKernel_sub n (Ne.symm hx : (0 : _) ≠ x)
 
-/-- **Harmonic polynomial approximation of the Newtonian kernel with a distant pole.** There is a
-constant `0 < c < 1`, depending only on the dimension, such that for every pole `x ≠ 0` there are
-functions `P N`, harmonic on the whole space and polynomial of degree at most `N`, whose iterated
-derivatives of every order `k` converge uniformly on the closed ball of radius `c ‖x‖` about the
-origin to the `k`-th iterated derivative of `y ↦ Gₙ(x - y)`. -/
+/-- *Harmonic polynomial approximation of the Newtonian kernel with a distant pole.* There is a
+constant $`0 < c < 1`, depending only on the dimension, such that for every pole $`x \ne 0` there
+are functions $`P(N)`, harmonic on the whole space and polynomial of degree at most $`N`, whose
+iterated derivatives of every order $`k` converge uniformly on the closed ball of radius $`c \|x\|`
+about the origin to the $`k`-th iterated derivative of $`y \mapsto G_n(x - y)`. -/
 theorem
     exists_harmonicAt_mem_polynomialsDegLE_tendstoUniformlyOn_iteratedFDeriv_newtonianKernel_sub
     (n : ℕ) :

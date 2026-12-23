@@ -9,27 +9,31 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Solvability
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Bilinear
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.SpaceIndependent
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.TimeIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separated solutions in parabolic Hölder spaces
 
-For `μ ∈ ℝ` and `g ∈ C_b^{2,α}(E)`, the separated map `(x, t) ↦ exp (-μ t) g x` lies in
-`C_b^{2+α,1+α/2}(E × [0, T])` (`TauCeti.ParabolicC2HolderSpace.separatedMap`), as the product of a
-map of time alone and a time-independent lift. For `μ ≥ 0` its norm is at most
-`122472 max (1, μ)² ‖g‖` (`TauCeti.ParabolicC2HolderSpace.norm_separatedMap_le`): the bound depends
-on `μ` only through `max (1, μ)`, and not on `T`.
+For $`\mu \in \mathbb{R}` and $`g \in C_b^{2,\alpha}(E)`, the separated map
+$`(x, t) \mapsto \exp(-\mu t) g(x)` lies in $`C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])`
+({forward}`TauCeti.ParabolicC2HolderSpace.separatedMap`), as the product of a map of time alone and
+a time-independent lift. For $`\mu \ge 0` its norm is at most $`122472 \max (1, \mu)^2 \|g\|`
+({forward}`TauCeti.ParabolicC2HolderSpace.norm_separatedMap_le`): the bound depends on $`\mu` only
+through $`\max (1, \mu)`, and not on $`T`.
 
-When `g` is an eigenfunction of the Laplacian, `θ Δg = -μ g`, the separated map solves
-`∂ₜu - θ Δu = 0` with initial datum `g`
-(`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_smul_one_separatedMap`), so for
-`θ > 0` it is the solution given by the initial-data isomorphism of the operator
-(`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_zero_eq_separatedMap`).
-This is the classical counterpart of the weak separated solutions of
-`TauCeti.Analysis.PDE.Parabolic.SeparatedSolution`.
+When $`g` is an eigenfunction of the Laplacian, $`\theta \Delta g = -\mu g`, the separated map
+solves $`\partial_t u - \theta \Delta u = 0` with initial datum $`g`
+({forward}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_smul_one_separatedMap`), so
+for $`\theta > 0` it is the solution given by the initial-data isomorphism of the operator
+({forward}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_zero_eq_separatedMap`). This
+is the classical counterpart of the weak separated solutions of
+{module -checked}`TauCeti.Analysis.PDE.Parabolic.SeparatedSolution`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Corollary 4.2.10 (the Cauchy problem in parabolic Hölder spaces).
 -/
 
@@ -50,8 +54,9 @@ section Separated
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The separated map `(x, t) ↦ exp (-μ t) g x` on `E × [0, T]`, for `μ ∈ ℝ` and
-`g ∈ C_b^{2,α}(E)`, as an element of `C_b^{2+α,1+α/2}(E × [0, T])`. -/
+/-- The separated map $`(x, t) \mapsto \exp(-\mu t) g(x)` on $`E \times [0, T]`, for
+$`\mu \in \mathbb{R}` and $`g \in C_b^{2,\alpha}(E)`, as an element of
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])`. -/
 def separatedMap (hα : α ≤ 1) (μ : ℝ) (g : CkHolderSpace 2 α E ℝ) :
     ParabolicC2HolderSpace α E ℝ hT :=
   ParabolicCkHolderSpace.equivParabolicC2HolderSpace
@@ -66,7 +71,7 @@ theorem separatedMap_def (hα : α ≤ 1) (μ : ℝ) (g : CkHolderSpace 2 α E �
           (ParabolicCkHolderSpace.compSlabTime hα (g := fun t ↦ exp (-μ * t)) (by fun_prop))
           (CkHolderSpace.compSlabSpaceL (hab := hT) g)) := (rfl)
 
-/-- The separated map takes the value `exp (-μ t) g x` at `(x, t)`. -/
+/-- The separated map takes the value $`\exp(-\mu(t), g, x)` at $`(x, t)`. -/
 @[simp]
 theorem separatedMap_apply (hα : α ≤ 1) (μ : ℝ) (g : CkHolderSpace 2 α E ℝ)
     (p : slab (E := E) 0 T) :
@@ -74,16 +79,17 @@ theorem separatedMap_apply (hα : α ≤ 1) (μ : ℝ) (g : CkHolderSpace 2 α E
       exp (-μ * (p : ParabolicSpaceTime E).time) * g (p : ParabolicSpaceTime E).space := by
   simp [separatedMap]
 
-/-- The separated map has initial trace `g`. -/
+/-- The separated map has initial trace {lean}`g`. -/
 @[simp]
 theorem spatialTraceL_separatedMap (hα : α ≤ 1) (μ : ℝ) (g : CkHolderSpace 2 α E ℝ) :
     spatialTraceL ⟨0, left_mem_Icc.2 hT.le⟩ (separatedMap (hT := hT) hα μ g) = g :=
   CkHolderSpace.ext fun x ↦ by simp [spatialTraceL_apply, time_slabMk, space_slabMk]
 
-/-- **The norm of a separated map.** For `μ ≥ 0`, the norm of `(x, t) ↦ exp (-μ t) g x` in
-`C_b^{2+α,1+α/2}(E × [0, T])` is at most `122472 max (1, μ)² ‖g‖`, whatever `T`. The time factor
-and its first two derivatives are bounded by `max (1, μ)²` on `[0, T]`; the constant collects the
-bounds of the map of time alone, of the time-independent lift and of the product. -/
+/-- *The norm of a separated map.* For $`\mu \ge 0`, the norm of $`(x, t) \mapsto \exp(-\mu t) g(x)`
+in $`C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])` is at most $`122472 \max (1, \mu)^2 \|g\|`,
+whatever {lean}`T`. The time factor and its first two derivatives are bounded by $`\max (1, \mu)^2`
+on $`[0, T]`; the constant collects the bounds of the map of time alone, of the time-independent
+lift and of the product. -/
 theorem norm_separatedMap_le (hα : α ≤ 1) {μ : ℝ} (hμ : 0 ≤ μ) (g : CkHolderSpace 2 α E ℝ) :
     ‖separatedMap (hT := hT) hα μ g‖ ≤ 122472 * max 1 μ ^ 2 * ‖g‖ := by
   -- The time factor and its first two derivatives are bounded by `max (1, μ)²` on `[0, T]`.
@@ -129,14 +135,15 @@ theorem norm_separatedMap_le (hα : α ≤ 1) {μ : ℝ} (hμ : 0 ≤ μ) (g : C
 
 end Separated
 
-/-! ### Separated solutions of `∂ₜu - θ Δu = 0` -/
+/-! ### Separated solutions of $`\partial_t u - \theta \Delta u = 0` -/
 
 section Euclidean
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Separated solutions.** If `g ∈ C_b^{2,α}(ℝⁿ)` satisfies `θ Δg = -μ g`, then the separated map
-`(x, t) ↦ exp (-μ t) g x` solves `∂ₜu - θ Δu = 0` on `ℝⁿ × [0, T]`. -/
+/-- *Separated solutions.* If $`g \in C_b^{2,\alpha}(\mathbb{R}^n)` satisfies
+$`\theta \Delta g = -\mu g`, then the separated map $`(x, t) \mapsto \exp(-\mu t) g(x)` solves
+$`\partial_t u - \theta \Delta u = 0` on $`\mathbb{R}^n \times [0, T]`. -/
 theorem euclideanParabolicOperatorL_smul_one_separatedMap (hα : α ≤ 1) {θ μ : ℝ}
     {g : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ} (hg : ∀ x, θ * Δ (⇑g) x = -μ * g x) :
     euclideanParabolicOperatorL hα (fun i j ↦ HolderSpace.const ((θ • (1 : Matrix ι ι ℝ)) i j))
@@ -164,9 +171,10 @@ theorem euclideanParabolicOperatorL_smul_one_separatedMap (hα : α ≤ 1) {θ �
     mul_left_comm, hg x]
   ring
 
-/-- **The separated solution is the solution of the Cauchy problem.** For `θ > 0` and
-`g ∈ C_b^{2,α}(ℝⁿ)` with `θ Δg = -μ g`, the solution of `∂ₜu - θ Δu = 0`, `u(·, 0) = g` given by
-the initial-data isomorphism is the separated map `(x, t) ↦ exp (-μ t) g x`. -/
+/-- *The separated solution is the solution of the Cauchy problem.* For $`\theta > 0` and
+$`g \in C_b^{2,\alpha}(\mathbb{R}^n)` with $`\theta \Delta g = -\mu g`, the solution of
+$`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = g` given by the initial-data isomorphism is
+the separated map $`(x, t) \mapsto \exp(-\mu t) g(x)`. -/
 theorem euclideanInitialDataCLE_symm_zero_eq_separatedMap (hα₀ : 0 < α) (hα₁ : α < 1) {θ μ : ℝ}
     (hθ : 0 < θ) {g : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ}
     (hg : ∀ x, θ * Δ (⇑g) x = -μ * g x) :

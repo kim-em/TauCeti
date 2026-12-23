@@ -10,87 +10,100 @@ public import TauCeti.Analysis.InnerProductSpace.Harmonic.Dilation
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green kernel and the Poisson kernel of the Euclidean unit ball
 
-This file constructs the Dirichlet Green kernel of the unit ball of `ℝⁿ` by the method of
-images.  For a pole `x` in the ball, the corrector
+This file constructs the Dirichlet Green kernel of the unit ball of $`\mathbb{R}^n` by the method of
+images.  For a pole $`x` in the ball, the corrector
 
-`φˣ(y) = Φ(‖x‖ (y - x*))`, with `x* = x / ‖x‖²`,
+$`\varphi^x(y) = \Phi(\|x\| (y - x^*))`, with $`x^* = x / \|x\|^2`,
 
-is the Newtonian kernel `Φ` with its pole at the reflection of `x` through the unit sphere,
-rescaled so that it agrees with `Φ(y - x)` on the sphere.  It is harmonic away from the reflected
+is the Newtonian kernel $`\Phi` with its pole at the reflection of $`x` through the unit sphere,
+rescaled so that it agrees with $`\Phi(y - x)` on the sphere. It is harmonic away from the reflected
 pole, in particular on a neighbourhood of the closed ball, so the Green kernel
 
-`G(x, y) = Φ(y - x) - φˣ(y)`
+$`G(x, y) = \Phi(y - x) - \varphi^x(y)`
 
-is harmonic in `y` away from the pole and vanishes for `‖y‖ = 1`.  The corrector is written
-through the identity `‖‖x‖ y - x / ‖x‖‖² = ‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1`, whose right-hand side is
-defined at `x = 0` as well, where the corrector is the constant value of `Φ` on the unit sphere.
+is harmonic in $`y` away from the pole and vanishes for $`\|y\| = 1`. The corrector is written
+through the identity $`\|\|x\| y - x / \|x\|\|^2 = \|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1`,
+whose right-hand side is defined at $`x = 0` as well, where the corrector is the constant value of
+$`\Phi` on the unit sphere.
 
-Outside dimension two, the outward normal derivative of `G(x, ·)` on the unit sphere is the
-negative of the **Poisson kernel** of the ball,
+Outside dimension two, the outward normal derivative of $`G(x, \cdot)` on the unit sphere is the
+negative of the *Poisson kernel* of the ball,
 
-`K(x, y) = (1 - ‖x‖²) / (n ωₙ ‖x - y‖ⁿ)`,
+$`K(x, y) = (1 - \|x\|^2) / (n \omega_n \|x - y\|^n)`,
 
-where `ωₙ` is the volume of the unit ball.  This is the boundary term of Green's representation
-formula on the ball, and the kernel of the Poisson integral solving the Dirichlet problem for the
-Laplacian there.  For a boundary point `y`, the identity `1 - ‖x‖² = -(2 ⟪y, x - y⟫ + ‖x - y‖²)`
-writes `K(·, y)` as a combination of the dipole `⟪y, x - y⟫ ‖x - y‖⁻ⁿ` and the radial power
-`‖x - y‖^(2 - n)`, both harmonic away from `y`; so `K(·, y)` is harmonic in its pole away from
-`y`, in every dimension.
+where $`\omega_n` is the volume of the unit ball. This is the boundary term of Green's
+representation formula on the ball, and the kernel of the Poisson integral solving the Dirichlet
+problem for the Laplacian there. For a boundary point $`y`, the identity
+$`1 - \|x\|^2 = -(2 \langle y, x - y\rangle + \|x - y\|^2)` writes $`K(\cdot, y)` as a combination
+of the dipole $`\langle y, x - y\rangle \|x - y\|^{-n}` and the radial power $`\|x - y\|^{2 - n}`,
+both harmonic away from $`y`; so $`K(\cdot, y)` is harmonic in its pole away from $`y`, in every
+dimension.
 
-The kernel is normalized for the negative Laplacian, as `TauCeti.newtonianKernel` is.  In
+The kernel is normalized for the negative Laplacian, as {name}`TauCeti.newtonianKernel` is. In
 dimension two that kernel vanishes identically, so the planar case is instead
-`TauCeti.planarGreenKernel`, built from the logarithmic kernel.
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Planar")}`TauCeti.planarGreenKernel`, built from
+the logarithmic kernel.
 
 ## Main declarations
 
-* `TauCeti.ballGreenCorrector`: the reflected Newtonian kernel correcting the boundary values.
-* `TauCeti.harmonicOnNhd_ballGreenCorrector`: harmonicity of the corrector inside the ball.
-* `TauCeti.continuousAt_ballGreenCorrector`, `TauCeti.contDiffOn_ballGreenCorrector`,
-  `TauCeti.measurable_ballGreenCorrector`: joint continuity and smoothness off the reflection
-  locus `‖x‖ ‖y‖ = 1`, and joint measurability.
-* `TauCeti.ballGreenKernel`: the Dirichlet Green kernel of the unit ball.
-* `TauCeti.ballGreenKernel_comm`: symmetry of the Green kernel in its two arguments.
-* `TauCeti.harmonicAt_ballGreenKernel`: harmonicity in `y` away from the pole.
-* `TauCeti.ballGreenKernel_eq_zero_of_norm_eq_one_left`,
-  `TauCeti.ballGreenKernel_eq_zero_of_norm_eq_one_right`: vanishing when either argument lies on
-  the unit sphere.
-* `TauCeti.tendsto_ballGreenKernel_of_norm_eq_one_right`: the kernel tends to `0` at every point
-  of the unit sphere.
-* `TauCeti.ballGreenKernel_pos`: positivity inside the ball outside dimension two.
-* `TauCeti.ballGreenKernel_le_newtonianKernel_sub`: outside dimension one, domination by the
-  Newtonian kernel, since the corrector is nonnegative (`TauCeti.ballGreenCorrector_nonneg`).
-* `TauCeti.ballGreenCorrector_one`, `TauCeti.ballGreenKernel_one`: in dimension one, the
-  corrector is `-|1 - ⟪x, y⟫| / 2`, and the Green kernel is the classical
-  `(|1 - ⟪x, y⟫| - ‖y - x‖) / 2`.
-* `TauCeti.newtonianKernel_sub_lt_ballGreenKernel_one`: in dimension one, `Φ(y - x) < G(x, y)`
-  whenever `⟪x, y⟫ ≠ 1`, so domination fails at every pair of points of the ball;
-  `TauCeti.forall_ballGreenKernel_le_newtonianKernel_sub_iff`: the domination holds on the ball
-  exactly when `n ≠ 1`.
-* `TauCeti.abs_ballGreenKernel_le`: the bound `|G(x, y)| ≤ |Φ(y - x)| + |Φ(z)|`, `‖z‖ = 2`, off the
-  diagonal of the ball, from the lower bound `TauCeti.newtonianKernel_le_ballGreenCorrector`.
-* `TauCeti.exists_abs_ballGreenKernel_le`: hence `|G(x, y)| ≤ |Φ(x - y)| + C` off the diagonal of
-  the ball, for some constant `C`.
-* `TauCeti.measurable_ballGreenKernel`: joint measurability.
-* `TauCeti.ballPoissonKernel`: the Poisson kernel of the unit ball.
-* `TauCeti.ballPoissonKernel_eq_zero_of_norm_eq_one_left`: it vanishes for a pole on the sphere.
-* `TauCeti.ballPoissonKernel_le_mul_ballPoissonKernel_zero`,
-  `TauCeti.mul_ballPoissonKernel_zero_le_ballPoissonKernel`: on the unit sphere, the comparison of
-  the Poisson kernel with pole `x` with the kernel with pole at the centre, the kernel bounds behind
-  Harnack's inequality.
-* `TauCeti.contDiffOn_ballPoissonKernel`: joint smoothness of the Poisson kernel off the diagonal.
-* `TauCeti.harmonicAt_ballPoissonKernel_left`, `TauCeti.harmonicOnNhd_ballPoissonKernel_left`:
-  for a boundary point `y`, the Poisson kernel is harmonic in its pole away from `y`.
-* `TauCeti.fderiv_ballGreenKernel_normal`: the outward normal derivative of the Green kernel on
-  the unit sphere is the negative Poisson kernel outside dimension two.
+* {forward}`TauCeti.ballGreenCorrector`: the reflected Newtonian kernel correcting the boundary
+  values.
+* {forward}`TauCeti.harmonicOnNhd_ballGreenCorrector`: harmonicity of the corrector inside the ball.
+* {forward}`TauCeti.continuousAt_ballGreenCorrector`,
+  {forward}`TauCeti.contDiffOn_ballGreenCorrector`,
+  {forward}`TauCeti.measurable_ballGreenCorrector`: joint continuity and smoothness off the
+  reflection locus $`\|x\| \|y\| = 1`, and joint measurability.
+* {forward}`TauCeti.ballGreenKernel`: the Dirichlet Green kernel of the unit ball.
+* {forward}`TauCeti.ballGreenKernel_comm`: symmetry of the Green kernel in its two arguments.
+* {forward}`TauCeti.harmonicAt_ballGreenKernel`: harmonicity in $`y` away from the pole.
+* {forward}`TauCeti.ballGreenKernel_eq_zero_of_norm_eq_one_left`,
+  {forward}`TauCeti.ballGreenKernel_eq_zero_of_norm_eq_one_right`: vanishing when either argument
+  lies on the unit sphere.
+* {forward}`TauCeti.tendsto_ballGreenKernel_of_norm_eq_one_right`: the kernel tends to $`0` at every
+  point of the unit sphere.
+* {forward}`TauCeti.ballGreenKernel_pos`: positivity inside the ball outside dimension two.
+* {forward}`TauCeti.ballGreenKernel_le_newtonianKernel_sub`: outside dimension one, domination by
+  the Newtonian kernel, since the corrector is nonnegative
+  ({forward}`TauCeti.ballGreenCorrector_nonneg`).
+* {forward}`TauCeti.ballGreenCorrector_one`, {forward}`TauCeti.ballGreenKernel_one`: in dimension
+  one, the corrector is $`-|1 - \langle x, y\rangle| / 2`, and the Green kernel is the classical
+  $`(|1 - \langle x, y\rangle| - \|y - x\|) / 2`.
+* {forward}`TauCeti.newtonianKernel_sub_lt_ballGreenKernel_one`: in dimension one,
+  $`\Phi(y - x) < G(x, y)` whenever $`\langle x, y\rangle \ne 1`, so domination fails at every pair
+  of points of the ball; {forward}`TauCeti.forall_ballGreenKernel_le_newtonianKernel_sub_iff`: the
+  domination holds on the ball exactly when $`n \ne 1`.
+* {forward}`TauCeti.abs_ballGreenKernel_le`: the bound $`|G(x, y)| \le |\Phi(y - x)| + |\Phi(z)|`,
+  $`\|z\| = 2`, off the diagonal of the ball, from the lower bound
+  {forward}`TauCeti.newtonianKernel_le_ballGreenCorrector`.
+* {forward}`TauCeti.exists_abs_ballGreenKernel_le`: hence $`|G(x, y)| \le |\Phi(x - y)| + C` off the
+  diagonal of the ball, for some constant $`C`.
+* {forward}`TauCeti.measurable_ballGreenKernel`: joint measurability.
+* {forward}`TauCeti.ballPoissonKernel`: the Poisson kernel of the unit ball.
+* {forward}`TauCeti.ballPoissonKernel_eq_zero_of_norm_eq_one_left`: it vanishes for a pole on the
+  sphere.
+* {forward}`TauCeti.ballPoissonKernel_le_mul_ballPoissonKernel_zero`,
+  {forward}`TauCeti.mul_ballPoissonKernel_zero_le_ballPoissonKernel`: on the unit sphere, the
+  comparison of the Poisson kernel with pole $`x` with the kernel with pole at the centre, the
+  kernel bounds behind Harnack's inequality.
+* {forward}`TauCeti.contDiffOn_ballPoissonKernel`: joint smoothness of the Poisson kernel off the
+  diagonal.
+* {forward}`TauCeti.harmonicAt_ballPoissonKernel_left`,
+  {forward}`TauCeti.harmonicOnNhd_ballPoissonKernel_left`: for a boundary point $`y`, the Poisson
+  kernel is harmonic in its pole away from $`y`.
+* {forward}`TauCeti.fderiv_ballGreenKernel_normal`: the outward normal derivative of the Green
+  kernel on the unit sphere is the negative Poisson kernel outside dimension two.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.4 (Green's function for a ball).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.4 (Green's function for a ball).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.5.
 -/
 
@@ -110,20 +123,21 @@ section Reflection
 
 variable {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The reflection polynomial `‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1` is at least `(1 - ‖x‖ ‖y‖)²`. -/
+/-- The reflection polynomial $`\|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1` is at least
+$`(1 - \|x\| \|y\|)^2`. -/
 theorem one_sub_norm_mul_norm_sq_le (x y : F) :
     (1 - ‖x‖ * ‖y‖) ^ 2 ≤ ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1 := by
   nlinarith [real_inner_le_norm x y]
 
-/-- The reflection polynomial is positive unless `‖x‖ ‖y‖ = 1`; in particular it is positive
-whenever one of `x`, `y` lies in the open unit ball and the other in the closed one. -/
+/-- The reflection polynomial is positive unless $`\|x\| \|y\| = 1`; in particular it is positive
+whenever one of {lean}`x`, {lean}`y` lies in the open unit ball and the other in the closed one. -/
 theorem norm_sq_mul_norm_sq_sub_two_mul_inner_add_one_pos {x y : F} (h : ‖x‖ * ‖y‖ ≠ 1) :
     0 < ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1 :=
   (sq_pos_iff.mpr (sub_ne_zero.mpr h.symm)).trans_le (one_sub_norm_mul_norm_sq_le x y)
 
 omit [InnerProductSpace ℝ F] in
-/-- If `x` lies in the open unit ball and `y` in the closed one, then `‖x‖ ‖y‖ ≠ 1`, so the
-reflection polynomial is positive at `(x, y)`. -/
+/-- If {lean}`x` lies in the open unit ball and {lean}`y` in the closed one, then
+$`\|x\| \|y\| \ne 1`, so the reflection polynomial is positive at $`(x, y)`. -/
 theorem norm_mul_norm_ne_one_of_norm_lt_one_of_norm_le_one {x y : F} (hx : ‖x‖ < 1)
     (hy : ‖y‖ ≤ 1) : ‖x‖ * ‖y‖ ≠ 1 :=
   ((mul_le_of_le_one_right (norm_nonneg x) hy).trans_lt hx).ne
@@ -140,11 +154,11 @@ end Reflection
 
 variable {n : ℕ}
 
-/-- The corrector of the Green kernel of the unit ball with pole `x`: the Newtonian kernel with
-its pole at the reflection `x / ‖x‖²` of `x` through the unit sphere, dilated by `‖x‖` so that it
-matches the Newtonian kernel with pole `x` on the sphere.  It is written through the reflection
-polynomial `‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1`, so at `x = 0` it is the constant value of the Newtonian
-kernel on the unit sphere rather than a separate case. -/
+/-- The corrector of the Green kernel of the unit ball with pole {lean}`x`: the Newtonian kernel
+with its pole at the reflection $`x / \|x\|^2` of {lean}`x` through the unit sphere, dilated by
+$`\|x\|` so that it matches the Newtonian kernel with pole {lean}`x` on the sphere. It is written
+through the reflection polynomial $`\|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1`, so at $`x = 0` it
+is the constant value of the Newtonian kernel on the unit sphere rather than a separate case. -/
 def ballGreenCorrector (n : ℕ) (x y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ((n : ℝ) * ((n : ℝ) - 2) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
     (‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1) ^ ((2 - (n : ℝ)) / 2)
@@ -161,8 +175,8 @@ theorem ballGreenCorrector_comm (x y : EuclideanSpace ℝ (Fin n)) :
     ballGreenCorrector n x y = ballGreenCorrector n y x := by
   rw [ballGreenCorrector_def, ballGreenCorrector_def, real_inner_comm, mul_comm (‖x‖ ^ 2)]
 
-/-- Away from the pole `x = 0`, the corrector is the Newtonian kernel evaluated at
-`‖x‖ • y - x / ‖x‖`, that is, the method-of-images formula `Φ(‖x‖ (y - x*))`. -/
+/-- Away from the pole $`x = 0`, the corrector is the Newtonian kernel evaluated at
+$`\|x\| \cdot y - x / \|x\|`, that is, the method-of-images formula $`\Phi(\|x\| (y - x^*))`. -/
 theorem ballGreenCorrector_eq_newtonianKernel {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0)
     (y : EuclideanSpace ℝ (Fin n)) :
     ballGreenCorrector n x y = newtonianKernel n (‖x‖ • y - ‖x‖⁻¹ • x) := by
@@ -170,7 +184,7 @@ theorem ballGreenCorrector_eq_newtonianKernel {x : EuclideanSpace ℝ (Fin n)} (
     ← norm_sq_norm_smul_sub_inv_norm_smul (norm_ne_zero_iff.mpr hx) y,
     ← Real.sq_rpow_div_two (norm_nonneg _)]
 
-/-- At the pole `x = 0`, the corrector is the constant value of the Newtonian kernel on the unit
+/-- At the pole $`x = 0`, the corrector is the constant value of the Newtonian kernel on the unit
 sphere. -/
 @[simp]
 theorem ballGreenCorrector_zero_left (y : EuclideanSpace ℝ (Fin n)) :
@@ -178,7 +192,7 @@ theorem ballGreenCorrector_zero_left (y : EuclideanSpace ℝ (Fin n)) :
       ((n : ℝ) * ((n : ℝ) - 2) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ := by
   simp [ballGreenCorrector_def]
 
-/-- At the center `y = 0`, the corrector is the constant value of the Newtonian kernel on the unit
+/-- At the center $`y = 0`, the corrector is the constant value of the Newtonian kernel on the unit
 sphere. -/
 @[simp]
 theorem ballGreenCorrector_zero_right (x : EuclideanSpace ℝ (Fin n)) :
@@ -186,7 +200,8 @@ theorem ballGreenCorrector_zero_right (x : EuclideanSpace ℝ (Fin n)) :
       ((n : ℝ) * ((n : ℝ) - 2) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ := by
   rw [ballGreenCorrector_comm, ballGreenCorrector_zero_left]
 
-/-- For `y` on the unit sphere, the corrector agrees with the Newtonian kernel with pole `x`. -/
+/-- For {lean}`y` on the unit sphere, the corrector agrees with the Newtonian kernel with pole
+{lean}`x`. -/
 @[simp]
 theorem ballGreenCorrector_eq_newtonianKernel_sub_of_norm_eq_one_right
     (x : EuclideanSpace ℝ (Fin n)) {y : EuclideanSpace ℝ (Fin n)} (hy : ‖y‖ = 1) :
@@ -194,8 +209,8 @@ theorem ballGreenCorrector_eq_newtonianKernel_sub_of_norm_eq_one_right
   rw [ballGreenCorrector_def, newtonianKernel_def, ← norm_sub_sq_eq_of_norm_eq_one x hy,
     ← Real.sq_rpow_div_two (norm_nonneg _)]
 
-/-- For a pole `x` on the unit sphere, the corrector agrees with the Newtonian kernel with
-pole `x`. -/
+/-- For a pole {lean}`x` on the unit sphere, the corrector agrees with the Newtonian kernel with
+pole {lean}`x`. -/
 @[simp]
 theorem ballGreenCorrector_eq_newtonianKernel_sub_of_norm_eq_one_left
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ = 1) (y : EuclideanSpace ℝ (Fin n)) :
@@ -203,10 +218,11 @@ theorem ballGreenCorrector_eq_newtonianKernel_sub_of_norm_eq_one_left
   rw [ballGreenCorrector_comm, ballGreenCorrector_eq_newtonianKernel_sub_of_norm_eq_one_right y hx,
     newtonianKernel_sub_comm]
 
-/-- The corrector is harmonic in `y` wherever the reflection polynomial
-`‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1` is positive, that is, away from the reflected pole `x / ‖x‖²`; by
-`norm_sq_mul_norm_sq_sub_two_mul_inner_add_one_pos` this holds wherever `‖x‖ ‖y‖ ≠ 1`, in
-particular on a neighbourhood of the closed unit ball when the pole `x` lies in the open ball. -/
+/-- The corrector is harmonic in {lean}`y` wherever the reflection polynomial
+$`\|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1` is positive, that is, away from the reflected pole
+$`x / \|x\|^2`; by {name}`norm_sq_mul_norm_sq_sub_two_mul_inner_add_one_pos` this holds wherever
+$`\|x\| \|y\| \ne 1`, in particular on a neighbourhood of the closed unit ball when the pole
+{lean}`x` lies in the open ball. -/
 theorem harmonicAt_ballGreenCorrector {x y : EuclideanSpace ℝ (Fin n)}
     (h : 0 < ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1) :
     HarmonicAt (ballGreenCorrector n x) y := by
@@ -264,8 +280,8 @@ private theorem inv_mul_div_two_mul_two (hn : n ≠ 2) (w : ℝ) :
   field_simp
   ring
 
-/-- The Fréchet derivative of the corrector in `y`, wherever the reflection polynomial
-`‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1` is positive. -/
+/-- The Fréchet derivative of the corrector in {lean}`y`, wherever the reflection polynomial
+$`\|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1` is positive. -/
 theorem hasFDerivAt_ballGreenCorrector (hn : n ≠ 2) {x y : EuclideanSpace ℝ (Fin n)}
     (h : 0 < ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1) :
     HasFDerivAt (ballGreenCorrector n x)
@@ -296,7 +312,7 @@ theorem hasFDerivAt_ballGreenCorrector (hn : n ≠ 2) {x y : EuclideanSpace ℝ 
     ((‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1) ^ (-(n : ℝ) / 2) *
       (‖x‖ ^ 2 * ⟪y, v⟫_ℝ - ⟪x, v⟫_ℝ)) * this
 
-/-- The corrector is jointly continuous wherever `‖x‖ ‖y‖ ≠ 1`, that is, off the reflection
+/-- The corrector is jointly continuous wherever $`\|x\| \|y\| \ne 1`, that is, off the reflection
 locus. -/
 theorem continuousAt_ballGreenCorrector {x y : EuclideanSpace ℝ (Fin n)} (h : ‖x‖ * ‖y‖ ≠ 1) :
     ContinuousAt (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) =>
@@ -305,8 +321,8 @@ theorem continuousAt_ballGreenCorrector {x y : EuclideanSpace ℝ (Fin n)} (h : 
   exact continuousAt_const.mul (ContinuousAt.rpow_const (by fun_prop)
     (Or.inl (norm_sq_mul_norm_sq_sub_two_mul_inner_add_one_pos h).ne'))
 
-/-- The corrector is jointly smooth on the set where `‖x‖ ‖y‖ ≠ 1`, that is, off the reflection
-locus. -/
+/-- The corrector is jointly smooth on the set where $`\|x\| \|y\| \ne 1`, that is, off the
+reflection locus. -/
 theorem contDiffOn_ballGreenCorrector {k : WithTop ℕ∞} :
     ContDiffOn ℝ k (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) =>
       ballGreenCorrector n p.1 p.2) {p | ‖p.1‖ * ‖p.2‖ ≠ 1} := by
@@ -327,9 +343,9 @@ theorem measurable_ballGreenCorrector (n : ℕ) :
 
 /-! ### The Green kernel -/
 
-/-- The Dirichlet Green kernel of the Euclidean unit ball with pole `x`: the Newtonian kernel
-with pole `x`, corrected by the reflected kernel so that the difference vanishes on the unit
-sphere.  For a pole in the open ball it is harmonic in `y` away from `x`. -/
+/-- The Dirichlet Green kernel of the Euclidean unit ball with pole {lean}`x`: the Newtonian kernel
+with pole {lean}`x`, corrected by the reflected kernel so that the difference vanishes on the unit
+sphere.  For a pole in the open ball it is harmonic in {lean}`y` away from {lean}`x`. -/
 def ballGreenKernel (n : ℕ) (x y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   newtonianKernel n (y - x) - ballGreenCorrector n x y
 
@@ -339,18 +355,18 @@ theorem ballGreenKernel_def (x y : EuclideanSpace ℝ (Fin n)) :
   rw [ballGreenKernel]
 
 /-- In dimension two the normalizing constants of the Newtonian kernel and of the corrector are
-`0⁻¹ = 0`, so `TauCeti.ballGreenKernel 2` is the zero function. -/
+$`0^{-1} = 0`, so {lean}`TauCeti.ballGreenKernel 2` is the zero function. -/
 @[simp]
 theorem ballGreenKernel_two : ballGreenKernel 2 = 0 :=
   funext₂ fun x y => by simp [ballGreenKernel_def, ballGreenCorrector_def]
 
 /-- In dimension zero the normalizing constants of the Newtonian kernel and of the corrector are
-`0⁻¹ = 0`, so `TauCeti.ballGreenKernel 0` is the zero function. -/
+$`0^{-1} = 0`, so {lean}`TauCeti.ballGreenKernel 0` is the zero function. -/
 @[simp]
 theorem ballGreenKernel_dim_zero : ballGreenKernel 0 = 0 :=
   funext₂ fun x y => by simp [ballGreenKernel_def, ballGreenCorrector_def]
 
-/-- The Green kernel with pole `x`, as a function of the variable. -/
+/-- The Green kernel with pole {lean}`x`, as a function of the variable. -/
 private theorem ballGreenKernel_fun (x : EuclideanSpace ℝ (Fin n)) :
     ballGreenKernel n x = fun z => newtonianKernel n (z - x) - ballGreenCorrector n x z := by
   funext z
@@ -362,7 +378,7 @@ theorem ballGreenKernel_comm (x y : EuclideanSpace ℝ (Fin n)) :
   rw [ballGreenKernel_def, ballGreenKernel_def, newtonianKernel_sub_comm,
     ballGreenCorrector_comm]
 
-/-- The Green kernel of the unit ball vanishes for `y` on the unit sphere. -/
+/-- The Green kernel of the unit ball vanishes for {lean}`y` on the unit sphere. -/
 @[simp]
 theorem ballGreenKernel_eq_zero_of_norm_eq_one_right (x : EuclideanSpace ℝ (Fin n))
     {y : EuclideanSpace ℝ (Fin n)} (hy : ‖y‖ = 1) :
@@ -370,15 +386,15 @@ theorem ballGreenKernel_eq_zero_of_norm_eq_one_right (x : EuclideanSpace ℝ (Fi
   rw [ballGreenKernel_def, ballGreenCorrector_eq_newtonianKernel_sub_of_norm_eq_one_right x hy,
     sub_self]
 
-/-- The Green kernel of the unit ball vanishes for a pole `x` on the unit sphere. -/
+/-- The Green kernel of the unit ball vanishes for a pole {lean}`x` on the unit sphere. -/
 @[simp]
 theorem ballGreenKernel_eq_zero_of_norm_eq_one_left {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ = 1)
     (y : EuclideanSpace ℝ (Fin n)) :
     ballGreenKernel n x y = 0 := by
   rw [ballGreenKernel_comm, ballGreenKernel_eq_zero_of_norm_eq_one_right y hx]
 
-/-- The Green kernel of the unit ball is harmonic in `y` away from the pole, wherever the
-reflection polynomial `‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1` is positive. -/
+/-- The Green kernel of the unit ball is harmonic in {lean}`y` away from the pole, wherever the
+reflection polynomial $`\|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1` is positive. -/
 theorem harmonicAt_ballGreenKernel {x y : EuclideanSpace ℝ (Fin n)} (hxy : y ≠ x)
     (h : 0 < ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1) :
     HarmonicAt (ballGreenKernel n x) y := by
@@ -386,8 +402,8 @@ theorem harmonicAt_ballGreenKernel {x y : EuclideanSpace ℝ (Fin n)} (hxy : y �
   exact (harmonicAt_newtonianKernel_sub n hxy).sub (harmonicAt_ballGreenCorrector h)
 
 open Filter Topology in
-/-- The Green kernel of the unit ball with any pole `x` tends to `0` at every point `ξ` of the
-unit sphere. -/
+/-- The Green kernel of the unit ball with any pole {lean}`x` tends to $`0` at every point {lean}`ξ`
+of the unit sphere. -/
 theorem tendsto_ballGreenKernel_of_norm_eq_one_right (x : EuclideanSpace ℝ (Fin n))
     {ξ : EuclideanSpace ℝ (Fin n)} (hξ : ‖ξ‖ = 1) : Tendsto (ballGreenKernel n x) (𝓝 ξ) (𝓝 0) := by
   rcases eq_or_ne ‖x‖ 1 with hx | hx
@@ -431,8 +447,8 @@ theorem ballGreenKernel_pos (hn : n ≠ 2) {x y : EuclideanSpace ℝ (Fin n)} (h
     (newtonianKernel_rpow_sq_lt n hn
       (pos_of_ne_euclideanSpace hxy) hsub hlt))
 
-/-- The Fréchet derivative of the Green kernel of the unit ball in `y`, away from the pole and
-wherever the reflection polynomial `‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1` is positive. -/
+/-- The Fréchet derivative of the Green kernel of the unit ball in {lean}`y`, away from the pole and
+wherever the reflection polynomial $`\|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1` is positive. -/
 theorem hasFDerivAt_ballGreenKernel (hn : n ≠ 2) {x y : EuclideanSpace ℝ (Fin n)} (hxy : y ≠ x)
     (h : 0 < ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1) :
     HasFDerivAt (ballGreenKernel n x)
@@ -457,15 +473,16 @@ theorem ballGreenCorrector_nonneg (hn : n ≠ 1) (x y : EuclideanSpace ℝ (Fin 
   exact mul_nonneg (inv_nonneg.2 (mul_nonneg hc (volume_real_unitBall_pos n).le))
     (Real.rpow_nonneg ((sq_nonneg _).trans (one_sub_norm_mul_norm_sq_le x y)) _)
 
-/-- **The Green kernel of the unit ball is dominated by the Newtonian kernel.** Outside dimension
-one, `G(x, y) ≤ Φ(y - x)` for all `x` and `y`. -/
+/-- *The Green kernel of the unit ball is dominated by the Newtonian kernel.* Outside dimension
+one, $`G(x, y) \le \Phi(y - x)` for all {lean}`x` and {lean}`y`. -/
 theorem ballGreenKernel_le_newtonianKernel_sub (hn : n ≠ 1) (x y : EuclideanSpace ℝ (Fin n)) :
     ballGreenKernel n x y ≤ newtonianKernel n (y - x) := by
   rw [ballGreenKernel_def]
   exact sub_le_self _ (ballGreenCorrector_nonneg hn x y)
 
-/-- In dimension one the corrector of the Green kernel of the unit ball is `-|1 - ⟪x, y⟫| / 2`:
-on the line `⟪x, y⟫² = ‖x‖² ‖y‖²`, so the reflection polynomial is `(1 - ⟪x, y⟫)²`. -/
+/-- In dimension one the corrector of the Green kernel of the unit ball is
+{lean}`-|1 - ⟪x, y⟫| / 2`: on the line $`\langle x, y\rangle^2 = \|x\|^2 \|y\|^2`, so the reflection
+polynomial is $`(1 - \langle x, y\rangle)^2`. -/
 theorem ballGreenCorrector_one (x y : EuclideanSpace ℝ (Fin 1)) :
     ballGreenCorrector 1 x y = -|1 - ⟪x, y⟫_ℝ| / 2 := by
   have hP : ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫_ℝ + 1 = (1 - ⟪x, y⟫_ℝ) ^ 2 := by
@@ -477,19 +494,20 @@ theorem ballGreenCorrector_one (x y : EuclideanSpace ℝ (Fin 1)) :
     volume_real_ball_of_finrank_eq_one finrank_euclideanSpace_fin 0 zero_le_one, hP]
   norm_num [← Real.sqrt_eq_rpow, Real.sqrt_sq_eq_abs, div_eq_inv_mul]
 
-/-- **The Green kernel of the unit interval.** In dimension one
-`G(x, y) = (|1 - ⟪x, y⟫| - ‖y - x‖) / 2`; for `x`, `y` in `(-1, 1)` this is the classical
-`(1 - x y - |x - y|) / 2`. -/
+/-- *The Green kernel of the unit interval.* In dimension one
+$`G(x, y) = (|1 - \langle x, y\rangle| - \|y - x\|) / 2`; for {lean}`x`, {lean}`y` in $`(-1, 1)`
+this is the classical $`(1 - x y - |x - y|) / 2`. -/
 theorem ballGreenKernel_one (x y : EuclideanSpace ℝ (Fin 1)) :
     ballGreenKernel 1 x y = (|1 - ⟪x, y⟫_ℝ| - ‖y - x‖) / 2 := by
   rw [ballGreenKernel_def, newtonianKernel_one, ballGreenCorrector_one]
   ring
 
-/-- **In dimension one the Green kernel of the unit ball lies strictly above the Newtonian
-kernel**: `Φ(y - x) < G(x, y)` whenever `⟪x, y⟫ ≠ 1`, in particular for all `x`, `y` in the open
-unit ball. So the domination `G(x, y) ≤ Φ(y - x)` of
-`TauCeti.ballGreenKernel_le_newtonianKernel_sub` fails at every pair of points of the ball when
-`n = 1`: there `G(x, y) - Φ(y - x) = |1 - ⟪x, y⟫| / 2` is the negative of the corrector. -/
+/-- *In dimension one the Green kernel of the unit ball lies strictly above the Newtonian kernel*:
+$`\Phi(y - x) < G(x, y)` whenever {lean}`⟪x, y⟫ ≠ 1`, in particular for all {lean}`x`, {lean}`y` in
+the open unit ball. So the domination $`G(x, y) \le \Phi(y - x)` of
+{name}`TauCeti.ballGreenKernel_le_newtonianKernel_sub` fails at every pair of points of the ball
+when $`n = 1`: there $`G(x, y) - \Phi(y - x) = |1 - \langle x, y\rangle| / 2` is the negative of the
+corrector. -/
 theorem newtonianKernel_sub_lt_ballGreenKernel_one {x y : EuclideanSpace ℝ (Fin 1)}
     (hxy : ⟪x, y⟫_ℝ ≠ 1) :
     newtonianKernel 1 (y - x) < ballGreenKernel 1 x y := by
@@ -497,11 +515,14 @@ theorem newtonianKernel_sub_lt_ballGreenKernel_one {x y : EuclideanSpace ℝ (Fi
   rw [ballGreenKernel_def, ballGreenCorrector_one]
   linarith
 
-/-- **The Green kernel of the unit ball is dominated by the Newtonian kernel exactly outside
-dimension one.** `G(x, y) ≤ Φ(y - x)` for all `x`, `y` in the open unit ball of `ℝⁿ` if and only
-if `n ≠ 1`. In dimension two both kernels vanish identically, and the planar Green kernel
-`TauCeti.planarGreenKernel` built from the logarithmic kernel is not dominated either
-(`TauCeti.planarNewtonianKernel_sub_lt_planarGreenKernel_neg`). -/
+/-- *The Green kernel of the unit ball is dominated by the Newtonian kernel exactly outside
+dimension one.* $`G(x, y) \le \Phi(y - x)` for all $`x`, $`y` in the open unit ball of
+$`\mathbb{R}^n` if and only if $`n \ne 1`. In dimension two both kernels vanish identically, and the
+planar Green kernel
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Planar")}`TauCeti.planarGreenKernel` built from
+the logarithmic kernel is not dominated either
+({name (scope := "TauCeti.Analysis.PDE.GreenFunction.Planar")}`TauCeti.planarNewtonianKernel_sub_lt_planarGreenKernel_neg`).
+-/
 theorem forall_ballGreenKernel_le_newtonianKernel_sub_iff :
     (∀ x y : EuclideanSpace ℝ (Fin n), ‖x‖ < 1 → ‖y‖ < 1 →
       ballGreenKernel n x y ≤ newtonianKernel n (y - x)) ↔ n ≠ 1 := by
@@ -510,10 +531,11 @@ theorem forall_ballGreenKernel_le_newtonianKernel_sub_iff :
   have h0 : ‖(0 : EuclideanSpace ℝ (Fin 1))‖ < 1 := by simp
   exact (newtonianKernel_sub_lt_ballGreenKernel_one (by simp)).not_ge (h 0 0 h0 h0)
 
-/-- The corrector is bounded below by the value of the Newtonian kernel at distance `2` whenever
-`‖x‖ ‖y‖ < 1`: outside dimension two the corrector is the radially decreasing profile of `Φ` at
-the square root of the reflection polynomial `‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1`, which lies in `(0, 4]`,
-and in dimension two both sides vanish. -/
+/-- The corrector is bounded below by the value of the Newtonian kernel at distance $`2` whenever
+$`\|x\| \|y\| < 1`: outside dimension two the corrector is the radially decreasing profile of
+$`\Phi` at the square root of the reflection polynomial
+$`\|x\|^2 \|y\|^2 - 2 \langle x, y\rangle + 1`, which lies in $`(0, 4]`, and in dimension two both
+sides vanish. -/
 theorem newtonianKernel_le_ballGreenCorrector {x y z : EuclideanSpace ℝ (Fin n)}
     (hxy : ‖x‖ * ‖y‖ < 1) (hz : ‖z‖ = 2) :
     newtonianKernel n z ≤ ballGreenCorrector n x y := by
@@ -530,8 +552,8 @@ theorem newtonianKernel_le_ballGreenCorrector {x y z : EuclideanSpace ℝ (Fin n
   · rw [heq]
 
 /-- The Green kernel of the unit ball is bounded off the diagonal by
-`|G(x, y)| ≤ |Φ(y - x)| + |Φ(z)|` for any `z` with `‖z‖ = 2`; so `|G(x, ·)|` is integrable over the
-ball, uniformly in `x`. -/
+$`|G(x, y)| \le |\Phi(y - x)| + |\Phi(z)|` for any {lean}`z` with $`\|z\| = 2`; so $`|G(x, \cdot)|`
+is integrable over the ball, uniformly in {lean}`x`. -/
 theorem abs_ballGreenKernel_le {x y z : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ < 1) (hy : ‖y‖ < 1)
     (hxy : y ≠ x) (hz : ‖z‖ = 2) :
     |ballGreenKernel n x y| ≤ |newtonianKernel n (y - x)| + |newtonianKernel n z| := by
@@ -544,8 +566,8 @@ theorem abs_ballGreenKernel_le {x y z : EuclideanSpace ℝ (Fin n)} (hx : ‖x�
   rw [ballGreenKernel_def] at hG ⊢
   linarith [le_abs_self (newtonianKernel n (y - x)), neg_abs_le (newtonianKernel n z)]
 
-/-- **The Green kernel of the unit ball is dominated by the Newtonian kernel.** There is a constant
-`C` with `|G(x, y)| ≤ |Φ(x - y)| + C` for all `x ≠ y` in the unit ball. -/
+/-- *The Green kernel of the unit ball is dominated by the Newtonian kernel.* There is a constant
+$`C` with $`|G(x, y)| \le |\Phi(x - y)| + C` for all $`x \ne y` in the unit ball. -/
 theorem exists_abs_ballGreenKernel_le (n : ℕ) :
     ∃ C : ℝ, ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ y ∈ ball 0 1, x ≠ y →
       |ballGreenKernel n x y| ≤ |newtonianKernel n (x - y)| + C := by
@@ -567,11 +589,11 @@ theorem measurable_ballGreenKernel (n : ℕ) :
 
 /-- The Poisson kernel of the Euclidean unit ball,
 
-`K(x, y) = (1 - ‖x‖²) / (n ωₙ ‖x - y‖ⁿ)`,
+$`K(x, y) = (1 - \|x\|^2) / (n \omega_n \|x - y\|^n)`,
 
-for `x` in the ball and `y` on the unit sphere; `ωₙ` is the volume of the unit ball.  Outside
-dimension two, it is the negative outward normal derivative of `ballGreenKernel n x` on the
-sphere. -/
+for {lean}`x` in the ball and {lean}`y` on the unit sphere; $`\omega_n` is the volume of the unit
+ball. Outside dimension two, it is the negative outward normal derivative of
+{lean}`ballGreenKernel n x` on the sphere. -/
 def ballPoissonKernel (n : ℕ) (x y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (1 - ‖x‖ ^ 2) /
     ((n : ℝ) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1) * ‖x - y‖ ^ n)
@@ -583,7 +605,7 @@ theorem ballPoissonKernel_def (x y : EuclideanSpace ℝ (Fin n)) :
         ((n : ℝ) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1) * ‖x - y‖ ^ n) := by
   rw [ballPoissonKernel]
 
-/-- The Poisson kernel of the unit ball vanishes for a pole `x` on the unit sphere. -/
+/-- The Poisson kernel of the unit ball vanishes for a pole {lean}`x` on the unit sphere. -/
 @[simp]
 theorem ballPoissonKernel_eq_zero_of_norm_eq_one_left {x : EuclideanSpace ℝ (Fin n)}
     (hx : ‖x‖ = 1) (y : EuclideanSpace ℝ (Fin n)) : ballPoissonKernel n x y = 0 := by
@@ -611,9 +633,9 @@ theorem ballPoissonKernel_pos_on_sphere (x : EuclideanSpace ℝ (Fin n)) (hx : �
   rw [h] at hx
   linarith
 
-/-- On the unit sphere, the Poisson kernel with pole `x` is at most
-`(1 + ‖x‖) / (1 - ‖x‖) ^ (n - 1)` times the Poisson kernel with pole at the centre, which is the
-constant `1 / (n ωₙ)`.  This is the upper half of the kernel comparison behind Harnack's
+/-- On the unit sphere, the Poisson kernel with pole {lean}`x` is at most
+$`(1 + \|x\|) / (1 - \|x\|)^{n - 1}` times the Poisson kernel with pole at the centre, which is the
+constant $`1 / (n \omega_n)`.  This is the upper half of the kernel comparison behind Harnack's
 inequality with the sharp constant. -/
 theorem ballPoissonKernel_le_mul_ballPoissonKernel_zero {x y : EuclideanSpace ℝ (Fin n)}
     (hx : ‖x‖ < 1) (hy : ‖y‖ = 1) :
@@ -636,8 +658,8 @@ theorem ballPoissonKernel_le_mul_ballPoissonKernel_zero {x y : EuclideanSpace �
         field_simp
         ring
 
-/-- On the unit sphere, the Poisson kernel with pole `x` is at least
-`(1 - ‖x‖) / (1 + ‖x‖) ^ (n - 1)` times the Poisson kernel with pole at the centre.  This is the
+/-- On the unit sphere, the Poisson kernel with pole {lean}`x` is at least
+$`(1 - \|x\|) / (1 + \|x\|)^{n - 1}` times the Poisson kernel with pole at the centre.  This is the
 lower half of the kernel comparison behind Harnack's inequality with the sharp constant. -/
 theorem mul_ballPoissonKernel_zero_le_ballPoissonKernel {x y : EuclideanSpace ℝ (Fin n)}
     (hx : ‖x‖ < 1) (hy : ‖y‖ = 1) :
@@ -707,8 +729,9 @@ theorem integrableOn_ballPoissonKernel
         isCompact_univ
   exact hint.integrableOn
 
-/-- For a boundary point `y`, the Poisson kernel splits, away from `y`, into a dipole and a
-radial power centred at `y`, using `1 - ‖x‖² = -(2 ⟪y, x - y⟫ + ‖x - y‖²)` on the unit sphere. -/
+/-- For a boundary point {lean}`y`, the Poisson kernel splits, away from {lean}`y`, into a dipole
+and a radial power centred at {lean}`y`, using
+$`1 - \|x\|^2 = -(2 \langle y, x - y\rangle + \|x - y\|^2)` on the unit sphere. -/
 private theorem ballPoissonKernel_eq_of_norm_eq_one {x y : EuclideanSpace ℝ (Fin n)}
     (hy : ‖y‖ = 1) (hxy : x ≠ y) :
     ballPoissonKernel n x y =
@@ -724,8 +747,8 @@ private theorem ballPoissonKernel_eq_of_norm_eq_one {x y : EuclideanSpace ℝ (F
     Real.rpow_natCast, div_eq_mul_inv, mul_inv]
   ring
 
-/-- For a point `y` of the unit sphere, the Poisson kernel `x ↦ K(x, y)` is harmonic in its pole
-`x` away from `y`, in particular throughout the open unit ball. -/
+/-- For a point {lean}`y` of the unit sphere, the Poisson kernel $`x \mapsto K(x, y)` is harmonic in
+its pole {lean}`x` away from {lean}`y`, in particular throughout the open unit ball. -/
 theorem harmonicAt_ballPoissonKernel_left {x y : EuclideanSpace ℝ (Fin n)} (hy : ‖y‖ = 1)
     (hxy : x ≠ y) :
     HarmonicAt (fun z ↦ ballPoissonKernel n z y) x := by
@@ -743,15 +766,15 @@ theorem harmonicAt_ballPoissonKernel_left {x y : EuclideanSpace ℝ (Fin n)} (hy
     rw [← sub_eq_add_neg, ballPoissonKernel_eq_of_norm_eq_one hy hz]
   exact (harmonicAt_congr_nhds heq).2 (harmonicAt_comp_add_right_iff.2 hG)
 
-/-- For a point `y` of the unit sphere, the Poisson kernel `x ↦ K(x, y)` is harmonic on the
-complement of `{y}`. -/
+/-- For a point {lean}`y` of the unit sphere, the Poisson kernel $`x \mapsto K(x, y)` is harmonic on
+the complement of {lean}`({y} : Set (EuclideanSpace ℝ (Fin n)))`. -/
 theorem harmonicOnNhd_ballPoissonKernel_left {y : EuclideanSpace ℝ (Fin n)} (hy : ‖y‖ = 1) :
     HarmonicOnNhd (fun z ↦ ballPoissonKernel n z y) {y}ᶜ :=
   fun _ hx ↦ harmonicAt_ballPoissonKernel_left hy hx
 
-/-- **Outside dimension two, the Poisson kernel is the negative normal derivative of the Green
-kernel.** On the unit sphere, the derivative of the Green kernel with pole `x`, taken in the
-direction of the outward unit normal `y`, is the negative of the Poisson kernel. For a pole on
+/-- *Outside dimension two, the Poisson kernel is the negative normal derivative of the Green
+kernel.* On the unit sphere, the derivative of the Green kernel with pole {lean}`x`, taken in the
+direction of the outward unit normal {lean}`y`, is the negative of the Poisson kernel. For a pole on
 the sphere both sides vanish. -/
 theorem fderiv_ballGreenKernel_normal (hn : n ≠ 2) {x y : EuclideanSpace ℝ (Fin n)}
     (hy : ‖y‖ = 1) :
@@ -776,8 +799,8 @@ theorem fderiv_ballGreenKernel_normal (hn : n ≠ 2) {x y : EuclideanSpace ℝ (
   rw [div_eq_mul_inv, mul_inv]
   ring
 
-/-- Outside dimension two, the radial derivative of the Green kernel of the unit ball at a
-boundary point `y`, along the ray from the center through `y`, is the negative of the Poisson
+/-- Outside dimension two, the radial derivative of the Green kernel of the unit ball at a boundary
+point {lean}`y`, along the ray from the center through {lean}`y`, is the negative of the Poisson
 kernel. -/
 theorem hasDerivAt_ballGreenKernel_radial (hn : n ≠ 2) {x y : EuclideanSpace ℝ (Fin n)}
     (hy : ‖y‖ = 1) :

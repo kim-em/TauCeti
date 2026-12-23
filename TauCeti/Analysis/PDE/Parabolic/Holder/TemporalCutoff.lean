@@ -9,14 +9,16 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Two
 public import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 
+set_option doc.verso true
+
 /-!
 # Temporal cutoffs in the order-two parabolic Hölder space
 
-The time derivative of a cutoff changing from zero to one on an interval of length `δ`
-has supremum of size `δ⁻¹` and parabolic `α`-Hölder seminorm of size `δ^(-1 - α/2)`.
-These bounds are uniform in the position of the transition, the spatial variable,
-and the containing time slab.
-Unlike a compactly supported space-time cutoff, it is one on an entire later time slab.
+The time derivative of a cutoff changing from zero to one on an interval of length $`\delta` has
+supremum of size $`\delta^{-1}` and parabolic $`\alpha`-Hölder seminorm of size
+$`\delta^{-1 - \alpha/2}`. These bounds are uniform in the position of the transition, the spatial
+variable, and the containing time slab. Unlike a compactly supported space-time cutoff, it is one on
+an entire later time slab.
 
 Such cutoffs remove the initial trace when applying a closed-slab Schauder estimate away
 from the initial time. The scale of their time derivative is essential in the resulting
@@ -24,7 +26,7 @@ positive-time estimates. The construction uses Mathlib's smooth transition funct
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004),
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004),
   Chapter 4 (time localization for parabolic estimates).
 -/
 
@@ -110,13 +112,13 @@ private theorem exists_scaled_time_deriv {M : ℝ≥0}
   rw [HolderSpace.norm_def, HolderSpace.coe_toBoundedContinuousFunction]
   exact add_le_add hsup hsemi
 
-/-- **Temporal cutoffs with parabolic scaling.** For `α ≤ 2`, one constant works for every
-transition interval `[s, s + δ]` and every closed time slab. The cutoff is zero before the
-transition, one afterwards, has zero spatial derivatives, and its order-two norm is bounded
-by `1 + M / δ + M δ^(-1 - α/2)`. Its value and time derivative are given explicitly by the
-rescaled smooth transition and its derivative. The derivative's supremum and parabolic
-Hölder seminorm are bounded separately by `M / δ` and `M δ^(-1 - α/2)`.
-In particular the norm is `O(δ^(-1 - α/2))` as `δ ↓ 0`. -/
+/-- *Temporal cutoffs with parabolic scaling.* For $`\alpha \le 2`, one constant works for every
+transition interval $`[s, s + \delta]` and every closed time slab. The cutoff is zero before the
+transition, one afterwards, has zero spatial derivatives, and its order-two norm is bounded by
+$`1 + M / \delta + M \delta^{-1 - \alpha/2}`. Its value and time derivative are given explicitly by
+the rescaled smooth transition and its derivative. The derivative's supremum and parabolic Hölder
+seminorm are bounded separately by $`M / \delta` and $`M \delta^{-1 - \alpha/2}`. In particular the
+norm is $`O(\delta^{-1 - \alpha/2})` as $`\delta \downarrow 0`. -/
 theorem exists_temporal_cutoff (hα : α ≤ 2) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ {δ : ℝ}, 0 < δ → ∀ (s a b : ℝ) (hab : a < b),
       ∃ χ : ParabolicC2HolderSpace α E ℝ hab,

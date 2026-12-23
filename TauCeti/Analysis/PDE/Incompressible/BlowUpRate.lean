@@ -11,41 +11,48 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.PDE.Incompressible.MildSolution.Strong
 import TauCeti.Analysis.PDE.Incompressible.WeakStrongUniqueness
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.RestrictIoo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leray's lower bound on the blow-up rate
 
-Let `E` have dimension three and `ν > 0`. Let `u` be a strong solution of the Navier–Stokes
-equations with no force and initial value `u₀ ∈ H¹_σ(E)` on `(0, T')` for every `T' < T*`, and
-suppose that `T*` is a blow-up time: the gradient of `u` is not in `L^∞(0, T*; L²)`. Then
-`‖∇u(t)‖₂⁴ ≥ c ν³ / (T* - t)` for almost every `t ∈ (0, T*)`, and `T* ‖∇u₀‖₂⁴ ≥ c ν³`, with a
-constant `c > 0` independent of `ν`, `u₀` and `T*`. This is Leray's lower bound
-(Ozanski–Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern review of
-"Sur le mouvement d'un liquide visqueux emplissant l'espace"*, Corollaries 3.11 and 3.12, p. 35,
-at `ν = 1`). In the form `‖∇u(t)‖₂ ≥ c ν^{3/4} (T* - t)^{-1/4}` it is
-`TauCeti.exists_mul_rpow_le_sqrt_gradientForm`. Here `‖∇v‖₂²` is
-`TauCeti.SolenoidalW1p.gradientForm` on the diagonal.
+Let $`E` have dimension three and $`\nu > 0`. Let $`u` be a strong solution of the Navier–Stokes
+equations with no force and initial value $`u_0 \in H^1_{\sigma}(E)` on $`(0, T')` for every
+$`T' < T^*`, and suppose that $`T^*` is a blow-up time: the gradient of $`u` is not in
+$`L^\infty(0, T^*; L^2)`. Then $`\|\nabla u(t)\|_2^4 \ge c \nu^3 / (T^* - t)` for almost every
+$`t \in (0, T^*)`, and $`T^* \|\nabla u_0\|_2^4 \ge c \nu^3`, with a constant $`c > 0` independent
+of $`\nu`, $`u_0` and $`T^*`. This is Leray's lower bound (Ozanski–Pooley, *Leray's fundamental work
+on the Navier–Stokes equations: a modern review of "Sur le mouvement d'un liquide visqueux
+emplissant l'espace"*, Corollaries 3.11 and 3.12, p. 35, at $`\nu = 1`). In the form
+$`\|\nabla u(t)\|_2 \ge c \nu^{3/4} (T^* - t)^{-1/4}` it is
+{forward}`TauCeti.exists_mul_rpow_le_sqrt_gradientForm`. Here $`\|\nabla v\|_2^2` is
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal.
 
-As a consequence `∫₀^{T*} ‖∇u(t)‖₂⁴ dt = ∞`, since `(T* - t)⁻¹` is not integrable near `T*`: a
-strong solution whose gradient lies in `L⁴(0, T*; L²)` does not blow up at `T*`
-(`TauCeti.not_integrableOn_gradientForm_sq`).
+As a consequence $`\int_0^{T^*} \|\nabla u(t)\|_2^4 \, dt = \infty`, since $`(T^* - t)^{-1}` is not
+integrable near $`T^*`: a strong solution whose gradient lies in $`L^4(0, T^*; L^2)` does not blow
+up at $`T^*` ({forward}`TauCeti.not_integrableOn_gradientForm_sq`).
 
-The proof does not integrate the differential inequality for `‖∇u‖₂²`. If
-`(T* - t) ‖∇u(t)‖₂⁴ < c ν³` at a time `t` from which `u` restarts as a strong solution, then the
-existence theorem for initial values in `H¹_σ`
-(`TauCeti.exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le`) gives a strong solution
-from `u(t)` on an interval longer than `(t, T*)`. By weak–strong uniqueness
-(`TauCeti.IsNavierStokesStrongSolution.ae_eq_of_isLerayHopfSolution`) it agrees with `u` on
-`(t, T*)`, so the gradient of `u` is bounded there, and on `(0, t]` it is bounded because `u` is a
-strong solution on `(0, T')` for every `T' < T*`. The constant `c` is the one of the existence
-theorem.
+The proof does not integrate the differential inequality for $`\|\nabla u\|_2^2`. If
+$`(T^* - t) \|\nabla u(t)\|_2^4 < c \nu^3` at a time $`t` from which $`u` restarts as a strong
+solution, then the existence theorem for initial values in $`H^1_{\sigma}`
+({name}`TauCeti.exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le`) gives a strong
+solution from $`u(t)` on an interval longer than $`(t, T^*)`. By weak–strong uniqueness
+({name}`TauCeti.IsNavierStokesStrongSolution.ae_eq_of_isLerayHopfSolution`) it agrees with $`u` on
+$`(t, T^*)`, so the gradient of $`u` is bounded there, and on $`(0, t]` it is bounded because $`u`
+is a strong solution on $`(0, T')` for every $`T' < T^*`. The constant $`c` is the one of the
+existence theorem.
 
 ## Main statements
 
-* `TauCeti.exists_mul_pow_three_le_mul_gradientForm_sq`: `c ν³ ≤ T* ‖∇u₀‖₂⁴` and
-  `c ν³ ≤ (T* - t) ‖∇u(t)‖₂⁴` for almost every `t ∈ (0, T*)`.
-* `TauCeti.exists_mul_rpow_le_sqrt_gradientForm`: `c ν^{3/4} (T* - t)^{-1/4} ≤ ‖∇u(t)‖₂`.
-* `TauCeti.not_integrableOn_gradientForm_sq`: `t ↦ ‖∇u(t)‖₂⁴` is not integrable on `(0, T*)`.
+* {forward}`TauCeti.exists_mul_pow_three_le_mul_gradientForm_sq`:
+  $`c \nu^3 \le T^* \|\nabla u_0\|_2^4` and $`c \nu^3 \le (T^* - t) \|\nabla u(t)\|_2^4` for almost
+  every $`t \in (0, T^*)`.
+* {forward}`TauCeti.exists_mul_rpow_le_sqrt_gradientForm`:
+  $`c \nu^{3/4} (T^* - t)^{-1/4} \le \|\nabla u(t)\|_2`.
+* {forward}`TauCeti.not_integrableOn_gradientForm_sq`: $`t \mapsto \|\nabla u(t)\|_2^4` is not
+  integrable on $`(0, T^*)`.
 -/
 
 public section
@@ -60,11 +67,12 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {ν : ℝ}
 
-/-- **No blow-up after a time of small enstrophy.** Let `c` be a constant for the existence of
-strong solutions with initial values in `H¹_σ`, as in
-`TauCeti.exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le`. If `u` is a strong
-solution with no force and initial value `v₀` on `(t₀, T')` for every `T' ∈ (t₀, T)`, and
-`(T - t₀) ‖∇v₀‖₂⁴ < c ν³`, then the gradient of `u` lies in `L^∞(t₀, T; L²)`. -/
+/-- *No blow-up after a time of small enstrophy.* Let {lean}`c` be a constant for the existence of
+strong solutions with initial values in $`H^1_{\sigma}`, as in
+{name}`TauCeti.exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le`. If {lean}`u` is a
+strong solution with no force and initial value {lean}`v₀` on $`(t_0, T')` for every
+$`T' \in (t_0, T)`, and $`(T - t_0) \|\nabla v_0\|_2^4 < c \nu^3`, then the gradient of {lean}`u`
+lies in $`L^\infty(t_0, T; L^2)`. -/
 private theorem memLp_weakFDerivL_top_of_mul_gradientForm_sq_lt (hE : finrank ℝ E = 3) {c : ℝ}
     (hc : ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ (u₀ : SolenoidalW1p E 2 (volume : Measure E)) (T : ℝ),
       0 < T → T * gradientForm volume u₀ u₀ ^ 2 ≤ c * ν ^ 3 →
@@ -101,8 +109,8 @@ private theorem memLp_weakFDerivL_top_of_mul_gradientForm_sq_lt (hE : finrank �
         ((hu T' hT').isLerayHopfSolution hE integrableOn_zero) integrableOn_zero
   exact (hw'.mono hTS).memLp_weakFDerivL_top.ae_eq (huw.mono fun t ht ↦ by simp only [ht])
 
-/-- A strong solution with no force on `(0, T')` for every `T' < T` restarts, from almost every
-`t ∈ (0, T)`, as a strong solution on `(t, T')` for every `T' ∈ (t, T)`. -/
+/-- A strong solution with no force on $`(0, T')` for every $`T' < T` restarts, from almost every
+$`t \in (0, T)`, as a strong solution on $`(t, T')` for every $`T' \in (t, T)`. -/
 private theorem ae_forall_isNavierStokesStrongSolution {T : ℝ}
     {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
     {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
@@ -114,7 +122,7 @@ private theorem ae_forall_isNavierStokesStrongSolution {T : ℝ}
     (fun _ _ _ hle h ↦ h.mono hle) fun T' hT' ↦
       (hu T' hT'.2).ae_isNavierStokesStrongSolution integrableOn_zero
 
-/-- If the gradient of `u` is not in `L^∞(0, T; L²)`, then `T > 0`. -/
+/-- If the gradient of {lean}`u` is not in $`L^\infty(0, T; L^2)`, then $`T > 0`. -/
 private theorem pos_of_not_memLp {T : ℝ} {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
     (hblow : ¬MemLp (fun t ↦ weakFDerivL E 2 volume (u t)) ∞ (volume.restrict (Ioo 0 T))) :
     0 < T := by
@@ -123,13 +131,14 @@ private theorem pos_of_not_memLp {T : ℝ} {u : ℝ → SolenoidalW1p E 2 (volum
   exact hblow memLp_measure_zero
 
 variable (E) in
-/-- **Leray's lower bound on the blow-up rate.** Let `E` have dimension three. There is a constant
-`c > 0`, independent of `ν`, `u₀` and `T`, with the following property. Let `ν > 0` and let `u` be
-a strong solution with no force and initial value `u₀ ∈ H¹_σ(E)` on `(0, T')` for every `T' < T`
-whose gradient is not in `L^∞(0, T; L²)`. Then `c ν³ ≤ T ‖∇u₀‖₂⁴`, that is,
-`T ≥ c ν³ ‖∇u₀‖₂⁻⁴`, and `c ν³ ≤ (T - t) ‖∇u(t)‖₂⁴` for almost every `t ∈ (0, T)`. Here `‖∇v‖₂²`
-is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal. (Ozanski–Pooley, Corollaries 3.11 and
-3.12, p. 35, at `ν = 1`.) -/
+/-- *Leray's lower bound on the blow-up rate.* Let {lean}`E` have dimension three. There is a
+constant $`c > 0`, independent of $`\nu`, $`u_0` and $`T`, with the following property. Let
+$`\nu > 0` and let $`u` be a strong solution with no force and initial value
+$`u_0 \in H^1_{\sigma}(E)` on $`(0, T')` for every $`T' < T` whose gradient is not in
+$`L^\infty(0, T; L^2)`. Then $`c \nu^3 \le T \|\nabla u_0\|_2^4`, that is,
+$`T \ge c \nu^3 \|\nabla u_0\|_2^{-4}`, and $`c \nu^3 \le (T - t) \|\nabla u(t)\|_2^4` for almost
+every $`t \in (0, T)`. Here $`\|\nabla v\|_2^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the
+diagonal. (Ozanski–Pooley, Corollaries 3.11 and 3.12, p. 35, at $`\nu = 1`.) -/
 theorem exists_mul_pow_three_le_mul_gradientForm_sq (hE : finrank ℝ E = 3) :
     ∃ c, 0 < c ∧ ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ (u₀ : SolenoidalW1p E 2 (volume : Measure E)) (T : ℝ)
       (u : ℝ → SolenoidalW1p E 2 (volume : Measure E)),
@@ -159,13 +168,14 @@ theorem exists_mul_pow_three_le_mul_gradientForm_sq (hE : finrank ℝ E = 3) :
     · exact .inr ⟨hm.trans_le hs', hs.2⟩
 
 variable (E) in
-/-- **Leray's lower bound on the blow-up rate, as a bound for `‖∇u(t)‖₂`.** Let `E` have
-dimension three. There is a constant `c > 0`, independent of `ν`, `u₀` and `T`, with the following
-property. Let `ν > 0` and let `u` be a strong solution with no force and initial value
-`u₀ ∈ H¹_σ(E)` on `(0, T')` for every `T' < T` whose gradient is not in `L^∞(0, T; L²)`. Then
-`‖∇u(t)‖₂ ≥ c ν^{3/4} (T - t)^{-1/4}` for almost every `t ∈ (0, T)`. Here `‖∇u(t)‖₂` is the square
-root of `TauCeti.SolenoidalW1p.gradientForm` on the diagonal. (Ozanski–Pooley, Corollary 3.11,
-p. 35, at `ν = 1`.) -/
+/-- *Leray's lower bound on the blow-up rate, as a bound for $`\|\nabla u(t)\|_2`.* Let {lean}`E`
+have dimension three. There is a constant $`c > 0`, independent of $`\nu`, $`u_0` and $`T`, with the
+following property. Let $`\nu > 0` and let $`u` be a strong solution with no force and initial value
+$`u_0 \in H^1_{\sigma}(E)` on $`(0, T')` for every $`T' < T` whose gradient is not in
+$`L^\infty(0, T; L^2)`. Then $`\|\nabla u(t)\|_2 \ge c \nu^{3/4} (T - t)^{-1/4}` for almost every
+$`t \in (0, T)`. Here $`\|\nabla u(t)\|_2` is the square root of
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. (Ozanski–Pooley, Corollary 3.11, p. 35,
+at $`\nu = 1`.) -/
 theorem exists_mul_rpow_le_sqrt_gradientForm (hE : finrank ℝ E = 3) :
     ∃ c, 0 < c ∧ ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ (u₀ : SolenoidalW1p E 2 (volume : Measure E)) (T : ℝ)
       (u : ℝ → SolenoidalW1p E 2 (volume : Measure E)),
@@ -194,13 +204,14 @@ theorem exists_mul_rpow_le_sqrt_gradientForm (hE : finrank ℝ E = 3) :
         norm_num
 
 variable (E) in
-/-- **The continuation criterion for strong solutions.** Let `E` have dimension three, `ν > 0`, and
-let `u` be a strong solution with no force and initial value `u₀ ∈ H¹_σ(E)` on `(0, T')` for every
-`T' < T` whose gradient is not in `L^∞(0, T; L²)`. Then `∫₀ᵀ ‖∇u(t)‖₂⁴ dt = ∞`: the function
-`t ↦ ‖∇u(t)‖₂⁴` is not integrable on `(0, T)`. Here `‖∇u(t)‖₂²` is
-`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. This follows from
-`TauCeti.exists_mul_pow_three_le_mul_gradientForm_sq`, since `(T - t)⁻¹` is not integrable on
-`(0, T)`. -/
+/-- *The continuation criterion for strong solutions.* Let {lean}`E` have dimension three,
+$`\nu > 0`, and let {lean}`u` be a strong solution with no force and initial value
+$`u_0 \in H^1_{\sigma}(E)` on $`(0, T')` for every $`T' < T` whose gradient is not in
+$`L^\infty(0, T; L^2)`. Then $`\int_0^T \|\nabla u(t)\|_2^4 \, dt = \infty`: the function
+$`t \mapsto \|\nabla u(t)\|_2^4` is not integrable on $`(0, T)`. Here $`\|\nabla u(t)\|_2^2` is
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. This follows from
+{name}`TauCeti.exists_mul_pow_three_le_mul_gradientForm_sq`, since $`(T - t)^{-1}` is not integrable
+on $`(0, T)`. -/
 theorem not_integrableOn_gradientForm_sq (hE : finrank ℝ E = 3) (hν : 0 < ν)
     {u₀ : SolenoidalW1p E 2 (volume : Measure E)} {T : ℝ}
     {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}

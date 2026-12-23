@@ -9,42 +9,49 @@ public import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Basic
 public import TauCeti.Analysis.PDE.Incompressible.Sobolev
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Leray projection on `H¹`
+# The Leray projection on $`H^1`
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E`. The Leray
-projection `ℙ` of `L²(μ; E)` commutes with translations, hence with weak derivatives
-(`TauCeti.HasWeakFDerivOn.exists_lerayProjection`): if `u ∈ L²` has a weak derivative `∇u ∈ L²`,
-then `ℙu` has the weak derivative `w ↦ ℙ (∇u w)`. Since `ℙu` is solenoidal, `ℙ` maps
-`H¹(E; E)` into `H¹_σ(E)`. This file packages it as a bounded operator
-`TauCeti.SolenoidalW1p.lerayProjectionL : H¹(E; E) →L[ℝ] H¹_σ(E)`, and shows that it is onto,
-because it restricts to the identity on `H¹_σ(E)`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E`. The
+Leray projection $`\mathbb{P}` of $`L^2(\mu; E)` commutes with translations, hence with weak
+derivatives ({name}`TauCeti.HasWeakFDerivOn.exists_lerayProjection`): if $`u \in L^2` has a weak
+derivative $`\nabla u \in L^2`, then $`\mathbb{P}u` has the weak derivative
+$`w \mapsto \mathbb{P}(\nabla u(w))`. Since $`\mathbb{P}u` is solenoidal, $`\mathbb{P}` maps
+$`H^1(E; E)` into $`H^1_{\sigma}(E)`. This file packages it as a bounded operator
+{forward}`TauCeti.SolenoidalW1p.lerayProjectionL`, $`H^1(E; E) \to_{L[\mathbb{R}]} H^1_{\sigma}(E)`,
+and shows that it is onto, because it restricts to the identity on $`H^1_{\sigma}(E)`.
 
-Boundedness follows from the closed graph theorem: `ℙu` is determined by its field, which depends
-continuously on `u` in `L²`
-(`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). The gradient energy
-does not increase,
-`∫ ‖∇ℙu‖_HS² ≤ ∫ ‖∇u‖_HS²`
-(`TauCeti.SolenoidalW1p.integral_sq_hilbertSchmidtNorm_weakFDerivL_lerayProjectionL_le`).
+Boundedness follows from the closed graph theorem: $`\mathbb{P}u` is determined by its field, which
+depends continuously on $`u` in $`L^2`
+({name}`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). The gradient energy does not
+increase, $`\int \|\nabla \mathbb{P}u\|_{HS}^2 \le \int \|\nabla u\|_{HS}^2`
+({forward}`TauCeti.SolenoidalW1p.integral_sq_hilbertSchmidtNorm_weakFDerivL_lerayProjectionL_le`).
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.lerayProjectionL`: the Leray projection `H¹(E; E) →L[ℝ] H¹_σ(E)`.
-* `TauCeti.SolenoidalW1p.topBaseL_subtypeₗᵢ_lerayProjectionL`: its field is the Leray projection
-  of the field, and `TauCeti.SolenoidalW1p.apply_compLpL_weakFDerivL_lerayProjectionL`: its weak
-  derivative in each direction is the Leray projection of that of the field, which follows from
-  `TauCeti.SolenoidalW1p.hasWeakFDerivOn_lerayProjectionL`.
-* `TauCeti.SolenoidalW1p.lerayProjectionL_subtypeₗᵢ`: it is the identity on `H¹_σ(E)`, so
-  `TauCeti.SolenoidalW1p.lerayProjectionL_surjective`: `ℙ` maps `H¹(E; E)` onto `H¹_σ(E)`.
-* `TauCeti.SolenoidalW1p.gelfandDual_prev_subtypeₗᵢ`: for `v ∈ H¹_σ(E)` and `w ∈ H¹(E; E)`,
-  `∫ ⟪v, w⟫ = ∫ ⟪v, ℙw⟫`, as functionals on `H¹(E; E)`.
+* {forward}`TauCeti.SolenoidalW1p.lerayProjectionL`: the Leray projection a continuous
+  $`\mathbb{R}`-linear map from $`H^1(E; E)` to $`H^1_{\sigma}(E)`.
+* {forward}`TauCeti.SolenoidalW1p.topBaseL_subtypeₗᵢ_lerayProjectionL`: its field is the Leray
+  projection of the field, and
+  {forward}`TauCeti.SolenoidalW1p.apply_compLpL_weakFDerivL_lerayProjectionL`: its weak derivative
+  in each direction is the Leray projection of that of the field, which follows from
+  {forward}`TauCeti.SolenoidalW1p.hasWeakFDerivOn_lerayProjectionL`.
+* {forward}`TauCeti.SolenoidalW1p.lerayProjectionL_subtypeₗᵢ`: it is the identity on
+  $`H^1_{\sigma}(E)`, so {forward}`TauCeti.SolenoidalW1p.lerayProjectionL_surjective`: $`\mathbb{P}`
+  maps $`H^1(E; E)` onto $`H^1_{\sigma}(E)`.
+* {forward}`TauCeti.SolenoidalW1p.gelfandDual_prev_subtypeₗᵢ`: for $`v \in H^1_{\sigma}(E)` and
+  $`w \in H^1(E; E)`, $`\int \langle v, w \rangle = \int \langle v, \mathbb{P}w \rangle`, as
+  functionals on $`H^1(E; E)`.
 
 ## References
 
-* G. P. Galdi, *An Introduction to the Mathematical Theory of the Navier–Stokes Equations*,
+* G. P. Galdi, _An Introduction to the Mathematical Theory of the Navier–Stokes Equations_,
   2nd ed., Springer, 2011, Section III.1.
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter I, §1.
 -/
 
@@ -61,8 +68,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace SolenoidalW1p
 
-/-- The Leray projection of the field of an element of `H¹(E; E)`, with a weak derivative, as an
-element of `H¹(E; E)`. -/
+/-- The Leray projection of the field of an element of $`H^1(E; E)`, with a weak derivative, as an
+element of $`H^1(E; E)`. -/
 private def lerayProjectionAux
     (u : WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E))))) :
     WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E)))) :=
@@ -77,7 +84,8 @@ private theorem topBaseL_lerayProjectionAux
   WeakDerivStep.topBaseL_mkTop _ _ _
 
 variable (μ) in
-/-- The Leray projection of the field of `u ∈ H¹(E; E)` is the field of an element of `H¹_σ(E)`. -/
+/-- The Leray projection of the field of $`u \in H^1(E; E)` is the field of an element of
+$`H^1_{\sigma}(E)`. -/
 private theorem range_lerayProjection_comp_topBaseL_le :
     ((lerayProjection μ).comp (WeakDerivStep.topBaseL
         (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E)))))).range ≤
@@ -91,17 +99,18 @@ private theorem range_lerayProjection_comp_topBaseL_le :
     rw [coe_toLpL_apply, subtypeₗᵢ_mk, topBaseL_lerayProjectionAux]
 
 variable (μ) in
-/-- **The Leray projection on `H¹`.** For a field `u ∈ H¹(E; E)`, the Leray projection `ℙu` lies
-in `H¹_σ(E)` (`TauCeti.SolenoidalW1p.topBaseL_subtypeₗᵢ_lerayProjectionL`), and `u ↦ ℙu` is
-bounded from `H¹(E; E)` to `H¹_σ(E)` by the closed graph theorem
-(`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
+/-- *The Leray projection on $`H^1`.* For a field $`u \in H^1(E; E)`, the Leray projection
+$`\mathbb{P}u` lies in $`H^1_{\sigma}(E)`
+({forward}`TauCeti.SolenoidalW1p.topBaseL_subtypeₗᵢ_lerayProjectionL`), and $`u \mapsto \mathbb{P}u`
+is bounded from $`H^1(E; E)` to $`H^1_{\sigma}(E)` by the closed graph theorem
+({name}`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
 def lerayProjectionL :
     WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E)))) →L[ℝ]
       SolenoidalW1p E 2 μ :=
   (exists_comp_eq_of_range_le_range _ _ (Subtype.val_injective.comp toLpL_injective)
     (range_lerayProjection_comp_topBaseL_le μ)).choose
 
-/-- **The field of `ℙu` is the Leray projection of the field of `u`.** -/
+/-- *The field of $`\mathbb{P}u` is the Leray projection of the field of {lean}`u`.* -/
 theorem topBaseL_subtypeₗᵢ_lerayProjectionL
     (u : WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E))))) :
     WeakDerivStep.topBaseL _ (subtypeₗᵢ E 2 μ (lerayProjectionL μ u)) =
@@ -111,8 +120,9 @@ theorem topBaseL_subtypeₗᵢ_lerayProjectionL
     (Subtype.val_injective.comp toLpL_injective)
     (range_lerayProjection_comp_topBaseL_le μ)).choose_spec u
 
-/-- **`ℙu` has the weak derivative of its `H¹_σ` class:** the Leray projection of the field of
-`u ∈ H¹(E; E)` has the weak derivative `∇ℙu = weakFDerivL (ℙu)`. -/
+/-- *$`\mathbb{P}u` has the weak derivative of its $`H^1_{\sigma}` class:* the Leray projection of
+the field of $`u \in H^1(E; E)` has the weak derivative $`\nabla \mathbb{P}u` =
+{name}`TauCeti.SolenoidalW1p.weakFDerivL` of $`\mathbb{P}u`. -/
 theorem hasWeakFDerivOn_lerayProjectionL
     (u : WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E))))) :
     HasWeakFDerivOn μ ⊤ (lerayProjection μ (WeakDerivStep.topBaseL _ u))
@@ -120,8 +130,8 @@ theorem hasWeakFDerivOn_lerayProjectionL
   have h := WeakDerivStep.hasWeakFDerivOn_topBaseL _ (subtypeₗᵢ E 2 μ (lerayProjectionL μ u))
   rwa [topBaseL_subtypeₗᵢ_lerayProjectionL, ← weakFDerivL_apply] at h
 
-/-- **The weak derivative of `ℙu` is the Leray projection of the weak derivative of `u`**, in each
-direction `w`: `∂_w ℙu = ℙ ∂_w u`. -/
+/-- *The weak derivative of $`\mathbb{P}u` is the Leray projection of the weak derivative of
+{lean}`u`*, in each direction {lean}`w`: $`\partial_w \mathbb{P}u = \mathbb{P}\,\partial_w u`. -/
 theorem apply_compLpL_weakFDerivL_lerayProjectionL
     (u : WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E)))))
     (w : E) :
@@ -133,8 +143,9 @@ theorem apply_compLpL_weakFDerivL_lerayProjectionL
     simpa using (hasWeakFDerivOn_lerayProjectionL u).ae_eq hD
   rw [← hDw, Lp.ext hae]
 
-/-- **The Leray projection does not increase the gradient energy on `H¹`:**
-`∫ ‖∇ℙu‖_HS² ≤ ∫ ‖∇u‖_HS²`, with pointwise Hilbert–Schmidt norms. -/
+/-- *The Leray projection does not increase the gradient energy on $`H^1`:*
+$`\int \|\nabla \mathbb{P}u\|_{HS}^2 \le \int \|\nabla u\|_{HS}^2`, with pointwise Hilbert–Schmidt
+norms. -/
 theorem integral_sq_hilbertSchmidtNorm_weakFDerivL_lerayProjectionL_le
     (u : WeakDerivStep μ ⊤ 2 (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E))))) :
     ∫ x, (weakFDerivL E 2 μ (lerayProjectionL μ u) x).hilbertSchmidtNorm ^ 2 ∂μ ≤
@@ -142,20 +153,22 @@ theorem integral_sq_hilbertSchmidtNorm_weakFDerivL_lerayProjectionL_le
   exact HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_lerayProjection_le
     (WeakDerivStep.hasWeakFDerivOn_topBaseL _ u) (hasWeakFDerivOn_lerayProjectionL u)
 
-/-- **The Leray projection is the identity on `H¹_σ`.** -/
+/-- *The Leray projection is the identity on $`H^1_{\sigma}`.* -/
 theorem lerayProjectionL_subtypeₗᵢ (v : SolenoidalW1p E 2 μ) :
     lerayProjectionL μ (subtypeₗᵢ E 2 μ v) = v := by
   refine ext (WeakDerivStep.topBaseL_injective Function.injective_id ?_)
   rw [topBaseL_subtypeₗᵢ_lerayProjectionL, lerayProjection_eq_self_iff.2
     (mem_solenoidalW1pSubmodule_iff.1 v.subtypeₗᵢ_mem)]
 
-/-- **The Leray projection maps `H¹(E; E)` onto `H¹_σ(E)`.** -/
+/-- *The Leray projection maps $`H^1(E; E)` onto $`H^1_{\sigma}(E)`.* -/
 theorem lerayProjectionL_surjective : Function.Surjective (lerayProjectionL μ) :=
   fun v ↦ ⟨subtypeₗᵢ E 2 μ v, lerayProjectionL_subtypeₗᵢ v⟩
 
-/-- **The `L²` pairing with a solenoidal field factors through `ℙ`.** For `v ∈ H¹_σ(E)`, the
-functional `w ↦ ∫ ⟪v, w⟫` on `H¹(E; E)` is the functional of `v` in the Gelfand triple
-`H¹_σ(E) ↪ L²_σ(E) ↪ (H¹_σ(E))*`, evaluated at `ℙw`. -/
+/-- *The $`L^2` pairing with a solenoidal field factors through $`\mathbb{P}`.* For
+$`v \in H^1_{\sigma}(E)`, the functional $`w \mapsto \int \langle v, w \rangle` on $`H^1(E; E)` is
+the functional of {lean}`v` in the Gelfand triple
+$`H^1_{\sigma}(E) \hookrightarrow L^2_{\sigma}(E) \hookrightarrow (H^1_{\sigma}(E))^*`, evaluated at
+$`\mathbb{P}w`. -/
 theorem gelfandDual_prev_subtypeₗᵢ (v : SolenoidalW1p E 2 μ) :
     (WeakDerivStep.prevL (ContinuousLinearMap.id ℝ (Lp E 2 (μ.restrict (⊤ : Opens E))))).gelfandDual
         (WeakDerivStep.prev _ (subtypeₗᵢ E 2 μ v)) =

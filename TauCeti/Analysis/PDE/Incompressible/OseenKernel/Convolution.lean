@@ -13,29 +13,36 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Young
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convolution with the Oseen kernel as an operator from `Lᵖ` to `L^q`
+# Convolution with the Oseen kernel as an operator from $`L^p` to $`L^q`
 
-Let `O_t` be the Oseen kernel (`TauCeti.oseenKernel`) on a finite-dimensional real inner product
-space `E` of dimension `d`. For `1 ≤ p ≤ q ≤ ∞` and `t > 0`, convolution with `O_t` maps matrix
-fields in `Lᵖ` to vector fields in `L^q`. This is the operator `e^{tΔ} ℙ div` of the
-Navier–Stokes equations. This file bundles it as a continuous linear map,
-`TauCeti.oseenConvolutionL`, with the norm bound `C t^(-1/2 - (d/2)(1/p - 1/q))`.
+Let $`O_t` be the Oseen kernel ({name}`TauCeti.oseenKernel`) on a finite-dimensional real inner
+product space $`E` of dimension $`d`. For $`1 \le p \le q \le \infty` and $`t > 0`, convolution with
+$`O_t` maps matrix fields in $`L^p` to vector fields in $`L^q`. This is the operator
+$`e^{t\Delta} \mathbb{P} \operatorname{div}` of the Navier–Stokes equations. This file bundles it as
+a continuous linear map, {forward}`TauCeti.oseenConvolutionL`, with the norm bound
+$`C t^{-1/2 - (d/2)(1/p - 1/q)}`.
 
-For `q < ∞` the operator is continuous in `t > 0` for the operator norm. Let `r` be the exponent of
-Young's inequality, `1/r + 1/p = 1 + 1/q`. Then the operator depends continuously on its kernel in
-`Lʳ`, and `‖O_s - O_t‖_r → 0` as `s → t` by dominated convergence. Together these results let
-`e^{tΔ} ℙ div` be used inside a Duhamel integral with values in `L^q`.
+For $`q < \infty` the operator is continuous in $`t > 0` for the operator norm. Let $`r` be the
+exponent of Young's inequality, $`1/r + 1/p = 1 + 1/q`. Then the operator depends continuously on
+its kernel in $`L^r`, and $`\|O_s - O_t\|_r \to 0` as $`s \to t` by dominated convergence. Together
+these results let $`e^{t\Delta} \mathbb{P} \operatorname{div}` be used inside a Duhamel integral
+with values in $`L^q`.
 
 ## Main declarations
 
-* `TauCeti.tendsto_eLpNorm_oseenKernel_sub`: continuity of `t ↦ O_t` in `Lʳ` for `1 ≤ r < ∞`.
-* `TauCeti.oseenConvolutionL`: the operator `F ↦ O_t ⋆ F` from `Lᵖ` to `L^q`, represented by the
-  pointwise convolution (`TauCeti.coeFn_oseenConvolutionL`).
-* `TauCeti.exists_norm_oseenConvolutionL_le`: the bound on its norm, with one constant for all
-  `t`, `p` and `q`.
-* `TauCeti.continuousOn_oseenConvolutionL`: continuity in `t > 0` for the operator norm, `q < ∞`.
+* {forward}`TauCeti.tendsto_eLpNorm_oseenKernel_sub`: continuity of $`t \mapsto O_t` in $`L^r` for
+  $`1 \le r < \infty`.
+* {forward}`TauCeti.oseenConvolutionL`: the operator $`F \mapsto O_t \star F` from $`L^p` to $`L^q`,
+  represented by the pointwise convolution ({forward}`TauCeti.coeFn_oseenConvolutionL`).
+* {forward}`TauCeti.exists_norm_oseenConvolutionL_le`: the bound on its norm, with one constant for
+  all $`t`, $`p` and $`q`.
+* {forward}`TauCeti.continuousOn_oseenConvolutionL`: continuity in $`t > 0` for the operator norm,
+  $`q < \infty`.
 -/
 
 public section
@@ -50,8 +57,9 @@ open scoped ENNReal NNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p q r : ℝ≥0∞} {t : ℝ}
 
-/-- Continuity in `Lʳ` of a family of kernels with the decay of the Oseen kernel. The codomain is
-a variable because instance unification on the operator space `(E →L[ℝ] E) →L[ℝ] E` is slow. -/
+/-- Continuity in $`L^r` of a family of kernels with the decay of the Oseen kernel. The codomain is
+a variable because instance unification on the operator space {lean}`(E →L[ℝ] E) →L[ℝ] E` is slow.
+-/
 private theorem tendsto_eLpNorm_sub_of_norm_le {V : Type*} [NormedAddCommGroup V]
     {k : ℝ → E → V} {C : ℝ} (hC : 0 ≤ C)
     (hk : ∀ ⦃s⦄, 0 < s → ∀ x, ‖k s x‖ ≤ C * (‖x‖ + √s) ^ (-(Module.finrank ℝ E + 1 : ℝ)))
@@ -79,8 +87,8 @@ private theorem tendsto_eLpNorm_sub_of_norm_le {V : Type*} [NormedAddCommGroup V
   refine ENNReal.ofReal_le_ofReal ((norm_sub_le _ _).trans ?_)
   linarith [hle s hs.le x, hle t (half_le_self ht.le) x]
 
-/-- **Continuity of the Oseen kernel in `Lʳ`.** For `1 ≤ r < ∞` and `t > 0`,
-`‖O_s - O_t‖_r → 0` as `s → t`. -/
+/-- *Continuity of the Oseen kernel in $`L^r`.* For $`1 \le r < \infty` and $`t > 0`,
+$`\|O_s - O_t\|_r \to 0` as $`s \to t`. -/
 theorem tendsto_eLpNorm_oseenKernel_sub (ht : 0 < t) (hr : 1 ≤ r) (hr' : r ≠ ∞) :
     Tendsto (fun s ↦ eLpNorm (oseenKernel s - oseenKernel t : E → (E →L[ℝ] E) →L[ℝ] E) r volume)
       (𝓝 t) (𝓝 0) := by
@@ -93,16 +101,16 @@ section Operator
 
 variable [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Convolution with the Oseen kernel**, the operator `F ↦ O_t ⋆ F` from matrix fields in `Lᵖ`
-to vector fields in `L^q`, for `1 ≤ p ≤ q ≤ ∞` and `t > 0`. This is the operator `e^{tΔ} ℙ div`.
-For `t ≤ 0` it is defined to be `0`. -/
+/-- *Convolution with the Oseen kernel*, the operator $`F \mapsto O_t \star F` from matrix fields in
+$`L^p` to vector fields in $`L^q`, for $`1 \le p \le q \le \infty` and $`t > 0`. This is the
+operator $`e^{t\Delta} \mathbb{P} \operatorname{div}`. For $`t \le 0` it is defined to be $`0`. -/
 def oseenConvolutionL (hpq : p ≤ q) (t : ℝ) :
     Lp (E →L[ℝ] E) p (volume : Measure E) →L[ℝ] Lp E q (volume : Measure E) :=
   have hr := ENNReal.inv_one_add_inv_sub_inv_spec Fact.out hpq
   if ht : 0 < t then (memLp_oseenKernel ht hr.1).convolutionLpL hr.1 hr.2.1 else 0
 
-/-- At a positive time, `oseenConvolutionL` is convolution with the kernel `O_t` in the exponent of
-Young's inequality. -/
+/-- At a positive time, {name}`oseenConvolutionL` is convolution with the kernel $`O_t` in the
+exponent of Young's inequality. -/
 private theorem oseenConvolutionL_of_pos (hpq : p ≤ q) (ht : 0 < t) :
     oseenConvolutionL (E := E) hpq t =
       (memLp_oseenKernel ht (ENNReal.inv_one_add_inv_sub_inv_spec Fact.out hpq).1).convolutionLpL
@@ -110,14 +118,14 @@ private theorem oseenConvolutionL_of_pos (hpq : p ≤ q) (ht : 0 < t) :
         (ENNReal.inv_one_add_inv_sub_inv_spec Fact.out hpq).2.1 :=
   dite_eq_left ht
 
-/-- At nonpositive times the operator is `0`. -/
+/-- At nonpositive times the operator is $`0`. -/
 @[simp]
 theorem oseenConvolutionL_of_nonpos (hpq : p ≤ q) (ht : t ≤ 0) :
     oseenConvolutionL (E := E) hpq t = 0 :=
   dite_eq_right ht.not_gt
 
 /-- At a positive time the operator is represented almost everywhere by the pointwise convolution
-`x ↦ ∫ y, O_t(y) (F (x - y)) dy`. -/
+$`x \mapsto \int O_t(y)(F(x - y)) \, dy`. -/
 theorem coeFn_oseenConvolutionL (hpq : p ≤ q) (ht : 0 < t)
     (F : Lp (E →L[ℝ] E) p (volume : Measure E)) :
     oseenConvolutionL hpq t F =ᵐ[volume] convolution (𝕜 := ℝ) (oseenKernel t) (F : E → E →L[ℝ] E)
@@ -125,9 +133,10 @@ theorem coeFn_oseenConvolutionL (hpq : p ≤ q) (ht : 0 < t)
   rw [oseenConvolutionL_of_pos hpq ht]
   exact MemLp.coeFn_convolutionLpL _ _ _ F
 
-/-- **The `Lᵖ`–`L^q` estimate for `e^{tΔ} ℙ div`, for the operator norm.** There is a constant `C`,
-independent of `t`, `p` and `q`, such that the norm of `F ↦ O_t ⋆ F` from `Lᵖ` to `L^q` is at most
-`C t^(-1/2 - (d/2)(1/p - 1/q))` for all `t > 0` and `1 ≤ p ≤ q ≤ ∞`. -/
+/-- *The $`L^p`–$`L^q` estimate for $`e^{t\Delta} \mathbb{P} \operatorname{div}`, for the operator
+norm.* There is a constant $`C`, independent of $`t`, $`p` and $`q`, such that the norm of
+$`F \mapsto O_t \star F` from $`L^p` to $`L^q` is at most $`C t^{-1/2 - (d/2)(1/p - 1/q)}` for all
+$`t > 0` and $`1 \le p \le q \le \infty`. -/
 theorem exists_norm_oseenConvolutionL_le (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :
     ∃ C, 0 ≤ C ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ ⦃p q : ℝ≥0∞⦄ [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hpq : p ≤ q),
@@ -142,8 +151,9 @@ theorem exists_norm_oseenConvolutionL_le (E : Type*) [NormedAddCommGroup E]
   exact (MemLp.norm_convolutionLpL_le _ _ _).trans
     (ENNReal.toReal_le_of_le_ofReal (by positivity) h)
 
-/-- **Continuity of `e^{tΔ} ℙ div` in time.** For `q < ∞` the operator `F ↦ O_t ⋆ F` from `Lᵖ` to
-`L^q` is continuous in `t > 0` for the operator norm. -/
+/-- *Continuity of $`e^{t\Delta} \mathbb{P} \operatorname{div}` in time.* For $`q < \infty` the
+operator $`F \mapsto O_t \star F` from $`L^p` to $`L^q` is continuous in $`t > 0` for the operator
+norm. -/
 theorem continuousOn_oseenConvolutionL (hpq : p ≤ q) (hq : q ≠ ∞) :
     ContinuousOn (oseenConvolutionL (E := E) hpq) (Ioi 0) := by
   intro t (ht : 0 < t)

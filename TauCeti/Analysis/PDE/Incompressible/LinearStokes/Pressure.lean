@@ -13,68 +13,83 @@ import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Divergence
 import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Sobolev
 import TauCeti.Analysis.Sobolev.WeakDeriv.Coordinates
 import TauCeti.MeasureTheory.Function.Lp.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pressure of the linear Stokes system
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure. The weak
-formulation `TauCeti.IsLinearStokesSolution` of the linear Stokes system
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure. The weak
+formulation {name}`TauCeti.IsLinearStokesSolution` of the linear Stokes system
 
-`∂ₜu - ν Δu + ∇p = f + div F`, `div u = 0`
+$`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)`, $`\operatorname{div}(u) = 0`
 
-on `(a, b) × E` is tested only against solenoidal fields, which do not see the pressure. Tested
-against all test vector fields `φ`, the system reads
+on $`(a, b) \times E` is tested only against solenoidal fields, which do not see the pressure.
+Tested against all test vector fields $`\varphi`, the system reads
 
-`d/dt ∫ ⟪u, φ⟫ = ∫ ⟪f, φ⟫ - ∫ ⟪F, ∇φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ + ∫ div φ · p`
+$`\frac{d}{dt} \int \langle u, \varphi \rangle = \int \langle f, \varphi \rangle - \int \langle F, \nabla \varphi \rangle - \nu \int \langle \nabla u, \nabla \varphi \rangle + \int \operatorname{div}(\varphi) \cdot p`
 
-weakly in time (`TauCeti.IsLinearStokesSolutionWithPressure`), where matrices are paired by the
-Hilbert–Schmidt inner product. This file shows that every weak solution solves it with the pressure
+weakly in time ({forward}`TauCeti.IsLinearStokesSolutionWithPressure`), where matrices are paired by
+the Hilbert–Schmidt inner product. This file shows that every weak solution solves it with the
+pressure
 
-`p = -ΠF + q`, `∇q = f - ℙf`,
+$`p = -\Pi F + q`, $`\nabla q = f - \mathbb{P} f`,
 
-where `Π` is the pressure operator `TauCeti.pressureOperator` on `L²`, `ΠF = ∑ⱼₖ RⱼRₖFⱼₖ`, and
-`f - ℙf` is the gradient part of the force in the Helmholtz–Weyl decomposition. With `ℙf` in place
-of `f`, the pressure is `-ΠF`. The correction `q` is chosen separately at each time (it is fixed
-only up to a constant `c(t)`), and no space-time measurable choice of `q` is constructed here.
+where $`\Pi` is the pressure operator {name}`TauCeti.pressureOperator` on $`L^2`,
+$`\Pi F = \sum_{j k} R_j R_k F_{j k}`, and $`f - \mathbb{P} f` is the gradient part of the force in
+the Helmholtz–Weyl decomposition. With $`\mathbb{P} f` in place of $`f`, the pressure is $`-\Pi F`.
+The correction $`q` is chosen separately at each time (it is fixed only up to a constant $`c(t)`),
+and no space-time measurable choice of $`q` is constructed here.
 
-The proof tests the weak formulation against `v = ℙφ`, which lies in `H¹_σ(E)`. The columns of
-`∇u` are solenoidal, so `∫ ⟪∇u, ∇ℙφ⟫ = ∫ ⟪∇u, ∇φ⟫`, and `⟪f, ℙφ⟫ = ⟪ℙf, φ⟫`. For the force
-`div F`, the identity `ℙ div F = div F + ∇(ΠF)` in distributions
-(`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`) gives
-`-∫ ⟪F, ∇ℙφ⟫ = -∫ ⟪F, ∇φ⟫ + ∫ div φ · (-ΠF)`: the gradient part `(1 - ℙ) div F` of the matrix
-force is `-∇(ΠF)`.
+The proof tests the weak formulation against $`v = \mathbb{P} \varphi`, which lies in
+$`H^1_{\sigma}(E)`. The columns of $`\nabla u` are solenoidal, so
+$`\int \langle \nabla u, \nabla \mathbb{P} \varphi \rangle = \int \langle \nabla u, \nabla \varphi \rangle`,
+and $`\langle f, \mathbb{P} \varphi \rangle = \langle \mathbb{P} f, \varphi \rangle`. For the force
+$`\operatorname{div}(F)`, the identity
+$`\mathbb{P} \operatorname{div}(F) = \operatorname{div}(F) + \nabla(\Pi F)` in distributions
+({name}`TauCeti.sum_integral_inner_lineDerivOp_lerayProjectionLp`) gives
+$`-\int \langle F, \nabla \mathbb{P} \varphi \rangle = -\int \langle F, \nabla \varphi \rangle + \int \operatorname{div}(\varphi) \cdot (-\Pi F)`:
+the gradient part $`(1 - \mathbb{P}) \operatorname{div}(F)` of the matrix force is
+$`-\nabla(\Pi F)`.
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.divergenceL_apply_eq_of_compLpL_eq`: the functional of `div G` on the
-  Leray projection `ℙφ` of a test field is `-∫ ⟪G, ∇φ⟫ - ∫ div φ · ΠG`.
-* `TauCeti.IsLinearStokesSolutionWithPressure`: the linear Stokes system with a pressure, tested
-  against all test vector fields.
-* `TauCeti.IsLinearStokesSolution.isLinearStokesSolutionWithPressure`: a weak solution solves the
-  system with `ℙf` and the pressure `-ΠF`.
-* `TauCeti.IsLinearStokesSolution.isLinearStokesSolutionWithPressure_add` and
-  `TauCeti.IsLinearStokesSolution.exists_isLinearStokesSolutionWithPressure_add`: a weak solution
-  solves the system with `f` and the pressure `-ΠF + q`, `∇q = f - ℙf`.
-* `TauCeti.isLinearStokesSolution_iff_isLinearStokesSolutionWithPressure`: for forces locally
-  integrable in time, the formulation with `ℙf` and the pressure `-ΠF` is equivalent to the weak
-  formulation, since the solenoidal test fields are dense in `H¹_σ(E)`.
+* {forward}`TauCeti.SolenoidalW1p.divergenceL_apply_eq_of_compLpL_eq`: the functional of
+  $`\operatorname{div}(G)` on the Leray projection $`\mathbb{P} \varphi` of a test field is
+  $`-\int \langle G, \nabla \varphi \rangle - \int \operatorname{div}(\varphi) \cdot \Pi G`.
+* {forward}`TauCeti.IsLinearStokesSolutionWithPressure`: the linear Stokes system with a pressure,
+  tested against all test vector fields.
+* {forward}`TauCeti.IsLinearStokesSolution.isLinearStokesSolutionWithPressure`: a weak solution
+  solves the system with $`\mathbb{P} f` and the pressure $`-\Pi F`.
+* {forward}`TauCeti.IsLinearStokesSolution.isLinearStokesSolutionWithPressure_add` and
+  {forward}`TauCeti.IsLinearStokesSolution.exists_isLinearStokesSolutionWithPressure_add`: a weak
+  solution solves the system with $`f` and the pressure $`-\Pi F + q`,
+  $`\nabla q = f - \mathbb{P} f`.
+* {forward}`TauCeti.isLinearStokesSolution_iff_isLinearStokesSolutionWithPressure`: for forces
+  locally integrable in time, the formulation with $`\mathbb{P} f` and the pressure $`-\Pi F` is
+  equivalent to the weak formulation, since the solenoidal test fields are dense in
+  $`H^1_{\sigma}(E)`.
 
 ## Attribution
 
 This file adapts to the linear Stokes system the pressure formulation of weak Navier–Stokes
-solutions in `TauCeti/Analysis/PDE/Incompressible/Convective/Pressure.lean` (Tau Ceti PR #53447).
-The structure `TauCeti.IsLinearStokesSolutionWithPressure` follows
-`TauCeti.IsNavierStokesSolutionWithPressure`. The proof by testing against the Leray projection
-`ℙφ`, the gradient correction `q` with `∇q = f - ℙf`, its timewise choice from the Helmholtz–Weyl
-decomposition, and the converse through the density of solenoidal test fields follow
-`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure`,
-`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure_add`,
-`TauCeti.IsNavierStokesWeakSolution.exists_isNavierStokesSolutionWithPressure_add` and
-`TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSolutionWithPressure` there.
+solutions in {module -checked}`TauCeti.Analysis.PDE.Incompressible.Convective.Pressure` (Tau Ceti PR
+#53447). The structure {forward}`TauCeti.IsLinearStokesSolutionWithPressure` follows
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Convective.Pressure")}`TauCeti.IsNavierStokesSolutionWithPressure`.
+The proof by testing against the Leray projection $`\mathbb{P} \varphi`, the gradient correction
+$`q` with $`\nabla q = f - \mathbb{P} f`, its timewise choice from the Helmholtz–Weyl decomposition,
+and the converse through the density of solenoidal test fields follow
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Convective.Pressure")}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure`,
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Convective.Pressure")}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesSolutionWithPressure_add`,
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Convective.Pressure")}`TauCeti.IsNavierStokesWeakSolution.exists_isNavierStokesSolutionWithPressure_add`
+and
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Convective.Pressure")}`TauCeti.isNavierStokesWeakSolution_iff_isNavierStokesSolutionWithPressure`
+there.
 
 ## References
 
-* T. Tao, *254A, Notes 1: Local well-posedness of the Navier–Stokes equations*, 2018, the pressure
+* T. Tao, _254A, Notes 1: Local well-posedness of the Navier–Stokes equations_, 2018, the pressure
   of the Stokes system through the Leray projection.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
@@ -96,11 +111,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
   {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)} {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
 
-/-- **`div G` against the Leray projection of a test field.** Let `v ∈ H¹_σ(E)` be the Leray
-projection of a test field `φ`, in the sense that its weak derivative is, column by column, the
-Leray projection of `Dφ`. Then for a matrix field `G ∈ L²`, the functional of `div G` on `H¹_σ(E)`
-sends `v` to `-∫ ⟪G, ∇φ⟫ - ∫ div φ · ΠG`, where matrices are paired by the Hilbert–Schmidt inner
-product: this is `ℙ div G = div G + ∇(ΠG)`, tested against `φ`. -/
+/-- *$`\operatorname{div}(G)` against the Leray projection of a test field.* Let
+$`v \in H^1_{\sigma}(E)` be the Leray projection of a test field {lean}`φ`, in the sense that its
+weak derivative is, column by column, the Leray projection of $`D\varphi`. Then for a matrix field
+$`G \in L^2`, the functional of $`\operatorname{div}(G)` on $`H^1_{\sigma}(E)` sends {lean}`v` to
+$`-\int \langle G, \nabla \varphi \rangle - \int \operatorname{div}(\varphi) \cdot \Pi G`, where
+matrices are paired by the Hilbert–Schmidt inner product: this is
+$`\mathbb{P} \operatorname{div}(G) = \operatorname{div}(G) + \nabla(\Pi G)`, tested against
+{lean}`φ`. -/
 theorem SolenoidalW1p.divergenceL_apply_eq_of_compLpL_eq (φ : 𝓓((⊤ : Opens E), E))
     {v : SolenoidalW1p E 2 (volume : Measure E)}
     (hv : ∀ w, (apply ℝ E w).compLpL 2 volume (weakFDerivL E 2 volume v) =
@@ -141,23 +159,24 @@ theorem SolenoidalW1p.divergenceL_apply_eq_of_compLpL_eq (φ : 𝓓((⊤ : Opens
   rw [divergenceL_apply_apply, h₁, key, h₂]
   ring
 
-/-- **The linear Stokes system with a pressure**, `∂ₜu - ν Δu + ∇p = f + div F` on `(a, b) × E`,
-tested against time-independent fields: for every test vector field `φ`, solenoidal or not, the
-function `t ↦ ∫ ⟪u t, φ⟫` has the weak derivative
+/-- *The linear Stokes system with a pressure*,
+$`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)` on $`(a, b) \times E`, tested
+against time-independent fields: for every test vector field $`\varphi`, solenoidal or not, the
+function $`t \mapsto \int \langle u(t), \varphi \rangle` has the weak derivative
 
-`∫ ⟪f, φ⟫ - ∫ ⟪F, ∇φ⟫ - ν ∫ ⟪∇u, ∇φ⟫ + ∫ div φ · p`
+$`\int \langle f, \varphi \rangle - \int \langle F, \nabla \varphi \rangle - \nu \int \langle \nabla u, \nabla \varphi \rangle + \int \operatorname{div}(\varphi) \cdot p`
 
-on `(a, b)`, where matrices are paired by the Hilbert–Schmidt inner product. That is, the system
-holds in distributions on `(a, b) × E` when tested against the products `ψ(t) φ(x)` of a scalar
-test function `ψ` on `(a, b)` and a test vector field `φ`. The pressure `p t` is locally integrable
-on `E` for almost every `t ∈ (a, b)`, so that the pressure term is a genuine integral; no
-space-time measurability of `p` is required. Unlike the weak formulation
-`TauCeti.IsLinearStokesSolution`, which is tested only against solenoidal fields, this one sees the
-pressure. -/
+on $`(a, b)`, where matrices are paired by the Hilbert–Schmidt inner product. That is, the system
+holds in distributions on $`(a, b) \times E` when tested against the products $`\psi(t) \varphi(x)`
+of a scalar test function $`\psi` on $`(a, b)` and a test vector field $`\varphi`. The pressure
+$`p(t)` is locally integrable on {lean}`E` for almost every $`t \in (a, b)`, so that the pressure
+term is a genuine integral; no space-time measurability of {lean}`p` is required. Unlike the weak
+formulation {name}`TauCeti.IsLinearStokesSolution`, which is tested only against solenoidal fields,
+this one sees the pressure. -/
 structure IsLinearStokesSolutionWithPressure (ν : ℝ) (f : ℝ → Lp E 2 (volume : Measure E))
     (F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)) (p : ℝ → E → ℝ) (a b : ℝ)
     (u : ℝ → SolenoidalW1p E 2 (volume : Measure E)) : Prop where
-  /-- The system, tested against a test vector field `φ`. -/
+  /-- The system, tested against a test vector field {lean}`φ`. -/
   hasWeakLineDerivOn (φ : 𝓓((⊤ : Opens E), E)) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
       (fun t ↦ ∫ x, ⟪(toLpL E 2 volume (u t) : Lp E 2 (volume : Measure E)) x, φ x⟫)
@@ -165,16 +184,18 @@ structure IsLinearStokesSolutionWithPressure (ν : ℝ) (f : ℝ → Lp E 2 (vol
         (∫ x, (F t x).hilbertSchmidtInner (fderiv ℝ (φ : E → E) x)) -
         ν * (∫ x, (weakFDerivL E 2 volume (u t) x).hilbertSchmidtInner (fderiv ℝ (φ : E → E) x)) +
         ∫ x, TestFunction.divergenceCLM φ x * p t x) 1
-  /-- The pressure is locally integrable in space for almost every time in `(a, b)`. -/
+  /-- The pressure is locally integrable in space for almost every time in $`(a, b)`. -/
   ae_locallyIntegrable : ∀ᵐ t ∂(volume.restrict (Ioo a b)), LocallyIntegrable (p t) volume
 
 namespace IsLinearStokesSolution
 
-/-- **Weak solutions solve the linear Stokes system with the pressure `-ΠF`.** A weak solution `u`
-of the linear Stokes system on `(a, b)` with the forces `f` and `div F` solves
-`∂ₜu - ν Δu + ∇(-ΠF) = ℙf + div F` against every test vector field, solenoidal or not, where `Π` is
-the pressure operator on `L²`. The gradient part `f - ℙf` of the force is a further gradient term
-of the pressure (`TauCeti.IsLinearStokesSolution.isLinearStokesSolutionWithPressure_add`). -/
+/-- *Weak solutions solve the linear Stokes system with the pressure $`-\Pi F`.* A weak solution
+{lean}`u` of the linear Stokes system on $`(a, b)` with the forces {lean}`f` and
+$`\operatorname{div}(F)` solves
+$`\partial_t u - \nu \Delta u + \nabla(-\Pi F) = \mathbb{P} f + \operatorname{div}(F)` against every
+test vector field, solenoidal or not, where $`\Pi` is the pressure operator on $`L^2`. The gradient
+part $`f - \mathbb{P} f` of the force is a further gradient term of the pressure
+({forward}`TauCeti.IsLinearStokesSolution.isLinearStokesSolutionWithPressure_add`). -/
 theorem isLinearStokesSolutionWithPressure (h : IsLinearStokesSolution ν f F a b u) :
     IsLinearStokesSolutionWithPressure ν (fun t ↦ lerayProjection volume (f t)) F
       (fun t x ↦ -pressureOperator ENNReal.one_lt_two ENNReal.ofNat_ne_top (F t) x) a b u := by
@@ -208,11 +229,13 @@ theorem isLinearStokesSolutionWithPressure (h : IsLinearStokesSolution ν f F a 
   · simp only [hpair, hgrad, divergenceL_apply_eq_of_compLpL_eq φ hvD, mul_neg, integral_neg]
     ring
 
-/-- **Weak solutions solve the linear Stokes system with the pressure `p = -ΠF + q`**, where
-`∇q = f - ℙf`. Let `u` be a weak solution of the linear Stokes system on `(a, b)` with the forces
-`f` and `div F`, and let `q t` have the weak gradient `f t - ℙ(f t)` for `t ∈ (a, b)`, as the
-Helmholtz–Weyl decomposition provides. Then `u` solves `∂ₜu - ν Δu + ∇p = f + div F` against every
-test vector field. Here `(1 - ℙ) div F = -∇(ΠF)`, so `-ΠF` is the pressure of the matrix force. -/
+/-- *Weak solutions solve the linear Stokes system with the pressure $`p = -\Pi F + q`*, where
+$`\nabla q = f - \mathbb{P} f`. Let {lean}`u` be a weak solution of the linear Stokes system on
+$`(a, b)` with the forces {lean}`f` and $`\operatorname{div}(F)`, and let $`q(t)` have the weak
+gradient $`f t - \mathbb{P}(f t)` for $`t \in (a, b)`, as the Helmholtz–Weyl decomposition provides.
+Then {lean}`u` solves $`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)` against
+every test vector field. Here $`(1 - \mathbb{P}) \operatorname{div}(F) = -\nabla(\Pi F)`, so
+$`-\Pi F` is the pressure of the matrix force. -/
 theorem isLinearStokesSolutionWithPressure_add (h : IsLinearStokesSolution ν f F a b u)
     {q : ℝ → E → ℝ} (hq : ∀ t ∈ Ioo a b, HasWeakFDerivOn volume ⊤ (q t)
       fun x ↦ innerSL ℝ ((f t - lerayProjection volume (f t)) x)) :
@@ -240,11 +263,12 @@ theorem isLinearStokesSolutionWithPressure_add (h : IsLinearStokesSolution ν f 
   simp only [mul_add, integral_add hP hQ, hq', hsub]
   ring
 
-/-- **The pressure of a weak solution exists, time by time.** A weak solution `u` of the linear
-Stokes system on `(a, b)` with the forces `f` and `div F` solves `∂ₜu - ν Δu + ∇p = f + div F`
-against every test vector field, with the pressure `p = -ΠF + q` for some `q` with `∇q = f - ℙf`
-at every time. Each `q t` is chosen separately, and is fixed only up to an additive constant, so
-this gives no space-time measurability or local integrability of `q` on `(a, b) × E`; a jointly
+/-- *The pressure of a weak solution exists, time by time.* A weak solution {lean}`u` of the linear
+Stokes system on $`(a, b)` with the forces {lean}`f` and $`\operatorname{div}(F)` solves
+$`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)` against every test vector
+field, with the pressure $`p = -\Pi F + q` for some $`q` with $`\nabla q = f - \mathbb{P} f` at
+every time. Each $`q(t)` is chosen separately, and is fixed only up to an additive constant, so this
+gives no space-time measurability or local integrability of $`q` on $`(a, b) \times E`; a jointly
 measurable choice is not constructed here. -/
 theorem exists_isLinearStokesSolutionWithPressure_add (h : IsLinearStokesSolution ν f F a b u) :
     ∃ q : ℝ → E → ℝ, (∀ t, HasWeakFDerivOn volume ⊤ (q t)
@@ -258,9 +282,10 @@ theorem exists_isLinearStokesSolutionWithPressure_add (h : IsLinearStokesSolutio
 
 end IsLinearStokesSolution
 
-/-- Against an element `v` of `H¹_σ(E)` given by a solenoidal test field `φ`, the right side of the
-system with the pressure `-ΠF` is the value at `v` of the time derivative
-`div F - ν A u + ℙf` of the Gelfand triple: the pressure term vanishes, since `div φ = 0`. -/
+/-- Against an element {lean}`v` of $`H^1_{\sigma}(E)` given by a solenoidal test field {lean}`φ`,
+the right side of the system with the pressure $`-\Pi F` is the value at {lean}`v` of the time
+derivative $`\operatorname{div}(F) - \nu A u + \mathbb{P} f` of the Gelfand triple: the pressure
+term vanishes, since $`\operatorname{div}(\varphi) = 0`. -/
 private theorem deriv_eq_apply (g : Lp E 2 (volume : Measure E))
     (G : Lp (E →L[ℝ] E) 2 (volume : Measure E)) (w : SolenoidalW1p E 2 (volume : Measure E))
     {v : SolenoidalW1p E 2 (volume : Measure E)} {φ : 𝓓((⊤ : Opens E), E)}
@@ -287,12 +312,14 @@ private theorem deriv_eq_apply (g : Lp E 2 (volume : Measure E))
     gradientForm_eq_integral hv.weakFDerivL_eq]
   ring
 
-/-- **The formulation with pressure is equivalent to the weak formulation.** For forces `f` and
-`F` that are locally integrable on `(a, b)` as maps into `L²` (for instance `f ∈ L¹(a, b; L²)` and
-`F ∈ L²(a, b; L²)`), a family `u` in `H¹_σ(E)` is a weak solution of the linear Stokes system on
-`(a, b)` exactly when it lies in `L²(a, b; H¹_σ(E))` and solves `∂ₜu - ν Δu + ∇(-ΠF) = ℙf + div F`
-against every test vector field, solenoidal or not. Against solenoidal test fields the pressure
-term vanishes and `ℙf` pairs like `f`, and these fields are dense in `H¹_σ(E)`. -/
+/-- *The formulation with pressure is equivalent to the weak formulation.* For forces {lean}`f` and
+{lean}`F` that are locally integrable on $`(a, b)` as maps into $`L^2` (for instance
+$`f \in L^1(a, b; L^2)` and $`F \in L^2(a, b; L^2)`), a family {lean}`u` in $`H^1_{\sigma}(E)` is a
+weak solution of the linear Stokes system on $`(a, b)` exactly when it lies in
+$`L^2(a, b; H^1_{\sigma}(E))` and solves
+$`\partial_t u - \nu \Delta u + \nabla(-\Pi F) = \mathbb{P} f + \operatorname{div}(F)` against every
+test vector field, solenoidal or not. Against solenoidal test fields the pressure term vanishes and
+$`\mathbb{P} f` pairs like {lean}`f`, and these fields are dense in $`H^1_{\sigma}(E)`. -/
 theorem isLinearStokesSolution_iff_isLinearStokesSolutionWithPressure
     (hf : LocallyIntegrableOn f (Ioo a b)) (hF : LocallyIntegrableOn F (Ioo a b)) :
     IsLinearStokesSolution ν f F a b u ↔ MemLp u 2 (volume.restrict (Ioo a b)) ∧

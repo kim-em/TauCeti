@@ -14,56 +14,64 @@ import TauCeti.Analysis.PDE.HeatKernel.Derivatives
 import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Holder
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duhamel heat potential solves the inhomogeneous heat equation
 
-For a forcing term `f : ℝ → E → F` on a finite-dimensional real inner product space `E`, the
-Duhamel potential `w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds` (`TauCeti.heatDuhamelPotential`) is
-the candidate solution of `∂ₜw = Δw + f` with zero initial datum. This file proves that it is a
-solution at positive times. Let `f` be jointly measurable and essentially bounded on `(0, T) × E`,
-with `f(s, ·)` `α`-Hölder with constant `H` for almost every `0 < s < T`, where `α > 0`.
+For a forcing term $`f : \mathbb{R} \to E \to F` on a finite-dimensional real inner product space
+$`E`, the Duhamel potential $`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds`
+({name}`TauCeti.heatDuhamelPotential`) is the candidate solution of $`\partial_t w = \Delta w + f`
+with zero initial datum. This file proves that it is a solution at positive times. Let $`f` be
+jointly measurable and essentially bounded on $`(0, T) \times E`, with $`f(s, \cdot)`
+$`\alpha`-Hölder with constant $`H` for almost every $`0 < s < T`, where $`\alpha > 0`.
 
-* `TauCeti.heatDuhamelPotential_eq_integral`: **Duhamel's principle in integrated form**,
-  `w(t, x) = ∫₀ᵗ (Δw(σ, x) + f(σ, x)) dσ` for `0 ≤ t ≤ T`.
-* `TauCeti.laplacian_heatDuhamelPotential_of_holderWith`: the Laplacian under the time integral,
-  `Δw(t, x) = ∫₀ᵗ Δ(K_{t-s} ⋆ f(s, ·))(x) ds`.
-* `TauCeti.continuousOn_laplacian_heatDuhamelPotential`: for `α < 2`, `σ ↦ Δw(σ, x)` is
-  continuous on `[0, T]`.
-* `TauCeti.hasDerivWithinAt_heatDuhamelPotential`, `TauCeti.hasDerivAt_heatDuhamelPotential`:
-  **the inhomogeneous heat equation**. If moreover `α < 2` and `s ↦ f(s, x)` is continuous at
-  `t`, then `∂ₜw(t, x) = Δw(t, x) + f(t, x)`, within `[0, T]` for `t ∈ [0, T]` and two-sided for
-  `t ∈ (0, T)`.
-* `TauCeti.hasDerivWithinAt_heatDuhamelPotential_of_holderOnWith`: the same on the closed slab
-  `E × [0, T]` for forcing parabolically Hölder there, which supplies both hypotheses.
+* {forward}`TauCeti.heatDuhamelPotential_eq_integral`: *Duhamel's principle in integrated form*,
+  $`w(t, x) = \int_0^t (\Delta w(\sigma, x) + f(\sigma, x)) \, d\sigma` for $`0 \le t \le T`.
+* {forward}`TauCeti.laplacian_heatDuhamelPotential_of_holderWith`: the Laplacian under the time
+  integral, $`\Delta w(t, x) = \int_0^t \Delta(K_{t-s} \star f(s, \cdot))(x) \, ds`.
+* {forward}`TauCeti.continuousOn_laplacian_heatDuhamelPotential`: for $`\alpha < 2`,
+  $`\sigma \mapsto \Delta w(\sigma, x)` is continuous on $`[0, T]`.
+* {forward}`TauCeti.hasDerivWithinAt_heatDuhamelPotential`,
+  {forward}`TauCeti.hasDerivAt_heatDuhamelPotential`: *the inhomogeneous heat equation*. If moreover
+  $`\alpha < 2` and $`s \mapsto f(s, x)` is continuous at $`t`, then
+  $`\partial_t w(t, x) = \Delta w(t, x) + f(t, x)`, within $`[0, T]` for $`t \in [0, T]` and
+  two-sided for $`t \in (0, T)`.
+* {forward}`TauCeti.hasDerivWithinAt_heatDuhamelPotential_of_holderOnWith`: the same on the closed
+  slab $`E \times [0, T]` for forcing parabolically Hölder there, which supplies both hypotheses.
 
 Together with the Hölder estimates of the Hessian in
-`TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Basic`, this is the time regularity of the
+{module}`TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Basic`, this is the time regularity of the
 Duhamel potential needed to place it in the parabolic Hölder spaces of a closed slab.
 
 ## The argument
 
-The time integrand of the potential is singular at `s = t`, so the derivative is not computed by
-differentiating under the integral. Instead, write `v_s(σ) = u_s(σ - s, x)`, where `u_s` is the
-Cauchy heat potential of the slice `f(s, ·)` (`TauCeti.heatCauchyPotential`), so that
-`v_s(σ) = (K_{σ-s} ⋆ f(s, ·))(x)` for `σ > s` and `v_s(σ) = f(s, x)` for `σ ≤ s`. The function
-`v_s` is continuous, by the temporal Hölder estimate of the Cauchy potential; it is constant for
-`σ < s`; and for `σ > s` its derivative is `Δ(K_{σ-s} ⋆ f(s, ·))(x)` by the heat equation for the
-heat convolution. This derivative is `O(H (σ - s)^((α - 2)/2))`, which is integrable for `α > 0`,
-so the fundamental theorem of calculus with one exceptional point gives
-`(K_{t-s} ⋆ f(s, ·))(x) - f(s, x) = ∫₀ᵗ ∂_σ v_s(σ) dσ`. Integrating in `s` and exchanging the
-order of integration by Fubini's theorem, the inner integral `∫₀^σ Δ(K_{σ-s} ⋆ f(s, ·))(x) ds` is
-`Δw(σ, x)`, because the Hessian of `w(σ, ·)` is computed under the time integral
-(`TauCeti.iteratedFDeriv_heatDuhamelPotential_of_holderWith`). This gives the integrated form.
-For the derivative at `t`, the integrand `Δw(·, x) + f(·, x)` is continuous at `t`: the Hessian
-of `w` is Hölder in time (`TauCeti.exists_holderOnWith_iteratedFDeriv_two_heatDuhamelPotential`),
-and the Laplacian is a sum of its values along an orthonormal basis.
+The time integrand of the potential is singular at $`s = t`, so the derivative is not computed by
+differentiating under the integral. Instead, write $`v_s(\sigma) = u_s(\sigma - s, x)`, where $`u_s`
+is the Cauchy heat potential of the slice $`f(s, \cdot)` ({name}`TauCeti.heatCauchyPotential`), so
+that $`v_s(\sigma) = (K_{\sigma-s} \star f(s, \cdot))(x)` for $`\sigma > s` and
+$`v_s(\sigma) = f(s, x)` for $`\sigma \le s`. The function $`v_s` is continuous, by the temporal
+Hölder estimate of the Cauchy potential; it is constant for $`\sigma < s`; and for $`\sigma > s` its
+derivative is $`\Delta(K_{\sigma-s} \star f(s, \cdot))(x)` by the heat equation for the heat
+convolution. This derivative is $`O(H (\sigma - s)^{(\alpha - 2)/2})`, which is integrable for
+$`\alpha > 0`, so the fundamental theorem of calculus with one exceptional point gives
+$`(K_{t-s} \star f(s, \cdot))(x) - f(s, x) = \int_0^t \partial_\sigma v_s(\sigma) \, d\sigma`.
+Integrating in $`s` and exchanging the order of integration by Fubini's theorem, the inner integral
+$`\int_0^\sigma \Delta(K_{\sigma-s} \star f(s, \cdot))(x) \, ds` is $`\Delta w(\sigma, x)`, because
+the Hessian of $`w(\sigma, \cdot)` is computed under the time integral
+({name}`TauCeti.iteratedFDeriv_heatDuhamelPotential_of_holderWith`). This gives the integrated form.
+For the derivative at $`t`, the integrand $`\Delta w(\cdot, x) + f(\cdot, x)` is continuous at $`t`:
+the Hessian of $`w` is Hölder in time
+({name}`TauCeti.exists_holderOnWith_iteratedFDeriv_two_heatDuhamelPotential`), and the Laplacian is
+a sum of its values along an orthonormal basis.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.3.1, Theorem 2 (Duhamel's principle
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.3.1, Theorem 2 (Duhamel's principle
   for the nonhomogeneous heat equation).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1, Section 3 (the
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1, Section 3 (the
   volume potential of a forcing Hölder continuous in space).
 -/
 
@@ -80,17 +88,19 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {f : ℝ → E → F} {M t T : ℝ} {H α : ℝ≥0}
 
-/-- The time derivative of the slice `σ ↦ u_s(σ - s, x)`, where `u_s` is the Cauchy heat potential
-of `f(s, ·)`: the Laplacian of `K_{σ-s} ⋆ f(s, ·)` at `x` for `σ > s`, and zero for `σ ≤ s`. -/
+/-- The time derivative of the slice $`\sigma \mapsto u_s(\sigma - s, x)`, where $`u_s` is the
+Cauchy heat potential of $`f(s, \cdot)`: the Laplacian of $`K_{\sigma-s} \star f(s, \cdot)` at
+{lean}`x` for $`\sigma > s`, and zero for $`\sigma \le s`. -/
 private def laplacianSlice (f : ℝ → E → F) (x : E) (s σ : ℝ) : F :=
   if s < σ then Δ (heatKernel (σ - s) ⋆ f s) x else 0
 
-/-- For `α > 0`, the exponent `(α - 2)/2` of the Laplacian bound exceeds `-1`. -/
+/-- For $`\alpha > 0`, the exponent $`(\alpha - 2)/2` of the Laplacian bound exceeds $`-1`. -/
 private theorem neg_one_lt_sub_two_div_two (hα : 0 < α) : -1 < ((α : ℝ) - 2) / 2 := by
   have : (0 : ℝ) < α := hα
   linarith
 
-/-- Off the diagonal `σ = s`, the slice `σ ↦ u_s(σ - s, x)` has derivative `laplacianSlice`. -/
+/-- Off the diagonal $`\sigma = s`, the slice $`\sigma \mapsto u_s(\sigma - s, x)` has derivative
+{name}`laplacianSlice`. -/
 private theorem hasDerivAt_heatCauchyPotential_sub {s σ : ℝ}
     (hM : ∀ᵐ y, ‖f s y‖ ≤ M) (hσ : σ ≠ s) (x : E) :
     HasDerivAt (fun σ => heatCauchyPotential (f s) (σ - s) x) (laplacianSlice f x s σ) σ := by
@@ -105,8 +115,9 @@ private theorem hasDerivAt_heatCauchyPotential_sub {s σ : ℝ}
     filter_upwards [eventually_gt_nhds hσ] with σ' hσ'
     exact heatCauchyPotential_eq_convolution _ (sub_pos.2 hσ') x
 
-/-- For a bounded `α`-Hölder slice, `laplacianSlice` is interval integrable in its time variable
-on every interval: it is `O(H (σ - s)^((α - 2)/2))` for `σ > s` and vanishes for `σ ≤ s`. -/
+/-- For a bounded {lean}`α`-Hölder slice, {name}`laplacianSlice` is interval integrable in its time
+variable on every interval: it is $`O(H (\sigma - s)^{(\alpha - 2)/2})` for $`\sigma > s` and
+vanishes for $`\sigma \le s`. -/
 private theorem intervalIntegrable_laplacianSlice {s : ℝ}
     (hM : ∀ᵐ y, ‖f s y‖ ≤ M) (hH : HolderWith H α (f s)) (hα : 0 < α) (x : E) (a b : ℝ) :
     IntervalIntegrable (laplacianSlice f x s) volume a b := by
@@ -124,8 +135,9 @@ private theorem intervalIntegrable_laplacianSlice {s : ℝ}
     · rw [norm_zero]
       exact norm_nonneg _
 
-/-- **The fundamental theorem of calculus for a slice.** For a bounded `α`-Hölder slice,
-`∫ₐᵇ laplacianSlice f x s σ dσ = u_s(b - s, x) - u_s(a - s, x)`. -/
+/-- *The fundamental theorem of calculus for a slice.* For a bounded {lean}`α`-Hölder slice,
+$`\int_a^b \operatorname{laplacianSlice}(f, x, s, \sigma) \, d\sigma = u_s(b - s, x) - u_s(a - s, x)`.
+-/
 private theorem integral_laplacianSlice {s : ℝ}
     (hM : ∀ᵐ y, ‖f s y‖ ≤ M) (hH : HolderWith H α (f s)) (hα : 0 < α) {a b : ℝ} (hab : a ≤ b)
     (x : E) :
@@ -144,8 +156,8 @@ private theorem integral_laplacianSlice {s : ℝ}
     (intervalIntegrable_laplacianSlice hM hH hα x a b)
 
 omit [CompleteSpace F] in
-/-- `laplacianSlice f x` is jointly measurable, up to the null set of first coordinates `s` at
-which `f(s, ·)` is not essentially bounded. -/
+/-- {lean}`laplacianSlice f x` is jointly measurable, up to the null set of first coordinates $`s`
+at which $`f(s, \cdot)` is not essentially bounded. -/
 private theorem aestronglyMeasurable_laplacianSlice (hf : StronglyMeasurable (Function.uncurry f))
     {μ ν : Measure ℝ} (hfM : ∀ᵐ s ∂μ, ∀ᵐ y, ‖f s y‖ ≤ M) (x : E) :
     AEStronglyMeasurable (Function.uncurry (laplacianSlice f x)) (μ.prod ν) := by
@@ -165,8 +177,9 @@ private theorem aestronglyMeasurable_laplacianSlice (hf : StronglyMeasurable (Fu
   · rw [hΦeq p.1 (p.2 - p.1) M (sub_pos.2 h) hp, laplacian_eq_traceL_iteratedFDeriv]
   · rfl
 
-/-- `laplacianSlice f x` is integrable on the square `(0, t)²`: for almost every `s` its slice is
-integrable in `σ`, with integral of its norm at most `C H t^(α/2) / (α/2)`. -/
+/-- {lean}`laplacianSlice f x` is integrable on the square $`(0, t)^2`: for almost every $`s` its
+slice is integrable in $`\sigma`, with integral of its norm at most
+$`C H t^{\alpha/2} / (\alpha/2)`. -/
 private theorem integrable_laplacianSlice (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
     (hH : ∀ᵐ s ∂volume.restrict (Ioo 0 t), HolderWith H α (f s)) (hα : 0 < α) (x : E) :
@@ -214,10 +227,10 @@ private theorem integrable_laplacianSlice (hf : StronglyMeasurable (Function.unc
         · linarith [hs.2]
         · linarith [hs.1]
 
-/-- **The Laplacian of the Duhamel potential.** Let `f` be jointly measurable and essentially
-bounded on `(0, t) × E`, with `f(s, ·)` `α`-Hölder for almost every `0 < s < t`, where `α > 0`.
-Then the Laplacian of `w(t, ·)` is computed under the time integral:
-`Δw(t, x) = ∫₀ᵗ Δ(K_{t-s} ⋆ f(s, ·))(x) ds`. -/
+/-- *The Laplacian of the Duhamel potential.* Let {lean}`f` be jointly measurable and essentially
+bounded on $`(0, t) \times E`, with $`f(s, \cdot)` {lean}`α`-Hölder for almost every $`0 < s < t`,
+where $`\alpha > 0`. Then the Laplacian of $`w(t, \cdot)` is computed under the time integral:
+$`\Delta w(t, x) = \int_0^t \Delta(K_{t-s} \star f(s, \cdot))(x) \, ds`. -/
 theorem laplacian_heatDuhamelPotential_of_holderWith
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
@@ -231,7 +244,7 @@ theorem laplacian_heatDuhamelPotential_of_holderWith
   rw [congrFun (iteratedFDeriv_heatDuhamelPotential_of_holderWith hf hfM hH hα ht le_rfl) x]
   exact (ContinuousLinearMap.intervalIntegral_comp_comm _ hint).symm
 
-/-- **Duhamel's principle in integrated form**, together with the integrability of both terms. -/
+/-- *Duhamel's principle in integrated form*, together with the integrability of both terms. -/
 private theorem heatDuhamelPotential_eq_integral_add_integral
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
@@ -290,9 +303,10 @@ private theorem heatDuhamelPotential_eq_integral_add_integral
         rw [integral_integral_swap hG]
     _ = _ := by rw [setIntegral_congr_fun measurableSet_Ioo hΔ]
 
-/-- **Duhamel's principle in integrated form.** Let `f` be jointly measurable and essentially
-bounded on `(0, t) × E`, with `f(s, ·)` `α`-Hölder for almost every `0 < s < t`, where `α > 0`.
-Then the Duhamel potential `w` satisfies `w(t, x) = ∫₀ᵗ (Δw(σ, x) + f(σ, x)) dσ`. -/
+/-- *Duhamel's principle in integrated form.* Let {lean}`f` be jointly measurable and essentially
+bounded on $`(0, t) \times E`, with $`f(s, \cdot)` {lean}`α`-Hölder for almost every $`0 < s < t`,
+where $`\alpha > 0`. Then the Duhamel potential $`w` satisfies
+$`w(t, x) = \int_0^t (\Delta w(\sigma, x) + f(\sigma, x)) \, d\sigma`. -/
 theorem heatDuhamelPotential_eq_integral (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
     (hH : ∀ᵐ s ∂volume.restrict (Ioo 0 t), HolderWith H α (f s)) (hα : 0 < α) (ht : 0 ≤ t)
@@ -302,9 +316,10 @@ theorem heatDuhamelPotential_eq_integral (hf : StronglyMeasurable (Function.uncu
   rw [intervalIntegral.integral_add h₁ h₂, h]
 
 omit [CompleteSpace F] in
-/-- **Time continuity of the Laplacian of the Duhamel potential.** Let `f` be jointly measurable
-and essentially bounded on `(0, T) × E`, with `f(s, ·)` `α`-Hölder for almost every `0 < s < T`,
-where `0 < α < 2`. Then `σ ↦ Δw(σ, x)` is continuous on `[0, T]`. -/
+/-- *Time continuity of the Laplacian of the Duhamel potential.* Let {lean}`f` be jointly measurable
+and essentially bounded on $`(0, T) \times E`, with $`f(s, \cdot)` {lean}`α`-Hölder for almost every
+$`0 < s < T`, where $`0 < \alpha < 2`. Then $`\sigma \mapsto \Delta w(\sigma, x)` is continuous on
+$`[0, T]`. -/
 theorem continuousOn_laplacian_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 T), ∀ᵐ y, ‖f s y‖ ≤ M)
     (hH : ∀ᵐ s ∂volume.restrict (Ioo 0 T), HolderWith H α (f s)) (hα₀ : 0 < α) (hα₂ : α < 2)
@@ -316,10 +331,11 @@ theorem continuousOn_laplacian_heatDuhamelPotential (hf : StronglyMeasurable (Fu
   simp only [laplacian_eq_traceL_iteratedFDeriv]
   exact (ContinuousLinearMap.continuous _).comp_continuousOn h
 
-/-- **The inhomogeneous heat equation on `[0, T]`.** Let `f` be jointly measurable and
-essentially bounded on `(0, T) × E`, with `f(s, ·)` `α`-Hölder for almost every `0 < s < T`,
-where `0 < α < 2`. If `t ∈ [0, T]` and `s ↦ f(s, x)` is continuous at `t` within `[0, T]`, then
-the Duhamel potential `w` has time derivative `Δw(t, x) + f(t, x)` at `t` within `[0, T]`. -/
+/-- *The inhomogeneous heat equation on $`[0, T]`.* Let {lean}`f` be jointly measurable and
+essentially bounded on $`(0, T) \times E`, with $`f(s, \cdot)` {lean}`α`-Hölder for almost every
+$`0 < s < T`, where $`0 < \alpha < 2`. If $`t \in [0, T]` and $`s \mapsto f(s, x)` is continuous at
+{lean}`t` within $`[0, T]`, then the Duhamel potential $`w` has time derivative
+$`\Delta w(t, x) + f(t, x)` at {lean}`t` within $`[0, T]`. -/
 theorem hasDerivWithinAt_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 T), ∀ᵐ y, ‖f s y‖ ≤ M)
     (hH : ∀ᵐ s ∂volume.restrict (Ioo 0 T), HolderWith H α (f s)) (hα₀ : 0 < α) (hα₂ : α < 2)
@@ -346,10 +362,11 @@ theorem hasDerivWithinAt_heatDuhamelPotential (hf : StronglyMeasurable (Function
   rw [uIcc_of_le ht.1, uIcc_of_le hT]
   exact Icc_subset_Icc_right ht.2
 
-/-- **The Duhamel potential solves the inhomogeneous heat equation.** Let `f` be jointly
-measurable and essentially bounded on `(0, T) × E`, with `f(s, ·)` `α`-Hölder for almost every
-`0 < s < T`, where `0 < α < 2`. If `s ↦ f(s, x)` is continuous at `t ∈ (0, T)`, then the Duhamel
-potential `w` satisfies `∂ₜw(t, x) = Δw(t, x) + f(t, x)`. -/
+/-- *The Duhamel potential solves the inhomogeneous heat equation.* Let {lean}`f` be jointly
+measurable and essentially bounded on $`(0, T) \times E`, with $`f(s, \cdot)` {lean}`α`-Hölder for
+almost every $`0 < s < T`, where $`0 < \alpha < 2`. If $`s \mapsto f(s, x)` is continuous at
+$`t \in (0, T)`, then the Duhamel potential $`w` satisfies
+$`\partial_t w(t, x) = \Delta w(t, x) + f(t, x)`. -/
 theorem hasDerivAt_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 T), ∀ᵐ y, ‖f s y‖ ≤ M)
     (hH : ∀ᵐ s ∂volume.restrict (Ioo 0 T), HolderWith H α (f s)) (hα₀ : 0 < α) (hα₂ : α < 2)
@@ -359,10 +376,11 @@ theorem hasDerivAt_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncur
   (hasDerivWithinAt_heatDuhamelPotential hf hfM hH hα₀ hα₂ (Ioo_subset_Icc_self ht)
     hfx.continuousWithinAt).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
 
-/-- **The inhomogeneous heat equation on a closed slab.** Let `f` be jointly measurable and
-essentially bounded on `(0, T) × E`, and parabolically `α`-Hölder on the slab `E × [0, T]`, where
-`0 < α < 2`. Then at every time `t ∈ [0, T]` the Duhamel potential `w` has time derivative
-`Δw(t, x) + f(t, x)` within `[0, T]`, one-sided at the endpoints. -/
+/-- *The inhomogeneous heat equation on a closed slab.* Let {lean}`f` be jointly measurable and
+essentially bounded on $`(0, T) \times E`, and parabolically {lean}`α`-Hölder on the slab
+$`E \times [0, T]`, where $`0 < \alpha < 2`. Then at every time $`t \in [0, T]` the Duhamel
+potential $`w` has time derivative $`\Delta w(t, x) + f(t, x)` within $`[0, T]`, one-sided at the
+endpoints. -/
 theorem hasDerivWithinAt_heatDuhamelPotential_of_holderOnWith
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 T), ∀ᵐ y, ‖f s y‖ ≤ M)

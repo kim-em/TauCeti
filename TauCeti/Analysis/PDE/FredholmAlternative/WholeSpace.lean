@@ -21,29 +21,31 @@ set_option doc.verso true
 On a bounded open set, the energy form of a uniformly elliptic operator satisfies Gårding's
 inequality, the inclusion $`H^1_0(\Omega) \to L^2(\Omega)` is compact, and the Dirichlet problem
 $`B(u, \cdot) = \mathcal{l}` is solvable exactly when $`\mathcal{l}` vanishes on the weak adjoint
-kernel ({name (scope := "TauCeti.Analysis.PDE.FredholmAlternative")}`TauCeti.PDE.exists_forall_energyFormH1L0_eq_iff_of_garding`). This file shows that the
-boundedness of the domain cannot be dropped: on all of $`\mathbb{R}^n`, $`n \le 2`, the Laplacian
-satisfies Gårding's inequality and has zero adjoint kernel, so the compatibility condition holds for
-every forcing, yet Poisson's equation $`-\Delta u = f` has no weak solution $`u \in H^1(\mathbb{R}^n)` for
-integrable data with $`\int f \ne 0`. What fails is the compactness of
-$`H^1(\mathbb{R}^n) \to L^2(\mathbb{R}^n)`.
+kernel
+({name (scope := "TauCeti.Analysis.PDE.FredholmAlternative")}`TauCeti.PDE.exists_forall_energyFormH1L0_eq_iff_of_garding`).
+This file shows that the boundedness of the domain cannot be dropped: on all of $`\mathbb{R}^n`,
+$`n \le 2`, the Laplacian satisfies Gårding's inequality and has zero adjoint kernel, so the
+compatibility condition holds for every forcing, yet Poisson's equation $`-\Delta u = f` has no weak
+solution $`u \in H^1(\mathbb{R}^n)` for integrable data with $`\int f \ne 0`. What fails is the
+compactness of $`H^1(\mathbb{R}^n) \to L^2(\mathbb{R}^n)`.
 
 * {forward}`TauCeti.PDE.eq_zero_of_forall_energyFormH1_one_zero_zero_eq_zero`: in every dimension
-  $`n \ge 1`, a function $`w \in H^1_0(\mathbb{R}^n)` with $`\int \nabla v \cdot \nabla w = 0` for every
-  $`v \in H^1_0(\mathbb{R}^n)` vanishes, since its gradient vanishes and the only constant in
+  $`n \ge 1`, a function $`w \in H^1_0(\mathbb{R}^n)` with $`\int \nabla v \cdot \nabla w = 0` for
+  every $`v \in H^1_0(\mathbb{R}^n)` vanishes, since its gradient vanishes and the only constant in
   $`L^2(\mathbb{R}^n)` is zero. So the adjoint kernel of $`-\Delta` on $`\mathbb{R}^n` is zero and
   the compatibility condition holds for every $`\mathcal{l}`.
 * {forward}`TauCeti.PDE.abs_integral_inner_gradient_le_of_eqOn_one`: for $`n \le 2`,
   $`u \in H^1(\mathbb{R}^n)` and a cutoff $`\psi` equal to $`1` on the ball of radius $`R \ge 1`,
   supported in the ball of radius $`2 R` and with $`\|\nabla\psi\| \le K / R`, the energy pairing
-  $`\int \langle \nabla u, \nabla\psi \rangle` is at most a constant times the $`L^2` norm of $`\nabla u` outside the ball of radius
-  $`R`. By Cauchy–Schwarz it is at most $`\|\nabla\psi\|_{L^2}` times that norm, and $`\|\nabla\psi\|^2_{L^2}` is
-  of order $`R^{n-2}`, bounded exactly when $`n \le 2`.
+  $`\int \langle \nabla u, \nabla\psi \rangle` is at most a constant times the $`L^2` norm of
+  $`\nabla u` outside the ball of radius $`R`. By Cauchy–Schwarz it is at most
+  $`\|\nabla\psi\|_{L^2}` times that norm, and $`\|\nabla\psi\|^2_{L^2}` is of order $`R^{n-2}`,
+  bounded exactly when $`n \le 2`.
 * {forward}`TauCeti.PDE.not_isWeakSolutionDirichlet_one_zero_zero_of_integral_ne_zero`: for
   $`n \le 2` and integrable $`f \in L^2(\mathbb{R}^n)` with $`\int f \ne 0`, no
-  $`u \in H^1_0(\mathbb{R}^n)` solves $`-\Delta u = f` weakly. Testing the equation against such cutoffs
-  $`\psi_R` gives $`\int \langle \nabla u, \nabla\psi_R \rangle = \int f \psi_R`, whose left side tends to $`0` and whose right side tends
-  to $`\int f` as $`R \to \infty`.
+  $`u \in H^1_0(\mathbb{R}^n)` solves $`-\Delta u = f` weakly. Testing the equation against such
+  cutoffs $`\psi_R` gives $`\int \langle \nabla u, \nabla\psi_R \rangle = \int f \psi_R`, whose left
+  side tends to $`0` and whose right side tends to $`\int f` as $`R \to \infty`.
 
 Gårding's inequality holds for every uniformly elliptic operator with bounded coefficients on every
 open set, in particular for the Laplacian on $`\mathbb{R}^n`
@@ -76,8 +78,9 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 /-! ### The energy pairing with a cutoff -/
 
-/-- $`\|\nabla\psi\|^2_{L^2} \le (K / R)^2 \mu(B(0, 2R)) = K^2 2^n R^{n - 2} \mu(B(0, 1)) \le K^2 2^n \mu(B(0, 1))` for a
-function {lean}`ψ` supported in the closed ball of radius $`2 R \ge 2` with
+/-- $`\|\nabla\psi\|^2_{L^2} \le (K / R)^2 \mu(B(0, 2R)) = K^2 2^n R^{n - 2} \mu(B(0, 1))`, which is
+$`\le K^2 2^n \mu(B(0, 1))`,
+for a function {lean}`ψ` supported in the closed ball of radius $`2 R \ge 2` with
 $`\|\nabla\psi\| \le K / R`, in dimension $`n \le 2`. -/
 private theorem integral_norm_gradient_sq_le_of_tsupport_subset (hn : Fintype.card ι ≤ 2)
     {ψ : EuclideanSpace ℝ ι → ℝ} {R K : ℝ} (hR : 1 ≤ R)
@@ -107,8 +110,8 @@ $`\left|\int \langle \nabla u, \nabla\psi \rangle\right| \le K \sqrt{2^n \mu(B(0
 
 By Cauchy–Schwarz the pairing is at most $`\|\nabla\psi\|_{L^2}` times the $`L^2` norm of
 $`\nabla u` outside the ball of radius {lean}`R`, where $`\nabla\psi` vanishes, and
-$`\|\nabla\psi\|^2_{L^2} \le K^2 2^n R^{n - 2} \mu(B(0, 1))` is bounded uniformly in $`R \ge 1` exactly when
-$`n \le 2`. -/
+$`\|\nabla\psi\|^2_{L^2} \le K^2 2^n R^{n - 2} \mu(B(0, 1))` is bounded uniformly in $`R \ge 1`
+exactly when $`n \le 2`. -/
 theorem abs_integral_inner_gradient_le_of_eqOn_one (hn : Fintype.card ι ≤ 2)
     {ψ : EuclideanSpace ℝ ι → ℝ} {R K : ℝ} (hR : 1 ≤ R) (hK : 0 ≤ K) (hψ : ContDiff ℝ 1 ψ)
     (hψ1 : EqOn ψ 1 (closedBall 0 R)) (hψts : tsupport ψ ⊆ closedBall 0 (2 * R))
@@ -164,15 +167,17 @@ theorem abs_integral_inner_gradient_le_of_eqOn_one (hn : Fintype.card ι ≤ 2)
 /-! ### Poisson's equation on the whole space -/
 
 /-- *Poisson's equation on the line and the plane has no finite-energy solution for data of nonzero
-mean.* In dimension $`n \le 2`, let $`f \in L^2(\mathbb{R}^n)` be integrable with $`\int f \ne 0` (the
-integral being nonzero forces integrability). Then no
+mean.* In dimension $`n \le 2`, let $`f \in L^2(\mathbb{R}^n)` be integrable with $`\int f \ne 0`
+(the integral being nonzero forces integrability). Then no
 $`u \in H^1_0(\mathbb{R}^n) = H^1(\mathbb{R}^n)` is a weak solution of $`-\Delta u = f`, that is, no
-{lean}`u` satisfies $`\int \nabla v \cdot \nabla u = \int f v` for every $`v \in H^1_0(\mathbb{R}^n)`. On a bounded domain
-the same problem is uniquely solvable for every $`f \in L^2`.
+{lean}`u` satisfies $`\int \nabla v \cdot \nabla u = \int f v` for every
+$`v \in H^1_0(\mathbb{R}^n)`. On a bounded domain the same problem is uniquely solvable for every
+$`f \in L^2`.
 
 The conclusion also holds in dimensions three and four, where one more integration by parts,
-$`\int \langle \nabla u, \nabla\psi_R \rangle = -\int u \Delta\psi_R`, and $`u \in L^2` give the decay; it fails from dimension five on, where
-the Newtonian potential of the indicator of a ball lies in $`H^1(\mathbb{R}^n)`. -/
+$`\int \langle \nabla u, \nabla\psi_R \rangle = -\int u \Delta\psi_R`, and $`u \in L^2` give the
+decay; it fails from dimension five on, where the Newtonian potential of the indicator of a ball
+lies in $`H^1(\mathbb{R}^n)`. -/
 theorem not_isWeakSolutionDirichlet_one_zero_zero_of_integral_ne_zero [DecidableEq ι]
     (hn : Fintype.card ι ≤ 2) {f : Lp ℝ 2 (mu.restrict (⊤ : Opens (EuclideanSpace ℝ ι)))}
     (hf0 : ∫ x, f x ∂mu ≠ 0) (u : W1p0 mu ⊤ 2) :
@@ -232,9 +237,9 @@ theorem not_isWeakSolutionDirichlet_one_zero_zero_of_integral_ne_zero [Decidable
   exact integral_congr_ae (Eventually.of_forall fun x => (smul_eq_mul _ _).trans (mul_comm _ _))
 
 /-- *The Laplacian on $`\mathbb{R}^n` has zero adjoint kernel.* In dimension $`n \ge 1`, if
-$`w \in H^1_0(\mathbb{R}^n)` satisfies $`\int \nabla v \cdot \nabla w = 0` for every $`v \in H^1_0(\mathbb{R}^n)`, then
-$`w = 0`. Its gradient vanishes, so it is almost everywhere constant, and the only constant in
-$`L^2(\mathbb{R}^n)` is zero. -/
+$`w \in H^1_0(\mathbb{R}^n)` satisfies $`\int \nabla v \cdot \nabla w = 0` for every
+$`v \in H^1_0(\mathbb{R}^n)`, then $`w = 0`. Its gradient vanishes, so it is almost everywhere
+constant, and the only constant in $`L^2(\mathbb{R}^n)` is zero. -/
 theorem eq_zero_of_forall_energyFormH1_one_zero_zero_eq_zero [DecidableEq ι] [Nonempty ι]
     {w : W1p0 mu ⊤ 2}
     (hw : ∀ v : W1p0 mu ⊤ 2,

@@ -18,48 +18,57 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 import TauCeti.Analysis.Sobolev.BesselPotential.Postcomp
 import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Hˢ` energy estimate for transport by a solenoidal field
+# The $`H^s` energy estimate for transport by a solenoidal field
 
-Let `u` be a bounded Lipschitz solenoidal velocity field on a finite-dimensional real inner product
-space `E`, and let `v` be a field with values in a complex Hilbert space `H` whose derivative `∇v`
-is bounded. The transport term `(u · ∇) v` loses one derivative, but its `Hˢ` pairing with `v` does
-not: for every `s > 0` there is a constant `C`, depending only on `E`, `H` and `s`, with
+Let $`u` be a bounded Lipschitz solenoidal velocity field on a finite-dimensional real inner product
+space $`E`, and let $`v` be a field with values in a complex Hilbert space $`H` whose derivative
+$`\nabla v` is bounded. The transport term $`(u \cdot \nabla) v` loses one derivative, but its
+$`H^s` pairing with $`v` does not: for every $`s > 0` there is a constant $`C`, depending only on
+$`E`, $`H` and $`s`, with
 
-`|Re ⟪(u · ∇) v, v⟫_{Hˢ}| ≤ C (‖∇u‖_∞ ‖v‖_{Hˢ} + ‖u‖_{Hˢ} ‖∇v‖_∞) ‖v‖_{Hˢ}`
+$`|\operatorname{Re} \langle (u \cdot \nabla) v, v \rangle_{H^s}| \le C (\|\nabla u\|_{\infty} \|v\|_{H^s} + \|u\|_{H^s} \|\nabla v\|_{\infty}) \|v\|_{H^s}`
 
-whenever `v ∈ H^{s+1}`, so that the left-hand side is defined
-(`TauCeti.exists_toDistr_eq_and_abs_re_inner_le`). The right-hand side involves only `s`
-derivatives of `u` and `v`. For `v = u`, this is the static form of the energy estimate
-`d/dt ‖u‖_{Hˢ} ≤ C ‖∇u‖_∞ ‖u‖_{Hˢ}` of the Euler and Navier–Stokes equations, whose pressure term
-drops out of the `Hˢ` pairing with a solenoidal field and whose viscous term is dissipative. Used
-with a bound for `‖∇u‖_∞`, such as the Sobolev embedding for `s > d / 2 + 1` or the logarithmic
-estimate of Beale, Kato and Majda, it controls the growth of `‖u‖_{Hˢ}`.
+whenever $`v \in H^{s+1}`, so that the left-hand side is defined
+({forward}`TauCeti.exists_toDistr_eq_and_abs_re_inner_le`). The right-hand side involves only $`s`
+derivatives of $`u` and $`v`. For $`v = u`, this is the static form of the energy estimate
+$`d/dt \|u\|_{H^s} \le C \|\nabla u\|_{\infty} \|u\|_{H^s}` of the Euler and Navier–Stokes
+equations, whose pressure term drops out of the $`H^s` pairing with a solenoidal field and whose
+viscous term is dissipative. Used with a bound for $`\|\nabla u\|_{\infty}`, such as the Sobolev
+embedding for $`s > d / 2 + 1` or the logarithmic estimate of Beale, Kato and Majda, it controls the
+growth of $`\|u\|_{H^s}`.
 
 ## Main statements
 
-* `TauCeti.exists_toDistr_eq_and_abs_re_inner_le`: the estimate for transport of `v` by `u`.
-* `TauCeti.exists_toDistr_eq_and_abs_re_inner_le_of_contDiff`: the case `v = u` for a real
-  divergence-free `C¹` field, `|Re ⟪(u · ∇) u, u⟫_{Hˢ}| ≤ C ‖∇u‖_∞ ‖u‖²_{Hˢ}`.
+* {forward}`TauCeti.exists_toDistr_eq_and_abs_re_inner_le`: the estimate for transport of $`v` by
+  $`u`.
+* {forward}`TauCeti.exists_toDistr_eq_and_abs_re_inner_le_of_contDiff`: the case $`v = u` for a real
+  divergence-free $`C^1` field,
+  $`|\operatorname{Re} \langle (u \cdot \nabla) u, u \rangle_{H^s}| \le C \|\nabla u\|_{\infty} \|u\|^2_{H^s}`.
 
 ## The argument
 
-With `J^s` the Bessel potential and `(bᵢ)` an orthonormal basis of `E`, write
-`(u · ∇) v = ∑ᵢ uᵢ ∂ᵢ v` with `uᵢ = ⟪bᵢ, u⟫`. The Kato–Ponce commutator estimate
-`TemperedDistribution.exists_besselPotential_smul_eq_and_norm_sub_smul_le` bounds
+With $`J^s` the Bessel potential and $`(b_i)` an orthonormal basis of $`E`, write
+$`(u \cdot \nabla) v = \sum_i u_i \partial_i v` with $`u_i = \langle b_i, u \rangle`. The Kato–Ponce
+commutator estimate {name}`TemperedDistribution.exists_besselPotential_smul_eq_and_norm_sub_smul_le`
+bounds
 
-`‖J^s (uᵢ ∂ᵢ v) - uᵢ J^s ∂ᵢ v‖₂ ≤ C (‖∇u‖_∞ ‖J^{s-1} ∂ᵢ v‖₂ + ‖J^s uᵢ‖₂ ‖∂ᵢ v‖_∞)`,
+$`\|J^s (u_i \partial_i v) - u_i J^s \partial_i v\|_2 \le C (\|\nabla u\|_{\infty} \|J^{s-1} \partial_i v\|_2 + \|J^s u_i\|_2 \|\partial_i v\|_{\infty})`,
 
-and `‖J^{s-1} ∂ᵢ v‖₂ ≤ 2π ‖v‖_{Hˢ}`. The remaining term is `Re ⟪(u · ∇) J^s v, J^s v⟫_{L²}`,
-which vanishes because `u` is solenoidal and `J^s v ∈ H¹`
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top`).
+and $`\|J^{s-1} \partial_i v\|_2 \le 2\pi \|v\|_{H^s}`. The remaining term is
+$`\operatorname{Re} \langle (u \cdot \nabla) J^s v, J^s v \rangle_{L^2}`, which vanishes because
+$`u` is solenoidal and $`J^s v \in H^1`
+({name}`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top`).
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Section 3.2.
 * J. Bedrossian and V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, American Mathematical Society, 2022, Chapter 2.
@@ -78,9 +87,11 @@ variable {E H ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
 
 namespace TauCeti
 
-/-- The transport term of a bounded solenoidal field drops out of the `L²` energy. Let `u ∈ L^∞`
-be solenoidal, with components `fᵢ = ⟪bᵢ, u⟫` in an orthonormal basis `(bᵢ)`, and let `Z ∈ L²`
-have weak derivatives `Gᵢ ∈ L²` along `bᵢ`. Then `Re ⟪∑ᵢ fᵢ Gᵢ, Z⟫ = 0`. -/
+/-- The transport term of a bounded solenoidal field drops out of the $`L^2` energy. Let
+$`u \in L^{\infty}` be solenoidal, with components $`f_i = \langle b_i, u \rangle` in an orthonormal
+basis $`(b_i)`, and let $`Z \in L^2` have weak derivatives $`G_i \in L^2` along $`b_i`. Then
+$`\operatorname{Re} \langle \sum_i f_i G_i, Z \rangle = 0`.
+-/
 private theorem re_inner_sum_smul_eq_zero {u : E → E} (hu : MemLp u ∞ volume)
     (hdiv : IsSolenoidalOn volume ⊤ u) (b : OrthonormalBasis ι ℝ E)
     {Z : Lp H 2 (volume : Measure E)}
@@ -114,9 +125,9 @@ private theorem re_inner_sum_smul_eq_zero {u : E → E} (hu : MemLp u ∞ volume
   -- The real inner product of `InnerProductSpace.complexToReal` is `Re ⟪·, ·⟫_ℂ` by definition.
   exact (real_inner_eq_re_inner ℂ _ _).symm
 
-/-- A component `⟪e, u⟫` of a bounded real field `u` whose complexification lies in `Hˢ`, along a
-unit vector `e`, is an `L^∞` function whose Bessel potential `J^s` is an `L²` function of norm at
-most `‖u‖_{Hˢ}`. -/
+/-- A component $`\langle e, u \rangle` of a bounded real field {lean}`u` whose complexification
+lies in $`H^s`, along a unit vector {lean}`e`, is an $`L^{\infty}` function whose Bessel potential
+$`J^s` is an $`L^2` function of norm at most $`\|u\|_{H^s}`. -/
 private theorem exists_ae_eq_inner_and_besselPotential_eq {s : ℝ} {u : E → E}
     (hu : MemLp u ∞ volume) {U : H^{s}(E, WithLp 2 (Complexification E))}
     (hU : U.toDistr = ((WithLp.complexificationOfRealₗᵢ E).toContinuousLinearMap.compLp
@@ -135,8 +146,9 @@ private theorem exists_ae_eq_inner_and_besselPotential_eq {s : ℝ} {u : E → E
       ((norm_postcomp_innerSL_complexificationOfRealₗᵢ_le e).trans_eq he) U).trans_eq ?_
     rw [one_mul]
 
-/-- The bound for the transport terms. In the setting of `re_inner_sum_smul_eq_zero`, if each
-`wᵢ ∈ L²` is within `c` of `fᵢ Gᵢ`, then `|Re ⟪∑ᵢ wᵢ, Z⟫| ≤ n c ‖Z‖`, where `n` is the number of
+/-- The bound for the transport terms. In the setting of {name}`re_inner_sum_smul_eq_zero`, if each
+$`w_i \in L^2` is within {lean}`c` of $`f_i G_i`, then
+$`|\operatorname{Re} \langle \sum_i w_i, Z \rangle| \le n c \|Z\|`, where $`n` is the number of
 basis vectors. -/
 private theorem abs_re_inner_sum_le {u : E → E} (hu : MemLp u ∞ volume)
     (hdiv : IsSolenoidalOn volume ⊤ u) (b : OrthonormalBasis ι ℝ E)
@@ -154,10 +166,11 @@ private theorem abs_re_inner_sum_le {u : E → E} (hu : MemLp u ∞ volume)
   refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun i _ ↦ hw i).trans_eq ?_)
   simp
 
-/-- The Kato–Ponce commutator estimate for one summand `uₑ ∂ₑ v` of the transport term, along a
-unit vector `e`, where `uₑ = ⟪e, u⟫`: with `fₑ` and `gₑ` the `L^∞` functions `uₑ` and `∂ₑ v`, the
-Bessel potential `J^s (fₑ gₑ)` is an `L²` function `w` with
-`‖w - fₑ J^s ∂ₑ v‖₂ ≤ C (2π K ‖v‖_{Hˢ} + ‖u‖_{Hˢ} L)`. -/
+/-- The Kato–Ponce commutator estimate for one summand $`u_e \partial_e v` of the transport term,
+along a unit vector $`e`, where $`u_e = \langle e, u \rangle`: with $`f_e` and $`g_e` the
+$`L^{\infty}` functions $`u_e` and $`\partial_e v`, the Bessel potential $`J^s (f_e g_e)` is an
+$`L^2` function $`w` with
+$`\|w - f_e J^s \partial_e v\|_2 \le C (2\pi K \|v\|_{H^s} + \|u\|_{H^s} L)`. -/
 private theorem exists_besselPotential_smul_eq_and_norm_sub_le {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : E → E} {v : E → H} {V : E → E →L[ℝ] H} {K L : ℝ≥0}
       (hu : MemLp u ∞ volume) (hv : MemLp v 2 volume)
@@ -206,15 +219,16 @@ private theorem exists_besselPotential_smul_eq_and_norm_sub_le {s : ℝ} (hs : 0
   have := mul_le_mul hfsn hgn (norm_nonneg _) (norm_nonneg _)
   linarith
 
-/-- **The `Hˢ` energy estimate for transport by a solenoidal field.** Let `s > 0`. There is a
-constant `C ≥ 0`, depending only on `E`, `H` and `s`, with the following property. Let `u : E → E`
-be a bounded, `K`-Lipschitz, solenoidal field whose complexification is `U ∈ Hˢ`, and let
-`v ∈ L²(E; H)` have a weak derivative `V` with `‖V‖ ≤ L` almost everywhere, such that `v` is
-`W ∈ Hˢ` and lies in `H^{s+1}`. Then the transport term `N = (u · ∇) v = V (u)` lies in `Hˢ`, and
+/-- *The $`H^s` energy estimate for transport by a solenoidal field.* Let $`s > 0`. There is a
+constant $`C \ge 0`, depending only on {lean}`E`, {lean}`H` and {lean}`s`, with the following
+property. Let $`u : E \to E` be a bounded, $`K`-Lipschitz, solenoidal field whose complexification
+is $`U \in H^s`, and let $`v \in L^2(E; H)` have a weak derivative $`V` with $`\|V\| \le L` almost
+everywhere, such that $`v` is $`W \in H^s` and lies in $`H^{s+1}`. Then the transport term
+$`N = (u \cdot \nabla) v = V (u)` lies in $`H^s`, and
 
-`|Re ⟪N, W⟫_{Hˢ}| ≤ C (K ‖W‖_{Hˢ} + ‖U‖_{Hˢ} L) ‖W‖_{Hˢ}`.
+$`|\operatorname{Re} \langle N, W \rangle_{H^s}| \le C (K \|W\|_{H^s} + \|U\|_{H^s} L) \|W\|_{H^s}`.
 
-The Lipschitz constant `K` plays the role of `‖∇u‖_∞`. -/
+The Lipschitz constant $`K` plays the role of $`\|\nabla u\|_{\infty}`. -/
 theorem exists_toDistr_eq_and_abs_re_inner_le {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : E → E} {v : E → H} {V : E → E →L[ℝ] H} {K L : ℝ≥0}
       (hu : MemLp u ∞ volume) (hv : MemLp v 2 volume)
@@ -259,14 +273,14 @@ theorem exists_toDistr_eq_and_abs_re_inner_le {s : ℝ} (hs : 0 < s) :
       ≤ Module.finrank ℝ E * (C₀ * ((2 * π + 1) * (K * ‖W‖ + ‖U‖ * L))) * ‖W‖ := by gcongr
     _ = Module.finrank ℝ E * C₀ * (2 * π + 1) * (K * ‖W‖ + ‖U‖ * L) * ‖W‖ := by ring
 
-/-- **The `Hˢ` energy estimate for the convective term.** Let `s > 0`. There is a constant
-`C ≥ 0`, depending only on `E` and `s`, such that every bounded, divergence-free `C¹` field
-`u ∈ L²(E; E)` with `‖∇u‖ ≤ K` everywhere, whose complexification is `W ∈ Hˢ` and lies in
-`H^{s+1}`, has convective term `N = (u · ∇) u ∈ Hˢ` with
+/-- *The $`H^s` energy estimate for the convective term.* Let $`s > 0`. There is a constant
+$`C \ge 0`, depending only on {lean}`E` and {lean}`s`, such that every bounded, divergence-free
+$`C^1` field $`u \in L^2(E; E)` with $`\|\nabla u\| \le K` everywhere, whose complexification is
+$`W \in H^s` and lies in $`H^{s+1}`, has convective term $`N = (u \cdot \nabla) u \in H^s` with
 
-`|Re ⟪N, W⟫_{Hˢ}| ≤ C K ‖W‖²_{Hˢ}`.
+$`|\operatorname{Re} \langle N, W \rangle_{H^s}| \le C K \|W\|^2_{H^s}`.
 
-This is `TauCeti.exists_toDistr_eq_and_abs_re_inner_le` for `v = u`. -/
+This is {name}`TauCeti.exists_toDistr_eq_and_abs_re_inner_le` for $`v = u`. -/
 theorem exists_toDistr_eq_and_abs_re_inner_le_of_contDiff {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : E → E} {K : ℝ≥0} (hu₂ : MemLp u 2 volume)
       {W : H^{s}(E, WithLp 2 (Complexification E))}

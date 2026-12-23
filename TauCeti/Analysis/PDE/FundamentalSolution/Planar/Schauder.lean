@@ -13,6 +13,8 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Normed.Operator.Holder
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
+set_option doc.verso true
+
 /-!
 # Uniform smooth-data Schauder bounds for the planar Newtonian potential
 

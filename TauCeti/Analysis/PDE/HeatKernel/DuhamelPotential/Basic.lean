@@ -13,89 +13,102 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duhamel heat potential, its spatial derivatives and the Hölder estimates of its Hessian
 
-For a forcing term `f : ℝ → E → F` on a finite-dimensional real inner product space `E`, the
-*Duhamel potential* (or volume potential) is
+For a forcing term $`f : \mathbb{R} \to E \to F` on a finite-dimensional real inner product space
+$`E`, the _Duhamel potential_ (or volume potential) is
 
-`w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds`,
+$`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds`,
 
-where `K_τ` is the heat kernel. By Duhamel's principle it is the candidate solution of the
-inhomogeneous heat equation `∂ₜw = Δw + f` with zero initial datum, complementing the heat
-convolution `K_t ⋆ g` of an initial datum `g`. This file proves the spatial regularity of each
-time slice `w(t, ·)`, `t > 0`, and the temporal regularity of its Hessian, with bounds whose
-constants depend only on the dimension (and on `α` below):
+where $`K_{\tau}` is the heat kernel. By Duhamel's principle it is the candidate solution of the
+inhomogeneous heat equation $`\partial_t w = \Delta w + f` with zero initial datum, complementing
+the heat convolution $`K_t \star g` of an initial datum $`g`. This file proves the spatial
+regularity of each time slice $`w(t, \cdot)`, $`t > 0`, and the temporal regularity of its Hessian,
+with bounds whose constants depend only on the dimension (and on $`\alpha` below):
 
-* if `‖f‖ ≤ M` almost everywhere, then `‖w(t, x)‖ ≤ M t`;
-* if `f` is moreover jointly measurable, `w(t, ·)` is `C¹`, its derivative is computed under the
-  time integral, and `‖D w(t, x)‖ ≤ C M √t`;
-* if moreover `f(s, ·)` is `α`-Hölder with constant `H` for almost every `0 < s < t`, and
-  `α > 0`, then `w(t, ·)` is `C²`, its second derivative is computed under the time integral, and
-  `‖D² w(t, x)‖ ≤ C H t^(α / 2)`;
-* if moreover `α < 1`, then `D² w(t, ·)` is `α`-Hölder with constant `C H`, independently of `t`;
-* if instead `α < 2`, then at each point `x` the Hessian `t ↦ D² w(t, ·)(x)` is `α/2`-Hölder in
-  time on `[0, T]` with constant `C H`, independently of `T`.
+* if $`\|f\| \le M` almost everywhere, then $`\|w(t, x)\| \le M t`;
+* if $`f` is moreover jointly measurable, $`w(t, \cdot)` is $`C^1`, its derivative is computed under
+  the time integral, and $`\|D w(t, x)\| \le C M \sqrt{t}`;
+* if moreover $`f(s, \cdot)` is $`\alpha`-Hölder with constant $`H` for almost every $`0 < s < t`,
+  and $`\alpha > 0`, then $`w(t, \cdot)` is $`C^2`, its second derivative is computed under the time
+  integral, and $`\|D^2 w(t, x)\| \le C H t^{\alpha / 2}`;
+* if moreover $`\alpha < 1`, then $`D^2 w(t, \cdot)` is $`\alpha`-Hölder with constant $`C H`,
+  independently of $`t`;
+* if instead $`\alpha < 2`, then at each point $`x` the Hessian $`t \mapsto D^2 w(t, \cdot)(x)` is
+  $`\alpha/2`-Hölder in time on $`[0, T]` with constant $`C H`, independently of $`T`.
 
-The time integrand is singular at `s = t`. For the first derivative, the bound
-`‖D(K_τ ⋆ g)‖ ≤ ‖DK_τ‖_{L¹} M = O(M τ^(-1/2))` is integrable in `τ`. For the second derivative,
-`‖D²K_τ‖_{L¹}` is of order `τ⁻¹`, which is not integrable. Since `∫ D²K_τ = 0`, the value of `g` at
-the base point can be subtracted, and Hölder continuity improves the bound to `O(H τ^(α/2 - 1))`
-(`TauCeti.norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`), which is integrable for
-`α > 0`. Derivatives are then taken under the time integral with
-`TauCeti.iteratedFDeriv_intervalIntegral`. Measurability of the derivatives in the time variable
-comes from the parabolic scaling `D^m K_τ(z) = τ^(-(n + m)/2) D^m K_1(τ^(-1/2) z)`.
+The time integrand is singular at $`s = t`. For the first derivative, the bound
+$`\|D(K_{\tau} \star g)\| \le \|DK_{\tau}\|_{L^1} M = O(M \tau^{-1/2})` is integrable in $`\tau`.
+For the second derivative, $`\|D^2K_{\tau}\|_{L^1}` is of order $`\tau^{-1}`, which is not
+integrable. Since $`\int D^2 K_{\tau} = 0`, the value of $`g` at the base point can be subtracted,
+and Hölder continuity improves the bound to $`O(H \tau^{\alpha/2 - 1})`
+({name}`TauCeti.norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`), which is integrable
+for $`\alpha > 0`. Derivatives are then taken under the time integral with
+{name}`TauCeti.iteratedFDeriv_intervalIntegral`. Measurability of the derivatives in the time
+variable comes from the parabolic scaling
+$`D^m K_{\tau}(z) = \tau^{-(n + m)/2} D^m K_1(\tau^{-1/2} z)`.
 
-Without the Hölder condition the second derivative of `w(t, ·)` need not exist, so this is the
-form in which `D² w` is controlled by the forcing.
+Without the Hölder condition the second derivative of $`w(t, \cdot)` need not exist, so this is the
+form in which $`D^2 w` is controlled by the forcing.
 
-For the Hölder estimate of `D² w(t, ·)` at two points at distance `δ`, the times `t - δ² < s < t`
-are handled by the bound above, which integrates to `O(H δ^α)`. For `s < t - δ²` the mean value
-theorem and the bound `‖D³(K_τ ⋆ g)‖ = O(H τ^((α - 3)/2))`, obtained by the same cancellation,
-give a contribution `O(H δ ∫_{δ²}^∞ τ^((α - 3)/2) dτ) = O(H δ^α)`, which requires `α < 1`. This is
-the spatial half of the order-two parabolic Hölder estimate of the Duhamel potential.
+For the Hölder estimate of $`D^2 w(t, \cdot)` at two points at distance $`\delta`, the times
+$`t - \delta^2 < s < t` are handled by the bound above, which integrates to $`O(H \delta^{\alpha})`.
+For $`s < t - \delta^2` the mean value theorem and the bound
+$`\|D^3(K_{\tau} \star g)\| = O(H \tau^{(\alpha - 3)/2})`, obtained by the same cancellation, give a
+contribution
+$`O\left(H \delta \int_{\delta^2}^\infty \tau^{(\alpha - 3)/2} \, d\tau\right) = O(H \delta^{\alpha})`,
+which requires $`\alpha < 1`. This is the spatial half of the order-two parabolic Hölder estimate of
+the Duhamel potential.
 
-The temporal half compares `D² w` at times `t' < t`, with `h = t - t'`. If `t' ≤ h`, both
-Hessians are `O(H h^(α/2))` by the bound above. Otherwise the times `s > t' - h` contribute
-`O(H h^(α/2))` by the same bound, while for `s < t' - h` the slices at elapsed times `t' - s` and
-`t - s` differ by `O(H h (t' - s)^((α - 4)/2))`
-(`TauCeti.norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`, one time derivative of
-the kernel at the cost of a factor `(t' - s)⁻¹`), which integrates to `O(H h^(α/2))` when
-`α < 2`. For `0 < α < 1`, the two halves together give the parabolic `α`-Hölder estimate of
-`D² w`.
+The temporal half compares $`D^2 w` at times $`t' < t`, with $`h = t - t'`. If $`t' \le h`, both
+Hessians are $`O(H h^{\alpha/2})` by the bound above. Otherwise the times $`s > t' - h` contribute
+$`O(H h^{\alpha/2})` by the same bound, while for $`s < t' - h` the slices at elapsed times
+$`t' - s` and $`t - s` differ by $`O(H h (t' - s)^{(\alpha - 4)/2})`
+({name}`TauCeti.norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`, one time
+derivative of the kernel at the cost of a factor $`(t' - s)^{-1}`), which integrates to
+$`O(H h^{\alpha/2})` when $`\alpha < 2`. For $`0 < \alpha < 1`, the two halves together give the
+parabolic $`\alpha`-Hölder estimate of $`D^2 w`.
 
 ## Main declarations
 
-* `TauCeti.heatDuhamelPotential`: the Duhamel potential `∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds`.
-* `TauCeti.norm_heatDuhamelPotential_le`: the bound `‖w(t, x)‖ ≤ M t`.
-* `TauCeti.exists_stronglyMeasurable_eq_iteratedFDeriv_heatKernel_convolution`: the derivatives
-  `D^m (K_τ ⋆ f(s, ·))(x)` agree with a jointly measurable function of `(s, τ)`.
-* `TauCeti.intervalIntegrable_heatKernel_convolution`,
-  `TauCeti.intervalIntegrable_iteratedFDeriv_heatKernel_convolution`,
-  `TauCeti.intervalIntegrable_iteratedFDeriv_heatKernel_convolution_of_holderWith`: the time
-  integrands of the potential and of its spatial derivatives are interval integrable.
-* `TauCeti.iteratedFDeriv_heatDuhamelPotential`, `TauCeti.contDiff_heatDuhamelPotential`:
-  the first spatial derivative under the time integral, for essentially bounded measurable
-  forcing.
-* `TauCeti.exists_norm_fderiv_heatDuhamelPotential_le`: the bound `‖D w(t, x)‖ ≤ C M √t`.
-* `TauCeti.iteratedFDeriv_heatDuhamelPotential_of_holderWith`,
-  `TauCeti.contDiff_heatDuhamelPotential_of_holderWith`: the spatial derivatives up to order two
-  under the time integral, for forcing Hölder in space.
-* `TauCeti.exists_norm_iteratedFDeriv_two_heatDuhamelPotential_le`: the bound
-  `‖D² w(t, x)‖ ≤ C H t^(α / 2)`.
-* `TauCeti.exists_holderWith_iteratedFDeriv_two_heatDuhamelPotential`: for `0 < α < 1`,
-  `D² w(t, ·)` is `α`-Hölder with constant `C H`.
-* `TauCeti.exists_holderOnWith_iteratedFDeriv_two_heatDuhamelPotential`: for `0 < α < 2`,
-  `t ↦ D² w(t, ·)(x)` is `α/2`-Hölder on `[0, T]` with constant `C H`.
+* {forward}`TauCeti.heatDuhamelPotential`: the Duhamel potential
+  $`\int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds`.
+* {forward}`TauCeti.norm_heatDuhamelPotential_le`: the bound $`\|w(t, x)\| \le M t`.
+* {forward}`TauCeti.exists_stronglyMeasurable_eq_iteratedFDeriv_heatKernel_convolution`: the
+  derivatives $`D^m (K_{\tau} \star f(s, \cdot))(x)` agree with a jointly measurable function of
+  $`(s, \tau)`.
+* {forward}`TauCeti.intervalIntegrable_heatKernel_convolution`,
+  {forward}`TauCeti.intervalIntegrable_iteratedFDeriv_heatKernel_convolution`,
+  {forward}`TauCeti.intervalIntegrable_iteratedFDeriv_heatKernel_convolution_of_holderWith`: the
+  time integrands of the potential and of its spatial derivatives are interval integrable.
+* {forward}`TauCeti.iteratedFDeriv_heatDuhamelPotential`,
+  {forward}`TauCeti.contDiff_heatDuhamelPotential`: the first spatial derivative under the time
+  integral, for essentially bounded measurable forcing.
+* {forward}`TauCeti.exists_norm_fderiv_heatDuhamelPotential_le`: the bound
+  $`\|D w(t, x)\| \le C M \sqrt{t}`.
+* {forward}`TauCeti.iteratedFDeriv_heatDuhamelPotential_of_holderWith`,
+  {forward}`TauCeti.contDiff_heatDuhamelPotential_of_holderWith`: the spatial derivatives up to
+  order two under the time integral, for forcing Hölder in space.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_two_heatDuhamelPotential_le`: the bound
+  $`\|D^2 w(t, x)\| \le C H t^{\alpha / 2}`.
+* {forward}`TauCeti.exists_holderWith_iteratedFDeriv_two_heatDuhamelPotential`: for
+  $`0 < \alpha < 1`, $`D^2 w(t, \cdot)` is $`\alpha`-Hölder with constant $`C H`.
+* {forward}`TauCeti.exists_holderOnWith_iteratedFDeriv_two_heatDuhamelPotential`: for
+  $`0 < \alpha < 2`, $`t \mapsto D^2 w(t, \cdot)(x)` is $`\alpha/2`-Hölder on $`[0, T]` with
+  constant $`C H`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.3.1 (Duhamel's principle for the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.3.1 (Duhamel's principle for the
   nonhomogeneous heat equation).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1, Section 3 (the
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1, Section 3 (the
   derivatives of the volume potential of a forcing Hölder continuous in space).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4
   (Hölder estimates for the heat equation).
 -/
 
@@ -115,8 +128,8 @@ section Duhamel
 
 variable {f : ℝ → E → F} {M t : ℝ}
 
-/-- The **Duhamel heat potential** of a forcing `f`,
-`w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds`, where `K_τ` is the heat kernel. -/
+/-- The *Duhamel heat potential* of a forcing {lean}`f`,
+$`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds`, where $`K_{\tau}` is the heat kernel. -/
 def heatDuhamelPotential (f : ℝ → E → F) (t : ℝ) (x : E) : F :=
   ∫ s in 0..t, (heatKernel (t - s) ⋆ f s) x
 
@@ -160,28 +173,28 @@ theorem heatDuhamelPotential_const [CompleteSpace F] (c : F) {t : ℝ} (ht : 0 �
         rw [integral_smul_const, integral_heatKernel (sub_pos.2 hs.2), one_smul]
     _ = t • c := by simp
 
-/-- The Duhamel potential at time `t` as a function of space. -/
+/-- The Duhamel potential at time {lean}`t` as a function of space. -/
 private theorem heatDuhamelPotential_eq_fun (f : ℝ → E → F) (t : ℝ) :
     heatDuhamelPotential f t = fun x => ∫ s in 0..t, (heatKernel (t - s) ⋆ f s) x :=
   funext (heatDuhamelPotential_def f t)
 
-/-- Without completeness of `F`, the Duhamel heat potential vanishes. -/
+/-- Without completeness of {lean}`F`, the Duhamel heat potential vanishes. -/
 theorem heatDuhamelPotential_eq_zero_of_not_completeSpace (hF : ¬ CompleteSpace F)
     (f : ℝ → E → F) (t : ℝ) : heatDuhamelPotential f t = 0 := by
   funext x
   simp [heatDuhamelPotential_def, convolution_eq_zero_of_not_completeSpace hF]
 
 omit [NormedSpace ℝ F] in
-/-- Almost every time `s` in `Ι 0 t` lies in the open interval, where `t - s > 0`, and has an
-essentially bounded forcing slice `f(s, ·)`. -/
+/-- Almost every time $`s` in {lean}`Ι 0 t` lies in the open interval, where $`t - s > 0`, and has
+an essentially bounded forcing slice $`f(s, \cdot)`. -/
 private theorem ae_mem_Ioo_and_ae_norm_le (ht : 0 ≤ t)
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) :
     ∀ᵐ s ∂volume.restrict (Ι 0 t), s ∈ Ioo 0 t ∧ ∀ᵐ y, ‖f s y‖ ≤ M := by
   rw [uIoc_of_le ht, ← restrict_Ioo_eq_restrict_Ioc]
   filter_upwards [ae_restrict_mem measurableSet_Ioo, hfM] with s hs hsM using ⟨hs, hsM⟩
 
-/-- **The sup bound.** If `‖f(s, y)‖ ≤ M` for almost every `y`, for almost every `0 < s < t`,
-then `‖w(t, x)‖ ≤ M t`. -/
+/-- *The sup bound.* If $`\|f(s, y)\| \le M` for almost every $`y`, for almost every $`0 < s < t`,
+then $`\|w(t, x)\| \le M t`. -/
 theorem norm_heatDuhamelPotential_le (ht : 0 ≤ t)
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) (x : E) :
     ‖heatDuhamelPotential f t x‖ ≤ M * t := by
@@ -195,10 +208,11 @@ theorem norm_heatDuhamelPotential_le (ht : 0 ≤ t)
   filter_upwards [hae] with s hs hsI
   exact norm_heatKernel_convolution_le (sub_pos.2 (hs hsI).1.2) (hs hsI).2 x
 
-/-- **Joint measurability of the derivatives of heat convolutions.** For jointly measurable `f`,
-some jointly strongly measurable function of `(s, τ)` equals `D^m (K_τ ⋆ f(s, ·))(x)` whenever
-`τ > 0` and `f(s, ·)` is essentially bounded. Writing `D^m K_τ` through the parabolic scaling of
-`K_1` makes the convolution integrand jointly measurable in `(s, τ, z)`. -/
+/-- *Joint measurability of the derivatives of heat convolutions.* For jointly measurable {lean}`f`,
+some jointly strongly measurable function of $`(s, \tau)` equals
+$`D^m (K_{\tau} \star f(s, \cdot))(x)` whenever $`\tau > 0` and $`f(s, \cdot)` is essentially
+bounded. Writing $`D^m K_{\tau}` through the parabolic scaling of $`K_1` makes the convolution
+integrand jointly measurable in $`(s, \tau, z)`. -/
 theorem exists_stronglyMeasurable_eq_iteratedFDeriv_heatKernel_convolution
     (hf : StronglyMeasurable (Function.uncurry f)) (m : ℕ) (x : E) :
     ∃ Φ : ℝ × ℝ → ContinuousMultilinearMap ℝ (fun _ : Fin m => E) F, StronglyMeasurable Φ ∧
@@ -224,8 +238,8 @@ theorem exists_stronglyMeasurable_eq_iteratedFDeriv_heatKernel_convolution
   refine integral_congr_ae (ae_of_all _ fun z => ?_)
   simp only [Ψ, iteratedFDeriv_heatKernel_eq_rpow_smul hτ.le]
 
-/-- For jointly measurable essentially bounded `f`, the spatial derivatives
-`D^m (K_{t-s} ⋆ f(s, ·))(x)` are measurable in `s`. -/
+/-- For jointly measurable essentially bounded {lean}`f`, the spatial derivatives
+$`D^m (K_{t-s} \star f(s, \cdot))(x)` are measurable in $`s`. -/
 private theorem aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
@@ -238,14 +252,15 @@ private theorem aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution
   filter_upwards [ae_mem_Ioo_and_ae_norm_le ht.le hfM] with s hs
   exact hΦeq s (t - s) M (sub_pos.2 hs.1.2) hs.2
 
-/-- The time slices `K_{t-s} ⋆ f(s, ·)` are smooth for almost every `s ∈ Ι 0 t`. -/
+/-- The time slices $`K_{t-s} \star f(s, \cdot)` are smooth for almost every
+{forward_lean}`s ∈ Ι 0 t`. -/
 private theorem ae_contDiff_heatKernel_convolution
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) (ht : 0 < t) (N : ℕ) :
     ∀ᵐ s ∂volume.restrict (Ι 0 t), ContDiff ℝ N (heatKernel (t - s) ⋆ f s) := by
   filter_upwards [ae_mem_Ioo_and_ae_norm_le ht.le hfM] with s hs
   exact (contDiff_heatKernel_convolution (sub_pos.2 hs.1.2) hs.2).of_le (by exact_mod_cast le_top)
 
-/-- The time slices are bounded by the essential bound of `f`. -/
+/-- The time slices are bounded by the essential bound of {lean}`f`. -/
 private theorem ae_norm_iteratedFDeriv_heatKernel_convolution_le_zero
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) (ht : 0 < t) :
     ∀ᵐ s ∂volume.restrict (Ι 0 t), ∀ x,
@@ -254,7 +269,7 @@ private theorem ae_norm_iteratedFDeriv_heatKernel_convolution_le_zero
   rw [norm_iteratedFDeriv_zero]
   exact norm_heatKernel_convolution_le (sub_pos.2 hs.1.2) hs.2 x
 
-/-- The first derivatives of the time slices are `O(M (t - s)^(-1/2))`. -/
+/-- The first derivatives of the time slices are $`O(M (t - s)^{-1/2})`. -/
 private theorem exists_ae_norm_iteratedFDeriv_heatKernel_convolution_le_one :
     ∃ C, ∀ {f : ℝ → E → F} {M t : ℝ}, (∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) → 0 < t →
       ∀ᵐ s ∂volume.restrict (Ι 0 t), ∀ x,
@@ -284,8 +299,10 @@ private theorem exists_bounds_one
   · simpa using ae_norm_iteratedFDeriv_heatKernel_convolution_le_zero hfM ht
   · simpa using hC hfM ht
 
-/-- For `f` jointly measurable and essentially bounded on `(0, t) × E`, the time integrand
-`s ↦ (K_{t-s} ⋆ f(s, ·))(x)` of the Duhamel potential is interval integrable on `[0, t]`. -/
+/-- For {lean}`f` jointly measurable and essentially bounded on $`(0, t) \times E`, the time
+integrand $`s \mapsto (K_{t-s} \star f(s, \cdot))(x)` of the Duhamel potential is interval
+integrable on $`[0, t]`.
+-/
 theorem intervalIntegrable_heatKernel_convolution (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) (ht : 0 < t) (x : E) :
     IntervalIntegrable (fun s => (heatKernel (t - s) ⋆ f s) x) volume 0 t := by
@@ -321,9 +338,9 @@ theorem heatDuhamelPotential_add {g : ℝ → E → F} {N : ℝ}
         (integrable_heatKernel (sub_pos.2 hs'.1.2))
         (hg.comp_measurable measurable_prodMk_left).aestronglyMeasurable hs'.2 x)
 
-/-- For `f` jointly measurable and essentially bounded on `(0, t) × E`, the time integrands
-`s ↦ D^k (K_{t-s} ⋆ f(s, ·))(x)` of the spatial derivatives of order at most one of the Duhamel
-potential are interval integrable on `[0, t]`. -/
+/-- For {lean}`f` jointly measurable and essentially bounded on $`(0, t) \times E`, the time
+integrands $`s \mapsto D^k (K_{t-s} \star f(s, \cdot))(x)` of the spatial derivatives of order at
+most one of the Duhamel potential are interval integrable on $`[0, t]`. -/
 theorem intervalIntegrable_iteratedFDeriv_heatKernel_convolution
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) (ht : 0 < t) {k : ℕ} (hk : k ≤ 1)
@@ -334,8 +351,8 @@ theorem intervalIntegrable_iteratedFDeriv_heatKernel_convolution
     (aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution hf hfM ht k x)
     ((hub k hk).mono fun s hs => hs x)
 
-/-- For forcing `α`-Hölder in space, the derivatives of order `m ≥ 1` of the time slices are
-`O(H (t - s)^((α - m)/2))`. -/
+/-- For forcing {lean}`α`-Hölder in space, the derivatives of order $`m \ge 1` of the time slices
+are $`O(H (t - s)^{(\alpha - m)/2})`. -/
 private theorem exists_ae_norm_iteratedFDeriv_heatKernel_convolution_le {α : ℝ≥0} {m : ℕ}
     (hm : m ≠ 0) :
     ∃ C ≥ 0, ∀ {f : ℝ → E → F} {M t : ℝ} {H : ℝ≥0},
@@ -353,7 +370,7 @@ private theorem exists_ae_norm_iteratedFDeriv_heatKernel_convolution_le {α : �
   exact hC hs.2 hsH (sub_pos.2 hs.1.2) x
 
 /-- Integrable bounds on the time slices and their derivatives up to order two, for forcing
-`α`-Hölder in space with `α > 0`. -/
+{lean}`α`-Hölder in space with $`\alpha > 0`. -/
 private theorem exists_bounds_two
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) {H α : ℝ≥0}
     (hH : ∀ᵐ s ∂volume.restrict (Ioo 0 t), HolderWith H α (f s)) (hα : 0 < α) (ht : 0 < t) :
@@ -376,10 +393,10 @@ private theorem exists_bounds_two
   · simpa using hC₁ hfM ht
   · simpa using hC₂ hfM hH ht
 
-/-- If `f` is jointly measurable and essentially bounded on `(0, t) × E`, and `f(s, ·)` is
-`α`-Hölder for almost every `0 < s < t`, with `α > 0`, then the time integrands
-`s ↦ D^k (K_{t-s} ⋆ f(s, ·))(x)` of the spatial derivatives of order at most two of the Duhamel
-potential are interval integrable on `[0, t]`. -/
+/-- If {lean}`f` is jointly measurable and essentially bounded on $`(0, t) \times E`, and
+$`f(s, \cdot)` is {lean}`α`-Hölder for almost every $`0 < s < t`, with $`\alpha > 0`, then the time
+integrands $`s \mapsto D^k (K_{t-s} \star f(s, \cdot))(x)` of the spatial derivatives of order at
+most two of the Duhamel potential are interval integrable on $`[0, t]`. -/
 theorem intervalIntegrable_iteratedFDeriv_heatKernel_convolution_of_holderWith
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
@@ -394,9 +411,10 @@ theorem intervalIntegrable_iteratedFDeriv_heatKernel_convolution_of_holderWith
     (aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution hf hfM ht k x)
     ((hub k hk).mono fun s hs => hs x)
 
-/-- **The first derivative of the Duhamel potential.** For `f` jointly measurable and essentially
-bounded on `(0, t) × E`, the derivatives of `w(t, ·)` of order at most one are computed under
-the time integral: `D^k w(t, x) = ∫₀ᵗ D^k (K_{t-s} ⋆ f(s, ·))(x) ds`. -/
+/-- *The first derivative of the Duhamel potential.* For {lean}`f` jointly measurable and
+essentially bounded on $`(0, t) \times E`, the derivatives of $`w(t, \cdot)` of order at most one
+are computed under the time integral:
+$`D^k w(t, x) = \int_0^t D^k (K_{t-s} \star f(s, \cdot))(x) \, ds`. -/
 theorem iteratedFDeriv_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) (ht : 0 < t) {k : ℕ} (hk : k ≤ 1) :
     iteratedFDeriv ℝ k (heatDuhamelPotential f t) =
@@ -411,8 +429,8 @@ theorem iteratedFDeriv_heatDuhamelPotential (hf : StronglyMeasurable (Function.u
   exact iteratedFDeriv_intervalIntegral (ae_contDiff_heatKernel_convolution hfM ht 1)
     (fun k _ => aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution hf hfM ht k) hb hub hk
 
-/-- For `f` jointly measurable and essentially bounded on `(0, t) × E`, the Duhamel potential
-`w(t, ·)` is `C¹`. -/
+/-- For {lean}`f` jointly measurable and essentially bounded on $`(0, t) \times E`, the Duhamel
+potential $`w(t, \cdot)` is $`C^1`. -/
 theorem contDiff_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) (ht : 0 < t) :
     ContDiff ℝ 1 (heatDuhamelPotential f t) := by
@@ -425,10 +443,11 @@ theorem contDiff_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncurry
   exact contDiff_intervalIntegral (ae_contDiff_heatKernel_convolution hfM ht 1)
     (fun k _ => aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution hf hfM ht k) hb hub
 
-/-- **The second derivative of the Duhamel potential.** If `f` is jointly measurable and
-essentially bounded on `(0, t) × E`, and `f(s, ·)` is `α`-Hölder with constant `H` for almost
-every `0 < s < t`, with `α > 0`, then the derivatives of `w(t, ·)` of order at most two are
-computed under the time integral: `D^k w(t, x) = ∫₀ᵗ D^k (K_{t-s} ⋆ f(s, ·))(x) ds`. -/
+/-- *The second derivative of the Duhamel potential.* If {lean}`f` is jointly measurable and
+essentially bounded on $`(0, t) \times E`, and $`f(s, \cdot)` is {lean}`α`-Hölder with constant
+{lean}`H` for almost every $`0 < s < t`, with $`\alpha > 0`, then the derivatives of $`w(t, \cdot)`
+of order at most two are computed under the time integral:
+$`D^k w(t, x) = \int_0^t D^k (K_{t-s} \star f(s, \cdot))(x) \, ds`. -/
 theorem iteratedFDeriv_heatDuhamelPotential_of_holderWith
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
@@ -446,9 +465,9 @@ theorem iteratedFDeriv_heatDuhamelPotential_of_holderWith
   exact iteratedFDeriv_intervalIntegral (ae_contDiff_heatKernel_convolution hfM ht 2)
     (fun k _ => aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution hf hfM ht k) hb hub hk
 
-/-- If `f` is jointly measurable and essentially bounded on `(0, t) × E`, and `f(s, ·)` is
-`α`-Hölder for almost every `0 < s < t`, with `α > 0`, then the Duhamel potential `w(t, ·)` is
-`C²`. -/
+/-- If {lean}`f` is jointly measurable and essentially bounded on $`(0, t) \times E`, and
+$`f(s, \cdot)` is {lean}`α`-Hölder for almost every $`0 < s < t`, with $`\alpha > 0`, then the
+Duhamel potential $`w(t, \cdot)` is $`C^2`. -/
 theorem contDiff_heatDuhamelPotential_of_holderWith
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M)
@@ -464,9 +483,9 @@ theorem contDiff_heatDuhamelPotential_of_holderWith
   exact contDiff_intervalIntegral (ae_contDiff_heatKernel_convolution hfM ht 2)
     (fun k _ => aestronglyMeasurable_iteratedFDeriv_heatKernel_convolution hf hfM ht k) hb hub
 
-/-- **The gradient bound for the Duhamel potential.** There is a constant `C`, depending only on
-the dimension, such that `‖D w(t, x)‖ ≤ C M √t` whenever `f` is jointly measurable and
-`‖f(s, y)‖ ≤ M` for almost every `y`, for almost every `0 < s < t`. -/
+/-- *The gradient bound for the Duhamel potential.* There is a constant $`C`, depending only on
+the dimension, such that $`\|D w(t, x)\| \le C M \sqrt{t}` whenever $`f` is jointly measurable and
+$`\|f(s, y)\| \le M` for almost every $`y`, for almost every $`0 < s < t`. -/
 theorem exists_norm_fderiv_heatDuhamelPotential_le :
     ∃ C, ∀ {f : ℝ → E → F} {M t : ℝ}, StronglyMeasurable (Function.uncurry f) →
       (∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) → 0 < t → ∀ x,
@@ -482,8 +501,8 @@ theorem exists_norm_fderiv_heatDuhamelPotential_le :
   norm_num
   ring
 
-/-- Near the singular endpoint, the time integral over `[a, t]` of the Hessians of the slices is
-`O(H (t - a)^(α/2))`. -/
+/-- Near the singular endpoint, the time integral over $`[a, t]` of the Hessians of the slices is
+$`O(H (t - a)^{\alpha/2})`. -/
 private theorem exists_norm_integral_iteratedFDeriv_two_heatKernel_convolution_le {α : ℝ≥0}
     (hα : 0 < α) :
     ∃ C ≥ 0, ∀ {f : ℝ → E → F} {M t : ℝ} {H : ℝ≥0},
@@ -510,10 +529,11 @@ private theorem exists_norm_integral_iteratedFDeriv_two_heatKernel_convolution_l
   rw [h]
   field_simp
 
-/-- **The Hessian bound for the Duhamel potential.** For `α > 0` there is a constant `C`,
-depending only on `α` and the dimension, such that `‖D² w(t, x)‖ ≤ C H t^(α / 2)` whenever `f` is
-jointly measurable and essentially bounded on `(0, t) × E` and `f(s, ·)` is `α`-Hölder with
-constant `H` for almost every `0 < s < t`. The bound on `f` does not enter the estimate. -/
+/-- *The Hessian bound for the Duhamel potential.* For $`\alpha > 0` there is a constant $`C`,
+depending only on {lean}`α` and the dimension, such that $`\|D^2 w(t, x)\| \le C H t^{\alpha / 2}`
+whenever $`f` is jointly measurable and essentially bounded on $`(0, t) \times E` and $`f(s, \cdot)`
+is {lean}`α`-Hölder with constant $`H` for almost every $`0 < s < t`. The bound on $`f` does not
+enter the estimate. -/
 theorem exists_norm_iteratedFDeriv_two_heatDuhamelPotential_le {α : ℝ≥0} (hα : 0 < α) :
     ∃ C, ∀ {f : ℝ → E → F} {M t : ℝ} {H : ℝ≥0}, StronglyMeasurable (Function.uncurry f) →
       (∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) →
@@ -531,8 +551,8 @@ theorem exists_norm_iteratedFDeriv_two_heatDuhamelPotential_le {α : ℝ≥0} (h
 
 /-! ### The Hölder estimate of the Hessian -/
 
-/-- For forcing `α`-Hölder in space, the Hessians of the time slices are Lipschitz in space with
-constant `O(H (t - s)^((α - 3)/2))`. -/
+/-- For forcing {lean}`α`-Hölder in space, the Hessians of the time slices are Lipschitz in space
+with constant $`O(H (t - s)^{(\alpha - 3)/2})`. -/
 private theorem exists_ae_norm_iteratedFDeriv_two_heatKernel_convolution_sub_le {α : ℝ≥0} :
     ∃ C ≥ 0, ∀ {f : ℝ → E → F} {M t : ℝ} {H : ℝ≥0},
       (∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) →
@@ -551,11 +571,11 @@ private theorem exists_ae_norm_iteratedFDeriv_two_heatKernel_convolution_sub_le 
   push_cast
   ring
 
-/-- **The Hölder estimate for the Hessian of the Duhamel potential.** For `0 < α < 1` there is a
-constant `C`, depending only on `α` and the dimension, such that the Hessian `D² w(t, ·)` is
-`α`-Hölder with constant `C H` whenever `f` is jointly measurable and essentially bounded on
-`(0, t) × E` and `f(s, ·)` is `α`-Hölder with constant `H` for almost every `0 < s < t`. Neither
-the bound on `f` nor the time `t` enters the estimate. -/
+/-- *The Hölder estimate for the Hessian of the Duhamel potential.* For $`0 < \alpha < 1` there is a
+constant $`C`, depending only on {lean}`α` and the dimension, such that the Hessian
+$`D^2 w(t, \cdot)` is {lean}`α`-Hölder with constant $`C H` whenever $`f` is jointly measurable and
+essentially bounded on $`(0, t) \times E` and $`f(s, \cdot)` is {lean}`α`-Hölder with constant $`H`
+for almost every $`0 < s < t`. Neither the bound on $`f` nor the time $`t` enters the estimate. -/
 theorem exists_holderWith_iteratedFDeriv_two_heatDuhamelPotential {α : ℝ≥0} (hα₀ : 0 < α)
     (hα₁ : α < 1) :
     ∃ C : ℝ≥0, ∀ {f : ℝ → E → F} {M t : ℝ} {H : ℝ≥0}, StronglyMeasurable (Function.uncurry f) →
@@ -600,8 +620,8 @@ theorem exists_holderWith_iteratedFDeriv_two_heatDuhamelPotential {α : ℝ≥0}
 
 /-! ### The temporal Hölder estimate of the Hessian -/
 
-/-- Away from the diagonal, the Hessians of the slices at the times `t' < t` differ by
-`O(H (t - t') (t' - s)^((α - 4)/2))`, at almost every `0 < s ≤ t' - (t - t')`. -/
+/-- Away from the diagonal, the Hessians of the slices at the times $`t' < t` differ by
+$`O(H (t - t') (t' - s)^{(\alpha - 4)/2})`, at almost every $`0 < s \le t' - (t - t')`. -/
 private theorem exists_ae_norm_iteratedFDeriv_two_heatKernel_convolution_sub_time_le {α : ℝ≥0} :
     ∃ C ≥ 0, ∀ {f : ℝ → E → F} {M t t' : ℝ} {H : ℝ≥0},
       (∀ᵐ s ∂volume.restrict (Ioo 0 t), ∀ᵐ y, ‖f s y‖ ≤ M) →
@@ -625,8 +645,8 @@ private theorem exists_ae_norm_iteratedFDeriv_two_heatKernel_convolution_sub_tim
   · push_cast
     ring
 
-/-- The temporal increment of the Hessian of the Duhamel potential between times `t' ≤ t` is
-`O(H (t - t')^(α/2))`, for `0 < α < 2`. -/
+/-- The temporal increment of the Hessian of the Duhamel potential between times $`t' \le t` is
+$`O(H (t - t')^{\alpha/2})`, for $`0 < \alpha < 2`. -/
 private theorem exists_norm_iteratedFDeriv_two_heatDuhamelPotential_sub_le {α : ℝ≥0}
     (hα₀ : 0 < α) (hα₂ : α < 2) :
     ∃ C ≥ 0, ∀ {f : ℝ → E → F} {M t t' : ℝ} {H : ℝ≥0},
@@ -705,14 +725,14 @@ private theorem exists_norm_iteratedFDeriv_two_heatDuhamelPotential_sub_le {α :
   rw [hlen₁, hlen₂, Real.mul_rpow zero_le_two hh.le] at hb
   linarith
 
-/-- **The temporal Hölder estimate for the Hessian of the Duhamel potential.** For `0 < α < 2`
-there is a constant `C`, depending only on `α` and the dimension, such that at every point `x`
-the Hessian `t ↦ D² w(t, ·)(x)` is `α/2`-Hölder in time on `[0, T]` with constant `C H`, whenever
-`f` is jointly measurable and essentially bounded on `(0, T) × E` and `f(s, ·)` is `α`-Hölder
-with constant `H` for almost every `0 < s < T`. Neither the bound on `f` nor the horizon `T`
-enters the estimate. Together with
-`TauCeti.exists_holderWith_iteratedFDeriv_two_heatDuhamelPotential` this is the parabolic
-`α`-Hölder estimate of `D² w` on the slab `E × [0, T]`, for `0 < α < 1`. -/
+/-- *The temporal Hölder estimate for the Hessian of the Duhamel potential.* For $`0 < \alpha < 2`
+there is a constant $`C`, depending only on {lean}`α` and the dimension, such that at every point
+$`x` the Hessian $`t \mapsto D^2 w(t, \cdot)(x)` is $`\alpha/2`-Hölder in time on $`[0, T]` with
+constant $`C H`, whenever $`f` is jointly measurable and essentially bounded on $`(0, T) \times E`
+and $`f(s, \cdot)` is {lean}`α`-Hölder with constant $`H` for almost every $`0 < s < T`. Neither the
+bound on $`f` nor the horizon $`T` enters the estimate. Together with
+{name}`TauCeti.exists_holderWith_iteratedFDeriv_two_heatDuhamelPotential` this is the parabolic
+{lean}`α`-Hölder estimate of $`D^2 w` on the slab $`E \times [0, T]`, for $`0 < \alpha < 1`. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_heatDuhamelPotential {α : ℝ≥0} (hα₀ : 0 < α)
     (hα₂ : α < 2) :
     ∃ C : ℝ≥0, ∀ {f : ℝ → E → F} {M T : ℝ} {H : ℝ≥0}, StronglyMeasurable (Function.uncurry f) →

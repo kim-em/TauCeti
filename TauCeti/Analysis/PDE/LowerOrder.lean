@@ -8,31 +8,37 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Analysis.Normed.Operator.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower-order pointwise forms for divergence-form PDEs
 
-For a divergence-form operator `L u = -∂ᵢ(aⁱʲ ∂ⱼ u) + bⁱ ∂ᵢ u + c u`, the principal matrix
-coefficient lives in `TauCeti.Analysis.PDE.Ellipticity.Basic`. This file records the two
-lower-order pointwise forms:
+For a divergence-form operator $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`,
+the principal matrix coefficient lives in {module -checked}`TauCeti.Analysis.PDE.Ellipticity.Basic`.
+This file records the two lower-order pointwise forms:
 
-* `u ↦ b(x) · ∇u`, the first-order drift form `driftForm (b x)`, for a drift coefficient in a
-  real inner product space;
-* `u ↦ c(x) u`, the zeroth-order mass form `massForm (c x)`, for a mass coefficient in a
-  nontrivially normed field.
+* $`u \mapsto b(x) \cdot \nabla u`, the first-order drift form {forward}`TauCeti.PDE.driftForm`
+  applied to $`b(x)`, for a drift coefficient in a real inner product space;
+* $`u \mapsto c(x) u`, the zeroth-order mass form {forward}`TauCeti.PDE.massForm` applied to
+  $`c(x)`, for a mass coefficient in a nontrivially normed field.
 
-Boundedness of the coefficients is not given its own predicate: following Mathlib, a result
-that needs a bound states it inline, as `∀ x ∈ Ω, ‖b x‖ ≤ β`, and the energy-form estimates in
-`TauCeti.Analysis.PDE.EnergyForm.Basic` and `TauCeti.Analysis.PDE.EnergyLowerBounds` take their
-bounds in that shape.
+Boundedness of the coefficients is not given its own predicate: following Mathlib, a result that
+needs a bound states it inline, as $`\forall x \in \Omega,\ \|b(x)\| \le \beta`, and the energy-form
+estimates in {module -checked}`TauCeti.Analysis.PDE.EnergyForm.Basic` and
+{module -checked}`TauCeti.Analysis.PDE.EnergyLowerBounds` take their bounds in that shape.
 
 ## Main declarations
 
-* `TauCeti.PDE.driftForm`, `TauCeti.PDE.massForm`: the pointwise lower-order forms.
-* `TauCeti.PDE.driftFormLinear`: the drift coefficient-to-form map as a continuous linear map.
-* `TauCeti.PDE.massFormLinear`: the mass coefficient-to-form map as a continuous linear map.
-* `TauCeti.PDE.norm_driftForm_apply_le` and `TauCeti.PDE.opNorm_driftForm`.
-* `TauCeti.PDE.norm_massForm_apply` and `TauCeti.PDE.opNorm_massForm`.
+* {forward}`TauCeti.PDE.driftForm`, {forward}`TauCeti.PDE.massForm`: the pointwise lower-order
+  forms.
+* {forward}`TauCeti.PDE.driftFormLinear`: the drift coefficient-to-form map as a continuous linear
+  map.
+* {forward}`TauCeti.PDE.massFormLinear`: the mass coefficient-to-form map as a continuous linear
+  map.
+* {forward}`TauCeti.PDE.norm_driftForm_apply_le` and {forward}`TauCeti.PDE.opNorm_driftForm`.
+* {forward}`TauCeti.PDE.norm_massForm_apply` and {forward}`TauCeti.PDE.opNorm_massForm`.
 * Bound-by-a-constant and radius-restricted variants for both forms.
 -/
 
@@ -47,15 +53,15 @@ open scoped InnerProductSpace
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- The pointwise first-order drift form `(u, ξ) ↦ ⟪b, ξ⟫ u`. -/
+/-- The pointwise first-order drift form $`(u, \xi) \mapsto \langle b, \xi \rangle u`. -/
 noncomputable def driftForm (b : E) : ℝ →L[ℝ] E →L[ℝ] ℝ :=
   StrongDual.smulRightL ℝ E ℝ (innerSL ℝ b)
 
-/-- The pointwise zeroth-order mass form `(u, v) ↦ c u v`. -/
+/-- The pointwise zeroth-order mass form $`(u, v) \mapsto c u v`. -/
 noncomputable def massForm (c : 𝕜) : 𝕜 →L[𝕜] 𝕜 →L[𝕜] 𝕜 :=
   c • ContinuousLinearMap.mul 𝕜 𝕜
 
-/-- Applying the drift form is the scalar product with the drift coefficient times `u`. -/
+/-- Applying the drift form is the scalar product with the drift coefficient times {lean}`u`. -/
 @[simp]
 lemma driftForm_apply (b : E) (u : ℝ) (ξ : E) :
     driftForm b u ξ = ⟪b, ξ⟫_ℝ * u := by
@@ -74,7 +80,7 @@ lemma massForm_apply (c u v : 𝕜) :
 noncomputable def driftFormLinear : E →L[ℝ] ℝ →L[ℝ] E →L[ℝ] ℝ :=
   (StrongDual.smulRightL ℝ E ℝ).comp (innerSL ℝ)
 
-/-- Applying `driftFormLinear` recovers `driftForm`. -/
+/-- Applying {name}`driftFormLinear` recovers {name}`driftForm`. -/
 @[simp]
 lemma driftFormLinear_apply (b : E) : driftFormLinear b = driftForm b := by
   rw [driftFormLinear, driftForm, ContinuousLinearMap.comp_apply]
@@ -87,7 +93,7 @@ lemma continuous_driftForm : Continuous (fun b : E => driftForm b) :=
 noncomputable def massFormLinear : 𝕜 →L[𝕜] 𝕜 →L[𝕜] 𝕜 →L[𝕜] 𝕜 :=
   ContinuousLinearMap.toSpanSingleton 𝕜 (ContinuousLinearMap.mul 𝕜 𝕜)
 
-/-- Applying `massFormLinear` recovers `massForm`. -/
+/-- Applying {name}`massFormLinear` recovers {name}`massForm`. -/
 @[simp]
 lemma massFormLinear_apply (c : 𝕜) : massFormLinear c = massForm c :=
   ContinuousLinearMap.toSpanSingleton_apply ..
@@ -105,7 +111,8 @@ lemma norm_driftForm_apply_le (b : E) (u : ℝ) (ξ : E) :
   gcongr
   exact norm_inner_le_norm b ξ
 
-/-- If the drift coefficient is bounded by `β`, then `‖driftForm b u ξ‖ ≤ β * ‖u‖ * ‖ξ‖`. -/
+/-- If the drift coefficient is bounded by {lean}`β`, then
+{lean}`‖driftForm b u ξ‖ ≤ β * ‖u‖ * ‖ξ‖`. -/
 lemma norm_driftForm_apply_le_of_norm_le {b : E} {β : ℝ}
     (hb : ‖b‖ ≤ β) (u : ℝ) (ξ : E) :
     ‖driftForm b u ξ‖ ≤ β * ‖u‖ * ‖ξ‖ :=
@@ -137,7 +144,8 @@ lemma norm_massForm_apply (c u v : 𝕜) :
     ‖massForm c u v‖ = ‖c‖ * ‖u‖ * ‖v‖ := by
   rw [massForm_apply, norm_mul, norm_mul]
 
-/-- If the mass coefficient is bounded by `γ`, then `‖massForm c u v‖ ≤ γ * ‖u‖ * ‖v‖`. -/
+/-- If the mass coefficient is bounded by {lean}`γ`, then {lean}`‖massForm c u v‖ ≤ γ * ‖u‖ * ‖v‖`.
+-/
 lemma norm_massForm_apply_le_of_norm_le {c : 𝕜} {γ : ℝ} (hc : ‖c‖ ≤ γ) (u v : 𝕜) :
     ‖massForm c u v‖ ≤ γ * ‖u‖ * ‖v‖ := by
   rw [norm_massForm_apply]

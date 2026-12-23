@@ -11,48 +11,55 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.SpaceIndependent
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Trace
 import TauCeti.Analysis.PDE.Ellipticity.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant of the parabolic Schauder estimate grows with the horizon
 
-On a time slab `E × [a, b]`, the Schauder estimate for the Cauchy problem of
-`P u = ∂ₜu - A·D_x²u - B·D_xu - C·u` reads
+On a time slab $`E \times [a, b]`, the Schauder estimate for the Cauchy problem of
+$`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u` reads
 
-`‖u‖_{2+α,par} ≤ K (‖P u‖_{α,par} + ‖u(·, a)‖_{C^{2,α}})`,
+$`\|u\|_{2+\alpha,\mathrm{par}} \le K (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, a)\|_{C^{2,\alpha}})`,
 
-and similarly at every order `k`. Its constant depends on the length `T = b - a` of the slab:
-the estimates proved in Tau Ceti take a bound `T₀` on the horizon
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL` in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Schauder`, and
-`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL` in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Solvability`), and for constant coefficients the
-constant is `C (1 + T)`
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const` in
-`TauCeti.Analysis.PDE.Parabolic.Holder.ConstantCoefficient.CauchyProblem`). This file shows that
-the dependence on the horizon cannot be removed from any of these estimates, and that for the
-constant-coefficient estimate at order two the linear growth in `T` is the right order.
+and similarly at every order $`k`. Its constant depends on the length $`T = b - a` of the slab: the
+estimates proved in Tau Ceti take a bound $`T_0` on the horizon
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Schauder")}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`
+in {module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.Schauder`, and
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Solvability")}`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL`
+in {module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Solvability`), and for constant
+coefficients the constant is $`C(1 + T)`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.ConstantCoefficient.CauchyProblem")}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`
+in {module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.ConstantCoefficient.CauchyProblem`). This
+file shows that the dependence on the horizon cannot be removed from any of these estimates, and
+that for the constant-coefficient estimate at order two the linear growth in $`T` is the right
+order.
 
-The witness is the elapsed time `u(x, t) = t - a`. It has no spatial derivatives, so for `C = 0`
-and any coefficients `A`, `B` it solves `P u = 1`
-(`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_compSlabTime_apply`), with initial trace `0`,
-while `‖u‖ ≥ sup |u| = b - a`. Every constant `K` valid on the slab therefore satisfies
-`b - a ≤ K ‖1‖`:
+The witness is the elapsed time $`u(x, t) = t - a`. It has no spatial derivatives, so for $`C = 0`
+and any coefficients $`A`, $`B` it solves $`P u = 1`
+({name}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_compSlabTime_apply`), with initial trace
+$`0`, while $`\|u\| \ge \sup |u| = b - a`. Every constant $`K` valid on the slab therefore satisfies
+$`b - a \le K \|1\|`:
 
-* in `C_b^{2+α,1+α/2}`, where `‖1‖_{α,par} = 1`, the bound is `b - a ≤ K`
-  (`TauCeti.ParabolicC2HolderSpace.sub_le_of_forall_norm_le_parabolicOperatorL`);
-* in `C_{par,b}^{k+2+α}`, where `‖1‖_{k+α,par} ≤ 2`, it is `b - a ≤ 2 K`
-  (`TauCeti.ParabolicCkHolderSpace.sub_le_two_mul_of_forall_norm_le_parabolicOperatorL`).
+* in $`C_b^{2+\alpha,1+\alpha/2}`, where $`\|1\|_{\alpha,\mathrm{par}} = 1`, the bound is
+  $`b - a \le K`
+  ({forward}`TauCeti.ParabolicC2HolderSpace.sub_le_of_forall_norm_le_parabolicOperatorL`);
+* in $`C_{\mathrm{par},b}^{k+2+\alpha}`, where $`\|1\|_{k+\alpha,\mathrm{par}} \le 2`, it is
+  $`b - a \le 2 K`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.sub_le_two_mul_of_forall_norm_le_parabolicOperatorL`).
 
 Consequently the uniform estimates cannot hold with a constant independent of the horizon: for an
-ellipticity constant `λ ≥ 0`, the scaled heat operator `∂ₜ - λΔ` has coefficients satisfying the
-ellipticity bounds `λ ≤ Λ` and every norm bound `K ≥ λ` (respectively `K ≥ 2λ`), and no single
-constant works for it on all slabs `ℝⁿ × [0, T]`
-(`TauCeti.ParabolicC2HolderSpace.not_exists_forall_norm_le_euclideanParabolicOperatorL` and
-`TauCeti.ParabolicCkHolderSpace.not_exists_forall_norm_le_parabolicOperatorL`).
+ellipticity constant $`\lambda \ge 0`, the scaled heat operator $`\partial_t - \lambda\Delta` has
+coefficients satisfying the ellipticity bounds $`\lambda \le \Lambda` and every norm bound
+$`K \ge \lambda` (respectively $`K \ge 2\lambda`), and no single constant works for it on all slabs
+$`\mathbb{R}^n \times [0, T]`
+({forward}`TauCeti.ParabolicC2HolderSpace.not_exists_forall_norm_le_euclideanParabolicOperatorL` and
+{forward}`TauCeti.ParabolicCkHolderSpace.not_exists_forall_norm_le_parabolicOperatorL`).
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (the Schauder estimates for the Cauchy problem on a finite horizon).
 -/
 
@@ -65,7 +72,7 @@ open scoped NNReal
 
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {hab : a < b}
 
-/-- A constant `K` with `b - a ≤ K x` for some `x ≥ 0` and `a < b` is nonnegative. -/
+/-- A constant {lean}`K` with $`b - a \le K x` for some $`x \ge 0` and $`a < b` is nonnegative. -/
 private theorem nonneg_of_sub_le_mul {K x : ℝ} (hab : a < b) (hx : 0 ≤ x) (h : b - a ≤ K * x) :
     0 ≤ K :=
   (pos_of_mul_pos_left ((sub_pos.2 hab).trans_le h) hx).le
@@ -74,14 +81,14 @@ section Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A matrix with the entries of `μ • 1` has quadratic form `μ ‖ξ‖²`. -/
+/-- A matrix with the entries of $`\mu \cdot 1` has quadratic form $`\mu \|\xi\|^2`. -/
 private theorem toQuadraticForm'_of_apply_eq_smul_one {μ : ℝ} {M : Matrix ι ι ℝ}
     (hM : ∀ i j, M i j = (μ • (1 : Matrix ι ι ℝ)) i j) (ξ : EuclideanSpace ℝ ι) :
     M.toQuadraticForm' ξ = μ * ‖ξ‖ ^ 2 := by
   rw [Matrix.ext hM, PDE.toQuadraticForm'_smul_one]
 
 omit [Fintype ι] in
-/-- For `μ ≥ 0`, the entries of `μ • 1` have norm at most `μ`. -/
+/-- For $`\mu \ge 0`, the entries of $`\mu \cdot 1` have norm at most {lean}`μ`. -/
 private theorem norm_smul_one_apply_le {μ : ℝ} (hμ : 0 ≤ μ) (i j : ι) :
     ‖(μ • (1 : Matrix ι ι ℝ)) i j‖ ≤ μ := by
   rw [Matrix.smul_apply, Matrix.one_apply]
@@ -105,8 +112,8 @@ attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
 
 variable {k : ℕ}
 
-/-- The elapsed time `(x, t) ↦ t - a` on the slab `E × [a, b]`, a map of time alone in every
-order. -/
+/-- The elapsed time $`(x, t) \mapsto t - a` on the slab $`E \times [a, b]`, a map of time alone in
+every order. -/
 private noncomputable def elapsedTime (hα : α ≤ 1) : ParabolicCkHolderSpace k α E ℝ hab :=
   compSlabTime hα (g := fun t ↦ t - a) (contDiff_id.sub contDiff_const)
 
@@ -120,14 +127,14 @@ private theorem spatialTraceL_elapsedTime (hα : α ≤ 1) :
       0 :=
   CkHolderSpace.ext fun x ↦ by simp [elapsedTime_apply, time_slabMk]
 
-/-- The elapsed time has supremum at least `b - a`, attained at the final time. -/
+/-- The elapsed time has supremum at least $`b - a`, attained at the final time. -/
 private theorem sub_le_norm_elapsedTime (hα : α ≤ 1) :
     b - a ≤ ‖elapsedTime (k := k) (E := E) (hab := hab) hα‖ := by
   have h := (elapsedTime (k := k) (E := E) (hab := hab) hα).norm_apply_le
     (slabMk 0 ⟨b, right_mem_Icc.2 hab.le⟩)
   rwa [elapsedTime_apply, time_slabMk, Real.norm_of_nonneg (sub_nonneg.2 hab.le)] at h
 
-/-- With no zeroth-order term, the elapsed time solves `P u = 1`. -/
+/-- With no zeroth-order term, the elapsed time solves $`P u = 1`. -/
 private theorem parabolicOperatorL_elapsedTime (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] ℝ) →L[ℝ] ℝ) hab) :
@@ -136,12 +143,14 @@ private theorem parabolicOperatorL_elapsedTime (hα : α ≤ 1)
     rw [elapsedTime, parabolicOperatorL_compSlabTime_apply]
     simp
 
-/-- **The Schauder constant at order `k` is at least half the horizon.** On the slab
-`E × [a, b]`, let `P u = ∂ₜu - A·D_x²u - B·D_xu` have no zeroth-order term, with coefficients
-`A`, `B` in `C_{par,b}^{k+α}`. If `K` is a constant such that every `u ∈ C_{par,b}^{k+2+α}`
-satisfies `‖u‖ ≤ K (‖P u‖ + ‖u(·, a)‖)`, then `b - a ≤ 2 K`. The witness is `u(x, t) = t - a`,
-which solves `P u = 1` with initial trace `0`; the factor `2` bounds the norm of the constant `1`
-in `C_{par,b}^{k+α}` (`TauCeti.ParabolicCkHolderSpace.norm_const_le`). -/
+/-- *The Schauder constant at order {lean}`k` is at least half the horizon.* On the slab
+$`E \times [a, b]`, let $`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u` have no zeroth-order
+term, with coefficients {lean}`A`, {lean}`B` in $`C_{\mathrm{par},b}^{k+\alpha}`. If {lean}`K` is a
+constant such that every $`u \in C_{\mathrm{par},b}^{k+2+\alpha}` satisfies
+$`\|u\| \le K (\|P u\| + \|u(\cdot, a)\|)`, then $`b - a \le 2 K`. The witness is
+$`u(x, t) = t - a`, which solves $`P u = 1` with initial trace $`0`; the factor $`2` bounds the norm
+of the constant $`1` in $`C_{\mathrm{par},b}^{k+\alpha}`
+({name}`TauCeti.ParabolicCkHolderSpace.norm_const_le`). -/
 theorem sub_le_two_mul_of_forall_norm_le_parabolicOperatorL (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] ℝ) →L[ℝ] ℝ) hab) {K : ℝ}
@@ -160,13 +169,16 @@ section Euclidean
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **No Schauder constant at order `k` is uniform in the horizon.** For an ellipticity constant
-`λ ≥ 0` and a coefficient bound `K ≥ 2λ`, there is no constant `C` such that on every slab
-`ℝⁿ × [0, T]`, for all coefficients in `C_{par,b}^{k+α}` with these bounds, every
-`u ∈ C_{par,b}^{k+2+α}` satisfies `‖u‖ ≤ C (‖P u‖ + ‖u(·, 0)‖)`. The scaled heat operator
-`∂ₜ - λΔ` has such coefficients, and by `sub_le_two_mul_of_forall_norm_le_parabolicOperatorL` its
-constant on `ℝⁿ × [0, T]` is at least `T / 2`. So the bound `T ≤ T₀` on the horizon in
-`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL` cannot be dropped. -/
+/-- *No Schauder constant at order {lean}`k` is uniform in the horizon.* For an ellipticity constant
+$`\lambda \ge 0` and a coefficient bound $`K \ge 2\lambda`, there is no constant $`C` such that on
+every slab $`\mathbb{R}^n \times [0, T]`, for all coefficients in $`C_{\mathrm{par},b}^{k+\alpha}`
+with these bounds, every $`u \in C_{\mathrm{par},b}^{k+2+\alpha}` satisfies
+$`\|u\| \le C (\|P u\| + \|u(\cdot, 0)\|)`. The scaled heat operator $`\partial_t - \lambda\Delta`
+has such coefficients, and by {name}`sub_le_two_mul_of_forall_norm_le_parabolicOperatorL` its
+constant on $`\mathbb{R}^n \times [0, T]` is at least $`T / 2`. So the bound $`T \le T_0` on the
+horizon in
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Solvability")}`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL`
+cannot be dropped. -/
 theorem not_exists_forall_norm_le_parabolicOperatorL (hα : α ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam)
     (k : ℕ) {K : ℝ≥0} (hK : 2 * lam ≤ K) :
     ¬ ∃ C : ℝ, ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T)
@@ -211,7 +223,7 @@ namespace ParabolicC2HolderSpace
 attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
   instNormedSpaceRealContinuousLinearMapId
 
-/-- The elapsed time `(x, t) ↦ t - a` in `C_b^{2+α,1+α/2}(E × [a, b])`. -/
+/-- The elapsed time $`(x, t) \mapsto t - a` in $`C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])`. -/
 private noncomputable def elapsedTime (hα : α ≤ 1) : ParabolicC2HolderSpace α E ℝ hab :=
   ParabolicCkHolderSpace.equivParabolicC2HolderSpace (ParabolicCkHolderSpace.elapsedTime hα)
 
@@ -225,7 +237,7 @@ private theorem spatialTraceL_elapsedTime (hα : α ≤ 1) :
     spatialTraceL ⟨a, left_mem_Icc.2 hab.le⟩ (elapsedTime (E := E) (hab := hab) hα) = 0 :=
   CkHolderSpace.ext fun x ↦ by simp [elapsedTime_apply, time_slabMk]
 
-/-- The elapsed time has supremum at least `b - a`, attained at the final time. -/
+/-- The elapsed time has supremum at least $`b - a`, attained at the final time. -/
 private theorem sub_le_norm_elapsedTime (hα : α ≤ 1) :
     b - a ≤ ‖elapsedTime (E := E) (hab := hab) hα‖ := by
   have h := ((valueL (elapsedTime (E := E) (hab := hab) hα)).norm_coe_le_norm
@@ -233,8 +245,8 @@ private theorem sub_le_norm_elapsedTime (hα : α ≤ 1) :
   rwa [valueL_apply, elapsedTime_apply, time_slabMk,
     Real.norm_of_nonneg (sub_nonneg.2 hab.le)] at h
 
-/-- With no zeroth-order term, the elapsed time solves `P u = 1`: it has time derivative `1` and no
-spatial derivatives. -/
+/-- With no zeroth-order term, the elapsed time solves $`P u = 1`: it has time derivative $`1` and
+no spatial derivatives. -/
 private theorem parabolicOperatorL_elapsedTime (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ))
     (B : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] ℝ) →L[ℝ] ℝ)) :
@@ -243,11 +255,12 @@ private theorem parabolicOperatorL_elapsedTime (hα : α ≤ 1)
     simp [elapsedTime, parabolicOperatorL_apply, ParabolicCkHolderSpace.elapsedTime,
       ParabolicCkHolderSpace.spatialFDerivBCF_apply]
 
-/-- **The Schauder constant at order two is at least the horizon.** On the slab `E × [a, b]`, let
-`P u = ∂ₜu - A·D_x²u - B·D_xu` have no zeroth-order term, with coefficients `A`, `B` in
-`C_b^{α,α/2}`. If `K` is a constant such that every `u ∈ C_b^{2+α,1+α/2}` satisfies
-`‖u‖ ≤ K (‖P u‖ + ‖u(·, a)‖)`, then `b - a ≤ K`. The witness is `u(x, t) = t - a`, which solves
-`P u = 1` with initial trace `0` and has `‖u‖ ≥ b - a`, while `‖1‖_{α,par} = 1`. -/
+/-- *The Schauder constant at order two is at least the horizon.* On the slab $`E \times [a, b]`,
+let $`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u` have no zeroth-order term, with
+coefficients {lean}`A`, {lean}`B` in $`C_b^{\alpha,\alpha/2}`. If {lean}`K` is a constant such that
+every $`u \in C_b^{2+\alpha,1+\alpha/2}` satisfies $`\|u\| \le K (\|P u\| + \|u(\cdot, a)\|)`, then
+$`b - a \le K`. The witness is $`u(x, t) = t - a`, which solves $`P u = 1` with initial trace $`0`
+and has $`\|u\| \ge b - a`, while $`\|1\|_{\alpha,\mathrm{par}} = 1`. -/
 theorem sub_le_of_forall_norm_le_parabolicOperatorL (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ))
     (B : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] ℝ) →L[ℝ] ℝ)) {K : ℝ}
@@ -266,7 +279,7 @@ section Euclidean
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- A local shortcut for the norm on covectors, as in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Schauder`. -/
+{module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.Schauder`. -/
 private noncomputable local instance instCovectorNorm :
     NormedAddCommGroup (EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
   inferInstance
@@ -283,16 +296,17 @@ private noncomputable local instance instHessianSpace :
     NormedSpace ℝ (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
   inferInstance
 
-/-- **No Schauder constant at order two is uniform in the horizon.** For ellipticity constants
-`0 ≤ λ ≤ Λ` and a coefficient bound `K ≥ λ`, there is no constant `C` such that on every slab
-`ℝⁿ × [0, T]`, for all coefficients in `C_b^{α,α/2}` with these bounds, every
-`u ∈ C_b^{2+α,1+α/2}` satisfies `‖u‖ ≤ C (‖P u‖ + ‖u(·, 0)‖)`. The scaled heat operator
-`∂ₜ - λΔ` has such coefficients, and by `sub_le_of_forall_norm_le_parabolicOperatorL` its constant
-on `ℝⁿ × [0, T]` is at least `T`. So the bound `T ≤ T₀` on the horizon in
-`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL` cannot be dropped, and
-the growth `C (1 + T)` of the constant-coefficient estimate
-`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const` is of the right
-order. -/
+/-- *No Schauder constant at order two is uniform in the horizon.* For ellipticity constants
+$`0 \le \lambda \le \Lambda` and a coefficient bound $`K \ge \lambda`, there is no constant $`C`
+such that on every slab $`\mathbb{R}^n \times [0, T]`, for all coefficients in
+$`C_b^{\alpha,\alpha/2}` with these bounds, every $`u \in C_b^{2+\alpha,1+\alpha/2}` satisfies
+$`\|u\| \le C (\|P u\| + \|u(\cdot, 0)\|)`. The scaled heat operator $`\partial_t - \lambda\Delta`
+has such coefficients, and by {name}`sub_le_of_forall_norm_le_parabolicOperatorL` its constant on
+$`\mathbb{R}^n \times [0, T]` is at least $`T`. So the bound $`T \le T_0` on the horizon in
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Schauder")}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`
+cannot be dropped, and the growth $`C(1 + T)` of the constant-coefficient estimate
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.ConstantCoefficient.CauchyProblem")}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`
+is of the right order. -/
 theorem not_exists_forall_norm_le_euclideanParabolicOperatorL (hα : α ≤ 1) {lam Lam : ℝ}
     (hlam : 0 ≤ lam) (hLam : lam ≤ Lam) {K : ℝ≥0} (hK : lam ≤ K) :
     ¬ ∃ C : ℝ, ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T)

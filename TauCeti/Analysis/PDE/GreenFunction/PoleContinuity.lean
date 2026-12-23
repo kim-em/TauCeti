@@ -12,53 +12,58 @@ import TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.Topology.Algebra.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity in `L¹` of the Green kernel of a ball in its pole
+# Continuity in $`L^1` of the Green kernel of a ball in its pole
 
-Let `B` be the unit ball of `ℝⁿ` or a disk of `ℂ`, and `G` its Dirichlet Green kernel. This file
-proves that `y ↦ 1_B(y) G(·, y)` is a continuous map from the whole space into `L¹(B)`: for every
-`y₀`,
+Let $`B` be the unit ball of $`\mathbb{R}^n` or a disk of $`\mathbb{C}`, and $`G` its Dirichlet
+Green kernel. This file proves that $`y \mapsto 1_B(y) G(\cdot, y)` is a continuous map from the
+whole space into $`L^1(B)`: for every $`y_0`,
 
-`∫_B |1_B(y) G(x, y) - 1_B(y₀) G(x, y₀)| dx → 0` as `y → y₀`.
+$`\int_B |1_B(y) G(x, y) - 1_B(y_0) G(x, y_0)| dx \to 0` as $`y \to y_0`.
 
-Inside the ball this is continuity of `G(·, y)` in `L¹(B)`. At a point `y₀` of the sphere, where
-`G(·, y₀) = 0`, it says that `G(·, y) → 0` in `L¹(B)` as the pole `y` tends to the sphere; outside
-the closed ball the map vanishes near `y₀`. Equivalently, for `y₀` in the closed ball,
-`∫_B |G(x, y) - G(x, y₀)| dx → 0` as `y → y₀` within the closed ball. This continuity is the input
-for passing to the limit in Green potentials `x ↦ ∫ 1_B(y) G(x, y) dν(y)` along weakly convergent
-finite measures `ν`, as in the Riesz decomposition of a subharmonic function on a ball.
+Inside the ball this is continuity of $`G(\cdot, y)` in $`L^1(B)`. At a point $`y_0` of the sphere,
+where $`G(\cdot, y_0) = 0`, it says that $`G(\cdot, y) \to 0` in $`L^1(B)` as the pole $`y` tends to
+the sphere; outside the closed ball the map vanishes near $`y_0`. Equivalently, for $`y_0` in the
+closed ball, $`\int_B |G(x, y) - G(x, y_0)| dx \to 0` as $`y \to y_0` within the closed ball. This
+continuity is the input for passing to the limit in Green potentials
+$`x \mapsto \int 1_B(y) G(x, y) \, d\nu(y)` along weakly convergent finite measures $`\nu`, as in
+the Riesz decomposition of a subharmonic function on a ball.
 
-The pointwise convergence `G(x, y) → G(x, y₀)` for `x ≠ y₀` does not suffice by itself, since the
-singularity of `G(x, ·)` at `x = y` moves with `y`. The argument uses instead the bound
-`|G(x, y)| ≤ |K(x - y)| + C` by a locally integrable kernel `K` continuous off `0`, here the
-Newtonian kernel, and dominated convergence with the translated bounds `|K(· - y)| + C`
-(`MeasureTheory.Integrable.tendsto_setIntegral_norm_sub_of_norm_le_comp_sub`), which converge in
-`L¹(B)` because translation is continuous in `L¹`. This is done once for any kernel with such a
-bound that is continuous in its second variable (in the ambient space) at the points of the closed
+The pointwise convergence $`G(x, y) \to G(x, y_0)` for $`x \ne y_0` does not suffice by itself,
+since the singularity of $`G(x, \cdot)` at $`x = y` moves with $`y`. The argument uses instead the
+bound $`|G(x, y)| \le |K(x - y)| + C` by a locally integrable kernel $`K` continuous off $`0`, here
+the Newtonian kernel, and dominated convergence with the translated bounds $`|K(\cdot - y)| + C`
+({name}`MeasureTheory.Integrable.tendsto_setIntegral_norm_sub_of_norm_le_comp_sub`), which converge
+in $`L^1(B)` because translation is continuous in $`L^1`. This is done once for any kernel with such
+a bound that is continuous in its second variable (in the ambient space) at the points of the closed
 ball off the diagonal and vanishes on the sphere
-(`TauCeti.tendsto_setIntegral_abs_indicator_ball_sub_of_abs_le`), and applied to the
-Green kernel of the unit ball of `ℝⁿ` and to that of a disk of `ℂ` of any centre and radius. In
-dimension two `TauCeti.ballGreenKernel` vanishes identically, and the planar Green kernel is
-`TauCeti.planarGreenKernelDisk`.
+({forward}`TauCeti.tendsto_setIntegral_abs_indicator_ball_sub_of_abs_le`), and applied to the Green
+kernel of the unit ball of $`\mathbb{R}^n` and to that of a disk of $`\mathbb{C}` of any centre and
+radius. In dimension two {name}`TauCeti.ballGreenKernel` vanishes identically, and the planar Green
+kernel is {name}`TauCeti.planarGreenKernelDisk`.
 
 ## Main declarations
 
-* `TauCeti.tendsto_setIntegral_abs_indicator_ball_sub_of_abs_le`: the continuity of
-  `y ↦ 1_B(y) G(·, y)` into `L¹(B)` for a kernel dominated by a locally integrable kernel.
-* `TauCeti.tendsto_setIntegral_abs_ball_sub_of_abs_le`: the same kernel is continuous in its pole
-  into `L¹(B)` within the closed ball.
-* `TauCeti.tendsto_setIntegral_abs_indicator_ballGreenKernel_sub`,
-  `TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub_right`: the Green kernel of the unit ball
-  of `ℝⁿ`.
-* `TauCeti.tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub`,
-  `TauCeti.tendsto_setIntegral_abs_planarGreenKernelDisk_sub`: the Green kernel of a disk.
+* {forward}`TauCeti.tendsto_setIntegral_abs_indicator_ball_sub_of_abs_le`: the continuity of
+  $`y \mapsto 1_B(y) G(\cdot, y)` into $`L^1(B)` for a kernel dominated by a locally integrable
+  kernel.
+* {forward}`TauCeti.tendsto_setIntegral_abs_ball_sub_of_abs_le`: the same kernel is continuous in
+  its pole into $`L^1(B)` within the closed ball.
+* {forward}`TauCeti.tendsto_setIntegral_abs_indicator_ballGreenKernel_sub`,
+  {forward}`TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub_right`: the Green kernel of the unit
+  ball of $`\mathbb{R}^n`.
+* {forward}`TauCeti.tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub`,
+  {forward}`TauCeti.tendsto_setIntegral_abs_planarGreenKernelDisk_sub`: the Green kernel of a disk.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4 (the Riesz
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4 (the Riesz
   decomposition, Proposition 4.22).
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.4 (Green's function for a ball).
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.4 (Green's function for a ball).
 -/
 
 public section
@@ -73,13 +78,14 @@ variable {E : Type*} [NormedAddCommGroup E] {K : E → ℝ} {G : E → E → ℝ
 
 variable [MeasurableSpace E] {μ : Measure E}
 
-/-- **The kernel of a ball is continuous in its pole, in `L¹`.** Let `B = ball c R` in a
-nontrivial finite-dimensional space with an additive Haar measure, and let `G` be a kernel on `B`
-with `|G(x, y)| ≤ |K(x - y)| + C` for `x ≠ y` in `B`, where `K` is locally integrable and continuous
-off `0`. Suppose that, for every `x ∈ B`, `G(x, ·)` is continuous (in the ambient space) at every
-point of the closed ball other than `x`, and vanishes on the sphere. Then `y ↦ 1_B(y) G(·, y)` is
-continuous into `L¹(B)`: `∫_B |1_B(y) G(x, y) - 1_B(y₀) G(x, y₀)| dx → 0` as `y → y₀`, for every
-`y₀`. -/
+/-- *The kernel of a ball is continuous in its pole, in $`L^1`.* Let
+$`B = \operatorname{ball}(c, R)` in a nontrivial finite-dimensional space with an additive Haar
+measure, and let {lean}`G` be a kernel on $`B` with $`|G(x, y)| \le |K(x - y)| + C` for $`x \ne y`
+in $`B`, where {lean}`K` is locally integrable and continuous off $`0`. Suppose that, for every
+$`x \in B`, $`G(x, \cdot)` is continuous (in the ambient space) at every point of the closed ball
+other than $`x`, and vanishes on the sphere. Then $`y \mapsto 1_B(y) G(\cdot, y)` is continuous into
+$`L^1(B)`: $`\int_B |1_B(y) G(x, y) - 1_B(y_0) G(x, y_0)| dx \to 0` as $`y \to y_0`, for every
+{lean}`y₀`. -/
 theorem tendsto_setIntegral_abs_indicator_ball_sub_of_abs_le [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Nontrivial E] [BorelSpace E] [μ.IsAddHaarMeasure]
     (hK : LocallyIntegrable K μ) (hKc : ∀ w ≠ 0, ContinuousAt K w)
@@ -155,10 +161,11 @@ private theorem tendsto_nhdsWithin_of_tendsto_indicator [OpensMeasurableSpace E]
   filter_upwards [self_mem_nhdsWithin] with y hy
   exact setIntegral_congr_fun measurableSet_ball fun x hx ↦ by rw [hind hx hy, hind hx hy₀]
 
-/-- **The kernel of a ball is continuous in its pole on the closed ball, in `L¹`.** Under the
-hypotheses of `TauCeti.tendsto_setIntegral_abs_indicator_ball_sub_of_abs_le`, for `y₀` in the
-closed ball `∫_B |G(x, y) - G(x, y₀)| dx → 0` as `y → y₀` within the closed ball. For `y₀` on the
-sphere `G(·, y₀) = 0`, so `G(·, y) → 0` in `L¹(B)` as the pole tends to the sphere. -/
+/-- *The kernel of a ball is continuous in its pole on the closed ball, in $`L^1`.* Under the
+hypotheses of {name}`TauCeti.tendsto_setIntegral_abs_indicator_ball_sub_of_abs_le`, for {lean}`y₀`
+in the closed ball $`\int_B |G(x, y) - G(x, y_0)| dx \to 0` as $`y \to y_0` within the closed ball.
+For {lean}`y₀` on the sphere $`G(\cdot, y_0) = 0`, so $`G(\cdot, y) \to 0` in $`L^1(B)` as the pole
+tends to the sphere. -/
 theorem tendsto_setIntegral_abs_ball_sub_of_abs_le [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [BorelSpace E] [μ.IsAddHaarMeasure]
     (hK : LocallyIntegrable K μ) (hKc : ∀ w ≠ 0, ContinuousAt K w)
@@ -178,11 +185,12 @@ section Ball
 
 variable {n : ℕ}
 
-/-- **The Green kernel of the unit ball is continuous in its pole, in `L¹`.** For the unit ball
-`B` of `ℝⁿ`, the map `y ↦ 1_B(y) G(·, y)` is continuous into `L¹(B)`: for every `y₀`,
-`∫_B |1_B(y) G(x, y) - 1_B(y₀) G(x, y₀)| dx → 0` as `y → y₀`. In dimension two the kernel
-`TauCeti.ballGreenKernel 2` vanishes identically; see
-`TauCeti.tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub` for the planar kernel. -/
+/-- *The Green kernel of the unit ball is continuous in its pole, in $`L^1`.* For the unit ball $`B`
+of $`\mathbb{R}^n`, the map $`y \mapsto 1_B(y) G(\cdot, y)` is continuous into $`L^1(B)`: for every
+{lean}`y₀`, $`\int_B |1_B(y) G(x, y) - 1_B(y_0) G(x, y_0)| dx \to 0` as $`y \to y_0`. In dimension
+two the kernel {lean}`TauCeti.ballGreenKernel 2` vanishes identically; see
+{forward}`TauCeti.tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub` for the planar
+kernel. -/
 theorem tendsto_setIntegral_abs_indicator_ballGreenKernel_sub (y₀ : EuclideanSpace ℝ (Fin n)) :
     Tendsto (fun y ↦ ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) 1,
       |(ball 0 1).indicator (ballGreenKernel n x) y -
@@ -205,11 +213,13 @@ theorem tendsto_setIntegral_abs_indicator_ballGreenKernel_sub (y₀ : EuclideanS
   exact (harmonicAt_ballGreenKernel (Ne.symm hxy)
     (norm_sq_mul_norm_sq_sub_two_mul_inner_add_one_pos hxy'.ne)).1.continuousAt
 
-/-- **The Green kernel of the unit ball is continuous in its pole on the closed ball, in `L¹`.**
-Let `B` be the unit ball of `ℝⁿ`. For `y₀` in the closed ball, `∫_B |G(x, y) - G(x, y₀)| dx → 0`
-as `y → y₀` within the closed ball. For `y₀` on the sphere `G(·, y₀) = 0`, so `G(·, y) → 0` in
-`L¹(B)` as the pole tends to the sphere. This is the form, with the pole in the second variable, of
-`TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub`. -/
+/-- *The Green kernel of the unit ball is continuous in its pole on the closed ball, in $`L^1`.* Let
+$`B` be the unit ball of $`\mathbb{R}^n`. For {lean}`y₀` in the closed ball,
+$`\int_B |G(x, y) - G(x, y_0)| dx \to 0` as $`y \to y_0` within the closed ball. For {lean}`y₀` on
+the sphere $`G(\cdot, y_0) = 0`, so $`G(\cdot, y) \to 0` in $`L^1(B)` as the pole tends to the
+sphere. This is the form, with the pole in the second variable, of
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Representation.L1")}`TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub`.
+-/
 theorem tendsto_setIntegral_abs_ballGreenKernel_sub_right {y₀ : EuclideanSpace ℝ (Fin n)}
     (hy₀ : y₀ ∈ closedBall 0 1) :
     Tendsto (fun y ↦ ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) 1,
@@ -222,9 +232,10 @@ end Ball
 
 section Disk
 
-/-- **The Green kernel of a disk is continuous in its pole, in `L¹`.** For the disk `D = ball c R`
-of `ℂ`, the map `y ↦ 1_D(y) G(·, y)`, with `G = TauCeti.planarGreenKernelDisk c R`, is continuous
-into `L¹(D)`: for every `y₀`, `∫_D |1_D(y) G(x, y) - 1_D(y₀) G(x, y₀)| dx → 0` as `y → y₀`. -/
+/-- *The Green kernel of a disk is continuous in its pole, in $`L^1`.* For the disk
+$`D = \operatorname{ball}(c, R)` of $`\mathbb{C}`, the map $`y \mapsto 1_D(y) G(\cdot, y)`, with
+{forward_lean}`G = TauCeti.planarGreenKernelDisk c R`, is continuous into $`L^1(D)`: for every
+{lean}`y₀`, $`\int_D |1_D(y) G(x, y) - 1_D(y_0) G(x, y_0)| dx \to 0` as $`y \to y_0`. -/
 theorem tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub (c : ℂ) (R : ℝ) (y₀ : ℂ) :
     Tendsto (fun y ↦ ∫ x in ball c R, |(ball c R).indicator (planarGreenKernelDisk c R x) y -
       (ball c R).indicator (planarGreenKernelDisk c R x) y₀|) (𝓝 y₀) (𝓝 0) := by
@@ -260,10 +271,12 @@ theorem tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub (c : ℂ) (R
       exact (differentiableAt_planarGreenKernelDisk (mem_ball_iff_norm.1 hx).le
         (mem_sphere_iff_norm.1 hs).le (Ne.symm hxy)).continuousAt
 
-/-- **The Green kernel of a disk is continuous in its pole on the closed disk, in `L¹`.** Let
-`D = ball c R` be a disk of `ℂ` and `G = TauCeti.planarGreenKernelDisk c R`. For `y₀` in the
-closed disk, `∫_D |G(x, y) - G(x, y₀)| dx → 0` as `y → y₀` within the closed disk. For `y₀` on the
-circle `G(·, y₀) = 0`, so `G(·, y) → 0` in `L¹(D)` as the pole tends to the circle. -/
+/-- *The Green kernel of a disk is continuous in its pole on the closed disk, in $`L^1`.* Let
+$`D = \operatorname{ball}(c, R)` be a disk of $`\mathbb{C}` and
+{forward_lean}`G = TauCeti.planarGreenKernelDisk c R`. For {lean}`y₀` in the closed disk,
+$`\int_D |G(x, y) - G(x, y_0)| dx \to 0` as $`y \to y_0` within the closed disk. For {lean}`y₀` on
+the circle $`G(\cdot, y_0) = 0`, so $`G(\cdot, y) \to 0` in $`L^1(D)` as the pole tends to the
+circle. -/
 theorem tendsto_setIntegral_abs_planarGreenKernelDisk_sub {c y₀ : ℂ} {R : ℝ}
     (hy₀ : y₀ ∈ closedBall c R) :
     Tendsto (fun y ↦ ∫ x in ball c R, |planarGreenKernelDisk c R x y -

@@ -13,31 +13,35 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concavity of Hessian quotients
 
-For `0 ≤ l < k ≤ n`, the normalized Hessian quotient `(σ_k/σ_l)^(1/(k-l))` is concave on the
-Hessian cone `Γ_k` (`TauCeti.concaveOn_hessianQuotient`). This is the concavity input for the
-Hessian quotient operators `σ_k/σ_l` of fully nonlinear elliptic equations and for their tangent
-inequalities: a concave function lies below its tangent planes.
+For $`0 \le l < k \le n`, the normalized Hessian quotient $`(\sigma_k/\sigma_l)^{1/(k-l)}` is
+concave on the Hessian cone $`\Gamma_k` ({forward}`TauCeti.concaveOn_hessianQuotient`). This is the
+concavity input for the Hessian quotient operators $`\sigma_k/\sigma_l` of fully nonlinear elliptic
+equations and for their tangent inequalities: a concave function lies below its tangent planes.
 
-The adjacent quotient `σ_{k+1}/σ_k` is concave on the Hessian cone `Γ_{k+1}`.
-The induction uses the recurrence
-`(k+2) σ_{k+2}/σ_{k+1} = Σᵢ (λᵢ − λᵢ²/(λᵢ + (σ_{k+1}/σ_k)(λ|i)))`.
-Here `λ|i` is obtained by zeroing coordinate `i`. Deletion positivity puts `λ|i` in
-`Γ_{k+1}` when `λ ∈ Γ_{k+2}`. Each denominator is positive and concave, so
-each square-over-denominator term is convex (`TauCeti.mul_add_mul_sq_div_le`).
-The general normalized quotient is the geometric mean of the intervening adjacent quotients.
+The adjacent quotient $`\sigma_{k+1}/\sigma_k` is concave on the Hessian cone $`\Gamma_{k+1}`. The
+induction uses the recurrence
+$`(k+2)\,\sigma_{k+2}/\sigma_{k+1} = \sum_i \left(\lambda_i - \lambda_i^2/(\lambda_i + (\sigma_{k+1}/\sigma_k)(\lambda|i))\right)`.
+Here $`\lambda|i` is obtained by zeroing coordinate $`i`. Deletion positivity puts $`\lambda|i` in
+$`\Gamma_{k+1}` when $`\lambda \in \Gamma_{k+2}`. Each denominator is positive and concave, so each
+square-over-denominator term is convex ({name}`TauCeti.mul_add_mul_sq_div_le`). The general
+normalized quotient is the geometric mean of the intervening adjacent quotients.
 
-The file also records the basic properties of `TauCeti.hessianQuotient` on `Γ_k`: smoothness
-(`TauCeti.contDiffOn_hessianQuotient`), symmetry (`TauCeti.hessianQuotient_comp_perm`) and, for
-`l < k`, positive homogeneity of degree one (`TauCeti.hessianQuotient_smul`).
+The file also records the basic properties of {forward}`TauCeti.hessianQuotient` on $`\Gamma_k`:
+smoothness ({forward}`TauCeti.contDiffOn_hessianQuotient`), symmetry
+({forward}`TauCeti.hessianQuotient_comp_perm`) and, for $`l < k`, positive homogeneity of degree one
+({forward}`TauCeti.hessianQuotient_smul`).
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), Proposition 2.15 and
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), Proposition 2.15 and
   Theorem 2.16.
 -/
 
@@ -51,16 +55,16 @@ namespace TauCeti
 
 variable {n k : ℕ}
 
-/-- The adjacent elementary symmetric quotient `σ_{k+1}/σ_k`, on `Γ_{k+1}`. -/
+/-- The adjacent elementary symmetric quotient $`\sigma_{k+1}/\sigma_k`, on $`\Gamma_{k+1}`. -/
 def hessianAdjacentRatio (k : ℕ) (μ : Fin n → ℝ) : ℝ :=
   eval μ (esymm (Fin n) ℝ (k + 1)) / eval μ (esymm (Fin n) ℝ k)
 
-/-- The defining equation of `hessianAdjacentRatio`. -/
+/-- The defining equation of {name}`hessianAdjacentRatio`. -/
 theorem hessianAdjacentRatio_def (k : ℕ) (μ : Fin n → ℝ) :
     hessianAdjacentRatio k μ =
       eval μ (esymm (Fin n) ℝ (k + 1)) / eval μ (esymm (Fin n) ℝ k) := (rfl)
 
-/-- The adjacent quotient `σ_{k+1}/σ_k` is positive on `Γ_{k+1}`. -/
+/-- The adjacent quotient $`\sigma_{k+1}/\sigma_k` is positive on $`\Gamma_{k+1}`. -/
 theorem hessianAdjacentRatio_pos {μ : Fin n → ℝ} (hμ : μ ∈ hessianCone n (k + 1)) :
     0 < hessianAdjacentRatio k μ :=
   div_pos (eval_esymm_pos_of_mem_hessianCone hμ)
@@ -119,7 +123,8 @@ private theorem adjacentDenominator_jensen
   simp only [adjacentDenominator, hu, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   linarith
 
-/-- Every adjacent elementary symmetric quotient `σ_{k+1}/σ_k` is concave on `Γ_{k+1}`. -/
+/-- Every adjacent elementary symmetric quotient $`\sigma_{k+1}/\sigma_k` is concave on
+$`\Gamma_{k+1}`. -/
 theorem concaveOn_hessianAdjacentRatio (n k : ℕ) :
     ConcaveOn ℝ (hessianCone n (k + 1)) (hessianAdjacentRatio k) := by
   induction k with
@@ -155,22 +160,22 @@ theorem concaveOn_hessianAdjacentRatio (n k : ℕ) :
       (a * hessianAdjacentRatio (k + 1) μ + b * hessianAdjacentRatio (k + 1) ν) ≤
         (k + 2 : ℝ) * hessianAdjacentRatio (k + 1) w) (by positivity)
 
-/-- The normalized Hessian quotient `(σ_k/σ_l)^(1/(k-l))`. -/
+/-- The normalized Hessian quotient $`(\sigma_k/\sigma_l)^{1/(k-l)}`. -/
 def hessianQuotient (k l : ℕ) (μ : Fin n → ℝ) : ℝ :=
   (eval μ (esymm (Fin n) ℝ k) / eval μ (esymm (Fin n) ℝ l)) ^ ((k - l : ℕ) : ℝ)⁻¹
 
-/-- The defining equation of `hessianQuotient`. -/
+/-- The defining equation of {name}`hessianQuotient`. -/
 theorem hessianQuotient_def (k l : ℕ) (μ : Fin n → ℝ) :
     hessianQuotient k l μ =
       (eval μ (esymm (Fin n) ℝ k) / eval μ (esymm (Fin n) ℝ l)) ^ ((k - l : ℕ) : ℝ)⁻¹ := (rfl)
 
-/-- In the degenerate case `k ≤ l`, the zero exponent makes the totalized quotient `1`. -/
+/-- In the degenerate case $`k \le l`, the zero exponent makes the totalized quotient $`1`. -/
 @[simp]
 theorem hessianQuotient_of_le {l : ℕ} (hkl : k ≤ l) (μ : Fin n → ℝ) :
     hessianQuotient k l μ = 1 := by
   simp [hessianQuotient_def, Nat.sub_eq_zero_of_le hkl]
 
-/-- The normalized Hessian quotient is positive on `Γ_k`. -/
+/-- The normalized Hessian quotient is positive on $`\Gamma_k`. -/
 theorem hessianQuotient_pos {l : ℕ} {μ : Fin n → ℝ} (hμ : μ ∈ hessianCone n k) :
     0 < hessianQuotient k l μ := by
   by_cases hkl : k ≤ l
@@ -179,8 +184,8 @@ theorem hessianQuotient_pos {l : ℕ} {μ : Fin n → ℝ} (hμ : μ ∈ hessian
   exact Real.rpow_pos_of_pos (div_pos (eval_esymm_pos_of_mem_hessianCone hμ)
     (eval_esymm_pos_of_mem_hessianCone (hessianCone_subset_hessianCone (by omega) hμ))) _
 
-/-- The normalized Hessian quotient is smooth on `Γ_k`. In the degenerate case `k ≤ l` it is the
-constant `1`. -/
+/-- The normalized Hessian quotient is smooth on $`\Gamma_k`. In the degenerate case $`k \le l` it
+is the constant $`1`. -/
 theorem contDiffOn_hessianQuotient (n k l : ℕ) {m : WithTop ℕ∞} :
     ContDiffOn ℝ m (hessianQuotient (n := n) k l) (hessianCone n k) := by
   by_cases hkl : k ≤ l
@@ -200,8 +205,8 @@ theorem hessianQuotient_comp_perm (k l : ℕ) (σ : Equiv.Perm (Fin n)) (μ : Fi
     hessianQuotient k l (μ ∘ σ) = hessianQuotient k l μ := by
   simp only [hessianQuotient_def, eval_comp_perm_esymm]
 
-/-- The normalized Hessian quotient is positively homogeneous of degree one on `Γ_k`, for
-`l < k`. -/
+/-- The normalized Hessian quotient is positively homogeneous of degree one on $`\Gamma_k`, for
+$`l < k`. -/
 theorem hessianQuotient_smul {l : ℕ} (hlk : l < k) {t : ℝ} (ht : 0 < t) {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n k) :
     hessianQuotient k l (t • μ) = t * hessianQuotient k l μ := by
@@ -213,15 +218,15 @@ theorem hessianQuotient_smul {l : ℕ} (hlk : l < k) {t : ℝ} (ht : 0 < t) {μ 
     (isHomogeneous_esymm l).eval_smul, mul_div_mul_comm, ht',
     Real.mul_rpow (pow_nonneg ht.le _) (div_pos hk hl).le, Real.pow_rpow_inv_natCast ht.le hkl.ne']
 
-/-- For adjacent degrees the exponent is `1`, so the normalized quotient is the adjacent
-quotient `σ_{k+1}/σ_k`. -/
+/-- For adjacent degrees the exponent is $`1`, so the normalized quotient is the adjacent
+quotient $`\sigma_{k+1}/\sigma_k`. -/
 @[simp]
 theorem hessianQuotient_succ_self (k : ℕ) (μ : Fin n → ℝ) :
     hessianQuotient (k + 1) k μ = hessianAdjacentRatio k μ := by
   simp [hessianQuotient_def, hessianAdjacentRatio_def]
 
-/-- The product of the adjacent quotients from degree `l` to degree `k` telescopes to
-`σ_k/σ_l` on `Γ_k`. -/
+/-- The product of the adjacent quotients from degree {lean}`l` to degree {lean}`k` telescopes to
+$`\sigma_k/\sigma_l` on $`\Gamma_k`. -/
 theorem prod_hessianAdjacentRatio_eq {l : ℕ} (hlk : l ≤ k) {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n k) :
     ∏ j ∈ Ico l k, hessianAdjacentRatio j μ =
@@ -237,8 +242,8 @@ theorem prod_hessianAdjacentRatio_eq {l : ℕ} (hlk : l ≤ k) {μ : Fin n → �
   refine prod_congr rfl fun j hj ↦ ?_
   rw [hessianAdjacentRatio, hu (j + 1) (mem_Ico.mp hj).2, hu j (mem_Ico.mp hj).2.le]
 
-/-- The normalized Hessian quotient is concave on `Γ_k`. In the degenerate case
-`k ≤ l`, the zero exponent makes the totalized quotient constant. -/
+/-- The normalized Hessian quotient is concave on $`\Gamma_k`. In the degenerate case
+$`k \le l`, the zero exponent makes the totalized quotient constant. -/
 theorem concaveOn_hessianQuotient (n k l : ℕ) :
     ConcaveOn ℝ (hessianCone n k) (hessianQuotient k l) := by
   by_cases hkl : k ≤ l

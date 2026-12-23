@@ -18,86 +18,96 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galerkin approximations of linear parabolic equations
 
-Let `ι : V →L[ℝ] H` map a real seminormed space into a real inner product space, as for a Gelfand
-triple `V ↪ H ↪ V*` (`ContinuousLinearMap.gelfandDual`), and consider the abstract linear parabolic
-equation
+Let $`\iota : V \to_{L[\mathbb{R}]} H`, a continuous $`\mathbb{R}`-linear map, map a real
+seminormed space into a real inner product space, as for a Gelfand triple
+$`V \hookrightarrow H \hookrightarrow V^*` ({name}`ContinuousLinearMap.gelfandDual`), and
+consider the abstract linear parabolic equation
 
-`u' + A(t) u = f`, `u(a) = u₀`
+$`u' + A(t) u = f`, $`u(a) = u_0`
 
-on `(a, b)`, where `A(t) : V →L[ℝ] V*` and `f(t) ∈ V*`.
+on $`(a, b)`, where $`A(t)` is a continuous $`\mathbb{R}`-linear map from $`V` to $`V^*` and
+$`f(t) \in V^*`.
 
-The **Galerkin method** solves this equation on an increasing sequence of finite-dimensional
-subspaces `V_m ⊆ V`, with `A(t)` and `f(t)` restricted to `V_m`, and passes to the limit. This file
-proves that each Galerkin approximation exists, in two settings. No symmetry or coercivity of `A`
-is needed for either.
+The *Galerkin method* solves this equation on an increasing sequence of finite-dimensional subspaces
+$`V_m \subseteq V`, with $`A(t)` and $`f(t)` restricted to $`V_m`, and passes to the limit. This
+file proves that each Galerkin approximation exists, in two settings. No symmetry or coercivity of
+$`A` is needed for either.
 
-### Autonomous operator, continuous forcing
+## Autonomous operator, continuous forcing
 
-For a bounded operator `A : V → V*`, a finite-dimensional real normed space `F` and a
-continuous linear map `e : F → V` whose composite with `ι` is injective, the Galerkin equation is
+For a bounded operator $`A : V \to V^*`, a finite-dimensional real normed space $`F` and a
+continuous linear map $`e : F \to V` whose composite with $`\iota` is injective, the Galerkin
+equation is
 
-`⟪ι(e c'(t)), ι(e v)⟫ + A(e c(t))(e v) = ℓ(t)(v)` for every `v : F`.
+$`\langle \iota(e(c'(t))), \iota(e(v)) \rangle + A(e(c(t)))(e(v)) = \ell(t)(v)` for every $`v : F`.
 
-For a continuous trial load `ℓ : ℝ → F*`, this equation has a unique global `C¹` solution for
-any initial coordinate vector. An ambient forcing `f : ℝ → V*` gives the special case
-`ℓ(t) = f(t) ∘ e`. Injectivity into the pivot space makes the finite-dimensional Gram operator
-`F → F*` invertible, so no inner product on the coordinate space is needed. The tested equation
-reduces to an affine equation for the trial velocity even in seminormed spaces, provided the Gram
-map is invertible. Mathlib’s `ContinuousLinearMap.bilinearComp` restricts the forms.
+For a continuous trial load $`\mathcal{l} : \mathbb{R} \to F^*`, this equation has a unique global
+$`C^1` solution for any initial coordinate vector. An ambient forcing $`f : \mathbb{R} \to V^*`
+gives the special case $`\mathcal{l}(t) = f(t) \circ e`. Injectivity into the pivot space makes the
+finite-dimensional Gram operator $`F \to F^*` invertible, so no inner product on the coordinate
+space is needed. The tested equation reduces to an affine equation for the trial velocity even in
+seminormed spaces, provided the Gram map is invertible. Mathlib’s
+{name}`ContinuousLinearMap.bilinearComp` restricts the forms.
 
 ### Measurable coefficients
 
-Here the time derivative `u'` is the weak derivative of `t ↦ ι.gelfandDual (ι (u t))` in `V*`, as
-in `TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`, and the equation is
-solvable when `V` is finite-dimensional and `ι` is injective
-(`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional`). Only measurability of
-`t ↦ A t v w`, essential boundedness of `‖A t‖` and integrability of `f` are assumed; continuity
-in time is not needed.
+Here the time derivative $`u'` is the weak derivative of
+$`t \mapsto \operatorname{gelfandDual}(\iota)(\iota(u(t)))` in $`V^*`, as in
+{name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`, and the equation is
+solvable when $`V` is finite-dimensional and $`\iota` is injective
+({forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional`). Only measurability
+of $`t \mapsto A t v w`, essential boundedness of $`\|A t\|` and integrability of $`f` are assumed;
+continuity in time is not needed.
 
-In finite dimension, `G = ι.gelfandDual ∘ ι : V → V*`, the Gram operator `v ↦ ⟪ι v, ι ·⟫`, is
-invertible, and the equation is the linear ordinary differential equation
-`x' = G⁻¹ (f(t) - A(t) x)` in `V`. Its coefficients are only measurable in time, so it is solved in
-Carathéodory's sense (`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`), and the integral
-equation it gives makes `G x` weakly differentiable with derivative `f - A x`.
+In finite dimension, $`G = \operatorname{gelfandDual}(\iota) \circ \iota : V \to V^*`, the Gram
+operator $`v \mapsto \langle \iota(v), \iota(\cdot) \rangle`, is invertible, and the equation is the
+linear ordinary differential equation $`x' = G^{-1} (f(t) - A(t) x)` in $`V`. Its coefficients are
+only measurable in time, so it is solved in Carathéodory's sense
+({name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`), and the integral equation it gives
+makes $`G(x)` weakly differentiable with derivative $`f - A x`.
 
-When `f ∈ L²(a, b; V*)` and `A(t)` satisfies Gårding's inequality, the solution is square
+When $`f \in L^2(a, b; V^*)` and $`A(t)` satisfies Gårding's inequality, the solution is square
 integrable with a square integrable derivative, so the energy estimate
-`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual` applies to it (in the
-`TauCeti` namespace,
-`exists_hasWeakLineDerivOn_gelfandDual_and_norm_sq_add_mul_integral_le_of_finiteDimensional`).
-For a Galerkin space, a finite-dimensional `W` with a linear isometry `S : W → V`, Gårding's
-inequality holds on `W` with the same constants and the forcing restricted to `W` has smaller norm.
-So the Galerkin approximation in `W` exists, lies in `L²(a, b; W)` with derivative in
-`L²(a, b; W*)`, and is bounded in terms of its initial value in `H` and of `∫ ‖f‖²`, with constants
-that do not depend on `W` (`TauCeti.exists_galerkinSolution_and_norm_sq_add_mul_integral_le`).
-These are the properties of the approximations that the error estimate and the convergence of
-the Galerkin method in `TauCeti.Analysis.PDE.Parabolic.Galerkin.Convergence` assume.
+{name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual` applies to it (in the
+TauCeti namespace,
+{forward (full := TauCeti.exists_hasWeakLineDerivOn_gelfandDual_and_norm_sq_add_mul_integral_le_of_finiteDimensional)}`exists_hasWeakLineDerivOn_gelfandDual_and_norm_sq_add_mul_integral_le_of_finiteDimensional`).
+For a Galerkin space, a finite-dimensional $`W` with a linear isometry $`S : W \to V`, Gårding's
+inequality holds on $`W` with the same constants and the forcing restricted to $`W` has smaller
+norm. So the Galerkin approximation in $`W` exists, lies in $`L^2(a, b; W)` with derivative in
+$`L^2(a, b; W^*)`, and is bounded in terms of its initial value in $`H` and of $`\int \|f\|^2`, with
+constants that do not depend on $`W`
+({forward}`TauCeti.exists_galerkinSolution_and_norm_sq_add_mul_integral_le`). These are the
+properties of the approximations that the error estimate and the convergence of the Galerkin method
+in {module -checked}`TauCeti.Analysis.PDE.Parabolic.Galerkin.Convergence` assume.
 
 ## Main declarations
 
-* `TauCeti.PDE.galerkin_equation_iff`: in the seminormed setting, an invertible Gram map
+* {forward}`TauCeti.PDE.galerkin_equation_iff`: in the seminormed setting, an invertible Gram map
   reduces the tested equation to an affine equation for the trial velocity.
-* `TauCeti.PDE.existsUnique_galerkinSolution_of_continuous_dual`: the autonomous Galerkin
-  equation with a continuous trial load has a unique global `C¹` solution.
-* `TauCeti.PDE.existsUnique_galerkinSolution`: the same well-posedness result for a continuous
-  ambient forcing restricted to the trial space.
-* `TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional`: the abstract linear
+* {forward}`TauCeti.PDE.existsUnique_galerkinSolution_of_continuous_dual`: the autonomous Galerkin
+  equation with a continuous trial load has a unique global $`C^1` solution.
+* {forward}`TauCeti.PDE.existsUnique_galerkinSolution`: the same well-posedness result for a
+  continuous ambient forcing restricted to the trial space.
+* {forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional`: the abstract linear
   parabolic equation with measurable coefficients is solvable on a finite-dimensional space.
-* `exists_hasWeakLineDerivOn_gelfandDual_and_norm_sq_add_mul_integral_le_of_finiteDimensional`,
-  in the `TauCeti` namespace: under Gårding's inequality and with `L²` forcing, the solution is
+* {forward (full := TauCeti.exists_hasWeakLineDerivOn_gelfandDual_and_norm_sq_add_mul_integral_le_of_finiteDimensional)}`exists_hasWeakLineDerivOn_gelfandDual_and_norm_sq_add_mul_integral_le_of_finiteDimensional`,
+  in the TauCeti namespace: under Gårding's inequality and with $`L^2` forcing, the solution is
   square integrable with a square integrable derivative and satisfies the energy estimate.
-* `TauCeti.exists_galerkinSolution_and_norm_sq_add_mul_integral_le`: Galerkin approximations in a
-  finite-dimensional subspace exist, are square integrable with square integrable derivatives, and
-  satisfy the energy estimate uniformly in the subspace.
+* {forward}`TauCeti.exists_galerkinSolution_and_norm_sq_add_mul_integral_le`: Galerkin
+  approximations in a finite-dimensional subspace exist, are square integrable with square
+  integrable derivatives, and satisfy the energy estimate uniformly in the subspace.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2, Theorem 1.
-* E. Zeidler, *Nonlinear Functional Analysis and its Applications II/A*, Chapter 23.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2, Theorem 1.
+* E. Zeidler, _Nonlinear Functional Analysis and its Applications II/A_, Chapter 23.
 -/
 
 public section
@@ -115,8 +125,8 @@ section Seminormed
 variable [SeminormedAddCommGroup H] [InnerProductSpace ℝ H]
   [SeminormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Inverting the Gram map turns the tested equation with ambient state `z` and trial load
-`ℓ` into an affine equation for the trial velocity `d`. -/
+/-- Inverting the Gram map turns the tested equation with ambient state {lean}`z` and trial load
+{lean}`ℓ` into an affine equation for the trial velocity {lean}`d`. -/
 theorem galerkin_equation_iff (ι : V →L[ℝ] H) (A : V →L[ℝ] StrongDual ℝ V)
     (e : F →L[ℝ] V) (hQ : ((ι.comp e).gelfandDual.comp (ι.comp e)).IsInvertible)
     (z : V) (d : F) (ℓ : StrongDual ℝ F) :
@@ -148,7 +158,7 @@ variable [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 /-- A continuous trial load and an injective pivot on a finite-dimensional trial space
-give a unique global `C¹` Galerkin solution with prescribed value at `t₀`. -/
+give a unique global $`C^1` Galerkin solution with prescribed value at {lean}`t₀`. -/
 theorem existsUnique_galerkinSolution_of_continuous_dual (ι : V →L[ℝ] H)
     (A : V →L[ℝ] StrongDual ℝ V) (e : F →L[ℝ] V)
     (he : Function.Injective (ι.comp e)) {ℓ : ℝ → StrongDual ℝ F}
@@ -175,10 +185,10 @@ theorem existsUnique_galerkinSolution_of_continuous_dual (ι : V →L[ℝ] H)
   rw [← (hEq (d t) (deriv d t) t).1 (hd.2.2 t)]
   exact (hd.2.1.differentiable one_ne_zero t).hasDerivAt
 
-/-- **Existence and uniqueness of Galerkin approximations.** For a bounded autonomous energy
+/-- *Existence and uniqueness of Galerkin approximations.* For a bounded autonomous energy
 operator, continuous forcing and a finite-dimensional trial map injective into the pivot space,
-the projected parabolic equation has a unique global `C¹` solution with prescribed value at
-any time `t₀`. The coordinate space needs only a norm, with no chosen inner product. -/
+the projected parabolic equation has a unique global $`C^1` solution with prescribed value at
+any time {lean}`t₀`. The coordinate space needs only a norm, with no chosen inner product. -/
 theorem existsUnique_galerkinSolution (ι : V →L[ℝ] H) (A : V →L[ℝ] StrongDual ℝ V)
     (e : F →L[ℝ] V) (he : Function.Injective (ι.comp e)) {f : ℝ → StrongDual ℝ V}
     (hf : Continuous f) (x : F) (t₀ : ℝ) :
@@ -201,12 +211,12 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H}
   {A : ℝ → V →L[ℝ] StrongDual ℝ V} {f : ℝ → StrongDual ℝ V} {a b K : ℝ}
 
-/-- **Galerkin approximations exist.** Let `V` be finite-dimensional and `ι : V →L[ℝ] H` injective.
-Let `t ↦ A t v w` be almost everywhere strongly measurable on `(a, b)` for all `v, w`, with
-`‖A t‖ ≤ K` almost everywhere there, and let `f` be integrable on `(a, b)`. Then for every
-`u₀ : V` there is `u`, continuous on `[a, b]` with `u a = u₀`, such that
-`t ↦ ι.gelfandDual (ι (u t))` has weak derivative `f - A u` on `(a, b)`: `u` solves
-`u' + A(t) u = f`, `u(a) = u₀`. -/
+/-- *Galerkin approximations exist.* Let {lean}`V` be finite-dimensional and {lean}`ι : V →L[ℝ] H`
+injective. Let $`t \mapsto A t v w` be almost everywhere strongly measurable on $`(a, b)` for all
+$`v, w`, with $`\|A t\| \le K` almost everywhere there, and let {lean}`f` be integrable on
+$`(a, b)`. Then for every $`u_0 : V` there is $`u`, continuous on $`[a, b]` with $`u a = u_0`, such
+that $`t \mapsto \operatorname{gelfandDual}(\iota)(\iota(u(t)))` has weak derivative $`f - A u` on
+$`(a, b)`: $`u` solves $`u' + A(t) u = f`, $`u(a) = u_0`. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional (hι : Injective ι)
     (hA : ∀ v w, AEStronglyMeasurable (fun t ↦ A t v w) (volume.restrict (Ioo a b)))
     (hK : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ K) (hf : IntegrableOn f (Ioo a b)) (u₀ : V) :
@@ -256,17 +266,18 @@ theorem exists_hasWeakLineDerivOn_gelfandDual_of_finiteDimensional (hι : Inject
       simp [M, F, Ginv, sub_eq_neg_add]
     rw [hval, hG.self_apply_inverse]
 
-/-- **Galerkin approximations exist, are square integrable and satisfy the energy estimate.** Let
-`V` be finite-dimensional and `ι : V →L[ℝ] H` injective. Let `t ↦ A t v w` be almost everywhere
-strongly measurable on `(a, b)` for all `v, w`, with `‖A t‖ ≤ K` and Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v`, `α > 0`, `β ≥ 0`, almost everywhere there, and let
-`f ∈ L²(a, b; V*)`. Then for every `u₀ : V` there is `u`, continuous on `[a, b]` with `u a = u₀`,
-such that `u ∈ L²(a, b; V)` and `t ↦ ι.gelfandDual (ι (u t))` has weak derivative
-`u' = f - A u ∈ L²(a, b; V*)` on `(a, b)`, and for every `t ∈ [a, b]`
+/-- *Galerkin approximations exist, are square integrable and satisfy the energy estimate.* Let
+{lean}`V` be finite-dimensional and {lean}`ι : V →L[ℝ] H` injective. Let $`t \mapsto A t v w` be
+almost everywhere strongly measurable on $`(a, b)` for all $`v, w`, with $`\|A t\| \le K` and
+Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)`, $`\alpha > 0`,
+$`\beta \ge 0`, almost everywhere there, and let $`f \in L^2(a, b; V^*)`. Then for every $`u_0 : V`
+there is $`u`, continuous on $`[a, b]` with $`u a = u_0`, such that $`u \in L^2(a, b; V)` and
+$`t \mapsto \operatorname{gelfandDual}(\iota)(\iota(u(t)))` has weak derivative
+$`u' = f - A u \in L^2(a, b; V^*)` on $`(a, b)`, and for every $`t \in [a, b]`
 
-`‖ι (u t)‖² + α ∫ₐᵗ ‖u‖² ≤ exp (2 β (t - a)) (‖ι u₀‖² + α⁻¹ ∫ₐᵗ ‖f‖²)`.
+$`\|\iota(u(t))\|^2 + \alpha \int_a^t \|u\|^2 \le \exp(2 \beta (t - a)) \left(\|\iota(u_0)\|^2 + \alpha^{-1} \int_a^t \|f\|^2\right)`.
 
-The constants in the estimate do not involve `K` or the dimension of `V`. -/
+The constants in the estimate do not involve {lean}`K` or the dimension of {lean}`V`. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_and_norm_sq_add_mul_integral_le_of_finiteDimensional
     {α β : ℝ} (hι : Injective ι)
     (hA : ∀ v w, AEStronglyMeasurable (fun t ↦ A t v w) (volume.restrict (Ioo a b)))
@@ -309,26 +320,29 @@ variable {V W H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H}
   {A : ℝ → V →L[ℝ] StrongDual ℝ V} {f : ℝ → StrongDual ℝ V} {a b K α β : ℝ}
 
-/-- **Galerkin approximations in a finite-dimensional subspace.** Let `ι : V →L[ℝ] H` define a
-Gelfand triple, let `t ↦ A t v w` be almost everywhere strongly measurable on `(a, b)` for all
-`v, w`, with `‖A t‖ ≤ K` and Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v`, `α > 0`, `β ≥ 0`,
-almost everywhere there, and let `f ∈ L²(a, b; V*)`. Let `S : W →ₗᵢ[ℝ] V` be a linear isometry from
-a finite-dimensional space with `ι ∘ S` injective. Then for every `x : W` there are
-`u_W ∈ L²(a, b; W)`, continuous on `[a, b]` with `u_W a = x`, and `u_W' ∈ L²(a, b; W*)` such that
-`t ↦ (ι ∘ S).gelfandDual (ι (S (u_W t)))` has weak derivative `u_W'` on `(a, b)` and
+/-- *Galerkin approximations in a finite-dimensional subspace.* Let {lean}`ι : V →L[ℝ] H` define a
+Gelfand triple, let $`t \mapsto A t v w` be almost everywhere strongly measurable on $`(a, b)` for
+all $`v, w`, with $`\|A t\| \le K` and Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)`, $`\alpha > 0`, $`\beta \ge 0`, almost
+everywhere there, and let $`f \in L^2(a, b; V^*)`. Let {lean}`S : W →ₗᵢ[ℝ] V` be a linear isometry
+from a finite-dimensional space with $`\iota \circ S` injective. Then for every $`x : W` there are
+$`u_W \in L^2(a, b; W)`, continuous on $`[a, b]` with $`u_W a = x`, and $`u_W' \in L^2(a, b; W^*)`
+such that $`t \mapsto \operatorname{gelfandDual}(\iota \circ S)(\iota(S(u_W(t))))` has weak
+derivative $`u_W'` on $`(a, b)` and
 
-`u_W'(t)(k) + A(t) (S u_W(t)) (S k) = f(t) (S k)` for every `t` and every `k ∈ W`:
+$`u_W'(t)(k) + A(t) (S u_W(t)) (S k) = f(t) (S k)` for every $`t` and every $`k \in W`:
 
-`u_W` is a Galerkin approximation of `u' + A(t) u = f` in `W` with initial value `x`. For every
-`t ∈ [a, b]` it satisfies the energy estimate
+$`u_W` is a Galerkin approximation of $`u' + A(t) u = f` in {lean}`W` with initial value {lean}`x`.
+For every $`t \in [a, b]` it satisfies the energy estimate
 
-`‖ι (S (u_W t))‖² + α ∫ₐᵗ ‖u_W‖² ≤ exp (2 β (t - a)) (‖ι (S x)‖² + α⁻¹ ∫ₐᵗ ‖f‖²)`,
+$`\|\iota(S(u_W(t)))\|^2 + \alpha \int_a^t \|u_W\|^2 \le \exp(2 \beta (t - a)) \left(\|\iota(S(x))\|^2 + \alpha^{-1} \int_a^t \|f\|^2\right)`,
 
-whose constants do not depend on `W`. With the continuous representative `ι ∘ S ∘ u_W`, these are
-the hypotheses on `u_W` of the error estimate
-`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin` and of the convergence
-theorem
-`TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin`. -/
+whose constants do not depend on {lean}`W`. With the continuous representative
+$`\iota \circ S \circ u_W`, these are the hypotheses on $`u_W` of the error estimate
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Galerkin.Convergence")}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_galerkin`
+and of the convergence theorem
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Galerkin.Convergence")}`TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin`.
+-/
 theorem exists_galerkinSolution_and_norm_sq_add_mul_integral_le (S : W →ₗᵢ[ℝ] V)
     (hι : Injective (ι ∘ S))
     (hA : ∀ v w, AEStronglyMeasurable (fun t ↦ A t v w) (volume.restrict (Ioo a b)))

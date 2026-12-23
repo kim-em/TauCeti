@@ -9,36 +9,40 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.PDE.FundamentalSolution.Sobolev
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Newtonian potential of `Lᵖ` data lies in `W^{2,p}_loc`
+# The Newtonian potential of $`L^p` data lies in $`W^{2,p}_{\mathrm{loc}}`
 
-Let `n = 1` or `n ≥ 3`, let `Gₙ = TauCeti.newtonianKernel n` be the Newtonian kernel of `ℝⁿ`, let
-`1 < p < ∞` and let `f ∈ Lᵖ(ℝⁿ)` have compact support. This file proves that the Newtonian
-potential `Gₙ ⋆ f` has second weak derivatives in `Lᵖ` on every bounded open set `U`: it is the
-value of an element `w` of `W^{2,p}(U)`, and `w` solves Poisson's equation `-Δw = f` strongly, the
-trace of its weak Hessian being `-f` almost everywhere in `U`
-(`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution`). This is the regularity half
-of the constant-coefficient Calderón–Zygmund theory of the Laplacian. The first derivatives need
-no singular integrals: for every `1 ≤ p`, including `p = 1`, `Gₙ ⋆ f` lies in `W^{1,p}(U)` with
-weak gradient `DGₙ ⋆ f`
-(`TauCeti.exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution`).
+Let $`n = 1` or $`n \ge 3`, let $`G_n`, given by {name}`TauCeti.newtonianKernel` at $`n`, be the
+Newtonian kernel of $`\mathbb{R}^n`, let $`1 < p < \infty` and let $`f \in L^p(\mathbb{R}^n)` have
+compact support. This file proves that the Newtonian potential $`G_n \star f` has second weak
+derivatives in $`L^p` on every bounded open set $`U`: it is the value of an element $`w` of
+$`W^{2,p}(U)`, and $`w` solves Poisson's equation $`-\Delta w = f` strongly, the trace of its weak
+Hessian being $`-f` almost everywhere in $`U`
+({forward}`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution`). This is the regularity
+half of the constant-coefficient Calderón–Zygmund theory of the Laplacian. The first derivatives
+need no singular integrals: for every $`1 \le p`, including $`p = 1`, $`G_n \star f` lies in
+$`W^{1,p}(U)` with weak gradient $`DG_n \star f`
+({forward}`TauCeti.exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution`).
 
-This is the case `K = Gₙ` of `TauCeti.exists_wkp_two_value_ae_eq_convolution`, which applies to
-every locally integrable fundamental solution of `-Δ` with a locally integrable weak derivative.
-The kernel `Gₙ` and its derivative are locally integrable
-(`TauCeti.locallyIntegrable_newtonianKernel`, `TauCeti.locallyIntegrable_fderiv_newtonianKernel`),
-integration by parts against it holds across the pole
-(`TauCeti.integral_fderiv_mul_newtonianKernel_sub`), and `-ΔGₙ = δ`
-(`TauCeti.integral_laplacian_mul_newtonianKernel_sub`). The planar counterpart, with the
-logarithmic kernel on `ℂ`, is
-`TauCeti.exists_wkp_two_value_ae_eq_planarNewtonianKernel_convolution`.
+This is the case $`K = G_n` of {name}`TauCeti.exists_wkp_two_value_ae_eq_convolution`, which applies
+to every locally integrable fundamental solution of $`-\Delta` with a locally integrable weak
+derivative. The kernel $`G_n` and its derivative are locally integrable
+({name}`TauCeti.locallyIntegrable_newtonianKernel`,
+{name}`TauCeti.locallyIntegrable_fderiv_newtonianKernel`), integration by parts against it holds
+across the pole ({name}`TauCeti.integral_fderiv_mul_newtonianKernel_sub`), and
+$`-\Delta G_n = \delta` ({name}`TauCeti.integral_laplacian_mul_newtonianKernel_sub`). The planar
+counterpart, with the logarithmic kernel on $`\mathbb{C}`, is
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Sobolev")}`TauCeti.exists_wkp_two_value_ae_eq_planarNewtonianKernel_convolution`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.3.
 -/
 
@@ -53,11 +57,12 @@ open scoped Convolution
 
 variable {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ}
 
-/-- **The Newtonian potential of `Lᵖ` data lies in `W^{1,p}_loc`.** Let `1 ≤ p` and let
-`f ∈ Lᵖ(ℝⁿ)` have compact support. On every bounded open set `U`, the Newtonian potential
-`Gₙ ⋆ f` is the value of an element `u` of `W^{1,p}(U)` whose weak gradient is the potential
-`DGₙ ⋆ f` of the derivative of the kernel. Unlike the `W^{2,p}` regularity
-`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution`, this holds also at `p = 1`. -/
+/-- *The Newtonian potential of $`L^p` data lies in $`W^{1,p}_{\mathrm{loc}}`.* Let $`1 \le p` and
+let $`f \in L^p(\mathbb{R}^n)` have compact support. On every bounded open set {lean}`U`, the
+Newtonian potential $`G_n \star f` is the value of an element $`u` of $`W^{1,p}(U)` whose weak
+gradient is the potential $`DG_n \star f` of the derivative of the kernel. Unlike the $`W^{2,p}`
+regularity {forward}`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution`, this holds
+also at $`p = 1`. -/
 theorem exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution {p : ENNReal} [Fact (1 ≤ p)]
     (hf : MemLp f p) (hfc : HasCompactSupport f) {U : Opens (EuclideanSpace ℝ (Fin n))}
     (hU : Bornology.IsBounded (U : Set (EuclideanSpace ℝ (Fin n)))) :
@@ -69,11 +74,11 @@ theorem exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution {p : ENNReal
     (fun _ hg hgc v t ↦ integral_fderiv_mul_newtonianKernel_sub (hg.of_le (by simp)) hgc v t)
     hf hfc hU
 
-/-- **The Newtonian potential of `Lᵖ` data lies in `W^{2,p}_loc`.** Let `n = 1` or `n ≥ 3`, let
-`1 < p < ∞`, and let `f ∈ Lᵖ(ℝⁿ)` have compact support. On every bounded open set `U`, the
-Newtonian potential `Gₙ ⋆ f` is the value of an element `w` of `W^{2,p}(U)`, and `w` solves
-Poisson's equation `-Δw = f` strongly: the trace of its weak Hessian is `-f` almost everywhere in
-`U`. -/
+/-- *The Newtonian potential of $`L^p` data lies in $`W^{2,p}_{\mathrm{loc}}`.* Let $`n = 1` or
+$`n \ge 3`, let $`1 < p < \infty`, and let $`f \in L^p(\mathbb{R}^n)` have compact support. On every
+bounded open set {lean}`U`, the Newtonian potential $`G_n \star f` is the value of an element $`w`
+of $`W^{2,p}(U)`, and $`w` solves Poisson's equation $`-\Delta w = f` strongly: the trace of its
+weak Hessian is $`-f` almost everywhere in {lean}`U`. -/
 theorem exists_wkp_two_value_ae_eq_newtonianKernel_convolution (hn : n ≠ 2) (hn0 : n ≠ 0)
     {p : ENNReal} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (hf : MemLp f p)
     (hfc : HasCompactSupport f) {U : Opens (EuclideanSpace ℝ (Fin n))}

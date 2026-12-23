@@ -8,43 +8,51 @@ module
 public import TauCeti.Analysis.PDE.ClassicalSolution
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Potential
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet problem on a ball via the Newtonian potential
 
-Let `B = B(z, R) ⊆ ℝⁿ` be a ball in any dimension `n ≥ 1`. If `v` is a classical solution of
-`-Δv = f` in `B`, of class `C²` in `B` and continuous on its closure, and `h` is harmonic in `B`,
-continuous on its closure and equal to `v` on the sphere, then `v - h` is the classical solution
-of `-Δu = f` in `B`, `u = 0` on `∂B`. This file shows that `v - h` is the weak solution: the
-unique `u ∈ H¹₀(B)` with `∫_B ∇v · ∇u = ∫_B f v` for every `v ∈ H¹₀(B)`
-(`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`) agrees almost
-everywhere with `v - h`. The comparison rests on
-`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_of_contDiffOn`: a function of class `C²` inside
-a bounded domain, continuous up to the boundary and vanishing there, is the weak solution of the
-Dirichlet problem for its own Laplacian.
+Let $`B = B(z, R) \subseteq \mathbb{R}^n` be a ball in any dimension $`n \ge 1`. If $`v` is a
+classical solution of $`-\Delta v = f` in $`B`, of class $`C^2` in $`B` and continuous on its
+closure, and $`h` is harmonic in $`B`, continuous on its closure and equal to $`v` on the sphere,
+then $`v - h` is the classical solution of $`-\Delta u = f` in $`B`, $`u = 0` on $`\partial B`. This
+file shows that $`v - h` is the weak solution: the unique $`u \in H^1_0(B)` with
+$`\int_B \nabla v \cdot \nabla u = \int_B f v` for every $`v \in H^1_0(B)`
+({name}`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`) agrees almost
+everywhere with $`v - h`. The comparison rests on
+{name}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_of_contDiffOn`: a function of class $`C^2`
+inside a bounded domain, continuous up to the boundary and vanishing there, is the weak solution of
+the Dirichlet problem for its own Laplacian.
 
-The main special case is `n = 1` or `n ≥ 3` and `f` of class `C²` with compact support, with
-`v = Gₙ ⋆ f` the Newtonian potential: the weak solution is `Gₙ ⋆ f - h` for the harmonic function
-`h` on `B` with boundary values `Gₙ ⋆ f` on the sphere. Such an `h` exists, given by the Poisson
-integral (`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`). So the
-variational solution produced by Lax--Milgram, the Newtonian potential, and the Poisson integral
-describe the same function. In dimension `2` the general comparison applies to the logarithmic
-potential instead.
+The main special case is $`n = 1` or $`n \ge 3` and $`f` of class $`C^2` with compact support, with
+$`v = G_n \star f` the Newtonian potential: the weak solution is $`G_n \star f - h` for the harmonic
+function $`h` on $`B` with boundary values $`G_n \star f` on the sphere. Such an $`h` exists, given
+by the Poisson integral
+({name}`TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`). So the variational
+solution produced by Lax--Milgram, the Newtonian potential, and the Poisson integral describe the
+same function. In dimension $`2` the general comparison applies to the logarithmic potential
+instead.
 
 ## Main declarations
 
-* `TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_sub_of_laplacian_eq_neg`: the weak solution on
-  a ball is `v - h` for every classical solution `v` of `-Δv = f` in the ball and every harmonic
-  `h` with the boundary values of `v`; this is the form used for kernels other than `Gₙ`.
-* `TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_newtonianKernel_convolution_sub`: the weak
-  solution on a ball is `Gₙ ⋆ f - h` for every harmonic `h` with boundary values `Gₙ ⋆ f`.
-* `TauCeti.PDE.IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq`: such an `h` exists.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_sub_of_laplacian_eq_neg`: the weak
+  solution on a ball is $`v - h` for every classical solution $`v` of $`-\Delta v = f` in the ball
+  and every harmonic $`h` with the boundary values of $`v`; this is the form used for kernels other
+  than $`G_n`.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_newtonianKernel_convolution_sub`: the
+  weak solution on a ball is $`G_n \star f - h` for every harmonic $`h` with boundary values
+  $`G_n \star f`.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq`: such an $`h`
+  exists.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.1 (the Newtonian potential), Section
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.1 (the Newtonian potential), Section
   2.2.4 (Green's function) and Section 6.2 (weak solutions).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.5 and Theorem 8.3.
 -/
 
@@ -62,11 +70,12 @@ variable {n : ℕ} {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {z : Euclidean
   {g : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))}
   {u : W1p0 volume Omega 2}
 
-/-- **The weak solution of Poisson's equation on a ball is a corrected classical solution.** Let
-`v` be of class `C²` on the ball `B = B(z, R)` and continuous on its closure, with `-Δv = f` in `B`,
-and let `h` be harmonic on `B`, continuous on its closure and equal to `v` on the sphere. If
-`u ∈ H¹₀(B)` is the weak solution of `-Δu = f` in `B`, `u = 0` on `∂B`, then `u = v - h` almost
-everywhere on `B`. The function `v` is typically a Newtonian potential of `f`. -/
+/-- *The weak solution of Poisson's equation on a ball is a corrected classical solution.* Let
+{lean}`v` be of class $`C^2` on the ball $`B = B(z, R)` and continuous on its closure, with
+$`-\Delta v = f` in $`B`, and let {lean}`h` be harmonic on $`B`, continuous on its closure and equal
+to {lean}`v` on the sphere. If $`u \in H^1_0(B)` is the weak solution of $`-\Delta u = f` in $`B`,
+$`u = 0` on $`\partial B`, then $`u = v - h` almost everywhere on $`B`. The function {lean}`v` is
+typically a Newtonian potential of {lean}`f`. -/
 theorem IsWeakSolutionDirichlet.value_ae_eq_sub_of_laplacian_eq_neg
     {v h : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} (hv : ContDiffOn ℝ 2 v (ball z R))
     (hvc : ContinuousOn v (closedBall z R)) (hΔ : ∀ x ∈ ball z R, Δ v x = -f x)
@@ -96,11 +105,12 @@ theorem IsWeakSolutionDirichlet.value_ae_eq_sub_of_laplacian_eq_neg
   · filter_upwards [hg, ae_restrict_mem Omega.isOpen.measurableSet] with x hx hxΩ
     rw [hx, Pi.neg_apply, hΔ' x (hΩ ▸ hxΩ), neg_neg]
 
-/-- **The weak solution of Poisson's equation on a ball is the corrected Newtonian potential.**
-Let `n ≠ 1`, so that the dimension `n + 1` is `1` or at least `3`, let `f` be of class `C²` with
-compact support on `ℝ^{n+1}`, and let `h` be harmonic on the ball `B(z, R)`, continuous on its
-closure and equal to the Newtonian potential `G ⋆ f` on the sphere. If `u ∈ H¹₀(B)` is the weak
-solution of `-Δu = f` in `B`, `u = 0` on `∂B`, then `u = G ⋆ f - h` almost everywhere on `B`. -/
+/-- *The weak solution of Poisson's equation on a ball is the corrected Newtonian potential.* Let
+$`n \ne 1`, so that the dimension $`n + 1` is $`1` or at least $`3`, let {lean}`f` be of class
+$`C^2` with compact support on $`\mathbb{R}^{n+1}`, and let {lean}`h` be harmonic on the ball
+$`B(z, R)`, continuous on its closure and equal to the Newtonian potential $`G \star f` on the
+sphere. If $`u \in H^1_0(B)` is the weak solution of $`-\Delta u = f` in $`B`, $`u = 0` on
+$`\partial B`, then $`u = G \star f - h` almost everywhere on $`B`. -/
 theorem IsWeakSolutionDirichlet.value_ae_eq_newtonianKernel_convolution_sub (hn : n ≠ 1)
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) {h : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     (hh : HarmonicOnNhd h (ball z R)) (hhc : ContinuousOn h (closedBall z R))
@@ -116,12 +126,12 @@ theorem IsWeakSolutionDirichlet.value_ae_eq_newtonianKernel_convolution_sub (hn 
     (fun x _ => congrFun (laplacian_newtonianKernel_convolution (by omega) (by omega) hf hc) x)
     hh hhc hhG hΩ hg
 
-/-- **The Dirichlet problem for Poisson's equation on a ball.** Let `n ≠ 1`, so that the dimension
-`n + 1` is `1` or at least `3`, and let `f` be of class `C²` with compact support on `ℝ^{n+1}`.
-The weak solution `u ∈ H¹₀(B)` of `-Δu = f` in the ball `B = B(z, R)`, `u = 0` on `∂B`, is the
-Newtonian potential corrected by a harmonic function: there is `h`, harmonic on `B`, continuous
-on its closure and equal to `G ⋆ f` on the sphere, with
-`u = G ⋆ f - h` almost everywhere on `B`. -/
+/-- *The Dirichlet problem for Poisson's equation on a ball.* Let $`n \ne 1`, so that the dimension
+$`n + 1` is $`1` or at least $`3`, and let {lean}`f` be of class $`C^2` with compact support on
+$`\mathbb{R}^{n+1}`. The weak solution $`u \in H^1_0(B)` of $`-\Delta u = f` in the ball
+$`B = B(z, R)`, $`u = 0` on $`\partial B`, is the Newtonian potential corrected by a harmonic
+function: there is $`h`, harmonic on $`B`, continuous on its closure and equal to $`G \star f` on
+the sphere, with $`u = G \star f - h` almost everywhere on $`B`. -/
 theorem IsWeakSolutionDirichlet.exists_harmonicOnNhd_value_ae_eq (hn : n ≠ 1)
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f)
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball z R)

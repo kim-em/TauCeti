@@ -22,67 +22,80 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.PDE.HeatKernel.Derivatives
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat flow of frequency-localized functions
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the heat semigroup
-`e^{tΔ}` is the Fourier multiplier with symbol `exp(-4π² t ‖ξ‖²)`. On a function whose Fourier
-transform lives in the annulus `ν r ≤ ‖ξ‖ ≤ ν R`, `r > 0`, this symbol is at most
-`exp(-4π² r² ν² t)`, and the heat flow decays exponentially in `ν² t` in every `Lᵖ` norm:
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the heat semigroup
+$`e^{t\Delta}` is the Fourier multiplier with symbol $`\exp(-4\pi^2 t \|\xi\|^2)`. On a function
+whose Fourier transform lives in the annulus $`\nu r \le \|\xi\| \le \nu R`, $`r > 0`, this symbol
+is at most $`\exp(-4\pi^2 r^2 \nu^2 t)`, and the heat flow decays exponentially in $`\nu^2 t` in
+every $`L^p` norm:
 
-`‖e^{tΔ} f‖_p ≤ C exp(-π² r² ν² t / 4) ‖f‖_p`,
+$`\|e^{t\Delta} f\|_p \le C \exp(-\pi^2 r^2 \nu^2 t / 4) \|f\|_p`,
 
-with `C` depending only on `r`, `R` and `E`. This is the heat estimate for the dyadic blocks of
-the Littlewood–Paley decomposition: for `j ≥ 1` the block `Δⱼ f` has frequencies of size `2^j`,
-so `‖e^{tΔ} Δⱼ f‖_p ≤ C exp(-c 4^j t) ‖Δⱼ f‖_p`. It is how the heat semigroup gains regularity
-on Besov and Hölder–Zygmund spaces, `‖e^{tΔ} f‖_{𝒞^{s + 2σ}} ≤ C t^{-σ} ‖f‖_{𝒞^s}` for
-`σ ≥ 0` and `0 < t ≤ 1`.
+with $`C` depending only on $`r`, $`R` and $`E`. This is the heat estimate for the dyadic blocks of
+the Littlewood–Paley decomposition: for $`j \ge 1` the block $`\Delta_j f` has frequencies of size
+$`2^j`, so $`\|e^{t\Delta} \Delta_j f\|_p \le C \exp(-c 4^j t) \|\Delta_j f\|_p`. It is how the heat
+semigroup gains regularity on Besov and Hölder–Zygmund spaces,
+$`\|e^{t\Delta} f\|_{\mathcal{C}^{s + 2\sigma}} \le C t^{-\sigma} \|f\|_{\mathcal{C}^s}` for
+$`\sigma \ge 0` and $`0 < t \le 1`.
 
-The proof writes `e^{tΔ} f` as the convolution of `f` with the kernel `𝓕⁻ σ`, where
-`σ ξ = χ (ν⁻¹ ξ) exp(-4π² t ‖ξ‖²)` and `χ` is a smooth cutoff equal to `1` on the annulus
-`r ≤ ‖ξ‖ ≤ R` and vanishing near the origin. The derivatives of `σ` of every order are
-`O(ν^{-k} exp(-π² r² ν² t / 4))`: on the support of `χ (ν⁻¹ ·)`, each derivative of the Gaussian
-costs a factor `√t (1 + √t ‖ξ‖)`, which the remaining Gaussian factor absorbs. The weighted
-Plancherel bound for kernels of band-limited symbols then gives
-`∫ ‖𝓕⁻ σ‖ ≤ C exp(-π² r² ν² t / 4)`, and Young's inequality finishes the estimate.
+The proof writes $`e^{t\Delta} f` as the convolution of $`f` with the kernel
+$`\mathcal{F}^- \sigma`, where $`\sigma(\xi) = \chi(\nu^{-1} \xi) \exp(-4\pi^2 t \|\xi\|^2)` and
+$`\chi` is a smooth cutoff equal to $`1` on the annulus $`r \le \|\xi\| \le R` and vanishing near
+the origin. The derivatives of $`\sigma` of every order are
+$`O(\nu^{-k} \exp(-\pi^2 r^2 \nu^2 t / 4))`: on the support of $`\chi (\nu^{-1} \cdot)`, each
+derivative of the Gaussian costs a factor $`\sqrt{t} (1 + \sqrt{t} \|\xi\|)`, which the remaining
+Gaussian factor absorbs. The weighted Plancherel bound for kernels of band-limited symbols then
+gives $`\int \|\mathcal{F}^- \sigma\| \le C \exp(-\pi^2 r^2 \nu^2 t / 4)`, and Young's inequality
+finishes the estimate.
 
-On a function whose Fourier transform lives in a ball, the heat flow instead tends to the
-identity as `t → 0`, uniformly over all such functions and in every `Lᵖ` norm, `p = ∞` included:
-`‖e^{tΔ} f - f‖_p ≤ c(t) ‖f‖_p` with `c(t) → 0`. There `e^{tΔ} - 1` is the multiplier by the
-Schwartz symbol `χ (exp(-4π² t ‖ξ‖²) - 1)`, for a cutoff `χ` equal to `1` near the ball, and its
-kernel is `e^{tΔ} κ - κ` with `κ = 𝓕⁻ χ`, which tends to `0` in `L¹` by the strong continuity of
-the heat semigroup on `L¹`. This is the strong continuity of the heat semigroup on each
-Littlewood–Paley block, from which it follows on the Besov spaces `B^s_{p,q}`, `q < ∞`.
+On a function whose Fourier transform lives in a ball, the heat flow instead tends to the identity
+as $`t \to 0`, uniformly over all such functions and in every $`L^p` norm, $`p = \infty` included:
+$`\|e^{t\Delta} f - f\|_p \le c(t) \|f\|_p` with $`c(t) \to 0`. There $`e^{t\Delta} - 1` is the
+multiplier by the Schwartz symbol $`\chi (\exp(-4\pi^2 t \|\xi\|^2) - 1)`, for a cutoff $`\chi`
+equal to $`1` near the ball, and its kernel is $`e^{t\Delta} \kappa - \kappa` with
+$`\kappa = \mathcal{F}^- \chi`, which tends to $`0` in $`L^1` by the strong continuity of the heat
+semigroup on $`L^1`. This is the strong continuity of the heat semigroup on each Littlewood–Paley
+block, from which it follows on the Besov spaces $`B^s_{p,q}`, $`q < \infty`.
 
 ## Main declarations
 
-* `TauCeti.cutoffHeatSymbol`: the frequency-localized heat multiplier `χ (ν⁻¹ ξ) exp(-4π² t ‖ξ‖²)`
-  as a Schwartz function.
-* `TauCeti.exists_integral_norm_fourierInv_mul_exp_le`: the `L¹` norm of the kernel of the
-  frequency-localized heat multiplier `χ (ν⁻¹ ξ) exp(-4π² t ‖ξ‖²)` is
-  `O(exp(-π² r² ν² t))` when `χ` vanishes on the ball of radius `r`.
-* `TauCeti.exists_norm_heatSemigroup_toLp_le_of_support_fourier_subset`: the heat semigroup on
-  a Schwartz function with Fourier transform in the annulus `ν r ≤ ‖ξ‖ ≤ ν R` decays like
-  `exp(-π² r² ν² t / 4)` in `Lᵖ`.
-* `TauCeti.exists_norm_heatSemigroup_toLp_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_le`:
-  the heat estimate for the Littlewood–Paley blocks `Δⱼ`, `j ≥ 1`.
-* `TauCeti.exists_heatSemigroup_littlewoodPaleyBlock_succ_eq_and_norm_le`: the same estimate for
-  the heat semigroup on tempered distributions (`TemperedDistribution.heatSemigroup`), applied to
-  a block `Δⱼ u`, `j ≥ 1`, of a tempered distribution that is an `Lᵖ` function, for every
-  `1 ≤ p ≤ ∞`, including `p = ∞`.
-* `TauCeti.exists_heatSemigroup_homogeneousLittlewoodPaleyBlock_eq_and_norm_le`: the same
-  estimate `‖e^{tΔ} Pⱼ u‖_p ≤ C exp(-c 4^j t) ‖Pⱼ u‖_p` for every homogeneous block `Pⱼ`,
-  `j ∈ ℤ`, with constants independent of `j`.
-* `TemperedDistribution.littlewoodPaleyBlock_heatSemigroup_comm`: `Δⱼ e^{tΔ} = e^{tΔ} Δⱼ`.
-* `TauCeti.exists_heatSemigroup_sub_eq_and_norm_le_of_isVanishingOn_fourier`: the heat flow of a
-  function band-limited to a ball tends to the function in `Lᵖ`, `1 ≤ p ≤ ∞`, uniformly.
-* `TemperedDistribution.exists_littlewoodPaleyBlock_heatSemigroup_eq_and_norm_le`: the heat
-  estimate `‖Δⱼ e^{tΔ} u‖_p ≤ C exp(-c (4^j - 1) t) ‖Δⱼ u‖_p` for every block, `j = 0` included.
-* `TauCeti.exists_four_pow_rpow_mul_exp_neg_le`: `(4^j)^σ exp (-c (4^j - 1) t)` is at most a
-  constant times `max 1 (t^{-σ})`, uniformly in `j` and `t > 0`, and
-  `TauCeti.exists_two_rpow_mul_exp_neg_le`, its form `2^{js'} exp (-c (4^j - 1) t) ≤
-  A max 1 (t^{-σ}) 2^{js}` for `s' ≤ s + 2σ`, on the weights of Besov norms.
+* {forward}`TauCeti.cutoffHeatSymbol`: the frequency-localized heat multiplier
+  $`\chi(\nu^{-1} \xi) \exp(-4\pi^2 t \|\xi\|^2)` as a Schwartz function.
+* {forward}`TauCeti.exists_integral_norm_fourierInv_mul_exp_le`: the $`L^1` norm of the kernel of
+  the frequency-localized heat multiplier $`\chi(\nu^{-1} \xi) \exp(-4\pi^2 t \|\xi\|^2)` is
+  $`O(\exp(-\pi^2 r^2 \nu^2 t))` when $`\chi` vanishes on the ball of radius $`r`.
+* {forward}`TauCeti.exists_norm_heatSemigroup_toLp_le_of_support_fourier_subset`: the heat semigroup
+  on a Schwartz function with Fourier transform in the annulus $`\nu r \le \|\xi\| \le \nu R` decays
+  like $`\exp(-\pi^2 r^2 \nu^2 t / 4)` in $`L^p`.
+* {forward}`TauCeti.exists_norm_heatSemigroup_toLp_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_le`:
+  the heat estimate for the Littlewood–Paley blocks $`\Delta_j`, $`j \ge 1`.
+* {forward}`TauCeti.exists_heatSemigroup_littlewoodPaleyBlock_succ_eq_and_norm_le`: the same
+  estimate for the heat semigroup on tempered distributions
+  ({name}`TemperedDistribution.heatSemigroup`), applied to a block $`\Delta_j u`, $`j \ge 1`, of a
+  tempered distribution that is an $`L^p` function, for every $`1 \le p \le \infty`, including
+  $`p = \infty`.
+* {forward}`TauCeti.exists_heatSemigroup_homogeneousLittlewoodPaleyBlock_eq_and_norm_le`: the same
+  estimate $`\|e^{t\Delta} P_j u\|_p \le C \exp(-c 4^j t) \|P_j u\|_p` for every homogeneous block
+  $`P_j`, $`j \in \mathbb{Z}`, with constants independent of $`j`.
+* {forward}`TemperedDistribution.littlewoodPaleyBlock_heatSemigroup_comm`:
+  $`\Delta_j e^{t\Delta} = e^{t\Delta} \Delta_j`.
+* {forward}`TauCeti.exists_heatSemigroup_sub_eq_and_norm_le_of_isVanishingOn_fourier`: the heat flow
+  of a function band-limited to a ball tends to the function in $`L^p`, $`1 \le p \le \infty`,
+  uniformly.
+* {forward}`TemperedDistribution.exists_littlewoodPaleyBlock_heatSemigroup_eq_and_norm_le`: the heat
+  estimate $`\|\Delta_j e^{t\Delta} u\|_p \le C \exp(-c (4^j - 1) t) \|\Delta_j u\|_p` for every
+  block, $`j = 0` included.
+* {forward}`TauCeti.exists_four_pow_rpow_mul_exp_neg_le`: $`(4^j)^{\sigma} \exp (-c (4^j - 1) t)` is
+  at most a constant times $`\max 1 (t^{-\sigma})`, uniformly in $`j` and $`t > 0`, and
+  {forward}`TauCeti.exists_two_rpow_mul_exp_neg_le`, its form
+  $`2^{js'} \exp(-c (4^j - 1) t) \le A \max(1, t^{-\sigma}) 2^{js}` for $`s' \le s + 2\sigma`, on
+  the weights of Besov norms.
 
 ## References
 
@@ -107,9 +120,10 @@ section Kernel
 
 variable {χ : E → ℝ} {r : ℝ}
 
-/-- **Derivative bounds for the heat multiplier cut off away from the origin, at unit scale.**
-If `χ` is smooth, compactly supported and vanishes on the ball of radius `r > 0`, every
-derivative of `χ η exp(-4π² τ ‖η‖²)` is `O(exp(-π² r² τ))`, uniformly in `τ ≥ 0`. -/
+/-- *Derivative bounds for the heat multiplier cut off away from the origin, at unit scale.* If
+{lean}`χ` is smooth, compactly supported and vanishes on the ball of radius $`r > 0`, every
+derivative of $`\chi(\eta) \exp(-4\pi^2 \tau \|\eta\|^2)` is $`O(\exp(-\pi^2 r^2 \tau))`, uniformly
+in $`\tau \ge 0`. -/
 private theorem exists_norm_iteratedFDeriv_mul_exp_le (hχ : ContDiff ℝ ∞ χ)
     (hχc : HasCompactSupport χ) (hr : 0 < r) (hχr : ∀ ξ, ‖ξ‖ < r → χ ξ = 0) (k : ℕ) :
     ∃ A, ∀ τ, 0 ≤ τ → ∀ η : E,
@@ -174,8 +188,8 @@ private theorem exists_norm_iteratedFDeriv_mul_exp_le (hχ : ContDiff ℝ ∞ χ
           (hB _ τ hτ) (mul_nonneg (hG0 _) (by positivity))) (mul_nonneg (by positivity) (hM0 i)))
           (exp_pos _).le
 
-/-- The frequency-localized heat multiplier `χ (ν⁻¹ ξ) exp(-4π² t ‖ξ‖²)` is the unit-scale one at
-time `ν² t`, evaluated at `ν⁻¹ ξ`. -/
+/-- The frequency-localized heat multiplier $`\chi(\nu^{-1} \xi) \exp(-4\pi^2 t \|\xi\|^2)` is the
+unit-scale one at time $`\nu^2 t`, evaluated at $`\nu^{-1} \xi`. -/
 private theorem mul_exp_eq_comp_smul {ν : ℝ} (hν : 0 < ν) (t : ℝ) :
     (fun ξ : E ↦ χ (ν⁻¹ • ξ) * rexp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2))) =
       fun ξ ↦ (fun η ↦ χ η * rexp (-(4 * π ^ 2 * (ν ^ 2 * t) * ‖η‖ ^ 2))) (ν⁻¹ • ξ) := by
@@ -184,8 +198,8 @@ private theorem mul_exp_eq_comp_smul {ν : ℝ} (hν : 0 < ν) (t : ℝ) :
   congr 3
   field_simp
 
-/-- The frequency-localized heat multiplier `χ (ν⁻¹ ξ) exp(-4π² t ‖ξ‖²)`, for a smooth compactly
-supported cutoff `χ`, as a Schwartz function with complex values. -/
+/-- The frequency-localized heat multiplier $`\chi(\nu^{-1} \xi) \exp(-4\pi^2 t \|\xi\|^2)`, for a
+smooth compactly supported cutoff {lean}`χ`, as a Schwartz function with complex values. -/
 def cutoffHeatSymbol (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ) {ν : ℝ}
     (hν : ν ≠ 0) (t : ℝ) : 𝓢(E, ℂ) :=
   HasCompactSupport.toSchwartzMap
@@ -194,15 +208,15 @@ def cutoffHeatSymbol (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ) {
     (Complex.ofRealCLM.contDiff.comp ((hχ.comp (contDiff_const_smul _)).mul
       (contDiff_const.mul (contDiff_norm_sq ℝ)).neg.exp))
 
-/-- The values of `cutoffHeatSymbol`. -/
+/-- The values of {name}`cutoffHeatSymbol`. -/
 @[simp]
 theorem cutoffHeatSymbol_apply (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
     {ν : ℝ} (hν : ν ≠ 0) (t : ℝ) (ξ : E) :
     cutoffHeatSymbol hχ hχc hν t ξ = ((χ (ν⁻¹ • ξ) * rexp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) : ℝ) : ℂ) :=
   HasCompactSupport.toSchwartzMap_toFun _ _ _
 
-/-- The derivatives of `cutoffHeatSymbol` are `ν⁻ᵏ` times those of the unit-scale symbol at time
-`ν² t`, evaluated at `ν⁻¹ ξ`. -/
+/-- The derivatives of {name}`cutoffHeatSymbol` are $`\nu^{-k}` times those of the unit-scale symbol
+at time $`\nu^2 t`, evaluated at $`\nu^{-1} \xi`. -/
 private theorem norm_iteratedFDeriv_cutoffHeatSymbol (hχ : ContDiff ℝ ∞ χ)
     (hχc : HasCompactSupport χ) {ν : ℝ} (hν : 0 < ν) (t : ℝ) (k : ℕ) (ξ : E) :
     ‖iteratedFDeriv ℝ k (cutoffHeatSymbol hχ hχc hν.ne' t : E → ℂ) ξ‖ = ν⁻¹ ^ k *
@@ -222,8 +236,8 @@ private theorem norm_iteratedFDeriv_cutoffHeatSymbol (hχ : ContDiff ℝ ∞ χ)
   beta_reduce
   rw [norm_smul, norm_pow, norm_inv, norm_of_nonneg hν.le]
 
-/-- If `χ` vanishes outside `closedBall 0 R₀`, then `cutoffHeatSymbol` vanishes outside
-`closedBall 0 (ν R₀)`. -/
+/-- If {lean}`χ` vanishes outside {lean}`closedBall 0 R₀`, then {name}`cutoffHeatSymbol` vanishes
+outside $`\operatorname{closedBall}(0, \nu(R_0))`. -/
 private theorem support_cutoffHeatSymbol_subset (hχ : ContDiff ℝ ∞ χ)
     (hχc : HasCompactSupport χ) {R₀ : ℝ} (hR₀ : tsupport χ ⊆ closedBall 0 R₀) {ν : ℝ}
     (hν : 0 < ν) (t : ℝ) :
@@ -237,12 +251,13 @@ private theorem support_cutoffHeatSymbol_subset (hχ : ContDiff ℝ ∞ χ)
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The kernel of the frequency-localized heat multiplier.** Let `χ` be smooth and compactly
-supported, vanishing on the ball of radius `r > 0`. There is a constant `C`, depending only on
-`χ`, `r` and `E`, such that for every frequency scale `ν > 0` and time `t ≥ 0` the inverse
-Fourier transform of the symbol `σ ξ = χ (ν⁻¹ ξ) exp(-4π² t ‖ξ‖²)` satisfies
+/-- *The kernel of the frequency-localized heat multiplier.* Let {lean}`χ` be smooth and compactly
+supported, vanishing on the ball of radius $`r > 0`. There is a constant $`C`, depending only on
+{lean}`χ`, {lean}`r` and {lean}`E`, such that for every frequency scale $`\nu > 0` and time
+$`t \ge 0` the inverse Fourier transform of the symbol
+$`\sigma(\xi) = \chi(\nu^{-1} \xi) \exp(-4\pi^2 t \|\xi\|^2)` satisfies
 
-`∫ ‖𝓕⁻ σ x‖ dx ≤ C exp(-π² r² ν² t)`. -/
+$`\int \|(\mathcal{F}^- \sigma)(x)\| \, dx \le C \exp(-\pi^2 r^2 \nu^2 t)`. -/
 theorem exists_integral_norm_fourierInv_mul_exp_le (hχ : ContDiff ℝ ∞ χ)
     (hχc : HasCompactSupport χ) (hr : 0 < r) (hχr : ∀ ξ, ‖ξ‖ < r → χ ξ = 0) :
     ∃ C, ∀ ν, 0 < ν → ∀ t, 0 ≤ t →
@@ -297,8 +312,9 @@ section HeatFlow
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- If the symbol `σ` agrees with the heat multiplier `exp(-4π² t ‖ξ‖²)` wherever `𝓕 f ≠ 0`, then
-the heat flow of `f` is the convolution of `f` with the kernel `𝓕⁻ σ`. -/
+/-- If the symbol {lean}`σ` agrees with the heat multiplier $`\exp(-4\pi^2 t \|\xi\|^2)` wherever
+{lean}`𝓕 f ≠ 0`, then the heat flow of {lean}`f` is the convolution of {lean}`f` with the kernel
+$`\mathcal{F}^- \sigma`. -/
 private theorem heatKernel_convolution_eq_fourierInv_convolution {σ : 𝓢(E, ℂ)} {t : ℝ}
     (ht : 0 < t) {f : 𝓢(E, F)}
     (hσ : ∀ ξ, 𝓕 (f : E → F) ξ ≠ 0 → σ ξ = rexp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2))) :
@@ -332,8 +348,8 @@ private theorem heatKernel_convolution_eq_fourierInv_convolution {σ : 𝓢(E, �
     _ = w := w.continuous.fourierInv_fourier_eq w.integrable hFint
     _ = _ := hw
 
-/-- For an even cutoff `χ`, the kernel `𝓕⁻ σ` of the frequency-localized heat multiplier is
-real-valued. -/
+/-- For an even cutoff {lean}`χ`, the kernel $`\mathcal{F}^- \sigma` of the frequency-localized heat
+multiplier is real-valued. -/
 private theorem fourierInv_cutoffHeatSymbol_eq_re {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχc : HasCompactSupport χ) (hχe : ∀ ξ, χ (-ξ) = χ ξ) {ν : ℝ} (hν : ν ≠ 0) (t : ℝ) (x : E) :
     (𝓕⁻ (cutoffHeatSymbol hχ hχc hν t) : 𝓢(E, ℂ)) x =
@@ -342,8 +358,9 @@ private theorem fourierInv_cutoffHeatSymbol_eq_re {χ : E → ℝ} (hχ : ContDi
   refine fourier_eq_re_of_map_neg_eq_conj _ (fun v ↦ ?_) (-x)
   simp only [cutoffHeatSymbol_apply, smul_neg, hχe, norm_neg, Complex.conj_ofReal]
 
-/-- For an even cutoff `χ` equal to `1` on the frequencies of `f`, the heat semigroup acts on `f`
-as convolution with the real kernel `𝓕⁻ σ` of the frequency-localized heat multiplier. -/
+/-- For an even cutoff {lean}`χ` equal to $`1` on the frequencies of {lean}`f`, the heat semigroup
+acts on {lean}`f` as convolution with the real kernel $`\mathcal{F}^- \sigma` of the
+frequency-localized heat multiplier. -/
 private theorem heatSemigroup_toLp_eq_convolutionLp {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχc : HasCompactSupport χ) (hχe : ∀ ξ, χ (-ξ) = χ ξ) {ν : ℝ} (hν : ν ≠ 0) {t : ℝ≥0}
     (ht : t ≠ 0) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ (∞ : ℝ≥0∞)) {f : 𝓢(E, F)}
@@ -367,12 +384,13 @@ private theorem heatSemigroup_toLp_eq_convolutionLp {χ : E → ℝ} (hχ : Cont
   exact Lp.ext (h₁.trans (convolutionLp_ae_eq_convolution hp
     (𝓕⁻ (cutoffHeatSymbol hχ hχc hν t)).integrable.re (f.memLp p hp0)).symm)
 
-/-- **The heat flow of a function with frequencies in an annulus.** Let `0 < r` and `R` be real.
-There is a constant `C`, depending only on `r`, `R` and `E`, such that for every `1 ≤ p < ∞`,
-every frequency scale `ν > 0`, every time `t ≥ 0` and every Schwartz function `f` whose Fourier
-transform vanishes outside the annulus `ν r ≤ ‖ξ‖ ≤ ν R`,
+/-- *The heat flow of a function with frequencies in an annulus.* Let $`0 < r` and {lean}`R` be
+real. There is a constant $`C`, depending only on {lean}`r`, {lean}`R` and {lean}`E`, such that for
+every $`1 \le p < \infty`, every frequency scale $`\nu > 0`, every time $`t \ge 0` and every
+Schwartz function $`f` whose Fourier transform vanishes outside the annulus
+$`\nu r \le \|\xi\| \le \nu R`,
 
-`‖e^{tΔ} f‖_p ≤ C exp(-π² r² ν² t / 4) ‖f‖_p`. -/
+$`\|e^{t\Delta} f\|_p \le C \exp(-\pi^2 r^2 \nu^2 t / 4) \|f\|_p`. -/
 theorem exists_norm_heatSemigroup_toLp_le_of_support_fourier_subset {r : ℝ} (hr : 0 < r)
     (R : ℝ) :
     ∃ C, ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ (∞ : ℝ≥0∞)) {ν : ℝ}, 0 < ν →
@@ -419,12 +437,15 @@ theorem exists_norm_heatSemigroup_toLp_le_of_support_fourier_subset {r : ℝ} (h
     exact le_max_left _ _
   exact h₁.trans (h₂.trans (mul_le_mul_of_nonneg_right h₃ (norm_nonneg _)))
 
-/-- **The heat flow of a Littlewood–Paley block.** Let `ψⱼ` be the inhomogeneous Littlewood–Paley
-partition built from the bump function `φ`. There is a constant `C`, depending only on `φ` and
-`E`, such that for every `1 ≤ p < ∞`, every `j`, every time `t ≥ 0` and every Schwartz function
-`f`, the block `Δ_{j+1} f = 𝓕⁻ (ψ_{j+1} 𝓕 f)`, whose frequencies have size `2^j`, satisfies
+/-- *The heat flow of a Littlewood–Paley block.* Let $`\psi_j` be the inhomogeneous Littlewood–Paley
+partition built from the bump function {lean}`φ`. There is a constant $`C`, depending only on
+{lean}`φ` and {lean}`E`, such that for every $`1 \le p < \infty`, every $`j`, every time $`t \ge 0`
+and every Schwartz function $`f`, the block
+$`\Delta_{j+1} f = \mathcal{F}^- (\psi_{j+1} \mathcal{F} f)`, whose frequencies have size $`2^j`,
+satisfies
 
-`‖e^{tΔ} Δ_{j+1} f‖_p ≤ C exp(-π² φ.rIn² 4^j t / 4) ‖Δ_{j+1} f‖_p`. -/
+$`\|e^{t\Delta} \Delta_{j+1} f\|_p \le C \exp(-\pi^2 \rho^2 4^j t / 4) \|\Delta_{j+1} f\|_p`, where
+$`\rho` is {lean}`φ.rIn`. -/
 theorem exists_norm_heatSemigroup_toLp_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_le
     (φ : ContDiffBump (0 : E)) :
     ∃ C, ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ (∞ : ℝ≥0∞)) (j : ℕ) (t : ℝ≥0) (f : 𝓢(E, F)),
@@ -451,15 +472,16 @@ theorem exists_norm_heatSemigroup_toLp_fourierMultiplierCLM_inhomogeneousLittlew
   rw [mem_ball_zero_iff, not_lt]
   exact h₁
 
-/-- **The heat flow of a homogeneous Littlewood–Paley block.** Let `Pⱼ`, `j ∈ ℤ`, be the
-homogeneous Littlewood–Paley blocks built from the bump function `φ`. There is a constant `C`,
-depending only on `φ`, `E` and `F`, such that for every `1 ≤ p ≤ ∞`, every `j ∈ ℤ`, every time
-`t ≥ 0` and every tempered distribution `u` whose block `Pⱼ u`, with frequencies of size `2^j`,
-is an `Lᵖ` function `f`, the heat flow `e^{tΔ} Pⱼ u` is an `Lᵖ` function `g` with
+/-- *The heat flow of a homogeneous Littlewood–Paley block.* Let $`P_j`, $`j \in \mathbb{Z}`, be the
+homogeneous Littlewood–Paley blocks built from the bump function {lean}`φ`. There is a constant
+$`C`, depending only on {lean}`φ`, {lean}`E` and {lean}`F`, such that for every
+$`1 \le p \le \infty`, every $`j \in \mathbb{Z}`, every time $`t \ge 0` and every tempered
+distribution $`u` whose block $`P_j u`, with frequencies of size $`2^j`, is an $`L^p` function $`f`,
+the heat flow $`e^{t\Delta} P_j u` is an $`L^p` function $`g` with
 
-`‖g‖_p ≤ C exp(-π² φ.rIn² 4^j t / 16) ‖f‖_p`.
+$`\|g\|_p \le C \exp(-\pi^2 \rho^2 4^j t / 16) \|f\|_p`, where $`\rho` is {lean}`φ.rIn`.
 
-The constant does not depend on `j`, also for the low frequencies `j ≤ 0`. -/
+The constant does not depend on $`j`, also for the low frequencies $`j \le 0`. -/
 theorem exists_heatSemigroup_homogeneousLittlewoodPaleyBlock_eq_and_norm_le
     (φ : ContDiffBump (0 : E)) :
     ∃ C, ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℤ) (t : ℝ≥0) (u : 𝓢'(E, F))
@@ -513,12 +535,13 @@ theorem exists_heatSemigroup_homogeneousLittlewoodPaleyBlock_eq_and_norm_le
   rw [h4]
   ring_nf
 
-/-- **The heat flow of a Littlewood–Paley block.** There is a constant `C`, depending only on `φ`,
-`E` and `F`, such that for every `1 ≤ p ≤ ∞`, every `j`, every time `t ≥ 0` and every tempered
-distribution `u` whose block `Δ_{j+1} u`, with frequencies of size `2^j`, is an `Lᵖ` function `f`,
-the heat flow `e^{tΔ} Δ_{j+1} u` is an `Lᵖ` function `g` with
+/-- *The heat flow of a Littlewood–Paley block.* There is a constant $`C`, depending only on
+{lean}`φ`, {lean}`E` and {lean}`F`, such that for every $`1 \le p \le \infty`, every $`j`, every
+time $`t \ge 0` and every tempered distribution $`u` whose block $`\Delta_{j+1} u`, with frequencies
+of size $`2^j`, is an $`L^p` function $`f`, the heat flow $`e^{t\Delta} \Delta_{j+1} u` is an $`L^p`
+function $`g` with
 
-`‖g‖_p ≤ C exp(-π² φ.rIn² 4^j t / 4) ‖f‖_p`. -/
+$`\|g\|_p \le C \exp(-\pi^2 \rho^2 4^j t / 4) \|f\|_p`, where $`\rho` is {lean}`φ.rIn`. -/
 theorem exists_heatSemigroup_littlewoodPaleyBlock_succ_eq_and_norm_le
     (φ : ContDiffBump (0 : E)) :
     ∃ C, ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) (t : ℝ≥0) (u : 𝓢'(E, F))
@@ -559,11 +582,12 @@ theorem littlewoodPaleyBlock_heatSemigroup_comm (j : ℕ) (t : ℝ≥0) (u : �
 
 variable [CompleteSpace F]
 
-/-- **The heat flow of every Littlewood–Paley block.** There are constants `C ≥ 1` and `c > 0`,
-depending only on `φ`, `E` and `F`, such that for every `1 ≤ p ≤ ∞`, every `j`, every `t ≥ 0`
-and every tempered distribution `u` whose block `Δⱼ u` is an `Lᵖ` function `f`, the block
-`Δⱼ e^{tΔ} u` is an `Lᵖ` function `g` with `‖g‖_p ≤ C exp(-c (4^j - 1) t) ‖f‖_p`. The factor
-`exp(-c (4^j - 1) t)` is `1` for the low-frequency block `j = 0`. -/
+/-- *The heat flow of every Littlewood–Paley block.* There are constants $`C \ge 1` and $`c > 0`,
+depending only on {lean}`φ`, {lean}`E` and {lean}`F`, such that for every $`1 \le p \le \infty`,
+every $`j`, every $`t \ge 0` and every tempered distribution $`u` whose block $`\Delta_j u` is an
+$`L^p` function $`f`, the block $`\Delta_j e^{t\Delta} u` is an $`L^p` function $`g` with
+$`\|g\|_p \le C \exp(-c (4^j - 1) t) \|f\|_p`. The factor $`\exp(-c (4^j - 1) t)` is $`1` for the
+low-frequency block $`j = 0`. -/
 theorem exists_littlewoodPaleyBlock_heatSemigroup_eq_and_norm_le :
     ∃ C c, 1 ≤ C ∧ 0 < c ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j : ℕ) (t : ℝ≥0) (u : 𝓢'(E, F))
       (f : Lp F p (volume : Measure E)), littlewoodPaleyBlock F φ j u = f →
@@ -604,9 +628,10 @@ open scoped NNReal ENNReal SchwartzMap
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- On a tempered distribution `u` whose Fourier transform vanishes off the closed ball of radius
-`R`, `e^{tΔ} u - u` is the Fourier multiplier by `χ (exp(-4π² t ‖ξ‖²) - 1)`, for every Schwartz
-`χ` equal to one near that ball. -/
+/-- On a tempered distribution {lean}`u` whose Fourier transform vanishes off the closed ball of
+radius {lean}`R`, $`e^{t\Delta} u - u` is the Fourier multiplier by
+$`\chi (\exp(-4\pi^2 t \|\xi\|^2) - 1)`, for every Schwartz {lean}`χ` equal to one near that ball.
+-/
 private theorem heatSemigroup_sub_eq_fourierMultiplierCLM {χ : 𝓢(E, ℂ)} {R : ℝ}
     (hχ1 : tsupport (⇑χ - 1) ⊆ (closedBall 0 R)ᶜ) {t : ℝ≥0} {u : 𝓢'(E, F)}
     (hu : IsVanishingOn (𝓕 u : 𝓢'(E, F)) (closedBall 0 R)ᶜ) :
@@ -637,12 +662,12 @@ private theorem heatSemigroup_sub_eq_fourierMultiplierCLM {χ : 𝓢(E, ℂ)} {R
 
 variable [CompleteSpace F]
 
-/-- **The heat flow of band-limited functions tends to the identity, uniformly.** For every `R`
-there is a function `c` of time, depending on `R` but not on `p` or `f`, with `c t → 0` as
-`t → 0`, such that for every `1 ≤ p ≤ ∞`, every `t ≥ 0` and every `f ∈ Lᵖ` whose Fourier
-transform vanishes outside the closed ball of radius `R`, `e^{tΔ} f - f` is an `Lᵖ` function `g`
-with `‖g‖_p ≤ c t ‖f‖_p`. This includes `p = ∞`, where the heat semigroup is not strongly
-continuous on all of `L^∞`. -/
+/-- *The heat flow of band-limited functions tends to the identity, uniformly.* For every {lean}`R`
+there is a function $`c` of time, depending on {lean}`R` but not on $`p` or $`f`, with $`c t \to 0`
+as $`t \to 0`, such that for every $`1 \le p \le \infty`, every $`t \ge 0` and every $`f \in L^p`
+whose Fourier transform vanishes outside the closed ball of radius {lean}`R`, $`e^{t\Delta} f - f`
+is an $`L^p` function $`g` with $`\|g\|_p \le c t \|f\|_p`. This includes $`p = \infty`, where the
+heat semigroup is not strongly continuous on all of $`L^{\infty}`. -/
 theorem exists_heatSemigroup_sub_eq_and_norm_le_of_isVanishingOn_fourier (R : ℝ) :
     ∃ c : ℝ≥0 → ℝ, Tendsto c (𝓝 0) (𝓝 0) ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (t : ℝ≥0)
       (f : Lp F p (volume : Measure E)),
@@ -701,10 +726,11 @@ theorem exists_heatSemigroup_sub_eq_and_norm_le_of_isVanishingOn_fourier (R : �
 
 section DyadicWeights
 
-/-- **The gain of the heat flow on dyadic weights.** For `σ ≥ 0` and `c > 0` there is `A ≥ 0` with
-`(4^j)^σ exp (-c (4^j - 1) t) ≤ A max 1 (t^{-σ})` for every `j` and every `t > 0`. On the
-`j`-th Littlewood–Paley block the heat flow at time `t` decays like `exp (-c (4^j - 1) t)`, and
-raising the regularity index by `2σ` multiplies the weight of that block by `(4^j)^σ`. -/
+/-- *The gain of the heat flow on dyadic weights.* For $`\sigma \ge 0` and $`c > 0` there is
+$`A \ge 0` with $`(4^j)^{\sigma} \exp (-c (4^j - 1) t) \le A \max 1 (t^{-\sigma})` for every $`j`
+and every $`t > 0`. On the $`j`-th Littlewood–Paley block the heat flow at time $`t` decays like
+$`\exp (-c (4^j - 1) t)`, and raising the regularity index by $`2\sigma` multiplies the weight of
+that block by $`(4^j)^{\sigma}`. -/
 theorem exists_four_pow_rpow_mul_exp_neg_le {σ c : ℝ} (hσ : 0 ≤ σ) (hc : 0 < c) :
     ∃ A, 0 ≤ A ∧ ∀ (j : ℕ) {t : ℝ}, 0 < t →
       ((4 : ℝ) ^ j) ^ σ * exp (-(c * ((4 ^ j - 1) * t))) ≤ A * max 1 (t ^ (-σ)) := by
@@ -738,10 +764,11 @@ theorem exists_four_pow_rpow_mul_exp_neg_le {σ c : ℝ} (hσ : 0 ≤ σ) (hc : 
       _ ≤ exp c * M * max 1 (t ^ (-σ)) := le_mul_of_one_le_right (by positivity)
           (le_max_left _ _)
 
-/-- **The gain of the heat flow on dyadic Besov weights.** For `σ ≥ 0` and `c > 0` there is
-`A ≥ 0` with `2^{js'} exp (-c (4^j - 1) t) ≤ A max 1 (t^{-σ}) 2^{js}` for every `j`, every `t > 0`
-and all orders `s' ≤ s + 2σ`: a Littlewood–Paley block decaying under the heat flow like
-`exp (-c (4^j - 1) t)` gains `2σ` orders of regularity at the cost of `max 1 (t^{-σ})`. -/
+/-- *The gain of the heat flow on dyadic Besov weights.* For $`\sigma \ge 0` and $`c > 0` there is
+$`A \ge 0` with $`2^{js'} \exp (-c (4^j - 1) t) \le A \max 1 (t^{-\sigma}) 2^{js}` for every $`j`,
+every $`t > 0` and all orders $`s' \le s + 2\sigma`: a Littlewood–Paley block decaying under the
+heat flow like $`\exp (-c (4^j - 1) t)` gains $`2\sigma` orders of regularity at the cost of
+$`\max 1 (t^{-\sigma})`. -/
 theorem exists_two_rpow_mul_exp_neg_le {σ c : ℝ} (hσ : 0 ≤ σ) (hc : 0 < c) :
     ∃ A, 0 ≤ A ∧ ∀ {s s' : ℝ}, s' ≤ s + 2 * σ → ∀ (j : ℕ) {t : ℝ}, 0 < t →
       (2 : ℝ) ^ (s' * j) * exp (-(c * ((4 ^ j - 1) * t))) ≤ A * max 1 (t ^ (-σ)) * 2 ^ (s * j) := by

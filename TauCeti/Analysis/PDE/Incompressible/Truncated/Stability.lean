@@ -12,54 +12,59 @@ import TauCeti.Analysis.PDE.Incompressible.Convective.BesselPotential.Tame
 import TauCeti.Analysis.PDE.Incompressible.EulerHsSolution
 import TauCeti.Analysis.ODE.ScalarComparison
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of the Fourier-truncated Navier–Stokes equations
 
-Let `s > d / 2 + 1`. This file compares two solutions `x`, `y` of the Fourier-truncated
-Navier–Stokes equations `u' = -P_N ℙ ((u · ∇) P_N u) + ν Δ_N u`
-(`TauCeti.IsTruncatedNavierStokesSolution`), with constants that depend only on `s` and `E`: not on
-the truncation levels or the viscosities.
+Let $`s > d / 2 + 1`. This file compares two solutions $`x`, $`y` of the Fourier-truncated
+Navier–Stokes equations $`u' = -P_N \mathbb{P} ((u \cdot \nabla) P_N u) + \nu \Delta_N u`
+({name}`TauCeti.IsTruncatedNavierStokesSolution`), with constants that depend only on $`s` and $`E`:
+not on the truncation levels or the viscosities.
 
-* In `L²` the two solutions may have different levels `n ≤ n'` and viscosities `ν`, `ν'`:
-  `‖x(t) - y(t)‖_{L²} ≤ (‖x(0) - y(0)‖_{L²} + c t) e^{C R t}`, where `R` bounds `‖y‖_{Hˢ}` and `c`
-  bounds the remainder `‖(P_{n'} - P_n) ℙ ((x · ∇) P_n x)‖ + |ν - ν'| ‖Δ_n x‖` in `L²`
-  (`TauCeti.exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution`). The convective term
-  is antisymmetric on solenoidal fields, so only `‖∇y‖_∞ ≲ ‖y‖_{Hˢ}` enters.
-* In `Hˢ`, at the same level, the difference of the convective terms splits into a commutator
+* In $`L^2` the two solutions may have different levels $`n \le n'` and viscosities $`\nu`, $`\nu'`:
+  $`\|x(t) - y(t)\|_{L^2} \le (\|x(0) - y(0)\|_{L^2} + c t) e^{C R t}`, where $`R` bounds
+  $`\|y\|_{H^s}` and $`c` bounds the remainder
+  $`\|(P_{n'} - P_n) \mathbb{P} ((x \cdot \nabla) P_n x)\| + |\nu - \nu'| \|\Delta_n x\|` in $`L^2`
+  ({forward}`TauCeti.exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution`). The
+  convective term is antisymmetric on solenoidal fields, so only
+  $`\|\nabla y\|_\infty \lesssim \|y\|_{H^s}` enters.
+* In $`H^s`, at the same level, the difference of the convective terms splits into a commutator
   term, bounded by the commutator estimate
-  (`BesselPotentialSpace.exists_abs_re_inner_convectiveCLM_truncationCLM_le`, in
-  `TauCeti.Analysis.PDE.Incompressible.Truncated.Convective`), and a term that loses
-  one derivative on `x - y`, bounded by the tame estimate
-  (`BesselPotentialSpace.exists_norm_convectiveCLM_le`, in
-  `TauCeti.Analysis.PDE.Incompressible.Convective.BesselPotential.Tame`). This gives
-  `‖x(t) - y(t)‖_{Hˢ} ≤ (‖x(0) - y(0)‖_{Hˢ} + C c t) e^{C R t}`, where `c` bounds
-  `‖x - y‖_{H^{s-1}} ‖P_N y‖_{H^{s+1}}`
-  (`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution`).
+  ({name}`BesselPotentialSpace.exists_abs_re_inner_convectiveCLM_truncationCLM_le`, in
+  {module}`TauCeti.Analysis.PDE.Incompressible.Truncated.Convective`), and a term that loses
+  one derivative on $`x - y`, bounded by the tame estimate
+  ({name}`BesselPotentialSpace.exists_norm_convectiveCLM_le`, in
+  {module}`TauCeti.Analysis.PDE.Incompressible.Convective.BesselPotential.Tame`). This gives
+  $`\|x(t) - y(t)\|_{H^s} \le (\|x(0) - y(0)\|_{H^s} + C c t) e^{C R t}`, where $`c` bounds
+  $`\|x - y\|_{H^{s-1}} \|P_N y\|_{H^{s+1}}`
+  ({forward}`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution`).
 
 These are the two estimates of the Bona–Smith argument in
-`TauCeti.Analysis.PDE.Incompressible.Truncated.Convergence`.
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.Truncated.Convergence`.
 
 ## Main declarations
 
-* `TauCeti.exists_re_inner_inclusion_sub_truncatedNavierStokesField_le`,
-  `TauCeti.exists_re_inner_sub_truncatedNavierStokesField_le`: the energy inequalities for a
-  difference in `L²` and in `Hˢ`.
-* `TauCeti.exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution`,
-  `TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution`: their integrated forms.
+* {forward}`TauCeti.exists_re_inner_inclusion_sub_truncatedNavierStokesField_le`,
+  {forward}`TauCeti.exists_re_inner_sub_truncatedNavierStokesField_le`: the energy inequalities for
+  a difference in $`L^2` and in $`H^s`.
+* {forward}`TauCeti.exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution`,
+  {forward}`TauCeti.exists_norm_sub_le_of_isTruncatedNavierStokesSolution`: their integrated forms.
 
 ## References
 
-* T. Kato, *Nonstationary flows of viscous and ideal fluids in `ℝ³`*, J. Funct. Anal. **9** (1972),
-  296–305.
+* T. Kato, _Nonstationary flows of viscous and ideal fluids in $`\mathbb{R}^3`_, J. Funct. Anal. *9*
+  (1972), 296–305.
 * T. Kato, *Quasi-linear equations of evolution, with applications to partial differential
-  equations*, Lecture Notes in Math. **448**, Springer, 1975, 25–70.
-* J. L. Bona and R. Smith, *The initial-value problem for the Korteweg–de Vries equation*, Philos.
-  Trans. Roy. Soc. London Ser. A **278** (1975), 555–601 (the regularized data `P_m b`).
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+  equations*, Lecture Notes in Math. *448*, Springer, 1975, 25–70.
+* J. L. Bona and R. Smith, _The initial-value problem for the Korteweg–de Vries equation_, Philos.
+  Trans. Roy. Soc. London Ser. A *278* (1975), 555–601 (the regularized data $`P_m b`).
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 3.
 * J. Bedrossian and V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
-  Navier–Stokes Equations*, Graduate Studies in Math. **225**, AMS, 2022, Chapter 4.
+  Navier–Stokes Equations*, Graduate Studies in Math. *225*, AMS, 2022, Chapter 4.
 -/
 
 public section
@@ -78,10 +83,12 @@ open BesselPotentialSpace
 
 local notation "E_ℂ" => WithLp 2 (Complexification E)
 
-/-! ### The `L²` estimate for a difference -/
+/-! ### The $`L^2` estimate for a difference -/
 
-/-- The continuous representative of `-(w · ∇) P_N w` for a band-limited real solenoidal `w`, in
-the form of the nonlinear term of `TauCeti.IsNavierStokesHsSolution` with zero pressure. -/
+/-- The continuous representative of $`-(w \cdot \nabla) P_N w` for a band-limited real solenoidal
+{lean}`w`, in the form of the nonlinear term of
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.NavierStokesHsSolution")}`TauCeti.IsNavierStokesHsSolution`
+with zero pressure. -/
 private theorem toZeroAtInfty_neg_inclusion_convectiveCLM (hs : (finrank ℝ E : ℝ) + 2 < 2 * s)
     {N : ℝ} {w : H^{s}(E, E_ℂ)} {W : E → E} (hw : truncatedSolenoidalRealProjectionCLM N s w = w)
     (hW : ∀ z, toZeroAtInfty (by linarith) w z = complexificationOfRealₗᵢ E (W z)) (z : E) :
@@ -99,9 +106,10 @@ private theorem toZeroAtInfty_neg_inclusion_convectiveCLM (hs : (finrank ℝ E :
   rw [map_neg, toZeroAtInfty_inclusion (hs := hs0), neg_apply,
     toZeroAtInfty_convectiveCLM hs0 hW hL, gradient_fun_const, add_zero, map_neg]
 
-/-- The transport and stretching terms of the `L²` energy inequality for a difference of two
-band-limited real solenoidal fields: `Re ⟪x - y, -((x · ∇) x - (y · ∇) y)⟫_{L²} ≤ C ‖y‖ ‖x - y‖²`,
-the transport term `⟪x - y, (x · ∇)(x - y)⟫` integrating to zero. -/
+/-- The transport and stretching terms of the $`L^2` energy inequality for a difference of two
+band-limited real solenoidal fields:
+$`\operatorname{Re} \langle x - y, -((x \cdot \nabla) x - (y \cdot \nabla) y)\rangle_{L^2} \le C \|y\| \|x - y\|^2`,
+the transport term $`\langle x - y, (x \cdot \nabla)(x - y)\rangle` integrating to zero. -/
 private theorem exists_re_inner_inclusionLp_neg_convectiveCLM_sub_le
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {n n' : ℝ} {x y : H^{s}(E, E_ℂ)},
@@ -155,8 +163,8 @@ private theorem exists_re_inner_inclusionLp_neg_convectiveCLM_sub_le
   nlinarith [neg_le_abs (∫ z, ⟪X z - Y z, fderiv ℝ Y z (X z - Y z)⟫_ℝ),
     mul_le_mul_of_nonneg_right hL hI]
 
-/-- For a band-limited solenoidal `e` at level `N`, the projection `P_N ℙ` drops out of the `L²`
-pairing with `e`. -/
+/-- For a band-limited solenoidal {lean}`e` at level {lean}`N`, the projection $`P_N \mathbb{P}`
+drops out of the $`L^2` pairing with {lean}`e`. -/
 private theorem inner_inclusion_truncationCLM_lerayProjectionCLM {N : ℝ} (h0 : 0 ≤ s)
     {e : H^{s}(E, E_ℂ)} (hN : truncationCLM N s s e = e) (hP : lerayProjectionCLM s e = e)
     (V : H^{s}(E, E_ℂ)) :
@@ -169,7 +177,8 @@ private theorem inner_inclusion_truncationCLM_lerayProjectionCLM {N : ℝ} (h0 :
   rw [inclusion_truncationCLM, ← truncationCLM_inclusion h0, ← inner_truncationCLM_left, hNG,
     ← lerayProjectionCLM_inclusion, ← inner_lerayProjectionCLM_left, hPG]
 
-/-- The viscous term `ν Δ_N e` is dissipative in `L²`: `Re ⟪e, ν Δ_N e⟫ ≤ 0` for `ν ≥ 0`. -/
+/-- The viscous term $`\nu \Delta_N e` is dissipative in $`L^2`:
+$`\operatorname{Re} \langle e, \nu \Delta_N e\rangle \le 0` for $`\nu \ge 0`. -/
 private theorem re_inner_inclusion_smul_laplacianTruncationCLM_nonpos (h0 : 0 ≤ s) {ν : ℝ}
     (hν : 0 ≤ ν) (N : ℝ) (e : H^{s}(E, E_ℂ)) :
     (⟪inclusion h0 e, inclusion h0 ((ν : ℂ) • laplacianTruncationCLM N s e)⟫_ℂ).re ≤ 0 := by
@@ -177,13 +186,13 @@ private theorem re_inner_inclusion_smul_laplacianTruncationCLM_nonpos (h0 : 0 �
     ← inner_conj_symm, Complex.conj_re]
   exact mul_nonpos_of_nonneg_of_nonpos hν (re_inner_laplacianTruncationCLM_self_nonpos _ _)
 
-/-- **The `L²` energy inequality for a difference of truncated fields.** Let `s > d / 2 + 1`. There
-is `C` such that for `n ≤ n'`, `ν' ≥ 0`, a band-limited real solenoidal field `x` at level `n` and
-`y` at level `n'`, with `G = x - y` read in `L²` and `F` the truncated fields,
+/-- *The $`L^2` energy inequality for a difference of truncated fields.* Let $`s > d / 2 + 1`. There
+is $`C` such that for $`n \le n'`, $`\nu' \ge 0`, a band-limited real solenoidal field $`x` at level
+$`n` and $`y` at level $`n'`, with $`G = x - y` read in $`L^2` and $`F` the truncated fields,
 
-`Re ⟪G, F_n^ν(x) - F_{n'}^{ν'}(y)⟫ ≤ C ‖y‖_{Hˢ} ‖G‖² + (‖(P_{n'} - P_n) W‖ + |ν - ν'| ‖Δ_n x‖) ‖G‖`
+$`\operatorname{Re} \langle G, F_n^\nu(x) - F_{n'}^{\nu'}(y)\rangle \le C \|y\|_{H^s} \|G\|^2 + (\|(P_{n'} - P_n) W\| + |\nu - \nu'| \|\Delta_n x\|) \|G\|`
 
-in `L²`, where `W = ℙ ((x · ∇) P_n x)`. -/
+in $`L^2`, where $`W = \mathbb{P} ((x \cdot \nabla) P_n x)`. -/
 theorem exists_re_inner_inclusion_sub_truncatedNavierStokesField_le
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν ν' n n' : ℝ} {x y : H^{s}(E, E_ℂ)}, 0 ≤ ν' → n ≤ n' →
@@ -251,16 +260,17 @@ theorem exists_re_inner_inclusion_sub_truncatedNavierStokesField_le
           |ν - ν'| * ‖inclusion h0 (laplacianTruncationCLM n s x)‖ * ‖G‖ := by linarith
     _ = _ := by ring
 
-/-! ### The `Hˢ` estimate for a difference -/
+/-! ### The $`H^s` estimate for a difference -/
 
-/-- **The `Hˢ` energy inequality for a difference of truncated fields.** Let `s > d / 2 + 1`. There
-is `C` such that for `ν ≥ 0` and band-limited real solenoidal fields `x, y` at level `N`,
+/-- *The $`H^s` energy inequality for a difference of truncated fields.* Let $`s > d / 2 + 1`. There
+is $`C` such that for $`\nu \ge 0` and band-limited real solenoidal fields $`x, y` at level $`N`,
 
-`Re ⟪x - y, F(x) - F(y)⟫ ≤ C (‖x‖ + ‖y‖) ‖x - y‖² + C ‖x - y‖_{s-1} ‖P_N y‖_{s+1} ‖x - y‖`
+$`\operatorname{Re} \langle x - y, F(x) - F(y)\rangle \le C (\|x\| + \|y\|) \|x - y\|^2 + C \|x - y\|_{s-1} \|P_N y\|_{s+1} \|x - y\|`
 
-in `Hˢ`, where `F` is the truncated field. The difference `(x · ∇) P_N x - (y · ∇) P_N y` splits
-into the commutator term `(x · ∇) P_N (x - y)` and the term `((x - y) · ∇) P_N y`, which loses only
-one derivative on `x - y`. -/
+in $`H^s`, where $`F` is the truncated field. The difference
+$`(x \cdot \nabla) P_N x - (y \cdot \nabla) P_N y` splits into the commutator term
+$`(x \cdot \nabla) P_N (x - y)` and the term $`((x - y) \cdot \nabla) P_N y`, which loses only one
+derivative on $`x - y`. -/
 theorem exists_re_inner_sub_truncatedNavierStokesField_le (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν N : ℝ} {x y : H^{s}(E, E_ℂ)}, 0 ≤ ν →
       truncatedSolenoidalRealProjectionCLM N s x = x →
@@ -321,11 +331,11 @@ theorem exists_re_inner_sub_truncatedNavierStokesField_le (hs : (finrank ℝ E :
   nlinarith
 /-! ### The integrated estimates -/
 
-/-- **`L²` stability of truncated solutions.** Let `s > d / 2 + 1`. There is `C ≥ 0` such that for
-`n ≤ n'`, `ν' ≥ 0`, solutions `x` and `y` on `[0, T]` of the truncated equations at levels `n`, `n'`
-with viscosities `ν`, `ν'`, `‖y‖_{Hˢ} ≤ R`, and `c` bounding the remainder
-`‖(P_{n'} - P_n) ℙ ((x · ∇) P_n x)‖ + |ν - ν'| ‖Δ_n x‖` in `L²`,
-`‖x(t) - y(t)‖_{L²} ≤ (‖x(0) - y(0)‖_{L²} + c t) e^{C R t}` on `[0, T]`. -/
+/-- *$`L^2` stability of truncated solutions.* Let $`s > d / 2 + 1`. There is $`C \ge 0` such that
+for $`n \le n'`, $`\nu' \ge 0`, solutions $`x` and $`y` on $`[0, T]` of the truncated equations at
+levels $`n`, $`n'` with viscosities $`\nu`, $`\nu'`, $`\|y\|_{H^s} \le R`, and $`c` bounding the
+remainder $`\|(P_{n'} - P_n) \mathbb{P} ((x \cdot \nabla) P_n x)\| + |\nu - \nu'| \|\Delta_n x\|` in
+$`L^2`, $`\|x(t) - y(t)\|_{L^2} \le (\|x(0) - y(0)\|_{L^2} + c t) e^{C R t}` on $`[0, T]`. -/
 theorem exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν ν' n n' T R c : ℝ} {x y : ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν' → n ≤ n' →
@@ -370,10 +380,11 @@ theorem exists_norm_inclusion_sub_le_of_isTruncatedNavierStokesSolution
   rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero, mul_comm t] at h'
   exact h'
 
-/-- **`Hˢ` stability of truncated solutions.** Let `s > d / 2 + 1`. There is `C ≥ 0` such that for
-`ν ≥ 0` and solutions `x, y` on `[0, T]` of the truncated equations at the same level `N` with
-`‖x‖_{Hˢ}, ‖y‖_{Hˢ} ≤ R`, and `c` bounding `‖x - y‖_{H^{s-1}} ‖P_N y‖_{H^{s+1}}`,
-`‖x(t) - y(t)‖_{Hˢ} ≤ (‖x(0) - y(0)‖_{Hˢ} + C c t) e^{C R t}` on `[0, T]`. -/
+/-- *$`H^s` stability of truncated solutions.* Let $`s > d / 2 + 1`. There is $`C \ge 0` such that
+for $`\nu \ge 0` and solutions $`x, y` on $`[0, T]` of the truncated equations at the same level
+$`N` with $`\|x\|_{H^s}, \|y\|_{H^s} \le R`, and $`c` bounding
+$`\|x - y\|_{H^{s-1}} \|P_N y\|_{H^{s+1}}`,
+$`\|x(t) - y(t)\|_{H^s} \le (\|x(0) - y(0)\|_{H^s} + C c t) e^{C R t}` on $`[0, T]`. -/
 theorem exists_norm_sub_le_of_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν N T R c : ℝ} {x y : ℝ → H^{s}(E, E_ℂ)}, 0 ≤ ν →

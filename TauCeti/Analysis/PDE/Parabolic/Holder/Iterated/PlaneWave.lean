@@ -8,43 +8,49 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.HeatEquation
 import TauCeti.Analysis.Holder.Trigonometric
 import TauCeti.Analysis.InnerProductSpace.Laplacian.PlaneWave
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat flow of a plane wave in the parabolic Hölder spaces of every order
 
-For a vector `ξ` of a finite-dimensional real inner product space `E`, the plane wave
-`u(x, t) = exp (-t ‖ξ‖²) cos ⟪ξ, x⟫` solves the heat equation `∂ₜu = Δu` with initial datum
-`cos ⟪ξ, ·⟫`. This file shows that it lies in the bounded parabolic Hölder space
-`C_{par,b}^{k+α}(E × [a, b])` of every order `k`, for `0 ≤ a < b` and `α ≤ 1`, with every mixed
-derivative bounded by the corresponding power of the frequency,
-`‖D_t^r D_x^m u‖ ≤ ‖ξ‖ ^ (2 r + m)`
-(`TauCeti.ParabolicCkHolderSpace.exists_coe_eq_exp_neg_mul_cos_inner`). On the line with `ξ = 1`
-this is `u = e^{-t} cos x`, every mixed derivative of which is bounded by `1`
-(`TauCeti.ParabolicCkHolderSpace.exists_coe_eq_exp_neg_mul_cos`). On `ℝⁿ` and for `0 < α < 1`,
-the plane wave is the solution of order `k + 2` of the Cauchy problem `∂ₜu - Δu = 0`,
-`u(·, 0) = cos ⟪ξ, ·⟫`
-(`TauCeti.ParabolicCkHolderSpace.heatInitialDataCLE_symm_apply_zero_of_coe_eq_cos_inner`).
+For a vector $`\xi` of a finite-dimensional real inner product space $`E`, the plane wave
+$`u(x, t) = \exp(-t \|\xi\|^2) \cos \langle \xi, x \rangle` solves the heat equation
+$`\partial_t u = \Delta u` with initial datum $`\cos \langle \xi, \cdot \rangle`. This file shows
+that it lies in the bounded parabolic Hölder space $`C_{par,b}^{k+\alpha}(E \times [a, b])` of every
+order $`k`, for $`0 \le a < b` and $`\alpha \le 1`, with every mixed derivative bounded by the
+corresponding power of the frequency, $`\|D_t^r D_x^m u\| \le \|\xi\|^{2 r + m}`
+({forward}`TauCeti.ParabolicCkHolderSpace.exists_coe_eq_exp_neg_mul_cos_inner`). On the line with
+$`\xi = 1` this is $`u = e^{-t} \cos x`, every mixed derivative of which is bounded by $`1`
+({forward}`TauCeti.ParabolicCkHolderSpace.exists_coe_eq_exp_neg_mul_cos`). On $`\mathbb{R}^n` and
+for $`0 < \alpha < 1`, the plane wave is the solution of order $`k + 2` of the Cauchy problem
+$`\partial_t u - \Delta u = 0`, $`u(\cdot, 0) = \cos \langle \xi, \cdot \rangle`
+({forward}`TauCeti.ParabolicCkHolderSpace.heatInitialDataCLE_symm_apply_zero_of_coe_eq_cos_inner`).
 
 So this smooth datum, with bounded derivatives of every order, gives a solution in every
-finite-order space, as the order-`k` theory predicts: the datum lies in `C_b^{k,α}(E)` for every
-`k` (`TauCeti.CkHolderSpace.exists_coe_eq_cos_inner`), and the solution of each order is the same
-function.
+finite-order space, as the order-$`k` theory predicts: the datum lies in $`C_b^{k,\alpha}(E)` for
+every $`k` ({name}`TauCeti.CkHolderSpace.exists_coe_eq_cos_inner`), and the solution of each order
+is the same function.
 
 ## The argument
 
 The plane wave is the Cauchy heat potential of its datum, since plane waves are eigenfunctions of
-the heat flow (`TauCeti.heatCauchyPotential_cos_inner`), and the potential maps `C_b^{k,α}(E)`
-into `C_{par,b}^{k+α}` (`TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL`). Its field
-`D_t^r D_x^m u` is the potential of `D^m Δ^r cos ⟪ξ, ·⟫`. Since
-`Δ^r cos ⟪ξ, ·⟫ = (-‖ξ‖²)^r cos ⟪ξ, ·⟫` (`TauCeti.iterate_laplacian_cos_inner`) and
-`‖D^m cos ⟪ξ, ·⟫‖ ≤ ‖ξ‖ ^ m` (`TauCeti.norm_iteratedFDeriv_cos_inner_le`), the maximum principle
-for the potential bounds the field by `‖ξ‖ ^ (2 r + m)`.
+the heat flow ({name}`TauCeti.heatCauchyPotential_cos_inner`), and the potential maps
+$`C_b^{k,\alpha}(E)` into $`C_{par,b}^{k+\alpha}`
+({name}`TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL`). Its field $`D_t^r D_x^m u` is the
+potential of $`D^m \Delta^r \cos \langle \xi, \cdot \rangle`. Since
+$`\Delta^r \cos \langle \xi, \cdot \rangle = (-\|\xi\|^2)^r \cos \langle \xi, \cdot \rangle`
+({name}`TauCeti.iterate_laplacian_cos_inner`) and
+$`\|D^m \cos \langle \xi, \cdot \rangle\| \le \|\xi\|^m`
+({name}`TauCeti.norm_iteratedFDeriv_cos_inner_le`), the maximum principle for the potential bounds
+the field by $`\|\xi\|^{2 r + m}`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (the heat equation in parabolic Hölder spaces).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8 (parabolic Hölder spaces of higher order).
 -/
 
@@ -64,9 +70,10 @@ section Potential
 variable {k : ℕ} {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {a b : ℝ} {ξ : E}
 
-/-- **The heat flow of a cosine plane wave.** For `α ≤ 1` and `0 ≤ a < b`, the Cauchy heat
-potential in `C_{par,b}^{k+α}(E × [a, b])` of the datum `cos ⟪ξ, ·⟫ ∈ C_b^{k,α}(E)` is
-`exp (-t ‖ξ‖²) cos ⟪ξ, x⟫`. -/
+/-- *The heat flow of a cosine plane wave.* For $`\alpha \le 1` and $`0 \le a < b`, the Cauchy heat
+potential in $`C_{par,b}^{k+\alpha}(E \times [a, b])` of the datum
+$`\cos \langle \xi, \cdot \rangle \in C_b^{k,\alpha}(E)` is
+$`\exp(-t \|\xi\|^2) \cos \langle \xi, x \rangle`. -/
 theorem heatCauchyPotentialL_apply_of_coe_eq_cos_inner (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a)
     {g : CkHolderSpace k α E ℝ} (hg : ⇑g = fun x ↦ cos ⟪ξ, x⟫) (p : slab (E := E) a b) :
     heatCauchyPotentialL hα hab ha g p =
@@ -75,9 +82,9 @@ theorem heatCauchyPotentialL_apply_of_coe_eq_cos_inner (hα : α ≤ 1) (hab : a
   rw [heatCauchyPotentialL_apply, hg,
     heatCauchyPotential_cos_inner ξ (ha.trans (mem_slab.1 p.property).1)]
 
-/-- **The mixed derivatives of the heat flow of a plane wave.** For `α ≤ 1` and `0 ≤ a < b`, every
-field `D_t^r D_x^m u` of the Cauchy heat potential `u` of the datum `cos ⟪ξ, ·⟫ ∈ C_b^{k,α}(E)` is
-bounded by `‖ξ‖ ^ (2 r + m)`. -/
+/-- *The mixed derivatives of the heat flow of a plane wave.* For $`\alpha \le 1` and
+$`0 \le a < b`, every field $`D_t^r D_x^m u` of the Cauchy heat potential $`u` of the datum
+$`\cos \langle \xi, \cdot \rangle \in C_b^{k,\alpha}(E)` is bounded by $`\|\xi\|^{2 r + m}`. -/
 theorem norm_mixedDerivL_heatCauchyPotentialL_le_of_coe_eq_cos_inner (hα : α ≤ 1) (hab : a < b)
     (ha : 0 ≤ a) {g : CkHolderSpace k α E ℝ} (hg : ⇑g = fun x ↦ cos ⟪ξ, x⟫) (r m : ℕ)
     (p : slab (E := E) a b) :
@@ -95,10 +102,11 @@ theorem norm_mixedDerivL_heatCauchyPotentialL_le_of_coe_eq_cos_inner (hα : α �
   · rw [mixedDerivL_of_lt h]
     simp
 
-/-- **The plane wave solution of the heat equation lies in every parabolic Hölder space.** For
-`α ≤ 1`, `0 ≤ a < b`, every order `k` and every `ξ ∈ E`, the map
-`u(x, t) = exp (-t ‖ξ‖²) cos ⟪ξ, x⟫` lies in `C_{par,b}^{k+α}(E × [a, b])`, and each of its
-mixed derivatives `D_t^r D_x^m u` is bounded by `‖ξ‖ ^ (2 r + m)`. -/
+/-- *The plane wave solution of the heat equation lies in every parabolic Hölder space.* For
+$`\alpha \le 1`, $`0 \le a < b`, every order {lean}`k` and every $`\xi \in E`, the map
+$`u(x, t) = \exp(-t \|\xi\|^2) \cos \langle \xi, x \rangle` lies in
+$`C_{par,b}^{k+\alpha}(E \times [a, b])`, and each of its mixed derivatives $`D_t^r D_x^m u` is
+bounded by $`\|\xi\|^{2 r + m}`. -/
 theorem exists_coe_eq_exp_neg_mul_cos_inner (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a) (ξ : E) :
     ∃ u : ParabolicCkHolderSpace k α E ℝ hab,
       (∀ p, u p = exp (-((p : ParabolicSpaceTime E).time * ‖ξ‖ ^ 2)) *
@@ -109,10 +117,10 @@ theorem exists_coe_eq_exp_neg_mul_cos_inner (hα : α ≤ 1) (hab : a < b) (ha :
     heatCauchyPotentialL_apply_of_coe_eq_cos_inner hα hab ha hg,
     norm_mixedDerivL_heatCauchyPotentialL_le_of_coe_eq_cos_inner hα hab ha hg⟩
 
-/-- **`e^{-t} cos x` lies in every parabolic Hölder space.** For `α ≤ 1` and `0 ≤ a < b`, the
-solution `u(x, t) = e^{-t} cos x` of the heat equation on the line lies in
-`C_{par,b}^{k+α}(ℝ × [a, b])` for every order `k`, and every mixed derivative `D_t^r D_x^m u` is
-bounded by `1`. -/
+/-- *$`e^{-t} \cos x` lies in every parabolic Hölder space.* For $`\alpha \le 1` and $`0 \le a < b`,
+the solution $`u(x, t) = e^{-t} \cos x` of the heat equation on the line lies in
+$`C_{par,b}^{k+\alpha}(\mathbb{R} \times [a, b])` for every order {lean}`k`, and every mixed
+derivative $`D_t^r D_x^m u` is bounded by $`1`. -/
 theorem exists_coe_eq_exp_neg_mul_cos (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a) :
     ∃ u : ParabolicCkHolderSpace k α ℝ ℝ hab,
       (∀ p, u p = exp (-(p : ParabolicSpaceTime ℝ).time) * cos (p : ParabolicSpaceTime ℝ).space) ∧
@@ -122,15 +130,17 @@ theorem exists_coe_eq_exp_neg_mul_cos (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤
 
 end Potential
 
-/-! ### The Cauchy problem on `ℝⁿ` -/
+/-! ### The Cauchy problem on $`\mathbb{R}^n` -/
 
 section Euclidean
 
 variable {k : ℕ} {α T : ℝ≥0} {hT : (0 : ℝ) < T} {ι : Type*} [Fintype ι]
 
-/-- **The plane wave is the solution of the Cauchy problem.** For `0 < α < 1` and every order `k`,
-the solution in `C_{par,b}^{(k+2)+α}(ℝⁿ × [0, T])` of the heat equation `∂ₜu - Δu = 0` with initial
-datum `cos ⟪ξ, ·⟫ ∈ C_b^{k+2,α}(ℝⁿ)` is `exp (-t ‖ξ‖²) cos ⟪ξ, x⟫`. -/
+/-- *The plane wave is the solution of the Cauchy problem.* For $`0 < \alpha < 1` and every order
+{lean}`k`, the solution in $`C_{par,b}^{(k+2)+\alpha}(\mathbb{R}^n \times [0, T])` of the heat
+equation $`\partial_t u - \Delta u = 0` with initial datum
+$`\cos \langle \xi, \cdot \rangle \in C_b^{k+2,\alpha}(\mathbb{R}^n)` is
+$`\exp(-t \|\xi\|^2) \cos \langle \xi, x \rangle`. -/
 theorem heatInitialDataCLE_symm_apply_zero_of_coe_eq_cos_inner (hα₀ : 0 < α) (hα₁ : α < 1)
     {ξ : EuclideanSpace ℝ ι} {g : CkHolderSpace (k + 2) α (EuclideanSpace ℝ ι) ℝ}
     (hg : ⇑g = fun x ↦ cos ⟪ξ, x⟫) (p : slab (E := EuclideanSpace ℝ ι) 0 T) :

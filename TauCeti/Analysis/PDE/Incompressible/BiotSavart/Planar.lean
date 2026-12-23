@@ -11,35 +11,42 @@ import TauCeti.Analysis.Calculus.FDeriv.Integrable.Basic
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar Biot–Savart law
 
-In an oriented Euclidean plane with quarter turn `J = o.rightAngleRotation`, let
-`K x = J x / (2π ‖x‖²)` be the Biot–Savart kernel (`Orientation.biotSavartKernel`). The scalar
-vorticity `∂₁u₂ - ∂₂u₁` of a velocity field `u` is the divergence of `-J u`, so a field `u` has
-vorticity `ω` in the sense of distributions when `-J u` has weak divergence `ω`. No weak
-derivative of `u` is needed for this.
+In an oriented Euclidean plane with quarter turn $`J`, the {name}`Orientation.rightAngleRotation` of
+$`o`, let $`K(x) = J(x) / (2\pi \|x\|^2)` be the Biot–Savart kernel
+({name}`Orientation.biotSavartKernel`). The scalar vorticity $`\partial_1 u_2 - \partial_2 u_1` of a
+velocity field $`u` is the divergence of $`-J(u)`, so a field $`u` has vorticity $`\omega` in the
+sense of distributions when $`-J(u)` has weak divergence $`\omega`. No weak derivative of $`u` is
+needed for this.
 
-For every integrable vorticity `ω`, the velocity `ω ⋆ K` is solenoidal with vorticity `ω`.
-Conversely, a solenoidal field `u ∈ Lᵖ`, `1 ≤ p < ∞`, with vorticity `ω` is almost everywhere equal
-to `ω ⋆ K`.
+For every integrable vorticity $`\omega`, the velocity $`\omega \star K` is solenoidal with
+vorticity $`\omega`. Conversely, a solenoidal field $`u \in L^p`, $`1 \le p < \infty`, with
+vorticity $`\omega` is almost everywhere equal to $`\omega \star K`.
 
 ## Main results
 
-* `Orientation.isSolenoidalOn_convolution_biotSavartKernel`: `ω ⋆ K` is solenoidal.
-* `Orientation.hasWeakDivergenceOn_neg_rightAngleRotation_convolution_biotSavartKernel`:
-  `ω ⋆ K` has vorticity `ω`.
-* `Orientation.ae_eq_convolution_biotSavartKernel_iff`: **the planar Biot–Savart law**.
+* {forward}`Orientation.isSolenoidalOn_convolution_biotSavartKernel`: $`\omega \star K` is
+  solenoidal.
+* {forward}`Orientation.hasWeakDivergenceOn_neg_rightAngleRotation_convolution_biotSavartKernel`:
+  $`\omega \star K` has vorticity $`\omega`.
+* {forward}`Orientation.ae_eq_convolution_biotSavartKernel_iff`: *the planar Biot–Savart law*.
 
-A field with weak derivative `U` has vorticity `Orientation.weakScalarVorticity U = -trace (J U)`
-(`Orientation.hasWeakDivergenceOn_neg_rightAngleRotation`, in
-`TauCeti.Analysis.PDE.Incompressible.Vorticity.Pairing`). This is how the law applies to Sobolev
-fields.
+A field with weak derivative $`U` has vorticity
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Vorticity.Pairing")}`Orientation.weakScalarVorticity`
+of $`U`, that is $`-\operatorname{trace}(J U)`
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.Vorticity.Pairing")}`Orientation.hasWeakDivergenceOn_neg_rightAngleRotation`,
+in {module -checked}`TauCeti.Analysis.PDE.Incompressible.Vorticity.Pairing`). This is how the law
+applies to Sobolev fields.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press (2002), Proposition 2.1.
 -/
 
@@ -67,8 +74,8 @@ theorem biotSavartKernel_eq_rightAngleRotation_divergenceKernel (x : E) :
     volume_real_ball_of_finrank_eq_two hfin 0 zero_le_one, Real.rpow_neg (norm_nonneg x)]
   norm_num [mul_comm]
 
-/-- The velocity `ω ⋆ K` is the convolution `ω ⋆ G` with the divergence kernel, turned by a right
-angle. -/
+/-- The velocity $`\omega \star K` is the convolution $`\omega \star G` with the divergence kernel,
+turned by a right angle. -/
 theorem convolution_biotSavartKernel_apply (ω : E → ℝ) (x : E) :
     (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x = J ((ω ⋆[lsmul ℝ ℝ] divergenceKernel volume) x) := by
   simp only [convolution_lsmul, o.biotSavartKernel_eq_rightAngleRotation_divergenceKernel]
@@ -77,9 +84,9 @@ theorem convolution_biotSavartKernel_apply (ω : E → ℝ) (x : E) :
   simp
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- In the plane, the integrand of the distributional curl of a field, tested with `f` in the
-directions `a` and `b`, is `⟪J a, b⟫` times that of the divergence of the field turned by a right
-angle. Here `v` is the value of the field at `x`. -/
+/-- In the plane, the integrand of the distributional curl of a field, tested with {lean}`f` in the
+directions {lean}`a` and {lean}`b`, is $`\langle J(a), b \rangle` times that of the divergence of
+the field turned by a right angle. Here {lean}`v` is the value of the field at {lean}`x`. -/
 private theorem fderiv_mul_inner_sub_fderiv_mul_inner (f : E → ℝ) (x v a b : E) :
     fderiv ℝ f x b * ⟪v, a⟫_ℝ - fderiv ℝ f x a * ⟪v, b⟫_ℝ = ⟪J a, b⟫_ℝ * ⟪J v, ∇ f x⟫_ℝ := by
   rw [o.inner_rightAngleRotation_left, o.inner_rightAngleRotation_left, o.areaForm_mul_areaForm,
@@ -89,7 +96,8 @@ private theorem fderiv_mul_inner_sub_fderiv_mul_inner (f : E → ℝ) (x v a b :
 
 variable {ω : E → ℝ} {u : E → E}
 
-/-- **The Biot–Savart velocity `ω ⋆ K` of an integrable vorticity `ω` is solenoidal.** -/
+/-- *The Biot–Savart velocity $`\omega \star K` of an integrable vorticity {lean}`ω` is solenoidal.*
+-/
 theorem isSolenoidalOn_convolution_biotSavartKernel (hω : Integrable ω) :
     IsSolenoidalOn volume ⊤ (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) := by
   set g := ω ⋆[lsmul ℝ ℝ] divergenceKernel volume
@@ -113,8 +121,9 @@ theorem isSolenoidalOn_convolution_biotSavartKernel (hω : Integrable ω) :
     hω.integral_fderiv_mul_inner_convolution_divergenceKernel_comm hφ φ.hasCompactSupport,
     sub_self]
 
-/-- **The Biot–Savart velocity `ω ⋆ K` of an integrable vorticity `ω` has vorticity `ω`**: the
-divergence of `-J (ω ⋆ K)`, which is the scalar vorticity of `ω ⋆ K`, is `ω`. -/
+/-- *The Biot–Savart velocity $`\omega \star K` of an integrable vorticity {lean}`ω` has vorticity
+{lean}`ω`*: the divergence of $`-J(\omega \star K)`, which is the scalar vorticity of
+$`\omega \star K`, is {lean}`ω`. -/
 theorem hasWeakDivergenceOn_neg_rightAngleRotation_convolution_biotSavartKernel
     (hω : Integrable ω) :
     HasWeakDivergenceOn volume ⊤
@@ -124,10 +133,12 @@ theorem hasWeakDivergenceOn_neg_rightAngleRotation_convolution_biotSavartKernel
   simpa only [o.convolution_biotSavartKernel_apply, rightAngleRotation_rightAngleRotation,
     neg_neg] using hω.hasWeakDivergenceOn_convolution_divergenceKernel (μ := volume)
 
-/-- **The planar Biot–Savart law.** Let `ω` be integrable and `u ∈ Lᵖ` with `1 ≤ p < ∞`. Then
-`u = ω ⋆ K` almost everywhere if and only if `u` is solenoidal with scalar vorticity `ω`, that
-is, `-J u` has weak divergence `ω`. For a field with a weak derivative, the vorticity is given by
-`Orientation.hasWeakDivergenceOn_neg_rightAngleRotation`. -/
+/-- *The planar Biot–Savart law.* Let {lean}`ω` be integrable and $`u \in L^p` with
+$`1 \le p < \infty`. Then $`u = \omega \star K` almost everywhere if and only if {lean}`u` is
+solenoidal with scalar vorticity {lean}`ω`, that is, $`-J(u)` has weak divergence {lean}`ω`. For a
+field with a weak derivative, the vorticity is given by
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Vorticity.Pairing")}`Orientation.hasWeakDivergenceOn_neg_rightAngleRotation`.
+-/
 theorem ae_eq_convolution_biotSavartKernel_iff {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ⊤)
     (hup : MemLp u p) (hω : Integrable ω) :
     u =ᵐ[volume] ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel ↔

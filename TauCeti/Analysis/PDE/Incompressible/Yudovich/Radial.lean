@@ -7,13 +7,17 @@ module
 
 public import TauCeti.Analysis.PDE.Incompressible.Yudovich
 import TauCeti.Analysis.PDE.Incompressible.BiotSavart.Radial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial Yudovich solutions
 
-A radial vorticity `ω₀ ∈ L¹ ∩ L^∞` on an oriented Euclidean plane is a stationary Yudovich solution
-of the two-dimensional Euler equations (`Orientation.isYudovichSolution_const_of_radial`): its
-velocity turns every circle about the origin rigidly, so the flow preserves `ω₀`.
+A radial vorticity $`\omega_0 \in L^1 \cap L^{\infty}` on an oriented Euclidean plane is a
+stationary Yudovich solution of the two-dimensional Euler equations
+({forward}`Orientation.isYudovichSolution_const_of_radial`): its velocity turns every circle about
+the origin rigidly, so the flow preserves $`\omega_0`.
 -/
 
 public section
@@ -28,10 +32,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] [MeasurableSpace E] [BorelSpace E] (o : Orientation ℝ E (Fin 2))
   {ω₀ : E → ℝ} {M : ℝ}
 
-/-- **Check: radial vorticities are stationary.** A radial vorticity `ω₀`, bounded and
-integrable, is a stationary Yudovich solution on every `[a, b)`, `ω t = ω₀`. Its flow turns the
-circle of radius `r` about the origin rigidly, at the angular velocity
-`(1 / (2π r²)) ∫_{‖y‖ ≤ r} ω₀` (`Orientation.isFlowOn_convolution_biotSavartKernel_rotation`). -/
+/-- *Check: radial vorticities are stationary.* A radial vorticity {lean}`ω₀`, bounded and
+integrable, is a stationary Yudovich solution on every $`[a, b)`, $`\omega t = \omega_0`. Its flow
+turns the circle of radius $`r` about the origin rigidly, at the angular velocity
+$`(1 / (2\pi r^2)) \int_{\|y\| \le r} \omega_0`
+({name}`Orientation.isFlowOn_convolution_biotSavartKernel_rotation`). -/
 theorem isYudovichSolution_const_of_radial (hω : ∀ y z : E, ‖y‖ = ‖z‖ → ω₀ y = ω₀ z)
     (hω₀ : Integrable ω₀) (hM : ∀ᵐ y, ‖ω₀ y‖ ≤ M) (a b : ℝ) :
     o.IsYudovichSolution ω₀ (fun _ ↦ ω₀) a b :=

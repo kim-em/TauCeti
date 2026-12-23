@@ -12,41 +12,47 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Potential
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Potential
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson's equation with compactly supported data
 
-Let `E` be a nontrivial finite-dimensional real inner product space of dimension `d`. This file
-shows that Poisson's equation `Δu = g` has a solution `u` of class `C^k` on all of `E` for every
-`C^k` function `g` with compact support, `2 ≤ k ≤ ∞`, and deduces that `Δu = f` can be solved near
-any compact subset `K` of an open set `Ω` on which `f` is `C^k`.
+Let $`E` be a nontrivial finite-dimensional real inner product space of dimension $`d`. This file
+shows that Poisson's equation $`\Delta u = g` has a solution $`u` of class $`C^k` on all of $`E` for
+every $`C^k` function $`g` with compact support, $`2 \le k \le \infty`, and deduces that
+$`\Delta u = f` can be solved near any compact subset $`K` of an open set $`\Omega` on which $`f` is
+$`C^k`.
 
-For `d ≥ 2`, a solution is obtained as minus the Newtonian potential of `g`. The potentials are
-constructed on the model spaces `EuclideanSpace ℝ (Fin d)`
-(`TauCeti.laplacian_newtonianKernel_convolution`, for `d ≥ 3`) and `ℂ`
-(`TauCeti.laplacian_planarNewtonianKernel_convolution`, for `d = 2`). For `d = 1`, a solution is
-a double primitive of `g` on `ℝ` (`ContDiff.exists_contDiff_laplacian_eq_real`, which needs no
-compact support). These solutions are transported to `E` along a linear isometry, which commutes
-with the Laplacian (`TauCeti.laplacian_comp_linearIsometryEquiv_right`). For the
-local statement, `f` is first replaced by a compactly supported `C^k` function equal to it near
-`K` (`ContDiffOn.exists_contDiff_eventuallyEq_on_isCompact`).
+For $`d \ge 2`, a solution is obtained as minus the Newtonian potential of $`g`. The potentials are
+constructed on the model spaces {forward_lean}`EuclideanSpace ℝ (Fin d)`
+({name}`TauCeti.laplacian_newtonianKernel_convolution`, for $`d \ge 3`) and $`\mathbb{C}`
+({name}`TauCeti.laplacian_planarNewtonianKernel_convolution`, for $`d = 2`). For $`d = 1`, a
+solution is a double primitive of $`g` on $`\mathbb{R}`
+({forward}`ContDiff.exists_contDiff_laplacian_eq_real`, which needs no compact support). These
+solutions are transported to $`E` along a linear isometry, which commutes with the Laplacian
+({name}`TauCeti.laplacian_comp_linearIsometryEquiv_right`). For the local statement, $`f` is first
+replaced by a compactly supported $`C^k` function equal to it near $`K`
+({name}`ContDiffOn.exists_contDiff_eventuallyEq_on_isCompact`).
 
-Local solutions of this kind are the building blocks of the solution of `Δv = f` on an arbitrary
-open set `Ω` along a compact exhaustion
-(`TauCeti.Analysis.InnerProductSpace.Laplacian.Exhaustion`).
+Local solutions of this kind are the building blocks of the solution of $`\Delta v = f` on an
+arbitrary open set $`\Omega` along a compact exhaustion
+({module -checked}`TauCeti.Analysis.InnerProductSpace.Laplacian.Exhaustion`).
 
 ## Main declarations
 
-* `TauCeti.exists_contDiff_laplacian_eq_of_hasCompactSupport`: for `g` of class `C^k` with
-  compact support there is `u` of class `C^k` with `Δu = g`.
-* `ContDiff.exists_contDiff_laplacian_eq_real`: on `ℝ`, every `C^k` function `g` is `Δu` for
-  some `u` of class `C^k`.
-* `TauCeti.exists_contDiff_laplacian_eventuallyEq_nhdsSet`: for `f` of class `C^k` on an open
-  set `Ω` and a compact `K ⊆ Ω` there is `u` of class `C^k` with `Δu = f` near `K`.
+* {forward}`TauCeti.exists_contDiff_laplacian_eq_of_hasCompactSupport`: for $`g` of class $`C^k`
+  with compact support there is $`u` of class $`C^k` with $`\Delta u = g`.
+* {forward}`ContDiff.exists_contDiff_laplacian_eq_real`: on $`\mathbb{R}`, every $`C^k` function
+  $`g` is $`\Delta u` for some $`u` of class $`C^k`.
+* {forward}`TauCeti.exists_contDiff_laplacian_eventuallyEq_nhdsSet`: for $`f` of class $`C^k` on an
+  open set $`\Omega` and a compact $`K \subseteq \Omega` there is $`u` of class $`C^k` with
+  $`\Delta u = f` near $`K`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.1, Theorem 1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.1, Theorem 1.
 -/
 
 public section
@@ -59,8 +65,8 @@ open scoped Convolution
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Poisson's equation on the line.** On `ℝ`, every `C^k` function is the Laplacian, that is
-the second derivative, of a `C^k` function; no compact support is needed. -/
+/-- *Poisson's equation on the line.* On $`\mathbb{R}`, every $`C^k` function is the Laplacian, that
+is the second derivative, of a $`C^k` function; no compact support is needed. -/
 theorem _root_.ContDiff.exists_contDiff_laplacian_eq_real {k : ℕ∞} {g : ℝ → F}
     (hg : ContDiff ℝ k g) :
     ∃ u : ℝ → F, ContDiff ℝ k u ∧ Δ u = g := by
@@ -71,8 +77,8 @@ theorem _root_.ContDiff.exists_contDiff_laplacian_eq_real {k : ℕ∞} {g : ℝ 
     funext (hG.continuous.deriv_integral _ 0), funext (hg.continuous.deriv_integral g 0)]
 
 omit [CompleteSpace F] in
-/-- Solvability of `Δu = g` for compactly supported `C^k` data transfers along a linear isometry
-`E ≃ E'`. -/
+/-- Solvability of $`\Delta u = g` for compactly supported $`C^k` data transfers along a linear
+isometry $`E \simeq E'`. -/
 private theorem exists_contDiff_laplacian_eq_of_linearIsometryEquiv {E' : Type*}
     [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E'] (l : E ≃ₗᵢ[ℝ] E')
     {k : ℕ∞} (h : ∀ g' : E' → F, ContDiff ℝ k g' → HasCompactSupport g' →
@@ -86,9 +92,9 @@ private theorem exists_contDiff_laplacian_eq_of_linearIsometryEquiv {E' : Type*}
   ext x
   simp
 
-/-- **Poisson's equation with compactly supported data.** In a nontrivial finite-dimensional real
-inner product space, every `C^k` function `g` with compact support, `2 ≤ k ≤ ∞`, is the Laplacian
-of a `C^k` function on the whole space. -/
+/-- *Poisson's equation with compactly supported data.* In a nontrivial finite-dimensional real
+inner product space, every $`C^k` function {lean}`g` with compact support, $`2 \le k \le \infty`, is
+the Laplacian of a $`C^k` function on the whole space. -/
 theorem exists_contDiff_laplacian_eq_of_hasCompactSupport [Nontrivial E] {k : ℕ∞} (hk : 2 ≤ k)
     {g : E → F} (hg : ContDiff ℝ k g) (hc : HasCompactSupport g) :
     ∃ u : E → F, ContDiff ℝ k u ∧ Δ u = g := by
@@ -116,10 +122,10 @@ theorem exists_contDiff_laplacian_eq_of_hasCompactSupport [Nontrivial E] {k : �
     rw [laplacian_neg, laplacian_newtonianKernel_convolution hE3.ne' (by omega) (hg'.of_le hk') hc',
       neg_neg]
 
-/-- **Local solvability of Poisson's equation.** In a nontrivial finite-dimensional real inner
-product space, let `f` be of class `C^k`, `2 ≤ k ≤ ∞`, on an open set `Ω`, and let
-`K ⊆ Ω` be compact. Then some `C^k` function `u` on the whole space satisfies `Δu = f` on a
-neighbourhood of `K`. -/
+/-- *Local solvability of Poisson's equation.* In a nontrivial finite-dimensional real inner product
+space, let {lean}`f` be of class $`C^k`, $`2 \le k \le \infty`, on an open set {lean}`Ω`, and let
+$`K \subseteq \Omega` be compact. Then some $`C^k` function $`u` on the whole space satisfies
+$`\Delta u = f` on a neighbourhood of {lean}`K`. -/
 theorem exists_contDiff_laplacian_eventuallyEq_nhdsSet [Nontrivial E] {k : ℕ∞}
     (hk : 2 ≤ k) {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) {f : E → F}
     (hf : ContDiffOn ℝ k f Ω) :

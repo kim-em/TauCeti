@@ -13,80 +13,91 @@ import TauCeti.Analysis.PDE.Incompressible.Convolution
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Measure.Haar.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convective term of Leray's regularized equations
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, for
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, for
 example Lebesgue measure. Leray constructs weak solutions of the Navier–Stokes equations as limits
 of solutions of the regularized equations
 
-`∂ₜu + ℙ ((ρ ⋆ u) · ∇) u = ν Δu + ℙf`, `div u = 0`,
+$`\partial_t u + \mathbb{P}((\rho \star u) \cdot \nabla) u = \nu \Delta u + \mathbb{P} f`,
+$`\operatorname{div}(u) = 0`,
 
-in which the velocity that transports `u` is the mollification `ρ ⋆ u` of `u` by a scalar kernel
-`ρ`. For `ρ ∈ L²` and `u ∈ L²`, the field `ρ ⋆ u` is bounded. So the regularized convective term
-is defined for every `u ∈ L²_σ(E)`, as a functional on `H¹_σ(E)`, with no derivative or higher
-integrability of `u`. This file constructs it and proves the two properties on which the existence
-theory of the regularized equations rests: as a function of `u` it is Lipschitz on bounded sets,
-and it vanishes when tested against `u` itself, so it drops out of the energy equality.
+in which the velocity that transports $`u` is the mollification $`\rho \star u` of $`u` by a scalar
+kernel $`\rho`. For $`\rho \in L^2` and $`u \in L^2`, the field $`\rho \star u` is bounded. So the
+regularized convective term is defined for every $`u \in L^2_{\sigma}(E)`, as a functional on
+$`H^1_{\sigma}(E)`, with no derivative or higher integrability of $`u`. This file constructs it and
+proves the two properties on which the existence theory of the regularized equations rests: as a
+function of $`u` it is Lipschitz on bounded sets, and it vanishes when tested against $`u` itself,
+so it drops out of the energy equality.
 
-The Lipschitz constant grows with `‖ρ‖₂`, which tends to infinity along a mollifier `ρ_ε` as
-`ε → 0`. Passing to the limit needs bounds that depend on the kernel only through `‖ρ‖₁`, which is
-`1` for every mollifier. In dimension `d ∈ {2, 3, 4}`, Young's inequality `‖ρ ⋆ u‖₄ ≤ ‖ρ‖₁ ‖u‖₄`
-and Ladyzhenskaya's inequality give such a bound for `u ∈ H¹_σ(E)`,
+The Lipschitz constant grows with $`\|\rho\|_2`, which tends to infinity along a mollifier
+$`\rho_{\varepsilon}` as $`\varepsilon \to 0`. Passing to the limit needs bounds that depend on the
+kernel only through $`\|\rho\|_1`, which is $`1` for every mollifier. In dimension
+$`d \in \{2, 3, 4\}`, Young's inequality $`\|\rho \star u\|_4 \le \|\rho\|_1 \|u\|_4` and
+Ladyzhenskaya's inequality give such a bound for $`u \in H^1_{\sigma}(E)`,
 
-`‖ℙ ((ρ ⋆ u) · ∇) u‖ ≤ ‖ρ‖₁ C² ‖u‖₂ ^ (2 - d / 2) ‖∇u‖₂ ^ (d / 2)`,
+$`\|\mathbb{P}((\rho \star u) \cdot \nabla) u\| \le \|\rho\|_1 C^2 \|u\|_2^{2 - d/2} \|\nabla u\|_2^{d/2}`,
 
-and, for a family `u(t)` in the energy class `L^∞(L²) ∩ L²(H¹_σ)`, a bound on
-`ℙ ((ρ ⋆ u) · ∇) u` in `L^{4/d}((H¹_σ)*)` by the energy norms. This bounds the convective part of
-the time derivatives of the regularized solutions, uniformly in the mollifier, as the compactness
-argument needs.
+and, for a family $`u(t)` in the energy class $`L^{\infty}(L^2) \cap L^2(H^1_{\sigma})`, a bound on
+$`\mathbb{P}((\rho \star u) \cdot \nabla) u` in $`L^{4/d}((H^1_{\sigma})^*)` by the energy norms.
+This bounds the convective part of the time derivatives of the regularized solutions, uniformly in
+the mollifier, as the compactness argument needs.
 
 The regularized convective term is the convective functional
-`TauCeti.SolenoidalW1p.convectiveL μ (ρ ⋆ u) w` of the bounded field `ρ ⋆ u`, the weak form
-`v ↦ -∫ ⟪w, ((ρ ⋆ u) · ∇) v⟫` of `div (w ⊗ (ρ ⋆ u))`, where `(b ⊗ a)ⱼₖ = bⱼ aₖ`. So the
-regularized equations are the linear Stokes system of `TauCeti.IsLinearStokesSolution` with the
-matrix force `F = -(u ⊗ (ρ ⋆ u))`.
+{name}`TauCeti.SolenoidalW1p.convectiveL` μ (ρ ⋆ u) w, for the measure μ, the field ρ ⋆ u and w of
+the bounded field $`\rho \star u`, the weak form
+$`v \mapsto -\int \langle w, ((\rho \star u) \cdot \nabla) v \rangle` of
+$`\operatorname{div}(w \otimes (\rho \star u))`, where $`(b \otimes a)_{jk} = b_j a_k`. So the
+regularized equations are the linear Stokes system of {name}`TauCeti.IsLinearStokesSolution` with
+the matrix force $`F = -(u \otimes (\rho \star u))`.
 
 ## Main declarations
 
-* `TauCeti.lerayVelocityL`: the mollified velocity `u ↦ ρ ⋆ u`, a continuous linear map
-  `L²(E; E) → L^∞(E; E)` that maps `L²_σ(E)` into `L^∞_σ(E)`
-  (`TauCeti.lerayVelocityL_mem_solenoidalLp`).
-* `TauCeti.SolenoidalW1p.lerayConvectiveL`: Leray's regularized convective term
-  `(u, w) ↦ ℙ ((ρ ⋆ u) · ∇) w` for a scalar kernel `ρ ∈ L²`, as a continuous bilinear map from
-  `L²_σ(E)` to the dual of `H¹_σ(E)`, with
-  `‖ℙ ((ρ ⋆ u) · ∇) w‖ ≤ ‖ρ‖₂ ‖u‖₂ ‖w‖₂`
-  (`TauCeti.SolenoidalW1p.norm_lerayConvectiveL_apply_apply_le`).
-* `TauCeti.SolenoidalW1p.lipschitzOnWith_lerayConvectiveL_apply_self`: the nonlinearity
-  `u ↦ ℙ ((ρ ⋆ u) · ∇) u` is Lipschitz with constant `2 r ‖ρ‖₂` on the ball of radius `r`.
-* `TauCeti.SolenoidalW1p.lerayConvectiveL_apply_toLpL_apply_self`: the energy cancellation
-  `⟪((ρ ⋆ u) · ∇) v, v⟫ = 0` for `v ∈ H¹_σ(E)`.
-* `TauCeti.SolenoidalW1p.norm_lerayConvectiveL_apply_apply_le_of_memLp`: the bound
-  `‖ℙ ((ρ ⋆ u) · ∇) w‖ ≤ ‖ρ‖₁ ‖u‖₄ ‖w‖₄`, from Young's inequality
-  `TauCeti.eLpNorm_lerayVelocityL_apply_le`.
-* `TauCeti.SolenoidalW1p.norm_lerayConvectiveL_toLpL_apply_toLpL_self_le`: the bound on `H¹_σ(E)`
-  by `‖ρ‖₁` and the `L²` norms of `u` and `∇u`, in dimension `d ∈ {2, 3, 4}`.
-* `TauCeti.SolenoidalW1p.eLpNorm_lerayConvectiveL_comp_le`,
-  `TauCeti.SolenoidalW1p.memLp_lerayConvectiveL_comp`: the regularized nonlinearity of a family in
-  the energy class lies in `L^{4/d}((H¹_σ)*)` in time, with a bound by `‖ρ‖₁` and the energy norms.
+* {forward}`TauCeti.lerayVelocityL`: the mollified velocity $`u \mapsto \rho \star u`, a continuous
+  linear map $`L^2(E; E) \to L^{\infty}(E; E)` that maps $`L^2_{\sigma}(E)` into
+  $`L^{\infty}_{\sigma}(E)` ({forward}`TauCeti.lerayVelocityL_mem_solenoidalLp`).
+* {forward}`TauCeti.SolenoidalW1p.lerayConvectiveL`: Leray's regularized convective term
+  $`(u, w) \mapsto \mathbb{P}((\rho \star u) \cdot \nabla) w` for a scalar kernel $`\rho \in L^2`,
+  as a continuous bilinear map from $`L^2_{\sigma}(E)` to the dual of $`H^1_{\sigma}(E)`, with
+  $`\|\mathbb{P}((\rho \star u) \cdot \nabla) w\| \le \|\rho\|_2 \|u\|_2 \|w\|_2`
+  ({forward}`TauCeti.SolenoidalW1p.norm_lerayConvectiveL_apply_apply_le`).
+* {forward}`TauCeti.SolenoidalW1p.lipschitzOnWith_lerayConvectiveL_apply_self`: the nonlinearity
+  $`u \mapsto \mathbb{P}((\rho \star u) \cdot \nabla) u` is Lipschitz with constant
+  $`2 r \|\rho\|_2` on the ball of radius $`r`.
+* {forward}`TauCeti.SolenoidalW1p.lerayConvectiveL_apply_toLpL_apply_self`: the energy cancellation
+  $`\langle ((\rho \star u) \cdot \nabla) v, v \rangle = 0` for $`v \in H^1_{\sigma}(E)`.
+* {forward}`TauCeti.SolenoidalW1p.norm_lerayConvectiveL_apply_apply_le_of_memLp`: the bound
+  $`\|\mathbb{P}((\rho \star u) \cdot \nabla) w\| \le \|\rho\|_1 \|u\|_4 \|w\|_4`, from Young's
+  inequality {forward}`TauCeti.eLpNorm_lerayVelocityL_apply_le`.
+* {forward}`TauCeti.SolenoidalW1p.norm_lerayConvectiveL_toLpL_apply_toLpL_self_le`: the bound on
+  $`H^1_{\sigma}(E)` by $`\|\rho\|_1` and the $`L^2` norms of $`u` and $`\nabla u`, in dimension
+  $`d \in \{2, 3, 4\}`.
+* {forward}`TauCeti.SolenoidalW1p.eLpNorm_lerayConvectiveL_comp_le`,
+  {forward}`TauCeti.SolenoidalW1p.memLp_lerayConvectiveL_comp`: the regularized nonlinearity of a
+  family in the energy class lies in $`L^{4/d}((H^1_{\sigma})^*)` in time, with a bound by
+  $`\|\rho\|_1` and the energy norms.
 
-The velocity `ρ ⋆ u` is solenoidal by `TauCeti.isSolenoidalOn_convolution_of_memLp`.
-`TauCeti.SolenoidalW1p.lerayConvectiveL_apply_apply` identifies the regularized convective term
-with the convective functional of `ρ ⋆ u`, so the cancellation is that of the convective
-functional of a bounded solenoidal field,
-`TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply_self`.
+The velocity $`\rho \star u` is solenoidal by {name}`TauCeti.isSolenoidalOn_convolution_of_memLp`.
+{forward}`TauCeti.SolenoidalW1p.lerayConvectiveL_apply_apply` identifies the regularized convective
+term with the convective functional of $`\rho \star u`, so the cancellation is that of the
+convective functional of a bounded solenoidal field,
+{name}`TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply_self`.
 
 ## References
 
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. 63 (1934),
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. 63 (1934),
   193–248 (the regularized equations).
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
   Theorem 4.2 and Lemma 4.3.
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter II, §1 (the trilinear form and its antisymmetry) and Chapter III, §3 (the bound on the
-  time derivative in `L^{4/d}`).
+  time derivative in $`L^{4/d}`).
 -/
 
 public section
@@ -103,22 +114,24 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Leray's mollified velocity -/
 
-/-- **Leray's mollified velocity.** Convolution with a kernel `ρ ∈ L²(E; ℝ)`, as a continuous
-linear map `L²(E; E) → L^∞(E; E)` that sends the class of `u` to the class of `ρ ⋆ u`,
-`(ρ ⋆ u)(x) = ∫ ρ(y) u(x - y) dy` (`TauCeti.coeFn_lerayVelocityL`). -/
+/-- *Leray's mollified velocity.* Convolution with a kernel $`\rho \in L^2(E; \mathbb{R})`, as a
+continuous linear map $`L^2(E; E) \to L^{\infty}(E; E)` that sends the class of $`u` to the class of
+$`\rho \star u`, $`(\rho \star u)(x) = \int \rho(y) u(x - y) \, dy`
+({forward}`TauCeti.coeFn_lerayVelocityL`). -/
 def lerayVelocityL (ρ : Lp ℝ 2 μ) : Lp E 2 μ →L[ℝ] Lp E ∞ μ :=
   haveI : μ.IsNegInvariant := Measure.isNegInvariant_of_isAddRightInvariant μ
   (lsmul ℝ ℝ : ℝ →L[ℝ] E →L[ℝ] E).convolutionLpL μ
     (by rw [ENNReal.inv_top, add_zero, ENNReal.inv_two_add_inv_two]) ρ
 
 /-- Leray's mollified velocity is represented almost everywhere by the pointwise convolution
-`ρ ⋆ u`. -/
+{lean}`ρ ⋆ u`. -/
 theorem coeFn_lerayVelocityL (ρ : Lp ℝ 2 μ) (u : Lp E 2 μ) :
     lerayVelocityL ρ u =ᵐ[μ] (ρ : E → ℝ) ⋆[lsmul ℝ ℝ, μ] (u : E → E) :=
   haveI : μ.IsNegInvariant := Measure.isNegInvariant_of_isAddRightInvariant μ
   (lsmul ℝ ℝ : ℝ →L[ℝ] E →L[ℝ] E).coeFn_convolutionLpL _ ρ u
 
-/-- **Young's inequality** for Leray's mollified velocity: `‖ρ ⋆ u‖_∞ ≤ ‖ρ‖₂ ‖u‖₂`. -/
+/-- *Young's inequality* for Leray's mollified velocity:
+$`\|\rho \star u\|_{\infty} \le \|\rho\|_2 \|u\|_2`. -/
 theorem norm_lerayVelocityL_apply_le (ρ : Lp ℝ 2 μ) (u : Lp E 2 μ) :
     ‖lerayVelocityL ρ u‖ ≤ ‖ρ‖ * ‖u‖ := by
   have : μ.IsNegInvariant := Measure.isNegInvariant_of_isAddRightInvariant μ
@@ -126,8 +139,8 @@ theorem norm_lerayVelocityL_apply_le (ρ : Lp ℝ 2 μ) (u : Lp E 2 μ) :
   rw [mul_assoc]
   exact mul_le_of_le_one_left (by positivity) opNorm_lsmul_le
 
-/-- **Young's inequality in `Lᵖ`** for Leray's mollified velocity: `‖ρ ⋆ u‖_p ≤ ‖ρ‖₁ ‖u‖_p` for
-`1 ≤ p`. Both sides may be infinite. -/
+/-- *Young's inequality in $`L^p`* for Leray's mollified velocity:
+$`\|\rho \star u\|_p \le \|\rho\|_1 \|u\|_p` for $`1 \le p`. Both sides may be infinite. -/
 theorem eLpNorm_lerayVelocityL_apply_le (ρ : Lp ℝ 2 μ) (u : Lp E 2 μ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (lerayVelocityL ρ u) p μ ≤ eLpNorm ρ 1 μ * eLpNorm u p μ := by
   have : μ.IsNegInvariant := Measure.isNegInvariant_of_isAddRightInvariant μ
@@ -137,7 +150,7 @@ theorem eLpNorm_lerayVelocityL_apply_le (ρ : Lp ℝ 2 μ) (u : Lp E 2 μ) {p : 
   rw [mul_assoc]
   exact mul_le_of_le_one_left' opENorm_lsmul_le
 
-/-- The mollification `ρ ⋆ u` of `u ∈ L²_σ(E)` is a bounded solenoidal field. -/
+/-- The mollification {lean}`ρ ⋆ u` of $`u \in L^2_{\sigma}(E)` is a bounded solenoidal field. -/
 theorem lerayVelocityL_mem_solenoidalLp (ρ : Lp ℝ 2 μ) {u : Lp E 2 μ}
     (hu : u ∈ solenoidalLp E 2 μ) : lerayVelocityL ρ u ∈ solenoidalLp E ∞ μ :=
   mem_solenoidalLp_iff.2 <| (isSolenoidalOn_convolution_of_memLp ENNReal.ofNat_ne_top
@@ -146,11 +159,12 @@ theorem lerayVelocityL_mem_solenoidalLp (ρ : Lp ℝ 2 μ) {u : Lp E 2 μ}
 
 namespace SolenoidalW1p
 
-/-- **Leray's regularized convective term.** For a scalar kernel `ρ ∈ L²(E; ℝ)`, the continuous
-bilinear map that sends `u, w ∈ L²_σ(E)` to the convective functional of the bounded solenoidal
-field `ρ ⋆ u` on `w`, the weak form of `ℙ ((ρ ⋆ u) · ∇) w`
-(`TauCeti.SolenoidalW1p.lerayConvectiveL_apply_apply_apply`). The nonlinearity of Leray's
-regularized equations is `u ↦ lerayConvectiveL ρ u u`. -/
+/-- *Leray's regularized convective term.* For a scalar kernel $`\rho \in L^2(E; \mathbb{R})`, the
+continuous bilinear map that sends $`u, w \in L^2_{\sigma}(E)` to the convective functional of the
+bounded solenoidal field $`\rho \star u` on $`w`, the weak form of
+$`\mathbb{P}((\rho \star u) \cdot \nabla) w`
+({forward}`TauCeti.SolenoidalW1p.lerayConvectiveL_apply_apply_apply`). The nonlinearity of Leray's
+regularized equations is {lean}`fun u ↦ lerayConvectiveL ρ u u`. -/
 def lerayConvectiveL (ρ : Lp ℝ 2 μ) :
     (solenoidalLp E 2 μ).toSubmodule →L[ℝ] (solenoidalLp E 2 μ).toSubmodule →L[ℝ]
       StrongDual ℝ (SolenoidalW1p E 2 μ) :=
@@ -158,15 +172,16 @@ def lerayConvectiveL (ρ : Lp ℝ 2 μ) :
     (Submodule.subtypeL _)
 
 /-- Leray's regularized convective term is the convective functional of the mollified velocity
-`ρ ⋆ u`, so it is the divergence of the matrix field `w ⊗ (ρ ⋆ u)`
-(`TauCeti.SolenoidalW1p.convectiveL_apply_apply`). -/
+$`\rho \star u`, so it is the divergence of the matrix field $`w \otimes (\rho \star u)`
+({name}`TauCeti.SolenoidalW1p.convectiveL_apply_apply`). -/
 theorem lerayConvectiveL_apply_apply (ρ : Lp ℝ 2 μ)
     (u w : (solenoidalLp E 2 μ).toSubmodule) :
     lerayConvectiveL ρ u w = convectiveL μ (lerayVelocityL ρ u) w :=
   (rfl)
 
-/-- Leray's regularized convective term sends `v ∈ H¹_σ(E)` to `-∫ ⟪w, ((ρ ⋆ u) · ∇) v⟫`, where
-`(ρ ⋆ u)(x) = ∫ ρ(y) u(x - y) dy`. -/
+/-- Leray's regularized convective term sends $`v \in H^1_{\sigma}(E)` to
+$`-\int \langle w, ((\rho \star u) \cdot \nabla) v \rangle`, where
+$`(\rho \star u)(x) = \int \rho(y) u(x - y) \, dy`. -/
 theorem lerayConvectiveL_apply_apply_apply (ρ : Lp ℝ 2 μ) (u w : (solenoidalLp E 2 μ).toSubmodule)
     (v : SolenoidalW1p E 2 μ) :
     lerayConvectiveL ρ u w v = -∫ x, ⟪(w : Lp E 2 μ) x,
@@ -177,8 +192,9 @@ theorem lerayConvectiveL_apply_apply_apply (ρ : Lp ℝ 2 μ) (u w : (solenoidal
   filter_upwards [coeFn_lerayVelocityL ρ (u : Lp E 2 μ)] with x hx
   rw [hx]
 
-/-- **Leray's regularized convective term is bounded:**
-`‖ℙ ((ρ ⋆ u) · ∇) w‖ ≤ ‖ρ‖₂ ‖u‖₂ ‖w‖₂` in the dual of `H¹_σ(E)`. -/
+/-- *Leray's regularized convective term is bounded:*
+$`\|\mathbb{P}((\rho \star u) \cdot \nabla) w\| \le \|\rho\|_2 \|u\|_2 \|w\|_2` in the dual of
+$`H^1_{\sigma}(E)`. -/
 theorem norm_lerayConvectiveL_apply_apply_le (ρ : Lp ℝ 2 μ)
     (u w : (solenoidalLp E 2 μ).toSubmodule) :
     ‖lerayConvectiveL ρ u w‖ ≤ ‖ρ‖ * ‖u‖ * ‖w‖ := by
@@ -188,16 +204,17 @@ theorem norm_lerayConvectiveL_apply_apply_le (ρ : Lp ℝ 2 μ)
   gcongr
   exact norm_lerayVelocityL_apply_le ρ u
 
-/-- For the kernel `ρ = 0` the mollified velocity vanishes, and with it the regularized convective
-term. -/
+/-- For the kernel $`\rho = 0` the mollified velocity vanishes, and with it the regularized
+convective term. -/
 @[simp]
 theorem lerayConvectiveL_zero : lerayConvectiveL (E := E) (0 : Lp ℝ 2 μ) = 0 := by
   ext u w : 2
   rw [zero_apply, zero_apply, ← norm_le_zero_iff]
   exact (norm_lerayConvectiveL_apply_apply_le 0 u w).trans_eq (by simp)
 
-/-- **Leray's regularized nonlinearity is Lipschitz on bounded sets:** on the ball of radius `r` in
-`L²_σ(E)`, `u ↦ ℙ ((ρ ⋆ u) · ∇) u` is Lipschitz with constant `2 r ‖ρ‖₂`. -/
+/-- *Leray's regularized nonlinearity is Lipschitz on bounded sets:* on the ball of radius {lean}`r`
+in $`L^2_{\sigma}(E)`, $`u \mapsto \mathbb{P}((\rho \star u) \cdot \nabla) u` is Lipschitz with
+constant $`2 r \|\rho\|_2`. -/
 theorem lipschitzOnWith_lerayConvectiveL_apply_self (ρ : Lp ℝ 2 μ) (r : ℝ≥0) :
     LipschitzOnWith (2 * r * ‖ρ‖₊) (fun u ↦ lerayConvectiveL ρ u u) (Metric.closedBall 0 r) := by
   refine LipschitzOnWith.of_dist_le_mul fun x hx y hy ↦ ?_
@@ -213,18 +230,18 @@ theorem lipschitzOnWith_lerayConvectiveL_apply_self (ρ : Lp ℝ 2 μ) (r : ℝ�
     _ ≤ ‖ρ‖ * r * ‖x - y‖ + ‖ρ‖ * ‖x - y‖ * r := by gcongr
     _ = (2 * r * ‖ρ‖₊ : ℝ≥0) * ‖x - y‖ := by push_cast; ring
 
-/-- **The energy cancellation in Leray's regularized equations.** For every `u ∈ L²_σ(E)` and
-`v ∈ H¹_σ(E)`, `⟪((ρ ⋆ u) · ∇) v, v⟫ = 0`. -/
+/-- *The energy cancellation in Leray's regularized equations.* For every $`u \in L^2_{\sigma}(E)`
+and $`v \in H^1_{\sigma}(E)`, $`\langle ((\rho \star u) \cdot \nabla) v, v \rangle = 0`. -/
 theorem lerayConvectiveL_apply_toLpL_apply_self (ρ : Lp ℝ 2 μ)
     (u : (solenoidalLp E 2 μ).toSubmodule) (v : SolenoidalW1p E 2 μ) :
     lerayConvectiveL ρ u (toLpL E 2 μ v) v = 0 := by
   rw [lerayConvectiveL_apply_apply]
   exact convectiveL_apply_toLpL_apply_self (lerayVelocityL_mem_solenoidalLp ρ u.property) v
 
-/-- **Leray's regularized convective term in `L⁴`.** If `ρ ∈ L¹` and `u, w ∈ L⁴`, then
-`‖ℙ ((ρ ⋆ u) · ∇) w‖ ≤ ‖ρ‖₁ ‖u‖₄ ‖w‖₄` in the dual of `H¹_σ(E)`. Unlike
-`TauCeti.SolenoidalW1p.norm_lerayConvectiveL_apply_apply_le`, the bound depends on the kernel only
-through `‖ρ‖₁`, which is `1` for every mollifier. -/
+/-- *Leray's regularized convective term in $`L^4`.* If $`\rho \in L^1` and $`u, w \in L^4`, then
+$`\|\mathbb{P}((\rho \star u) \cdot \nabla) w\| \le \|\rho\|_1 \|u\|_4 \|w\|_4` in the dual of
+$`H^1_{\sigma}(E)`. Unlike {name}`TauCeti.SolenoidalW1p.norm_lerayConvectiveL_apply_apply_le`, the
+bound depends on the kernel only through $`\|\rho\|_1`, which is $`1` for every mollifier. -/
 theorem norm_lerayConvectiveL_apply_apply_le_of_memLp {ρ : Lp ℝ 2 μ} (hρ : MemLp ρ 1 μ)
     {u w : (solenoidalLp E 2 μ).toSubmodule} (hu : MemLp (u : Lp E 2 μ) 4 μ)
     (hw : MemLp (w : Lp E 2 μ) 4 μ) :
@@ -240,16 +257,19 @@ theorem norm_lerayConvectiveL_apply_apply_le_of_memLp {ρ : Lp ℝ 2 μ} (hρ : 
   rw [← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono hne h
 
-/-! ### Bounds on `H¹_σ` that are uniform in the kernel -/
+/-! ### Bounds on $`H^1_{\sigma}` that are uniform in the kernel -/
 
 section Uniform
 
 variable (hd : finrank ℝ E ∈ Icc 2 4) {ρ : Lp ℝ 2 (volume : Measure E)}
 include hd
 
-/-- **Leray's regularized convective term on `H¹_σ`**, in dimension `d ∈ {2, 3, 4}`: for `ρ ∈ L¹`
-and `u, w ∈ H¹_σ(E)`, `‖ℙ ((ρ ⋆ u) · ∇) w‖ ≤ ‖ρ‖₁ ‖u‖₄ ‖w‖₄`, where `‖·‖₄` is the norm of the
-embedding `TauCeti.WeakDerivStep.toLpFourL` of `H¹` into `L⁴`. -/
+/-- *Leray's regularized convective term on $`H^1_{\sigma}`*, in dimension $`d \in \{2, 3, 4\}`: for
+$`\rho \in L^1` and $`u, w \in H^1_{\sigma}(E)`,
+$`\|\mathbb{P}((\rho \star u) \cdot \nabla) w\| \le \|\rho\|_1 \|u\|_4 \|w\|_4`, where
+$`\|\cdot\|_4` is the norm of the embedding {name}`TauCeti.WeakDerivStep.toLpFourL` of $`H^1` into
+$`L^4`.
+-/
 theorem norm_lerayConvectiveL_toLpL_apply_toLpL_le (hρ : MemLp ρ 1 volume)
     (u w : SolenoidalW1p E 2 volume) :
     ‖lerayConvectiveL ρ (toLpL E 2 volume u) (toLpL E 2 volume w)‖ ≤ (eLpNorm ρ 1 volume).toReal *
@@ -261,11 +281,12 @@ theorem norm_lerayConvectiveL_toLpL_apply_toLpL_le (hρ : MemLp ρ 1 volume)
     ((Lp.memLp _).ae_eq hw.symm)).trans_eq ?_
   rw [eLpNorm_congr_ae hu, eLpNorm_congr_ae hw, ← Lp.norm_def, ← Lp.norm_def]
 
-/-- **Leray's regularized nonlinearity on `H¹_σ`, uniformly in the kernel**, in dimension
-`d ∈ {2, 3, 4}`: for `ρ ∈ L¹` and `u ∈ H¹_σ(E)`,
-`‖ℙ ((ρ ⋆ u) · ∇) u‖ ≤ ‖ρ‖₁ C² ‖u‖₂ ^ (2 - d / 2) ‖∇u‖₂ ^ (d / 2)` in the dual of `H¹_σ(E)`, with
-`C = TauCeti.ladyzhenskayaConst d`. The bound is `‖ρ‖₁ ‖u‖₂ ‖∇u‖₂` for `d = 2`, and
-`‖ρ‖₁ C² ‖u‖₂ ^ (1 / 2) ‖∇u‖₂ ^ (3 / 2)` for `d = 3`. -/
+/-- *Leray's regularized nonlinearity on $`H^1_{\sigma}`, uniformly in the kernel*, in dimension
+$`d \in \{2, 3, 4\}`: for $`\rho \in L^1` and $`u \in H^1_{\sigma}(E)`,
+$`\|\mathbb{P}((\rho \star u) \cdot \nabla) u\| \le \|\rho\|_1 C^2 \|u\|_2^{2 - d/2} \|\nabla u\|_2^{d/2}`
+in the dual of $`H^1_{\sigma}(E)`, with {forward_lean}`C = TauCeti.ladyzhenskayaConst d`. The bound
+is $`\|\rho\|_1 \|u\|_2 \|\nabla u\|_2` for $`d = 2`, and
+$`\|\rho\|_1 C^2 \|u\|_2^{1/2} \|\nabla u\|_2^{3/2}` for $`d = 3`. -/
 theorem norm_lerayConvectiveL_toLpL_apply_toLpL_self_le (hρ : MemLp ρ 1 volume)
     (u : SolenoidalW1p E 2 volume) :
     ‖lerayConvectiveL ρ (toLpL E 2 volume u) (toLpL E 2 volume u)‖ ≤
@@ -286,12 +307,13 @@ theorem norm_lerayConvectiveL_toLpL_apply_toLpL_self_le (hρ : MemLp ρ 1 volume
 
 variable {α : Type*} [MeasurableSpace α] {ν : Measure α} {u : α → SolenoidalW1p E 2 volume}
 
-/-- **Leray's regularized nonlinearity in time, uniformly in the kernel**, in dimension
-`d ∈ {2, 3, 4}`: for `ρ ∈ L¹` and an almost everywhere strongly measurable family `u(t)` in
-`H¹_σ(E)`, the norm of `ℙ ((ρ ⋆ u) · ∇) u` in `L^{4/d}((H¹_σ)*)` is at most
-`‖ρ‖₁ C² ‖u‖_{L^∞(L²)} ^ (2 - d / 2) ‖∇u‖_{L²(L²)} ^ (d / 2)`, with
-`C = TauCeti.ladyzhenskayaConst d`. The exponent `4 / d` is `2` for `d = 2` and `4 / 3` for
-`d = 3`. -/
+/-- *Leray's regularized nonlinearity in time, uniformly in the kernel*, in dimension
+$`d \in \{2, 3, 4\}`: for $`\rho \in L^1` and an almost everywhere strongly measurable family
+$`u(t)` in $`H^1_{\sigma}(E)`, the norm of $`\mathbb{P}((\rho \star u) \cdot \nabla) u` in
+$`L^{4/d}((H^1_{\sigma})^*)` is at most
+$`\|\rho\|_1 C^2 \|u\|_{L^{\infty}(L^2)}^{2 - d/2} \|\nabla u\|_{L^2(L^2)}^{d/2}`, with
+{forward_lean}`C = TauCeti.ladyzhenskayaConst d`. The exponent $`4 / d` is $`2` for $`d = 2` and
+$`4 / 3` for $`d = 3`. -/
 theorem eLpNorm_lerayConvectiveL_comp_le (hρ : MemLp ρ 1 volume) (hu : AEStronglyMeasurable u ν) :
     eLpNorm (fun t ↦ lerayConvectiveL ρ (toLpL E 2 volume (u t)) (toLpL E 2 volume (u t)))
         (4 / finrank ℝ E) ν ≤
@@ -345,12 +367,13 @@ theorem eLpNorm_lerayConvectiveL_comp_le (hρ : MemLp ρ 1 volume) (hu : AEStron
       ← ENNReal.ofReal_mul ENNReal.toReal_nonneg, ← ENNReal.ofReal_mul (by positivity)]
     exact ENNReal.ofReal_le_ofReal (norm_lerayConvectiveL_toLpL_apply_toLpL_le hd hρ _ _)
 
-/-- **Leray's regularized nonlinearity of a field in the energy class**, in dimension
-`d ∈ {2, 3, 4}`: for `ρ ∈ L¹` and an almost everywhere strongly measurable family `u(t)` in
-`H¹_σ(E)` that lies in `L^∞(L²)` with gradient in `L²(L²)`, the family
-`ℙ ((ρ ⋆ u(t)) · ∇) u(t)` lies in `L^{4/d}((H¹_σ)*)`. Its norm there is bounded in terms of `‖ρ‖₁`
-and the energy norms, hence uniformly over kernels of bounded `L¹` norm such as mollifiers, by
-`TauCeti.SolenoidalW1p.eLpNorm_lerayConvectiveL_comp_le`. -/
+/-- *Leray's regularized nonlinearity of a field in the energy class*, in dimension
+$`d \in \{2, 3, 4\}`: for $`\rho \in L^1` and an almost everywhere strongly measurable family
+$`u(t)` in $`H^1_{\sigma}(E)` that lies in $`L^{\infty}(L^2)` with gradient in $`L^2(L^2)`, the
+family $`\mathbb{P}((\rho \star u(t)) \cdot \nabla) u(t)` lies in $`L^{4/d}((H^1_{\sigma})^*)`. Its
+norm there is bounded in terms of $`\|\rho\|_1` and the energy norms, hence uniformly over kernels
+of bounded $`L^1` norm such as mollifiers, by
+{name}`TauCeti.SolenoidalW1p.eLpNorm_lerayConvectiveL_comp_le`. -/
 theorem memLp_lerayConvectiveL_comp (hρ : MemLp ρ 1 volume) (hu : AEStronglyMeasurable u ν)
     (hu2 : MemLp (fun t ↦ toLpL E 2 volume (u t)) ∞ ν)
     (hU : MemLp (fun t ↦ weakFDerivL E 2 volume (u t)) 2 ν) :

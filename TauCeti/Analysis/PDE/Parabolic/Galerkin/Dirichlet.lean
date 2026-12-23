@@ -8,64 +8,71 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.DirichletProblem
 public import TauCeti.Analysis.PDE.Parabolic.Galerkin.Eigenbasis
 import TauCeti.Analysis.PDE.Parabolic.Galerkin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galerkin method for the parabolic Dirichlet problem
 
-Let `Ω ⊆ ℝⁿ` be open and let `L(t)` be the divergence-form operator
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let $`L(t)` be the divergence-form operator
 
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u`
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
 
-with bounded, jointly measurable coefficients, uniformly elliptic for almost every `t`. The weak
-solution `u ∈ L²(t₀, t₁; H¹₀(Ω))` of `∂ₜu + L(t) u = f`, `u = 0` on `(t₀, t₁) × ∂Ω`, exists by
-`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1` and is unique by
-`TauCeti.PDE.ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1`; let `w` be its continuous
-`L²(Ω)`-valued representative. This file shows that `u` is the limit of the classical **Galerkin
-approximations** built on Dirichlet eigenfunctions.
+with bounded, jointly measurable coefficients, uniformly elliptic for almost every $`t`. The weak
+solution $`u \in L^2(t_0, t_1; H^1_0(\Omega))` of $`\partial_t u + L(t) u = f`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, exists by
+{name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1` and is unique by
+{name}`TauCeti.PDE.ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1`; let $`w` be its continuous
+$`L^2(\Omega)`-valued representative. This file shows that $`u` is the limit of the classical
+*Galerkin approximations* built on Dirichlet eigenfunctions.
 
-Let `φ i ∈ H¹₀(Ω)` be Dirichlet eigenfunctions of a time-independent symmetric operator `L₀` with
-coercive energy form, whose values form a Hilbert basis `e` of `L²(Ω)`, as
-`TauCeti.PDE.exists_hilbertBasis_forall_isDirichletEigenvalue` provides on a bounded domain, for
-instance for `L₀ = -Δ`. For finite index sets `K m` that eventually contain every finite set, let
-`u_m` solve `∂ₜu_m + L(t) u_m = f` tested against `span {φ i | i ∈ K m}`, starting from the
-truncated expansion `∑_{i ∈ K m} ⟪e i, w(t₀)⟫ e i` of the initial value. Then `u_m → u` in
-`L²(t₀, t₁; H¹₀(Ω))`, and the continuous `L²(Ω)`-valued representatives converge uniformly on
-`[t₀, t₁]`
-(`TauCeti.PDE.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFormH1`).
+Let $`\varphi i \in H^1_0(\Omega)` be Dirichlet eigenfunctions of a time-independent symmetric
+operator $`L_0` with coercive energy form, whose values form a Hilbert basis $`e` of $`L^2(\Omega)`,
+as
+{name (scope := "TauCeti.Analysis.PDE.Spectrum.Basic")}`TauCeti.PDE.exists_hilbertBasis_forall_isDirichletEigenvalue`
+provides on a bounded domain, for instance for $`L_0 = -\Delta`. For finite index sets $`K(m)` that
+eventually contain every finite set, let $`u_m` solve $`\partial_t u_m + L(t) u_m = f` tested
+against $`\operatorname{span} \{\varphi i \mid i \in K m\}`, starting from the truncated expansion
+$`\sum_{i \in K m} \langle e i, w(t_0)\rangle e i` of the initial value. Then $`u_m \to u` in
+$`L^2(t_0, t_1; H^1_0(\Omega))`, and the continuous $`L^2(\Omega)`-valued representatives converge
+uniformly on $`[t_0, t_1]`
+({forward}`TauCeti.PDE.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFormH1`).
 
-The Galerkin approximations exist. In every finite-dimensional subspace `S` of `H¹₀(Ω)` and from
-every initial value in `S`, the Galerkin equation has a solution `u_S ∈ L²(t₀, t₁; S)` with weak
-time derivative in `L²(t₀, t₁; S*)`, and it satisfies the energy estimate with the Gårding constants
-of `L(t)`, which do not depend on `S`
-(`TauCeti.PDE.exists_galerkinSolution_and_norm_sq_add_mul_integral_le_energyFormH1`). So the
-approximations `u_m` in the spans of eigenfunctions exist for every `m`, and they converge to `u`
-(`exists_galerkinSolution_and_tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_energyFormH1`, in
-the `TauCeti.PDE` namespace).
-The forcing need not be assumed square integrable there: for a weak solution it is
-(`TauCeti.PDE.memLp_of_ae_add_energyFormH1_eq`).
+The Galerkin approximations exist. In every finite-dimensional subspace $`S` of $`H^1_0(\Omega)` and
+from every initial value in $`S`, the Galerkin equation has a solution $`u_S \in L^2(t_0, t_1; S)`
+with weak time derivative in $`L^2(t_0, t_1; S^*)`, and it satisfies the energy estimate with the
+Gårding constants of $`L(t)`, which do not depend on $`S`
+({forward}`TauCeti.PDE.exists_galerkinSolution_and_norm_sq_add_mul_integral_le_energyFormH1`). So
+the approximations $`u_m` in the spans of eigenfunctions exist for every $`m`, and they converge to
+$`u`
+({forward}`TauCeti.PDE.exists_galerkinSolution_and_tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_energyFormH1`).
+The forcing need not be assumed square integrable there: for a weak
+solution it is ({name}`TauCeti.PDE.memLp_of_ae_add_energyFormH1_eq`).
 
 The convergence is the abstract convergence theorem of the Galerkin method in an eigenbasis,
-`HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_eigenbasis`,
-for the Gelfand triple `H¹₀(Ω) ↪ L²(Ω) ↪ H⁻¹(Ω)`, with the energy form of `L₀` as the coercive
-form and the energy forms of `L(t)` as `A(t)`. Gårding's inequality for `L(t)` is
-`TauCeti.PDE.ae_garding_energyFormH1`, and `t ↦ A(t) v w` is measurable because the coefficients
-are jointly measurable (`TauCeti.PDE.aestronglyMeasurable_energyFormH1`). The operator `L₀` that
-supplies the basis need not be related to `L(t)`, and no regularity of `∂Ω` is used.
+{name (full := TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_eigenbasis)}`HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_eigenbasis`,
+for the Gelfand triple $`H^1_0(\Omega) \hookrightarrow L^2(\Omega) \hookrightarrow H^{-1}(\Omega)`,
+with the energy form of $`L_0` as the coercive form and the energy forms of $`L(t)` as $`A(t)`.
+Gårding's inequality for $`L(t)` is {name}`TauCeti.PDE.ae_garding_energyFormH1`, and
+$`t \mapsto A(t) v w` is measurable because the coefficients are jointly measurable
+({name}`TauCeti.PDE.aestronglyMeasurable_energyFormH1`). The operator $`L_0` that supplies the basis
+need not be related to $`L(t)`, and no regularity of $`\partial\Omega` is used.
 
 ## Main declarations
 
-* `TauCeti.PDE.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFormH1`:
+* {forward}`TauCeti.PDE.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFormH1`:
   Galerkin approximations in the spans of eigenfunctions converge to the weak solution.
-* `TauCeti.PDE.exists_galerkinSolution_and_norm_sq_add_mul_integral_le_energyFormH1`: Galerkin
-  approximations exist in every finite-dimensional subspace of `H¹₀(Ω)`, with an energy estimate
-  uniform in the subspace.
-* `exists_galerkinSolution_and_tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_energyFormH1`,
-  in the `TauCeti.PDE` namespace: the Galerkin approximations in the spans of eigenfunctions exist
+* {forward}`TauCeti.PDE.exists_galerkinSolution_and_norm_sq_add_mul_integral_le_energyFormH1`:
+  Galerkin approximations exist in every finite-dimensional subspace of $`H^1_0(\Omega)`, with an
+  energy estimate uniform in the subspace.
+* {forward}`TauCeti.PDE.exists_galerkinSolution_and_tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_energyFormH1`:
+  the Galerkin approximations in the spans of eigenfunctions exist
   and converge to the weak solution.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2, Theorems 1–3.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2, Theorems 1–3.
 -/
 
 public section
@@ -81,37 +88,38 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
   W1p0.instStrongDualNormedAddCommGroup W1p0.instStrongDualNormedSpace
 
-/-- Shortcut instance for the norm of a subspace of `H¹₀(Ω)`; without it, instance search for the
-dual of a Galerkin space times out. -/
+/-- Shortcut instance for the norm of a subspace of $`H^1_0(\Omega)`; without it, instance search
+for the dual of a Galerkin space times out. -/
 noncomputable local instance instNormedAddCommGroupSubmoduleW1p0
     (S : Submodule ℝ (W1p0 mu Omega 2)) : NormedAddCommGroup S :=
   Submodule.normedAddCommGroup S
 
-/-- Shortcut instance for the inner product of a subspace of `H¹₀(Ω)`, for the same reason. It is
-stated over the seminorm of `instNormedAddCommGroupSubmoduleW1p0`, which is the one the statements
-below elaborate with, rather than over `Submodule.seminormedAddCommGroup`. -/
+/-- Shortcut instance for the inner product of a subspace of $`H^1_0(\Omega)`, for the same reason.
+It is stated over the seminorm of {name}`instNormedAddCommGroupSubmoduleW1p0`, which is the one the
+statements below elaborate with, rather than over {name}`Submodule.seminormedAddCommGroup`. -/
 noncomputable local instance instInnerProductSpaceSubmoduleW1p0
     (S : Submodule ℝ (W1p0 mu Omega 2)) :
     @InnerProductSpace ℝ S _ (instNormedAddCommGroupSubmoduleW1p0 S).toSeminormedAddCommGroup :=
   Submodule.innerProductSpace S
 
-/-! The next three shortcut instances make the topology, addition and scalar action of a subspace
-of `H¹₀(Ω)` found by instance search (for instance in `StrongDual ℝ S`) unfold in one step to those
-of the two shortcuts above, which is how they arise from the normed structure. Without them,
-type-checking the statement of the convergence theorem has to unfold both sides through the nested
-Sobolev subtypes, and exceeds the default heartbeat limit. -/
+/-! The next three shortcut instances make the topology, addition and scalar action of a subspace of
+$`H^1_0(\Omega)` found by instance search (for instance in
+$`\operatorname{StrongDual} \mathbb{R} S`) unfold in one step to those of the two shortcuts above,
+which is how they arise from the normed structure. Without them, type-checking the statement of the
+convergence theorem has to unfold both sides through the nested Sobolev subtypes, and exceeds the
+default heartbeat limit. -/
 
-/-- Shortcut instance for the topology of a subspace of `H¹₀(Ω)`, through its norm. -/
+/-- Shortcut instance for the topology of a subspace of $`H^1_0(\Omega)`, through its norm. -/
 noncomputable local instance instTopologicalSpaceSubmoduleW1p0
     (S : Submodule ℝ (W1p0 mu Omega 2)) : TopologicalSpace S :=
   (instNormedAddCommGroupSubmoduleW1p0 S).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 
-/-- Shortcut instance for the addition of a subspace of `H¹₀(Ω)`, through its norm. -/
+/-- Shortcut instance for the addition of a subspace of $`H^1_0(\Omega)`, through its norm. -/
 noncomputable local instance instAddCommMonoidSubmoduleW1p0
     (S : Submodule ℝ (W1p0 mu Omega 2)) : AddCommMonoid S :=
   (instNormedAddCommGroupSubmoduleW1p0 S).toSeminormedAddCommGroup.toAddCommGroup.toAddCommMonoid
 
-/-- Shortcut instance for the scalar action on a subspace of `H¹₀(Ω)`, through its inner
+/-- Shortcut instance for the scalar action on a subspace of $`H^1_0(\Omega)`, through its inner
 product. -/
 noncomputable local instance instModuleSubmoduleW1p0
     (S : Submodule ℝ (W1p0 mu Omega 2)) : Module ℝ S :=
@@ -124,19 +132,23 @@ variable {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {s : Type*} {e : HilbertBasis s ℝ (Lp ℝ 2 (mu.restrict Omega))} {κ : s → ℝ}
   {φ : s → W1p0 mu Omega 2} {K : ℕ → Finset s}
 
-/-- **Convergence of the Galerkin method for the parabolic Dirichlet problem.** Let the
-coefficients of `L(t)` be jointly a.e. strongly measurable on `(t₀, t₁) × Ω`, with `a(t, ·)`
-uniformly elliptic with constants `λ, Λ`, `‖b(t, ·)‖ ≤ β` and `‖c(t, ·)‖ ≤ γ` on `Ω` for almost
-every `t`. Let `φ i ∈ H¹₀(Ω)` be Dirichlet eigenfunctions of an operator `L₀` with symmetric
-coercive energy form, `a₀(φ i, v) = κ i ⟪φ i, v⟫_{L²(Ω)}`, whose values form a Hilbert basis `e`
-of `L²(Ω)`, and let the finite index sets `K m` tend to `atTop`.
+/-- *Convergence of the Galerkin method for the parabolic Dirichlet problem.* Let the coefficients
+of $`L(t)` be jointly a.e. strongly measurable on $`(t_0, t_1) \times \Omega`, with $`a(t, \cdot)`
+uniformly elliptic with constants $`\lambda, \Lambda`, $`\|b(t, \cdot)\| \le \beta` and
+$`\|c(t, \cdot)\| \le \gamma` on $`\Omega` for almost every $`t`. Let $`\varphi i \in H^1_0(\Omega)`
+be Dirichlet eigenfunctions of an operator $`L_0` with symmetric coercive energy form,
+$`a_0(\varphi i, v) = \kappa i \langle \varphi i, v\rangle_{L^2(\Omega)}`, whose values form a
+Hilbert basis {lean}`e` of $`L^2(\Omega)`, and let the finite index sets $`K(m)` tend to
+{name}`atTop`.
 
-Let `u` be a weak solution of `∂ₜu + L(t) u = f`, `u = 0` on `(t₀, t₁) × ∂Ω`, in the sense of
-`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, with continuous `L²(Ω)`-valued
-representative `w`. Let `u_m ∈ L²(t₀, t₁; V_m)` be Galerkin approximations in
-`V_m = span {φ i | i ∈ K m}`: `u_m' + L(t) u_m = f` tested against `V_m`, with continuous
-representatives `w_m` of their values starting from `w_m(t₀) = ∑_{i ∈ K m} ⟪e i, w(t₀)⟫ e i`.
-Then `u_m → u` in `L²(t₀, t₁; H¹₀(Ω))`, and `w_m → w` uniformly on `[t₀, t₁]`. -/
+Let {lean}`u` be a weak solution of $`\partial_t u + L(t) u = f`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, in the sense of
+{name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, with continuous
+$`L^2(\Omega)`-valued representative {lean}`w`. Let $`u_m \in L^2(t_0, t_1; V_m)` be Galerkin
+approximations in $`V_m = \operatorname{span} \{\varphi i \mid i \in K m\}`: $`u_m' + L(t) u_m = f`
+tested against $`V_m`, with continuous representatives $`w_m` of their values starting from
+$`w_m(t_0) = \sum_{i \in K m} \langle e i, w(t_0)\rangle e i`. Then $`u_m \to u` in
+$`L^2(t_0, t_1; H^1_0(\Omega))`, and $`w_m \to w` uniformly on $`[t_0, t_1]`. -/
 theorem tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFormH1
     [DecidableEq ι] (ht : t₀ < t₁)
     (ha : AEStronglyMeasurable (Function.uncurry a)
@@ -202,23 +214,25 @@ theorem tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFo
   filter_upwards [hA_apply, heqW m] with t hAt heqt k
   rw [hAt, heqt]
 
-/-- **Galerkin approximations of the parabolic Dirichlet problem.** Under the hypotheses on the
-coefficients of `TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, let
-`f ∈ L²(t₀, t₁; H⁻¹(Ω))` and let `S` be a finite-dimensional subspace of `H¹₀(Ω)`. Then for every
-`x ∈ S` there is a Galerkin approximation `u_S ∈ L²(t₀, t₁; S)` of `∂ₜu + L(t) u = f` in `S` with
-initial value `x`: `u_S` is continuous on `[t₀, t₁]` with `u_S(t₀) = x`, its values in `S*` have a
-weak time derivative `u_S' ∈ L²(t₀, t₁; S*)`, and
+/-- *Galerkin approximations of the parabolic Dirichlet problem.* Under the hypotheses on the
+coefficients of {name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, let
+$`f \in L^2(t_0, t_1; H^{-1}(\Omega))` and let {lean}`S` be a finite-dimensional subspace of
+$`H^1_0(\Omega)`. Then for every $`x \in S` there is a Galerkin approximation
+$`u_S \in L^2(t_0, t_1; S)` of $`\partial_t u + L(t) u = f` in {lean}`S` with initial value
+{lean}`x`: $`u_S` is continuous on $`[t_0, t_1]` with $`u_S(t_0) = x`, its values in $`S^*` have a
+weak time derivative $`u_S' \in L^2(t_0, t_1; S^*)`, and
 
-`u_S'(t)(k) + a_t(u_S(t), k) = f(t)(k)` for every `k ∈ S`, for almost every `t`,
+$`u_S'(t)(k) + a_t(u_S(t), k) = f(t)(k)` for every $`k \in S`, for almost every $`t`,
 
-where `a_t` is the energy form of `L(t)`. With `α = λ / 2` and `κ = λ / 2 + |γ| + β² / (2 λ)` the
-Gårding constants of `L(t)`, where `‖b‖ ≤ β` and `‖c‖ ≤ γ`, it satisfies for every `t ∈ [t₀, t₁]`
-the energy estimate
+where $`a_t` is the energy form of $`L(t)`. With $`\alpha = \lambda / 2` and
+$`\kappa = \lambda / 2 + |\gamma| + \beta^2 / (2 \lambda)` the Gårding constants of $`L(t)`, where
+$`\|b\| \le \beta` and $`\|c\| \le \gamma`, it satisfies for every $`t \in [t_0, t_1]` the energy
+estimate
 
-`‖u_S(t)‖²_{L²(Ω)} + α ∫_{t₀}^t ‖u_S‖²_{H¹₀(Ω)}`
-`  ≤ exp (2 κ (t - t₀)) (‖x‖²_{L²(Ω)} + α⁻¹ ∫_{t₀}^t ‖f‖²_{H⁻¹(Ω)})`,
+$`\|u_S(t)\|^2_{L^2(\Omega)} + \alpha \int_{t_0}^t \|u_S\|^2_{H^1_0(\Omega)}`
+$`\quad \le \exp(2 \kappa (t - t_0)) \left(\|x\|^2_{L^2(\Omega)} + \alpha^{-1} \int_{t_0}^t \|f\|^2_{H^{-1}(\Omega)}\right)`,
 
-whose constants do not depend on `S`. -/
+whose constants do not depend on {lean}`S`. -/
 theorem exists_galerkinSolution_and_norm_sq_add_mul_integral_le_energyFormH1 [DecidableEq ι]
     (ht : t₀ < t₁)
     (ha : AEStronglyMeasurable (Function.uncurry a)
@@ -263,15 +277,17 @@ theorem exists_galerkinSolution_and_norm_sq_add_mul_integral_le_energyFormH1 [De
   rw [← hAt]
   exact heq t k
 
-/-- **The Galerkin method for the parabolic Dirichlet problem.** Under the hypotheses of
-`TauCeti.PDE.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFormH1` on the
-coefficients of `L(t)`, the eigenfunctions `φ i` of `L₀` and the index sets `K m`, let `u` be a weak
-solution of `∂ₜu + L(t) u = f`, `u = 0` on `(t₀, t₁) × ∂Ω`, with continuous `L²(Ω)`-valued
-representative `w`. Then the Galerkin approximations exist: for every `m` there is
-`u_m ∈ L²(t₀, t₁; V_m)`, `V_m = span {φ i | i ∈ K m}`, continuous on `[t₀, t₁]` and starting from
-the truncated expansion `u_m(t₀) = ∑_{i ∈ K m} ⟪e i, w(t₀)⟫ e i`, with a weak time derivative
-`u_m' ∈ L²(t₀, t₁; V_m*)`, that solves `∂ₜu_m + L(t) u_m = f` tested against `V_m`. They converge to
-`u`: `u_m → u` in `L²(t₀, t₁; H¹₀(Ω))`, and `u_m → w` uniformly on `[t₀, t₁]` in `L²(Ω)`. -/
+/-- *The Galerkin method for the parabolic Dirichlet problem.* Under the hypotheses of
+{name}`TauCeti.PDE.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_energyFormH1` on
+the coefficients of $`L(t)`, the eigenfunctions $`\varphi i` of $`L_0` and the index sets $`K(m)`,
+let {lean}`u` be a weak solution of $`\partial_t u + L(t) u = f`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, with continuous $`L^2(\Omega)`-valued representative {lean}`w`.
+Then the Galerkin approximations exist: for every $`m` there is $`u_m \in L^2(t_0, t_1; V_m)`,
+$`V_m = \operatorname{span} \{\varphi i \mid i \in K m\}`, continuous on $`[t_0, t_1]` and starting
+from the truncated expansion $`u_m(t_0) = \sum_{i \in K m} \langle e i, w(t_0)\rangle e i`, with a
+weak time derivative $`u_m' \in L^2(t_0, t_1; V_m^*)`, that solves $`\partial_t u_m + L(t) u_m = f`
+tested against $`V_m`. They converge to {lean}`u`: $`u_m \to u` in $`L^2(t_0, t_1; H^1_0(\Omega))`,
+and $`u_m \to w` uniformly on $`[t_0, t_1]` in $`L^2(\Omega)`. -/
 theorem exists_galerkinSolution_and_tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_energyFormH1
     [DecidableEq ι] (ht : t₀ < t₁)
     (ha : AEStronglyMeasurable (Function.uncurry a)

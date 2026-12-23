@@ -16,55 +16,59 @@ import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.ClosedGraph
 import TauCeti.Analysis.Sobolev.Wkp.Laplacian
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The domain of the heat generator is the Sobolev space `W^{2,p}`
+# The domain of the heat generator is the Sobolev space $`W^{2,p}`
 
-Let `E` be a finite-dimensional real inner product space and `1 ≤ p < ∞`. The generator `A` of
-the heat semigroup `e^{tΔ}` on `Lᵖ(E)` is the Laplacian in the sense of distributions, with domain
-`{f ∈ Lᵖ : Δf ∈ Lᵖ}` (`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). This file identifies
-that domain with a Sobolev space for `1 < p < ∞`, for real-valued functions and componentwise for
-functions with values in a finite-dimensional space:
+Let $`E` be a finite-dimensional real inner product space and $`1 \le p < \infty`. The generator
+$`A` of the heat semigroup $`e^{t\Delta}` on $`L^p(E)` is the Laplacian in the sense of
+distributions, with domain $`\{f \in L^p : \Delta f \in L^p\}`
+({name}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). This file identifies that domain with
+a Sobolev space for $`1 < p < \infty`, for real-valued functions and componentwise for functions
+with values in a finite-dimensional space:
 
-* `TauCeti.mem_domain_heatSemigroup_of_wkp`: the value of an element of `W^{2,p}(E)` lies in the
-  domain of `A`, for every `1 ≤ p < ∞`;
-* `TauCeti.mem_domain_heatSemigroup_iff_exists_wkp`: `f` lies in the domain of `A` exactly when it
-  is the value of an element of `W^{2,p}(E)`;
-* `TauCeti.mem_domain_heatSemigroup_iff_memSobolev`: equivalently, `f` lies in the Bessel
-  potential space `H^{2,p}(E)`; for `p = 2` the domain is `H²(E)`;
-* `TauCeti.mem_domain_heatSemigroup_iff_forall_memSobolev`: for functions with values in a
-  finite-dimensional space, `f` lies in the domain exactly when each of its components lies in
-  `H^{2,p}(E)`;
-* `TauCeti.generator_heatSemigroup_ae_eq_trace`: if `f` in the domain of `A` is almost everywhere
-  the value of `w ∈ W^{2,p}(E)`, then `A f` is almost everywhere the trace `tr D²w` of the weak
-  Hessian of `w`, for every `1 ≤ p < ∞`; for `1 < p < ∞` such a `w` exists for every `f` in the
-  domain;
-* `TauCeti.exists_memLp_mul_inv_norm_notMem_domain_heatSemigroup`: in `ℝ³`, for `1 ≤ p < 3` and
-  any bounded, almost everywhere strongly measurable cutoff `χ` with bounded support that equals
-  `1` near the origin, `u(x) = χ(x) / ‖x‖` lies in `Lᵖ` (for example in `L²` when `p = 2`) but not
-  in the domain of `A`: near the origin `u` is `4π` times the Newtonian kernel, so its
-  distributional Laplacian is `-4π δ₀` there, which is not a function
-  (`TauCeti.notMem_domain_weakLaplacianLp_of_ae_eq_mul_newtonianKernel_sub`). Any such cutoff,
-  for instance a smooth bump function at the origin, thus witnesses an element of `Lᵖ` outside the
-  domain of `A`.
-* `TauCeti.exists_mem_domain_heatSemigroup_not_exists_wkp_one`: at `p = 1`, once `dim E ≥ 2`, some
-  `f` in the domain of `A` is not the value of any element of `W^{2,1}(E)`, so the domain is
-  strictly larger than `W^{2,1}(E)`.
+* {forward}`TauCeti.mem_domain_heatSemigroup_of_wkp`: the value of an element of $`W^{2,p}(E)` lies
+  in the domain of $`A`, for every $`1 \le p < \infty`;
+* {forward}`TauCeti.mem_domain_heatSemigroup_iff_exists_wkp`: $`f` lies in the domain of $`A`
+  exactly when it is the value of an element of $`W^{2,p}(E)`;
+* {forward}`TauCeti.mem_domain_heatSemigroup_iff_memSobolev`: equivalently, $`f` lies in the Bessel
+  potential space $`H^{2,p}(E)`; for $`p = 2` the domain is $`H^2(E)`;
+* {forward}`TauCeti.mem_domain_heatSemigroup_iff_forall_memSobolev`: for functions with values in a
+  finite-dimensional space, $`f` lies in the domain exactly when each of its components lies in
+  $`H^{2,p}(E)`;
+* {forward}`TauCeti.generator_heatSemigroup_ae_eq_trace`: if $`f` in the domain of $`A` is almost
+  everywhere the value of $`w \in W^{2,p}(E)`, then $`A f` is almost everywhere the trace $`tr D^2w`
+  of the weak Hessian of $`w`, for every $`1 \le p < \infty`; for $`1 < p < \infty` such a $`w`
+  exists for every $`f` in the domain;
+* {forward}`TauCeti.exists_memLp_mul_inv_norm_notMem_domain_heatSemigroup`: in $`\mathbb{R}^3`, for
+  $`1 \le p < 3` and any bounded, almost everywhere strongly measurable cutoff $`\chi` with bounded
+  support that equals $`1` near the origin, $`u(x) = \chi(x) / \|x\|` lies in $`L^p` (for example in
+  $`L^2` when $`p = 2`) but not in the domain of $`A`: near the origin $`u` is $`4\pi` times the
+  Newtonian kernel, so its distributional Laplacian is $`-4\pi \delta_0` there, which is not a
+  function ({name}`TauCeti.notMem_domain_weakLaplacianLp_of_ae_eq_mul_newtonianKernel_sub`). Any
+  such cutoff, for instance a smooth bump function at the origin, thus witnesses an element of
+  $`L^p` outside the domain of $`A`.
+* {forward}`TauCeti.exists_mem_domain_heatSemigroup_not_exists_wkp_one`: at $`p = 1`, once
+  $`\dim E \ge 2`, some $`f` in the domain of $`A` is not the value of any element of $`W^{2,1}(E)`,
+  so the domain is strictly larger than $`W^{2,1}(E)`.
 
-One inclusion holds because the distributional Laplacian of a `W^{2,p}` function is its weak
-Laplacian (`TauCeti.Wkp.integral_laplacian_smul_value_eq_laplacianL`), an element of `Lᵖ`. The
-other is the `W^{2,p}` regularity of solutions of Poisson's equation on the whole space,
-`TauCeti.exists_wkp_two_value_ae_eq_of_integral_laplacian_mul_eq`, which rests on the
-Calderón–Zygmund estimates and therefore needs `1 < p < ∞`. At `p = 1` the domain is strictly
-larger than `W^{2,1}` once `dim E ≥ 2`. The generator is closed, so its domain with the graph norm
-is a Banach space. If it lay in `W^{2,1}`, the closed graph theorem would give
-`‖D²u‖₁ ≤ C (‖u‖₁ + ‖Δu‖₁)` on smooth compactly supported `u`. Dilating `u` removes `‖u‖₁`, and
-the resulting estimate `‖D²u‖₁ ≤ C ‖Δu‖₁` fails at `p = 1`
-(`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_add_eLpNorm_laplacian_one`).
+One inclusion holds because the distributional Laplacian of a $`W^{2,p}` function is its weak
+Laplacian ({name}`TauCeti.Wkp.integral_laplacian_smul_value_eq_laplacianL`), an element of $`L^p`.
+The other is the $`W^{2,p}` regularity of solutions of Poisson's equation on the whole space,
+{name}`TauCeti.exists_wkp_two_value_ae_eq_of_integral_laplacian_mul_eq`, which rests on the
+Calderón–Zygmund estimates and therefore needs $`1 < p < \infty`. At $`p = 1` the domain is strictly
+larger than $`W^{2,1}` once $`\dim E \ge 2`. The generator is closed, so its domain with the graph
+norm is a Banach space. If it lay in $`W^{2,1}`, the closed graph theorem would give
+$`\|D^2u\|_1 \le C (\|u\|_1 + \|\Delta u\|_1)` on smooth compactly supported $`u`. Dilating $`u`
+removes $`\|u\|_1`, and the resulting estimate $`\|D^2u\|_1 \le C \|\Delta u\|_1` fails at $`p = 1`
+({name}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_add_eLpNorm_laplacian_one`).
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (the diffusion semigroup and its generator).
 -/
 
@@ -80,9 +84,9 @@ open scoped ENNReal Laplacian Distributions
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **`W^{2,p}` lies in the domain of the heat generator.** For `1 ≤ p < ∞`, a real-valued
-`f ∈ Lᵖ(E)` that is, almost everywhere, the value of an element of the Sobolev space `W^{2,p}(E)`
-lies in the domain of the generator of the heat semigroup on `Lᵖ(E)`. -/
+/-- *$`W^{2,p}` lies in the domain of the heat generator.* For $`1 \le p < \infty`, a real-valued
+$`f \in L^p(E)` that is, almost everywhere, the value of an element of the Sobolev space
+$`W^{2,p}(E)` lies in the domain of the generator of the heat semigroup on $`L^p(E)`. -/
 theorem mem_domain_heatSemigroup_of_wkp (hp_top : p ≠ ∞) {f : Lp ℝ p (volume : Measure E)}
     (w : Wkp (volume : Measure E) ⊤ p 2) (hw : (Wkp.value 2 w : E → ℝ) =ᵐ[volume] f) :
     f ∈ (heatSemigroup hp_top).domain := by
@@ -96,9 +100,9 @@ theorem mem_domain_heatSemigroup_of_wkp (hp_top : p ≠ ∞) {f : Lp ℝ p (volu
     _ = ∫ x, φ x • (hΔ.toLp _ : Lp ℝ p (volume : Measure E)) x :=
         integral_congr_ae (hΔ.coeFn_toLp.mono fun x hx ↦ by simp only [hx])
 
-/-- **The domain of the heat generator is `W^{2,p}`.** For `1 < p < ∞`, a real-valued
-`f ∈ Lᵖ(E)` lies in the domain of the generator of the heat semigroup on `Lᵖ(E)` if and only if it
-is, almost everywhere, the value of an element of the Sobolev space `W^{2,p}(E)`. -/
+/-- *The domain of the heat generator is $`W^{2,p}`.* For $`1 < p < \infty`, a real-valued
+$`f \in L^p(E)` lies in the domain of the generator of the heat semigroup on $`L^p(E)` if and only
+if it is, almost everywhere, the value of an element of the Sobolev space $`W^{2,p}(E)`. -/
 theorem mem_domain_heatSemigroup_iff_exists_wkp (hp : 1 < p) (hp_top : p ≠ ∞)
     {f : Lp ℝ p (volume : Measure E)} :
     f ∈ (heatSemigroup hp_top).domain ↔
@@ -112,9 +116,10 @@ theorem mem_domain_heatSemigroup_iff_exists_wkp (hp : 1 < p) (hp_top : p ≠ ∞
       simpa only [smul_eq_mul] using h
   exact ⟨w, hw⟩
 
-/-- **The domain of the heat generator is the Bessel potential space `H^{2,p}`.** For
-`1 < p < ∞`, a real-valued `f ∈ Lᵖ(E)` lies in the domain of the generator of the heat semigroup on
-`Lᵖ(E)` if and only if it lies in `H^{2,p}(E)`. For `p = 2` the domain is `H²(E)`. -/
+/-- *The domain of the heat generator is the Bessel potential space $`H^{2,p}`.* For
+$`1 < p < \infty`, a real-valued $`f \in L^p(E)` lies in the domain of the generator of the heat
+semigroup on $`L^p(E)` if and only if it lies in $`H^{2,p}(E)`. For $`p = 2` the domain is
+$`H^2(E)`. -/
 theorem mem_domain_heatSemigroup_iff_memSobolev (hp : 1 < p) (hp_top : p ≠ ∞)
     {f : Lp ℝ p (volume : Measure E)} :
     f ∈ (heatSemigroup hp_top).domain ↔
@@ -122,9 +127,10 @@ theorem mem_domain_heatSemigroup_iff_memSobolev (hp : 1 < p) (hp_top : p ≠ ∞
   rw [mem_domain_heatSemigroup_iff_exists_wkp hp hp_top,
     ← Lp.memSobolev_natCast_iff_exists_wkp_value_eq hp hp_top 2 f, Nat.cast_ofNat]
 
-/-- **The domain of the heat generator on vector-valued functions.** For `1 < p < ∞` and a
-finite-dimensional `F`, a function `f ∈ Lᵖ(E; F)` lies in the domain of the generator of the heat
-semigroup on `Lᵖ(E; F)` if and only if every component `ℓ ∘ f`, `ℓ ∈ F*`, lies in `H^{2,p}(E)`. -/
+/-- *The domain of the heat generator on vector-valued functions.* For $`1 < p < \infty` and a
+finite-dimensional {lean}`F`, a function $`f \in L^p(E; F)` lies in the domain of the generator of
+the heat semigroup on $`L^p(E; F)` if and only if every component $`\mathcal{l} \circ f`,
+$`\mathcal{l} \in F^*`, lies in $`H^{2,p}(E)`. -/
 theorem mem_domain_heatSemigroup_iff_forall_memSobolev {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] (hp : 1 < p) (hp_top : p ≠ ∞)
     {f : Lp F p (volume : Measure E)} :
@@ -139,9 +145,9 @@ theorem mem_domain_heatSemigroup_iff_forall_memSobolev {F : Type*} [NormedAddCom
     mem_domain_heatSemigroup_iff_memSobolev hp hp_top, ContinuousLinearMap.compLpL_apply,
     ContinuousLinearMap.compLp_compLp]
 
-/-- **The heat generator is the trace of the weak Hessian.** If `f` lies in the domain of the
-generator `A` of the heat semigroup on `Lᵖ(E)` and is the value of `w ∈ W^{2,p}(E)`, then `A f` is
-the trace `tr D²w` of the weak Hessian of `w` almost everywhere. -/
+/-- *The heat generator is the trace of the weak Hessian.* If {lean}`f` lies in the domain of the
+generator $`A` of the heat semigroup on $`L^p(E)` and is the value of $`w \in W^{2,p}(E)`, then
+$`A f` is the trace $`tr D^2w` of the weak Hessian of {lean}`w` almost everywhere. -/
 theorem generator_heatSemigroup_ae_eq_trace (hp_top : p ≠ ∞)
     (f : (heatSemigroup (E := E) (F := ℝ) hp_top).generator.domain)
     {w : Wkp (volume : Measure E) ⊤ p 2}
@@ -160,12 +166,13 @@ theorem generator_heatSemigroup_ae_eq_trace (hp_top : p ≠ ∞)
       ((mem_graph_weakLaplacianLp_iff.1 hgraph) φ)
   simpa only [Opens.coe_top, Measure.restrict_univ] using h.symm
 
-/-- **A cutoff of `1 / ‖x‖` lies outside the domain of the heat generator.** In `ℝ³`, let
-`1 ≤ p < 3`. For any bounded, almost everywhere strongly measurable cutoff `χ` with bounded
-support that equals `1` near the origin, `u(x) = χ(x) / ‖x‖` lies in `Lᵖ(ℝ³)` (for example in
-`L²(ℝ³)` when `p = 2`), but not in the domain of the generator of the heat semigroup on `Lᵖ(ℝ³)`:
-near the origin `u` is `4π` times the Newtonian kernel `1 / (4π ‖x‖)`, so its distributional
-Laplacian is `-4π δ₀` there, which is not a function. -/
+/-- *A cutoff of $`1 / \|x\|` lies outside the domain of the heat generator.* In $`\mathbb{R}^3`,
+let $`1 \le p < 3`. For any bounded, almost everywhere strongly measurable cutoff {lean}`χ` with
+bounded support that equals $`1` near the origin, $`u(x) = \chi(x) / \|x\|` lies in
+$`L^p(\mathbb{R}^3)` (for example in $`L^2(\mathbb{R}^3)` when $`p = 2`), but not in the domain of
+the generator of the heat semigroup on $`L^p(\mathbb{R}^3)`: near the origin $`u` is $`4\pi` times
+the Newtonian kernel $`1 / (4\pi \|x\|)`, so its distributional Laplacian is $`-4\pi \delta_0`
+there, which is not a function. -/
 theorem exists_memLp_mul_inv_norm_notMem_domain_heatSemigroup (hp_top : p ≠ ∞)
     (hp : p.toReal < 3) {χ : EuclideanSpace ℝ (Fin 3) → ℝ} (hχm : AEStronglyMeasurable χ volume)
     {M : ℝ} (hχM : ∀ x, ‖χ x‖ ≤ M) (hχs : Bornology.IsBounded (Function.support χ))
@@ -187,12 +194,12 @@ theorem exists_memLp_mul_inv_norm_notMem_domain_heatSemigroup (hp_top : p ≠ �
   filter_upwards [hu.coeFn_toLp] with x hx hx1
   rw [hx, congrFun heq x, hx1, Pi.one_apply, one_mul]
 
-/-- **At `p = 1` the domain of the heat generator is strictly larger than `W^{2,1}`.** Let `E` have
-dimension at least two. Some real-valued `f ∈ L¹(E)` lies in the domain of the generator of the
-heat semigroup on `L¹(E)`, that is, its distributional Laplacian lies in `L¹`, but is not almost
-everywhere the value of any element of `W^{2,1}(E)`. So the inclusion
-`TauCeti.mem_domain_heatSemigroup_of_wkp` is strict at `p = 1`, and the hypothesis `1 < p` of
-`TauCeti.mem_domain_heatSemigroup_iff_exists_wkp` cannot be dropped. -/
+/-- *At $`p = 1` the domain of the heat generator is strictly larger than $`W^{2,1}`.* Let {lean}`E`
+have dimension at least two. Some real-valued $`f \in L^1(E)` lies in the domain of the generator of
+the heat semigroup on $`L^1(E)`, that is, its distributional Laplacian lies in $`L^1`, but is not
+almost everywhere the value of any element of $`W^{2,1}(E)`. So the inclusion
+{name}`TauCeti.mem_domain_heatSemigroup_of_wkp` is strict at $`p = 1`, and the hypothesis $`1 < p`
+of {name}`TauCeti.mem_domain_heatSemigroup_iff_exists_wkp` cannot be dropped. -/
 theorem exists_mem_domain_heatSemigroup_not_exists_wkp_one (hE : 2 ≤ Module.finrank ℝ E) :
     ∃ f : Lp ℝ 1 (volume : Measure E), f ∈ (heatSemigroup ENNReal.one_ne_top).domain ∧
       ¬ ∃ w : Wkp (volume : Measure E) ⊤ 1 2, (Wkp.value 2 w : E → ℝ) =ᵐ[volume] f := by

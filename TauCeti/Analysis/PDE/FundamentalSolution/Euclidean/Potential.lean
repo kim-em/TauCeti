@@ -20,63 +20,71 @@ import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacia
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Distribution
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Hessian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newtonian potential solves Poisson's equation
 
-For `f : ℝⁿ → F` with compact support, the **Newtonian potential** of `f` is the convolution
-`u = Gₙ ⋆ f`, `u x = ∫ Gₙ(x - y) f(y) dy`, of `f` with the Newtonian kernel
-`Gₙ = TauCeti.newtonianKernel n`. For `f` of class `C²` with compact support:
+For $`f : \mathbb{R}^n \to F` with compact support, the *Newtonian potential* of $`f` is the
+convolution $`u = G_n \star f`, $`u(x) = \int G_n(x - y) f(y)\, dy`, of $`f` with the Newtonian
+kernel $`G_n` = {name}`TauCeti.newtonianKernel` $`n`. For $`f` of class $`C^2` with compact support:
 
-* `u` is as smooth as `f` (no restriction on `n` is needed here);
-* for `n = 1` and `n ≥ 3`, `u` solves **Poisson's equation** `-Δu = f` on all of `ℝⁿ` (in
-  dimension one `G₁(x) = -|x| / 2`, so `u'' = -f`);
-* `u` is harmonic off the support of `f` (in every dimension; for `n = 0, 2` the kernel is zero);
-* off the support of `f`, the second derivatives of `u` are obtained by integrating `f` against
-  the Hessian of `Gₙ` (for this, too, any `n`);
-* `u` decays like `‖x‖ ^ (2 - n)` (this does need `n ≥ 3`; for a non-integrable `f` the potential
-  vanishes outside the ball containing the support, so the bound holds trivially there), and so
-  tends to zero at infinity; in dimension one `u` grows at most linearly;
-* for `n ≥ 3`, `u` is bounded when `f` is bounded and vanishes outside a ball, and for smooth `f`
-  with compact support all derivatives of `u` are bounded;
-* for `n ≥ 3`, `u` is the **unique** `C²` solution of `-Δv = f` that tends to zero at infinity.
+* $`u` is as smooth as $`f` (no restriction on $`n` is needed here);
+* for $`n = 1` and $`n \ge 3`, $`u` solves *Poisson's equation* $`-\Delta u = f` on all of
+  $`\mathbb{R}^n` (in dimension one $`G_1(x) = -|x| / 2`, so $`u'' = -f`);
+* $`u` is harmonic off the support of $`f` (in every dimension; for $`n = 0, 2` the kernel is zero);
+* off the support of $`f`, the second derivatives of $`u` are obtained by integrating $`f` against
+  the Hessian of $`G_n` (for this, too, any $`n`);
+* $`u` decays like $`\|x\|^{2 - n}` (this does need $`n \ge 3`; for a non-integrable $`f` the
+  potential vanishes outside the ball containing the support, so the bound holds trivially there),
+  and so tends to zero at infinity; in dimension one $`u` grows at most linearly;
+* for $`n \ge 3`, $`u` is bounded when $`f` is bounded and vanishes outside a ball, and for smooth
+  $`f` with compact support all derivatives of $`u` are bounded;
+* for $`n \ge 3`, $`u` is the *unique* $`C^2` solution of $`-\Delta v = f` that tends to zero at
+  infinity.
 
-The Laplacian falls on `f` under the convolution (`HasCompactSupport.laplacian_convolution_right`),
-and the distributional identity `-ΔGₙ = δ` (`TauCeti.integral_laplacian_mul_newtonianKernel_sub`)
-evaluates the result. Off the support of `f`, two integrations by parts move the derivatives
-from `f` onto the kernel, which is smooth there. Uniqueness holds because a harmonic function on
-`ℝⁿ` that vanishes at infinity is zero
-(`InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact`).
+The Laplacian falls on $`f` under the convolution
+({name}`HasCompactSupport.laplacian_convolution_right`), and the distributional identity
+$`-\Delta G_n = \delta` ({name}`TauCeti.integral_laplacian_mul_newtonianKernel_sub`) evaluates the
+result. Off the support of $`f`, two integrations by parts move the derivatives from $`f` onto the
+kernel, which is smooth there. Uniqueness holds because a harmonic function on $`\mathbb{R}^n` that
+vanishes at infinity is zero ({name}`InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact`).
 
 ## Main declarations
 
-* `TauCeti.contDiff_newtonianKernel_convolution`: `Gₙ ⋆ f` is `C^k` when `f` is `C^k` with
-  compact support.
-* `TauCeti.laplacian_newtonianKernel_convolution`: `Δ (Gₙ ⋆ f) = -f`.
-* `TauCeti.harmonicOnNhd_newtonianKernel_convolution`: `Gₙ ⋆ f` is harmonic off `tsupport f`.
-* `TauCeti.norm_newtonianKernel_convolution_le`: for `n ≥ 3`, the decay bound
-  `‖(Gₙ ⋆ f) x‖ ≤ C (‖x‖ - R) ^ (2 - n) ∫ ‖f‖` off the ball `closedBall 0 R` containing the
-  support of `f`, and the companion bound `TauCeti.norm_fderiv_newtonianKernel_convolution_le`,
-  `‖D(Gₙ ⋆ f) x‖ ≤ C' (‖x‖ - R) ^ (1 - n) ∫ ‖f‖`, on its derivative.
-* `TauCeti.norm_newtonianKernel_one_convolution_le`: for `n = 1`, the linear growth bound
-  `‖(G₁ ⋆ f) x‖ ≤ ‖x‖ ∫ ‖f‖` off the ball `closedBall 0 R` containing the support of `f`.
-* `TauCeti.tendsto_newtonianKernel_convolution_cocompact`: for `n ≥ 3`, `Gₙ ⋆ f → 0` at
-  infinity.
-* `TauCeti.exists_norm_newtonianKernel_convolution_le`: for `n ≥ 3`, the potential of data bounded
-  by `M` and vanishing outside `closedBall 0 R` is bounded by a constant times `M`, and
-  `TauCeti.exists_norm_iteratedFDeriv_newtonianKernel_convolution_le`: the `i`-th derivative of
-  the potential of `C^i` data with compact support is bounded.
-* `TauCeti.newtonianKernel_convolution_sub`: the potential of a difference is the difference of
-  the potentials.
-* `TauCeti.eq_newtonianKernel_convolution_of_laplacian_eq_neg`: uniqueness among solutions
+* {forward}`TauCeti.contDiff_newtonianKernel_convolution`: $`G_n \star f` is $`C^k` when $`f` is
+  $`C^k` with compact support.
+* {forward}`TauCeti.laplacian_newtonianKernel_convolution`: $`\Delta (G_n \star f) = -f`.
+* {forward}`TauCeti.harmonicOnNhd_newtonianKernel_convolution`: $`G_n \star f` is harmonic off
+  $`\operatorname{tsupport}(f)`.
+* {forward}`TauCeti.norm_newtonianKernel_convolution_le`: for $`n \ge 3`, the decay bound
+  $`\|(G_n \star f)(x)\| \le C (\|x\| - R)^{2 - n} \int \|f\|` off the ball
+  $`\operatorname{closedBall}(0, R)` containing the support of $`f`, and the companion bound
+  {forward}`TauCeti.norm_fderiv_newtonianKernel_convolution_le`,
+  $`\|D(G_n \star f)(x)\| \le C' (\|x\| - R)^{1 - n} \int \|f\|`, on its derivative.
+* {forward}`TauCeti.norm_newtonianKernel_one_convolution_le`: for $`n = 1`, the linear growth bound
+  $`\|(G_1 \star f)(x)\| \le \|x\| \int \|f\|` off the ball $`\operatorname{closedBall}(0, R)`
+  containing the support of $`f`.
+* {forward}`TauCeti.tendsto_newtonianKernel_convolution_cocompact`: for $`n \ge 3`,
+  $`G_n \star f \to 0` at infinity.
+* {forward}`TauCeti.exists_norm_newtonianKernel_convolution_le`: for $`n \ge 3`, the potential of
+  data bounded by $`M` and vanishing outside $`\operatorname{closedBall}(0, R)` is bounded by a
+  constant times $`M`, and
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_newtonianKernel_convolution_le`: the $`i`-th
+  derivative of the potential of $`C^i` data with compact support is bounded.
+* {forward}`TauCeti.newtonianKernel_convolution_sub`: the potential of a difference is the
+  difference of the potentials.
+* {forward}`TauCeti.eq_newtonianKernel_convolution_of_laplacian_eq_neg`: uniqueness among solutions
   vanishing at infinity.
-* `TauCeti.iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport`: off the
-  support of `f`, `D²(Gₙ ⋆ f)(x)(v, w) = ∫ D²Gₙ(x - y)(v, w) f(y) dy`.
+* {forward}`TauCeti.iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport`: off
+  the support of $`f`, $`D^2(G_n \star f)(x)(v, w) = \int D^2 G_n(x - y)(v, w)\, f(y)\, dy`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.1, Theorem 1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.1, Theorem 1.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.5 and Section 4.2.
 -/
 
@@ -90,13 +98,16 @@ open scoped Convolution ContDiff
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {f : EuclideanSpace ℝ (Fin n) → F}
 
-/-- The Newtonian potential `Gₙ ⋆ f` of a `C^k` function `f` with compact support is `C^k`. -/
+/-- The Newtonian potential $`G_n \star f` of a $`C^k` function {lean}`f` with compact support is
+$`C^k`.
+-/
 theorem contDiff_newtonianKernel_convolution {k : ℕ∞} (hf : ContDiff ℝ k f)
     (hc : HasCompactSupport f) : ContDiff ℝ k (newtonianKernel n ⋆ f) :=
   hc.contDiff_convolution_right _ (locallyIntegrable_newtonianKernel n) hf
 
-/-- **The Newtonian potential solves Poisson's equation.** For `n = 1` or `n ≥ 3` and `f` of class
-`C²` with compact support on `ℝⁿ`, the Newtonian potential `u = Gₙ ⋆ f` satisfies `-Δu = f`. -/
+/-- *The Newtonian potential solves Poisson's equation.* For $`n = 1` or $`n \ge 3` and {lean}`f` of
+class $`C^2` with compact support on $`\mathbb{R}^n`, the Newtonian potential $`u = G_n \star f`
+satisfies $`-\Delta u = f`. -/
 theorem laplacian_newtonianKernel_convolution [CompleteSpace F] (hn : n ≠ 2) (hn0 : n ≠ 0)
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) : Δ (newtonianKernel n ⋆ f) = -f :=
   laplacian_convolution_eq_neg_of_integral_laplacian_mul (locallyIntegrable_newtonianKernel n)
@@ -104,9 +115,9 @@ theorem laplacian_newtonianKernel_convolution [CompleteSpace F] (hn : n ≠ 2) (
       simp_rw [newtonianKernel_sub_comm n x]
       exact integral_laplacian_mul_newtonianKernel_sub hn hn0 hφ hφc x) hf hc
 
-/-- The Newtonian potential of a `C²` function `f` with compact support is harmonic off the
-support of `f`. In dimensions zero and two the kernel vanishes identically, so the potential is
-zero there. -/
+/-- The Newtonian potential of a $`C^2` function {lean}`f` with compact support is harmonic off the
+support of {lean}`f`. In dimensions zero and two the kernel vanishes identically, so the potential
+is zero there. -/
 theorem harmonicOnNhd_newtonianKernel_convolution
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) :
     HarmonicOnNhd (newtonianKernel n ⋆ f) (tsupport f)ᶜ := fun x hx => by
@@ -128,10 +139,11 @@ theorem harmonicOnNhd_newtonianKernel_convolution
   rw [laplacian_newtonianKernel_convolution hn hn0 hf hc, Pi.neg_apply,
     image_eq_zero_of_notMem_tsupport hy, neg_zero, Pi.zero_apply]
 
-/-- If `f` vanishes off `closedBall 0 R` and is not integrable, then the Newtonian potential
-`Gₙ ⋆ f` vanishes at every point `x` with `R < ‖x‖`. For `n ≠ 2` the kernel `y ↦ Gₙ(x - y)` is
-continuous and nonvanishing on the ball `closedBall 0 R`, so integrability of the integrand would
-give that of `f`; for `n = 2` the kernel and the potential are `0`. -/
+/-- If {lean}`f` vanishes off {lean}`closedBall 0 R` and is not integrable, then the Newtonian
+potential $`G_n \star f` vanishes at every point {lean}`x` with $`R < \|x\|`. For $`n \ne 2` the
+kernel $`y \mapsto G_n(x - y)` is continuous and nonvanishing on the ball {lean}`closedBall 0 R`, so
+integrability of the integrand would give that of {lean}`f`; for $`n = 2` the kernel and the
+potential are $`0`. -/
 private theorem newtonianKernel_convolution_eq_zero_of_not_integrable
     (hf : ¬ Integrable f) {R : ℝ} (hR : Function.support f ⊆ closedBall 0 R)
     {x : EuclideanSpace ℝ (Fin n)} (hx : R < ‖x‖) : (newtonianKernel n ⋆ f) x = 0 := by
@@ -157,12 +169,12 @@ private theorem newtonianKernel_convolution_eq_zero_of_not_integrable
     (fun y hy => ?_) measurableSet_closedBall
   simp only [smul_smul, inv_mul_cancel₀ (hne y hy), one_smul]
 
-/-- **Decay of the Newtonian potential.** For `n ≥ 3` and `f` vanishing
-off `closedBall 0 R`, at every point `x` with `R < ‖x‖`,
+/-- *Decay of the Newtonian potential.* For $`n \ge 3` and {lean}`f` vanishing
+off {lean}`closedBall 0 R`, at every point {lean}`x` with $`R < \|x\|`,
 
-`‖(Gₙ ⋆ f) x‖ ≤ (n (n - 2) ωₙ)⁻¹ (‖x‖ - R) ^ (2 - n) ∫ ‖f‖`,
+$`\|(G_n \star f)(x)\| \le (n (n - 2) \omega_n)^{-1} (\|x\| - R)^{2 - n} \int \|f\|`,
 
-where `ωₙ` is the volume of the unit ball. -/
+where $`\omega_n` is the volume of the unit ball. -/
 theorem norm_newtonianKernel_convolution_le (hn : 3 ≤ n) {R : ℝ}
     (hR : Function.support f ⊆ closedBall 0 R) {x : EuclideanSpace ℝ (Fin n)} (hx : R < ‖x‖) :
     ‖(newtonianKernel n ⋆ f) x‖ ≤
@@ -189,7 +201,7 @@ theorem norm_newtonianKernel_convolution_le (hn : 3 ≤ n) {R : ℝ}
   refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hC) (norm_nonneg _)
   exact Real.rpow_le_rpow_of_nonpos (by linarith) hxt (by linarith)
 
-/-- For `n ≥ 3` the Newtonian kernel is at most a constant plus an integrable function: it is
+/-- For $`n \ge 3` the Newtonian kernel is at most a constant plus an integrable function: it is
 integrable near its pole and bounded away from it. -/
 private theorem exists_abs_newtonianKernel_le_add (hn : 3 ≤ n) :
     ∃ c : ℝ, 0 ≤ c ∧ ∃ ψ : EuclideanSpace ℝ (Fin n) → ℝ, Integrable ψ ∧ (∀ t, 0 ≤ ψ t) ∧
@@ -217,9 +229,10 @@ private theorem exists_abs_newtonianKernel_le_add (hn : 3 ≤ n) :
           mul_le_mul_of_nonneg_left (Real.rpow_le_one_of_one_le_of_nonpos h1 (by linarith)) hc
       _ = c := mul_one c
 
-/-- **The Newtonian potential of bounded data with bounded support is bounded.** For `n ≥ 3` and
-`R` there is a constant `C` such that for every bilinear map `L` and every `g` bounded by `M`
-and vanishing outside `closedBall 0 R`, the potential `Gₙ ⋆[L] g` is bounded by `‖L‖ M C`. -/
+/-- *The Newtonian potential of bounded data with bounded support is bounded.* For $`n \ge 3` and
+{lean}`R` there is a constant $`C` such that for every bilinear map $`L` and every $`g` bounded by
+$`M` and vanishing outside {lean}`closedBall 0 R`, the potential $`G_n \star_{L} g` is bounded by
+$`\|L\| M C`. -/
 theorem exists_norm_newtonianKernel_convolution_le {G H : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedAddCommGroup H] [NormedSpace ℝ H] (hn : 3 ≤ n) (R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (L : ℝ →L[ℝ] G →L[ℝ] H) {g : EuclideanSpace ℝ (Fin n) → G} {M : ℝ},
@@ -273,8 +286,8 @@ theorem newtonianKernel_convolution_sub {a b : EuclideanSpace ℝ (Fin n) → F}
     (hbc.neg.convolutionExists_right (L := lsmul ℝ ℝ) hloc hb.neg), ← neg_one_smul ℝ b,
     convolution_smul, neg_one_smul, ← sub_eq_add_neg]
 
-/-- For `n ≥ 3`, the `i`-th derivative of the Newtonian potential of a `C^i` function with compact
-support is bounded. -/
+/-- For $`n \ge 3`, the {lean}`i`-th derivative of the Newtonian potential of a $`C^i` function with
+compact support is bounded. -/
 theorem exists_norm_iteratedFDeriv_newtonianKernel_convolution_le (hn : 3 ≤ n) (i : ℕ)
     {g : EuclideanSpace ℝ (Fin n) → F} (hg : ContDiff ℝ i g) (hc : HasCompactSupport g) :
     ∃ C, ∀ x, ‖iteratedFDeriv ℝ i (newtonianKernel n ⋆ g) x‖ ≤ C := by
@@ -288,9 +301,9 @@ theorem exists_norm_iteratedFDeriv_newtonianKernel_convolution_le (hn : 3 ≤ n)
   exact ⟨_, hC₀ _ hM ((subset_tsupport _).trans
     ((tsupport_iteratedFDeriv_subset i).trans hR))⟩
 
-/-- For `f` integrable and vanishing off `closedBall 0 R`, the Newtonian potential `Gₙ ⋆ f` has
-the derivative `x ↦ ∫ DGₙ(x - y) ⬝ f(y) dy` at every point `x` with `R < ‖x‖`, by differentiation
-under the integral sign. -/
+/-- For {lean}`f` integrable and vanishing off {lean}`closedBall 0 R`, the Newtonian potential
+$`G_n \star f` has the derivative $`x \mapsto \int DG_n(x - y) \cdot f(y)\, dy` at every point
+{lean}`x` with $`R < \|x\|`, by differentiation under the integral sign. -/
 private theorem hasFDerivAt_newtonianKernel_convolution_of_support (hn : n ≠ 2)
     (hf : Integrable f) {R : ℝ} (hR : Function.support f ⊆ closedBall 0 R)
     {x : EuclideanSpace ℝ (Fin n)} (hx : R < ‖x‖) :
@@ -340,15 +353,15 @@ private theorem hasFDerivAt_newtonianKernel_convolution_of_support (hn : n ≠ 2
       ).comp z ((hasFDerivAt_id z).sub_const y)).smul_const (f y)
 
 
-/-- **Decay of the derivative of the Newtonian potential.** For `f` vanishing off
-`closedBall 0 R`, at every point `x` with `R < ‖x‖`,
+/-- *Decay of the derivative of the Newtonian potential.* For {lean}`f` vanishing off
+{lean}`closedBall 0 R`, at every point {lean}`x` with $`R < \|x\|`,
 
-`‖D(Gₙ ⋆ f)(x)‖ ≤ (n ωₙ)⁻¹ (‖x‖ - R) ^ (1 - n) ∫ ‖f‖`,
+$`\|D(G_n \star f)(x)\| \le (n \omega_n)^{-1} (\|x\| - R)^{1 - n} \int \|f\|`,
 
-where `ωₙ` is the volume of the unit ball. Off the support of `f` the derivative falls on the
-kernel, whose gradient has size `(n ωₙ)⁻¹ ‖x - y‖ ^ (1 - n)` for `n ≠ 2`. In dimension two the
-kernel is `0` and so is the potential, and for non-integrable `f` the potential vanishes outside
-`closedBall 0 R`; in both cases the bound holds trivially. -/
+where $`\omega_n` is the volume of the unit ball. Off the support of {lean}`f` the derivative falls
+on the kernel, whose gradient has size $`(n \omega_n)^{-1} \|x - y\|^{1 - n}` for $`n \ne 2`. In
+dimension two the kernel is $`0` and so is the potential, and for non-integrable {lean}`f` the
+potential vanishes outside {lean}`closedBall 0 R`; in both cases the bound holds trivially. -/
 theorem norm_fderiv_newtonianKernel_convolution_le {R : ℝ}
     (hR : Function.support f ⊆ closedBall 0 R) {x : EuclideanSpace ℝ (Fin n)} (hx : R < ‖x‖) :
     ‖fderiv ℝ (newtonianKernel n ⋆ f) x‖ ≤
@@ -381,12 +394,12 @@ theorem norm_fderiv_newtonianKernel_convolution_le {R : ℝ}
   exact mul_le_mul_of_nonneg_right (norm_fderiv_newtonianKernel_le n hn (by linarith)
     (by linarith [norm_sub_norm_le x y])) (norm_nonneg _)
 
-/-- **Growth of the Newtonian potential in dimension one.** For integrable `f` vanishing off
-`closedBall 0 R`, at every point `x` with `R ≤ ‖x‖`,
+/-- *Growth of the Newtonian potential in dimension one.* For integrable {lean}`f` vanishing off
+{lean}`closedBall 0 R`, at every point {lean}`x` with $`R \le \|x\|`,
 
-`‖(G₁ ⋆ f) x‖ ≤ ‖x‖ ∫ ‖f‖`,
+$`\|(G_1 \star f)(x)\| \le \|x\| \int \|f\|`,
 
-because `G₁(z) = -‖z‖ / 2` and `‖x - y‖ ≤ 2 ‖x‖` for `y` in the support of `f`. -/
+because $`G_1(z) = -\|z\| / 2` and $`\|x - y\| \le 2 \|x\|` for $`y` in the support of {lean}`f`. -/
 theorem norm_newtonianKernel_one_convolution_le {f : EuclideanSpace ℝ (Fin 1) → F}
     (hf : Integrable f) {R : ℝ} (hR : Function.support f ⊆ closedBall 0 R)
     {x : EuclideanSpace ℝ (Fin 1)} (hx : R ≤ ‖x‖) :
@@ -400,8 +413,8 @@ theorem norm_newtonianKernel_one_convolution_le {f : EuclideanSpace ℝ (Fin 1) 
   gcongr
   linarith [norm_sub_le x y]
 
-/-- **The Newtonian potential vanishes at infinity.** For `n ≥ 3` and `f` with compact
-support on `ℝⁿ`, `(Gₙ ⋆ f) x → 0` as `x → ∞`. -/
+/-- *The Newtonian potential vanishes at infinity.* For $`n \ge 3` and {lean}`f` with compact
+support on $`\mathbb{R}^n`, $`(G_n \star f)(x) \to 0` as $`x \to \infty`. -/
 theorem tendsto_newtonianKernel_convolution_cocompact (hn : 3 ≤ n)
     (hc : HasCompactSupport f) :
     Tendsto (newtonianKernel n ⋆ f) (cocompact (EuclideanSpace ℝ (Fin n))) (𝓝 0) := by
@@ -419,8 +432,8 @@ theorem tendsto_newtonianKernel_convolution_cocompact (hn : 3 ≤ n)
   filter_upwards [tendsto_norm_cocompact_atTop.eventually_gt_atTop R] with x hx
   exact norm_newtonianKernel_convolution_le hn ((subset_tsupport f).trans hR) hx
 
-/-- Away from `x`, the second derivative of `y ↦ Gₙ(y - x)`, first in the direction `v` and then
-in the direction `w`, is the Hessian `D²Gₙ(x - y)(v, w)`. -/
+/-- Away from {lean}`x`, the second derivative of $`y \mapsto G_n(y - x)`, first in the direction
+{lean}`v` and then in the direction {lean}`w`, is the Hessian $`D^2G_n(x - y)(v, w)`. -/
 private theorem fderiv_fderiv_newtonianKernel_sub_apply {x y : EuclideanSpace ℝ (Fin n)}
     (hy : y ≠ x) (v w : EuclideanSpace ℝ (Fin n)) :
     fderiv ℝ (fun y => fderiv ℝ (fun z => newtonianKernel n (z - x)) y v) y w =
@@ -436,13 +449,13 @@ private theorem fderiv_fderiv_newtonianKernel_sub_apply {x y : EuclideanSpace �
     fderiv_clm_apply_const_apply hdG, iteratedFDeriv_two_apply]
   exact ContDiffAt.isSymmSndFDerivAt hG2 (by simp) w v
 
-/-- **Second derivatives of the Newtonian potential off the support.** If `f` is `C²` with
-compact support on `ℝⁿ` and `x ∉ tsupport f`, then
+/-- *Second derivatives of the Newtonian potential off the support.* If {lean}`f` is $`C^2` with
+compact support on $`\mathbb{R}^n` and {lean}`x ∉ tsupport f`, then
 
-`D²(Gₙ ⋆ f)(x)(v, w) = ∫ D²Gₙ(x - y)(v, w) f(y) dy`.
+$`D^2(G_n \star f)(x)(v, w) = \int D^2 G_n(x - y)(v, w)\, f(y)\, dy`.
 
-Near `x` the kernel `y ↦ Gₙ(x - y)` is smooth on the support of `f`, so the two derivatives move
-from `f` onto the kernel by integration by parts. -/
+Near {lean}`x` the kernel $`y \mapsto G_n(x - y)` is smooth on the support of {lean}`f`, so the two
+derivatives move from {lean}`f` onto the kernel by integration by parts. -/
 theorem iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ∉ tsupport f) (v w : EuclideanSpace ℝ (Fin n)) :
@@ -501,9 +514,9 @@ theorem iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport
     rw [fderiv_fderiv_newtonianKernel_sub_apply (hne y hy)]
   · simp [image_eq_zero_of_notMem_tsupport hy]
 
-/-- **Uniqueness for Poisson's equation.** For `n ≥ 3` and `f` of class `C²` with compact support
-on `ℝⁿ`, the Newtonian potential `Gₙ ⋆ f` is the only `C²` solution `v` of `-Δv = f` that tends to
-zero at infinity. -/
+/-- *Uniqueness for Poisson's equation.* For $`n \ge 3` and {lean}`f` of class $`C^2` with compact
+support on $`\mathbb{R}^n`, the Newtonian potential $`G_n \star f` is the only $`C^2` solution
+{lean}`v` of $`-\Delta v = f` that tends to zero at infinity. -/
 theorem eq_newtonianKernel_convolution_of_laplacian_eq_neg [CompleteSpace F] (hn : 3 ≤ n)
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) {v : EuclideanSpace ℝ (Fin n) → F}
     (hv : ContDiff ℝ 2 v) (hΔ : Δ v = -f)

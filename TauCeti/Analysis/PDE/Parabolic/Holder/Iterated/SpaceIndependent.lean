@@ -11,43 +11,55 @@ import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Holder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of time alone in the parabolic Hölder spaces of every order
 
-Let `α ≤ 1`, `k : ℕ`, and let `g : ℝ → F` be of class `C^{⌊k/2⌋+1}`. The map `(x, t) ↦ g t` on a
-nondegenerate closed time slab `E × [a, b]` lies in the bounded parabolic Hölder space
-`C_{par,b}^{k+α}` (`TauCeti.ParabolicCkHolderSpace.compSlabTime`). Its mixed derivatives are
-`D_t^r D_x^0 = g⁽ʳ⁾` and `D_t^r D_x^(m+1) = 0`, and its norm is at most `9 (k + 1)² M` whenever
-`M` bounds `g, g', …, g⁽⌊k/2⌋⁺¹⁾` on `[a, b]`
-(`TauCeti.ParabolicCkHolderSpace.norm_compSlabTime_le`), independently of the length of the slab.
-In the parabolic scaling one time derivative counts as two spatial ones, which is why `⌊k/2⌋ + 1`
-derivatives of `g` suffice: the top-order field `g^(k/2)` (for even `k`) and the time slices of
-`g^((k-1)/2)` (for odd `k`) are Lipschitz in time, hence Hölder for the parabolic distance.
+Let $`\alpha \le 1`, $`k : \mathbb{N}`, and let $`g : \mathbb{R} \to F` be of class
+$`C^{\lfloor k/2\rfloor+1}`. The map $`(x, t) \mapsto g t` on a nondegenerate closed time slab
+$`E \times [a, b]` lies in the bounded parabolic Hölder space $`C_{\mathrm{par},b}^{k+\alpha}`
+({forward}`TauCeti.ParabolicCkHolderSpace.compSlabTime`). Its mixed derivatives are
+$`D_t^r D_x^0 = g^{(r)}` and $`D_t^r D_x^{m+1} = 0`, and its norm is at most $`9 (k + 1)^2 M`
+whenever $`M` bounds $`g, g', \ldots, g^(\lfloor k/2\rfloor^{+1)}` on $`[a, b]`
+({forward}`TauCeti.ParabolicCkHolderSpace.norm_compSlabTime_le`), independently of the length of the
+slab. In the parabolic scaling one time derivative counts as two spatial ones, which is why
+$`\lfloor k/2\rfloor + 1` derivatives of $`g` suffice: the top-order field $`g^{k/2}` (for even
+$`k`) and the time slices of $`g^{(k-1)/2}` (for odd $`k`) are Lipschitz in time, hence Hölder for
+the parabolic distance.
 
-This is the counterpart of the time-independent lift `TauCeti.CkHolderSpace.compSlabSpaceL`. Its
-main use is localization in time: multiplying a solution of a parabolic equation by a cutoff
-`χ(t)` vanishing near the initial time removes the initial values, and the equation for the
-product only changes by the term `χ' u`
-(`ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply`):
+This is the counterpart of the time-independent lift
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.TimeIndependent")}`TauCeti.CkHolderSpace.compSlabSpaceL`.
+Its main use is localization in time: multiplying a solution of a parabolic equation by a cutoff
+$`\chi(t)` vanishing near the initial time removes the initial values, and the equation for the
+product only changes by the term $`\chi' u`
+({forward (full := TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply)}`ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply`):
 
-`P (χ u) = χ P u + χ' u`.
+$`P(\chi u) = \chi P u + \chi' u`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.compSlabTime`: the map `(x, t) ↦ g t` in `C_{par,b}^{k+α}`, with
-  its values `compSlabTime_apply`, fields `mixedDerivL_zero_compSlabTime_apply` and
-  `mixedDerivL_succ_compSlabTime`, and time derivative `timeDerivL_compSlabTime`.
-* `TauCeti.ParabolicCkHolderSpace.norm_compSlabTime_le`: its norm bound.
-* `ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply`:
-  the parabolic operator applied to the product of a map of time with a map of order `k + 2`.
-* `ParabolicCkHolderSpace.spatialOperatorL_compSlabTime_apply` and
-  `ParabolicCkHolderSpace.parabolicOperatorL_compSlabTime_apply`: the operators applied to a map
-  of time alone, `L (g t) = C g t` and `P (g t) = g' t - C g t`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.compSlabTime`: the map $`(x, t) \mapsto g t` in
+  $`C_{\mathrm{par},b}^{k+\alpha}`, with its values
+  {forward (full := TauCeti.ParabolicCkHolderSpace.compSlabTime_apply)}`compSlabTime_apply`, fields
+  {forward (full := TauCeti.ParabolicCkHolderSpace.mixedDerivL_zero_compSlabTime_apply)}`mixedDerivL_zero_compSlabTime_apply`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.mixedDerivL_succ_compSlabTime)}`mixedDerivL_succ_compSlabTime`,
+  and time derivative
+  {forward (full := TauCeti.ParabolicCkHolderSpace.timeDerivL_compSlabTime)}`timeDerivL_compSlabTime`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_compSlabTime_le`: its norm bound.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply)}`ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply`:
+  the parabolic operator applied to the product of a map of time with a map of order $`k + 2`.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.spatialOperatorL_compSlabTime_apply)}`ParabolicCkHolderSpace.spatialOperatorL_compSlabTime_apply`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_compSlabTime_apply)}`ParabolicCkHolderSpace.parabolicOperatorL_compSlabTime_apply`:
+  the operators applied to a map of time alone, $`L(g(t)) = C g(t)` and $`P(g(t)) = g'(t) - C g(t)`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (time localization for parabolic estimates).
 -/
 
@@ -64,12 +76,12 @@ variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSp
 
 /-! ### The fields -/
 
-/-- The time coordinate on the slab `E × [a, b]`, as a continuous map. -/
+/-- The time coordinate on the slab $`E \times [a, b]`, as a continuous map. -/
 private def slabTimeC : C(slab (E := E) a b, Icc a b) :=
   ⟨slabTime, continuous_slabTime⟩
 
-/-- The fields `D_t^r D_x^m` of the map `(x, t) ↦ g t`: the derivative `g⁽ʳ⁾(t)`, read as a
-`0`-multilinear map, when `m = 0` and `2 r ≤ k`, and zero otherwise. -/
+/-- The fields $`D_t^r D_x^m` of the map $`(x, t) \mapsto g t`: the derivative $`g^{(r)}(t)`, read
+as a $`0`-multilinear map, when $`m = 0` and $`2 r \le k`, and zero otherwise. -/
 private def timeField (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g) :
     (r m : ℕ) → slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F)
   | r, 0 =>
@@ -93,7 +105,7 @@ private theorem timeField_succ (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g) (r m : �
     timeField (E := E) (a := a) (b := b) hg r (m + 1) = 0 :=
   rfl
 
-/-- Every field of `(x, t) ↦ g t` is constant in space. -/
+/-- Every field of $`(x, t) \mapsto g t` is constant in space. -/
 private theorem timeField_slabMk (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g) (r m : ℕ) (x y : E)
     (t : Icc a b) : timeField hg r m (slabMk x t) = timeField hg r m (slabMk y t) := by
   rcases m with _ | m
@@ -102,7 +114,7 @@ private theorem timeField_slabMk (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g) (r m : 
     · simp only [timeField, dite_eq_right hr, FunLike.coe_zero, Pi.zero_apply]
   · rw [timeField_succ, FunLike.coe_zero, Pi.zero_apply, Pi.zero_apply]
 
-/-- The field `g⁽ʳ⁾` is bounded by any bound of `g⁽ʳ⁾` on `[a, b]`. -/
+/-- The field $`g^{(r)}` is bounded by any bound of $`g^{(r)}` on $`[a, b]`. -/
 private theorem norm_timeField_le (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g) {M : ℝ≥0}
     (hM : ∀ r ≤ k / 2 + 1, ∀ t ∈ Icc a b, ‖iteratedDeriv r g t‖ ≤ M) (r m : ℕ) :
     ‖timeField (E := E) (a := a) (b := b) hg r m‖ ≤ M := by
@@ -114,8 +126,9 @@ private theorem norm_timeField_le (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g) {M : �
     · simp [timeField, dite_eq_right hr]
   · simp [timeField_succ]
 
-/-- With `M` bounding `g, …, g^(⌊k/2⌋+1)` on `[a, b]`, the time slices of the field `g⁽ʳ⁾`,
-`2 r < k`, are `(1 + α) / 2`-Hölder with constant `3 M`, for `α ≤ 1`. -/
+/-- With {lean}`M` bounding $`g, \ldots, g^{\lfloor k/2\rfloor+1}` on $`[a, b]`, the time slices of
+the field $`g^{(r)}`, $`2 r < k`, are $`(1 + \alpha) / 2`-Hölder with constant {lean}`3 * M`, for
+$`\alpha \le 1`. -/
 private theorem holderWith_timeField_slabMk (hα : α ≤ 1) (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g)
     {M : ℝ≥0} (hM : ∀ r ≤ k / 2 + 1, ∀ t ∈ Icc a b, ‖iteratedDeriv r g t‖ ≤ M) {r m : ℕ}
     (hr : 2 * r + m + 1 ≤ k) (x : E) :
@@ -137,8 +150,8 @@ private theorem holderWith_timeField_slabMk (hα : α ≤ 1) (hg : ContDiff ℝ 
   · simp only [timeField_succ, FunLike.coe_zero, Pi.zero_apply]
     exact HolderWith.const
 
-/-- With `M` bounding `g, …, g^(⌊k/2⌋+1)` on `[a, b]`, the field `g⁽ʳ⁾`, `2 r ≤ k`, is
-parabolically `α`-Hölder with constant `3 M`. -/
+/-- With {lean}`M` bounding $`g, \ldots, g^{\lfloor k/2\rfloor+1}` on $`[a, b]`, the field
+$`g^{(r)}`, $`2 r \le k`, is parabolically {lean}`α`-Hölder with constant {lean}`3 * M`. -/
 private theorem holderWith_timeField (hα : α ≤ 1) (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g)
     {M : ℝ≥0} (hM : ∀ r ≤ k / 2 + 1, ∀ t ∈ Icc a b, ‖iteratedDeriv r g t‖ ≤ M) {r m : ℕ}
     (hr : 2 * r + m ≤ k) :
@@ -158,10 +171,11 @@ private theorem holderWith_timeField (hα : α ≤ 1) (hg : ContDiff ℝ (k / 2 
 
 /-! ### The map of time alone -/
 
-/-- **Maps of time alone.** For `α ≤ 1` and `g : ℝ → F` of class `C^{⌊k/2⌋+1}`, the map
-`(x, t) ↦ g t` on the slab `E × [a, b]`, as an element of the bounded parabolic Hölder space
-`C_{par,b}^{k+α}`. Its fields are `D_t^r D_x^0 = g⁽ʳ⁾` (`mixedDerivL_zero_compSlabTime_apply`) and
-`D_t^r D_x^(m+1) = 0` (`mixedDerivL_succ_compSlabTime`). -/
+/-- *Maps of time alone.* For $`\alpha \le 1` and $`g : \mathbb{R} \to F` of class
+$`C^{\lfloor k/2\rfloor+1}`, the map $`(x, t) \mapsto g t` on the slab $`E \times [a, b]`, as an
+element of the bounded parabolic Hölder space $`C_{\mathrm{par},b}^{k+\alpha}`. Its fields are
+$`D_t^r D_x^0 = g^{(r)}` ({forward}`mixedDerivL_zero_compSlabTime_apply`) and $`D_t^r D_x^{m+1} = 0`
+({forward}`mixedDerivL_succ_compSlabTime`). -/
 def compSlabTime (hα : α ≤ 1) (hg : ContDiff ℝ (k / 2 + 1 : ℕ) g) :
     ParabolicCkHolderSpace k α E F hab :=
   mk (timeField hg)
@@ -204,15 +218,15 @@ private theorem mixedDerivL_compSlabTime {r m : ℕ} (h : 2 * r + m ≤ k) :
     mixedDerivL r m (compSlabTime (E := E) (hab := hab) hα hg) = timeField hg r m :=
   mixedDerivL_mk _ _ _ _ h
 
-/-- The map of time alone takes the value `g t` at `(x, t)`. -/
+/-- The map of time alone takes the value $`g(t)` at $`(x, t)`. -/
 @[simp]
 theorem compSlabTime_apply (p : slab (E := E) a b) :
     compSlabTime (hab := hab) hα hg p = g (p : ParabolicSpaceTime E).time := by
   rw [compSlabTime, mk_apply, timeField_zero_apply hg (by omega)]
   simp
 
-/-- The purely temporal fields `D_t^r` of the map of time alone are the derivatives `g⁽ʳ⁾`, read
-as `0`-multilinear maps, for `2 r ≤ k`. -/
+/-- The purely temporal fields $`D_t^r` of the map of time alone are the derivatives $`g^{(r)}`,
+read as $`0`-multilinear maps, for $`2 r \le k`. -/
 @[simp]
 theorem mixedDerivL_zero_compSlabTime_apply {r : ℕ} (hr : 2 * r ≤ k) (p : slab (E := E) a b) :
     mixedDerivL r 0 (compSlabTime (hab := hab) hα hg) p =
@@ -220,7 +234,7 @@ theorem mixedDerivL_zero_compSlabTime_apply {r : ℕ} (hr : 2 * r ≤ k) (p : sl
         (iteratedDeriv r g (p : ParabolicSpaceTime E).time) := by
   rw [mixedDerivL_compSlabTime hα hg (by omega), timeField_zero_apply hg hr]
 
-/-- The map of time alone has no spatial derivatives: every field `D_t^r D_x^(m+1)` vanishes. -/
+/-- The map of time alone has no spatial derivatives: every field $`D_t^r D_x^{m+1}` vanishes. -/
 @[simp]
 theorem mixedDerivL_succ_compSlabTime (r m : ℕ) :
     mixedDerivL r (m + 1) (compSlabTime (E := E) (hab := hab) hα hg) = 0 := by
@@ -234,7 +248,7 @@ theorem spatialFDerivL_compSlabTime {k : ℕ} (hg : ContDiff ℝ ((k + 1) / 2 + 
     spatialFDerivL k α E F hab (compSlabTime hα hg) = 0 :=
   ext fun p ↦ ContinuousLinearMap.ext fun v ↦ by simp [spatialFDerivL_apply]
 
-/-- The time derivative of the map `(x, t) ↦ g t` is the map `(x, t) ↦ g' t`. -/
+/-- The time derivative of the map $`(x, t) \mapsto g t` is the map $`(x, t) \mapsto g' t`. -/
 @[simp]
 theorem timeDerivL_compSlabTime {k : ℕ} (hg : ContDiff ℝ ((k + 2) / 2 + 1 : ℕ) g) :
     timeDerivL k α E F hab (compSlabTime hα hg) =
@@ -244,9 +258,10 @@ theorem timeDerivL_compSlabTime {k : ℕ} (hg : ContDiff ℝ ((k + 2) / 2 + 1 : 
   rw [timeDerivL_apply, mixedDerivL_zero_compSlabTime_apply hα hg (by omega), compSlabTime_apply]
   simp [iteratedDeriv_one]
 
-/-- **The norm of a map of time alone.** If `M` bounds `g, g', …, g⁽⌊k/2⌋⁺¹⁾` on `[a, b]`, then
-the norm of `(x, t) ↦ g t` in `C_{par,b}^{k+α}(E × [a, b])` is at most `9 (k + 1)² M`, whatever
-the length of `[a, b]`. -/
+/-- *The norm of a map of time alone.* If {lean}`M` bounds
+$`g, g', \ldots, g^(\lfloor k/2\rfloor^{+1)}` on $`[a, b]`, then the norm of $`(x, t) \mapsto g t`
+in $`C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b])` is at most $`9 (k + 1)^2 M`, whatever the
+length of $`[a, b]`. -/
 theorem norm_compSlabTime_le {M : ℝ≥0}
     (hM : ∀ r ≤ k / 2 + 1, ∀ t ∈ Icc a b, ‖iteratedDeriv r g t‖ ≤ M) :
     ‖compSlabTime (E := E) (hab := hab) hα hg‖ ≤ 9 * (k + 1) ^ 2 * M := by
@@ -289,8 +304,8 @@ theorem norm_compSlabTime_le {M : ℝ≥0}
     exact_mod_cast card_parabolicDerivPairs_le k
   nlinarith [M.coe_nonneg]
 
-/-- The norms of the maps `(x, t) ↦ g t` on all the slabs `E × [a, b]` inside a fixed slab
-`E × [a₀, b₀]` are bounded by one constant. -/
+/-- The norms of the maps $`(x, t) \mapsto g t` on all the slabs $`E \times [a, b]` inside a fixed
+slab $`E \times [a_0, b_0]` are bounded by one constant. -/
 theorem exists_norm_compSlabTime_le (a₀ b₀ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a b : ℝ} (hab : a < b), a₀ ≤ a → b ≤ b₀ →
       ‖compSlabTime (E := E) (hab := hab) hα hg‖ ≤ C := by
@@ -306,13 +321,14 @@ attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
   instNormedSpaceRealContinuousLinearMapId
 
 variable {hα} in
-/-- **The parabolic operator on a product with a map of time.** For `χ : ℝ → ℝ` of class
-`C^{⌊k/2⌋+2}` and `u ∈ C_{par,b}^{(k+2)+α}`, the product of `u` with the map `(x, t) ↦ χ t`
-satisfies `P (χ u) = χ P u + χ' u`: at `(x, t)`,
+/-- *The parabolic operator on a product with a map of time.* For
+$`\chi : \mathbb{R} \to \mathbb{R}` of class $`C^{\lfloor k/2\rfloor+2}` and
+$`u \in C_{\mathrm{par},b}^{(k+2)+\alpha}`, the product of {lean}`u` with the map
+$`(x, t) \mapsto \chi t` satisfies $`P(\chi u) = \chi P u + \chi' u`: at $`(x, t)`,
 
-`P (χ u) (x, t) = χ t • P u (x, t) + χ' t • u (x, t)`,
+$`P(\chi u)(x, t) = \chi(t) \cdot P u(x, t) + \chi'(t) \cdot u(x, t)`,
 
-for every operator `P u = ∂ₜu - A·D_x²u - B·D_xu - C·u`. -/
+for every operator $`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u`. -/
 theorem parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -358,9 +374,9 @@ theorem parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply
   abel
 
 variable {hα} in
-/-- **The spatial operator on a map of time alone.** Only the zeroth-order term of
-`L u = A·D_x²u + B·D_xu + C·u` sees the map `(x, t) ↦ g t`, which has no spatial derivatives: at
-`(x, t)`, `L u (x, t) = C(x, t) (g t)`. -/
+/-- *The spatial operator on a map of time alone.* Only the zeroth-order term of
+$`L u = A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` sees the map $`(x, t) \mapsto g t`, which has
+no spatial derivatives: at $`(x, t)`, $`L u(x, t) = C(x, t)(g(t))`. -/
 theorem spatialOperatorL_compSlabTime_apply
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -370,9 +386,11 @@ theorem spatialOperatorL_compSlabTime_apply
   simp [spatialOperatorL_apply, spatialFDerivBCF_apply]
 
 variable {hα} in
-/-- **The parabolic operator on a map of time alone.** For `P u = ∂ₜu - A·D_x²u - B·D_xu - C·u`
-and the map `(x, t) ↦ g t`, at `(x, t)`, `P u (x, t) = g' t - C(x, t) (g t)`. In particular, when
-`C = 0` the map `(x, t) ↦ g t` solves `P u = g'` whatever the coefficients `A` and `B`. -/
+/-- *The parabolic operator on a map of time alone.* For
+$`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u` and the map
+$`(x, t) \mapsto g t`, at $`(x, t)`, $`P u(x, t) = g'(t) - C(x, t)(g(t))`. In particular, when
+$`C = 0` the map $`(x, t) \mapsto g t` solves $`P u = g'` whatever the coefficients {lean}`A` and
+{lean}`B`. -/
 theorem parabolicOperatorL_compSlabTime_apply
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)

@@ -11,66 +11,76 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.SpaceIndependent
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Matrix.QuadraticBounds
 import TauCeti.Analysis.PDE.Parabolic.Holder.PositiveTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic Schauder estimates at positive times, at every order
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, let
+On $`\mathbb{R}^n =` {name}`EuclideanSpace` $`\mathbb{R}\ \iota` and a time slab
+$`\mathbb{R}^n \times [0, T]`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have scalar coefficients in the parabolic Hölder space `C_{par,b}^{k+α}`, `0 < α < 1`, with `a`
-uniformly elliptic. The global Schauder estimate of order `k`
-(`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL`) bounds the norm of `u` in
-`C_{par,b}^{k+2+α}` by `‖P u‖_{k+α}` and the `C^{k+2,α}` norm of the initial values `u(·, 0)`.
-Away from the initial time no regularity of the initial values is needed: for every `δ > 0`
-there is a constant `C` such that
+have scalar coefficients in the parabolic Hölder space $`C_{\mathrm{par},b}^{k+\alpha}`,
+$`0 < \alpha < 1`, with $`a` uniformly elliptic. The global Schauder estimate of order $`k`
+({name}`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL`) bounds the norm of $`u`
+in $`C_{\mathrm{par},b}^{k+2+\alpha}` by $`\|P u\|_{k+\alpha}` and the $`C^{k+2,\alpha}` norm of the
+initial values $`u(\cdot, 0)`. Away from the initial time no regularity of the initial values is
+needed: for every $`\delta > 0` there is a constant $`C` such that
 
-`‖u‖_{k+2+α;[δ,T]} ≤ C (‖P u‖_{k+α} + sup |u(·, 0)|)`
+$`\|u\|_{k+2+\alpha;[\delta,T]} \le C (\|P u\|_{k+\alpha} + \sup |u(\cdot, 0)|)`
 
-for every `u ∈ C_{par,b}^{k+2+α}` on `ℝⁿ × [0, T]` with `δ < T`
-(`TauCeti.ParabolicCkHolderSpace.exists_norm_restrictL_le_parabolicOperatorL`). Here
-`‖u‖_{k+2+α;[δ,T]}` is the norm of the restriction of `u` to `ℝⁿ × [δ, T]`, and `C` depends only
-on `n`, `k`, `α`, `δ`, the ellipticity constant, a bound on the norms of the coefficients and a
-bound on the horizon. The constant is uniform in `u` and involves only the supremum of the initial
-values, which is the form needed to pass to solutions with merely bounded initial values by
-approximation. At order `k = 0` the explicit dependence `δ^(1 + α/2)` of the constant on `δ` is
-`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`;
-at higher orders the constant is not tracked in `δ`.
+for every $`u \in C_{\mathrm{par},b}^{k+2+\alpha}` on $`\mathbb{R}^n \times [0, T]` with
+$`\delta < T`
+({forward}`TauCeti.ParabolicCkHolderSpace.exists_norm_restrictL_le_parabolicOperatorL`). Here
+$`\|u\|_{k+2+\alpha;[\delta,T]}` is the norm of the restriction of $`u` to
+$`\mathbb{R}^n \times [\delta, T]`, and $`C` depends only on $`n`, $`k`, $`\alpha`, $`\delta`, the
+ellipticity constant, a bound on the norms of the coefficients and a bound on the horizon. The
+constant is uniform in $`u` and involves only the supremum of the initial values, which is the form
+needed to pass to solutions with merely bounded initial values by approximation. At order $`k = 0`
+the explicit dependence $`\delta^{1 + \alpha/2}` of the constant on $`\delta` is
+{name}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`;
+at higher orders the constant is not tracked in $`\delta`.
 
 ## The argument
 
-Fix a smooth step `ψ` and the time cutoffs `θ_s(t) = ψ(t / s - 1)`, vanishing up to time `s` and
-equal to one from time `2 s` on. By induction on `k` we bound `‖θ_s u‖_{k+2+α}`, on the whole slab,
-by `C (‖P u‖_{k+α} + sup |u(·, 0)|)`. The product `θ_s u` vanishes at the initial time, and
+Fix a smooth step $`\psi` and the time cutoffs $`\theta_s(t) = \psi(t / s - 1)`, vanishing up to
+time $`s` and equal to one from time $`2 s` on. By induction on $`k` we bound
+$`\|\theta_s u\|_{k+2+\alpha}`, on the whole slab, by
+$`C (\|P u\|_{k+\alpha} + \sup |u(\cdot, 0)|)`. The product $`\theta_s u` vanishes at the initial
+time, and
 
-`P (θ_s u) = θ_s P u + θ_s' u`
+$`P (\theta_s u) = \theta_s P u + \theta_s' u`
 
-(`ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply`),
-so the global Schauder estimate bounds `‖θ_s u‖_{k+2+α}` by `‖θ_s P u‖_{k+α} + ‖θ_s' u‖_{k+α}`.
+({name (full := TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply)}`ParabolicCkHolderSpace.parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply`),
+so the global Schauder estimate bounds $`\|\theta_s u\|_{k+2+\alpha}` by
+$`\|\theta_s P u\|_{k+\alpha} + \|\theta_s' u\|_{k+\alpha}`.
 
-* **Order zero.** The derivative `θ_s'` vanishes before time `s`, so the Hölder norm of
-  `θ_s' u` is bounded by the Hölder norm of `u` on `ℝⁿ × [s, T]` together with the supremum of
-  `|u|` on the whole slab (`ContinuousLinearMap.norm_compHolder₂_valueHolderL_le_of_eq_zero`).
-  The positive-time estimate of order two bounds the first, and the comparison principle the
-  second, both by `‖P u‖` and `sup |u(·, 0)|`.
-* **From `k` to `k + 1`.** Since `θ_{s/2} = 1` wherever `θ_s' ≠ 0`, the product `θ_s' u` equals
-  `θ_s' (θ_{s/2} u)`, whose norm of order `k + 1` is at most a multiple of the norm of order
-  `k + 2` of `θ_{s/2} u`, bounded by the induction hypothesis applied to `u` read at order
-  `k + 2` with the coefficients read at order `k`.
+* *Order zero.* The derivative $`\theta_s'` vanishes before time $`s`, so the Hölder norm of
+  $`\theta_s' u` is bounded by the Hölder norm of $`u` on $`\mathbb{R}^n \times [s, T]` together
+  with the supremum of $`|u|` on the whole slab
+  ({name}`ContinuousLinearMap.norm_compHolder₂_valueHolderL_le_of_eq_zero`). The positive-time
+  estimate of order two bounds the first, and the comparison principle the second, both by
+  $`\|P u\|` and $`\sup |u(\cdot, 0)|`.
+* *From $`k` to $`k + 1`.* Since $`\theta_{s/2} = 1` wherever $`\theta_s' \ne 0`, the product
+  $`\theta_s' u` equals $`\theta_s' (\theta_{s/2} u)`, whose norm of order $`k + 1` is at most a
+  multiple of the norm of order $`k + 2` of $`\theta_{s/2} u`, bounded by the induction hypothesis
+  applied to $`u` read at order $`k + 2` with the coefficients read at order $`k`.
 
-Finally `u = θ_{δ/2} u` on `ℝⁿ × [δ, T]`.
+Finally $`u = \theta_{\delta/2} u` on $`\mathbb{R}^n \times [\delta, T]`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.exists_norm_restrictL_le_parabolicOperatorL`: the Schauder
-  estimate of order `k` at positive times.
+* {forward}`TauCeti.ParabolicCkHolderSpace.exists_norm_restrictL_le_parabolicOperatorL`: the
+  Schauder estimate of order $`k` at positive times.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964, Chapter 3
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964, Chapter 3
   (Schauder estimates away from the initial time).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (time localization for parabolic estimates).
 -/
 
@@ -84,8 +94,8 @@ open scoped NNReal
 
 /-! ### Time cutoffs -/
 
-/-- The time cutoff at scale `s`: `t ↦ ψ (t / s - 1)` for the smooth step `ψ`, zero up to time
-`s` and one from time `2 s` on. -/
+/-- The time cutoff at scale {lean}`s`: $`t \mapsto \psi (t / s - 1)` for the smooth step $`\psi`,
+zero up to time {lean}`s` and one from time $`2 s` on. -/
 private def cutoff (s t : ℝ) : ℝ :=
   smoothTransition (t / s - 1)
 
@@ -101,14 +111,14 @@ private theorem cutoff_of_le {s t : ℝ} (hs : 0 < s) (ht : t ≤ s) : cutoff s 
 private theorem cutoff_of_two_mul_le {s t : ℝ} (hs : 0 < s) (ht : 2 * s ≤ t) : cutoff s t = 1 :=
   smoothTransition.one_of_one_le (by rw [le_sub_iff_add_le, le_div_iff₀ hs]; linarith)
 
-/-- The cutoff is constant before time `s`, so its derivative vanishes there. -/
+/-- The cutoff is constant before time {lean}`s`, so its derivative vanishes there. -/
 private theorem deriv_cutoff_of_lt {s t : ℝ} (hs : 0 < s) (ht : t < s) : deriv (cutoff s) t = 0 :=
   (Filter.EventuallyEq.deriv_eq (f := fun _ ↦ (0 : ℝ))
     (Filter.eventually_of_mem (Iio_mem_nhds ht) fun _ hτ ↦ cutoff_of_le hs (le_of_lt hτ))).trans
     (deriv_const _ _)
 
-/-- The derivative of the cutoff at scale `s` is supported where the cutoff at scale `s / 2` is
-one. -/
+/-- The derivative of the cutoff at scale {lean}`s` is supported where the cutoff at scale $`s / 2`
+is one. -/
 private theorem deriv_cutoff_mul_cutoff_half {s : ℝ} (hs : 0 < s) (t : ℝ) :
     deriv (cutoff s) t * cutoff (s / 2) t = deriv (cutoff s) t := by
   rcases lt_or_ge t s with ht | ht
@@ -121,7 +131,8 @@ section General
 
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The product estimate for a scalar factor `g`: `‖g v‖ ≤ 21 (k + 1)² 2ᵏ ‖g‖ ‖v‖`. -/
+/-- The product estimate for a scalar factor {lean}`g`: $`\|g v\| \le 21 (k + 1)^2 2^k \|g\| \|v\|`.
+-/
 private theorem norm_lsmul_le {k : ℕ} {a b : ℝ} {hab : a < b} (hα : α ≤ 1)
     (g v : ParabolicCkHolderSpace k α E ℝ hab) :
     ‖(ContinuousLinearMap.lsmul ℝ ℝ).compParabolicCkHolder₂ hα g v‖ ≤
@@ -135,9 +146,10 @@ private theorem norm_lsmul_le {k : ℕ} {a b : ℝ} {hab : a < b} (hα : α ≤ 
     _ ≤ 21 * (k + 1) ^ 2 * 2 ^ k * 1 * (‖g‖ * ‖v‖) := by gcongr
     _ = _ := by ring
 
-/-- **The term `θ_s' u` at order zero.** For `u ∈ C_{par,b}^{2+α}` on `E × [0, T]` and `s < T`,
-the norm in `C_{par,b}^{0+α}` of `θ_s' u` involves `u` only through its norm of order two on
-`E × [s, T]` and its supremum, since `θ_s'` vanishes before time `s`. -/
+/-- *The term $`\theta_s' u` at order zero.* For $`u \in C_{\mathrm{par},b}^{2+\alpha}` on
+$`E \times [0, T]` and $`s < T`, the norm in $`C_{\mathrm{par},b}^{0+\alpha}` of $`\theta_s' u`
+involves {lean}`u` only through its norm of order two on $`E \times [s, T]` and its supremum, since
+$`\theta_s'` vanishes before time {lean}`s`. -/
 private theorem norm_lsmul_compSlabTime_deriv_cutoff_le (hα : α ≤ 1) {T : ℝ} {hT : 0 < T} {s : ℝ}
     (hs : 0 < s) (hsT : s < T) (u : ParabolicCkHolderSpace 2 α E ℝ hT) :
     ‖(ContinuousLinearMap.lsmul ℝ ℝ).compParabolicCkHolder₂ hα
@@ -188,8 +200,9 @@ variable {α : ℝ≥0} {ι : Type*} [Fintype ι] {lam : ℝ}
 attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
   instNormedSpaceRealContinuousLinearMapId
 
-/-- The localization `θ_s u` of `u ∈ C_{par,b}^{k+2+α}(ℝⁿ × [0, T])` by the time cutoff at scale
-`s`. -/
+/-- The localization $`\theta_s u` of
+$`u \in C_{\mathrm{par},b}^{k+2+\alpha}(\mathbb{R}^n \times [0, T])` by the time cutoff at scale
+{lean}`s`. -/
 private abbrev localize (hα : α ≤ 1) (k : ℕ) {T : ℝ} {hT : 0 < T} (s : ℝ)
     (u : ParabolicCkHolderSpace (k + 2) α (EuclideanSpace ℝ ι) ℝ hT) :
     ParabolicCkHolderSpace (k + 2) α (EuclideanSpace ℝ ι) ℝ hT :=
@@ -211,8 +224,8 @@ private theorem spatialTraceL_localize (hα : α ≤ 1) (k : ℕ) {T : ℝ} {hT 
 
 variable [DecidableEq ι]
 
-/-- **The localized equation.** `P (θ_s u) = θ_s P u + θ_s' w` for every `w` read at order `k`
-that agrees with `u` where `θ_s' ≠ 0`. -/
+/-- *The localized equation.* $`P (\theta_s u) = \theta_s P u + \theta_s' w` for every {lean}`w`
+read at order {lean}`k` that agrees with {lean}`u` where $`\theta_s' \ne 0`. -/
 private theorem parabolicOperatorL_localize (hα : α ≤ 1) (k : ℕ) {T : ℝ} {hT : 0 < T} (s : ℝ)
     (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -233,8 +246,8 @@ private theorem parabolicOperatorL_localize (hα : α ≤ 1) (k : ℕ) {T : ℝ}
     rw [localize, parabolicOperatorL_compParabolicCkHolder₂_lsmul_compSlabTime_apply]
     simp [hw]
 
-/-- The statement proved by induction on `k`: the localization at every scale `s` is bounded on
-the whole slab by `‖P u‖` and the initial values. -/
+/-- The statement proved by induction on {lean}`k`: the localization at every scale $`s` is bounded
+on the whole slab by $`\|P u\|` and the initial values. -/
 private def LocalizedBound (hα₁ : α < 1) (lam : ℝ) (k : ℕ) : Prop :=
   ∀ (K T₀ : ℝ≥0) {s : ℝ}, 0 < s → ∃ C : ℝ, 0 ≤ C ∧
     ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → s < T →
@@ -249,9 +262,9 @@ private def LocalizedBound (hα₁ : α < 1) (lam : ℝ) (k : ℕ) : Prop :=
           ‖localize hα₁.le k s u‖ ≤ C * (‖parabolicOperatorL hα₁.le (euclideanSecondOrderCoeff a)
             (euclideanFirstOrderCoeff b) (euclideanZerothOrderCoeff c) u‖ + M)
 
-/-- **The term `θ_s' u` at order zero, bounded by the data.** For a solution of order two, the
-positive-time estimate of order two and the comparison principle bound `‖θ_s' u‖_{0+α}` by
-`‖P u‖_{0+α}` and the initial values. -/
+/-- *The term $`\theta_s' u` at order zero, bounded by the data.* For a solution of order two, the
+positive-time estimate of order two and the comparison principle bound $`\|\theta_s' u\|_{0+\alpha}`
+by $`\|P u\|_{0+\alpha}` and the initial values. -/
 private theorem exists_norm_lsmul_compSlabTime_deriv_cutoff_le (hα₀ : 0 < α) (hα₁ : α < 1)
     (hlam : 0 < lam) (K T₀ : ℝ≥0) {s : ℝ} (hs : 0 < s) : ∃ C : ℝ, 0 ≤ C ∧
     ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → s < T →
@@ -318,9 +331,9 @@ private theorem exists_norm_lsmul_compSlabTime_deriv_cutoff_le (hα₀ : 0 < α)
   calc _ ≤ 2 * Cθ' * (24 * (W * (C₁ * (‖P‖ + M))) + E₀ * (‖P‖ + M)) := h₂.trans (by gcongr)
     _ = _ := by ring
 
-/-- **Order zero.** The localization of a solution of order two is bounded by the global Schauder
-estimate of order zero, with the term `θ_s' u` bounded by
-`exists_norm_lsmul_compSlabTime_deriv_cutoff_le`. -/
+/-- *Order zero.* The localization of a solution of order two is bounded by the global Schauder
+estimate of order zero, with the term $`\theta_s' u` bounded by
+{name}`exists_norm_lsmul_compSlabTime_deriv_cutoff_le`. -/
 private theorem localizedBound_zero (hα₀ : 0 < α) (hα₁ : α < 1) (hlam : 0 < lam) :
     LocalizedBound (ι := ι) hα₁ lam 0 := by
   intro K T₀ s hs
@@ -347,9 +360,9 @@ private theorem localizedBound_zero (hα₀ : 0 < α) (hα₁ : α < 1) (hlam : 
     _ ≤ 21 * (Cθ * (‖P‖ + M)) + C₂ * (‖P‖ + M) := by gcongr; linarith
     _ = _ := by ring
 
-/-- **The induction hypothesis read one order lower.** If the localized bound holds at order `k`,
-then for `u` of order `k + 3` and coefficients of order `k + 1`, the localization at scale `s / 2`
-of `u` read at order `k + 2` is bounded by the data of order `k + 1`. -/
+/-- *The induction hypothesis read one order lower.* If the localized bound holds at order
+{lean}`k`, then for $`u` of order $`k + 3` and coefficients of order $`k + 1`, the localization at
+scale $`s / 2` of $`u` read at order $`k + 2` is bounded by the data of order $`k + 1`. -/
 private theorem exists_norm_localize_inclusionOfLEL_le (hα₁ : α < 1) {k : ℕ}
     (ih : LocalizedBound (ι := ι) hα₁ lam k) (K T₀ : ℝ≥0) {s : ℝ} (hs : 0 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → s < T →
@@ -399,9 +412,10 @@ private theorem exists_norm_localize_inclusionOfLEL_le (hα₁ : α < 1) {k : �
         le_add_of_nonneg_right (add_nonneg (norm_nonneg P) (mul_nonneg hN₀ hM₀))
     _ = (N + 1) * (‖P‖ + M) := by ring
 
-/-- **From order `k` to order `k + 1`.** Since `θ_s' u = θ_s' (θ_{s/2} u)`, the term `θ_s' u` of
-order `k + 1` is bounded by the localization of order `k + 2` at scale `s / 2`, to which the
-induction hypothesis applies with the coefficients read at order `k`. -/
+/-- *From order {lean}`k` to order $`k + 1`.* Since $`\theta_s' u = \theta_s' (\theta_{s/2} u)`, the
+term $`\theta_s' u` of order $`k + 1` is bounded by the localization of order $`k + 2` at scale
+$`s / 2`, to which the induction hypothesis applies with the coefficients read at order {lean}`k`.
+-/
 private theorem localizedBound_succ (hα₀ : 0 < α) (hα₁ : α < 1) (hlam : 0 < lam) {k : ℕ}
     (ih : LocalizedBound (ι := ι) hα₁ lam k) : LocalizedBound (ι := ι) hα₁ lam (k + 1) := by
   intro K T₀ s hs
@@ -457,16 +471,20 @@ private theorem localizedBound (hα₀ : 0 < α) (hα₁ : α < 1) (hlam : 0 < l
   | 0 => localizedBound_zero hα₀ hα₁ hlam
   | k + 1 => localizedBound_succ hα₀ hα₁ hlam (localizedBound hα₀ hα₁ hlam k)
 
-/-- **Interior Schauder estimate of order `k` at positive times.** For `0 < α < 1`, an ellipticity
-constant `λ > 0`, `k : ℕ`, a bound `K` on the norms of the coefficients in `C_{par,b}^{k+α}`, a
-bound `T₀` on the horizon and a time `δ > 0`, there is a constant `C` such that on
-`ℝⁿ × [0, T]`, `δ < T ≤ T₀`, every `u ∈ C_{par,b}^{k+2+α}` with `|u(·, 0)| ≤ M` satisfies
+/-- *Interior Schauder estimate of order {lean}`k` at positive times.* For $`0 < \alpha < 1`, an
+ellipticity constant $`\lambda > 0`, $`k : \mathbb{N}`, a bound {lean}`K` on the norms of the
+coefficients in $`C_{\mathrm{par},b}^{k+\alpha}`, a bound {lean}`T₀` on the horizon and a time
+$`\delta > 0`, there is a constant $`C` such that on $`\mathbb{R}^n \times [0, T]`,
+$`\delta < T \le T_0`, every $`u \in C_{\mathrm{par},b}^{k+2+\alpha}` with $`|u(\cdot, 0)| \le M`
+satisfies
 
-`‖u‖_{k+2+α;[δ,T]} ≤ C (‖P u‖_{k+α} + M)`,
+$`\|u\|_{k+2+\alpha;[\delta,T]} \le C (\|P u\|_{k+\alpha} + M)`,
 
-where `‖u‖_{k+2+α;[δ,T]}` is the norm of the restriction of `u` to `ℝⁿ × [δ, T]` and
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. Only the supremum of the initial values enters, not their
-`C^{k+2,α}` norm; the constant depends on `δ`. -/
+where $`\|u\|_{k+2+\alpha;[\delta,T]}` is the norm of the restriction of $`u` to
+$`\mathbb{R}^n \times [\delta, T]` and
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. Only the supremum
+of the initial values enters, not their $`C^{k+2,\alpha}` norm; the constant depends on {lean}`δ`.
+-/
 theorem exists_norm_restrictL_le_parabolicOperatorL (hα₀ : 0 < α) (hα₁ : α < 1)
     (hlam : 0 < lam) (k : ℕ) (K T₀ : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → ∀ hδT : δ < T,

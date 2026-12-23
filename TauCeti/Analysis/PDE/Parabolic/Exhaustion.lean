@@ -13,50 +13,57 @@ import TauCeti.Analysis.PDE.HeatKernel.Generator
 import TauCeti.Analysis.PDE.WeakLaplacian
 import TauCeti.Analysis.Semigroups.TrotterKato
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet heat flows of an exhaustion of `ℝⁿ`
+# The Dirichlet heat flows of an exhaustion of $`\mathbb{R}^n`
 
-Let `U k` be a monotone family of open subsets of `ℝⁿ`, indexed by a directed order, that covers
-`ℝⁿ`, such as the balls `B(0, k)`. On each `U k` on which the energy form of `-Δ` is coercive, for
-instance on a bounded `U k`, the heat equation with the Dirichlet boundary condition is solved by
-the Dirichlet semigroup `e^{tΔ_{U k}}` of the variational theory (`TauCeti.PDE.dirichletSemigroup`).
-This file proves that these heat flows converge to the heat flow `e^{tΔ}` of `ℝⁿ`, the convolution
-with the Gaussian kernel (`TauCeti.heatSemigroup`): for `x ∈ L²(ℝⁿ)`, the solution
-`e^{tΔ_{U k}} (x|_{U k})` extended by zero to `ℝⁿ` converges to `e^{tΔ} x` in `L²(ℝⁿ)`, uniformly
-for `t` in every interval `[0, τ]`
-(`TauCeti.PDE.tendstoUniformlyOn_dirichletSemigroup_heatSemigroup`), and in particular at every
-fixed time (`TauCeti.PDE.tendsto_dirichletSemigroup_heatSemigroup`). For initial data `x`
-supported in some `U k₀`, the zero extension of the restriction of `x` to `U k` is `x` itself from
-`k₀` on, so the variational Dirichlet problems on the bounded domains `U k` approximate the Cauchy
-problem on `ℝⁿ` with the same initial value.
+Let $`U(k)` be a monotone family of open subsets of $`\mathbb{R}^n`, indexed by a directed order,
+that covers $`\mathbb{R}^n`, such as the balls $`B(0, k)`. On each $`U(k)` on which the energy form
+of $`-\Delta` is coercive, for instance on a bounded $`U(k)`, the heat equation with the Dirichlet
+boundary condition is solved by the Dirichlet semigroup $`e^{t\Delta_{U(k)}}` of the variational
+theory ({name}`TauCeti.PDE.dirichletSemigroup`). This file proves that these heat flows converge to
+the heat flow $`e^{t\Delta}` of $`\mathbb{R}^n`, the convolution with the Gaussian kernel
+({name}`TauCeti.heatSemigroup`): for $`x \in L^2(\mathbb{R}^n)`, the solution
+$`e^{t\Delta_{U(k)}} (x|_{U(k)})` extended by zero to $`\mathbb{R}^n` converges to $`e^{t\Delta} x`
+in $`L^2(\mathbb{R}^n)`, uniformly for $`t` in every interval $`[0, \tau]`
+({forward}`TauCeti.PDE.tendstoUniformlyOn_dirichletSemigroup_heatSemigroup`), and in particular at
+every fixed time ({forward}`TauCeti.PDE.tendsto_dirichletSemigroup_heatSemigroup`). For initial data
+$`x` supported in some $`U k_0`, the zero extension of the restriction of $`x` to $`U(k)` is $`x`
+itself from $`k_0` on, so the variational Dirichlet problems on the bounded domains $`U(k)`
+approximate the Cauchy problem on $`\mathbb{R}^n` with the same initial value.
 
 ## The argument
 
 The evolution is reduced to the stationary problem by the Trotter–Kato approximation theorem
-(`tendstoUniformlyOn_realOperator_apply_of_tendsto_resolvent`, in the namespace
-`TauCeti.Semigroups.StronglyContinuousSemigroup`), which needs semigroups on one space. With `J` the
-extension by zero `L²(U) → L²(ℝⁿ)` and `P` the restriction `L²(ℝⁿ) → L²(U)`, the operators
-`J e^{tΔ_U} P + (1 - J P)` form a strongly continuous semigroup on `L²(ℝⁿ)`, since `P J = 1`; it is
-the Dirichlet heat flow on functions supported in `U` and the identity on functions vanishing on
-`U`. Its resolvent at `1`, a Laplace transform, is `J R_U P + (1 - J P)`, where `R_U z` is the weak
-solution `w ∈ H¹₀(U)` of `-Δw + w = z`, since the generator of the Dirichlet semigroup is minus the
-Dirichlet realization of `-Δ` (`TauCeti.PDE.dirichletSemigroup_generator`). The resolvent of the
-heat semigroup at `1` is the weak solution `u ∈ H¹(ℝⁿ)` of `-Δu + u = x`, since its generator is the
-distributional Laplacian (`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`) and Green's identity
-turns the weak equation into the distributional one. The energy form of `-Δ + 1` is coercive on all
-of `H¹(ℝⁿ)`, so the stationary comparison along an exhaustion
-(`TauCeti.PDE.tendsto_extendByZeroL_of_isWeakSolutionDirichlet`, Céa's lemma) gives `J w_k → u` in
-`H¹(ℝⁿ)`. Finally `x - J P x → 0` in `L²(ℝⁿ)`: a compactly supported approximation of `x` is
-supported in some `U k`, by compactness and directedness, and is then fixed by `J P`.
+({name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.tendstoUniformlyOn_realOperator_apply_of_tendsto_resolvent)}`tendstoUniformlyOn_realOperator_apply_of_tendsto_resolvent`,
+in the namespace {name}`TauCeti.Semigroups.StronglyContinuousSemigroup`), which needs semigroups on
+one space. With $`J` the extension by zero $`L^2(U) \to L^2(\mathbb{R}^n)` and $`P` the restriction
+$`L^2(\mathbb{R}^n) \to L^2(U)`, the operators $`J e^{t\Delta_U} P + (1 - J P)` form a strongly
+continuous semigroup on $`L^2(\mathbb{R}^n)`, since $`P J = 1`; it is the Dirichlet heat flow on
+functions supported in $`U` and the identity on functions vanishing on $`U`. Its resolvent at $`1`,
+a Laplace transform, is $`J R_U P + (1 - J P)`, where $`R_U z` is the weak solution
+$`w \in H^1_0(U)` of $`-\Delta w + w = z`, since the generator of the Dirichlet semigroup is minus
+the Dirichlet realization of $`-\Delta` ({name}`TauCeti.PDE.dirichletSemigroup_generator`). The
+resolvent of the heat semigroup at $`1` is the weak solution $`u \in H^1(\mathbb{R}^n)` of
+$`-\Delta u + u = x`, since its generator is the distributional Laplacian
+({name}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`) and Green's identity turns the weak
+equation into the distributional one. The energy form of $`-\Delta + 1` is coercive on all of
+$`H^1(\mathbb{R}^n)`, so the stationary comparison along an exhaustion
+({name}`TauCeti.PDE.tendsto_extendByZeroL_of_isWeakSolutionDirichlet`, Céa's lemma) gives
+$`J w_k \to u` in $`H^1(\mathbb{R}^n)`. Finally $`x - J P x \to 0` in $`L^2(\mathbb{R}^n)`: a
+compactly supported approximation of $`x` is supported in some $`U(k)`, by compactness and
+directedness, and is then fixed by $`J P`.
 
 ## References
 
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Section 3.4 (the Trotter–Kato theorem).
-* W. Arendt, *Heat kernels*, ISEM lecture notes 2005/06, Chapter 1 (the Dirichlet Laplacian as
+* W. Arendt, _Heat kernels_, ISEM lecture notes 2005/06, Chapter 1 (the Dirichlet Laplacian as
   the operator associated with a coercive form).
-* J. Céa, *Approximation variationnelle des problèmes aux limites*, Ann. Inst. Fourier 14 (1964),
+* J. Céa, _Approximation variationnelle des problèmes aux limites_, Ann. Inst. Fourier 14 (1964),
   345–444.
 -/
 
@@ -73,9 +80,9 @@ open scoped ENNReal NNReal
 
 variable {ι : Type*} [Fintype ι]
 
-/-! ### Zero extension and restriction between `L²(U)` and `L²(ℝⁿ)` -/
+/-! ### Zero extension and restriction between $`L^2(U)` and $`L^2(\mathbb{R}^n)` -/
 
-/-- Extension by zero `L²(U) → L²(ℝⁿ)`. -/
+/-- Extension by zero $`L^2(U) \to L^2(\mathbb{R}^n)`. -/
 private def extendL (U : Opens (EuclideanSpace ℝ ι)) :
     Lp ℝ 2 (volume.restrict (U : Set (EuclideanSpace ℝ ι))) →L[ℝ]
       Lp ℝ 2 (volume : Measure (EuclideanSpace ℝ ι)) :=
@@ -88,7 +95,7 @@ private theorem extendL_apply (U : Opens (EuclideanSpace ℝ ι))
       (extendByZeroLpₗᵢ ℝ volume U.isOpen.nullMeasurableSet (subset_univ _) y) :=
   (rfl)
 
-/-- Restriction `L²(ℝⁿ) → L²(U)`. -/
+/-- Restriction $`L^2(\mathbb{R}^n) \to L^2(U)`. -/
 private def restrictL (U : Opens (EuclideanSpace ℝ ι)) :
     Lp ℝ 2 (volume : Measure (EuclideanSpace ℝ ι)) →L[ℝ]
       Lp ℝ 2 (volume.restrict (U : Set (EuclideanSpace ℝ ι))) :=
@@ -105,8 +112,8 @@ private theorem norm_extendL_apply (U : Opens (EuclideanSpace ℝ ι))
   ((castLpₗᵢ (𝕜 := ℝ) Measure.restrict_univ).toLinearIsometry.comp
     (extendByZeroLpₗᵢ ℝ volume U.isOpen.nullMeasurableSet (subset_univ _))).norm_map y
 
-/-- The zero extension of the value of `w ∈ H¹₀(U)` is the value of its zero extension in
-`H¹₀(ℝⁿ)`. -/
+/-- The zero extension of the value of $`w \in H^1_0(U)` is the value of its zero extension in
+$`H^1_0(\mathbb{R}^n)`. -/
 private theorem extendL_value (U : Opens (EuclideanSpace ℝ ι)) (w : W1p0 volume U 2) :
     extendL U (W1p.value (w : W1p volume U 2)) =
       castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top _)
@@ -116,10 +123,10 @@ private theorem extendL_value (U : Opens (EuclideanSpace ℝ ι)) (w : W1p0 volu
     (W1p.value (w : W1p volume U 2)), W1p0.value_extendByZeroL_top_ae w] with z h1 h2
   rw [extendL_apply, h1, coeFn_castLpₗᵢ, W1p0.valueL_apply, h2]
 
-/-! ### A semigroup on `L²(U)`, extended by the identity off `U` -/
+/-! ### A semigroup on $`L^2(U)`, extended by the identity off $`U` -/
 
-/-- The operator `J D P + (1 - J P)` on `L²(ℝⁿ)`, where `J` is extension by zero from `U`, `P`
-restriction to `U` and `D` an operator on `L²(U)`. -/
+/-- The operator $`J D P + (1 - J P)` on $`L^2(\mathbb{R}^n)`, where $`J` is extension by zero from
+{lean}`U`, $`P` restriction to {lean}`U` and {lean}`D` an operator on $`L^2(U)`. -/
 private def extendOp (U : Opens (EuclideanSpace ℝ ι))
     (D : Lp ℝ 2 (volume.restrict (U : Set (EuclideanSpace ℝ ι))) →L[ℝ]
       Lp ℝ 2 (volume.restrict (U : Set (EuclideanSpace ℝ ι)))) :
@@ -134,9 +141,10 @@ private theorem extendOp_apply (U : Opens (EuclideanSpace ℝ ι))
     extendOp U D x = extendL U (D (restrictL U x)) + (x - extendL U (restrictL U x)) :=
   (rfl)
 
-/-- A strongly continuous semigroup `D` on `L²(U)` acts on `L²(ℝⁿ)` as `J D(t) P` on functions
-supported in `U` and as the identity on functions vanishing on `U`. This puts the Dirichlet
-semigroups of a family of domains on one common space, as the Trotter–Kato theorem requires. -/
+/-- A strongly continuous semigroup {lean}`D` on $`L^2(U)` acts on $`L^2(\mathbb{R}^n)` as
+$`J D(t) P` on functions supported in {lean}`U` and as the identity on functions vanishing on
+{lean}`U`. This puts the Dirichlet semigroups of a family of domains on one common space, as the
+Trotter–Kato theorem requires. -/
 private def extendSemigroup (U : Opens (EuclideanSpace ℝ ι))
     (D : StronglyContinuousSemigroup (Lp ℝ 2 (volume.restrict (U : Set (EuclideanSpace ℝ ι))))) :
     StronglyContinuousSemigroup (Lp ℝ 2 (volume : Measure (EuclideanSpace ℝ ι))) where
@@ -173,7 +181,7 @@ private theorem extendSemigroup_realOperator_apply (U : Opens (EuclideanSpace �
   rw [StronglyContinuousSemigroup.realOperator_def, StronglyContinuousSemigroup.realOperator_def,
     extendSemigroup_apply]
 
-/-- If `D` is a contraction semigroup, the extended semigroup is bounded by `3`. -/
+/-- If {lean}`D` is a contraction semigroup, the extended semigroup is bounded by $`3`. -/
 private theorem hasGrowthBound_extendSemigroup (U : Opens (EuclideanSpace ℝ ι))
     (D : StronglyContinuousSemigroup (Lp ℝ 2 (volume.restrict (U : Set (EuclideanSpace ℝ ι)))))
     (hD : ∀ t, ‖D t‖ ≤ 1) : (extendSemigroup U D).HasGrowthBound 0 3 := by
@@ -190,7 +198,7 @@ private theorem hasGrowthBound_extendSemigroup (U : Opens (EuclideanSpace ℝ ι
         rw [norm_extendL_apply, norm_extendL_apply]
         linarith
 
-/-- The resolvent of the extended semigroup at `1`: `J R(1) P + (1 - J P)`. -/
+/-- The resolvent of the extended semigroup at $`1`: $`J R(1) P + (1 - J P)`. -/
 private theorem resolvent_extendSemigroup_apply (U : Opens (EuclideanSpace ℝ ι))
     (D : StronglyContinuousSemigroup (Lp ℝ 2 (volume.restrict (U : Set (EuclideanSpace ℝ ι)))))
     (hD : D.HasGrowthBound 0 1) (hS : (extendSemigroup U D).HasGrowthBound 0 3)
@@ -210,7 +218,7 @@ private theorem resolvent_extendSemigroup_apply (U : Opens (EuclideanSpace ℝ �
     (extendL U).integral_comp_comm hint, integral_smul_const]
   simp only [one_mul, integral_exp_neg_Ioi_zero, one_smul]
 
-/-! ### The resolvents at `1` as weak solutions of `-Δu + u = f` -/
+/-! ### The resolvents at $`1` as weak solutions of $`-\Delta u + u = f` -/
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
@@ -219,9 +227,9 @@ open scoped InnerProductSpace
 
 variable [DecidableEq ι]
 
-/-- **The resolvent of the Dirichlet semigroup of `-Δ` at `1`.** On an open set `U` where the
-energy form of `-Δ` is coercive, `R(1) z` is the value of the weak solution `w ∈ H¹₀(U)` of
-`-Δw + w = z`. -/
+/-- *The resolvent of the Dirichlet semigroup of $`-\Delta` at $`1`.* On an open set {lean}`U` where
+the energy form of $`-\Delta` is coercive, $`R(1) z` is the value of the weak solution
+$`w \in H^1_0(U)` of $`-\Delta w + w = z`. -/
 private theorem exists_value_eq_resolvent_dirichletSemigroup {U : Opens (EuclideanSpace ℝ ι)}
     (hcoercive : IsCoercive (energyFormH1L0
       (memLp_energyIntegrand_const_zero_zero (mu := volume) (Omega := U) (1 : Matrix ι ι ℝ))))
@@ -249,9 +257,10 @@ private theorem exists_value_eq_resolvent_dirichletSemigroup {U : Opens (Euclide
   rw [energyFormH1_one_zero_const, one_mul, (isWeakSolutionDirichlet_iff_inner _ _).1 hsol v,
     hw, inner_sub_left, sub_add_cancel]
 
-/-- **The resolvent of the heat semigroup at `1`.** For `x ∈ L²(ℝⁿ)`, `R(1) x` is the weak
-solution `u ∈ H¹(ℝⁿ)` of `-Δu + u = x`; here `f` and `y` are `x` and the value of `u`, read in
-`L²` of the whole space as an open set and in `L²(ℝⁿ)` respectively. -/
+/-- *The resolvent of the heat semigroup at $`1`.* For $`x \in L^2(\mathbb{R}^n)`, $`R(1) x` is the
+weak solution $`u \in H^1(\mathbb{R}^n)` of $`-\Delta u + u = x`; here {lean}`f` and {lean}`y` are
+{lean}`x` and the value of {lean}`u`, read in $`L^2` of the whole space as an open set and in
+$`L^2(\mathbb{R}^n)` respectively. -/
 private theorem resolvent_heatSemigroup_eq (x : Lp ℝ 2 (volume : Measure (EuclideanSpace ℝ ι)))
     {f : Lp ℝ 2 (volume.restrict ((⊤ : Opens (EuclideanSpace ℝ ι)) : Set (EuclideanSpace ℝ ι)))}
     (hfx : ∀ z, f z = x z) {u : W1p0 volume (⊤ : Opens (EuclideanSpace ℝ ι)) 2}
@@ -295,8 +304,9 @@ private theorem resolvent_heatSemigroup_eq (x : Lp ℝ 2 (volume : Measure (Eucl
 
 /-! ### The heat flows of an exhaustion -/
 
-/-- The resolvent at `1` of the extended Dirichlet semigroup of `U` is `J w + (y - J P y)`, where
-`w ∈ H¹₀(U)` is the weak solution of `-Δw + w = P y`, read through its zero extension to `ℝⁿ`. -/
+/-- The resolvent at $`1` of the extended Dirichlet semigroup of {lean}`U` is $`J w + (y - J P y)`,
+where $`w \in H^1_0(U)` is the weak solution of $`-\Delta w + w = P y`, read through its zero
+extension to $`\mathbb{R}^n`. -/
 private theorem resolvent_extendSemigroup_dirichletSemigroup {U : Opens (EuclideanSpace ℝ ι)}
     (hcoercive : IsCoercive (energyFormH1L0
       (memLp_energyIntegrand_const_zero_zero (mu := volume) (Omega := U) (1 : Matrix ι ι ℝ))))
@@ -316,7 +326,7 @@ private theorem resolvent_extendSemigroup_dirichletSemigroup {U : Opens (Euclide
     resolvent_extendSemigroup_apply _ _ hD, ← StronglyContinuousSemigroup.generator_resolvent_eq,
     ← hw, extendL_value]
 
-/-- The energy form of `-Δ + 1` is coercive on `H¹(ℝⁿ)`. -/
+/-- The energy form of $`-\Delta + 1` is coercive on $`H^1(\mathbb{R}^n)`. -/
 private theorem exists_isCoercive_laplacian_add_one_top :
     ∃ hcoeff : MemLp (fun x => energyIntegrand ((fun _ => (1 : Matrix ι ι ℝ)) x)
         ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((fun _ => (1 : ℝ)) x)) ⊤
@@ -328,10 +338,10 @@ private theorem exists_isCoercive_laplacian_add_one_top :
       aestronglyMeasurable_const (beta := 0) (gamma := 1) (delta := 1) (by simp) (by simp)
       (by simp) (by norm_num) _⟩
 
-/-- **The resolvents converge along the exhaustion.** The resolvents at `1` of the extended
-Dirichlet semigroups of the `U k` converge strongly to the resolvent of the heat semigroup. This
-is the stationary comparison `TauCeti.PDE.tendsto_extendByZeroL_of_isWeakSolutionDirichlet` for
-`-Δ + 1`, together with the exhaustion of `L²(ℝⁿ)`. -/
+/-- *The resolvents converge along the exhaustion.* The resolvents at $`1` of the extended Dirichlet
+semigroups of the $`U(k)` converge strongly to the resolvent of the heat semigroup. This is the
+stationary comparison {name}`TauCeti.PDE.tendsto_extendByZeroL_of_isWeakSolutionDirichlet` for
+$`-\Delta + 1`, together with the exhaustion of $`L^2(\mathbb{R}^n)`. -/
 private theorem tendsto_resolvent_extendSemigroup {κ : Type*} [Preorder κ] [IsDirectedOrder κ]
     [Nonempty κ] {U : κ → Opens (EuclideanSpace ℝ ι)} (hmono : Monotone U)
     (hcover : ⋃ k, (U k : Set (EuclideanSpace ℝ ι)) = univ)
@@ -368,14 +378,16 @@ private theorem tendsto_resolvent_extendSemigroup {κ : Type*} [Preorder κ] [Is
       rw [W1p0.valueL_apply]
       exact coeFn_castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top _) _ z]
 
-/-- **The Dirichlet heat flows of an exhaustion converge to the heat flow of `ℝⁿ`.** Let `U k` be
-a monotone family of open subsets of `ℝⁿ`, indexed by a directed order, that covers `ℝⁿ`, such
-that the energy form of `-Δ` is coercive on each `H¹₀(U k)`, as it is for bounded `U k`
-(`TauCeti.PDE.exists_isCoercive_laplacian_of_isBounded`). For `x ∈ L²(ℝⁿ)`, solve the heat
-equation on `U k` with the Dirichlet boundary condition and initial value the restriction of `x`
-to `U k`, by the Dirichlet semigroup `e^{tΔ_{U k}}`, and extend the solution by zero. Then, as `k`
-grows, these extended solutions converge in `L²(ℝⁿ)` to the solution `e^{tΔ} x` of the heat
-equation on `ℝⁿ`, uniformly for `t` in every interval `[0, τ]`. -/
+/-- *The Dirichlet heat flows of an exhaustion converge to the heat flow of $`\mathbb{R}^n`.* Let
+$`U(k)` be a monotone family of open subsets of $`\mathbb{R}^n`, indexed by a directed order, that
+covers $`\mathbb{R}^n`, such that the energy form of $`-\Delta` is coercive on each $`H^1_0(U k)`,
+as it is for bounded $`U(k)`
+({name (scope := "TauCeti.Analysis.PDE.DirichletProblem.Poincare")}`TauCeti.PDE.exists_isCoercive_laplacian_of_isBounded`).
+For $`x \in L^2(\mathbb{R}^n)`, solve the heat equation on $`U(k)` with the Dirichlet boundary
+condition and initial value the restriction of {lean}`x` to $`U(k)`, by the Dirichlet semigroup
+$`e^{t\Delta_{U(k)}}`, and extend the solution by zero. Then, as $`k` grows, these extended
+solutions converge in $`L^2(\mathbb{R}^n)` to the solution $`e^{t\Delta} x` of the heat equation on
+$`\mathbb{R}^n`, uniformly for $`t` in every interval $`[0, \tau]`. -/
 theorem tendstoUniformlyOn_dirichletSemigroup_heatSemigroup {κ : Type*} [Preorder κ]
     [IsDirectedOrder κ] [Nonempty κ] {U : κ → Opens (EuclideanSpace ℝ ι)} (hmono : Monotone U)
     (hcover : ⋃ k, (U k : Set (EuclideanSpace ℝ ι)) = univ)
@@ -408,9 +420,10 @@ theorem tendstoUniformlyOn_dirichletSemigroup_heatSemigroup {κ : Type*} [Preord
       extendSemigroup_apply, extendL_apply, restrictL_apply, add_sub_cancel_right,
       ContractionSemigroup.toStronglyContinuousSemigroup_apply]
 
-/-- **The Dirichlet heat flows of an exhaustion converge to the heat flow of `ℝⁿ`**, at a fixed
-time `t`: the zero extensions of `e^{tΔ_{U k}} (x|_{U k})` converge to `e^{tΔ} x` in `L²(ℝⁿ)`. This
-is `TauCeti.PDE.tendstoUniformlyOn_dirichletSemigroup_heatSemigroup` at a single time. -/
+/-- *The Dirichlet heat flows of an exhaustion converge to the heat flow of $`\mathbb{R}^n`*, at a
+fixed time {lean}`t`: the zero extensions of $`e^{t\Delta_{U(k)}} (x|_{U(k)})` converge to
+$`e^{t\Delta} x` in $`L^2(\mathbb{R}^n)`. This is
+{name}`TauCeti.PDE.tendstoUniformlyOn_dirichletSemigroup_heatSemigroup` at a single time. -/
 theorem tendsto_dirichletSemigroup_heatSemigroup {κ : Type*} [Preorder κ]
     [IsDirectedOrder κ] [Nonempty κ] {U : κ → Opens (EuclideanSpace ℝ ι)} (hmono : Monotone U)
     (hcover : ⋃ k, (U k : Set (EuclideanSpace ℝ ι)) = univ)

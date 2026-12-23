@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.PDE.GreenFunction.Ball
 
+set_option doc.verso true
+
 /-!
 # Boundary concentration of the Poisson kernel of the ball
 
@@ -16,7 +18,7 @@ This is the concentration estimate needed to recover continuous boundary data fr
 Poisson integral, once its total mass is known to be one.
 
 The estimate is the elementary far-field half of the approximate-identity argument in
-L. C. Evans, *Partial Differential Equations*, Section 2.2.4.
+L. C. Evans, _Partial Differential Equations_, Section 2.2.4.
 -/
 
 public section
@@ -29,7 +31,7 @@ open MeasureTheory Metric Set Filter
 
 variable {n : ℕ}
 
-/-- Far from a boundary point `z`, the Poisson kernel is bounded by its vanishing
+/-- Far from a boundary point {lean}`z`, the Poisson kernel is bounded by its vanishing
 numerator divided by a denominator depending only on the separation distance. -/
 theorem ballPoissonKernel_le_of_dist_le_half_of_le_dist {x z : EuclideanSpace ℝ (Fin n)}
     {delta : ℝ} (hdelta : 0 < delta) (hx : ‖x‖ ≤ 1)
@@ -56,9 +58,9 @@ theorem ballPoissonKernel_le_of_dist_le_half_of_le_dist {x z : EuclideanSpace �
   exact div_le_div_of_nonneg_left hnum (by positivity)
     (mul_le_mul_of_nonneg_left hpow (by positivity))
 
-/-- Away from a boundary point `z`, the Poisson integral of integrable data is bounded by the
-vanishing kernel bound times the `L¹` mass of the data, once the pole is within `delta / 2`
-of `z` inside the ball. -/
+/-- Away from a boundary point {lean}`z`, the Poisson integral of integrable data is bounded by the
+vanishing kernel bound times the $`L^1` mass of the data, once the pole is within {lean}`delta / 2`
+of {lean}`z` inside the ball. -/
 private lemma norm_setIntegral_ballPoissonKernel_mul_le
     (f : sphere (0 : EuclideanSpace ℝ (Fin n)) 1 → ℝ)
     {z x : EuclideanSpace ℝ (Fin n)} {delta : ℝ} (hdelta : 0 < delta) (hx : ‖x‖ < 1)
@@ -95,8 +97,8 @@ private lemma norm_setIntegral_ballPoissonKernel_mul_le
       (norm_nonneg _)
   simpa only [integral_const_mul] using norm_integral_le_of_norm_le hg hbound
 
-/-- The contribution of integrable boundary data from a fixed positive distance away from `z`
-vanishes in the Poisson integral as the pole approaches `z` from inside the ball. -/
+/-- The contribution of integrable boundary data from a fixed positive distance away from {lean}`z`
+vanishes in the Poisson integral as the pole approaches {lean}`z` from inside the ball. -/
 theorem tendsto_setIntegral_ballPoissonKernel_mul_away
     (f : sphere (0 : EuclideanSpace ℝ (Fin n)) 1 → ℝ)
     {z : EuclideanSpace ℝ (Fin n)} (hz : ‖z‖ = 1)

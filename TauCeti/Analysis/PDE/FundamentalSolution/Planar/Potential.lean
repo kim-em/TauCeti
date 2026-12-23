@@ -17,64 +17,71 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Convolution
 import TauCeti.Analysis.InnerProductSpace.Laplacian.WeakMaximumPrinciple
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiation and the Poisson equation for planar Newtonian potentials
 
 The first derivative of a smooth real-data potential is convolution with the locally integrable
 first derivative of the singular kernel
-(`HasCompactSupport.fderiv_planarNewtonianKernel_convolution_apply`).
+({forward}`HasCompactSupport.fderiv_planarNewtonianKernel_convolution_apply`).
 
-For `f : ℂ → F` with compact support, the **Newtonian potential** of `f` in the plane is the
-convolution `u = G ⋆ f`, `u z = ∫ G(z - w) f(w) dw`, of `f` with the logarithmic kernel
-`G = TauCeti.planarNewtonianKernel`, `G z = -(2π)⁻¹ log ‖z‖`. For `f` of class `C²` with compact
-support:
+For $`f : \mathbb{C} \to F` with compact support, the *Newtonian potential* of $`f` in the plane is
+the convolution $`u = G \star f`, $`u(z) = \int G(z - w) f(w) \, dw`, of $`f` with the logarithmic
+kernel {forward_lean}`G = TauCeti.planarNewtonianKernel`, $`G z = -(2\pi)^{-1} \log \|z\|`. For $`f`
+of class $`C^2` with compact support:
 
-* `u` is as smooth as `f`;
-* `u` solves **Poisson's equation** `-Δu = f` on all of `ℂ`;
-* `u` is harmonic off the support of `f`;
-* `u` grows like `G` times the total mass of `f`: `u z - G z • ∫ f → 0` as `z → ∞` (already for
-  any `f` with compact support), while its derivative tends to zero (for `f` of class `C¹`);
-* `u` is the **unique** `C²` solution `v` of `-Δv = f` with `v z - G z • ∫ f → 0` at infinity.
+* $`u` is as smooth as $`f`;
+* $`u` solves *Poisson's equation* $`-\Delta u = f` on all of $`\mathbb{C}`;
+* $`u` is harmonic off the support of $`f`;
+* $`u` grows like $`G` times the total mass of $`f`: $`u(z) - G(z) \cdot \int f \to 0` as
+  $`z \to \infty` (already for any $`f` with compact support), while its derivative tends to zero
+  (for $`f` of class $`C^1`);
+* $`u` is the *unique* $`C^2` solution $`v` of $`-\Delta v = f` with
+  $`v(z) - G(z) \cdot \int f \to 0` at infinity.
 
-The same holds on every two-dimensional real inner product space `E`, such as
-`EuclideanSpace ℝ (Fin 2)`: for a linear isometry `e : E ≃ ℂ` the kernel `G ∘ e` is
-`x ↦ -(2π)⁻¹ log ‖x‖`, whatever `e` is, and the potential `(G ∘ e) ⋆ g` of `g : E → F` is the planar
-potential of `g ∘ e⁻¹` read in the coordinates `e`, because `e` preserves volume
-(`MeasureTheory.convolution_comp_addEquiv`). So it is as smooth as `g` and solves `-Δu = g` on `E`.
+The same holds on every two-dimensional real inner product space $`E`, such as
+{lean}`EuclideanSpace ℝ (Fin 2)`: for a linear isometry $`e : E \simeq \mathbb{C}` the kernel
+$`G \circ e` is $`x \mapsto -(2\pi)^{-1} \log \|x\|`, whatever $`e` is, and the potential
+$`(G \circ e) \star g` of $`g : E \to F` is the planar potential of $`g \circ e^{-1}` read in the
+coordinates $`e`, because $`e` preserves volume ({name}`MeasureTheory.convolution_comp_addEquiv`).
+So it is as smooth as $`g` and solves $`-\Delta u = g` on $`E`.
 
-Unlike in dimension `n ≥ 3` (`TauCeti.laplacian_newtonianKernel_convolution`), the potential does
-not tend to zero at infinity unless `∫ f = 0`; the logarithmic term `G z • ∫ f` is the correct
-normalization at infinity. Poisson's equation follows from the distributional identity
-`-ΔG = δ` (`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`) by
-`TauCeti.laplacian_convolution_eq_neg_of_integral_laplacian_mul`, which moves the Laplacian onto
-`f` under the convolution. Uniqueness
-holds because a harmonic function on `ℂ` that vanishes at infinity is zero
-(`InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact`).
+Unlike in dimension $`n \ge 3`
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Potential")}`TauCeti.laplacian_newtonianKernel_convolution`),
+the potential does not tend to zero at infinity unless $`\int f = 0`; the logarithmic term
+$`G(z) \cdot \int f` is the correct normalization at infinity. Poisson's equation follows from the
+distributional identity $`-\Delta G = \delta`
+({name}`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`) by
+{name}`TauCeti.laplacian_convolution_eq_neg_of_integral_laplacian_mul`, which moves the Laplacian
+onto $`f` under the convolution. Uniqueness holds because a harmonic function on $`\mathbb{C}` that
+vanishes at infinity is zero ({name}`InnerProductSpace.HarmonicOnNhd.eq_zero_of_tendsto_cocompact`).
 
 ## Main declarations
 
-* `TauCeti.contDiff_planarNewtonianKernel_convolution`: `G ⋆ f` is `C^k` when `f` is `C^k` with
-  compact support.
-* `TauCeti.laplacian_planarNewtonianKernel_convolution`: `Δ (G ⋆ f) = -f`.
-* `TauCeti.harmonicOnNhd_planarNewtonianKernel_convolution`: `G ⋆ f` is harmonic off
-  `tsupport f`.
-* `TauCeti.tendsto_planarNewtonianKernel_convolution_sub_cocompact`:
-  `(G ⋆ f) z - G z • ∫ f → 0` at infinity.
-* `TauCeti.tendsto_fderiv_planarNewtonianKernel_convolution_cocompact`: `D(G ⋆ f) z → 0` at
-  infinity.
-* `TauCeti.eq_planarNewtonianKernel_convolution_of_laplacian_eq_neg`: uniqueness among solutions
-  with this behaviour at infinity.
-* `TauCeti.planarNewtonianKernel_comp_convolution`,
-  `TauCeti.contDiff_planarNewtonianKernel_comp_convolution` and
-  `TauCeti.laplacian_planarNewtonianKernel_comp_convolution`: the potential `(G ∘ e) ⋆ g` on a
-  real inner product space `E` identified with `ℂ` by a linear isometry `e`, which solves
-  `-Δu = g` on `E`.
+* {forward}`TauCeti.contDiff_planarNewtonianKernel_convolution`: $`G \star f` is $`C^k` when $`f` is
+  $`C^k` with compact support.
+* {forward}`TauCeti.laplacian_planarNewtonianKernel_convolution`: $`\Delta(G \star f) = -f`.
+* {forward}`TauCeti.harmonicOnNhd_planarNewtonianKernel_convolution`: $`G \star f` is harmonic off
+  $`\operatorname{tsupport}(f)`.
+* {forward}`TauCeti.tendsto_planarNewtonianKernel_convolution_sub_cocompact`:
+  $`(G \star f)(z) - G(z) \cdot \int f \to 0` at infinity.
+* {forward}`TauCeti.tendsto_fderiv_planarNewtonianKernel_convolution_cocompact`:
+  $`D(G \star f)(z) \to 0` at infinity.
+* {forward}`TauCeti.eq_planarNewtonianKernel_convolution_of_laplacian_eq_neg`: uniqueness among
+  solutions with this behaviour at infinity.
+* {forward}`TauCeti.planarNewtonianKernel_comp_convolution`,
+  {forward}`TauCeti.contDiff_planarNewtonianKernel_comp_convolution` and
+  {forward}`TauCeti.laplacian_planarNewtonianKernel_comp_convolution`: the potential
+  $`(G \circ e) \star g` on a real inner product space $`E` identified with $`\mathbb{C}` by a
+  linear isometry $`e`, which solves $`-\Delta u = g` on $`E`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.1, Theorem 1 (the case `n = 2`).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.1, Theorem 1 (the case $`n = 2`).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.4 and Section 4.2.
 -/
 
@@ -87,14 +94,15 @@ open scoped Convolution
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ℂ → F}
 
-/-- The planar Newtonian potential `G ⋆ f` of a `C^k` function `f` with compact support is
-`C^k`. -/
+/-- The planar Newtonian potential $`G \star f` of a $`C^k` function {lean}`f` with compact support
+is $`C^k`. -/
 theorem contDiff_planarNewtonianKernel_convolution {k : ℕ∞} (hf : ContDiff ℝ k f)
     (hc : HasCompactSupport f) : ContDiff ℝ k (planarNewtonianKernel ⋆ f) :=
   hc.contDiff_convolution_right _ locallyIntegrable_planarNewtonianKernel hf
 
-/-- **The planar Newtonian potential solves Poisson's equation.** For `f` of class `C²` with
-compact support on `ℂ`, the Newtonian potential `u = G ⋆ f` satisfies `-Δu = f`. -/
+/-- *The planar Newtonian potential solves Poisson's equation.* For {lean}`f` of class $`C^2` with
+compact support on $`\mathbb{C}`, the Newtonian potential $`u = G \star f` satisfies
+$`-\Delta u = f`. -/
 theorem laplacian_planarNewtonianKernel_convolution [CompleteSpace F] (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) : Δ (planarNewtonianKernel ⋆ f) = -f :=
   laplacian_convolution_eq_neg_of_integral_laplacian_mul locallyIntegrable_planarNewtonianKernel
@@ -102,8 +110,8 @@ theorem laplacian_planarNewtonianKernel_convolution [CompleteSpace F] (hf : Cont
       simp_rw [planarNewtonianKernel_sub_comm x]
       exact integral_laplacian_mul_planarNewtonianKernel_sub hφ hφc x) hf hc
 
-/-- The planar Newtonian potential of a `C²` function `f` with compact support is harmonic off
-the support of `f`. -/
+/-- The planar Newtonian potential of a $`C^2` function {lean}`f` with compact support is harmonic
+off the support of {lean}`f`. -/
 theorem harmonicOnNhd_planarNewtonianKernel_convolution (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) :
     HarmonicOnNhd (planarNewtonianKernel ⋆ f) (tsupport f)ᶜ := fun x hx => by
@@ -119,9 +127,9 @@ theorem harmonicOnNhd_planarNewtonianKernel_convolution (hf : ContDiff ℝ 2 f)
   rw [laplacian_planarNewtonianKernel_convolution hf hc, Pi.neg_apply,
     image_eq_zero_of_notMem_tsupport hy, neg_zero, Pi.zero_apply]
 
-/-- If `f` vanishes off `closedBall 0 R` and `R + 1 < ‖z‖`, then `y ↦ G (z - y) • f y` is
-integrable if and only if `f` is: on the support of `f` the kernel `y ↦ G (z - y)` is bounded and
-bounded away from zero. -/
+/-- If {lean}`f` vanishes off {lean}`closedBall 0 R` and $`R + 1 < \|z\|`, then
+$`y \mapsto G (z - y) \cdot f y` is integrable if and only if {lean}`f` is: on the support of
+{lean}`f` the kernel $`y \mapsto G (z - y)` is bounded and bounded away from zero. -/
 private theorem integrable_planarNewtonianKernel_sub_smul_iff {R : ℝ}
     (hR : Function.support f ⊆ closedBall 0 R) {z : ℂ} (hz : R + 1 < ‖z‖) :
     Integrable (fun w ↦ planarNewtonianKernel (z - w) • f w) ↔ Integrable f := by
@@ -144,9 +152,9 @@ private theorem integrable_planarNewtonianKernel_sub_smul_iff {R : ℝ}
     (fun w hw => ?_) measurableSet_closedBall
   simp only [Pi.inv_apply, smul_smul, inv_mul_cancel₀ (hne w hw), one_smul]
 
-/-- **The planar Newtonian potential grows logarithmically.** For `f` with compact
-support on `ℂ`, `(G ⋆ f) z - G z • ∫ f → 0` as `z → ∞`: far from the support of `f`, the
-potential is that of a point mass `∫ f` at the origin. -/
+/-- *The planar Newtonian potential grows logarithmically.* For {lean}`f` with compact support on
+$`\mathbb{C}`, $`(G \star f)(z) - G(z) \cdot \int f \to 0` as $`z \to \infty`: far from the support
+of {lean}`f`, the potential is that of a point mass $`\int f` at the origin. -/
 theorem tendsto_planarNewtonianKernel_convolution_sub_cocompact
     (hc : HasCompactSupport f) :
     Tendsto (fun z ↦ (planarNewtonianKernel ⋆ f) z - planarNewtonianKernel z • ∫ w, f w)
@@ -189,10 +197,10 @@ theorem tendsto_planarNewtonianKernel_convolution_sub_cocompact
   filter_upwards [tendsto_norm_cocompact_atTop.eventually_gt_atTop (2 * R')] with z hz
   exact hbound z hz
 
-/-- **The derivative of the planar Newtonian potential vanishes at infinity.** For `f` of class
-`C¹` with compact support on `ℂ`, `D(G ⋆ f) z → 0` as `z → ∞`: the derivative is the potential
-`G ⋆ Df` of `Df`, which has integral zero, so the logarithmic term of
-`TauCeti.tendsto_planarNewtonianKernel_convolution_sub_cocompact` drops out. -/
+/-- *The derivative of the planar Newtonian potential vanishes at infinity.* For {lean}`f` of class
+$`C^1` with compact support on $`\mathbb{C}`, $`D(G \star f)(z) \to 0` as $`z \to \infty`: the
+derivative is the potential $`G \star Df` of $`Df`, which has integral zero, so the logarithmic term
+of {name}`TauCeti.tendsto_planarNewtonianKernel_convolution_sub_cocompact` drops out. -/
 theorem tendsto_fderiv_planarNewtonianKernel_convolution_cocompact (hf : ContDiff ℝ 1 f)
     (hc : HasCompactSupport f) :
     Tendsto (fderiv ℝ (planarNewtonianKernel ⋆ f)) (cocompact ℂ) (𝓝 0) := by
@@ -206,9 +214,9 @@ theorem tendsto_fderiv_planarNewtonianKernel_convolution_cocompact (hf : ContDif
   rw [integral_fderiv_eq_zero_of_hasCompactSupport hf hc] at h
   simpa [hD] using h
 
-/-- **Uniqueness for Poisson's equation in the plane.** For `f` of class `C²` with compact
-support on `ℂ`, the Newtonian potential `G ⋆ f` is the only `C²` solution `v` of `-Δv = f` with
-`v z - G z • ∫ f → 0` at infinity. -/
+/-- *Uniqueness for Poisson's equation in the plane.* For {lean}`f` of class $`C^2` with compact
+support on $`\mathbb{C}`, the Newtonian potential $`G \star f` is the only $`C^2` solution {lean}`v`
+of $`-\Delta v = f` with $`v(z) - G(z) \cdot \int f \to 0` at infinity. -/
 theorem eq_planarNewtonianKernel_convolution_of_laplacian_eq_neg [CompleteSpace F]
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) {v : ℂ → F} (hv : ContDiff ℝ 2 v)
     (hΔ : Δ v = -f)
@@ -232,10 +240,10 @@ section LinearIsometryEquiv
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (e : E ≃ₗᵢ[ℝ] ℂ) {g : E → F}
 
-/-- **The planar Newtonian potential in isometric coordinates.** On a real inner product space
-identified with `ℂ` by a linear isometry `e`, the Newtonian potential `(G ∘ e) ⋆ g` with the kernel
-`(G ∘ e) x = -(2π)⁻¹ log ‖x‖` is the planar Newtonian potential of `g ∘ e⁻¹`, read in the
-coordinates `e`. -/
+/-- *The planar Newtonian potential in isometric coordinates.* On a real inner product space
+identified with $`\mathbb{C}` by a linear isometry {lean}`e`, the Newtonian potential
+$`(G \circ e) \star g` with the kernel $`(G \circ e) x = -(2\pi)^{-1} \log \|x\|` is the planar
+Newtonian potential of $`g \circ e^{-1}`, read in the coordinates {lean}`e`. -/
 theorem planarNewtonianKernel_comp_convolution (g : E → F) :
     (planarNewtonianKernel ∘ e) ⋆ g = (planarNewtonianKernel ⋆ (g ∘ e.symm)) ∘ e := by
   have h := convolution_comp_addEquiv (lsmul ℝ ℝ) e.toLinearEquiv.toAddEquiv e.measurePreserving
@@ -244,21 +252,23 @@ theorem planarNewtonianKernel_comp_convolution (g : E → F) :
   rwa [hg] at h
 
 /-- The planar Newtonian potential in isometric coordinates as an integral:
-`((G ∘ e) ⋆ f)(x) = ∫ G(e y - e x) f(y) dy`. -/
+$`((G \circ e) \star f)(x) = \int G(e(y) - e(x)) f(y) \, dy`. -/
 theorem planarNewtonianKernel_comp_convolution_apply {f : E → ℝ} (x : E) :
     ((planarNewtonianKernel ∘ e) ⋆ f) x = ∫ y, planarNewtonianKernel (e y - e x) * f y := by
   rw [convolution_eq_swap]
   simp [planarNewtonianKernel_sub_comm (e x)]
 
-/-- The planar Newtonian potential `(G ∘ e) ⋆ g` of a `C^k` function `g` with compact support, in
-the coordinates of a linear isometry `e`, is `C^k`. -/
+/-- The planar Newtonian potential $`(G \circ e) \star g` of a $`C^k` function {lean}`g` with
+compact support, in the coordinates of a linear isometry {lean}`e`, is $`C^k`. -/
 theorem contDiff_planarNewtonianKernel_comp_convolution {k : ℕ∞} (hg : ContDiff ℝ k g)
     (hc : HasCompactSupport g) : ContDiff ℝ k ((planarNewtonianKernel ∘ e) ⋆ g) :=
   hc.contDiff_convolution_right _ (locallyIntegrable_planarNewtonianKernel_comp e) hg
 
-/-- **Poisson's equation on a two-dimensional inner product space.** For a linear isometry
-`e : E ≃ ℂ` and `g` of class `C²` with compact support on `E`, the Newtonian potential
-`u = (G ∘ e) ⋆ g`, with kernel `-(2π)⁻¹ log ‖x‖`, satisfies `-Δu = g`. -/
+/-- *Poisson's equation on a two-dimensional inner product space.* For a linear isometry
+$`e : E \simeq \mathbb{C}` and {lean}`g` of class $`C^2` with compact support on {lean}`E`, the
+Newtonian potential $`u = (G \circ e) \star g`, with kernel $`-(2\pi)^{-1} \log \|x\|`, satisfies
+$`-\Delta u = g`.
+-/
 theorem laplacian_planarNewtonianKernel_comp_convolution [CompleteSpace F] (hg : ContDiff ℝ 2 g)
     (hc : HasCompactSupport g) : Δ ((planarNewtonianKernel ∘ e) ⋆ g) = -g := by
   rw [planarNewtonianKernel_comp_convolution, laplacian_comp_linearIsometryEquiv_right,

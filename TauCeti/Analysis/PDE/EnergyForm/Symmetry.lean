@@ -53,7 +53,7 @@ principal coefficient.
 
 ## Main declarations
 
-All in the `TauCeti.PDE` namespace.
+All in the TauCeti.PDE namespace.
 
 * {forward (full := TauCeti.PDE.memLp_drift)}`memLp_drift` and
   {forward (full := TauCeti.PDE.memLp_drift_apply)}`memLp_drift_apply`: the drift of an essentially

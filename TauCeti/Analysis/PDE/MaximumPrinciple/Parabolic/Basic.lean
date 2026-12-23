@@ -7,76 +7,84 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak maximum principle for the heat equation
 
-Let `K` be a compact subset of a finite-dimensional real inner product space `E` and `T` a time.
-On the space-time cylinder `[0, T] × K` consider the parabolic operator
+Let $`K` be a compact subset of a finite-dimensional real inner product space $`E` and $`T` a time.
+On the space-time cylinder $`[0, T] \times K` consider the parabolic operator
 
-`∂ₜu - Δu - b·∇u`,
+$`\partial_t u - \Delta u - b \cdot \nabla u`,
 
-with a time-dependent drift field `b : ℝ → E → E`; for `b = 0` this is the heat operator. A
-function `u : ℝ → E → ℝ` (time first, so `u t` is the spatial slice at time `t`) is a
-*subsolution* when `∂ₜu ≤ Δu + b·∇u` at every point of the open cylinder `(0, T) × interior K`.
-In Lean the drift term `⟪b, ∇u⟫` is spelled `fderiv ℝ (u t) x (b t x)`, as in
-`TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple`.
+with a time-dependent drift field $`b : \mathbb{R} \to E \to E`; for $`b = 0` this is the heat
+operator. A function $`u : \mathbb{R} \to E \to \mathbb{R}` (time first, so $`u(t)` is the spatial
+slice at time $`t`) is a _subsolution_ when $`\partial_t u \le \Delta u + b \cdot \nabla u` at every
+point of the open cylinder $`(0, T) \times \operatorname{interior}(K)`. In Lean the drift term
+$`\langle b, \nabla u \rangle` is spelled $`\operatorname{fderiv}(\mathbb{R}, u(t), x, b(t, x))`, as
+in {module}`TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple`.
 
-The **parabolic boundary** of the cylinder is its bottom `{0} × K` together with its lateral
-side `[0, T] × frontier K`; the top `{T} × interior K` is *not* part of it. The weak maximum
-principle says that a subsolution which is continuous on the closed cylinder is bounded on the
-whole cylinder by any bound it satisfies on the parabolic boundary.
+The *parabolic boundary* of the cylinder is its bottom $`\{0\} \times K` together with its lateral
+side $`[0, T] \times \operatorname{frontier}(K)`; the top $`\{T\} \times \operatorname{interior}(K)`
+is _not_ part of it. The weak maximum principle says that a subsolution which is continuous on the
+closed cylinder is bounded on the whole cylinder by any bound it satisfies on the parabolic
+boundary.
 
-The proof perturbs `u` to `u - εt` for `ε > 0` and considers its maximum over `[0, τ] × K` for
-`τ < T`. The general comparison applies to a compact subset of any topological space. At each
-spatial local maximum `(t, x)` in the open cylinder with `u t x > m`, it requires a backward-time
-lower barrier `ψ`, with `ψ s ≤ u s x` for `s ≤ t` near `t`, `ψ t = u t x`, and left derivative
-`v ≤ 0` at `t`. If the perturbed maximum were above `m` at such a point, `ψ s - ε * s` would
-have a local maximum from the left with negative left derivative `v - ε`, a contradiction.
-Letting `ε → 0` gives the bound for `t < T`, and continuity carries it to `t = T`.
+The proof perturbs $`u` to $`u - \varepsilon t` for $`\varepsilon > 0` and considers its maximum
+over $`[0, \tau] \times K` for $`\tau < T`. The general comparison applies to a compact subset of
+any topological space. At each spatial local maximum $`(t, x)` in the open cylinder with
+$`u(t, x) > m`, it requires a backward-time lower barrier $`\psi`, with $`\psi s \le u s x` for
+$`s \le t` near $`t`, $`\psi t = u t x`, and left derivative $`v \le 0` at $`t`. If the perturbed
+maximum were above $`m` at such a point, $`\psi(s) - \varepsilon \cdot s` would have a local maximum
+from the left with negative left derivative $`v - \varepsilon`, a contradiction. Letting
+$`\varepsilon \to 0` gives the bound for $`t < T`, and continuity carries it to $`t = T`.
 
-For the differentiable comparison, take `ψ s = u s x` and use `∂ₜu(t, x) ≤ 0` at the spatial
-maximum. For the drift subsolution this follows from `Δ(u t) x ≤ 0` and `∇(u t) x = 0` at that
-point. No bound on the drift is needed, because the perturbation depends only on time. Applied to
-the weighted difference `e^{-Lt} (u - φ)`, the differentiable comparison gives a time-dependent
-bound `φ` when the growth of `u - φ` at its spatial maxima is controlled by `L (u - φ)`, as for
-a reaction term which is Lipschitz with constant `L`.
+For the differentiable comparison, take $`\psi s = u s x` and use $`\partial_t u(t, x) \le 0` at the
+spatial maximum. For the drift subsolution this follows from $`\Delta(u t) x \le 0` and
+$`\nabla(u t) x = 0` at that point. No bound on the drift is needed, because the perturbation
+depends only on time. Applied to the weighted difference $`e^{-Lt} (u - \varphi)`, the
+differentiable comparison gives a time-dependent bound $`\varphi` when the growth of $`u - \varphi`
+at its spatial maxima is controlled by $`L (u - \varphi)`, as for a reaction term which is Lipschitz
+with constant $`L`.
 
-For the drift subsolution, `C²` regularity in space and differentiability in time are only
-required on the open cylinder, together with continuity on `[0, T] × K`.
+For the drift subsolution, $`C^2` regularity in space and differentiability in time are only
+required on the open cylinder, together with continuity on $`[0, T] \times K`.
 
 ## Main declarations
 
-* `TauCeti.le_of_hasDerivAt_nonpos_of_isLocalMax_Icc`: compact-domain weak comparison on an
+* {forward}`TauCeti.le_of_hasDerivAt_nonpos_of_isLocalMax_Icc`: compact-domain weak comparison on an
   arbitrary closed time interval.
-* `IsCompact.le_of_hasDerivWithinAt_lower_contact_le_parabolicBoundary`: the perturbation argument
-  using a backward-time lower barrier at an excessive spatial maximum.
-* `TauCeti.le_of_deriv_nonpos_of_isLocalMax_le_parabolicBoundary`: the differentiable comparison
-  when `∂ₜu ≤ 0` at a spatial local maximum above the bound.
-* `TauCeti.le_of_deriv_sub_deriv_le_mul_of_isLocalMax_le_parabolicBoundary`: comparison on an
-  arbitrary closed time interval with a time-dependent bound `φ`, when `∂ₜu - φ' ≤ L (u - φ)` at
-  spatial local maxima above `φ`; this is the form used for comparison with an ODE
-  `φ' = F(t, φ)`.
-* `TauCeti.le_of_continuousOn_of_forall_mem_Ico_le`: continuity carries a bound below the top of
-  the cylinder to the top.
-* `TauCeti.le_of_deriv_le_laplacian_add_fderiv_le_parabolicBoundary`: the **weak maximum
-  principle** for `∂ₜ - Δ - b·∇`, in bound form.
-* `TauCeti.le_of_deriv_le_laplacian_le_parabolicBoundary`: its case `b = 0`, the weak maximum
-  principle for subsolutions of the heat equation `∂ₜu ≤ Δu`.
-* `TauCeti.ge_of_laplacian_add_fderiv_le_deriv_ge_parabolicBoundary`: the weak minimum
+* {forward}`IsCompact.le_of_hasDerivWithinAt_lower_contact_le_parabolicBoundary`: the perturbation
+  argument using a backward-time lower barrier at an excessive spatial maximum.
+* {forward}`TauCeti.le_of_deriv_nonpos_of_isLocalMax_le_parabolicBoundary`: the differentiable
+  comparison when $`\partial_t u \le 0` at a spatial local maximum above the bound.
+* {forward}`TauCeti.le_of_deriv_sub_deriv_le_mul_of_isLocalMax_le_parabolicBoundary`: comparison on
+  an arbitrary closed time interval with a time-dependent bound $`\varphi`, when
+  $`\partial_t u - \varphi' \le L (u - \varphi)` at spatial local maxima above $`\varphi`; this is
+  the form used for comparison with an ODE $`\varphi' = F(t, \varphi)`.
+* {forward}`TauCeti.le_of_continuousOn_of_forall_mem_Ico_le`: continuity carries a bound below the
+  top of the cylinder to the top.
+* {forward}`TauCeti.le_of_deriv_le_laplacian_add_fderiv_le_parabolicBoundary`: the *weak maximum
+  principle* for $`\partial_t - \Delta - b \cdot \nabla`, in bound form.
+* {forward}`TauCeti.le_of_deriv_le_laplacian_le_parabolicBoundary`: its case $`b = 0`, the weak
+  maximum principle for subsolutions of the heat equation $`\partial_t u \le \Delta u`.
+* {forward}`TauCeti.ge_of_laplacian_add_fderiv_le_deriv_ge_parabolicBoundary`: the weak minimum
   principle for supersolutions.
-* `TauCeti.le_of_deriv_sub_laplacian_sub_fderiv_le_of_le_parabolicBoundary`: the comparison
+* {forward}`TauCeti.le_of_deriv_sub_laplacian_sub_fderiv_le_of_le_parabolicBoundary`: the comparison
   principle.
-* `TauCeti.eqOn_of_deriv_sub_laplacian_sub_fderiv_eq_of_eqOn_parabolicBoundary`: uniqueness for
-  the initial-boundary value problem `∂ₜu - Δu - b·∇u = f`, `u = g` on the parabolic boundary.
-* `TauCeti.ge_of_laplacian_le_deriv_ge_parabolicBoundary`,
-  `TauCeti.le_of_deriv_sub_laplacian_le_of_le_parabolicBoundary`,
-  `TauCeti.eqOn_of_deriv_sub_laplacian_eq_of_eqOn_parabolicBoundary`: the minimum principle,
-  comparison principle and uniqueness for the heat equation (`b = 0`).
+* {forward}`TauCeti.eqOn_of_deriv_sub_laplacian_sub_fderiv_eq_of_eqOn_parabolicBoundary`: uniqueness
+  for the initial-boundary value problem $`\partial_t u - \Delta u - b \cdot \nabla u = f`, $`u = g`
+  on the parabolic boundary.
+* {forward}`TauCeti.ge_of_laplacian_le_deriv_ge_parabolicBoundary`,
+  {forward}`TauCeti.le_of_deriv_sub_laplacian_le_of_le_parabolicBoundary`,
+  {forward}`TauCeti.eqOn_of_deriv_sub_laplacian_eq_of_eqOn_parabolicBoundary`: the minimum
+  principle, comparison principle and uniqueness for the heat equation ($`b = 0`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.3.3, Theorems 4 (i) and 5, and
+* L. C. Evans, _Partial Differential Equations_, Section 2.3.3, Theorems 4 (i) and 5, and
   Section 7.1.4, Theorem 8.
 -/
 
@@ -92,9 +100,9 @@ section Cylinder
 
 variable {X : Type*} [TopologicalSpace X] {K : Set X} {T : ℝ} {u : ℝ → X → ℝ}
 
-/-- Continuity carries a bound below the top of the cylinder `[0, T] × K` to the top: if `u` is
-continuous on `[0, T] × K`, `x ∈ K`, `u 0 x ≤ m` and `u s x ≤ m` for every `s ∈ [0, T)`, then
-`u t x ≤ m` for every `t ∈ [0, T]`. -/
+/-- Continuity carries a bound below the top of the cylinder $`[0, T] \times K` to the top: if
+{lean}`u` is continuous on $`[0, T] \times K`, $`x \in K`, {lean}`u 0 x ≤ m` and $`u s x \le m` for
+every $`s \in [0, T)`, then {lean}`u t x ≤ m` for every $`t \in [0, T]`. -/
 theorem le_of_continuousOn_of_forall_mem_Ico_le {m : ℝ} {x : X}
     (hcont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K)) (hx : x ∈ K)
     (hinit : u 0 x ≤ m) (hlt : ∀ s ∈ Ico 0 T, u s x ≤ m) :
@@ -167,12 +175,13 @@ theorem _root_.IsCompact.le_of_hasDerivWithinAt_lower_contact_le_parabolicBounda
       _ = ψ t₀ - ε * t₀ := congrArg (· - ε * t₀) heq.symm
   linarith [hleft.hasDerivWithinAt_Iic_nonneg hg]
 
-/-- **The differentiable comparison behind the weak parabolic maximum principle.**
+/-- *The differentiable comparison behind the weak parabolic maximum principle.*
 
-Let `K` be compact, and let `u` be continuous on the closed cylinder `[0, T] × K` and
-differentiable in time on the open cylinder `(0, T) × interior K`. Suppose that `∂ₜu ≤ 0` at
-every point `(t, x)` of the open cylinder at which `x` is a spatial local maximum of `u t` and
-`u t x > m`. If `u ≤ m` on the parabolic boundary, then `u ≤ m` on all of `[0, T] × K`. -/
+Let {lean}`K` be compact, and let {lean}`u` be continuous on the closed cylinder $`[0, T] \times K`
+and differentiable in time on the open cylinder $`(0, T) \times \operatorname{interior}(K)`. Suppose
+that $`\partial_t u \le 0` at every point $`(t, x)` of the open cylinder at which {lean}`x` is a
+spatial local maximum of {lean}`u t` and {lean}`u t x > m`. If $`u \le m` on the parabolic boundary,
+then $`u \le m` on all of $`[0, T] \times K`. -/
 theorem le_of_deriv_nonpos_of_isLocalMax_le_parabolicBoundary (hK : IsCompact K) {m : ℝ}
     (hcont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
     (hdiff : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K →
@@ -196,13 +205,14 @@ end Cylinder
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {K : Set E} {T : ℝ} {u : ℝ → E → ℝ} {b : ℝ → E → E}
 
-/-- **Weak maximum principle for `∂ₜ - Δ - b·∇`.**
+/-- *Weak maximum principle for $`\partial_t - \Delta - b \cdot \nabla`.*
 
-Let `K` be compact. Suppose `u` is continuous on the closed cylinder `[0, T] × K`, is `C²` in
-space and differentiable in time on the open cylinder `(0, T) × interior K`, and is a subsolution
-there: `∂ₜu ≤ Δu + b·∇u`. If `u ≤ m` on the parabolic boundary, that is on the bottom `{0} × K`
-and on the lateral side `[0, T] × frontier K`, then `u ≤ m` on all of `[0, T] × K`. No bound on
-the drift `b` is needed. -/
+Let {lean}`K` be compact. Suppose {lean}`u` is continuous on the closed cylinder $`[0, T] \times K`,
+is $`C^2` in space and differentiable in time on the open cylinder
+$`(0, T) \times \operatorname{interior}(K)`, and is a subsolution there:
+$`\partial_t u \le \Delta u + b \cdot \nabla u`. If $`u \le m` on the parabolic boundary, that is on
+the bottom $`\{0\} \times K` and on the lateral side $`[0, T] \times \operatorname{frontier}(K)`,
+then $`u \le m` on all of $`[0, T] \times K`. No bound on the drift {lean}`b` is needed. -/
 theorem le_of_deriv_le_laplacian_add_fderiv_le_parabolicBoundary (hK : IsCompact K) {m : ℝ}
     (hcont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 (u t) x)
@@ -219,10 +229,11 @@ theorem le_of_deriv_le_laplacian_add_fderiv_le_parabolicBoundary (hK : IsCompact
       not_isLocalMax_of_laplacian_add_fderiv_pos (hcd ht hx) hpos hloc)
     hinit hlat
 
-/-- **Weak maximum principle for the heat equation.** A subsolution `∂ₜu ≤ Δu` of the heat
-equation, continuous on the closed cylinder `[0, T] × K` over a compact `K` and regular on the
-open cylinder `(0, T) × interior K`, is bounded on `[0, T] × K` by any bound it satisfies on the
-parabolic boundary `({0} × K) ∪ ([0, T] × frontier K)`. -/
+/-- *Weak maximum principle for the heat equation.* A subsolution $`\partial_t u \le \Delta u` of
+the heat equation, continuous on the closed cylinder $`[0, T] \times K` over a compact {lean}`K` and
+regular on the open cylinder $`(0, T) \times \operatorname{interior}(K)`, is bounded on
+$`[0, T] \times K` by any bound it satisfies on the parabolic boundary
+$`(\{0\} \times K) \cup ([0, T] \times \operatorname{frontier}(K))`. -/
 theorem le_of_deriv_le_laplacian_le_parabolicBoundary (hK : IsCompact K) {m : ℝ}
     (hcont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 (u t) x)
@@ -235,9 +246,11 @@ theorem le_of_deriv_le_laplacian_le_parabolicBoundary (hK : IsCompact K) {m : �
   le_of_deriv_le_laplacian_add_fderiv_le_parabolicBoundary (b := 0) hK hcont hcd hdiff
     (fun t ht x hx ↦ by simpa using hsub ht hx) hinit hlat
 
-/-- **Weak minimum principle for `∂ₜ - Δ - b·∇`.** The dual of
-`le_of_deriv_le_laplacian_add_fderiv_le_parabolicBoundary` for supersolutions
-(`Δu + b·∇u ≤ ∂ₜu`): any lower bound on the parabolic boundary holds on all of `[0, T] × K`. -/
+/-- *Weak minimum principle for $`\partial_t - \Delta - b \cdot \nabla`.* The dual of
+{name}`le_of_deriv_le_laplacian_add_fderiv_le_parabolicBoundary` for supersolutions
+($`\Delta u + b \cdot \nabla u \le \partial_t u`): any lower bound on the parabolic boundary holds
+on all of $`[0, T] \times K`.
+-/
 theorem ge_of_laplacian_add_fderiv_le_deriv_ge_parabolicBoundary (hK : IsCompact K) {m : ℝ}
     (hcont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 (u t) x)
@@ -259,10 +272,11 @@ theorem ge_of_laplacian_add_fderiv_le_deriv_ge_parabolicBoundary (hK : IsCompact
   simp only [Pi.neg_apply] at h
   linarith
 
-/-- **Weak minimum principle for the heat equation.** A supersolution `Δu ≤ ∂ₜu` of the heat
-equation, continuous on the closed cylinder `[0, T] × K` over a compact `K` and regular on the
-open cylinder `(0, T) × interior K`, satisfies on `[0, T] × K` any lower bound it satisfies on the
-parabolic boundary `({0} × K) ∪ ([0, T] × frontier K)`. -/
+/-- *Weak minimum principle for the heat equation.* A supersolution $`\Delta u \le \partial_t u` of
+the heat equation, continuous on the closed cylinder $`[0, T] \times K` over a compact {lean}`K` and
+regular on the open cylinder $`(0, T) \times \operatorname{interior}(K)`, satisfies on
+$`[0, T] \times K` any lower bound it satisfies on the parabolic boundary
+$`(\{0\} \times K) \cup ([0, T] \times \operatorname{frontier}(K))`. -/
 theorem ge_of_laplacian_le_deriv_ge_parabolicBoundary (hK : IsCompact K) {m : ℝ}
     (hcont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ContDiffAt ℝ 2 (u t) x)
@@ -275,9 +289,10 @@ theorem ge_of_laplacian_le_deriv_ge_parabolicBoundary (hK : IsCompact K) {m : �
   ge_of_laplacian_add_fderiv_le_deriv_ge_parabolicBoundary (b := 0) hK hcont hcd hdiff
     (fun t ht x hx ↦ by simpa using hsuper ht hx) hinit hlat
 
-/-- **Comparison principle for `∂ₜ - Δ - b·∇`.** If `(∂ₜ - Δ - b·∇) u ≤ (∂ₜ - Δ - b·∇) v` on the
-open cylinder `(0, T) × interior K` and `u ≤ v` on the parabolic boundary, then `u ≤ v` on all of
-`[0, T] × K`. -/
+/-- *Comparison principle for $`\partial_t - \Delta - b \cdot \nabla`.* If
+$`(\partial_t - \Delta - b \cdot \nabla) u \le (\partial_t - \Delta - b \cdot \nabla) v` on the open
+cylinder $`(0, T) \times \operatorname{interior}(K)` and $`u \le v` on the parabolic boundary, then
+$`u \le v` on all of $`[0, T] \times K`. -/
 theorem le_of_deriv_sub_laplacian_sub_fderiv_le_of_le_parabolicBoundary (hK : IsCompact K)
     {v : ℝ → E → ℝ}
     (hucont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
@@ -308,9 +323,10 @@ theorem le_of_deriv_sub_laplacian_sub_fderiv_le_of_le_parabolicBoundary (hK : Is
     (fun y hy ↦ sub_nonpos.mpr (hinit hy)) (fun s hs y hy ↦ sub_nonpos.mpr (hlat hs hy)) ht hx
   exact sub_nonpos.mp h
 
-/-- **Comparison principle for the heat equation.** If `∂ₜu - Δu ≤ ∂ₜv - Δv` on the open
-cylinder `(0, T) × interior K` and `u ≤ v` on the parabolic boundary, then `u ≤ v` on all of
-`[0, T] × K`. -/
+/-- *Comparison principle for the heat equation.* If
+$`\partial_t u - \Delta u \le \partial_t v - \Delta v` on the open cylinder
+$`(0, T) \times \operatorname{interior}(K)` and $`u \le v` on the parabolic boundary, then
+$`u \le v` on all of $`[0, T] \times K`. -/
 theorem le_of_deriv_sub_laplacian_le_of_le_parabolicBoundary (hK : IsCompact K)
     {v : ℝ → E → ℝ}
     (hucont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
@@ -329,9 +345,10 @@ theorem le_of_deriv_sub_laplacian_le_of_le_parabolicBoundary (hK : IsCompact K)
   le_of_deriv_sub_laplacian_sub_fderiv_le_of_le_parabolicBoundary (b := 0) hK hucont hvcont
     hucd hvcd hudiff hvdiff (fun t ht x hx ↦ by simpa using hL ht hx) hinit hlat
 
-/-- **Uniqueness for the initial-boundary value problem of `∂ₜ - Δ - b·∇`.** Two functions with
-equal values of `∂ₜ - Δ - b·∇` on the open cylinder `(0, T) × interior K` and equal values on the
-parabolic boundary agree on all of `[0, T] × K`. -/
+/-- *Uniqueness for the initial-boundary value problem of $`\partial_t - \Delta - b \cdot \nabla`.*
+Two functions with equal values of $`\partial_t - \Delta - b \cdot \nabla` on the open cylinder
+$`(0, T) \times \operatorname{interior}(K)` and equal values on the parabolic boundary agree on all
+of $`[0, T] \times K`. -/
 theorem eqOn_of_deriv_sub_laplacian_sub_fderiv_eq_of_eqOn_parabolicBoundary (hK : IsCompact K)
     {v : ℝ → E → ℝ}
     (hucont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
@@ -357,9 +374,10 @@ theorem eqOn_of_deriv_sub_laplacian_sub_fderiv_eq_of_eqOn_parabolicBoundary (hK 
       hvcd hucd hvdiff hudiff (fun s hs y hy ↦ (hL hs hy).ge) (fun y hy ↦ (hinit hy).ge)
       (fun s hs y hy ↦ (hlat hs hy).ge) ht hx
 
-/-- **Uniqueness for the initial-boundary value problem of the heat equation.** Two functions with
-equal values of `∂ₜ - Δ` on the open cylinder `(0, T) × interior K` and equal values on the
-parabolic boundary agree on all of `[0, T] × K`. -/
+/-- *Uniqueness for the initial-boundary value problem of the heat equation.* Two functions with
+equal values of $`\partial_t - \Delta` on the open cylinder
+$`(0, T) \times \operatorname{interior}(K)` and equal values on the parabolic boundary agree on all
+of $`[0, T] \times K`. -/
 theorem eqOn_of_deriv_sub_laplacian_eq_of_eqOn_parabolicBoundary (hK : IsCompact K)
     {v : ℝ → E → ℝ}
     (hucont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ K))
@@ -413,16 +431,18 @@ theorem le_of_hasDerivAt_nonpos_of_isLocalMax_Icc
   have ht' : t - a ∈ Icc 0 (b - a) := by constructor <;> linarith [ht.1, ht.2]
   simpa only [add_sub_cancel] using h ht' hx
 
-/-- **Comparison with a time-dependent bound, from the growth of `u` at spatial maxima.**
+/-- *Comparison with a time-dependent bound, from the growth of {lean}`u` at spatial maxima.*
 
-Let `K` be compact, let `u` be continuous on the closed cylinder `[a, b] × K` and differentiable
-in time on the open cylinder `(a, b) × interior K`, and let `φ` be continuous on `[a, b]` and
-differentiable on `(a, b)`. Suppose that `∂ₜu - φ' ≤ L (u - φ)` at every point `(t, x)` of the
-open cylinder at which `x` is a spatial local maximum of `u t` and `u t x > φ t`. If `u ≤ φ` on
-the parabolic boundary, then `u ≤ φ` on all of `[a, b] × K`.
+Let {lean}`K` be compact, let {lean}`u` be continuous on the closed cylinder $`[a, b] \times K` and
+differentiable in time on the open cylinder $`(a, b) \times \operatorname{interior}(K)`, and let
+{lean}`φ` be continuous on $`[a, b]` and differentiable on $`(a, b)`. Suppose that
+$`\partial_t u - \varphi' \le L (u - \varphi)` at every point $`(t, x)` of the open cylinder at
+which {lean}`x` is a spatial local maximum of {lean}`u t` and {lean}`u t x > φ t`. If
+$`u \le \varphi` on the parabolic boundary, then $`u \le \varphi` on all of $`[a, b] \times K`.
 
-This is the form taken by comparison with a solution `φ` of an ODE `φ' ≥ F(t, φ)` when the
-reaction `F(t, ·)` is Lipschitz from above with constant `L`. -/
+This is the form taken by comparison with a solution {lean}`φ` of an ODE
+$`\varphi' \ge F(t, \varphi)` when the reaction $`F(t, \cdot)` is Lipschitz from above with constant
+{lean}`L`. -/
 theorem le_of_deriv_sub_deriv_le_mul_of_isLocalMax_le_parabolicBoundary
     {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsCompact K)
     {a b : ℝ} {u : ℝ → X → ℝ} {φ : ℝ → ℝ} {L : ℝ}

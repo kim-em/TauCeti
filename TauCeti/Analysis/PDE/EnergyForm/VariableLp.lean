@@ -63,8 +63,9 @@ variable {n : Type*} [Fintype n]
 /-- The variable-coefficient divergence-form energy form on square-integrable value-gradient
 jets.
 
-The {name}`MemLp` argument at exponent $`\infty` records exactly that the pointwise energy forms are strongly
-measurable and essentially bounded.  Its proof is irrelevant to the resulting form. -/
+The {name (full := MeasureTheory.MemLp)}`MemLp` argument at exponent $`\infty` records exactly
+that the pointwise energy forms are strongly measurable and essentially bounded.  Its proof
+is irrelevant to the resulting form. -/
 noncomputable def energyFormLpVariable (μ : Measure X) (a : X → Matrix n n ℝ)
     (b : X → EuclideanSpace ℝ n) (c : X → ℝ)
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ μ) :

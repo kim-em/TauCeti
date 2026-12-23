@@ -10,25 +10,28 @@ import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.LowerOrder
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded Dirichlet solutions on balls with a drift
 
-Consider a uniformly elliptic divergence-form operator on a ball of radius `ρ` in `ℝⁿ`, with
-ellipticity constant `λ`, drift bounded by `β`, and a bounded nonnegative zero-order coefficient.
-Assume `2βρ ≤ λ`.
+Consider a uniformly elliptic divergence-form operator on a ball of radius $`\rho` in
+$`\mathbb{R}^n`, with ellipticity constant $`\lambda`, drift bounded by $`\beta`, and a bounded
+nonnegative zero-order coefficient. Assume $`2\beta\rho \le \lambda`.
 
-* `TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder` constructs a
-  zero-boundary solution for `div F`, where `F ∈ L^q` and `q > max(n, 2)`. The two-sided maximum
-  principle bounds its essential supremum in absolute value by a constant times
-  `ρ^(1 - n/q) ‖F‖_q / λ`.
-* `TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder`
-  adds the solution for `f ∈ L^r` in positive dimension, with `r > max(n/2, 1)`. The bound
-  for `f + div F` gains the term `ρ^(2 - n/r) ‖f‖_r / λ`.
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder` constructs a
+  zero-boundary solution for $`\operatorname{div}(F)`, where $`F \in L^q` and $`q > \max(n, 2)`. The
+  two-sided maximum principle bounds its essential supremum in absolute value by a constant times
+  $`\rho^{1 - n/q} \|F\|_q / \lambda`.
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder`
+  adds the solution for $`f \in L^r` in positive dimension, with $`r > \max(n/2, 1)`. The bound for
+  $`f + \operatorname{div}(F)` gains the term $`\rho^{2 - n/r} \|f\|_r / \lambda`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.15 and 8.16.
 * G. Stampacchia, *Le problème de Dirichlet pour les équations elliptiques du second ordre à
   coefficients discontinus*, Ann. Inst. Fourier 15 (1965).
@@ -46,24 +49,25 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **Stampacchia's bound on a ball with a small drift, for a right-hand side in divergence
-form.** Let `n` be the dimension and let `q > 2` with `q > n`. There is `K > 0`, depending
-only on `n`, `q` and the normalization of `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `B = B(x₀, ρ)` with constants `λ, Λ`, let `b` be measurable
-with `‖b‖ ≤ β` on `B` and `2βρ ≤ λ`, let `c` be measurable, bounded and nonnegative on `B`, and let
-`F ∈ L^q(B; ℝⁿ)`. Then the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw + c w = ∂ᵢFⁱ` in `B`,
-`w = 0` on `∂B`, has a weak solution `w ∈ H¹₀(B)`, that is `a(w, v) = -∫_B ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(B)`, with
+/-- *Stampacchia's bound on a ball with a small drift, for a right-hand side in divergence form.*
+Let $`n` be the dimension and let $`q > 2` with $`q > n`. There is $`K > 0`, depending only on $`n`,
+{lean}`q` and the normalization of {lean}`mu`, such that the following holds. Let $`a` be measurable
+and uniformly elliptic on $`B = B(x_0, \rho)` with constants $`\lambda, \Lambda`, let $`b` be
+measurable with $`\|b\| \le \beta` on $`B` and $`2\beta\rho \le \lambda`, let $`c` be measurable,
+bounded and nonnegative on $`B`, and let $`F \in L^q(B; \mathbb{R}^n)`. Then the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w + c w = \partial_i F^i` in $`B`, $`w = 0` on
+$`\partial B`, has a weak solution $`w \in H^1_0(B)`, that is
+$`a(w, v) = -\int_B \langle F, \nabla v \rangle` for every $`v \in H^1_0(B)`, with
 
-`|w| ≤ K ρ^(1 - n/q) ‖F‖_{L^q(B)} / λ` almost everywhere on `B`.
+$`|w| \le K \rho^{1 - n/q} \|F\|_{L^q(B)} / \lambda` almost everywhere on $`B`.
 
-In dimension zero the vector datum vanishes, and on an empty ball the bound is vacuous.
-In positive dimension and at positive radius, the solution is given by
-`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_ball` for
-the functional `TauCeti.PDE.divergenceForcing F`, and the bound is the weak maximum principle with
-data `TauCeti.PDE.exists_ae_abs_value_le_add_of_sub_mem_w1p0Submodule` on the ball, where the
-drift size `β |B|^(1/n)` is at most `|B(0, 1)|^(1/n) λ / 2` and `|B|^(1/n - 1/q)` is a multiple of
-`ρ^(1 - n/q)`. -/
+In dimension zero the vector datum vanishes, and on an empty ball the bound is vacuous. In positive
+dimension and at positive radius, the solution is given by
+{name}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_ball` for the functional
+{name}`TauCeti.PDE.divergenceForcing` of $`F`, and the bound is the weak maximum principle with data
+{name}`TauCeti.PDE.exists_ae_abs_value_le_add_of_sub_mem_w1p0Submodule` on the ball, where the drift
+size $`\beta |B|^{1/n}` is at most $`|B(0, 1)|^{1/n} \lambda / 2` and $`|B|^{1/n - 1/q}` is a
+multiple of $`\rho^{1 - n/q}`. -/
 theorem exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder {q : ℝ≥0}
     (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ K : ℝ, 0 < K ∧ ∀ {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -134,20 +138,24 @@ theorem exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder {q : ℝ�
   filter_upwards [hwbound] with x hx
   exact hx.trans_eq (by simp only [Opens.coe_mk]; ring)
 
-/-- **The Dirichlet problem with a datum `f + ∂ᵢFⁱ` on a small ball, with a bound.** Let `n ≥ 1`
-be the dimension, let `r > 1` with `r > n/2`, and let `q > 2` with `q > n`. There is `K > 0`,
-depending only on `n`, `r`, `q` and the normalization of `mu`, such that the following holds. Let
-`a` be measurable and uniformly elliptic on `B = B(x₀, ρ)` with constants `λ, Λ`, let `b` be
-measurable with `‖b‖ ≤ β` on `B` and `2βρ ≤ λ`, let `c` be measurable, bounded and nonnegative on
-`B`, and let `f ∈ Lʳ(B)` and `F ∈ L^q(B; ℝⁿ)`. Then the Dirichlet problem
-`-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw + c w = f + ∂ᵢFⁱ` in `B`, `w = 0` on `∂B`, has a weak solution
-`w ∈ H¹₀(B)`, that is `a(w, v) = ∫_B f v - ∫_B ⟪F, ∇v⟫` for every `v ∈ H¹₀(B)`, with
+/-- *The Dirichlet problem with a datum $`f + \partial_i F^i` on a small ball, with a bound.* Let
+$`n \ge 1` be the dimension, let $`r > 1` with $`r > n/2`, and let $`q > 2` with $`q > n`. There is
+$`K > 0`, depending only on $`n`, {lean}`r`, {lean}`q` and the normalization of {lean}`mu`, such
+that the following holds. Let $`a` be measurable and uniformly elliptic on $`B = B(x_0, \rho)` with
+constants $`\lambda, \Lambda`, let $`b` be measurable with $`\|b\| \le \beta` on $`B` and
+$`2\beta\rho \le \lambda`, let $`c` be measurable, bounded and nonnegative on $`B`, and let
+$`f \in L^r(B)` and $`F \in L^q(B; \mathbb{R}^n)`. Then the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w + c w = f + \partial_i F^i` in $`B`, $`w = 0`
+on $`\partial B`, has a weak solution $`w \in H^1_0(B)`, that is
+$`a(w, v) = \int_B f v - \int_B \langle F, \nabla v \rangle` for every $`v \in H^1_0(B)`, with
 
-`|w| ≤ K (ρ^(2 - n/r) ‖f‖_{Lʳ(B)} + ρ^(1 - n/q) ‖F‖_{L^q(B)}) / λ` almost everywhere on `B`.
+$`|w| \le K (\rho^{2 - n/r} \|f\|_{L^r(B)} + \rho^{1 - n/q} \|F\|_{L^q(B)}) / \lambda` almost
+everywhere on $`B`.
 
-It is the sum of the solutions with the data `f`
-(`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder`) and `∂ᵢFⁱ`
-(`TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder`). -/
+It is the sum of the solutions with the data $`f`
+({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder`) and
+$`\partial_i F^i`
+({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder`). -/
 theorem exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_lowerOrder
     [Nonempty ι] {r q : ℝ≥0} (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r)
     (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) :

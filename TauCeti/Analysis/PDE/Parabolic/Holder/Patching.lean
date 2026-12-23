@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Bilinear
 public import TauCeti.Analysis.Holder.Patching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching local bounds for order-two parabolic Hölder norms
 
-The order-two norm of the bounded parabolic Hölder space `C_b^{2+α,1+α/2}` on a slab
-`E × [a, b]` is controlled by local data. Let `r > 0`. If around every point `p` of the slab the
-map `u` agrees, on the parabolic ball of radius `r` about `p`, with a map of norm at most `M`,
-then
+The order-two norm of the bounded parabolic Hölder space $`C_b^{2+\alpha,1+\alpha/2}` on a slab
+$`E \times [a, b]` is controlled by local data. Let $`r > 0`. If around every point $`p` of the slab
+the map $`u` agrees, on the parabolic ball of radius $`r` about $`p`, with a map of norm at most
+$`M`, then
 
-`‖u‖ ≤ (6 + 4 r^(-α)) M`.
+$`\|u\| \le (6 + 4 r^{-\alpha}) M`.
 
-The derivative fields are local (`TauCeti.ParabolicC2HolderSpace.eqOn_spatialFDerivL_of_eqOn`
+The derivative fields are local ({name}`TauCeti.ParabolicC2HolderSpace.eqOn_spatialFDerivL_of_eqOn`
 and its companions), so the supremum norms of the four fields are bounded pointwise by the local
-pieces, and the parabolic Hölder seminorms of the Hessian and of the time derivative by the
-patching estimate for bounded Hölder functions (`TauCeti.HolderSpace.norm_le_of_forall_eqOn_ball`).
+pieces, and the parabolic Hölder seminorms of the Hessian and of the time derivative by the patching
+estimate for bounded Hölder functions ({name}`TauCeti.HolderSpace.norm_le_of_forall_eqOn_ball`).
 
-The local pieces are usually localizations `χ_p u` by space-time cutoffs `χ_p` equal to one near
-`p`, such as the cutoffs in `C_b^{2+α,1+α/2}` centred at every point of the slab given by
-`TauCeti.ParabolicC2HolderSpace.exists_cutoff_family`. With them, a bound on `‖χ_p u‖` uniform in
-the centre `p` bounds `‖u‖` with a constant depending only on `α` and the cutoff radius. This is
-how a global parabolic Schauder estimate is assembled from estimates of localizations, to which a
-constant-coefficient estimate applies after freezing the coefficients at `p`.
+The local pieces are usually localizations $`\chi_p u` by space-time cutoffs $`\chi_p` equal to one
+near $`p`, such as the cutoffs in $`C_b^{2+\alpha,1+\alpha/2}` centred at every point of the slab
+given by
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Cutoff")}`TauCeti.ParabolicC2HolderSpace.exists_cutoff_family`.
+With them, a bound on $`\|\chi_p u\|` uniform in the centre $`p` bounds $`\|u\|` with a constant
+depending only on $`\alpha` and the cutoff radius. This is how a global parabolic Schauder estimate
+is assembled from estimates of localizations, to which a constant-coefficient estimate applies after
+freezing the coefficients at $`p`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.norm_le_of_forall_eqOn_ball`: the patching estimate.
-* `TauCeti.ParabolicC2HolderSpace.norm_le_of_forall_norm_compParabolicC2Holder₂_le`: the patching
-  estimate for localizations by cutoffs.
+* {forward}`TauCeti.ParabolicC2HolderSpace.norm_le_of_forall_eqOn_ball`: the patching estimate.
+* {forward}`TauCeti.ParabolicC2HolderSpace.norm_le_of_forall_norm_compParabolicC2Holder₂_le`: the
+  patching estimate for localizations by cutoffs.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (passing from local to global Schauder estimates).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8 (parabolic Schauder estimates).
 -/
 
@@ -56,9 +61,9 @@ open scoped NNReal
 variable {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- **Patching local bounds for the order-two parabolic Hölder norm.** Let `r > 0`. If around
-every point `p` of the slab the map `f` agrees, on the parabolic ball of radius `r` about `p`,
-with a map of norm at most `M`, then `‖f‖ ≤ (6 + 4 r^(-α)) M`. -/
+/-- *Patching local bounds for the order-two parabolic Hölder norm.* Let $`r > 0`. If around every
+point $`p` of the slab the map {lean}`f` agrees, on the parabolic ball of radius {lean}`r` about
+$`p`, with a map of norm at most {lean}`M`, then $`\|f\| \le (6 + 4 r^{-\alpha}) M`. -/
 theorem norm_le_of_forall_eqOn_ball {f : ParabolicC2HolderSpace α E F hab} {r M : ℝ}
     (hr : 0 < r) (h : ∀ p, ∃ g : ParabolicC2HolderSpace α E F hab, ‖g‖ ≤ M ∧ EqOn f g (ball p r)) :
     ‖f‖ ≤ (6 + 4 * r ^ (-(α : ℝ))) * M := by
@@ -92,10 +97,11 @@ theorem norm_le_of_forall_eqOn_ball {f : ParabolicC2HolderSpace α E F hab} {r M
   rw [norm_eq]
   linarith
 
-/-- **Patching localizations by cutoffs.** Let `B` be a bilinear map with `B 1 y = y`, such as
-scalar multiplication or the multiplication of `ℝ`, and let each scalar map `χ p` be one on the
-parabolic ball of radius `r > 0` about `p`. If the localizations `B (χ p) f` all have norm at most
-`M`, then `‖f‖ ≤ (6 + 4 r^(-α)) M`. -/
+/-- *Patching localizations by cutoffs.* Let {lean}`B` be a bilinear map with
+{lean}`∀ y, B 1 y = y`, such as scalar multiplication or the multiplication of $`\mathbb{R}`, and
+let each scalar map $`\chi p` be one on the parabolic ball of radius $`r > 0` about $`p`. If the
+localizations $`B(\chi p, f)` all have norm at most {lean}`M`, then
+$`\|f\| \le (6 + 4 r^{-\alpha}) M`. -/
 theorem norm_le_of_forall_norm_compParabolicC2Holder₂_le (hα : α ≤ 1)
     (B : ℝ →L[ℝ] F →L[ℝ] F) (hB : ∀ y, B 1 y = y) {r M : ℝ} (hr : 0 < r)
     {χ : slab (E := E) a b → ParabolicC2HolderSpace α E ℝ hab}

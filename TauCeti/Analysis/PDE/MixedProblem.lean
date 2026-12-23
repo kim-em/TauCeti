@@ -12,132 +12,157 @@ import TauCeti.Analysis.InnerProductSpace.Variational.Lifting
 import TauCeti.Analysis.Variational.QuadraticEnergy
 import TauCeti.MeasureTheory.Function.L2Space.Pairing
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed boundary value problem in the coercive case
 
-Let `Ω` be an open set, `Γ` a set, typically a part of the boundary, and
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` a divergence-form operator with energy form `B`
-(`TauCeti.PDE.energyFormH1`). For `g ∈ H¹(Ω)` and `ℓ ∈ (H¹_Γ(Ω))*` the weak form of the mixed
-problem asks for `u ∈ H¹(Ω)` with
+Let $`\Omega` be an open set, $`\Gamma` a set, typically a part of the boundary, and
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` a divergence-form operator with
+energy form $`B` ({name}`TauCeti.PDE.energyFormH1`). For $`g \in H^1(\Omega)` and
+$`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak form of the mixed problem asks for
+$`u \in H^1(\Omega)` with
 
-`u - g ∈ H¹_Γ(Ω)` and `B(u, v) = ℓ v` for every `v ∈ H¹_Γ(Ω)`,
+$`u - g \in H^1_{\Gamma}(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
+$`v \in H^1_{\Gamma}(\Omega)`,
 
-where `H¹_Γ(Ω)` is the space `TauCeti.W1pVanishingOn` of Sobolev functions vanishing on `Γ`. The
-Dirichlet condition `u = g` on `Γ` is carried by membership of `u - g` in `H¹_Γ(Ω)`. Nothing is
-imposed on the rest of the boundary: testing against all of `H¹_Γ(Ω)` makes the conormal
-derivative there the natural boundary condition, and a prescribed conormal derivative `h` enters
-through `ℓ`, as `v ↦ ∫ h v` over the boundary (see the section on interior and conormal data
-below). For `Γ` the whole frontier this is the Dirichlet problem, and for `Γ = ∅` the Neumann
-problem.
+where $`H^1_{\Gamma}(\Omega)` is the space {name}`TauCeti.W1pVanishingOn` of Sobolev functions
+vanishing on $`\Gamma`. The Dirichlet condition $`u = g` on $`\Gamma` is carried by membership of
+$`u - g` in $`H^1_{\Gamma}(\Omega)`. Nothing is imposed on the rest of the boundary: testing against
+all of $`H^1_{\Gamma}(\Omega)` makes the conormal derivative there the natural boundary condition,
+and a prescribed conormal derivative $`h` enters through $`\mathcal{l}`, as $`v \mapsto \int h v`
+over the boundary (see the section on interior and conormal data below). For $`\Gamma` the whole
+frontier this is the Dirichlet problem, and for $`\Gamma = \emptyset` the Neumann problem.
 
 ## Coercivity and Lax–Milgram
 
-When `B` is coercive on `H¹_Γ(Ω)`, the problem has exactly one solution, for every `g` and `ℓ`
-(`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`). It is
-Lax–Milgram on the closed subspace `H¹_Γ(Ω)` applied to `u - g`, with forcing `ℓ - B(g, ·)`, and
-the solution map `(g, ℓ) ↦ u` is a bounded linear operator `TauCeti.PDE.mixedSolutionL`, with
-`‖u - g‖ ≤ (‖ℓ‖ + ‖B‖ ‖g‖) / C` for a coercivity constant `C`. Without drift, two hypotheses give
-coercivity, for a principal coefficient with ellipticity constant `λ`:
+When $`B` is coercive on $`H^1_{\Gamma}(\Omega)`, the problem has exactly one solution, for every
+$`g` and $`\mathcal{l}`
+({forward}`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`). It is
+Lax–Milgram on the closed subspace $`H^1_{\Gamma}(\Omega)` applied to $`u - g`, with forcing
+$`\mathcal{l} - B(g, \cdot)`, and the solution map $`(g, \mathcal{l}) \mapsto u` is a bounded linear
+operator {forward}`TauCeti.PDE.mixedSolutionL`, with
+$`\|u - g\| \le (\|\mathcal{l}\| + \|B\| \|g\|) / C` for a coercivity constant $`C`. Without drift,
+two hypotheses give coercivity, for a principal coefficient with ellipticity constant $`\lambda`:
 
-* a mass floor `c ≥ δ > 0` gives the constant `min λ δ`, for every `Γ`;
-* `c ≥ 0` and a Poincaré–Friedrichs inequality `‖u‖_{L²} ≤ P ‖∇u‖_{L²}` on `H¹_Γ(Ω)` give the
-  constant `λ / (1 + P²)`.
+* a mass floor $`c \ge \delta > 0` gives the constant $`\min(\lambda, \delta)`, for every $`\Gamma`;
+* $`c \ge 0` and a Poincaré–Friedrichs inequality $`\|u\|_{L^2} \le P \|\nabla u\|_{L^2}` on
+  $`H^1_{\Gamma}(\Omega)` give the constant $`\lambda / (1 + P^2)`.
 
-The second applies on a bounded connected Lipschitz domain `Ω ⊆ EuclideanSpace ℝ ι` when `Γ`
-meets the frontier in a set of positive surface measure: this is the Poincaré–Friedrichs inequality
-`W1p.exists_norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule_of_isLipschitzDomain`
-for the intrinsic predicate `Set.IsLipschitzDomain`. This gives unique solvability of the mixed
-problem for inverse-coercive `a`, no drift and `c ≥ 0`. A variant, the `_of_isLipschitzDomainWith`
-theorems, instead takes `Ω` to be an affine-isometric copy of a Lipschitz domain in the product
-`ℝ × E` of its boundary charts, as in `TauCeti/Analysis/PDE/DirichletProblem/Trace.lean`.
+The second applies on a bounded connected Lipschitz domain $`\Omega \subseteq`
+{forward_lean}`EuclideanSpace ℝ ι` when $`\Gamma` meets the frontier in a set of positive surface
+measure: this is the Poincaré–Friedrichs inequality
+{name (full := TauCeti.W1p.exists_norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule_of_isLipschitzDomain)}`W1p.exists_norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule_of_isLipschitzDomain`
+for the intrinsic predicate {name}`Set.IsLipschitzDomain`. This gives unique solvability of the
+mixed problem for inverse-coercive $`a`, no drift and $`c \ge 0`. A variant, the theorems
+{forward (full := TauCeti.PDE.IsUniformlyEllipticAE.isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith)}`isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith`,
+{forward (full := TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomainWith)}`existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomainWith`
+and
+{forward (full := TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_w1pVanishingOn_isMinOn_energyFormH1_of_isLipschitzDomainWith)}`existsUnique_w1pVanishingOn_isMinOn_energyFormH1_of_isLipschitzDomainWith`,
+instead takes $`\Omega` to be an affine-isometric copy of a
+Lipschitz domain in the product $`\mathbb{R} \times E` of its boundary charts, as in
+{module -checked}`TauCeti.Analysis.PDE.DirichletProblem.Trace`.
 
 ## Interior and conormal data
 
-On a bounded Lipschitz domain `Ω ⊆ EuclideanSpace ℝ ι`, let
-`σ = μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1]` be codimension-one Hausdorff (surface) measure on the
-frontier and `T` the trace (`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`). The data of the mixed
-problem are then a Dirichlet datum `g ∈ H¹(Ω)`, an interior datum `f ∈ L²(Ω)` and a conormal datum
-`h ∈ L²(∂Ω \ Γ, σ)` on the rest of the frontier, and the weak form asks for `u - g ∈ H¹_Γ(Ω)` and
+On a bounded Lipschitz domain $`\Omega \subseteq` {forward_lean}`EuclideanSpace ℝ ι`, let
+$`\sigma =` {forward_lean}`(μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι))`
+be codimension-one Hausdorff (surface) measure on the frontier and $`T` the trace
+({name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`). The data of the mixed problem are then a
+Dirichlet datum $`g \in H^1(\Omega)`, an interior datum $`f \in L^2(\Omega)` and a conormal datum
+$`h \in L^2(\partial\Omega \setminus \Gamma, \sigma)` on the rest of the frontier, and the weak form
+asks for $`u - g \in H^1_{\Gamma}(\Omega)` and
 
-`B(u, v) = ∫_Ω f v + ∫_{∂Ω \ Γ} h · T v dσ` for every `v ∈ H¹_Γ(Ω)`.
+$`B(u, v) = \int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v \, d\sigma` for
+every $`v \in H^1_{\Gamma}(\Omega)`.
 
-The right side is the bounded functional `TauCeti.PDE.mixedForcingL`, of norm at most
-`‖f‖ + ‖T‖ ‖h‖`, so the coercive theory above applies to it. Every element of `H¹_Γ(Ω)` has zero
-trace on `Γ`, so the solution satisfies the Dirichlet condition `T u = T g` almost everywhere on
-`Γ` (`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_sub_mem_w1pVanishingOnSubmodule`).
-When `Γ` is an admissible boundary part (`Set.IsAdmissibleBoundaryPart`), the converse holds by the
-trace characterization of `H¹_Γ(Ω)`, so the problem may be posed with the Dirichlet condition
-`T u = T g` on `Γ` in place of `u - g ∈ H¹_Γ(Ω)`, and it is still uniquely solvable.
-For `Γ = ∅` this is the Neumann problem with conormal derivative `h`; for `Γ` the whole frontier
-the boundary integral vanishes.
+The right side is the bounded functional {forward}`TauCeti.PDE.mixedForcingL`, of norm at most
+$`\|f\| + \|T\| \|h\|`, so the coercive theory above applies to it. Every element of
+$`H^1_{\Gamma}(\Omega)` has zero trace on $`\Gamma`, so the solution satisfies the Dirichlet
+condition $`T u = T g` almost everywhere on $`\Gamma`
+({name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_sub_mem_w1pVanishingOnSubmodule`).
+When $`\Gamma` is an admissible boundary part ({name}`Set.IsAdmissibleBoundaryPart`), the converse
+holds by the trace characterization of $`H^1_{\Gamma}(\Omega)`, so the problem may be posed with the
+Dirichlet condition $`T u = T g` on $`\Gamma` in place of $`u - g \in H^1_{\Gamma}(\Omega)`, and it
+is still uniquely solvable. For $`\Gamma = \emptyset` this is the Neumann problem with conormal
+derivative $`h`; for $`\Gamma` the whole frontier the boundary integral vanishes.
 
 ## Dirichlet's principle
 
-For a symmetric form, nonnegative on `H¹_Γ(Ω)`, the solutions are the minimizers of the energy:
-`w₀ ∈ H¹_Γ(Ω)` minimizes `J(w) = B(g + w, g + w) / 2 - ℓ w` exactly when `g + w₀` solves the
-mixed problem. Since `J(w) = B(u, u) / 2 - ℓ (u - g)` for `u = g + w`, this is the minimization of
-`B(u, u) / 2 - ℓ (u - g)` over the affine space `g + H¹_Γ(Ω)`. For a coercive symmetric form the
-minimizer exists and is unique, and `g + w₀` is the solution `mixedSolutionL (g, ℓ)`. This holds on
-a bounded connected Lipschitz domain with a Dirichlet part of positive surface measure, for an
-almost everywhere symmetric inverse-coercive `a`, no drift and `c ≥ 0`.
+For a symmetric form, nonnegative on $`H^1_{\Gamma}(\Omega)`, the solutions are the minimizers of
+the energy: $`w_0 \in H^1_{\Gamma}(\Omega)` minimizes $`J(w) = B(g + w, g + w) / 2 - \mathcal{l} w`
+exactly when $`g + w_0` solves the mixed problem. Since $`J(w) = B(u, u) / 2 - \mathcal{l} (u - g)`
+for $`u = g + w`, this is the minimization of $`B(u, u) / 2 - \mathcal{l} (u - g)` over the affine
+space $`g + H^1_{\Gamma}(\Omega)`. For a coercive symmetric form the minimizer exists and is unique,
+and $`g + w_0` is the solution $`\operatorname{mixedSolutionL}(g, \mathcal{l})`. This holds on a
+bounded connected Lipschitz domain with a Dirichlet part of positive surface measure, for an almost
+everywhere symmetric inverse-coercive $`a`, no drift and $`c \ge 0`.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1LVanishingOn`: the energy form as a bounded bilinear form on
-  `H¹_Γ(Ω)`.
-* `TauCeti.PDE.mixedSolutionL`: the bounded linear solution map `(g, ℓ) ↦ u` of a coercive
-  form, characterized by `TauCeti.PDE.mixedSolutionL_eq_iff`, with the bounds
-  `TauCeti.PDE.norm_mixedSolutionL_sub_le` and `TauCeti.PDE.norm_mixedSolutionL_apply_le`.
-* In the namespace `TauCeti.PDE`,
-  `exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_exists_w1pVanishingOn` and
-  `existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_existsUnique`: the
-  problem with datum `g` as the problem `B(w, ·) = ℓ - B(g, ·)` for `w ∈ H¹_Γ(Ω)`, with no
-  assumption on the form beyond boundedness.
-* `TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`: existence
-  and uniqueness of the weak solution of the mixed problem for a coercive form.
-* `TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound` and
-  `TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1LVanishingOn_of_poincare`: the two
-  sources of coercivity, and their versions
-  `TauCeti.PDE.IsUniformlyEllipticAE.isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound` and
-  `TauCeti.PDE.IsUniformlyEllipticAE.isCoercive_energyFormH1LVanishingOn_of_poincare` for an
-  inverse-coercive principal coefficient, a drift vanishing almost everywhere and almost
+* {forward}`TauCeti.PDE.energyFormH1LVanishingOn`: the energy form as a bounded bilinear form on
+  $`H^1_{\Gamma}(\Omega)`.
+* {forward}`TauCeti.PDE.mixedSolutionL`: the bounded linear solution map
+  $`(g, \mathcal{l}) \mapsto u` of a coercive form, characterized by
+  {forward}`TauCeti.PDE.mixedSolutionL_eq_iff`, with the bounds
+  {forward}`TauCeti.PDE.norm_mixedSolutionL_sub_le` and
+  {forward}`TauCeti.PDE.norm_mixedSolutionL_apply_le`.
+* {forward}`TauCeti.PDE.exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_exists_w1pVanishingOn`
+  and
+  {forward}`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_existsUnique`:
+  the problem with datum $`g` as the problem $`B(w, \cdot) = \mathcal{l} - B(g, \cdot)` for
+  $`w \in H^1_{\Gamma}(\Omega)`, with no assumption on the form beyond boundedness.
+* {forward}`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`:
+  existence and uniqueness of the weak solution of the mixed problem for a coercive form.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound`
+  and {forward}`TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1LVanishingOn_of_poincare`:
+  the two sources of coercivity, and their versions
+  {forward}`TauCeti.PDE.IsUniformlyEllipticAE.isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound`
+  and {forward}`TauCeti.PDE.IsUniformlyEllipticAE.isCoercive_energyFormH1LVanishingOn_of_poincare`
+  for an inverse-coercive principal coefficient, a drift vanishing almost everywhere and almost
   everywhere bounds on the mass coefficient, from which the pointwise versions follow.
-* `existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomainWith`
-  and `isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith`, in the namespace
-  `TauCeti.PDE.IsUniformlyEllipticAE`: the mixed problem on an isometric copy of a bounded
-  connected Lipschitz domain, with a Dirichlet part of positive surface measure.
-* `existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomain` and
-  `isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomain`, in the namespace
-  `TauCeti.PDE.IsUniformlyEllipticAE`: the same on a bounded connected Lipschitz domain of
-  `EuclideanSpace ℝ ι`, with no isometric copy chosen.
-* `TauCeti.PDE.mixedForcingL`: the functional `v ↦ ∫_Ω f v + ∫_{∂Ω \ Γ} h · T v` of interior
-  and conormal data, with `TauCeti.PDE.mixedForcingL_apply` and `TauCeti.PDE.norm_mixedForcingL_le`.
-* `existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_setIntegral_add_setIntegral`
-  in the namespace `TauCeti.PDE`: the mixed problem with interior and conormal data for a coercive
-  form, with the energy estimate `TauCeti.PDE.norm_mixedSolutionL_mixedForcingL_sub_le`, and the
-  theorem of the same name in the namespace `TauCeti.PDE.IsUniformlyEllipticAE`: the same on a
-  bounded connected Lipschitz domain of `EuclideanSpace ℝ ι`, with a Dirichlet part of positive
-  surface measure.
-* `existsUnique_frontierTraceOfIsLipschitzDomain_ae_eq_forall_energyFormH1_eq`, in the
-  namespace `TauCeti.PDE.IsUniformlyEllipticAE`: the same for an admissible Dirichlet part, with
-  the Dirichlet condition `T u = T g` on `Γ`.
-* `TauCeti.PDE.isMinOn_w1pVanishingOn_iff_forall_energyFormH1_eq`: Dirichlet's principle for the
-  mixed problem, for a symmetric form nonnegative on `H¹_Γ(Ω)`.
-* `TauCeti.PDE.isMinOn_iff_mixedSolutionL_eq` and
-  `TauCeti.PDE.existsUnique_w1pVanishingOn_isMinOn_energyFormH1`: for a coercive symmetric form,
-  the energy has exactly one minimizer, and it gives `mixedSolutionL`.
-* `existsUnique_w1pVanishingOn_isMinOn_energyFormH1_of_isLipschitzDomainWith`, in the namespace
-  `TauCeti.PDE.IsUniformlyEllipticAE`: the same on an isometric copy of a bounded connected
-  Lipschitz domain, for an almost everywhere symmetric principal coefficient.
+* {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomainWith)}`existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomainWith`
+  and
+  {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith)}`isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith`,
+  in the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`: the mixed problem on an isometric copy
+  of a bounded connected Lipschitz domain, with a Dirichlet part of positive surface measure.
+* {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomain)}`existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomain`
+  and
+  {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomain)}`isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomain`,
+  in the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`: the same on a bounded connected
+  Lipschitz domain of {forward_lean}`EuclideanSpace ℝ ι`, with no isometric copy chosen.
+* {forward}`TauCeti.PDE.mixedForcingL`: the functional
+  $`v \mapsto \int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v` of interior and
+  conormal data, with {forward}`TauCeti.PDE.mixedForcingL_apply` and
+  {forward}`TauCeti.PDE.norm_mixedForcingL_le`.
+* {forward}`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_setIntegral_add_setIntegral`:
+  the mixed problem with interior and conormal data for a coercive form, with the energy estimate
+  {forward}`TauCeti.PDE.norm_mixedSolutionL_mixedForcingL_sub_le`,
+  and the theorem of the same name in the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`: the
+  same on a bounded connected Lipschitz domain of {forward_lean}`EuclideanSpace ℝ ι`, with a
+  Dirichlet part of positive surface measure.
+* {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_frontierTraceOfIsLipschitzDomain_ae_eq_forall_energyFormH1_eq)}`existsUnique_frontierTraceOfIsLipschitzDomain_ae_eq_forall_energyFormH1_eq`,
+  in the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`: the same for an admissible Dirichlet
+  part, with the Dirichlet condition $`T u = T g` on $`\Gamma`.
+* {forward}`TauCeti.PDE.isMinOn_w1pVanishingOn_iff_forall_energyFormH1_eq`: Dirichlet's principle
+  for the mixed problem, for a symmetric form nonnegative on $`H^1_{\Gamma}(\Omega)`.
+* {forward}`TauCeti.PDE.isMinOn_iff_mixedSolutionL_eq` and
+  {forward}`TauCeti.PDE.existsUnique_w1pVanishingOn_isMinOn_energyFormH1`: for a coercive symmetric
+  form, the energy has exactly one minimizer, and it gives
+  {forward (full := TauCeti.PDE.mixedSolutionL)}`mixedSolutionL`.
+* {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_w1pVanishingOn_isMinOn_energyFormH1_of_isLipschitzDomainWith)}`existsUnique_w1pVanishingOn_isMinOn_energyFormH1_of_isLipschitzDomainWith`,
+  in the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`: the same on an isometric copy of a
+  bounded connected Lipschitz domain, for an almost everywhere symmetric principal coefficient.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
-  Proposition 9.24 (the Neumann problem for `-Δu + u = f`) and §8.4, Example 5 (a mixed problem
-  in one dimension).
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, §1.5 (mixed boundary conditions).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.2.1–§6.2.2 (the lifting of the
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Proposition
+  9.24 (the Neumann problem for $`-\Delta u + u = f`) and §8.4, Example 5 (a mixed problem in one
+  dimension).
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, §1.5 (mixed boundary conditions).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.2.1–§6.2.2 (the lifting of the
   Dirichlet datum and Lax–Milgram) and §2.2.5, Theorem 17 (Dirichlet's principle).
 -/
 
@@ -162,10 +187,10 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 attribute [local instance] instSeminormedAddCommGroupW1p instNormedSpaceW1p
   W1pVanishingOn.instNormedAddCommGroup W1pVanishingOn.instInnerProductSpace
 
-/-! ### The energy form on `H¹_Γ(Ω)` -/
+/-! ### The energy form on $`H^1_{\Gamma}(\Omega)` -/
 
-/-- **The energy form on `H¹_Γ(Ω)`** as a continuous bilinear form, obtained by restricting
-`TauCeti.PDE.energyFormH1L` along the closed-subspace inclusion. -/
+/-- *The energy form on $`H^1_{\Gamma}(\Omega)`* as a continuous bilinear form, obtained by
+restricting {name}`TauCeti.PDE.energyFormH1L` along the closed-subspace inclusion. -/
 def energyFormH1LVanishingOn
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (Γ : Set (EuclideanSpace ℝ ι)) :
@@ -181,8 +206,8 @@ private theorem energyFormH1LVanishingOn_eq_bilinearComp
       (W1pVanishingOn mu Omega 2 Γ).subtypeL (W1pVanishingOn mu Omega 2 Γ).subtypeL :=
   rfl
 
-/-- The energy form on `H¹_Γ(Ω)` evaluates to `energyFormH1` on the underlying Sobolev
-functions. -/
+/-- The energy form on $`H^1_{\Gamma}(\Omega)` evaluates to {name}`energyFormH1` on the underlying
+Sobolev functions. -/
 @[simp]
 theorem energyFormH1LVanishingOn_apply
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -193,8 +218,8 @@ theorem energyFormH1LVanishingOn_apply
     energyFormH1L_apply]
   simp only [Submodule.subtypeL_apply]
 
-/-- **A diagonal lower bound is coercivity.** A bound `C ‖w‖² ≤ B(w, w)` on `H¹_Γ(Ω)` with
-`0 < C` makes the energy form coercive there. -/
+/-- *A diagonal lower bound is coercivity.* A bound $`C \|w\|^2 \le B(w, w)` on
+$`H^1_{\Gamma}(\Omega)` with $`0 < C` makes the energy form coercive there. -/
 theorem isCoercive_energyFormH1LVanishingOn
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hC : 0 < C)
@@ -206,10 +231,10 @@ theorem isCoercive_energyFormH1LVanishingOn
   calc C * ‖w‖ * ‖w‖ = C * ‖w‖ ^ 2 := by ring
     _ ≤ _ := hlower w
 
-/-! ### Reduction to `H¹_Γ(Ω)` -/
+/-! ### Reduction to $`H^1_{\Gamma}(\Omega)` -/
 
-/-- If `u` solves the mixed problem `B(u, ·) = ℓ` with datum `g`, then `u - g ∈ H¹_Γ(Ω)` solves the
-problem `B(w, ·) = ℓ - B(g, ·)`. -/
+/-- If {lean}`u` solves the mixed problem $`B(u, \cdot) = \mathcal{l}` with datum {lean}`g`, then
+$`u - g \in H^1_{\Gamma}(\Omega)` solves the problem $`B(w, \cdot) = \mathcal{l} - B(g, \cdot)`. -/
 private theorem forall_energyFormH1LVanishingOn_mk_sub_eq_sub
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     {g u : W1p mu Omega 2} {ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)}
@@ -220,8 +245,8 @@ private theorem forall_energyFormH1LVanishingOn_mk_sub_eq_sub
       ℓ v - energyFormH1 a b c g (v : W1p mu Omega 2) := by
   rw [energyFormH1LVanishingOn_apply, Submodule.coe_mk, energyFormH1_sub_left hcoeff, hu' v]
 
-/-- If `w ∈ H¹_Γ(Ω)` solves the problem `B(w, ·) = ℓ - B(g, ·)`, then `g + w` solves the mixed
-problem `B(u, ·) = ℓ` with datum `g`. -/
+/-- If $`w \in H^1_{\Gamma}(\Omega)` solves the problem $`B(w, \cdot) = \mathcal{l} - B(g, \cdot)`,
+then $`g + w` solves the mixed problem $`B(u, \cdot) = \mathcal{l}` with datum {lean}`g`. -/
 private theorem add_coe_sub_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     {g : W1p mu Omega 2} {ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)}
@@ -237,10 +262,11 @@ private theorem add_coe_sub_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_
   · rw [energyFormH1_add_left hcoeff, ← energyFormH1LVanishingOn_apply hcoeff, hw v,
       add_sub_cancel]
 
-/-- **The mixed problem with datum `g` as a problem in `H¹_Γ(Ω)`.** For `g ∈ H¹(Ω)` and
-`ℓ ∈ (H¹_Γ(Ω))*`, the problem `B(u, ·) = ℓ` on `H¹_Γ(Ω)` with `u - g ∈ H¹_Γ(Ω)` has a solution `u`
-exactly when the problem `B(w, ·) = ℓ - B(g, ·)` has a solution `w ∈ H¹_Γ(Ω)`; the two are related
-by `u = g + w`. -/
+/-- *The mixed problem with datum {lean}`g` as a problem in $`H^1_{\Gamma}(\Omega)`.* For
+$`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, the problem
+$`B(u, \cdot) = \mathcal{l}` on $`H^1_{\Gamma}(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` has a
+solution $`u` exactly when the problem $`B(w, \cdot) = \mathcal{l} - B(g, \cdot)` has a solution
+$`w \in H^1_{\Gamma}(\Omega)`; the two are related by $`u = g + w`. -/
 theorem exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_exists_w1pVanishingOn
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (g : W1p mu Omega 2) (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
@@ -253,10 +279,11 @@ theorem exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_exists
     fun ⟨w, hw⟩ => ⟨g + w,
       add_coe_sub_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq hcoeff w hw⟩⟩
 
-/-- **Unique solvability with datum `g`, reduced to `H¹_Γ(Ω)`.** For `g ∈ H¹(Ω)` and
-`ℓ ∈ (H¹_Γ(Ω))*`, the problem `B(u, ·) = ℓ` on `H¹_Γ(Ω)` with `u - g ∈ H¹_Γ(Ω)` has exactly one
-solution `u` exactly when the problem `B(w, ·) = ℓ - B(g, ·)` has exactly one solution
-`w ∈ H¹_Γ(Ω)`. -/
+/-- *Unique solvability with datum {lean}`g`, reduced to $`H^1_{\Gamma}(\Omega)`.* For
+$`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, the problem
+$`B(u, \cdot) = \mathcal{l}` on $`H^1_{\Gamma}(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` has
+exactly one solution $`u` exactly when the problem $`B(w, \cdot) = \mathcal{l} - B(g, \cdot)` has
+exactly one solution $`w \in H^1_{\Gamma}(\Omega)`. -/
 theorem existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_existsUnique
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (g : W1p mu Omega 2) (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
@@ -289,10 +316,12 @@ private theorem isCoercive_bilinearComp :
       (W1pVanishingOn mu Omega 2 Γ).subtypeL) :=
   energyFormH1LVanishingOn_eq_bilinearComp hcoeff ▸ hcoercive
 
-/-- **The solution map of the mixed problem.** For a form coercive on `H¹_Γ(Ω)` it sends a
-Dirichlet datum `g ∈ H¹(Ω)` and a forcing `ℓ ∈ (H¹_Γ(Ω))*` to the unique `u ∈ H¹(Ω)` with
-`u - g ∈ H¹_Γ(Ω)` and `B(u, v) = ℓ v` for every `v ∈ H¹_Γ(Ω)`, and it is linear and bounded in
-the pair `(g, ℓ)`. It is characterized by `TauCeti.PDE.mixedSolutionL_eq_iff`. -/
+/-- *The solution map of the mixed problem.* For a form coercive on $`H^1_{\Gamma}(\Omega)` it sends
+a Dirichlet datum $`g \in H^1(\Omega)` and a forcing $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` to
+the unique $`u \in H^1(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` and
+$`B(u, v) = \mathcal{l} v` for every $`v \in H^1_{\Gamma}(\Omega)`, and it is linear and bounded in
+the pair $`(g, \mathcal{l})`. It is characterized by {forward}`TauCeti.PDE.mixedSolutionL_eq_iff`.
+-/
 def mixedSolutionL :
     (W1p mu Omega 2 × StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) →L[ℝ] W1p mu Omega 2 :=
   (isCoercive_bilinearComp hcoeff hcoercive).solutionWithLifting
@@ -303,7 +332,7 @@ private theorem mixedSolutionL_eq :
   rfl
 
 /-- The solution of the mixed problem satisfies the weak equation against every test function
-in `H¹_Γ(Ω)`. -/
+in $`H^1_{\Gamma}(\Omega)`. -/
 @[simp]
 theorem energyFormH1_mixedSolutionL (g : W1p mu Omega 2)
     (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) (v : W1pVanishingOn mu Omega 2 Γ) :
@@ -311,9 +340,10 @@ theorem energyFormH1_mixedSolutionL (g : W1p mu Omega 2)
   simpa only [mixedSolutionL_eq, energyFormH1L_apply, Submodule.subtypeL_apply] using
     (isCoercive_bilinearComp hcoeff hcoercive).apply_solutionWithLifting g ℓ v
 
-/-- **Characterization of the solution of the mixed problem** by its Dirichlet datum and its weak
-equation: `u` is the solution for `(g, ℓ)` exactly when `u - g ∈ H¹_Γ(Ω)` and `B(u, v) = ℓ v` for
-every `v ∈ H¹_Γ(Ω)`. -/
+/-- *Characterization of the solution of the mixed problem* by its Dirichlet datum and its weak
+equation: {lean}`u` is the solution for $`(g, \mathcal{l})` exactly when
+$`u - g \in H^1_{\Gamma}(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
+$`v \in H^1_{\Gamma}(\Omega)`. -/
 theorem mixedSolutionL_eq_iff {g u : W1p mu Omega 2}
     {ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)} :
     mixedSolutionL hcoeff hcoercive (g, ℓ) = u ↔
@@ -325,21 +355,23 @@ theorem mixedSolutionL_eq_iff {g u : W1p mu Omega 2}
   rw [← hw, Submodule.subtypeL_apply, ← ClosedSubmodule.mem_toSubmodule_iff]
   exact w.property
 
-/-- The solution of the mixed problem has Dirichlet datum `g` on `Γ`: `u - g ∈ H¹_Γ(Ω)`. -/
+/-- The solution of the mixed problem has Dirichlet datum {lean}`g` on {lean}`Γ`:
+$`u - g \in H^1_{\Gamma}(\Omega)`. -/
 theorem mixedSolutionL_sub_mem (g : W1p mu Omega 2)
     (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
     mixedSolutionL hcoeff hcoercive (g, ℓ) - g ∈ w1pVanishingOnSubmodule mu Omega 2 Γ :=
   ((mixedSolutionL_eq_iff hcoeff hcoercive).1 rfl).1
 
 include hcoercive in
-/-- **The mixed problem with a coercive form.** For a divergence-form operator whose energy form
-is bounded and coercive on `H¹_Γ(Ω)`, every Dirichlet datum `g ∈ H¹(Ω)` and every forcing
-`ℓ ∈ (H¹_Γ(Ω))*`, there is exactly one `u ∈ H¹(Ω)` with `u - g ∈ H¹_Γ(Ω)` and
+/-- *The mixed problem with a coercive form.* For a divergence-form operator whose energy form is
+bounded and coercive on $`H^1_{\Gamma}(\Omega)`, every Dirichlet datum $`g \in H^1(\Omega)` and
+every forcing $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, there is exactly one $`u \in H^1(\Omega)`
+with $`u - g \in H^1_{\Gamma}(\Omega)` and
 
-`B(u, v) = ℓ v` for every `v ∈ H¹_Γ(Ω)`.
+$`B(u, v) = \mathcal{l} v` for every $`v \in H^1_{\Gamma}(\Omega)`.
 
-This is the weak form of `L u = ℓ` in `Ω`, `u = g` on `Γ`, with the natural (conormal) boundary
-condition on the rest of the boundary. -/
+This is the weak form of $`L u = \mathcal{l}` in $`\Omega`, $`u = g` on {lean}`Γ`, with the natural
+(conormal) boundary condition on the rest of the boundary. -/
 theorem existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq (g : W1p mu Omega 2)
     (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
     ∃! u : W1p mu Omega 2, u - g ∈ w1pVanishingOnSubmodule mu Omega 2 Γ ∧
@@ -351,17 +383,19 @@ theorem existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq (g :
 
 omit hcoercive in
 include hcoeff in
-/-- **Dirichlet's principle for the mixed problem.** Let the energy form be symmetric on `H¹(Ω)`
-and nonnegative on `H¹_Γ(Ω)`. For a Dirichlet datum `g ∈ H¹(Ω)` and a forcing
-`ℓ ∈ (H¹_Γ(Ω))*`, the energy `J(w) = B(g + w, g + w) / 2 - ℓ w` has a minimum on `H¹_Γ(Ω)` at
-`w₀` exactly when `u = g + w₀` solves the mixed problem: `B(u, v) = ℓ v` for every
-`v ∈ H¹_Γ(Ω)`.
+/-- *Dirichlet's principle for the mixed problem.* Let the energy form be symmetric on
+$`H^1(\Omega)` and nonnegative on $`H^1_{\Gamma}(\Omega)`. For a Dirichlet datum
+$`g \in H^1(\Omega)` and a forcing $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, the energy
+$`J(w) = B(g + w, g + w) / 2 - \mathcal{l} w` has a minimum on $`H^1_{\Gamma}(\Omega)` at {lean}`w₀`
+exactly when $`u = g + w_0` solves the mixed problem: $`B(u, v) = \mathcal{l} v` for every
+$`v \in H^1_{\Gamma}(\Omega)`.
 
-The functions `g + w` run over the affine space `g + H¹_Γ(Ω)` of functions with Dirichlet datum
-`g` on `Γ`, and `J(w) = B(g + w, g + w) / 2 - ℓ ((g + w) - g)`, so this says that the solutions are
-the minimizers of `B(u, u) / 2 - ℓ (u - g)` over `g + H¹_Γ(Ω)`. With no drift and an almost
-everywhere symmetric principal coefficient the symmetry hypothesis is
-`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`. -/
+The functions $`g + w` run over the affine space $`g + H^1_{\Gamma}(\Omega)` of functions with
+Dirichlet datum {lean}`g` on {lean}`Γ`, and
+$`J(w) = B(g + w, g + w) / 2 - \mathcal{l} ((g + w) - g)`, so this says that the solutions are the
+minimizers of $`B(u, u) / 2 - \mathcal{l} (u - g)` over $`g + H^1_{\Gamma}(\Omega)`. With no drift
+and an almost everywhere symmetric principal coefficient the symmetry hypothesis is
+{name}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`. -/
 theorem isMinOn_w1pVanishingOn_iff_forall_energyFormH1_eq
     (hsymm : ∀ v w : W1p mu Omega 2, energyFormH1 a b c v w = energyFormH1 a b c w v)
     (hnonneg : ∀ w : W1pVanishingOn mu Omega 2 Γ,
@@ -379,10 +413,10 @@ theorem isMinOn_w1pVanishingOn_iff_forall_energyFormH1_eq
       (fun w => by simpa only [energyFormH1L_apply, Submodule.subtypeL_apply] using hnonneg w)
       g ℓ w₀
 
-/-- **Dirichlet's principle for a coercive symmetric form.** If the energy form is symmetric on
-`H¹(Ω)` and coercive on `H¹_Γ(Ω)`, then `w₀ ∈ H¹_Γ(Ω)` minimizes the energy
-`J(w) = B(g + w, g + w) / 2 - ℓ w` exactly when `g + w₀` is the solution of the mixed problem for
-`(g, ℓ)`. -/
+/-- *Dirichlet's principle for a coercive symmetric form.* If the energy form is symmetric on
+$`H^1(\Omega)` and coercive on $`H^1_{\Gamma}(\Omega)`, then $`w_0 \in H^1_{\Gamma}(\Omega)`
+minimizes the energy $`J(w) = B(g + w, g + w) / 2 - \mathcal{l} w` exactly when $`g + w_0` is the
+solution of the mixed problem for $`(g, \mathcal{l})`. -/
 theorem isMinOn_iff_mixedSolutionL_eq
     (hsymm : ∀ v w : W1p mu Omega 2, energyFormH1 a b c v w = energyFormH1 a b c w v)
     (g : W1p mu Omega 2) (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ))
@@ -397,11 +431,12 @@ theorem isMinOn_iff_mixedSolutionL_eq
       (fun v w => by simpa only [energyFormH1L_apply] using hsymm v w) g ℓ w₀
 
 include hcoercive in
-/-- **The energy of the mixed problem has exactly one minimizer.** If the energy form is symmetric
-on `H¹(Ω)` and coercive on `H¹_Γ(Ω)`, then for every Dirichlet datum `g ∈ H¹(Ω)` and every forcing
-`ℓ ∈ (H¹_Γ(Ω))*` the energy `J(w) = B(g + w, g + w) / 2 - ℓ w` has exactly one minimizer `w₀` on
-`H¹_Γ(Ω)`, and `g + w₀` is the solution of the mixed problem
-(`TauCeti.PDE.isMinOn_iff_mixedSolutionL_eq`). -/
+/-- *The energy of the mixed problem has exactly one minimizer.* If the energy form is symmetric on
+$`H^1(\Omega)` and coercive on $`H^1_{\Gamma}(\Omega)`, then for every Dirichlet datum
+$`g \in H^1(\Omega)` and every forcing $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the energy
+$`J(w) = B(g + w, g + w) / 2 - \mathcal{l} w` has exactly one minimizer $`w_0` on
+$`H^1_{\Gamma}(\Omega)`, and $`g + w_0` is the solution of the mixed problem
+({name}`TauCeti.PDE.isMinOn_iff_mixedSolutionL_eq`). -/
 theorem existsUnique_w1pVanishingOn_isMinOn_energyFormH1
     (hsymm : ∀ v w : W1p mu Omega 2, energyFormH1 a b c v w = energyFormH1 a b c w v)
     (g : W1p mu Omega 2) (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
@@ -418,9 +453,10 @@ variable (hC : 0 < C)
 
 include hC hlower
 
-/-- **The energy estimate for the mixed problem.** If `C ‖w‖² ≤ B(w, w)` on `H¹_Γ(Ω)` with
-`0 < C`, the solution `u` for `(g, ℓ)` satisfies `‖u - g‖ ≤ (‖ℓ‖ + ‖B‖ ‖g‖) / C`, where `‖B‖` is
-the norm of the energy form as a bounded bilinear form on `H¹(Ω)`. -/
+/-- *The energy estimate for the mixed problem.* If $`C \|w\|^2 \le B(w, w)` on
+$`H^1_{\Gamma}(\Omega)` with $`0 < C`, the solution $`u` for $`(g, \mathcal{l})` satisfies
+$`\|u - g\| \le (\|\mathcal{l}\| + \|B\| \|g\|) / C`, where $`\|B\|` is the norm of the energy form
+as a bounded bilinear form on $`H^1(\Omega)`. -/
 theorem norm_mixedSolutionL_sub_le (g : W1p mu Omega 2)
     (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
     ‖mixedSolutionL hcoeff hcoercive (g, ℓ) - g‖ ≤ (‖ℓ‖ + ‖energyFormH1L hcoeff‖ * ‖g‖) / C := by
@@ -435,8 +471,8 @@ theorem norm_mixedSolutionL_sub_le (g : W1p mu Omega 2)
         gcongr <;> exact Submodule.norm_subtypeL_le _
     _ = (‖ℓ‖ + ‖energyFormH1L hcoeff‖ * ‖g‖) / C := by ring
 
-/-- **The solution of the mixed problem depends boundedly on the data**:
-`‖u‖ ≤ ‖g‖ + (‖ℓ‖ + ‖B‖ ‖g‖) / C` for a coercivity constant `C`. -/
+/-- *The solution of the mixed problem depends boundedly on the data*:
+$`\|u\| \le \|g\| + (\|\mathcal{l}\| + \|B\| \|g\|) / C` for a coercivity constant {lean}`C`. -/
 theorem norm_mixedSolutionL_apply_le (g : W1p mu Omega 2)
     (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
     ‖mixedSolutionL hcoeff hcoercive (g, ℓ)‖ ≤
@@ -452,11 +488,11 @@ namespace IsUniformlyEllipticAE
 
 variable [DecidableEq ι] {lam Lam : ℝ}
 
-/-- **Coercivity on `H¹_Γ(Ω)` from a mass floor, for an inverse-coercive principal coefficient.**
-For a measurable inverse-coercive principal coefficient `a` with lower constant `λ`, a drift
-vanishing almost everywhere on `Ω` and an essentially bounded mass coefficient with `c ≥ δ > 0`
-almost everywhere on `Ω`, the energy form is coercive on `H¹_Γ(Ω)` for every `Γ`, with constant
-`min λ δ`. -/
+/-- *Coercivity on $`H^1_{\Gamma}(\Omega)` from a mass floor, for an inverse-coercive principal
+coefficient.* For a measurable inverse-coercive principal coefficient {lean}`a` with lower constant
+$`\lambda`, a drift vanishing almost everywhere on $`\Omega` and an essentially bounded mass
+coefficient with $`c \ge \delta > 0` almost everywhere on $`\Omega`, the energy form is coercive on
+$`H^1_{\Gamma}(\Omega)` for every {lean}`Γ`, with constant $`\min(\lambda, \delta)`. -/
 theorem isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound {delta : ℝ}
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -468,11 +504,12 @@ theorem isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound {delta : ℝ}
     h.min_mul_norm_sq_le_energyFormH1_self_of_zero_drift ha hcoeff hc hb hc_lower
       (w : W1p mu Omega 2)
 
-/-- **Coercivity on `H¹_Γ(Ω)` from a Poincaré–Friedrichs inequality, for an inverse-coercive
-principal coefficient.** For a measurable inverse-coercive principal coefficient `a` with lower
-constant `λ`, a drift vanishing almost everywhere on `Ω` and an essentially bounded mass
-coefficient `c ≥ 0` almost everywhere on `Ω`, if `‖u‖_{L²} ≤ P ‖∇u‖_{L²}` for every
-`u ∈ H¹_Γ(Ω)`, the energy form is coercive on `H¹_Γ(Ω)` with constant `λ / (P² + 1)`. -/
+/-- *Coercivity on $`H^1_{\Gamma}(\Omega)` from a Poincaré–Friedrichs inequality, for an
+inverse-coercive principal coefficient.* For a measurable inverse-coercive principal coefficient
+{lean}`a` with lower constant $`\lambda`, a drift vanishing almost everywhere on $`\Omega` and an
+essentially bounded mass coefficient $`c \ge 0` almost everywhere on $`\Omega`, if
+$`\|u\|_{L^2} \le P \|\nabla u\|_{L^2}` for every $`u \in H^1_{\Gamma}(\Omega)`, the energy form is
+coercive on $`H^1_{\Gamma}(\Omega)` with constant $`\lambda / (P^2 + 1)`. -/
 theorem isCoercive_energyFormH1LVanishingOn_of_poincare {P : ℝ}
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -491,9 +528,10 @@ namespace UniformlyEllipticOn
 
 variable [DecidableEq ι] {lam Lam gamma : ℝ}
 
-/-- **Coercivity on `H¹_Γ(Ω)` from a mass floor.** For a uniformly elliptic principal
-coefficient with constant `λ`, no drift and a mass coefficient with `0 < δ ≤ c` on `Ω`, the energy
-form is coercive on `H¹_Γ(Ω)` for every `Γ`, with constant `min λ δ`. -/
+/-- *Coercivity on $`H^1_{\Gamma}(\Omega)` from a mass floor.* For a uniformly elliptic principal
+coefficient with constant $`\lambda`, no drift and a mass coefficient with $`0 < \delta \le c` on
+$`\Omega`, the energy form is coercive on $`H^1_{\Gamma}(\Omega)` for every {lean}`Γ`, with constant
+$`\min(\lambda, \delta)`. -/
 theorem isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound {delta : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -509,10 +547,10 @@ theorem isCoercive_energyFormH1LVanishingOn_of_mass_lower_bound {delta : ℝ}
     (memLp_top_of_bound hc gamma (hmem.mono hc_bound)) (hmem.mono hb_zero) hdelta
     (hmem.mono hc_lower) hcoeff
 
-/-- **Coercivity on `H¹_Γ(Ω)` from a Poincaré–Friedrichs inequality.** For a uniformly elliptic
-principal coefficient with constant `λ`, no drift and a bounded mass coefficient `c ≥ 0`, if
-`‖u‖_{L²} ≤ P ‖∇u‖_{L²}` for every `u ∈ H¹_Γ(Ω)`, the energy form is coercive on `H¹_Γ(Ω)` with
-constant `λ / (P² + 1)`. -/
+/-- *Coercivity on $`H^1_{\Gamma}(\Omega)` from a Poincaré–Friedrichs inequality.* For a uniformly
+elliptic principal coefficient with constant $`\lambda`, no drift and a bounded mass coefficient
+$`c \ge 0`, if $`\|u\|_{L^2} \le P \|\nabla u\|_{L^2}` for every $`u \in H^1_{\Gamma}(\Omega)`, the
+energy form is coercive on $`H^1_{\Gamma}(\Omega)` with constant $`\lambda / (P^2 + 1)`. -/
 theorem isCoercive_energyFormH1LVanishingOn_of_poincare {P : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -545,12 +583,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace IsUniformlyEllipticAE
 
-/-- **Coercivity of the mixed problem on a Lipschitz domain.** Let an affine isometry `e` carry
-the connected open set `Ω ⊆ EuclideanSpace ℝ ι` onto a bounded Lipschitz domain `V`, and let `Γ`
-meet the frontier of `Ω` in a set of positive surface measure. For a measurable inverse-coercive
-principal coefficient `a` with lower constant `λ`, a drift vanishing almost everywhere, and an
-essentially bounded mass coefficient `c ≥ 0`, the energy form is coercive on `H¹_Γ(Ω)`, with
-constant `λ / (1 + P²)` for a Poincaré–Friedrichs constant `P` of `(Ω, Γ)`. -/
+/-- *Coercivity of the mixed problem on a Lipschitz domain.* Let an affine isometry {lean}`e` carry
+the connected open set $`\Omega \subseteq` {forward_lean}`EuclideanSpace ℝ ι` onto a bounded
+Lipschitz domain {lean}`V`, and let {lean}`Γ` meet the frontier of $`\Omega` in a set of positive
+surface measure. For a measurable inverse-coercive principal coefficient {lean}`a` with lower
+constant $`\lambda`, a drift vanishing almost everywhere, and an essentially bounded mass
+coefficient $`c \ge 0`, the energy form is coercive on $`H^1_{\Gamma}(\Omega)`, with constant
+$`\lambda / (1 + P^2)` for a Poincaré–Friedrichs constant $`P` of $`(\Omega, \Gamma)`. -/
 theorem isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith
     (h : IsUniformlyEllipticAE volume (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -570,14 +609,16 @@ theorem isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith
       (p := 2) ENNReal.ofNat_ne_top hV hVb e hVΩ hconn hΓ
   exact h.isCoercive_energyFormH1LVanishingOn_of_poincare ha hc hb hc_nonneg hP hcoeff
 
-/-- **The mixed problem on a Lipschitz domain.** Let an affine isometry `e` carry the connected
-open set `Ω ⊆ EuclideanSpace ℝ ι` onto a bounded Lipschitz domain `V`, and let `Γ` meet the
-frontier of `Ω` in a set of positive surface measure. For a measurable inverse-coercive principal
-coefficient `a`, a drift vanishing almost everywhere and an essentially bounded mass coefficient
-`c ≥ 0`, every Dirichlet datum `g ∈ H¹(Ω)` and every forcing `ℓ ∈ (H¹_Γ(Ω))*`, there is exactly
-one `u ∈ H¹(Ω)` with `u - g ∈ H¹_Γ(Ω)` and
+/-- *The mixed problem on a Lipschitz domain.* Let an affine isometry {lean}`e` carry the connected
+open set $`\Omega \subseteq` {forward_lean}`EuclideanSpace ℝ ι` onto a bounded Lipschitz domain
+{lean}`V`, and let {lean}`Γ` meet the frontier of $`\Omega` in a set of positive surface measure.
+For a measurable inverse-coercive principal coefficient {lean}`a`, a drift vanishing almost
+everywhere and an essentially bounded mass coefficient $`c \ge 0`, every Dirichlet datum
+$`g \in H^1(\Omega)` and every forcing $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, there is exactly
+one $`u \in H^1(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` and
 
-`∫_Ω ⟨a ∇u, ∇v⟩ + c u v = ℓ v` for every `v ∈ H¹_Γ(Ω)`. -/
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle + c u v = \mathcal{l} v` for every
+$`v \in H^1_{\Gamma}(\Omega)`. -/
 theorem existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomainWith
     (h : IsUniformlyEllipticAE volume (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -598,17 +639,18 @@ theorem existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_i
     (h.isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomainWith ha hc hb hc_nonneg hcoeff hV
       hVb e hVΩ hconn hΓ) g ℓ
 
-/-- **Dirichlet's principle for the mixed problem on a Lipschitz domain.** Let an affine isometry
-`e` carry the connected open set `Ω ⊆ EuclideanSpace ℝ ι` onto a bounded Lipschitz domain `V`, and
-let `Γ` meet the frontier of `Ω` in a set of positive surface measure. For a measurable
-inverse-coercive principal coefficient `a`, symmetric almost everywhere, a drift vanishing almost
-everywhere and an essentially bounded mass coefficient `c ≥ 0`, every Dirichlet datum
-`g ∈ H¹(Ω)` and every forcing `ℓ ∈ (H¹_Γ(Ω))*`, the energy
+/-- *Dirichlet's principle for the mixed problem on a Lipschitz domain.* Let an affine isometry
+{lean}`e` carry the connected open set $`\Omega \subseteq` {forward_lean}`EuclideanSpace ℝ ι` onto a
+bounded Lipschitz domain {lean}`V`, and let {lean}`Γ` meet the frontier of $`\Omega` in a set of
+positive surface measure. For a measurable inverse-coercive principal coefficient {lean}`a`,
+symmetric almost everywhere, a drift vanishing almost everywhere and an essentially bounded mass
+coefficient $`c \ge 0`, every Dirichlet datum $`g \in H^1(\Omega)` and every forcing
+$`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, the energy
 
-`J(w) = (∫_Ω ⟨a ∇(g + w), ∇(g + w)⟩ + c (g + w)²) / 2 - ℓ w`
+$`J(w) = (\int_{\Omega} \langle a \nabla(g + w), \nabla(g + w)\rangle + c (g + w)^2) / 2 - \mathcal{l} w`
 
-has exactly one minimizer `w₀` on `H¹_Γ(Ω)`, and `g + w₀` is the solution of the mixed problem
-(`TauCeti.PDE.isMinOn_iff_mixedSolutionL_eq`). -/
+has exactly one minimizer $`w_0` on $`H^1_{\Gamma}(\Omega)`, and $`g + w_0` is the solution of the
+mixed problem ({name}`TauCeti.PDE.isMinOn_iff_mixedSolutionL_eq`). -/
 theorem existsUnique_w1pVanishingOn_isMinOn_energyFormH1_of_isLipschitzDomainWith
     (h : IsUniformlyEllipticAE volume (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -650,12 +692,14 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Omega : Opens (EuclideanSpa
 
 namespace IsUniformlyEllipticAE
 
-/-- **Coercivity of the mixed problem on a connected Lipschitz domain.** Let `Ω` be a bounded
-connected Lipschitz domain of `EuclideanSpace ℝ ι`, and let `Γ` meet the frontier of `Ω` in a set
-of positive `μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1]`-measure. For a measurable inverse-coercive
-principal coefficient `a` with lower constant `λ`, a drift vanishing almost everywhere, and an
-essentially bounded mass coefficient `c ≥ 0`, the energy form is coercive on `H¹_Γ(Ω)`, with
-constant `λ / (1 + P²)` for a Poincaré–Friedrichs constant `P` of `(Ω, Γ)`. -/
+/-- *Coercivity of the mixed problem on a connected Lipschitz domain.* Let $`\Omega` be a bounded
+connected Lipschitz domain of {lean}`EuclideanSpace ℝ ι`, and let {lean}`Γ` meet the frontier of
+$`\Omega` in a set of positive
+{lean}`(μHE[Module.finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι))`-measure.
+For a measurable inverse-coercive principal coefficient {lean}`a` with lower constant $`\lambda`, a
+drift vanishing almost everywhere, and an essentially bounded mass coefficient $`c \ge 0`, the
+energy form is coercive on $`H^1_{\Gamma}(\Omega)`, with constant $`\lambda / (1 + P^2)` for a
+Poincaré–Friedrichs constant $`P` of $`(\Omega, \Gamma)`. -/
 theorem isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomain
     (hA : IsUniformlyEllipticAE volume (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -673,14 +717,17 @@ theorem isCoercive_energyFormH1LVanishingOn_of_isLipschitzDomain
       (p := 2) ENNReal.ofNat_ne_top hΩ hb hconn hΓ
   exact hA.isCoercive_energyFormH1LVanishingOn_of_poincare ha hc hb0 hc_nonneg hP hcoeff
 
-/-- **The mixed problem on a connected Lipschitz domain.** Let `Ω` be a bounded connected
-Lipschitz domain of `EuclideanSpace ℝ ι`, and let `Γ` meet the frontier of `Ω` in a set of positive
-`μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1]`-measure. For a measurable inverse-coercive principal
-coefficient `a`, a drift vanishing almost everywhere and an essentially bounded mass coefficient
-`c ≥ 0`, every Dirichlet datum `g ∈ H¹(Ω)` and every forcing `ℓ ∈ (H¹_Γ(Ω))*`, there is exactly
-one `u ∈ H¹(Ω)` with `u - g ∈ H¹_Γ(Ω)` and
+/-- *The mixed problem on a connected Lipschitz domain.* Let $`\Omega` be a bounded connected
+Lipschitz domain of {lean}`EuclideanSpace ℝ ι`, and let {lean}`Γ` meet the frontier of $`\Omega` in
+a set of positive
+{lean}`(μHE[Module.finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι))`-measure.
+For a measurable inverse-coercive principal coefficient {lean}`a`, a drift vanishing almost
+everywhere and an essentially bounded mass coefficient $`c \ge 0`, every Dirichlet datum
+$`g \in H^1(\Omega)` and every forcing $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, there is exactly
+one $`u \in H^1(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` and
 
-`∫_Ω ⟨a ∇u, ∇v⟩ + c u v = ℓ v` for every `v ∈ H¹_Γ(Ω)`. -/
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle + c u v = \mathcal{l} v` for every
+$`v \in H^1_{\Gamma}(\Omega)`. -/
 theorem existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomain
     (hA : IsUniformlyEllipticAE volume (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -716,16 +763,17 @@ variable {ι : Type*} [Fintype ι] [Nonempty ι] {mu : Measure (EuclideanSpace �
 attribute [local instance] instSeminormedAddCommGroupW1p instNormedSpaceW1p
   W1pVanishingOn.instNormedAddCommGroup W1pVanishingOn.instInnerProductSpace
 
-/-- **The forcing of the mixed problem with interior and conormal data.** On a bounded Lipschitz
-domain `Ω ⊆ EuclideanSpace ℝ ι`, with `σ = μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1]` the
-codimension-one Hausdorff (surface) measure on its frontier and `T` the trace
-(`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`), an interior datum `f ∈ L²(Ω)` and a conormal
-datum `h ∈ L²(∂Ω \ Γ, σ)` give the bounded functional
+/-- *The forcing of the mixed problem with interior and conormal data.* On a bounded Lipschitz
+domain $`\Omega \subseteq` {forward_lean}`EuclideanSpace ℝ ι`, with $`\sigma =`
+{forward_lean}`(μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι))` the
+codimension-one Hausdorff (surface) measure on its frontier and $`T` the trace
+({name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`), an interior datum $`f \in L^2(\Omega)` and a
+conormal datum $`h \in L^2(\partial\Omega \setminus \Gamma, \sigma)` give the bounded functional
 
-`v ↦ ∫_Ω f v + ∫_{∂Ω \ Γ} h · T v dσ`
+$`v \mapsto \int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v \, d\sigma`
 
-on `H¹_Γ(Ω)`, characterized by `TauCeti.PDE.mixedForcingL_apply` and bounded by
-`TauCeti.PDE.norm_mixedForcingL_le`. -/
+on $`H^1_{\Gamma}(\Omega)`, characterized by {forward}`TauCeti.PDE.mixedForcingL_apply` and bounded
+by {forward}`TauCeti.PDE.norm_mixedForcingL_le`. -/
 def mixedForcingL (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (f : Lp ℝ 2 (mu.restrict Omega))
     (h : Lp ℝ 2 ((μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι)).restrict
@@ -736,7 +784,8 @@ def mixedForcingL (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain
       ((W1p.frontierTraceOfIsLipschitzDomain (mu := mu) (p := 2) ENNReal.ofNat_ne_top hΩ hb).comp
         (W1pVanishingOn mu Omega 2 Γ).subtypeL))
 
-/-- The forcing of the mixed problem evaluates to `∫_Ω f v + ∫_{∂Ω \ Γ} h · T v dσ`. -/
+/-- The forcing of the mixed problem evaluates to
+$`\int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v \, d\sigma`. -/
 @[simp]
 theorem mixedForcingL_apply (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
@@ -757,8 +806,9 @@ theorem mixedForcingL_apply (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipsc
       (v : W1p mu Omega 2))] with y hy
   rw [hy]
 
-/-- **The forcing of the mixed problem is bounded by its data**:
-`‖v ↦ ∫_Ω f v + ∫_{∂Ω \ Γ} h · T v‖ ≤ ‖f‖ + ‖T‖ ‖h‖`, for `T` the trace on `H¹(Ω)`. -/
+/-- *The forcing of the mixed problem is bounded by its data*:
+$`\|v \mapsto \int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v\| \le \|f\| + \|T\| \|h\|`,
+for $`T` the trace on $`H^1(\Omega)`. -/
 theorem norm_mixedForcingL_le (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (f : Lp ℝ 2 (mu.restrict Omega))
@@ -791,17 +841,20 @@ variable (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.re
   (hcoercive : IsCoercive (energyFormH1LVanishingOn hcoeff Γ))
 
 include hcoercive in
-/-- **The mixed problem with interior and conormal data.** Let `Ω ⊆ EuclideanSpace ℝ ι` be a
-bounded Lipschitz domain, `σ = μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1]` the codimension-one
-Hausdorff (surface) measure on its frontier and `T` the trace. For a
-divergence-form operator whose energy form `B` is bounded and coercive on `H¹_Γ(Ω)`, every
-Dirichlet datum `g ∈ H¹(Ω)`, interior datum `f ∈ L²(Ω)` and conormal datum `h ∈ L²(∂Ω \ Γ, σ)`,
-there is exactly one `u ∈ H¹(Ω)` with `u - g ∈ H¹_Γ(Ω)` and
+/-- *The mixed problem with interior and conormal data.* Let $`\Omega \subseteq`
+{forward_lean}`EuclideanSpace ℝ ι` be a bounded Lipschitz domain, $`\sigma =`
+{forward_lean}`(μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι))` the
+codimension-one Hausdorff (surface) measure on its frontier and $`T` the trace. For a
+divergence-form operator whose energy form $`B` is bounded and coercive on $`H^1_{\Gamma}(\Omega)`,
+every Dirichlet datum $`g \in H^1(\Omega)`, interior datum $`f \in L^2(\Omega)` and conormal datum
+$`h \in L^2(\partial\Omega \setminus \Gamma, \sigma)`, there is exactly one $`u \in H^1(\Omega)`
+with $`u - g \in H^1_{\Gamma}(\Omega)` and
 
-`B(u, v) = ∫_Ω f v + ∫_{∂Ω \ Γ} h · T v dσ` for every `v ∈ H¹_Γ(Ω)`.
+$`B(u, v) = \int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v \, d\sigma` for
+every $`v \in H^1_{\Gamma}(\Omega)`.
 
-This is the weak form of `L u = f` in `Ω`, `u = g` on `Γ` and conormal derivative `h` on the rest of
-the boundary. -/
+This is the weak form of $`L u = f` in $`\Omega`, $`u = g` on {lean}`Γ` and conormal derivative
+{lean}`h` on the rest of the boundary. -/
 theorem
     existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_setIntegral_add_setIntegral
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
@@ -819,10 +872,11 @@ theorem
     existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq hcoeff hcoercive g
       (mixedForcingL hΩ hb f h)
 
-/-- **The energy estimate for the mixed problem with interior and conormal data.** If
-`C ‖w‖² ≤ B(w, w)` on `H¹_Γ(Ω)` with `0 < C`, the solution `u` for the data `(g, f, h)` satisfies
-`‖u - g‖ ≤ (‖f‖ + ‖T‖ ‖h‖ + ‖B‖ ‖g‖) / C`, where `T` is the trace on `H¹(Ω)` and `‖B‖` the norm of
-the energy form as a bounded bilinear form on `H¹(Ω)`. -/
+/-- *The energy estimate for the mixed problem with interior and conormal data.* If
+$`C \|w\|^2 \le B(w, w)` on $`H^1_{\Gamma}(\Omega)` with $`0 < C`, the solution $`u` for the data
+$`(g, f, h)` satisfies $`\|u - g\| \le (\|f\| + \|T\| \|h\| + \|B\| \|g\|) / C`, where $`T` is the
+trace on $`H^1(\Omega)` and $`\|B\|` the norm of the energy form as a bounded bilinear form on
+$`H^1(\Omega)`. -/
 theorem norm_mixedSolutionL_mixedForcingL_sub_le {C : ℝ} (hC : 0 < C)
     (hlower : ∀ w : W1pVanishingOn mu Omega 2 Γ,
       C * ‖w‖ ^ 2 ≤ energyFormH1 a b c (w : W1p mu Omega 2) (w : W1p mu Omega 2))
@@ -842,16 +896,19 @@ namespace IsUniformlyEllipticAE
 
 variable [DecidableEq ι] {lam Lam : ℝ}
 
-/-- **The mixed problem with interior and conormal data on a connected Lipschitz domain.** Let `Ω`
-be a bounded connected Lipschitz domain of `EuclideanSpace ℝ ι`, let
-`σ = μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1]` be codimension-one Hausdorff (surface) measure and
-`T` the trace, and let `Γ` meet the frontier of `Ω` in a set of positive `σ`-measure. For a
-measurable inverse-coercive principal coefficient `a`, a drift vanishing almost everywhere and an
-essentially bounded mass coefficient `c ≥ 0`, every Dirichlet datum `g ∈ H¹(Ω)`, interior datum
-`f ∈ L²(Ω)` and conormal datum `h ∈ L²(∂Ω \ Γ, σ)`, there is exactly one `u ∈ H¹(Ω)` with
-`u - g ∈ H¹_Γ(Ω)` and
+/-- *The mixed problem with interior and conormal data on a connected Lipschitz domain.* Let
+$`\Omega` be a bounded connected Lipschitz domain of {lean}`EuclideanSpace ℝ ι`, let $`\sigma =`
+{forward_lean}`(μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι))` be
+codimension-one Hausdorff (surface) measure and $`T` the trace, and let {lean}`Γ` meet the frontier
+of $`\Omega` in a set of positive $`\sigma`-measure. For a measurable inverse-coercive principal
+coefficient {lean}`a`, a drift vanishing almost everywhere and an essentially bounded mass
+coefficient $`c \ge 0`, every Dirichlet datum $`g \in H^1(\Omega)`, interior datum
+$`f \in L^2(\Omega)` and conormal datum $`h \in L^2(\partial\Omega \setminus \Gamma, \sigma)`, there
+is exactly one $`u \in H^1(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` and
 
-`∫_Ω ⟨a ∇u, ∇v⟩ + c u v = ∫_Ω f v + ∫_{∂Ω \ Γ} h · T v dσ` for every `v ∈ H¹_Γ(Ω)`. -/
+$`\int_\Omega \langle a \nabla u, \nabla v \rangle + c u v = \int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v \, d\sigma`
+for every $`v \in H^1_{\Gamma}(\Omega)`.
+-/
 theorem
     existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_setIntegral_add_setIntegral
     (hA : IsUniformlyEllipticAE volume (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -877,19 +934,23 @@ theorem
     hA.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomain
       ha hc hb0 hc_nonneg hcoeff hΩ hb hconn hΓ g (mixedForcingL hΩ hb f h)
 
-/-- **The mixed problem with a Dirichlet condition on the trace.** Let `Ω` be a bounded connected
-open subset of `EuclideanSpace ℝ ι`, let `σ = μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1]` be
-codimension-one Hausdorff (surface) measure and `T` the trace, and let `Γ` be an admissible boundary
-part of `Ω` (`Set.IsAdmissibleBoundaryPart`), so that `Ω` is a Lipschitz domain, of positive
-`σ`-measure. For a measurable inverse-coercive principal coefficient `a`, a drift vanishing almost
-everywhere and an essentially bounded mass coefficient `c ≥ 0`, every Dirichlet datum
-`g ∈ H¹(Ω)`, interior datum `f ∈ L²(Ω)` and conormal datum `h ∈ L²(∂Ω \ Γ, σ)`, there is exactly
-one `u ∈ H¹(Ω)` with `T u = T g` `σ`-almost everywhere on `Γ` and
+/-- *The mixed problem with a Dirichlet condition on the trace.* Let $`\Omega` be a bounded
+connected open subset of {lean}`EuclideanSpace ℝ ι`, let $`\sigma =`
+{forward_lean}`(μHE[finrank ℝ (EuclideanSpace ℝ ι) - 1] : Measure (EuclideanSpace ℝ ι))` be
+codimension-one Hausdorff (surface) measure and $`T` the trace, and let {lean}`Γ` be an admissible
+boundary part of $`\Omega` ({name}`Set.IsAdmissibleBoundaryPart`), so that $`\Omega` is a Lipschitz
+domain, of positive $`\sigma`-measure. For a measurable inverse-coercive principal coefficient
+{lean}`a`, a drift vanishing almost everywhere and an essentially bounded mass coefficient
+$`c \ge 0`, every Dirichlet datum $`g \in H^1(\Omega)`, interior datum $`f \in L^2(\Omega)` and
+conormal datum $`h \in L^2(\partial\Omega \setminus \Gamma, \sigma)`, there is exactly one
+$`u \in H^1(\Omega)` with $`T u = T g` $`\sigma`-almost everywhere on {lean}`Γ` and
 
-`∫_Ω ⟨a ∇u, ∇v⟩ + c u v = ∫_Ω f v + ∫_{∂Ω \ Γ} h · T v dσ` for every `v ∈ H¹_Γ(Ω)`.
+$`\int_\Omega \langle a \nabla u, \nabla v \rangle + c u v = \int_\Omega f v + \int_{\partial\Omega \setminus \Gamma} h \cdot T v \, d\sigma`
+for every $`v \in H^1_{\Gamma}(\Omega)`.
 
-By the trace characterization of `H¹_Γ(Ω)` for admissible `Γ`, the Dirichlet condition on the
-trace is the condition `u - g ∈ H¹_Γ(Ω)` of the weak formulation. -/
+By the trace characterization of $`H^1_{\Gamma}(\Omega)` for admissible {lean}`Γ`, the Dirichlet
+condition on the trace is the condition $`u - g \in H^1_{\Gamma}(\Omega)` of the weak formulation.
+-/
 theorem existsUnique_frontierTraceOfIsLipschitzDomain_ae_eq_forall_energyFormH1_eq
     {E'' : Type*} [NormedAddCommGroup E''] [InnerProductSpace ℝ E''] [MeasurableSpace E'']
     [BorelSpace E'']

@@ -10,51 +10,56 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Const
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.DuhamelPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat equation in the parabolic Hölder spaces of every order
 
-For every order `k` and `0 < α < 1`, the map `u ↦ (∂ₜu - Δu, u(·, 0))` is a bounded linear
-isomorphism
+For every order $`k` and $`0 < \alpha < 1`, the map
+$`u \mapsto (\partial_t u - \Delta u, u(\cdot, 0))` is a bounded linear isomorphism
 
-`C_{par,b}^{(k+2)+α}(ℝⁿ × [0, T]) ≃ C_{par,b}^{k+α}(ℝⁿ × [0, T]) × C_b^{k+2,α}(ℝⁿ)`
+$`C_{par,b}^{(k+2)+\alpha}(\mathbb{R}^n \times [0, T]) \simeq C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T]) \times C_b^{k+2,\alpha}(\mathbb{R}^n)`
 
-(`TauCeti.ParabolicCkHolderSpace.heatInitialDataCLE`), whose inverse is the Duhamel potential of
-the forcing plus the Cauchy potential of the initial datum. It is the order-`k` form of the
-isomorphism `TauCeti.heatInitialDataCLE` on `C_b^{2+α,1+α/2}`, and the starting point of the
-method of continuity for parabolic equations with coefficients in `C_{par,b}^{k+α}`, whose
-initial-data operators `TauCeti.ParabolicCkHolderSpace.initialDataL` contain the heat data
-operator as the one with coefficients `(const tr, 0, 0)`.
+({forward}`TauCeti.ParabolicCkHolderSpace.heatInitialDataCLE`), whose inverse is the Duhamel
+potential of the forcing plus the Cauchy potential of the initial datum. It is the order-$`k` form
+of the isomorphism {name}`TauCeti.heatInitialDataCLE` on $`C_b^{2+\alpha,1+\alpha/2}`, and the
+starting point of the method of continuity for parabolic equations with coefficients in
+$`C_{par,b}^{k+\alpha}`, whose initial-data operators
+{name}`TauCeti.ParabolicCkHolderSpace.initialDataL` contain the heat data operator as the one with
+coefficients $`(\operatorname{const} \operatorname{tr}, 0, 0)`.
 
 Existence holds on every finite-dimensional real inner product space with Banach-valued data:
 the potentials solve the heat equation at every order
-(`TauCeti.ParabolicCkHolderSpace.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`,
-`TauCeti.ParabolicCkHolderSpace.timeDerivL_heatCauchyPotentialL_eq_laplacian`). Uniqueness is
-proved for scalar functions on Euclidean space by reading a solution of order `k + 2` at order two,
-where the whole-space comparison principle applies (`TauCeti.heatInitialDataL_injective`). No
+({name}`TauCeti.ParabolicCkHolderSpace.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`,
+{name}`TauCeti.ParabolicCkHolderSpace.timeDerivL_heatCauchyPotentialL_eq_laplacian`). Uniqueness is
+proved for scalar functions on Euclidean space by reading a solution of order $`k + 2` at order two,
+where the whole-space comparison principle applies ({name}`TauCeti.heatInitialDataL_injective`). No
 condition at spatial infinity is imposed beyond the bounded Hölder norm, and the time derivatives
 are one-sided at the endpoints of the slab.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.heatInitialDataL`: the data operator `u ↦ (∂ₜu - Δu, u(·, 0))`.
-* `TauCeti.ParabolicCkHolderSpace.heatSolutionL`: the solution operator, the sum of the Duhamel
-  and Cauchy potentials.
-* `TauCeti.ParabolicCkHolderSpace.heatInitialDataL_heatSolutionL`: existence.
-* `ParabolicCkHolderSpace.heatInitialDataL_equivParabolicC2HolderSpace_inclusionOfLEL_fst_apply`:
-  the forcing of the order-`k` data operator is that of `TauCeti.heatInitialDataL`, on the
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatInitialDataL`: the data operator
+  $`u \mapsto (\partial_t u - \Delta u, u(\cdot, 0))`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatSolutionL`: the solution operator, the sum of the
+  Duhamel and Cauchy potentials.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatInitialDataL_heatSolutionL`: existence.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.heatInitialDataL_equivParabolicC2HolderSpace_inclusionOfLEL_fst_apply)}`ParabolicCkHolderSpace.heatInitialDataL_equivParabolicC2HolderSpace_inclusionOfLEL_fst_apply`:
+  the forcing of the order-$`k` data operator is that of {name}`TauCeti.heatInitialDataL`, on the
   order-two map with the same values.
-* `TauCeti.ParabolicCkHolderSpace.heatInitialDataL_injective`: uniqueness.
-* `TauCeti.ParabolicCkHolderSpace.heatInitialDataCLE`,
-  `TauCeti.ParabolicCkHolderSpace.isInvertible_heatInitialDataL` and
-  `TauCeti.ParabolicCkHolderSpace.inverse_heatInitialDataL`: the isomorphism, whose inverse is the
-  solution operator.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatInitialDataL_injective`: uniqueness.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatInitialDataCLE`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.isInvertible_heatInitialDataL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.inverse_heatInitialDataL`: the isomorphism, whose inverse
+  is the solution operator.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (the heat equation in parabolic Hölder spaces).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -83,10 +88,11 @@ variable {k : ℕ} {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E
   {α T : ℝ≥0} {hT : (0 : ℝ) < T}
 
 variable (k) in
-/-- **The heat equation as a data operator** of order `k`: the map `u ↦ (∂ₜu - Δu, u(·, 0))` from
-`C_{par,b}^{(k+2)+α}` to `C_{par,b}^{k+α} × C_b^{k+2,α}` on the slab `E × [0, T]`. It is the
-initial-data operator of the parabolic operator with the constant trace functional on Hessians
-as second-order coefficient and no lower-order terms. -/
+/-- *The heat equation as a data operator* of order {lean}`k`: the map
+$`u \mapsto (\partial_t u - \Delta u, u(\cdot, 0))` from $`C_{par,b}^{(k+2)+\alpha}` to
+$`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}` on the slab $`E \times [0, T]`. It is the
+initial-data operator of the parabolic operator with the constant trace functional on Hessians as
+second-order coefficient and no lower-order terms. -/
 def heatInitialDataL (hα : α ≤ 1) (hT : (0 : ℝ) < T) :
     ParabolicCkHolderSpace (k + 2) α E F hT →L[ℝ]
       ParabolicCkHolderSpace k α E F hT × CkHolderSpace (k + 2) α E F :=
@@ -96,7 +102,8 @@ theorem heatInitialDataL_eq_initialDataL (hα : α ≤ 1) :
     heatInitialDataL k (E := E) (F := F) hα hT =
       initialDataL hα (const (traceL (E := E) (F := F))) 0 0 := (rfl)
 
-/-- The first component is `∂ₜu - Δu`, with the one-sided time derivatives at the endpoints. -/
+/-- The first component is $`\partial_t u - \Delta u`, with the one-sided time derivatives at the
+endpoints. -/
 @[simp]
 theorem heatInitialDataL_fst_apply (hα : α ≤ 1) (u : ParabolicCkHolderSpace (k + 2) α E F hT)
     (p : slab (E := E) 0 T) :
@@ -124,8 +131,8 @@ variable {k : ℕ} {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E
   {α T : ℝ≥0} {hT : (0 : ℝ) < T}
 
 variable (k) in
-/-- The solution operator of the heat equation of order `k`, for forcing and initial datum in that
-order: the Duhamel potential of the forcing plus the Cauchy potential of the initial datum. -/
+/-- The solution operator of the heat equation of order {lean}`k`, for forcing and initial datum in
+that order: the Duhamel potential of the forcing plus the Cauchy potential of the initial datum. -/
 def heatSolutionL (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T) :
     (ParabolicCkHolderSpace k α E F hT × CkHolderSpace (k + 2) α E F) →L[ℝ]
       ParabolicCkHolderSpace (k + 2) α E F hT :=
@@ -138,7 +145,7 @@ theorem heatSolutionL_apply (hα₀ : 0 < α) (hα₁ : α < 1)
       heatDuhamelPotentialL hα₀ hα₁ hT f + heatCauchyPotentialL hα₁.le hT le_rfl g := by
   simp [heatSolutionL]
 
-/-- **Existence.** The constructed solution attains both the forcing and the initial datum, on the
+/-- *Existence.* The constructed solution attains both the forcing and the initial datum, on the
 closed slab. -/
 @[simp]
 theorem heatInitialDataL_heatSolutionL (hα₀ : 0 < α) (hα₁ : α < 1)
@@ -173,16 +180,16 @@ section Euclidean
 
 variable {k : ℕ} {α T : ℝ≥0} {hT : (0 : ℝ) < T} {ι : Type*} [Fintype ι]
 
-/-- The order-two map with the same values as a map of order `k + 2`. -/
+/-- The order-two map with the same values as a map of order $`k + 2`. -/
 private theorem equivParabolicC2HolderSpace_inclusionOfLEL_apply {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (hα : α ≤ 1) (u : ParabolicCkHolderSpace (k + 2) α E F hT) (q : slab (E := E) 0 T) :
     equivParabolicC2HolderSpace (inclusionOfLEL hα (Nat.le_add_left 2 k) u) q = u q := by
   rw [equivParabolicC2HolderSpace_apply, inclusionOfLEL_apply]
 
-/-- **Agreement with order two.** The forcing `∂ₜu - Δu` computed by the order-two data operator
-`TauCeti.heatInitialDataL`, on the order-two map with the same values as `u`, is the forcing
-computed by the order-`k` data operator. -/
+/-- *Agreement with order two.* The forcing $`\partial_t u - \Delta u` computed by the order-two
+data operator {name}`TauCeti.heatInitialDataL`, on the order-two map with the same values as
+{lean}`u`, is the forcing computed by the order-{lean}`k` data operator. -/
 theorem heatInitialDataL_equivParabolicC2HolderSpace_inclusionOfLEL_fst_apply {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F]
     [NormedSpace ℝ F]
@@ -196,7 +203,7 @@ theorem heatInitialDataL_equivParabolicC2HolderSpace_inclusionOfLEL_fst_apply {E
   simp only [ParabolicC2HolderSpace.timeExtension_def,
     equivParabolicC2HolderSpace_inclusionOfLEL_apply]
 
-/-- **Uniqueness for the heat equation** in the bounded Hölder class of order `k + 2`: a solution is
+/-- *Uniqueness for the heat equation* in the bounded Hölder class of order $`k + 2`: a solution is
 determined by its forcing and its initial trace. -/
 theorem heatInitialDataL_injective (hα : α ≤ 1) :
     Function.Injective (heatInitialDataL k (E := EuclideanSpace ℝ ι) (F := ℝ) hα hT) := by
@@ -227,10 +234,11 @@ theorem heatSolutionL_comp_heatInitialDataL (hα₀ : 0 < α) (hα₁ : α < 1) 
       (heatInitialDataL k hα₁.le hT) = ContinuousLinearMap.id ℝ _ :=
   ContinuousLinearMap.ext (heatSolutionL_heatInitialDataL hα₀ hα₁)
 
-/-- **The heat equation's initial-data isomorphism** of order `k`: for `0 < α < 1`,
-`u ↦ (∂ₜu - Δu, u(·, 0))` is an isomorphism from `C_{par,b}^{(k+2)+α}` onto
-`C_{par,b}^{k+α} × C_b^{k+2,α}` on the slab `ℝⁿ × [0, T]`. Its inverse is the Duhamel potential
-of the forcing plus the Cauchy potential of the initial datum. -/
+/-- *The heat equation's initial-data isomorphism* of order {lean}`k`: for $`0 < \alpha < 1`,
+$`u \mapsto (\partial_t u - \Delta u, u(\cdot, 0))` is an isomorphism from
+$`C_{par,b}^{(k+2)+\alpha}` onto $`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}` on the slab
+$`\mathbb{R}^n \times [0, T]`. Its inverse is the Duhamel potential of the forcing plus the Cauchy
+potential of the initial datum. -/
 def heatInitialDataCLE (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T) :
     ParabolicCkHolderSpace (k + 2) α (EuclideanSpace ℝ ι) ℝ hT ≃L[ℝ]
       ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
@@ -259,7 +267,7 @@ theorem heatInitialDataCLE_symm_apply (hα₀ : 0 < α) (hα₁ : α < 1)
   rw [ContinuousLinearEquiv.symm_ofContinuousLinearMap,
     ContinuousLinearEquiv.coe_ofContinuousLinearMap]
 
-/-- The heat data operator of order `k` is invertible for `0 < α < 1`. -/
+/-- The heat data operator of order {lean}`k` is invertible for $`0 < \alpha < 1`. -/
 @[simp]
 theorem isInvertible_heatInitialDataL (hα₀ : 0 < α) (hα₁ : α < 1) :
     (heatInitialDataL k (E := EuclideanSpace ℝ ι) (F := ℝ) hα₁.le hT).IsInvertible :=

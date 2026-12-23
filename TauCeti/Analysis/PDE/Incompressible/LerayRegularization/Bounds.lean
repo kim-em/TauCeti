@@ -8,57 +8,65 @@ module
 public import TauCeti.Analysis.PDE.Incompressible.LerayRegularization.Solution
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on Leray's regularized solutions that are uniform in the kernel
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, let
-`ν > 0`, and let `u` be a weak solution of Leray's regularized Navier–Stokes equations
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, let
+$`\nu > 0`, and let $`u` be a weak solution of Leray's regularized Navier–Stokes equations
 
-`∂ₜu + ℙ ((ρ ⋆ u) · ∇) u = ν Δu + ℙf`, `div u = 0`, `u(a) = u₀`
+$`\partial_t u + \mathbb{P}((\rho \star u) \cdot \nabla) u = \nu \Delta u + \mathbb{P} f`,
+$`\operatorname{div}(u) = 0`, $`u(a) = u_0`
 
-on `(a, b) × E` (`TauCeti.IsLerayRegularizedSolution`), for a scalar kernel `ρ`, a force
-`f ∈ L²(a, b; L²(E; E))` and `u₀ ∈ L²_σ(E)`. Leray obtains weak solutions of the Navier–Stokes
-equations as limits of such solutions as `ρ` runs through a mollifying sequence. The compactness
-argument needs bounds on `u` and on its time derivative that do not depend on the kernel. This file
-proves them, with
+on $`(a, b) \times E` ({name}`TauCeti.IsLerayRegularizedSolution`), for a scalar kernel $`\rho`, a
+force $`f \in L^2(a, b; L^2(E; E))` and $`u_0 \in L^2_{\sigma}(E)`. Leray obtains weak solutions of
+the Navier–Stokes equations as limits of such solutions as $`\rho` runs through a mollifying
+sequence. The compactness argument needs bounds on $`u` and on its time derivative that do not
+depend on the kernel. This file proves them, with
 
-`M = ‖u₀‖₂ + ∫ₐᵇ ‖f‖₂`.
+$`M = \|u_0\|_2 + \int_a^b \|f\|_2`.
 
 * The energy class: the convective term drops out of the energy equality, so
-  `‖u(t)‖₂² + 2ν ∫ₐᵗ ‖∇u‖₂² ≤ (‖u₀‖₂ + ∫ₐᵗ ‖f‖₂)²` for every `t ∈ [a, b]`. Hence
-  `‖u‖_{L^∞(L²)} ≤ M`, `‖∇u‖_{L²(L²)} ≤ M / √(2ν)` and
-  `‖u‖_{L²(H¹_σ)} ≤ M √(b - a + 1 / (2ν))`, none of which depends on `ρ`.
-* The time derivative: in dimension `d ∈ {2, 3, 4}` and for Lebesgue measure,
-  `∂ₜu = ℙf - ℙ ((ρ ⋆ u) · ∇) u - ν A u` lies in `L^{4/d}(a, b; (H¹_σ)*)`, with a bound that
-  depends on `ρ` only through `‖ρ‖₁`, which is `1` for every mollifier. The convective term is
-  bounded by Ladyzhenskaya's inequality and the energy bounds, through
-  `TauCeti.SolenoidalW1p.eLpNorm_lerayConvectiveL_comp_le`, and the viscous term by the bound on
-  `∇u` in `L²(L²)` and Hölder's inequality in time.
+  $`\|u(t)\|_2^2 + 2\nu \int_a^t \|\nabla u\|_2^2 \le \left(\|u_0\|_2 + \int_a^t \|f\|_2\right)^2`
+  for every $`t \in [a, b]`. Hence $`\|u\|_{L^{\infty}(L^2)} \le M`,
+  $`\|\nabla u\|_{L^2(L^2)} \le M / \sqrt{2\nu}` and
+  $`\|u\|_{L^2(H^1_{\sigma})} \le M \sqrt{b - a + 1 / (2\nu)}`, none of which depends on $`\rho`.
+* The time derivative: in dimension $`d \in \{2, 3, 4\}` and for Lebesgue measure,
+  $`\partial_t u = \mathbb{P} f - \mathbb{P}((\rho \star u) \cdot \nabla) u - \nu A u` lies in
+  $`L^{4/d}(a, b; (H^1_{\sigma})^*)`, with a bound that depends on $`\rho` only through
+  $`\|\rho\|_1`, which is $`1` for every mollifier. The convective term is bounded by
+  Ladyzhenskaya's inequality and the energy bounds, through
+  {name}`TauCeti.SolenoidalW1p.eLpNorm_lerayConvectiveL_comp_le`, and the viscous term by the bound
+  on $`\nabla u` in $`L^2(L^2)` and Hölder's inequality in time.
 
 ## Main declarations
 
-* `TauCeti.IsLerayRegularizedSolution.norm_sq_add_two_mul_integral_le_sq`: the a priori energy
-  bound at every time.
-* `TauCeti.IsLerayRegularizedSolution.norm_le_add_integral`: `‖u(t)‖₂ ≤ ‖u₀‖₂ + ∫ₐᵗ ‖f‖₂`, and
-  `TauCeti.IsLerayRegularizedSolution.norm_le_add_integral_Icc`: `‖u(t)‖₂ ≤ M` on `[a, b]`.
-* `TauCeti.IsLerayRegularizedSolution.eLpNorm_toLpL_comp_top_le`,
-  `TauCeti.IsLerayRegularizedSolution.eLpNorm_weakFDerivL_comp_le`,
-  `TauCeti.IsLerayRegularizedSolution.eLpNorm_two_le`: the bounds in `L^∞(L²)`, in `L²(L²)` for
-  the gradient, and in `L²(H¹_σ)`.
-* `TauCeti.IsLerayRegularizedSolution.eLpNorm_gelfandDual_add_neg_lerayConvectiveL_sub_le`: the
-  bound on the time derivative in `L^{4/d}(a, b; (H¹_σ)*)`.
+* {forward}`TauCeti.IsLerayRegularizedSolution.norm_sq_add_two_mul_integral_le_sq`: the a priori
+  energy bound at every time.
+* {forward}`TauCeti.IsLerayRegularizedSolution.norm_le_add_integral`:
+  $`\|u(t)\|_2 \le \|u_0\|_2 + \int_a^t \|f\|_2`, and
+  {forward}`TauCeti.IsLerayRegularizedSolution.norm_le_add_integral_Icc`: $`\|u(t)\|_2 \le M` on
+  $`[a, b]`.
+* {forward}`TauCeti.IsLerayRegularizedSolution.eLpNorm_toLpL_comp_top_le`,
+  {forward}`TauCeti.IsLerayRegularizedSolution.eLpNorm_weakFDerivL_comp_le`,
+  {forward}`TauCeti.IsLerayRegularizedSolution.eLpNorm_two_le`: the bounds in $`L^{\infty}(L^2)`, in
+  $`L^2(L^2)` for the gradient, and in $`L^2(H^1_{\sigma})`.
+* {forward}`TauCeti.IsLerayRegularizedSolution.eLpNorm_gelfandDual_add_neg_lerayConvectiveL_sub_le`:
+  the bound on the time derivative in $`L^{4/d}(a, b; (H^1_{\sigma})^*)`.
 
 ## References
 
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. **63**
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. *63*
   (1934), 193–248.
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
   Theorem 4.2 and Lemma 4.3 (the energy bounds for the regularized solutions, uniform in the
   mollifier).
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
-  Chapter III, §3 (the bound on the time derivative in `L^{4/d}` that gives compactness).
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
+  Chapter III, §3 (the bound on the time derivative in $`L^{4/d}` that gives compactness).
 -/
 
 public section
@@ -82,11 +90,12 @@ section Energy
 variable {μ : Measure E} [μ.IsAddHaarMeasure] {ν a b : ℝ} {ρ : Lp ℝ 2 μ} {f : ℝ → Lp E 2 μ}
   {u : ℝ → SolenoidalW1p E 2 μ} {w : ℝ → (solenoidalLp E 2 μ).toSubmodule}
 
-/-- **The a priori energy bound at every time.** Let `ν ≥ 0` and `f ∈ L²(a, b; L²)`, and let `w`
-be the continuous representative of a weak solution `u` of Leray's regularized equations. Then
-`‖w t‖² + 2ν ∫ₐᵗ ‖∇u‖² ≤ (‖w a‖ + ∫ₐᵗ ‖f‖)²` for every `t ∈ [a, b]`, where `‖∇u‖²` is
-`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. The bound does not depend on the kernel
-`ρ`. -/
+/-- *The a priori energy bound at every time.* Let $`\nu \ge 0` and $`f \in L^2(a, b; L^2)`, and let
+{lean}`w` be the continuous representative of a weak solution {lean}`u` of Leray's regularized
+equations. Then
+$`\|w(t)\|^2 + 2\nu \int_a^t \|\nabla u\|^2 \le \left(\|w(a)\| + \int_a^t \|f\|\right)^2` for every
+$`t \in [a, b]`, where $`\|\nabla u\|^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the
+diagonal. The bound does not depend on the kernel {lean}`ρ`. -/
 theorem norm_sq_add_two_mul_integral_le_sq (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hν : 0 ≤ ν) (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) {t : ℝ}
@@ -97,9 +106,10 @@ theorem norm_sq_add_two_mul_integral_le_sq (h : IsLerayRegularizedSolution ν ρ
     (h.integrableOn_inner hf) hae ht fun _ hs ↦ (h.norm_sq_add_two_mul_integral_eq hf hw hae
       (left_mem_Icc.2 (ht.1.trans ht.2)) (Icc_subset_Icc_right ht.2 hs)).le
 
-/-- **The a priori bound.** Let `ν ≥ 0` and `f ∈ L²(a, b; L²)`. The continuous representative `w`
-of a weak solution of Leray's regularized equations satisfies `‖w t‖ ≤ ‖w a‖ + ∫ₐᵗ ‖f‖` for every
-`t ∈ [a, b]`, whatever the kernel `ρ`. -/
+/-- *The a priori bound.* Let $`\nu \ge 0` and $`f \in L^2(a, b; L^2)`. The continuous
+representative {lean}`w` of a weak solution of Leray's regularized equations satisfies
+$`\|w(t)\| \le \|w(a)\| + \int_a^t \|f\|` for every $`t \in [a, b]`, whatever the kernel {lean}`ρ`.
+-/
 theorem norm_le_add_integral (h : IsLerayRegularizedSolution ν ρ f a b u) (hν : 0 ≤ ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) {t : ℝ}
@@ -110,7 +120,7 @@ theorem norm_le_add_integral (h : IsLerayRegularizedSolution ν ρ f a b u) (hν
       (Icc_subset_Icc_right ht.2 hs)).le
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- The integral of `‖f‖` over `[a, t]` is at most its integral over `[a, b]`. -/
+/-- The integral of $`\|f\|` over $`[a, t]` is at most its integral over $`[a, b]`. -/
 private theorem integral_norm_le (hf : MemLp f 2 (volume.restrict (Ioo a b))) {t : ℝ}
     (ht : t ∈ Icc a b) : ∫ s in a..t, ‖f s‖ ≤ ∫ s in a..b, ‖f s‖ :=
   intervalIntegral.integral_mono_interval le_rfl ht.1 ht.2
@@ -118,9 +128,10 @@ private theorem integral_norm_le (hf : MemLp f 2 (volume.restrict (Ioo a b))) {t
     (IntegrableOn.intervalIntegrable_of_mem_Icc (hf.integrable one_le_two).norm
       (left_mem_Icc.2 (ht.1.trans ht.2)) (right_mem_Icc.2 (ht.1.trans ht.2)))
 
-/-- **The uniform a priori bound.** Let `ν ≥ 0` and `f ∈ L²(a, b; L²)`. The continuous
-representative `w` of a weak solution of Leray's regularized equations satisfies
-`‖w t‖ ≤ ‖w a‖ + ∫ₐᵇ ‖f‖` for every `t ∈ [a, b]`, whatever the kernel `ρ`. -/
+/-- *The uniform a priori bound.* Let $`\nu \ge 0` and $`f \in L^2(a, b; L^2)`. The continuous
+representative {lean}`w` of a weak solution of Leray's regularized equations satisfies
+$`\|w(t)\| \le \|w(a)\| + \int_a^b \|f\|` for every $`t \in [a, b]`, whatever the kernel {lean}`ρ`.
+-/
 theorem norm_le_add_integral_Icc (h : IsLerayRegularizedSolution ν ρ f a b u) (hν : 0 ≤ ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) {t : ℝ}
@@ -128,12 +139,12 @@ theorem norm_le_add_integral_Icc (h : IsLerayRegularizedSolution ν ρ f a b u) 
     ‖w t‖ ≤ ‖w a‖ + ∫ s in a..b, ‖f s‖ :=
   (h.norm_le_add_integral hν hf hw hae ht).trans (add_le_add_right (integral_norm_le hf ht) _)
 
-/-- The bound `‖w a‖ + ∫ₐᵇ ‖f‖` is nonnegative. -/
+/-- The bound $`\|w(a)\| + \int_a^b \|f\|` is nonnegative. -/
 theorem norm_add_integral_nonneg (hab : a ≤ b) : 0 ≤ ‖w a‖ + ∫ s in a..b, ‖f s‖ :=
   add_nonneg (norm_nonneg _) (intervalIntegral.integral_nonneg hab fun _ _ ↦ norm_nonneg _)
 
-/-- The dissipation of a weak solution of Leray's regularized equations on `(a, b)` is at most
-`(‖w a‖ + ∫ₐᵇ ‖f‖)² / (2ν)`. -/
+/-- The dissipation of a weak solution of Leray's regularized equations on $`(a, b)` is at most
+$`\left(\|w(a)\| + \int_a^b \|f\|\right)^2 / (2\nu)`. -/
 private theorem integral_gradientForm_le (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hν : 0 < ν) (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) (hab : a ≤ b) :
@@ -144,9 +155,9 @@ private theorem integral_gradientForm_le (h : IsLerayRegularizedSolution ν ρ f
   rw [le_div_iff₀ (by positivity)]
   nlinarith [sq_nonneg ‖w b‖]
 
-/-- **The bound in `L^∞(L²)`.** Let `ν ≥ 0` and `f ∈ L²(a, b; L²)`. A weak solution of Leray's
-regularized equations with continuous representative `w` satisfies
-`‖u‖_{L^∞(a, b; L²)} ≤ ‖w a‖ + ∫ₐᵇ ‖f‖`, whatever the kernel `ρ`. -/
+/-- *The bound in $`L^{\infty}(L^2)`.* Let $`\nu \ge 0` and $`f \in L^2(a, b; L^2)`. A weak solution
+of Leray's regularized equations with continuous representative {lean}`w` satisfies
+$`\|u\|_{L^{\infty}(a, b; L^2)} \le \|w(a)\| + \int_a^b \|f\|`, whatever the kernel {lean}`ρ`. -/
 theorem eLpNorm_toLpL_comp_top_le (h : IsLerayRegularizedSolution ν ρ f a b u) (hν : 0 ≤ ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -159,10 +170,11 @@ theorem eLpNorm_toLpL_comp_top_le (h : IsLerayRegularizedSolution ν ρ f a b u)
   rw [hwt]
   exact h.norm_le_add_integral_Icc hν hf hw hae (Ioo_subset_Icc_self ht)
 
-/-- **The bound on the gradient in `L²(L²)`.** Let `ν > 0` and `f ∈ L²(a, b; L²)`. A weak solution
-of Leray's regularized equations with continuous representative `w` satisfies
-`‖∇u‖_{L²(a, b; L²)} ≤ (‖w a‖ + ∫ₐᵇ ‖f‖) / √(2ν)`, whatever the kernel `ρ`. Here `∇u(t)` is
-measured in the norm of `L²(E; E →L[ℝ] E)`, with pointwise operator norms. -/
+/-- *The bound on the gradient in $`L^2(L^2)`.* Let $`\nu > 0` and $`f \in L^2(a, b; L^2)`. A weak
+solution of Leray's regularized equations with continuous representative {lean}`w` satisfies
+$`\|\nabla u\|_{L^2(a, b; L^2)} \le \left(\|w(a)\| + \int_a^b \|f\|\right) / \sqrt{2\nu}`, whatever
+the kernel {lean}`ρ`. Here $`\nabla u(t)` is measured in the norm of
+{lean}`MeasureTheory.Lp (E →L[ℝ] E) 2 μ`, with pointwise operator norms. -/
 theorem eLpNorm_weakFDerivL_comp_le (h : IsLerayRegularizedSolution ν ρ f a b u) (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -178,9 +190,10 @@ theorem eLpNorm_weakFDerivL_comp_le (h : IsLerayRegularizedSolution ν ρ f a b 
   rw [← div_eq_mul_inv]
   exact h.integral_gradientForm_le hν hf hw hae hab
 
-/-- **The bound in `L²(H¹_σ)`.** Let `ν > 0` and `f ∈ L²(a, b; L²)`. A weak solution of Leray's
-regularized equations with continuous representative `w` satisfies
-`‖u‖_{L²(a, b; H¹_σ)} ≤ (‖w a‖ + ∫ₐᵇ ‖f‖) √(b - a + 1 / (2ν))`, whatever the kernel `ρ`. -/
+/-- *The bound in $`L^2(H^1_{\sigma})`.* Let $`\nu > 0` and $`f \in L^2(a, b; L^2)`. A weak solution
+of Leray's regularized equations with continuous representative {lean}`w` satisfies
+$`\|u\|_{L^2(a, b; H^1_{\sigma})} \le \left(\|w(a)\| + \int_a^b \|f\|\right) \sqrt{b - a + 1 / (2\nu)}`,
+whatever the kernel {lean}`ρ`. -/
 theorem eLpNorm_two_le (h : IsLerayRegularizedSolution ν ρ f a b u) (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -222,20 +235,21 @@ variable (hd : finrank ℝ E ∈ Icc 2 4) {ν a b : ℝ} {ρ : Lp ℝ 2 (volume 
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 include hd
 
-/-- **The time derivative of a regularized solution, uniformly in the kernel.** In dimension
-`d ∈ {2, 3, 4}`, let `ν > 0`, `ρ ∈ L¹ ∩ L²` and `f ∈ L²(a, b; L²)`, and let `w` be the continuous
-representative of a weak solution `u` of Leray's regularized equations, with
-`M = ‖w a‖ + ∫ₐᵇ ‖f‖`. Then the time derivative `ℙf - ℙ ((ρ ⋆ u) · ∇) u - ν A u` of `u`
-(`TauCeti.IsLerayRegularizedSolution.hasWeakLineDerivOn_gelfandDual`) has norm in
-`L^{4/d}(a, b; (H¹_σ)*)` at most
+/-- *The time derivative of a regularized solution, uniformly in the kernel.* In dimension
+$`d \in \{2, 3, 4\}`, let $`\nu > 0`, $`\rho \in L^1 \cap L^2` and $`f \in L^2(a, b; L^2)`, and let
+{lean}`w` be the continuous representative of a weak solution {lean}`u` of Leray's regularized
+equations, with $`M = \|w(a)\| + \int_a^b \|f\|`. Then the time derivative
+$`\mathbb{P} f - \mathbb{P}((\rho \star u) \cdot \nabla) u - \nu A u` of {lean}`u`
+({name}`TauCeti.IsLerayRegularizedSolution.hasWeakLineDerivOn_gelfandDual`) has norm in
+$`L^{4/d}(a, b; (H^1_{\sigma})^*)` at most
 
-`‖f‖_{L^{4/d}(L²)} + ‖ρ‖₁ C² M ^ (2 - d / 2) (M / √(2ν)) ^ (d / 2) +
-  ν d (b - a) ^ (d / 4 - 1 / 2) M / √(2ν)`,
+$`\|f\|_{L^{4/d}(L^2)} + \|\rho\|_1 C^2 M^{2 - d/2} (M / \sqrt{2\nu})^{d/2} + \nu d (b - a)^{d/4 - 1/2} M / \sqrt{2\nu}`,
 
-where `C = TauCeti.ladyzhenskayaConst d` and `A` is the gradient form
-`TauCeti.SolenoidalW1p.gradientForm`. The bound depends on the kernel only through `‖ρ‖₁`, so it is
-uniform over mollifiers. The exponent `4 / d` is `2` for
-`d = 2` and `4 / 3` for `d = 3`. -/
+where {forward_lean}`C = TauCeti.ladyzhenskayaConst d` and $`A` is the gradient form
+{name}`TauCeti.SolenoidalW1p.gradientForm`. The bound depends on the kernel only through
+$`\|\rho\|_1`, so it is uniform over mollifiers. The exponent $`4 / d` is $`2` for $`d = 2` and
+$`4 / 3` for $`d = 3`.
+-/
 theorem eLpNorm_gelfandDual_add_neg_lerayConvectiveL_sub_le (hρ : MemLp ρ 1 volume)
     (h : IsLerayRegularizedSolution ν ρ f a b u) (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))

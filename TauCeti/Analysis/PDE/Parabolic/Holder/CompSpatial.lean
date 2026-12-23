@@ -9,28 +9,34 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Two
 public import TauCeti.Analysis.Holder.Bilinear
 public import TauCeti.Analysis.Holder.CompLinear
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear changes of spatial variables on order-two parabolic Hölder spaces
 
-A continuous linear map `e : E →L[ℝ] E'` acts on order-two parabolic Hölder maps by a change of
-spatial variables, `u ↦ u ∘ (e × id)`. This file shows that this is a bounded linear map
-`C_b^{2+α,1+α/2}(E' × [a, b]) → C_b^{2+α,1+α/2}(E × [a, b])`, with operator norm at most
-`max ‖e‖ 1 ^ (2 + α)`, and computes its fields by the chain rule: the gradient and the Hessian
-are pulled back by `e`, while the value and the time derivative are simply precomposed. For a
-continuous linear equivalence it is an isomorphism, with inverse given by `e⁻¹`.
+A continuous linear map $`e` from $`E` to $`E'` acts on order-two parabolic Hölder maps by a change
+of spatial variables, $`u \mapsto u \circ (e \times id)`. This file shows that this is a bounded
+linear map
+$`C_b^{2+\alpha,1+\alpha/2}(E' \times [a, b]) \to C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])`, with
+operator norm at most $`\max \|e\| 1^{2 + \alpha}`, and computes its fields by the chain rule: the
+gradient and the Hessian are pulled back by $`e`, while the value and the time derivative are simply
+precomposed. For a continuous linear equivalence it is an isomorphism, with inverse given by
+$`e^{-1}`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.compSpatialL`: the change of spatial variables
-  `u ↦ u ∘ (e × id)`, with its four fields and operator-norm bound.
-* `TauCeti.ParabolicC2HolderSpace.compSpatialCLE`, `TauCeti.ParabolicC2HolderSpace.compSpatialLIE`:
-  the change of variables by a continuous linear equivalence or a linear isometric equivalence, as
-  an isomorphism or a linear isometric equivalence.
+* {forward}`TauCeti.ParabolicC2HolderSpace.compSpatialL`: the change of spatial variables
+  $`u \mapsto u \circ (e \times id)`, with its four fields and operator-norm bound.
+* {forward}`TauCeti.ParabolicC2HolderSpace.compSpatialCLE`,
+  {forward}`TauCeti.ParabolicC2HolderSpace.compSpatialLIE`: the change of variables by a continuous
+  linear equivalence or a linear isometric equivalence, as an isomorphism or a linear isometric
+  equivalence.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4.
 -/
 
 public section
@@ -49,7 +55,7 @@ variable {α : ℝ≥0} {E E' E'' F : Type*} [NormedAddCommGroup E] [NormedSpace
 
 /-- A local shortcut for the norm on Hessians. Without it, instance search for the operator norm
 on maps between spaces of bilinear maps fails, for the reason explained in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
+{module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
 private local instance hessNormedAddCommGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := inferInstance
 /-- A local shortcut for scalar operations on Hessians, needed for the same reason. -/
@@ -60,7 +66,8 @@ private local instance hessNormedAddCommGroup' :
 /-- A local shortcut for scalar operations on Hessians over the target space. -/
 private local instance hessNormedSpace' : NormedSpace ℝ (E' →L[ℝ] E' →L[ℝ] F) := inferInstance
 
-/-- The change of spatial variables `u ↦ u ∘ (e × id)` of an order-two parabolic Hölder map. -/
+/-- The change of spatial variables $`u \mapsto u \circ (e \times id)` of an order-two parabolic
+Hölder map. -/
 private def compSpatial (e : E →L[ℝ] E') (u : ParabolicC2HolderSpace α E' F hab) :
     ParabolicC2HolderSpace α E F hab :=
   mk ((valueL u).compContinuous ⟨_, (lipschitzWith_slabSpaceMap e.lipschitzWith).continuous⟩)
@@ -85,8 +92,8 @@ private theorem compSpatial_apply (e : E →L[ℝ] E') (u : ParabolicC2HolderSpa
     (p : slab (E := E) a b) : compSpatial e u p = u (slabSpaceMap e p) := by
   simp [compSpatial]
 
-/-- Precomposition of a Hölder field with `(x, t) ↦ (e x, t)` multiplies its norm by at most
-`max ‖e‖ 1 ^ α`. -/
+/-- Precomposition of a Hölder field with $`(x, t) \mapsto (e x, t)` multiplies its norm by at most
+$`\max \|e\| 1^{\alpha}`. -/
 private theorem norm_compLipschitzL_slabSpaceMap_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (e : E →L[ℝ] E') (f : HolderSpace α (slab (E := E') a b) G) :
     ‖HolderSpace.compLipschitzL _
@@ -152,9 +159,9 @@ private theorem norm_compSpatial_le (e : E →L[ℝ] E') (u : ParabolicC2HolderS
     mul_le_mul_of_nonneg_right hB₃ (norm_nonneg (timeDerivL u))]
 
 variable (α F hab) in
-/-- The change of spatial variables `u ↦ u ∘ (e × id)` by a continuous linear map
-`e : E →L[ℝ] E'`, from order-two parabolic Hölder maps on `E' × [a, b]` to those on
-`E × [a, b]`, as a continuous linear map. -/
+/-- The change of spatial variables $`u \mapsto u \circ (e \times id)` by a continuous linear map
+{lean}`e : E →L[ℝ] E'`, from order-two parabolic Hölder maps on $`E' \times [a, b]` to those on
+$`E \times [a, b]`, as a continuous linear map. -/
 def compSpatialL (e : E →L[ℝ] E') :
     ParabolicC2HolderSpace α E' F hab →L[ℝ] ParabolicC2HolderSpace α E F hab :=
   LinearMap.mkContinuous
@@ -183,7 +190,8 @@ theorem spatialTraceL_compSpatialL (e : E →L[ℝ] E') (u : ParabolicC2HolderSp
   ext x
   simp
 
-/-- The spatial gradient of `u ∘ (e × id)` is the gradient of `u`, pulled back by `e`. -/
+/-- The spatial gradient of $`u \circ (e \times id)` is the gradient of {lean}`u`, pulled back by
+{lean}`e`. -/
 @[simp]
 theorem spatialFDerivL_compSpatialL (e : E →L[ℝ] E') (u : ParabolicC2HolderSpace α E' F hab)
     (p : slab (E := E) a b) :
@@ -191,8 +199,8 @@ theorem spatialFDerivL_compSpatialL (e : E →L[ℝ] E') (u : ParabolicC2HolderS
   rw [compSpatialL_eq_compSpatial, compSpatial, spatialFDerivL_mk]
   simp
 
-/-- The spatial Hessian of `u ∘ (e × id)` is the Hessian of `u`, pulled back by `e` in both
-slots. -/
+/-- The spatial Hessian of $`u \circ (e \times id)` is the Hessian of {lean}`u`, pulled back by
+{lean}`e` in both slots. -/
 @[simp]
 theorem spatialSecondFDerivL_compSpatialL (e : E →L[ℝ] E')
     (u : ParabolicC2HolderSpace α E' F hab) (p : slab (E := E) a b) :
@@ -202,7 +210,8 @@ theorem spatialSecondFDerivL_compSpatialL (e : E →L[ℝ] E')
   ext v w
   simp
 
-/-- The time derivative of `u ∘ (e × id)` is the time derivative of `u`, precomposed. -/
+/-- The time derivative of $`u \circ (e \times id)` is the time derivative of {lean}`u`,
+precomposed. -/
 @[simp]
 theorem timeDerivL_compSpatialL (e : E →L[ℝ] E') (u : ParabolicC2HolderSpace α E' F hab)
     (p : slab (E := E) a b) :
@@ -210,7 +219,8 @@ theorem timeDerivL_compSpatialL (e : E →L[ℝ] E') (u : ParabolicC2HolderSpace
   rw [compSpatialL_eq_compSpatial, compSpatial, timeDerivL_mk, HolderSpace.compLipschitzL_apply]
 
 variable (α F hab) in
-/-- The change of spatial variables by `e` has operator norm at most `max ‖e‖ 1 ^ (2 + α)`. -/
+/-- The change of spatial variables by {lean}`e` has operator norm at most
+$`\max \|e\| 1^{2 + \alpha}`. -/
 theorem norm_compSpatialL_le (e : E →L[ℝ] E') :
     ‖compSpatialL α F hab e‖ ≤ max ‖e‖ 1 ^ 2 * max ‖e‖ 1 ^ (α : ℝ) :=
   have h₀ : 0 ≤ max ‖e‖ 1 := le_max_of_le_right zero_le_one
@@ -220,8 +230,8 @@ theorem norm_compSpatialL_le (e : E →L[ℝ] E') :
       exact norm_compSpatial_le e u
 
 variable (α F hab) in
-/-- If `‖e‖ ≤ K` with `1 ≤ K`, the change of spatial variables by `e` has operator norm at most
-`K ^ (2 + α)`. -/
+/-- If $`\|e\| \le K` with $`1 \le K`, the change of spatial variables by {lean}`e` has operator
+norm at most $`K^{2 + \alpha}`. -/
 theorem norm_compSpatialL_le_of_norm_le {e : E →L[ℝ] E'} {K : ℝ} (hK : 1 ≤ K) (he : ‖e‖ ≤ K) :
     ‖compSpatialL α F hab e‖ ≤ K ^ 2 * K ^ (α : ℝ) := by
   exact (norm_compSpatialL_le α F hab e).trans
@@ -230,13 +240,14 @@ theorem norm_compSpatialL_le_of_norm_le {e : E →L[ℝ] E'} {K : ℝ} (hK : 1 �
       (by positivity) (by positivity))
 
 variable (α F hab) in
-/-- If `‖e‖ ≤ 1`, the change of spatial variables by `e` has operator norm at most `1`. -/
+/-- If $`\|e\| \le 1`, the change of spatial variables by {lean}`e` has operator norm at most $`1`.
+-/
 theorem norm_compSpatialL_le_one {e : E →L[ℝ] E'} (he : ‖e‖ ≤ 1) :
     ‖compSpatialL α F hab e‖ ≤ 1 :=
   (norm_compSpatialL_le_of_norm_le α F hab le_rfl he).trans (by norm_num)
 
-/-- If `‖e‖ ≤ 1`, the change of spatial variables by `e` does not increase the parabolic Hölder
-norm. -/
+/-- If $`\|e\| \le 1`, the change of spatial variables by {lean}`e` does not increase the parabolic
+Hölder norm. -/
 theorem norm_compSpatialL_apply_le_of_norm_le_one {e : E →L[ℝ] E'} (he : ‖e‖ ≤ 1)
     (u : ParabolicC2HolderSpace α E' F hab) :
     ‖compSpatialL α F hab e u‖ ≤ ‖u‖ := by
@@ -261,9 +272,9 @@ theorem compSpatialL_comp (e' : E' →L[ℝ] E'') (e : E →L[ℝ] E')
   simp [ContinuousLinearMap.coe_comp]
 
 variable (α F hab) in
-/-- The change of spatial variables `u ↦ u ∘ (e × id)` by a continuous linear equivalence
-`e : E ≃L[ℝ] E'`, as an isomorphism between order-two parabolic Hölder spaces. Its inverse is the
-change of variables by `e⁻¹`. -/
+/-- The change of spatial variables $`u \mapsto u \circ (e \times id)` by a continuous linear
+equivalence {lean}`e : E ≃L[ℝ] E'`, as an isomorphism between order-two parabolic Hölder spaces. Its
+inverse is the change of variables by $`e^{-1}`. -/
 def compSpatialCLE (e : E ≃L[ℝ] E') :
     ParabolicC2HolderSpace α E' F hab ≃L[ℝ] ParabolicC2HolderSpace α E F hab :=
   ContinuousLinearEquiv.ofContinuousLinearMap (compSpatialL α F hab (e : E →L[ℝ] E'))
@@ -297,9 +308,9 @@ private theorem compSpatialCLE_toLinearEquiv_symm_apply (e : E ≃ₗᵢ[ℝ] E'
     e.symm.toContinuousLinearMap_toLinearIsometry]
 
 variable (α F hab) in
-/-- The change of spatial variables `u ↦ u ∘ (e × id)` by a linear isometric equivalence
-`e : E ≃ₗᵢ[ℝ] E'`, as a linear isometric equivalence between order-two parabolic Hölder spaces.
-Its inverse is the change of variables by `e⁻¹`. -/
+/-- The change of spatial variables $`u \mapsto u \circ (e \times id)` by a linear isometric
+equivalence {lean}`e : E ≃ₗᵢ[ℝ] E'`, as a linear isometric equivalence between order-two parabolic
+Hölder spaces. Its inverse is the change of variables by $`e^{-1}`. -/
 def compSpatialLIE (e : E ≃ₗᵢ[ℝ] E') :
     ParabolicC2HolderSpace α E' F hab ≃ₗᵢ[ℝ] ParabolicC2HolderSpace α E F hab :=
   LinearIsometryEquiv.ofBounds
@@ -313,21 +324,22 @@ def compSpatialLIE (e : E ≃ₗᵢ[ℝ] E') :
       simpa only [norm_eq] using norm_compSpatialL_apply_le_of_norm_le_one
         e.symm.toLinearIsometry.norm_toContinuousLinearMap_le v)
 
-/-- Applying `compSpatialLIE` agrees with `compSpatialL` on the underlying continuous linear
-map. -/
+/-- Applying {name}`compSpatialLIE` agrees with {name}`compSpatialL` on the underlying continuous
+linear map. -/
 @[simp]
 theorem compSpatialLIE_apply (e : E ≃ₗᵢ[ℝ] E') (u : ParabolicC2HolderSpace α E' F hab) :
     compSpatialLIE α F hab e u = compSpatialL α F hab e.toLinearIsometry.toContinuousLinearMap u :=
   compSpatialCLE_toLinearEquiv_apply e u
 
-/-- Applying the inverse of `compSpatialLIE` agrees with `compSpatialL` on the underlying
-continuous linear map of `e.symm`. -/
+/-- Applying the inverse of {name}`compSpatialLIE` agrees with {name}`compSpatialL` on the
+underlying continuous linear map of {lean}`e.symm`. -/
 theorem compSpatialLIE_symm_apply (e : E ≃ₗᵢ[ℝ] E') (v : ParabolicC2HolderSpace α E F hab) :
     (compSpatialLIE α F hab e).symm v =
       compSpatialL α F hab e.symm.toLinearIsometry.toContinuousLinearMap v :=
   compSpatialCLE_toLinearEquiv_symm_apply e v
 
-/-- Pointwise evaluation of `compSpatialLIE` precomposes with `slabSpaceIsometryEquiv`. -/
+/-- Pointwise evaluation of {name}`compSpatialLIE` precomposes with {name}`slabSpaceIsometryEquiv`.
+-/
 theorem compSpatialLIE_apply_apply (e : E ≃ₗᵢ[ℝ] E') (u : ParabolicC2HolderSpace α E' F hab)
     (p : slab (E := E) a b) :
     compSpatialLIE α F hab e u p = u (slabSpaceIsometryEquiv e.toIsometryEquiv p) := by
@@ -335,7 +347,7 @@ theorem compSpatialLIE_apply_apply (e : E ≃ₗᵢ[ℝ] E') (u : ParabolicC2Hol
     LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry,
     LinearIsometryEquiv.coe_toIsometryEquiv]
 
-/-- The inverse of `compSpatialLIE α F hab e` is `compSpatialLIE α F hab e.symm`. -/
+/-- The inverse of {lean}`compSpatialLIE α F hab e` is {lean}`compSpatialLIE α F hab e.symm`. -/
 @[simp]
 theorem compSpatialLIE_symm (e : E ≃ₗᵢ[ℝ] E') :
     (compSpatialLIE α F hab e).symm = compSpatialLIE α F hab e.symm :=

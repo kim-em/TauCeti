@@ -9,42 +9,47 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Two
 public import TauCeti.Analysis.PDE.Parabolic.Holder.One
 public import TauCeti.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Analysis.Calculus.Deriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and time reversal of parabolic Hölder maps
 
-Localisation in time and backward parabolic problems move parabolic Hölder maps between slabs.
-This file supplies the two basic moves on `ParabolicC2HolderSpace` and on
-`ParabolicC1HolderSpace`.
+Localisation in time and backward parabolic problems move parabolic Hölder maps between slabs. This
+file supplies the two basic moves on
+{forward_lean (ns := TauCeti.ParabolicC1HolderSpace)}`ParabolicC2HolderSpace` and on
+{forward_lean (ns := TauCeti.ParabolicC1HolderSpace)}`ParabolicC1HolderSpace`.
 
-* **Restriction.** For `a ≤ a' < b' ≤ b`, restricting a map on `E × [a, b]` to `E × [a', b']`
-  restricts each of its four fields. In particular the time derivative within `[a', b']` is the
-  restriction of the one within `[a, b]`, also at the endpoints `a'` and `b'`. Restriction is a
-  continuous linear map of operator norm at most one.
-* **Time reversal.** With `R (x, s) = (x, T - s)`, which maps `E × [T - b, T - a]` isometrically
-  onto `E × [a, b]`, the map `u ↦ u ∘ R` keeps the spatial fields and negates the time
-  derivative. It is a linear isometric equivalence. Negating the time derivative is what turns a
-  terminal-value problem for a backward equation into an initial-value problem for a forward one.
+* *Restriction.* For $`a \le a' < b' \le b`, restricting a map on $`E \times [a, b]` to
+  $`E \times [a', b']` restricts each of its four fields. In particular the time derivative within
+  $`[a', b']` is the restriction of the one within $`[a, b]`, also at the endpoints $`a'` and $`b'`.
+  Restriction is a continuous linear map of operator norm at most one.
+* *Time reversal.* With $`R(x, s) = (x, T - s)`, which maps $`E \times [T - b, T - a]` isometrically
+  onto $`E \times [a, b]`, the map $`u \mapsto u \circ R` keeps the spatial fields and negates the
+  time derivative. It is a linear isometric equivalence. Negating the time derivative is what turns
+  a terminal-value problem for a backward equation into an initial-value problem for a forward one.
 
-Restriction and time reversal commute: restricting `u ∘ R` to `E × [T - d, T - c]` is the time
-reversal of the restriction of `u` to `E × [c, d]`.
+Restriction and time reversal commute: restricting $`u \circ R` to $`E \times [T - d, T - c]` is the
+time reversal of the restriction of $`u` to $`E \times [c, d]`.
 
-The same moves act one order lower. For `a ≤ a'` and `b' ≤ b`, restriction of an order-one map
+The same moves act one order lower. For $`a \le a'` and $`b' \le b`, restriction of an order-one map
 restricts the value, the gradient and the time slices, and is a continuous linear map of norm at
 most one. Time reversal keeps the spatial gradient and reverses each time slice; it is a linear
 isometric equivalence, and it commutes with restriction.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.restrictL`: restriction to a smaller slab.
-* `TauCeti.ParabolicC2HolderSpace.timeReverseLIE`: time reversal about `T`.
-* `TauCeti.ParabolicC2HolderSpace.restrictL_timeReverseLIE`: the two commute.
-* `TauCeti.ParabolicC1HolderSpace.restrictL`, `TauCeti.ParabolicC1HolderSpace.timeReverseLIE` and
-  `TauCeti.ParabolicC1HolderSpace.restrictL_timeReverseLIE`: the order-one analogues.
+* {forward}`TauCeti.ParabolicC2HolderSpace.restrictL`: restriction to a smaller slab.
+* {forward}`TauCeti.ParabolicC2HolderSpace.timeReverseLIE`: time reversal about $`T`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.restrictL_timeReverseLIE`: the two commute.
+* {forward}`TauCeti.ParabolicC1HolderSpace.restrictL`,
+  {forward}`TauCeti.ParabolicC1HolderSpace.timeReverseLIE` and
+  {forward}`TauCeti.ParabolicC1HolderSpace.restrictL_timeReverseLIE`: the order-one analogues.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004.
 -/
 
 public section
@@ -110,8 +115,8 @@ private theorem norm_restrict_le (hab' : a' < b') (f : ParabolicC2HolderSpace α
   · simpa using (HolderSpace.compLipschitzL _ _).le_of_opNorm_le hH (spatialSecondFDerivL f)
   · simpa using (HolderSpace.compLipschitzL _ _).le_of_opNorm_le hT (timeDerivL f)
 
-/-- Restriction of an order-two parabolic Hölder map on `E × [a, b]` to the smaller slab
-`E × [a', b']`, as a continuous linear map. -/
+/-- Restriction of an order-two parabolic Hölder map on $`E \times [a, b]` to the smaller slab
+$`E \times [a', b']`, as a continuous linear map. -/
 def restrictL (hab' : a' < b') :
     ParabolicC2HolderSpace α E F hab →L[ℝ] ParabolicC2HolderSpace α E F hab' :=
   LinearMap.mkContinuous
@@ -199,7 +204,7 @@ section TimeReversal
 
 variable {a' b' : ℝ} (T : ℝ) (ha : a' = T - b) (hb : b' = T - a)
 
-/-- The time reversal `u ∘ R` of an order-two parabolic Hölder map, with negated time
+/-- The time reversal $`u \circ R` of an order-two parabolic Hölder map, with negated time
 derivative. -/
 private def reverse (f : ParabolicC2HolderSpace α E F hab) :
     ParabolicC2HolderSpace α E F (ha ▸ hb ▸ sub_lt_sub_left hab T) :=
@@ -247,10 +252,10 @@ private theorem norm_reverse_le (f : ParabolicC2HolderSpace α E F hab) :
   · simpa using (HolderSpace.compLipschitzL _ _).le_of_opNorm_le hH (spatialSecondFDerivL f)
   · simpa using (HolderSpace.compLipschitzL _ _).le_of_opNorm_le hT (timeDerivL f)
 
-/-- Time reversal about `T`: the map `u ↦ u ∘ R` with `R (x, s) = (x, T - s)`, from order-two
-parabolic Hölder maps on `E × [a, b]` to those on `E × [a', b']`, where `a' = T - b` and
-`b' = T - a`. It is a linear isometric equivalence, whose inverse is time reversal about `T` in
-the opposite direction. -/
+/-- Time reversal about {lean}`T`: the map $`u \mapsto u \circ R` with $`R(x, s) = (x, T - s)`, from
+order-two parabolic Hölder maps on $`E \times [a, b]` to those on $`E \times [a', b']`, where
+$`a' = T - b` and $`b' = T - a`. It is a linear isometric equivalence, whose inverse is time
+reversal about {lean}`T` in the opposite direction. -/
 def timeReverseLIE : ParabolicC2HolderSpace α E F hab ≃ₗᵢ[ℝ]
     ParabolicC2HolderSpace α E F (ha ▸ hb ▸ sub_lt_sub_left hab T) :=
   LinearIsometryEquiv.ofBounds
@@ -311,9 +316,9 @@ theorem timeReverseLIE_symm :
   ext f p
   rfl
 
-/-- Restriction commutes with time reversal: restricting the reversal of `f` to
-`E × [c', d']` is the reversal of the restriction of `f` to `E × [c, d]`, where `c' = T - d` and
-`d' = T - c`. -/
+/-- Restriction commutes with time reversal: restricting the reversal of {lean}`f` to
+$`E \times [c', d']` is the reversal of the restriction of {lean}`f` to $`E \times [c, d]`, where
+$`c' = T - d` and $`d' = T - c`. -/
 theorem restrictL_timeReverseLIE {c d c' d' : ℝ} {hcd : c < d} (hc : a ≤ c) (hd : d ≤ b)
     (hc' : c' = T - d) (hd' : d' = T - c) (f : ParabolicC2HolderSpace α E F hab) :
     restrictL (by rw [ha, hc']; linarith) (by rw [hb, hd']; linarith)
@@ -380,8 +385,8 @@ private theorem norm_restrict_le (f : ParabolicC1HolderSpace α E F a b) :
     exact ((HolderSpace.compLipschitzL _ _).le_of_opNorm_le hT _).trans
       ((one_mul _).trans_le (lp.norm_apply_le_norm ENNReal.top_ne_zero _ x))
 
-/-- Restriction of an order-one parabolic Hölder map on `E × [a, b]` to the smaller slab
-`E × [a', b']`, as a continuous linear map. -/
+/-- Restriction of an order-one parabolic Hölder map on $`E \times [a, b]` to the smaller slab
+$`E \times [a', b']`, as a continuous linear map. -/
 def restrictL :
     ParabolicC1HolderSpace α E F a b →L[ℝ] ParabolicC1HolderSpace α E F a' b' :=
   LinearMap.mkContinuous
@@ -446,7 +451,7 @@ section TimeReversal
 
 variable {a' b' : ℝ} (T : ℝ) (ha : a' = T - b) (hb : b' = T - a)
 
-/-- The time reversal `u ∘ R` of an order-one parabolic Hölder map. -/
+/-- The time reversal $`u \circ R` of an order-one parabolic Hölder map. -/
 private def reverse (f : ParabolicC1HolderSpace α E F a b) :
     ParabolicC1HolderSpace α E F a' b' :=
   mk ((valueL f).compContinuous ⟨_, (slabTimeReverse T ha hb).continuous⟩)
@@ -488,10 +493,10 @@ private theorem norm_reverse_le (f : ParabolicC1HolderSpace α E F a b) :
     exact ((HolderSpace.compLipschitzL _ _).le_of_opNorm_le hT _).trans
       ((one_mul _).trans_le (lp.norm_apply_le_norm ENNReal.top_ne_zero _ x))
 
-/-- Time reversal about `T`: the map `u ↦ u ∘ R` with `R (x, s) = (x, T - s)`, from order-one
-parabolic Hölder maps on `E × [a, b]` to those on `E × [a', b']`, where `a' = T - b` and
-`b' = T - a`. It keeps the spatial gradient and is a linear isometric equivalence, whose inverse
-is time reversal about `T` in the opposite direction. -/
+/-- Time reversal about {lean}`T`: the map $`u \mapsto u \circ R` with $`R(x, s) = (x, T - s)`, from
+order-one parabolic Hölder maps on $`E \times [a, b]` to those on $`E \times [a', b']`, where
+$`a' = T - b` and $`b' = T - a`. It keeps the spatial gradient and is a linear isometric
+equivalence, whose inverse is time reversal about {lean}`T` in the opposite direction. -/
 def timeReverseLIE : ParabolicC1HolderSpace α E F a b ≃ₗᵢ[ℝ] ParabolicC1HolderSpace α E F a' b' :=
   LinearIsometryEquiv.ofBounds
     { toFun := reverse T ha hb
@@ -535,9 +540,9 @@ theorem timeReverseLIE_symm :
   ext f p
   rfl
 
-/-- Restriction commutes with time reversal: restricting the reversal of `f` to
-`E × [c', d']` is the reversal of the restriction of `f` to `E × [c, d]`, where `c' = T - d` and
-`d' = T - c`. -/
+/-- Restriction commutes with time reversal: restricting the reversal of {lean}`f` to
+$`E \times [c', d']` is the reversal of the restriction of {lean}`f` to $`E \times [c, d]`, where
+$`c' = T - d` and $`d' = T - c`. -/
 theorem restrictL_timeReverseLIE {c d c' d' : ℝ} (hc : a ≤ c) (hd : d ≤ b)
     (hc' : c' = T - d) (hd' : d' = T - c) (f : ParabolicC1HolderSpace α E F a b) :
     restrictL (by rw [ha, hc']; linarith) (by rw [hb, hd']; linarith)

@@ -9,53 +9,58 @@ public import TauCeti.Analysis.PDE.HeatKernel.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Appell transform of the heat equation on the line
 
-Functions `u : ℝ → ℝ → ℝ` take the time first, so `u t` is the spatial slice at time `t`, and
-the heat operator is `∂ₜu - ∂ₓ²u`, with `∂ₜu = deriv (fun s ↦ u s x) t` and
-`∂ₓ²u = iteratedDeriv 2 (u t) x`.
+Functions $`u : \mathbb{R} \to \mathbb{R} \to \mathbb{R}` take the time first, so $`u(t)` is the
+spatial slice at time $`t`, and the heat operator is $`\partial_t u - \partial_x^2 u`, with
+$`\partial_t u = \operatorname{deriv}(s \mapsto u(s, x))(t)` and
+$`\partial_x^2 u = \operatorname{iteratedDeriv}(2, u(t))(x)`.
 
-The **Appell transform** of `u` is
+The *Appell transform* of $`u` is
 
-`v(t, x) = K_t(x) u(-1/t, x/t)`,
+$`v(t, x) = K_t(x) u(-1/t, x/t)`,
 
-where `K_t(x) = (4πt)^(-1/2) exp(-x² / (4t))` is the heat kernel. It is used for `t > 0`, where
-`-1/t < 0`: it carries functions defined at negative times to functions defined at positive
+where $`K_t(x) = (4\pi t)^{-1/2} \exp(-x^2 / (4t))` is the heat kernel. It is used for $`t > 0`,
+where $`-1/t < 0`: it carries functions defined at negative times to functions defined at positive
 times. Its point is the identity
 
-`∂ₜv(t, x) - ∂ₓ²v(t, x) = t⁻² K_t(x) (∂ₜu - ∂ₓ²u)(-1/t, x/t)`,
+$`\partial_t v(t, x) - \partial_x^2 v(t, x) = t^{-2} K_t(x) (\partial_t u - \partial_x^2 u)(-1/t, x/t)`,
 
-valid at every `t > 0` where `u` is of class `C²` near `(-1/t, x/t)`. So the transform maps
-solutions of the heat equation to solutions, and, since `t⁻² K_t(x) > 0`, subsolutions to
-subsolutions. This is how statements about nonnegative solutions on `(0, ∞)` give statements about
-nonnegative ancient solutions, defined at all negative times: the transform preserves
-nonnegativity, and `u` is recovered from `v` by the inversion formula
-`v(-1/t, -x/t) = K_{-1/t}(-x/t) u(t, x)`, whose kernel factor is positive for `t < 0`.
+valid at every $`t > 0` where $`u` is of class $`C^2` near $`(-1/t, x/t)`. So the transform maps
+solutions of the heat equation to solutions, and, since $`t^{-2} K_t(x) > 0`, subsolutions to
+subsolutions. This is how statements about nonnegative solutions on $`(0, \infty)` give statements
+about nonnegative ancient solutions, defined at all negative times: the transform preserves
+nonnegativity, and $`u` is recovered from $`v` by the inversion formula
+$`v(-1/t, -x/t) = K_{-1/t}(-x/t) u(t, x)`, whose kernel factor is positive for $`t < 0`.
 
-For instance, `u = 1` is carried to the heat kernel itself, and the solution
-`u(t, x) = exp(bx + b²t)` to the translated kernel `K_t(x - 2b)`.
+For instance, $`u = 1` is carried to the heat kernel itself, and the solution
+$`u(t, x) = \exp(bx + b^2t)` to the translated kernel $`K_t(x - 2b)`.
 
 ## Main declarations
 
-* `TauCeti.appellTransform`: the Appell transform `K_t(x) u(-1/t, x/t)`.
-* `TauCeti.contDiffAt_appellTransform_uncurry`, `TauCeti.contDiffOn_appellTransform_uncurry`: the
-  transform of a function of class `Cⁿ` is of class `Cⁿ` on the corresponding set of positive
-  times.
-* `TauCeti.contDiffAt_appellTransform`: the same for the time slices.
-* `TauCeti.appellTransform_nonneg`: the transform preserves nonnegativity.
-* `TauCeti.hasDerivAt_appellTransform`: the identity for the heat operator above.
-* `TauCeti.hasDerivAt_appellTransform_of_deriv_eq`: the transform of a solution is a solution.
-* `TauCeti.appellTransform_neg_inv`: the inversion formula.
-* `TauCeti.appellTransform_one`, `TauCeti.appellTransform_exp`: the transforms of `1` and of
-  `exp(bx + b²t)`.
+* {forward}`TauCeti.appellTransform`: the Appell transform $`K_t(x) u(-1/t, x/t)`.
+* {forward}`TauCeti.contDiffAt_appellTransform_uncurry`,
+  {forward}`TauCeti.contDiffOn_appellTransform_uncurry`: the transform of a function of class $`C^n`
+  is of class $`C^n` on the corresponding set of positive times.
+* {forward}`TauCeti.contDiffAt_appellTransform`: the same for the time slices.
+* {forward}`TauCeti.appellTransform_nonneg`: the transform preserves nonnegativity.
+* {forward}`TauCeti.hasDerivAt_appellTransform`: the identity for the heat operator above.
+* {forward}`TauCeti.hasDerivAt_appellTransform_of_deriv_eq`: the transform of a solution is a
+  solution.
+* {forward}`TauCeti.appellTransform_neg_inv`: the inversion formula.
+* {forward}`TauCeti.appellTransform_one`, {forward}`TauCeti.appellTransform_exp`: the transforms of
+  $`1` and of $`\exp(bx + b^2t)`.
 
 ## References
 
-* P. Appell, *Sur l'équation `∂²z/∂x² - ∂z/∂y = 0` et la théorie de la chaleur*, J. Math. Pures
-  Appl. (4) 8 (1892), 187–216.
-* D. V. Widder, *The role of the Appell transformation in the theory of heat conduction*, Trans.
+* P. Appell, _Sur l'équation $`\partial^2 z/\partial x^2 - \partial z/\partial y = 0` et la théorie
+  de la chaleur_, J. Math. Pures Appl. (4) 8 (1892), 187–216.
+* D. V. Widder, _The role of the Appell transformation in the theory of heat conduction_, Trans.
   Amer. Math. Soc. 109 (1963), 121–134.
 * F. Güngör, *Equivalence and symmetries for linear parabolic equations and applications
   revisited*, arXiv:1501.01481, Example 2.4.
@@ -71,8 +76,8 @@ open Function Real Topology
 
 variable {u : ℝ → ℝ → ℝ} {t x : ℝ}
 
-/-- The **Appell transform** `K_t(x) u(-1/t, x/t)` of a function `u` of time and space on the line,
-where `K_t` is the heat kernel. It is meaningful for `t > 0`. -/
+/-- The *Appell transform* $`K_t(x) u(-1/t, x/t)` of a function {lean}`u` of time and space on the
+line, where $`K_t` is the heat kernel. It is meaningful for $`t > 0`. -/
 def appellTransform (u : ℝ → ℝ → ℝ) (t x : ℝ) : ℝ :=
   heatKernel t x * u (-t⁻¹) (x / t)
 
@@ -86,13 +91,13 @@ private theorem appellTransform_eq (u : ℝ → ℝ → ℝ) (t : ℝ) :
     appellTransform u t = fun y ↦ heatKernel t y * u (-t⁻¹) (y / t) :=
   funext (appellTransform_apply u t)
 
-/-- The Appell transform of the constant `1` is the heat kernel. -/
+/-- The Appell transform of the constant $`1` is the heat kernel. -/
 @[simp]
 theorem appellTransform_one (t x : ℝ) : appellTransform (fun _ _ ↦ 1) t x = heatKernel t x := by
   simp [appellTransform_apply]
 
-/-- The Appell transform of the solution `exp(bx + b²t)` of the heat equation is the translated
-heat kernel `K_t(x - 2b)`. -/
+/-- The Appell transform of the solution $`\exp(bx + b^2t)` of the heat equation is the translated
+heat kernel $`K_t(x - 2b)`. -/
 theorem appellTransform_exp (b t x : ℝ) :
     appellTransform (fun s y ↦ exp (b * y + b ^ 2 * s)) t x = heatKernel t (x - 2 * b) := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -102,9 +107,9 @@ theorem appellTransform_exp (b t x : ℝ) :
     field_simp
     ring
 
-/-- **Inversion of the Appell transform.** For `t ≠ 0`, the transform of `u` at
-`(-1/t, -x/t)` is `K_{-1/t}(-x/t) u(t, x)`. For `t < 0` the kernel factor is positive, so this
-recovers `u` on negative times from its transform on positive times. -/
+/-- *Inversion of the Appell transform.* For $`t \ne 0`, the transform of {lean}`u` at
+$`(-1/t, -x/t)` is $`K_{-1/t}(-x/t) u(t, x)`. For $`t < 0` the kernel factor is positive, so this
+recovers {lean}`u` on negative times from its transform on positive times. -/
 theorem appellTransform_neg_inv (u : ℝ → ℝ → ℝ) (ht : t ≠ 0) (x : ℝ) :
     appellTransform u (-t⁻¹) (-x / t) = heatKernel (-t⁻¹) (-x / t) * u t x := by
   have hx : -x / t / -t⁻¹ = x := by field_simp
@@ -116,21 +121,21 @@ private theorem uncurry_appellTransform (u : ℝ → ℝ → ℝ) :
       fun p : ℝ × ℝ ↦ heatKernel p.1 p.2 * uncurry u (-p.1⁻¹, p.2 / p.1) :=
   funext fun p ↦ appellTransform_apply u p.1 p.2
 
-/-- The change of variables `(t, x) ↦ (-1/t, x/t)` is smooth away from `t = 0`. -/
+/-- The change of variables $`(t, x) \mapsto (-1/t, x/t)` is smooth away from $`t = 0`. -/
 private theorem contDiffAt_appellMap {p : ℝ × ℝ} (hp : p.1 ≠ 0) {n : WithTop ℕ∞} :
     ContDiffAt ℝ n (fun q : ℝ × ℝ ↦ (-q.1⁻¹, q.2 / q.1)) p :=
   (contDiffAt_fst.inv hp).neg.prodMk (contDiffAt_snd.div contDiffAt_fst hp)
 
-/-- The Appell transform of a function of class `Cⁿ` near `(-1/t, x/t)` is of class `Cⁿ` near
-`(t, x)`, for `t > 0`. -/
+/-- The Appell transform of a function of class $`C^n` near $`(-1/t, x/t)` is of class $`C^n` near
+$`(t, x)`, for $`t > 0`. -/
 theorem contDiffAt_appellTransform_uncurry {n : WithTop ℕ∞} (ht : 0 < t)
     (hu : ContDiffAt ℝ n (uncurry u) (-t⁻¹, x / t)) :
     ContDiffAt ℝ n (uncurry (appellTransform u)) (t, x) := by
   rw [uncurry_appellTransform]
   exact (contDiffAt_heatKernel_uncurry ht).mul (hu.comp (t, x) (contDiffAt_appellMap ht.ne'))
 
-/-- The Appell transform of a function of class `Cⁿ` on `S` is of class `Cⁿ` on the set of
-`(t, x)` with `t > 0` and `(-1/t, x/t) ∈ S`. -/
+/-- The Appell transform of a function of class $`C^n` on {lean}`S` is of class $`C^n` on the set of
+$`(t, x)` with $`t > 0` and $`(-1/t, x/t) \in S`. -/
 theorem contDiffOn_appellTransform_uncurry {n : WithTop ℕ∞} {S : Set (ℝ × ℝ)}
     (hu : ContDiffOn ℝ n (uncurry u) S) :
     ContDiffOn ℝ n (uncurry (appellTransform u)) {p | 0 < p.1 ∧ (-p.1⁻¹, p.2 / p.1) ∈ S} := by
@@ -140,15 +145,15 @@ theorem contDiffOn_appellTransform_uncurry {n : WithTop ℕ∞} {S : Set (ℝ ×
     ((hu _ hpS).comp p ((contDiffAt_appellMap hp.ne').contDiffWithinAt
       (s := {q | 0 < q.1 ∧ (-q.1⁻¹, q.2 / q.1) ∈ S})) fun _ hq ↦ hq.2)
 
-/-- A time slice of the Appell transform is of class `Cⁿ` at `x` when the slice of `u` at time
-`-1/t` is of class `Cⁿ` at `x/t`. -/
+/-- A time slice of the Appell transform is of class $`C^n` at {lean}`x` when the slice of {lean}`u`
+at time $`-1/t` is of class $`C^n` at $`x/t`. -/
 theorem contDiffAt_appellTransform {n : WithTop ℕ∞} (hu : ContDiffAt ℝ n (u (-t⁻¹)) (x / t)) :
     ContDiffAt ℝ n (appellTransform u t) x := by
   rw [appellTransform_eq]
   exact (contDiff_heatKernel t).contDiffAt.mul (hu.comp x (contDiffAt_id.div_const t))
 
-/-- The Appell transform of a function which is nonnegative at `(-1/t, x/t)` is nonnegative at
-`(t, x)`, for `t ≥ 0`. -/
+/-- The Appell transform of a function which is nonnegative at $`(-1/t, x/t)` is nonnegative at
+$`(t, x)`, for $`t \ge 0`. -/
 theorem appellTransform_nonneg (ht : 0 ≤ t) (hu : 0 ≤ u (-t⁻¹) (x / t)) :
     0 ≤ appellTransform u t x := by
   rw [appellTransform_apply, heatKernel_apply]
@@ -156,8 +161,8 @@ theorem appellTransform_nonneg (ht : 0 ≤ t) (hu : 0 ≤ u (-t⁻¹) (x / t)) :
 
 /-! ### The heat operator of the Appell transform -/
 
-/-- The first derivative in space of the Appell transform near `x`, when the slice of `u` at time
-`-1/t` is of class `C¹` near `x/t`. -/
+/-- The first derivative in space of the Appell transform near {lean}`x`, when the slice of
+{lean}`u` at time $`-1/t` is of class $`C^1` near $`x/t`. -/
 private theorem deriv_appellTransform_eventuallyEq (hu : ContDiffAt ℝ 1 (u (-t⁻¹)) (x / t)) :
     deriv (appellTransform u t) =ᶠ[𝓝 x] fun y ↦
       -(2 * t)⁻¹ * (heatKernel t y * y) * u (-t⁻¹) (y / t) +
@@ -168,8 +173,8 @@ private theorem deriv_appellTransform_eventuallyEq (hu : ContDiffAt ℝ 1 (u (-t
   exact ((hasDerivAt_heatKernel_real_space t y).mul
     (hy.hasDerivAt.comp y ((hasDerivAt_id' y).div_const t))).deriv
 
-/-- The second derivative in space of the Appell transform, when the slice of `u` at time `-1/t`
-is of class `C²` at `x/t`. -/
+/-- The second derivative in space of the Appell transform, when the slice of {lean}`u` at time
+$`-1/t` is of class $`C^2` at $`x/t`. -/
 private theorem iteratedDeriv_two_appellTransform (hu : ContDiffAt ℝ 2 (u (-t⁻¹)) (x / t)) :
     iteratedDeriv 2 (appellTransform u t) x =
       (x ^ 2 / (4 * t ^ 2) - (2 * t)⁻¹) * heatKernel t x * u (-t⁻¹) (x / t) -
@@ -189,9 +194,11 @@ private theorem iteratedDeriv_two_appellTransform (hu : ContDiffAt ℝ 2 (u (-t�
   · field_simp
     ring
 
-/-- **The heat operator of the Appell transform.** Let `t > 0` and let `u` be of class `C²` near
-`(-1/t, x/t)`. Then the Appell transform `v` of `u` is differentiable in time at `(t, x)`, and
-`∂ₜv(t, x) = ∂ₓ²v(t, x) + t⁻² K_t(x) (∂ₜu - ∂ₓ²u)(-1/t, x/t)`. -/
+/-- *The heat operator of the Appell transform.* Let $`t > 0` and let {lean}`u` be of class $`C^2`
+near $`(-1/t, x/t)`. Then the Appell transform $`v` of {lean}`u` is differentiable in time at
+$`(t, x)`, and
+$`\partial_t v(t, x) = \partial_x^2 v(t, x) + t^{-2} K_t(x) (\partial_t u - \partial_x^2 u)(-1/t, x/t)`.
+-/
 theorem hasDerivAt_appellTransform (ht : 0 < t) (hu : ContDiffAt ℝ 2 (uncurry u) (-t⁻¹, x / t)) :
     HasDerivAt (fun s ↦ appellTransform u s x)
       (iteratedDeriv 2 (appellTransform u t) x + heatKernel t x / t ^ 2 *
@@ -223,9 +230,10 @@ theorem hasDerivAt_appellTransform (ht : 0 < t) (hu : ContDiffAt ℝ 2 (uncurry 
   field_simp
   ring
 
-/-- **The Appell transform of a solution is a solution.** Let `t > 0` and let `u` be of class
-`C²` near `(-1/t, x/t)`, with `∂ₜu = ∂ₓ²u` at `(-1/t, x/t)`. Then the Appell transform
-`v` of `u` is differentiable in time at `(t, x)` and solves `∂ₜv = ∂ₓ²v` there. -/
+/-- *The Appell transform of a solution is a solution.* Let $`t > 0` and let {lean}`u` be of class
+$`C^2` near $`(-1/t, x/t)`, with $`\partial_t u = \partial_x^2 u` at $`(-1/t, x/t)`. Then the Appell
+transform $`v` of {lean}`u` is differentiable in time at $`(t, x)` and solves
+$`\partial_t v = \partial_x^2 v` there. -/
 theorem hasDerivAt_appellTransform_of_deriv_eq (ht : 0 < t)
     (hu : ContDiffAt ℝ 2 (uncurry u) (-t⁻¹, x / t))
     (hsol : deriv (fun s ↦ u s (x / t)) (-t⁻¹) = iteratedDeriv 2 (u (-t⁻¹)) (x / t)) :

@@ -11,22 +11,26 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Function.L2Space.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Biot–Savart velocities of vorticities bounded in `L¹ ∩ L^∞`
+# Biot–Savart velocities of vorticities bounded in $`L^1 \cap L^{\infty}`
 
-For a vorticity `w` with `∫ |w| ≤ A` and `|w| ≤ M` almost everywhere, the velocity
-`u = w ⋆ K` is bounded by `√(2 A M / π)`
-(`Orientation.norm_convolution_biotSavartKernel_le_of_integral_norm_le`), and the pairing
-`∫ w ⟪u, ∇ζ⟫` with a `C¹` function `ζ` is integrable
-(`Orientation.integrable_mul_fderiv_convolution_biotSavartKernel`) and bounded accordingly
-(`Orientation.norm_integral_mul_fderiv_convolution_biotSavartKernel_le`).
+For a vorticity $`w` with $`\int |w| \le A` and $`|w| \le M` almost everywhere, the velocity
+$`u = w \star K` is bounded by $`\sqrt{2 A M / \pi}`
+({forward}`Orientation.norm_convolution_biotSavartKernel_le_of_integral_norm_le`), and the pairing
+$`\int w \langle u, \nabla \zeta \rangle` with a $`C^1` function $`\zeta` is integrable
+({forward}`Orientation.integrable_mul_fderiv_convolution_biotSavartKernel`) and bounded accordingly
+({forward}`Orientation.norm_integral_mul_fderiv_convolution_biotSavartKernel_le`).
 
-Truncating the Biot–Savart integral to an annulus `r ≤ |x - y| ≤ R` changes it by at most
-`M r + A / (2 π R)` (`Orientation.norm_convolution_biotSavartKernel_sub_setIntegral_le`).
-Each truncation is a finite sum of `L²` pairings, so the velocity of a family of vorticities that
-is bounded in `L¹ ∩ L^∞` and weakly continuous in `L²` is continuous in time at every point
-(`Orientation.continuousOn_convolution_biotSavartKernel_of_continuousOn_integral_mul`).
+Truncating the Biot–Savart integral to an annulus $`r \le |x - y| \le R` changes it by at most
+$`M r + A / (2 \pi R)`
+({forward}`Orientation.norm_convolution_biotSavartKernel_sub_setIntegral_le`). Each truncation is a
+finite sum of $`L^2` pairings, so the velocity of a family of vorticities that is bounded in
+$`L^1 \cap L^{\infty}` and weakly continuous in $`L^2` is continuous in time at every point
+({forward}`Orientation.continuousOn_convolution_biotSavartKernel_of_continuousOn_integral_mul`).
 -/
 
 public noncomputable section
@@ -42,8 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] [MeasurableSpace E] [BorelSpace E]
   (o : Orientation ℝ E (Fin 2))
 
-/-- The velocity of a vorticity bounded by `A` in `L¹` and by `M` in `L^∞` is bounded by
-`√(2 A M / π)`. -/
+/-- The velocity of a vorticity bounded by {lean}`A` in $`L^1` and by {lean}`M` in $`L^{\infty}` is
+bounded by $`\sqrt{2 A M / \pi}`. -/
 theorem norm_convolution_biotSavartKernel_le_of_integral_norm_le {w : E → ℝ} {A M : ℝ}
     (hM0 : 0 ≤ M) (hw : Integrable w) (hA : ∫ y, ‖w y‖ ≤ A) (hM : ∀ᵐ y, ‖w y‖ ≤ M) (x : E) :
     ‖(w ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x‖ ≤ √(2 * A * M / π) :=
@@ -51,8 +55,9 @@ theorem norm_convolution_biotSavartKernel_le_of_integral_norm_le {w : E → ℝ}
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
       (by linarith : 2 * ∫ y, ‖w y‖ ≤ 2 * A) hM0) Real.pi_pos.le))
 
-/-- Let `w` be an integrable vorticity with `|w| ≤ M` almost everywhere, with velocity
-`u = w ⋆ K`, and let `ζ` be `C¹` with `‖∇ζ‖ ≤ Dζ`. Then `w ⟪u, ∇ζ⟫` is integrable. -/
+/-- Let {lean}`w` be an integrable vorticity with $`|w| \le M` almost everywhere, with velocity
+$`u = w \star K`, and let {lean}`ζ` be $`C^1` with $`\|\nabla \zeta\| \le D\zeta`. Then
+$`w \langle u, \nabla \zeta \rangle` is integrable. -/
 theorem integrable_mul_fderiv_convolution_biotSavartKernel {w : E → ℝ} {M Dζ : ℝ} {ζ : E → ℝ}
     (hw : Integrable w) (hM : ∀ᵐ y, ‖w y‖ ≤ M) (hζ : ContDiff ℝ 1 ζ)
     (hDζ : ∀ x, ‖fderiv ℝ ζ x‖ ≤ Dζ) :
@@ -63,9 +68,10 @@ theorem integrable_mul_fderiv_convolution_biotSavartKernel {w : E → ℝ} {M D�
       (o.norm_convolution_biotSavartKernel_le hw hM x) (norm_nonneg _)
       ((norm_nonneg _).trans (hDζ 0))))
 
-/-- Let `w` be a vorticity with `∫ |w| ≤ A` and `|w| ≤ M` almost everywhere, with velocity
-`u = w ⋆ K`, and let `‖∇ζ‖ ≤ Dζ`. Then `‖∫ w ⟪u, ∇ζ⟫‖ ≤ A Dζ V`, where `V = √(2 A M / π)` bounds
-`u`. -/
+/-- Let {lean}`w` be a vorticity with $`\int |w| \le A` and $`|w| \le M` almost everywhere, with
+velocity $`u = w \star K`, and let $`\|\nabla \zeta\| \le D\zeta`. Then
+$`\left\| \int w \langle u, \nabla \zeta \rangle \right\| \le A \, D\zeta \, V`, where
+$`V = \sqrt{2 A M / \pi}` bounds $`u`. -/
 theorem norm_integral_mul_fderiv_convolution_biotSavartKernel_le {w : E → ℝ} {A M Dζ : ℝ}
     {ζ : E → ℝ} (hM0 : 0 ≤ M) (hw : Integrable w) (hA : ∫ y, ‖w y‖ ≤ A)
     (hM : ∀ᵐ y, ‖w y‖ ≤ M) (hDζ : ∀ x, ‖fderiv ℝ ζ x‖ ≤ Dζ) :
@@ -81,8 +87,8 @@ theorem norm_integral_mul_fderiv_convolution_biotSavartKernel_le {w : E → ℝ}
   · rw [integral_mul_const]
     exact mul_le_mul_of_nonneg_right hA (mul_nonneg hDζ0 (Real.sqrt_nonneg _))
 
-/-- Outside the annulus `r ≤ |x - y| ≤ R`, the Biot–Savart integral of `w` at `x` is at most
-`M r + A / (2 π R)`. -/
+/-- Outside the annulus $`r \le |x - y| \le R`, the Biot–Savart integral of {lean}`w` at {lean}`x`
+is at most $`M r + A / (2 \pi R)`. -/
 theorem norm_convolution_biotSavartKernel_sub_setIntegral_le {w : E → ℝ} {A M r R : ℝ}
     (hM0 : 0 ≤ M) (hw : Integrable w) (hA : ∫ y, ‖w y‖ ≤ A) (hM : ∀ᵐ y, ‖w y‖ ≤ M) (x : E)
     (hr : 0 ≤ r) (hR : 0 < R) :
@@ -129,9 +135,9 @@ theorem norm_convolution_biotSavartKernel_sub_setIntegral_le {w : E → ℝ} {A 
           integral_mul_const]
     _ ≤ M * r + A * (2 * π * R)⁻¹ := by gcongr
 
-/-- **Continuity of the velocity in time.** Let `w t` be bounded in `L¹ ∩ L^∞` for `t ∈ S` and
-weakly continuous in `L²` on `S`. Then the velocity `w t ⋆ K` is continuous on `S` at every
-point. -/
+/-- *Continuity of the velocity in time.* Let $`w(t)` be bounded in $`L^1 \cap L^{\infty}` for
+$`t \in S` and weakly continuous in $`L^2` on {lean}`S`. Then the velocity $`w(t) \star K` is
+continuous on {lean}`S` at every point. -/
 theorem continuousOn_convolution_biotSavartKernel_of_continuousOn_integral_mul {S : Set ℝ}
     {w : ℝ → E → ℝ} {A M : ℝ} (hM0 : 0 ≤ M) (hw : ∀ t ∈ S, Integrable (w t))
     (hA : ∀ t ∈ S, ∫ y, ‖w t y‖ ≤ A) (hM : ∀ t ∈ S, ∀ᵐ y, ‖w t y‖ ≤ M)

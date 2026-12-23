@@ -16,52 +16,64 @@ import TauCeti.Analysis.Distribution.TestFunction.Lp
 import TauCeti.Analysis.Fourier.Postcomposition
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Complexification
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Helmholtz–Weyl decomposition and the Leray projection on the Fourier side
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure. The Fourier
-transform `û` of a real field `u ∈ L²(E; E)` takes values in the Hilbert-space complexification
-`E_ℂ = WithLp 2 (Complexification E)`: it is the `L²` Fourier transform of `u` followed by the
-isometric inclusion `E → E_ℂ`. On the Fourier side the Helmholtz–Weyl decomposition is pointwise:
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure. The Fourier
+transform {forward_lean}`û` of a real field $`u \in L^2(E; E)` takes values in the Hilbert-space
+complexification $`E_{\mathbb{C}} = \operatorname{WithLp}(2, \operatorname{Complexification}(E))`:
+it is the $`L^2` Fourier transform of $`u` followed by the isometric inclusion
+$`E \to E_{\mathbb{C}}`. On the Fourier side the Helmholtz–Weyl decomposition is pointwise:
 
-* `u` is solenoidal exactly when `û(ξ)` is orthogonal to `ξ` for almost every `ξ`;
-* `u` is a gradient exactly when `û(ξ)` is a complex multiple of `ξ` for almost every `ξ`;
-* the Leray projection `ℙ` acts at each frequency as the orthogonal projection onto the
-  complement of `ξ`, `(ℙu)^(ξ) = û(ξ) - (⟪ξ, û(ξ)⟫ / ‖ξ‖²) ξ`.
+* $`u` is solenoidal exactly when $`\hat{u}(\xi)` is orthogonal to $`\xi` for almost every $`\xi`;
+* $`u` is a gradient exactly when $`\hat{u}(\xi)` is a complex multiple of $`\xi` for almost every
+  $`\xi`;
+* the Leray projection $`\mathbb{P}` acts at each frequency as the orthogonal projection onto the
+  complement of $`\xi`,
+  $`\widehat{\mathbb{P}u}(\xi) = \hat{u}(\xi) - \frac{\langle \xi, \hat{u}(\xi) \rangle}{\|\xi\|^2} \xi`.
 
-So `ℙ` is the Fourier multiplier with the matrix symbol `1 - ξ ⊗ ξ / ‖ξ‖²`, whose entries are
-products of symbols of Riesz transforms. In components along an orthonormal basis, with `Rⱼ` the
-Riesz transform of symbol `-i ξⱼ / ‖ξ‖`, this is the **Riesz-transform formula**
+So $`\mathbb{P}` is the Fourier multiplier with the matrix symbol
+$`1 - \xi \otimes \xi / \|\xi\|^2`, whose entries are products of symbols of Riesz transforms. In
+components along an orthonormal basis, with $`R_j` the Riesz transform of symbol
+$`-i \xi_j / \|\xi\|`, this is the *Riesz-transform formula*
 
-`(ℙu)ⱼ = uⱼ + ∑ₖ Rⱼ Rₖ uₖ`.
+$`(\mathbb{P}u)_j = u_j + \sum_k R_j R_k u_k`.
 
-Through this formula the `Lᵖ` bounds for the Riesz transforms, `1 < p < ∞`, give `Lᵖ` bounds for
-`ℙ`. The Riesz transforms act on complex-valued functions, so a component `⟪v, u⟫` is regarded as a
-complex function, `(Complex.ofRealCLM ∘L innerSL ℝ v).compLp u`. The Riesz transforms map real
-functions to real functions (`TauCeti.star_rieszTransform_apply`), so every term of the formula is
-real.
+Through this formula the $`L^p` bounds for the Riesz transforms, $`1 < p < \infty`, give $`L^p`
+bounds for $`\mathbb{P}`. The Riesz transforms act on complex-valued functions, so a component
+$`\langle v, u \rangle` is regarded as a complex function, the image of $`u` under
+{name}`ContinuousLinearMap.compLp` of the composite of $`\langle v, \cdot \rangle`
+({name}`innerSL`) with the inclusion $`\mathbb{R} \to \mathbb{C}` ({name}`Complex.ofRealCLM`).
+The Riesz transforms map real functions to real functions
+({name}`TauCeti.star_rieszTransform_apply`), so every term of the formula is real.
 
 ## The argument
 
-If `u` is solenoidal, then `∑ⱼ ∂ⱼuⱼ = 0` as a tempered distribution, and its Fourier transform is
-`2πi ⟪ξ, û(ξ)⟫`. If `u` is a gradient, then it is curl free, `∂ᵢuⱼ = ∂ⱼuᵢ`, so `ξᵢ ûⱼ = ξⱼ ûᵢ` and
-`û(ξ)` is a multiple of `ξ`. Applied to the two terms of `u = ℙu + (u - ℙu)`, these give the
-formula for `ℙ`, and the converses follow from the formula.
+If $`u` is solenoidal, then $`\sum_j \partial_j u_j = 0` as a tempered distribution, and its Fourier
+transform is $`2\pi i \langle \xi, \hat{u}(\xi) \rangle`. If $`u` is a gradient, then it is curl
+free, $`\partial_i u_j = \partial_j u_i`, so $`\xi_i \hat{u}_j = \xi_j \hat{u}_i` and
+$`\hat{u}(\xi)` is a multiple of $`\xi`. Applied to the two terms of
+$`u = \mathbb{P}u + (u - \mathbb{P}u)`, these give the formula for $`\mathbb{P}`, and the converses
+follow from the formula.
 
 ## Main declarations
 
-* `TauCeti.coeFn_fourier_lerayProjection`: the symbol of the Leray projection, and
-  `TauCeti.coeFn_fourier_compLp_lerayProjection`, its form for a single component.
-* `TauCeti.mem_solenoidalLp_two_iff_ae_inner_fourier_eq_zero`: solenoidal fields on the Fourier
+* {forward}`TauCeti.coeFn_fourier_lerayProjection`: the symbol of the Leray projection, and
+  {forward}`TauCeti.coeFn_fourier_compLp_lerayProjection`, its form for a single component.
+* {forward}`TauCeti.mem_solenoidalLp_two_iff_ae_inner_fourier_eq_zero`: solenoidal fields on the
+  Fourier side.
+* {forward}`TauCeti.mem_wassersteinTangentSpace_iff_ae_fourier_mem_span`: gradients on the Fourier
   side.
-* `TauCeti.mem_wassersteinTangentSpace_iff_ae_fourier_mem_span`: gradients on the Fourier side.
-* `TauCeti.compLp_lerayProjection_eq_add_sum_rieszTransform`: the Riesz-transform formula for the
-  Leray projection.
+* {forward}`TauCeti.compLp_lerayProjection_eq_add_sum_rieszTransform`: the Riesz-transform formula
+  for the Leray projection.
 
 ## References
 
-* T. Tao, *254A, Notes 1: Local well-posedness of the Navier–Stokes equations*, 2018,
+* T. Tao, _254A, Notes 1: Local well-posedness of the Navier–Stokes equations_, 2018,
   Exercise 17.
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a
   modern review of Sur le mouvement d'un liquide visqueux emplissant l'espace*,
@@ -157,10 +169,12 @@ private theorem ae_norm_sq_smul_fourier_eq {u : Lp E 2 (volume : Measure E)}
     OrthonormalBasis.complexifyL2_apply, complexification_inner_toLp_ofReal,
     real_inner_comm ξ] using h₁ i j
 
-/-- **The symbol of the Leray projection.** On the Fourier side, `ℙ` is the orthogonal projection
-onto the complement of the frequency: `(ℙu)^(ξ) = û(ξ) - (⟪ξ, û(ξ)⟫ / ‖ξ‖²) ξ` for almost every
-`ξ`. Here `û` is the Fourier transform of `u` regarded as a field with values in the
-complexification of `E`, whose inner product is conjugate-linear in the first variable. -/
+/-- *The symbol of the Leray projection.* On the Fourier side, $`\mathbb{P}` is the orthogonal
+projection onto the complement of the frequency:
+$`\widehat{\mathbb{P}u}(\xi) = \hat{u}(\xi) - \frac{\langle \xi, \hat{u}(\xi) \rangle}{\|\xi\|^2} \xi`
+for almost every $`\xi`. Here {forward_lean}`û` is the Fourier transform of {lean}`u` regarded as a
+field with values in the complexification of {lean}`E`, whose inner product is conjugate-linear in
+the first variable. -/
 theorem coeFn_fourier_lerayProjection (u : Lp E 2 (volume : Measure E)) :
     (𝓕 ((complexificationOfRealₗᵢ E).compLpₗᵢ 2 volume (lerayProjection volume u)) :
       Lp (WithLp 2 (Complexification E)) 2 (volume : Measure E)) =ᵐ[volume] fun ξ ↦
@@ -197,8 +211,8 @@ private theorem coeFn_fourier_ae_eq_iff {u v : Lp E 2 (volume : Measure E)} :
   refine ⟨fun h ↦ ((complexificationOfRealₗᵢ E).compLpₗᵢ 2 volume).injective ?_, fun h ↦ by rw [h]⟩
   simpa only [FourierTransform.fourierInv_fourier_eq] using congrArg 𝓕⁻ (Lp.ext h)
 
-/-- **Solenoidal fields on the Fourier side.** A square integrable field `u` is solenoidal exactly
-when `⟪ξ, û(ξ)⟫ = 0` for almost every `ξ`. -/
+/-- *Solenoidal fields on the Fourier side.* A square integrable field {lean}`u` is solenoidal
+exactly when $`\langle \xi, \hat{u}(\xi) \rangle = 0` for almost every $`\xi`. -/
 theorem mem_solenoidalLp_two_iff_ae_inner_fourier_eq_zero {u : Lp E 2 (volume : Measure E)} :
     u ∈ solenoidalLp E 2 volume ↔ ∀ᵐ ξ, ⟪toLp 2 (Complexification.ofReal ξ),
       𝓕 ((complexificationOfRealₗᵢ E).compLpₗᵢ 2 volume u) ξ⟫_ℂ = 0 := by
@@ -207,10 +221,10 @@ theorem mem_solenoidalLp_two_iff_ae_inner_fourier_eq_zero {u : Lp E 2 (volume : 
   filter_upwards [coeFn_fourier_lerayProjection u, h] with ξ h₁ h₂
   rw [h₁, h₂, zero_div, zero_smul, sub_zero]
 
-/-- **Gradients on the Fourier side.** A square integrable field `u` is a limit of gradients of
+/-- *Gradients on the Fourier side.* A square integrable field {lean}`u` is a limit of gradients of
 test functions (equivalently a weak gradient, see
-`TauCeti.mem_wassersteinTangentSpace_iff_exists_hasWeakFDerivOn`) exactly when `û(ξ)` is a complex
-multiple of `ξ` for almost every `ξ`. -/
+{name}`TauCeti.mem_wassersteinTangentSpace_iff_exists_hasWeakFDerivOn`) exactly when $`\hat{u}(\xi)`
+is a complex multiple of $`\xi` for almost every $`\xi`. -/
 theorem mem_wassersteinTangentSpace_iff_ae_fourier_mem_span {u : Lp E 2 (volume : Measure E)} :
     u ∈ wassersteinTangentSpace volume ↔ ∀ᵐ ξ,
       𝓕 ((complexificationOfRealₗᵢ E).compLpₗᵢ 2 volume u) ξ ∈
@@ -228,9 +242,10 @@ theorem mem_wassersteinTangentSpace_iff_ae_fourier_mem_span {u : Lp E 2 (volume 
 
 variable {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
 
-/-- **The symbol of the Leray projection, in components.** In every orthonormal basis `eₖ`, the
-Fourier transform of the component of `ℙu` along `v` is
-`(ℙu)ᵥ^(ξ) = ûᵥ(ξ) - ∑ₖ (⟪ξ, v⟫ ⟪ξ, eₖ⟫ / ‖ξ‖²) ûₖ(ξ)` for almost every `ξ`. -/
+/-- *The symbol of the Leray projection, in components.* In every orthonormal basis $`e_k`, the
+Fourier transform of the component of $`\mathbb{P}u` along {lean}`v` is
+$`\widehat{(\mathbb{P}u)_v}(\xi) = \hat{u}_v(\xi) - \sum_k \frac{\langle \xi, v \rangle \langle \xi, e_k \rangle}{\|\xi\|^2} \hat{u}_k(\xi)`
+for almost every $`\xi`. -/
 theorem coeFn_fourier_compLp_lerayProjection (v : E) (u : Lp E 2 (volume : Measure E)) :
     (𝓕 ((Complex.ofRealCLM ∘L innerSL ℝ v).compLp (lerayProjection volume u)) :
       Lp ℂ 2 (volume : Measure E)) =ᵐ[volume] fun ξ ↦
@@ -247,9 +262,11 @@ theorem coeFn_fourier_compLp_lerayProjection (v : E) (u : Lp E 2 (volume : Measu
   push_cast
   ring
 
-/-- **The Riesz-transform formula for the Leray projection.** In every orthonormal basis `eₖ`, the
-component of `ℙu` along `v` is `⟪v, ℙu⟫ = ⟪v, u⟫ + ∑ₖ R_v Rₖ ⟪eₖ, u⟫`; for `v = eⱼ` this reads
-`(ℙu)ⱼ = uⱼ + ∑ₖ Rⱼ Rₖ uₖ`. The components are regarded as complex functions. -/
+/-- *The Riesz-transform formula for the Leray projection.* In every orthonormal basis $`e_k`, the
+component of $`\mathbb{P}u` along {lean}`v` is
+$`\langle v, \mathbb{P}u \rangle = \langle v, u \rangle + \sum_k R_v R_k \langle e_k, u \rangle`;
+for $`v = e_j` this reads $`(\mathbb{P}u)_j = u_j + \sum_k R_j R_k u_k`. The components are regarded
+as complex functions. -/
 theorem compLp_lerayProjection_eq_add_sum_rieszTransform (v : E)
     (u : Lp E 2 (volume : Measure E)) :
     (Complex.ofRealCLM ∘L innerSL ℝ v).compLp (lerayProjection volume u) =

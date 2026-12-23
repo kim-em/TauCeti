@@ -9,53 +9,58 @@ public import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Analysis.Normed.Module.Multilinear.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial and time derivatives on parabolic Hölder spaces of every order
 
 In the parabolic scaling a spatial derivative has order one and a time derivative has order two.
 This file shows that differentiation lowers the order of the bounded parabolic Hölder spaces
-`C_{par,b}^{k+α}` (`TauCeti.ParabolicCkHolderSpace`) accordingly: the spatial derivative
-`u ↦ D_x u` is a continuous linear map
+$`C_{par,b}^{k+\alpha}` ({name}`TauCeti.ParabolicCkHolderSpace`) accordingly: the spatial derivative
+$`u \mapsto D_x u` is a continuous linear map
 
-`C_{par,b}^{(k+1)+α}(E × [a, b], F) → C_{par,b}^{k+α}(E × [a, b], E →L[ℝ] F)`
+$`C_{par,b}^{(k+1)+\alpha}(E \times [a, b], F) \to C_{par,b}^{k+\alpha}(E \times [a, b], E \to_{L[\mathbb{R}]} F)`
 
-and the time derivative `u ↦ ∂ₜu`, taken within `[a, b]` and so one-sided at the endpoints, is a
-continuous linear map
+and the time derivative $`u \mapsto \partial_t u`, taken within $`[a, b]` and so one-sided at the
+endpoints, is a continuous linear map
 
-`C_{par,b}^{(k+2)+α}(E × [a, b], F) → C_{par,b}^{k+α}(E × [a, b], F)`,
+$`C_{par,b}^{(k+2)+\alpha}(E \times [a, b], F) \to C_{par,b}^{k+\alpha}(E \times [a, b], F)`,
 
-both of operator norm at most one. The two derivatives commute on `C_{par,b}^{(k+3)+α}`. These
-maps are the setting for the induction on the order in the Schauder theory of parabolic
-equations, where an equation for `u` in `C_{par,b}^{(k+3)+α}` is differentiated in space to give
-an equation for `D_x u` one order lower, and the equation itself recovers `∂ₜu`.
+both of operator norm at most one. The two derivatives commute on $`C_{par,b}^{(k+3)+\alpha}`. These
+maps are the setting for the induction on the order in the Schauder theory of parabolic equations,
+where an equation for $`u` in $`C_{par,b}^{(k+3)+\alpha}` is differentiated in space to give an
+equation for $`D_x u` one order lower, and the equation itself recovers $`\partial_t u`.
 
-The fields of `D_x u` are those of `u` with one more spatial derivative: the field
-`D_t^r D_x^m (D_x u)` is `D_t^r D_x^(m+1) u` with its last argument separated, by Mathlib's
-`ContinuousMultilinearMap.curryRight`
-(`TauCeti.ParabolicCkHolderSpace.mixedDerivL_spatialFDerivL_apply`). The fields of `∂ₜu` are those
-of `u` with one more time derivative, `D_t^r D_x^m (∂ₜu) = D_t^(r+1) D_x^m u`
-(`TauCeti.ParabolicCkHolderSpace.mixedDerivL_timeDerivL`). The Hölder fields of top order and the
-Hölder time slices one order below are carried along in the same way.
+The fields of $`D_x u` are those of $`u` with one more spatial derivative: the field
+$`D_t^r D_x^m (D_x u)` is $`D_t^r D_x^{m+1} u` with its last argument separated, by Mathlib's
+{name}`ContinuousMultilinearMap.curryRight`
+({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_spatialFDerivL_apply`). The fields of
+$`\partial_t u` are those of $`u` with one more time derivative,
+$`D_t^r D_x^m (\partial_t u) = D_t^{r+1} D_x^m u`
+({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_timeDerivL`). The Hölder fields of top order
+and the Hölder time slices one order below are carried along in the same way.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.spatialFDerivL`: the spatial derivative, with
-  `TauCeti.ParabolicCkHolderSpace.hasSpatialFDerivAt` identifying its values as the Fréchet
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialFDerivL`: the spatial derivative, with
+  {forward}`TauCeti.ParabolicCkHolderSpace.hasSpatialFDerivAt` identifying its values as the Fréchet
   derivative on each time slice.
-* `TauCeti.ParabolicCkHolderSpace.timeDerivL`: the time derivative, with
-  `TauCeti.ParabolicCkHolderSpace.hasTimeDerivWithinAt` identifying its values as the derivative
-  within `[a, b]`.
-* `TauCeti.ParabolicCkHolderSpace.norm_spatialFDerivL_le_one` and
-  `TauCeti.ParabolicCkHolderSpace.norm_timeDerivL_le_one`: both have operator norm at most one.
-* `TauCeti.ParabolicCkHolderSpace.spatialFDerivL_spatialFDerivL_apply`: applied twice, the spatial
-  derivative gives the curried field `D_t^0 D_x^2 u`, the spatial Hessian.
-* `TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialFDerivL`: the two derivatives commute.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeDerivL`: the time derivative, with
+  {forward}`TauCeti.ParabolicCkHolderSpace.hasTimeDerivWithinAt` identifying its values as the
+  derivative within $`[a, b]`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_spatialFDerivL_le_one` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.norm_timeDerivL_le_one`: both have operator norm at most
+  one.
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialFDerivL_spatialFDerivL_apply`: applied twice, the
+  spatial derivative gives the curried field $`D_t^0 D_x^2 u`, the spatial Hessian.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialFDerivL`: the two derivatives commute.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -72,9 +77,10 @@ namespace ParabolicCkHolderSpace
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- Comparing the norms of two elements term by term: if each term `(r, m)` of the norm of `g` is
-at most the term `e (r, m)` of the norm of `f`, for an injective reindexing `e` of the pairs of
-order at most `k` into those of order at most `k'`, then `‖g‖ ≤ ‖f‖`. -/
+/-- Comparing the norms of two elements term by term: if each term $`(r, m)` of the norm of
+{lean}`g` is at most the term $`e(r, m)` of the norm of {lean}`f`, for an injective reindexing
+{lean}`e` of the pairs of order at most {lean}`k` into those of order at most {lean}`k'`, then
+$`\|g\| \le \|f\|`. -/
 private theorem norm_le_norm_of_injective {k' : ℕ} {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace ℝ F'] (g : ParabolicCkHolderSpace k α E F' hab)
     (f : ParabolicCkHolderSpace k' α E F hab) (e : ℕ × ℕ → ℕ × ℕ)
@@ -94,8 +100,8 @@ private theorem norm_le_norm_of_injective {k' : ℕ} {F' : Type*} [NormedAddComm
 
 section Time
 
-/-- The time derivative of `u ∈ C_{par,b}^{(k+2)+α}`, built from the fields `D_t^(r+1) D_x^m u`;
-`timeDerivL` is its bundled form. -/
+/-- The time derivative of $`u \in C_{par,b}^{(k+2)+\alpha}`, built from the fields
+$`D_t^{r+1} D_x^m u`; {forward}`timeDerivL` is its bundled form. -/
 private def timeDeriv (u : ParabolicCkHolderSpace (k + 2) α E F hab) :
     ParabolicCkHolderSpace k α E F hab :=
   mk (fun r m ↦ mixedDerivL (r + 1) m u)
@@ -143,11 +149,11 @@ private theorem norm_timeDeriv_le (u : ParabolicCkHolderSpace (k + 2) α E F hab
   exact Prod.ext h.1 h.2
 
 variable (k α E F hab) in
-/-- **The time derivative** `u ↦ ∂ₜu` from `C_{par,b}^{(k+2)+α}` to `C_{par,b}^{k+α}`, taken
-within `[a, b]`, so one-sided at the endpoints (`ParabolicCkHolderSpace.timeDerivL_slabMk`). Its
-fields are those of `u` with one more time derivative
-(`ParabolicCkHolderSpace.mixedDerivL_timeDerivL`), and its operator norm is at most one
-(`ParabolicCkHolderSpace.norm_timeDerivL_le_one`). -/
+/-- *The time derivative* $`u \mapsto \partial_t u` from $`C_{par,b}^{(k+2)+\alpha}` to
+$`C_{par,b}^{k+\alpha}`, taken within $`[a, b]`, so one-sided at the endpoints
+({forward}`ParabolicCkHolderSpace.timeDerivL_slabMk`). Its fields are those of $`u` with one more
+time derivative ({forward}`ParabolicCkHolderSpace.mixedDerivL_timeDerivL`), and its operator norm is
+at most one ({forward}`ParabolicCkHolderSpace.norm_timeDerivL_le_one`). -/
 def timeDerivL :
     ParabolicCkHolderSpace (k + 2) α E F hab →L[ℝ] ParabolicCkHolderSpace k α E F hab :=
   LinearMap.mkContinuous
@@ -158,35 +164,35 @@ def timeDerivL :
       rw [one_mul]
       exact norm_timeDeriv_le u
 
-/-- The fields of the time derivative are those of `u` with one more time derivative:
-`D_t^r D_x^m (∂ₜu) = D_t^(r+1) D_x^m u`. -/
+/-- The fields of the time derivative are those of {lean}`u` with one more time derivative:
+$`D_t^r D_x^m (\partial_t u) = D_t^{r+1} D_x^m u`. -/
 @[simp]
 theorem mixedDerivL_timeDerivL (u : ParabolicCkHolderSpace (k + 2) α E F hab) (r m : ℕ) :
     mixedDerivL r m (timeDerivL k α E F hab u) = mixedDerivL (r + 1) m u :=
   mixedDerivL_timeDeriv u r m
 
-/-- The Hölder time slices of the time derivative are those of `u` with one more time
+/-- The Hölder time slices of the time derivative are those of {lean}`u` with one more time
 derivative. -/
 @[simp]
 theorem timeSliceL_timeDerivL (u : ParabolicCkHolderSpace (k + 2) α E F hab) (r m : ℕ) :
     timeSliceL r m (timeDerivL k α E F hab u) = timeSliceL (r + 1) m u :=
   timeSliceL_timeDeriv u r m
 
-/-- The Hölder fields of top order of the time derivative are those of `u` with one more time
+/-- The Hölder fields of top order of the time derivative are those of {lean}`u` with one more time
 derivative. -/
 @[simp]
 theorem mixedDerivHolderL_timeDerivL (u : ParabolicCkHolderSpace (k + 2) α E F hab) (r m : ℕ) :
     mixedDerivHolderL r m (timeDerivL k α E F hab u) = mixedDerivHolderL (r + 1) m u :=
   mixedDerivHolderL_timeDeriv u r m
 
-/-- The values of the time derivative are those of the field `D_t u`. -/
+/-- The values of the time derivative are those of the field $`D_t u`. -/
 @[simp]
 theorem timeDerivL_apply (u : ParabolicCkHolderSpace (k + 2) α E F hab) (p : slab (E := E) a b) :
     timeDerivL k α E F hab u p = mixedDerivL 1 0 u p 0 :=
   timeDeriv_apply u p
 
-/-- The values of the time derivative are the derivatives of the time slices of `u` within
-`[a, b]`, one-sided at the endpoints. -/
+/-- The values of the time derivative are the derivatives of the time slices of {lean}`u` within
+$`[a, b]`, one-sided at the endpoints. -/
 theorem timeDerivL_slabMk (u : ParabolicCkHolderSpace (k + 2) α E F hab) (x : E) (t : Icc a b) :
     timeDerivL k α E F hab u (slabMk x t) =
       derivWithin (ParabolicC2HolderSpace.timeExtension hab.le u x) (Icc a b) t := by
@@ -194,7 +200,9 @@ theorem timeDerivL_slabMk (u : ParabolicCkHolderSpace (k + 2) α E F hab) (x : E
     ContinuousMultilinearMap.curry0_apply]
   exact timeDerivL_apply u _
 
-/-- The time slices of `u` have derivative `∂ₜu` within `[a, b]`, one-sided at the endpoints. -/
+/-- The time slices of {lean}`u` have derivative $`\partial_t u` within $`[a, b]`, one-sided at the
+endpoints.
+-/
 theorem hasTimeDerivWithinAt (u : ParabolicCkHolderSpace (k + 2) α E F hab) (x : E)
     (t : Icc a b) :
     HasDerivWithinAt (ParabolicC2HolderSpace.timeExtension hab.le u x)
@@ -212,7 +220,7 @@ theorem hasTimeDerivWithinAt (u : ParabolicCkHolderSpace (k + 2) α E F hab) (x 
 theorem norm_timeDerivL_le_one : ‖timeDerivL k α E F hab‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The time derivative of `u` has norm at most `‖u‖`. -/
+/-- The time derivative of {lean}`u` has norm at most $`\|u\|`. -/
 theorem norm_timeDerivL_le (u : ParabolicCkHolderSpace (k + 2) α E F hab) :
     ‖timeDerivL k α E F hab u‖ ≤ ‖u‖ :=
   norm_timeDeriv_le u
@@ -223,10 +231,10 @@ end Time
 
 section Space
 
-/-- A local shortcut for the norm on operator-valued fields. Without it and the following
-shortcuts, the multilinear operator-valued fields `E [×m]→L[ℝ] E →L[ℝ] F` of the spatial derivative
-receive the seminormed structure of Mathlib's currying isometry instead of the normed one of the
-target space, and the two fail to unify. -/
+/-- A local shortcut for the norm on operator-valued fields. Without it and the following shortcuts,
+the multilinear operator-valued fields {lean}`(m : ℕ) → E [×m]→L[ℝ] E →L[ℝ] F` of the spatial
+derivative receive the seminormed structure of Mathlib's currying isometry instead of the normed one
+of the target space, and the two fail to unify. -/
 local instance : NormedAddCommGroup (E →L[ℝ] F) := inferInstance
 /-- A local shortcut for scalar operations on operator-valued fields. -/
 local instance : NormedSpace ℝ (E →L[ℝ] F) := inferInstance
@@ -235,7 +243,7 @@ local instance (n : ℕ) : NormedAddCommGroup (E [×n]→L[ℝ] E →L[ℝ] F) :
 /-- A local shortcut for scalar operations on multilinear operator-valued fields. -/
 local instance (n : ℕ) : NormedSpace ℝ (E [×n]→L[ℝ] E →L[ℝ] F) := inferInstance
 
-/-- Separating the last argument of an `(m + 1)`-multilinear map, as a continuous linear map. -/
+/-- Separating the last argument of an $`(m + 1)`-multilinear map, as a continuous linear map. -/
 private abbrev curryRightCLM (m : ℕ) :
     (E [×(m + 1)]→L[ℝ] F) →L[ℝ] (E [×m]→L[ℝ] E →L[ℝ] F) :=
   (continuousMultilinearCurryRightEquiv' ℝ m E F).toContinuousLinearEquiv.toContinuousLinearMap
@@ -244,7 +252,7 @@ private theorem curryRightCLM_apply (m : ℕ) (f : E [×(m + 1)]→L[ℝ] F) :
     curryRightCLM m f = f.curryRight :=
   (rfl)
 
-/-- The field `D_t^r D_x^(m+1) u` with its last argument separated. -/
+/-- The field $`D_t^r D_x^{m+1} u` with its last argument separated. -/
 private def curryRightField (u : ParabolicCkHolderSpace (k + 1) α E F hab) (r m : ℕ) :
     slab (E := E) a b →ᵇ (E [×m]→L[ℝ] E →L[ℝ] F) :=
   (curryRightCLM m).compLeftContinuousBounded _ (mixedDerivL r (m + 1) u)
@@ -254,8 +262,8 @@ private theorem curryRightField_apply (u : ParabolicCkHolderSpace (k + 1) α E F
     curryRightField u r m p = (mixedDerivL r (m + 1) u p).curryRight := by
   rw [curryRightField, ContinuousLinearMap.compLeftContinuousBounded_apply, curryRightCLM_apply]
 
-/-- The spatial derivative of `curryRightField u r m` is `curryRightField u r (m + 1)`, curried on
-the left. -/
+/-- The spatial derivative of {lean}`curryRightField u r m` is {lean}`curryRightField u r (m + 1)`,
+curried on the left. -/
 private theorem hasFDerivAt_curryRightField (u : ParabolicCkHolderSpace (k + 1) α E F hab)
     {r m : ℕ} (h : 2 * r + m + 1 ≤ k) (t : Icc a b) (x : E) :
     HasFDerivAt (fun y ↦ curryRightField u r m (slabMk y t))
@@ -272,7 +280,8 @@ private theorem hasFDerivAt_curryRightField (u : ParabolicCkHolderSpace (k + 1) 
   rw [heq] at hd
   exact hd
 
-/-- The time derivative of `curryRightField u r m` within `[a, b]` is `curryRightField u (r + 1) m`.
+/-- The time derivative of {lean}`curryRightField u r m` within $`[a, b]` is
+{lean}`curryRightField u (r + 1) m`.
 -/
 private theorem hasDerivWithinAt_curryRightField (u : ParabolicCkHolderSpace (k + 1) α E F hab)
     {r m : ℕ} (h : 2 * r + m + 2 ≤ k) (x : E) (t : Icc a b) :
@@ -284,8 +293,9 @@ private theorem hasDerivWithinAt_curryRightField (u : ParabolicCkHolderSpace (k 
   simpa only [ParabolicC2HolderSpace.timeExtension_def, Function.comp_def, curryRightField_apply,
     curryRightCLM_apply] using hd
 
-/-- The spatial derivative of `u ∈ C_{par,b}^{(k+1)+α}`, built from the fields
-`D_t^r D_x^(m+1) u` with their last argument separated; `spatialFDerivL` is its bundled form. -/
+/-- The spatial derivative of $`u \in C_{par,b}^{(k+1)+\alpha}`, built from the fields
+$`D_t^r D_x^{m+1} u` with their last argument separated; {forward}`spatialFDerivL` is its bundled
+form. -/
 private def spatialFDeriv (u : ParabolicCkHolderSpace (k + 1) α E F hab) :
     ParabolicCkHolderSpace k α E (E →L[ℝ] F) hab :=
   mk (curryRightField u) (fun _ _ h t x ↦ hasFDerivAt_curryRightField u h t x)
@@ -365,12 +375,12 @@ private theorem norm_spatialFDeriv_le (u : ParabolicCkHolderSpace (k + 1) α E F
       (mixedDerivHolderL_spatialFDeriv_apply u p.1 p.2)
 
 variable (k α E F hab) in
-/-- **The spatial derivative** `u ↦ D_x u` from `C_{par,b}^{(k+1)+α}` to `C_{par,b}^{k+α}` with
-values in `E →L[ℝ] F`: on each time slice it is the Fréchet derivative
-(`ParabolicCkHolderSpace.spatialFDerivL_slabMk`). Its fields are those of `u` with one more
-spatial derivative, the last argument separated
-(`ParabolicCkHolderSpace.mixedDerivL_spatialFDerivL_apply`), and its operator norm is at most
-one (`ParabolicCkHolderSpace.norm_spatialFDerivL_le_one`). -/
+/-- *The spatial derivative* $`u \mapsto D_x u` from $`C_{par,b}^{(k+1)+\alpha}` to
+$`C_{par,b}^{k+\alpha}` with values in {lean}`E →L[ℝ] F`: on each time slice it is the Fréchet
+derivative ({forward}`ParabolicCkHolderSpace.spatialFDerivL_slabMk`). Its fields are those of $`u`
+with one more spatial derivative, the last argument separated
+({forward}`ParabolicCkHolderSpace.mixedDerivL_spatialFDerivL_apply`), and its operator norm is at
+most one ({forward}`ParabolicCkHolderSpace.norm_spatialFDerivL_le_one`). -/
 def spatialFDerivL :
     ParabolicCkHolderSpace (k + 1) α E F hab →L[ℝ] ParabolicCkHolderSpace k α E (E →L[ℝ] F) hab :=
   LinearMap.mkContinuous
@@ -382,8 +392,9 @@ def spatialFDerivL :
       rw [one_mul]
       exact norm_spatialFDeriv_le u
 
-/-- The fields of the spatial derivative are those of `u` with one more spatial derivative,
-the last argument separated: `D_t^r D_x^m (D_x u) (v₁, …, vₘ) w = D_t^r D_x^(m+1) u (v₁, …, vₘ, w)`.
+/-- The fields of the spatial derivative are those of {lean}`u` with one more spatial derivative,
+the last argument separated:
+$`D_t^r D_x^m (D_x u)(v_1, \ldots, v_m)(w) = D_t^r D_x^{m+1} u(v_1, \ldots, v_m, w)`.
 -/
 @[simp]
 theorem mixedDerivL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 1) α E F hab)
@@ -391,7 +402,7 @@ theorem mixedDerivL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 1) α 
     mixedDerivL r m (spatialFDerivL k α E F hab u) p = (mixedDerivL r (m + 1) u p).curryRight :=
   mixedDerivL_spatialFDeriv_apply u r m p
 
-/-- The Hölder time slices of the spatial derivative are those of `u` with one more spatial
+/-- The Hölder time slices of the spatial derivative are those of {lean}`u` with one more spatial
 derivative, the last argument separated. -/
 @[simp]
 theorem timeSliceL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 1) α E F hab)
@@ -399,7 +410,7 @@ theorem timeSliceL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 1) α E
     timeSliceL r m (spatialFDerivL k α E F hab u) x t = (timeSliceL r (m + 1) u x t).curryRight :=
   timeSliceL_spatialFDeriv_apply u r m x t
 
-/-- The Hölder fields of top order of the spatial derivative are those of `u` with one more
+/-- The Hölder fields of top order of the spatial derivative are those of {lean}`u` with one more
 spatial derivative, the last argument separated. -/
 @[simp]
 theorem mixedDerivHolderL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 1) α E F hab)
@@ -408,14 +419,15 @@ theorem mixedDerivHolderL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 
       (mixedDerivHolderL r (m + 1) u p).curryRight :=
   mixedDerivHolderL_spatialFDeriv_apply u r m p
 
-/-- The values of the spatial derivative are those of the field `D_x u`, read as a linear map. -/
+/-- The values of the spatial derivative are those of the field $`D_x u`, read as a linear map. -/
 @[simp]
 theorem spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 1) α E F hab)
     (p : slab (E := E) a b) :
     spatialFDerivL k α E F hab u p = (mixedDerivL 0 1 u p).curryRight 0 :=
   spatialFDeriv_apply u p
 
-/-- The values of the spatial derivative are the Fréchet derivatives of `u` on its time slices. -/
+/-- The values of the spatial derivative are the Fréchet derivatives of {lean}`u` on its time
+slices. -/
 theorem spatialFDerivL_slabMk (u : ParabolicCkHolderSpace (k + 1) α E F hab) (x : E)
     (t : Icc a b) :
     spatialFDerivL k α E F hab u (slabMk x t) = fderiv ℝ (fun y ↦ u (slabMk y t)) x := by
@@ -424,7 +436,7 @@ theorem spatialFDerivL_slabMk (u : ParabolicCkHolderSpace (k + 1) α E F hab) (x
   ext w
   simp [iteratedFDeriv_one_apply]
 
-/-- The values of the spatial derivative are those of the curried field `D_t^0 D_x^1 u`. -/
+/-- The values of the spatial derivative are those of the curried field $`D_t^0 D_x^1 u`. -/
 theorem spatialFDerivL_apply_eq_spatialFDerivBCF (u : ParabolicCkHolderSpace (k + 1) α E F hab)
     (p : slab (E := E) a b) :
     spatialFDerivL k α E F hab u p = spatialFDerivBCF u p := by
@@ -433,7 +445,7 @@ theorem spatialFDerivL_apply_eq_spatialFDerivBCF (u : ParabolicCkHolderSpace (k 
   simp only [ContinuousMultilinearMap.curryRight_apply, continuousMultilinearCurryFin1_apply]
 
 /-- The values of the second spatial derivative, the spatial Hessian, are those of the field
-`D_t^0 D_x^2 u`, curried into a bilinear map. -/
+$`D_t^0 D_x^2 u`, curried into a bilinear map. -/
 theorem spatialFDerivL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 2) α E F hab)
     (p : slab (E := E) a b) :
     spatialFDerivL k α E (E →L[ℝ] F) hab (spatialFDerivL (k + 1) α E F hab u) p =
@@ -445,7 +457,7 @@ theorem spatialFDerivL_spatialFDerivL_apply (u : ParabolicCkHolderSpace (k + 2) 
   ext i
   fin_cases i <;> simp
 
-/-- The time slices of `u` have Fréchet derivative `D_x u`. -/
+/-- The time slices of {lean}`u` have Fréchet derivative $`D_x u`. -/
 theorem hasSpatialFDerivAt (u : ParabolicCkHolderSpace (k + 1) α E F hab) (t : Icc a b)
     (x : E) :
     HasFDerivAt (fun y ↦ u (slabMk y t)) (spatialFDerivL k α E F hab u (slabMk x t)) x := by
@@ -460,13 +472,13 @@ theorem hasSpatialFDerivAt (u : ParabolicCkHolderSpace (k + 1) α E F hab) (t : 
 theorem norm_spatialFDerivL_le_one : ‖spatialFDerivL k α E F hab‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The spatial derivative of `u` has norm at most `‖u‖`. -/
+/-- The spatial derivative of {lean}`u` has norm at most $`\|u\|`. -/
 theorem norm_spatialFDerivL_le (u : ParabolicCkHolderSpace (k + 1) α E F hab) :
     ‖spatialFDerivL k α E F hab u‖ ≤ ‖u‖ :=
   norm_spatialFDeriv_le u
 
-/-- An element of `C_{par,b}^{(k+1)+α}` with the same values as `v : C_b^{2+α,1+α/2}` has the same
-spatial gradient. -/
+/-- An element of $`C_{par,b}^{(k+1)+\alpha}` with the same values as
+$`v : C_b^{2+\alpha,1+\alpha/2}` has the same spatial gradient. -/
 theorem spatialFDerivL_eq_of_coe_eq {u : ParabolicCkHolderSpace (k + 1) α E F hab}
     {v : ParabolicC2HolderSpace α E F hab} (hu : ⇑u = ⇑v) (p : slab (E := E) a b) :
     spatialFDerivL k α E F hab u p = ParabolicC2HolderSpace.spatialFDerivL v p := by
@@ -475,8 +487,8 @@ theorem spatialFDerivL_eq_of_coe_eq {u : ParabolicCkHolderSpace (k + 1) α E F h
   rw [hu] at h
   exact h.unique (v.hasSpatialFDerivAt t x)
 
-/-- An element of `C_{par,b}^{(k+1)+α}` with the values of the spatial gradient of
-`v : C_b^{2+α,1+α/2}` has the spatial Hessian of `v` as its spatial gradient. -/
+/-- An element of $`C_{par,b}^{(k+1)+\alpha}` with the values of the spatial gradient of
+$`v : C_b^{2+\alpha,1+\alpha/2}` has the spatial Hessian of {lean}`v` as its spatial gradient. -/
 theorem spatialFDerivL_eq_spatialSecondFDerivL
     {w : ParabolicCkHolderSpace (k + 1) α E (E →L[ℝ] F) hab}
     {v : ParabolicC2HolderSpace α E F hab}
@@ -487,8 +499,8 @@ theorem spatialFDerivL_eq_spatialSecondFDerivL
   simp only [hw] at h
   exact h.unique (v.hasSpatialSecondFDerivAt t x)
 
-/-- **The spatial and time derivatives commute**: `∂ₜ (D_x u) = D_x (∂ₜu)` for
-`u ∈ C_{par,b}^{(k+3)+α}`. -/
+/-- *The spatial and time derivatives commute*: $`\partial_t (D_x u) = D_x (\partial_t u)` for
+$`u \in C_{par,b}^{(k+3)+\alpha}`. -/
 theorem timeDerivL_spatialFDerivL (u : ParabolicCkHolderSpace (k + 3) α E F hab) :
     timeDerivL k α E (E →L[ℝ] F) hab (spatialFDerivL (k + 2) α E F hab u) =
       spatialFDerivL k α E F hab (timeDerivL (k + 1) α E F hab u) := by

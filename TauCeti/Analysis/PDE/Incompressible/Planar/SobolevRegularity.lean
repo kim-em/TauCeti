@@ -13,47 +13,53 @@ import TauCeti.Analysis.PDE.Incompressible.Tensor
 import TauCeti.Analysis.Sobolev.BesselPotential.Energy.Bounds
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import Mathlib.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Persistence of `Hˢ` regularity for the Navier–Stokes equations in the plane
+# Persistence of $`H^s` regularity for the Navier–Stokes equations in the plane
 
-Let `E` have dimension two, `ν > 0`, `a < b`, and let `u` be a weak solution of the Navier–Stokes
-equations on `(a, b)` with no force and initial value `u₀ ∈ H¹_σ(E)`. If `u₀ ∈ Hˢ` for some
-`s ≥ 1`, then the solution stays in `Hˢ` on `[a, b]`: its continuous representative `w` satisfies
+Let $`E` have dimension two, $`\nu > 0`, $`a < b`, and let $`u` be a weak solution of the
+Navier–Stokes equations on $`(a, b)` with no force and initial value $`u_0 \in H^1_{\sigma}(E)`. If
+$`u_0 \in H^s` for some $`s \ge 1`, then the solution stays in $`H^s` on $`[a, b]`: its continuous
+representative $`w` satisfies
 
-`sup_{t ∈ [a, b]} ‖w(t)‖_{Hˢ} < ∞` and `∫ₐᵇ ‖u(t)‖²_{H^{s+1}} dt < ∞`
+$`\sup_{t \in [a, b]} \|w(t)\|_{H^s} < \infty` and $`\int_a^b \|u(t)\|_{H^{s+1}}^2 \, dt < \infty`
 
-(`TauCeti.IsNavierStokesWeakSolution.exists_besselEnergy_le_of_finrank_eq_two`, with the `Hˢ`
-energies `TauCeti.besselEnergy`; in terms of Mathlib's Bessel-potential spaces,
-`TauCeti.IsNavierStokesWeakSolution.exists_memSobolev_of_finrank_eq_two`). Since `b` is
-arbitrary, the solution stays in `Hˢ` for all time. For `s = 0` this is the energy inequality.
+({forward}`TauCeti.IsNavierStokesWeakSolution.exists_besselEnergy_le_of_finrank_eq_two`, with the
+$`H^s` energies {name}`TauCeti.besselEnergy`; in terms of Mathlib's Bessel-potential spaces,
+{forward}`TauCeti.IsNavierStokesWeakSolution.exists_memSobolev_of_finrank_eq_two`). Since $`b` is
+arbitrary, the solution stays in $`H^s` for all time. For $`s = 0` this is the energy inequality.
 
 ## The argument
 
-The solution solves the linear Stokes system with the matrix force `F = -u ⊗ u`
-(`TauCeti.IsNavierStokesWeakSolution.isLinearStokesSolution`), so the linear `Hˢ` estimate
-`TauCeti.IsLinearStokesSolution.besselEnergy_add_mul_lintegral_le` bounds `sup_t ‖w(t)‖²_{Hˢ}`
-and `∫ ‖u‖²_{H^{s+1}}` as soon as the columns `F bᵢ = -uᵢ u` lie in `L²(a, b; Hˢ)`. By the tame
-product estimate and `H^σ ⊆ L^∞` for `σ > 1` (`TauCeti.exists_besselEnergy_le_mul`),
+The solution solves the linear Stokes system with the matrix force $`F = -u \otimes u`
+({name}`TauCeti.IsNavierStokesWeakSolution.isLinearStokesSolution`), so the linear $`H^s` estimate
+{name}`TauCeti.IsLinearStokesSolution.besselEnergy_add_mul_lintegral_le` bounds
+$`\sup_t \|w(t)\|_{H^s}^2` and $`\int \|u\|_{H^{s+1}}^2` as soon as the columns $`F b_i = -u_i u`
+lie in $`L^2(a, b; H^s)`. By the tame product estimate and $`H^{\sigma} \subseteq L^{\infty}` for
+$`\sigma > 1` ({name}`TauCeti.exists_besselEnergy_le_mul`),
 
-`‖uᵢ u‖²_{Hˢ} ≤ K ‖u‖²_{H^σ} ‖u‖²_{Hˢ}`.
+$`\|u_i u\|_{H^s}^2 \le K \|u\|_{H^{\sigma}}^2 \|u\|_{H^s}^2`.
 
-* For `1 ≤ s ≤ 3/2`, take `σ = 3/2`: by interpolation
-  `‖u‖²_{H^{3/2}} ‖u‖²_{Hˢ} ≤ ‖u‖⁴_{H^{3/2}} ≤ ‖u‖²_{H¹} ‖u‖²_{H²}`, and planar weak solutions are
-  strong (`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`):
-  `‖u‖_{H¹}` is bounded and `‖u‖²_{H²} ≤ 2 ‖u‖² + 2 (2π)⁻⁴ ‖Δu‖²` is integrable
-  (`TauCeti.besselEnergy_two_le`).
-* For `s > 3/2`, take `σ = max (3/2) (s - 1)`, at which the bounds are known by induction:
-  `‖u‖_{H^σ}` is bounded and `‖u‖²_{Hˢ} ≤ ‖u‖²_{H^{σ+1}}` is integrable.
+* For $`1 \le s \le 3/2`, take $`\sigma = 3/2`: by interpolation
+  $`\|u\|_{H^{3/2}}^2 \|u\|_{H^s}^2 \le \|u\|_{H^{3/2}}^4 \le \|u\|_{H^1}^2 \|u\|_{H^2}^2`, and
+  planar weak solutions are strong
+  ({name}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`):
+  $`\|u\|_{H^1}` is bounded and $`\|u\|_{H^2}^2 \le 2 \|u\|^2 + 2 (2\pi)^{-4} \|\Delta u\|^2` is
+  integrable ({name}`TauCeti.besselEnergy_two_le`).
+* For $`s > 3/2`, take $`\sigma = \max (3/2) (s - 1)`, at which the bounds are known by induction:
+  $`\|u\|_{H^{\sigma}}` is bounded and $`\|u\|_{H^s}^2 \le \|u\|_{H^{\sigma+1}}^2` is integrable.
 
 ## References
 
 * J. Bedrossian and V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
   Mathematical Society, 2022, Theorem 4.5 for planar weak solutions with no force, and
-  Theorems 2.1 and 3.2 for the `Hˢ` energy estimates.
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907, for the product estimate in `Hˢ`.
+  Theorems 2.1 and 3.2 for the $`H^s` energy estimates.
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907, for the product estimate in $`H^s`.
 -/
 
 public section
@@ -71,15 +77,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {ν a b : ℝ} {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
-/-- The `Hˢ` bounds on `[a, b]`: `‖w(t)‖²_{Hˢ}` is bounded and `‖u‖²_{H^{s+1}}` is integrable. -/
+/-- The $`H^s` bounds on $`[a, b]`: $`\|w(t)\|_{H^s}^2` is bounded and $`\|u\|_{H^{s+1}}^2` is
+integrable. -/
 private def HsBound (u : ℝ → SolenoidalW1p E 2 (volume : Measure E))
     (w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule) (a b s : ℝ) : Prop :=
   ∃ C : ℝ≥0, (∀ t ∈ Icc a b, besselEnergy s (w t : Lp E 2 (volume : Measure E)) ≤ C) ∧
     ∫⁻ r in Ioo a b, besselEnergy (s + 1) (toLpL E 2 volume (u r) : Lp E 2 (volume : Measure E))
       ≤ C
 
-/-- A property of the continuous representative `w` on `[a, b]` holds for `u` almost everywhere on
-`(a, b)`. -/
+/-- A property of the continuous representative {lean}`w` on $`[a, b]` holds for {lean}`u` almost
+everywhere on $`(a, b)`. -/
 private theorem ae_of_forall_mem_Icc
     (hae : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w)
     {P : (solenoidalLp E 2 (volume : Measure E)).toSubmodule → Prop} (hP : ∀ t ∈ Icc a b, P (w t)) :
@@ -88,8 +95,8 @@ private theorem ae_of_forall_mem_Icc
   rw [hr]
   exact hP r (Ioo_subset_Icc_self hr')
 
-/-- The `Hˢ` bounds for the linear Stokes system with no force `f`, when the columns of the matrix
-force `F` lie in `L²(a, b; Hˢ)`. -/
+/-- The $`H^s` bounds for the linear Stokes system with no force $`f`, when the columns of the
+matrix force {lean}`F` lie in $`L^2(a, b; H^s)`. -/
 private theorem hsBound_of_lintegral_ne_top {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)}
     (h : IsLinearStokesSolution ν 0 F a b u) (hν : 0 < ν) (hab : a ≤ b)
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
@@ -137,9 +144,10 @@ private theorem hsBound_of_lintegral_ne_top {F : ℝ → Lp (E →L[ℝ] E) 2 (v
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     _ ≤ B := add_le_add le_add_self (mul_le_mul_right hG c)
 
-/-- **The force in the plane.** For `0 < s` and `1 < σ` there is a constant `K` such that the
-columns of `-V ⊗ V` have `∑ᵢ ‖(V ⊗ V) bᵢ‖²_{Hˢ} ≤ K ‖f‖²_{H^σ} ‖f‖²_{Hˢ}` whenever the `L⁴` field
-`V` agrees with the `L²` field `f` of finite `H^σ` energy. -/
+/-- *The force in the plane.* For $`0 < s` and $`1 < \sigma` there is a constant $`K` such that the
+columns of $`-V \otimes V` have
+$`\sum_i \|(V \otimes V) b_i\|_{H^s}^2 \le K \|f\|_{H^{\sigma}}^2 \|f\|_{H^s}^2` whenever the $`L^4`
+field $`V` agrees with the $`L^2` field $`f` of finite $`H^{\sigma}` energy. -/
 private theorem exists_sum_besselEnergy_le (hE : finrank ℝ E = 2) {s σ : ℝ} (hs : 0 < s)
     (hσ : 1 < σ) : ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ {f : Lp E 2 (volume : Measure E)}
       {V : Lp E 4 (volume : Measure E)}, ⇑f =ᵐ[volume] V → besselEnergy σ f ≠ ∞ →
@@ -164,8 +172,8 @@ private theorem exists_sum_besselEnergy_le (hE : finrank ℝ E = 2) {s σ : ℝ}
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
 
-/-- The `Hˢ` bounds from a bound `‖u‖²_{H^σ} ‖u‖²_{Hˢ} ≤ C g` with `∫ g` finite, `1 < σ`, in the
-plane. -/
+/-- The $`H^s` bounds from a bound $`\|u\|_{H^{\sigma}}^2 \|u\|_{H^s}^2 \le C g` with $`\int g`
+finite, $`1 < \sigma`, in the plane. -/
 private theorem hsBound_of_ae_le (hE : finrank ℝ E = 2) {U : ℝ → Lp E 4 (volume : Measure E)}
     (h : IsLinearStokesSolution ν 0 (fun t ↦ -tensorLpL 2 (U t) (U t)) a b u) (hν : 0 < ν)
     (hab : a ≤ b) (hF : MemLp (fun t ↦ -tensorLpL 2 (U t) (U t)) 2 (volume.restrict (Ioo a b)))
@@ -191,7 +199,7 @@ private theorem hsBound_of_ae_le (hE : finrank ℝ E = 2) {U : ℝ → Lp E 4 (v
   filter_upwards [huU, hG] with r h₁ h₂
   exact (hKb h₁ h₂.2).trans (by rw [mul_assoc]; exact mul_le_mul_right h₂.1 K)
 
-/-- The `H¹` energy of a strong solution is bounded, and its `H²` energy is integrable. -/
+/-- The $`H^1` energy of a strong solution is bounded, and its $`H^2` energy is integrable. -/
 private theorem exists_bound_one_two {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
     (hS : IsNavierStokesStrongSolution ν 0 u₀ a b u) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) :
@@ -249,7 +257,7 @@ private theorem exists_bound_one_two {u₀ : (solenoidalLp E 2 (volume : Measure
             lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
       _ ≤ B₁ + B₂ := le_add_self
 
-/-- The `Hˢ` bounds for every `s ∈ [1, 3/2 + n]`, by induction on `n`. -/
+/-- The $`H^s` bounds for every $`s \in [1, 3/2 + n]`, by induction on {lean}`n`. -/
 private theorem hsBound_of_le (hE : finrank ℝ E = 2) {U : ℝ → Lp E 4 (volume : Measure E)}
     (h : IsLinearStokesSolution ν 0 (fun t ↦ -tensorLpL 2 (U t) (U t)) a b u) (hν : 0 < ν)
     (hab : a ≤ b) (hF : MemLp (fun t ↦ -tensorLpL 2 (U t) (U t)) 2 (volume.restrict (Ioo a b)))
@@ -298,12 +306,13 @@ private theorem hsBound_of_le (hE : finrank ℝ E = 2) {U : ℝ → Lp E 4 (volu
       (P := fun v ↦ besselEnergy σ (v : Lp E 2 (volume : Measure E)) ≤ C) hC] with r hσr
     exact ⟨mul_le_mul' hσr (besselEnergy_mono hsσ _), ne_top_of_le_ne_top ENNReal.coe_ne_top hσr⟩
 
-/-- **Persistence of `Hˢ` regularity in the plane.** In dimension two, let `ν > 0`, `a < b`, and
-let `u` be a weak solution of the Navier–Stokes equations on `(a, b)` with no force and initial
-value `v₀ ∈ H¹_σ(E)`. If `‖v₀‖_{Hˢ} < ∞` for some `s ≥ 1`, then the continuous representative `w`
-of `u` on `[a, b]`, with `w a = v₀`, has `‖w(t)‖²_{Hˢ} ≤ C` for all `t ∈ [a, b]`, and
-`∫ₐᵇ ‖u(t)‖²_{H^{s+1}} dt ≤ C`, for a constant `C`. The squared `Hˢ` norms are the energies
-`TauCeti.besselEnergy`, as extended nonnegative reals. -/
+/-- *Persistence of $`H^s` regularity in the plane.* In dimension two, let $`\nu > 0`, $`a < b`, and
+let {lean}`u` be a weak solution of the Navier–Stokes equations on $`(a, b)` with no force and
+initial value $`v_0 \in H^1_{\sigma}(E)`. If $`\|v_0\|_{H^s} < \infty` for some $`s \ge 1`, then the
+continuous representative $`w` of {lean}`u` on $`[a, b]`, with $`w a = v_0`, has
+$`\|w(t)\|_{H^s}^2 \le C` for all $`t \in [a, b]`, and $`\int_a^b \|u(t)\|_{H^{s+1}}^2 \, dt \le C`,
+for a constant $`C`. The squared $`H^s` norms are the energies {name}`TauCeti.besselEnergy`, as
+extended nonnegative reals. -/
 theorem IsNavierStokesWeakSolution.exists_besselEnergy_le_of_finrank_eq_two
     (hE : finrank ℝ E = 2) (hν : 0 < ν) (hab : a < b)
     {v₀ : SolenoidalW1p E 2 (volume : Measure E)}
@@ -331,11 +340,11 @@ theorem IsNavierStokesWeakSolution.exists_besselEnergy_le_of_finrank_eq_two
     ((-tensorLpL (E := E) 2).memLp_of_bilin 2 hU hU) hw hae huU h₁ h₂ ⌈s⌉₊ s hs
     (by linarith [Nat.le_ceil s]) (by rw [hw₀]; exact h₀)
 
-/-- **Planar solutions stay in `Hˢ`**, in terms of Mathlib's Bessel-potential spaces. In dimension
-two, let `ν > 0`, `a < b`, and let `u` be a weak solution of the Navier–Stokes equations on
-`(a, b)` with no force and initial value `v₀ ∈ H¹_σ(E)`. If `v₀ ∈ Hˢ` for some `s ≥ 1`, then the
-continuous representative `w` of `u` on `[a, b]`, with `w a = v₀`, has `w(t) ∈ Hˢ` for every
-`t ∈ [a, b]`. -/
+/-- *Planar solutions stay in $`H^s`*, in terms of Mathlib's Bessel-potential spaces. In dimension
+two, let $`\nu > 0`, $`a < b`, and let {lean}`u` be a weak solution of the Navier–Stokes equations
+on $`(a, b)` with no force and initial value $`v_0 \in H^1_{\sigma}(E)`. If $`v_0 \in H^s` for some
+$`s \ge 1`, then the continuous representative $`w` of {lean}`u` on $`[a, b]`, with $`w a = v_0`,
+has $`w(t) \in H^s` for every $`t \in [a, b]`. -/
 theorem IsNavierStokesWeakSolution.exists_memSobolev_of_finrank_eq_two
     (hE : finrank ℝ E = 2) (hν : 0 < ν) (hab : a < b)
     {v₀ : SolenoidalW1p E 2 (volume : Measure E)}

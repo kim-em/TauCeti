@@ -13,34 +13,38 @@ import Mathlib.Topology.Algebra.Order.Floor
 import TauCeti.Analysis.Analytic.IteratedFDeriv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
 import TauCeti.Analysis.Calculus.Taylor.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kovalevskaya's example
 
 The Cauchy–Kovalevskaya theorem gives analytic solutions to analytic Cauchy problems whose initial
 hypersurface is noncharacteristic. Kovalevskaya's example shows that this hypothesis cannot be
-dropped: the line `{t = 0}` is characteristic for the heat operator `∂ₜ - ∂ₓ²`, and the heat
-equation `∂ₜu = ∂ₓ²u` with the analytic initial value `u(0, x) = 1 / (1 - x)` has no solution that
-is real-analytic at the origin.
+dropped: the line $`\{t = 0\}` is characteristic for the heat operator $`\partial_t - \partial_x^2`,
+and the heat equation $`\partial_t u = \partial_x^2 u` with the analytic initial value
+$`u(0, x) = 1 / (1 - x)` has no solution that is real-analytic at the origin.
 
-If `u` were such a solution, differentiating the equation and exchanging the order of
-differentiation would give `∂ₜᵏu = ∂ₓ²ᵏu` near the origin, so `∂ₜᵏu(0, 0) = (2k)!`, the `2k`-th
-derivative of `1 / (1 - x)` at `0`. The Taylor coefficients `(2k)! / k! ≥ k!` of `t ↦ u(t, 0)` then
-grow faster than any geometric sequence, which the Cauchy estimates
-`AnalyticAt.exists_norm_iteratedFDeriv_le` forbid. The first step only uses that `u` is `C^{2k}`
-near the point.
+If $`u` were such a solution, differentiating the equation and exchanging the order of
+differentiation would give $`\partial_t^k u = \partial_x^{2k} u` near the origin, so
+$`\partial_t^k u(0, 0) = (2k)!`, the $`2k`-th derivative of $`1 / (1 - x)` at $`0`. The Taylor
+coefficients $`(2k)! / k! \ge k!` of $`t \mapsto u(t, 0)` then grow faster than any geometric
+sequence, which the Cauchy estimates {name}`AnalyticAt.exists_norm_iteratedFDeriv_le` forbid. The
+first step only uses that $`u` is $`C^{2k}` near the point.
 
 ## Main declarations
 
-* `ContDiffAt.iteratedFDeriv_apply_diag_eq_of_heat`: if `u` is `C^{2k}` at `p` (over `ℝ` or `ℂ`)
-  and satisfies `∂ᵥu = ∂_w²u` near `p`, then `∂ᵥᵏu(p) = ∂_w²ᵏu(p)`.
-* `TauCeti.not_exists_analyticAt_heat`: Kovalevskaya's example.
+* {forward}`ContDiffAt.iteratedFDeriv_apply_diag_eq_of_heat`: if $`u` is $`C^{2k}` at $`p` (over
+  $`\mathbb{R}` or $`\mathbb{C}`) and satisfies $`\partial_v u = \partial_w^2 u` near $`p`, then
+  $`\partial_v^k u(p) = \partial_w^{2k} u(p)`.
+* {forward}`TauCeti.not_exists_analyticAt_heat`: Kovalevskaya's example.
 
 ## References
 
-* G. B. Folland, *Introduction to Partial Differential Equations*, 2nd ed., Princeton University
+* G. B. Folland, _Introduction to Partial Differential Equations_, 2nd ed., Princeton University
   Press, 1995, Chapter 1.
-* S. Kowalevsky, *Zur Theorie der partiellen Differentialgleichungen*, J. Reine Angew. Math. 80
+* S. Kowalevsky, _Zur Theorie der partiellen Differentialgleichungen_, J. Reine Angew. Math. 80
   (1875), 1–32.
 -/
 
@@ -54,9 +58,9 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Near a point `p` around which `u` is `C^N` and satisfies the heat equation `∂ᵥu = ∂_w²u`,
-the iterated directional derivatives `∂ᵥʲu` and `∂_w²ʲu` agree whenever
-`minSmoothness 𝕜 (2j) ≤ N`. -/
+/-- Near a point {lean}`p` around which {lean}`u` is $`C^N` and satisfies the heat equation
+$`\partial_v u = \partial_w^2 u`, the iterated directional derivatives $`\partial_v^j u` and
+$`\partial_w^{2j} u` agree whenever $`\operatorname{minSmoothness}(\mathbb{k}, 2j) \le N`. -/
 private theorem eventuallyEq_iteratedFDerivAlong_replicate_of_heat {u : E → F} {p v w : E}
     {N : ℕ∞ω} (hsmooth : ∀ᶠ q in 𝓝 p, ContDiffAt 𝕜 N u q)
     (heq : ∀ᶠ q in 𝓝 p, fderiv 𝕜 u q v = iteratedFDeriv 𝕜 2 u q ![w, w]) (j : ℕ)
@@ -99,9 +103,10 @@ private theorem eventuallyEq_iteratedFDerivAlong_replicate_of_heat {u : E → F}
             iteratedFDerivAlong_append]
           rfl
 
-/-- If `u` is `C^{2k}` at `p` (analytic when `𝕜` is neither `ℝ` nor `ℂ`) and satisfies the heat
-equation `∂ᵥu = ∂_w²u` near `p`, then its `k`-th derivative in the direction `v` equals its
-`2k`-th derivative in the direction `w` at `p`: `∂ᵥᵏu(p) = ∂_w²ᵏu(p)`. -/
+/-- If {lean}`u` is $`C^{2k}` at {lean}`p` (analytic when {lean}`𝕜` is neither $`\mathbb{R}` nor
+$`\mathbb{C}`) and satisfies the heat equation $`\partial_v u = \partial_w^2 u` near {lean}`p`, then
+its {lean}`k`-th derivative in the direction {lean}`v` equals its $`2k`-th derivative in the
+direction {lean}`w` at {lean}`p`: $`\partial_v^k u(p) = \partial_w^{2k} u(p)`. -/
 theorem _root_.ContDiffAt.iteratedFDeriv_apply_diag_eq_of_heat {u : E → F} {p v w : E}
     {n : ℕ∞ω} {k : ℕ} (hu : ContDiffAt 𝕜 n u p) (hk : minSmoothness 𝕜 (2 * k) ≤ n)
     (heq : ∀ᶠ q in 𝓝 p, fderiv 𝕜 u q v = iteratedFDeriv 𝕜 2 u q ![w, w]) :
@@ -116,8 +121,8 @@ theorem _root_.ContDiffAt.iteratedFDeriv_apply_diag_eq_of_heat {u : E → F} {p 
   exact (eventuallyEq_iteratedFDerivAlong_replicate_of_heat
     ((hu.of_le hNn).eventually hN_ne) heq k hN).eq_of_nhds
 
-/-- **Kovalevskaya's example.** The heat equation `∂ₜu = ∂ₓ²u` with the initial value
-`u(0, x) = 1 / (1 - x)` has no solution that is real-analytic at the origin. -/
+/-- *Kovalevskaya's example.* The heat equation $`\partial_t u = \partial_x^2 u` with the initial
+value $`u(0, x) = 1 / (1 - x)` has no solution that is real-analytic at the origin. -/
 theorem not_exists_analyticAt_heat :
     ¬ ∃ u : ℝ × ℝ → ℝ, AnalyticAt ℝ u (0, 0) ∧ (∀ᶠ x in 𝓝 (0 : ℝ), u (0, x) = 1 / (1 - x)) ∧
       ∀ᶠ p in 𝓝 ((0 : ℝ), (0 : ℝ)),

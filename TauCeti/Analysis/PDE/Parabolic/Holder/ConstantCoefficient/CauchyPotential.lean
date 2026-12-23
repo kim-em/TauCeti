@@ -9,13 +9,15 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.ConstantCoefficient.Basic
 public import TauCeti.Analysis.PDE.Parabolic.Holder.CauchyPotential
 public import TauCeti.Analysis.Holder.CompLinear
 
+set_option doc.verso true
+
 /-!
 # The homogeneous constant-coefficient parabolic Cauchy problem
 
-For a constant elliptic matrix `A`, the problem `u_t - A : D²u = 0`, `u(·,0) = g` has a unique
-solution in the bounded order-two parabolic Hölder space for every `g ∈ C_b^{2,α}`. The solution
-operator is linear and bounded by a constant depending only on the ellipticity bounds, the
-exponent and the dimension, uniformly over all finite time horizons.
+For a constant elliptic matrix $`A`, the problem $`u_t - A : D^2u = 0`, $`u(\cdot,0) = g` has a
+unique solution in the bounded order-two parabolic Hölder space for every $`g \in C_b^{2,\alpha}`.
+The solution operator is linear and bounded by a constant depending only on the ellipticity bounds,
+the exponent and the dimension, uniformly over all finite time horizons.
 
 The construction transports the Cauchy heat potential through the linear coordinate change
 reducing the principal part to the Laplacian. Both the initial datum and the solution are
@@ -24,8 +26,8 @@ constant-coefficient parabolic solution operator; nonzero forcing is not treated
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (linear reduction of a constant elliptic principal part).
 -/
 
@@ -91,12 +93,12 @@ private theorem norm_transportedCauchyL_le (hT : 0 < T)
     (by positivity) (by positivity)
   exact h.trans (by nlinarith only [hmul])
 
-/-- **The bounded solution operator for the homogeneous constant-coefficient Cauchy problem.**
-For fixed positive lower ellipticity bound `lam`, upper bound `Lam` and exponent `α ≤ 1`,
-one constant controls all matrices with these bounds and all finite positive horizons.
-The equivalence characterizes the unique solution, with initial trace in the spatial sum-norm
-space `C_b^{2,α}`. No symmetry of the matrix is needed: only its symmetric part enters the
-operator. -/
+/-- *The bounded solution operator for the homogeneous constant-coefficient Cauchy problem.* For
+fixed positive lower ellipticity bound {lean}`lam`, upper bound {lean}`Lam` and exponent
+$`\alpha \le 1`, one constant controls all matrices with these bounds and all finite positive
+horizons. The equivalence characterizes the unique solution, with initial trace in the spatial
+sum-norm space $`C_b^{2,\alpha}`. No symmetry of the matrix is needed: only its symmetric part
+enters the operator. -/
 theorem exists_solutionOperator_euclideanParabolicOperatorL_const [DecidableEq ι] (hα : α ≤ 1)
     {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ A : Matrix ι ι ℝ,

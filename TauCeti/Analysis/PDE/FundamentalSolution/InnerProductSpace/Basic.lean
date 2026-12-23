@@ -11,39 +11,42 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Divergence.Kernel
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic
 public import TauCeti.Geometry.Euclidean.Volume.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental solution of the Laplace equation on an inner product space
 
-On a real inner product space `F` of dimension `m = 2` (the plane) or `m = 3` (space), this file
+On a real inner product space $`F` of dimension $`m = 2` (the plane) or $`m = 3` (space), this file
 defines the fundamental solution of the negative Laplacian with the normalisation of boundary
 integral equations,
 
-`Φ(z) = -(2π)⁻¹ log ‖z‖` for `m = 2` and `Φ(z) = (4π ‖z‖)⁻¹` for `m = 3`,
+$`\Phi(z) = -(2\pi)^{-1} \log \|z\|` for $`m = 2` and $`\Phi(z) = (4\pi \|z\|)^{-1}` for $`m = 3`,
 
-with the junk value `0` at the origin, and proves that it is harmonic off the origin and that its
-gradient is minus Tau Ceti's divergence kernel `TauCeti.divergenceKernel`, the field
-`z / (ω ‖z‖^m)` with `ω` the area of the unit sphere.
+with the junk value $`0` at the origin, and proves that it is harmonic off the origin and that its
+gradient is minus Tau Ceti's divergence kernel {name}`TauCeti.divergenceKernel`, the field
+$`z / (\omega \|z\|^m)` with $`\omega` the area of the unit sphere.
 
-The kernel `Φ` agrees with Tau Ceti's `TauCeti.planarNewtonianKernel` and
-`TauCeti.newtonianKernel 3` after a linear isometry onto `ℂ` or `ℝ³`
-(`TauCeti.laplaceFundamentalSolution_eq_planarNewtonianKernel`,
-`TauCeti.laplaceFundamentalSolution_eq_newtonianKernel_three`).
+The kernel $`\Phi` agrees with Tau Ceti's {name}`TauCeti.planarNewtonianKernel` and
+{lean}`TauCeti.newtonianKernel 3` after a linear isometry onto $`\mathbb{C}` or $`\mathbb{R}^3`
+({forward}`TauCeti.laplaceFundamentalSolution_eq_planarNewtonianKernel`,
+{forward}`TauCeti.laplaceFundamentalSolution_eq_newtonianKernel_three`).
 Stating it on an arbitrary space of the right dimension lets it be used directly on the ambient
-spaces of Lipschitz domains, `WithLp 2 (ℝ × E)`.
+spaces of Lipschitz domains, {forward_lean}`WithLp 2 (ℝ × E)`.
 
 ## Main declarations
 
-* `TauCeti.laplaceFundamentalSolution`: the fundamental solution `Φ`.
-* `TauCeti.harmonicOnNhd_laplaceFundamentalSolution`: `Φ` is harmonic off the origin.
-* `TauCeti.exists_abs_laplaceFundamentalSolution_le`: near the pole `|Φ z| ≤ A ‖z‖^(-s)` for
-  every `s > m - 2`.
-* `TauCeti.hasFDerivAt_laplaceFundamentalSolution`: the derivative of `Φ` is
-  `-⟪TauCeti.divergenceKernel volume z, ·⟫`.
+* {forward}`TauCeti.laplaceFundamentalSolution`: the fundamental solution $`\Phi`.
+* {forward}`TauCeti.harmonicOnNhd_laplaceFundamentalSolution`: $`\Phi` is harmonic off the origin.
+* {forward}`TauCeti.exists_abs_laplaceFundamentalSolution_le`: near the pole
+  $`|\Phi z| \le A \|z\|^{-s}` for every $`s > m - 2`.
+* {forward}`TauCeti.hasFDerivAt_laplaceFundamentalSolution`: the derivative of $`\Phi` is
+  $`-\langle \operatorname{divergenceKernel}(\operatorname{volume}, z), \cdot \rangle`.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014: Theorem 6.2.
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014: Theorem 6.2.
 -/
 
 public section
@@ -58,11 +61,11 @@ open scoped RealInnerProductSpace
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 variable (F) in
-/-- **The fundamental solution of the Laplace equation** in the plane and in space:
-`Φ(z) = -(2π)⁻¹ log ‖z‖` if `F` has dimension two and `Φ(z) = (4π ‖z‖)⁻¹` otherwise, so that
-`-Δ Φ = δ₀` in dimensions two and three. In other dimensions the second formula is not a
-fundamental solution, and results about `Φ` assume dimension two or three. The value at the
-origin is the junk value `0`. -/
+/-- *The fundamental solution of the Laplace equation* in the plane and in space:
+$`\Phi(z) = -(2\pi)^{-1} \log \|z\|` if {lean}`F` has dimension two and
+$`\Phi(z) = (4\pi \|z\|)^{-1}` otherwise, so that $`-\Delta \Phi = \delta_0` in dimensions two and
+three. In other dimensions the second formula is not a fundamental solution, and results about
+$`\Phi` assume dimension two or three. The value at the origin is the junk value $`0`. -/
 def laplaceFundamentalSolution (z : F) : ℝ :=
   if finrank ℝ F = 2 then -(2 * π)⁻¹ * Real.log ‖z‖ else (4 * π * ‖z‖)⁻¹
 
@@ -71,17 +74,17 @@ theorem laplaceFundamentalSolution_def (z : F) :
       if finrank ℝ F = 2 then -(2 * π)⁻¹ * Real.log ‖z‖ else (4 * π * ‖z‖)⁻¹ := by
   rw [laplaceFundamentalSolution]
 
-/-- In the plane the fundamental solution is `-(2π)⁻¹ log ‖z‖`. -/
+/-- In the plane the fundamental solution is $`-(2\pi)^{-1} \log \|z\|`. -/
 theorem laplaceFundamentalSolution_of_finrank_eq_two (hF : finrank ℝ F = 2) (z : F) :
     laplaceFundamentalSolution F z = -(2 * π)⁻¹ * Real.log ‖z‖ := by
   simp [laplaceFundamentalSolution, hF]
 
-/-- Outside the plane (in particular in space) the fundamental solution is `(4π ‖z‖)⁻¹`. -/
+/-- Outside the plane (in particular in space) the fundamental solution is $`(4\pi \|z\|)^{-1}`. -/
 theorem laplaceFundamentalSolution_of_finrank_ne_two (hF : finrank ℝ F ≠ 2) (z : F) :
     laplaceFundamentalSolution F z = (4 * π * ‖z‖)⁻¹ := by
   simp [laplaceFundamentalSolution, hF]
 
-/-- The fundamental solution takes the junk value `0` at its pole. -/
+/-- The fundamental solution takes the junk value $`0` at its pole. -/
 @[simp]
 theorem laplaceFundamentalSolution_zero : laplaceFundamentalSolution F 0 = 0 := by
   simp [laplaceFundamentalSolution]
@@ -108,8 +111,8 @@ theorem measurable_laplaceFundamentalSolution [MeasurableSpace F] [BorelSpace F]
   unfold laplaceFundamentalSolution
   split_ifs <;> fun_prop
 
-/-- **Near the pole the fundamental solution is at most a multiple of `‖z‖ ^ (-s)`** for every
-`s > m - 2`, in the plane and in space: `|Φ z| ≤ A ‖z‖^(-s)` for `‖z‖ ≤ 1`. -/
+/-- *Near the pole the fundamental solution is at most a multiple of $`\|z\|^{-s}`* for every
+$`s > m - 2`, in the plane and in space: $`|\Phi z| \le A \|z\|^{-s}` for $`\|z\| \le 1`. -/
 theorem exists_abs_laplaceFundamentalSolution_le (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3)
     {s : ℝ} (hs : (finrank ℝ F : ℝ) - 2 < s) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ z : F, ‖z‖ ≤ 1 → |laplaceFundamentalSolution F z| ≤ A * ‖z‖ ^ (-s) := by
@@ -138,16 +141,16 @@ theorem exists_abs_laplaceFundamentalSolution_le (hF : finrank ℝ F = 2 ∨ fin
     calc ‖z‖⁻¹ = ‖z‖ ^ (-1 : ℝ) := (Real.rpow_neg_one _).symm
       _ ≤ ‖z‖ ^ (-s) := Real.rpow_le_rpow_of_exponent_ge hr hz1 (by linarith)
 
-/-- **In the plane the fundamental solution is Tau Ceti's planar Newtonian kernel**, after any
-linear isometry onto `ℂ`. -/
+/-- *In the plane the fundamental solution is Tau Ceti's planar Newtonian kernel*, after any
+linear isometry onto $`\mathbb{C}`. -/
 theorem laplaceFundamentalSolution_eq_planarNewtonianKernel (e : F ≃ₗᵢ[ℝ] ℂ) (z : F) :
     laplaceFundamentalSolution F z = planarNewtonianKernel (e z) := by
   rw [laplaceFundamentalSolution_of_finrank_eq_two
       (e.toLinearEquiv.finrank_eq.trans Complex.finrank_real_complex),
     planarNewtonianKernel_def, e.norm_map]
 
-/-- **In space the fundamental solution is Tau Ceti's Newtonian kernel**, after any linear
-isometry onto `ℝ³`. -/
+/-- *In space the fundamental solution is Tau Ceti's Newtonian kernel*, after any linear
+isometry onto $`\mathbb{R}^3`. -/
 theorem laplaceFundamentalSolution_eq_newtonianKernel_three
     (e : F ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) (z : F) :
     laplaceFundamentalSolution F z = newtonianKernel 3 (e z) := by
@@ -159,7 +162,7 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The fundamental solution is harmonic off the origin** in the plane and in space (Kress,
+/-- *The fundamental solution is harmonic off the origin* in the plane and in space (Kress,
 Theorem 6.2). -/
 theorem harmonicAt_laplaceFundamentalSolution (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3) {z : F}
     (hz : z ≠ 0) : HarmonicAt (laplaceFundamentalSolution F) z := by
@@ -176,12 +179,12 @@ theorem harmonicAt_laplaceFundamentalSolution (hF : finrank ℝ F = 2 ∨ finran
     norm_num [laplaceFundamentalSolution_of_finrank_ne_two, hF, Real.rpow_neg_one, mul_inv]
     ring
 
-/-- **The fundamental solution is harmonic on the punctured space** in the plane and in space. -/
+/-- *The fundamental solution is harmonic on the punctured space* in the plane and in space. -/
 theorem harmonicOnNhd_laplaceFundamentalSolution (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3) :
     HarmonicOnNhd (laplaceFundamentalSolution F) {0}ᶜ :=
   fun _ hz ↦ harmonicAt_laplaceFundamentalSolution hF hz
 
-/-- The fundamental solution with pole at `y` is harmonic off `y`. -/
+/-- The fundamental solution with pole at {lean}`y` is harmonic off {lean}`y`. -/
 theorem harmonicOnNhd_laplaceFundamentalSolution_sub (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3)
     (y : F) : HarmonicOnNhd (fun x ↦ laplaceFundamentalSolution F (x - y)) {y}ᶜ :=
   fun _ hx ↦ harmonicAt_comp_sub_right_iff.2
@@ -189,9 +192,10 @@ theorem harmonicOnNhd_laplaceFundamentalSolution_sub (hF : finrank ℝ F = 2 ∨
 
 variable [MeasurableSpace F] [BorelSpace F]
 
-/-- **The derivative of the fundamental solution** in the plane and in space: off the origin
-`DΦ(z) = -⟪G z, ·⟫`, where `G = TauCeti.divergenceKernel volume` is the field
-`z / (ω ‖z‖^m)`, `ω` the area `2π` or `4π` of the unit sphere. -/
+/-- *The derivative of the fundamental solution* in the plane and in space: off the origin
+$`D\Phi(z) = -\langle G(z), \cdot \rangle`, where $`G` $`=` {name}`TauCeti.divergenceKernel` applied
+to {name}`MeasureTheory.MeasureSpace.volume` is the field $`z / (\omega \|z\|^m)`, $`\omega` the
+area $`2\pi` or $`4\pi` of the unit sphere. -/
 theorem hasFDerivAt_laplaceFundamentalSolution (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3) {z : F}
     (hz : z ≠ 0) :
     HasFDerivAt (laplaceFundamentalSolution F) (-innerSL ℝ (divergenceKernel volume z)) z := by

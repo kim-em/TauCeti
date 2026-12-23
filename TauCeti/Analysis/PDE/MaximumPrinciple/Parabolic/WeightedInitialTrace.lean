@@ -7,68 +7,74 @@ module
 
 public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.InitialTrace
 import TauCeti.Analysis.Matrix.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attainment of the initial data in a weighted uniform norm
 
-On the slab `Q = [0, T] × ℝⁿ`, with `ℝⁿ = EuclideanSpace ℝ ι`, consider the parabolic operator
+On the slab $`Q = [0, T] \times \mathbb{R}^n`, with
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, consider the parabolic operator
 
-`P u = ∂ₜu - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - \sum_{ij} a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-with coefficients that, for `0 < t < T`, satisfy `0 ≤ ξᵀ a(t, x) ξ`, `|aⁱʲ(t, x)| ≤ Λ`,
-`‖b(t, x)‖ ≤ β` and `|c(t, x)| ≤ γ`, and let `w = exp ∘ ℓ` be a positive time-independent spatial
-weight whose logarithm has bounded first and second derivatives, `‖Dℓ‖ ≤ L₁` and `‖D²ℓ‖ ≤ L₂`.
-The logarithm itself may be unbounded, so `w` may grow or decay exponentially at infinity, and
-the solutions considered here are those of finite weighted uniform norm `sup |u / w|`.
+with coefficients that, for $`0 < t < T`, satisfy $`0 \le \xi^T a(t, x) \xi`,
+$`|a^{ij}(t, x)| \le \Lambda`, $`\|b(t, x)\| \le \beta` and $`|c(t, x)| \le \gamma`, and let
+$`w = \exp \circ \mathcal{l}` be a positive time-independent spatial weight whose logarithm has
+bounded first and second derivatives, $`\|D\ell\| \le L_1` and $`\|D^2\mathcal{l}\| \le L_2`. The
+logarithm itself may be unbounded, so $`w` may grow or decay exponentially at infinity, and the
+solutions considered here are those of finite weighted uniform norm $`\sup |u / w|`.
 
-This file proves that such a classical solution approaches its initial data `g = u(0, ·)` in the
-weighted uniform norm at a rate governed by a modulus of continuity `ω` of `g / w` alone: there
-is a constant `C`, depending only on `ι`, `T`, `Λ`, `β`, `γ`, `L₁` and `L₂`, such that
+This file proves that such a classical solution approaches its initial data $`g = u(0, \cdot)` in
+the weighted uniform norm at a rate governed by a modulus of continuity $`\omega` of $`g / w` alone:
+there is a constant $`C`, depending only on $`\iota`, $`T`, $`\Lambda`, $`\beta`, $`\gamma`, $`L_1`
+and $`L_2`, such that
 
-`|u(t, x) - g(x)| ≤ C w(x) (ω(√t) + t (sup |g / w| + sup |P u / w|))`
+$`|u(t, x) - g(x)| \le C w(x) (\omega(\sqrt{t}) + t (\sup |g / w| + \sup |P u / w|))`
 
-for `0 < t ≤ T`. Here `ω` is nondecreasing on `[0, ∞)` and
-`|g(x) / w(x) - g(y) / w(y)| ≤ ω(‖x - y‖)`. Consequently a family of solutions whose weighted
-data `g / w` share one modulus `ω` with `ω(r) → 0` as `r → 0⁺`, and whose weighted data and
-forcing are uniformly bounded, attains its initial data in the weighted uniform norm uniformly
-over the whole family. For `w = 1` this is the unweighted estimate of
-`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.InitialTrace`,
-`exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`,
+for $`0 < t \le T`. Here $`\omega` is nondecreasing on $`[0, \infty)` and
+$`|g(x) / w(x) - g(y) / w(y)| \le \omega(\|x - y\|)`. Consequently a family of solutions whose
+weighted data $`g / w` share one modulus $`\omega` with $`\omega(r) \to 0` as $`r \to 0^+`, and
+whose weighted data and forcing are uniformly bounded, attains its initial data in the weighted
+uniform norm uniformly over the whole family. For $`w = 1` this is the unweighted estimate of
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.InitialTrace`,
+{name (full := TauCeti.PDE.exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le)}`exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`,
 from which it is derived.
 
 ## The argument
 
-For `u = w v`, the product rule gives `D_x u = w (D_x v + Dℓ ⊗ v)` and
+For $`u = w v`, the product rule gives $`D_x u = w (D_x v + D\ell \otimes v)` and
 
-`D_x² u (h, k) = w (D_x² v (h, k) + Dℓ h D_x v k + Dℓ k D_x v h + (D²ℓ (h, k) + Dℓ h Dℓ k) v)`,
+$`D_x^2 u(h, k) = w (D_x^2 v(h, k) + D\ell(h) D_x v(k) + D\ell(k) D_x v(h) + (D^2\ell(h, k) + D\ell(h) D\ell(k)) v)`,
 
-so that `P u = w P_w v`, where `P_w` has the same second-order coefficients `aⁱʲ` and the
+so that $`P u = w P_w v`, where $`P_w` has the same second-order coefficients $`a^{ij}` and the
 lower-order coefficients
 
-* `b_w = b + ∑ᵢ (∑ⱼ (aⁱʲ + aʲⁱ) ∂ⱼℓ) eᵢ`;
-* `c_w = c + ∑ᵢⱼ aⁱʲ (∂ᵢ∂ⱼℓ + ∂ᵢℓ ∂ⱼℓ) + ⟪Dℓ, b⟫`
+* $`b_w = b + \sum_i \left(\sum_j (a^{ij} + a^{ji}) \partial_j \ell\right) e_i`;
+* $`c_w = c + \sum_{ij} a^{ij} (\partial_i \partial_j \ell + \partial_i \ell \, \partial_j \ell) + \langle D\ell, b \rangle`
 
-(`TauCeti.PDE.exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq` in
-`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic`). These are bounded in terms of
-`Λ`, `β`, `γ`, `L₁` and `L₂`, so the unweighted estimate applies to the bounded solution
-`v = u / w` of `P_w v = P u / w`.
+({name}`TauCeti.PDE.exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq` in
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic`). These are bounded in terms of
+$`\Lambda`, $`\beta`, $`\gamma`, $`L_1` and $`L_2`, so the unweighted estimate applies to the
+bounded solution $`v = u / w` of $`P_w v = P u / w`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `exists_abs_sub_le_mul_exp_mul_add_mul_of_abs_deriv_sub_le_mul_exp`:
-  **the weighted modulus estimate**.
-* `tendstoUniformly_exp_neg_mul_of_abs_deriv_sub_le_mul_exp`: a
-  family of solutions with a common weighted modulus attains its initial data uniformly in the
+* {forward (full := TauCeti.PDE.exists_abs_sub_le_mul_exp_mul_add_mul_of_abs_deriv_sub_le_mul_exp)}`exists_abs_sub_le_mul_exp_mul_add_mul_of_abs_deriv_sub_le_mul_exp`:
+  *the weighted modulus estimate*.
+* {forward (full := TauCeti.PDE.tendstoUniformly_exp_neg_mul_of_abs_deriv_sub_le_mul_exp)}`tendstoUniformly_exp_neg_mul_of_abs_deriv_sub_le_mul_exp`:
+  a family of solutions with a common weighted modulus attains its initial data uniformly in the
   weighted norm.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2 (the
-  substitution `u = w v` by a positive weight, transforming a parabolic equation into one of the
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2 (the
+  substitution $`u = w v` by a positive weight, transforming a parabolic equation into one of the
   same type).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004),
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004),
   Chapter 4 (the Cauchy problem with uniformly continuous initial data).
 -/
 
@@ -84,8 +90,9 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The drift `b + ∑ᵢ (∑ⱼ (Aⁱʲ + Aʲⁱ) ∂ⱼℓ) eᵢ` of the conjugated operator is bounded by
-`β + (card ι)² · 2 |Λ| L₁` when `‖b‖ ≤ β`, `|Aⁱʲ| ≤ Λ` and `‖Dℓ‖ ≤ L₁`. -/
+/-- The drift $`b + \sum_i \left(\sum_j (A^{ij} + A^{ji}) \partial_j \ell\right) e_i` of the
+conjugated operator is bounded by $`\beta + (\operatorname{card} \iota)^2 \cdot 2 |\Lambda| L_1`
+when $`\|b\| \le \beta`, $`|A^{ij}| \le \Lambda` and $`\|D\ell\| \le L_1`. -/
 private theorem norm_add_sum_smul_single_le {A : Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι}
     {D : EuclideanSpace ℝ ι →L[ℝ] ℝ} {Lam β L₁ : ℝ} (hA : ∀ i j, |A i j| ≤ Lam) (hb : ‖b‖ ≤ β)
     (hD : ‖D‖ ≤ L₁) :
@@ -115,9 +122,12 @@ private theorem norm_add_sum_smul_single_le {A : Matrix ι ι ℝ} {b : Euclidea
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       ring
 
-/-- The zeroth-order coefficient `c + ∑ᵢⱼ Aⁱʲ (∂ᵢ∂ⱼℓ + ∂ᵢℓ ∂ⱼℓ) + ∂_b ℓ` of the conjugated
-operator is bounded by `γ + (card ι)² |Λ| (L₂ + L₁²) + L₁ β` when `|c| ≤ γ`, `|Aⁱʲ| ≤ Λ`,
-`‖b‖ ≤ β`, `‖Dℓ‖ ≤ L₁` and `‖D²ℓ‖ ≤ L₂`. -/
+/-- The zeroth-order coefficient
+$`c + \sum_{ij} A^{ij} (\partial_i \partial_j \ell + \partial_i \ell \, \partial_j \ell) + \partial_b \ell`
+of the conjugated operator is bounded by
+$`\gamma + (\operatorname{card} \iota)^2 |\Lambda| (L_2 + L_1^2) + L_1 \beta` when
+$`|c| \le \gamma`, $`|A^{ij}| \le \Lambda`, $`\|b\| \le \beta`, $`\|D\ell\| \le L_1` and
+$`\|D^2\mathcal{l}\| \le L_2`. -/
 private theorem abs_add_sum_sum_mul_add_le {A : Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι} {c : ℝ}
     {D : EuclideanSpace ℝ ι →L[ℝ] ℝ} {D₂ : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ}
     {Lam β γ L₁ L₂ : ℝ} (hA : ∀ i j, |A i j| ≤ Lam) (hb : ‖b‖ ≤ β) (hc : |c| ≤ γ)
@@ -149,10 +159,11 @@ private theorem abs_add_sum_sum_mul_add_le {A : Matrix ι ι ℝ} {b : Euclidean
         |D b| := abs_add_three _ _ _
     _ ≤ _ := by gcongr
 
-/-- **The conjugated equation.** If `u` is `C²` in space at `y` and differentiable in time at `t`,
-and `P u` is at most `F exp (ℓ y)` in absolute value at `(t, y)`, then the quotient
-`v = exp (-ℓ) * u` satisfies `|P_w v| ≤ F` at `(t, y)`, where `P_w` is the operator conjugated by
-the weight `exp ℓ` (`exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq`). -/
+/-- *The conjugated equation.* If {lean}`u` is $`C^2` in space at {lean}`y` and differentiable in
+time at {lean}`t`, and $`P u` is at most $`F \exp(\ell(y))` in absolute value at $`(t, y)`, then the
+quotient $`v = \exp (-\mathcal{l}) \cdot u` satisfies $`|P_w v| \le F` at $`(t, y)`, where $`P_w` is
+the operator conjugated by the weight $`\exp \mathcal{l}`
+({name}`exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq`). -/
 private theorem abs_deriv_sub_exp_neg_mul_le {A : Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι} {c : ℝ}
     {u : ℝ → EuclideanSpace ℝ ι → ℝ} {ℓ : EuclideanSpace ℝ ι → ℝ} {t F : ℝ}
     {y : EuclideanSpace ℝ ι} (hℓ : ContDiff ℝ 2 ℓ) (hcd : ContDiffAt ℝ 2 (u t) y)
@@ -183,15 +194,17 @@ private theorem abs_deriv_sub_exp_neg_mul_le {A : Matrix ι ι ℝ} {b : Euclide
     ← hconj, ← mul_sub, abs_mul, Real.abs_exp, mul_comm F] at hP
   exact le_of_mul_le_mul_left hP (Real.exp_pos _)
 
-/-- **The weighted modulus estimate.** There is a constant `C`,
-depending only on `ι`, `T`, `Λ`, `β`, `γ`, `L₁` and `L₂`, with the following property. Let the
-coefficients satisfy, for `0 < t < T`, `0 ≤ ξᵀ a(t, x) ξ`, `|aⁱʲ(t, x)| ≤ Λ`, `‖b(t, x)‖ ≤ β` and
-`|c(t, x)| ≤ γ`, and let `ℓ` be `C²` with `‖Dℓ‖ ≤ L₁` and `‖D²ℓ‖ ≤ L₂`. Let `u` be continuous on
-`[0, T] × ℝⁿ` with `u / exp ℓ` bounded there, `C²` in space and differentiable in time for
-`0 < t < T`, with `|P u| ≤ F exp ℓ` there and `|u(0, ·)| ≤ M exp ℓ`. Let `ω` be nondecreasing on
-`[0, ∞)` and a modulus of continuity of `u(0, ·) / exp ℓ`. Then for `0 < t ≤ T`,
+/-- *The weighted modulus estimate.* There is a constant $`C`, depending only on {lean}`ι`,
+{lean}`T`, $`\Lambda`, {lean}`β`, {lean}`γ`, {lean}`L₁` and {lean}`L₂`, with the following property.
+Let the coefficients satisfy, for $`0 < t < T`, $`0 \le \xi^T a(t, x) \xi`,
+$`|a^{ij}(t, x)| \le \Lambda`, $`\|b(t, x)\| \le \beta` and $`|c(t, x)| \le \gamma`, and let
+$`\mathcal{l}` be $`C^2` with $`\|D\ell\| \le L_1` and $`\|D^2\mathcal{l}\| \le L_2`. Let $`u` be
+continuous on $`[0, T] \times \mathbb{R}^n` with $`u / \exp \mathcal{l}` bounded there, $`C^2` in
+space and differentiable in time for $`0 < t < T`, with $`|P u| \le F \exp \mathcal{l}` there and
+$`|u(0, \cdot)| \le M \exp \mathcal{l}`. Let $`\omega` be nondecreasing on $`[0, \infty)` and a
+modulus of continuity of $`u(0, \cdot) / \exp \mathcal{l}`. Then for $`0 < t \le T`,
 
-`|u(t, x) - u(0, x)| ≤ C exp (ℓ x) (ω(√t) + t (M + F))`. -/
+$`|u(t, x) - u(0, x)| \le C \exp (\mathcal{l} x) (\omega(\sqrt{t}) + t (M + F))`. -/
 theorem exists_abs_sub_le_mul_exp_mul_add_mul_of_abs_deriv_sub_le_mul_exp
     (T Lam β γ L₁ L₂ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -235,14 +248,16 @@ theorem exists_abs_sub_le_mul_exp_mul_add_mul_of_abs_deriv_sub_le_mul_exp
   rw [← mul_sub, abs_mul, Real.abs_exp, Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)] at hv
   linarith
 
-/-- **A family of solutions attains its initial data uniformly in a weighted norm.** Let `u k`,
-for `k : κ`, be classical solutions on `[0, T] × ℝⁿ`, `0 < T`, as in
-`exists_abs_sub_le_mul_exp_mul_add_mul_of_abs_deriv_sub_le_mul_exp`,
-with coefficients `a k`, `b k`, `c k` obeying common bounds `Λ`, `β`, `γ`, weighted by a common
-`exp ℓ` with `‖Dℓ‖ ≤ L₁` and `‖D²ℓ‖ ≤ L₂`, with `|P (u k)| ≤ F exp ℓ` and
-`|u k (0, ·)| ≤ M exp ℓ`. If the weighted initial data `u k (0, ·) / exp ℓ` share a modulus of
-continuity `ω`, nondecreasing on `[0, ∞)` with `ω(r) → 0` as `r → 0⁺`, then
-`u k (t, x) / exp (ℓ x) → u k (0, x) / exp (ℓ x)` as `t → 0⁺`, uniformly in `k` and `x`. -/
+/-- *A family of solutions attains its initial data uniformly in a weighted norm.* Let $`u(k)`, for
+$`k : \kappa`, be classical solutions on $`[0, T] \times \mathbb{R}^n`, $`0 < T`, as in
+{name}`exists_abs_sub_le_mul_exp_mul_add_mul_of_abs_deriv_sub_le_mul_exp`, with coefficients
+$`a(k)`, $`b(k)`, $`c(k)` obeying common bounds $`\Lambda`, {lean}`β`, {lean}`γ`, weighted by a
+common $`\exp \mathcal{l}` with $`\|D\ell\| \le L_1` and $`\|D^2\mathcal{l}\| \le L_2`, with
+$`|P (u k)| \le F \exp \mathcal{l}` and $`|u k (0, \cdot)| \le M \exp \mathcal{l}`. If the weighted
+initial data $`u k (0, \cdot) / \exp \mathcal{l}` share a modulus of continuity {lean}`ω`,
+nondecreasing on $`[0, \infty)` with $`\omega(r) \to 0` as $`r \to 0^+`, then
+$`u(k)(t, x) / \exp(\ell(x)) \to u(k)(0, x) / \exp(\ell(x))` as $`t \to 0^+`, uniformly in $`k` and
+$`x`. -/
 theorem tendstoUniformly_exp_neg_mul_of_abs_deriv_sub_le_mul_exp
     {κ : Type*} {a : κ → ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : κ → ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : κ → ℝ → EuclideanSpace ℝ ι → ℝ}

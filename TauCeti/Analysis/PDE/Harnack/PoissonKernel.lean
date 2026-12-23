@@ -9,62 +9,67 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 public import TauCeti.Analysis.PDE.GreenFunction.Ball
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Ball
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harnack's inequality on balls with the Poisson-kernel constant
 
-Let `E` be a real inner product space of finite dimension `n`, and let `u ≥ 0` be harmonic on the
-open ball `B(c, R)`. This file proves **Harnack's inequality with the sharp constant**: for `x`,
-`y` in the closed ball `closedBall c r` with `r < R`,
+Let $`E` be a real inner product space of finite dimension $`n`, and let $`u \ge 0` be harmonic on
+the open ball $`B(c, R)`. This file proves *Harnack's inequality with the sharp constant*: for $`x`,
+$`y` in the closed ball $`\operatorname{closedBall}(c, r)` with $`r < R`,
 
-`u x ≤ ((R + r) / (R - r)) ^ n * u y`.
+$`u(x) \le \left(\frac{R + r}{R - r}\right)^n u(y)`.
 
-It follows from the two-sided comparison of `u` with its value at the centre: writing
-`d = ‖x - c‖ < R`,
+It follows from the two-sided comparison of $`u` with its value at the centre: writing
+$`d = \|x - c\| < R`,
 
-`(R - d) / R * (R / (R + d)) ^ (n - 1) * u c ≤ u x ≤ (R + d) / R * (R / (R - d)) ^ (n - 1) * u c`,
+$`\frac{R - d}{R} \left(\frac{R}{R + d}\right)^{n - 1} u(c) \le u(x) \le \frac{R + d}{R} \left(\frac{R}{R - d}\right)^{n - 1} u(c)`,
 
-which is the form `R ^ (n - 2) (R - d) / (R + d) ^ (n - 1) u(c) ≤ u(x) ≤
-R ^ (n - 2) (R + d) / (R - d) ^ (n - 1) u(c)` of Gilbarg–Trudinger. On a ball slightly smaller
-than `B(c, R)`, the function `u` is the Poisson integral of its boundary values. On the boundary
-sphere, the Poisson kernel with pole `x` lies between `(1 - t) / (1 + t) ^ (n - 1)` and
-`(1 + t) / (1 - t) ^ (n - 1)` times the kernel with pole at the centre, where `t` is the
-normalized distance of `x` from the centre
-(`TauCeti.ballPoissonKernel_le_mul_ballPoissonKernel_zero`,
-`TauCeti.mul_ballPoissonKernel_zero_le_ballPoissonKernel`). Integrating against the nonnegative
-boundary values compares `u x` with the Poisson integral at the centre, which is `u c`. Letting
-the smaller radius increase to `R` gives the comparison on `B(c, R)`.
+which is the form
+$`\frac{R^{n - 2} (R - d)}{(R + d)^{n - 1}} u(c) \le u(x) \le \frac{R^{n - 2} (R + d)}{(R - d)^{n - 1}} u(c)`
+of Gilbarg–Trudinger. On a ball slightly smaller than $`B(c, R)`, the function $`u` is the Poisson
+integral of its boundary values. On the boundary sphere, the Poisson kernel with pole $`x` lies
+between $`(1 - t) / (1 + t)^{n - 1}` and $`(1 + t) / (1 - t)^{n - 1}` times the kernel with pole at
+the centre, where $`t` is the normalized distance of $`x` from the centre
+({name}`TauCeti.ballPoissonKernel_le_mul_ballPoissonKernel_zero`,
+{name}`TauCeti.mul_ballPoissonKernel_zero_le_ballPoissonKernel`). Integrating against the
+nonnegative boundary values compares $`u(x)` with the Poisson integral at the centre, which is
+$`u(c)`. Letting the smaller radius increase to $`R` gives the comparison on $`B(c, R)`.
 
-The constant cannot be improved: for `n ≥ 1` and a point `ξ` of the unit sphere of `ℝⁿ`, the
-Poisson kernel `TauCeti.ballPoissonKernel n · ξ` is positive and harmonic on the open unit ball,
-and its values at `x = r ξ` and `y = -r ξ` have ratio exactly `((1 + r) / (1 - r)) ^ n`
-(`TauCeti.ballPoissonKernel_smul_eq_mul_ballPoissonKernel_neg_smul`). Transported to the ball
-`B(c, R)` of `E`, it attains the constant `((R + r) / (R - r)) ^ n`
-(`TauCeti.exists_harmonicOnNhd_ball_eq_add_div_sub_pow_mul`), so every smaller constant fails for
-some nonnegative harmonic function (`TauCeti.exists_harmonicOnNhd_ball_mul_lt`). At
-`r = R / 4` the constant is `(5 / 3) ^ n`, below the constant `3 ^ n` of the mean-value form
-`InnerProductSpace.HarmonicOnNhd.le_three_pow_mul_of_nonneg`, which needs harmonicity on the
-ball of four times the radius. On the complex plane, `n = 2` gives the planar inequality
-`InnerProductSpace.HarmonicOnNhd.harnack_inequality`.
+The constant cannot be improved: for $`n \ge 1` and a point $`\xi` of the unit sphere of
+$`\mathbb{R}^n`, the Poisson kernel $`\operatorname{ballPoissonKernel}(n, \cdot, \xi)` is positive
+and harmonic on the open unit ball, and its values at $`x = r \xi` and $`y = -r \xi` have ratio
+exactly $`((1 + r) / (1 - r))^n`
+({forward}`TauCeti.ballPoissonKernel_smul_eq_mul_ballPoissonKernel_neg_smul`). Transported to the
+ball $`B(c, R)` of $`E`, it attains the constant $`((R + r) / (R - r))^n`
+({forward}`TauCeti.exists_harmonicOnNhd_ball_eq_add_div_sub_pow_mul`), so every smaller constant
+fails for some nonnegative harmonic function ({forward}`TauCeti.exists_harmonicOnNhd_ball_mul_lt`).
+At $`r = R / 4` the constant is $`(5 / 3)^n`, below the constant $`3^n` of the mean-value form
+{name (scope := "TauCeti.Analysis.PDE.Harnack.Basic")}`InnerProductSpace.HarmonicOnNhd.le_three_pow_mul_of_nonneg`,
+which needs harmonicity on the ball of four times the radius. On the complex plane, $`n = 2` gives
+the planar inequality
+{name (scope := "TauCeti.Analysis.PDE.Harnack.Planar")}`InnerProductSpace.HarmonicOnNhd.harnack_inequality`.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicOnNhd.le_add_div_mul_div_sub_pow_mul_of_nonneg` and
-  `InnerProductSpace.HarmonicOnNhd.sub_div_mul_div_add_pow_mul_le_of_nonneg`: the upper and lower
-  comparison with the value at the centre.
-* `InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg`: Harnack's inequality
-  `u x ≤ ((R + r) / (R - r)) ^ n * u y` on the closed ball of radius `r < R`.
-* `TauCeti.ballPoissonKernel_smul_eq_mul_ballPoissonKernel_neg_smul`: the ratio of the Poisson
-  kernel of the unit ball at two opposite points of a diameter through its pole.
-* `TauCeti.exists_harmonicOnNhd_ball_eq_add_div_sub_pow_mul` and
-  `TauCeti.exists_harmonicOnNhd_ball_mul_lt`: the constant `((R + r) / (R - r)) ^ n` is attained,
-  and no smaller constant works.
+* {forward}`InnerProductSpace.HarmonicOnNhd.le_add_div_mul_div_sub_pow_mul_of_nonneg` and
+  {forward}`InnerProductSpace.HarmonicOnNhd.sub_div_mul_div_add_pow_mul_le_of_nonneg`: the upper and
+  lower comparison with the value at the centre.
+* {forward}`InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg`: Harnack's inequality
+  $`u(x) \le \left(\frac{R + r}{R - r}\right)^n u(y)` on the closed ball of radius $`r < R`.
+* {forward}`TauCeti.ballPoissonKernel_smul_eq_mul_ballPoissonKernel_neg_smul`: the ratio of the
+  Poisson kernel of the unit ball at two opposite points of a diameter through its pole.
+* {forward}`TauCeti.exists_harmonicOnNhd_ball_eq_add_div_sub_pow_mul` and
+  {forward}`TauCeti.exists_harmonicOnNhd_ball_mul_lt`: the constant $`((R + r) / (R - r))^n` is
+  attained, and no smaller constant works.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 2 (Harnack's inequality, Theorem 2.5, and the Poisson integral formula).
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, Chapter 3 (Harnack's
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, Chapter 3 (Harnack's
   inequality).
 -/
 
@@ -74,8 +79,8 @@ open InnerProductSpace Metric Module Set Filter Topology MeasureTheory
 
 namespace TauCeti
 
-/-- Harnack's comparison with the centre on the unit ball of `ℝⁿ`, for a function continuous on
-the closed ball, harmonic in the open ball and nonnegative on the sphere. -/
+/-- Harnack's comparison with the centre on the unit ball of $`\mathbb{R}^n`, for a function
+continuous on the closed ball, harmonic in the open ball and nonnegative on the sphere. -/
 private theorem le_mul_and_mul_le_of_harmonicOnNhd_ball_one {n : ℕ} (hn : n ≠ 0)
     {u : EuclideanSpace ℝ (Fin n) → ℝ} (hc : ContinuousOn u (closedBall 0 1))
     (hu : HarmonicOnNhd u (ball 0 1))
@@ -107,10 +112,10 @@ private theorem le_mul_and_mul_le_of_harmonicOnNhd_ball_one {n : ℕ} (hn : n �
       (mul_ballPoissonKernel_zero_le_ballPoissonKernel hx (norm_eq_of_mem_sphere y))
       (hnonneg y y.property)
 
-/-- **The Poisson kernel along a diameter.** For a point `ξ` of the unit sphere of `ℝⁿ` and
-`0 ≤ r < 1`, the Poisson kernel `K(·, ξ)` of the unit ball takes at the points `r ξ` and `-r ξ`
-values in the ratio `((1 + r) / (1 - r)) ^ n`: their distances to the pole `ξ` are `1 - r` and
-`1 + r`, and their distances to the centre agree. -/
+/-- *The Poisson kernel along a diameter.* For a point {lean}`ξ` of the unit sphere of
+$`\mathbb{R}^n` and $`0 \le r < 1`, the Poisson kernel $`K(\cdot, \xi)` of the unit ball takes at
+the points $`r \xi` and $`-r \xi` values in the ratio $`((1 + r) / (1 - r))^n`: their distances to
+the pole {lean}`ξ` are $`1 - r` and $`1 + r`, and their distances to the centre agree. -/
 theorem ballPoissonKernel_smul_eq_mul_ballPoissonKernel_neg_smul {n : ℕ}
     {ξ : EuclideanSpace ℝ (Fin n)} (hξ : ‖ξ‖ = 1) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     ballPoissonKernel n (r • ξ) ξ = ((1 + r) / (1 - r)) ^ n * ballPoissonKernel n (-(r • ξ)) ξ := by
@@ -129,10 +134,10 @@ theorem ballPoissonKernel_smul_eq_mul_ballPoissonKernel_neg_smul {n : ℕ}
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {u : E → ℝ} {c x y : E} {r R : ℝ}
 
-/-- Harnack's comparison with the centre on a closed ball `closedBall c ρ` inside the ball
-`B(c, R)` on which `u` is harmonic and nonnegative, in the normalized form with
-`t = ‖x - c‖ / ρ`. It is the unit-ball comparison transported along an isometry of `E` with
-`ℝⁿ` and the homothety `y ↦ c + ρ • y`. -/
+/-- Harnack's comparison with the centre on a closed ball {lean}`closedBall c ρ` inside the ball
+$`B(c, R)` on which {lean}`u` is harmonic and nonnegative, in the normalized form with
+$`t = \|x - c\| / \rho`. It is the unit-ball comparison transported along an isometry of {lean}`E`
+with $`\mathbb{R}^n` and the homothety $`y \mapsto c + \rho \cdot y`. -/
 private theorem le_mul_and_mul_le_of_lt_of_lt (hn : finrank ℝ E ≠ 0)
     (hu : HarmonicOnNhd u (ball c R)) (hnonneg : ∀ z ∈ ball c R, 0 ≤ u z) {ρ : ℝ}
     (hxρ : dist x c < ρ) (hρR : ρ < R) :
@@ -163,9 +168,9 @@ private theorem le_mul_and_mul_le_of_lt_of_lt (hn : finrank ℝ E ≠ 0)
     ((one_lt_div hρ).2 hρR).le)) hvn (hzn ▸ (div_lt_one hρ).2 hxρ)
   rwa [hvz, hv0, hzn] at h
 
-/-- Harnack's comparison with the centre on the ball `B(c, R)` itself, in the normalized form with
-`t = ‖x - c‖ / R`: the comparison on the smaller balls `closedBall c ρ`, `ρ < R`, passes to the
-limit `ρ → R`, since both bounds are continuous in `ρ`. -/
+/-- Harnack's comparison with the centre on the ball $`B(c, R)` itself, in the normalized form with
+$`t = \|x - c\| / R`: the comparison on the smaller balls $`\operatorname{closedBall}(c, \rho)`,
+$`\rho < R`, passes to the limit $`\rho \to R`, since both bounds are continuous in $`\rho`. -/
 private theorem le_mul_and_mul_le (hu : HarmonicOnNhd u (ball c R))
     (hnonneg : ∀ z ∈ ball c R, 0 ≤ u z) (hx : x ∈ ball c R) :
     u x ≤ (1 + dist x c / R) / (1 - dist x c / R) ^ (finrank ℝ E - 1) * u c ∧
@@ -194,13 +199,13 @@ private theorem le_mul_and_mul_le (hu : HarmonicOnNhd u (ball c R))
     le_of_tendsto (h₂.tendsto.mono_left nhdsWithin_le_nhds)
       (hev.mono fun ρ hρ ↦ (le_mul_and_mul_le_of_lt_of_lt hn hu hnonneg hρ.1 hρ.2).2)⟩
 
-/-- **Harnack's comparison with the centre, upper bound.** Let `u` be harmonic and nonnegative on
-the ball `B(c, R)` of a real inner product space of finite dimension `n`. For `x ∈ B(c, R)` at
-distance `d` from the centre,
+/-- *Harnack's comparison with the centre, upper bound.* Let {lean}`u` be harmonic and nonnegative
+on the ball $`B(c, R)` of a real inner product space of finite dimension $`n`. For $`x \in B(c, R)`
+at distance $`d` from the centre,
 
-`u x ≤ (R + d) / R * (R / (R - d)) ^ (n - 1) * u c`,
+$`u(x) \le \frac{R + d}{R} \left(\frac{R}{R - d}\right)^{n - 1} u(c)`,
 
-that is `u x ≤ R ^ (n - 2) (R + d) / (R - d) ^ (n - 1) * u c`. -/
+that is $`u(x) \le \frac{R^{n - 2} (R + d)}{(R - d)^{n - 1}} u(c)`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.le_add_div_mul_div_sub_pow_mul_of_nonneg
     (hu : HarmonicOnNhd u (ball c R)) (hnonneg : ∀ z ∈ ball c R, 0 ≤ u z) (hx : x ∈ ball c R) :
     u x ≤ (R + dist x c) / R * (R / (R - dist x c)) ^ (finrank ℝ E - 1) * u c := by
@@ -214,13 +219,13 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.le_add_div_mul_div_sub_pow_mul_of
     field_simp
   rwa [heq] at h
 
-/-- **Harnack's comparison with the centre, lower bound.** Let `u` be harmonic and nonnegative on
-the ball `B(c, R)` of a real inner product space of finite dimension `n`. For `x ∈ B(c, R)` at
-distance `d` from the centre,
+/-- *Harnack's comparison with the centre, lower bound.* Let {lean}`u` be harmonic and nonnegative
+on the ball $`B(c, R)` of a real inner product space of finite dimension $`n`. For $`x \in B(c, R)`
+at distance $`d` from the centre,
 
-`(R - d) / R * (R / (R + d)) ^ (n - 1) * u c ≤ u x`,
+$`\frac{R - d}{R} \left(\frac{R}{R + d}\right)^{n - 1} u(c) \le u(x)`,
 
-that is `R ^ (n - 2) (R - d) / (R + d) ^ (n - 1) * u c ≤ u x`. -/
+that is $`\frac{R^{n - 2} (R - d)}{(R + d)^{n - 1}} u(c) \le u(x)`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.sub_div_mul_div_add_pow_mul_le_of_nonneg
     (hu : HarmonicOnNhd u (ball c R)) (hnonneg : ∀ z ∈ ball c R, 0 ≤ u z) (hx : x ∈ ball c R) :
     (R - dist x c) / R * (R / (R + dist x c)) ^ (finrank ℝ E - 1) * u c ≤ u x := by
@@ -234,11 +239,11 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.sub_div_mul_div_add_pow_mul_le_of
     field_simp
   rwa [heq] at h
 
-/-- **Harnack's inequality with the sharp constant.** Let `u` be harmonic and nonnegative on the
-ball `B(c, R)` of a real inner product space of finite dimension `n`, and let `r < R`. For `x` and
-`y` in the closed ball `closedBall c r`,
+/-- *Harnack's inequality with the sharp constant.* Let {lean}`u` be harmonic and nonnegative on the
+ball $`B(c, R)` of a real inner product space of finite dimension $`n`, and let $`r < R`. For
+{lean}`x` and {lean}`y` in the closed ball {lean}`closedBall c r`,
 
-`u x ≤ ((R + r) / (R - r)) ^ n * u y`. -/
+$`u(x) \le \left(\frac{R + r}{R - r}\right)^n u(y)`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg
     (hu : HarmonicOnNhd u (ball c R)) (hnonneg : ∀ z ∈ ball c R, 0 ≤ u z) (hrR : r < R)
     (hx : x ∈ closedBall c r) (hy : y ∈ closedBall c r) :
@@ -276,13 +281,13 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg
     _ ≤ ((R + r) / (R - r)) ^ (k + 1) * u y := by gcongr
     _ = ((R + r) / (R - r)) ^ finrank ℝ E * u y := by rw [hk]
 
-/-- **The constant in Harnack's inequality is attained.** In a real inner product space of finite
-dimension `n ≥ 1`, for every ball `B(c, R)` and every `0 ≤ r < R`, some function harmonic and
-positive on `B(c, R)` attains the constant of
-`InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg`: there are `x` and `y` in
-`closedBall c r` with `u x = ((R + r) / (R - r)) ^ n * u y`. The function is the Poisson kernel of
-the ball with a pole `p` on its boundary sphere, and `x`, `y` are the two points at distance `r`
-from the centre on the diameter through `p`. -/
+/-- *The constant in Harnack's inequality is attained.* In a real inner product space of finite
+dimension $`n \ge 1`, for every ball $`B(c, R)` and every $`0 \le r < R`, some function harmonic and
+positive on $`B(c, R)` attains the constant of
+{name}`InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg`: there are $`x` and $`y` in
+{lean}`closedBall c r` with $`u(x) = \left(\frac{R + r}{R - r}\right)^n u(y)`. The function is the
+Poisson kernel of the ball with a pole $`p` on its boundary sphere, and $`x`, $`y` are the two
+points at distance {lean}`r` from the centre on the diameter through $`p`. -/
 theorem exists_harmonicOnNhd_ball_eq_add_div_sub_pow_mul (hn : finrank ℝ E ≠ 0) (c : E)
     (hr : 0 ≤ r) (hrR : r < R) :
     ∃ u : E → ℝ, HarmonicOnNhd u (ball c R) ∧ (∀ z ∈ ball c R, 0 < u z) ∧
@@ -320,11 +325,11 @@ theorem exists_harmonicOnNhd_ball_eq_add_div_sub_pow_mul (hn : finrank ℝ E ≠
     exact ballPoissonKernel_smul_eq_mul_ballPoissonKernel_neg_smul hξ (div_nonneg hr hR.le)
       ((div_lt_one hR).2 hrR)
 
-/-- **No smaller constant works in Harnack's inequality.** In a real inner product space of finite
-dimension `n ≥ 1`, let `0 ≤ r < R` and `C < ((R + r) / (R - r)) ^ n`. Then some function harmonic
-and nonnegative on `B(c, R)` violates `u x ≤ C u y` at two points `x`, `y` of `closedBall c r`, so
-the constant of `InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg` cannot be
-lowered. -/
+/-- *No smaller constant works in Harnack's inequality.* In a real inner product space of finite
+dimension $`n \ge 1`, let $`0 \le r < R` and $`C < ((R + r) / (R - r))^n`. Then some function
+harmonic and nonnegative on $`B(c, R)` violates $`u x \le C u y` at two points $`x`, $`y` of
+{lean}`closedBall c r`, so the constant of
+{name}`InnerProductSpace.HarmonicOnNhd.le_add_div_sub_pow_mul_of_nonneg` cannot be lowered. -/
 theorem exists_harmonicOnNhd_ball_mul_lt (hn : finrank ℝ E ≠ 0) (c : E) (hr : 0 ≤ r)
     (hrR : r < R) {C : ℝ} (hC : C < ((R + r) / (R - r)) ^ finrank ℝ E) :
     ∃ u : E → ℝ, HarmonicOnNhd u (ball c R) ∧ (∀ z ∈ ball c R, 0 ≤ u z) ∧

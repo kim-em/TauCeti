@@ -9,36 +9,42 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 public import TauCeti.Analysis.PDE.Parabolic.Holder.CompSpatial
 public import TauCeti.Analysis.PDE.Ellipticity.ConstantCoefficient
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant-coefficient parabolic operators as the heat operator in linear coordinates
 
-Let `A` be a constant matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and write
-`P_A u = ∂ₜu - ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`. There is a linear automorphism `e` of `ℝⁿ`, stretching lengths by
-at most `√Λ` and with inverse stretching lengths by at most `1 / √λ`, such that
+Let $`A` be a constant matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and
+$`0 < \lambda`, and write $`P_A u = \partial_t u - \sum_{ij} A_{ij} \partial_i \partial_j u`. There
+is a linear automorphism $`e` of $`\mathbb{R}^n`, stretching lengths by at most $`\sqrt{\Lambda}`
+and with inverse stretching lengths by at most $`1 / \sqrt{\lambda}`, such that
 
-`P_I (u ∘ (e × id)) = (P_A u) ∘ (e × id)`
+$`P_I (u \circ (e \times id)) = (P_A u) \circ (e \times id)`
 
-for every `u ∈ C_b^{2+α,1+α/2}`, where `P_I = ∂ₜ - Δ` is the heat operator. As `u ↦ u ∘ (e × id)`
-is an isomorphism (`TauCeti.ParabolicC2HolderSpace.compSpatialCLE`) whose norm and inverse norm
-are bounded in terms of `λ`, `Λ` and `α` (`TauCeti.ParabolicC2HolderSpace.norm_compSpatialL_le`),
-this is the identity through which the solution theory of the heat operator in parabolic Hölder
-spaces passes to `P_A`. The pointwise identity is the elliptic one,
-`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`, applied to each time slice.
+for every $`u \in C_b^{2+\alpha,1+\alpha/2}`, where $`P_I = \partial_t - \Delta` is the heat
+operator. As $`u \mapsto u \circ (e \times id)` is an isomorphism
+({name}`TauCeti.ParabolicC2HolderSpace.compSpatialCLE`) whose norm and inverse norm are bounded in
+terms of $`\lambda`, $`\Lambda` and $`\alpha`
+({name}`TauCeti.ParabolicC2HolderSpace.norm_compSpatialL_le`), this is the identity through which
+the solution theory of the heat operator in parabolic Hölder spaces passes to $`P_A`. The pointwise
+identity is the elliptic one, {name}`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`,
+applied to each time slice.
 
 ## Main declarations
 
-* `ParabolicC2HolderSpace.exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq`:
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq)}`ParabolicC2HolderSpace.exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq`:
   a constant-coefficient operator is the heat operator in suitable linear coordinates.
-* `ParabolicC2HolderSpace.euclideanParabolicOperatorL_compSpatialL_symm_eq`: the same identity
-  read through the inverse coordinate change.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_compSpatialL_symm_eq)}`ParabolicC2HolderSpace.euclideanParabolicOperatorL_compSpatialL_symm_eq`:
+  the same identity read through the inverse coordinate change.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (reduction of a constant-coefficient operator to the Laplacian by a linear change
   of variables).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4.
 -/
 
 public section
@@ -53,16 +59,18 @@ namespace ParabolicC2HolderSpace
 
 variable {α : ℝ≥0} {a b : ℝ} {hab : a < b} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **A constant-coefficient parabolic operator is the heat operator in suitable linear
-coordinates.** Let `A` be a square matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let
-`P_A u = ∂ₜu - ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` act on `C_b^{2+α,1+α/2}(ℝⁿ × [a, b])`. There is a continuous linear
-automorphism `e` of `ℝⁿ = EuclideanSpace ℝ ι`, with `‖e⁻¹ x‖ ≤ ‖x‖ / √λ` and `‖e y‖ ≤ √Λ ‖y‖`, such
-that the heat operator `P_I = ∂ₜ - Δ` satisfies
+/-- *A constant-coefficient parabolic operator is the heat operator in suitable linear coordinates.*
+Let {lean}`A` be a square matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and
+$`0 < \lambda`, and let $`P_A u = \partial_t u - \sum_{ij} A_{ij} \partial_i \partial_j u` act on
+$`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [a, b])`. There is a continuous linear automorphism
+$`e` of $`\mathbb{R}^n` = {lean}`EuclideanSpace ℝ ι`, with
+$`\|e^{-1} x\| \le \|x\| / \sqrt{\lambda}` and $`\|e y\| \le \sqrt{\Lambda} \|y\|`, such that the
+heat operator $`P_I = \partial_t - \Delta` satisfies
 
-`P_I (u ∘ (e × id)) = (P_A u) ∘ (e × id)`
+$`P_I (u \circ (e \times id)) = (P_A u) \circ (e \times id)`
 
-for every `u`. Since `u ↦ u ∘ (e × id)` is an isomorphism (`compSpatialCLE`), this transfers
-solvability and estimates for the heat operator to `P_A`. -/
+for every $`u`. Since $`u \mapsto u \circ (e \times id)` is an isomorphism ({name}`compSpatialCLE`),
+this transfers solvability and estimates for the heat operator to $`P_A`. -/
 theorem exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq (hα : α ≤ 1)
     {A : Matrix ι ι ℝ} {lam Lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -91,9 +99,10 @@ theorem exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq
     Matrix.one_apply, ite_mul, one_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, key]
 
 /-- The coordinate change of
-`exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq` in operator-norm form:
-both `e` and `e⁻¹` have operator norm at most `max 1 (max √Λ (1 / √λ))`, which is how the change
-of variables enters bounds on `u ↦ u ∘ (e × id)` (`norm_compSpatialL_le_of_norm_le`). -/
+{name}`exists_continuousLinearEquiv_euclideanParabolicOperatorL_compSpatialL_eq` in operator-norm
+form: both $`e` and $`e^{-1}` have operator norm at most
+$`\max(1, \max(\sqrt{\Lambda}, 1 / \sqrt{\lambda}))`, which is how the change of variables enters
+bounds on $`u \mapsto u \circ (e \times id)` ({name}`norm_compSpatialL_le_of_norm_le`). -/
 theorem exists_continuousLinearEquiv_norm_le_euclideanParabolicOperatorL_compSpatialL_eq
     (hα : α ≤ 1) {A : Matrix ι ι ℝ} {lam Lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -117,9 +126,10 @@ theorem exists_continuousLinearEquiv_norm_le_euclideanParabolicOperatorL_compSpa
       ((le_max_right _ _).trans (le_max_right _ _)) (norm_nonneg x)),
     he⟩
 
-/-- **The inverse coordinate change.** If `P_I (u ∘ (e × id)) = (P_A u) ∘ (e × id)` for every `u`,
-then `P_A (w ∘ (e⁻¹ × id)) = (P_I w) ∘ (e⁻¹ × id)` for every `w`: solutions of the heat equation
-transported by `e⁻¹` solve the equation for `P_A`. -/
+/-- *The inverse coordinate change.* If $`P_I (u \circ (e \times id)) = (P_A u) \circ (e \times id)`
+for every $`u`, then $`P_A (w \circ (e^{-1} \times id)) = (P_I w) \circ (e^{-1} \times id)` for
+every {lean}`w`: solutions of the heat equation transported by $`e^{-1}` solve the equation for
+$`P_A`. -/
 theorem euclideanParabolicOperatorL_compSpatialL_symm_eq (hα : α ≤ 1) {A : Matrix ι ι ℝ}
     (e : EuclideanSpace ℝ ι ≃L[ℝ] EuclideanSpace ℝ ι)
     (he : ∀ u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ hab,

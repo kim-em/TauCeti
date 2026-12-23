@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Analysis.PDE.GreenFunction.Greenian
 public import TauCeti.Analysis.PDE.GreenFunction.HalfSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green function of a half-space
 
-Let `H = {y | 0 < ⟪v, y⟫}` be the open half-space on the positive side of the hyperplane with unit
-normal `v` in `ℝⁿ`, and write `x*` for the reflection of `x` in the hyperplane. For `n ≥ 3` and a
-pole `x ∈ H`, the greatest harmonic minorant of `Φ(· - x)` on `H` is the image corrector
-`Φ(· - x*)` (`TauCeti.greatestHarmonicMinorant_halfSpace`), so the Green function of `H` is the
-method-of-images kernel `TauCeti.halfSpaceGreenKernel n v` off the diagonal
-(`TauCeti.greenFunction_halfSpace`).
+Let $`H = \{y \mid 0 < \langle v, y \rangle\}` be the open half-space on the positive side of the
+hyperplane with unit normal $`v` in $`\mathbb{R}^n`, and write $`x^*` for the reflection of $`x` in
+the hyperplane. For $`n \ge 3` and a pole $`x \in H`, the greatest harmonic minorant of
+$`\Phi(\cdot - x)` on $`H` is the image corrector $`\Phi(\cdot - x^*)`
+({forward}`TauCeti.greatestHarmonicMinorant_halfSpace`), so the Green function of $`H` is the
+method-of-images kernel {forward_lean}`TauCeti.halfSpaceGreenKernel n v` off the diagonal
+({forward}`TauCeti.greenFunction_halfSpace`).
 
-The corrector is a minorant because the half-space Green kernel is positive. For the converse,
-every harmonic minorant `h` satisfies `h - Φ(· - x*) ≤ G(x, ·)` on `H`, and `G(x, ·)` vanishes on
-the hyperplane and is at most `Φ(· - x)`, which tends to `0` at infinity. On the bounded sets
-`H ∩ ball 0 R` the comparison principle `TauCeti.SubharmonicOn.le_of_forall_frontier_eventually_le`
-gives `h ≤ Φ(· - x*) + ε` once `R` is large, for every `ε > 0`.
+The corrector is a minorant because the half-space Green kernel is positive. For the converse, every
+harmonic minorant $`h` satisfies $`h - \Phi(\cdot - x^*) \le G(x, \cdot)` on $`H`, and
+$`G(x, \cdot)` vanishes on the hyperplane and is at most $`\Phi(\cdot - x)`, which tends to $`0` at
+infinity. On the bounded sets $`H \cap \operatorname{ball}(0, R)` the comparison principle
+{name}`TauCeti.SubharmonicOn.le_of_forall_frontier_eventually_le` gives
+$`h \le \Phi(\cdot - x^*) + \varepsilon` once $`R` is large, for every $`\varepsilon > 0`.
 
 ## Main statements
 
-* `TauCeti.greatestHarmonicMinorant_halfSpace`: for `n ≥ 3` the greatest harmonic minorant of
-  `Φ(· - x)` on `H` is `Φ(· - x*)`.
-* `TauCeti.greenFunction_halfSpace`: for `n ≥ 3` the Green function of `H` is
-  `halfSpaceGreenKernel n v`.
+* {forward}`TauCeti.greatestHarmonicMinorant_halfSpace`: for $`n \ge 3` the greatest harmonic
+  minorant of $`\Phi(\cdot - x)` on $`H` is $`\Phi(\cdot - x^*)`.
+* {forward}`TauCeti.greenFunction_halfSpace`: for $`n \ge 3` the Green function of $`H` is
+  {forward_lean (ns := TauCeti)}`halfSpaceGreenKernel n v`.
 
 ## References
 
-* D. H. Armitage and S. J. Gardiner, *Classical Potential Theory*, Springer Monographs in
+* D. H. Armitage and S. J. Gardiner, _Classical Potential Theory_, Springer Monographs in
   Mathematics, 2001, Sections 4.1 and 4.2 (Example 4.1.4 for the half-space).
 -/
 
@@ -51,10 +56,12 @@ variable {n : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin n)
 local notation "U" => {w : EuclideanSpace ℝ (Fin n) // ‖w‖ = 1}
 
-/-- For `n ≥ 3`, a function `h` harmonic on the open half-space `H` with
-`h ≤ G(x, ·) + Φ(· - x*)` on `H ∖ {x}` lies below `Φ(· - x*) + ε` on `H`, for every `ε > 0`: on
-`H ∩ ball 0 R` the comparison principle applies, since `G(x, ·)` vanishes on the hyperplane and is
-at most `Φ(· - x) ≤ ε` on the sphere of a large radius `R`. -/
+/-- For $`n \ge 3`, a function {lean}`h` harmonic on the open half-space $`H` with
+$`h \le G(x, \cdot) + \Phi(\cdot - x^*)` on $`H \setminus \{x\}` lies below
+$`\Phi(\cdot - x^*) + \varepsilon` on $`H`, for every $`\varepsilon > 0`: on
+{forward_lean}`H ∩ ball 0 R` the comparison principle applies, since $`G(x, \cdot)` vanishes on the
+hyperplane and is at most $`\Phi(\cdot - x) \le \varepsilon` on the sphere of a large radius $`R`.
+-/
 private theorem le_newtonianKernel_sub_reflection_add (hn : 3 ≤ n) {v : U} {x y : E}
     (hx : 0 < ⟪(v : E), x⟫_ℝ) (hy : 0 < ⟪(v : E), y⟫_ℝ) {h : E → ℝ}
     (hh : HarmonicOnNhd h {z : E | 0 < ⟪(v : E), z⟫_ℝ})
@@ -100,10 +107,10 @@ private theorem le_newtonianKernel_sub_reflection_add (hn : 3 ≤ n) {v : U} {x 
     nhdsWithin_le_nhds (eventually_ne_nhds hξx), self_mem_nhdsWithin] with z hzG hzx hz
   linarith [hle z hz.1 hzx]
 
-/-- **The greatest harmonic minorant on a half-space**: for `n ≥ 3` and a pole `x` in the open
-half-space `H = {y | 0 < ⟪v, y⟫}`, the greatest harmonic minorant of `Φ(· - x)` on `H` is the
-image corrector `Φ(· - x*)`, with `x*` the reflection of `x` in the bounding hyperplane, at every
-point of `H`. -/
+/-- *The greatest harmonic minorant on a half-space*: for $`n \ge 3` and a pole {lean}`x` in the
+open half-space $`H = \{y \mid 0 < \langle v, y \rangle\}`, the greatest harmonic minorant of
+$`\Phi(\cdot - x)` on $`H` is the image corrector $`\Phi(\cdot - x^*)`, with $`x^*` the reflection
+of {lean}`x` in the bounding hyperplane, at every point of $`H`. -/
 theorem greatestHarmonicMinorant_halfSpace (hn : 3 ≤ n) {v : U} {x y : E}
     (hx : 0 < ⟪(v : E), x⟫_ℝ) (hy : 0 < ⟪(v : E), y⟫_ℝ) :
     greatestHarmonicMinorant (fun z ↦ fundamentalSolution n (z - x)) {z : E | 0 < ⟪(v : E), z⟫_ℝ}
@@ -127,9 +134,9 @@ theorem greatestHarmonicMinorant_halfSpace (hn : 3 ≤ n) {v : U} {x y : E}
     · rw [hΦ z hzx, EReal.coe_le_coe_iff]
       exact le_add_of_nonneg_left (halfSpaceGreenKernel_pos (by omega) hx hz hzx).le
 
-/-- **The Green function of a half-space**: for `n ≥ 3`, the Green function of the open
-half-space `H = {y | 0 < ⟪v, y⟫}` is the method-of-images kernel `halfSpaceGreenKernel n v x y`
-for distinct `x` and `y` in `H`. -/
+/-- *The Green function of a half-space*: for $`n \ge 3`, the Green function of the open half-space
+$`H = \{y \mid 0 < \langle v, y \rangle\}` is the method-of-images kernel
+{lean}`halfSpaceGreenKernel n v x y` for distinct {lean}`x` and {lean}`y` in $`H`. -/
 theorem greenFunction_halfSpace (hn : 3 ≤ n) {v : U} {x y : E} (hx : 0 < ⟪(v : E), x⟫_ℝ)
     (hy : 0 < ⟪(v : E), y⟫_ℝ) (hxy : x ≠ y) :
     greenFunction {z : E | 0 < ⟪(v : E), z⟫_ℝ} x y =

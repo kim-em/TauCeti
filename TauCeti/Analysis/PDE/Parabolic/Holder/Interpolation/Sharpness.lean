@@ -9,56 +9,66 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.TimeIndependent
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Holder.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interpolation inequality for the spatial gradient is sharp
 
-For `u` in the bounded order-two parabolic Hölder space `C_b^{2+α,1+α/2}(E × [a, b])`, the
-interpolation inequality `TauCeti.ParabolicC2HolderSpace.norm_spatialFDerivL_le` bounds the
-spatial gradient at every scale `ε > 0`:
+For $`u` in the bounded order-two parabolic Hölder space
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])`, the interpolation inequality
+{name}`TauCeti.ParabolicC2HolderSpace.norm_spatialFDerivL_le` bounds the spatial gradient at every
+scale $`\varepsilon > 0`:
 
-`‖D_x u‖_∞ ≤ 2 ‖u‖_∞ / ε + ‖D_x² u‖_∞ ε`.
+$`\|D_x u\|_{\infty} \le 2 \|u\|_{\infty} / \varepsilon + \|D_x^2 u\|_{\infty} \varepsilon`.
 
 This file shows that the form of this inequality cannot be improved beyond its constants. The
-witnesses are the time-independent cosine waves `u(x, t) = cos (ℓ x)`, for a continuous linear
-functional `ℓ` on `E`. They lie in the space for `α ≤ 1`
-(`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_cos_comp`) and have
+witnesses are the time-independent cosine waves $`u(x, t) = \cos(\mathcal{l}(x))`, for a continuous
+linear functional $`\mathcal{l}` on $`E`. They lie in the space for $`\alpha \le 1`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_cos_comp`) and have
 
-`‖u‖_∞ = 1`, `‖D_x u‖_∞ = ‖ℓ‖`, `‖D_x² u‖_∞ = ‖ℓ‖²`
+$`\|u\|_{\infty} = 1`, $`\|D_x u\|_{\infty} = \|\mathcal{l}\|`, $`\|D_x^2 u\|_{\infty} = \|\ell\|^2`
 
-(`TauCeti.ParabolicC2HolderSpace.norm_valueL_of_coe_eq_cos_comp`,
-`TauCeti.ParabolicC2HolderSpace.norm_spatialFDerivL_of_coe_eq_cos_comp` and, in the same
-namespace, `norm_toBoundedContinuousFunction_spatialSecondFDerivL_of_coe_eq_cos_comp`). On the line
-with `ℓ x = ω x` this is `u = cos (ω x)`, with norms `1`, `ω` and `ω²`.
+({forward}`TauCeti.ParabolicC2HolderSpace.norm_valueL_of_coe_eq_cos_comp`,
+{forward}`TauCeti.ParabolicC2HolderSpace.norm_spatialFDerivL_of_coe_eq_cos_comp` and, in the same
+namespace,
+{forward (full := TauCeti.ParabolicC2HolderSpace.norm_toBoundedContinuousFunction_spatialSecondFDerivL_of_coe_eq_cos_comp)}`norm_toBoundedContinuousFunction_spatialSecondFDerivL_of_coe_eq_cos_comp`).
+On the line with $`\mathcal{l} x = \omega x` this is $`u = \cos(\omega(x))`, with norms $`1`,
+$`\omega` and $`\omega^2`.
 
-Suppose that at one scale `ε > 0` every `u` satisfies
-`‖D_x u‖_∞ ≤ A ‖u‖_∞ / ε + B ‖D_x² u‖_∞ ε`. Applied to the cosine wave of frequency
-`ω = ‖ℓ‖`, this reads `ω ≤ A / ε + B ω² ε` for every `ω ≥ 0`, and at `ω = 1 / (2 B ε)` it forces
-`1 ≤ 4 A B`
-(`TauCeti.ParabolicC2HolderSpace.one_le_four_mul_mul_of_forall_norm_spatialFDerivL_le`). With a
-single constant, `‖D_x u‖_∞ ≤ C (ε ‖D_x² u‖_∞ + ‖u‖_∞ / ε)` forces `C ≥ 1 / 2`, already at the
-frequency `ω = 1 / ε`
-(`TauCeti.ParabolicC2HolderSpace.one_half_le_of_forall_norm_spatialFDerivL_le_mul`). The constants
-`A = 2`, `B = 1` of the inequality above give `4 A B = 8`.
+Suppose that at one scale $`\varepsilon > 0` every $`u` satisfies
+$`\|D_x u\|_{\infty} \le A \|u\|_{\infty} / \varepsilon + B \|D_x^2 u\|_{\infty} \varepsilon`.
+Applied to the cosine wave of frequency $`\omega = \|\mathcal{l}\|`, this reads
+$`\omega \le A / \varepsilon + B \omega^2 \varepsilon` for every $`\omega \ge 0`, and at
+$`\omega = 1 / (2 B \varepsilon)` it forces $`1 \le 4 A B`
+({forward}`TauCeti.ParabolicC2HolderSpace.one_le_four_mul_mul_of_forall_norm_spatialFDerivL_le`).
+With a single constant,
+$`\|D_x u\|_{\infty} \le C (\varepsilon \|D_x^2 u\|_{\infty} + \|u\|_{\infty} / \varepsilon)` forces
+$`C \ge 1 / 2`, already at the frequency $`\omega = 1 / \varepsilon`
+({forward}`TauCeti.ParabolicC2HolderSpace.one_half_le_of_forall_norm_spatialFDerivL_le_mul`). The
+constants $`A = 2`, $`B = 1` of the inequality above give $`4 A B = 8`.
 
-The cosine waves lie in the space for `α ≤ 1`, and `E` is assumed nontrivial so that, by the
-Hahn–Banach theorem, every frequency `ω ≥ 0` is the norm of some functional `ℓ`.
+The cosine waves lie in the space for $`\alpha \le 1`, and $`E` is assumed nontrivial so that, by
+the Hahn–Banach theorem, every frequency $`\omega \ge 0` is the norm of some functional
+$`\mathcal{l}`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.exists_coe_eq_cos_comp`: the cosine wave as an element of
-  `C_b^{2+α,1+α/2}(E × [a, b])`.
-* `TauCeti.ParabolicC2HolderSpace.spatialFDerivL_slabMk_of_coe_eq_cos_comp` and
-  `TauCeti.ParabolicC2HolderSpace.spatialSecondFDerivL_slabMk_of_coe_eq_cos_comp`: its spatial
-  gradient `-sin (ℓ x) ℓ` and Hessian `-cos (ℓ x) ℓ ⊗ ℓ`.
-* `TauCeti.ParabolicC2HolderSpace.one_le_four_mul_mul_of_forall_norm_spatialFDerivL_le`: the
-  constants of an interpolation inequality for the gradient satisfy `1 ≤ 4 A B`.
-* `TauCeti.ParabolicC2HolderSpace.one_half_le_of_forall_norm_spatialFDerivL_le_mul`: the
-  single-constant form, `C ≥ 1 / 2`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_cos_comp`: the cosine wave as an element of
+  $`C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.spatialFDerivL_slabMk_of_coe_eq_cos_comp` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.spatialSecondFDerivL_slabMk_of_coe_eq_cos_comp`: its
+  spatial gradient $`-\sin(\mathcal{l}(x), \mathcal{l})` and Hessian
+  $`-\cos(\mathcal{l}(x), \mathcal{l}) \otimes \mathcal{l}`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.one_le_four_mul_mul_of_forall_norm_spatialFDerivL_le`:
+  the constants of an interpolation inequality for the gradient satisfy $`1 \le 4 A B`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.one_half_le_of_forall_norm_spatialFDerivL_le_mul`: the
+  single-constant form, $`C \ge 1 / 2`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3
   (interpolation inequalities in parabolic Hölder spaces).
 -/
 
@@ -74,9 +84,9 @@ namespace ParabolicC2HolderSpace
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
   {hab : a < b}
 
-/-- **The cosine wave in `C_b^{2+α,1+α/2}`.** For `α ≤ 1` and every continuous linear functional
-`ℓ`, the time-independent map `(x, t) ↦ cos (ℓ x)` lies in the bounded order-two parabolic Hölder
-space on `E × [a, b]`. -/
+/-- *The cosine wave in $`C_b^{2+\alpha,1+\alpha/2}`.* For $`\alpha \le 1` and every continuous
+linear functional {lean}`ℓ`, the time-independent map $`(x, t) \mapsto \cos(\ell(x))` lies in the
+bounded order-two parabolic Hölder space on $`E \times [a, b]`. -/
 theorem exists_coe_eq_cos_comp (hα : α ≤ 1) (ℓ : E →L[ℝ] ℝ) :
     ∃ u : ParabolicC2HolderSpace α E ℝ hab,
       ∀ p, u p = cos (ℓ (p : ParabolicSpaceTime E).space) := by
@@ -90,19 +100,22 @@ section CosineWave
 
 variable {ℓ : E →L[ℝ] ℝ} {u : ParabolicC2HolderSpace α E ℝ hab}
 
-/-- The time slices of the cosine wave are `cos ∘ ℓ`. -/
+/-- The time slices of the cosine wave are $`\cos \circ \mathcal{l}`. -/
 private theorem slice_eq_of_coe_eq_cos_comp
     (hu : ∀ p, u p = cos (ℓ (p : ParabolicSpaceTime E).space)) (t : Icc a b) :
     (fun y ↦ u (slabMk y t)) = fun y ↦ cos (ℓ y) :=
   funext fun y ↦ by rw [hu, space_slabMk]
 
-/-- The spatial gradient of the cosine wave `cos (ℓ x)` is `-sin (ℓ x) ℓ`. -/
+/-- The spatial gradient of the cosine wave $`\cos(\mathcal{l}(x))` is
+$`-\sin(\mathcal{l}(x), \mathcal{l})`. -/
 theorem spatialFDerivL_slabMk_of_coe_eq_cos_comp
     (hu : ∀ p, u p = cos (ℓ (p : ParabolicSpaceTime E).space)) (x : E) (t : Icc a b) :
     spatialFDerivL u (slabMk x t) = -sin (ℓ x) • ℓ := by
   rw [← u.fderiv_eq, slice_eq_of_coe_eq_cos_comp hu, ℓ.hasFDerivAt.cos.fderiv]
 
-/-- The spatial Hessian of the cosine wave `cos (ℓ x)` is `(v, w) ↦ -cos (ℓ x) ℓ v ℓ w`. -/
+/-- The spatial Hessian of the cosine wave $`\cos(\mathcal{l}(x))` is
+$`(v, w) \mapsto -\cos(\ell(x))\, \ell(v)\, \ell(w)`.
+-/
 theorem spatialSecondFDerivL_slabMk_of_coe_eq_cos_comp
     (hu : ∀ p, u p = cos (ℓ (p : ParabolicSpaceTime E).space)) (x : E) (t : Icc a b) :
     spatialSecondFDerivL u (slabMk x t) = (-(cos (ℓ x) • ℓ)).smulRight ℓ := by
@@ -111,7 +124,7 @@ theorem spatialSecondFDerivL_slabMk_of_coe_eq_cos_comp
   rw [← u.fderiv_spatialFDeriv_eq, hD]
   exact (ℓ.hasFDerivAt.sin.fun_neg.smul_const ℓ).fderiv
 
-/-- The supremum of the cosine wave is `1`. -/
+/-- The supremum of the cosine wave is $`1`. -/
 theorem norm_valueL_of_coe_eq_cos_comp
     (hu : ∀ p, u p = cos (ℓ (p : ParabolicSpaceTime E).space)) :
     ‖valueL u‖ = 1 := by
@@ -121,7 +134,8 @@ theorem norm_valueL_of_coe_eq_cos_comp
   · have h := (valueL u).norm_coe_le_norm (slabMk 0 ⟨a, left_mem_Icc.2 hab.le⟩)
     rwa [valueL_apply, hu, space_slabMk, map_zero, cos_zero, norm_one] at h
 
-/-- The supremum of the spatial gradient of the cosine wave `cos (ℓ x)` is `‖ℓ‖`. -/
+/-- The supremum of the spatial gradient of the cosine wave $`\cos(\mathcal{l}(x))` is
+$`\|\mathcal{l}\|`. -/
 theorem norm_spatialFDerivL_of_coe_eq_cos_comp
     (hu : ∀ p, u p = cos (ℓ (p : ParabolicSpaceTime E).space)) :
     ‖spatialFDerivL u‖ = ‖ℓ‖ := by
@@ -142,7 +156,8 @@ theorem norm_spatialFDerivL_of_coe_eq_cos_comp
     (slabMk ((π / 2 / ℓ v) • v) ⟨a, left_mem_Icc.2 hab.le⟩)
   rwa [hnorm, hphase, sin_pi_div_two, abs_one, one_mul] at h
 
-/-- The supremum of the spatial Hessian of the cosine wave `cos (ℓ x)` is `‖ℓ‖²`. -/
+/-- The supremum of the spatial Hessian of the cosine wave $`\cos(\mathcal{l}(x))` is $`\|\ell\|^2`.
+-/
 theorem norm_toBoundedContinuousFunction_spatialSecondFDerivL_of_coe_eq_cos_comp
     (hu : ∀ p, u p = cos (ℓ (p : ParabolicSpaceTime E).space)) :
     ‖(spatialSecondFDerivL u).toBoundedContinuousFunction‖ = ‖ℓ‖ ^ 2 := by
@@ -162,8 +177,8 @@ theorem norm_toBoundedContinuousFunction_spatialSecondFDerivL_of_coe_eq_cos_comp
 
 end CosineWave
 
-/-- Applied to a cosine wave of frequency `ω`, an interpolation inequality for the gradient at
-scale `ε` gives `ω ≤ A / ε + B ω² ε`. -/
+/-- Applied to a cosine wave of frequency {lean}`ω`, an interpolation inequality for the gradient at
+scale {lean}`ε` gives $`\omega \le A / \varepsilon + B \omega^2 \varepsilon`. -/
 private theorem le_div_add_of_forall_norm_spatialFDerivL_le [Nontrivial E] (hα : α ≤ 1)
     {ε A B : ℝ}
     (h : ∀ u : ParabolicC2HolderSpace α E ℝ hab, ‖spatialFDerivL u‖ ≤
@@ -177,9 +192,11 @@ private theorem le_div_add_of_forall_norm_spatialFDerivL_le [Nontrivial E] (hα 
   simpa [norm_valueL_of_coe_eq_cos_comp hu, norm_spatialFDerivL_of_coe_eq_cos_comp hu,
     norm_toBoundedContinuousFunction_spatialSecondFDerivL_of_coe_eq_cos_comp hu, hℓ] using h u
 
-/-- **The interpolation inequality for the gradient is sharp up to its constants.** Let `E` be
-nontrivial and `α ≤ 1`. If at one scale `ε > 0` every `u ∈ C_b^{2+α,1+α/2}(E × [a, b])`
-satisfies `‖D_x u‖_∞ ≤ A ‖u‖_∞ / ε + B ‖D_x² u‖_∞ ε`, then `1 ≤ 4 A B`. -/
+/-- *The interpolation inequality for the gradient is sharp up to its constants.* Let {lean}`E` be
+nontrivial and $`\alpha \le 1`. If at one scale $`\varepsilon > 0` every
+$`u \in C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])` satisfies
+$`\|D_x u\|_{\infty} \le A \|u\|_{\infty} / \varepsilon + B \|D_x^2 u\|_{\infty} \varepsilon`, then
+$`1 \le 4 A B`. -/
 theorem one_le_four_mul_mul_of_forall_norm_spatialFDerivL_le [Nontrivial E] (hα : α ≤ 1)
     {ε A B : ℝ} (hε : 0 < ε)
     (h : ∀ u : ParabolicC2HolderSpace α E ℝ hab, ‖spatialFDerivL u‖ ≤
@@ -209,10 +226,11 @@ theorem one_le_four_mul_mul_of_forall_norm_spatialFDerivL_le [Nontrivial E] (hα
     field_simp
   linarith
 
-/-- **The single-constant form.** Let `E` be nontrivial and `α ≤ 1`. If at one scale `ε > 0`
-every `u ∈ C_b^{2+α,1+α/2}(E × [a, b])` satisfies
-`‖D_x u‖_∞ ≤ C (ε ‖D_x² u‖_∞ + ‖u‖_∞ / ε)`, then `C ≥ 1 / 2`. The cosine wave of frequency
-`1 / ε` makes both terms on the right equal to `C / ε`. -/
+/-- *The single-constant form.* Let {lean}`E` be nontrivial and $`\alpha \le 1`. If at one scale
+$`\varepsilon > 0` every $`u \in C_b^{2+\alpha,1+\alpha/2}(E \times [a, b])` satisfies
+$`\|D_x u\|_{\infty} \le C (\varepsilon \|D_x^2 u\|_{\infty} + \|u\|_{\infty} / \varepsilon)`, then
+$`C \ge 1 / 2`. The cosine wave of frequency $`1 / \varepsilon` makes both terms on the right equal
+to $`C / \varepsilon`. -/
 theorem one_half_le_of_forall_norm_spatialFDerivL_le_mul [Nontrivial E] (hα : α ≤ 1)
     {ε C : ℝ} (hε : 0 < ε)
     (h : ∀ u : ParabolicC2HolderSpace α E ℝ hab, ‖spatialFDerivL u‖ ≤

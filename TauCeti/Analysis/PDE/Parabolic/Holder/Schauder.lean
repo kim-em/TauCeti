@@ -10,73 +10,85 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Cutoff
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Freezing
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Localization
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Patching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Schauder estimate for parabolic operators with Hölder coefficients
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`\mathbb{R}^n \times [0, T]`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have coefficients `aⁱʲ`, `bⁱ`, `c` in the bounded parabolic Hölder space `C_b^{α,α/2}`, with
-`0 < α < 1`, and let `a` be uniformly elliptic: `λ ‖ξ‖² ≤ ξᵀ a(p) ξ ≤ Λ ‖ξ‖²` at every point `p`,
-with `0 < λ`. This file proves the global Schauder estimate in the bounded order-two parabolic
-Hölder space `C_b^{2+α,1+α/2}`: there is a constant `C`, depending only on `n`, `α`, `λ`, `Λ`, a
-bound `K` on the Hölder norms of the coefficients and a bound `T₀` on the horizon, with
+have coefficients $`a^{ij}`, $`b^i`, $`c` in the bounded parabolic Hölder space
+$`C_b^{\alpha,\alpha/2}`, with $`0 < \alpha < 1`, and let $`a` be uniformly elliptic:
+$`\lambda \|\xi\|^2 \le \xi^T a(p) \xi \le \Lambda \|\xi\|^2` at every point $`p`, with
+$`0 < \lambda`. This file proves the global Schauder estimate in the bounded order-two parabolic
+Hölder space $`C_b^{2+\alpha,1+\alpha/2}`: there is a constant $`C`, depending only on $`n`,
+$`\alpha`, $`\lambda`, $`\Lambda`, a bound $`K` on the Hölder norms of the coefficients and a bound
+$`T_0` on the horizon, with
 
-`‖u‖_{2+α,par} ≤ C (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})`
+$`\|u\|_{2+\alpha,\mathrm{par}} \le C (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha})`
 
-for every `u ∈ C_b^{2+α,1+α/2}`
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`). No symmetry of `a`
-and no sign condition on `c` is needed. This is the a priori estimate through which the method of
-continuity, started from the heat operator, solves the Cauchy problem `P u = f`, `u(·, 0) = u₀`.
+for every $`u \in C_b^{2+\alpha,1+\alpha/2}`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`). No symmetry
+of $`a` and no sign condition on $`c` is needed. This is the a priori estimate through which the
+method of continuity, started from the heat operator, solves the Cauchy problem $`P u = f`,
+$`u(\cdot, 0) = u_0`.
 
 ## The argument
 
 The proof is the classical localization of the constant-coefficient estimate
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`).
+({name}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`).
 
-1. **Small support.** If `w` vanishes outside a parabolic ball of small radius about a point
-   `p`, freeze the principal coefficient at `p`. The operator `P_{a(p)}` with constant
-   coefficients differs from `P` by the principal error `(a - a(p))·D²w`, which is small since
-   `a` oscillates little on the ball (`exists_norm_spatialOperatorL_sub_const_apply_le`), and by
-   the lower-order terms, which interpolation bounds by a small multiple of `‖w‖` and a multiple
-   of `‖w‖_∞`. Absorbing both gives
-   `‖w‖ ≤ C (‖P w‖ + ‖w(·, 0)‖ + ‖w‖_∞)`
-   (`exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist`).
-2. **Localization.** For a cutoff `χ_p` centred at each point `p`, apply step 1 to `χ_p u`. The
-   commutator `P (χ_p u) - χ_p P u` involves only `u` and `D u`, so it is again at most a small
-   multiple of `‖u‖` plus a multiple of `‖u‖_∞`
-   (`exists_norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le`). When `u(·, 0) = 0` the
-   localizations also vanish at the initial time. Patching the local bounds
-   (`norm_le_of_forall_eqOn_ball`) and absorbing gives
-   `‖u‖ ≤ C (‖P u‖ + ‖u‖_∞)`.
-3. **Initial data.** Subtracting the solution of a constant-coefficient Cauchy problem with the
-   same initial datum reduces the general case to the case `u(·, 0) = 0`, which gives
-   `‖u‖ ≤ C (‖P u‖ + ‖u(·, 0)‖ + ‖u‖_∞)`
-   (`exists_norm_le_euclideanParabolicOperatorL_add`).
-4. **The supremum term.** The comparison principle bounds `‖u‖_∞` by
-   `exp (‖c‖ T) (‖u(·, 0)‖_∞ + T ‖P u‖_∞)`
-   (`abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le`), which removes it.
+1. *Small support.* If $`w` vanishes outside a parabolic ball of small radius about a point $`p`,
+   freeze the principal coefficient at $`p`. The operator $`P_{a(p)}` with constant coefficients
+   differs from $`P` by the principal error $`(a - a(p))\cdot D^2w`, which is small since $`a`
+   oscillates little on the ball
+   ({name (full := TauCeti.ParabolicC2HolderSpace.exists_norm_spatialOperatorL_sub_const_apply_le)}`exists_norm_spatialOperatorL_sub_const_apply_le`),
+   and by the lower-order terms, which interpolation bounds by a small multiple of $`\|w\|` and a
+   multiple of $`\|w\|_{\infty}`. Absorbing both gives
+   $`\|w\| \le C (\|P w\| + \|w(\cdot, 0)\| + \|w\|_{\infty})`
+   ({forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist)}`exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist`).
+2. *Localization.* For a cutoff $`\chi_p` centred at each point $`p`, apply step 1 to $`\chi_p u`.
+   The commutator $`P (\chi_p u) - \chi_p P u` involves only $`u` and $`D u`, so it is again at most
+   a small multiple of $`\|u\|` plus a multiple of $`\|u\|_{\infty}`
+   ({name (full := TauCeti.ParabolicC2HolderSpace.exists_norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le)}`exists_norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le`).
+   When $`u(\cdot, 0) = 0` the localizations also vanish at the initial time. Patching the local
+   bounds
+   ({name (full := TauCeti.ParabolicC2HolderSpace.norm_le_of_forall_eqOn_ball)}`norm_le_of_forall_eqOn_ball`)
+   and absorbing gives $`\|u\| \le C (\|P u\| + \|u\|_{\infty})`.
+3. *Initial data.* Subtracting the solution of a constant-coefficient Cauchy problem with the same
+   initial datum reduces the general case to the case $`u(\cdot, 0) = 0`, which gives
+   $`\|u\| \le C (\|P u\| + \|u(\cdot, 0)\| + \|u\|_{\infty})`
+   ({forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_add)}`exists_norm_le_euclideanParabolicOperatorL_add`).
+4. *The supremum term.* The comparison principle bounds $`\|u\|_{\infty}` by
+   $`\exp (\|c\| T) (\|u(\cdot, 0)\|_{\infty} + T \|P u\|_{\infty})`
+   ({name (full := TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le)}`abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le`),
+   which removes it.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.ParabolicC2HolderSpace` namespace.
+All declarations are in the {name}`TauCeti.ParabolicC2HolderSpace` namespace.
 
-* `exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist`: the estimate for maps
-  supported in a small parabolic ball.
-* `exists_norm_le_euclideanParabolicOperatorL_add`: the global estimate with the supremum norm of
-  `u` on the right.
-* `norm_valueL_le_euclideanParabolicOperatorL_add_of_abs_le`: the comparison principle bound on
-  the supremum of `u` by `‖P u‖_{α,par}` and its initial values.
-* `exists_norm_le_euclideanParabolicOperatorL`: the global Schauder estimate.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist)}`exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist`:
+  the estimate for maps supported in a small parabolic ball.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_add)}`exists_norm_le_euclideanParabolicOperatorL_add`:
+  the global estimate with the supremum norm of $`u` on the right.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.norm_valueL_le_euclideanParabolicOperatorL_add_of_abs_le)}`norm_valueL_le_euclideanParabolicOperatorL_add_of_abs_le`:
+  the comparison principle bound on the supremum of $`u` by $`\|P u\|_{\alpha,\mathrm{par}}` and its
+  initial values.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL)}`exists_norm_le_euclideanParabolicOperatorL`:
+  the global Schauder estimate.
 
 ## References
 
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8 (Theorem 8.9.2 and its proof by localization).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (the elliptic analogue).
 -/
 
@@ -113,15 +125,17 @@ section Cutoff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {hab : a < b}
 
-/-- A localization `χ u` vanishes where the cutoff `χ` does. -/
+/-- A localization $`\chi u` vanishes where the cutoff {lean}`χ` does. -/
 private theorem mul_apply_eq_zero {χ u : ParabolicC2HolderSpace α E ℝ hab} (hα : α ≤ 1)
     {q : slab (E := E) a b} (h : χ q = 0) :
     (ContinuousLinearMap.mul ℝ ℝ).compParabolicC2Holder₂ hα χ u q = 0 := by
   simp [h]
 
-/-- The local bound behind the patching argument. If the localization `w = χ u` satisfies
-`‖w‖ ≤ C₁ (‖P w‖ + ‖w‖_∞)` and the commutator `P w - χ P u` is at most `η ‖u‖ + K ‖u‖_∞`, then
-`‖w‖ ≤ C₁ (24 C_χ ‖P u‖ + η ‖u‖ + (K + 1) ‖u‖_∞)`, where `C_χ` bounds the norm of the cutoff. -/
+/-- The local bound behind the patching argument. If the localization $`w = \chi u` satisfies
+$`\|w\| \le C_1 (\|P w\| + \|w\|_{\infty})` and the commutator $`P w - \chi P u` is at most
+$`\eta \|u\| + K \|u\|_{\infty}`, then
+$`\|w\| \le C_1 (24 C_{\chi} \|P u\| + \eta \|u\| + (K + 1) \|u\|_{\infty})`, where $`C_{\chi}`
+bounds the norm of the cutoff. -/
 private theorem norm_mul_le_of_norm_le (hα : α ≤ 1)
     (P : ParabolicC2HolderSpace α E ℝ hab →L[ℝ] HolderSpace α (slab (E := E) a b) ℝ)
     {χ u : ParabolicC2HolderSpace α E ℝ hab} {C₁ Cχ η K : ℝ} (hC₁ : 0 ≤ C₁)
@@ -160,8 +174,9 @@ section Schauder
 
 variable {lam Lam : ℝ}
 
-/-- Coefficients with Hölder norms at most `K` give second- and first-order coefficient fields of
-norms at most constants `KA` and `KB` depending only on `n` and `K` (namely `n² K` and `n K`). -/
+/-- Coefficients with Hölder norms at most {lean}`K` give second- and first-order coefficient fields
+of norms at most constants $`\mathit{KA}` and $`\mathit{KB}` depending only on $`n` and {lean}`K`
+(namely $`n^2 K` and $`n K`). -/
 private theorem exists_norm_euclideanCoeff_le (K : ℝ≥0) :
     ∃ KA KB : ℝ, 0 ≤ KA ∧ 0 ≤ KB ∧ ∀ {t₀ t₁ : ℝ}
       {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
@@ -175,12 +190,13 @@ private theorem exists_norm_euclideanCoeff_le (K : ℝ≥0) :
     (norm_euclideanFirstOrderCoeff_le _).trans <| by
       simpa using Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) ↦ hb i⟩⟩
 
-/-- **The Schauder estimate for maps of small support.** For `0 < α < 1`, ellipticity constants
-`λ > 0` and `Λ`, a bound `K` on the Hölder norms of the coefficients and a bound `T₀` on the
-horizon, there are a radius `r₀ > 0` and a constant `C` with the following property. On
-`ℝⁿ × [0, T]`, `T ≤ T₀`, every `w ∈ C_b^{2+α,1+α/2}` vanishing outside the closed parabolic ball
-of radius `r ≤ r₀` about some point satisfies
-`‖w‖_{2+α,par} ≤ C (‖P w‖_{α,par} + ‖w(·, 0)‖_{2,α} + ‖w‖_∞)`. -/
+/-- *The Schauder estimate for maps of small support.* For $`0 < \alpha < 1`, ellipticity constants
+$`\lambda > 0` and $`\Lambda`, a bound {lean}`K` on the Hölder norms of the coefficients and a bound
+{lean}`T₀` on the horizon, there are a radius $`r_0 > 0` and a constant $`C` with the following
+property. On $`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, every $`w \in C_b^{2+\alpha,1+\alpha/2}`
+vanishing outside the closed parabolic ball of radius $`r \le r_0` about some point satisfies
+$`\|w\|_{2+\alpha,\mathrm{par}} \le C (\|P w\|_{\alpha,\mathrm{par}} + \|w(\cdot, 0)\|_{2,\alpha} + \|w\|_{\infty})`.
+-/
 theorem exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist (hα₀ : 0 < α)
     (hα₁ : α < 1) (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ r₀ > 0, ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -269,9 +285,10 @@ theorem exists_norm_le_euclideanParabolicOperatorL_add_of_forall_lt_dist (hα₀
         (norm_nonneg (spatialTraceL ⟨0, left_mem_Icc.2 hT.le⟩ w))),
     mul_nonneg hCt₀ (norm_nonneg (valueL w))]
 
-/-- **The Schauder estimate with zero initial values.** Localizing the estimate for maps of small
-support by cutoffs centred at every point gives `‖u‖_{2+α,par} ≤ C (‖P u‖_{α,par} + ‖u‖_∞)` for
-every `u ∈ C_b^{2+α,1+α/2}` with `u(·, 0) = 0`. -/
+/-- *The Schauder estimate with zero initial values.* Localizing the estimate for maps of small
+support by cutoffs centred at every point gives
+$`\|u\|_{2+\alpha,\mathrm{par}} \le C (\|P u\|_{\alpha,\mathrm{par}} + \|u\|_{\infty})` for every
+$`u \in C_b^{2+\alpha,1+\alpha/2}` with $`u(\cdot, 0) = 0`. -/
 private theorem exists_norm_le_euclideanParabolicOperatorL_add_of_spatialTraceL_eq_zero
     (hα₀ : 0 < α) (hα₁ : α < 1) (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -348,12 +365,13 @@ private theorem exists_norm_le_euclideanParabolicOperatorL_add_of_spatialTraceL_
   nlinarith [mul_le_mul_of_nonneg_right hη (norm_nonneg u), mul_nonneg hc (mul_nonneg hA₀ hV₀),
     mul_nonneg hc (mul_nonneg hB₀ hP₀), mul_nonneg hc hP₀, mul_nonneg hc hV₀]
 
-/-- **The global Schauder estimate with the supremum norm.** For `0 < α < 1`, ellipticity
-constants `λ > 0` and `Λ`, a bound `K` on the Hölder norms of the coefficients and a bound `T₀` on
-the horizon, there is a constant `C` such that on `ℝⁿ × [0, T]`, `T ≤ T₀`, every
-`u ∈ C_b^{2+α,1+α/2}` satisfies
-`‖u‖_{2+α,par} ≤ C (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α} + ‖u‖_∞)`.
-No sign condition on `c` is needed. -/
+/-- *The global Schauder estimate with the supremum norm.* For $`0 < \alpha < 1`, ellipticity
+constants $`\lambda > 0` and $`\Lambda`, a bound {lean}`K` on the Hölder norms of the coefficients
+and a bound {lean}`T₀` on the horizon, there is a constant $`C` such that on
+$`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, every $`u \in C_b^{2+\alpha,1+\alpha/2}` satisfies
+$`\|u\|_{2+\alpha,\mathrm{par}} \le C (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha} + \|u\|_{\infty})`.
+No sign condition on $`c` is needed.
+-/
 theorem exists_norm_le_euclideanParabolicOperatorL_add (hα₀ : 0 < α) (hα₁ : α < 1)
     (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -421,11 +439,11 @@ theorem exists_norm_le_euclideanParabolicOperatorL_add (hα₀ : 0 < α) (hα₁
     mul_nonneg (mul_nonneg hk (by positivity : (0 : ℝ) ≤ Cs * (1 + T₀))) hP₀,
     mul_nonneg (mul_nonneg hk (by positivity : (0 : ℝ) ≤ Cs * (1 + T₀))) hV₀]
 
-/-- **The supremum bound.** For positive semidefinite `a`, `‖c‖ ≤ K` and `T ≤ T₀`, the comparison
-principle bounds the supremum of `u` on `ℝⁿ × [0, T]` by `‖P u‖_{α,par}` and a bound `M` on the
-initial values `|u(·, 0)|`:
-`‖u‖_∞ ≤ exp (K T₀) (1 + T₀) (‖P u‖_{α,par} + M)`,
-where `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. -/
+/-- *The supremum bound.* For positive semidefinite {lean}`a`, $`\|c\| \le K` and $`T \le T_0`, the
+comparison principle bounds the supremum of {lean}`u` on $`\mathbb{R}^n \times [0, T]` by
+$`\|P u\|_{\alpha,\mathrm{par}}` and a bound {lean}`M` on the initial values $`|u(\cdot, 0)|`:
+$`\|u\|_{\infty} \le \exp(K T_0) (1 + T_0) (\|P u\|_{\alpha,\mathrm{par}} + M)`, where
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. -/
 theorem norm_valueL_le_euclideanParabolicOperatorL_add_of_abs_le (hα : α ≤ 1) {K T₀ T : ℝ≥0}
     {hT : (0 : ℝ) < T} (hTT₀ : T ≤ T₀)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -458,12 +476,13 @@ theorem norm_valueL_le_euclideanParabolicOperatorL_add_of_abs_le (hα : α ≤ 1
         nlinarith [mul_le_mul_of_nonneg_right htT₀ hP₀, T₀.coe_nonneg]
     _ = _ := by ring
 
-/-- **The global Schauder estimate.** For `0 < α < 1`, ellipticity constants `λ > 0` and `Λ`, a
-bound `K` on the Hölder norms of the coefficients and a bound `T₀` on the horizon, there is a
-constant `C` such that on `ℝⁿ × [0, T]`, `T ≤ T₀`, every `u ∈ C_b^{2+α,1+α/2}` satisfies
-`‖u‖_{2+α,par} ≤ C (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})`,
-where `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. In particular `u` is determined by `P u` and
-`u(·, 0)`, with a bound uniform over the coefficients. -/
+/-- *The global Schauder estimate.* For $`0 < \alpha < 1`, ellipticity constants $`\lambda > 0` and
+$`\Lambda`, a bound {lean}`K` on the Hölder norms of the coefficients and a bound {lean}`T₀` on the
+horizon, there is a constant $`C` such that on $`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, every
+$`u \in C_b^{2+\alpha,1+\alpha/2}` satisfies
+$`\|u\|_{2+\alpha,\mathrm{par}} \le C (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha})`,
+where $`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. In particular
+$`u` is determined by $`P u` and $`u(\cdot, 0)`, with a bound uniform over the coefficients. -/
 theorem exists_norm_le_euclideanParabolicOperatorL (hα₀ : 0 < α) (hα₁ : α < 1)
     (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →

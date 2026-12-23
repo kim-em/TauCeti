@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivot projections for Galerkin approximation
 
-`TauCeti.PDE.IsPivotProjection` characterizes orthogonal projection onto the image of a trial
-subspace. Using Mathlib's `Submodule.starProjection`, `TauCeti.PDE.existsUnique_isPivotProjection`
-gives existence and uniqueness when the pivot map is injective on the trial subspace and its image
-admits orthogonal projection (in particular for finite-dimensional trial subspaces).
-`TauCeti.PDE.norm_le_of_isPivotProjection` bounds the projected norm by the norm of the data.
+{forward}`TauCeti.PDE.IsPivotProjection` characterizes orthogonal projection onto the image of a
+trial subspace. Using Mathlib's {name}`Submodule.starProjection`,
+{forward}`TauCeti.PDE.existsUnique_isPivotProjection` gives existence and uniqueness when the pivot
+map is injective on the trial subspace and its image admits orthogonal projection (in particular for
+finite-dimensional trial subspaces). {forward}`TauCeti.PDE.norm_le_of_isPivotProjection` bounds the
+projected norm by the norm of the data.
 -/
 
 public section
@@ -24,18 +28,18 @@ namespace TauCeti.PDE
 variable {𝕜 V H : Type*} [RCLike 𝕜] [AddCommMonoid V] [Module 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- A pivot projection `p` of `g` belongs to the trial subspace `S` and matches the inner
-products of `g` against all test vectors in `ι(S)`. This is the `L²` projection of Thomée,
-*Galerkin Finite Element Methods for Parabolic Problems*, p. 40, in the case of the
-inclusion into `L²`. -/
+/-- A pivot projection {lean}`p` of {lean}`g` belongs to the trial subspace {lean}`S` and matches
+the inner products of {lean}`g` against all test vectors in $`\iota(S)`. This is the $`L^2`
+projection of Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, p. 40, in the case
+of the inclusion into $`L^2`. -/
 structure IsPivotProjection (ι : V →ₗ[𝕜] H) (S : Submodule 𝕜 V) (g : H) (p : V) : Prop where
   /-- The projected point belongs to the trial subspace. -/
   mem : p ∈ S
   /-- The residual is orthogonal to the image of every test vector. -/
   inner_eq {χ : V} (hχ : χ ∈ S) : inner 𝕜 (ι p) (ι χ) = inner 𝕜 g (ι χ)
 
-/-- A pivot projection is exactly a point of `S` whose image is the orthogonal projection
-of the data onto the image of `S`. -/
+/-- A pivot projection is exactly a point of {lean}`S` whose image is the orthogonal projection
+of the data onto the image of {lean}`S`. -/
 theorem isPivotProjection_iff {ι : V →ₗ[𝕜] H} {S : Submodule 𝕜 V} {g : H} {p : V}
     [(S.map ι).HasOrthogonalProjection] :
     IsPivotProjection ι S g p ↔ p ∈ S ∧ ι p = (S.map ι).starProjection g := by
@@ -55,8 +59,8 @@ theorem isPivotProjection_iff {ι : V →ₗ[𝕜] H} {S : Submodule 𝕜 V} {g 
     rw [hproj]
     exact hzero.symm
 
-/-- If `ι` is injective on `S` and `S.map ι` admits orthogonal projection, then every `g`
-has a unique pivot projection onto `S`. -/
+/-- If {lean}`ι` is injective on {lean}`S` and {lean}`S.map ι` admits orthogonal projection, then
+every {lean}`g` has a unique pivot projection onto {lean}`S`. -/
 theorem existsUnique_isPivotProjection {ι : V →ₗ[𝕜] H} {S : Submodule 𝕜 V}
     [(S.map ι).HasOrthogonalProjection] (hι : Set.InjOn ι S) (g : H) :
     ∃! p, IsPivotProjection ι S g p := by
@@ -66,7 +70,7 @@ theorem existsUnique_isPivotProjection {ι : V →ₗ[𝕜] H} {S : Submodule �
   refine ⟨p, hpivot, fun q hq ↦ hι hq.mem hp ?_⟩
   exact (isPivotProjection_iff.mp hq).2.trans hproj.symm
 
-/-- A pivot projection `p` of `g` has `‖ι p‖ ≤ ‖g‖`, without any injectivity or
+/-- A pivot projection {lean}`p` of {lean}`g` has {lean}`‖ι p‖ ≤ ‖g‖`, without any injectivity or
 finite-dimensionality assumption. -/
 theorem norm_le_of_isPivotProjection {ι : V →ₗ[𝕜] H} {S : Submodule 𝕜 V} {g : H} {p : V}
     (hp : IsPivotProjection ι S g p) : ‖ι p‖ ≤ ‖g‖ := by

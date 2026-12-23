@@ -14,95 +14,106 @@ import TauCeti.Analysis.Normed.Module.Ball.Touching
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Topology.Connected.Basic
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf's boundary-point lemma and the strong maximum principle in non-divergence form
 
-Let `B = ball y R` be a ball in `ℝⁿ = EuclideanSpace ℝ ι` and let `x₀` lie on its bounding
-sphere. This file proves **Hopf's boundary-point lemma** for the second-order operator in
+Let $`B = \operatorname{ball}(y, R)` be a ball in
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and let $`x_0` lie on its
+bounding sphere. This file proves *Hopf's boundary-point lemma* for the second-order operator in
 non-divergence form
 
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu`
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u`
 
-with a zeroth-order coefficient `c`, and deduces the **strong maximum principle**. On `B` the
-coefficient matrix `a` is elliptic, `λ ‖ξ‖² ≤ ξᵀ a ξ` with `λ > 0`, and has trace at most `Λ`,
-the drift is bounded, `‖b‖ ≤ β`, and `c ≤ γ`. Let `u` be `C²` in `B`, continuous at `x₀` relative
-to `B`, a subsolution `c u ≤ L u` in `B`, and strictly below `u x₀` there. If `c = 0`, or `c ≥ 0`
-and `u x₀ ≥ 0`, or `u x₀ = 0`, then `u` leaves `x₀` along the outer normal `ν = (x₀ - y) / R` at
-a positive linear rate: `ε t ≤ u x₀ - u (x₀ - t ν)` for some `ε > 0` and all small `t > 0`. In
-particular a left derivative of `t ↦ u (x₀ + t ν)` at `0`, if it exists, is positive.
+with a zeroth-order coefficient $`c`, and deduces the *strong maximum principle*. On $`B` the
+coefficient matrix $`a` is elliptic, $`\lambda \|\xi\|^2 \le \xi^T a \xi` with $`\lambda > 0`, and
+has trace at most $`\Lambda`, the drift is bounded, $`\|b\| \le \beta`, and $`c \le \gamma`. Let
+$`u` be $`C^2` in $`B`, continuous at $`x_0` relative to $`B`, a subsolution $`c u \le L u` in $`B`,
+and strictly below $`u x_0` there. If $`c = 0`, or $`c \ge 0` and $`u x_0 \ge 0`, or $`u x_0 = 0`,
+then $`u` leaves $`x_0` along the outer normal $`\nu = (x_0 - y) / R` at a positive linear rate:
+$`\varepsilon t \le u(x_0) - u(x_0 - t \nu)` for some $`\varepsilon > 0` and all small $`t > 0`. In
+particular a left derivative of $`t \mapsto u(x_0 + t \nu)` at $`0`, if it exists, is positive.
 
-The rate depends on `u` only through its margin below `u x₀` away from `x₀`. There is a constant
-`κ > 0` depending only on the dimension and on `λ`, `Λ`, `β`, `γ` and `R` such that
-`ε = κ (u x₀ - M)` works for `0 < t < R / 4` whenever `u ≤ M` on the concentric ball of radius
-`3 R / 4`, and for this bound `u ≤ u x₀` in `B` suffices in place of the strict inequality. The
-constant does not depend on the centre of the ball, the boundary point, the coefficients beyond
-these bounds, or `u`. The statements only assert that such a `κ` exists; the proof takes
-`κ = α (R / 2) exp (-α (R / 2)²)` with `α = 1 + (2 |Λ| + R |β| + |γ|) / (λ R² / 4)`, a value that
-sees the dimension only through the trace bound `Λ`.
+The rate depends on $`u` only through its margin below $`u x_0` away from $`x_0`. There is a
+constant $`\kappa > 0` depending only on the dimension and on $`\lambda`, $`\Lambda`, $`\beta`,
+$`\gamma` and $`R` such that $`\varepsilon = \kappa (u(x_0) - M)` works for $`0 < t < R / 4`
+whenever $`u \le M` on the concentric ball of radius $`3 R / 4`, and for this bound $`u \le u x_0`
+in $`B` suffices in place of the strict inequality. The constant does not depend on the centre of
+the ball, the boundary point, the coefficients beyond these bounds, or $`u`. The statements only
+assert that such a $`\kappa` exists; the proof takes
+$`\kappa = \alpha (R / 2) \exp (-\alpha (R / 2)^2)` with
+$`\alpha = 1 + (2 |\Lambda| + R |\beta| + |\gamma|) / (\lambda R^2 / 4)`, a value that sees the
+dimension only through the trace bound $`\Lambda`.
 
-The coefficients need no regularity, not even measurability, `a` need not be symmetric, and
-nothing is assumed outside `B`. A coefficient field with
-`TauCeti.PDE.UniformlyEllipticOn (ball y R) a λ Λ` supplies the hypotheses on `a` through
-`UniformlyEllipticOn.lower_bound` and `UniformlyEllipticOn.trace_le`. The sign conditions are
-Gilbarg–Trudinger's: with the subsolution condition written `c u ≤ L u`, their `c ≤ 0` reads
-`c ≥ 0` here.
+The coefficients need no regularity, not even measurability, $`a` need not be symmetric, and nothing
+is assumed outside $`B`. A coefficient field with
+$`\operatorname{UniformlyEllipticOn}(\operatorname{ball}(y, R), a, \lambda, \Lambda)` supplies the
+hypotheses on $`a` through
+{name (full := TauCeti.PDE.UniformlyEllipticOn.lower_bound)}`UniformlyEllipticOn.lower_bound` and
+{name (full := TauCeti.PDE.UniformlyEllipticOn.trace_le)}`UniformlyEllipticOn.trace_le`. The sign
+conditions are Gilbarg–Trudinger's: with the subsolution condition written $`c u \le L u`, their
+$`c \le 0` reads $`c \ge 0` here.
 
-The proof is the classical one. On the ball `B'` of radius `R / 2` about the midpoint of `y` and
-`x₀`, which lies in `B` except for the point `x₀`, the Gaussian barrier
-`v = exp (-α ‖· - y'‖²) - exp (-α (R / 2)²)` vanishes on `∂B'` and satisfies
+The proof is the classical one. On the ball $`B'` of radius $`R / 2` about the midpoint of $`y` and
+$`x_0`, which lies in $`B` except for the point $`x_0`, the Gaussian barrier
+$`v = \exp(-\alpha \|\cdot - y'\|^2) - \exp(-\alpha (R / 2)^2)` vanishes on $`\partial B'` and
+satisfies
 
-`L v = (4 α² ⟪x - y', a (x - y')⟫ - 2 α tr a - 2 α ⟪x - y', b⟫) exp (-α ‖x - y'‖²)`,
+$`L v = (4 \alpha^2 \langle x - y', a(x - y') \rangle - 2 \alpha \operatorname{tr} a - 2 \alpha \langle x - y', b \rangle) \exp(-\alpha \|x - y'\|^2)`,
 
-so it is a subsolution on the annulus `R / 4 ≤ ‖x - y'‖ ≤ R / 2` once `α` is large compared with
-the bounds, a choice made from the bounds alone. With `m` the margin of `u` below `u x₀` on the
-inner sphere, the weak maximum principle
-`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier` bounds `u + m v` by
-`u x₀` on the annulus, and `v` grows linearly along the inward normal, at the rate
-`α (R / 2) exp (-α (R / 2)²)`.
+so it is a subsolution on the annulus $`R / 4 \le \|x - y'\| \le R / 2` once $`\alpha` is large
+compared with the bounds, a choice made from the bounds alone. With $`m` the margin of $`u` below
+$`u x_0` on the inner sphere, the weak maximum principle
+{name}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier` bounds $`u + m v` by
+$`u x_0` on the annulus, and $`v` grows linearly along the inward normal, at the rate
+$`\alpha (R / 2) \exp (-\alpha (R / 2)^2)`.
 
 The strong maximum principle follows as for the Laplacian in
-`TauCeti.Analysis.InnerProductSpace.Laplacian.StrongMaximumPrinciple`: if a subsolution attained
-its maximum at a point near which it is not constant, a ball in the region where it is smaller
-would touch the level set of the maximum at an interior local maximum, where Hopf's lemma makes
-the derivative along the normal positive. Both proofs share this touching-ball step,
-`TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`, and the spreading of local constancy
-over a preconnected set, `IsPreconnected.eqOn_const_of_eventually_eq`.
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Laplacian.StrongMaximumPrinciple`: if a
+subsolution attained its maximum at a point near which it is not constant, a ball in the region
+where it is smaller would touch the level set of the maximum at an interior local maximum, where
+Hopf's lemma makes the derivative along the normal positive. Both proofs share this touching-ball
+step, {name}`TauCeti.eventually_eq_of_isLocalMax_of_forall_not_lt_ball`, and the spreading of local
+constancy over a preconnected set, {name}`IsPreconnected.eqOn_const_of_eventually_eq`.
 
 ## Main declarations
 
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq`: `L` applied to the
-  Gaussian `exp (-α ‖· - y‖²)`.
-* `TauCeti.PDE.mul_le_sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq_sub`: the shifted
-  Gaussian barrier is a subsolution on an annulus.
-* `TauCeti.PDE.exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`:
-  **Hopf's boundary-point lemma with a uniform constant**, the inward difference quotients are at
-  least `κ` times the margin of `u`, with `κ` depending only on the dimension, `λ`, `Λ`, `β`, `γ`
-  and `R`.
-* `TauCeti.PDE.exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`: **Hopf's
-  boundary-point lemma**, the inward difference quotients are bounded below by a positive
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq`: $`L` applied to
+  the Gaussian $`\exp(-\alpha \|\cdot - y\|^2)`.
+* {forward}`TauCeti.PDE.mul_le_sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq_sub`: the
+  shifted Gaussian barrier is a subsolution on an annulus.
+* {forward}`TauCeti.PDE.exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`:
+  *Hopf's boundary-point lemma with a uniform constant*, the inward difference quotients are at
+  least $`\kappa` times the margin of $`u`, with $`\kappa` depending only on the dimension,
+  $`\lambda`, $`\Lambda`, $`\beta`, $`\gamma` and $`R`.
+* {forward}`TauCeti.PDE.exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`: *Hopf's
+  boundary-point lemma*, the inward difference quotients are bounded below by a positive
   constant.
-* `exists_pos_forall_mul_sub_le_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`:
-  the derivative form with a uniform constant, the outer normal derivative is at least `κ` times
-  the margin of `u`.
-* `TauCeti.PDE.pos_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`: the
+* {forward (full := TauCeti.PDE.exists_pos_forall_mul_sub_le_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv)}`exists_pos_forall_mul_sub_le_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`:
+  the derivative form with a uniform constant, the outer normal derivative is at least $`\kappa`
+  times the margin of $`u`.
+* {forward}`TauCeti.PDE.pos_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`: the
   derivative form, the outer normal derivative is positive where it exists.
-* `TauCeti.PDE.fderiv_pos_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`: the full derivative
-  form, `0 < fderiv ℝ u x₀ (x₀ - y)` when `u` is differentiable at `x₀`.
-* `TauCeti.PDE.eventually_eq_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isLocalMax`: a
+* {forward}`TauCeti.PDE.fderiv_pos_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`: the full derivative
+  form, $`0 < \operatorname{fderiv}(\mathbb{R}, u, x_0, x_0 - y)` when $`u` is differentiable at
+  $`x_0`.
+* {forward}`TauCeti.PDE.eventually_eq_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isLocalMax`: a
   subsolution with a nonnegative local maximum is constant near it.
-* `TauCeti.PDE.eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn`: **the strong
-  maximum principle** for `c ≥ 0` on a preconnected open set.
-* `TauCeti.PDE.eqOn_const_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_of_isMaxOn`: the strong
-  maximum principle for `c = 0`, with no sign condition on the maximum.
-* `TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq`: the strong
-  comparison principle, with no sign condition on `c`.
+* {forward}`TauCeti.PDE.eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn`: *the
+  strong maximum principle* for $`c \ge 0` on a preconnected open set.
+* {forward}`TauCeti.PDE.eqOn_const_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_of_isMaxOn`: the
+  strong maximum principle for $`c = 0`, with no sign condition on the maximum.
+* {forward}`TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq`: the strong
+  comparison principle, with no sign condition on $`c`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 3.2 (Lemma 3.4 and Theorem 3.5).
-* E. Hopf, *A remark on linear elliptic differential equations of second order*, Proc. Amer.
+* E. Hopf, _A remark on linear elliptic differential equations of second order_, Proc. Amer.
   Math. Soc. 3 (1952), 791–793.
 -/
 
@@ -118,9 +129,10 @@ open Filter Function Matrix Metric Set RealInnerProductSpace Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The Gaussian barrier.** The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` applied to
-`g = exp (-α ‖· - y‖²)` is `(4 α² (x - y)ᵀ A (x - y) - 2 α tr A - 2 α ⟪x - y, v⟫) g`. The matrix
-need not be symmetric. -/
+/-- *The Gaussian barrier.* The operator $`\sum_{ij} A_{ij} \partial_i \partial_j + \partial_v`
+applied to $`g = \exp(-\alpha \|\cdot - y\|^2)` is
+$`(4 \alpha^2 (x - y)^T A (x - y) - 2 \alpha \operatorname{tr} A - 2 \alpha \langle x - y, v \rangle) g`.
+The matrix need not be symmetric. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq (A : Matrix ι ι ℝ)
     (α : ℝ) (y x v : EuclideanSpace ℝ ι) :
     ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ fun z ↦ Real.exp (-α * ‖z - y‖ ^ 2)) x
@@ -153,9 +165,11 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq (A : Matrix ι 
   rw [hsum, hD1]
   ring
 
-/-- On the annulus `ρ ≤ ‖x - y‖ ≤ R`, the shifted Gaussian barrier
-`w = exp (-α ‖· - y‖²) - exp (-α R²)` is a subsolution, `c w ≤ ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼw + ∂_v w`, once
-`α ≥ 1` is large compared with `tr A / λ`, `R ‖v‖ / λ` and `c / λ`, all measured against `ρ²`. -/
+/-- On the annulus $`\rho \le \|x - y\| \le R`, the shifted Gaussian barrier
+$`w = \exp(-\alpha \|\cdot - y\|^2) - \exp(-\alpha R^2)` is a subsolution,
+$`c w \le \sum_{ij} A_{ij} \partial_i \partial_j w + \partial_v w`, once $`\alpha \ge 1` is large
+compared with $`\operatorname{tr} A / \lambda`, $`R \|v\| / \lambda` and $`c / \lambda`, all
+measured against $`\rho^2`. -/
 theorem mul_le_sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq_sub
     {A : Matrix ι ι ℝ} {y x v : EuclideanSpace ℝ ι} {lam Λ β γ ρ R α c : ℝ} (hlam : 0 ≤ lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ) (htr : A.trace ≤ Λ)
@@ -192,9 +206,9 @@ variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace �
   {c u : EuclideanSpace ℝ ι → ℝ} {y x₀ : EuclideanSpace ℝ ι} {R lam Λ β γ : ℝ}
 
 omit [DecidableEq ι] in
-/-- A function that is `C²` in `ball y R` and continuous at `x₀` relative to it is continuous on the
-closed ball of radius `R / 2` about the midpoint of `y` and `x₀`, which lies in `ball y R` except
-for the point `x₀`. -/
+/-- A function that is $`C^2` in {lean}`ball y R` and continuous at {lean}`x₀` relative to it is
+continuous on the closed ball of radius $`R / 2` about the midpoint of {lean}`y` and {lean}`x₀`,
+which lies in {lean}`ball y R` except for the point {lean}`x₀`. -/
 private theorem continuousOn_closedBall_midpoint (hx₀ : dist x₀ y = R)
     (hcd : ∀ x ∈ ball y R, ContDiffAt ℝ 2 u x) (hcont : ContinuousWithinAt u (ball y R) x₀) :
     ContinuousOn u (closedBall (midpoint ℝ y x₀) (R / 2)) := by
@@ -204,12 +218,13 @@ private theorem continuousOn_closedBall_midpoint (hx₀ : dist x₀ y = R)
   rcases h hx with rfl | hxB
   exacts [hcont, (hcd x hxB).continuousAt.continuousWithinAt]
 
-/-- **The maximum principle step of Hopf's lemma**, under the sign conditions `c ≥ 0` and
-`u x₀ ≥ 0`. Let `y'` be the midpoint of `y` and `x₀`, and let `α ≥ 1` be large compared with
-`Λ / λ`, `R β / λ` and `γ / λ`, measured against `(R / 4)²`, so that the Gaussian barrier
-`v = exp (-α ‖· - y'‖²) - exp (-α (R / 2)²)` is a subsolution on the annulus
-`R / 4 ≤ ‖x - y'‖ ≤ R / 2`, on whose outer sphere it vanishes. If `u ≤ u x₀ - m` on the inner
-sphere, with `m ≥ 0`, then `u + m v ≤ u x₀` on the annulus. -/
+/-- *The maximum principle step of Hopf's lemma*, under the sign conditions $`c \ge 0` and
+{lean}`u x₀ ≥ 0`. Let $`y'` be the midpoint of {lean}`y` and {lean}`x₀`, and let $`\alpha \ge 1` be
+large compared with $`\Lambda / \lambda`, $`R \beta / \lambda` and $`\gamma / \lambda`, measured
+against $`(R / 4)^2`, so that the Gaussian barrier
+$`v = \exp(-\alpha \|\cdot - y'\|^2) - \exp(-\alpha (R / 2)^2)` is a subsolution on the annulus
+$`R / 4 \le \|x - y'\| \le R / 2`, on whose outer sphere it vanishes. If $`u \le u x_0 - m` on the
+inner sphere, with $`m \ge 0`, then $`u + m v \le u x_0` on the annulus. -/
 private theorem add_mul_le_of_mem_closedBall_sdiff_ball (hR : 0 < R) (hx₀ : x₀ ∈ sphere y R)
     (hlam : 0 < lam)
     (ha : ∀ x ∈ ball y R, ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ)
@@ -277,11 +292,12 @@ private theorem add_mul_le_of_mem_closedBall_sdiff_ball (hR : 0 < R) (hx₀ : x�
     · -- Otherwise `x` lies on the inner sphere, where the margin absorbs the barrier.
       nlinarith [hSm x hxρ, mul_le_mul_of_nonneg_left (hvle x) hm]
 
-/-- The quantitative core of Hopf's lemma, under the sign conditions `c ≥ 0` and `u x₀ ≥ 0`. Let
-`α ≥ 1` be large compared with `Λ / λ`, `R β / λ` and `γ / λ`, measured against `(R / 4)²`, and let
-`u ≤ M` on the sphere of radius `R / 4` about the midpoint of `y` and `x₀`. Then for `0 < t < R / 4`
-the inward difference quotient `(u x₀ - u (x₀ - t ν)) / t` is at least
-`α (R / 2) exp (-α (R / 2)²) (u x₀ - M)`. -/
+/-- The quantitative core of Hopf's lemma, under the sign conditions $`c \ge 0` and
+{lean}`u x₀ ≥ 0`. Let $`\alpha \ge 1` be large compared with $`\Lambda / \lambda`,
+$`R \beta / \lambda` and $`\gamma / \lambda`, measured against $`(R / 4)^2`, and let $`u \le M` on
+the sphere of radius $`R / 4` about the midpoint of {lean}`y` and {lean}`x₀`. Then for
+$`0 < t < R / 4` the inward difference quotient $`(u(x_0) - u(x_0 - t \nu)) / t` is at least
+$`\alpha (R / 2) \exp (-\alpha (R / 2)^2) (u x_0 - M)`. -/
 private theorem mul_sub_mul_le_sub_of_mul_le_of_nonneg (hR : 0 < R) (hx₀ : x₀ ∈ sphere y R)
     (hlam : 0 < lam)
     (ha : ∀ x ∈ ball y R, ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ)
@@ -336,22 +352,24 @@ private theorem mul_sub_mul_le_sub_of_mul_le_of_nonneg (hR : 0 < R) (hx₀ : x�
   nlinarith [mul_le_mul_of_nonneg_left hvx (le_max_right (u x₀ - M) 0),
     le_max_left (u x₀ - M) 0]
 
-/-- **Hopf's boundary-point lemma with a uniform constant.** For the elliptic operator in
-non-divergence form `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` with zeroth-order coefficient `c`, there is a
-constant `κ > 0` depending only on the dimension (the index type `ι`, fixed beforehand), the
-ellipticity constant `λ`, the bound `Λ` on the trace of `a`, the bound `β` on `b`, the upper bound
-`γ` on `c` and the radius `R`, such that the following holds.
-Let `B = ball y R`, let `x₀` lie on its bounding sphere, and on `B` let `a` be elliptic,
-`λ ‖ξ‖² ≤ ξᵀ a ξ`, with trace at most `Λ`, let `‖b‖ ≤ β` and `c ≤ γ`. Let `u` be `C²` in `B`,
-continuous at `x₀` relative to `B`, a subsolution `c u ≤ L u` there, and at most `u x₀` in `B`,
-and suppose `c = 0`, or `c ≥ 0` and `u x₀ ≥ 0`, or `u x₀ = 0`. If `u ≤ M` on the concentric
-ball of radius `3 R / 4`, then with `ν = (x₀ - y) / R` the outer unit normal at `x₀`,
+/-- *Hopf's boundary-point lemma with a uniform constant.* For the elliptic operator in
+non-divergence form $`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` with
+zeroth-order coefficient $`c`, there is a constant $`\kappa > 0` depending only on the dimension
+(the index type {lean}`ι`, fixed beforehand), the ellipticity constant $`\lambda`, the bound
+{lean}`Λ` on the trace of $`a`, the bound {lean}`β` on $`b`, the upper bound {lean}`γ` on $`c` and
+the radius {lean}`R`, such that the following holds. Let $`B = \operatorname{ball}(y, R)`, let
+$`x_0` lie on its bounding sphere, and on $`B` let $`a` be elliptic,
+$`\lambda \|\xi\|^2 \le \xi^T a \xi`, with trace at most {lean}`Λ`, let $`\|b\| \le \beta` and
+$`c \le \gamma`. Let $`u` be $`C^2` in $`B`, continuous at $`x_0` relative to $`B`, a subsolution
+$`c u \le L u` there, and at most $`u x_0` in $`B`, and suppose $`c = 0`, or $`c \ge 0` and
+$`u x_0 \ge 0`, or $`u x_0 = 0`. If $`u \le M` on the concentric ball of radius $`3 R / 4`, then
+with $`\nu = (x_0 - y) / R` the outer unit normal at $`x_0`,
 
-`κ (u x₀ - M) t ≤ u x₀ - u (x₀ - t ν)` for `0 < t < R / 4`.
+$`\kappa (u(x_0) - M) t \le u(x_0) - u(x_0 - t \nu)` for $`0 < t < R / 4`.
 
-So the inward difference quotients are bounded below by `κ` times the margin by which `u` stays
-below `u x₀` on the smaller ball, and `κ` does not depend on `u`, on the coefficients beyond these
-bounds, on the centre `y` or on the point `x₀`. -/
+So the inward difference quotients are bounded below by $`\kappa` times the margin by which $`u`
+stays below $`u x_0` on the smaller ball, and $`\kappa` does not depend on $`u`, on the coefficients
+beyond these bounds, on the centre $`y` or on the point $`x_0`. -/
 theorem exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv
     (hR : 0 < R) (hlam : 0 < lam) (Λ β γ : ℝ) :
     ∃ κ > 0, ∀ (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
@@ -414,8 +432,8 @@ theorem exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add
     exact (mul_le_mul_of_nonpos_right (le_max_left _ _) hu).trans (hsub x hx)
 
 omit [DecidableEq ι] in
-/-- A function that is `C²` in `ball y R` and stays below `u x₀` there stays below some `M < u x₀`
-on the ball of radius `3 R / 4`, the margin in Hopf's lemma. -/
+/-- A function that is $`C^2` in {lean}`ball y R` and stays below {lean}`u x₀` there stays below
+some $`M < u x_0` on the ball of radius $`3 R / 4`, the margin in Hopf's lemma. -/
 private theorem exists_lt_forall_le_closedBall (hR : 0 < R)
     (hcd : ∀ x ∈ ball y R, ContDiffAt ℝ 2 u x) (hlt : ∀ x ∈ ball y R, u x < u x₀) :
     ∃ M < u x₀, ∀ x ∈ closedBall y (3 * R / 4), u x ≤ M := by
@@ -425,20 +443,22 @@ private theorem exists_lt_forall_le_closedBall (hR : 0 < R)
     fun x hx ↦ (hcd x (hsub hx)).continuousAt.continuousWithinAt
   exact ⟨u z, hlt z (hsub hz), fun x hx ↦ hzmax hx⟩
 
-/-- **Hopf's boundary-point lemma** for the elliptic operator in non-divergence form
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` with zeroth-order coefficient `c`. Let `B = ball y R` and let
-`x₀` lie on its bounding sphere. On `B` let `a` be elliptic, `λ ‖ξ‖² ≤ ξᵀ a ξ` with `λ > 0`, with
-trace at most `Λ`, let `‖b‖ ≤ β` and `c ≤ γ`. Let `u` be `C²` in `B`, continuous at `x₀` relative
-to `B`, a subsolution `c u ≤ L u` there, and strictly below `u x₀` in `B`. If `c = 0`, or `c ≥ 0`
-and `u x₀ ≥ 0`, or `u x₀ = 0`, then along the inward normal the difference quotient
-`(u x₀ - u (x₀ - t ν)) / t`, with `ν = (x₀ - y) / R` the outer unit normal of `B` at `x₀`, is
-bounded below by a positive constant for all small `t > 0`.
+/-- *Hopf's boundary-point lemma* for the elliptic operator in non-divergence form
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` with zeroth-order coefficient
+{lean}`c`. Let $`B = \operatorname{ball}(y, R)` and let {lean}`x₀` lie on its bounding sphere. On
+$`B` let {lean}`a` be elliptic, $`\lambda \|\xi\|^2 \le \xi^T a \xi` with $`\lambda > 0`, with trace
+at most {lean}`Λ`, let $`\|b\| \le \beta` and $`c \le \gamma`. Let {lean}`u` be $`C^2` in $`B`,
+continuous at {lean}`x₀` relative to $`B`, a subsolution $`c u \le L u` there, and strictly below
+{lean}`u x₀` in $`B`. If $`c = 0`, or $`c \ge 0` and {lean}`u x₀ ≥ 0`, or {lean}`u x₀ = 0`, then
+along the inward normal the difference quotient $`(u(x_0) - u(x_0 - t \nu)) / t`, with
+$`\nu = (x_0 - y) / R` the outer unit normal of $`B` at {lean}`x₀`, is bounded below by a positive
+constant for all small $`t > 0`.
 
-In Gilbarg–Trudinger's notation the subsolution condition `c u ≤ L u` reads `L' u ≥ 0` for
-`L' = L - c`, so their sign condition `c ≤ 0` is `c ≥ 0` here. Nothing is assumed of `u` or of the
-coefficients outside `B`, the coefficients need no regularity, not even measurability, and `a`
-need not be symmetric. How the constant depends on the data is
-`exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`. -/
+In Gilbarg–Trudinger's notation the subsolution condition $`c u \le L u` reads $`L' u \ge 0` for
+$`L' = L - c`, so their sign condition $`c \le 0` is $`c \ge 0` here. Nothing is assumed of
+{lean}`u` or of the coefficients outside $`B`, the coefficients need no regularity, not even
+measurability, and {lean}`a` need not be symmetric. How the constant depends on the data is
+{name}`exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`. -/
 theorem exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR : 0 < R)
     (hx₀ : x₀ ∈ sphere y R) (hlam : 0 < lam)
     (ha : ∀ x ∈ ball y R, ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ)
@@ -458,11 +478,13 @@ theorem exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR : 0
   exact ⟨κ * (u x₀ - M), mul_pos hκ (sub_pos.mpr hMu), R / 4, by positivity,
     h a b c u y x₀ M hx₀ ha htr hb hcγ hcd hcont hsub (fun x hx ↦ (hlt x hx).le) hsign hM⟩
 
-/-- **Hopf's boundary-point lemma with a uniform constant, derivative form.** There is a constant
-`κ > 0` depending only on the dimension, `λ`, `Λ`, `β`, `γ` and `R` such that, under the
-hypotheses of `exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`, if
-`t ↦ u (x₀ + t ν)` has a left derivative `d` at `0`, with `ν = (x₀ - y) / R` the outer unit
-normal, then `κ (u x₀ - M) ≤ d`. It follows from the difference-quotient form by letting `t → 0`.
+/-- *Hopf's boundary-point lemma with a uniform constant, derivative form.* There is a constant
+$`\kappa > 0` depending only on the dimension, $`\lambda`, {lean}`Λ`, {lean}`β`, {lean}`γ` and
+{lean}`R` such that, under the hypotheses of
+{name}`exists_pos_forall_mul_sub_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`, if
+$`t \mapsto u(x_0 + t \nu)` has a left derivative $`d` at $`0`, with $`\nu = (x_0 - y) / R` the
+outer unit normal, then $`\kappa (u(x_0) - M) \le d`. It follows from the difference-quotient form
+by letting $`t \to 0`.
 -/
 theorem exists_pos_forall_mul_sub_le_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv
     (hR : 0 < R) (hlam : 0 < lam) (Λ β γ : ℝ) :
@@ -496,10 +518,10 @@ theorem exists_pos_forall_mul_sub_le_of_hasDerivWithinAt_of_mul_le_sum_mul_fderi
   rw [slope_def_field, zero_smul, add_zero, sub_zero, le_div_iff_of_neg ht.2]
   linarith
 
-/-- **Hopf's boundary-point lemma, derivative form.** Under the hypotheses of
-`exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`, if the derivative of `u`
-from inside `B` along the outer normal `ν = (x₀ - y) / R` exists at `x₀`, that is,
-`t ↦ u (x₀ + t ν)` has a left derivative `d` at `0`, then `d > 0`. -/
+/-- *Hopf's boundary-point lemma, derivative form.* Under the hypotheses of
+{name}`exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv`, if the derivative of
+{lean}`u` from inside $`B` along the outer normal $`\nu = (x_0 - y) / R` exists at {lean}`x₀`, that
+is, $`t \mapsto u(x_0 + t \nu)` has a left derivative {lean}`d` at $`0`, then $`d > 0`. -/
 theorem pos_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR : 0 < R)
     (hx₀ : x₀ ∈ sphere y R) (hlam : 0 < lam)
     (ha : ∀ x ∈ ball y R, ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ)
@@ -520,9 +542,9 @@ theorem pos_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR :
   exact (mul_pos hκ (sub_pos.mpr hMu)).trans_le
     (h a b c u y x₀ M d hx₀ ha htr hb hcγ hcd hcont hsub (fun x hx ↦ (hlt x hx).le) hsign hM hd)
 
-/-- **Hopf's boundary-point lemma, full derivative form.** For a subsolution satisfying
-`pos_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv` and differentiable at the
-contact point, the derivative applied to the outward radius `x₀ - y` is positive. -/
+/-- *Hopf's boundary-point lemma, full derivative form.* For a subsolution satisfying
+{name}`pos_of_hasDerivWithinAt_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv` and differentiable at the
+contact point, the derivative applied to the outward radius $`x_0 - y` is positive. -/
 theorem fderiv_pos_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR : 0 < R)
     (hx₀ : x₀ ∈ sphere y R) (hlam : 0 < lam)
     (ha : ∀ x ∈ ball y R, ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ)
@@ -546,8 +568,8 @@ theorem fderiv_pos_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR : 0 < R)
   rw [map_smul, smul_eq_mul] at hpos
   exact pos_of_mul_pos_right hpos (inv_nonneg.mpr hR.le)
 
-/-- A subsolution as in Hopf's lemma with `c ≥ 0` and `u x₀ ≥ 0` that is differentiable at `x₀`
-has no local maximum there: its derivative along the outer normal is positive. -/
+/-- A subsolution as in Hopf's lemma with $`c \ge 0` and {lean}`u x₀ ≥ 0` that is differentiable at
+{lean}`x₀` has no local maximum there: its derivative along the outer normal is positive. -/
 private theorem not_isLocalMax_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR : 0 < R)
     (hx₀ : x₀ ∈ sphere y R) (hlam : 0 < lam)
     (ha : ∀ x ∈ ball y R, ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ)
@@ -564,10 +586,12 @@ private theorem not_isLocalMax_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv (hR : 
     htr hb hcγ hcd hderiv hsub hlt (Or.inr (Or.inl ⟨hc, hnonneg⟩))
   simp only [hmax.fderiv_eq_zero, _root_.zero_apply, lt_self_iff_false] at hpos
 
-/-- **Local strong maximum principle** for `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` with zeroth-order
-coefficient `c`. Let `u` be `C²` at a local maximum point `x` with `0 ≤ u x`, and near `x` let `a`
-be elliptic with constant `λ > 0` and trace at most `Λ`, let `‖b‖ ≤ β` and `0 ≤ c ≤ γ`, and let
-`u` be a subsolution `c u ≤ L u`. Then `u` is constant on a neighbourhood of `x`. -/
+/-- *Local strong maximum principle* for
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` with zeroth-order coefficient
+{lean}`c`. Let {lean}`u` be $`C^2` at a local maximum point {lean}`x` with {lean}`0 ≤ u x`, and near
+{lean}`x` let {lean}`a` be elliptic with constant $`\lambda > 0` and trace at most {lean}`Λ`, let
+$`\|b\| \le \beta` and $`0 \le c \le \gamma`, and let {lean}`u` be a subsolution $`c u \le L u`.
+Then {lean}`u` is constant on a neighbourhood of {lean}`x`. -/
 theorem eventually_eq_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isLocalMax
     {x : EuclideanSpace ℝ ι} (hcd : ContDiffAt ℝ 2 u x) (hlam : 0 < lam)
     (ha : ∀ᶠ z in 𝓝 x, ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ (a z).toQuadraticForm' ξ)
@@ -593,11 +617,12 @@ theorem eventually_eq_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isLocalMax
     hcB hcγB hcdB ((hball (sphere_subset_closedBall hx₀mem)).1.differentiableAt (by simp))
     hsubB hlt (hx₀ ▸ hnonneg) hx₀max
 
-/-- **Strong maximum principle** for `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` with zeroth-order coefficient
-`c ≥ 0`. Let `U` be a preconnected open set on which `a` is locally uniformly elliptic with
-locally bounded trace, and `b` and `c` are locally bounded. A function that is `C²` on `U`, is a
-subsolution `c u ≤ L u` there, and attains a nonnegative maximum over `U` at a point `p ∈ U`, is
-constant on `U`. -/
+/-- *Strong maximum principle* for
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` with zeroth-order coefficient
+$`c \ge 0`. Let {lean}`U` be a preconnected open set on which {lean}`a` is locally uniformly
+elliptic with locally bounded trace, and {lean}`b` and {lean}`c` are locally bounded. A function
+that is $`C^2` on {lean}`U`, is a subsolution $`c u \le L u` there, and attains a nonnegative
+maximum over {lean}`U` at a point $`p \in U`, is constant on {lean}`U`. -/
 theorem eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn
     {U : Set (EuclideanSpace ℝ ι)} {p : EuclideanSpace ℝ ι} (hU : IsOpen U) (hp : p ∈ U)
     (hUconn : IsPreconnected U) (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x)
@@ -628,12 +653,14 @@ theorem eqOn_const_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_of_isMaxOn
     (eventually_of_mem (hU.mem_nhds hx) hsub) hxnonneg (hxmax.isLocalMax (hU.mem_nhds hx))
   rwa [hxp] at h
 
-/-- **Strong comparison principle** for `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu - c u`. Let `U` be a
-preconnected open set on which `a` is locally uniformly elliptic with locally bounded trace, `b`
-is locally bounded and `c` is locally bounded above, and let `u` and `v` be `C²` on `U` with
-`L v ≤ L u` there. If `u ≤ v` on `U` and they agree at a point of `U`, then they agree on all of
-`U`. No sign condition on `c`, `u` or `v` is needed: since `u - v ≤ 0`, the difference is a
-subsolution for the coefficient `max c 0`. -/
+/-- *Strong comparison principle* for
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u - c u`. Let {lean}`U` be a
+preconnected open set on which {lean}`a` is locally uniformly elliptic with locally bounded trace,
+{lean}`b` is locally bounded and {lean}`c` is locally bounded above, and let {lean}`u` and {lean}`v`
+be $`C^2` on {lean}`U` with $`L v \le L u` there. If $`u \le v` on {lean}`U` and they agree at a
+point of {lean}`U`, then they agree on all of {lean}`U`. No sign condition on {lean}`c`, {lean}`u`
+or {lean}`v` is needed: since $`u - v \le 0`, the difference is a subsolution for the coefficient
+{lean}`max c 0`. -/
 theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq
     {U : Set (EuclideanSpace ℝ ι)} {p : EuclideanSpace ℝ ι} {v : EuclideanSpace ℝ ι → ℝ}
     (hU : IsOpen U) (hp : p ∈ U) (hUconn : IsPreconnected U)
@@ -673,11 +700,11 @@ theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_of_eq
   simp only [Pi.sub_apply, const_apply, heq, sub_self, sub_eq_zero] at hx'
   exact hx'
 
-/-- **Strong maximum principle without zeroth-order term** (Gilbarg–Trudinger, Theorem 3.5). Let
-`U` be a preconnected open set on which `a` is locally uniformly elliptic with locally bounded
-trace and `b` is locally bounded. A function that is `C²` on `U` with
-`0 ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` there and attains its maximum over `U` at a point `p ∈ U` is constant
-on `U`. -/
+/-- *Strong maximum principle without zeroth-order term* (Gilbarg–Trudinger, Theorem 3.5). Let
+{lean}`U` be a preconnected open set on which {lean}`a` is locally uniformly elliptic with locally
+bounded trace and {lean}`b` is locally bounded. A function that is $`C^2` on {lean}`U` with
+$`0 \le \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` there and attains its maximum
+over {lean}`U` at a point $`p \in U` is constant on {lean}`U`. -/
 theorem eqOn_const_of_sum_mul_fderiv_fderiv_add_fderiv_nonneg_of_isMaxOn
     {U : Set (EuclideanSpace ℝ ι)} {p : EuclideanSpace ℝ ι} (hU : IsOpen U) (hp : p ∈ U)
     (hUconn : IsPreconnected U) (hcd : ∀ x ∈ U, ContDiffAt ℝ 2 u x)

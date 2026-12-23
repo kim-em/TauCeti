@@ -13,125 +13,149 @@ import TauCeti.Analysis.Normed.Group.Submodule
 import TauCeti.Analysis.PDE.HeatKernel.UniformContinuous
 import TauCeti.Analysis.PDE.Parabolic.Holder.InitialTrace
 import TauCeti.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic Cauchy and terminal-value problems with bounded uniformly continuous data
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `Q = ℝⁿ × [0, T]`, let
+On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab $`Q = \mathbb{R}^n \times [0, T]`, let
 
 `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
 
-have coefficients in `C_b^{α,α/2}(Q)`, `0 < α < 1`, with `a` uniformly elliptic. For a forcing
-`f ∈ C_b^{α,α/2}(Q)` and an initial datum `g ∈ C_b^{2,α}(ℝⁿ)` the Cauchy problem `P u = f`,
-`u(·, 0) = g` has a unique solution in `C_b^{2+α,1+α/2}(Q)`
-(`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`). By the maximum principle this solution
-is bounded in the supremum norm by the supremum norms of the data,
-`|u(x, t)| ≤ exp (γ t) (sup |g| + t sup |f|)` whenever `c ≤ γ`, `0 ≤ γ`. So the solution map
-`(f, g) ↦ u`, viewed as a map into the bounded continuous functions on `Q`, is continuous for the
-supremum norm of the initial datum, and it extends by continuity to the closure of `C_b^{2,α}` in
-that norm. This closure is the space `BUC(ℝⁿ)` of bounded uniformly continuous functions
-(`TauCeti.CkHolderSpace.denseRange_toBUC`).
+have coefficients in $`C_b^{\alpha,\alpha/2}(Q)`, $`0 < \alpha < 1`, with $`a` uniformly elliptic.
+For a forcing $`f \in C_b^{\alpha,\alpha/2}(Q)` and an initial datum
+$`g \in C_b^{2,\alpha}(\mathbb{R}^n)` the Cauchy problem `P u = f`, $`u(\cdot, 0) = g` has a unique
+solution in $`C_b^{2+\alpha,1+\alpha/2}(Q)`
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`). By the maximum principle this
+solution is bounded in the supremum norm by the supremum norms of the data,
+$`|u(x, t)| \le \exp (\gamma t) (\sup |g| + t \sup |f|)` whenever $`c \le \gamma`, $`0 \le \gamma`.
+So the solution map $`(f, g) \mapsto u`, viewed as a map into the bounded continuous functions on
+$`Q`, is continuous for the supremum norm of the initial datum, and it extends by continuity to the
+closure of $`C_b^{2,\alpha}` in that norm. This closure is the space `BUC(ℝⁿ)` of bounded uniformly
+continuous functions ({name}`TauCeti.CkHolderSpace.denseRange_toBUC`).
 
 This file constructs the extended solution operator
 `euclideanCauchySolutionBUC : C_b^{α,α/2}(Q) × BUC(ℝⁿ) →L[ℝ] C_b(Q)` and proves the properties
 that pass to the limit from smooth data:
 
-* it agrees with the classical solution on `C_b^{2,α}` initial data, and it is the only continuous
-  linear map that does;
-* it is within `exp (‖c‖ T) (1 + T) δ` of the classical solution whose `C_b^{2,α}` datum is
-  uniformly within `δ` of `g`;
-* the one-sided maximum principle bound `u ≤ exp (γ t) (M + t K)` for `f ≤ K`, `g ≤ M`, hence the
-  two-sided bound and the comparison principle;
-* `u(·, 0) = g`, and `u(·, t) → g` uniformly as `t → 0⁺`;
-* the rate of this convergence is governed by the modulus of continuity of `g` alone: if
-  `|f| ≤ K`, `|g| ≤ M` and `g` moves by at most `η` over distances at most `√t`, then
-  `|u(x, t) - g(x)| ≤ C (η + t (M + K))`, with `C` depending only on the dimension, `T` and bounds
-  for the coefficients, and not on their Hölder norms, the ellipticity constant or `α`
-  (`exists_abs_euclideanCauchySolutionBUC_sub_le`). Hence `u(·, t) → g` uniformly over a uniformly
-  bounded family of data whose initial data are uniformly equicontinuous
-  (`exists_forall_abs_euclideanCauchySolutionBUC_sub_lt_of_uniformEquicontinuous`,
-  `tendstoUniformly_euclideanCauchySolutionBUC_of_uniformEquicontinuous`).
-* any bounded solution that is classical for `0 < t < T` is the extended solution: a bounded
-  function `v` on `[0, T] × ℝⁿ`, continuous there, `C²` in space and differentiable in time for
-  `0 < t < T`, with `P v = f` there and `v(·, 0) = g`, is the extended solution
-  (`eq_euclideanCauchySolutionBUC_apply_of_deriv_sub_eq`). More precisely, bounded classical
-  subsolutions lie below it and supersolutions above it
-  (`le_euclideanCauchySolutionBUC_apply_of_deriv_sub_le`,
-  `euclideanCauchySolutionBUC_apply_le_of_le_deriv_sub`).
+* it agrees with the classical solution on $`C_b^{2,\alpha}` initial data, and it is the only
+  continuous linear map that does;
+* it is within $`\exp (\|c\| T) (1 + T) \delta` of the classical solution whose $`C_b^{2,\alpha}`
+  datum is uniformly within $`\delta` of $`g`;
+* the one-sided maximum principle bound $`u \le \exp(\gamma(t), M + t(K))` for $`f \le K`,
+  $`g \le M`, hence the two-sided bound and the comparison principle;
+* $`u(\cdot, 0) = g`, and $`u(\cdot, t) \to g` uniformly as $`t \to 0^+`;
+* the rate of this convergence is governed by the modulus of continuity of $`g` alone: if
+  $`|f| \le K`, $`|g| \le M` and $`g` moves by at most $`\eta` over distances at most $`\sqrt{t}`,
+  then $`|u(x, t) - g(x)| \le C (\eta + t (M + K))`, with $`C` depending only on the dimension, $`T`
+  and bounds for the coefficients, and not on their Hölder norms, the ellipticity constant or
+  $`\alpha`
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.exists_abs_euclideanCauchySolutionBUC_sub_le)}`exists_abs_euclideanCauchySolutionBUC_sub_le`).
+  Hence $`u(\cdot, t) \to g` uniformly over a uniformly bounded family of data whose initial data
+  are uniformly equicontinuous
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.exists_forall_abs_euclideanCauchySolutionBUC_sub_lt_of_uniformEquicontinuous)}`exists_forall_abs_euclideanCauchySolutionBUC_sub_lt_of_uniformEquicontinuous`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.tendstoUniformly_euclideanCauchySolutionBUC_of_uniformEquicontinuous)}`tendstoUniformly_euclideanCauchySolutionBUC_of_uniformEquicontinuous`).
+* any bounded solution that is classical for $`0 < t < T` is the extended solution: a bounded
+  function $`v` on $`[0, T] \times \mathbb{R}^n`, continuous there, $`C^2` in space and
+  differentiable in time for $`0 < t < T`, with `P v = f` there and $`v(\cdot, 0) = g`, is the
+  extended solution
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.eq_euclideanCauchySolutionBUC_apply_of_deriv_sub_eq)}`eq_euclideanCauchySolutionBUC_apply_of_deriv_sub_eq`).
+  More precisely, bounded classical subsolutions lie below it and supersolutions above it
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.le_euclideanCauchySolutionBUC_apply_of_deriv_sub_le)}`le_euclideanCauchySolutionBUC_apply_of_deriv_sub_le`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC_apply_le_of_le_deriv_sub)}`euclideanCauchySolutionBUC_apply_le_of_le_deriv_sub`).
 
 The uniform attainment of the initial datum is where uniform continuity is needed: for merely
-bounded continuous data the heat flow does not converge uniformly at `t = 0`. The rate passes to
-the limit from the classical rate for `C_b^{2,α}` data
-(`exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le`), since an approximant within `δ` of
-`g` moves by at most `η + 2 δ` over the same distances.
+bounded continuous data the heat flow does not converge uniformly at $`t = 0`. The rate passes to
+the limit from the classical rate for $`C_b^{2,\alpha}` data
+({name (full := TauCeti.ParabolicC2HolderSpace.exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le)}`exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le`),
+since an approximant within $`\delta` of $`g` moves by at most $`\eta + 2 \delta` over the same
+distances.
 
 At positive times the extended solution is a classical solution. The Schauder estimate at positive
 times
-(`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`)
-bounds the classical solution on `ℝⁿ × [δ, T]` in `C_b^{2+α,1+α/2}` by
-`C δ^(-(1 + α/2)) (‖f‖_{α,par} + sup |g|)`, with only the supremum of the initial datum on the
-right. So the restricted solution map also extends by continuity from `C_b^{2,α}` to `BUC`, now
-into the Banach space `C_b^{2+α,1+α/2}(ℝⁿ × [δ, T])`, and the extension
-`euclideanCauchySolutionBUCRestrictL` has the values of `euclideanCauchySolutionBUC` there and
-solves `P u = f`, both identities passing to the limit from smooth data. With the constant of the
-estimate this gives
+({name}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`)
+bounds the classical solution on $`\mathbb{R}^n \times [\delta, T]` in $`C_b^{2+\alpha,1+\alpha/2}`
+by `C δ^(-(1 + α/2)) (‖f‖_{α,par} + sup |g|)`, with only the supremum of the initial datum on the
+right. So the restricted solution map also extends by continuity from $`C_b^{2,\alpha}` to `BUC`,
+now into the Banach space $`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [\delta, T])`, and the
+extension
+{forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCRestrictL)}`euclideanCauchySolutionBUCRestrictL`
+has the values of
+{forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC)}`euclideanCauchySolutionBUC`
+there and solves `P u = f`, both identities passing to the limit from smooth data. With the constant
+of the estimate this gives
 
 `δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≤ C max (‖f‖_{α,par}, sup |g|)`
 
-for the extended solution, uniformly in `0 < δ < T`, in the coefficients with given ellipticity
-and Hölder bounds, and in horizons `T ≤ T₀`. The solution map `g ↦ u(·, t)` at a fixed time
-`t > 0` is then bounded from `BUC` to `C_b^{2,α}`, through `spatialTraceL`.
+for the extended solution, uniformly in $`0 < \delta < T`, in the coefficients with given
+ellipticity and Hölder bounds, and in horizons $`T \le T_0`. The solution map
+$`g \mapsto u(\cdot, t)` at a fixed time $`t > 0` is then bounded from `BUC` to $`C_b^{2,\alpha}`,
+through `spatialTraceL`.
 
-Time reversal `R (x, t) = (x, T - t)` transports the extension and its properties above to the
-terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` with `g ∈ BUC(ℝⁿ)`.
-The operator `euclideanTerminalSolutionBUC : C_b^{α,α/2}(Q) × BUC(ℝⁿ) →L[ℝ] C_b(Q)` sends `(f, g)`
-to `v ∘ R`, where `v` is the extended solution of the Cauchy problem with the reversed coefficients
-`a ∘ R`, `b ∘ R`, `c ∘ R` and data `(-f ∘ R, g)`, since `u ↦ u ∘ R` turns `∂ₜu + L u = f` into
-`∂ₜv - L_R v = -f ∘ R`. It agrees with every classical solution in `C_b^{2+α,1+α/2}` of the
-terminal-value problem and is the only continuous linear map that does; it is within
-`exp (‖c‖ T) (1 + T) δ` of the classical solution whose `C_b^{2,α}` datum is uniformly within `δ`
-of `g`; it satisfies the maximum
-principle `u(x, t) ≤ exp (γ (T - t)) (M + (T - t) K)` for `c ≤ γ`, `f ≥ -K`, `g ≤ M`, and the
-comparison principle; and `u(·, T) = g`, with `u(·, t) → g` uniformly as `t → T⁻`. Its regularity
-before the terminal time, with the Schauder estimate weighted by the distance to `T`, is in
-`TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData.Terminal.Regularity`; the rate of
-attainment of the terminal datum, also for equicontinuous families, and the comparison with
-bounded classical sub- and supersolutions are in
-`TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData.Terminal.Comparison`.
+Time reversal $`R(x, t) = (x, T - t)` transports the extension and its properties above to the
+terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, $`u(\cdot, T) = g` with `g ∈ BUC(ℝⁿ)`.
+The operator `euclideanTerminalSolutionBUC : C_b^{α,α/2}(Q) × BUC(ℝⁿ) →L[ℝ] C_b(Q)` sends $`(f, g)`
+to $`v \circ R`, where $`v` is the extended solution of the Cauchy problem with the reversed
+coefficients $`a \circ R`, $`b \circ R`, $`c \circ R` and data $`(-f \circ R, g)`, since
+$`u \mapsto u \circ R` turns `∂ₜu + L u = f` into `∂ₜv - L_R v = -f ∘ R`. It agrees with every
+classical solution in $`C_b^{2+\alpha,1+\alpha/2}` of the terminal-value problem and is the only
+continuous linear map that does; it is within $`\exp (\|c\| T) (1 + T) \delta` of the classical
+solution whose $`C_b^{2,\alpha}` datum is uniformly within $`\delta` of $`g`; it satisfies the
+maximum principle $`u(x, t) \le \exp (\gamma (T - t)) (M + (T - t) K)` for $`c \le \gamma`,
+$`f \ge -K`, $`g \le M`, and the comparison principle; and $`u(\cdot, T) = g`, with
+$`u(\cdot, t) \to g` uniformly as $`t \to T^-`. Its regularity before the terminal time, with the
+Schauder estimate weighted by the distance to $`T`, is in
+{module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData.Terminal.Regularity`;
+the rate of attainment of the terminal datum, also for equicontinuous families, and the comparison
+with bounded classical sub- and supersolutions are in
+{module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData.Terminal.Comparison`.
 
-Uniqueness among bounded classical solutions needs no Schauder estimate at positive times. If `g`
-is approximated within `δ` by a `C_b^{2,α}` datum, the whole-space maximum principle bounds `v`
-minus the classical solution with that datum by `exp (‖c‖ t) δ`. That classical solution is within
-a multiple of `δ` of the extended solution, and `δ` is arbitrary.
+Uniqueness among bounded classical solutions needs no Schauder estimate at positive times. If $`g`
+is approximated within $`\delta` by a $`C_b^{2,\alpha}` datum, the whole-space maximum principle
+bounds $`v` minus the classical solution with that datum by $`\exp (\|c\| t) \delta`. That classical
+solution is within a multiple of $`\delta` of the extended solution, and $`\delta` is arbitrary.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.ParabolicC2HolderSpace` namespace.
+All declarations are in the {name}`TauCeti.ParabolicC2HolderSpace` namespace.
 
-* `euclideanCauchySolutionBUC`: the solution operator for bounded uniformly continuous initial
-  data, with `euclideanCauchySolutionBUC_apply_of_ckHolderSpace`, the maximum principle
-  `euclideanCauchySolutionBUC_apply_le` and the uniform attainment of the initial datum
-  `tendstoUniformly_euclideanCauchySolutionBUC`.
-* `euclideanCauchyDataToBUC`: the data map `C_b^{α,α/2} × C_b^{2,α} → C_b^{α,α/2} × BUC` along
-  which the solution operators extend, with dense range
-  (`denseRange_euclideanCauchyDataToBUC`).
-* `euclideanCauchySolutionBUCRestrictL`: the solution on `ℝⁿ × [δ, T]` as a
-  `C_b^{2+α,1+α/2}` map, with `euclideanCauchySolutionBUCRestrictL_apply` (it is the extended
-  solution), `euclideanCauchySolutionBUCRestrictL_toBUC` (on `C_b^{2,α}` data it is the
-  restricted classical solution) and
-  `euclideanParabolicOperatorL_euclideanCauchySolutionBUCRestrictL` (it solves the equation).
-* `exists_rpow_mul_norm_euclideanCauchySolutionBUCRestrictL_le`: the Schauder estimate at
-  positive times for bounded uniformly continuous initial data.
-* `euclideanTerminalSolutionBUC`: the solution operator of the terminal-value problem, the time
-  reversal of `euclideanCauchySolutionBUC` (`euclideanTerminalSolutionBUC_apply`) along
-  `slabTimeReverse`, with coefficients reversed by `HolderSpace.slabTimeReverseLIE` and
-  data by `terminalDataTimeReverseL`.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC)}`euclideanCauchySolutionBUC`:
+  the solution operator for bounded uniformly continuous initial data, with
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC_apply_of_ckHolderSpace)}`euclideanCauchySolutionBUC_apply_of_ckHolderSpace`,
+  the maximum principle
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC_apply_le)}`euclideanCauchySolutionBUC_apply_le`
+  and the uniform attainment of the initial datum
+  {forward (full := TauCeti.ParabolicC2HolderSpace.tendstoUniformly_euclideanCauchySolutionBUC)}`tendstoUniformly_euclideanCauchySolutionBUC`.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchyDataToBUC)}`euclideanCauchyDataToBUC`:
+  the data map `C_b^{α,α/2} × C_b^{2,α} → C_b^{α,α/2} × BUC` along which the solution operators
+  extend, with dense range
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.denseRange_euclideanCauchyDataToBUC)}`denseRange_euclideanCauchyDataToBUC`).
+* {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCRestrictL)}`euclideanCauchySolutionBUCRestrictL`:
+  the solution on $`\mathbb{R}^n \times [\delta, T]` as a $`C_b^{2+\alpha,1+\alpha/2}` map, with
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCRestrictL_apply)}`euclideanCauchySolutionBUCRestrictL_apply`
+  (it is the extended solution),
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCRestrictL_toBUC)}`euclideanCauchySolutionBUCRestrictL_toBUC`
+  (on $`C_b^{2,\alpha}` data it is the restricted classical solution) and
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_euclideanCauchySolutionBUCRestrictL)}`euclideanParabolicOperatorL_euclideanCauchySolutionBUCRestrictL`
+  (it solves the equation).
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_euclideanCauchySolutionBUCRestrictL_le)}`exists_rpow_mul_norm_euclideanCauchySolutionBUCRestrictL_le`:
+  the Schauder estimate at positive times for bounded uniformly continuous initial data.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC)}`euclideanTerminalSolutionBUC`:
+  the solution operator of the terminal-value problem, the time reversal of
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC)}`euclideanCauchySolutionBUC`
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC_apply)}`euclideanTerminalSolutionBUC_apply`)
+  along `slabTimeReverse`, with coefficients reversed by
+  {name (full := TauCeti.HolderSpace.slabTimeReverseLIE)}`HolderSpace.slabTimeReverseLIE` and data
+  by
+  {forward (full := TauCeti.ParabolicC2HolderSpace.terminalDataTimeReverseL)}`terminalDataTimeReverseL`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (solutions with continuous initial data as limits of solutions with smooth data).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 4 (the
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 4 (the
   maximum principle behind the supremum bounds).
 -/
 
@@ -150,8 +174,9 @@ variable {α : ℝ≥0} {ι : Type*} [Fintype ι] {T : ℝ≥0}
 
 section Extension
 
-/-- The data map `(f, g) ↦ (f, g)` from `C_b^{α,α/2} × C_b^{2,α}` to `C_b^{α,α/2} × BUC`, along
-which `euclideanCauchySolutionBUC` extends the classical solution operator. -/
+/-- The data map $`(f, g) \mapsto (f, g)` from $`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}` to
+`C_b^{α,α/2} × BUC`, along which {forward}`euclideanCauchySolutionBUC` extends the classical
+solution operator. -/
 def euclideanCauchyDataToBUC : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ →ₗ[ℝ]
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
@@ -165,16 +190,17 @@ theorem euclideanCauchyDataToBUC_apply
     euclideanCauchyDataToBUC d = (d.1, toBUC d.2) :=
   (rfl)
 
-/-- The data map has dense range, since `C_b^{2,α}` is dense in `BUC`. -/
+/-- The data map has dense range, since $`C_b^{2,\alpha}` is dense in `BUC`. -/
 theorem denseRange_euclideanCauchyDataToBUC (hα : α ≤ 1) :
     DenseRange (euclideanCauchyDataToBUC (α := α) (ι := ι) (T := T)) := by
   rw [euclideanCauchyDataToBUC, LinearMap.coe_prodMap, LinearMap.id_coe,
     ContinuousLinearMap.coe_coe]
   exact denseRange_id.prodMap (denseRange_toBUC hα)
 
-/-- A continuous linear map `S` on `C_b^{α,α/2} × BUC` with operator norm at most `N`, sending
-`(f, toBUC g)` to `u`, is uniformly within `N δ` of `u` at the data `(f, w)` whenever the bounded
-`C^{2,α}` function `g` is uniformly within `δ` of `w`. -/
+/-- A continuous linear map {lean}`S` on `C_b^{α,α/2} × BUC` with operator norm at most {lean}`N`,
+sending {lean}`(f, toBUC g)` to {lean}`u`, is uniformly within $`N \delta` of {lean}`u` at the data
+$`(f, w)` whenever the bounded $`C^{2,\alpha}` function {lean}`g` is uniformly within {lean}`δ` of
+{lean}`w`. -/
 private theorem abs_apply_sub_le_of_toBUC
     (S : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -207,8 +233,8 @@ variable [DecidableEq ι] (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < 
   (ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p (ξ : EuclideanSpace ℝ ι),
     lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
 
-/-- The classical solution `(f, g) ↦ u` of the Cauchy problem with `C_b^{2,α}` initial datum, as a
-bounded continuous function on the slab. -/
+/-- The classical solution $`(f, g) \mapsto u` of the Cauchy problem with $`C_b^{2,\alpha}` initial
+datum, as a bounded continuous function on the slab. -/
 private def solutionValue :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ →ₗ[ℝ]
@@ -225,7 +251,7 @@ private theorem nonneg_quadraticForm (ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p (ξ 
   obtain ⟨lam, hlam, h⟩ := ha
   exact (mul_nonneg hlam.le (sq_nonneg _)).trans (h p ξ)
 
-/-- The classical solution is bounded at time `0` by the supremum of its initial datum. -/
+/-- The classical solution is bounded at time $`0` by the supremum of its initial datum. -/
 private theorem abs_euclideanInitialDataCLE_symm_apply_slabMk_zero_le
     (d : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ) (x : EuclideanSpace ℝ ι) :
@@ -235,8 +261,9 @@ private theorem abs_euclideanInitialDataCLE_symm_apply_slabMk_zero_le
     ← ClosedSubmodule.norm_coe]
   exact norm_coe_le_norm _ x
 
-/-- The supremum bound for the classical solution: `‖u‖_∞ ≤ exp (‖c‖ T) (1 + T) ‖(f, g)‖`, where
-`g` is measured in the supremum norm. -/
+/-- The supremum bound for the classical solution:
+$`\|u\|_{\infty} \le \exp (\|c\| T) (1 + T) \|(f, g)\|`, where $`g` is measured in the supremum
+norm. -/
 private theorem norm_solutionValue_le
     (d : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ) :
@@ -269,12 +296,12 @@ private theorem norm_solutionValue_le
 
 variable (a b c)
 
-/-- **The solution operator for bounded uniformly continuous initial data.** For `0 < α < 1`,
-coefficients `aⁱʲ`, `bⁱ`, `c` in `C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly elliptic, this is
-the continuous linear map `(f, g) ↦ u` from `C_b^{α,α/2}(ℝⁿ × [0, T]) × BUC(ℝⁿ)` to the bounded
-continuous functions on the slab that extends the solution operator of the Cauchy problem
-`P u = f`, `u(·, 0) = g` from initial data in `C_b^{2,α}(ℝⁿ)`
-(`euclideanCauchySolutionBUC_apply_of_ckHolderSpace`). -/
+/-- *The solution operator for bounded uniformly continuous initial data.* For $`0 < \alpha < 1`,
+coefficients $`a^{ij}`, $`b^i`, {lean}`c` in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])`
+with {lean}`a` uniformly elliptic, this is the continuous linear map $`(f, g) \mapsto u` from
+`C_b^{α,α/2}(ℝⁿ × [0, T]) × BUC(ℝⁿ)` to the bounded continuous functions on the slab that extends
+the solution operator of the Cauchy problem `P u = f`, $`u(\cdot, 0) = g` from initial data in
+$`C_b^{2,\alpha}(\mathbb{R}^n)` ({forward}`euclideanCauchySolutionBUC_apply_of_ckHolderSpace`). -/
 def euclideanCauchySolutionBUC :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -291,9 +318,9 @@ private theorem euclideanCauchySolutionBUC_euclideanCauchyDataToBUC
   LinearMap.extendOfNorm_eq (denseRange_euclideanCauchyDataToBUC hα₁.le)
     ⟨_, norm_solutionValue_le hα₀ hα₁ hT ha⟩ d
 
-/-- **Agreement with the classical solution.** On an initial datum `w` that is a bounded
-`C^{2,α}` function `g`, the extended solution is the solution in `C_b^{2+α,1+α/2}` of `P u = f`,
-`u(·, 0) = g`. -/
+/-- *Agreement with the classical solution.* On an initial datum {lean}`w` that is a bounded
+$`C^{2,\alpha}` function {lean}`g`, the extended solution is the solution in
+$`C_b^{2+\alpha,1+\alpha/2}` of `P u = f`, $`u(\cdot, 0) = g`. -/
 theorem euclideanCauchySolutionBUC_apply_of_ckHolderSpace
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ)
@@ -306,8 +333,8 @@ theorem euclideanCauchySolutionBUC_apply_of_ckHolderSpace
       rw [hw, euclideanCauchyDataToBUC_apply, toBUC_apply])
   rw [hd, euclideanCauchySolutionBUC_euclideanCauchyDataToBUC]
 
-/-- The extension agrees with the classical solution on the image `toBUC g` of a bounded `C^{2,α}`
-initial datum `g`. -/
+/-- The extension agrees with the classical solution on the image {lean}`toBUC g` of a bounded
+$`C^{2,\alpha}` initial datum {lean}`g`. -/
 @[simp]
 theorem euclideanCauchySolutionBUC_toBUC
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -316,8 +343,9 @@ theorem euclideanCauchySolutionBUC_toBUC
       valueL ((euclideanInitialDataCLE hα₀ hα₁ hT a b c ha).symm (f, g)) :=
   euclideanCauchySolutionBUC_euclideanCauchyDataToBUC hα₀ hα₁ hT ha (f, g)
 
-/-- **Uniqueness of the extension.** A continuous linear map on `C_b^{α,α/2} × BUC` that agrees
-with the classical solution operator on `C_b^{2,α}` initial data is `euclideanCauchySolutionBUC`. -/
+/-- *Uniqueness of the extension.* A continuous linear map on `C_b^{α,α/2} × BUC` that agrees with
+the classical solution operator on $`C_b^{2,\alpha}` initial data is
+{name}`euclideanCauchySolutionBUC`. -/
 theorem eq_euclideanCauchySolutionBUC
     (L : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -332,15 +360,15 @@ theorem eq_euclideanCauchySolutionBUC
     (norm_solutionValue_le hα₀ hα₁ hT ha) L <| LinearMap.ext fun d ↦
       hL d.1 (toBUC d.2) d.2 (toBUC_apply d.2)).symm
 
-/-- **The supremum bound for the extended solution.** The extended solution operator has operator
-norm at most `exp (‖c‖ T) (1 + T)`. -/
+/-- *The supremum bound for the extended solution.* The extended solution operator has operator
+norm at most $`\exp (\|c\| T) (1 + T)`. -/
 theorem norm_euclideanCauchySolutionBUC_le :
     ‖euclideanCauchySolutionBUC hα₀ hα₁ hT a b c ha‖ ≤ Real.exp (‖c‖ * T) * (1 + T) :=
   LinearMap.opNorm_extendOfNorm_le (denseRange_euclideanCauchyDataToBUC hα₁.le) (by positivity)
     (norm_solutionValue_le hα₀ hα₁ hT ha)
 
-/-- **The supremum bound for the extended solution.**
-`‖u‖_∞ ≤ exp (‖c‖ T) (1 + T) max (‖f‖, ‖g‖_∞)`. -/
+/-- *The supremum bound for the extended solution.*
+$`\|u\|_{\infty} \le \exp (\|c\| T) (1 + T) \max (\|f\|, \|g\|_{\infty})`. -/
 theorem norm_euclideanCauchySolutionBUC_apply_le
     (d : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :
@@ -349,9 +377,10 @@ theorem norm_euclideanCauchySolutionBUC_apply_le
   LinearMap.norm_extendOfNorm_apply_le (denseRange_euclideanCauchyDataToBUC hα₁.le) _
     (norm_solutionValue_le hα₀ hα₁ hT ha) d
 
-/-- **Comparison with a classical solution.** If the bounded `C^{2,α}` function `g` is uniformly
-within `δ` of the initial datum `w`, then the extended solution with data `(f, w)` is uniformly
-within `exp (‖c‖ T) (1 + T) δ` of the classical solution with data `(f, g)`. -/
+/-- *Comparison with a classical solution.* If the bounded $`C^{2,\alpha}` function {lean}`g` is
+uniformly within {lean}`δ` of the initial datum {lean}`w`, then the extended solution with data
+$`(f, w)` is uniformly within $`\exp (\|c\| T) (1 + T) \delta` of the classical solution with data
+$`(f, g)`. -/
 theorem abs_euclideanCauchySolutionBUC_apply_sub_le
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ)
@@ -364,8 +393,9 @@ theorem abs_euclideanCauchySolutionBUC_apply_sub_le
   abs_apply_sub_le_of_toBUC _ (norm_euclideanCauchySolutionBUC_le hα₀ hα₁ hT ha) f w g _
     (euclideanCauchySolutionBUC_toBUC hα₀ hα₁ hT ha f g) hg p
 
-/-- Every initial datum in `BUC` is approximated, within any `δ > 0`, by a bounded `C^{2,α}`
-function, and the extended solutions are then within `exp (‖c‖ T) (1 + T) δ` of each other. -/
+/-- Every initial datum in `BUC` is approximated, within any $`\delta > 0`, by a bounded
+$`C^{2,\alpha}` function, and the extended solutions are then within
+$`\exp (\|c\| T) (1 + T) \delta` of each other. -/
 private theorem exists_ckHolderSpace_approx
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) {δ : ℝ} (hδ : 0 < δ) :
@@ -382,9 +412,9 @@ private theorem exists_ckHolderSpace_approx
   exact ⟨g, hgw, abs_euclideanCauchySolutionBUC_apply_sub_le hα₀ hα₁ hT ha f w g
     fun x ↦ (hgw x).le⟩
 
-/-- **The maximum principle for the extended solution.** Let `c ≤ γ` with `0 ≤ γ`. If the forcing
-satisfies `f ≤ K` and the initial datum `g ≤ M`, where `0 ≤ M` and `0 ≤ K`, then the extended
-solution satisfies `u(x, t) ≤ exp (γ t) (M + t K)`. -/
+/-- *The maximum principle for the extended solution.* Let $`c \le \gamma` with $`0 \le \gamma`. If
+the forcing satisfies $`f \le K` and the initial datum $`g \le M`, where $`0 \le M` and $`0 \le K`,
+then the extended solution satisfies $`u(x, t) \le \exp(\gamma(t), M + t(K))`. -/
 theorem euclideanCauchySolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ)
     (hM : 0 ≤ M) (hK : 0 ≤ K) (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) (hf : ∀ p, f p ≤ K)
@@ -412,8 +442,9 @@ theorem euclideanCauchySolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c p ≤ 
     _ ≤ Real.exp (γ * slabTime p) * (M + δ + slabTime p * K) + A * δ := by gcongr
     _ = _ := by linear_combination hεδ
 
-/-- **The two-sided maximum principle bound.** If `c ≤ γ` with `0 ≤ γ`, `|f| ≤ K` and `|g| ≤ M`,
-then the extended solution satisfies `|u(x, t)| ≤ exp (γ t) (M + t K)`. -/
+/-- *The two-sided maximum principle bound.* If $`c \le \gamma` with $`0 \le \gamma`, $`|f| \le K`
+and $`|g| \le M`, then the extended solution satisfies $`|u(x, t)| \le \exp (\gamma t) (M + t K)`.
+-/
 theorem abs_euclideanCauchySolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ)
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) (hf : ∀ p, |f p| ≤ K)
@@ -429,7 +460,7 @@ theorem abs_euclideanCauchySolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c p 
   exact abs_le.2 ⟨neg_le.1 hneg, euclideanCauchySolutionBUC_apply_le hα₀ hα₁ hT ha hc hγ hM hK
     f w (fun q ↦ (abs_le.1 (hf q)).2) (fun x ↦ (abs_le.1 (hw x)).2) p⟩
 
-/-- **The comparison principle for the extended solution.** Ordered forcings and ordered initial
+/-- *The comparison principle for the extended solution.* Ordered forcings and ordered initial
 data give ordered extended solutions. -/
 theorem euclideanCauchySolutionBUC_apply_le_apply
     {f f' : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -446,7 +477,7 @@ theorem euclideanCauchySolutionBUC_apply_le_apply
   rw [← Prod.mk_sub_mk, map_sub, _root_.sub_apply] at h
   linarith
 
-/-- **The initial condition.** The extended solution takes the initial datum at `t = 0`. -/
+/-- *The initial condition.* The extended solution takes the initial datum at $`t = 0`. -/
 @[simp]
 theorem euclideanCauchySolutionBUC_apply_slabMk_zero
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -464,10 +495,11 @@ theorem euclideanCauchySolutionBUC_apply_slabMk_zero
 
 /-! ### Bounded classical solutions -/
 
-/-- Let `u ∈ C_b^{2+α,1+α/2}` solve `P u = f`, read as a function of time and space extended
-constantly in time outside `[0, T]`. If `v` satisfies `P v ≤ f` at an interior point `(x, t)`,
-then `w = v - u` satisfies the homogeneous inequality `∂ₜw ≤ aⁱʲ ∂ᵢ∂ⱼw + bⁱ ∂ᵢw + c w` there, in
-the coordinate form of the whole-space maximum principle. -/
+/-- Let $`u \in C_b^{2+\alpha,1+\alpha/2}` solve `P u = f`, read as a function of time and space
+extended constantly in time outside $`[0, T]`. If {lean}`v` satisfies $`P v \le f` at an interior
+point $`(x, t)`, then $`w = v - u` satisfies the homogeneous inequality
+`∂ₜw ≤ aⁱʲ ∂ᵢ∂ⱼw + bⁱ ∂ᵢw + c w` there, in the coordinate form of the whole-space maximum principle.
+-/
 private theorem hasDerivAt_sub_and_le_of_deriv_sub_le
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ hT)
@@ -508,10 +540,11 @@ private theorem hasDerivAt_sub_and_le_of_deriv_sub_le
     at hU ⊢
   linarith only [hP, hU]
 
-/-- A bounded classical subsolution that starts at most `δ` above a `C^{2,α}` datum `g` stays at
-most `exp (‖c‖ t) δ` above the classical solution `u` with data `(f, g)`: if `v` is continuous on
-`[0, T] × ℝⁿ` and bounded above there, `C²` in space and differentiable in time for `0 < t < T`,
-with `P v ≤ f` there and `v(·, 0) ≤ g + δ`, then `v(t, x) - u(x, t) ≤ exp (‖c‖ t) δ`. -/
+/-- A bounded classical subsolution that starts at most {lean}`δ` above a $`C^{2,\alpha}` datum
+{lean}`g` stays at most $`\exp (\|c\| t) \delta` above the classical solution $`u` with data
+$`(f, g)`: if {lean}`v` is continuous on $`[0, T] \times \mathbb{R}^n` and bounded above there,
+$`C^2` in space and differentiable in time for $`0 < t < T`, with $`P v \le f` there and
+$`v(\cdot, 0) \le g + \delta`, then $`v(t, x) - u(x, t) \le \exp (\|c\| t) \delta`. -/
 private theorem sub_le_exp_mul_of_deriv_sub_le
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (g : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ) {v : ℝ → EuclideanSpace ℝ ι → ℝ} {δ : ℝ}
@@ -574,12 +607,13 @@ private theorem sub_le_exp_mul_of_deriv_sub_le
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hpt, mul_zero, add_zero] at h
   linarith only [h]
 
-/-- **Bounded classical subsolutions lie below the extended solution.** Let `v : ℝ → ℝⁿ → ℝ`,
-with time as its first argument, be continuous on `[0, T] × ℝⁿ` and bounded above there, `C²` in
-space and differentiable in time for `0 < t < T`, with
-`∂ₜv - (aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v) ≤ f` there and `v(·, 0) ≤ g`. Then `v` lies below the extended
-solution `euclideanCauchySolutionBUC (f, g)` on `[0, T] × ℝⁿ`. No regularity of `v` at `t = 0`
-beyond continuity is needed. -/
+/-- *Bounded classical subsolutions lie below the extended solution.* Let
+$`v : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`, with time as its first argument, be continuous on
+$`[0, T] \times \mathbb{R}^n` and bounded above there, $`C^2` in space and differentiable in time
+for $`0 < t < T`, with `∂ₜv - (aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v) ≤ f` there and $`v(\cdot, 0) \le g`. Then
+{lean}`v` lies below the extended solution `euclideanCauchySolutionBUC (f, g)` on
+$`[0, T] \times \mathbb{R}^n`. No regularity of {lean}`v` at $`t = 0` beyond continuity is needed.
+-/
 theorem le_euclideanCauchySolutionBUC_apply_of_deriv_sub_le
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) {v : ℝ → EuclideanSpace ℝ ι → ℝ}
@@ -616,11 +650,12 @@ theorem le_euclideanCauchySolutionBUC_apply_of_deriv_sub_le
       add_le_add (neg_le_sub_iff_le_add.1 (abs_le.1 (hu (slabMk x ⟨t, ht⟩))).1) hexp
     _ = _ := by rw [← hεδ]; ring
 
-/-- **Bounded classical supersolutions lie above the extended solution.** Let `v : ℝ → ℝⁿ → ℝ`,
-with time as its first argument, be continuous on `[0, T] × ℝⁿ` and bounded below there, `C²` in
-space and differentiable in time for `0 < t < T`, with
-`f ≤ ∂ₜv - (aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v)` there and `g ≤ v(·, 0)`. Then `v` lies above the extended
-solution `euclideanCauchySolutionBUC (f, g)` on `[0, T] × ℝⁿ`. -/
+/-- *Bounded classical supersolutions lie above the extended solution.* Let
+$`v : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`, with time as its first argument, be continuous on
+$`[0, T] \times \mathbb{R}^n` and bounded below there, $`C^2` in space and differentiable in time
+for $`0 < t < T`, with `f ≤ ∂ₜv - (aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v)` there and $`g \le v(\cdot, 0)`. Then
+{lean}`v` lies above the extended solution `euclideanCauchySolutionBUC (f, g)` on
+$`[0, T] \times \mathbb{R}^n`. -/
 theorem euclideanCauchySolutionBUC_apply_le_of_le_deriv_sub
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) {v : ℝ → EuclideanSpace ℝ ι → ℝ}
@@ -658,12 +693,14 @@ theorem euclideanCauchySolutionBUC_apply_le_of_le_deriv_sub
   rw [← Prod.neg_mk, map_neg, FunLike.coe_neg, Pi.neg_apply, Pi.neg_apply, Pi.neg_apply] at h
   linarith
 
-/-- **Uniqueness among bounded classical solutions.** Let `v : ℝ → ℝⁿ → ℝ`, with time as its
-first argument, be bounded and continuous on `[0, T] × ℝⁿ`, `C²` in space and differentiable in
-time for `0 < t < T`, with `∂ₜv - (aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v) = f` there and `v(·, 0) = g`. Then
-`v` is the extended solution `euclideanCauchySolutionBUC (f, g)` on `[0, T] × ℝⁿ`. In particular
-the Cauchy problem with data in `C_b^{α,α/2} × BUC` has at most one solution among bounded
-functions that are continuous on `[0, T] × ℝⁿ` and classical for `t > 0`. -/
+/-- *Uniqueness among bounded classical solutions.* Let
+$`v : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`, with time as its first argument, be bounded and
+continuous on $`[0, T] \times \mathbb{R}^n`, $`C^2` in space and differentiable in time for
+$`0 < t < T`, with `∂ₜv - (aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v) = f` there and $`v(\cdot, 0) = g`. Then
+{lean}`v` is the extended solution `euclideanCauchySolutionBUC (f, g)` on
+$`[0, T] \times \mathbb{R}^n`. In particular the Cauchy problem with data in `C_b^{α,α/2} × BUC` has
+at most one solution among bounded functions that are continuous on $`[0, T] \times \mathbb{R}^n`
+and classical for $`t > 0`. -/
 theorem eq_euclideanCauchySolutionBUC_apply_of_deriv_sub_eq
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) {v : ℝ → EuclideanSpace ℝ ι → ℝ}
@@ -696,8 +733,8 @@ section PositiveTime
 
 variable [DecidableEq ι] (hα₀ : 0 < α) (hα₁ : α < 1)
 
-/-- The classical solution `(f, g) ↦ u` of the Cauchy problem with `C_b^{2,α}` initial datum,
-restricted to `ℝⁿ × [δ, T]`. -/
+/-- The classical solution $`(f, g) \mapsto u` of the Cauchy problem with $`C_b^{2,\alpha}` initial
+datum, restricted to $`\mathbb{R}^n \times [\delta, T]`. -/
 private def restrictedSolution (hT : (0 : ℝ) < T)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -764,13 +801,13 @@ variable (hT : (0 : ℝ) < T) (a : ι → ι → HolderSpace α (slab (E := Eucl
     lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
   {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
 
-/-- **The extended solution at positive times.** For `0 < δ < T`, the restriction to
-`ℝⁿ × [δ, T]` of the solution of the Cauchy problem `P u = f`, `u(·, 0) = g` with bounded
-uniformly continuous initial datum `g`, as a continuous linear map
+/-- *The extended solution at positive times.* For $`0 < \delta < T`, the restriction to
+$`\mathbb{R}^n \times [\delta, T]` of the solution of the Cauchy problem `P u = f`,
+$`u(\cdot, 0) = g` with bounded uniformly continuous initial datum $`g`, as a continuous linear map
 `C_b^{α,α/2}(ℝⁿ × [0, T]) × BUC(ℝⁿ) →L[ℝ] C_b^{2+α,1+α/2}(ℝⁿ × [δ, T])`. Its values are those of
-`euclideanCauchySolutionBUC` (`euclideanCauchySolutionBUCRestrictL_apply`), so the extended
-solution is a classical solution at positive times
-(`euclideanParabolicOperatorL_euclideanCauchySolutionBUCRestrictL`). -/
+{name}`euclideanCauchySolutionBUC` ({forward}`euclideanCauchySolutionBUCRestrictL_apply`), so the
+extended solution is a classical solution at positive times
+({forward}`euclideanParabolicOperatorL_euclideanCauchySolutionBUCRestrictL`). -/
 def euclideanCauchySolutionBUCRestrictL :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -794,9 +831,10 @@ private theorem euclideanCauchySolutionBUCRestrictL_euclideanCauchyDataToBUC
     exact ⟨C / δ ^ (1 + (α : ℝ) / 2), fun d ↦ by
       convert hC T hT le_rfl a b c hlam' hak hbk hck hδ hδT d using 2⟩) d
 
-/-- **Agreement with the classical solution.** On a bounded `C^{2,α}` initial datum `g`, the
-solution at positive times is the restriction to `ℝⁿ × [δ, T]` of the solution in
-`C_b^{2+α,1+α/2}(ℝⁿ × [0, T])` of `P u = f`, `u(·, 0) = g`. -/
+/-- *Agreement with the classical solution.* On a bounded $`C^{2,\alpha}` initial datum {lean}`g`,
+the solution at positive times is the restriction to $`\mathbb{R}^n \times [\delta, T]` of the
+solution in $`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` of `P u = f`,
+$`u(\cdot, 0) = g`. -/
 @[simp]
 theorem euclideanCauchySolutionBUCRestrictL_toBUC
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -805,9 +843,9 @@ theorem euclideanCauchySolutionBUCRestrictL_toBUC
       restrictL hδ.le le_rfl hδT ((euclideanInitialDataCLE hα₀ hα₁ hT a b c ha).symm (f, g)) :=
   euclideanCauchySolutionBUCRestrictL_euclideanCauchyDataToBUC hα₀ hα₁ hT ha hδ hδT (f, g)
 
-/-- **The extended solution is `C^{2+α,1+α/2}` at positive times.** On `ℝⁿ × [δ, T]`, the values
-of `euclideanCauchySolutionBUCRestrictL` are those of the extended solution
-`euclideanCauchySolutionBUC`. -/
+/-- *The extended solution is $`C^{2+\alpha,1+\alpha/2}` at positive times.* On
+$`\mathbb{R}^n \times [\delta, T]`, the values of {name}`euclideanCauchySolutionBUCRestrictL` are
+those of the extended solution {name}`euclideanCauchySolutionBUC`. -/
 @[simp]
 theorem euclideanCauchySolutionBUCRestrictL_apply
     (d : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
@@ -829,9 +867,10 @@ theorem euclideanCauchySolutionBUCRestrictL_apply
   · rw [euclideanCauchySolutionBUCRestrictL_euclideanCauchyDataToBUC,
       euclideanCauchySolutionBUC_euclideanCauchyDataToBUC, restrictL_apply, valueL_apply]
 
-/-- **The extended solution is a classical solution at positive times.** On `ℝⁿ × [δ, T]`,
-`euclideanCauchySolutionBUCRestrictL` solves `P u = f`, where `P` has the coefficients `aⁱʲ`,
-`bⁱ`, `c` restricted to `ℝⁿ × [δ, T]`. -/
+/-- *The extended solution is a classical solution at positive times.* On
+$`\mathbb{R}^n \times [\delta, T]`, {name}`euclideanCauchySolutionBUCRestrictL` solves `P u = f`,
+where $`P` has the coefficients $`a^{ij}`, $`b^i`, {lean}`c` restricted to
+$`\mathbb{R}^n \times [\delta, T]`. -/
 theorem euclideanParabolicOperatorL_euclideanCauchySolutionBUCRestrictL
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :
@@ -865,14 +904,16 @@ theorem euclideanParabolicOperatorL_euclideanCauchySolutionBUCRestrictL
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', euclideanCauchyDataToBUC_apply]
   exact congrArg (fun L ↦ L (f, w)) h
 
-/-- **Schauder estimate at positive times for bounded uniformly continuous data.** For
-`0 < α < 1`, an ellipticity constant `λ > 0`, a bound `K` on the Hölder norms of the coefficients
-and a bound `T₀` on the horizon, there is a constant `C` such that the extended solution `u` of
-`P u = f`, `u(·, 0) = g` on `ℝⁿ × [0, T]`, `T ≤ T₀`, satisfies for every `0 < δ < T`
+/-- *Schauder estimate at positive times for bounded uniformly continuous data.* For
+$`0 < \alpha < 1`, an ellipticity constant `λ > 0`, a bound {lean}`K` on the Hölder norms of the
+coefficients and a bound {lean}`T₀` on the horizon, there is a constant {name}`C` such that the
+extended solution $`u` of `P u = f`, $`u(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T]`,
+$`T \le T_0`, satisfies for every $`0 < \delta < T`
 
 `δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≤ C max (‖f‖_{α,par}, ‖g‖_∞)`,
 
-where `‖u‖_{2+α,par;[δ,T]}` is the `C_b^{2+α,1+α/2}` norm of `u` on `ℝⁿ × [δ, T]`. -/
+where `‖u‖_{2+α,par;[δ,T]}` is the $`C_b^{2+\alpha,1+\alpha/2}` norm of $`u` on
+$`\mathbb{R}^n \times [\delta, T]`. -/
 theorem exists_rpow_mul_norm_euclideanCauchySolutionBUCRestrictL_le {lam : ℝ} (hlam : 0 < lam)
     (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -907,17 +948,18 @@ section Rate
 
 variable [DecidableEq ι] (hT : (0 : ℝ) < T)
 
-/-- **The rate of attainment of the initial datum.** There is a constant `C`, depending only on
-the dimension, `T`, `Λ`, `β` and `γ`, with the following property. Let `P` have coefficients in
-`C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly elliptic, `|aⁱʲ| ≤ Λ`, `|bⁱ| ≤ β` and `|c| ≤ γ`, and
-let `u` be the extended solution of `P u = f`, `u(·, 0) = g` with `|f| ≤ K` and initial datum
-`g ∈ BUC(ℝⁿ)` with `|g| ≤ M`. If, at a point `(x, t)` of the slab, `g` moves by at most `η` over
-distances at most `√t`, then
+/-- *The rate of attainment of the initial datum.* There is a constant {name}`C`, depending only on
+the dimension, {lean}`T`, {lean}`Λ`, {lean}`β` and {lean}`γ`, with the following property. Let $`P`
+have coefficients in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with $`a` uniformly
+elliptic, $`|a^{ij}| \le \Lambda`, $`|b^i| \le \beta` and $`|c| \le \gamma`, and let $`u` be the
+extended solution of `P u = f`, $`u(\cdot, 0) = g` with $`|f| \le K` and initial datum `g ∈ BUC(ℝⁿ)`
+with $`|g| \le M`. If, at a point $`(x, t)` of the slab, $`g` moves by at most $`\eta` over
+distances at most $`\sqrt{t}`, then
 
-`|u(x, t) - g(x)| ≤ C (η + t (M + K))`.
+$`|u(x, t) - g(x)| \le C (\eta + t (M + K))`.
 
 Neither the Hölder norms of the coefficients and of the forcing, nor the ellipticity constant, nor
-`α` enter the constant. -/
+$`\alpha` enter the constant. -/
 theorem exists_abs_euclideanCauchySolutionBUC_sub_le (Λ β γ : ℝ) :
     ∃ C ≥ 0, ∀ {α : ℝ≥0} (hα₀ : 0 < α) (hα₁ : α < 1)
       {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -974,11 +1016,11 @@ theorem exists_abs_euclideanCauchySolutionBUC_sub_le (Λ β γ : ℝ) :
   rw [abs_le]
   constructor <;> linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, hε']
 
-/-- **Uniform attainment for equicontinuous families of data.** Let `P` have coefficients in
-`C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly elliptic, and let `u_k` be the extended solutions of
-`P u_k = f_k`, `u_k(·, 0) = g_k` for a family of forcings with `|f_k| ≤ K` and of initial data
-`g_k ∈ BUC(ℝⁿ)` with `|g_k| ≤ M` that is uniformly equicontinuous. Then `u_k(x, t) → g_k(x)` as
-`t → 0⁺`, uniformly in `k` and `x`. -/
+/-- *Uniform attainment for equicontinuous families of data.* Let $`P` have coefficients in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with {lean}`a` uniformly elliptic, and let
+$`u_k` be the extended solutions of $`P u_k = f_k`, $`u_k(\cdot, 0) = g_k` for a family of forcings
+with $`|f_k| \le K` and of initial data `g_k ∈ BUC(ℝⁿ)` with $`|g_k| \le M` that is uniformly
+equicontinuous. Then $`u_k(x, t) \to g_k(x)` as $`t \to 0^+`, uniformly in $`k` and $`x`. -/
 theorem exists_forall_abs_euclideanCauchySolutionBUC_sub_lt_of_uniformEquicontinuous
     (hα₀ : 0 < α) (hα₁ : α < 1)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -1014,10 +1056,10 @@ section Uniform
 
 variable [DecidableEq ι]
 
-/-- **Uniform attainment for an equicontinuous family of initial data.** If the initial data
-`gₖ ∈ BUC` are uniformly bounded and uniformly equicontinuous, the extended solutions `uₖ` of
-`P uₖ = f`, `uₖ(·, 0) = gₖ` attain them uniformly in the family:
-`sup_{k, x} |uₖ(x, t) - gₖ(x)| → 0` as `t → 0⁺`. -/
+/-- *Uniform attainment for an equicontinuous family of initial data.* If the initial data
+`gₖ ∈ BUC` are uniformly bounded and uniformly equicontinuous, the extended solutions $`u_k` of
+$`P u_k = f`, $`u_k(\cdot, 0) = g_k` attain them uniformly in the family:
+$`\sup_{k, x} |u_k(x, t) - g_k(x)| \to 0` as $`t \to 0^+`. -/
 theorem tendstoUniformly_euclideanCauchySolutionBUC_of_uniformEquicontinuous (hα₀ : 0 < α)
     (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -1044,9 +1086,9 @@ theorem tendstoUniformly_euclideanCauchySolutionBUC_of_uniformEquicontinuous (h�
   rw [space_slabMk] at h
   rwa [Real.dist_eq, abs_sub_comm]
 
-/-- **Uniform attainment of the initial datum.** As `t → 0⁺`, the extended solution converges to
-the initial datum uniformly on `ℝⁿ`: `sup_x |u(x, t) - g(x)| → 0`. This is the one-member case of
-`tendstoUniformly_euclideanCauchySolutionBUC_of_uniformEquicontinuous`. -/
+/-- *Uniform attainment of the initial datum.* As $`t \to 0^+`, the extended solution converges to
+the initial datum uniformly on $`\mathbb{R}^n`: $`\sup_x |u(x, t) - g(x)| \to 0`. This is the
+one-member case of {name}`tendstoUniformly_euclideanCauchySolutionBUC_of_uniformEquicontinuous`. -/
 theorem tendstoUniformly_euclideanCauchySolutionBUC (hα₀ : 0 < α) (hα₁ : α < 1)
     (hT : (0 : ℝ) < T) {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -1074,8 +1116,8 @@ section Terminal
 
 open HolderSpace (slabTimeReverseLIE)
 
-/-- The data `(f, g)` of the terminal-value problem become the data `(-f ∘ R, g)` of the reversed
-Cauchy problem, `R (x, t) = (x, T - t)`. -/
+/-- The data $`(f, g)` of the terminal-value problem become the data $`(-f \circ R, g)` of the
+reversed Cauchy problem, $`R(x, t) = (x, T - t)`. -/
 def terminalDataTimeReverseL : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
@@ -1084,7 +1126,7 @@ def terminalDataTimeReverseL : HolderSpace α (slab (E := EuclideanSpace ℝ ι)
       (slabTimeReverseLIE (T : ℝ) (sub_self _).symm (sub_zero _).symm).toContinuousLinearEquiv)
     (ContinuousLinearMap.id ℝ _)
 
-/-- `terminalDataTimeReverseL` sends `(f, g)` to `(-f ∘ R, g)`. -/
+/-- {name}`terminalDataTimeReverseL` sends $`(f, g)` to $`(-f \circ R, g)`. -/
 @[simp]
 theorem terminalDataTimeReverseL_apply (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :
@@ -1104,7 +1146,8 @@ theorem norm_terminalDataTimeReverseL_apply
 
 variable [DecidableEq ι]
 
-/-- Reversing the coefficients on `ℝⁿ × [0, T]` in time keeps them uniformly elliptic. -/
+/-- Reversing the coefficients on $`\mathbb{R}^n \times [0, T]` in time keeps them uniformly
+elliptic. -/
 theorem ellipticity_slabTimeReverseLIE
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     (ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p (ξ : EuclideanSpace ℝ ι),
@@ -1124,13 +1167,14 @@ variable (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
   (ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p (ξ : EuclideanSpace ℝ ι),
     lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
 
-/-- **The solution operator for bounded uniformly continuous terminal data.** For `0 < α < 1`,
-coefficients `aⁱʲ`, `bⁱ`, `c` in `C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly elliptic, this is
-the continuous linear map `(f, g) ↦ u` from `C_b^{α,α/2}(ℝⁿ × [0, T]) × BUC(ℝⁿ)` to the bounded
-continuous functions on the slab that extends the solution operator of the terminal-value problem
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` from terminal data in `C_b^{2,α}(ℝⁿ)`
-(`euclideanTerminalSolutionBUC_eq_valueL`). It is the time reversal of
-`euclideanCauchySolutionBUC`. -/
+/-- *The solution operator for bounded uniformly continuous terminal data.* For $`0 < \alpha < 1`,
+coefficients $`a^{ij}`, $`b^i`, {lean}`c` in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])`
+with {lean}`a` uniformly elliptic, this is the continuous linear map $`(f, g) \mapsto u` from
+`C_b^{α,α/2}(ℝⁿ × [0, T]) × BUC(ℝⁿ)` to the bounded continuous functions on the slab that extends
+the solution operator of the terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`,
+$`u(\cdot, T) = g` from terminal data in $`C_b^{2,\alpha}(\mathbb{R}^n)`
+({forward}`euclideanTerminalSolutionBUC_eq_valueL`). It is the time reversal of
+{name}`euclideanCauchySolutionBUC`. -/
 def euclideanTerminalSolutionBUC :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -1145,8 +1189,8 @@ def euclideanTerminalSolutionBUC :
 
 variable {a b c}
 
-/-- The terminal-value solution at `p` is the solution of the reversed Cauchy problem with data
-`(-f ∘ R, g)` at `R p`, `R (x, t) = (x, T - t)`. -/
+/-- The terminal-value solution at {lean}`p` is the solution of the reversed Cauchy problem with
+data $`(-f \circ R, g)` at `R p`, $`R(x, t) = (x, T - t)`. -/
 theorem euclideanTerminalSolutionBUC_apply
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ)
@@ -1161,9 +1205,9 @@ theorem euclideanTerminalSolutionBUC_apply
         (slabTimeReverse (T : ℝ) (sub_self _).symm (sub_zero _).symm p) :=
   (rfl)
 
-/-- **Agreement with the classical solution.** If `u ∈ C_b^{2+α,1+α/2}` solves the terminal-value
-problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f` with terminal trace `u(·, T) = w`, then it is the
-extended solution with data `(f, w)`. -/
+/-- *Agreement with the classical solution.* If $`u \in C_b^{2+\alpha,1+\alpha/2}` solves the
+terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f` with terminal trace $`u(\cdot, T) = w`,
+then it is the extended solution with data $`(f, w)`. -/
 theorem euclideanTerminalSolutionBUC_eq_valueL
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ)
@@ -1204,9 +1248,9 @@ theorem euclideanTerminalSolutionBUC_eq_valueL
     timeReverseLIE_apply]
   exact congrArg (valueL u) (slabTimeReverse_slabTimeReverse _ _ _ _ _ p)
 
-/-- **Agreement with the classical solution.** If the terminal datum `w` is a bounded `C^{2,α}`
-function `g`, the extended solution with data `(f, w)` is the classical solution
-`(euclideanTerminalDataCLE …).symm (f, g)`. -/
+/-- *Agreement with the classical solution.* If the terminal datum {lean}`w` is a bounded
+$`C^{2,\alpha}` function {lean}`g`, the extended solution with data $`(f, w)` is the classical
+solution `(euclideanTerminalDataCLE …).symm (f, g)`. -/
 theorem euclideanTerminalSolutionBUC_apply_of_ckHolderSpace
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ)
@@ -1219,7 +1263,7 @@ theorem euclideanTerminalSolutionBUC_apply_of_ckHolderSpace
       rw [hw, euclideanTerminalDataCLE_symm_apply_slabMk_right]
 
 /-- The extension agrees with the classical solution of the terminal-value problem on the image
-`toBUC g` of a bounded `C^{2,α}` terminal datum `g`. -/
+{lean}`toBUC g` of a bounded $`C^{2,\alpha}` terminal datum {lean}`g`. -/
 @[simp]
 theorem euclideanTerminalSolutionBUC_toBUC
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -1228,9 +1272,9 @@ theorem euclideanTerminalSolutionBUC_toBUC
       valueL ((euclideanTerminalDataCLE hα₀ hα₁ hT a b c ha).symm (f, g)) :=
   euclideanTerminalSolutionBUC_apply_of_ckHolderSpace hα₀ hα₁ hT ha f (toBUC g) g (toBUC_apply g)
 
-/-- **Uniqueness of the extension.** A continuous linear map on `C_b^{α,α/2} × BUC` that agrees
-with the classical solution operator of the terminal-value problem on `C_b^{2,α}` terminal data
-is `euclideanTerminalSolutionBUC`. -/
+/-- *Uniqueness of the extension.* A continuous linear map on `C_b^{α,α/2} × BUC` that agrees with
+the classical solution operator of the terminal-value problem on $`C_b^{2,\alpha}` terminal data is
+{name}`euclideanTerminalSolutionBUC`. -/
 theorem eq_euclideanTerminalSolutionBUC
     (L : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -1263,8 +1307,8 @@ theorem eq_euclideanTerminalSolutionBUC
   rw [hL f (toBUC g) u hu.1 hw,
     euclideanTerminalSolutionBUC_eq_valueL hα₀ hα₁ hT _ f (toBUC g) u hu.1 hw]
 
-/-- **The supremum bound for the terminal-value solution.** The solution operator has operator
-norm at most `exp (‖c‖ T) (1 + T)`. -/
+/-- *The supremum bound for the terminal-value solution.* The solution operator has operator
+norm at most $`\exp (\|c\| T) (1 + T)`. -/
 theorem norm_euclideanTerminalSolutionBUC_le :
     ‖euclideanTerminalSolutionBUC hα₀ hα₁ hT a b c ha‖ ≤ Real.exp (‖c‖ * T) * (1 + T) := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun ⟨f, w⟩ ↦ ?_
@@ -1281,8 +1325,8 @@ theorem norm_euclideanTerminalSolutionBUC_le :
     _ = Real.exp (‖c‖ * T) * (1 + T) * ‖(f, w)‖ := by
         rw [LinearIsometryEquiv.norm_map, norm_terminalDataTimeReverseL_apply]
 
-/-- **The supremum bound for the terminal-value solution.**
-`‖u‖_∞ ≤ exp (‖c‖ T) (1 + T) max (‖f‖, ‖g‖_∞)`. -/
+/-- *The supremum bound for the terminal-value solution.*
+$`\|u\|_{\infty} \le \exp (\|c\| T) (1 + T) \max (\|f\|, \|g\|_{\infty})`. -/
 theorem norm_euclideanTerminalSolutionBUC_apply_le
     (d : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :
@@ -1291,9 +1335,10 @@ theorem norm_euclideanTerminalSolutionBUC_apply_le
   (euclideanTerminalSolutionBUC hα₀ hα₁ hT a b c ha).le_of_opNorm_le
     (norm_euclideanTerminalSolutionBUC_le hα₀ hα₁ hT ha) d
 
-/-- **Comparison with a classical solution.** If the bounded `C^{2,α}` function `g` is uniformly
-within `δ` of the terminal datum `w`, then the extended solution with data `(f, w)` is uniformly
-within `exp (‖c‖ T) (1 + T) δ` of the classical solution with data `(f, g)`. -/
+/-- *Comparison with a classical solution.* If the bounded $`C^{2,\alpha}` function {lean}`g` is
+uniformly within {lean}`δ` of the terminal datum {lean}`w`, then the extended solution with data
+$`(f, w)` is uniformly within $`\exp (\|c\| T) (1 + T) \delta` of the classical solution with data
+$`(f, g)`. -/
 theorem abs_euclideanTerminalSolutionBUC_apply_sub_le
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ)
@@ -1306,9 +1351,10 @@ theorem abs_euclideanTerminalSolutionBUC_apply_sub_le
   abs_apply_sub_le_of_toBUC _ (norm_euclideanTerminalSolutionBUC_le hα₀ hα₁ hT ha) f w g _
     (euclideanTerminalSolutionBUC_toBUC hα₀ hα₁ hT ha f g) hg p
 
-/-- **The maximum principle for the terminal-value solution.** Let `c ≤ γ` with `0 ≤ γ`. If the
-forcing satisfies `f ≥ -K` and the terminal datum `g ≤ M`, where `0 ≤ M` and `0 ≤ K`, then the
-solution satisfies `u(x, t) ≤ exp (γ (T - t)) (M + (T - t) K)`. -/
+/-- *The maximum principle for the terminal-value solution.* Let $`c \le \gamma` with
+$`0 \le \gamma`. If the forcing satisfies $`f \ge -K` and the terminal datum $`g \le M`, where
+$`0 \le M` and $`0 \le K`, then the solution satisfies
+$`u(x, t) \le \exp (\gamma (T - t)) (M + (T - t) K)`. -/
 theorem euclideanTerminalSolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ)
     (hM : 0 ≤ M) (hK : 0 ≤ K) (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) (hf : ∀ p, -K ≤ f p)
@@ -1322,8 +1368,9 @@ theorem euclideanTerminalSolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c p �
       rw [HolderSpace.neg_apply, HolderSpace.slabTimeReverseLIE_apply]; exact neg_le.1 (hf _))
     hw _
 
-/-- **The two-sided maximum principle bound.** If `c ≤ γ` with `0 ≤ γ`, `|f| ≤ K` and `|g| ≤ M`,
-then the terminal-value solution satisfies `|u(x, t)| ≤ exp (γ (T - t)) (M + (T - t) K)`. -/
+/-- *The two-sided maximum principle bound.* If $`c \le \gamma` with $`0 \le \gamma`, $`|f| \le K`
+and $`|g| \le M`, then the terminal-value solution satisfies
+$`|u(x, t)| \le \exp (\gamma (T - t)) (M + (T - t) K)`. -/
 theorem abs_euclideanTerminalSolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ)
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) (hf : ∀ p, |f p| ≤ K)
@@ -1337,8 +1384,8 @@ theorem abs_euclideanTerminalSolutionBUC_apply_le {γ M K : ℝ} (hc : ∀ p, c 
       rw [HolderSpace.neg_apply, HolderSpace.slabTimeReverseLIE_apply, abs_neg]; exact hf _)
     hw _
 
-/-- **The comparison principle for the terminal-value solution.** If `f' ≤ f` and `g ≤ g'`, then
-the solution with data `(f, g)` lies below the solution with data `(f', g')`. -/
+/-- *The comparison principle for the terminal-value solution.* If $`f' \le f` and $`g \le g'`, then
+the solution with data $`(f, g)` lies below the solution with data $`(f', g')`. -/
 theorem euclideanTerminalSolutionBUC_apply_le_apply
     {f f' : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {w w' : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ} (hf : ∀ p, f' p ≤ f p)
@@ -1353,7 +1400,7 @@ theorem euclideanTerminalSolutionBUC_apply_le_apply
       exact hf _)
     hw _
 
-/-- **The terminal condition.** The terminal-value solution takes the terminal datum at `t = T`. -/
+/-- *The terminal condition.* The terminal-value solution takes the terminal datum at $`t = T`. -/
 @[simp]
 theorem euclideanTerminalSolutionBUC_apply_slabMk_right
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -1363,8 +1410,8 @@ theorem euclideanTerminalSolutionBUC_apply_slabMk_right
   rw [euclideanTerminalSolutionBUC_apply, slabTimeReverse_slabMk, iccTimeReverse_right _ _ _ hT.le,
     euclideanCauchySolutionBUC_apply_slabMk_zero]
 
-/-- **Uniform attainment of the terminal datum.** As `t → T⁻`, the terminal-value solution
-converges to the terminal datum uniformly on `ℝⁿ`: `sup_x |u(x, t) - g(x)| → 0`. -/
+/-- *Uniform attainment of the terminal datum.* As $`t \to T^-`, the terminal-value solution
+converges to the terminal datum uniformly on $`\mathbb{R}^n`: $`\sup_x |u(x, t) - g(x)| \to 0`. -/
 theorem tendstoUniformly_euclideanTerminalSolutionBUC
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) :

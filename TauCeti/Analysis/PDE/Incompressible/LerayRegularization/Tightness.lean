@@ -22,54 +22,62 @@ import TauCeti.MeasureTheory.Function.Lp.HilbertSchmidt
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.HilbertSchmidt
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial tightness of Leray's regularized solutions
 
-Let `E` be a real inner product space of dimension `d ∈ {2, 3, 4}` with Lebesgue measure. Leray
-constructs weak solutions of the Navier–Stokes equations on the whole space as limits of solutions
-`uᵢ` of the regularized equations
+Let $`E` be a real inner product space of dimension $`d \in \{2, 3, 4\}` with Lebesgue measure.
+Leray constructs weak solutions of the Navier–Stokes equations on the whole space as limits of
+solutions $`u_i` of the regularized equations
 
-`∂ₜu + ℙ ((ρᵢ ⋆ u) · ∇) u = ν Δu + ℙf`, `div u = 0`, `u(a) = u₀`,
+$`\partial_t u + \mathbb{P}((\rho_i \star u) \cdot \nabla) u = \nu \Delta u + \mathbb{P} f`,
+$`\operatorname{div}(u) = 0`, $`u(a) = u_0`,
 
-for mollifiers `ρᵢ` (`TauCeti.IsLerayRegularizedSolution`). The Aubin–Lions theorem gives strong
-convergence only on bounded sets, because the embedding of `H¹` in `L²` is not compact on the whole
-space. This file supplies the missing ingredient: the regularized solutions do not lose mass to
-spatial infinity, uniformly in the kernel. For every `ε > 0` and every large enough radius `R`,
+for mollifiers $`\rho_i` ({name}`TauCeti.IsLerayRegularizedSolution`). The Aubin–Lions theorem gives
+strong convergence only on bounded sets, because the embedding of $`H^1` in $`L^2` is not compact on
+the whole space. This file supplies the missing ingredient: the regularized solutions do not lose
+mass to spatial infinity, uniformly in the kernel. For every $`\varepsilon > 0` and every large
+enough radius $`R`,
 
-`∫_{‖x‖ ≥ R} ‖uᵢ(t, x)‖² ≤ ε` for every `t ∈ [a, b]`,
+$`\int_{\|x\| \ge R} \|u_i(t, x)\|^2 \le \varepsilon` for every $`t \in [a, b]`,
 
-for every kernel `ρᵢ ∈ L¹ ∩ L²` with `‖ρᵢ‖₁ ≤ 1`
-(`TauCeti.eventually_forall_integral_compl_ball_le`).
+for every kernel $`\rho_i \in L^1 \cap L^2` with $`\|\rho_i\|_1 \le 1`
+({forward}`TauCeti.eventually_forall_integral_compl_ball_le`).
 
 ## The argument
 
-Test the equations with `ℙ(ψu)`, for a *tail weight* `ψ` (`TauCeti.IsTailWeight`): a smooth
-function with values in `[0, 1]` whose derivative is bounded by `L`. The map `v ↦ ℙ(ψv)` is a
-bounded operator on `H¹_σ(E)` (`TauCeti.IsTailWeight.cutoffL`), symmetric for the `L²` pairing, so
-the product rule in the Gelfand triple `H¹_σ ⊆ L²_σ ⊆ (H¹_σ)*` gives the localized energy identity
-(`TauCeti.IsLerayRegularizedSolution.inner_smulL_sub_inner_smulL_eq`)
+Test the equations with $`\mathbb{P}(\psi u)`, for a _tail weight_ $`\psi`
+({name}`TauCeti.IsTailWeight`): a smooth function with values in $`[0, 1]` whose derivative is
+bounded by $`L`. The map $`v \mapsto \mathbb{P}(\psi v)` is a bounded operator on $`H^1_{\sigma}(E)`
+({forward}`TauCeti.IsTailWeight.cutoffL`), symmetric for the $`L^2` pairing, so the product rule in
+the Gelfand triple $`H^1_{\sigma} \subseteq L^2_{\sigma} \subseteq (H^1_{\sigma})^*` gives the
+localized energy identity
+({forward}`TauCeti.IsLerayRegularizedSolution.inner_smulL_sub_inner_smulL_eq`)
 
-`∫ ψ ‖u(t)‖² - ∫ ψ ‖u(s)‖² = 2 ∫ₛᵗ (⟪ℙf, ψu⟫ - ⟪ℙ ((ρ ⋆ u) · ∇) u, ℙ(ψu)⟫ - ν ⟪∇u, ∇ℙ(ψu)⟫)`.
+$`\int \psi \|u(t)\|^2 - \int \psi \|u(s)\|^2 = 2 \int_s^t \left(\langle \mathbb{P} f, \psi u\rangle - \langle \mathbb{P}((\rho \star u) \cdot \nabla) u, \mathbb{P}(\psi u)\rangle - \nu \langle \nabla u, \nabla \mathbb{P}(\psi u)\rangle\right)`.
 
-The pressure does not appear. The correction `q = ψu - ℙ(ψu)` is curl free, so `‖∇q‖₂` is the
-`L²` norm of `div (ψu) = ∇ψ · u`, at most `L ‖u‖₂`. This bounds the viscous and convective terms
-from below by `-L` times quantities controlled by the energy, through Ladyzhenskaya's inequality
-(`TauCeti.IsTailWeight.neg_mul_gradientForm_sub_lerayConvectiveL_cutoffL_le`). An integral
-inequality of Ou-Iang type then gives (`TauCeti.IsLerayRegularizedSolution.inner_smulL_le`)
+The pressure does not appear. The correction $`q = \psi u - \mathbb{P}(\psi u)` is curl free, so
+$`\|\nabla q\|_2` is the $`L^2` norm of $`\operatorname{div}(\psi u) = \nabla\psi \cdot u`, at most
+$`L \|u\|_2`. This bounds the viscous and convective terms from below by $`-L` times quantities
+controlled by the energy, through Ladyzhenskaya's inequality
+({forward}`TauCeti.IsTailWeight.neg_mul_gradientForm_sub_lerayConvectiveL_cutoffL_le`). An integral
+inequality of Ou-Iang type then gives ({forward}`TauCeti.IsLerayRegularizedSolution.inner_smulL_le`)
 
-`(∫ ψ ‖u(t)‖²)^{1/2} ≤ (∫ ψ ‖u₀‖² + 2LK)^{1/2} + ∫ₐᵇ (∫ ψ ‖ℙf‖²)^{1/2}`,
+$`\left(\int \psi \|u(t)\|^2\right)^{1/2} \le \left(\int \psi \|u_0\|^2 + 2LK\right)^{1/2} + \int_a^b \left(\int \psi \|\mathbb{P} f\|^2\right)^{1/2}`,
 
-where `K` depends only on `ν`, `‖u₀‖₂`, `∫ₐᵇ ‖f‖₂`, `b - a`, `d` and `‖ρ‖₁`. For the tail weights
-`ψ_R` of `TauCeti.exists_forall_isTailWeight`, which vanish on `B(0, R)` and equal `1` outside
-`closedBall 0 (2R)`, `L` is a multiple of `1 / R`, and the right side tends to zero as `R → ∞`
-by dominated convergence.
-The bound keeps the spatial tails of both `u₀` and `ℙf`: a bound through the total size of `f`
-could not control the tail of `f`.
+where $`K` depends only on $`\nu`, $`\|u_0\|_2`, $`\int_a^b \|f\|_2`, $`b - a`, $`d` and
+$`\|\rho\|_1`. For the tail weights $`\psi_R` of {name}`TauCeti.exists_forall_isTailWeight`, which
+vanish on $`B(0, R)` and equal $`1` outside $`\operatorname{closedBall}(0, 2R)`, $`L` is a multiple
+of $`1 / R`, and the right side tends to zero as $`R \to \infty` by dominated convergence. The bound
+keeps the spatial tails of both $`u_0` and $`\mathbb{P} f`: a bound through the total size of $`f`
+could not control the tail of $`f`.
 
 ## References
 
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. **63**
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. *63*
   (1934), 193–248.
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
@@ -93,18 +101,20 @@ namespace IsTailWeight
 variable {ψ : E → ℝ} {L : ℝ} (hψ : IsTailWeight ψ L) (μ : Measure E)
 include hψ
 
-/-! ### The localizing operator on `H¹_σ` -/
+/-! ### The localizing operator on $`H^1_{\sigma}` -/
 
 variable [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure]
 
-/-- The weak derivative `ψ ∇v + ∇ψ ⊗ v` of the weighted field `ψ v`, for `v ∈ H¹_σ(E)`, as a
-bounded operator into `L²(μ; E →L[ℝ] E)`. -/
+/-- The weak derivative $`\psi \nabla v + \nabla\psi \otimes v` of the weighted field $`\psi v`, for
+$`v \in H^1_{\sigma}(E)`, as a bounded operator into the space $`L^2(\mu)` of continuous
+$`\mathbb{R}`-linear maps from $`E` to $`E`. -/
 def weakFDerivSmulL : SolenoidalW1p E 2 μ →L[ℝ] Lp (E →L[ℝ] E) 2 μ :=
   (hψ.smulL μ (E →L[ℝ] E)).comp (weakFDerivL E 2 μ) +
     ((smulRightL ℝ ℝ ℝ E E).holderL μ ∞ 2 2 ((hψ.memLp_top_fderiv μ).toLp (fderiv ℝ ψ))).comp
       ((solenoidalLp E 2 μ).toSubmodule.subtypeL.comp (toLpL E 2 μ))
 
-/-- `TauCeti.IsTailWeight.weakFDerivSmulL` is `ψ ∇v + ∇ψ ⊗ v` almost everywhere. -/
+/-- {name}`TauCeti.IsTailWeight.weakFDerivSmulL` is $`\psi \nabla v + \nabla\psi \otimes v` almost
+everywhere. -/
 theorem coeFn_weakFDerivSmulL (v : SolenoidalW1p E 2 μ) :
     hψ.weakFDerivSmulL μ v =ᵐ[μ] fun x ↦
       ψ x • weakFDerivL E 2 μ v x + (fderiv ℝ ψ x).smulRight ((toLpL E 2 μ v : Lp E 2 μ) x) := by
@@ -118,14 +128,16 @@ theorem coeFn_weakFDerivSmulL (v : SolenoidalW1p E 2 μ) :
     Submodule.subtypeL_apply] at h₁ ⊢
   rw [h₁, Pi.add_apply, h₂, h₃, h₄, smulRightL_apply_apply]
 
-/-- **The Leibniz rule for the weighted field:** `ψ v` has weak derivative `ψ ∇v + ∇ψ ⊗ v`. -/
+/-- *The Leibniz rule for the weighted field:* {lean}`ψ v` has weak derivative
+$`\psi \nabla v + \nabla\psi \otimes v`. -/
 theorem hasWeakFDerivOn_smulL (v : SolenoidalW1p E 2 μ) :
     HasWeakFDerivOn μ ⊤ (hψ.smulL μ E (toLpL E 2 μ v)) (hψ.weakFDerivSmulL μ v) :=
   ((hasWeakFDerivOn v).contDiff_smul hψ.contDiff |>.congr_ae
     (ae_restrict_of_ae (hψ.coeFn_smulL μ _).symm)).congr_ae_deriv
     (ae_restrict_of_ae (hψ.coeFn_weakFDerivSmulL μ v).symm)
 
-/-- The Leray projection of the weighted field `ψ v` is the field of an element of `H¹_σ(E)`. -/
+/-- The Leray projection of the weighted field $`\psi v` is the field of an element of
+$`H^1_{\sigma}(E)`. -/
 private theorem range_lerayProjection_comp_smulL_le :
     ((lerayProjection μ).comp ((hψ.smulL μ E).comp
         ((solenoidalLp E 2 μ).toSubmodule.subtypeL.comp (toLpL E 2 μ)))).range ≤
@@ -136,15 +148,16 @@ private theorem range_lerayProjection_comp_smulL_le :
     Submodule.subtypeL_apply]
   rw [coe_toLpL_apply, topBaseL_subtypeₗᵢ_lerayProjectionL, WeakDerivStep.topBaseL_mkTop]
 
-/-- **The localizing operator** `v ↦ ℙ (ψ v)` on `H¹_σ(E)`, for a tail weight `ψ`. The weighted
-field `ψ v` is not solenoidal, so it cannot test the regularized equations; its Leray projection
-can. Boundedness follows from the closed graph theorem
-(`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
+/-- *The localizing operator* $`v \mapsto \mathbb{P}(\psi v)` on $`H^1_{\sigma}(E)`, for a tail
+weight {lean}`ψ`. The weighted field $`\psi v` is not solenoidal, so it cannot test the regularized
+equations; its Leray projection can. Boundedness follows from the closed graph theorem
+({name}`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
 def cutoffL : SolenoidalW1p E 2 μ →L[ℝ] SolenoidalW1p E 2 μ :=
   (exists_comp_eq_of_range_le_range _ _ (Subtype.val_injective.comp toLpL_injective)
     (hψ.range_lerayProjection_comp_smulL_le μ)).choose
 
-/-- The field of `TauCeti.IsTailWeight.cutoffL ψ v` is `ℙ (ψ v)`. -/
+/-- The field of {name}`TauCeti.IsTailWeight.cutoffL` applied to {lean}`ψ` and {lean}`v` is
+$`\mathbb{P}(\psi v)`. -/
 theorem coe_toLpL_cutoffL (v : SolenoidalW1p E 2 μ) :
     (toLpL E 2 μ (hψ.cutoffL μ v) : Lp E 2 μ) =
       lerayProjection μ (hψ.smulL μ E (toLpL E 2 μ v)) :=
@@ -152,7 +165,8 @@ theorem coe_toLpL_cutoffL (v : SolenoidalW1p E 2 μ) :
     (Subtype.val_injective.comp toLpL_injective)
     (hψ.range_lerayProjection_comp_smulL_le μ)).choose_spec v
 
-/-- `ℙ (ψ v)` is the Leray projection, on `H¹`, of the element `ψ v` of `H¹(E; E)`. -/
+/-- $`\mathbb{P}(\psi v)` is the Leray projection, on $`H^1`, of the element $`\psi v` of
+$`H^1(E; E)`. -/
 theorem cutoffL_eq (v : SolenoidalW1p E 2 μ) :
     hψ.cutoffL μ v =
       lerayProjectionL μ (WeakDerivStep.mkTop _ _ (hψ.hasWeakFDerivOn_smulL μ v)) := by
@@ -160,15 +174,17 @@ theorem cutoffL_eq (v : SolenoidalW1p E 2 μ) :
   rw [coe_toLpL_cutoffL, coe_toLpL_apply (lerayProjectionL μ _),
     topBaseL_subtypeₗᵢ_lerayProjectionL, WeakDerivStep.topBaseL_mkTop]
 
-/-- Pairing with a solenoidal field drops the Leray projection: `⟪v, ℙ (ψ w)⟫ = ⟪v, ψ w⟫`. -/
+/-- Pairing with a solenoidal field drops the Leray projection:
+$`\langle v, \mathbb{P}(\psi w)\rangle = \langle v, \psi w\rangle`. -/
 theorem inner_toLpL_cutoffL (v w : SolenoidalW1p E 2 μ) :
     ⟪(toLpL E 2 μ v : Lp E 2 μ), toLpL E 2 μ (hψ.cutoffL μ w)⟫_ℝ =
       ⟪(toLpL E 2 μ v : Lp E 2 μ), hψ.smulL μ E (toLpL E 2 μ w)⟫_ℝ := by
   rw [coe_toLpL_cutoffL, ← inner_lerayProjection_left_eq_right,
     lerayProjection_eq_self_iff.2 (toLpL E 2 μ v).property]
 
-/-- **The localizing operator is symmetric** in the Gelfand triple
-`H¹_σ(E) ↪ L²_σ(E) ↪ (H¹_σ(E))*`: `⟪ℙ (ψ v), w⟫ = ⟪v, ℙ (ψ w)⟫`. -/
+/-- *The localizing operator is symmetric* in the Gelfand triple
+$`H^1_{\sigma}(E) \hookrightarrow L^2_{\sigma}(E) \hookrightarrow (H^1_{\sigma}(E))^*`:
+$`\langle \mathbb{P}(\psi v), w\rangle = \langle v, \mathbb{P}(\psi w)\rangle`. -/
 theorem gelfandDual_toLpL_cutoffL (v : SolenoidalW1p E 2 μ) :
     (toLpL E 2 μ).gelfandDual (toLpL E 2 μ (hψ.cutoffL μ v)) =
       ((toLpL E 2 μ).gelfandDual (toLpL E 2 μ v)).comp (hψ.cutoffL μ) := by
@@ -180,25 +196,25 @@ theorem gelfandDual_toLpL_cutoffL (v : SolenoidalW1p E 2 μ) :
 
 /-! ### The curl-free correction -/
 
-/-- The gradient part `ψ v - ℙ (ψ v)` of the weighted field. -/
+/-- The gradient part $`\psi v - \mathbb{P}(\psi v)` of the weighted field. -/
 def correction (v : SolenoidalW1p E 2 μ) : Lp E 2 μ :=
   hψ.smulL μ E (toLpL E 2 μ v) - toLpL E 2 μ (hψ.cutoffL μ v)
 
-/-- The weak derivative of `TauCeti.IsTailWeight.correction`. -/
+/-- The weak derivative of {name}`TauCeti.IsTailWeight.correction`. -/
 def correctionDeriv (v : SolenoidalW1p E 2 μ) : Lp (E →L[ℝ] E) 2 μ :=
   hψ.weakFDerivSmulL μ v - weakFDerivL E 2 μ (hψ.cutoffL μ v)
 
-/-- The correction is `ψ v - ℙ (ψ v)`. -/
+/-- The correction is $`\psi v - \mathbb{P}(\psi v)`. -/
 theorem correction_def (v : SolenoidalW1p E 2 μ) :
     hψ.correction μ v = hψ.smulL μ E (toLpL E 2 μ v) - toLpL E 2 μ (hψ.cutoffL μ v) := by
   rw [correction]
 
-/-- The derivative of the correction is `∇(ψ v) - ∇ℙ (ψ v)`. -/
+/-- The derivative of the correction is $`\nabla(\psi v) - \nabla\mathbb{P}(\psi v)`. -/
 theorem correctionDeriv_def (v : SolenoidalW1p E 2 μ) :
     hψ.correctionDeriv μ v = hψ.weakFDerivSmulL μ v - weakFDerivL E 2 μ (hψ.cutoffL μ v) := by
   rw [correctionDeriv]
 
-/-- The correction has the weak derivative `TauCeti.IsTailWeight.correctionDeriv`. -/
+/-- The correction has the weak derivative {name}`TauCeti.IsTailWeight.correctionDeriv`. -/
 theorem hasWeakFDerivOn_correction (v : SolenoidalW1p E 2 μ) :
     HasWeakFDerivOn μ ⊤ (hψ.correction μ v) (hψ.correctionDeriv μ v) :=
   ((hψ.hasWeakFDerivOn_smulL μ v).sub (hasWeakFDerivOn (hψ.cutoffL μ v))).congr_ae
@@ -223,8 +239,8 @@ theorem ae_adjoint_correctionDeriv (v : SolenoidalW1p E 2 μ) :
   simp only [flip_apply, comp_apply] at this
   exact this.trans (real_inner_comm _ _)
 
-/-- The trace of the derivative of the correction is `∇ψ · v`: the divergence of `ψ v`, since
-`v` and `ℙ (ψ v)` are solenoidal. -/
+/-- The trace of the derivative of the correction is $`\nabla\psi \cdot v`: the divergence of
+$`\psi v`, since {lean}`v` and $`\mathbb{P}(\psi v)` are solenoidal. -/
 theorem ae_trace_correctionDeriv (v : SolenoidalW1p E 2 μ) :
     ∀ᵐ x ∂μ, LinearMap.trace ℝ E (hψ.correctionDeriv μ v x).toLinearMap =
       fderiv ℝ ψ x ((toLpL E 2 μ v : Lp E 2 μ) x) := by
@@ -237,8 +253,9 @@ theorem ae_trace_correctionDeriv (v : SolenoidalW1p E 2 μ) :
   rw [correctionDeriv_def, h₃, Pi.sub_apply, h₄]
   simp [h₁, h₂, LinearMap.trace_smulRight, -weakFDerivL_apply]
 
-/-- **The derivative of the correction is small:** `∫ ‖∇(ψ v - ℙ (ψ v))‖_HS² ≤ L² ‖v‖₂²`, because
-the correction is curl free, so its gradient energy is that of its divergence `∇ψ · v`. -/
+/-- *The derivative of the correction is small:*
+$`\int \|\nabla(\psi v - \mathbb{P}(\psi v))\|_{\mathrm{HS}}^2 \le L^2 \|v\|_2^2`, because the
+correction is curl free, so its gradient energy is that of its divergence $`\nabla\psi \cdot v`. -/
 theorem integral_sq_hilbertSchmidtNorm_correctionDeriv_le (v : SolenoidalW1p E 2 μ) :
     ∫ x, (hψ.correctionDeriv μ v x).hilbertSchmidtNorm ^ 2 ∂μ ≤
       L ^ 2 * ‖(toLpL E 2 μ v : Lp E 2 μ)‖ ^ 2 := by
@@ -259,8 +276,8 @@ theorem integral_sq_hilbertSchmidtNorm_correctionDeriv_le (v : SolenoidalW1p E 2
   · exact (le_abs_self _).trans ((Real.norm_eq_abs _).symm.le.trans ((le_opNorm _ _).trans
       (mul_le_mul_of_nonneg_right (hψ.norm_fderiv_le x) (norm_nonneg _))))
 
-/-- **The derivative of the correction is small in `L²`:** `‖∇(ψ v - ℙ (ψ v))‖₂ ≤ L ‖v‖₂`, with
-pointwise operator norms. -/
+/-- *The derivative of the correction is small in $`L^2`:*
+$`\|\nabla(\psi v - \mathbb{P}(\psi v))\|_2 \le L \|v\|_2`, with pointwise operator norms. -/
 theorem norm_correctionDeriv_le (v : SolenoidalW1p E 2 μ) :
     ‖hψ.correctionDeriv μ v‖ ≤ L * ‖(toLpL E 2 μ v : Lp E 2 μ)‖ := by
   have hL : 0 ≤ L := hψ.bound_nonneg
@@ -276,8 +293,10 @@ theorem norm_correctionDeriv_le (v : SolenoidalW1p E 2 μ) :
 
 /-! ### The three terms of the localized equation -/
 
-/-- `ℙ` commutes with derivatives, so testing the gradient form against `ℙ (ψ w)` is testing it
-against `ψ w`: `∫ ⟪∇v, ∇ℙ (ψ w)⟫ = ∫ ⟪∇v, ∇(ψ w)⟫` for `v ∈ H¹_σ(E)`. -/
+/-- $`\mathbb{P}` commutes with derivatives, so testing the gradient form against
+$`\mathbb{P}(\psi w)` is testing it against $`\psi w`:
+$`\int \langle \nabla v, \nabla\mathbb{P}(\psi w)\rangle = \int \langle \nabla v, \nabla(\psi w)\rangle`
+for $`v \in H^1_{\sigma}(E)`. -/
 theorem gradientForm_cutoffL (v w : SolenoidalW1p E 2 μ) :
     gradientForm μ v (hψ.cutoffL μ w) =
       ∫ x, (weakFDerivL E 2 μ v x).hilbertSchmidtInner (hψ.weakFDerivSmulL μ w x) ∂μ := by
@@ -292,8 +311,10 @@ theorem gradientForm_cutoffL (v w : SolenoidalW1p E 2 μ) :
   rw [lerayProjectionL_subtypeₗᵢ, ← weakFDerivL_apply] at h₂
   rw [h₁, ← inner_lerayProjection_left_eq_right, ← h₂]
 
-/-- **The viscous term of the localized equation:** `-∫ ⟪∇v, ∇ℙ (ψ v)⟫ ≤ L ‖v‖₂ ‖∇v‖₂`. The part
-`∫ ψ ‖∇v‖²` has the good sign, and the rest is `∫ ⟪∇v ∇ψ, v⟫`. -/
+/-- *The viscous term of the localized equation:*
+$`-\int \langle \nabla v, \nabla\mathbb{P}(\psi v)\rangle \le L \|v\|_2 \|\nabla v\|_2`. The part
+$`\int \psi \|\nabla v\|^2` has the good sign, and the rest is
+$`\int \langle \nabla v\, \nabla\psi, v\rangle`. -/
 theorem neg_gradientForm_cutoffL_le (v : SolenoidalW1p E 2 μ) :
     -gradientForm μ v (hψ.cutoffL μ v) ≤
       L * ‖(toLpL E 2 μ v : Lp E 2 μ)‖ * ‖weakFDerivL E 2 μ v‖ := by
@@ -335,8 +356,9 @@ theorem neg_gradientForm_cutoffL_le (v : SolenoidalW1p E 2 μ) :
   linarith [show ‖(toLpL E 2 μ v : Lp E 2 μ)‖ * (‖weakFDerivL E 2 μ v‖ * L) =
     L * ‖(toLpL E 2 μ v : Lp E 2 μ)‖ * ‖weakFDerivL E 2 μ v‖ by ring]
 
-/-- **The force term of the localized equation:** `⟪f, ℙ (ψ v)⟫ = ⟪ℙf, ψ v⟫`, which is at most
-`√⟪ℙf, ψ ℙf⟫ √⟪v, ψ v⟫`. -/
+/-- *The force term of the localized equation:*
+$`\langle f, \mathbb{P}(\psi v)\rangle = \langle \mathbb{P} f, \psi v\rangle`, which is at most
+$`\sqrt{\langle \mathbb{P} f, \psi \mathbb{P} f\rangle} \sqrt{\langle v, \psi v\rangle}`. -/
 theorem gelfandDual_solenoidalProjection_cutoffL_le (f : Lp E 2 μ) (v : SolenoidalW1p E 2 μ) :
     (toLpL E 2 μ).gelfandDual (solenoidalProjection μ f) (hψ.cutoffL μ v) ≤
       √⟪lerayProjection μ f, hψ.smulL μ E (lerayProjection μ f)⟫_ℝ *
@@ -345,8 +367,9 @@ theorem gelfandDual_solenoidalProjection_cutoffL_le (f : Lp E 2 μ) (v : Solenoi
     ← inner_lerayProjection_left_eq_right]
   exact hψ.inner_smulL_le μ _ _
 
-/-- **The convective form along `ψ v`.** For a solenoidal field `b ∈ L^∞`, the antisymmetry of the
-convective form gives `∫ ⟪v, ∇(ψ v) b⟫ = ½ ∫ (∇ψ · b) ‖v‖²`. -/
+/-- *The convective form along $`\psi v`.* For a solenoidal field $`b \in L^{\infty}`, the
+antisymmetry of the convective form gives
+$`\int \langle v, \nabla(\psi v)\, b\rangle = \frac{1}{2} \int (\nabla\psi \cdot b) \|v\|^2`. -/
 private theorem integral_inner_gradL_apply_eq (v : SolenoidalW1p E 2 μ) {b : Lp E ∞ μ}
     (hb : IsSolenoidalOn μ ⊤ b) :
     ∫ x, ⟪(toLpL E 2 μ v : Lp E 2 μ) x, hψ.weakFDerivSmulL μ v x (b x)⟫_ℝ ∂μ =
@@ -373,8 +396,8 @@ private theorem integral_inner_gradL_apply_eq (v : SolenoidalW1p E 2 μ) {b : Lp
   linarith
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- **Hölder's inequality for the transport of energy by `∇ψ`:**
-`∫ (∇ψ · b) ‖u‖² ≤ L ‖u‖₄ ‖u‖₂ ‖b‖₄`. -/
+/-- *Hölder's inequality for the transport of energy by $`\nabla\psi`:*
+$`\int (\nabla\psi \cdot b) \|u\|^2 \le L \|u\|_4 \|u\|_2 \|b\|_4`. -/
 private theorem integral_fderiv_apply_mul_norm_sq_le {u : Lp E 2 μ} (hu : MemLp u 4 μ)
     {b : E → E} (hb : MemLp b 4 μ) :
     ∫ x, fderiv ℝ ψ x (b x) * ‖u x‖ ^ 2 ∂μ ≤
@@ -395,11 +418,13 @@ private theorem integral_fderiv_apply_mul_norm_sq_le {u : Lp E 2 μ} (hu : MemLp
   · rw [integral_const_mul]
     exact mul_le_mul_of_nonneg_left hH hL
 
-/-- **The convective term of the localized equation.** For `ρ ∈ L¹` and `v ∈ H¹_σ(E) ∩ L⁴`, the
-regularized convective term tested against `ℙ (ψ v)` is at least
-`-2 L ‖v‖₂ ‖v‖₄ ‖ρ ⋆ v‖₄`: its part `∫ ⟪v, ((ρ ⋆ v) · ∇)(ψ v)⟫` is `½ ∫ (∇ψ · (ρ ⋆ v)) ‖v‖²`
-by the antisymmetry of the convective form, and its part along the correction
-`ψ v - ℙ (ψ v)` is small because the derivative of the correction is. -/
+/-- *The convective term of the localized equation.* For $`\rho \in L^1` and
+$`v \in H^1_{\sigma}(E) \cap L^4`, the regularized convective term tested against
+$`\mathbb{P}(\psi v)` is at least $`-2 L \|v\|_2 \|v\|_4 \|\rho \star v\|_4`: its part
+$`\int \langle v, ((\rho \star v) \cdot \nabla)(\psi v)\rangle` is
+$`\frac{1}{2} \int (\nabla\psi \cdot (\rho \star v)) \|v\|^2` by the antisymmetry of the convective
+form, and its part along the correction $`\psi v - \mathbb{P}(\psi v)` is small because the
+derivative of the correction is. -/
 theorem neg_lerayConvectiveL_cutoffL_le (ρ : Lp ℝ 2 μ) (hρ : MemLp (ρ : E → ℝ) 1 μ)
     (v : SolenoidalW1p E 2 μ) (hv : MemLp (toLpL E 2 μ v : Lp E 2 μ) 4 μ) :
     -lerayConvectiveL ρ (toLpL E 2 μ v) (toLpL E 2 μ v) (hψ.cutoffL μ v) ≤
@@ -450,29 +475,32 @@ theorem neg_lerayConvectiveL_cutoffL_le (ρ : Lp ℝ 2 μ) (hρ : MemLp (ρ : E 
   have hpos : 0 ≤ L * ‖u‖ * ((eLpNorm u 4 μ).toReal * (eLpNorm b 4 μ).toReal) := by positivity
   linarith
 
-/-! ### The localizing operator on `L²_σ` -/
+/-! ### The localizing operator on $`L^2_{\sigma}` -/
 
-/-- The localizing operator `y ↦ ℙ (ψ y)` on `L²_σ(E)`. On `H¹_σ(E)` it is
-`TauCeti.IsTailWeight.cutoffL` (`TauCeti.IsTailWeight.toLpL_cutoffL`). -/
+/-- The localizing operator $`y \mapsto \mathbb{P}(\psi y)` on $`L^2_{\sigma}(E)`. On
+$`H^1_{\sigma}(E)` it is {name}`TauCeti.IsTailWeight.cutoffL`
+({forward}`TauCeti.IsTailWeight.toLpL_cutoffL`). -/
 def solenoidalCutoffL :
     (solenoidalLp E 2 μ).toSubmodule →L[ℝ] (solenoidalLp E 2 μ).toSubmodule :=
   (solenoidalProjection μ).comp ((hψ.smulL μ E).comp (solenoidalLp E 2 μ).toSubmodule.subtypeL)
 
-/-- The field of `TauCeti.IsTailWeight.solenoidalCutoffL ψ y` is `ℙ (ψ y)`. -/
+/-- The field of {name}`TauCeti.IsTailWeight.solenoidalCutoffL` applied to {lean}`ψ` and {lean}`y`
+is $`\mathbb{P}(\psi y)`. -/
 @[simp]
 theorem coe_solenoidalCutoffL (y : (solenoidalLp E 2 μ).toSubmodule) :
     (hψ.solenoidalCutoffL μ y : Lp E 2 μ) = lerayProjection μ (hψ.smulL μ E y) := by
   rw [solenoidalCutoffL, comp_apply, comp_apply, coe_solenoidalProjection,
     Submodule.subtypeL_apply]
 
-/-- The localizing operator on `H¹_σ(E)` is the restriction of the one on `L²_σ(E)`. -/
+/-- The localizing operator on $`H^1_{\sigma}(E)` is the restriction of the one on
+$`L^2_{\sigma}(E)`. -/
 @[simp]
 theorem toLpL_cutoffL (v : SolenoidalW1p E 2 μ) :
     toLpL E 2 μ (hψ.cutoffL μ v) = hψ.solenoidalCutoffL μ (toLpL E 2 μ v) :=
   Subtype.ext (by rw [coe_toLpL_cutoffL, coe_solenoidalCutoffL])
 
 /-- Tested against itself, the localizing operator gives the weighted energy:
-`⟪y, ℙ (ψ y)⟫ = ∫ ψ ‖y‖²` for solenoidal `y`. -/
+$`\langle y, \mathbb{P}(\psi y)\rangle = \int \psi \|y\|^2` for solenoidal {lean}`y`. -/
 theorem inner_solenoidalCutoffL_self (y : (solenoidalLp E 2 μ).toSubmodule) :
     ⟪y, hψ.solenoidalCutoffL μ y⟫_ℝ = ⟪(y : Lp E 2 μ), hψ.smulL μ E y⟫_ℝ := by
   rw [Submodule.coe_inner, coe_solenoidalCutoffL, ← inner_lerayProjection_left_eq_right,
@@ -488,10 +516,11 @@ variable {μ : Measure E} [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] {ψ : 
   {L ν a b : ℝ} {ρ : Lp ℝ 2 μ} {f : ℝ → Lp E 2 μ} {u : ℝ → SolenoidalW1p E 2 μ}
   {w : ℝ → (solenoidalLp E 2 μ).toSubmodule}
 
-/-- **The localized energy identity.** Let `ψ` be a tail weight, let `f ∈ L²(a, b; L²)`, and let
-`w` be the continuous representative of a weak solution `u` of Leray's regularized equations.
-Testing the equations with `ℙ (ψ u)` gives, for `s, t ∈ [a, b]`,
-`∫ ψ ‖w t‖² - ∫ ψ ‖w s‖² = 2 ∫ₛᵗ (⟪f, ℙ (ψ u)⟫ - ⟪ℙ ((ρ ⋆ u) · ∇) u, ℙ (ψ u)⟫ - ν ⟪∇u, ∇ℙ (ψ u)⟫)`.
+/-- *The localized energy identity.* Let {lean}`ψ` be a tail weight, let $`f \in L^2(a, b; L^2)`,
+and let {lean}`w` be the continuous representative of a weak solution {lean}`u` of Leray's
+regularized equations. Testing the equations with $`\mathbb{P}(\psi u)` gives, for
+$`s, t \in [a, b]`,
+$`\int \psi \|w(t)\|^2 - \int \psi \|w(s)\|^2 = 2 \int_s^t \left(\langle f, \mathbb{P}(\psi u)\rangle - \langle \mathbb{P}((\rho \star u) \cdot \nabla) u, \mathbb{P}(\psi u)\rangle - \nu \langle \nabla u, \nabla\mathbb{P}(\psi u)\rangle\right)`.
 -/
 theorem inner_smulL_sub_inner_smulL_eq (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hψ : IsTailWeight ψ L) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
@@ -528,9 +557,9 @@ end IsLerayRegularizedSolution
 
 /-! ### The localized energy bound -/
 
-/-- The time constant of the energy bound is nonnegative: `0 ≤ b - a + (2ν)⁻¹`. The other
-constant, `‖w a‖ + ∫ₐᵇ ‖f‖`, is nonnegative by
-`TauCeti.IsLerayRegularizedSolution.norm_add_integral_nonneg`. -/
+/-- The time constant of the energy bound is nonnegative: $`0 \le b - a + (2\nu)^{-1}`. The other
+constant, $`\|w(a)\| + \int_a^b \|f\|`, is nonnegative by
+{name}`TauCeti.IsLerayRegularizedSolution.norm_add_integral_nonneg`. -/
 private theorem energyTimeConstant_nonneg {a b ν : ℝ} (hab : a ≤ b) (hν : 0 ≤ ν) :
     0 ≤ b - a + (2 * ν)⁻¹ :=
   add_nonneg (sub_nonneg.2 hab) (inv_nonneg.2 (mul_nonneg zero_le_two hν))
@@ -540,10 +569,12 @@ section Volume
 variable [FiniteDimensional ℝ E] (hd : finrank ℝ E ∈ Icc 2 4) {ψ : E → ℝ} {L : ℝ}
 include hd
 
-/-- **The localized dissipation and transport on `H¹_σ`**, in dimension `d ∈ {2, 3, 4}`. For
-`ν ≥ 0`, `ρ ∈ L¹ ∩ L²` and `v ∈ H¹_σ(E)`, the viscous and convective terms tested with
-`ℙ (ψ v)` contribute at most `L (ν + 2 ‖ρ‖₁ C² ‖v‖₂) ‖v‖²_{H¹}`, where `C` is the norm of the
-Ladyzhenskaya embedding `TauCeti.WeakDerivStep.toLpFourL` of `H¹` into `L⁴`. -/
+/-- *The localized dissipation and transport on $`H^1_{\sigma}`*, in dimension $`d \in \{2, 3, 4\}`.
+For $`\nu \ge 0`, $`\rho \in L^1 \cap L^2` and $`v \in H^1_{\sigma}(E)`, the viscous and convective
+terms tested with $`\mathbb{P}(\psi v)` contribute at most
+$`L (\nu + 2 \|\rho\|_1 C^2 \|v\|_2) \|v\|_{H^1}^2`, where $`C` is the norm of the Ladyzhenskaya
+embedding {name}`TauCeti.WeakDerivStep.toLpFourL` of $`H^1` into $`L^4`.
+-/
 theorem IsTailWeight.neg_mul_gradientForm_sub_lerayConvectiveL_cutoffL_le
     (hψ : IsTailWeight ψ L) {ν : ℝ} (hν : 0 ≤ ν) {ρ : Lp ℝ 2 (volume : Measure E)}
     (hρ : MemLp ρ 1 volume) (v : SolenoidalW1p E 2 volume) :
@@ -601,8 +632,8 @@ variable {ν a b : ℝ} {ρ : Lp ℝ 2 (volume : Measure E)} {f : ℝ → Lp E 2
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
 omit hd in
-/-- The force term `⟪ℙf, ℙ(ψu)⟫` and the rest of the localized equation, tested with `ℙ (ψ u)`,
-are integrable in time. -/
+/-- The force term $`\langle \mathbb{P} f, \mathbb{P}(\psi u)\rangle` and the rest of the localized
+equation, tested with $`\mathbb{P}(\psi u)`, are integrable in time. -/
 private theorem integrableOn_force_and_rest (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hψ : IsTailWeight ψ L) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -623,8 +654,8 @@ private theorem integrableOn_force_and_rest (h : IsLerayRegularizedSolution ν �
     smul_eq_mul]
   ring
 
-/-- Pointwise in time, the rest of the localized equation is at most `L κ ‖u‖²_{H¹}`, with
-`κ = ν + 2 ‖ρ‖₁ C² M`, where `M = ‖w a‖ + ∫ₐᵇ ‖f‖` bounds `‖u‖₂`. -/
+/-- Pointwise in time, the rest of the localized equation is at most $`L \kappa \|u\|_{H^1}^2`, with
+$`\kappa = \nu + 2 \|\rho\|_1 C^2 M`, where $`M = \|w(a)\| + \int_a^b \|f\|` bounds $`\|u\|_2`. -/
 private theorem ae_rest_le (h : IsLerayRegularizedSolution ν ρ f a b u) (hψ : IsTailWeight ψ L)
     (hν : 0 < ν) (hρ : MemLp ρ 1 volume) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -646,8 +677,8 @@ private theorem ae_rest_le (h : IsLerayRegularizedSolution ν ρ f a b u) (hψ :
   gcongr
 
 omit hd in
-/-- The energy bound in squared form: `∫ₐᵇ ‖u‖²_{H¹} ≤ M² (b - a + 1 / (2ν))`, with
-`M = ‖w a‖ + ∫ₐᵇ ‖f‖`. -/
+/-- The energy bound in squared form: $`\int_a^b \|u\|_{H^1}^2 \le M^2 (b - a + 1 / (2\nu))`, with
+$`M = \|w(a)\| + \int_a^b \|f\|`. -/
 private theorem integral_norm_sq_le (h : IsLerayRegularizedSolution ν ρ f a b u) (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) (hab : a ≤ b) :
@@ -664,8 +695,8 @@ private theorem integral_norm_sq_le (h : IsLerayRegularizedSolution ν ρ f a b 
     _ = (‖w a‖ + ∫ s in a..b, ‖f s‖) ^ 2 * (b - a + (2 * ν)⁻¹) := by
         rw [mul_pow, Real.sq_sqrt hc']
 
-/-- **The rest of the localized equation is bounded by the energy:** for `s ∈ [a, b]`, its
-integral over `(a, s)` is at most `L κ M² (b - a + 1 / (2ν))`. -/
+/-- *The rest of the localized equation is bounded by the energy:* for $`s \in [a, b]`, its
+integral over $`(a, s)` is at most $`L \kappa M^2 (b - a + 1 / (2\nu))`. -/
 private theorem intervalIntegral_rest_le (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hψ : IsTailWeight ψ L) (hν : 0 < ν) (hρ : MemLp ρ 1 volume)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
@@ -696,8 +727,9 @@ private theorem intervalIntegral_rest_le (h : IsLerayRegularizedSolution ν ρ f
   rw [integral_const_mul]
   exact mul_le_mul_of_nonneg_left (integral_norm_sq_le h hν hf hw hae hab) (mul_nonneg hL hκ)
 
-/-- **The localized energy inequality.** For `s ∈ [a, b]`,
-`∫ ψ ‖w s‖² ≤ ∫ ψ ‖w a‖² + 2 L κ M² (b - a + 1 / (2ν)) + 2 ∫ₐˢ ⟪ℙf, ℙ(ψu)⟫`. -/
+/-- *The localized energy inequality.* For $`s \in [a, b]`,
+$`\int \psi \|w(s)\|^2 \le \int \psi \|w(a)\|^2 + 2 L \kappa M^2 (b - a + 1 / (2\nu)) + 2 \int_a^s \langle \mathbb{P} f, \mathbb{P}(\psi u)\rangle`.
+-/
 private theorem inner_smulL_le_add_integral (h : IsLerayRegularizedSolution ν ρ f a b u)
     (hψ : IsTailWeight ψ L) (hν : 0 < ν) (hρ : MemLp ρ 1 volume)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
@@ -729,7 +761,8 @@ private theorem inner_smulL_le_add_integral (h : IsLerayRegularizedSolution ν �
   linarith
 
 omit hd in
-/-- The weighted norms `√(∫ ψ ‖ℙ f‖²)` of the force are integrable in time. -/
+/-- The weighted norms $`\sqrt{\int \psi \|\mathbb{P} f\|^2}` of the force are integrable in time.
+-/
 private theorem integrableOn_sqrt_inner_smulL (hψ : IsTailWeight ψ L)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) :
     IntegrableOn (fun r ↦ √⟪lerayProjection volume (f r),
@@ -745,7 +778,8 @@ private theorem integrableOn_sqrt_inner_smulL (hψ : IsTailWeight ψ L)
   exact norm_lerayProjection_apply_le _
 
 omit hd in
-/-- The force term is at most `√(∫ ψ ‖ℙ f‖²) √(∫ ψ ‖w‖²)`, at almost every time in `(a, t]`. -/
+/-- The force term is at most $`\sqrt{\int \psi \|\mathbb{P} f\|^2} \sqrt{\int \psi \|w\|^2}`, at
+almost every time in $`(a, t]`. -/
 private theorem ae_force_le (hψ : IsTailWeight ψ L)
     (hae : (fun t ↦ toLpL E 2 volume (u t)) =ᵐ[volume.restrict (Ioo a b)] w) {t : ℝ}
     (ht : t ≤ b) :
@@ -761,17 +795,17 @@ private theorem ae_force_le (hψ : IsTailWeight ψ L)
   have := hψ.gelfandDual_solenoidalProjection_cutoffL_le volume (f r) (u r)
   rwa [hr] at this
 
-/-- **The localized energy bound.** In dimension `d ∈ {2, 3, 4}`, let `ψ` be a tail weight with
-gradient bound `L`, let `ν > 0`, `ρ ∈ L¹ ∩ L²` and `f ∈ L²(a, b; L²)`, and let `w` be the continuous
-representative of a weak solution `u` of Leray's regularized equations. With
-`M = ‖w a‖ + ∫ₐᵇ ‖f‖` and `C` the norm of the Ladyzhenskaya embedding
-`TauCeti.WeakDerivStep.toLpFourL`, every `t ∈ [a, b]` satisfies
+/-- *The localized energy bound.* In dimension $`d \in \{2, 3, 4\}`, let {lean}`ψ` be a tail weight
+with gradient bound {lean}`L`, let $`\nu > 0`, $`\rho \in L^1 \cap L^2` and $`f \in L^2(a, b; L^2)`,
+and let {lean}`w` be the continuous representative of a weak solution {lean}`u` of Leray's
+regularized equations. With $`M = \|w(a)\| + \int_a^b \|f\|` and $`C` the norm of the Ladyzhenskaya
+embedding {name}`TauCeti.WeakDerivStep.toLpFourL`, every $`t \in [a, b]` satisfies
 
-`∫ ψ ‖w t‖² ≤ (√(∫ ψ ‖w a‖² + 2 L K) + ∫ₐᵇ √(∫ ψ ‖ℙ f‖²))²`,
-`K = (ν + 2 ‖ρ‖₁ C² M) M² (b - a + 1 / (2ν))`.
+$`\int \psi \|w(t)\|^2 \le \left(\sqrt{\int \psi \|w(a)\|^2 + 2 L K} + \int_a^b \sqrt{\int \psi \|\mathbb{P} f\|^2}\right)^2`,
+$`K = (\nu + 2 \|\rho\|_1 C^2 M) M^2 (b - a + 1 / (2\nu))`.
 
-The tail of `w t` is controlled by the tails of `w a` and of `ℙ f`, up to an error proportional to
-`L`; the bound depends on the kernel only through `‖ρ‖₁`. -/
+The tail of {lean}`w t` is controlled by the tails of {lean}`w a` and of $`\mathbb{P} f`, up to an
+error proportional to {lean}`L`; the bound depends on the kernel only through $`\|\rho\|_1`. -/
 theorem inner_smulL_le (h : IsLerayRegularizedSolution ν ρ f a b u) (hψ : IsTailWeight ψ L)
     (hν : 0 < ν) (hρ : MemLp ρ 1 volume) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -838,8 +872,8 @@ include hd
 
 omit hd in
 /-- The weighted tails of the force vanish at large scales, integrated in time:
-`∫ₐᵇ √(∫ ψ_R ‖ℙ f‖²) → 0` as `R → ∞`, for tail weights `ψ_R` that eventually vanish at every
-point. -/
+$`\int_a^b \sqrt{\int \psi_R \|\mathbb{P} f\|^2} \to 0` as $`R \to \infty`, for tail weights
+$`\psi_R` that eventually vanish at every point. -/
 private theorem tendsto_intervalIntegral_sqrt_integral_mul (hab : a ≤ b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {ψ : ℝ → E → ℝ} {L : ℝ → ℝ}
     (hψ : ∀ᶠ R in atTop, IsTailWeight (ψ R) (L R)) (h0 : ∀ x, ∀ᶠ R in atTop, ψ R x = 0) :
@@ -875,13 +909,14 @@ private theorem tendsto_intervalIntegral_sqrt_integral_mul (hab : a ≤ b)
     (fun r ↦ ‖f r‖) hmeasR hbound
     (hfi.intervalIntegrable_of_mem_Icc (left_mem_Icc.2 hab) (right_mem_Icc.2 hab)) hlim
 
-/-- **Spatial tightness of Leray's regularized solutions, uniformly in the kernel.** In dimension
-`d ∈ {2, 3, 4}`, let `ν > 0`, `f ∈ L²(a, b; L²)` and `u₀ ∈ L²_σ(E)`. For every `ε > 0` and every
-large enough radius `R`, every weak solution of Leray's regularized equations
-(`TauCeti.IsLerayRegularizedSolution`) with a kernel `ρ ∈ L¹ ∩ L²` of `‖ρ‖₁ ≤ 1`, whose continuous
-representative `w` starts at `w a = u₀`, satisfies `∫_{‖x‖ ≥ R} ‖w t x‖² ≤ ε` at every
-`t ∈ [a, b]`. Every mollifier has `‖ρ‖₁ = 1`, so the regularized solutions behind Leray's existence
-theorem do not lose mass to spatial infinity. -/
+/-- *Spatial tightness of Leray's regularized solutions, uniformly in the kernel.* In dimension
+$`d \in \{2, 3, 4\}`, let $`\nu > 0`, $`f \in L^2(a, b; L^2)` and $`u_0 \in L^2_{\sigma}(E)`. For
+every $`\varepsilon > 0` and every large enough radius $`R`, every weak solution of Leray's
+regularized equations ({name}`TauCeti.IsLerayRegularizedSolution`) with a kernel
+$`\rho \in L^1 \cap L^2` of $`\|\rho\|_1 \le 1`, whose continuous representative $`w` starts at
+$`w a = u_0`, satisfies $`\int_{\|x\| \ge R} \|w(t)(x)\|^2 \le \varepsilon` at every
+$`t \in [a, b]`. Every mollifier has $`\|\rho\|_1 = 1`, so the regularized solutions behind Leray's
+existence theorem do not lose mass to spatial infinity. -/
 theorem eventually_forall_integral_compl_ball_le (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule) {ε : ℝ} (hε : 0 < ε) :

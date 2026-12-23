@@ -16,54 +16,61 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.GradientEnergy
 import TauCeti.Topology.Algebra.Module.Trace
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antisymmetry and divergence of the convective form
 
-Let `u : E → E` be a velocity field on a finite-dimensional real inner product space `E`, and let
-`v, w : E → F` have weak derivatives `V, W`. The convective term `(u · ∇) v` is `V x (u x)`, and
-the convective trilinear form of the Navier–Stokes equations is
+Let $`u : E \to E` be a velocity field on a finite-dimensional real inner product space $`E`, and
+let $`v, w : E \to F` have weak derivatives $`V, W`. The convective term $`(u \cdot \nabla) v` is
+$`V(x)(u(x))`, and the convective trilinear form of the Navier–Stokes equations is
 
-`b(u, v, w) = ∫ ⟪(u · ∇) v, w⟫ = ∫ ⟪V x (u x), w x⟫`.
+$`b(u, v, w) = \int \langle (u \cdot \nabla) v, w \rangle = \int \langle V(x)(u(x)), w(x) \rangle`.
 
-Integrating `div (⟪v, w⟫ u) = ⟪(u · ∇) v, w⟫ + ⟪v, (u · ∇) w⟫ + ⟪v, w⟫ div u` over the whole
-space gives
+Integrating
+$`\operatorname{div}(\langle v, w \rangle u) = \langle (u \cdot \nabla) v, w \rangle + \langle v, (u \cdot \nabla) w \rangle + \langle v, w \rangle \operatorname{div}(u)`
+over the whole space gives
 
-`b(u, v, w) + b(u, w, v) = -∫ (div u) ⟪v, w⟫`
+$`b(u, v, w) + b(u, w, v) = -\int \operatorname{div}(u) \langle v, w \rangle`
 
-(`TauCeti.HasWeakDivergenceOn.integral_inner_apply_add_integral_inner_apply`), for `u ∈ Lᵃ`,
-`v ∈ L² ∩ Lᵇ`, `w ∈ Lᵇ`, `V, W ∈ L²` and `div u ∈ Lᶜ` with `1/2 + 1/b + 1/a = 1` and
-`2/b + 1/c = 1`. The energy class in dimensions two and three, where `H¹ ⊆ L⁴`, has
-`a = b = 4` and `c = 2`: `u, v, w ∈ L⁴`, `v ∈ L²`, and `V, W` and `div u` in `L²`. For a
-divergence-free field `u ∈ L⁴` the form is antisymmetric in its last two arguments
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply`), so
-`b(u, v, v) = 0` (`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero`); this cancellation
-is what makes the nonlinear term disappear from the energy identity. For a general `u`,
-`b(u, v, v) = -½ ∫ (div u) ‖v‖²` (`TauCeti.HasWeakDivergenceOn.integral_inner_apply_self`).
-For a bounded divergence-free field `u` (`a = c = ∞`, `b = 2`), the same antisymmetry and
-cancellation hold for all `v, w` in `H¹`, with no integrability beyond `L²`
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply_of_memLp_top`,
-`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top`); this is the case of a
-mollified advecting velocity, as in Leray's regularized equations.
-Tested against a test field `φ`, antisymmetry is the divergence form `(u · ∇) v = div (v ⊗ u)`
-of the convective term in the sense of distributions
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_fderiv_apply`). For a
-divergence-free `C¹` field `u`, the divergence of the convective term is
-`div ((u · ∇) u) = tr ((∇u)²)` in distributions
-(`ContDiff.integral_inner_gradient_fderiv_apply_eq_neg_integral_mul_trace`): this is the right side
-of the pressure Poisson equation, and it follows from
-`TauCeti.HasWeakFDerivOn.integral_trace_comp_eq_integral_trace_mul_trace` applied to `φ u` and a
-cutoff of `u`, so it needs only one derivative of `u`.
+({forward}`TauCeti.HasWeakDivergenceOn.integral_inner_apply_add_integral_inner_apply`), for
+$`u \in L^a`, $`v \in L^2 \cap L^b`, $`w \in L^b`, $`V, W \in L^2` and
+$`\operatorname{div}(u) \in L^c` with $`1/2 + 1/b + 1/a = 1` and $`2/b + 1/c = 1`. The energy class
+in dimensions two and three, where $`H^1 \subseteq L^4`, has $`a = b = 4` and $`c = 2`:
+$`u, v, w \in L^4`, $`v \in L^2`, and $`V, W` and $`\operatorname{div}(u)` in $`L^2`. For a
+divergence-free field $`u \in L^4` the form is antisymmetric in its last two arguments
+({forward}`TauCeti.IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply`), so
+$`b(u, v, v) = 0` ({forward}`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero`); this
+cancellation is what makes the nonlinear term disappear from the energy identity. For a general
+$`u`, $`b(u, v, v) = -\frac{1}{2} \int \operatorname{div}(u) \|v\|^2`
+({forward}`TauCeti.HasWeakDivergenceOn.integral_inner_apply_self`). For a bounded divergence-free
+field $`u` ($`a = c = \infty`, $`b = 2`), the same antisymmetry and cancellation hold for all
+$`v, w` in $`H^1`, with no integrability beyond $`L^2`
+({forward}`TauCeti.IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply_of_memLp_top`,
+{forward}`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top`); this is the case
+of a mollified advecting velocity, as in Leray's regularized equations. Tested against a test field
+$`\varphi`, antisymmetry is the divergence form
+$`(u \cdot \nabla)(v) = \operatorname{div}(v \otimes u)` of the convective term in the sense of
+distributions
+({forward}`TauCeti.IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_fderiv_apply`). For a
+divergence-free $`C^1` field $`u`, the divergence of the convective term is
+$`\operatorname{div}((u \cdot \nabla) u) = \operatorname{tr}((\nabla u)^2)` in distributions
+({forward}`ContDiff.integral_inner_gradient_fderiv_apply_eq_neg_integral_mul_trace`): this is the
+right side of the pressure Poisson equation, and it follows from
+{name}`TauCeti.HasWeakFDerivOn.integral_trace_comp_eq_integral_trace_mul_trace` applied to
+$`\varphi u` and a cutoff of $`u`, so it needs only one derivative of $`u`.
 
-The identity is `TauCeti.HasWeakDivergenceOn.integral_apply_eq_neg_integral_mul` applied to the
-scalar function `⟪v, w⟫`, whose weak derivative is given by the bilinear Leibniz rule
-`TauCeti.HasWeakFDerivOn.bilin_of_memLp`; every pairing is controlled by Hölder's inequality with
-the exponents `1/2 + 1/b + 1/a = 1`.
+The identity is {name}`TauCeti.HasWeakDivergenceOn.integral_apply_eq_neg_integral_mul` applied to
+the scalar function $`\langle v, w \rangle`, whose weak derivative is given by the bilinear Leibniz
+rule {name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp`; every pairing is controlled by Hölder's
+inequality with the exponents $`1/2 + 1/b + 1/a = 1`.
 
 ## References
 
-R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, Chapter II, §1, where the
-trilinear form `b` and its antisymmetry are introduced on bounded domains.
+R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, Chapter II, §1, where the
+trilinear form $`b` and its antisymmetry are introduced on bounded domains.
 -/
 
 public section
@@ -78,14 +85,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {u : E → E} {g : E → ℝ} {v w : E → F} {V W : E → E →L[ℝ] F}
 
-/-- **The convective form against a divergence.** Let `u` have weak divergence `g` on the whole
-space, and let `v, w` have weak derivatives `V, W ∈ L²`. Let `u ∈ Lᵃ`, `v, w ∈ Lᵇ` with `b < ∞`,
-`v ∈ L²` and `g ∈ Lᶜ`, where `1/2 + 1/b + 1/a = 1` and `1/b + 1/b + 1/c = 1`. Then
+/-- *The convective form against a divergence.* Let {lean}`u` have weak divergence {lean}`g` on the
+whole space, and let $`v, w` have weak derivatives $`V, W \in L^2`. Let $`u \in L^a`,
+$`v, w \in L^b` with $`b < \infty`, $`v \in L^2` and $`g \in L^c`, where $`1/2 + 1/b + 1/a = 1` and
+$`1/b + 1/b + 1/c = 1`. Then
 
-`∫ ⟪(u · ∇) v, w⟫ + ∫ ⟪v, (u · ∇) w⟫ = -∫ g ⟪v, w⟫`.
+$`\int \langle (u \cdot \nabla) v, w \rangle + \int \langle v, (u \cdot \nabla) w \rangle = -\int g \langle v, w \rangle`.
 
-The exponents `a = b = 4`, `c = 2` give the energy class in dimensions two and three, and
-`a = c = ∞`, `b = 2` a bounded field `u`. -/
+The exponents $`a = b = 4`, $`c = 2` give the energy class in dimensions two and three, and
+$`a = c = \infty`, $`b = 2` a bounded field {lean}`u`. -/
 theorem HasWeakDivergenceOn.integral_inner_apply_add_integral_inner_apply {a b c : ℝ≥0∞}
     (hu : HasWeakDivergenceOn μ ⊤ u g) (hv : HasWeakFDerivOn μ ⊤ v V)
     (hw : HasWeakFDerivOn μ ⊤ w W) (hb : b ≠ ∞) (hab : 2⁻¹ + b⁻¹ + a⁻¹ = 1)
@@ -140,9 +148,10 @@ theorem HasWeakDivergenceOn.integral_inner_apply_add_integral_inner_apply {a b c
   rw [integral_add h₁ h₂] at key
   simpa only [mul_comm (g _)] using key
 
-/-- **The convective form on a diagonal.** Let `u` have weak divergence `g` on the whole space and
-let `v` have a weak derivative `V`. If `u ∈ L⁴`, `v ∈ L² ∩ L⁴` and `V, g ∈ L²`, then
-`∫ ⟪(u · ∇) v, v⟫ = -½ ∫ g ‖v‖²`. -/
+/-- *The convective form on a diagonal.* Let {lean}`u` have weak divergence {lean}`g` on the whole
+space and let {lean}`v` have a weak derivative {lean}`V`. If $`u \in L^4`, $`v \in L^2 \cap L^4` and
+$`V, g \in L^2`, then $`\int \langle (u \cdot \nabla) v, v \rangle = -\frac{1}{2} \int g \|v\|^2`.
+-/
 theorem HasWeakDivergenceOn.integral_inner_apply_self (hu : HasWeakDivergenceOn μ ⊤ u g)
     (hv : HasWeakFDerivOn μ ⊤ v V) (hu4 : MemLp u 4 μ) (hv2 : MemLp v 2 μ) (hv4 : MemLp v 4 μ)
     (hV : MemLp V 2 μ) (hg : MemLp g 2 μ) :
@@ -153,9 +162,10 @@ theorem HasWeakDivergenceOn.integral_inner_apply_self (hu : HasWeakDivergenceOn 
   simp only [real_inner_comm (v _) (V _ _), real_inner_self_eq_norm_sq] at h ⊢
   linarith
 
-/-- **Antisymmetry of the convective form.** For a divergence-free field `u ∈ L⁴` on the whole
-space and fields `v, w` with weak derivatives `V, W`, where `v ∈ L² ∩ L⁴`, `w ∈ L⁴` and
-`V, W ∈ L²`, `∫ ⟪(u · ∇) v, w⟫ = -∫ ⟪v, (u · ∇) w⟫`. -/
+/-- *Antisymmetry of the convective form.* For a divergence-free field $`u \in L^4` on the whole
+space and fields $`v, w` with weak derivatives $`V, W`, where $`v \in L^2 \cap L^4`, $`w \in L^4`
+and $`V, W \in L^2`,
+$`\int \langle (u \cdot \nabla) v, w \rangle = -\int \langle v, (u \cdot \nabla) w \rangle`. -/
 theorem IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply
     (hu : IsSolenoidalOn μ ⊤ u) (hv : HasWeakFDerivOn μ ⊤ v V) (hw : HasWeakFDerivOn μ ⊤ w W)
     (hu4 : MemLp u 4 μ) (hv2 : MemLp v 2 μ) (hv4 : MemLp v 4 μ) (hw4 : MemLp w 4 μ)
@@ -169,9 +179,9 @@ theorem IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply
   simp only [Pi.zero_apply, zero_mul, integral_zero, neg_zero] at h
   linarith
 
-/-- **The convective form vanishes on a diagonal.** For a divergence-free field `u ∈ L⁴` on the
-whole space and a field `v ∈ L² ∩ L⁴` with weak derivative `V ∈ L²`,
-`∫ ⟪(u · ∇) v, v⟫ = 0`. -/
+/-- *The convective form vanishes on a diagonal.* For a divergence-free field $`u \in L^4` on the
+whole space and a field $`v \in L^2 \cap L^4` with weak derivative $`V \in L^2`,
+$`\int \langle (u \cdot \nabla) v, v \rangle = 0`. -/
 theorem IsSolenoidalOn.integral_inner_apply_self_eq_zero (hu : IsSolenoidalOn μ ⊤ u)
     (hv : HasWeakFDerivOn μ ⊤ v V) (hu4 : MemLp u 4 μ) (hv2 : MemLp v 2 μ) (hv4 : MemLp v 4 μ)
     (hV : MemLp V 2 μ) :
@@ -179,10 +189,11 @@ theorem IsSolenoidalOn.integral_inner_apply_self_eq_zero (hu : IsSolenoidalOn μ
   simpa using (isSolenoidalOn_iff_hasWeakDivergenceOn.1 hu).integral_inner_apply_self hv hu4 hv2
     hv4 hV (MemLp.zero' (ε := ℝ))
 
-/-- **The divergence form of the convective term.** For a divergence-free field `u ∈ L⁴` on the
-whole space and a field `v ∈ L⁴` with weak derivative `V ∈ L²`, the convective term
-`(u · ∇) v` is the divergence of `v ⊗ u` in the sense of distributions: for every test field `φ`,
-`∫ ⟪(u · ∇) v, φ⟫ = -∫ ⟪v, Dφ (u)⟫`. -/
+/-- *The divergence form of the convective term.* For a divergence-free field $`u \in L^4` on the
+whole space and a field $`v \in L^4` with weak derivative $`V \in L^2`, the convective term
+$`(u \cdot \nabla) v` is the divergence of $`v \otimes u` in the sense of distributions: for every
+test field {lean}`φ`,
+$`\int \langle (u \cdot \nabla) v, \varphi \rangle = -\int \langle v, D\varphi(u) \rangle`. -/
 theorem IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_fderiv_apply
     (hu : IsSolenoidalOn μ ⊤ u) (hv : HasWeakFDerivOn μ ⊤ v V) (hu4 : MemLp u 4 μ)
     (hv4 : MemLp v 4 μ) (hV : MemLp V 2 μ) (φ : 𝓓((⊤ : Opens E), F)) :
@@ -197,9 +208,10 @@ theorem IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_fderiv_apply
   simp only [real_inner_comm] at h ⊢
   linarith
 
-/-- **Antisymmetry of the convective form for a bounded field.** For a divergence-free field
-`u ∈ L^∞` on the whole space and fields `v, w ∈ L²` with weak derivatives `V, W ∈ L²`,
-`∫ ⟪(u · ∇) v, w⟫ = -∫ ⟪v, (u · ∇) w⟫`. -/
+/-- *Antisymmetry of the convective form for a bounded field.* For a divergence-free field
+$`u \in L^{\infty}` on the whole space and fields $`v, w \in L^2` with weak derivatives
+$`V, W \in L^2`,
+$`\int \langle (u \cdot \nabla) v, w \rangle = -\int \langle v, (u \cdot \nabla) w \rangle`. -/
 theorem IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply_of_memLp_top
     (hu : IsSolenoidalOn μ ⊤ u) (hv : HasWeakFDerivOn μ ⊤ v V) (hw : HasWeakFDerivOn μ ⊤ w W)
     (hu' : MemLp u ∞ μ) (hv2 : MemLp v 2 μ) (hw2 : MemLp w 2 μ) (hV : MemLp V 2 μ)
@@ -213,9 +225,9 @@ theorem IsSolenoidalOn.integral_inner_apply_eq_neg_integral_inner_apply_of_memLp
   simp only [Pi.zero_apply, zero_mul, integral_zero, neg_zero] at h
   linarith
 
-/-- **The convective form of a bounded field vanishes on a diagonal.** For a divergence-free field
-`u ∈ L^∞` on the whole space and a field `v ∈ L²` with weak derivative `V ∈ L²`,
-`∫ ⟪(u · ∇) v, v⟫ = 0`. -/
+/-- *The convective form of a bounded field vanishes on a diagonal.* For a divergence-free field
+$`u \in L^{\infty}` on the whole space and a field $`v \in L^2` with weak derivative $`V \in L^2`,
+$`\int \langle (u \cdot \nabla) v, v \rangle = 0`. -/
 theorem IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top (hu : IsSolenoidalOn μ ⊤ u)
     (hv : HasWeakFDerivOn μ ⊤ v V) (hu' : MemLp u ∞ μ) (hv2 : MemLp v 2 μ) (hV : MemLp V 2 μ) :
     ∫ x, ⟪V x (u x), v x⟫_ℝ ∂μ = 0 := by
@@ -223,11 +235,14 @@ theorem IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top (hu : IsSo
   simp only [real_inner_comm (v _) (V _ _)] at h ⊢
   linarith
 
-/-- **The divergence of the convective term.** For a divergence-free `C¹` field `u` on the whole
-space, `div ((u · ∇) u) = tr ((∇u)²)` in the sense of distributions: for every test function `φ`,
-`∫ ⟪∇φ, (u · ∇) u⟫ = -∫ φ tr ((∇u)²)`. With a pressure `p` solving `∇p = -∂ₜu - (u · ∇) u`
-for a divergence-free `∂ₜu`, this is the pressure Poisson equation `-Δp = tr ((∇u)²)`. No
-integrability of `u` is needed: `φ` has compact support. -/
+/-- *The divergence of the convective term.* For a divergence-free $`C^1` field {lean}`u` on the
+whole space, $`\operatorname{div}((u \cdot \nabla) u) = \operatorname{tr}((\nabla u)^2)` in the
+sense of distributions: for every test function {lean}`φ`,
+$`\int \langle \nabla \varphi, (u \cdot \nabla) u \rangle = -\int \varphi \operatorname{tr}((\nabla u)^2)`.
+With a pressure $`p` solving $`\nabla p = -\partial_t u - (u \cdot \nabla) u` for a divergence-free
+$`\partial_t u`, this is the pressure Poisson equation
+$`-\Delta p = \operatorname{tr}((\nabla u)^2)`. No integrability of {lean}`u` is needed: {lean}`φ`
+has compact support. -/
 theorem _root_.ContDiff.integral_inner_gradient_fderiv_apply_eq_neg_integral_mul_trace
     (hu : ContDiff ℝ 1 u)
     (hdiv : ∀ x, LinearMap.trace ℝ E (fderiv ℝ u x) = 0) (φ : 𝓓((⊤ : Opens E), ℝ)) :

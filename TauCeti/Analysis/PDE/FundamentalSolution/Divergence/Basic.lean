@@ -22,89 +22,99 @@ import TauCeti.MeasureTheory.Integral.DistRpow
 import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
 import TauCeti.MeasureTheory.Integral.RieszPotential.Bounded
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar data as minus divergences of vector fields
 
-Let `E` be a nontrivial finite-dimensional real inner product space of dimension `d`, with an
-additive Haar measure `μ`, and let `1 < q` and `1 / p = 1 / q - 1 / d`. Every compactly supported
-`h ∈ L^q(E)` is minus the divergence of a vector field `H ∈ Lᵖ(E; E)`, in the sense that
+Let $`E` be a nontrivial finite-dimensional real inner product space of dimension $`d`, with an
+additive Haar measure $`\mu`, and let $`1 < q` and $`1 / p = 1 / q - 1 / d`. Every compactly
+supported $`h \in L^q(E)` is minus the divergence of a vector field $`H \in L^p(E; E)`, in the sense
+that
 
-`∫ ⟪H, ∇φ⟫ = ∫ h φ` for every `C¹` function `φ` with compact support,
+$`\int \langle H, \nabla \varphi \rangle = \int h \varphi` for every $`C^1` function $`\varphi` with
+compact support,
 
-that is `-div H = h` weakly, with `‖H‖_p ≤ C ‖h‖_q` for a constant `C` depending only on `E`, `μ`,
-`p` and `q` (`TauCeti.exists_eLpNorm_le_and_integral_inner_gradient_eq`). The field is the
-gradient of the Newtonian potential of `h`,
+that is $`-\operatorname{div}(H) = h` weakly, with $`\|H\|_p \le C \|h\|_q` for a constant $`C`
+depending only on $`E`, $`\mu`, $`p` and $`q`
+({forward}`TauCeti.exists_eLpNorm_le_and_integral_inner_gradient_eq`). The field is the gradient of
+the Newtonian potential of $`h`,
 
-`H = K ⋆ h`, `K(x) = -(d μ(B(0, 1)))⁻¹ ‖x‖⁻ᵈ x`,
+$`H = K \star h`, $`K(x) = -(d \mu(B(0, 1)))^{-1} \|x\|^{-d} x`,
 
-whose kernel satisfies `-div K = δ₀` in every dimension, including the plane, where the Newtonian
-kernel itself is logarithmic. The gain of integrability from `q` to `p` is the
-Hardy–Littlewood–Sobolev inequality, since `‖K(x)‖` is a multiple of `‖x‖^(1 - d)`, the kernel
+whose kernel satisfies $`-\operatorname{div}(K) = \delta_0` in every dimension, including the plane,
+where the Newtonian kernel itself is logarithmic. The gain of integrability from $`q` to $`p` is the
+Hardy–Littlewood–Sobolev inequality, since $`\|K(x)\|` is a multiple of $`\|x\|^{1 - d}`, the kernel
 of the Riesz potential of order one.
 
 This is how a scalar right-hand side enters an estimate for divergence-form equations that only
-accepts data in divergence form: localizing a weak solution of `-div(a ∇u) = -div G` with a cutoff
-`ζ` produces the scalar term `⟪G - a ∇u, ∇ζ⟫`, and replacing it by its field `H` costs only its
-`L^q` norm, a lower order of integrability of `∇u` than the `Lᵖ` norm being estimated.
+accepts data in divergence form: localizing a weak solution of
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` with a cutoff $`\zeta` produces the
+scalar term $`\langle G - a \nabla u, \nabla \zeta \rangle`, and replacing it by its field $`H`
+costs only its $`L^q` norm, a lower order of integrability of $`\nabla u` than the $`L^p` norm being
+estimated.
 
 ## Data supported in a bounded set
 
-When `h` is integrable and vanishes off a bounded set `Ω`, the same field is controlled on `Ω`
-in every `Lᵖ`, `1 ≤ p ≤ ∞`, without a change of exponent:
+When $`h` is integrable and vanishes off a bounded set $`\Omega`, the same field is controlled on
+$`\Omega` in every $`L^p`, $`1 \le p \le \infty`, without a change of exponent:
 
-`‖H‖_{Lᵖ(Ω)} ≤ d diam(Ω) ‖h‖_{Lᵖ(Ω)}`
+$`\|H\|_{L^p(\Omega)} \le d \operatorname{diam}(\Omega) \|h\|_{L^p(\Omega)}`
 
-(`TauCeti.exists_eLpNorm_restrict_le_and_integral_inner_gradient_eq`). This holds in every
-dimension, including `d = 1`, because on `Ω` the Riesz potential of order one only integrates
-`‖x - y‖^(1 - d)` over a ball of radius `diam Ω` (`TauCeti.eLpNorm_rieszPotential_restrict_le`).
-The factor `diam Ω` is the scaling of one derivative, which is how a scalar datum enters a
-divergence-form estimate on a ball of radius `R` with the weight `R`. On a ball `B = B(x₀, r)`, an
-`f` integrable on `B` is minus the divergence in `B` of a field with
-`‖H‖_{Lᵖ(B)} ≤ 2 d r ‖f‖_{Lᵖ(B)}`
-(`TauCeti.exists_eLpNorm_restrict_ball_le_and_setIntegral_inner_gradient_eq`).
+({forward}`TauCeti.exists_eLpNorm_restrict_le_and_integral_inner_gradient_eq`). This holds in every
+dimension, including $`d = 1`, because on $`\Omega` the Riesz potential of order one only integrates
+$`\|x - y\|^{1 - d}` over a ball of radius $`\operatorname{diam} \Omega`
+({name}`TauCeti.eLpNorm_rieszPotential_restrict_le`). The factor $`\operatorname{diam} \Omega` is
+the scaling of one derivative, which is how a scalar datum enters a divergence-form estimate on a
+ball of radius $`R` with the weight $`R`. On a ball $`B = B(x_0, r)`, an $`f` integrable on $`B` is
+minus the divergence in $`B` of a field with $`\|H\|_{L^p(B)} \le 2 d r \|f\|_{L^p(B)}`
+({forward}`TauCeti.exists_eLpNorm_restrict_ball_le_and_setIntegral_inner_gradient_eq`).
 
 ## Data in a Morrey space
 
 For a Schauder estimate the field must be Hölder continuous rather than integrable. Let
-`0 < α < 1` and let `h` be measurable, compactly supported, and in the Morrey space
-`L^{1, d - 1 + α}(E)`: its mass on closed balls is `∫_{B(x, r)} |h| ≤ M r^(d - 1 + α)`. Then the
-same field `H` is `α`-Hölder, with Hölder constant `C M` for a constant `C` depending only on `E`,
-`μ` and `α`
-(`TauCeti.exists_holderWith_and_integral_inner_gradient_eq_of_morreyNormPow_le`). The space
-contains compactly supported `L^q` data for `q = d / (1 - α)`
-(`TauCeti.MeasureTheory.morreyNormPow_le_eLpNorm_rpow_mul`). The proof is the potential estimate
-behind Morrey's lemma (Gilbarg–Trudinger, Section 7.9), applied to the kernel of `H`, which is
-homogeneous of degree `1 - d`. This is how zero-order terms with Morrey coefficients enter Morrey's
-`C^{1,α}` estimates for divergence-form equations.
+$`0 < \alpha < 1` and let $`h` be measurable, compactly supported, and in the Morrey space
+$`L^{1, d - 1 + \alpha}(E)`: its mass on closed balls is
+$`\int_{B(x, r)} |h| \le M r^{d - 1 + \alpha}`. Then the same field $`H` is $`\alpha`-Hölder, with
+Hölder constant $`C M` for a constant $`C` depending only on $`E`, $`\mu` and $`\alpha`
+({forward}`TauCeti.exists_holderWith_and_integral_inner_gradient_eq_of_morreyNormPow_le`). The space
+contains compactly supported $`L^q` data for $`q = d / (1 - \alpha)`
+({name}`TauCeti.MeasureTheory.morreyNormPow_le_eLpNorm_rpow_mul`). The proof is the potential
+estimate behind Morrey's lemma (Gilbarg–Trudinger, Section 7.9), applied to the kernel of $`H`,
+which is homogeneous of degree $`1 - d`. This is how zero-order terms with Morrey coefficients enter
+Morrey's $`C^{1,\alpha}` estimates for divergence-form equations.
 
 ## The argument
 
-Pairing the convolution with `∂ᵢφ` and exchanging the integrals
-(`TauCeti.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`) moves the derivative
-onto the kernel with pole `t`. Summed over an orthonormal basis, the kernel terms give
-`-(d μ(B(0, 1)))⁻¹ ∫ ‖x - t‖⁻ᵈ φ'(x)(x - t) dx`, which is `φ(t)` because the divergence of
-`-K = TauCeti.divergenceKernel μ` is the Dirac mass
-(`TauCeti.integral_inner_divergenceKernel_gradient`). The norm of the
-field is pointwise at most a multiple of the Riesz potential `I₁ |h|`
-(`TauCeti.rieszPotential`), which the Hardy–Littlewood–Sobolev inequality
-(`TauCeti.exists_eLpNorm_rieszPotential_le`) bounds in `Lᵖ`.
+Pairing the convolution with $`\partial_i \varphi` and exchanging the integrals
+({forward}`TauCeti.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`) moves the
+derivative onto the kernel with pole $`t`. Summed over an orthonormal basis, the kernel terms give
+$`-(d \mu(B(0, 1)))^{-1} \int \|x - t\|^{-d} \varphi'(x)(x - t) \, dx`, which is $`\varphi(t)`
+because the divergence of $`-K`, which is {name}`TauCeti.divergenceKernel` for $`\mu`, is the
+Dirac mass ({name}`TauCeti.integral_inner_divergenceKernel_gradient`). The norm of the field is
+pointwise at most a multiple of the Riesz potential $`I_1 |h|` ({name}`TauCeti.rieszPotential`),
+which the Hardy–Littlewood–Sobolev inequality ({name}`TauCeti.exists_eLpNorm_rieszPotential_le`)
+bounds in $`L^p`.
 
-For the Hölder estimate at two points `x`, `x'` at distance `δ`, split the integral defining
-`H(x) - H(x')` at the ball `B(x, 2δ)`. Inside, each kernel is at most a multiple of `‖·‖^(1 - d)`,
-whose integral against `|h|` over a ball of radius `ρ` about its pole is at most a multiple of
-`M ρ^α` (`TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`). Outside, the smoothness of the
-radial field `z ↦ ‖z‖⁻ᵈ z` (`TauCeti.norm_norm_rpow_smul_sub_le`) bounds the difference of the
-kernels by a multiple of `δ ‖x - y‖⁻ᵈ`, whose integral against `|h|` off the ball is at most a
-multiple of `M δ^(α - 1)` (`TauCeti.setLIntegral_ofReal_dist_rpow_neg_mul_le`).
+For the Hölder estimate at two points $`x`, $`x'` at distance $`\delta`, split the integral defining
+$`H(x) - H(x')` at the ball $`B(x, 2\delta)`. Inside, each kernel is at most a multiple of
+$`\|\cdot\|^{1 - d}`, whose integral against $`|h|` over a ball of radius $`\rho` about its pole is
+at most a multiple of $`M \rho^{\alpha}`
+({name}`TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`). Outside, the smoothness of the
+radial field $`z \mapsto \|z\|^{-d} z` ({name}`TauCeti.norm_norm_rpow_smul_sub_le`) bounds the
+difference of the kernels by a multiple of $`\delta \|x - y\|^{-d}`, whose integral against $`|h|`
+off the ball is at most a multiple of $`M \delta^{\alpha - 1}`
+({name}`TauCeti.setLIntegral_ofReal_dist_rpow_neg_mul_le`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.1 (the gradient of the Newtonian potential), Lemma 7.12 (potential estimates) and
   Section 7.9 (Morrey's estimate).
-* C. B. Morrey, *Multiple Integrals in the Calculus of Variations*, Springer, 1966, §3.5 and §5.5.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V,
+* C. B. Morrey, _Multiple Integrals in the Calculus of Variations_, Springer, 1966, §3.5 and §5.5.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V,
   §1.2 (the Hardy–Littlewood–Sobolev inequality).
 -/
 
@@ -118,9 +128,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   {μ : Measure E}
 
-/-- The component in the direction `v` of the kernel `-(d μ(B(0, 1)))⁻¹ ‖x‖⁻ᵈ x`, the gradient of
-the Newtonian kernel normalized by `μ`. This is minus a component of
-`TauCeti.divergenceKernel`. -/
+/-- The component in the direction {lean}`v` of the kernel $`-(d \mu(B(0, 1)))^{-1} \|x\|^{-d} x`,
+the gradient of the Newtonian kernel normalized by {lean}`μ`. This is minus a component of
+{name}`TauCeti.divergenceKernel`. -/
 private noncomputable def divKernel (μ : Measure E) (v x : E) : ℝ :=
   -⟪divergenceKernel μ x, v⟫_ℝ
 
@@ -132,7 +142,7 @@ private theorem divKernel_neg (μ : Measure E) (v x : E) :
     divKernel μ v (-x) = -divKernel μ v x := by
   simp [divKernel]
 
-/-- The kernel component is bounded by a multiple of `‖x‖ ^ (1 - d)`. -/
+/-- The kernel component is bounded by a multiple of $`\|x\|^{1 - d}`. -/
 private theorem abs_divKernel_le (μ : Measure E) (v x : E) :
     |divKernel μ v x| ≤
       ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ * ‖v‖ * ‖x‖ ^ (1 - (finrank ℝ E : ℝ)) := by
@@ -144,16 +154,17 @@ private theorem locallyIntegrable_divKernel [FiniteDimensional ℝ E] [BorelSpac
     (μ : Measure E) [μ.IsAddHaarMeasure] (v : E) : LocallyIntegrable (divKernel μ v) μ :=
   ((locallyIntegrable_divergenceKernel μ).inner_const (𝕜 := ℝ) v).neg
 
-/-- Summed over an orthonormal basis, the kernel components pair with the derivative of `φ` to
-minus the pairing of the kernel with the gradient. -/
+/-- Summed over an orthonormal basis, the kernel components pair with the derivative of $`\varphi`
+to minus the pairing of the kernel with the gradient. -/
 private theorem sum_fderiv_mul_divKernel {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (μ : Measure E) (L : E →L[ℝ] ℝ) (x : E) :
     ∑ i, L (b i) * divKernel μ (b i) x = -L (divergenceKernel μ x) := by
   conv_rhs => rw [← b.sum_repr' (divergenceKernel μ x)]
   simp [divKernel, real_inner_comm, mul_comm]
 
-/-- The pairing of the kernel with pole `t` against the derivatives of `φ` along an orthonormal
-basis gives back `φ(t)`: `-div K = δ` in the sense of distributions. -/
+/-- The pairing of the kernel with pole {lean}`t` against the derivatives of {lean}`φ` along an
+orthonormal basis gives back $`\varphi(t)`: $`-\operatorname{div}(K) = \delta` in the sense of
+distributions. -/
 private theorem sum_integral_fderiv_mul_divKernel_sub [FiniteDimensional ℝ E] [BorelSpace E]
     [Nontrivial E] [μ.IsAddHaarMeasure]
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
@@ -181,7 +192,7 @@ private theorem sum_integral_fderiv_mul_divKernel_sub [FiniteDimensional ℝ E] 
   simp only [add_sub_cancel_right] at hshift
   rw [integral_neg, ← hshift, hdiv, neg_neg]
 
-/-- The gradient of the Newtonian potential of `h`, assembled from its components along an
+/-- The gradient of the Newtonian potential of {lean}`h`, assembled from its components along an
 orthonormal basis. -/
 private noncomputable def divField [FiniteDimensional ℝ E] (μ : Measure E) (h : E → ℝ) (x : E) :
     E :=
@@ -192,8 +203,8 @@ private theorem divField_apply [FiniteDimensional ℝ E] (μ : Measure E) (h : E
     divField μ h x = ∑ i, (divKernel μ (stdOrthonormalBasis ℝ E i) ⋆[ContinuousLinearMap.lsmul ℝ ℝ,
       μ] h) x • stdOrthonormalBasis ℝ E i := rfl
 
-/-- Each component of the field is bounded by `(d μ(B(0, 1)))⁻¹` times the Riesz potential of order
-one of `h`. -/
+/-- Each component of the field is bounded by $`(d \mu(B(0, 1)))^{-1}` times the Riesz potential of
+order one of {lean}`h`. -/
 private theorem enorm_convolution_divKernel_le [BorelSpace E] [μ.IsAddLeftInvariant]
     [μ.IsNegInvariant] {v : E} (hv : ‖v‖ = 1) (h : E → ℝ) (x : E) :
     ‖(divKernel μ v ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] h) x‖ₑ ≤
@@ -215,8 +226,8 @@ private theorem enorm_convolution_divKernel_le [BorelSpace E] [μ.IsAddLeftInvar
   refine ENNReal.ofReal_le_ofReal ((abs_divKernel_le μ v (x - y)).trans_eq ?_)
   rw [hv, mul_one]
 
-/-- The field is pointwise at most `d (d μ(B(0, 1)))⁻¹` times the Riesz potential of order one of
-`h`. -/
+/-- The field is pointwise at most $`d (d \mu(B(0, 1)))^{-1}` times the Riesz potential of order one
+of {lean}`h`. -/
 private theorem enorm_divField_le [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddLeftInvariant]
     [μ.IsNegInvariant] (h : E → ℝ) (x : E) :
     ‖divField μ h x‖ₑ ≤ (((finrank ℝ E : ℝ≥0) *
@@ -237,8 +248,8 @@ private theorem enorm_divField_le [FiniteDimensional ℝ E] [BorelSpace E] [μ.I
         push_cast
         ring
 
-/-- Pairing the kernel with pole `t` against a continuous compactly supported `ψ` is continuous in
-the pole: up to sign it is the convolution of the kernel with `ψ`. -/
+/-- Pairing the kernel with pole $`t` against a continuous compactly supported {lean}`ψ` is
+continuous in the pole: up to sign it is the convolution of the kernel with {lean}`ψ`. -/
 private theorem continuous_integral_mul_divKernel_sub [FiniteDimensional ℝ E] [BorelSpace E]
     [μ.IsAddHaarMeasure] (v : E) {ψ : E → ℝ} (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) : Continuous fun t ↦ ∫ x, ψ x * divKernel μ v (x - t) ∂μ := by
@@ -251,7 +262,7 @@ private theorem continuous_integral_mul_divKernel_sub [FiniteDimensional ℝ E] 
   rw [sub_sub_cancel, smul_eq_mul, show t - x = -(x - t) by abel, divKernel_neg]
   ring
 
-/-- **The field is a weak solution of `-div H = h`.** -/
+/-- *The field is a weak solution of $`-\operatorname{div}(H) = h`.* -/
 private theorem integral_inner_divField_gradient [FiniteDimensional ℝ E] [BorelSpace E]
     [Nontrivial E] [μ.IsAddHaarMeasure] {h : E → ℝ} (hhi : Integrable h μ)
     (hhc : HasCompactSupport h) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) :
@@ -299,15 +310,15 @@ private theorem integral_inner_divField_gradient [FiniteDimensional ℝ E] [Bore
 
 /-! ### Data in a Morrey space
 
-If the mass of `|h|` on balls of radius `r` is at most `M r^(d - 1 + α)`, `0 < α < 1`, then the
-field `H` is `α`-Hölder, with constant a multiple of `M`. Near the two points compared, the kernel
-is integrated against `|h|` on dyadic annuli; away from them, the difference of the kernels decays
-like `‖x - y‖⁻ᵈ`. -/
+If the mass of $`|h|` on balls of radius $`r` is at most $`M r^{d - 1 + \alpha}`, $`0 < \alpha < 1`,
+then the field $`H` is $`\alpha`-Hölder, with constant a multiple of $`M`. Near the two points
+compared, the kernel is integrated against $`|h|` on dyadic annuli; away from them, the difference
+of the kernels decays like $`\|x - y\|^{-d}`. -/
 
 section Morrey
 
-/-- The kernel components inherit the smoothness estimate `norm_norm_rpow_smul_sub_le` of the
-radial field `z ↦ ‖z‖⁻ᵈ z`. -/
+/-- The kernel components inherit the smoothness estimate {name}`norm_norm_rpow_smul_sub_le` of the
+radial field $`z \mapsto \|z\|^{-d} z`. -/
 private theorem abs_divKernel_sub_le (μ : Measure E) (v : E) {z w : E}
     (hzw : 2 * ‖z - w‖ ≤ ‖z‖) :
     |divKernel μ v z - divKernel μ v w| ≤
@@ -331,7 +342,7 @@ private theorem abs_divKernel_sub_le (μ : Measure E) (v : E) {z w : E}
   exact h
 
 /-- The constant of the Hölder estimate for one component of the field of data in a Morrey space
-with exponent `d - 1 + α`. -/
+with exponent $`d - 1 + \alpha`. -/
 private noncomputable def divHolderConst (μ : Measure E) (α : ℝ) : ℝ :=
   ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ *
     (2 ^ ((finrank ℝ E : ℝ) - 1) / (1 - 2 ^ (-α)) * 2 ^ α +
@@ -350,8 +361,9 @@ private theorem divHolderConst_nonneg (μ : Measure E) {α : ℝ}
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [Nontrivial E] {h : E → ℝ} {M : ℝ≥0∞} {α : ℝ}
 
-/-- Near its pole, the kernel integrated against a function whose mass on balls of radius `r` is at
-most `M r^(d - 1 + α)` is at most a multiple of `M ρ^α` on the ball of radius `ρ`. -/
+/-- Near its pole, the kernel integrated against a function whose mass on balls of radius $`r` is at
+most $`M r^{d - 1 + \alpha}` is at most a multiple of $`M \rho^{\alpha}` on the ball of radius
+{lean}`ρ`. -/
 private theorem setLIntegral_ball_enorm_divKernel_sub_mul_le (v x : E) {ρ : ℝ} (hρ : 0 < ρ)
     (hα : 0 < α)
     (hM : ∀ x r, 0 < r → ∫⁻ y in closedBall x r, ‖h y‖ₑ ∂μ ≤
@@ -384,9 +396,10 @@ private theorem setLIntegral_ball_enorm_divKernel_sub_mul_le (v x : E) {ρ : ℝ
           (2 ^ ((finrank ℝ E : ℝ) - 1) / (1 - 2 ^ (-α)) * ρ ^ α)) := by gcongr
     _ = _ := by rw [mul_left_comm, ← ENNReal.ofReal_mul hc]
 
-/-- Away from the two points `x` and `x'`, at distance at least `2 dist x x'` from `x`, the
-difference of the kernels with poles `x` and `x'`, integrated against a function whose mass on
-balls of radius `r` is at most `M r^(d - 1 + α)`, is at most a multiple of `M dist x x' ^ α`. -/
+/-- Away from the two points {lean}`x` and {lean}`x'`, at distance at least {lean}`2 * dist x x'`
+from {lean}`x`, the difference of the kernels with poles {lean}`x` and {lean}`x'`, integrated
+against a function whose mass on balls of radius $`r` is at most $`M r^{d - 1 + \alpha}`, is at most
+a multiple of $`M \operatorname{dist} x x'^{\alpha}`. -/
 private theorem setLIntegral_enorm_divKernel_sub_sub_mul_le (v : E) {x x' : E}
     (hxx' : 0 < dist x x') (hα : 0 < α) (hα1 : α < 1)
     (hM : ∀ x r, 0 < r → ∫⁻ y in closedBall x r, ‖h y‖ₑ ∂μ ≤
@@ -437,8 +450,8 @@ private theorem setLIntegral_enorm_divKernel_sub_sub_mul_le (v : E) {x x' : E}
         rw [mul_left_comm, ← ENNReal.ofReal_mul hc]
         simp only [c, mul_assoc]
 
-/-- Against a function whose mass on balls grows like `r^(d - 1 + α)`, the kernel with any pole is
-integrable. -/
+/-- Against a function whose mass on balls grows like $`r^{d - 1 + \alpha}`, the kernel with any
+pole is integrable. -/
 private theorem integrable_divKernel_sub_mul (v x : E) (hh : Integrable h μ) (hMt : M ≠ ∞)
     (hα : 0 < α)
     (hM : ∀ x r, 0 < r → ∫⁻ y in closedBall x r, ‖h y‖ₑ ∂μ ≤
@@ -469,8 +482,9 @@ private theorem integrable_divKernel_sub_mul (v x : E) (hh : Integrable h μ) (h
       (ENNReal.mul_lt_top hMt.lt_top ENNReal.ofReal_lt_top),
     hfar.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hh.2)⟩
 
-/-- Near the two points `x` and `x'`, within distance `2 dist x x'` of `x`, the kernels with
-poles `x` and `x'` are integrated separately against `|h|`. -/
+/-- Near the two points {lean}`x` and {lean}`x'`, within distance {lean}`2 * dist x x'` of
+{lean}`x`, the kernels with poles {lean}`x` and {lean}`x'` are integrated separately against $`|h|`.
+-/
 private theorem setLIntegral_ball_enorm_divKernel_sub_sub_mul_le (v : E) (hh : Integrable h μ)
     (hα : 0 < α)
     (hM : ∀ x r, 0 < r → ∫⁻ y in closedBall x r, ‖h y‖ₑ ∂μ ≤
@@ -503,9 +517,9 @@ private theorem setLIntegral_ball_enorm_divKernel_sub_sub_mul_le (v : E) (hh : I
 
 variable [μ.IsAddHaarMeasure]
 
-/-- **The components of the field are `α`-Hölder.** If the mass of `|h|` on balls of radius `r` is
-at most `M r^(d - 1 + α)`, `0 < α < 1`, the components of the field along a unit vector differ at
-two points by at most a multiple of `M dist x x' ^ α`. -/
+/-- *The components of the field are {lean}`α`-Hölder.* If the mass of $`|h|` on balls of radius
+$`r` is at most $`M r^{d - 1 + \alpha}`, $`0 < \alpha < 1`, the components of the field along a unit
+vector differ at two points by at most a multiple of $`M \operatorname{dist} x x'^{\alpha}`. -/
 private theorem enorm_convolution_divKernel_sub_le {v : E} (hv : ‖v‖ = 1) (hh : Integrable h μ)
     (hMt : M ≠ ∞) (hα : 0 < α) (hα1 : α < 1)
     (hM : ∀ x r, 0 < r → ∫⁻ y in closedBall x r, ‖h y‖ₑ ∂μ ≤
@@ -547,9 +561,10 @@ private theorem enorm_convolution_divKernel_sub_le {v : E} (hv : ‖v‖ = 1) (h
   linear_combination c * K * B * hδ
 
 
-/-- **The field is `α`-Hölder.** Summing the estimates `enorm_convolution_divKernel_sub_le` of its
-components along an orthonormal basis, the field of a function whose mass on balls of radius `r` is
-at most `N r^(d - 1 + α)` moves by at most `d K N dist x x' ^ α`. -/
+/-- *The field is {lean}`α`-Hölder.* Summing the estimates
+{name}`enorm_convolution_divKernel_sub_le` of its components along an orthonormal basis, the field
+of a function whose mass on balls of radius $`r` is at most $`N r^{d - 1 + \alpha}` moves by at most
+$`d K N \operatorname{dist} x x'^{\alpha}`. -/
 private theorem dist_divField_le (hh : Integrable h μ) {N : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     (hM : ∀ x r, 0 < r → ∫⁻ y in closedBall x r, ‖h y‖ₑ ∂μ ≤
       (N : ℝ≥0∞) * ENNReal.ofReal (r ^ ((finrank ℝ E : ℝ) - 1 + α))) (x x' : E) :
@@ -588,18 +603,20 @@ private theorem dist_divField_le (hh : Integrable h μ) {N : ℝ≥0} (hα : 0 <
 
 end Morrey
 
-/-- **Data in a Morrey space are minus divergences of Hölder fields.** Let `E` be a nontrivial
-finite-dimensional real inner product space of dimension `d` with an additive Haar measure `μ`, and
-let `0 < α < 1`. There is a constant `C` such that every measurable, compactly supported `h` in the
-Morrey space `L^{1, d - 1 + α}(E)` with `‖h‖_{L^{1, d - 1 + α}(E)} ≤ M`, that is with
-`∫_{B(x, r)} |h| ≤ M r^(d - 1 + α)` on every closed ball, is minus the divergence of an `α`-Hölder
-field `H` with Hölder constant `C M`: `∫ ⟪H, ∇φ⟫ = ∫ h φ` for every `C¹` function `φ` with compact
-support, so that `-div H = h` weakly. One may take for `H` the gradient of the Newtonian potential
-of `h`.
+/-- *Data in a Morrey space are minus divergences of Hölder fields.* Let {lean}`E` be a nontrivial
+finite-dimensional real inner product space of dimension $`d` with an additive Haar measure
+{lean}`μ`, and let $`0 < \alpha < 1`. There is a constant $`C` such that every measurable, compactly
+supported $`h` in the Morrey space $`L^{1, d - 1 + \alpha}(E)` with
+$`\|h\|_{L^{1, d - 1 + \alpha}(E)} \le M`, that is with
+$`\int_{B(x, r)} |h| \le M r^{d - 1 + \alpha}` on every closed ball, is minus the divergence of an
+{lean}`α`-Hölder field $`H` with Hölder constant $`C M`:
+$`\int \langle H, \nabla \varphi \rangle = \int h \varphi` for every $`C^1` function $`\varphi` with
+compact support, so that $`-\operatorname{div}(H) = h` weakly. One may take for $`H` the gradient of
+the Newtonian potential of $`h`.
 
-By Hölder's inequality, `L^q(E) ⊆ L^{1, d - 1 + α}(E)` for `q = d / (1 - α)`
-(`TauCeti.MeasureTheory.morreyNormPow_le_eLpNorm_rpow_mul`), so this covers compactly supported
-`L^q` data, `q > d`, with `α = 1 - d / q`. -/
+By Hölder's inequality, $`L^q(E) \subseteq L^{1, d - 1 + \alpha}(E)` for $`q = d / (1 - \alpha)`
+({name}`TauCeti.MeasureTheory.morreyNormPow_le_eLpNorm_rpow_mul`), so this covers compactly
+supported $`L^q` data, $`q > d`, with $`\alpha = 1 - d / q`. -/
 theorem exists_holderWith_and_integral_inner_gradient_eq_of_morreyNormPow_le
     [FiniteDimensional ℝ E] [BorelSpace E] [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure]
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :
@@ -640,12 +657,13 @@ private theorem aestronglyMeasurable_divField [FiniteDimensional ℝ E] [BorelSp
     (hhc.locallyIntegrable_convolution_right _ (locallyIntegrable_divKernel μ _)
       hhi).aestronglyMeasurable.smul_const _
 
-/-- **Compactly supported `L^q` data are minus divergences of `Lᵖ` fields.** Let `E` be a nontrivial
-finite-dimensional real inner product space of dimension `d` with an additive Haar measure `μ`,
-and let `1 < q` and `1 / p = 1 / q - 1 / d`. There is a constant `C` such that every compactly
-supported `h ∈ L^q(E)` is minus the divergence of a field `H` with `‖H‖_p ≤ C ‖h‖_q`:
-`∫ ⟪H, ∇φ⟫ = ∫ h φ` for every `C¹` function `φ` with compact support, so that `-div H = h`
-weakly. One may take for `H` the gradient of the Newtonian potential of `h`. -/
+/-- *Compactly supported $`L^q` data are minus divergences of $`L^p` fields.* Let {lean}`E` be a
+nontrivial finite-dimensional real inner product space of dimension $`d` with an additive Haar
+measure {lean}`μ`, and let $`1 < q` and $`1 / p = 1 / q - 1 / d`. There is a constant $`C` such that
+every compactly supported $`h \in L^q(E)` is minus the divergence of a field $`H` with
+$`\|H\|_p \le C \|h\|_q`: $`\int \langle H, \nabla \varphi \rangle = \int h \varphi` for every
+$`C^1` function $`\varphi` with compact support, so that $`-\operatorname{div}(H) = h` weakly. One
+may take for $`H` the gradient of the Newtonian potential of $`h`. -/
 theorem exists_eLpNorm_le_and_integral_inner_gradient_eq [FiniteDimensional ℝ E] [BorelSpace E]
     [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure] {p q : ℝ≥0} (hq : 1 < q)
     (hpq : (p : ℝ)⁻¹ = (q : ℝ)⁻¹ - 1 / finrank ℝ E) :
@@ -669,20 +687,22 @@ theorem exists_eLpNorm_le_and_integral_inner_gradient_eq [FiniteDimensional ℝ 
     _ ≤ _ * (C * eLpNorm h q μ) := by gcongr; exact hC h
     _ = _ := by push_cast; ring
 
-/-- **Compactly supported integrable data are minus divergences of fields controlled on bounded
-sets.** Let `E` be a nontrivial finite-dimensional real inner product space of dimension `d` with
-an additive Haar measure `μ`. Every integrable `h` with compact support is minus the divergence of
-a field `H`: `∫ ⟪H, ∇φ⟫ = ∫ h φ` for every `C¹` function `φ` with compact support. On every bounded
-set `Ω` off which `h` vanishes, `H` is controlled in every `Lᵖ`, `1 ≤ p ≤ ∞`, by
+/-- *Compactly supported integrable data are minus divergences of fields controlled on bounded
+sets.* Let {lean}`E` be a nontrivial finite-dimensional real inner product space of dimension $`d`
+with an additive Haar measure {lean}`μ`. Every integrable {lean}`h` with compact support is minus
+the divergence of a field $`H`: $`\int \langle H, \nabla \varphi \rangle = \int h \varphi` for every
+$`C^1` function $`\varphi` with compact support. On every bounded set $`\Omega` off which {lean}`h`
+vanishes, $`H` is controlled in every $`L^p`, $`1 \le p \le \infty`, by
 
-`‖H‖_{Lᵖ(Ω)} ≤ d diam(Ω) ‖h‖_{Lᵖ(Ω)}`.
+$`\|H\|_{L^p(\Omega)} \le d \operatorname{diam}(\Omega) \|h\|_{L^p(\Omega)}`.
 
-Unlike `TauCeti.exists_eLpNorm_le_and_integral_inner_gradient_eq`, the exponent is not raised,
-and the estimate holds in every dimension, including `d = 1`, and at `p = 1` and `p = ∞`; the
-price is the factor `diam Ω`, which is the scaling of one derivative. The field is the gradient of
-the Newtonian potential of `h`, pointwise at most `(μ(B(0, 1)))⁻¹` times the Riesz potential of
-order one of `h`, and on `Ω` that potential is bounded in `Lᵖ(Ω)` by `d μ(B(0, 1)) diam(Ω)` times
-`‖h‖_{Lᵖ(Ω)}` (`TauCeti.eLpNorm_rieszPotential_restrict_le`). -/
+Unlike {name}`TauCeti.exists_eLpNorm_le_and_integral_inner_gradient_eq`, the exponent is not raised,
+and the estimate holds in every dimension, including $`d = 1`, and at $`p = 1` and $`p = \infty`;
+the price is the factor $`\operatorname{diam} \Omega`, which is the scaling of one derivative. The
+field is the gradient of the Newtonian potential of {lean}`h`, pointwise at most
+$`(\mu(B(0, 1)))^{-1}` times the Riesz potential of order one of {lean}`h`, and on $`\Omega` that
+potential is bounded in $`L^p(\Omega)` by $`d \mu(B(0, 1)) \operatorname{diam}(\Omega)` times
+$`\|h\|_{L^p(\Omega)}` ({name}`TauCeti.eLpNorm_rieszPotential_restrict_le`). -/
 theorem exists_eLpNorm_restrict_le_and_integral_inner_gradient_eq [FiniteDimensional ℝ E]
     [BorelSpace E] [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure] {h : E → ℝ}
     (hhi : Integrable h μ) (hhc : HasCompactSupport h) :
@@ -724,16 +744,17 @@ theorem exists_eLpNorm_restrict_le_and_integral_inner_gradient_eq [FiniteDimensi
         have hd' : (finrank ℝ E : ℝ) ≠ 0 := hd.ne'
         field_simp
 
-/-- **Integrable data on a ball are minus divergences of fields controlled on the ball.** Let `E`
-be a nontrivial finite-dimensional real inner product space of dimension `d` with an additive Haar
-measure `μ`, and let `f` be integrable on the ball `B = B(x₀, r)`. There is a field `H` with
-`∫_B ⟪H, ∇φ⟫ = ∫_B f φ` for every `C¹` function `φ` with compact support in `B`, so that
-`-div H = f` weakly in `B`, controlled in every `Lᵖ(B)`, `1 ≤ p ≤ ∞`, by
+/-- *Integrable data on a ball are minus divergences of fields controlled on the ball.* Let
+{lean}`E` be a nontrivial finite-dimensional real inner product space of dimension $`d` with an
+additive Haar measure {lean}`μ`, and let {lean}`f` be integrable on the ball $`B = B(x_0, r)`. There
+is a field $`H` with $`\int_B \langle H, \nabla \varphi \rangle = \int_B f \varphi` for every $`C^1`
+function $`\varphi` with compact support in $`B`, so that $`-\operatorname{div}(H) = f` weakly in
+$`B`, controlled in every $`L^p(B)`, $`1 \le p \le \infty`, by
 
-`‖H‖_{Lᵖ(B)} ≤ 2 d r ‖f‖_{Lᵖ(B)}`.
+$`\|H\|_{L^p(B)} \le 2 d r \|f\|_{L^p(B)}`.
 
-This is `TauCeti.exists_eLpNorm_restrict_le_and_integral_inner_gradient_eq` applied to `f` cut off
-outside `B`. -/
+This is {name}`TauCeti.exists_eLpNorm_restrict_le_and_integral_inner_gradient_eq` applied to
+{lean}`f` cut off outside $`B`. -/
 theorem exists_eLpNorm_restrict_ball_le_and_setIntegral_inner_gradient_eq [FiniteDimensional ℝ E]
     [BorelSpace E] [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure] {x₀ : E} {r : ℝ}
     (hr : 0 ≤ r) {f : E → ℝ} (hf : IntegrableOn f (ball x₀ r) μ) :

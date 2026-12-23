@@ -14,77 +14,91 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Restriction
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 import Mathlib.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.Matrix.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order parabolic operators on the parabolic Hölder spaces of every order
 
-For coefficient fields `A`, `B`, `C` in the bounded parabolic Hölder space `C_{par,b}^{k+α}` of
-order `k` on the slab `E × [a, b]` (`TauCeti.ParabolicCkHolderSpace`), with values in the
-continuous linear maps on Hessians, gradients and values, this file defines the spatial operator
-`L u = A·D_x²u + B·D_xu + C·u` and the parabolic operator `P u = ∂ₜu - L u` as bounded linear maps
+For coefficient fields $`A`, $`B`, $`C` in the bounded parabolic Hölder space
+$`C_{par,b}^{k+\alpha}` of order $`k` on the slab $`E \times [a, b]`
+({name}`TauCeti.ParabolicCkHolderSpace`), with values in the continuous linear maps on Hessians,
+gradients and values, this file defines the spatial operator
+$`L u = A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` and the parabolic operator
+$`P u = \partial_t u - L u` as bounded linear maps
 
-`C_{par,b}^{k+2+α} → C_{par,b}^{k+α}`,
+$`C_{par,b}^{k+2+\alpha} \to C_{par,b}^{k+\alpha}`,
 
-for `α ≤ 1`, together with the initial-data operator `u ↦ (P u, u(·, a))` into
-`C_{par,b}^{k+α} × C_b^{k+2,α}`. Each term is a pointwise product of a coefficient with a
-derivative of `u`, so the operators are bounded by the product estimate
-`ContinuousLinearMap.norm_compParabolicCkHolder₂_le` and the inclusions between consecutive
-orders. They are linear in the coefficients, with explicit operator bounds depending only on `k`,
-so `P` depends Lipschitz continuously on its coefficients in operator norm. These are the
-operators of the Schauder theory of parabolic equations at every order of differentiability: the
-statement that the initial-data operator is an isomorphism for uniformly elliptic coefficients of
-order `k` is the order-`k` form of the Cauchy problem.
+for $`\alpha \le 1`, together with the initial-data operator $`u \mapsto (P u, u(\cdot, a))` into
+$`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}`. Each term is a pointwise product of a coefficient
+with a derivative of $`u`, so the operators are bounded by the product estimate
+{name}`ContinuousLinearMap.norm_compParabolicCkHolder₂_le` and the inclusions between consecutive
+orders. They are linear in the coefficients, with explicit operator bounds depending only on $`k`,
+so $`P` depends Lipschitz continuously on its coefficients in operator norm. These are the operators
+of the Schauder theory of parabolic equations at every order of differentiability: the statement
+that the initial-data operator is an isomorphism for uniformly elliptic coefficients of order $`k`
+is the order-$`k` form of the Cauchy problem.
 
-At order `k = 0` the parabolic operator is the operator
-`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL` on `C_b^{2+α,1+α/2}`, under the
-identifications `TauCeti.ParabolicCkHolderSpace.equivHolderSpace` and
-`TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace`
-(`TauCeti.ParabolicCkHolderSpace.equivHolderSpace_parabolicOperatorL`); the initial-data operator
-is the order-`k` form of `TauCeti.ParabolicC2HolderSpace.initialDataL`.
+At order $`k = 0` the parabolic operator is the operator
+{name}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL` on $`C_b^{2+\alpha,1+\alpha/2}`, under the
+identifications {name}`TauCeti.ParabolicCkHolderSpace.equivHolderSpace` and
+{name}`TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace`
+({forward}`TauCeti.ParabolicCkHolderSpace.equivHolderSpace_parabolicOperatorL`); the initial-data
+operator is the order-$`k` form of
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.InitialData")}`TauCeti.ParabolicC2HolderSpace.initialDataL`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.spatialOperatorL` and
-  `TauCeti.ParabolicCkHolderSpace.parabolicOperatorL`: the operators `L` and `P = ∂ₜ - L`, with
-  their values in terms of the fields of `u`
-  (`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_apply`) and in terms of the derivatives of
-  its time slices (`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_slabMk`).
-* `TauCeti.ParabolicCkHolderSpace.initialDataL`: the operator `u ↦ (P u, u(·, a))`.
-* `TauCeti.ParabolicCkHolderSpace.norm_parabolicOperatorL_le`,
-  `TauCeti.ParabolicCkHolderSpace.norm_parabolicOperatorL_sub_le`,
-  `TauCeti.ParabolicCkHolderSpace.norm_initialDataL_le` and
-  `TauCeti.ParabolicCkHolderSpace.norm_initialDataL_sub_le`: the operator bounds and the
+* {forward}`TauCeti.ParabolicCkHolderSpace.spatialOperatorL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL`: the operators $`L` and
+  $`P = \partial_t - L`, with their values in terms of the fields of $`u`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_apply`) and in terms of the
+  derivatives of its time slices
+  ({forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_slabMk`).
+* {forward}`TauCeti.ParabolicCkHolderSpace.initialDataL`: the operator
+  $`u \mapsto (P u, u(\cdot, a))`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_parabolicOperatorL_le`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.norm_parabolicOperatorL_sub_le`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.norm_initialDataL_le` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.norm_initialDataL_sub_le`: the operator bounds and the
   Lipschitz dependence on the coefficients.
-* `TauCeti.ParabolicCkHolderSpace.equivHolderSpace_parabolicOperatorL`: agreement with the
-  operator on `C_b^{2+α,1+α/2}` at order zero.
-* `TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_restrictL`: the operator commutes with
+* {forward}`TauCeti.ParabolicCkHolderSpace.equivHolderSpace_parabolicOperatorL`: agreement with the
+  operator on $`C_b^{2+\alpha,1+\alpha/2}` at order zero.
+* {forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_restrictL`: the operator commutes with
   restriction to a smaller slab, as do the coordinate coefficient fields
-  (`TauCeti.ParabolicCkHolderSpace.restrictL_euclideanSecondOrderCoeff` and its first- and
+  ({forward}`TauCeti.ParabolicCkHolderSpace.restrictL_euclideanSecondOrderCoeff` and its first- and
   zeroth-order analogues).
-* `TauCeti.ParabolicCkHolderSpace.continuous_initialDataL` and
-  `TauCeti.ParabolicCkHolderSpace.continuousAt_inverse_initialDataL`: continuity of the
+* {forward}`TauCeti.ParabolicCkHolderSpace.continuous_initialDataL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.continuousAt_inverse_initialDataL`: continuity of the
   initial-data operator, and of the inverse of an invertible one, in the coefficients.
-* `TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_parabolicOperatorL`: the operator commutes with
-  the inclusions between orders, as do its parts
-  (`TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_timeDerivL` and
-  `TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_spatialOperatorL`) and the initial data
-  (`TauCeti.ParabolicCkHolderSpace.initialDataL_inclusionOfLEL_fst` and
-  `TauCeti.ParabolicCkHolderSpace.coe_initialDataL_inclusionOfLEL_snd`).
-* `TauCeti.ParabolicCkHolderSpace.euclideanSecondOrderCoeff`, `euclideanFirstOrderCoeff` and
-  `euclideanZerothOrderCoeff`: the coefficient fields on `ℝⁿ` assembled from scalar coefficients,
-  the order-`k` forms of `TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff`,
-  `euclideanFirstOrderCoeff` and `euclideanZerothOrderCoeff`, with which they agree at order zero
-  (`TauCeti.ParabolicCkHolderSpace.equivHolderSpace_euclideanParabolicOperatorL`), bounded by the
-  norms of the scalar coefficients
-  (`TauCeti.ParabolicCkHolderSpace.norm_euclideanSecondOrderCoeff_le` and its first- and
+* {forward}`TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_parabolicOperatorL`: the operator commutes
+  with the inclusions between orders, as do its parts
+  ({forward}`TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_timeDerivL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_spatialOperatorL`) and the initial data
+  ({forward}`TauCeti.ParabolicCkHolderSpace.initialDataL_inclusionOfLEL_fst` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.coe_initialDataL_inclusionOfLEL_snd`).
+* {forward}`TauCeti.ParabolicCkHolderSpace.euclideanSecondOrderCoeff`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanFirstOrderCoeff)}`euclideanFirstOrderCoeff`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanZerothOrderCoeff)}`euclideanZerothOrderCoeff`:
+  the coefficient fields on $`\mathbb{R}^n` assembled from scalar coefficients, the order-$`k` forms
+  of {name}`TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanFirstOrderCoeff)}`euclideanFirstOrderCoeff`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanZerothOrderCoeff)}`euclideanZerothOrderCoeff`,
+  with which they agree at order zero
+  ({forward}`TauCeti.ParabolicCkHolderSpace.equivHolderSpace_euclideanParabolicOperatorL`), bounded
+  by the norms of the scalar coefficients
+  ({forward}`TauCeti.ParabolicCkHolderSpace.norm_euclideanSecondOrderCoeff_le` and its first- and
   zeroth-order analogues), linear in them, and continuous in them
-  (`TauCeti.ParabolicCkHolderSpace.continuous_euclideanSecondOrderCoeff` and its first- and
+  ({forward}`TauCeti.ParabolicCkHolderSpace.continuous_euclideanSecondOrderCoeff` and its first- and
   zeroth-order analogues).
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -117,8 +131,9 @@ variable (hα : α ≤ 1) (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →
   (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
   (C : ParabolicCkHolderSpace k α E (F →L[ℝ] F) hab)
 
-/-- The spatial operator `L u = A·D_x²u + B·D_xu + C·u` as a function: the Hessian, the gradient
-and the value of `u` are brought to the order `k` of the coefficients and multiplied pointwise. -/
+/-- The spatial operator $`L u = A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` as a function: the
+Hessian, the gradient and the value of {lean}`u` are brought to the order {lean}`k` of the
+coefficients and multiplied pointwise. -/
 private def spatialOperator (u : ParabolicCkHolderSpace (k + 2) α E F hab) :
     ParabolicCkHolderSpace k α E F hab :=
   (ContinuousLinearMap.id ℝ _).compParabolicCkHolder₂ hα A
@@ -137,8 +152,8 @@ private theorem spatialOperator_apply (u : ParabolicCkHolderSpace (k + 2) α E F
     inclusionL_apply]
   rw [spatialFDerivL_spatialFDerivL_apply, spatialFDerivL_apply_eq_spatialFDerivBCF]
 
-/-- The spatial operator as a function, at a point `(x, t)`: the coefficients applied to the
-second and first Fréchet derivatives and to the value of `u` on its time slice. -/
+/-- The spatial operator as a function, at a point $`(x, t)`: the coefficients applied to the
+second and first Fréchet derivatives and to the value of {lean}`u` on its time slice. -/
 private theorem spatialOperator_slabMk (u : ParabolicCkHolderSpace (k + 2) α E F hab) (x : E)
     (t : Icc a b) :
     spatialOperator hα A B C u (slabMk x t) =
@@ -152,8 +167,8 @@ private theorem spatialOperator_slabMk (u : ParabolicCkHolderSpace (k + 2) α E 
     inclusionL_apply]
   rw [spatialFDerivL_slabMk, h, spatialFDerivL_slabMk]
 
-/-- The norm of a pointwise product with a coefficient of order `k` is at most
-`21 (k + 1)² 2ᵏ ‖D‖ ‖v‖`. -/
+/-- The norm of a pointwise product with a coefficient of order {lean}`k` is at most
+$`21 (k + 1)^2 2^k \|D\| \|v\|`. -/
 private theorem norm_id_compParabolicCkHolder₂_apply_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (D : ParabolicCkHolderSpace k α E (G →L[ℝ] F) hab)
     (v : ParabolicCkHolderSpace k α E G hab) :
@@ -205,10 +220,11 @@ private theorem norm_spatialOperator_le (u : ParabolicCkHolderSpace (k + 2) α E
           K * ‖C‖ * (8 * (k + 1) ^ 2 * (8 * (k + 1 + 1) ^ 2 * ‖u‖)) := by linarith
     _ = _ := by ring
 
-/-- **The spatial operator** `L u = A·D_x²u + B·D_xu + C·u` with coefficient fields in
-`C_{par,b}^{k+α}`, as a continuous linear map from `C_{par,b}^{(k+2)+α}` to `C_{par,b}^{k+α}`. Its
-values are given by `ParabolicCkHolderSpace.spatialOperatorL_apply` in terms of the fields of `u`
-and by `ParabolicCkHolderSpace.spatialOperatorL_slabMk` in terms of the derivatives of its time
+/-- *The spatial operator* $`L u = A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` with coefficient
+fields in $`C_{par,b}^{k+\alpha}`, as a continuous linear map from $`C_{par,b}^{(k+2)+\alpha}` to
+$`C_{par,b}^{k+\alpha}`. Its values are given by
+{forward}`ParabolicCkHolderSpace.spatialOperatorL_apply` in terms of the fields of $`u` and by
+{forward}`ParabolicCkHolderSpace.spatialOperatorL_slabMk` in terms of the derivatives of its time
 slices. -/
 def spatialOperatorL :
     ParabolicCkHolderSpace (k + 2) α E F hab →L[ℝ] ParabolicCkHolderSpace k α E F hab :=
@@ -223,8 +239,8 @@ def spatialOperatorL :
           FunLike.coe_smul, RingHom.id_apply, smul_add] }
     _ (norm_spatialOperator_le hα A B C)
 
-/-- The values of the spatial operator, in terms of the fields `D_t^0 D_x^2 u` and `D_t^0 D_x^1 u`
-of `u`. -/
+/-- The values of the spatial operator, in terms of the fields $`D_t^0 D_x^2 u` and $`D_t^0 D_x^1 u`
+of {lean}`u`. -/
 @[simp]
 theorem spatialOperatorL_apply (u : ParabolicCkHolderSpace (k + 2) α E F hab)
     (p : slab (E := E) a b) :
@@ -234,8 +250,8 @@ theorem spatialOperatorL_apply (u : ParabolicCkHolderSpace (k + 2) α E F hab)
   rw [spatialOperatorL, LinearMap.mkContinuous_apply]
   exact spatialOperator_apply hα A B C u p
 
-/-- The values of the spatial operator at `(x, t)`, in terms of the first and second Fréchet
-derivatives of the time slice `y ↦ u (y, t)`. -/
+/-- The values of the spatial operator at $`(x, t)`, in terms of the first and second Fréchet
+derivatives of the time slice $`y \mapsto u (y, t)`. -/
 theorem spatialOperatorL_slabMk (u : ParabolicCkHolderSpace (k + 2) α E F hab) (x : E)
     (t : Icc a b) :
     spatialOperatorL hα A B C u (slabMk x t) =
@@ -244,18 +260,19 @@ theorem spatialOperatorL_slabMk (u : ParabolicCkHolderSpace (k + 2) α E F hab) 
   rw [spatialOperatorL, LinearMap.mkContinuous_apply]
   exact spatialOperator_slabMk hα A B C u x t
 
-/-- **The operator bound for the spatial operator.**
-`‖L‖ ≤ 21 (k + 1)² 2ᵏ (‖A‖ + 8 (k + 1)² ‖B‖ + 64 (k + 1)² (k + 2)² ‖C‖)`, uniformly over the
-spaces and the slab. The factors `8 (k + 1)²` and `64 (k + 1)² (k + 2)²` bound the inclusions
-through which the gradient and the value of `u` enter. -/
+/-- *The operator bound for the spatial operator.*
+$`\|L\| \le 21 (k + 1)^2 2^k (\|A\| + 8 (k + 1)^2 \|B\| + 64 (k + 1)^2 (k + 2)^2 \|C\|)`, uniformly
+over the spaces and the slab. The factors $`8 (k + 1)^2` and $`64 (k + 1)^2 (k + 2)^2` bound the
+inclusions through which the gradient and the value of $`u` enter. -/
 theorem norm_spatialOperatorL_le :
     ‖spatialOperatorL hα A B C‖ ≤ 21 * (k + 1) ^ 2 * 2 ^ k *
       (‖A‖ + 8 * (k + 1) ^ 2 * ‖B‖ + 64 * (k + 1) ^ 2 * (k + 2) ^ 2 * ‖C‖) :=
   LinearMap.mkContinuous_norm_le _ (by positivity) _
 
-/-- **The parabolic operator** `P u = ∂ₜu - A·D_x²u - B·D_xu - C·u` with coefficient fields in
-`C_{par,b}^{k+α}`, as a continuous linear map from `C_{par,b}^{(k+2)+α}` to `C_{par,b}^{k+α}`. The
-time derivative is taken within `[a, b]`, so one-sided at the endpoints. -/
+/-- *The parabolic operator* $`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u`
+with coefficient fields in $`C_{par,b}^{k+\alpha}`, as a continuous linear map from
+$`C_{par,b}^{(k+2)+\alpha}` to $`C_{par,b}^{k+\alpha}`. The time derivative is taken within
+$`[a, b]`, so one-sided at the endpoints. -/
 def parabolicOperatorL :
     ParabolicCkHolderSpace (k + 2) α E F hab →L[ℝ] ParabolicCkHolderSpace k α E F hab :=
   timeDerivL k α E F hab - spatialOperatorL hα A B C
@@ -263,7 +280,7 @@ def parabolicOperatorL :
 theorem parabolicOperatorL_def :
     parabolicOperatorL hα A B C = timeDerivL k α E F hab - spatialOperatorL hα A B C := (rfl)
 
-/-- The values of the parabolic operator, in terms of the fields of `u`. -/
+/-- The values of the parabolic operator, in terms of the fields of {lean}`u`. -/
 @[simp]
 theorem parabolicOperatorL_apply (u : ParabolicCkHolderSpace (k + 2) α E F hab)
     (p : slab (E := E) a b) :
@@ -273,9 +290,9 @@ theorem parabolicOperatorL_apply (u : ParabolicCkHolderSpace (k + 2) α E F hab)
   rw [parabolicOperatorL_def, _root_.sub_apply, coe_sub, Pi.sub_apply,
     timeDerivL_apply, spatialOperatorL_apply]
 
-/-- The values of the parabolic operator at `(x, t)`, in terms of the time derivative within
-`[a, b]` and the spatial Fréchet derivatives of `u`: this is the equation
-`∂ₜu - A·D_x²u - B·D_xu - C·u` read classically. -/
+/-- The values of the parabolic operator at $`(x, t)`, in terms of the time derivative within
+$`[a, b]` and the spatial Fréchet derivatives of {lean}`u`: this is the equation
+$`\partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u` read classically. -/
 theorem parabolicOperatorL_slabMk (u : ParabolicCkHolderSpace (k + 2) α E F hab) (x : E)
     (t : Icc a b) :
     parabolicOperatorL hα A B C u (slabMk x t) =
@@ -286,16 +303,16 @@ theorem parabolicOperatorL_slabMk (u : ParabolicCkHolderSpace (k + 2) α E F hab
   rw [parabolicOperatorL_def, _root_.sub_apply, coe_sub, Pi.sub_apply,
     timeDerivL_slabMk, spatialOperatorL_slabMk]
 
-/-- **The operator bound for the parabolic operator.**
-`‖P‖ ≤ 1 + 21 (k + 1)² 2ᵏ (‖A‖ + 8 (k + 1)² ‖B‖ + 64 (k + 1)² (k + 2)² ‖C‖)`, uniformly over the
-spaces and the slab. -/
+/-- *The operator bound for the parabolic operator.*
+$`\|P\| \le 1 + 21 (k + 1)^2 2^k (\|A\| + 8 (k + 1)^2 \|B\| + 64 (k + 1)^2 (k + 2)^2 \|C\|)`,
+uniformly over the spaces and the slab. -/
 theorem norm_parabolicOperatorL_le :
     ‖parabolicOperatorL hα A B C‖ ≤ 1 + 21 * (k + 1) ^ 2 * 2 ^ k *
       (‖A‖ + 8 * (k + 1) ^ 2 * ‖B‖ + 64 * (k + 1) ^ 2 * (k + 2) ^ 2 * ‖C‖) :=
   (norm_sub_le _ _).trans (add_le_add norm_timeDerivL_le_one (norm_spatialOperatorL_le hα A B C))
 
-/-- The parabolic operator commutes with restriction to a smaller slab: restricting `u` and the
-coefficient fields `A`, `B`, `C` to `E × [a', b']` restricts `P u`. -/
+/-- The parabolic operator commutes with restriction to a smaller slab: restricting {lean}`u` and
+the coefficient fields {lean}`A`, {lean}`B`, {lean}`C` to $`E \times [a', b']` restricts $`P u`. -/
 theorem parabolicOperatorL_restrictL {a' b' : ℝ} (ha : a ≤ a') (hb : b' ≤ b) (hab' : a' < b')
     (u : ParabolicCkHolderSpace (k + 2) α E F hab) :
     parabolicOperatorL hα (restrictL ha hb hab' A) (restrictL ha hb hab' B)
@@ -303,8 +320,9 @@ theorem parabolicOperatorL_restrictL {a' b' : ℝ} (ha : a ≤ a') (hb : b' ≤ 
       restrictL ha hb hab' (parabolicOperatorL hα A B C u) :=
   ext fun p ↦ by simp
 
-/-- The initial-data operator `u ↦ (P u, u(·, a))` from `C_{par,b}^{(k+2)+α}` to
-`C_{par,b}^{k+α} × C_b^{k+2,α}`: the forcing and the initial spatial trace of `u`. -/
+/-- The initial-data operator $`u \mapsto (P u, u(\cdot, a))` from $`C_{par,b}^{(k+2)+\alpha}` to
+$`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}`: the forcing and the initial spatial trace of $`u`.
+-/
 def initialDataL :
     ParabolicCkHolderSpace (k + 2) α E F hab →L[ℝ]
       ParabolicCkHolderSpace k α E F hab × CkHolderSpace (k + 2) α E F :=
@@ -367,9 +385,9 @@ theorem parabolicOperatorL_sub_parabolicOperatorL :
   rw [spatialOperatorL_sub, parabolicOperatorL_def, parabolicOperatorL_def]
   abel
 
-/-- **Lipschitz dependence on the coefficients.** In operator norm,
-`‖P_{A,B,C} - P_{A',B',C'}‖ ≤
-  21 (k + 1)² 2ᵏ (‖A - A'‖ + 8 (k + 1)² ‖B - B'‖ + 64 (k + 1)² (k + 2)² ‖C - C'‖)`. -/
+/-- *Lipschitz dependence on the coefficients.* In operator norm,
+$`\|P_{A,B,C} - P_{A',B',C'}\| \le 21 (k + 1)^2 2^k (\|A - A'\| + 8 (k + 1)^2 \|B - B'\| + 64 (k + 1)^2 (k + 2)^2 \|C - C'\|)`.
+-/
 theorem norm_parabolicOperatorL_sub_le :
     ‖parabolicOperatorL hα A B C - parabolicOperatorL hα A' B' C'‖ ≤
       21 * (k + 1) ^ 2 * 2 ^ k *
@@ -411,9 +429,9 @@ theorem continuous_initialDataL :
   exact squeeze_zero (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_initialDataL_sub_le hα)
     (Continuous.tendsto' (by fun_prop) x 0 (by simp))
 
-/-- **The solution operator depends continuously on the coefficients.** If the initial-data
-operator with coefficients `(A, B, C)` is invertible, its inverse is continuous in operator norm
-as a function of the coefficients at `(A, B, C)`. -/
+/-- *The solution operator depends continuously on the coefficients.* If the initial-data
+operator with coefficients $`(A, B, C)` is invertible, its inverse is continuous in operator norm
+as a function of the coefficients at $`(A, B, C)`. -/
 theorem continuousAt_inverse_initialDataL [CompleteSpace F]
     (h : (initialDataL hα A B C).IsInvertible) :
     ContinuousAt (fun abc : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab ×
@@ -427,10 +445,10 @@ end Coefficients
 
 /-! ### Order zero -/
 
-/-- **Agreement at order zero.** For coefficients of order zero and `u` of order two, the
-parabolic operator is the operator `TauCeti.ParabolicC2HolderSpace.parabolicOperatorL` on
-`C_b^{2+α,1+α/2}`, under the identifications of `C_{par,b}^{0+α}` with `C_b^{α,α/2}` and of
-`C_{par,b}^{2+α}` with `C_b^{2+α,1+α/2}`. -/
+/-- *Agreement at order zero.* For coefficients of order zero and {lean}`u` of order two, the
+parabolic operator is the operator {name}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL` on
+$`C_b^{2+\alpha,1+\alpha/2}`, under the identifications of $`C_{par,b}^{0+\alpha}` with
+$`C_b^{\alpha,\alpha/2}` and of $`C_{par,b}^{2+\alpha}` with $`C_b^{2+\alpha,1+\alpha/2}`. -/
 theorem equivHolderSpace_parabolicOperatorL (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace 0 α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace 0 α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -443,8 +461,8 @@ theorem equivHolderSpace_parabolicOperatorL (hα : α ≤ 1)
 
 /-! ### Reading the operator at a lower order -/
 
-/-- The time derivative commutes with the inclusions between orders: reading `∂ₜu` at a lower
-order `m` is differentiating `u` read at order `m + 2`. -/
+/-- The time derivative commutes with the inclusions between orders: reading $`\partial_t u` at a
+lower order {lean}`m` is differentiating {lean}`u` read at order $`m + 2`. -/
 theorem inclusionOfLEL_timeDerivL (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (u : ParabolicCkHolderSpace (k + 2) α E F hab) :
     inclusionOfLEL hα h (timeDerivL k α E F hab u) =
@@ -453,8 +471,8 @@ theorem inclusionOfLEL_timeDerivL (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     simp only [inclusionOfLEL_apply, timeDerivL_apply,
       mixedDerivL_inclusionOfLEL hα (Nat.add_le_add_right h 2) u (r := 1) (m := 0) (by omega)]
 
-/-- The spatial operator commutes with the inclusions between orders: reading `L u` at a lower
-order `m` is applying the operator with the coefficients and `u` read at that order. -/
+/-- The spatial operator commutes with the inclusions between orders: reading $`L u` at a lower
+order {lean}`m` is applying the operator with the coefficients and {lean}`u` read at that order. -/
 theorem inclusionOfLEL_spatialOperatorL (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -469,8 +487,8 @@ theorem inclusionOfLEL_spatialOperatorL (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     mixedDerivL_inclusionOfLEL hα h₂ u (r := 0) (m := 2) (by omega),
     mixedDerivL_inclusionOfLEL hα h₂ u (r := 0) (m := 1) (by omega)]
 
-/-- The parabolic operator commutes with the inclusions between orders: reading `P u` at a lower
-order `m` is applying the operator with the coefficients and `u` read at that order. -/
+/-- The parabolic operator commutes with the inclusions between orders: reading $`P u` at a lower
+order {lean}`m` is applying the operator with the coefficients and {lean}`u` read at that order. -/
 theorem inclusionOfLEL_parabolicOperatorL (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -488,8 +506,8 @@ theorem coe_spatialTraceL_inclusionOfLEL (hα : α ≤ 1) {m n : ℕ} (h : m ≤
     ⇑(spatialTraceL t (inclusionOfLEL hα h u)) = ⇑(spatialTraceL t u) :=
   funext fun x ↦ by simp
 
-/-- Reading `u` and the coefficients at a lower order `m` reads the forcing of the initial data at
-that order. -/
+/-- Reading {lean}`u` and the coefficients at a lower order {lean}`m` reads the forcing of the
+initial data at that order. -/
 theorem initialDataL_inclusionOfLEL_fst (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -500,7 +518,7 @@ theorem initialDataL_inclusionOfLEL_fst (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
       inclusionOfLEL hα h (initialDataL hα A B C u).1 := by
   rw [initialDataL_fst, initialDataL_fst, inclusionOfLEL_parabolicOperatorL]
 
-/-- Reading `u` and the coefficients at a lower order keeps the initial trace. -/
+/-- Reading {lean}`u` and the coefficients at a lower order keeps the initial trace. -/
 theorem coe_initialDataL_inclusionOfLEL_snd (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -513,9 +531,10 @@ theorem coe_initialDataL_inclusionOfLEL_snd (hα : α ≤ 1) {m : ℕ} (h : m �
 
 /-! ### Coordinate coefficients on Euclidean space
 
-These are the order-`k` forms of the order-two coefficient fields
-`TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff`, `euclideanFirstOrderCoeff` and
-`euclideanZerothOrderCoeff`, and agree with them at order zero. -/
+These are the order-$`k` forms of the order-two coefficient fields
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff`,
+{forward}`euclideanFirstOrderCoeff` and {forward}`euclideanZerothOrderCoeff`, and agree with them at
+order zero. -/
 
 section Euclidean
 
@@ -538,8 +557,9 @@ local instance instNormedSpaceEuclideanHessian :
 
 variable [DecidableEq ι] {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- The second-order coefficient field `H ↦ aⁱʲ H(eᵢ, eⱼ)` on `ℝⁿ = EuclideanSpace ℝ ι`, assembled
-from scalar coefficients `aⁱʲ` in `C_{par,b}^{k+α}`. -/
+/-- The second-order coefficient field $`H \mapsto a^{ij} H(e_i, e_j)` on $`\mathbb{R}^n` (that is,
+{lean}`EuclideanSpace ℝ ι`), assembled from scalar coefficients $`a^{ij}` in
+$`C_{par,b}^{k+\alpha}`. -/
 def euclideanSecondOrderCoeff
     (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι)
@@ -549,8 +569,9 @@ def euclideanSecondOrderCoeff
       (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ ι →L[ℝ] ℝ)
         (EuclideanSpace.single i (1 : ℝ))))) (a i j)
 
-/-- The first-order coefficient field `v ↦ bⁱ v(eᵢ)` on `ℝⁿ = EuclideanSpace ℝ ι`, assembled from
-scalar coefficients `bⁱ` in `C_{par,b}^{k+α}`. -/
+/-- The first-order coefficient field $`v \mapsto b^i v(e_i)` on $`\mathbb{R}^n` (that is,
+{lean}`EuclideanSpace ℝ ι`), assembled from scalar coefficients $`b^i` in $`C_{par,b}^{k+\alpha}`.
+-/
 def euclideanFirstOrderCoeff (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ((EuclideanSpace ℝ ι →L[ℝ] ℝ) →L[ℝ] ℝ) ht :=
   ∑ i, compLeftL (ContinuousLinearMap.toSpanSingleton ℝ
@@ -558,8 +579,8 @@ def euclideanFirstOrderCoeff (b : ι → ParabolicCkHolderSpace k α (EuclideanS
       (EuclideanSpace ℝ ι →L[ℝ] ℝ) →L[ℝ] ℝ)) (b i)
 
 omit [DecidableEq ι] in
-/-- The zeroth-order coefficient field `y ↦ c y`, assembled from a scalar coefficient `c` in
-`C_{par,b}^{k+α}`. -/
+/-- The zeroth-order coefficient field $`y \mapsto c y`, assembled from a scalar coefficient
+{lean}`c` in $`C_{par,b}^{k+\alpha}`. -/
 def euclideanZerothOrderCoeff (c : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) (ℝ →L[ℝ] ℝ) ht :=
   compLeftL (ContinuousLinearMap.toSpanSingleton ℝ (ContinuousLinearMap.id ℝ ℝ)) c
@@ -592,8 +613,8 @@ theorem euclideanZerothOrderCoeff_apply
   simp [euclideanZerothOrderCoeff]
 
 /-- The second-order coefficient field is bounded by the sum of the norms of its scalar
-coefficients: `‖H ↦ aⁱʲ H(eᵢ, eⱼ)‖ ≤ ∑ᵢⱼ ‖aⁱʲ‖`. This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.norm_euclideanSecondOrderCoeff_le`. -/
+coefficients: $`\|H \mapsto a^{ij} H(e_i, e_j)\| \le \sum_{ij} \|a^{ij}\|`. This is the
+order-{lean}`k` form of {name}`TauCeti.ParabolicC2HolderSpace.norm_euclideanSecondOrderCoeff_le`. -/
 theorem norm_euclideanSecondOrderCoeff_le
     (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
     ‖euclideanSecondOrderCoeff a‖ ≤ ∑ i, ∑ j, ‖a i j‖ := by
@@ -609,8 +630,8 @@ theorem norm_euclideanSecondOrderCoeff_le
   exact (norm_compLeftL_le _).trans ((ContinuousLinearMap.norm_toSpanSingleton _).trans_le he)
 
 /-- The first-order coefficient field is bounded by the sum of the norms of its scalar
-coefficients: `‖v ↦ bⁱ v(eᵢ)‖ ≤ ∑ᵢ ‖bⁱ‖`. This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.norm_euclideanFirstOrderCoeff_le`. -/
+coefficients: $`\|v \mapsto b^i v(e_i)\| \le \sum_i \|b^i\|`. This is the order-{lean}`k` form of
+{name}`TauCeti.ParabolicC2HolderSpace.norm_euclideanFirstOrderCoeff_le`. -/
 theorem norm_euclideanFirstOrderCoeff_le
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
     ‖euclideanFirstOrderCoeff b‖ ≤ ∑ i, ‖b i‖ := by
@@ -624,8 +645,9 @@ theorem norm_euclideanFirstOrderCoeff_le
   exact (norm_compLeftL_le _).trans ((ContinuousLinearMap.norm_toSpanSingleton _).trans_le he)
 
 omit [DecidableEq ι] in
-/-- The zeroth-order coefficient field `y ↦ c y` is bounded by the norm of `c`. This is the
-order-`k` form of `TauCeti.ParabolicC2HolderSpace.norm_euclideanZerothOrderCoeff_le`. -/
+/-- The zeroth-order coefficient field $`y \mapsto c y` is bounded by the norm of {lean}`c`. This is
+the order-{lean}`k` form of
+{name}`TauCeti.ParabolicC2HolderSpace.norm_euclideanZerothOrderCoeff_le`. -/
 theorem norm_euclideanZerothOrderCoeff_le
     (c : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
     ‖euclideanZerothOrderCoeff c‖ ≤ ‖c‖ :=
@@ -732,7 +754,7 @@ theorem inclusionOfLEL_euclideanZerothOrderCoeff (hα : α ≤ 1) {m : ℕ} (h :
       euclideanZerothOrderCoeff (inclusionOfLEL hα h c) :=
   ext fun _ ↦ ContinuousLinearMap.ext fun _ ↦ by simp
 
-/-- Reading the coefficients `aⁱʲ` at a lower order preserves uniform ellipticity, with the same
+/-- Reading the coefficients $`a^{ij}` at a lower order preserves uniform ellipticity, with the same
 constant. -/
 theorem ellipticity_inclusionOfLEL (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht}
@@ -747,7 +769,7 @@ section Restriction
 variable {t₀' t₁' : ℝ} (h₀ : t₀ ≤ t₀') (h₁ : t₁' ≤ t₁) (ht' : t₀' < t₁')
 
 /-- Restricting the second-order coefficient field to a smaller slab restricts its scalar
-coefficients `aⁱʲ`. -/
+coefficients $`a^{ij}`. -/
 @[simp]
 theorem restrictL_euclideanSecondOrderCoeff
     (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
@@ -756,7 +778,7 @@ theorem restrictL_euclideanSecondOrderCoeff
   ext fun _ ↦ ContinuousLinearMap.ext fun _ ↦ by simp
 
 /-- Restricting the first-order coefficient field to a smaller slab restricts its scalar
-coefficients `bⁱ`. -/
+coefficients $`b^i`. -/
 @[simp]
 theorem restrictL_euclideanFirstOrderCoeff
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
@@ -766,7 +788,7 @@ theorem restrictL_euclideanFirstOrderCoeff
 
 omit [DecidableEq ι] in
 /-- Restricting the zeroth-order coefficient field to a smaller slab restricts its scalar
-coefficient `c`. -/
+coefficient {lean}`c`. -/
 @[simp]
 theorem restrictL_euclideanZerothOrderCoeff
     (c : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht) :
@@ -781,8 +803,8 @@ an expected type, as `(equivHolderSpace c :)`: unifying their type with that of 
 coefficient spaces first makes elaboration time out. -/
 
 /-- At order zero, the second-order coefficient field is
-`TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff` of the scalar coefficients read in
-`C_b^{α,α/2}`. -/
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff` of the scalar coefficients read in
+$`C_b^{\alpha,\alpha/2}`. -/
 theorem equivHolderSpace_euclideanSecondOrderCoeff
     (a : ι → ι → ParabolicCkHolderSpace 0 α (EuclideanSpace ℝ ι) ℝ ht) :
     equivHolderSpace (euclideanSecondOrderCoeff a) =
@@ -790,8 +812,8 @@ theorem equivHolderSpace_euclideanSecondOrderCoeff
   HolderSpace.ext fun _ ↦ ContinuousLinearMap.ext fun _ ↦ by simp [equivHolderSpace_apply]
 
 /-- At order zero, the first-order coefficient field is
-`TauCeti.ParabolicC2HolderSpace.euclideanFirstOrderCoeff` of the scalar coefficients read in
-`C_b^{α,α/2}`. -/
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanFirstOrderCoeff` of the scalar coefficients read in
+$`C_b^{\alpha,\alpha/2}`. -/
 theorem equivHolderSpace_euclideanFirstOrderCoeff
     (b : ι → ParabolicCkHolderSpace 0 α (EuclideanSpace ℝ ι) ℝ ht) :
     equivHolderSpace (euclideanFirstOrderCoeff b) =
@@ -800,18 +822,18 @@ theorem equivHolderSpace_euclideanFirstOrderCoeff
 
 omit [DecidableEq ι] in
 /-- At order zero, the zeroth-order coefficient field is
-`TauCeti.ParabolicC2HolderSpace.euclideanZerothOrderCoeff` of the scalar coefficient read in
-`C_b^{α,α/2}`. -/
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanZerothOrderCoeff` of the scalar coefficient read in
+$`C_b^{\alpha,\alpha/2}`. -/
 theorem equivHolderSpace_euclideanZerothOrderCoeff
     (c : ParabolicCkHolderSpace 0 α (EuclideanSpace ℝ ι) ℝ ht) :
     equivHolderSpace (euclideanZerothOrderCoeff c) =
       ParabolicC2HolderSpace.euclideanZerothOrderCoeff (equivHolderSpace c :) :=
   HolderSpace.ext fun _ ↦ ContinuousLinearMap.ext fun _ ↦ by simp [equivHolderSpace_apply]
 
-/-- **Agreement at order zero for coordinate coefficients.** For scalar coefficients of order
-zero and `u` of order two, the Euclidean parabolic operator is
-`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL` on `C_b^{2+α,1+α/2}`, with the
-coefficients read in `C_b^{α,α/2}`. -/
+/-- *Agreement at order zero for coordinate coefficients.* For scalar coefficients of order zero and
+{lean}`u` of order two, the Euclidean parabolic operator is
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL` on $`C_b^{2+\alpha,1+\alpha/2}`,
+with the coefficients read in $`C_b^{\alpha,\alpha/2}`. -/
 theorem equivHolderSpace_euclideanParabolicOperatorL (hα : α ≤ 1)
     (a : ι → ι → ParabolicCkHolderSpace 0 α (EuclideanSpace ℝ ι) ℝ ht)
     (b : ι → ParabolicCkHolderSpace 0 α (EuclideanSpace ℝ ι) ℝ ht)

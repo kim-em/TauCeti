@@ -16,85 +16,96 @@ import TauCeti.Analysis.Semigroups.Resolvent.Identity
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator of the heat semigroup is the Laplacian
 
-Let `E` be a finite-dimensional real inner product space, `F` a real Banach space and
-`1 ≤ p < ∞`. The heat semigroup `e^{tΔ}` on `Lᵖ(E; F)` (`TauCeti.heatSemigroup`) is convolution
-with the heat kernel `K_t`. This file shows that on functions `φ` of class `C²` with compact
-support its generator is the Laplacian:
+Let $`E` be a finite-dimensional real inner product space, $`F` a real Banach space and
+$`1 \le p < \infty`. The heat semigroup $`e^{t\Delta}` on $`L^p(E; F)`
+({name}`TauCeti.heatSemigroup`) is convolution with the heat kernel $`K_t`. This file shows that on
+functions $`\varphi` of class $`C^2` with compact support its generator is the Laplacian:
 
-`(e^{tΔ} φ - φ) / t → Δ φ` in `Lᵖ` as `t → 0⁺`,
+$`(e^{t\Delta} \varphi - \varphi) / t \to \Delta \varphi` in $`L^p` as $`t \to 0^+`,
 
-so `φ` lies in the domain of the generator `A` and `A φ = Δ φ`. Here `Δ` is Mathlib's Laplacian,
-the sum of the pure second derivatives, so that `e^{tΔ}` solves `∂ₜu = Δu`.
+so $`\varphi` lies in the domain of the generator $`A` and $`A \varphi = \Delta \varphi`. Here
+$`\Delta` is Mathlib's Laplacian, the sum of the pure second derivatives, so that $`e^{t\Delta}`
+solves $`\partial_t u = \Delta u`.
 
-The proof is Duhamel's formula `(K_t ⋆ φ)(x) - φ(x) = ∫₀ᵗ (K_s ⋆ Δ φ)(x) ds` at every point `x`
-(`TauCeti.heatKernel_convolution_sub_eq_integral`). Integrating over sets of finite measure and
-exchanging the two integrals lifts this to the identity `e^{tΔ} φ - φ = ∫₀ᵗ e^{sΔ} (Δ φ) ds` of
-`Lᵖ`-valued integrals. The average of the orbit of `Δ φ` over `(0, t]` tends to `Δ φ` by strong
-continuity (`TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_average_orbit_zero`).
+The proof is Duhamel's formula
+$`(K_t \star \varphi)(x) - \varphi(x) = \int_0^t (K_s \star \Delta \varphi)(x) \, ds` at every point
+$`x` ({name}`TauCeti.heatKernel_convolution_sub_eq_integral`). Integrating over sets of finite
+measure and exchanging the two integrals lifts this to the identity
+$`e^{t\Delta} \varphi - \varphi = \int_0^t e^{s\Delta} (\Delta \varphi) \, ds` of $`L^p`-valued
+integrals. The average of the orbit of $`\Delta \varphi` over $`(0, t]` tends to $`\Delta \varphi`
+by strong continuity
+({name}`TauCeti.Semigroups.StronglyContinuousSemigroup.tendsto_average_orbit_zero`).
 
 ## The full generator
 
 The generator is then identified completely: it is the Laplacian in the sense of distributions,
-`TauCeti.weakLaplacianLp`, whose domain is `{f ∈ Lᵖ : Δf ∈ Lᵖ}`
-(`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). For scalar-valued functions and
-`1 < p < ∞` this domain is the Sobolev space `W^{2,p}`, by the Calderón–Zygmund estimates, while
-for `p = 1` and `dim E ≥ 2` it is strictly larger than `W^{2,1}`. Both facts are proved in
-`TauCeti.Analysis.PDE.HeatKernel.SobolevDomain`, not here.
+{name}`TauCeti.weakLaplacianLp`, whose domain is $`\{f \in L^p : \Delta f \in L^p\}`
+({forward}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). For scalar-valued functions and
+$`1 < p < \infty` this domain is the Sobolev space $`W^{2,p}`, by the Calderón–Zygmund estimates,
+while for $`p = 1` and $`\dim E \ge 2` it is strictly larger than $`W^{2,1}`. Both facts are proved
+in {module -checked}`TauCeti.Analysis.PDE.HeatKernel.SobolevDomain`, not here.
 
-One inclusion comes from mollification. For a kernel `ρ` of class `C²` with compact support,
-convolution with `ρ` commutes with the heat semigroup, and the difference quotients of the
-semigroup at `ρ ⋆ f` are convolutions of `f` with the `L¹` difference quotients at `ρ`. By Young's
-inequality and the convergence above in `L¹`, they converge to `Δρ ⋆ f`
-(`TauCeti.tendsto_heatSemigroup_convolutionLp_sub`). So `A (ρ ⋆ f) = Δρ ⋆ f = ρ ⋆ A f` for `f` in
-the domain of `A`; both sides are continuous functions, and evaluating at `0` with `ρ = φ(-·)`
-gives `∫ Δφ • f = ∫ φ • A f`. Thus `A` is a restriction of the distributional Laplacian. The two
-operators agree because `1 - A` is onto, `A` being the generator of a contraction semigroup, while
-`1 - Δ` is injective on `{f ∈ Lᵖ : Δf ∈ Lᵖ}` (`TauCeti.smul_sub_weakLaplacianLp_injective`).
+One inclusion comes from mollification. For a kernel $`\rho` of class $`C^2` with compact support,
+convolution with $`\rho` commutes with the heat semigroup, and the difference quotients of the
+semigroup at $`\rho \star f` are convolutions of $`f` with the $`L^1` difference quotients at
+$`\rho`. By Young's inequality and the convergence above in $`L^1`, they converge to
+$`\Delta\rho \star f` ({forward}`TauCeti.tendsto_heatSemigroup_convolutionLp_sub`). So
+$`A(\rho \star f) = \Delta\rho \star f = \rho \star A f` for $`f` in the domain of $`A`; both sides
+are continuous functions, and evaluating at $`0` with $`\rho = \varphi(-\cdot)` gives
+$`\int \Delta\varphi \cdot f = \int \varphi \cdot A f`. Thus $`A` is a restriction of the
+distributional Laplacian. The two operators agree because $`1 - A` is onto, $`A` being the generator
+of a contraction semigroup, while $`1 - \Delta` is injective on $`\{f \in L^p : \Delta f \in L^p\}`
+({name}`TauCeti.smul_sub_weakLaplacianLp_injective`).
 
 ## The heat kernel
 
-The heat kernel itself lies in the domain: for `s > 0` the class of `K_s` in `Lᵖ` is a smooth
-function whose Laplacian `Δ K_s` again lies in `Lᵖ`, so the generator sends it to `Δ K_s`. Since
-the semigroup moves the kernel along its time parameter, `e^{tΔ} K_s = K_{t+s}`
-(`TauCeti.heatSemigroup_realOperator_heatKernel`), the orbit of `K_s` is `τ ↦ K_{τ+s}`, and its
-derivative in `Lᵖ` is `Δ K_{τ+s}`: the heat equation `∂ₜ K = Δ K` of the kernel
-(`TauCeti.hasDerivAt_heatKernel`) holds in `Lᵖ`, not only pointwise.
+The heat kernel itself lies in the domain: for $`s > 0` the class of $`K_s` in $`L^p` is a smooth
+function whose Laplacian $`\Delta K_s` again lies in $`L^p`, so the generator sends it to
+$`\Delta K_s`. Since the semigroup moves the kernel along its time parameter,
+$`e^{t\Delta} K_s = K_{t+s}` ({name}`TauCeti.heatSemigroup_realOperator_heatKernel`), the orbit of
+$`K_s` is $`\tau \mapsto K_{\tau+s}`, and its derivative in $`L^p` is $`\Delta K_{\tau+s}`: the heat
+equation $`\partial_t K = \Delta K` of the kernel ({name}`TauCeti.hasDerivAt_heatKernel`) holds in
+$`L^p`, not only pointwise.
 
 ## Main declarations
 
-* `TauCeti.heatSemigroup_sub_eq_integral`: the identity
-  `e^{tΔ} φ - φ = ∫₀ᵗ e^{sΔ} (Δ φ) ds` in `Lᵖ`, lifting Duhamel's formula
-  `TauCeti.heatKernel_convolution_sub_eq_integral`,
-  `e^{tΔ} φ - φ = ∫₀ᵗ e^{sΔ} (Δ φ) ds`.
-* `TauCeti.tendsto_heatSemigroup_sub`: `(e^{tΔ} φ - φ) / t → Δ φ` in `Lᵖ`.
-* `TauCeti.mem_domain_heatSemigroup` and `TauCeti.generator_heatSemigroup`: `φ` lies in the
-  domain of the generator, which sends it to `Δ φ`.
-* `TauCeti.tendsto_integral_norm_heatKernel_convolution_sub`: for `φ` of class `C²` with compact
-  support, `(K_t ⋆ φ - φ) / t → Δφ` in `L¹`.
-* `TauCeti.tendsto_heatSemigroup_convolutionLp_sub`,
-  `TauCeti.convolutionLp_mem_domain_heatSemigroup` and
-  `TauCeti.generator_heatSemigroup_convolutionLp`: the same for mollified `Lᵖ` functions `ρ ⋆ f`,
-  which the generator sends to `Δρ ⋆ f`.
-* `TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`: the generator is the Laplacian in the
-  sense of distributions on its natural domain.
-* `TauCeti.mem_domain_heatSemigroup_iff`: the domain of the generator consists of the `f ∈ Lᵖ`
-  whose distributional Laplacian lies in `Lᵖ`.
-* `TauCeti.mem_graph_generator_heatSemigroup_heatKernel`,
-  `TauCeti.mem_domain_heatSemigroup_heatKernel` and `TauCeti.generator_heatSemigroup_heatKernel`:
-  for `s > 0`, the class of `K_s` lies in the domain of the generator, which sends it to the
-  class of `Δ K_s`.
-* `TauCeti.hasDerivAt_heatSemigroup_realOperator_heatKernel`: the orbit `τ ↦ K_{τ+s}` of `K_s`
-  has derivative `Δ K_{t+s}` in `Lᵖ` at every `t > 0`.
+* {forward}`TauCeti.heatSemigroup_sub_eq_integral`: the identity
+  $`e^{t\Delta} \varphi - \varphi = \int_0^t e^{s\Delta} (\Delta \varphi) \, ds` in $`L^p`, lifting
+  Duhamel's formula {name}`TauCeti.heatKernel_convolution_sub_eq_integral`,
+  $`e^{t\Delta} \varphi - \varphi = \int_0^t e^{s\Delta} (\Delta \varphi) \, ds`.
+* {forward}`TauCeti.tendsto_heatSemigroup_sub`:
+  $`(e^{t\Delta} \varphi - \varphi) / t \to \Delta \varphi` in $`L^p`.
+* {forward}`TauCeti.mem_domain_heatSemigroup` and {forward}`TauCeti.generator_heatSemigroup`:
+  $`\varphi` lies in the domain of the generator, which sends it to $`\Delta \varphi`.
+* {forward}`TauCeti.tendsto_integral_norm_heatKernel_convolution_sub`: for $`\varphi` of class
+  $`C^2` with compact support, $`(K_t \star \varphi - \varphi) / t \to \Delta\varphi` in $`L^1`.
+* {forward}`TauCeti.tendsto_heatSemigroup_convolutionLp_sub`,
+  {forward}`TauCeti.convolutionLp_mem_domain_heatSemigroup` and
+  {forward}`TauCeti.generator_heatSemigroup_convolutionLp`: the same for mollified $`L^p` functions
+  $`\rho \star f`, which the generator sends to $`\Delta\rho \star f`.
+* {forward}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`: the generator is the Laplacian in
+  the sense of distributions on its natural domain.
+* {forward}`TauCeti.mem_domain_heatSemigroup_iff`: the domain of the generator consists of the
+  $`f \in L^p` whose distributional Laplacian lies in $`L^p`.
+* {forward}`TauCeti.mem_graph_generator_heatSemigroup_heatKernel`,
+  {forward}`TauCeti.mem_domain_heatSemigroup_heatKernel` and
+  {forward}`TauCeti.generator_heatSemigroup_heatKernel`: for $`s > 0`, the class of $`K_s` lies in
+  the domain of the generator, which sends it to the class of $`\Delta K_s`.
+* {forward}`TauCeti.hasDerivAt_heatSemigroup_realOperator_heatKernel`: the orbit
+  $`\tau \mapsto K_{\tau+s}` of $`K_s` has derivative $`\Delta K_{t+s}` in $`L^p` at every $`t > 0`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.3.1 (the fundamental solution of the
+* L. C. Evans, _Partial Differential Equations_, Section 2.3.1 (the fundamental solution of the
   heat equation) and Section 7.4 (semigroup theory).
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (the diffusion semigroup and its generator).
 -/
 
@@ -112,9 +123,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {φ : E → F}
 
-/-- **Duhamel's formula for the heat semigroup.** Let `φ` be of class `C²` with compact support,
-and let `f, g ∈ Lᵖ` be the classes of `φ` and `Δ φ`. Then for `t > 0`,
-`e^{tΔ} f - f = ∫₀ᵗ e^{sΔ} g ds` as `Lᵖ`-valued integrals. -/
+/-- *Duhamel's formula for the heat semigroup.* Let {lean}`φ` be of class $`C^2` with compact
+support, and let $`f, g \in L^p` be the classes of {lean}`φ` and {lean}`Δ φ`. Then for $`t > 0`,
+$`e^{t\Delta} f - f = \int_0^t e^{s\Delta} g \, ds` as $`L^p`-valued integrals. -/
 theorem heatSemigroup_sub_eq_integral (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ)
     (hc : HasCompactSupport φ) {f g : Lp F p (volume : Measure E)} (hf : f =ᵐ[volume] φ)
     (hg : g =ᵐ[volume] Δ φ) {t : ℝ} (ht : 0 < t) :
@@ -169,9 +180,9 @@ theorem heatSemigroup_sub_eq_integral (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ)
     _ = I (∫ s in Ioc 0 t, S.realOperator s g) := I.integral_comp_comm hint
     _ = ∫ x in A, (∫ s in Ioc 0 t, S.realOperator s g) x := Set.setIntegralLp_apply _ _ _
 
-/-- **The heat semigroup differentiates `C²` data into its Laplacian.** Let `φ` be of class `C²`
-with compact support, and let `f, g ∈ Lᵖ` be the classes of `φ` and `Δ φ`. Then
-`(e^{tΔ} f - f) / t → g` in `Lᵖ` as `t → 0⁺`. -/
+/-- *The heat semigroup differentiates $`C^2` data into its Laplacian.* Let {lean}`φ` be of class
+$`C^2` with compact support, and let $`f, g \in L^p` be the classes of {lean}`φ` and {lean}`Δ φ`.
+Then $`(e^{t\Delta} f - f) / t \to g` in $`L^p` as $`t \to 0^+`. -/
 theorem tendsto_heatSemigroup_sub (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ)
     {f g : Lp F p (volume : Measure E)} (hf : f =ᵐ[volume] φ) (hg : g =ᵐ[volume] Δ φ) :
     Tendsto (fun t => (1 / t) • ((heatSemigroup hp).realOperator t f - f)) (𝓝[>] 0) (𝓝 g) :=
@@ -180,7 +191,7 @@ theorem tendsto_heatSemigroup_sub (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ) (hc
       dsimp only
       rw [heatSemigroup_sub_eq_integral hp hφ hc hf hg ht])
 
-/-- **`C²` functions with compact support lie in the domain of the heat generator.** -/
+/-- *$`C^2` functions with compact support lie in the domain of the heat generator.* -/
 theorem mem_domain_heatSemigroup (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ)
     {f : Lp F p (volume : Measure E)} (hf : f =ᵐ[volume] φ) :
     f ∈ (heatSemigroup hp).domain :=
@@ -188,8 +199,9 @@ theorem mem_domain_heatSemigroup (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ) (hc 
     ⟨_, tendsto_heatSemigroup_sub hp hφ hc hf
       (hφ.continuous_laplacian.memLp_of_hasCompactSupport hc.laplacian).coeFn_toLp⟩
 
-/-- **The generator of the heat semigroup is the Laplacian** on `C²` functions with compact
-support: if `f, g ∈ Lᵖ` are the classes of `φ` and `Δ φ`, then the generator sends `f` to `g`. -/
+/-- *The generator of the heat semigroup is the Laplacian* on $`C^2` functions with compact support:
+if $`f, g \in L^p` are the classes of {lean}`φ` and {lean}`Δ φ`, then the generator sends {lean}`f`
+to {lean}`g`. -/
 theorem generator_heatSemigroup (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ)
     {f g : Lp F p (volume : Measure E)} (hf : f =ᵐ[volume] φ) (hg : g =ᵐ[volume] Δ φ) :
     (heatSemigroup hp).generator ⟨f, by
@@ -200,9 +212,9 @@ theorem generator_heatSemigroup (hp : p ≠ ∞) (hφ : ContDiff ℝ 2 φ) (hc :
 
 /-! ### The full domain of the generator -/
 
-/-- **The heat-kernel difference quotients of a `C²` function converge in `L¹`.** For `φ` of class
-`C²` with compact support, `(K_t ⋆ φ - φ) / t → Δφ` in `L¹` as `t → 0⁺`. This is the generator on
-`L¹` applied to `φ`. -/
+/-- *The heat-kernel difference quotients of a $`C^2` function converge in $`L^1`.* For {lean}`φ` of
+class $`C^2` with compact support, $`(K_t \star \varphi - \varphi) / t \to \Delta\varphi` in $`L^1`
+as $`t \to 0^+`. This is the generator on $`L^1` applied to {lean}`φ`. -/
 theorem tendsto_integral_norm_heatKernel_convolution_sub (hφ : ContDiff ℝ 2 φ)
     (hc : HasCompactSupport φ) :
     Tendsto (fun t => ∫ x, ‖((1 / t) • (heatKernel t ⋆[lsmul ℝ ℝ, volume] φ - φ) - Δ φ) x‖)
@@ -225,8 +237,10 @@ theorem tendsto_integral_norm_heatKernel_convolution_sub (hφ : ContDiff ℝ 2 �
   rw [hS, ← MemLp.toLp_sub, ← MemLp.toLp_const_smul, ← MemLp.toLp_sub, L1.norm_eq_integral_norm]
   exact integral_congr_ae ((MemLp.coeFn_toLp _).mono fun x hx => congrArg norm hx)
 
-/-- **The heat semigroup differentiates mollified `Lᵖ` functions.** Let `ρ` be of class `C²` with
-compact support and `f ∈ Lᵖ`. Then `(e^{tΔ} (ρ ⋆ f) - ρ ⋆ f) / t → Δρ ⋆ f` in `Lᵖ` as `t → 0⁺`. -/
+/-- *The heat semigroup differentiates mollified $`L^p` functions.* Let {lean}`ρ` be of class $`C^2`
+with compact support and $`f \in L^p`. Then
+$`(e^{t\Delta} (\rho \star f) - \rho \star f) / t \to \Delta\rho \star f` in $`L^p` as $`t \to 0^+`.
+-/
 theorem tendsto_heatSemigroup_convolutionLp_sub (hp : p ≠ ∞) {ρ : E → ℝ} (hρ : ContDiff ℝ 2 ρ)
     (hc : HasCompactSupport ρ) (f : Lp F p (volume : Measure E)) :
     Tendsto (fun t => (1 / t) • ((heatSemigroup hp).realOperator t (convolutionLp hp ρ volume f) -
@@ -257,16 +271,16 @@ theorem tendsto_heatSemigroup_convolutionLp_sub (hp : p ≠ ∞) {ρ : E → ℝ
   exact (le_opNorm _ _).trans (mul_le_mul_of_nonneg_right (norm_convolutionLp_le hp _)
     (norm_nonneg _))
 
-/-- **Mollified `Lᵖ` functions lie in the domain of the heat generator**: `ρ ⋆ f` does, for `ρ`
-of class `C²` with compact support and `f ∈ Lᵖ`. -/
+/-- *Mollified $`L^p` functions lie in the domain of the heat generator*: {lean}`ρ ⋆ f` does, for
+{lean}`ρ` of class $`C^2` with compact support and $`f \in L^p`. -/
 theorem convolutionLp_mem_domain_heatSemigroup (hp : p ≠ ∞) {ρ : E → ℝ} (hρ : ContDiff ℝ 2 ρ)
     (hc : HasCompactSupport ρ) (f : Lp F p (volume : Measure E)) :
     convolutionLp hp ρ volume f ∈ (heatSemigroup hp).domain :=
   ((heatSemigroup hp).mem_domain_iff_tendsto _).2
     ⟨_, tendsto_heatSemigroup_convolutionLp_sub hp hρ hc f⟩
 
-/-- **The heat generator on mollified `Lᵖ` functions**: it sends `ρ ⋆ f` to `Δρ ⋆ f`, for `ρ` of
-class `C²` with compact support and `f ∈ Lᵖ`. -/
+/-- *The heat generator on mollified $`L^p` functions*: it sends {lean}`ρ ⋆ f` to
+$`\Delta\rho \star f`, for {lean}`ρ` of class $`C^2` with compact support and $`f \in L^p`. -/
 theorem generator_heatSemigroup_convolutionLp (hp : p ≠ ∞) {ρ : E → ℝ} (hρ : ContDiff ℝ 2 ρ)
     (hc : HasCompactSupport ρ) (f : Lp F p (volume : Measure E)) :
     (heatSemigroup hp).generator ⟨convolutionLp hp ρ volume f, by
@@ -277,7 +291,7 @@ theorem generator_heatSemigroup_convolutionLp (hp : p ≠ ∞) {ρ : E → ℝ} 
     (tendsto_heatSemigroup_convolutionLp_sub hp hρ hc f)
 
 /-- Mollification commutes with the heat generator: if the difference quotients of the heat
-semigroup at `f` converge to `g`, then `Δρ ⋆ f = ρ ⋆ g`. -/
+semigroup at {lean}`f` converge to {lean}`g`, then $`\Delta\rho \star f = \rho \star g`. -/
 private theorem convolutionLp_laplacian_eq_of_tendsto (hp : p ≠ ∞) {ρ : E → ℝ}
     (hρ : ContDiff ℝ 2 ρ) (hc : HasCompactSupport ρ) {f g : Lp F p (volume : Measure E)}
     (hfg : Tendsto (fun t => (1 / t) • ((heatSemigroup hp).realOperator t f - f)) (𝓝[>] 0)
@@ -291,8 +305,9 @@ private theorem convolutionLp_laplacian_eq_of_tendsto (hp : p ≠ ∞) {ρ : E �
   · rw [heatSemigroup_apply hp hs, ← comp_apply (convolutionLp hp _ volume),
       convolutionLp_comp_comm, comp_apply]
 
-/-- If the difference quotients of the heat semigroup at `f` converge to `g`, then `Δf = g` in
-the sense of distributions: `∫ Δφ • f = ∫ φ • g` for every test function `φ`. -/
+/-- If the difference quotients of the heat semigroup at {lean}`f` converge to {lean}`g`, then
+$`\Delta f = g` in the sense of distributions: $`\int \Delta\varphi \cdot f = \int \varphi \cdot g`
+for every test function {lean}`φ`. -/
 private theorem integral_laplacian_smul_eq_of_tendsto (hp : p ≠ ∞)
     {f g : Lp F p (volume : Measure E)}
     (hfg : Tendsto (fun t => (1 / t) • ((heatSemigroup hp).realOperator t f - f)) (𝓝[>] 0)
@@ -327,9 +342,9 @@ private theorem integral_laplacian_smul_eq_of_tendsto (hp : p ≠ ∞)
   rwa [hΔρ, hρ_apply, convolution_lsmul_comp_neg_apply_zero,
     convolution_lsmul_comp_neg_apply_zero] at h0
 
-/-- **The generator of the heat semigroup on `Lᵖ` is the Laplacian in the sense of
-distributions.** For `1 ≤ p < ∞` its domain is `{f ∈ Lᵖ : Δf ∈ Lᵖ}`, the `f ∈ Lᵖ` whose
-distributional Laplacian lies in `Lᵖ`, and it sends such `f` to `Δf`. -/
+/-- *The generator of the heat semigroup on $`L^p` is the Laplacian in the sense of distributions.*
+For $`1 \le p < \infty` its domain is $`\{f \in L^p : \Delta f \in L^p\}`, the $`f \in L^p` whose
+distributional Laplacian lies in $`L^p`, and it sends such $`f` to $`\Delta f`. -/
 theorem generator_heatSemigroup_eq_weakLaplacianLp (hp : p ≠ ∞) :
     (heatSemigroup (E := E) (F := F) hp).generator = weakLaplacianLp E F p := by
   have hres := (heatSemigroup (E := E) (F := F) hp).mem_continuousResolventSet_generator one_pos
@@ -343,8 +358,8 @@ theorem generator_heatSemigroup_eq_weakLaplacianLp (hp : p ≠ ∞) :
   have hlim := (heatSemigroup (E := E) (F := F) hp).generator_tendsto ⟨f, hf⟩
   exact mem_graph_weakLaplacianLp_iff.2 (integral_laplacian_smul_eq_of_tendsto hp hlim)
 
-/-- **The domain of the heat generator on `Lᵖ`** consists of the `f ∈ Lᵖ` whose Laplacian in the
-sense of distributions lies in `Lᵖ`. -/
+/-- *The domain of the heat generator on $`L^p`* consists of the $`f \in L^p` whose Laplacian in the
+sense of distributions lies in $`L^p`. -/
 theorem mem_domain_heatSemigroup_iff (hp : p ≠ ∞) {f : Lp F p (volume : Measure E)} :
     f ∈ (heatSemigroup hp).domain ↔
       ∃ g : Lp F p (volume : Measure E),
@@ -354,8 +369,8 @@ theorem mem_domain_heatSemigroup_iff (hp : p ≠ ∞) {f : Lp F p (volume : Meas
 
 /-! ### The generator on the heat kernel -/
 
-/-- **The heat generator acts as the Laplacian on the heat kernel.** If `f, g ∈ Lᵖ` are the
-classes of `K_s` and `Δ K_s`, then `(f, g)` lies in the graph of the generator of the heat
+/-- *The heat generator acts as the Laplacian on the heat kernel.* If $`f, g \in L^p` are the
+classes of $`K_s` and $`\Delta K_s`, then $`(f, g)` lies in the graph of the generator of the heat
 semigroup. -/
 theorem mem_graph_generator_heatSemigroup_heatKernel (hp : p ≠ ∞) {s : ℝ}
     {f g : Lp ℝ p (volume : Measure E)} (hf : f =ᵐ[volume] heatKernel s)
@@ -364,8 +379,8 @@ theorem mem_graph_generator_heatSemigroup_heatKernel (hp : p ≠ ∞) {s : ℝ}
   rw [generator_heatSemigroup_eq_weakLaplacianLp]
   exact mem_graph_weakLaplacianLp_of_contDiff (contDiff_heatKernel s) hf hg
 
-/-- **The heat kernel lies in the domain of the heat generator**: for `s > 0`, so does the class
-of `K_s` in `Lᵖ`. -/
+/-- *The heat kernel lies in the domain of the heat generator*: for $`s > 0`, so does the class
+of $`K_s` in $`L^p`. -/
 theorem mem_domain_heatSemigroup_heatKernel (hp : p ≠ ∞) {s : ℝ} (hs : 0 < s)
     {f : Lp ℝ p (volume : Measure E)} (hf : f =ᵐ[volume] heatKernel s) :
     f ∈ (heatSemigroup hp).domain := by
@@ -373,10 +388,11 @@ theorem mem_domain_heatSemigroup_heatKernel (hp : p ≠ ∞) {s : ℝ} (hs : 0 <
   exact LinearPMap.mem_domain_of_mem_graph (mem_graph_generator_heatSemigroup_heatKernel hp hf
     (memLp_laplacian_heatKernel hs (zero_lt_one.trans_le Fact.out).ne').coeFn_toLp)
 
-/-- **The heat generator sends the heat kernel to its Laplacian.** For `s > 0`, if `f, g ∈ Lᵖ`
-are the classes of `K_s` and `Δ K_s`, then the generator of the heat semigroup sends `f` to `g`.
-Since `∂ₛ K_s = Δ K_s` (`TauCeti.hasDerivAt_heatKernel`), the generator acts on the heat kernel
-as the time derivative. -/
+/-- *The heat generator sends the heat kernel to its Laplacian.* For $`s > 0`, if $`f, g \in L^p`
+are the classes of $`K_s` and $`\Delta K_s`, then the generator of the heat semigroup sends
+{lean}`f` to {lean}`g`. Since $`\partial_s K_s = \Delta K_s`
+({name}`TauCeti.hasDerivAt_heatKernel`), the generator acts on the heat kernel as the time
+derivative. -/
 theorem generator_heatSemigroup_heatKernel (hp : p ≠ ∞) {s : ℝ} (hs : 0 < s)
     {f g : Lp ℝ p (volume : Measure E)} (hf : f =ᵐ[volume] heatKernel s)
     (hg : g =ᵐ[volume] Δ (heatKernel s : E → ℝ)) :
@@ -385,10 +401,10 @@ theorem generator_heatSemigroup_heatKernel (hp : p ≠ ∞) {s : ℝ} (hs : 0 < 
       exact mem_domain_heatSemigroup_heatKernel hp hs hf⟩ = g :=
   ((LinearPMap.image_iff _).2 (mem_graph_generator_heatSemigroup_heatKernel hp hf hg)).symm
 
-/-- **The heat equation for the heat kernel in `Lᵖ`.** For `s > 0` let `f ∈ Lᵖ` be the class of
-`K_s`, so that the orbit `τ ↦ e^{τΔ} f` is the class of `K_{τ+s}` at every `τ ≥ 0`
-(`TauCeti.heatSemigroup_realOperator_heatKernel`). At every time `t > 0` this orbit is
-differentiable in `Lᵖ`, with derivative the class of `Δ K_{t+s}`. -/
+/-- *The heat equation for the heat kernel in $`L^p`.* For $`s > 0` let $`f \in L^p` be the class of
+$`K_s`, so that the orbit $`\tau \mapsto e^{\tau\Delta} f` is the class of $`K_{\tau+s}` at every
+$`\tau \ge 0` ({name}`TauCeti.heatSemigroup_realOperator_heatKernel`). At every time $`t > 0` this
+orbit is differentiable in $`L^p`, with derivative the class of $`\Delta K_{t+s}`. -/
 theorem hasDerivAt_heatSemigroup_realOperator_heatKernel (hp : p ≠ ∞) {s t : ℝ} (hs : 0 < s)
     (ht : 0 < t) {f g : Lp ℝ p (volume : Measure E)} (hf : f =ᵐ[volume] heatKernel s)
     (hg : g =ᵐ[volume] Δ (heatKernel (t + s) : E → ℝ)) :

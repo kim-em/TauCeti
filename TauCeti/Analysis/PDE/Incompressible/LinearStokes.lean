@@ -26,151 +26,183 @@ import TauCeti.MeasureTheory.Function.Lp.HilbertSchmidt
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.HilbertSchmidt
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Stokes system
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, for
-example Lebesgue measure, and let `ν > 0`. The linear Stokes system
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, for
+example Lebesgue measure, and let $`\nu > 0`. The linear Stokes system
 
-`∂ₜu - ν Δu + ∇p = f + div F`, `div u = 0`, `u(a) = u₀`
+$`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)`, $`\operatorname{div}(u) = 0`,
+$`u(a) = u_0`
 
-on `(a, b) × E` has a force `f ∈ L¹(a, b; L²(E; E))`, the divergence `(div F)ⱼ = ∂ₖFⱼₖ` of a matrix
-field `F ∈ L²(a, b; L²)` and an initial value `u₀ ∈ L²_σ(E)`. This file proves that it has exactly
-one weak solution, that the solution is continuous with values in `L²_σ(E)`, and that it satisfies
-the energy equality. These are the linear estimates on which the existence theory of weak solutions
-of the Navier–Stokes equations rests. For `F = 0` and Lebesgue measure, it also proves that the
-weak solution is given by **Duhamel's formula** with the Stokes semigroup `S_ν`
-(`TauCeti.stokesSemigroup`), for every `ν ≥ 0`, including `ν = 0`, where `S_0` is the identity,
+on $`(a, b) \times E` has a force $`f \in L^1(a, b; L^2(E; E))`, the divergence
+$`(\operatorname{div}(F))_j = \partial_k F_{jk}` of a matrix field $`F \in L^2(a, b; L^2)` and an
+initial value $`u_0 \in L^2_{\sigma}(E)`. This file proves that it has exactly one weak solution,
+that the solution is continuous with values in $`L^2_{\sigma}(E)`, and that it satisfies the energy
+equality. These are the linear estimates on which the existence theory of weak solutions of the
+Navier–Stokes equations rests. For $`F = 0` and Lebesgue measure, it also proves that the weak
+solution is given by *Duhamel's formula* with the Stokes semigroup $`S_{\nu}`
+({name}`TauCeti.stokesSemigroup`), for every $`\nu \ge 0`, including $`\nu = 0`, where $`S_0` is the
+identity,
 
-`u(t) = S_ν(t - a) u₀ + ∫_{(a,t]} S_ν(t - s) ℙf(s) ds`.
+$`u(t) = S_{\nu}(t - a) u_0 + \int_{(a,t]} S_{\nu}(t - s) \mathbb{P} f(s) \, ds`.
 
-Finally, it proves **maximal regularity in `L²`**: if `F = 0`, `f ∈ L²(a, b; L²(E; E))` and
-`u₀ ∈ H¹_σ(E)`, then `∂ₜu ∈ L²(a, b; L²_σ(E))`, `u` is continuous with values in `H¹_σ(E)`, and, for
-Lebesgue measure, `u(t)` lies in the domain of the weak Laplacian for almost every `t`, with
-`Δu = ν⁻¹ (∂ₜu - ℙf)` a field in `L²(a, b; L²)`.
+Finally, it proves *maximal regularity in $`L^2`*: if $`F = 0`, $`f \in L^2(a, b; L^2(E; E))` and
+$`u_0 \in H^1_{\sigma}(E)`, then $`\partial_t u \in L^2(a, b; L^2_{\sigma}(E))`, $`u` is continuous
+with values in $`H^1_{\sigma}(E)`, and, for Lebesgue measure, $`u(t)` lies in the domain of the weak
+Laplacian for almost every $`t`, with $`\Delta u = \nu^{-1} (\partial_t u - \mathbb{P} f)` a field
+in $`L^2(a, b; L^2)`.
 
-A weak solution (`TauCeti.IsLinearStokesSolution`) is a `u ∈ L²(a, b; H¹_σ(E))` such that, for every
-`v ∈ H¹_σ(E)`,
+A weak solution ({forward}`TauCeti.IsLinearStokesSolution`) is a $`u \in L^2(a, b; H^1_{\sigma}(E))`
+such that, for every $`v \in H^1_{\sigma}(E)`,
 
-`d/dt ∫ ⟪u, v⟫ = ∫ ⟪f, v⟫ - ∫ ⟪F, ∇v⟫ - ν ∫ ⟪∇u, ∇v⟫`
+$`\frac{d}{dt} \int \langle u, v \rangle = \int \langle f, v \rangle - \int \langle F, \nabla v \rangle - \nu \int \langle \nabla u, \nabla v \rangle`
 
-holds weakly on `(a, b)`, where matrices are paired by the Hilbert–Schmidt inner product. For the
-Haar measure `μ`, the last two terms are the weak forms of `div F` and `ν Δu`. Since `v` is
-solenoidal, the pressure does not appear. A gradient in `f` changes only the pressure, so the
-solutions depend on `f` only through its Leray projection `ℙf`
-(`TauCeti.IsLinearStokesSolution.congr_lerayProjection`). For instance, if `f` is the gradient of a
-test function at every time, then the solutions are those for `f = 0`.
+holds weakly on $`(a, b)`, where matrices are paired by the Hilbert–Schmidt inner product. For the
+Haar measure $`\mu`, the last two terms are the weak forms of $`\operatorname{div}(F)` and
+$`\nu \Delta u`. Since $`v` is solenoidal, the pressure does not appear. A gradient in $`f` changes
+only the pressure, so the solutions depend on $`f` only through its Leray projection $`\mathbb{P} f`
+({forward}`TauCeti.IsLinearStokesSolution.congr_lerayProjection`). For instance, if $`f` is the
+gradient of a test function at every time, then the solutions are those for $`f = 0`.
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.gradientForm`: the form `(u, v) ↦ ∫ ⟪∇u, ∇v⟫` on `H¹_σ(E)`. On the diagonal
-  it is `‖∇u‖²_{L²}`, with pointwise Hilbert–Schmidt norms
-  (`TauCeti.SolenoidalW1p.gradientForm_apply_self`), and against a test field `φ` it is
-  `∫ ⟪∇u, ∇φ⟫` (`TauCeti.SolenoidalW1p.gradientForm_eq_integral`). Against a field `v` whose
-  weak derivative is the Leray projection of `D`, column by column, it is `∫ ⟪∇u, D⟫`
-  (`TauCeti.SolenoidalW1p.gradientForm_eq_integral_of_compLpL_eq`).
-* `TauCeti.SolenoidalW1p.divergenceL`: the functional `v ↦ -∫ ⟪F, ∇v⟫` on `H¹_σ(E)`, which
-  represents `div F`: for a `C¹` compactly supported `F` it is `v ↦ ⟪div F, v⟫`
-  (`TauCeti.SolenoidalW1p.divergenceL_apply_eq_inner_of_contDiff`).
-* `TauCeti.SolenoidalW1p.gelfandDual_toLpL_solenoidalProjection_apply`: as a functional on
-  `H¹_σ(E)`, the Leray projection `ℙf` is `v ↦ ⟪f, v⟫`.
-* `TauCeti.IsLinearStokesSolution`: weak solutions of the linear Stokes system. The difference of
-  two weak solutions is a weak solution for the difference of the data
-  (`TauCeti.IsLinearStokesSolution.sub`).
-* `TauCeti.IsLinearStokesSolution.mapL`: an operator on `H¹_σ(E)` induced by symmetric operators
-  on `L²` (`TauCeti.SolenoidalW1p.mapL`) maps weak solutions to weak solutions.
-* `TauCeti.exists_isLinearStokesSolution`: **existence** for every initial value `u₀ ∈ L²_σ(E)`.
-* `TauCeti.IsLinearStokesSolution.exists_continuousOn_ae_eq`: every weak solution has a
-  representative `w` continuous on `[a, b]` with values in `L²_σ(E)`.
-* `TauCeti.IsLinearStokesSolution.eqOn_and_ae_eq`: **uniqueness**. Two weak solutions with the same
-  initial value agree.
-* `TauCeti.IsLinearStokesSolution.norm_sq_add_two_mul_integral_eq`: the **energy equality**
-  `‖w t‖² + 2ν ∫ₛᵗ ‖∇u‖² = ‖w s‖² + 2 ∫ₛᵗ ⟪f, w⟫ - 2 ∫ₛᵗ ⟪F, ∇u⟫`. For `f = 0` and `F = 0` it says
-  that the energy lost between two times is `2ν ∫ₛᵗ ‖∇u‖²`.
-* `TauCeti.IsLinearStokesSolution.norm_add_sqrt_le`: the estimate
-  `‖w t‖ + √ν ‖∇u‖_{L²(a, t; L²)} ≤ 3 (‖w a‖ + ‖f‖_{L¹(a, t; L²)} + ν^{-1/2} ‖F‖_{L²(a, t; L²)})`,
-  in which the constant depends neither on `ν` nor on the dimension or the length of the interval.
-* `TauCeti.norm_sq_add_two_mul_integral_le_sq_of_forall_le` and
-  `TauCeti.norm_le_add_integral_of_forall_le`: the a priori bounds
-  `‖w t‖² + 2ν ∫ₐᵗ ‖∇u‖² ≤ (‖w a‖ + ∫ₐᵗ ‖f‖)²` and `‖w t‖ ≤ ‖w a‖ + ∫ₐᵗ ‖f‖` from the energy
-  inequality, whatever equation `u` solves. They give the energy bounds for Leray–Hopf solutions
-  and for Leray's regularized solutions.
-* `TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`: the weak Stokes
-  operator `-ℙΔ` is `-Δ`, so for `ν > 0` the generator `νΔ` of `S_ν` is `ν` times the Laplacian.
-  If `u ∈ H¹_σ(E)` and `∫ ⟪∇u, ∇v⟫ = -∫ ⟪g, v⟫` for every `v ∈ H¹_σ(E)`, then
-  `Δu = ℙg` in the sense of distributions. For `ν = 0` the semigroup `S_0` is the identity
-  (`TauCeti.stokesSemigroup_zero`), whose generator is `0` on all of `L²_σ(E)`.
-* `TauCeti.SolenoidalW1p.gradientForm_eq_neg_inner_of_mem_graph`: conversely, if `u ∈ H¹_σ(E)`
-  has weak Laplacian `Δu = L ∈ L²`, then `∫ ⟪∇u, ∇v⟫ = -⟪L, v⟫` for every `v ∈ H¹_σ(E)`; `L` is
-  solenoidal (`TauCeti.SolenoidalW1p.mem_solenoidalLp_of_mem_graph`).
-* `TauCeti.IsLinearStokesSolution.mem_graph_generator_stokesSemigroup`: weak solutions with `F = 0`
-  are mild solutions. For `t ∈ [a, b]`, the generator of `S_ν` sends `∫ₐᵗ w` to
-  `w t - w a - ∫ₐᵗ ℙf`.
-* `TauCeti.IsLinearStokesSolution.eqOn_stokesSemigroup_add_setIntegral`: **Duhamel's formula**
-  `w t = S_ν(t - a) (w a) + ∫_{(a,t]} S_ν(t - s) ℙf(s) ds` for `F = 0` and every `ν ≥ 0`. Only `ℙf`
-  needs to be integrable in time.
-* `TauCeti.IsLinearStokesSolution.eqOn_stokesSemigroup_of_ae_lerayProjection_eq_zero`: if `F = 0`
-  and `ℙf(t) = 0` for almost every `t`, for instance if `f` is a gradient, then
-  `w t = S_ν(t - a) (w a)`.
-* `TauCeti.IsLinearStokesSolution.exists_memLp_hasWeakLineDerivOn`: **maximal regularity**. For
-  `F = 0`, `f ∈ L²(a, b; L²)` and `w a ∈ H¹_σ(E)`, the time derivative `d` of `u` lies in
-  `L²(a, b; L²_σ(E))`, `u` has a representative `v` continuous with values in `H¹_σ(E)`, and
-  `ν ‖∇v(t)‖² + ∫ₐᵗ ‖d‖² ≤ ν ‖∇v(a)‖² + ∫ₐᵗ ‖ℙf‖²`.
-* `TauCeti.IsLinearStokesSolution.exists_hasWeakLineDerivOn_and_ae_mem_graph_weakLaplacianLp`: in
-  the same setting, for Lebesgue measure, `u(t)` lies in the domain of the weak Laplacian with
-  `Δu = ν⁻¹ (d - ℙf)` at almost every time, a field in `L²(a, b; L²)`.
+* {forward}`TauCeti.SolenoidalW1p.gradientForm`: the form
+  $`(u, v) \mapsto \int \langle \nabla u, \nabla v \rangle` on $`H^1_{\sigma}(E)`. On the diagonal
+  it is $`\|\nabla u\|^2_{L^2}`, with pointwise Hilbert–Schmidt norms
+  ({forward}`TauCeti.SolenoidalW1p.gradientForm_apply_self`), and against a test field $`\varphi` it
+  is $`\int \langle \nabla u, \nabla \varphi \rangle`
+  ({forward}`TauCeti.SolenoidalW1p.gradientForm_eq_integral`). Against a field $`v` whose weak
+  derivative is the Leray projection of $`D`, column by column, it is
+  $`\int \langle \nabla u, D \rangle`
+  ({forward}`TauCeti.SolenoidalW1p.gradientForm_eq_integral_of_compLpL_eq`).
+* {forward}`TauCeti.SolenoidalW1p.divergenceL`: the functional
+  $`v \mapsto -\int \langle F, \nabla v \rangle` on $`H^1_{\sigma}(E)`, which represents
+  $`\operatorname{div}(F)`: for a $`C^1` compactly supported $`F` it is
+  $`v \mapsto \langle \operatorname{div}(F), v \rangle`
+  ({forward}`TauCeti.SolenoidalW1p.divergenceL_apply_eq_inner_of_contDiff`).
+* {forward}`TauCeti.SolenoidalW1p.gelfandDual_toLpL_solenoidalProjection_apply`: as a functional on
+  $`H^1_{\sigma}(E)`, the Leray projection $`\mathbb{P} f` is $`v \mapsto \langle f, v \rangle`.
+* {forward}`TauCeti.IsLinearStokesSolution`: weak solutions of the linear Stokes system. The
+  difference of two weak solutions is a weak solution for the difference of the data
+  ({forward}`TauCeti.IsLinearStokesSolution.sub`).
+* {forward}`TauCeti.IsLinearStokesSolution.mapL`: an operator on $`H^1_{\sigma}(E)` induced by
+  symmetric operators on $`L^2` ({name}`TauCeti.SolenoidalW1p.mapL`) maps weak solutions to weak
+  solutions.
+* {forward}`TauCeti.exists_isLinearStokesSolution`: *existence* for every initial value
+  $`u_0 \in L^2_{\sigma}(E)`.
+* {forward}`TauCeti.IsLinearStokesSolution.exists_continuousOn_ae_eq`: every weak solution has a
+  representative $`w` continuous on $`[a, b]` with values in $`L^2_{\sigma}(E)`.
+* {forward}`TauCeti.IsLinearStokesSolution.eqOn_and_ae_eq`: *uniqueness*. Two weak solutions with
+  the same initial value agree.
+* {forward}`TauCeti.IsLinearStokesSolution.norm_sq_add_two_mul_integral_eq`: the *energy equality*
+  $`\|w(t)\|^2 + 2\nu \int_s^t \|\nabla u\|^2 = \|w(s)\|^2 + 2 \int_s^t \langle f, w \rangle - 2 \int_s^t \langle F, \nabla u \rangle`.
+  For $`f = 0` and $`F = 0` it says that the energy lost between two times is
+  $`2\nu \int_s^t \|\nabla u\|^2`.
+* {forward}`TauCeti.IsLinearStokesSolution.norm_add_sqrt_le`: the estimate
+  $`\|w(t)\| + \sqrt{\nu} \|\nabla u\|_{L^2(a, t; L^2)} \le 3 (\|w(a)\| + \|f\|_{L^1(a, t; L^2)} + \nu^{-1/2} \|F\|_{L^2(a, t; L^2)})`,
+  in which the constant depends neither on $`\nu` nor on the dimension or the length of the
+  interval.
+* {forward}`TauCeti.norm_sq_add_two_mul_integral_le_sq_of_forall_le` and
+  {forward}`TauCeti.norm_le_add_integral_of_forall_le`: the a priori bounds
+  $`\|w(t)\|^2 + 2\nu \int_a^t \|\nabla u\|^2 \le (\|w(a)\| + \int_a^t \|f\|)^2` and
+  $`\|w(t)\| \le \|w(a)\| + \int_a^t \|f\|` from the energy inequality, whatever equation $`u`
+  solves. They give the energy bounds for Leray–Hopf solutions and for Leray's regularized
+  solutions.
+* {forward}`TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`: the weak
+  Stokes operator $`-\mathbb{P}\Delta` is $`-\Delta`, so for $`\nu > 0` the generator $`\nu\Delta`
+  of $`S_{\nu}` is $`\nu` times the Laplacian. If $`u \in H^1_{\sigma}(E)` and
+  $`\int \langle \nabla u, \nabla v \rangle = -\int \langle g, v \rangle` for every
+  $`v \in H^1_{\sigma}(E)`, then $`\Delta u = \mathbb{P} g` in the sense of distributions. For
+  $`\nu = 0` the semigroup $`S_0` is the identity ({name}`TauCeti.stokesSemigroup_zero`), whose
+  generator is $`0` on all of $`L^2_{\sigma}(E)`.
+* {forward}`TauCeti.SolenoidalW1p.gradientForm_eq_neg_inner_of_mem_graph`: conversely, if
+  $`u \in H^1_{\sigma}(E)` has weak Laplacian $`\Delta u = L \in L^2`, then
+  $`\int \langle \nabla u, \nabla v \rangle = -\langle L, v \rangle` for every
+  $`v \in H^1_{\sigma}(E)`; $`L` is solenoidal
+  ({forward}`TauCeti.SolenoidalW1p.mem_solenoidalLp_of_mem_graph`).
+* {forward}`TauCeti.IsLinearStokesSolution.mem_graph_generator_stokesSemigroup`: weak solutions with
+  $`F = 0` are mild solutions. For $`t \in [a, b]`, the generator of $`S_{\nu}` sends $`\int_a^t w`
+  to $`w(t) - w(a) - \int_a^t \mathbb{P} f`.
+* {forward}`TauCeti.IsLinearStokesSolution.eqOn_stokesSemigroup_add_setIntegral`: *Duhamel's
+  formula* $`w(t) = S_{\nu}(t - a) (w(a)) + \int_{(a,t]} S_{\nu}(t - s) \mathbb{P} f(s) \, ds` for
+  $`F = 0` and every $`\nu \ge 0`. Only $`\mathbb{P} f` needs to be integrable in time.
+* {forward}`TauCeti.IsLinearStokesSolution.eqOn_stokesSemigroup_of_ae_lerayProjection_eq_zero`: if
+  $`F = 0` and $`\mathbb{P} f(t) = 0` for almost every $`t`, for instance if $`f` is a gradient,
+  then $`w t = S_{\nu}(t - a) (w a)`.
+* {forward}`TauCeti.IsLinearStokesSolution.exists_memLp_hasWeakLineDerivOn`: *maximal regularity*.
+  For $`F = 0`, $`f \in L^2(a, b; L^2)` and $`w a \in H^1_{\sigma}(E)`, the time derivative $`d` of
+  $`u` lies in $`L^2(a, b; L^2_{\sigma}(E))`, $`u` has a representative $`v` continuous with values
+  in $`H^1_{\sigma}(E)`, and
+  $`\nu \|\nabla v(t)\|^2 + \int_a^t \|d\|^2 \le \nu \|\nabla v(a)\|^2 + \int_a^t \|\mathbb{P} f\|^2`.
+* {forward}`TauCeti.IsLinearStokesSolution.exists_hasWeakLineDerivOn_and_ae_mem_graph_weakLaplacianLp`:
+  in the same setting, for Lebesgue measure, $`u(t)` lies in the domain of the weak Laplacian with
+  $`\Delta u = \nu^{-1} (d - \mathbb{P} f)` at almost every time, a field in $`L^2(a, b; L^2)`.
 
 ## The argument
 
-In the Gelfand triple `H¹_σ(E) ↪ L²_σ(E) ↪ (H¹_σ(E))*`, the system is the abstract parabolic
-equation `u' + ν A u = div F + ℙf`, where `A` is the gradient form. It satisfies Gårding's
-inequality with the constants `ν` and `ν`. The forcing is the sum of `div F ∈ L²(a, b; (H¹_σ)*)` and
-`ℙf ∈ L¹(a, b; L²_σ)`, so the theory of `TauCeti.Analysis.PDE.Parabolic.IntegrableForcing` applies.
-The general estimate there grows exponentially with the length of the interval. The estimate here
-follows from the energy equality, Young's inequality for `div F` and a quadratic Grönwall
-inequality.
+In the Gelfand triple
+$`H^1_{\sigma}(E) \hookrightarrow L^2_{\sigma}(E) \hookrightarrow (H^1_{\sigma}(E))^*`, the system
+is the abstract parabolic equation $`u' + \nu A u = \operatorname{div}(F) + \mathbb{P} f`, where
+$`A` is the gradient form. It satisfies Gårding's inequality with the constants $`\nu` and $`\nu`.
+The forcing is the sum of $`\operatorname{div}(F) \in L^2(a, b; (H^1_{\sigma})^*)` and
+$`\mathbb{P} f \in L^1(a, b; L^2_{\sigma})`, so the theory of
+{module}`TauCeti.Analysis.PDE.Parabolic.IntegrableForcing` applies. The general estimate there grows
+exponentially with the length of the interval. The estimate here follows from the energy equality,
+Young's inequality for $`\operatorname{div}(F)` and a quadratic Grönwall inequality.
 
-For Duhamel's formula, integrating the weak equation over `(a, t)` gives
-`∫ ⟪ν ∇U, ∇v⟫ = -⟪G, v⟫` for every `v ∈ H¹_σ(E)`, where `U = ∫ₐᵗ u` and
-`G = w t - w a - ∫ₐᵗ ℙf`. To identify `ν ΔU = G` in the sense of distributions, test against
-`ψ = φ e` for a scalar test function `φ` and a vector `e`. The field `ψ` is not solenoidal, but
-its Leray projection `ℙψ` lies in `H¹_σ(E)` with `∇ℙψ = ℙ∇ψ`, column by column. Since the columns
-of `∇U` are solenoidal, `∫ ⟪∇U, ∇ℙψ⟫ = ∫ ⟪∇U, ∇ψ⟫`, and since `G` is solenoidal,
-`⟪G, ℙψ⟫ = ⟪G, ψ⟫`. So for `ν > 0`, `∫ₐᵗ w` lies in the domain of the generator `νΔ` of the Stokes
-semigroup, which sends it to `G`. For `ν = 0` the integrated equation gives `G = 0`, and the
-generator of the identity semigroup `S_0` is `0`. In both cases `w` is a mild solution of
-`w' = νΔw + ℙf`, and mild solutions on a bounded interval are given by Duhamel's formula, by
-`StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq`.
-This adapts the weak-to-mild argument of `TauCeti.Analysis.PDE.Parabolic.Duhamel`
-(`HasWeakLineDerivOn.mem_graph_formGenerator_of_gelfandDual` there), which treats the form
-semigroup of a coercive form on a Hilbert space, to the Stokes semigroup and the weak Laplacian.
+For Duhamel's formula, integrating the weak equation over $`(a, t)` gives
+$`\int \langle \nu \nabla U, \nabla v \rangle = -\langle G, v \rangle` for every
+$`v \in H^1_{\sigma}(E)`, where $`U = \int_a^t u` and $`G = w(t) - w(a) - \int_a^t \mathbb{P} f`. To
+identify $`\nu \Delta U = G` in the sense of distributions, test against $`\psi = \varphi e` for a
+scalar test function $`\varphi` and a vector $`e`. The field $`\psi` is not solenoidal, but its
+Leray projection $`\mathbb{P} \psi` lies in $`H^1_{\sigma}(E)` with
+$`\nabla \mathbb{P} \psi = \mathbb{P} \nabla \psi`, column by column. Since the columns of
+$`\nabla U` are solenoidal,
+$`\int \langle \nabla U, \nabla \mathbb{P} \psi \rangle = \int \langle \nabla U, \nabla \psi \rangle`,
+and since $`G` is solenoidal, $`\langle G, \mathbb{P} \psi \rangle = \langle G, \psi \rangle`. So
+for $`\nu > 0`, $`\int_a^t w` lies in the domain of the generator $`\nu\Delta` of the Stokes
+semigroup, which sends it to $`G`. For $`\nu = 0` the integrated equation gives $`G = 0`, and the
+generator of the identity semigroup $`S_0` is $`0`. In both cases $`w` is a mild solution of
+$`w' = \nu\Delta w + \mathbb{P} f`, and mild solutions on a bounded interval are given by Duhamel's
+formula, by
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq)}`StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq`.
+This adapts the weak-to-mild argument of {module -checked}`TauCeti.Analysis.PDE.Parabolic.Duhamel`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Duhamel")}`TauCeti.HasWeakLineDerivOn.mem_graph_formGenerator_of_gelfandDual`
+there), which treats the form semigroup of a coercive form on a Hilbert space, to the Stokes
+semigroup and the weak Laplacian.
 
 Maximal regularity is the abstract time regularity theorem
-`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for the
-symmetric operator `ν A`, which satisfies Gårding's inequality, and the forcing
-`ℙf ∈ L²(a, b; L²_σ)`. It gives `∂ₜu = d ∈ L²(a, b; L²_σ)` with `ν A u = ℙf - d` tested against
-`H¹_σ`, and, for Lebesgue measure, the weak Stokes operator is `-Δ`
-(`TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`), so `ν Δu = d - ℙf`.
+{name}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for the
+symmetric operator $`\nu A`, which satisfies Gårding's inequality, and the forcing
+$`\mathbb{P} f \in L^2(a, b; L^2_{\sigma})`. It gives
+$`\partial_t u = d \in L^2(a, b; L^2_{\sigma})` with $`\nu A u = \mathbb{P} f - d` tested against
+$`H^1_{\sigma}`, and, for Lebesgue measure, the weak Stokes operator is $`-\Delta`
+({forward}`TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`), so
+$`\nu \Delta u = d - \mathbb{P} f`.
 
 ## References
 
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter III, §1 (the linear evolution equations, by the Gelfand triple).
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
-  Lemma 2.1 and Theorem 2.5 (the energy equality and uniqueness in dimension three, for `f`
-  continuous in time and `F = 0`).
-* T. Tao, *254A, Notes 1: Local well-posedness of the Navier–Stokes equations*, Exercise 27 (the
+  Lemma 2.1 and Theorem 2.5 (the energy equality and uniqueness in dimension three, for $`f`
+  continuous in time and $`F = 0`).
+* T. Tao, _254A, Notes 1: Local well-posedness of the Navier–Stokes equations_, Exercise 27 (the
   estimate with both kinds of force, for the heat equation).
 * J. M. Ball, *Strongly continuous semigroups, weak solutions, and the variation of constants
   formula*, Proc. Amer. Math. Soc. 63 (1977), 370–373 (weak solutions are given by Duhamel's
   formula).
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Springer, 1983, Section 4.2 (mild solutions).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.3, Theorem 5 (the bounds on `∂ₜu`
-  and `sup_t ‖∇u(t)‖` for second-order parabolic equations, obtained there by Galerkin
-  approximation).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.3, Theorem 5 (the bounds on
+  $`\partial_t u` and $`\sup_t \|\nabla u(t)\|` for second-order parabolic equations, obtained there
+  by Galerkin approximation).
 -/
 
 public section
@@ -188,23 +220,25 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace SolenoidalW1p
 
 variable (μ) in
-/-- The functional `v ↦ -∫ ⟪F, ∇v⟫ ∂μ` on `H¹_σ(E)`, for a matrix field `F ∈ L²(μ)`, where
-matrices are paired by the Hilbert–Schmidt inner product. If `μ` is an additive Haar measure, it
-represents `div F`. For other measures, integration by parts also differentiates `μ`. -/
+/-- The functional $`v \mapsto -\int \langle F, \nabla v \rangle \, d\mu` on $`H^1_{\sigma}(E)`, for
+a matrix field $`F \in L^2(\mu)`, where matrices are paired by the Hilbert–Schmidt inner product. If
+{lean}`μ` is an additive Haar measure, it represents $`\operatorname{div}(F)`. For other measures,
+integration by parts also differentiates {lean}`μ`. -/
 def divergenceL : Lp (E →L[ℝ] E) 2 μ →L[ℝ] StrongDual ℝ (SolenoidalW1p E 2 μ) :=
   -((precomp ℝ (weakFDerivL E 2 μ)).comp
     ((hilbertSchmidtInnerSL (W := E) (V := E)).lpPairing μ 2 2))
 
-/-- `divergenceL` sends `v` to `-∫ ⟪F, ∇v⟫`. -/
+/-- {name}`divergenceL` sends {lean}`v` to $`-\int \langle F, \nabla v \rangle`. -/
 @[simp]
 theorem divergenceL_apply_apply (F : Lp (E →L[ℝ] E) 2 μ) (v : SolenoidalW1p E 2 μ) :
     divergenceL μ F v = -∫ x, (F x).hilbertSchmidtInner (weakFDerivL E 2 μ v x) ∂μ := by
   simp only [divergenceL, neg_apply, comp_apply, precomp_apply, lpPairing_eq_integral,
     hilbertSchmidtInnerSL_apply, hilbertSchmidtInnerL_apply]
 
-/-- **`divergenceL` of a `C¹` field is its divergence.** For a `C¹` compactly supported matrix
-field `G`, an orthonormal basis `eᵢ`, and `L²` classes `Gₗ` of `G` and `g` of its divergence
-`∑ᵢ ∂ᵢG eᵢ`, the functional `divergenceL μ Gₗ` on `H¹_σ(E)` is `v ↦ ⟪g, v⟫`. -/
+/-- *{name}`divergenceL` of a $`C^1` field is its divergence.* For a $`C^1` compactly supported
+matrix field {lean}`G`, an orthonormal basis $`e_i`, and $`L^2` classes {lean}`Gₗ` of {lean}`G` and
+{lean}`g` of its divergence $`\sum_i \partial_i G e_i`, the functional {lean}`divergenceL μ Gₗ` on
+$`H^1_{\sigma}(E)` is $`v \mapsto \langle g, v \rangle`. -/
 theorem divergenceL_apply_eq_inner_of_contDiff {G : E → E →L[ℝ] E} (hG : ContDiff ℝ 1 G)
     (hGc : HasCompactSupport G) {Gₗ : Lp (E →L[ℝ] E) 2 μ} (hGₗ : Gₗ =ᵐ[μ] G) {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) {g : Lp E 2 μ}
@@ -219,21 +253,22 @@ theorem divergenceL_apply_eq_inner_of_contDiff {G : E → E →L[ℝ] E} (hG : C
   exact integral_congr_ae (hg.mono fun x hx ↦ by simp only [hx])
 
 variable (μ) in
-/-- The **gradient form** `(u, v) ↦ ∫ ⟪∇u, ∇v⟫ ∂μ` on `H¹_σ(E)`, where matrices are paired by the
-Hilbert–Schmidt inner product. If `μ` is an additive Haar measure, then as a map
-`H¹_σ(E) → (H¹_σ(E))*` it is the Stokes operator, the weak form of `-Δ` tested with solenoidal
-fields. -/
+/-- The *gradient form* $`(u, v) \mapsto \int \langle \nabla u, \nabla v \rangle \, d\mu` on
+$`H^1_{\sigma}(E)`, where matrices are paired by the Hilbert–Schmidt inner product. If {lean}`μ` is
+an additive Haar measure, then as a map $`H^1_{\sigma}(E) \to (H^1_{\sigma}(E))^*` it is the Stokes
+operator, the weak form of $`-\Delta` tested with solenoidal fields. -/
 def gradientForm : SolenoidalW1p E 2 μ →L[ℝ] StrongDual ℝ (SolenoidalW1p E 2 μ) :=
   -(divergenceL μ).comp (weakFDerivL E 2 μ)
 
-/-- The gradient form is `∫ ⟪∇u, ∇v⟫`. -/
+/-- The gradient form is $`\int \langle \nabla u, \nabla v \rangle`. -/
 @[simp]
 theorem gradientForm_apply_apply (u v : SolenoidalW1p E 2 μ) :
     gradientForm μ u v = ∫ x, (weakFDerivL E 2 μ u x).hilbertSchmidtInner
       (weakFDerivL E 2 μ v x) ∂μ := by
   rw [gradientForm, neg_apply, neg_apply, comp_apply, divergenceL_apply_apply, neg_neg]
 
-/-- On the diagonal, the gradient form is `‖∇u‖²_{L²}`, with pointwise Hilbert–Schmidt norms. -/
+/-- On the diagonal, the gradient form is $`\|\nabla u\|^2_{L^2}`, with pointwise Hilbert–Schmidt
+norms. -/
 theorem gradientForm_apply_self (u : SolenoidalW1p E 2 μ) :
     gradientForm μ u u = ∫ x, (weakFDerivL E 2 μ u x).hilbertSchmidtNorm ^ 2 ∂μ := by
   simp only [gradientForm_apply_apply, hilbertSchmidtInner_self_eq_sq_hilbertSchmidtNorm]
@@ -248,15 +283,17 @@ theorem gradientForm_self_nonneg (u : SolenoidalW1p E 2 μ) : 0 ≤ gradientForm
   rw [gradientForm_apply_self]
   positivity
 
-/-- For a path `u` in `L²(ν; H¹_σ(E))`, the energy `t ↦ ∫ ‖∇u t‖²` is integrable. -/
+/-- For a path {lean}`u` in $`L^2(\nu; H^1_{\sigma}(E))`, the energy
+$`t \mapsto \int \|\nabla u(t)\|^2` is integrable. -/
 theorem _root_.MeasureTheory.MemLp.integrable_gradientForm_self {α : Type*} [MeasurableSpace α]
     {ν : Measure α} {u : α → SolenoidalW1p E 2 μ} (hu : MemLp u 2 ν) :
     Integrable (fun t ↦ gradientForm μ (u t) (u t)) ν :=
   ((gradientForm μ).comp_memLp' hu).integrable_apply hu
 
 open scoped Distributions in
-/-- Against an element `φ'` of `H¹_σ(E)` whose weak derivative is the class of the derivative of a
-test field `φ`, the gradient form is `∫ ⟪∇u, ∇φ⟫`. -/
+/-- Against an element {lean}`φ'` of $`H^1_{\sigma}(E)` whose weak derivative is the class of the
+derivative of a test field {lean}`φ`, the gradient form is
+$`\int \langle \nabla u, \nabla \varphi \rangle`. -/
 theorem gradientForm_eq_integral {φ : 𝓓((⊤ : Opens E), E)} {φ' : SolenoidalW1p E 2 μ}
     (h : weakFDerivL E 2 μ φ' = TestFunction.ambientToLp ℝ 2 μ (TestFunction.fderivCLM ℝ ⊤ ⊤ φ))
     (u : SolenoidalW1p E 2 μ) :
@@ -268,8 +305,9 @@ theorem gradientForm_eq_integral {φ : 𝓓((⊤ : Opens E), E)} {φ' : Solenoid
     with x hx
   rw [hx]
 
-/-- The gradient form dominates the squared `L²` norm of `∇v`: `‖∇v‖²_{L²} ≤ ∫ ‖∇v‖²_{HS}`, where
-the norm of `TauCeti.SolenoidalW1p.weakFDerivL` measures `∇v` pointwise in operator norm, which is
+/-- The gradient form dominates the squared $`L^2` norm of $`\nabla v`:
+$`\|\nabla v\|^2_{L^2} \le \int \|\nabla v\|^2_{\mathrm{HS}}`, where the norm of
+{name}`TauCeti.SolenoidalW1p.weakFDerivL` measures $`\nabla v` pointwise in operator norm, which is
 at most the Hilbert–Schmidt norm. -/
 theorem norm_weakFDerivL_sq_le_gradientForm (v : SolenoidalW1p E 2 μ) :
     ‖weakFDerivL E 2 μ v‖ ^ 2 ≤ gradientForm μ v v := by
@@ -280,8 +318,9 @@ theorem norm_weakFDerivL_sq_le_gradientForm (v : SolenoidalW1p E 2 μ) :
   exact pow_le_pow_left₀ (norm_nonneg _)
     (norm_le_hilbertSchmidtNorm _ b (hilbertSchmidtEnergy_ne_top _ b)) 2
 
-/-- The functional `v ↦ ∫ ⟪∇u, ∇v⟫` of the gradient form has norm at most `d ‖∇u‖_{L²}` on
-`H¹_σ(E)`, where `d` is the dimension of `E` and `∇u` is measured with pointwise operator norms. -/
+/-- The functional $`v \mapsto \int \langle \nabla u, \nabla v \rangle` of the gradient form has
+norm at most $`d \|\nabla u\|_{L^2}` on $`H^1_{\sigma}(E)`, where $`d` is the dimension of {lean}`E`
+and $`\nabla u` is measured with pointwise operator norms. -/
 theorem norm_gradientForm_apply_le (u : SolenoidalW1p E 2 μ) :
     ‖gradientForm μ u‖ ≤ Module.finrank ℝ E * ‖weakFDerivL E 2 μ u‖ := by
   -- Instance search for the normed structure of this space of bilinear maps fails, so it is given
@@ -303,16 +342,19 @@ theorem norm_gradientForm_apply_le (u : SolenoidalW1p E 2 μ) :
   gcongr
   exact norm_weakFDerivL_apply_le v
 
-/-- **Gårding's inequality** for the gradient form: `ν ‖v‖²_{H¹} - ν ‖v‖²_{L²} ≤ ν ‖∇v‖²_{L²}`. The
-norm of `H¹_σ(E)` measures `∇v` in operator norm, which is at most the Hilbert–Schmidt norm. -/
+/-- *Gårding's inequality* for the gradient form:
+$`\nu \|v\|^2_{H^1} - \nu \|v\|^2_{L^2} \le \nu \|\nabla v\|^2_{L^2}`. The norm of
+$`H^1_{\sigma}(E)` measures $`\nabla v` in operator norm, which is at most the Hilbert–Schmidt norm.
+-/
 theorem mul_norm_sq_sub_le_smul_gradientForm {ν : ℝ} (hν : 0 ≤ ν) (v : SolenoidalW1p E 2 μ) :
     ν * ‖v‖ ^ 2 - ν * ‖toLpL E 2 μ v‖ ^ 2 ≤ (ν • gradientForm μ) v v := by
   have hle := norm_weakFDerivL_sq_le_gradientForm v
   rw [smul_apply, smul_apply, smul_eq_mul, norm_sq_eq_norm_toLpL_sq_add_norm_weakFDerivL_sq]
   nlinarith
 
-/-- **Young's inequality** for the functional `divergenceL μ F`:
-`-2 ∫ ⟪F, ∇u⟫ ≤ ν ‖∇u‖²_{L²} + ν⁻¹ ‖F‖²_{L²}`, with pointwise Hilbert–Schmidt norms. -/
+/-- *Young's inequality* for the functional {lean}`divergenceL μ F`:
+$`-2 \int \langle F, \nabla u \rangle \le \nu \|\nabla u\|^2_{L^2} + \nu^{-1} \|F\|^2_{L^2}`, with
+pointwise Hilbert–Schmidt norms. -/
 theorem two_mul_divergenceL_le {ν : ℝ} (hν : 0 < ν) (F : Lp (E →L[ℝ] E) 2 μ)
     (u : SolenoidalW1p E 2 μ) :
     2 * divergenceL μ F u ≤
@@ -334,18 +376,18 @@ theorem two_mul_divergenceL_le {ν : ℝ} (hν : 0 < ν) (F : Lp (E →L[ℝ] E)
   field_simp at h ⊢
   linarith
 
-/-- The gradient form on the diagonal is the sum of the squared `L²` norms of the partial
-derivatives `∂ᵢ v = (∇v) bᵢ`, for an orthonormal basis `(bᵢ)` of `E`. -/
+/-- The gradient form on the diagonal is the sum of the squared $`L^2` norms of the partial
+derivatives $`\partial_i v = (\nabla v) b_i`, for an orthonormal basis $`(b_i)` of {lean}`E`. -/
 theorem gradientForm_self_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (v : SolenoidalW1p E 2 μ) :
     gradientForm μ v v = ∑ i, ‖(apply ℝ E (b i)).compLp (weakFDerivL E 2 μ v)‖ ^ 2 := by
   rw [gradientForm_apply_self, Lp.integral_sq_hilbertSchmidtNorm_eq_sum_norm_sq _ b]
   simp only [compLpL_apply]
 
-/-- **Young's inequality for the force term**, by columns:
-`2 ⟨div F, v⟩ ≤ ν ‖∇v‖² + ν⁻¹ ∑ᵢ ‖F bᵢ‖²` for `ν > 0`. This is
-`TauCeti.SolenoidalW1p.two_mul_divergenceL_le` with the Hilbert–Schmidt energy of `F` written as
-the sum of the energies of its columns. -/
+/-- *Young's inequality for the force term*, by columns:
+$`2 \langle \operatorname{div}(F), v \rangle \le \nu \|\nabla v\|^2 + \nu^{-1} \sum_i \|F b_i\|^2`
+for $`\nu > 0`. This is {name}`TauCeti.SolenoidalW1p.two_mul_divergenceL_le` with the
+Hilbert–Schmidt energy of {lean}`F` written as the sum of the energies of its columns. -/
 theorem two_mul_divergenceL_le_sum {ν : ℝ} (hν : 0 < ν) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (F : Lp (E →L[ℝ] E) 2 μ) (v : SolenoidalW1p E 2 μ) :
     2 * divergenceL μ F v ≤
@@ -354,15 +396,17 @@ theorem two_mul_divergenceL_le_sum {ν : ℝ} (hν : 0 < ν) {ι : Type*} [Finty
   rw [Lp.integral_sq_hilbertSchmidtNorm_eq_sum_norm_sq F b] at h
   simpa only [compLpL_apply] using h
 
-/-- In the Gelfand triple `H¹_σ(E) ↪ L²_σ(E) ↪ (H¹_σ(E))*`, the functional given by the Leray
-projection `ℙf` of `f ∈ L²(μ; E)` is `v ↦ ⟪f, v⟫`, because `v` is solenoidal. -/
+/-- In the Gelfand triple
+$`H^1_{\sigma}(E) \hookrightarrow L^2_{\sigma}(E) \hookrightarrow (H^1_{\sigma}(E))^*`, the
+functional given by the Leray projection $`\mathbb{P} f` of $`f \in L^2(\mu; E)` is
+$`v \mapsto \langle f, v \rangle`, because {lean}`v` is solenoidal. -/
 theorem gelfandDual_toLpL_solenoidalProjection_apply (f : Lp E 2 μ) (v : SolenoidalW1p E 2 μ) :
     (toLpL E 2 μ).gelfandDual (solenoidalProjection μ f) v = ⟪f, toLpL E 2 μ v⟫_ℝ := by
   rw [gelfandDual_apply, solenoidalProjection_def,
     Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right]
 
-/-- The functional on `H¹_σ(E)` given by the Leray projection `ℙf` of `f ∈ L²(μ; E)` has norm at
-most `‖f‖_{L²}`. -/
+/-- The functional on $`H^1_{\sigma}(E)` given by the Leray projection $`\mathbb{P} f` of
+$`f \in L^2(\mu; E)` has norm at most $`\|f\|_{L^2}`. -/
 theorem norm_gelfandDual_toLpL_solenoidalProjection_le (f : Lp E 2 μ) :
     ‖(toLpL E 2 μ).gelfandDual (solenoidalProjection μ f)‖ ≤ ‖f‖ :=
   opNorm_le_bound _ (norm_nonneg _) fun v ↦ by
@@ -374,34 +418,37 @@ section MapL
 
 /-! ### Symmetric operators move across the weak form
 
-An operator `TauCeti.SolenoidalW1p.mapL T D hT hD` on `H¹_σ(E)` induced by operators `T` on `L²`
-and `D` on `L²` matrix fields moves to the other side of `⟪·, ·⟫`, `divergenceL` and
-`gradientForm` when `T` is symmetric on `L²` and `D` is symmetric for the integrated
-Hilbert–Schmidt pairing. Examples are the heat semigroup and convolution with an even kernel. -/
+An operator {name}`TauCeti.SolenoidalW1p.mapL` of $`T`, $`D` and the hypotheses hT and hD on
+$`H^1_{\sigma}(E)` induced by operators $`T` on $`L^2` and $`D` on $`L^2` matrix fields moves to the
+other side of $`\langle \cdot, \cdot \rangle`, {forward}`divergenceL` and {forward}`gradientForm`
+when $`T` is symmetric on $`L^2` and $`D` is symmetric for the integrated Hilbert–Schmidt pairing.
+Examples are the heat semigroup and convolution with an even kernel. -/
 
 variable {T : Lp E 2 μ →L[ℝ] Lp E 2 μ} {D : Lp (E →L[ℝ] E) 2 μ →L[ℝ] Lp (E →L[ℝ] E) 2 μ}
   {hT : ∀ g ∈ solenoidalLp E 2 μ, T g ∈ solenoidalLp E 2 μ}
   {hD : ∀ (g : Lp E 2 μ) (G : Lp (E →L[ℝ] E) 2 μ),
     HasWeakFDerivOn μ ⊤ g G → HasWeakFDerivOn μ ⊤ (T g) (D G)}
 
-/-- If `T` is symmetric on `L²`, then so is the induced operator on `H¹_σ(E)`:
-`⟪T u, v⟫ = ⟪u, T v⟫`. -/
+/-- If {lean}`T` is symmetric on $`L^2`, then so is the induced operator on $`H^1_{\sigma}(E)`:
+$`\langle T u, v \rangle = \langle u, T v \rangle`. -/
 theorem inner_mapL (hTs : ∀ f g, ⟪T f, g⟫_ℝ = ⟪f, T g⟫_ℝ) (u v : SolenoidalW1p E 2 μ) :
     ⟪(toLpL E 2 μ (mapL T D hT hD u) : Lp E 2 μ), (toLpL E 2 μ v : Lp E 2 μ)⟫_ℝ =
       ⟪(toLpL E 2 μ u : Lp E 2 μ), (toLpL E 2 μ (mapL T D hT hD v) : Lp E 2 μ)⟫_ℝ := by
   rw [coe_toLpL_mapL, coe_toLpL_mapL]
   exact hTs _ _
 
-/-- If `D` is symmetric for the integrated Hilbert–Schmidt pairing, then the induced operator on
-`H¹_σ(E)` moves across `TauCeti.SolenoidalW1p.divergenceL`: `-∫ ⟪F, ∇(T v)⟫ = -∫ ⟪D F, ∇v⟫`. -/
+/-- If {lean}`D` is symmetric for the integrated Hilbert–Schmidt pairing, then the induced operator
+on $`H^1_{\sigma}(E)` moves across {name}`TauCeti.SolenoidalW1p.divergenceL`:
+$`-\int \langle F, \nabla(T v) \rangle = -\int \langle D F, \nabla v \rangle`. -/
 theorem divergenceL_mapL (hDs : ∀ G₁ G₂ : Lp (E →L[ℝ] E) 2 μ,
       ∫ x, (D G₁ x).hilbertSchmidtInner (G₂ x) ∂μ = ∫ x, (G₁ x).hilbertSchmidtInner (D G₂ x) ∂μ)
     (F : Lp (E →L[ℝ] E) 2 μ) (v : SolenoidalW1p E 2 μ) :
     divergenceL μ F (mapL T D hT hD v) = divergenceL μ (D F) v := by
   rw [divergenceL_apply_apply, divergenceL_apply_apply, weakFDerivL_mapL, hDs]
 
-/-- If `D` is symmetric for the integrated Hilbert–Schmidt pairing, then the induced operator on
-`H¹_σ(E)` moves across the gradient form: `∫ ⟪∇(T u), ∇v⟫ = ∫ ⟪∇u, ∇(T v)⟫`. -/
+/-- If {lean}`D` is symmetric for the integrated Hilbert–Schmidt pairing, then the induced operator
+on $`H^1_{\sigma}(E)` moves across the gradient form:
+$`\int \langle \nabla(T u), \nabla v \rangle = \int \langle \nabla u, \nabla(T v) \rangle`. -/
 theorem gradientForm_mapL (hDs : ∀ G₁ G₂ : Lp (E →L[ℝ] E) 2 μ,
       ∫ x, (D G₁ x).hilbertSchmidtInner (G₂ x) ∂μ = ∫ x, (G₁ x).hilbertSchmidtInner (D G₂ x) ∂μ)
     (u v : SolenoidalW1p E 2 μ) :
@@ -421,19 +468,21 @@ section EnergyInequality
 variable {ν a b t : ℝ} {f : ℝ → Lp E 2 μ} {u : ℝ → SolenoidalW1p E 2 μ}
   {w : ℝ → (solenoidalLp E 2 μ).toSubmodule}
 
-/-- For `ν ≥ 0`, the dissipation `2ν ∫ₐᵗ ‖∇u‖²` is nonnegative. -/
+/-- For $`\nu \ge 0`, the dissipation $`2\nu \int_a^t \|\nabla u\|^2` is nonnegative. -/
 private theorem two_mul_integral_gradientForm_nonneg (hν : 0 ≤ ν) (hat : a ≤ t) :
     0 ≤ 2 * ν * ∫ s in a..t, gradientForm μ (u s) (u s) :=
   mul_nonneg (mul_nonneg zero_le_two hν)
     (intervalIntegral.integral_nonneg hat fun s _ ↦ gradientForm_self_nonneg (u s))
 
-/-- **The a priori energy bound from the energy inequality.** Let `ν ≥ 0`, `f ∈ L¹(a, b; L²)`, and
-let `w` agree almost everywhere on `(a, b)` with `u ∈ H¹_σ(E)` in `L²_σ(E)`, with `⟪f, u⟫`
-integrable. If the energy inequality
-`‖w s‖² + 2ν ∫ₐˢ ‖∇u‖² ≤ ‖w a‖² + 2 ∫ₐˢ ⟪f, u⟫` holds for every `s ∈ [a, t]`, then
-`‖w t‖² + 2ν ∫ₐᵗ ‖∇u‖² ≤ (‖w a‖ + ∫ₐᵗ ‖f‖)²`, where `‖∇u‖²` is
-`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. Nothing else about the equation `u` solves
-is used. -/
+/-- *The a priori energy bound from the energy inequality.* Let $`\nu \ge 0`,
+$`f \in L^1(a, b; L^2)`, and let {lean}`w` agree almost everywhere on $`(a, b)` with
+$`u \in H^1_{\sigma}(E)` in $`L^2_{\sigma}(E)`, with $`\langle f, u \rangle` integrable. If the
+energy inequality
+$`\|w(s)\|^2 + 2\nu \int_a^s \|\nabla u\|^2 \le \|w(a)\|^2 + 2 \int_a^s \langle f, u \rangle` holds
+for every $`s \in [a, t]`, then
+$`\|w(t)\|^2 + 2\nu \int_a^t \|\nabla u\|^2 \le (\|w(a)\| + \int_a^t \|f\|)^2`, where
+$`\|\nabla u\|^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. Nothing else about
+the equation {lean}`u` solves is used. -/
 theorem norm_sq_add_two_mul_integral_le_sq_of_forall_le (hν : 0 ≤ ν)
     (hf : IntegrableOn f (Ioo a b))
     (hfu : IntegrableOn (fun s ↦ ⟪f s, (toLpL E 2 μ (u s) : Lp E 2 μ)⟫_ℝ) (Ioo a b))
@@ -456,8 +505,9 @@ theorem norm_sq_add_two_mul_integral_le_sq_of_forall_le (hν : 0 ≤ ν)
   rw [hr, ← Submodule.norm_coe]
   exact real_inner_le_norm _ _
 
-/-- **The a priori bound from the energy inequality.** Under the hypotheses of
-`TauCeti.norm_sq_add_two_mul_integral_le_sq_of_forall_le`, `‖w t‖ ≤ ‖w a‖ + ∫ₐᵗ ‖f‖`. -/
+/-- *The a priori bound from the energy inequality.* Under the hypotheses of
+{name}`TauCeti.norm_sq_add_two_mul_integral_le_sq_of_forall_le`,
+$`\|w(t)\| \le \|w(a)\| + \int_a^t \|f\|`. -/
 theorem norm_le_add_integral_of_forall_le (hν : 0 ≤ ν) (hf : IntegrableOn f (Ioo a b))
     (hfu : IntegrableOn (fun s ↦ ⟪f s, (toLpL E 2 μ (u s) : Lp E 2 μ)⟫_ℝ) (Ioo a b))
     (hwu : (fun s ↦ toLpL E 2 μ (u s)) =ᵐ[volume.restrict (Ioo a b)] w) (ht : t ∈ Icc a b)
@@ -476,20 +526,24 @@ section Haar
 
 variable {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Weak solutions of the linear Stokes system** `∂ₜu - ν Δu + ∇p = f + div F`, `div u = 0` on
-`(a, b) × E`: functions `u ∈ L²(a, b; H¹_σ(E))` that satisfy the equation weakly in time when tested
-against any `v ∈ H¹_σ(E)`. The pressure does not appear, because `v` is solenoidal. The measure `μ`
-on `E` must be an additive Haar measure. For another measure, the same identities describe a
-different equation, because the solenoidal constraint and the diffusion involve derivatives of `μ`.
+/-- *Weak solutions of the linear Stokes system*
+$`\partial_t u - \nu \Delta u + \nabla p = f + \operatorname{div}(F)`, $`\operatorname{div}(u) = 0`
+on $`(a, b) \times E`: functions $`u \in L^2(a, b; H^1_{\sigma}(E))` that satisfy the equation
+weakly in time when tested against any $`v \in H^1_{\sigma}(E)`. The pressure does not appear,
+because $`v` is solenoidal. The measure {lean}`μ` on {lean}`E` must be an additive Haar measure. For
+another measure, the same identities describe a different equation, because the solenoidal
+constraint and the diffusion involve derivatives of {lean}`μ`.
 
-The initial value is not part of the definition. It is the value at `a` of the continuous
-representative of `TauCeti.IsLinearStokesSolution.exists_continuousOn_ae_eq`. -/
+The initial value is not part of the definition. It is the value at {lean}`a` of the continuous
+representative of {forward}`TauCeti.IsLinearStokesSolution.exists_continuousOn_ae_eq`. -/
 structure IsLinearStokesSolution (ν : ℝ) (f : ℝ → Lp E 2 μ) (F : ℝ → Lp (E →L[ℝ] E) 2 μ)
     (a b : ℝ) (u : ℝ → SolenoidalW1p E 2 μ) : Prop where
-  /-- A weak solution lies in `L²(a, b; H¹_σ(E))`. -/
+  /-- A weak solution lies in $`L^2(a, b; H^1_{\sigma}(E))`. -/
   memLp : MemLp u 2 (volume.restrict (Ioo a b))
-  /-- For every `v ∈ H¹_σ(E)`, the function `∫ ⟪u, v⟫` of time has weak derivative
-  `∫ ⟪f, v⟫ - ∫ ⟪F, ∇v⟫ - ν ∫ ⟪∇u, ∇v⟫` on `(a, b)`. -/
+  /-- For every $`v \in H^1_{\sigma}(E)`, the function $`\int \langle u, v \rangle` of time has weak
+  derivative
+  $`\int \langle f, v \rangle - \int \langle F, \nabla v \rangle - \nu \int \langle \nabla u, \nabla v \rangle`
+  on $`(a, b)`. -/
   hasWeakLineDerivOn (v : SolenoidalW1p E 2 μ) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
       (fun t ↦ ⟪(toLpL E 2 μ (u t) : Lp E 2 μ), toLpL E 2 μ v⟫_ℝ)
@@ -500,9 +554,9 @@ variable {ν a b : ℝ} {f g : ℝ → Lp E 2 μ} {F : ℝ → Lp (E →L[ℝ] E
 
 namespace IsLinearStokesSolution
 
-/-- **Gradient forces change only the pressure.** A weak solution for the force `f` is also one for
-every force `g` with the same Leray projection. This means that, at almost every time, `f - g` is
-an `L²` limit of gradients of test functions. -/
+/-- *Gradient forces change only the pressure.* A weak solution for the force {lean}`f` is also one
+for every force {lean}`g` with the same Leray projection. This means that, at almost every time,
+$`f - g` is an $`L^2` limit of gradients of test functions. -/
 theorem congr_lerayProjection (h : IsLinearStokesSolution ν f F a b u)
     (hfg : ∀ᵐ t ∂volume.restrict (Ioo a b), lerayProjection μ (f t) = lerayProjection μ (g t)) :
     IsLinearStokesSolution ν g F a b u where
@@ -514,8 +568,9 @@ theorem congr_lerayProjection (h : IsLinearStokesSolution ν f F a b u)
     filter_upwards [hfg] with t ht
     rw [← hv, ← inner_lerayProjection_left_eq_right, ht, inner_lerayProjection_left_eq_right]
 
-/-- **The difference of two weak solutions is a weak solution.** The difference of weak solutions
-for the data `(f₁, F₁)` and `(f₂, F₂)` is a weak solution for the data `(f₁ - f₂, F₁ - F₂)`. -/
+/-- *The difference of two weak solutions is a weak solution.* The difference of weak solutions for
+the data $`(f_1, F_1)` and $`(f_2, F_2)` is a weak solution for the data $`(f_1 - f_2, F_1 - F_2)`.
+-/
 theorem sub {f₁ f₂ : ℝ → Lp E 2 μ} {F₁ F₂ : ℝ → Lp (E →L[ℝ] E) 2 μ}
     (h₁ : IsLinearStokesSolution ν f₁ F₁ a b u₁) (h₂ : IsLinearStokesSolution ν f₂ F₂ a b u₂) :
     IsLinearStokesSolution ν (f₁ - f₂) (F₁ - F₂) a b (u₁ - u₂) where
@@ -526,14 +581,16 @@ theorem sub {f₁ f₂ : ℝ → Lp E 2 μ} {F₁ F₂ : ℝ → Lp (E →L[ℝ]
     · simp only [Pi.sub_apply, inner_sub_left, map_sub, sub_apply]
       ring
 
-/-- The part `div F - ν A u` of the time derivative of a weak solution is square integrable. -/
+/-- The part $`\operatorname{div}(F) - \nu(A, u)` of the time derivative of a weak solution is
+square integrable. -/
 private theorem memLp_dual (h : IsLinearStokesSolution ν f F a b u)
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) :
     MemLp (fun t ↦ divergenceL μ (F t) - (ν • gradientForm μ) (u t)) 2
       (volume.restrict (Ioo a b)) :=
   ((divergenceL μ).comp_memLp' hF).sub ((ν • gradientForm μ).comp_memLp' h.memLp)
 
-/-- In the Gelfand triple, a weak solution has the time derivative `div F - ν A u + ℙf`. -/
+/-- In the Gelfand triple, a weak solution has the time derivative
+$`\operatorname{div}(F) - \nu A u + \mathbb{P} f`. -/
 private theorem hasWeakLineDerivOn_gelfandDual (h : IsLinearStokesSolution ν f F a b u)
     (hf : IntegrableOn f (Ioo a b)) (hF : MemLp F 2 (volume.restrict (Ioo a b))) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
@@ -557,7 +614,7 @@ private theorem hasWeakLineDerivOn_gelfandDual (h : IsLinearStokesSolution ν f 
     ring
 
 omit [μ.IsAddHaarMeasure] [BorelSpace E] in
-/-- The squared Hilbert–Schmidt norm of `F ∈ L²(a, b; L²)` is integrable in time. -/
+/-- The squared Hilbert–Schmidt norm of $`F \in L^2(a, b; L^2)` is integrable in time. -/
 private theorem integrableOn_integral_sq_hilbertSchmidtNorm
     (hF : MemLp F 2 (volume.restrict (Ioo a b))) :
     IntegrableOn (fun r ↦ ∫ x, (F r x).hilbertSchmidtNorm ^ 2 ∂μ) (Ioo a b) := by
@@ -574,9 +631,9 @@ private theorem integrableOn_inner (hf : IntegrableOn f (Ioo a b)) (hw : Continu
     (continuous_subtypeVal.comp_continuousOn hw) isCompact_Icc
     (ae_restrict_of_forall_mem measurableSet_Ioo Ioo_subset_Icc_self)
 
-/-- **A weak solution of the linear Stokes system is continuous in time.** If
-`f ∈ L¹(a, b; L²)` and `F ∈ L²(a, b; L²)`, then a weak solution agrees almost everywhere on
-`(a, b)` with a function continuous on `[a, b]` with values in `L²_σ(E)`. -/
+/-- *A weak solution of the linear Stokes system is continuous in time.* If $`f \in L^1(a, b; L^2)`
+and $`F \in L^2(a, b; L^2)`, then a weak solution agrees almost everywhere on $`(a, b)` with a
+function continuous on $`[a, b]` with values in $`L^2_{\sigma}(E)`. -/
 theorem exists_continuousOn_ae_eq (h : IsLinearStokesSolution ν f F a b u)
     (hf : IntegrableOn f (Ioo a b)) (hF : MemLp F 2 (volume.restrict (Ioo a b))) :
     ∃ w : ℝ → (solenoidalLp E 2 μ).toSubmodule, ContinuousOn w (Icc a b) ∧
@@ -587,11 +644,12 @@ theorem exists_continuousOn_ae_eq (h : IsLinearStokesSolution ν f F a b u)
   exact HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add
     (h.hasWeakLineDerivOn_gelfandDual hf hF) h.memLp hd hPf
 
-/-- **The energy equality for the linear Stokes system.** The continuous representative `w` of a
-weak solution `u` satisfies, for all `s, t ∈ [a, b]`,
-`‖w t‖² + 2ν ∫ₛᵗ ‖∇u‖² = ‖w s‖² + 2 ∫ₛᵗ ⟪f, w⟫ - 2 ∫ₛᵗ ⟪F, ∇u⟫`, with `L²` norms and inner products
-in space. Here `‖∇u‖²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal, and `-⟪F, ∇u⟫` is
-`TauCeti.SolenoidalW1p.divergenceL`. -/
+/-- *The energy equality for the linear Stokes system.* The continuous representative {lean}`w` of a
+weak solution {lean}`u` satisfies, for all $`s, t \in [a, b]`,
+$`\|w(t)\|^2 + 2\nu \int_s^t \|\nabla u\|^2 = \|w(s)\|^2 + 2 \int_s^t \langle f, w \rangle - 2 \int_s^t \langle F, \nabla u \rangle`,
+with $`L^2` norms and inner products in space. Here $`\|\nabla u\|^2` is
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal, and $`-\langle F, \nabla u \rangle` is
+{name}`TauCeti.SolenoidalW1p.divergenceL`. -/
 theorem norm_sq_add_two_mul_integral_eq (h : IsLinearStokesSolution ν f F a b u)
     (hf : IntegrableOn f (Ioo a b)) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -619,7 +677,7 @@ theorem norm_sq_add_two_mul_integral_eq (h : IsLinearStokesSolution ν f F a b u
     intervalIntegral.integral_const_mul] at hid
   linarith
 
-/-- The squared form of `TauCeti.IsLinearStokesSolution.norm_add_sqrt_le`. -/
+/-- The squared form of {forward}`TauCeti.IsLinearStokesSolution.norm_add_sqrt_le`. -/
 private theorem norm_sq_add_mul_integral_le (hν : 0 < ν) (h : IsLinearStokesSolution ν f F a b u)
     (hf : IntegrableOn f (Ioo a b)) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -676,10 +734,10 @@ private theorem norm_sq_add_mul_integral_le (hν : 0 < ν) (h : IsLinearStokesSo
   simp only [zero_mul, zero_add]
   linarith
 
-/-- **The energy estimate for the linear Stokes system.** The continuous representative `w` of a
-weak solution `u` satisfies, for every `t ∈ [a, b]`,
-`‖w t‖ + √ν ‖∇u‖_{L²(a, t; L²)} ≤ 3 (‖w a‖ + ‖f‖_{L¹(a, t; L²)} + ν^{-1/2} ‖F‖_{L²(a, t; L²)})`.
-The factors `√ν` and `ν^{-1/2}` are written inside the square roots. -/
+/-- *The energy estimate for the linear Stokes system.* The continuous representative {lean}`w` of a
+weak solution {lean}`u` satisfies, for every $`t \in [a, b]`,
+$`\|w(t)\| + \sqrt{\nu} \|\nabla u\|_{L^2(a, t; L^2)} \le 3 (\|w(a)\| + \|f\|_{L^1(a, t; L^2)} + \nu^{-1/2} \|F\|_{L^2(a, t; L^2)})`.
+The factors $`\sqrt{\nu}` and $`\nu^{-1/2}` are written inside the square roots. -/
 theorem norm_add_sqrt_le (hν : 0 < ν) (h : IsLinearStokesSolution ν f F a b u)
     (hf : IntegrableOn f (Ioo a b)) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
     (hw : ContinuousOn w (Icc a b))
@@ -711,9 +769,9 @@ theorem norm_add_sqrt_le (hν : 0 < ν) (h : IsLinearStokesSolution ν f F a b u
         le_add_of_nonneg_right (by positivity)
     _ = (3 * (‖w a‖ + Y + √K)) ^ 2 := by ring
 
-/-- **Uniqueness for the linear Stokes system.** If the continuous representatives of two weak
-solutions agree at `a`, then they agree on `[a, b]`, and the solutions agree almost everywhere on
-`(a, b)`. -/
+/-- *Uniqueness for the linear Stokes system.* If the continuous representatives of two weak
+solutions agree at {lean}`a`, then they agree on $`[a, b]`, and the solutions agree almost
+everywhere on $`(a, b)`. -/
 theorem eqOn_and_ae_eq (hν : 0 < ν) (h₁ : IsLinearStokesSolution ν f F a b u₁)
     (h₂ : IsLinearStokesSolution ν f F a b u₂)
     (hf : IntegrableOn f (Ioo a b)) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
@@ -733,11 +791,11 @@ theorem eqOn_and_ae_eq (hν : 0 < ν) (h₁ : IsLinearStokesSolution ν f F a b 
     (.of_forall fun _ ↦ sub_add_cancel _ _) (.of_forall fun _ ↦ sub_add_cancel _ _) hw₁ hae₁ hw₂
     hae₂ h₀
 
-/-- **Symmetric operators map weak solutions to weak solutions.** Let `T` be symmetric on `L²` and
-`D` symmetric for the integrated Hilbert–Schmidt pairing, and let `T` induce an operator on
-`H¹_σ(E)` that acts on weak derivatives by `D` (`TauCeti.SolenoidalW1p.mapL`). If `u` is a weak
-solution on `(a, b)` with data `f` and `F`, then `T u` is a weak solution with data `T f` and
-`D F`. -/
+/-- *Symmetric operators map weak solutions to weak solutions.* Let {lean}`T` be symmetric on $`L^2`
+and {lean}`D` symmetric for the integrated Hilbert–Schmidt pairing, and let {lean}`T` induce an
+operator on $`H^1_{\sigma}(E)` that acts on weak derivatives by {lean}`D`
+({name}`TauCeti.SolenoidalW1p.mapL`). If {lean}`u` is a weak solution on $`(a, b)` with data
+{lean}`f` and {lean}`F`, then $`T u` is a weak solution with data $`T f` and $`D F`. -/
 theorem mapL (h : IsLinearStokesSolution ν f F a b u) {T : Lp E 2 μ →L[ℝ] Lp E 2 μ}
     {D : Lp (E →L[ℝ] E) 2 μ →L[ℝ] Lp (E →L[ℝ] E) 2 μ}
     {hT : ∀ g ∈ solenoidalLp E 2 μ, T g ∈ solenoidalLp E 2 μ}
@@ -757,10 +815,10 @@ theorem mapL (h : IsLinearStokesSolution ν f F a b u) {T : Lp E 2 μ →L[ℝ] 
 
 end IsLinearStokesSolution
 
-/-- **Existence for the linear Stokes system.** For `ν > 0`, `f ∈ L¹(a, b; L²(E; E))`,
-`F ∈ L²(a, b; L²)` and `u₀ ∈ L²_σ(E)` there is a weak solution on `(a, b)` whose continuous
-representative `w` starts at `w a = u₀`. It is unique by
-`TauCeti.IsLinearStokesSolution.eqOn_and_ae_eq`. -/
+/-- *Existence for the linear Stokes system.* For $`\nu > 0`, $`f \in L^1(a, b; L^2(E; E))`,
+$`F \in L^2(a, b; L^2)` and $`u_0 \in L^2_{\sigma}(E)` there is a weak solution on $`(a, b)` whose
+continuous representative $`w` starts at $`w a = u_0`. It is unique by
+{name}`TauCeti.IsLinearStokesSolution.eqOn_and_ae_eq`. -/
 theorem exists_isLinearStokesSolution (hν : 0 < ν) (hab : a ≤ b)
     (hf : IntegrableOn f (Ioo a b)) (hF : MemLp F 2 (volume.restrict (Ioo a b)))
     (u₀ : (solenoidalLp E 2 μ).toSubmodule) :
@@ -792,8 +850,9 @@ open scoped Laplacian Gradient NNReal Distributions
 
 namespace SolenoidalW1p
 
-/-- If the weak derivative of `v ∈ H¹_σ(E)` is the Leray projection of `D`, column by column, then
-`∫ ⟪∇u, ∇v⟫ = ∫ ⟪∇u, D⟫` for every `u ∈ H¹_σ(E)`: the columns of `∇u` are solenoidal. -/
+/-- If the weak derivative of $`v \in H^1_{\sigma}(E)` is the Leray projection of {lean}`D`, column
+by column, then $`\int \langle \nabla u, \nabla v \rangle = \int \langle \nabla u, D \rangle` for
+every $`u \in H^1_{\sigma}(E)`: the columns of $`\nabla u` are solenoidal. -/
 theorem gradientForm_eq_integral_of_compLpL_eq {μ : Measure E} [μ.IsAddHaarMeasure]
     (u v : SolenoidalW1p E 2 μ) {D : Lp (E →L[ℝ] E) 2 μ}
     (hv : ∀ w, (apply ℝ E w).compLpL 2 μ (weakFDerivL E 2 μ v) =
@@ -812,12 +871,15 @@ theorem gradientForm_eq_integral_of_compLpL_eq {μ : Measure E} [μ.IsAddHaarMea
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [hv, ← inner_lerayProjection_left_eq_right, hcol]
 
-/-- **The weak Stokes operator is minus the Laplacian.** The weak Stokes operator `-ℙΔ`, given by
-the form `v ↦ ∫ ⟪∇u, ∇v⟫` on solenoidal fields, agrees with `-Δ`, so for `ν > 0` the generator `νΔ`
-of the Stokes semigroup is `ν` times the Laplacian; for `ν = 0` it is `0`. Let `u ∈ H¹_σ(E)` and
-`g ∈ L²(E; E)`, for Lebesgue measure. If `∫ ⟪∇u, ∇v⟫ = -∫ ⟪g, v⟫` for every `v ∈ H¹_σ(E)`, that is,
-if `Δu = g` when tested against solenoidal fields, then `Δu = ℙg` in the sense of distributions.
-The solenoidal test fields do not see the gradient part `g - ℙg` of `g`. -/
+/-- *The weak Stokes operator is minus the Laplacian.* The weak Stokes operator
+$`-\mathbb{P}\Delta`, given by the form $`v \mapsto \int \langle \nabla u, \nabla v \rangle` on
+solenoidal fields, agrees with $`-\Delta`, so for $`\nu > 0` the generator $`\nu\Delta` of the
+Stokes semigroup is $`\nu` times the Laplacian; for $`\nu = 0` it is $`0`. Let
+$`u \in H^1_{\sigma}(E)` and $`g \in L^2(E; E)`, for Lebesgue measure. If
+$`\int \langle \nabla u, \nabla v \rangle = -\int \langle g, v \rangle` for every
+$`v \in H^1_{\sigma}(E)`, that is, if $`\Delta u = g` when tested against solenoidal fields, then
+$`\Delta u = \mathbb{P} g` in the sense of distributions. The solenoidal test fields do not see the
+gradient part $`g - \mathbb{P} g` of {lean}`g`. -/
 theorem mem_graph_weakLaplacianLp_of_forall_gradientForm_eq
     {u : SolenoidalW1p E 2 (volume : Measure E)} {g : Lp E 2 (volume : Measure E)}
     (h : ∀ v, gradientForm volume u v = -⟪g, (toLpL E 2 volume v : Lp E 2 volume)⟫_ℝ) :
@@ -873,8 +935,8 @@ theorem mem_graph_weakLaplacianLp_of_forall_gradientForm_eq
   filter_upwards [hψ₁.coeFn_toLp] with x hx
   rw [hx, real_inner_smul_left, real_inner_smul_right]
 
-/-- The Laplacian of a field of `W^{1,p}_σ(E)` is solenoidal: if `Δu = L ∈ Lᵖ` with `p ≠ ∞`, then
-`L ∈ Lᵖ_σ(E)`. -/
+/-- The Laplacian of a field of $`W^{1,p}_{\sigma}(E)` is solenoidal: if $`\Delta u = L \in L^p`
+with $`p \ne \infty`, then $`L \in L^p_{\sigma}(E)`. -/
 theorem mem_solenoidalLp_of_mem_graph {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {u : SolenoidalW1p E p (volume : Measure E)} {L : Lp E p (volume : Measure E)}
     (hL : ((toLpL E p volume u : Lp E p (volume : Measure E)), L) ∈
@@ -882,8 +944,9 @@ theorem mem_solenoidalLp_of_mem_graph {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p 
     L ∈ solenoidalLp E p (volume : Measure E) :=
   mem_solenoidalLp_of_mem_graph_weakLaplacianLp hp hL (toLpL E p volume u).property
 
-/-- Riesz representation for the coercive form `∫ ⟪∇x, ∇y⟫ + ⟪x, y⟫` on `H¹_σ(E)`: it represents
-every `w ∈ L²_σ(E)`. -/
+/-- Riesz representation for the coercive form
+$`\int \langle \nabla x, \nabla y \rangle + \langle x, y \rangle` on $`H^1_{\sigma}(E)`: it
+represents every $`w \in L^2_{\sigma}(E)`. -/
 private theorem exists_gradientForm_add_inner_eq
     (w : (solenoidalLp E 2 (volume : Measure E)).toSubmodule) :
     ∃ z : SolenoidalW1p E 2 (volume : Measure E), ∀ y, gradientForm volume z y +
@@ -907,11 +970,13 @@ private theorem exists_gradientForm_add_inner_eq
   rwa [IsCoercive.coerciveHermitianForm_form_apply, hsymm y, add_self_div_two, hA₁,
     gelfandDual_apply, Submodule.coe_inner] at h1
 
-/-- **The Laplacian tested against `H¹_σ`.** Let `u ∈ H¹_σ(E)` have weak Laplacian `Δu = L ∈ L²`.
-Then `∫ ⟪∇u, ∇v⟫ = -⟪L, v⟫` for every `v ∈ H¹_σ(E)`. This is the converse of
-`TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`: by Lax–Milgram there
-is `z ∈ H¹_σ(E)` with `∫ ⟪∇z, ∇v⟫ + ⟪z, v⟫ = ⟪u - L, v⟫` for every `v`, so `Δz = z - u + L`, and
-`Δ(z - u) = z - u` forces `z = u`. -/
+/-- *The Laplacian tested against $`H^1_{\sigma}`.* Let $`u \in H^1_{\sigma}(E)` have weak Laplacian
+$`\Delta u = L \in L^2`. Then $`\int \langle \nabla u, \nabla v \rangle = -\langle L, v \rangle` for
+every $`v \in H^1_{\sigma}(E)`. This is the converse of
+{name}`TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`: by Lax–Milgram
+there is $`z \in H^1_{\sigma}(E)` with
+$`\int \langle \nabla z, \nabla v \rangle + \langle z, v \rangle = \langle u - L, v \rangle` for
+every {lean}`v`, so $`\Delta z = z - u + L`, and $`\Delta(z - u) = z - u` forces $`z = u`. -/
 theorem gradientForm_eq_neg_inner_of_mem_graph {u : SolenoidalW1p E 2 (volume : Measure E)}
     {L : Lp E 2 (volume : Measure E)}
     (hL : ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)), L) ∈
@@ -954,8 +1019,9 @@ variable {ν : ℝ≥0} {a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
   {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
   {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
-/-- The integrated weak equation: for `t ∈ [a, b]` and `v ∈ H¹_σ(E)`,
-`ν ∫ₐᵗ ⟪∇u, ∇v⟫ = -⟪w t - w a - ∫ₐᵗ ℙf, v⟫`. -/
+/-- The integrated weak equation: for $`t \in [a, b]` and $`v \in H^1_{\sigma}(E)`,
+$`\nu \int_a^t \langle \nabla u, \nabla v \rangle = -\langle w(t) - w(a) - \int_a^t \mathbb{P} f, v \rangle`.
+-/
 private theorem gradientForm_integral_eq (h : IsLinearStokesSolution ν f 0 a b u)
     (hPf : IntegrableOn (fun s ↦ solenoidalProjection volume (f s)) (Ioo a b))
     (hw : ContinuousOn w (Icc a b))
@@ -1002,10 +1068,12 @@ private theorem gradientForm_integral_eq (h : IsLinearStokesSolution ν f 0 a b 
   rw [integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo, inner_sub_left, inner_sub_left]
   linarith
 
-/-- **Weak solutions are mild solutions.** Let `ν ≥ 0` and let `f` have `ℙf ∈ L¹(a, b; L²_σ(E))`.
-The continuous representative `w` of a weak solution of the linear Stokes system with `F = 0`
-satisfies the integrated equation of `w' = ν Δw + ℙf`: for `t ∈ [a, b]`, the integral `∫ₐᵗ w` lies
-in the domain of the generator of the Stokes semigroup, which sends it to `w t - w a - ∫ₐᵗ ℙf`. -/
+/-- *Weak solutions are mild solutions.* Let $`\nu \ge 0` and let {lean}`f` have
+$`\mathbb{P} f \in L^1(a, b; L^2_{\sigma}(E))`. The continuous representative {lean}`w` of a weak
+solution of the linear Stokes system with $`F = 0` satisfies the integrated equation of
+$`w' = \nu \Delta w + \mathbb{P} f`: for $`t \in [a, b]`, the integral $`\int_a^t w` lies in the
+domain of the generator of the Stokes semigroup, which sends it to
+$`w(t) - w(a) - \int_a^t \mathbb{P} f`. -/
 theorem mem_graph_generator_stokesSemigroup
     (h : IsLinearStokesSolution ν f 0 a b u)
     (hPf : IntegrableOn (fun s ↦ solenoidalProjection volume (f s)) (Ioo a b))
@@ -1053,12 +1121,13 @@ theorem mem_graph_generator_stokesSemigroup
   simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, LinearMap.smul_apply,
     Submodule.coe_smul, smul_smul, mul_inv_cancel₀ (NNReal.coe_ne_zero.2 hν), one_smul]
 
-/-- **Duhamel's formula for the linear Stokes system.** Let `ν ≥ 0` and let `f` have
-`ℙf ∈ L¹(a, b; L²_σ(E))`; the gradient part `f - ℙf`, which the weak equation does not see, need not
-be integrable. The continuous representative `w` of a weak solution of `∂ₜu - νΔu + ∇p = f`,
-`div u = 0` on `(a, b)` is given by the Stokes semigroup `S_ν`: for every `t ∈ [a, b]`,
+/-- *Duhamel's formula for the linear Stokes system.* Let $`\nu \ge 0` and let {lean}`f` have
+$`\mathbb{P} f \in L^1(a, b; L^2_{\sigma}(E))`; the gradient part $`f - \mathbb{P} f`, which the
+weak equation does not see, need not be integrable. The continuous representative {lean}`w` of a
+weak solution of $`\partial_t u - \nu\Delta u + \nabla p = f`, $`\operatorname{div}(u) = 0` on
+$`(a, b)` is given by the Stokes semigroup $`S_{\nu}`: for every $`t \in [a, b]`,
 
-`w t = S_ν(t - a) (w a) + ∫_{(a,t]} S_ν(t - s) ℙf(s) ds`. -/
+$`w(t) = S_{\nu}(t - a) (w(a)) + \int_{(a,t]} S_{\nu}(t - s) \mathbb{P} f(s) \, ds`. -/
 theorem eqOn_stokesSemigroup_add_setIntegral
     (h : IsLinearStokesSolution ν f 0 a b u)
     (hPf : IntegrableOn (fun s ↦ solenoidalProjection volume (f s)) (Ioo a b))
@@ -1073,13 +1142,14 @@ theorem eqOn_stokesSemigroup_add_setIntegral
   · have hmem := h.mem_graph_generator_stokesSemigroup hPf hw hae ht
     exact ⟨LinearPMap.mem_domain_of_mem_graph hmem, ((LinearPMap.image_iff _).2 hmem).symm⟩
 
-/-- **Forces with no solenoidal part leave the Stokes flow unchanged.** Let `ν ≥ 0` and let `f`
-have `ℙf(t) = 0` for almost every `t ∈ (a, b)`, for instance a gradient at every time
-(`TauCeti.HasWeakFDerivOn.lerayProjection_eq_zero`); no integrability of `f` is needed. Then the
-continuous representative `w` of a weak solution of the linear Stokes system with force `f` and
-`F = 0` is the Stokes flow of its initial value: `w t = S_ν(t - a) (w a)` for every `t ∈ [a, b]`.
-This is the velocity part of the statement that such a force changes only the pressure; the
-pressure is not treated here. -/
+/-- *Forces with no solenoidal part leave the Stokes flow unchanged.* Let $`\nu \ge 0` and let
+{lean}`f` have $`\mathbb{P} f(t) = 0` for almost every $`t \in (a, b)`, for instance a gradient at
+every time
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.HelmholtzWeyl")}`TauCeti.HasWeakFDerivOn.lerayProjection_eq_zero`);
+no integrability of {lean}`f` is needed. Then the continuous representative {lean}`w` of a weak
+solution of the linear Stokes system with force {lean}`f` and $`F = 0` is the Stokes flow of its
+initial value: $`w t = S_{\nu}(t - a) (w a)` for every $`t \in [a, b]`. This is the velocity part of
+the statement that such a force changes only the pressure; the pressure is not treated here. -/
 theorem eqOn_stokesSemigroup_of_ae_lerayProjection_eq_zero
     (h : IsLinearStokesSolution ν f 0 a b u)
     (hPf : ∀ᵐ t ∂volume.restrict (Ioo a b), lerayProjection volume (f t) = 0)
@@ -1102,7 +1172,7 @@ end IsLinearStokesSolution
 
 end Duhamel
 
-/-! ### Maximal regularity in `L²` -/
+/-! ### Maximal regularity in $`L^2` -/
 
 section MaximalRegularity
 
@@ -1111,21 +1181,27 @@ variable {μ : Measure E} [μ.IsAddHaarMeasure] {ν a b : ℝ} {f : ℝ → Lp E
 
 namespace IsLinearStokesSolution
 
-/-- **Maximal regularity for the linear Stokes system in `L²`.** Let `ν > 0`, let the force be
-`f ∈ L²(a, b; L²(E; E))` and `F = 0`, and let the initial value lie in `H¹_σ(E)`: the continuous
-representative `w` of a weak solution `u` has `w a = v₀` with `v₀ ∈ H¹_σ(E)`. Then
+/-- *Maximal regularity for the linear Stokes system in $`L^2`.* Let $`\nu > 0`, let the force be
+$`f \in L^2(a, b; L^2(E; E))` and $`F = 0`, and let the initial value lie in $`H^1_{\sigma}(E)`: the
+continuous representative {lean}`w` of a weak solution {lean}`u` has $`w a = v_0` with
+$`v_0 \in H^1_{\sigma}(E)`. Then
 
-* the time derivative `d` of `u`, with values in `L²_σ(E)`, lies in `L²(a, b; L²_σ(E))`;
-* `ν A u = ℙf - d` for almost every `t`, tested against every `v' ∈ H¹_σ(E)`, where `A` is the
-  gradient form: this is the weak Stokes equation, which determines `Δu` only up to a gradient;
-* `u` has a representative `v` continuous on `[a, b]` with values in `H¹_σ(E)`, with `v a = v₀`, so
-  `u ∈ L^∞(a, b; H¹_σ(E))`;
-* the second energy identity `ν ‖∇v(t)‖² - ν ‖∇v(s)‖² = 2 ∫ₛᵗ ⟪ℙf - d, d⟫` holds for all
-  `s, t ∈ [a, b]`, and with it the estimate `ν ‖∇v(t)‖² + ∫ₐᵗ ‖d‖² ≤ ν ‖∇v₀‖² + ∫ₐᵗ ‖ℙf‖²`.
+* the time derivative $`d` of {lean}`u`, with values in $`L^2_{\sigma}(E)`, lies in
+  $`L^2(a, b; L^2_{\sigma}(E))`;
+* $`\nu A u = \mathbb{P} f - d` for almost every $`t`, tested against every
+  $`v' \in H^1_{\sigma}(E)`, where $`A` is the gradient form: this is the weak Stokes equation,
+  which determines $`\Delta u` only up to a gradient;
+* {lean}`u` has a representative $`v` continuous on $`[a, b]` with values in $`H^1_{\sigma}(E)`,
+  with $`v a = v_0`, so $`u \in L^\infty(a, b; H^1_{\sigma}(E))`;
+* the second energy identity
+  $`\nu \|\nabla v(t)\|^2 - \nu \|\nabla v(s)\|^2 = 2 \int_s^t \langle \mathbb{P} f - d, d \rangle`
+  holds for all $`s, t \in [a, b]`, and with it the estimate
+  $`\nu \|\nabla v(t)\|^2 + \int_a^t \|d\|^2 \le \nu \|\nabla v_0\|^2 + \int_a^t \|\mathbb{P} f\|^2`.
 
-Here `‖∇v‖²` is `TauCeti.SolenoidalW1p.gradientForm` on the diagonal. For Lebesgue measure,
-`TauCeti.IsLinearStokesSolution.exists_hasWeakLineDerivOn_and_ae_mem_graph_weakLaplacianLp`
-identifies `Δu` with the field `ν⁻¹ (d - ℙf)` of `L²(a, b; L²)`. -/
+Here $`\|\nabla v\|^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. For Lebesgue
+measure,
+{forward}`TauCeti.IsLinearStokesSolution.exists_hasWeakLineDerivOn_and_ae_mem_graph_weakLaplacianLp`
+identifies $`\Delta u` with the field $`\nu^{-1} (d - \mathbb{P} f)` of $`L^2(a, b; L^2)`. -/
 theorem exists_memLp_hasWeakLineDerivOn (hν : 0 < ν) (h : IsLinearStokesSolution ν f 0 a b u)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) (hw : ContinuousOn w (Icc a b))
     (hae : (fun t ↦ toLpL E 2 μ (u t)) =ᵐ[volume.restrict (Ioo a b)] w)
@@ -1169,15 +1245,18 @@ theorem exists_memLp_hasWeakLineDerivOn (hν : 0 < ν) (h : IsLinearStokesSoluti
 
 end IsLinearStokesSolution
 
-/-- **The Laplacian of the solution of the linear Stokes system.** For Lebesgue measure, `ν > 0`,
-`f ∈ L²(a, b; L²(E; E))`, `F = 0` and an initial value in `H¹_σ(E)`, the time derivative `d` of a
-weak solution `u` lies in `L²(a, b; L²_σ(E))`, and for almost every `t` the field `u(t)` lies in
-the domain of the weak Laplacian `TauCeti.weakLaplacianLp`, with `Δu(t) = ν⁻¹ (d t - ℙf(t))`, a
-field in `L²(a, b; L²)`. This is the equation `∂ₜu - ν Δu = ℙf` in `L²(a, b; L²)`. Informally, it
-gives `u(t) ∈ H²(E)` for almost every `t`, through the identification of the weak Laplacian with
-the generator of the heat semigroup (`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`) and of
-the domain of that generator (`TauCeti.mem_domain_heatSemigroup_iff_forall_memSobolev`); this
-statement does not prove it. -/
+/-- *The Laplacian of the solution of the linear Stokes system.* For Lebesgue measure, $`\nu > 0`,
+$`f \in L^2(a, b; L^2(E; E))`, $`F = 0` and an initial value in $`H^1_{\sigma}(E)`, the time
+derivative $`d` of a weak solution {lean}`u` lies in $`L^2(a, b; L^2_{\sigma}(E))`, and for almost
+every $`t` the field $`u(t)` lies in the domain of the weak Laplacian
+{name}`TauCeti.weakLaplacianLp`, with $`\Delta u(t) = \nu^{-1} (d(t) - \mathbb{P} f(t))`, a field in
+$`L^2(a, b; L^2)`. This is the equation $`\partial_t u - \nu \Delta u = \mathbb{P} f` in
+$`L^2(a, b; L^2)`. Informally, it gives $`u(t) \in H^2(E)` for almost every $`t`, through the
+identification of the weak Laplacian with the generator of the heat semigroup
+({name (scope := "TauCeti.Analysis.PDE.HeatKernel.Generator")}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`)
+and of the domain of that generator
+({name (scope := "TauCeti.Analysis.PDE.HeatKernel.SobolevDomain")}`TauCeti.mem_domain_heatSemigroup_iff_forall_memSobolev`);
+this statement does not prove it. -/
 theorem IsLinearStokesSolution.exists_hasWeakLineDerivOn_and_ae_mem_graph_weakLaplacianLp
     {f : ℝ → Lp E 2 (volume : Measure E)} {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
     {w : ℝ → (solenoidalLp E 2 (volume : Measure E)).toSubmodule}

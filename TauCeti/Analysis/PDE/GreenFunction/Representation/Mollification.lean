@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Convolution
 public import TauCeti.Analysis.PDE.GreenFunction.Representation.L1
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green potentials of mollified Riesz measures
 
-Let `u` be locally integrable on an open set `Ω ⊆ ℝⁿ` containing the closed unit ball, and
-suppose that its distributional Laplacian is a measure `ν` on `Ω`, finite on compact sets, as for
-the Riesz measure of a subharmonic function. Mollifying `u` by normalized bumps `ρ_ε` gives smooth
-functions `ρ_ε ⋆ u`, whose Laplacians converge to `ν` against continuous functions with compact
-support in `Ω` (`TauCeti.tendsto_integral_laplacian_normed_convolution_smul`).
+Let $`u` be locally integrable on an open set $`\Omega \subseteq \mathbb{R}^n` containing the closed
+unit ball, and suppose that its distributional Laplacian is a measure $`\nu` on $`\Omega`, finite on
+compact sets, as for the Riesz measure of a subharmonic function. Mollifying $`u` by normalized
+bumps $`\rho_{\varepsilon}` gives smooth functions $`\rho_{\varepsilon} \star u`, whose Laplacians
+converge to $`\nu` against continuous functions with compact support in $`\Omega`
+({name}`TauCeti.tendsto_integral_laplacian_normed_convolution_smul`).
 
-This file shows that the Green potentials on the unit ball `B` converge too. With
-`G = TauCeti.ballGreenKernel n` the Dirichlet Green kernel of `B`, the functions
-`x ↦ ∫_B G(x, y) Δ(ρ_ε ⋆ u)(y) dy` converge in `L¹(B)` to the Green potential
-`x ↦ ∫_B G(x, y) dν(y)` of `ν` on `B`
-(`TauCeti.tendsto_setIntegral_abs_setIntegral_ballGreenKernel_mul_laplacian_convolution_sub`).
+This file shows that the Green potentials on the unit ball $`B` converge too. With $`G` given by
+{name}`TauCeti.ballGreenKernel` applied to $`n` the Dirichlet Green kernel of $`B`, the functions
+$`x \mapsto \int_B G(x, y) \, \Delta(\rho_{\varepsilon} \star u)(y) \, dy` converge in $`L^1(B)` to
+the Green potential $`x \mapsto \int_B G(x, y) \, d\nu(y)` of $`\nu` on $`B`
+({forward}`TauCeti.tendsto_setIntegral_abs_setIntegral_ballGreenKernel_mul_laplacian_convolution_sub`).
 
-The pairing is with the `L¹(B)`-valued function `y ↦ 1_B(y) G(y, ·)`
-(`TauCeti.ballGreenKernelL1`), which is continuous with compact support. So the vague convergence of
-the mollified measures gives convergence of the `L¹(B)`-valued integrals
-(`TauCeti.tendsto_integral_laplacian_normed_convolution_smul_ballGreenKernelL1`), and these
-integrals are the Green potentials (`TauCeti.coeFn_integral_smul_ballGreenKernelL1`). This is the
-limit that passes Green's representation `ρ_ε ⋆ u = P[ρ_ε ⋆ u] - ∫_B G(·, y) Δ(ρ_ε ⋆ u)(y) dy` of
-the mollifications to the Riesz representation of a subharmonic function on the ball. As in
-`TauCeti.ballGreenKernel`, dimension two is degenerate: that kernel vanishes identically there,
-and the Green kernel of the disk is `TauCeti.planarGreenKernelDisk`.
+The pairing is with the $`L^1(B)`-valued function $`y \mapsto 1_B(y) G(y, \cdot)`
+({name}`TauCeti.ballGreenKernelL1`), which is continuous with compact support. So the vague
+convergence of the mollified measures gives convergence of the $`L^1(B)`-valued integrals
+({forward}`TauCeti.tendsto_integral_laplacian_normed_convolution_smul_ballGreenKernelL1`), and these
+integrals are the Green potentials ({name}`TauCeti.coeFn_integral_smul_ballGreenKernelL1`). This is
+the limit that passes Green's representation
+$`\rho_{\varepsilon} \star u = P[\rho_{\varepsilon} \star u] - \int_B G(\cdot, y) \, \Delta(\rho_{\varepsilon} \star u)(y) \, dy`
+of the mollifications to the Riesz representation of a subharmonic function on the ball. As in
+{name}`TauCeti.ballGreenKernel`, dimension two is degenerate: that kernel vanishes identically
+there, and the Green kernel of the disk is
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Disk")}`TauCeti.planarGreenKernelDisk`.
 
 ## Main declarations
 
-* `TauCeti.tendsto_integral_laplacian_normed_convolution_smul_ballGreenKernelL1`: convergence of
-  the Green potentials as elements of `L¹(B)`.
-* `TauCeti.tendsto_setIntegral_abs_setIntegral_ballGreenKernel_mul_laplacian_convolution_sub`:
+* {forward}`TauCeti.tendsto_integral_laplacian_normed_convolution_smul_ballGreenKernelL1`:
+  convergence of the Green potentials as elements of $`L^1(B)`.
+* {forward}`TauCeti.tendsto_setIntegral_abs_setIntegral_ballGreenKernel_mul_laplacian_convolution_sub`:
   the same convergence for the Green potentials as functions.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4 (Proposition 4.22,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4 (Proposition 4.22,
   the Riesz representation on balls).
 -/
 
@@ -57,11 +63,12 @@ variable {n : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
   {u : EuclideanSpace ℝ (Fin n) → ℝ} {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
   {ι : Type*} {l : Filter ι} {ρ : ι → ContDiffBump (0 : EuclideanSpace ℝ (Fin n))}
 
-/-- **The mollified Riesz measures converge against the Green kernel in `L¹`.** Let `u` be locally
-integrable on an open `Ω` containing the closed unit ball, with distributional Laplacian a measure
-`ν` on `Ω` that is finite on compact sets. If the normalized bumps `ρ i` have outer radii tending
-to `0`, then the `L¹(B)`-valued integrals `∫ Δ(ρ i ⋆ u)(y) 1_B(y) G(y, ·) dy` converge to
-`∫ 1_B(y) G(y, ·) dν(y)`. -/
+/-- *The mollified Riesz measures converge against the Green kernel in $`L^1`.* Let {lean}`u` be
+locally integrable on an open {lean}`Ω` containing the closed unit ball, with distributional
+Laplacian a measure {lean}`ν` on {lean}`Ω` that is finite on compact sets. If the normalized bumps
+$`\rho i` have outer radii tending to $`0`, then the $`L^1(B)`-valued integrals
+$`\int \Delta(\rho_i \star u)(y) \, 1_B(y) \, G(y, \cdot) \, dy` converge to
+$`\int 1_B(y) \, G(y, \cdot) \, d\nu(y)`. -/
 theorem tendsto_integral_laplacian_normed_convolution_smul_ballGreenKernelL1
     (hu : LocallyIntegrableOn u Ω)
     (huν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x • u x =
@@ -73,11 +80,12 @@ theorem tendsto_integral_laplacian_normed_convolution_smul_ballGreenKernelL1
   tendsto_integral_laplacian_normed_convolution_smul hu huν (continuous_ballGreenKernelL1 n)
     (hasCompactSupport_ballGreenKernelL1 n) ((tsupport_ballGreenKernelL1_subset n).trans hΩ) hρ
 
-/-- **The Green potentials of the mollified Riesz measures converge in `L¹`.** Let `u` be locally
-integrable on an open `Ω` containing the closed unit ball, with distributional Laplacian a measure
-`ν` on `Ω` that is finite on compact sets. If the normalized bumps `ρ i` have outer radii tending
-to `0`, then the Green potentials `x ↦ ∫_B G(x, y) Δ(ρ i ⋆ u)(y) dy` converge in `L¹(B)` to the
-Green potential `x ↦ ∫_B G(x, y) dν(y)` of `ν` on `B`. -/
+/-- *The Green potentials of the mollified Riesz measures converge in $`L^1`.* Let {lean}`u` be
+locally integrable on an open {lean}`Ω` containing the closed unit ball, with distributional
+Laplacian a measure {lean}`ν` on {lean}`Ω` that is finite on compact sets. If the normalized bumps
+$`\rho i` have outer radii tending to $`0`, then the Green potentials
+$`x \mapsto \int_B G(x, y) \, \Delta(\rho_i \star u)(y) \, dy` converge in $`L^1(B)` to the Green
+potential $`x \mapsto \int_B G(x, y) \, d\nu(y)` of {lean}`ν` on $`B`. -/
 theorem tendsto_setIntegral_abs_setIntegral_ballGreenKernel_mul_laplacian_convolution_sub
     (hu : LocallyIntegrableOn u Ω)
     (huν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : EuclideanSpace ℝ (Fin n) → ℝ) x • u x =

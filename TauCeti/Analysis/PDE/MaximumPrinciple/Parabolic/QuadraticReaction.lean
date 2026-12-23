@@ -7,48 +7,54 @@ module
 
 public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds for parabolic inequalities with a quadratic reaction term
 
-Let `c` be a real constant, of either sign. A function `u` with `∂ₜu ≥ Δu + c u²` satisfies
-`∂ₜu ≥ c u²` at every spatial minimum, because the Laplacian is nonnegative there. This file shows
-that this weaker condition alone forces `u` to stay above every subsolution `φ` of the ODE
-`φ' = c φ²` that lies below `u` on the parabolic boundary of a cylinder `[a, b] × K`. In
-particular a lower bound `u ≥ ρ` at the initial time `a` propagates to the explicit bound
-`u(t, x) ≥ ρ / (1 - c ρ (t - a))` for as long as the barrier has not blown up, that is while
-`1 - c ρ (t - a) > 0`. For `c ρ ≤ 0` this holds for all later times.
+Let $`c` be a real constant, of either sign. A function $`u` with
+$`\partial_t u \ge \Delta u + c u^2` satisfies $`\partial_t u \ge c u^2` at every spatial minimum,
+because the Laplacian is nonnegative there. This file shows that this weaker condition alone forces
+$`u` to stay above every subsolution $`\varphi` of the ODE $`\varphi' = c \varphi^2` that lies below
+$`u` on the parabolic boundary of a cylinder $`[a, b] \times K`. In particular a lower bound
+$`u \ge \rho` at the initial time $`a` propagates to the explicit bound
+$`u(t, x) \ge \rho / (1 - c \rho (t - a))` for as long as the barrier has not blown up, that is
+while $`1 - c \rho (t - a) > 0`. For $`c \rho \le 0` this holds for all later times.
 
-Only spatial local minima enter the hypotheses, so the results apply to any elliptic operator
-that is nonnegative at a minimum. This includes a Laplacian depending on time through a moving
-metric. The main application is the scalar curvature of a Ricci flow
-`∂ₜg = -2 Ric` on a closed `n`-manifold: it evolves by `∂ₜR = ΔR + 2|Ric|²`, and
-`|Ric|² ≥ R² / n`. So `R` is a supersolution with `c = 2 / n`. In dimension three, a lower bound
-`R ≥ -6` at time zero propagates to `R ≥ -6 / (1 + 4t)`.
+Only spatial local minima enter the hypotheses, so the results apply to any elliptic operator that
+is nonnegative at a minimum. This includes a Laplacian depending on time through a moving metric.
+The main application is the scalar curvature of a Ricci flow $`\partial_t g = -2 \operatorname{Ric}`
+on a closed $`n`-manifold: it evolves by $`\partial_t R = \Delta R + 2|\operatorname{Ric}|^2`, and
+$`|\operatorname{Ric}|^2 \ge R^2 / n`. So $`R` is a supersolution with $`c = 2 / n`. In dimension
+three, a lower bound $`R \ge -6` at time zero propagates to $`R \ge -6 / (1 + 4t)`.
 
 The proof applies the comparison with a time-dependent bound,
-`TauCeti.le_of_deriv_sub_deriv_le_mul_of_isLocalMax_le_parabolicBoundary`, to `-u` and `-φ`. Both
-`u` and `φ` are bounded on the compact cylinder, say `|φ + u| ≤ M`. At an interior spatial
-maximum of `φ - u` with `u < φ`, the time derivative of `φ - u` is at most
-`c (φ² - u²) = c (φ + u)(φ - u) ≤ |c| M (φ - u)`, which is the growth that comparison allows.
+{name}`TauCeti.le_of_deriv_sub_deriv_le_mul_of_isLocalMax_le_parabolicBoundary`, to $`-u` and
+$`-\varphi`. Both $`u` and $`\varphi` are bounded on the compact cylinder, say
+$`|\varphi + u| \le M`. At an interior spatial maximum of $`\varphi - u` with $`u < \varphi`, the
+time derivative of $`\varphi - u` is at most
+$`c (\varphi^2 - u^2) = c (\varphi + u)(\varphi - u) \le |c| M (\varphi - u)`, which is the growth
+that comparison allows.
 
 ## Main results
 
-* `TauCeti.ge_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary`: comparison with an
-  ODE subsolution on a cylinder `[a, b] × K`.
-* `TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary`: the
-  explicit lower bound `ρ / (1 - c ρ (t - a))` on such a cylinder.
-* `TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin`: the same bound on a compact space
-  without lateral boundary, such as a closed manifold.
+* {forward}`TauCeti.ge_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary`: comparison with an
+  ODE subsolution on a cylinder $`[a, b] \times K`.
+* {forward}`TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary`: the
+  explicit lower bound $`\rho / (1 - c \rho (t - a))` on such a cylinder.
+* {forward}`TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin`: the same bound on a
+  compact space without lateral boundary, such as a closed manifold.
 
-The three-dimensional normalization `-6 / (1 + 4t)` is in
-`TauCeti.Geometry.RicciFlow.Scalar.CurvatureComparison`.
+The three-dimensional normalization $`-6 / (1 + 4t)` is in
+{module -checked}`TauCeti.Geometry.RicciFlow.Scalar.CurvatureComparison`.
 
 ## References
 
-* R. S. Hamilton, *Three-manifolds with positive Ricci curvature*, J. Differential Geom. 17
+* R. S. Hamilton, _Three-manifolds with positive Ricci curvature_, J. Differential Geom. 17
   (1982), 255–306 (comparison of a reaction–diffusion inequality with its ODE).
-* J. W. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. W. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Chapter 4 (the maximum principle and the scalar curvature lower bound
   for normalized initial metrics).
 -/
@@ -61,13 +67,15 @@ open Set
 
 variable {X : Type*} [TopologicalSpace X] {K : Set X} {a b c : ℝ} {u : ℝ → X → ℝ}
 
-/-- **Comparison with an ODE subsolution for a quadratic reaction.**
+/-- *Comparison with an ODE subsolution for a quadratic reaction.*
 
-Let `K` be compact, and let `φ` be a subsolution `φ' ≤ c φ²` of the ODE `φ' = c φ²` on
-`[a, b]`. Let `u` be continuous on the closed cylinder `[a, b] × K` and differentiable in time on
-the open cylinder `(a, b) × interior K`. Suppose that `∂ₜu ≥ c u²` at every point of the open
-cylinder at which `x` is a spatial local minimum of `u t` and `u t x < φ t`. If `φ ≤ u` on the
-parabolic boundary, then `φ ≤ u` on all of `[a, b] × K`. -/
+Let {lean}`K` be compact, and let {lean}`φ` be a subsolution $`\varphi' \le c \varphi^2` of the ODE
+$`\varphi' = c \varphi^2` on $`[a, b]`. Let {lean}`u` be continuous on the closed cylinder
+$`[a, b] \times K` and differentiable in time on the open cylinder
+$`(a, b) \times \operatorname{interior}(K)`. Suppose that $`\partial_t u \ge c u^2` at every point
+of the open cylinder at which {lean}`x` is a spatial local minimum of {lean}`u t` and
+{lean}`u t x < φ t`. If $`\varphi \le u` on the parabolic boundary, then $`\varphi \le u` on all of
+$`[a, b] \times K`. -/
 theorem ge_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary (hK : IsCompact K)
     {φ : ℝ → ℝ} (hφcont : ContinuousOn φ (Icc a b))
     (hφdiff : ∀ ⦃t⦄, t ∈ Ioo a b → DifferentiableAt ℝ φ t)
@@ -101,13 +109,14 @@ theorem ge_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary (hK : IsCompact
     (fun x hx ↦ neg_le_neg (hinit hx)) (fun t ht x hx ↦ neg_le_neg (hlat ht hx))
   exact fun t ht x hx ↦ neg_le_neg_iff.mp (h ht hx)
 
-/-- **The explicit lower bound for a quadratic reaction on a cylinder.**
+/-- *The explicit lower bound for a quadratic reaction on a cylinder.*
 
-Let `K` be compact, and let `ρ` satisfy `0 < 1 - c ρ (b - a)`, so that the barrier
-`ρ / (1 - c ρ (t - a))` has not blown up by time `b`. Let `u` be continuous on `[a, b] × K` and
-differentiable in time on `(a, b) × interior K`, with `∂ₜu ≥ c u²` at every interior spatial local
-minimum lying below the bound. If `u` satisfies the bound `ρ / (1 - c ρ (t - a))` on the parabolic
-boundary, in particular `ρ ≤ u` at time `a`, then it satisfies it on all of `[a, b] × K`. -/
+Let {lean}`K` be compact, and let {lean}`ρ` satisfy $`0 < 1 - c \rho (b - a)`, so that the barrier
+$`\rho / (1 - c \rho (t - a))` has not blown up by time {lean}`b`. Let {lean}`u` be continuous on
+$`[a, b] \times K` and differentiable in time on $`(a, b) \times \operatorname{interior}(K)`, with
+$`\partial_t u \ge c u^2` at every interior spatial local minimum lying below the bound. If
+{lean}`u` satisfies the bound $`\rho / (1 - c \rho (t - a))` on the parabolic boundary, in
+particular $`\rho \le u` at time {lean}`a`, then it satisfies it on all of $`[a, b] \times K`. -/
 theorem div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary
     (hK : IsCompact K) {ρ : ℝ} (hb : 0 < 1 - c * ρ * (b - a))
     (hcont : ContinuousOn (Function.uncurry u) (Icc a b ×ˢ K))
@@ -135,12 +144,13 @@ theorem div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin_ge_parabolicBoundary
     (fun t ht ↦ (hderiv (Ioo_subset_Icc_self ht)).deriv.le) hcont hdiff hloc
     (fun x hx ↦ by simpa using hinit hx) hlat
 
-/-- **The explicit lower bound for a quadratic reaction on a compact space.**
+/-- *The explicit lower bound for a quadratic reaction on a compact space.*
 
-On a compact space `X` without lateral boundary, such as a closed manifold, let `ρ` satisfy
-`0 < 1 - c ρ (b - a)`. Let `u` be continuous on `[a, b] × X` and differentiable in time on
-`(a, b) × X`, with `∂ₜu ≥ c u²` at every spatial local minimum lying below the bound. If
-`ρ ≤ u` at time `a`, then `ρ / (1 - c ρ (t - a)) ≤ u` at every time `t ∈ [a, b]`. -/
+On a compact space {lean}`X` without lateral boundary, such as a closed manifold, let {lean}`ρ`
+satisfy $`0 < 1 - c \rho (b - a)`. Let {lean}`u` be continuous on $`[a, b] \times X` and
+differentiable in time on $`(a, b) \times X`, with $`\partial_t u \ge c u^2` at every spatial local
+minimum lying below the bound. If $`\rho \le u` at time {lean}`a`, then
+$`\rho / (1 - c \rho (t - a)) \le u` at every time $`t \in [a, b]`. -/
 theorem div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin [CompactSpace X] {ρ : ℝ}
     (hb : 0 < 1 - c * ρ * (b - a))
     (hcont : ContinuousOn (Function.uncurry u) (Icc a b ×ˢ univ))

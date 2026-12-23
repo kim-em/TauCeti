@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Basic
 public import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of parabolic Hölder maps of every order to smaller slabs
 
-For `a ≤ a' < b' ≤ b`, a bounded parabolic Hölder map of order `k` on the slab `E × [a, b]`
-restricts to one on the smaller slab `E × [a', b']`
-(`TauCeti.ParabolicCkHolderSpace.restrictL`). Every field of the restriction is the restriction of
-the corresponding field:
+For $`a \le a' < b' \le b`, a bounded parabolic Hölder map of order $`k` on the slab
+$`E \times [a, b]` restricts to one on the smaller slab $`E \times [a', b']`
+({forward}`TauCeti.ParabolicCkHolderSpace.restrictL`). Every field of the restriction is the
+restriction of the corresponding field:
 
-* the mixed derivatives `D_t^r D_x^m u`, `2 r + m ≤ k`
-  (`TauCeti.ParabolicCkHolderSpace.mixedDerivL_restrictL`), so in particular the iterated time
-  derivatives within `[a', b']` are the restrictions of those within `[a, b]`, also at the
-  endpoints `a'` and `b'`, where they are one-sided;
+* the mixed derivatives $`D_t^r D_x^m u`, $`2 r + m \le k`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_restrictL`), so in particular the iterated
+  time derivatives within $`[a', b']` are the restrictions of those within $`[a, b]`, also at the
+  endpoints $`a'` and $`b'`, where they are one-sided;
 * the top-order fields as bounded Hölder maps
-  (`TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_restrictL`);
+  ({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_restrictL`);
 * the time slices one order below the top
-  (`TauCeti.ParabolicCkHolderSpace.timeSliceL_restrictL`).
+  ({forward}`TauCeti.ParabolicCkHolderSpace.timeSliceL_restrictL`).
 
 Restriction is a continuous linear map of operator norm at most one
-(`TauCeti.ParabolicCkHolderSpace.norm_restrictL_le`): the norms of `C_{par,b}^{k+α}` are monotone
-in the slab. Restricting to the whole slab does nothing, and successive restrictions compose.
-Localising the Schauder theory in time, and estimates on later slabs `[δ, T]`, pass through this
-map. It is the every-order counterpart of the restriction
-`TauCeti.ParabolicC2HolderSpace.restrictL` of the order-two carrier.
+({forward}`TauCeti.ParabolicCkHolderSpace.norm_restrictL_le`): the norms of
+$`C_{\mathrm{par},b}^{k+\alpha}` are monotone in the slab. Restricting to the whole slab does
+nothing, and successive restrictions compose. Localising the Schauder theory in time, and estimates
+on later slabs $`[\delta, T]`, pass through this map. It is the every-order counterpart of the
+restriction
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Restriction")}`TauCeti.ParabolicC2HolderSpace.restrictL`
+of the order-two carrier.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3.
 -/
 
 public section
@@ -52,7 +57,7 @@ namespace ParabolicCkHolderSpace
 
 variable (ha : a ≤ a') (hb : b' ≤ b)
 
-/-- The restriction of the field `D_t^r D_x^m u` to the smaller slab. -/
+/-- The restriction of the field $`D_t^r D_x^m u` to the smaller slab. -/
 private def restrictField (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) :
     slab (E := E) a' b' →ᵇ (E [×m]→L[ℝ] F) :=
   (mixedDerivL r m f).compContinuous (ContinuousMap.inclusion (slab_subset_slab ha hb))
@@ -70,8 +75,8 @@ private theorem norm_compLipschitzL_timeSliceL_le (f : ParabolicCkHolderSpace k 
   (HolderSpace.norm_compLipschitzL_apply_le _ _).trans
     (lp.norm_apply_le_norm ENNReal.top_ne_zero _ x)
 
-/-- The restricted time slices of order `k - 1` are uniformly `(1 + α) / 2`-Hölder, with the
-norm of the family of time slices of `u` as a common constant. -/
+/-- The restricted time slices of order $`k - 1` are uniformly $`(1 + \alpha) / 2`-Hölder, with the
+norm of the family of time slices of $`u` as a common constant. -/
 private theorem holderWith_restrictField_slabMk (f : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m + 1 = k) (x : E) :
     HolderWith ‖timeSliceL r m f‖₊ ((1 + α) / 2)
@@ -88,7 +93,7 @@ private theorem holderWith_restrictField_slabMk (f : ParabolicCkHolderSpace k α
   rw [← hg]
   exact g.memHolder.holderWith.mono (by exact_mod_cast hnorm)
 
-/-- The restricted fields of top order are parabolically `α`-Hölder. -/
+/-- The restricted fields of top order are parabolically {lean}`α`-Hölder. -/
 private theorem memHolder_restrictField (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m = k) :
     MemHolder α (restrictField ha hb f r m : slab (E := E) a' b' → E [×m]→L[ℝ] F) := by
@@ -97,7 +102,7 @@ private theorem memHolder_restrictField (f : ParabolicCkHolderSpace k α E F hab
   rw [mul_one] at h'
   exact h'.memHolder
 
-/-- The restriction of a parabolic Hölder map of order `k` to a smaller slab. -/
+/-- The restriction of a parabolic Hölder map of order {lean}`k` to a smaller slab. -/
 private def restrict (hab' : a' < b') (f : ParabolicCkHolderSpace k α E F hab) :
     ParabolicCkHolderSpace k α E F hab' :=
   mk (restrictField ha hb f)
@@ -170,8 +175,8 @@ private theorem norm_restrict_le (hab' : a' < b') (f : ParabolicCkHolderSpace k 
   · rw [mixedDerivHolderL_restrict]
     exact HolderSpace.norm_compLipschitzL_apply_le _ _
 
-/-- Restriction of a bounded parabolic Hölder map of order `k` on `E × [a, b]` to the smaller
-slab `E × [a', b']`, as a continuous linear map. -/
+/-- Restriction of a bounded parabolic Hölder map of order {lean}`k` on $`E \times [a, b]` to the
+smaller slab $`E \times [a', b']`, as a continuous linear map. -/
 def restrictL (hab' : a' < b') :
     ParabolicCkHolderSpace k α E F hab →L[ℝ] ParabolicCkHolderSpace k α E F hab' :=
   LinearMap.mkContinuous
@@ -195,8 +200,8 @@ theorem restrictL_apply (f : ParabolicCkHolderSpace k α E F hab) (p : slab (E :
     restrictL ha hb hab' f p = f (inclusion (slab_subset_slab ha hb) p) := by
   rw [restrictL_eq_restrict, restrict_apply]
 
-/-- Each mixed derivative `D_t^r D_x^m` of the restriction is the restriction of the mixed
-derivative. For `r > 0` this says that the iterated time derivatives within the smaller interval
+/-- Each mixed derivative $`D_t^r D_x^m` of the restriction is the restriction of the mixed
+derivative. For $`r > 0` this says that the iterated time derivatives within the smaller interval
 are those within the larger one, also at its endpoints. -/
 @[simp]
 theorem mixedDerivL_restrictL (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ)

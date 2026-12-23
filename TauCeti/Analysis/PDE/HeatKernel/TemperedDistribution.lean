@@ -9,50 +9,58 @@ public import Mathlib.Analysis.Distribution.FourierMultiplier
 public import TauCeti.Analysis.PDE.HeatKernel.Semigroup
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Analysis.Distribution.TemperedDistribution.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat semigroup on tempered distributions
 
-On a finite-dimensional real inner product space `E`, the heat semigroup `e^{tΔ}`, `t ≥ 0`, is the
-Fourier multiplier with symbol `exp(-4π² t ‖ξ‖²)`, in Mathlib's normalization
-`𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx` of the Fourier transform. This symbol has temperate growth, so
-`e^{tΔ}` is a continuous linear operator on all tempered distributions
-(`TemperedDistribution.heatSemigroup`), and the semigroup law `e^{sΔ} e^{tΔ} = e^{(s+t)Δ}` is the
-identity `exp(-4π² s ‖ξ‖²) exp(-4π² t ‖ξ‖²) = exp(-4π² (s + t) ‖ξ‖²)` of symbols.
+On a finite-dimensional real inner product space $`E`, the heat semigroup $`e^{t\Delta}`,
+$`t \ge 0`, is the Fourier multiplier with symbol $`\exp(-4\pi^2 t \|\xi\|^2)`, in Mathlib's
+normalization $`\mathcal{F} f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x)\, dx` of the Fourier
+transform. This symbol has temperate growth, so $`e^{t\Delta}` is a continuous linear operator on
+all tempered distributions ({forward}`TemperedDistribution.heatSemigroup`), and the semigroup law
+$`e^{s\Delta} e^{t\Delta} = e^{(s+t)\Delta}` is the identity
+$`\exp(-4\pi^2 s \|\xi\|^2) \exp(-4\pi^2 t \|\xi\|^2) = \exp(-4\pi^2 (s + t) \|\xi\|^2)` of symbols.
 
-For `t > 0` the symbol is a Schwartz function whose inverse Fourier transform is the heat kernel
-`K_t(x) = (4πt)^(-n/2) exp(-‖x‖² / (4t))` (`TauCeti.fourierInv_exp_neg_mul_norm_sq`), so on the
-tempered distribution of an `Lᵖ` function `f`, `1 ≤ p ≤ ∞`, the operator is convolution with
-`K_t` (`TemperedDistribution.exists_heatSemigroup_eq_and_ae_eq_convolution`). Two consequences
+For $`t > 0` the symbol is a Schwartz function whose inverse Fourier transform is the heat kernel
+$`K_t(x) = (4\pi t)^{-n/2} \exp(-\|x\|^2 / (4t))` ({name}`TauCeti.fourierInv_exp_neg_mul_norm_sq`),
+so on the tempered distribution of an $`L^p` function $`f`, $`1 \le p \le \infty`, the operator is
+convolution with $`K_t`
+({forward}`TemperedDistribution.exists_heatSemigroup_eq_and_ae_eq_convolution`). Two consequences
 are recorded:
 
-* for `1 ≤ p < ∞` this operator extends the heat semigroup `TauCeti.heatSemigroup` on `Lᵖ`
-  (`TemperedDistribution.heatSemigroup_toTemperedDistribution`);
-* for every `1 ≤ p ≤ ∞`, including `p = ∞`, where there is no strongly continuous semigroup on
-  `Lᵖ`, `e^{tΔ} f` is again an `Lᵖ` function with `‖e^{tΔ} f‖_p ≤ ‖f‖_p`
-  (`TemperedDistribution.exists_heatSemigroup_eq_and_norm_le`), because `K_t ≥ 0` has mass one.
+* for $`1 \le p < \infty` this operator extends the heat semigroup {name}`TauCeti.heatSemigroup` on
+  $`L^p` ({forward}`TemperedDistribution.heatSemigroup_toTemperedDistribution`);
+* for every $`1 \le p \le \infty`, including $`p = \infty`, where there is no strongly continuous
+  semigroup on $`L^p`, $`e^{t\Delta} f` is again an $`L^p` function with
+  $`\|e^{t\Delta} f\|_p \le \|f\|_p`
+  ({forward}`TemperedDistribution.exists_heatSemigroup_eq_and_norm_le`), because $`K_t \ge 0` has
+  mass one.
 
-Working on `𝓢'` lets the heat semigroup act on spaces of distributions, such as the Besov spaces
-`B^s_{p,q}` with `p = ∞`, whose elements need not be functions.
+Working on $`\mathcal{S}'` lets the heat semigroup act on spaces of distributions, such as the Besov
+spaces $`B^s_{p,q}` with $`p = \infty`, whose elements need not be functions.
 
 ## Main declarations
 
-* `TemperedDistribution.hasTemperateGrowth_heatSymbol`: the heat symbol `exp(-4π² t ‖ξ‖²)` has
-  temperate growth.
-* `TemperedDistribution.heatSemigroup`: the heat semigroup `e^{tΔ}` on `𝓢'(E, F)`.
-* `TemperedDistribution.heatSemigroup_zero`,
-  `TemperedDistribution.heatSemigroup_heatSemigroup_apply`:
-  `e^{0Δ} = 1` and `e^{tΔ} e^{sΔ} = e^{(s+t)Δ}`.
-* `TemperedDistribution.exists_heatSemigroup_eq_and_ae_eq_convolution`: for `t > 0`, `e^{tΔ}` is
-  convolution with the heat kernel on every `Lᵖ`, `1 ≤ p ≤ ∞`.
-* `TemperedDistribution.heatSemigroup_toTemperedDistribution`: agreement with the heat semigroup on
-  `Lᵖ`, `p < ∞`.
-* `TemperedDistribution.exists_heatSemigroup_eq_and_norm_le`: `e^{tΔ}` is a contraction on every
-  `Lᵖ`, `1 ≤ p ≤ ∞`.
+* {forward}`TemperedDistribution.hasTemperateGrowth_heatSymbol`: the heat symbol
+  $`\exp(-4\pi^2 t \|\xi\|^2)` has temperate growth.
+* {forward}`TemperedDistribution.heatSemigroup`: the heat semigroup $`e^{t\Delta}` on
+  $`\mathcal{S}'(E, F)`.
+* {forward}`TemperedDistribution.heatSemigroup_zero`,
+  {forward}`TemperedDistribution.heatSemigroup_heatSemigroup_apply`:
+  $`e^{0\Delta} = 1` and $`e^{t\Delta} e^{s\Delta} = e^{(s+t)\Delta}`.
+* {forward}`TemperedDistribution.exists_heatSemigroup_eq_and_ae_eq_convolution`: for $`t > 0`,
+  $`e^{t\Delta}` is convolution with the heat kernel on every $`L^p`, $`1 \le p \le \infty`.
+* {forward}`TemperedDistribution.heatSemigroup_toTemperedDistribution`: agreement with the heat
+  semigroup on $`L^p`, $`p < \infty`.
+* {forward}`TemperedDistribution.exists_heatSemigroup_eq_and_norm_le`: $`e^{t\Delta}` is a
+  contraction on every $`L^p`, $`1 \le p \le \infty`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Chapter 2 (the Fourier transform of the
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Chapter 2 (the Fourier transform of the
   Gaussian, tempered distributions and Fourier multipliers).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Section 2.1.
@@ -75,35 +83,37 @@ open TauCeti
 variable [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The heat symbol `exp(-4π² t ‖ξ‖²)`, `t ≥ 0`, has temperate growth. -/
+/-- The heat symbol $`\exp(-4\pi^2 t \|\xi\|^2)`, $`t \ge 0`, has temperate growth. -/
 theorem hasTemperateGrowth_heatSymbol (t : ℝ≥0) :
     (fun ξ : E ↦ ((rexp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) : ℝ) : ℂ)).HasTemperateGrowth :=
   Complex.hasTemperateGrowth_ofReal.comp
     (Function.hasTemperateGrowth_exp_neg_mul_norm_sq (by positivity))
 
 variable (E F) in
-/-- **The heat semigroup** `e^{tΔ}` on tempered distributions: the Fourier multiplier with symbol
-`exp(-4π² t ‖ξ‖²)`, `t ≥ 0`. For `t > 0`, on the tempered distribution of an `Lᵖ` function,
-`1 ≤ p ≤ ∞`, it is convolution with the heat kernel `heatKernel t`
-(`TemperedDistribution.exists_heatSemigroup_eq_and_ae_eq_convolution`); for `1 ≤ p < ∞` it
-extends `TauCeti.heatSemigroup` (`TemperedDistribution.heatSemigroup_toTemperedDistribution`). -/
+/-- *The heat semigroup* $`e^{t\Delta}` on tempered distributions: the Fourier multiplier with
+symbol $`\exp(-4\pi^2 t \|\xi\|^2)`, $`t \ge 0`. For $`t > 0`, on the tempered distribution of an
+$`L^p` function, $`1 \le p \le \infty`, it is convolution with the heat kernel
+$`\operatorname{heatKernel}(t)`
+({forward}`TemperedDistribution.exists_heatSemigroup_eq_and_ae_eq_convolution`); for
+$`1 \le p < \infty` it extends {name}`TauCeti.heatSemigroup`
+({forward}`TemperedDistribution.heatSemigroup_toTemperedDistribution`). -/
 def heatSemigroup (t : ℝ≥0) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F) :=
   fourierMultiplierCLM F fun ξ ↦ ((rexp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) : ℝ) : ℂ)
 
-/-- Unfolding `TemperedDistribution.heatSemigroup`. -/
+/-- Unfolding {name}`TemperedDistribution.heatSemigroup`. -/
 theorem heatSemigroup_eq_fourierMultiplierCLM (t : ℝ≥0) :
     heatSemigroup E F t =
       fourierMultiplierCLM F fun ξ ↦ ((rexp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) : ℝ) : ℂ) :=
   (rfl)
 
 variable (E F) in
-/-- At time `0` the heat semigroup is the identity. -/
+/-- At time $`0` the heat semigroup is the identity. -/
 @[simp]
 theorem heatSemigroup_zero : heatSemigroup E F 0 = ContinuousLinearMap.id ℂ _ := by
   ext u
   simp [heatSemigroup]
 
-/-- **The semigroup law** `e^{tΔ} e^{sΔ} = e^{(s+t)Δ}` on tempered distributions. -/
+/-- *The semigroup law* $`e^{t\Delta} e^{s\Delta} = e^{(s+t)\Delta}` on tempered distributions. -/
 @[simp]
 theorem heatSemigroup_heatSemigroup_apply (s t : ℝ≥0) (u : 𝓢'(E, F)) :
     heatSemigroup E F t (heatSemigroup E F s u) = heatSemigroup E F (s + t) u := by
@@ -115,14 +125,15 @@ theorem heatSemigroup_heatSemigroup_apply (s t : ℝ≥0) (u : 𝓢'(E, F)) :
   rw [Pi.mul_apply, ← Complex.ofReal_mul, ← Real.exp_add, NNReal.coe_add]
   ring_nf
 
-/-- The semigroup law `e^{tΔ} ∘ e^{sΔ} = e^{(s+t)Δ}` as an identity of operators. -/
+/-- The semigroup law $`e^{t\Delta} \circ e^{s\Delta} = e^{(s+t)\Delta}` as an identity of
+operators. -/
 theorem heatSemigroup_compL_heatSemigroup (s t : ℝ≥0) :
     heatSemigroup E F t ∘L heatSemigroup E F s = heatSemigroup E F (s + t) := by
   ext1 u
   exact heatSemigroup_heatSemigroup_apply s t u
 
 /-- At a positive time the heat semigroup is the Fourier multiplier with the Schwartz symbol
-`SchwartzMap.gaussian` at `b = 4π² t`. -/
+{name}`SchwartzMap.gaussian` at $`b = 4\pi^2 t`. -/
 private theorem heatSemigroup_eq_fourierMultiplierCLM_gaussian {t : ℝ≥0}
     (hb : 0 < ((4 * π ^ 2 * t : ℝ) : ℂ).re) :
     heatSemigroup E F t = fourierMultiplierCLM F ⇑(SchwartzMap.gaussian (V := E) hb) := by
@@ -130,9 +141,9 @@ private theorem heatSemigroup_eq_fourierMultiplierCLM_gaussian {t : ℝ≥0}
 
 variable [CompleteSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The heat semigroup is convolution with the heat kernel.** At a time `t > 0`, the heat
-semigroup sends the tempered distribution of `f ∈ Lᵖ`, `1 ≤ p ≤ ∞`, to an `Lᵖ` function `g`
-equal almost everywhere to `K_t ⋆ f`, with `‖g‖_p ≤ ‖f‖_p`. -/
+/-- *The heat semigroup is convolution with the heat kernel.* At a time $`t > 0`, the heat semigroup
+sends the tempered distribution of $`f \in L^p`, $`1 \le p \le \infty`, to an $`L^p` function $`g`
+equal almost everywhere to $`K_t \star f`, with $`\|g\|_p \le \|f\|_p`. -/
 theorem exists_heatSemigroup_eq_and_ae_eq_convolution {t : ℝ≥0} (ht : t ≠ 0)
     (f : Lp F p (volume : Measure E)) :
     ∃ g : Lp F p (volume : Measure E), heatSemigroup E F t (f : 𝓢'(E, F)) = g ∧
@@ -159,8 +170,9 @@ theorem exists_heatSemigroup_eq_and_ae_eq_convolution {t : ℝ≥0} (ht : t ≠ 
         integral_heatKernel ht', ENNReal.ofReal_one]
     rwa [h1, ENNReal.toReal_one, one_mul] at hgn
 
-/-- **The heat semigroup is a contraction on every `Lᵖ`.** For `1 ≤ p ≤ ∞`, `t ≥ 0` and
-`f ∈ Lᵖ`, the tempered distribution `e^{tΔ} f` is an `Lᵖ` function `g` with `‖g‖_p ≤ ‖f‖_p`. -/
+/-- *The heat semigroup is a contraction on every $`L^p`.* For $`1 \le p \le \infty`, $`t \ge 0` and
+$`f \in L^p`, the tempered distribution $`e^{t\Delta} f` is an $`L^p` function $`g` with
+$`\|g\|_p \le \|f\|_p`. -/
 theorem exists_heatSemigroup_eq_and_norm_le (t : ℝ≥0) (f : Lp F p (volume : Measure E)) :
     ∃ g : Lp F p (volume : Measure E), heatSemigroup E F t (f : 𝓢'(E, F)) = g ∧ ‖g‖ ≤ ‖f‖ := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -168,8 +180,8 @@ theorem exists_heatSemigroup_eq_and_norm_le (t : ℝ≥0) (f : Lp F p (volume : 
   obtain ⟨g, hg, -, hgn⟩ := exists_heatSemigroup_eq_and_ae_eq_convolution ht f
   exact ⟨g, hg, hgn⟩
 
-/-- **Agreement with the heat semigroup on `Lᵖ`.** For `1 ≤ p < ∞`, the heat semigroup on
-tempered distributions extends the heat semigroup `TauCeti.heatSemigroup` on `Lᵖ`. -/
+/-- *Agreement with the heat semigroup on $`L^p`.* For $`1 \le p < \infty`, the heat semigroup on
+tempered distributions extends the heat semigroup {name}`TauCeti.heatSemigroup` on $`L^p`. -/
 theorem heatSemigroup_toTemperedDistribution (hp : p ≠ ∞) (t : ℝ≥0)
     (f : Lp F p (volume : Measure E)) :
     heatSemigroup E F t (f : 𝓢'(E, F)) =

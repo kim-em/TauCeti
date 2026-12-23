@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Operator
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.DirectionalDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differentiated parabolic equation
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`\mathbb{R}^n \times [0, T]`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have scalar coefficients in the parabolic Hölder space `C_{par,b}^{k+1+α}`, `α ≤ 1`. For
-`u ∈ C_{par,b}^{k+3+α}` and every direction `e`, the directional derivative `∂ₑu` solves the
-differentiated equation
+have scalar coefficients in the parabolic Hölder space $`C_{par,b}^{k+1+\alpha}`, $`\alpha \le 1`.
+For $`u \in C_{par,b}^{k+3+\alpha}` and every direction $`e`, the directional derivative
+$`\partial_e u` solves the differentiated equation
 
-`P (∂ₑu) = ∂ₑ(P u) + (∂ₑaⁱʲ) ∂ᵢ∂ⱼu + (∂ₑbⁱ) ∂ᵢu + (∂ₑc) u`
+$`P(\partial_e u) = \partial_e(P u) + (\partial_e a^{ij}) \partial_i \partial_j u + (\partial_e b^i) \partial_i u + (\partial_e c) u`
 
-(`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_spatialLineDerivL`), whose coefficients are
-those of `P` read at order `k` and whose forcing has order `k`. On each time slice, `∂ₑ(P u)` is
-computed by the product rule, and the derivatives of `u` are reordered by
-`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL` and
-`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`. No ellipticity is needed. In the
+({forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_spatialLineDerivL`), whose coefficients
+are those of $`P` read at order $`k` and whose forcing has order $`k`. On each time slice,
+$`\partial_e(P u)` is computed by the product rule, and the derivatives of $`u` are reordered by
+{name}`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL` and
+{name}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`. No ellipticity is needed. In the
 higher-order Schauder theory this is how the order of an estimate is raised by one.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_spatialLineDerivL`: the differentiated
+* {forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_spatialLineDerivL`: the differentiated
   equation solved by a directional derivative.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -59,7 +63,7 @@ attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ℝ≥0}
 
 /-- The values of the Euclidean operator, written out in coordinates through the directional
-derivatives `∂ᵢ` in the coordinate directions. -/
+derivatives $`\partial_i` in the coordinate directions. -/
 private theorem parabolicOperatorL_apply_eq_sum (hα : α ≤ 1) {k : ℕ} {T : ℝ≥0}
     {hT : (0 : ℝ) < T} (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -74,11 +78,11 @@ private theorem parabolicOperatorL_apply_eq_sum (hα : α ≤ 1) {k : ℕ} {T : 
           ∑ i, b i p * spatialLineDerivL (EuclideanSpace.single i 1) u p + c p * u p) := by
   simp [spatialFDerivBCF_apply, ← Matrix.vec_single_eq_const]
 
-/-- The values of the differentiated equation `parabolicOperatorL_spatialLineDerivL`, with the
-lower-order part of the forcing written out in coordinates. On each time slice, `∂ₑ(P u)` is
-computed by the product rule, and the derivatives of `u` are reordered by
-`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL` and
-`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`. -/
+/-- The values of the differentiated equation {forward}`parabolicOperatorL_spatialLineDerivL`, with
+the lower-order part of the forcing written out in coordinates. On each time slice,
+$`\partial_e(P u)` is computed by the product rule, and the derivatives of {lean}`u` are reordered
+by {name}`TauCeti.ParabolicCkHolderSpace.timeDerivL_spatialLineDerivL` and
+{name}`TauCeti.ParabolicCkHolderSpace.spatialLineDerivL_comm`. -/
 private theorem parabolicOperatorL_spatialLineDerivL_apply (hα : α ≤ 1) {k : ℕ}
     {T : ℝ≥0} {hT : (0 : ℝ) < T}
     (a : ι → ι → ParabolicCkHolderSpace (k + 1) α (EuclideanSpace ℝ ι) ℝ hT)
@@ -138,16 +142,16 @@ private theorem parabolicOperatorL_spatialLineDerivL_apply (hα : α ≤ 1) {k :
     mul_comm (spatialLineDerivL e _ _)]
   ring
 
-/-- **The differentiated equation.** Let `α ≤ 1`, let `aⁱʲ`, `bⁱ`, `c` be coefficients in
-`C_{par,b}^{k+1+α}`, and let `u ∈ C_{par,b}^{k+3+α}`. For every direction `e`, the directional
-derivative `∂ₑu` satisfies
+/-- *The differentiated equation.* Let $`\alpha \le 1`, let $`a^{ij}`, $`b^i`, {lean}`c` be
+coefficients in $`C_{par,b}^{k+1+\alpha}`, and let $`u \in C_{par,b}^{k+3+\alpha}`. For every
+direction {lean}`e`, the directional derivative $`\partial_e u` satisfies
 
-`P (∂ₑu) = ∂ₑ(P u) + (∂ₑaⁱʲ) ∂ᵢ∂ⱼu + (∂ₑbⁱ) ∂ᵢu + (∂ₑc) u`,
+$`P(\partial_e u) = \partial_e(P u) + (\partial_e a^{ij}) \partial_i \partial_j u + (\partial_e b^i) \partial_i u + (\partial_e c) u`,
 
-where on the left the coefficients of `P` are read at order `k`, and the last three terms are the
-spatial operator with the differentiated coefficients, applied to `u` read at order `k + 2`. This
-is the product rule together with the commutation of the derivatives of `u`; no ellipticity is
-needed. -/
+where on the left the coefficients of $`P` are read at order {lean}`k`, and the last three terms are
+the spatial operator with the differentiated coefficients, applied to {lean}`u` read at order
+$`k + 2`. This is the product rule together with the commutation of the derivatives of {lean}`u`; no
+ellipticity is needed. -/
 theorem parabolicOperatorL_spatialLineDerivL (hα : α ≤ 1) {k : ℕ} {T : ℝ≥0}
     {hT : (0 : ℝ) < T} (a : ι → ι → ParabolicCkHolderSpace (k + 1) α (EuclideanSpace ℝ ι) ℝ hT)
     (b : ι → ParabolicCkHolderSpace (k + 1) α (EuclideanSpace ℝ ι) ℝ hT)

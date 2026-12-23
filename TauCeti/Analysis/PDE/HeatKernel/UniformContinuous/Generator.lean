@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.PDE.HeatKernel.UniformContinuous.Semigroup
 public import TauCeti.Analysis.Semigroups.Generator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian as the heat generator in the supremum norm
 
-A bounded uniformly continuous `C²` function with bounded first and second derivatives and
+A bounded uniformly continuous $`C^2` function with bounded first and second derivatives and
 uniformly continuous Laplacian belongs to the domain of the heat generator on bounded uniformly
 continuous functions. The generator sends it to its Laplacian, with Mathlib's sign convention
-`∂ₜu = Δu`.
+$`\partial_t u = \Delta u`.
 
-`heatSemigroupBUC_sub_eq_integral` is Duhamel's identity in the Banach space of bounded uniformly
-continuous functions. Strong continuity applied to the Laplacian gives convergence of the time
-difference quotients in supremum norm. No compact support is required, and this file does not
-characterize the full generator domain. A constant lies in the domain with generator `0`
-(`mem_graph_generator_heatSemigroupBUC_of_eq_const`).
+{forward (full := TauCeti.heatSemigroupBUC_sub_eq_integral)}`heatSemigroupBUC_sub_eq_integral` is
+Duhamel's identity in the Banach space of bounded uniformly continuous functions. Strong continuity
+applied to the Laplacian gives convergence of the time difference quotients in supremum norm. No
+compact support is required, and this file does not characterize the full generator domain. A
+constant lies in the domain with generator $`0`
+({forward (full := TauCeti.mem_graph_generator_heatSemigroupBUC_of_eq_const)}`mem_graph_generator_heatSemigroupBUC_of_eq_const`).
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (the diffusion semigroup).
-* L. C. Evans, *Partial Differential Equations*, Sections 2.3.1 and 7.4.
+* L. C. Evans, _Partial Differential Equations_, Sections 2.3.1 and 7.4.
 -/
 
 public section
@@ -43,9 +47,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {f g : uniformContinuousSubmodule ℝ E F} {M₁ M₂ : ℝ}
 
-/-- **Duhamel's identity in supremum norm.** For bounded uniformly continuous `C²` data `f`
-with bounded first and second derivatives and bounded uniformly continuous Laplacian `g`,
-`e^{tΔ} f - f = ∫₀ᵗ e^{sΔ} g ds` as a Banach-valued integral. -/
+/-- *Duhamel's identity in supremum norm.* For bounded uniformly continuous $`C^2` data {lean}`f`
+with bounded first and second derivatives and bounded uniformly continuous Laplacian {lean}`g`,
+$`e^{t\Delta} f - f = \int_0^t e^{s\Delta} g \, ds` as a Banach-valued integral. -/
 theorem heatSemigroupBUC_sub_eq_integral (hf : ContDiff ℝ 2 (f.val : E → F))
     (h₁ : ∀ y, ‖fderiv ℝ (f.val : E → F) y‖ ≤ M₁)
     (h₂ : ∀ y, ‖fderiv ℝ (fderiv ℝ (f.val : E → F)) y‖ ≤ M₂)
@@ -89,7 +93,7 @@ theorem heatSemigroupBUC_sub_eq_integral (hf : ContDiff ℝ 2 (f.val : E → F))
     _ = _ := heval _
 
 /-- The time difference quotients of the heat orbit converge to the Laplacian in supremum norm
-for bounded `C²` data with bounded first and second derivatives and uniformly continuous
+for bounded $`C^2` data with bounded first and second derivatives and uniformly continuous
 Laplacian. -/
 theorem tendsto_heatSemigroupBUC_sub (hf : ContDiff ℝ 2 (f.val : E → F))
     (h₁ : ∀ y, ‖fderiv ℝ (f.val : E → F) y‖ ≤ M₁)
@@ -102,7 +106,7 @@ theorem tendsto_heatSemigroupBUC_sub (hf : ContDiff ℝ 2 (f.val : E → F))
       dsimp only
       rw [heatSemigroupBUC_sub_eq_integral hf h₁ h₂ hg ht])
 
-/-- Bounded uniformly continuous `C²` data with bounded first and second derivatives and
+/-- Bounded uniformly continuous $`C^2` data with bounded first and second derivatives and
 bounded uniformly continuous Laplacian lie in the domain of the heat generator. -/
 theorem mem_domain_heatSemigroupBUC (hf : ContDiff ℝ 2 (f.val : E → F))
     (h₁ : ∀ y, ‖fderiv ℝ (f.val : E → F) y‖ ≤ M₁)
@@ -112,7 +116,7 @@ theorem mem_domain_heatSemigroupBUC (hf : ContDiff ℝ 2 (f.val : E → F))
   (heatSemigroupBUC.mem_domain_iff_tendsto f).2
     ⟨g, tendsto_heatSemigroupBUC_sub hf h₁ h₂ hg⟩
 
-/-- **The heat generator is the Laplacian** on bounded uniformly continuous `C²` functions with
+/-- *The heat generator is the Laplacian* on bounded uniformly continuous $`C^2` functions with
 bounded first and second derivatives and bounded uniformly continuous Laplacian. -/
 theorem generator_heatSemigroupBUC (hf : ContDiff ℝ 2 (f.val : E → F))
     (h₁ : ∀ y, ‖fderiv ℝ (f.val : E → F) y‖ ≤ M₁)
@@ -124,7 +128,8 @@ theorem generator_heatSemigroupBUC (hf : ContDiff ℝ 2 (f.val : E → F))
   heatSemigroupBUC.generator_eq_of_tendsto (mem_domain_heatSemigroupBUC hf h₁ h₂ hg)
     (tendsto_heatSemigroupBUC_sub hf h₁ h₂ hg)
 
-/-- **A constant lies in the domain of the heat generator on `BUC`, with generator `0`.** -/
+/-- *A constant lies in the domain of the heat generator on $`\operatorname{BUC}`, with generator
+$`0`.* -/
 theorem mem_graph_generator_heatSemigroupBUC_of_eq_const {c : F}
     (hf : (f.val : E → F) = fun _ => c) :
     (f, 0) ∈ (heatSemigroupBUC (E := E) (F := F)).generator.graph := by

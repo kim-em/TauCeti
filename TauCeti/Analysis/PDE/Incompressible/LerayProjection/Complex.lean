@@ -10,40 +10,48 @@ public import TauCeti.Analysis.InnerProductSpace.Complexification.Conj
 public import TauCeti.Analysis.PDE.Incompressible.Fourier
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.Fourier.Postcomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Leray projection of complex `L²` fields
+# The Leray projection of complex $`L^2` fields
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure, and let
-`E_ℂ = WithLp 2 (Complexification E)` be the Hilbert-space complexification of `E`. On the Fourier
-side the Leray projection `ℙ` acts at each frequency `ξ` as the orthogonal projection
-`P(ξ) = 1 - ξ ⊗ ξ / ‖ξ‖²` of `E_ℂ` onto the complement of `ξ`
-(`TauCeti.coeFn_fourier_lerayProjection`). This file makes `P(ξ)` a symbol and the Fourier
-multiplier with this symbol an operator on complex fields.
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure, and let
+$`E_{\mathbb{C}} = \operatorname{WithLp}(2, \operatorname{Complexification}(E))` be the
+Hilbert-space complexification of $`E`. On the Fourier side the Leray projection $`\mathbb{P}` acts
+at each frequency $`\xi` as the orthogonal projection $`P(\xi) = 1 - \xi \otimes \xi / \|\xi\|^2` of
+$`E_{\mathbb{C}}` onto the complement of $`\xi` ({name}`TauCeti.coeFn_fourier_lerayProjection`).
+This file makes $`P(\xi)` a symbol and the Fourier multiplier with this symbol an operator on
+complex fields.
 
-`TauCeti.complexLerayProjection E` is the Fourier multiplier on `L²(E; E_ℂ)` with the matrix
-symbol `P(ξ)` (`TauCeti.lerayProjectionSymbol`). It is an orthogonal projection, it fixes exactly
-the fields with `⟪ξ, û(ξ)⟫ = 0` almost everywhere and annihilates exactly those with `û(ξ) ∈ ℂ ξ`,
-and on the complexification of a real field it is the Leray projection `TauCeti.lerayProjection`
-(`TauCeti.complexLerayProjection_compLpₗᵢ_complexificationOfRealₗᵢ`).
+{forward}`TauCeti.complexLerayProjection` applied to $`E` is the Fourier multiplier on
+$`L^2(E; E_{\mathbb{C}})` with the matrix symbol $`P(\xi)`
+({forward}`TauCeti.lerayProjectionSymbol`). It is an orthogonal projection, it fixes exactly the
+fields with $`\langle \xi, \hat{u}(\xi) \rangle = 0` almost everywhere and annihilates exactly those
+with $`\hat{u}(\xi) \in \mathbb{C} \xi`, and on the complexification of a real field it is the Leray
+projection {name}`TauCeti.lerayProjection`
+({forward}`TauCeti.complexLerayProjection_compLpₗᵢ_complexificationOfRealₗᵢ`).
 
 ## Main declarations
 
-* `TauCeti.lerayProjectionSymbol`: the symbol `P(ξ)`, with `TauCeti.lerayProjectionSymbol_apply`
-  and `TauCeti.isStarProjection_lerayProjectionSymbol`. It is even
-  (`TauCeti.lerayProjectionSymbol_neg`) and commutes with complex conjugation
-  (`TauCeti.lerayProjectionSymbol_complexificationConj`).
-* `TauCeti.complexLerayProjection`, characterized by
-  `TauCeti.coeFn_fourier_complexLerayProjection` and `TauCeti.complexLerayProjection_eq_iff`;
-  `TauCeti.isStarProjection_complexLerayProjection` and
-  `TauCeti.norm_complexLerayProjection_le`.
-* `TauCeti.complexLerayProjection_conj_compLp`: the complex Leray projection commutes with
+* {forward}`TauCeti.lerayProjectionSymbol`: the symbol $`P(\xi)`, with
+  {forward}`TauCeti.lerayProjectionSymbol_apply` and
+  {forward}`TauCeti.isStarProjection_lerayProjectionSymbol`. It is even
+  ({forward}`TauCeti.lerayProjectionSymbol_neg`) and commutes with complex conjugation
+  ({forward}`TauCeti.lerayProjectionSymbol_complexificationConj`).
+* {forward}`TauCeti.complexLerayProjection`, characterized by
+  {forward}`TauCeti.coeFn_fourier_complexLerayProjection` and
+  {forward}`TauCeti.complexLerayProjection_eq_iff`;
+  {forward}`TauCeti.isStarProjection_complexLerayProjection` and
+  {forward}`TauCeti.norm_complexLerayProjection_le`.
+* {forward}`TauCeti.complexLerayProjection_conj_compLp`: the complex Leray projection commutes with
   conjugation, so it maps real fields to real fields.
 
 ## References
 
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
-  Navier–Stokes Equations: An Introduction*, AMS, 2022, (1.42)–(1.43) (the symbol of `ℙ`).
+  Navier–Stokes Equations: An Introduction*, AMS, 2022, (1.42)–(1.43) (the symbol of $`\mathbb{P}`).
 -/
 
 public section
@@ -63,10 +71,10 @@ local notation "E_ℂ" => WithLp 2 (Complexification E)
 /-! ### The symbol -/
 
 variable (E) in
-/-- The **symbol of the Leray projection** at the frequency `ξ`: the orthogonal projection of the
-complexification `E_ℂ` onto the orthogonal complement of `ξ`, which is `1 - ξ ⊗ ξ / ‖ξ‖²`
-(`TauCeti.lerayProjectionSymbol_apply`). At `ξ = 0` it is the identity
-(`TauCeti.lerayProjectionSymbol_zero`). -/
+/-- The *symbol of the Leray projection* at the frequency {lean}`ξ`: the orthogonal projection of
+the complexification $`E_{\mathbb{C}}` onto the orthogonal complement of {lean}`ξ`, which is
+$`1 - \xi \otimes \xi / \|\xi\|^2` ({forward}`TauCeti.lerayProjectionSymbol_apply`). At $`\xi = 0`
+it is the identity ({forward}`TauCeti.lerayProjectionSymbol_zero`). -/
 def lerayProjectionSymbol (ξ : E) : E_ℂ →L[ℂ] E_ℂ :=
   (ℂ ∙ toLp 2 (Complexification.ofReal ξ))ᗮ.starProjection
 
@@ -77,7 +85,7 @@ theorem lerayProjectionSymbol_def (ξ : E) :
   rw [lerayProjectionSymbol]
 
 /-- The symbol of the Leray projection removes the component along the frequency:
-`P(ξ) v = v - (⟪ξ, v⟫ / ‖ξ‖²) ξ`. -/
+$`P(\xi) v = v - (\langle \xi, v \rangle / \|\xi\|^2) \xi`. -/
 theorem lerayProjectionSymbol_apply (ξ : E) (v : E_ℂ) :
     lerayProjectionSymbol E ξ v =
       v - (⟪toLp 2 (Complexification.ofReal ξ), v⟫_ℂ / (‖ξ‖ : ℂ) ^ 2) •
@@ -86,7 +94,8 @@ theorem lerayProjectionSymbol_apply (ξ : E) (v : E_ℂ) :
     Submodule.starProjection_singleton, complexification_norm_toLp_ofReal]
   norm_cast
 
-/-- The symbol of the Leray projection as an operator: `P(ξ) = 1 - ‖ξ‖⁻² ⟪ξ, ·⟫ ξ`. -/
+/-- The symbol of the Leray projection as an operator:
+$`P(\xi) = 1 - \|\xi\|^{-2} \langle \xi, \cdot \rangle \xi`. -/
 theorem lerayProjectionSymbol_eq_id_sub (ξ : E) :
     lerayProjectionSymbol E ξ = ContinuousLinearMap.id ℂ E_ℂ -
       ((‖ξ‖ : ℂ) ^ 2)⁻¹ • (innerSL ℂ (toLp 2 (Complexification.ofReal ξ))).smulRight
@@ -149,7 +158,7 @@ theorem isStarProjection_lerayProjectionSymbol (ξ : E) :
 variable [MeasurableSpace E]
 
 /-- The symbol of the Leray projection is almost everywhere strongly measurable for every
-measure. It is continuous away from `ξ = 0`. -/
+measure. It is continuous away from $`\xi = 0`. -/
 theorem aestronglyMeasurable_lerayProjectionSymbol [OpensMeasurableSpace E] (μ : Measure E) :
     AEStronglyMeasurable (lerayProjectionSymbol E) μ := by
   have he : Continuous fun ξ : E ↦ toLp 2 (Complexification.ofReal ξ) :=
@@ -160,47 +169,49 @@ theorem aestronglyMeasurable_lerayProjectionSymbol [OpensMeasurableSpace E] (μ 
   simp_rw [funext lerayProjectionSymbol_eq_id_sub]
   exact aestronglyMeasurable_const.sub (hm.aestronglyMeasurable.smul hc.aestronglyMeasurable)
 
-/-! ### The Leray projection of complex `L²` fields -/
+/-! ### The Leray projection of complex $`L^2` fields -/
 
 variable [BorelSpace E]
 
 variable (E) in
-/-- The symbol of the Leray projection as an element of `L^∞`. -/
+/-- The symbol of the Leray projection as an element of $`L^{\infty}`. -/
 def lerayProjectionSymbolLinfty : Lp (E_ℂ →L[ℂ] E_ℂ) ∞ (volume : Measure E) :=
   MemLp.toLp (lerayProjectionSymbol E) (memLp_top_of_bound (f := lerayProjectionSymbol E)
     (aestronglyMeasurable_lerayProjectionSymbol volume) 1
     (.of_forall norm_lerayProjectionSymbol_le))
 
-/-- The `L^∞` symbol of the Leray projection is the symbol almost everywhere. -/
+/-- The $`L^{\infty}` symbol of the Leray projection is the symbol almost everywhere. -/
 theorem coeFn_lerayProjectionSymbolLinfty :
     (lerayProjectionSymbolLinfty E : E → E_ℂ →L[ℂ] E_ℂ) =ᵐ[volume] lerayProjectionSymbol E := by
   rw [lerayProjectionSymbolLinfty]
   exact MemLp.coeFn_toLp _
 
 variable (E) in
-/-- The **Leray projection of complex fields** `ℙ : L²(E; E_ℂ) → L²(E; E_ℂ)`: the Fourier
-multiplier with the symbol `P(ξ) = 1 - ξ ⊗ ξ / ‖ξ‖²` (`TauCeti.lerayProjectionSymbol`), so that
-`(ℙf)^(ξ) = P(ξ) f̂(ξ)` (`TauCeti.coeFn_fourier_complexLerayProjection`). On the complexification of
-a real field it is the Leray projection `TauCeti.lerayProjection`
-(`TauCeti.complexLerayProjection_compLpₗᵢ_complexificationOfRealₗᵢ`). -/
+/-- The *Leray projection of complex fields*
+$`\mathbb{P} : L^2(E; E_{\mathbb{C}}) \to L^2(E; E_{\mathbb{C}})`: the Fourier multiplier with the
+symbol $`P(\xi) = 1 - \xi \otimes \xi / \|\xi\|^2` ({name}`TauCeti.lerayProjectionSymbol`), so that
+$`\widehat{\mathbb{P} f}(\xi) = P(\xi) \hat{f}(\xi)`
+({forward}`TauCeti.coeFn_fourier_complexLerayProjection`). On the complexification of a real field
+it is the Leray projection {name}`TauCeti.lerayProjection`
+({forward}`TauCeti.complexLerayProjection_compLpₗᵢ_complexificationOfRealₗᵢ`). -/
 def complexLerayProjection : Lp E_ℂ 2 (volume : Measure E) →L[ℂ] Lp E_ℂ 2 (volume : Measure E) :=
   Lp.fourierOperatorMultiplierCLM (lerayProjectionSymbolLinfty E)
 
 /-- The complex Leray projection is the operator-valued Fourier multiplier with symbol
-`TauCeti.lerayProjectionSymbol`. -/
+{name}`TauCeti.lerayProjectionSymbol`. -/
 theorem complexLerayProjection_eq_fourierOperatorMultiplierCLM :
     complexLerayProjection E = Lp.fourierOperatorMultiplierCLM (lerayProjectionSymbolLinfty E) := by
   rw [complexLerayProjection]
 
-/-- **The symbol of the complex Leray projection**: `(ℙf)^(ξ) = P(ξ) f̂(ξ)` for almost every
-`ξ`. -/
+/-- *The symbol of the complex Leray projection*:
+$`\widehat{\mathbb{P} f}(\xi) = P(\xi) \hat{f}(\xi)` for almost every $`\xi`. -/
 theorem coeFn_fourier_complexLerayProjection (f : Lp E_ℂ 2 (volume : Measure E)) :
     𝓕 (complexLerayProjection E f) =ᵐ[volume] fun ξ ↦ lerayProjectionSymbol E ξ (𝓕 f ξ) := by
   rw [complexLerayProjection_eq_fourierOperatorMultiplierCLM, lerayProjectionSymbolLinfty]
   exact Lp.coeFn_fourier_fourierOperatorMultiplierCLM_toLp f _
 
-/-- The complex Leray projection is characterized by its symbol: `ℙf = g` exactly when
-`P(ξ) f̂(ξ) = ĝ(ξ)` for almost every `ξ`. -/
+/-- The complex Leray projection is characterized by its symbol: $`\mathbb{P} f = g` exactly when
+$`P(\xi) \hat{f}(\xi) = \hat{g}(\xi)` for almost every $`\xi`. -/
 theorem complexLerayProjection_eq_iff {f g : Lp E_ℂ 2 (volume : Measure E)} :
     complexLerayProjection E f = g ↔
       ∀ᵐ ξ, lerayProjectionSymbol E ξ (𝓕 f ξ) = 𝓕 g ξ := by
@@ -210,9 +221,9 @@ theorem complexLerayProjection_eq_iff {f g : Lp E_ℂ 2 (volume : Measure E)} :
   filter_upwards [coeFn_lerayProjectionSymbolLinfty] with ξ h
   rw [h]
 
-/-- **The complex Leray projection extends the real one**: on the complexification of a real field
-`u ∈ L²(E; E)` it is the complexification of the Leray projection `ℙu`. In particular it maps
-real fields to real fields. -/
+/-- *The complex Leray projection extends the real one*: on the complexification of a real field
+$`u \in L^2(E; E)` it is the complexification of the Leray projection $`\mathbb{P} u`. In particular
+it maps real fields to real fields. -/
 theorem complexLerayProjection_compLpₗᵢ_complexificationOfRealₗᵢ
     (u : Lp E 2 (volume : Measure E)) :
     complexLerayProjection E ((complexificationOfRealₗᵢ E).compLpₗᵢ 2 volume u) =
@@ -235,18 +246,18 @@ theorem complexLerayProjection_complexLerayProjection (f : Lp E_ℂ 2 (volume : 
     complexLerayProjection E (complexLerayProjection E f) = complexLerayProjection E f :=
   DFunLike.congr_fun (isStarProjection_complexLerayProjection (E := E)).isIdempotentElem.eq f
 
-/-- The complex Leray projection has operator norm at most `1`. -/
+/-- The complex Leray projection has operator norm at most $`1`. -/
 theorem norm_complexLerayProjection_le : ‖complexLerayProjection E‖ ≤ 1 :=
   IsStarProjection.norm_le (E := Lp E_ℂ 2 (volume : Measure E) →L[ℂ] Lp E_ℂ 2 (volume : Measure E))
     isStarProjection_complexLerayProjection
 
-/-- The complex Leray projection does not increase `L²` norms. -/
+/-- The complex Leray projection does not increase $`L^2` norms. -/
 theorem norm_complexLerayProjection_apply_le (f : Lp E_ℂ 2 (volume : Measure E)) :
     ‖complexLerayProjection E f‖ ≤ ‖f‖ := by
   simpa only [one_mul] using (complexLerayProjection E).le_of_opNorm_le
     norm_complexLerayProjection_le f
 
-/-- **Solenoidal fields on the Fourier side.** The complex Leray projection fixes exactly the
+/-- *Solenoidal fields on the Fourier side.* The complex Leray projection fixes exactly the
 fields whose Fourier transform is orthogonal to the frequency almost everywhere. -/
 theorem complexLerayProjection_eq_self_iff {f : Lp E_ℂ 2 (volume : Measure E)} :
     complexLerayProjection E f = f ↔
@@ -254,7 +265,7 @@ theorem complexLerayProjection_eq_self_iff {f : Lp E_ℂ 2 (volume : Measure E)}
   rw [complexLerayProjection_eq_iff]
   exact Filter.eventually_congr (.of_forall fun ξ ↦ lerayProjectionSymbol_apply_eq_self_iff)
 
-/-- **Gradients on the Fourier side.** The complex Leray projection annihilates exactly the fields
+/-- *Gradients on the Fourier side.* The complex Leray projection annihilates exactly the fields
 whose Fourier transform is a complex multiple of the frequency almost everywhere. -/
 theorem complexLerayProjection_eq_zero_iff {f : Lp E_ℂ 2 (volume : Measure E)} :
     complexLerayProjection E f = 0 ↔ ∀ᵐ ξ, 𝓕 f ξ ∈ ℂ ∙ toLp 2 (Complexification.ofReal ξ) := by
@@ -263,7 +274,7 @@ theorem complexLerayProjection_eq_zero_iff {f : Lp E_ℂ 2 (volume : Measure E)}
   filter_upwards [Lp.coeFn_zero E_ℂ 2 (volume : Measure E)] with ξ h
   rw [h, Pi.zero_apply, lerayProjectionSymbol_apply_eq_zero_iff]
 
-/-- **The complex Leray projection commutes with conjugation**, so it maps real fields to real
+/-- *The complex Leray projection commutes with conjugation*, so it maps real fields to real
 fields. -/
 theorem complexLerayProjection_conj_compLp (f : Lp E_ℂ 2 (volume : Measure E)) :
     complexLerayProjection E ((complexificationConj E).compLp f) =

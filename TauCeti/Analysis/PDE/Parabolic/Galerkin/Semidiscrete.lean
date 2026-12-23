@@ -15,34 +15,46 @@ import TauCeti.Analysis.Calculus.FDeriv.Submodule
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.ODE.Gronwall.Uniqueness
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spatially semidiscrete parabolic problem
 
-`TauCeti.PDE.IsSemidiscreteSolution` tests the evolution equation against the trial space
-on nonnegative time. For a finite-dimensional trial space with injective pivot map,
-continuous trial load on nonnegative time and initial data in the trial space,
-`TauCeti.PDE.exists_isSemidiscreteSolution_uniqueOn` gives existence and uniqueness on that domain.
-Existence uses `TauCeti.PDE.existsUnique_galerkinSolution_of_continuous_dual`.
-Inverting the Gram map with `TauCeti.PDE.galerkin_equation_iff` turns the tested equation
-into an affine ODE in trial coordinates. Uniqueness uses
-`Convex.eqOn_of_hasDerivWithinAt_clm_apply`, based on Mathlib’s
-`ODE_solution_unique_of_mem_Icc_right`, the interval result underlying `ODE_solution_unique`.
-For a normed trial space the problem is linear in the pair of forcing and solution:
-`TauCeti.PDE.IsSemidiscreteSolution.add`, `neg`, `sub` and `const_smul`.
+{forward}`TauCeti.PDE.IsSemidiscreteSolution` tests the evolution equation against the trial space
+on nonnegative time. For a finite-dimensional trial space with injective pivot map, continuous trial
+load on nonnegative time and initial data in the trial space,
+{forward}`TauCeti.PDE.exists_isSemidiscreteSolution_uniqueOn` gives existence and uniqueness on that
+domain. Existence uses {name}`TauCeti.PDE.existsUnique_galerkinSolution_of_continuous_dual`.
+Inverting the Gram map with {name}`TauCeti.PDE.galerkin_equation_iff` turns the tested equation into
+an affine ODE in trial coordinates. Uniqueness uses
+{name}`Convex.eqOn_of_hasDerivWithinAt_clm_apply`, based on Mathlib’s
+{name (scope := "Mathlib.Analysis.ODE.ExistUnique")}`ODE_solution_unique_of_mem_Icc_right`, the
+interval result underlying
+{name (scope := "Mathlib.Analysis.ODE.ExistUnique")}`ODE_solution_unique`. For a normed trial space
+the problem is linear in the pair of forcing and solution:
+{forward}`TauCeti.PDE.IsSemidiscreteSolution.add`,
+{forward}`TauCeti.PDE.IsSemidiscreteSolution.neg`, {forward}`TauCeti.PDE.IsSemidiscreteSolution.sub`
+and {forward}`TauCeti.PDE.IsSemidiscreteSolution.const_smul`.
 
-`TauCeti.PDE.IsStrongSolution` is the exact problem on a time set, tested against every vector;
-on nonnegative time it is the semidiscrete problem with the whole space as trial space
-(`TauCeti.PDE.isSemidiscreteSolution_top_iff`). For a normed space it is linear in the same way:
-`TauCeti.PDE.IsStrongSolution.add`, `neg`, `sub` and `const_smul`.
+{forward}`TauCeti.PDE.IsStrongSolution` is the exact problem on a time set, tested against every
+vector; on nonnegative time it is the semidiscrete problem with the whole space as trial space
+({forward}`TauCeti.PDE.isSemidiscreteSolution_top_iff`). For a normed space it is linear in the same
+way: {forward}`TauCeti.PDE.IsStrongSolution.add`, {forward}`TauCeti.PDE.IsSemidiscreteSolution.neg`,
+{forward}`TauCeti.PDE.IsSemidiscreteSolution.sub` and
+{forward}`TauCeti.PDE.IsSemidiscreteSolution.const_smul`.
 
-If `λ ‖ι χ‖² ≤ A χ χ` on the trial space, a semidiscrete solution is stable in the pivot norm:
-`‖ι (u t)‖ ≤ e^{-λt} ‖ι (u 0)‖ + ∫₀ᵗ e^{-λ(t - s)} ‖f s‖`
-(`TauCeti.PDE.IsSemidiscreteSolution.enorm_le_exp_mul_add_lintegral`). The proof tests the
-equation with `u t` and applies `TauCeti.enorm_le_enorm_add_lintegral_of_inner_deriv_right_le` to
-`e^{λt} ι (u t)`. The bound is in `ℝ≥0∞`, so `f` need be neither measurable nor integrable.
+If $`\lambda \|\iota(\chi)\|^2 \le A(\chi, \chi)` on the trial space, a semidiscrete solution is
+stable in the pivot norm:
+$`\|\iota(u(t))\| \le e^{-\lambda t} \|\iota(u(0))\| + \int_0^t e^{-\lambda(t - s)} \|f(s)\|`
+({forward}`TauCeti.PDE.IsSemidiscreteSolution.enorm_le_exp_mul_add_lintegral`). The proof tests the
+equation with $`u(t)` and applies
+{name}`TauCeti.enorm_le_enorm_add_lintegral_of_inner_deriv_right_le` to
+$`e^{\lambda t} \iota(u(t))`. The bound is in $`\mathbb{R}\ge0\infty`, so $`f` need be neither
+measurable nor integrable.
 
-See Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, (1.21), and the proof of
+See Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, (1.21), and the proof of
 Theorem 1.2, pp. 8–10, for the stability argument.
 -/
 
@@ -58,23 +70,23 @@ namespace TauCeti.PDE
 variable {V H : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
 variable [SeminormedAddCommGroup H] [InnerProductSpace ℝ H] in
-/-- For nonnegative time, a spatially semidiscrete solution takes values in `S`, is differentiable
-within the time domain, and satisfies the evolution equation tested against `S`. This predicate
-imposes no conditions on negative-time values. -/
+/-- For nonnegative time, a spatially semidiscrete solution takes values in {lean}`S`, is
+differentiable within the time domain, and satisfies the evolution equation tested against
+{lean}`S`. This predicate imposes no conditions on negative-time values. -/
 structure IsSemidiscreteSolution (ι : V →L[ℝ] H) (A : V →L[ℝ] StrongDual ℝ V)
     (S : Submodule ℝ V) (f : ℝ → H) (u : ℝ → V) : Prop where
   /-- The solution stays in the trial space for nonnegative time. -/
   mem_trial : ∀ t ∈ Ici (0 : ℝ), u t ∈ S
   /-- The solution is differentiable within the time domain. -/
   differentiableOn : DifferentiableOn ℝ u (Ici 0)
-  /-- The evolution equation is tested against every vector in `S`. -/
+  /-- The evolution equation is tested against every vector in {lean}`S`. -/
   equation : ∀ t ∈ Ici (0 : ℝ), ∀ v ∈ S,
     ⟪ι (derivWithin u (Ici 0) t), ι v⟫_ℝ + A (u t) v = ⟪f t, ι v⟫_ℝ
 
 variable [SeminormedAddCommGroup H] [InnerProductSpace ℝ H] in
-/-- A strong solution of the evolution equation on the time set `I`: it is differentiable within
-`I` and satisfies the equation tested against every vector of `V`. This is the exact solution
-that a semidiscrete solution approximates. -/
+/-- A strong solution of the evolution equation on the time set {lean}`I`: it is differentiable
+within {lean}`I` and satisfies the equation tested against every vector of {lean}`V`. This is the
+exact solution that a semidiscrete solution approximates. -/
 structure IsStrongSolution (ι : V →L[ℝ] H) (A : V →L[ℝ] StrongDual ℝ V) (f : ℝ → H)
     (I : Set ℝ) (u : ℝ → V) : Prop where
   /-- The solution is differentiable within the time set. -/
@@ -117,8 +129,8 @@ theorem IsSemidiscreteSolution.congr (hu : IsSemidiscreteSolution ι A S f u)
   exact hu.equation t ht v hv
 
 -- Not `@[simp]`: keep the solution predicate bundled rather than expanding the quantified equation.
-/-- The strong solution condition on `I` is equivalent to differentiability and the equation tested
-against every vector on `I`. -/
+/-- The strong solution condition on {lean}`I` is equivalent to differentiability and the equation
+tested against every vector on {lean}`I`. -/
 theorem isStrongSolution_iff {I : Set ℝ} :
     IsStrongSolution ι A f I u ↔ DifferentiableOn ℝ u I ∧
       ∀ t ∈ I, ∀ v, ⟪ι (derivWithin u I t), ι v⟫_ℝ + A (u t) v = ⟪f t, ι v⟫_ℝ :=
@@ -158,8 +170,8 @@ variable [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V} {S : Submodule ℝ V} {f : ℝ → H}
 
 /-- An injective pivot on a finite-dimensional trial space gives a common affine ODE in trial
-coordinates. The coordinate map `p` is a left inverse of the inclusion, and the operators `B`
-and `G` work for all forcings, without assuming continuity of the forcing. -/
+coordinates. The coordinate map $`p` is a left inverse of the inclusion, and the operators $`B`
+and $`G` work for all forcings, without assuming continuity of the forcing. -/
 theorem exists_hasDerivWithinAt_clm_apply_add_of_injOn [FiniteDimensional ℝ S]
     (A : V →L[ℝ] StrongDual ℝ V) (hι : InjOn ι S) :
     ∃ (p : V →L[ℝ] S) (B : S →L[ℝ] S) (G : H →L[ℝ] S),
@@ -277,7 +289,7 @@ theorem exists_isSemidiscreteSolution_uniqueOn [FiniteDimensional ℝ S] (hι : 
 
 end TauCeti.PDE
 
-/-! ### Linearity
+/-! ## Linearity
 
 Mathlib's derivative rules for sums and scalar multiples need a normed codomain, so the trial
 space is normed in this section. -/
@@ -399,8 +411,10 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V} {S : Submodule ℝ V} {f : ℝ → H}
 
-/-- **Stability of the semidiscrete problem.** If `λ ‖ι χ‖² ≤ a(χ, χ)` on the trial space, a
-semidiscrete solution satisfies `‖ι (uh t)‖ ≤ e^{-λt} ‖ι (uh 0)‖ + ∫₀ᵗ e^{-λ(t - s)} ‖f s‖`. -/
+/-- *Stability of the semidiscrete problem.* If $`\lambda \|\iota(\chi)\|^2 \le a(\chi, \chi)` on
+the trial space, a semidiscrete solution satisfies
+$`\|\iota(u_h(t))\| \le e^{-\lambda t} \|\iota(u_h(0))\| + \int_0^t e^{-\lambda(t - s)} \|f(s)\|`.
+-/
 theorem enorm_le_exp_mul_add_lintegral {u : ℝ → V} {lam t : ℝ}
     (hu : IsSemidiscreteSolution ι A S f u) (hlam : ∀ χ ∈ S, lam * ‖ι χ‖ ^ 2 ≤ A χ χ)
     (ht : 0 ≤ t) :

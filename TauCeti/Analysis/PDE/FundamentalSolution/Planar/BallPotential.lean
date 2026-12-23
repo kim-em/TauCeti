@@ -13,96 +13,106 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.PosLog
 import TauCeti.Geometry.Euclidean.Inversion
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Probability.Distributions.Uniform.Ball.LogarithmicPotential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newtonian potential of a disc
 
-Let `G = TauCeti.planarNewtonianKernel`, `G(z) = -(2π)⁻¹ log ‖z‖`, be the Newtonian kernel of the
-plane. This file computes the Newtonian potential of a uniform disc,
+Let {forward_lean}`G = TauCeti.planarNewtonianKernel`, $`G(z) = -(2\pi)^{-1} \log \|z\|`, be the
+Newtonian kernel of the plane. This file computes the Newtonian potential of a uniform disc,
 
-`v(x) = ∫_{B(c, R)} G(x - y) dy`,
+$`v(x) = \int_{B(c, R)} G(x - y) dy`,
 
-the potential `G ⋆ 1_{B(c, R)}` of the indicator of the disc. It is the planar case of the ball
-potential of `TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.BallPotential`, which covers
-dimension one and dimensions at least three. Outside the disc it is the potential of a point mass
-`|B(c, R)| = π R²` at the centre, `v(x) = |B(c, R)| G(x - c)`
-(`TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub`). Inside it is the quadratic
+the potential $`G \star 1_{B(c, R)}` of the indicator of the disc. It is the planar case of the ball
+potential of {module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.BallPotential`,
+which covers dimension one and dimensions at least three. Outside the disc it is the potential of a
+point mass $`|B(c, R)| = \pi R^2` at the centre, $`v(x) = |B(c, R)| G(x - c)`
+({forward}`TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub`). Inside it is the
+quadratic
 
-`v(x) = (R² - ‖x - c‖²) / 4 - R² log R / 2`
+$`v(x) = (R^2 - \|x - c\|^2) / 4 - R^2 \log R / 2`
 
-(`TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le`): the constant
-`-R² log R / 2 = π R² G(R)`, the value of the potential on the circle `‖x - c‖ = R`, plus the
-torsion function `(R² - ‖x - c‖²) / 4` of the disc. So `-Δv = 1` in the disc
-(`TauCeti.laplacian_setIntegral_ball_planarNewtonianKernel_sub`), and `v` is harmonic outside the
-closed disc (`TauCeti.harmonicAt_setIntegral_ball_planarNewtonianKernel_sub`). Unlike in dimension
-`n ≥ 3`, the potential does not vanish at infinity: it grows like `π R² G`.
+({forward}`TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le`): the constant
+$`-R^2 \log R / 2 = \pi R^2 G(R)`, the value of the potential on the circle $`\|x - c\| = R`, plus
+the torsion function $`(R^2 - \|x - c\|^2) / 4` of the disc. So $`-\Delta v = 1` in the disc
+({forward}`TauCeti.laplacian_setIntegral_ball_planarNewtonianKernel_sub`), and $`v` is harmonic
+outside the closed disc ({forward}`TauCeti.harmonicAt_setIntegral_ball_planarNewtonianKernel_sub`).
+Unlike in dimension $`n \ge 3`, the potential does not vanish at infinity: it grows like
+$`\pi R^2 G`.
 
-These are **Newton's theorems** for circles in the plane. For a circle of radius `r` about `c`, the
-circle average of `y ↦ G(x - y)` is `G(x - c)` when `x` lies outside the circle
-(`TauCeti.circleAverage_planarNewtonianKernel_sub_of_abs_le_norm_sub`) and the constant `G(r)` when
-`x` lies inside it (`TauCeti.circleAverage_planarNewtonianKernel_sub_of_norm_sub_le_abs`). Both are
-the two cases of the circle average `log (max |r| ‖x - c‖)` of `log ‖· - x‖`
-(`TauCeti.circleAverage_log_norm_sub_const_eq_log_max`).
-The disc formulas are `-(2π)⁻¹ π R²` times the logarithmic potential of the uniform law on the disc,
-computed outside and inside the disc by
-`TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_le_norm_sub` and
-`TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_norm_sub_lt`.
+These are *Newton's theorems* for circles in the plane. For a circle of radius $`r` about $`c`, the
+circle average of $`y \mapsto G(x - y)` is $`G(x - c)` when $`x` lies outside the circle
+({forward}`TauCeti.circleAverage_planarNewtonianKernel_sub_of_abs_le_norm_sub`) and the constant
+$`G(r)` when $`x` lies inside it
+({forward}`TauCeti.circleAverage_planarNewtonianKernel_sub_of_norm_sub_le_abs`). Both are the two
+cases of the circle average $`\log (\max |r| \|x - c\|)` of $`\log \|\cdot - x\|`
+({name}`TauCeti.circleAverage_log_norm_sub_const_eq_log_max`). The disc formulas are
+$`-(2\pi)^{-1} \pi R^2` times the logarithmic potential of the uniform law on the disc, computed
+outside and inside the disc by
+{name}`TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_le_norm_sub` and
+{name}`TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_norm_sub_lt`.
 
-Dividing by `π R²` gives the averages of the kernel `y ↦ G(x - y)` over discs. Over a disc not
-containing the pole they equal the value at the centre; over a disc containing the pole off its
-centre they are strictly smaller (`TauCeti.setAverage_ball_planarNewtonianKernel_sub_lt`), which is
-the inequality `(R² - d²) / (2R²) < log (R / d)` for `0 < d = ‖x - c‖ < R`. So `G` satisfies the
-super-mean-value inequality across its pole. Over the disc `B(x, R)` centred at the pole the
-average is `G(R) + (4π)⁻¹ = -(2π)⁻¹ (log R - 1/2)`
-(`TauCeti.setAverage_ball_planarNewtonianKernel_sub_self`).
+Dividing by $`\pi R^2` gives the averages of the kernel $`y \mapsto G(x - y)` over discs. Over a
+disc not containing the pole they equal the value at the centre; over a disc containing the pole off
+its centre they are strictly smaller
+({forward}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_lt`), which is the inequality
+$`(R^2 - d^2) / (2R^2) < \log (R / d)` for $`0 < d = \|x - c\| < R`. So $`G` satisfies the
+super-mean-value inequality across its pole. Over the disc $`B(x, R)` centred at the pole the
+average is $`G(R) + (4\pi)^{-1} = -(2\pi)^{-1} (\log R - 1/2)`
+({forward}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_self`).
 
-Across the circle the potential is `C^{1,1}` and no better. Its derivative is
-`h ↦ -⟪x - c, h⟫ / 2` on the closed disc and `h ↦ -R² ⟪x - c, h⟫ / (2 ‖x - c‖²)` outside the open
-disc (`TauCeti.hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le`,
-`TauCeti.hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub`); the two agree on
-the circle. Up to the factor `-1/2` this is `x - c` on the closed disc and its inversion in the
-circle outside, and that map is `1`-Lipschitz (`TauCeti.lipschitzWith_one_ite_inversion`), so the
-derivative is `1/2`-Lipschitz on the whole plane
-(`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`). But it is not
-differentiable at any point of the circle
-(`TauCeti.not_differentiableAt_fderiv_setIntegral_ball_planarNewtonianKernel_sub`), so the potential
-is not `C²` there (`TauCeti.not_contDiffAt_setIntegral_ball_planarNewtonianKernel_sub`): along the
-radius through a point `x` of the circle, the derivative of `∂ᵤv`, `u = x - c`, is `-R² / 2` from
-inside and `R² / 2` from outside. So for the bounded datum `f = 1_{B(c, R)}` of Poisson's equation
-`-Δv = f` the second derivatives of the solution are bounded, as the gradient is Lipschitz, but
-jump across the circle, where the datum does.
+Across the circle the potential is $`C^{1,1}` and no better. Its derivative is
+$`h \mapsto -\langle x - c, h \rangle / 2` on the closed disc and
+$`h \mapsto -R^2 \langle x - c, h \rangle / (2 \|x - c\|^2)` outside the open disc
+({forward}`TauCeti.hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le`,
+{forward}`TauCeti.hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub`); the two
+agree on the circle. Up to the factor $`-1/2` this is $`x - c` on the closed disc and its inversion
+in the circle outside, and that map is $`1`-Lipschitz
+({name}`TauCeti.lipschitzWith_one_ite_inversion`), so the derivative is $`1/2`-Lipschitz on the
+whole plane ({forward}`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`).
+But it is not differentiable at any point of the circle
+({forward}`TauCeti.not_differentiableAt_fderiv_setIntegral_ball_planarNewtonianKernel_sub`), so the
+potential is not $`C^2` there
+({forward}`TauCeti.not_contDiffAt_setIntegral_ball_planarNewtonianKernel_sub`): along the radius
+through a point $`x` of the circle, the derivative of $`\partial_u v`, $`u = x - c`, is $`-R^2 / 2`
+from inside and $`R^2 / 2` from outside. So for the bounded datum $`f = 1_{B(c, R)}` of Poisson's
+equation $`-\Delta v = f` the second derivatives of the solution are bounded, as the gradient is
+Lipschitz, but jump across the circle, where the datum does.
 
 ## Main declarations
 
-* `TauCeti.circleAverage_planarNewtonianKernel_sub_of_abs_le_norm_sub`,
-  `TauCeti.circleAverage_planarNewtonianKernel_sub_of_norm_sub_le_abs`: Newton's theorems for a
-  circle, outside and inside.
-* `TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub`: outside a disc its
+* {forward}`TauCeti.circleAverage_planarNewtonianKernel_sub_of_abs_le_norm_sub`,
+  {forward}`TauCeti.circleAverage_planarNewtonianKernel_sub_of_norm_sub_le_abs`: Newton's theorems
+  for a circle, outside and inside.
+* {forward}`TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub`: outside a disc its
   Newtonian potential is that of a point mass at the centre.
-* `TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le`: the Newtonian potential of a
-  disc on the closed disc.
-* `TauCeti.laplacian_setIntegral_ball_planarNewtonianKernel_sub`: it solves `-Δv = 1` in the disc.
-* `TauCeti.harmonicAt_setIntegral_ball_planarNewtonianKernel_sub`: it is harmonic outside the
-  closed disc.
-* `TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`: its derivative is
-  `1/2`-Lipschitz.
-* `TauCeti.not_contDiffAt_setIntegral_ball_planarNewtonianKernel_sub`: it is not `C²` at any point
-  of the circle.
-* `TauCeti.setAverage_ball_planarNewtonianKernel_sub_of_le_norm_sub`,
-  `TauCeti.setAverage_ball_planarNewtonianKernel_sub_lt`,
-  `TauCeti.setAverage_ball_planarNewtonianKernel_sub_le`: the kernel equals its averages over the
-  discs not containing its pole, exceeds those over the discs containing it off their centre, and
-  so dominates its averages over all discs not centred at the pole.
-* `TauCeti.setAverage_ball_planarNewtonianKernel_sub_self`,
-  `TauCeti.strictAntiOn_setAverage_ball_planarNewtonianKernel_sub`: over the discs centred at the
-  pole the average is `G(R) + (4π)⁻¹`, strictly decreasing in the radius.
+* {forward}`TauCeti.setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le`: the Newtonian
+  potential of a disc on the closed disc.
+* {forward}`TauCeti.laplacian_setIntegral_ball_planarNewtonianKernel_sub`: it solves
+  $`-\Delta v = 1` in the disc.
+* {forward}`TauCeti.harmonicAt_setIntegral_ball_planarNewtonianKernel_sub`: it is harmonic outside
+  the closed disc.
+* {forward}`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`: its derivative
+  is $`1/2`-Lipschitz.
+* {forward}`TauCeti.not_contDiffAt_setIntegral_ball_planarNewtonianKernel_sub`: it is not $`C^2` at
+  any point of the circle.
+* {forward}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_of_le_norm_sub`,
+  {forward}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_lt`,
+  {forward}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_le`: the kernel equals its averages
+  over the discs not containing its pole, exceeds those over the discs containing it off their
+  centre, and so dominates its averages over all discs not centred at the pole.
+* {forward}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_self`,
+  {forward}`TauCeti.strictAntiOn_setAverage_ball_planarNewtonianKernel_sub`: over the discs centred
+  at the pole the average is $`G(R) + (4\pi)^{-1}`, strictly decreasing in the radius.
 
 ## References
 
-* I. Newton, *Philosophiæ Naturalis Principia Mathematica*, Book I, Section XII, Propositions 70
+* I. Newton, _Philosophiæ Naturalis Principia Mathematica_, Book I, Section XII, Propositions 70
   and 71.
-* E. H. Lieb, M. Loss, *Analysis*, 2nd ed., Theorem 9.7 (Newton's theorem).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.1.
+* E. H. Lieb, M. Loss, _Analysis_, 2nd ed., Theorem 9.7 (Newton's theorem).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.1.
 -/
 
 public section
@@ -115,7 +125,8 @@ namespace TauCeti
 
 section Circle
 
-/-- The circle average of the kernel `y ↦ G(x - y)` is `-(2π)⁻¹ log (max |r| ‖x - c‖)`. -/
+/-- The circle average of the kernel $`y \mapsto G(x - y)` is
+$`-(2\pi)^{-1} \log (\max |r| \|x - c\|)`. -/
 private theorem circleAverage_planarNewtonianKernel_sub (x c : ℂ) (r : ℝ) :
     circleAverage (fun y ↦ planarNewtonianKernel (x - y)) c r =
       -(2 * π)⁻¹ * log (max |r| ‖x - c‖) := by
@@ -123,18 +134,19 @@ private theorem circleAverage_planarNewtonianKernel_sub (x c : ℂ) (r : ℝ) :
   rw [circleAverage_fun_smul (𝕜 := ℝ) (f := fun y ↦ log ‖y - x‖),
     circleAverage_log_norm_sub_const_eq_log_max, norm_sub_rev c x, smul_eq_mul]
 
-/-- **Newton's theorem for a circle in the plane, outside.** For a point `x` outside the circle of
-radius `r` about `c`, `|r| ≤ ‖x - c‖`, the circle average of the Newtonian kernel `y ↦ G(x - y)`
-over the circle is its value `G(x - c)` at the centre. -/
+/-- *Newton's theorem for a circle in the plane, outside.* For a point {lean}`x` outside the circle
+of radius {lean}`r` about {lean}`c`, $`|r| \le \|x - c\|`, the circle average of the Newtonian
+kernel $`y \mapsto G(x - y)` over the circle is its value $`G(x - c)` at the centre. -/
 theorem circleAverage_planarNewtonianKernel_sub_of_abs_le_norm_sub {x c : ℂ} {r : ℝ}
     (hr : |r| ≤ ‖x - c‖) :
     circleAverage (fun y ↦ planarNewtonianKernel (x - y)) c r =
       planarNewtonianKernel (x - c) := by
   rw [circleAverage_planarNewtonianKernel_sub, max_eq_right hr, planarNewtonianKernel_def]
 
-/-- **Newton's theorem for a circle in the plane, inside.** For a point `x` inside the circle of
-radius `r` about `c`, `‖x - c‖ ≤ |r|`, the circle average of the Newtonian kernel `y ↦ G(x - y)`
-over the circle does not depend on `x`: it is the value `G(r)` of the kernel at the radius. -/
+/-- *Newton's theorem for a circle in the plane, inside.* For a point {lean}`x` inside the circle of
+radius {lean}`r` about {lean}`c`, $`\|x - c\| \le |r|`, the circle average of the Newtonian kernel
+$`y \mapsto G(x - y)` over the circle does not depend on {lean}`x`: it is the value $`G(r)` of the
+kernel at the radius. -/
 theorem circleAverage_planarNewtonianKernel_sub_of_norm_sub_le_abs {x c : ℂ} {r : ℝ}
     (hr : ‖x - c‖ ≤ |r|) :
     circleAverage (fun y ↦ planarNewtonianKernel (x - y)) c r = planarNewtonianKernel r := by
@@ -147,8 +159,8 @@ end Circle
 
 section Disc
 
-/-- The Newtonian potential of a disc of radius `R` is `-(2π)⁻¹ π R²` times the logarithmic
-potential of the uniform law on the disc. -/
+/-- The Newtonian potential of a disc of radius {lean}`R` is $`-(2\pi)^{-1} \pi R^2` times the
+logarithmic potential of the uniform law on the disc. -/
 private theorem setIntegral_ball_planarNewtonianKernel_sub_eq_logarithmicPotential (x c : ℂ)
     (R : ℝ) :
     ∫ y in ball c R, planarNewtonianKernel (x - y) =
@@ -157,9 +169,9 @@ private theorem setIntegral_ball_planarNewtonianKernel_sub_eq_logarithmicPotenti
   rw [integral_const_mul, Probability.setIntegral_ball_log_norm_sub_eq_logarithmicPotential]
   ring
 
-/-- **The Newtonian potential of a disc, outside the disc.** At a point `x` with `R ≤ ‖x - c‖`,
-the Newtonian potential of the disc `B(c, R)` is that of its total mass placed at the centre:
-`∫_{B(c, R)} G(x - y) dy = |B(c, R)| G(x - c)`. -/
+/-- *The Newtonian potential of a disc, outside the disc.* At a point {lean}`x` with
+$`R \le \|x - c\|`, the Newtonian potential of the disc $`B(c, R)` is that of its total mass placed
+at the centre: $`\int_{B(c, R)} G(x - y) dy = |B(c, R)| G(x - c)`. -/
 theorem setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub {x c : ℂ} {R : ℝ}
     (hR : R ≤ ‖x - c‖) :
     ∫ y in ball c R, planarNewtonianKernel (x - y) =
@@ -171,14 +183,15 @@ theorem setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub {x c : ℂ} {R
     Complex.volume_real_ball c hR0.le, planarNewtonianKernel_def]
   ring
 
-/-- **The Newtonian potential of a disc, inside the disc.** For a point `x` of the closed disc
-`‖x - c‖ ≤ R`, the Newtonian potential of the disc `B(c, R)` is
+/-- *The Newtonian potential of a disc, inside the disc.* For a point {lean}`x` of the closed disc
+$`\|x - c\| \le R`, the Newtonian potential of the disc $`B(c, R)` is
 
-`∫_{B(c, R)} G(x - y) dy = (R² - ‖x - c‖²) / 4 - R² log R / 2`.
+$`\int_{B(c, R)} G(x - y) dy = (R^2 - \|x - c\|^2) / 4 - R^2 \log R / 2`.
 
-The second term `-R² log R / 2 = π R² G(R)` is the constant value of the potential on the circle
-`‖x - c‖ = R`, the first is the torsion function of the disc, which solves `-Δu = 1` with zero
-boundary values. For the unit disc the potential is `(1 - ‖x‖²) / 4`. -/
+The second term $`-R^2 \log R / 2 = \pi R^2 G(R)` is the constant value of the potential on the
+circle $`\|x - c\| = R`, the first is the torsion function of the disc, which solves
+$`-\Delta u = 1` with zero boundary values. For the unit disc the potential is $`(1 - \|x\|^2) / 4`.
+-/
 theorem setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le {x c : ℂ} {R : ℝ}
     (hx : ‖x - c‖ ≤ R) :
     ∫ y in ball c R, planarNewtonianKernel (x - y) =
@@ -195,8 +208,8 @@ theorem setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le {x c : ℂ} {R
   field_simp
   ring
 
-/-- Inside the disc, the Newtonian potential of the disc agrees near `x` with the quadratic
-`(R² - ‖y - c‖²) / 4 - R² log R / 2`. -/
+/-- Inside the disc, the Newtonian potential of the disc agrees near {lean}`x` with the quadratic
+$`(R^2 - \|y - c\|^2) / 4 - R^2 \log R / 2`. -/
 private theorem setIntegral_ball_planarNewtonianKernel_sub_eventuallyEq_of_norm_sub_lt {x c : ℂ}
     {R : ℝ} (hx : ‖x - c‖ < R) :
     (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) =ᶠ[nhds x]
@@ -205,8 +218,8 @@ private theorem setIntegral_ball_planarNewtonianKernel_sub_eventuallyEq_of_norm_
     ((isOpen_lt (continuous_id.sub continuous_const).norm continuous_const).mem_nhds hx)
     fun _ hy ↦ setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le (le_of_lt hy)
 
-/-- Outside the closed disc, the Newtonian potential of the disc agrees near `x` with the potential
-`|B(c, R)| G(y - c)` of a point mass at the centre. -/
+/-- Outside the closed disc, the Newtonian potential of the disc agrees near {lean}`x` with the
+potential $`|B(c, R)| G(y - c)` of a point mass at the centre. -/
 private theorem setIntegral_ball_planarNewtonianKernel_sub_eventuallyEq_of_lt_norm_sub {x c : ℂ}
     {R : ℝ} (hx : R < ‖x - c‖) :
     (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) =ᶠ[nhds x]
@@ -215,9 +228,9 @@ private theorem setIntegral_ball_planarNewtonianKernel_sub_eventuallyEq_of_lt_no
     ((isOpen_lt continuous_const (continuous_id.sub continuous_const).norm).mem_nhds hx)
     fun _ hy ↦ setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub (le_of_lt hy)
 
-/-- **The Newtonian potential of a disc solves Poisson's equation in the disc.** The Newtonian
-potential `v(x) = ∫_{B(c, R)} G(x - y) dy` of the disc `B(c, R)` satisfies `-Δv = 1` at every point
-of the disc. -/
+/-- *The Newtonian potential of a disc solves Poisson's equation in the disc.* The Newtonian
+potential $`v(x) = \int_{B(c, R)} G(x - y) dy` of the disc $`B(c, R)` satisfies $`-\Delta v = 1` at
+every point of the disc. -/
 theorem laplacian_setIntegral_ball_planarNewtonianKernel_sub {x c : ℂ} {R : ℝ}
     (hx : x ∈ ball c R) :
     Δ (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) x = -1 := by
@@ -239,8 +252,8 @@ theorem laplacian_setIntegral_ball_planarNewtonianKernel_sub {x c : ℂ} {R : �
     laplacian_smul _ hq.contDiffAt, laplacian_const, hΔq]
   norm_num
 
-/-- **The Newtonian potential of a disc is harmonic outside the closed disc**, where it is the
-potential `|B(c, R)| G(x - c)` of a point mass at the centre. -/
+/-- *The Newtonian potential of a disc is harmonic outside the closed disc*, where it is the
+potential $`|B(c, R)| G(x - c)` of a point mass at the centre. -/
 theorem harmonicAt_setIntegral_ball_planarNewtonianKernel_sub {x c : ℂ} {R : ℝ}
     (hx : R < ‖x - c‖) :
     HarmonicAt (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) x := by
@@ -256,9 +269,9 @@ end Disc
 
 section Average
 
-/-- **The mean-value property of the planar kernel off its pole.** For a disc `B(c, R)`, `R > 0`,
-not containing the pole `x` of `y ↦ G(x - y)`, the average of the kernel over the disc is its
-value at the centre: `⨍_{B(c, R)} G(x - y) dy = G(x - c)`. -/
+/-- *The mean-value property of the planar kernel off its pole.* For a disc $`B(c, R)`, $`R > 0`,
+not containing the pole {lean}`x` of $`y \mapsto G(x - y)`, the average of the kernel over the disc
+is its value at the centre: $`⨍_{B(c, R)} G(x - y) dy = G(x - c)`. -/
 theorem setAverage_ball_planarNewtonianKernel_sub_of_le_norm_sub {x c : ℂ} {R : ℝ} (hR : 0 < R)
     (hRx : R ≤ ‖x - c‖) :
     ⨍ y in ball c R, planarNewtonianKernel (x - y) = planarNewtonianKernel (x - c) := by
@@ -268,10 +281,10 @@ theorem setAverage_ball_planarNewtonianKernel_sub_of_le_norm_sub {x c : ℂ} {R 
   rw [setAverage_eq, setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub hRx, smul_eq_mul,
     inv_mul_cancel_left₀ hvol]
 
-/-- **The planar kernel exceeds its average over a disc containing the pole off its centre.** For
-a disc `B(c, R)` containing the pole `x` of `y ↦ G(x - y)`, with `x ≠ c`,
-`⨍_{B(c, R)} G(x - y) dy < G(x - c)`. With `d = ‖x - c‖ < R` this is the inequality
-`(R² - d²) / (2R²) < log (R / d)`, an instance of `log t < t - 1` at `t = (d / R)²`. -/
+/-- *The planar kernel exceeds its average over a disc containing the pole off its centre.* For
+a disc $`B(c, R)` containing the pole {lean}`x` of $`y \mapsto G(x - y)`, with $`x \ne c`,
+$`⨍_{B(c, R)} G(x - y) dy < G(x - c)`. With $`d = \|x - c\| < R` this is the inequality
+$`(R^2 - d^2) / (2R^2) < \log (R / d)`, an instance of $`\log t < t - 1` at $`t = (d / R)^2`. -/
 theorem setAverage_ball_planarNewtonianKernel_sub_lt {x c : ℂ} {R : ℝ} (hxc : x ≠ c)
     (hR : ‖x - c‖ < R) :
     ⨍ y in ball c R, planarNewtonianKernel (x - y) < planarNewtonianKernel (x - c) := by
@@ -297,11 +310,11 @@ theorem setAverage_ball_planarNewtonianKernel_sub_lt {x c : ℂ} {R : ℝ} (hxc 
   rw [hrw]
   exact div_pos (by linarith) (by positivity)
 
-/-- **The planar kernel dominates its averages over discs not centred at the pole.** For `x ≠ c`
-and `R > 0`, `⨍_{B(c, R)} G(x - y) dy ≤ G(x - c)`: equality holds for the discs not containing
-the pole (`TauCeti.setAverage_ball_planarNewtonianKernel_sub_of_le_norm_sub`) and strict
-inequality for those containing it (`TauCeti.setAverage_ball_planarNewtonianKernel_sub_lt`). This
-is the super-mean-value inequality of `G` across its pole. -/
+/-- *The planar kernel dominates its averages over discs not centred at the pole.* For $`x \ne c`
+and $`R > 0`, $`⨍_{B(c, R)} G(x - y) dy \le G(x - c)`: equality holds for the discs not containing
+the pole ({name}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_of_le_norm_sub`) and strict
+inequality for those containing it ({name}`TauCeti.setAverage_ball_planarNewtonianKernel_sub_lt`).
+This is the super-mean-value inequality of $`G` across its pole. -/
 theorem setAverage_ball_planarNewtonianKernel_sub_le {x c : ℂ} {R : ℝ} (hxc : x ≠ c)
     (hR : 0 < R) :
     ⨍ y in ball c R, planarNewtonianKernel (x - y) ≤ planarNewtonianKernel (x - c) := by
@@ -309,9 +322,9 @@ theorem setAverage_ball_planarNewtonianKernel_sub_le {x c : ℂ} {R : ℝ} (hxc 
   · exact (setAverage_ball_planarNewtonianKernel_sub_of_le_norm_sub hR h).le
   · exact (setAverage_ball_planarNewtonianKernel_sub_lt hxc h).le
 
-/-- **The average of the planar kernel over a disc centred at its pole** is
-`⨍_{B(x, R)} G(x - y) dy = G(R) + (4π)⁻¹ = -(2π)⁻¹ (log R - 1/2)`. It is finite although the
-kernel tends to `+∞` at the pole. -/
+/-- *The average of the planar kernel over a disc centred at its pole* is
+$`⨍_{B(x, R)} G(x - y) dy = G(R) + (4\pi)^{-1} = -(2\pi)^{-1} (\log R - 1/2)`. It is finite although
+the kernel tends to $`+\infty` at the pole. -/
 theorem setAverage_ball_planarNewtonianKernel_sub_self (x : ℂ) {R : ℝ} (hR : 0 < R) :
     ⨍ y in ball x R, planarNewtonianKernel (x - y) = planarNewtonianKernel R + (4 * π)⁻¹ := by
   have hxx : ‖x - x‖ ≤ R := by rw [sub_self, norm_zero]; exact hR.le
@@ -321,9 +334,9 @@ theorem setAverage_ball_planarNewtonianKernel_sub_self (x : ℂ) {R : ℝ} (hR :
   field_simp
   ring
 
-/-- **No value at the pole gives the mean-value property.** The average of the planar kernel
-`y ↦ G(x - y)` over the disc `B(x, R)` centred at its pole is a strictly decreasing function of
-the radius `R > 0`. -/
+/-- *No value at the pole gives the mean-value property.* The average of the planar kernel
+$`y \mapsto G(x - y)` over the disc $`B(x, R)` centred at its pole is a strictly decreasing function
+of the radius $`R > 0`. -/
 theorem strictAntiOn_setAverage_ball_planarNewtonianKernel_sub (x : ℂ) :
     StrictAntiOn (fun R ↦ ⨍ y in ball x R, planarNewtonianKernel (x - y)) (Ioi 0) := by
   intro R₁ hR₁ R₂ hR₂ hR
@@ -339,7 +352,7 @@ end Average
 
 section Gradient
 
-/-- The derivative of the potential `|B(c, R)| G(y - c)` of a point mass at the centre, away from
+/-- The derivative of the potential $`|B(c, R)| G(y - c)` of a point mass at the centre, away from
 the centre. -/
 private theorem hasFDerivAt_measureReal_ball_mul_planarNewtonianKernel_sub {x c : ℂ} {R : ℝ}
     (hR : 0 ≤ R) (hx : x ≠ c) :
@@ -350,10 +363,11 @@ private theorem hasFDerivAt_measureReal_ball_mul_planarNewtonianKernel_sub {x c 
   congr 1
   field_simp
 
-/-- **The gradient of the Newtonian potential of a disc, on the closed disc.** At a point `x` with
-`‖x - c‖ ≤ R`, including the points of the circle, the Newtonian potential
-`v(x) = ∫_{B(c, R)} G(x - y) dy` of the disc has derivative `h ↦ -⟪x - c, h⟫ / 2`, the derivative
-of the quadratic `(R² - ‖x - c‖²) / 4 - R² log R / 2`. -/
+/-- *The gradient of the Newtonian potential of a disc, on the closed disc.* At a point {lean}`x`
+with $`\|x - c\| \le R`, including the points of the circle, the Newtonian potential
+$`v(x) = \int_{B(c, R)} G(x - y) dy` of the disc has derivative
+$`h \mapsto -\langle x - c, h \rangle / 2`, the derivative of the quadratic
+$`(R^2 - \|x - c\|^2) / 4 - R^2 \log R / 2`. -/
 theorem hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le {x c : ℂ} {R : ℝ}
     (hx : ‖x - c‖ ≤ R) :
     HasFDerivAt (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y))
@@ -396,10 +410,10 @@ theorem hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_norm_sub_le {x
   rw [← hasFDerivWithinAt_univ, ← union_compl_self (closedBall c R)]
   exact h₁.union (h₂.mono (compl_subset_compl.2 ball_subset_closedBall))
 
-/-- **The gradient of the Newtonian potential of a disc, outside the open disc.** For `R ≥ 0` and
-`R ≤ ‖x - c‖`, the Newtonian potential `v(x) = ∫_{B(c, R)} G(x - y) dy` of the disc has derivative
-`h ↦ -R² ⟪x - c, h⟫ / (2 ‖x - c‖²)`, the derivative of the potential `|B(c, R)| G(x - c)` of a point
-mass at the centre. -/
+/-- *The gradient of the Newtonian potential of a disc, outside the open disc.* For $`R \ge 0` and
+$`R \le \|x - c\|`, the Newtonian potential $`v(x) = \int_{B(c, R)} G(x - y) dy` of the disc has
+derivative $`h \mapsto -R^2 \langle x - c, h \rangle / (2 \|x - c\|^2)`, the derivative of the
+potential $`|B(c, R)| G(x - c)` of a point mass at the centre. -/
 theorem hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub {x c : ℂ} {R : ℝ}
     (hR : 0 ≤ R) (hx : R ≤ ‖x - c‖) :
     HasFDerivAt (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y))
@@ -416,9 +430,9 @@ theorem hasFDerivAt_setIntegral_ball_planarNewtonianKernel_sub_of_le_norm_sub {x
   rw [← heq]
   field_simp
 
-/-- The derivative of the Newtonian potential of a disc of positive radius `R`, as a single
-formula: `h ↦ -⟪F x - c, h⟫ / 2`, where `F` is the identity on the closed disc and the inversion
-in the circle outside it. -/
+/-- The derivative of the Newtonian potential of a disc of positive radius {lean}`R`, as a single
+formula: $`h \mapsto -\langle F(x) - c, h \rangle / 2`, where $`F` is the identity on the closed
+disc and the inversion in the circle outside it. -/
 private theorem fderiv_setIntegral_ball_planarNewtonianKernel_sub {c : ℂ} {R : ℝ} (hR : 0 < R)
     (x : ℂ) :
     fderiv ℝ (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) x =
@@ -433,9 +447,9 @@ private theorem fderiv_setIntegral_ball_planarNewtonianKernel_sub {c : ℂ} {R :
   congr 1
   field_simp
 
-/-- **The Newtonian potential of a disc has a Lipschitz gradient.** The derivative of
-`v(x) = ∫_{B(c, R)} G(x - y) dy` is `1/2`-Lipschitz on the whole plane, across the circle
-`‖x - c‖ = R`: the potential is of class `C^{1,1}`. -/
+/-- *The Newtonian potential of a disc has a Lipschitz gradient.* The derivative of
+$`v(x) = \int_{B(c, R)} G(x - y) dy` is $`1/2`-Lipschitz on the whole plane, across the circle
+$`\|x - c\| = R`: the potential is of class $`C^{1,1}`. -/
 theorem lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub (c : ℂ) (R : ℝ) :
     LipschitzWith 2⁻¹ (fderiv ℝ fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) := by
   rcases le_or_gt R 0 with hR | hR
@@ -449,19 +463,20 @@ theorem lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub (c : ℂ
   simpa [dist_eq_norm, ← smul_sub, ← map_sub, norm_smul, -neg_smul] using
     (lipschitzWith_one_ite_inversion c hR.le).dist_le_mul x y
 
-/-- The point `x + t (x - c)` of the line through `c` and `x` is `(1 + t) (x - c)` from `c`. -/
+/-- The point $`x + t(x - c)` of the line through {lean}`c` and {lean}`x` is $`(1 + t)(x - c)` from
+{lean}`c`. -/
 private theorem add_smul_sub_sub (x c : ℂ) (t : ℝ) : x + t • (x - c) - c = (1 + t) • (x - c) := by
   rw [add_smul, one_smul]
   abel
 
-/-- On the line through the centre and a point `x` of the circle, `x + t (x - c)` lies at distance
-`|1 + t| R` from the centre. -/
+/-- On the line through the centre and a point {lean}`x` of the circle, $`x + t(x - c)` lies at
+distance $`|1 + t| R` from the centre. -/
 private theorem norm_add_smul_sub_sub {x c : ℂ} {R : ℝ} (hx : ‖x - c‖ = R) (t : ℝ) :
     ‖x + t • (x - c) - c‖ = |1 + t| * R := by
   rw [add_smul_sub_sub, norm_smul, Real.norm_eq_abs, hx]
 
-/-- Inside the circle, the derivative of the potential of a disc in the direction `x - c` of a point
-`x` of the circle, along the radius through `x`. -/
+/-- Inside the circle, the derivative of the potential of a disc in the direction $`x - c` of a
+point {lean}`x` of the circle, along the radius through {lean}`x`. -/
 private theorem fderiv_setIntegral_ball_planarNewtonianKernel_sub_add_smul_apply_of_nonpos
     {x c : ℂ} {R : ℝ} (hx : ‖x - c‖ = R) {t : ℝ} (ht₁ : -1 ≤ t) (ht : t ≤ 0) :
     fderiv ℝ (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) (x + t • (x - c)) (x - c) =
@@ -474,8 +489,8 @@ private theorem fderiv_setIntegral_ball_planarNewtonianKernel_sub_add_smul_apply
   simp [hx, -Complex.inner, -Complex.real_smul, -map_sub]
   ring
 
-/-- Outside the circle, the derivative of the potential of a disc in the direction `x - c` of a
-point `x` of the circle, along the radius through `x`. -/
+/-- Outside the circle, the derivative of the potential of a disc in the direction $`x - c` of a
+point {lean}`x` of the circle, along the radius through {lean}`x`. -/
 private theorem fderiv_setIntegral_ball_planarNewtonianKernel_sub_add_smul_apply_of_nonneg
     {x c : ℂ} {R : ℝ} (hR : 0 < R) (hx : ‖x - c‖ = R) {t : ℝ} (ht : 0 ≤ t) :
     fderiv ℝ (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) (x + t • (x - c)) (x - c) =
@@ -488,10 +503,11 @@ private theorem fderiv_setIntegral_ball_planarNewtonianKernel_sub_add_smul_apply
   simp [abs_of_nonneg (by linarith : 0 ≤ 1 + t), hx, -Complex.inner, -Complex.real_smul, -map_sub]
   field_simp
 
-/-- **The Newtonian potential of a disc is not twice differentiable on the circle.** For `R > 0`
-and a point `x` of the circle `‖x - c‖ = R`, the derivative of `v(x) = ∫_{B(c, R)} G(x - y) dy` is
-not differentiable at `x`: along the radius through `x`, the derivative of `∂ᵤv`, `u = x - c`, is
-`-R² / 2` from inside and `R² / 2` from outside. -/
+/-- *The Newtonian potential of a disc is not twice differentiable on the circle.* For $`R > 0` and
+a point {lean}`x` of the circle $`\|x - c\| = R`, the derivative of
+$`v(x) = \int_{B(c, R)} G(x - y) dy` is not differentiable at {lean}`x`: along the radius through
+{lean}`x`, the derivative of $`\partial_u v`, $`u = x - c`, is $`-R^2 / 2` from inside and
+$`R^2 / 2` from outside. -/
 theorem not_differentiableAt_fderiv_setIntegral_ball_planarNewtonianKernel_sub {x c : ℂ} {R : ℝ}
     (hR : 0 < R) (hx : ‖x - c‖ = R) :
     ¬DifferentiableAt ℝ (fderiv ℝ fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) x := by
@@ -537,10 +553,10 @@ theorem not_differentiableAt_fderiv_setIntegral_ball_planarNewtonianKernel_sub {
   have e₂ := (uniqueDiffWithinAt_Ici (0 : ℝ)).eq_deriv _ hφ.hasDerivAt.hasDerivWithinAt hd₂
   nlinarith [sq_pos_of_pos hR]
 
-/-- **The Newtonian potential of a disc is not `C²`.** For `R > 0`, the Newtonian potential
-`v(x) = ∫_{B(c, R)} G(x - y) dy` of the disc is not `C²` at any point of the circle `‖x - c‖ = R`,
-although its gradient is Lipschitz
-(`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`). -/
+/-- *The Newtonian potential of a disc is not $`C^2`.* For $`R > 0`, the Newtonian potential
+$`v(x) = \int_{B(c, R)} G(x - y) dy` of the disc is not $`C^2` at any point of the circle
+$`\|x - c\| = R`, although its gradient is Lipschitz
+({name}`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`). -/
 theorem not_contDiffAt_setIntegral_ball_planarNewtonianKernel_sub {x c : ℂ} {R : ℝ}
     (hR : 0 < R) (hx : ‖x - c‖ = R) :
     ¬ContDiffAt ℝ 2 (fun x ↦ ∫ y in ball c R, planarNewtonianKernel (x - y)) x := fun h ↦

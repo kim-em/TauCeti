@@ -11,62 +11,74 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's theorem for a spherical shell
 
-Let `Gₙ = TauCeti.newtonianKernel n` be the Newtonian kernel of `ℝⁿ` and let `σ` be the surface
-measure `volume.toSphere` on the unit sphere `S`, of total mass `n ωₙ`. Newton's shell theorem
-gives the potential of the uniform measure on the sphere of radius `R ≥ 0`. For `n > 0` it is
+Let $`G_n` = {name}`TauCeti.newtonianKernel` $`n` be the Newtonian kernel of $`\mathbb{R}^n` and let
+$`\sigma` be the surface measure {name}`MeasureTheory.Measure.toSphere` of
+{name}`MeasureTheory.volume` on the unit sphere $`S`, of total mass $`n \omega_n`. Newton's shell
+theorem gives the potential of the uniform measure on the sphere of radius $`R \ge 0`. For $`n > 0`
+it is
 
-`∫_S Gₙ(x - R θ) dσ(θ) = max(‖x‖, R)^(2 - n) / (n - 2)`.
+$`\int_S G_n(x - R \theta) \, d\sigma(\theta) = \max(\|x\|, R)^{2 - n} / (n - 2)`.
 
-Outside the shell the potential is that of the total mass `σ(S)` at the centre, and inside the
-shell it is constant, equal to its value at the centre. For `n = 2` the kernel is `0`, and the
-right side is `1 / 0 = 0` in Lean; for `n = 1` the formula is `-max(|x|, R)`.
+Outside the shell the potential is that of the total mass $`\sigma(S)` at the centre, and inside the
+shell it is constant, equal to its value at the centre. For $`n = 2` the kernel is $`0`, and the
+right side is $`1 / 0 = 0` in Lean; for $`n = 1` the formula is $`-\max(|x|, R)`.
 
 ## The argument
 
-Outside the sphere, `y ↦ Gₙ(x - y)` is harmonic on a neighbourhood of the closed ball of radius
-`s`, and the mean-value property on spheres
-(`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq`) evaluates its sphere integral. Inside the
-sphere, write `x = ρ η` with `ρ = ‖x‖ < s` and `η` a unit vector. For unit vectors `η` and `θ` the
-distances `‖ρ η - s θ‖` and `‖s η - ρ θ‖` agree, as both squares are `ρ² - 2 ρ s ⟪η, θ⟫ + s²`.
-So the sphere integral of radius `s` of `y ↦ Gₙ(x - y)` is the sphere integral of radius `ρ` of
-`y ↦ Gₙ(s η - y)`, which is harmonic on a neighbourhood of the closed ball of radius `ρ`; the
-mean-value property gives `|S| Gₙ(s η)`, which is also the value at the centre.
+Outside the sphere, $`y \mapsto G_n(x - y)` is harmonic on a neighbourhood of the closed ball of
+radius $`s`, and the mean-value property on spheres
+({name}`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq`) evaluates its sphere integral. Inside
+the sphere, write $`x = \rho \eta` with $`\rho = \|x\| < s` and $`\eta` a unit vector. For unit
+vectors $`\eta` and $`\theta` the distances $`\|\rho \eta - s \theta\|` and
+$`\|s \eta - \rho \theta\|` agree, as both squares are
+$`\rho^2 - 2 \rho s \langle \eta, \theta \rangle + s^2`. So the sphere integral of radius $`s` of
+$`y \mapsto G_n(x - y)` is the sphere integral of radius $`\rho` of $`y \mapsto G_n(s \eta - y)`,
+which is harmonic on a neighbourhood of the closed ball of radius $`\rho`; the mean-value property
+gives $`|S| G_n(s \eta)`, which is also the value at the centre.
 
-On the shell, `‖x‖ = s > 0`, take `t > 1` and `n ≥ 3`. The point `t x` is outside the shell, so
-`∫_S Gₙ(t x - s θ) dσ(θ) = σ(S) Gₙ(t x) = t^(2 - n) σ(S) Gₙ(x)`. For `t > 1` the displacement
-`t x - s θ` is not zero and its norm increases with `t`, so `Gₙ(t x - s θ)` increases as `t`
-decreases to `1`. At `t = 1` the displacement is zero for `θ = x / s`, and `Gₙ(t x - s θ)`
-tends to `Gₙ(x - s θ)` for every `θ ≠ x / s`. The point `x / s` is null for `σ`
-(`MeasureTheory.Measure.toSphere_singleton`), and the monotone convergence theorem gives the value
-`σ(S) Gₙ(x)` on the shell. For `n ≤ 2` the kernel is continuous, and the value on the shell is
-the limit of the values at `t x` as `t` decreases to `1`.
+On the shell, $`\|x\| = s > 0`, take $`t > 1` and $`n \ge 3`. The point $`t x` is outside the shell,
+so
+$`\int_S G_n(t x - s \theta) \, d\sigma(\theta) = \sigma(S) G_n(t x) = t^{2 - n} \sigma(S) G_n(x)`.
+For $`t > 1` the displacement $`t x - s \theta` is not zero and its norm increases with $`t`, so
+$`G_n(t x - s \theta)` increases as $`t` decreases to $`1`. At $`t = 1` the displacement is zero for
+$`\theta = x / s`, and $`G_n(t x - s \theta)` tends to $`G_n(x - s \theta)` for every
+$`\theta \ne x / s`. The point $`x / s` is null for $`\sigma`
+({name}`MeasureTheory.Measure.toSphere_singleton`), and the monotone convergence theorem gives the
+value $`\sigma(S) G_n(x)` on the shell. For $`n \le 2` the kernel is continuous, and the value on
+the shell is the limit of the values at $`t x` as $`t` decreases to $`1`.
 
 ## Main declarations
 
-* `TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_lt_norm`,
-  `TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_norm_lt`,
-  `TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_norm_eq`: Newton's theorems for a
+* {forward}`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_lt_norm`,
+  {forward}`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_norm_lt`,
+  {forward}`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_norm_eq`: Newton's theorems for a
   spherical shell, outside, inside and on the shell.
-* `TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_le_norm`: on and outside the shell.
-* `TauCeti.toSphere_real_univ_mul_inv_measureReal_ball_mul`,
-  `TauCeti.toSphere_real_univ_mul_newtonianKernel`: the total surface measure `σ(S) = n ωₙ`
-  cancels the factor `n ωₙ` of the kernel, `σ(S) Gₙ(y) = ‖y‖^(2 - n) / (n - 2)`.
-* `TauCeti.integral_toSphere_newtonianKernel_smul`: the sphere integral
-  `∫_S Gₙ(s θ) dσ(θ) = s^(2 - n) / (n - 2)` about the pole.
-* `TauCeti.integral_newtonianKernel_sub_smul_sphere`: Newton's shell theorem in closed form.
-* `TauCeti.integrable_toSphere_newtonianKernel_sub_smul`: the shell kernel is integrable on the
-  sphere.
+* {forward}`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_le_norm`: on and outside the
+  shell.
+* {forward}`TauCeti.toSphere_real_univ_mul_inv_measureReal_ball_mul`,
+  {forward}`TauCeti.toSphere_real_univ_mul_newtonianKernel`: the total surface measure
+  $`\sigma(S) = n \omega_n` cancels the factor $`n \omega_n` of the kernel,
+  $`\sigma(S) G_n(y) = \|y\|^{2 - n} / (n - 2)`.
+* {forward}`TauCeti.integral_toSphere_newtonianKernel_smul`: the sphere integral
+  $`\int_S G_n(s \theta) \, d\sigma(\theta) = s^{2 - n} / (n - 2)` about the pole.
+* {forward}`TauCeti.integral_newtonianKernel_sub_smul_sphere`: Newton's shell theorem in closed
+  form.
+* {forward}`TauCeti.integrable_toSphere_newtonianKernel_sub_smul`: the shell kernel is integrable on
+  the sphere.
 
 ## References
 
-* I. Newton, *Philosophiæ Naturalis Principia Mathematica*, Book I, Section XII, Propositions 70
+* I. Newton, _Philosophiæ Naturalis Principia Mathematica_, Book I, Section XII, Propositions 70
   and 71.
-* O. D. Kellogg, *Foundations of Potential Theory*, Springer, 1929, Ch. I, Section 4, pp. 6-8.
-* E. H. Lieb, M. Loss, *Analysis*, 2nd ed., Theorem 9.7 (Newton's theorem).
+* O. D. Kellogg, _Foundations of Potential Theory_, Springer, 1929, Ch. I, Section 4, pp. 6-8.
+* E. H. Lieb, M. Loss, _Analysis_, 2nd ed., Theorem 9.7 (Newton's theorem).
 -/
 
 public section
@@ -81,10 +93,10 @@ section Shell
 
 variable {μ : Measure (EuclideanSpace ℝ (Fin n))} [μ.IsAddHaarMeasure]
 
-/-- **Newton's theorem outside a spherical shell.** For `0 ≤ s < ‖x‖`, the Newtonian potential at
-`x` of the uniform measure on the sphere of radius `s` about the origin, parametrized by the unit
-sphere with the surface measure `μ.toSphere`, is that of its total mass placed at the origin:
-`∫_S Gₙ(x - s θ) dθ = |S| Gₙ(x)`. -/
+/-- *Newton's theorem outside a spherical shell.* For $`0 \le s < \|x\|`, the Newtonian potential at
+{lean}`x` of the uniform measure on the sphere of radius {lean}`s` about the origin, parametrized by
+the unit sphere with the surface measure {lean}`μ.toSphere`, is that of its total mass placed at the
+origin: $`\int_S G_n(x - s \theta) \, d\theta = |S| G_n(x)`. -/
 theorem integral_toSphere_newtonianKernel_sub_smul_of_lt_norm {x : EuclideanSpace ℝ (Fin n)}
     {s : ℝ} (hs : 0 ≤ s) (hsx : s < ‖x‖) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1, newtonianKernel n (x - s • (θ : _))
@@ -96,10 +108,11 @@ theorem integral_toSphere_newtonianKernel_sub_smul_of_lt_norm {x : EuclideanSpac
   simpa [newtonianKernel_sub_comm n _ x, newtonianKernel_eq_of_norm_eq n (norm_neg x)] using
     hu.integral_toSphere_eq (μ := μ) (x₀ := 0) hs
 
-/-- **Newton's theorem inside a spherical shell.** For `‖x‖ < s`, the Newtonian potential at `x`
-of the uniform measure on the sphere of radius `s` about the origin, parametrized by the unit
-sphere with the surface measure `μ.toSphere`, does not depend on `x`: it equals its value at the
-centre, `∫_S Gₙ(x - s θ) dθ = ∫_S Gₙ(s θ) dθ`. -/
+/-- *Newton's theorem inside a spherical shell.* For $`\|x\| < s`, the Newtonian potential at
+{lean}`x` of the uniform measure on the sphere of radius {lean}`s` about the origin, parametrized by
+the unit sphere with the surface measure {lean}`μ.toSphere`, does not depend on {lean}`x`: it equals
+its value at the centre, $`\int_S G_n(x - s \theta) \, d\theta = \int_S G_n(s \theta) \, d\theta`.
+-/
 theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_lt {x : EuclideanSpace ℝ (Fin n)}
     {s : ℝ} (hxs : ‖x‖ < s) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1, newtonianKernel n (x - s • (θ : _))
@@ -139,8 +152,8 @@ theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_lt {x : EuclideanSpac
       rw [zero_sub, norm_neg, norm_smul, norm_smul, hη, norm_eq_of_mem_sphere θ]
   simp_rw [hswap, hconst, hu.integral_toSphere_eq (μ := μ) (norm_nonneg x), integral_const]
 
-/-- For `‖x‖ = s > 0` and `s < ‖t • x‖`, the point `t x` lies outside the shell of radius `s`, and
-the potential of the shell there is `t^(2 - n) σ(S) Gₙ(x)`. -/
+/-- For $`\|x\| = s > 0` and $`s < \|t \cdot x\|`, the point $`t x` lies outside the shell of radius
+{lean}`s`, and the potential of the shell there is $`t^{2 - n} \sigma(S) G_n(x)`. -/
 private theorem integral_toSphere_newtonianKernel_smul_sub_smul {x : EuclideanSpace ℝ (Fin n)}
     {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (htx : s < ‖t • x‖) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1, newtonianKernel n (t • x - s • (θ : _))
@@ -149,8 +162,9 @@ private theorem integral_toSphere_newtonianKernel_smul_sub_smul {x : EuclideanSp
     Real.norm_of_nonneg ht]
   ring
 
-/-- For `‖x‖ = s > 0` and `t k → 1`, the kernels `θ ↦ Gₙ(t k x - s θ)` converge to
-`θ ↦ Gₙ(x - s θ)` at every unit vector `θ ≠ x / s`, so almost everywhere for `μ.toSphere`. -/
+/-- For $`\|x\| = s > 0` and $`t k \to 1`, the kernels $`\theta \mapsto G_n(t k x - s \theta)`
+converge to $`\theta \mapsto G_n(x - s \theta)` at every unit vector $`\theta \ne x / s`, so almost
+everywhere for {lean}`μ.toSphere`. -/
 private theorem ae_tendsto_newtonianKernel_smul_sub_smul (hn : 2 ≤ n)
     {x : EuclideanSpace ℝ (Fin n)} {s : ℝ} (hs : 0 < s) (hxs : ‖x‖ = s) {t : ℕ → ℝ}
     (htlim : Tendsto t atTop (𝓝 1)) :
@@ -166,8 +180,8 @@ private theorem ae_tendsto_newtonianKernel_smul_sub_smul (hn : 2 ≤ n)
   refine (contDiffAt_newtonianKernel n hx0).continuousAt.tendsto.comp ?_
   simpa using (htlim.smul_const x).sub_const (s • (θ : EuclideanSpace ℝ (Fin n)))
 
-/-- Newton's theorem on a spherical shell of radius `s > 0` for `n ≥ 3`, by monotone convergence
-from the points `t x`, `t > 1`, outside the shell. -/
+/-- Newton's theorem on a spherical shell of radius $`s > 0` for $`n \ge 3`, by monotone convergence
+from the points $`t x`, $`t > 1`, outside the shell. -/
 private theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_eq_of_three_le (hn : 3 ≤ n)
     {x : EuclideanSpace ℝ (Fin n)} {s : ℝ} (hs : 0 < s) (hxs : ‖x‖ = s) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1, newtonianKernel n (x - s • (θ : _))
@@ -211,9 +225,9 @@ private theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_eq_of_three_l
     tendsto_nhds_unique (hlim.congr hval) hlim',
     ENNReal.toReal_ofReal (mul_nonneg measureReal_nonneg (newtonianKernel_nonneg n hn x))]
 
-/-- Newton's theorem on a spherical shell of radius `s > 0` for `n ≤ 2`: the kernel is
-continuous, so the potential of the shell is continuous in `t` along the ray `t ↦ t x`, and its
-values `t^(2 - n) σ(S) Gₙ(x)` for `t > 1` tend to `σ(S) Gₙ(x)`. -/
+/-- Newton's theorem on a spherical shell of radius $`s > 0` for $`n \le 2`: the kernel is
+continuous, so the potential of the shell is continuous in $`t` along the ray $`t \mapsto t x`, and
+its values $`t^{2 - n} \sigma(S) G_n(x)` for $`t > 1` tend to $`\sigma(S) G_n(x)`. -/
 private theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_eq_of_le_two (hn : n ≤ 2)
     {x : EuclideanSpace ℝ (Fin n)} {s : ℝ} (hs : 0 < s) (hxs : ‖x‖ = s) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1, newtonianKernel n (x - s • (θ : _))
@@ -241,10 +255,10 @@ private theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_eq_of_le_two 
       nhdsWithin_le_nhds).mul_const (μ.toSphere.real univ * newtonianKernel n x)
   simpa using tendsto_nhds_unique ((hF.tendsto 1).mono_left nhdsWithin_le_nhds) (hlim.congr' heq)
 
-/-- **Newton's theorem on a spherical shell.** For a point `x` on the sphere of radius `s = ‖x‖`,
-the Newtonian potential at `x` of the uniform measure on that sphere, parametrized by the unit
-sphere with the surface measure `μ.toSphere`, is that of its total mass placed at the origin:
-`∫_S Gₙ(x - s θ) dθ = |S| Gₙ(x)`. -/
+/-- *Newton's theorem on a spherical shell.* For a point {lean}`x` on the sphere of radius
+$`s = \|x\|`, the Newtonian potential at {lean}`x` of the uniform measure on that sphere,
+parametrized by the unit sphere with the surface measure {lean}`μ.toSphere`, is that of its total
+mass placed at the origin: $`\int_S G_n(x - s \theta) \, d\theta = |S| G_n(x)`. -/
 theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_eq {x : EuclideanSpace ℝ (Fin n)}
     {s : ℝ} (hxs : ‖x‖ = s) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1, newtonianKernel n (x - s • (θ : _))
@@ -258,10 +272,10 @@ theorem integral_toSphere_newtonianKernel_sub_smul_of_norm_eq {x : EuclideanSpac
   · exact integral_toSphere_newtonianKernel_sub_smul_of_norm_eq_of_le_two hn hs hxs
   · exact integral_toSphere_newtonianKernel_sub_smul_of_norm_eq_of_three_le hn hs hxs
 
-/-- **Newton's theorem on and outside a spherical shell.** For `0 ≤ s ≤ ‖x‖`, the Newtonian
-potential at `x` of the uniform measure on the sphere of radius `s` about the origin,
-parametrized by the unit sphere with the surface measure `μ.toSphere`, is that of its total mass
-placed at the origin: `∫_S Gₙ(x - s θ) dθ = |S| Gₙ(x)`. -/
+/-- *Newton's theorem on and outside a spherical shell.* For $`0 \le s \le \|x\|`, the Newtonian
+potential at {lean}`x` of the uniform measure on the sphere of radius {lean}`s` about the origin,
+parametrized by the unit sphere with the surface measure {lean}`μ.toSphere`, is that of its total
+mass placed at the origin: $`\int_S G_n(x - s \theta) \, d\theta = |S| G_n(x)`. -/
 theorem integral_toSphere_newtonianKernel_sub_smul_of_le_norm {x : EuclideanSpace ℝ (Fin n)}
     {s : ℝ} (hs : 0 ≤ s) (hsx : s ≤ ‖x‖) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1, newtonianKernel n (x - s • (θ : _))
@@ -272,8 +286,9 @@ theorem integral_toSphere_newtonianKernel_sub_smul_of_le_norm {x : EuclideanSpac
 
 end Shell
 
-/-- The total surface measure `σ(S) = n ωₙ` of the unit sphere cancels the factor `n ωₙ` of the
-normalizing coefficient of the Newtonian kernel: `σ(S) ((n (n - 2) ωₙ)⁻¹ a) = a / (n - 2)`. -/
+/-- The total surface measure $`\sigma(S) = n \omega_n` of the unit sphere cancels the factor
+$`n \omega_n` of the normalizing coefficient of the Newtonian kernel:
+$`\sigma(S) ((n (n - 2) \omega_n)^{-1} a) = a / (n - 2)`. -/
 theorem toSphere_real_univ_mul_inv_measureReal_ball_mul (hn : n ≠ 0) (a : ℝ) :
     (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere.real univ *
         (((n : ℝ) * ((n : ℝ) - 2) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ * a) =
@@ -286,8 +301,8 @@ theorem toSphere_real_univ_mul_inv_measureReal_ball_mul (hn : n ≠ 0) (a : ℝ)
   field_simp
 
 /-- The surface measure of the unit sphere times the Newtonian kernel:
-`σ(S) Gₙ(y) = ‖y‖^(2 - n) / (n - 2)`, the normalization `σ(S) = n ωₙ` cancelling the factor
-`n ωₙ` of the kernel. -/
+$`\sigma(S) G_n(y) = \|y\|^{2 - n} / (n - 2)`, the normalization $`\sigma(S) = n \omega_n`
+cancelling the factor $`n \omega_n` of the kernel. -/
 theorem toSphere_real_univ_mul_newtonianKernel (y : EuclideanSpace ℝ (Fin n)) :
     (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere.real univ * newtonianKernel n y =
       ‖y‖ ^ (2 - (n : ℝ)) / ((n : ℝ) - 2) := by
@@ -295,9 +310,10 @@ theorem toSphere_real_univ_mul_newtonianKernel (y : EuclideanSpace ℝ (Fin n)) 
   · simp [Subsingleton.elim y 0]
   rw [newtonianKernel_def, toSphere_real_univ_mul_inv_measureReal_ball_mul hn]
 
-/-- The integral of the Newtonian kernel over the sphere of radius `s ≥ 0` about its pole, with
-the surface measure of the unit sphere: `∫_S Gₙ(s θ) dσ(θ) = s^(2 - n) / (n - 2)`, the
-constant value of the potential of the shell inside it. -/
+/-- The integral of the Newtonian kernel over the sphere of radius $`s \ge 0` about its pole, with
+the surface measure of the unit sphere:
+$`\int_S G_n(s \theta) \, d\sigma(\theta) = s^{2 - n} / (n - 2)`, the constant value of the
+potential of the shell inside it. -/
 theorem integral_toSphere_newtonianKernel_smul (hn : n ≠ 0) {s : ℝ} (hs : 0 ≤ s) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1,
         newtonianKernel n (s • (θ : EuclideanSpace ℝ (Fin n))) ∂volume.toSphere =
@@ -311,10 +327,10 @@ theorem integral_toSphere_newtonianKernel_smul (hn : n ≠ 0) {s : ℝ} (hs : 0 
   simp_rw [hconst, integral_const, smul_eq_mul]
   rw [toSphere_real_univ_mul_newtonianKernel, he]
 
-/-- **Newton's shell theorem.** For `n > 0` and `R ≥ 0`, the integral of `Gₙ(x - R θ)` over the
-unit sphere with its surface measure is `max(‖x‖, R)^(2 - n) / (n - 2)`: outside the shell the
-potential is that of the total mass at the centre, and inside the shell it is constant. For
-`n = 2` both sides are `0`, and for `n = 1` the formula is `-max(|x|, R)`. -/
+/-- *Newton's shell theorem.* For $`n > 0` and $`R \ge 0`, the integral of $`G_n(x - R \theta)` over
+the unit sphere with its surface measure is $`\max(\|x\|, R)^{2 - n} / (n - 2)`: outside the shell
+the potential is that of the total mass at the centre, and inside the shell it is constant. For
+$`n = 2` both sides are $`0`, and for $`n = 1` the formula is $`-\max(|x|, R)`. -/
 theorem integral_newtonianKernel_sub_smul_sphere (hn : 0 < n) (x : EuclideanSpace ℝ (Fin n))
     {R : ℝ} (hR : 0 ≤ R) :
     ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1,
@@ -326,8 +342,8 @@ theorem integral_newtonianKernel_sub_smul_sphere (hn : 0 < n) (x : EuclideanSpac
   rw [integral_toSphere_newtonianKernel_sub_smul_of_norm_lt hxR,
     integral_toSphere_newtonianKernel_smul (by omega) hR, max_eq_right hxR.le]
 
-/-- For `R ≥ 0` the kernel `θ ↦ Gₙ(x - R θ)` of the shell of radius `R` is integrable on the
-unit sphere with its surface measure. -/
+/-- For $`R \ge 0` the kernel $`\theta \mapsto G_n(x - R \theta)` of the shell of radius {lean}`R`
+is integrable on the unit sphere with its surface measure. -/
 theorem integrable_toSphere_newtonianKernel_sub_smul (x : EuclideanSpace ℝ (Fin n))
     {R : ℝ} (hR : 0 ≤ R) :
     Integrable (fun θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1 ↦

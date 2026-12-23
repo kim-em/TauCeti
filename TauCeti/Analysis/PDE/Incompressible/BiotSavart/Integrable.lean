@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Incompressible.BiotSavart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The velocity of an integrable vorticity is large only on a set of finite measure
 
-In an oriented Euclidean plane, let `K x = J x / (2π ‖x‖²)` be the Biot–Savart kernel
-(`Orientation.biotSavartKernel`) and let `ω` be an integrable vorticity, with `A = ∫ |ω|`. Its
-velocity `u = K ⋆ ω` need not be bounded, but it is bounded outside a set of finite measure: for
-every radius `R > 0` and every `c > 0`,
+In an oriented Euclidean plane, let $`K(x) = J(x) / (2\pi \|x\|^2)` be the Biot–Savart kernel
+({name}`Orientation.biotSavartKernel`) and let $`\omega` be an integrable vorticity, with
+$`A = \int |\omega|`. Its velocity $`u = K \star \omega` need not be bounded, but it is bounded
+outside a set of finite measure: for every radius $`R > 0` and every $`c > 0`,
 
-`volume {x | A / (2π R) + c < ‖u x‖} ≤ R A / c`.
+$`\operatorname{volume}\{x \mid A / (2\pi R) + c < \|u(x)\|\} \le R A / c`.
 
-The kernel splits at the radius `R` into a part supported in the ball of radius `R`, whose
-integral is `R`, and a part bounded by `1 / (2π R)`. The second contributes at most `A / (2π R)`
-at every point, and the first gives a function of total integral `R A`, which exceeds `c` only on a
-set of measure at most `R A / c`.
+The kernel splits at the radius $`R` into a part supported in the ball of radius $`R`, whose
+integral is $`R`, and a part bounded by $`1 / (2\pi R)`. The second contributes at most
+$`A / (2\pi R)` at every point, and the first gives a function of total integral $`R A`, which
+exceeds $`c` only on a set of measure at most $`R A / c`.
 
 So the Biot–Savart law needs an integrability hypothesis on the vorticity. Rigid rotation
-`u x = a J x` with `a ≠ 0`, which is `(−a x₂, a x₁)` on `EuclideanSpace ℝ (Fin 2)` with its
-standard orientation, has constant vorticity `2a` and is large outside every ball. It is not the
-velocity `K ⋆ ω` of any integrable vorticity `ω`.
+$`u(x) = a J(x)` with $`a \ne 0`, which is $`(-a x_2, a x_1)` on {lean}`EuclideanSpace ℝ (Fin 2)`
+with its standard orientation, has constant vorticity $`2a` and is large outside every ball. It is
+not the velocity $`K \star \omega` of any integrable vorticity $`\omega`.
 
 ## Main results
 
-* `Orientation.volume_lt_norm_convolution_biotSavartKernel_le`: the bound above.
-* `Orientation.not_convolution_biotSavartKernel_ae_eq_smul_rightAngleRotation`: rigid rotation
-  is not the velocity of an integrable vorticity.
+* {forward}`Orientation.volume_lt_norm_convolution_biotSavartKernel_le`: the bound above.
+* {forward}`Orientation.not_convolution_biotSavartKernel_ae_eq_smul_rightAngleRotation`: rigid
+  rotation is not the velocity of an integrable vorticity.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press (2002), Proposition 2.1.
 -/
 
@@ -52,7 +55,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] [MeasurableSpace E] [BorelSpace E] (o : Orientation ℝ E (Fin 2))
   {ω : E → ℝ}
 
-/-- The Biot–Savart kernel has integral `R` over the ball of radius `R` about the origin. -/
+/-- The Biot–Savart kernel has integral {lean}`R` over the ball of radius {lean}`R` about the
+origin. -/
 private lemma lintegral_ball_enorm_biotSavartKernel {R : ℝ} (hR : 0 ≤ R) :
     ∫⁻ z in ball (0 : E) R, ‖o.biotSavartKernel z‖ₑ = ENNReal.ofReal R := by
   have hK : (fun t : E ↦ ‖o.biotSavartKernel (0 - t)‖) = fun z ↦ ‖o.biotSavartKernel z‖ := by
@@ -65,7 +69,7 @@ private lemma lintegral_ball_enorm_biotSavartKernel {R : ℝ} (hR : 0 ≤ R) :
   rw [← ofReal_integral_norm_eq_lintegral_eNorm hKint]
   simp_rw [norm_norm, hint]
 
-/-- The part of the Biot–Savart kernel inside the ball of radius `R`, as an extended norm. -/
+/-- The part of the Biot–Savart kernel inside the ball of radius {lean}`R`, as an extended norm. -/
 private lemma measurable_indicator_ball_enorm_biotSavartKernel (R : ℝ) :
     Measurable ((ball (0 : E) R).indicator fun z ↦ ‖o.biotSavartKernel z‖ₑ) :=
   (by fun_prop : Measurable fun z ↦ ‖o.biotSavartKernel z‖ₑ).indicator measurableSet_ball
@@ -77,7 +81,8 @@ private lemma aemeasurable_enorm_mul_indicator_ball (hω : Integrable ω) (R : �
   hω.aestronglyMeasurable.eNorm.comp_snd.mul
     ((o.measurable_indicator_ball_enorm_biotSavartKernel R).comp (by fun_prop)).aemeasurable
 
-/-- The near-field contribution of `ω` to the velocity has total integral `R ∫ |ω|`. -/
+/-- The near-field contribution of {lean}`ω` to the velocity has total integral $`R \int |\omega|`.
+-/
 private lemma lintegral_lintegral_enorm_mul_indicator_ball (hω : Integrable ω) {R : ℝ}
     (hR : 0 ≤ R) :
     ∫⁻ x, ∫⁻ t, ‖ω t‖ₑ * (ball (0 : E) R).indicator (fun z ↦ ‖o.biotSavartKernel z‖ₑ) (x - t) =
@@ -88,8 +93,8 @@ private lemma lintegral_lintegral_enorm_mul_indicator_ball (hω : Integrable ω)
   rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top,
     ← ofReal_integral_norm_eq_lintegral_eNorm hω, ← ENNReal.ofReal_mul (by positivity), mul_comm]
 
-/-- The velocity is at most its near-field contribution plus `(2π R)⁻¹ ∫ |ω|`, since the kernel
-is at most `(2π R)⁻¹` outside the ball of radius `R`. -/
+/-- The velocity is at most its near-field contribution plus $`(2\pi R)^{-1} \int |\omega|`, since
+the kernel is at most $`(2\pi R)^{-1}` outside the ball of radius {lean}`R`. -/
 private lemma enorm_convolution_biotSavartKernel_le (hω : Integrable ω) {R : ℝ} (hR : 0 < R)
     (x : E) :
     ‖(ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x‖ₑ ≤
@@ -122,9 +127,10 @@ private lemma enorm_convolution_biotSavartKernel_le (hω : Integrable ω) {R : �
         rw [lintegral_add_left' hmx, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
           ← ofReal_integral_norm_eq_lintegral_eNorm hω, ← ENNReal.ofReal_mul (by positivity)]
 
-/-- **The velocity of an integrable vorticity is bounded outside a set of finite measure.** For an
-integrable vorticity `ω` with `A = ∫ |ω|`, and for all `R > 0` and `c > 0`, the velocity
-`u = K ⋆ ω` satisfies `‖u x‖ ≤ A / (2π R) + c` outside a set of measure at most `R A / c`. -/
+/-- *The velocity of an integrable vorticity is bounded outside a set of finite measure.* For an
+integrable vorticity {lean}`ω` with $`A = \int |\omega|`, and for all $`R > 0` and $`c > 0`, the
+velocity $`u = K \star \omega` satisfies $`\|u x\| \le A / (2\pi R) + c` outside a set of measure at
+most $`R A / c`. -/
 theorem volume_lt_norm_convolution_biotSavartKernel_le (hω : Integrable ω) {R c : ℝ}
     (hR : 0 < R) (hc : 0 < c) :
     volume {x | (2 * π * R)⁻¹ * (∫ y, ‖ω y‖) + c <
@@ -152,10 +158,11 @@ theorem volume_lt_norm_convolution_biotSavartKernel_le (hω : Integrable ω) {R 
     _ = ENNReal.ofReal (R * (∫ y, ‖ω y‖) / c) := by
         rw [o.lintegral_lintegral_enorm_mul_indicator_ball hω hR.le, ENNReal.ofReal_div_of_pos hc]
 
-/-- **Rigid rotation is not the velocity of an integrable vorticity.** For `a ≠ 0`, the rigid
-rotation `x ↦ a J x`, whose vorticity is the constant `2a`, is not almost everywhere equal to the
-velocity `K ⋆ ω` of any integrable vorticity `ω`: the velocity of an integrable vorticity is
-bounded outside a set of finite measure, while `‖a J x‖ = |a| ‖x‖` is large outside every ball. -/
+/-- *Rigid rotation is not the velocity of an integrable vorticity.* For $`a \ne 0`, the rigid
+rotation $`x \mapsto a J x`, whose vorticity is the constant $`2a`, is not almost everywhere equal
+to the velocity $`K \star \omega` of any integrable vorticity {lean}`ω`: the velocity of an
+integrable vorticity is bounded outside a set of finite measure, while $`\|a J x\| = |a| \|x\|` is
+large outside every ball. -/
 theorem not_convolution_biotSavartKernel_ae_eq_smul_rightAngleRotation (hω : Integrable ω)
     {a : ℝ} (ha : a ≠ 0) :
     ¬ (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) =ᵐ[volume] fun x ↦ a • o.rightAngleRotation x := by

@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.PDE.HeatKernel.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 
+set_option doc.verso true
+
 /-!
 # Exact norms of the heat kernel
 
-Raising a Gaussian to a positive power changes its time scale from `t` to `t / r`.
-Its mass then gives the exact `Lʳ` norm
-`(4πt)^(-(d/2)(1 - 1/r)) r^(-d/(2r))`. At `r = ∞`, the essential supremum is
+Raising a Gaussian to a positive power changes its time scale from $`t` to $`t / r`.
+Its mass then gives the exact $`L^r` norm
+$`(4\pi t)^{-(d/2)(1 - 1/r)} r^{-d/(2r)}`. At $`r = \infty`, the essential supremum is
 the value at the origin. These formulas quantify the kernel constants in Young's
 inequality for heat evolution.
 -/
@@ -30,7 +32,7 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- A positive real power of the heat kernel is a multiple of the heat kernel
-at time `t / r`. -/
+at time $`t / r`. -/
 theorem heatKernel_rpow {t r : ℝ} (ht : 0 < t) (hr : 0 < r) (x : E) :
     heatKernel t x ^ r =
       (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2 * (r - 1)) *
@@ -87,7 +89,7 @@ private theorem eLpNorm_heatKernel_eq_mul_gaussian {t : ℝ}
     ring
   rw [hn, eLpNorm_const_smul, ← ofReal_norm, Real.norm_of_nonneg (by positivity)]
 
-/-- The exact finite, positive exponent `Lʳ` norm of the heat kernel. -/
+/-- The exact finite, positive exponent $`L^r` norm of the heat kernel. -/
 @[simp]
 theorem eLpNorm_heatKernel {t : ℝ} (ht : 0 < t) {r : ℝ≥0∞} (hr₀ : r ≠ 0) (hr : r ≠ ∞) :
     eLpNorm (heatKernel t : E → ℝ) r volume =
@@ -109,7 +111,7 @@ theorem eLpNorm_heatKernel {t : ℝ} (ht : 0 < t) {r : ℝ≥0∞} (hr₀ : r �
   congr 2 <;> congr 1 <;> field_simp
   ring
 
-/-- The `L∞` norm of the heat kernel equals its value at the origin. -/
+/-- The $`L^\infty` norm of the heat kernel equals its value at the origin. -/
 @[simp]
 theorem eLpNorm_heatKernel_top {t : ℝ} (ht : 0 < t) :
     eLpNorm (heatKernel t : E → ℝ) ∞ volume =

@@ -8,22 +8,27 @@ module
 public import TauCeti.Analysis.Holder.Zygmund.Little
 public import TauCeti.Analysis.PDE.HeatKernel.Besov
 import TauCeti.Topology.Order.Squeeze
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat flow of the cusp in Hölder–Zygmund spaces
 
-Let `0 < α < 1` and let `u ∈ 𝒞^α = B^α_{∞,∞}` be represented by a bounded continuous function `f`
-with `‖f x‖ = ‖x‖ ^ α` near `0`, such as the cusp truncated at height `1`. Its weighted blocks
-`2^{jα} ‖Δⱼ u‖_∞` do not vanish at high frequency
-(`TauCeti.BesovSpace.not_tendsto_rpow_mul_norm_block_of_eqOn_norm_rpow`), so the heat flow of `u`
-stays a fixed distance away from it at all positive times, and so does every element of the little
-Hölder–Zygmund space `c^α`.
+Let $`0 < \alpha < 1` and let $`u \in \mathcal{C}^{\alpha} = B^{\alpha}_{\infty,\infty}` be
+represented by a bounded continuous function $`f` with $`\|f x\| = \|x\|^{\alpha}` near $`0`, such
+as the cusp truncated at height $`1`. Its weighted blocks $`2^{j\alpha} \|\Delta_j u\|_\infty` do
+not vanish at high frequency
+({name}`TauCeti.BesovSpace.not_tendsto_rpow_mul_norm_block_of_eqOn_norm_rpow`), so the heat flow of
+$`u` stays a fixed distance away from it at all positive times, and so does every element of the
+little Hölder–Zygmund space $`c^{\alpha}`.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.exists_pos_forall_le_norm_heatSemigroup_sub_of_eqOn_norm_rpow`: there is
-  `c > 0` with `‖e^{tΔ} u - u‖_{𝒞^α} ≥ c` for every `t > 0`, and with `‖u - v‖_{𝒞^α} ≥ c` for every
-  `v ∈ 𝒞^α` whose weighted blocks vanish at high frequency, for instance every `v ∈ c^α`.
+* {forward}`TauCeti.BesovSpace.exists_pos_forall_le_norm_heatSemigroup_sub_of_eqOn_norm_rpow`: there
+  is $`c > 0` with $`\|e^{t\Delta} u - u\|_{\mathcal{C}^{\alpha}} \ge c` for every $`t > 0`, and
+  with $`\|u - v\|_{\mathcal{C}^{\alpha}} \ge c` for every $`v \in \mathcal{C}^{\alpha}` whose
+  weighted blocks vanish at high frequency, for instance every $`v \in c^{\alpha}`.
 
 ## References
 
@@ -47,15 +52,18 @@ namespace BesovSpace
 
 variable {φ : ContDiffBump (0 : E)}
 
-/-- **The heat flow of the cusp stays a fixed distance away from it.** Let `0 < α < 1` and let
-`u ∈ 𝒞^α` be represented by a bounded continuous function `f` with `‖f x‖ = ‖x‖ ^ α` near `0`,
-such as the cusp truncated at height `1`. There is `c > 0` such that:
+/-- *The heat flow of the cusp stays a fixed distance away from it.* Let $`0 < \alpha < 1` and let
+$`u \in \mathcal{C}^{\alpha}` be represented by a bounded continuous function {lean}`f` with
+$`\|f x\| = \|x\|^{\alpha}` near $`0`, such as the cusp truncated at height $`1`. There is $`c > 0`
+such that:
 
-* `‖e^{tΔ} u - u‖_{𝒞^α} ≥ c` for every `t > 0`, although `e^{tΔ} u` lies in every `𝒞^{s'}`
-  (`TemperedDistribution.MemBesov.heatSemigroup_of_ne_zero`);
-* `‖u - v‖_{𝒞^α} ≥ c` for every `v ∈ 𝒞^α` whose weighted blocks `2^{jα} ‖Δⱼ v‖_∞` vanish at high
-  frequency, for instance every `v` in the little Hölder–Zygmund space `c^α`
-  (`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_of_mem_littleBesov`). -/
+* $`\|e^{t\Delta} u - u\|_{\mathcal{C}^{\alpha}} \ge c` for every $`t > 0`, although
+  $`e^{t\Delta} u` lies in every $`\mathcal{C}^{s'}`
+  ({name}`TemperedDistribution.MemBesov.heatSemigroup_of_ne_zero`);
+* $`\|u - v\|_{\mathcal{C}^{\alpha}} \ge c` for every $`v \in \mathcal{C}^{\alpha}` whose weighted
+  blocks $`2^{j\alpha} \|\Delta_j v\|_\infty` vanish at high frequency, for instance every $`v` in
+  the little Hölder–Zygmund space $`c^{\alpha}`
+  ({name}`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_of_mem_littleBesov`). -/
 theorem exists_pos_forall_le_norm_heatSemigroup_sub_of_eqOn_norm_rpow [Nontrivial E] {α : ℝ≥0}
     (hα0 : 0 < α) (hα1 : α < 1) {u : BesovSpace F φ α ∞ ∞} {f : E →ᵇ F}
     (hf : (BoundedContinuousFunction.toLpTop volume ℂ f : 𝓢'(E, F)) = u.toDistr) {r : ℝ}

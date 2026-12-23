@@ -19,46 +19,52 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 import TauCeti.MeasureTheory.Function.Lp.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curl-free fields annihilate solenoidal fields
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E`, and let
-`p` and `q` be finite conjugate exponents. Every solenoidal field `u ∈ Lᵖ_σ` pairs to zero with
-every curl-free field `w ∈ Lᵠ`: `∫ ⟪u, w⟫ = 0`
-(`TauCeti.integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp`). For test gradients `w`
-this is the definition of `Lᵖ_σ`. The theorem covers every weak gradient in `Lᵠ`
-(`TauCeti.HasWeakFDerivOn.mem_curlFreeLp`), even when its potential does not lie in any Lebesgue
-space. It is the orthogonality behind the Helmholtz–Weyl decomposition, and, by duality, behind
-the density of solenoidal test fields in `Lᵖ_σ`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E`, and
+let $`p` and $`q` be finite conjugate exponents. Every solenoidal field $`u \in L^p_{\sigma}` pairs
+to zero with every curl-free field $`w \in L^q`: $`\int \langle u, w \rangle = 0`
+({forward}`TauCeti.integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp`). For test
+gradients $`w` this is the definition of $`L^p_{\sigma}`. The theorem covers every weak gradient in
+$`L^q` ({name}`TauCeti.HasWeakFDerivOn.mem_curlFreeLp`), even when its potential does not lie in any
+Lebesgue space. It is the orthogonality behind the Helmholtz–Weyl decomposition, and, by duality,
+behind the density of solenoidal test fields in $`L^p_{\sigma}`.
 
 ## The argument
 
-The proof needs no potential of `w`. The pairing `G y = ∫ ⟪u, w(· - y)⟫` of `u` with the
-translates of `w` is a continuous function of `y`.
+The proof needs no potential of $`w`. The pairing $`G(y) = \int \langle u, w(\cdot - y) \rangle` of
+$`u` with the translates of $`w` is a continuous function of $`y`.
 
-*`G` is constant.* Let `ρ` be a smooth compactly supported function and `W = ρ ⋆ w`. Since `w` is
-curl free, `DW` is symmetric at every point (`TauCeti.inner_fderiv_convolution_comm`), so
-`∂_h ρ ⋆ w = ∂_h W = ∇⟪h, W⟫`. Both `⟪h, W⟫` and its gradient lie in `Lᵠ`, so this gradient pairs
-to zero with the solenoidal field `u`. So `∫ (∂_h ρ) G = ∫ ⟪u, ∂_h ρ ⋆ w⟫ = 0` for every `ρ` and
-`h`: the weak derivative of `G` vanishes.
+_$`G` is constant._ Let $`\rho` be a smooth compactly supported function and $`W = \rho \star w`.
+Since $`w` is curl free, $`DW` is symmetric at every point
+({forward}`TauCeti.inner_fderiv_convolution_comm`), so
+$`\partial_h \rho \star w = \partial_h W = \nabla \langle h, W \rangle`. Both
+$`\langle h, W \rangle` and its gradient lie in $`L^q`, so this gradient pairs to zero with the
+solenoidal field $`u`. So
+$`\int (\partial_h \rho) G = \int \langle u, \partial_h \rho \star w \rangle = 0` for every $`\rho`
+and $`h`: the weak derivative of $`G` vanishes.
 
-*`G` vanishes at infinity*, since it is the convolution of `u ∈ Lᵖ` with the reflection of
-`w ∈ Lᵠ` (`MeasureTheory.MemLp.tendsto_convolution_cobounded`). Hence `G = 0`, and `G 0` is the
-pairing of `u` with `w`.
+_$`G` vanishes at infinity_, since it is the convolution of $`u \in L^p` with the reflection of
+$`w \in L^q` ({name}`MeasureTheory.MemLp.tendsto_convolution_cobounded`). Hence $`G = 0`, and
+$`G(0)` is the pairing of $`u` with $`w`.
 
 ## Main declarations
 
-* `TauCeti.inner_fderiv_convolution_comm`: the derivative of a mollified curl-free field is
+* {forward}`TauCeti.inner_fderiv_convolution_comm`: the derivative of a mollified curl-free field is
   symmetric.
-* `TauCeti.integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp`: curl-free fields in
-  `Lᵠ` annihilate the solenoidal fields in `Lᵖ`.
-* `TauCeti.IsSolenoidalOn.integral_inner_eq_zero_of_hasWeakFDerivOn`: in particular, weak
-  gradients in `Lᵠ` annihilate solenoidal fields in `Lᵖ`.
+* {forward}`TauCeti.integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp`: curl-free fields
+  in $`L^q` annihilate the solenoidal fields in $`L^p`.
+* {forward}`TauCeti.IsSolenoidalOn.integral_inner_eq_zero_of_hasWeakFDerivOn`: in particular, weak
+  gradients in $`L^q` annihilate solenoidal fields in $`L^p`.
 
 ## References
 
-* G. P. Galdi, *An Introduction to the Mathematical Theory of the Navier–Stokes Equations*,
+* G. P. Galdi, _An Introduction to the Mathematical Theory of the Navier–Stokes Equations_,
   2nd ed., Springer, 2011, Section III.1.
 -/
 
@@ -73,9 +79,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Mollified curl-free fields are classically curl free.** If `ρ` is smooth with compact support
-and `w ∈ Lᵠ`, `1 ≤ q ≤ ∞`, is curl free, then the derivative of `ρ ⋆ w` is symmetric at every
-point. -/
+/-- *Mollified curl-free fields are classically curl free.* If {lean}`ρ` is smooth with compact
+support and $`w \in L^q`, $`1 \le q \le \infty`, is curl free, then the derivative of {lean}`ρ ⋆ w`
+is symmetric at every point. -/
 theorem inner_fderiv_convolution_comm {ρ : E → ℝ} (hρc : HasCompactSupport ρ)
     (hρ : ContDiff ℝ ∞ ρ) {w : Lp E q μ} (hw : w ∈ curlFreeLp E q μ) (x a b : E) :
     ⟪fderiv ℝ (ρ ⋆[lsmul ℝ ℝ, μ] (w : E → E)) x a, b⟫ =
@@ -95,8 +101,8 @@ theorem inner_fderiv_convolution_comm {ρ : E → ℝ} (hρc : HasCompactSupport
     simp only [hψ, real_inner_smul_right, neg_mul, neg_neg]
   rw [key, key, mem_curlFreeLp_iff.1 hw ψ b a]
 
-/-- The field `∂_h ρ ⋆ w` is the gradient of `⟪h, ρ ⋆ w⟫`, so it pairs to zero with a solenoidal
-field. -/
+/-- The field $`\partial_h \rho \star w` is the gradient of $`\langle h, \rho \star w \rangle`, so
+it pairs to zero with a solenoidal field. -/
 private theorem integral_inner_fderiv_convolution_eq_zero [p.HolderConjugate q]
     {ρ : E → ℝ} (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ ∞ ρ) {u : Lp E p μ}
     (hu : u ∈ solenoidalLp E p μ) {w : Lp E q μ} (hw : w ∈ curlFreeLp E q μ) (h : E) :
@@ -134,9 +140,10 @@ private theorem integral_inner_fderiv_convolution_eq_zero [p.HolderConjugate q]
     (fun K _ ↦ (Lp.memLp u).restrict K) (fun K _ ↦ .zero) hint (by simp) hint'
   simpa only [hψd, hdW, Pi.zero_apply, mul_zero, integral_zero, neg_zero] using key
 
-/-- **Curl-free fields annihilate solenoidal fields.** For finite conjugate exponents `p` and `q`,
-a solenoidal field `u ∈ Lᵖ` and a curl-free field `w ∈ Lᵠ` satisfy `∫ ⟪u, w⟫ = 0`. In particular
-this holds when `w` is a weak gradient in `Lᵠ`. -/
+/-- *Curl-free fields annihilate solenoidal fields.* For finite conjugate exponents {lean}`p` and
+{lean}`q`, a solenoidal field $`u \in L^p` and a curl-free field $`w \in L^q` satisfy
+$`\int \langle u, w \rangle = 0`. In particular this holds when {lean}`w` is a weak gradient in
+$`L^q`. -/
 theorem integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp [p.HolderConjugate q]
     (hp : p ≠ ⊤) (hq : q ≠ ⊤) {u : Lp E p μ} (hu : u ∈ solenoidalLp E p μ) {w : Lp E q μ}
     (hw : w ∈ curlFreeLp E q μ) : ∫ x, ⟪u x, w x⟫ ∂μ = 0 := by
@@ -183,9 +190,10 @@ theorem integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp [p.HolderCo
   have h0 : G 0 = 0 := tendsto_nhds_unique (tendsto_const_nhds.congr fun y ↦ (hconst y).symm) hlim
   simpa [G, MemLp.innerLpCLM_apply] using h0
 
-/-- **Weak gradients annihilate solenoidal fields.** For finite conjugate exponents `p` and `q`,
-if `u ∈ Lᵖ` is solenoidal and a locally integrable `φ` has weak gradient `w ∈ Lᵠ`, then
-`∫ ⟪u, w⟫ = 0`. The potential `φ` need not lie in any Lebesgue space. -/
+/-- *Weak gradients annihilate solenoidal fields.* For finite conjugate exponents {lean}`p` and
+{lean}`q`, if $`u \in L^p` is solenoidal and a locally integrable {lean}`φ` has weak gradient
+$`w \in L^q`, then $`\int \langle u, w \rangle = 0`. The potential {lean}`φ` need not lie in any
+Lebesgue space. -/
 theorem IsSolenoidalOn.integral_inner_eq_zero_of_hasWeakFDerivOn [p.HolderConjugate q]
     (hp : p ≠ ⊤) (hq : q ≠ ⊤) {u : E → E} (hu : IsSolenoidalOn μ ⊤ u) (hup : MemLp u p μ)
     {φ : E → ℝ} {w : E → E} (hφ : HasWeakFDerivOn μ ⊤ φ fun x ↦ innerSL ℝ (w x))

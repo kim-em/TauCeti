@@ -20,34 +20,41 @@ import TauCeti.MeasureTheory.Integral.SetIntegralBound
 import TauCeti.MeasureTheory.Integral.WeakContinuity
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Algebra.Support.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly continuous representatives of Yudovich solutions
 
-A Yudovich solution `ω` on `[a, b)` (`Orientation.IsYudovichSolution`) is determined only at
-almost every time. Testing its weak form with `χ(t) ζ(x)` shows the following: at almost every
-time, `t ↦ ∫ ω t ζ` agrees with the continuous function
-`∫ ω₀ ζ + ∫_a^t ∫ ω s ⟨u s, ∇ζ⟩ ds`, where `u s = ω s ⋆ K`. Smooth compactly supported functions
-are dense in `L²`. Hence `ω` agrees at almost every time with a family `ω'` of `L²` functions
-that is weakly continuous on `[a, b]` and starts at `ω₀` in the sense of distributions.
+A Yudovich solution $`\omega` on $`[a, b)` ({name}`Orientation.IsYudovichSolution`) is determined
+only at almost every time. Testing its weak form with $`\chi(t) \zeta(x)` shows the following: at
+almost every time, $`t \mapsto \int \omega(t)\, \zeta` agrees with the continuous function
+$`\int \omega_0 \zeta + \int_a^t \int \omega(s) \langle u(s), \nabla\zeta \rangle \, ds`, where
+$`u(s) = \omega(s) \star K`. Smooth compactly supported functions are dense in $`L^2`. Hence
+$`\omega` agrees at almost every time with a family $`\omega'` of $`L^2` functions that is weakly
+continuous on $`[a, b]` and starts at $`\omega_0` in the sense of distributions.
 
-Bounds that hold at almost every time pass to every time by duality. So `ω' t` is bounded in
-`L¹ ∩ L^∞` for all `t ∈ [a, b]`, and its velocity `ω' t ⋆ K` is continuous in time at every
-point (`Orientation.continuousOn_convolution_biotSavartKernel_of_continuousOn_integral_mul`).
-These are the hypotheses of the flow theorem in `BiotSavart/Flow.lean` and of the Lagrangian
-uniqueness theorem in `BiotSavart/Lagrangian.lean`.
+Bounds that hold at almost every time pass to every time by duality. So $`\omega' t` is bounded in
+$`L^1 \cap L^{\infty}` for all $`t \in [a, b]`, and its velocity $`\omega'(t) \star K` is continuous
+in time at every point
+({name}`Orientation.continuousOn_convolution_biotSavartKernel_of_continuousOn_integral_mul`). These
+are the hypotheses of the flow theorem in
+{module}`TauCeti.Analysis.PDE.Incompressible.BiotSavart.Flow` and of the Lagrangian uniqueness
+theorem in {module -checked}`TauCeti.Analysis.PDE.Incompressible.BiotSavart.Lagrangian`.
 
 ## Main declarations
 
-* `Orientation.IsYudovichSolution.ae_integral_mul_eq`: the time identity against `ζ`.
-* `Orientation.IsYudovichSolution.exists_weaklyContinuous`: the weakly continuous representative.
-* `Orientation.IsYudovichSolution.exists_bounds_of_ae_eq`: its bounds at every time.
-* `Orientation.IsYudovichSolution.integral_integral_mul_fderiv_add_integral_mul_eq_zero_of_ae_eq`:
+* {forward}`Orientation.IsYudovichSolution.ae_integral_mul_eq`: the time identity against $`\zeta`.
+* {forward}`Orientation.IsYudovichSolution.exists_weaklyContinuous`: the weakly continuous
+  representative.
+* {forward}`Orientation.IsYudovichSolution.exists_bounds_of_ae_eq`: its bounds at every time.
+* {forward}`Orientation.IsYudovichSolution.integral_integral_mul_fderiv_add_integral_mul_eq_zero_of_ae_eq`:
   the representative satisfies the weak form.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8.
 -/
 
@@ -107,8 +114,9 @@ lemma aestronglyMeasurable_velocity (h : o.IsYudovichSolution ω₀ ω a b) :
 
 /-! ### The time identity against test functions of space -/
 
-/-- The time integrand `t ↦ ∫ ω t ⟨u t, ∇ζ⟩`, `u t = ω t ⋆ K`, is integrable on `(a, b)` for
-every compactly supported `C¹` function `ζ`. -/
+/-- The time integrand $`t \mapsto \int \omega(t) \langle u(t), \nabla\zeta \rangle`,
+$`u(t) = \omega(t) \star K`, is integrable on $`(a, b)` for every compactly supported $`C^1`
+function {lean}`ζ`. -/
 lemma integrableOn_integral_mul_fderiv (h : o.IsYudovichSolution ω₀ ω a b) {ζ : E → ℝ}
     (hζ : ContDiff ℝ 1 ζ) (hζc : HasCompactSupport ζ) :
     IntegrableOn (fun t ↦ ∫ x, ω t x * fderiv ℝ ζ x
@@ -124,9 +132,11 @@ lemma integrableOn_integral_mul_fderiv (h : o.IsYudovichSolution ω₀ ω a b) {
     _ (hb.mono fun t ht ↦
       o.norm_integral_mul_fderiv_convolution_biotSavartKernel_le hM0 ht.1 ht.2.1 ht.2.2 hDζ)
 
-/-- **The time identity.** For a Yudovich solution and a smooth compactly supported `ζ`, at almost
-every time `t ∈ (a, b)`,
-`∫ ω t ζ = ∫ ω₀ ζ + ∫_a^t ∫ ω s ⟨u s, ∇ζ⟩ ds`, `u s = ω s ⋆ K`. -/
+/-- *The time identity.* For a Yudovich solution and a smooth compactly supported {lean}`ζ`, at
+almost every time $`t \in (a, b)`,
+$`\int \omega(t)\, \zeta = \int \omega_0 \zeta + \int_a^t \int \omega(s) \langle u(s), \nabla\zeta \rangle \, ds`,
+$`u(s) = \omega(s) \star K`.
+-/
 theorem ae_integral_mul_eq (h : o.IsYudovichSolution ω₀ ω a b)
     {ζ : E → ℝ} (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ) (hζc : HasCompactSupport ζ) :
     ∀ᵐ t ∂volume.restrict (Ioo a b), ∫ x, ω t x * ζ x = (∫ x, ω₀ x * ζ x) +
@@ -172,9 +182,9 @@ theorem ae_integral_mul_eq (h : o.IsYudovichSolution ω₀ ω a b)
 
 /-! ### A weakly continuous representative -/
 
-/-- **A weakly continuous representative.** A Yudovich solution on `[a, b)` agrees at almost every
-time with a family `ω'` of `L²` functions that is weakly continuous in `L²` on `[a, b]` and starts
-at `ω₀` in the sense of distributions. -/
+/-- *A weakly continuous representative.* A Yudovich solution on $`[a, b)` agrees at almost every
+time with a family $`\omega'` of $`L^2` functions that is weakly continuous in $`L^2` on $`[a, b]`
+and starts at {lean}`ω₀` in the sense of distributions. -/
 theorem exists_weaklyContinuous (h : o.IsYudovichSolution ω₀ ω a b) (hab : a < b) :
     ∃ ω' : ℝ → E → ℝ, (∀ t, MemLp (ω' t) 2) ∧
       (∀ᵐ t ∂volume.restrict (Ioo a b), ω' t =ᵐ[volume] ω t) ∧
@@ -225,8 +235,8 @@ theorem exists_weaklyContinuous (h : o.IsYudovichSolution ω₀ ω a b) (hab : a
       (hwc (hmζ.toLp ζ)) (hF ζ hζ hζc).1 (left_mem_Icc.2 hab.le)
     simpa [F, L2.inner_eq_integral_mul hmζ.coeFn_toLp] using heq
 
-/-- **Bounds for the representative.** The weakly continuous representative of a Yudovich solution
-is bounded in `L¹ ∩ L^∞` at every time of `[a, b]`. -/
+/-- *Bounds for the representative.* The weakly continuous representative of a Yudovich solution
+is bounded in $`L^1 \cap L^{\infty}` at every time of $`[a, b]`. -/
 theorem exists_bounds_of_ae_eq (h : o.IsYudovichSolution ω₀ ω a b) (hab : a < b)
     {ω' : ℝ → E → ℝ} (hm : ∀ t, MemLp (ω' t) 2)
     (hω' : ∀ᵐ t ∂volume.restrict (Ioo a b), ω' t =ᵐ[volume] ω t)
@@ -285,7 +295,7 @@ theorem exists_bounds_of_ae_eq (h : o.IsYudovichSolution ω₀ ω a b) (hab : a 
     integral_norm_le_of_setIntegral_norm_le hsm hfs hL, ae_norm_le_of_abs_setIntegral_le hfs hset⟩
 
 /-- The weak form of a Yudovich solution passes to a family equal to it at almost every time that
-starts at `ω₀` in the sense of distributions. -/
+starts at {lean}`ω₀` in the sense of distributions. -/
 theorem integral_integral_mul_fderiv_add_integral_mul_eq_zero_of_ae_eq
     (h : o.IsYudovichSolution ω₀ ω a b) {ω' : ℝ → E → ℝ}
     (hω' : ∀ᵐ t ∂volume.restrict (Ioo a b), ω' t =ᵐ[volume] ω t)

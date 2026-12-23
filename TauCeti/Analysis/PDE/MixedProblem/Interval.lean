@@ -9,40 +9,45 @@ public import TauCeti.Analysis.Sobolev.W1p.Interval.OneEndpoint
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.Analysis.Sobolev.W1p.Interval.Energy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mixed problem for `-u''` on an interval
+# The mixed problem for $`-u''` on an interval
 
-On a bounded interval `(a, b)` of the real line, the energy form of `-u''` is `∫_a^b u' v'`, and
-the boundary of `(a, b)` is the two endpoints, on which surface measure is counting measure. For
-`f ∈ L¹(a, b)` and a boundary datum `h₁ ∈ ℝ`, the weak form of the **mixed problem**, with the
-Dirichlet condition `u(a) = 0` on the boundary part `Γ = {a}` and the Neumann condition
-`u'(b) = h₁` on the rest of the boundary, asks for `u ∈ H¹_Γ(a, b)` with
+On a bounded interval $`(a, b)` of the real line, the energy form of $`-u''` is $`\int_a^b u' v'`,
+and the boundary of $`(a, b)` is the two endpoints, on which surface measure is counting measure.
+For $`f \in L^1(a, b)` and a boundary datum $`h_1 \in \mathbb{R}`, the weak form of the *mixed
+problem*, with the Dirichlet condition $`u(a) = 0` on the boundary part $`\Gamma = \{a\}` and the
+Neumann condition $`u'(b) = h_1` on the rest of the boundary, asks for $`u \in H^1_{\Gamma}(a, b)`
+with
 
-`∫_a^b u' v' = ∫_a^b f v + h₁ v(b)` for every `v ∈ H¹_Γ(a, b)`,
+$`\int_a^b u' v' = \int_a^b f v + h_1 v(b)` for every $`v \in H^1_{\Gamma}(a, b)`,
 
-where `H¹_Γ(a, b)` is the space `TauCeti.w1pVanishingOnSubmodule` of Sobolev functions vanishing on
-`Γ` and `v(b)` is the endpoint value of the continuous representative
-(`TauCeti.W1p.intervalTraceL`). The problem has exactly one weak solution,
-`∫_a^x (h₁ + ∫_s^b f) ds`
-(`TauCeti.PDE.mem_w1pVanishingOnSubmodule_and_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`
-and `TauCeti.PDE.existsUnique_mem_w1pVanishingOnSubmodule_and_forall_setIntegral_eq_Ioo`).
+where $`H^1_{\Gamma}(a, b)` is the space {name}`TauCeti.w1pVanishingOnSubmodule` of Sobolev
+functions vanishing on $`\Gamma` and $`v(b)` is the endpoint value of the continuous representative
+({name}`TauCeti.W1p.intervalTraceL`). The problem has exactly one weak solution,
+$`\int_a^x \left(h_1 + \int_s^b f\right) ds`
+({forward}`TauCeti.PDE.mem_w1pVanishingOnSubmodule_and_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`
+and {forward}`TauCeti.PDE.existsUnique_mem_w1pVanishingOnSubmodule_and_forall_setIntegral_eq_Ioo`).
 
-The flux `u' = h₁ + ∫_x^b f` of the explicit solution is `c - ∫_a^x f` for a constant `c`, and
-integration by parts against it gives `∫_a^b u' v' = u'(b) v(b) - u'(a) v(a) + ∫_a^b f v`
-(`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gradient_eq`),
-where `v(a) = 0` on `H¹_Γ(a, b)`. Uniqueness comes from testing the equation of the difference `w`
-of two solutions with `w` itself: `∫_a^b w'² = 0`, so `w` is constant, and `w(a) = 0`.
+The flux $`u' = h_1 + \int_x^b f` of the explicit solution is $`c - \int_a^x f` for a constant $`c`,
+and integration by parts against it gives $`\int_a^b u' v' = u'(b) v(b) - u'(a) v(a) + \int_a^b f v`
+({name}`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gradient_eq`),
+where $`v(a) = 0` on $`H^1_{\Gamma}(a, b)`. Uniqueness comes from testing the equation of the
+difference $`w` of two solutions with $`w` itself: $`\int_a^b w'^2 = 0`, so $`w` is constant, and
+$`w(a) = 0`.
 
-On `(0, 1)` with `f = 1` and `h₁ = 0` this gives the standard example: the mixed problem
-`-u'' = 1`, `u(0) = 0`, `u'(1) = 0` has the unique weak solution `x - x²/2`
-(`TauCeti.PDE.mem_w1pVanishingOnSubmodule_and_forall_setIntegral_eq_iff_Ioo_zero_one`).
+On $`(0, 1)` with $`f = 1` and $`h_1 = 0` this gives the standard example: the mixed problem
+$`-u'' = 1`, $`u(0) = 0`, $`u'(1) = 0` has the unique weak solution $`x - x^2/2`
+({forward}`TauCeti.PDE.mem_w1pVanishingOnSubmodule_and_forall_setIntegral_eq_iff_Ioo_zero_one`).
 
-The Neumann problem on an interval is in `TauCeti/Analysis/PDE/Neumann/Interval.lean`.
+The Neumann problem on an interval is in {module -checked}`TauCeti.Analysis.PDE.Neumann.Interval`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.4,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.4,
   Example 5 (a mixed condition in one dimension).
 -/
 
@@ -56,8 +61,10 @@ namespace TauCeti.PDE
 
 variable {a b : ℝ}
 
-/-- The flux of the mixed problem, `h₁ + ∫_x^b f`, is `(h₁ + ∫_a^b f) - ∫_a^x f` on `[a, b]`, so
-the explicit solution `∫_a^x (h₁ + ∫_s^b f) ds` is a primitive of a flux of this form. -/
+/-- The flux of the mixed problem, $`h_1 + \int_x^b f`, is $`(h_1 + \int_a^b f) - \int_a^x f` on
+$`[a, b]`, so the explicit solution $`\int_a^x \left(h_1 + \int_s^b f\right) ds` is a primitive of a
+flux of this form.
+-/
 private theorem intervalIntegral_sub_intervalIntegral_eq (hab : a < b) {f : ℝ → ℝ}
     (hf : IntegrableOn f (Ioo a b)) (h₁ : ℝ) (t : Icc a b) :
     ∫ s in a..(t : ℝ), ((h₁ + ∫ r in Ioo a b, f r) - ∫ r in a..s, f r) =
@@ -74,10 +81,12 @@ private theorem intervalIntegral_sub_intervalIntegral_eq (hab : a < b) {f : ℝ 
     intervalIntegral.integral_of_le hab.le, integral_Ioc_eq_integral_Ioo]
   ring
 
-/-- **The weak solution of the mixed problem on an interval.** For `f ∈ L¹(a, b)`, a Neumann datum
-`h₁` at `b` and the Dirichlet condition on `Γ = {a}`, a class `u ∈ H¹(a, b)` lies in
-`H¹_Γ(a, b)` and satisfies `∫_a^b u' v' = ∫_a^b f v + h₁ v(b)` for every `v ∈ H¹_Γ(a, b)` exactly
-when its continuous representative is `∫_a^x (h₁ + ∫_s^b f) ds`. -/
+/-- *The weak solution of the mixed problem on an interval.* For $`f \in L^1(a, b)`, a Neumann datum
+{lean}`h₁` at {lean}`b` and the Dirichlet condition on $`\Gamma = \{a\}`, a class $`u \in H^1(a, b)`
+lies in $`H^1_{\Gamma}(a, b)` and satisfies $`\int_a^b u' v' = \int_a^b f v + h_1 v(b)` for every
+$`v \in H^1_{\Gamma}(a, b)` exactly when its continuous representative is
+$`\int_a^x \left(h_1 + \int_s^b f\right) ds`.
+-/
 theorem mem_w1pVanishingOnSubmodule_and_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo
     (hab : a < b) {f : ℝ → ℝ} (hf : IntegrableOn f (Ioo a b)) (h₁ : ℝ)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2) :
@@ -124,9 +133,10 @@ theorem mem_w1pVanishingOnSubmodule_and_forall_setIntegral_gradient_mul_gradient
       (ContinuousMap.ext fun t => by rw [hu, hu₀, hflux])
     exact ⟨hmem, hsol⟩
 
-/-- **Existence and uniqueness for the mixed problem on an interval.** For `f ∈ L¹(a, b)` and a
-Neumann datum `h₁` at `b`, there is exactly one `u ∈ H¹_Γ(a, b)`, `Γ = {a}`, with
-`∫_a^b u' v' = ∫_a^b f v + h₁ v(b)` for every `v ∈ H¹_Γ(a, b)`. -/
+/-- *Existence and uniqueness for the mixed problem on an interval.* For $`f \in L^1(a, b)` and a
+Neumann datum {lean}`h₁` at {lean}`b`, there is exactly one $`u \in H^1_{\Gamma}(a, b)`,
+$`\Gamma = \{a\}`, with $`\int_a^b u' v' = \int_a^b f v + h_1 v(b)` for every
+$`v \in H^1_{\Gamma}(a, b)`. -/
 theorem existsUnique_mem_w1pVanishingOnSubmodule_and_forall_setIntegral_eq_Ioo
     (hab : a < b) {f : ℝ → ℝ} (hf : IntegrableOn f (Ioo a b)) (h₁ : ℝ) :
     ∃! u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2,
@@ -144,11 +154,11 @@ theorem existsUnique_mem_w1pVanishingOnSubmodule_and_forall_setIntegral_eq_Ioo
   · rw [hu, zero_add, intervalIntegral_sub_intervalIntegral_eq hab hf h₁ t]
   · rw [hu', hu, zero_add, intervalIntegral_sub_intervalIntegral_eq hab hf h₁ t]
 
-/-! ### The example on `(0, 1)` -/
+/-! ### The example on $`(0, 1)` -/
 
-/-- **The mixed problem `-u'' = 1`, `u(0) = 0`, `u'(1) = 0` on `(0, 1)`.** A class `u ∈ H¹(0, 1)`
-lies in `H¹_{{0}}(0, 1)` and satisfies `∫_0^1 u' v' = ∫_0^1 v` for every `v ∈ H¹_{{0}}(0, 1)`
-exactly when it is `x - x²/2`. -/
+/-- *The mixed problem $`-u'' = 1`, $`u(0) = 0`, $`u'(1) = 0` on $`(0, 1)`.* A class
+$`u \in H^1(0, 1)` lies in $`H^1_{\{0\}}(0, 1)` and satisfies $`\int_0^1 u' v' = \int_0^1 v` for
+every $`v \in H^1_{\{0\}}(0, 1)` exactly when it is $`x - x^2/2`. -/
 theorem mem_w1pVanishingOnSubmodule_and_forall_setIntegral_eq_iff_Ioo_zero_one
     (u : W1p volume ⟨Ioo 0 1, isOpen_Ioo⟩ 2) :
     (u ∈ w1pVanishingOnSubmodule volume ⟨Ioo 0 1, isOpen_Ioo⟩ 2 {0} ∧

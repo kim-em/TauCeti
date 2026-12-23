@@ -10,52 +10,57 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.Hankel
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.SpecialFunctions.Bessel.HalfOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental solution of the Helmholtz equation
 
-Let `V` be a finite-dimensional real inner product space of dimension `d` and `k > 0` a wave
-number. With the Bessel order `ν = (d − 2)/2` (`TauCeti.besselIndex`), the outgoing fundamental
-solution of the Helmholtz operator `Δ + k²` is
+Let $`V` be a finite-dimensional real inner product space of dimension $`d` and $`k > 0` a wave
+number. With the Bessel order $`\nu = (d - 2)/2` ({forward}`TauCeti.besselIndex`), the outgoing
+fundamental solution of the Helmholtz operator $`\Delta + k^2` is
 
-`Φ_k(x) = (i/4) (k/(2π|x|))^ν H⁽¹⁾_ν(k|x|)` for `x ≠ 0`, and `Φ_k(0) = 0`
+$`\Phi_k(x) = (i/4) (k/(2\pi|x|))^{\nu} H^{(1)}_{\nu}(k|x|)` for $`x \ne 0`, and $`\Phi_k(0) = 0`
 
-(`TauCeti.helmholtzKernel`), where `H⁽¹⁾_ν` is the Hankel function of the first kind
-`Complex.hankelH1`. With the time factor `e^{−ikt}` it is an outgoing wave: in the plane it is
-`(i/4) H⁽¹⁾_0(k|x|)` and in space `e^{ik|x|}/(4π|x|)`. It is the kernel of the layer potentials
-and of the Green representation formulas of time-harmonic acoustic scattering.
+({forward}`TauCeti.helmholtzKernel`), where $`H^{(1)}_{\nu}` is the Hankel function of the first
+kind {name}`Complex.hankelH1`. With the time factor $`e^{-ikt}` it is an outgoing wave: in the plane
+it is $`(i/4) H^{(1)}_0(k|x|)` and in space $`e^{ik|x|}/(4\pi|x|)`. It is the kernel of the layer
+potentials and of the Green representation formulas of time-harmonic acoustic scattering.
 
-This file proves that `Φ_k` is smooth away from the origin and solves `ΔΦ_k + k²Φ_k = 0` there.
-The point source at the origin, `(Δ + k²)Φ_k = −δ_0` in the sense of distributions, is not
-treated here.
-Up to a constant, `Φ_k(x) = w(|x|)` with `w(r) = r^{−ν} H⁽¹⁾_ν(kr)`. The Laplacian of a radial
-function is `w′′ + ((d − 1)/r) w′` (`ContDiffAt.laplacian_comp_norm'`), and since `d − 1 = 2ν + 1`
-the equation becomes the transformed Bessel equation `w′′ + ((2ν + 1)/r) w′ + k² w = 0`
-(`Complex.cpow_neg_mul_hankelH1_const_mul_ode`, DLMF 10.13.4). The closed forms in dimensions two
-and three come from `ν = 0` and from the elementary Bessel functions of order `1/2`
-(DLMF 10.16.1).
+This file proves that $`\Phi_k` is smooth away from the origin and solves
+$`\Delta\Phi_k + k^2\Phi_k = 0` there. The point source at the origin,
+$`(\Delta + k^2)\Phi_k = -\delta_0` in the sense of distributions, is not treated here. Up to a
+constant, $`\Phi_k(x) = w(|x|)` with $`w(r) = r^{-\nu} H^{(1)}_{\nu}(kr)`. The Laplacian of a radial
+function is $`w'' + ((d - 1)/r) w'` ({name}`ContDiffAt.laplacian_comp_norm'`), and since
+$`d - 1 = 2\nu + 1` the equation becomes the transformed Bessel equation
+$`w'' + ((2\nu + 1)/r) w' + k^2 w = 0` ({name}`Complex.cpow_neg_mul_hankelH1_const_mul_ode`, DLMF
+10.13.4). The closed forms in dimensions two and three come from $`\nu = 0` and from the elementary
+Bessel functions of order $`1/2` (DLMF 10.16.1).
 
 ## Main definitions
 
-* `TauCeti.besselIndex V`: the order `ν = (d − 2)/2`.
-* `TauCeti.helmholtzKernel V k`: the fundamental solution `Φ_k`.
+* {forward}`TauCeti.besselIndex` of $`V`: the order $`\nu = (d - 2)/2`.
+* {forward}`TauCeti.helmholtzKernel` of $`V` and $`k`: the fundamental solution $`\Phi_k`.
 
 ## Main results
 
-* `TauCeti.contDiffAt_helmholtzKernel`, `TauCeti.contDiffOn_helmholtzKernel`: `Φ_k` is smooth
-  away from the origin.
-* `TauCeti.laplacian_helmholtzKernel`: `ΔΦ_k = −k²Φ_k` away from the origin.
-* `TauCeti.helmholtzKernel_of_finrank_eq_two`: `Φ_k(x) = (i/4) H⁽¹⁾_0(k|x|)` in the plane.
-* `TauCeti.helmholtzKernel_of_finrank_eq_three`: `Φ_k(x) = e^{ik|x|}/(4π|x|)` in space.
+* {forward}`TauCeti.contDiffAt_helmholtzKernel`, {forward}`TauCeti.contDiffOn_helmholtzKernel`:
+  $`\Phi_k` is smooth away from the origin.
+* {forward}`TauCeti.laplacian_helmholtzKernel`: $`\Delta\Phi_k = -k^2\Phi_k` away from the origin.
+* {forward}`TauCeti.helmholtzKernel_of_finrank_eq_two`: $`\Phi_k(x) = (i/4) H^{(1)}_0(k|x|)` in the
+  plane.
+* {forward}`TauCeti.helmholtzKernel_of_finrank_eq_three`: $`\Phi_k(x) = e^{ik|x|}/(4\pi|x|)` in
+  space.
 
 ## References
 
-* D. Colton, R. Kress, *Inverse Acoustic and Electromagnetic Scattering Theory*, 4th ed.,
+* D. Colton, R. Kress, _Inverse Acoustic and Electromagnetic Scattering Theory_, 4th ed.,
   Springer, 2019, Chapter 2.
-* W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*, Cambridge University
+* W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_, Cambridge University
   Press, 2000, Chapter 9.
-* *NIST Digital Library of Mathematical Functions*, 10.13.4 and 10.16.1,
-  <https://dlmf.nist.gov/10.13>, <https://dlmf.nist.gov/10.16>.
+* _NIST Digital Library of Mathematical Functions_, 10.13.4 and 10.16.1,
+  {url}`https://dlmf.nist.gov/10.13`, {url}`https://dlmf.nist.gov/10.16`.
 -/
 
 public section
@@ -67,51 +72,55 @@ namespace TauCeti
 
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The Bessel order `ν = (d − 2)/2` attached to the dimension `d` of `V`: radial solutions of the
-Helmholtz equation on `V` are `|x|^{−ν}` times cylinder functions of order `ν` in `k|x|`.
+/-- The Bessel order $`\nu = (d - 2)/2` attached to the dimension $`d` of {lean}`V`: radial
+solutions of the Helmholtz equation on {lean}`V` are $`|x|^{-\nu}` times cylinder functions of order
+$`\nu` in $`k|x|`.
 
-The argument is the whole space `V`, of dimension `d`, not a hyperplane of dimension `d − 1`: on
-`V = WithLp 2 (ℝ × E)` the order is `(finrank ℝ E − 1)/2`. -/
+The argument is the whole space {lean}`V`, of dimension $`d`, not a hyperplane of dimension
+$`d - 1`: on {forward_lean}`V = WithLp 2 (ℝ × E)` the order is
+$`(\operatorname{finrank}(\mathbb{R}, E) - 1)/2`. -/
 noncomputable def besselIndex : ℝ := ((finrank ℝ V : ℝ) - 2) / 2
 
-/-- The defining formula `ν = (d − 2)/2`. -/
+/-- The defining formula $`\nu = (d - 2)/2`. -/
 theorem besselIndex_def : besselIndex V = ((finrank ℝ V : ℝ) - 2) / 2 := (rfl)
 
-/-- `2ν + 1 = d − 1`: the coefficient of the first-order term of the radial Laplacian. -/
+/-- $`2\nu + 1 = d - 1`: the coefficient of the first-order term of the radial Laplacian. -/
 theorem two_mul_besselIndex_add_one : 2 * besselIndex V + 1 = finrank ℝ V - 1 := by
   rw [besselIndex_def]
   ring
 
 open Classical in
-/-- **The fundamental solution of the Helmholtz equation**,
-`Φ_k(x) = (i/4) (k/(2π|x|))^ν H⁽¹⁾_ν(k|x|)` with `ν = (d − 2)/2`, and `Φ_k(0) = 0`. For `k > 0`
-it is smooth away from the origin and solves `ΔΦ_k + k²Φ_k = 0` there
-(`TauCeti.laplacian_helmholtzKernel`); in dimension three it is `e^{ik|x|}/(4π|x|)`. -/
+/-- *The fundamental solution of the Helmholtz equation*,
+$`\Phi_k(x) = (i/4) (k/(2\pi|x|))^{\nu} H^{(1)}_{\nu}(k|x|)` with $`\nu = (d - 2)/2`, and
+$`\Phi_k(0) = 0`. For $`k > 0` it is smooth away from the origin and solves
+$`\Delta\Phi_k + k^2\Phi_k = 0` there ({forward}`TauCeti.laplacian_helmholtzKernel`); in dimension
+three it is $`e^{ik|x|}/(4\pi|x|)`. -/
 noncomputable def helmholtzKernel (k : ℝ) (x : V) : ℂ :=
   if x = 0 then 0 else
     I / 4 * (((k / (2 * π * ‖x‖)) ^ besselIndex V : ℝ) : ℂ) * hankelH1 (besselIndex V) (k * ‖x‖)
 
 variable {V}
 
-/-- The fundamental solution is set to `0` at the origin, where it is singular for `d ≥ 2`. -/
+/-- The fundamental solution is set to $`0` at the origin, where it is singular for $`d \ge 2`. -/
 @[simp]
 theorem helmholtzKernel_zero (k : ℝ) : helmholtzKernel V k 0 = 0 := by
   simp [helmholtzKernel]
 
-/-- The defining formula of `Φ_k` away from the origin. -/
+/-- The defining formula of $`\Phi_k` away from the origin. -/
 theorem helmholtzKernel_of_ne_zero (k : ℝ) {x : V} (hx : x ≠ 0) :
     helmholtzKernel V k x = I / 4 * (((k / (2 * π * ‖x‖)) ^ besselIndex V : ℝ) : ℂ) *
       hankelH1 (besselIndex V) (k * ‖x‖) := by
   simp [helmholtzKernel, hx]
 
-/-- The fundamental solution is even, since it depends only on `|x|`. -/
+/-- The fundamental solution is even, since it depends only on $`|x|`. -/
 @[simp]
 theorem helmholtzKernel_neg (k : ℝ) (x : V) : helmholtzKernel V k (-x) = helmholtzKernel V k x := by
   rcases eq_or_ne x 0 with rfl | hx
   · rw [neg_zero]
   · rw [helmholtzKernel_of_ne_zero k (neg_ne_zero.2 hx), helmholtzKernel_of_ne_zero k hx, norm_neg]
 
-/-- Away from the origin, `Φ_k(x)` is a constant times `w(|x|)`, `w(z) = z^{−ν} H⁽¹⁾_ν(kz)`. -/
+/-- Away from the origin, $`\Phi_k(x)` is a constant times $`w(|x|)`,
+$`w(z) = z^{-\nu} H^{(1)}_{\nu}(kz)`. -/
 private theorem helmholtzKernel_eq_mul_cpow {k : ℝ} (hk : 0 ≤ k) {x : V} (hx : x ≠ 0) :
     helmholtzKernel V k x = I / 4 * (((k / (2 * π)) ^ besselIndex V : ℝ) : ℂ) *
       ((‖x‖ : ℂ) ^ (-(besselIndex V : ℂ)) * hankelH1 (besselIndex V) (k * ‖x‖)) := by
@@ -120,20 +129,22 @@ private theorem helmholtzKernel_eq_mul_cpow {k : ℝ} (hk : 0 ≤ k) {x : V} (hx
     div_eq_mul_inv _ (‖x‖ ^ _), ← Real.rpow_neg hr.le, ofReal_mul, ofReal_cpow hr.le, ofReal_neg]
   ring
 
-/-- The radial profile `z ↦ z^{−ν} H⁽¹⁾_ν(kz)` is holomorphic at every positive real. -/
+/-- The radial profile $`z \mapsto z^{-\nu} H^{(1)}_{\nu}(kz)` is holomorphic at every positive
+real. -/
 private theorem analyticAt_radialProfile (ν : ℂ) {k r : ℝ} (hk : 0 < k) (hr : 0 < r) :
     AnalyticAt ℂ (fun w : ℂ ↦ w ^ (-ν) * hankelH1 ν (k * w)) r :=
   analyticAt_cpow_neg_mul_hankelH1_const_mul ν (ofReal_mem_slitPlane.2 hr)
     (ofReal_mul_mem_slitPlane hk (ofReal_mem_slitPlane.2 hr))
 
-/-- On the positive reals, the radial profile `s ↦ s^{−ν} H⁽¹⁾_ν(ks)` is `Cⁿ` for every `n`. -/
+/-- On the positive reals, the radial profile $`s \mapsto s^{-\nu} H^{(1)}_{\nu}(ks)` is $`C^n` for
+every {lean}`n`. -/
 private theorem contDiffAt_radialProfile (ν : ℂ) {k r : ℝ} (hk : 0 < k) (hr : 0 < r)
     {n : WithTop ℕ∞} : ContDiffAt ℝ n (fun s : ℝ ↦ (s : ℂ) ^ (-ν) * hankelH1 ν (k * s)) r :=
   ((analyticAt_radialProfile ν hk hr).contDiffAt.restrict_scalars ℝ).comp _
     ofRealCLM.contDiff.contDiffAt
 
-/-- **Smoothness of the fundamental solution**: for `k > 0`, `Φ_k` is `Cⁿ` at every `x ≠ 0`, for
-every `n`, including `n = ω`: `Φ_k` is real analytic away from the origin. -/
+/-- *Smoothness of the fundamental solution*: for $`k > 0`, $`\Phi_k` is $`C^n` at every $`x \ne 0`,
+for every {lean}`n`, including $`n = \omega`: $`\Phi_k` is real analytic away from the origin. -/
 theorem contDiffAt_helmholtzKernel {k : ℝ} (hk : 0 < k) {x : V} (hx : x ≠ 0)
     {n : WithTop ℕ∞} : ContDiffAt ℝ n (helmholtzKernel V k) x := by
   refine ((contDiffAt_const (c := I / 4 * (((k / (2 * π)) ^ besselIndex V : ℝ) : ℂ))).mul
@@ -142,15 +153,15 @@ theorem contDiffAt_helmholtzKernel {k : ℝ} (hk : 0 < k) {x : V} (hx : x ≠ 0)
   filter_upwards [isOpen_ne.mem_nhds hx] with y hy
   exact helmholtzKernel_eq_mul_cpow hk.le hy
 
-/-- **Smoothness of the fundamental solution** on the complement of the origin, for `k > 0`. -/
+/-- *Smoothness of the fundamental solution* on the complement of the origin, for $`k > 0`. -/
 theorem contDiffOn_helmholtzKernel {k : ℝ} (hk : 0 < k) {n : WithTop ℕ∞} :
     ContDiffOn ℝ n (helmholtzKernel V k) {0}ᶜ :=
   fun _ hx ↦ (contDiffAt_helmholtzKernel hk hx).contDiffWithinAt
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The Helmholtz equation for the fundamental solution**: for `k > 0`, `ΔΦ_k + k²Φ_k = 0` at
-every `x ≠ 0`. -/
+/-- *The Helmholtz equation for the fundamental solution*: for $`k > 0`,
+$`\Delta\Phi_k + k^2\Phi_k = 0` at every $`x \ne 0`. -/
 theorem laplacian_helmholtzKernel {k : ℝ} (hk : 0 < k) {x : V} (hx : x ≠ 0) :
     Δ (helmholtzKernel V k) x = -(k ^ 2 * helmholtzKernel V k x) := by
   have hr : 0 < ‖x‖ := norm_pos_iff.2 hx
@@ -183,8 +194,8 @@ theorem laplacian_helmholtzKernel {k : ℝ} (hk : 0 < k) {x : V} (hx : x ≠ 0) 
 
 omit [FiniteDimensional ℝ V]
 
-/-- **The fundamental solution in the plane**: if `V` has dimension two, then
-`Φ_k(x) = (i/4) H⁽¹⁾_0(k|x|)` for `x ≠ 0`. -/
+/-- *The fundamental solution in the plane*: if {lean}`V` has dimension two, then
+$`\Phi_k(x) = (i/4) H^{(1)}_0(k|x|)` for $`x \ne 0`. -/
 theorem helmholtzKernel_of_finrank_eq_two (hV : finrank ℝ V = 2) (k : ℝ) {x : V} (hx : x ≠ 0) :
     helmholtzKernel V k x = I / 4 * hankelH1 0 (k * ‖x‖) := by
   have hν : besselIndex V = 0 := by
@@ -192,8 +203,8 @@ theorem helmholtzKernel_of_finrank_eq_two (hV : finrank ℝ V = 2) (k : ℝ) {x 
     norm_num
   rw [helmholtzKernel_of_ne_zero k hx, hν, Real.rpow_zero, ofReal_one, mul_one, ofReal_zero]
 
-/-- **The fundamental solution in space**: if `V` has dimension three and `k > 0`, then
-`Φ_k(x) = e^{ik|x|}/(4π|x|)` for `x ≠ 0`. -/
+/-- *The fundamental solution in space*: if {lean}`V` has dimension three and $`k > 0`, then
+$`\Phi_k(x) = e^{ik|x|}/(4\pi|x|)` for $`x \ne 0`. -/
 theorem helmholtzKernel_of_finrank_eq_three (hV : finrank ℝ V = 3) {k : ℝ} (hk : 0 < k) {x : V}
     (hx : x ≠ 0) : helmholtzKernel V k x = cexp (I * k * ‖x‖) / (4 * π * ‖x‖) := by
   have hν : besselIndex V = 1 / 2 := by

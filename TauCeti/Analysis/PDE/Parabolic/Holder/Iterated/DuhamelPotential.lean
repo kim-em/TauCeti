@@ -12,60 +12,68 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Contraction
 import TauCeti.Analysis.Normed.Module.Multilinear.Curry
 import TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Derivative
 import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duhamel heat potential in the parabolic Hölder spaces of every order
 
-For `0 < α < 1`, `T > 0` and a forcing `f ∈ C_{par,b}^{k+α}(E × [0, T])` of any order `k`
-(`TauCeti.ParabolicCkHolderSpace`), the Duhamel heat potential
+For $`0 < \alpha < 1`, $`T > 0` and a forcing
+$`f \in C_{\mathrm{par},b}^{k+\alpha}(E \times [0, T])` of any order $`k`
+({name}`TauCeti.ParabolicCkHolderSpace`), the Duhamel heat potential
 
-`w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds`
+$`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds`
 
-belongs to `C_{par,b}^{k+2+α}(E × [0, T])`, and `f ↦ w` is a bounded linear map
-`TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL`. At order `k = 0` it is the order-two
-Duhamel operator `TauCeti.heatDuhamelPotentialL`
-(`TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace_heatDuhamelPotentialL`). It solves the
-heat equation `∂ₜw = Δw + f` with zero initial value: it is the forcing part of the solution
-operator of the Cauchy problem for the heat equation at every order of differentiability, gaining
-two orders over the forcing.
+belongs to $`C_{\mathrm{par},b}^{k+2+\alpha}(E \times [0, T])`, and $`f \mapsto w` is a bounded
+linear map {forward}`TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL`. At order $`k = 0` it is
+the order-two Duhamel operator {name}`TauCeti.heatDuhamelPotentialL`
+({forward}`TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace_heatDuhamelPotentialL`). It
+solves the heat equation $`\partial_t w = \Delta w + f` with zero initial value: it is the forcing
+part of the solution operator of the Cauchy problem for the heat equation at every order of
+differentiability, gaining two orders over the forcing.
 
-The fields of `w` are computed from the order-two theory.
+The fields of $`w` are computed from the order-two theory.
 
-* **Spatial derivatives.** For `j ≤ k` the spatial derivative `D_x^j w` is the Duhamel potential
-  of `D_x^j f` (`TauCeti.hasFDerivAt_heatDuhamelPotential`), and the order-two theory applied to
-  the forcing `D_x^k f ∈ C_b^{α,α/2}` gives the two further derivatives `D_x^(k+1) w` and the
-  parabolically `α`-Hölder `D_x^(k+2) w`, with `(1 + α) / 2`-Hölder time slices of `D_x^(k+1) w`.
-* **Time derivatives.** Differentiating `∂ₜw = Δw + f` in time and space gives
-  `∂ₜ^r D_x^m w = D^m Δ^r w + ∑_{i < r} D^m Δ^(r-1-i) ∂ₜ^i f`
-  (`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatDuhamelPotentialL`). The derivatives of
+* *Spatial derivatives.* For $`j \le k` the spatial derivative $`D_x^j w` is the Duhamel potential
+  of $`D_x^j f` ({name}`TauCeti.hasFDerivAt_heatDuhamelPotential`), and the order-two theory applied
+  to the forcing $`D_x^k f \in C_b^{\alpha,\alpha/2}` gives the two further derivatives
+  $`D_x^{k+1} w` and the parabolically $`\alpha`-Hölder $`D_x^{k+2} w`, with
+  $`(1 + \alpha) / 2`-Hölder time slices of $`D_x^{k+1} w`.
+* *Time derivatives.* Differentiating $`\partial_t w = \Delta w + f` in time and space gives
+  $`\partial_t^r D_x^m w = D^m \Delta^r w + \sum_{i < r} D^m \Delta^{r-1-i} \partial_t^i f`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatDuhamelPotentialL`). The derivatives of
   iterated Laplacians are contractions of higher derivatives
-  (`ContDiff.iteratedFDeriv_iterate_laplacian`), so `D^m Δ^r w` is a contraction of
-  `D_x^(m + 2r) w`, and `D^m Δ^(r-1-i) ∂ₜ^i f` one of the field `∂ₜ^i D_x^(m+2(r-1-i)) f` of `f`,
-  of order `2r + m - 2`. Contractions are continuous linear, so the boundedness and the Hölder
-  conditions of the fields of `w` at the two top orders `k + 2` and `k + 1` come from those of
-  `D_x^(k+2) w`, `D_x^(k+1) w` and of the fields of `f` at the orders `k` and `k - 1`.
+  ({name}`ContDiff.iteratedFDeriv_iterate_laplacian`), so $`D^m \Delta^r w` is a contraction of
+  $`D_x^{m + 2r} w`, and $`D^m \Delta^{r-1-i} \partial_t^i f` one of the field
+  $`\partial_t^i D_x^{m+2(r-1-i)} f` of $`f`, of order $`2r + m - 2`. Contractions are continuous
+  linear, so the boundedness and the Hölder conditions of the fields of $`w` at the two top orders
+  $`k + 2` and $`k + 1` come from those of $`D_x^{k+2} w`, $`D_x^{k+1} w` and of the fields of $`f`
+  at the orders $`k` and $`k - 1`.
 
-The map is continuous by the closed graph theorem: the value `w(t, x)` is bounded by `t` times the
-supremum of `f`.
+The map is continuous by the closed graph theorem: the value $`w(t, x)` is bounded by $`t` times the
+supremum of $`f`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL`: the Duhamel potential as a continuous
-  linear map `C_{par,b}^{k+α}(E × [0, T]) → C_{par,b}^{k+2+α}(E × [0, T])`.
-* `TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL_apply`: its values.
-* `TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL_apply_slabMk_zero` and
-  `TauCeti.ParabolicCkHolderSpace.spatialTraceL_heatDuhamelPotentialL_zero`: its zero initial value.
-* `TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatDuhamelPotentialL`: its fields.
-* `TauCeti.ParabolicCkHolderSpace.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`: the heat
-  equation `∂ₜw = Δw + f`.
-* `TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace_heatDuhamelPotentialL`: agreement
-  with the order-two Duhamel operator.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL`: the Duhamel potential as a
+  continuous linear map
+  $`C_{\mathrm{par},b}^{k+\alpha}(E \times [0, T]) \to C_{\mathrm{par},b}^{k+2+\alpha}(E \times [0, T])`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL_apply`: its values.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL_apply_slabMk_zero` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.spatialTraceL_heatDuhamelPotentialL_zero`: its zero
+  initial value.
+* {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatDuhamelPotentialL`: its fields.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeDerivL_heatDuhamelPotentialL_eq_laplacian_add`: the
+  heat equation $`\partial_t w = \Delta w + f`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace_heatDuhamelPotentialL`:
+  agreement with the order-two Duhamel operator.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4
   (the heat equation in parabolic Hölder spaces).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8 (parabolic Hölder spaces of higher order).
 -/
 
@@ -85,7 +93,7 @@ variable {k : ℕ} {α T : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [InnerP
   [NormedSpace ℝ F] [CompleteSpace F] {hT : (0 : ℝ) < T}
 
 variable (E F) in
-/-- Shortcut instance for gradients of `n`-multilinear fields. Without it and the following
+/-- Shortcut instance for gradients of {lean}`n`-multilinear fields. Without it and the following
 shortcuts, instance search for the normed structure of these iterated operator spaces exceeds the
 default synthesis depth. They are local, and no public statement mentions them. -/
 local instance instNormedAddCommGroupGradient (n : ℕ) :
@@ -93,18 +101,18 @@ local instance instNormedAddCommGroupGradient (n : ℕ) :
   inferInstance
 
 variable (E F) in
-/-- Shortcut instance for scalar operations on gradients of `n`-multilinear fields. -/
+/-- Shortcut instance for scalar operations on gradients of {lean}`n`-multilinear fields. -/
 local instance instNormedSpaceGradient (n : ℕ) : NormedSpace ℝ (E →L[ℝ] E [×n]→L[ℝ] F) :=
   inferInstance
 
 variable (E F) in
-/-- Shortcut instance for Hessians of `n`-multilinear fields. -/
+/-- Shortcut instance for Hessians of {lean}`n`-multilinear fields. -/
 local instance instNormedAddCommGroupHessian (n : ℕ) :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E [×n]→L[ℝ] F) :=
   inferInstance
 
 variable (E F) in
-/-- Shortcut instance for scalar operations on Hessians of `n`-multilinear fields. -/
+/-- Shortcut instance for scalar operations on Hessians of {lean}`n`-multilinear fields. -/
 local instance instNormedSpaceHessian (n : ℕ) :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E [×n]→L[ℝ] F) :=
   inferInstance
@@ -115,8 +123,8 @@ variable (hα₀ : 0 < α) (hα₁ : α < 1) (f : ParabolicCkHolderSpace k α E 
 
 /-! ### The potentials of the spatial derivatives of the forcing -/
 
-/-- The field `D_x^j f`, `j ≤ k`, as a bounded parabolically `α`-Hölder forcing, and zero for
-`j > k`. -/
+/-- The field $`D_x^j f`, $`j \le k`, as a bounded parabolically {lean}`α`-Hölder forcing, and zero
+for $`j > k`. -/
 private def forcing (j : ℕ) : HolderSpace α (slab (E := E) 0 T) (E [×j]→L[ℝ] F) :=
   if h : j ≤ k then
     HolderSpace.ofBoundedContinuousFunction (mixedDerivL 0 j f)
@@ -128,7 +136,7 @@ private theorem forcing_apply {j : ℕ} (h : j ≤ k) (p : slab (E := E) 0 T) :
     forcing hα₁ f j p = mixedDerivL 0 j f p := by
   rw [forcing, dite_eq_left h, HolderSpace.ofBoundedContinuousFunction_apply]
 
-/-- The Duhamel potential of `D_x^j f`, in the order-two space. -/
+/-- The Duhamel potential of $`D_x^j f`, in the order-two space. -/
 private def potential (j : ℕ) : ParabolicC2HolderSpace α E (E [×j]→L[ℝ] F) hT :=
   TauCeti.heatDuhamelPotentialL hα₀ hα₁ hT (forcing hα₁ f j)
 
@@ -138,8 +146,8 @@ private theorem potential_apply (j : ℕ) (p : slab (E := E) 0 T) :
       (p : ParabolicSpaceTime E).time (p : ParabolicSpaceTime E).space :=
   TauCeti.heatDuhamelPotentialL_apply _ p
 
-/-- Below the top order, the spatial derivative of the potential of `D_x^j f` is the potential of
-`D_x^(j+1) f`, curried on the left. -/
+/-- Below the top order, the spatial derivative of the potential of $`D_x^j f` is the potential of
+$`D_x^{j+1} f`, curried on the left. -/
 private theorem hasFDerivAt_potential {j : ℕ} (h : j < k) (t : Icc (0 : ℝ) T) (x : E) :
     HasFDerivAt (fun y ↦ potential hα₀ hα₁ f j (slabMk y t))
       (potential hα₀ hα₁ f (j + 1) (slabMk x t)).curryLeft x := by
@@ -177,12 +185,12 @@ private theorem hasFDerivAt_potential {j : ℕ} (h : j < k) (t : Icc (0 : ℝ) T
   simp only [potential_apply, space_slabMk, time_slabMk]
   exact hw
 
-/-- The Duhamel potential `w(t, ·)` of `f` on the time slice `t`. -/
+/-- The Duhamel potential $`w(t, \cdot)` of {lean}`f` on the time slice {lean}`t`. -/
 private def slice (t : Icc (0 : ℝ) T) (y : E) : F :=
   (potential hα₀ hα₁ f 0 (slabMk y t)).curry0
 
-/-- Up to order `k`, the spatial derivatives of `w(t, ·)` are the potentials of the spatial
-derivatives of `f`. -/
+/-- Up to order {lean}`k`, the spatial derivatives of $`w(t, \cdot)` are the potentials of the
+spatial derivatives of {lean}`f`. -/
 private theorem hasFTaylorSeriesUpTo_slice (t : Icc (0 : ℝ) T) :
     HasFTaylorSeriesUpTo k (slice hα₀ hα₁ f t) fun y j ↦ potential hα₀ hα₁ f j (slabMk y t) where
   zero_eq _ := rfl
@@ -195,12 +203,12 @@ private theorem iteratedFDeriv_slice_of_le {n : ℕ} (h : n ≤ k) (t : Icc (0 :
   ((hasFTaylorSeriesUpTo_slice hα₀ hα₁ f t).eq_iteratedFDeriv (by exact_mod_cast h) y).symm
 
 variable (k E F) in
-/-- The currying of the derivative of order `k + 1`. -/
+/-- The currying of the derivative of order $`k + 1`. -/
 private abbrev curryOne : (E →L[ℝ] E [×k]→L[ℝ] F) ≃ₗᵢ[ℝ] E [×(k + 1)]→L[ℝ] F :=
   (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) ↦ E) F).symm
 
 variable (k E F) in
-/-- The currying of the derivative of order `k + 2`. -/
+/-- The currying of the derivative of order $`k + 2`. -/
 private def curryTwo : (E →L[ℝ] E →L[ℝ] E [×k]→L[ℝ] F) →L[ℝ] E [×(k + 2)]→L[ℝ] F :=
   ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 2) ↦ E) F).symm :
       (E →L[ℝ] E [×(k + 1)]→L[ℝ] F) →L[ℝ] E [×(k + 2)]→L[ℝ] F).comp
@@ -213,7 +221,8 @@ private theorem curryTwo_apply (A : E →L[ℝ] E →L[ℝ] E [×k]→L[ℝ] F) 
       ((curryOne k E F : (E →L[ℝ] E [×k]→L[ℝ] F) →L[ℝ] _).comp A) :=
   (rfl)
 
-/-- The derivative of order `k + 1` of `w(t, ·)` is the gradient of the potential of `D_x^k f`. -/
+/-- The derivative of order $`k + 1` of $`w(t, \cdot)` is the gradient of the potential of
+$`D_x^k f`. -/
 private theorem iteratedFDeriv_slice_succ (t : Icc (0 : ℝ) T) (y : E) :
     iteratedFDeriv ℝ (k + 1) (slice hα₀ hα₁ f t) y =
       curryOne k E F
@@ -223,7 +232,8 @@ private theorem iteratedFDeriv_slice_succ (t : Icc (0 : ℝ) T) (y : E) :
   rw [iteratedFDeriv_succ_eq_comp_left, Function.comp_apply, h,
     ParabolicC2HolderSpace.fderiv_eq]
 
-/-- The derivative of order `k + 2` of `w(t, ·)` is the Hessian of the potential of `D_x^k f`. -/
+/-- The derivative of order $`k + 2` of $`w(t, \cdot)` is the Hessian of the potential of
+$`D_x^k f`. -/
 private theorem iteratedFDeriv_slice_succ_succ (t : Icc (0 : ℝ) T) (y : E) :
     iteratedFDeriv ℝ (k + 2) (slice hα₀ hα₁ f t) y =
       curryTwo k E F (ParabolicC2HolderSpace.spatialSecondFDerivL (potential hα₀ hα₁ f k)
@@ -263,7 +273,7 @@ private theorem differentiable_slice_iteratedFDeriv {n : ℕ} (h : n < k + 2)
     exact ((curryOne k E F).toContinuousLinearEquiv.hasFDerivAt.comp y
       ((potential hα₀ hα₁ f k).hasSpatialSecondFDerivAt t y)).differentiableAt
 
-/-- Every slice `w(t, ·)` is of class `C^(k+2)`. -/
+/-- Every slice $`w(t, \cdot)` is of class $`C^{k+2}`. -/
 private theorem contDiff_slice (t : Icc (0 : ℝ) T) :
     ContDiff ℝ (k + 2 : ℕ) (slice hα₀ hα₁ f t) :=
   contDiff_iff_continuous_differentiable.2
@@ -272,7 +282,7 @@ private theorem contDiff_slice (t : Icc (0 : ℝ) T) :
 
 /-! ### The fields -/
 
-/-- The spatial derivative `D_x^n w(x, t)` of the potential. -/
+/-- The spatial derivative $`D_x^n w(x, t)` of the potential. -/
 private def derivField (n : ℕ) (p : slab (E := E) 0 T) : E [×n]→L[ℝ] F :=
   iteratedFDeriv ℝ n (slice hα₀ hα₁ f (slabTime p)) (p : ParabolicSpaceTime E).space
 
@@ -280,7 +290,7 @@ private theorem derivField_slabMk (n : ℕ) (x : E) (t : Icc (0 : ℝ) T) :
     derivField hα₀ hα₁ f n (slabMk x t) = iteratedFDeriv ℝ n (slice hα₀ hα₁ f t) x := by
   rw [derivField, slabTime_slabMk, space_slabMk]
 
-/-- The spatial derivatives of the potential up to order `k + 2` form bounded continuous fields. -/
+/-- The spatial derivatives of the potential up to order $`k + 2` form bounded continuous fields. -/
 private theorem exists_coe_eq_derivField {n : ℕ} (h : n ≤ k + 2) :
     ∃ g : slab (E := E) 0 T →ᵇ (E [×n]→L[ℝ] F), ⇑g = derivField hα₀ hα₁ f n := by
   rcases (show n ≤ k ∨ n = k + 1 ∨ n = k + 2 by omega) with hn | rfl | rfl
@@ -298,8 +308,8 @@ private theorem exists_coe_eq_derivField {n : ℕ} (h : n ≤ k + 2) :
       ContinuousLinearMap.compLeftContinuousBounded_apply,
       HolderSpace.toBoundedContinuousFunction_apply]
 
-/-- The spatial derivative `D_x^n w` of the potential as a bounded continuous field, for
-`n ≤ k + 2`, and zero otherwise. -/
+/-- The spatial derivative $`D_x^n w` of the potential as a bounded continuous field, for
+$`n \le k + 2`, and zero otherwise. -/
 private def derivFieldBCF (n : ℕ) : slab (E := E) 0 T →ᵇ (E [×n]→L[ℝ] F) :=
   if h : n ≤ k + 2 then (exists_coe_eq_derivField hα₀ hα₁ f h).choose else 0
 
@@ -308,18 +318,21 @@ private theorem derivFieldBCF_apply {n : ℕ} (h : n ≤ k + 2) (p : slab (E := 
   rw [derivFieldBCF, dite_eq_left h]
   exact congrFun (exists_coe_eq_derivField hα₀ hα₁ f h).choose_spec p
 
-/-- The term `D^m Δ^r w` of the field `∂ₜ^r D_x^m w`, as the `r`-fold contraction of `D_x^(m+2r) w`.
+/-- The term $`D^m \Delta^r w` of the field $`\partial_t^r D_x^m w`, as the {lean}`r`-fold
+contraction of $`D_x^{m+2r} w`.
 -/
 private def heatField (r m : ℕ) : slab (E := E) 0 T →ᵇ (E [×m]→L[ℝ] F) :=
   (iteratedTraceLastTwoL E F r m).compLeftContinuousBounded _
     (derivFieldBCF hα₀ hα₁ f (m + 2 * r))
 
-/-- The term `D^m Δ^a ∂ₜ^i f` of a field of the potential, as the `a`-fold contraction of the field
-`∂ₜ^i D_x^(m+2a) f` of `f`. -/
+/-- The term $`D^m \Delta^a \partial_t^i f` of a field of the potential, as the {lean}`a`-fold
+contraction of the field $`\partial_t^i D_x^{m+2a} f` of {lean}`f`. -/
 private def forcingField (m i a : ℕ) : slab (E := E) 0 T →ᵇ (E [×m]→L[ℝ] F) :=
   (iteratedTraceLastTwoL E F a m).compLeftContinuousBounded _ (mixedDerivL i (m + 2 * a) f)
 
-/-- The field `∂ₜ^r D_x^m w = D^m Δ^r w + ∑_{i < r} D^m Δ^(r-1-i) ∂ₜ^i f` of the potential. -/
+/-- The field
+$`\partial_t^r D_x^m w = D^m \Delta^r w + \sum_{i < r} D^m \Delta^{r-1-i} \partial_t^i f` of the
+potential. -/
 private def field (r m : ℕ) : slab (E := E) 0 T →ᵇ (E [×m]→L[ℝ] F) :=
   heatField hα₀ hα₁ f r m + ∑ i ∈ Finset.range r, forcingField f m i (r - 1 - i)
 
@@ -387,8 +400,8 @@ private theorem hasFDerivAt_field {r m : ℕ} (h : 2 * r + m + 1 ≤ k + 2) (t :
 
 /-! ### Time derivatives of the fields -/
 
-/-- Below the top two orders, the time derivative of `D_x^n w` is
-`Δ D_x^n w + D_x^n f`, with `Δ D_x^n w` the contraction of `D_x^(n+2) w`. -/
+/-- Below the top two orders, the time derivative of $`D_x^n w` is
+$`\Delta D_x^n w + D_x^n f`, with $`\Delta D_x^n w` the contraction of $`D_x^{n+2} w`. -/
 private theorem hasDerivWithinAt_derivFieldBCF {n : ℕ} (h : n ≤ k) (x : E) (t : Icc (0 : ℝ) T) :
     HasDerivWithinAt (ParabolicC2HolderSpace.timeExtension hT.le (derivFieldBCF hα₀ hα₁ f n) x)
       (traceLastTwoL E F n (derivFieldBCF hα₀ hα₁ f (n + 2) (slabMk x t)) +
@@ -471,8 +484,8 @@ private theorem hasDerivWithinAt_field {r m : ℕ} (h : 2 * r + m + 2 ≤ k + 2)
 
 /-! ### The Hölder conditions at the two top orders -/
 
-/-- The time slices of `D_x^(k+1) w`, the gradient of the potential of `D_x^k f`, are uniformly
-`(1 + α) / 2`-Hölder. -/
+/-- The time slices of $`D_x^{k+1} w`, the gradient of the potential of $`D_x^k f`, are uniformly
+$`(1 + \alpha) / 2`-Hölder. -/
 private theorem exists_holderWith_derivFieldBCF {n : ℕ} (hn : n = k + 1) :
     ∃ C, ∀ x : E, HolderWith C ((1 + α) / 2)
       fun t : Icc (0 : ℝ) T ↦ derivFieldBCF hα₀ hα₁ f n (slabMk x t) := by
@@ -497,7 +510,8 @@ private theorem exists_holderWith_derivFieldBCF {n : ℕ} (hn : n = k + 1) :
   rw [heq]
   exact (curryOne k E F).isometry.comp_holderWith hgrad
 
-/-- `D_x^(k+2) w`, the Hessian of the potential of `D_x^k f`, is parabolically `α`-Hölder. -/
+/-- $`D_x^{k+2} w`, the Hessian of the potential of $`D_x^k f`, is parabolically {lean}`α`-Hölder.
+-/
 private theorem memHolder_derivFieldBCF {n : ℕ} (hn : n = k + 2) :
     MemHolder α (derivFieldBCF hα₀ hα₁ f n : slab (E := E) 0 T → E [×n]→L[ℝ] F) := by
   subst hn
@@ -509,7 +523,8 @@ private theorem memHolder_derivFieldBCF {n : ℕ} (hn : n = k + 2) :
     (ParabolicC2HolderSpace.spatialSecondFDerivL (potential hα₀ hα₁ f k))).memHolder
   rwa [HolderSpace.coe_toBoundedContinuousFunction, ← heq] at hm
 
-/-- At the order `k + 1`, the time slices of the fields are uniformly `(1 + α) / 2`-Hölder. -/
+/-- At the order $`k + 1`, the time slices of the fields are uniformly $`(1 + \alpha) / 2`-Hölder.
+-/
 private theorem exists_holderWith_field {r m : ℕ} (h : 2 * r + m + 1 = k + 2) :
     ∃ C, ∀ x : E, HolderWith C ((1 + α) / 2)
       fun t : Icc (0 : ℝ) T ↦ field hα₀ hα₁ f r m (slabMk x t) := by
@@ -532,7 +547,7 @@ private theorem exists_holderWith_field {r m : ℕ} (h : 2 * r + m + 1 = k + 2) 
   have := Finset.mem_range.1 hi
   exact ContinuousLinearMap.holderWith_comp _ (hforce i (r - 1 - i) (by omega) x)
 
-/-- At the order `k + 2`, the fields are parabolically `α`-Hölder. -/
+/-- At the order $`k + 2`, the fields are parabolically {lean}`α`-Hölder. -/
 private theorem memHolder_field {r m : ℕ} (h : 2 * r + m = k + 2) :
     MemHolder α (field hα₀ hα₁ f r m : slab (E := E) 0 T → E [×m]→L[ℝ] F) := by
   have hheat := (memHolder_derivFieldBCF hα₀ hα₁ f (n := m + 2 * r) (by omega)).holderWith
@@ -556,9 +571,9 @@ private theorem memHolder_field {r m : ℕ} (h : 2 * r + m = k + 2) :
     ContinuousLinearMap.holderWith_comp _ hheat
   exact ⟨_, hheat'.add (HolderWith.sum hforce)⟩
 
-/-! ### The potential in the space of order `k + 2` -/
+/-! ### The potential in the space of order $`k + 2` -/
 
-/-- The Duhamel potential of `f`, as an element of the space of order `k + 2`. -/
+/-- The Duhamel potential of {lean}`f`, as an element of the space of order $`k + 2`. -/
 private def potentialK : ParabolicCkHolderSpace (k + 2) α E F hT :=
   mk (field hα₀ hα₁ f) (fun _ _ h t x ↦ hasFDerivAt_field hα₀ hα₁ f h t x)
     (fun _ _ h x t ↦ hasDerivWithinAt_field hα₀ hα₁ f h x t)
@@ -605,7 +620,7 @@ private theorem forcing_smul (c : ℝ) (j : ℕ) :
 
 end Fields
 
-/-- The Duhamel potential, as a linear map into the space of order `k + 2`. -/
+/-- The Duhamel potential, as a linear map into the space of order $`k + 2`. -/
 private def potentialLinear (hα₀ : 0 < α) (hα₁ : α < 1) :
     ParabolicCkHolderSpace k α E F hT →ₗ[ℝ] ParabolicCkHolderSpace (k + 2) α E F hT where
   toFun := potentialK hα₀ hα₁
@@ -616,7 +631,7 @@ private def potentialLinear (hα₀ : 0 < α) (hα₁ : α < 1) :
     simp only [coe_smul, Pi.smul_apply, potentialK_apply, potential, forcing_smul, map_smul,
       RingHom.id_apply, ContinuousMultilinearMap.curry0_apply, smul_apply]
 
-/-- The value of the potential at time `t` is at most `t` times the supremum of the forcing. -/
+/-- The value of the potential at time $`t` is at most $`t` times the supremum of the forcing. -/
 private theorem norm_potentialK_apply_le (hα₀ : 0 < α) (hα₁ : α < 1)
     (f : ParabolicCkHolderSpace k α E F hT)
     (p : slab (E := E) 0 T) : ‖potentialK hα₀ hα₁ f p‖ ≤ ‖f‖ * T := by
@@ -629,8 +644,8 @@ private theorem norm_potentialK_apply_le (hα₀ : 0 < α) (hα₁ : α < 1)
   rw [ParabolicC2HolderSpace.timeExtension_def]
   exact f.norm_apply_le _
 
-/-- **Closed graph.** If `fₙ → f` and the potentials of `fₙ` converge to `w`, then `w` is the
-potential of `f`: the values converge pointwise to both. -/
+/-- *Closed graph.* If $`f_n \to f` and the potentials of $`f_n` converge to {lean}`w`, then
+{lean}`w` is the potential of {lean}`f`: the values converge pointwise to both. -/
 private theorem eq_potentialK_of_tendsto (hα₀ : 0 < α) (hα₁ : α < 1)
     (u : ℕ → ParabolicCkHolderSpace k α E F hT)
     (f : ParabolicCkHolderSpace k α E F hT) (w : ParabolicCkHolderSpace (k + 2) α E F hT)
@@ -652,13 +667,14 @@ private theorem eq_potentialK_of_tendsto (hα₀ : 0 < α) (hα₁ : α < 1)
     exact norm_potentialK_apply_le hα₀ hα₁ _ p
   exact tendsto_nhds_unique h₁ h₂
 
-/-- **The Duhamel heat potential in `C_{par,b}^{k+2+α}`.** For `0 < α < 1` and `T > 0`, the
-Duhamel potential `w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds` of a forcing
-`f ∈ C_{par,b}^{k+α}(E × [0, T])` of any order `k`, extended constantly in time outside the slab,
-as a continuous linear map into `C_{par,b}^{k+2+α}(E × [0, T])`. Its values are given by
-`TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL_apply` and its fields, which make it a
-solution of `∂ₜw = Δw + f`, by
-`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatDuhamelPotentialL`. -/
+/-- *The Duhamel heat potential in $`C_{\mathrm{par},b}^{k+2+\alpha}`.* For $`0 < \alpha < 1` and
+$`T > 0`, the Duhamel potential $`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds` of a
+forcing $`f \in C_{\mathrm{par},b}^{k+\alpha}(E \times [0, T])` of any order {lean}`k`, extended
+constantly in time outside the slab, as a continuous linear map into
+$`C_{\mathrm{par},b}^{k+2+\alpha}(E \times [0, T])`. Its values are given by
+{forward}`TauCeti.ParabolicCkHolderSpace.heatDuhamelPotentialL_apply` and its fields, which make it
+a solution of $`\partial_t w = \Delta w + f`, by
+{forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatDuhamelPotentialL`. -/
 def heatDuhamelPotentialL (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T) :
     ParabolicCkHolderSpace k α E F hT →L[ℝ] ParabolicCkHolderSpace (k + 2) α E F hT :=
   ContinuousLinearMap.ofSeqClosedGraph (g := potentialLinear hα₀ hα₁)
@@ -680,23 +696,23 @@ theorem heatDuhamelPotentialL_apply (f : ParabolicCkHolderSpace k α E F hT)
       (p : ParabolicSpaceTime E).time (p : ParabolicSpaceTime E).space := by
   rw [heatDuhamelPotentialL_eq_potentialK, potentialK_apply_eq_heatDuhamelPotential]
 
-/-- **Zero initial value.** The Duhamel potential vanishes at the initial time `t = 0`. It is not
-a simp lemma because `simp` proves it from `heatDuhamelPotentialL_apply`. -/
+/-- *Zero initial value.* The Duhamel potential vanishes at the initial time $`t = 0`. It is not
+a simp lemma because {tactic}`simp` proves it from {name}`heatDuhamelPotentialL_apply`. -/
 theorem heatDuhamelPotentialL_apply_slabMk_zero (f : ParabolicCkHolderSpace k α E F hT) (x : E) :
     heatDuhamelPotentialL hα₀ hα₁ hT f (slabMk x ⟨0, left_mem_Icc.2 hT.le⟩) = 0 := by
   simp
 
-/-- **Zero initial trace.** The time slice of the Duhamel potential at `t = 0` vanishes. -/
+/-- *Zero initial trace.* The time slice of the Duhamel potential at $`t = 0` vanishes. -/
 @[simp]
 theorem spatialTraceL_heatDuhamelPotentialL_zero (f : ParabolicCkHolderSpace k α E F hT) :
     spatialTraceL ⟨0, left_mem_Icc.2 hT.le⟩ (heatDuhamelPotentialL hα₀ hα₁ hT f) = 0 := by
   ext x
   simp
 
-/-- **The fields of the Duhamel potential.** For `2 r + m ≤ k + 2`, the field `∂ₜ^r D_x^m w` of
-the Duhamel potential `w` of `f` is
-`D^m Δ^r w + ∑_{i < r} D^m Δ^(r-1-i) ∂ₜ^i f`, the time derivatives `∂ₜ^i f` taken within `[0, T]`.
-In particular `∂ₜw = Δw + f`. -/
+/-- *The fields of the Duhamel potential.* For $`2 r + m \le k + 2`, the field
+$`\partial_t^r D_x^m w` of the Duhamel potential $`w` of {lean}`f` is
+$`D^m \Delta^r w + \sum_{i < r} D^m \Delta^{r-1-i} \partial_t^i f`, the time derivatives
+$`\partial_t^i f` taken within $`[0, T]`. In particular $`\partial_t w = \Delta w + f`. -/
 theorem mixedDerivL_heatDuhamelPotentialL (f : ParabolicCkHolderSpace k α E F hT) {r m : ℕ}
     (h : 2 * r + m ≤ k + 2) (x : E) (t : Icc (0 : ℝ) T) :
     mixedDerivL r m (heatDuhamelPotentialL hα₀ hα₁ hT f) (slabMk x t) =
@@ -716,8 +732,8 @@ theorem mixedDerivL_heatDuhamelPotentialL (f : ParabolicCkHolderSpace k α E F h
   funext y
   rw [curry0_mixedDerivL_slabMk f (by omega)]
 
-/-- At order `k = 0` the Duhamel potential is the order-two Duhamel operator
-`TauCeti.heatDuhamelPotentialL` on `C_b^{α,α/2}`. -/
+/-- At order $`k = 0` the Duhamel potential is the order-two Duhamel operator
+{name}`TauCeti.heatDuhamelPotentialL` on $`C_b^{\alpha,\alpha/2}`. -/
 theorem equivParabolicC2HolderSpace_heatDuhamelPotentialL
     (f : ParabolicCkHolderSpace 0 α E F hT) :
     equivParabolicC2HolderSpace (heatDuhamelPotentialL hα₀ hα₁ hT f) =
@@ -730,8 +746,8 @@ theorem equivParabolicC2HolderSpace_heatDuhamelPotentialL
   simp only [ParabolicC2HolderSpace.timeExtension_def, equivHolderSpace_apply]
 
 
-/-- **The heat equation.** The time derivative of the Duhamel potential `w` of `f` is `Δw + f`, at
-every point of the closed slab. -/
+/-- *The heat equation.* The time derivative of the Duhamel potential $`w` of {lean}`f` is
+$`\Delta w + f`, at every point of the closed slab. -/
 theorem timeDerivL_heatDuhamelPotentialL_eq_laplacian_add (f : ParabolicCkHolderSpace k α E F hT)
     (p : slab (E := E) 0 T) :
     timeDerivL k α E F hT (heatDuhamelPotentialL hα₀ hα₁ hT f) p =

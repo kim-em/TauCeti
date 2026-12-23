@@ -10,44 +10,49 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Holder
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maps `√t` and `t ^ ((1 + α) / 2)` in the parabolic Hölder spaces
+# The maps $`\sqrt{t}` and $`t^{(1 + \alpha) / 2}` in the parabolic Hölder spaces
 
-On the slab `E × [0, T]`, `T > 0`, this file places two maps that depend on time alone in the
+On the slab $`E \times [0, T]`, $`T > 0`, this file places two maps that depend on time alone in the
 bounded parabolic Hölder spaces of orders zero, one and two. They show what the time regularity
 built into these spaces measures.
 
-* `u = √t` lies in `C_b^{α,α/2}` for `α ≤ 1`
-  (`TauCeti.exists_holderSpace_eq_sqrt_time`): its increments are at most `√|t - s|`, which
-  is at most the parabolic distance.
-* `u = √t` does not lie in the order-two space `C_b^{2+α,1+α/2}`, for any `α`
-  (`TauCeti.not_exists_parabolicC2HolderSpace_eq_sqrt_time`). Its time derivative
-  `1 / (2 √t)` is unbounded near `t = 0`, while the time derivative of an element is bounded on the
-  closed slab, its endpoint value being a one-sided derivative.
-* `u = √t` does not lie in the order-one space `C_{par,b}^{1+α}` when `α > 0`
-  (`TauCeti.not_exists_parabolicC1HolderSpace_eq_sqrt_time`): the quotient
-  `|√t - √0| / |t - 0| ^ ((1 + α) / 2) = t ^ (-α / 2)` is unbounded, so the temporal
-  `(1 + α) / 2`-seminorm that is part of the order-one norm is infinite. At `α = 0` the exponent is
-  `1 / 2`, and this obstruction disappears.
-* `u = t ^ ((1 + α) / 2)` lies in `C_{par,b}^{1+α}` for `α ≤ 1`, with temporal
-  `(1 + α) / 2`-seminorm at most `1`
-  (`TauCeti.exists_parabolicC1HolderSpace_eq_rpow_time_and_timeEHolderNorm_le_one`),
-  although for `α < 1` its time derivative is unbounded near `t = 0`: the order-one space asks for
-  fractional time regularity, not for a time derivative.
-* The temporal `α / 2`-seminorm of `u = t ^ ((1 + α) / 2)` on `[0, T]` is `√T`, for every `α ≤ 1`
-  (`TauCeti.timeEHolderNorm_div_two_rpow_time_eq_sqrt`); it stays bounded near `t = 0`.
+* $`u = \sqrt{t}` lies in $`C_b^{\alpha,\alpha/2}` for $`\alpha \le 1`
+  ({forward}`TauCeti.exists_holderSpace_eq_sqrt_time`): its increments are at most
+  $`\sqrt{|}t - s|`, which is at most the parabolic distance.
+* $`u = \sqrt{t}` does not lie in the order-two space $`C_b^{2+\alpha,1+\alpha/2}`, for any
+  $`\alpha` ({forward}`TauCeti.not_exists_parabolicC2HolderSpace_eq_sqrt_time`). Its time derivative
+  $`1 / (2 \sqrt{t})` is unbounded near $`t = 0`, while the time derivative of an element is bounded
+  on the closed slab, its endpoint value being a one-sided derivative.
+* $`u = \sqrt{t}` does not lie in the order-one space $`C_{\mathrm{par},b}^{1+\alpha}` when
+  $`\alpha > 0` ({forward}`TauCeti.not_exists_parabolicC1HolderSpace_eq_sqrt_time`): the quotient
+  $`|\sqrt{t} - \sqrt{0}| / |t - 0|^{(1 + \alpha) / 2} = t^{-\alpha / 2}` is unbounded, so the
+  temporal $`(1 + \alpha) / 2`-seminorm that is part of the order-one norm is infinite. At
+  $`\alpha = 0` the exponent is $`1 / 2`, and this obstruction disappears.
+* $`u = t^{(1 + \alpha) / 2}` lies in $`C_{\mathrm{par},b}^{1+\alpha}` for $`\alpha \le 1`, with
+  temporal $`(1 + \alpha) / 2`-seminorm at most $`1`
+  ({forward}`TauCeti.exists_parabolicC1HolderSpace_eq_rpow_time_and_timeEHolderNorm_le_one`),
+  although for $`\alpha < 1` its time derivative is unbounded near $`t = 0`: the order-one space
+  asks for fractional time regularity, not for a time derivative.
+* The temporal $`\alpha / 2`-seminorm of $`u = t^{(1 + \alpha) / 2}` on $`[0, T]` is $`\sqrt{T}`,
+  for every $`\alpha \le 1` ({forward}`TauCeti.timeEHolderNorm_div_two_rpow_time_eq_sqrt`); it stays
+  bounded near $`t = 0`.
 
-So the temporal seminorm of exponent `(1 + α) / 2` distinguishes `t ^ ((1 + α) / 2)` from `√t`; a
-definition of the order-one space without it would admit `√t`. For `α > 0` the two temporal
-exponents are not interchangeable, and `√t` is what shows it: both maps have finite temporal
-`α / 2`-seminorm (`√t` because it lies in `C_b^{α,α/2}`), but only `t ^ ((1 + α) / 2)` has finite
-temporal `(1 + α) / 2`-seminorm. At `α = 0` the two maps coincide (`t ^ (1 / 2) = √t`), so `√t`
-no longer separates the exponents `0` and `1 / 2`.
+So the temporal seminorm of exponent $`(1 + \alpha) / 2` distinguishes $`t^{(1 + \alpha) / 2}` from
+$`\sqrt{t}`; a definition of the order-one space without it would admit $`\sqrt{t}`. For
+$`\alpha > 0` the two temporal exponents are not interchangeable, and $`\sqrt{t}` is what shows it:
+both maps have finite temporal $`\alpha / 2`-seminorm ($`\sqrt{t}` because it lies in
+$`C_b^{\alpha,\alpha/2}`), but only $`t^{(1 + \alpha) / 2}` has finite temporal
+$`(1 + \alpha) / 2`-seminorm. At $`\alpha = 0` the two maps coincide ($`t^{1 / 2} = \sqrt{t}`), so
+$`\sqrt{t}` no longer separates the exponents $`0` and $`1 / 2`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 3.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 3.
 -/
 
 public section
@@ -61,8 +66,8 @@ open scoped NNReal ENNReal BoundedContinuousFunction
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {T : ℝ}
 
 omit [NormedSpace ℝ E] in
-/-- **`√t` is parabolically Hölder.** For `α ≤ 1`, the map `(x, t) ↦ √t` lies in `C_b^{α,α/2}` on
-the slab `E × [0, T]`. -/
+/-- *$`\sqrt{t}` is parabolically Hölder.* For $`\alpha \le 1`, the map $`(x, t) \mapsto \sqrt{t}`
+lies in $`C_b^{\alpha,\alpha/2}` on the slab $`E \times [0, T]`. -/
 theorem exists_holderSpace_eq_sqrt_time {α : ℝ≥0} (hα : α ≤ 1) (T : ℝ) :
     ∃ f : HolderSpace α (slab (E := E) 0 T) ℝ,
       ∀ p, f p = √(p : ParabolicSpaceTime E).time := by
@@ -87,9 +92,10 @@ theorem exists_holderSpace_eq_sqrt_time {α : ℝ≥0} (hα : α ≤ 1) (T : ℝ
     fun p ↦ HolderSpace.ofBoundedContinuousFunction_apply g hg p⟩
 
 open ParabolicC2HolderSpace in
-/-- **`√t` is not of order two.** For every `α`, no element of `C_b^{2+α,1+α/2}` on the slab
-`E × [0, T]`, `T > 0`, is the map `(x, t) ↦ √t`: the time derivative of an element is bounded on
-the closed slab, while `√t` is not Lipschitz in time at `t = 0`. -/
+/-- *$`\sqrt{t}` is not of order two.* For every {lean}`α`, no element of
+$`C_b^{2+\alpha,1+\alpha/2}` on the slab $`E \times [0, T]`, $`T > 0`, is the map
+$`(x, t) \mapsto \sqrt{t}`: the time derivative of an element is bounded on the closed slab, while
+$`\sqrt{t}` is not Lipschitz in time at $`t = 0`. -/
 theorem not_exists_parabolicC2HolderSpace_eq_sqrt_time {α : ℝ≥0} (hT : 0 < T) :
     ¬ ∃ f : ParabolicC2HolderSpace α E ℝ hT, ∀ p, f p = √(p : ParabolicSpaceTime E).time := by
   rintro ⟨f, hf⟩
@@ -99,9 +105,10 @@ theorem not_exists_parabolicC2HolderSpace_eq_sqrt_time {α : ℝ≥0} (hT : 0 < 
   rw [← Real.sqrt_eq_rpow]
   simpa [hf, abs_of_pos ht.1, abs_of_nonneg (Real.sqrt_nonneg t)] using h
 
-/-- **`√t` is not of order one.** For `α > 0`, no element of `C_{par,b}^{1+α}` on the slab
-`E × [0, T]`, `T > 0`, is the map `(x, t) ↦ √t`: its time slices would be `(1 + α) / 2`-Hölder,
-while `√t / t ^ ((1 + α) / 2) = t ^ (-α / 2)` is unbounded near `t = 0`. -/
+/-- *$`\sqrt{t}` is not of order one.* For $`\alpha > 0`, no element of
+$`C_{\mathrm{par},b}^{1+\alpha}` on the slab $`E \times [0, T]`, $`T > 0`, is the map
+$`(x, t) \mapsto \sqrt{t}`: its time slices would be $`(1 + \alpha) / 2`-Hölder, while
+$`\sqrt{t} / t^{(1 + \alpha) / 2} = t^{-\alpha / 2}` is unbounded near $`t = 0`. -/
 theorem not_exists_parabolicC1HolderSpace_eq_sqrt_time {α : ℝ≥0} (hα : 0 < α) (hT : 0 < T) :
     ¬ ∃ f : ParabolicC1HolderSpace α E ℝ 0 T, ∀ p, f p = √(p : ParabolicSpaceTime E).time := by
   rintro ⟨f, hf⟩
@@ -118,9 +125,10 @@ theorem not_exists_parabolicC1HolderSpace_eq_sqrt_time {α : ℝ≥0} (hα : 0 <
   simpa [hf, Subtype.dist_eq, Real.dist_eq, abs_of_pos ht.1, abs_of_nonneg (Real.sqrt_nonneg t)]
     using h
 
-/-- **`t ^ ((1 + α) / 2)` is of order one.** For `α ≤ 1`, the map `(x, t) ↦ t ^ ((1 + α) / 2)`
-lies in `C_{par,b}^{1+α}` on the slab `E × [0, T]`, with temporal `(1 + α) / 2`-seminorm at most
-`1`, although for `α < 1` its time derivative is unbounded near `t = 0`. -/
+/-- *$`t^{(1 + \alpha) / 2}` is of order one.* For $`\alpha \le 1`, the map
+$`(x, t) \mapsto t^{(1 + \alpha) / 2}` lies in $`C_{\mathrm{par},b}^{1+\alpha}` on the slab
+$`E \times [0, T]`, with temporal $`(1 + \alpha) / 2`-seminorm at most $`1`, although for
+$`\alpha < 1` its time derivative is unbounded near $`t = 0`. -/
 theorem exists_parabolicC1HolderSpace_eq_rpow_time_and_timeEHolderNorm_le_one {α : ℝ≥0}
     (hα : α ≤ 1) (T : ℝ) :
     ∃ f : ParabolicC1HolderSpace α E ℝ 0 T,
@@ -169,9 +177,10 @@ theorem exists_parabolicC1HolderSpace_eq_rpow_time_and_timeEHolderNorm_le_one {�
     rw [ParabolicC1HolderSpace.mk_apply]
 
 omit [NormedSpace ℝ E] in
-/-- **The temporal `α / 2`-seminorm of `t ^ ((1 + α) / 2)`.** For `α ≤ 1`, the temporal
-`α / 2`-seminorm of the map `(x, t) ↦ t ^ ((1 + α) / 2)` on the slab `E × [0, T]` is `√T`, for
-every such `α`. In particular it stays bounded near `t = 0`. -/
+/-- *The temporal $`\alpha / 2`-seminorm of $`t^{(1 + \alpha) / 2}`.* For $`\alpha \le 1`, the
+temporal $`\alpha / 2`-seminorm of the map $`(x, t) \mapsto t^{(1 + \alpha) / 2}` on the slab
+$`E \times [0, T]` is $`\sqrt{T}`, for every such {lean}`α`. In particular it stays bounded near
+$`t = 0`. -/
 theorem timeEHolderNorm_div_two_rpow_time_eq_sqrt {α : ℝ≥0} (hα : α ≤ 1) (T : ℝ) :
     timeEHolderNorm (α / 2) (fun p : slab (E := E) 0 T ↦
         (p : ParabolicSpaceTime E).time ^ (((1 + α) / 2 : ℝ≥0) : ℝ)) =

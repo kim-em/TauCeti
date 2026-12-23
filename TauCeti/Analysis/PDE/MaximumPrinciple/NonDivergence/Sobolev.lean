@@ -10,56 +10,63 @@ import TauCeti.Analysis.Calculus.Morse.Linearization
 import TauCeti.Analysis.Matrix.Contraction
 import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.Analysis.Sobolev.Wkp.Local.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of strong supersolutions and subsolutions by classical ones
 
 Equations in non-divergence form with measurable coefficients have, in general, only strong
-solutions: functions `u ∈ W^{2,p}`, with a continuous representative `ū`, satisfying
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere with the weak Hessian `D²u`. This file approximates them by
-classical supersolutions, so that estimates proved for `C²` functions pass to strong solutions.
+solutions: functions $`u \in W^{2,p}`, with a continuous representative {forward_lean}`ū`,
+satisfying $`\sum_{ij} a^{ij} \partial_i \partial_j u \le f` almost everywhere with the weak Hessian
+$`D^2u`. This file approximates them by classical supersolutions, so that estimates proved for
+$`C^2` functions pass to strong solutions.
 
-Mollifying `u` gives smooth functions `v` close to `ū` uniformly on a compact set `K` and with
-Hessians close to `D²u` in `Lᵖ(K)`
-(`TauCeti.Wkp.exists_contDiff_abs_sub_le_and_eLpNorm_fderiv_gradient_sub_le`). With the same
-coefficients, the principal parts of `v` and `u` differ by at most `N ‖D²v - D²u‖` almost
-everywhere, where `N` depends only on the dimension and a bound for the entries of the
-coefficients. This two-sided comparison serves solutions of equations as well as inequalities.
-In particular `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv ≤ f + N ‖D²v - D²u‖`, so `v` is a classical supersolution
-with a right-hand side whose positive part is at most `‖f⁺‖_{Lᵖ} + η` in `Lᵖ`. No regularity or
-measurability of the coefficients is needed.
+Mollifying $`u` gives smooth functions $`v` close to {forward_lean}`ū` uniformly on a compact set
+$`K` and with Hessians close to $`D^2u` in $`L^p(K)`
+({name}`TauCeti.Wkp.exists_contDiff_abs_sub_le_and_eLpNorm_fderiv_gradient_sub_le`). With the same
+coefficients, the principal parts of $`v` and $`u` differ by at most $`N \|D^2v - D^2u\|` almost
+everywhere, where $`N` depends only on the dimension and a bound for the entries of the
+coefficients. This two-sided comparison serves solutions of equations as well as inequalities. In
+particular $`\sum_{ij} a^{ij} \partial_i \partial_j v \le f + N \|D^2v - D^2u\|`, so $`v` is a
+classical supersolution with a right-hand side whose positive part is at most
+$`\|f^+\|_{L^p} + \eta` in $`L^p`. No regularity or measurability of the coefficients is needed.
 
-Shifting `v` up by `ζ` and dividing by `1 + 3 ζ` absorbs the error `η` in the right-hand side: the
-result `w` lies between `ū / (1 + 3 ζ)` and `(ū + 2 ζ) / (1 + 3 ζ)` on `K`, and its right-hand side
-obeys the same `Lᵖ` bound as `f⁺`. So `w ≥ 0` where `ū ≥ 0`, and `w ≤ 1` where `ū ≤ 1`, which is
-the form in which the Krylov–Safonov estimates consume supersolutions.
+Shifting $`v` up by $`\zeta` and dividing by $`1 + 3 \zeta` absorbs the error $`\eta` in the
+right-hand side: the result $`w` lies between $`\bar{u} / (1 + 3 \zeta)` and
+$`(\bar{u} + 2 \zeta) / (1 + 3 \zeta)` on $`K`, and its right-hand side obeys the same $`L^p` bound
+as $`f^+`. So $`w \ge 0` where {forward_lean}`ū ≥ 0`, and $`w \le 1` where {forward_lean}`ū ≤ 1`,
+which is the form in which the Krylov–Safonov estimates consume supersolutions.
 
-Subsolutions, `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f`, are approximated in the same way, now from below: shifting `v`
-down gives a smooth `w` with `ū - η ≤ w ≤ ū` on `K`, a classical subsolution whose right-hand
-side has negative part at most `‖f⁻‖_{Lᵖ} + η` in `Lᵖ`. This is the form in which the local maximum
-principle consumes subsolutions.
+Subsolutions, $`\sum_{ij} a^{ij} \partial_i \partial_j u \ge f`, are approximated in the same way,
+now from below: shifting $`v` down gives a smooth $`w` with $`\bar{u} - \eta \le w \le \bar{u}` on
+$`K`, a classical subsolution whose right-hand side has negative part at most
+$`\|f^-\|_{L^p} + \eta` in $`L^p`. This is the form in which the local maximum principle consumes
+subsolutions.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_sub_le_of_wkp`: smooth
-  functions uniformly close to `ū` whose principal parts are close to that of `u` in `Lᵖ`.
-* `TauCeti.PDE.exists_contDiff_abs_sub_le_and_sum_mul_fderiv_fderiv_le_of_wkp`: a strong
+* {forward}`TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_sub_le_of_wkp`:
+  smooth functions uniformly close to {forward_lean}`ū` whose principal parts are close to that of
+  $`u` in $`L^p`.
+* {forward}`TauCeti.PDE.exists_contDiff_abs_sub_le_and_sum_mul_fderiv_fderiv_le_of_wkp`: a strong
   supersolution is uniformly approximated by smooth classical supersolutions whose right-hand
-  sides have nearly the same `Lᵖ` norm of the positive part.
-* `TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp`: the same for
-  a two-sided bound `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`.
-* `TauCeti.PDE.exists_contDiff_div_le_and_sum_mul_fderiv_fderiv_le_of_wkp`: the rescaled
-  approximations, classical supersolutions whose right-hand sides obey a given `Lᵖ` bound for
-  `f⁺`.
-* `TauCeti.PDE.exists_contDiff_sub_le_and_le_sum_mul_fderiv_fderiv_of_wkp`: a strong subsolution
-  is approximated from below by smooth classical subsolutions whose right-hand sides have nearly
-  the same `Lᵖ` norm of the negative part.
+  sides have nearly the same $`L^p` norm of the positive part.
+* {forward}`TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp`: the
+  same for a two-sided bound $`\left|\sum_{ij} a^{ij} \partial_i \partial_j u\right| \le f`.
+* {forward}`TauCeti.PDE.exists_contDiff_div_le_and_sum_mul_fderiv_fderiv_le_of_wkp`: the rescaled
+  approximations, classical supersolutions whose right-hand sides obey a given $`L^p` bound for
+  $`f^+`.
+* {forward}`TauCeti.PDE.exists_contDiff_sub_le_and_le_sum_mul_fderiv_fderiv_of_wkp`: a strong
+  subsolution is approximated from below by smooth classical subsolutions whose right-hand sides
+  have nearly the same $`L^p` norm of the negative part.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 9.7 (the Krylov–Safonov estimates for `W^{2,n}` solutions).
-* L. C. Evans, *Partial Differential Equations*, §5.3.1 (interior mollification).
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 9.7 (the Krylov–Safonov estimates for $`W^{2,n}` solutions).
+* L. C. Evans, _Partial Differential Equations_, §5.3.1 (interior mollification).
 -/
 
 public section
@@ -75,8 +82,9 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The principal parts of a `C²` function `v` and of a second-order field `T` differ by at most
-`N ‖D²v - T‖`, where `N = n² max Λ 0 + 1` and `Λ` bounds the coefficient entries. -/
+/-- The principal parts of a $`C^2` function {lean}`v` and of a second-order field {lean}`T` differ
+by at most $`N \|D^2v - T\|`, where $`N = n^2 \max \Lambda 0 + 1` and {lean}`Λ` bounds the
+coefficient entries. -/
 private theorem abs_sum_mul_fderiv_fderiv_sub_le {v : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hv : ContDiffAt ℝ 2 v x) {A : Matrix ι ι ℝ} {Λ : ℝ}
     (hA : ∀ i j, |A i j| ≤ Λ) (T : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι) :
@@ -102,12 +110,14 @@ private theorem abs_sum_mul_fderiv_fderiv_sub_le {v : EuclideanSpace ℝ ι → 
         simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         nlinarith [le_max_right Λ 0]
 
-/-- **Mollified principal parts of a `W^{2,p}` function.** Let `u ∈ W^{2,p}(Ω)`, `p < ∞`, have a
-representative `ū` continuous on `Ω`, let `K ⊆ Ω` be compact and `S ⊆ K`, and let the
-coefficient entries be bounded by `Λ` almost everywhere on `S`. For every `η > 0` there are a smooth
-function `v` with `|v - ū| ≤ η` on `K` and a function `e` with `‖e‖_{Lᵖ(S)} ≤ η` such that the
-principal part `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv` differs from `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu`, taken with the weak Hessian, by at
-most `e` almost everywhere on `S`. The coefficients need not be measurable. -/
+/-- *Mollified principal parts of a $`W^{2,p}` function.* Let $`u \in W^{2,p}(\Omega)`,
+$`p < \infty`, have a representative {lean}`ū` continuous on {lean}`Ω`, let $`K \subseteq \Omega` be
+compact and $`S \subseteq K`, and let the coefficient entries be bounded by {lean}`Λ` almost
+everywhere on {lean}`S`. For every $`\eta > 0` there are a smooth function $`v` with
+$`|v - \bar{u}| \le \eta` on {lean}`K` and a function $`e` with $`\|e\|_{L^p(S)} \le \eta` such that
+the principal part $`\sum_{ij} a^{ij} \partial_i \partial_j v` differs from
+$`\sum_{ij} a^{ij} \partial_i \partial_j u`, taken with the weak Hessian, by at most $`e` almost
+everywhere on {lean}`S`. The coefficients need not be measurable. -/
 theorem exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_sub_le_of_wkp {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ ι)} (u : Wkp volume Ω p 2)
     {ū : EuclideanSpace ℝ ι → ℝ} (hcont : ContinuousOn ū Ω)
@@ -146,8 +156,9 @@ theorem exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_sub_le_of_wkp {
     _ = ENNReal.ofReal η := by rw [← ENNReal.ofReal_mul hN.le, mul_div_cancel₀ _ hN.ne']
 
 omit [DecidableEq ι] in
-/-- On `S ⊆ K ⊆ Ω`, adding `N` times the Hessian error `‖D²v - D²u‖` to a function `F` costs at most
-`N δ` in `Lᵖ(S)` when that error is at most `δ` in `Lᵖ(K)`. -/
+/-- On $`S \subseteq K \subseteq \Omega`, adding {lean}`N` times the Hessian error
+$`\|D^2v - D^2u\|` to a function {lean}`F` costs at most $`N \delta` in $`L^p(S)` when that error is
+at most {lean}`δ` in $`L^p(K)`. -/
 private theorem eLpNorm_add_smul_norm_fderiv_gradient_sub_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Ω : Opens (EuclideanSpace ℝ ι)} (u : Wkp volume Ω p 2) {v : EuclideanSpace ℝ ι → ℝ}
     {K S : Set (EuclideanSpace ℝ ι)} (hKΩ : K ⊆ Ω) (hSK : S ⊆ K) {δ : ℝ}
@@ -170,12 +181,14 @@ private theorem eLpNorm_add_smul_norm_fderiv_gradient_sub_le {p : ℝ≥0∞} [F
         exact (eLpNorm_mono_measure _ (Measure.restrict_mono hSK le_rfl)).trans hvH
     _ = _ := by rw [← ENNReal.ofReal_mul hN]
 
-/-- **Approximation of a strong supersolution by classical ones.** Let `u ∈ W^{2,p}(Ω)`, `p < ∞`,
-have a representative `ū` continuous on `Ω`, let `K ⊆ Ω` be compact and `S ⊆ K`, and suppose that
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere on `S` for the weak Hessian, with coefficient entries
-bounded by `Λ` almost everywhere on `S`. For every `η > 0` there are a smooth function `v` with
-`|v - ū| ≤ η` on `K` and a function `g` with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv ≤ g` at every point of `S` and
-`‖g⁺‖_{Lᵖ(S)} ≤ ‖f⁺‖_{Lᵖ(S)} + η`. The coefficients need not be measurable. -/
+/-- *Approximation of a strong supersolution by classical ones.* Let $`u \in W^{2,p}(\Omega)`,
+$`p < \infty`, have a representative {lean}`ū` continuous on {lean}`Ω`, let $`K \subseteq \Omega` be
+compact and $`S \subseteq K`, and suppose that $`\sum_{ij} a^{ij} \partial_i \partial_j u \le f`
+almost everywhere on {lean}`S` for the weak Hessian, with coefficient entries bounded by {lean}`Λ`
+almost everywhere on {lean}`S`. For every $`\eta > 0` there are a smooth function $`v` with
+$`|v - \bar{u}| \le \eta` on {lean}`K` and a function $`g` with
+$`\sum_{ij} a^{ij} \partial_i \partial_j v \le g` at every point of {lean}`S` and
+$`\|g^+\|_{L^p(S)} \le \|f^+\|_{L^p(S)} + \eta`. The coefficients need not be measurable. -/
 theorem exists_contDiff_abs_sub_le_and_sum_mul_fderiv_fderiv_le_of_wkp {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ ι)} (u : Wkp volume Ω p 2)
     {ū : EuclideanSpace ℝ ι → ℝ} (hcont : ContinuousOn ū Ω)
@@ -214,12 +227,14 @@ theorem exists_contDiff_abs_sub_le_and_sum_mul_fderiv_fderiv_le_of_wkp {p : ℝ�
         eLpNorm_add_le Fact.out
     _ ≤ _ := by gcongr
 
-/-- **Approximation of a strong subsolution by classical ones.** Let `u ∈ W^{2,p}(Ω)`, `p < ∞`,
-have a representative `ū` continuous on `Ω`, let `K ⊆ Ω` be compact and `S ⊆ K`, and suppose that
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f` almost everywhere on `S` for the weak Hessian, with coefficient entries
-bounded by `Λ` almost everywhere on `S`. For every `η > 0` there are a smooth function `w` with
-`ū - η ≤ w ≤ ū` on `K` and a function `g` with `g ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼw` at every point of `S` and
-`‖g⁻‖_{Lᵖ(S)} ≤ ‖f⁻‖_{Lᵖ(S)} + η`. The coefficients need not be measurable. -/
+/-- *Approximation of a strong subsolution by classical ones.* Let $`u \in W^{2,p}(\Omega)`,
+$`p < \infty`, have a representative {lean}`ū` continuous on {lean}`Ω`, let $`K \subseteq \Omega` be
+compact and $`S \subseteq K`, and suppose that $`\sum_{ij} a^{ij} \partial_i \partial_j u \ge f`
+almost everywhere on {lean}`S` for the weak Hessian, with coefficient entries bounded by {lean}`Λ`
+almost everywhere on {lean}`S`. For every $`\eta > 0` there are a smooth function $`w` with
+$`\bar{u} - \eta \le w \le \bar{u}` on {lean}`K` and a function $`g` with
+$`g \le \sum_{ij} a^{ij} \partial_i \partial_j w` at every point of {lean}`S` and
+$`\|g^-\|_{L^p(S)} \le \|f^-\|_{L^p(S)} + \eta`. The coefficients need not be measurable. -/
 theorem exists_contDiff_sub_le_and_le_sum_mul_fderiv_fderiv_of_wkp {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ ι)} (u : Wkp volume Ω p 2)
     {ū : EuclideanSpace ℝ ι → ℝ} (hcont : ContinuousOn ū Ω)
@@ -289,12 +304,15 @@ theorem exists_contDiff_sub_le_and_le_sum_mul_fderiv_fderiv_of_wkp {p : ℝ≥0�
         rw [mul_div_assoc', div_le_iff₀ (by positivity)]
         nlinarith
 
-/-- **Approximation of a two-sided strong inequality by classical ones.** Let `u ∈ W^{2,p}(Ω)`,
-`p < ∞`, have a representative `ū` continuous on `Ω`, let `K ⊆ Ω` be compact and `S ⊆ K`, and
-suppose that `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere on `S` for the weak Hessian, with coefficient
-entries bounded by `Λ` almost everywhere on `S`. For every `η > 0` there are a smooth function `v`
-with `|v - ū| ≤ η` on `K` and a function `g` with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv| ≤ g` at every point of `S` and
-`‖g‖_{Lᵖ(S)} ≤ ‖f‖_{Lᵖ(S)} + η`. The coefficients need not be measurable. -/
+/-- *Approximation of a two-sided strong inequality by classical ones.* Let
+$`u \in W^{2,p}(\Omega)`, $`p < \infty`, have a representative {lean}`ū` continuous on {lean}`Ω`,
+let $`K \subseteq \Omega` be compact and $`S \subseteq K`, and suppose that
+$`\left|\sum_{ij} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere on {lean}`S` for
+the weak Hessian, with coefficient entries bounded by {lean}`Λ` almost everywhere on {lean}`S`. For
+every $`\eta > 0` there are a smooth function $`v` with $`|v - \bar{u}| \le \eta` on {lean}`K` and a
+function $`g` with $`\left|\sum_{ij} a^{ij} \partial_i \partial_j v\right| \le g` at every point of
+{lean}`S` and $`\|g\|_{L^p(S)} \le \|f\|_{L^p(S)} + \eta`. The coefficients need not be measurable.
+-/
 theorem exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ ι)} (u : Wkp volume Ω p 2)
     {ū : EuclideanSpace ℝ ι → ℝ} (hcont : ContinuousOn ū Ω)
@@ -327,13 +345,15 @@ theorem exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp {p : 
         eLpNorm_add_le Fact.out
     _ ≤ _ := by gcongr
 
-/-- **Rescaled approximation of a strong supersolution.** Let `u ∈ W^{2,p}(Ω)`, `p < ∞`, have a
-representative `ū` continuous on `Ω`, let `K ⊆ Ω` be compact and `S ⊆ K`, and suppose that
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere on `S` for the weak Hessian, with coefficient entries
-bounded by `Λ` almost everywhere on `S` and `‖f⁺‖_{Lᵖ(S)} ≤ M` for some `M > 0`. For every `ζ > 0`
-there are a smooth function `w` with `ū / (1 + 3 ζ) ≤ w ≤ (ū + 2 ζ) / (1 + 3 ζ)` on `K` and a
-function `g` with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼw ≤ g` at every point of `S` and `‖g⁺‖_{Lᵖ(S)} ≤ M`. The
-coefficients need not be measurable. -/
+/-- *Rescaled approximation of a strong supersolution.* Let $`u \in W^{2,p}(\Omega)`, $`p < \infty`,
+have a representative {lean}`ū` continuous on {lean}`Ω`, let $`K \subseteq \Omega` be compact and
+$`S \subseteq K`, and suppose that $`\sum_{ij} a^{ij} \partial_i \partial_j u \le f` almost
+everywhere on {lean}`S` for the weak Hessian, with coefficient entries bounded by {lean}`Λ` almost
+everywhere on {lean}`S` and $`\|f^+\|_{L^p(S)} \le M` for some $`M > 0`. For every $`\zeta > 0`
+there are a smooth function $`w` with
+$`\bar{u} / (1 + 3 \zeta) \le w \le (\bar{u} + 2 \zeta) / (1 + 3 \zeta)` on {lean}`K` and a function
+$`g` with $`\sum_{ij} a^{ij} \partial_i \partial_j w \le g` at every point of {lean}`S` and
+$`\|g^+\|_{L^p(S)} \le M`. The coefficients need not be measurable. -/
 theorem exists_contDiff_div_le_and_sum_mul_fderiv_fderiv_le_of_wkp {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ ι)} (u : Wkp volume Ω p 2)
     {ū : EuclideanSpace ℝ ι → ℝ} (hcont : ContinuousOn ū Ω)

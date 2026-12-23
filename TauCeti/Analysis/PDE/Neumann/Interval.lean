@@ -9,58 +9,64 @@ public import TauCeti.Analysis.Sobolev.W1p.Interval.Representative
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.Analysis.Sobolev.W1p.Interval.Energy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Neumann problem for `-u''` on an interval
+# The Neumann problem for $`-u''` on an interval
 
-On a bounded interval `(a, b)` of the real line, the energy form of `-u''` is `∫_a^b u' v'`, and
-the boundary of `(a, b)` is the two endpoints, on which surface measure is counting measure. For
-`f ∈ L¹(a, b)` and boundary data `h₀, h₁ ∈ ℝ`, the weak form of the **Neumann problem**
+On a bounded interval $`(a, b)` of the real line, the energy form of $`-u''` is $`\int_a^b u' v'`,
+and the boundary of $`(a, b)` is the two endpoints, on which surface measure is counting measure.
+For $`f \in L^1(a, b)` and boundary data $`h_0, h_1 \in \mathbb{R}`, the weak form of the *Neumann
+problem*
 
-`-u'' = f` in `(a, b)`, `-u'(a) = h₀`, `u'(b) = h₁`
+$`-u'' = f` in $`(a, b)`, $`-u'(a) = h_0`, $`u'(b) = h_1`
 
-asks for `u ∈ H¹(a, b)` with
+asks for $`u \in H^1(a, b)` with
 
-`∫_a^b u' v' = ∫_a^b f v + h₀ v(a) + h₁ v(b)` for every `v ∈ H¹(a, b)`,
+$`\int_a^b u' v' = \int_a^b f v + h_0 v(a) + h_1 v(b)` for every $`v \in H^1(a, b)`,
 
-where `v(a)` and `v(b)` are the endpoint values of the continuous representative
-(`TauCeti.W1p.intervalTraceL`). The data `h₀, h₁` are the outward conormal derivatives: the outward
-normal is `-1` at `a` and `+1` at `b`. On an interval the problem is solved explicitly, through the
-flux `u'`.
+where $`v(a)` and $`v(b)` are the endpoint values of the continuous representative
+({name}`TauCeti.W1p.intervalTraceL`). The data $`h_0, h_1` are the outward conormal derivatives: the
+outward normal is $`-1` at $`a` and $`+1` at $`b`. On an interval the problem is solved explicitly,
+through the flux $`u'`.
 
 * The problem has a weak solution exactly when the datum annihilates the constants,
-  `∫_a^b f + h₀ + h₁ = 0`
-  (`TauCeti.PDE.exists_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`), as testing with
-  `v = 1` shows.
-* Its weak solutions are then exactly the functions `C - ∫_a^x (h₀ + ∫_a^s f) ds`, `C ∈ ℝ`
-  (`TauCeti.PDE.forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`): unique up to an additive
-  constant.
+  $`\int_a^b f + h_0 + h_1 = 0`
+  ({forward}`TauCeti.PDE.exists_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`), as testing
+  with $`v = 1` shows.
+* Its weak solutions are then exactly the functions
+  $`C - \int_a^x \left(h_0 + \int_a^s f\right) ds`, $`C \in \mathbb{R}`
+  ({forward}`TauCeti.PDE.forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`): unique up to an
+  additive constant.
 
-The flux `-h₀ - ∫_a^x f` of the explicit solution has the prescribed boundary values
-(`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gradient_eq`).
-Uniqueness comes from testing the equation of the difference `w` of two solutions with `w` itself:
-`∫_a^b w'² = 0`, so `w` is constant.
+The flux $`-h_0 - \int_a^x f` of the explicit solution has the prescribed boundary values
+({name}`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gradient_eq`).
+Uniqueness comes from testing the equation of the difference $`w` of two solutions with $`w` itself:
+$`\int_a^b w'^2 = 0`, so $`w` is constant.
 
-On `(0, 1)` with `f = 1` this gives the standard examples:
+On $`(0, 1)` with $`f = 1` this gives the standard examples:
 
-* with `h₀ = h₁ = 0` there is no weak solution, since `∫_0^1 1 = 1 ≠ 0`
-  (`TauCeti.PDE.not_exists_forall_setIntegral_gradient_mul_gradient_eq_Ioo_zero_one`);
-* with `h₀ = 0` and `h₁ = -1` the compatibility condition holds, and the weak solutions are exactly
-  `C - x²/2`
-  (`TauCeti.PDE.forall_setIntegral_gradient_mul_gradient_eq_sub_iff_Ioo_zero_one`).
+* with $`h_0 = h_1 = 0` there is no weak solution, since $`\int_0^1 1 = 1 \ne 0`
+  ({forward}`TauCeti.PDE.not_exists_forall_setIntegral_gradient_mul_gradient_eq_Ioo_zero_one`);
+* with $`h_0 = 0` and $`h_1 = -1` the compatibility condition holds, and the weak solutions are
+  exactly $`C - x^2/2`
+  ({forward}`TauCeti.PDE.forall_setIntegral_gradient_mul_gradient_eq_sub_iff_Ioo_zero_one`).
 
 The sign of the boundary term in the compatibility condition matters: the condition
-`∫_a^b f = h₀ + h₁`, with the opposite sign, does not characterize solvability on any interval (in
-the `TauCeti.PDE` namespace,
-`not_forall_exists_forall_setIntegral_gradient_mul_gradient_eq_iff_setIntegral_eq_add_Ioo`).
-On `(0, 1)` with `f = 1`, `h₀ = 0` and `h₁ = -1` the problem is solvable, while that condition reads
-`1 = -1`.
+$`\int_a^b f = h_0 + h_1`, with the opposite sign, does not characterize solvability on any interval
+(see
+{forward (full := TauCeti.PDE.not_forall_exists_forall_setIntegral_gradient_mul_gradient_eq_iff_setIntegral_eq_add_Ioo)}`not_forall_exists_forall_setIntegral_gradient_mul_gradient_eq_iff_setIntegral_eq_add_Ioo`).
+On $`(0, 1)` with $`f = 1`, $`h_0 = 0` and $`h_1 = -1` the problem is solvable, while that condition
+reads $`1 = -1`.
 
-The mixed problem on an interval is in `TauCeti/Analysis/PDE/MixedProblem/Interval.lean`.
+The mixed problem on an interval is in
+{module -checked}`TauCeti.Analysis.PDE.MixedProblem.Interval`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Problem 47,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Problem 47,
   part B (the Neumann problem on an interval and its compatibility condition).
 -/
 
@@ -77,10 +83,10 @@ variable {a b : ℝ}
 local instance : IsFiniteMeasure (volume.restrict
     ((⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) : Set ℝ)) := ⟨by simp⟩
 
-/-- **The compatibility condition of the Neumann problem on an interval.** For `f ∈ L¹(a, b)` and
-boundary data `h₀, h₁`, the weak Neumann problem
-`∫_a^b u' v' = ∫_a^b f v + h₀ v(a) + h₁ v(b)` for every `v ∈ H¹(a, b)` has a solution
-`u ∈ H¹(a, b)` exactly when `∫_a^b f + h₀ + h₁ = 0`. -/
+/-- *The compatibility condition of the Neumann problem on an interval.* For $`f \in L^1(a, b)` and
+boundary data $`h_0, h_1`, the weak Neumann problem
+$`\int_a^b u' v' = \int_a^b f v + h_0 v(a) + h_1 v(b)` for every $`v \in H^1(a, b)` has a solution
+$`u \in H^1(a, b)` exactly when $`\int_a^b f + h_0 + h_1 = 0`. -/
 theorem exists_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo (hab : a < b) {f : ℝ → ℝ}
     (hf : IntegrableOn f (Ioo a b)) (h₀ h₁ : ℝ) :
     (∃ u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2, ∀ v : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2,
@@ -116,11 +122,11 @@ theorem exists_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo (hab : a < b)
     rw [hu, show -h₀ - ∫ t in Ioo a b, f t = h₁ by linarith]
     ring
 
-/-- **The weak solutions of the Neumann problem on an interval.** Under the compatibility condition
-`∫_a^b f + h₀ + h₁ = 0`, a class `u ∈ H¹(a, b)` solves the weak Neumann problem
-`∫_a^b u' v' = ∫_a^b f v + h₀ v(a) + h₁ v(b)` for every `v ∈ H¹(a, b)` exactly when its continuous
-representative is `C - ∫_a^x (h₀ + ∫_a^s f) ds` for a constant `C`: the solution is unique up to an
-additive constant. -/
+/-- *The weak solutions of the Neumann problem on an interval.* Under the compatibility condition
+$`\int_a^b f + h_0 + h_1 = 0`, a class $`u \in H^1(a, b)` solves the weak Neumann problem
+$`\int_a^b u' v' = \int_a^b f v + h_0 v(a) + h_1 v(b)` for every $`v \in H^1(a, b)` exactly when its
+continuous representative is $`C - \int_a^x \left(h_0 + \int_a^s f\right) ds` for a constant $`C`:
+the solution is unique up to an additive constant. -/
 theorem forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo (hab : a < b) {f : ℝ → ℝ}
     (hf : IntegrableOn f (Ioo a b)) {h₀ h₁ : ℝ} (hc : (∫ t in Ioo a b, f t) + h₀ + h₁ = 0)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2) :
@@ -163,10 +169,10 @@ theorem forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo (hab : a < b) {f : �
     rw [hu₁v, ← hRHS]
     ring
 
-/-! ### The examples on `(0, 1)` -/
+/-! ### The examples on $`(0, 1)` -/
 
-/-- **The Neumann problem `-u'' = 1` with zero Neumann data on `(0, 1)` has no weak solution**:
-the datum does not annihilate the constants, since `∫_0^1 1 = 1 ≠ 0`. -/
+/-- *The Neumann problem $`-u'' = 1` with zero Neumann data on $`(0, 1)` has no weak solution*:
+the datum does not annihilate the constants, since $`\int_0^1 1 = 1 \ne 0`. -/
 theorem not_exists_forall_setIntegral_gradient_mul_gradient_eq_Ioo_zero_one :
     ¬∃ u : W1p volume ⟨Ioo 0 1, isOpen_Ioo⟩ 2, ∀ v : W1p volume ⟨Ioo 0 1, isOpen_Ioo⟩ 2,
       ∫ t in Ioo 0 1, W1p.gradient u t * W1p.gradient v t = ∫ t in Ioo 0 1, W1p.value v t := by
@@ -177,10 +183,10 @@ theorem not_exists_forall_setIntegral_gradient_mul_gradient_eq_Ioo_zero_one :
   rw [h]
   norm_num
 
-/-- **The Neumann problem `-u'' = 1`, `-u'(0) = 0`, `u'(1) = -1` on `(0, 1)`.** The compatibility
-condition `∫_0^1 1 + 0 + (-1) = 0` holds, and a class `u ∈ H¹(0, 1)` satisfies
-`∫_0^1 u' v' = ∫_0^1 v - v(1)` for every `v ∈ H¹(0, 1)` exactly when it is `C - x²/2` for a
-constant `C`. -/
+/-- *The Neumann problem $`-u'' = 1`, $`-u'(0) = 0`, $`u'(1) = -1` on $`(0, 1)`.* The compatibility
+condition $`\int_0^1 1 + 0 + (-1) = 0` holds, and a class $`u \in H^1(0, 1)` satisfies
+$`\int_0^1 u' v' = \int_0^1 v - v(1)` for every $`v \in H^1(0, 1)` exactly when it is $`C - x^2/2`
+for a constant $`C`. -/
 theorem forall_setIntegral_gradient_mul_gradient_eq_sub_iff_Ioo_zero_one
     (u : W1p volume ⟨Ioo 0 1, isOpen_Ioo⟩ 2) :
     (∀ v : W1p volume ⟨Ioo 0 1, isOpen_Ioo⟩ 2,
@@ -196,13 +202,13 @@ theorem forall_setIntegral_gradient_mul_gradient_eq_sub_iff_Ioo_zero_one
   refine exists_congr fun C => forall_congr' fun t => ?_
   ring_nf
 
-/-- **The compatibility condition with the opposite sign of the boundary term is wrong.** On every
-interval `(a, b)`, the condition `∫_a^b f = h₀ + h₁` does not characterize the solvability of the
-weak Neumann problem `∫_a^b u' v' = ∫_a^b f v + h₀ v(a) + h₁ v(b)`: for `f = 1`, `h₀ = 0` and
-`h₁ = a - b` the problem is solvable, since `∫_a^b f + h₀ + h₁ = 0`, while `∫_a^b f = b - a` is not
-`h₀ + h₁ = a - b`. On `(0, 1)` this is the datum `h₁ = -1`, for which the condition reads
-`1 = -1`. The correct condition is `∫_a^b f + h₀ + h₁ = 0`
-(`TauCeti.PDE.exists_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`). -/
+/-- *The compatibility condition with the opposite sign of the boundary term is wrong.* On every
+interval $`(a, b)`, the condition $`\int_a^b f = h_0 + h_1` does not characterize the solvability of
+the weak Neumann problem $`\int_a^b u' v' = \int_a^b f v + h_0 v(a) + h_1 v(b)`: for $`f = 1`,
+$`h_0 = 0` and $`h_1 = a - b` the problem is solvable, since $`\int_a^b f + h_0 + h_1 = 0`, while
+$`\int_a^b f = b - a` is not $`h_0 + h_1 = a - b`. On $`(0, 1)` this is the datum $`h_1 = -1`, for
+which the condition reads $`1 = -1`. The correct condition is $`\int_a^b f + h_0 + h_1 = 0`
+({name}`TauCeti.PDE.exists_forall_setIntegral_gradient_mul_gradient_eq_iff_Ioo`). -/
 theorem not_forall_exists_forall_setIntegral_gradient_mul_gradient_eq_iff_setIntegral_eq_add_Ioo
     (hab : a < b) :
     ¬∀ f : ℝ → ℝ, IntegrableOn f (Ioo a b) → ∀ h₀ h₁ : ℝ,

@@ -23965,3 +23965,132 @@ TauCeti/Analysis/PDE/Regularity/Boundary/LowerRange.lean: {'math': 229, 'name': 
 TauCeti/Analysis/PDE/Regularity/Boundary/ScalarBootstrap.lean: {'math': 21, 'module': 3, 'name': 2, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
 TauCeti/Analysis/PDE/Regularity/Boundary/ScalarDivergence.lean: {'math': 104, 'todo': 21, 'name': 5, 'forward': 1, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=2 todo=21 long=0
 TauCeti/Analysis/PDE/Regularity/Boundary/Meyers.lean: {'math': 379, 'todo': 68, 'name': 16, 'forward': 16, 'lean': 33} tables=0 remaining=2 todo=68 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/Oscillation.lean: {'math': 308, 'todo': 71, 'forward': 16, 'name': 6, 'forward_lean': 8, 'lean': 42} tables=0 remaining=16 todo=71 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/Normalized.lean: {'todo': 93, 'math': 435, 'name': 21, 'forward': 15, 'module': 4, 'lean': 74} tables=0 remaining=8 todo=93 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/SharpFunctionMethod.lean: {'todo': 37, 'math': 154, 'forward': 1, 'name': 4, 'lean': 22} tables=0 remaining=18 todo=37 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/Schauder.lean: {'todo': 42, 'math': 230, 'forward': 2, 'module-unchecked': 1, 'name': 11, 'lean': 50} tables=0 remaining=3 todo=42 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/SmallMeanOscillation.lean: {'math': 126, 'todo': 36, 'forward': 3, 'name': 5, 'lean': 7} tables=0 remaining=4 todo=36 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/SecondDerivatives.lean: {'todo': 94, 'math': 221, 'forward': 8, 'name': 18, 'lean': 138} tables=0 remaining=6 todo=94 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/System.lean: {'math': 92, 'todo': 28, 'name': 2, 'module': 1, 'forward': 5, 'lean': 14} tables=0 remaining=3 todo=28 long=0
+TauCeti/Analysis/PDE/Regularity/Classical.lean: {'math': 31, 'name': 2, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/PDE/Regularity/Crossover.lean: {'math': 59, 'todo': 27, 'name': 3, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=27 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/VanishingMeanOscillation.lean: {'math': 255, 'todo': 47, 'forward': 5, 'name': 11, 'module': 1, 'lean': 42, 'forward_lean': 1} tables=0 remaining=1 todo=47 long=0
+TauCeti/Analysis/PDE/Regularity/ConstantCoefficientDecay.lean: {'math': 147, 'todo': 66, 'name': 9, 'module': 1, 'forward': 11, 'lean': 32} tables=0 remaining=0 todo=66 long=0
+TauCeti/Analysis/PDE/Regularity/Boundary/VariableCoefficientDecay.lean: {'todo': 56, 'math': 205, 'forward': 3, 'module': 1, 'name': 8, 'lean': 45} tables=0 remaining=0 todo=56 long=0
+TauCeti/Analysis/PDE/Regularity/CuspCoefficient.lean: {'math': 71, 'todo': 8, 'forward': 3, 'lean': 14, 'name': 3} tables=0 remaining=2 todo=8 long=0
+TauCeti/Analysis/PDE/Regularity/CurvedBoundary/Normalized.lean: {'math': 151, 'todo': 68, 'name': 10, 'module': 2, 'forward': 4, 'lean': 32} tables=0 remaining=1 todo=68 long=0
+TauCeti/Analysis/PDE/Regularity/DeGiorgiExponent.lean: {'todo': 50, 'math': 55, 'name': 5, 'module': 1, 'forward_lean': 2, 'forward': 4, 'lean': 15} tables=0 remaining=13 todo=50 long=0
+TauCeti/Analysis/PDE/Regularity/CurvedBoundary/HigherOrderEstimate.lean: {'math': 261, 'todo': 41, 'name': 17, 'forward': 7, 'module': 1, 'lean': 64} tables=0 remaining=1 todo=41 long=0
+TauCeti/Analysis/PDE/Regularity/DiscontinuousDatum.lean: {'todo': 3, 'math': 89, 'forward': 4, 'name': 1, 'lean': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/PDE/Regularity/DifferentiatedEquation.lean: {'math': 76, 'todo': 46, 'module-unchecked': 2, 'name': 2, 'forward': 7, 'lean': 32} tables=0 remaining=3 todo=46 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/BoundaryData.lean: {'math': 136, 'todo': 25, 'forward': 2, 'name': 3, 'lean': 29} tables=0 remaining=6 todo=25 long=0
+TauCeti/Analysis/PDE/Regularity/CurvedBoundary.lean: {'math': 437, 'todo': 57, 'forward': 23, 'name': 25, 'module-unchecked': 1, 'lean': 132} tables=0 remaining=7 todo=57 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/BoundedDomain.lean: {'math': 121, 'todo': 16, 'forward': 4, 'name': 4, 'lean': 38} tables=0 remaining=4 todo=16 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/Basic.lean: {'math': 256, 'todo': 51, 'name': 14, 'forward': 2, 'lean': 37, 'forward_lean': 1} tables=0 remaining=0 todo=51 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/Global.lean: {'math': 118, 'todo': 11, 'forward': 7, 'name': 7, 'lean': 29} tables=0 remaining=3 todo=11 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/Interval.lean: {'math': 140, 'todo': 29, 'forward': 7, 'forward_lean': 6, 'module-unchecked': 2, 'name': 7, 'lean': 25} tables=0 remaining=7 todo=29 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/CurvedBoundary.lean: {'math': 199, 'todo': 36, 'forward': 4, 'name': 7, 'lean': 89} tables=0 remaining=11 todo=36 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/FlatBoundary.lean: {'todo': 63, 'math': 312, 'forward': 2, 'module': 3, 'module-unchecked': 1, 'name': 5, 'lean': 66} tables=0 remaining=2 todo=63 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/Line.lean: {'math': 218, 'todo': 19, 'lean': 41, 'forward': 4, 'name': 12, 'module': 2} tables=0 remaining=1 todo=19 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/ZeroOrder.lean: {'math': 131, 'module': 1, 'todo': 15, 'forward': 1, 'name': 9, 'forward_lean': 2, 'lean': 32} tables=0 remaining=4 todo=15 long=0
+TauCeti/Analysis/PDE/Regularity/FiniteDifferentiation.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/Morrey.lean: {'math': 256, 'todo': 66, 'forward': 7, 'name': 16, 'lean': 79} tables=0 remaining=9 todo=66 long=0
+TauCeti/Analysis/PDE/Regularity/FlatBoundary/Estimate.lean: {'math': 36, 'forward': 4, 'todo': 20, 'name': 3, 'module': 1, 'lean': 16} tables=0 remaining=0 todo=20 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/Normalized.lean: {'todo': 88, 'math': 284, 'name': 18, 'forward': 9, 'lean': 130} tables=0 remaining=9 todo=88 long=0
+TauCeti/Analysis/PDE/Regularity/DivergenceFormSchauder/Scaled.lean: {'math': 258, 'todo': 70, 'forward': 11, 'name': 7, 'lean': 50} tables=0 remaining=2 todo=70 long=0
+TauCeti/Analysis/PDE/Regularity/FlatBoundary.lean: {'math': 228, 'todo': 17, 'name': 15, 'forward': 9, 'lean': 51} tables=0 remaining=0 todo=17 long=0
+TauCeti/Analysis/PDE/Regularity/GradientHolder.lean: {'todo': 6, 'math': 56, 'name': 2, 'forward': 1, 'lean': 4} tables=0 remaining=4 todo=6 long=0
+TauCeti/Analysis/PDE/Regularity/FlatBoundary/HigherOrderEstimate.lean: {'math': 128, 'todo': 32, 'name': 10, 'forward': 4, 'lean': 34} tables=0 remaining=0 todo=32 long=0
+TauCeti/Analysis/PDE/Regularity/FrozenCoefficient.lean: {'math': 133, 'todo': 43, 'name': 8, 'forward': 8, 'lean': 58} tables=0 remaining=2 todo=43 long=0
+TauCeti/Analysis/PDE/Regularity/HalfSpace/HigherOrder/Basic.lean: {'math': 141, 'todo': 34, 'forward': 7, 'name': 11, 'lean': 27} tables=0 remaining=0 todo=34 long=0
+TauCeti/Analysis/PDE/Regularity/HalfSpace/HigherOrder/Estimate.lean: {'math': 133, 'todo': 55, 'name': 8, 'forward': 3, 'lean': 37} tables=0 remaining=2 todo=55 long=0
+TauCeti/Analysis/PDE/Regularity/HarmonicReplacement.lean: {'math': 136, 'todo': 65, 'name': 5, 'forward': 13, 'lean': 26} tables=0 remaining=5 todo=65 long=0
+TauCeti/Analysis/PDE/Regularity/Harnack/Classical.lean: {'todo': 4, 'forward': 2, 'math': 1, 'lean': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/PDE/Regularity/HalfSpace/Basic.lean: {'math': 236, 'todo': 98, 'module-unchecked': 1, 'name': 16, 'forward': 14, 'lean': 75} tables=0 remaining=1 todo=98 long=0
+TauCeti/Analysis/PDE/Regularity/Harnack.lean: {'math': 227, 'todo': 62, 'forward': 10, 'name': 10, 'lean': 19} tables=0 remaining=7 todo=62 long=0
+TauCeti/Analysis/PDE/Regularity/Harnack/Compact.lean: {'todo': 29, 'name': 5, 'math': 79, 'forward': 2, 'lean': 12} tables=0 remaining=6 todo=29 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/BallIndicator.lean: {'math': 69, 'todo': 23, 'forward': 3, 'module-unchecked': 3, 'lean': 20} tables=0 remaining=0 todo=23 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/BoundedLaplacian.lean: {'math': 58, 'todo': 23, 'forward': 3, 'lean': 9} tables=0 remaining=10 todo=23 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Classical.lean: {'math': 23, 'todo': 7, 'name': 1, 'lean': 9, 'forward': 1} tables=0 remaining=6 todo=7 long=0
+TauCeti/Analysis/PDE/Regularity/Harnack/Inhomogeneous.lean: {'math': 210, 'todo': 72, 'name': 14, 'forward': 4, 'lean': 26} tables=0 remaining=7 todo=72 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/ContinuousCoefficient/Bootstrap.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/ConstantCoefficient.lean: {'math': 35, 'todo': 19, 'forward': 3, 'name': 3, 'lean': 10} tables=0 remaining=0 todo=19 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/ContinuousCoefficient/Basic.lean: {'math': 94, 'todo': 15, 'forward': 1, 'name': 3, 'lean': 14} tables=0 remaining=4 todo=15 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/ChangeOfVariables.lean: {'math': 146, 'todo': 77, 'forward': 23, 'name': 7, 'lean': 96} tables=0 remaining=14 todo=77 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/ContinuousCoefficient/Regularity.lean: {'math': 76, 'todo': 14, 'forward': 1, 'name': 2, 'forward_lean': 2, 'lean': 14} tables=0 remaining=0 todo=14 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/Ball.lean: {'math': 118, 'todo': 37, 'forward': 5, 'name': 8, 'lean': 18} tables=0 remaining=3 todo=37 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/CurvedBoundary/Regularity.lean: {'math': 196, 'todo': 22, 'forward': 7, 'name': 13, 'lean': 72} tables=0 remaining=10 todo=22 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/CurvedBoundary.lean: {'math': 233, 'todo': 30, 'forward': 10, 'name': 11, 'lean': 95} tables=0 remaining=18 todo=30 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/DiscontinuousCoefficient.lean: {'math': 55, 'forward_lean': 3, 'name': 9, 'todo': 10, 'forward': 2, 'lean': 1} tables=0 remaining=3 todo=10 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/BoundaryValues.lean: {'math': 72, 'todo': 8, 'forward': 3, 'name': 4, 'lean': 12} tables=0 remaining=2 todo=8 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/Regularity.lean: {'math': 31, 'todo': 5, 'forward': 1, 'name': 2, 'lean': 4} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/Existence.lean: {'math': 119, 'todo': 18, 'forward': 4, 'name': 17, 'lean': 6, 'forward_lean': 1} tables=0 remaining=13 todo=18 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/CurvedBoundary/VanishingMeanOscillation.lean: {'math': 349, 'todo': 117, 'forward': 11, 'name': 27, 'lean': 121} tables=0 remaining=28 todo=117 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/SmallMeanOscillation.lean: {'math': 129, 'todo': 51, 'forward': 2, 'module': 1, 'name': 10, 'forward_lean': 3, 'lean': 30} tables=0 remaining=2 todo=51 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/WeakLimit.lean: {'math': 37, 'lean': 9, 'forward': 1, 'todo': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/Basic.lean: {'math': 343, 'todo': 90, 'name': 20, 'forward': 13, 'forward_lean': 2, 'lean': 66, 'tactic': 2} tables=0 remaining=20 todo=90 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/DiscontinuousCoefficient.lean: {'math': 209, 'forward_lean': 7, 'name': 10, 'forward': 12, 'todo': 19, 'module-unchecked': 1, 'lean': 6} tables=0 remaining=1 todo=19 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Freezing.lean: {'math': 60, 'todo': 18, 'forward': 4, 'lean': 25, 'name': 1} tables=0 remaining=0 todo=18 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/VanishingMeanOscillation.lean: {'todo': 74, 'math': 199, 'lean': 76, 'name': 7, 'forward': 3, 'module-unchecked': 2} tables=0 remaining=15 todo=74 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/DivergenceForm.lean: {'math': 125, 'todo': 23, 'forward': 6, 'name': 8, 'lean': 41} tables=0 remaining=0 todo=23 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/Localization.lean: {'math': 101, 'todo': 18, 'name': 8, 'forward': 1, 'lean': 2} tables=0 remaining=6 todo=18 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/ContinuousCoefficient.lean: {'math': 115, 'todo': 21, 'forward': 1, 'name': 2, 'lean': 18} tables=0 remaining=8 todo=21 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/IntegrabilityGain.lean: {'math': 117, 'todo': 15, 'forward': 2, 'name': 4, 'lean': 12} tables=0 remaining=3 todo=15 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/Basic.lean: {'math': 154, 'todo': 55, 'forward': 5, 'name': 10, 'lean': 15} tables=0 remaining=23 todo=55 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/Regularity.lean: {'math': 106, 'todo': 15, 'forward': 1, 'name': 3, 'forward_lean': 2, 'lean': 19} tables=0 remaining=2 todo=15 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/MeanOscillation.lean: {'todo': 86, 'math': 185, 'name': 14, 'forward': 5, 'lean': 16} tables=0 remaining=2 todo=86 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/Resolvent.lean: {'math': 160, 'todo': 70, 'forward': 17, 'name': 20, 'lean': 20} tables=0 remaining=51 todo=70 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/OscillationDecay.lean: {'todo': 77, 'math': 216, 'forward': 4, 'name': 13, 'module-unchecked': 2, 'lean': 62} tables=0 remaining=9 todo=77 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/ShiftedSolvability.lean: {'math': 213, 'todo': 68, 'forward': 8, 'name': 13, 'lean': 20} tables=0 remaining=1 todo=68 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Holder.lean: {'todo': 18, 'math': 62, 'name': 4, 'forward': 1, 'lean': 4} tables=0 remaining=7 todo=18 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/IntegrabilityGain.lean: {'math': 92, 'todo': 14, 'forward': 2, 'module-unchecked': 1, 'name': 6, 'lean': 12} tables=0 remaining=1 todo=14 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/SmallMeanOscillation.lean: {'math': 161, 'todo': 66, 'forward': 3, 'name': 8, 'lean': 29} tables=0 remaining=6 todo=66 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/IntegrableLaplacian.lean: {'todo': 32, 'math': 74, 'forward': 6, 'name': 1, 'lean': 8} tables=0 remaining=3 todo=32 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Interval.lean: {'math': 93, 'todo': 21, 'forward': 4, 'name': 4, 'lean': 2} tables=0 remaining=3 todo=21 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Interior.lean: {'math': 105, 'todo': 23, 'forward': 2, 'name': 6, 'lean': 5} tables=0 remaining=2 todo=23 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Localization.lean: {'math': 69, 'name': 3, 'forward': 2, 'todo': 20, 'lean': 5} tables=0 remaining=2 todo=20 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Lp.lean: {'todo': 39, 'math': 94, 'forward': 9, 'name': 13, 'lean': 5} tables=0 remaining=2 todo=39 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/OneBall.lean: {'math': 74, 'todo': 32, 'forward': 3, 'name': 3, 'lean': 11} tables=0 remaining=1 todo=32 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/MeanOscillation.lean: {'math': 94, 'todo': 56, 'forward': 6, 'name': 5, 'module-unchecked': 1, 'lean': 26} tables=0 remaining=1 todo=56 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/VanishingMeanOscillation.lean: {'math': 367, 'todo': 95, 'forward': 12, 'name': 23, 'lean': 42} tables=0 remaining=7 todo=95 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Poisson.lean: {'math': 64, 'todo': 15, 'forward': 2, 'name': 4, 'lean': 9} tables=0 remaining=7 todo=15 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Oscillation/Decay.lean: {'math': 106, 'todo': 39, 'forward': 4, 'name': 7, 'lean': 11} tables=0 remaining=2 todo=39 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/ProductLogNorm.lean: {'math': 71, 'todo': 42, 'forward': 8, 'lean': 12, 'name': 1} tables=0 remaining=14 todo=42 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Resolvent.lean: {'math': 121, 'todo': 33, 'forward': 15, 'name': 14, 'lean': 4} tables=0 remaining=19 todo=33 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/CompactSupport.lean: {'forward': 1, 'math': 10, 'lean': 3, 'todo': 6} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Basic.lean: {'math': 105, 'todo': 34, 'name': 6, 'forward': 5, 'lean': 36} tables=0 remaining=3 todo=34 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Complex.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/ContinuousData.lean: {'math': 87, 'todo': 37, 'forward': 6, 'name': 5, 'lean': 13} tables=0 remaining=10 todo=37 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/BoundaryValues.lean: {'math': 219, 'todo': 59, 'module': 2, 'forward': 8, 'name': 13, 'lean': 135} tables=0 remaining=12 todo=59 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Cutoff.lean: {'todo': 16, 'math': 32, 'name': 2, 'forward': 5, 'lean': 42} tables=0 remaining=2 todo=16 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/CurvedBoundary.lean: {'math': 193, 'todo': 88, 'forward': 2, 'name': 3, 'forward_lean': 5, 'lean': 76} tables=0 remaining=35 todo=88 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/FlatBoundary.lean: {'todo': 41, 'math': 124, 'forward': 6, 'name': 7, 'module': 1, 'lean': 29} tables=0 remaining=5 todo=41 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/FlatBoundary/Basic.lean: {'math': 79, 'todo': 14, 'forward': 5, 'name': 7, 'lean': 36, 'forward_lean': 1} tables=0 remaining=14 todo=14 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/FlatBoundary/Corrector.lean: {'math': 40, 'todo': 20, 'module-unchecked': 1, 'name': 6, 'forward': 8, 'lean': 10, 'forward_lean': 2} tables=0 remaining=9 todo=20 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/BoundedDomain.lean: {'math': 384, 'todo': 147, 'name': 33, 'forward': 13, 'lean': 262} tables=0 remaining=49 todo=147 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/FlatBoundary/LowerOrder.lean: {'todo': 22, 'math': 92, 'name': 5, 'forward': 1, 'lean': 8} tables=0 remaining=5 todo=22 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/FlatBoundary/HalfBall.lean: {'todo': 36, 'math': 130, 'name': 3, 'forward': 2, 'lean': 15} tables=0 remaining=8 todo=36 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/DivergenceForm.lean: {'math': 312, 'name': 17, 'todo': 65, 'forward': 9, 'lean': 156} tables=0 remaining=9 todo=65 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/FlatBoundary/VariableCoefficient.lean: {'todo': 17, 'math': 53, 'forward': 1, 'name': 5, 'lean': 3} tables=0 remaining=1 todo=17 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/HolderCoefficient.lean: {'math': 66, 'todo': 13, 'forward': 1, 'name': 3, 'lean': 17} tables=0 remaining=4 todo=13 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Interior.lean: {'math': 87, 'todo': 22, 'name': 5, 'forward': 1, 'lean': 14} tables=0 remaining=5 todo=22 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Laplacian.lean: {'math': 27, 'todo': 6, 'name': 1, 'forward': 3, 'lean': 4} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Kellogg.lean: {'math': 95, 'name': 6, 'todo': 14, 'forward': 4, 'module': 1, 'lean': 29} tables=0 remaining=13 todo=14 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/FlatBoundary/Scaled.lean: {'todo': 48, 'math': 219, 'forward': 2, 'name': 7, 'lean': 32} tables=0 remaining=7 todo=48 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Operator.lean: {'math': 79, 'todo': 28, 'name': 7, 'module-unchecked': 1, 'forward': 13, 'lean': 35} tables=0 remaining=9 todo=28 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Regularity.lean: {'math': 65, 'todo': 13, 'forward': 2, 'name': 9, 'lean': 16} tables=0 remaining=4 todo=13 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Sharpness.lean: {'todo': 4, 'math': 28, 'name': 4, 'forward': 1, 'lean': 2} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/LowerOrder.lean: {'math': 155, 'todo': 52, 'forward': 9, 'name': 8, 'lean': 94} tables=0 remaining=18 todo=52 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/TraceIsomorphism.lean: {'math': 40, 'name': 1, 'todo': 5, 'forward': 3, 'lean': 4} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/VariableCoefficient.lean: {'math': 22, 'name': 3, 'forward': 3, 'todo': 16, 'lean': 30} tables=0 remaining=0 todo=16 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Scaled.lean: {'math': 257, 'todo': 82, 'name': 17, 'forward': 4, 'lean': 50} tables=0 remaining=33 todo=82 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/Solvability.lean: {'math': 229, 'name': 20, 'todo': 68, 'forward': 10, 'lean': 50} tables=0 remaining=13 todo=68 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/StrongSolution.lean: {'math': 234, 'todo': 71, 'name': 13, 'forward': 2, 'lean': 43} tables=0 remaining=3 todo=71 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/SectorIndicator.lean: {'math': 70, 'name': 18, 'todo': 30, 'forward': 10, 'lean': 31, 'forward_lean': 2} tables=0 remaining=8 todo=30 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/WholeSpace.lean: {'math': 128, 'todo': 80, 'forward': 10, 'name': 10, 'forward_lean': 1, 'lean': 57} tables=0 remaining=16 todo=80 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Shifted/Segment.lean: {'math': 140, 'todo': 45, 'forward': 4, 'name': 7, 'lean': 36} tables=0 remaining=12 todo=45 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Sobolev.lean: {'math': 69, 'todo': 25, 'forward': 4, 'name': 5, 'forward_lean': 2, 'lean': 14} tables=0 remaining=9 todo=25 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/SmallMeanOscillation.lean: {'math': 107, 'todo': 29, 'name': 7, 'forward': 3, 'module': 1, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=0 todo=29 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/Shifted/Solvability.lean: {'math': 180, 'todo': 55, 'forward': 9, 'name': 16, 'lean': 19} tables=0 remaining=1 todo=55 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/VanishingMeanOscillation/Compactness.lean: {'math': 26, 'todo': 9, 'forward': 1, 'name': 1, 'lean': 5} tables=0 remaining=3 todo=9 long=0
+TauCeti/Analysis/PDE/Regularity/Hessian/VanishingMeanOscillation/Extension.lean: {'math': 18, 'forward': 2, 'name': 1, 'lean': 8, 'todo': 2} tables=0 remaining=0 todo=2 long=0

@@ -9,56 +9,62 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Differentiation
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.LowOrder
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy heat potential in the parabolic Hölder spaces of every order
 
-For an initial datum `g ∈ C_b^{k,α}(E)`, `α ≤ 1`, and a slab `E × [a, b]` with `0 ≤ a < b`, the
-Cauchy heat potential `u(t, x) = ∫ K_1(y) g(x - √t • y) dy` (`TauCeti.heatCauchyPotential`)
-belongs to the bounded parabolic Hölder space `C_{par,b}^{k+α}(E × [a, b])` of order `k`
-(`TauCeti.ParabolicCkHolderSpace`), and `g ↦ u` is a bounded linear map
-`TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL` whose operator norm is bounded independently
-of the slab. At order two it is the potential `TauCeti.heatCauchyPotentialL` into
-`C_b^{2+α,1+α/2}`. This is the initial-data part of the solution operator of the Cauchy problem
-`∂ₜu - Δu = f`, `u(·, 0) = g` at every order of differentiability: the order-`k` Schauder theory
-of parabolic equations starts its method of continuity from the heat equation.
+For an initial datum $`g \in C_b^{k,\alpha}(E)`, $`\alpha \le 1`, and a slab $`E \times [a, b]` with
+$`0 \le a < b`, the Cauchy heat potential $`u(t, x) = \int K_1(y)\, g(x - \sqrt{t} \cdot y)\, dy`
+({name}`TauCeti.heatCauchyPotential`) belongs to the bounded parabolic Hölder space
+$`C_{par,b}^{k+\alpha}(E \times [a, b])` of order $`k` ({name}`TauCeti.ParabolicCkHolderSpace`), and
+$`g \mapsto u` is a bounded linear map
+{forward}`TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL` whose operator norm is bounded
+independently of the slab. At order two it is the potential {name}`TauCeti.heatCauchyPotentialL`
+into $`C_b^{2+\alpha,1+\alpha/2}`. This is the initial-data part of the solution operator of the
+Cauchy problem $`\partial_t u - \Delta u = f`, $`u(\cdot, 0) = g` at every order of
+differentiability: the order-$`k` Schauder theory of parabolic equations starts its method of
+continuity from the heat equation.
 
-Each field of `u` is the Cauchy potential of a derivative of the datum: since the potential
-commutes with spatial derivatives and solves the heat equation `∂ₜu = Δu`, the field
-`D_t^r D_x^m u` is the Cauchy potential of `D^m Δ^r g`
-(`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatCauchyPotentialL`). The three conditions on the
-fields then come from estimates on the potential.
+Each field of $`u` is the Cauchy potential of a derivative of the datum: since the potential
+commutes with spatial derivatives and solves the heat equation $`\partial_t u = \Delta u`, the field
+$`D_t^r D_x^m u` is the Cauchy potential of $`D^m \Delta^r g`
+({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatCauchyPotentialL`). The three conditions
+on the fields then come from estimates on the potential.
 
-* For `2 r + m ≤ k` the datum `D^m Δ^r g` is bounded by `(dim E)^r ‖g‖`
-  (`TauCeti.norm_iteratedFDeriv_iterate_laplacian_le`), and so is its potential, by the maximum
-  principle.
-* For `2 r + m = k` the datum is `α`-Hölder
-  (`TauCeti.norm_iteratedFDeriv_iterate_laplacian_sub_le`), so the field is parabolically
-  `α`-Hölder (`TauCeti.holderWith_slabHeatCauchyPotential`).
-* For `2 r + m = k - 1` the datum has an `α`-Hölder derivative, so the time slices of the field
-  are `(1 + α)/2`-Hölder
-  (`TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le_of_holderWith_fderiv`).
+* For $`2 r + m \le k` the datum $`D^m \Delta^r g` is bounded by $`(\dim E)^r \|g\|`
+  ({name}`TauCeti.norm_iteratedFDeriv_iterate_laplacian_le`), and so is its potential, by the
+  maximum principle.
+* For $`2 r + m = k` the datum is $`\alpha`-Hölder
+  ({name}`TauCeti.norm_iteratedFDeriv_iterate_laplacian_sub_le`), so the field is parabolically
+  $`\alpha`-Hölder ({name}`TauCeti.holderWith_slabHeatCauchyPotential`).
+* For $`2 r + m = k - 1` the datum has an $`\alpha`-Hölder derivative, so the time slices of the
+  field are $`(1 + \alpha)/2`-Hölder
+  ({name}`TauCeti.norm_heatCauchyPotential_sub_heatCauchyPotential_le_of_holderWith_fderiv`).
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL`: the Cauchy potential as a continuous
-  linear map `C_b^{k,α}(E) → C_{par,b}^{k+α}(E × [a, b])`.
-* `TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL_apply` and
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatCauchyPotentialL`: the values and the fields.
-* `TauCeti.ParabolicCkHolderSpace.timeDerivL_heatCauchyPotentialL_eq_laplacian` and
-  `TauCeti.ParabolicCkHolderSpace.spatialTraceL_heatCauchyPotentialL_left`: the potential solves
-  the heat equation `∂ₜu = Δu` and attains its datum at `t = 0`.
-* `TauCeti.ParabolicCkHolderSpace.norm_heatCauchyPotentialL_le`: the operator-norm bound
-  `(k + 1)² (1 + dim E)^k (4 + M_α + M_{1+α})`, with the moments `M_γ` of
-  `TauCeti.heatKernelMoment`.
-* `TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace_heatCauchyPotentialL`: agreement
-  with the order-two potential.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL`: the Cauchy potential as a
+  continuous linear map $`C_b^{k,\alpha}(E) \to C_{par,b}^{k+\alpha}(E \times [a, b])`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.heatCauchyPotentialL_apply` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatCauchyPotentialL`: the values and the
+  fields.
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeDerivL_heatCauchyPotentialL_eq_laplacian` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.spatialTraceL_heatCauchyPotentialL_left`: the potential
+  solves the heat equation $`\partial_t u = \Delta u` and attains its datum at $`t = 0`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_heatCauchyPotentialL_le`: the operator-norm bound
+  $`(k + 1)^2 (1 + \dim E)^k (4 + M_{\alpha} + M_{1+\alpha})`, with the moments $`M_{\gamma}` of
+  {name}`TauCeti.heatKernelMoment`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.equivParabolicC2HolderSpace_heatCauchyPotentialL`:
+  agreement with the order-two potential.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4
   (the heat equation in parabolic Hölder spaces).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8 (parabolic Hölder spaces of higher order).
 -/
 
@@ -78,7 +84,7 @@ namespace ParabolicCkHolderSpace
 
 /-! ### The data of the fields -/
 
-/-- The datum `D^m Δ^r g` whose Cauchy potential is the field `D_t^r D_x^m u`. -/
+/-- The datum $`D^m \Delta^r g` whose Cauchy potential is the field $`D_t^r D_x^m u`. -/
 private abbrev datum (g : CkHolderSpace k α E F) (r m : ℕ) : E → E [×m]→L[ℝ] F :=
   iteratedFDeriv ℝ m (Δ^[r] (g : E → F))
 
@@ -109,7 +115,7 @@ private theorem holderWith_datum (g : CkHolderSpace k α E F) {r m : ℕ} (h : 2
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left hH (by positivity)
 
-/-- The derivative of the datum `D^m Δ^r g` is `D^(m+1) Δ^r g`, curried on the left. -/
+/-- The derivative of the datum $`D^m \Delta^r g` is $`D^{m+1} \Delta^r g`, curried on the left. -/
 private theorem hasFDerivAt_datum (g : CkHolderSpace k α E F) {r m : ℕ} (h : 2 * r + m + 1 ≤ k)
     (y : E) : HasFDerivAt (datum g r m)
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (m + 1) ↦ E) F (datum g r (m + 1) y))
@@ -125,8 +131,8 @@ private theorem hasFDerivAt_datum (g : CkHolderSpace k α E F) {r m : ℕ} (h : 
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The fields `D_t^r D_x^m u` of the potential: the slab Cauchy potentials of `D^m Δ^r g` for
-`2 r + m ≤ k`, and zero otherwise. -/
+/-- The fields $`D_t^r D_x^m u` of the potential: the slab Cauchy potentials of $`D^m \Delta^r g`
+for $`2 r + m \le k`, and zero otherwise. -/
 private def field (g : CkHolderSpace k α E F) (r m : ℕ) : slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F) :=
   if h : 2 * r + m ≤ k then
     slabHeatCauchyPotential (datum g r m) (continuous_datum g h) (norm_datum_le g h)
@@ -220,7 +226,7 @@ private theorem holderWith_field (g : CkHolderSpace k α E F) {r m : ℕ} (h : 2
 
 /-! ### The potential -/
 
-/-- The Cauchy potential of a `C_b^{k,α}` datum as an element of `C_{par,b}^{k+α}`. -/
+/-- The Cauchy potential of a $`C_b^{k,\alpha}` datum as an element of $`C_{par,b}^{k+\alpha}`. -/
 private def potential (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a) (g : CkHolderSpace k α E F) :
     ParabolicCkHolderSpace k α E F hab :=
   mk (field g) (fun _ _ h t x ↦ hasFDerivAt_field g h t x)
@@ -248,7 +254,7 @@ private theorem potential_apply (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a)
   rw [this]
   simp
 
-/-- The contribution of the field of index `(r, m)` to the norm of the potential: its supremum
+/-- The contribution of the field of index $`(r, m)` to the norm of the potential: its supremum
 norm, the norm of its time slices and its Hölder norm. -/
 private theorem norm_fields_potential_le (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a)
     (g : CkHolderSpace k α E F) {r m : ℕ} (hp : 2 * r + m ≤ k) :
@@ -313,12 +319,14 @@ private theorem norm_potential_le (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a)
 
 variable (hα : α ≤ 1) (hab : a < b) (ha : 0 ≤ a)
 
-/-- **The Cauchy heat potential in `C_{par,b}^{k+α}`.** For `α ≤ 1` and `0 ≤ a < b`, the Cauchy
-heat potential `u(t, x) = ∫ K_1(y) g(x - √t • y) dy` of a datum `g ∈ C_b^{k,α}(E)`, restricted to
-the slab `E × [a, b]`, as a continuous linear map into the bounded parabolic Hölder space of order
-`k`. Its field `D_t^r D_x^m u` is the Cauchy potential of `D^m Δ^r g`
-(`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatCauchyPotentialL`), and its operator norm is
-bounded independently of the slab (`TauCeti.ParabolicCkHolderSpace.norm_heatCauchyPotentialL_le`).
+/-- *The Cauchy heat potential in $`C_{par,b}^{k+\alpha}`.* For $`\alpha \le 1` and $`0 \le a < b`,
+the Cauchy heat potential $`u(t, x) = \int K_1(y)\, g(x - \sqrt{t} \cdot y)\, dy` of a datum
+$`g \in C_b^{k,\alpha}(E)`, restricted to the slab $`E \times [a, b]`, as a continuous linear map
+into the bounded parabolic Hölder space of order {lean}`k`. Its field $`D_t^r D_x^m u` is the Cauchy
+potential of $`D^m \Delta^r g`
+({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_heatCauchyPotentialL`), and its operator norm
+is bounded independently of the slab
+({forward}`TauCeti.ParabolicCkHolderSpace.norm_heatCauchyPotentialL_le`).
 -/
 def heatCauchyPotentialL : CkHolderSpace k α E F →L[ℝ] ParabolicCkHolderSpace k α E F hab :=
   LinearMap.mkContinuous
@@ -347,9 +355,10 @@ theorem heatCauchyPotentialL_apply (g : CkHolderSpace k α E F) (p : slab (E := 
       heatCauchyPotential g (p : ParabolicSpaceTime E).time (p : ParabolicSpaceTime E).space := by
   rw [heatCauchyPotentialL_eq_potential, potential_apply]
 
-/-- **The fields of the potential.** For `2 r + m ≤ k`, the field `D_t^r D_x^m u` of the Cauchy
-potential `u` of `g` is the Cauchy potential of `D^m Δ^r g`. In particular the time derivatives
-are given by the heat equation `∂ₜu = Δu`, up to the initial time when `a = 0`. -/
+/-- *The fields of the potential.* For $`2 r + m \le k`, the field $`D_t^r D_x^m u` of the Cauchy
+potential $`u` of {lean}`g` is the Cauchy potential of $`D^m \Delta^r g`. In particular the time
+derivatives are given by the heat equation $`\partial_t u = \Delta u`, up to the initial time when
+$`a = 0`. -/
 @[simp]
 theorem mixedDerivL_heatCauchyPotentialL (g : CkHolderSpace k α E F) {r m : ℕ}
     (h : 2 * r + m ≤ k) (p : slab (E := E) a b) :
@@ -359,9 +368,10 @@ theorem mixedDerivL_heatCauchyPotentialL (g : CkHolderSpace k α E F) {r m : ℕ
   rw [heatCauchyPotentialL_eq_potential, mixedDerivL_potential, field_apply g h]
 
 variable (k α E F hα hab ha) in
-/-- The operator norm of the Cauchy potential into `C_{par,b}^{k+α}` is at most
-`(k + 1)² (1 + dim E)^k (4 + M_α + M_{1+α})`, where `M_γ = ∫ ‖y‖^γ K_1(y) dy` is
-`TauCeti.heatKernelMoment`. In particular it is independent of the slab. -/
+/-- The operator norm of the Cauchy potential into $`C_{par,b}^{k+\alpha}` is at most
+$`(k + 1)^2 (1 + \dim E)^k (4 + M_{\alpha} + M_{1+\alpha})`, where
+$`M_{\gamma} = \int \|y\|^{\gamma} K_1(y)\, dy` is {name}`TauCeti.heatKernelMoment`. In particular
+it is independent of the slab. -/
 theorem norm_heatCauchyPotentialL_le :
     ‖heatCauchyPotentialL (k := k) (α := α) (E := E) (F := F) hα hab ha‖ ≤
       (k + 1) ^ 2 * (1 + Module.finrank ℝ E) ^ k *
@@ -370,14 +380,14 @@ theorem norm_heatCauchyPotentialL_le :
     rw [heatCauchyPotentialL_eq_potential]
     exact norm_potential_le hα hab ha g
 
-/-- At order two the potential is the Cauchy potential `TauCeti.heatCauchyPotentialL` into
-`C_b^{2+α,1+α/2}`, under the identification `equivParabolicC2HolderSpace`. -/
+/-- At order two the potential is the Cauchy potential {name}`TauCeti.heatCauchyPotentialL` into
+$`C_b^{2+\alpha,1+\alpha/2}`, under the identification {name}`equivParabolicC2HolderSpace`. -/
 theorem equivParabolicC2HolderSpace_heatCauchyPotentialL (g : CkHolderSpace 2 α E F) :
     equivParabolicC2HolderSpace (heatCauchyPotentialL hα hab ha g) =
       TauCeti.heatCauchyPotentialL hab ha g :=
   ParabolicC2HolderSpace.ext fun p ↦ by simp
 
-/-- **The heat equation.** For a datum of order `k + 2`, the time derivative of the Cauchy potential
+/-- *The heat equation.* For a datum of order $`k + 2`, the time derivative of the Cauchy potential
 is the spatial Laplacian of its time slice, at every point of the closed slab. -/
 theorem timeDerivL_heatCauchyPotentialL_eq_laplacian (g : CkHolderSpace (k + 2) α E F)
     (p : slab (E := E) a b) :
@@ -404,8 +414,8 @@ theorem timeDerivL_heatCauchyPotentialL_eq_laplacian (g : CkHolderSpace (k + 2) 
       g.norm_fderiv_le_iteratedFDeriv_one g.norm_fderiv_fderiv_le_iteratedFDeriv_two, ← hcomp, hL]
   simp
 
-/-- **Attainment of the initial datum.** On the slab `E × [0, b]`, the initial trace of the Cauchy
-potential of `g` is `g`. -/
+/-- *Attainment of the initial datum.* On the slab $`E \times [0, b]`, the initial trace of the
+Cauchy potential of {lean}`g` is {lean}`g`. -/
 theorem spatialTraceL_heatCauchyPotentialL_left [CompleteSpace F] (hb : 0 < b)
     (g : CkHolderSpace k α E F) :
     spatialTraceL ⟨0, left_mem_Icc.2 hb.le⟩ (heatCauchyPotentialL hα hb le_rfl g) = g := by

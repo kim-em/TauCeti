@@ -8,52 +8,70 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Solvability
 public import TauCeti.Analysis.Holder.Translation
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial translations of parabolic problems at every order
 
-For `v : E`, the spatial translation `u ↦ u(· + v, ·)` is a linear isometric equivalence of the
-bounded parabolic Hölder space `C_{par,b}^{k+α}(E × [a, b])` of every order `k`
-(`TauCeti.ParabolicCkHolderSpace.translateLIE`). Its mixed derivatives `D_t^r D_x^m`, its time
-slices and its top-order Hölder fields are the translated ones of `u`, and its spatial traces are
-the translated traces.
+For $`v : E`, the spatial translation $`u \mapsto u(\cdot + v, \cdot)` is a linear isometric
+equivalence of the bounded parabolic Hölder space $`C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b])`
+of every order $`k` ({forward}`TauCeti.ParabolicCkHolderSpace.translateLIE`). Its mixed derivatives
+$`D_t^r D_x^m`, its time slices and its top-order Hölder fields are the translated ones of $`u`, and
+its spatial traces are the translated traces.
 
-Translating `u` and the coefficient fields of `P u = ∂ₜu - A·D_x²u - B·D_xu - C·u` translates
-`P u`, and the same holds for the backward operator `P_back u = ∂ₜu + A·D_x²u + B·D_xu + C·u`.
-Consequently, on `ℝⁿ = EuclideanSpace ℝ ι` with scalar coefficients `aⁱʲ`, `bⁱ`, `c` in
-`C_{par,b}^{k+α}(ℝⁿ × [0, T])`, the solution operator of the Cauchy problem `P u = f`,
-`u(·, 0) = g` in `C_{par,b}^{k+2+α}` is covariant: the solution with translated coefficients and
-translated data `(f(· + v, ·), g(· + v))` is the translate of the solution
-(`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE_symm_translate`). When the
+Translating $`u` and the coefficient fields of
+$`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u` translates $`P u`, and the same
+holds for the backward operator
+$`P_{\mathrm{back}} u = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u`. Consequently,
+on $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` with scalar coefficients
+$`a^{ij}`, $`b^i`, $`c` in $`C_{\mathrm{par},b}^{k+\alpha}(\mathbb{R}^n \times [0, T])`, the
+solution operator of the Cauchy problem $`P u = f`, $`u(\cdot, 0) = g` in
+$`C_{\mathrm{par},b}^{k+2+\alpha}` is covariant: the solution with translated coefficients and
+translated data $`(f(\cdot + v, \cdot), g(\cdot + v))` is the translate of the solution
+({forward}`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE_symm_translate`). When the
 coefficients are invariant under the translation, the solution operator commutes with it
-(`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE_symm_translate_of_invariant`). The
-same holds for the solution operator of the terminal-value problem `P_back u = f`, `u(·, T) = g`.
-On the order-two carrier `TauCeti.ParabolicC2HolderSpace`, whose data are in `C_b^{α,α/2}`, the
-same statements are those of `TauCeti.Analysis.PDE.Parabolic.Holder.Translation`.
+({forward}`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE_symm_translate_of_invariant`). The
+same holds for the solution operator of the terminal-value problem $`P_{\mathrm{back}} u = f`,
+$`u(\cdot, T) = g`. On the order-two carrier {name}`TauCeti.ParabolicC2HolderSpace`, whose data are
+in $`C_b^{\alpha,\alpha/2}`, the same statements are those of
+{module}`TauCeti.Analysis.PDE.Parabolic.Holder.Translation`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.ParabolicCkHolderSpace` namespace.
+All declarations are in the {name}`TauCeti.ParabolicCkHolderSpace` namespace.
 
-* `translateLIE`: the spatial translation `u ↦ u(· + v, ·)`, with its fields
-  (`mixedDerivL_translateLIE`, `timeSliceL_translateLIE`, `mixedDerivHolderL_translateLIE`) and
-  its spatial traces (`spatialTraceL_translateLIE`).
-* `parabolicOperatorL_translateLIE` and `backwardParabolicOperatorL_translateLIE`: translating
-  the coefficients and the solution translates the forcing.
-* `translateLIE_euclideanSecondOrderCoeff`, `translateLIE_euclideanFirstOrderCoeff`,
-  `translateLIE_euclideanZerothOrderCoeff` and `ellipticity_translateLIE`: translating the
-  coordinate coefficient fields translates their scalar coefficients, and keeps the second-order
-  ones uniformly elliptic.
-* `euclideanInitialDataCLE_symm_translate` and
-  `euclideanInitialDataCLE_symm_translate_of_invariant`: translation covariance of the solution
-  operator of the Cauchy problem.
-* `euclideanTerminalDataCLE_symm_translate` and
-  `euclideanTerminalDataCLE_symm_translate_of_invariant`: the same for the terminal-value
-  problem.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.translateLIE)}`translateLIE`: the spatial
+  translation $`u \mapsto u(\cdot + v, \cdot)`, with its fields
+  ({forward (full := TauCeti.ParabolicCkHolderSpace.mixedDerivL_translateLIE)}`mixedDerivL_translateLIE`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.timeSliceL_translateLIE)}`timeSliceL_translateLIE`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL_translateLIE)}`mixedDerivHolderL_translateLIE`)
+  and its spatial traces
+  ({forward (full := TauCeti.ParabolicCkHolderSpace.spatialTraceL_translateLIE)}`spatialTraceL_translateLIE`).
+* {forward (full := TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_translateLIE)}`parabolicOperatorL_translateLIE`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_translateLIE)}`backwardParabolicOperatorL_translateLIE`:
+  translating the coefficients and the solution translates the forcing.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.translateLIE_euclideanSecondOrderCoeff)}`translateLIE_euclideanSecondOrderCoeff`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.translateLIE_euclideanFirstOrderCoeff)}`translateLIE_euclideanFirstOrderCoeff`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.translateLIE_euclideanZerothOrderCoeff)}`translateLIE_euclideanZerothOrderCoeff`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.ellipticity_translateLIE)}`ellipticity_translateLIE`:
+  translating the coordinate coefficient fields translates their scalar coefficients, and keeps the
+  second-order ones uniformly elliptic.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE_symm_translate)}`euclideanInitialDataCLE_symm_translate`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE_symm_translate_of_invariant)}`euclideanInitialDataCLE_symm_translate_of_invariant`:
+  translation covariance of the solution operator of the Cauchy problem.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanTerminalDataCLE_symm_translate)}`euclideanTerminalDataCLE_symm_translate`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanTerminalDataCLE_symm_translate_of_invariant)}`euclideanTerminalDataCLE_symm_translate_of_invariant`:
+  the same for the terminal-value problem.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
 -/
 
 public section
@@ -73,7 +91,7 @@ variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSp
 
 section Translation
 
-/-- The fields `(D_t^r D_x^m u)(· + v, ·)` of the translate of `u`. -/
+/-- The fields $`(D_t^r D_x^m u)(\cdot + v, \cdot)` of the translate of $`u`. -/
 private def translateField (v : E) (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) :
     slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F) :=
   (mixedDerivL r m f).compContinuous
@@ -100,8 +118,8 @@ private theorem hasDerivWithinAt_translateField (v : E) (f : ParabolicCkHolderSp
   simpa [ParabolicC2HolderSpace.timeExtension_def, translateField_apply] using
     f.hasDerivWithinAt_mixedDerivL h (x + v) t
 
-/-- The translated fields of order `k - 1` have uniformly Hölder time slices: the slice at `x` is
-the slice of `u` at `x + v`. -/
+/-- The translated fields of order $`k - 1` have uniformly Hölder time slices: the slice at $`x` is
+the slice of $`u` at $`x + v`. -/
 private theorem exists_holderWith_translateField (v : E) (f : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m + 1 = k) :
     ∃ C, ∀ x : E,
@@ -112,8 +130,8 @@ private theorem exists_holderWith_translateField (v : E) (f : ParabolicCkHolderS
   convert (timeSliceL r m f (x + v)).holderWith_nnnorm.mono hx using 2 with t
   simp [translateField_apply, timeSliceL_apply f h]
 
-/-- The translated fields of order `k` are parabolically `α`-Hölder, because the translation of
-the slab is an isometry. -/
+/-- The translated fields of order {lean}`k` are parabolically {lean}`α`-Hölder, because the
+translation of the slab is an isometry. -/
 private theorem memHolder_translateField (v : E) (f : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m = k) :
     MemHolder α (translateField v f r m : slab (E := E) a b → E [×m]→L[ℝ] F) := by
@@ -126,7 +144,7 @@ private theorem memHolder_translateField (v : E) (f : ParabolicCkHolderSpace k �
     ← HolderSpace.toBoundedContinuousFunction_apply,
     toBoundedContinuousFunction_mixedDerivHolderL f h]
 
-/-- The translate `u(· + v, ·)` of a parabolic Hölder map of order `k`. -/
+/-- The translate $`u(\cdot + v, \cdot)` of a parabolic Hölder map of order {lean}`k`. -/
 private def translate (v : E) (f : ParabolicCkHolderSpace k α E F hab) :
     ParabolicCkHolderSpace k α E F hab :=
   mk (translateField v f) (fun _ _ h t x ↦ hasFDerivAt_translateField v f h t x)
@@ -177,8 +195,9 @@ private theorem norm_translate_le (v : E) (f : ParabolicCkHolderSpace k α E F h
   · rw [mixedDerivHolderL_translate, LinearIsometryEquiv.norm_map]
 
 variable (k α F hab) in
-/-- The spatial translation `u ↦ u(· + v, ·)` of parabolic Hölder maps of order `k` on
-`E × [a, b]`, as a linear isometric equivalence. Its inverse is the translation by `-v`. -/
+/-- The spatial translation $`u \mapsto u(\cdot + v, \cdot)` of parabolic Hölder maps of order
+{lean}`k` on $`E \times [a, b]`, as a linear isometric equivalence. Its inverse is the translation
+by $`-v`. -/
 def translateLIE (v : E) :
     ParabolicCkHolderSpace k α E F hab ≃ₗᵢ[ℝ] ParabolicCkHolderSpace k α E F hab :=
   LinearIsometryEquiv.ofBounds
@@ -209,7 +228,7 @@ theorem translateLIE_apply (v : E) (f : ParabolicCkHolderSpace k α E F hab)
   rw [translateLIE_eq_translate, translate_apply]
 
 /-- The mixed derivatives of a translate are the translated mixed derivatives:
-`D_t^r D_x^m (u(· + v, ·)) = (D_t^r D_x^m u)(· + v, ·)`. -/
+$`D_t^r D_x^m (u(\cdot + v, \cdot)) = (D_t^r D_x^m u)(\cdot + v, \cdot)`. -/
 @[simp]
 theorem mixedDerivL_translateLIE (v : E) (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ)
     (p : slab (E := E) a b) :
@@ -217,7 +236,7 @@ theorem mixedDerivL_translateLIE (v : E) (f : ParabolicCkHolderSpace k α E F ha
       mixedDerivL r m f (slabSpaceMap (IsometryEquiv.addRight v) p) := by
   rw [translateLIE_eq_translate, mixedDerivL_translate]
 
-/-- The time slice at `x` of a translate is the time slice of `u` at `x + v`. -/
+/-- The time slice at {lean}`x` of a translate is the time slice of $`u` at $`x + v`. -/
 @[simp]
 theorem timeSliceL_translateLIE (v : E) (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ)
     (x : E) : timeSliceL r m (translateLIE k α F hab v f) x = timeSliceL r m f (x + v) := by
@@ -244,7 +263,7 @@ theorem translateLIE_zero (f : ParabolicCkHolderSpace k α E F hab) :
   obtain ⟨x, t, rfl⟩ : ∃ x t, slabMk x t = p := ⟨_, _, slabMk_space_slabTime p⟩
   simp
 
-/-- The spatial trace of a translate at time `t` is the translate of the spatial trace. -/
+/-- The spatial trace of a translate at time {lean}`t` is the translate of the spatial trace. -/
 @[simp]
 theorem spatialTraceL_translateLIE (v : E) (f : ParabolicCkHolderSpace k α E F hab)
     (t : Icc a b) :
@@ -270,8 +289,8 @@ variable (hα : α ≤ 1) (v : E)
   (C : ParabolicCkHolderSpace k α E (F →L[ℝ] F) hab)
   (u : ParabolicCkHolderSpace (k + 2) α E F hab)
 
-/-- Translating the coefficient fields `A`, `B`, `C` and the map `u` translates
-`P u = ∂ₜu - A·D_x²u - B·D_xu - C·u`. -/
+/-- Translating the coefficient fields {lean}`A`, {lean}`B`, {lean}`C` and the map {lean}`u`
+translates $`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u`. -/
 @[simp]
 theorem parabolicOperatorL_translateLIE :
     parabolicOperatorL hα (translateLIE k α _ hab v A) (translateLIE k α _ hab v B)
@@ -279,8 +298,8 @@ theorem parabolicOperatorL_translateLIE :
       translateLIE k α F hab v (parabolicOperatorL hα A B C u) :=
   ext fun p ↦ by simp
 
-/-- Translating the coefficient fields `A`, `B`, `C` and the map `u` translates
-`P_back u = ∂ₜu + A·D_x²u + B·D_xu + C·u`. -/
+/-- Translating the coefficient fields {lean}`A`, {lean}`B`, {lean}`C` and the map {lean}`u`
+translates $`P_{\mathrm{back}} u = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u`. -/
 @[simp]
 theorem backwardParabolicOperatorL_translateLIE :
     backwardParabolicOperatorL hα (translateLIE k α _ hab v A) (translateLIE k α _ hab v B)
@@ -340,10 +359,11 @@ theorem ellipticity_translateLIE [DecidableEq ι] (v : EuclideanSpace ℝ ι)
 
 variable [DecidableEq ι] {T : ℝ≥0} {hT : (0 : ℝ) < T} {hα₀ : 0 < α} {hα₁ : α < 1}
 
-/-- **Translation covariance of the Cauchy problem at every order.** The solution in
-`C_{par,b}^{k+2+α}` of the Cauchy problem `P u = f(· + v, ·)`, `u(·, 0) = g(· + v)` for the
-operator with translated coefficients `aⁱʲ(· + v, ·)`, `bⁱ(· + v, ·)`, `c(· + v, ·)` is the
-translate `u(· + v, ·)` of the solution of `P u = f`, `u(·, 0) = g` for the original
+/-- *Translation covariance of the Cauchy problem at every order.* The solution in
+$`C_{\mathrm{par},b}^{k+2+\alpha}` of the Cauchy problem $`P u = f(\cdot + v, \cdot)`,
+$`u(\cdot, 0) = g(\cdot + v)` for the operator with translated coefficients
+$`a^{ij}(\cdot + v, \cdot)`, $`b^i(\cdot + v, \cdot)`, $`c(\cdot + v, \cdot)` is the translate
+$`u(\cdot + v, \cdot)` of the solution of $`P u = f`, $`u(\cdot, 0) = g` for the original
 coefficients. -/
 theorem euclideanInitialDataCLE_symm_translate (v : EuclideanSpace ℝ ι)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
@@ -364,10 +384,11 @@ theorem euclideanInitialDataCLE_symm_translate (v : EuclideanSpace ℝ ι)
     spatialTraceL_translateLIE, parabolicOperatorL_euclideanInitialDataCLE_symm_apply,
     spatialTraceL_euclideanInitialDataCLE_symm_apply]
 
-/-- **The solution operator commutes with translations leaving the coefficients invariant.** If
-`aⁱʲ(· + v, ·) = aⁱʲ`, `bⁱ(· + v, ·) = bⁱ` and `c(· + v, ·) = c`, then the solution in
-`C_{par,b}^{k+2+α}` of the Cauchy problem `P u = f(· + v, ·)`, `u(·, 0) = g(· + v)` is the
-translate `u(· + v, ·)` of the solution of `P u = f`, `u(·, 0) = g`. -/
+/-- *The solution operator commutes with translations leaving the coefficients invariant.* If
+$`a^{ij}(\cdot + v, \cdot) = a^{ij}`, $`b^i(\cdot + v, \cdot) = b^i` and $`c(\cdot + v, \cdot) = c`,
+then the solution in $`C_{\mathrm{par},b}^{k+2+\alpha}` of the Cauchy problem
+$`P u = f(\cdot + v, \cdot)`, $`u(\cdot, 0) = g(\cdot + v)` is the translate $`u(\cdot + v, \cdot)`
+of the solution of $`P u = f`, $`u(\cdot, 0) = g`. -/
 theorem euclideanInitialDataCLE_symm_translate_of_invariant (v : EuclideanSpace ℝ ι)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     {b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
@@ -386,11 +407,12 @@ theorem euclideanInitialDataCLE_symm_translate_of_invariant (v : EuclideanSpace 
     (c := c) v ha f g
   simpa only [ha_inv, hb_inv, hc_inv] using h
 
-/-- **Translation covariance of the terminal-value problem at every order.** The solution in
-`C_{par,b}^{k+2+α}` of the terminal-value problem `P_back u = f(· + v, ·)`, `u(·, T) = g(· + v)`
-for the backward operator with translated coefficients `aⁱʲ(· + v, ·)`, `bⁱ(· + v, ·)`,
-`c(· + v, ·)` is the translate `u(· + v, ·)` of the solution of `P_back u = f`, `u(·, T) = g` for
-the original coefficients. -/
+/-- *Translation covariance of the terminal-value problem at every order.* The solution in
+$`C_{\mathrm{par},b}^{k+2+\alpha}` of the terminal-value problem
+$`P_{\mathrm{back}} u = f(\cdot + v, \cdot)`, $`u(\cdot, T) = g(\cdot + v)` for the backward
+operator with translated coefficients $`a^{ij}(\cdot + v, \cdot)`, $`b^i(\cdot + v, \cdot)`,
+$`c(\cdot + v, \cdot)` is the translate $`u(\cdot + v, \cdot)` of the solution of
+$`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g` for the original coefficients. -/
 theorem euclideanTerminalDataCLE_symm_translate (v : EuclideanSpace ℝ ι)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     {b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
@@ -411,11 +433,12 @@ theorem euclideanTerminalDataCLE_symm_translate (v : EuclideanSpace ℝ ι)
     backwardParabolicOperatorL_euclideanTerminalDataCLE_symm_apply,
     spatialTraceL_euclideanTerminalDataCLE_symm_apply]
 
-/-- **The terminal-value solution operator commutes with translations leaving the coefficients
-invariant.** If `aⁱʲ(· + v, ·) = aⁱʲ`, `bⁱ(· + v, ·) = bⁱ` and `c(· + v, ·) = c`, then the
-solution in `C_{par,b}^{k+2+α}` of the terminal-value problem `P_back u = f(· + v, ·)`,
-`u(·, T) = g(· + v)` is the translate `u(· + v, ·)` of the solution of `P_back u = f`,
-`u(·, T) = g`. -/
+/-- *The terminal-value solution operator commutes with translations leaving the coefficients
+invariant.* If $`a^{ij}(\cdot + v, \cdot) = a^{ij}`, $`b^i(\cdot + v, \cdot) = b^i` and
+$`c(\cdot + v, \cdot) = c`, then the solution in $`C_{\mathrm{par},b}^{k+2+\alpha}` of the
+terminal-value problem $`P_{\mathrm{back}} u = f(\cdot + v, \cdot)`, $`u(\cdot, T) = g(\cdot + v)`
+is the translate $`u(\cdot + v, \cdot)` of the solution of $`P_{\mathrm{back}} u = f`,
+$`u(\cdot, T) = g`. -/
 theorem euclideanTerminalDataCLE_symm_translate_of_invariant (v : EuclideanSpace ℝ ι)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     {b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}

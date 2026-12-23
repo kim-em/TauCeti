@@ -17,144 +17,158 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pettis
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence and uniqueness for the parabolic Dirichlet problem in divergence form
 
-Let `Ω ⊆ ℝⁿ` be open and let `L(t)` be the divergence-form operator
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let $`L(t)` be the divergence-form operator
 
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u`
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
 
 with bounded measurable coefficients depending on time, uniformly elliptic with constants
-`λ, Λ` for almost every `t`. This file solves the initial-boundary value problem
+$`\lambda, \Lambda` for almost every $`t`. This file solves the initial-boundary value problem
 
-`∂ₜu + L(t) u = f` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, `u(t₀) = u₀`,
+$`\partial_t u + L(t) u = f` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, $`u(t_0) = u_0`,
 
-in its variational form: there is `u ∈ L²(t₀, t₁; H¹₀(Ω))` with
+in its variational form: there is $`u \in L^2(t_0, t_1; H^1_0(\Omega))` with
 
-`∫_{t₀}^{t₁} (a_t(u(t), φ(t)) - ∫_Ω u(t) ∂ₜφ(t)) dt = ∫_{t₀}^{t₁} f(t)(φ(t)) dt + ∫_Ω u₀ φ(t₀)`
+$`\int_{t_0}^{t_1} (a_t(u(t), \varphi(t)) - \int_\Omega u(t) \partial_t\varphi(t))\, dt = \int_{t_0}^{t_1} f(t)(\varphi(t))\, dt + \int_\Omega u_0 \varphi(t_0)`
 
-for every `C¹` curve `φ : ℝ → H¹₀(Ω)` with `φ(t₁) = 0`, where `a_t` is the energy form
-`TauCeti.PDE.energyFormH1` of `L(t)`. The initial value enters only through the term
-`∫_Ω u₀ φ(t₀)`; since the values of `H¹₀(Ω)` functions are dense in `L²(Ω)`
-(`TauCeti.W1p0.denseRange_valueL_two`), this term determines `u₀`. As for the stationary problem
-(`TauCeti/Analysis/PDE/DirichletProblem.lean`), the boundary condition is membership in
-`H¹₀(Ω)`, so no regularity of `∂Ω` is assumed, and `Ω` need not be bounded.
+for every $`C^1` curve $`\varphi : \mathbb{R} \to H^1_0(\Omega)` with $`\varphi(t_1) = 0`, where
+$`a_t` is the energy form {name}`TauCeti.PDE.energyFormH1` of $`L(t)`. The initial value enters only
+through the term $`\int_{\Omega} u_0 \varphi(t_0)`; since the values of $`H^1_0(\Omega)` functions
+are dense in $`L^2(\Omega)` ({name}`TauCeti.W1p0.denseRange_valueL_two`), this term determines
+$`u_0`. As for the stationary problem ({module -checked}`TauCeti.Analysis.PDE.DirichletProblem`),
+the boundary condition is membership in $`H^1_0(\Omega)`, so no regularity of $`\partial\Omega` is
+assumed, and $`\Omega` need not be bounded.
 
 The proof instantiates the abstract existence theorem
-`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`, in the form
-`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner_of_ae_eq`, for `V = H¹₀(Ω)`,
-`H = L²(Ω)`, with the value map `TauCeti.W1p0.valueL` as `V → H` and the bundled energy form
-`TauCeti.PDE.energyFormH1L0` of `L(t)` as `A(t)`. Three hypotheses of that theorem have to be
-checked.
+{name}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`, in the form
+{name}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner_of_ae_eq`, for $`V = H^1_0(\Omega)`,
+$`H = L^2(\Omega)`, with the value map {name}`TauCeti.W1p0.valueL` as $`V \to H` and the bundled
+energy form {name}`TauCeti.PDE.energyFormH1L0` of $`L(t)` as $`A(t)`. Three hypotheses of that
+theorem have to be checked.
 
-* **Weak measurability in time.** For fixed `u, v ∈ H¹₀(Ω)`, the map `t ↦ a_t(u, v)` is the
-  integral over `Ω` of a function of `(t, x)` that is jointly a.e. strongly measurable as soon
-  as the coefficients are, so it is a.e. strongly measurable by Fubini's measurability
-  statement `MeasureTheory.AEStronglyMeasurable.integral_prod_right'`
-  (`TauCeti.PDE.aestronglyMeasurable_energyFormH1`). This is why the
-  coefficients are assumed jointly measurable in `(t, x)` rather than measurable in `x` for
-  each `t`; no strong measurability of `t ↦ A(t)` in operator norm is needed, and in general it
-  fails for `L^∞` coefficients.
-* **Boundedness.** `‖a_t(u, v)‖ ≤ (Λ + |β| + |γ|) ‖u‖ ‖v‖`, from
-  `TauCeti.PDE.UniformlyEllipticOn.norm_energyFormH1_le`.
-* **Gårding's inequality.** With `-|γ| ≤ c`, the mass-floor form of Gårding's inequality,
-  `TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_of_mass_lower_bound`, gives
-  `TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_norm_of_norm_le`:
+* *Weak measurability in time.* For fixed $`u, v \in H^1_0(\Omega)`, the map $`t \mapsto a_t(u, v)`
+  is the integral over $`\Omega` of a function of $`(t, x)` that is jointly a.e. strongly measurable
+  as soon as the coefficients are, so it is a.e. strongly measurable by Fubini's measurability
+  statement {name}`MeasureTheory.AEStronglyMeasurable.integral_prod_right'`
+  ({name}`TauCeti.PDE.aestronglyMeasurable_energyFormH1`). This is why the coefficients are assumed
+  jointly measurable in $`(t, x)` rather than measurable in $`x` for each $`t`; no strong
+  measurability of $`t \mapsto A(t)` in operator norm is needed, and in general it fails for
+  $`L^{\infty}` coefficients.
+* *Boundedness.* $`\|a_t(u, v)\| \le (\Lambda + |\beta| + |\gamma|) \|u\| \|v\|`, from
+  {name}`TauCeti.PDE.UniformlyEllipticOn.norm_energyFormH1_le`.
+* *Gårding's inequality.* With $`-|\gamma| \le c`, the mass-floor form of Gårding's inequality,
+  {name}`TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_of_mass_lower_bound`, gives
+  {name}`TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_norm_of_norm_le`:
 
-  `(λ/2) ‖u‖²_{H¹} - (λ/2 + |γ| + β²/(2λ)) ‖u‖²_{L²} ≤ a_t(u, u)`.
+  $`(\lambda/2) \|u\|^2_{H^1} - (\lambda/2 + |\gamma| + \beta^2/(2\lambda)) \|u\|^2_{L^2} \le a_t(u, u)`.
 
-  No sign condition on `c` and no Poincaré inequality is needed: the abstract theorem absorbs
-  the negative `L²` term by the substitution `u = e^{μ(t - t₀)} w`.
+  No sign condition on $`c` and no Poincaré inequality is needed: the abstract theorem absorbs
+  the negative $`L^2` term by the substitution $`u = e^{\mu(t - t_0)} w`.
 
-The forcing term may be any `f ∈ L²(t₀, t₁; H⁻¹(Ω))`, written as a square-integrable curve in
-the dual of `H¹₀(Ω)`, and the initial value any `u₀ ∈ L²(Ω)`.
+The forcing term may be any $`f \in L^2(t_0, t_1; H^{-1}(\Omega))`, written as a square-integrable
+curve in the dual of $`H^1_0(\Omega)`, and the initial value any $`u_0 \in L^2(\Omega)`.
 
-The variational solution is a **weak solution** in the sense of Evans, §7.1.1: its image in
-`H⁻¹(Ω)` has a weak time derivative `u' ∈ L²(t₀, t₁; H⁻¹(Ω))` with
+The variational solution is a *weak solution* in the sense of Evans, §7.1.1: its image in
+$`H^{-1}(\Omega)` has a weak time derivative $`u' \in L^2(t_0, t_1; H^{-1}(\Omega))` with
 
-`u'(t)(v) + a_t(u(t), v) = f(t)(v)` for all `v ∈ H¹₀(Ω)` and almost every `t`,
+$`u'(t)(v) + a_t(u(t), v) = f(t)(v)` for all $`v \in H^1_0(\Omega)` and almost every $`t`,
 
-and `t ↦ u(t) ∈ L²(Ω)` has a representative continuous on `[t₀, t₁]` taking the value `u₀` at
-`t₀`. This is the abstract theorem `TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_ae_eq` for
-the Gelfand triple `H¹₀(Ω) ↪ L²(Ω) ↪ H⁻¹(Ω)`. It needs two further facts: `H¹₀(Ω)` is
-separable, as a subspace of the second-countable space of `L²` value-gradient jets
-(`MeasureTheory.Lp.SecondCountableTopology`), and the value map has dense range
-(`TauCeti.W1p0.denseRange_valueL_two`), so that the initial value is attained exactly. The weak
-solution is **unique**: Gårding's inequality above holds with a nonnegative `L²` constant, so the
-energy estimate `TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual` applies to
-the difference of two weak solutions with the same initial value.
+and $`t \mapsto u(t) \in L^2(\Omega)` has a representative continuous on $`[t_0, t_1]` taking the
+value $`u_0` at $`t_0`. This is the abstract theorem
+{name}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_ae_eq` for the Gelfand triple
+$`H^1_0(\Omega) \hookrightarrow L^2(\Omega) \hookrightarrow H^{-1}(\Omega)`. It needs two further
+facts: $`H^1_0(\Omega)` is separable, as a subspace of the second-countable space of $`L^2`
+value-gradient jets ({name}`MeasureTheory.Lp.SecondCountableTopology`), and the value map has dense
+range ({name}`TauCeti.W1p0.denseRange_valueL_two`), so that the initial value is attained exactly.
+The weak solution is *unique*: Gårding's inequality above holds with a nonnegative $`L^2` constant,
+so the energy estimate {name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`
+applies to the difference of two weak solutions with the same initial value.
 
 ## Time regularity
 
-When the coefficients do not depend on time and `a` is symmetric, a forcing in
-`L²(t₀, t₁; L²(Ω))` and an initial value in `H¹₀(Ω)` give a solution with `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`
-that is continuous on `[t₀, t₁]` with values in `H¹₀(Ω)`, so in particular essentially bounded
-there; Evans, §7.1.3, Theorem 5, proves the bounds on `∂ₜu` and `sup_t ‖u(t)‖_{H¹₀}`. This is the
-abstract theorem
-`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for the
-symmetric coercive part `-∂ᵢ(aⁱʲ ∂ⱼ ·) + λ/2`; the lower-order terms `⟪b, ∇u⟫ + c u`, a bounded
-operator `H¹₀(Ω) → L²(Ω)` (`TauCeti.PDE.lowerOrderL`), and the mass shift
-`λ/2 u` are moved into the `L²` forcing.
+When the coefficients do not depend on time and $`a` is symmetric, a forcing in
+$`L^2(t_0, t_1; L^2(\Omega))` and an initial value in $`H^1_0(\Omega)` give a solution with
+$`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))` that is continuous on $`[t_0, t_1]` with values in
+$`H^1_0(\Omega)`, so in particular essentially bounded there; Evans, §7.1.3, Theorem 5, proves the
+bounds on $`\partial_t u` and $`\sup_t \|u(t)\|_{H^1_0}`. This is the abstract theorem
+{name}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for the
+symmetric coercive part $`-\partial_i(a^{ij} \partial_j \cdot) + \lambda/2`; the lower-order terms
+$`\langle b, \nabla u\rangle + c u`, a bounded operator $`H^1_0(\Omega) \to L^2(\Omega)`
+({name}`TauCeti.PDE.lowerOrderL`), and the mass shift $`\lambda/2 \, u` are moved into the $`L^2`
+forcing.
 
 When the principal coefficient depends on time, is symmetric, and is Lipschitz in time,
-`|ηᵀ (a(t, x) - a(s, x)) ξ| ≤ L |t - s| ‖η‖ ‖ξ‖` (as when `∂ₜa` is bounded), the same data give
-`∂ₜu ∈ L²(t₀, t₁; L²(Ω))` and `u ∈ L^∞(t₀, t₁; H¹₀(Ω))`. This is the abstract theorem
-`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_lipschitz`, proved by
-Rothe's method, for the symmetric coercive parts `-∂ᵢ(aⁱʲ(t, ·) ∂ⱼ ·) + λ/2`, which inherit the
-Lipschitz bound from `a` (`TauCeti.PDE.abs_energyFormH1_sub_energyFormH1_le`). The drift and mass
-may depend on time, jointly measurably in `(t, x)`; their contribution `⟪b(t), ∇u(t)⟫ + c(t) u(t)`
-to the `L²` forcing is square integrable in time by Pettis' theorem
-(`MeasureTheory.MemLp.clm_apply_of_forall_aestronglyMeasurable`).
+$`|\eta^T (a(t, x) - a(s, x)) \xi| \le L |t - s| \|\eta\| \|\xi\|` (as when $`\partial_t a` is
+bounded), the same data give $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))` and
+$`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`. This is the abstract theorem
+{name}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_lipschitz`,
+proved by Rothe's method, for the symmetric coercive parts
+$`-\partial_i(a^{ij}(t, \cdot) \partial_j \cdot) + \lambda/2`, which inherit the Lipschitz bound
+from $`a` ({name}`TauCeti.PDE.abs_energyFormH1_sub_energyFormH1_le`). The drift and mass may depend
+on time, jointly measurably in $`(t, x)`; their contribution
+$`\langle b(t), \nabla u(t)\rangle + c(t) u(t)` to the $`L^2` forcing is square integrable in time
+by Pettis' theorem ({name}`MeasureTheory.MemLp.clm_apply_of_forall_aestronglyMeasurable`).
 
-The same argument is quantitative. The abstract theorem bounds `(λ/2) ‖u(t)‖²_{H¹}` and
-`∫ ‖∂ₜu‖²_{L²}` by `e^{2 L₊ (t₁ - t₀)/λ}`, with `L₊ = max L 0`, times the initial energy
-`A(t₀) u₀ u₀ ≤ (Λ + λ/2) ‖u₀‖²_{H¹}` plus the squared `L²` norm of the forcing. The lower-order
-part of the forcing has norm at most `(|β| + |γ| + λ/2) ‖u‖_{H¹}`, and `∫ ‖u‖²_{H¹}` is bounded
-by the energy estimate `TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`
-for the full operator (`TauCeti.PDE.integral_norm_sq_le_of_ae_add_energyFormH1_eq`). This gives
-the estimate of Evans, §7.1.3, Theorem 5,
-`ess sup ‖u(t)‖²_{H¹₀} + ‖∂ₜu‖²_{L²(L²)} ≤ C (‖u₀‖²_{H¹₀} + ‖F‖²_{L²(L²)})`, with an explicit
-constant depending only on `λ, Λ, β, γ, L` and `t₁ - t₀`.
+The same argument is quantitative. The abstract theorem bounds $`(\lambda/2) \|u(t)\|^2_{H^1}` and
+$`\int \|\partial_t u\|^2_{L^2}` by $`e^{2 L_+ (t_1 - t_0)/\lambda}`, with $`L_+ = \max L 0`, times
+the initial energy $`A(t_0)(u_0, u_0) \le (\Lambda + \lambda/2) \|u_0\|^2_{H^1}` plus the squared
+$`L^2` norm of the forcing. The lower-order part of the forcing has norm at most
+$`(|\beta| + |\gamma| + \lambda/2) \|u\|_{H^1}`, and $`\int \|u\|^2_{H^1}` is bounded by the energy
+estimate {name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual` for the full
+operator ({forward}`TauCeti.PDE.integral_norm_sq_le_of_ae_add_energyFormH1_eq`). This gives the
+estimate of Evans, §7.1.3, Theorem 5,
+$`\operatorname{ess\,sup} \|u(t)\|^2_{H^1_0} + \|\partial_t u\|^2_{L^2(L^2)} \le C (\|u_0\|^2_{H^1_0} + \|F\|^2_{L^2(L^2)})`,
+with an explicit constant depending only on $`\lambda, \Lambda, \beta, \gamma, L` and $`t_1 - t_0`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_memLp_forall_setIntegral_energyFormH1_eq_add_inner`: existence of a
+* {forward}`TauCeti.PDE.exists_memLp_forall_setIntegral_energyFormH1_eq_add_inner`: existence of a
   variational solution of the parabolic Dirichlet problem.
-* `TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`: existence of a weak solution.
-* `TauCeti.PDE.eqOn_of_hasWeakLineDerivOn_gelfandDual_energyFormH1` and
-  `TauCeti.PDE.ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1`: uniqueness of weak
-  solutions, for the continuous `L²(Ω)`-valued representative at every time and for the
-  `H¹₀(Ω)`-valued solution almost everywhere.
-* `TauCeti.PDE.memLp_of_ae_add_energyFormH1_eq`: the forcing `f = u' + A u` of a weak solution
-  lies in `L²(t₀, t₁; H⁻¹(Ω))`.
-* `TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm`: time regularity,
-  `∂ₜu ∈ L²(t₀, t₁; L²(Ω))` and `u ∈ C([t₀, t₁]; H¹₀(Ω))`, for time-independent coefficients with
-  symmetric principal part.
-* `TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`: time
-  regularity, `∂ₜu ∈ L²(t₀, t₁; L²(Ω))` and `u ∈ L^∞(t₀, t₁; H¹₀(Ω))`, for a symmetric principal
-  part Lipschitz in time.
-* `exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz` in
-  the `TauCeti.PDE` namespace: the time-regularity estimate, bounding `(λ/2) ‖u(t)‖²_{H¹}` plus
-  `∫ ‖∂ₜu‖²_{L²}` by `‖u₀‖²_{H¹}` and `∫ ‖F‖²_{L²}` with an explicit constant.
-* `TauCeti.PDE.integral_norm_sq_le_of_ae_add_energyFormH1_eq`: the energy estimate
-  `∫ ‖u‖²_{H¹} ≤ (λ/2)⁻¹ e^{2κ (t₁ - t₀)} (‖u₀‖²_{H¹} + (λ/2)⁻¹ ∫ ‖F‖²_{L²})` for a weak
-  solution with forcing `F ∈ L²(t₀, t₁; L²(Ω))`, where `κ = λ/2 + |γ| + β²/(2λ)`.
-* `TauCeti.PDE.norm_sq_add_two_mul_integral_energyFormH1_eq_of_hasWeakLineDerivOn_gelfandDual`:
-  the energy identity `‖u(t)‖² + 2 ∫ₛᵗ a_r(u, u) = ‖u(s)‖² + 2 ∫ₛᵗ f(u)` for weak solutions, and
-  its unforced case
-  `norm_sq_add_two_mul_integral_energyFormH1_eq_norm_sq_of_hasWeakLineDerivOn_gelfandDual`,
-  `‖u(t)‖² + 2 ∫ₛᵗ a_r(u, u) = ‖u(s)‖²`.
+* {forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`: existence of a weak
+  solution.
+* {forward}`TauCeti.PDE.eqOn_of_hasWeakLineDerivOn_gelfandDual_energyFormH1` and
+  {forward}`TauCeti.PDE.ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1`: uniqueness of weak
+  solutions, for the continuous $`L^2(\Omega)`-valued representative at every time and for the
+  $`H^1_0(\Omega)`-valued solution almost everywhere.
+* {forward}`TauCeti.PDE.memLp_of_ae_add_energyFormH1_eq`: the forcing $`f = u' + A u` of a weak
+  solution lies in $`L^2(t_0, t_1; H^{-1}(\Omega))`.
+* {forward}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm`: time
+  regularity, $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))` and
+  $`u \in C([t_0, t_1]; H^1_0(\Omega))`, for time-independent coefficients with symmetric principal
+  part.
+* {forward}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`:
+  time regularity, $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))` and
+  $`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`, for a symmetric principal part Lipschitz in time.
+* {forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz)}`exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz`
+  in the TauCeti.PDE namespace: the time-regularity estimate, bounding
+  $`(\lambda/2) \|u(t)\|^2_{H^1}` plus $`\int \|\partial_t u\|^2_{L^2}` by $`\|u_0\|^2_{H^1}` and
+  $`\int \|F\|^2_{L^2}` with an explicit constant.
+* {forward}`TauCeti.PDE.integral_norm_sq_le_of_ae_add_energyFormH1_eq`: the energy estimate
+  $`\int \|u\|^2_{H^1} \le (\lambda/2)^{-1} e^{2\kappa (t_1 - t_0)} (\|u_0\|^2_{H^1} + (\lambda/2)^{-1} \int \|F\|^2_{L^2})`
+  for a weak solution with forcing $`F \in L^2(t_0, t_1; L^2(\Omega))`, where
+  $`\kappa = \lambda/2 + |\gamma| + \beta^2/(2\lambda)`.
+* {forward}`TauCeti.PDE.norm_sq_add_two_mul_integral_energyFormH1_eq_of_hasWeakLineDerivOn_gelfandDual`:
+  the energy identity $`\|u(t)\|^2 + 2 \int_s^t a_r(u, u) = \|u(s)\|^2 + 2 \int_s^t f(u)` for weak
+  solutions, and its unforced case
+  {forward (full := TauCeti.PDE.norm_sq_add_two_mul_integral_energyFormH1_eq_norm_sq_of_hasWeakLineDerivOn_gelfandDual)}`norm_sq_add_two_mul_integral_energyFormH1_eq_norm_sq_of_hasWeakLineDerivOn_gelfandDual`,
+  $`\|u(t)\|^2 + 2 \int_s^t a_r(u, u) = \|u(s)\|^2`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.1 and §7.1.2, Theorems 3 and 4,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.1 and §7.1.2, Theorems 3 and 4,
   which prove existence of weak solutions of this problem by the Galerkin method, and uniqueness
   by the energy estimate; §7.1.3, Theorem 5, for the time regularity.
-* J. Kačur, *Method of Rothe in Evolution Equations*, Teubner-Texte zur Mathematik **80**, Teubner,
+* J. Kačur, _Method of Rothe in Evolution Equations_, Teubner-Texte zur Mathematik *80*, Teubner,
   Leipzig, 1985, Chapter 2, for time-dependent coefficients.
-* J.-L. Lions, *Équations différentielles opérationnelles et problèmes aux limites*,
-  Grundlehren **111**, Springer, 1961, whose representation theorem underlies the abstract
+* J.-L. Lions, _Équations différentielles opérationnelles et problèmes aux limites_,
+  Grundlehren *111*, Springer, 1961, whose representation theorem underlies the abstract
   existence theorem consumed here.
 -/
 
@@ -178,8 +192,8 @@ variable {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : ℝ → EuclideanSpace ℝ ι → ℝ}
   {t₀ t₁ lam Lam beta gamma : ℝ}
 
-/-- Wherever the energy densities of `L(t)` are essentially bounded, the energy forms of `L(t)`
-are the values of a single family of bounded operators `H¹₀(Ω) → H⁻¹(Ω)`. -/
+/-- Wherever the energy densities of $`L(t)` are essentially bounded, the energy forms of $`L(t)`
+are the values of a single family of bounded operators $`H^1_0(\Omega) \to H^{-1}(\Omega)`. -/
 private theorem exists_ae_apply_eq_energyFormH1 {ν : Measure ℝ} (hcoeff : ∀ᵐ t ∂ν,
       MemLp (fun x => energyIntegrand (a t x) (b t x) (c t x)) ⊤ (mu.restrict Omega)) :
     ∃ A : ℝ → W1p0 mu Omega 2 →L[ℝ] StrongDual ℝ (W1p0 mu Omega 2),
@@ -191,9 +205,9 @@ private theorem exists_ae_apply_eq_energyFormH1 {ν : Measure ℝ} (hcoeff : ∀
   filter_upwards [hcoeff] with t h u v
   simp only [h, ↓reduceDIte, energyFormH1L0_apply]
 
-/-- If the operators `A(t)` represent the energy forms of `L(t)` for almost every `t`, then the
-weak form `u'(t)(v) + a_t(u(t), v) = f(t)(v)` of `∂ₜu + L(t) u = f` is the operator equation
-`u'(t) + A(t) u(t) = f(t)` for almost every `t`. -/
+/-- If the operators $`A(t)` represent the energy forms of $`L(t)` for almost every $`t`, then the
+weak form $`u'(t)(v) + a_t(u(t), v) = f(t)(v)` of $`\partial_t u + L(t) u = f` is the operator
+equation $`u'(t) + A(t) u(t) = f(t)` for almost every $`t`. -/
 theorem ae_add_apply_eq_of_energyFormH1 {ν : Measure ℝ}
     {A : ℝ → W1p0 mu Omega 2 →L[ℝ] StrongDual ℝ (W1p0 mu Omega 2)}
     {f u' : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} {u : ℝ → W1p0 mu Omega 2}
@@ -228,9 +242,9 @@ variable [DecidableEq ι] (ht : t₀ < t₁)
 include ha hb hc hell hb_bound hc_bound
 
 omit ha in
-/-- Under the standing hypotheses on the coefficients, the energy densities of `L(t)` are
-essentially bounded for almost every `t`. Of the principal coefficient only measurability in `x`
-for almost every `t` is used. -/
+/-- Under the standing hypotheses on the coefficients, the energy densities of $`L(t)` are
+essentially bounded for almost every $`t`. Of the principal coefficient only measurability in $`x`
+for almost every $`t` is used. -/
 theorem ae_memLp_energyIntegrand
     (ha : ∀ᵐ t ∂volume.restrict (Ioo t₀ t₁), AEStronglyMeasurable (a t) (mu.restrict Omega)) :
     ∀ᵐ t ∂volume.restrict (Ioo t₀ t₁),
@@ -241,8 +255,8 @@ theorem ae_memLp_energyIntegrand
     (fun _x hx eta xi => hellt.upper_bound hx eta xi) hbt' hct'
 
 omit ha hb hc in
-/-- Under the standing hypotheses on the coefficients, the energy forms of `L(t)` are bounded on
-`H¹₀(Ω)` by `Λ + |β| + |γ|` for almost every `t`. -/
+/-- Under the standing hypotheses on the coefficients, the energy forms of $`L(t)` are bounded on
+$`H^1_0(\Omega)` by $`\Lambda + |\beta| + |\gamma|` for almost every $`t`. -/
 private theorem ae_norm_energyFormH1_le :
     ∀ᵐ t ∂volume.restrict (Ioo t₀ t₁), ∀ u v : W1p0 mu Omega 2,
       ‖energyFormH1 (a t) (b t) (c t) (u : W1p mu Omega 2) (v : W1p mu Omega 2)‖ ≤
@@ -253,9 +267,10 @@ private theorem ae_norm_energyFormH1_le :
     (fun x hx => (hct x hx).trans (le_abs_self _)) (u : W1p mu Omega 2) (v : W1p mu Omega 2)
 
 omit ha in
-/-- Under the standing hypotheses on the coefficients, the energy forms of `L(t)` satisfy
-Gårding's inequality on `H¹₀(Ω)` with the constants `λ/2` and `λ/2 + |γ| + β²/(2λ)` for almost
-every `t`. Of the principal coefficient only measurability in `x` for almost every `t` is used. -/
+/-- Under the standing hypotheses on the coefficients, the energy forms of $`L(t)` satisfy Gårding's
+inequality on $`H^1_0(\Omega)` with the constants $`\lambda/2` and
+$`\lambda/2 + |\gamma| + \beta^2/(2\lambda)` for almost every $`t`. Of the principal coefficient
+only measurability in $`x` for almost every $`t` is used. -/
 theorem ae_garding_energyFormH1
     (ha : ∀ᵐ t ∂volume.restrict (Ioo t₀ t₁), AEStronglyMeasurable (a t) (mu.restrict Omega)) :
     ∀ᵐ t ∂volume.restrict (Ioo t₀ t₁), ∀ v : W1p0 mu Omega 2,
@@ -269,8 +284,9 @@ theorem ae_garding_energyFormH1
 
 include ht in
 /-- Under the standing hypotheses on the coefficients on a nondegenerate interval, the ellipticity
-constants satisfy `0 < λ` and `0 ≤ Λ`, and the energy forms of `L(t)` are the values of a single
-family of bounded operators `H¹₀(Ω) → H⁻¹(Ω)` for almost every `t`. -/
+constants satisfy $`0 < \lambda` and $`0 \le \Lambda`, and the energy forms of $`L(t)` are the
+values of a single family of bounded operators $`H^1_0(\Omega) \to H^{-1}(\Omega)` for almost every
+$`t`. -/
 theorem exists_ae_apply_eq_energyFormH1_of_lt :
     0 < lam ∧ 0 ≤ Lam ∧ ∃ A : ℝ → W1p0 mu Omega 2 →L[ℝ] StrongDual ℝ (W1p0 mu Omega 2),
       ∀ᵐ t ∂volume.restrict (Ioo t₀ t₁), ∀ u v : W1p0 mu Omega 2,
@@ -281,18 +297,20 @@ theorem exists_ae_apply_eq_energyFormH1_of_lt :
     (ae_memLp_energyIntegrand hb hc hell hb_bound hc_bound ha.prodMk_left)
 
 include ht in
-/-- **Existence for the parabolic Dirichlet problem.** Let the coefficients `a, b, c` of
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u` be jointly a.e. strongly measurable on
-`(t₀, t₁) × Ω`, and for almost every `t ∈ (t₀, t₁)` let `a(t, ·)` be uniformly elliptic on `Ω`
-with constants `λ, Λ`, `‖b(t, ·)‖ ≤ β` and `‖c(t, ·)‖ ≤ γ` on `Ω`. Then for every forcing term
-`f ∈ L²(t₀, t₁; H⁻¹(Ω))` and initial value `u₀ ∈ L²(Ω)` there is `u ∈ L²(t₀, t₁; H¹₀(Ω))` with
+/-- *Existence for the parabolic Dirichlet problem.* Let the coefficients $`a, b, c` of
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
+be jointly a.e. strongly measurable on $`(t_0, t_1) \times \Omega`, and for almost every
+$`t \in (t_0, t_1)` let $`a(t, \cdot)` be uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, $`\|b(t, \cdot)\| \le \beta` and $`\|c(t, \cdot)\| \le \gamma` on $`\Omega`.
+Then for every forcing term $`f \in L^2(t_0, t_1; H^{-1}(\Omega))` and initial value
+$`u_0 \in L^2(\Omega)` there is $`u \in L^2(t_0, t_1; H^1_0(\Omega))` with
 
-`∫_{t₀}^{t₁} (a_t(u(t), φ(t)) - ⟪u(t), ∂ₜφ(t)⟫_{L²(Ω)}) dt
-  = ∫_{t₀}^{t₁} f(t)(φ(t)) dt + ⟪u₀, φ(t₀)⟫_{L²(Ω)}`
+$`\int_{t_0}^{t_1} (a_t(u(t), \varphi(t)) - \langle u(t), \partial_t\varphi(t)\rangle_{L^2(\Omega)})\, dt = \int_{t_0}^{t_1} f(t)(\varphi(t))\, dt + \langle u_0, \varphi(t_0)\rangle_{L^2(\Omega)}`
 
-for every `C¹` curve `φ` in `H¹₀(Ω)` with `φ(t₁) = 0`. This is the variational form of
-`∂ₜu + L(t) u = f` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, `u(t₀) = u₀`. No sign
-condition on `c` and no regularity or boundedness of `Ω` is assumed. -/
+for every $`C^1` curve $`\varphi` in $`H^1_0(\Omega)` with $`\varphi(t_1) = 0`. This is the
+variational form of $`\partial_t u + L(t) u = f` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, $`u(t_0) = u_0`. No sign condition on {lean}`c` and no
+regularity or boundedness of $`\Omega` is assumed. -/
 theorem exists_memLp_forall_setIntegral_energyFormH1_eq_add_inner
     {f : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} (hf : MemLp f 2 (volume.restrict (Ioo t₀ t₁)))
     (u₀ : Lp ℝ 2 (mu.restrict Omega)) :
@@ -315,18 +333,20 @@ theorem exists_memLp_forall_setIntegral_energyFormH1_eq_add_inner
     hf u₀
 
 include ht in
-/-- **Weak solutions of the parabolic Dirichlet problem.** Under the hypotheses of
-`TauCeti.PDE.exists_memLp_forall_setIntegral_energyFormH1_eq_add_inner`, for every forcing term
-`f ∈ L²(t₀, t₁; H⁻¹(Ω))` and initial value `u₀ ∈ L²(Ω)` there is a weak solution of
-`∂ₜu + L(t) u = f` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, `u(t₀) = u₀`: a function
-`u ∈ L²(t₀, t₁; H¹₀(Ω))` whose image in `H⁻¹(Ω)` has a weak time derivative
-`u' ∈ L²(t₀, t₁; H⁻¹(Ω))` with
+/-- *Weak solutions of the parabolic Dirichlet problem.* Under the hypotheses of
+{name}`TauCeti.PDE.exists_memLp_forall_setIntegral_energyFormH1_eq_add_inner`, for every forcing
+term $`f \in L^2(t_0, t_1; H^{-1}(\Omega))` and initial value $`u_0 \in L^2(\Omega)` there is a weak
+solution of $`\partial_t u + L(t) u = f` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, $`u(t_0) = u_0`: a function
+$`u \in L^2(t_0, t_1; H^1_0(\Omega))` whose image in $`H^{-1}(\Omega)` has a weak time derivative
+$`u' \in L^2(t_0, t_1; H^{-1}(\Omega))` with
 
-`u'(t)(v) + a_t(u(t), v) = f(t)(v)` for all `v ∈ H¹₀(Ω)`, for almost every `t`,
+$`u'(t)(v) + a_t(u(t), v) = f(t)(v)` for all $`v \in H^1_0(\Omega)`, for almost every $`t`,
 
-and such that `t ↦ u(t) ∈ L²(Ω)` has a representative `w` continuous on `[t₀, t₁]` with
-`w(t₀) = u₀`. By `TauCeti.PDE.ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1` this weak
-solution is unique. -/
+and such that $`t \mapsto u(t) \in L^2(\Omega)` has a representative $`w` continuous on
+$`[t_0, t_1]` with $`w(t_0) = u_0`. By
+{forward}`TauCeti.PDE.ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1` this weak solution is
+unique. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_energyFormH1
     {f : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} (hf : MemLp f 2 (volume.restrict (Ioo t₀ t₁)))
     (u₀ : Lp ℝ 2 (mu.restrict Omega)) :
@@ -354,15 +374,15 @@ theorem exists_hasWeakLineDerivOn_gelfandDual_energyFormH1
     (ae_garding_energyFormH1 hb hc hell hb_bound hc_bound ha.prodMk_left) hf u₀
 
 include ht in
-/-- Under the standing hypotheses on the coefficients on a nondegenerate interval, the energy
-forms of `L(t)` are represented by operators `A(t)` satisfying the hypotheses of the abstract
-theorems on `u' + A(t) u = f`, such as the uniqueness theorems
-`TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual` and
-`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`: `t ↦ A(t) u v` is a.e. strongly measurable
-for all `u v`, and for almost every `t`,
-`‖A(t)‖ ≤ Λ + |β| + |γ|` and Gårding's inequality holds with the constants `λ/2 > 0` and
-`λ/2 + |γ| + β²/(2λ) ≥ 0`. A weak solution satisfies `u' + A(t) u = f` by
-`TauCeti.PDE.ae_add_apply_eq_of_energyFormH1`. -/
+/-- Under the standing hypotheses on the coefficients on a nondegenerate interval, the energy forms
+of $`L(t)` are represented by operators $`A(t)` satisfying the hypotheses of the abstract theorems
+on $`u' + A(t) u = f`, such as the uniqueness theorems
+{name}`TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual` and
+{name}`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`: $`t \mapsto A(t) u v` is a.e. strongly
+measurable for all $`u, v`, and for almost every $`t`, $`\|A(t)\| \le \Lambda + |\beta| + |\gamma|`
+and Gårding's inequality holds with the constants $`\lambda/2 > 0` and
+$`\lambda/2 + |\gamma| + \beta^2/(2\lambda) \ge 0`. A weak solution satisfies $`u' + A(t) u = f` by
+{name}`TauCeti.PDE.ae_add_apply_eq_of_energyFormH1`. -/
 theorem exists_garding_energyFormH1_of_lt :
     ∃ A : ℝ → W1p0 mu Omega 2 →L[ℝ] StrongDual ℝ (W1p0 mu Omega 2),
       0 < lam / 2 ∧ 0 ≤ lam / 2 + |gamma| + beta ^ 2 / (2 * lam) ∧
@@ -391,15 +411,15 @@ theorem exists_garding_energyFormH1_of_lt :
     rw [hAt]
     exact hGt v
 
-/-- **The forcing of a weak solution is square integrable.** Under the hypotheses on the
-coefficients of `TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, let
-`u ∈ L²(t₀, t₁; H¹₀(Ω))` and `u' ∈ L²(t₀, t₁; H⁻¹(Ω))` satisfy
+/-- *The forcing of a weak solution is square integrable.* Under the hypotheses on the
+coefficients of {name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, let
+$`u \in L^2(t_0, t_1; H^1_0(\Omega))` and $`u' \in L^2(t_0, t_1; H^{-1}(\Omega))` satisfy
 
-`u'(t)(v) + a_t(u(t), v) = f(t)(v)` for every `v ∈ H¹₀(Ω)`, for almost every `t`,
+$`u'(t)(v) + a_t(u(t), v) = f(t)(v)` for every $`v \in H^1_0(\Omega)`, for almost every $`t`,
 
-where `a_t` is the energy form of `L(t)`. Then `f ∈ L²(t₀, t₁; H⁻¹(Ω))`: `f = u' + A u` with `A(t)`
-the operators of `TauCeti.PDE.exists_garding_energyFormH1_of_lt`, and `t ↦ A(t) u(t)` is strongly
-measurable because `H⁻¹(Ω)` is separable. -/
+where $`a_t` is the energy form of $`L(t)`. Then $`f \in L^2(t_0, t_1; H^{-1}(\Omega))`:
+$`f = u' + A u` with $`A(t)` the operators of {name}`TauCeti.PDE.exists_garding_energyFormH1_of_lt`,
+and $`t \mapsto A(t) u(t)` is strongly measurable because $`H^{-1}(\Omega)` is separable. -/
 theorem memLp_of_ae_add_energyFormH1_eq {f u' : ℝ → StrongDual ℝ (W1p0 mu Omega 2)}
     {u : ℝ → W1p0 mu Omega 2} (hu : MemLp u 2 (volume.restrict (Ioo t₀ t₁)))
     (hu' : MemLp u' 2 (volume.restrict (Ioo t₀ t₁)))
@@ -420,11 +440,11 @@ theorem memLp_of_ae_add_energyFormH1_eq {f u' : ℝ → StrongDual ℝ (W1p0 mu 
     hu.clm_apply_of_forall_aestronglyMeasurable hmeas hΛ
   exact (hu'.add hAu).ae_eq (ae_add_apply_eq_of_energyFormH1 hA_apply heq)
 
-/-- **Uniqueness for the parabolic Dirichlet problem, at every time.** Under the hypotheses on the
-coefficients of `TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, two weak
-solutions of `∂ₜu + L(t) u = f`, `u = 0` on `(t₀, t₁) × ∂Ω`, whose continuous `L²(Ω)`-valued
-representatives agree at `t₀` have the same continuous representative on all of `[t₀, t₁]`. No
-sign condition on `c` is needed. -/
+/-- *Uniqueness for the parabolic Dirichlet problem, at every time.* Under the hypotheses on the
+coefficients of {name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, two weak
+solutions of $`\partial_t u + L(t) u = f`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, whose
+continuous $`L^2(\Omega)`-valued representatives agree at {lean}`t₀` have the same continuous
+representative on all of $`[t_0, t_1]`. No sign condition on {lean}`c` is needed. -/
 theorem eqOn_of_hasWeakLineDerivOn_gelfandDual_energyFormH1
     {f : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} {u₁ u₂ : ℝ → W1p0 mu Omega 2}
     {u₁' u₂' : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} {w₁ w₂ : ℝ → Lp ℝ 2 (mu.restrict Omega)}
@@ -460,11 +480,11 @@ theorem eqOn_of_hasWeakLineDerivOn_gelfandDual_energyFormH1
   exact HasWeakLineDerivOn.eqOn_of_gelfandDual h₁ h₂ hu₁ hu₁' hu₂ hu₂' hα hβ hA hA₁ hA₂ hw₁ hae₁
     hw₂ hae₂ h₀
 
-/-- **Uniqueness for the parabolic Dirichlet problem.** Under the hypotheses on the coefficients
-of `TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, two weak solutions of
-`∂ₜu + L(t) u = f`, `u = 0` on `(t₀, t₁) × ∂Ω`, whose continuous `L²(Ω)`-valued representatives
-agree at `t₀` agree as elements of `H¹₀(Ω)` for almost every `t ∈ (t₀, t₁)`. No sign condition on
-`c` is needed. -/
+/-- *Uniqueness for the parabolic Dirichlet problem.* Under the hypotheses on the coefficients of
+{name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, two weak solutions of
+$`\partial_t u + L(t) u = f`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, whose continuous
+$`L^2(\Omega)`-valued representatives agree at {lean}`t₀` agree as elements of $`H^1_0(\Omega)` for
+almost every $`t \in (t_0, t_1)`. No sign condition on {lean}`c` is needed. -/
 theorem ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1
     {f : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} {u₁ u₂ : ℝ → W1p0 mu Omega 2}
     {u₁' u₂' : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} {w₁ w₂ : ℝ → Lp ℝ 2 (mu.restrict Omega)}
@@ -501,18 +521,19 @@ theorem ae_eq_of_hasWeakLineDerivOn_gelfandDual_energyFormH1
 
 end StandingHypotheses
 
-/-- **The energy identity for the parabolic Dirichlet problem.** Let `u` be a weak solution of
-`∂ₜu + L(t) u = f` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, in the sense of
-`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, with forcing
-`f ∈ L²(t₀, t₁; H⁻¹(Ω))`, and let `w` be its continuous `L²(Ω)`-valued representative. Then for all
-`s, t ∈ [t₀, t₁]`,
+/-- *The energy identity for the parabolic Dirichlet problem.* Let {lean}`u` be a weak solution of
+$`\partial_t u + L(t) u = f` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, in the sense of
+{name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, with forcing
+$`f \in L^2(t_0, t_1; H^{-1}(\Omega))`, and let {lean}`w` be its continuous $`L^2(\Omega)`-valued
+representative. Then for all $`s, t \in [t_0, t_1]`,
 
-`‖w t‖² + 2 ∫ₛᵗ a_r(u(r), u(r)) dr = ‖w s‖² + 2 ∫ₛᵗ f(r)(u(r)) dr`,
+$`\|w(t)\|^2 + 2 \int_s^t a_r(u(r), u(r))\, dr = \|w(s)\|^2 + 2 \int_s^t f(r)(u(r))\, dr`,
 
-where `a_r` is the energy form of `L(r)`. No hypothesis on the coefficients is needed beyond the
+where $`a_r` is the energy form of $`L(r)`. No hypothesis on the coefficients is needed beyond the
 equation itself. This is the abstract energy identity
-`TauCeti.HasWeakLineDerivOn.norm_sq_add_two_mul_integral_eq_of_gelfandDual` for the equation tested
-with `u(r)`. -/
+{name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_two_mul_integral_eq_of_gelfandDual` for the equation
+tested with $`u(r)`. -/
 theorem norm_sq_add_two_mul_integral_energyFormH1_eq_of_hasWeakLineDerivOn_gelfandDual
     {f : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} {u : ℝ → W1p0 mu Omega 2}
     {u' : ℝ → StrongDual ℝ (W1p0 mu Omega 2)} {w : ℝ → Lp ℝ 2 (mu.restrict Omega)}
@@ -536,12 +557,13 @@ theorem norm_sq_add_two_mul_integral_energyFormH1_eq_of_hasWeakLineDerivOn_gelfa
   -- Testing the equation with `u(r)` itself.
   filter_upwards [heq] with r hr using hr (u r)
 
-/-- **The energy identity for the unforced parabolic Dirichlet problem.** Every weak solution of
-`∂ₜu + L(t) u = 0` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with continuous `L²(Ω)`-valued
-representative `w`, satisfies `‖w t‖² + 2 ∫ₛᵗ a_r(u(r), u(r)) dr = ‖w s‖²` for all
-`s, t ∈ [t₀, t₁]`. This is
-`TauCeti.PDE.norm_sq_add_two_mul_integral_energyFormH1_eq_of_hasWeakLineDerivOn_gelfandDual` with
-`f = 0`. -/
+/-- *The energy identity for the unforced parabolic Dirichlet problem.* Every weak solution of
+$`\partial_t u + L(t) u = 0` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, with continuous $`L^2(\Omega)`-valued representative {lean}`w`,
+satisfies $`\|w(t)\|^2 + 2 \int_s^t a_r(u(r), u(r))\, dr = \|w(s)\|^2` for all
+$`s, t \in [t_0, t_1]`. This is
+{name}`TauCeti.PDE.norm_sq_add_two_mul_integral_energyFormH1_eq_of_hasWeakLineDerivOn_gelfandDual`
+with $`f = 0`. -/
 theorem norm_sq_add_two_mul_integral_energyFormH1_eq_norm_sq_of_hasWeakLineDerivOn_gelfandDual
     {u : ℝ → W1p0 mu Omega 2} {u' : ℝ → StrongDual ℝ (W1p0 mu Omega 2)}
     {w : ℝ → Lp ℝ 2 (mu.restrict Omega)}
@@ -570,8 +592,9 @@ section TimeRegularity
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ}
 
-/-- Gårding's inequality for the symmetric part `-∂ᵢ(aⁱʲ ∂ⱼ ·) + λ/2`:
-`λ/2 ‖v‖²_{H¹} ≤ ∫ ⟨a ∇v, ∇v⟩ + λ/2 ‖v‖²_{L²}` on `H¹₀(Ω)`. -/
+/-- Gårding's inequality for the symmetric part $`-\partial_i(a^{ij} \partial_j \cdot) + \lambda/2`:
+$`\lambda/2 \|v\|^2_{H^1} \le \int \langle a \nabla v, \nabla v\rangle + \lambda/2 \|v\|^2_{L^2}` on
+$`H^1_0(\Omega)`. -/
 private theorem le_energyFormH1_add_inner [DecidableEq ι]
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (hell : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -588,9 +611,10 @@ private theorem le_energyFormH1_add_inner [DecidableEq ι]
   rw [← Submodule.norm_coe v, hn, hi]
   linarith
 
-/-- For a measurable principal coefficient, uniformly elliptic on `Ω` and symmetric almost
-everywhere, the shifted principal part `A₀ = -∂ᵢ(aⁱʲ ∂ⱼ ·) + λ/2` is a bounded operator
-`H¹₀(Ω) → H⁻¹(Ω)` that is symmetric and coercive with constant `λ/2`. -/
+/-- For a measurable principal coefficient, uniformly elliptic on $`\Omega` and symmetric almost
+everywhere, the shifted principal part $`A_0 = -\partial_i(a^{ij} \partial_j \cdot) + \lambda/2` is
+a bounded operator $`H^1_0(\Omega) \to H^{-1}(\Omega)` that is symmetric and coercive with constant
+$`\lambda/2`. -/
 private theorem exists_principal_symm_coercive [DecidableEq ι]
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (hell : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -614,8 +638,8 @@ private theorem exists_principal_symm_coercive [DecidableEq ι]
     (energyFormH1_comm_of_isSymm_ae (c := 0) hsymm (v : W1p mu Omega 2) (w : W1p mu Omega 2))
     (congrArg (lam / 2 * ·) (real_inner_comm _ _))).trans (hA₀ w v).symm
 
-/-- On `H¹₀(Ω)`, pointwise bounded measurable lower-order coefficients contribute the `L²`
-pairing of `TauCeti.PDE.lowerOrderL`, restricted to `H¹₀(Ω)`, with the value. -/
+/-- On $`H^1_0(\Omega)`, pointwise bounded measurable lower-order coefficients contribute the $`L^2`
+pairing of {name}`TauCeti.PDE.lowerOrderL`, restricted to $`H^1_0(\Omega)`, with the value. -/
 private theorem exists_energyFormH1_eq_principal_add_inner
     (ha : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤ (mu.restrict Omega))
     (hb : AEStronglyMeasurable b (mu.restrict Omega))
@@ -633,16 +657,19 @@ private theorem exists_energyFormH1_eq_principal_add_inner
   exact ⟨(lowerOrderL hbm hcm).comp (w1p0Submodule mu Omega 2).toSubmodule.subtypeL,
     fun v w => energyFormH1_eq_principal_add_inner_lowerOrderL ha hbm hcm _ w⟩
 
-/-- **Time regularity for the parabolic Dirichlet problem** (Evans, §7.1.3, Theorem 5). Let the
-coefficients of `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` be independent of time, with `a` uniformly
-elliptic on `Ω` and symmetric almost everywhere, and `b`, `c` bounded and measurable. Let `u` be a
-weak solution of `∂ₜu + L u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing
-`F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at `u₀ ∈ H¹₀(Ω)`.
-Then `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`: the `L²(Ω)`-valued map `t ↦ u(t)` has a weak time derivative
-`d ∈ L²(t₀, t₁; L²(Ω))`, which represents `u'` through the `L²(Ω)` pairing, and `u` has a
-representative continuous on `[t₀, t₁]` with values in `H¹₀(Ω)` that starts at `u₀`; in particular
-`u ∈ L^∞(t₀, t₁; H¹₀(Ω))`. No regularity of `∂Ω`, no continuity of `a`, no boundedness of `Ω` and
-no sign condition on `c` is needed. -/
+/-- *Time regularity for the parabolic Dirichlet problem* (Evans, §7.1.3, Theorem 5). Let the
+coefficients of $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` be independent of
+time, with {lean}`a` uniformly elliptic on $`\Omega` and symmetric almost everywhere, and {lean}`b`,
+{lean}`c` bounded and measurable. Let {lean}`u` be a weak solution of $`\partial_t u + L u = F` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing
+$`F \in L^2(t_0, t_1; L^2(\Omega))`, whose continuous $`L^2(\Omega)`-valued representative starts at
+$`u_0 \in H^1_0(\Omega)`. Then $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))`: the
+$`L^2(\Omega)`-valued map $`t \mapsto u(t)` has a weak time derivative
+$`d \in L^2(t_0, t_1; L^2(\Omega))`, which represents {lean}`u'` through the $`L^2(\Omega)` pairing,
+and {lean}`u` has a representative continuous on $`[t_0, t_1]` with values in $`H^1_0(\Omega)` that
+starts at {lean}`u₀`; in particular $`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`. No regularity of
+$`\partial\Omega`, no continuity of {lean}`a`, no boundedness of $`\Omega` and no sign condition on
+{lean}`c` is needed. -/
 theorem exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm [DecidableEq ι]
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (hb : AEStronglyMeasurable b (mu.restrict Omega))
@@ -710,10 +737,11 @@ open scoped Matrix
 
 attribute [local instance] W1p0.instStrongDualNormedAddCommGroup W1p0.instStrongDualNormedSpace
 
-/-- With drift and mass jointly measurable in `(t, x)` and bounded by `β` and `γ`, the lower-order
-parts of the energy forms of `L(t)` are, for almost every `t`, the `L²(Ω)` pairings with the value
-of a single family of bounded operators `M(t) : H¹₀(Ω) → L²(Ω)` of norm at most `|β| + |γ|`, and
-`t ↦ M(t) u(t)` is square integrable whenever `u` is. -/
+/-- With drift and mass jointly measurable in $`(t, x)` and bounded by $`\beta` and $`\gamma`, the
+lower-order parts of the energy forms of $`L(t)` are, for almost every $`t`, the $`L^2(\Omega)`
+pairings with the value of a single family of bounded operators
+$`M(t) : H^1_0(\Omega) \to L^2(\Omega)` of norm at most $`|\beta| + |\gamma|`, and
+$`t \mapsto M(t) u(t)` is square integrable whenever {lean}`u` is. -/
 private theorem exists_lowerOrder_memLp_apply {ν : Measure ℝ}
     (ha : ∀ᵐ t ∂ν, MemLp (fun x => energyIntegrand (a t x) 0 0) ⊤ (mu.restrict Omega))
     (hb : AEStronglyMeasurable (Function.uncurry b) (ν.prod (mu.restrict Omega)))
@@ -778,11 +806,11 @@ private theorem exists_lowerOrder_memLp_apply {ν : Measure ℝ}
     simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply, real_inner_comm]
   · exact hMΛ.mono fun t ht => ((M t).le_opNorm (u t)).trans (by gcongr)
 
-/-- For a principal coefficient that is, at every `t ∈ [t₀, t₁]`, measurable, uniformly elliptic
-and symmetric, and that is Lipschitz in time with constant `L`, the symmetric coercive parts
-`A(t) = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼ ·) + λ/2` of the energy forms are bounded operators
-`H¹₀(Ω) → H⁻¹(Ω)` that are symmetric, coercive with constant `λ/2` and Lipschitz in time with
-constant `max L 0`. -/
+/-- For a principal coefficient that is, at every $`t \in [t_0, t_1]`, measurable, uniformly
+elliptic and symmetric, and that is Lipschitz in time with constant {lean}`L`, the symmetric
+coercive parts $`A(t) = -\partial_i(a^{ij}(t, \cdot) \partial_j \cdot) + \lambda/2` of the energy
+forms are bounded operators $`H^1_0(\Omega) \to H^{-1}(\Omega)` that are symmetric, coercive with
+constant $`\lambda/2` and Lipschitz in time with constant {lean}`max L 0`. -/
 private theorem exists_principal_symm_coercive_lipschitz [DecidableEq ι] {L : ℝ}
     (ha : ∀ t ∈ Icc t₀ t₁, AEStronglyMeasurable (a t) (mu.restrict Omega))
     (hell : ∀ t ∈ Icc t₀ t₁, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (a t) lam Lam)
@@ -823,8 +851,9 @@ private theorem exists_principal_symm_coercive_lipschitz [DecidableEq ι] {L : �
   · filter_upwards [hLip s hs t ht] with x hx η ξ
     exact (hx η ξ).trans (by gcongr)
 
-/-- The energy of the shifted principal part, `∫ ⟨a ∇v, ∇v⟩ + (λ/2) ‖v‖²_{L²}`, is at most
-`(Λ + λ/2) ‖v‖²_{H¹}` on `H¹₀(Ω)`. -/
+/-- The energy of the shifted principal part,
+$`\int \langle a \nabla v, \nabla v\rangle + (\lambda/2) \|v\|^2_{L^2}`, is at most
+$`(\Lambda + \lambda/2) \|v\|^2_{H^1}` on $`H^1_0(\Omega)`. -/
 private theorem energyFormH1_add_inner_le [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hell : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (v : W1p0 mu Omega 2) :
@@ -838,12 +867,12 @@ private theorem energyFormH1_add_inner_le [DecidableEq ι] {a : EuclideanSpace �
   rw [Submodule.norm_coe, add_zero, add_zero] at h1
   nlinarith [hell.pos]
 
-/-- The energy estimate for a weak solution `u` of the parabolic Dirichlet problem
-`∂ₜu + L(t) u = F`, `u(t₀) = u₀`, with forcing `F ∈ L²(t₀, t₁; L²(Ω))`:
-`∫ ‖u‖²_{H¹} ≤ (λ/2)⁻¹ e^{2κ (t₁ - t₀)} (‖u₀‖²_{H¹} + (λ/2)⁻¹ ∫ ‖F‖²_{L²})`, where
-`κ = λ/2 + |γ| + β²/(2λ)` is the shift in Gårding's inequality. The principal coefficient
-`a(t, ·)` need only be measurable and uniformly elliptic for almost every `t ∈ (t₀, t₁)`; no
-symmetry or regularity in time is required. -/
+/-- The energy estimate for a weak solution {lean}`u` of the parabolic Dirichlet problem
+$`\partial_t u + L(t) u = F`, $`u(t_0) = u_0`, with forcing $`F \in L^2(t_0, t_1; L^2(\Omega))`:
+$`\int \|u\|^2_{H^1} \le (\lambda/2)^{-1} e^{2\kappa (t_1 - t_0)} (\|u_0\|^2_{H^1} + (\lambda/2)^{-1} \int \|F\|^2_{L^2})`,
+where $`\kappa = \lambda/2 + |\gamma| + \beta^2/(2\lambda)` is the shift in Gårding's inequality.
+The principal coefficient $`a(t, \cdot)` need only be measurable and uniformly elliptic for almost
+every $`t \in (t_0, t_1)`; no symmetry or regularity in time is required. -/
 theorem integral_norm_sq_le_of_ae_add_energyFormH1_eq [DecidableEq ι] (ht : t₀ ≤ t₁)
     (hlam : 0 < lam)
     (ha : ∀ᵐ t ∂volume.restrict (Ioo t₀ t₁), AEStronglyMeasurable (a t) (mu.restrict Omega))
@@ -913,9 +942,10 @@ theorem integral_norm_sq_le_of_ae_add_energyFormH1_eq [DecidableEq ι] (ht : t�
       gcongr _ * (?_ + _ * ?_)
       exacts [pow_le_pow_left₀ (norm_nonneg _) hw₀ 2, hfF]
 
-/-- The `L²` forcing `F - M u + (λ/2) u` of the symmetric part of the equation, with operators
-`‖M(t)‖ ≤ |β| + |γ|`, satisfies
-`∫ ‖F - M u + (λ/2) u‖² ≤ 2 ∫ ‖F‖² + 2 (|β| + |γ| + λ/2)² ∫ ‖u‖²_{H¹}`. -/
+/-- The $`L^2` forcing $`F - M u + (\lambda/2) u` of the symmetric part of the equation, with
+operators $`\|M(t)\| \le |\beta| + |\gamma|`, satisfies
+$`\int \|F - M u + (\lambda/2) u\|^2 \le 2 \int \|F\|^2 + 2 (|\beta| + |\gamma| + \lambda/2)^2 \int \|u\|^2_{H^1}`.
+-/
 private theorem integral_norm_sub_add_smul_sq_le {ν : Measure ℝ} (hlam : 0 ≤ lam)
     {M : ℝ → W1p0 mu Omega 2 →L[ℝ] Lp ℝ 2 (mu.restrict Omega)}
     (hM : ∀ᵐ t ∂ν, ‖M t‖ ≤ |beta| + |gamma|) {F : ℝ → Lp ℝ 2 (mu.restrict Omega)}
@@ -941,27 +971,32 @@ private theorem integral_norm_sub_add_smul_sq_le {ν : Measure ℝ} (hlam : 0 �
   have hsq := pow_le_pow_left₀ (norm_nonneg _) hle 2
   nlinarith [sq_nonneg (‖F t‖ - (|beta| + |gamma| + lam / 2) * ‖u t‖)]
 
-/-- **The time-regularity estimate for the parabolic Dirichlet problem with time-dependent
-coefficients** (Evans, §7.1.3, Theorem 5, there for time-independent coefficients). Let
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u` on `[t₀, t₁]`, `t₀ ≤ t₁`, where for every
-`t ∈ [t₀, t₁]` the principal coefficient `a(t, ·)` is measurable, uniformly elliptic on `Ω` with
-constants `λ, Λ` and symmetric almost everywhere, and `a` is Lipschitz in time with constant `L`:
-`|ηᵀ (a(t, x) - a(s, x)) ξ| ≤ L |t - s| ‖η‖ ‖ξ‖` for almost every `x ∈ Ω`. Let `b` and `c` be
-jointly measurable on `(t₀, t₁) × Ω`, with `‖b(t, ·)‖ ≤ β` and `|c(t, ·)| ≤ γ` on `Ω` for almost
-every `t`. Let `u` be a weak solution of `∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω`, `u = 0` on
-`(t₀, t₁) × ∂Ω`, with forcing `F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued
-representative starts at `u₀ ∈ H¹₀(Ω)`. Then the `L²(Ω)`-valued map `t ↦ u(t)` has a weak time
-derivative `d = ∂ₜu ∈ L²(t₀, t₁; L²(Ω))`, which represents `u'` through the `L²(Ω)` pairing, and
-for almost every `t ∈ (t₀, t₁)`
+/-- *The time-regularity estimate for the parabolic Dirichlet problem with time-dependent
+coefficients* (Evans, §7.1.3, Theorem 5, there for time-independent coefficients). Let
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
+on $`[t_0, t_1]`, $`t_0 \le t_1`, where for every $`t \in [t_0, t_1]` the principal coefficient
+$`a(t, \cdot)` is measurable, uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda` and
+symmetric almost everywhere, and {lean}`a` is Lipschitz in time with constant {lean}`L`:
+$`|\eta^T (a(t, x) - a(s, x)) \xi| \le L |t - s| \|\eta\| \|\xi\|` for almost every $`x \in \Omega`.
+Let {lean}`b` and {lean}`c` be jointly measurable on $`(t_0, t_1) \times \Omega`, with
+$`\|b(t, \cdot)\| \le \beta` and $`|c(t, \cdot)| \le \gamma` on $`\Omega` for almost every $`t`. Let
+{lean}`u` be a weak solution of $`\partial_t u + L(t) u = F` in $`(t_0, t_1) \times \Omega`,
+$`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing $`F \in L^2(t_0, t_1; L^2(\Omega))`,
+whose continuous $`L^2(\Omega)`-valued representative starts at $`u_0 \in H^1_0(\Omega)`. Then the
+$`L^2(\Omega)`-valued map $`t \mapsto u(t)` has a weak time derivative
+$`d = \partial_t u \in L^2(t_0, t_1; L^2(\Omega))`, which represents {lean}`u'` through the
+$`L^2(\Omega)` pairing, and for almost every $`t \in (t_0, t_1)`
 
-`(λ/2) ‖u(t)‖²_{H¹} + ∫_{t₀}^{t₁} ‖∂ₜu‖²_{L²}`
-`  ≤ 2 e^{2 L₊ T / λ} ((Λ + λ/2) ‖u₀‖²_{H¹} + 2 ‖F‖² + 2 K² I)`,
+$`(\lambda/2) \|u(t)\|^2_{H^1} + \int_{t_0}^{t_1} \|\partial_t u\|^2_{L^2}`
+$`\le 2 e^{2 L_+ T / \lambda} ((\Lambda + \lambda/2) \|u_0\|^2_{H^1} + 2 \|F\|^2 + 2 K^2 I)`,
 
-where `T = t₁ - t₀`, `L₊ = max L 0`, `‖F‖² = ∫_{t₀}^{t₁} ‖F‖²_{L²}`, `K = |β| + |γ| + λ/2`, and
-`I = (λ/2)⁻¹ e^{2κT} (‖u₀‖²_{H¹} + (λ/2)⁻¹ ‖F‖²)` with `κ = λ/2 + |γ| + β²/(2λ)` bounds
-`∫_{t₀}^{t₁} ‖u‖²_{H¹}` by the energy estimate. So the constant depends only on `λ, Λ, β, γ, L`
-and `T`. No regularity of `∂Ω`, no continuity of `a` in space, no boundedness of `Ω` and no sign
-condition on `c` is needed. -/
+where $`T = t_1 - t_0`, $`L_+ = \max L 0`, $`\|F\|^2 = \int_{t_0}^{t_1} \|F\|^2_{L^2}`,
+$`K = |\beta| + |\gamma| + \lambda/2`, and
+$`I = (\lambda/2)^{-1} e^{2\kappa T} (\|u_0\|^2_{H^1} + (\lambda/2)^{-1} \|F\|^2)` with
+$`\kappa = \lambda/2 + |\gamma| + \beta^2/(2\lambda)` bounds $`\int_{t_0}^{t_1} \|u\|^2_{H^1}` by
+the energy estimate. So the constant depends only on $`\lambda, \Lambda, \beta, \gamma, L` and $`T`.
+No regularity of $`\partial\Omega`, no continuity of {lean}`a` in space, no boundedness of $`\Omega`
+and no sign condition on {lean}`c` is needed. -/
 theorem exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz
     [DecidableEq ι] {L : ℝ} (ht : t₀ ≤ t₁)
     (ha : ∀ t ∈ Icc t₀ t₁, AEStronglyMeasurable (a t) (mu.restrict Omega))
@@ -1054,26 +1089,29 @@ theorem exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_i
   filter_upwards [hE, hI] with t hEt htI
   linarith [hcoer t htI (u t)]
 
-/-- **Time regularity for the parabolic Dirichlet problem with time-dependent coefficients**
-(Evans, §7.1.3, Theorem 5, there for time-independent coefficients). Let
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u`, where for every `t ∈ [t₀, t₁]` the
-principal coefficient `a(t, ·)` is measurable, uniformly elliptic on `Ω` with constants `λ, Λ` and
-symmetric almost everywhere, and `a` is Lipschitz in time with constant `L`:
-`|ηᵀ (a(t, x) - a(s, x)) ξ| ≤ L |t - s| ‖η‖ ‖ξ‖` for almost every `x ∈ Ω`, as when `∂ₜa` is
-bounded by `L`. Let `b` and `c` be jointly measurable on `(t₀, t₁) × Ω`, with `‖b(t, ·)‖ ≤ β` and
-`|c(t, ·)| ≤ γ` on `Ω` for almost every `t`. Let `u` be a weak solution of `∂ₜu + L(t) u = F` in
-`(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing `F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous
-`L²(Ω)`-valued representative starts at `u₀ ∈ H¹₀(Ω)`. Then `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`: the
-`L²(Ω)`-valued map `t ↦ u(t)` has a weak time derivative `d ∈ L²(t₀, t₁; L²(Ω))`, which represents
-`u'` through the `L²(Ω)` pairing; and `u ∈ L^∞(t₀, t₁; H¹₀(Ω))`. No regularity of `∂Ω`, no
-continuity of `a` in space, no boundedness of `Ω` and no sign condition on `c` is needed.
-The quantitative form, the time-regularity estimate
-`exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz` in
-the `TauCeti.PDE` namespace, bounds `(λ/2) ‖u(t)‖²_{H¹} + ∫ ‖∂ₜu‖²_{L²}` explicitly by
-`‖u₀‖²_{H¹}` and `∫ ‖F‖²_{L²}`.
-For coefficients independent of time,
-`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm` moreover gives a
-representative continuous with values in `H¹₀(Ω)`. -/
+/-- *Time regularity for the parabolic Dirichlet problem with time-dependent coefficients* (Evans,
+§7.1.3, Theorem 5, there for time-independent coefficients). Let
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`,
+where for every $`t \in [t_0, t_1]` the principal coefficient $`a(t, \cdot)` is measurable,
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda` and symmetric almost everywhere,
+and {lean}`a` is Lipschitz in time with constant {lean}`L`:
+$`|\eta^T (a(t, x) - a(s, x)) \xi| \le L |t - s| \|\eta\| \|\xi\|` for almost every $`x \in \Omega`,
+as when $`\partial_t a` is bounded by {lean}`L`. Let {lean}`b` and {lean}`c` be jointly measurable
+on $`(t_0, t_1) \times \Omega`, with $`\|b(t, \cdot)\| \le \beta` and $`|c(t, \cdot)| \le \gamma` on
+$`\Omega` for almost every $`t`. Let {lean}`u` be a weak solution of $`\partial_t u + L(t) u = F` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing
+$`F \in L^2(t_0, t_1; L^2(\Omega))`, whose continuous $`L^2(\Omega)`-valued representative starts at
+$`u_0 \in H^1_0(\Omega)`. Then $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))`: the
+$`L^2(\Omega)`-valued map $`t \mapsto u(t)` has a weak time derivative
+$`d \in L^2(t_0, t_1; L^2(\Omega))`, which represents {lean}`u'` through the $`L^2(\Omega)` pairing;
+and $`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`. No regularity of $`\partial\Omega`, no continuity of
+{lean}`a` in space, no boundedness of $`\Omega` and no sign condition on {lean}`c` is needed. The
+quantitative form, the time-regularity estimate
+{name}`exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz`
+in the TauCeti.PDE namespace, bounds $`(\lambda/2) \|u(t)\|^2_{H^1} + \int \|\partial_t u\|^2_{L^2}`
+explicitly by $`\|u_0\|^2_{H^1}` and $`\int \|F\|^2_{L^2}`. For coefficients independent of time,
+{name}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm` moreover gives a
+representative continuous with values in $`H^1_0(\Omega)`. -/
 theorem exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz
     [DecidableEq ι] {L : ℝ}
     (ha : ∀ t ∈ Icc t₀ t₁, AEStronglyMeasurable (a t) (mu.restrict Omega))

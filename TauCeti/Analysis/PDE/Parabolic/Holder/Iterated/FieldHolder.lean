@@ -7,45 +7,51 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Basic
 import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Interpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder bounds for the fields of every order
 
-A bounded parabolic Hölder map `u` of order `k` controls the Hölder regularity of its fields
-`D_t^r D_x^m u` of every parabolic order `2 r + m ≤ k`, not only of the top one. For `α ≤ 1`:
+A bounded parabolic Hölder map $`u` of order $`k` controls the Hölder regularity of its fields
+$`D_t^r D_x^m u` of every parabolic order $`2 r + m \le k`, not only of the top one. For
+$`\alpha \le 1`:
 
-* every field of order `2 r + m ≤ k` is parabolically `α`-Hölder with constant `6 ‖u‖`
-  (`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_of_le`): at the top order by
+* every field of order $`2 r + m \le k` is parabolically $`\alpha`-Hölder with constant $`6 \|u\|`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_of_le`): at the top order by
   definition, and below it because the field is bounded, Lipschitz in space, with the next
-  spatial field as derivative, and Lipschitz or `(1 + α) / 2`-Hölder in time;
-* every field of order `2 r + m ≤ k - 1` has `(1 + α) / 2`-Hölder time slices with constant
-  `3 ‖u‖` (`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_slabMk_of_add_one_le`): at the
-  order `k - 1` by definition, and below it because the field is bounded and Lipschitz in time;
-* separately in space and in time, every field of order `2 r + m ≤ k` is `α`-Hölder in space with
-  constant `3 ‖u‖` (`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_space`) and
-  `α / 2`-Hölder in time with constant `5 ‖u‖`
-  (`TauCeti.ParabolicCkHolderSpace.holderWith_div_two_mixedDerivL_slabMk`).
+  spatial field as derivative, and Lipschitz or $`(1 + \alpha) / 2`-Hölder in time;
+* every field of order $`2 r + m \le k - 1` has $`(1 + \alpha) / 2`-Hölder time slices with constant
+  $`3 \|u\|`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_slabMk_of_add_one_le`): at the
+  order $`k - 1` by definition, and below it because the field is bounded and Lipschitz in time;
+* separately in space and in time, every field of order $`2 r + m \le k` is $`\alpha`-Hölder in
+  space with constant $`3 \|u\|`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_space`) and $`\alpha / 2`-Hölder
+  in time with constant $`5 \|u\|`
+  ({forward}`TauCeti.ParabolicCkHolderSpace.holderWith_div_two_mixedDerivL_slabMk`).
 
 The lower orders use the interpolation of a bounded Lipschitz map at scale one
-(`TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_of_timeEHolderNorm_le` and
-`TauCeti.ParabolicSpaceTime.eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le`), which
-is where `α ≤ 1` enters.
+({name}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_of_timeEHolderNorm_le` and
+{name}`TauCeti.ParabolicSpaceTime.eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le`),
+which is where $`\alpha \le 1` enters.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_of_le`: every field of order at most `k` is
-  parabolically `α`-Hölder with constant `6 ‖u‖`.
-* `TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_slabMk_of_add_one_le`: every field of
-  order at most `k - 1` has `(1 + α) / 2`-Hölder time slices with constant `3 ‖u‖`.
-* `TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_space` and
-  `TauCeti.ParabolicCkHolderSpace.holderWith_div_two_mixedDerivL_slabMk`: every field of order at
-  most `k` is `α`-Hölder in space with constant `3 ‖u‖` and `α / 2`-Hölder in time with constant
-  `5 ‖u‖`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_of_le`: every field of order at
+  most $`k` is parabolically $`\alpha`-Hölder with constant $`6 \|u\|`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_slabMk_of_add_one_le`: every field
+  of order at most $`k - 1` has $`(1 + \alpha) / 2`-Hölder time slices with constant $`3 \|u\|`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_space` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.holderWith_div_two_mixedDerivL_slabMk`: every field of
+  order at most $`k` is $`\alpha`-Hölder in space with constant $`3 \|u\|` and $`\alpha / 2`-Hölder
+  in time with constant $`5 \|u\|`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 3
-  (the parabolic Hölder spaces `C^{k+α,(k+α)/2}`).
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 3
+  (the parabolic Hölder spaces $`C^{k+\alpha,(k+\alpha)/2}`).
 -/
 
 public section
@@ -62,7 +68,7 @@ open scoped NNReal ENNReal
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- A field of order at most `k - 2` is Lipschitz in time, with constant `‖u‖`. -/
+/-- A field of order at most $`k - 2` is Lipschitz in time, with constant $`\|u\|`. -/
 private theorem timeEHolderNorm_one_mixedDerivL_le (u : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m + 2 ≤ k) :
     timeEHolderNorm 1 (mixedDerivL r m u : slab (E := E) a b → E [×m]→L[ℝ] F) ≤ ‖u‖₊ := by
@@ -76,7 +82,7 @@ private theorem timeEHolderNorm_one_mixedDerivL_le (u : ParabolicCkHolderSpace k
       exact ((mixedDerivL (r + 1) m u).norm_coe_le_norm _).trans (norm_mixedDerivL_le u _ _))
   rwa [ParabolicC2HolderSpace.timeExtension_space_slabTime] at key
 
-/-- A field of order at most `k - 1` is Lipschitz in space, with constant `‖u‖`. -/
+/-- A field of order at most $`k - 1` is Lipschitz in space, with constant $`\|u\|`. -/
 private theorem spaceEHolderNorm_one_mixedDerivL_le (u : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m + 1 ≤ k) :
     spaceEHolderNorm 1 (mixedDerivL r m u : slab (E := E) a b → E [×m]→L[ℝ] F) ≤ ‖u‖₊ := by
@@ -92,8 +98,8 @@ private theorem spaceEHolderNorm_one_mixedDerivL_le (u : ParabolicCkHolderSpace 
       exact ((mixedDerivL r (m + 1) u).norm_coe_le_norm _).trans (norm_mixedDerivL_le u _ _))
   rwa [ParabolicC2HolderSpace.timeExtension_space_slabTime] at key
 
-/-- The time slices of a field of order exactly `k - 1` are `(1 + α) / 2`-Hölder with constant
-`‖u‖`. -/
+/-- The time slices of a field of order exactly $`k - 1` are $`(1 + \alpha) / 2`-Hölder with
+constant $`\|u\|`. -/
 private theorem timeEHolderNorm_mixedDerivL_le_of_add_one_eq
     (u : ParabolicCkHolderSpace k α E F hab) {r m : ℕ} (h : 2 * r + m + 1 = k) :
     timeEHolderNorm ((1 + α) / 2) (mixedDerivL r m u : slab (E := E) a b → E [×m]→L[ℝ] F) ≤
@@ -102,21 +108,21 @@ private theorem timeEHolderNorm_mixedDerivL_le_of_add_one_eq
   rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]
   exact norm_timeSliceL_le u r m
 
-/-- Values of a field lie within distance `2 ‖u‖` of each other. -/
+/-- Values of a field lie within distance $`2 \|u\|` of each other. -/
 private theorem dist_mixedDerivL_le (u : ParabolicCkHolderSpace k α E F hab) (r m : ℕ)
     (p q : slab (E := E) a b) :
     dist (mixedDerivL r m u p) (mixedDerivL r m u q) ≤ ((2 * ‖u‖₊ : ℝ≥0) : ℝ) := by
   simpa using BoundedContinuousFunction.dist_le_two_norm'
     (fun p ↦ ((mixedDerivL r m u).norm_coe_le_norm p).trans (norm_mixedDerivL_le u r m)) p q
 
-/-- The time exponent `(1 + α) / 2` is at most one for `α ≤ 1`. -/
+/-- The time exponent $`(1 + \alpha) / 2` is at most one for $`\alpha \le 1`. -/
 private theorem one_add_div_two_le_one (hα : α ≤ 1) : (1 + α) / 2 ≤ 1 := by
   rw [div_le_one (by norm_num)]
   calc 1 + α ≤ 1 + 1 := by gcongr
     _ = 2 := one_add_one_eq_two
 
-/-- **Every field is parabolically Hölder.** For `α ≤ 1`, each field `D_t^r D_x^m u` of order
-`2 r + m ≤ k` is parabolically `α`-Hölder with constant `6 ‖u‖`. -/
+/-- *Every field is parabolically Hölder.* For $`\alpha \le 1`, each field $`D_t^r D_x^m u` of order
+$`2 r + m \le k` is parabolically {lean}`α`-Hölder with constant $`6 \|u\|`. -/
 theorem holderWith_mixedDerivL_of_le (hα : α ≤ 1) (u : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m ≤ k) :
     HolderWith (6 * ‖u‖₊) α (mixedDerivL r m u : slab (E := E) a b → E [×m]→L[ℝ] F) := by
@@ -148,9 +154,9 @@ theorem holderWith_mixedDerivL_of_le (hα : α ≤ 1) (u : ParabolicCkHolderSpac
     congr 1
     ring
 
-/-- **Every field below the top order has Hölder time slices.** For `α ≤ 1`, each field
-`D_t^r D_x^m u` of order `2 r + m ≤ k - 1` has `(1 + α) / 2`-Hölder time slices with constant
-`3 ‖u‖`. -/
+/-- *Every field below the top order has Hölder time slices.* For $`\alpha \le 1`, each field
+$`D_t^r D_x^m u` of order $`2 r + m \le k - 1` has $`(1 + \alpha) / 2`-Hölder time slices with
+constant $`3 \|u\|`. -/
 theorem holderWith_mixedDerivL_slabMk_of_add_one_le (hα : α ≤ 1)
     (u : ParabolicCkHolderSpace k α E F hab) {r m : ℕ} (h : 2 * r + m + 1 ≤ k) (x : E) :
     HolderWith (3 * ‖u‖₊) ((1 + α) / 2) fun t : Icc a b ↦ mixedDerivL r m u (slabMk x t) := by
@@ -169,9 +175,9 @@ theorem holderWith_mixedDerivL_slabMk_of_add_one_le (hα : α ≤ 1)
       ring
   exact fun t s ↦ timeEHolderNorm_le_iff.1 hbound x t s
 
-/-- **Every field is Hölder in space.** For `α ≤ 1`, each field `D_t^r D_x^m u` of order
-`2 r + m ≤ k` is `α`-Hölder in space with constant `3 ‖u‖`: at the top order by the Hölder
-condition, below it because the field is bounded and Lipschitz in space. -/
+/-- *Every field is Hölder in space.* For $`\alpha \le 1`, each field $`D_t^r D_x^m u` of order
+$`2 r + m \le k` is {lean}`α`-Hölder in space with constant $`3 \|u\|`: at the top order by the
+Hölder condition, below it because the field is bounded and Lipschitz in space. -/
 theorem holderWith_mixedDerivL_space (hα : α ≤ 1) (u : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m ≤ k) (t : Icc a b) :
     HolderWith (3 * ‖u‖₊) α fun x ↦ mixedDerivL r m u (slabMk x t) := by
@@ -195,10 +201,10 @@ theorem holderWith_mixedDerivL_space (hα : α ≤ 1) (u : ParabolicCkHolderSpac
     have hH := ((mixedDerivHolderL r m u).holderWith_nnnorm.comp_lipschitzWith_one hslab).mono hle
     simpa only [Function.comp_def, mixedDerivHolderL_apply u h] using hH
 
-/-- **Every field is Hölder in time.** For `α ≤ 1`, each field `D_t^r D_x^m u` of order
-`2 r + m ≤ k` is `α / 2`-Hölder in time with constant `5 ‖u‖`: at the top order by the parabolic
-Hölder condition, below it from the `(1 + α) / 2`-Hölder bound at time differences below one and
-the bound `2 ‖u‖` on the oscillation above. -/
+/-- *Every field is Hölder in time.* For $`\alpha \le 1`, each field $`D_t^r D_x^m u` of order
+$`2 r + m \le k` is $`\alpha / 2`-Hölder in time with constant $`5 \|u\|`: at the top order by the
+parabolic Hölder condition, below it from the $`(1 + \alpha) / 2`-Hölder bound at time differences
+below one and the bound $`2 \|u\|` on the oscillation above. -/
 theorem holderWith_div_two_mixedDerivL_slabMk (hα : α ≤ 1)
     (u : ParabolicCkHolderSpace k α E F hab) {r m : ℕ} (h : 2 * r + m ≤ k) (x : E) :
     HolderWith (5 * ‖u‖₊) (α / 2) fun t : Icc a b ↦ mixedDerivL r m u (slabMk x t) := by

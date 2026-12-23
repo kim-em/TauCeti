@@ -14,54 +14,60 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Integral.BoundedContinuousFunction
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
 import TauCeti.Topology.ContinuousMap.Bounded.Mollification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The domain of the heat generator on bounded uniformly continuous functions
 
-On the Banach space `BUC(E, F)` of bounded uniformly continuous functions on a finite-dimensional
-real inner product space `E`, with the supremum norm, the heat semigroup `e^{tΔ}`
-(`TauCeti.heatSemigroupBUC`) has as generator the distributional Laplacian on its maximal domain
-in `BUC`: `f` lies in the domain with `A f = g` exactly when `Δf = g` in the sense of
-distributions,
+On the Banach space $`\operatorname{BUC}(E, F)` of bounded uniformly continuous functions on a
+finite-dimensional real inner product space $`E`, with the supremum norm, the heat semigroup
+$`e^{t\Delta}` ({name}`TauCeti.heatSemigroupBUC`) has as generator the distributional Laplacian on
+its maximal domain in $`\operatorname{BUC}`: $`f` lies in the domain with $`A f = g` exactly when
+$`\Delta f = g` in the sense of distributions,
 
-`∫ Δφ • f = ∫ φ • g` for every smooth compactly supported `φ : E → ℝ`
+$`\int \Delta\varphi \cdot f = \int \varphi \cdot g` for every smooth compactly supported
+$`\varphi : E \to \mathbb{R}`
 
-(`TauCeti.mem_graph_generator_heatSemigroupBUC_iff`). So the domain is the set of `f ∈ BUC` whose
-distributional Laplacian has a bounded uniformly continuous representative
-(`TauCeti.mem_domain_heatSemigroupBUC_iff`). Unlike `TauCeti.generator_heatSemigroupBUC`, which
-identifies the generator on bounded `C²` functions with bounded first and second derivatives, no
-differentiability of `f` is assumed.
+({forward}`TauCeti.mem_graph_generator_heatSemigroupBUC_iff`). So the domain is the set of
+$`f \in \operatorname{BUC}` whose distributional Laplacian has a bounded uniformly continuous
+representative ({forward}`TauCeti.mem_domain_heatSemigroupBUC_iff`). Unlike
+{name}`TauCeti.generator_heatSemigroupBUC`, which identifies the generator on bounded $`C^2`
+functions with bounded first and second derivatives, no differentiability of $`f` is assumed.
 
 ## The argument
 
-The pairs `(f, g)` with `Δf = g` in the sense of distributions form a closed subspace of
-`BUC × BUC`: against a fixed test function both sides are continuous in the supremum norm. It
-contains the generator graph on the smooth functions with bounded derivatives, where the generator
-is the classical Laplacian and Green's identity holds, and these functions form a core
-(`TauCeti.generator_heatSemigroupBUC_hasCore_smoothBoundedDerivativesSubmodule`). Hence it contains
-the whole generator graph.
+The pairs $`(f, g)` with $`\Delta f = g` in the sense of distributions form a closed subspace of
+$`\operatorname{BUC} \times \operatorname{BUC}`: against a fixed test function both sides are
+continuous in the supremum norm. It contains the generator graph on the smooth functions with
+bounded derivatives, where the generator is the classical Laplacian and Green's identity holds, and
+these functions form a core
+({name}`TauCeti.generator_heatSemigroupBUC_hasCore_smoothBoundedDerivativesSubmodule`). Hence it
+contains the whole generator graph.
 
-Conversely, let `Δf = g` in the sense of distributions and mollify: `fₙ = ρₙ ⋆ f` with normalized
-bumps `ρₙ` of radii tending to zero (`ContDiffBump.normedConvolutionBUC`). Each `fₙ` is smooth with
-bounded derivatives of every order, so it lies in the domain with `A fₙ = Δfₙ`, and
-`Δfₙ = ρₙ ⋆ g` because the Laplacian of `ρₙ ⋆ f` at `y` is the pairing of `f` with the Laplacian
-of the test function `t ↦ ρₙ (y - t)`. By uniform continuity, `fₙ → f` and `ρₙ ⋆ g → g`
-uniformly, and the generator is closed.
+Conversely, let $`\Delta f = g` in the sense of distributions and mollify: $`f_n = \rho_n \star f`
+with normalized bumps $`\rho_n` of radii tending to zero
+({name}`ContDiffBump.normedConvolutionBUC`). Each $`f_n` is smooth with bounded derivatives of every
+order, so it lies in the domain with $`A f_n = \Delta f_n`, and $`\Delta f_n = \rho_n \star g`
+because the Laplacian of $`\rho_n \star f` at $`y` is the pairing of $`f` with the Laplacian of the
+test function $`t \mapsto \rho_n (y - t)`. By uniform continuity, $`f_n \to f` and
+$`\rho_n \star g \to g` uniformly, and the generator is closed.
 
 ## Main declarations
 
-* `TauCeti.integral_laplacian_smul_eq_integral_smul_generator_heatSemigroupBUC`: on its domain the
-  generator is the distributional Laplacian.
-* `TauCeti.mem_graph_generator_heatSemigroupBUC_iff`: `(f, g)` lies on the generator graph exactly
-  when `Δf = g` in the sense of distributions.
-* `TauCeti.mem_domain_heatSemigroupBUC_iff`: the domain is the set of `f ∈ BUC` whose distributional
-  Laplacian lies in `BUC`.
-* `TauCeti.generator_heatSemigroupBUC_eq_of_integral_laplacian_smul_eq`: the generator sends `f` to
-  its distributional Laplacian.
+* {forward}`TauCeti.integral_laplacian_smul_eq_integral_smul_generator_heatSemigroupBUC`: on its
+  domain the generator is the distributional Laplacian.
+* {forward}`TauCeti.mem_graph_generator_heatSemigroupBUC_iff`: $`(f, g)` lies on the generator graph
+  exactly when $`\Delta f = g` in the sense of distributions.
+* {forward}`TauCeti.mem_domain_heatSemigroupBUC_iff`: the domain is the set of
+  $`f \in \operatorname{BUC}` whose distributional Laplacian lies in $`\operatorname{BUC}`.
+* {forward}`TauCeti.generator_heatSemigroupBUC_eq_of_integral_laplacian_smul_eq`: the generator
+  sends $`f` to its distributional Laplacian.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (the diffusion semigroup).
 -/
 
@@ -81,9 +87,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [CompleteSpace F]
 
-/-- **On its domain, the heat generator is the distributional Laplacian.** For `f` in the domain
-of the heat generator `A` on bounded uniformly continuous functions, `∫ Δφ • f = ∫ φ • A f` for
-every smooth compactly supported `φ`. -/
+/-- *On its domain, the heat generator is the distributional Laplacian.* For {lean}`f` in the domain
+of the heat generator $`A` on bounded uniformly continuous functions,
+$`\int \Delta\varphi \cdot f = \int \varphi \cdot A f` for every smooth compactly supported
+{lean}`φ`. -/
 theorem integral_laplacian_smul_eq_integral_smul_generator_heatSemigroupBUC
     (f : (heatSemigroupBUC (E := E) (F := F)).generator.domain) (φ : 𝓓(⊤, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • ((f : uniformContinuousSubmodule ℝ E F).val : E → F) x =
@@ -122,9 +129,10 @@ theorem integral_laplacian_smul_eq_integral_smul_generator_heatSemigroupBUC
     |>.graph_subset_of_isClosed hs hcore
   exact hgraph (S.generator.mem_graph f) φ
 
-/-- **The graph of the heat generator on bounded uniformly continuous functions.** The pair
-`(f, g)` lies on the graph of the heat generator exactly when `Δf = g` in the sense of
-distributions: `∫ Δφ • f = ∫ φ • g` for every smooth compactly supported `φ`. -/
+/-- *The graph of the heat generator on bounded uniformly continuous functions.* The pair $`(f, g)`
+lies on the graph of the heat generator exactly when $`\Delta f = g` in the sense of distributions:
+$`\int \Delta\varphi \cdot f = \int \varphi \cdot g` for every smooth compactly supported
+$`\varphi`. -/
 theorem mem_graph_generator_heatSemigroupBUC_iff {f g : uniformContinuousSubmodule ℝ E F} :
     (f, g) ∈ (heatSemigroupBUC (E := E) (F := F)).generator.graph ↔
       ∀ φ : 𝓓(⊤, ℝ),
@@ -153,8 +161,9 @@ theorem mem_graph_generator_heatSemigroupBUC_iff {f g : uniformContinuousSubmodu
       (ContDiffBump.tendsto_normedConvolutionBUC hρ volume g))
     (Eventually.of_forall hgraph)
 
-/-- **The domain of the heat generator on bounded uniformly continuous functions** is the set of
-`f ∈ BUC` whose distributional Laplacian has a bounded uniformly continuous representative. -/
+/-- *The domain of the heat generator on bounded uniformly continuous functions* is the set of
+$`f \in \operatorname{BUC}` whose distributional Laplacian has a bounded uniformly continuous
+representative. -/
 theorem mem_domain_heatSemigroupBUC_iff {f : uniformContinuousSubmodule ℝ E F} :
     f ∈ (heatSemigroupBUC (E := E) (F := F)).domain ↔
       ∃ g : uniformContinuousSubmodule ℝ E F, ∀ φ : 𝓓(⊤, ℝ),
@@ -162,8 +171,8 @@ theorem mem_domain_heatSemigroupBUC_iff {f : uniformContinuousSubmodule ℝ E F}
   simp only [← StronglyContinuousSemigroup.generator_domain, LinearPMap.mem_domain_iff,
     mem_graph_generator_heatSemigroupBUC_iff]
 
-/-- The heat generator sends `f` in its domain to `g` when `Δf = g` in the sense of
-distributions. -/
+/-- The heat generator sends {lean}`f` in its domain to {lean}`g` when $`\Delta f = g` in the sense
+of distributions. -/
 theorem generator_heatSemigroupBUC_eq_of_integral_laplacian_smul_eq
     {f : (heatSemigroupBUC (E := E) (F := F)).generator.domain}
     {g : uniformContinuousSubmodule ℝ E F}

@@ -15,51 +15,60 @@ import TauCeti.Analysis.Semigroups.Generator.Closed
 import TauCeti.Analysis.Semigroups.Generator.Invariance
 import TauCeti.Analysis.Sobolev.SmoothCutoff
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Test functions form a core for the heat generator on `Lᵖ`
+# Test functions form a core for the heat generator on $`L^p`
 
-Let `E` be a finite-dimensional real inner product space, `F` a real Banach space and
-`1 ≤ p < ∞`. The generator `A` of the heat semigroup `e^{tΔ}` on `Lᵖ(E; F)`
-(`TauCeti.heatSemigroup`) is the distributional Laplacian on `{f ∈ Lᵖ : Δf ∈ Lᵖ}`
-(`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). This file shows that the classes of
-test functions, the smooth compactly supported functions `C_c^∞(E; F)`, form a core for `A`: the
-closure of the Laplacian on test functions is the whole generator. Equivalently, for every `f` in
-the domain of `A` there are test functions `φₙ` with `φₙ → f` and `Δφₙ → A f` in `Lᵖ`.
+Let $`E` be a finite-dimensional real inner product space, $`F` a real Banach space and
+$`1 \le p < \infty`. The generator $`A` of the heat semigroup $`e^{t\Delta}` on $`L^p(E; F)`
+({name}`TauCeti.heatSemigroup`) is the distributional Laplacian on
+$`\{f \in L^p : \Delta f \in L^p\}` ({name}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`).
+This file shows that the classes of test functions, the smooth compactly supported functions
+$`C_c^\infty(E; F)`, form a core for $`A`: the closure of the Laplacian on test functions is the
+whole generator. Equivalently, for every $`f` in the domain of $`A` there are test functions
+$`\varphi_n` with $`\varphi_n \to f` and $`\Delta\varphi_n \to A f` in $`L^p`.
 
-The first step treats smooth functions. Let `u` be smooth, with derivatives through order two in
-`Lᵖ`, representing `f` in the domain of `A`. Its Laplacian lies in `Lᵖ` (`‖Δu‖ ≤ dim E ‖D²u‖`), so
-`A f = Δu` (`TauCeti.mem_graph_weakLaplacianLp_of_contDiff`). Compactly supported smooth
-approximations `φₙ` of `u` (`TauCeti.exists_contDiff_hasCompactSupport_approximation_norm_le`)
-are test functions with `φₙ → u` and `D²φₙ → D²u` in `Lᵖ`, hence `Δφₙ → Δu`. So `(f, A f)` lies
-in the closure of the graph of `A` restricted to test functions.
+The first step treats smooth functions. Let $`u` be smooth, with derivatives through order two in
+$`L^p`, representing $`f` in the domain of $`A`. Its Laplacian lies in $`L^p`
+($`\|\Delta u\| \le \dim E \, \|D^2 u\|`), so $`A f = \Delta u`
+({name}`TauCeti.mem_graph_weakLaplacianLp_of_contDiff`). Compactly supported smooth approximations
+$`\varphi_n` of $`u` ({name}`TauCeti.exists_contDiff_hasCompactSupport_approximation_norm_le`) are
+test functions with $`\varphi_n \to u` and $`D^2\varphi_n \to D^2u` in $`L^p`, hence
+$`\Delta\varphi_n \to \Delta u`. So $`(f, A f)` lies in the closure of the graph of $`A` restricted
+to test functions.
 
-The second step is heat smoothing. For `f` in the domain of `A` and `t > 0`, `e^{tΔ} f` is
-represented by a smooth function all of whose derivatives lie in `Lᵖ`
-(`TauCeti.exists_contDiff_ae_eq_heatSemigroup`,
-`TauCeti.exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup`), so by the first step
-`(e^{tΔ} f, A e^{tΔ} f)` lies in that closure. Since `A e^{tΔ} f = e^{tΔ} A f`, strong continuity
-gives `(e^{tΔ} f, A e^{tΔ} f) → (f, A f)` as `t → 0`.
+The second step is heat smoothing. For $`f` in the domain of $`A` and $`t > 0`, $`e^{t\Delta} f` is
+represented by a smooth function all of whose derivatives lie in $`L^p`
+({name}`TauCeti.exists_contDiff_ae_eq_heatSemigroup`,
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup`), so by the first step
+$`(e^{t\Delta} f, A e^{t\Delta} f)` lies in that closure. Since
+$`A e^{t\Delta} f = e^{t\Delta} A f`, strong continuity gives
+$`(e^{t\Delta} f, A e^{t\Delta} f) \to (f, A f)` as $`t \to 0`.
 
-Unlike the semigroup on bounded uniformly continuous functions, where test functions are not
-dense and the core is the space of smooth functions with bounded derivatives
-(`TauCeti.generator_heatSemigroupBUC_hasCore_smoothBoundedDerivativesSubmodule`), on `Lᵖ` with
-`p < ∞` compact support costs nothing.
+Unlike the semigroup on bounded uniformly continuous functions, where test functions are not dense
+and the core is the space of smooth functions with bounded derivatives
+({name (scope := "TauCeti.Analysis.PDE.HeatKernel.UniformContinuous.Core")}`TauCeti.generator_heatSemigroupBUC_hasCore_smoothBoundedDerivativesSubmodule`),
+on $`L^p` with $`p < \infty` compact support costs nothing.
 
 ## Main declarations
 
-* `TauCeti.generator_heatSemigroup_hasCore_range_ambientToLp`: the test functions form a core for
-  the generator of the heat semigroup on `Lᵖ`.
-* `TauCeti.weakLaplacianLp_hasCore_range_ambientToLp`: equivalently, the distributional Laplacian
-  on `Lᵖ` with domain `{f ∈ Lᵖ : Δf ∈ Lᵖ}` is the closure of the Laplacian on test functions.
-* `TauCeti.exists_tendsto_toLp_and_tendsto_toLp_laplacian`: on `L²`, in Fourier form, every `ψ`
-  with `Δψ ∈ L²` is the limit of Schwartz functions `φₙ` with `Δφₙ → Δψ` in `L²`.
+* {forward}`TauCeti.generator_heatSemigroup_hasCore_range_ambientToLp`: the test functions form a
+  core for the generator of the heat semigroup on $`L^p`.
+* {forward}`TauCeti.weakLaplacianLp_hasCore_range_ambientToLp`: equivalently, the distributional
+  Laplacian on $`L^p` with domain $`\{f \in L^p : \Delta f \in L^p\}` is the closure of the
+  Laplacian on test functions.
+* {forward}`TauCeti.exists_tendsto_toLp_and_tendsto_toLp_laplacian`: on $`L^2`, in Fourier form,
+  every $`\psi` with $`\Delta\psi \in L^2` is the limit of Schwartz functions $`\varphi_n` with
+  $`\Delta\varphi_n \to \Delta\psi` in $`L^2`.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (the diffusion semigroup and its generator).
-* L. C. Evans, *Partial Differential Equations*, Section 7.4.
+* L. C. Evans, _Partial Differential Equations_, Section 7.4.
 -/
 
 public section
@@ -85,10 +94,10 @@ private theorem range_ambientToLp_le_domain_generator_heatSemigroup (hp : p ≠ 
   exact mem_domain_heatSemigroup hp (φ.contDiff.of_le (by simp)) φ.hasCompactSupport
     (TestFunction.coeFn_ambientToLp φ)
 
-/-- If an element `f` of the domain of the heat generator is represented by a smooth function `u`
-whose derivatives through order two lie in `Lᵖ`, then `(f, A f)` is a limit of points of the graph
-of the generator restricted to test functions: compactly supported smooth approximations of `u`
-whose derivatives through order two converge in `Lᵖ`. -/
+/-- If an element {lean}`f` of the domain of the heat generator is represented by a smooth function
+{lean}`u` whose derivatives through order two lie in $`L^p`, then $`(f, A f)` is a limit of points
+of the graph of the generator restricted to test functions: compactly supported smooth
+approximations of {lean}`u` whose derivatives through order two converge in $`L^p`. -/
 private theorem mem_closure_graph_domRestrict_range_ambientToLp (hp : p ≠ ∞)
     (f : (heatSemigroup (E := E) (F := F) hp).generator.domain) {u : E → F}
     (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hmem : ∀ i ≤ 2, MemLp (iteratedFDeriv ℝ i u) p volume)
@@ -146,9 +155,9 @@ private theorem mem_closure_graph_domRestrict_range_ambientToLp (hp : p ≠ ∞)
     rw [mul_zero] at h
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h (fun _ => zero_le) hle
 
-/-- **Test functions form a core for the heat generator on `Lᵖ`.** For `1 ≤ p < ∞`, the classes
-of the test functions `C_c^∞(E; F)` lie in the domain of the generator of the heat semigroup on
-`Lᵖ(E; F)`, and the closure of its restriction to them is the whole generator. -/
+/-- *Test functions form a core for the heat generator on $`L^p`.* For $`1 \le p < \infty`, the
+classes of the test functions $`C_c^\infty(E; F)` lie in the domain of the generator of the heat
+semigroup on $`L^p(E; F)`, and the closure of its restriction to them is the whole generator. -/
 theorem generator_heatSemigroup_hasCore_range_ambientToLp (hp : p ≠ ∞) :
     (heatSemigroup (E := E) (F := F) hp).generator.HasCore
       (LinearMap.range (TestFunction.ambientToLp ℝ p (volume : Measure E) :
@@ -182,9 +191,9 @@ theorem generator_heatSemigroup_hasCore_range_ambientToLp (hp : p ≠ ∞) :
     (hC hp ht.ne' f hu.continuous hfu).trans_lt
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (Lp.eLpNorm_lt_top _))
 
-/-- **The distributional Laplacian on `Lᵖ` is the closure of the Laplacian on test functions.**
-For `1 ≤ p < ∞`, the test functions form a core for the Laplacian in the sense of distributions
-on `Lᵖ`, with domain `{f ∈ Lᵖ : Δf ∈ Lᵖ}`. -/
+/-- *The distributional Laplacian on $`L^p` is the closure of the Laplacian on test functions.* For
+$`1 \le p < \infty`, the test functions form a core for the Laplacian in the sense of distributions
+on $`L^p`, with domain $`\{f \in L^p : \Delta f \in L^p\}`. -/
 theorem weakLaplacianLp_hasCore_range_ambientToLp (hp : p ≠ ∞) :
     (weakLaplacianLp E F p).HasCore
       (LinearMap.range (TestFunction.ambientToLp ℝ p (volume : Measure E) :
@@ -192,7 +201,7 @@ theorem weakLaplacianLp_hasCore_range_ambientToLp (hp : p ≠ ∞) :
   rw [← generator_heatSemigroup_eq_weakLaplacianLp hp]
   exact generator_heatSemigroup_hasCore_range_ambientToLp hp
 
-/-! ### Schwartz functions are a core for the Laplacian on `L²` -/
+/-! ### Schwartz functions are a core for the Laplacian on $`L^2` -/
 
 section L2
 
@@ -200,10 +209,12 @@ open scoped FourierTransform SchwartzMap
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
 
-/-- **Schwartz functions are a core for the Laplacian on `L²`.** If `ψ, χ ∈ L²(E, G)` satisfy
-`𝓕 χ = -4π² ‖ξ‖² 𝓕 ψ` almost everywhere, that is `χ = Δψ` with `ψ` in the domain of the Laplacian
-on `L²`, then there are Schwartz functions `φₙ` with `φₙ → ψ` and `Δφₙ → χ` in `L²`. This is the
-case `p = 2` of `TauCeti.weakLaplacianLp_hasCore_range_ambientToLp`, in Fourier form. -/
+/-- *Schwartz functions are a core for the Laplacian on $`L^2`.* If $`\psi, \chi \in L^2(E, G)`
+satisfy $`\mathcal{F} \chi = -4\pi^2 \|\xi\|^2 \mathcal{F} \psi` almost everywhere, that is
+$`\chi = \Delta\psi` with {lean}`ψ` in the domain of the Laplacian on $`L^2`, then there are
+Schwartz functions $`\varphi_n` with $`\varphi_n \to \psi` and $`\Delta\varphi_n \to \chi` in
+$`L^2`. This is the case $`p = 2` of {name}`TauCeti.weakLaplacianLp_hasCore_range_ambientToLp`, in
+Fourier form. -/
 theorem exists_tendsto_toLp_and_tendsto_toLp_laplacian {ψ χ : Lp G 2 (volume : Measure E)}
     (h : 𝓕 χ =ᵐ[volume] fun ξ ↦ (laplacianSymbol ξ : ℂ) • 𝓕 ψ ξ) :
     ∃ φ : ℕ → 𝓢(E, G), Tendsto (fun n ↦ (φ n).toLp 2) atTop (𝓝 ψ) ∧

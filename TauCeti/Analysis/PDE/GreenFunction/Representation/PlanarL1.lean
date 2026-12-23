@@ -11,60 +11,72 @@ import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import TauCeti.Analysis.PDE.GreenFunction.PoleContinuity
 import TauCeti.Analysis.PDE.GreenFunction.Representation.Jensen
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green potentials on a disc as `L¹` functions, and mollified Riesz measures
+# Green potentials on a disc as $`L^1` functions, and mollified Riesz measures
 
-Let `D = ball c R` be a disc of `ℂ` and `G = TauCeti.planarGreenKernelDisk c R` its Dirichlet Green
-kernel, with `G(y, x)` the kernel with pole `y` evaluated at `x`. This file packages the kernel as
-the map `y ↦ 1_D(y) G(y, ·)` from `ℂ` to `L¹(D)` (`TauCeti.planarGreenKernelDiskL1`), and proves:
+Let $`D = \operatorname{ball}(c, R)` be a disc of $`\mathbb{C}` and
+{forward_lean}`G = TauCeti.planarGreenKernelDisk c R` its Dirichlet Green kernel, with $`G(y, x)`
+the kernel with pole $`y` evaluated at $`x`. This file packages the kernel as the map
+$`y \mapsto 1_D(y) G(y, \cdot)` from $`\mathbb{C}` to $`L^1(D)`
+({forward}`TauCeti.planarGreenKernelDiskL1`), and proves:
 
-* it is continuous (`TauCeti.continuous_planarGreenKernelDiskL1`), which is the continuity of the
-  disc kernel in its pole in `L¹(D)`
-  (`TauCeti.tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub`) stated for the bundled
-  map, and it is supported in the closed disc;
+* it is continuous ({forward}`TauCeti.continuous_planarGreenKernelDiskL1`), which is the continuity
+  of the disc kernel in its pole in $`L^1(D)`
+  ({name}`TauCeti.tendsto_setIntegral_abs_indicator_planarGreenKernelDisk_sub`) stated for the
+  bundled map, and it is supported in the closed disc;
 * its norm is the torsion function of the disc,
-  `‖G(y, ·)‖_{L¹(D)} = (R² - ‖y - c‖²) / 4` for `y ∈ D`
-  (`TauCeti.norm_planarGreenKernelDiskL1`), so `G(y, ·) → 0` in `L¹(D)` as the pole tends to the
-  circle;
-* its integral against a measure `ν` with a density `f` is the Green potential
-  `x ↦ ∫_D G(y, x) f(y) dν(y)` (`TauCeti.coeFn_integral_smul_planarGreenKernelDiskL1`).
+  $`\|G(y, \cdot)\|_{L^1(D)} = (R^2 - \|y - c\|^2) / 4` for $`y \in D`
+  ({forward}`TauCeti.norm_planarGreenKernelDiskL1`), so $`G(y, \cdot) \to 0` in $`L^1(D)` as the
+  pole tends to the circle;
+* its integral against a measure $`\nu` with a density $`f` is the Green potential
+  $`x \mapsto \int_D G(y, x) f(y) \, d\nu(y)`
+  ({forward}`TauCeti.coeFn_integral_smul_planarGreenKernelDiskL1`).
 
-The application is to the Riesz representation `u = P[u] - ∫_D G(y, ·) dμ_u(y)` of a subharmonic
-function `u` with Riesz measure `μ_u`, obtained from Green's representation
-`TauCeti.eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian` of its smooth mollifications
-`ρ_ε ⋆ u`. Let `u` be locally integrable on an open `Ω ⊇ closedBall c R` with distributional
-Laplacian a measure `ν` on `Ω`, finite on compact sets. The Laplacians of the mollifications
-converge to `ν` against continuous `L¹(D)`-valued functions with compact support in `Ω`
-(`TauCeti.tendsto_integral_laplacian_normed_convolution_smul`), so the Green potentials
-`x ↦ ∫_D G(y, x) Δ(ρ_ε ⋆ u)(y) dy` converge in `L¹(D)` to the Green potential
-`x ↦ ∫_D G(y, x) dν(y)` of `ν` on `D`
-(`TauCeti.tendsto_setIntegral_abs_setIntegral_planarGreenKernelDisk_mul_laplacian_convolution_sub`).
+The application is to the Riesz representation $`u = P[u] - \int_D G(y, \cdot) \, d\mu_u(y)` of a
+subharmonic function $`u` with Riesz measure $`\mu_u`, obtained from Green's representation
+{name}`TauCeti.eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian` of its smooth mollifications
+$`\rho_\varepsilon \star u`. Let $`u` be locally integrable on an open
+$`\Omega \supseteq \operatorname{closedBall}(c, R)` with distributional Laplacian a measure $`\nu`
+on $`\Omega`, finite on compact sets. The Laplacians of the mollifications converge to $`\nu`
+against continuous $`L^1(D)`-valued functions with compact support in $`\Omega`
+({name}`TauCeti.tendsto_integral_laplacian_normed_convolution_smul`), so the Green potentials
+$`x \mapsto \int_D G(y, x) \Delta(\rho_\varepsilon \star u)(y) \, dy` converge in $`L^1(D)` to the
+Green potential $`x \mapsto \int_D G(y, x) \, d\nu(y)` of $`\nu` on $`D`
+({forward}`TauCeti.tendsto_setIntegral_abs_setIntegral_planarGreenKernelDisk_mul_laplacian_convolution_sub`).
 
-In dimensions other than two the Green kernel of the unit ball, `TauCeti.ballGreenKernel`, has the
-same structure as an `L¹`-valued map (`TauCeti.ballGreenKernelL1`); in dimension two that kernel
-vanishes identically, and the kernel of a disc is `TauCeti.planarGreenKernelDisk`.
+In dimensions other than two the Green kernel of the unit ball, {name}`TauCeti.ballGreenKernel`, has
+the same structure as an $`L^1`-valued map
+({name (scope := "TauCeti.Analysis.PDE.GreenFunction.Representation.L1")}`TauCeti.ballGreenKernelL1`);
+in dimension two that kernel vanishes identically, and the kernel of a disc is
+{name}`TauCeti.planarGreenKernelDisk`.
 
 ## Main declarations
 
-* `TauCeti.planarGreenKernelDiskL1`: the map `y ↦ 1_D(y) G(y, ·)` from `ℂ` to `L¹(D)`.
-* `TauCeti.continuous_planarGreenKernelDiskL1`, `TauCeti.hasCompactSupport_planarGreenKernelDiskL1`:
-  it is continuous with compact support.
-* `TauCeti.norm_planarGreenKernelDiskL1`: its norm is the torsion function of the disc.
-* `TauCeti.coeFn_integral_smul_planarGreenKernelDiskL1`,
-  `TauCeti.coeFn_integral_planarGreenKernelDiskL1`: its integrals against measures are Green
-  potentials.
-* `TauCeti.tendsto_integral_laplacian_normed_convolution_smul_planarGreenKernelDiskL1`,
-  `TauCeti.tendsto_setIntegral_abs_setIntegral_planarGreenKernelDisk_mul_laplacian_convolution_sub`:
-  the Green potentials of the mollified Riesz measures converge in `L¹(D)`.
+* {forward}`TauCeti.planarGreenKernelDiskL1`: the map $`y \mapsto 1_D(y) G(y, \cdot)` from
+  $`\mathbb{C}` to $`L^1(D)`.
+* {forward}`TauCeti.continuous_planarGreenKernelDiskL1`,
+  {forward}`TauCeti.hasCompactSupport_planarGreenKernelDiskL1`: it is continuous with compact
+  support.
+* {forward}`TauCeti.norm_planarGreenKernelDiskL1`: its norm is the torsion function of the disc.
+* {forward}`TauCeti.coeFn_integral_smul_planarGreenKernelDiskL1`,
+  {forward}`TauCeti.coeFn_integral_planarGreenKernelDiskL1`: its integrals against measures are
+  Green potentials.
+* {forward}`TauCeti.tendsto_integral_laplacian_normed_convolution_smul_planarGreenKernelDiskL1`,
+  {forward}`TauCeti.tendsto_setIntegral_abs_setIntegral_planarGreenKernelDisk_mul_laplacian_convolution_sub`:
+  the Green potentials of the mollified Riesz measures converge in $`L^1(D)`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4 (Proposition 4.22,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4 (Proposition 4.22,
   the Riesz representation on balls).
-* The mollification step follows the convergence of the Green potentials of mollified Riesz
-  measures for the Green kernel of the unit ball in Tau Ceti PR 17461,
-  https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls/17461, adapted here to discs of `ℂ`.
+* The mollification step follows the convergence of the Green potentials of mollified Riesz measures
+  for the Green kernel of the unit ball in Tau Ceti PR 17461,
+  https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls/17461, adapted here to discs of
+  $`\mathbb{C}`.
 -/
 
 public section
@@ -76,11 +88,11 @@ open scoped Convolution Distributions ENNReal
 
 variable {c : ℂ} {R : ℝ}
 
-/-! ### The disc kernel as an `L¹`-valued map -/
+/-! ### The disc kernel as an $`L^1`-valued map -/
 
 section L1
 
-/-- The function `1_D(y) G(y, ·)` is integrable on the disc `D` for every pole `y`. -/
+/-- The function $`1_D(y) G(y, \cdot)` is integrable on the disc $`D` for every pole {lean}`y`. -/
 private theorem integrableOn_indicator_planarGreenKernelDisk (c : ℂ) (R : ℝ) (y : ℂ) :
     IntegrableOn ((ball c R).indicator (planarGreenKernelDisk c R) y) (ball c R) := by
   by_cases hy : y ∈ ball c R
@@ -89,23 +101,24 @@ private theorem integrableOn_indicator_planarGreenKernelDisk (c : ℂ) (R : ℝ)
   · rw [indicator_of_notMem hy]
     exact integrableOn_zero
 
-/-- **The Green kernel of a disc as an `L¹`-valued map.** The map `y ↦ 1_D(y) G(y, ·)` from `ℂ` to
-`L¹(D)`, where `D = ball c R` and `G = TauCeti.planarGreenKernelDisk c R` is its Green kernel, with
-pole `y`. As `G(y, ·)` vanishes when the pole is on the circle, `1_D(y) G(y, ·)` is `G(y, ·)` on the
-closed disc and `0` outside it. -/
+/-- *The Green kernel of a disc as an $`L^1`-valued map.* The map $`y \mapsto 1_D(y) G(y, \cdot)`
+from $`\mathbb{C}` to $`L^1(D)`, where $`D = \operatorname{ball}(c, R)` and
+{forward_lean}`G = TauCeti.planarGreenKernelDisk c R` is its Green kernel, with pole {lean}`y`. As
+$`G(y, \cdot)` vanishes when the pole is on the circle, $`1_D(y) G(y, \cdot)` is $`G(y, \cdot)` on
+the closed disc and $`0` outside it. -/
 noncomputable def planarGreenKernelDiskL1 (c : ℂ) (R : ℝ) (y : ℂ) :
     Lp ℝ 1 (volume.restrict (ball c R)) :=
   (integrableOn_indicator_planarGreenKernelDisk c R y).toL1 _
 
-/-- The element `TauCeti.planarGreenKernelDiskL1 c R y` of `L¹(D)` is the function
-`1_D(y) G(y, ·)`. -/
+/-- The element {lean}`TauCeti.planarGreenKernelDiskL1 c R y` of $`L^1(D)` is the function
+$`1_D(y) G(y, \cdot)`. -/
 theorem coeFn_planarGreenKernelDiskL1 (c : ℂ) (R : ℝ) (y : ℂ) :
     planarGreenKernelDiskL1 c R y =ᵐ[volume.restrict (ball c R)]
       (ball c R).indicator (planarGreenKernelDisk c R) y :=
   Integrable.coeFn_toL1 _
 
-/-- For a pole in the closed disc, `TauCeti.planarGreenKernelDiskL1 c R y` is the function
-`G(y, ·)`. -/
+/-- For a pole in the closed disc, {lean}`TauCeti.planarGreenKernelDiskL1 c R y` is the function
+$`G(y, \cdot)`. -/
 theorem coeFn_planarGreenKernelDiskL1_of_mem_closedBall {y : ℂ} (hy : y ∈ closedBall c R) :
     planarGreenKernelDiskL1 c R y =ᵐ[volume.restrict (ball c R)] planarGreenKernelDisk c R y := by
   filter_upwards [coeFn_planarGreenKernelDiskL1 c R y, ae_restrict_mem measurableSet_ball]
@@ -119,7 +132,7 @@ theorem coeFn_planarGreenKernelDiskL1_of_mem_closedBall {y : ℂ} (hy : y ∈ cl
     rw [indicator_of_notMem hyD, Pi.zero_apply, planarGreenKernelDisk_comm,
       planarGreenKernelDisk_eq_zero_of_norm_sub_eq (pos_of_mem_ball hx) hyR]
 
-/-- Outside the open disc, `TauCeti.planarGreenKernelDiskL1 c R y` is zero. -/
+/-- Outside the open disc, {lean}`TauCeti.planarGreenKernelDiskL1 c R y` is zero. -/
 @[simp]
 theorem planarGreenKernelDiskL1_of_notMem_ball {y : ℂ} (hy : y ∉ ball c R) :
     planarGreenKernelDiskL1 c R y = 0 := by
@@ -127,9 +140,9 @@ theorem planarGreenKernelDiskL1_of_notMem_ball {y : ℂ} (hy : y ∉ ball c R) :
   rw [indicator_of_notMem hy]
   exact (Lp.coeFn_zero ..).symm
 
-/-- **The `L¹` norm of the disc kernel is the torsion function.** For a pole `y` in the disc
-`D = ball c R`, `‖G(y, ·)‖_{L¹(D)} = (R² - ‖y - c‖²) / 4`, the solution of `-Δv = 1` in `D`
-vanishing on the circle; outside the disc the norm is `0`. -/
+/-- *The $`L^1` norm of the disc kernel is the torsion function.* For a pole {lean}`y` in the disc
+$`D = \operatorname{ball}(c, R)`, $`\|G(y, \cdot)\|_{L^1(D)} = (R^2 - \|y - c\|^2) / 4`, the
+solution of $`-\Delta v = 1` in $`D` vanishing on the circle; outside the disc the norm is $`0`. -/
 theorem norm_planarGreenKernelDiskL1 (c : ℂ) (R : ℝ) (y : ℂ) :
     ‖planarGreenKernelDiskL1 c R y‖ =
       (ball c R).indicator (fun y ↦ (R ^ 2 - ‖y - c‖ ^ 2) / 4) y := by
@@ -164,7 +177,7 @@ theorem norm_planarGreenKernelDiskL1 (c : ℂ) (R : ℝ) (y : ℂ) :
   rw [h, Real.norm_of_nonneg (planarGreenKernelDisk_nonneg hy'.le
     (mem_ball_iff_norm.1 hx).le hxy), planarGreenKernelDisk_comm]
 
-/-- By symmetry of the kernel, `1_D(y) G(y, x) = 1_D(y) G(x, y)`. -/
+/-- By symmetry of the kernel, $`1_D(y) G(y, x) = 1_D(y) G(x, y)`. -/
 private theorem indicator_comm_planarGreenKernelDisk (x y : ℂ) :
     (ball c R).indicator (planarGreenKernelDisk c R) y x =
       (ball c R).indicator (planarGreenKernelDisk c R x) y := by
@@ -172,9 +185,9 @@ private theorem indicator_comm_planarGreenKernelDisk (x y : ℂ) :
   · rw [indicator_of_mem hy, indicator_of_mem hy, planarGreenKernelDisk_comm]
   · rw [indicator_of_notMem hy, indicator_of_notMem hy, Pi.zero_apply]
 
-/-- **The Green kernel of a disc is a continuous `L¹`-valued map.** The map `y ↦ 1_D(y) G(y, ·)`
-from `ℂ` to `L¹(D)` is continuous; in particular `G(y, ·) → 0` in `L¹(D)` as the pole `y` tends to
-the circle. -/
+/-- *The Green kernel of a disc is a continuous $`L^1`-valued map.* The map
+$`y \mapsto 1_D(y) G(y, \cdot)` from $`\mathbb{C}` to $`L^1(D)` is continuous; in particular
+$`G(y, \cdot) \to 0` in $`L^1(D)` as the pole $`y` tends to the circle. -/
 theorem continuous_planarGreenKernelDiskL1 (c : ℂ) (R : ℝ) :
     Continuous (planarGreenKernelDiskL1 c R) := by
   refine continuous_iff_continuousAt.2 fun y₀ ↦ ?_
@@ -187,20 +200,20 @@ theorem continuous_planarGreenKernelDiskL1 (c : ℂ) (R : ℝ) :
   rw [h₁, h₂, Real.dist_eq, indicator_comm_planarGreenKernelDisk,
     indicator_comm_planarGreenKernelDisk]
 
-/-- The map `y ↦ 1_D(y) G(y, ·)` is supported in the closed disc. -/
+/-- The map $`y \mapsto 1_D(y) G(y, \cdot)` is supported in the closed disc. -/
 theorem tsupport_planarGreenKernelDiskL1_subset (c : ℂ) (R : ℝ) :
     tsupport (planarGreenKernelDiskL1 c R) ⊆ closedBall c R :=
   closure_minimal ((Function.support_subset_iff'.2 fun _ ↦
     planarGreenKernelDiskL1_of_notMem_ball).trans ball_subset_closedBall) isClosed_closedBall
 
-/-- The map `y ↦ 1_D(y) G(y, ·)` has compact support. -/
+/-- The map $`y \mapsto 1_D(y) G(y, \cdot)` has compact support. -/
 theorem hasCompactSupport_planarGreenKernelDiskL1 (c : ℂ) (R : ℝ) :
     HasCompactSupport (planarGreenKernelDiskL1 c R) :=
   (isCompact_closedBall c R).of_isClosed_subset (isClosed_tsupport _)
     (tsupport_planarGreenKernelDiskL1_subset c R)
 
-/-- If `f` is integrable on the disc `D` for a measure `ν`, then `y ↦ f(y) 1_D(y) G(y, ·)` is an
-integrable `L¹(D)`-valued function for `ν`. -/
+/-- If {lean}`f` is integrable on the disc $`D` for a measure {lean}`ν`, then
+$`y \mapsto f(y) 1_D(y) G(y, \cdot)` is an integrable $`L^1(D)`-valued function for {lean}`ν`. -/
 theorem integrable_smul_planarGreenKernelDiskL1 {ν : Measure ℂ} {f : ℂ → ℝ}
     (hf : IntegrableOn f (ball c R) ν) :
     Integrable (fun y ↦ f y • planarGreenKernelDiskL1 c R y) ν :=
@@ -209,10 +222,10 @@ theorem integrable_smul_planarGreenKernelDiskL1 {ν : Measure ℂ} {f : ℂ → 
     ball_subset_closedBall).integrable_of_forall_notMem_eq_zero fun _ hy ↦ by
     rw [planarGreenKernelDiskL1_of_notMem_ball hy, smul_zero]
 
-/-- **Green potentials of weighted measures on a disc as `L¹` functions.** Let `ν` be an s-finite
-measure on `ℂ` and `f` integrable on the disc `D` for `ν`. The `L¹(D)`-valued integral of
-`y ↦ f(y) 1_D(y) G(y, ·)` against `ν` is the Green potential `x ↦ ∫_D G(y, x) f(y) dν(y)` of the
-measure `f ν` on `D`. -/
+/-- *Green potentials of weighted measures on a disc as $`L^1` functions.* Let {lean}`ν` be an
+s-finite measure on $`\mathbb{C}` and {lean}`f` integrable on the disc $`D` for {lean}`ν`. The
+$`L^1(D)`-valued integral of $`y \mapsto f(y) 1_D(y) G(y, \cdot)` against {lean}`ν` is the Green
+potential $`x \mapsto \int_D G(y, x) f(y) \, d\nu(y)` of the measure $`f \nu` on $`D`. -/
 theorem coeFn_integral_smul_planarGreenKernelDiskL1 {ν : Measure ℂ} [SFinite ν] {f : ℂ → ℝ}
     (hf : IntegrableOn f (ball c R) ν) :
     ⇑(∫ y, f y • planarGreenKernelDiskL1 c R y ∂ν) =ᵐ[volume.restrict (ball c R)]
@@ -243,9 +256,10 @@ theorem coeFn_integral_smul_planarGreenKernelDiskL1 {ν : Measure ℂ} [SFinite 
   · simp only [indicator_of_mem hy, mul_comm]
   · simp only [indicator_of_notMem hy, zero_mul]
 
-/-- **Green potentials of measures on a disc as `L¹` functions.** Let `ν` be a measure on `ℂ`,
-finite on the disc `D`. The `L¹(D)`-valued integral of `y ↦ 1_D(y) G(y, ·)` against `ν` is the
-Green potential `x ↦ ∫_D G(y, x) dν(y)` of the restriction of `ν` to `D`. -/
+/-- *Green potentials of measures on a disc as $`L^1` functions.* Let {lean}`ν` be a measure on
+$`\mathbb{C}`, finite on the disc $`D`. The $`L^1(D)`-valued integral of
+$`y \mapsto 1_D(y) G(y, \cdot)` against {lean}`ν` is the Green potential
+$`x \mapsto \int_D G(y, x) \, d\nu(y)` of the restriction of {lean}`ν` to $`D`. -/
 theorem coeFn_integral_planarGreenKernelDiskL1 {ν : Measure ℂ} (hν : ν (ball c R) ≠ ∞) :
     ⇑(∫ y, planarGreenKernelDiskL1 c R y ∂ν) =ᵐ[volume.restrict (ball c R)]
       fun x ↦ ∫ y in ball c R, planarGreenKernelDisk c R y x ∂ν := by
@@ -266,11 +280,12 @@ section Mollification
 variable {Ω : TopologicalSpace.Opens ℂ} {u : ℂ → ℝ} {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
   {ι : Type*} {l : Filter ι} {ρ : ι → ContDiffBump (0 : ℂ)}
 
-/-- **The mollified Riesz measures converge against the disc kernel in `L¹`.** Let `u` be locally
-integrable on an open `Ω` containing the closed disc `closedBall c R`, with distributional
-Laplacian a measure `ν` on `Ω` that is finite on compact sets. If the normalized bumps `ρ i` have
-outer radii tending to `0`, then the `L¹(D)`-valued integrals
-`∫ Δ(ρ i ⋆ u)(y) 1_D(y) G(y, ·) dy` converge to `∫ 1_D(y) G(y, ·) dν(y)`. -/
+/-- *The mollified Riesz measures converge against the disc kernel in $`L^1`.* Let {lean}`u` be
+locally integrable on an open {lean}`Ω` containing the closed disc {lean}`closedBall c R`, with
+distributional Laplacian a measure {lean}`ν` on {lean}`Ω` that is finite on compact sets. If the
+normalized bumps $`\rho i` have outer radii tending to $`0`, then the $`L^1(D)`-valued integrals
+$`\int \Delta(\rho_i \star u)(y) 1_D(y) G(y, \cdot) \, dy` converge to
+$`\int 1_D(y) G(y, \cdot) \, d\nu(y)`. -/
 theorem tendsto_integral_laplacian_normed_convolution_smul_planarGreenKernelDiskL1
     (hu : LocallyIntegrableOn u Ω)
     (huν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : ℂ → ℝ) x • u x = ∫ t, (φ : ℂ → ℝ) t ∂ν)
@@ -281,11 +296,12 @@ theorem tendsto_integral_laplacian_normed_convolution_smul_planarGreenKernelDisk
     (hasCompactSupport_planarGreenKernelDiskL1 c R)
     ((tsupport_planarGreenKernelDiskL1_subset c R).trans hΩ) hρ
 
-/-- **The Green potentials of the mollified Riesz measures converge in `L¹` of a disc.** Let `u` be
-locally integrable on an open `Ω` containing the closed disc `closedBall c R`, with distributional
-Laplacian a measure `ν` on `Ω` that is finite on compact sets. If the normalized bumps `ρ i` have
-outer radii tending to `0`, then the Green potentials `x ↦ ∫_D G(y, x) Δ(ρ i ⋆ u)(y) dy` converge in
-`L¹(D)` to the Green potential `x ↦ ∫_D G(y, x) dν(y)` of `ν` on `D`. -/
+/-- *The Green potentials of the mollified Riesz measures converge in $`L^1` of a disc.* Let
+{lean}`u` be locally integrable on an open {lean}`Ω` containing the closed disc
+{lean}`closedBall c R`, with distributional Laplacian a measure {lean}`ν` on {lean}`Ω` that is
+finite on compact sets. If the normalized bumps $`\rho i` have outer radii tending to $`0`, then the
+Green potentials $`x \mapsto \int_D G(y, x) \Delta(\rho_i \star u)(y) \, dy` converge in $`L^1(D)`
+to the Green potential $`x \mapsto \int_D G(y, x) \, d\nu(y)` of {lean}`ν` on $`D`. -/
 theorem tendsto_setIntegral_abs_setIntegral_planarGreenKernelDisk_mul_laplacian_convolution_sub
     (hu : LocallyIntegrableOn u Ω)
     (huν : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : ℂ → ℝ) x • u x = ∫ t, (φ : ℂ → ℝ) t ∂ν)

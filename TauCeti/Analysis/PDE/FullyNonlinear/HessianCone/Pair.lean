@@ -13,37 +13,45 @@ import TauCeti.Analysis.MvPolynomial.ElementarySymmetric
 import TauCeti.Analysis.PDE.FullyNonlinear.HessianCone.Concave
 import TauCeti.Analysis.PDE.FullyNonlinear.HessianCone.Derivative
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hessian pair `(σ_k^{1/k}, Γ_k)`
+# The Hessian pair $`(\sigma_k^{1/k}, \Gamma_k)`
 
-For `1 ≤ k ≤ n`, the function `σ_k^{1/k}` on the Hessian cone `Γ_k ⊆ ℝⁿ` is a concave admissible
-pair (`TauCeti.isAdmissiblePair_esymm_rpow`, `TauCeti.concaveOn_esymm_rpow`) with structural
-constant `γ = (binom(n, k)^{1/k} / n)ⁿ` (`TauCeti.hasStructuralConstant_esymm_rpow`).
+For $`1 \le k \le n`, the function $`\sigma_k^{1/k}` on the Hessian cone
+$`\Gamma_k \subseteq \mathbb{R}^n` is a concave admissible pair
+({forward}`TauCeti.isAdmissiblePair_esymm_rpow`, {name}`TauCeti.concaveOn_esymm_rpow`) with
+structural constant $`\gamma = (\operatorname{binom}(n, k)^{1/k} / n)^n`
+({forward}`TauCeti.hasStructuralConstant_esymm_rpow`).
 
-* Smoothness: `σ_k` is a polynomial, positive on `Γ_k`, so its `k`-th root is smooth there.
-* Symmetry and homogeneity: `σ_k` is symmetric and homogeneous of degree `k`.
-* Ellipticity: `∂_j σ_k^{1/k} = (1/k) σ_k^{1/k - 1} σ_{k-1;j}`
-  (`TauCeti.fderiv_esymm_rpow_single`), and `σ_{k-1;j} > 0` on `Γ_k`
-  (`TauCeti.eval_update_zero_esymm_pos_of_mem_hessianCone`).
-* Structural constant: by Maclaurin's inequality `S_n^{1/n} ≤ S_k^{1/k}` on the positive orthant
-  (`TauCeti.normalizedEsymm_rpow_le_of_nonneg`), where `S_j = σ_j / binom(n, j)` and
-  `S_n = ∏_i μ_i`, `σ_k(μ)^{1/k} ≥ binom(n, k)^{1/k} (∏_i μ_i)^{1/n}`
-  (`TauCeti.choose_rpow_mul_prod_rpow_le_eval_esymm_rpow`); Lemma 4 of Guo–Phong–Tong
-  (`TauCeti.IsAdmissiblePair.hasStructuralConstant_pow_of_concaveOn`) turns this lower bound
+* Smoothness: $`\sigma_k` is a polynomial, positive on $`\Gamma_k`, so its $`k`-th root is smooth
+  there.
+* Symmetry and homogeneity: $`\sigma_k` is symmetric and homogeneous of degree $`k`.
+* Ellipticity: $`\partial_j \sigma_k^{1/k} = (1/k) \sigma_k^{1/k - 1} \sigma_{k-1;j}`
+  ({forward}`TauCeti.fderiv_esymm_rpow_single`), and $`\sigma_{k-1;j} > 0` on $`\Gamma_k`
+  ({name}`TauCeti.eval_update_zero_esymm_pos_of_mem_hessianCone`).
+* Structural constant: by Maclaurin's inequality $`S_n^{1/n} \le S_k^{1/k}` on the positive orthant
+  ({name}`TauCeti.normalizedEsymm_rpow_le_of_nonneg`), where
+  $`S_j = \sigma_j / \operatorname{binom}(n, j)` and $`S_n = \prod_i \mu_i`,
+  $`\sigma_k(\mu)^{1/k} \ge \operatorname{binom}(n, k)^{1/k} (\prod_i \mu_i)^{1/n}`
+  ({name}`TauCeti.choose_rpow_mul_prod_rpow_le_eval_esymm_rpow`); Lemma 4 of Guo–Phong–Tong
+  ({name}`TauCeti.IsAdmissiblePair.hasStructuralConstant_pow_of_concaveOn`) turns this lower bound
   into the structural constant.
 
-The constant is sharp: at `e = (1, …, 1)` every partial derivative of `σ_k^{1/k}` equals
-`binom(n, k)^{1/k} / n` (`TauCeti.fderiv_esymm_rpow_one_single`), so
-`∏_j ∂_j σ_k^{1/k}(e) = γ` (`TauCeti.prod_fderiv_esymm_rpow_one_single`). This follows from
-Euler's identity and the symmetry of the partial derivatives at the symmetric point `e`
-(`TauCeti.IsAdmissiblePair.fderiv_one_single`), valid for every admissible pair.
+The constant is sharp: at $`e = (1, \ldots, 1)` every partial derivative of $`\sigma_k^{1/k}` equals
+$`\operatorname{binom}(n, k)^{1/k} / n` ({forward}`TauCeti.fderiv_esymm_rpow_one_single`), so
+$`\prod_j \partial_j \sigma_k^{1/k}(e) = \gamma`
+({forward}`TauCeti.prod_fderiv_esymm_rpow_one_single`). This follows from Euler's identity and the
+symmetry of the partial derivatives at the symmetric point $`e`
+({name}`TauCeti.IsAdmissiblePair.fderiv_one_single`), valid for every admissible pair.
 
 ## References
 
-* B. Guo, D. H. Phong and F. Tong, *On L∞ estimates for complex Monge–Ampère equations*,
+* B. Guo, D. H. Phong and F. Tong, _On L∞ estimates for complex Monge–Ampère equations_,
   Ann. of Math. 198 (2023), §1 and Lemma 4.
-* B. Guo and D. H. Phong, *On L∞ estimates for fully nonlinear partial differential equations*,
+* B. Guo and D. H. Phong, _On L∞ estimates for fully nonlinear partial differential equations_,
   Ann. of Math. 200 (2024), arXiv:2204.12549, the examples after (1.2).
 -/
 
@@ -55,8 +63,8 @@ namespace TauCeti
 
 variable {n k : ℕ}
 
-/-- **The partial derivatives of `σ_{k+1}^{1/(k+1)}`** at a point where `σ_{k+1} > 0`:
-`∂_j σ_{k+1}^{1/(k+1)} = (1/(k+1)) σ_{k+1}^{1/(k+1) - 1} σ_{k;j}`. -/
+/-- *The partial derivatives of $`\sigma_{k+1}^{1/(k+1)}`* at a point where $`\sigma_{k+1} > 0`:
+$`\partial_j \sigma_{k+1}^{1/(k+1)} = (1/(k+1)) \sigma_{k+1}^{1/(k+1) - 1} \sigma_{k;j}`. -/
 theorem fderiv_esymm_rpow_single {ι : Type*} [Fintype ι] [DecidableEq ι] {μ : ι → ℝ}
     (hμ : 0 < eval μ (esymm ι ℝ (k + 1))) (j : ι) :
     fderiv ℝ (fun ν ↦ eval ν (esymm ι ℝ (k + 1)) ^ ((k + 1 : ℕ) : ℝ)⁻¹) μ (Pi.single j 1) =
@@ -65,7 +73,7 @@ theorem fderiv_esymm_rpow_single {ι : Type*} [Fintype ι] [DecidableEq ι] {μ 
   rw [((hasFDerivAt_eval_esymm_succ μ k).rpow_const (Or.inl hμ.ne')).fderiv]
   simp [Pi.single_apply, mul_assoc]
 
-/-- `σ_k^{1/k}` is smooth on `Γ_k`. -/
+/-- $`\sigma_k^{1/k}` is smooth on $`\Gamma_k`. -/
 theorem contDiffOn_esymm_rpow (n k : ℕ) {m : WithTop ℕ∞} :
     ContDiffOn ℝ m (fun μ ↦ eval μ (esymm (Fin n) ℝ k) ^ (k : ℝ)⁻¹) (hessianCone n k) := by
   intro μ hμ
@@ -74,7 +82,7 @@ theorem contDiffOn_esymm_rpow (n k : ℕ) {m : WithTop ℕ∞} :
     (AnalyticOnNhd.eval_mvPolynomial (esymm (Fin n) ℝ k)).contDiff
   exact (hp.contDiffAt.rpow_const_of_ne hpos.ne').contDiffWithinAt
 
-/-- **The Hessian pair** `(σ_k^{1/k}, Γ_k)` is an admissible pair for `1 ≤ k ≤ n`. -/
+/-- *The Hessian pair* $`(\sigma_k^{1/k}, \Gamma_k)` is an admissible pair for $`1 \le k \le n`. -/
 theorem isAdmissiblePair_esymm_rpow (hk : 1 ≤ k) (hkn : k ≤ n) :
     IsAdmissiblePair (hessianCone n k) fun μ ↦ eval μ (esymm (Fin n) ℝ k) ^ (k : ℝ)⁻¹ where
   isAdmissibleCone := isAdmissibleCone_hessianCone hk hkn
@@ -89,8 +97,9 @@ theorem isAdmissiblePair_esymm_rpow (hk : 1 ≤ k) (hkn : k ≤ n) :
     exact mul_pos (mul_pos (by positivity) (Real.rpow_pos_of_pos hpos _))
       (eval_update_zero_esymm_pos_of_mem_hessianCone hμ j)
 
-/-- **The structural constant of the Hessian pair**: for `1 ≤ k ≤ n`, `(σ_k^{1/k}, Γ_k)`
-satisfies the structural condition with constant `γ = (binom(n, k)^{1/k} / n)ⁿ`. -/
+/-- *The structural constant of the Hessian pair*: for $`1 \le k \le n`,
+$`(\sigma_k^{1/k}, \Gamma_k)` satisfies the structural condition with constant
+$`\gamma = (\operatorname{binom}(n, k)^{1/k} / n)^n`. -/
 theorem hasStructuralConstant_esymm_rpow (hk : 1 ≤ k) (hkn : k ≤ n) :
     HasStructuralConstant (hessianCone n k)
       (fun μ ↦ eval μ (esymm (Fin n) ℝ k) ^ (k : ℝ)⁻¹)
@@ -102,15 +111,15 @@ theorem hasStructuralConstant_esymm_rpow (hk : 1 ≤ k) (hkn : k ≤ n) :
       simpa only [Fintype.card_fin] using
         choose_rpow_mul_prod_rpow_le_eval_esymm_rpow (fun i ↦ (hμ i).le) hk (by simpa using hkn)
 
-/-- **The Hessian constant is attained at `e`**: every partial derivative of `σ_k^{1/k}` at
-`e = (1, …, 1)` is `binom(n, k)^{1/k} / n`, for `1 ≤ k ≤ n`. -/
+/-- *The Hessian constant is attained at $`e`*: every partial derivative of $`\sigma_k^{1/k}` at
+$`e = (1, \ldots, 1)` is $`\operatorname{binom}(n, k)^{1/k} / n`, for $`1 \le k \le n`. -/
 theorem fderiv_esymm_rpow_one_single (hk : 1 ≤ k) (hkn : k ≤ n) (j : Fin n) :
     fderiv ℝ (fun μ ↦ eval μ (esymm (Fin n) ℝ k) ^ (k : ℝ)⁻¹) 1 (Pi.single j 1) =
       (n.choose k : ℝ) ^ (k : ℝ)⁻¹ / n := by
   rw [(isAdmissiblePair_esymm_rpow hk hkn).fderiv_one_single, eval_one_esymm, Fintype.card_fin]
 
-/-- **The structural constant of the Hessian pair is sharp**: `∏_j ∂_j σ_k^{1/k}(e)` is
-`(binom(n, k)^{1/k} / n)ⁿ`, for `1 ≤ k ≤ n`. -/
+/-- *The structural constant of the Hessian pair is sharp*: $`\prod_j \partial_j \sigma_k^{1/k}(e)`
+is $`(\operatorname{binom}(n, k)^{1/k} / n)^n`, for $`1 \le k \le n`. -/
 theorem prod_fderiv_esymm_rpow_one_single (hk : 1 ≤ k) (hkn : k ≤ n) :
     ∏ j, fderiv ℝ (fun μ ↦ eval μ (esymm (Fin n) ℝ k) ^ (k : ℝ)⁻¹) 1 (Pi.single j 1) =
       ((n.choose k : ℝ) ^ (k : ℝ)⁻¹ / n) ^ n := by

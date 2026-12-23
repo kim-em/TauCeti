@@ -10,27 +10,33 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Interpolation
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth cutoffs on parabolic cylinders
 
-These cutoffs localize a closed time slab to a spatial ball of radius `ρ` and a
-time interval of radius `ρ²`. They are one on the smaller cylinder of spatial radius
-`ρ / 2` and temporal radius `ρ² / 4`. One order-two parabolic Hölder norm bound works
+These cutoffs localize a closed time slab to a spatial ball of radius $`\rho` and a
+time interval of radius $`\rho^2`. They are one on the smaller cylinder of spatial radius
+$`\rho / 2` and temporal radius $`\rho^2 / 4`. One order-two parabolic Hölder norm bound works
 for every spatial and temporal center and every slab. Centering the time interval at
 the initial endpoint preserves the initial trace on the smaller spatial ball.
 Choosing such a cutoff for every point of a slab gives cutoffs centred at every point,
-one on the parabolic ball of radius `ρ / 2` about their centre and vanishing at parabolic
-distance at least `2 ρ`, as used to patch local estimates into global ones.
+one on the parabolic ball of radius $`\rho / 2` about their centre and vanishing at parabolic
+distance at least $`2 \rho`, as used to patch local estimates into global ones.
 
-The construction uses Mathlib's `ContDiffBump` on ordinary product space, with the
-time coordinate rescaled by `ρ`.
+The construction uses Mathlib's {name}`ContDiffBump` on ordinary product space, with the
+time coordinate rescaled by $`\rho`.
 
-Time cutoffs (`exists_timeCutoff`) localize in time alone: `t ↦ ψ (t / s - 1)` for the smooth step
-`ψ = Real.smoothTransition` vanishes up to time `s` and equals one from time `2 s` on. Its
-parabolic Hölder norms are explicit in `s`: `[χ]_{α,par} ≲ s^(-α/2)`, `|∂ₜχ| ≲ s⁻¹` and
-`[∂ₜχ]_{α,par} ≲ s^(-(1 + α/2))`. These scalings are what estimates weighted by powers of the
-time need.
+Time cutoffs
+({forward (full := TauCeti.ParabolicC2HolderSpace.exists_timeCutoff)}`exists_timeCutoff`) localize
+in time alone: $`t \mapsto \psi (t / s - 1)` for the smooth step
+{forward_lean}`ψ = Real.smoothTransition` vanishes up to time $`s` and equals one from time $`2 s`
+on. Its parabolic Hölder norms are explicit in $`s`:
+$`[\chi]_{\alpha,\mathrm{par}} \lesssim s^{-\alpha/2}`, $`|\partial_t \chi| \lesssim s^{-1}` and
+$`[\partial_t \chi]_{\alpha,\mathrm{par}} \lesssim s^{-(1 + \alpha/2)}`. These scalings are what
+estimates weighted by powers of the time need.
 -/
 
 public section
@@ -102,10 +108,10 @@ theorem exists_cutoff (hα : α ≤ 1) {ρ : ℝ} (hρ : 0 < ρ) :
     exact hf.comp ((contDiff_fst.sub contDiff_const).prodMk
       (contDiff_snd.sub contDiff_const))
 
-/-- **Cutoffs centred at every point of a slab.** For `α ≤ 1` and `ρ > 0` there is a constant
-`C` such that on every slab there are scalar maps `χ p`, one for each point `p`, with
-`‖χ p‖ ≤ C`, values in `[0, 1]`, equal to one on the parabolic ball of radius `ρ / 2` about `p`
-and vanishing at parabolic distance at least `2 ρ` from `p`. -/
+/-- *Cutoffs centred at every point of a slab.* For $`\alpha \le 1` and $`\rho > 0` there is a
+constant $`C` such that on every slab there are scalar maps $`\chi p`, one for each point $`p`, with
+$`\|\chi p\| \le C`, values in $`[0, 1]`, equal to one on the parabolic ball of radius $`\rho / 2`
+about $`p` and vanishing at parabolic distance at least $`2 \rho` from $`p`. -/
 theorem exists_cutoff_family (hα : α ≤ 1) {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (a b : ℝ) (hab : a < b),
       ∃ χ : slab (E := E) a b → ParabolicC2HolderSpace α E ℝ hab,
@@ -141,8 +147,9 @@ open scoped BoundedContinuousFunction
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {α : ℝ≥0}
 
 omit [NormedSpace ℝ E] in
-/-- `ParabolicSpaceTime.holderWith_comp_time` at the time scale `s`, for a real function of time
-with `|g| ≤ A` and `|g'| ≤ B / s`: its parabolic `α`-seminorm is at most `(B + 2 A) s^(-α/2)`. -/
+/-- {name}`ParabolicSpaceTime.holderWith_comp_time` at the time scale {lean}`s`, for a real function
+of time with $`|g| \le A` and $`|g'| \le B / s`: its parabolic {lean}`α`-seminorm is at most
+$`(B + 2 A) s^{-\alpha/2}`. -/
 private theorem memHolder_comp_time_of_le {a b s A B : ℝ} {g g' : ℝ → ℝ} (hs : 0 < s)
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hα : α ≤ 2) (hg : ∀ t, HasDerivAt g (g' t) t)
     (hgA : ∀ t, |g t| ≤ A) (hgB : ∀ t, |g' t| ≤ B / s) :
@@ -160,9 +167,9 @@ private theorem memHolder_comp_time_of_le {a b s A B : ℝ} {g g' : ℝ → ℝ}
   rw [Real.rpow_sub hs', Real.rpow_one, Real.rpow_neg hs'.le]
   field_simp
 
-/-- A map of the time alone, `(x, t) ↦ g t`, with `g` differentiable and bounded and `g'` bounded
-and parabolically `α`-Hölder, belongs to the order-two parabolic Hölder space, with vanishing
-spatial derivatives and time derivative `(x, t) ↦ g' t`. -/
+/-- A map of the time alone, $`(x, t) \mapsto g t`, with {lean}`g` differentiable and bounded and
+{lean}`g'` bounded and parabolically {lean}`α`-Hölder, belongs to the order-two parabolic Hölder
+space, with vanishing spatial derivatives and time derivative $`(x, t) \mapsto g' t`. -/
 private theorem exists_eq_comp_time {a b : ℝ} (hab : a < b) {g g' : ℝ → ℝ} {A A' : ℝ}
     (hg : ∀ t, HasDerivAt g (g' t) t) (hgA : ∀ t, |g t| ≤ A) (hg'c : Continuous g')
     (hg'A : ∀ t, |g' t| ≤ A')
@@ -189,10 +196,10 @@ private theorem exists_eq_comp_time {a b : ℝ} (hab : a < b) {g g' : ℝ → �
     fun p ↦ by rw [timeDerivL_mk, hut]⟩
 
 open Real in
-/-- The first two derivatives of the smooth transition function `ψ`, rescaled to a length scale
-`s > 0`, are bounded by the matching powers of `s⁻¹`: `|s⁻¹ ψ'(x)| ≤ L / s` and
-`|s⁻¹ ψ''(x) s⁻¹| ≤ L / s²`, for a constant `L` independent of `s`. These are the derivatives of
-`ψ (x / s)` and `s⁻¹ ψ' (x / s)`. -/
+/-- The first two derivatives of the smooth transition function $`\psi`, rescaled to a length scale
+$`s > 0`, are bounded by the matching powers of $`s^{-1}`: $`|s^{-1} \psi'(x)| \le L / s` and
+$`|s^{-1} \psi''(x) s^{-1}| \le L / s^2`, for a constant $`L` independent of $`s`. These are the
+derivatives of $`\psi (x / s)` and $`s^{-1} \psi' (x / s)`. -/
 private theorem exists_forall_abs_inv_mul_deriv_smoothTransition_le :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ {s : ℝ}, 0 < s → ∀ x,
       |s⁻¹ * deriv smoothTransition x| ≤ L / s ∧
@@ -211,12 +218,13 @@ private theorem exists_forall_abs_inv_mul_deriv_smoothTransition_le :
       show ∀ y : ℝ, s⁻¹ * (y * s⁻¹) = y / s / s from fun y ↦ by field_simp]
     gcongr
 
-/-- **Time cutoffs.** For `α ≤ 2` there is a constant `C` such that on every slab `E × [a, b]` and
-for every `s > 0` there is a map `χ` of the time alone, in the order-two parabolic Hölder space,
-vanishing up to time `s`, equal to one from time `2 s` on, with values in `[0, 1]`, with
-`[χ]_{α,par} ≤ C s^(-α/2)`, and with time derivative vanishing before time `s`, bounded by
-`C / s` and with `[∂ₜχ]_{α,par} ≤ C s^(-(1 + α/2))`. These are the rescalings `t ↦ ψ (t / s - 1)`
-for a fixed smooth step `ψ`. -/
+/-- *Time cutoffs.* For $`\alpha \le 2` there is a constant $`C` such that on every slab
+$`E \times [a, b]` and for every $`s > 0` there is a map $`\chi` of the time alone, in the order-two
+parabolic Hölder space, vanishing up to time $`s`, equal to one from time $`2 s` on, with values in
+$`[0, 1]`, with $`[\chi]_{\alpha,\mathrm{par}} \le C s^{-\alpha/2}`, and with time derivative
+vanishing before time $`s`, bounded by $`C / s` and with
+$`[\partial_t \chi]_{\alpha,\mathrm{par}} \le C s^{-(1 + \alpha/2)}`. These are the rescalings
+$`t \mapsto \psi (t / s - 1)` for a fixed smooth step $`\psi`. -/
 theorem exists_timeCutoff (hα : α ≤ 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a b : ℝ} (hab : a < b) {s : ℝ}, 0 < s →
       ∃ χ : ParabolicC2HolderSpace α E ℝ hab,

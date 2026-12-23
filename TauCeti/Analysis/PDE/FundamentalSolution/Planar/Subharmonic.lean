@@ -14,45 +14,54 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.PosLog
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Integral.HaarToSphere.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic kernel is subharmonic
 
-In the plane `ℂ`, the logarithmic kernel `z ↦ log ‖z - a‖`, extended by `-∞` at its pole `a`, is
-the basic example of an upper semicontinuous subharmonic function with values in `[-∞, ∞)`: off the
-pole, `-(2π)⁻¹` times it is the planar Newtonian kernel translated to `a`,
-`z ↦ TauCeti.planarNewtonianKernel (z - a)`, the fundamental solution of `-Δ` with pole `a`. It is
-written here as `z ↦ ENNReal.log ‖z - a‖ₑ`, which is continuous into `EReal`, equal to
-`log ‖z - a‖` off the pole and to `⊥` at the pole.
+In the plane $`\mathbb{C}`, the logarithmic kernel $`z \mapsto \log \|z - a\|`, extended by
+$`-\infty` at its pole $`a`, is the basic example of an upper semicontinuous subharmonic function
+with values in $`[-\infty, \infty)`: off the pole, $`-(2\pi)^{-1}` times it is the planar Newtonian
+kernel
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic")}`TauCeti.planarNewtonianKernel`
+translated to $`a`, $`z \mapsto \operatorname{planarNewtonianKernel}(z - a)`, the fundamental
+solution of $`-\Delta` with pole $`a`. It is written here as
+{lean}`fun (z a : ℂ) ↦ ENNReal.log ‖z - a‖ₑ`, which is continuous into {name}`EReal`, equal to
+$`\log \|z - a\|` off the pole and to {lean}`(⊥ : EReal)` at the pole.
 
-Its integral over the circle of radius `r > 0` about `x`, against the surface measure
-`volume.toSphere` with which `TauCeti.ESubharmonicOn` is defined, is
-`2π log (max r ‖x - a‖)` (`TauCeti.erealIntegral_toSphere_log_enorm_sub`). The surface measure of
-the unit circle is arc length (`TauCeti.lintegral_toSphere_eq_lintegral_circleMap`), the pole is
-a null set of the circle, and the average of `log ‖· - a‖` over a circle is Jensen's formula
-`TauCeti.circleAverage_log_norm_sub_const_eq_log_max`. Since `log ‖x - a‖ ≤ log (max r ‖x - a‖)`,
-the kernel is subharmonic on every subset of `ℂ` (`TauCeti.eSubharmonicOn_log_enorm_sub`).
+Its integral over the circle of radius $`r > 0` about $`x`, against the surface measure
+{lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere` with which
+{name}`TauCeti.ESubharmonicOn` is defined, is $`2\pi \log (\max r \|x - a\|)`
+({forward}`TauCeti.erealIntegral_toSphere_log_enorm_sub`). The surface measure of the unit circle is
+arc length ({name}`TauCeti.lintegral_toSphere_eq_lintegral_circleMap`), the pole is a null set of
+the circle, and the average of $`\log \|\cdot - a\|` over a circle is Jensen's formula
+{name}`TauCeti.circleAverage_log_norm_sub_const_eq_log_max`. Since
+$`\log \|x - a\| \le \log (\max r \|x - a\|)`, the kernel is subharmonic on every subset of
+$`\mathbb{C}` ({forward}`TauCeti.eSubharmonicOn_log_enorm_sub`).
 
 The kernel shows what the general statements about subharmonic functions allow. Its circle means
-about the pole are `log r`: they are nondecreasing in the radius and tend to the value `-∞` at the
-pole (`TauCeti.tendsto_erealIntegral_toSphere_log_enorm_sub`). Its integral over every compact set
-is nevertheless finite, the Lebesgue integral of `log ‖z - a‖`, although the kernel takes the value
-`-∞`; this holds in every finite dimension (`TauCeti.erealIntegral_restrict_log_enorm_sub`, in
-`TauCeti.MeasureTheory.Integral.EReal.Log`).
+about the pole are $`\log r`: they are nondecreasing in the radius and tend to the value $`-\infty`
+at the pole ({forward}`TauCeti.tendsto_erealIntegral_toSphere_log_enorm_sub`). Its integral over
+every compact set is nevertheless finite, the Lebesgue integral of $`\log \|z - a\|`, although the
+kernel takes the value $`-\infty`; this holds in every finite dimension
+({name (scope := "TauCeti.MeasureTheory.Integral.EReal.Log")}`TauCeti.erealIntegral_restrict_log_enorm_sub`,
+in {module -checked}`TauCeti.MeasureTheory.Integral.EReal.Log`).
 
 ## Main declarations
 
-* `TauCeti.erealIntegral_toSphere_log_enorm_sub`: the integral of the kernel over the circle of
-  radius `r` about `x` is `2π log (max r ‖x - a‖)`.
-* `TauCeti.eSubharmonicOn_log_enorm_sub`: the kernel is subharmonic on every set.
-* `TauCeti.monotoneOn_erealIntegral_toSphere_log_enorm_sub`: its circle integrals about any centre
-  are nondecreasing in the radius.
-* `TauCeti.tendsto_erealIntegral_toSphere_log_enorm_sub`: they tend to `2π` times the value at the
-  centre as the radius tends to `0`, also when the centre is the pole.
+* {forward}`TauCeti.erealIntegral_toSphere_log_enorm_sub`: the integral of the kernel over the
+  circle of radius $`r` about $`x` is $`2\pi \log (\max r \|x - a\|)`.
+* {forward}`TauCeti.eSubharmonicOn_log_enorm_sub`: the kernel is subharmonic on every set.
+* {forward}`TauCeti.monotoneOn_erealIntegral_toSphere_log_enorm_sub`: its circle integrals about any
+  centre are nondecreasing in the radius.
+* {forward}`TauCeti.tendsto_erealIntegral_toSphere_log_enorm_sub`: they tend to $`2\pi` times the
+  value at the centre as the radius tends to $`0`, also when the centre is the pole.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4.
 -/
 
 public section
@@ -61,14 +70,15 @@ open MeasureTheory Metric Set Filter Topology Real
 
 namespace TauCeti
 
-/-- At the pole, the extended logarithm of the distance is `⊥`. -/
+/-- At the pole, the extended logarithm of the distance is {lean}`(⊥ : EReal)`. -/
 private theorem log_enorm_sub_self (a : ℂ) : ENNReal.log ‖a - a‖ₑ = ⊥ := by
   rw [sub_self, eNorm_zero, ENNReal.log_zero]
 
-/-- **The circle integrals of the logarithmic kernel.** The integral of `z ↦ log ‖z - a‖`, with
-the value `-∞` at `a`, over the circle of radius `r > 0` about `x`, against the surface measure
-`volume.toSphere`, is `2π log (max r ‖x - a‖)`. In particular its mean over a circle about the
-pole is `log r`. -/
+/-- *The circle integrals of the logarithmic kernel.* The integral of $`z \mapsto \log \|z - a\|`,
+with the value $`-\infty` at {lean}`a`, over the circle of radius $`r > 0` about {lean}`x`, against
+the surface measure {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℂ).toSphere`, is
+$`2\pi \log (\max r \|x - a\|)`. In particular its mean over a circle about the pole is
+{lean}`log r`. -/
 theorem erealIntegral_toSphere_log_enorm_sub (a x : ℂ) {r : ℝ} (hr : 0 < r) :
     erealIntegral (volume : Measure ℂ).toSphere
         (fun θ ↦ ENNReal.log ‖x + r • (θ : ℂ) - a‖ₑ) =
@@ -100,8 +110,9 @@ theorem erealIntegral_toSphere_log_enorm_sub (a x : ℂ) {r : ℝ} (hr : 0 < r) 
   rw [erealIntegral_coe hint, ← intervalIntegral.integral_of_le two_pi_pos.le, ← havg,
     circleAverage_def, smul_eq_mul, mul_inv_cancel_left₀ two_pi_pos.ne']
 
-/-- **The logarithmic kernel is subharmonic.** The function `z ↦ log ‖z - a‖`, with the value
-`-∞` at its pole `a`, is upper semicontinuous subharmonic on every subset of `ℂ`. -/
+/-- *The logarithmic kernel is subharmonic.* The function $`z \mapsto \log \|z - a\|`, with the
+value $`-\infty` at its pole {lean}`a`, is upper semicontinuous subharmonic on every subset of
+$`\mathbb{C}`. -/
 theorem eSubharmonicOn_log_enorm_sub (a : ℂ) (U : Set ℂ) :
     ESubharmonicOn (fun z ↦ ENNReal.log ‖z - a‖ₑ) U := by
   refine ⟨(ENNReal.continuous_log.comp (continuous_eNorm.comp
@@ -126,9 +137,9 @@ theorem monotoneOn_erealIntegral_toSphere_log_enorm_sub (a x : ℂ) :
   exact mul_le_mul_of_nonneg_left (Real.log_le_log (lt_max_of_lt_left hr)
     (max_le_max_right _ hrs)) two_pi_pos.le
 
-/-- **The circle means of the logarithmic kernel tend to its value.** As the radius tends to `0`,
-the integrals of the kernel over the circles about `x` tend to `2π` times its value at `x`. At the
-pole `x = a` the integrals are `2π log r`, and they tend to `-∞`. -/
+/-- *The circle means of the logarithmic kernel tend to its value.* As the radius tends to $`0`, the
+integrals of the kernel over the circles about {lean}`x` tend to $`2\pi` times its value at
+{lean}`x`. At the pole $`x = a` the integrals are $`2\pi \log r`, and they tend to $`-\infty`. -/
 theorem tendsto_erealIntegral_toSphere_log_enorm_sub (a x : ℂ) :
     Tendsto (fun r : ℝ ↦ erealIntegral (volume : Measure ℂ).toSphere
       (fun θ ↦ ENNReal.log ‖x + r • (θ : ℂ) - a‖ₑ)) (𝓝[>] 0)

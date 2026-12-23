@@ -18,64 +18,73 @@ import TauCeti.MeasureTheory.Function.Lp.WeakConvergence
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.RestrictIoo
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leray's existence theorem for the Navier–Stokes equations
 
-Let `E` be a real inner product space of dimension `d ∈ {2, 3}` with Lebesgue measure. For a
-viscosity `ν > 0`, an initial value `u₀ ∈ L²_σ(E)` and a force `f` square integrable in time with
-values in `L²(E; E)`, the Navier–Stokes equations
+Let $`E` be a real inner product space of dimension $`d \in \{2, 3\}` with Lebesgue measure. For a
+viscosity $`\nu > 0`, an initial value $`u_0 \in L^2_{\sigma}(E)` and a force $`f` square integrable
+in time with values in $`L^2(E; E)`, the Navier–Stokes equations
 
-`∂ₜu + (u·∇)u + ∇p = νΔu + f`, `div u = 0`, `u(a) = u₀`
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = \nu \Delta u + f`, $`\operatorname{div}(u) = 0`,
+$`u(a) = u_0`
 
-have a Leray–Hopf solution (`TauCeti.IsLerayHopfSolution`) on `(a, b)` for every `b > a`
-(`TauCeti.exists_isLerayHopfSolution`), and one on `(a, ∞)`, that is, a single function of time
-that is a Leray–Hopf solution on `(a, b)` for every `b`
-(`TauCeti.exists_forall_isLerayHopfSolution`). These solutions also satisfy the strong energy
-inequality (`TauCeti.SatisfiesStrongEnergyInequality`).
+have a Leray–Hopf solution ({name}`TauCeti.IsLerayHopfSolution`) on $`(a, b)` for every $`b > a`
+({forward}`TauCeti.exists_isLerayHopfSolution`), and one on $`(a, \infty)`, that is, a single
+function of time that is a Leray–Hopf solution on $`(a, b)` for every $`b`
+({forward}`TauCeti.exists_forall_isLerayHopfSolution`). These solutions also satisfy the strong
+energy inequality ({name}`TauCeti.SatisfiesStrongEnergyInequality`).
 
 ## The construction
 
-The solutions are limits of solutions `uₙ` of Leray's regularized equations
-(`TauCeti.IsLerayRegularizedSolution`), in which the transporting velocity is mollified by
-normalized bump functions `ρₙ` whose radii tend to zero. These exist for all time and satisfy the
-energy equality. A subsequence converges to a Leray–Hopf solution
-(`TauCeti.exists_subseq_isLerayHopfSolution`), in three steps.
+The solutions are limits of solutions $`u_n` of Leray's regularized equations
+({name}`TauCeti.IsLerayRegularizedSolution`), in which the transporting velocity is mollified by
+normalized bump functions $`\rho_n` whose radii tend to zero. These exist for all time and satisfy
+the energy equality. A subsequence converges to a Leray–Hopf solution
+({forward}`TauCeti.exists_subseq_isLerayHopfSolution`), in three steps.
 
-* **Compactness** (`TauCeti.exists_subseq_tendsto_eLpNorm_sub`). The energy bounds give a
-  subsequence converging weakly in `L²(a, b; H¹_σ(E))`. With the bound on the time derivatives in
-  `L^{4/d}(a, b; (H¹_σ)*)`, the Aubin–Lions theorem gives strong convergence in `L²(a, b; L²(B))`
-  on every ball `B`. The spatial tightness of the regularized solutions
-  (`TauCeti.eventually_forall_integral_compl_ball_le`) upgrades this to strong convergence in
-  `L²(a, b; L²(E; E))`, and a further subsequence converges in `L²(E; E)` at almost every time.
-* **The weak formulation** (`TauCeti.isNavierStokesWeakSolution_of_tendsto`). For a solenoidal
-  test field `φ`, `∫ ⟪uₙ(t), φ⟫` is `∫ ⟪u₀, φ⟫` plus the integral over `(a, t)` of its derivative.
-  The viscous term passes to the limit by weak convergence, and the convective term converges in
-  `L¹` in time (`TauCeti.SolenoidalW1p.tendsto_eLpNorm_lerayConvectiveL_add_integral_inner`). So
-  `∫ ⟪v(t), φ⟫` is, almost everywhere, `∫ ⟪u₀, φ⟫` plus a primitive of the derivative that the
-  weak formulation requires. This gives both the weak derivative and the initial value.
-* **Energy** (`TauCeti.satisfiesStrongEnergyInequality_of_tendsto`). The regularized solutions
-  satisfy the energy equality from every time. At almost every time the norms converge, the force
-  terms converge, and the dissipation is weakly lower semicontinuous. So the limit satisfies the
-  energy inequality from `a` and from almost every later time.
+* *Compactness* ({forward}`TauCeti.exists_subseq_tendsto_eLpNorm_sub`). The energy bounds give a
+  subsequence converging weakly in $`L^2(a, b; H^1_{\sigma}(E))`. With the bound on the time
+  derivatives in $`L^{4/d}(a, b; (H^1_{\sigma})^*)`, the Aubin–Lions theorem gives strong
+  convergence in $`L^2(a, b; L^2(B))` on every ball $`B`. The spatial tightness of the regularized
+  solutions ({name}`TauCeti.eventually_forall_integral_compl_ball_le`) upgrades this to strong
+  convergence in $`L^2(a, b; L^2(E; E))`, and a further subsequence converges in $`L^2(E; E)` at
+  almost every time.
+* *The weak formulation* ({forward}`TauCeti.isNavierStokesWeakSolution_of_tendsto`). For a
+  solenoidal test field $`\varphi`, $`\int \langle u_n(t), \varphi \rangle` is
+  $`\int \langle u_0, \varphi \rangle` plus the integral over $`(a, t)` of its derivative. The
+  viscous term passes to the limit by weak convergence, and the convective term converges in $`L^1`
+  in time ({name}`TauCeti.SolenoidalW1p.tendsto_eLpNorm_lerayConvectiveL_add_integral_inner`). So
+  $`\int \langle v(t), \varphi \rangle` is, almost everywhere, $`\int \langle u_0, \varphi \rangle`
+  plus a primitive of the derivative that the weak formulation requires. This gives both the weak
+  derivative and the initial value.
+* *Energy* ({forward}`TauCeti.satisfiesStrongEnergyInequality_of_tendsto`). The regularized
+  solutions satisfy the energy equality from every time. At almost every time the norms converge,
+  the force terms converge, and the dissipation is weakly lower semicontinuous. So the limit
+  satisfies the energy inequality from $`a` and from almost every later time.
 
-On `(a, ∞)`, a diagonal subsequence converges on every interval `(a, a + k + 1)`. The limits agree
-almost everywhere where the intervals overlap, and gluing them gives the solution. This uses that
-the solution predicates only see a function of time almost everywhere
-(`TauCeti.IsLerayHopfSolution.congr_ae`, `TauCeti.SatisfiesStrongEnergyInequality.congr_ae`).
+On $`(a, \infty)`, a diagonal subsequence converges on every interval $`(a, a + k + 1)`. The limits
+agree almost everywhere where the intervals overlap, and gluing them gives the solution. This uses
+that the solution predicates only see a function of time almost everywhere
+({name}`TauCeti.IsLerayHopfSolution.congr_ae`,
+{name}`TauCeti.SatisfiesStrongEnergyInequality.congr_ae`).
 
-The dimension is `d ∈ {2, 3}` because the Aubin–Lions step uses the exponent `4 / d > 1`.
+The dimension is $`d \in \{2, 3\}` because the Aubin–Lions step uses the exponent $`4 / d > 1`.
 
 ## Checks
 
-* `TauCeti.IsLerayHopfSolution.ae_eq_zero`: with zero force and zero initial value, a Leray–Hopf
-  solution vanishes.
-* `TauCeti.ae_eq_of_tendsto_of_isLinearStokesSolution`: without the nonlinearity, the regularized
-  equations are the linear Stokes system, so the construction returns the Stokes solution.
+* {forward}`TauCeti.IsLerayHopfSolution.ae_eq_zero`: with zero force and zero initial value, a
+  Leray–Hopf solution vanishes.
+* {forward}`TauCeti.ae_eq_of_tendsto_of_isLinearStokesSolution`: without the nonlinearity, the
+  regularized equations are the linear Stokes system, so the construction returns the Stokes
+  solution.
 
 ## References
 
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. **63**
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. *63*
   (1934), 193–248.
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
@@ -104,10 +113,11 @@ variable {μ : Measure E} [μ.IsAddHaarMeasure] {ν a b : ℝ} {f : ℝ → Lp E
   {u₀ : (solenoidalLp E 2 μ).toSubmodule} {ρ : ℕ → Lp ℝ 2 μ} {u : ℕ → ℝ → SolenoidalW1p E 2 μ}
   {w : ℕ → ℝ → (solenoidalLp E 2 μ).toSubmodule} {v : ℝ → SolenoidalW1p E 2 μ}
 
-/-- **The energy inequality passes to weak limits.** Let `uₙ` be weak solutions of Leray's
-regularized equations with continuous representatives `wₙ`, converging weakly in
-`L²(a, b; H¹_σ(E))` to `v`. If `‖wₙ s‖² → X` and `‖wₙ t‖² → Y` for some `a ≤ s ≤ t ≤ b`, then
-`Y + 2ν ∫ₛᵗ ‖∇v‖² ≤ X + 2 ∫ₛᵗ ⟪f, v⟫`. -/
+/-- *The energy inequality passes to weak limits.* Let $`u_n` be weak solutions of Leray's
+regularized equations with continuous representatives $`w_n`, converging weakly in
+$`L^2(a, b; H^1_{\sigma}(E))` to {lean}`v`. If $`\|w_n(s)\|^2 \to X` and $`\|w_n(t)\|^2 \to Y` for
+some $`a \le s \le t \le b`, then
+$`Y + 2\nu \int_s^t \|\nabla v\|^2 \le X + 2 \int_s^t \langle f, v \rangle`. -/
 private theorem energy_le_of_tendsto (hν : 0 ≤ ν) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hu : ∀ n, IsLerayRegularizedSolution ν (ρ n) f a b (u n))
     (hw : ∀ n, ContinuousOn (w n) (Icc a b))
@@ -147,11 +157,11 @@ private theorem energy_le_of_tendsto (hν : 0 ≤ ν) (hf : MemLp f 2 (volume.re
     (by positivity : 0 ≤ 2 * ν)
   linarith
 
-/-- **The strong energy inequality of a limit of regularized solutions.** Let `ν ≥ 0` and
-`f ∈ L²(a, b; L²)`, and let `uₙ` be weak solutions of Leray's regularized equations, with any
-kernels, whose continuous representatives `wₙ` start at `wₙ a = u₀`. If `uₙ → v` weakly in
-`L²(a, b; H¹_σ(E))` and in `L²(E; E)` at almost every time, then `v` satisfies the strong energy
-inequality. -/
+/-- *The strong energy inequality of a limit of regularized solutions.* Let $`\nu \ge 0` and
+$`f \in L^2(a, b; L^2)`, and let $`u_n` be weak solutions of Leray's regularized equations, with any
+kernels, whose continuous representatives $`w_n` start at $`w_n a = u_0`. If $`u_n \to v` weakly in
+$`L^2(a, b; H^1_{\sigma}(E))` and in $`L^2(E; E)` at almost every time, then {lean}`v` satisfies the
+strong energy inequality. -/
 theorem satisfiesStrongEnergyInequality_of_tendsto (hν : 0 ≤ ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hu : ∀ n, IsLerayRegularizedSolution ν (ρ n) f a b (u n))
@@ -190,7 +200,7 @@ variable {μ : Measure E} [μ.IsAddHaarMeasure] {ν a b : ℝ} {f : ℝ → Lp E
   {w : ℕ → ℝ → (solenoidalLp E 2 μ).toSubmodule} {v : ℝ → SolenoidalW1p E 2 μ}
 
 /-- An almost everywhere limit in time of regularized solutions is essentially bounded by
-`‖u₀‖ + ∫ₐᵇ ‖f‖`. -/
+$`\|u_0\| + \int_a^b \|f\|`. -/
 private theorem ae_norm_le_of_tendsto (hν : 0 ≤ ν) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hu : ∀ n, IsLerayRegularizedSolution ν (ρ n) f a b (u n))
     (hw : ∀ n, ContinuousOn (w n) (Icc a b))
@@ -205,7 +215,7 @@ private theorem ae_norm_le_of_tendsto (hν : 0 ≤ ν) (hf : MemLp f 2 (volume.r
   exact le_of_tendsto' hn fun n ↦ hw₀ n ▸
     (hu n).norm_le_add_integral_Icc hν hf (hw n) (hae n) (Ioo_subset_Icc_self htI)
 
-/-- The right side of the weak formulation of a regularized solution, tested with `z`, is
+/-- The right side of the weak formulation of a regularized solution, tested with {lean}`z`, is
 integrable in time. -/
 private theorem integrable_inner_deriv (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     {ρ' : Lp ℝ 2 μ} {u' : ℝ → SolenoidalW1p E 2 μ} {w' : ℝ → (solenoidalLp E 2 μ).toSubmodule}
@@ -221,9 +231,9 @@ private theorem integrable_inner_deriv (hf : MemLp f 2 (volume.restrict (Ioo a b
     smul_eq_mul, gelfandDual_toLpL_solenoidalProjection_apply]
   ring
 
-/-- **The integrated weak formulation of a regularized solution.** Along the continuous
-representative `w'`, `⟪w' t, z⟫ - ⟪w' a, z⟫` is the integral over `(a, t)` of the right side of
-the weak formulation tested with `z`. -/
+/-- *The integrated weak formulation of a regularized solution.* Along the continuous representative
+{lean}`w'`, $`\langle w'(t), z \rangle - \langle w'(a), z \rangle` is the integral over $`(a, t)` of
+the right side of the weak formulation tested with {lean}`z`. -/
 private theorem intervalIntegral_inner_deriv_eq (hab : a ≤ b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {ρ' : Lp ℝ 2 μ} {u' : ℝ → SolenoidalW1p E 2 μ}
     {w' : ℝ → (solenoidalLp E 2 μ).toSubmodule} (h : IsLerayRegularizedSolution ν ρ' f a b u')
@@ -240,9 +250,10 @@ private theorem intervalIntegral_inner_deriv_eq (hab : a ≤ b)
   filter_upwards [hae] with r hr
   rw [hr, Function.comp_apply]
 
-/-- **The convective terms converge in `L¹` in time.** If `uₙ → v` in `L²(a, b; L²(E; E))`, the
-convective terms of the regularized equations, tested with the element `z` of `H¹_σ(E)` given by
-a test field `φ`, converge in `L¹(a, b)` to `-∫ ⟪v, (v·∇)φ⟫`. -/
+/-- *The convective terms converge in $`L^1` in time.* If $`u_n \to v` in $`L^2(a, b; L^2(E; E))`,
+the convective terms of the regularized equations, tested with the element {lean}`z` of
+$`H^1_{\sigma}(E)` given by a test field {lean}`φ`, converge in $`L^1(a, b)` to
+$`-\int \langle v, (v \cdot \nabla) \varphi \rangle`. -/
 private theorem tendsto_eLpNorm_lerayConvectiveL_add {phi : ℕ → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun n ↦ (phi n).rOut) atTop (𝓝 0))
     (hρ : ∀ n, (ρ n : E → ℝ) =ᵐ[μ] (phi n).normed μ)
@@ -269,9 +280,9 @@ private theorem tendsto_eLpNorm_lerayConvectiveL_add {phi : ℕ → ContDiffBump
         B).continuous.comp_aestronglyMeasurable ((hιu n).sub hιv.aestronglyMeasurable)) fun _ ↦
           norm_Lp_toLp_restrict_le _ _) hz
 
-/-- **The integrated weak formulation passes to the limit**, at every time `t ∈ [a, b]` and for
-every `z ∈ H¹_σ(E)`: the viscous term by weak convergence in `L²(a, b; H¹_σ(E))`, and the
-convective term given its limit `-C` in `L¹(a, b)`. -/
+/-- *The integrated weak formulation passes to the limit*, at every time $`t \in [a, b]` and for
+every $`z \in H^1_{\sigma}(E)`: the viscous term by weak convergence in
+$`L^2(a, b; H^1_{\sigma}(E))`, and the convective term given its limit $`-C` in $`L^1(a, b)`. -/
 private theorem tendsto_intervalIntegral_inner_deriv
     (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hu : ∀ n, IsLerayRegularizedSolution ν (ρ n) f a b (u n))
@@ -327,9 +338,10 @@ private theorem tendsto_intervalIntegral_inner_deriv
     intervalIntegral.integral_sub (hii hA) ((hii (hB n)).const_mul ν),
     intervalIntegral.integral_const_mul]
 
-/-- **The limit satisfies the integrated weak formulation.** If, at every `t ∈ [a, b]`, the
-integrals over `(a, t)` of the right sides of the weak formulations of the regularized solutions,
-tested with `z`, tend to `∫ₐᵗ H`, then `⟪v t, z⟫ = ⟪u₀, z⟫ + ∫ₐᵗ H` at almost every `t`. -/
+/-- *The limit satisfies the integrated weak formulation.* If, at every $`t \in [a, b]`, the
+integrals over $`(a, t)` of the right sides of the weak formulations of the regularized solutions,
+tested with {lean}`z`, tend to $`\int_a^t H`, then
+$`\langle v(t), z \rangle = \langle u_0, z \rangle + \int_a^t H` at almost every $`t`. -/
 private theorem ae_inner_eq_add_intervalIntegral (hab : a < b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (hu : ∀ n, IsLerayRegularizedSolution ν (ρ n) f a b (u n))
@@ -353,13 +365,14 @@ private theorem ae_inner_eq_add_intervalIntegral (hab : a < b)
     ht' n, hw₀ n]
   ring
 
-/-- **The weak formulation passes to the limit**, for one test field. Let `a < b` and
-`f ∈ L²(a, b; L²)`, and let `uₙ` be weak solutions of Leray's regularized equations with kernels
-represented by normalized bumps whose radii tend to zero, and with continuous representatives
-`wₙ` starting at `wₙ a = u₀`. If `uₙ → v` weakly in `L²(a, b; H¹_σ(E))`, strongly in
-`L²(a, b; L²(E; E))` and in `L²(E; E)` at almost every time, and `v` is essentially bounded in
-`L²(E; E)`, then for every solenoidal test field `φ`, `∫ ⟪v, φ⟫` has the weak derivative of the
-Navier–Stokes equations on `(a, b)` and tends to `∫ ⟪u₀, φ⟫` at `a`. -/
+/-- *The weak formulation passes to the limit*, for one test field. Let $`a < b` and
+$`f \in L^2(a, b; L^2)`, and let $`u_n` be weak solutions of Leray's regularized equations with
+kernels represented by normalized bumps whose radii tend to zero, and with continuous
+representatives $`w_n` starting at $`w_n a = u_0`. If $`u_n \to v` weakly in
+$`L^2(a, b; H^1_{\sigma}(E))`, strongly in $`L^2(a, b; L^2(E; E))` and in $`L^2(E; E)` at almost
+every time, and {lean}`v` is essentially bounded in $`L^2(E; E)`, then for every solenoidal test
+field {lean}`φ`, $`\int \langle v, \varphi \rangle` has the weak derivative of the Navier–Stokes
+equations on $`(a, b)` and tends to $`\int \langle u_0, \varphi \rangle` at {lean}`a`. -/
 private theorem hasWeakLineDerivOn_and_tendsto_of_tendsto (hab : a < b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {phi : ℕ → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun n ↦ (phi n).rOut) atTop (𝓝 0))
@@ -419,12 +432,13 @@ private theorem hasWeakLineDerivOn_and_tendsto_of_tendsto (hab : a < b)
   simp only [hinner] at hFeq
   exact hasWeakLineDerivOn_and_tendsto_of_ae_eq hab hGi hFeq
 
-/-- **The limit of regularized solutions is a weak solution.** Let `ν ≥ 0`, `a < b` and
-`f ∈ L²(a, b; L²)`, and let `uₙ` be weak solutions of Leray's regularized equations
-(`TauCeti.IsLerayRegularizedSolution`) with kernels `ρₙ` represented by normalized bumps whose
-radii tend to zero, and with continuous representatives `wₙ` starting at `wₙ a = u₀`. If `uₙ → v`
-weakly in `L²(a, b; H¹_σ(E))`, strongly in `L²(a, b; L²(E; E))` and in `L²(E; E)` at almost every
-time, then `v` is a weak solution of the Navier–Stokes equations with initial value `u₀`. -/
+/-- *The limit of regularized solutions is a weak solution.* Let $`\nu \ge 0`, $`a < b` and
+$`f \in L^2(a, b; L^2)`, and let $`u_n` be weak solutions of Leray's regularized equations
+({name}`TauCeti.IsLerayRegularizedSolution`) with kernels $`\rho_n` represented by normalized bumps
+whose radii tend to zero, and with continuous representatives $`w_n` starting at $`w_n a = u_0`. If
+$`u_n \to v` weakly in $`L^2(a, b; H^1_{\sigma}(E))`, strongly in $`L^2(a, b; L^2(E; E))` and in
+$`L^2(E; E)` at almost every time, then {lean}`v` is a weak solution of the Navier–Stokes equations
+with initial value {lean}`u₀`. -/
 theorem isNavierStokesWeakSolution_of_tendsto (hν : 0 ≤ ν) (hab : a < b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {phi : ℕ → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun n ↦ (phi n).rOut) atTop (𝓝 0))
@@ -458,9 +472,9 @@ section Compactness
 variable {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
   {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule}
 
-/-- **The time derivatives are bounded uniformly in the kernel.** In dimension `d ∈ {2, 3}`, the
-time derivatives of regularized solutions with kernels of `L¹` norm at most `1` and a common
-initial value are bounded in `L^{4/d}(a, b; (H¹_σ)*)`, uniformly in the kernel. -/
+/-- *The time derivatives are bounded uniformly in the kernel.* In dimension $`d \in \{2, 3\}`, the
+time derivatives of regularized solutions with kernels of $`L^1` norm at most $`1` and a common
+initial value are bounded in $`L^{4/d}(a, b; (H^1_{\sigma})^*)`, uniformly in the kernel. -/
 private theorem exists_eLpNorm_deriv_le (hd : finrank ℝ E ∈ Icc 2 3) (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {ρ : ℕ → Lp ℝ 2 (volume : Measure E)}
     (hρ : ∀ n, MemLp (ρ n) 1 volume) (hρ1 : ∀ n, eLpNorm (ρ n) 1 volume ≤ 1)
@@ -505,10 +519,10 @@ private theorem exists_eLpNorm_deriv_le (hd : finrank ℝ E ∈ Icc 2 3) (hν : 
   gcongr
   exact hρ1 n
 
-/-- **Global strong convergence.** In dimension `d ∈ {2, 3, 4}`, if regularized solutions with
-kernels of `L¹` norm at most `1` and a common initial value converge to `v` in
-`L²(a, b; L²(B(0, R); E))` for every radius `R`, then, by their spatial tightness, they converge
-to `v` in `L²(a, b; L²(E; E))`. -/
+/-- *Global strong convergence.* In dimension $`d \in \{2, 3, 4\}`, if regularized solutions with
+kernels of $`L^1` norm at most $`1` and a common initial value converge to {lean}`v` in
+$`L^2(a, b; L^2(B(0, R); E))` for every radius $`R`, then, by their spatial tightness, they converge
+to {lean}`v` in $`L^2(a, b; L^2(E; E))`. -/
 private theorem tendsto_eLpNorm_sub_of_forall_tendsto_ball (hd : finrank ℝ E ∈ Icc 2 4)
     (hν : 0 < ν) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     {ρ : ℕ → Lp ℝ 2 (volume : Measure E)} (hρ : ∀ n, MemLp (ρ n) 1 volume)
@@ -540,15 +554,16 @@ private theorem tendsto_eLpNorm_sub_of_forall_tendsto_ball (hd : finrank ℝ E �
       rw [ht]
       exact hR _ (hρ n) (hρ1 n) _ _ (hu n) (hw n) (hae n) (hw₀ n) t (Ioo_subset_Icc_self htI)
 
-/-- **Compactness of Leray's regularized solutions.** In dimension `d ∈ {2, 3}`, let `ν > 0` and
-`f ∈ L²(a, b; L²)`, and let `uₙ` be weak solutions of Leray's regularized equations
-(`TauCeti.IsLerayRegularizedSolution`) with kernels `ρₙ ∈ L¹ ∩ L²` of `‖ρₙ‖₁ ≤ 1`, whose
-continuous representatives `wₙ` start at `wₙ a = u₀`. Then a subsequence converges to some
-`v ∈ L²(a, b; H¹_σ(E))` weakly in `L²(a, b; H¹_σ(E))`, strongly in `L²(a, b; L²(E; E))`, and
-in `L²(E; E)` at almost every time.
+/-- *Compactness of Leray's regularized solutions.* In dimension $`d \in \{2, 3\}`, let $`\nu > 0`
+and $`f \in L^2(a, b; L^2)`, and let $`u_n` be weak solutions of Leray's regularized equations
+({name}`TauCeti.IsLerayRegularizedSolution`) with kernels $`\rho_n \in L^1 \cap L^2` of
+$`\|\rho_n\|_1 \le 1`, whose continuous representatives $`w_n` start at $`w_n a = u_0`. Then a
+subsequence converges to some $`v \in L^2(a, b; H^1_{\sigma}(E))` weakly in
+$`L^2(a, b; H^1_{\sigma}(E))`, strongly in $`L^2(a, b; L^2(E; E))`, and in $`L^2(E; E)` at almost
+every time.
 
 The strong convergence is local in space by the Aubin–Lions theorem, and global by the spatial
-tightness `TauCeti.eventually_forall_integral_compl_ball_le`. -/
+tightness {name}`TauCeti.eventually_forall_integral_compl_ball_le`. -/
 theorem exists_subseq_tendsto_eLpNorm_sub (hd : finrank ℝ E ∈ Icc 2 3) (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {ρ : ℕ → Lp ℝ 2 (volume : Measure E)}
     (hρ : ∀ n, MemLp (ρ n) 1 volume) (hρ1 : ∀ n, eLpNorm (ρ n) 1 volume ≤ 1)
@@ -625,15 +640,16 @@ section Existence
 
 variable {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
 
-/-- **Leray's construction converges to a Leray–Hopf solution.** In dimension `d ∈ {2, 3}`, let
-`ν > 0`, `a < b` and `f ∈ L²(a, b; L²)`, and let `uₙ` be weak solutions of Leray's regularized
-equations (`TauCeti.IsLerayRegularizedSolution`) whose kernels `ρₙ` are normalized bump functions
-with radii tending to zero, with continuous representatives `wₙ` starting at `wₙ a = u₀`. Then a
-subsequence `u_{φ n}` converges to a Leray–Hopf solution `v` with initial value `u₀` that
-satisfies the strong energy inequality:
-* weakly in `L²(a, b; H¹_σ(E))`;
-* strongly in `L²(a, b; L²(E; E))`, and in `L²(E; E)` at almost every time;
-* weak-star in `L^∞(a, b; L²(E; E))`, that is, against every `g ∈ L¹(a, b; L²(E; E))`. -/
+/-- *Leray's construction converges to a Leray–Hopf solution.* In dimension $`d \in \{2, 3\}`, let
+$`\nu > 0`, $`a < b` and $`f \in L^2(a, b; L^2)`, and let $`u_n` be weak solutions of Leray's
+regularized equations ({name}`TauCeti.IsLerayRegularizedSolution`) whose kernels $`\rho_n` are
+normalized bump functions with radii tending to zero, with continuous representatives $`w_n`
+starting at $`w_n a = u_0`. Then a subsequence $`u_{\varphi n}` converges to a Leray–Hopf solution
+$`v` with initial value {lean}`u₀` that satisfies the strong energy inequality:
+* weakly in $`L^2(a, b; H^1_{\sigma}(E))`;
+* strongly in $`L^2(a, b; L^2(E; E))`, and in $`L^2(E; E)` at almost every time;
+* weak-star in $`L^\infty(a, b; L^2(E; E))`, that is, against every $`g \in L^1(a, b; L^2(E; E))`.
+-/
 theorem exists_subseq_isLerayHopfSolution (hd : finrank ℝ E ∈ Icc 2 3) (hν : 0 < ν)
     (hab : a < b) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule} {phi : ℕ → ContDiffBump (0 : E)}
@@ -690,11 +706,11 @@ theorem exists_subseq_isLerayHopfSolution (hd : finrank ℝ E ∈ Icc 2 3) (hν 
   · filter_upwards [hconv] with t ht
     exact ht.inner tendsto_const_nhds
 
-/-- **Leray's existence theorem** on a bounded time interval. In dimension `d ∈ {2, 3}`, for
-`ν > 0`, `a < b`, `f ∈ L²(a, b; L²(E; E))` and `u₀ ∈ L²_σ(E)`, there is a Leray–Hopf solution of
-the Navier–Stokes equations on `(a, b)` with initial value `u₀` that satisfies the strong energy
-inequality. It is the limit of a subsequence of solutions of Leray's regularized equations
-(`TauCeti.exists_subseq_isLerayHopfSolution`). -/
+/-- *Leray's existence theorem* on a bounded time interval. In dimension $`d \in \{2, 3\}`, for
+$`\nu > 0`, $`a < b`, $`f \in L^2(a, b; L^2(E; E))` and $`u_0 \in L^2_{\sigma}(E)`, there is a
+Leray–Hopf solution of the Navier–Stokes equations on $`(a, b)` with initial value {lean}`u₀` that
+satisfies the strong energy inequality. It is the limit of a subsequence of solutions of Leray's
+regularized equations ({name}`TauCeti.exists_subseq_isLerayHopfSolution`). -/
 theorem exists_isLerayHopfSolution (hd : finrank ℝ E ∈ Icc 2 3) (hν : 0 < ν) (hab : a < b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule) :
@@ -707,11 +723,12 @@ theorem exists_isLerayHopfSolution (hd : finrank ℝ E ∈ Icc 2 3) (hν : 0 < �
     exists_subseq_isLerayHopfSolution hd hν hab hf hphi hρ hu hw hae hw₀
   exact ⟨v, hv, hS⟩
 
-/-- **Leray's existence theorem** on `(a, ∞)`. In dimension `d ∈ {2, 3}`, for `ν > 0`, a force `f`
-square integrable on every bounded interval and `u₀ ∈ L²_σ(E)`, there is a function of time that
-is a Leray–Hopf solution of the Navier–Stokes equations on `(a, b)` with initial value `u₀`, and
-satisfies the strong energy inequality there, for every `b`. It is the limit of a diagonal
-subsequence of solutions of Leray's regularized equations on `(a, ∞)`. -/
+/-- *Leray's existence theorem* on $`(a, \infty)`. In dimension $`d \in \{2, 3\}`, for $`\nu > 0`, a
+force {lean}`f` square integrable on every bounded interval and $`u_0 \in L^2_{\sigma}(E)`, there is
+a function of time that is a Leray–Hopf solution of the Navier–Stokes equations on $`(a, b)` with
+initial value {lean}`u₀`, and satisfies the strong energy inequality there, for every $`b`. It is
+the limit of a diagonal subsequence of solutions of Leray's regularized equations on $`(a, \infty)`.
+-/
 theorem exists_forall_isLerayHopfSolution (hd : finrank ℝ E ∈ Icc 2 3) (hν : 0 < ν)
     (hf : ∀ b, MemLp f 2 (volume.restrict (Ioo a b)))
     (u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule) :
@@ -774,7 +791,7 @@ section Checks
 variable {μ : Measure E} [μ.IsAddHaarMeasure] {ν a b : ℝ} {f : ℝ → Lp E 2 μ}
   {u₀ : (solenoidalLp E 2 μ).toSubmodule}
 
-/-- **Check: zero data give the zero solution.** For `ν ≥ 0`, a Leray–Hopf solution with zero
+/-- *Check: zero data give the zero solution.* For $`\nu \ge 0`, a Leray–Hopf solution with zero
 force and zero initial value vanishes at almost every time, by the energy inequality. -/
 theorem IsLerayHopfSolution.ae_eq_zero {u : ℝ → SolenoidalW1p E 2 μ}
     (h : IsLerayHopfSolution ν (0 : ℝ → Lp E 2 μ) 0 a b u) (hν : 0 ≤ ν) :
@@ -789,12 +806,12 @@ theorem IsLerayHopfSolution.ae_eq_zero {u : ℝ → SolenoidalW1p E 2 μ}
   exact toLpL_injective ((norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h0)).trans
     (map_zero _).symm)
 
-/-- **Check: without the nonlinearity, the construction returns the Stokes solution.** Dropping the
+/-- *Check: without the nonlinearity, the construction returns the Stokes solution.* Dropping the
 convective term, Leray's regularized equations become the linear Stokes system
-(`TauCeti.isLerayRegularizedSolution_zero_iff`). So for `ν > 0` the approximations `uₙ`, weak
-solutions with continuous representatives starting at `u₀`, all agree almost everywhere with the
-Stokes solution `u` with initial value `u₀`, and so does every limit `v` of them in `L²(E; E)` at
-almost every time. -/
+({name}`TauCeti.isLerayRegularizedSolution_zero_iff`). So for $`\nu > 0` the approximations $`u_n`,
+weak solutions with continuous representatives starting at {lean}`u₀`, all agree almost everywhere
+with the Stokes solution {lean}`u` with initial value {lean}`u₀`, and so does every limit {lean}`v`
+of them in $`L^2(E; E)` at almost every time. -/
 theorem ae_eq_of_tendsto_of_isLinearStokesSolution (hν : 0 < ν)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {u : ℝ → SolenoidalW1p E 2 μ}
     {w : ℝ → (solenoidalLp E 2 μ).toSubmodule} (hu : IsLinearStokesSolution ν f 0 a b u)

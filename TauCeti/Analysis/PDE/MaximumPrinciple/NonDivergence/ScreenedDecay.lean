@@ -9,74 +9,80 @@ public import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.InteriorDecay
 import TauCeti.Analysis.Matrix.QuadraticBounds
 import TauCeti.Analysis.PDE.MaximumPrinciple.HopfLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of subsolutions of screened operators in non-divergence form
 
-Let `B = ball x R` be a ball in `ℝⁿ = EuclideanSpace ℝ ι` and consider the second-order operator
-in non-divergence form
+Let $`B = \operatorname{ball}(x, R)` be a ball in $`\mathbb{R}^n`, that is {name}`EuclideanSpace`
+over $`\mathbb{R}` indexed by $`\iota` and consider the second-order operator in non-divergence form
 
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu`,
+$`L u = \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u`,
 
-with a coefficient matrix that is degenerate elliptic and bounded above on `B`,
-`0 ≤ ξᵀ a(y) ξ ≤ Λ ‖ξ‖²`, and a drift bounded by `β`. Suppose that `u` is a subsolution of the
-screened operator `-L + V` with a constant forcing `K ≥ 0`,
+with a coefficient matrix that is degenerate elliptic and bounded above on $`B`,
+$`0 \le \xi^T a(y) \xi \le \Lambda \|\xi\|^2`, and a drift bounded by $`\beta`. Suppose that $`u` is
+a subsolution of the screened operator $`-L + V` with a constant forcing $`K \ge 0`,
 
-`V u - K ≤ L u`  on `B`,  with `V ≥ c² > 0`,
+$`V u - K \le L u`  on $`B`,  with $`V \ge c^2 > 0`,
 
-and that `u ≤ M` on the boundary sphere, with `M ≥ 0`. Then `u` is exponentially small at the
-centre, up to the forcing level `K / c²`:
+and that $`u \le M` on the boundary sphere, with $`M \ge 0`. Then $`u` is exponentially small at the
+centre, up to the forcing level $`K / c^2`:
 
-`u x ≤ K / c² + M exp (-c² R² / (4 c R √Λ + 2 (n Λ + β R)))`
+$`u x \le K / c^2 + M \exp (-c^2 R^2 / (4 c R \sqrt{\Lambda} + 2 (n \Lambda + \beta R)))`
 
-(`TauCeti.PDE.le_div_sq_add_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`), and, for `u`
-bounded by `M` on the open ball,
+({forward}`TauCeti.PDE.le_div_sq_add_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`), and,
+for $`u` bounded by $`M` on the open ball,
 
-`u x ≤ K / c² + exp (n / 8) M exp (-c² R / (4 c √Λ + 2 β))`
+$`u x \le K / c^2 + \exp (n / 8) M \exp (-c^2 R / (4 c \sqrt{\Lambda} + 2 \beta))`
 
-(`TauCeti.PDE.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`).
-For the Laplacian, `a = 1` and `b = 0`, the rate is `c R / 4`, as in
-`TauCeti.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_laplacian`. In general the rate is
-`c R / (4 √Λ)` up to the drift, which only matters once it is comparable with `c`: when `c` is
-large, as for the screening constants `c² ∼ r` of the Seiberg–Witten equations at large parameter
-`r`, a fixed bound on the drift costs a factor `1 + O(β / (c √Λ))` in the rate. No lower
-ellipticity bound and no regularity of the coefficients is needed, and the constants depend only
-on `n`, `Λ` and `β`.
+({forward}`TauCeti.PDE.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`).
+For the Laplacian, $`a = 1` and $`b = 0`, the rate is $`c R / 4`, as in
+{name}`TauCeti.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_laplacian`. In general the rate is
+$`c R / (4 \sqrt{\Lambda})` up to the drift, which only matters once it is comparable with $`c`:
+when $`c` is large, as for the screening constants $`c^2 \sim r` of the Seiberg–Witten equations at
+large parameter $`r`, a fixed bound on the drift costs a factor $`1 + O(\beta / (c \sqrt{\Lambda}))`
+in the rate. No lower ellipticity bound and no regularity of the coefficients is needed, and the
+constants depend only on $`n`, $`\Lambda` and $`\beta`.
 
 The estimates apply to the Laplace–Beltrami operator of a Riemannian metric written in a chart,
-`Δ_g u = gⁱʲ ∂ᵢ∂ⱼu - gⁱʲ Γᵏᵢⱼ ∂ₖu`, which is in non-divergence form with `a = g⁻¹` and a drift
-`gⁱʲ Γᵏᵢⱼ` bounded in terms of `‖g‖`, `‖g⁻¹‖` and `‖∂g‖`, so the constants depend on the metric
-only through those bounds. This is the comparison step behind the decay estimates
-`C / r + C exp (-c √r d)`, with `d` the distance to the zero set of a spinor component, in
-Taubes's analysis of the Seiberg–Witten equations on a symplectic four-manifold at large
-parameter `r`, once the screened inequality is read in a chart of a curved metric rather than in
-a flat one.
+$`\Delta_g u = g^{ij} \partial_i \partial_j u - g^{ij} \Gamma^k_{ij} \partial_k u`, which is in
+non-divergence form with $`a = g^{-1}` and a drift $`g^{ij} \Gamma^k_{ij}` bounded in terms of
+$`\|g\|`, $`\|g^{-1}\|` and $`\|\partial g\|`, so the constants depend on the metric only through
+those bounds. This is the comparison step behind the decay estimates
+$`C / r + C \exp(-c \sqrt{r} d)`, with $`d` the distance to the zero set of a spinor component, in
+Taubes's analysis of the Seiberg–Witten equations on a symplectic four-manifold at large parameter
+$`r`, once the screened inequality is read in a chart of a curved metric rather than in a flat one.
 
-The proof compares `u - K / c²` with the Gaussian barrier
+The proof compares $`u - K / c^2` with the Gaussian barrier
 
-`g y = M exp (μ (‖y - x‖² - R²))`,  `μ = c² / (4 c R √Λ + 2 (n Λ + β R))`,
+$`g(y) = M \exp(\mu (\|y - x\|^2 - R^2))`,
+$`\mu = c^2 / (4 c R \sqrt{\Lambda} + 2 (n \Lambda + \beta R))`,
 
-which equals `M` on the sphere. Since
-`L g = (4 μ² (y - x)ᵀ a (y - x) + 2 μ tr a + 2 μ ⟪y - x, b⟫) g`
-(`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq`), the bounds on `a` and
-`b` and the choice of `μ` give `L g ≤ c² g` on the ball, so `K / c² + g` is a supersolution of
-`-L + V`. The comparison runs through the weak maximum principle for `-L + V` with `V > 0`
-(`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_pos`), which needs no
-ellipticity beyond `0 ≤ ξᵀ a ξ`.
+which equals $`M` on the sphere. Since
+$`L g = (4 \mu^2 (y - x)^T a (y - x) + 2 \mu \operatorname{tr} a + 2 \mu \langle y - x, b \rangle) g`
+({name}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_exp_neg_mul_norm_sub_sq`), the bounds on $`a`
+and $`b` and the choice of $`\mu` give $`L g \le c^2 g` on the ball, so $`K / c^2 + g` is a
+supersolution of $`-L + V`. The comparison runs through the weak maximum principle for $`-L + V`
+with $`V > 0`
+({name}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_pos`), which needs
+no ellipticity beyond $`0 \le \xi^T a \xi`.
 
 ## Main declarations
 
-* `TauCeti.PDE.le_div_sq_add_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`: the
-  estimate with the barrier exponent, for `u` continuous on the closed ball with `u ≤ M` on the
+* {forward}`TauCeti.PDE.le_div_sq_add_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`: the
+  estimate with the barrier exponent, for $`u` continuous on the closed ball with $`u \le M` on the
   sphere.
-* `TauCeti.PDE.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`: the
-  estimate with the rate `c² R / (4 c √Λ + 2 β)`, for `u` bounded by `M` on the open ball.
+* {forward}`TauCeti.PDE.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`:
+  the estimate with the rate $`c^2 R / (4 c \sqrt{\Lambda} + 2 \beta)`, for $`u` bounded by $`M` on
+  the open ball.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, Chapter 3 (the maximum principle and comparison with barriers).
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -92,10 +98,10 @@ open Matrix Metric Set Filter Topology RealInnerProductSpace
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The Gaussian barrier.** Let the matrix `A` satisfy `ξᵀ A ξ ≤ s² ‖ξ‖²` and let
-`tr A + ⟪y - x, v⟫ ≤ T`. If `‖y - x‖ ≤ R`, then the barrier
-`g = M exp (μ (‖· - x‖² - R²))`, `μ = c² / (4 c R s + 2 T)`, satisfies
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼg + ∂_v g ≤ c² g` at `y`. -/
+/-- *The Gaussian barrier.* Let the matrix {lean}`A` satisfy $`\xi^T A \xi \le s^2 \|\xi\|^2` and
+let $`\operatorname{tr} A + \langle y - x, v \rangle \le T`. If $`\|y - x\| \le R`, then the barrier
+$`g = M \exp(\mu (\|\cdot - x\|^2 - R^2))`, $`\mu = c^2 / (4 c R s + 2 T)`, satisfies
+$`\sum_{ij} A_{ij} \partial_i \partial_j g + \partial_v g \le c^2 g` at {lean}`y`. -/
 private theorem sum_mul_fderiv_fderiv_add_fderiv_gaussian_le {A : Matrix ι ι ℝ}
     {x y v : EuclideanSpace ℝ ι} {c R s T M : ℝ} (hc : 0 < c) (hR : 0 ≤ R) (hs : 0 ≤ s)
     (hT : 0 ≤ T) (hM : 0 ≤ M)
@@ -136,9 +142,9 @@ private theorem sum_mul_fderiv_fderiv_add_fderiv_gaussian_le {A : Matrix ι ι �
   rw [← hrG]
   nlinarith [mul_le_mul_of_nonneg_left hcoef hrG0]
 
-/-- **The comparison step.** If `u` is a subsolution of `-L + V` with forcing `K`,
-`V u - K ≤ L u`, and `g ≥ 0` satisfies `L g ≤ c² g` with `c² ≤ V`, then `u - (K / c² + g)` is a
-subsolution of `-L + V` without forcing, at the point `y`. -/
+/-- *The comparison step.* If {lean}`u` is a subsolution of $`-L + V` with forcing {lean}`K`,
+$`V u - K \le L u`, and $`g \ge 0` satisfies $`L g \le c^2 g` with $`c^2 \le V`, then
+$`u - (K / c^2 + g)` is a subsolution of $`-L + V` without forcing, at the point {lean}`y`. -/
 private theorem mul_le_sum_mul_fderiv_fderiv_add_fderiv_add_neg_one_mul {A : Matrix ι ι ℝ}
     {v y : EuclideanSpace ℝ ι} {u g : EuclideanSpace ℝ ι → ℝ} {c K V : ℝ} (hc : 0 < c)
     (hK : 0 ≤ K) (hV : c ^ 2 ≤ V) (hu : ContDiffAt ℝ 2 u y) (hg : ContDiffAt ℝ 2 g y)
@@ -166,8 +172,10 @@ private theorem mul_le_sum_mul_fderiv_fderiv_add_fderiv_add_neg_one_mul {A : Mat
     nlinarith
   nlinarith [mul_le_mul_of_nonneg_right hV hg0]
 
-/-- If `0 ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²`, `‖v‖ ≤ β` and `‖y - x‖ ≤ R`, then `0 ≤ n Λ + β R` and
-`tr A + ⟪y - x, v⟫ ≤ n Λ + β R`: the diagonal entries of `A` lie between `0` and `Λ`. -/
+/-- If $`0 \le \xi^T A \xi \le \Lambda \|\xi\|^2`, $`\|v\| \le \beta` and $`\|y - x\| \le R`, then
+$`0 \le n \Lambda + \beta R` and
+$`\operatorname{tr} A + \langle y - x, v \rangle \le n \Lambda + \beta R`: the diagonal entries of
+{lean}`A` lie between $`0` and {lean}`Λ`. -/
 private theorem trace_add_inner_le {A : Matrix ι ι ℝ} {x y v : EuclideanSpace ℝ ι} {R Λ β : ℝ}
     (ha : ∀ ξ : EuclideanSpace ℝ ι, 0 ≤ A.toQuadraticForm' ξ)
     (hΛ : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Λ * ‖ξ‖ ^ 2) (hv : ‖v‖ ≤ β)
@@ -183,13 +191,14 @@ private theorem trace_add_inner_le {A : Matrix ι ι ℝ} {x y v : EuclideanSpac
   have hβR : 0 ≤ β * R := mul_nonneg ((norm_nonneg _).trans hv) ((norm_nonneg _).trans hy)
   exact ⟨by linarith [htr.1.trans htr.2], by linarith [htr.2]⟩
 
-/-- **Exponential decay of subsolutions of a screened non-divergence operator, barrier form.** On
-the ball of radius `R > 0` about `x`, let `0 ≤ ξᵀ a(y) ξ ≤ Λ ‖ξ‖²` and `‖b(y)‖ ≤ β`. Let `u` be
-continuous on the closed ball and `C²` on the open ball, where it satisfies
-`V u - K ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` for a potential `V ≥ c²`, `c > 0`, and a forcing `K ≥ 0`. If
-`u ≤ M` on the sphere, with `M ≥ 0`, then at the centre, with `n` the dimension,
+/-- *Exponential decay of subsolutions of a screened non-divergence operator, barrier form.* On the
+ball of radius $`R > 0` about {lean}`x`, let $`0 \le \xi^T a(y) \xi \le \Lambda \|\xi\|^2` and
+$`\|b(y)\| \le \beta`. Let {lean}`u` be continuous on the closed ball and $`C^2` on the open ball,
+where it satisfies $`V u - K \le \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` for a
+potential $`V \ge c^2`, $`c > 0`, and a forcing $`K \ge 0`. If $`u \le M` on the sphere, with
+$`M \ge 0`, then at the centre, with $`n` the dimension,
 
-`u x ≤ K / c² + M exp (-c² R² / (4 c R √Λ + 2 (n Λ + β R)))`. -/
+$`u x \le K / c^2 + M \exp (-c^2 R^2 / (4 c R \sqrt{\Lambda} + 2 (n \Lambda + \beta R)))`. -/
 theorem le_div_sq_add_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {u V : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι} {c R K M Λ β : ℝ}
@@ -247,13 +256,14 @@ theorem le_div_sq_add_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv
   rw [hμR] at key
   linarith
 
-/-- **Exponential decay of subsolutions of a screened non-divergence operator inside a ball.** On
-the ball of radius `R > 0` about `x`, let `0 ≤ ξᵀ a(y) ξ ≤ Λ ‖ξ‖²` and `‖b(y)‖ ≤ β`. Let `u` be
-`C²` on the ball, where it satisfies `V u - K ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` for a potential `V ≥ c²`,
-`c > 0`, and a forcing `K ≥ 0`, and is bounded by `M ≥ 0`. Then at the centre, with `n` the
-dimension,
+/-- *Exponential decay of subsolutions of a screened non-divergence operator inside a ball.* On the
+ball of radius $`R > 0` about {lean}`x`, let $`0 \le \xi^T a(y) \xi \le \Lambda \|\xi\|^2` and
+$`\|b(y)\| \le \beta`. Let {lean}`u` be $`C^2` on the ball, where it satisfies
+$`V u - K \le \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` for a potential
+$`V \ge c^2`, $`c > 0`, and a forcing $`K \ge 0`, and is bounded by $`M \ge 0`. Then at the centre,
+with $`n` the dimension,
 
-`u x ≤ K / c² + exp (n / 8) M exp (-c² R / (4 c √Λ + 2 β))`. -/
+$`u x \le K / c^2 + \exp (n / 8) M \exp (-c^2 R / (4 c \sqrt{\Lambda} + 2 \beta))`. -/
 theorem le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {u V : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι} {c R K M Λ β : ℝ}

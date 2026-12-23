@@ -28,55 +28,65 @@ import TauCeti.Analysis.SpecialFunctions.Log.PosLog
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic estimate of Beale, Kato and Majda
 
-Let `u` be a solenoidal field on a `d`-dimensional real inner product space `E`, with derivative
-`∇u` and vorticity tensor `Ω = ∇u - (∇u)†`. The map `Ω ↦ ∇u` is a singular integral operator, so it
-is not bounded on `L^∞`. It is bounded up to a logarithm of a higher norm: for `s > d / 2 + 1`,
+Let $`u` be a solenoidal field on a $`d`-dimensional real inner product space $`E`, with derivative
+$`\nabla u` and vorticity tensor $`\Omega = \nabla u - (\nabla u)^{\dagger}`. The map
+$`\Omega \mapsto \nabla u` is a singular integral operator, so it is not bounded on $`L^{\infty}`.
+It is bounded up to a logarithm of a higher norm: for $`s > d / 2 + 1`,
 
-`‖∇u‖_∞ ≤ C (‖Ω‖₂ + ‖Ω‖_∞ (1 + log⁺ (‖u‖_{Hˢ} / ‖Ω‖_∞)))`,
+$`\|\nabla u\|_{\infty} \le C (\|\Omega\|_2 + \|\Omega\|_{\infty} (1 + \log^+ (\|u\|_{H^s} / \|\Omega\|_{\infty})))`,
 
-where `C` depends only on `E` and `s`. This is unchanged when `u` is multiplied by a constant. It
-implies the more common form
+where $`C` depends only on $`E` and $`s`. This is unchanged when $`u` is multiplied by a constant.
+It implies the more common form
 
-`‖∇u‖_∞ ≤ C (1 + ‖Ω‖₂ + ‖Ω‖_∞ (1 + log⁺ ‖u‖_{Hˢ}))`.
+$`\|\nabla u\|_{\infty} \le C (1 + \|\Omega\|_2 + \|\Omega\|_{\infty} (1 + \log^+ \|u\|_{H^s}))`.
 
-Used with an energy estimate `d/dt ‖u‖_{Hˢ} ≤ C ‖∇u‖_∞ ‖u‖_{Hˢ}` for the Euler or Navier–Stokes
-equations, this bounds `‖u‖_{Hˢ}` in terms of the time integral of `‖Ω‖_∞`, which is how Beale,
-Kato and Majda show that the integral is infinite when a smooth solution breaks down.
+Used with an energy estimate $`d/dt \|u\|_{H^s} \le C \|\nabla u\|_{\infty} \|u\|_{H^s}` for the
+Euler or Navier–Stokes equations, this bounds $`\|u\|_{H^s}` in terms of the time integral of
+$`\|\Omega\|_{\infty}`, which is how Beale, Kato and Majda show that the integral is infinite when a
+smooth solution breaks down.
 
 All pointwise norms of operators are operator norms. Replacing them by Hilbert–Schmidt norms changes
-`C` by a factor that depends only on `d`. The `Hˢ` norm of a real field is that of its
-complexification, with values in `WithLp 2 (Complexification E)`.
+$`C` by a factor that depends only on $`d`. The $`H^s` norm of a real field is that of its
+complexification, with values in {forward_lean (ns := TauCeti)}`WithLp 2 (Complexification E)`.
 
 ## The argument
 
-Let `J^r` be the Bessel potential of order `r`, let `f = ∂_v uⱼ`, and let `Ωⱼₖ = ∂ₖuⱼ - ∂ⱼuₖ`. Since
-`div u = 0`, `Δf = ∑ₖ ∂ₖ ∂_v Ωⱼₖ`. For every `n`,
+Let $`J^r` be the Bessel potential of order $`r`, let $`f = \partial_v u_j`, and let
+$`\Omega_{jk} = \partial_k u_j - \partial_j u_k`. Since $`\operatorname{div}(u) = 0`,
+$`\Delta f = \sum_k \partial_k \partial_v \Omega_{jk}`. For every $`n`,
 
-`f = J^{-2n} f - (2π)⁻² ∑_{i < n} ∑ₖ J^{-2(i+1)} ∂ₖ ∂_v Ωⱼₖ`.
+$`f = J^{-2n} f - (2\pi)^{-2} \sum_{i < n} \sum_k J^{-2(i+1)} \partial_k \partial_v \Omega_{jk}`.
 
-* *Low frequencies.* For `2n > d / 2`, the operator `J^{-2n}` maps `L²` to `L^∞`, so the first term
-  is bounded by `‖∇u‖₂`. The gradient energy identity bounds this by `‖Ω‖₂`.
-* *High frequencies.* The operators `J^{-2(i+1)} ∂ₖ ∂_v` have order at most `0`, so they map `L^∞`
-  to `B^0_{∞,∞}`. This bounds the `B^0_{∞,∞}` norm of `f - J^{-2n} f` by `‖Ω‖_∞`. Its
-  `B^σ_{∞,∞}` norm, for `σ = s - 1 - d / 2 > 0`, is bounded by `‖u‖_{Hˢ}`. The `L^∞` bound then
-  follows from logarithmic interpolation between the two.
+* _Low frequencies._ For $`2n > d / 2`, the operator $`J^{-2n}` maps $`L^2` to $`L^{\infty}`, so the
+  first term is bounded by $`\|\nabla u\|_2`. The gradient energy identity bounds this by
+  $`\|\Omega\|_2`.
+* _High frequencies._ The operators $`J^{-2(i+1)} \partial_k \partial_v` have order at most $`0`, so
+  they map $`L^{\infty}` to $`B^0_{\infty,\infty}`. This bounds the $`B^0_{\infty,\infty}` norm of
+  $`f - J^{-2n} f` by $`\|\Omega\|_{\infty}`. Its $`B^{\sigma}_{\infty,\infty}` norm, for
+  $`\sigma = s - 1 - d / 2 > 0`, is bounded by $`\|u\|_{H^s}`. The $`L^{\infty}` bound then follows
+  from logarithmic interpolation between the two.
 
-The argument uses neither the singular symbol `ξₖ ξₗ / ‖ξ‖²` nor a cutoff near `ξ = 0`.
+The argument uses neither the singular symbol $`\xi_k \xi_l / \|\xi\|^2` nor a cutoff near
+$`\xi = 0`.
 
 ## Main statements
 
-* `TauCeti.exists_lineDerivOp_toDistr_eq_and_norm_le_mul_posLog`: the estimate for one derivative of
-  one component of a divergence-free family in `B^s_{p,q}`, with `s > d / p + 1` and values in a
-  complex Banach space. The low frequencies are measured in `Lᵖ`.
-* `TauCeti.exists_lpNorm_weakFDeriv_top_le_mul_posLog`: the estimate for the weak derivative of a
-  real solenoidal `Hˢ` field, with the ratio of norms in the logarithm.
-* `TauCeti.exists_lpNorm_weakFDeriv_top_le_one_add_posLog`: the form with `log⁺ ‖u‖_{Hˢ}`.
-* `TauCeti.exists_norm_fderiv_le_one_add_posLog`: that form at every point, for a `C¹` field and its
-  `TauCeti.vorticity`.
+* {forward}`TauCeti.exists_lineDerivOp_toDistr_eq_and_norm_le_mul_posLog`: the estimate for one
+  derivative of one component of a divergence-free family in $`B^s_{p,q}`, with $`s > d / p + 1` and
+  values in a complex Banach space. The low frequencies are measured in $`L^p`.
+* {forward}`TauCeti.exists_lpNorm_weakFDeriv_top_le_mul_posLog`: the estimate for the weak
+  derivative of a real solenoidal $`H^s` field, with the ratio of norms in the logarithm.
+* {forward}`TauCeti.exists_lpNorm_weakFDeriv_top_le_one_add_posLog`: the form with
+  $`\log^+ \|u\|_{H^s}`.
+* {forward}`TauCeti.exists_norm_fderiv_le_one_add_posLog`: that form at every point, for a $`C^1`
+  field and its {name}`TauCeti.vorticity`.
 
 ## References
 
@@ -98,8 +108,9 @@ namespace TauCeti
 
 variable [CompleteSpace F] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **The high-frequency part.** If `Δf = ∑ₖ ∂_{bₖ} ∂_v aₖ` with `aₖ ∈ Lᵖ`, then `f - J^{-2n} f`
-lies in `B^0_{p,∞}`, with norm at most a constant times `∑ₖ ‖aₖ‖_p`. -/
+/-- *The high-frequency part.* If $`\Delta f = \sum_k \partial_{b_k} \partial_v a_k` with
+$`a_k \in L^p`, then $`f - J^{-2n} f` lies in $`B^0_{p,\infty}`, with norm at most a constant times
+$`\sum_k \|a_k\|_p`. -/
 private theorem exists_toDistr_eq_sub_besselPotential_and_norm_le (φ : ContDiffBump (0 : E))
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (b : OrthonormalBasis ι ℝ E) (v : E) (n : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (f : 𝓢'(E, F)) (a : ι → Lp F p (volume : Measure E)),
@@ -131,9 +142,9 @@ private theorem exists_toDistr_eq_sub_besselPotential_and_norm_le (φ : ContDiff
     gcongr
     exact Finset.single_le_sum (fun i _ ↦ norm_nonneg (a i)) (Finset.mem_univ k)
 
-/-- **The bound in the stronger norm.** For `s > d / p + 1` in dimension `d`, the map
-`T ↦ ∂_v T - J^{-2n} ∂_v T` is bounded from `B^s_{p,q}` to `B^σ_{∞,q}`, where
-`σ = s - 1 - d / p > 0`. -/
+/-- *The bound in the stronger norm.* For $`s > d / p + 1` in dimension $`d`, the map
+$`T \mapsto \partial_v T - J^{-2n} \partial_v T` is bounded from $`B^s_{p,q}` to
+$`B^{\sigma}_{\infty,q}`, where $`\sigma = s - 1 - d / p > 0`. -/
 private theorem exists_toDistr_eq_lineDerivOp_sub_and_norm_le (φ : ContDiffBump (0 : E))
     (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] {s : ℝ}
     (hs : Module.finrank ℝ E * p.toReal⁻¹ + 1 < s) (v : E) (n : ℕ) :
@@ -169,12 +180,13 @@ private theorem laplacian_lineDerivOp_eq_sum (b : OrthonormalBasis ι ℝ E) {T 
   rw [sub_eq_add_neg (∂_{b k} (T j)), lineDerivOp_add, lineDerivOp_neg, ← sub_eq_add_neg,
     lineDerivOp_comm _ v, lineDerivOp_comm _ v]
 
-/-- **The logarithmic estimate for a divergence-free family.** Let `s > d / p + 1`, where `d` is the
-dimension of `E`, and let the components `Tᵢ ∈ B^s_{p,q}` of a field in an orthonormal basis `b`
-satisfy `∑ᵢ ∂_{bᵢ} Tᵢ = 0`. Suppose that `∂_{bₖ} Tⱼ - ∂_{bⱼ} Tₖ` is a function `aₖ ∈ L^∞` for every
-`k`, and that `∂_v Tⱼ` is a function `g ∈ Lᵖ`. Then `∂_v Tⱼ` is an `L^∞` function `h`, and
-`‖h‖_∞ ≤ C (‖g‖_p + A (1 + log⁺ (‖Tⱼ‖ / A)))` with `A = ∑ₖ ‖aₖ‖_∞`. The constant `C` does not depend
-on the field. -/
+/-- *The logarithmic estimate for a divergence-free family.* Let $`s > d / p + 1`, where $`d` is the
+dimension of {lean}`E`, and let the components $`T_i \in B^s_{p,q}` of a field in an orthonormal
+basis {lean}`b` satisfy $`\sum_i \partial_{b_i} T_i = 0`. Suppose that
+$`\partial_{b_k} T_j - \partial_{b_j} T_k` is a function $`a_k \in L^{\infty}` for every $`k`, and
+that $`\partial_v T_j` is a function $`g \in L^p`. Then $`\partial_v T_j` is an $`L^{\infty}`
+function $`h`, and $`\|h\|_{\infty} \le C (\|g\|_p + A (1 + \log^+ (\|T_j\| / A)))` with
+$`A = \sum_k \|a_k\|_{\infty}`. The constant $`C` does not depend on the field. -/
 theorem exists_lineDerivOp_toDistr_eq_and_norm_le_mul_posLog (φ : ContDiffBump (0 : E))
     (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (b : OrthonormalBasis ι ℝ E) {s : ℝ}
     (hs : Module.finrank ℝ E * p.toReal⁻¹ + 1 < s) (v : E) :
@@ -224,15 +236,15 @@ open scoped InnerProductSpace
 
 variable {u : Lp E 2 (volume : Measure E)} {U : E → E →L[ℝ] E} {r : ℝ≥0∞} [Fact (1 ≤ r)]
 
-/-- The complex-valued component of a real vector along `e`. -/
+/-- The complex-valued component of a real vector along {lean}`e`. -/
 private noncomputable def componentL (e : E) : E →L[ℝ] ℂ := Complex.ofRealCLM ∘L innerSL ℝ e
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 private theorem componentL_apply (e x : E) : componentL e x = ((⟪e, x⟫_ℝ : ℝ) : ℂ) := by
   simp [componentL]
 
-/-- If the distributional derivative of a component of `u` is a function, it is the component of
-the weak derivative `U`. -/
+/-- If the distributional derivative of a component of {lean}`u` is a function, it is the component
+of the weak derivative {lean}`U`. -/
 private theorem ae_eq_componentL_apply (hU : HasWeakFDerivOn volume ⊤ u U) {e v : E}
     {G : Lp ℂ r (volume : Measure E)}
     (hG : ∂_{v} ((componentL e).compLp u : 𝓢'(E, ℂ)) = G) :
@@ -242,7 +254,7 @@ private theorem ae_eq_componentL_apply (hU : HasWeakFDerivOn volume ⊤ u U) {e 
     (ae_restrict_of_ae ((componentL e).coeFn_compLp' u).symm)
   simpa using h₁.ae_eq h₂
 
-/-- If the derivatives of the components of `u` are `Lʳ` functions, then `U ∈ Lʳ`. -/
+/-- If the derivatives of the components of {lean}`u` are $`L^r` functions, then $`U \in L^r`. -/
 private theorem memLp_of_forall_lineDerivOp_eq (hU : HasWeakFDerivOn volume ⊤ u U)
     (b : OrthonormalBasis ι ℝ E)
     (h : ∀ j l, ∃ G : Lp ℂ r (volume : Measure E),
@@ -258,7 +270,7 @@ private theorem memLp_of_forall_lineDerivOp_eq (hU : HasWeakFDerivOn volume ⊤ 
   simp only [hx, componentL_apply, Complex.norm_real]
   exact ((U x).opNorm_le_sum_sum_norm_inner_orthonormalBasis b b).trans (Real.le_norm_self _)
 
-/-- The complex matrix entry `A ↦ ⟪e, A v⟫`. -/
+/-- The complex matrix entry $`A \mapsto \langle e, A v \rangle`. -/
 private noncomputable def entryL (e v : E) : (E →L[ℝ] E) →L[ℝ] ℂ :=
   componentL e ∘L ContinuousLinearMap.apply ℝ E v
 
@@ -267,7 +279,8 @@ private theorem entryL_apply (e v : E) (A : E →L[ℝ] E) :
     entryL e v A = ((⟪e, A v⟫_ℝ : ℝ) : ℂ) := by
   simp [entryL, componentL_apply]
 
-/-- For unit vectors `e` and `v`, the entry `⟪e, U v⟫` has `Lʳ` norm at most that of `U`. -/
+/-- For unit vectors {lean}`e` and {lean}`v`, the entry $`\langle e, U v \rangle` has $`L^r` norm at
+most that of {lean}`U`. -/
 private theorem norm_compLp_entryL_le (hUr : MemLp U r volume) {e v : E} (he : ‖e‖ = 1)
     (hv : ‖v‖ = 1) :
     ‖((entryL e v).compLp (hUr.toLp U) : Lp ℂ r (volume : Measure E))‖ ≤ lpNorm U r volume := by
@@ -298,7 +311,8 @@ private theorem sum_lineDerivOp_compLp_componentL (hdiv : IsSolenoidalOn volume 
   rw [← Complex.ofReal_sum, Complex.ofReal_eq_zero]
   simpa [LinearMap.trace_eq_sum_inner _ b] using hx0
 
-/-- The antisymmetrized derivatives of the components of `u` are the entries of `U - U†`. -/
+/-- The antisymmetrized derivatives of the components of {lean}`u` are the entries of
+$`U - U^{\dagger}`. -/
 private theorem exists_lineDerivOp_sub_eq_and_norm_le (hU : HasWeakFDerivOn volume ⊤ u U)
     (hUr : MemLp U r volume) (b : OrthonormalBasis ι ℝ E) (j k : ι) :
     ∃ a : Lp ℂ r (volume : Measure E),
@@ -315,7 +329,7 @@ private theorem exists_lineDerivOp_sub_eq_and_norm_le (hU : HasWeakFDerivOn volu
     (hUr.sub (adjoint.lipschitzWith.comp_memLp (map_zero _) hUr)).eLpNorm_ne_top
     (hUr.eLpNorm_compLp_sub_compLp_le (b.norm_eq_one j) (b.norm_eq_one k) r)
 
-/-- The components of a real `Hˢ` field lie in `B^s_{2,∞}`, with norms bounded by its `Hˢ`
+/-- The components of a real $`H^s` field lie in $`B^s_{2,\infty}`, with norms bounded by its $`H^s`
 norm. -/
 private theorem exists_toDistr_eq_compLp_componentL_and_norm_le (φ : ContDiffBump (0 : E))
     (s : ℝ) : ∃ K : ℝ, 0 ≤ K ∧ ∀ {u : Lp E 2 (volume : Measure E)}
@@ -334,7 +348,7 @@ private theorem exists_toDistr_eq_compLp_componentL_and_norm_le (φ : ContDiffBu
     simpa using ContinuousLinearMap.le_of_opNorm_le _
       ((BesselPotentialSpace.norm_postcomp_innerSL_complexificationOfRealₗᵢ_le e).trans_eq he) w
 
-/-- For `s > d / 2 + 1`, the weak derivative of a real `Hˢ` field is square integrable and
+/-- For $`s > d / 2 + 1`, the weak derivative of a real $`H^s` field is square integrable and
 essentially bounded. -/
 private theorem memLp_two_and_memLp_top {s : ℝ} (hs : (Module.finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))}
@@ -409,11 +423,12 @@ private theorem exists_lineDerivOp_compLp_componentL_eq_and_norm_le {s : ℝ}
   gcongr
   nlinarith [mul_nonneg hD.le hW₂, mul_nonneg hc hX]
 
-/-- **The logarithmic estimate of Beale, Kato and Majda.** Let `s > d / 2 + 1`, where `d` is the
-dimension of `E`. There is a constant `C` such that the following holds for every solenoidal
-`u ∈ L²(E; E)` whose complexification is `w ∈ Hˢ`. If `U` is the weak derivative of `u` and
-`Ω = U - U†`, then `U ∈ L² ∩ L^∞` and
-`‖U‖_∞ ≤ C (‖Ω‖₂ + ‖Ω‖_∞ (1 + log⁺ (‖w‖_{Hˢ} / ‖Ω‖_∞)))`. -/
+/-- *The logarithmic estimate of Beale, Kato and Majda.* Let $`s > d / 2 + 1`, where $`d` is the
+dimension of {lean}`E`. There is a constant $`C` such that the following holds for every solenoidal
+$`u \in L^2(E; E)` whose complexification is $`w \in H^s`. If $`U` is the weak derivative of $`u`
+and $`\Omega = U - U^{\dagger}`, then $`U \in L^2 \cap L^{\infty}` and
+$`\|U\|_{\infty} \le C (\|\Omega\|_2 + \|\Omega\|_{\infty} (1 + \log^+ (\|w\|_{H^s} / \|\Omega\|_{\infty})))`.
+-/
 theorem exists_lpNorm_weakFDeriv_top_le_mul_posLog {s : ℝ}
     (hs : (Module.finrank ℝ E : ℝ) / 2 + 1 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : Lp E 2 (volume : Measure E)} {U : E → E →L[ℝ] E}
@@ -448,10 +463,10 @@ theorem exists_lpNorm_weakFDeriv_top_le_mul_posLog {s : ℝ}
   rw [← Complex.norm_real, ← componentL_apply, ← hx₁]
   exact (hx₂ l j).trans (hhn l j)
 
-/-- **The logarithmic estimate of Beale, Kato and Majda**, with only the `Hˢ` norm in the
-logarithm: `‖U‖_∞ ≤ C (1 + ‖Ω‖₂ + ‖Ω‖_∞ (1 + log⁺ ‖w‖_{Hˢ}))`, under the hypotheses of
-`TauCeti.exists_lpNorm_weakFDeriv_top_le_mul_posLog`. The norms on the right are finite, because
-that theorem also gives `U ∈ L² ∩ L^∞`. -/
+/-- *The logarithmic estimate of Beale, Kato and Majda*, with only the $`H^s` norm in the logarithm:
+$`\|U\|_{\infty} \le C (1 + \|\Omega\|_2 + \|\Omega\|_{\infty} (1 + \log^+ \|w\|_{H^s}))`, under the
+hypotheses of {name}`TauCeti.exists_lpNorm_weakFDeriv_top_le_mul_posLog`. The norms on the right are
+finite, because that theorem also gives $`U \in L^2 \cap L^{\infty}`. -/
 theorem exists_lpNorm_weakFDeriv_top_le_one_add_posLog {s : ℝ}
     (hs : (Module.finrank ℝ E : ℝ) / 2 + 1 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : Lp E 2 (volume : Measure E)} {U : E → E →L[ℝ] E}
@@ -467,10 +482,11 @@ theorem exists_lpNorm_weakFDeriv_top_le_one_add_posLog {s : ℝ}
   linarith [Real.mul_one_add_posLog_div_le_one_add
     (x := lpNorm (fun x ↦ U x - adjoint (U x)) ∞ volume) lpNorm_nonneg ‖w‖]
 
-/-- **The logarithmic estimate of Beale, Kato and Majda for `C¹` fields.** Let `s > d / 2 + 1`,
-where `d` is the dimension of `E`. There is a constant `C` such that every divergence-free `C¹`
-field `u ∈ L²(E; E)` with vorticity `Ω` whose complexification is `w ∈ Hˢ` satisfies
-`‖∇u(x)‖ ≤ C (1 + ‖Ω‖₂ + ‖Ω‖_∞ (1 + log⁺ ‖w‖_{Hˢ}))` at every point `x`. -/
+/-- *The logarithmic estimate of Beale, Kato and Majda for $`C^1` fields.* Let $`s > d / 2 + 1`,
+where $`d` is the dimension of {lean}`E`. There is a constant $`C` such that every divergence-free
+$`C^1` field $`u \in L^2(E; E)` with vorticity $`\Omega` whose complexification is $`w \in H^s`
+satisfies $`\|\nabla u(x)\| \le C (1 + \|\Omega\|_2 + \|\Omega\|_{\infty} (1 + \log^+ \|w\|_{H^s}))`
+at every point $`x`. -/
 theorem exists_norm_fderiv_le_one_add_posLog {s : ℝ}
     (hs : (Module.finrank ℝ E : ℝ) / 2 + 1 < s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : E → E} (hu₂ : MemLp u 2 volume)

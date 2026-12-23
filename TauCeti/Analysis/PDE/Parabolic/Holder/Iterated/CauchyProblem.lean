@@ -16,54 +16,65 @@ import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.Inclusion
 import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.DirectionalDerivative
 import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.TimeReversal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher regularity for the parabolic Cauchy and terminal-value problems
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`\mathbb{R}^n \times [0, T]`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have coefficients in `C_b^{α,α/2}`, `0 < α < 1`, with `a` uniformly elliptic, and let `u` be the
-solution in `C_b^{2+α,1+α/2}` of the Cauchy problem `P u = f`, `u(·, 0) = g`
-(`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`). This file proves that the solution is
-as regular as the data allow, at every order `k`: if the coefficients and the forcing lie in the
-parabolic Hölder space `C_{par,b}^{k+α}` (`TauCeti.ParabolicCkHolderSpace`) and the initial datum
-lies in `C_b^{k+2,α}`, then `u` lies in `C_{par,b}^{k+2+α}`
-(`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply`). This is the
-regularity half of the Schauder theory of the Cauchy problem in every order; no compatibility
+have coefficients in $`C_b^{\alpha,\alpha/2}`, $`0 < \alpha < 1`, with $`a` uniformly elliptic, and
+let $`u` be the solution in $`C_b^{2+\alpha,1+\alpha/2}` of the Cauchy problem $`P u = f`,
+$`u(\cdot, 0) = g` ({name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`). This file
+proves that the solution is as regular as the data allow, at every order $`k`: if the coefficients
+and the forcing lie in the parabolic Hölder space $`C_{par,b}^{k+\alpha}`
+({name}`TauCeti.ParabolicCkHolderSpace`) and the initial datum lies in $`C_b^{k+2,\alpha}`, then
+$`u` lies in $`C_{par,b}^{k+2+\alpha}`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanInitialDataCLE_symm_apply`). This
+is the regularity half of the Schauder theory of the Cauchy problem in every order; no compatibility
 condition is needed on the whole space.
 
-The same holds for the terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`
-(`TauCeti.ParabolicC2HolderSpace.euclideanTerminalDataCLE`): with coefficients and forcing in
-`C_{par,b}^{k+α}` and terminal datum in `C_b^{k+2,α}`, its solution lies in `C_{par,b}^{k+2+α}`
-(`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanTerminalDataCLE_symm_apply`).
+The same holds for the terminal-value problem
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g`
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalDataCLE`): with coefficients and forcing in
+$`C_{par,b}^{k+\alpha}` and terminal datum in $`C_b^{k+2,\alpha}`, its solution lies in
+$`C_{par,b}^{k+2+\alpha}`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_coe_eq_euclideanTerminalDataCLE_symm_apply`).
 
 ## The argument
 
-The proof is by induction on `k`, the case `k = 0` being the base theory. For the step from `k` to
-`k + 1`, the induction hypothesis puts `u` in `C_{par,b}^{k+2+α}`. Fix a coordinate direction `e`.
-By `TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_apply_eq_spatialFDerivL_apply`, the
-derivative `∂ₑu` solves the Cauchy problem for the same operator with forcing
-`∂ₑf + (∂ₑaⁱʲ) ∂ᵢ∂ⱼu + (∂ₑbⁱ) ∂ᵢu + (∂ₑc) u` and initial datum `∂ₑg`. The new forcing lies in
-`C_{par,b}^{k+α}`, since the derivatives of the data lose one order, `D_x²u` loses two from `u`, and
-the spaces are closed under products (`ContinuousLinearMap.compParabolicCkHolder₂`), and `∂ₑg` lies
-in `C_b^{k+2,α}`. So the induction hypothesis puts each `∂ₑu`, hence the gradient `D_x u`, in
-`C_{par,b}^{k+2+α}`. The equation `∂ₜu = f + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u` then puts `∂ₜu` in
-`C_{par,b}^{k+1+α}`, and a map whose spatial and time derivatives lie in these two spaces lies in
-`C_{par,b}^{k+3+α}` (`TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`).
+The proof is by induction on $`k`, the case $`k = 0` being the base theory. For the step from $`k`
+to $`k + 1`, the induction hypothesis puts $`u` in $`C_{par,b}^{k+2+\alpha}`. Fix a coordinate
+direction $`e`. By
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_apply_eq_spatialFDerivL_apply`,
+the derivative $`\partial_e u` solves the Cauchy problem for the same operator with forcing
+$`\partial_e f + (\partial_e a^{ij}) \partial_i \partial_j u + (\partial_e b^i) \partial_i u + (\partial_e c) u`
+and initial datum $`\partial_e g`. The new forcing lies in $`C_{par,b}^{k+\alpha}`, since the
+derivatives of the data lose one order, $`D_x^2u` loses two from $`u`, and the spaces are closed
+under products ({name}`ContinuousLinearMap.compParabolicCkHolder₂`), and $`\partial_e g` lies in
+$`C_b^{k+2,\alpha}`. So the induction hypothesis puts each $`\partial_e u`, hence the gradient
+$`D_x u`, in $`C_{par,b}^{k+2+\alpha}`. The equation
+$`\partial_t u = f + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u` then puts
+$`\partial_t u` in $`C_{par,b}^{k+1+\alpha}`, and a map whose spatial and time derivatives lie in
+these two spaces lies in $`C_{par,b}^{k+3+\alpha}`
+({name}`TauCeti.ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv`).
 
-For the terminal-value problem, the time reversal `u ∘ R`, `R (x, s) = (x, T - s)`, of its
-solution solves the Cauchy problem with the reversed coefficients and data `(-f ∘ R, g)`
-(`TauCeti.ParabolicC2HolderSpace.timeReverseLIE_euclideanTerminalDataCLE_symm_apply`). Time
-reversal preserves every space `C_{par,b}^{k+α}`
-(`TauCeti.ParabolicCkHolderSpace.timeReverseLIE`), so the Cauchy result applies to `u ∘ R`, and
-reversing once more returns `u`.
+For the terminal-value problem, the time reversal $`u \circ R`, $`R(x, s) = (x, T - s)`, of its
+solution solves the Cauchy problem with the reversed coefficients and data $`(-f \circ R, g)`
+({name}`TauCeti.ParabolicC2HolderSpace.timeReverseLIE_euclideanTerminalDataCLE_symm_apply`). Time
+reversal preserves every space $`C_{par,b}^{k+\alpha}`
+({name}`TauCeti.ParabolicCkHolderSpace.timeReverseLIE`), so the Cauchy result applies to
+$`u \circ R`, and reversing once more returns $`u`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -84,8 +95,8 @@ section Lower
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- A map with the values of a parabolic Hölder map of order `k + 1` has those of one of order
-`k`. -/
+/-- A map with the values of a parabolic Hölder map of order $`k + 1` has those of one of order
+{lean}`k`. -/
 private theorem exists_coe_eq_of_exists_succ (hα : α ≤ 1) {k : ℕ} {X : slab (E := E) a b → F}
     (hX : ∃ A : ParabolicCkHolderSpace (k + 1) α E F hab, ⇑A = X) :
     ∃ A : ParabolicCkHolderSpace k α E F hab, ⇑A = X :=
@@ -101,8 +112,8 @@ section Derivatives
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- The directional derivative of a coefficient of order `k + 1` along `e` is a coefficient of
-order `k`. -/
+/-- The directional derivative of a coefficient of order $`k + 1` along {lean}`e` is a coefficient
+of order {lean}`k`. -/
 private theorem exists_hasLineDerivAt (hα : α ≤ 1) {k : ℕ}
     {X : HolderSpace α (slab (E := E) a b) F}
     {A : ParabolicCkHolderSpace (k + 1) α E F hab} (hA : ⇑A = ⇑X)
@@ -117,8 +128,8 @@ private theorem exists_hasLineDerivAt (hα : α ≤ 1) {k : ℕ}
   have hd := ParabolicCkHolderSpace.hasSpatialLineDerivAt e A t x
   rwa [hA, ← hX'] at hd
 
-/-- The directional derivative of an initial datum of order `k + 3` along `e` is an initial
-datum of order `k + 2`. -/
+/-- The directional derivative of an initial datum of order $`k + 3` along {lean}`e` is an initial
+datum of order $`k + 2`. -/
 private theorem exists_fderiv_apply_eq (hα : α ≤ 1) {k : ℕ}
     {g : CkHolderSpace 2 α E F}
     {G : CkHolderSpace (k + 3) α E F} (hG : ⇑G = ⇑g) (e : E) :
@@ -140,8 +151,8 @@ section Euclidean
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0} {hT : (0 : ℝ) < T}
 
-/-- The forcing `F₀ + aⁱʲ (D_x W)(eᵢ, eⱼ) + bⁱ W(eᵢ) + c W₀` assembled from maps of order `j` and a
-gradient field `W` of order `j + 1` has order `j`. -/
+/-- The forcing $`F_0 + a^{ij} (D_x W)(e_i, e_j) + b^i W(e_i) + c W_0` assembled from maps of order
+{lean}`j` and a gradient field {lean}`W` of order $`j + 1` has order {lean}`j`. -/
 private theorem exists_apply_eq_add_sum (hα : α ≤ 1) {j : ℕ}
     (A : ι → ι → ParabolicCkHolderSpace j α (EuclideanSpace ℝ ι) ℝ hT)
     (B : ι → ParabolicCkHolderSpace j α (EuclideanSpace ℝ ι) ℝ hT)
@@ -170,9 +181,10 @@ variable {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 
   {ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p (ξ : EuclideanSpace ℝ ι),
     lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ}
 
-/-- **The induction step for one direction.** If the solutions of the Cauchy problems with data of
-order `k` have order `k + 2`, the coefficients and forcing have order `k + 1` and the initial datum
-order `k + 3`, then every directional derivative `∂ₑu` of the solution has order `k + 2`. -/
+/-- *The induction step for one direction.* If the solutions of the Cauchy problems with data of
+order {lean}`k` have order $`k + 2`, the coefficients and forcing have order $`k + 1` and the
+initial datum order $`k + 3`, then every directional derivative $`\partial_e u` of the solution has
+order $`k + 2`. -/
 private theorem exists_apply_eq_spatialFDerivL_apply (hα₀ : 0 < α) (hα₁ : α < 1) {k : ℕ}
     (ih : ∀ (f' : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
       (g' : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ),
@@ -229,9 +241,9 @@ private theorem exists_apply_eq_spatialFDerivL_apply (hα₀ : 0 < α) (hα₁ :
   obtain ⟨V, hV⟩ := ih _ g' ⟨Z, hZf⟩ hg'k
   exact ⟨V, fun p ↦ (congrFun hV p).trans (hsol p)⟩
 
-/-- **The induction step.** If the solutions of the Cauchy problems with data of order `k` have
-order `k + 2`, the coefficients and forcing have order `k + 1` and the initial datum order `k + 3`,
-then the solution has order `k + 3`. -/
+/-- *The induction step.* If the solutions of the Cauchy problems with data of order {lean}`k` have
+order $`k + 2`, the coefficients and forcing have order $`k + 1` and the initial datum order
+$`k + 3`, then the solution has order $`k + 3`. -/
 private theorem exists_coe_eq_succ (hα₀ : 0 < α) (hα₁ : α < 1) {k : ℕ}
     (ih : ∀ (f' : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
       (g' : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ),
@@ -291,11 +303,12 @@ private theorem exists_coe_eq_succ (hα₀ : 0 < α) (hα₁ : α < 1) {k : ℕ}
     exact u.hasTimeDerivWithinAt x t
   · rw [ParabolicCkHolderSpace.ofSpatialFDerivTimeDeriv_apply, valueL_apply]
 
-/-- **Higher regularity for the parabolic Cauchy problem.** Let `0 < α < 1`, let `aⁱʲ`, `bⁱ`, `c`
-be coefficients in `C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly elliptic, and let `u` be the
-solution in `C_b^{2+α,1+α/2}` of `∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u = f`, `u(·, 0) = g`. If the
-coefficients and the forcing lie in the parabolic Hölder space `C_{par,b}^{k+α}` and the initial
-datum lies in `C_b^{k+2,α}`, then `u` lies in `C_{par,b}^{k+2+α}`. -/
+/-- *Higher regularity for the parabolic Cauchy problem.* Let $`0 < \alpha < 1`, let $`a^{ij}`,
+$`b^i`, {lean}`c` be coefficients in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with
+{lean}`a` uniformly elliptic, and let $`u` be the solution in $`C_b^{2+\alpha,1+\alpha/2}` of
+$`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f`, $`u(\cdot, 0) = g`.
+If the coefficients and the forcing lie in the parabolic Hölder space $`C_{par,b}^{k+\alpha}` and
+the initial datum lies in $`C_b^{k+2,\alpha}`, then $`u` lies in $`C_{par,b}^{k+2+\alpha}`. -/
 theorem exists_coe_eq_euclideanInitialDataCLE_symm_apply (hα₀ : 0 < α) (hα₁ : α < 1) (k : ℕ)
     (hak : ∀ i j, ∃ A : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT, ⇑A = ⇑(a i j))
     (hbk : ∀ i, ∃ B : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT, ⇑B = ⇑(b i))
@@ -318,8 +331,8 @@ theorem exists_coe_eq_euclideanInitialDataCLE_symm_apply (hα₀ : 0 < α) (hα�
       hak hbk hck hfk hgk
 
 omit [DecidableEq ι] in
-/-- A map of order `k` composed with the time reversal `R (x, s) = (x, T - s)` of
-`ℝⁿ × [0, T]` has order `k`. -/
+/-- A map of order {lean}`k` composed with the time reversal $`R(x, s) = (x, T - s)` of
+$`\mathbb{R}^n \times [0, T]` has order {lean}`k`. -/
 private theorem exists_coe_eq_compLipschitzL_slabTimeReverse {k : ℕ}
     {v : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     (hv : ∃ V : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT, ⇑V = ⇑v) :
@@ -329,11 +342,12 @@ private theorem exists_coe_eq_compLipschitzL_slabTimeReverse {k : ℕ}
   hv.elim fun _ hV ↦
     ⟨_, (ParabolicCkHolderSpace.coe_compLipschitzL_slabTimeReverse_eq_timeReverseLIE hV.symm).symm⟩
 
-/-- **Higher regularity for the parabolic terminal-value problem.** Let `0 < α < 1`, let `aⁱʲ`,
-`bⁱ`, `c` be coefficients in `C_b^{α,α/2}(ℝⁿ × [0, T])` with `a` uniformly elliptic, and let `u`
-be the solution in `C_b^{2+α,1+α/2}` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`. If
-the coefficients and the forcing lie in the parabolic Hölder space `C_{par,b}^{k+α}` and the
-terminal datum lies in `C_b^{k+2,α}`, then `u` lies in `C_{par,b}^{k+2+α}`. -/
+/-- *Higher regularity for the parabolic terminal-value problem.* Let $`0 < \alpha < 1`, let
+$`a^{ij}`, $`b^i`, {lean}`c` be coefficients in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])`
+with {lean}`a` uniformly elliptic, and let $`u` be the solution in $`C_b^{2+\alpha,1+\alpha/2}` of
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g`.
+If the coefficients and the forcing lie in the parabolic Hölder space $`C_{par,b}^{k+\alpha}` and
+the terminal datum lies in $`C_b^{k+2,\alpha}`, then $`u` lies in $`C_{par,b}^{k+2+\alpha}`. -/
 theorem exists_coe_eq_euclideanTerminalDataCLE_symm_apply (hα₀ : 0 < α) (hα₁ : α < 1) (k : ℕ)
     (hak : ∀ i j, ∃ A : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT, ⇑A = ⇑(a i j))
     (hbk : ∀ i, ∃ B : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT, ⇑B = ⇑(b i))

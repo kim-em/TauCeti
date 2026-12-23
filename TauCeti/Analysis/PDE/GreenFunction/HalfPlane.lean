@@ -9,34 +9,41 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Gradient
 public import TauCeti.Analysis.PDE.GreenFunction.HalfSpace.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green kernel of a half-plane
 
-Let `v` be a unit vector of the plane `ℂ` and let `H = {z | 0 < ⟪v, z⟫}` be the open half-plane
-with inward unit normal `v`, bounded by the line `⟪v, z⟫ = 0`. Write `a* = (ℝ ∙ v)ᗮ.reflection a`
-for the mirror image of a point `a` in that line. The method of images gives the Dirichlet Green
-kernel of `H` from the logarithmic kernel `Φ = TauCeti.planarNewtonianKernel`,
-`Φ z = -(2π)⁻¹ log ‖z‖`:
+Let $`v` be a unit vector of the plane $`\mathbb{C}` and let
+$`H = \{z \mid 0 < \langle v, z\rangle\}` be the open half-plane with inward unit normal $`v`,
+bounded by the line $`\langle v, z\rangle = 0`. Write
+$`a^* = \operatorname{reflection}_{(\mathbb{R} v)^{\perp}}(a)` for the mirror image of a point $`a`
+in that line. The method of images gives the Dirichlet Green kernel of $`H` from the logarithmic
+kernel {forward_lean}`Φ = TauCeti.planarNewtonianKernel`, $`\Phi z = -(2\pi)^{-1} \log \|z\|`:
 
-`G(a, z) = Φ(z - a) - Φ(z - a*)`
+$`G(a, z) = \Phi(z - a) - \Phi(z - a^*)`
 
-(`TauCeti.planarGreenKernelHalfPlane`). This is the case `n = 2` that the Newtonian
-normalization of `TauCeti.halfSpaceGreenKernel` does not cover. The kernel
+({forward}`TauCeti.planarGreenKernelHalfPlane`). This is the case $`n = 2` that the Newtonian
+normalization of {name}`TauCeti.halfSpaceGreenKernel` does not cover. The kernel
 
 * is symmetric in its two arguments and odd under reflection in the boundary line, in either
   argument;
 * vanishes when either argument lies on the boundary line, is positive at distinct points of
-  `H` and nonnegative on its closure away from the pole;
-* is harmonic away from the pole and its image, and its regular part `G(a, ·) - Φ(· - a)` is
-  harmonic throughout `H`;
-* tends to `0` at infinity;
-* has distributional Laplacian `-Δ G(a, ·) = δₐ - δ_{a*}` on the whole plane, hence
-  `-Δ G(a, ·) = δₐ` against `C²` functions with compact support in the closed half-plane;
-* has outward normal derivative on the boundary line equal to minus the half-space Poisson
-  kernel of dimension two, `⟪v, a⟫ / (π ‖z - a‖²)`, in the coordinates
-  `Complex.orthonormalBasisOneI` of `EuclideanSpace ℝ (Fin 2)`, which is the kernel of the
-  half-space Poisson integral `TauCeti.halfSpacePoissonIntegral` in dimension two.
+  $`H` and nonnegative on its closure away from the pole;
+* is harmonic away from the pole and its image, and its regular part
+  $`G(a, \cdot) - \Phi(\cdot - a)` is harmonic throughout $`H`;
+* tends to $`0` at infinity;
+* has distributional Laplacian $`-\Delta G(a, \cdot) = \delta_a - \delta_{a^*}` on the whole plane,
+  hence $`-\Delta G(a, \cdot) = \delta_a` against $`C^2` functions with compact support in the
+  closed half-plane;
+* has outward normal derivative on the boundary line equal to minus the half-space Poisson kernel of
+  dimension two, $`\langle v, a\rangle / (\pi \|z - a\|^2)`, in the coordinates
+  {name}`Complex.orthonormalBasisOneI` of {lean}`EuclideanSpace ℝ (Fin 2)`, which is the kernel of
+  the half-space Poisson integral
+  {name (scope := "TauCeti.Analysis.PDE.PoissonIntegral.HalfSpace")}`TauCeti.halfSpacePoissonIntegral`
+  in dimension two.
 
 The kernel serves the representation of solutions near a flat boundary in dimension two, where
 the image construction with the logarithmic kernel replaces the power-law kernel of the
@@ -44,21 +51,23 @@ higher-dimensional half-space.
 
 ## Main declarations
 
-* `TauCeti.planarGreenKernelHalfPlane`: the Green kernel of the half-plane.
-* `TauCeti.planarGreenKernelHalfPlane_pos`: positivity in the open half-plane.
-* `TauCeti.harmonicOnNhd_planarGreenKernelHalfPlane`: harmonicity away from the pole.
-* `TauCeti.tendsto_planarGreenKernelHalfPlane_cocompact`: decay at infinity.
-* `TauCeti.integral_laplacian_mul_planarGreenKernelHalfPlane_of_inner_neg`: `-Δ G(a, ·) = δₐ`.
-* `TauCeti.fderiv_planarGreenKernelHalfPlane_normal`: the outward normal derivative on the
+* {forward}`TauCeti.planarGreenKernelHalfPlane`: the Green kernel of the half-plane.
+* {forward}`TauCeti.planarGreenKernelHalfPlane_pos`: positivity in the open half-plane.
+* {forward}`TauCeti.harmonicOnNhd_planarGreenKernelHalfPlane`: harmonicity away from the pole.
+* {forward}`TauCeti.tendsto_planarGreenKernelHalfPlane_cocompact`: decay at infinity.
+* {forward}`TauCeti.integral_laplacian_mul_planarGreenKernelHalfPlane_of_inner_neg`:
+  $`-\Delta G(a, \cdot) = \delta_a`.
+* {forward}`TauCeti.fderiv_planarGreenKernelHalfPlane_normal`: the outward normal derivative on the
   boundary is minus the Poisson kernel.
-* `TauCeti.halfSpacePoissonKernel_orthonormalBasisOneI_repr`: the two-dimensional half-space
-  Poisson kernel in the coordinates `Complex.orthonormalBasisOneI` is `⟪v, a⟫ / (π ‖z - a‖²)`.
+* {forward}`TauCeti.halfSpacePoissonKernel_orthonormalBasisOneI_repr`: the two-dimensional
+  half-space Poisson kernel in the coordinates {name}`Complex.orthonormalBasisOneI` is
+  $`\langle v, a\rangle / (\pi \|z - a\|^2)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.4 (Green's function for a
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.4 (Green's function for a
   half-space by reflection).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.5.
 -/
 
@@ -73,9 +82,10 @@ open scoped RealInnerProductSpace
 
 local notation "U" => {w : ℂ // ‖w‖ = 1}
 
-/-- The Dirichlet Green kernel of the half-plane `0 < ⟪v, z⟫` with inward unit normal `v`,
-evaluated at the pole `a` and the variable `z`: the logarithmic kernel with pole `a` minus the
-logarithmic kernel with pole at the mirror image of `a` in the boundary line. -/
+/-- The Dirichlet Green kernel of the half-plane {lean}`0 < ⟪(v : ℂ), z⟫_ℝ` with inward unit normal
+{lean}`v`, evaluated at the pole {lean}`a` and the variable {lean}`z`: the logarithmic kernel with
+pole {lean}`a` minus the logarithmic kernel with pole at the mirror image of {lean}`a` in the
+boundary line. -/
 def planarGreenKernelHalfPlane (v : {w : ℂ // ‖w‖ = 1}) (a z : ℂ) : ℝ :=
   planarNewtonianKernel (z - a) - planarNewtonianKernel (z - (ℝ ∙ (v : ℂ))ᗮ.reflection a)
 
@@ -124,7 +134,7 @@ theorem planarGreenKernelHalfPlane_comm (v : U) (a z : ℂ) :
   rw [planarGreenKernelHalfPlane_def, reflection_orthogonal_singleton_eq_self_iff.2 ha,
     sub_self]
 
-/-- The half-plane Green kernel is `(2π)⁻¹ (log ‖z - a*‖ - log ‖z - a‖)`. -/
+/-- The half-plane Green kernel is $`(2\pi)^{-1} (\log \|z - a^*\| - \log \|z - a\|)`. -/
 private theorem planarGreenKernelHalfPlane_eq_mul_log_sub (v : U) (a z : ℂ) :
     planarGreenKernelHalfPlane v a z =
       (2 * Real.pi)⁻¹ * (Real.log ‖z - (ℝ ∙ (v : ℂ))ᗮ.reflection a‖ - Real.log ‖z - a‖) := by
@@ -169,8 +179,8 @@ theorem harmonicAt_planarGreenKernelHalfPlane_left {v : U} {a z : ℂ} (haz : a 
   simp_rw [planarGreenKernelHalfPlane_comm v _ z]
   exact harmonicAt_planarGreenKernelHalfPlane haz haz'
 
-/-- For a pole in the closed half-plane, the regular part `G(a, ·) - Φ(· - a)` of the half-plane
-Green kernel is harmonic on the whole open half-plane, including at the pole. -/
+/-- For a pole in the closed half-plane, the regular part $`G(a, \cdot) - \Phi(\cdot - a)` of the
+half-plane Green kernel is harmonic on the whole open half-plane, including at the pole. -/
 theorem harmonicOnNhd_planarGreenKernelHalfPlane_sub_planarNewtonianKernel {v : U} {a : ℂ}
     (ha : 0 ≤ ⟪(v : ℂ), a⟫_ℝ) :
     HarmonicOnNhd (fun z ↦ planarGreenKernelHalfPlane v a z - planarNewtonianKernel (z - a))
@@ -180,7 +190,7 @@ theorem harmonicOnNhd_planarGreenKernelHalfPlane_sub_planarNewtonianKernel {v : 
   exact (harmonicAt_planarNewtonianKernel_sub
     (ne_reflection_orthogonal_singleton_of_inner_ne_neg (by linarith [hz.out]))).neg
 
-/-- **The half-plane Green kernel vanishes at infinity.** -/
+/-- *The half-plane Green kernel vanishes at infinity.* -/
 theorem tendsto_planarGreenKernelHalfPlane_cocompact (v : U) (a : ℂ) :
     Tendsto (planarGreenKernelHalfPlane v a) (cocompact ℂ) (𝓝 0) := by
   have h := (tendsto_planarNewtonianKernel_sub_sub_cocompact a).sub
@@ -190,9 +200,10 @@ theorem tendsto_planarGreenKernelHalfPlane_cocompact (v : U) (a : ℂ) :
   rw [planarGreenKernelHalfPlane_def]
   ring
 
-/-- **The distributional Laplacian of the half-plane Green kernel on the plane.** For every
-`C²` function `f` with compact support on `ℂ`, `∫ Δ f · G(a, ·) = -f a + f a*`: that is,
-`-Δ G(a, ·) = δₐ - δ_{a*}` in the sense of distributions. -/
+/-- *The distributional Laplacian of the half-plane Green kernel on the plane.* For every $`C^2`
+function {lean}`f` with compact support on $`\mathbb{C}`,
+$`\int \Delta f \cdot G(a, \cdot) = -f(a) + f(a^*)`: that is,
+$`-\Delta G(a, \cdot) = \delta_a - \delta_{a^*}` in the sense of distributions. -/
 theorem integral_laplacian_mul_planarGreenKernelHalfPlane {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f)
     (hc : HasCompactSupport f) (v : U) (a : ℂ) :
     ∫ z, Δ f z * planarGreenKernelHalfPlane v a z =
@@ -204,9 +215,9 @@ theorem integral_laplacian_mul_planarGreenKernelHalfPlane {f : ℂ → ℝ} (hf 
     integral_laplacian_mul_planarNewtonianKernel_sub hf hc]
   ring
 
-/-- **The half-plane Green kernel is a fundamental solution of `-Δ` in the half-plane.** For a
-pole `a` in the open half-plane and every `C²` function `f` with compact support that vanishes
-on the open complementary half-plane, `∫ Δ f · G(a, ·) = -f a`. -/
+/-- *The half-plane Green kernel is a fundamental solution of $`-\Delta` in the half-plane.* For a
+pole {lean}`a` in the open half-plane and every $`C^2` function {lean}`f` with compact support that
+vanishes on the open complementary half-plane, $`\int \Delta f \cdot G(a, \cdot) = -f(a)`. -/
 theorem integral_laplacian_mul_planarGreenKernelHalfPlane_of_inner_neg {f : ℂ → ℝ}
     (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) {v : U} {a : ℂ} (ha : 0 < ⟪(v : ℂ), a⟫_ℝ)
     (hf₀ : ∀ z, ⟪(v : ℂ), z⟫_ℝ < 0 → f z = 0) :
@@ -226,7 +237,7 @@ theorem hasFDerivAt_planarGreenKernelHalfPlane {v : U} {a z : ℂ} (hza : z ≠ 
   (hasFDerivAt_planarNewtonianKernel_sub hza).sub (hasFDerivAt_planarNewtonianKernel_sub hza')
 
 /-- On the boundary line, the derivative of the half-plane Green kernel in the outward normal
-direction `-v` is `-⟪v, a⟫ / (π ‖z - a‖²)`. -/
+direction $`-v` is $`-\langle v, a\rangle / (\pi \|z - a\|^2)`. -/
 theorem fderiv_planarGreenKernelHalfPlane_normal_eq_neg_div {v : U} {a z : ℂ}
     (hz : ⟪(v : ℂ), z⟫_ℝ = 0) (hza : z ≠ a) :
     fderiv ℝ (planarGreenKernelHalfPlane v a) z (-(v : ℂ)) =
@@ -247,8 +258,9 @@ theorem fderiv_planarGreenKernelHalfPlane_normal_eq_neg_div {v : U} {a z : ℂ}
   ring
 
 /-- The half-space Poisson kernel of dimension two, read in the coordinates
-`Complex.orthonormalBasisOneI` of `EuclideanSpace ℝ (Fin 2)`, is `⟪v, a⟫ / (π ‖z - a‖²)` for a unit
-normal `v`, a pole `a` and a point `z` of `ℂ`. -/
+{name}`Complex.orthonormalBasisOneI` of {lean}`EuclideanSpace ℝ (Fin 2)`, is
+$`\langle v, a\rangle / (\pi \|z - a\|^2)` for a unit normal {lean}`v`, a pole {lean}`a` and a point
+{lean}`z` of $`\mathbb{C}`. -/
 theorem halfSpacePoissonKernel_orthonormalBasisOneI_repr (v : U) (a z : ℂ) :
     halfSpacePoissonKernel 2
         ⟨Complex.orthonormalBasisOneI.repr v, by simpa using v.property⟩
@@ -261,10 +273,10 @@ theorem halfSpacePoissonKernel_orthonormalBasisOneI_repr (v : U) (a z : ℂ) :
   push_cast
   ring
 
-/-- **The outward normal derivative of the half-plane Green kernel is minus the Poisson kernel.**
-On the boundary line, the derivative of `G(a, ·)` in the outward normal direction `-v` is minus
+/-- *The outward normal derivative of the half-plane Green kernel is minus the Poisson kernel.* On
+the boundary line, the derivative of $`G(a, \cdot)` in the outward normal direction $`-v` is minus
 the half-space Poisson kernel of dimension two, read in the coordinates
-`Complex.orthonormalBasisOneI` of `EuclideanSpace ℝ (Fin 2)`. -/
+{name}`Complex.orthonormalBasisOneI` of {lean}`EuclideanSpace ℝ (Fin 2)`. -/
 theorem fderiv_planarGreenKernelHalfPlane_normal {v : U} {a z : ℂ}
     (hz : ⟪(v : ℂ), z⟫_ℝ = 0) (hza : z ≠ a) :
     fderiv ℝ (planarGreenKernelHalfPlane v a) z (-(v : ℂ)) =

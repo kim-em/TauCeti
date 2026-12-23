@@ -7,55 +7,66 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Interpolation.Basic
 public import Mathlib.Analysis.Normed.Lp.lpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded order-one parabolic Hölder maps
 
-`ParabolicC1HolderSpace α E F a b` is the space `C_{par,b}^{1+α}` on the closed slab
-`E × [a, b]`: bounded continuous maps `u` with a bounded spatial gradient `D_x u` that is
-parabolically `α`-Hölder, and whose time slices `t ↦ u (x, t)` are `(1 + α) / 2`-Hölder,
-uniformly in `x`. In the parabolic scaling one time derivative counts as two spatial ones, so the
-time regularity of an order-one map is the fractional exponent `(1 + α) / 2`; it is not
-controlled by the other terms, and the temporal seminorm is part of the norm.
+{forward}`TauCeti.ParabolicC1HolderSpace` α E F a b is the space $`C_{\mathrm{par},b}^{1+\alpha}` on
+the closed slab $`E \times [a, b]`: bounded continuous maps $`u` with a bounded spatial gradient
+$`D_x u` that is parabolically $`\alpha`-Hölder, and whose time slices $`t \mapsto u (x, t)` are
+$`(1 + \alpha) / 2`-Hölder, uniformly in $`x`. In the parabolic scaling one time derivative counts
+as two spatial ones, so the time regularity of an order-one map is the fractional exponent
+$`(1 + \alpha) / 2`; it is not controlled by the other terms, and the temporal seminorm is part of
+the norm.
 
-An element is represented by its value, its gradient in `HolderSpace α`, and the family of its
-time slices in `HolderSpace ((1 + α) / 2)`, bounded uniformly in `x` (an `ℓ^∞` family), subject
-to the conditions that the gradient is the spatial Fréchet derivative of the value and the slices
-are the time slices of the value. These conditions are closed, which gives completeness. The norm
-is the sum of the three field norms; it is equivalent, with constants `1` and `2`, to the norm
+An element is represented by its value, its gradient in
+{forward_lean (ns := TauCeti.ParabolicC1HolderSpace)}`HolderSpace α`, and the family of its time
+slices in {forward_lean (ns := TauCeti.ParabolicC1HolderSpace)}`HolderSpace ((1 + α) / 2)`, bounded
+uniformly in $`x` (an $`\mathcal{l}^{\infty}` family), subject to the conditions that the gradient
+is the spatial Fréchet derivative of the value and the slices are the time slices of the value.
+These conditions are closed, which gives completeness. The norm is the sum of the three field norms;
+it is equivalent, with constants $`1` and $`2`, to the norm
 
-`‖u‖_∞ + ‖D_x u‖_∞ + [D_x u]_{α,par} + [u]_{t,(1+α)/2}`
+$`\|u\|_\infty + \|D_x u\|_\infty + [D_x u]_{\alpha,\mathrm{par}} + [u]_{t,(1+\alpha)/2}`
 
-(`ParabolicC1HolderSpace.fullNorm_le_norm_le`).
+({forward (full := TauCeti.ParabolicC1HolderSpace.fullNorm_le_norm_le)}`ParabolicC1HolderSpace.fullNorm_le_norm_le`).
 
-The order-one space sits between `C_b^{α,α/2}`, the parabolic `HolderSpace α`, and the order-two
-space `ParabolicC2HolderSpace`. This file proves the continuous inclusions between these
-consecutive orders, and that the spatial gradient lowers the order by one: it maps
-`C_b^{2+α,1+α/2}` boundedly into the order-one space of gradient-valued maps. The inclusions need
-`α ≤ 1`; the gradient map holds for every `α`.
+The order-one space sits between $`C_b^{\alpha,\alpha/2}`, the parabolic
+{forward_lean (ns := TauCeti.ParabolicC1HolderSpace)}`HolderSpace α`, and the order-two space
+{forward_lean (ns := TauCeti.ParabolicC1HolderSpace)}`ParabolicC2HolderSpace`. This file proves the
+continuous inclusions between these consecutive orders, and that the spatial gradient lowers the
+order by one: it maps $`C_b^{2+\alpha,1+\alpha/2}` boundedly into the order-one space of
+gradient-valued maps. The inclusions need $`\alpha \le 1`; the gradient map holds for every
+$`\alpha`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC1HolderSpace`: bounded order-one parabolic Hölder maps, a Banach space when
-  the codomain is complete.
-* `TauCeti.ParabolicC1HolderSpace.valueL`, `TauCeti.ParabolicC1HolderSpace.spatialFDerivL`: the
-  value and the Hölder gradient, as continuous linear maps.
-* `TauCeti.ParabolicC1HolderSpace.mk`: the constructor from a value, a Hölder gradient and a
-  finite temporal seminorm.
-* `TauCeti.ParabolicC1HolderSpace.timeSliceL` and `TauCeti.ParabolicC1HolderSpace.norm_eq`: the
-  `ℓ^∞` family of Hölder time slices, and the norm as the sum of the three field norms.
-* `TauCeti.ParabolicC1HolderSpace.timeEHolderNorm_le_nnnorm` and
-  `TauCeti.ParabolicC1HolderSpace.fullNorm_le_norm_le`: the temporal seminorm and the comparison
-  with the full parabolic norm.
-* `TauCeti.ParabolicC1HolderSpace.valueHolderL`: the inclusion into `C_b^{α,α/2}`.
-* `TauCeti.ParabolicC2HolderSpace.toC1L`: the inclusion of `C_b^{2+α,1+α/2}`.
-* `TauCeti.ParabolicC2HolderSpace.spatialFDerivC1L`: the spatial gradient as a map from
-  `C_b^{2+α,1+α/2}` to the order-one space.
+* {forward}`TauCeti.ParabolicC1HolderSpace`: bounded order-one parabolic Hölder maps, a Banach space
+  when the codomain is complete.
+* {forward}`TauCeti.ParabolicC1HolderSpace.valueL`,
+  {forward}`TauCeti.ParabolicC1HolderSpace.spatialFDerivL`: the value and the Hölder gradient, as
+  continuous linear maps.
+* {forward}`TauCeti.ParabolicC1HolderSpace.mk`: the constructor from a value, a Hölder gradient and
+  a finite temporal seminorm.
+* {forward}`TauCeti.ParabolicC1HolderSpace.timeSliceL` and
+  {forward}`TauCeti.ParabolicC1HolderSpace.norm_eq`: the $`\mathcal{l}^{\infty}` family of Hölder
+  time slices, and the norm as the sum of the three field norms.
+* {forward}`TauCeti.ParabolicC1HolderSpace.timeEHolderNorm_le_nnnorm` and
+  {forward}`TauCeti.ParabolicC1HolderSpace.fullNorm_le_norm_le`: the temporal seminorm and the
+  comparison with the full parabolic norm.
+* {forward}`TauCeti.ParabolicC1HolderSpace.valueHolderL`: the inclusion into
+  $`C_b^{\alpha,\alpha/2}`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.toC1L`: the inclusion of $`C_b^{2+\alpha,1+\alpha/2}`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.spatialFDerivC1L`: the spatial gradient as a map from
+  $`C_b^{2+\alpha,1+\alpha/2}` to the order-one space.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 3.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 3.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -73,8 +84,8 @@ variable {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace ParabolicC1HolderSpace
 
 variable (α E F a b) in
-/-- The ambient jet space: the value, the Hölder gradient and the `ℓ^∞` family of Hölder time
-slices, with the `ℓ¹` norm. -/
+/-- The ambient jet space: the value, the Hölder gradient and the $`\mathcal{l}^{\infty}` family of
+Hölder time slices, with the $`\mathcal{l}^1` norm. -/
 private abbrev Jet := WithLp 1 ((slab (E := E) a b →ᵇ F) ×
   WithLp 1 (HolderSpace α (slab (E := E) a b) (E →L[ℝ] F) ×
     lp (fun _ : E ↦ HolderSpace ((1 + α) / 2) (Icc a b) F) ∞))
@@ -97,10 +108,11 @@ private def IsJetGraph (J : Jet α E F a b) : Prop :=
 end ParabolicC1HolderSpace
 
 variable (α E F a b) in
-/-- Bounded order-one parabolic Hölder maps on the closed slab `E × [a, b]`: bounded continuous
-maps with a parabolically `α`-Hölder spatial gradient and `(1 + α) / 2`-Hölder time slices,
-uniformly in space. The norm is the sum of the supremum norm, the Hölder norm of the gradient,
-and the supremum over `x` of the Hölder norms of the time slices. -/
+/-- Bounded order-one parabolic Hölder maps on the closed slab $`E \times [a, b]`: bounded
+continuous maps with a parabolically {lean}`α`-Hölder spatial gradient and
+$`(1 + \alpha) / 2`-Hölder time slices, uniformly in space. The norm is the sum of the supremum
+norm, the Hölder norm of the gradient, and the supremum over $`x` of the Hölder norms of the time
+slices. -/
 -- Exposure is needed for the module compiler to construct instances on this graph alias;
 -- the final irreducibility attribute keeps consumers at the characteristic API boundary.
 @[expose] def ParabolicC1HolderSpace : Type _ :=
@@ -166,7 +178,7 @@ def spatialFDerivL :
     ParabolicC1HolderSpace α E F a b →L[ℝ] HolderSpace α (slab (E := E) a b) (E →L[ℝ] F) :=
   gradJetL.comp toJetL
 
-/-- The family of Hölder time slices `x ↦ (t ↦ u (x, t))`. -/
+/-- The family of Hölder time slices $`x \mapsto (t \mapsto u (x, t))`. -/
 def timeSliceL : ParabolicC1HolderSpace α E F a b →L[ℝ]
     lp (fun _ : E ↦ HolderSpace ((1 + α) / 2) (Icc a b) F) ∞ :=
   sliceJetL.comp toJetL
@@ -208,7 +220,7 @@ theorem fderiv_eq (f : ParabolicC1HolderSpace α E F a b) (t : Icc a b) (x : E) 
     fderiv ℝ (fun y ↦ f (slabMk y t)) x = spatialFDerivL f (slabMk x t) :=
   (f.hasSpatialFDerivAt t x).fderiv
 
-/-- The time slice at `x` is the map `t ↦ u (x, t)`. -/
+/-- The time slice at {lean}`x` is the map $`t \mapsto u (x, t)`. -/
 @[simp]
 theorem timeSliceL_apply (f : ParabolicC1HolderSpace α E F a b) (x : E) (t : Icc a b) :
     timeSliceL f x t = f (slabMk x t) :=
@@ -230,7 +242,7 @@ theorem norm_eq (f : ParabolicC1HolderSpace α E F a b) :
   -- The three field maps are the `WithLp` projections composed with `toJetL`.
   rfl
 
-/-- Each time slice is `(1 + α) / 2`-Hölder, with the Hölder seminorm bounded by the norm of
+/-- Each time slice is $`(1 + \alpha) / 2`-Hölder, with the Hölder seminorm bounded by the norm of
 the family of slices. -/
 private theorem eHolderNorm_timeSlice_le (f : ParabolicC1HolderSpace α E F a b) (x : E) :
     eHolderNorm ((1 + α) / 2) (fun t : Icc a b ↦ f (slabMk x t)) ≤ ‖timeSliceL f‖₊ := by
@@ -247,9 +259,9 @@ private theorem timeEHolderNorm_le_nnnorm_timeSliceL (f : ParabolicC1HolderSpace
     timeEHolderNorm ((1 + α) / 2) (f : slab (E := E) a b → F) ≤ ‖timeSliceL f‖₊ :=
   timeEHolderNorm_le_iff.2 fun x ↦ eHolderNorm_le_iff.1 (f.eHolderNorm_timeSlice_le x)
 
-/-- **The temporal seminorm is controlled by the norm.** The temporal `(1 + α) / 2`-seminorm
-`[u]_{t,(1+α)/2}`, the supremum over `x` of the Hölder seminorms of the time slices, is at most
-the norm. -/
+/-- *The temporal seminorm is controlled by the norm.* The temporal $`(1 + \alpha) / 2`-seminorm
+$`[u]_{t,(1+\alpha)/2}`, the supremum over $`x` of the Hölder seminorms of the time slices, is at
+most the norm. -/
 theorem timeEHolderNorm_le_nnnorm (f : ParabolicC1HolderSpace α E F a b) :
     timeEHolderNorm ((1 + α) / 2) (f : slab (E := E) a b → F) ≤ ‖f‖₊ := by
   refine f.timeEHolderNorm_le_nnnorm_timeSliceL.trans ?_
@@ -261,20 +273,21 @@ theorem timeEHolderNorm_lt_top (f : ParabolicC1HolderSpace α E F a b) :
     timeEHolderNorm ((1 + α) / 2) (f : slab (E := E) a b → F) < ∞ :=
   f.timeEHolderNorm_le_nnnorm.trans_lt ENNReal.coe_lt_top
 
-/-- Each time slice `t ↦ u (x, t)` is `(1 + α) / 2`-Hölder. -/
+/-- Each time slice $`t \mapsto u (x, t)` is $`(1 + \alpha) / 2`-Hölder. -/
 theorem memHolder_timeSlice (f : ParabolicC1HolderSpace α E F a b) (x : E) :
     MemHolder ((1 + α) / 2) fun t : Icc a b ↦ f (slabMk x t) := by
   have hm := (timeSliceL f x).memHolder
   rwa [HolderSpace.coe_toBoundedContinuousFunction, coe_timeSliceL] at hm
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] in
-/-- Composing with the time slice at `x` gives the time slice `t ↦ u (x, t)`. -/
+/-- Composing with the time slice at {lean}`x` gives the time slice $`t \mapsto u (x, t)`. -/
 private theorem coe_compContinuous_timeSlice (u : slab (E := E) a b →ᵇ F) (x : E) :
     (u.compContinuous (timeSlice x) : Icc a b → F) = fun t ↦ u (slabMk x t) :=
   funext fun t ↦ by rw [BoundedContinuousFunction.compContinuous_apply, timeSlice_apply]
 
 omit [NormedSpace ℝ E] in
-/-- The norm of the Hölder time slice of `u` at `x` is at most `‖u‖_∞ + [u]_{t,(1+α)/2}`. -/
+/-- The norm of the Hölder time slice of {lean}`u` at {lean}`x` is at most
+$`\|u\|_{\infty} + [u]_{t,(1+\alpha)/2}`. -/
 private theorem norm_sliceHolder_le (u : slab (E := E) a b →ᵇ F)
     (ht : timeEHolderNorm ((1 + α) / 2) (u : slab (E := E) a b → F) < ∞) (x : E)
     (hx : MemHolder ((1 + α) / 2) (u.compContinuous (timeSlice x) : Icc a b → F)) :
@@ -287,8 +300,8 @@ private theorem norm_sliceHolder_le (u : slab (E := E) a b →ᵇ F)
       coe_compContinuous_timeSlice]
     exact ENNReal.toReal_mono ht.ne (eHolderNorm_le_timeEHolderNorm _ _ x)
 
-/-- The `ℓ^∞` family of Hölder time slices of a bounded continuous map with finite temporal
-seminorm. -/
+/-- The $`\mathcal{l}^{\infty}` family of Hölder time slices of a bounded continuous map with finite
+temporal seminorm. -/
 private def sliceFamily (u : slab (E := E) a b →ᵇ F)
     (ht : timeEHolderNorm ((1 + α) / 2) (u : slab (E := E) a b → F) < ∞) :
     lp (fun _ : E ↦ HolderSpace ((1 + α) / 2) (Icc a b) F) ∞ :=
@@ -313,7 +326,7 @@ private theorem norm_sliceFamily_le (u : slab (E := E) a b →ᵇ F)
   lp.norm_le_of_forall_le (by positivity) fun x ↦ norm_sliceHolder_le u ht x _
 
 /-- Construct an element from its value, its Hölder gradient, the derivative identity and the
-finiteness of the temporal `(1 + α) / 2`-seminorm. -/
+finiteness of the temporal $`(1 + \alpha) / 2`-seminorm. -/
 def mk (u : slab (E := E) a b →ᵇ F) (ux : HolderSpace α (slab (E := E) a b) (E →L[ℝ] F))
     (hx : ∀ t x, HasFDerivAt (fun y ↦ u (slabMk y t)) (ux (slabMk x t)) x)
     (ht : timeEHolderNorm ((1 + α) / 2) (u : slab (E := E) a b → F) < ∞) :
@@ -336,8 +349,9 @@ private theorem timeSliceL_mk (u ux hx ht) :
     timeSliceL (mk (α := α) (E := E) (F := F) (a := a) (b := b) u ux hx ht) =
       sliceFamily u ht := (rfl)
 
-/-- The norm of a constructed element is at most `2 ‖u‖_∞ + ‖D_x u‖_{α,par} + [u]_{t,(1+α)/2}`,
-with the Hölder norm of the gradient. -/
+/-- The norm of a constructed element is at most
+$`2 \|u\|_\infty + \|D_x u\|_{\alpha,\mathrm{par}} + [u]_{t,(1+\alpha)/2}`, with the Hölder norm of
+the gradient. -/
 theorem norm_mk_le (u ux hx ht) :
     ‖mk (α := α) (E := E) (F := F) (a := a) (b := b) u ux hx ht‖ ≤
       2 * ‖u‖ + ‖ux‖ + (timeEHolderNorm ((1 + α) / 2) (u : slab (E := E) a b → F)).toReal := by
@@ -372,7 +386,7 @@ theorem norm_spatialFDerivL_le (f : ParabolicC1HolderSpace α E F a b) :
   linarith [norm_nonneg (valueL f), norm_nonneg (timeSliceL f)]
 
 /-- The full order-one parabolic norm
-`‖u‖_∞ + ‖D_x u‖_∞ + [D_x u]_{α,par} + [u]_{t,(1+α)/2}`. -/
+$`\|u\|_\infty + \|D_x u\|_\infty + [D_x u]_{\alpha,\mathrm{par}} + [u]_{t,(1+\alpha)/2}`. -/
 def fullNorm (f : ParabolicC1HolderSpace α E F a b) : ℝ :=
   ‖valueL f‖ + ‖spatialFDerivL f‖ +
     (timeEHolderNorm ((1 + α) / 2) (f : slab (E := E) a b → F)).toReal
@@ -383,7 +397,7 @@ theorem fullNorm_def (f : ParabolicC1HolderSpace α E F a b) :
     f.fullNorm = ‖valueL f‖ + ‖spatialFDerivL f‖ +
       (timeEHolderNorm ((1 + α) / 2) (f : slab (E := E) a b → F)).toReal := (rfl)
 
-/-- The norm and the full parabolic norm are equivalent with constants `1` and `2`. -/
+/-- The norm and the full parabolic norm are equivalent with constants $`1` and $`2`. -/
 theorem fullNorm_le_norm_le (f : ParabolicC1HolderSpace α E F a b) :
     f.fullNorm ≤ ‖f‖ ∧ ‖f‖ ≤ 2 * f.fullNorm := by
   have hT : (timeEHolderNorm ((1 + α) / 2) (f : slab (E := E) a b → F)).toReal ≤
@@ -431,11 +445,11 @@ instance [CompleteSpace F] : CompleteSpace (ParabolicC1HolderSpace α E F a b) :
   unfold ParabolicC1HolderSpace
   exact (isClosed_isJetGraph (α := α) (E := E) (F := F)).completeSpace_coe
 
-/-! ### The inclusion into `C_b^{α,α/2}` -/
+/-! ### The inclusion into $`C_b^{\alpha,\alpha/2}` -/
 
-/-- For `α ≤ 1`, the parabolic `α`-seminorm of the value is at most
-`‖D_x u‖_∞ + [u]_{t,(1+α)/2} + 4 ‖u‖_∞`: a bounded gradient makes the spatial slices Lipschitz,
-and `α / 2 ≤ (1 + α) / 2`. -/
+/-- For $`\alpha \le 1`, the parabolic {lean}`α`-seminorm of the value is at most
+$`\|D_x u\|_{\infty} + [u]_{t,(1+\alpha)/2} + 4 \|u\|_{\infty}`: a bounded gradient makes the
+spatial slices Lipschitz, and $`\alpha / 2 \le (1 + \alpha) / 2`. -/
 private theorem eHolderNorm_le (hα : α ≤ 1) (f : ParabolicC1HolderSpace α E F a b) :
     eHolderNorm α (f : slab (E := E) a b → F) ≤
       ↑(‖(spatialFDerivL f).toBoundedContinuousFunction‖₊ +
@@ -467,14 +481,14 @@ private theorem eHolderNorm_le (hα : α ≤ 1) (f : ParabolicC1HolderSpace α E
   congr 1
   ring
 
-/-- For `α ≤ 1`, the value of a bounded order-one parabolic Hölder map is parabolically
-`α`-Hölder. -/
+/-- For $`\alpha \le 1`, the value of a bounded order-one parabolic Hölder map is parabolically
+{lean}`α`-Hölder. -/
 theorem memHolder_valueL (hα : α ≤ 1) (f : ParabolicC1HolderSpace α E F a b) :
     MemHolder α (valueL f : slab (E := E) a b → F) :=
   eHolderNorm_lt_top.1 ((f.eHolderNorm_le hα).trans_lt ENNReal.coe_lt_top)
 
-/-- For `α ≤ 1`, the inclusion `C_{par,b}^{1+α} → C_b^{α,α/2}`, as a continuous linear map of
-norm at most `5`. -/
+/-- For $`\alpha \le 1`, the inclusion $`C_{\mathrm{par},b}^{1+\alpha} \to C_b^{\alpha,\alpha/2}`,
+as a continuous linear map of norm at most $`5`. -/
 def valueHolderL (hα : α ≤ 1) :
     ParabolicC1HolderSpace α E F a b →L[ℝ] HolderSpace α (slab (E := E) a b) F :=
   LinearMap.mkContinuous
@@ -494,7 +508,7 @@ def valueHolderL (hα : α ≤ 1) :
       nlinarith [norm_nonneg (valueL f), NNReal.coe_nonneg (nnHolderNorm α
         ((spatialFDerivL f).toBoundedContinuousFunction : _ → _))]
 
-/-- The inclusion into `C_b^{α,α/2}` has operator norm at most `5`. -/
+/-- The inclusion into $`C_b^{\alpha,\alpha/2}` has operator norm at most $`5`. -/
 theorem norm_valueHolderL_le (hα : α ≤ 1) :
     ‖valueHolderL (E := E) (F := F) (a := a) (b := b) hα‖ ≤ 5 :=
   LinearMap.mkContinuous_norm_le _ (by norm_num) _
@@ -519,15 +533,16 @@ namespace ParabolicC2HolderSpace
 
 variable {hab : a < b}
 
-/-- For `α ≤ 1` the temporal exponent `(1 + α) / 2` of the order-one space is at most one. -/
+/-- For $`\alpha \le 1` the temporal exponent $`(1 + \alpha) / 2` of the order-one space is at most
+one. -/
 private theorem one_add_div_two_le_one (hα : α ≤ 1) : (1 + α) / 2 ≤ 1 := by
   rw [div_le_one₀ two_pos]
   calc 1 + α ≤ 1 + 1 := by gcongr
     _ = 2 := one_add_one_eq_two
 
-/-- For `α ≤ 1`, the inclusion `C_b^{2+α,1+α/2} → C_{par,b}^{1+α}`: an order-two map is
-an order-one map with the same value and gradient. It is a continuous linear map of norm at most
-`29`. -/
+/-- For $`\alpha \le 1`, the inclusion
+$`C_b^{2+\alpha,1+\alpha/2} \to C_{\mathrm{par},b}^{1+\alpha}`: an order-two map is an order-one map
+with the same value and gradient. It is a continuous linear map of norm at most $`29`. -/
 def toC1L (hα : α ≤ 1) : ParabolicC2HolderSpace α E F hab →L[ℝ]
     ParabolicC1HolderSpace α E F a b :=
   LinearMap.mkContinuous
@@ -554,7 +569,7 @@ def toC1L (hα : α ≤ 1) : ParabolicC2HolderSpace α E F hab →L[ℝ]
       simp only [LinearMap.coe_mk, AddHom.coe_mk]
       linarith
 
-/-- The inclusion into the order-one space has operator norm at most `29`. -/
+/-- The inclusion into the order-one space has operator norm at most $`29`. -/
 theorem norm_toC1L_le (hα : α ≤ 1) :
     ‖toC1L (E := E) (F := F) (hab := hab) hα‖ ≤ 29 :=
   LinearMap.mkContinuous_norm_le _ (by norm_num) _
@@ -573,16 +588,18 @@ theorem toC1L_apply (hα : α ≤ 1) (f : ParabolicC2HolderSpace α E F hab)
     (p : slab (E := E) a b) : toC1L hα f p = f p := by
   rw [← ParabolicC1HolderSpace.valueL_apply, valueL_toC1L, valueL_apply]
 
-/-- The inclusions `C_b^{2+α,1+α/2} → C_{par,b}^{1+α} → C_b^{α,α/2}` compose to the inclusion
-`valueHolderL` of the order-two space. -/
+/-- The inclusions
+$`C_b^{2+\alpha,1+\alpha/2} \to C_{\mathrm{par},b}^{1+\alpha} \to C_b^{\alpha,\alpha/2}` compose to
+the inclusion {name}`valueHolderL` of the order-two space. -/
 @[simp]
 theorem valueHolderL_toC1L (hα : α ≤ 1) (f : ParabolicC2HolderSpace α E F hab) :
     ParabolicC1HolderSpace.valueHolderL hα (toC1L hα f) = valueHolderL hα f :=
   HolderSpace.ext fun p ↦ by simp
 
-/-- **The spatial gradient lowers the order by one.** For every `α`, `u ↦ D_x u` maps
-`C_b^{2+α,1+α/2}` into the order-one space `C_{par,b}^{1+α}` of gradient-valued maps, whose
-gradient is the Hessian `D_x² u`. It is a continuous linear map of norm at most `2`. -/
+/-- *The spatial gradient lowers the order by one.* For every {lean}`α`, $`u \mapsto D_x u` maps
+$`C_b^{2+\alpha,1+\alpha/2}` into the order-one space $`C_{\mathrm{par},b}^{1+\alpha}` of
+gradient-valued maps, whose gradient is the Hessian $`D_x^2 u`. It is a continuous linear map of
+norm at most $`2`. -/
 def spatialFDerivC1L :
     ParabolicC2HolderSpace α E F hab →L[ℝ] ParabolicC1HolderSpace α E (E →L[ℝ] F) a b :=
   LinearMap.mkContinuous
@@ -598,7 +615,7 @@ def spatialFDerivC1L :
       simp only [LinearMap.coe_mk, AddHom.coe_mk]
       nlinarith [norm_nonneg (valueL f), norm_nonneg (timeDerivL f)]
 
-/-- The gradient map into the order-one space has operator norm at most `2`. -/
+/-- The gradient map into the order-one space has operator norm at most $`2`. -/
 theorem norm_spatialFDerivC1L_le : ‖spatialFDerivC1L (α := α) (E := E) (F := F) (hab := hab)‖ ≤ 2 :=
   LinearMap.mkContinuous_norm_le _ (by norm_num) _
 

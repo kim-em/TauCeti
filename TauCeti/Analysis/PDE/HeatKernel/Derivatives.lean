@@ -12,96 +12,106 @@ public import TauCeti.Analysis.PDE.HeatKernel.Bounds
 import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scale-invariant bounds on the space-time derivatives of the heat kernel
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the heat kernel
-`K_t(x) = (4πt)^(-n/2) exp(-‖x‖² / (4t))` has the parabolic scaling
-`D^m K_t(x) = t^(-(n + m) / 2) D^m K_1(t^(-1/2) x)`. This file turns that scaling into estimates
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the heat kernel
+$`K_t(x) = (4\pi t)^{-n/2} \exp(-\|x\|^2 / (4t))` has the parabolic scaling
+$`D^m K_t(x) = t^{-(n + m) / 2} D^m K_1(t^{-1/2} x)`. This file turns that scaling into estimates
 whose constants do not depend on the time, as needed for the Hölder estimates of heat potentials:
 
-* for all orders `j` in time and `m` in space,
-  `‖∂ₜ^j D^m K_t(x)‖ ≤ C t^(-(n + m + 2j) / 2) exp(-‖x‖² / (8t))` for all `t > 0`;
-* equivalently for `j = 0`, `‖D^m K_t(x)‖ ≤ C t^(-m / 2) K_{2t}(x)`;
-* rescaling the case `t = 1 / 4`, the derivatives of the Gaussian `exp(-c ‖x‖²)` satisfy
-  `‖D^m exp(-c ‖x‖²)‖ ≤ C c^(m / 2) exp(-c ‖x‖² / 2)` uniformly in `c ≥ 0`;
-* `‖D^m K_t(x)‖ ‖x‖^α ≤ C t^((α - m) / 2) K_{4t}(x)` for `α ≥ 0`;
-* consequently `∫ ‖D^m K_t(x)‖ ‖x‖^α dx ≤ C t^((α - m) / 2)`, in particular
-  `∫ ‖D^m K_t‖ ≤ C t^(-m / 2)`;
-* for time differences, `∫ ‖D^m K_b(x) - D^m K_a(x)‖ ‖x‖^α dx ≤ C (b - a) a^((α - m - 2) / 2)`
-  when `0 < a ≤ b ≤ 2a`, by the mean value theorem in time;
-* `∫ D^m K_t = 0` for `m ≥ 1`;
-* the weighted `L¹` norms scale exactly, `∫ ‖D^m K_t(x)‖ ‖x‖^α dx = c t^((α - m) / 2)`; for
-  `α ≥ 0`, `c > 0` on a nontrivial space, so they are integrable in time near `t = 0` exactly
-  when `m < α + 2`. In particular `∫₀^T ‖D²K_t‖_{L¹} dt = ∞`: in the second derivatives of heat
-  potentials the absolute values of the kernel are not enough, and the cancellation
-  `∫ D²K_t = 0` has to be combined with the Hölder continuity of the datum.
+* for all orders $`j` in time and $`m` in space,
+  $`\|\partial_t^j D^m K_t(x)\| \le C t^{-(n + m + 2j) / 2} \exp(-\|x\|^2 / (8t))` for all $`t > 0`;
+* equivalently for $`j = 0`, $`\|D^m K_t(x)\| \le C t^{-m / 2} K_{2t}(x)`;
+* rescaling the case $`t = 1 / 4`, the derivatives of the Gaussian $`\exp(-c \|x\|^2)` satisfy
+  $`\|D^m \exp(-c \|x\|^2)\| \le C c^{m / 2} \exp(-c \|x\|^2 / 2)` uniformly in $`c \ge 0`;
+* $`\|D^m K_t(x)\| \|x\|^{\alpha} \le C t^{(\alpha - m) / 2} K_{4t}(x)` for $`\alpha \ge 0`;
+* consequently $`\int \|D^m K_t(x)\| \|x\|^{\alpha} \, dx \le C t^{(\alpha - m) / 2}`, in particular
+  $`\int \|D^m K_t\| \le C t^{-m / 2}`;
+* for time differences,
+  $`\int \|D^m K_b(x) - D^m K_a(x)\| \|x\|^{\alpha} \, dx \le C (b - a) a^{(\alpha - m - 2) / 2}`
+  when $`0 < a \le b \le 2a`, by the mean value theorem in time;
+* $`\int D^m K_t = 0` for $`m \ge 1`;
+* the weighted $`L^1` norms scale exactly,
+  $`\int \|D^m K_t(x)\| \|x\|^{\alpha} \, dx = c t^{(\alpha - m) / 2}`; for $`\alpha \ge 0`,
+  $`c > 0` on a nontrivial space, so they are integrable in time near $`t = 0` exactly when
+  $`m < \alpha + 2`. In particular $`\int_0^T \|D^2K_t\|_{L^1} \, dt = \infty`: in the second
+  derivatives of heat potentials the absolute values of the kernel are not enough, and the
+  cancellation $`\int D^2K_t = 0` has to be combined with the Hölder continuity of the datum.
 
-Between two times, the parabolic scaling `(x, t) ↦ (r x, r² t)`, `r > 0`, multiplies the
-space-time derivatives by `r^(-(n + m + 2j))`: `∂ₛ^j D^m K_s(r x)` at `s = r² t` is
-`r^(-(n + m + 2j)) ∂ₛ^j D^m K_s(x)` at `s = t`, for every time `t`. The Gaussian majorant
-`t^(-(n + m + 2j) / 2) exp(-‖x‖² / (8t))` changes by the same factor, so the space-time bound holds
-at `(r x, r² t)` exactly when it holds, with the same constant, at `(x, t)`.
+Between two times, the parabolic scaling $`(x, t) \mapsto (r x, r^2 t)`, $`r > 0`, multiplies the
+space-time derivatives by $`r^{-(n + m + 2j)}`: $`\partial_s^j D^m K_s(r x)` at $`s = r^2 t` is
+$`r^{-(n + m + 2j)} \partial_s^j D^m K_s(x)` at $`s = t`, for every time $`t`. The Gaussian majorant
+$`t^{-(n + m + 2j) / 2} \exp(-\|x\|^2 / (8t))` changes by the same factor, so the space-time bound
+holds at $`(r x, r^2 t)` exactly when it holds, with the same constant, at $`(x, t)`.
 
-Every time derivative of `D^m K_s(x)` at `s = t` again has the scaling form `s^(-b) Ψ(s^(-1/2) x)`
-for a profile `Ψ` all of whose derivatives decay like `exp(-‖y‖² / 8)`, so the time bound
-reduces to a bound on the profile. The vanishing integral follows by integrating by parts against
-the constant function `1`.
+Every time derivative of $`D^m K_s(x)` at $`s = t` again has the scaling form
+$`s^{-b} \Psi(s^{-1/2} x)` for a profile $`\Psi` all of whose derivatives decay like
+$`\exp(-\|y\|^2 / 8)`, so the time bound reduces to a bound on the profile. The vanishing integral
+follows by integrating by parts against the constant function $`1`.
 
 ## Main declarations
 
-* `TauCeti.iteratedFDeriv_heatKernel_eq_rpow_smul`: parabolic scaling of the derivatives.
-* `TauCeti.iteratedFDeriv_heatKernel_sq_mul_smul`,
-  `TauCeti.iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul`: parabolic scaling between two
-  times, of the spatial and of the space-time derivatives.
-* `TauCeti.differentiableAt_iteratedFDeriv_heatKernel`: the spatial derivatives are
+* {forward}`TauCeti.iteratedFDeriv_heatKernel_eq_rpow_smul`: parabolic scaling of the derivatives.
+* {forward}`TauCeti.iteratedFDeriv_heatKernel_sq_mul_smul`,
+  {forward}`TauCeti.iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul`: parabolic scaling between
+  two times, of the spatial and of the space-time derivatives.
+* {forward}`TauCeti.differentiableAt_iteratedFDeriv_heatKernel`: the spatial derivatives are
   differentiable in time.
-* `TauCeti.exists_norm_iteratedDeriv_iteratedFDeriv_heatKernel_le`: Gaussian bounds on the
+* {forward}`TauCeti.exists_norm_iteratedDeriv_iteratedFDeriv_heatKernel_le`: Gaussian bounds on the
   space-time derivatives.
-* `TauCeti.norm_iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul_le_iff`: these bounds are
-  invariant under parabolic scaling.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_rpow_mul_exp`: the case of spatial
+* {forward}`TauCeti.norm_iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul_le_iff`: these bounds
+  are invariant under parabolic scaling.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_rpow_mul_exp`: the case of spatial
   derivatives.
-* `TauCeti.exists_norm_iteratedFDeriv_exp_neg_mul_norm_sq_le`: the derivatives of the Gaussian
-  `exp(-c ‖ξ‖²)` are `O(c^{k/2} exp(-c ‖ξ‖² / 2))`, uniformly in `c ≥ 0`.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_mul_rpow_mul_heatKernel`: the bound by
-  `C t^(-m / 2) K_{2t}(x)`.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_mul_rpow_le`: the weighted bound by
-  `C t^((α - m) / 2) K_{4t}(x)`.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_mul_heatKernel_Ioc`,
-  `TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_Ioc` and
-  `TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_le_Ioc`: pointwise Gaussian domination,
-  uniform spatial bounds and uniform `L¹` bounds on the time interval `(t₀ / 2, 2 * t₀]`.
-* `TauCeti.exists_eventually_norm_iteratedFDeriv_heatKernel_mul_rpow_le`: weighted derivative
-  bounds uniform in space for times near a positive time.
-* `TauCeti.integrable_norm_iteratedFDeriv_heatKernel_mul_rpow`: integrability of the weighted
-  derivatives.
-* `TauCeti.integrable_norm_rpow_mul_heatKernel`: integrability of the weight `‖x‖^α K_t(x)`.
-* `TauCeti.integrable_heatKernel_smul_apply`: integrability of `K_t(y) L y` for linear `L`.
-* `TauCeti.heatKernelMoment`: the absolute moment `∫ ‖y‖^α K_1(y) dy`.
-* `TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le`: the weighted `L¹` bound.
-* `TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_le`: the `L¹` bound.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le`,
-  `TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le`: the weighted bounds
-  on time differences.
-* `TauCeti.integral_iteratedFDeriv_heatKernel_eq_zero`: the derivatives have integral zero.
-* `TauCeti.integral_heatKernel_smul_apply_eq_zero`: the first moment `∫ K_t(y) L y dy` vanishes.
-* `TauCeti.integral_norm_iteratedFDeriv_heatKernel_mul_rpow`: exact parabolic scaling of the
-  weighted `L¹` norms.
-* `TauCeti.exists_iteratedFDeriv_heatKernel_ne_zero`,
-  `TauCeti.integral_norm_iteratedFDeriv_heatKernel_mul_rpow_pos`: on a nontrivial space no
-  derivative vanishes identically, and the weighted `L¹` norms are positive.
-* `TauCeti.integrableOn_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_iff`: the weighted `L¹`
-  norms are integrable on `(0, T]` exactly when `m < α + 2`.
-* `TauCeti.not_integrableOn_integral_norm_iteratedFDeriv_two_heatKernel`: the `L¹` norm of
-  `D²K_t` is not integrable on `(0, T]`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_exp_neg_mul_norm_sq_le`: the derivatives of the
+  Gaussian $`\exp(-c \|\xi\|^2)` are $`O(c^{k/2} \exp(-c \|\xi\|^2 / 2))`, uniformly in $`c \ge 0`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_mul_rpow_mul_heatKernel`: the bound by
+  $`C t^{-m / 2} K_{2t}(x)`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_mul_rpow_le`: the weighted bound by
+  $`C t^{(\alpha - m) / 2} K_{4t}(x)`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_mul_heatKernel_Ioc`,
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_Ioc` and
+  {forward}`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_le_Ioc`: pointwise Gaussian
+  domination, uniform spatial bounds and uniform $`L^1` bounds on the time interval
+  $`(t_0 / 2, 2 \cdot t_0]`.
+* {forward}`TauCeti.exists_eventually_norm_iteratedFDeriv_heatKernel_mul_rpow_le`: weighted
+  derivative bounds uniform in space for times near a positive time.
+* {forward}`TauCeti.integrable_norm_iteratedFDeriv_heatKernel_mul_rpow`: integrability of the
+  weighted derivatives.
+* {forward}`TauCeti.integrable_norm_rpow_mul_heatKernel`: integrability of the weight
+  $`\|x\|^{\alpha} K_t(x)`.
+* {forward}`TauCeti.integrable_heatKernel_smul_apply`: integrability of $`K_t(y) L y` for linear
+  $`L`.
+* {forward}`TauCeti.heatKernelMoment`: the absolute moment $`\int \|y\|^{\alpha} K_1(y) \, dy`.
+* {forward}`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le`: the weighted $`L^1`
+  bound.
+* {forward}`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_le`: the $`L^1` bound.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le`,
+  {forward}`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le`: the weighted
+  bounds on time differences.
+* {forward}`TauCeti.integral_iteratedFDeriv_heatKernel_eq_zero`: the derivatives have integral zero.
+* {forward}`TauCeti.integral_heatKernel_smul_apply_eq_zero`: the first moment
+  $`\int K_t(y) L(y) \, dy` vanishes.
+* {forward}`TauCeti.integral_norm_iteratedFDeriv_heatKernel_mul_rpow`: exact parabolic scaling of
+  the weighted $`L^1` norms.
+* {forward}`TauCeti.exists_iteratedFDeriv_heatKernel_ne_zero`,
+  {forward}`TauCeti.integral_norm_iteratedFDeriv_heatKernel_mul_rpow_pos`: on a nontrivial space no
+  derivative vanishes identically, and the weighted $`L^1` norms are positive.
+* {forward}`TauCeti.integrableOn_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_iff`: the weighted
+  $`L^1` norms are integrable on $`(0, T]` exactly when $`m < \alpha + 2`.
+* {forward}`TauCeti.not_integrableOn_integral_norm_iteratedFDeriv_two_heatKernel`: the $`L^1` norm
+  of $`D^2K_t` is not integrable on $`(0, T]`.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1 (Gaussian bounds on
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1 (Gaussian bounds on
   the derivatives of the fundamental solution).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Chapter 4 (weighted kernel estimates for
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Chapter 4 (weighted kernel estimates for
   heat potentials).
 -/
 
@@ -116,9 +126,9 @@ open scoped ContDiff NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Parabolic scaling of the derivatives of the heat kernel.** For `t ≥ 0`,
-`D^m K_t(x) = t^(-(n + m) / 2) D^m K_1(t^(-1/2) x)`, where `n = dim E`. At `t = 0` both sides are
-junk values, by Mathlib's conventions for real powers and division by zero. -/
+/-- *Parabolic scaling of the derivatives of the heat kernel.* For $`t \ge 0`,
+$`D^m K_t(x) = t^{-(n + m) / 2} D^m K_1(t^{-1/2} x)`, where $`n = \dim E`. At $`t = 0` both sides
+are junk values, by Mathlib's conventions for real powers and division by zero. -/
 theorem iteratedFDeriv_heatKernel_eq_rpow_smul {t : ℝ} (ht : 0 ≤ t) (m : ℕ) (x : E) :
     iteratedFDeriv ℝ m (heatKernel t) x = t ^ (-(finrank ℝ E + m : ℝ) / 2) •
       iteratedFDeriv ℝ m (heatKernel 1) (t ^ (-1 / 2 : ℝ) • x) := by
@@ -137,8 +147,8 @@ theorem iteratedFDeriv_heatKernel_eq_rpow_smul {t : ℝ} (ht : 0 ≤ t) (m : ℕ
   push_cast
   ring
 
-/-- **Parabolic scaling of the spatial derivatives of the heat kernel.** For `r > 0` and every
-time `t`, `D^m K_{r² t}(r x) = r^(-(n + m)) D^m K_t(x)`, where `n = dim E`. -/
+/-- *Parabolic scaling of the spatial derivatives of the heat kernel.* For $`r > 0` and every
+time {lean}`t`, $`D^m K_{r^2 t}(r x) = r^{-(n + m)} D^m K_t(x)`, where $`n = \dim E`. -/
 theorem iteratedFDeriv_heatKernel_sq_mul_smul {r : ℝ} (hr : 0 < r) (m : ℕ) (t : ℝ) (x : E) :
     iteratedFDeriv ℝ m (heatKernel (r ^ 2 * t)) (r • x) =
       r⁻¹ ^ (finrank ℝ E + m) • iteratedFDeriv ℝ m (heatKernel t) x := by
@@ -154,13 +164,14 @@ section TimeDerivatives
 
 /-! ### Time derivatives
 
-By parabolic scaling, `D^m K_s(x) = s^(-a) Ψ(s^(-1/2) x)` with `a = (n + m) / 2` and
-`Ψ = D^m K_1`. Differentiating such an expression in `s` gives one of the same shape,
-`s^(-(a + 1)) Ψ'(s^(-1/2) x)` with `Ψ'(y) = -a Ψ(y) - (1/2) DΨ(y) y`. Since `Ψ` has Gaussian
-decay at rate `1 / 8` and that class is closed under `Ψ ↦ Ψ'`
-(`exists_gaussianDecay_iteratedDeriv_rpow_smul`), every time derivative has a Gaussian bound. -/
+By parabolic scaling, $`D^m K_s(x) = s^{-a} \Psi(s^{-1/2} x)` with $`a = (n + m) / 2` and
+$`\Psi = D^m K_1`. Differentiating such an expression in $`s` gives one of the same shape,
+$`s^{-(a + 1)} \Psi'(s^{-1/2} x)` with $`\Psi'(y) = -a \Psi(y) - (1/2) D\Psi(y) y`. Since $`\Psi`
+has Gaussian decay at rate $`1 / 8` and that class is closed under $`\Psi \mapsto \Psi'`
+({name}`exists_gaussianDecay_iteratedDeriv_rpow_smul`), every time derivative has a Gaussian bound.
+-/
 
-/-- The derivatives of `K_1` have Gaussian decay at rate `1 / 8`. -/
+/-- The derivatives of $`K_1` have Gaussian decay at rate $`1 / 8`. -/
 private theorem gaussianDecay_iteratedFDeriv_heatKernel_one (m : ℕ) :
     GaussianDecay (1 / 8) (iteratedFDeriv ℝ m (heatKernel 1 : E → ℝ)) := by
   refine ⟨(contDiff_heatKernel 1 (k := ω)).iteratedFDeriv_right le_top, fun i p => ?_⟩
@@ -174,10 +185,10 @@ private theorem gaussianDecay_iteratedFDeriv_heatKernel_one (m : ℕ) :
         rw [mul_one, heatKernel_apply]
         ring_nf
 
-/-- **Gaussian bounds on the space-time derivatives of the heat kernel.** For all orders `j` in
-time and `m` in space there is a constant `C`, independent of the time, such that
-`‖∂ₜ^j D^m K_t(x)‖ ≤ C t^(-(n + m + 2j) / 2) exp(-‖x‖² / (8t))` for all `t > 0` and all `x`,
-where `n = dim E`. -/
+/-- *Gaussian bounds on the space-time derivatives of the heat kernel.* For all orders {lean}`j` in
+time and {lean}`m` in space there is a constant $`C`, independent of the time, such that
+$`\|\partial_t^j D^m K_t(x)\| \le C t^{-(n + m + 2j) / 2} \exp(-\|x\|^2 / (8t))` for all $`t > 0`
+and all $`x`, where $`n = \dim E`. -/
 theorem exists_norm_iteratedDeriv_iteratedFDeriv_heatKernel_le (j m : ℕ) :
     ∃ C, ∀ t, 0 < t → ∀ x : E,
       ‖iteratedDeriv j (fun s => iteratedFDeriv ℝ m (heatKernel s) x) t‖ ≤
@@ -208,8 +219,8 @@ theorem exists_norm_iteratedDeriv_iteratedFDeriv_heatKernel_le (j m : ℕ) :
         mul_le_mul_of_nonneg_left hΦx (by positivity)
     _ = _ := by ring
 
-/-- For `t > 0`, the spatial derivative `D^m K_s(x)` of the heat kernel is differentiable in the
-time `s` at `s = t`. -/
+/-- For $`t > 0`, the spatial derivative $`D^m K_s(x)` of the heat kernel is differentiable in the
+time $`s` at $`s = t`. -/
 theorem differentiableAt_iteratedFDeriv_heatKernel {t : ℝ} (ht : 0 < t) (m : ℕ) (x : E) :
     DifferentiableAt ℝ (fun s => iteratedFDeriv ℝ m (heatKernel s) x) t := by
   have heq : (fun s => s ^ (-(finrank ℝ E + m : ℝ) / 2) •
@@ -223,9 +234,10 @@ theorem differentiableAt_iteratedFDeriv_heatKernel {t : ℝ} (ht : 0 < t) (m : �
     (((contDiff_heatKernel (E := E) (k := ⊤) 1).differentiable_iteratedFDeriv
       (WithTop.coe_lt_top _) _).comp t hscale)
 
-/-- **Parabolic scaling of the space-time derivatives of the heat kernel.** For `r > 0`, every
-time `t` and all orders `j` in time and `m` in space, the derivative `∂ₛ^j D^m K_s(r x)` at
-`s = r² t` is `r^(-(n + m + 2j))` times `∂ₛ^j D^m K_s(x)` at `s = t`, where `n = dim E`. -/
+/-- *Parabolic scaling of the space-time derivatives of the heat kernel.* For $`r > 0`, every time
+{lean}`t` and all orders {lean}`j` in time and {lean}`m` in space, the derivative
+$`\partial_s^j D^m K_s(r x)` at $`s = r^2 t` is $`r^{-(n + m + 2j)}` times
+$`\partial_s^j D^m K_s(x)` at $`s = t`, where $`n = \dim E`. -/
 theorem iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul {r : ℝ} (hr : 0 < r) (j m : ℕ)
     (t : ℝ) (x : E) :
     iteratedDeriv j (fun s => iteratedFDeriv ℝ m (heatKernel s) (r • x)) (r ^ 2 * t) =
@@ -242,12 +254,13 @@ theorem iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul {r : ℝ} (hr : 0 < 
   congr 1
   ring
 
-/-- **The Gaussian bounds on the space-time derivatives of the heat kernel are invariant under
-parabolic scaling.** For `r > 0` and `t > 0`, the bound
-`‖∂ₛ^j D^m K_s(y)‖ ≤ C s^(-(n + m + 2j) / 2) exp(-‖y‖² / (8s))` of
-`TauCeti.exists_norm_iteratedDeriv_iteratedFDeriv_heatKernel_le` holds at `(y, s) = (r x, r² t)`
-if and only if it holds, with the same constant `C`, at `(y, s) = (x, t)`: both sides of the bound
-change by the factor `r^(-(n + m + 2j))`, where `n = dim E`. -/
+/-- *The Gaussian bounds on the space-time derivatives of the heat kernel are invariant under
+parabolic scaling.* For $`r > 0` and $`t > 0`, the bound
+$`\|\partial_s^j D^m K_s(y)\| \le C s^{-(n + m + 2j) / 2} \exp(-\|y\|^2 / (8s))` of
+{name}`TauCeti.exists_norm_iteratedDeriv_iteratedFDeriv_heatKernel_le` holds at
+$`(y, s) = (r x, r^2 t)` if and only if it holds, with the same constant {lean}`C`, at
+$`(y, s) = (x, t)`: both sides of the bound change by the factor $`r^{-(n + m + 2j)}`, where
+$`n = \dim E`. -/
 theorem norm_iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul_le_iff {r t : ℝ} (hr : 0 < r)
     (ht : 0 < t) (j m : ℕ) (x : E) (C : ℝ) :
     ‖iteratedDeriv j (fun s => iteratedFDeriv ℝ m (heatKernel s) (r • x)) (r ^ 2 * t)‖ ≤
@@ -271,17 +284,17 @@ theorem norm_iteratedDeriv_iteratedFDeriv_heatKernel_sq_mul_smul_le_iff {r t : �
 
 end TimeDerivatives
 
-/-- **Scale-invariant Gaussian bounds on the derivatives of the heat kernel.** For every order
-`m` there is a constant `C`, independent of the time, such that
-`‖D^m K_t(x)‖ ≤ C t^(-(n + m) / 2) exp(-‖x‖² / (8t))` for all `t > 0` and all `x`, where
-`n = dim E`. -/
+/-- *Scale-invariant Gaussian bounds on the derivatives of the heat kernel.* For every order
+{lean}`m` there is a constant $`C`, independent of the time, such that
+$`\|D^m K_t(x)\| \le C t^{-(n + m) / 2} \exp(-\|x\|^2 / (8t))` for all $`t > 0` and all $`x`, where
+$`n = \dim E`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_le_rpow_mul_exp (m : ℕ) :
     ∃ C, ∀ t, 0 < t → ∀ x : E, ‖iteratedFDeriv ℝ m (heatKernel t) x‖ ≤
       C * t ^ (-(finrank ℝ E + m : ℝ) / 2) * exp (-‖x‖ ^ 2 / (8 * t)) := by
   simpa using exists_norm_iteratedDeriv_iteratedFDeriv_heatKernel_le (E := E) 0 m
 
-/-- **Derivatives of a Gaussian.** For every order `k` there is a constant `C` such that, for
-every `c ≥ 0`, `‖D^k exp(-c ‖ξ‖²)‖ ≤ C c^{k/2} exp(-c ‖ξ‖² / 2)`. -/
+/-- *Derivatives of a Gaussian.* For every order {lean}`k` there is a constant $`C` such that, for
+every $`c \ge 0`, $`\|D^k \exp(-c \|\xi\|^2)\| \le C c^{k/2} \exp(-c \|\xi\|^2 / 2)`. -/
 theorem exists_norm_iteratedFDeriv_exp_neg_mul_norm_sq_le (k : ℕ) :
     ∃ C, ∀ c, 0 ≤ c → ∀ ξ : E,
       ‖iteratedFDeriv ℝ k (fun ξ ↦ exp (-(c * ‖ξ‖ ^ 2))) ξ‖ ≤
@@ -315,7 +328,7 @@ theorem exists_norm_iteratedFDeriv_exp_neg_mul_norm_sq_le (k : ℕ) :
         gcongr
     _ = _ := by ring
 
-/-- The Gaussian `exp(-‖x‖² / (8t))` is `(8πt)^(n/2) K_{2t}(x)`. -/
+/-- The Gaussian $`\exp(-\|x\|^2 / (8t))` is $`(8\pi t)^{n/2} K_{2t}(x)`. -/
 private theorem exp_neg_norm_sq_div_eq_mul_heatKernel {t : ℝ} (ht : 0 < t) (x : E) :
     exp (-‖x‖ ^ 2 / (8 * t)) = (8 * π * t) ^ ((finrank ℝ E : ℝ) / 2) * heatKernel (2 * t) x := by
   have hc : 4 * π * (2 * t) = 8 * π * t := by ring
@@ -323,9 +336,9 @@ private theorem exp_neg_norm_sq_div_eq_mul_heatKernel {t : ℝ} (ht : 0 < t) (x 
   rw [heatKernel_apply, ← mul_assoc, hc, he, neg_div (2 : ℝ),
     rpow_neg (by positivity), mul_inv_cancel₀ (by positivity), one_mul]
 
-/-- **Scale-invariant Gaussian bounds on the derivatives of the heat kernel**, against the heat
-kernel at the doubled time. For every order `m` there is a constant `C > 0`, independent of the
-time, such that `‖D^m K_t(x)‖ ≤ C t^(-m / 2) K_{2t}(x)` for all `t > 0` and all `x`. -/
+/-- *Scale-invariant Gaussian bounds on the derivatives of the heat kernel*, against the heat kernel
+at the doubled time. For every order {lean}`m` there is a constant $`C > 0`, independent of the
+time, such that $`\|D^m K_t(x)\| \le C t^{-m / 2} K_{2t}(x)` for all $`t > 0` and all $`x`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_le_mul_rpow_mul_heatKernel (m : ℕ) :
     ∃ C > 0, ∀ t, 0 < t → ∀ x : E,
       ‖iteratedFDeriv ℝ m (heatKernel t) x‖ ≤ C * t ^ (-(m : ℝ) / 2) * heatKernel (2 * t) x := by
@@ -345,8 +358,8 @@ theorem exists_norm_iteratedFDeriv_heatKernel_le_mul_rpow_mul_heatKernel (m : �
         rw [exp_neg_norm_sq_div_eq_mul_heatKernel ht, mul_rpow (by positivity) ht.le, ← hexp]
         ring
 
-/-- On the time interval `(t₀ / 2, 2 * t₀]`, each spatial derivative of the heat kernel is
-dominated by a fixed multiple of the heat kernel at time `4 * t₀`. -/
+/-- On the time interval $`(t_0 / 2, 2 \cdot t_0]`, each spatial derivative of the heat kernel is
+dominated by a fixed multiple of the heat kernel at time $`4 \cdot t_0`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_le_mul_heatKernel_Ioc {t₀ : ℝ} (ht₀ : 0 < t₀)
     (m : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ t, t₀ / 2 < t → t ≤ 2 * t₀ → ∀ x : E,
@@ -373,7 +386,7 @@ theorem exists_norm_iteratedFDeriv_heatKernel_le_mul_heatKernel_Ioc {t₀ : ℝ}
         (heatKernel_pos (by positivity) x).le (by positivity)
     _ = _ := by ring
 
-/-- On the time interval `(t₀ / 2, 2 * t₀]`, the spatial derivatives of the heat kernel of a
+/-- On the time interval $`(t_0 / 2, 2 \cdot t_0]`, the spatial derivatives of the heat kernel of a
 fixed order are uniformly bounded in space and time. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_le_Ioc {t₀ : ℝ} (ht₀ : 0 < t₀) (m : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ t, t₀ / 2 < t → t ≤ 2 * t₀ →
@@ -383,9 +396,10 @@ theorem exists_norm_iteratedFDeriv_heatKernel_le_Ioc {t₀ : ℝ} (ht₀ : 0 < t
   exact ⟨_, by positivity, fun t ht₁ ht₂ x ↦ (hC t ht₁ ht₂ x).trans
     (mul_le_mul_of_nonneg_left (heatKernel_le (by positivity) x) hC₀)⟩
 
-/-- **Scale-invariant weighted Gaussian bounds on the derivatives of the heat kernel.** For every
-order `m` and every `α ≥ 0` there is a constant `C > 0`, independent of the time, with
-`‖D^m K_t(x)‖ ‖x‖^α ≤ C t^((α - m)/2) K_{4t}(x)` for all `t > 0` and all `x`. -/
+/-- *Scale-invariant weighted Gaussian bounds on the derivatives of the heat kernel.* For every
+order {lean}`m` and every $`\alpha \ge 0` there is a constant $`C > 0`, independent of the time,
+with $`\|D^m K_t(x)\| \|x\|^{\alpha} \le C t^{(\alpha - m)/2} K_{4t}(x)` for all $`t > 0` and all
+$`x`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_mul_rpow_le (m : ℕ) {α : ℝ} (hα : 0 ≤ α) :
     ∃ C > 0, ∀ t, 0 < t → ∀ x : E, ‖iteratedFDeriv ℝ m (heatKernel t) x‖ * ‖x‖ ^ α ≤
       C * t ^ ((α - m) / 2) * heatKernel (4 * t) x := by
@@ -431,10 +445,10 @@ theorem exists_eventually_norm_iteratedFDeriv_heatKernel_mul_rpow_le {t : ℝ} (
   exact ((hC v hv z).trans (mul_le_mul_of_nonneg_left (heatKernel_le (by positivity) z)
     (by positivity))).trans hbv.le
 
-/-- **Mean value estimate for the time differences of the derivatives of the heat kernel.** For
-every order `m` there is a constant `C > 0` such that for `0 < a ≤ b`,
-`‖D^m K_b(x) - D^m K_a(x)‖ ≤ C a^(-(n + m + 2)/2) ((8πb)^(n/2) K_{2b}(x)) (b - a)`, where
-`n = dim E`. -/
+/-- *Mean value estimate for the time differences of the derivatives of the heat kernel.* For
+every order {lean}`m` there is a constant $`C > 0` such that for $`0 < a \le b`,
+$`\|D^m K_b(x) - D^m K_a(x)\| \le C a^{-(n + m + 2)/2} ((8\pi b)^{n/2} K_{2b}(x)) (b - a)`, where
+$`n = \dim E`. -/
 private theorem exists_norm_iteratedFDeriv_heatKernel_sub_le (m : ℕ) :
     ∃ C > 0, ∀ a b : ℝ, 0 < a → a ≤ b → ∀ x : E,
       ‖iteratedFDeriv ℝ m (heatKernel b) x - iteratedFDeriv ℝ m (heatKernel a) x‖ ≤
@@ -465,11 +479,11 @@ private theorem exists_norm_iteratedFDeriv_heatKernel_sub_le (m : ℕ) :
   rw [norm_of_nonneg (sub_nonneg.2 hab), exp_neg_norm_sq_div_eq_mul_heatKernel hb] at hmvt
   exact hmvt
 
-/-- **Time differences of the derivatives of the heat kernel.** For every order `m` and every
-`α ≥ 0` there is a constant `C > 0`, independent of the times, such that
-`‖D^m K_b(x) - D^m K_a(x)‖ ‖x‖^α ≤ C (b - a) a^((α - m - 2)/2) K_{4b}(x)` whenever
-`0 < a ≤ b ≤ 2a`. One time derivative costs a factor `a⁻¹` compared with
-`TauCeti.exists_norm_iteratedFDeriv_heatKernel_mul_rpow_le`. -/
+/-- *Time differences of the derivatives of the heat kernel.* For every order {lean}`m` and every
+$`\alpha \ge 0` there is a constant $`C > 0`, independent of the times, such that
+$`\|D^m K_b(x) - D^m K_a(x)\| \|x\|^{\alpha} \le C (b - a) a^{(\alpha - m - 2)/2} K_{4b}(x)`
+whenever $`0 < a \le b \le 2a`. One time derivative costs a factor $`a^{-1}` compared with
+{name}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_mul_rpow_le`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le (m : ℕ) {α : ℝ} (hα : 0 ≤ α) :
     ∃ C > 0, ∀ a b, 0 < a → a ≤ b → b ≤ 2 * a → ∀ x : E,
       ‖iteratedFDeriv ℝ m (heatKernel b) x - iteratedFDeriv ℝ m (heatKernel a) x‖ * ‖x‖ ^ α ≤
@@ -523,8 +537,8 @@ theorem exists_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le (m : ℕ) {α : �
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- For `t > 0` and `α ≥ 0`, the weighted derivative `x ↦ ‖D^m K_t(x)‖ ‖x‖^α` of the heat kernel
-is integrable. -/
+/-- For $`t > 0` and $`\alpha \ge 0`, the weighted derivative
+$`x \mapsto \|D^m K_t(x)\| \|x\|^{\alpha}` of the heat kernel is integrable. -/
 theorem integrable_norm_iteratedFDeriv_heatKernel_mul_rpow {t : ℝ} (ht : 0 < t) (m : ℕ) {α : ℝ}
     (hα : 0 ≤ α) :
     Integrable fun x : E => ‖iteratedFDeriv ℝ m (heatKernel t : E → ℝ) x‖ * ‖x‖ ^ α := by
@@ -536,7 +550,8 @@ theorem integrable_norm_iteratedFDeriv_heatKernel_mul_rpow {t : ℝ} (ht : 0 < t
   · rw [norm_of_nonneg (by positivity)]
     exact hC t ht x
 
-/-- For `t > 0` and `α ≥ 0`, the weight `x ↦ ‖x‖^α K_t(x)` is integrable. -/
+/-- For $`t > 0` and $`\alpha \ge 0`, the weight $`x \mapsto \|x\|^{\alpha} K_t(x)` is integrable.
+-/
 theorem integrable_norm_rpow_mul_heatKernel {t : ℝ} (ht : 0 < t) {α : ℝ} (hα : 0 ≤ α) :
     Integrable fun x : E => ‖x‖ ^ α * heatKernel t x := by
   refine (integrable_norm_iteratedFDeriv_heatKernel_mul_rpow (E := E) ht 0 hα).congr
@@ -544,7 +559,7 @@ theorem integrable_norm_rpow_mul_heatKernel {t : ℝ} (ht : 0 < t) {α : ℝ} (h
   dsimp only
   rw [norm_iteratedFDeriv_zero, norm_of_nonneg (heatKernel_pos ht x).le, mul_comm]
 
-/-- For `t > 0`, a continuous linear map is integrable against `K_t`. -/
+/-- For $`t > 0`, a continuous linear map is integrable against $`K_t`. -/
 theorem integrable_heatKernel_smul_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {t : ℝ} (ht : 0 < t) (L : E →L[ℝ] F) : Integrable fun y : E ↦ heatKernel t y • L y := by
   refine ((integrable_norm_rpow_mul_heatKernel (E := E) ht zero_le_one).const_mul
@@ -554,21 +569,22 @@ theorem integrable_heatKernel_smul_apply {F : Type*} [NormedAddCommGroup F] [Nor
   exact mul_le_mul_of_nonneg_right (L.le_opNorm y) (heatKernel_pos ht y).le
 
 variable (E) in
-/-- The **absolute moment** `M_α = ∫ ‖y‖^α K_1(y) dy` of order `α` of the heat kernel at time one.
-It is the constant in the Hölder estimates of heat potentials. -/
+/-- The *absolute moment* $`M_{\alpha} = \int \|y\|^{\alpha} K_1(y) \, dy` of order {lean}`α` of the
+heat kernel at time one. It is the constant in the Hölder estimates of heat potentials. -/
 def heatKernelMoment (α : ℝ≥0) : ℝ≥0 :=
   ⟨∫ y : E, ‖y‖ ^ (α : ℝ) * heatKernel 1 y,
     integral_nonneg fun y => mul_nonneg (by positivity) (heatKernel_pos one_pos y).le⟩
 
-/-- The defining formula of `TauCeti.heatKernelMoment`. -/
+/-- The defining formula of {name}`TauCeti.heatKernelMoment`. -/
 theorem coe_heatKernelMoment (α : ℝ≥0) :
     (heatKernelMoment E α : ℝ) = ∫ y : E, ‖y‖ ^ (α : ℝ) * heatKernel 1 y :=
   (rfl)
 
-/-- **Weighted `L¹` bounds on the derivatives of the heat kernel.** For every order `m` and every
-`α ≥ 0` there is a constant `C > 0`, independent of the time, with
-`∫ ‖D^m K_t(x)‖ ‖x‖^α dx ≤ C t^((α - m)/2)` for all `t > 0`. Combined with the cancellation
-`∫ D^m K_t = 0`, this is the kernel estimate behind Hölder bounds for heat convolutions. -/
+/-- *Weighted $`L^1` bounds on the derivatives of the heat kernel.* For every order {lean}`m` and
+every $`\alpha \ge 0` there is a constant $`C > 0`, independent of the time, with
+$`\int \|D^m K_t(x)\| \|x\|^{\alpha} \, dx \le C t^{(\alpha - m)/2}` for all $`t > 0`. Combined with
+the cancellation $`\int D^m K_t = 0`, this is the kernel estimate behind Hölder bounds for heat
+convolutions. -/
 theorem exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le (m : ℕ) {α : ℝ} (hα : 0 ≤ α) :
     ∃ C > 0, ∀ t, 0 < t →
       ∫ x, ‖iteratedFDeriv ℝ m (heatKernel t : E → ℝ) x‖ * ‖x‖ ^ α ≤ C * t ^ ((α - m) / 2) := by
@@ -581,10 +597,11 @@ theorem exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le (m : ℕ) {α
           ((integrable_heatKernel h4t).const_mul _) (ae_of_all _ (hC t ht))
     _ = C * t ^ ((α - m) / 2) := by rw [integral_const_mul, integral_heatKernel h4t, mul_one]
 
-/-- **Weighted `L¹` bounds on time differences of the derivatives of the heat kernel.** For every
-order `m` and every `α ≥ 0` there is a constant `C > 0`, independent of the times, with
-`∫ ‖D^m K_b(x) - D^m K_a(x)‖ ‖x‖^α dx ≤ C (b - a) a^((α - m - 2)/2)` whenever `0 < a ≤ b ≤ 2a`.
-This is the kernel estimate behind temporal Hölder bounds for heat convolutions. -/
+/-- *Weighted $`L^1` bounds on time differences of the derivatives of the heat kernel.* For every
+order {lean}`m` and every $`\alpha \ge 0` there is a constant $`C > 0`, independent of the times,
+with $`\int \|D^m K_b(x) - D^m K_a(x)\| \|x\|^{\alpha} \, dx \le C (b - a) a^{(\alpha - m - 2)/2}`
+whenever $`0 < a \le b \le 2a`. This is the kernel estimate behind temporal Hölder bounds for heat
+convolutions. -/
 theorem exists_integral_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le (m : ℕ) {α : ℝ}
     (hα : 0 ≤ α) :
     ∃ C > 0, ∀ a b, 0 < a → a ≤ b → b ≤ 2 * a →
@@ -601,16 +618,16 @@ theorem exists_integral_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le (m : ℕ)
     _ = C * (b - a) * a ^ ((α - m - 2) / 2) := by
         rw [integral_const_mul, integral_heatKernel h4b, mul_one]
 
-/-- **Scale-invariant `L¹` bounds on the derivatives of the heat kernel.** For every order `m`
-there is a constant `C`, independent of the time, such that `‖D^m K_t‖_{L¹} ≤ C t^(-m / 2)` for
-all `t > 0`. -/
+/-- *Scale-invariant $`L^1` bounds on the derivatives of the heat kernel.* For every order {lean}`m`
+there is a constant $`C`, independent of the time, such that $`\|D^m K_t\|_{L^1} \le C t^{-m / 2}`
+for all $`t > 0`. -/
 theorem exists_integral_norm_iteratedFDeriv_heatKernel_le (m : ℕ) :
     ∃ C, ∀ t, 0 < t → ∫ x : E, ‖iteratedFDeriv ℝ m (heatKernel t) x‖ ≤ C * t ^ (-(m : ℝ) / 2) := by
   obtain ⟨C, -, hC⟩ := exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le (E := E) m le_rfl
   exact ⟨C, fun t ht => by simpa using hC t ht⟩
 
-/-- On the time interval `(t₀ / 2, 2 * t₀]`, the spatial derivatives of the heat kernel of a
-fixed order have uniformly bounded `L¹` norms. -/
+/-- On the time interval $`(t_0 / 2, 2 \cdot t_0]`, the spatial derivatives of the heat kernel of a
+fixed order have uniformly bounded $`L^1` norms. -/
 theorem exists_integral_norm_iteratedFDeriv_heatKernel_le_Ioc {t₀ : ℝ} (ht₀ : 0 < t₀) (m : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ t, t₀ / 2 < t → t ≤ 2 * t₀ →
       ∫ x : E, ‖iteratedFDeriv ℝ m (heatKernel t) x‖ ≤ B := by
@@ -625,8 +642,8 @@ theorem exists_integral_norm_iteratedFDeriv_heatKernel_le_Ioc {t₀ : ℝ} (ht�
         ((integrable_heatKernel h4t₀).const_mul B) (hB t ht₁ ht₂)
     _ = B := by rw [integral_const_mul, integral_heatKernel h4t₀, mul_one]
 
-/-- **The derivatives of the heat kernel have integral zero.** For every order `m ≥ 1` and every
-`t > 0`, `∫ D^m K_t = 0`. -/
+/-- *The derivatives of the heat kernel have integral zero.* For every order $`m \ge 1` and every
+$`t > 0`, $`\int D^m K_t = 0`. -/
 @[simp]
 theorem integral_iteratedFDeriv_heatKernel_eq_zero {t : ℝ} (ht : 0 < t) {m : ℕ} (hm : m ≠ 0) :
     ∫ x : E, iteratedFDeriv ℝ m (heatKernel t) x = 0 := by
@@ -651,19 +668,19 @@ theorem integral_iteratedFDeriv_heatKernel_eq_zero {t : ℝ} (ht : 0 < t) {m : �
     (by simpa using (ContinuousMultilinearMap.apply ℝ _ ℝ (Fin.tail v)).integrable_comp (hint k))
     (fun x _ => differentiableAt_const _) (fun x _ => hh x)
 
-/-- **The first moment of the heat kernel vanishes.** For every time `t` and every continuous
-linear map `L`, `∫ K_t(y) L y dy = 0`, since `K_t` is even. -/
+/-- *The first moment of the heat kernel vanishes.* For every time {lean}`t` and every continuous
+linear map {lean}`L`, $`\int K_t(y) L(y) \, dy = 0`, since $`K_t` is even. -/
 theorem integral_heatKernel_smul_apply_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (t : ℝ) (L : E →L[ℝ] F) : ∫ y, heatKernel t y • L y = 0 :=
   integral_eq_zero_of_odd (Filter.Eventually.of_forall fun y ↦ by simp [heatKernel_neg])
 
-/-- **Exact parabolic scaling of the weighted `L¹` norms of the derivatives of the heat kernel.**
-For `t > 0`, every order `m` and every real `α`,
-`∫ ‖D^m K_t(x)‖ ‖x‖^α dx = t^((α - m) / 2) ∫ ‖D^m K_1(x)‖ ‖x‖^α dx`. On a nontrivial space and
-for `α ≥ 0`, where the integral at `t = 1` is positive
-(`TauCeti.integral_norm_iteratedFDeriv_heatKernel_mul_rpow_pos`), the power of `t` in
-`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le` cannot be improved. When the
-integrand is not integrable both sides are `0`, by the convention for the Bochner integral. -/
+/-- *Exact parabolic scaling of the weighted $`L^1` norms of the derivatives of the heat kernel.*
+For $`t > 0`, every order {lean}`m` and every real {lean}`α`,
+$`\int \|D^m K_t(x)\| \|x\|^{\alpha} \, dx = t^{(\alpha - m) / 2} \int \|D^m K_1(x)\| \|x\|^{\alpha} \, dx`.
+On a nontrivial space and for $`\alpha \ge 0`, where the integral at $`t = 1` is positive
+({forward}`TauCeti.integral_norm_iteratedFDeriv_heatKernel_mul_rpow_pos`), the power of {lean}`t` in
+{name}`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le` cannot be improved. When
+the integrand is not integrable both sides are $`0`, by the convention for the Bochner integral. -/
 theorem integral_norm_iteratedFDeriv_heatKernel_mul_rpow {t : ℝ} (ht : 0 < t) (m : ℕ) (α : ℝ) :
     ∫ x : E, ‖iteratedFDeriv ℝ m (heatKernel t) x‖ * ‖x‖ ^ α =
       t ^ ((α - m) / 2) * ∫ x : E, ‖iteratedFDeriv ℝ m (heatKernel 1) x‖ * ‖x‖ ^ α := by
@@ -698,8 +715,8 @@ theorem integral_norm_iteratedFDeriv_heatKernel_mul_rpow {t : ℝ} (ht : 0 < t) 
   ring_nf
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The derivatives of the heat kernel do not vanish identically.** On a nontrivial space, for
-`t > 0` and every order `m`, `D^m K_t(x) ≠ 0` at some point `x`. -/
+/-- *The derivatives of the heat kernel do not vanish identically.* On a nontrivial space, for
+$`t > 0` and every order {lean}`m`, $`D^m K_t(x) \ne 0` at some point $`x`. -/
 theorem exists_iteratedFDeriv_heatKernel_ne_zero [Nontrivial E] {t : ℝ} (ht : 0 < t) (m : ℕ) :
     ∃ x : E, iteratedFDeriv ℝ m (heatKernel t) x ≠ 0 := by
   borelize E
@@ -723,8 +740,8 @@ theorem exists_iteratedFDeriv_heatKernel_ne_zero [Nontrivial E] {t : ℝ} (ht : 
     exact measure_ne_top (volume : Measure E) univ
       (measure_univ_of_isAddLeftInvariant (volume : Measure E))
 
-/-- On a nontrivial space, for `t > 0`, every order `m` and every `α ≥ 0`, the weighted `L¹` norm
-`∫ ‖D^m K_t(x)‖ ‖x‖^α dx` is positive. -/
+/-- On a nontrivial space, for $`t > 0`, every order {lean}`m` and every $`\alpha \ge 0`, the
+weighted $`L^1` norm $`\int \|D^m K_t(x)\| \|x\|^{\alpha} \, dx` is positive. -/
 theorem integral_norm_iteratedFDeriv_heatKernel_mul_rpow_pos [Nontrivial E] {t : ℝ} (ht : 0 < t)
     (m : ℕ) {α : ℝ} (hα : 0 ≤ α) :
     0 < ∫ x : E, ‖iteratedFDeriv ℝ m (heatKernel t) x‖ * ‖x‖ ^ α := by
@@ -738,10 +755,11 @@ theorem integral_norm_iteratedFDeriv_heatKernel_mul_rpow_pos [Nontrivial E] {t :
     (integrable_norm_iteratedFDeriv_heatKernel_mul_rpow ht m hα) (fun y => by positivity)
     (mul_ne_zero (norm_ne_zero_iff.2 hx) (rpow_pos_of_pos (norm_pos_iff.2 hx0) α).ne')
 
-/-- **Time integrability of the weighted `L¹` norms of the derivatives of the heat kernel.** On a
-nontrivial space, for `α ≥ 0` and `T > 0`, the function `t ↦ ∫ ‖D^m K_t(x)‖ ‖x‖^α dx` is
-integrable on `(0, T]` exactly when `m < α + 2`. In heat potentials the weight `‖x‖^α` comes from
-the Hölder seminorm of order `α` of the datum, so for `m = 2` time integrability needs `α > 0`. -/
+/-- *Time integrability of the weighted $`L^1` norms of the derivatives of the heat kernel.* On a
+nontrivial space, for $`\alpha \ge 0` and $`T > 0`, the function
+$`t \mapsto \int \|D^m K_t(x)\| \|x\|^{\alpha} \, dx` is integrable on $`(0, T]` exactly when
+$`m < \alpha + 2`. In heat potentials the weight $`\|x\|^{\alpha}` comes from the Hölder seminorm of
+order {lean}`α` of the datum, so for $`m = 2` time integrability needs $`\alpha > 0`. -/
 theorem integrableOn_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_iff [Nontrivial E] (m : ℕ)
     {α : ℝ} (hα : 0 ≤ α) {T : ℝ} (hT : 0 < T) :
     IntegrableOn (fun t => ∫ x : E, ‖iteratedFDeriv ℝ m (heatKernel t) x‖ * ‖x‖ ^ α) (Ioc 0 T) ↔
@@ -754,14 +772,14 @@ theorem integrableOn_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_iff [Nontr
     intervalIntegral.integrableOn_Ioo_rpow_iff hT]
   constructor <;> intro h <;> linarith
 
-/-- **The second derivatives of the heat kernel are not integrable in space-time near `t = 0`.**
-On a nontrivial space, `∫₀^T ‖D²K_t‖_{L¹} dt = ∞` for every `T > 0`, since
-`‖D²K_t‖_{L¹} = t⁻¹ ‖D²K_1‖_{L¹}`. So the second derivatives of the Duhamel potential
-`∫₀^t K_{t-s} ⋆ f(s) ds` of a bounded datum `f` are not controlled by `‖f‖_∞` through the
-absolute values of the kernel: estimates of them rest on the cancellation `∫ D²K_t = 0`
-(`TauCeti.integral_iteratedFDeriv_heatKernel_eq_zero`) together with the Hölder continuity of
-`f`, for which the weighted norms are time integrable
-(`TauCeti.integrableOn_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_iff`). -/
+/-- *The second derivatives of the heat kernel are not integrable in space-time near $`t = 0`.* On a
+nontrivial space, $`\int_0^T \|D^2K_t\|_{L^1} \, dt = \infty` for every $`T > 0`, since
+$`\|D^2K_t\|_{L^1} = t^{-1} \|D^2K_1\|_{L^1}`. So the second derivatives of the Duhamel potential
+$`\int_0^t K_{t-s} \star f(s) \, ds` of a bounded datum $`f` are not controlled by $`\|f\|_{\infty}`
+through the absolute values of the kernel: estimates of them rest on the cancellation
+$`\int D^2K_t = 0` ({name}`TauCeti.integral_iteratedFDeriv_heatKernel_eq_zero`) together with the
+Hölder continuity of $`f`, for which the weighted norms are time integrable
+({name}`TauCeti.integrableOn_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_iff`). -/
 theorem not_integrableOn_integral_norm_iteratedFDeriv_two_heatKernel [Nontrivial E] {T : ℝ}
     (hT : 0 < T) :
     ¬ IntegrableOn (fun t => ∫ x : E, ‖iteratedFDeriv ℝ 2 (heatKernel t) x‖) (Ioc 0 T) := by

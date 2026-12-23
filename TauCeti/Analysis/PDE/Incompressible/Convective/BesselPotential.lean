@@ -9,20 +9,27 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Algebra.Smul
 public import TauCeti.Analysis.Sobolev.BesselPotential.Complexification
 public import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 public import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The convective term in `Hˢ`
+# The convective term in $`H^s`
 
-Velocity fields `u : E → E` are handled in the Hilbert Bessel-potential spaces `Hˢ(E; E_ℂ)` of
-their complexifications, `E_ℂ = WithLp 2 (Complexification E)`. For `s > d / 2`, the convective
-term `(u · ∇) v = ∑ᵢ uᵢ ∂ᵢ v` is a continuous bilinear map `Hˢ × H^{s+1} → Hˢ`
-(`BesselPotentialSpace.convectiveCLM`), where `uᵢ` are the components of `u` along the standard
-orthonormal basis of `E` (`BesselPotentialSpace.componentCLM`). For real fields with continuous
-representatives `U` and `V` it is the complexification of `x ↦ ∇V(x) U(x)`
-(`BesselPotentialSpace.coeFn_inclusionLp_convectiveCLM_ae_eq`), and its continuous representative is
-`x ↦ ∇V(x) U(x)` (`BesselPotentialSpace.toZeroAtInfty_convectiveCLM`), so it is real
-(`BesselPotentialSpace.complexConjCLM_convectiveCLM`). The tame estimate for `(w · ∇) y` is in
-`TauCeti.Analysis.PDE.Incompressible.Convective.BesselPotential.Tame`.
+Velocity fields $`u : E \to E` are handled in the Hilbert Bessel-potential spaces
+$`H^s(E; E_{\mathbb{C}})` of their complexifications,
+$`E_{\mathbb{C}} = \operatorname{WithLp}(2, \operatorname{Complexification}(E))`. For $`s > d / 2`,
+the convective term $`(u \cdot \nabla) v = \sum_i u_i \partial_i v` is a continuous bilinear map
+$`H^s \times H^{s+1} \to H^s` ({forward}`BesselPotentialSpace.convectiveCLM`), where $`u_i` are the
+components of $`u` along the standard orthonormal basis of $`E`
+({forward}`BesselPotentialSpace.componentCLM`). For real fields with continuous representatives $`U`
+and $`V` it is the complexification of $`x \mapsto \nabla V(x) U(x)`
+({forward}`BesselPotentialSpace.coeFn_inclusionLp_convectiveCLM_ae_eq`), and its continuous
+representative is $`x \mapsto \nabla V(x) U(x)`
+({forward}`BesselPotentialSpace.toZeroAtInfty_convectiveCLM`), so it is real
+({forward}`BesselPotentialSpace.complexConjCLM_convectiveCLM`). The tame estimate for
+$`(w \cdot \nabla) y` is in
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.Convective.BesselPotential.Tame`.
 -/
 
 public section
@@ -41,8 +48,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 local notation "E_ℂ" => WithLp 2 (Complexification E)
 
-/-- The component `uᵢ = ⟪bᵢ, u⟫` of a field along the `i`-th vector of the standard orthonormal
-basis `(bᵢ)` of `E`. -/
+/-- The component $`u_i = \langle b_i, u \rangle` of a field along the {lean}`i`-th vector of the
+standard orthonormal basis $`(b_i)` of {lean}`E`. -/
 def componentCLM (s : ℝ) (i : Fin (finrank ℝ E)) : H^{s}(E, E_ℂ) →L[ℂ] H^{s}(E) :=
   postcomp E s 2
     (innerSL ℂ (WithLp.toLp 2 (Complexification.ofReal (stdOrthonormalBasis ℝ E i))))
@@ -52,7 +59,8 @@ theorem componentCLM_apply (s : ℝ) (i : Fin (finrank ℝ E)) (u : H^{s}(E, E_�
       (innerSL ℂ (WithLp.toLp 2 (Complexification.ofReal (stdOrthonormalBasis ℝ E i)))) u :=
   (rfl)
 
-/-- For `s ≥ 0`, the `L²` function of the component `uᵢ` is `x ↦ ⟪bᵢ, u(x)⟫`. -/
+/-- For $`s \ge 0`, the $`L^2` function of the component $`u_i` is
+$`x \mapsto \langle b_i, u(x) \rangle`. -/
 theorem coeFn_inclusionLp_componentCLM (hs : 0 ≤ s) (i : Fin (finrank ℝ E)) (u : H^{s}(E, E_ℂ)) :
     ⇑(inclusionLp hs (componentCLM s i u)) =ᵐ[volume] fun x ↦ ⟪WithLp.toLp 2
       (Complexification.ofReal (stdOrthonormalBasis ℝ E i)), inclusionLp hs u x⟫_ℂ := by
@@ -61,11 +69,12 @@ theorem coeFn_inclusionLp_componentCLM (hs : 0 ≤ s) (i : Fin (finrank ℝ E)) 
     (stdOrthonormalBasis ℝ E i)))).coeFn_compLp (inclusionLp hs u)] with x h
   rw [h, innerSL_apply_apply]
 
-/-- **The convective term** `(u · ∇) v = ∑ᵢ uᵢ ∂ᵢ v` of `u ∈ Hˢ(E; E_ℂ)` and
-`v ∈ H^{s+1}(E; E_ℂ)`, `s > d / 2`, where `uᵢ` are the components of `u` along the standard
-orthonormal basis `(bᵢ)` of `E`: a continuous bilinear map with values in `Hˢ`. For real fields it
-is the complexification of `x ↦ ∇V(x) U(x)`
-(`BesselPotentialSpace.coeFn_inclusionLp_convectiveCLM_ae_eq`). -/
+/-- *The convective term* $`(u \cdot \nabla) v = \sum_i u_i \partial_i v` of
+$`u \in H^s(E; E_{\mathbb{C}})` and $`v \in H^{s+1}(E; E_{\mathbb{C}})`, $`s > d / 2`, where $`u_i`
+are the components of $`u` along the standard orthonormal basis $`(b_i)` of {lean}`E`: a continuous
+bilinear map with values in $`H^s`. For real fields it is the complexification of
+$`x \mapsto \nabla V(x) U(x)`
+({forward}`BesselPotentialSpace.coeFn_inclusionLp_convectiveCLM_ae_eq`). -/
 def convectiveCLM (hs : finrank ℝ E < 2 * s) :
     H^{s}(E, E_ℂ) →L[ℂ] H^{s + 1}(E, E_ℂ) →L[ℂ] H^{s}(E, E_ℂ) :=
   ∑ i, (smulCLM E_ℂ hs).bilinearComp (componentCLM s i)
@@ -77,9 +86,9 @@ theorem convectiveCLM_apply (hs : finrank ℝ E < 2 * s) (u : H^{s}(E, E_ℂ))
       (lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top (stdOrthonormalBasis ℝ E i) v) := by
   simp [convectiveCLM]
 
-/-- **The convective term of real fields.** If the continuous representatives of `u ∈ Hˢ` and
-`v ∈ H^{s+1}` are the complexifications of real fields `U` and `V`, then `(u · ∇) v` is the
-complexification of `x ↦ ∇V(x) U(x)`. -/
+/-- *The convective term of real fields.* If the continuous representatives of $`u \in H^s` and
+$`v \in H^{s+1}` are the complexifications of real fields {lean}`U` and {lean}`V`, then
+$`(u \cdot \nabla) v` is the complexification of $`x \mapsto \nabla V(x) U(x)`. -/
 theorem coeFn_inclusionLp_convectiveCLM_ae_eq (hs : (finrank ℝ E : ℝ) < 2 * s)
     {u : H^{s}(E, E_ℂ)} {v : H^{s + 1}(E, E_ℂ)} {U V : E → E}
     (hu : ∀ x, toZeroAtInfty hs u x = complexificationOfRealₗᵢ E (U x))
@@ -113,7 +122,8 @@ theorem coeFn_inclusionLp_convectiveCLM_ae_eq (hs : (finrank ℝ E : ℝ) < 2 * 
   conv_rhs => rw [← b.sum_repr' (U x)]
   simp only [map_sum, map_smul, Complex.coe_smul]
 
-/-- The continuous representative of the convective term `(u · ∇) v` of two real fields. -/
+/-- The continuous representative of the convective term $`(u \cdot \nabla) v` of two real fields.
+-/
 theorem toZeroAtInfty_convectiveCLM (hs : (finrank ℝ E : ℝ) < 2 * s)
     {u : H^{s}(E, E_ℂ)} {v : H^{s + 1}(E, E_ℂ)} {U V : E → E}
     (hu : ∀ x, toZeroAtInfty hs u x = complexificationOfRealₗᵢ E (U x))
@@ -130,7 +140,7 @@ theorem toZeroAtInfty_convectiveCLM (hs : (finrank ℝ E : ℝ) < 2 * s)
   exact (coeFn_inclusionLp_ae_eq_toZeroAtInfty (nonneg_of_finrank_lt_two_mul hs) _).symm.trans
     (coeFn_inclusionLp_convectiveCLM_ae_eq hs hu hv)
 
-/-- **The convective term of real fields is real.** -/
+/-- *The convective term of real fields is real.* -/
 theorem complexConjCLM_convectiveCLM (hs : (finrank ℝ E : ℝ) < 2 * s) {u : H^{s}(E, E_ℂ)}
     {v : H^{s + 1}(E, E_ℂ)} (hu : complexConjCLM E s u = u)
     (hv : complexConjCLM E (s + 1) v = v) :

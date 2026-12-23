@@ -12,63 +12,71 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.BallPotential
 import TauCeti.MeasureTheory.Integral.Average.Ball
 import TauCeti.MeasureTheory.Integral.Lebesgue.Semicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green potentials on a ball are superharmonic
 
-Let `B = B(c, R)` be a ball in `ℝⁿ`, `n ≥ 3`, and let `G = TauCeti.greenFunction B` be its Green
-function, with values in `[0, ∞]`. On the ball it is `G(x, y) = Φ(x - y) - φ(x, y)`, with
-`Φ = TauCeti.fundamentalSolution n` the fundamental solution of `-Δ`, equal to `⊤` at the origin,
-and `φ = TauCeti.rescaledBallGreenCorrector n c R` the harmonic corrector of the ball
-(`TauCeti.greenFunction_ball_eq`); so `G(x, x) = ⊤` (`TauCeti.greenFunction_ball_self`), and off
-the diagonal `G` is the real Green kernel `TauCeti.rescaledBallGreenKernel n c R`. This file
-proves that for every measure `ν` finite on `B` the **Green potential**
+Let $`B = B(c, R)` be a ball in $`\mathbb{R}^n`, $`n \ge 3`, and let
+{forward_lean}`G = TauCeti.greenFunction B` be its Green function, with values in $`[0, \infty]`. On
+the ball it is $`G(x, y) = \Phi(x - y) - \varphi(x, y)`, with $`\Phi` $`=`
+{name}`TauCeti.fundamentalSolution` $`n` the fundamental solution of $`-\Delta`, equal to $`\top` at
+the origin, and $`\varphi` $`=` {name}`TauCeti.rescaledBallGreenCorrector` $`n`, $`c`, $`R` the
+harmonic corrector of the ball ({name}`TauCeti.greenFunction_ball_eq`); so $`G(x, x) = \top`
+({name}`TauCeti.greenFunction_ball_self`), and off the diagonal $`G` is the real Green kernel
+{forward_lean}`TauCeti.rescaledBallGreenKernel n c R`. This file proves that for every measure
+$`\nu` finite on $`B` the *Green potential*
 
-`x ↦ ∫_B G(x, y) dν(y)`
+$`x \mapsto \int_B G(x, y)\, d\nu(y)`
 
-is superharmonic on `B` in the sense of `TauCeti.IsSuperharmonicOn`
-(`TauCeti.isSuperharmonicOn_setLIntegral_greenFunction_ball`). For `ν = δ_y` this says that the
-Green function is superharmonic in its pole (`TauCeti.isSuperharmonicOn_greenFunction_ball`).
+is superharmonic on $`B` in the sense of {name}`TauCeti.IsSuperharmonicOn`
+({forward}`TauCeti.isSuperharmonicOn_setLIntegral_greenFunction_ball`). For $`\nu = \delta_y` this
+says that the Green function is superharmonic in its pole
+({forward}`TauCeti.isSuperharmonicOn_greenFunction_ball`).
 
 This is the regularity of the Green potential that the Riesz representation of a subharmonic
-function `u` on a ball needs, `u = P[u] - ∫_B G(·, y) dμ_u(y)` with `μ_u = Δu` its Riesz measure.
-Approximating `u` by smooth functions gives the formula almost everywhere, and both sides are
-superharmonic functions (up to sign), so the formula holds at every point because superharmonic
-functions equal almost everywhere are equal (`TauCeti.IsSuperharmonicOn.eqOn_of_ae_eq`). Off the
-atoms of `ν`, which form a Lebesgue null set, the potential is the integral of the real Green
-kernel (`TauCeti.setLIntegral_greenFunction_ball_eq_ofReal`), the form in which Green potentials
-of measures appear in `TauCeti.Analysis.PDE.GreenFunction.Representation.L1`.
+function $`u` on a ball needs, $`u = P[u] - \int_B G(\cdot, y)\, d\mu_u(y)` with $`\mu_u = \Delta u`
+its Riesz measure. Approximating $`u` by smooth functions gives the formula almost everywhere, and
+both sides are superharmonic functions (up to sign), so the formula holds at every point because
+superharmonic functions equal almost everywhere are equal
+({name}`TauCeti.IsSuperharmonicOn.eqOn_of_ae_eq`). Off the atoms of $`\nu`, which form a Lebesgue
+null set, the potential is the integral of the real Green kernel
+({forward}`TauCeti.setLIntegral_greenFunction_ball_eq_ofReal`), the form in which Green potentials
+of measures appear in {module -checked}`TauCeti.Analysis.PDE.GreenFunction.Representation.L1`.
 
 ## The argument
 
-* **Lower semicontinuity.** For a pole `y ∈ B`, `G(·, y)` is continuous on `B` as a function into
-  `[0, ∞]` (`TauCeti.continuousOn_greenFunction_ball`): off `y` it is the real kernel, and at `y`
-  it tends to `⊤ = G(y, y)` because `Φ` does at the origin
-  (`TauCeti.continuous_fundamentalSolution`). Fatou's lemma then makes the potential lower
-  semicontinuous (`TauCeti.lowerSemicontinuousAt_lintegral`).
-* **The super-mean-value inequality.** For `closedBall x r ⊆ B`, the average of `G(·, y)`
-  over `B(x, r)` is at most `G(x, y)` (`TauCeti.setLIntegral_ball_greenFunction_ball_le`). Off
-  the pole this is the super-mean-value property of the real kernel
-  (`TauCeti.setAverage_ball_rescaledBallGreenKernel_le`): the Newtonian part satisfies it by
-  Newton's computation of the potential of a uniform ball
-  (`TauCeti.setAverage_ball_newtonianKernel_sub_le`), and the corrector, harmonic in
-  `B`, has the mean-value property. By Tonelli's theorem the potential inherits the inequality,
-  which bounds its ball means (`TauCeti.ballMean_coe_ennreal_le_setLAverage`).
-* **Finiteness somewhere.** Since `G(z, y) ≤ Φ(z - y)` and Newton's potential of the ball is
-  bounded on it, the integral of `G(·, y)` over `B` is bounded uniformly in `y ∈ B`, so by
-  Tonelli's theorem the potential is integrable on `B`, hence finite at some point of the
-  connected set `B`.
+* *Lower semicontinuity.* For a pole $`y \in B`, $`G(\cdot, y)` is continuous on $`B` as a function
+  into $`[0, \infty]` ({forward}`TauCeti.continuousOn_greenFunction_ball`): off $`y` it is the real
+  kernel, and at $`y` it tends to $`\top = G(y, y)` because $`\Phi` does at the origin
+  ({name}`TauCeti.continuous_fundamentalSolution`). Fatou's lemma then makes the potential lower
+  semicontinuous ({name}`TauCeti.lowerSemicontinuousAt_lintegral`).
+* *The super-mean-value inequality.* For $`\operatorname{closedBall}(x, r) \subseteq B`, the average
+  of $`G(\cdot, y)` over $`B(x, r)` is at most $`G(x, y)`
+  ({forward}`TauCeti.setLIntegral_ball_greenFunction_ball_le`). Off the pole this is the
+  super-mean-value property of the real kernel
+  ({forward}`TauCeti.setAverage_ball_rescaledBallGreenKernel_le`): the Newtonian part satisfies it
+  by Newton's computation of the potential of a uniform ball
+  ({name}`TauCeti.setAverage_ball_newtonianKernel_sub_le`), and the corrector, harmonic in $`B`, has
+  the mean-value property. By Tonelli's theorem the potential inherits the inequality, which bounds
+  its ball means ({name}`TauCeti.ballMean_coe_ennreal_le_setLAverage`).
+* *Finiteness somewhere.* Since $`G(z, y) \le \Phi(z - y)` and Newton's potential of the ball is
+  bounded on it, the integral of $`G(\cdot, y)` over $`B` is bounded uniformly in $`y \in B`, so by
+  Tonelli's theorem the potential is integrable on $`B`, hence finite at some point of the
+  connected set $`B`.
 
-In dimension one `Φ` is bounded near the origin, so the value `⊤` of `G` on the diagonal is not
-lower semicontinuous there. In the plane the Green kernel of a disc is the logarithmic
-`TauCeti.planarGreenKernelDisk` on `ℂ`, and `TauCeti.greenFunction_ball_eq` does not apply. Hence
-`n ≥ 3`.
+In dimension one $`\Phi` is bounded near the origin, so the value $`\top` of $`G` on the diagonal is
+not lower semicontinuous there. In the plane the Green kernel of a disc is the logarithmic
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Disk")}`TauCeti.planarGreenKernelDisk` on
+$`\mathbb{C}`, and {name}`TauCeti.greenFunction_ball_eq` does not apply. Hence $`n \ge 3`.
 
 ## References
 
-* D. H. Armitage and S. J. Gardiner, *Classical Potential Theory*, Springer Monographs in
+* D. H. Armitage and S. J. Gardiner, _Classical Potential Theory_, Springer Monographs in
   Mathematics, Springer, 2001, Chapter 4 (Green functions and Green potentials).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, Proposition 4.22
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, Proposition 4.22
   (the Riesz representation on balls).
 -/
 
@@ -83,8 +91,9 @@ variable {n : ℕ} {c x y : EuclideanSpace ℝ (Fin n)} {R r : ℝ}
 
 /-! ### The Green function of a ball in its pole -/
 
-/-- The right side of `TauCeti.greenFunction_ball_eq`, as a function on the whole space. It agrees
-with the Green function of the ball on the ball, and unlike it, it is visibly jointly measurable. -/
+/-- The right side of {name}`TauCeti.greenFunction_ball_eq`, as a function on the whole space. It
+agrees with the Green function of the ball on the ball, and unlike it, it is visibly jointly
+measurable. -/
 private noncomputable def greenKernelAux (n : ℕ) (c : EuclideanSpace ℝ (Fin n)) (R : ℝ)
     (x y : EuclideanSpace ℝ (Fin n)) : ℝ≥0∞ :=
   (fundamentalSolution n (x - y) - rescaledBallGreenCorrector n c R x y).toENNReal
@@ -108,8 +117,8 @@ private theorem setLIntegral_greenFunction_ball_eq_greenKernelAux (hn : 3 ≤ n)
   setLIntegral_congr_fun measurableSet_ball fun _ hy ↦
     greenFunction_ball_eq_greenKernelAux hn hx hy
 
-/-- For a pole `y` in the ball, `greenKernelAux n c R · y` is continuous at every point of the
-ball, including `y`, where it tends to `⊤` with `Φ`. -/
+/-- For a pole {lean}`y` in the ball, {lean}`(greenKernelAux n c R · y)` is continuous at every
+point of the ball, including {lean}`y`, where it tends to $`\top` with $`\Phi`. -/
 private theorem continuousAt_greenKernelAux (hn : 3 ≤ n) (hx : x ∈ ball c R)
     (hy : y ∈ ball c R) : ContinuousAt (fun x ↦ greenKernelAux n c R x y) x := by
   simp only [greenKernelAux, sub_eq_add_neg (fundamentalSolution n _), ← EReal.coe_neg]
@@ -124,9 +133,9 @@ private theorem continuousAt_greenKernelAux (hn : 3 ≤ n) (hx : x ∈ ball c R)
   exact (EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))).comp
     (hΦ.prodMk (continuous_coe_real_ereal.continuousAt.comp hφ.neg))
 
-/-- **The Green function of a ball is continuous in its pole.** For `n ≥ 3` and `y` in the ball
-`B(c, R)`, the map `x ↦ G(x, y)` into `[0, ∞]` is continuous on the ball, with value `⊤` at
-`x = y`. -/
+/-- *The Green function of a ball is continuous in its pole.* For $`n \ge 3` and {lean}`y` in the
+ball $`B(c, R)`, the map $`x \mapsto G(x, y)` into $`[0, \infty]` is continuous on the ball, with
+value $`\top` at $`x = y`. -/
 theorem continuousOn_greenFunction_ball (hn : 3 ≤ n) (hy : y ∈ ball c R) :
     ContinuousOn (fun x ↦ greenFunction (ball c R) x y) (ball c R) :=
   ContinuousOn.congr (f := fun x ↦ greenKernelAux n c R x y)
@@ -140,11 +149,12 @@ private theorem integrableOn_ball_rescaledBallGreenCorrector (hxr : closedBall x
     hxr).continuousOn.integrableOn_compact (isCompact_closedBall x r)).mono_set
     ball_subset_closedBall
 
-/-- **The Green kernel of a ball has the super-mean-value property in its pole.** For a pole `y`
-of the closed ball `‖y - c‖ ≤ R` and a closed ball `closedBall x r ⊆ B(c, R)` of positive radius
-not centred at `y`, the average of `G_{c,R}(·, y)` over `B(x, r)` is at most `G_{c,R}(x, y)`. In
-dimension two the Newtonian part `TauCeti.newtonianKernel 2` vanishes and this is the mean-value
-property of the corrector. -/
+/-- *The Green kernel of a ball has the super-mean-value property in its pole.* For a pole {lean}`y`
+of the closed ball $`\|y - c\| \le R` and a closed ball
+$`\operatorname{closedBall}(x, r) \subseteq B(c, R)` of positive radius not centred at {lean}`y`,
+the average of $`G_{c,R}(\cdot, y)` over $`B(x, r)` is at most $`G_{c,R}(x, y)`. In dimension two
+the Newtonian part {lean}`TauCeti.newtonianKernel 2` vanishes and this is the mean-value property of
+the corrector. -/
 theorem setAverage_ball_rescaledBallGreenKernel_le (hr : 0 < r)
     (hxr : closedBall x r ⊆ ball c R) (hy : ‖y - c‖ ≤ R) (hxy : x ≠ y) :
     ⨍ z in ball x r, rescaledBallGreenKernel n c R z y ≤ rescaledBallGreenKernel n c R x y := by
@@ -155,10 +165,11 @@ theorem setAverage_ball_rescaledBallGreenKernel_le (hr : 0 < r)
     ((harmonicOnNhd_rescaledBallGreenCorrector_left hy).mono hxr).setAverage_ball_eq hr]
   exact sub_le_sub_right (setAverage_ball_newtonianKernel_sub_le hxy.symm hr) _
 
-/-- **The super-mean-value inequality of the Green function in its pole.** For `n ≠ 2`, a pole
-`y` of the ball `B(c, R)` and a closed ball `closedBall x r ⊆ B(c, R)`,
-`∫_{B(x, r)} G(z, y) dz ≤ |B(x, r)| G(x, y)`. In dimension zero the space is a point and this is
-an equality. -/
+/-- *The super-mean-value inequality of the Green function in its pole.* For $`n \ne 2`, a pole
+{lean}`y` of the ball $`B(c, R)` and a closed ball
+$`\operatorname{closedBall}(x, r) \subseteq B(c, R)`,
+$`\int_{B(x, r)} G(z, y) dz \le |B(x, r)| G(x, y)`. In dimension zero the space is a point and this
+is an equality. -/
 theorem setLIntegral_ball_greenFunction_ball_le (hn2 : n ≠ 2)
     (hxr : closedBall x r ⊆ ball c R) (hy : y ∈ ball c R) :
     ∫⁻ z in ball x r, greenFunction (ball c R) z y ≤
@@ -200,9 +211,10 @@ theorem setLIntegral_ball_greenFunction_ball_le (hn2 : n ≠ 2)
 
 /-! ### Green potentials -/
 
-/-- Off the atoms of `ν`, the Green potential on a ball is the integral of the real Green kernel
-`rescaledBallGreenKernel n c R`: outside dimension two, for `x` in the ball `B(c, R)` with
-`ν {x} = 0`, `∫_B G(x, y) dν(y) = ∫_B G_{c,R}(x, y)⁺ dν(y)`. -/
+/-- Off the atoms of {lean}`ν`, the Green potential on a ball is the integral of the real Green
+kernel {lean}`rescaledBallGreenKernel n c R`: outside dimension two, for {lean}`x` in the ball
+$`B(c, R)` with {lean}`ν {x} = 0`, $`\int_B G(x, y)\, d\nu(y) = \int_B G_{c,R}(x, y)^+\, d\nu(y)`.
+-/
 theorem setLIntegral_greenFunction_ball_eq_ofReal (hn : n ≠ 2)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} (hx : x ∈ ball c R) (hνx : ν {x} = 0) :
     ∫⁻ y in ball c R, greenFunction (ball c R) x y ∂ν =
@@ -227,7 +239,7 @@ private theorem lowerSemicontinuousOn_setLIntegral_greenFunction_ball (hn : 3 �
       (setLIntegral_greenFunction_ball_eq_greenKernelAux hn ν hx').symm)
 
 /-- The Green potential satisfies the super-mean-value inequality, in integral form, by Tonelli's
-theorem and `TauCeti.setLIntegral_ball_greenFunction_ball_le`. -/
+theorem and {name}`TauCeti.setLIntegral_ball_greenFunction_ball_le`. -/
 private theorem setLIntegral_ball_setLIntegral_greenFunction_ball_le (hn : 3 ≤ n)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} [SFinite (ν.restrict (ball c R))]
     (hxr : closedBall x r ⊆ ball c R) :
@@ -249,9 +261,9 @@ private theorem setLIntegral_ball_setLIntegral_greenFunction_ball_le (hn : 3 ≤
         rw [lintegral_const_mul' _ _ measure_ball_lt_top.ne, mul_comm]
 
 /-- The Green potential of a measure finite on the ball has finite integral over the ball: since
-`G(z, y) ≤ Φ(z - y)`, the integral of `G(·, y)` over the ball is at most Newton's potential of the
-ball at `y` (`TauCeti.setIntegral_ball_newtonianKernel_sub_of_norm_sub_le`), which is bounded
-uniformly in `y`. -/
+$`G(z, y) \le \Phi(z - y)`, the integral of $`G(\cdot, y)` over the ball is at most Newton's
+potential of the ball at $`y` ({name}`TauCeti.setIntegral_ball_newtonianKernel_sub_of_norm_sub_le`),
+which is bounded uniformly in $`y`. -/
 private theorem setLIntegral_setLIntegral_greenFunction_ball_ne_top (hn : 3 ≤ n)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} (hν : ν (ball c R) ≠ ∞) :
     ∫⁻ z in ball c R, ∫⁻ y in ball c R, greenFunction (ball c R) z y ∂ν ≠ ∞ := by
@@ -286,9 +298,9 @@ private theorem setLIntegral_setLIntegral_greenFunction_ball_ne_top (hn : 3 ≤ 
   exact ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hν)
     ((setLIntegral_mono' measurableSet_ball hbound).trans_eq (setLIntegral_const _ _))
 
-/-- **Green potentials on a ball are superharmonic.** For `n ≥ 3` and a measure `ν` finite on the
-ball `B = B(c, R)`, the Green potential `x ↦ ∫_B G(x, y) dν(y)` of `ν`, with `G` the Green
-function of `B`, is superharmonic on `B`. -/
+/-- *Green potentials on a ball are superharmonic.* For $`n \ge 3` and a measure {lean}`ν` finite on
+the ball $`B = B(c, R)`, the Green potential $`x \mapsto \int_B G(x, y)\, d\nu(y)` of {lean}`ν`,
+with $`G` the Green function of $`B`, is superharmonic on $`B`. -/
 theorem isSuperharmonicOn_setLIntegral_greenFunction_ball (hn : 3 ≤ n)
     {ν : Measure (EuclideanSpace ℝ (Fin n))} (hν : ν (ball c R) ≠ ∞) :
     IsSuperharmonicOn
@@ -313,9 +325,9 @@ theorem isSuperharmonicOn_setLIntegral_greenFunction_ball (hn : 3 ≤ n)
         EReal.coe_ennreal_eq_top_iff.1 (htop z hz),
       setLIntegral_const, ENNReal.top_mul (measure_ball_pos volume c (pos_of_mem_ball hx)).ne']
 
-/-- **The Green function of a ball is superharmonic in its pole.** For `n ≥ 3` and `y` in the ball
-`B(c, R)`, the function `x ↦ G(x, y)`, equal to `⊤` at `x = y`, is superharmonic on the ball. This
-is the Green potential of the point mass `δ_y`. -/
+/-- *The Green function of a ball is superharmonic in its pole.* For $`n \ge 3` and {lean}`y` in the
+ball $`B(c, R)`, the function $`x \mapsto G(x, y)`, equal to $`\top` at $`x = y`, is superharmonic
+on the ball. This is the Green potential of the point mass $`\delta_y`. -/
 theorem isSuperharmonicOn_greenFunction_ball (hn : 3 ≤ n) (hy : y ∈ ball c R) :
     IsSuperharmonicOn (fun x ↦ (greenFunction (ball c R) x y : EReal)) (ball c R) := by
   classical

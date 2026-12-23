@@ -18,12 +18,12 @@ set_option doc.verso true
 # The operator of an admissible pair
 
 An admissible pair $`(f, \Gamma)` ({name}`TauCeti.IsAdmissiblePair`) on $`\mathbb{R}^n`, for $`n`
-the size of the matrices, defines the operator `F_f(A) = f(λ(A))` on the Hermitian matrices $`A`
-whose decreasingly sorted eigenvalue vector `λ(A)` lies in $`\Gamma`, with gradient $`\nabla F_f(A)`
-({name}`Matrix.IsHermitian.spectralGradient`). This file transfers the conditions on the pair to the
-operator:
+the size of the matrices, defines the operator $`F_f(A) = f(\lambda(A))` on the Hermitian matrices
+$`A` whose decreasingly sorted eigenvalue vector $`\lambda(A)` lies in $`\Gamma`, with gradient
+$`\nabla F_f(A)` ({name}`Matrix.IsHermitian.spectralGradient`). This file transfers the conditions
+on the pair to the operator:
 
-* the domain `{A | λ(A) ∈ Γ}` is open
+* the domain $`\{A \mid \lambda(A) \in \Gamma\}` is open
   ({name (scope := "TauCeti.Analysis.Matrix.Eigenvalues.Continuous")}`Matrix.isOpen_setOf_eigenvalues₀_mem`,
   as $`\Gamma` is open), and $`F_f` is $`C^1` on it (Lewis's theorem,
   {name}`Matrix.contDiffOn_spectralFunction_iff`), applied to the symmetric extension of $`f` by
@@ -32,15 +32,15 @@ operator:
 * Euler's identity $`\operatorname{Re} tr(\nabla F_f(A) A) = F_f(A)`, and
   $`\nabla \log F_f = \nabla F_f / F_f`;
 * $`F_f` is concave on its domain when the pair is concave;
-* the structural condition `∏ⱼ ∂ⱼ f ≥ γ` on $`\Gamma` holds if and only if
-  $`\det \nabla F_f(A) \ge \gamma` for every Hermitian $`A` with `λ(A) ∈ Γ`, since
-  `det ∇F_f(A) = ∏ⱼ ∂ⱼ f(λ(A))` and the product of the partial derivatives of a symmetric function
-  is invariant under permutations of the point.
+* the structural condition $`\prod_j \partial_j f \ge \gamma` on $`\Gamma` holds if and only if
+  $`\det \nabla F_f(A) \ge \gamma` for every Hermitian $`A` with $`\lambda(A) \in \Gamma`, since
+  $`\det \nabla F_f(A) = \prod_j \partial_j f(\lambda(A))` and the product of the partial
+  derivatives of a symmetric function is invariant under permutations of the point.
 
 ## Main results
 
 * {forward}`TauCeti.IsAdmissiblePair.contDiffOn_spectralFunction`: $`F_f` is $`C^1` on
-  `{A | λ(A) ∈ Γ}`.
+  $`\{A \mid \lambda(A) \in \Gamma\}`.
 * {forward}`TauCeti.IsAdmissiblePair.posDef_spectralGradient`: $`\nabla F_f(A)` is positive
   definite.
 * {forward}`TauCeti.IsAdmissiblePair.re_trace_spectralGradient_mul_self`: Euler's identity.
@@ -68,7 +68,7 @@ variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 namespace TauCeti.IsAdmissiblePair
 
 /-- *The operator of an admissible pair is $`C^1`* on the Hermitian matrices $`A` with
-`λ(A) ∈ Γ`. -/
+$`\lambda(A) \in \Gamma`. -/
 theorem contDiffOn_spectralFunction (h : IsAdmissiblePair Γ f) :
     ContDiffOn ℝ 1 (fun B : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜) ↦
       f B.property.isHermitian.eigenvalues₀)
@@ -82,13 +82,14 @@ theorem contDiffOn_spectralFunction (h : IsAdmissiblePair Γ f) :
       exact (Set.indicator_of_mem hμ f).symm
 
 /-- *Ellipticity of the operator*: the gradient $`\nabla F_f(A)` of the operator of an admissible
-pair is positive definite at every Hermitian {lean}`A` with `λ(A) ∈ Γ`. -/
+pair is positive definite at every Hermitian {lean}`A` with $`\lambda(A) \in \Gamma`. -/
 theorem posDef_spectralGradient (h : IsAdmissiblePair Γ f) {A : Matrix ι ι 𝕜}
     (hA : A.IsHermitian) (hAΓ : hA.eigenvalues₀ ∈ Γ) : (hA.spectralGradient f).PosDef :=
   hA.posDef_spectralGradient (h.fderiv_single_pos hAΓ)
 
 /-- *Euler's identity for the operator* of an admissible pair:
-$`\operatorname{Re} tr(\nabla F_f(A) A) = F_f(A)` for Hermitian {lean}`A` with `λ(A) ∈ Γ`. -/
+$`\operatorname{Re} tr(\nabla F_f(A) A) = F_f(A)` for Hermitian {lean}`A` with
+$`\lambda(A) \in \Gamma`. -/
 theorem re_trace_spectralGradient_mul_self (h : IsAdmissiblePair Γ f) {A : Matrix ι ι 𝕜}
     (hA : A.IsHermitian) (hAΓ : hA.eigenvalues₀ ∈ Γ) :
     RCLike.re (hA.spectralGradient f * A).trace = f hA.eigenvalues₀ :=
@@ -96,9 +97,9 @@ theorem re_trace_spectralGradient_mul_self (h : IsAdmissiblePair Γ f) {A : Matr
     fun _ ht ↦ h.apply_smul ht hAΓ
 
 /-- *The gradient of $`\log F_f`* for an admissible pair:
-$`\nabla \log F_f(A) = \nabla F_f(A) / F_f(A)` at every Hermitian {lean}`A` with `λ(A) ∈ Γ`. The
-case of interest is $`F_f(A) > 0`, which holds for instance whenever {lean}`A` is positive definite
-({name}`TauCeti.IsAdmissiblePair.pos_of_forall_pos`). -/
+$`\nabla \log F_f(A) = \nabla F_f(A) / F_f(A)` at every Hermitian {lean}`A` with
+$`\lambda(A) \in \Gamma`. The case of interest is $`F_f(A) > 0`, which holds for instance whenever
+{lean}`A` is positive definite ({name}`TauCeti.IsAdmissiblePair.pos_of_forall_pos`). -/
 theorem spectralGradient_log (h : IsAdmissiblePair Γ f) {A : Matrix ι ι 𝕜} (hA : A.IsHermitian)
     (hAΓ : hA.eigenvalues₀ ∈ Γ) :
     hA.spectralGradient (fun μ ↦ Real.log (f μ)) =
@@ -106,7 +107,7 @@ theorem spectralGradient_log (h : IsAdmissiblePair Γ f) {A : Matrix ι ι 𝕜}
   hA.spectralGradient_log (h.differentiableAt hAΓ)
 
 /-- *Concavity of the operator* of a concave admissible pair on the Hermitian matrices $`A` with
-`λ(A) ∈ Γ`. -/
+$`\lambda(A) \in \Gamma`. -/
 theorem concaveOn_spectralFunction (h : IsAdmissiblePair Γ f) (hf : ConcaveOn ℝ Γ f) :
     ConcaveOn ℝ
       {A : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜) | A.property.isHermitian.eigenvalues₀ ∈ Γ}
@@ -116,7 +117,7 @@ theorem concaveOn_spectralFunction (h : IsAdmissiblePair Γ f) (hf : ConcaveOn �
 
 /-- *The structural condition through the gradient of the operator* (Guo–Phong–Tong (1.4)): an
 admissible pair has structural constant {lean}`γ` if and only if $`\det \nabla F_f(A) \ge \gamma`
-for every Hermitian $`A` with `λ(A) ∈ Γ`. -/
+for every Hermitian $`A` with $`\lambda(A) \in \Gamma`. -/
 theorem hasStructuralConstant_iff_le_re_det_spectralGradient (h : IsAdmissiblePair Γ f)
     {γ : ℝ} : HasStructuralConstant Γ f γ ↔
       ∀ (A : Matrix ι ι 𝕜) (hA : A.IsHermitian), hA.eigenvalues₀ ∈ Γ →

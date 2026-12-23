@@ -12,70 +12,81 @@ public import TauCeti.Analysis.Holder.Bilinear
 public import TauCeti.Analysis.Holder.Coefficient
 import TauCeti.Analysis.Matrix.Contraction
 import TauCeti.Analysis.Matrix.QuadraticBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order parabolic operators on order-two parabolic Hölder spaces
 
-For coefficient fields `A`, `B`, `C` in the bounded parabolic Hölder space `C_b^{α,α/2}` on the
-slab `E × [t₀, t₁]`, with values in the continuous linear maps on Hessians, gradients and values,
-this file defines the spatial operator `L u = A·D_x²u + B·D_xu + C·u` and the parabolic operator
-`P u = ∂ₜu - L u` as bounded linear maps from `C_b^{2+α,1+α/2}` (`ParabolicC2HolderSpace`) to
-`C_b^{α,α/2}`, for `α ≤ 1`. Both are linear in the coefficients, with explicit operator bounds,
-so `P` depends Lipschitz continuously on its coefficients in operator norm.
+For coefficient fields $`A`, $`B`, $`C` in the bounded parabolic Hölder space
+$`C_b^{\alpha,\alpha/2}` on the slab $`E \times [t_0, t_1]`, with values in the continuous linear
+maps on Hessians, gradients and values, this file defines the spatial operator
+$`L u = A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` and the parabolic operator
+$`P u = \partial_t u - L u` as bounded linear maps from $`C_b^{2+\alpha,1+\alpha/2}`
+({forward_lean (ns := TauCeti.ParabolicC2HolderSpace)}`ParabolicC2HolderSpace`) to
+$`C_b^{\alpha,\alpha/2}`, for $`\alpha \le 1`. Both are linear in the coefficients, with explicit
+operator bounds, so $`P` depends Lipschitz continuously on its coefficients in operator norm.
 
-On `ℝⁿ = EuclideanSpace ℝ ι` with scalar values, the coefficients of
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` are Hölder functions `aⁱʲ`, `bⁱ`, `c`. If the matrix
-`a` is degenerate elliptic and `c ≤ γ` with `0 ≤ γ`, every `u` in `C_b^{2+α,1+α/2}` with
-`P u ≤ K` and `u(·, t₀) ≤ M`, where `0 ≤ M` and `0 ≤ K`, satisfies
-`u(x, t) ≤ exp (γ (t - t₀)) (M + (t - t₀) K)`; applied to `±u`, the same bound holds for `|u|`
-when `|P u| ≤ K` and `|u(·, t₀)| ≤ M`. In particular `u` is determined by `P u` and its initial
-trace. This is the whole-space comparison principle applied to the Hölder class; no lower bound on
-`a` is needed.
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` with scalar values, the
+coefficients of $`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` are
+Hölder functions $`a^{ij}`, $`b^i`, $`c`. If the matrix $`a` is degenerate elliptic and
+$`c \le \gamma` with $`0 \le \gamma`, every $`u` in $`C_b^{2+\alpha,1+\alpha/2}` with $`P u \le K`
+and $`u(\cdot, t_0) \le M`, where $`0 \le M` and $`0 \le K`, satisfies
+$`u(x, t) \le \exp (\gamma (t - t_0)) (M + (t - t_0) K)`; applied to $`\pm u`, the same bound holds
+for $`|u|` when $`|P u| \le K` and $`|u(\cdot, t_0)| \le M`. In particular $`u` is determined by
+$`P u` and its initial trace. This is the whole-space comparison principle applied to the Hölder
+class; no lower bound on $`a` is needed.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.spatialOperatorL` and
-  `TauCeti.ParabolicC2HolderSpace.parabolicOperatorL`: the operators `L` and `P = ∂ₜ - L`.
-* `TauCeti.ParabolicC2HolderSpace.norm_parabolicOperatorL_le` and
-  `TauCeti.ParabolicC2HolderSpace.norm_parabolicOperatorL_sub_le`: the operator bound and the
-  Lipschitz dependence on the coefficients.
-* `TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_restrictL`: the operator commutes with
+* {forward}`TauCeti.ParabolicC2HolderSpace.spatialOperatorL` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL`: the operators $`L` and
+  $`P = \partial_t - L`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.norm_parabolicOperatorL_le` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_parabolicOperatorL_sub_le`: the operator bound and
+  the Lipschitz dependence on the coefficients.
+* {forward}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_restrictL`: the operator commutes with
   restriction to a smaller slab.
-* `TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff`,
-  `TauCeti.ParabolicC2HolderSpace.euclideanFirstOrderCoeff` and
-  `TauCeti.ParabolicC2HolderSpace.euclideanZerothOrderCoeff`: the coefficient fields assembled
-  from scalar Hölder coefficients `aⁱʲ`, `bⁱ`, `c` on `ℝⁿ`, with the norm bounds
-  `TauCeti.ParabolicC2HolderSpace.norm_euclideanSecondOrderCoeff_le`,
-  `TauCeti.ParabolicC2HolderSpace.norm_euclideanFirstOrderCoeff_le` and
-  `TauCeti.ParabolicC2HolderSpace.norm_euclideanZerothOrderCoeff_le` by the scalar coefficients.
-* `TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL`: the operator with Hölder
-  coefficients `aⁱʲ`, `bⁱ`, `c` on `ℝⁿ`.
-* `TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_lineMap`,
-  `TauCeti.ParabolicC2HolderSpace.norm_euclideanParabolicOperatorL_sub_le` and
-  `TauCeti.ParabolicC2HolderSpace.continuous_euclideanParabolicOperatorL`: the operator is affine
-  and Lipschitz continuous in its scalar coefficients.
-* `TauCeti.ParabolicC2HolderSpace.exists_norm_coeff_le`: a common bound on the norms of the
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanSecondOrderCoeff`,
+  {forward}`TauCeti.ParabolicC2HolderSpace.euclideanFirstOrderCoeff` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.euclideanZerothOrderCoeff`: the coefficient fields
+  assembled from scalar Hölder coefficients $`a^{ij}`, $`b^i`, $`c` on $`\mathbb{R}^n`, with the
+  norm bounds {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanSecondOrderCoeff_le`,
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanFirstOrderCoeff_le` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanZerothOrderCoeff_le` by the scalar
+  coefficients.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL`: the operator with Hölder
+  coefficients $`a^{ij}`, $`b^i`, $`c` on $`\mathbb{R}^n`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_lineMap`,
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanParabolicOperatorL_sub_le` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.continuous_euclideanParabolicOperatorL`: the operator is
+  affine and Lipschitz continuous in its scalar coefficients.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_norm_coeff_le`: a common bound on the norms of the
   scalar coefficients.
-* `TauCeti.ParabolicC2HolderSpace.toQuadraticForm'_le_of_norm_coeff_le`: a bound on the norms of
-  the second-order coefficients gives the upper ellipticity bound.
-* `TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_restrictL`: the operator commutes
-  with restriction to a smaller slab.
-* `TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_const_apply_eq_add`: freezing the
-  coefficient matrix at a point.
-* `TauCeti.ParabolicC2HolderSpace.hasDerivAt_slabMk_projIcc_add` and (in the same namespace)
-  `deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolicOperatorL`:
-  on the slab shifted to start at time `0`, `u` is a classical solution whose coordinate form of
-  `P u` is `euclideanParabolicOperatorL`, so the classical whole-space results apply to it.
-* `TauCeti.ParabolicC2HolderSpace.le_exp_mul_mul_add_mul_of_euclideanParabolicOperatorL_le`,
-  `TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le`
-  and `TauCeti.ParabolicC2HolderSpace.eq_of_euclideanParabolicOperatorL_eq`: the one-sided and
-  two-sided a priori bounds and uniqueness for the Cauchy problem.
+* {forward}`TauCeti.ParabolicC2HolderSpace.toQuadraticForm'_le_of_norm_coeff_le`: a bound on the
+  norms of the second-order coefficients gives the upper ellipticity bound.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_restrictL`: the operator
+  commutes with restriction to a smaller slab.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_const_apply_eq_add`: freezing
+  the coefficient matrix at a point.
+* {forward}`TauCeti.ParabolicC2HolderSpace.hasDerivAt_slabMk_projIcc_add` and (in the same
+  namespace)
+  {forward (full := TauCeti.ParabolicC2HolderSpace.deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolicOperatorL)}`deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolicOperatorL`:
+  on the slab shifted to start at time $`0`, $`u` is a classical solution whose coordinate form of
+  $`P u` is
+  {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL)}`euclideanParabolicOperatorL`,
+  so the classical whole-space results apply to it.
+* {forward}`TauCeti.ParabolicC2HolderSpace.le_exp_mul_mul_add_mul_of_euclideanParabolicOperatorL_le`,
+  {forward}`TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le`
+  and {forward}`TauCeti.ParabolicC2HolderSpace.eq_of_euclideanParabolicOperatorL_eq`: the one-sided
+  and two-sided a priori bounds and uniqueness for the Cauchy problem.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Chapters 3 and 4.
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 4.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 4.
 -/
 
 public section
@@ -90,7 +101,7 @@ variable {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
 /-- A local shortcut for the norm on Hessians. Without it, instance search for the operator norm on
-`(E →L[ℝ] E →L[ℝ] F) →L[ℝ] F`, the coefficient space of the second-order term, fails: the norm
+{lean}`(E →L[ℝ] E →L[ℝ] F) →L[ℝ] F`, the coefficient space of the second-order term, fails: the norm
 instance on its domain only arises as a nested instance problem during unification. -/
 local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := inferInstance
 /-- A local shortcut for scalar operations on Hessians, needed for the same reason. -/
@@ -100,8 +111,9 @@ local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) := inferInstance
 
 section General
 
-/-- The spatial operator `L u = A·D_x²u + B·D_xu + C·u` with coefficient fields in `C_b^{α,α/2}`,
-as a continuous linear map from `C_b^{2+α,1+α/2}` to `C_b^{α,α/2}`. -/
+/-- The spatial operator $`L u = A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` with coefficient
+fields in $`C_b^{\alpha,\alpha/2}`, as a continuous linear map from $`C_b^{2+\alpha,1+\alpha/2}` to
+$`C_b^{\alpha,\alpha/2}`. -/
 def spatialOperatorL (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F))
     (B : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] F) →L[ℝ] F))
@@ -111,8 +123,9 @@ def spatialOperatorL (hα : α ≤ 1)
     (ContinuousLinearMap.id ℝ _).compHolder₂ B ∘L spatialFDerivHolderL hα +
     (ContinuousLinearMap.id ℝ _).compHolder₂ C ∘L valueHolderL hα
 
-/-- The parabolic operator `P u = ∂ₜu - A·D_x²u - B·D_xu - C·u` with coefficient fields in
-`C_b^{α,α/2}`, as a continuous linear map from `C_b^{2+α,1+α/2}` to `C_b^{α,α/2}`. -/
+/-- The parabolic operator $`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u` with
+coefficient fields in $`C_b^{\alpha,\alpha/2}`, as a continuous linear map from
+$`C_b^{2+\alpha,1+\alpha/2}` to $`C_b^{\alpha,\alpha/2}`. -/
 def parabolicOperatorL (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F))
     (B : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] F) →L[ℝ] F))
@@ -159,8 +172,9 @@ theorem parabolicOperatorL_sub_parabolicOperatorL :
   rw [spatialOperatorL_sub, parabolicOperatorL_def, parabolicOperatorL_def]
   abel
 
-/-- **The pointwise bound for the spatial operator.**
-`‖L u‖ ≤ ‖A‖ ‖D²u‖ + ‖B‖ ‖Du‖ + ‖C‖ ‖u‖`, where `‖u‖` is the Hölder norm of the value. -/
+/-- *The pointwise bound for the spatial operator.*
+$`\|L u\| \le \|A\| \|D^2 u\| + \|B\| \|D u\| + \|C\| \|u\|`, where $`\|u\|` is the Hölder norm of
+the value. -/
 theorem norm_spatialOperatorL_apply_le (u : ParabolicC2HolderSpace α E F ht) :
     ‖spatialOperatorL hα A B C u‖ ≤
       ‖A‖ * ‖spatialSecondFDerivL u‖ + ‖B‖ * ‖spatialFDerivHolderL hα u‖ +
@@ -170,8 +184,8 @@ theorem norm_spatialOperatorL_apply_le (u : ParabolicC2HolderSpace α E F ht) :
   have hC := ContinuousLinearMap.norm_id_compHolder₂_apply_le C (valueHolderL hα u)
   exact (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add hA hB)) hC)
 
-/-- **The operator bound for the spatial operator.**
-`‖L‖ ≤ ‖A‖ + 24 (‖B‖ + ‖C‖)`, uniformly over the spaces and the slab. -/
+/-- *The operator bound for the spatial operator.*
+$`\|L\| \le \|A\| + 24 (\|B\| + \|C\|)`, uniformly over the spaces and the slab. -/
 theorem norm_spatialOperatorL_le :
     ‖spatialOperatorL (ht := ht) hα A B C‖ ≤ ‖A‖ + 24 * (‖B‖ + ‖C‖) := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun u ↦ ?_
@@ -187,15 +201,15 @@ theorem norm_spatialOperatorL_le :
       (norm_nonneg B),
     mul_le_mul_of_nonneg_left (show ‖valueHolderL hα u‖ ≤ 24 * ‖u‖ by linarith) (norm_nonneg C)]
 
-/-- **The operator bound for the parabolic operator.**
-`‖P‖ ≤ 1 + ‖A‖ + 24 (‖B‖ + ‖C‖)`, uniformly over the spaces and the slab. -/
+/-- *The operator bound for the parabolic operator.*
+$`\|P\| \le 1 + \|A\| + 24 (\|B\| + \|C\|)`, uniformly over the spaces and the slab. -/
 theorem norm_parabolicOperatorL_le :
     ‖parabolicOperatorL (ht := ht) hα A B C‖ ≤ 1 + ‖A‖ + 24 * (‖B‖ + ‖C‖) := by
   rw [parabolicOperatorL_def, add_assoc]
   exact (norm_sub_le _ _).trans (add_le_add norm_timeDerivL_le_one (norm_spatialOperatorL_le hα))
 
-/-- **Lipschitz dependence on the coefficients.** In operator norm,
-`‖P_{A,B,C} - P_{A',B',C'}‖ ≤ ‖A - A'‖ + 24 (‖B - B'‖ + ‖C - C'‖)`. -/
+/-- *Lipschitz dependence on the coefficients.* In operator norm,
+$`\|P_{A,B,C} - P_{A',B',C'}\| \le \|A - A'\| + 24 (\|B - B'\| + \|C - C'\|)`. -/
 theorem norm_parabolicOperatorL_sub_le :
     ‖parabolicOperatorL (ht := ht) hα A B C - parabolicOperatorL hα A' B' C'‖ ≤
       ‖A - A'‖ + 24 * (‖B - B'‖ + ‖C - C'‖) := by
@@ -203,8 +217,8 @@ theorem norm_parabolicOperatorL_sub_le :
     norm_sub_rev C]
   exact norm_spatialOperatorL_le hα
 
-/-- The parabolic operator commutes with restriction to a smaller slab: restricting `u` and the
-coefficients `A`, `B`, `C` to `E × [t₀', t₁']` restricts `P u`. -/
+/-- The parabolic operator commutes with restriction to a smaller slab: restricting {lean}`u` and
+the coefficients {lean}`A`, {lean}`B`, {lean}`C` to $`E \times [t_0', t_1']` restricts $`P u`. -/
 theorem parabolicOperatorL_restrictL {t₀' t₁' : ℝ} (h₀ : t₀ ≤ t₀') (h₁ : t₁' ≤ t₁)
     (ht' : t₀' < t₁') (u : ParabolicC2HolderSpace α E F ht) :
     parabolicOperatorL hα
@@ -230,15 +244,16 @@ local instance : NormedAddCommGroup (EuclideanSpace ℝ ι →L[ℝ] ℝ) := inf
 /-- A local shortcut for scalar operations on covectors. -/
 local instance : NormedSpace ℝ (EuclideanSpace ℝ ι →L[ℝ] ℝ) := inferInstance
 /-- A local shortcut for the norm on Euclidean Hessians, needed to state the type of the
-second-order coefficient field outside `parabolicOperatorL`. -/
+second-order coefficient field outside {name}`parabolicOperatorL`. -/
 local instance : NormedAddCommGroup (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
   inferInstance
 /-- A local shortcut for scalar operations on Euclidean Hessians. -/
 local instance : NormedSpace ℝ (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
   inferInstance
 
-/-- The second-order coefficient field `H ↦ aⁱʲ H(eᵢ, eⱼ)` on `ℝⁿ = EuclideanSpace ℝ ι` assembled
-from scalar coefficients `aⁱʲ` in `C_b^{α,α/2}`. -/
+/-- The second-order coefficient field $`H \mapsto a^{ij} H(e_i, e_j)` on
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` assembled from scalar
+coefficients $`a^{ij}` in $`C_b^{\alpha,\alpha/2}`. -/
 def euclideanSecondOrderCoeff
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁)
@@ -247,16 +262,17 @@ def euclideanSecondOrderCoeff
     (HolderSpace.const ((ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single j 1)).comp
       (ContinuousLinearMap.apply ℝ _ (EuclideanSpace.single i 1))))
 
-/-- The first-order coefficient field `v ↦ bⁱ v(eᵢ)` on `ℝⁿ = EuclideanSpace ℝ ι` assembled from
-scalar coefficients `bⁱ` in `C_b^{α,α/2}`. -/
+/-- The first-order coefficient field $`v \mapsto b^i v(e_i)` on
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` assembled from scalar
+coefficients $`b^i` in $`C_b^{\alpha,\alpha/2}`. -/
 def euclideanFirstOrderCoeff (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ((EuclideanSpace ℝ ι →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ∑ i, (ContinuousLinearMap.lsmul ℝ ℝ).compHolder₂ (b i)
     (HolderSpace.const (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i 1)))
 
 omit [DecidableEq ι] in
-/-- The zeroth-order coefficient field `y ↦ c y` assembled from a scalar coefficient `c` in
-`C_b^{α,α/2}`. -/
+/-- The zeroth-order coefficient field $`y \mapsto c y` assembled from a scalar coefficient
+{lean}`c` in $`C_b^{\alpha,\alpha/2}`. -/
 def euclideanZerothOrderCoeff (c : HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) (ℝ →L[ℝ] ℝ) :=
   (ContinuousLinearMap.lsmul ℝ ℝ).compHolder₂ c (HolderSpace.const (ContinuousLinearMap.id ℝ ℝ))
@@ -286,7 +302,7 @@ theorem euclideanZerothOrderCoeff_apply
   simp [euclideanZerothOrderCoeff]
 
 /-- The second-order coefficient field is bounded by the sum of the norms of its scalar
-coefficients: `‖H ↦ aⁱʲ H(eᵢ, eⱼ)‖ ≤ ∑ᵢⱼ ‖aⁱʲ‖`. -/
+coefficients: $`\|H \mapsto a^{ij} H(e_i, e_j)\| \le \sum_{ij} \|a^{ij}\|`. -/
 theorem norm_euclideanSecondOrderCoeff_le
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) :
     ‖euclideanSecondOrderCoeff a‖ ≤ ∑ i, ∑ j, ‖a i j‖ := by
@@ -302,7 +318,7 @@ theorem norm_euclideanSecondOrderCoeff_le
     (mul_le_of_le_one_right (norm_nonneg _) he)
 
 /-- The first-order coefficient field is bounded by the sum of the norms of its scalar
-coefficients: `‖v ↦ bⁱ v(eᵢ)‖ ≤ ∑ᵢ ‖bⁱ‖`. -/
+coefficients: $`\|v \mapsto b^i v(e_i)\| \le \sum_i \|b^i\|`. -/
 theorem norm_euclideanFirstOrderCoeff_le
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) :
     ‖euclideanFirstOrderCoeff b‖ ≤ ∑ i, ‖b i‖ := by
@@ -315,7 +331,7 @@ theorem norm_euclideanFirstOrderCoeff_le
     (mul_le_of_le_one_right (norm_nonneg _) he)
 
 omit [DecidableEq ι] in
-/-- The zeroth-order coefficient field `y ↦ c y` is bounded by the norm of `c`. -/
+/-- The zeroth-order coefficient field $`y \mapsto c y` is bounded by the norm of {lean}`c`. -/
 theorem norm_euclideanZerothOrderCoeff_le
     (c : HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) :
     ‖euclideanZerothOrderCoeff c‖ ≤ ‖c‖ :=
@@ -371,9 +387,11 @@ theorem euclideanZerothOrderCoeff_zero :
     euclideanZerothOrderCoeff (0 : HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) = 0 :=
   HolderSpace.ext fun p ↦ ContinuousLinearMap.ext fun y ↦ by simp
 
-/-- The parabolic operator `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` on `ℝⁿ = EuclideanSpace ℝ ι`
-with scalar coefficients `aⁱʲ`, `bⁱ`, `c` in `C_b^{α,α/2}`, as a continuous linear map from
-`C_b^{2+α,1+α/2}` to `C_b^{α,α/2}`. -/
+/-- The parabolic operator
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` on
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` with scalar coefficients
+$`a^{ij}`, $`b^i`, {lean}`c` in $`C_b^{\alpha,\alpha/2}`, as a continuous linear map from
+$`C_b^{2+\alpha,1+\alpha/2}` to $`C_b^{\alpha,\alpha/2}`. -/
 def euclideanParabolicOperatorL (hα : α ≤ 1)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -403,9 +421,9 @@ theorem euclideanParabolicOperatorL_apply
   simp [euclideanParabolicOperatorL]
 
 open Laplacian in
-/-- With the scalar coefficient matrix `θ I` and no lower-order terms, the Euclidean operator is
-the heat operator with diffusivity `θ`, `∂ₜu - θ Δu`, with the Laplacian taken on the time slice
-through `p`. -/
+/-- With the scalar coefficient matrix $`\theta I` and no lower-order terms, the Euclidean operator
+is the heat operator with diffusivity {lean}`θ`, $`\partial_t u - \theta \Delta u`, with the
+Laplacian taken on the time slice through {lean}`p`. -/
 theorem euclideanParabolicOperatorL_smul_one_apply (θ : ℝ)
     (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht)
     (p : slab (E := EuclideanSpace ℝ ι) t₀ t₁) :
@@ -420,7 +438,8 @@ theorem euclideanParabolicOperatorL_smul_one_apply (θ : ℝ)
 
 open Laplacian in
 /-- With the identity coefficient matrix and no lower-order terms, the Euclidean operator is the
-heat operator `∂ₜu - Δu`, with the Laplacian taken on the time slice through `p`. -/
+heat operator $`\partial_t u - \Delta u`, with the Laplacian taken on the time slice through
+{lean}`p`. -/
 theorem euclideanParabolicOperatorL_one_apply
     (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht)
     (p : slab (E := EuclideanSpace ℝ ι) t₀ t₁) :
@@ -429,7 +448,8 @@ theorem euclideanParabolicOperatorL_one_apply
         (p : ParabolicSpaceTime (EuclideanSpace ℝ ι)).space := by
   simpa using euclideanParabolicOperatorL_smul_one_apply hα 1 u p
 
-/-- The scalar coefficient matrix `θ I` is uniformly elliptic with constant `θ` when `θ > 0`. -/
+/-- The scalar coefficient matrix $`\theta I` is uniformly elliptic with constant {lean}`θ` when
+$`\theta > 0`. -/
 theorem exists_pos_forall_mul_norm_sq_le_smul_one {θ : ℝ} (hθ : 0 < θ) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ (p : slab (E := EuclideanSpace ℝ ι) t₀ t₁) (ξ : EuclideanSpace ℝ ι),
       lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦
@@ -458,8 +478,9 @@ theorem euclideanParabolicOperatorL_lineMap
     Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum]
   ring
 
-/-- **Lipschitz dependence on the scalar coefficients.** In operator norm,
-`‖P_{a,b,c} - P_{a',b',c'}‖ ≤ ∑ᵢⱼ ‖aⁱʲ - a'ⁱʲ‖ + 24 (∑ᵢ ‖bⁱ - b'ⁱ‖ + ‖c - c'‖)`. -/
+/-- *Lipschitz dependence on the scalar coefficients.* In operator norm,
+$`\|P_{a,b,c} - P_{a',b',c'}\| \le \sum_{ij} \|a^{ij} - a'^{ij}\| + 24 \left(\sum_i \|b^i - b'^i\| + \|c - c'\|\right)`.
+-/
 theorem norm_euclideanParabolicOperatorL_sub_le
     (a a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -493,8 +514,8 @@ theorem continuous_euclideanParabolicOperatorL :
   simpa using h.tendsto x
 
 omit [DecidableEq ι] in
-/-- A common bound `K` on the norms of all the scalar coefficients `aⁱʲ`, `bⁱ`, `c`, as needed
-for the estimates that are uniform over coefficients with norms at most `K`. -/
+/-- A common bound $`K` on the norms of all the scalar coefficients $`a^{ij}`, $`b^i`, {lean}`c`, as
+needed for the estimates that are uniform over coefficients with norms at most $`K`. -/
 theorem exists_norm_coeff_le (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (c : HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ) :
@@ -510,16 +531,17 @@ theorem exists_norm_coeff_le (a : ι → ι → HolderSpace α (slab (E := Eucli
     exact_mod_cast h.trans (le_add_right (le_add_left le_rfl))
   · exact_mod_cast (le_add_left le_rfl : ‖c‖₊ ≤ _)
 
-/-- A bound `‖aⁱʲ‖ ≤ K` on the second-order coefficients gives the upper ellipticity bound
-`aⁱʲ(p) ξᵢ ξⱼ ≤ (∑ᵢⱼ K) ‖ξ‖²` at every point `p`. -/
+/-- A bound $`\|a^{ij}\| \le K` on the second-order coefficients gives the upper ellipticity bound
+$`a^{ij}(p) \xi_i \xi_j \le \left(\sum_{ij} K\right) \|\xi\|^2` at every point {lean}`p`. -/
 theorem toQuadraticForm'_le_of_norm_coeff_le {K : ℝ} (hak : ∀ i j, ‖a i j‖ ≤ K)
     (p : slab (E := EuclideanSpace ℝ ι) t₀ t₁) (ξ : EuclideanSpace ℝ ι) :
     (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ ≤ (∑ _i : ι, ∑ _j : ι, K) * ‖ξ‖ ^ 2 :=
   Matrix.toQuadraticForm'_le_of_forall_abs_le (fun i j ↦
     ((Real.norm_eq_abs _).symm.trans_le (HolderSpace.norm_apply_le (a i j) p)).trans (hak i j)) ξ
 
-/-- **Restriction to a smaller slab.** The operator commutes with restriction from
-`ℝⁿ × [t₀, t₁]` to `ℝⁿ × [t₀', t₁']`, when the coefficients are restricted as well. -/
+/-- *Restriction to a smaller slab.* The operator commutes with restriction from
+$`\mathbb{R}^n \times [t_0, t_1]` to $`\mathbb{R}^n \times [t_0', t_1']`, when the coefficients are
+restricted as well. -/
 theorem euclideanParabolicOperatorL_restrictL {t₀' t₁' : ℝ} (h₀ : t₀ ≤ t₀') (h₁ : t₁' ≤ t₁)
     (ht' : t₀' < t₁') (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht) :
     euclideanParabolicOperatorL hα
@@ -535,9 +557,10 @@ theorem euclideanParabolicOperatorL_restrictL {t₀' t₁' : ℝ} (h₀ : t₀ �
   simp only [euclideanParabolicOperatorL_apply, HolderSpace.compLipschitzL_apply, restrictL_apply,
     spatialFDerivL_restrictL, spatialSecondFDerivL_restrictL, timeDerivL_restrictL]
 
-/-- **Freezing the coefficients at a point.** The operator `∂ₜ - ∑ᵢⱼ aⁱʲ(z₀) ∂ᵢ∂ⱼ` with the
-coefficient matrix frozen at `z₀` and no lower-order terms is `P` plus the frozen principal error
-`(a - a(z₀))·D_x²` and the lower-order part `b·D_x + c`. -/
+/-- *Freezing the coefficients at a point.* The operator
+$`\partial_t - \sum_{ij} a^{ij}(z_0) \partial_i \partial_j` with the coefficient matrix frozen at
+{lean}`z₀` and no lower-order terms is $`P` plus the frozen principal error
+$`(a - a(z_0))\cdot D_x^2` and the lower-order part $`b\cdot D_x + c`. -/
 theorem euclideanParabolicOperatorL_const_apply_eq_add {t₀ t₁ : ℝ} {ht : t₀ < t₁} (hα : α ≤ 1)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -557,7 +580,7 @@ theorem euclideanParabolicOperatorL_const_apply_eq_add {t₀ t₁ : ℝ} {ht : t
     euclideanZerothOrderCoeff_apply]
   ring
 
-/-- At an interior time, the time slice through `x`, shifted to start at `0` and extended
+/-- At an interior time, the time slice through {lean}`x`, shifted to start at $`0` and extended
 constantly in time outside the slab, has the recorded time derivative as its ordinary
 derivative. -/
 theorem hasDerivAt_slabMk_projIcc_add (u : ParabolicC2HolderSpace α E F ht) (x : E) {t : ℝ}
@@ -571,8 +594,8 @@ theorem hasDerivAt_slabMk_projIcc_add (u : ParabolicC2HolderSpace α E F ht) (x 
   rw [hτ, timeExtension_def] at hd
   exact hd.comp_add_const t t₀
 
-/-- On a shifted interior time slice, the classical coordinate form of `P u` used by the
-whole-space comparison principle is the value of `P u` at the corresponding slab point. -/
+/-- On a shifted interior time slice, the classical coordinate form of $`P u` used by the
+whole-space comparison principle is the value of $`P u` at the corresponding slab point. -/
 theorem deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolicOperatorL
     (u : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht)
     {t : ℝ} (h : t ∈ Ioo 0 (t₁ - t₀)) (x : EuclideanSpace ℝ ι) :
@@ -589,9 +612,10 @@ theorem deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolic
     euclideanParabolicOperatorL_apply]
   simp only [Matrix.of_apply, map_sum, map_smul, smul_eq_mul]
 
-/-- **The one-sided a priori bound for the Cauchy problem.** Let `a` be degenerate elliptic and
-`c ≤ γ` with `0 ≤ γ`. If `u ∈ C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` satisfies `P u ≤ K` and
-`u(·, t₀) ≤ M` with `0 ≤ M` and `0 ≤ K`, then `u(x, t) ≤ exp (γ (t - t₀)) (M + (t - t₀) K)`. -/
+/-- *The one-sided a priori bound for the Cauchy problem.* Let {lean}`a` be degenerate elliptic and
+$`c \le \gamma` with $`0 \le \gamma`. If $`u \in C_b^{2+\alpha,1+\alpha/2}` on
+$`\mathbb{R}^n \times [t_0, t_1]` satisfies $`P u \le K` and $`u(\cdot, t_0) \le M` with $`0 \le M`
+and $`0 \le K`, then $`u(x, t) \le \exp (\gamma (t - t_0)) (M + (t - t_0) K)`. -/
 theorem le_exp_mul_mul_add_mul_of_euclideanParabolicOperatorL_le
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {γ : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ) {M K : ℝ} (hM : 0 ≤ M) (hK : 0 ≤ K)
@@ -637,9 +661,10 @@ theorem le_exp_mul_mul_add_mul_of_euclideanParabolicOperatorL_le
     rw [sub_add_cancel, projIcc_val]
   simpa only [hτ, slabMk_space_slabTime] using key hp (p : ParabolicSpaceTime _).space
 
-/-- **The a priori bound for the Cauchy problem.** Let `a` be degenerate elliptic and `c ≤ γ`
-with `0 ≤ γ`. If `u ∈ C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` satisfies `|P u| ≤ K` and
-`|u(·, t₀)| ≤ M`, then `|u(x, t)| ≤ exp (γ (t - t₀)) (M + (t - t₀) K)`. -/
+/-- *The a priori bound for the Cauchy problem.* Let {lean}`a` be degenerate elliptic and
+$`c \le \gamma` with $`0 \le \gamma`. If $`u \in C_b^{2+\alpha,1+\alpha/2}` on
+$`\mathbb{R}^n \times [t_0, t_1]` satisfies $`|P u| \le K` and $`|u(\cdot, t_0)| \le M`, then
+$`|u(x, t)| \le \exp (\gamma (t - t_0)) (M + (t - t_0) K)`. -/
 theorem abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {γ : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ) {M K : ℝ}
@@ -658,8 +683,9 @@ theorem abs_le_exp_mul_mul_add_mul_of_abs_euclideanParabolicOperatorL_le
   exact abs_le.2 ⟨neg_le.1 hge, le_exp_mul_mul_add_mul_of_euclideanParabolicOperatorL_le hα ha hc
     hγ hM hK u (fun q ↦ (abs_le.1 (hP q)).2) (fun x ↦ (abs_le.1 (hinit x)).2) p⟩
 
-/-- **Uniqueness for the Cauchy problem.** For degenerate elliptic `a`, an element of
-`C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` is determined by `P u` and its initial trace `u(·, t₀)`. -/
+/-- *Uniqueness for the Cauchy problem.* For degenerate elliptic {lean}`a`, an element of
+$`C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R}^n \times [t_0, t_1]` is determined by $`P u` and its
+initial trace $`u(\cdot, t_0)`. -/
 theorem eq_of_euclideanParabolicOperatorL_eq
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {u v : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht}

@@ -10,84 +10,100 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Integral.Scheffe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Green kernel of a ball as a continuous `L¹`-valued map
+# The Green kernel of a ball as a continuous $`L^1`-valued map
 
-Let `B` be the unit ball of `ℝⁿ` and `G = TauCeti.ballGreenKernel n` its Dirichlet Green kernel.
-This file proves that the map `x ↦ 1_B(x) G(x, ·)`, a function of the pole, is a continuous map of
-`ℝⁿ` into `L¹(B)` (`TauCeti.continuous_ballGreenKernelL1`). For `n ≠ 2` its norm is the torsion
-function of the ball, `‖G(x, ·)‖_{L¹(B)} = (1 - ‖x‖²) / (2n)` for `x ∈ B`
-(`TauCeti.norm_ballGreenKernelL1`); in particular `G(x, ·) → 0` in `L¹(B)` as the pole `x` tends to
-the unit sphere. As `G` is symmetric, this is the same as continuity of `y ↦ 1_B(y) G(·, y)`.
+Let $`B` be the unit ball of $`\mathbb{R}^n` and $`G` = {name}`TauCeti.ballGreenKernel` $`n` its
+Dirichlet Green kernel. This file proves that the map $`x \mapsto 1_B(x) G(x, \cdot)`, a function of
+the pole, is a continuous map of $`\mathbb{R}^n` into $`L^1(B)`
+({forward}`TauCeti.continuous_ballGreenKernelL1`). For $`n \ne 2` its norm is the torsion function
+of the ball, $`\|G(x, \cdot)\|_{L^1(B)} = (1 - \|x\|^2) / (2n)` for $`x \in B`
+({forward}`TauCeti.norm_ballGreenKernelL1`); in particular $`G(x, \cdot) \to 0` in $`L^1(B)` as the
+pole $`x` tends to the unit sphere. As $`G` is symmetric, this is the same as continuity of
+$`y \mapsto 1_B(y) G(\cdot, y)`.
 
-The motivation is Green potentials of measures. For a measure `ν` finite on the ball, the
-`L¹(B)`-valued integral of `TauCeti.ballGreenKernelL1 n` against `ν` is the Green potential
-`x ↦ ∫_B G(x, y) dν(y)` (`TauCeti.coeFn_integral_ballGreenKernelL1`), and more generally the
-integral of `y ↦ f(y) 1_B(y) G(y, ·)` is the Green potential of `f ν`
-(`TauCeti.coeFn_integral_smul_ballGreenKernelL1`). Boundedness and continuity of the map, with its
-compact support, let such potentials pass to weak limits of the source measures. This is the step
-needed for the Riesz representation `u = P[u] - ∫_B G(·, y) dμ_u(y)` of a subharmonic function `u`
-with Riesz measure `μ_u`, obtained from the same formula for the mollifications of `u`.
+The motivation is Green potentials of measures. For a measure $`\nu` finite on the ball, the
+$`L^1(B)`-valued integral of {forward_lean}`TauCeti.ballGreenKernelL1 n` against $`\nu` is the Green
+potential $`x \mapsto \int_B G(x, y) \, d\nu(y)`
+({forward}`TauCeti.coeFn_integral_ballGreenKernelL1`), and more generally the integral of
+$`y \mapsto f(y) 1_B(y) G(y, \cdot)` is the Green potential of $`f \nu`
+({forward}`TauCeti.coeFn_integral_smul_ballGreenKernelL1`). Boundedness and continuity of the map,
+with its compact support, let such potentials pass to weak limits of the source measures. This is
+the step needed for the Riesz representation $`u = P[u] - \int_B G(\cdot, y) \, d\mu_u(y)` of a
+subharmonic function $`u` with Riesz measure $`\mu_u`, obtained from the same formula for the
+mollifications of $`u`.
 
-The proof is Scheffé's lemma (`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`).
-Outside dimension two the Green kernel is nonnegative on the ball, and it is continuous in the pole
-off the diagonal. Its integral over the ball is the torsion function at every point of the closed
-ball (`TauCeti.setIntegral_ballGreenKernel_eq`), which is continuous and vanishes on the sphere. So
-pointwise convergence and convergence of the integrals give convergence in `L¹(B)`
-(`TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub`). In dimension two `TauCeti.ballGreenKernel`
-vanishes identically, and the Green kernel of the disk is `TauCeti.planarGreenKernelDisk`.
+The proof is Scheffé's lemma
+({name}`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`). Outside dimension two
+the Green kernel is nonnegative on the ball, and it is continuous in the pole off the diagonal. Its
+integral over the ball is the torsion function at every point of the closed ball
+({name}`TauCeti.setIntegral_ballGreenKernel_eq`), which is continuous and vanishes on the sphere. So
+pointwise convergence and convergence of the integrals give convergence in $`L^1(B)`
+({forward}`TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub`). In dimension two
+{name}`TauCeti.ballGreenKernel` vanishes identically, and the Green kernel of the disk is
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Disk")}`TauCeti.planarGreenKernelDisk`.
 
-The same holds for the ball `B(c, R)` of any centre and radius, with Green kernel
-`G_{c,R} = TauCeti.rescaledBallGreenKernel n c R`: the map `x ↦ 1_{B(c, R)}(x) G_{c,R}(x, ·)` is a
-continuous map of `ℝⁿ` into `L¹(B(c, R))` with compact support
-(`TauCeti.continuous_rescaledBallGreenKernelL1`,
-`TauCeti.hasCompactSupport_rescaledBallGreenKernelL1`), and for `n ≠ 2` its norm is the torsion
-function `(R² - ‖x - c‖²) / (2n)` of `B(c, R)` (`TauCeti.norm_rescaledBallGreenKernelL1`). These
-follow from the unit ball by the substitution `z = R⁻¹ • (y - c)`, of Jacobian `R⁻ⁿ`
-(`MeasureTheory.Measure.setIntegral_ball_comp_inv_smul_sub`), since
-`G_{c,R}(x, y) = R^(2 - n) G(R⁻¹ • (x - c), R⁻¹ • (y - c))`
-(`TauCeti.rescaledBallGreenKernel_eq_rpow_mul_ballGreenKernel`). For a measure `ν` finite on
-`B(c, R)`, the `L¹(B(c, R))`-valued integral of the map against `ν` is the Green potential
-`y ↦ ∫_{B(c, R)} G_{c,R}(x, y) dν(x)` (`TauCeti.coeFn_integral_rescaledBallGreenKernelL1`); this is
-the form in which the Green potentials in the Riesz representation on `B(c, R)` are integrals of a
-continuous compactly supported map against the Riesz measure.
+The same holds for the ball $`B(c, R)` of any centre and radius, with Green kernel $`G_{c,R}` =
+{name}`TauCeti.rescaledBallGreenKernel` $`n`, $`c`, $`R`: the map
+$`x \mapsto 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` is a continuous map of $`\mathbb{R}^n` into
+$`L^1(B(c, R))` with compact support ({forward}`TauCeti.continuous_rescaledBallGreenKernelL1`,
+{forward}`TauCeti.hasCompactSupport_rescaledBallGreenKernelL1`), and for $`n \ne 2` its norm is the
+torsion function $`(R^2 - \|x - c\|^2) / (2n)` of $`B(c, R)`
+({forward}`TauCeti.norm_rescaledBallGreenKernelL1`). These follow from the unit ball by the
+substitution $`z = R^{-1} \cdot (y - c)`, of Jacobian $`R^{-n}`
+({name}`MeasureTheory.Measure.setIntegral_ball_comp_inv_smul_sub`), since
+$`G_{c,R}(x, y) = R^{2 - n} G(R^{-1} \cdot (x - c), R^{-1} \cdot (y - c))`
+({name}`TauCeti.rescaledBallGreenKernel_eq_rpow_mul_ballGreenKernel`). For a measure $`\nu` finite
+on $`B(c, R)`, the $`L^1(B(c, R))`-valued integral of the map against $`\nu` is the Green potential
+$`y \mapsto \int_{B(c, R)} G_{c,R}(x, y) \, d\nu(x)`
+({forward}`TauCeti.coeFn_integral_rescaledBallGreenKernelL1`); this is the form in which the Green
+potentials in the Riesz representation on $`B(c, R)` are integrals of a continuous compactly
+supported map against the Riesz measure.
 
-The unit-ball map `TauCeti.ballGreenKernelL1 n` is the case `c = 0`, `R = 1` of
-`TauCeti.rescaledBallGreenKernelL1`, and its lemmas are the corresponding specializations.
+The unit-ball map {forward_lean}`TauCeti.ballGreenKernelL1 n` is the case $`c = 0`, $`R = 1` of
+{forward}`TauCeti.rescaledBallGreenKernelL1`, and its lemmas are the corresponding specializations.
 
 ## Main declarations
 
-* `TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub`: as the pole `x` tends to `x₀` in the
-  closed ball, `∫_B |G(x, y) - G(x₀, y)| dy → 0`.
-* `TauCeti.ballGreenKernelL1`: the map `x ↦ 1_B(x) G(x, ·)` from `ℝⁿ` to `L¹(B)`, with
-  `TauCeti.coeFn_ballGreenKernelL1` and `TauCeti.ballGreenKernelL1_of_notMem_ball`.
-* `TauCeti.norm_ballGreenKernelL1`: its norm is the torsion function on the ball.
-* `TauCeti.continuous_ballGreenKernelL1`: it is continuous.
-* `TauCeti.hasCompactSupport_ballGreenKernelL1`: it is supported in the closed ball.
-* `TauCeti.coeFn_integral_smul_ballGreenKernelL1` and `TauCeti.coeFn_integral_ballGreenKernelL1`:
-  its integrals against measures are Green potentials.
-* `TauCeti.setIntegral_rescaledBallGreenKernel_eq`: for `n ≠ 2` and a pole in the closed ball
-  `‖x - c‖ ≤ R`, the integral of `G_{c,R}(x, ·)` over `B(c, R)` is the torsion function of the
-  ball.
-* `TauCeti.tendsto_setIntegral_abs_rescaledBallGreenKernel_sub`: as the pole `x` tends to `x₀` in
-  the closed ball `‖x - c‖ ≤ R`, `∫_{B(c, R)} |G_{c,R}(x, y) - G_{c,R}(x₀, y)| dy → 0`.
-* `TauCeti.rescaledBallGreenKernelL1`: the map `x ↦ 1_{B(c, R)}(x) G_{c,R}(x, ·)` from `ℝⁿ` to
-  `L¹(B(c, R))`, with `TauCeti.coeFn_rescaledBallGreenKernelL1` and
-  `TauCeti.rescaledBallGreenKernelL1_of_notMem_ball`.
-* `TauCeti.norm_rescaledBallGreenKernelL1`, `TauCeti.continuous_rescaledBallGreenKernelL1`,
-  `TauCeti.hasCompactSupport_rescaledBallGreenKernelL1`: its norm is the torsion function of the
-  ball, and it is continuous with compact support.
-* `TauCeti.coeFn_integral_smul_rescaledBallGreenKernelL1`,
-  `TauCeti.coeFn_integral_rescaledBallGreenKernelL1`: its integrals against measures are Green
-  potentials on `B(c, R)`.
+* {forward}`TauCeti.tendsto_setIntegral_abs_ballGreenKernel_sub`: as the pole $`x` tends to $`x_0`
+  in the closed ball, $`\int_B |G(x, y) - G(x_0, y)| dy \to 0`.
+* {forward}`TauCeti.ballGreenKernelL1`: the map $`x \mapsto 1_B(x) G(x, \cdot)` from $`\mathbb{R}^n`
+  to $`L^1(B)`, with {forward}`TauCeti.coeFn_ballGreenKernelL1` and
+  {forward}`TauCeti.ballGreenKernelL1_of_notMem_ball`.
+* {forward}`TauCeti.norm_ballGreenKernelL1`: its norm is the torsion function on the ball.
+* {forward}`TauCeti.continuous_ballGreenKernelL1`: it is continuous.
+* {forward}`TauCeti.hasCompactSupport_ballGreenKernelL1`: it is supported in the closed ball.
+* {forward}`TauCeti.coeFn_integral_smul_ballGreenKernelL1` and
+  {forward}`TauCeti.coeFn_integral_ballGreenKernelL1`: its integrals against measures are Green
+  potentials.
+* {forward}`TauCeti.setIntegral_rescaledBallGreenKernel_eq`: for $`n \ne 2` and a pole in the closed
+  ball $`\|x - c\| \le R`, the integral of $`G_{c,R}(x, \cdot)` over $`B(c, R)` is the torsion
+  function of the ball.
+* {forward}`TauCeti.tendsto_setIntegral_abs_rescaledBallGreenKernel_sub`: as the pole $`x` tends to
+  $`x_0` in the closed ball $`\|x - c\| \le R`,
+  $`\int_{B(c, R)} |G_{c,R}(x, y) - G_{c,R}(x_0, y)| dy \to 0`.
+* {forward}`TauCeti.rescaledBallGreenKernelL1`: the map
+  $`x \mapsto 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` from $`\mathbb{R}^n` to $`L^1(B(c, R))`, with
+  {forward}`TauCeti.coeFn_rescaledBallGreenKernelL1` and
+  {forward}`TauCeti.rescaledBallGreenKernelL1_of_notMem_ball`.
+* {forward}`TauCeti.norm_rescaledBallGreenKernelL1`,
+  {forward}`TauCeti.continuous_rescaledBallGreenKernelL1`,
+  {forward}`TauCeti.hasCompactSupport_rescaledBallGreenKernelL1`: its norm is the torsion function
+  of the ball, and it is continuous with compact support.
+* {forward}`TauCeti.coeFn_integral_smul_rescaledBallGreenKernelL1`,
+  {forward}`TauCeti.coeFn_integral_rescaledBallGreenKernelL1`: its integrals against measures are
+  Green potentials on $`B(c, R)`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4 (Proposition 4.22,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4 (Proposition 4.22,
   the Riesz representation on balls).
-* H. Scheffé, *A useful convergence theorem for probability distributions*, Ann. Math. Statist.
-  **18** (1947), 434–438.
+* H. Scheffé, _A useful convergence theorem for probability distributions_, Ann. Math. Statist.
+  *18* (1947), 434–438.
 -/
 
 public section
@@ -99,8 +115,8 @@ open scoped ENNReal
 
 variable {n : ℕ} {c : EuclideanSpace ℝ (Fin n)} {R : ℝ}
 
-/-- For a pole in the closed ball `‖x - c‖ ≤ R` the Green kernel of `B(c, R)` is nonnegative almost
-everywhere on the ball. -/
+/-- For a pole in the closed ball $`\|x - c\| \le R` the Green kernel of $`B(c, R)` is nonnegative
+almost everywhere on the ball. -/
 private theorem ae_restrict_ball_nonneg_rescaledBallGreenKernel {x : EuclideanSpace ℝ (Fin n)}
     (hx : ‖x - c‖ ≤ R) :
     ∀ᵐ y ∂(volume.restrict (ball c R)), 0 ≤ rescaledBallGreenKernel n c R x y := by
@@ -129,8 +145,9 @@ private theorem ae_restrict_ball_nonneg_ballGreenKernel {x : EuclideanSpace ℝ 
   simpa only [rescaledBallGreenKernel_zero_one] using
     ae_restrict_ball_nonneg_rescaledBallGreenKernel (c := 0) (R := 1) (by rwa [sub_zero])
 
-/-- For almost every `y` in the unit ball, `G(x, y) → G(x₀, y)` as the pole `x` tends to `x₀` in
-the closed ball: off the pole, `G(·, y) = G(y, ·)` is harmonic, hence continuous, at `x₀`. -/
+/-- For almost every $`y` in the unit ball, $`G(x, y) \to G(x_0, y)` as the pole $`x` tends to
+{lean}`x₀` in the closed ball: off the pole, $`G(\cdot, y) = G(y, \cdot)` is harmonic, hence
+continuous, at {lean}`x₀`. -/
 private theorem ae_restrict_ball_tendsto_ballGreenKernel [Nontrivial (EuclideanSpace ℝ (Fin n))]
     {x₀ : EuclideanSpace ℝ (Fin n)} (hx₀ : ‖x₀‖ ≤ 1) :
     ∀ᵐ y ∂(volume.restrict (ball (0 : EuclideanSpace ℝ (Fin n)) 1)),
@@ -143,9 +160,10 @@ private theorem ae_restrict_ball_tendsto_ballGreenKernel [Nontrivial (EuclideanS
     (norm_mul_norm_ne_one_of_norm_lt_one_of_norm_le_one (mem_ball_zero_iff.1 hy) hx₀))).1
     |>.continuousAt.tendsto).mono_left nhdsWithin_le_nhds
 
-/-- **The Green kernel of the unit ball is continuous in `L¹` in its pole.** As the pole `x` tends
-to `x₀` within the closed unit ball, `G(x, ·) → G(x₀, ·)` in `L¹(B)`. For `x₀` on the unit sphere
-`G(x₀, ·) = 0`, so this says `G(x, ·) → 0` in `L¹(B)` as `x` tends to the sphere. -/
+/-- *The Green kernel of the unit ball is continuous in $`L^1` in its pole.* As the pole $`x` tends
+to {lean}`x₀` within the closed unit ball, $`G(x, \cdot) \to G(x_0, \cdot)` in $`L^1(B)`. For
+{lean}`x₀` on the unit sphere $`G(x_0, \cdot) = 0`, so this says $`G(x, \cdot) \to 0` in $`L^1(B)`
+as $`x` tends to the sphere. -/
 theorem tendsto_setIntegral_abs_ballGreenKernel_sub {x₀ : EuclideanSpace ℝ (Fin n)}
     (hx₀ : ‖x₀‖ ≤ 1) :
     Tendsto (fun x => ∫ y in ball 0 1, |ballGreenKernel n x y - ballGreenKernel n x₀ y|)
@@ -193,10 +211,10 @@ theorem tendsto_setIntegral_abs_ballGreenKernel_sub {x₀ : EuclideanSpace ℝ (
 
 /-! ### The Green kernel of a ball of any centre and radius -/
 
-/-- **The integral of the Green kernel of `B(c, R)` is the torsion function of the ball.** Let
-`n ≠ 2`. For a pole `x` in the closed ball `‖x - c‖ ≤ R`,
-`∫_{B(c, R)} G_{c,R}(x, y) dy = (R² - ‖x - c‖²) / (2n)`, the solution of `-Δv = 1` in `B(c, R)`
-vanishing on the sphere. -/
+/-- *The integral of the Green kernel of $`B(c, R)` is the torsion function of the ball.* Let
+$`n \ne 2`. For a pole {lean}`x` in the closed ball $`\|x - c\| \le R`,
+$`\int_{B(c, R)} G_{c,R}(x, y) \, dy = (R^2 - \|x - c\|^2) / (2n)`, the solution of $`-\Delta v = 1`
+in $`B(c, R)` vanishing on the sphere. -/
 theorem setIntegral_rescaledBallGreenKernel_eq (hn : n ≠ 2) {x : EuclideanSpace ℝ (Fin n)}
     (hx : ‖x - c‖ ≤ R) :
     ∫ y in ball c R, rescaledBallGreenKernel n c R x y = (R ^ 2 - ‖x - c‖ ^ 2) / (2 * n) := by
@@ -213,10 +231,10 @@ theorem setIntegral_rescaledBallGreenKernel_eq (hn : n ≠ 2) {x : EuclideanSpac
     smul_eq_mul, ← mul_assoc, hRn, norm_inv_smul_of_nonneg hR.le]
   field_simp
 
-/-- **The Green kernel of `B(c, R)` is continuous in `L¹` in its pole.** As the pole `x` tends to
-`x₀` within the closed ball `‖x - c‖ ≤ R`, `G_{c,R}(x, ·) → G_{c,R}(x₀, ·)` in `L¹(B(c, R))`. For
-`x₀` on the sphere `G_{c,R}(x₀, ·) = 0`, so this says `G_{c,R}(x, ·) → 0` in `L¹(B(c, R))` as `x`
-tends to the sphere. -/
+/-- *The Green kernel of $`B(c, R)` is continuous in $`L^1` in its pole.* As the pole $`x` tends to
+{lean}`x₀` within the closed ball $`\|x - c\| \le R`, $`G_{c,R}(x, \cdot) \to G_{c,R}(x_0, \cdot)`
+in $`L^1(B(c, R))`. For {lean}`x₀` on the sphere $`G_{c,R}(x_0, \cdot) = 0`, so this says
+$`G_{c,R}(x, \cdot) \to 0` in $`L^1(B(c, R))` as $`x` tends to the sphere. -/
 theorem tendsto_setIntegral_abs_rescaledBallGreenKernel_sub {x₀ : EuclideanSpace ℝ (Fin n)}
     (hx₀ : ‖x₀ - c‖ ≤ R) :
     Tendsto (fun x => ∫ y in ball c R,
@@ -247,7 +265,8 @@ theorem tendsto_setIntegral_abs_rescaledBallGreenKernel_sub {x₀ : EuclideanSpa
     ((tendsto_setIntegral_abs_ballGreenKernel_sub hσx₀).comp hσ).const_mul
       (R ^ (2 - (n : ℝ)) * R ^ n)
 
-/-- The function `1_{B(c, R)}(x) G_{c,R}(x, ·)` is integrable on `B(c, R)` for every pole `x`. -/
+/-- The function $`1_{B(c, R)}(x) G_{c,R}(x, \cdot)` is integrable on $`B(c, R)` for every pole
+{lean}`x`. -/
 private theorem integrableOn_indicator_rescaledBallGreenKernel (x : EuclideanSpace ℝ (Fin n)) :
     IntegrableOn ((ball c R).indicator (rescaledBallGreenKernel n c R) x) (ball c R) := by
   by_cases hx : x ∈ ball c R
@@ -256,23 +275,25 @@ private theorem integrableOn_indicator_rescaledBallGreenKernel (x : EuclideanSpa
   · rw [indicator_of_notMem hx]
     exact integrableOn_zero
 
-/-- **The Green kernel of a ball as an `L¹`-valued map.** The map `x ↦ 1_{B(c, R)}(x) G_{c,R}(x, ·)`
-from `ℝⁿ` to `L¹(B(c, R))`, where `G_{c,R} = TauCeti.rescaledBallGreenKernel n c R` is the Green
-kernel of the ball `B(c, R)`. As `G_{c,R}` vanishes when the pole is on the sphere,
-`1_{B(c, R)}(x) G_{c,R}(x, ·)` is `G_{c,R}(x, ·)` on the closed ball and `0` outside it. -/
+/-- *The Green kernel of a ball as an $`L^1`-valued map.* The map
+$`x \mapsto 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` from $`\mathbb{R}^n` to $`L^1(B(c, R))`, where
+$`G_{c,R}` = {name}`TauCeti.rescaledBallGreenKernel` $`n`, $`c`, $`R` is the Green kernel of the
+ball $`B(c, R)`. As $`G_{c,R}` vanishes when the pole is on the sphere,
+$`1_{B(c, R)}(x) G_{c,R}(x, \cdot)` is $`G_{c,R}(x, \cdot)` on the closed ball and $`0` outside it.
+-/
 noncomputable def rescaledBallGreenKernelL1 (n : ℕ) (c : EuclideanSpace ℝ (Fin n)) (R : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : Lp ℝ 1 (volume.restrict (ball c R)) :=
   (integrableOn_indicator_rescaledBallGreenKernel x).toL1 _
 
-/-- The element `TauCeti.rescaledBallGreenKernelL1 n c R x` of `L¹(B(c, R))` is the function
-`1_{B(c, R)}(x) G_{c,R}(x, ·)`. -/
+/-- The element {lean}`TauCeti.rescaledBallGreenKernelL1 n c R x` of $`L^1(B(c, R))` is the function
+$`1_{B(c, R)}(x) G_{c,R}(x, \cdot)`. -/
 theorem coeFn_rescaledBallGreenKernelL1 (x : EuclideanSpace ℝ (Fin n)) :
     rescaledBallGreenKernelL1 n c R x =ᵐ[volume.restrict (ball c R)]
       (ball c R).indicator (rescaledBallGreenKernel n c R) x :=
   Integrable.coeFn_toL1 _
 
-/-- For a pole in the closed ball `‖x - c‖ ≤ R`, `TauCeti.rescaledBallGreenKernelL1 n c R x` is
-the function `G_{c,R}(x, ·)`. -/
+/-- For a pole in the closed ball $`\|x - c\| \le R`,
+{lean}`TauCeti.rescaledBallGreenKernelL1 n c R x` is the function $`G_{c,R}(x, \cdot)`. -/
 theorem coeFn_rescaledBallGreenKernelL1_of_norm_sub_le {x : EuclideanSpace ℝ (Fin n)}
     (hx : ‖x - c‖ ≤ R) :
     rescaledBallGreenKernelL1 n c R x =ᵐ[volume.restrict (ball c R)]
@@ -285,7 +306,7 @@ theorem coeFn_rescaledBallGreenKernelL1_of_norm_sub_le {x : EuclideanSpace ℝ (
   · rw [indicator_of_notMem fun h => (mem_ball_iff_norm.1 h).ne hx, Pi.zero_apply,
       rescaledBallGreenKernel_eq_zero_of_norm_sub_eq_left hR hx]
 
-/-- Outside the open ball `B(c, R)`, `TauCeti.rescaledBallGreenKernelL1 n c R x` is zero. -/
+/-- Outside the open ball $`B(c, R)`, {lean}`TauCeti.rescaledBallGreenKernelL1 n c R x` is zero. -/
 @[simp]
 theorem rescaledBallGreenKernelL1_of_notMem_ball {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ∉ ball c R) : rescaledBallGreenKernelL1 n c R x = 0 := by
@@ -293,9 +314,10 @@ theorem rescaledBallGreenKernelL1_of_notMem_ball {x : EuclideanSpace ℝ (Fin n)
   rw [indicator_of_notMem hx]
   exact (Lp.coeFn_zero ..).symm
 
-/-- **The `L¹` norm of the Green kernel of `B(c, R)` is the torsion function.** Let `n ≠ 2`. For a
-pole `x` in the ball `B(c, R)`, `‖G_{c,R}(x, ·)‖_{L¹(B(c, R))} = (R² - ‖x - c‖²) / (2n)`, and
-outside the ball the norm is `0`. -/
+/-- *The $`L^1` norm of the Green kernel of $`B(c, R)` is the torsion function.* Let $`n \ne 2`. For
+a pole {lean}`x` in the ball $`B(c, R)`,
+$`\|G_{c,R}(x, \cdot)\|_{L^1(B(c, R))} = (R^2 - \|x - c\|^2) / (2n)`, and outside the ball the norm
+is $`0`. -/
 theorem norm_rescaledBallGreenKernelL1 (hn : n ≠ 2) (c : EuclideanSpace ℝ (Fin n)) (R : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     ‖rescaledBallGreenKernelL1 n c R x‖ =
@@ -311,9 +333,9 @@ theorem norm_rescaledBallGreenKernelL1 (hn : n ≠ 2) (c : EuclideanSpace ℝ (F
     ae_restrict_ball_nonneg_rescaledBallGreenKernel hx'] with y hy hy₀
   rw [hy, Real.norm_of_nonneg hy₀]
 
-/-- **The Green kernel of a ball is a continuous `L¹`-valued map.** The map
-`x ↦ 1_{B(c, R)}(x) G_{c,R}(x, ·)` from `ℝⁿ` to `L¹(B(c, R))` is continuous; in particular
-`G_{c,R}(x, ·) → 0` in `L¹(B(c, R))` as `x` tends to the sphere. -/
+/-- *The Green kernel of a ball is a continuous $`L^1`-valued map.* The map
+$`x \mapsto 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` from $`\mathbb{R}^n` to $`L^1(B(c, R))` is continuous;
+in particular $`G_{c,R}(x, \cdot) \to 0` in $`L^1(B(c, R))` as $`x` tends to the sphere. -/
 theorem continuous_rescaledBallGreenKernelL1 (n : ℕ) (c : EuclideanSpace ℝ (Fin n)) (R : ℝ) :
     Continuous (rescaledBallGreenKernelL1 n c R) := by
   -- The map is continuous on the closed ball, and it vanishes on the closed set `{R ≤ ‖x - c‖}`.
@@ -335,20 +357,21 @@ theorem continuous_rescaledBallGreenKernelL1 (n : ℕ) (c : EuclideanSpace ℝ (
     coeFn_rescaledBallGreenKernelL1_of_norm_sub_le hx₀'] with y h₁ h₂
   rw [h₁, h₂, Real.dist_eq]
 
-/-- The map `x ↦ 1_{B(c, R)}(x) G_{c,R}(x, ·)` is supported in the closed ball. -/
+/-- The map $`x \mapsto 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` is supported in the closed ball. -/
 theorem tsupport_rescaledBallGreenKernelL1_subset (n : ℕ) (c : EuclideanSpace ℝ (Fin n))
     (R : ℝ) : tsupport (rescaledBallGreenKernelL1 n c R) ⊆ closedBall c R :=
   closure_minimal ((Function.support_subset_iff'.2 fun _ =>
     rescaledBallGreenKernelL1_of_notMem_ball).trans ball_subset_closedBall) isClosed_closedBall
 
-/-- The map `x ↦ 1_{B(c, R)}(x) G_{c,R}(x, ·)` has compact support. -/
+/-- The map $`x \mapsto 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` has compact support. -/
 theorem hasCompactSupport_rescaledBallGreenKernelL1 (n : ℕ) (c : EuclideanSpace ℝ (Fin n))
     (R : ℝ) : HasCompactSupport (rescaledBallGreenKernelL1 n c R) :=
   (isCompact_closedBall c R).of_isClosed_subset (isClosed_tsupport _)
     (tsupport_rescaledBallGreenKernelL1_subset n c R)
 
-/-- If `f` is integrable on the ball `B(c, R)` for a measure `ν`, then
-`x ↦ f(x) 1_{B(c, R)}(x) G_{c,R}(x, ·)` is an integrable `L¹(B(c, R))`-valued function for `ν`. -/
+/-- If {lean}`f` is integrable on the ball $`B(c, R)` for a measure {lean}`ν`, then
+$`x \mapsto f(x) 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` is an integrable $`L^1(B(c, R))`-valued function
+for {lean}`ν`. -/
 theorem integrable_smul_rescaledBallGreenKernelL1 {ν : Measure (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : IntegrableOn f (ball c R) ν) :
     Integrable (fun x => f x • rescaledBallGreenKernelL1 n c R x) ν :=
@@ -357,10 +380,11 @@ theorem integrable_smul_rescaledBallGreenKernelL1 {ν : Measure (EuclideanSpace 
     ball_subset_closedBall).integrable_of_forall_notMem_eq_zero fun _ hx => by
     rw [rescaledBallGreenKernelL1_of_notMem_ball hx, smul_zero]
 
-/-- **Green potentials of weighted measures on a ball as `L¹` functions.** Let `ν` be an s-finite
-measure on `ℝⁿ` and `f` integrable on the ball `B(c, R)` for `ν`. The `L¹(B(c, R))`-valued
-integral of `x ↦ f(x) 1_{B(c, R)}(x) G_{c,R}(x, ·)` against `ν` is the Green potential
-`y ↦ ∫_{B(c, R)} G_{c,R}(x, y) f(x) dν(x)` of the measure `f ν` on `B(c, R)`. -/
+/-- *Green potentials of weighted measures on a ball as $`L^1` functions.* Let {lean}`ν` be an
+s-finite measure on $`\mathbb{R}^n` and {lean}`f` integrable on the ball $`B(c, R)` for {lean}`ν`.
+The $`L^1(B(c, R))`-valued integral of $`x \mapsto f(x) 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` against
+{lean}`ν` is the Green potential $`y \mapsto \int_{B(c, R)} G_{c,R}(x, y) f(x) \, d\nu(x)` of the
+measure $`f \nu` on $`B(c, R)`. -/
 theorem coeFn_integral_smul_rescaledBallGreenKernelL1 {ν : Measure (EuclideanSpace ℝ (Fin n))}
     [SFinite ν] {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : IntegrableOn f (ball c R) ν) :
     ⇑(∫ x, f x • rescaledBallGreenKernelL1 n c R x ∂ν) =ᵐ[volume.restrict (ball c R)]
@@ -391,10 +415,11 @@ theorem coeFn_integral_smul_rescaledBallGreenKernelL1 {ν : Measure (EuclideanSp
   · simp only [indicator_of_mem hx, mul_comm]
   · simp only [indicator_of_notMem hx, zero_mul]
 
-/-- **Green potentials of measures on a ball as `L¹` functions.** Let `ν` be a measure on `ℝⁿ`,
-finite on the ball `B(c, R)`. The `L¹(B(c, R))`-valued integral of
-`x ↦ 1_{B(c, R)}(x) G_{c,R}(x, ·)` against `ν` is the Green potential
-`y ↦ ∫_{B(c, R)} G_{c,R}(x, y) dν(x)` of the restriction of `ν` to `B(c, R)`. -/
+/-- *Green potentials of measures on a ball as $`L^1` functions.* Let {lean}`ν` be a measure on
+$`\mathbb{R}^n`, finite on the ball $`B(c, R)`. The $`L^1(B(c, R))`-valued integral of
+$`x \mapsto 1_{B(c, R)}(x) G_{c,R}(x, \cdot)` against {lean}`ν` is the Green potential
+$`y \mapsto \int_{B(c, R)} G_{c,R}(x, y) \, d\nu(x)` of the restriction of {lean}`ν` to $`B(c, R)`.
+-/
 theorem coeFn_integral_rescaledBallGreenKernelL1 {ν : Measure (EuclideanSpace ℝ (Fin n))}
     (hν : ν (ball c R) ≠ ∞) :
     ⇑(∫ x, rescaledBallGreenKernelL1 n c R x ∂ν) =ᵐ[volume.restrict (ball c R)]
@@ -410,48 +435,51 @@ theorem coeFn_integral_rescaledBallGreenKernelL1 {ν : Measure (EuclideanSpace �
 
 /-! ### The unit ball -/
 
-/-- The Green kernel of the unit ball, as the case `c = 0`, `R = 1` of the Green kernel of
-`B(c, R)`. -/
+/-- The Green kernel of the unit ball, as the case $`c = 0`, $`R = 1` of the Green kernel of
+$`B(c, R)`. -/
 private theorem rescaledBallGreenKernel_zero_one_eq :
     rescaledBallGreenKernel n 0 1 = ballGreenKernel n :=
   funext₂ rescaledBallGreenKernel_zero_one
 
-/-- **The Green kernel of the unit ball as an `L¹`-valued map.** The map `x ↦ 1_B(x) G(x, ·)` from
-`ℝⁿ` to `L¹(B)`, `B` the unit ball and `G = TauCeti.ballGreenKernel n` its Green kernel: the case
-`c = 0`, `R = 1` of `TauCeti.rescaledBallGreenKernelL1`. As `G` vanishes when the pole is on the
-sphere, `1_B(x) G(x, ·)` is `G(x, ·)` on the closed ball and `0` outside it. -/
+/-- *The Green kernel of the unit ball as an $`L^1`-valued map.* The map
+$`x \mapsto 1_B(x) G(x, \cdot)` from $`\mathbb{R}^n` to $`L^1(B)`, $`B` the unit ball and
+$`G` = {name}`TauCeti.ballGreenKernel` $`n` its Green kernel: the case $`c = 0`, $`R = 1` of
+{name}`TauCeti.rescaledBallGreenKernelL1`. As $`G` vanishes when the pole is on the sphere,
+$`1_B(x) G(x, \cdot)` is $`G(x, \cdot)` on the closed ball and $`0` outside it. -/
 noncomputable def ballGreenKernelL1 (n : ℕ) :
     EuclideanSpace ℝ (Fin n) → Lp ℝ 1 (volume.restrict (ball (0 : EuclideanSpace ℝ (Fin n)) 1)) :=
   rescaledBallGreenKernelL1 n 0 1
 
-/-- The Green kernel of the unit ball as an `L¹`-valued map is the case `c = 0`, `R = 1` of
-`TauCeti.rescaledBallGreenKernelL1`. -/
+/-- The Green kernel of the unit ball as an $`L^1`-valued map is the case $`c = 0`, $`R = 1` of
+{name}`TauCeti.rescaledBallGreenKernelL1`. -/
 theorem ballGreenKernelL1_eq (n : ℕ) : ballGreenKernelL1 n = rescaledBallGreenKernelL1 n 0 1 :=
   (rfl)
 
-/-- The element `TauCeti.ballGreenKernelL1 n x` of `L¹(B)` is the function `1_B(x) G(x, ·)`. -/
+/-- The element {lean}`TauCeti.ballGreenKernelL1 n x` of $`L^1(B)` is the function
+$`1_B(x) G(x, \cdot)`. -/
 theorem coeFn_ballGreenKernelL1 (x : EuclideanSpace ℝ (Fin n)) :
     ballGreenKernelL1 n x =ᵐ[volume.restrict (ball 0 1)]
       (ball 0 1).indicator (ballGreenKernel n) x := by
   rw [ballGreenKernelL1_eq, ← rescaledBallGreenKernel_zero_one_eq]
   exact coeFn_rescaledBallGreenKernelL1 x
 
-/-- For a pole in the closed unit ball, `TauCeti.ballGreenKernelL1 n x` is the function
-`G(x, ·)`. -/
+/-- For a pole in the closed unit ball, {lean}`TauCeti.ballGreenKernelL1 n x` is the function
+$`G(x, \cdot)`. -/
 theorem coeFn_ballGreenKernelL1_of_norm_le_one {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ ≤ 1) :
     ballGreenKernelL1 n x =ᵐ[volume.restrict (ball 0 1)] ballGreenKernel n x := by
   rw [ballGreenKernelL1_eq, ← rescaledBallGreenKernel_zero_one_eq]
   exact coeFn_rescaledBallGreenKernelL1_of_norm_sub_le (by rwa [sub_zero])
 
-/-- Outside the open unit ball, `TauCeti.ballGreenKernelL1 n x` is zero. -/
+/-- Outside the open unit ball, {lean}`TauCeti.ballGreenKernelL1 n x` is zero. -/
 @[simp]
 theorem ballGreenKernelL1_of_notMem_ball {x : EuclideanSpace ℝ (Fin n)} (hx : x ∉ ball 0 1) :
     ballGreenKernelL1 n x = 0 := by
   rw [ballGreenKernelL1_eq]
   exact rescaledBallGreenKernelL1_of_notMem_ball hx
 
-/-- **The `L¹` norm of the Green kernel is the torsion function.** Let `n ≠ 2`. For a pole `x` in
-the unit ball `B`, `‖G(x, ·)‖_{L¹(B)} = (1 - ‖x‖²) / (2n)`, and outside the ball the norm is `0`.
+/-- *The $`L^1` norm of the Green kernel is the torsion function.* Let $`n \ne 2`. For a pole
+{lean}`x` in the unit ball $`B`, $`\|G(x, \cdot)\|_{L^1(B)} = (1 - \|x\|^2) / (2n)`, and outside the
+ball the norm is $`0`.
 -/
 theorem norm_ballGreenKernelL1 (hn : n ≠ 2) (x : EuclideanSpace ℝ (Fin n)) :
     ‖ballGreenKernelL1 n x‖ = (ball 0 1).indicator (PDE.ballTorsionFunction (Fin n)) x := by
@@ -460,32 +488,32 @@ theorem norm_ballGreenKernelL1 (hn : n ≠ 2) (x : EuclideanSpace ℝ (Fin n)) :
   rw [hT, ballGreenKernelL1_eq]
   exact norm_rescaledBallGreenKernelL1 hn 0 1 x
 
-/-- **The Green kernel of the unit ball is a continuous `L¹`-valued map.** The map
-`x ↦ 1_B(x) G(x, ·)` from `ℝⁿ` to `L¹(B)` is continuous; in particular `G(x, ·) → 0` in `L¹(B)`
-as `x` tends to the unit sphere. -/
+/-- *The Green kernel of the unit ball is a continuous $`L^1`-valued map.* The map
+$`x \mapsto 1_B(x) G(x, \cdot)` from $`\mathbb{R}^n` to $`L^1(B)` is continuous; in particular
+$`G(x, \cdot) \to 0` in $`L^1(B)` as $`x` tends to the unit sphere. -/
 theorem continuous_ballGreenKernelL1 (n : ℕ) : Continuous (ballGreenKernelL1 n) :=
   ballGreenKernelL1_eq n ▸ continuous_rescaledBallGreenKernelL1 n 0 1
 
-/-- The map `x ↦ 1_B(x) G(x, ·)` is supported in the closed unit ball. -/
+/-- The map $`x \mapsto 1_B(x) G(x, \cdot)` is supported in the closed unit ball. -/
 theorem tsupport_ballGreenKernelL1_subset (n : ℕ) :
     tsupport (ballGreenKernelL1 n) ⊆ closedBall 0 1 :=
   ballGreenKernelL1_eq n ▸ tsupport_rescaledBallGreenKernelL1_subset n 0 1
 
-/-- The map `x ↦ 1_B(x) G(x, ·)` has compact support. -/
+/-- The map $`x \mapsto 1_B(x) G(x, \cdot)` has compact support. -/
 theorem hasCompactSupport_ballGreenKernelL1 (n : ℕ) : HasCompactSupport (ballGreenKernelL1 n) :=
   ballGreenKernelL1_eq n ▸ hasCompactSupport_rescaledBallGreenKernelL1 n 0 1
 
-/-- If `f` is integrable on the unit ball `B` for a measure `ν`, then `x ↦ f(x) 1_B(x) G(x, ·)` is
-an integrable `L¹(B)`-valued function for `ν`. -/
+/-- If {lean}`f` is integrable on the unit ball $`B` for a measure {lean}`ν`, then
+$`x \mapsto f(x) 1_B(x) G(x, \cdot)` is an integrable $`L^1(B)`-valued function for {lean}`ν`. -/
 theorem integrable_smul_ballGreenKernelL1 {ν : Measure (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : IntegrableOn f (ball 0 1) ν) :
     Integrable (fun x => f x • ballGreenKernelL1 n x) ν :=
   ballGreenKernelL1_eq n ▸ integrable_smul_rescaledBallGreenKernelL1 hf
 
-/-- **Green potentials of weighted measures as `L¹` functions.** Let `ν` be an s-finite measure on
-`ℝⁿ` and `f` integrable on the unit ball `B` for `ν`. The `L¹(B)`-valued integral of
-`x ↦ f(x) 1_B(x) G(x, ·)` against `ν` is the Green potential `y ↦ ∫_B G(y, x) f(x) dν(x)` of the
-measure `f ν` on `B`. -/
+/-- *Green potentials of weighted measures as $`L^1` functions.* Let {lean}`ν` be an s-finite
+measure on $`\mathbb{R}^n` and {lean}`f` integrable on the unit ball $`B` for {lean}`ν`. The
+$`L^1(B)`-valued integral of $`x \mapsto f(x) 1_B(x) G(x, \cdot)` against {lean}`ν` is the Green
+potential $`y \mapsto \int_B G(y, x) f(x) \, d\nu(x)` of the measure $`f \nu` on $`B`. -/
 theorem coeFn_integral_smul_ballGreenKernelL1 {ν : Measure (EuclideanSpace ℝ (Fin n))} [SFinite ν]
     {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : IntegrableOn f (ball 0 1) ν) :
     ⇑(∫ x, f x • ballGreenKernelL1 n x ∂ν) =ᵐ[volume.restrict (ball 0 1)]
@@ -494,9 +522,10 @@ theorem coeFn_integral_smul_ballGreenKernelL1 {ν : Measure (EuclideanSpace ℝ 
   refine (coeFn_integral_smul_rescaledBallGreenKernelL1 hf).mono fun y hy => hy.trans ?_
   simp_rw [rescaledBallGreenKernel_zero_one_eq, ballGreenKernel_comm _ y]
 
-/-- **Green potentials of measures as `L¹` functions.** Let `ν` be a measure on `ℝⁿ`, finite on the
-unit ball `B`. The `L¹(B)`-valued integral of `x ↦ 1_B(x) G(x, ·)` against `ν` is the Green
-potential `y ↦ ∫_B G(y, x) dν(x)` of the restriction of `ν` to `B`. -/
+/-- *Green potentials of measures as $`L^1` functions.* Let {lean}`ν` be a measure on
+$`\mathbb{R}^n`, finite on the unit ball $`B`. The $`L^1(B)`-valued integral of
+$`x \mapsto 1_B(x) G(x, \cdot)` against {lean}`ν` is the Green potential
+$`y \mapsto \int_B G(y, x) \, d\nu(x)` of the restriction of {lean}`ν` to $`B`. -/
 theorem coeFn_integral_ballGreenKernelL1 {ν : Measure (EuclideanSpace ℝ (Fin n))}
     (hν : ν (ball 0 1) ≠ ∞) :
     ⇑(∫ x, ballGreenKernelL1 n x ∂ν) =ᵐ[volume.restrict (ball 0 1)]

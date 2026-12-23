@@ -11,91 +11,101 @@ import TauCeti.Analysis.PDE.EnergyForm.LowerOrder
 import TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic
 import TauCeti.Analysis.Sobolev.W1p.LevelSet
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weak maximum principle with a drift in `Lᵖ`
+# The weak maximum principle with a drift in $`L^p`
 
-Let `Ω ⊆ ℝⁿ` be open and let
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let
 
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u`
+$`L u = -\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u`
 
-have measurable, uniformly elliptic `a` with constants `0 < λ ≤ Λ`, bounded measurable `c` and `e`
-satisfying the weak sign condition `∫ c φ + ⟪e, ∇φ⟫ ≥ 0` for every nonnegative `φ ∈ H¹₀(Ω)`, and a
-drift `b ∈ Lᵖ(Ω)` that need not be bounded. This file proves the **weak maximum principle** for
-weak subsolutions of `L`: if `u ∈ H¹(Ω)` satisfies
+have measurable, uniformly elliptic $`a` with constants $`0 < \lambda \le \Lambda`, bounded
+measurable $`c` and $`e` satisfying the weak sign condition
+$`\int c \varphi + \langle e, \nabla\varphi \rangle \ge 0` for every nonnegative
+$`\varphi \in H^1_0(\Omega)`, and a drift $`b \in L^p(\Omega)` that need not be bounded. This file
+proves the *weak maximum principle* for weak subsolutions of $`L`: if $`u \in H^1(\Omega)` satisfies
 
-`a_{0, c}(u, φ) + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ ≤ 0` for every nonnegative `φ ∈ H¹₀(Ω)`,
+$`a_{0, c}(u, \varphi) + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi \le 0`
+for every nonnegative $`\varphi \in H^1_0(\Omega)`,
 
-and `(u - k)⁺ ∈ H¹₀(Ω)` for a constant `k ≥ 0`, then `u ≤ k` almost everywhere
-(`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`). On an open
-set `Ω` of finite measure it suffices that `p > max(2, n)`. This is the integrability of the lower
-order coefficients in Gilbarg–Trudinger's remark on Theorem 8.16, and the drift class of the Hopf
-lemma for weak supersolutions of Rosales, whose first order coefficient `cⁱ ∂ᵢu` lies in `L^q`,
-`q > n`.
+and $`(u - k)^+ \in H^1_0(\Omega)` for a constant $`k \ge 0`, then $`u \le k` almost everywhere
+({forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`). On an
+open set $`\Omega` of finite measure it suffices that $`p > \max(2, n)`. This is the integrability
+of the lower order coefficients in Gilbarg–Trudinger's remark on Theorem 8.16, and the drift class
+of the Hopf lemma for weak supersolutions of Rosales, whose first order coefficient
+$`c^i \partial_i u` lies in $`L^q`, $`q > n`.
 
-Under a Sobolev inequality the drift may be split into a bounded part and a part in `Lᵖ`: it
-suffices that `‖b‖ ≤ β + d` on `Ω` for a constant `β` and some `d ∈ Lᵖ(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`), and then
-`Ω` need not have finite measure. This covers bounded drifts (`d = 0`) as well as drifts in `Lᵖ`
-(`β = 0`, `d = ‖b‖`).
+Under a Sobolev inequality the drift may be split into a bounded part and a part in $`L^p`: it
+suffices that $`\|b\| \le \beta + d` on $`\Omega` for a constant $`\beta` and some
+$`d \in L^p(\Omega)`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`), and
+then $`\Omega` need not have finite measure. This covers bounded drifts ($`d = 0`) as well as drifts
+in $`L^p` ($`\beta = 0`, $`d = \|b\|`).
 
-A further zeroth-order term `m u` with an unbounded coefficient `m ≥ 0` is allowed, written
-separately as the pairing `∫ m u φ`:
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u + m u`. The maximum principle needs nothing of `m` but
-its sign
-(`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le`),
-and the comparison principle needs the pairings to converge, for instance `m ∈ L^{p/2}(Ω)` for
-`u, v ∈ L^q(Ω)`, or `m ∈ Lᵖ(Ω)` for arbitrary `u, v ∈ H¹(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le`). This
-is the zeroth-order class of Rosales, whose coefficient `d ≤ 0` of `d u` lies in `L^{p/2}`, with
-`p` the drift exponent.
+A further zeroth-order term $`m u` with an unbounded coefficient $`m \ge 0` is allowed, written
+separately as the pairing $`\int m u \varphi`:
+$`L u = -\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u + m u`. The maximum
+principle needs nothing of $`m` but its sign
+({forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le`),
+and the comparison principle needs the pairings to converge, for instance $`m \in L^{p/2}(\Omega)`
+for $`u, v \in L^q(\Omega)`, or $`m \in L^p(\Omega)` for arbitrary $`u, v \in H^1(\Omega)`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le`).
+This is the zeroth-order class of Rosales, whose coefficient $`d \le 0` of $`d u` lies in
+$`L^{p/2}`, with $`p` the drift exponent.
 
 ## The argument
 
 The argument is Gilbarg–Trudinger's, with Hölder's inequality in three exponents in place of the
-bound `‖b‖ ≤ β`. Suppose that `‖w‖_q ≤ S ‖∇w‖₂` on `H¹₀(Ω)` with `1/p + 1/q = 1/2`. For a level
-`l ≥ k` put `v = (u - l)⁺`. The sign condition reduces the operator tested against `v` to
-`-∂ᵢ(aⁱʲ ∂ⱼ·) - eⁱ ∂ᵢ` with no mass (`TauCeti.PDE.energyFormH1_sub_zero_posPartAbove_self_le`), and
-since `∇u = ∇v` where `v ≠ 0`, with `W = σ + β + |d|`,
+bound $`\|b\| \le \beta`. Suppose that $`\|w\|_q \le S \|\nabla w\|_2` on $`H^1_0(\Omega)` with
+$`1/p + 1/q = 1/2`. For a level $`l \ge k` put $`v = (u - l)^+`. The sign condition reduces the
+operator tested against $`v` to $`-\partial_i(a^{ij} \partial_j \cdot) - e^i \partial_i` with no
+mass ({name}`TauCeti.PDE.energyFormH1_sub_zero_posPartAbove_self_le`), and since
+$`\nabla u = \nabla v` where $`v \ne 0`, with $`W = \sigma + \beta + |d|`,
 
-`λ ‖∇v‖₂² ≤ ∫_Γ W |∇v| v ≤ ‖1_Γ W‖_p ‖∇v‖₂ ‖v‖_q ≤ S ‖1_Γ W‖_p ‖∇v‖₂²`,
+$`\lambda \|\nabla v\|_2^2 \le \int_{\Gamma} W |\nabla v| v \le \|1_{\Gamma} W\|_p \|\nabla v\|_2 \|v\|_q \le S \|1_{\Gamma} W\|_p \|\nabla v\|_2^2`,
 
-where `σ` bounds `e` and `Γ = {u > l, ∇u ≠ 0}`, outside of which `∇v = 0`
-(`TauCeti.W1p.ae_mem_of_gradient_posPartAbove_ne_zero`, and
-`TauCeti.W1p.ofReal_integral_mul_norm_gradient_mul_norm_value_eq` for the first step). If `u > l`
-on a set of positive measure then `∇v ≠ 0` (`TauCeti.W1p.enorm_gradient_posPartAbove_ne_zero`),
-so `λ ≤ S ‖1_Γ W‖_p`. As `|Γ| → 0`, `‖1_Γ W‖_p → 0`, because `p < ∞` and `d ∈ Lᵖ`
-(`MeasureTheory.MemLp.tendsto_eLpNorm_restrict_of_tendsto_measure`), and the level-set argument
-`TauCeti.W1p.ae_value_le_of_forall_le_of_tendsto` concludes, as it does for bounded drifts in
-`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_forall_eLpNorm_le`. Only the truncations
-`(u - l)⁺`, `l ≥ k ≥ 0`, are used as test functions, and on them the term `∫ m u (u - l)⁺` is
-nonnegative, since `u > l ≥ 0` where `(u - l)⁺` does not vanish; so it can be dropped.
+where $`\sigma` bounds $`e` and $`\Gamma = \{u > l, \nabla u \ne 0\}`, outside of which
+$`\nabla v = 0` ({name}`TauCeti.W1p.ae_mem_of_gradient_posPartAbove_ne_zero`, and
+{name}`TauCeti.W1p.ofReal_integral_mul_norm_gradient_mul_norm_value_eq` for the first step). If
+$`u > l` on a set of positive measure then $`\nabla v \ne 0`
+({name}`TauCeti.W1p.enorm_gradient_posPartAbove_ne_zero`), so $`\lambda \le S \|1_{\Gamma} W\|_p`.
+As $`|\Gamma| \to 0`, $`\|1_{\Gamma} W\|_p \to 0`, because $`p < \infty` and $`d \in L^p`
+({name}`MeasureTheory.MemLp.tendsto_eLpNorm_restrict_of_tendsto_measure`), and the level-set
+argument {name}`TauCeti.W1p.ae_value_le_of_forall_le_of_tendsto` concludes, as it does for bounded
+drifts in {name}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_forall_eLpNorm_le`. Only the
+truncations $`(u - l)^+`, $`l \ge k \ge 0`, are used as test functions, and on them the term
+$`\int m u (u - l)^+` is nonnegative, since $`u > l \ge 0` where $`(u - l)^+` does not vanish; so it
+can be dropped.
 
-On a set of finite measure the Sobolev inequality holds with `q = 2p/(p - 2)` as soon as `p > n`
-(`TauCeti.PDE.exists_inv_add_inv_eq_and_forall_eLpNorm_value_le_of_measure_ne_top`), and bounded
-drifts lie in `Lᵖ(Ω)`.
+On a set of finite measure the Sobolev inequality holds with $`q = 2p/(p - 2)` as soon as $`p > n`
+({name}`TauCeti.PDE.exists_inv_add_inv_eq_and_forall_eLpNorm_value_le_of_measure_ne_top`), and
+bounded drifts lie in $`L^p(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`: the weak
-  maximum principle for a drift `‖b‖ ≤ β + d`, `d ∈ Lᵖ`, under a Sobolev inequality
-  `‖w‖_q ≤ S ‖∇w‖₂` on `H¹₀(Ω)`, `1/p + 1/q = 1/2`.
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`: the weak
-  maximum principle on an open set of finite measure, for `p > max(2, n)`.
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_forall_eLpNorm_le` and
-  `TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_measure_ne_top`: the comparison
-  principles.
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le`,
-  `TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_measure_ne_top`,
-  `TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le` and
-  `TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_measure_ne_top`: the same
-  with a further nonnegative zeroth-order coefficient `m`, which need not be bounded.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`: the
+  weak maximum principle for a drift $`\|b\| \le \beta + d`, $`d \in L^p`, under a Sobolev
+  inequality $`\|w\|_q \le S \|\nabla w\|_2` on $`H^1_0(\Omega)`, $`1/p + 1/q = 1/2`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`: the
+  weak maximum principle on an open set of finite measure, for $`p > \max(2, n)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_forall_eLpNorm_le` and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_measure_ne_top`: the
+  comparison principles.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le`,
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_measure_ne_top`,
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le`
+  and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_measure_ne_top`:
+  the same with a further nonnegative zeroth-order coefficient $`m`, which need not be bounded.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.1 and the remark after Theorem 8.16.
-* L. Rosales, *Generalizing Hopf's boundary point lemma*, Canad. Math. Bull. (2019),
+* L. Rosales, _Generalizing Hopf's boundary point lemma_, Canad. Math. Bull. (2019),
   arXiv:1806.07003, Lemma 3.2.
 -/
 
@@ -115,9 +125,9 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
 
 variable [DecidableEq ι]
 
-/-- The energy inequality behind the weak maximum principle with a drift `‖b‖ ≤ β + |d|`,
-`d ∈ Lᵖ`: for a weak subsolution `u` and `v = (u - l)⁺ ∈ H¹₀(Ω) ∩ L^q`,
-`λ ‖∇v‖₂² ≤ ∫ (σ + β + |d|) |∇v| v`. -/
+/-- The energy inequality behind the weak maximum principle with a drift $`\|b\| \le \beta + |d|`,
+$`d \in L^p`: for a weak subsolution {lean}`u` and $`v = (u - l)^+ \in H^1_0(\Omega) \cap L^q`,
+$`\lambda \|\nabla v\|_2^2 \le \int (\sigma + \beta + |d|) |\nabla v| v`. -/
 private theorem UniformlyEllipticOn.mul_norm_gradient_sq_le_integral_of_memLp_drift
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hd : MemLp d p (mu.restrict Omega))
@@ -172,10 +182,11 @@ private theorem UniformlyEllipticOn.mul_norm_gradient_sq_le_integral_of_memLp_dr
   rw [hsplit]
   linarith
 
-/-- The level estimate of the weak maximum principle with a drift `‖b‖ ≤ β + |d|`, `d ∈ Lᵖ`.
-Let `u` be a weak subsolution and let `l ≥ k ≥ 0` be a level which `u` exceeds on a set of
-positive measure, with `(u - k)⁺ ∈ H¹₀(Ω)`. Then `λ ≤ S ‖1_Γ (σ + β + |d|)‖_p` for
-`Γ = {u > l, ∇u ≠ 0}`. -/
+/-- The level estimate of the weak maximum principle with a drift $`\|b\| \le \beta + |d|`,
+$`d \in L^p`. Let {lean}`u` be a weak subsolution and let $`l \ge k \ge 0` be a level which
+{lean}`u` exceeds on a set of positive measure, with $`(u - k)^+ \in H^1_0(\Omega)`. Then
+$`\lambda \le S \|1_{\Gamma} (\sigma + \beta + |d|)\|_p` for $`\Gamma = \{u > l, \nabla u \ne 0\}`.
+-/
 private theorem UniformlyEllipticOn.ofReal_le_mul_eLpNorm_indicator_of_not_ae_value_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hd : MemLp d p (mu.restrict Omega))
@@ -240,9 +251,9 @@ private theorem UniformlyEllipticOn.ofReal_le_mul_eLpNorm_indicator_of_not_ae_va
   have hN := W1p.enorm_gradient_posPartAbove_ne_zero (by norm_num) hl hq0 (hsob v hmem) hnot
   exact (ENNReal.mul_le_mul_iff_left (pow_ne_zero 2 hN) (ENNReal.pow_ne_top eNorm_ne_top)).1 hcore
 
-/-- The weak maximum principle with a drift in `L^∞ + Lᵖ`, under a Sobolev inequality, from the
-subsolution inequality tested only against the truncations `(u - l)⁺`, `l ≥ k`. This is all the
-level-set argument uses. -/
+/-- The weak maximum principle with a drift in $`L^{\infty} + L^p`, under a Sobolev inequality, from
+the subsolution inequality tested only against the truncations $`(u - l)^+`, $`l \ge k`. This is all
+the level-set argument uses. -/
 private theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_posPartAbove
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hd : MemLp d p (mu.restrict Omega))
@@ -302,17 +313,19 @@ private theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_posP
             eLpNorm ((Γ j).indicator fun x ↦ ‖d x‖) p μ := eLpNorm_add_le hp1
   simpa using ENNReal.Tendsto.const_mul hsum (Or.inr ENNReal.coe_ne_top)
 
-/-- **The weak maximum principle with an unbounded nonnegative zeroth-order coefficient**, under a
+/-- *The weak maximum principle with an unbounded nonnegative zeroth-order coefficient*, under a
 Sobolev inequality. Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`, let the
-operator carry the further zeroth-order term `m u` with a coefficient `m ≥ 0` on `Ω`,
+{forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`, let
+the operator carry the further zeroth-order term $`m u` with a coefficient $`m \ge 0` on $`\Omega`,
 
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u + m u`.
+$`L u = -\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u + m u`.
 
-If `a_{0, c}(u, φ) + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ + ∫ m u φ ≤ 0` for every nonnegative
-`φ ∈ H¹₀(Ω)` and `(u - k)⁺ ∈ H¹₀(Ω)` for some `k ≥ 0`, then `u ≤ k` almost everywhere. Nothing is
-assumed of `m` beyond its sign: neither boundedness nor measurability, so `m` may be a potential
-in `L^{p/2}(Ω)`, the zeroth-order class of Rosales' Hopf lemma for weak supersolutions. -/
+If
+$`a_{0, c}(u, \varphi) + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi + \int m u \varphi \le 0`
+for every nonnegative $`\varphi \in H^1_0(\Omega)` and $`(u - k)^+ \in H^1_0(\Omega)` for some
+$`k \ge 0`, then $`u \le k` almost everywhere. Nothing is assumed of {lean}`m` beyond its sign:
+neither boundedness nor measurability, so {lean}`m` may be a potential in $`L^{p/2}(\Omega)`, the
+zeroth-order class of Rosales' Hopf lemma for weak supersolutions. -/
 theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le
     {m : EuclideanSpace ℝ ι → ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -356,19 +369,23 @@ theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_forall_eL
       exact mul_nonneg (mul_nonneg (hm x hxΩ) (by linarith)) hle
   exact le_of_add_le_of_nonneg_left h₁ h₂
 
-/-- **The weak maximum principle with a drift in `L^∞ + Lᵖ`**, under a Sobolev inequality
-(Gilbarg–Trudinger, Theorem 8.1 and the remark after Theorem 8.16). Let `Ω ⊆ ℝⁿ` be open, let
-`1/p + 1/q = 1/2` with `p < ∞`, and suppose `‖w‖_q ≤ S ‖∇w‖₂` on `H¹₀(Ω)`. Let
+/-- *The weak maximum principle with a drift in $`L^{\infty} + L^p`*, under a Sobolev inequality
+(Gilbarg–Trudinger, Theorem 8.1 and the remark after Theorem 8.16). Let
+$`\Omega \subseteq \mathbb{R}^n` be open, let $`1/p + 1/q = 1/2` with $`p < \infty`, and suppose
+$`\|w\|_q \le S \|\nabla w\|_2` on $`H^1_0(\Omega)`. Let
 
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u`
+$`L u = -\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u`
 
-have measurable, uniformly elliptic `a` with constants `λ, Λ`, a drift with
-`‖b‖ ≤ β + d` on `Ω` for a constant `β` and some `d ∈ Lᵖ(Ω)`, and bounded measurable `c`, `e`
-satisfying the weak sign condition `∫ c φ + ⟪e, ∇φ⟫ ≥ 0` for every nonnegative `φ ∈ H¹₀(Ω)`. If
-`u ∈ H¹(Ω)` is a weak subsolution, `a_{0, c}(u, φ) + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ ≤ 0` for every
-nonnegative `φ ∈ H¹₀(Ω)`, and `(u - k)⁺ ∈ H¹₀(Ω)` for some `k ≥ 0`, then `u ≤ k` almost
-everywhere. No smallness of `b` is needed, and `Ω` need not have finite measure. A drift `b ∈ Lᵖ`
-is the case `β = 0`, `d = ‖b‖`, and a bounded drift `‖b‖ ≤ β` the case `d = 0`. -/
+have measurable, uniformly elliptic {lean}`a` with constants $`\lambda, \Lambda`, a drift with
+$`\|b\| \le \beta + d` on $`\Omega` for a constant $`\beta` and some $`d \in L^p(\Omega)`, and
+bounded measurable {lean}`c`, {lean}`e` satisfying the weak sign condition
+$`\int c \varphi + \langle e, \nabla\varphi \rangle \ge 0` for every nonnegative
+$`\varphi \in H^1_0(\Omega)`. If $`u \in H^1(\Omega)` is a weak subsolution,
+$`a_{0, c}(u, \varphi) + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi \le 0`
+for every nonnegative $`\varphi \in H^1_0(\Omega)`, and $`(u - k)^+ \in H^1_0(\Omega)` for some
+$`k \ge 0`, then $`u \le k` almost everywhere. No smallness of {lean}`b` is needed, and $`\Omega`
+need not have finite measure. A drift $`b \in L^p` is the case $`\beta = 0`, $`d = \|b\|`, and a
+bounded drift $`\|b\| \le \beta` the case $`d = 0`. -/
 theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hd : MemLp d p (mu.restrict Omega))
@@ -395,14 +412,15 @@ theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le
     hc_bound he_bound hsign (fun _ _ ↦ le_rfl) hpq hsob hk hboundary fun φ hφ ↦ by
       simpa only [Pi.zero_apply, zero_mul, integral_zero, add_zero] using hu φ hφ
 
-/-- **The comparison principle with an unbounded nonnegative zeroth-order coefficient**, under a
+/-- *The comparison principle with an unbounded nonnegative zeroth-order coefficient*, under a
 Sobolev inequality. Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_forall_eLpNorm_le`, let the operator
-carry the further zeroth-order term `m u` with `m ≥ 0` on `Ω`, and let `m ∈ Lʳ(Ω)` and
-`u, v ∈ Lˢ(Ω)` with `1/r + 1/s + 1/q = 1`, so that the mass pairings `∫ m u φ` and `∫ m v φ`
-converge for `φ ∈ H¹₀(Ω)`. If `L u ≤ L v` weakly and `(u - v)⁺ ∈ H¹₀(Ω)`, then `u ≤ v` almost
-everywhere. Two cases are `m ∈ Lᵖ` with `s = 2`, where nothing is assumed of `u` and `v`, and a
-potential `m ∈ L^{p/2}` with `s = q`. -/
+{forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_forall_eLpNorm_le`, let the
+operator carry the further zeroth-order term $`m u` with $`m \ge 0` on $`\Omega`, and let
+$`m \in L^r(\Omega)` and $`u, v \in L^s(\Omega)` with $`1/r + 1/s + 1/q = 1`, so that the mass
+pairings $`\int m u \varphi` and $`\int m v \varphi` converge for $`\varphi \in H^1_0(\Omega)`. If
+$`L u \le L v` weakly and $`(u - v)^+ \in H^1_0(\Omega)`, then $`u \le v` almost everywhere. Two
+cases are $`m \in L^p` with $`s = 2`, where nothing is assumed of {lean}`u` and {lean}`v`, and a
+potential $`m \in L^{p/2}` with $`s = q`. -/
 theorem UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_forall_eLpNorm_le
     {m : EuclideanSpace ℝ ι → ℝ} {r s : ℝ≥0∞}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -476,10 +494,11 @@ theorem UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_forall_eLpNorm_
   rw [hval, Pi.sub_apply] at hx
   exact sub_nonpos.mp hx
 
-/-- **The comparison principle with a drift in `L^∞ + Lᵖ`**, under a Sobolev inequality. Under
-the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`, with `b`
-measurable, if `L u ≤ L v` weakly and `(u - v)⁺ ∈ H¹₀(Ω)`, then `u ≤ v` almost everywhere. -/
+/-- *The comparison principle with a drift in $`L^{\infty} + L^p`*, under a Sobolev inequality.
+Under the hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_forall_eLpNorm_le`, with
+{lean}`b` measurable, if $`L u \le L v` weakly and $`(u - v)^+ \in H^1_0(\Omega)`, then $`u \le v`
+almost everywhere. -/
 theorem UniformlyEllipticOn.value_le_of_memLp_drift_of_forall_eLpNorm_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -512,13 +531,13 @@ theorem UniformlyEllipticOn.value_le_of_memLp_drift_of_forall_eLpNorm_le
     hboundary fun φ hφ ↦ by
       simpa only [Pi.zero_apply, zero_mul, integral_zero, add_zero] using huv φ hφ
 
-/-- **The weak maximum principle with an unbounded nonnegative zeroth-order coefficient** on an
-open set of finite measure. Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`, let the operator
-carry the further zeroth-order term `m u` with `m ≥ 0` on `Ω`. If
-`a_{0, c}(u, φ) + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ + ∫ m u φ ≤ 0` for every nonnegative `φ ∈ H¹₀(Ω)` and
-`(u - k)⁺ ∈ H¹₀(Ω)` for some `k ≥ 0`, then `u ≤ k` almost everywhere. Nothing is assumed of `m`
-beyond its sign. -/
+/-- *The weak maximum principle with an unbounded nonnegative zeroth-order coefficient* on an open
+set of finite measure. Under the hypotheses of
+{forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`, let the
+operator carry the further zeroth-order term $`m u` with $`m \ge 0` on $`\Omega`. If
+$`a_{0, c}(u, \varphi) + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi + \int m u \varphi \le 0`
+for every nonnegative $`\varphi \in H^1_0(\Omega)` and $`(u - k)^+ \in H^1_0(\Omega)` for some
+$`k \ge 0`, then $`u \le k` almost everywhere. Nothing is assumed of {lean}`m` beyond its sign. -/
 theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_measure_ne_top [Nonempty ι]
     {m : EuclideanSpace ℝ ι → ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -548,13 +567,14 @@ theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_nonneg_of_measure_n
     (beta := 0) (fun x _ ↦ (zero_add _).ge) hc he hc_bound he_bound hsign hm hpq hsob hk
     hboundary hu
 
-/-- **The comparison principle with an unbounded nonnegative zeroth-order coefficient** on an
-open set of finite measure. Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_measure_ne_top`, let the operator carry
-the further zeroth-order term `m u` with `m ≥ 0` on `Ω`, and let `m ∈ Lʳ(Ω)` and `u, v ∈ Lˢ(Ω)`
-with `1/r + 1/s = 1/2 + 1/p`. If `L u ≤ L v` weakly and `(u - v)⁺ ∈ H¹₀(Ω)`, then `u ≤ v` almost
-everywhere. Two cases are `m ∈ Lᵖ` with `s = 2`, where nothing is assumed of `u` and `v`, and a
-potential `m ∈ L^{p/2}` with `s = 2p/(p - 2)`. -/
+/-- *The comparison principle with an unbounded nonnegative zeroth-order coefficient* on an open set
+of finite measure. Under the hypotheses of
+{forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_memLp_drift_of_measure_ne_top`, let the
+operator carry the further zeroth-order term $`m u` with $`m \ge 0` on $`\Omega`, and let
+$`m \in L^r(\Omega)` and $`u, v \in L^s(\Omega)` with $`1/r + 1/s = 1/2 + 1/p`. If $`L u \le L v`
+weakly and $`(u - v)^+ \in H^1_0(\Omega)`, then $`u \le v` almost everywhere. Two cases are
+$`m \in L^p` with $`s = 2`, where nothing is assumed of {lean}`u` and {lean}`v`, and a potential
+$`m \in L^{p/2}` with $`s = 2p/(p - 2)`. -/
 theorem UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_measure_ne_top [Nonempty ι]
     {m : EuclideanSpace ℝ ι → ℝ} {r s : ℝ≥0∞}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -593,17 +613,21 @@ theorem UniformlyEllipticOn.value_le_of_memLp_drift_of_nonneg_of_measure_ne_top 
     hp (beta := 0) (fun x _ ↦ (zero_add _).ge) hc he hc_bound he_bound hsign hm hmr hpq hrsq hsob
     hus hvs hboundary huv
 
-/-- **The weak maximum principle with a drift in `Lᵖ`** (Gilbarg–Trudinger, Theorem 8.1 and the
-remark after Theorem 8.16). Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be open with finite measure, and let
+/-- *The weak maximum principle with a drift in $`L^p`* (Gilbarg–Trudinger, Theorem 8.1 and the
+remark after Theorem 8.16). Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be open with finite
+measure, and let
 
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u`
+$`L u = -\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u`
 
-have measurable, uniformly elliptic `a` with constants `λ, Λ`, a drift `b ∈ Lᵖ(Ω)` with
-`max(2, n) < p < ∞`, and bounded measurable `c`, `e` satisfying the weak sign condition
-`∫ c φ + ⟪e, ∇φ⟫ ≥ 0` for every nonnegative `φ ∈ H¹₀(Ω)`. If `u ∈ H¹(Ω)` is a weak subsolution,
-`a_{0, c}(u, φ) + ∫ u ⟪e, ∇φ⟫ + ∫ ⟪b, ∇u⟫ φ ≤ 0` for every nonnegative `φ ∈ H¹₀(Ω)`, and
-`(u - k)⁺ ∈ H¹₀(Ω)` for some `k ≥ 0`, then `u ≤ k` almost everywhere. No smallness of `b` and no
-regularity of `∂Ω` is needed. Since `Ω` has finite measure, bounded drifts lie in `Lᵖ(Ω)`. -/
+have measurable, uniformly elliptic {lean}`a` with constants $`\lambda, \Lambda`, a drift
+$`b \in L^p(\Omega)` with $`\max(2, n) < p < \infty`, and bounded measurable {lean}`c`, {lean}`e`
+satisfying the weak sign condition $`\int c \varphi + \langle e, \nabla\varphi \rangle \ge 0` for
+every nonnegative $`\varphi \in H^1_0(\Omega)`. If $`u \in H^1(\Omega)` is a weak subsolution,
+$`a_{0, c}(u, \varphi) + \int u \langle e, \nabla\varphi \rangle + \int \langle b, \nabla u \rangle \varphi \le 0`
+for every nonnegative $`\varphi \in H^1_0(\Omega)`, and $`(u - k)^+ \in H^1_0(\Omega)` for some
+$`k \ge 0`, then $`u \le k` almost everywhere. No smallness of {lean}`b` and no regularity of
+$`\partial\Omega` is needed. Since $`\Omega` has finite measure, bounded drifts lie in
+$`L^p(\Omega)`. -/
 theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hb : MemLp b p (mu.restrict Omega))
@@ -627,10 +651,10 @@ theorem UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top [Non
     he_bound hsign (fun _ _ ↦ le_rfl) hOmega hk hboundary fun φ hφ ↦ by
       simpa only [Pi.zero_apply, zero_mul, integral_zero, add_zero] using hu φ hφ
 
-/-- **The comparison principle with a drift in `Lᵖ`.** Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`, if `L u ≤ L v`
-weakly and `(u - v)⁺ ∈ H¹₀(Ω)`, then `u ≤ v` almost everywhere. In particular the weak Dirichlet
-problem for `L` has at most one solution. -/
+/-- *The comparison principle with a drift in $`L^p`.* Under the hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_memLp_drift_of_measure_ne_top`, if
+$`L u \le L v` weakly and $`(u - v)^+ \in H^1_0(\Omega)`, then $`u \le v` almost everywhere. In
+particular the weak Dirichlet problem for $`L` has at most one solution. -/
 theorem UniformlyEllipticOn.value_le_of_memLp_drift_of_measure_ne_top [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hb : MemLp b p (mu.restrict Omega))

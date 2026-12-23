@@ -9,20 +9,26 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of vector fields in Lebesgue spaces
 
-On a finite-dimensional real inner product space `E`, the tensor product of two vector fields
-`u` and `v` is the matrix field `(u ⊗ v)(x) h = ⟪v(x), h⟫ u(x)`. It is the nonlinearity of the
-Navier–Stokes equations in divergence form, `(u · ∇) u = div (u ⊗ u)` for divergence-free `u`.
-For `u, v ∈ Lʳ`, Hölder's inequality puts `u ⊗ v` in `Lᵖ`, where `1/p = 2/r`.
+On a finite-dimensional real inner product space $`E`, the tensor product of two vector fields $`u`
+and $`v` is the matrix field $`(u \otimes v)(x)(h) = \langle v(x), h \rangle \, u(x)`. It is the
+nonlinearity of the Navier–Stokes equations in divergence form,
+$`(u \cdot \nabla)(u) = \operatorname{div}(u \otimes u)` for divergence-free $`u`. For
+$`u, v \in L^r`, Hölder's inequality puts $`u \otimes v` in $`L^p`, where $`1/p = 2/r`.
 
 ## Main declarations
 
-* `TauCeti.tensorLpL`: the tensor product `(u, v) ↦ u ⊗ v` from `Lʳ × Lʳ` to `Lᵖ`.
-* `TauCeti.coeFn_tensorLpL`: it is represented by the pointwise rank-one fields.
-* `TauCeti.norm_tensorLpL_le`: Hölder's inequality `‖u ⊗ v‖_p ≤ ‖u‖_r ‖v‖_r`.
+* {forward}`TauCeti.tensorLpL`: the tensor product $`(u, v) \mapsto u \otimes v` from
+  $`L^r \times L^r` to $`L^p`.
+* {forward}`TauCeti.coeFn_tensorLpL`: it is represented by the pointwise rank-one fields.
+* {forward}`TauCeti.norm_tensorLpL_le`: Hölder's inequality
+  $`\|u \otimes v\|_p \le \|u\|_r \|v\|_r`.
 -/
 
 public section
@@ -39,8 +45,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [ENNReal.HolderTriple r r p]
 
 variable (p) in
-/-- The tensor product of two vector fields, `(u ⊗ v)(x) h = ⟪v(x), h⟫ u(x)`, as a continuous
-bilinear map from `Lʳ × Lʳ` to `Lᵖ`, where `1/p = 2/r`. -/
+/-- The tensor product of two vector fields,
+$`(u \otimes v)(x)(h) = \langle v(x), h \rangle \, u(x)`, as a continuous bilinear map from
+$`L^r \times L^r` to $`L^p`, where $`1/p = 2/r`. -/
 def tensorLpL : Lp E r (volume : Measure E) →L[ℝ] Lp E r (volume : Measure E) →L[ℝ]
     Lp (E →L[ℝ] E) p (volume : Measure E) :=
   (rankOne ℝ : E →L[ℝ] E →L[ℝ] E →L[ℝ] E).holderL volume r r p
@@ -50,7 +57,8 @@ theorem coeFn_tensorLpL (u v : Lp E r (volume : Measure E)) :
     tensorLpL p u v =ᵐ[volume] fun x ↦ rankOne ℝ (u x) (v x) :=
   ContinuousLinearMap.coeFn_holder _ u v
 
-/-- Hölder's inequality for the tensor product: `‖u ⊗ v‖_p ≤ ‖u‖_r ‖v‖_r` with `1/p = 2/r`. -/
+/-- Hölder's inequality for the tensor product: $`\|u \otimes v\|_p \le \|u\|_r \|v\|_r` with
+$`1/p = 2/r`. -/
 theorem norm_tensorLpL_le (u v : Lp E r (volume : Measure E)) :
     ‖tensorLpL p u v‖ ≤ ‖u‖ * ‖v‖ :=
   -- The spaces are named because unification otherwise times out on the bilinear-map norm.

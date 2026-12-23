@@ -10,56 +10,63 @@ public import TauCeti.Analysis.Calculus.CoordinateDeriv
 import Mathlib.Data.Fin.Tuple.Sort
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Symmetric
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parabolic Hölder norm in coordinates
 
-On a slab `ℝⁿ × [a, b]`, the space `C_{par,b}^{k+α}` (`TauCeti.ParabolicCkHolderSpace`) records
-the mixed derivatives `D_t^r D_x^m u`, `2 r + m ≤ k`, as fields of `m`-multilinear maps, and its
-norm uses their operator norms. The classical norm of this space (Lunardi, Krylov) is written
-instead with the scalar partial derivatives `D_t^r ∂_{j₁} ⋯ ∂_{jₘ} u` along the coordinate
-directions: it is the sum of their supremum norms, of their parabolic `α`-Hölder seminorms when
-`2 r + m = k`, and of their temporal `(1 + α) / 2`-Hölder seminorms when `2 r + m = k - 1`. This
-file defines these coordinate fields and that norm, and proves that the two norms are equivalent,
-with constants depending only on `n` and `k`.
+On a slab $`\mathbb{R}^n \times [a, b]`, the space $`C_{\mathrm{par},b}^{k+\alpha}`
+({name}`TauCeti.ParabolicCkHolderSpace`) records the mixed derivatives $`D_t^r D_x^m u`,
+$`2 r + m \le k`, as fields of $`m`-multilinear maps, and its norm uses their operator norms. The
+classical norm of this space (Lunardi, Krylov) is written instead with the scalar partial
+derivatives $`D_t^r \partial_{j_1} \cdots \partial_{j_m} u` along the coordinate directions: it is
+the sum of their supremum norms, of their parabolic $`\alpha`-Hölder seminorms when $`2 r + m = k`,
+and of their temporal $`(1 + \alpha) / 2`-Hölder seminorms when $`2 r + m = k - 1`. This file
+defines these coordinate fields and that norm, and proves that the two norms are equivalent, with
+constants depending only on $`n` and $`k`.
 
-The coordinate field along a word `w = (j₁, …, jₘ)` of coordinate indices is the field
-`D_t^r D_x^m u` evaluated on the standard basis vectors `e_{j₁}, …, e_{jₘ}`; it is the iterated
-partial derivative `∂_{j₁} ⋯ ∂_{jₘ}` of `D_t^r u` in space
-(`TauCeti.ParabolicCkHolderSpace.coordinateDerivL_slabMk`). By the symmetry of the derivative,
-reordering the word does not change the field
-(`TauCeti.ParabolicCkHolderSpace.coordinateDerivL_comp_perm`), so the field only depends on the
-multi-index `β` with `|β| = m` which counts the occurrences `β_j` of each index `j` in the word; it
-is the classical `D_t^r D_x^β u`. The norm sums over the multi-indices, each represented by its
-unique monotone word `j₁ ≤ ⋯ ≤ jₘ`.
+The coordinate field along a word $`w = (j_1, \ldots, j_m)` of coordinate indices is the field
+$`D_t^r D_x^m u` evaluated on the standard basis vectors $`e_{j_1}, \ldots, e_{j_m}`; it is the
+iterated partial derivative $`\partial_{j_1} \cdots \partial_{j_m}` of $`D_t^r u` in space
+({forward}`TauCeti.ParabolicCkHolderSpace.coordinateDerivL_slabMk`). By the symmetry of the
+derivative, reordering the word does not change the field
+({forward}`TauCeti.ParabolicCkHolderSpace.coordinateDerivL_comp_perm`), so the field only depends on
+the multi-index $`\beta` with $`|\beta| = m` which counts the occurrences $`\beta_j` of each index
+$`j` in the word; it is the classical $`D_t^r D_x^{\beta} u`. The norm sums over the multi-indices,
+each represented by its unique monotone word $`j_1 \le \cdots \le j_m`.
 
-The comparison rests on two facts about an `m`-multilinear map `M` on `ℝⁿ`: each value
-`M (e_{j₁}, …, e_{jₘ})` has norm at most `‖M‖`
-(`ContinuousMultilinearMap.norm_apply_orthonormalBasis_le_opNorm`), and conversely `‖M‖` is at most
-the sum of the norms of these `nᵐ` values (`ContinuousMultilinearMap.norm_le_sum_single`). Applied
-pointwise and to differences (`eHolderNorm_apply_orthonormalBasis_le`,
-`HolderOnWith.of_apply_orthonormalBasis`), they compare the supremum norms and the Hölder seminorms
-of the fields with those of their coordinate components. Each multi-index is represented by at most
-`m!` words, which costs the factor `k!` in the comparison.
+The comparison rests on two facts about an $`m`-multilinear map $`M` on $`\mathbb{R}^n`: each value
+$`M (e_{j_1}, \ldots, e_{j_m})` has norm at most $`\|M\|`
+({name}`ContinuousMultilinearMap.norm_apply_orthonormalBasis_le_opNorm`), and conversely $`\|M\|` is
+at most the sum of the norms of these $`n^m` values
+({name}`ContinuousMultilinearMap.norm_le_sum_single`). Applied pointwise and to differences
+({name}`eHolderNorm_apply_orthonormalBasis_le`, {name}`HolderOnWith.of_apply_orthonormalBasis`),
+they compare the supremum norms and the Hölder seminorms of the fields with those of their
+coordinate components. Each multi-index is represented by at most $`m!` words, which costs the
+factor $`k!` in the comparison.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.coordinateDerivL`: the coordinate field
-  `D_t^r ∂_{w 0} ⋯ ∂_{w (m - 1)} u`, as a continuous linear map into bounded continuous functions.
-* `TauCeti.ParabolicCkHolderSpace.coordinateDerivL_slabMk`: it is the iterated partial derivative
-  in space of the `r`-th time derivative of `u`.
-* `TauCeti.ParabolicCkHolderSpace.coordinateDerivL_comp_perm`: it does not change when the word is
-  reordered.
-* `TauCeti.ParabolicCkHolderSpace.coordinateNorm`: the norm of `C_{par,b}^{k+α}` written with the
-  fields `D_t^r D_x^β u`, `2 r + |β| ≤ k`.
-* `TauCeti.ParabolicCkHolderSpace.coordinateNorm_le_mul_norm`,
-  `TauCeti.ParabolicCkHolderSpace.norm_le_two_mul_factorial_mul_coordinateNorm`: the equivalence
-  `‖u‖ / (2 k!) ≤ coordinateNorm u ≤ max 1 n ^ k ‖u‖`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.coordinateDerivL`: the coordinate field
+  $`D_t^r \partial_{w(0)} \cdots \partial_{w(m - 1)} u`, as a continuous linear map into bounded
+  continuous functions.
+* {forward}`TauCeti.ParabolicCkHolderSpace.coordinateDerivL_slabMk`: it is the iterated partial
+  derivative in space of the $`r`-th time derivative of $`u`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.coordinateDerivL_comp_perm`: it does not change when the
+  word is reordered.
+* {forward}`TauCeti.ParabolicCkHolderSpace.coordinateNorm`: the norm of
+  $`C_{\mathrm{par},b}^{k+\alpha}` written with the fields $`D_t^r D_x^{\beta} u`,
+  $`2 r + |\beta| \le k`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.coordinateNorm_le_mul_norm`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.norm_le_two_mul_factorial_mul_coordinateNorm`: the
+  equivalence $`\|u\| / (2 k!) \le \operatorname{coordinateNorm}(u) \le \max(1, n)^k \|u\|`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -79,10 +86,11 @@ variable {k : ℕ} {α : ℝ≥0} {a b : ℝ} {hab : a < b}
 
 /-! ### The coordinate fields -/
 
-/-- The coordinate field `D_t^r ∂_{w 0} ⋯ ∂_{w (m - 1)} u` of `u ∈ C_{par,b}^{k+α}` on the slab
-`ℝⁿ × [a, b]`: the field `D_t^r D_x^m u` evaluated on the standard basis vectors
-`e_{w 0}, …, e_{w (m - 1)}`. It is zero unless `2 r + m ≤ k`; for `2 r + m ≤ k` it is the iterated
-partial derivative of `D_t^r u` in space (`ParabolicCkHolderSpace.coordinateDerivL_slabMk`). -/
+/-- The coordinate field $`D_t^r \partial_{w(0)} \cdots \partial_{w(m - 1)} u` of
+$`u \in C_{\mathrm{par},b}^{k+\alpha}` on the slab $`\mathbb{R}^n \times [a, b]`: the field
+$`D_t^r D_x^m u` evaluated on the standard basis vectors $`e_{w 0}, \ldots, e_{w (m - 1)}`. It is
+zero unless $`2 r + m \le k`; for $`2 r + m \le k` it is the iterated partial derivative of
+$`D_t^r u` in space ({forward}`ParabolicCkHolderSpace.coordinateDerivL_slabMk`). -/
 def coordinateDerivL (r : ℕ) (w : Fin m → Fin n) :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab →L[ℝ]
       (slab (E := EuclideanSpace ℝ (Fin n)) a b →ᵇ F) :=
@@ -96,14 +104,14 @@ theorem coordinateDerivL_apply (r : ℕ) (w : Fin m → Fin n)
     coordinateDerivL r w f p = mixedDerivL r m f p fun i => EuclideanSpace.single (w i) 1 :=
   (rfl)
 
-/-- The coordinate field along `w`, as a function on the slab. -/
+/-- The coordinate field along {lean}`w`, as a function on the slab. -/
 theorem coe_coordinateDerivL (r : ℕ) (w : Fin m → Fin n)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :
     ⇑(coordinateDerivL r w f) = fun p ↦ mixedDerivL r m f p fun i ↦ EuclideanSpace.single (w i) 1 :=
   funext (coordinateDerivL_apply r w f)
 
-/-- For `2 r + m ≤ k`, the `r`-th iterated time derivative of `u` within `[a, b]` is `C^m` in
-space. -/
+/-- For $`2 r + m \le k`, the {lean}`r`-th iterated time derivative of $`u` within $`[a, b]` is
+$`C^m` in space. -/
 private theorem contDiff_iteratedDerivWithin_timeExtension
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) {r : ℕ} (h : 2 * r + m ≤ k)
     (t : Icc a b) : ContDiff ℝ m fun y ↦
@@ -114,9 +122,10 @@ private theorem contDiff_iteratedDerivWithin_timeExtension
     (ParabolicC2HolderSpace.timeExtension hab.le f y) (Icc a b) t from
       funext fun y ↦ curry0_mixedDerivL_slabMk f (by omega) y t] at hf
 
-/-- **The coordinate fields are partial derivatives.** For `2 r + m ≤ k`, the coordinate field along
-the word `w` at `(x, t)` is the iterated partial derivative `∂_{w 0} ⋯ ∂_{w (m - 1)}` in `x` of the
-`r`-th iterated derivative of `u` in time within `[a, b]`. -/
+/-- *The coordinate fields are partial derivatives.* For $`2 r + m \le k`, the coordinate field
+along the word {lean}`w` at $`(x, t)` is the iterated partial derivative
+$`\partial_{w(0)} \cdots \partial_{w(m - 1)}` in {lean}`x` of the {lean}`r`-th iterated derivative
+of $`u` in time within $`[a, b]`. -/
 theorem coordinateDerivL_slabMk (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab)
     {r : ℕ} (h : 2 * r + m ≤ k) (w : Fin m → Fin n) (x : EuclideanSpace ℝ (Fin n))
     (t : Icc a b) :
@@ -125,8 +134,9 @@ theorem coordinateDerivL_slabMk (f : ParabolicCkHolderSpace k α (EuclideanSpace
   rw [coordinateDeriv_ofFn_eq_iteratedFDeriv w (contDiff_iteratedDerivWithin_timeExtension f h t),
     coordinateDerivL_apply, mixedDerivL_slabMk f h]
 
-/-- **The coordinate fields are symmetric.** Reordering the word `w` by a permutation `σ` does not
-change the coordinate field: it only depends on the number of occurrences of each index in `w`. -/
+/-- *The coordinate fields are symmetric.* Reordering the word {lean}`w` by a permutation {lean}`σ`
+does not change the coordinate field: it only depends on the number of occurrences of each index in
+{lean}`w`. -/
 theorem coordinateDerivL_comp_perm (r : ℕ) (w : Fin m → Fin n) (σ : Equiv.Perm (Fin m))
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :
     coordinateDerivL r (w ∘ σ) f = coordinateDerivL r w f := by
@@ -139,7 +149,7 @@ theorem coordinateDerivL_comp_perm (r : ℕ) (w : Fin m → Fin n) (σ : Equiv.P
         (fun i ↦ EuclideanSpace.single (w i) 1) σ
   · simp [mixedDerivL_of_lt (show k < 2 * r + m by omega)]
 
-/-- Each coordinate field is bounded by the field `D_t^r D_x^m u`. -/
+/-- Each coordinate field is bounded by the field $`D_t^r D_x^m u`. -/
 theorem norm_coordinateDerivL_le (r : ℕ) (w : Fin m → Fin n)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :
     ‖coordinateDerivL r w f‖ ≤ ‖mixedDerivL r m f‖ := by
@@ -150,7 +160,7 @@ theorem norm_coordinateDerivL_le (r : ℕ) (w : Fin m → Fin n)
   rw [coordinateDerivL_apply]
   exact h.trans ((mixedDerivL r m f).norm_coe_le_norm p)
 
-/-- The field `D_t^r D_x^m u` is bounded by the sum of its coordinate fields. -/
+/-- The field $`D_t^r D_x^m u` is bounded by the sum of its coordinate fields. -/
 theorem norm_mixedDerivL_le_sum_norm_coordinateDerivL (r m : ℕ)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :
     ‖mixedDerivL r m f‖ ≤ ∑ w : Fin m → Fin n, ‖coordinateDerivL r w f‖ := by
@@ -159,7 +169,7 @@ theorem norm_mixedDerivL_le_sum_norm_coordinateDerivL (r m : ℕ)
   rw [← coordinateDerivL_apply]
   exact (coordinateDerivL r w f).norm_coe_le_norm p
 
-/-- Each coordinate field has temporal `γ`-seminorm at most that of `D_t^r D_x^m u`. -/
+/-- Each coordinate field has temporal {lean}`γ`-seminorm at most that of $`D_t^r D_x^m u`. -/
 theorem timeEHolderNorm_coordinateDerivL_le (γ : ℝ≥0) (r : ℕ) (w : Fin m → Fin n)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :
     timeEHolderNorm γ (coordinateDerivL r w f : slab (E := EuclideanSpace ℝ (Fin n)) a b → F) ≤
@@ -172,7 +182,7 @@ theorem timeEHolderNorm_coordinateDerivL_le (γ : ℝ≥0) (r : ℕ) (w : Fin m 
   simpa only [coordinateDerivL_apply, EuclideanSpace.basisFun_apply] using
     eHolderNorm_apply_orthonormalBasis_le (fun _ ↦ EuclideanSpace.basisFun (Fin n) ℝ) w
 
-/-- Each coordinate field has parabolic `γ`-seminorm at most that of `D_t^r D_x^m u`. -/
+/-- Each coordinate field has parabolic {lean}`γ`-seminorm at most that of $`D_t^r D_x^m u`. -/
 theorem eHolderNorm_coordinateDerivL_le (γ : ℝ≥0) (r : ℕ) (w : Fin m → Fin n)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :
     eHolderNorm γ (coordinateDerivL r w f : slab (E := EuclideanSpace ℝ (Fin n)) a b → F) ≤
@@ -183,9 +193,9 @@ theorem eHolderNorm_coordinateDerivL_le (γ : ℝ≥0) (r : ℕ) (w : Fin m → 
 
 /-! ### The coordinate norm -/
 
-/-- The Hölder seminorms of the coordinate field along `w` which enter the coordinate norm at the
-pair `(r, m)`: its temporal `(1 + α) / 2`-seminorm if `2 r + m = k - 1`, and its parabolic
-`α`-seminorm if `2 r + m = k`. -/
+/-- The Hölder seminorms of the coordinate field along {lean}`w` which enter the coordinate norm at
+the pair $`(r, m)`: its temporal $`(1 + \alpha) / 2`-seminorm if $`2 r + m = k - 1`, and its
+parabolic {lean}`α`-seminorm if $`2 r + m = k`. -/
 private def coordinateHolderConst (r : ℕ) (w : Fin m → Fin n)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) : ℝ :=
   (if 2 * r + m + 1 = k then (timeEHolderNorm ((1 + α) / 2)
@@ -201,8 +211,9 @@ private theorem coordinateHolderConst_nonneg (r : ℕ) (w : Fin m → Fin n)
   unfold coordinateHolderConst
   positivity
 
-/-- The contribution of the coordinate field along `w` at the pair `(r, m)` to the coordinate norm:
-its supremum norm plus its Hölder seminorms `ParabolicCkHolderSpace.coordinateHolderConst`. -/
+/-- The contribution of the coordinate field along {lean}`w` at the pair $`(r, m)` to the coordinate
+norm: its supremum norm plus its Hölder seminorms
+{name}`ParabolicCkHolderSpace.coordinateHolderConst`. -/
 private def coordinateTerm (r : ℕ) (w : Fin m → Fin n)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) : ℝ :=
   ‖coordinateDerivL r w f‖ + coordinateHolderConst r w f
@@ -212,13 +223,14 @@ private theorem coordinateTerm_comp_perm (r : ℕ) (w : Fin m → Fin n) (σ : E
     coordinateTerm r (w ∘ σ) f = coordinateTerm r w f := by
   simp only [coordinateTerm, coordinateHolderConst, coordinateDerivL_comp_perm]
 
-/-- **The coordinate norm of `C_{par,b}^{k+α}`.** The sum, over the pairs `(r, m)` with
-`2 r + m ≤ k` and the multi-indices `β` with `|β| = m`, each represented by its monotone word `w`
-of coordinate indices, of the supremum norm of the field `D_t^r D_x^β u` (the coordinate field
-`D_t^r ∂_{w 0} ⋯ ∂_{w (m - 1)} u`), of its temporal `(1 + α) / 2`-Hölder seminorm when
-`2 r + m = k - 1`, and of its parabolic `α`-Hölder seminorm when `2 r + m = k`. It is equivalent to
-the norm of `C_{par,b}^{k+α}` (`ParabolicCkHolderSpace.coordinateNorm_le_mul_norm`,
-`ParabolicCkHolderSpace.norm_le_two_mul_factorial_mul_coordinateNorm`). -/
+/-- *The coordinate norm of $`C_{\mathrm{par},b}^{k+\alpha}`.* The sum, over the pairs $`(r, m)`
+with $`2 r + m \le k` and the multi-indices $`\beta` with $`|\beta| = m`, each represented by its
+monotone word $`w` of coordinate indices, of the supremum norm of the field $`D_t^r D_x^{\beta} u`
+(the coordinate field $`D_t^r \partial_{w(0)} \cdots \partial_{w(m - 1)} u`), of its temporal
+$`(1 + \alpha) / 2`-Hölder seminorm when $`2 r + m = k - 1`, and of its parabolic {lean}`α`-Hölder
+seminorm when $`2 r + m = k`. It is equivalent to the norm of $`C_{\mathrm{par},b}^{k+\alpha}`
+({forward}`ParabolicCkHolderSpace.coordinateNorm_le_mul_norm`,
+{forward}`ParabolicCkHolderSpace.norm_le_two_mul_factorial_mul_coordinateNorm`). -/
 def coordinateNorm (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) : ℝ :=
   ∑ p ∈ parabolicDerivPairs k, ∑ w : Fin p.2 → Fin n with Monotone w, coordinateTerm p.1 w f
 
@@ -235,7 +247,7 @@ theorem coordinateNorm_eq (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (
           else 0))) :=
   (rfl)
 
-/-- The contribution of one coordinate field is at most that of the pair `(r, m)` to the norm. -/
+/-- The contribution of one coordinate field is at most that of the pair $`(r, m)` to the norm. -/
 private theorem coordinateTerm_le (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab)
     (r : ℕ) (w : Fin m → Fin n) :
     coordinateTerm r w f ≤
@@ -264,7 +276,7 @@ private theorem coordinateTerm_le (f : ParabolicCkHolderSpace k α (EuclideanSpa
     · rw [ite_eq_right h₂, add_zero]
       linarith [norm_nonneg (timeSliceL r m f), norm_nonneg (mixedDerivHolderL r m f)]
 
-/-- The contribution of the pair `(r, m)` to the norm is at most twice the sum of the contributions
+/-- The contribution of the pair $`(r, m)` to the norm is at most twice the sum of the contributions
 of its coordinate fields. -/
 private theorem le_two_mul_sum_coordinateTerm
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) (r m : ℕ) :
@@ -309,7 +321,7 @@ private theorem le_two_mul_sum_coordinateTerm
   linarith [Finset.sum_nonneg fun (w : Fin m → Fin n) (_ : w ∈ Finset.univ) ↦
     coordinateHolderConst_nonneg r w f]
 
-/-- The sum of the contributions of all words is at most `m!` times the sum over the monotone
+/-- The sum of the contributions of all words is at most $`m!` times the sum over the monotone
 words: every word is a reordering of a monotone word, and it has the same contribution. -/
 private theorem sum_coordinateTerm_le_factorial_mul
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) (r m : ℕ) :
@@ -333,7 +345,7 @@ private theorem sum_coordinateTerm_le_factorial_mul
         simp only [coordinateTerm_comp_perm, Finset.sum_product, Finset.sum_const,
           Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
 
-/-- **The norm is controlled by the coordinate norm**, with constant `2 k!`. -/
+/-- *The norm is controlled by the coordinate norm*, with constant {lean}`2 * k !`. -/
 theorem norm_le_two_mul_factorial_mul_coordinateNorm
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :
     ‖f‖ ≤ 2 * k ! * coordinateNorm f := by
@@ -348,8 +360,8 @@ theorem norm_le_two_mul_factorial_mul_coordinateNorm
   have := sum_coordinateTerm_le_factorial_mul f p.1 p.2
   nlinarith
 
-/-- **The coordinate norm is controlled by the norm**, with constant `max 1 n ^ k`: at the pair
-`(r, m)` there are at most `nᵐ` multi-indices, each contributing at most the contribution of the
+/-- *The coordinate norm is controlled by the norm*, with constant {lean}`max 1 n ^ k`: at the pair
+$`(r, m)` there are at most $`n^m` multi-indices, each contributing at most the contribution of the
 pair to the norm. -/
 theorem coordinateNorm_le_mul_norm
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ (Fin n)) F hab) :

@@ -12,33 +12,44 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vorticity vector in three dimensions
 
-In `ℝ³` the vorticity tensor `Ω = ∇u - (∇u)†` of a velocity field `u` is the cross product with
-the *vorticity vector* `ω = curl u`: `Ω v = ω × v`. As in Cauchy's vorticity formula
-(`TauCeti.IsFlowOn.eq_fderiv_apply_of_vorticity_eq`), the vorticity vector is given by this
-identity rather than by a separate definition; it is `ω = ∑ⱼ eⱼ × ∂ⱼu` in the standard basis
-(`TauCeti.eq_sum_euclideanCrossProduct_of_vorticity_eq`).
+In $`\mathbb{R}^3` the vorticity tensor $`\Omega = \nabla u - (\nabla u)^\dagger` of a velocity
+field $`u` is the cross product with the _vorticity vector_ $`\omega = \operatorname{curl}(u)`:
+$`\Omega v = \omega \times v`. As in Cauchy's vorticity formula
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.CauchyFormula")}`TauCeti.IsFlowOn.eq_fderiv_apply_of_vorticity_eq`),
+the vorticity vector is given by this identity rather than by a separate definition; it is
+$`\omega = \sum_j e_j \times \partial_j u` in the standard basis
+({forward}`TauCeti.eq_sum_euclideanCrossProduct_of_vorticity_eq`).
 
 This file proves two integral identities for the curl.
 
-* The curl is symmetric for the `L²` pairing: `∫ ⟪U, curl V⟫ = ∫ ⟪curl U, V⟫` whenever the products
-  of `U`, `V` and their derivatives are integrable. Each of the three terms of
-  `⟪U, ∑ⱼ eⱼ × ∂ⱼV⟫` is integrated by parts in the direction `eⱼ`.
-* The curl is weakly divergence-free. This is the symmetry above against a test gradient `∇φ`,
-  whose curl vanishes because the Hessian of `φ` is symmetric (`TauCeti.vorticity_gradient`).
+* The curl is symmetric for the $`L^2` pairing:
+  $`\int \langle U, \operatorname{curl}(V) \rangle = \int \langle \operatorname{curl}(U), V \rangle`
+  whenever the products of $`U`, $`V` and their derivatives are integrable. Each of the three terms
+  of $`\langle U, \sum_j e_j \times \partial_j V \rangle` is integrated by parts in the direction
+  $`e_j`.
+* The curl is weakly divergence-free. This is the symmetry above against a test gradient
+  $`\nabla\varphi`, whose curl vanishes because the Hessian of $`\varphi` is symmetric
+  ({name}`TauCeti.vorticity_gradient`).
 
 ## Main results
 
-* `TauCeti.eq_sum_euclideanCrossProduct_of_vorticity_eq`: `curl u = ∑ⱼ eⱼ × ∂ⱼu`.
-* `TauCeti.integral_inner_eq_integral_inner_of_vorticity_eq`: `∫ ⟪U, curl V⟫ = ∫ ⟪curl U, V⟫`.
-* `TauCeti.isSolenoidalOn_of_vorticity_eq`: `div curl u = 0` weakly, for `u` of class `C¹`.
+* {forward}`TauCeti.eq_sum_euclideanCrossProduct_of_vorticity_eq`:
+  $`\operatorname{curl}(u) = \sum_j e_j \times \partial_j u`.
+* {forward}`TauCeti.integral_inner_eq_integral_inner_of_vorticity_eq`:
+  $`\int \langle U, \operatorname{curl}(V) \rangle = \int \langle \operatorname{curl}(U), V \rangle`.
+* {forward}`TauCeti.isSolenoidalOn_of_vorticity_eq`:
+  $`\operatorname{div}(\operatorname{curl}(u)) = 0` weakly, for $`u` of class $`C^1`.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 1 (the vorticity vector).
 -/
 
@@ -51,8 +62,9 @@ namespace TauCeti
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-/-- **The vorticity vector is the curl.** If the vorticity tensor of `u` at `x` is the cross
-product with `ω`, then `ω = ∑ⱼ eⱼ × ∂ⱼu(x)` in the standard basis `(eⱼ)` of `ℝ³`. -/
+/-- *The vorticity vector is the curl.* If the vorticity tensor of {lean}`u` at {lean}`x` is the
+cross product with {lean}`ω`, then $`\omega = \sum_j e_j \times \partial_j u(x)` in the standard
+basis $`(e_j)` of $`\mathbb{R}^3`. -/
 theorem eq_sum_euclideanCrossProduct_of_vorticity_eq {u : ℝ³ → ℝ³} {x ω : ℝ³}
     (hω : ∀ v, vorticity u x v = euclideanCrossProduct ω v) :
     ω = ∑ j, euclideanCrossProduct (EuclideanSpace.single j 1)
@@ -60,7 +72,7 @@ theorem eq_sum_euclideanCrossProduct_of_vorticity_eq {u : ℝ³ → ℝ³} {x ω
   refine euclideanCrossProduct_injective (LinearMap.ext fun v ↦ ?_)
   rw [← hω, vorticity_eq_fderiv_sub_adjoint, sub_adjoint_apply_eq_euclideanCrossProduct_sum]
 
-/-- The vorticity vector of a `C¹` field is continuous. -/
+/-- The vorticity vector of a $`C^1` field is continuous. -/
 theorem continuous_of_vorticity_eq {u ω : ℝ³ → ℝ³} (hu : ContDiff ℝ 1 u)
     (hω : ∀ x v, vorticity u x v = euclideanCrossProduct (ω x) v) : Continuous ω := by
   rw [show ω = _ from funext fun x ↦ eq_sum_euclideanCrossProduct_of_vorticity_eq (hω x)]
@@ -69,9 +81,12 @@ theorem continuous_of_vorticity_eq {u ω : ℝ³ → ℝ³} (hu : ContDiff ℝ 1
 
 variable {μ : Measure ℝ³} [μ.IsAddHaarMeasure]
 
-/-- **The curl is symmetric.** Let `U` and `V` be differentiable fields on `ℝ³` with vorticity
-vectors `ωU = curl U` and `ωV = curl V`. If `‖U‖ ‖V‖`, `‖U‖ ‖∇V‖` and `‖∇U‖ ‖V‖` are integrable,
-then `∫ ⟪U, curl V⟫ = ∫ ⟪curl U, V⟫`. -/
+/-- *The curl is symmetric.* Let {lean}`U` and {lean}`V` be differentiable fields on $`\mathbb{R}^3`
+with vorticity vectors $`\omega_U = \operatorname{curl}(U)` and
+$`\omega_V = \operatorname{curl}(V)`. If $`\|U\| \|V\|`, $`\|U\| \|\nabla V\|` and
+$`\|\nabla U\| \|V\|` are integrable, then
+$`\int \langle U, \operatorname{curl}(V) \rangle = \int \langle \operatorname{curl}(U), V \rangle`.
+-/
 theorem integral_inner_eq_integral_inner_of_vorticity_eq {U V ωU ωV : ℝ³ → ℝ³}
     (hU : Differentiable ℝ U) (hV : Differentiable ℝ V)
     (hωU : ∀ x v, vorticity U x v = euclideanCrossProduct (ωU x) v)
@@ -118,8 +133,9 @@ theorem integral_inner_eq_integral_inner_of_vorticity_eq {U V ωU ωV : ℝ³ �
   exact integral_bilinear_fderiv_right_eq_neg_left_of_integrable (h₂ j) (h₁ j) (h₀ j)
     (fun x _ ↦ hU x) (fun x _ ↦ hV x)
 
-/-- **The curl is divergence-free.** The vorticity vector `ω = curl u` of a `C¹` field `u` on `ℝ³`
-is solenoidal: `∫ ⟪ω, ∇φ⟫ = 0` for every test function `φ`. -/
+/-- *The curl is divergence-free.* The vorticity vector $`\omega = \operatorname{curl}(u)` of a
+$`C^1` field {lean}`u` on $`\mathbb{R}^3` is solenoidal:
+$`\int \langle \omega, \nabla\varphi \rangle = 0` for every test function $`\varphi`. -/
 theorem isSolenoidalOn_of_vorticity_eq {u ω : ℝ³ → ℝ³} (hu : ContDiff ℝ 1 u)
     (hω : ∀ x v, vorticity u x v = euclideanCrossProduct (ω x) v) : IsSolenoidalOn μ ⊤ ω := by
   refine isSolenoidalOn_iff.2

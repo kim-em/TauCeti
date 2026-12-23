@@ -24,67 +24,74 @@ import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.Ball.Rescale
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green's representation of `C²` functions on balls
+# Green's representation of $`C^2` functions on balls
 
-Let `B` be the unit ball of `ℝⁿ`, `n = 1` or `n ≥ 3`, with sphere `S`, Green kernel
-`G = TauCeti.ballGreenKernel n` and Poisson integral `P = TauCeti.ballPoissonIntegral`. A function
-`v` of class `C²` on a neighbourhood of the closed ball, with any boundary values, is the harmonic
-extension of its boundary values minus the Green potential of its Laplacian:
+Let $`B` be the unit ball of $`\mathbb{R}^n`, $`n = 1` or $`n \ge 3`, with sphere $`S`, Green kernel
+$`G` = {name}`TauCeti.ballGreenKernel` $`n` and Poisson integral
+{forward_lean}`P = TauCeti.ballPoissonIntegral`. A function $`v` of class $`C^2` on a neighbourhood
+of the closed ball, with any boundary values, is the harmonic extension of its boundary values minus
+the Green potential of its Laplacian:
 
-`v(x) = P[v|_S](x) - ∫_B G(x, y) Δv(y) dy` for `x ∈ B`
+$`v(x) = P[v|_S](x) - \int_B G(x, y) \Delta v(y) \, dy` for $`x \in B`
 
-(`TauCeti.eq_ballPoissonIntegral_sub_setIntegral_ballGreenKernel_mul_laplacian`). The same holds
-on the closed ball with any harmonic `h` continuous up to `S` and equal to `v` there in place of
-`P[v|_S]` (`TauCeti.eq_sub_setIntegral_ballGreenKernel_mul_laplacian`). For a subharmonic `v` the
-Laplacian is a nonnegative density, and the formula writes `v` as a harmonic function minus the
-Green potential of this density; it is the smooth case of the Riesz representation of subharmonic
-functions on balls.
+({forward}`TauCeti.eq_ballPoissonIntegral_sub_setIntegral_ballGreenKernel_mul_laplacian`). The same
+holds on the closed ball with any harmonic $`h` continuous up to $`S` and equal to $`v` there in
+place of $`P[v|_S]` ({forward}`TauCeti.eq_sub_setIntegral_ballGreenKernel_mul_laplacian`). For a
+subharmonic $`v` the Laplacian is a nonnegative density, and the formula writes $`v` as a harmonic
+function minus the Green potential of this density; it is the smooth case of the Riesz
+representation of subharmonic functions on balls.
 
-The formulas hold on every ball `B(c, R)` of `ℝⁿ`, with the Poisson integral
-`P_{c,R} = TauCeti.rescaledBallPoissonIntegral c R` and the Green kernel
-`G_{c,R} = TauCeti.rescaledBallGreenKernel n c R` of that ball:
+The formulas hold on every ball $`B(c, R)` of $`\mathbb{R}^n`, with the Poisson integral
+$`P_{c,R}` = {forward_lean}`TauCeti.rescaledBallPoissonIntegral c R` and the Green kernel
+$`G_{c,R}` = {forward_lean}`TauCeti.rescaledBallGreenKernel n c R` of that ball:
 
-`v(x) = P_{c,R}[v](x) - ∫_{B(c,R)} G_{c,R}(x, y) Δv(y) dy` for `x ∈ B(c, R)`
+$`v(x) = P_{c,R}[v](x) - \int_{B(c,R)} G_{c,R}(x, y) \Delta v(y) \, dy` for $`x \in B(c, R)`
 
-(`TauCeti.eq_rescaledBallPoissonIntegral_sub_setIntegral_rescaledBallGreenKernel_mul_laplacian`, and
-`TauCeti.eq_sub_setIntegral_rescaledBallGreenKernel_mul_laplacian` with a harmonic `h` on the closed
-ball). They follow from the unit ball by the substitution `y = c + R • ζ`: the Green kernel scales
-as `G_{c,R}(x, y) = R ^ (2 - n) G(R⁻¹ • (x - c), R⁻¹ • (y - c))`
-(`TauCeti.rescaledBallGreenKernel_eq_rpow_mul_ballGreenKernel`), the Laplacian of
-`ζ ↦ v (c + R • ζ)` is `R ^ 2` times that of `v`, and the Jacobian is `R ^ n`
-(`MeasureTheory.Measure.setIntegral_ball_comp_add_smul`). In the plane the
-counterparts, on discs of any centre and radius with the logarithmic kernel, are
-`TauCeti.eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian` and
-`TauCeti.eq_planarPoissonIntegral_sub_setIntegral_planarGreenKernelDisk_mul_laplacian`.
+({forward}`TauCeti.eq_rescaledBallPoissonIntegral_sub_setIntegral_rescaledBallGreenKernel_mul_laplacian`,
+and {forward}`TauCeti.eq_sub_setIntegral_rescaledBallGreenKernel_mul_laplacian` with a harmonic $`h`
+on the closed ball). They follow from the unit ball by the substitution $`y = c + R \cdot \zeta`:
+the Green kernel scales as
+$`G_{c,R}(x, y) = R^{2 - n} G(R^{-1} \cdot (x - c), R^{-1} \cdot (y - c))`
+({name}`TauCeti.rescaledBallGreenKernel_eq_rpow_mul_ballGreenKernel`), the Laplacian of
+$`\zeta \mapsto v (c + R \cdot \zeta)` is $`R^2` times that of $`v`, and the Jacobian is $`R^n`
+({name}`MeasureTheory.Measure.setIntegral_ball_comp_add_smul`). In the plane the counterparts, on
+discs of any centre and radius with the logarithmic kernel, are
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Representation.Jensen")}`TauCeti.eq_sub_setIntegral_planarGreenKernelDisk_mul_laplacian`
+and
+{name (scope := "TauCeti.Analysis.PDE.GreenFunction.Representation.Jensen")}`TauCeti.eq_planarPoissonIntegral_sub_setIntegral_planarGreenKernelDisk_mul_laplacian`.
 
 ## The argument
 
-For a bounded measurable `g` on `B`, the Green potential `q(x) = ∫_B G(x, y) g(y) dy`
+For a bounded measurable $`g` on $`B`, the Green potential $`q(x) = \int_B G(x, y) g(y) dy`
 
-* is continuous on the closed ball (`TauCeti.continuousOn_setIntegral_ballGreenKernel_mul`),
-  since `|G(x, y)| ≤ |Φ(x - y)| + C` (`TauCeti.exists_abs_ballGreenKernel_le`) with the locally
-  integrable Newtonian kernel `Φ`, `G` vanishes when one variable is on the sphere, and `G(·, y)`
-  is continuous off its pole
-  (`MeasureTheory.LocallyIntegrable.continuousOn_setIntegral_mul_of_abs_le`);
+* is continuous on the closed ball
+  ({forward}`TauCeti.continuousOn_setIntegral_ballGreenKernel_mul`), since
+  $`|G(x, y)| \le |\Phi(x - y)| + C` ({name}`TauCeti.exists_abs_ballGreenKernel_le`) with the
+  locally integrable Newtonian kernel $`\Phi`, $`G` vanishes when one variable is on the sphere, and
+  $`G(\cdot, y)` is continuous off its pole
+  ({name}`MeasureTheory.LocallyIntegrable.continuousOn_setIntegral_mul_of_abs_le`);
 * vanishes on the sphere, where the kernel vanishes;
-* has distributional Laplacian `-g` in `B`
-  (`TauCeti.integral_laplacian_mul_setIntegral_ballGreenKernel_mul`), since
-  `∫ Δφ(y) G(x, y) dy = -φ(x)` for every test function `φ` on `B`
-  (`TauCeti.integral_laplacian_mul_ballGreenKernel`), and Fubini's theorem for the symmetric
-  kernel `G` (`MeasureTheory.Integrable.setIntegral_mul_integral_mul_comm`) moves the Laplacian onto
-  the kernel.
+* has distributional Laplacian $`-g` in $`B`
+  ({forward}`TauCeti.integral_laplacian_mul_setIntegral_ballGreenKernel_mul`), since
+  $`\int \Delta\varphi(y) G(x, y) \, dy = -\varphi(x)` for every test function $`\varphi` on $`B`
+  ({name}`TauCeti.integral_laplacian_mul_ballGreenKernel`), and Fubini's theorem for the symmetric
+  kernel $`G` ({name}`MeasureTheory.Integrable.setIntegral_mul_integral_mul_comm`) moves the
+  Laplacian onto the kernel.
 
-For `g = Δv`, the sum `v + q` is continuous on the closed ball and weakly harmonic in `B`, hence
-harmonic by Weyl's lemma (`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`). It equals `v` on the
-sphere, so it is the harmonic extension of `v|_S` by the maximum principle
-(`TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier`).
+For $`g = \Delta v`, the sum $`v + q` is continuous on the closed ball and weakly harmonic in $`B`,
+hence harmonic by Weyl's lemma ({name}`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`). It equals $`v`
+on the sphere, so it is the harmonic extension of $`v|_S` by the maximum principle
+({name}`TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.4, Theorem 12.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, 2012, Chapter I, §4.B,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.4, Theorem 12.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, 2012, Chapter I, §4.B,
   Proposition 4.22, for the Green representation of subharmonic functions on balls.
 -/
 
@@ -115,8 +122,9 @@ private theorem exists_abs_ballGreenKernel_le_of_mem_closedBall (n : ℕ) :
   · rw [ballGreenKernel_eq_zero_of_norm_eq_one_right y hx', abs_zero]
     positivity
 
-/-- **Continuity of the Green potential of a bounded density.** For `g` bounded and measurable on
-the unit ball, the Green potential `x ↦ ∫_B G(x, y) g(y) dy` is continuous on the closed ball. -/
+/-- *Continuity of the Green potential of a bounded density.* For {lean}`g` bounded and measurable
+on the unit ball, the Green potential $`x \mapsto \int_B G(x, y) g(y) dy` is continuous on the
+closed ball. -/
 theorem continuousOn_setIntegral_ballGreenKernel_mul
     (hgm : AEStronglyMeasurable g (volume.restrict (ball 0 1)))
     (hgB : ∀ y ∈ ball 0 1, ‖g y‖ ≤ B) :
@@ -144,10 +152,10 @@ section Laplacian
 
 variable {g : EuclideanSpace ℝ (Fin n) → ℝ}
 
-/-- **The distributional Laplacian of the Green potential.** For `n = 1` or `n ≥ 3` and `g`
-integrable on the unit ball, the Green potential `q(x) = ∫_B G(x, y) g(y) dy` satisfies
-`∫ Δφ q = -∫ φ g` for every test function `φ` on the ball: `-Δq = g` in the sense of
-distributions on the ball. -/
+/-- *The distributional Laplacian of the Green potential.* For $`n = 1` or $`n \ge 3` and {lean}`g`
+integrable on the unit ball, the Green potential $`q(x) = \int_B G(x, y) g(y) dy` satisfies
+$`\int \Delta\varphi \, q = -\int \varphi \, g` for every test function {lean}`φ` on the ball:
+$`-\Delta q = g` in the sense of distributions on the ball. -/
 theorem integral_laplacian_mul_setIntegral_ballGreenKernel_mul (hn : n ≠ 2) (hn0 : n ≠ 0)
     (hg : IntegrableOn g (ball 0 1))
     (φ : 𝓓((⟨ball 0 1, isOpen_ball⟩ : Opens (EuclideanSpace ℝ (Fin n))), ℝ)) :
@@ -188,14 +196,14 @@ section Representation
 
 variable {v : EuclideanSpace ℝ (Fin n) → ℝ}
 
-/-- **Green's representation formula on the unit ball.** Let `n = 1` or `n ≥ 3`, let `v` be `C²`
-on a neighbourhood of the closed unit ball of `ℝⁿ`, and let `h` be harmonic in the open ball,
-continuous on the closed ball and equal to `v` on the sphere. Then at every point `x` of the
-closed ball
+/-- *Green's representation formula on the unit ball.* Let $`n = 1` or $`n \ge 3`, let {lean}`v` be
+$`C^2` on a neighbourhood of the closed unit ball of $`\mathbb{R}^n`, and let {lean}`h` be harmonic
+in the open ball, continuous on the closed ball and equal to {lean}`v` on the sphere. Then at every
+point {lean}`x` of the closed ball
 
-`v(x) = h(x) - ∫_B G(x, y) Δv(y) dy`,
+$`v(x) = h(x) - \int_B G(x, y) \Delta v(y) \, dy`,
 
-where `G = TauCeti.ballGreenKernel n` is the Green kernel of the ball. -/
+where $`G` = {name}`TauCeti.ballGreenKernel` $`n` is the Green kernel of the ball. -/
 theorem eq_sub_setIntegral_ballGreenKernel_mul_laplacian (hn : n ≠ 2) (hn0 : n ≠ 0)
     (hv : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) 1, ContDiffAt ℝ 2 v x)
     {h : EuclideanSpace ℝ (Fin n) → ℝ} (hh : HarmonicOnNhd h (ball 0 1))
@@ -243,15 +251,15 @@ theorem eq_sub_setIntegral_ballGreenKernel_mul_laplacian (hn : n ≠ 2) (hn0 : n
       simp only [Pi.add_apply, hq, add_zero, hhv hy]
   exact eq_sub_of_add_eq (huh hx)
 
-/-- **Green's representation formula on the unit ball through the Poisson integral.** Let `n = 1`
-or `n ≥ 3` and let `v` be `C²` on a neighbourhood of the closed unit ball `B` of `ℝⁿ`. Then at
-every point `x` of the open ball
+/-- *Green's representation formula on the unit ball through the Poisson integral.* Let $`n = 1` or
+$`n \ge 3` and let {lean}`v` be $`C^2` on a neighbourhood of the closed unit ball $`B` of
+$`\mathbb{R}^n`. Then at every point {lean}`x` of the open ball
 
-`v(x) = P[v|_S](x) - ∫_B G(x, y) Δv(y) dy`,
+$`v(x) = P[v|_S](x) - \int_B G(x, y) \Delta v(y) \, dy`,
 
-where `P` is the Poisson integral of the unit sphere `S` and `G = TauCeti.ballGreenKernel n` the
-Green kernel of the ball: `v` is the harmonic extension of its boundary values minus the Green
-potential of its Laplacian. -/
+where $`P` is the Poisson integral of the unit sphere $`S` and $`G` =
+{name}`TauCeti.ballGreenKernel` $`n` the Green kernel of the ball: {lean}`v` is the harmonic
+extension of its boundary values minus the Green potential of its Laplacian. -/
 theorem eq_ballPoissonIntegral_sub_setIntegral_ballGreenKernel_mul_laplacian (hn : n ≠ 2)
     (hn0 : n ≠ 0) (hv : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) 1, ContDiffAt ℝ 2 v x)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ ball 0 1) :
@@ -267,9 +275,9 @@ theorem eq_ballPoissonIntegral_sub_setIntegral_ballGreenKernel_mul_laplacian (hn
 
 /-! ### Balls of any centre and radius -/
 
-/-- The Green potential of the Laplacian on `B(c, R)` is that on the unit ball after the rescaling
-`y = c + R • ζ`: the factor `R ^ (2 - n)` of the Green kernel, the Jacobian `R ^ n` and the factor
-`R ^ 2` of the Laplacian of `ζ ↦ v (c + R • ζ)` cancel. -/
+/-- The Green potential of the Laplacian on $`B(c, R)` is that on the unit ball after the rescaling
+$`y = c + R \cdot \zeta`: the factor $`R^{2 - n}` of the Green kernel, the Jacobian $`R^n` and the
+factor $`R^2` of the Laplacian of $`\zeta \mapsto v (c + R \cdot \zeta)` cancel. -/
 private theorem setIntegral_ballGreenKernel_mul_laplacian_comp_add_smul
     {c : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R) (x : EuclideanSpace ℝ (Fin n)) :
     ∫ ζ in ball 0 1, ballGreenKernel n (R⁻¹ • (x - c)) ζ * Δ (fun ζ ↦ v (c + R • ζ)) ζ =
@@ -281,14 +289,15 @@ private theorem setIntegral_ballGreenKernel_mul_laplacian_comp_add_smul
   simp only [hΔ, setIntegral_rescaledBallGreenKernel_mul_eq hR.le, smul_eq_mul,
     mul_left_comm _ (R ^ 2), integral_const_mul]
 
-/-- **Green's representation formula on a ball `B(c, R)`.** Let `n = 1` or `n ≥ 3`, let `v` be
-`C²` on a neighbourhood of the closed ball `closedBall c R` of `ℝⁿ`, and let `h` be harmonic in the
-open ball, continuous on the closed ball and equal to `v` on the sphere. Then at every point `x` of
-the closed ball
+/-- *Green's representation formula on a ball $`B(c, R)`.* Let $`n = 1` or $`n \ge 3`, let {lean}`v`
+be $`C^2` on a neighbourhood of the closed ball {lean}`closedBall c R` of $`\mathbb{R}^n`, and let
+{lean}`h` be harmonic in the open ball, continuous on the closed ball and equal to {lean}`v` on the
+sphere. Then at every point {lean}`x` of the closed ball
 
-`v(x) = h(x) - ∫_{B(c,R)} G_{c,R}(x, y) Δv(y) dy`,
+$`v(x) = h(x) - \int_{B(c,R)} G_{c,R}(x, y) \Delta v(y) \, dy`,
 
-where `G_{c,R} = TauCeti.rescaledBallGreenKernel n c R` is the Green kernel of the ball. -/
+where $`G_{c,R}` = {forward_lean}`TauCeti.rescaledBallGreenKernel n c R` is the Green kernel of the
+ball. -/
 theorem eq_sub_setIntegral_rescaledBallGreenKernel_mul_laplacian (hn : n ≠ 2) (hn0 : n ≠ 0)
     {c : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hv : ∀ x ∈ closedBall c R, ContDiffAt ℝ 2 v x)
     {h : EuclideanSpace ℝ (Fin n) → ℝ} (hh : HarmonicOnNhd h (ball c R))
@@ -313,15 +322,16 @@ theorem eq_sub_setIntegral_rescaledBallGreenKernel_mul_laplacian (hn : n ≠ 2) 
   rwa [setIntegral_ballGreenKernel_mul_laplacian_comp_add_smul hR, smul_inv_smul₀ hR.ne',
     add_sub_cancel] at hunit
 
-/-- **Green's representation formula on a ball `B(c, R)` through the Poisson integral.** Let
-`n = 1` or `n ≥ 3` and let `v` be `C²` on a neighbourhood of the closed ball `closedBall c R` of
-`ℝⁿ`. Then at every point `x` of the open ball
+/-- *Green's representation formula on a ball $`B(c, R)` through the Poisson integral.* Let $`n = 1`
+or $`n \ge 3` and let {lean}`v` be $`C^2` on a neighbourhood of the closed ball
+{lean}`closedBall c R` of $`\mathbb{R}^n`. Then at every point {lean}`x` of the open ball
 
-`v(x) = P_{c,R}[v](x) - ∫_{B(c,R)} G_{c,R}(x, y) Δv(y) dy`,
+$`v(x) = P_{c,R}[v](x) - \int_{B(c,R)} G_{c,R}(x, y) \Delta v(y) \, dy`,
 
-where `P_{c,R} = TauCeti.rescaledBallPoissonIntegral c R` is the Poisson integral of the ball and
-`G_{c,R} = TauCeti.rescaledBallGreenKernel n c R` its Green kernel: `v` is the harmonic extension
-of its values on `sphere c R` minus the Green potential of its Laplacian. -/
+where $`P_{c,R}` = {forward_lean}`TauCeti.rescaledBallPoissonIntegral c R` is the Poisson integral
+of the ball and $`G_{c,R}` = {forward_lean}`TauCeti.rescaledBallGreenKernel n c R` its Green kernel:
+{lean}`v` is the harmonic extension of its values on {lean}`sphere c R` minus the Green potential of
+its Laplacian. -/
 theorem eq_rescaledBallPoissonIntegral_sub_setIntegral_rescaledBallGreenKernel_mul_laplacian
     (hn : n ≠ 2) (hn0 : n ≠ 0) {c : EuclideanSpace ℝ (Fin n)} {R : ℝ}
     (hv : ∀ x ∈ closedBall c R, ContDiffAt ℝ 2 v x) {x : EuclideanSpace ℝ (Fin n)}

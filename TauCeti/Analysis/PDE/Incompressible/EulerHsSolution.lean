@@ -27,89 +27,101 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Connected
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Hˢ` solutions of the Euler equations: energy, pressure and uniqueness
+# $`H^s` solutions of the Euler equations: energy, pressure and uniqueness
 
-Let `E` be a finite-dimensional real inner product space of dimension `d` and let
-`s > d / 2 + 1`. An **`Hˢ` solution of the Euler equations** on a time interval `[a, b]` is a
-velocity field `u` with a pressure `p` such that `u ∈ C([a, b]; Hˢ) ∩ C¹([a, b]; H^{s-1})`, every
-`u t` is divergence-free, and
+Let $`E` be a finite-dimensional real inner product space of dimension $`d` and let
+$`s > d / 2 + 1`. An *$`H^s` solution of the Euler equations* on a time interval $`[a, b]` is a
+velocity field $`u` with a pressure $`p` such that
+$`u \in C([a, b]; H^s) \cap C^1([a, b]; H^{s-1})`, every $`u(t)` is divergence-free, and
 
-`∂ₜu + (u·∇)u + ∇p = 0`.
+$`\partial_t u + (u\cdot\nabla)u + \nabla p = 0`.
 
-The `Hˢ` norm of a real field is that of its complexification, with values in
-`WithLp 2 (Complexification E)`, as in `TauCeti.Analysis.PDE.Incompressible.LogGradientEstimate`.
-Since `s - 1 > d / 2`, every element of `Hˢ` and of `H^{s-1}` has a continuous representative
-(`BesselPotentialSpace.toZeroAtInfty`), and the definition asks that the velocity and the
+The $`H^s` norm of a real field is that of its complexification, with values in
+{forward_lean (ns := TauCeti.IsEulerHsSolution)}`WithLp 2 (Complexification E)`, as in
+{module}`TauCeti.Analysis.PDE.Incompressible.LogGradientEstimate`. Since $`s - 1 > d / 2`, every
+element of $`H^s` and of $`H^{s-1}` has a continuous representative
+({name}`BesselPotentialSpace.toZeroAtInfty`), and the definition asks that the velocity and the
 momentum equation be given by these representatives at every point.
 
 This is the setting of the local well-posedness theory of Kato and of the conservation laws of
-smooth inviscid flows. Each `u t` is `C¹` in space (`TauCeti.IsEulerHsSolution.contDiff`), and
-the momentum equation holds pointwise (`TauCeti.IsEulerHsSolution.hasDerivWithinAt`), in the
-form taken as a hypothesis by Cauchy's vorticity formula and Kelvin's circulation theorem.
+smooth inviscid flows. Each $`u(t)` is $`C^1` in space
+({forward}`TauCeti.IsEulerHsSolution.contDiff`), and the momentum equation holds pointwise
+({forward}`TauCeti.IsEulerHsSolution.hasDerivWithinAt`), in the form taken as a hypothesis by
+Cauchy's vorticity formula and Kelvin's circulation theorem.
 
-The `L²` norm of the velocity is conserved (`TauCeti.IsEulerHsSolution.eLpNorm_eq`):
-`d/dt ‖u‖₂² = -2 ∫ ⟪(u·∇)u + ∇p, u⟫`. The convective term vanishes because `u` is bounded and
-divergence-free. The pressure term vanishes because `∇p` is a square integrable gradient, hence
-orthogonal to the solenoidal fields
-(`TauCeti.IsSolenoidalOn.integral_inner_eq_zero_of_hasWeakFDerivOn`). No decay of `p` is
-assumed: the momentum equation itself puts `∇p` in `L²`.
+The $`L^2` norm of the velocity is conserved ({forward}`TauCeti.IsEulerHsSolution.eLpNorm_eq`):
+$`\frac{d}{dt}\|u\|_2^2 = -2 \int \langle (u\cdot\nabla)u + \nabla p, u\rangle`. The convective term
+vanishes because $`u` is bounded and divergence-free. The pressure term vanishes because $`\nabla p`
+is a square integrable gradient, hence orthogonal to the solenoidal fields
+({name}`TauCeti.IsSolenoidalOn.integral_inner_eq_zero_of_hasWeakFDerivOn`). No decay of $`p` is
+assumed: the momentum equation itself puts $`\nabla p` in $`L^2`.
 
-The same computation for the difference `w = u - v` of two `Hˢ` solutions gives
-`d/dt ‖w‖₂² = -2 ∫ ⟪w, (w·∇)v⟫ ≤ 2 ‖∇v‖_∞ ‖w‖₂²`, since
-`(u·∇)u - (v·∇)v = (u·∇)w + (w·∇)v` and the transport term `⟪w, (u·∇)w⟫` integrates to zero.
-Grönwall's inequality then gives the `L²` stability estimate
-`‖u(t) - v(t)‖₂ ≤ ‖u(a) - v(a)‖₂ exp (∫ₐᵗ ‖∇v‖_∞)`
-(`TauCeti.IsEulerHsSolution.eLpNorm_sub_le`), so an `Hˢ` solution is determined by its initial
-velocity (`TauCeti.IsEulerHsSolution.eqOn`), and on a nondegenerate interval `a < b` so is its
-pressure gradient (`TauCeti.IsEulerHsSolution.eqOn_gradient`). Here `‖∇v(t)‖_∞` is finite and
-continuous in `t` by the embedding of `Hˢ` into `C¹`.
+The same computation for the difference $`w = u - v` of two $`H^s` solutions gives
+$`\frac{d}{dt}\|w\|_2^2 = -2 \int \langle w, (w\cdot\nabla)v\rangle \le 2 \|\nabla v\|_\infty \|w\|_2^2`,
+since $`(u\cdot\nabla)u - (v\cdot\nabla)v = (u\cdot\nabla)w + (w\cdot\nabla)v` and the transport
+term $`\langle w, (u\cdot\nabla)w\rangle` integrates to zero. Grönwall's inequality then gives the
+$`L^2` stability estimate
+$`\|u(t) - v(t)\|_2 \le \|u(a) - v(a)\|_2 \exp\left(\int_a^t \|\nabla v\|_\infty\right)`
+({forward}`TauCeti.IsEulerHsSolution.eLpNorm_sub_le`), so an $`H^s` solution is determined by its
+initial velocity ({forward}`TauCeti.IsEulerHsSolution.eqOn`), and on a nondegenerate interval
+$`a < b` so is its pressure gradient ({forward}`TauCeti.IsEulerHsSolution.eqOn_gradient`). Here
+$`\|\nabla v(t)\|_{\infty}` is finite and continuous in $`t` by the embedding of $`H^s` into $`C^1`.
 
 The pressure is determined by the velocity up to a constant at each time, and may be chosen as
-`p = Π(u ⊗ u)`, where `Π = ∑ⱼₖ RⱼRₖ` is the pressure operator
-(`TauCeti.IsEulerHsSolution.exists_ae_eq_pressureOperator_add`,
-`TauCeti.IsEulerHsSolution.exists_isEulerHsSolution_ae_eq_pressureOperator`). The time derivative
-`∂ₜu` is divergence-free, as a limit in `L²` of difference quotients of divergence-free fields, so
-the Leray projection removes `∇p` from the momentum equation and leaves `∂ₜu`:
-`∇p = ℙ div (u ⊗ u) - div (u ⊗ u) = ∇Π(u ⊗ u)` (`TauCeti.hasWeakFDerivOn_pressureOperator`), and a
-function with vanishing weak gradient is constant. Taking the divergence of the momentum equation
-gives the pressure Poisson equation `-Δp = tr ((∇u)²)` in distributions
-(`TauCeti.IsEulerHsSolution.integral_laplacian_mul_eq_neg_integral_mul_trace`). These statements
-need an interval `a < b`: at a single time the derivative within `{a}` is arbitrary.
+$`p = \Pi(u \otimes u)`, where $`\Pi = \sum_{j,k} R_j R_k` is the pressure operator
+({forward}`TauCeti.IsEulerHsSolution.exists_ae_eq_pressureOperator_add`,
+{forward}`TauCeti.IsEulerHsSolution.exists_isEulerHsSolution_ae_eq_pressureOperator`). The time
+derivative $`\partial_t u` is divergence-free, as a limit in $`L^2` of difference quotients of
+divergence-free fields, so the Leray projection removes $`\nabla p` from the momentum equation and
+leaves $`\partial_t u`:
+$`\nabla p = \mathbb{P} \operatorname{div}(u \otimes u) - \operatorname{div}(u \otimes u) = \nabla \Pi(u \otimes u)`
+({name}`TauCeti.hasWeakFDerivOn_pressureOperator`), and a function with vanishing weak gradient is
+constant. Taking the divergence of the momentum equation gives the pressure Poisson equation
+$`-\Delta p = \operatorname{tr}((\nabla u)^2)` in distributions
+({forward}`TauCeti.IsEulerHsSolution.integral_laplacian_mul_eq_neg_integral_mul_trace`). These
+statements need an interval $`a < b`: at a single time the derivative within $`\{a\}` is arbitrary.
 
 ## Main declarations
 
-* `TauCeti.IsEulerHsSolution`: `Hˢ` solutions of the Euler equations.
-* `TauCeti.IsEulerHsSolution.mono`: restriction to a smaller time interval.
-* `TauCeti.IsEulerHsSolution.contDiff`: `u t` is `Cᵏ` in space for `k < s - d / 2`.
-* `TauCeti.IsEulerHsSolution.differentiable_velocity`: `u t` is differentiable in space.
-* `TauCeti.IsEulerHsSolution.hasDerivWithinAt`: the momentum equation holds pointwise.
-* `TauCeti.IsEulerHsSolution.continuousOn_velocity`: `u · x` is continuous in time.
-* `TauCeti.IsEulerHsSolution.memLp_two`: `u t` is square integrable.
-* `TauCeti.IsEulerHsSolution.eLpNorm_eq`: **conservation of energy**, `‖u t‖₂ = ‖u a‖₂`.
-* `TauCeti.IsEulerHsSolution.isSolenoidalOn_neg_fderiv_apply_add_gradient`: the time derivative
-  `-((u·∇)u + ∇p)` is divergence-free.
-* `TauCeti.IsEulerHsSolution.memLp_two_rankOne`: `u t ⊗ u t` is square integrable.
-* `TauCeti.IsEulerHsSolution.exists_ae_eq_pressureOperator_add`: `p t = Π(u t ⊗ u t) + c`.
-* `TauCeti.IsEulerHsSolution.exists_isEulerHsSolution_ae_eq_pressureOperator`: the pressure may be
-  chosen as `Π(u ⊗ u)`.
-* `TauCeti.IsEulerHsSolution.integral_laplacian_mul_eq_neg_integral_mul_trace`: the pressure
-  Poisson equation `-Δp = tr ((∇u)²)`.
-* `TauCeti.IsEulerHsSolution.memLp_top_fderiv`: `∇u(t)` is bounded.
-* `TauCeti.IsEulerHsSolution.continuousOn_lpNorm_fderiv`: `‖∇u(t)‖_∞` is continuous in `t`.
-* `TauCeti.IsEulerHsSolution.eLpNorm_sub_le`: **`L²` stability**,
-  `‖u t - v t‖₂ ≤ ‖u a - v a‖₂ exp (∫ₐᵗ ‖∇v‖_∞)`.
-* `TauCeti.IsEulerHsSolution.eqOn`, `TauCeti.IsEulerHsSolution.eqOn_gradient`: **uniqueness** of
-  the velocity, and for `a < b` of the pressure gradient, given the velocity at time `a`.
+* {forward}`TauCeti.IsEulerHsSolution`: $`H^s` solutions of the Euler equations.
+* {forward}`TauCeti.IsEulerHsSolution.mono`: restriction to a smaller time interval.
+* {forward}`TauCeti.IsEulerHsSolution.contDiff`: $`u(t)` is $`C^k` in space for $`k < s - d / 2`.
+* {forward}`TauCeti.IsEulerHsSolution.differentiable_velocity`: $`u(t)` is differentiable in space.
+* {forward}`TauCeti.IsEulerHsSolution.hasDerivWithinAt`: the momentum equation holds pointwise.
+* {forward}`TauCeti.IsEulerHsSolution.continuousOn_velocity`: $`u \cdot x` is continuous in time.
+* {forward}`TauCeti.IsEulerHsSolution.memLp_two`: $`u(t)` is square integrable.
+* {forward}`TauCeti.IsEulerHsSolution.eLpNorm_eq`: *conservation of energy*,
+  $`\|u(t)\|_2 = \|u(a)\|_2`.
+* {forward}`TauCeti.IsEulerHsSolution.isSolenoidalOn_neg_fderiv_apply_add_gradient`: the time
+  derivative $`-((u\cdot\nabla)u + \nabla p)` is divergence-free.
+* {forward}`TauCeti.IsEulerHsSolution.memLp_two_rankOne`: $`u t \otimes u t` is square integrable.
+* {forward}`TauCeti.IsEulerHsSolution.exists_ae_eq_pressureOperator_add`:
+  $`p t = \Pi(u t \otimes u t) + c`.
+* {forward}`TauCeti.IsEulerHsSolution.exists_isEulerHsSolution_ae_eq_pressureOperator`: the pressure
+  may be chosen as $`\Pi(u \otimes u)`.
+* {forward}`TauCeti.IsEulerHsSolution.integral_laplacian_mul_eq_neg_integral_mul_trace`: the
+  pressure Poisson equation $`-\Delta p = \operatorname{tr}((\nabla u)^2)`.
+* {forward}`TauCeti.IsEulerHsSolution.memLp_top_fderiv`: $`\nabla u(t)` is bounded.
+* {forward}`TauCeti.IsEulerHsSolution.continuousOn_lpNorm_fderiv`: $`\|\nabla u(t)\|_{\infty}` is
+  continuous in $`t`.
+* {forward}`TauCeti.IsEulerHsSolution.eLpNorm_sub_le`: *$`L^2` stability*,
+  $`\|u(t) - v(t)\|_2 \le \|u(a) - v(a)\|_2 \exp\left(\int_a^t \|\nabla v\|_\infty\right)`.
+* {forward}`TauCeti.IsEulerHsSolution.eqOn`, {forward}`TauCeti.IsEulerHsSolution.eqOn_gradient`:
+  *uniqueness* of the velocity, and for $`a < b` of the pressure gradient, given the velocity at
+  time $`a`.
 
 ## References
 
-* T. Kato, *Nonstationary flows of viscous and ideal fluids in `ℝ³`*, J. Funct. Anal. 9 (1972),
-  296–305.
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* T. Kato, _Nonstationary flows of viscous and ideal fluids in $`\mathbb{R}^3`_, J. Funct. Anal. 9
+  (1972), 296–305.
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 1 (the pressure Poisson equation) and Chapter 3 (energy methods, conservation
-  of energy, and the `L²` estimate for the difference of two solutions).
+  of energy, and the $`L^2` estimate for the difference of two solutions).
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and Navier–Stokes
   Equations: An Introduction*, American Mathematical Society, 2022, Chapter 2.
 -/
@@ -133,18 +145,19 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {s : ℝ}
 
-/-- An **`Hˢ` solution of the Euler equations** on the time interval `[a, b]`, for
-`s > d / 2 + 1` where `d` is the dimension of `E`: a velocity field `u` and a differentiable
-pressure `p` with `u ∈ C([a, b]; Hˢ) ∩ C¹([a, b]; H^{s-1})`, `div u = 0` and
-`∂ₜu + (u·∇)u + ∇p = 0`. The `Hˢ` norm of a real field is that of its complexification.
+/-- An *$`H^s` solution of the Euler equations* on the time interval $`[a, b]`, for $`s > d / 2 + 1`
+where $`d` is the dimension of {lean}`E`: a velocity field {lean}`u` and a differentiable pressure
+{lean}`p` with $`u \in C([a, b]; H^s) \cap C^1([a, b]; H^{s-1})`, $`\operatorname{div}(u) = 0` and
+$`\partial_t u + (u\cdot\nabla)u + \nabla p = 0`. The $`H^s` norm of a real field is that of its
+complexification.
 
-Concretely, there are a path `w` in `Hˢ`, continuous on `[a, b]`, and a path `w'` in `H^{s-1}`,
-continuous on `[a, b]`, such that `w'` is the derivative of `w` in `H^{s-1}`, the continuous
-representative of `w t` is the complexification of `u t`, and the continuous representative of
-`w' t` is the complexification of `-((u t · ∇) u t + ∇ p t)`. -/
+Concretely, there are a path $`w` in $`H^s`, continuous on $`[a, b]`, and a path $`w'` in
+$`H^{s-1}`, continuous on $`[a, b]`, such that $`w'` is the derivative of $`w` in $`H^{s-1}`, the
+continuous representative of $`w(t)` is the complexification of $`u(t)`, and the continuous
+representative of $`w'(t)` is the complexification of $`-((u t \cdot \nabla) u t + \nabla p t)`. -/
 structure IsEulerHsSolution (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) (a b : ℝ) (u : ℝ → E → E)
     (p : ℝ → E → ℝ) : Prop where
-  /-- The velocity is a `C¹` path in `H^{s-1}` and a continuous path in `Hˢ`, and the momentum
+  /-- The velocity is a $`C^1` path in $`H^{s-1}` and a continuous path in $`H^s`, and the momentum
   equation holds between the continuous representatives. -/
   exists_hasDerivWithinAt : ∃ (w : ℝ → H^{s}(E, WithLp 2 (Complexification E)))
       (w' : ℝ → H^{s - 1}(E, WithLp 2 (Complexification E))),
@@ -165,8 +178,8 @@ structure IsEulerHsSolution (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) (a b : ℝ)
 
 /-! ### The velocity and the pressure gradient at one time -/
 
-/-- A field `U` represented by `w ∈ Hˢ`, `s > d / 2 + 1`, whose derivative is trace free is `C¹`
-and divergence-free. -/
+/-- A field {lean}`U` represented by $`w \in H^s`, $`s > d / 2 + 1`, whose derivative is trace free
+is $`C^1` and divergence-free. -/
 private theorem contDiff_and_isSolenoidalOn (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))} {U : E → E}
     (hw : ∀ x, BesselPotentialSpace.toZeroAtInfty (by linarith) w x =
@@ -177,8 +190,9 @@ private theorem contDiff_and_isSolenoidalOn (hs : (finrank ℝ E : ℝ) / 2 + 1 
     contDiff_of_toZeroAtInfty_eq_complexificationOfReal (by linarith) (by push_cast; linarith) hw
   exact ⟨hU1, hU1.contDiffOn.isSolenoidalOn_iff.2 fun x _ ↦ hdiv x⟩
 
-/-- **The gradient at one time.** If a divergence-free `C¹` field `U` is represented by
-`w ∈ Hˢ`, `s > d / 2 + 1`, then `∇U` is square integrable, by the Beale–Kato–Majda estimate. -/
+/-- *The gradient at one time.* If a divergence-free $`C^1` field {lean}`U` is represented by
+$`w \in H^s`, $`s > d / 2 + 1`, then $`\nabla U` is square integrable, by the Beale–Kato–Majda
+estimate. -/
 private theorem memLp_two_fderiv (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))} {U : E → E}
     (hw : ∀ x, BesselPotentialSpace.toZeroAtInfty (by linarith) w x =
@@ -203,9 +217,9 @@ private theorem memLp_two_fderiv (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
   exact (hC hdistr (hsol.congr_ae (ae_restrict_of_ae hUℓ.symm))
     (hD.congr_ae (ae_restrict_of_ae hUℓ.symm))).1
 
-/-- **The transport term at one time.** If divergence-free `C¹` fields `U` and `W` are
-represented by `w, w₀ ∈ Hˢ`, `s > d / 2 + 1`, then `(U·∇)W` is square integrable and orthogonal to
-`W` in `L²`. -/
+/-- *The transport term at one time.* If divergence-free $`C^1` fields {lean}`U` and {lean}`W` are
+represented by $`w, w_0 \in H^s`, $`s > d / 2 + 1`, then $`(U\cdot\nabla)W` is square integrable and
+orthogonal to {lean}`W` in $`L^2`. -/
 private theorem memLp_and_integral_inner_fderiv_apply_eq_zero
     (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) {w w₀ : H^{s}(E, WithLp 2 (Complexification E))}
     {U W : E → E}
@@ -230,9 +244,9 @@ private theorem memLp_and_integral_inner_fderiv_apply_eq_zero
     hsol.integral_inner_apply_self_eq_zero_of_memLp_top hW1.contDiffOn.hasWeakFDerivOn_fderiv
       (memLp_top_of_bound hU1.continuous.aestronglyMeasurable M (.of_forall hUM)) hW2 hD2
 
-/-- **The pressure gradient at one time.** If `U` is the real field represented by `w ∈ Hˢ`, it is
-divergence-free, and `w' ∈ H^{s-1}` represents `-((U·∇)U + ∇q)` for a differentiable `q`, then
-`q` is `C¹` and its gradient is square integrable. -/
+/-- *The pressure gradient at one time.* If {lean}`U` is the real field represented by $`w \in H^s`,
+it is divergence-free, and $`w' \in H^{s-1}` represents $`-((U\cdot\nabla)U + \nabla q)` for a
+differentiable {lean}`q`, then {lean}`q` is $`C^1` and its gradient is square integrable. -/
 private theorem contDiff_and_memLp_gradient (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))}
     {w' : H^{s - 1}(E, WithLp 2 (Complexification E))} {U : E → E} {q : E → ℝ}
@@ -262,9 +276,9 @@ private theorem contDiff_and_memLp_gradient (hs : (finrank ℝ E : ℝ) / 2 + 1 
 
 /-! ### The energy identity at one time -/
 
-/-- **The energy identity at one time.** If `u` is the real field represented by `w ∈ Hˢ`, it is
-divergence-free, and `w' ∈ H^{s-1}` represents `-((u·∇)u + ∇q)`, then `w` and `w'` are orthogonal
-in `L²`. -/
+/-- *The energy identity at one time.* If $`u` is the real field represented by $`w \in H^s`, it is
+divergence-free, and $`w' \in H^{s-1}` represents $`-((u\cdot\nabla)u + \nabla q)`, then {lean}`w`
+and {lean}`w'` are orthogonal in $`L^2`. -/
 private theorem inner_inclusionLp_eq_zero (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))}
     {w' : H^{s - 1}(E, WithLp 2 (Complexification E))} {U : E → E} {q : E → ℝ}
@@ -301,10 +315,11 @@ private theorem inner_inclusionLp_eq_zero (hs : (finrank ℝ E : ℝ) / 2 + 1 < 
     (coeFn_inclusionLp_ae_eq_complexificationOfReal hs₀ hw) hw']
   exact_mod_cast hint
 
-/-- **The energy identity for a difference at one time.** Let `w₁, w₂ ∈ Hˢ`, `s > d / 2 + 1`,
-represent divergence-free real fields `U₁, U₂`, and let `w₁', w₂' ∈ H^{s-1}` represent
-`-((Uᵢ·∇)Uᵢ + ∇qᵢ)` for differentiable `qᵢ`. Then, with `W = U₁ - U₂`, the `L²` inner product of
-`w₁ - w₂` and `w₁' - w₂'` is `-∫ ⟪W, (W·∇)U₂⟫`. -/
+/-- *The energy identity for a difference at one time.* Let $`w_1, w_2 \in H^s`, $`s > d / 2 + 1`,
+represent divergence-free real fields $`U_1, U_2`, and let $`w_1', w_2' \in H^{s-1}` represent
+$`-((U_i\cdot\nabla)U_i + \nabla q_i)` for differentiable $`q_i`. Then, with $`W = U_1 - U_2`, the
+$`L^2` inner product of $`w_1 - w_2` and $`w_1' - w_2'` is
+$`-\int \langle W, (W\cdot\nabla)U_2\rangle`. -/
 theorem inner_inclusionLp_sub_eq_neg_integral_inner (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w₁ w₂ : H^{s}(E, WithLp 2 (Complexification E))}
     {w₁' w₂' : H^{s - 1}(E, WithLp 2 (Complexification E))} {U₁ U₂ : E → E} {q₁ q₂ : E → ℝ}
@@ -380,10 +395,12 @@ theorem inner_inclusionLp_sub_eq_neg_integral_inner (hs : (finrank ℝ E : ℝ) 
 
 /-! ### The pressure at one time -/
 
-/-- **The pressure of the convective term at one time.** If a divergence-free field `U` is
-represented by `w ∈ Hˢ`, `s > d / 2 + 1`, then `Π(U ⊗ U)` has the weak gradient
-`ℙ((U·∇)U) - (U·∇)U`. This is `ℙ div F = div F + ∇(ΠF)` for `F = U ⊗ U`, whose divergence in its
-second index is `(U·∇)U + U div U = (U·∇)U`. -/
+/-- *The pressure of the convective term at one time.* If a divergence-free field {lean}`U` is
+represented by $`w \in H^s`, $`s > d / 2 + 1`, then $`\Pi(U \otimes U)` has the weak gradient
+$`\mathbb{P}((U\cdot\nabla)U) - (U\cdot\nabla)U`. This is
+$`\mathbb{P} \operatorname{div} F = \operatorname{div} F + \nabla(\Pi F)` for $`F = U \otimes U`,
+whose divergence in its second index is
+$`(U\cdot\nabla)U + U \operatorname{div} U = (U\cdot\nabla)U`. -/
 private theorem hasWeakFDerivOn_pressureOperator_rankOne (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))} {U : E → E}
     (hw : ∀ x, BesselPotentialSpace.toZeroAtInfty (by linarith) w x =
@@ -425,9 +442,9 @@ private theorem hasWeakFDerivOn_pressureOperator_rankOne (hs : (finrank ℝ E : 
   filter_upwards [hA2.coeFn_toLp, ae_all_iff.2 fun k ↦ (hFk k).coeFn_toLp] with x h₁ h₂
   simp only [h₁, h₂, (hU x).sum_fderiv_rankOne_self_apply b, hdiv x, zero_smul, add_zero]
 
-/-- **The pressure gradient at one time, from the Leray projection.** In the setting of
-`inner_inclusionLp_eq_zero`, if moreover `-((U·∇)U + ∇q)` is divergence-free, then
-`ℙ((U·∇)U) - (U·∇)U = ∇q`. -/
+/-- *The pressure gradient at one time, from the Leray projection.* In the setting of
+{name}`inner_inclusionLp_eq_zero`, if moreover $`-((U\cdot\nabla)U + \nabla q)` is divergence-free,
+then $`\mathbb{P}((U\cdot\nabla)U) - (U\cdot\nabla)U = \nabla q`. -/
 private theorem lerayProjection_sub_ae_eq_gradient (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))}
     {w' : H^{s - 1}(E, WithLp 2 (Complexification E))} {U : E → E} {q : E → ℝ}
@@ -460,8 +477,9 @@ private theorem lerayProjection_sub_ae_eq_gradient (hs : (finrank ℝ E : ℝ) /
   rw [lerayProjectionLp_two, hsplit, map_sub, map_neg, hW, hG, sub_zero, sub_sub_cancel]
   exact hG2.coeFn_toLp
 
-/-- **The pressure at one time.** In the setting of `inner_inclusionLp_eq_zero`, if moreover
-`-((U·∇)U + ∇q)` is divergence-free, then `q` is `Π(U ⊗ U)` up to an additive constant. -/
+/-- *The pressure at one time.* In the setting of {name}`inner_inclusionLp_eq_zero`, if moreover
+$`-((U\cdot\nabla)U + \nabla q)` is divergence-free, then {lean}`q` is $`\Pi(U \otimes U)` up to an
+additive constant. -/
 private theorem exists_ae_eq_pressureOperator_add_of_isSolenoidalOn
     (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))}
@@ -489,8 +507,9 @@ private theorem exists_ae_eq_pressureOperator_add_of_isSolenoidalOn
   rw [Opens.coe_top, Measure.restrict_univ] at hc
   exact ⟨c, hc.mono fun x hx ↦ by rw [Pi.sub_apply] at hx; linarith⟩
 
-/-- **The pressure Poisson equation at one time.** In the setting of `inner_inclusionLp_eq_zero`,
-if moreover `-((U·∇)U + ∇q)` is divergence-free, then `-Δq = tr ((∇U)²)` in distributions. -/
+/-- *The pressure Poisson equation at one time.* In the setting of
+{name}`inner_inclusionLp_eq_zero`, if moreover $`-((U\cdot\nabla)U + \nabla q)` is divergence-free,
+then $`-\Delta q = \operatorname{tr}((\nabla U)^2)` in distributions. -/
 private theorem integral_laplacian_mul_eq_of_isSolenoidalOn (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {w : H^{s}(E, WithLp 2 (Complexification E))}
     {w' : H^{s - 1}(E, WithLp 2 (Complexification E))} {U : E → E} {q : E → ℝ}
@@ -531,7 +550,7 @@ namespace IsEulerHsSolution
 
 variable {hs : (finrank ℝ E : ℝ) / 2 + 1 < s} {a b : ℝ} {u : ℝ → E → E} {p : ℝ → E → ℝ}
 
-/-- An `Hˢ` solution on `[a, b]` restricts to an `Hˢ` solution on every subinterval. -/
+/-- An $`H^s` solution on $`[a, b]` restricts to an $`H^s` solution on every subinterval. -/
 theorem mono (h : IsEulerHsSolution hs a b u p) {a' b' : ℝ} (ha : a ≤ a') (hb : b' ≤ b) :
     IsEulerHsSolution hs a' b' u p := by
   have hsub : Icc a' b' ⊆ Icc a b := Icc_subset_Icc ha hb
@@ -540,20 +559,20 @@ theorem mono (h : IsEulerHsSolution hs a b u p) {a' b' : ℝ} (ha : a ≤ a') (h
       fun t ht ↦ hu t (hsub ht), fun t ht ↦ heq t (hsub ht)⟩,
     fun t ht ↦ h.trace_fderiv_eq_zero t (hsub ht), fun t ht ↦ h.differentiable t (hsub ht)⟩
 
-/-- **`Hˢ` solutions are smooth in space**: at every time, the velocity is `Cᵏ` for
-`k < s - d / 2`, in particular `C¹`. -/
+/-- *$`H^s` solutions are smooth in space*: at every time, the velocity is $`C^k` for
+$`k < s - d / 2`, in particular $`C^1`. -/
 theorem contDiff (h : IsEulerHsSolution hs a b u p) {k : ℕ} (hk : finrank ℝ E + 2 * k < 2 * s)
     {t : ℝ} (ht : t ∈ Icc a b) : ContDiff ℝ k (u t) := by
   obtain ⟨w, -, -, -, -, hu, -⟩ := h.exists_hasDerivWithinAt
   exact contDiff_of_toZeroAtInfty_eq_complexificationOfReal _ hk (hu t ht)
 
-/-- The velocity of an `Hˢ` solution is differentiable in space at every time. -/
+/-- The velocity of an $`H^s` solution is differentiable in space at every time. -/
 theorem differentiable_velocity (h : IsEulerHsSolution hs a b u p) :
     ∀ t ∈ Icc a b, Differentiable ℝ (u t) := fun _ ht ↦
   (h.contDiff (k := 1) (by push_cast; linarith) ht).differentiable one_ne_zero
 
-/-- **The momentum equation holds pointwise**: `∂ₜu + (u·∇)u + ∇p = 0` at every point of
-`[a, b] × E`, with the time derivative taken within `[a, b]`. -/
+/-- *The momentum equation holds pointwise*: $`\partial_t u + (u\cdot\nabla)u + \nabla p = 0` at
+every point of $`[a, b] \times E`, with the time derivative taken within $`[a, b]`. -/
 theorem hasDerivWithinAt (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t ∈ Icc a b) (x : E) :
     HasDerivWithinAt (u · x) (-(fderiv ℝ (u t) x (u t x) + ∇ (p t) x)) (Icc a b) t := by
   obtain ⟨w, w', -, -, hd, hu, heq⟩ := h.exists_hasDerivWithinAt
@@ -571,20 +590,20 @@ theorem hasDerivWithinAt (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t �
   exact (L.hasFDerivAt.comp_hasDerivWithinAt t (hd t ht)).congr_of_mem
     (fun τ hτ ↦ (hL τ hτ).symm) ht
 
-/-- The velocity of an `Hˢ` solution is continuous in time at every point. -/
+/-- The velocity of an $`H^s` solution is continuous in time at every point. -/
 theorem continuousOn_velocity (h : IsEulerHsSolution hs a b u p) (x : E) :
     ContinuousOn (u · x) (Icc a b) :=
   HasDerivWithinAt.continuousOn fun _ ht ↦ h.hasDerivWithinAt ht x
 
-/-- The velocity of an `Hˢ` solution is square integrable at every time. -/
+/-- The velocity of an $`H^s` solution is square integrable at every time. -/
 theorem memLp_two (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t ∈ Icc a b) :
     MemLp (u t) 2 volume := by
   obtain ⟨w, -, -, -, -, hu, -⟩ := h.exists_hasDerivWithinAt
   exact memLp_two_of_toZeroAtInfty_eq_complexificationOfReal (by linarith)
     (hu t ht)
 
-/-- **Conservation of energy.** The `L²` norm of the velocity of an `Hˢ` solution of the Euler
-equations is constant in time: `‖u t‖₂ = ‖u a‖₂` for `t ∈ [a, b]`. -/
+/-- *Conservation of energy.* The $`L^2` norm of the velocity of an $`H^s` solution of the Euler
+equations is constant in time: $`\|u(t)\|_2 = \|u(a)\|_2` for $`t \in [a, b]`. -/
 theorem eLpNorm_eq (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t ∈ Icc a b) :
     eLpNorm (u t) 2 volume = eLpNorm (u a) 2 volume := by
   obtain ⟨w, w', -, -, hd, hu, heq⟩ := h.exists_hasDerivWithinAt
@@ -618,8 +637,9 @@ theorem eLpNorm_eq (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t ∈ Icc 
 
 /-! ### The pressure -/
 
-/-- **The time derivative is divergence-free.** If `a < b`, then at every time `t ∈ [a, b]` the
-field `∂ₜu = -((u·∇)u + ∇p)` is solenoidal (`TauCeti.IsEulerHsSolution.hasDerivWithinAt`). -/
+/-- *The time derivative is divergence-free.* If $`a < b`, then at every time $`t \in [a, b]` the
+field $`\partial_t u = -((u\cdot\nabla)u + \nabla p)` is solenoidal
+({name}`TauCeti.IsEulerHsSolution.hasDerivWithinAt`). -/
 theorem isSolenoidalOn_neg_fderiv_apply_add_gradient (h : IsEulerHsSolution hs a b u p)
     (hab : a < b) {t : ℝ} (ht : t ∈ Icc a b) :
     IsSolenoidalOn volume ⊤ fun x ↦ -(fderiv ℝ (u t) x (u t x) + ∇ (p t) x) := by
@@ -652,7 +672,8 @@ theorem isSolenoidalOn_neg_fderiv_apply_add_gradient (h : IsEulerHsSolution hs a
   rw [inner_inclusionLp_eq_integral_inner hs₁ hΦ.coeFn_toLp (heq t ht)] at hderiv
   simpa only [real_inner_comm _ (∇ (φ : E → ℝ) _)] using Complex.ofReal_eq_zero.1 hderiv
 
-/-- The tensor `u ⊗ u` of the velocity of an `Hˢ` solution is square integrable at every time. -/
+/-- The tensor $`u \otimes u` of the velocity of an $`H^s` solution is square integrable at every
+time. -/
 theorem memLp_two_rankOne (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t ∈ Icc a b) :
     MemLp (fun x ↦ rankOne ℝ (u t x) (u t x)) 2 volume := by
   obtain ⟨w, -, -, -, -, hu, -⟩ := h.exists_hasDerivWithinAt
@@ -665,11 +686,11 @@ theorem memLp_two_rankOne (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t �
   gcongr
   exact norm_le_of_toZeroAtInfty_eq_complexificationOfReal hs₀ (hu t ht) x
 
-/-- **The pressure of an `Hˢ` solution is `Π(u ⊗ u)`, up to a constant.** If `a < b`, then at
-every time `t ∈ [a, b]` the pressure `p t` agrees almost everywhere with `Π(u ⊗ u) + c` for a
-constant `c`, where `Π = ∑ⱼₖ RⱼRₖ` is the pressure operator on any `L^q`, `1 < q < ∞`, that
-contains `u ⊗ u`. The hypothesis `a < b` is needed: on a single instant the time derivative is
-not determined by `u`. -/
+/-- *The pressure of an $`H^s` solution is $`\Pi(u \otimes u)`, up to a constant.* If $`a < b`, then
+at every time $`t \in [a, b]` the pressure {lean}`p t` agrees almost everywhere with
+$`\Pi(u \otimes u) + c` for a constant $`c`, where $`\Pi = \sum_{j,k} R_j R_k` is the pressure
+operator on any $`L^q`, $`1 < q < \infty`, that contains $`u \otimes u`. The hypothesis $`a < b` is
+needed: on a single instant the time derivative is not determined by {lean}`u`. -/
 theorem exists_ae_eq_pressureOperator_add (h : IsEulerHsSolution hs a b u p) (hab : a < b)
     {t : ℝ} (ht : t ∈ Icc a b) {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq₁ : 1 < q) (hq : q ≠ ∞)
     {F : Lp (E →L[ℝ] E) q volume} (hF : F =ᵐ[volume] fun x ↦ rankOne ℝ (u t x) (u t x)) :
@@ -684,10 +705,11 @@ theorem exists_ae_eq_pressureOperator_add (h : IsEulerHsSolution hs a b u p) (ha
     (h2.coeFn_toLp.trans hF.symm)] with x h₁ h₂
   rw [h₁, h₂]
 
-/-- **The pressure of an `Hˢ` solution may be chosen as `Π(u ⊗ u)`.** If `a < b`, subtracting a
-constant from the pressure at each time gives a pressure `p'` for which `(u, p')` is again an
-`Hˢ` solution and `p' t = Π(u t ⊗ u t)` almost everywhere at every time `t ∈ [a, b]`, with the
-pressure operator `Π` on any `L^q`, `1 < q < ∞`, that contains `u ⊗ u`. -/
+/-- *The pressure of an $`H^s` solution may be chosen as $`\Pi(u \otimes u)`.* If $`a < b`,
+subtracting a constant from the pressure at each time gives a pressure $`p'` for which $`(u, p')` is
+again an $`H^s` solution and $`p' t = \Pi(u t \otimes u t)` almost everywhere at every time
+$`t \in [a, b]`, with the pressure operator $`\Pi` on any $`L^q`, $`1 < q < \infty`, that contains
+$`u \otimes u`. -/
 theorem exists_isEulerHsSolution_ae_eq_pressureOperator (h : IsEulerHsSolution hs a b u p)
     (hab : a < b) :
     ∃ p' : ℝ → E → ℝ, IsEulerHsSolution hs a b u p' ∧
@@ -708,10 +730,11 @@ theorem exists_isEulerHsSolution_ae_eq_pressureOperator (h : IsEulerHsSolution h
     ((MemLp.coeFn_toLp _).trans hF.symm)] with x h₁ h₂
   rw [← h₂, h₁, add_sub_cancel_right]
 
-/-- **The pressure Poisson equation for `Hˢ` solutions.** If `a < b`, then at every time
-`t ∈ [a, b]` the pressure solves `-Δp = tr ((∇u)²)` in distributions:
-`∫ Δφ p = -∫ φ tr ((∇u)²)` for every test function `φ`. The velocity is only `C¹` in space, so this
-is the weak form of `TauCeti.neg_laplacian_eq_trace_fderiv_mul_fderiv`. -/
+/-- *The pressure Poisson equation for $`H^s` solutions.* If $`a < b`, then at every time
+$`t \in [a, b]` the pressure solves $`-\Delta p = \operatorname{tr}((\nabla u)^2)` in distributions:
+$`\int \Delta\varphi \, p = -\int \varphi \operatorname{tr}((\nabla u)^2)` for every test function
+{lean}`φ`. The velocity is only $`C^1` in space, so this is the weak form of
+{name}`TauCeti.neg_laplacian_eq_trace_fderiv_mul_fderiv`. -/
 theorem integral_laplacian_mul_eq_neg_integral_mul_trace (h : IsEulerHsSolution hs a b u p)
     (hab : a < b) {t : ℝ} (ht : t ∈ Icc a b) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x * p t x =
@@ -724,22 +747,22 @@ theorem integral_laplacian_mul_eq_neg_integral_mul_trace (h : IsEulerHsSolution 
 
 /-! ### Stability and uniqueness -/
 
-/-- The gradient of the velocity of an `Hˢ` solution is bounded at every time. -/
+/-- The gradient of the velocity of an $`H^s` solution is bounded at every time. -/
 theorem memLp_top_fderiv (h : IsEulerHsSolution hs a b u p) {t : ℝ} (ht : t ∈ Icc a b) :
     MemLp (fderiv ℝ (u t)) ∞ volume := by
   obtain ⟨w, -, -, -, -, hu, -⟩ := h.exists_hasDerivWithinAt
   exact memLp_top_fderiv_of_toZeroAtInfty_eq_complexificationOfReal (by linarith) (hu t ht)
 
-/-- **The sup norm of the gradient is continuous in time.** For an `Hˢ` solution of the Euler
-equations, `t ↦ ‖∇u(t)‖_∞` is continuous on `[a, b]`. -/
+/-- *The sup norm of the gradient is continuous in time.* For an $`H^s` solution of the Euler
+equations, $`t \mapsto \|\nabla u(t)\|_{\infty}` is continuous on $`[a, b]`. -/
 theorem continuousOn_lpNorm_fderiv (h : IsEulerHsSolution hs a b u p) :
     ContinuousOn (fun t ↦ lpNorm (fderiv ℝ (u t)) ∞ volume) (Icc a b) := by
   obtain ⟨w, -, hw, -, -, hu, -⟩ := h.exists_hasDerivWithinAt
   exact continuousOn_lpNorm_fderiv_of_toZeroAtInfty_eq_complexificationOfReal (by linarith) hw hu
 
-/-- **`L²` stability of `Hˢ` solutions.** If `u` and `v` are `Hˢ` solutions of the Euler
-equations on `[a, b]`, with pressures `p` and `q`, then for every `t ∈ [a, b]`
-`‖u(t) - v(t)‖₂ ≤ ‖u(a) - v(a)‖₂ exp (∫ₐᵗ ‖∇v‖_∞)`. -/
+/-- *$`L^2` stability of $`H^s` solutions.* If {lean}`u` and {lean}`v` are $`H^s` solutions of the
+Euler equations on $`[a, b]`, with pressures {lean}`p` and {lean}`q`, then for every $`t \in [a, b]`
+$`\|u(t) - v(t)\|_2 \le \|u(a) - v(a)\|_2 \exp\left(\int_a^t \|\nabla v\|_\infty\right)`. -/
 theorem eLpNorm_sub_le {v : ℝ → E → E} {q : ℝ → E → ℝ} (hu : IsEulerHsSolution hs a b u p)
     (hv : IsEulerHsSolution hs a b v q) {t : ℝ} (ht : t ∈ Icc a b) :
     eLpNorm (u t - v t) 2 volume ≤ eLpNorm (u a - v a) 2 volume *
@@ -796,8 +819,8 @@ theorem eLpNorm_sub_le {v : ℝ → E → E} {q : ℝ → E → ℝ} (hu : IsEul
   simpa only [mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat, intervalIntegral.integral_const_mul]
     using hgron
 
-/-- **Uniqueness of `Hˢ` solutions.** Two `Hˢ` solutions of the Euler equations on `[a, b]` with
-the same velocity at time `a` have the same velocity at every time of `[a, b]`. -/
+/-- *Uniqueness of $`H^s` solutions.* Two $`H^s` solutions of the Euler equations on $`[a, b]` with
+the same velocity at time {lean}`a` have the same velocity at every time of $`[a, b]`. -/
 theorem eqOn {v : ℝ → E → E} {q : ℝ → E → ℝ} (hu : IsEulerHsSolution hs a b u p)
     (hv : IsEulerHsSolution hs a b v q) (h : u a = v a) : EqOn u v (Icc a b) := by
   intro t ht
@@ -809,9 +832,9 @@ theorem eqOn {v : ℝ → E → E} {q : ℝ → E → ℝ} (hu : IsEulerHsSoluti
   rw [eLpNorm_eq_zero_iff two_ne_zero] at h0
   exact ((hc hu).ae_eq_iff_eq volume (hc hv)).1 ((sub_ae_eq_zero _ _).1 h0)
 
-/-- **Uniqueness of the pressure gradient.** Two `Hˢ` solutions of the Euler equations on
-`[a, b]`, `a < b`, with the same velocity at time `a` have the same pressure gradient at every
-time of `[a, b]`. -/
+/-- *Uniqueness of the pressure gradient.* Two $`H^s` solutions of the Euler equations on $`[a, b]`,
+$`a < b`, with the same velocity at time {lean}`a` have the same pressure gradient at every time of
+$`[a, b]`. -/
 theorem eqOn_gradient {v : ℝ → E → E} {q : ℝ → E → ℝ} (hu : IsEulerHsSolution hs a b u p)
     (hv : IsEulerHsSolution hs a b v q) (hab : a < b) (h : u a = v a) :
     EqOn (fun t ↦ ∇ (p t)) (fun t ↦ ∇ (q t)) (Icc a b) := by

@@ -13,61 +13,68 @@ import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.FieldHolder
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products in the parabolic Hölder spaces of every order
 
-Let `B : F →L[ℝ] G →L[ℝ] H` be a continuous bilinear map and `α ≤ 1`. This file proves that `B`
-acts pointwise on the bounded parabolic Hölder spaces `C_{par,b}^{k+α}` of every order `k` on a
-slab `E × [a, b]`: for `u ∈ C_{par,b}^{k+α}(F)` and `v ∈ C_{par,b}^{k+α}(G)` the map
-`(x, t) ↦ B (u (x, t)) (v (x, t))` lies in `C_{par,b}^{k+α}(H)`, and
+Let $`B`, a continuous $`\mathbb{R}`-linear map from $`F` to the continuous $`\mathbb{R}`-linear
+maps from $`G` to $`H`, be a continuous bilinear map and $`\alpha \le 1`. This file proves that $`B`
+acts pointwise on the bounded parabolic Hölder spaces $`C_{par,b}^{k+\alpha}` of every order $`k` on
+a slab $`E \times [a, b]`: for $`u \in C_{par,b}^{k+\alpha}(F)` and $`v \in C_{par,b}^{k+\alpha}(G)`
+the map $`(x, t) \mapsto B (u (x, t)) (v (x, t))` lies in $`C_{par,b}^{k+\alpha}(H)`, and
 
-`‖B u v‖ ≤ 21 (k + 1)² 2ᵏ ‖B‖ ‖u‖ ‖v‖`
+$`\|B u v\| \le 21 (k + 1)^2 2^k \|B\| \|u\| \|v\|`
 
-(`ContinuousLinearMap.norm_compParabolicCkHolder₂_le`). With `B` the multiplication of `ℝ`, the
-scalar multiplication `ℝ × F → F` or the application of operator-valued coefficients, this is the
-product and bounded multiplication estimate of these spaces: it bounds the terms `aⁱʲ ∂ᵢ∂ⱼu`,
-`bⁱ ∂ᵢu` and `c u` of a parabolic operator with coefficients in `C_{par,b}^{k+α}` acting on
-`C_{par,b}^{k+2+α}`, and the localization of a solution by a smooth space-time cutoff.
+({forward}`ContinuousLinearMap.norm_compParabolicCkHolder₂_le`). With $`B` the multiplication of
+$`\mathbb{R}`, the scalar multiplication $`\mathbb{R} \times F \to F` or the application of
+operator-valued coefficients, this is the product and bounded multiplication estimate of these
+spaces: it bounds the terms $`a^{ij} \partial_i \partial_j u`, $`b^i \partial_i u` and $`c u` of a
+parabolic operator with coefficients in $`C_{par,b}^{k+\alpha}` acting on $`C_{par,b}^{k+2+\alpha}`,
+and the localization of a solution by a smooth space-time cutoff.
 
-The fields of `B u v` are given by the Leibniz rule in time and in space,
+The fields of $`B(u, v)` are given by the Leibniz rule in time and in space,
 
-`D_t^r D_x^m (B u v) = ∑_{r₁ + r₂ = r} (r choose r₁) Λₘ (J^{r₁} u, J^{r₂} v)`, where
-`J^{r'} u = (D_t^{r'} D_x^i u)_{i ≤ m}`
+$`D_t^r D_x^m (B(u, v)) = \sum_{r_1 + r_2 = r} \binom{r}{r_1} \Lambda_m (J^{r_1} u, J^{r_2} v)`,
+where $`J^{r'} u = (D_t^{r'} D_x^i u)_{i \le m}`
 
-(`ContinuousLinearMap.mixedDerivL_compParabolicCkHolder₂`), where
-`Λₘ = ContinuousLinearMap.leibnizJet B E m` is the continuous bilinear map computing the `m`-th
-spatial derivative of a product from the jets of its factors. Because `Λₘ` is bilinear and
-continuous, the time derivatives of the jets pass through it by the product rule, and the binomial
-recursion of `Finset.sum_antidiagonal_choose_succ_nsmul` reassembles them.
+({forward}`ContinuousLinearMap.mixedDerivL_compParabolicCkHolder₂`), where $`\Lambda_m =`
+{name}`ContinuousLinearMap.leibnizJet` applied to $`B`, $`E` and $`m` is the continuous bilinear map
+computing the $`m`-th spatial derivative of a product from the jets of its factors. Because
+$`\Lambda_m` is bilinear and continuous, the time derivatives of the jets pass through it by the
+product rule, and the binomial recursion of {name}`Finset.sum_antidiagonal_choose_succ_nsmul`
+reassembles them.
 
-The Hölder conditions of `B u v` come from those of the fields of `u` and `v` of every order, not
-only the top one. For `α ≤ 1`, every field `D_t^r D_x^m u` of order `2 r + m ≤ k` is parabolically
-`α`-Hölder with constant `6 ‖u‖`
-(`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_of_le`): at the top order by definition,
-and below it because the field is Lipschitz in space, with the next spatial field as derivative,
-and Lipschitz or `(1 + α) / 2`-Hölder in time. Likewise every field of order `2 r + m ≤ k - 1` has
-`(1 + α) / 2`-Hölder time slices with constant `3 ‖u‖`
-(`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_slabMk_of_add_one_le`). Products of
+The Hölder conditions of $`B(u, v)` come from those of the fields of $`u` and $`v` of every order,
+not only the top one. For $`\alpha \le 1`, every field $`D_t^r D_x^m u` of order $`2 r + m \le k` is
+parabolically $`\alpha`-Hölder with constant $`6 \|u\|`
+({name}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_of_le`): at the top order by
+definition, and below it because the field is Lipschitz in space, with the next spatial field as
+derivative, and Lipschitz or $`(1 + \alpha) / 2`-Hölder in time. Likewise every field of order
+$`2 r + m \le k - 1` has $`(1 + \alpha) / 2`-Hölder time slices with constant $`3 \|u\|`
+({name}`TauCeti.ParabolicCkHolderSpace.holderWith_mixedDerivL_slabMk_of_add_one_le`). Products of
 bounded Hölder maps through a bilinear map are Hölder, which gives the Hölder field and the Hölder
-time slices of `B u v` at the top two orders.
+time slices of $`B(u, v)` at the top two orders.
 
 ## Main declarations
 
-* `ContinuousLinearMap.compParabolicCkHolder₂`: pointwise application of `B` as a continuous
-  bilinear map of the parabolic Hölder spaces of order `k`.
-* `ContinuousLinearMap.compParabolicCkHolder₂_apply` and
-  `ContinuousLinearMap.mixedDerivL_compParabolicCkHolder₂`: its values and its fields.
-* `ContinuousLinearMap.norm_compParabolicCkHolder₂_le`: the operator-norm bound
-  `21 (k + 1)² 2ᵏ ‖B‖`.
-* `ContinuousLinearMap.norm_compParabolicCkHolder₂_le_card`: the sharper bound `21 N 2ᵏ ‖B‖`, where
-  `N ≤ (k + 1)²` is the number of fields `(r, m)` with `2 r + m ≤ k`.
+* {forward}`ContinuousLinearMap.compParabolicCkHolder₂`: pointwise application of $`B` as a
+  continuous bilinear map of the parabolic Hölder spaces of order $`k`.
+* {forward}`ContinuousLinearMap.compParabolicCkHolder₂_apply` and
+  {forward}`ContinuousLinearMap.mixedDerivL_compParabolicCkHolder₂`: its values and its fields.
+* {forward}`ContinuousLinearMap.norm_compParabolicCkHolder₂_le`: the operator-norm bound
+  $`21 (k + 1)^2 2^k \|B\|`.
+* {forward}`ContinuousLinearMap.norm_compParabolicCkHolder₂_le_card`: the sharper bound
+  $`21 N 2^k \|B\|`, where $`N \le (k + 1)^2` is the number of fields $`(r, m)` with
+  $`2 r + m \le k`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 3
-  (the parabolic Hölder spaces `C^{k+α,(k+α)/2}`).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 3
+  (the parabolic Hölder spaces $`C^{k+\alpha,(k+\alpha)/2}`).
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -88,7 +95,8 @@ namespace ParabolicCkHolderSpace
 
 /-! ### Jets of the fields -/
 
-/-- The spatial jet `(D_t^r D_x^i u (p))_{i ≤ m}` of the `r`-th time derivative at `p`. -/
+/-- The spatial jet $`(D_t^r D_x^i u (p))_{i \le m}` of the {lean}`r`-th time derivative at
+{lean}`p`. -/
 private def jet (u : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) (p : slab (E := E) a b) :
     (i : Fin (m + 1)) → E [×i]→L[ℝ] F :=
   fun i ↦ mixedDerivL r i u p
@@ -116,8 +124,8 @@ private theorem holderWith_jet_slabMk (hα : α ≤ 1) (u : ParabolicCkHolderSpa
     HolderWith (3 * ‖u‖₊) ((1 + α) / 2) fun t : Icc a b ↦ jet u r m (slabMk x t) := fun t s ↦
   edist_pi_le_iff.2 fun i ↦ holderWith_mixedDerivL_slabMk_of_add_one_le hα u (by omega) x t s
 
-/-- The jet of the `r`-th time derivative is differentiable in time within `[a, b]`, with the jet
-of the `(r + 1)`-th time derivative as derivative. -/
+/-- The jet of the {lean}`r`-th time derivative is differentiable in time within $`[a, b]`, with the
+jet of the $`(r + 1)`-th time derivative as derivative. -/
 private theorem hasDerivWithinAt_jet (u : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 2 ≤ k) (x : E) (t : Icc a b) :
     HasDerivWithinAt (fun s ↦ jet u r m (slabMk x (projIcc a b hab.le s)))
@@ -130,7 +138,7 @@ private theorem hasDerivWithinAt_jet (u : ParabolicCkHolderSpace k α E F hab) {
 
 variable (B : F →L[ℝ] G →L[ℝ] H)
 
-/-- The field `D_t^r D_x^m (B u v)` given by the Leibniz rule. -/
+/-- The field $`D_t^r D_x^m (B(u, v))` given by the Leibniz rule. -/
 private def productField (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) (r m : ℕ) (p : slab (E := E) a b) : E [×m]→L[ℝ] H :=
   ∑ ij ∈ Finset.antidiagonal r, r.choose ij.1 • B.leibnizJet E m (jet u ij.1 m p) (jet v ij.2 m p)
@@ -150,7 +158,7 @@ private theorem continuous_productField (u : ParabolicCkHolderSpace k α E F hab
     (((B.leibnizJet E m).continuous₂.comp
       ((continuous_jet u ij.1 m).prodMk (continuous_jet v ij.2 m)))).const_smul _
 
-/-- The Leibniz map of order `m` applied to two jets, bounded by `2ᵐ ‖B‖ ‖u‖ ‖v‖`. -/
+/-- The Leibniz map of order {lean}`m` applied to two jets, bounded by $`2^m \|B\| \|u\| \|v\|`. -/
 private theorem norm_leibnizJet_jet_le (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) (r₁ r₂ m : ℕ) (p : slab (E := E) a b) :
     ‖B.leibnizJet E m (jet u r₁ m p) (jet v r₂ m p)‖ ≤ 2 ^ m * ‖B‖ * ‖u‖ * ‖v‖ :=
@@ -169,7 +177,7 @@ private theorem norm_productField_le (u : ParabolicCkHolderSpace k α E F hab)
   push_cast
   ring
 
-/-- The field `D_t^r D_x^m (B u v)` as a bounded continuous map. -/
+/-- The field $`D_t^r D_x^m (B(u, v))` as a bounded continuous map. -/
 private def productFieldBCF (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) (r m : ℕ) : slab (E := E) a b →ᵇ (E [×m]→L[ℝ] H) :=
   BoundedContinuousFunction.ofNormedAddCommGroup (productField B u v r m)
@@ -181,7 +189,7 @@ private theorem productFieldBCF_apply (u : ParabolicCkHolderSpace k α E F hab)
     productFieldBCF B u v r m p = productField B u v r m p := by
   simp [productFieldBCF]
 
-/-- **The spatial Leibniz rule for the product fields.** -/
+/-- *The spatial Leibniz rule for the product fields.* -/
 private theorem hasFDerivAt_productField (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) {r m : ℕ} (h : 2 * r + m + 1 ≤ k) (t : Icc a b)
     (x : E) :
@@ -205,7 +213,7 @@ private theorem hasFDerivAt_productField (u : ParabolicCkHolderSpace k α E F ha
   ext h v
   simp [productField, -ContinuousLinearMap.curryLeft_leibnizJet_succ]
 
-/-- **The time Leibniz rule for the product fields.** -/
+/-- *The time Leibniz rule for the product fields.* -/
 private theorem hasDerivWithinAt_productField (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) {r m : ℕ} (h : 2 * r + m + 2 ≤ k) (x : E)
     (t : Icc a b) :
@@ -240,10 +248,10 @@ private theorem hasDerivWithinAt_productField (u : ParabolicCkHolderSpace k α E
   refine Finset.sum_congr rfl fun ij hij ↦ ?_
   rw [Nat.choose_symm_of_eq_add (Finset.mem_antidiagonal.1 hij).symm]
 
-/-- A binomially weighted sum of Leibniz maps of jets is Hölder: if the jets `f i` and `g j` are
-`γ`-Hölder with constants `Cf` and `Cg` and bounded by `Mf` and `Mg`, then
-`x ↦ ∑_{i + j = r} (r choose i) Λₘ (f i x, g j x)` is `γ`-Hölder with constant
-`2ʳ 2ᵐ ‖B‖ (Mf Cg + Mg Cf)`. -/
+/-- A binomially weighted sum of Leibniz maps of jets is Hölder: if the jets $`f(i)` and $`g(j)` are
+{lean}`γ`-Hölder with constants {lean}`Cf` and {lean}`Cg` and bounded by {lean}`Mf` and {lean}`Mg`,
+then $`x \mapsto \sum_{i + j = r} \binom{r}{i} \Lambda_m (f(i, x), g(j, x))` is {lean}`γ`-Hölder
+with constant $`2^r 2^m \|B\| (\mathit{Mf}\,\mathit{Cg} + \mathit{Mg}\,\mathit{Cf})`. -/
 private theorem holderWith_sum_leibnizJet {X : Type*} [PseudoMetricSpace X] {γ Cf Cg Mf Mg : ℝ≥0}
     (r m : ℕ) (f : ℕ → X → (i : Fin (m + 1)) → E [×i]→L[ℝ] F)
     (g : ℕ → X → (i : Fin (m + 1)) → E [×i]→L[ℝ] G) (hf : ∀ i ≤ r, HolderWith Cf γ (f i))
@@ -293,7 +301,8 @@ private theorem coe_productFieldBCF (u : ParabolicCkHolderSpace k α E F hab)
     ⇑(productFieldBCF B u v r m) = productField B u v r m :=
   funext (productFieldBCF_apply B u v r m)
 
-/-- The norm of a product field is at most `2ᵏ ‖B‖ ‖u‖ ‖v‖` at every order `2 r + m ≤ k`. -/
+/-- The norm of a product field is at most $`2^k \|B\| \|u\| \|v\|` at every order $`2 r + m \le k`.
+-/
 private theorem norm_productFieldBCF_le (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) {r m : ℕ} (h : 2 * r + m ≤ k) :
     ‖productFieldBCF B u v r m‖ ≤ 2 ^ k * ‖B‖ * ‖u‖ * ‖v‖ :=
@@ -302,7 +311,7 @@ private theorem norm_productFieldBCF_le (u : ParabolicCkHolderSpace k α E F hab
     · norm_num
     · omega)
 
-/-- The pointwise product `B u v`, before bundling. -/
+/-- The pointwise product $`B(u, v)`, before bundling. -/
 private def compAux (hα : α ≤ 1) (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) : ParabolicCkHolderSpace k α E H hab :=
   mk (productFieldBCF B u v)
@@ -328,8 +337,8 @@ private theorem compAux_apply (hα : α ≤ 1) (u : ParabolicCkHolderSpace k α 
   rw [compAux, mk_apply, productFieldBCF_apply, productField]
   simp [jet]
 
-/-- The real value of the Hölder constants of the product fields at order `2 r + m ≤ k` is at most
-`2 c 2ᵏ ‖B‖ ‖u‖ ‖v‖`. -/
+/-- The real value of the Hölder constants of the product fields at order $`2 r + m \le k` is at
+most $`2 c 2^k \|B\| \|u\| \|v\|`. -/
 private theorem coe_two_pow_mul_le (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) {r m : ℕ} (h : 2 * r + m ≤ k) (c : ℝ≥0) :
     ((2 ^ r * (2 ^ m * ‖B‖₊ * (‖u‖₊ * (c * ‖v‖₊) + ‖v‖₊ * (c * ‖u‖₊))) : ℝ≥0) : ℝ) ≤
@@ -342,7 +351,7 @@ private theorem coe_two_pow_mul_le (u : ParabolicCkHolderSpace k α E F hab)
   nlinarith
 
 /-- The time slices of the product one order below the top have norm at most
-`7 · 2ᵏ ‖B‖ ‖u‖ ‖v‖`. -/
+$`7 \cdot 2^k \|B\| \|u\| \|v\|`. -/
 private theorem norm_timeSliceL_compAux_le (hα : α ≤ 1) (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) {r m : ℕ} (h : 2 * r + m ≤ k) :
     ‖timeSliceL r m (compAux B hα u v)‖ ≤ 7 * (2 ^ k * ‖B‖ * ‖u‖ * ‖v‖) := by
@@ -359,7 +368,7 @@ private theorem norm_timeSliceL_compAux_le (hα : α ≤ 1) (u : ParabolicCkHold
     positivity
 
 /-- The Hölder field of the product at the top order has norm at most
-`13 · 2ᵏ ‖B‖ ‖u‖ ‖v‖`. -/
+$`13 \cdot 2^k \|B\| \|u\| \|v\|`. -/
 private theorem norm_mixedDerivHolderL_compAux_le (hα : α ≤ 1)
     (u : ParabolicCkHolderSpace k α E F hab) (v : ParabolicCkHolderSpace k α E G hab) {r m : ℕ}
     (h : 2 * r + m ≤ k) :
@@ -419,9 +428,9 @@ variable {k : ℕ} {α : ℝ≥0} {E F G H : Type*} [NormedAddCommGroup E] [Norm
   [NormedAddCommGroup H] [NormedSpace ℝ H] {a b : ℝ} {hab : a < b}
   (B : F →L[ℝ] G →L[ℝ] H) (hα : α ≤ 1)
 
-/-- For `α ≤ 1`, pointwise application `(u, v) ↦ B u v` of a continuous bilinear map, as a
-continuous bilinear map of the bounded parabolic Hölder spaces `C_{par,b}^{k+α}` of order `k` on a
-slab. -/
+/-- For $`\alpha \le 1`, pointwise application $`(u, v) \mapsto B u v` of a continuous bilinear map,
+as a continuous bilinear map of the bounded parabolic Hölder spaces $`C_{par,b}^{k+\alpha}` of order
+{lean}`k` on a slab. -/
 def compParabolicCkHolder₂ :
     ParabolicCkHolderSpace k α E F hab →L[ℝ] ParabolicCkHolderSpace k α E G hab →L[ℝ]
       ParabolicCkHolderSpace k α E H hab :=
@@ -445,9 +454,10 @@ theorem compParabolicCkHolder₂_apply (u : ParabolicCkHolderSpace k α E F hab)
     B.compParabolicCkHolder₂ hα u v p = B (u p) (v p) := by
   rw [compParabolicCkHolder₂_eq, compAux_apply]
 
-/-- **The Leibniz rule for the fields.** For `2 r + m ≤ k`, the field `D_t^r D_x^m (B u v)` is
-`∑_{r₁ + r₂ = r} (r choose r₁) Λₘ (J^{r₁} u, J^{r₂} v)`, where `Λₘ = B.leibnizJet E m` and
-`J^{r'} u = (D_t^{r'} D_x^i u)_{i ≤ m}` is the spatial jet of the `r'`-th time derivative. -/
+/-- *The Leibniz rule for the fields.* For $`2 r + m \le k`, the field $`D_t^r D_x^m (B(u, v))` is
+$`\sum_{r_1 + r_2 = r} \binom{r}{r_1} \Lambda_m (J^{r_1} u, J^{r_2} v)`, where $`\Lambda_m =`
+{lean}`B.leibnizJet E m` and $`J^{r'} u = (D_t^{r'} D_x^i u)_{i \le m}` is the spatial jet of the
+$`r'`-th time derivative. -/
 theorem mixedDerivL_compParabolicCkHolder₂ (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) {r m : ℕ} (h : 2 * r + m ≤ k)
     (p : slab (E := E) a b) :
@@ -457,9 +467,9 @@ theorem mixedDerivL_compParabolicCkHolder₂ (u : ParabolicCkHolderSpace k α E 
   rw [compParabolicCkHolder₂_eq, mixedDerivL_compAux B hα u v h, productFieldBCF_apply,
     productField_eq]
 
-/-- **The product estimate.** Pointwise application of `B` to parabolic Hölder maps of order `k`
-has operator norm at most `21 (k + 1)² 2ᵏ ‖B‖`, uniformly over the exponent, the spaces and the
-slab. -/
+/-- *The product estimate.* Pointwise application of {lean}`B` to parabolic Hölder maps of order
+{lean}`k` has operator norm at most $`21 (k + 1)^2 2^k \|B\|`, uniformly over the exponent, the
+spaces and the slab. -/
 theorem norm_compParabolicCkHolder₂_le :
     ‖B.compParabolicCkHolder₂ (k := k) (E := E) (hab := hab) hα‖ ≤
       21 * (k + 1) ^ 2 * 2 ^ k * ‖B‖ :=
@@ -467,10 +477,10 @@ theorem norm_compParabolicCkHolder₂_le :
     rw [compParabolicCkHolder₂_eq]
     exact norm_compAux_le B hα u v
 
-/-- **The product estimate, counting the fields.** Pointwise application of `B` to parabolic
-Hölder maps of order `k` has operator norm at most `21 N 2ᵏ ‖B‖`, where `N` is the number of pairs
-`(r, m)` with `2 r + m ≤ k`; since `N ≤ (k + 1)²`, this sharpens
-`ContinuousLinearMap.norm_compParabolicCkHolder₂_le`. -/
+/-- *The product estimate, counting the fields.* Pointwise application of {lean}`B` to parabolic
+Hölder maps of order {lean}`k` has operator norm at most $`21 N 2^k \|B\|`, where $`N` is the number
+of pairs $`(r, m)` with $`2 r + m \le k`; since $`N \le (k + 1)^2`, this sharpens
+{name}`ContinuousLinearMap.norm_compParabolicCkHolder₂_le`. -/
 theorem norm_compParabolicCkHolder₂_le_card :
     ‖B.compParabolicCkHolder₂ (k := k) (E := E) (hab := hab) hα‖ ≤
       21 * (parabolicDerivPairs k).card * 2 ^ k * ‖B‖ :=
@@ -478,16 +488,16 @@ theorem norm_compParabolicCkHolder₂_le_card :
     rw [compParabolicCkHolder₂_eq]
     exact norm_compAux_le_card B hα u v
 
-/-- The norm of `B u v` is at most `21 (k + 1)² 2ᵏ ‖B‖ ‖u‖ ‖v‖`. -/
+/-- The norm of $`B(u, v)` is at most $`21 (k + 1)^2 2^k \|B\| \|u\| \|v\|`. -/
 theorem norm_compParabolicCkHolder₂_apply_le (u : ParabolicCkHolderSpace k α E F hab)
     (v : ParabolicCkHolderSpace k α E G hab) :
     ‖B.compParabolicCkHolder₂ hα u v‖ ≤ 21 * (k + 1) ^ 2 * 2 ^ k * ‖B‖ * ‖u‖ * ‖v‖ := by
   rw [compParabolicCkHolder₂_eq]
   exact norm_compAux_le B hα u v
 
-/-- The pointwise product of two scalar parabolic Hölder maps of order `k` has norm at most
-`21 (k + 1)² 2ᵏ ‖u‖ ‖v‖`: `ContinuousLinearMap.norm_compParabolicCkHolder₂_apply_le` for the
-multiplication of `ℝ`, whose operator norm is at most `1`. -/
+/-- The pointwise product of two scalar parabolic Hölder maps of order {lean}`k` has norm at most
+$`21 (k + 1)^2 2^k \|u\| \|v\|`: {name}`ContinuousLinearMap.norm_compParabolicCkHolder₂_apply_le`
+for the multiplication of $`\mathbb{R}`, whose operator norm is at most $`1`. -/
 theorem norm_mul_compParabolicCkHolder₂_apply_le (u v : ParabolicCkHolderSpace k α E ℝ hab) :
     ‖(ContinuousLinearMap.mul ℝ ℝ).compParabolicCkHolder₂ hα u v‖ ≤
       21 * (k + 1) ^ 2 * 2 ^ k * (‖u‖ * ‖v‖) := by

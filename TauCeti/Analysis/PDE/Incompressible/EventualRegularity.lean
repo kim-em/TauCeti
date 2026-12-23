@@ -11,31 +11,37 @@ import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.Analysis.PDE.Incompressible.LerayExistence
 import TauCeti.Analysis.PDE.Incompressible.MildSolution.Strong
 import TauCeti.Analysis.PDE.Incompressible.WeakStrongUniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventual regularity of Leray–Hopf solutions
 
-Let `E` have dimension three and `ν > 0`. A Leray–Hopf solution `u` of the Navier–Stokes equations
-on `(0, ∞)` with no force and initial value `u₀ ∈ L²_σ(E)` that satisfies the strong energy
-inequality (`TauCeti.SatisfiesStrongEnergyInequality`) is a strong solution after the time
-`T₀ = C ν⁻⁵ ‖u₀‖₂⁴`, with a constant `C` independent of `ν` and `u₀`: there is `t₀ < T₀` such that
-`u` is a strong solution on `(t₀, b)`, with initial value `u(t₀)`, for every `b`
-(`TauCeti.exists_mem_Ioo_forall_isNavierStokesStrongSolution`). This is Leray's eventual
+Let $`E` have dimension three and $`\nu > 0`. A Leray–Hopf solution $`u` of the Navier–Stokes
+equations on $`(0, \infty)` with no force and initial value $`u_0 \in L^2_{\sigma}(E)` that
+satisfies the strong energy inequality ({name}`TauCeti.SatisfiesStrongEnergyInequality`) is a strong
+solution after the time $`T_0 = C \nu^{-5} \|u_0\|_2^4`, with a constant $`C` independent of $`\nu`
+and $`u_0`: there is $`t_0 < T_0` such that $`u` is a strong solution on $`(t_0, b)`, with initial
+value $`u(t_0)`, for every $`b`
+({forward}`TauCeti.exists_mem_Ioo_forall_isNavierStokesStrongSolution`). This is Leray's eventual
 regularity theorem (Ozanski–Pooley, *Leray's fundamental work on the Navier–Stokes equations: a
-modern review of "Sur le mouvement d'un liquide visqueux emplissant l'espace"*, Theorem 4.12,
-p. 53, at `ν = 1` and for the solutions constructed there; the proof uses only the strong energy
-inequality). The Leray–Hopf solutions on `(0, ∞)` constructed by regularization
-(`TauCeti.exists_forall_isLerayHopfSolution`) satisfy the strong energy inequality, so every
-initial value in `L²_σ(E)` has a Leray–Hopf solution that is eventually strong
-(`TauCeti.exists_forall_isLerayHopfSolution_and_isNavierStokesStrongSolution`).
+modern review of "Sur le mouvement d'un liquide visqueux emplissant l'espace"*, Theorem 4.12, p. 53,
+at $`\nu = 1` and for the solutions constructed there; the proof uses only the strong energy
+inequality). The Leray–Hopf solutions on $`(0, \infty)` constructed by regularization
+({name}`TauCeti.exists_forall_isLerayHopfSolution`) satisfy the strong energy inequality, so every
+initial value in $`L^2_{\sigma}(E)` has a Leray–Hopf solution that is eventually strong
+({forward}`TauCeti.exists_forall_isLerayHopfSolution_and_isNavierStokesStrongSolution`).
 
-The proof follows Leray. The energy inequality gives `2ν ∫₀^{T₀} ‖∇u‖₂² ≤ ‖u₀‖₂²`, so
-`‖∇u(t₀)‖₂² ≤ ‖u₀‖₂² / (2ν T₀)` at some `t₀ ∈ (0, T₀)` with `‖u(t₀)‖₂ ≤ ‖u₀‖₂` from which the
-strong energy inequality holds. Then `‖u(t₀)‖₂ ‖∇u(t₀)‖₂ ≤ ‖u₀‖₂² (2ν T₀)^{-1/2} ≤ c ν²` once
-`T₀ ≥ ‖u₀‖₂⁴ / (2c² ν⁵)`, so the existence theorem for small initial values in `H¹_σ`
-(`TauCeti.exists_isNavierStokesStrongSolution_of_norm_mul_sqrt_le`) gives a strong solution from
-`u(t₀)` on every bounded interval, and weak–strong uniqueness
-(`TauCeti.IsNavierStokesStrongSolution.ae_eq_of_isLerayHopfSolution`) identifies it with `u`.
+The proof follows Leray. The energy inequality gives
+$`2\nu \int_0^{T_0} \|\nabla u\|_2^2 \le \|u_0\|_2^2`, so
+$`\|\nabla u(t_0)\|_2^2 \le \|u_0\|_2^2 / (2\nu T_0)` at some $`t_0 \in (0, T_0)` with
+$`\|u(t_0)\|_2 \le \|u_0\|_2` from which the strong energy inequality holds. Then
+$`\|u(t_0)\|_2 \|\nabla u(t_0)\|_2 \le \|u_0\|_2^2 (2\nu T_0)^{-1/2} \le c \nu^2` once
+$`T_0 \ge \|u_0\|_2^4 / (2c^2 \nu^5)`, so the existence theorem for small initial values in
+$`H^1_{\sigma}` ({name}`TauCeti.exists_isNavierStokesStrongSolution_of_norm_mul_sqrt_le`) gives a
+strong solution from $`u(t_0)` on every bounded interval, and weak–strong uniqueness
+({name}`TauCeti.IsNavierStokesStrongSolution.ae_eq_of_isLerayHopfSolution`) identifies it with $`u`.
 -/
 
 public section
@@ -50,8 +56,8 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The arithmetic of Leray's choice of the time `t₀`: if `0 ≤ m ≤ N`, `y (2 ν T₀) ≤ N²` and
-`N⁴ ≤ 2 c² ν⁵ T₀`, then `m √y ≤ c ν²`. -/
+/-- The arithmetic of Leray's choice of the time $`t_0`: if $`0 \le m \le N`,
+$`y(2 \nu T_0) \le N^2` and $`N^4 \le 2 c^2 \nu^5 T_0`, then $`m \sqrt{y} \le c \nu^2`. -/
 private theorem mul_sqrt_le_of_mul_le {m N y c ν T₀ : ℝ} (hm : m ≤ N) (hy : 0 ≤ y) (hc : 0 < c)
     (hν : 0 < ν) (hT₀ : 0 < T₀) (hyT : y * (2 * ν * T₀) ≤ N ^ 2)
     (hN : N ^ 4 ≤ 2 * c ^ 2 * (ν ^ 5 * T₀)) (hm₀ : 0 ≤ m := by positivity) :
@@ -67,12 +73,13 @@ private theorem mul_sqrt_le_of_mul_le {m N y c ν T₀ : ℝ} (hm : m ≤ N) (hy
   exact h₃.trans h₂
 
 variable (E) in
-/-- **Eventual regularity of Leray–Hopf solutions.** Let `E` have dimension three. There is a
-constant `C > 0`, independent of `ν` and `u₀`, with the following property. Let `ν > 0` and let `u`
-be a Leray–Hopf solution with no force and initial value `u₀ ∈ L²_σ(E)` on `(0, b)` for every
-`b`, which satisfies the strong energy inequality there. If `T₀ > 0` and `C ‖u₀‖₂⁴ ≤ ν⁵ T₀`, then
-there is `t₀ ∈ (0, T₀)` such that `u` is a strong solution with initial value `u(t₀)` on `(t₀, b)`
-for every `b`. (Ozanski–Pooley, Theorem 4.12, p. 53, at `ν = 1`.) -/
+/-- *Eventual regularity of Leray–Hopf solutions.* Let {lean}`E` have dimension three. There is a
+constant $`C > 0`, independent of $`\nu` and $`u_0`, with the following property. Let $`\nu > 0` and
+let $`u` be a Leray–Hopf solution with no force and initial value $`u_0 \in L^2_{\sigma}(E)` on
+$`(0, b)` for every $`b`, which satisfies the strong energy inequality there. If $`T_0 > 0` and
+$`C \|u_0\|_2^4 \le \nu^5 T_0`, then there is $`t_0 \in (0, T_0)` such that $`u` is a strong
+solution with initial value $`u(t_0)` on $`(t_0, b)` for every $`b`. (Ozanski–Pooley, Theorem 4.12,
+p. 53, at $`\nu = 1`.) -/
 theorem exists_mem_Ioo_forall_isNavierStokesStrongSolution (hE : finrank ℝ E = 3) :
     ∃ C, 0 < C ∧ ∀ ⦃ν : ℝ⦄, 0 < ν →
       ∀ (u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule)
@@ -130,14 +137,15 @@ theorem exists_mem_Ioo_forall_isNavierStokesStrongSolution (hE : finrank ℝ E =
     (by linarith))
 
 variable (E) in
-/-- **Eventually strong Leray–Hopf solutions.** Let `E` have dimension three. There is a constant
-`C > 0`, independent of `ν` and `u₀`, such that for `ν > 0` and `u₀ ∈ L²_σ(E)` there is a
-Leray–Hopf solution `u` with no force and initial value `u₀` on `(0, b)` for every `b` with the
-following property: if `T₀ > 0` and `C ‖u₀‖₂⁴ ≤ ν⁵ T₀`, then there is `t₀ ∈ (0, T₀)` such that
-`u` is a strong solution with initial value `u(t₀)` on `(t₀, b)` for every `b`. The solution is the
-one constructed by regularization (`TauCeti.exists_forall_isLerayHopfSolution`), which satisfies
+/-- *Eventually strong Leray–Hopf solutions.* Let {lean}`E` have dimension three. There is a
+constant $`C > 0`, independent of $`\nu` and $`u_0`, such that for $`\nu > 0` and
+$`u_0 \in L^2_{\sigma}(E)` there is a Leray–Hopf solution $`u` with no force and initial value
+$`u_0` on $`(0, b)` for every $`b` with the following property: if $`T_0 > 0` and
+$`C \|u_0\|_2^4 \le \nu^5 T_0`, then there is $`t_0 \in (0, T_0)` such that $`u` is a strong
+solution with initial value $`u(t_0)` on $`(t_0, b)` for every $`b`. The solution is the one
+constructed by regularization ({name}`TauCeti.exists_forall_isLerayHopfSolution`), which satisfies
 the strong energy inequality, so this is
-`TauCeti.exists_mem_Ioo_forall_isNavierStokesStrongSolution`. -/
+{name}`TauCeti.exists_mem_Ioo_forall_isNavierStokesStrongSolution`. -/
 theorem exists_forall_isLerayHopfSolution_and_isNavierStokesStrongSolution
     (hE : finrank ℝ E = 3) :
     ∃ C, 0 < C ∧ ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule,

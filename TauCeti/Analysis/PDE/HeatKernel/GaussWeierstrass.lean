@@ -9,63 +9,74 @@ public import TauCeti.Analysis.PDE.HeatKernel.Bounds
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss–Weierstrass integrals of measures of Gaussian growth
 
-For a measure `ν` on a finite-dimensional real inner product space `E`, the
-**Gauss–Weierstrass integral** of `ν` is `u(t, x) = ∫ K_t(x - y) dν(y)`, where `K_t` is the heat
-kernel. For `ν = g dy` with a bounded density `g ≥ 0` this is the heat flow `K_t ⋆ g` of
-`TauCeti.heatCauchyPotential`; here `ν` is only assumed to have Gaussian growth: the function
-`y ↦ exp(-c ‖y‖²)` is `ν`-integrable for some real `c`. Such measures (and functions) are the
-natural data of the Cauchy problem for the heat equation in Tychonoff's uniqueness class and of
-Widder's representation of nonnegative solutions.
+For a measure $`\nu` on a finite-dimensional real inner product space $`E`, the *Gauss–Weierstrass
+integral* of $`\nu` is $`u(t, x) = \int K_t(x - y) \, d\nu(y)`, where $`K_t` is the heat kernel. For
+$`\nu = g dy` with a bounded density $`g \ge 0` this is the heat flow $`K_t \star g` of
+{name (scope := "TauCeti.Analysis.PDE.HeatKernel.CauchyPotential")}`TauCeti.heatCauchyPotential`;
+here $`\nu` is only assumed to have Gaussian growth: the function $`y \mapsto \exp(-c \|y\|^2)` is
+$`\nu`-integrable for some real $`c`. Such measures (and functions) are the natural data of the
+Cauchy problem for the heat equation in Tychonoff's uniqueness class and of Widder's representation
+of nonnegative solutions.
 
-The basic estimate is that for `t > 0` and `4ct < 1` the quadratic
-`y ↦ -‖x - y‖² / (4t) + c ‖y‖²` is bounded above by its maximum `c ‖x‖² / (1 - 4ct)`, so that
+The basic estimate is that for $`t > 0` and $`4ct < 1` the quadratic
+$`y \mapsto -\|x - y\|^2 / (4t) + c \|y\|^2` is bounded above by its maximum
+$`c \|x\|^2 / (1 - 4ct)`, so that
 
-`K_t(x - y) ≤ (4πt)^(-n/2) exp(-c ‖y‖²) exp(c ‖x‖² / (1 - 4ct))`.
+$`K_t(x - y) \le (4\pi t)^{-n/2} \exp(-c \|y\|^2) \exp(c \|x\|^2 / (1 - 4ct))`.
 
-Hence `u(t, x)` is defined by an absolutely convergent integral, is nonnegative, and satisfies
-`u(t, x) ≤ (4πt)^(-n/2) (∫ exp(-c ‖y‖²) dν) exp(c ‖x‖² / (1 - 4ct))`. For `c > 0` the time
-`1/(4c)` is the lifespan: for `ν = exp(a y²) dy` on the line the integral blows up at `t = 1/(4a)`.
+Hence $`u(t, x)` is defined by an absolutely convergent integral, is nonnegative, and satisfies
+$`u(t, x) \le (4\pi t)^{-n/2} \left(\int \exp(-c \|y\|^2) \, d\nu\right) \exp(c \|x\|^2 / (1 - 4ct))`.
+For $`c > 0` the time $`1/(4c)` is the lifespan: for $`\nu = \exp(a y^2) dy` on the line the
+integral blows up at $`t = 1/(4a)`.
 
-On the line we prove that `u` is smooth on the region `0 < t`, `4ct < 1` of space-time (for
-`c > 0`, the strip `(0, 1/(4c)) × ℝ`), that its derivatives of every order are the integrals of
-the derivatives of the kernel, and that it solves the heat equation `∂ₜu = ∂ₓ²u` there. On a
-compact box `[t₁, t₂] × [-L, L]` with `0 < t₁` and `4ct₂ < 1`, every derivative of
-`(t, x) ↦ K_t(x - y)` is bounded by a constant times `exp(-c y²)`: writing
-`K_t(x - y) = exp(f(t, x))` with `f` a quadratic polynomial in `y` whose coefficients are smooth
-in `(t, x)`, Faà di Bruno's estimate `norm_iteratedFDerivWithin_comp_le` bounds the `k`-th
-derivative by `k! K_t(x - y) D^k` with `D` quadratic in `y`, and the polynomial factor is
-absorbed by the Gaussian at a slightly faster rate `c' > c`. Mathlib's
-`hasFTaylorSeriesUpToOn_integral_of_le_bound` then differentiates under the integral sign.
+On the line we prove that $`u` is smooth on the region $`0 < t`, $`4ct < 1` of space-time (for
+$`c > 0`, the strip $`(0, 1/(4c)) \times \mathbb{R}`), that its derivatives of every order are the
+integrals of the derivatives of the kernel, and that it solves the heat equation
+$`\partial_t u = \partial_x^2 u` there. On a compact box $`[t_1, t_2] \times [-L, L]` with
+$`0 < t_1` and $`4ct_2 < 1`, every derivative of $`(t, x) \mapsto K_t(x - y)` is bounded by a
+constant times $`\exp(-c y^2)`: writing $`K_t(x - y) = \exp(f(t, x))` with $`f` a quadratic
+polynomial in $`y` whose coefficients are smooth in $`(t, x)`, Faà di Bruno's estimate
+{name}`norm_iteratedFDerivWithin_comp_le` bounds the $`k`-th derivative by $`k! K_t(x - y) D^k` with
+$`D` quadratic in $`y`, and the polynomial factor is absorbed by the Gaussian at a slightly faster
+rate $`c' > c`. Mathlib's {name}`hasFTaylorSeriesUpToOn_integral_of_le_bound` then differentiates
+under the integral sign.
 
 ## Main declarations
 
-* `TauCeti.gaussWeierstrass`: the Gauss–Weierstrass integral `∫ K_t(x - y) dν(y)`.
-* `TauCeti.heatKernel_sub_le_mul_exp`: the Gaussian-growth bound on the kernel.
-* `TauCeti.exp_neg_mul_sq_le_mul_heatKernel`: conversely, the Gaussian weight `exp(-c ‖y‖²)` is at
-  most a multiple of `K_t(y)` when `4ct ≥ 1`; `TauCeti.exp_neg_mul_sq_le_mul_heatKernel_real` is
-  its form on the line.
-* `TauCeti.integrable_heatKernel_sub`: the integral converges absolutely for `0 < t`, `4ct < 1`.
-* `TauCeti.gaussWeierstrass_nonneg`, `TauCeti.gaussWeierstrass_le`: positivity and the growth
-  bound.
-* `TauCeti.contDiffOn_heatKernel_sub`: on the line, joint smoothness of `(t, x) ↦ K_t(x - y)`
-  for `t > 0`.
-* `TauCeti.contDiffOn_gaussWeierstrass`: on the line, joint smoothness in `(t, x)`.
-* `TauCeti.iteratedFDeriv_gaussWeierstrass`: its derivatives are integrals of derivatives of the
-  kernel, which are integrable by `TauCeti.integrable_iteratedFDeriv_heatKernel_sub`.
-* `TauCeti.iteratedDeriv_gaussWeierstrass`, `TauCeti.iteratedDeriv_gaussWeierstrass_left`: the
-  same for the derivatives in space and in time separately.
-* `TauCeti.contDiff_gaussWeierstrass`: each time slice is smooth in space.
-* `TauCeti.hasDerivAt_gaussWeierstrass`: **the heat equation** `∂ₜu(t, x) = ∂ₓ²u(t, x)`.
+* {forward}`TauCeti.gaussWeierstrass`: the Gauss–Weierstrass integral $`\int K_t(x - y) \, d\nu(y)`.
+* {forward}`TauCeti.heatKernel_sub_le_mul_exp`: the Gaussian-growth bound on the kernel.
+* {forward}`TauCeti.exp_neg_mul_sq_le_mul_heatKernel`: conversely, the Gaussian weight
+  $`\exp(-c \|y\|^2)` is at most a multiple of $`K_t(y)` when $`4ct \ge 1`;
+  {forward}`TauCeti.exp_neg_mul_sq_le_mul_heatKernel_real` is its form on the line.
+* {forward}`TauCeti.integrable_heatKernel_sub`: the integral converges absolutely for $`0 < t`,
+  $`4ct < 1`.
+* {forward}`TauCeti.gaussWeierstrass_nonneg`, {forward}`TauCeti.gaussWeierstrass_le`: positivity and
+  the growth bound.
+* {forward}`TauCeti.contDiffOn_heatKernel_sub`: on the line, joint smoothness of
+  $`(t, x) \mapsto K_t(x - y)` for $`t > 0`.
+* {forward}`TauCeti.contDiffOn_gaussWeierstrass`: on the line, joint smoothness in $`(t, x)`.
+* {forward}`TauCeti.iteratedFDeriv_gaussWeierstrass`: its derivatives are integrals of derivatives
+  of the kernel, which are integrable by
+  {forward}`TauCeti.integrable_iteratedFDeriv_heatKernel_sub`.
+* {forward}`TauCeti.iteratedDeriv_gaussWeierstrass`,
+  {forward}`TauCeti.iteratedDeriv_gaussWeierstrass_left`: the same for the derivatives in space and
+  in time separately.
+* {forward}`TauCeti.contDiff_gaussWeierstrass`: each time slice is smooth in space.
+* {forward}`TauCeti.hasDerivAt_gaussWeierstrass`: *the heat equation*
+  $`\partial_t u(t, x) = \partial_x^2 u(t, x)`.
 
 ## References
 
-* D. V. Widder, *Positive temperatures on an infinite rod*, Trans. Amer. Math. Soc. 55 (1944),
+* D. V. Widder, _Positive temperatures on an infinite rod_, Trans. Amer. Math. Soc. 55 (1944),
   85–95.
-* S. Angenent, *The heat equation — existence and uniqueness*, lecture notes for Math 819,
+* S. Angenent, _The heat equation — existence and uniqueness_, lecture notes for Math 819,
   University of Wisconsin, 2016 (the existence theorem).
 -/
 
@@ -82,10 +93,10 @@ section General
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The heat kernel against a Gaussian weight.** For `t > 0` and `4ct < 1`,
-`K_t(x - y) ≤ (4πt)^(-n/2) exp(-c ‖y‖²) exp(c ‖x‖² / (1 - 4ct))`: the quadratic
-`y ↦ -‖x - y‖² / (4t) + c ‖y‖²` is at most `c ‖x‖² / (1 - 4ct)`, its value at
-`y = x / (1 - 4ct)`. -/
+/-- *The heat kernel against a Gaussian weight.* For $`t > 0` and $`4ct < 1`,
+$`K_t(x - y) \le (4\pi t)^{-n/2} \exp(-c \|y\|^2) \exp(c \|x\|^2 / (1 - 4ct))`: the quadratic
+$`y \mapsto -\|x - y\|^2 / (4t) + c \|y\|^2` is at most $`c \|x\|^2 / (1 - 4ct)`, its value at
+$`y = x / (1 - 4ct)`. -/
 theorem heatKernel_sub_le_mul_exp {t c : ℝ} (ht : 0 < t) (hct : 4 * c * t < 1) (x y : E) :
     heatKernel t (x - y) ≤ (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
       exp (-c * ‖y‖ ^ 2) * exp (c * ‖x‖ ^ 2 / (1 - 4 * c * t)) := by
@@ -111,8 +122,9 @@ theorem heatKernel_sub_le_mul_exp {t c : ℝ} (ht : 0 < t) (hct : 4 * c * t < 1)
   rw [heatKernel_apply, mul_assoc ((4 * π * t) ^ _) (exp _) (exp _), ← exp_add]
   exact mul_le_mul_of_nonneg_left (exp_le_exp.2 hexp) (by positivity)
 
-/-- **A Gaussian weight below the heat kernel.** For `t > 0` and `4ct ≥ 1`, the weight
-`exp(-c ‖y‖²)` is at most `(4πt)^(n/2) K_t(y)`, since then `c ‖y‖² ≥ ‖y‖² / (4t)`. -/
+/-- *A Gaussian weight below the heat kernel.* For $`t > 0` and $`4ct \ge 1`, the weight
+$`\exp(-c \|y\|^2)` is at most $`(4\pi t)^{n/2} K_t(y)`, since then $`c \|y\|^2 \ge \|y\|^2 / (4t)`.
+-/
 theorem exp_neg_mul_sq_le_mul_heatKernel {t c : ℝ} (ht : 0 < t) (hct : 1 ≤ 4 * c * t) (y : E) :
     exp (-c * ‖y‖ ^ 2) ≤ (4 * π * t) ^ ((Module.finrank ℝ E : ℝ) / 2) * heatKernel t y := by
   -- The normalising factors cancel, leaving a comparison of exponents.
@@ -127,10 +139,11 @@ theorem exp_neg_mul_sq_le_mul_heatKernel {t c : ℝ} (ht : 0 < t) (hct : 1 ≤ 4
 
 variable [MeasurableSpace E]
 
-/-- The **Gauss–Weierstrass integral** `u(t, x) = ∫ K_t(x - y) dν(y)` of a measure `ν`, where `K_t`
-is the heat kernel. It is meaningful for `t > 0` when the integral converges, for instance when
-`y ↦ exp(-c ‖y‖²)` is `ν`-integrable and `4ct < 1` (`TauCeti.integrable_heatKernel_sub`);
-otherwise it is `0` by the conventions of the Bochner integral. -/
+/-- The *Gauss–Weierstrass integral* $`u(t, x) = \int K_t(x - y) \, d\nu(y)` of a measure {lean}`ν`,
+where $`K_t` is the heat kernel. It is meaningful for $`t > 0` when the integral converges, for
+instance when $`y \mapsto \exp(-c \|y\|^2)` is {lean}`ν`-integrable and $`4ct < 1`
+({forward}`TauCeti.integrable_heatKernel_sub`); otherwise it is $`0` by the conventions of the
+Bochner integral. -/
 def gaussWeierstrass (ν : Measure E) (t : ℝ) (x : E) : ℝ :=
   ∫ y, heatKernel t (x - y) ∂ν
 
@@ -148,7 +161,8 @@ theorem gaussWeierstrass_nonneg (ht : 0 ≤ t) (x : E) : 0 ≤ gaussWeierstrass 
 variable [OpensMeasurableSpace E]
 
 /-- The Gauss–Weierstrass integral of a measure of Gaussian growth converges absolutely: if
-`y ↦ exp(-c ‖y‖²)` is `ν`-integrable, then so is `y ↦ K_t(x - y)` for `t > 0` and `4ct < 1`. -/
+$`y \mapsto \exp(-c \|y\|^2)` is {lean}`ν`-integrable, then so is $`y \mapsto K_t(x - y)` for
+$`t > 0` and $`4ct < 1`. -/
 theorem integrable_heatKernel_sub (hν : Integrable (fun y ↦ exp (-c * ‖y‖ ^ 2)) ν) (ht : 0 < t)
     (hct : 4 * c * t < 1) (x : E) : Integrable (fun y ↦ heatKernel t (x - y)) ν := by
   refine ((hν.const_mul ((4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2))).mul_const
@@ -158,9 +172,10 @@ theorem integrable_heatKernel_sub (hν : Integrable (fun y ↦ exp (-c * ‖y‖
   · rw [Real.norm_eq_abs, abs_of_pos (heatKernel_pos ht _)]
     exact heatKernel_sub_le_mul_exp ht hct x y
 
-/-- **The growth bound for the Gauss–Weierstrass integral.** If `y ↦ exp(-c ‖y‖²)` is
-`ν`-integrable, then for `t > 0` and `4ct < 1`,
-`u(t, x) ≤ (4πt)^(-n/2) (∫ exp(-c ‖y‖²) dν) exp(c ‖x‖² / (1 - 4ct))`. -/
+/-- *The growth bound for the Gauss–Weierstrass integral.* If $`y \mapsto \exp(-c \|y\|^2)` is
+{lean}`ν`-integrable, then for $`t > 0` and $`4ct < 1`,
+$`u(t, x) \le (4\pi t)^{-n/2} \left(\int \exp(-c \|y\|^2) \, d\nu\right) \exp(c \|x\|^2 / (1 - 4ct))`.
+-/
 theorem gaussWeierstrass_le (hν : Integrable (fun y ↦ exp (-c * ‖y‖ ^ 2)) ν) (ht : 0 < t)
     (hct : 4 * c * t < 1) (x : E) :
     gaussWeierstrass ν t x ≤ (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
@@ -177,15 +192,15 @@ section Line
 
 variable {ν : Measure ℝ} {c : ℝ}
 
-/-- **A Gaussian weight below the heat kernel on the line.** For `t > 0` and `4ct ≥ 1`, the
-weight `exp(-c y²)` is at most `(4πt)^(1/2) K_t(y)`. -/
+/-- *A Gaussian weight below the heat kernel on the line.* For $`t > 0` and $`4ct \ge 1`, the
+weight $`\exp(-c y^2)` is at most $`(4\pi t)^{1/2} K_t(y)`. -/
 theorem exp_neg_mul_sq_le_mul_heatKernel_real {t : ℝ} (ht : 0 < t) (hct : 1 ≤ 4 * c * t)
     (y : ℝ) : exp (-c * y ^ 2) ≤ (4 * π * t) ^ ((1 : ℝ) / 2) * heatKernel t y := by
   simpa only [Real.norm_eq_abs, sq_abs, Module.finrank_self, Nat.cast_one] using
     exp_neg_mul_sq_le_mul_heatKernel ht hct y
 
-/-- Below an admissible rate `c` at time `t₂` there is room for a faster nonnegative rate
-`c' > c` that is still admissible at time `t₂`. -/
+/-- Below an admissible rate {lean}`c` at time {lean}`t₂` there is room for a faster nonnegative
+rate $`c' > c` that is still admissible at time {lean}`t₂`. -/
 private theorem exists_lt_rate {t₂ : ℝ} (ht₂ : 0 < t₂) (hct₂ : 4 * c * t₂ < 1) :
     ∃ c', c < c' ∧ 0 ≤ c' ∧ 4 * c' * t₂ < 1 := by
   set c₀ := max c 0
@@ -200,8 +215,9 @@ private theorem exists_lt_rate {t₂ : ℝ} (ht₂ : 0 < t₂) (hct₂ : 4 * c *
     field_simp; ring
   linarith
 
-/-- On a time interval `[t₁, t₂]` with `0 < t₁` and `4ct₂ < 1` and for `|x| ≤ L`, the kernel
-`K_t(x - y)` times any polynomial weight `(1 + y²)ⁿ` is at most a constant times `exp(-c y²)`. -/
+/-- On a time interval $`[t_1, t_2]` with $`0 < t_1` and $`4ct_2 < 1` and for $`|x| \le L`, the
+kernel $`K_t(x - y)` times any polynomial weight $`(1 + y^2)^n` is at most a constant times
+$`\exp(-c y^2)`. -/
 private theorem exists_one_add_sq_pow_mul_heatKernel_sub_le {t₁ t₂ L : ℝ} (ht₁ : 0 < t₁)
     (ht₁₂ : t₁ ≤ t₂) (hct₂ : 4 * c * t₂ < 1) (n : ℕ) :
     ∃ C, ∀ t ∈ Icc t₁ t₂, ∀ x, |x| ≤ L → ∀ y,
@@ -248,23 +264,23 @@ private theorem exists_one_add_sq_pow_mul_heatKernel_sub_le {t₁ t₂ L : ℝ} 
         rw [hsplit]; ring
     _ ≤ _ := by gcongr
 
-/-- The open half-plane `0 < t` of space-time. -/
+/-- The open half-plane $`0 < t` of space-time. -/
 private theorem isOpen_setOf_fst_pos : IsOpen {q : ℝ × ℝ | 0 < q.1} :=
   isOpen_lt continuous_const continuous_fst
 
-/-- The open region `0 < t`, `4ct < 1` of space-time. -/
+/-- The open region $`0 < t`, $`4ct < 1` of space-time. -/
 theorem isOpen_setOf_fst_pos_and_mul_fst_lt_one :
     IsOpen {p : ℝ × ℝ | 0 < p.1 ∧ 4 * c * p.1 < 1} :=
   isOpen_setOf_fst_pos.inter
     (isOpen_lt (continuous_const.mul continuous_fst) continuous_const)
 
-/-- The exponent of the kernel `(t, x) ↦ K_t(x - y)` for `t > 0`: a quadratic polynomial in `y`
-whose coefficients are smooth in `(t, x)`. -/
+/-- The exponent of the kernel $`(t, x) \mapsto K_t(x - y)` for $`t > 0`: a quadratic polynomial in
+{lean}`y` whose coefficients are smooth in $`(t, x)`. -/
 private def heatExponent (y : ℝ) (q : ℝ × ℝ) : ℝ :=
   log (4 * π * q.1) * (-1 / 2) - q.2 ^ 2 / (4 * q.1) + y * (q.2 / (2 * q.1)) +
     y ^ 2 * (-1 / (4 * q.1))
 
-/-- For `t > 0` the kernel is the exponential of `heatExponent`. -/
+/-- For $`t > 0` the kernel is the exponential of {name}`heatExponent`. -/
 private theorem heatKernel_sub_eq_exp {t : ℝ} (ht : 0 < t) (x y : ℝ) :
     heatKernel t (x - y) = exp (heatExponent y (t, x)) := by
   rw [heatKernel_apply, Module.finrank_self, Nat.cast_one, rpow_def_of_pos (by positivity),
@@ -273,7 +289,7 @@ private theorem heatKernel_sub_eq_exp {t : ℝ} (ht : 0 < t) (x y : ℝ) :
   field_simp
   ring
 
-/-- The three coefficients of `heatExponent` are smooth on `t > 0`. -/
+/-- The three coefficients of {name}`heatExponent` are smooth on $`t > 0`. -/
 private theorem contDiffOn_heatExponent_coefficients :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ ↦ log (4 * π * q.1) * (-1 / 2) - q.2 ^ 2 / (4 * q.1))
       {q | 0 < q.1} ∧
@@ -285,25 +301,26 @@ private theorem contDiffOn_heatExponent_coefficients :
     have h4 : 4 * π * q.1 ≠ 0 := by positivity
     fun_prop (disch := positivity)
 
-/-- `heatExponent y` is smooth on `t > 0`. -/
+/-- {lean}`heatExponent y` is smooth on $`t > 0`. -/
 private theorem contDiffOn_heatExponent (y : ℝ) :
     ContDiffOn ℝ ∞ (heatExponent y) {q | 0 < q.1} := by
   obtain ⟨hA, hB, hC⟩ := contDiffOn_heatExponent_coefficients
   exact (hA.add (contDiffOn_const.mul hB)).add (contDiffOn_const.mul hC)
 
-/-- **Joint smoothness of the heat kernel.** On the half-plane `t > 0` of space-time, the kernel
-`(t, x) ↦ K_t(x - y)` is smooth. -/
+/-- *Joint smoothness of the heat kernel.* On the half-plane $`t > 0` of space-time, the kernel
+$`(t, x) \mapsto K_t(x - y)` is smooth. -/
 theorem contDiffOn_heatKernel_sub (y : ℝ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ ↦ heatKernel q.1 (q.2 - y)) {q | 0 < q.1} :=
   (contDiffOn_heatExponent y).exp.congr fun q hq ↦ heatKernel_sub_eq_exp hq q.2 y
 
-/-- The kernel `(t, x) ↦ K_t(x - y)` is smooth at each point with `t > 0`. -/
+/-- The kernel $`(t, x) \mapsto K_t(x - y)` is smooth at each point with $`t > 0`. -/
 private theorem contDiffAt_heatKernel_sub {t : ℝ} (ht : 0 < t) (x y : ℝ) :
     ContDiffAt ℝ ∞ (fun q : ℝ × ℝ ↦ heatKernel q.1 (q.2 - y)) (t, x) :=
   (contDiffOn_heatKernel_sub y).contDiffAt (isOpen_setOf_fst_pos.mem_nhds ht)
 
-/-- On a box `[t₁, t₂] × [-L, L]` with `0 < t₁`, the derivatives of `heatExponent y` of order at
-most `n` are bounded by `M (1 + y²)`, with `M` independent of `y`. -/
+/-- On a box $`[t_1, t_2] \times [-L, L]` with $`0 < t_1`, the derivatives of
+{name}`TauCeti.heatExponent` applied to $`y` of order at most {lean}`n` are bounded by
+$`M (1 + y^2)`, with $`M` independent of $`y`. -/
 private theorem exists_norm_iteratedFDeriv_heatExponent_le {t₁ t₂ L : ℝ} (ht₁ : 0 < t₁)
     (n : ℕ) : ∃ M, 0 ≤ M ∧ ∀ p ∈ Icc t₁ t₂ ×ˢ Icc (-L) L, ∀ y, ∀ i ≤ n,
       ‖iteratedFDeriv ℝ i (heatExponent y) p‖ ≤ M * (1 + y ^ 2) := by
@@ -359,9 +376,9 @@ private theorem exists_norm_iteratedFDeriv_heatExponent_le {t₁ t₂ L : ℝ} (
           mul_nonneg (sq_nonneg y) (norm_nonneg (iteratedFDeriv ℝ i A p)),
           norm_nonneg (iteratedFDeriv ℝ i Cf p)]
 
-/-- **Gaussian bounds on the space-time derivatives of the kernel.** On a box
-`[t₁, t₂] × [-L, L]` with `0 < t₁` and `4ct₂ < 1`, every derivative of `(t, x) ↦ K_t(x - y)` is at
-most a constant times `exp(-c y²)`. -/
+/-- *Gaussian bounds on the space-time derivatives of the kernel.* On a box
+$`[t_1, t_2] \times [-L, L]` with $`0 < t_1` and $`4ct_2 < 1`, every derivative of
+$`(t, x) \mapsto K_t(x - y)` is at most a constant times $`\exp(-c y^2)`. -/
 private theorem exists_norm_iteratedFDeriv_heatKernel_sub_le {t₁ t₂ L : ℝ} (ht₁ : 0 < t₁)
     (ht₁₂ : t₁ ≤ t₂) (hct₂ : 4 * c * t₂ < 1) (n : ℕ) :
     ∃ C, ∀ p ∈ Icc t₁ t₂ ×ˢ Icc (-L) L, ∀ y,
@@ -402,7 +419,8 @@ private theorem exists_norm_iteratedFDeriv_heatKernel_sub_le {t₁ t₂ L : ℝ}
     _ ≤ n ! * (M + 1) ^ n * (C₀ * exp (-c * y ^ 2)) := by gcongr
     _ = _ := by ring
 
-/-- The derivatives of `(t, x) ↦ K_t(x - y)` at a point with `t > 0` are measurable in `y`. -/
+/-- The derivatives of $`(t, x) \mapsto K_t(x - y)` at a point with $`t > 0` are measurable in $`y`.
+-/
 private theorem aestronglyMeasurable_iteratedFDeriv_heatKernel_sub (i : ℕ) {p : ℝ × ℝ}
     (hp : 0 < p.1) : AEStronglyMeasurable
       (fun y ↦ iteratedFDeriv ℝ i (fun q : ℝ × ℝ ↦ heatKernel q.1 (q.2 - y)) p) ν := by
@@ -421,7 +439,7 @@ private theorem aestronglyMeasurable_iteratedFDeriv_heatKernel_sub (i : ℕ) {p 
     (by fun_prop) fun y ↦ ?_).aestronglyMeasurable
   simpa using hp
 
-/-- Around each point of the region `0 < t`, `4ct < 1`, the Gauss–Weierstrass integral has the
+/-- Around each point of the region $`0 < t`, $`4ct < 1`, the Gauss–Weierstrass integral has the
 integrated derivatives of the kernel as Taylor series, and these integrals converge. -/
 private theorem exists_hasFTaylorSeriesUpToOn_gaussWeierstrass
     (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν) {p₀ : ℝ × ℝ} (hp₀ : 0 < p₀.1)
@@ -464,9 +482,9 @@ private theorem exists_hasFTaylorSeriesUpToOn_gaussWeierstrass
   exact (((contDiffOn_heatKernel_sub y).mono hsU).ftaylorSeriesWithin
     hs.uniqueDiffOn).congr_series fun i _ p hp ↦ iteratedFDerivWithin_of_isOpen i hs hp
 
-/-- **Smoothness of the Gauss–Weierstrass integral.** If `y ↦ exp(-c y²)` is `ν`-integrable, then
-`(t, x) ↦ ∫ K_t(x - y) dν(y)` is smooth on the region `0 < t`, `4ct < 1` (for `c > 0`, the strip
-`(0, 1/(4c)) × ℝ`). -/
+/-- *Smoothness of the Gauss–Weierstrass integral.* If $`y \mapsto \exp(-c y^2)` is
+{lean}`ν`-integrable, then $`(t, x) \mapsto \int K_t(x - y) \, d\nu(y)` is smooth on the region
+$`0 < t`, $`4ct < 1` (for $`c > 0`, the strip $`(0, 1/(4c)) \times \mathbb{R}`). -/
 theorem contDiffOn_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν) :
     ContDiffOn ℝ ∞ (Function.uncurry (gaussWeierstrass ν))
       {p : ℝ × ℝ | 0 < p.1 ∧ 4 * c * p.1 < 1} := by
@@ -474,9 +492,10 @@ theorem contDiffOn_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y ^ 2
   obtain ⟨s, hs, hps, -, hT⟩ := exists_hasFTaylorSeriesUpToOn_gaussWeierstrass hν hp.1 hp.2
   exact ⟨s, hs, hps, hT.contDiffOn.mono inter_subset_right⟩
 
-/-- **Differentiation under the integral sign.** If `y ↦ exp(-c y²)` is `ν`-integrable, then at
-every point `p = (t, x)` with `0 < t` and `4ct < 1`, each derivative of the Gauss–Weierstrass
-integral is the integral of the corresponding derivative of `(t, x) ↦ K_t(x - y)`. -/
+/-- *Differentiation under the integral sign.* If $`y \mapsto \exp(-c y^2)` is {lean}`ν`-integrable,
+then at every point $`p = (t, x)` with $`0 < t` and $`4ct < 1`, each derivative of the
+Gauss–Weierstrass integral is the integral of the corresponding derivative of
+$`(t, x) \mapsto K_t(x - y)`. -/
 theorem iteratedFDeriv_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν)
     {p : ℝ × ℝ} (hp : 0 < p.1) (hcp : 4 * c * p.1 < 1) (i : ℕ) :
     iteratedFDeriv ℝ i (Function.uncurry (gaussWeierstrass ν)) p =
@@ -485,8 +504,9 @@ theorem iteratedFDeriv_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y
   rw [← iteratedFDerivWithin_of_isOpen i hs hps,
     hT.eq_iteratedFDerivWithin_of_uniqueDiffOn (by exact_mod_cast le_top) hs.uniqueDiffOn hps]
 
-/-- If `y ↦ exp(-c y²)` is `ν`-integrable, then the derivatives of `(t, x) ↦ K_t(x - y)` at a
-point with `0 < t`, `4ct < 1` are `ν`-integrable in `y`. -/
+/-- If $`y \mapsto \exp(-c y^2)` is {lean}`ν`-integrable, then the derivatives of
+$`(t, x) \mapsto K_t(x - y)` at a point with $`0 < t`, $`4ct < 1` are {lean}`ν`-integrable in $`y`.
+-/
 theorem integrable_iteratedFDeriv_heatKernel_sub
     (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν) {p : ℝ × ℝ} (hp : 0 < p.1)
     (hcp : 4 * c * p.1 < 1) (i : ℕ) :
@@ -494,15 +514,15 @@ theorem integrable_iteratedFDeriv_heatKernel_sub
   obtain ⟨s, -, hps, hint, -⟩ := exists_hasFTaylorSeriesUpToOn_gaussWeierstrass hν hp hcp
   exact hint i p hps
 
-/-- The Gauss–Weierstrass integral is smooth at each point of the region `0 < t`, `4ct < 1`. -/
+/-- The Gauss–Weierstrass integral is smooth at each point of the region $`0 < t`, $`4ct < 1`. -/
 private theorem contDiffAt_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν)
     {t : ℝ} (ht : 0 < t) (hct : 4 * c * t < 1) (x : ℝ) :
     ContDiffAt ℝ ∞ (Function.uncurry (gaussWeierstrass ν)) (t, x) :=
   (contDiffOn_gaussWeierstrass hν).contDiffAt
     (isOpen_setOf_fst_pos_and_mul_fst_lt_one.mem_nhds ⟨ht, hct⟩)
 
-/-- Evaluated on vectors, each derivative of the Gauss–Weierstrass integral at a point with `0 < t`,
-`4ct < 1` is the integral of the corresponding derivative of the kernel. -/
+/-- Evaluated on vectors, each derivative of the Gauss–Weierstrass integral at a point with
+$`0 < t`, $`4ct < 1` is the integral of the corresponding derivative of the kernel. -/
 private theorem iteratedFDeriv_gaussWeierstrass_apply
     (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν) {t : ℝ} (ht : 0 < t) (hct : 4 * c * t < 1)
     (x : ℝ) {m : ℕ} (v : Fin m → ℝ × ℝ) :
@@ -511,8 +531,9 @@ private theorem iteratedFDeriv_gaussWeierstrass_apply
   rw [iteratedFDeriv_gaussWeierstrass hν ht hct, ContinuousMultilinearMap.integral_apply
     (integrable_iteratedFDeriv_heatKernel_sub hν ht hct m)]
 
-/-- **Derivatives in space under the integral sign.** If `y ↦ exp(-c y²)` is `ν`-integrable,
-`0 < t` and `4ct < 1`, then `∂ₓᵐ u(t, x) = ∫ K_t⁽ᵐ⁾(x - y) dν(y)`. -/
+/-- *Derivatives in space under the integral sign.* If $`y \mapsto \exp(-c y^2)` is
+{lean}`ν`-integrable, $`0 < t` and $`4ct < 1`, then
+$`\partial_x^m u(t, x) = \int K_t^{(m)}(x - y) \, d\nu(y)`. -/
 theorem iteratedDeriv_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν) {t : ℝ}
     (ht : 0 < t) (hct : 4 * c * t < 1) (m : ℕ) (x : ℝ) :
     iteratedDeriv m (gaussWeierstrass ν t) x = ∫ y, iteratedDeriv m (heatKernel t) (x - y) ∂ν := by
@@ -529,8 +550,9 @@ theorem iteratedDeriv_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y 
   rw [← congrFun (iteratedDeriv_comp_sub_const (n := m) (f := heatKernel t) (s := y)) x,
     iteratedDeriv_eq_iteratedFDeriv, hF, ContinuousMultilinearMap.compContinuousLinearMap_apply]
 
-/-- **Derivatives in time under the integral sign.** If `y ↦ exp(-c y²)` is `ν`-integrable,
-`0 < t` and `4ct < 1`, then `∂ₜᵐ u(t, x) = ∫ ∂ₜᵐ K_t(x - y) dν(y)`. -/
+/-- *Derivatives in time under the integral sign.* If $`y \mapsto \exp(-c y^2)` is
+{lean}`ν`-integrable, $`0 < t` and $`4ct < 1`, then
+$`\partial_t^m u(t, x) = \int \partial_t^m K_t(x - y) \, d\nu(y)`. -/
 theorem iteratedDeriv_gaussWeierstrass_left (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν)
     {t : ℝ} (ht : 0 < t) (hct : 4 * c * t < 1) (m : ℕ) (x : ℝ) :
     iteratedDeriv m (fun s ↦ gaussWeierstrass ν s x) t =
@@ -547,16 +569,16 @@ theorem iteratedDeriv_gaussWeierstrass_left (hν : Integrable (fun y ↦ exp (-c
   beta_reduce
   rw [iteratedDeriv_eq_iteratedFDeriv, hF, ContinuousMultilinearMap.compContinuousLinearMap_apply]
 
-/-- Each time slice `x ↦ u(t, x)` of the Gauss–Weierstrass integral with `0 < t`, `4ct < 1` is
-smooth. -/
+/-- Each time slice $`x \mapsto u(t, x)` of the Gauss–Weierstrass integral with $`0 < t`, $`4ct < 1`
+is smooth. -/
 theorem contDiff_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν) {t : ℝ}
     (ht : 0 < t) (hct : 4 * c * t < 1) : ContDiff ℝ ∞ (gaussWeierstrass ν t) :=
   contDiff_iff_contDiffAt.2 fun x ↦
     (contDiffAt_gaussWeierstrass hν ht hct x).comp x (contDiffAt_const.prodMk contDiffAt_id)
 
-/-- **The Gauss–Weierstrass integral solves the heat equation.** If `y ↦ exp(-c y²)` is
-`ν`-integrable, then at every `(t, x)` with `0 < t` and `4ct < 1`, the function `s ↦ u(s, x)` is
-differentiable at `t` with derivative `∂ₓ²u(t, x)`. -/
+/-- *The Gauss–Weierstrass integral solves the heat equation.* If $`y \mapsto \exp(-c y^2)` is
+{lean}`ν`-integrable, then at every $`(t, x)` with $`0 < t` and $`4ct < 1`, the function
+$`s \mapsto u(s, x)` is differentiable at {lean}`t` with derivative $`\partial_x^2 u(t, x)`. -/
 theorem hasDerivAt_gaussWeierstrass (hν : Integrable (fun y ↦ exp (-c * y ^ 2)) ν) {t : ℝ}
     (ht : 0 < t) (hct : 4 * c * t < 1) (x : ℝ) :
     HasDerivAt (fun s ↦ gaussWeierstrass ν s x) (iteratedDeriv 2 (gaussWeierstrass ν t) x) t := by

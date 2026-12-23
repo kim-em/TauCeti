@@ -13,126 +13,147 @@ import TauCeti.Analysis.PDE.EnergyForm.Garding
 import TauCeti.Analysis.PDE.EnergyForm.SmallDrift
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global boundedness of weak subsolutions (Stampacchia)
 
-Let `Ω ⊆ ℝⁿ` be open with finite measure, let `a` be measurable and uniformly elliptic on `Ω`
-with constants `0 < λ ≤ Λ`, and let `c` be bounded, measurable and nonnegative. This file proves
-the weak maximum principle with a right-hand side: if `u ∈ H¹(Ω)` is a weak subsolution of
+Let $`\Omega \subseteq \mathbb{R}^n` be open with finite measure, let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let $`c` be bounded,
+measurable and nonnegative. This file proves the weak maximum principle with a right-hand side: if
+$`u \in H^1(\Omega)` is a weak subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u ≤ f` in `Ω`, with `f ∈ Lʳ(Ω)`, `r > 1` and `r > n/2`,
+$`-\partial_i(a^{ij} \partial_j u) + c u \le f` in $`\Omega`, with $`f \in L^r(\Omega)`, $`r > 1`
+and $`r > n/2`,
 
-meaning `a(u, v) ≤ ∫_Ω f v` for every nonnegative `v ∈ H¹₀(Ω)`, and `u ≤ k` on `∂Ω` for a level
-`k ≥ 0`, in the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then
+meaning $`a(u, v) \le \int_{\Omega} f v` for every nonnegative $`v \in H^1_0(\Omega)`, and
+$`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, in the sense that
+$`(u - k)^+ \in H^1_0(\Omega)`, then
 
-`u ≤ k + C ‖f‖_{Lʳ(Ω)} / λ · |Ω| ^ (2/n - 1/r)` almost everywhere in `Ω`,
+$`u \le k + C \|f\|_{L^r(\Omega)} / \lambda \cdot |\Omega|^{2/n - 1/r}` almost everywhere in
+$`\Omega`,
 
-with `C` depending only on `n`, `r` and the normalization of the Haar measure. In particular the
-weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f` with
-`f ∈ Lʳ(Ω)`, meaning `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, is bounded, with
-`|u| ≤ C ‖f‖_{Lʳ} / λ · |Ω| ^ (2/n - 1/r)`. No regularity of `∂Ω` and no regularity of the
-coefficients beyond measurability is used, and the power of `|Ω|` makes the estimate invariant
-under dilations.
+with $`C` depending only on $`n`, $`r` and the normalization of the Haar measure. In particular the
+weak solution $`u \in H^1_0(\Omega)` of the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) + c u = f` with $`f \in L^r(\Omega)`, meaning
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`, is bounded, with
+$`|u| \le C \|f\|_{L^r} / \lambda \cdot |\Omega|^{2/n - 1/r}`. No regularity of $`\partial\Omega`
+and no regularity of the coefficients beyond measurability is used, and the power of $`|\Omega|`
+makes the estimate invariant under dilations.
 
 This is the bound that lets De Giorgi's interior estimates absorb a right-hand side: on a ball
-`B ⊆ Ω`, a solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` differs from a solution of the homogeneous equation by
-the solution of the Dirichlet problem on `B` with data `f`, and the bound above controls that
-difference by `R ^ (2 - n/r) ‖f‖_{Lʳ}`.
+$`B \subseteq \Omega`, a solution of $`-\partial_i(a^{ij} \partial_j u) = f` differs from a solution
+of the homogeneous equation by the solution of the Dirichlet problem on $`B` with data $`f`, and the
+bound above controls that difference by $`R^{2 - n/r} \|f\|_{L^r}`.
 
 ## Stampacchia's method
 
-For a level `l ≥ k`, the truncation `w = (u - l)⁺` lies in `H¹₀(Ω)` and is a nonnegative test
-function, and its gradient is `∇u` on `{u > l}` and zero elsewhere. Testing the subsolution
-inequality against it, ellipticity and `c ≥ 0` give `λ ‖∇w‖² ≤ ∫ f w`. A Sobolev inequality
-`‖w‖_{Lˢ} ≤ S ‖∇w‖_{L²}` on `H¹₀(Ω)` and Hölder's inequality on the superlevel set `{u > l}`,
-off which `w` vanishes, turn this into
+For a level $`l \ge k`, the truncation $`w = (u - l)^+` lies in $`H^1_0(\Omega)` and is a
+nonnegative test function, and its gradient is $`\nabla u` on $`\{u > l\}` and zero elsewhere.
+Testing the subsolution inequality against it, ellipticity and $`c \ge 0` give
+$`\lambda \|\nabla w\|^2 \le \int f w`. A Sobolev inequality $`\|w\|_{L^s} \le S \|\nabla w\|_{L^2}`
+on $`H^1_0(\Omega)` and Hölder's inequality on the superlevel set $`\{u > l\}`, off which $`w`
+vanishes, turn this into
 
-`‖(u - l)⁺‖_{Lˢ} ≤ S² ‖f‖_{Lʳ} / λ · |{u > l}| ^ (1 - 1/r - 1/s)`.
+$`\|(u - l)^+\|_{L^s} \le S^2 \|f\|_{L^r} / \lambda \cdot |\{u > l\}|^{1 - 1/r - 1/s}`.
 
-Chebyshev's inequality on `{u > h}`, where `(u - l)⁺ ≥ h - l`, then gives, for `φ l = |{u > l}|`
-and `M = S² ‖f‖_{Lʳ} / λ`,
+Chebyshev's inequality on $`\{u > h\}`, where $`(u - l)^+ \ge h - l`, then gives, for
+$`\varphi(l) = |\{u > l\}|` and $`M = S^2 \|f\|_{L^r} / \lambda`,
 
-`φ h ≤ (M / (h - l)) ^ s φ l ^ β` for `k ≤ l < h`, where `β = s (1 - 1/r - 1/s)`.
+$`\varphi h \le (M / (h - l))^s \varphi l^{\beta}` for $`k \le l < h`, where
+$`\beta = s (1 - 1/r - 1/s)`.
 
-When `s (1 - 1/r) > 2`, the exponent `β` exceeds `1`, and Stampacchia's lemma
-(`TauCeti.apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow`) shows that `φ` vanishes at a finite
-level above `k`. In every dimension the Sobolev inequality on sets of finite measure
-(`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`) provides such an
-exponent `s` whenever `r > 1` and `r > n/2`, with `S` a multiple of `|Ω| ^ (1/n - 1/2 + 1/s)`.
-Only the energy estimate for `‖(u - l)⁺‖_{Lˢ}` depends on the right-hand side; the passage from it
-to the bound on `u` is shared by both kinds of data below.
+When $`s(1 - 1/r) > 2`, the exponent $`\beta` exceeds $`1`, and Stampacchia's lemma
+({name}`TauCeti.apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow`) shows that $`\varphi` vanishes at a
+finite level above $`k`. In every dimension the Sobolev inequality on sets of finite measure
+({name}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`) provides such an
+exponent $`s` whenever $`r > 1` and $`r > n/2`, with $`S` a multiple of
+$`|\Omega|^{1/n - 1/2 + 1/s}`. Only the energy estimate for $`\|(u - l)^+\|_{L^s}` depends on the
+right-hand side; the passage from it to the bound on $`u` is shared by both kinds of data below.
 
 ## A right-hand side in divergence form
 
-The same holds for weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + c u ≤ ∂ᵢFⁱ` with `F ∈ L^q(Ω; ℝⁿ)`,
-`q > n` and `q > 2`, meaning `a(u, v) ≤ -∫_Ω F · ∇v` for every nonnegative `v ∈ H¹₀(Ω)`:
+The same holds for weak subsolutions of $`-\partial_i(a^{ij} \partial_j u) + c u \le \partial_i F^i`
+with $`F \in L^q(\Omega; \mathbb{R}^n)`, $`q > n` and $`q > 2`, meaning
+$`a(u, v) \le -\int_{\Omega} F \cdot \nabla v` for every nonnegative $`v \in H^1_0(\Omega)`:
 
-`u ≤ k + C ‖F‖_{L^q(Ω)} / λ · |Ω| ^ (1/n - 1/q)` almost everywhere in `Ω`.
+$`u \le k + C \|F\|_{L^q(\Omega)} / \lambda \cdot |\Omega|^{1/n - 1/q}` almost everywhere in
+$`\Omega`.
 
-Testing against `w = (u - l)⁺` now gives `λ ‖∇w‖² ≤ ∫ ‖F‖ ‖∇w‖`, and since `∇w` vanishes off
-`{u > l}`, Hölder's inequality bounds the right side by
-`‖F‖_{L^q} ‖∇w‖_{L²} |{u > l}| ^ (1/2 - 1/q)`. After cancelling one factor of `‖∇w‖_{L²}`, the
-Sobolev inequality gives `‖(u - l)⁺‖_{Lˢ} ≤ S ‖F‖_{L^q} / λ · |{u > l}| ^ (1/2 - 1/q)`, and
-Stampacchia's lemma applies once `s (1/2 - 1/q) > 1`. On a ball `B` of radius `ρ` this bounds the
-solution of the Dirichlet problem on `B` with datum `∂ᵢFⁱ` by a multiple of
-`ρ ^ (1 - n/q) ‖F‖_{L^q}`. That is the divergence-form counterpart of the bound above, needed when
-De Giorgi's interior estimates absorb a divergence-form right-hand side.
+Testing against $`w = (u - l)^+` now gives $`\lambda \|\nabla w\|^2 \le \int \|F\| \|\nabla w\|`,
+and since $`\nabla w` vanishes off $`\{u > l\}`, Hölder's inequality bounds the right side by
+$`\|F\|_{L^q} \|\nabla w\|_{L^2} |\{u > l\}|^{1/2 - 1/q}`. After cancelling one factor of
+$`\|\nabla w\|_{L^2}`, the Sobolev inequality gives
+$`\|(u - l)^+\|_{L^s} \le S \|F\|_{L^q} / \lambda \cdot |\{u > l\}|^{1/2 - 1/q}`, and Stampacchia's
+lemma applies once $`s(1/2 - 1/q) > 1`. On a ball $`B` of radius $`\rho` this bounds the solution of
+the Dirichlet problem on $`B` with datum $`\partial_i F^i` by a multiple of
+$`\rho^{1 - n/q} \|F\|_{L^q}`. That is the divergence-form counterpart of the bound above, needed
+when De Giorgi's interior estimates absorb a divergence-form right-hand side.
 
 ## A small drift
 
-Only the coercivity of the energy form on `H¹₀(Ω)` enters the energy estimate: testing against
-`w = (u - l)⁺` gives `κ ‖∇w‖² ≤ ∫ f w` as soon as `κ ‖∇v‖² ≤ a(v, v)` on `H¹₀(Ω)`. A drift `b` with
-`‖b‖ ≤ β` keeps this coercivity, with `κ = λ/4`, when it is small against the Poincaré constant of
-`Ω`, `2β ‖v‖_{L²} ≤ λ ‖∇v‖_{L²}`; on a ball `B(x₀, ρ)` this is `2βρ ≤ λ`. So the bounds for a
-datum `f ∈ Lʳ` hold for weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ f`, and the Dirichlet
-problem with a small drift on a ball is solvable with the same bound. The bounds for a datum in
-divergence form are stated without a drift. This is what De Giorgi's interior estimates need
-to absorb a right-hand side in the presence of a drift: on balls small enough that `2βρ ≤ λ`.
+Only the coercivity of the energy form on $`H^1_0(\Omega)` enters the energy estimate: testing
+against $`w = (u - l)^+` gives $`\kappa \|\nabla w\|^2 \le \int f w` as soon as
+$`\kappa \|\nabla v\|^2 \le a(v, v)` on $`H^1_0(\Omega)`. A drift $`b` with $`\|b\| \le \beta` keeps
+this coercivity, with $`\kappa = \lambda/4`, when it is small against the Poincaré constant of
+$`\Omega`, $`2\beta \|v\|_{L^2} \le \lambda \|\nabla v\|_{L^2}`; on a ball $`B(x_0, \rho)` this is
+$`2\beta\rho \le \lambda`. So the bounds for a datum $`f \in L^r` hold for weak subsolutions of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le f`, and the Dirichlet problem with a
+small drift on a ball is solvable with the same bound. The bounds for a datum in divergence form are
+stated without a drift. This is what De Giorgi's interior estimates need to absorb a right-hand side
+in the presence of a drift: on balls small enough that $`2\beta\rho \le \lambda`.
 
 ## Main declarations
 
-* `TauCeti.PDE.ae_value_le_add_of_forall_eLpNorm_le_of_coercive`: the bound with an explicit
-  constant for a coercive energy form, under a Sobolev inequality on `H¹₀(Ω)` with exponent `s`
-  and constant `S`. Without a drift the coercivity constant is `λ`.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_drift`: the scale-invariant bound in every
-  dimension, for `r > max 1 (n/2)`, with a small drift; without a drift, `b = 0` and `β = 0`.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift`: the two-sided bound for weak
+* {forward}`TauCeti.PDE.ae_value_le_add_of_forall_eLpNorm_le_of_coercive`: the bound with an
+  explicit constant for a coercive energy form, under a Sobolev inequality on $`H^1_0(\Omega)` with
+  exponent $`s` and constant $`S`. Without a drift the coercivity constant is $`\lambda`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_drift`: the scale-invariant bound in
+  every dimension, for {forward_lean}`r > max 1 (n/2)`, with a small drift; without a drift,
+  $`b = 0` and $`\beta = 0`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift`: the two-sided bound for weak
   solutions of the Dirichlet problem, with a small drift or none.
-* `TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder` and
-  `TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le`: on a ball `B(x₀, ρ)` with
-  `2βρ ≤ λ` and `c ≥ 0`, the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw + c w = f`, `w ∈ H¹₀`, has a
-  solution with `|w| ≤ K ρ^(2 - n/r) ‖f‖_{Lʳ} / λ`; without lower-order terms on every ball.
-* `TauCeti.PDE.UniformlyEllipticOn.ae_value_le_add_of_forall_eLpNorm_le_divergence`: the bound
-  with an explicit constant for a right-hand side `∂ᵢFⁱ` in divergence form, `F ∈ L^q` with
-  `q ≥ 2`, under a Sobolev inequality on `H¹₀(Ω)` with exponent `s` and constant `S`, where
-  `s (1/2 - 1/q) > 1`.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_divergence`: the scale-invariant bound for
-  a right-hand side in divergence form in every dimension, for `q > max 2 n`.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_divergence`: the two-sided bound for weak
-  solutions of the Dirichlet problem with a right-hand side in divergence form, `q > max 2 n`.
-* `TauCeti.PDE.ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le` and
-  `TauCeti.PDE.exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le`: the bound
-  for any `u` whose truncations satisfy `λ ‖∇(u - l)⁺‖² ≤ ∫ g (u - l)⁺ - ∫ ⟪F, ∇(u - l)⁺⟫`, with a
-  scalar datum `g ∈ L^{q/2}` and a datum `F ∈ L^q` in divergence form at once; with a drift this
-  energy inequality holds only above some level.
-* `TauCeti.PDE.ae_value_le_add_of_toReal_eLpNorm_posPartAbove_le`: Stampacchia's iteration,
-  from `‖(u - l)⁺‖_{Lˢ} ≤ M |{u > l}| ^ θ` at every level `l ≥ k`, `s θ > 1`, to a bound on `u`.
-* `TauCeti.PDE.exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow` and
-  `TauCeti.PDE.exists_sobolev_exponent`: the Sobolev inequality and exponents behind the
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder` and
+  {forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le`: on a ball
+  $`B(x_0, \rho)` with $`2\beta\rho \le \lambda` and $`c \ge 0`, the Dirichlet problem
+  $`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w + c w = f`, $`w \in H^1_0`, has a solution
+  with $`|w| \le K \rho^{2 - n/r} \|f\|_{L^r} / \lambda`; without lower-order terms on every ball.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.ae_value_le_add_of_forall_eLpNorm_le_divergence`: the
+  bound with an explicit constant for a right-hand side $`\partial_i F^i` in divergence form,
+  $`F \in L^q` with $`q \ge 2`, under a Sobolev inequality on $`H^1_0(\Omega)` with exponent $`s`
+  and constant $`S`, where $`s(1/2 - 1/q) > 1`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_divergence`: the scale-invariant
+  bound for a right-hand side in divergence form in every dimension, for
+  {forward_lean}`q > max 2 n`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_divergence`: the two-sided bound for
+  weak solutions of the Dirichlet problem with a right-hand side in divergence form,
+  {forward_lean}`q > max 2 n`.
+* {forward}`TauCeti.PDE.ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le` and
+  {forward}`TauCeti.PDE.exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le`: the
+  bound for any $`u` whose truncations satisfy
+  $`\lambda \|\nabla (u - l)^+\|^2 \le \int g (u - l)^+ - \int \langle F, \nabla (u - l)^+ \rangle`,
+  with a scalar datum $`g \in L^{q/2}` and a datum $`F \in L^q` in divergence form at once; with a
+  drift this energy inequality holds only above some level.
+* {forward}`TauCeti.PDE.ae_value_le_add_of_toReal_eLpNorm_posPartAbove_le`: Stampacchia's iteration,
+  from $`\|(u - l)^+\|_{L^s} \le M |\{u > l\}|^{\theta}` at every level $`l \ge k`, $`s \theta > 1`,
+  to a bound on $`u`.
+* {forward}`TauCeti.PDE.exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow` and
+  {forward}`TauCeti.PDE.exists_sobolev_exponent`: the Sobolev inequality and exponents behind the
   scale-invariant bounds.
-* `TauCeti.PDE.exists_inv_add_inv_eq_and_forall_eLpNorm_value_le_of_measure_ne_top`: for
-  `max(2, n) < r`, the Sobolev inequality `‖v‖_{L^q} ≤ S ‖∇v‖₂` on `W^{1,2}_0(Ω)` at the exponent
-  `q` with `1/r + 1/q = 1/2`.
+* {forward}`TauCeti.PDE.exists_inv_add_inv_eq_and_forall_eLpNorm_value_le_of_measure_ne_top`: for
+  $`\max(2, n) < r`, the Sobolev inequality $`\|v\|_{L^q} \le S \|\nabla v\|_2` on
+  $`W^{1,2}_0(\Omega)` at the exponent $`q` with $`1/r + 1/q = 1/2`.
 
 The case of an operator with a drift that need not be small is
-`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.LowerOrder`.
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.LowerOrder`.
 
 ## References
 
 * G. Stampacchia, *Le problème de Dirichlet pour les équations elliptiques du second ordre à
   coefficients discontinus*, Ann. Inst. Fourier 15 (1965).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.15 and Theorem 8.16.
 * D. Kinderlehrer, G. Stampacchia, *An Introduction to Variational Inequalities and Their
   Applications*, Chapter II, Appendix B.
@@ -154,11 +175,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 
 omit [DecidableEq ι] in
 /-- The step of Stampacchia's energy estimate that does not depend on the right-hand side. Let
-`u ∈ H¹(Ω)` satisfy `a(u, v) ≤ R v` for every nonnegative `v ∈ H¹₀(Ω)`, and let
-`(u - k)⁺ ∈ H¹₀(Ω)` for a level `k ≥ 0`. At a level `l ≥ k`, the truncation `w = (u - l)⁺` is such
-a test function, and the coercivity `κ ‖∇v‖² ≤ a(v, v)` on `H¹₀(Ω)` together with `c ≥ 0` gives
-`κ ‖∇w‖² ≤ a(w, w) ≤ a(u, w) ≤ R w`. Without a drift, ellipticity gives the coercivity with
-`κ = λ`. -/
+$`u \in H^1(\Omega)` satisfy $`a(u, v) \le R v` for every nonnegative $`v \in H^1_0(\Omega)`, and
+let $`(u - k)^+ \in H^1_0(\Omega)` for a level $`k \ge 0`. At a level $`l \ge k`, the truncation
+$`w = (u - l)^+` is such a test function, and the coercivity $`\kappa \|\nabla v\|^2 \le a(v, v)` on
+$`H^1_0(\Omega)` together with $`c \ge 0` gives
+$`\kappa \|\nabla w\|^2 \le a(w, w) \le a(u, w) \le R w`. Without a drift, ellipticity gives the
+coercivity with $`\kappa = \lambda`. -/
 private theorem mul_norm_gradient_posPartAbove_sq_le
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hc_nonneg : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), 0 ≤ c x) {κ : ℝ}
@@ -182,12 +204,13 @@ private theorem mul_norm_gradient_posPartAbove_sq_le
     u).trans (hu ⟨_, hw0⟩ hnonneg))
 
 omit [DecidableEq ι] in
-/-- The energy estimate behind Stampacchia's method. For a weak subsolution `u` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ f` with `(u - k)⁺ ∈ H¹₀(Ω)`, whose energy form is coercive on
-`H¹₀(Ω)` with constant `κ > 0`, testing against `w = (u - l)⁺` at a level `l ≥ k` and combining
-coercivity, the Sobolev inequality and Hölder's inequality on the superlevel set `{u > l}` gives
+/-- The energy estimate behind Stampacchia's method. For a weak subsolution {lean}`u` of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le f` with
+$`(u - k)^+ \in H^1_0(\Omega)`, whose energy form is coercive on $`H^1_0(\Omega)` with constant
+$`\kappa > 0`, testing against $`w = (u - l)^+` at a level $`l \ge k` and combining coercivity, the
+Sobolev inequality and Hölder's inequality on the superlevel set $`\{u > l\}` gives
 
-`‖(u - l)⁺‖_{Lˢ} ≤ S² ‖f‖_{Lʳ} / κ · |{u > l}| ^ (1 - 1/r - 1/s)`. -/
+$`\|(u - l)^+\|_{L^s} \le S^2 \|f\|_{L^r} / \kappa \cdot |\{u > l\}|^{1 - 1/r - 1/s}`. -/
 private theorem toReal_eLpNorm_posPartAbove_le
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hc_nonneg : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), 0 ≤ c x) {κ : ℝ} (hκ0 : 0 < κ)
@@ -253,20 +276,22 @@ private theorem toReal_eLpNorm_posPartAbove_le
     nlinarith
 
 omit [DecidableEq ι] in
-/-- **Stampacchia's iteration.** Let `Ω` have finite measure, let `u ∈ W^{1,2}(Ω)` and `k ≥ 0`,
-and suppose that for every level `l ≥ k` the truncation `(u - l)⁺` lies in `Lˢ(Ω)` with
+/-- *Stampacchia's iteration.* Let $`\Omega` have finite measure, let $`u \in W^{1,2}(\Omega)` and
+$`k \ge 0`, and suppose that for every level $`l \ge k` the truncation $`(u - l)^+` lies in
+$`L^s(\Omega)` with
 
-`‖(u - l)⁺‖_{Lˢ} ≤ M |{u > l}| ^ θ`,
+$`\|(u - l)^+\|_{L^s} \le M |\{u > l\}|^{\theta}`,
 
-where `M ≥ 0` and `s θ > 1`. Then almost everywhere in `Ω`
+where $`M \ge 0` and $`s \theta > 1`. Then almost everywhere in $`\Omega`
 
-`u ≤ k + 2 ^ (s θ / (s θ - 1)) M |Ω| ^ (θ - 1/s)`.
+$`u \le k + 2^{s \theta / (s \theta - 1)} M |\Omega|^{\theta - 1/s}`.
 
-Chebyshev's inequality for `(u - l)⁺ ≥ h - l` on `{u > h}` turns the hypothesis into the
-recursion `φ h ≤ (M / (h - l)) ^ s φ l ^ (s θ)` for the measures `φ l = |{u > l}|`, and
-Stampacchia's lemma `TauCeti.apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow` makes `φ` vanish at a
-finite level. The energy estimate supplying the hypothesis depends on the right-hand side of the
-equation; this step does not. -/
+Chebyshev's inequality for $`(u - l)^+ \ge h - l` on $`\{u > h\}` turns the hypothesis into the
+recursion $`\varphi h \le (M / (h - l))^s \varphi l^{s \theta}` for the measures
+$`\varphi(l) = |\{u > l\}|`, and Stampacchia's lemma
+{name}`TauCeti.apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow` makes $`\varphi` vanish at a finite
+level. The energy estimate supplying the hypothesis depends on the right-hand side of the equation;
+this step does not. -/
 theorem ae_value_le_add_of_toReal_eLpNorm_posPartAbove_le (hOmega : mu Omega ≠ ∞)
     {s : ℝ≥0} (hs : 0 < s) {M θ : ℝ} (hM : 0 ≤ M) (hθ : 1 < (s : ℝ) * θ)
     {u : W1p mu Omega 2} {k : ℝ} (hk : 0 ≤ k)
@@ -351,8 +376,8 @@ theorem ae_value_le_add_of_toReal_eLpNorm_posPartAbove_le (hOmega : mu Omega ≠
     filter_upwards [measure_eq_zero_iff_ae_notMem.1 hnull] with x hx
     exact not_lt.1 hx
 
-/-- The exponent facts behind Stampacchia's method: if `s (1 - 1/r) > 2` then `s > 0`,
-`2/s < 1 - 1/r`, `1/r + 1/s ≤ 1` and `β = s (1 - 1/r - 1/s) = s (1 - 1/r) - 1 > 1`. -/
+/-- The exponent facts behind Stampacchia's method: if $`s(1 - 1/r) > 2` then $`s > 0`,
+$`2/s < 1 - 1/r`, $`1/r + 1/s \le 1` and $`\beta = s (1 - 1/r - 1/s) = s (1 - 1/r) - 1 > 1`. -/
 private theorem exponent_facts {r s : ℝ≥0} (hrs : 2 < (s : ℝ) * (1 - (r : ℝ)⁻¹)) :
     0 < (s : ℝ) ∧ 2 / (s : ℝ) < 1 - (r : ℝ)⁻¹ ∧ (r : ℝ)⁻¹ + (s : ℝ)⁻¹ ≤ 1 ∧
       (s : ℝ) * (1 - (r : ℝ)⁻¹ - (s : ℝ)⁻¹) = (s : ℝ) * (1 - (r : ℝ)⁻¹) - 1 ∧
@@ -374,24 +399,26 @@ private theorem exponent_facts {r s : ℝ≥0} (hrs : 2 < (s : ℝ) * (1 - (r : 
   linarith
 
 omit [DecidableEq ι] in
-/-- **Stampacchia's global bound for a coercive energy form.** Let `Ω` have finite measure, and
-let the coefficients `a, b, c` be bounded with `c ≥ 0`, and such that the energy form is coercive
-on `H¹₀(Ω)`, `κ ‖∇v‖² ≤ a(v, v)` with `κ > 0`. Suppose that `W^{1,2}_0(Ω)` satisfies a Sobolev
-inequality `‖v‖_{Lˢ} ≤ S ‖∇v‖_{L²}`, and let `f ∈ Lʳ(Ω)` with `s (1 - 1/r) > 2`. If `u ∈ H¹(Ω)` is
-a weak subsolution of
+/-- *Stampacchia's global bound for a coercive energy form.* Let $`\Omega` have finite measure, and
+let the coefficients $`a, b, c` be bounded with $`c \ge 0`, and such that the energy form is
+coercive on $`H^1_0(\Omega)`, $`\kappa \|\nabla v\|^2 \le a(v, v)` with $`\kappa > 0`. Suppose that
+$`W^{1,2}_0(\Omega)` satisfies a Sobolev inequality $`\|v\|_{L^s} \le S \|\nabla v\|_{L^2}`, and let
+$`f \in L^r(\Omega)` with $`s(1 - 1/r) > 2`. If $`u \in H^1(\Omega)` is a weak subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ f` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le f` in $`\Omega`,
 
-that is `a(u, v) ≤ ∫_Ω f v` for every nonnegative `v ∈ H¹₀(Ω)`, and `u ≤ k` on `∂Ω` for a level
-`k ≥ 0`, in the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then almost everywhere in `Ω`
+that is $`a(u, v) \le \int_{\Omega} f v` for every nonnegative $`v \in H^1_0(\Omega)`, and
+$`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, in the sense that
+$`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + 2 ^ (β / (β - 1)) S² ‖f‖_{Lʳ} / κ · |Ω| ^ (1 - 1/r - 2/s)`, where `β = s (1 - 1/r) - 1`.
+$`u \le k + 2^{\beta / (\beta - 1)} S^2 \|f\|_{L^r} / \kappa \cdot |\Omega|^{1 - 1/r - 2/s}`, where
+$`\beta = s (1 - 1/r) - 1`.
 
-Without a drift, ellipticity gives the coercivity with `κ = λ`
-(`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_zero_drift`); a
-small drift gives it
-with `κ = λ/4`
-(`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_small_drift`). -/
+Without a drift, ellipticity gives the coercivity with $`\kappa = \lambda`
+({name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_zero_drift`); a
+small drift gives it with $`\kappa = \lambda/4`
+({name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_small_drift`).
+-/
 theorem ae_value_le_add_of_forall_eLpNorm_le_of_coercive
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hc_nonneg : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), 0 ≤ c x) {κ : ℝ} (hκ0 : 0 < κ)
@@ -426,13 +453,13 @@ theorem ae_value_le_add_of_forall_eLpNorm_le_of_coercive
   ring
 
 omit [DecidableEq ι] in
-/-- The Sobolev inequality behind the scale-invariant bounds: for `0 < δ < min (1/n) (1/2)`,
-every `v ∈ W^{1,2}_0(Ω)` lies in `Lˢ(Ω)` with `s = (1/2 - δ)⁻¹`, and
+/-- The Sobolev inequality behind the scale-invariant bounds: for $`0 < \delta < \min (1/n) (1/2)`,
+every $`v \in W^{1,2}_0(\Omega)` lies in $`L^s(\Omega)` with $`s = (1/2 - \delta)^{-1}`, and
 
-`‖v‖_{Lˢ} ≤ K |Ω| ^ (1/n - δ) ‖∇v‖_{L²}`,
+$`\|v\|_{L^s} \le K |\Omega|^{1/n - \delta} \|\nabla v\|_{L^2}`,
 
-with `K > 0` depending only on `n`, `δ` and the normalization of `mu`. This is
-`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt` at `p = 2`. -/
+with $`K > 0` depending only on $`n`, {lean}`δ` and the normalization of {lean}`mu`. This is
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt` at $`p = 2`. -/
 theorem exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow [Nonempty ι] {δ : ℝ}
     (hδ0 : 0 < δ) (hδn : δ < (Fintype.card ι : ℝ)⁻¹) (hδ2 : δ < 2⁻¹) :
     ∃ K : ℝ, 0 < K ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}, mu Omega ≠ ∞ →
@@ -468,12 +495,14 @@ theorem exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow [Nonempty �
     ← measureReal_def]
 
 omit [DecidableEq ι] in
-/-- **The Sobolev inequality on `W^{1,2}_0(Ω)` dual to an exponent `r > max(2, n)`.** If `Ω` has
-finite measure and `max(2, n) < r`, then the exponent `q` with `1/r + 1/q = 1/2` admits a
-constant `S` with `‖v‖_{L^q} ≤ S ‖∇v‖₂` for every `v ∈ W^{1,2}_0(Ω)`. The hypothesis
-`n < r.toReal` already forces `r < ∞`. Hölder's inequality with the exponents `r`, `2` and `q`
-then bounds `∫ |b| |∇w| |v|` for `b ∈ Lʳ(Ω)`, `w ∈ W^{1,2}(Ω)` and `v ∈ W^{1,2}_0(Ω)`. This is
-the case `δ = 1/r` of `TauCeti.PDE.exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow`. -/
+/-- *The Sobolev inequality on $`W^{1,2}_0(\Omega)` dual to an exponent $`r > \max(2, n)`.* If
+$`\Omega` has finite measure and $`\max(2, n) < r`, then the exponent $`q` with $`1/r + 1/q = 1/2`
+admits a constant $`S` with $`\|v\|_{L^q} \le S \|\nabla v\|_2` for every
+$`v \in W^{1,2}_0(\Omega)`. The hypothesis $`n` < {lean}`r.toReal` already forces $`r < \infty`.
+Hölder's inequality with the exponents {lean}`r`, $`2` and $`q` then bounds
+$`\int |b| |\nabla w| |v|` for $`b \in L^r(\Omega)`, $`w \in W^{1,2}(\Omega)` and
+$`v \in W^{1,2}_0(\Omega)`. This is the case $`\delta = 1/r` of
+{name}`TauCeti.PDE.exists_forall_eLpNorm_value_le_toNNReal_mul_measureReal_rpow`. -/
 theorem exists_inv_add_inv_eq_and_forall_eLpNorm_value_le_of_measure_ne_top [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)} (hOmega : mu Omega ≠ ∞) {r : ℝ≥0∞} (hr2 : 2 < r)
     (hn : (Fintype.card ι : ℝ) < r.toReal) :
@@ -492,9 +521,9 @@ theorem exists_inv_add_inv_eq_and_forall_eLpNorm_value_le_of_measure_ne_top [Non
     ENNReal.toReal_add (by simpa) (by simpa)]
   simp [Real.coe_toNNReal _ (inv_nonneg.2 (sub_pos.2 hδ2).le)]
 
-/-- The Sobolev exponents used in the scale-invariant bounds: for `0 ≤ θ < min (1/n) (1/2)` there
-are `δ` with `θ < δ < min (1/n) (1/2)`, and then `s = (1/2 - δ)⁻¹` satisfies `1/s = 1/2 - δ` and
-`s (1/2 - θ) > 1`. -/
+/-- The Sobolev exponents used in the scale-invariant bounds: for $`0 \le \theta < \min (1/n) (1/2)`
+there are $`\delta` with $`\theta < \delta < \min (1/n) (1/2)`, and then $`s = (1/2 - \delta)^{-1}`
+satisfies $`1/s = 1/2 - \delta` and $`s (1/2 - \theta) > 1`. -/
 theorem exists_sobolev_exponent {n : ℕ} {θ : ℝ} (hθ : 0 ≤ θ) (hθn : θ < (n : ℝ)⁻¹)
     (hθ2 : θ < 2⁻¹) :
     ∃ δ : ℝ, 0 < δ ∧ δ < (n : ℝ)⁻¹ ∧ δ < 2⁻¹ ∧
@@ -512,12 +541,15 @@ theorem exists_sobolev_exponent {n : ℕ} {θ : ℝ} (hθ : 0 ≤ θ) (hθn : θ
 /-! ### Stampacchia's bound from the energy inequality of the truncations -/
 
 omit [DecidableEq ι] in
-/-- The energy estimate of Stampacchia's method with a scalar datum `g ∈ L^{q/2}` and a datum
-`F ∈ L^q` in divergence form. If the truncation `w = (u - l)⁺` satisfies
-`λ ‖∇w‖² ≤ ∫ g w - ∫ ⟪F, ∇w⟫`, then Hölder's inequality on `A = {u > l}`, off which `w` and `∇w`
-vanish, and the Sobolev inequality `‖w‖_s ≤ S ‖∇w‖₂` give
+/-- The energy estimate of Stampacchia's method with a scalar datum $`g \in L^{q/2}` and a datum
+$`F \in L^q` in divergence form. If the truncation $`w = (u - l)^+` satisfies
+$`\lambda \|\nabla w\|^2 \le \int g w - \int \langle F, \nabla w \rangle`, then Hölder's inequality
+on $`A = \{u > l\}`, off which $`w` and $`\nabla w` vanish, and the Sobolev inequality
+$`\|w\|_s \le S \|\nabla w\|_2` give
 
-`‖w‖_s ≤ S (S ‖g‖_{q/2} |Ω| ^ ρ + ‖F‖_q) / λ · |A| ^ (1/2 - 1/q)`, where `ρ = 1/2 - 1/q - 1/s`. -/
+$`\|w\|_s \le S (S \|g\|_{q/2} |\Omega|^{\rho} + \|F\|_q) / \lambda \cdot |A|^{1/2 - 1/q}`, where
+$`\rho = 1/2 - 1/q - 1/s`.
+-/
 private theorem toReal_eLpNorm_posPartAbove_le_of_mul_norm_gradient_sq_le
     (hOmega : mu Omega ≠ ∞) {q s S : ℝ≥0} (hq : 2 < (q : ℝ))
     (hqs : 1 < (s : ℝ) * (2⁻¹ - (q : ℝ)⁻¹))
@@ -644,22 +676,23 @@ private theorem toReal_eLpNorm_posPartAbove_le_of_mul_norm_gradient_sq_le
     _ = _ := by ring
 
 omit [DecidableEq ι] in
-/-- **Stampacchia's bound from the energy inequality of the truncations.** Let `Ω` have finite
-measure and satisfy a Sobolev inequality `‖v‖_s ≤ S ‖∇v‖₂` on `W^{1,2}_0(Ω)`, let `q > 2` with
-`s (1/2 - 1/q) > 1`, and let `g ∈ L^{q/2}(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`. Let `u ∈ H¹(Ω)` with
-`(u - k)⁺ ∈ H¹₀(Ω)` for a level `k ≥ 0`, and suppose that at every level `l ≥ k` the truncation
-`w = (u - l)⁺` satisfies
+/-- *Stampacchia's bound from the energy inequality of the truncations.* Let $`\Omega` have finite
+measure and satisfy a Sobolev inequality $`\|v\|_s \le S \|\nabla v\|_2` on $`W^{1,2}_0(\Omega)`,
+let $`q > 2` with $`s(1/2 - 1/q) > 1`, and let $`g \in L^{q/2}(\Omega)` and
+$`F \in L^q(\Omega; \mathbb{R}^n)`. Let $`u \in H^1(\Omega)` with $`(u - k)^+ \in H^1_0(\Omega)` for
+a level $`k \ge 0`, and suppose that at every level $`l \ge k` the truncation $`w = (u - l)^+`
+satisfies
 
-`λ ‖∇w‖² ≤ ∫_Ω g w - ∫_Ω ⟪F, ∇w⟫`.
+$`\lambda \|\nabla w\|^2 \le \int_{\Omega} g w - \int_{\Omega} \langle F, \nabla w \rangle`.
 
-Then almost everywhere in `Ω`
+Then almost everywhere in $`\Omega`
 
-`u ≤ k + 2 ^ (β / (β - 1)) S (S ‖g‖_{q/2} |Ω| ^ ρ + ‖F‖_q) / λ · |Ω| ^ ρ`,
+$`u \le k + 2^{\beta / (\beta - 1)} S (S \|g\|_{q/2} |\Omega|^{\rho} + \|F\|_q) / \lambda \cdot |\Omega|^{\rho}`,
 
-where `β = s (1/2 - 1/q)` and `ρ = 1/2 - 1/q - 1/s`. For a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u ≤ g + ∂ᵢFⁱ` with uniformly elliptic `a` and `c ≥ 0` the energy inequality is
-the subsolution inequality tested against `w`; with a drift it holds above a level where the
-drift term can be absorbed. -/
+where $`\beta = s (1/2 - 1/q)` and $`\rho = 1/2 - 1/q - 1/s`. For a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) + c u \le g + \partial_i F^i` with uniformly elliptic $`a` and
+$`c \ge 0` the energy inequality is the subsolution inequality tested against $`w`; with a drift it
+holds above a level where the drift term can be absorbed. -/
 theorem ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le
     (hOmega : mu Omega ≠ ∞) {q s S : ℝ≥0} (hq : 2 < (q : ℝ))
     (hqs : 1 < (s : ℝ) * (2⁻¹ - (q : ℝ)⁻¹))
@@ -696,16 +729,18 @@ theorem ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le
   congr 3
 
 omit [DecidableEq ι] in
-/-- **Stampacchia's bound from the energy inequality of the truncations, in every dimension.**
-Let `n ≥ 1` be the dimension and let `q > n` with `q > 2`. There is `C > 0`, depending only on
-`n`, `q` and the normalization of the additive Haar measure `mu`, with the following property. Let
-`Ω` have finite measure, let `λ > 0`, `g ∈ L^{q/2}(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)`
-with `(u - k)⁺ ∈ H¹₀(Ω)` for a level `k ≥ 0`. If at every level `l ≥ k` the truncation
-`w = (u - l)⁺` satisfies `λ ‖∇w‖² ≤ ∫_Ω g w - ∫_Ω ⟪F, ∇w⟫`, then almost everywhere in `Ω`
+/-- *Stampacchia's bound from the energy inequality of the truncations, in every dimension.* Let
+$`n \ge 1` be the dimension and let $`q > n` with $`q > 2`. There is $`C > 0`, depending only on
+$`n`, {lean}`q` and the normalization of the additive Haar measure {lean}`mu`, with the following
+property. Let $`\Omega` have finite measure, let $`\lambda > 0`, $`g \in L^{q/2}(\Omega)` and
+$`F \in L^q(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` with $`(u - k)^+ \in H^1_0(\Omega)`
+for a level $`k \ge 0`. If at every level $`l \ge k` the truncation $`w = (u - l)^+` satisfies
+$`\lambda \|\nabla w\|^2 \le \int_{\Omega} g w - \int_{\Omega} \langle F, \nabla w \rangle`, then
+almost everywhere in $`\Omega`
 
-`u ≤ k + C (‖g‖_{q/2} |Ω| ^ (2/n - 2/q) + ‖F‖_q |Ω| ^ (1/n - 1/q)) / λ`.
+$`u \le k + C (\|g\|_{q/2} |\Omega|^{2/n - 2/q} + \|F\|_q |\Omega|^{1/n - 1/q}) / \lambda`.
 
-Both terms are invariant under dilations of `Ω`. -/
+Both terms are invariant under dilations of $`\Omega`. -/
 theorem exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le [Nonempty ι]
     {q : ℝ≥0} (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)} {lam : ℝ}
@@ -777,25 +812,29 @@ theorem exists_ae_value_le_add_of_forall_mul_norm_gradient_posPartAbove_sq_le [N
 
 /-! ### The scale-invariant bounds for a scalar right-hand side -/
 
-/-- **Stampacchia's global bound with a small drift, in every dimension.** Let `n ≥ 1` be the
-dimension and let `r > 1` with `r > n/2`. There is `C > 0`, depending only on `n`, `r` and the
-normalization of the additive Haar measure `mu`, with the following property. Let `Ω` have finite
-measure, let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `b` be
-measurable with `‖b‖ ≤ β`, let `c` be bounded, measurable and nonnegative, and let `f ∈ Lʳ(Ω)`.
-Suppose that the drift is small on `H¹₀(Ω)`, `2β ‖v‖_{L²} ≤ λ ‖∇v‖_{L²}`, as it is when `2βP ≤ λ`
-for a Poincaré constant `P` of `Ω`. If `u ∈ H¹(Ω)` is a weak subsolution of
+/-- *Stampacchia's global bound with a small drift, in every dimension.* Let $`n \ge 1` be the
+dimension and let $`r > 1` with $`r > n/2`. There is $`C > 0`, depending only on $`n`, {lean}`r` and
+the normalization of the additive Haar measure {lean}`mu`, with the following property. Let
+$`\Omega` have finite measure, let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`0 < \lambda \le \Lambda`, let $`b` be measurable with $`\|b\| \le \beta`, let $`c` be
+bounded, measurable and nonnegative, and let $`f \in L^r(\Omega)`. Suppose that the drift is small
+on $`H^1_0(\Omega)`, $`2\beta \|v\|_{L^2} \le \lambda \|\nabla v\|_{L^2}`, as it is when
+$`2\beta P \le \lambda` for a Poincaré constant $`P` of $`\Omega`. If $`u \in H^1(\Omega)` is a weak
+subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ f` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le f` in $`\Omega`
 
-with `u ≤ k` on `∂Ω` for a level `k ≥ 0`, in the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then almost
-everywhere in `Ω`
+with $`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, in the sense that
+$`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + C ‖f‖_{Lʳ(Ω)} / λ · |Ω| ^ (2/n - 1/r)`.
+$`u \le k + C \|f\|_{L^r(\Omega)} / \lambda \cdot |\Omega|^{2/n - 1/r}`.
 
-The bound is invariant under dilations of `Ω`. The Sobolev inequality behind it is the one on
-sets of finite measure, `TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`,
-which holds in every dimension; the small drift is absorbed by Gårding's inequality
-(`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_small_drift`). -/
+The bound is invariant under dilations of $`\Omega`. The Sobolev inequality behind it is the one on
+sets of finite measure,
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`, which holds in every
+dimension; the small drift is absorbed by Gårding's inequality
+({name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_small_drift`).
+-/
 theorem exists_ae_value_le_add_mul_div_mul_rpow_drift [Nonempty ι] {r : ℝ≥0} (hr : 1 < r)
     (hrn : (Fintype.card ι : ℝ) < 2 * r) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -845,19 +884,21 @@ theorem exists_ae_value_le_add_mul_div_mul_rpow_drift [Nonempty ι] {r : ℝ≥0
     NNReal.coe_ofNat, div_mul_cancel_left₀ two_ne_zero]
   field_simp
 
-/-- **Global boundedness of weak Dirichlet solutions with a small drift, in every dimension.** Let
-`n ≥ 1` be the dimension and let `r > 1` with `r > n/2`. There is `C > 0`, depending only on `n`,
-`r` and the normalization of `mu`, such that on every `Ω` of finite measure, for measurable,
-uniformly elliptic `a` with constants `0 < λ ≤ Λ`, measurable `b` with `‖b‖ ≤ β`, small on
-`H¹₀(Ω)` in the sense that `2β ‖v‖_{L²} ≤ λ ‖∇v‖_{L²}`, and bounded, measurable, nonnegative `c`,
-the weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f` with
-`f ∈ Lʳ(Ω)`, that is `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, satisfies, almost everywhere in
-`Ω`,
+/-- *Global boundedness of weak Dirichlet solutions with a small drift, in every dimension.* Let
+$`n \ge 1` be the dimension and let $`r > 1` with $`r > n/2`. There is $`C > 0`, depending only on
+$`n`, {lean}`r` and the normalization of {lean}`mu`, such that on every $`\Omega` of finite measure,
+for measurable, uniformly elliptic $`a` with constants $`0 < \lambda \le \Lambda`, measurable $`b`
+with $`\|b\| \le \beta`, small on $`H^1_0(\Omega)` in the sense that
+$`2\beta \|v\|_{L^2} \le \lambda \|\nabla v\|_{L^2}`, and bounded, measurable, nonnegative $`c`, the
+weak solution $`u \in H^1_0(\Omega)` of the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f` with $`f \in L^r(\Omega)`, that is
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`, satisfies, almost everywhere in
+$`\Omega`,
 
-`|u| ≤ C ‖f‖_{Lʳ(Ω)} / λ · |Ω| ^ (2/n - 1/r)`.
+$`|u| \le C \|f\|_{L^r(\Omega)} / \lambda \cdot |\Omega|^{2/n - 1/r}`.
 
-This is the two-sided form of `TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_drift` at the
-level `k = 0`, applied to `u` and to `-u`. -/
+This is the two-sided form of {name}`TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_drift` at
+the level $`k = 0`, applied to $`u` and to $`-u`. -/
 theorem exists_ae_abs_value_le_mul_div_mul_rpow_drift [Nonempty ι] {r : ℝ≥0} (hr : 1 < r)
     (hrn : (Fintype.card ι : ℝ) < 2 * r) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -898,22 +939,24 @@ theorem exists_ae_abs_value_le_mul_div_mul_rpow_drift [Nonempty ι] {r : ℝ≥0
   simpa only [zero_add] using (W1p.ae_abs_value_le_iff subset_rfl).2 ⟨hup, hlo⟩
 
 open Metric in
-/-- **Stampacchia's bound on a ball with a small drift.** Let `n ≥ 1` be the dimension and let
-`r > 1` with `r > n/2`. There is `K > 0`, depending only on `n`, `r` and the normalization of
-`mu`, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`B = B(x₀, ρ)` with constants `λ, Λ`, let `b` be measurable with `‖b‖ ≤ β` on `B` and `2βρ ≤ λ`,
-let `c` be measurable, bounded and nonnegative on `B`, and let `f ∈ Lʳ(B)`. Then there is a weak
-solution `w ∈ H¹₀(B)` of the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼw) + bⁱ ∂ᵢw + c w = f` in `B`, that is
-`a(w, v) = ∫_B f v` for every `v ∈ H¹₀(B)`, with
+/-- *Stampacchia's bound on a ball with a small drift.* Let $`n \ge 1` be the dimension and let
+$`r > 1` with $`r > n/2`. There is $`K > 0`, depending only on $`n`, {lean}`r` and the normalization
+of {lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`B = B(x_0, \rho)` with constants $`\lambda, \Lambda`, let $`b` be measurable with
+$`\|b\| \le \beta` on $`B` and $`2\beta\rho \le \lambda`, let $`c` be measurable, bounded and
+nonnegative on $`B`, and let $`f \in L^r(B)`. Then there is a weak solution $`w \in H^1_0(B)` of the
+Dirichlet problem $`-\partial_i(a^{ij} \partial_j w) + b^i \partial_i w + c w = f` in $`B`, that is
+$`a(w, v) = \int_B f v` for every $`v \in H^1_0(B)`, with
 
-`|w| ≤ K ρ^(2 - n/r) ‖f‖_{Lʳ(B)} / λ` almost everywhere on `B`.
+$`|w| \le K \rho^{2 - n/r} \|f\|_{L^r(B)} / \lambda` almost everywhere on $`B`.
 
-The smallness `2βρ ≤ λ` makes the drift small against the Poincaré constant `ρ` of the ball
-(`TauCeti.W1p.norm_value_le_mul_norm_gradient_of_eq_ball`), so the energy form is coercive on
-`H¹₀(B)` (`TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_poincare`) and
-Lax--Milgram gives `w`; the bound is
-`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift` on the ball, where
-`|B|^(2/n - 1/r)` is a multiple of `ρ^(2 - n/r)`. -/
+The smallness $`2\beta\rho \le \lambda` makes the drift small against the Poincaré constant $`\rho`
+of the ball ({name}`TauCeti.W1p.norm_value_le_mul_norm_gradient_of_eq_ball`), so the energy form is
+coercive on $`H^1_0(B)`
+({name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_poincare`) and
+Lax--Milgram gives $`w`; the bound is
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift` on the ball, where
+$`|B|^{2/n - 1/r}` is a multiple of $`\rho^{2 - n/r}`. -/
 theorem exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder [Nonempty ι] {r : ℝ≥0}
     (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) :
     ∃ K : ℝ, 0 < K ∧ ∀ {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -974,16 +1017,17 @@ theorem exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder [Nonempty
   ring
 
 open Metric in
-/-- **Stampacchia's bound on a ball.** Let `n ≥ 1` be the dimension and let `r > 1` with
-`r > n/2`. There is `K > 0`, depending only on `n`, `r` and the normalization of `mu`, such that
-the following holds. Let `a` be measurable and uniformly elliptic on `B = B(x₀, ρ)` with constants
-`λ, Λ`, and let `f ∈ Lʳ(B)`. Then there is a weak solution `w ∈ H¹₀(B)` of the Dirichlet problem
-`-∂ᵢ(aⁱʲ ∂ⱼw) = f` in `B`, that is `a(w, v) = ∫_B f v` for every `v ∈ H¹₀(B)`, with
+/-- *Stampacchia's bound on a ball.* Let $`n \ge 1` be the dimension and let $`r > 1` with
+$`r > n/2`. There is $`K > 0`, depending only on $`n`, {lean}`r` and the normalization of
+{lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`B = B(x_0, \rho)` with constants $`\lambda, \Lambda`, and let $`f \in L^r(B)`. Then there is a
+weak solution $`w \in H^1_0(B)` of the Dirichlet problem $`-\partial_i(a^{ij} \partial_j w) = f` in
+$`B`, that is $`a(w, v) = \int_B f v` for every $`v \in H^1_0(B)`, with
 
-`|w| ≤ K ρ^(2 - n/r) ‖f‖_{Lʳ(B)} / λ` almost everywhere on `B`.
+$`|w| \le K \rho^{2 - n/r} \|f\|_{L^r(B)} / \lambda` almost everywhere on $`B`.
 
-This is the case `b = 0`, `c = 0` of
-`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder`. -/
+This is the case $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder`. -/
 theorem exists_forall_energyFormH1_eq_setIntegral_ae_abs_le [Nonempty ι] {r : ℝ≥0}
     (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) :
     ∃ K : ℝ, 0 < K ∧ ∀ {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -1007,21 +1051,23 @@ theorem exists_forall_energyFormH1_eq_setIntegral_ae_abs_le [Nonempty ι] {r : �
 
 /-! ### A right-hand side in divergence form -/
 
-/-- **Stampacchia's global bound for a right-hand side in divergence form.** Let `Ω` have finite
-measure, let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let
-`c` be bounded, measurable and nonnegative. Suppose that `W^{1,2}_0(Ω)` satisfies a Sobolev
-inequality `‖v‖_{Lˢ} ≤ S ‖∇v‖_{L²}`, and let `F ∈ L^q(Ω; ℝⁿ)` with `q ≥ 2` and
-`s (1/2 - 1/q) > 1`. If `u ∈ H¹(Ω)` is a weak subsolution of
+/-- *Stampacchia's global bound for a right-hand side in divergence form.* Let $`\Omega` have finite
+measure, let {lean}`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, and let {lean}`c` be bounded, measurable and nonnegative. Suppose that
+$`W^{1,2}_0(\Omega)` satisfies a Sobolev inequality $`\|v\|_{L^s} \le S \|\nabla v\|_{L^2}`, and let
+$`F \in L^q(\Omega; \mathbb{R}^n)` with $`q \ge 2` and $`s(1/2 - 1/q) > 1`. If $`u \in H^1(\Omega)`
+is a weak subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u ≤ ∂ᵢFⁱ` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + c u \le \partial_i F^i` in $`\Omega`,
 
-that is `a(u, v) ≤ -∫_Ω F · ∇v` for every nonnegative `v ∈ H¹₀(Ω)`, and `u ≤ k` on `∂Ω` for a
-level `k ≥ 0`, in the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then almost everywhere in `Ω`
+that is $`a(u, v) \le -\int_{\Omega} F \cdot \nabla v` for every nonnegative $`v \in H^1_0(\Omega)`,
+and $`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, in the sense that
+$`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + 2 ^ (β / (β - 1)) S ‖F‖_{L^q} / λ · |Ω| ^ (1/2 - 1/q - 1/s)`, where
-`β = s (1/2 - 1/q)`.
+$`u \le k + 2^{\beta / (\beta - 1)} S \|F\|_{L^q} / \lambda \cdot |\Omega|^{1/2 - 1/q - 1/s}`, where
+$`\beta = s (1/2 - 1/q)`.
 
-No regularity of `∂Ω` or of the coefficients beyond measurability is needed. -/
+No regularity of $`\partial\Omega` or of the coefficients beyond measurability is needed. -/
 theorem UniformlyEllipticOn.ae_value_le_add_of_forall_eLpNorm_le_divergence
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -1066,24 +1112,25 @@ theorem UniformlyEllipticOn.ae_value_le_add_of_forall_eLpNorm_le_divergence
   rw [eLpNorm_zero, ENNReal.toReal_zero, mul_zero, zero_mul, zero_add]
   ring
 
-/-- **Stampacchia's global bound for a right-hand side in divergence form, in every dimension.**
-Let `n ≥ 1` be the dimension and let `q > n` with `q > 2`. There is `C > 0`, depending only on
-`n`, `q` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `Ω` have finite measure, let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `c` be bounded, measurable and nonnegative, and let `F ∈ L^q(Ω; ℝⁿ)`. If
-`u ∈ H¹(Ω)` is a weak subsolution of
+/-- *Stampacchia's global bound for a right-hand side in divergence form, in every dimension.* Let
+$`n \ge 1` be the dimension and let $`q > n` with $`q > 2`. There is $`C > 0`, depending only on
+$`n`, {lean}`q` and the normalization of the additive Haar measure {lean}`mu`, with the following
+property. Let $`\Omega` have finite measure, let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda`, let $`c` be bounded, measurable and
+nonnegative, and let $`F \in L^q(\Omega; \mathbb{R}^n)`. If $`u \in H^1(\Omega)` is a weak
+subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u ≤ ∂ᵢFⁱ` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) + c u \le \partial_i F^i` in $`\Omega`
 
-with `u ≤ k` on `∂Ω` for a level `k ≥ 0`, in the sense that `(u - k)⁺ ∈ H¹₀(Ω)`, then almost
-everywhere in `Ω`
+with $`u \le k` on $`\partial\Omega` for a level $`k \ge 0`, in the sense that
+$`(u - k)^+ \in H^1_0(\Omega)`, then almost everywhere in $`\Omega`
 
-`u ≤ k + C ‖F‖_{L^q(Ω)} / λ · |Ω| ^ (1/n - 1/q)`.
+$`u \le k + C \|F\|_{L^q(\Omega)} / \lambda \cdot |\Omega|^{1/n - 1/q}`.
 
-The bound is invariant under dilations of `Ω`; on a ball of radius `ρ` the factor
-`|Ω| ^ (1/n - 1/q)` is a multiple of the Morrey gain `ρ ^ (1 - n/q)`. The condition `q > 2`
-matters only for `n = 1`; it comes from the Sobolev exponents `s = (1/2 - δ)⁻¹`, `δ < 1/2`, which
-the method needs to satisfy `s (1/2 - 1/q) > 1`. -/
+The bound is invariant under dilations of $`\Omega`; on a ball of radius $`\rho` the factor
+$`|\Omega|^{1/n - 1/q}` is a multiple of the Morrey gain $`\rho^{1 - n/q}`. The condition $`q > 2`
+matters only for $`n = 1`; it comes from the Sobolev exponents $`s = (1/2 - \delta)^{-1}`,
+$`\delta < 1/2`, which the method needs to satisfy $`s(1/2 - 1/q) > 1`. -/
 theorem exists_ae_value_le_add_mul_div_mul_rpow_divergence [Nonempty ι] {q : ℝ≥0}
     (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -1125,18 +1172,19 @@ theorem exists_ae_value_le_add_mul_div_mul_rpow_divergence [Nonempty ι] {q : �
   rw [eLpNorm_zero, ENNReal.toReal_zero, zero_mul, zero_add]
   ring
 
-/-- **Global boundedness of weak Dirichlet solutions with a right-hand side in divergence form,
-in every dimension.** Let `n ≥ 1` be the dimension and let `q > n` with `q > 2`. There is
-`C > 0`, depending only on `n`, `q` and the normalization of `mu`, such that on every `Ω` of
-finite measure, for measurable, uniformly elliptic `a` with constants `0 < λ ≤ Λ` and bounded,
-measurable, nonnegative `c`, the weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u = ∂ᵢFⁱ` with `F ∈ L^q(Ω; ℝⁿ)`, that is `a(u, v) = -∫_Ω F · ∇v` for every
-`v ∈ H¹₀(Ω)`, satisfies, almost everywhere in `Ω`,
+/-- *Global boundedness of weak Dirichlet solutions with a right-hand side in divergence form, in
+every dimension.* Let $`n \ge 1` be the dimension and let $`q > n` with $`q > 2`. There is $`C > 0`,
+depending only on $`n`, {lean}`q` and the normalization of {lean}`mu`, such that on every $`\Omega`
+of finite measure, for measurable, uniformly elliptic $`a` with constants $`0 < \lambda \le \Lambda`
+and bounded, measurable, nonnegative $`c`, the weak solution $`u \in H^1_0(\Omega)` of the Dirichlet
+problem $`-\partial_i(a^{ij} \partial_j u) + c u = \partial_i F^i` with
+$`F \in L^q(\Omega; \mathbb{R}^n)`, that is $`a(u, v) = -\int_{\Omega} F \cdot \nabla v` for every
+$`v \in H^1_0(\Omega)`, satisfies, almost everywhere in $`\Omega`,
 
-`|u| ≤ C ‖F‖_{L^q(Ω)} / λ · |Ω| ^ (1/n - 1/q)`.
+$`|u| \le C \|F\|_{L^q(\Omega)} / \lambda \cdot |\Omega|^{1/n - 1/q}`.
 
-This is the two-sided form of `TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_divergence` at
-the level `k = 0`, applied to `u` and to `-u`. -/
+This is the two-sided form of {name}`TauCeti.PDE.exists_ae_value_le_add_mul_div_mul_rpow_divergence`
+at the level $`k = 0`, applied to $`u` and to $`-u`. -/
 theorem exists_ae_abs_value_le_mul_div_mul_rpow_divergence [Nonempty ι] {q : ℝ≥0}
     (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}

@@ -10,42 +10,50 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Sobolev
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The planar Newtonian potential of `Lᵖ` data lies in `W^{2,p}_loc`
+# The planar Newtonian potential of $`L^p` data lies in $`W^{2,p}_{\mathrm{loc}}`
 
-Let `G = TauCeti.planarNewtonianKernel`, `G(z) = -(2π)⁻¹ log ‖z‖`, be the Newtonian kernel of the
-plane `ℂ`, let `1 < p < ∞` and let `f ∈ Lᵖ(ℂ)` have compact support. This file proves that the
-Newtonian potential `G ⋆ f` has second weak derivatives in `Lᵖ` on every bounded open set `U`: it
-is the value of an element `w` of `W^{2,p}(U)`, and `w` solves Poisson's equation `-Δw = f`
-strongly, the trace of its weak Hessian being `-f` almost everywhere in `U`
-(`TauCeti.exists_wkp_two_value_ae_eq_planarNewtonianKernel_convolution`). No continuity of `f` is
-assumed.
+Let {forward_lean}`G = TauCeti.planarNewtonianKernel`, $`G(z) = -(2\pi)^{-1} \log \|z\|`, be the
+Newtonian kernel of the plane $`\mathbb{C}`, let $`1 < p < \infty` and let $`f \in L^p(\mathbb{C})`
+have compact support. This file proves that the Newtonian potential $`G \star f` has second weak
+derivatives in $`L^p` on every bounded open set $`U`: it is the value of an element $`w` of
+$`W^{2,p}(U)`, and $`w` solves Poisson's equation $`-\Delta w = f` strongly, the trace of its weak
+Hessian being $`-f` almost everywhere in $`U`
+({forward}`TauCeti.exists_wkp_two_value_ae_eq_planarNewtonianKernel_convolution`). No continuity of
+$`f` is assumed.
 
-This is dimension two of the regularity half of the constant-coefficient Calderón–Zygmund theory
-of the Laplacian. The power-law kernel `TauCeti.newtonianKernel n` covers `n = 1` and `n ≥ 3`
-(`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution`); in the plane the fundamental
-solution is logarithmic. Both are cases of `TauCeti.exists_wkp_two_value_ae_eq_convolution`: the
-logarithmic kernel and its derivative are locally integrable
-(`TauCeti.locallyIntegrable_planarNewtonianKernel`,
-`TauCeti.locallyIntegrable_fderiv_planarNewtonianKernel`), integration by parts against it holds
-across the pole (`TauCeti.integral_planarNewtonianKernel_sub_mul_fderiv_eq_neg_fderiv_mul`), and
-`-ΔG = δ` (`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`).
+This is dimension two of the regularity half of the constant-coefficient Calderón–Zygmund theory of
+the Laplacian. The power-law kernel {forward_lean}`TauCeti.newtonianKernel n` covers $`n = 1` and
+$`n \ge 3`
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Sobolev")}`TauCeti.exists_wkp_two_value_ae_eq_newtonianKernel_convolution`);
+in the plane the fundamental solution is logarithmic. Both are cases of
+{name}`TauCeti.exists_wkp_two_value_ae_eq_convolution`: the logarithmic kernel and its derivative
+are locally integrable ({name}`TauCeti.locallyIntegrable_planarNewtonianKernel`,
+{name}`TauCeti.locallyIntegrable_fderiv_planarNewtonianKernel`), integration by parts against it
+holds across the pole
+({name}`TauCeti.integral_planarNewtonianKernel_sub_mul_fderiv_eq_neg_fderiv_mul`), and
+$`-\Delta G = \delta` ({name}`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`).
 
-On a two-dimensional inner product space `E` identified with `ℂ` by a linear isometry `e`, such as
-`ℝ²`, the kernel `G ∘ e` has the same properties: its derivative is locally integrable
-(`TauCeti.locallyIntegrable_fderiv_planarNewtonianKernel_comp`) and integration by parts against it
-holds across the pole (`TauCeti.integral_fderiv_mul_planarNewtonianKernel_comp_sub`), by the change
-of variables `e`. So for `1 ≤ p` and `f ∈ Lᵖ(E)` with compact support the potential `(G ∘ e) ⋆ f`
-lies in `W^{1,p}(U)` on every bounded open set `U`, with weak gradient `D(G ∘ e) ⋆ f`
-(`TauCeti.exists_w1p_value_gradient_ae_eq_planarNewtonianKernel_comp_convolution`); this is the
-regularity in which its trace on the boundary of a Lipschitz domain is defined.
+On a two-dimensional inner product space $`E` identified with $`\mathbb{C}` by a linear isometry
+$`e`, such as $`\mathbb{R}^2`, the kernel $`G \circ e` has the same properties: its derivative is
+locally integrable ({forward}`TauCeti.locallyIntegrable_fderiv_planarNewtonianKernel_comp`) and
+integration by parts against it holds across the pole
+({forward}`TauCeti.integral_fderiv_mul_planarNewtonianKernel_comp_sub`), by the change of variables
+$`e`. So for $`1 \le p` and $`f \in L^p(E)` with compact support the potential
+$`(G \circ e) \star f` lies in $`W^{1,p}(U)` on every bounded open set $`U`, with weak gradient
+$`D(G \circ e) \star f`
+({forward}`TauCeti.exists_w1p_value_gradient_ae_eq_planarNewtonianKernel_comp_convolution`); this is
+the regularity in which its trace on the boundary of a Lipschitz domain is defined.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.3.
 -/
 
@@ -58,11 +66,12 @@ namespace TauCeti
 open MeasureTheory TopologicalSpace
 open scoped Convolution
 
-/-- **The planar Newtonian potential of `Lᵖ` data lies in `W^{2,p}_loc`.** Let `1 < p < ∞` and let
-`f ∈ Lᵖ(ℂ)` have compact support. On every bounded open set `U ⊆ ℂ`, the Newtonian potential
-`G ⋆ f` of the logarithmic kernel `G(z) = -(2π)⁻¹ log ‖z‖` is the value of an element `w` of
-`W^{2,p}(U)`, and `w` solves Poisson's equation `-Δw = f` strongly: the trace of its weak Hessian
-is `-f` almost everywhere in `U`. -/
+/-- *The planar Newtonian potential of $`L^p` data lies in $`W^{2,p}_{\mathrm{loc}}`.* Let
+$`1 < p < \infty` and let $`f \in L^p(\mathbb{C})` have compact support. On every bounded open set
+$`U \subseteq \mathbb{C}`, the Newtonian potential $`G \star f` of the logarithmic kernel
+$`G(z) = -(2\pi)^{-1} \log \|z\|` is the value of an element $`w` of $`W^{2,p}(U)`, and $`w` solves
+Poisson's equation $`-\Delta w = f` strongly: the trace of its weak Hessian is $`-f` almost
+everywhere in {lean}`U`. -/
 theorem exists_wkp_two_value_ae_eq_planarNewtonianKernel_convolution {p : ENNReal}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {f : ℂ → ℝ} (hf : MemLp f p)
     (hfc : HasCompactSupport f) {U : Opens ℂ} (hU : Bornology.IsBounded (U : Set ℂ)) :
@@ -86,7 +95,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (e : E ≃ₗᵢ[ℝ] ℂ)
 
 /-- The derivative of the planar Newtonian kernel in the coordinates of a linear isometry
-`e : E ≃ ℂ` is locally integrable. -/
+$`e : E \simeq \mathbb{C}` is locally integrable. -/
 theorem locallyIntegrable_fderiv_planarNewtonianKernel_comp :
     LocallyIntegrable (fderiv ℝ (planarNewtonianKernel ∘ e)) := by
   have h := locallyIntegrable_fderiv_planarNewtonianKernel
@@ -97,10 +106,11 @@ theorem locallyIntegrable_fderiv_planarNewtonianKernel_comp :
   rw [LinearIsometryEquiv.comp_right_fderiv_apply, ← e.norm_map v]
   exact (fderiv ℝ planarNewtonianKernel (e x)).le_opNorm (e v)
 
-/-- **Integration by parts against the planar Newtonian kernel in isometric coordinates.** For a
-linear isometry `e : E ≃ ℂ` and a `C¹` function `g` with compact support on `E`,
-`∫ ∂ᵥg (x) (G ∘ e)(x - t) dx = -∫ g(x) ∂ᵥ(G ∘ e)(x - t) dx`, although `G ∘ e` is singular at the
-origin. -/
+/-- *Integration by parts against the planar Newtonian kernel in isometric coordinates.* For a
+linear isometry $`e : E \simeq \mathbb{C}` and a $`C^1` function {lean}`g` with compact support on
+{lean}`E`,
+$`\int \partial_v g(x) \, (G \circ e)(x - t) \, dx = -\int g(x) \, \partial_v (G \circ e)(x - t) \, dx`,
+although $`G \circ e` is singular at the origin. -/
 theorem integral_fderiv_mul_planarNewtonianKernel_comp_sub {g : E → ℝ} (hg : ContDiff ℝ 1 g)
     (hc : HasCompactSupport g) (v t : E) :
     ∫ x, fderiv ℝ g x v * (planarNewtonianKernel ∘ e) (x - t) =
@@ -114,11 +124,11 @@ theorem integral_fderiv_mul_planarNewtonianKernel_comp_sub {g : E → ℝ} (hg :
   simp only [Function.comp_apply, LinearIsometryEquiv.comp_right_fderiv_apply]
   simpa only [mul_comm] using h
 
-/-- **The planar Newtonian potential of `Lᵖ` data in isometric coordinates lies in `W^{1,p}_loc`.**
-Let `e : E ≃ ℂ` be a linear isometry, let `1 ≤ p` and let `f ∈ Lᵖ(E)` have compact support. On
-every bounded open set `U ⊆ E`, the Newtonian potential `(G ∘ e) ⋆ f` is the value of an element `u`
-of `W^{1,p}(U)` whose weak gradient is the potential `D(G ∘ e) ⋆ f` of the derivative of the
-kernel. -/
+/-- *The planar Newtonian potential of $`L^p` data in isometric coordinates lies in
+$`W^{1,p}_{\mathrm{loc}}`.* Let $`e : E \simeq \mathbb{C}` be a linear isometry, let $`1 \le p` and
+let $`f \in L^p(E)` have compact support. On every bounded open set $`U \subseteq E`, the Newtonian
+potential $`(G \circ e) \star f` is the value of an element $`u` of $`W^{1,p}(U)` whose weak
+gradient is the potential $`D(G \circ e) \star f` of the derivative of the kernel. -/
 theorem exists_w1p_value_gradient_ae_eq_planarNewtonianKernel_comp_convolution {p : ENNReal}
     [Fact (1 ≤ p)] {f : E → ℝ} (hf : MemLp f p) (hfc : HasCompactSupport f) {U : Opens E}
     (hU : Bornology.IsBounded (U : Set E)) :

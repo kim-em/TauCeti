@@ -11,27 +11,33 @@ public import TauCeti.Analysis.PDE.Incompressible.OseenKernel.Basic
 public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 public import TauCeti.Analysis.Sobolev.GraphStep.Convolution
 import TauCeti.Analysis.PDE.Incompressible.OseenKernel.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convolution with the Oseen kernel on `W^{1,p}`
+# Convolution with the Oseen kernel on $`W^{1,p}`
 
-Let `O_t` be the Oseen kernel (`TauCeti.oseenKernel`) on a finite-dimensional real inner product
-space `E` of dimension `d`, so that `F ↦ O_t ⋆ F` is the operator `e^{tΔ} ℙ div` on matrix fields.
-Convolution commutes with weak derivatives, so for `t > 0`, `1 ≤ p ≤ q ≤ ∞` and `p < ∞` this
-operator maps `W^{1,p}(E; E →L[ℝ] E)` to `W^{1,q}(E; E)`. The `Lᵖ`–`L^q` estimate for the Oseen
-kernel holds for the fields and for their weak derivatives separately. This file bundles the
-operator, `TauCeti.oseenConvolutionW1pL`. It is the counterpart of `TauCeti.oseenConvolutionL` on
-Sobolev spaces.
+Let $`O_t` be the Oseen kernel ({name}`TauCeti.oseenKernel`) on a finite-dimensional real inner
+product space $`E` of dimension $`d`, so that $`F \mapsto O_t \star F` is the operator
+$`e^{t\Delta} \mathbb{P} \operatorname{div}` on matrix fields. Convolution commutes with weak
+derivatives, so for $`t > 0`, $`1 \le p \le q \le \infty` and $`p < \infty` this operator maps
+$`W^{1,p}(E; E \to E)` (continuous $`\mathbb{R}`-linear endomorphisms of $`E`) to $`W^{1,q}(E; E)`.
+The $`L^p`–$`L^q` estimate for the Oseen kernel holds for the fields and for their weak derivatives
+separately. This file bundles the operator, {forward}`TauCeti.oseenConvolutionW1pL`. It is the
+counterpart of {name}`TauCeti.oseenConvolutionL` on Sobolev spaces.
 
 ## Main declarations
 
-* `TauCeti.oseenConvolutionW1pL`: the operator `F ↦ O_t ⋆ F` from `W^{1,p}` to `W^{1,q}`,
-  represented by the pointwise convolution (`TauCeti.coeFn_prev_oseenConvolutionW1pL`), with weak
-  derivative `O_t ⋆ DF` (`TauCeti.coeFn_weakFDeriv_oseenConvolutionW1pL`).
-* `TauCeti.exists_norm_oseenConvolutionW1pL_apply_le`: the bounds on the field and on its weak
-  derivative, with one constant for all `t`, `p` and `q`.
-* `TauCeti.continuousOn_oseenConvolutionW1pL_apply`: strong continuity in `t > 0`, `q < ∞`, and
-  `TauCeti.continuousOn_oseenConvolutionW1pL_mul_apply` for `t ↦ O_{νt} ⋆ F` into `H¹`.
+* {forward}`TauCeti.oseenConvolutionW1pL`: the operator $`F \mapsto O_t \star F` from $`W^{1,p}` to
+  $`W^{1,q}`, represented by the pointwise convolution
+  ({forward}`TauCeti.coeFn_prev_oseenConvolutionW1pL`), with weak derivative $`O_t \star DF`
+  ({forward}`TauCeti.coeFn_weakFDeriv_oseenConvolutionW1pL`).
+* {forward}`TauCeti.exists_norm_oseenConvolutionW1pL_apply_le`: the bounds on the field and on its
+  weak derivative, with one constant for all $`t`, $`p` and $`q`.
+* {forward}`TauCeti.continuousOn_oseenConvolutionW1pL_apply`: strong continuity in $`t > 0`,
+  $`q < \infty`, and {forward}`TauCeti.continuousOn_oseenConvolutionW1pL_mul_apply` for
+  $`t \mapsto O_{\nu t} \star F` into $`H^1`.
 -/
 
 public section
@@ -46,9 +52,10 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {t : ℝ}
 
-/-- **Convolution with the Oseen kernel on Sobolev spaces**, the operator `F ↦ O_t ⋆ F` from matrix
-fields in `W^{1,p}` to vector fields in `W^{1,q}`, for `1 ≤ p ≤ q ≤ ∞`, `p < ∞` and `t > 0`. This is
-the operator `e^{tΔ} ℙ div`. For `t ≤ 0` it is defined to be `0`. -/
+/-- *Convolution with the Oseen kernel on Sobolev spaces*, the operator $`F \mapsto O_t \star F`
+from matrix fields in $`W^{1,p}` to vector fields in $`W^{1,q}`, for $`1 \le p \le q \le \infty`,
+$`p < \infty` and $`t > 0`. This is the operator $`e^{t\Delta} \mathbb{P} \operatorname{div}`. For
+$`t \le 0` it is defined to be $`0`. -/
 def oseenConvolutionW1pL (hp : p ≠ ∞) (hpq : p ≤ q) (t : ℝ) :
     WeakDerivStep volume ⊤ p (ContinuousLinearMap.id ℝ
         (Lp (E →L[ℝ] E) p ((volume : Measure E).restrict (⊤ : Opens E)))) →L[ℝ]
@@ -60,7 +67,7 @@ def oseenConvolutionW1pL (hp : p ≠ ∞) (hpq : p ≤ q) (t : ℝ) :
   else 0
 
 /-- At a positive time the operator is convolution with the Oseen kernel
-(`MeasureTheory.MemLp.convolutionW1pL`). -/
+({name}`MeasureTheory.MemLp.convolutionW1pL`). -/
 theorem oseenConvolutionW1pL_of_pos (hp : p ≠ ∞) (hpq : p ≤ q) (ht : 0 < t) :
     oseenConvolutionW1pL (E := E) hp hpq t =
       MemLp.convolutionW1pL (V := E →L[ℝ] E) (W := E)
@@ -69,14 +76,14 @@ theorem oseenConvolutionW1pL_of_pos (hp : p ≠ ∞) (hpq : p ≤ q) (ht : 0 < t
         (ENNReal.inv_one_add_inv_sub_inv_spec Fact.out hpq).2.1 :=
   dite_eq_left ht
 
-/-- At nonpositive times the operator is `0`. -/
+/-- At nonpositive times the operator is $`0`. -/
 @[simp]
 theorem oseenConvolutionW1pL_of_nonpos (hp : p ≠ ∞) (hpq : p ≤ q) (ht : t ≤ 0) :
     oseenConvolutionW1pL (E := E) hp hpq t = 0 :=
   dite_eq_right ht.not_gt
 
 /-- At a positive time the operator is represented by the pointwise convolution
-`x ↦ ∫ y, O_t(y) (F (x - y)) dy`. -/
+$`x \mapsto \int O_t(y)(F(x - y)) \, dy`. -/
 theorem coeFn_prev_oseenConvolutionW1pL (hp : p ≠ ∞) (hpq : p ≤ q) (ht : 0 < t)
     (F : WeakDerivStep volume ⊤ p (ContinuousLinearMap.id ℝ
       (Lp (E →L[ℝ] E) p ((volume : Measure E).restrict (⊤ : Opens E))))) :
@@ -86,8 +93,8 @@ theorem coeFn_prev_oseenConvolutionW1pL (hp : p ≠ ∞) (hpq : p ≤ q) (ht : 0
   rw [oseenConvolutionW1pL_of_pos hp hpq ht]
   exact MemLp.coeFn_prev_convolutionW1pL (V := E →L[ℝ] E) (W := E) _ _ _ _ F
 
-/-- At a positive time the weak derivative of `O_t ⋆ F` is `O_t ⋆ DF`, represented by the pointwise
-convolution `x ↦ ∫ y, O_t(y) ∘L DF(x - y) dy`. -/
+/-- At a positive time the weak derivative of $`O_t \star F` is $`O_t \star DF`, represented by the
+pointwise convolution $`x \mapsto \int O_t(y) \circ DF(x - y) \, dy`. -/
 theorem coeFn_weakFDeriv_oseenConvolutionW1pL (hp : p ≠ ∞) (hpq : p ≤ q) (ht : 0 < t)
     (F : WeakDerivStep volume ⊤ p (ContinuousLinearMap.id ℝ
       (Lp (E →L[ℝ] E) p ((volume : Measure E).restrict (⊤ : Opens E))))) :
@@ -97,10 +104,11 @@ theorem coeFn_weakFDeriv_oseenConvolutionW1pL (hp : p ≠ ∞) (hpq : p ≤ q) (
   rw [oseenConvolutionW1pL_of_pos hp hpq ht]
   exact MemLp.coeFn_weakFDeriv_convolutionW1pL (V := E →L[ℝ] E) (W := E) _ _ _ _ F
 
-/-- **The estimate for `e^{tΔ} ℙ div` on Sobolev spaces.** There is a constant `C`, independent of
-`t`, `p` and `q`, such that for `t > 0`, `1 ≤ p ≤ q ≤ ∞`, `p < ∞` and `F ∈ W^{1,p}`, with
-`c = C t^(-1/2 - (d/2)(1/p - 1/q))`, the field satisfies `‖O_t ⋆ F‖_q ≤ c ‖F‖_p` and its weak
-derivative satisfies `‖D(O_t ⋆ F)‖_q ≤ c ‖DF‖_p`. -/
+/-- *The estimate for $`e^{t\Delta} \mathbb{P} \operatorname{div}` on Sobolev spaces.* There is a
+constant $`C`, independent of $`t`, $`p` and $`q`, such that for $`t > 0`,
+$`1 \le p \le q \le \infty`, $`p < \infty` and $`F \in W^{1,p}`, with
+$`c = C t^{-1/2 - (d/2)(1/p - 1/q)}`, the field satisfies $`\|O_t \star F\|_q \le c \|F\|_p` and its
+weak derivative satisfies $`\|D(O_t \star F)\|_q \le c \|DF\|_p`. -/
 theorem exists_norm_oseenConvolutionW1pL_apply_le (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :
     ∃ C, 0 ≤ C ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ ⦃p q : ℝ≥0∞⦄ [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hp : p ≠ ∞)
@@ -124,8 +132,9 @@ theorem exists_norm_oseenConvolutionW1pL_apply_le (E : Type*) [NormedAddCommGrou
     (MemLp.norm_weakFDeriv_convolutionW1pL_le (V := E →L[ℝ] E) (W := E) _ _ _ _ F).trans
       (by gcongr)⟩
 
-/-- **Strong continuity of `e^{tΔ} ℙ div` in time on Sobolev spaces.** For `p < ∞`, `q < ∞` and a
-matrix field `F ∈ W^{1,p}`, the map `t ↦ O_t ⋆ F` is continuous from `(0, ∞)` to `W^{1,q}`. -/
+/-- *Strong continuity of $`e^{t\Delta} \mathbb{P} \operatorname{div}` in time on Sobolev spaces.*
+For $`p < \infty`, $`q < \infty` and a matrix field $`F \in W^{1,p}`, the map
+$`t \mapsto O_t \star F` is continuous from $`(0, \infty)` to $`W^{1,q}`. -/
 theorem continuousOn_oseenConvolutionW1pL_apply (hp : p ≠ ∞) (hpq : p ≤ q) (hq : q ≠ ∞)
     (F : WeakDerivStep volume ⊤ p (ContinuousLinearMap.id ℝ
       (Lp (E →L[ℝ] E) p ((volume : Measure E).restrict (⊤ : Opens E))))) :
@@ -142,8 +151,9 @@ theorem continuousOn_oseenConvolutionW1pL_apply (hp : p ≠ ∞) (hpq : p ≤ q)
   rw [oseenConvolutionW1pL_of_pos hp hpq hs, oseenConvolutionW1pL_of_pos hp hpq ht]
   exact MemLp.norm_convolutionW1pL_apply_sub_le (V := E →L[ℝ] E) (W := E) _ _ _ _ _ F
 
-/-- For `ν > 0`, `p < ∞` and `p ≤ 2`, the operator `e^{νtΔ} ℙ div` from `W^{1,p}` to `H¹` is
-strongly continuous in `t > 0`. -/
+/-- For $`\nu > 0`, $`p < \infty` and $`p \le 2`, the operator
+$`e^{\nu t\Delta} \mathbb{P} \operatorname{div}` from $`W^{1,p}` to $`H^1` is strongly continuous in
+$`t > 0`. -/
 theorem continuousOn_oseenConvolutionW1pL_mul_apply (hp : p ≠ ∞) (hp₂ : p ≤ 2) {ν : ℝ}
     (hν : 0 < ν) (F : WeakDerivStep volume ⊤ p (ContinuousLinearMap.id ℝ
       (Lp (E →L[ℝ] E) p ((volume : Measure E).restrict (⊤ : Opens E))))) :

@@ -15,49 +15,57 @@ import TauCeti.Analysis.PDE.GreenFunction.Representation.PlanarL1
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Lebesgue.Semicontinuity
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green function of a disc in the plane
 
-In the plane the fundamental solution of `-Δ` is `Φ(x) = -(2π)⁻¹ log ‖x‖`, with the value `⊤` at
-the origin (`TauCeti.fundamentalSolution 2`), and the Green function `TauCeti.greenFunction Ω` of a
-Greenian set `Ω` is `Φ(x - y)` minus the greatest harmonic minorant of `Φ(· - x)` on `Ω`. Bounded
-open sets are Greenian, and `TauCeti.Analysis.PDE.GreenFunction.Greenian` identifies the Green
-function of a ball outside dimension two. This file treats the disc `B = B(c, R)` of
-`ℝ² = EuclideanSpace ℝ (Fin 2)`, read in coordinates given by any linear isometry `e : ℝ² ≃ ℂ`,
-where the explicit Green kernel is `TauCeti.planarGreenKernelDisk`.
+In the plane the fundamental solution of $`-\Delta` is $`\Phi(x) = -(2\pi)^{-1} \log \|x\|`, with
+the value {lean}`(⊤ : ENNReal)` at the origin ({lean}`TauCeti.fundamentalSolution 2`), and the Green
+function {forward_lean}`TauCeti.greenFunction Ω` of a Greenian set $`\Omega` is $`\Phi(x - y)` minus
+the greatest harmonic minorant of $`\Phi(\cdot - x)` on $`\Omega`. Bounded open sets are Greenian,
+and {module}`TauCeti.Analysis.PDE.GreenFunction.Greenian` identifies the Green function of a ball
+outside dimension two. This file treats the disc $`B = B(c, R)` of $`\mathbb{R}^2 =`
+{lean}`EuclideanSpace ℝ (Fin 2)`, read in coordinates given by any linear isometry
+$`e : \mathbb{R}^2 \simeq \mathbb{C}`, where the explicit Green kernel is
+{name}`TauCeti.planarGreenKernelDisk`.
 
-* **The Green function.** For a pole `x ∈ B`, the greatest harmonic minorant of `Φ(· - x)` on `B`
-  is the harmonic corrector `Φ₂(1 - conj x' y') - (2π)⁻¹ log R` of the disc kernel, where
-  `x' = R⁻¹ (e x - e c)`, `y' = R⁻¹ (e y - e c)` and `Φ₂ = TauCeti.planarNewtonianKernel`
-  (`TauCeti.greatestHarmonicMinorant_ball_two`). The corrector is a harmonic minorant because the
-  disc kernel is positive, and it is the greatest because every harmonic minorant `h` satisfies
-  `h - (corrector) ≤ (kernel)`, which tends to `0` at the circle. Hence `G_B(x, y)` is
-  `TauCeti.planarGreenKernelDisk (e c) R (e x) (e y)` off the diagonal
-  (`TauCeti.greenFunction_ball_two`) and `⊤` on it (`TauCeti.greenFunction_ball_two_self`).
-* **Green potentials.** For a measure `ν` finite on `B`, the Green potential
-  `x ↦ ∫_B G_B(x, y) dν(y)` is superharmonic on `B`
-  (`TauCeti.isSuperharmonicOn_setLIntegral_greenFunction_ball_two`); for a point mass this is the
-  superharmonicity of `G_B(·, y)` (`TauCeti.isSuperharmonicOn_greenFunction_ball_two`). In its
-  first variable `G_B(·, y)` is `Φ(· - y)` minus a harmonic function, so it is continuous into
-  `[0, ∞]` and dominates its averages over the balls in `B`; Fatou's lemma and Tonelli's theorem
-  pass both properties to the potential. Its integral over `B` is at most `ν(B) R² / 4`, the `L¹`
-  norm of the disc kernel being the torsion function (`TauCeti.norm_planarGreenKernelDiskL1`), so
-  the potential is finite almost everywhere. Off the atoms of `ν` it is then the real integral
-  `∫_B G(x, y) dν(y)` of the disc kernel
-  (`TauCeti.ae_setLIntegral_greenFunction_ball_two_eq_ofReal_setIntegral`).
+* *The Green function.* For a pole $`x \in B`, the greatest harmonic minorant of $`\Phi(\cdot - x)`
+  on $`B` is the harmonic corrector $`\Phi_2(1 - \overline{x'}\, y') - (2\pi)^{-1} \log R` of the
+  disc kernel, where $`x' = R^{-1} (e(x) - e(c))`, $`y' = R^{-1} (e(y) - e(c))` and
+  {forward_lean}`Φ₂ = TauCeti.planarNewtonianKernel`
+  ({forward}`TauCeti.greatestHarmonicMinorant_ball_two`). The corrector is a harmonic minorant
+  because the disc kernel is positive, and it is the greatest because every harmonic minorant $`h`
+  satisfies $`h - (\text{corrector}) \le (\text{kernel})`, which tends to $`0` at the circle. Hence
+  $`G_B(x, y)` is {name}`TauCeti.planarGreenKernelDisk` applied to $`e(c)`, $`R`, $`e(x)` and
+  $`e(y)` off the diagonal ({forward}`TauCeti.greenFunction_ball_two`) and {lean}`(⊤ : ENNReal)` on
+  it ({forward}`TauCeti.greenFunction_ball_two_self`).
+* *Green potentials.* For a measure $`\nu` finite on $`B`, the Green potential
+  $`x \mapsto \int_B G_B(x, y)\, d\nu(y)` is superharmonic on $`B`
+  ({forward}`TauCeti.isSuperharmonicOn_setLIntegral_greenFunction_ball_two`); for a point mass this
+  is the superharmonicity of $`G_B(\cdot, y)`
+  ({forward}`TauCeti.isSuperharmonicOn_greenFunction_ball_two`). In its first variable
+  $`G_B(\cdot, y)` is $`\Phi(\cdot - y)` minus a harmonic function, so it is continuous into
+  $`[0, \infty]` and dominates its averages over the balls in $`B`; Fatou's lemma and Tonelli's
+  theorem pass both properties to the potential. Its integral over $`B` is at most
+  $`\nu(B) R^2 / 4`, the $`L^1` norm of the disc kernel being the torsion function
+  ({name}`TauCeti.norm_planarGreenKernelDiskL1`), so the potential is finite almost everywhere. Off
+  the atoms of $`\nu` it is then the real integral $`\int_B G(x, y)\, d\nu(y)` of the disc kernel
+  ({forward}`TauCeti.ae_setLIntegral_greenFunction_ball_two_eq_ofReal_setIntegral`).
 
-Together with `TauCeti.IsSuperharmonicOn.eqOn_of_ae_eq`, the superharmonicity of Green potentials
-upgrades an identity between a superharmonic function and a Green potential holding almost
-everywhere in the disc, such as the Riesz representation of a subharmonic function obtained by
-mollification, to an identity at every point.
+Together with {name}`TauCeti.IsSuperharmonicOn.eqOn_of_ae_eq`, the superharmonicity of Green
+potentials upgrades an identity between a superharmonic function and a Green potential holding
+almost everywhere in the disc, such as the Riesz representation of a subharmonic function obtained
+by mollification, to an identity at every point.
 
 ## References
 
-* D. H. Armitage and S. J. Gardiner, *Classical Potential Theory*, Springer Monographs in
+* D. H. Armitage and S. J. Gardiner, _Classical Potential Theory_, Springer Monographs in
   Mathematics, Springer, 2001, Chapter 4 (Green functions and Green potentials).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4 (Proposition 4.22).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.4.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4 (Proposition 4.22).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.4.
 -/
 
 public section
@@ -71,13 +79,15 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 variable (e : ℝ² ≃ₗᵢ[ℝ] ℂ) {c x y : ℝ²} {R : ℝ}
 
-/-- The harmonic corrector of the disc `B(c, R)` with pole `x`, at `y`, in the coordinates `e`:
-`Φ₂(1 - conj x' y') - (2π)⁻¹ log R` with `x' = R⁻¹ (e x - e c)` and `y' = R⁻¹ (e y - e c)`. -/
+/-- The harmonic corrector of the disc $`B(c, R)` with pole {lean}`x`, at {lean}`y`, in the
+coordinates {lean}`e`: $`\Phi_2(1 - \overline{x'}\, y') - (2\pi)^{-1} \log R` with
+$`x' = R^{-1} (e(x) - e(c))` and $`y' = R^{-1} (e(y) - e(c))`. -/
 private noncomputable def diskCorrector (e : ℝ² ≃ₗᵢ[ℝ] ℂ) (c : ℝ²) (R : ℝ) (x y : ℝ²) : ℝ :=
   planarNewtonianKernel (1 - starRingEnd ℂ (R⁻¹ • (e x - e c)) * (R⁻¹ • (e y - e c))) -
     (2 * Real.pi)⁻¹ * Real.log R
 
-/-- A point of the disc `B(c, R)` lies at distance less than `R` from `e c` after `e`. -/
+/-- A point of the disc $`B(c, R)` lies at distance less than {lean}`R` from {lean}`e c` after
+{lean}`e`. -/
 private theorem norm_map_sub_lt (hx : x ∈ ball c R) : ‖e x - e c‖ < R := by
   rw [← map_sub, e.norm_map, ← dist_eq_norm]
   exact hx
@@ -98,7 +108,7 @@ private theorem harmonicOnNhd_diskCorrector (hx : x ∈ ball c R) :
     planarGreenKernelDisk_def, planarGreenKernel_def, ← smul_sub, sub_sub_sub_cancel_right]
   ring
 
-/-- Off the pole, `Φ(y - x)` splits as the Green kernel of the disc plus the corrector. -/
+/-- Off the pole, $`\Phi(y - x)` splits as the Green kernel of the disc plus the corrector. -/
 private theorem fundamentalSolution_sub_eq (hR : R ≠ 0) (hxy : y ≠ x) :
     fundamentalSolution 2 (y - x) =
       ((planarGreenKernelDisk (e c) R (e x) (e y) + diskCorrector e c R x y : ℝ) : EReal) := by
@@ -111,7 +121,8 @@ private theorem fundamentalSolution_sub_eq (hR : R ≠ 0) (hxy : y ≠ x) :
     ← map_sub, e.norm_map]
   ring
 
-/-- The Green kernel of the disc, read on `ℝ²` through `e`, tends to `0` at the circle. -/
+/-- The Green kernel of the disc, read on $`\mathbb{R}^2` through {lean}`e`, tends to $`0` at the
+circle. -/
 private theorem tendsto_planarGreenKernelDisk_frontier (hx : x ∈ ball c R) {ξ : ℝ²}
     (hξ : ξ ∈ frontier (ball c R)) :
     Tendsto (fun z ↦ planarGreenKernelDisk (e c) R (e x) (e z)) (𝓝 ξ) (𝓝 0) := by
@@ -137,33 +148,35 @@ private theorem greatestHarmonicMinorant_ball_two_eq (hx : x ∈ ball c R) (hy :
       (e.injective.ne hzx)).le)
     fun ξ hξ ↦ (tendsto_planarGreenKernelDisk_frontier e hx hξ).mono_left nhdsWithin_le_nhds
 
-/-- **The greatest harmonic minorant on a disc.** In the plane, for a pole `x` in the disc
-`B(c, R)`, the greatest harmonic minorant of `Φ(· - x)` on the disc is the harmonic corrector of
-its Green kernel: in coordinates `e` onto `ℂ`, with `x' = R⁻¹ (e x - e c)` and
-`y' = R⁻¹ (e y - e c)`, it is `Φ₂(1 - conj x' y') - (2π)⁻¹ log R` at every point `y` of the disc,
-where `Φ₂ = TauCeti.planarNewtonianKernel`. -/
+/-- *The greatest harmonic minorant on a disc.* In the plane, for a pole {lean}`x` in the disc
+$`B(c, R)`, the greatest harmonic minorant of $`\Phi(\cdot - x)` on the disc is the harmonic
+corrector of its Green kernel: in coordinates {lean}`e` onto $`\mathbb{C}`, with
+$`x' = R^{-1} (e(x) - e(c))` and $`y' = R^{-1} (e(y) - e(c))`, it is
+$`\Phi_2(1 - \overline{x'}\, y') - (2\pi)^{-1} \log R` at every point {lean}`y` of the disc, where
+{forward_lean}`Φ₂ = TauCeti.planarNewtonianKernel`. -/
 theorem greatestHarmonicMinorant_ball_two (hx : x ∈ ball c R) (hy : y ∈ ball c R) :
     greatestHarmonicMinorant (fun z ↦ fundamentalSolution 2 (z - x)) (ball c R) y =
       ((planarNewtonianKernel (1 - starRingEnd ℂ (R⁻¹ • (e x - e c)) * (R⁻¹ • (e y - e c))) -
         (2 * Real.pi)⁻¹ * Real.log R : ℝ) : EReal) :=
   greatestHarmonicMinorant_ball_two_eq e hx hy
 
-/-- In the plane, the Green function of a disc is `Φ(x - y)` minus the corrector with pole `y`,
-at every pair of points of the disc. -/
+/-- In the plane, the Green function of a disc is $`\Phi(x - y)` minus the corrector with pole
+{lean}`y`, at every pair of points of the disc. -/
 private theorem greenFunction_ball_two_eq (hx : x ∈ ball c R) (hy : y ∈ ball c R) :
     greenFunction (ball c R) x y =
       (fundamentalSolution 2 (x - y) - diskCorrector e c R y x).toENNReal := by
   rw [greenFunction_def, greatestHarmonicMinorant_ball_two_eq e hx hy, diskCorrector_comm]
 
-/-- **The Green function of a disc.** In the plane, `G_{B(c,R)}(x, y)` is the Green kernel
-`TauCeti.planarGreenKernelDisk` of the disc, read in coordinates `e` onto `ℂ`, for distinct `x`
-and `y` in the disc. -/
+/-- *The Green function of a disc.* In the plane, $`G_{B(c,R)}(x, y)` is the Green kernel
+{name}`TauCeti.planarGreenKernelDisk` of the disc, read in coordinates {lean}`e` onto $`\mathbb{C}`,
+for distinct {lean}`x` and {lean}`y` in the disc. -/
 theorem greenFunction_ball_two (hx : x ∈ ball c R) (hy : y ∈ ball c R) (hxy : x ≠ y) :
     greenFunction (ball c R) x y = ENNReal.ofReal (planarGreenKernelDisk (e c) R (e x) (e y)) := by
   rw [greenFunction_ball_two_eq e hx hy, fundamentalSolution_sub_eq e (pos_of_mem_ball hx).ne' hxy,
     ← EReal.coe_sub, EReal.real_coe_toENNReal, add_sub_cancel_right, planarGreenKernelDisk_comm]
 
-/-- In the plane, the Green function of a disc is `⊤` on the diagonal of the disc. -/
+/-- In the plane, the Green function of a disc is {lean}`(⊤ : ENNReal)` on the diagonal of the disc.
+-/
 @[simp]
 theorem greenFunction_ball_two_self (hx : x ∈ ball c R) : greenFunction (ball c R) x x = ⊤ := by
   rw [greenFunction_ball_two_eq Complex.orthonormalBasisOneI.repr.symm hx hx, sub_self,
@@ -171,8 +184,8 @@ theorem greenFunction_ball_two_self (hx : x ∈ ball c R) : greenFunction (ball 
 
 /-! ### Green potentials of a disc -/
 
-/-- The Green function of the disc as a kernel defined at every pair of points: `Φ(x - y)`
-minus the corrector with pole `y`. It agrees with `TauCeti.greenFunction` on the disc. -/
+/-- The Green function of the disc as a kernel defined at every pair of points: $`\Phi(x - y)` minus
+the corrector with pole {lean}`y`. It agrees with {name}`TauCeti.greenFunction` on the disc. -/
 private noncomputable def diskGreen (e : ℝ² ≃ₗᵢ[ℝ] ℂ) (c : ℝ²) (R : ℝ) (x y : ℝ²) : ℝ≥0∞ :=
   (fundamentalSolution 2 (x - y) + ((-diskCorrector e c R y x : ℝ) : EReal)).toENNReal
 
@@ -183,14 +196,15 @@ private theorem greenFunction_ball_two_eq_diskGreen (hx : x ∈ ball c R) (hy : 
 private theorem diskGreen_self (x : ℝ²) : diskGreen e c R x x = ⊤ := by
   rw [diskGreen, sub_self, fundamentalSolution_zero, EReal.top_add_coe, EReal.toENNReal_top]
 
-/-- Off the pole, `Φ` is its real kernel, so the kernel is `ofReal` of a real function. -/
+/-- Off the pole, $`\Phi` is its real kernel, so the kernel is {name}`ENNReal.ofReal` of a real
+function. -/
 private theorem diskGreen_of_ne (hxy : x ≠ y) :
     diskGreen e c R x y =
       ENNReal.ofReal (fundamentalSolutionKernel 2 (x - y) - diskCorrector e c R y x) := by
   rw [diskGreen, fundamentalSolution_eq_coe_fundamentalSolutionKernel (sub_ne_zero.2 hxy),
     ← EReal.coe_add, EReal.real_coe_toENNReal, ← sub_eq_add_neg]
 
-/-- In the disc, the real kernel of `Φ` minus the corrector is the Green kernel of the disc. -/
+/-- In the disc, the real kernel of $`\Phi` minus the corrector is the Green kernel of the disc. -/
 private theorem fundamentalSolutionKernel_sub_diskCorrector (hR : R ≠ 0) (hxy : x ≠ y) :
     fundamentalSolutionKernel 2 (x - y) - diskCorrector e c R y x =
       planarGreenKernelDisk (e c) R (e y) (e x) := by
@@ -208,7 +222,8 @@ private theorem measurable_diskGreen : Measurable (Function.uncurry (diskGreen e
     fun_prop
   exact EReal.continuous_toENNReal.measurable.comp (h1.add h2)
 
-/-- For a pole in the disc, the kernel is continuous on the disc, with value `⊤` at the pole. -/
+/-- For a pole in the disc, the kernel is continuous on the disc, with value {lean}`(⊤ : ENNReal)`
+at the pole. -/
 private theorem continuousOn_diskGreen (hy : y ∈ ball c R) :
     ContinuousOn (fun x ↦ diskGreen e c R x y) (ball c R) := by
   intro x hx
@@ -224,7 +239,7 @@ private theorem continuousOn_diskGreen (hy : y ∈ ball c R) :
   exact (EReal.continuous_toENNReal.continuousAt.comp
     (hadd.comp_of_eq (hΦ.prodMk hcorr) rfl)).continuousWithinAt
 
-/-- **The super-mean-value inequality of the Green function of a disc in its first variable.** -/
+/-- *The super-mean-value inequality of the Green function of a disc in its first variable.* -/
 private theorem setLIntegral_ball_diskGreen_le (hy : y ∈ ball c R) {z : ℝ²} {r : ℝ}
     (hr : 0 < r) (hzr : closedBall z r ⊆ ball c R) :
     ∫⁻ x in ball z r, diskGreen e c R x y ≤ volume (ball z r) * diskGreen e c R z y := by
@@ -268,8 +283,8 @@ private theorem setLIntegral_ball_diskGreen_le (hy : y ∈ ball c R) {z : ℝ²}
     ← ENNReal.ofReal_mul measureReal_nonneg]
   exact ENNReal.ofReal_le_ofReal hint
 
-/-- The integral of the kernel over the disc is at most `R² / 4`, uniformly in the pole: it is
-the torsion function `(R² - ‖y - c‖²) / 4` of the disc. -/
+/-- The integral of the kernel over the disc is at most $`R^2 / 4`, uniformly in the pole: it is
+the torsion function $`(R^2 - \|y - c\|^2) / 4` of the disc. -/
 private theorem setLIntegral_diskGreen_le (hy : y ∈ ball c R) :
     ∫⁻ x in ball c R, diskGreen e c R x y ≤ ENNReal.ofReal (R ^ 2 / 4) := by
   have hy' : e y ∈ closedBall (e c) R :=
@@ -363,10 +378,10 @@ private theorem isSuperharmonicOn_setLIntegral_diskGreen {ν : Measure ℝ²}
       (ae_lt_top hmeas.lintegral_prod_right' hint)).exists
     exact ⟨y, hyB, EReal.coe_ennreal_eq_top_iff.not.2 hy.ne⟩
 
-/-- **Green potentials of a disc are superharmonic.** In the plane, let `ν` be a measure finite on
-the disc `B = B(c, R)`. Its Green potential `x ↦ ∫_B G_B(x, y) dν(y)`, with
-`G_B = TauCeti.greenFunction B` valued in `[0, ∞]` and equal to `⊤` on the diagonal, is
-superharmonic on `B`. -/
+/-- *Green potentials of a disc are superharmonic.* In the plane, let {lean}`ν` be a measure finite
+on the disc $`B = B(c, R)`. Its Green potential $`x \mapsto \int_B G_B(x, y)\, d\nu(y)`, with
+$`G_B`, the function {name}`TauCeti.greenFunction` of $`B`, valued in $`[0, \infty]` and equal to
+{lean}`(⊤ : ENNReal)` on the diagonal, is superharmonic on $`B`. -/
 theorem isSuperharmonicOn_setLIntegral_greenFunction_ball_two {ν : Measure ℝ²}
     (hν : ν (ball c R) ≠ ⊤) :
     IsSuperharmonicOn
@@ -377,9 +392,10 @@ theorem isSuperharmonicOn_setLIntegral_greenFunction_ball_two {ν : Measure ℝ�
       rw [setLIntegral_congr_fun measurableSet_ball fun y hy ↦
         greenFunction_ball_two_eq_diskGreen Complex.orthonormalBasisOneI.repr.symm hx hy]
 
-/-- **The Green function of a disc is superharmonic in its first variable.** In the plane, for a
-pole `y` in the disc `B = B(c, R)`, the function `x ↦ G_B(x, y)`, equal to `⊤` at `y`, is
-superharmonic on `B`: it is the Green potential of the point mass at `y`. -/
+/-- *The Green function of a disc is superharmonic in its first variable.* In the plane, for a pole
+{lean}`y` in the disc $`B = B(c, R)`, the function $`x \mapsto G_B(x, y)`, equal to
+{lean}`(⊤ : ENNReal)` at {lean}`y`, is superharmonic on $`B`: it is the Green potential of the point
+mass at {lean}`y`. -/
 theorem isSuperharmonicOn_greenFunction_ball_two (hy : y ∈ ball c R) :
     IsSuperharmonicOn (fun x ↦ (greenFunction (ball c R) x y : EReal)) (ball c R) := by
   classical
@@ -387,11 +403,12 @@ theorem isSuperharmonicOn_greenFunction_ball_two (hy : y ∈ ball c R) :
     (measure_ne_top _ _)).congr fun x _ ↦ ?_
   simp only [setLIntegral_dirac, hy, ↓reduceIte]
 
-/-- **The Green potential of a disc as a real integral.** In the plane, for a measure `ν` finite on
-the disc `B = B(c, R)`, at almost every point `x` of the disc the Green potential
-`∫_B G_B(x, y) dν(y)` is finite and equals the real integral of the Green kernel
-`TauCeti.planarGreenKernelDisk`, read in coordinates `e` onto `ℂ`. The exceptional set contains
-the atoms of `ν` in the disc, where the potential is `⊤`. -/
+/-- *The Green potential of a disc as a real integral.* In the plane, for a measure {lean}`ν` finite
+on the disc $`B = B(c, R)`, at almost every point $`x` of the disc the Green potential
+$`\int_B G_B(x, y)\, d\nu(y)` is finite and equals the real integral of the Green kernel
+{name}`TauCeti.planarGreenKernelDisk`, read in coordinates {lean}`e` onto $`\mathbb{C}`. The
+exceptional set contains the atoms of {lean}`ν` in the disc, where the potential is
+{lean}`(⊤ : ENNReal)`. -/
 theorem ae_setLIntegral_greenFunction_ball_two_eq_ofReal_setIntegral {ν : Measure ℝ²}
     (hν : ν (ball c R) ≠ ⊤) :
     ∀ᵐ x ∂(volume.restrict (ball c R)),

@@ -9,24 +9,28 @@ public import TauCeti.Analysis.PDE.Incompressible.Convective.BesselPotential
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Sobolev.BesselPotential.LineDeriv
 import TauCeti.Analysis.Sobolev.BesselPotential.TameProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tame estimate for the convective term in `Hˢ`
+# The tame estimate for the convective term in $`H^s`
 
-Let `s > d / 2`, where `d` is the dimension of `E`. For real fields `w ∈ Hˢ` and `y ∈ H^{s+1}`
-with real continuous representatives `W` and `V`, the convective term
-`(w · ∇) y = ∑ᵢ wᵢ ∂ᵢ y` (`BesselPotentialSpace.convectiveCLM`) satisfies the tame estimate
-`‖(w · ∇) y‖_{Hˢ} ≤ C (‖W‖_∞ ‖y‖_{H^{s+1}} + ‖w‖_{Hˢ} ‖∇V‖_∞)`
-(`BesselPotentialSpace.exists_norm_convectiveCLM_le`). Each summand `wᵢ ∂ᵢ y` is a product of
-two `Hˢ ∩ L^∞` functions, bounded by the tame product estimate
-`BesselPotentialSpace.exists_norm_toBesselPotentialSpace_smul_le`: the sup norms enter linearly,
-so only one factor carries the high Sobolev norm.
+Let $`s > d / 2`, where $`d` is the dimension of $`E`. For real fields $`w \in H^s` and
+$`y \in H^{s+1}` with real continuous representatives $`W` and $`V`, the convective term
+$`(w \cdot \nabla) y = \sum_i w_i \partial_i y` ({name}`BesselPotentialSpace.convectiveCLM`)
+satisfies the tame estimate
+$`\|(w \cdot \nabla) y\|_{H^s} \le C (\|W\|_{\infty} \|y\|_{H^{s+1}} + \|w\|_{H^s} \|\nabla V\|_{\infty})`
+({forward}`BesselPotentialSpace.exists_norm_convectiveCLM_le`). Each summand $`w_i \partial_i y` is
+a product of two $`H^s \cap L^{\infty}` functions, bounded by the tame product estimate
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.TameProduct")}`BesselPotentialSpace.exists_norm_toBesselPotentialSpace_smul_le`:
+the sup norms enter linearly, so only one factor carries the high Sobolev norm.
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 3.
 -/
 
@@ -46,7 +50,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 local notation "E_ℂ" => WithLp 2 (Complexification E)
 
-/-- The `L^∞` function of a field `u ∈ Hˢ` with a bounded continuous representative `U`. -/
+/-- The $`L^{\infty}` function of a field $`u \in H^s` with a bounded continuous representative
+{lean}`U`. -/
 private theorem exists_lp_top_ae_eq {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] {r : ℝ} (hr : 0 ≤ r) {u : H^{r}(E, F)} {U : E → F} (hUc : Continuous U)
     {M : ℝ} (hM : 0 ≤ M) (hUM : ∀ x, ‖U x‖ ≤ M)
@@ -58,7 +63,8 @@ private theorem exists_lp_top_ae_eq {F : Type*} [NormedAddCommGroup F] [InnerPro
   rw [hx]
   exact hUM x
 
-/-- The `L^∞` function of the component `wᵢ` of a real field `w ∈ Hˢ` bounded by `A`. -/
+/-- The $`L^{\infty}` function of the component $`w_i` of a real field $`w \in H^s` bounded by
+{lean}`A`. -/
 private theorem exists_lp_top_componentCLM (hs : (finrank ℝ E : ℝ) < 2 * s)
     (i : Fin (finrank ℝ E)) {w : H^{s}(E, E_ℂ)} {W : E → E} {A : ℝ}
     (hw : ∀ x, toZeroAtInfty hs w x = complexificationOfRealₗᵢ E (W x)) (hWA : ∀ x, ‖W x‖ ≤ A) :
@@ -77,8 +83,8 @@ private theorem exists_lp_top_componentCLM (hs : (finrank ℝ E : ℝ) < 2 * s)
     rw [Complex.norm_real, Real.norm_eq_abs]
     exact (abs_real_inner_le_norm _ _).trans (by rw [b.norm_eq_one, one_mul]; exact hWA x)) hc
 
-/-- The `L^∞` function of the derivative `∂ᵢ y` of a real field `y ∈ H^{s+1}` with
-`‖∇y‖ ≤ B`. -/
+/-- The $`L^{\infty}` function of the derivative $`\partial_i y` of a real field $`y \in H^{s+1}`
+with $`\|\nabla y\| \le B`. -/
 private theorem exists_lp_top_lineDerivCLM (hs : (finrank ℝ E : ℝ) < 2 * s)
     (i : Fin (finrank ℝ E)) {y : H^{s + 1}(E, E_ℂ)} {V : E → E} {B : ℝ}
     (hy : ∀ x, toZeroAtInfty (by linarith) y x = complexificationOfRealₗᵢ E (V x))
@@ -106,7 +112,7 @@ private theorem exists_lp_top_lineDerivCLM (hs : (finrank ℝ E : ℝ) < 2 * s)
       rw [LinearIsometry.norm_map]
       exact ((fderiv ℝ V x).le_opNorm _).trans (by rw [b.norm_eq_one, mul_one]; exact hVB x)) hd
 
-/-- **One summand of the tame estimate for the convective term.** -/
+/-- *One summand of the tame estimate for the convective term.* -/
 private theorem exists_norm_smulCLM_componentCLM_lineDerivCLM_le
     (hs : (finrank ℝ E : ℝ) < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ (i : Fin (finrank ℝ E)) {w : H^{s}(E, E_ℂ)} {y : H^{s + 1}(E, E_ℂ)}
@@ -162,9 +168,10 @@ private theorem exists_norm_smulCLM_componentCLM_lineDerivCLM_le
   gcongr
   linarith
 
-/-- **The tame estimate for the convective term.** Let `s > d / 2`. There is `C` such that for
-real fields `w ∈ Hˢ` and `y ∈ H^{s+1}`, with real continuous representatives `W` and `V`,
-`‖(w · ∇) y‖_{Hˢ} ≤ C (A ‖y‖_{H^{s+1}} + ‖w‖_{Hˢ} B)` whenever `‖W‖ ≤ A` and `‖∇V‖ ≤ B`. -/
+/-- *The tame estimate for the convective term.* Let $`s > d / 2`. There is $`C` such that for real
+fields $`w \in H^s` and $`y \in H^{s+1}`, with real continuous representatives $`W` and $`V`,
+$`\|(w \cdot \nabla) y\|_{H^s} \le C (A \|y\|_{H^{s+1}} + \|w\|_{H^s} B)` whenever $`\|W\| \le A`
+and $`\|\nabla V\| \le B`. -/
 theorem exists_norm_convectiveCLM_le (hs : (finrank ℝ E : ℝ) < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {w : H^{s}(E, E_ℂ)} {y : H^{s + 1}(E, E_ℂ)} {W V : E → E} {A B : ℝ},
       (∀ x, toZeroAtInfty hs w x = complexificationOfRealₗᵢ E (W x)) →

@@ -9,37 +9,43 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lax pair of the Korteweg–de Vries equation
 
-For a function `u` put `L_u φ = -φ'' + u φ` and `B_u φ = -4 φ''' + 6 u φ' + 3 u' φ`. The
-commutator `[B_u, L_u] = B_u L_u - L_u B_u` is the operator of multiplication by `6 u u' - u'''`:
-all terms in `φ'''`, `φ''` and `φ'` cancel. Hence a function `u(t, x)` solves the
-Korteweg–de Vries equation `∂ₜu + ∂ₓ³u = 6 u ∂ₓu` exactly when `∂ₜ L_u = [B_u, L_u]`, the Lax
-form of the equation from which the isospectrality of `L_{u(t)}` along a solution is derived.
+For a function $`u` put $`L_u \varphi = -\varphi'' + u \varphi` and
+$`B_u \varphi = -4 \varphi''' + 6 u \varphi' + 3 u' \varphi`. The commutator
+$`[B_u, L_u] = B_u L_u - L_u B_u` is the operator of multiplication by $`6 u u' - u'''`: all terms
+in $`\varphi'''`, $`\varphi''` and $`\varphi'` cancel. Hence a function $`u(t, x)` solves the
+Korteweg–de Vries equation $`\partial_t u + \partial_x^3 u = 6 u \partial_x u` exactly when
+$`\partial_t L_u = [B_u, L_u]`, the Lax form of the equation from which the isospectrality of
+$`L_{u(t)}` along a solution is derived.
 
-The operators act on functions `𝕜 → 𝔸` with values in a normed commutative algebra, which covers
-real and complex functions of a real variable.
+The operators act on functions $`\mathbb{k} \to \mathbb{A}` with values in a normed commutative
+algebra, which covers real and complex functions of a real variable.
 
 ## Main declarations
 
-* `TauCeti.KdV.laxL`, `TauCeti.KdV.laxB`: the operators `L_u` and `B_u`.
-* `TauCeti.KdV.laxB_laxL_sub_laxL_laxB`: for `u ∈ C³` and `φ ∈ C⁵`,
-  `B_u (L_u φ) - L_u (B_u φ) = (6 u u' - u''') φ`.
-* `TauCeti.KdV.forall_hasDerivAt_laxL_iff`: the Lax equation `∂ₜ L_u = [B_u, L_u]` on `C⁵`
-  holds at time `t` exactly when `u` satisfies the Korteweg–de Vries equation at time `t`.
-* `TauCeti.KdV.integral_laxB_mul_eq_neg_integral_mul_laxB`: for a bounded differentiable function
-  `u` with bounded derivative, `B_u` is skew-symmetric on Schwartz functions,
-  `∫ (B_u φ) ψ = -∫ φ (B_u ψ)`. This is the role of the term `3 u'`.
+* {forward}`TauCeti.KdV.laxL`, {forward}`TauCeti.KdV.laxB`: the operators $`L_u` and $`B_u`.
+* {forward}`TauCeti.KdV.laxB_laxL_sub_laxL_laxB`: for $`u \in C^3` and $`\varphi \in C^5`,
+  $`B_u (L_u \varphi) - L_u (B_u \varphi) = (6 u u' - u''') \varphi`.
+* {forward}`TauCeti.KdV.forall_hasDerivAt_laxL_iff`: the Lax equation $`\partial_t L_u = [B_u, L_u]`
+  on $`C^5` holds at time $`t` exactly when $`u` satisfies the Korteweg–de Vries equation at time
+  $`t`.
+* {forward}`TauCeti.KdV.integral_laxB_mul_eq_neg_integral_mul_laxB`: for a bounded differentiable
+  function $`u` with bounded derivative, $`B_u` is skew-symmetric on Schwartz functions,
+  $`\int (B_u \varphi) \psi = -\int \varphi (B_u \psi)`. This is the role of the term $`3 u'`.
 
 ## References
 
-* P. D. Lax, *Integrals of nonlinear equations of evolution and solitary waves*,
+* P. D. Lax, _Integrals of nonlinear equations of evolution and solitary waves_,
   Comm. Pure Appl. Math. 21 (1968), 467–490, (1.14)–(1.16).
-* V. A. Marchenko, *Sturm–Liouville Operators and Applications*, Birkhäuser, 1986,
+* V. A. Marchenko, _Sturm–Liouville Operators and Applications_, Birkhäuser, 1986,
   (4.1.3)–(4.1.4).
-* M. J. Ablowitz and H. Segur, *Solitons and the Inverse Scattering Transform*, SIAM, 1981,
+* M. J. Ablowitz and H. Segur, _Solitons and the Inverse Scattering Transform_, SIAM, 1981,
   (1.2.24a).
 -/
 
@@ -56,13 +62,13 @@ section Commutator
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {𝔸 : Type*} [NormedCommRing 𝔸]
   [NormedAlgebra 𝕜 𝔸]
 
-/-- The Schrödinger operator `L_u φ = -φ'' + u φ` of the Lax pair of the Korteweg–de Vries
-equation. -/
+/-- The Schrödinger operator $`L_u \varphi = -\varphi'' + u \varphi` of the Lax pair of the
+Korteweg–de Vries equation. -/
 def laxL (u φ : 𝕜 → 𝔸) : 𝕜 → 𝔸 :=
   fun x ↦ -iteratedDeriv 2 φ x + u x * φ x
 
-/-- The operator `B_u φ = -4 φ''' + 6 u φ' + 3 u' φ` of the Lax pair of the Korteweg–de Vries
-equation. -/
+/-- The operator $`B_u \varphi = -4 \varphi''' + 6 u \varphi' + 3 u' \varphi` of the Lax pair of the
+Korteweg–de Vries equation. -/
 def laxB (u φ : 𝕜 → 𝔸) : 𝕜 → 𝔸 :=
   fun x ↦ -4 * iteratedDeriv 3 φ x + 6 * u x * deriv φ x + 3 * deriv u x * φ x
 
@@ -76,13 +82,14 @@ theorem laxB_apply (u φ : 𝕜 → 𝔸) (x : 𝕜) :
     laxB u φ x = -4 * iteratedDeriv 3 φ x + 6 * u x * deriv φ x + 3 * deriv u x * φ x :=
   (rfl)
 
-/-- `L_u φ = -φ'' + u φ`, with `φ''` written as a nested `deriv`. -/
+/-- $`L_u \varphi = -\varphi'' + u \varphi`, with $`\varphi''` written as a nested {name}`deriv`. -/
 theorem laxL_eq_deriv (u φ : 𝕜 → 𝔸) :
     laxL u φ = fun y ↦ -deriv (deriv φ) y + u y * φ y := by
   funext y
   simp only [laxL_apply, iteratedDeriv_succ, iteratedDeriv_zero]
 
-/-- `B_u φ = -4 φ''' + 6 u φ' + 3 u' φ`, with `φ'''` written as a nested `deriv`. -/
+/-- $`B_u \varphi = -4 \varphi''' + 6 u \varphi' + 3 u' \varphi`, with $`\varphi'''` written as a
+nested {name}`deriv`. -/
 theorem laxB_eq_deriv (u φ : 𝕜 → 𝔸) :
     laxB u φ = fun y ↦
       -4 * deriv (deriv (deriv φ)) y + 6 * u y * deriv φ y + 3 * deriv u y * φ y := by
@@ -93,26 +100,26 @@ section Linear
 
 variable {u φ ψ : 𝕜 → 𝔸} {x : 𝕜}
 
-/-- `L_u` is additive at `x` on functions that are `C²` at `x`. -/
+/-- $`L_u` is additive at {lean}`x` on functions that are $`C^2` at {lean}`x`. -/
 theorem laxL_add (hφ : ContDiffAt 𝕜 2 φ x) (hψ : ContDiffAt 𝕜 2 ψ x) :
     laxL u (φ + ψ) x = laxL u φ x + laxL u ψ x := by
   simp only [laxL_apply, iteratedDeriv_add hφ hψ, Pi.add_apply]
   ring
 
-/-- `L_u` commutes with subtraction at `x` on functions that are `C²` at `x`. -/
+/-- $`L_u` commutes with subtraction at {lean}`x` on functions that are $`C^2` at {lean}`x`. -/
 theorem laxL_sub (hφ : ContDiffAt 𝕜 2 φ x) (hψ : ContDiffAt 𝕜 2 ψ x) :
     laxL u (φ - ψ) x = laxL u φ x - laxL u ψ x := by
   simp only [laxL_apply, iteratedDeriv_sub hφ hψ, Pi.sub_apply]
   ring
 
-/-- `L_u` commutes with multiplication by a constant at `x` on functions that are `C²`
-at `x`. -/
+/-- $`L_u` commutes with multiplication by a constant at {lean}`x` on functions that are $`C^2`
+at {lean}`x`. -/
 theorem laxL_const_mul (c : 𝔸) (hφ : ContDiffAt 𝕜 2 φ x) :
     laxL u (fun y ↦ c * φ y) x = c * laxL u φ x := by
   simp only [laxL_apply, iteratedDeriv_const_mul c hφ]
   ring
 
-/-- `B_u` is additive at `x` on functions that are `C³` at `x`. -/
+/-- $`B_u` is additive at {lean}`x` on functions that are $`C^3` at {lean}`x`. -/
 theorem laxB_add (hφ : ContDiffAt 𝕜 3 φ x) (hψ : ContDiffAt 𝕜 3 ψ x) :
     laxB u (φ + ψ) x = laxB u φ x + laxB u ψ x := by
   simp only [laxB_apply, iteratedDeriv_add hφ hψ,
@@ -120,7 +127,7 @@ theorem laxB_add (hφ : ContDiffAt 𝕜 3 φ x) (hψ : ContDiffAt 𝕜 3 ψ x) :
     Pi.add_apply]
   ring
 
-/-- `B_u` commutes with subtraction at `x` on functions that are `C³` at `x`. -/
+/-- $`B_u` commutes with subtraction at {lean}`x` on functions that are $`C^3` at {lean}`x`. -/
 theorem laxB_sub (hφ : ContDiffAt 𝕜 3 φ x) (hψ : ContDiffAt 𝕜 3 ψ x) :
     laxB u (φ - ψ) x = laxB u φ x - laxB u ψ x := by
   simp only [laxB_apply, iteratedDeriv_sub hφ hψ,
@@ -128,8 +135,8 @@ theorem laxB_sub (hφ : ContDiffAt 𝕜 3 φ x) (hψ : ContDiffAt 𝕜 3 ψ x) :
     Pi.sub_apply]
   ring
 
-/-- `B_u` commutes with multiplication by a constant at `x` on functions that are `C³`
-at `x`. -/
+/-- $`B_u` commutes with multiplication by a constant at {lean}`x` on functions that are $`C^3`
+at {lean}`x`. -/
 theorem laxB_const_mul (c : 𝔸) (hφ : ContDiffAt 𝕜 3 φ x) :
     laxB u (fun y ↦ c * φ y) x = c * laxB u φ x := by
   simp only [laxB_apply, iteratedDeriv_const_mul c hφ,
@@ -140,7 +147,7 @@ end Linear
 
 variable {u φ : 𝕜 → 𝔸}
 
-/-- The derivatives of `u` and `φ` that the Leibniz rule is applied to below are
+/-- The derivatives of {lean}`u` and {lean}`φ` that the Leibniz rule is applied to below are
 differentiable. -/
 private lemma differentiable_derivs (hu : ContDiff 𝕜 3 u) (hφ : ContDiff 𝕜 5 φ) :
     Differentiable 𝕜 u ∧ Differentiable 𝕜 (deriv u) ∧ Differentiable 𝕜 (deriv (deriv u)) ∧
@@ -201,9 +208,9 @@ private lemma iteratedDeriv_two_laxB (hu : ContDiff 𝕜 3 u) (hφ : ContDiff �
     (((hu₁ y).hasDerivAt.const_mul 9).mul (hφ₁ y).hasDerivAt)).add
     (((hu₀ y).hasDerivAt.const_mul 6).mul (hφ₂ y).hasDerivAt)).deriv.trans (by ring)
 
-/-- The commutator of the Lax pair of the Korteweg–de Vries equation: for `u ∈ C³` and `φ ∈ C⁵`,
-`B_u (L_u φ) - L_u (B_u φ) = (6 u u' - u''') φ`. So `[B_u, L_u]` is the operator of
-multiplication by `6 u u' - u'''`. -/
+/-- The commutator of the Lax pair of the Korteweg–de Vries equation: for $`u \in C^3` and
+$`\varphi \in C^5`, $`B_u (L_u \varphi) - L_u (B_u \varphi) = (6 u u' - u''') \varphi`. So
+$`[B_u, L_u]` is the operator of multiplication by $`6 u u' - u'''`. -/
 theorem laxB_laxL_sub_laxL_laxB (hu : ContDiff 𝕜 3 u) (hφ : ContDiff 𝕜 5 φ) (x : 𝕜) :
     laxB u (laxL u φ) x - laxL u (laxB u φ) x =
       (6 * u x * deriv u x - iteratedDeriv 3 u x) * φ x := by
@@ -212,9 +219,10 @@ theorem laxB_laxL_sub_laxL_laxB (hu : ContDiff 𝕜 3 u) (hφ : ContDiff 𝕜 5 
   simp only [laxL_eq_deriv, laxB_eq_deriv, iteratedDeriv_succ, iteratedDeriv_zero]
   ring
 
-/-- The **Lax form** of the Korteweg–de Vries equation. For a function `u(t, x)` with `u(t, ·) ∈ C³`
-at the time `t`, the operator equation `∂ₜ L_u = [B_u, L_u]`, tested at every point on every
-`φ ∈ C⁵`, holds at `t` exactly when `u` satisfies `∂ₜu = 6 u ∂ₓu - ∂ₓ³u` at `t` and every point. -/
+/-- The *Lax form* of the Korteweg–de Vries equation. For a function $`u(t, x)` with
+$`u(t, \cdot) \in C^3` at the time {lean}`t`, the operator equation $`\partial_t L_u = [B_u, L_u]`,
+tested at every point on every $`\varphi \in C^5`, holds at {lean}`t` exactly when {lean}`u`
+satisfies $`\partial_t u = 6 u \partial_x u - \partial_x^3 u` at {lean}`t` and every point. -/
 theorem forall_hasDerivAt_laxL_iff {u : 𝕜 → 𝕜 → 𝔸} {t : 𝕜} (hu : ContDiff 𝕜 3 (u t)) :
     (∀ φ : 𝕜 → 𝔸, ContDiff 𝕜 5 φ → ∀ x, HasDerivAt (fun s ↦ laxL (u s) φ x)
         (laxB (u t) (laxL (u t) φ) x - laxL (u t) (laxB (u t) φ) x) t) ↔
@@ -236,10 +244,10 @@ section SkewSymmetry
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- `B_u` is skew-symmetric on Schwartz functions: for a bounded differentiable function `u` with
-bounded derivative, `∫ (B_u φ) ψ = -∫ φ (B_u ψ)`. The term `3 u'` in `B_u` is what makes this
-hold. For real `u`, applied to the conjugate of `φ`, this is the skew-symmetry of `B_u` for the
-`L²` inner product. -/
+/-- $`B_u` is skew-symmetric on Schwartz functions: for a bounded differentiable function {lean}`u`
+with bounded derivative, $`\int (B_u \varphi) \psi = -\int \varphi (B_u \psi)`. The term $`3 u'` in
+$`B_u` is what makes this hold. For real {lean}`u`, applied to the conjugate of {lean}`φ`, this is
+the skew-symmetry of $`B_u` for the $`L^2` inner product. -/
 theorem integral_laxB_mul_eq_neg_integral_mul_laxB {u : ℝ → 𝕜} (hu : Differentiable ℝ u)
     (hu₀ : ∃ C, ∀ x, ‖u x‖ ≤ C) (hu₁ : ∃ C, ∀ x, ‖deriv u x‖ ≤ C) (φ ψ : 𝓢(ℝ, 𝕜)) :
     ∫ x, laxB u φ x * ψ x = -∫ x, φ x * laxB u ψ x := by

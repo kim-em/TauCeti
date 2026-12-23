@@ -9,6 +9,8 @@ public import TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Basic
 public import TauCeti.Analysis.PDE.HeatKernel.CauchyPotential
 import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Holder
 
+set_option doc.verso true
+
 /-!
 # Parabolic Hölder continuity of the Duhamel potential
 
@@ -18,14 +20,14 @@ regularity of the forcing is required. This supplies the value-field estimate fo
 the bounded classical solution operator of the inhomogeneous heat equation.
 
 The estimate separates the common integration interval, where the Cauchy potential's parabolic
-Hölder estimate `TauCeti.holderWith_heatCauchyPotential` applies, from the remaining interval,
-whose length bounds its contribution. For `0 < α < 1`, the spatial Hessian also satisfies a
+Hölder estimate {name}`TauCeti.holderWith_heatCauchyPotential` applies, from the remaining interval,
+whose length bounds its contribution. For $`0 < \alpha < 1`, the spatial Hessian also satisfies a
 joint parabolic Hölder estimate, obtained from its separate spatial and temporal estimates.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1, Section 3.
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1, Section 3.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
 -/
 
 public section
@@ -41,8 +43,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {f : ℝ → E → F} {T M : ℝ} {H α : ℝ≥0}
 
-/-- The Cauchy-potential integrand of the Duhamel potential is integrable on `[0, s]`
-for every `s ∈ [0, T]`, even when its elapsed-time argument is nonpositive. -/
+/-- The Cauchy-potential integrand of the Duhamel potential is integrable on $`[0, s]`
+for every $`s \in [0, T]`, even when its elapsed-time argument is nonpositive. -/
 theorem intervalIntegrable_heatDuhamelPotential_integrand
     (hf : StronglyMeasurable (Function.uncurry f))
     (hM : ∀ r ∈ Icc 0 T, ∀ y, ‖f r y‖ ≤ M)
@@ -119,7 +121,7 @@ private theorem norm_heatDuhamelPotential_sub_le_of_le
     exact norm_heatCauchyPotential_le (hM r ⟨hs.trans hr.1.le, hr.2.trans ht⟩) _ _
 
 /-- A bounded time increment controlled by the squared parabolic distance is also controlled
-by its `α` power, for `0 ≤ α ≤ 2`. -/
+by its {lean}`α` power, for $`0 \le \alpha \le 2`. -/
 private theorem time_increment_le_max_mul_rpow {d δ T : ℝ} {α : ℝ≥0}
     (hd : 0 ≤ d) (hsq : δ ≤ d ^ 2) (hT : δ ≤ T) (hα₂ : α ≤ 2) :
     δ ≤ max 1 T * d ^ (α : ℝ) := by
@@ -132,11 +134,11 @@ private theorem time_increment_le_max_mul_rpow {d δ T : ℝ} {α : ℝ≥0}
     exact (hT.trans (le_max_right _ _)).trans
       (le_mul_of_one_le_right (le_trans zero_le_one (le_max_left _ _)) hp)
 
-/-- **The value-field parabolic Hölder estimate for the Duhamel potential.** If the forcing
-is jointly measurable and its spatial slices on `[0,T]` are bounded by `M` and `α`-Hölder with
-constant `H`, where `0 < α ≤ 2`, then its Duhamel potential is parabolically `α`-Hölder on the
-closed slab, with constant `T H (1 + M_α) + M max(1,T)`. Here `M_α` is the heat-kernel moment.
-No temporal continuity of the forcing is assumed. -/
+/-- *The value-field parabolic Hölder estimate for the Duhamel potential.* If the forcing is jointly
+measurable and its spatial slices on $`[0,T]` are bounded by {lean}`M` and {lean}`α`-Hölder with
+constant {lean}`H`, where $`0 < \alpha \le 2`, then its Duhamel potential is parabolically
+{lean}`α`-Hölder on the closed slab, with constant $`T H (1 + M_{\alpha}) + M \max(1,T)`. Here
+$`M_{\alpha}` is the heat-kernel moment. No temporal continuity of the forcing is assumed. -/
 theorem holderWith_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncurry f))
     {T M : ℝ≥0} (hM : ∀ r ∈ Icc (0 : ℝ) T, ∀ y, ‖f r y‖ ≤ M)
     (hH : ∀ r ∈ Icc (0 : ℝ) T, HolderWith H α (f r)) (hα : 0 < α) (hα₂ : α ≤ 2) :
@@ -178,9 +180,9 @@ theorem holderWith_heatDuhamelPotential (hf : StronglyMeasurable (Function.uncur
   · exact hordered s t hst x y
   · simpa [norm_sub_rev, dist_comm, abs_sub_comm] using hordered t s hts y x
 
-/-- The Hessian of the Duhamel potential is jointly parabolically `α`-Hölder on the closed
-slab, for `0 < α < 1`. The constant is independent of the horizon and the bound on the forcing;
-only its uniform spatial Hölder constant enters. No temporal regularity is required. -/
+/-- The Hessian of the Duhamel potential is jointly parabolically {lean}`α`-Hölder on the closed
+slab, for $`0 < \alpha < 1`. The constant is independent of the horizon and the bound on the
+forcing; only its uniform spatial Hölder constant enters. No temporal regularity is required. -/
 theorem exists_holderWith_iteratedFDeriv_two_heatDuhamelPotential_slab
     (hα : 0 < α) (hα₁ : α < 1) :
     ∃ C : ℝ≥0, ∀ {f : ℝ → E → F} {M T : ℝ} {H : ℝ≥0},

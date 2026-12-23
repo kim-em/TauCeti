@@ -8,22 +8,25 @@ module
 public import TauCeti.Analysis.PDE.HeatKernel.CauchyPotential
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heat regularization of bounded continuous data
 
-`TauCeti.heatCauchyPotentialBCF` bundles the Cauchy heat potential as a contraction on bounded
-continuous functions. At positive times its spatial derivatives of every order are bounded,
-and it is Lipschitz even when the initial datum is only bounded and continuous. For complete
-targets it acts as the identity at nonpositive times.
+{forward}`TauCeti.heatCauchyPotentialBCF` bundles the Cauchy heat potential as a contraction on
+bounded continuous functions. At positive times its spatial derivatives of every order are bounded,
+and it is Lipschitz even when the initial datum is only bounded and continuous. For complete targets
+it acts as the identity at nonpositive times.
 
 The analytic inputs are the Cauchy potential estimates and the derivative bounds for heat
-convolutions in `TauCeti.Analysis.PDE.HeatKernel.HeatEquation`.
+convolutions in {module}`TauCeti.Analysis.PDE.HeatKernel.HeatEquation`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004), Chapter 4.
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004), Chapter 4.
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (diffusion on bounded uniformly continuous functions).
 -/
 
@@ -84,7 +87,7 @@ theorem norm_iteratedFDeriv_heatCauchyPotentialBCF_le {t : ℝ} (ht : 0 < t)
     (ae_of_all _ g.norm_coe_le_norm) m x
 
 /-- Heat regularization at positive time is Lipschitz, even for merely bounded continuous data.
-The explicit constant is the `L¹` norm of the kernel's first derivative times the data norm. -/
+The explicit constant is the $`L^1` norm of the kernel's first derivative times the data norm. -/
 theorem lipschitzWith_heatCauchyPotentialBCF {t : ℝ} (ht : 0 < t) (g : E →ᵇ F) :
     LipschitzWith ⟨(∫ z, ‖iteratedFDeriv ℝ 1 (heatKernel t : E → ℝ) z‖) * ‖g‖,
       mul_nonneg (integral_nonneg fun _ => norm_nonneg _) (norm_nonneg _)⟩

@@ -15,103 +15,119 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.Subsequence
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Aleksandrov–Bakelman–Pucci estimate for strong solutions
 
 The Aleksandrov–Bakelman–Pucci estimate of
-`TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Basic` is proved there for `C²`
-functions. This file extends it to strong solutions: functions `u ∈ W^{2,n}(Ω)`, `n` the
-dimension, or more generally `u ∈ W^{2,n}_loc(Ω)`, with a representative `ū` continuous on
-`closure Ω`, satisfying the differential inequality only almost everywhere, with the weak Hessian
-`D²u`. This is the form consumed by the Krylov–Safonov theory of non-divergence equations with
-measurable coefficients, whose solutions are only `W^{2,n}_loc`.
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Basic` is proved there for
+$`C^2` functions. This file extends it to strong solutions: functions $`u \in W^{2,n}(\Omega)`, $`n`
+the dimension, or more generally $`u \in W^{2,n}_{\mathrm{loc}}(\Omega)`, with a representative
+{forward_lean}`ū` continuous on $`\operatorname{closure}(\Omega)`, satisfying the differential
+inequality only almost everywhere, with the weak Hessian $`D^2u`. This is the form consumed by the
+Krylov–Safonov theory of non-divergence equations with measurable coefficients, whose solutions are
+only $`W^{2,n}_{\mathrm{loc}}`.
 
-For bounded open `Ω`, `x ∈ Ω` and `m` bounding `ū` on `frontier Ω`, the measure form reads
+For bounded open $`\Omega`, $`x \in \Omega` and $`m` bounding {forward_lean}`ū` on
+$`\operatorname{frontier}(\Omega)`, the measure form reads
 
-`μ (ball 0 ((ū x - m) / diam Ω)) ≤ ∫_{Γ⁺} 1_{D²u ≤ 0} |det D²u|`
+$`\mu(\operatorname{ball}(0, (\bar u(x) - m) / \operatorname{diam}(\Omega))) \le \int_{\Gamma^+} 1_{D^2u \le 0} |\det D^2u|`
 
-(`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient`), where `Γ⁺` is the upper
-contact set of `ū` and `D²u ≤ 0` means that `-D²u` is a positive operator. If
-`f ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu` almost everywhere on `Γ⁺` with `a` positive definite there, this gives
+({forward}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient`), where $`\Gamma^+` is
+the upper contact set of {forward_lean}`ū` and $`D^2u \le 0` means that $`-D^2u` is a positive
+operator. If $`f \le \sum_{ij} a^{ij} \partial_i\partial_j u` almost everywhere on $`\Gamma^+` with
+$`a` positive definite there, this gives
 
-`ū ≤ m + diam Ω / (n ωₙ^{1/n}) ‖f⁻ / D*‖_{Lⁿ(Γ⁺)}`, with `D* = (det a)^{1/n}`
+$`\bar u \le m + \operatorname{diam}(\Omega) / (n \omega_n^{1/n}) \|f^- / D^*\|_{L^n(\Gamma^+)}`,
+with $`D^* = (\det a)^{1/n}`
 
-(`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkp`). Nothing is assumed of the
+({forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkp`). Nothing is assumed of the
 coefficients beyond positive definiteness on the contact set; in particular no bound on
-`a / D*` is needed.
+$`a / D^*` is needed.
 
 Gilbarg–Trudinger, Theorem 9.1, states the estimate under the weaker hypothesis
-`u ∈ W^{2,n}_loc(Ω) ∩ C⁰(closure Ω)`, and so does
-`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkpLoc`: it asks only that every compact
-subset of `Ω` lie in an open set `V` on which `ū` is the value of some `v ∈ W^{2,n}(V)` satisfying
-the differential inequality on `Γ⁺ ∩ V`. The `W^{2,n}(Ω)` statements are the case `V = Ω`.
+$`u \in W^{2,n}_{\mathrm{loc}}(\Omega) \cap C^0(\operatorname{closure}(\Omega))`, and so does
+{forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkpLoc`: it asks only that every
+compact subset of $`\Omega` lie in an open set $`V` on which {forward_lean}`ū` is the value of some
+$`v \in W^{2,n}(V)` satisfying the differential inequality on $`\Gamma^+ \cap V`. The
+$`W^{2,n}(\Omega)` statements are the case $`V = \Omega`.
 
 ## The approximation
 
-Mollify `u` at radius `δₖ / 2` and restrict to the interior sets `Uₖ = {δₖ < dist(·, Ωᶜ)}`, with
-`δₖ → 0`. The mollifications `vₖ` are smooth, converge to `ū` uniformly on `Uₖ` because `ū` is
-uniformly continuous on the compact set `closure Ω`, are at most `m + o(1)` on the frontier of
-`Uₖ`, and their Hessians are the mollified weak Hessians, which converge to `D²u` in `Lⁿ(Ω)`
-(`TauCeti.Wkp.tendsto_eLpNorm_smoothField_sub`). The `C²` estimate applies to each `vₖ` on `Uₖ`,
-restricted to the contact points at which `‖∇ vₖ‖ < r` for a fixed `r ≤ (ū x - m) / diam Ω`
-(`TauCeti.PDE.addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator`). To pass to the
-limit:
+Mollify $`u` at radius $`\delta_k / 2` and restrict to the interior sets
+$`U_k = \{\delta_k < \operatorname{dist}(\cdot, \Omega^c)\}`, with $`\delta_k \to 0`. The
+mollifications $`v_k` are smooth, converge to {forward_lean}`ū` uniformly on $`U_k` because
+{forward_lean}`ū` is uniformly continuous on the compact set $`\operatorname{closure}(\Omega)`, are
+at most $`m + o(1)` on the frontier of $`U_k`, and their Hessians are the mollified weak Hessians,
+which converge to $`D^2u` in $`L^n(\Omega)` ({name}`TauCeti.Wkp.tendsto_eLpNorm_smoothField_sub`).
+The $`C^2` estimate applies to each $`v_k` on $`U_k`, restricted to the contact points at which
+$`\|\nabla v_k\| < r` for a fixed $`r \le (\bar u(x) - m) / \operatorname{diam}(\Omega)`
+({name}`TauCeti.PDE.addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator`). To pass to
+the limit:
 
-* along a subsequence the Hessians converge almost everywhere and `‖D²vₖ‖ⁿ`, hence
-  `|det D²vₖ| ≤ ‖D²vₖ‖ⁿ`, has a common integrable majorant, built from a summable sequence of
-  `Lⁿ` errors (`TauCeti.exists_strictMono_enorm_pow_le_and_ae_tendsto_of_tendsto_lintegral`), so the
-  reverse Fatou lemma bounds the upper limit of the integrals over the contact sets of `vₖ`;
-* at a point that lies in the contact sets of infinitely many `vₖ`, with gradient of norm less
-  than `r`, the function `ū` is touched from above by an affine function with slope of norm at
-  most `r` (`TauCeti.PDE.exists_mem_forall_le_add_inner_of_frequently`);
-* the gradients of the `vₖ` are the mollified weak gradients, which converge to `∇u` in `Lⁿ(Ω)`,
-  hence almost everywhere along a subsequence, so at such a point the weak gradient has
-  norm `‖∇u‖ ≤ r` as well;
-* at such a point the negated Hessians of the `vₖ` are positive
-  (`TauCeti.PDE.isPositive_neg_hessianOperator_of_mem_upperContactSet`), hence so is their limit
-  `-D²u`, since the positive operators form a closed set.
+* along a subsequence the Hessians converge almost everywhere and $`\|D^2v_k\|^n`, hence
+  $`|\det D^2v_k| \le \|D^2v_k\|^n`, has a common integrable majorant, built from a summable
+  sequence of $`L^n` errors
+  ({name}`TauCeti.exists_strictMono_enorm_pow_le_and_ae_tendsto_of_tendsto_lintegral`), so the
+  reverse Fatou lemma bounds the upper limit of the integrals over the contact sets of $`v_k`;
+* at a point that lies in the contact sets of infinitely many $`v_k`, with gradient of norm less
+  than $`r`, the function {forward_lean}`ū` is touched from above by an affine function with slope
+  of norm at most $`r` ({name}`TauCeti.PDE.exists_mem_forall_le_add_inner_of_frequently`);
+* the gradients of the $`v_k` are the mollified weak gradients, which converge to $`\nabla u` in
+  $`L^n(\Omega)`, hence almost everywhere along a subsequence, so at such a point the weak gradient
+  has norm $`\|\nabla u\| \le r` as well;
+* at such a point the negated Hessians of the $`v_k` are positive
+  ({name}`TauCeti.PDE.isPositive_neg_hessianOperator_of_mem_upperContactSet`), hence so is their
+  limit $`-D^2u`, since the positive operators form a closed set.
 
-On the contact set the pointwise bound `TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det`,
-shared with the `C²` case, then bounds `|det D²u|` by `(f⁻ / n)ⁿ / det a`.
+On the contact set the pointwise bound {name}`TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det`,
+shared with the $`C^2` case, then bounds $`|\det D^2u|` by $`(f^- / n)^n / \det a`.
 
 ## The local form
 
-The local form does not follow by applying the `W^{2,n}` estimate on interior subsets of `Ω`
-as it stands, because the contact set of `ū` relative to a subset need not lie in its contact set
-relative to `Ω`. It does for small slopes. Given `0 < s < (ū x - m) / diam Ω`, set
-`c = ū x - s diam Ω > m`. The superlevel set `S = {c < ū} ∩ Ω` contains `x`, has its closure in
-the compact set `{y ∈ closure Ω | c ≤ ū y} ⊆ Ω`, and `ū ≤ c` on its frontier, so `ū` lies in
-`W^{2,n}(S)` and the `W^{2,n}` estimate on `S` bounds `μ (ball 0 s)`. Because `s` is at most
-`(ū x - c) / diam S`, the estimate can be restricted to the contact points on `S` whose supporting
-slope has norm at most `s`, and these are contact points on `Ω`
-(`TauCeti.PDE.mem_upperContactSet_of_forall_le_add_inner`): off `S` the function `ū` is at most
-`c`, while the supporting affine function is at least `ū x - s diam Ω = c` on `Ω`. Letting
-`s → (ū x - m) / diam Ω` gives the estimate.
+The local form does not follow by applying the $`W^{2,n}` estimate on interior subsets of $`\Omega`
+as it stands, because the contact set of {forward_lean}`ū` relative to a subset need not lie in its
+contact set relative to $`\Omega`. It does for small slopes. Given
+$`0 < s < (\bar u(x) - m) / \operatorname{diam}(\Omega)`, set
+$`c = \bar u(x) - s \operatorname{diam}(\Omega) > m`. The superlevel set
+$`S = \{c < \bar u\} \cap \Omega` contains $`x`, has its closure in the compact set
+$`\{y \in \operatorname{closure}(\Omega) \mid c \le \bar u(y)\} \subseteq \Omega`, and
+$`\bar u \le c` on its frontier, so {forward_lean}`ū` lies in $`W^{2,n}(S)` and the $`W^{2,n}`
+estimate on $`S` bounds $`\mu(\operatorname{ball}(0, s))`. Because $`s` is at most
+$`(\bar u(x) - c) / \operatorname{diam}(S)`, the estimate can be restricted to the contact points on
+$`S` whose supporting slope has norm at most $`s`, and these are contact points on $`\Omega`
+({name}`TauCeti.PDE.mem_upperContactSet_of_forall_le_add_inner`): off $`S` the function
+{forward_lean}`ū` is at most $`c`, while the supporting affine function is at least
+$`\bar u(x) - s \operatorname{diam}(\Omega) = c` on $`\Omega`. Letting
+$`s \to (\bar u(x) - m) / \operatorname{diam}(\Omega)` gives the estimate.
 
 ## Main declarations
 
-* `TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient`: the Aleksandrov measure
-  estimate for `W^{2,n}` functions, for any additive Haar measure, and
-  `TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le`: its form for the slopes
-  in a ball of radius `r ≤ (ū x - m) / diam Ω`, which bounds `μ (ball 0 r)` by the integral over
-  the contact points with supporting slope of norm at most `r` at which the weak gradient has
-  norm at most `r`. This is the input of the estimate with a drift, which needs no differentiable
-  representative of `u`.
-* `TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet_of_wkp`: the measure form for strong
-  subsolutions of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f`, `|B(0, (ū x - m) / diam Ω)| ≤ ∫_{Γ⁺} (f⁻ / n)ⁿ / det a`.
-* `TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkp`: **the Aleksandrov–Bakelman–Pucci
-  estimate for strong subsolutions**.
-* `TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet_of_wkpLoc`,
-  `TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkpLoc`: the same for local strong
-  subsolutions, `u ∈ W^{2,n}_loc(Ω)`.
+* {forward}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient`: the Aleksandrov measure
+  estimate for $`W^{2,n}` functions, for any additive Haar measure, and
+  {forward}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le`: its form for the
+  slopes in a ball of radius $`r \le (\bar u(x) - m) / \operatorname{diam}(\Omega)`, which bounds
+  $`\mu(\operatorname{ball}(0, r))` by the integral over the contact points with supporting slope of
+  norm at most $`r` at which the weak gradient has norm at most $`r`. This is the input of the
+  estimate with a drift, which needs no differentiable representative of $`u`.
+* {forward}`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet_of_wkp`: the measure form for
+  strong subsolutions of $`\sum_{ij} a^{ij} \partial_i\partial_j u \ge f`,
+  $`|B(0, (\bar u(x) - m) / \operatorname{diam}(\Omega))| \le \int_{\Gamma^+} (f^- / n)^n / \det a`.
+* {forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkp`: *the
+  Aleksandrov–Bakelman–Pucci estimate for strong subsolutions*.
+* {forward}`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet_of_wkpLoc`,
+  {forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkpLoc`: the same for local
+  strong subsolutions, $`u \in W^{2,n}_{\mathrm{loc}}(\Omega)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 9.1 (Lemma 9.2, Lemma 9.3 and Theorem 9.1, for `u` continuous on `closure Ω` and in
-  `W^{2,n}_loc(Ω)`).
-* L. C. Evans, *Partial Differential Equations*, §5.3.1 (interior mollification).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Section
+  9.1 (Lemma 9.2, Lemma 9.3 and Theorem 9.1, for $`u` continuous on
+  $`\operatorname{closure}(\Omega)` and in $`W^{2,n}_{\mathrm{loc}}(\Omega)`).
+* L. C. Evans, _Partial Differential Equations_, §5.3.1 (interior mollification).
 -/
 
 public section
@@ -130,13 +146,14 @@ section Approximation
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {u : E → ℝ} {Ω : Set E} {x y : E} {m : ℝ}
 
-/-- **The pointwise limit of the contact integrands.** Let `C²` functions `v k` converge to
-`u` uniformly on open sets `U k ⊆ Ω` which eventually contain a ball around each point of `Ω`,
-with `|u| ≤ M` on `Ω`, and let `y ∈ Ω` be a point at which the gradients of the `v k` converge to
-`Du` and their Hessians to `H`. Then the upper limit of `|det D²(v k)(y)|` restricted to the
-contact points of `v k` with gradient in `ball 0 r` is at most `|det H|`, restricted to the points
-where `u` is touched from above on `Ω` by an affine function with slope in `closedBall 0 r`, where
-`‖Du‖ ≤ r` and where `H` is symmetric and nonpositive. -/
+/-- *The pointwise limit of the contact integrands.* Let $`C^2` functions $`v(k)` converge to
+{lean}`u` uniformly on open sets $`U k \subseteq \Omega` which eventually contain a ball around each
+point of {lean}`Ω`, with $`|u| \le M` on {lean}`Ω`, and let $`y \in \Omega` be a point at which the
+gradients of the $`v(k)` converge to {lean}`Du` and their Hessians to {lean}`H`. Then the upper
+limit of $`|\det D^2(v k)(y)|` restricted to the contact points of $`v(k)` with gradient in
+{lean}`ball 0 r` is at most $`|\det H|`, restricted to the points where {lean}`u` is touched from
+above on {lean}`Ω` by an affine function with slope in {lean}`closedBall 0 r`, where $`\|Du\| \le r`
+and where {lean}`H` is symmetric and nonpositive. -/
 private theorem limsup_indicator_upperContactSet_le {U : ℕ → Set E} {v : ℕ → E → ℝ}
     {H : E → E →L[ℝ] E} {M r : ℝ} (hu : ∀ z ∈ Ω, |u z| ≤ M) (hUo : ∀ k, IsOpen (U k))
     (hUΩ : ∀ k, U k ⊆ Ω) (hUball : ∀ z ∈ Ω, ∃ r > 0, ∀ᶠ k in atTop, closedBall z r ⊆ U k)
@@ -199,10 +216,12 @@ private theorem limsup_indicator_upperContactSet_le {U : ℕ → Set E} {v : ℕ
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **The `C²` estimate for one approximant.** Let `v` be `C²`, with `|v x - u x| ≤ ε` and
-`v ≤ m + ε` on the frontier of an open set `U ⊆ Ω` containing a ball around `x`, with `Ω`
-bounded. Then `μ (ball 0 s)`, `s = (u x - m - 2 ε) / diam Ω`, is at most the integral of
-`|det D²v|` over the points of the upper contact set of `v` on `U` where `‖∇ v‖ < s`. -/
+/-- *The $`C^2` estimate for one approximant.* Let {lean}`v` be $`C^2`, with {lean}`|v x - u x| ≤ ε`
+and $`v \le m + \varepsilon` on the frontier of an open set $`U \subseteq \Omega` containing a ball
+around {lean}`x`, with {lean}`Ω` bounded. Then $`\mu(\operatorname{ball}(0, s))`,
+$`s = (u x - m - 2 \varepsilon) / \operatorname{diam} \Omega`, is at most the integral of
+$`|\det D^2v|` over the points of the upper contact set of {lean}`v` on {lean}`U` where
+$`\|\nabla v\| < s`. -/
 private theorem addHaar_ball_sub_le_lintegral [Nontrivial E] (hΩb : Bornology.IsBounded Ω)
     {U : Set E} (hUo : IsOpen U) (hUΩ : U ⊆ Ω) {r : ℝ} (hr : 0 < r) (hxU : closedBall x r ⊆ U)
     {v : E → ℝ} (hv : ContDiff ℝ 2 v) {ε : ℝ} (hvx : |v x - u x| ≤ ε)
@@ -222,14 +241,15 @@ private theorem addHaar_ball_sub_le_lintegral [Nontrivial E] (hΩb : Bornology.I
     _ ≤ (v x - (m + ε)) / diam U :=
         div_le_div_of_nonneg_right (by linarith [(abs_le.1 hvx).1]) hdU.le
 
-/-- **The Aleksandrov measure estimate under `C²` approximation.** Let `Ω` be bounded and open,
-`|u| ≤ M` on `Ω`, and `x ∈ Ω`. Let `U k ⊆ Ω` be open sets which eventually contain a ball
-around each point of `Ω`, and let `v k` be `C²` functions with `v k → u` uniformly on `U k`,
-`v k ≤ m + o(1)` on the frontier of `U k`, gradients converging to `Du` almost everywhere on `Ω`
-and Hessians converging to `H` in `Lⁿ`, where `‖H‖ ∈ Lⁿ(Ω)` and `n` is the dimension. Then for
-`r ≤ (u x - m) / diam Ω`, `μ (ball 0 r) ≤ ∫ |det H|` over the points at which `u` is touched from
-above on `Ω` by an affine function with slope in `closedBall 0 r` and `‖Du‖ ≤ r`, and at which `H`
-is symmetric and nonpositive. -/
+/-- *The Aleksandrov measure estimate under $`C^2` approximation.* Let {lean}`Ω` be bounded and
+open, $`|u| \le M` on {lean}`Ω`, and $`x \in \Omega`. Let $`U k \subseteq \Omega` be open sets which
+eventually contain a ball around each point of {lean}`Ω`, and let $`v(k)` be $`C^2` functions with
+$`v k \to u` uniformly on $`U(k)`, $`v k \le m + o(1)` on the frontier of $`U(k)`, gradients
+converging to {lean}`Du` almost everywhere on {lean}`Ω` and Hessians converging to {lean}`H` in
+$`L^n`, where $`\|H\| \in L^n(\Omega)` and $`n` is the dimension. Then for
+{lean}`r ≤ (u x - m) / diam Ω`, $`\mu(\operatorname{ball}(0, r)) \le \int |\det H|` over the points
+at which {lean}`u` is touched from above on {lean}`Ω` by an affine function with slope in
+{lean}`closedBall 0 r` and $`\|Du\| \le r`, and at which {lean}`H` is symmetric and nonpositive. -/
 private theorem addHaar_ball_le_of_tendsto [Nontrivial E] (hΩb : Bornology.IsBounded Ω)
     (hΩ : IsOpen Ω) {M : ℝ} (hu : ∀ z ∈ Ω, |u z| ≤ M) (hx : x ∈ Ω) {r : ℝ}
     (hr : r ≤ (u x - m) / diam Ω)
@@ -324,9 +344,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {ū : E → ℝ} {x : E} {m : ℝ}
 
-/-- On open sets `U k ⊆ Ω` whose points have their bump ball in `Ω`, the Hessians of the
-mollifications of `u ∈ W^{2,n}(Ω)` converge to the weak Hessian in `Lⁿ` as the bump radii tend
-to zero. -/
+/-- On open sets $`U k \subseteq \Omega` whose points have their bump ball in {lean}`Ω`, the
+Hessians of the mollifications of $`u \in W^{2,n}(\Omega)` converge to the weak Hessian in $`L^n` as
+the bump radii tend to zero. -/
 private theorem tendsto_setLIntegral_hessianOperator_smoothField_sub
     [Fact (1 ≤ (finrank ℝ E : ℝ≥0∞))] (hn : 1 ≤ finrank ℝ E) (u : Wkp μ Ω (finrank ℝ E) 2)
     {U : ℕ → Set E} (hUo : ∀ k, IsOpen (U k)) (hUΩ : ∀ k, U k ⊆ Ω)
@@ -349,14 +369,17 @@ private theorem tendsto_setLIntegral_hessianOperator_smoothField_sub
     Wkp.fderiv_gradient_smoothField_value u (φ k) (hball k y hy),
     Pi.sub_apply]
 
-/-- **The Aleksandrov measure estimate for `W^{2,n}` functions and bounded slopes.** Let `Ω` be
-a bounded open subset of a real inner product space of dimension `n ≥ 1`, let `u ∈ W^{2,n}(Ω)`
-have a representative `ū` continuous on `closure Ω`, and let `m` bound `ū` on `frontier Ω`. Then
-for `x ∈ Ω`, `r ≤ (ū x - m) / diam Ω` and every additive Haar measure `μ`,
-`μ (ball 0 r) ≤ ∫ |det D²u|`, the integral taken over the points at which `ū` is touched from
-above on `Ω` by an affine function with slope in `closedBall 0 r`, at which the weak gradient has
-norm `‖∇u‖ ≤ r`, and at which the weak Hessian `D²u` is symmetric and nonpositive. No
-differentiability of `ū` is assumed: the gradient bound is that of the weak gradient. -/
+/-- *The Aleksandrov measure estimate for $`W^{2,n}` functions and bounded slopes.* Let {lean}`Ω` be
+a bounded open subset of a real inner product space of dimension $`n \ge 1`, let
+$`u \in W^{2,n}(\Omega)` have a representative {lean}`ū` continuous on
+$`\operatorname{closure}(\Omega)`, and let {lean}`m` bound {lean}`ū` on
+$`\operatorname{frontier}(\Omega)`. Then for $`x \in \Omega`,
+$`r \le (\bar u(x) - m) / \operatorname{diam}(\Omega)` and every additive Haar measure {lean}`μ`,
+$`\mu(\operatorname{ball}(0, r)) \le \int |\det D^2u|`, the integral taken over the points at which
+{lean}`ū` is touched from above on {lean}`Ω` by an affine function with slope in
+{lean}`closedBall 0 r`, at which the weak gradient has norm $`\|\nabla u\| \le r`, and at which the
+weak Hessian $`D^2u` is symmetric and nonpositive. No differentiability of {lean}`ū` is assumed: the
+gradient bound is that of the weak gradient. -/
 theorem addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hΩb : Bornology.IsBounded (Ω : Set E)) (hp : p = finrank ℝ E)
     (u : Wkp μ Ω p 2) (hcont : ContinuousOn ū (closure Ω))
@@ -423,12 +446,16 @@ theorem addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le {p : ℝ≥0∞
     ((tendsto_setLIntegral_hessianOperator_smoothField_sub hn1 u hUo hUΩ hφ0
       fun k y hy => hball k hy.le).comp hψt)
 
-/-- **The Aleksandrov measure estimate for `W^{2,n}` functions** (Gilbarg–Trudinger, Lemma 9.2
-for strong solutions). Let `Ω` be a bounded open subset of a real inner product space of
-dimension `n ≥ 1`, let `u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on `closure Ω`,
-and let `m` bound `ū` on `frontier Ω`. Then for `x ∈ Ω` and every additive Haar measure `μ`,
-`μ (ball 0 ((ū x - m) / diam Ω)) ≤ ∫ |det D²u|`, the integral taken over the points of the upper
-contact set of `ū` at which the weak Hessian `D²u` is symmetric and nonpositive. -/
+/-- *The Aleksandrov measure estimate for $`W^{2,n}` functions* (Gilbarg–Trudinger, Lemma 9.2 for
+strong solutions). Let {lean}`Ω` be a bounded open subset of a real inner product space of dimension
+$`n \ge 1`, let $`u \in W^{2,n}(\Omega)` have a representative {lean}`ū` continuous on
+$`\operatorname{closure}(\Omega)`, and let {lean}`m` bound {lean}`ū` on
+$`\operatorname{frontier}(\Omega)`. Then for $`x \in \Omega` and every additive Haar measure
+{lean}`μ`,
+$`\mu(\operatorname{ball}(0, (\bar u(x) - m) / \operatorname{diam}(\Omega))) \le \int |\det D^2u|`,
+the integral taken over the points of the upper contact set of {lean}`ū` at which the weak Hessian
+$`D^2u` is symmetric and nonpositive.
+-/
 theorem addHaar_ball_le_lintegral_abs_det_iteratedGradient {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hΩb : Bornology.IsBounded (Ω : Set E)) (hp : p = finrank ℝ E) (u : Wkp μ Ω p 2)
     (hcont : ContinuousOn ū (closure Ω))
@@ -450,9 +477,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : Opens (EuclideanSpace 
   {x : EuclideanSpace ℝ ι} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [Fact (1 ≤ p)] in
-/-- If, almost everywhere on `Γ`, the matrix `a y` is positive definite and
-`f y ≤ ∑ᵢⱼ aⁱʲ(y) (T y eⱼ)ᵢ`, then the integral of `|det T|` over the points of `Γ` where `-T` is
-positive is at most `∫_Γ (f⁻ / n)ⁿ / det a`. -/
+/-- If, almost everywhere on {lean}`Γ`, the matrix $`a(y)` is positive definite and
+$`f(y) \le \sum_{ij} a^{ij}(y) (T(y)(e_j))_i`, then the integral of $`|\det T|` over the points of
+{lean}`Γ` where $`-T` is positive is at most $`\int_{\Gamma} (f^- / n)^n / \det a`. -/
 private theorem setLIntegral_indicator_abs_det_le {Γ : Set (EuclideanSpace ℝ ι)}
     {T : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
     (ha : ∀ᵐ y ∂volume.restrict Γ, (a y).PosDef)
@@ -468,14 +495,18 @@ private theorem setLIntegral_indicator_abs_det_le {Γ : Set (EuclideanSpace ℝ 
   · rw [indicator_of_notMem hy]
     exact zero_le
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate for local strong subsolutions, measure form**
-(Gilbarg–Trudinger, Lemma 9.3 and Theorem 9.1 without drift, for `W^{2,n}_loc` functions). Let
-`Ω ⊆ ℝⁿ` be bounded and open, let `ū` be continuous on `closure Ω`, and let `m` bound `ū` on
-`frontier Ω`. Suppose that `ū` is locally a strong subsolution: every compact `K ⊆ Ω` lies in an
-open set `V` carrying some `v ∈ W^{2,n}(V)` with value `ū` such that, almost everywhere on
-`Γ⁺ ∩ V`, `f y ≤ ∑ᵢⱼ aⁱʲ(y) ∂ᵢ∂ⱼv(y)` with the weak Hessian of `v`, where `Γ⁺` is the upper contact
-set of `ū` on `Ω`. If the matrices `a y` are positive definite almost everywhere on `Γ⁺`, then for
-`x ∈ Ω`, `|B(0, (ū x - m) / diam Ω)| ≤ ∫_{Γ⁺} (f⁻ / n)ⁿ / det a`. -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate for local strong subsolutions, measure form*
+(Gilbarg–Trudinger, Lemma 9.3 and Theorem 9.1 without drift, for $`W^{2,n}_{\mathrm{loc}}`
+functions). Let $`\Omega \subseteq \mathbb{R}^n` be bounded and open, let {lean}`ū` be continuous on
+$`\operatorname{closure}(\Omega)`, and let {lean}`m` bound {lean}`ū` on
+$`\operatorname{frontier}(\Omega)`. Suppose that {lean}`ū` is locally a strong subsolution: every
+compact $`K \subseteq \Omega` lies in an open set $`V` carrying some $`v \in W^{2,n}(V)` with value
+{lean}`ū` such that, almost everywhere on $`\Gamma^+ \cap V`,
+$`f(y) \le \sum_{ij} a^{ij}(y) \partial_i\partial_j v(y)` with the weak Hessian of $`v`, where
+$`\Gamma^+` is the upper contact set of {lean}`ū` on {lean}`Ω`. If the matrices $`a(y)` are positive
+definite almost everywhere on $`\Gamma^+`, then for $`x \in \Omega`,
+$`|B(0, (\bar u(x) - m) / \operatorname{diam}(\Omega))| \le \int_{\Gamma^+} (f^- / n)^n / \det a`.
+-/
 theorem volume_ball_le_setLIntegral_upperContactSet_of_wkpLoc
     (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hp : p = Fintype.card ι)
     (hcont : ContinuousOn ū (closure Ω))
@@ -554,12 +585,16 @@ theorem volume_ball_le_setLIntegral_upperContactSet_of_wkpLoc
   rw [← hwv] at hfy
   exact hfy
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate for strong subsolutions, measure form**
-(Gilbarg–Trudinger, Lemma 9.3 without drift, for `W^{2,n}` functions). Let `Ω ⊆ ℝⁿ` be bounded
-and open, let `u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on `closure Ω`, and let `m`
-bound `ū` on `frontier Ω`. If, almost everywhere on the upper contact set `Γ⁺` of `ū`, the
-matrices `a y` are positive definite and `f y ≤ ∑ᵢⱼ aⁱʲ(y) ∂ᵢ∂ⱼu(y)` with the weak Hessian, then
-for `x ∈ Ω`, `|B(0, (ū x - m) / diam Ω)| ≤ ∫_{Γ⁺} (f⁻ / n)ⁿ / det a`. -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate for strong subsolutions, measure form*
+(Gilbarg–Trudinger, Lemma 9.3 without drift, for $`W^{2,n}` functions). Let
+$`\Omega \subseteq \mathbb{R}^n` be bounded and open, let $`u \in W^{2,n}(\Omega)` have a
+representative {lean}`ū` continuous on $`\operatorname{closure}(\Omega)`, and let {lean}`m` bound
+{lean}`ū` on $`\operatorname{frontier}(\Omega)`. If, almost everywhere on the upper contact set
+$`\Gamma^+` of {lean}`ū`, the matrices $`a(y)` are positive definite and
+$`f(y) \le \sum_{ij} a^{ij}(y) \partial_i\partial_j u(y)` with the weak Hessian, then for
+$`x \in \Omega`,
+$`|B(0, (\bar u(x) - m) / \operatorname{diam}(\Omega))| \le \int_{\Gamma^+} (f^- / n)^n / \det a`.
+-/
 theorem volume_ball_le_setLIntegral_upperContactSet_of_wkp
     (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hp : p = Fintype.card ι)
     (u : Wkp volume Ω p 2) (hcont : ContinuousOn ū (closure Ω))
@@ -575,15 +610,19 @@ theorem volume_ball_le_setLIntegral_upperContactSet_of_wkp
     (fun _ hK _ => ⟨Ω, u, hK, hū, ae_restrict_of_ae_restrict_of_subset inter_subset_left hf⟩)
     ha hm hx
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate for local strong subsolutions**
-(Gilbarg–Trudinger, Lemma 9.3 and Theorem 9.1 without drift, for `W^{2,n}_loc` functions). Let
-`Ω ⊆ ℝⁿ`, `n ≥ 1`, be bounded and open, let `ū` be continuous on `closure Ω`, and let `m` bound
-`ū` on `frontier Ω`. Suppose that `ū` is locally a strong subsolution: every compact `K ⊆ Ω` lies
-in an open set `V` carrying some `v ∈ W^{2,n}(V)` with value `ū` such that, almost everywhere on
-`Γ⁺ ∩ V`, `f y ≤ ∑ᵢⱼ aⁱʲ(y) ∂ᵢ∂ⱼv(y)` with the weak Hessian of `v`, where `Γ⁺` is the upper contact
-set of `ū` on `Ω`. Suppose further that the matrices `a y` are positive definite almost everywhere
-on `Γ⁺` and that `f⁻ / D*`, with `D* = (det a)^{1/n}`, lies in `Lⁿ(Γ⁺)`. Then on `Ω`,
-`ū ≤ m + diam Ω / (n ωₙ^{1/n}) ‖f⁻ / D*‖_{Lⁿ(Γ⁺)}`, where `ωₙ` is the volume of the unit ball. -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate for local strong subsolutions* (Gilbarg–Trudinger,
+Lemma 9.3 and Theorem 9.1 without drift, for $`W^{2,n}_{\mathrm{loc}}` functions). Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be bounded and open, let {lean}`ū` be continuous on
+$`\operatorname{closure}(\Omega)`, and let {lean}`m` bound {lean}`ū` on
+$`\operatorname{frontier}(\Omega)`. Suppose that {lean}`ū` is locally a strong subsolution: every
+compact $`K \subseteq \Omega` lies in an open set $`V` carrying some $`v \in W^{2,n}(V)` with value
+{lean}`ū` such that, almost everywhere on $`\Gamma^+ \cap V`,
+$`f(y) \le \sum_{ij} a^{ij}(y) \partial_i\partial_j v(y)` with the weak Hessian of $`v`, where
+$`\Gamma^+` is the upper contact set of {lean}`ū` on {lean}`Ω`. Suppose further that the matrices
+$`a(y)` are positive definite almost everywhere on $`\Gamma^+` and that $`f^- / D^*`, with
+$`D^* = (\det a)^{1/n}`, lies in $`L^n(\Gamma^+)`. Then on {lean}`Ω`,
+$`\bar u \le m + \operatorname{diam}(\Omega) / (n \omega_n^{1/n}) \|f^- / D^*\|_{L^n(\Gamma^+)}`,
+where $`\omega_n` is the volume of the unit ball. -/
 theorem le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkpLoc
     (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hp : p = Fintype.card ι)
     (hcont : ContinuousOn ū (closure Ω))
@@ -607,13 +646,16 @@ theorem le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkpLoc
   exact le_add_mul_eLpNorm_negPart_div_det_rpow_of_volume_ball_le hΩb Ω.isOpen hx ha hg
     (volume_ball_le_setLIntegral_upperContactSet_of_wkpLoc hΩb hp hcont hloc ha hm hx)
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate for strong subsolutions** (Gilbarg–Trudinger,
-Lemma 9.3 and Theorem 9.1 without drift, for `W^{2,n}` functions). Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be
-bounded and open, let `u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on `closure Ω`, and let
-`m` bound `ū` on `frontier Ω`. Suppose that almost everywhere on the upper contact set `Γ⁺` of `ū`
-the matrices `a y` are positive definite and `f y ≤ ∑ᵢⱼ aⁱʲ(y) ∂ᵢ∂ⱼu(y)` with the weak Hessian,
-and that `f⁻ / D*`, with `D* = (det a)^{1/n}`, lies in `Lⁿ(Γ⁺)`. Then on `Ω`,
-`ū ≤ m + diam Ω / (n ωₙ^{1/n}) ‖f⁻ / D*‖_{Lⁿ(Γ⁺)}`, where `ωₙ` is the volume of the unit ball. -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate for strong subsolutions* (Gilbarg–Trudinger, Lemma 9.3
+and Theorem 9.1 without drift, for $`W^{2,n}` functions). Let $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, be bounded and open, let $`u \in W^{2,n}(\Omega)` have a representative {lean}`ū`
+continuous on $`\operatorname{closure}(\Omega)`, and let {lean}`m` bound {lean}`ū` on
+$`\operatorname{frontier}(\Omega)`. Suppose that almost everywhere on the upper contact set
+$`\Gamma^+` of {lean}`ū` the matrices $`a(y)` are positive definite and
+$`f(y) \le \sum_{ij} a^{ij}(y) \partial_i\partial_j u(y)` with the weak Hessian, and that
+$`f^- / D^*`, with $`D^* = (\det a)^{1/n}`, lies in $`L^n(\Gamma^+)`. Then on {lean}`Ω`,
+$`\bar u \le m + \operatorname{diam}(\Omega) / (n \omega_n^{1/n}) \|f^- / D^*\|_{L^n(\Gamma^+)}`,
+where $`\omega_n` is the volume of the unit ball. -/
 theorem le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkp
     (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hp : p = Fintype.card ι)
     (u : Wkp volume Ω p 2) (hcont : ContinuousOn ū (closure Ω))

@@ -10,44 +10,47 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Convergence
 import TauCeti.Analysis.PDE.Harnack.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harnack's convergence theorem
 
-Let `E` be a finite-dimensional real inner product space. This file proves **Harnack's convergence
-theorem**: a monotone family of harmonic functions `E → ℝ` on a preconnected open set `U` that is
-bounded above at one point of `U` converges locally uniformly on `U`, and its limit is harmonic.
-For `F m ≤ F n` the difference `F n - F m` is harmonic and nonnegative, so Harnack's inequality
-(`IsCompact.harnack_inequality`) bounds it on a compact set `K ⊆ U` by a multiple of its value at
-the base point, which tends to zero. Harmonicity of the limit then follows from
-`TauCeti.harmonicOnNhd_of_tendstoLocallyUniformlyOn`: a locally uniform limit of harmonic
-functions is harmonic.
+Let $`E` be a finite-dimensional real inner product space. This file proves *Harnack's convergence
+theorem*: a monotone family of harmonic functions $`E \to \mathbb{R}` on a preconnected open set
+$`U` that is bounded above at one point of $`U` converges locally uniformly on $`U`, and its limit
+is harmonic. For $`F m \le F n` the difference $`F(n) - F(m)` is harmonic and nonnegative, so
+Harnack's inequality ({name}`IsCompact.harnack_inequality`) bounds it on a compact set
+$`K \subseteq U` by a multiple of its value at the base point, which tends to zero. Harmonicity of
+the limit then follows from {name}`TauCeti.harmonicOnNhd_of_tendstoLocallyUniformlyOn`: a locally
+uniform limit of harmonic functions is harmonic.
 
-If instead the family is unbounded above at one point of `U`, the same comparison runs the other
-way: Harnack's inequality bounds the value of `F n - F m` at that point by a multiple of its values
-on `K`, so `F` tends to `+∞` uniformly on every compact subset of `U`. Since a monotone family is
-bounded above at a point exactly when it converges there, these two cases give the dichotomy:
-either `F` converges locally uniformly on `U` to a harmonic function, or it tends to `+∞` locally
-uniformly on `U`.
+If instead the family is unbounded above at one point of $`U`, the same comparison runs the other
+way: Harnack's inequality bounds the value of $`F(n) - F(m)` at that point by a multiple of its
+values on $`K`, so $`F` tends to $`+\infty` uniformly on every compact subset of $`U`. Since a
+monotone family is bounded above at a point exactly when it converges there, these two cases give
+the dichotomy: either $`F` converges locally uniformly on $`U` to a harmonic function, or it tends
+to $`+\infty` locally uniformly on $`U`.
 
 This is the compactness input of Perron's method for the Dirichlet problem, which takes the
 limit of increasing sequences of harmonic functions on a ball.
 
 ## Main declarations
 
-* `TauCeti.tendstoLocallyUniformlyOn_iSup_of_monotone`: **Harnack's convergence theorem**, the
-  locally uniform convergence of a monotone family of harmonic functions.
-* `TauCeti.harmonicOnNhd_iSup_of_monotone`: the limit of such a family is harmonic.
-* `TauCeti.tendsto_atTop_of_monotone_of_not_bddAbove`: a monotone family of harmonic functions
-  unbounded above at one point tends to `+∞` uniformly on compact subsets.
-* `TauCeti.tendstoLocallyUniformlyOn_iSup_or_tendsto_atTop_of_monotone`: the dichotomy between the
-  two cases.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_iSup_of_monotone`: *Harnack's convergence theorem*,
+  the locally uniform convergence of a monotone family of harmonic functions.
+* {forward}`TauCeti.harmonicOnNhd_iSup_of_monotone`: the limit of such a family is harmonic.
+* {forward}`TauCeti.tendsto_atTop_of_monotone_of_not_bddAbove`: a monotone family of harmonic
+  functions unbounded above at one point tends to $`+\infty` uniformly on compact subsets.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_iSup_or_tendsto_atTop_of_monotone`: the dichotomy
+  between the two cases.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 2.9.
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3.
 -/
 
 public section
@@ -59,9 +62,9 @@ open InnerProductSpace Metric Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [SemilatticeSup ι] [Nonempty ι] {F : ι → E → ℝ} {U : Set E}
 
-/-- **Harnack's convergence theorem.** Let `F` be a family of functions harmonic on a
-preconnected open set `U`, monotone at each point of `U` and bounded above at some point `x₀ ∈ U`.
-Then `F` converges locally uniformly on `U` to its pointwise supremum. -/
+/-- *Harnack's convergence theorem.* Let {lean}`F` be a family of functions harmonic on a
+preconnected open set {lean}`U`, monotone at each point of {lean}`U` and bounded above at some point
+$`x_0 \in U`. Then {lean}`F` converges locally uniformly on {lean}`U` to its pointwise supremum. -/
 theorem tendstoLocallyUniformlyOn_iSup_of_monotone (hU : IsOpen U) (hUc : IsPreconnected U)
     (hF : ∀ i, HarmonicOnNhd (F i) U) (hmono : ∀ x ∈ U, Monotone fun i ↦ F i x) {x₀ : E}
     (hx₀ : x₀ ∈ U)
@@ -95,9 +98,9 @@ theorem tendstoLocallyUniformlyOn_iSup_of_monotone (hU : IsOpen U) (hUc : IsPrec
   rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.2 (le_ciSup (hbddK x hx) m))]
   linarith [ciSup_le fun n ↦ hupper m n x hx]
 
-/-- **The limit in Harnack's convergence theorem is harmonic.** Let `F` be a family of functions
-harmonic on a preconnected open set `U`, monotone at each point of `U` and bounded above at some
-point `x₀ ∈ U`. Then its pointwise supremum is harmonic on `U`. -/
+/-- *The limit in Harnack's convergence theorem is harmonic.* Let {lean}`F` be a family of functions
+harmonic on a preconnected open set {lean}`U`, monotone at each point of {lean}`U` and bounded above
+at some point $`x_0 \in U`. Then its pointwise supremum is harmonic on {lean}`U`. -/
 theorem harmonicOnNhd_iSup_of_monotone (hU : IsOpen U) (hUc : IsPreconnected U)
     (hF : ∀ i, HarmonicOnNhd (F i) U) (hmono : ∀ x ∈ U, Monotone fun i ↦ F i x) {x₀ : E}
     (hx₀ : x₀ ∈ U)
@@ -106,10 +109,10 @@ theorem harmonicOnNhd_iSup_of_monotone (hU : IsOpen U) (hUc : IsPreconnected U)
   harmonicOnNhd_of_tendstoLocallyUniformlyOn hU (.of_forall hF)
     (tendstoLocallyUniformlyOn_iSup_of_monotone hU hUc hF hmono hx₀ hbdd)
 
-/-- **Harnack's convergence theorem, divergent case.** Let `F` be a family of functions harmonic on
-a preconnected open set `U`, monotone at each point of `U` and unbounded above at some point
-`x₀ ∈ U`. Then `F` tends to `+∞` uniformly on every compact subset `K` of `U`: for every `M`,
-eventually `M ≤ F i x` for all `x ∈ K`. -/
+/-- *Harnack's convergence theorem, divergent case.* Let {lean}`F` be a family of functions harmonic
+on a preconnected open set {lean}`U`, monotone at each point of {lean}`U` and unbounded above at
+some point $`x_0 \in U`. Then {lean}`F` tends to $`+\infty` uniformly on every compact subset
+{lean}`K` of {lean}`U`: for every $`M`, eventually $`M \le F i x` for all $`x \in K`. -/
 theorem tendsto_atTop_of_monotone_of_not_bddAbove (hU : IsOpen U) (hUc : IsPreconnected U)
     (hF : ∀ i, HarmonicOnNhd (F i) U) (hmono : ∀ x ∈ U, Monotone fun i ↦ F i x) {x₀ : E}
     (hx₀ : x₀ ∈ U) (hbdd : ¬BddAbove (range fun i ↦ F i x₀)) {K : Set E} (hK : IsCompact K)
@@ -143,10 +146,10 @@ theorem tendsto_atTop_of_monotone_of_not_bddAbove (hU : IsOpen U) (hUc : IsPreco
     le_of_mul_le_mul_left (by linarith) (by linarith : 0 < C + 1)
   linarith
 
-/-- **Harnack's convergence theorem, the dichotomy.** A family of functions harmonic on a
-preconnected open set `U` and monotone at each point of `U` either converges locally uniformly on
-`U` to its pointwise supremum, which is then harmonic, or tends to `+∞` uniformly on every compact
-subset of `U`. -/
+/-- *Harnack's convergence theorem, the dichotomy.* A family of functions harmonic on a preconnected
+open set {lean}`U` and monotone at each point of {lean}`U` either converges locally uniformly on
+{lean}`U` to its pointwise supremum, which is then harmonic, or tends to $`+\infty` uniformly on
+every compact subset of {lean}`U`. -/
 theorem tendstoLocallyUniformlyOn_iSup_or_tendsto_atTop_of_monotone (hU : IsOpen U)
     (hUc : IsPreconnected U) (hF : ∀ i, HarmonicOnNhd (F i) U)
     (hmono : ∀ x ∈ U, Monotone fun i ↦ F i x) :

@@ -11,51 +11,60 @@ public import Mathlib.Analysis.Calculus.DSlope
 import TauCeti.Analysis.SpecialFunctions.Exp.DividedDifference
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lamb–Oseen vortex
 
-On an oriented Euclidean plane with quarter turn `J`, the **Lamb–Oseen vortex** of circulation
-`Γ` is the velocity field
+On an oriented Euclidean plane with quarter turn $`J`, the *Lamb–Oseen vortex* of circulation
+$`\Gamma` is the velocity field
 
-`u(x, t) = (Γ / (2π ‖x‖²)) (1 - exp (-‖x‖² / (4νt))) J x`,
+$`u(x, t) = (\Gamma / (2\pi \|x\|^2)) (1 - \exp(-\|x\|^2 / (4\nu t))) J x`,
 
-the circular flow (`Orientation.circularFlow`) whose vorticity is the heat kernel
-`ω(x, t) = Γ K_{νt}(x)`. It is the explicit classical solution of the Navier–Stokes equations on
-`(0, ∞) × ℝ²` that describes the viscous spreading of a point vortex. Gallay and Wayne proved that
-it governs the large-time behaviour of planar flows: if the initial vorticity `ω₀` is integrable
-with total circulation `Γ = ∫ ω₀`, then the vorticity of the Navier–Stokes solution satisfies
-`‖ω(·, t) - Γ K_{νt}‖_{L¹} → 0` as `t → ∞`. That asymptotic stability result is not formalized
-here.
+the circular flow ({name}`Orientation.circularFlow`) whose vorticity is the heat kernel
+$`\omega(x, t) = \Gamma K_{\nu t}(x)`. It is the explicit classical solution of the Navier–Stokes
+equations on $`(0, \infty) \times \mathbb{R}^2` that describes the viscous spreading of a point
+vortex. Gallay and Wayne proved that it governs the large-time behaviour of planar flows: if the
+initial vorticity $`\omega_0` is integrable with total circulation $`\Gamma = \int \omega_0`, then
+the vorticity of the Navier–Stokes solution satisfies
+$`\|\omega(\cdot, t) - \Gamma K_{\nu t}\|_{L^1} \to 0` as $`t \to \infty`. That asymptotic stability
+result is not formalized here.
 
-Write `τ = νt` for the heat time. The field `Orientation.lambOseenVelocity o Γ τ` is the circular
-flow with the smooth angular velocity profile `TauCeti.lambOseenProfile Γ τ`, whose circulation
-function is `s ρ(s) = (Γ / 2π) (1 - exp (-s / (4τ)))`; the removable singularity at the origin is
-filled by `dslope exp 0`. This file proves:
+Write $`\tau = \nu t` for the heat time. The field
+{forward_lean}`Orientation.lambOseenVelocity o Γ τ` is the
+circular flow with the smooth angular velocity profile {forward_lean}`TauCeti.lambOseenProfile Γ τ`,
+whose circulation function is $`s \rho(s) = (\Gamma / 2\pi) (1 - \exp (-s / (4\tau)))`; the
+removable singularity at the origin is filled by {lean}`dslope Real.exp 0`. This file proves:
 
-* `Orientation.lambOseenVelocity_apply_of_ne`: the closed formula above away from the origin.
-* `Orientation.isSolenoidalOn_lambOseenVelocity`: `u` is smooth and divergence free.
-* `Orientation.fderiv_lambOseenVelocity_sub_adjoint`: its vorticity tensor is
-  `∇u - (∇u)† = Γ K_τ(x) J`, so its scalar vorticity is `ω = Γ K_τ`.
-* `Orientation.hasDerivAt_lambOseenVelocity`: `u` solves the vector heat equation
-  `∂_τ u = Δu`, with `Δu = -(Γ K_τ(x) / (2τ)) J x` (`Orientation.laplacian_lambOseenVelocity`).
-* `Orientation.hasDerivAt_lambOseenVelocity_mul`: with the pressure
-  `TauCeti.lambOseenPressure`, `(x, t) ↦ u(x, νt)` solves the Navier–Stokes equations
-  `∂ₜu + (u · ∇) u + ∇p = νΔu`, because the convective term is a gradient,
-  `(u · ∇) u + ∇p = 0`.
-* `Orientation.hasDerivAt_mul_heatKernel_mul`: the vorticity solves the vorticity equation
-  `∂ₜω + u · ∇ω = νΔω`, in which `u · ∇ω = 0` because `ω` is radial and `u` is tangential
-  (`Orientation.fderiv_heatKernel_apply_circularFlow`).
-* `Orientation.tendsto_norm_mul_norm_lambOseenVelocity`,
-  `Orientation.not_memLp_lambOseenVelocity`: the velocity decays exactly like
-  `|Γ| / (2π ‖x‖)`, so for `Γ ≠ 0` it is not square integrable. Thus the Lamb–Oseen vortex is a
-  classical solution outside the energy class of Leray–Hopf weak solutions.
+* {forward}`Orientation.lambOseenVelocity_apply_of_ne`: the closed formula above away from the
+  origin.
+* {forward}`Orientation.isSolenoidalOn_lambOseenVelocity`: $`u` is smooth and divergence free.
+* {forward}`Orientation.fderiv_lambOseenVelocity_sub_adjoint`: its vorticity tensor is
+  $`\nabla u - (\nabla u)^\dagger = \Gamma K_{\tau}(x) J`, so its scalar vorticity is
+  $`\omega = \Gamma K_{\tau}`.
+* {forward}`Orientation.hasDerivAt_lambOseenVelocity`: $`u` solves the vector heat equation
+  $`\partial_\tau u = \Delta u`, with $`\Delta u = -(\Gamma K_{\tau}(x) / (2\tau)) J x`
+  ({forward}`Orientation.laplacian_lambOseenVelocity`).
+* {forward}`Orientation.hasDerivAt_lambOseenVelocity_mul`: with the pressure
+  {forward}`TauCeti.lambOseenPressure`, $`(x, t) \mapsto u(x, \nu t)` solves the Navier–Stokes
+  equations $`\partial_t u + (u \cdot \nabla) u + \nabla p = \nu \Delta u`, because the convective
+  term is a gradient, $`(u \cdot \nabla) u + \nabla p = 0`.
+* {forward}`Orientation.hasDerivAt_mul_heatKernel_mul`: the vorticity solves the vorticity equation
+  $`\partial_t \omega + u \cdot \nabla\omega = \nu \Delta\omega`, in which
+  $`u \cdot \nabla\omega = 0` because $`\omega` is radial and $`u` is tangential
+  ({forward}`Orientation.fderiv_heatKernel_apply_circularFlow`).
+* {forward}`Orientation.tendsto_norm_mul_norm_lambOseenVelocity`,
+  {forward}`Orientation.not_memLp_lambOseenVelocity`: the velocity decays exactly like
+  $`|\Gamma| / (2\pi \|x\|)`, so for $`\Gamma \ne 0` it is not square integrable. Thus the
+  Lamb–Oseen vortex is a classical solution outside the energy class of Leray–Hopf weak solutions.
 
 ## References
 
-* C. W. Oseen, *Über Wirbelbewegung in einer reibenden Flüssigkeit*, Ark. Mat. Astro. Fys. 7
+* C. W. Oseen, _Über Wirbelbewegung in einer reibenden Flüssigkeit_, Ark. Mat. Astro. Fys. 7
   (1912).
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press, 2002, §2.2.1 (radial vorticity and circular flows).
 * T. Gallay and C. E. Wayne, *Global stability of vortex solutions of the two-dimensional
   Navier–Stokes equation*, Comm. Math. Phys. 255 (2005), 97–129.
@@ -70,9 +79,9 @@ open scoped Gradient RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The angular velocity profile of the Lamb–Oseen vortex of circulation `Γ` at heat time `τ`:
-`ρ(s) = (Γ / (2π s)) (1 - exp (-s / (4τ)))`, with its removable singularity at `s = 0` filled in
-as `Γ / (8πτ)` through `dslope exp 0`. -/
+/-- The angular velocity profile of the Lamb–Oseen vortex of circulation {lean}`Γ` at heat time
+{lean}`τ`: $`\rho(s) = (\Gamma / (2\pi s)) (1 - \exp (-s / (4\tau)))`, with its removable
+singularity at $`s = 0` filled in as $`\Gamma / (8\pi\tau)` through {lean}`dslope exp 0`. -/
 def lambOseenProfile (Γ τ s : ℝ) : ℝ :=
   Γ / (8 * π * τ) * dslope exp 0 (-s / (4 * τ))
 
@@ -81,7 +90,7 @@ theorem lambOseenProfile_apply (Γ τ s : ℝ) :
   (rfl)
 
 /-- The circulation function of the Lamb–Oseen profile:
-`s ρ(s) = (Γ / 2π) (1 - exp (-s / (4τ)))`. -/
+$`s \rho(s) = (\Gamma / 2\pi) (1 - \exp (-s / (4\tau)))`. -/
 theorem mul_lambOseenProfile (Γ : ℝ) {τ : ℝ} (hτ : τ ≠ 0) (s : ℝ) :
     s * lambOseenProfile Γ τ s = Γ / (2 * π) * (1 - exp (-s / (4 * τ))) := by
   rcases eq_or_ne s 0 with rfl | hs
@@ -91,7 +100,8 @@ theorem mul_lambOseenProfile (Γ : ℝ) {τ : ℝ} (hτ : τ ≠ 0) (s : ℝ) :
   field_simp
   ring
 
-/-- Away from `s = 0`, the Lamb–Oseen profile is `(Γ / (2π s)) (1 - exp (-s / (4τ)))`. -/
+/-- Away from $`s = 0`, the Lamb–Oseen profile is $`(\Gamma / (2\pi s)) (1 - \exp (-s / (4\tau)))`.
+-/
 theorem lambOseenProfile_of_ne (Γ : ℝ) {τ s : ℝ} (hτ : τ ≠ 0) (hs : s ≠ 0) :
     lambOseenProfile Γ τ s = Γ / (2 * π * s) * (1 - exp (-s / (4 * τ))) := by
   rw [← mul_div_cancel_left₀ (lambOseenProfile Γ τ s) hs, mul_lambOseenProfile Γ hτ s]
@@ -112,14 +122,15 @@ private theorem hasDerivAt_mul_lambOseenProfile (Γ : ℝ) {τ : ℝ} (hτ : τ 
   field_simp
   ring
 
-/-- The first derivative of the Lamb–Oseen circulation function `B(s) = s ρ(s)`:
-`B'(s) = (Γ / (8πτ)) exp (-s / (4τ))`. Twice this is the vorticity `Γ K_τ`. -/
+/-- The first derivative of the Lamb–Oseen circulation function $`B(s) = s \rho(s)`:
+$`B'(s) = (\Gamma / (8\pi\tau)) \exp(-s / (4\tau))`. Twice this is the vorticity $`\Gamma K_{\tau}`.
+-/
 theorem deriv_mul_lambOseenProfile (Γ : ℝ) {τ : ℝ} (hτ : τ ≠ 0) (s : ℝ) :
     deriv (fun r ↦ r * lambOseenProfile Γ τ r) s = Γ / (8 * π * τ) * exp (-s / (4 * τ)) :=
   (hasDerivAt_mul_lambOseenProfile Γ hτ s).deriv
 
 /-- The second derivative of the Lamb–Oseen circulation function:
-`B''(s) = -(Γ / (32πτ²)) exp (-s / (4τ))`. -/
+$`B''(s) = -(\Gamma / (32\pi\tau^2)) \exp(-s / (4\tau))`. -/
 theorem deriv_deriv_mul_lambOseenProfile (Γ : ℝ) {τ : ℝ} (hτ : τ ≠ 0) (s : ℝ) :
     deriv (deriv fun r ↦ r * lambOseenProfile Γ τ r) s =
       -(Γ / (32 * π * τ ^ 2) * exp (-s / (4 * τ))) := by
@@ -129,8 +140,8 @@ theorem deriv_deriv_mul_lambOseenProfile (Γ : ℝ) {τ : ℝ} (hτ : τ ≠ 0) 
   field_simp
   ring
 
-/-- The pressure of the Lamb–Oseen vortex of circulation `Γ` at heat time `τ`: the circular
-pressure `½ ∫₀^{‖x‖²} ρ²` of its angular velocity profile. -/
+/-- The pressure of the Lamb–Oseen vortex of circulation {lean}`Γ` at heat time {lean}`τ`: the
+circular pressure $`\frac{1}{2} \int_0^{\|x\|^2} \rho^2` of its angular velocity profile. -/
 def lambOseenPressure {E : Type*} [NormedAddCommGroup E] (Γ τ : ℝ) : E → ℝ :=
   circularPressure (lambOseenProfile Γ τ)
 
@@ -138,7 +149,7 @@ theorem lambOseenPressure_eq_circularPressure {E : Type*} [NormedAddCommGroup E]
     (lambOseenPressure Γ τ : E → ℝ) = circularPressure (lambOseenProfile Γ τ) :=
   (rfl)
 
-/-- The gradient of the Lamb–Oseen pressure is `∇p(x) = ρ(‖x‖²)² x`. -/
+/-- The gradient of the Lamb–Oseen pressure is $`\nabla p(x) = \rho(\|x\|^2)^2 x`. -/
 theorem hasGradientAt_lambOseenPressure {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] (Γ τ : ℝ) (x : E) :
     HasGradientAt (lambOseenPressure Γ τ) (lambOseenProfile Γ τ (‖x‖ ^ 2) ^ 2 • x) x :=
@@ -157,8 +168,9 @@ local notation "J" => o.rightAngleRotation
 
 attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
-/-- The **Lamb–Oseen vortex** of circulation `Γ` at heat time `τ = νt`: the circular flow
-`u(x) = (Γ / (2π ‖x‖²)) (1 - exp (-‖x‖² / (4τ))) J x` whose vorticity is `Γ K_τ`. -/
+/-- The *Lamb–Oseen vortex* of circulation {lean}`Γ` at heat time $`\tau = \nu t`: the circular flow
+$`u(x) = (\Gamma / (2\pi \|x\|^2)) (1 - \exp(-\|x\|^2 / (4\tau))) J x` whose vorticity is
+$`\Gamma K_{\tau}`. -/
 def lambOseenVelocity (Γ τ : ℝ) : E → E :=
   o.circularFlow (lambOseenProfile Γ τ)
 
@@ -192,8 +204,10 @@ theorem isSolenoidalOn_lambOseenVelocity [MeasurableSpace E] [BorelSpace E] {μ 
     [μ.IsAddHaarMeasure] (Γ τ : ℝ) : IsSolenoidalOn μ ⊤ (o.lambOseenVelocity Γ τ) :=
   o.isSolenoidalOn_circularFlow (contDiff_lambOseenProfile Γ τ)
 
-/-- **The vorticity of the Lamb–Oseen vortex is the heat kernel.** The antisymmetric part of its
-derivative is `Du(x) - Du(x)† = Γ K_τ(x) J`, so its scalar vorticity is `ω = Γ K_τ`. -/
+/-- *The vorticity of the Lamb–Oseen vortex is the heat kernel.* The antisymmetric part of its
+derivative is $`Du(x) - Du(x)^\dagger = \Gamma K_{\tau}(x) J`, so its scalar vorticity is
+$`\omega = \Gamma K_{\tau}`.
+-/
 theorem fderiv_lambOseenVelocity_sub_adjoint (Γ : ℝ) (hτ : τ ≠ 0) (x : E) :
     fderiv ℝ (o.lambOseenVelocity Γ τ) x -
         ContinuousLinearMap.adjoint (fderiv ℝ (o.lambOseenVelocity Γ τ) x) =
@@ -205,7 +219,8 @@ theorem fderiv_lambOseenVelocity_sub_adjoint (Γ : ℝ) (hτ : τ ≠ 0) (x : E)
   field_simp
   ring
 
-/-- The vector Laplacian of the Lamb–Oseen velocity: `Δu(x) = -(Γ K_τ(x) / (2τ)) J x`. -/
+/-- The vector Laplacian of the Lamb–Oseen velocity:
+$`\Delta u(x) = -(\Gamma K_{\tau}(x) / (2\tau)) J x`. -/
 theorem laplacian_lambOseenVelocity (Γ : ℝ) (hτ : τ ≠ 0) (x : E) :
     Δ (o.lambOseenVelocity Γ τ) x = -(Γ * heatKernel τ x / (2 * τ)) • J x := by
   rw [lambOseenVelocity_eq_circularFlow,
@@ -215,7 +230,8 @@ theorem laplacian_lambOseenVelocity (Γ : ℝ) (hτ : τ ≠ 0) (x : E) :
   field_simp
   ring
 
-/-- **The Lamb–Oseen velocity solves the vector heat equation** `∂_τ u = Δu` for `τ > 0`. -/
+/-- *The Lamb–Oseen velocity solves the vector heat equation* $`\partial_\tau u = \Delta u` for
+$`\tau > 0`. -/
 theorem hasDerivAt_lambOseenVelocity (Γ : ℝ) (hτ : 0 < τ) (x : E) :
     HasDerivAt (fun σ ↦ o.lambOseenVelocity Γ σ x) (Δ (o.lambOseenVelocity Γ τ) x) τ := by
   rw [o.laplacian_lambOseenVelocity Γ hτ.ne']
@@ -233,8 +249,8 @@ theorem hasDerivAt_lambOseenVelocity (Γ : ℝ) (hτ : 0 < τ) (x : E) :
     congr 1
     field_simp
 
-/-- The convective term of the Lamb–Oseen vortex is a gradient: `(u · ∇) u + ∇p = 0` for the
-Lamb–Oseen pressure. -/
+/-- The convective term of the Lamb–Oseen vortex is a gradient: $`(u \cdot \nabla) u + \nabla p = 0`
+for the Lamb–Oseen pressure. -/
 theorem fderiv_lambOseenVelocity_apply_self_add_gradient_lambOseenPressure (Γ τ : ℝ) (x : E) :
     fderiv ℝ (o.lambOseenVelocity Γ τ) x (o.lambOseenVelocity Γ τ x) +
         ∇ (lambOseenPressure Γ τ) x = 0 :=
@@ -242,10 +258,12 @@ theorem fderiv_lambOseenVelocity_apply_self_add_gradient_lambOseenPressure (Γ �
     (contDiff_lambOseenProfile Γ τ (n := 0)).continuous
     ((contDiff_lambOseenProfile Γ τ (n := 1)).differentiable one_ne_zero _)
 
-/-- **The Lamb–Oseen vortex solves the Navier–Stokes equations.** For viscosity `ν > 0`, the
-velocity `u(x, t) = lambOseenVelocity Γ (νt) x` and the pressure
-`p(x, t) = lambOseenPressure Γ (νt) x` satisfy `∂ₜu = νΔu - (u · ∇) u - ∇p` at every `t > 0`
-and every `x`, and `u` is divergence free (`Orientation.trace_fderiv_lambOseenVelocity`). -/
+/-- *The Lamb–Oseen vortex solves the Navier–Stokes equations.* For viscosity $`\nu > 0`, the
+velocity $`u(x, t)` equal to {lean}`o.lambOseenVelocity Γ (ν * t) x` and the pressure $`p(x, t)`
+equal to {lean}`lambOseenPressure Γ (ν * t) x` satisfy
+$`\partial_t u = \nu \Delta u - (u \cdot \nabla) u - \nabla p` at every $`t > 0` and every
+{lean}`x`, and $`u` is divergence free ({name}`Orientation.trace_fderiv_lambOseenVelocity`).
+-/
 theorem hasDerivAt_lambOseenVelocity_mul (Γ : ℝ) {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t) (x : E) :
     HasDerivAt (fun s ↦ o.lambOseenVelocity Γ (ν * s) x)
       (ν • Δ (o.lambOseenVelocity Γ (ν * t)) x -
@@ -257,16 +275,17 @@ theorem hasDerivAt_lambOseenVelocity_mul (Γ : ℝ) {ν t : ℝ} (hν : 0 < ν) 
   simpa only [Function.comp_def, mul_one] using h
 
 /-- The heat kernel is radial and a circular flow is tangential, so the transport of the heat
-kernel by a circular flow vanishes: `u · ∇K_τ = 0`. -/
+kernel by a circular flow vanishes: $`u \cdot \nabla K_{\tau} = 0`. -/
 theorem fderiv_heatKernel_apply_circularFlow (τ : ℝ) (ρ : ℝ → ℝ) (x : E) :
     fderiv ℝ (heatKernel τ) x (o.circularFlow ρ x) = 0 := by
   rw [(hasGradientAt_heatKernel τ x).hasFDerivAt.fderiv, toDual_apply_apply,
     real_inner_smul_left, real_inner_smul_left, real_inner_comm, inner_circularFlow_self,
     mul_zero, mul_zero]
 
-/-- **The vorticity equation of the Lamb–Oseen vortex.** For viscosity `ν > 0`, the vorticity
-`ω(x, t) = Γ K_{νt}(x)` of the Lamb–Oseen velocity `u(x, t) = lambOseenVelocity Γ (νt) x` solves
-`∂ₜω + u · ∇ω = νΔω`, with `u · ∇ω = 0`. -/
+/-- *The vorticity equation of the Lamb–Oseen vortex.* For viscosity $`\nu > 0`, the vorticity
+$`\omega(x, t) = \Gamma K_{\nu t}(x)` of the Lamb–Oseen velocity $`u(x, t)` equal to
+{lean}`o.lambOseenVelocity Γ (ν * t) x` solves
+$`\partial_t \omega + u \cdot \nabla\omega = \nu \Delta\omega`, with $`u \cdot \nabla\omega = 0`. -/
 theorem hasDerivAt_mul_heatKernel_mul (Γ : ℝ) {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t) (x : E) :
     HasDerivAt (fun s ↦ Γ * heatKernel (ν * s) x)
       (ν * Δ (fun y : E ↦ Γ * heatKernel (ν * t) y) x -
@@ -283,8 +302,8 @@ theorem hasDerivAt_mul_heatKernel_mul (Γ : ℝ) {ν t : ℝ} (hν : 0 < ν) (ht
   convert h using 1
   ring
 
-/-- **The Lamb–Oseen velocity decays like a point vortex**: `‖x‖ ‖u(x)‖ → |Γ| / (2π)` as
-`‖x‖ → ∞`. -/
+/-- *The Lamb–Oseen velocity decays like a point vortex*: $`\|x\| \|u(x)\| \to |\Gamma| / (2\pi)` as
+$`\|x\| \to \infty`. -/
 theorem tendsto_norm_mul_norm_lambOseenVelocity (Γ : ℝ) (hτ : 0 < τ) :
     Tendsto (fun x : E ↦ ‖x‖ * ‖o.lambOseenVelocity Γ τ x‖) (cocompact E)
       (𝓝 (|Γ| / (2 * π))) := by
@@ -303,8 +322,8 @@ theorem tendsto_norm_mul_norm_lambOseenVelocity (Γ : ℝ) (hτ : 0 < τ) :
   convert ((hexp.const_sub 1).const_mul (Γ / (2 * π))).abs using 2
   rw [sub_zero, mul_one, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 * π)]
 
-/-- Far from the core, where `‖x‖² > 4τ`, the kinetic energy density of the Lamb–Oseen vortex
-dominates the bracket `(1 + ‖x‖²)⁻¹`. -/
+/-- Far from the core, where $`\|x\|^2 > 4\tau`, the kinetic energy density of the Lamb–Oseen vortex
+dominates the bracket $`(1 + \|x\|^2)^{-1}`. -/
 private theorem inv_one_add_norm_sq_le_mul_norm_lambOseenVelocity_sq (hΓ : Γ ≠ 0) (hτ : 0 < τ)
     (hx : 4 * τ < ‖x‖ ^ 2) :
     (1 + ‖x‖ ^ 2)⁻¹ ≤ 16 * π ^ 2 / Γ ^ 2 * ‖o.lambOseenVelocity Γ τ x‖ ^ 2 := by
@@ -339,10 +358,10 @@ private theorem inv_one_add_norm_sq_le_mul_norm_lambOseenVelocity_sq (hΓ : Γ �
     _ ≤ 16 * π ^ 2 / Γ ^ 2 * (|‖x‖ ^ 2 * lambOseenProfile Γ τ (‖x‖ ^ 2)| ^ 2 / ‖x‖ ^ 2) := by
       gcongr
 
-/-- **The Lamb–Oseen vortex has infinite energy.** For `Γ ≠ 0` and `τ > 0` the velocity is not
-square integrable, for any additive Haar measure: it decays only like `|Γ| / (2π ‖x‖)`. So the
-Lamb–Oseen vortex is a classical solution of the Navier–Stokes equations which is not a weak
-solution in the energy class. -/
+/-- *The Lamb–Oseen vortex has infinite energy.* For $`\Gamma \ne 0` and $`\tau > 0` the velocity is
+not square integrable, for any additive Haar measure: it decays only like
+$`|\Gamma| / (2\pi \|x\|)`. So the Lamb–Oseen vortex is a classical solution of the Navier–Stokes
+equations which is not a weak solution in the energy class. -/
 theorem not_memLp_lambOseenVelocity [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
     [μ.IsAddHaarMeasure] (hΓ : Γ ≠ 0) (hτ : 0 < τ) :
     ¬ MemLp (o.lambOseenVelocity Γ τ) 2 μ := by

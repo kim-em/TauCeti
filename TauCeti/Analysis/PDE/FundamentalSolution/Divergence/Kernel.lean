@@ -32,59 +32,68 @@ import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radial fundamental solution of the divergence
 
-Let `E` be a finite-dimensional real inner product space of dimension `d` with an additive Haar
-measure `μ`. The *divergence kernel* is the radial field
+Let $`E` be a finite-dimensional real inner product space of dimension $`d` with an additive Haar
+measure $`\mu`. The _divergence kernel_ is the radial field
 
-`G x = x / (d μ(B(0, 1)) ‖x‖ᵈ)`
+$`G(x) = \frac{x}{d \mu(B(0, 1)) \|x\|^d}`
 
-(`TauCeti.divergenceKernel`), the gradient of the fundamental solution of the Laplacian. It is
-locally integrable, of size `‖x‖ ^ (1 - d)`, and for `d ≥ 1` it satisfies, in the sense of
+({forward}`TauCeti.divergenceKernel`), the gradient of the fundamental solution of the Laplacian. It
+is locally integrable, of size $`\|x\|^{1 - d}`, and for $`d \ge 1` it satisfies, in the sense of
 distributions,
 
-* `div G = δ₀` (`TauCeti.integral_inner_divergenceKernel_gradient`), and
-* `∂_b ⟪G, a⟫ = ∂_a ⟪G, b⟫`, so that `G` is curl free
-  (`TauCeti.integral_fderiv_mul_inner_divergenceKernel_comm`).
+* $`\operatorname{div}(G) = \delta_0` ({forward}`TauCeti.integral_inner_divergenceKernel_gradient`),
+  and
+* $`\partial_b \langle G, a\rangle = \partial_a \langle G, b\rangle`, so that $`G` is curl free
+  ({forward}`TauCeti.integral_fderiv_mul_inner_divergenceKernel_comm`).
 
 The definition is uniform in the dimension, although the fundamental solution itself is
 logarithmic in the plane and a power of the norm otherwise.
 
 ## Main results
 
-* `TauCeti.fderiv_divergenceKernel_apply`: away from the origin, the derivative of the kernel is
-  `DG(x) v = (d μ(B(0, 1)))⁻¹ (‖x‖ ^ (-d) v - d ‖x‖ ^ (-d - 2) ⟪x, v⟫ x)`. It is of size
-  `‖x‖ ^ (-d)` (`TauCeti.norm_fderiv_divergenceKernel_le`, and
-  `TauCeti.mul_norm_le_norm_fderiv_divergenceKernel_apply` from below for `d ≥ 2`) and varies by
-  `O(‖a - b‖ ‖b‖ ^ (-d - 1))` between `a` and `b` when `2 ‖a - b‖ ≤ ‖b‖`
-  (`TauCeti.norm_fderiv_divergenceKernel_sub_le`).
-* `TauCeti.inner_fderiv_convolution_divergenceKernel_comm`,
-  `TauCeti.trace_fderiv_convolution_divergenceKernel`: for a compactly supported `C¹` function
-  `φ`, the potential `φ ⋆ G` has a symmetric derivative with trace `φ`.
-* `TauCeti.exists_norm_convolution_divergenceKernel_le`: `φ ⋆ G = O(‖y‖ ^ (1 - d))` at infinity.
-* `TauCeti.hasFDerivAt_convolution_divergenceKernel_of_notMem_tsupport`: off the support of a
-  continuous compactly supported `φ`, `D(φ ⋆ G)(x) = ∫ φ(y) DG(x - y) dy`. Hence, if `φ` vanishes
-  outside the ball of radius `R` and `‖x‖ > 2 R`, then `D(φ ⋆ G)(x) = O(‖x‖ ^ (-d))`
-  (`TauCeti.norm_fderiv_convolution_divergenceKernel_le`), with leading term `(∫ φ) DG(x)` up to
-  `O(‖x‖ ^ (-d - 1))` (`TauCeti.norm_fderiv_convolution_divergenceKernel_sub_le`); for `C¹` data
-  the derivative is `p`-integrable for `1 < p < ∞`
-  (`TauCeti.memLp_fderiv_convolution_divergenceKernel`).
-* `MeasureTheory.Integrable.integral_smul_convolution_divergenceKernel`: for an integrable `f`,
-  the convolution `f ⋆ G` for a continuous bilinear map `L` is paired with a test function by
-  `∫ φ • (f ⋆ G) = -∫ L (f y) ((φ ⋆ G) y) dy`.
-* `MeasureTheory.Integrable.hasWeakDivergenceOn_convolution_divergenceKernel`,
-  `MeasureTheory.Integrable.integral_fderiv_mul_inner_convolution_divergenceKernel_comm`: for an
-  integrable scalar `h`, the field `h ⋆ G` has weak divergence `h` and is curl free.
+* {forward}`TauCeti.fderiv_divergenceKernel_apply`: away from the origin, the derivative of the
+  kernel is
+  $`DG(x) v = (d \mu(B(0, 1)))^{-1} (\|x\|^{-d} v - d \|x\|^{-d - 2} \langle x, v\rangle x)`. It is
+  of size $`\|x\|^{-d}` ({forward}`TauCeti.norm_fderiv_divergenceKernel_le`, and
+  {forward}`TauCeti.mul_norm_le_norm_fderiv_divergenceKernel_apply` from below for $`d \ge 2`) and
+  varies by $`O(\|a - b\| \|b\|^{-d - 1})` between $`a` and $`b` when $`2 \|a - b\| \le \|b\|`
+  ({forward}`TauCeti.norm_fderiv_divergenceKernel_sub_le`).
+* {forward}`TauCeti.inner_fderiv_convolution_divergenceKernel_comm`,
+  {forward}`TauCeti.trace_fderiv_convolution_divergenceKernel`: for a compactly supported $`C^1`
+  function $`\varphi`, the potential $`\varphi \star G` has a symmetric derivative with trace
+  $`\varphi`.
+* {forward}`TauCeti.exists_norm_convolution_divergenceKernel_le`:
+  $`\varphi \star G = O(\|y\|^{1 - d})` at infinity.
+* {forward}`TauCeti.hasFDerivAt_convolution_divergenceKernel_of_notMem_tsupport`: off the support of
+  a continuous compactly supported $`\varphi`,
+  $`D(\varphi \star G)(x) = \int \varphi(y) DG(x - y) \, dy`. Hence, if $`\varphi` vanishes outside
+  the ball of radius $`R` and $`\|x\| > 2 R`, then $`D(\varphi \star G)(x) = O(\|x\|^{-d})`
+  ({forward}`TauCeti.norm_fderiv_convolution_divergenceKernel_le`), with leading term
+  $`(\int \varphi) DG(x)` up to $`O(\|x\|^{-d - 1})`
+  ({forward}`TauCeti.norm_fderiv_convolution_divergenceKernel_sub_le`); for $`C^1` data the
+  derivative is $`p`-integrable for $`1 < p < \infty`
+  ({forward}`TauCeti.memLp_fderiv_convolution_divergenceKernel`).
+* {forward}`MeasureTheory.Integrable.integral_smul_convolution_divergenceKernel`: for an integrable
+  $`f`, the convolution $`f \star G` for a continuous bilinear map $`L` is paired with a test
+  function by $`\int \varphi \cdot (f \star G) = -\int L(f(y), (\varphi \star G)(y)) \, dy`.
+* {forward}`MeasureTheory.Integrable.hasWeakDivergenceOn_convolution_divergenceKernel`,
+  {forward}`MeasureTheory.Integrable.integral_fderiv_mul_inner_convolution_divergenceKernel_comm`:
+  for an integrable scalar $`h`, the field $`h \star G` has weak divergence $`h` and is curl free.
 
-The kernel is curl free because the fields `‖x‖ ^ s • x` with `s > -d`, which have a weak
-derivative, are curl free, and their pairings with a test function converge as `s` decreases to
-`-d`.
+The kernel is curl free because the fields $`\|x\|^s \cdot x` with $`s > -d`, which have a weak
+derivative, are curl free, and their pairings with a test function converge as $`s` decreases to
+$`-d`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 4.1 (the gradient of the Newtonian potential).
 -/
 
@@ -98,9 +107,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   {μ : Measure E}
 
-/-- The **divergence kernel** `G x = x / (d μ(B(0, 1)) ‖x‖ᵈ)`, where `d` is the dimension; its
-value at `0` is `0`. For `d ≥ 1` it is the radial solution of `div G = δ₀`, the gradient of the
-fundamental solution of the Laplacian. -/
+/-- The *divergence kernel* $`G(x) = \frac{x}{d \mu(B(0, 1)) \|x\|^d}`, where $`d` is the dimension;
+its value at $`0` is $`0`. For $`d \ge 1` it is the radial solution of
+$`\operatorname{div}(G) = \delta_0`, the gradient of the fundamental solution of the Laplacian. -/
 noncomputable def divergenceKernel (μ : Measure E) (x : E) : E :=
   ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ • ‖x‖ ^ (-(finrank ℝ E : ℝ)) • x
 
@@ -125,7 +134,7 @@ theorem measurable_divergenceKernel [BorelSpace E] (μ : Measure E) :
   rw [funext (divergenceKernel_apply μ)]
   exact ((measurable_norm.pow_const _).smul measurable_id).const_smul _
 
-/-- Away from the origin the divergence kernel has norm `(d μ(B(0, 1)))⁻¹ ‖x‖ ^ (1 - d)`. -/
+/-- Away from the origin the divergence kernel has norm $`(d \mu(B(0, 1)))^{-1} \|x\|^{1 - d}`. -/
 theorem norm_divergenceKernel (μ : Measure E) {x : E} (hx : x ≠ 0) :
     ‖divergenceKernel μ x‖ =
       ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ * ‖x‖ ^ (1 - (finrank ℝ E : ℝ)) := by
@@ -133,7 +142,7 @@ theorem norm_divergenceKernel (μ : Measure E) {x : E} (hx : x ≠ 0) :
   rw [divergenceKernel_apply, norm_smul, norm_smul, Real.norm_of_nonneg (by positivity),
     Real.norm_of_nonneg (by positivity), ← Real.rpow_add_one hx', neg_add_eq_sub]
 
-/-- The divergence kernel has norm at most `(d μ(B(0, 1)))⁻¹ ‖x‖ ^ (1 - d)`. -/
+/-- The divergence kernel has norm at most $`(d \mu(B(0, 1)))^{-1} \|x\|^{1 - d}`. -/
 theorem norm_divergenceKernel_le (μ : Measure E) (x : E) :
     ‖divergenceKernel μ x‖ ≤
       ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ * ‖x‖ ^ (1 - (finrank ℝ E : ℝ)) := by
@@ -155,8 +164,8 @@ theorem norm_divergenceKernel_le_of_one_le (μ : Measure E) [FiniteDimensional �
 
 variable (μ) in
 /-- Away from the origin the divergence kernel is differentiable. Its derivative is
-`(d μ(B(0, 1)))⁻¹` times that of the radial field `x ↦ ‖x‖ ^ (-d) • x`
-(`TauCeti.hasFDerivAt_norm_rpow_smul_self_of_ne`). -/
+$`(d \mu(B(0, 1)))^{-1}` times that of the radial field $`x \mapsto \|x\|^{-d} \cdot x`
+({name}`TauCeti.hasFDerivAt_norm_rpow_smul_self_of_ne`). -/
 theorem hasFDerivAt_divergenceKernel {x : E} (hx : x ≠ 0) :
     HasFDerivAt (divergenceKernel μ)
       (((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ •
@@ -166,8 +175,8 @@ theorem hasFDerivAt_divergenceKernel {x : E} (hx : x ≠ 0) :
   ((hasFDerivAt_norm_rpow_smul_self_of_ne _ hx).const_smul _).congr_of_eventuallyEq
     (Eventually.of_forall (divergenceKernel_apply μ))
 
-/-- **The derivative of the divergence kernel.** Away from the origin,
-`DG(x) v = (d μ(B(0, 1)))⁻¹ (‖x‖ ^ (-d) v - d ‖x‖ ^ (-d - 2) ⟪x, v⟫ x)`. -/
+/-- *The derivative of the divergence kernel.* Away from the origin,
+$`DG(x) v = (d \mu(B(0, 1)))^{-1} (\|x\|^{-d} v - d \|x\|^{-d - 2} \langle x, v\rangle x)`. -/
 theorem fderiv_divergenceKernel_apply {x : E} (hx : x ≠ 0) (v : E) :
     fderiv ℝ (divergenceKernel μ) x v =
       ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ •
@@ -176,8 +185,8 @@ theorem fderiv_divergenceKernel_apply {x : E} (hx : x ≠ 0) (v : E) :
   rw [(hasFDerivAt_divergenceKernel μ hx).fderiv]
   simp [sub_eq_add_neg, neg_smul, mul_assoc]
 
-/-- Away from the origin the derivative of the divergence kernel is `O(‖x‖ ^ (-d))`:
-`‖DG(x)‖ ≤ (d μ(B(0, 1)))⁻¹ (1 + d) ‖x‖ ^ (-d)`. -/
+/-- Away from the origin the derivative of the divergence kernel is $`O(\|x\|^{-d})`:
+$`\|DG(x)\| \le (d \mu(B(0, 1)))^{-1} (1 + d) \|x\|^{-d}`. -/
 theorem norm_fderiv_divergenceKernel_le {x : E} (hx : x ≠ 0) :
     ‖fderiv ℝ (divergenceKernel μ) x‖ ≤
       ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ * (1 + finrank ℝ E) *
@@ -188,17 +197,17 @@ theorem norm_fderiv_divergenceKernel_le {x : E} (hx : x ≠ 0) :
   simpa only [abs_neg, Nat.abs_cast] using
     norm_rpow_smul_id_add_smulRight_le (-(finrank ℝ E : ℝ)) x
 
-/-- Away from the origin, the derivative of the divergence kernel is `(d μ(B(0, 1)))⁻¹` times that
-of the radial field `x ↦ ‖x‖ ^ (-d) • x`. -/
+/-- Away from the origin, the derivative of the divergence kernel is $`(d \mu(B(0, 1)))^{-1}` times
+that of the radial field $`x \mapsto \|x\|^{-d} \cdot x`. -/
 private theorem fderiv_divergenceKernel_eq_smul {x : E} (hx : x ≠ 0) :
     fderiv ℝ (divergenceKernel μ) x =
       ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ •
         fderiv ℝ (fun y : E ↦ ‖y‖ ^ (-(finrank ℝ E : ℝ)) • y) x := by
   rw [(hasFDerivAt_divergenceKernel μ hx).fderiv, fderiv_norm_rpow_smul_self_of_ne _ hx]
 
-/-- In dimension at least two the derivative of the divergence kernel is bounded below away from
-the origin: `(d μ(B(0, 1)))⁻¹ ‖x‖ ^ (-d) ‖v‖ ≤ ‖DG(x) v‖`. In dimension one `DG(x)` vanishes off
-the origin. -/
+/-- In dimension at least two the derivative of the divergence kernel is bounded below away from the
+origin: $`(d \mu(B(0, 1)))^{-1} \|x\|^{-d} \|v\| \le \|DG(x) v\|`. In dimension one $`DG(x)`
+vanishes off the origin. -/
 theorem mul_norm_le_norm_fderiv_divergenceKernel_apply (hd : 2 ≤ finrank ℝ E) {x : E}
     (hx : x ≠ 0) (v : E) :
     ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ * ‖x‖ ^ (-(finrank ℝ E : ℝ)) * ‖v‖ ≤
@@ -212,12 +221,12 @@ theorem mul_norm_le_norm_fderiv_divergenceKernel_apply (hd : 2 ≤ finrank ℝ E
     Real.norm_of_nonneg (by positivity), mul_assoc]
   gcongr
 
-/-- **Smoothness of the derivative of the divergence kernel.** If `2 ‖a - b‖ ≤ ‖b‖`, then
+/-- *Smoothness of the derivative of the divergence kernel.* If $`2 \|a - b\| \le \|b\|`, then
 
-`‖DG(a) - DG(b)‖ ≤ (d μ(B(0, 1)))⁻¹ (d + 2)² 2 ^ (d + 2) ‖a - b‖ ‖b‖ ^ (-d - 1)`.
+$`\|DG(a) - DG(b)\| \le (d \mu(B(0, 1)))^{-1} (d + 2)^2 2^{d + 2} \|a - b\| \|b\|^{-d - 1}`.
 
-This is the smoothness estimate of `DG`, which is homogeneous of degree `-d`; it is the case
-`s = d` of `TauCeti.norm_fderiv_norm_rpow_neg_smul_self_sub_le`. -/
+This is the smoothness estimate of $`DG`, which is homogeneous of degree $`-d`; it is the case
+$`s = d` of {name}`TauCeti.norm_fderiv_norm_rpow_neg_smul_self_sub_le`. -/
 theorem norm_fderiv_divergenceKernel_sub_le {a b : E} (hab : 2 * ‖a - b‖ ≤ ‖b‖) :
     ‖fderiv ℝ (divergenceKernel μ) a - fderiv ℝ (divergenceKernel μ) b‖ ≤
       ((finrank ℝ E : ℝ) * μ.real (ball (0 : E) 1))⁻¹ *
@@ -263,8 +272,9 @@ theorem locallyIntegrable_divergenceKernel : LocallyIntegrable (divergenceKernel
     rw [neg_sub]
     exact norm_divergenceKernel_le μ x
 
-/-- **The divergence of the kernel is the Dirac mass at `0`**: `∫ ⟪G, ∇φ⟫ = -φ(0)` for every
-compactly supported `C¹` function `φ`. -/
+/-- *The divergence of the kernel is the Dirac mass at $`0`*:
+$`\int \langle G, \nabla \varphi\rangle = -\varphi(0)` for every compactly supported $`C^1` function
+{lean}`φ`. -/
 theorem integral_inner_divergenceKernel_gradient [Nontrivial E] {φ : E → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) :
     ∫ x, ⟪divergenceKernel μ x, ∇ φ x⟫_ℝ ∂μ = -φ 0 := by
@@ -275,7 +285,7 @@ theorem integral_inner_divergenceKernel_gradient [Nontrivial E] {φ : E → ℝ}
   rw [integral_const_mul, integral_norm_rpow_neg_finrank_mul_fderiv_apply_self hφ hφc]
   field_simp
 
-/-- For `-d < s` the field `‖x‖ ^ s • x` has symmetric distributional derivatives. -/
+/-- For $`-d < s` the field $`\|x\|^s \cdot x` has symmetric distributional derivatives. -/
 private theorem integral_fderiv_mul_norm_rpow_mul_inner_comm {s : ℝ}
     (hs : -(finrank ℝ E : ℝ) < s) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (a b : E) :
@@ -292,8 +302,8 @@ private theorem integral_fderiv_mul_norm_rpow_mul_inner_comm {s : ℝ}
   rw [real_inner_comm b a]
   ring
 
-/-- The pairings of the fields `‖x‖ ^ s • x` with the derivative of a test function converge as
-`s` decreases to the critical exponent `-d`. -/
+/-- The pairings of the fields $`\|x\|^s \cdot x` with the derivative of a test function converge as
+$`s` decreases to the critical exponent $`-d`. -/
 private theorem tendsto_integral_fderiv_mul_norm_rpow_mul_inner {φ : E → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (v w : E) :
     Tendsto (fun s ↦ ∫ x, fderiv ℝ φ x w * (‖x‖ ^ s * ⟪x, v⟫_ℝ) ∂μ)
@@ -335,8 +345,9 @@ private theorem tendsto_integral_fderiv_mul_norm_rpow_mul_inner {φ : E → ℝ}
     exact ((((Real.continuous_const_rpow (norm_ne_zero_iff.2 hx)).tendsto (-d)).mono_left
       nhdsWithin_le_nhds).mul_const _).const_mul _
 
-/-- **The divergence kernel is curl free**: `∂_b ⟪G, a⟫ = ∂_a ⟪G, b⟫` in the sense of
-distributions, for all directions `a` and `b`. -/
+/-- *The divergence kernel is curl free*:
+$`\partial_b \langle G, a\rangle = \partial_a \langle G, b\rangle` in the sense of distributions,
+for all directions {lean}`a` and {lean}`b`. -/
 theorem integral_fderiv_mul_inner_divergenceKernel_comm {φ : E → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (a b : E) :
     ∫ x, fderiv ℝ φ x b * ⟪divergenceKernel μ x, a⟫_ℝ ∂μ =
@@ -360,7 +371,9 @@ section Potential
 
 variable {φ : E → ℝ}
 
-/-- The derivative of the potential `φ ⋆ G` in the direction `w` is the potential of `∂_w φ`. -/
+/-- The derivative of the potential $`\varphi \star G` in the direction {lean}`w` is the potential
+of $`\partial_w \varphi`.
+-/
 theorem fderiv_convolution_divergenceKernel_apply (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (y w : E) :
     fderiv ℝ (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ) y w =
@@ -373,8 +386,8 @@ theorem fderiv_convolution_divergenceKernel_apply (hφ : ContDiff ℝ 1 φ)
     ContinuousLinearMap.integral_apply hex, convolution_def]
   simp
 
-/-- The derivative of the potential `φ ⋆ G`, paired with a vector, as a pairing of the kernel with
-the derivative of the reflected translate `z ↦ φ (y - z)`. -/
+/-- The derivative of the potential $`\varphi \star G`, paired with a vector, as a pairing of the
+kernel with the derivative of the reflected translate $`z \mapsto \varphi (y - z)`. -/
 private theorem inner_fderiv_convolution_divergenceKernel (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (y v w : E) :
     ⟪fderiv ℝ (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ) y w, v⟫_ℝ =
@@ -388,7 +401,7 @@ private theorem inner_fderiv_convolution_divergenceKernel (hφ : ContDiff ℝ 1 
   refine integral_congr_ae (ae_of_all _ fun z ↦ ?_)
   simp [fderiv_comp_const_sub, real_inner_smul_right, real_inner_comm v]
 
-/-- **The derivative of the potential `φ ⋆ G` is symmetric.** -/
+/-- *The derivative of the potential $`\varphi \star G` is symmetric.* -/
 theorem inner_fderiv_convolution_divergenceKernel_comm (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (y v w : E) :
     ⟪fderiv ℝ (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ) y w, v⟫_ℝ =
@@ -399,7 +412,7 @@ theorem inner_fderiv_convolution_divergenceKernel_comm (hφ : ContDiff ℝ 1 φ)
     integral_fderiv_mul_inner_divergenceKernel_comm hψ
       (hφc.comp_homeomorph (Homeomorph.subLeft y))]
 
-/-- **The divergence of the potential `φ ⋆ G` is `φ`.** -/
+/-- *The divergence of the potential $`\varphi \star G` is {lean}`φ`.* -/
 theorem trace_fderiv_convolution_divergenceKernel [Nontrivial E] (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (y : E) :
     LinearMap.trace ℝ E
@@ -420,7 +433,7 @@ theorem trace_fderiv_convolution_divergenceKernel [Nontrivial E] (hφ : ContDiff
   rw [Finset.sum_neg_distrib, ← integral_finsetSum _ fun i _ ↦ hint i]
   simp only [hsum, integral_inner_divergenceKernel_gradient hψ hψc, neg_neg, ψ, sub_zero]
 
-/-- **Decay of the potential `φ ⋆ G`**: it is `O(‖y‖ ^ (1 - d))` at infinity. -/
+/-- *Decay of the potential $`\varphi \star G`*: it is $`O(\|y\|^{1 - d})` at infinity. -/
 theorem exists_norm_convolution_divergenceKernel_le (μ : Measure E) [μ.IsAddHaarMeasure]
     [Nontrivial E] (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
     ∃ C R : ℝ, 0 ≤ C ∧ 0 < R ∧ ∀ y, R ≤ ‖y‖ →
@@ -456,7 +469,7 @@ theorem exists_norm_convolution_divergenceKernel_le (μ : Measure E) [μ.IsAddHa
         rw [integral_const_mul]
         ring
 
-/-- The potential `φ ⋆ G` is bounded. -/
+/-- The potential $`\varphi \star G` is bounded. -/
 theorem exists_forall_norm_convolution_divergenceKernel_le (μ : Measure E) [μ.IsAddHaarMeasure]
     (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
     ∃ C, ∀ y, ‖(φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ) y‖ ≤ C := by
@@ -469,9 +482,10 @@ theorem exists_forall_norm_convolution_divergenceKernel_le (μ : Measure E) [μ.
   refine (norm_integral_le_of_norm_le (hC y).1 (ae_of_all _ fun t ↦ ?_)).trans (hC y).2
   rw [norm_smul, ← neg_sub t y, divergenceKernel_neg, norm_neg]
 
-/-- **The derivative of the potential `φ ⋆ G` off the support of `φ`.** If `φ` is continuous with
-compact support and `x` lies outside its support, then `φ ⋆ G` is differentiable at `x`, and the
-derivative falls on the kernel, which is smooth there: `D(φ ⋆ G)(x) = ∫ φ(y) DG(x - y) dy`. -/
+/-- *The derivative of the potential $`\varphi \star G` off the support of {lean}`φ`.* If {lean}`φ`
+is continuous with compact support and {lean}`x` lies outside its support, then $`\varphi \star G`
+is differentiable at {lean}`x`, and the derivative falls on the kernel, which is smooth there:
+$`D(\varphi \star G)(x) = \int \varphi(y) DG(x - y) \, dy`. -/
 theorem hasFDerivAt_convolution_divergenceKernel_of_notMem_tsupport (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) {x : E} (hx : x ∉ tsupport φ) :
     HasFDerivAt (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ)
@@ -524,8 +538,9 @@ theorem hasFDerivAt_convolution_divergenceKernel_of_notMem_tsupport (hφ : Conti
     (Eventually.of_forall fun z ↦ convolution_lsmul)
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- Off twice a ball containing the support of `φ`, the integrand `φ(y) DG(x - y)` of the
-derivative of `φ ⋆ G` is at most `|φ(y)| (d μ(B(0, 1)))⁻¹ (1 + d) 2 ^ d ‖x‖ ^ (-d)`. -/
+/-- Off twice a ball containing the support of {lean}`φ`, the integrand $`\varphi(y) DG(x - y)` of
+the derivative of $`\varphi \star G` is at most
+$`|\varphi(y)| (d \mu(B(0, 1)))^{-1} (1 + d) 2^d \|x\|^{-d}`. -/
 private theorem norm_smul_fderiv_divergenceKernel_sub_le {R : ℝ}
     (hR : tsupport φ ⊆ closedBall 0 R) {x : E} (hx : 2 * R < ‖x‖) (y : E) :
     ‖φ y • fderiv ℝ (divergenceKernel μ) (x - y)‖ ≤
@@ -547,10 +562,10 @@ private theorem norm_smul_fderiv_divergenceKernel_sub_le {R : ℝ}
           rw [Real.div_rpow_eq_rpow_neg_mul_rpow hx0.le two_pos, neg_neg]
   · simp [image_eq_zero_of_notMem_tsupport hy]
 
-/-- **Decay of the derivative of the potential `φ ⋆ G`.** If `φ` is continuous and vanishes
-outside the closed ball of radius `R` about the origin, then for `‖x‖ > 2 R`
+/-- *Decay of the derivative of the potential $`\varphi \star G`.* If {lean}`φ` is continuous and
+vanishes outside the closed ball of radius {lean}`R` about the origin, then for $`\|x\| > 2 R`
 
-`‖D(φ ⋆ G)(x)‖ ≤ (d μ(B(0, 1)))⁻¹ (1 + d) 2 ^ d (∫ |φ|) ‖x‖ ^ (-d)`. -/
+$`\|D(\varphi \star G)(x)\| \le (d \mu(B(0, 1)))^{-1} (1 + d) 2^d (\int |\varphi|) \|x\|^{-d}`. -/
 theorem norm_fderiv_convolution_divergenceKernel_le (hφ : Continuous φ) {R : ℝ}
     (hR : tsupport φ ⊆ closedBall 0 R) {x : E} (hx : 2 * R < ‖x‖) :
     ‖fderiv ℝ (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ) x‖ ≤
@@ -567,11 +582,13 @@ theorem norm_fderiv_convolution_divergenceKernel_le (hφ : Continuous φ) {R : �
   rw [integral_mul_const]
   ring
 
-/-- **The far field of the derivative of the potential `φ ⋆ G`.** If `φ` is continuous and
-vanishes outside the closed ball of radius `R` about the origin, then for `‖x‖ > 2 R` the
-derivative of `φ ⋆ G` is `(∫ φ) DG(x)` up to an error `O(‖x‖ ^ (-d - 1))`:
+/-- *The far field of the derivative of the potential $`\varphi \star G`.* If {lean}`φ` is
+continuous and vanishes outside the closed ball of radius {lean}`R` about the origin, then for
+$`\|x\| > 2 R` the derivative of $`\varphi \star G` is $`(\int \varphi) DG(x)` up to an error
+$`O(\|x\|^{-d - 1})`:
 
-`‖D(φ ⋆ G)(x) - (∫ φ) DG(x)‖ ≤ (d μ(B(0, 1)))⁻¹ (d + 2)² 2 ^ (d + 2) R (∫ |φ|) ‖x‖ ^ (-d - 1)`. -/
+$`\|D(\varphi \star G)(x) - (\int \varphi) DG(x)\| \le (d \mu(B(0, 1)))^{-1} (d + 2)^2 2^{d + 2} R (\int |\varphi|) \|x\|^{-d - 1}`.
+-/
 theorem norm_fderiv_convolution_divergenceKernel_sub_le (hφ : Continuous φ) {R : ℝ}
     (hR : tsupport φ ⊆ closedBall 0 R) {x : E} (hx : 2 * R < ‖x‖) :
     ‖fderiv ℝ (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ) x -
@@ -607,9 +624,9 @@ theorem norm_fderiv_convolution_divergenceKernel_sub_le (hφ : Continuous φ) {R
       gcongr
   · simp [image_eq_zero_of_notMem_tsupport hy]
 
-/-- **The derivative of the potential `φ ⋆ G` is `p`-integrable for `1 < p < ∞`** when `φ` is a
-compactly supported `C¹` function: it is continuous and `O(‖x‖ ^ (-d))` at infinity. In
-particular it is square integrable. -/
+/-- *The derivative of the potential $`\varphi \star G` is {lean}`p`-integrable for
+$`1 < p < \infty`* when {lean}`φ` is a compactly supported $`C^1` function: it is continuous and
+$`O(\|x\|^{-d})` at infinity. In particular it is square integrable. -/
 theorem memLp_fderiv_convolution_divergenceKernel {p : ℝ≥0∞} (hp : 1 < p.toReal)
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) :
     MemLp (fderiv ℝ (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ)) p μ := by
@@ -676,9 +693,10 @@ theorem _root_.MeasureTheory.Integrable.locallyIntegrable_convolution_divergence
   hf.locallyIntegrable_convolution_of_norm_le L (locallyIntegrable_divergenceKernel μ)
     fun _ ↦ norm_divergenceKernel_le_of_one_le μ
 
-/-- **The pairing of `f ⋆ G` with a test function** is minus the pairing of `f` with the potential
-of the test function: `∫ φ • (f ⋆ G) = -∫ L (f y) ((φ ⋆ G) y) dy`. The sign appears because the
-kernel `G` is odd. -/
+/-- *The pairing of $`f \star G` with a test function* is minus the pairing of {lean}`f` with the
+potential of the test function:
+$`\int \varphi \cdot (f \star G) = -\int L(f(y), (\varphi \star G)(y)) \, dy`. The sign appears
+because the kernel $`G` is odd. -/
 theorem _root_.MeasureTheory.Integrable.integral_smul_convolution_divergenceKernel
     (hf : Integrable f μ) (L : F →L[ℝ] E →L[ℝ] H) {φ : E → ℝ} (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) :
@@ -693,7 +711,7 @@ theorem _root_.MeasureTheory.Integrable.integral_smul_convolution_divergenceKern
     ← divergenceKernel_neg, neg_sub]
 
 /-- The integrand on the right-hand side of
-`MeasureTheory.Integrable.integral_smul_convolution_divergenceKernel` is integrable. -/
+{name}`MeasureTheory.Integrable.integral_smul_convolution_divergenceKernel` is integrable. -/
 theorem _root_.MeasureTheory.Integrable.integrable_clm_apply_convolution_divergenceKernel
     (hf : Integrable f μ) (L : F →L[ℝ] E →L[ℝ] H) {φ : E → ℝ} (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) :
@@ -709,7 +727,7 @@ theorem _root_.MeasureTheory.Integrable.integrable_clm_apply_convolution_diverge
 
 variable {h φ : E → ℝ}
 
-/-- The pairing of `h ⋆ G` with a partial derivative of a test function. -/
+/-- The pairing of $`h \star G` with a partial derivative of a test function. -/
 private theorem integral_fderiv_mul_inner_convolution_divergenceKernel (hh : Integrable h μ)
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (v w : E) :
     ∫ x, fderiv ℝ φ x w *
@@ -731,7 +749,7 @@ private theorem integral_fderiv_mul_inner_convolution_divergenceKernel (hh : Int
     real_inner_comm, fderiv_convolution_divergenceKernel_apply hφ hφc] using
     congrArg (fun z ↦ ⟪v, z⟫_ℝ) key
 
-/-- **The convolution of an integrable function with the divergence kernel is curl free**: its
+/-- *The convolution of an integrable function with the divergence kernel is curl free*: its
 distributional derivatives are symmetric. -/
 theorem _root_.MeasureTheory.Integrable.integral_fderiv_mul_inner_convolution_divergenceKernel_comm
     (hh : Integrable h μ) (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (a b : E) :
@@ -742,8 +760,8 @@ theorem _root_.MeasureTheory.Integrable.integral_fderiv_mul_inner_convolution_di
   simp only [integral_fderiv_mul_inner_convolution_divergenceKernel hh hφ hφc,
     inner_fderiv_convolution_divergenceKernel_comm hφ hφc _ a b]
 
-/-- **The convolution `h ⋆ G` of an integrable function `h` with the divergence kernel has weak
-divergence `h`.** -/
+/-- *The convolution $`h \star G` of an integrable function {lean}`h` with the divergence kernel has
+weak divergence {lean}`h`.* -/
 theorem _root_.MeasureTheory.Integrable.hasWeakDivergenceOn_convolution_divergenceKernel
     [Nontrivial E] (hh : Integrable h μ) :
     HasWeakDivergenceOn μ ⊤ (h ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] divergenceKernel μ) h := by

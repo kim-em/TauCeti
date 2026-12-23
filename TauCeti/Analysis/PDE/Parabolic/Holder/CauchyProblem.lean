@@ -12,66 +12,76 @@ import TauCeti.Analysis.Convex.Segment
 import TauCeti.Analysis.Matrix.QuadraticBounds
 import TauCeti.Analysis.Normed.Operator.MethodOfContinuity
 import TauCeti.Analysis.PDE.Ellipticity.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parabolic Cauchy problem with variable coefficients
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, `T > 0`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`\mathbb{R}^n \times [0, T]`, $`T > 0`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have coefficients `aⁱʲ`, `bⁱ`, `c` in the bounded parabolic Hölder space `C_b^{α,α/2}`, with
-`0 < α < 1`, and let `a` be uniformly elliptic: `lam ‖ξ‖² ≤ ξᵀ a(p) ξ` at every point `p`, with
-`0 < lam`. This file proves that the Cauchy problem
+have coefficients $`a^{ij}`, $`b^i`, $`c` in the bounded parabolic Hölder space
+$`C_b^{\alpha,\alpha/2}`, with $`0 < \alpha < 1`, and let $`a` be uniformly elliptic:
+$`\mathit{lam}\, \|\xi\|^2 \le \xi^T a(p) \xi` at every point $`p`, with $`0 < \mathit{lam}`. This
+file proves that the Cauchy problem
 
-`P u = f`,  `u(·, 0) = g`
+$`P u = f`,  $`u(\cdot, 0) = g`
 
 is well posed in the bounded order-two parabolic Hölder space: the initial-data map
-`u ↦ (P u, u(·, 0))` is an isomorphism of Banach spaces from `C_b^{2+α,1+α/2}` onto
-`C_b^{α,α/2} × C_b^{2,α}`
-(`TauCeti.ParabolicC2HolderSpace.isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL`).
-Its inverse, the solution operator `(f, g) ↦ u`, is bounded uniformly over coefficients with fixed
-ellipticity and norm bounds and over horizons `T ≤ T₀`, and it depends continuously on the
-coefficients in operator norm. No symmetry of `a` and no sign condition on `c` is needed. By time
-reversal, the terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` is well
-posed as well, and its solution operator also depends continuously on the coefficients.
+$`u \mapsto (P u, u(\cdot, 0))` is an isomorphism of Banach spaces from $`C_b^{2+\alpha,1+\alpha/2}`
+onto $`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`
+({forward}`TauCeti.ParabolicC2HolderSpace.isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL`).
+Its inverse, the solution operator $`(f, g) \mapsto u`, is bounded uniformly over coefficients with
+fixed ellipticity and norm bounds and over horizons $`T \le T_0`, and it depends continuously on the
+coefficients in operator norm. No symmetry of $`a` and no sign condition on $`c` is needed. By time
+reversal, the terminal-value problem
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f`, $`u(\cdot, T) = g` is
+well posed as well, and its solution operator also depends continuously on the coefficients.
 
 ## The argument
 
-This is the method of continuity (`IsPreconnected.isInvertible_of_forall_norm_le`) along the
-segment of initial-data maps `L_s = (1 - s) L_heat + s L_P`, `s ∈ [0, 1]`, starting from the heat
-operator. Since `P` is affine in its coefficients (`euclideanParabolicOperatorL_lineMap`), `L_s` is
-the initial-data map of the operator with coefficients `(1 - s) 1 + s a`, `s b` and `s c`. These
-satisfy the ellipticity bounds `min 1 lam` and `max 1 Lam` and the norm bound `1 + K` uniformly in
-`s`, so the global Schauder estimate
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`) gives the a priori
-estimate `‖u‖ ≤ C ‖L_s u‖` with `C` independent of `s`. The heat operator is invertible by the
-constant-coefficient theory
-(`TauCeti.ParabolicC2HolderSpace.bijective_euclideanParabolicOperatorL_const_prod_spatialTraceL`),
-hence so is `L_1`, the initial-data map of `P`.
+This is the method of continuity ({name}`IsPreconnected.isInvertible_of_forall_norm_le`) along the
+segment of initial-data maps $`L_s = (1 - s) L_{\mathrm{heat}} + s L_P`, $`s \in [0, 1]`, starting
+from the heat operator. Since $`P` is affine in its coefficients
+({name (full := TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_lineMap)}`euclideanParabolicOperatorL_lineMap`),
+$`L_s` is the initial-data map of the operator with coefficients $`(1 - s) 1 + s a`, $`s b` and
+$`s c`. These satisfy the ellipticity bounds $`\min(1, \mathit{lam})` and $`\max(1, \mathit{Lam})`
+and the norm bound $`1 + K` uniformly in $`s`, so the global Schauder estimate
+({name}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`) gives the a
+priori estimate $`\|u\| \le C \|L_s u\|` with $`C` independent of $`s`. The heat operator is
+invertible by the constant-coefficient theory
+({name}`TauCeti.ParabolicC2HolderSpace.bijective_euclideanParabolicOperatorL_const_prod_spatialTraceL`),
+hence so is $`L_1`, the initial-data map of $`P`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.ParabolicC2HolderSpace` namespace.
+All declarations are in the {name}`TauCeti.ParabolicC2HolderSpace` namespace.
 
-* `isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL` and
-  `bijective_euclideanParabolicOperatorL_prod_spatialTraceL`: the initial-data map is an
-  isomorphism.
-* `exists_norm_inverse_euclideanParabolicOperatorL_prod_spatialTraceL_le`: the uniform bound on
-  the solution operator.
-* `continuousAt_inverse_euclideanParabolicOperatorL_prod_spatialTraceL`: continuity of the
-  solution operator in the coefficients.
-* `isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL` and
-  `bijective_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`: the terminal-value problem.
-* `continuousAt_inverse_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`: continuity of the
-  terminal-value solution operator in the coefficients.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL)}`isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL`
+  and
+  {forward (full := TauCeti.ParabolicC2HolderSpace.bijective_euclideanParabolicOperatorL_prod_spatialTraceL)}`bijective_euclideanParabolicOperatorL_prod_spatialTraceL`:
+  the initial-data map is an isomorphism.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_norm_inverse_euclideanParabolicOperatorL_prod_spatialTraceL_le)}`exists_norm_inverse_euclideanParabolicOperatorL_prod_spatialTraceL_le`:
+  the uniform bound on the solution operator.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.continuousAt_inverse_euclideanParabolicOperatorL_prod_spatialTraceL)}`continuousAt_inverse_euclideanParabolicOperatorL_prod_spatialTraceL`:
+  continuity of the solution operator in the coefficients.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL)}`isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`
+  and
+  {forward (full := TauCeti.ParabolicC2HolderSpace.bijective_euclideanBackwardParabolicOperatorL_prod_spatialTraceL)}`bijective_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`:
+  the terminal-value problem.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.continuousAt_inverse_euclideanBackwardParabolicOperatorL_prod_spatialTraceL)}`continuousAt_inverse_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`:
+  continuity of the terminal-value solution operator in the coefficients.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8 (Theorem 8.9.2).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity) and its use in Theorem 6.8.
 -/
 
@@ -91,7 +101,7 @@ section Path
 
 variable {T : ℝ≥0} {hT : (0 : ℝ) < T}
 
-/-- The segment of initial-data operators from the heat operator to `P` is the initial-data
+/-- The segment of initial-data operators from the heat operator to $`P` is the initial-data
 operator of the segment of coefficients. -/
 private theorem lineMap_prod_spatialTraceL (hα : α ≤ 1)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -113,10 +123,11 @@ private theorem lineMap_prod_spatialTraceL (hα : α ≤ 1)
     ContinuousLinearMap.prod_apply, Prod.smul_mk, Prod.mk_add_mk, ← add_smul, sub_add_cancel,
     one_smul]
 
-/-- **The a priori estimate along the method-of-continuity path.** For `0 < α < 1`, `0 < lam` and
-bounds `K` and `T₀`, there is `C` such that for every horizon `T ≤ T₀`, all coefficients with
-`lam ‖ξ‖² ≤ ξᵀ a ξ` and Hölder norms at most `K`, and every `s ∈ [0, 1]`, the initial-data operator
-`L_s = (1 - s) L_heat + s L_P` satisfies `‖u‖ ≤ C ‖L_s u‖`. -/
+/-- *The a priori estimate along the method-of-continuity path.* For $`0 < \alpha < 1`,
+{lean}`0 < lam` and bounds {lean}`K` and {lean}`T₀`, there is $`C` such that for every horizon
+$`T \le T_0`, all coefficients with $`\mathit{lam}\, \|\xi\|^2 \le \xi^T a \xi` and Hölder norms at
+most {lean}`K`, and every $`s \in [0, 1]`, the initial-data operator
+$`L_s = (1 - s) L_{\mathrm{heat}} + s L_P` satisfies $`\|u\| \le C \|L_s u\|`. -/
 private theorem exists_norm_le_lineMap (hα₀ : 0 < α) (hα₁ : α < 1) {lam : ℝ} (hlam : 0 < lam)
     (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -181,12 +192,14 @@ section Forward
 
 variable {T : ℝ≥0}
 
-/-- **The Cauchy problem with variable coefficients is well posed.** For `0 < α < 1`, a horizon
-`T > 0` and coefficients `aⁱʲ`, `bⁱ`, `c` in `C_b^{α,α/2}(ℝⁿ × [0, T])` with
-`lam ‖ξ‖² ≤ ξᵀ a ξ` and `0 < lam`, the initial-data map
-`u ↦ (∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u, u(·, 0))` is an isomorphism of Banach spaces from
-`C_b^{2+α,1+α/2}` onto `C_b^{α,α/2} × C_b^{2,α}`. No symmetry of `a` and no sign condition on `c`
-is needed. -/
+/-- *The Cauchy problem with variable coefficients is well posed.* For $`0 < \alpha < 1`, a horizon
+$`T > 0` and coefficients $`a^{ij}`, $`b^i`, {lean}`c` in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with
+$`\mathit{lam}\, \|\xi\|^2 \le \xi^T a \xi` and {lean}`0 < lam`, the initial-data map
+$`u \mapsto (\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u, u(\cdot, 0))`
+is an isomorphism of Banach spaces from $`C_b^{2+\alpha,1+\alpha/2}` onto
+$`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`. No symmetry of {lean}`a` and no sign condition on
+{lean}`c` is needed. -/
 theorem isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL (hα₀ : 0 < α) (hα₁ : α < 1)
     (hT : (0 : ℝ) < T) {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -207,10 +220,13 @@ theorem isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL (hα₀ : 0 
     (by rwa [AffineMap.lineMap_apply_zero])
   rwa [AffineMap.lineMap_apply_one] at h
 
-/-- **Existence and uniqueness for the Cauchy problem with variable coefficients.** Under the
-hypotheses of `isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL`, for every forcing
-`f ∈ C_b^{α,α/2}` and initial datum `g ∈ C_b^{2,α}` there is exactly one `u ∈ C_b^{2+α,1+α/2}` with
-`∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u = f` and `u(·, 0) = g`. -/
+/-- *Existence and uniqueness for the Cauchy problem with variable coefficients.* Under the
+hypotheses of {name}`isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL`, for every forcing
+$`f \in C_b^{\alpha,\alpha/2}` and initial datum $`g \in C_b^{2,\alpha}` there is exactly one
+$`u \in C_b^{2+\alpha,1+\alpha/2}` with
+$`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f` and
+$`u(\cdot, 0) = g`.
+-/
 theorem bijective_euclideanParabolicOperatorL_prod_spatialTraceL (hα₀ : 0 < α) (hα₁ : α < 1)
     (hT : (0 : ℝ) < T) {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -221,10 +237,12 @@ theorem bijective_euclideanParabolicOperatorL_prod_spatialTraceL (hα₀ : 0 < �
       (spatialTraceL (F := ℝ) (hab := hT) ⟨0, left_mem_Icc.2 hT.le⟩)) :=
   (isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL hα₀ hα₁ hT b c hlam ha).bijective
 
-/-- **The solution operator of the Cauchy problem is uniformly bounded.** For `0 < α < 1`,
-`0 < lam` and bounds `K` and `T₀`, there is `C` such that for every horizon `0 < T ≤ T₀` and all
-coefficients with `lam ‖ξ‖² ≤ ξᵀ a ξ` and Hölder norms at most `K`, the solution operator
-`(f, g) ↦ u` of `∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u = f`, `u(·, 0) = g` has norm at most `C`. -/
+/-- *The solution operator of the Cauchy problem is uniformly bounded.* For $`0 < \alpha < 1`,
+{lean}`0 < lam` and bounds {lean}`K` and {lean}`T₀`, there is $`C` such that for every horizon
+$`0 < T \le T_0` and all coefficients with $`\mathit{lam}\, \|\xi\|^2 \le \xi^T a \xi` and Hölder
+norms at most {lean}`K`, the solution operator $`(f, g) \mapsto u` of
+$`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f`, $`u(\cdot, 0) = g`
+has norm at most $`C`. -/
 theorem exists_norm_inverse_euclideanParabolicOperatorL_prod_spatialTraceL_le (hα₀ : 0 < α)
     (hα₁ : α < 1) {lam : ℝ} (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -247,10 +265,12 @@ theorem exists_norm_inverse_euclideanParabolicOperatorL_prod_spatialTraceL_le (h
   -- Unifying the two instance paths directly fails, so `convert` matches them.
   exact ContinuousLinearMap.opNorm_le_bound _ hC₀ fun d ↦ by convert h d using 2
 
-/-- **The solution operator depends continuously on the coefficients.** Under the hypotheses of
-`isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL`, the solution operator
-`(f, g) ↦ u` of `∂ₜu - a'ⁱʲ ∂ᵢ∂ⱼu - b'ⁱ ∂ᵢu - c' u = f`, `u(·, 0) = g` is continuous in operator
-norm as a function of the coefficients `(a', b', c')` at `(a, b, c)`. -/
+/-- *The solution operator depends continuously on the coefficients.* Under the hypotheses of
+{name}`isInvertible_euclideanParabolicOperatorL_prod_spatialTraceL`, the solution operator
+$`(f, g) \mapsto u` of
+$`\partial_t u - {a'}^{ij} \partial_i \partial_j u - {b'}^{i} \partial_i u - c' u = f`,
+$`u(\cdot, 0) = g` is continuous in operator norm as a function of the coefficients $`(a', b', c')`
+at $`(a, b, c)`. -/
 theorem continuousAt_inverse_euclideanParabolicOperatorL_prod_spatialTraceL (hα₀ : 0 < α)
     (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -282,11 +302,13 @@ section Backward
 
 variable {T : ℝ≥0}
 
-/-- **The terminal-value problem with variable coefficients is well posed.** For `0 < α < 1`, a
-horizon `T > 0` and coefficients `aⁱʲ`, `bⁱ`, `c` in `C_b^{α,α/2}(ℝⁿ × [0, T])` with
-`lam ‖ξ‖² ≤ ξᵀ a ξ` and `0 < lam`, the terminal-data map
-`u ↦ (∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u, u(·, T))` is an isomorphism of Banach spaces from
-`C_b^{2+α,1+α/2}` onto `C_b^{α,α/2} × C_b^{2,α}`. -/
+/-- *The terminal-value problem with variable coefficients is well posed.* For $`0 < \alpha < 1`, a
+horizon $`T > 0` and coefficients $`a^{ij}`, $`b^i`, {lean}`c` in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with
+$`\mathit{lam}\, \|\xi\|^2 \le \xi^T a \xi` and {lean}`0 < lam`, the terminal-data map
+$`u \mapsto (\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u, u(\cdot, T))`
+is an isomorphism of Banach spaces from $`C_b^{2+\alpha,1+\alpha/2}` onto
+$`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`. -/
 theorem isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL (hα₀ : 0 < α)
     (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -309,10 +331,12 @@ theorem isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL (hα
   exact ⟨ContinuousLinearEquiv.ofBijective _ (LinearMap.ker_eq_bot_of_injective h.1)
     (LinearMap.range_eq_top_of_surjective _ h.2), ContinuousLinearEquiv.coe_ofBijective _ _ _⟩
 
-/-- **Existence and uniqueness for the terminal-value problem with variable coefficients.** Under
-the hypotheses of `isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`, for every
-forcing `f ∈ C_b^{α,α/2}` and terminal datum `g ∈ C_b^{2,α}` there is exactly one
-`u ∈ C_b^{2+α,1+α/2}` with `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f` and `u(·, T) = g`. -/
+/-- *Existence and uniqueness for the terminal-value problem with variable coefficients.* Under the
+hypotheses of {name}`isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`, for every
+forcing $`f \in C_b^{\alpha,\alpha/2}` and terminal datum $`g \in C_b^{2,\alpha}` there is exactly
+one $`u \in C_b^{2+\alpha,1+\alpha/2}` with
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = f` and
+$`u(\cdot, T) = g`. -/
 theorem bijective_euclideanBackwardParabolicOperatorL_prod_spatialTraceL (hα₀ : 0 < α)
     (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -325,11 +349,12 @@ theorem bijective_euclideanBackwardParabolicOperatorL_prod_spatialTraceL (hα₀
   (isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL hα₀ hα₁ hT b c hlam
     ha).bijective
 
-/-- **The solution operator of the terminal-value problem depends continuously on the
-coefficients.** Under the hypotheses of
-`isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`, the solution operator
-`(f, g) ↦ u` of `∂ₜu + a'ⁱʲ ∂ᵢ∂ⱼu + b'ⁱ ∂ᵢu + c' u = f`, `u(·, T) = g` is continuous in operator
-norm as a function of the coefficients `(a', b', c')` at `(a, b, c)`. -/
+/-- *The solution operator of the terminal-value problem depends continuously on the coefficients.*
+Under the hypotheses of {name}`isInvertible_euclideanBackwardParabolicOperatorL_prod_spatialTraceL`,
+the solution operator $`(f, g) \mapsto u` of
+$`\partial_t u + {a'}^{ij} \partial_i \partial_j u + {b'}^{i} \partial_i u + c' u = f`,
+$`u(\cdot, T) = g` is continuous in operator norm as a function of the coefficients $`(a', b', c')`
+at $`(a, b, c)`. -/
 theorem continuousAt_inverse_euclideanBackwardParabolicOperatorL_prod_spatialTraceL
     (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}

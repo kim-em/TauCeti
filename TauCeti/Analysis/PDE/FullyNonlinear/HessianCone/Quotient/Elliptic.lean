@@ -13,18 +13,20 @@ import Mathlib.Order.Interval.Set.Monotone
 import TauCeti.Analysis.MvPolynomial.ElementarySymmetric
 import TauCeti.Analysis.MvPolynomial.NewtonMaclaurin
 
+set_option doc.verso true
+
 /-!
 # Strict ellipticity of normalized Hessian quotients
 
-On `Γ_k`, each coordinate derivative of the normalized Hessian quotient `(σ_k/σ_l)^(1/(k-l))`
-(`TauCeti.hessianQuotient`) is strictly positive for `l < k`. This provides the ellipticity
-inequalities for Hessian quotient operators and for constructing admissible pairs from these
-quotients.
+On $`\Gamma_k`, each coordinate derivative of the normalized Hessian quotient
+$`(\sigma_k/\sigma_l)^{1/(k-l)}` ({name}`TauCeti.hessianQuotient`) is strictly positive for
+$`l < k`. This provides the ellipticity inequalities for Hessian quotient operators and for
+constructing admissible pairs from these quotients.
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), §2, Theorem 2.16.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), §2, Theorem 2.16.
   https://math.jhu.edu/~js/msri.notes.pdf
 -/
 
@@ -94,8 +96,8 @@ private theorem deriv_hessianQuotient_coordinate_pos {n k l : ℕ} {μ : Fin n �
   rw [← hpow.deriv] at hpos
   simpa only [f] using hpos
 
-/-- Every coordinate derivative of the normalized quotient `(σ_k/σ_l)^(1/(k-l))`
-is positive on `Γ_k` for `l < k`. -/
+/-- Every coordinate derivative of the normalized quotient $`(\sigma_k/\sigma_l)^{1/(k-l)}`
+is positive on $`\Gamma_k` for $`l < k`. -/
 theorem fderiv_hessianQuotient_single_pos {n k l : ℕ} {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n k) (hlk : l < k) (i : Fin n) :
     0 < fderiv ℝ (hessianQuotient k l) μ (Pi.single i 1) := by

@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint continuity of the gradient of the Duhamel heat potential
 
-For a bounded forcing term `f : ℝ → E → F`, the Duhamel heat potential
-`w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds` is `C¹` in space at every positive time, with
-`‖D w(t, x)‖ ≤ C M √t` (`TauCeti.exists_norm_fderiv_heatDuhamelPotential_le`). This file shows
-that when `f` is moreover jointly continuous, the spatial gradient `(t, x) ↦ D w(t, x)` is
-jointly continuous on `[0, ∞) × E`. No spatial Hölder continuity of `f` is needed, and no
-completeness of `F`: for incomplete `F` the potential vanishes. Together with the gradient bound
-this makes `D w` a bounded continuous field on every closed slab `E × [0, T]`, which is the
-gradient field required of a map in the order-two parabolic Hölder space.
+For a bounded forcing term $`f : \mathbb{R} \to E \to F`, the Duhamel heat potential
+$`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x)\, ds` is $`C^1` in space at every positive time,
+with $`\|D w(t, x)\| \le C M \sqrt{t}` ({name}`TauCeti.exists_norm_fderiv_heatDuhamelPotential_le`).
+This file shows that when $`f` is moreover jointly continuous, the spatial gradient
+$`(t, x) \mapsto D w(t, x)` is jointly continuous on $`[0, \infty) \times E`. No spatial Hölder
+continuity of $`f` is needed, and no completeness of $`F`: for incomplete $`F` the potential
+vanishes. Together with the gradient bound this makes $`D w` a bounded continuous field on every
+closed slab $`E \times [0, T]`, which is the gradient field required of a map in the order-two
+parabolic Hölder space.
 
-The time integrand `D(K_{t-s} ⋆ f(s, ·))(x)` is singular at `s = t`, with a singularity that moves
-with `t`. Two changes of variables remove both difficulties. By the parabolic scaling of the heat
-kernel,
+The time integrand $`D(K_{t-s} \star f(s, \cdot))(x)` is singular at $`s = t`, with a singularity
+that moves with $`t`. Two changes of variables remove both difficulties. By the parabolic scaling of
+the heat kernel,
 
-`D^m (K_τ ⋆ g)(x) = (√τ)⁻¹ ^ m ∫ D^m K_1(y) ⊗ g(x - √τ • y) dy`
+$`D^m (K_\tau \star g)(x) = ((\sqrt{\tau})^{-1})^m \int D^m K_1(y) \otimes g(x - \sqrt{\tau} \cdot y)\, dy`
 
-(`TauCeti.iteratedFDeriv_heatKernel_convolution_eq_smul_integral`). For `g = f(t - τ, ·)`, the
-integral on the right is continuous in `(τ, t, x)` by dominated convergence against
-`‖D^m K_1‖`. Substituting
-`τ = t - s` in the time integral turns the singular factor into `(√τ)⁻¹`, which no longer depends
-on `t`. Thus, for `0 ≤ t ≤ T`,
+({name}`TauCeti.iteratedFDeriv_heatKernel_convolution_eq_smul_integral`). For
+$`g = f(t - \tau, \cdot)`, the integral on the right is continuous in $`(\tau, t, x)` by dominated
+convergence against $`\|D^m K_1\|`. Substituting $`\tau = t - s` in the time integral turns the
+singular factor into $`(\sqrt{\tau})^{-1}`, which no longer depends on $`t`. Thus, for
+$`0 \le t \le T`,
 
-`D w(t, x) = ∫₀ᵀ 1_{τ ≤ t} (√τ)⁻¹ ∫ D K_1(y) ⊗ f(t - τ, x - √τ • y) dy dτ`,
+$`D w(t, x) = \int_0^T 1_{\tau \le t} (\sqrt{\tau})^{-1} \int D K_1(y) \otimes f(t - \tau, x - \sqrt{\tau} \cdot y)\, dy\, d\tau`,
 
-whose integrand is dominated by the integrable function `C M τ^(-1/2)` and is continuous in
-`(t, x)` at every `τ ≠ t`. Dominated convergence gives the continuity.
+whose integrand is dominated by the integrable function $`C M \tau^{-1/2}` and is continuous in
+$`(t, x)` at every $`\tau \ne t`. Dominated convergence gives the continuity.
 
 ## Main declarations
 
-* `TauCeti.continuousOn_fderiv_heatDuhamelPotential`: the spatial gradient of the Duhamel
-  potential of a bounded, jointly continuous forcing is jointly continuous on `[0, ∞) × E`.
+* {forward}`TauCeti.continuousOn_fderiv_heatDuhamelPotential`: the spatial gradient of the Duhamel
+  potential of a bounded, jointly continuous forcing is jointly continuous on
+  $`[0, \infty) \times E`.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1, Section 3 (the
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1, Section 3 (the
   derivatives of the volume potential).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 4.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 4.
 -/
 
 public section
@@ -63,8 +68,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 variable {f : ℝ → E → F} {M : ℝ}
 
-/-- The rescaled kernel integral `∫ D^m K_1(y) ⊗ f(t - τ, x - √τ • y) dy` is jointly continuous in
-`(τ, t, x)` for a bounded, jointly continuous `f`. -/
+/-- The rescaled kernel integral
+$`\int D^m K_1(y) \otimes f(t - \tau, x - \sqrt{\tau} \cdot y)\, dy` is jointly continuous in
+$`(\tau, t, x)` for a bounded, jointly continuous {lean}`f`. -/
 private theorem continuous_integral_smulRight (hf : Continuous (Function.uncurry f))
     (hM : ∀ s y, ‖f s y‖ ≤ M) (m : ℕ) :
     Continuous fun p : ℝ × ℝ × E => ∫ y, (iteratedFDeriv ℝ m (heatKernel 1 : E → ℝ) y).smulRight
@@ -85,15 +91,17 @@ private theorem continuous_integral_smulRight (hf : Continuous (Function.uncurry
         (hf.comp (by fun_prop :
           Continuous fun p : ℝ × ℝ × E => (p.2.1 - p.1, p.2.2 - √p.1 • y)))
 
-/-- The integrand of the gradient of the Duhamel potential after the substitution `τ = t - s`,
-cut off at `τ = t`: `1_{τ ≤ t} (√τ)⁻¹ ∫ D K_1(y) ⊗ f(t - τ, x - √τ • y) dy`. -/
+/-- The integrand of the gradient of the Duhamel potential after the substitution $`\tau = t - s`,
+cut off at $`\tau = t`:
+$`1_{\tau \le t} (\sqrt{\tau})^{-1} \int D K_1(y) \otimes f(t - \tau, x - \sqrt{\tau} \cdot y)\, dy`.
+-/
 private def gradientIntegrand (f : ℝ → E → F) (p : ℝ × E) (τ : ℝ) :
     ContinuousMultilinearMap ℝ (fun _ : Fin 1 => E) F :=
   (Iic p.1).indicator (fun τ => (√τ)⁻¹ •
     ∫ y, (iteratedFDeriv ℝ 1 (heatKernel 1 : E → ℝ) y).smulRight (f (p.1 - τ) (p.2 - √τ • y))) τ
 
-/-- For `0 ≤ t ≤ T`, the gradient of the Duhamel potential is the integral over `[0, T]` of the
-cut-off integrand. -/
+/-- For $`0 \le t \le T`, the gradient of the Duhamel potential is the integral over $`[0, T]` of
+the cut-off integrand. -/
 private theorem iteratedFDeriv_one_heatDuhamelPotential_eq (hf : Continuous (Function.uncurry f))
     (hM : ∀ s y, ‖f s y‖ ≤ M) {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T) (x : E) :
     iteratedFDeriv ℝ 1 (heatDuhamelPotential f t) x =
@@ -121,7 +129,7 @@ private theorem iteratedFDeriv_one_heatDuhamelPotential_eq (hf : Continuous (Fun
   rw [iteratedFDeriv_heatKernel_convolution_eq_smul_integral hτ.1 (hfs _)
     (ae_of_all _ fun y => hM _ y), pow_one]
 
-/-- The cut-off integrand is bounded by `(√τ)⁻¹ C M`, where `C = ∫ ‖D K_1‖`. -/
+/-- The cut-off integrand is bounded by $`(\sqrt{\tau})^{-1} C M`, where $`C = \int \|D K_1\|`. -/
 private theorem norm_gradientIntegrand_le (hM : ∀ s y, ‖f s y‖ ≤ M) (p : ℝ × E) (τ : ℝ) :
     ‖gradientIntegrand f p τ‖ ≤
       (√τ)⁻¹ * ((∫ y, ‖iteratedFDeriv ℝ 1 (heatKernel 1 : E → ℝ) y‖) * M) := by
@@ -134,7 +142,7 @@ private theorem norm_gradientIntegrand_le (hM : ∀ s y, ‖f s y‖ ≤ M) (p :
   rw [ContinuousMultilinearMap.norm_smulRight]
   exact mul_le_mul_of_nonneg_left (hM _ _) (norm_nonneg _)
 
-/-- The integral of the cut-off integrand over `[0, T]` is continuous in `(t, x)`. -/
+/-- The integral of the cut-off integrand over $`[0, T]` is continuous in $`(t, x)`. -/
 private theorem continuous_integral_gradientIntegrand (hf : Continuous (Function.uncurry f))
     (hM : ∀ s y, ‖f s y‖ ≤ M) (T : ℝ) :
     Continuous fun p : ℝ × E => ∫ τ in 0..T, gradientIntegrand f p τ := by
@@ -170,9 +178,9 @@ private theorem continuous_integral_gradientIntegrand (hf : Continuous (Function
       filter_upwards [continuous_fst.continuousAt.eventually (gt_mem_nhds hlt)] with p hp
       exact indicator_of_notMem (notMem_Iic.2 hp) _
 
-/-- **Continuity of the gradient of the Duhamel potential.** If `f` is jointly continuous and
-bounded, then the spatial gradient `(t, x) ↦ D w(t, x)` of its Duhamel heat potential `w` is
-jointly continuous on `[0, ∞) × E`. -/
+/-- *Continuity of the gradient of the Duhamel potential.* If {lean}`f` is jointly continuous and
+bounded, then the spatial gradient $`(t, x) \mapsto D w(t, x)` of its Duhamel heat potential $`w` is
+jointly continuous on $`[0, \infty) \times E`. -/
 theorem continuousOn_fderiv_heatDuhamelPotential (hf : Continuous (Function.uncurry f))
     (hM : ∀ s y, ‖f s y‖ ≤ M) :
     ContinuousOn (fun p : ℝ × E => fderiv ℝ (heatDuhamelPotential f p.1) p.2) (Ici 0 ×ˢ univ) := by

@@ -17,49 +17,57 @@ import TauCeti.Analysis.PDE.Incompressible.Convolution
 import TauCeti.Analysis.Sobolev.Mollification.Basic
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Function.Lp.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of solenoidal test fields
 
-The **solenoidal test fields** `𝓓_σ(E)` (`TestFunction.solenoidalSubmodule`) are the smooth
-compactly supported vector fields with zero divergence. They are the test fields of the weak
-formulations of the Navier–Stokes and Euler equations, from which the pressure has been
+The *solenoidal test fields* $`\mathcal{D}_{\sigma}(E)` ({name}`TestFunction.solenoidalSubmodule`)
+are the smooth compactly supported vector fields with zero divergence. They are the test fields of
+the weak formulations of the Navier–Stokes and Euler equations, from which the pressure has been
 eliminated. This file shows that they are dense in the solenoidal spaces, for an additive Haar
-measure on a finite-dimensional real inner product space `E` of any dimension and `1 < p < ∞`:
+measure on a finite-dimensional real inner product space $`E` of any dimension and
+$`1 < p < \infty`:
 
-* in `Lᵖ_σ(E)`, whose closed subspace `TauCeti.solenoidalLp` is therefore the closure of
-  `𝓓_σ(E)`;
-* in `W^{1,p}_σ(E)`, and so in `H¹_σ(E)` for `p = 2`: a solenoidal field with a weak derivative is
-  approximated in `Lᵖ` together with its derivative.
+* in $`L^p_{\sigma}(E)`, whose closed subspace {name}`TauCeti.solenoidalLp` is therefore the closure
+  of $`\mathcal{D}_{\sigma}(E)`;
+* in $`W^{1,p}_{\sigma}(E)`, and so in $`H^1_{\sigma}(E)` for $`p = 2`: a solenoidal field with a
+  weak derivative is approximated in $`L^p` together with its derivative.
 
 ## The argument
 
-*Density in `Lᵖ_σ`* is proved by duality. A functional on `Lᵖ` vanishing on `𝓓_σ` is the pairing
-with some `w ∈ Lᵠ`, where `q` is the conjugate exponent. The curls `∂_b φ • a - ∂_a φ • b` of
-test functions lie in `𝓓_σ` (`TestFunction.curlCLM_mem_solenoidalSubmodule`), so `w` is curl free.
-Hence `w` annihilates all of `Lᵖ_σ`
-(`TauCeti.integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp`).
+_Density in $`L^p_{\sigma}`_ is proved by duality. A functional on $`L^p` vanishing on
+$`\mathcal{D}_{\sigma}` is the pairing with some $`w \in L^q`, where $`q` is the conjugate exponent.
+The curls $`\partial_b \varphi \cdot a - \partial_a \varphi \cdot b` of test functions lie in
+$`\mathcal{D}_{\sigma}` ({name}`TestFunction.curlCLM_mem_solenoidalSubmodule`), so $`w` is curl
+free. Hence $`w` annihilates all of $`L^p_{\sigma}`
+({name}`TauCeti.integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp`).
 
-*Density in `W^{1,p}_σ`* follows by mollification. For a bump function `ρ`, the field `ρ ⋆ u` is
-close to `u` in `W^{1,p}`. For fixed `ρ`, the map `f ↦ ρ ⋆ f` is bounded from `Lᵖ` to `W^{1,p}`
-and preserves `𝓓_σ`, so `ρ ⋆ ψ` is close to `ρ ⋆ u` in `W^{1,p}` when `ψ ∈ 𝓓_σ` is close to `u`
-in `Lᵖ`.
+_Density in $`W^{1,p}_{\sigma}`_ follows by mollification. For a bump function $`\rho`, the field
+$`\rho \star u` is close to $`u` in $`W^{1,p}`. For fixed $`\rho`, the map $`f \mapsto \rho \star f`
+is bounded from $`L^p` to $`W^{1,p}` and preserves $`\mathcal{D}_{\sigma}`, so $`\rho \star \psi` is
+close to $`\rho \star u` in $`W^{1,p}` when $`\psi \in \mathcal{D}_{\sigma}` is close to $`u` in
+$`L^p`.
 
 ## Main declarations
 
-* `TauCeti.topologicalClosure_map_solenoidalSubmodule`: the closure of `𝓓_σ` in `Lᵖ` is `Lᵖ_σ`.
-* `TauCeti.exists_mem_solenoidalSubmodule_eLpNorm_sub_le`: approximation in `Lᵖ` by solenoidal
-  test fields.
-* `TauCeti.HasWeakFDerivOn.exists_mem_solenoidalSubmodule_eLpNorm_sub_le`: simultaneous
-  approximation in `Lᵖ` of a solenoidal field and its weak derivative.
-* `TauCeti.SolenoidalW1p.IsTestField`: an element of `W^{1,p}_σ(E)` given by a test field.
-* `TauCeti.SolenoidalW1p.dense_setOf_exists_mem_solenoidalSubmodule`: the same density in the
-  space `W^{1,p}_σ(E)` itself. So a continuous linear functional on `H¹_σ(E)` is determined by its
-  values on solenoidal test fields.
+* {forward}`TauCeti.topologicalClosure_map_solenoidalSubmodule`: the closure of
+  $`\mathcal{D}_{\sigma}` in $`L^p` is $`L^p_{\sigma}`.
+* {forward}`TauCeti.exists_mem_solenoidalSubmodule_eLpNorm_sub_le`: approximation in $`L^p` by
+  solenoidal test fields.
+* {forward}`TauCeti.HasWeakFDerivOn.exists_mem_solenoidalSubmodule_eLpNorm_sub_le`: simultaneous
+  approximation in $`L^p` of a solenoidal field and its weak derivative.
+* {forward}`TauCeti.SolenoidalW1p.IsTestField`: an element of $`W^{1,p}_{\sigma}(E)` given by a test
+  field.
+* {forward}`TauCeti.SolenoidalW1p.dense_setOf_exists_mem_solenoidalSubmodule`: the same density in
+  the space $`W^{1,p}_{\sigma}(E)` itself. So a continuous linear functional on $`H^1_{\sigma}(E)`
+  is determined by its values on solenoidal test fields.
 
 ## References
 
-* G. P. Galdi, *An Introduction to the Mathematical Theory of the Navier–Stokes Equations*,
+* G. P. Galdi, _An Introduction to the Mathematical Theory of the Navier–Stokes Equations_,
   2nd ed., Springer, 2011, Sections III.2 and III.4.
 -/
 
@@ -74,8 +82,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **Solenoidal test fields are dense in `Lᵖ_σ`.** For `1 < p < ∞`, the closure in `Lᵖ(μ; E)` of
-the smooth compactly supported solenoidal fields is the space of all solenoidal fields. -/
+/-- *Solenoidal test fields are dense in $`L^p_{\sigma}`.* For $`1 < p < \infty`, the closure in
+$`L^p(\mu; E)` of the smooth compactly supported solenoidal fields is the space of all solenoidal
+fields. -/
 theorem topologicalClosure_map_solenoidalSubmodule (hp1 : 1 < p) (hp : p ≠ ∞) :
     ((TestFunction.solenoidalSubmodule (⊤ : Opens E)).map
       (TestFunction.ambientToLp ℝ p μ).toLinearMap).topologicalClosure =
@@ -106,8 +115,8 @@ theorem topologicalClosure_map_solenoidalSubmodule (hp1 : 1 < p) (hp : p ≠ ∞
   exact integral_inner_eq_zero_of_mem_solenoidalLp_of_mem_curlFreeLp hp
     ((ENNReal.HolderConjugate.lt_top_iff_one_lt _ p).2 hp1).ne hu hw
 
-/-- **Approximation in `Lᵖ` by solenoidal test fields.** For `1 < p < ∞`, a solenoidal field in
-`Lᵖ` is approximated in `Lᵖ` by smooth compactly supported solenoidal fields. -/
+/-- *Approximation in $`L^p` by solenoidal test fields.* For $`1 < p < \infty`, a solenoidal field
+in $`L^p` is approximated in $`L^p` by smooth compactly supported solenoidal fields. -/
 theorem exists_mem_solenoidalSubmodule_eLpNorm_sub_le (hp1 : 1 < p) (hp : p ≠ ∞) {u : E → E}
     (hu : IsSolenoidalOn μ ⊤ u) (hup : MemLp u p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ φ ∈ TestFunction.solenoidalSubmodule (⊤ : Opens E), eLpNorm (⇑φ - u) p μ ≤ ε := by
@@ -119,10 +128,10 @@ theorem exists_mem_solenoidalSubmodule_eLpNorm_sub_le (hp1 : 1 < p) (hp : p ≠ 
   rw [coe_coe, TestFunction.ambientToLp_apply, edist_comm, Lp.edist_toLp_toLp] at h
   exact h.le
 
-/-- **Solenoidal test fields are dense in `W^{1,p}_σ`.** Let `1 < p < ∞`. A solenoidal field
-`u ∈ Lᵖ` with weak derivative `U ∈ Lᵖ` is approximated by smooth compactly supported solenoidal
-fields `φ`, with `φ` close to `u` and `Dφ` close to `U` in `Lᵖ`. For `p = 2` this is density in
-`H¹_σ`. -/
+/-- *Solenoidal test fields are dense in $`W^{1,p}_{\sigma}`.* Let $`1 < p < \infty`. A solenoidal
+field $`u \in L^p` with weak derivative $`U \in L^p` is approximated by smooth compactly supported
+solenoidal fields $`\varphi`, with $`\varphi` close to {lean}`u` and $`D\varphi` close to {lean}`U`
+in $`L^p`. For $`p = 2` this is density in $`H^1_{\sigma}`. -/
 theorem HasWeakFDerivOn.exists_mem_solenoidalSubmodule_eLpNorm_sub_le (hp1 : 1 < p) (hp : p ≠ ∞)
     {u : E → E} {U : E → E →L[ℝ] E} (hU : HasWeakFDerivOn μ ⊤ u U) (hu : IsSolenoidalOn μ ⊤ u)
     (hup : MemLp u p μ) (hUp : MemLp U p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -168,19 +177,21 @@ theorem HasWeakFDerivOn.exists_mem_solenoidalSubmodule_eLpNorm_sub_le (hp1 : 1 <
     exact (eLpNorm_add_le Fact.out).trans <| add_le_add hn' <| (hK _ hfp).trans <|
       (mul_le_mul_right (hψu.trans (min_le_right _ _)) _).trans ENNReal.mul_div_le
 
-/-- An element `v` of `W^{1,p}_σ(E)` *is given by the test field* `φ` when its field and its weak
-derivative are the classes in `Lᵖ` of `φ` and of the derivative of `φ`. -/
+/-- An element {lean}`v` of $`W^{1,p}_{\sigma}(E)` _is given by the test field_ {lean}`φ` when its
+field and its weak derivative are the classes in $`L^p` of {lean}`φ` and of the derivative of
+{lean}`φ`. -/
 structure SolenoidalW1p.IsTestField (v : SolenoidalW1p E p μ) (φ : 𝓓((⊤ : Opens E), E)) :
     Prop where
-  /-- The field of `v` is the class of `φ`. -/
+  /-- The field of {lean}`v` is the class of {lean}`φ`. -/
   toLpL_eq : (SolenoidalW1p.toLpL E p μ v : Lp E p μ) = TestFunction.ambientToLp ℝ p μ φ
-  /-- The weak derivative of `v` is the class of the derivative of `φ`. -/
+  /-- The weak derivative of {lean}`v` is the class of the derivative of {lean}`φ`. -/
   weakFDerivL_eq : SolenoidalW1p.weakFDerivL E p μ v =
     TestFunction.ambientToLp ℝ p μ (TestFunction.fderivCLM ℝ ⊤ ⊤ φ)
 
-/-- **Solenoidal test fields are dense in `W^{1,p}_σ(E)`.** For `1 < p < ∞`, the elements of
-`W^{1,p}_σ(E)` given by a solenoidal test field (`TauCeti.SolenoidalW1p.IsTestField`) are dense.
-For `p = 2` this is density in `H¹_σ(E)`. -/
+/-- *Solenoidal test fields are dense in $`W^{1,p}_{\sigma}(E)`.* For $`1 < p < \infty`, the
+elements of $`W^{1,p}_{\sigma}(E)` given by a solenoidal test field
+({name}`TauCeti.SolenoidalW1p.IsTestField`) are dense. For $`p = 2` this is density in
+$`H^1_{\sigma}(E)`. -/
 theorem SolenoidalW1p.dense_setOf_exists_mem_solenoidalSubmodule (hp1 : 1 < p) (hp : p ≠ ∞) :
     Dense {v : SolenoidalW1p E p μ |
       ∃ φ ∈ TestFunction.solenoidalSubmodule (⊤ : Opens E), v.IsTestField φ} := by

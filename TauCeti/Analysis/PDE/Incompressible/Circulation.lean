@@ -15,25 +15,30 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.FDeriv.AlongCurve
 import TauCeti.Analysis.Calculus.ParametricIntegral.Segment
 import TauCeti.MeasureTheory.Integral.CurveIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weber's formula and Kelvin's circulation theorem
 
-Let `u` be a velocity field and `p` a pressure on a time interval `[a, b]` which satisfy the
-momentum equation of the Euler equations, `∂ₜu + (u·∇)u + ∇p = 0`. Let `X` be the flow of `u`,
-with `X a = id`, so that `X t x` is the position at time `t` of the fluid particle which is at `x`
-at time `a`. The momentum equation says that the acceleration of each particle is `-∇p`.
+Let $`u` be a velocity field and $`p` a pressure on a time interval $`[a, b]` which satisfy the
+momentum equation of the Euler equations, $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0`. Let
+$`X` be the flow of $`u`, with $`X(a) = \operatorname{id}`, so that $`X(t, x)` is the position at
+time $`t` of the fluid particle which is at $`x` at time $`a`. The momentum equation says that the
+acceleration of each particle is $`-\nabla p`.
 
-The velocity at time `t` pulls back under `X t` to the one-form `h ↦ ⟪u t (X t x), DX_t(x) h⟫` of
-the initial position. **Weber's formula** states that this form differs from the initial velocity,
-regarded as the one-form `h ↦ ⟪u a x, h⟫`, by an exact form:
+The velocity at time $`t` pulls back under $`X(t)` to the one-form
+$`h \mapsto \langle u(t, X(t, x)), DX_t(x) h \rangle` of the initial position. *Weber's formula*
+states that this form differs from the initial velocity, regarded as the one-form
+$`h \mapsto \langle u(a, x), h \rangle`, by an exact form:
 
-`⟪u t (X t x), DX_t(x) h⟫ = ⟪u a x, h⟫ + DQ(x) h`,
+$`\langle u(t, X(t, x)), DX_t(x) h \rangle = \langle u(a, x), h \rangle + DQ(x) h`,
 
-where `Q` is the time integral of `‖u‖² / 2 - p` along the trajectories, normalized by subtracting
-at each time the value on a fixed trajectory. The integral of an exact form around a loop vanishes,
-which gives **Kelvin's circulation theorem**: the circulation of `u` around a loop moving with the
-fluid is constant in time.
+where $`Q` is the time integral of $`\|u\|^2 / 2 - p` along the trajectories, normalized by
+subtracting at each time the value on a fixed trajectory. The integral of an exact form around a
+loop vanishes, which gives *Kelvin's circulation theorem*: the circulation of $`u` around a loop
+moving with the fluid is constant in time.
 
 The velocity needs one continuous derivative in space and a time derivative at each point, and
 it is Lipschitz in space uniformly in time. The pressure is differentiable in space, with a
@@ -42,15 +47,16 @@ assumed about the dependence of this constant on time. Incompressibility is not 
 
 ## Main results
 
-* `TauCeti.IsFlowOn.hasDerivWithinAt_velocity`: the acceleration of a particle is `-∇p`.
-* `TauCeti.IsFlowOn.exists_hasFDerivAt_innerSL_comp_fderiv_sub_innerSL`: Weber's formula.
-* `TauCeti.IsFlowOn.curveIntegral_map_innerSL_eq`: Kelvin's circulation theorem.
+* {forward}`TauCeti.IsFlowOn.hasDerivWithinAt_velocity`: the acceleration of a particle is
+  $`-\nabla p`.
+* {forward}`TauCeti.IsFlowOn.exists_hasFDerivAt_innerSL_comp_fderiv_sub_innerSL`: Weber's formula.
+* {forward}`TauCeti.IsFlowOn.curveIntegral_map_innerSL_eq`: Kelvin's circulation theorem.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Section 1.6 (Kelvin's circulation theorem).
-* H. Weber, *Ueber eine Transformation der hydrodynamischen Gleichungen*, J. Reine Angew. Math. 68
+* H. Weber, _Ueber eine Transformation der hydrodynamischen Gleichungen_, J. Reine Angew. Math. 68
   (1868), 286–292.
 -/
 
@@ -72,9 +78,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
     (-(fderiv ℝ (u s) x (u s x) + ∇ (p s) x)) (Icc a b) s)
 
 include hX hu hu' heq in
-/-- **The acceleration of a fluid particle is `-∇p`.** For a velocity `u` and a pressure `p` with
-`∂ₜu + (u·∇)u + ∇p = 0` on `[a, b]`, and the flow `X` of `u`, the velocity `u t (X t x)` of the
-particle starting at `x` has time derivative `-∇p t (X t x)`. -/
+/-- *The acceleration of a fluid particle is $`-\nabla p`.* For a velocity {lean}`u` and a pressure
+{lean}`p` with $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` on $`[a, b]`, and the flow
+{lean}`X` of {lean}`u`, the velocity {lean}`u t (X t x)` of the particle starting at {lean}`x` has
+time derivative {lean}`-∇ (p t) (X t x)`. -/
 theorem hasDerivWithinAt_velocity (ht : t ∈ Icc a b) (x : E) :
     HasDerivWithinAt (fun s ↦ u s (X s x)) (-∇ (p t) (X t x)) (Icc a b) t := by
   refine (hasDerivWithinAt_comp_curve_of_continuousWithinAt (hX.isIntegralCurveOn x t ht)
@@ -83,8 +90,9 @@ theorem hasDerivWithinAt_velocity (ht : t ∈ Icc a b) (x : E) :
   filter_upwards [Filter.prod_mem_prod self_mem_nhdsWithin Filter.univ_mem] with q hq
   exact (hu q.1 hq.1 q.2).hasFDerivAt
 
-/-- The time derivative of the one-form `h ↦ ⟪u s (X s x), DX_s(x) h⟫` in Weber's formula. It is
-also the derivative in `x` of `‖u‖² / 2 - p` at the position `X s x`. -/
+/-- The time derivative of the one-form $`h \mapsto \langle u(s, X(s, x)), DX_s(x) h \rangle` in
+Weber's formula. It is also the derivative in {lean}`x` of $`\|u\|^2 / 2 - p` at the position
+{lean}`X s x`. -/
 private noncomputable def weberForm (u X : ℝ → E → E) (p : ℝ → E → ℝ) (s : ℝ) (x : E) :
     E →L[ℝ] ℝ :=
   innerSL ℝ (-∇ (p s) (X s x)) ∘L fderiv ℝ (X s) x +
@@ -108,10 +116,12 @@ private theorem continuousOn_weberForm :
       ((hu'.comp hΦ hΦm).clm_comp hXc'))
 
 include hX hLip hu hu' hp hp' heq in
-/-- **Weber's formula.** Let the velocity `u` and the pressure `p` satisfy
-`∂ₜu + (u·∇)u + ∇p = 0` on `[a, b]`, and let `X` be the flow of `u`. At every time `t`, the pullback
-`h ↦ ⟪u t (X t x), DX_t(x) h⟫` of the velocity to the initial positions differs from the initial
-velocity `h ↦ ⟪u a x, h⟫` by the derivative of a function `Q` of the initial position. -/
+/-- *Weber's formula.* Let the velocity {lean}`u` and the pressure {lean}`p` satisfy
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` on $`[a, b]`, and let {lean}`X` be the flow of
+{lean}`u`. At every time {lean}`t`, the pullback
+$`h \mapsto \langle u(t, X(t, x)), DX_t(x) h \rangle` of the velocity to the initial positions
+differs from the initial velocity $`h \mapsto \langle u(a, x), h \rangle` by the derivative of a
+function $`Q` of the initial position. -/
 theorem exists_hasFDerivAt_innerSL_comp_fderiv_sub_innerSL (ht : t ∈ Icc a b) :
     ∃ Q : E → ℝ, ∀ x, HasFDerivAt Q
       (innerSL ℝ (u t (X t x)) ∘L fderiv ℝ (X t) x - innerSL ℝ (u a x)) x := by
@@ -147,10 +157,10 @@ theorem exists_hasFDerivAt_innerSL_comp_fderiv_sub_innerSL (ht : t ∈ Icc a b) 
       hsub).intervalIntegrable_of_Icc ht.1
 
 include hu hu' hp hp' heq in
-/-- **Kelvin's circulation theorem.** Let the velocity `u` and the pressure `p` satisfy
-`∂ₜu + (u·∇)u + ∇p = 0` on `[a, b]`, and let `X` be the flow of `u`. For a `C¹` loop `γ`, the
-circulation of `u t` around the loop `X t ∘ γ` carried by the flow is the circulation of `u a`
-around `γ`. -/
+/-- *Kelvin's circulation theorem.* Let the velocity {lean}`u` and the pressure {lean}`p` satisfy
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` on $`[a, b]`, and let {lean}`X` be the flow of
+{lean}`u`. For a $`C^1` loop {lean}`γ`, the circulation of {lean}`u t` around the loop
+{lean}`X t ∘ γ` carried by the flow is the circulation of {lean}`u a` around {lean}`γ`. -/
 theorem curveIntegral_map_innerSL_eq (ht : t ∈ Icc a b) {x : E} (γ : Path x x)
     (hγ : ContDiffOn ℝ 1 γ.extend unitInterval) :
     ∫ᶜ y in γ.map (hX.lipschitzWith hLip ht).continuous, innerSL ℝ (u t y) =

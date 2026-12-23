@@ -14,63 +14,73 @@ import TauCeti.Analysis.Calculus.Morse.Linearization
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Trace
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vorticity and the classical vorticity equation
 
-The *vorticity* of a velocity field `u : E → E` on a real inner product space is the
-antisymmetric part of its gradient, the skew-adjoint operator `Ω = ∇u − (∇u)†`, where
-`∇u = fderiv ℝ u x` and `†` is the adjoint. In an orthonormal basis its entries are
-`Ωⱼₖ = ∂ₖuⱼ − ∂ⱼuₖ`. It is twice Mathlib's `skewAdjointPart` of the gradient, which carries the
-factor `1/2`.
+The _vorticity_ of a velocity field $`u : E \to E` on a real inner product space is the
+antisymmetric part of its gradient, the skew-adjoint operator
+$`\Omega = \nabla u - (\nabla u)^\dagger`, where
+$`\nabla u = \operatorname{fderiv}(\mathbb{R}, u, x)` and $`\dagger` is the adjoint. In an
+orthonormal basis its entries are $`\Omega_{jk} = \partial_k u_j - \partial_j u_k`. It is twice
+Mathlib's {name}`skewAdjointPart` of the gradient, which carries the factor $`1/2`.
 
-For a velocity `u` and pressure `p` satisfying the momentum equation of the incompressible Euler
-equations, `∂ₜu + (u·∇)u + ∇p = 0`, pointwise near `x` at time `t`, with `u` jointly `C²` in
-`(t, x)` and `p t` spatially `C²`, the vorticity satisfies the **vorticity equation**
+For a velocity $`u` and pressure $`p` satisfying the momentum equation of the incompressible Euler
+equations, $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0`, pointwise near $`x` at time $`t`,
+with $`u` jointly $`C^2` in $`(t, x)` and $`p(t)` spatially $`C^2`, the vorticity satisfies the
+*vorticity equation*
 
-`∂ₜΩ + (u·∇)Ω + Ω ∇u + (∇u)† Ω = 0`
+$`\partial_t \Omega + (u \cdot \nabla) \Omega + \Omega \nabla u + (\nabla u)^\dagger \Omega = 0`
 
-at `(t, x)`. Here the convective term is the spatial derivative of `Ω` in the direction `u`. The
-pressure drops out because its Hessian is self-adjoint. The equation needs no incompressibility.
+at $`(t, x)`. Here the convective term is the spatial derivative of $`\Omega` in the direction $`u`.
+The pressure drops out because its Hessian is self-adjoint. The equation needs no incompressibility.
 Taking the trace of the differentiated momentum equation instead gives, for a velocity that is
-divergence-free near `(t, x)`, the Poisson equation `−Δp = trace ((∇u)²)` for the pressure.
+divergence-free near $`(t, x)`, the Poisson equation
+$`-\Delta p = \operatorname{trace}((\nabla u)^2)` for the pressure.
 
-On an oriented two-dimensional space with rotation `J` by `π/2`, the vorticity is a multiple of
-`J`: `Ω = ω J`, where the *scalar vorticity* `ω = −trace (J ∇u)` is `∂₁u₂ − ∂₂u₁` in every
+On an oriented two-dimensional space with rotation $`J` by $`\pi/2`, the vorticity is a multiple of
+$`J`: $`\Omega = \omega J`, where the _scalar vorticity_
+$`\omega = -\operatorname{trace}(J \nabla u)` is $`\partial_1 u_2 - \partial_2 u_1` in every
 positively oriented orthonormal frame. The vorticity equation then becomes the scalar equation
-`∂ₜω + u·∇ω + ω div u = 0`, which for divergence-free `u` is the transport equation
-`∂ₜω + u·∇ω = 0`. The rigid rotation `u x = J x` has scalar vorticity `2`.
+$`\partial_t \omega + u \cdot \nabla \omega + \omega \operatorname{div} u = 0`, which for
+divergence-free $`u` is the transport equation $`\partial_t \omega + u \cdot \nabla \omega = 0`. The
+rigid rotation $`u(x) = J(x)` has scalar vorticity $`2`.
 
 ## Main definitions
 
-* `TauCeti.vorticity`: the vorticity tensor `∇u − (∇u)†`.
-* `Orientation.scalarVorticity`: the scalar vorticity `ω` of a planar velocity field.
-* `Orientation.weakScalarVorticity`: the scalar vorticity `−trace (J U)` of a planar velocity
-  field with weak derivative `U`, which is `∂₁u₂ − ∂₂u₁` in every positively oriented orthonormal
-  frame (`Orientation.weakScalarVorticity_eq_inner_sub_inner`).
+* {forward}`TauCeti.vorticity`: the vorticity tensor $`\nabla u - (\nabla u)^\dagger`.
+* {forward}`Orientation.scalarVorticity`: the scalar vorticity $`\omega` of a planar velocity field.
+* {forward}`Orientation.weakScalarVorticity`: the scalar vorticity $`-\operatorname{trace}(J(U))` of
+  a planar velocity field with weak derivative $`U`, which is $`\partial_1 u_2 - \partial_2 u_1` in
+  every positively oriented orthonormal frame
+  ({forward}`Orientation.weakScalarVorticity_eq_inner_sub_inner`).
 
 ## Main results
 
-* `TauCeti.vorticity_gradient`: a gradient has no vorticity.
-* `TauCeti.deriv_vorticity_add_fderiv_vorticity_add_comp_fderiv_add_adjoint_comp_eq_zero`: the
-  vorticity equation in every dimension.
-* `TauCeti.neg_laplacian_eq_trace_fderiv_mul_fderiv`: the pressure Poisson equation
-  `−Δp = trace ((∇u)²)` for divergence-free velocities.
-* `Orientation.vorticity_eq_scalarVorticity_smul`: `Ω = ω J` in the plane.
-* `Orientation.scalarVorticity_eq_inner_sub_inner`: `ω = ∂₁u₂ − ∂₂u₁` in an oriented frame.
-* `Orientation.deriv_scalarVorticity_add_fderiv_scalarVorticity_add_mul_trace_eq_zero`:
-  `∂ₜω + u·∇ω + ω div u = 0` in the plane.
-* `Orientation.deriv_scalarVorticity_add_fderiv_scalarVorticity_eq_zero`: `∂ₜω + u·∇ω = 0` for
-  divergence-free planar velocities.
-* `Orientation.scalarVorticity_rightAngleRotation_gradient`: the stream-function field `J ∇ψ`
-  has scalar vorticity `Δψ`.
+* {forward}`TauCeti.vorticity_gradient`: a gradient has no vorticity.
+* {forward}`TauCeti.deriv_vorticity_add_fderiv_vorticity_add_comp_fderiv_add_adjoint_comp_eq_zero`:
+  the vorticity equation in every dimension.
+* {forward}`TauCeti.neg_laplacian_eq_trace_fderiv_mul_fderiv`: the pressure Poisson equation
+  $`-\Delta p = \operatorname{trace}((\nabla u)^2)` for divergence-free velocities.
+* {forward}`Orientation.vorticity_eq_scalarVorticity_smul`: $`\Omega = \omega J` in the plane.
+* {forward}`Orientation.scalarVorticity_eq_inner_sub_inner`:
+  $`\omega = \partial_1 u_2 - \partial_2 u_1` in an oriented frame.
+* {forward}`Orientation.deriv_scalarVorticity_add_fderiv_scalarVorticity_add_mul_trace_eq_zero`:
+  $`\partial_t \omega + u \cdot \nabla \omega + \omega \operatorname{div} u = 0` in the plane.
+* {forward}`Orientation.deriv_scalarVorticity_add_fderiv_scalarVorticity_eq_zero`:
+  $`\partial_t \omega + u \cdot \nabla \omega = 0` for divergence-free planar velocities.
+* {forward}`Orientation.scalarVorticity_rightAngleRotation_gradient`: the stream-function field
+  $`J \nabla\psi` has scalar vorticity $`\Delta \psi`.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 1 (the vorticity equation, its two-dimensional form and the pressure Poisson
   equation).
-* T. Tao, *254A: Incompressible fluid equations*, Notes 3, 2018 (the vorticity tensor as the
+* T. Tao, _254A: Incompressible fluid equations_, Notes 3, 2018 (the vorticity tensor as the
   antisymmetric part of the gradient in every dimension).
 -/
 
@@ -87,10 +97,12 @@ section CompleteSpace
 
 variable [CompleteSpace E]
 
-/-- The **vorticity** of a velocity field `u` at `x`: the antisymmetric part `∇u − (∇u)†` of its
-gradient, a skew-adjoint operator (`TauCeti.vorticity_eq_fderiv_sub_adjoint`). It is twice
-`skewAdjointPart ℝ (∇u)`, which is normalized as `(∇u − (∇u)†) / 2`. In an orthonormal basis its
-entries are `∂ₖuⱼ − ∂ⱼuₖ`. -/
+/-- The *vorticity* of a velocity field {lean}`u` at {lean}`x`: the antisymmetric part
+$`\nabla u - (\nabla u)^\dagger` of its gradient, a skew-adjoint operator
+({forward}`TauCeti.vorticity_eq_fderiv_sub_adjoint`). It is twice
+$`\operatorname{skewAdjointPart}(\mathbb{R}, \nabla u)`, which is normalized as
+$`(\nabla u - (\nabla u)^\dagger) / 2`. In an orthonormal basis its entries are
+$`\partial_k u_j - \partial_j u_k`. -/
 noncomputable def vorticity (u : E → E) (x : E) : E →L[ℝ] E :=
   (2 : ℝ) • (skewAdjointPart ℝ (fderiv ℝ u x) : E →L[ℝ] E)
 
@@ -98,12 +110,14 @@ theorem vorticity_def (u : E → E) (x : E) :
     vorticity u x = (2 : ℝ) • (skewAdjointPart ℝ (fderiv ℝ u x) : E →L[ℝ] E) :=
   (rfl)
 
-/-- The vorticity is the gradient minus its adjoint: `Ω = ∇u − (∇u)†`. -/
+/-- The vorticity is the gradient minus its adjoint: $`\Omega = \nabla u - (\nabla u)^\dagger`. -/
 theorem vorticity_eq_fderiv_sub_adjoint (u : E → E) (x : E) :
     vorticity u x = fderiv ℝ u x - adjoint (fderiv ℝ u x) := by
   rw [vorticity_def, skewAdjointPart_apply_coe, smul_invOf_smul, star_eq_adjoint]
 
-/-- The vorticity paired with two vectors: `⟪Ω v, w⟫ = ⟪∇u v, w⟫ − ⟪v, ∇u w⟫`. -/
+/-- The vorticity paired with two vectors:
+$`\langle \Omega(v), w \rangle = \langle \nabla u(v), w \rangle - \langle v, \nabla u(w) \rangle`.
+-/
 theorem inner_vorticity_apply (u : E → E) (x v w : E) :
     ⟪vorticity u x v, w⟫_ℝ = ⟪fderiv ℝ u x v, w⟫_ℝ - ⟪v, fderiv ℝ u x w⟫_ℝ := by
   rw [vorticity_eq_fderiv_sub_adjoint, sub_apply, inner_sub_left, adjoint_inner_left]
@@ -124,8 +138,8 @@ theorem vorticity_eq_zero_iff (u : E → E) (x : E) :
 theorem vorticity_const (c : E) (x : E) : vorticity (fun _ : E ↦ c) x = 0 := by
   simp [vorticity_eq_fderiv_sub_adjoint]
 
-/-- **A gradient has no vorticity.** The gradient of a function that is `C²` at `x` has
-vorticity zero at `x`, since its derivative, the Hessian, is self-adjoint. -/
+/-- *A gradient has no vorticity.* The gradient of a function that is $`C^2` at {lean}`x` has
+vorticity zero at {lean}`x`, since its derivative, the Hessian, is self-adjoint. -/
 theorem vorticity_gradient {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x) :
     vorticity (∇ f) x = 0 := by
   rw [vorticity_eq_zero_iff, fderiv_gradient]
@@ -147,10 +161,11 @@ theorem vorticity_const_smul (c : ℝ) (u : E → E) (x : E) :
     rw [vorticity_def, fderiv_const_smul_of_invertible, map_smul, skewAdjoint.val_smul,
       smul_comm, vorticity_def]
 
-/-- **The velocity-gradient equation.** Differentiating the momentum equation
-`∂ₜu + (u·∇)u + ∇p = 0` in space gives `∂ₜ∇u + (u·∇)∇u + (∇u)² + ∇²p = 0`, with a self-adjoint
-Hessian `∇²p`. The time derivative of `∇u` is identified with the spatial derivative of `∂ₜu`
-through the symmetry of mixed partial derivatives. -/
+/-- *The velocity-gradient equation.* Differentiating the momentum equation
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` in space gives
+$`\partial_t \nabla u + (u \cdot \nabla) \nabla u + (\nabla u)^2 + \nabla^2 p = 0`, with a
+self-adjoint Hessian $`\nabla^2 p`. The time derivative of $`\nabla u` is identified with the
+spatial derivative of $`\partial_t u` through the symmetry of mixed partial derivatives. -/
 private theorem exists_hasDerivAt_fderiv {u : ℝ → E → E} {p : ℝ → E → ℝ} {t : ℝ} {x : E}
     (hu : ContDiffAt ℝ 2 (Function.uncurry u) (t, x)) (hp : ContDiffAt ℝ 2 (p t) x)
     (heq : ∀ᶠ y in 𝓝 x, deriv (fun s ↦ u s y) t + fderiv ℝ (u t) y (u t y) + ∇ (p t) y = 0) :
@@ -190,8 +205,8 @@ private theorem exists_hasDerivAt_fderiv {u : ℝ → E → E} {p : ℝ → E �
   rw [← hv]
   abel
 
-/-- The vorticity version of `exists_hasDerivAt_fderiv`: the vorticity is differentiable in time
-and space at `(t, x)`, and its derivatives satisfy the vorticity equation. -/
+/-- The vorticity version of {name}`exists_hasDerivAt_fderiv`: the vorticity is differentiable in
+time and space at $`(t, x)`, and its derivatives satisfy the vorticity equation. -/
 private theorem exists_hasDerivAt_vorticity {u : ℝ → E → E} {p : ℝ → E → ℝ} {t : ℝ} {x : E}
     (hu : ContDiffAt ℝ 2 (Function.uncurry u) (t, x)) (hp : ContDiffAt ℝ 2 (p t) x)
     (heq : ∀ᶠ y in 𝓝 x, deriv (fun s ↦ u s y) t + fderiv ℝ (u t) y (u t y) + ∇ (p t) y = 0) :
@@ -227,10 +242,12 @@ private theorem exists_hasDerivAt_vorticity {u : ℝ → E → E} {p : ℝ → E
         star A * (A - star A) := by abel
     _ = 0 := by rw [hkey, hstar]; noncomm_ring
 
-/-- **The vorticity equation.** Let `u` be jointly `C²` in `(t, x)` and `p t` be `C²` at `x`,
-and suppose that the momentum equation of the Euler equations,
-`∂ₜu + (u·∇)u + ∇p = 0`, holds at time `t` near `x`. Then the vorticity `Ω = ∇u − (∇u)†`
-satisfies `∂ₜΩ + (u·∇)Ω + Ω ∇u + (∇u)† Ω = 0` at `(t, x)`. No incompressibility is needed. -/
+/-- *The vorticity equation.* Let {lean}`u` be jointly $`C^2` in $`(t, x)` and {lean}`p t` be $`C^2`
+at {lean}`x`, and suppose that the momentum equation of the Euler equations,
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = 0`, holds at time {lean}`t` near {lean}`x`. Then
+the vorticity $`\Omega = \nabla u - (\nabla u)^\dagger` satisfies
+$`\partial_t \Omega + (u \cdot \nabla) \Omega + \Omega \nabla u + (\nabla u)^\dagger \Omega = 0` at
+$`(t, x)`. No incompressibility is needed. -/
 theorem deriv_vorticity_add_fderiv_vorticity_add_comp_fderiv_add_adjoint_comp_eq_zero
     {u : ℝ → E → E} {p : ℝ → E → ℝ} {t : ℝ} {x : E}
     (hu : ContDiffAt ℝ 2 (Function.uncurry u) (t, x)) (hp : ContDiffAt ℝ 2 (p t) x)
@@ -243,9 +260,10 @@ theorem deriv_vorticity_add_fderiv_vorticity_add_comp_fderiv_add_adjoint_comp_eq
 
 end CompleteSpace
 
-/-- **The pressure Poisson equation.** Let `u` be jointly `C²` in `(t, x)`, divergence-free near
-`(t, x)`, and `p t` be `C²` at `x`, and suppose that `∂ₜu + (u·∇)u + ∇p = 0` holds at time `t`
-near `x`. Then `−Δp = trace ((∇u)²)` at `(t, x)`. -/
+/-- *The pressure Poisson equation.* Let {lean}`u` be jointly $`C^2` in $`(t, x)`, divergence-free
+near $`(t, x)`, and {lean}`p t` be $`C^2` at {lean}`x`, and suppose that
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` holds at time {lean}`t` near {lean}`x`. Then
+$`-\Delta p = \operatorname{trace}((\nabla u)^2)` at $`(t, x)`. -/
 theorem neg_laplacian_eq_trace_fderiv_mul_fderiv [FiniteDimensional ℝ E] {u : ℝ → E → E}
     {p : ℝ → E → ℝ} {t : ℝ} {x : E}
     (hu : ContDiffAt ℝ 2 (Function.uncurry u) (t, x)) (hp : ContDiffAt ℝ 2 (p t) x)
@@ -289,10 +307,10 @@ local notation "J" => o.rightAngleRotation
 
 attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
-/-- The **scalar vorticity** of a planar velocity field: `ω = −trace (J ∇u)`, which is
-`∂₁u₂ − ∂₂u₁` in every positively oriented orthonormal frame
-(`Orientation.scalarVorticity_eq_inner_sub_inner`) and satisfies `Ω = ω J`
-(`Orientation.vorticity_eq_scalarVorticity_smul`). -/
+/-- The *scalar vorticity* of a planar velocity field:
+$`\omega = -\operatorname{trace}(J \nabla u)`, which is $`\partial_1 u_2 - \partial_2 u_1` in every
+positively oriented orthonormal frame ({forward}`Orientation.scalarVorticity_eq_inner_sub_inner`)
+and satisfies $`\Omega = \omega J` ({forward}`Orientation.vorticity_eq_scalarVorticity_smul`). -/
 noncomputable def scalarVorticity (u : E → E) (x : E) : ℝ :=
   -LinearMap.trace ℝ E ((J : E →L[ℝ] E) ∘L fderiv ℝ u x : E →L[ℝ] E)
 
@@ -300,10 +318,11 @@ theorem scalarVorticity_def (u : E → E) (x : E) :
     o.scalarVorticity u x = -LinearMap.trace ℝ E ((J : E →L[ℝ] E) ∘L fderiv ℝ u x : E →L[ℝ] E) :=
   (rfl)
 
-/-- The **weak scalar vorticity** `ω = −trace (J U)` of a planar velocity field with weak
-derivative `U`: the scalar vorticity with the classical derivative replaced by `U`
-(`Orientation.scalarVorticity_eq_weakScalarVorticity`). It is `∂₁u₂ − ∂₂u₁` in every positively
-oriented orthonormal frame (`Orientation.weakScalarVorticity_eq_inner_sub_inner`). -/
+/-- The *weak scalar vorticity* $`\omega = -\operatorname{trace}(J(U))` of a planar velocity field
+with weak derivative {lean}`U`: the scalar vorticity with the classical derivative replaced by
+{lean}`U` ({forward}`Orientation.scalarVorticity_eq_weakScalarVorticity`). It is
+$`\partial_1 u_2 - \partial_2 u_1` in every positively oriented orthonormal frame
+({forward}`Orientation.weakScalarVorticity_eq_inner_sub_inner`). -/
 noncomputable def weakScalarVorticity (U : E → E →L[ℝ] E) (x : E) : ℝ :=
   -LinearMap.trace ℝ E ((J : E →L[ℝ] E) ∘L U x : E →L[ℝ] E)
 
@@ -316,8 +335,10 @@ theorem scalarVorticity_eq_weakScalarVorticity (u : E → E) :
     o.scalarVorticity u = o.weakScalarVorticity (fderiv ℝ u) :=
   (rfl)
 
-/-- The weak scalar vorticity in the positively oriented orthonormal frame `(e, J e)`:
-`ω = ⟪J e, U e⟫ − ⟪e, U (J e)⟫`, that is, `∂₁u₂ − ∂₂u₁` for the weak derivative `U` of `u`. -/
+/-- The weak scalar vorticity in the positively oriented orthonormal frame $`(e, J(e))`:
+$`\omega = \langle J(e), U(e) \rangle - \langle e, U(J(e)) \rangle`, that is,
+$`\partial_1 u_2 - \partial_2 u_1` for the weak derivative {lean}`U` of $`u`.
+-/
 theorem weakScalarVorticity_eq_inner_sub_inner (U : E → E →L[ℝ] E) (x : E) {e : E}
     (he : ‖e‖ = 1) : o.weakScalarVorticity U x = ⟪J e, U x e⟫_ℝ - ⟪e, U x (J e)⟫_ℝ := by
   rw [weakScalarVorticity_def, o.trace_eq_inner_add_inner he]
@@ -378,14 +399,15 @@ theorem continuous_scalarVorticity {u : E → E} (hu : Continuous (fderiv ℝ u)
   rw [h]
   fun_prop
 
-/-- The scalar vorticity in the positively oriented orthonormal frame `(e, J e)`:
-`ω = ⟪J e, ∇u e⟫ − ⟪e, ∇u (J e)⟫`, that is, `∂₁u₂ − ∂₂u₁`. -/
+/-- The scalar vorticity in the positively oriented orthonormal frame $`(e, J(e))`:
+$`\omega = \langle J(e), \nabla u(e) \rangle - \langle e, \nabla u(J(e)) \rangle`, that is,
+$`\partial_1 u_2 - \partial_2 u_1`. -/
 theorem scalarVorticity_eq_inner_sub_inner (u : E → E) (x : E) {e : E} (he : ‖e‖ = 1) :
     o.scalarVorticity u x = ⟪J e, fderiv ℝ u x e⟫_ℝ - ⟪e, fderiv ℝ u x (J e)⟫_ℝ := by
   rw [scalarVorticity_eq_weakScalarVorticity, o.weakScalarVorticity_eq_inner_sub_inner _ x he]
 
-/-- **The planar vorticity is a multiple of the rotation.** In an oriented plane, the vorticity
-tensor is `Ω = ω J`, with `ω` the scalar vorticity. -/
+/-- *The planar vorticity is a multiple of the rotation.* In an oriented plane, the vorticity
+tensor is $`\Omega = \omega J`, with $`\omega` the scalar vorticity. -/
 theorem vorticity_eq_scalarVorticity_smul (u : E → E) (x : E) :
     vorticity u x = o.scalarVorticity u x • (J : E →L[ℝ] E) := by
   rw [vorticity_eq_fderiv_sub_adjoint, o.sub_adjoint_eq_neg_trace_smul_rightAngleRotation,
@@ -402,10 +424,12 @@ theorem scalarVorticity_eq_zero_iff (u : E → E) (x : E) :
     simpa [he] using congrArg (fun T : E →L[ℝ] E ↦ ‖T e‖) h
   rw [← vorticity_eq_zero_iff, o.vorticity_eq_scalarVorticity_smul, smul_eq_zero, or_iff_left hJ]
 
-/-- **The scalar vorticity equation.** Let `u` be jointly `C²` in `(t, x)` on an oriented plane
-and `p t` be `C²` at `x`, and suppose that `∂ₜu + (u·∇)u + ∇p = 0` holds at time `t` near `x`.
-Then the scalar vorticity satisfies `∂ₜω + u·∇ω + ω div u = 0` at `(t, x)`, where
-`div u = trace ∇u`. -/
+/-- *The scalar vorticity equation.* Let {lean}`u` be jointly $`C^2` in $`(t, x)` on an oriented
+plane and {lean}`p t` be $`C^2` at {lean}`x`, and suppose that
+$`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` holds at time {lean}`t` near {lean}`x`. Then the
+scalar vorticity satisfies
+$`\partial_t \omega + u \cdot \nabla \omega + \omega \operatorname{div} u = 0` at $`(t, x)`, where
+$`\operatorname{div} u = \operatorname{trace}(\nabla u)`. -/
 theorem deriv_scalarVorticity_add_fderiv_scalarVorticity_add_mul_trace_eq_zero
     {u : ℝ → E → E} {p : ℝ → E → ℝ} {t : ℝ} {x : E}
     (hu : ContDiffAt ℝ 2 (Function.uncurry u) (t, x)) (hp : ContDiffAt ℝ 2 (p t) x)
@@ -431,9 +455,10 @@ theorem deriv_scalarVorticity_add_fderiv_scalarVorticity_add_mul_trace_eq_zero
   -- apply `ℓ` to the vorticity equation, whose last term is now a multiple of `J`
   simpa only [map_add, hℓJ, map_zero] using congrArg ℓ h
 
-/-- **Transport of the scalar vorticity.** For a velocity field that is divergence-free at
-`(t, x)` and satisfies the momentum equation `∂ₜu + (u·∇)u + ∇p = 0` at time `t` near `x`, the
-scalar vorticity is transported by the flow: `∂ₜω + u·∇ω = 0` at `(t, x)`. -/
+/-- *Transport of the scalar vorticity.* For a velocity field that is divergence-free at $`(t, x)`
+and satisfies the momentum equation $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` at time
+{lean}`t` near {lean}`x`, the scalar vorticity is transported by the flow:
+$`\partial_t \omega + u \cdot \nabla \omega = 0` at $`(t, x)`. -/
 theorem deriv_scalarVorticity_add_fderiv_scalarVorticity_eq_zero
     {u : ℝ → E → E} {p : ℝ → E → ℝ} {t : ℝ} {x : E}
     (hu : ContDiffAt ℝ 2 (Function.uncurry u) (t, x)) (hp : ContDiffAt ℝ 2 (p t) x)
@@ -444,7 +469,7 @@ theorem deriv_scalarVorticity_add_fderiv_scalarVorticity_eq_zero
   simpa [hdiv] using
     o.deriv_scalarVorticity_add_fderiv_scalarVorticity_add_mul_trace_eq_zero hu hp heq
 
-/-- **Rigid rotation.** The rotation `u x = J x` by `π/2` has scalar vorticity `2`. -/
+/-- *Rigid rotation.* The rotation $`u(x) = J(x)` by $`\pi/2` has scalar vorticity $`2`. -/
 @[simp]
 theorem scalarVorticity_rightAngleRotation (x : E) : o.scalarVorticity J x = 2 := by
   obtain ⟨e, he⟩ : ∃ e : E, ‖e‖ = 1 :=
@@ -453,9 +478,9 @@ theorem scalarVorticity_rightAngleRotation (x : E) : o.scalarVorticity J x = 2 :
   simp [he]
   norm_num
 
-/-- **The vorticity of a stream-function field is the Laplacian of the stream function.** For a
-function `ψ` on an oriented plane, the scalar vorticity of `J ∇ψ` is `Δψ`. Both sides use Mathlib's
-totalized derivatives, so no regularity of `ψ` is needed. -/
+/-- *The vorticity of a stream-function field is the Laplacian of the stream function.* For a
+function {lean}`ψ` on an oriented plane, the scalar vorticity of $`J \nabla\psi` is $`\Delta \psi`.
+Both sides use Mathlib's totalized derivatives, so no regularity of {lean}`ψ` is needed. -/
 theorem scalarVorticity_rightAngleRotation_gradient {ψ : E → ℝ} (x : E) :
     o.scalarVorticity (fun y ↦ J (∇ ψ y)) x = Δ ψ x := by
   have hderiv : fderiv ℝ (fun y ↦ J (∇ ψ y)) x = (J : E →L[ℝ] E) ∘L fderiv ℝ (∇ ψ) x :=

@@ -9,34 +9,40 @@ public import TauCeti.Analysis.PDE.HeatKernel.WeakFDeriv
 public import TauCeti.Analysis.PDE.Incompressible.LinearStokes
 public import TauCeti.Analysis.PDE.Incompressible.StokesSemigroup
 import TauCeti.Analysis.Semigroups.Orbit.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat flow of weak solutions of the linear Stokes system
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure. The heat semigroup
-`e^{tΔ}` maps `H¹_σ(E)` into itself and commutes with the weak gradient
-(`TauCeti.SolenoidalW1p.heat`, an instance of `TauCeti.SolenoidalW1p.mapL`). It is self-adjoint
-on `L²` and, with the Hilbert–Schmidt pairing, on matrix fields
-(`TauCeti.integral_hilbertSchmidtInner_heatSemigroup`). So it commutes with the functionals
-`TauCeti.SolenoidalW1p.divergenceL` and `TauCeti.SolenoidalW1p.gradientForm` that make up the weak
-form of the linear Stokes system. As a consequence, the heat flow `e^{tΔ} u` of a weak
-solution `u` with data `f` and `F` is a weak solution with data `e^{tΔ} f` and `e^{tΔ} F`
-(`TauCeti.IsLinearStokesSolution.heat`).
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure. The heat semigroup
+$`e^{t\Delta}` maps $`H^1_{\sigma}(E)` into itself and commutes with the weak gradient
+({forward}`TauCeti.SolenoidalW1p.heat`, an instance of {name}`TauCeti.SolenoidalW1p.mapL`). It is
+self-adjoint on $`L^2` and, with the Hilbert–Schmidt pairing, on matrix fields
+({name}`TauCeti.integral_hilbertSchmidtInner_heatSemigroup`). So it commutes with the functionals
+{name}`TauCeti.SolenoidalW1p.divergenceL` and {name}`TauCeti.SolenoidalW1p.gradientForm` that make
+up the weak form of the linear Stokes system. As a consequence, the heat flow $`e^{t\Delta} u` of a
+weak solution $`u` with data $`f` and $`F` is a weak solution with data $`e^{t\Delta} f` and
+$`e^{t\Delta} F` ({forward}`TauCeti.IsLinearStokesSolution.heat`).
 
 The heat flow is a frequency cutoff: on the Fourier side it is the multiplier
-`exp(-4π² t ‖ξ‖²)`. Comparing the energy equality of `u` with that of `e^{tΔ} u` measures how much
-of the energy of `u` sits at frequencies `‖ξ‖ ≳ t^{-1/2}`. This is how
-`TauCeti.Analysis.PDE.Incompressible.LinearStokes.HalfEnergy` derives an energy estimate in the
-homogeneous Sobolev space `\dot H^{1/2}`.
+$`\exp(-4\pi^2 t \|\xi\|^2)`. Comparing the energy equality of $`u` with that of $`e^{t\Delta} u`
+measures how much of the energy of $`u` sits at frequencies $`\|\xi\| \gtrsim t^{-1/2}`. This is how
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.LinearStokes.HalfEnergy` derives an energy
+estimate in the homogeneous Sobolev space $`\dot H^{1/2}`.
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.heat`: the heat semigroup on `H¹_σ(E)`, with
-  `TauCeti.SolenoidalW1p.coe_toLpL_heat` and `TauCeti.SolenoidalW1p.weakFDerivL_heat`.
-* `TauCeti.SolenoidalW1p.heat_add`: the semigroup law.
-* `TauCeti.SolenoidalW1p.divergenceL_heat`, `TauCeti.SolenoidalW1p.gradientForm_heat`: the heat
-  flow can be moved to the other side of both forms.
-* `TauCeti.IsLinearStokesSolution.heat`: the heat flow of a weak solution is a weak solution.
+* {forward}`TauCeti.SolenoidalW1p.heat`: the heat semigroup on $`H^1_{\sigma}(E)`, with
+  {forward}`TauCeti.SolenoidalW1p.coe_toLpL_heat` and
+  {forward}`TauCeti.SolenoidalW1p.weakFDerivL_heat`.
+* {forward}`TauCeti.SolenoidalW1p.heat_add`: the semigroup law.
+* {forward}`TauCeti.SolenoidalW1p.divergenceL_heat`,
+  {forward}`TauCeti.SolenoidalW1p.gradientForm_heat`: the heat flow can be moved to the other side
+  of both forms.
+* {forward}`TauCeti.IsLinearStokesSolution.heat`: the heat flow of a weak solution is a weak
+  solution.
 -/
 
 public section
@@ -54,28 +60,30 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace SolenoidalW1p
 
 variable (E) in
-/-- **The heat semigroup on `H¹_σ(E)`**: `e^{tΔ} u` for `u ∈ H¹_σ(E)`, whose class in `L²` is the
-heat flow of `u` (`TauCeti.SolenoidalW1p.coe_toLpL_heat`) and whose weak gradient is the heat flow
-of the gradient (`TauCeti.SolenoidalW1p.weakFDerivL_heat`). -/
+/-- *The heat semigroup on $`H^1_{\sigma}(E)`*: $`e^{t\Delta} u` for $`u \in H^1_{\sigma}(E)`, whose
+class in $`L^2` is the heat flow of $`u` ({forward}`TauCeti.SolenoidalW1p.coe_toLpL_heat`) and whose
+weak gradient is the heat flow of the gradient ({forward}`TauCeti.SolenoidalW1p.weakFDerivL_heat`).
+-/
 def heat (t : ℝ≥0) :
     SolenoidalW1p E 2 (volume : Measure E) →L[ℝ] SolenoidalW1p E 2 (volume : Measure E) :=
   mapL (heatSemigroup ENNReal.ofNat_ne_top t) (heatSemigroup ENNReal.ofNat_ne_top t)
     (fun _ ↦ heatSemigroup_mem_solenoidalLp ENNReal.ofNat_ne_top t)
     (fun _ _ h ↦ h.heatSemigroup ENNReal.ofNat_ne_top t)
 
-/-- The class in `L²` of the heat flow on `H¹_σ(E)` is the heat flow of the class. -/
+/-- The class in $`L^2` of the heat flow on $`H^1_{\sigma}(E)` is the heat flow of the class. -/
 theorem coe_toLpL_heat (t : ℝ≥0) (u : SolenoidalW1p E 2 (volume : Measure E)) :
     (toLpL E 2 volume (heat E t u) : Lp E 2 (volume : Measure E)) =
       heatSemigroup ENNReal.ofNat_ne_top t (toLpL E 2 volume u : Lp E 2 volume) :=
   coe_toLpL_mapL _ _ u
 
-/-- The weak gradient of the heat flow on `H¹_σ(E)` is the heat flow of the gradient. -/
+/-- The weak gradient of the heat flow on $`H^1_{\sigma}(E)` is the heat flow of the gradient. -/
 theorem weakFDerivL_heat (t : ℝ≥0) (u : SolenoidalW1p E 2 (volume : Measure E)) :
     weakFDerivL E 2 volume (heat E t u) =
       heatSemigroup ENNReal.ofNat_ne_top t (weakFDerivL E 2 volume u) :=
   weakFDerivL_mapL _ _ u
 
-/-- **The semigroup law** on `H¹_σ(E)`: `e^{(s + t)Δ} u = e^{tΔ} e^{sΔ} u`. -/
+/-- *The semigroup law* on $`H^1_{\sigma}(E)`: $`e^{(s + t)\Delta} u = e^{t\Delta} e^{s\Delta} u`.
+-/
 theorem heat_add (s t : ℝ≥0) (u : SolenoidalW1p E 2 (volume : Measure E)) :
     heat E (s + t) u = heat E t (heat E s u) := by
   refine toLpL_injective (Subtype.ext ?_)
@@ -83,13 +91,15 @@ theorem heat_add (s t : ℝ≥0) (u : SolenoidalW1p E 2 (volume : Measure E)) :
   exact (heatSemigroup (E := E) (F := E) (p := 2)
     ENNReal.ofNat_ne_top).toStronglyContinuousSemigroup.map_add_apply t s _
 
-/-- At time `0` the heat flow on `H¹_σ(E)` is the identity. -/
+/-- At time $`0` the heat flow on $`H^1_{\sigma}(E)` is the identity. -/
 @[simp]
 theorem heat_zero (u : SolenoidalW1p E 2 (volume : Measure E)) : heat E 0 u = u :=
   toLpL_injective (Subtype.ext (by
     rw [coe_toLpL_heat, heatSemigroup_zero, ContinuousLinearMap.id_apply]))
 
-/-- The heat flow is self-adjoint on `L²`: `⟪e^{tΔ} u, v⟫ = ⟪u, e^{tΔ} v⟫` for `u, v ∈ H¹_σ(E)`. -/
+/-- The heat flow is self-adjoint on $`L^2`:
+$`\langle e^{t\Delta} u, v\rangle = \langle u, e^{t\Delta} v\rangle` for
+$`u, v \in H^1_{\sigma}(E)`. -/
 theorem inner_heat (t : ℝ≥0) (u v : SolenoidalW1p E 2 (volume : Measure E)) :
     ⟪(toLpL E 2 volume (heat E t u) : Lp E 2 (volume : Measure E)),
         (toLpL E 2 volume v : Lp E 2 volume)⟫_ℝ =
@@ -97,15 +107,17 @@ theorem inner_heat (t : ℝ≥0) (u v : SolenoidalW1p E 2 (volume : Measure E)) 
         (toLpL E 2 volume (heat E t v) : Lp E 2 volume)⟫_ℝ :=
   inner_mapL (isSelfAdjoint_heatSemigroup t).isSymmetric u v
 
-/-- The heat flow moves across `TauCeti.SolenoidalW1p.divergenceL`:
-`-∫ ⟪F, ∇ e^{tΔ} v⟫ = -∫ ⟪e^{tΔ} F, ∇v⟫`. -/
+/-- The heat flow moves across {name}`TauCeti.SolenoidalW1p.divergenceL`:
+$`-\int \langle F, \nabla e^{t\Delta} v\rangle = -\int \langle e^{t\Delta} F, \nabla v\rangle`. -/
 theorem divergenceL_heat (t : ℝ≥0) (F : Lp (E →L[ℝ] E) 2 (volume : Measure E))
     (v : SolenoidalW1p E 2 (volume : Measure E)) :
     divergenceL volume F (heat E t v) =
       divergenceL volume (heatSemigroup ENNReal.ofNat_ne_top t F) v :=
   divergenceL_mapL (integral_hilbertSchmidtInner_heatSemigroup t) F v
 
-/-- The heat flow moves across the gradient form: `∫ ⟪∇ e^{tΔ} u, ∇v⟫ = ∫ ⟪∇u, ∇ e^{tΔ} v⟫`. -/
+/-- The heat flow moves across the gradient form:
+$`\int \langle \nabla e^{t\Delta} u, \nabla v\rangle = \int \langle \nabla u, \nabla e^{t\Delta} v\rangle`.
+-/
 theorem gradientForm_heat (t : ℝ≥0) (u v : SolenoidalW1p E 2 (volume : Measure E)) :
     gradientForm volume (heat E t u) v = gradientForm volume u (heat E t v) :=
   gradientForm_mapL (integral_hilbertSchmidtInner_heatSemigroup t) u v
@@ -117,9 +129,9 @@ open SolenoidalW1p
 variable {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
   {F : ℝ → Lp (E →L[ℝ] E) 2 (volume : Measure E)} {u : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
 
-/-- **The heat flow of a weak solution of the linear Stokes system.** If `u` is a weak solution on
-`(a, b)` with data `f` and `F`, then for every `t ≥ 0` the heat flow `e^{tΔ} u` is a weak solution
-with data `e^{tΔ} f` and `e^{tΔ} F`. -/
+/-- *The heat flow of a weak solution of the linear Stokes system.* If {lean}`u` is a weak solution
+on $`(a, b)` with data {lean}`f` and {lean}`F`, then for every $`t \ge 0` the heat flow
+$`e^{t\Delta} u` is a weak solution with data $`e^{t\Delta} f` and $`e^{t\Delta} F`. -/
 theorem IsLinearStokesSolution.heat (h : IsLinearStokesSolution ν f F a b u) (t : ℝ≥0) :
     IsLinearStokesSolution ν (fun r ↦ heatSemigroup ENNReal.ofNat_ne_top t (f r))
       (fun r ↦ heatSemigroup ENNReal.ofNat_ne_top t (F r)) a b

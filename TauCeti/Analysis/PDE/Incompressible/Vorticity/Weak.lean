@@ -8,42 +8,48 @@ module
 public import TauCeti.Analysis.PDE.Incompressible.Vorticity.Pairing
 public import TauCeti.Analysis.PDE.Incompressible.WeakSolution
 import TauCeti.Analysis.Sobolev.Ladyzhenskaya.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak vorticity equation in the plane
 
-Let `E` be an oriented Euclidean plane with quarter turn `J`. The weak scalar vorticity of a
-velocity field `u` with weak derivative `∇u` is `ω = -trace (J ∇u)`
-(`Orientation.weakScalarVorticity`), which is `∂₁u₂ - ∂₂u₁` in every positively oriented
-orthonormal frame (`Orientation.weakScalarVorticity_eq_inner_sub_inner`). This file shows that the
-vorticity of a weak solution of the Navier–Stokes equations with force `f` satisfies the vorticity
-equation
+Let $`E` be an oriented Euclidean plane with quarter turn $`J`. The weak scalar vorticity of a
+velocity field $`u` with weak derivative $`\nabla u` is
+$`\omega = -\operatorname{trace}(J \nabla u)` ({name}`Orientation.weakScalarVorticity`), which is
+$`\partial_1 u_2 - \partial_2 u_1` in every positively oriented orthonormal frame
+({name}`Orientation.weakScalarVorticity_eq_inner_sub_inner`). This file shows that the vorticity of
+a weak solution of the Navier–Stokes equations with force $`f` satisfies the vorticity equation
 
-`∂ₜω + u · ∇ω = νΔω + curl f`
+$`\partial_t \omega + u \cdot \nabla \omega = \nu \Delta \omega + \operatorname{curl} f`
 
 weakly
-(`TauCeti.IsNavierStokesWeakSolution.hasWeakLineDerivOn_integral_weakScalarVorticity_mul`): for
-every scalar test function `χ`, the function `t ↦ ∫ ω(t) χ` has weak derivative
-`∫ ⟪f(t), -J ∇χ⟫ + ν ∫ ω(t) Δχ + ∫ ω(t) ⟪u(t), ∇χ⟫` on the interval of existence, where
-`∫ ⟪f(t), -J ∇χ⟫` is the weak form of `∫ curl f(t) χ`. No regularity beyond the energy
-class is needed: `ω(t)` lies in `L²` at almost every time.
+({forward}`TauCeti.IsNavierStokesWeakSolution.hasWeakLineDerivOn_integral_weakScalarVorticity_mul`):
+for every scalar test function $`\chi`, the function $`t \mapsto \int \omega(t) \chi` has weak
+derivative
+$`\int \langle f(t), -J \nabla \chi \rangle + \nu \int \omega(t) \Delta \chi + \int \omega(t) \langle u(t), \nabla \chi \rangle`
+on the interval of existence, where $`\int \langle f(t), -J \nabla \chi \rangle` is the weak form of
+$`\int \operatorname{curl} f(t) \chi`. No regularity beyond the energy class is needed: $`\omega(t)`
+lies in $`L^2` at almost every time.
 
 ## The argument
 
-The curl `-J ∇χ` of a test function is a solenoidal test field (`Orientation.curlCLM`), and testing
-the weak formulation of the velocity equation against it gives the vorticity equation. The three
-terms are the pairings `Orientation.integral_inner_curlCLM`,
-`Orientation.integral_hilbertSchmidtInner_fderiv_curlCLM` and
-`Orientation.integral_inner_fderiv_curlCLM_apply`; the last one needs `u ∈ L⁴`, which
+The curl $`-J \nabla\chi` of a test function is a solenoidal test field
+({name}`Orientation.curlCLM`), and testing the weak formulation of the velocity equation against it
+gives the vorticity equation. The three terms are the pairings
+{name}`Orientation.integral_inner_curlCLM`,
+{name}`Orientation.integral_hilbertSchmidtInner_fderiv_curlCLM` and
+{name}`Orientation.integral_inner_fderiv_curlCLM_apply`; the last one needs $`u \in L^4`, which
 Ladyzhenskaya's inequality provides in the plane.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 2 (the vorticity-stream formulation in two dimensions).
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, American Mathematical Society, 2022, Theorem 4.5
-  (the two-dimensional theory on `ℝ²`).
+  (the two-dimensional theory on $`\mathbb{R}^2`).
 -/
 
 public section
@@ -59,13 +65,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (fin
 
 attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
-/-- **The weak vorticity equation in the plane.** Let `E` be an oriented plane with quarter turn
-`J` and an additive Haar measure `μ`, let `ν ∈ ℝ`, and let `u` be a weak solution of the
-Navier–Stokes equations on `(a, b)` with force `f`. Its weak scalar vorticity
-`ω(t) = -trace (J ∇u(t))`, which is `∂₁u₂ - ∂₂u₁` in a positively oriented orthonormal frame, solves
-the vorticity equation `∂ₜω + u · ∇ω = νΔω + curl f` weakly: for every test function `χ`, the
-function `t ↦ ∫ ω(t) χ` has the weak derivative
-`∫ ⟪f(t), -J ∇χ⟫ + ν ∫ ω(t) Δχ + ∫ ω(t) ⟪u(t), ∇χ⟫` on `(a, b)`. -/
+/-- *The weak vorticity equation in the plane.* Let {lean}`E` be an oriented plane with quarter turn
+$`J` and an additive Haar measure {lean}`μ`, let $`\nu \in \mathbb{R}`, and let {lean}`u` be a weak
+solution of the Navier–Stokes equations on $`(a, b)` with force {lean}`f`. Its weak scalar vorticity
+$`\omega(t) = -\operatorname{trace}(J \nabla u(t))`, which is $`\partial_1 u_2 - \partial_2 u_1` in
+a positively oriented orthonormal frame, solves the vorticity equation
+$`\partial_t \omega + u \cdot \nabla \omega = \nu \Delta \omega + \operatorname{curl} f` weakly: for
+every test function {lean}`χ`, the function $`t \mapsto \int \omega(t) \chi` has the weak derivative
+$`\int \langle f(t), -J \nabla \chi \rangle + \nu \int \omega(t) \Delta \chi + \int \omega(t) \langle u(t), \nabla \chi \rangle`
+on $`(a, b)`. -/
 theorem IsNavierStokesWeakSolution.hasWeakLineDerivOn_integral_weakScalarVorticity_mul
     {ν a b : ℝ} {f : ℝ → Lp E 2 μ} {u₀ : (solenoidalLp E 2 μ).toSubmodule}
     {u : ℝ → SolenoidalW1p E 2 μ} (h : IsNavierStokesWeakSolution ν f u₀ a b u)

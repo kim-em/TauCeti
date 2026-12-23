@@ -10,50 +10,59 @@ public import TauCeti.Analysis.Sobolev.Homogeneous.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.RpowMul
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Space-time estimates for the heat flow in homogeneous Sobolev seminorms
 
-For `f ∈ L²(E; F)`, with `F` a complex Hilbert space, and a viscosity `ν > 0`, the heat flow
-`t ↦ e^{νtΔ} f` gains derivatives when integrated in time. On the Fourier side `e^{νtΔ}` is the
-multiplier `exp(-4π²νt‖ξ‖²)`, and `∫₀^∞ (2π‖ξ‖)² exp(-8π²νt‖ξ‖²) dt = 1/(2ν)` for `ξ ≠ 0`. This
-file proves, for every `s ≥ 0`:
+For $`f \in L^2(E; F)`, with $`F` a complex Hilbert space, and a viscosity $`\nu > 0`, the heat flow
+$`t \mapsto e^{\nu t\Delta} f` gains derivatives when integrated in time. On the Fourier side
+$`e^{\nu t\Delta}` is the multiplier $`\exp(-4\pi^2\nu t\|\xi\|^2)`, and
+$`\int_0^\infty (2\pi\|\xi\|)^2 \exp(-8\pi^2\nu t\|\xi\|^2)\,dt = 1/(2\nu)` for $`\xi \ne 0`. This
+file proves, for every $`s \ge 0`:
 
-* the energy identity `∫₀^∞ |e^{νtΔ} f|²_{\dot H^{s+1}} dt = |f|²_{\dot H^s} / (2ν)`
-  (`TauCeti.lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq`, in dimension at least one;
-  the inequality `≤` holds in every dimension);
-* the Fourier formula for `|e^{tΔ} f|²_{\dot H^s}`
-  (`TauCeti.eHomogeneousSobolevNorm_heatSemigroup_sq`), and at `s = 0` the `L²` identities
-  `‖e^{tΔ} f‖² = ∫ exp(-4π² t ‖ξ‖²)² ‖f̂(ξ)‖²` and
-  `‖f‖² - ‖e^{tΔ} f‖² = ∫ (1 - exp(-4π² t ‖ξ‖²)²) ‖f̂(ξ)‖²` (`TauCeti.enorm_heatSemigroup_sq`,
-  `TauCeti.ofReal_norm_sq_sub_norm_heatSemigroup_sq`);
-* the smoothing estimate `|e^{tΔ} f|_{\dot H^{s+r}} ≤ (r / (2et))^{r/2} |f|_{\dot H^s}` for
-  `r ≥ 0` (`TauCeti.eHomogeneousSobolevNorm_heatSemigroup_add_le`);
-* the `L⁴`-in-time estimate `∫₀^∞ |e^{νtΔ} f|⁴_{\dot H^{s+1/2}} dt ≤ |f|⁴_{\dot H^s} / (4ν)`
-  (`TauCeti.lintegral_eHomogeneousSobolevNorm_heatSemigroup_pow_four_le`).
+* the energy identity
+  $`\int_0^\infty |e^{\nu t\Delta} f|^2_{\dot H^{s+1}}\,dt = |f|^2_{\dot H^s} / (2\nu)`
+  ({forward}`TauCeti.lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq`, in dimension at least
+  one; the inequality $`\le` holds in every dimension);
+* the Fourier formula for $`|e^{t\Delta} f|^2_{\dot H^s}`
+  ({forward}`TauCeti.eHomogeneousSobolevNorm_heatSemigroup_sq`), and at $`s = 0` the $`L^2`
+  identities $`\|e^{t\Delta} f\|^2 = \int \exp(-4\pi^2 t \|\xi\|^2)^2 \|\hat f(\xi)\|^2` and
+  $`\|f\|^2 - \|e^{t\Delta} f\|^2 = \int (1 - \exp(-4\pi^2 t \|\xi\|^2)^2) \|\hat f(\xi)\|^2`
+  ({forward}`TauCeti.enorm_heatSemigroup_sq`,
+  {forward}`TauCeti.ofReal_norm_sq_sub_norm_heatSemigroup_sq`);
+* the smoothing estimate $`|e^{t\Delta} f|_{\dot H^{s+r}} \le (r / (2et))^{r/2} |f|_{\dot H^s}` for
+  $`r \ge 0` ({forward}`TauCeti.eHomogeneousSobolevNorm_heatSemigroup_add_le`);
+* the $`L^4`-in-time estimate
+  $`\int_0^\infty |e^{\nu t\Delta} f|^4_{\dot H^{s+1/2}}\,dt \le |f|^4_{\dot H^s} / (4\nu)`
+  ({forward}`TauCeti.lintegral_eHomogeneousSobolevNorm_heatSemigroup_pow_four_le`).
 
-At `s = 0` the first is the identity `∫₀^∞ ‖∇e^{νtΔ} f‖²₂ dt = ‖f‖²₂ / (2ν)`. At `s = 1/2` the
-second is the linear estimate of the Fujita–Kato theorem,
-`‖e^{νtΔ} u₀‖_{L⁴(0,∞; \dot H^1)} ≤ (4ν)^{-1/4} |u₀|_{\dot H^{1/2}}` for initial data `u₀ ∈ L²`
-(with `|u₀|_{\dot H^{1/2}}` possibly infinite, in which case the bound is vacuous). This file does
-not form the homogeneous space `\dot H^{1/2}` itself; the estimate on `L²` data with finite
-`\dot H^{1/2}` seminorm is the motivation for the general statement that the free heat flow of data
-in the critical space `\dot H^{1/2}(ℝ³)` lies in `L⁴(0,∞; \dot H^1)`, the space in which the
-Navier–Stokes equations are solved by a fixed-point argument. Both estimates are invariant under
-the scaling `f ↦ f(λ·)`, `t ↦ λ²t`.
+At $`s = 0` the first is the identity
+$`\int_0^\infty \|\nabla e^{\nu t\Delta} f\|^2_2\,dt = \|f\|^2_2 / (2\nu)`. At $`s = 1/2` the second
+is the linear estimate of the Fujita–Kato theorem,
+$`\|e^{\nu t\Delta} u_0\|_{L^4(0,\infty; \dot H^1)} \le (4\nu)^{-1/4} |u_0|_{\dot H^{1/2}}` for
+initial data $`u_0 \in L^2` (with $`|u_0|_{\dot H^{1/2}}` possibly infinite, in which case the bound
+is vacuous). This file does not form the homogeneous space $`\dot H^{1/2}` itself; the estimate on
+$`L^2` data with finite $`\dot H^{1/2}` seminorm is the motivation for the general statement that
+the free heat flow of data in the critical space $`\dot H^{1/2}(\mathbb{R}^3)` lies in
+$`L^4(0,\infty; \dot H^1)`, the space in which the Navier–Stokes equations are solved by a
+fixed-point argument. Both estimates are invariant under the scaling $`f \mapsto f(\lambda\cdot)`,
+$`t \mapsto \lambda^2 t`.
 
-The `L⁴` estimate comes from the pointwise-in-time bound
-`|e^{tΔ} f|⁴_{\dot H^{s+1/2}} ≤ |f|²_{\dot H^s} |e^{2tΔ} f|²_{\dot H^{s+1}}`
-(`TauCeti.eHomogeneousSobolevNorm_heatSemigroup_pow_four_le`), the Cauchy–Schwarz inequality on
-the Fourier side, integrated in time with the energy identity at viscosity `2ν`.
+The $`L^4` estimate comes from the pointwise-in-time bound
+$`|e^{t\Delta} f|^4_{\dot H^{s+1/2}} \le |f|^2_{\dot H^s} |e^{2t\Delta} f|^2_{\dot H^{s+1}}`
+({forward}`TauCeti.eHomogeneousSobolevNorm_heatSemigroup_pow_four_le`), the Cauchy–Schwarz
+inequality on the Fourier side, integrated in time with the energy identity at viscosity $`2\nu`.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
-  Equations*, Springer, 2011, Chapter 5: the Fujita–Kato theorem in `L⁴(0,T; \dot H^1)`.
+  Equations*, Springer, 2011, Chapter 5: the Fujita–Kato theorem in $`L^4(0,T; \dot H^1)`.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, AMS, 2022, Theorem 5.4: the Fujita–Kato theorem in
-  `C([0,T]; \dot H^{1/2}) ∩ L⁴(0,T; \dot H^1)`.
+  $`C([0,T]; \dot H^{1/2}) \cap L^4(0,T; \dot H^1)`.
 -/
 
 public section
@@ -69,8 +78,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- **The homogeneous seminorms of the heat flow on the Fourier side.** For `s ≥ 0`,
-`|e^{tΔ} f|²_{\dot H^s} = ∫ (2π‖ξ‖)^{2s} exp(-8π²t‖ξ‖²) ‖𝓕 f(ξ)‖² dξ`. -/
+/-- *The homogeneous seminorms of the heat flow on the Fourier side.* For $`s \ge 0`,
+$`|e^{t\Delta} f|^2_{\dot H^s} = \int (2\pi\|\xi\|)^{2s} \exp(-8\pi^2 t\|\xi\|^2) \|\mathcal{F} f(\xi)\|^2\,d\xi`.
+-/
 theorem eHomogeneousSobolevNorm_heatSemigroup_sq {s : ℝ} (hs : 0 ≤ s) (t : ℝ≥0)
     (f : Lp F 2 (volume : Measure E)) :
     Lp.eHomogeneousSobolevNorm (heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f) s ^ 2 =
@@ -86,8 +96,8 @@ theorem eHomogeneousSobolevNorm_heatSemigroup_sq {s : ℝ} (hs : 0 ≤ s) (t : �
   push_cast
   ring
 
-/-- The `L²` norm of a heat flow on the Fourier side:
-`‖e^{tΔ} f‖² = ∫ exp(-4π² t ‖ξ‖²)² ‖f̂(ξ)‖²`. -/
+/-- The $`L^2` norm of a heat flow on the Fourier side:
+$`\|e^{t\Delta} f\|^2 = \int \exp(-4\pi^2 t \|\xi\|^2)^2 \|\hat f(\xi)\|^2`. -/
 theorem enorm_heatSemigroup_sq (t : ℝ≥0) (f : Lp F 2 (volume : Measure E)) :
     ‖heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f‖ₑ ^ 2 =
       ∫⁻ ξ, ENNReal.ofReal (exp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) ^ 2) *
@@ -100,7 +110,7 @@ theorem enorm_heatSemigroup_sq (t : ℝ≥0) (f : Lp F 2 (volume : Measure E)) :
   ring
 
 /-- The energy lost by a heat flow on the Fourier side:
-`‖f‖² - ‖e^{tΔ} f‖² = ∫ (1 - exp(-4π² t ‖ξ‖²)²) ‖f̂(ξ)‖²`. -/
+$`\|f\|^2 - \|e^{t\Delta} f\|^2 = \int (1 - \exp(-4\pi^2 t \|\xi\|^2)^2) \|\hat f(\xi)\|^2`. -/
 theorem ofReal_norm_sq_sub_norm_heatSemigroup_sq (t : ℝ≥0) (f : Lp F 2 (volume : Measure E)) :
     ENNReal.ofReal (‖f‖ ^ 2 - ‖heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f‖ ^ 2) =
       ∫⁻ ξ, ENNReal.ofReal (1 - exp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) ^ 2) *
@@ -120,7 +130,7 @@ theorem ofReal_norm_sq_sub_norm_heatSemigroup_sq (t : ℝ≥0) (f : Lp F 2 (volu
     ENNReal.add_sub_cancel_right (ENNReal.pow_ne_top eNorm_ne_top)]
 
 /-- The heat flow does not increase the homogeneous seminorms:
-`|e^{tΔ} f|_{\dot H^s} ≤ |f|_{\dot H^s}`. -/
+$`|e^{t\Delta} f|_{\dot H^s} \le |f|_{\dot H^s}`. -/
 theorem eHomogeneousSobolevNorm_heatSemigroup_le (s : ℝ) (t : ℝ≥0)
     (f : Lp F 2 (volume : Measure E)) :
     Lp.eHomogeneousSobolevNorm (heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f) s ≤
@@ -132,11 +142,11 @@ theorem eHomogeneousSobolevNorm_heatSemigroup_le (s : ℝ) (t : ℝ≥0)
   rw [hξ, smul_comm, norm_smul, Real.norm_of_nonneg (exp_pos _).le]
   exact mul_le_of_le_one_left (norm_nonneg _) (exp_le_one_iff.2 (neg_nonpos.2 (by positivity)))
 
-/-- **Smoothing of the heat flow in homogeneous seminorms.** For `s, r ≥ 0` and `t > 0`,
-`|e^{tΔ} f|_{\dot H^{s+r}} ≤ (r / (2et))^{r/2} |f|_{\dot H^s}`. The constant is the maximum over
-`ρ ≥ 0` of the Fourier weight `ρ^r exp(-tρ²)`
-(`TauCeti.isGreatest_rpow_mul_exp_neg_mul_sq`). At `s = 0` and `r = 1` this is
-`‖∇e^{tΔ} f‖₂ ≤ (2et)^{-1/2} ‖f‖₂`. -/
+/-- *Smoothing of the heat flow in homogeneous seminorms.* For $`s, r \ge 0` and $`t > 0`,
+$`|e^{t\Delta} f|_{\dot H^{s+r}} \le (r / (2et))^{r/2} |f|_{\dot H^s}`. The constant is the maximum
+over $`\rho \ge 0` of the Fourier weight $`\rho^r \exp(-t\rho^2)`
+({name}`TauCeti.isGreatest_rpow_mul_exp_neg_mul_sq`). At $`s = 0` and $`r = 1` this is
+$`\|\nabla e^{t\Delta} f\|_2 \le (2et)^{-1/2} \|f\|_2`. -/
 theorem eHomogeneousSobolevNorm_heatSemigroup_add_le {s r : ℝ} (hs : 0 ≤ s) (hr : 0 ≤ r)
     {t : ℝ≥0} (ht : t ≠ 0) (f : Lp F 2 (volume : Measure E)) :
     Lp.eHomogeneousSobolevNorm (heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f) (s + r) ≤
@@ -162,8 +172,9 @@ theorem eHomogeneousSobolevNorm_heatSemigroup_add_le {s r : ℝ} (hs : 0 ≤ s) 
   gcongr
   exact rpow_mul_exp_neg_mul_le (by positivity) hr (by positivity)
 
-/-- The time integral of the Fourier weight of `|e^{νtΔ} f|²_{\dot H^{s+1}}` at a frequency of size
-`r > 0`: `∫₀^∞ (2πr)^{2(s+1)} exp(-8π²νtr²) dt = (2πr)^{2s} / (2ν)`. -/
+/-- The time integral of the Fourier weight of $`|e^{\nu t\Delta} f|^2_{\dot H^{s+1}}` at a
+frequency of size $`r > 0`:
+$`\int_0^\infty (2\pi r)^{2(s+1)} \exp(-8\pi^2\nu t r^2)\,dt = (2\pi r)^{2s} / (2\nu)`. -/
 private theorem lintegral_Ioi_weight_mul_exp_eq {ν s : ℝ} (hν : 0 < ν) (hs : 0 ≤ s) {r : ℝ}
     (hr : 0 < r) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (2 * π * r) ^ (2 * (s + 1)) *
@@ -180,8 +191,8 @@ private theorem lintegral_Ioi_weight_mul_exp_eq {ν s : ℝ} (hν : 0 < ν) (hs 
   field_simp
   ring
 
-/-- The time integral of `|e^{νtΔ} f|²_{\dot H^{s+1}}` as a frequency integral of the time integrals
-of the Fourier weights. -/
+/-- The time integral of $`|e^{\nu t\Delta} f|^2_{\dot H^{s+1}}` as a frequency integral of the time
+integrals of the Fourier weights. -/
 private theorem lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq_lintegral {ν s : ℝ}
     (hν : 0 < ν) (hs : 0 ≤ s) (f : Lp F 2 (volume : Measure E)) :
     ∫⁻ t in Ioi 0, Lp.eHomogeneousSobolevNorm
@@ -195,10 +206,11 @@ private theorem lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq_lintegral 
   rw [lintegral_lintegral_swap (by fun_prop)]
   exact lintegral_congr fun ξ ↦ lintegral_mul_const _ (by fun_prop)
 
-/-- **The energy inequality for the heat flow in homogeneous seminorms.** For `ν > 0`, `s ≥ 0` and
-`f ∈ L²(E; F)`, `∫₀^∞ |e^{νtΔ} f|²_{\dot H^{s+1}} dt ≤ |f|²_{\dot H^s} / (2ν)`. This holds in every
-dimension; in dimension at least one it is an equality
-(`TauCeti.lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq`). -/
+/-- *The energy inequality for the heat flow in homogeneous seminorms.* For $`\nu > 0`, $`s \ge 0`
+and $`f \in L^2(E; F)`,
+$`\int_0^\infty |e^{\nu t\Delta} f|^2_{\dot H^{s+1}}\,dt \le |f|^2_{\dot H^s} / (2\nu)`. This holds
+in every dimension; in dimension at least one it is an equality
+({forward}`TauCeti.lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq`). -/
 theorem lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_le {ν s : ℝ} (hν : 0 < ν)
     (hs : 0 ≤ s) (f : Lp F 2 (volume : Measure E)) :
     ∫⁻ t in Ioi 0, Lp.eHomogeneousSobolevNorm
@@ -213,10 +225,10 @@ theorem lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_le {ν s : ℝ} (hν 
   · simp [ENNReal.zero_rpow_of_pos (by positivity : (0 : ℝ) < 2 * (s + 1))]
   · exact (lintegral_Ioi_weight_mul_exp_eq hν hs (norm_pos_iff.2 hξ)).le
 
-/-- **The energy identity for the heat flow in homogeneous seminorms.** For `ν > 0`, `s ≥ 0` and
-`f ∈ L²(E; F)` on a space of dimension at least one,
-`∫₀^∞ |e^{νtΔ} f|²_{\dot H^{s+1}} dt = |f|²_{\dot H^s} / (2ν)`. At `s = 0` this is
-`∫₀^∞ ‖∇e^{νtΔ} f‖²₂ dt = ‖f‖²₂ / (2ν)`. -/
+/-- *The energy identity for the heat flow in homogeneous seminorms.* For $`\nu > 0`, $`s \ge 0` and
+$`f \in L^2(E; F)` on a space of dimension at least one,
+$`\int_0^\infty |e^{\nu t\Delta} f|^2_{\dot H^{s+1}}\,dt = |f|^2_{\dot H^s} / (2\nu)`. At $`s = 0`
+this is $`\int_0^\infty \|\nabla e^{\nu t\Delta} f\|^2_2\,dt = \|f\|^2_2 / (2\nu)`. -/
 theorem lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq [Nontrivial E] {ν s : ℝ}
     (hν : 0 < ν) (hs : 0 ≤ s) (f : Lp F 2 (volume : Measure E)) :
     ∫⁻ t in Ioi 0, Lp.eHomogeneousSobolevNorm
@@ -230,8 +242,8 @@ theorem lintegral_eHomogeneousSobolevNorm_heatSemigroup_sq_eq [Nontrivial E] {ν
   dsimp only
   rw [lintegral_Ioi_weight_mul_exp_eq hν hs (norm_pos_iff.2 hξ), mul_assoc]
 
-/-- **The pointwise-in-time bound behind the `L⁴` estimate.** For `s ≥ 0` and `t ≥ 0`,
-`|e^{tΔ} f|⁴_{\dot H^{s+1/2}} ≤ |f|²_{\dot H^s} |e^{2tΔ} f|²_{\dot H^{s+1}}`. -/
+/-- *The pointwise-in-time bound behind the $`L^4` estimate.* For $`s \ge 0` and $`t \ge 0`,
+$`|e^{t\Delta} f|^4_{\dot H^{s+1/2}} \le |f|^2_{\dot H^s} |e^{2t\Delta} f|^2_{\dot H^{s+1}}`. -/
 theorem eHomogeneousSobolevNorm_heatSemigroup_pow_four_le {s : ℝ} (hs : 0 ≤ s) (t : ℝ≥0)
     (f : Lp F 2 (volume : Measure E)) :
     Lp.eHomogeneousSobolevNorm (heatSemigroup (p := 2) ENNReal.ofNat_ne_top t f) (s + 1 / 2) ^ 4 ≤
@@ -259,10 +271,11 @@ theorem eHomogeneousSobolevNorm_heatSemigroup_pow_four_le {s : ℝ} (hs : 0 ≤ 
   rw [mul_pow, mul_pow, he, hw]
   exact le_of_eq (by ring)
 
-/-- **The `L⁴`-in-time estimate for the heat flow in homogeneous seminorms.** For `ν > 0`, `s ≥ 0`
-and `f ∈ L²(E; F)`, `∫₀^∞ |e^{νtΔ} f|⁴_{\dot H^{s+1/2}} dt ≤ |f|⁴_{\dot H^s} / (4ν)`. At `s = 1/2`
-this is the linear estimate of the Fujita–Kato theorem,
-`‖e^{νtΔ} u₀‖_{L⁴(0,∞; \dot H^1)} ≤ (4ν)^{-1/4} |u₀|_{\dot H^{1/2}}`. -/
+/-- *The $`L^4`-in-time estimate for the heat flow in homogeneous seminorms.* For $`\nu > 0`,
+$`s \ge 0` and $`f \in L^2(E; F)`,
+$`\int_0^\infty |e^{\nu t\Delta} f|^4_{\dot H^{s+1/2}}\,dt \le |f|^4_{\dot H^s} / (4\nu)`. At
+$`s = 1/2` this is the linear estimate of the Fujita–Kato theorem,
+$`\|e^{\nu t\Delta} u_0\|_{L^4(0,\infty; \dot H^1)} \le (4\nu)^{-1/4} |u_0|_{\dot H^{1/2}}`. -/
 theorem lintegral_eHomogeneousSobolevNorm_heatSemigroup_pow_four_le {ν s : ℝ} (hν : 0 < ν)
     (hs : 0 ≤ s) (f : Lp F 2 (volume : Measure E)) :
     ∫⁻ t in Ioi 0, Lp.eHomogeneousSobolevNorm

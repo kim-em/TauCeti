@@ -21,55 +21,64 @@ import TauCeti.Analysis.Convex.FenchelMoreau
 import TauCeti.Analysis.Convex.Legendre.Basic
 import TauCeti.Analysis.Convex.Subdifferential.Basic
 import TauCeti.Analysis.Convex.Superlinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf–Lax value solves the Hamilton–Jacobi equation where it is differentiable
 
-Let `H : E → ℝ` be a convex superlinear Hamiltonian on a finite-dimensional real inner product
-space, `L = H*` its real Legendre transform and `g : E → ℝ` a Lipschitz initial datum. The
-Hopf–Lax value
+Let $`H : E \to \mathbb{R}` be a convex superlinear Hamiltonian on a finite-dimensional real inner
+product space, $`L = H^*` its real Legendre transform and $`g : E \to \mathbb{R}` a Lipschitz
+initial datum. The Hopf–Lax value
 
-`u (t, x) = min_y (g y + t L ((x - y) / t))`, `t > 0`,
+$`u (t, x) = \min_y (g y + t L ((x - y) / t))`, $`t > 0`,
 
-of `TauCeti.hopfLax` satisfies the Hamilton–Jacobi equation `∂ₜ u + H (∇ₓ u) = 0` at every point
-`(t, x)` with `t > 0` at which it is differentiable, and hence, being Lipschitz, almost everywhere
-on the open half-space `t > 0`. The time derivative is `deriv (fun s ↦ u s x) t` and the space
-gradient is `gradient (u t) x`; differentiability is joint, of `Function.uncurry u` at `(t, x)`.
+of {name}`TauCeti.hopfLax` satisfies the Hamilton–Jacobi equation
+$`\partial_t u + H(\nabla_x u) = 0` at every point $`(t, x)` with $`t > 0` at which it is
+differentiable, and hence, being Lipschitz, almost everywhere on the open half-space $`t > 0`. The
+time derivative is $`\operatorname{deriv}(s \mapsto u(s, x), t)` and the space gradient is
+$`\operatorname{gradient}(u(t), x)`; differentiability is joint, of
+{forward_lean}`Function.uncurry u` at $`(t, x)`.
 
-The two inequalities come from comparing `u` along straight lines `h ↦ (t + h, x + h w)`.
+The two inequalities come from comparing $`u` along straight lines $`h \mapsto (t + h, x + h w)`.
 
-* Moving at any velocity `w` for a time `h ≥ 0` costs at most `h L w` (the subsolution inequality
-  `TauCeti.hopfLax_add_add_smul_le`), so `∂ₜ u + ⟪∇ₓ u, w⟫ ≤ L w` for every `w`, that is
-  `∂ₜ u + L* (∇ₓ u) ≤ 0`.
-* If `y` attains the minimum at `(t, x)`, then along the segment from `(0, y)` to `(t, x)` the
-  inequality is an equality also for `h < 0`, so `∂ₜ u + ⟪∇ₓ u, w⟫ = L w` for the velocity
-  `w = (x - y) / t` of that segment, and `∂ₜ u + L* (∇ₓ u) ≥ 0`.
+* Moving at any velocity $`w` for a time $`h \ge 0` costs at most $`h L(w)` (the subsolution
+  inequality {name}`TauCeti.hopfLax_add_add_smul_le`), so
+  $`\partial_t u + \langle \nabla_x u, w \rangle \le L(w)` for every $`w`, that is
+  $`\partial_t u + L^*(\nabla_x u) \le 0`.
+* If $`y` attains the minimum at $`(t, x)`, then along the segment from $`(0, y)` to $`(t, x)` the
+  inequality is an equality also for $`h < 0`, so
+  $`\partial_t u + \langle \nabla_x u, w \rangle = L(w)` for the velocity $`w = (x - y) / t` of that
+  segment, and $`\partial_t u + L^*(\nabla_x u) \ge 0`.
 
-The first statement holds for every convex Lagrangian growing at least linearly with the
-Lipschitz constant of `g`, and the second at every minimizer. For a convex superlinear
-Lagrangian `L` in finite dimension a minimizer exists, which gives `∂ₜ u + L* (∇ₓ u) = 0`. When
-`L = H*` for a convex superlinear `H`, convex duality `L* = H` turns this into the
+The first statement holds for every convex Lagrangian growing at least linearly with the Lipschitz
+constant of $`g`, and the second at every minimizer. For a convex superlinear Lagrangian $`L` in
+finite dimension a minimizer exists, which gives $`\partial_t u + L^*(\nabla_x u) = 0`. When
+$`L = H^*` for a convex superlinear $`H`, convex duality $`L^* = H` turns this into the
 Hamilton–Jacobi equation.
 
 ## Main results
 
-* `LipschitzWith.deriv_hopfLax_add_inner_gradient_le`: `∂ₜ u + ⟪∇ₓ u, w⟫ ≤ L w` for every `w` at a
-  point of differentiability.
-* `LipschitzWith.deriv_hopfLax_add_inner_gradient_eq`: equality for the velocity of a minimizing
-  segment.
-* `LipschitzWith.deriv_hopfLax_add_legendreTransformToReal_eq_zero`: `∂ₜ u + L* (∇ₓ u) = 0` for a
-  convex superlinear Lagrangian in finite dimension.
-* `LipschitzWith.deriv_hopfLax_legendreTransformToReal_add_eq_zero`: the Hamilton–Jacobi equation
-  `∂ₜ u + H (∇ₓ u) = 0` at points of differentiability, for `L = H*` with `H` convex and
-  superlinear.
-* `LipschitzWith.ae_differentiableAt_uncurry_hopfLax`: in finite dimension the Hopf–Lax value is
-  differentiable almost everywhere on `t > 0`, for every additive Haar measure on `ℝ × E`.
-* `LipschitzWith.ae_deriv_hopfLax_legendreTransformToReal_add_eq_zero`: the Hamilton–Jacobi
-  equation holds almost everywhere on `t > 0`.
+* {forward}`LipschitzWith.deriv_hopfLax_add_inner_gradient_le`:
+  $`\partial_t u + \langle \nabla_x u, w \rangle \le L(w)` for every $`w` at a point of
+  differentiability.
+* {forward}`LipschitzWith.deriv_hopfLax_add_inner_gradient_eq`: equality for the velocity of a
+  minimizing segment.
+* {forward}`LipschitzWith.deriv_hopfLax_add_legendreTransformToReal_eq_zero`:
+  $`\partial_t u + L^*(\nabla_x u) = 0` for a convex superlinear Lagrangian in finite dimension.
+* {forward}`LipschitzWith.deriv_hopfLax_legendreTransformToReal_add_eq_zero`: the Hamilton–Jacobi
+  equation $`\partial_t u + H(\nabla_x u) = 0` at points of differentiability, for $`L = H^*` with
+  $`H` convex and superlinear.
+* {forward}`LipschitzWith.ae_differentiableAt_uncurry_hopfLax`: in finite dimension the Hopf–Lax
+  value is differentiable almost everywhere on $`t > 0`, for every additive Haar measure on
+  $`\mathbb{R} \times E`.
+* {forward}`LipschitzWith.ae_deriv_hopfLax_legendreTransformToReal_add_eq_zero`: the Hamilton–Jacobi
+  equation holds almost everywhere on $`t > 0`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Graduate Studies in Mathematics 19,
   American Mathematical Society 2010, §3.3.2, Theorems 5 and 6.
 -/
 
@@ -86,10 +95,10 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L g : E → ℝ} {K : ℝ≥0} {M : ℝ}
 
-/-- **Rademacher's theorem for the Hopf–Lax value.** For a `K`-Lipschitz datum and a convex
-Lagrangian with `K ‖w‖ - M ≤ L w` on a finite-dimensional space, the Hopf–Lax value is
-differentiable at almost every point of the open half-space `t > 0` of `ℝ × E`, for any additive
-Haar measure on `ℝ × E`. -/
+/-- *Rademacher's theorem for the Hopf–Lax value.* For a {lean}`K`-Lipschitz datum and a convex
+Lagrangian with $`K \|w\| - M \le L w` on a finite-dimensional space, the Hopf–Lax value is
+differentiable at almost every point of the open half-space $`t > 0` of $`\mathbb{R} \times E`, for
+any additive Haar measure on $`\mathbb{R} \times E`. -/
 theorem _root_.LipschitzWith.ae_differentiableAt_uncurry_hopfLax [MeasurableSpace E]
     [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure (ℝ × E)} [μ.IsAddHaarMeasure]
     (hg : LipschitzWith K g) (hL : ∀ w, K * ‖w‖ - M ≤ L w) (hLc : ConvexOn ℝ univ L) :
@@ -107,8 +116,9 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {L g : E → ℝ} {K : ℝ≥0}
   {M t : ℝ} {x : E}
 
-/-- Along the line `h ↦ (t + h, x + h w)` through a point where the Hopf–Lax value is
-differentiable, the value minus `h L w` has derivative `∂ₜ u + ⟪∇ₓ u, w⟫ - L w` at `h = 0`. -/
+/-- Along the line $`h \mapsto (t + h, x + h w)` through a point where the Hopf–Lax value is
+differentiable, the value minus $`h L(w)` has derivative
+$`\partial_t u + \langle \nabla_x u, w \rangle - L(w)` at $`h = 0`. -/
 private theorem hasDerivAt_hopfLax_line [CompleteSpace E]
     (hu : DifferentiableAt ℝ (uncurry (hopfLax L g)) (t, x)) (w : E) :
     HasDerivAt (fun h ↦ hopfLax L g (t + h) (x + h • w) - h * L w)
@@ -121,9 +131,10 @@ private theorem hasDerivAt_hopfLax_line [CompleteSpace E]
     InnerProductSpace.toDual_apply_apply] at hcomp
   exact hcomp.sub (hasDerivAt_mul_const (L w))
 
-/-- **The Hopf–Lax value is a subsolution where it is differentiable.** For a `K`-Lipschitz datum
-and a convex Lagrangian with `K ‖w‖ - M ≤ L w`, at a point `(t, x)` with `t > 0` where the Hopf–Lax
-value `u` is differentiable, `∂ₜ u + ⟪∇ₓ u, w⟫ ≤ L w` for every velocity `w`. -/
+/-- *The Hopf–Lax value is a subsolution where it is differentiable.* For a {lean}`K`-Lipschitz
+datum and a convex Lagrangian with $`K \|w\| - M \le L w`, at a point $`(t, x)` with $`t > 0` where
+the Hopf–Lax value $`u` is differentiable, $`\partial_t u + \langle \nabla_x u, w \rangle \le L(w)`
+for every velocity {lean}`w`. -/
 theorem _root_.LipschitzWith.deriv_hopfLax_add_inner_gradient_le [CompleteSpace E]
     (hg : LipschitzWith K g) (hL : ∀ w, K * ‖w‖ - M ≤ L w) (hLc : ConvexOn ℝ univ L)
     (ht : 0 < t) (hu : DifferentiableAt ℝ (uncurry (hopfLax L g)) (t, x)) (w : E) :
@@ -136,10 +147,11 @@ theorem _root_.LipschitzWith.deriv_hopfLax_add_inner_gradient_le [CompleteSpace 
   simp only [zero_add, zero_smul, add_zero, zero_mul, sub_zero, smul_eq_mul]
   exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 hh.le) (by linarith)
 
-/-- **The Hopf–Lax value along a minimizing segment.** For a `K`-Lipschitz datum and a convex
-Lagrangian with `K ‖w‖ - M ≤ L w`, let `y` attain the minimum in the Hopf–Lax formula at `(t, x)`,
-`t > 0`, where the Hopf–Lax value `u` is differentiable. Then `∂ₜ u + ⟪∇ₓ u, w⟫ = L w` for the
-velocity `w = (x - y) / t` of the segment from `(0, y)` to `(t, x)`. -/
+/-- *The Hopf–Lax value along a minimizing segment.* For a {lean}`K`-Lipschitz datum and a convex
+Lagrangian with $`K \|w\| - M \le L w`, let {lean}`y` attain the minimum in the Hopf–Lax formula at
+$`(t, x)`, $`t > 0`, where the Hopf–Lax value $`u` is differentiable. Then
+$`\partial_t u + \langle \nabla_x u, w \rangle = L(w)` for the velocity $`w = (x - y) / t` of the
+segment from $`(0, y)` to $`(t, x)`. -/
 theorem _root_.LipschitzWith.deriv_hopfLax_add_inner_gradient_eq [CompleteSpace E]
     (hg : LipschitzWith K g) (hL : ∀ w, K * ‖w‖ - M ≤ L w) (hLc : ConvexOn ℝ univ L)
     (ht : 0 < t) {y : E} (hy : hopfLax L g t x = g y + t * L (t⁻¹ • (x - y)))
@@ -170,10 +182,11 @@ theorem _root_.LipschitzWith.deriv_hopfLax_add_inner_gradient_eq [CompleteSpace 
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The Hopf–Lax value solves `∂ₜ u + L* (∇ₓ u) = 0` where it is differentiable.** For a
-Lipschitz datum and a convex superlinear Lagrangian `L` on a finite-dimensional real inner product
-space, at a point `(t, x)` with `t > 0` where the Hopf–Lax value `u` is differentiable,
-`∂ₜ u + L* (∇ₓ u) = 0`, where `L*` is the real Legendre transform of `L`. -/
+/-- *The Hopf–Lax value solves $`\partial_t u + L^*(\nabla_x u) = 0` where it is differentiable.*
+For a Lipschitz datum and a convex superlinear Lagrangian {lean}`L` on a finite-dimensional real
+inner product space, at a point $`(t, x)` with $`t > 0` where the Hopf–Lax value $`u` is
+differentiable, $`\partial_t u + L^*(\nabla_x u) = 0`, where $`L^*` is the real Legendre transform
+of {lean}`L`. -/
 theorem _root_.LipschitzWith.deriv_hopfLax_add_legendreTransformToReal_eq_zero
     (hg : LipschitzWith K g) (hLc : ConvexOn ℝ univ L)
     (hLs : Tendsto (fun w ↦ L w / ‖w‖) (cocompact E) atTop) (ht : 0 < t)
@@ -195,10 +208,11 @@ theorem _root_.LipschitzWith.deriv_hopfLax_add_legendreTransformToReal_eq_zero
 
 variable {H : E → ℝ}
 
-/-- **The Hopf–Lax formula solves the Hamilton–Jacobi equation where it is differentiable.** Let
-`H` be a convex superlinear Hamiltonian on a finite-dimensional real inner product space, `L = H*`
-its real Legendre transform, and `g` a Lipschitz datum. At a point `(t, x)` with `t > 0` where the
-Hopf–Lax value `u` of `g` for the Lagrangian `L` is differentiable, `∂ₜ u + H (∇ₓ u) = 0`. -/
+/-- *The Hopf–Lax formula solves the Hamilton–Jacobi equation where it is differentiable.* Let
+{lean}`H` be a convex superlinear Hamiltonian on a finite-dimensional real inner product space,
+$`L = H^*` its real Legendre transform, and {lean}`g` a Lipschitz datum. At a point $`(t, x)` with
+$`t > 0` where the Hopf–Lax value $`u` of {lean}`g` for the Lagrangian $`L` is differentiable,
+$`\partial_t u + H(\nabla_x u) = 0`. -/
 theorem _root_.LipschitzWith.deriv_hopfLax_legendreTransformToReal_add_eq_zero
     (hg : LipschitzWith K g) (hH : ConvexOn ℝ univ H)
     (hHs : Tendsto (fun p ↦ H p / ‖p‖) (cocompact E) atTop) (ht : 0 < t)
@@ -212,11 +226,12 @@ theorem _root_.LipschitzWith.deriv_hopfLax_legendreTransformToReal_add_eq_zero
     (hHc.upperSemicontinuous.tendsto_legendreTransformToReal_div_norm_cocompact_atTop hfin) ht hu
   rwa [hH.legendreTransformToReal_legendreTransformToReal hHc.lowerSemicontinuous hfin] at h
 
-/-- **The Hopf–Lax formula solves the Hamilton–Jacobi equation almost everywhere.** Let `H` be a
-convex superlinear Hamiltonian on a finite-dimensional real inner product space, `L = H*` its real
-Legendre transform, and `g` a Lipschitz datum. Then the Hopf–Lax value `u` of `g` for the
-Lagrangian `L` satisfies `∂ₜ u + H (∇ₓ u) = 0` at almost every point of the open half-space `t > 0`
-of `ℝ × E`, for any additive Haar measure on `ℝ × E`. -/
+/-- *The Hopf–Lax formula solves the Hamilton–Jacobi equation almost everywhere.* Let {lean}`H` be a
+convex superlinear Hamiltonian on a finite-dimensional real inner product space, $`L = H^*` its real
+Legendre transform, and {lean}`g` a Lipschitz datum. Then the Hopf–Lax value $`u` of {lean}`g` for
+the Lagrangian $`L` satisfies $`\partial_t u + H(\nabla_x u) = 0` at almost every point of the open
+half-space $`t > 0` of $`\mathbb{R} \times E`, for any additive Haar measure on
+$`\mathbb{R} \times E`. -/
 theorem _root_.LipschitzWith.ae_deriv_hopfLax_legendreTransformToReal_add_eq_zero
     [MeasurableSpace E] [BorelSpace E] {μ : Measure (ℝ × E)} [μ.IsAddHaarMeasure]
     (hg : LipschitzWith K g) (hH : ConvexOn ℝ univ H)

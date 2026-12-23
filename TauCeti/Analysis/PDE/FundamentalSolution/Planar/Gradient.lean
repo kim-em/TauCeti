@@ -9,34 +9,40 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient of the planar Newtonian kernel
 
 The full Fréchet derivative of the planar Newtonian kernel away from its pole, the covector
 
-`-(2π ‖z‖²)⁻¹ ⟪z, ·⟫`,
+$`-(2\pi \|z\|^2)^{-1} \langle z, \cdot \rangle`,
 
-and its translates (`TauCeti.hasFDerivAt_planarNewtonianKernel`,
-`TauCeti.fderiv_planarNewtonianKernel_apply`, `TauCeti.hasFDerivAt_planarNewtonianKernel_sub`,
-`TauCeti.fderiv_planarNewtonianKernel_sub_apply`) are in
-`TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic`, where the Laplacian at the pole needs them.
-This file adds the operator norm `(2π ‖z‖)⁻¹` of the gradient and the derivative along an affine
-curve. These inverse-distance estimates are the pointwise kernel input for forming and
-differentiating planar Newtonian potentials.
+and its translates ({name}`TauCeti.hasFDerivAt_planarNewtonianKernel`,
+{name}`TauCeti.fderiv_planarNewtonianKernel_apply`,
+{name}`TauCeti.hasFDerivAt_planarNewtonianKernel_sub`,
+{name}`TauCeti.fderiv_planarNewtonianKernel_sub_apply`) are in
+{module}`TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic`, where the Laplacian at the pole
+needs them. This file adds the operator norm $`(2\pi \|z\|)^{-1}` of the gradient and the derivative
+along an affine curve. These inverse-distance estimates are the pointwise kernel input for forming
+and differentiating planar Newtonian potentials.
 
 The calculation uses Mathlib's derivative of the squared norm and the Fréchet chain rule for the
-real logarithm.  It complements `FundamentalSolution.Planar.Flux`, which computes only the
-derivative in the radial direction needed for the circle flux.
+real logarithm. It complements the planar flux module (FundamentalSolution.Planar.Flux), which
+computes only the derivative in the radial direction needed for the circle flux.
 
 The normalization and inverse-distance gradient formula follow Evans, *Partial Differential
 Equations*, Section 2.2.
 
 ## Main declarations
 
-* `TauCeti.hasDerivAt_planarNewtonianKernel_affine`: the derivative along an affine real curve.
-* `TauCeti.norm_fderiv_planarNewtonianKernel`: the inverse-distance operator norm of the gradient.
-* `TauCeti.norm_fderiv_planarNewtonianKernel_sub`: the same for a kernel with pole `a`.
+* {forward}`TauCeti.hasDerivAt_planarNewtonianKernel_affine`: the derivative along an affine real
+  curve.
+* {forward}`TauCeti.norm_fderiv_planarNewtonianKernel`: the inverse-distance operator norm of the
+  gradient.
+* {forward}`TauCeti.norm_fderiv_planarNewtonianKernel_sub`: the same for a kernel with pole $`a`.
 -/
 
 public section
@@ -60,8 +66,8 @@ theorem hasDerivAt_planarNewtonianKernel_affine (b v : ℂ) {t : ℝ}
   simpa only [Function.comp_def, smul_apply, smul_eq_mul,
     innerSL_apply_apply] using hf.comp_hasDerivAt t hcurve
 
-/-- The operator norm of `fderiv` of the planar Newtonian kernel is the inverse distance (at the
-pole `fderiv` is the default `0`). -/
+/-- The operator norm of {name}`fderiv` of the planar Newtonian kernel is the inverse distance (at
+the pole {name}`fderiv` is the default $`0`). -/
 @[simp]
 theorem norm_fderiv_planarNewtonianKernel (z : ℂ) :
     ‖fderiv ℝ planarNewtonianKernel z‖ = (2 * Real.pi * ‖z‖)⁻¹ := by
@@ -74,8 +80,8 @@ theorem norm_fderiv_planarNewtonianKernel (z : ℂ) :
     abs_of_pos hpi, abs_inv, abs_pow, abs_of_pos hn]
   field_simp
 
-/-- The operator norm of `fderiv` of a planar Newtonian kernel with pole at `a` is the inverse
-distance (at the pole `fderiv` is the default `0`). -/
+/-- The operator norm of {name}`fderiv` of a planar Newtonian kernel with pole at {lean}`a` is the
+inverse distance (at the pole {name}`fderiv` is the default $`0`). -/
 @[simp]
 theorem norm_fderiv_planarNewtonianKernel_sub (z a : ℂ) :
     ‖fderiv ℝ (fun w : ℂ ↦ planarNewtonianKernel (w - a)) z‖ =

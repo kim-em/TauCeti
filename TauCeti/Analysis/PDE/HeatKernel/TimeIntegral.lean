@@ -10,38 +10,42 @@ public import TauCeti.Analysis.PDE.HeatKernel.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.MeasureTheory.Integral.RpowLaplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time integrals of the heat kernel
 
-On a finite-dimensional real inner product space `E` of dimension `d`, this file studies the
-time integrals `∫_t^∞ K_s(x)/s^n ds` of the heat kernel `K_s` for `n ≥ 2`. They appear when a
-kernel built from the heat kernel is integrated in time, for instance the matrix kernel
-`K_t 1 + ∫_t^∞ ∇²K_s ds` of `e^{tΔ}` composed with the Leray projection, whose derivative is the
-Oseen kernel.
+On a finite-dimensional real inner product space $`E` of dimension $`d`, this file studies the time
+integrals $`\int_t^{\infty} K_s(x)/s^n ds` of the heat kernel $`K_s` for $`n \ge 2`. They appear
+when a kernel built from the heat kernel is integrated in time, for instance the matrix kernel
+$`K_t \cdot 1 + \int_t^{\infty} \nabla^2 K_s \, ds` of $`e^{t\Delta}` composed with the Leray
+projection, whose derivative is the Oseen kernel.
 
 ## Main declarations
 
-* `TauCeti.integrableOn_heatKernel_div_pow`, `TauCeti.integral_heatKernel_div_pow_nonneg`: the
-  time integrals exist and are nonnegative.
-* `TauCeti.hasGradientAt_integral_heatKernel_div_pow`: the gradient of the time integral of
-  exponent `n` is `-x/2` times the one of exponent `n + 1`. So the time integrals are smooth in `x`
-  (`TauCeti.contDiff_integral_heatKernel_div_pow`).
-* `TauCeti.integral_heatKernel_div_pow_eq_mul_integral_Ioi_one`: parabolic scaling,
-  `∫_t^∞ K_s(x)/s^n ds = t^(1 - n) (√t)^(-d) ∫_1^∞ K_s(x/√t)/s^n ds`.
-* `TauCeti.integral_heatKernel_div_pow_succ_sub`: the heat equation relates the integrals for
-  `n + 1` and `n + 2`,
-  `(n + d/2) ∫_t^∞ K_s(x)/s^(n+1) ds - ‖x‖²/4 ∫_t^∞ K_s(x)/s^(n+2) ds = K_t(x)/t^n`.
-* `TauCeti.isSymbolAtInfinity_integral_heatKernel_div_pow`: the time integral is a symbol of order
-  `-(d + 2n - 2)` at infinity, so it decays like `‖x‖^(-(d + 2n - 2))` and each derivative gains a
-  further factor `‖x‖⁻¹`.
+* {forward}`TauCeti.integrableOn_heatKernel_div_pow`,
+  {forward}`TauCeti.integral_heatKernel_div_pow_nonneg`: the time integrals exist and are
+  nonnegative.
+* {forward}`TauCeti.hasGradientAt_integral_heatKernel_div_pow`: the gradient of the time integral of
+  exponent $`n` is $`-x/2` times the one of exponent $`n + 1`. So the time integrals are smooth in
+  $`x` ({forward}`TauCeti.contDiff_integral_heatKernel_div_pow`).
+* {forward}`TauCeti.integral_heatKernel_div_pow_eq_mul_integral_Ioi_one`: parabolic scaling,
+  $`\int_t^{\infty} K_s(x)/s^n ds = t^{1 - n} (\sqrt{t})^{-d} \int_1^{\infty} K_s(x/\sqrt{t})/s^n ds`.
+* {forward}`TauCeti.integral_heatKernel_div_pow_succ_sub`: the heat equation relates the integrals
+  for $`n + 1` and $`n + 2`,
+  $`(n + d/2) \int_t^{\infty} K_s(x)/s^{n+1} ds - \|x\|^2/4 \int_t^{\infty} K_s(x)/s^{n+2} ds = K_t(x)/t^n`.
+* {forward}`TauCeti.isSymbolAtInfinity_integral_heatKernel_div_pow`: the time integral is a symbol
+  of order $`-(d + 2n - 2)` at infinity, so it decays like $`\|x\|^{-(d + 2n - 2)}` and each
+  derivative gains a further factor $`\|x\|^{-1}`.
 
 ## Implementation notes
 
-Writing `K_s(x)/s^n = (4π)^(-d/2) s^(-α-1) exp(-‖x‖²/(4s))` with `α = n + d/2 - 1`, the
-substitution `s = 1/σ` bounds the time integrals by `Γ(α) (‖x‖²/4)^(-α)`, which is the decay of
-order zero. The gradient formula then gives the decay of every derivative, by induction on its
-order for all exponents `n` at once.
+Writing $`K_s(x)/s^n = (4\pi)^{-d/2} s^{-\alpha-1} \exp(-\|x\|^2/(4s))` with
+$`\alpha = n + d/2 - 1`, the substitution $`s = 1/\sigma` bounds the time integrals by
+$`\Gamma(\alpha) (\|x\|^2/4)^{-\alpha}`, which is the decay of order zero. The gradient formula then
+gives the decay of every derivative, by induction on its order for all exponents $`n` at once.
 -/
 
 public section
@@ -54,8 +58,8 @@ open MeasureTheory Real Set Filter Topology Asymptotics Bornology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Gaussian domination of the integrand: for `0 < t ≤ s`,
-`|K_s(x) / s ^ n| ≤ (4πt)^(-d/2) s^(-n)`. -/
+/-- Gaussian domination of the integrand: for $`0 < t \le s`,
+$`|K_s(x) / s^n| \le (4\pi t)^{-d/2} s^{-n}`. -/
 private theorem norm_heatKernel_div_pow_le {t s : ℝ} (ht : 0 < t) (hts : t ≤ s) (n : ℕ)
     (x : E) :
     ‖heatKernel s x / s ^ n‖ ≤ (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) * s ^ (-(n : ℝ)) := by
@@ -67,13 +71,14 @@ private theorem norm_heatKernel_div_pow_le {t s : ℝ} (ht : 0 < t) (hts : t ≤
   exact rpow_le_rpow_of_nonpos (by positivity) (by gcongr)
     (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.2 (Nat.cast_nonneg _)) zero_le_two)
 
-/-- The time integrals `∫_t^∞ K_s(x)/s^n ds` are nonnegative. -/
+/-- The time integrals $`\int_t^{\infty} K_s(x)/s^n ds` are nonnegative. -/
 theorem integral_heatKernel_div_pow_nonneg {t : ℝ} (ht : 0 ≤ t) (n : ℕ) (x : E) :
     0 ≤ ∫ s in Ioi t, heatKernel s x / s ^ n :=
   setIntegral_nonneg measurableSet_Ioi fun _ hs =>
     div_nonneg (heatKernel_pos (ht.trans_lt hs) x).le (pow_nonneg (ht.trans_lt hs).le _)
 
-/-- The dominating function `(4πt)^(-d/2) s^(-n)` is integrable on `(t, ∞)` for `n ≥ 2`. -/
+/-- The dominating function $`(4\pi t)^{-d/2} s^{-n}` is integrable on $`(t, \infty)` for
+$`n \ge 2`. -/
 private theorem integrableOn_heatKernel_bound {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 2 ≤ n) :
     IntegrableOn (fun s : ℝ =>
       (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) * s ^ (-(n : ℝ))) (Ioi t) :=
@@ -83,7 +88,7 @@ private theorem integrableOn_heatKernel_bound {t : ℝ} (ht : 0 < t) {n : ℕ} (
 
 variable [FiniteDimensional ℝ E]
 
-/-- For `t > 0` and `n ≥ 2`, `s ↦ K_s(x)/s^n` is integrable on `(t, ∞)`. -/
+/-- For $`t > 0` and $`n \ge 2`, $`s \mapsto K_s(x)/s^n` is integrable on $`(t, \infty)`. -/
 theorem integrableOn_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 2 ≤ n)
     (x : E) : IntegrableOn (fun s : ℝ => heatKernel s x / s ^ n) (Ioi t) := by
   refine (integrableOn_heatKernel_bound (E := E) ht hn).mono' ?_
@@ -94,8 +99,8 @@ theorem integrableOn_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 2
   exact ((hasDerivAt_heatKernel hs x).continuousAt.div (continuousAt_id.pow n)
     (pow_ne_zero _ hs.ne')).continuousWithinAt
 
-/-- **The gradient of the time integrals.** For `t > 0` and `n ≥ 2`, the gradient of
-`x ↦ ∫_t^∞ K_s(x)/s^n ds` is `-(∫_t^∞ K_s(x)/s^(n+1) ds / 2) x`. -/
+/-- *The gradient of the time integrals.* For $`t > 0` and $`n \ge 2`, the gradient of
+$`x \mapsto \int_t^{\infty} K_s(x)/s^n ds` is $`-(\int_t^{\infty} K_s(x)/s^{n+1} ds / 2) x`. -/
 theorem hasGradientAt_integral_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 2 ≤ n)
     (x : E) : HasGradientAt (fun y : E => ∫ s in Ioi t, heatKernel s y / s ^ n)
       (-((∫ s in Ioi t, heatKernel s x / s ^ (n + 1)) / 2) • x) x := by
@@ -135,7 +140,8 @@ theorem hasGradientAt_integral_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : �
     norm_num
     linarith [norm_nonneg x]
 
-/-- For `t > 0` and `n ≥ 2`, the time integral `∫_t^∞ K_s(x)/s^n ds` is smooth in `x`. -/
+/-- For $`t > 0` and $`n \ge 2`, the time integral $`\int_t^{\infty} K_s(x)/s^n ds` is smooth in
+$`x`. -/
 theorem contDiff_integral_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 2 ≤ n)
     {k : ℕ∞} : ContDiff ℝ k fun x : E => ∫ s in Ioi t, heatKernel s x / s ^ n := by
   refine contDiff_all_iff_nat.2 (fun m => ?_) k
@@ -149,8 +155,9 @@ theorem contDiff_integral_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : ℕ} (h
       (((ih (hn.trans n.le_succ)).div_const 2).neg.smul contDiff_id)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Parabolic scaling of the time integrals.** For `t > 0`, substituting `s = tσ` gives
-`∫_t^∞ K_s(x)/s^n ds = t^(1 - n) (√t)^(-d) ∫_1^∞ K_s(x/√t)/s^n ds`. -/
+/-- *Parabolic scaling of the time integrals.* For $`t > 0`, substituting $`s = t\sigma` gives
+$`\int_t^{\infty} K_s(x)/s^n ds = t^{1 - n} (\sqrt{t})^{-d} \int_1^{\infty} K_s(x/\sqrt{t})/s^n ds`.
+-/
 theorem integral_heatKernel_div_pow_eq_mul_integral_Ioi_one {t : ℝ} (ht : 0 < t) (n : ℕ) (x : E) :
     ∫ s in Ioi t, heatKernel s x / s ^ n =
       t / t ^ n * (√t)⁻¹ ^ Module.finrank ℝ E *
@@ -170,8 +177,9 @@ theorem integral_heatKernel_div_pow_eq_mul_integral_Ioi_one {t : ℝ} (ht : 0 < 
   linarith
 
 omit [FiniteDimensional ℝ E] in
-/-- The Gamma-function bound on the time integrals: for `x ≠ 0`, extending the integral to
-`(0, ∞)` and substituting `s = 1/σ` gives `Γ(α) (‖x‖²/4)^(-α)` with `α = n + d/2 - 1`. -/
+/-- The Gamma-function bound on the time integrals: for $`x \ne 0`, extending the integral to
+$`(0, \infty)` and substituting $`s = 1/\sigma` gives $`\Gamma(\alpha) (\|x\|^2/4)^{-\alpha}` with
+$`\alpha = n + d/2 - 1`. -/
 private theorem integral_heatKernel_div_pow_le_of_ne_zero {t : ℝ} (ht : 0 < t) {n : ℕ}
     (hn : 2 ≤ n) {x : E} (hx : x ≠ 0) :
     ∫ s in Ioi t, heatKernel s x / s ^ n ≤
@@ -210,9 +218,9 @@ private theorem integral_heatKernel_div_pow_le_of_ne_zero {t : ℝ} (ht : 0 < t)
         rw [integral_rpow_mul_exp_neg_div_Ioi hα hb, one_div, inv_rpow hb.le, ← rpow_neg hb.le]
         ring
 
-/-- **The time integrals are related by the heat equation.** For `t > 0` and `n ≥ 1`,
-`(n + d/2) ∫_t^∞ K_s(x)/s^(n+1) ds - ‖x‖²/4 ∫_t^∞ K_s(x)/s^(n+2) ds = K_t(x)/t^n`, since the
-integrand is the time derivative of `-K_s(x)/s^n`. -/
+/-- *The time integrals are related by the heat equation.* For $`t > 0` and $`n \ge 1`,
+$`(n + d/2) \int_t^{\infty} K_s(x)/s^{n+1} ds - \|x\|^2/4 \int_t^{\infty} K_s(x)/s^{n+2} ds = K_t(x)/t^n`,
+since the integrand is the time derivative of $`-K_s(x)/s^n`. -/
 theorem integral_heatKernel_div_pow_succ_sub {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 1 ≤ n) (x : E) :
     (n + Module.finrank ℝ E / 2) * (∫ s in Ioi t, heatKernel s x / s ^ (n + 1)) -
       ‖x‖ ^ 2 / 4 * (∫ s in Ioi t, heatKernel s x / s ^ (n + 2)) = heatKernel t x / t ^ n := by
@@ -248,7 +256,7 @@ theorem integral_heatKernel_div_pow_succ_sub {t : ℝ} (ht : 0 < t) {n : ℕ} (h
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- The time integral of exponent `n` is `O(‖x‖^(-(d + 2n - 2)))` at infinity. -/
+/-- The time integral of exponent {lean}`n` is $`O(\|x\|^{-(d + 2n - 2)})` at infinity. -/
 private theorem isBigO_integral_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 2 ≤ n) :
     (fun x : E => ∫ s in Ioi t, heatKernel s x / s ^ n) =O[cobounded E]
       fun x => ‖x‖ ^ (-(Module.finrank ℝ E + 2 * n - 2 : ℝ)) := by
@@ -266,9 +274,9 @@ private theorem isBigO_integral_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : �
     norm_of_nonneg (by positivity), mul_assoc, ← hpow]
   exact integral_heatKernel_div_pow_le_of_ne_zero ht hn hx
 
-/-- **Decay of the time integrals.** For `t > 0` and `n ≥ 2`, the time integral
-`x ↦ ∫_t^∞ K_s(x)/s^n ds` is a symbol of order `-(d + 2n - 2)` at infinity, where `d = dim E`: its
-`j`-th derivative is `O(‖x‖^(-(d + 2n - 2) - j))` for every `j`. -/
+/-- *Decay of the time integrals.* For $`t > 0` and $`n \ge 2`, the time integral
+$`x \mapsto \int_t^{\infty} K_s(x)/s^n ds` is a symbol of order $`-(d + 2n - 2)` at infinity, where
+$`d = \dim E`: its $`j`-th derivative is $`O(\|x\|^{-(d + 2n - 2) - j})` for every $`j`. -/
 theorem isSymbolAtInfinity_integral_heatKernel_div_pow {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 2 ≤ n)
     (k : ℕ) : IsSymbolAtInfinity k (-(Module.finrank ℝ E + 2 * n - 2 : ℝ))
       fun x : E => ∫ s in Ioi t, heatKernel s x / s ^ n := by

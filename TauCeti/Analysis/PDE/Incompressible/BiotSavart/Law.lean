@@ -19,50 +19,57 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.BallAverage
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Biot–Savart law in every dimension
 
-Let `E` be a finite-dimensional real inner product space of dimension `d`. A velocity field is
-recovered from its vorticity tensor `Ω = ∇u - (∇u)†` by convolution with the divergence kernel
-`G x = x / (d μ(B(0, 1)) ‖x‖ᵈ)` (`TauCeti.divergenceKernel`):
+Let $`E` be a finite-dimensional real inner product space of dimension $`d`. A velocity field is
+recovered from its vorticity tensor $`\Omega = \nabla u - (\nabla u)^\dagger` by convolution with
+the divergence kernel $`G(x) = x / (d \, \mu(B(0, 1)) \, \|x\|^d)`
+({name}`TauCeti.divergenceKernel`):
 
-`u x = ∫ Ω y (G (x - y)) dy` for almost every `x`,
+$`u(x) = \int \Omega(y)(G(x - y)) \, dy` for almost every $`x`,
 
-whenever `u ∈ Lᵖ` for some `1 ≤ p < ∞`, `u` is solenoidal, and `Ω` is integrable. The operator
-`Ω y` is applied to the vector `G (x - y)`, so the right-hand side is the convolution of `Ω` and
-`G` for the evaluation pairing. In an oriented plane `Ω = ω J` with the quarter turn `J`, and in
-three dimensions `Ω h = ω × h`; these give the classical laws with the kernels
-`J x / (2π ‖x‖²)` and `x / (4π ‖x‖³)`.
+whenever $`u \in L^p` for some $`1 \le p < \infty`, $`u` is solenoidal, and $`\Omega` is integrable.
+The operator $`\Omega y` is applied to the vector $`G(x - y)`, so the right-hand side is the
+convolution of $`\Omega` and $`G` for the evaluation pairing. In an oriented plane
+$`\Omega = \omega J` with the quarter turn $`J`, and in three dimensions
+$`\Omega h = \omega \times h`; these give the classical laws with the kernels
+$`J x / (2\pi \|x\|^2)` and $`x / (4\pi \|x\|^3)`.
 
-Some decay of `u` is needed: a nonzero constant field is solenoidal with `Ω = 0`, and it is
-excluded because `p < ∞`.
+Some decay of $`u` is needed: a nonzero constant field is solenoidal with $`\Omega = 0`, and it is
+excluded because $`p < \infty`.
 
 ## Main results
 
-* `TauCeti.IsSolenoidalOn.ae_eq_convolution_divergenceKernel`: the law for a field whose
+* {forward}`TauCeti.IsSolenoidalOn.ae_eq_convolution_divergenceKernel`: the law for a field whose
   vorticity is an integrable function in the sense of distributions, with no weak derivative.
-* `TauCeti.HasWeakFDerivOn.ae_eq_convolution_divergenceKernel`: the law for a field with a weak
-  derivative `U` and vorticity `U - U†`.
+* {forward}`TauCeti.HasWeakFDerivOn.ae_eq_convolution_divergenceKernel`: the law for a field with a
+  weak derivative $`U` and vorticity $`U - U^\dagger`.
 
 ## The argument
 
-Let `φ` be a test function and `W = φ ⋆ G`. Its derivative is symmetric with trace `φ`, and
-`W = O(‖y‖ ^ (1 - d))` at infinity. Since `G` is odd, pairing the right-hand side of the law with
-`φ` gives `-∫ Ω W`, so the claim is `∫ ⟪Ω W, e⟫ = -∫ φ ⟪u, e⟫` for every vector `e`. If `W` had
-compact support, integration by parts would give
+Let $`\varphi` be a test function and $`W = \varphi \star G`. Its derivative is symmetric with trace
+$`\varphi`, and $`W = O(\|y\|^{1 - d})` at infinity. Since $`G` is odd, pairing the right-hand side
+of the law with $`\varphi` gives $`-\int \Omega W`, so the claim is
+$`\int \langle \Omega W, e \rangle = -\int \varphi \langle u, e \rangle` for every vector $`e`. If
+$`W` had compact support, integration by parts would give
 
-`∫ ⟪Ω W, e⟫ = ∫ ⟪u, DW e⟫ - ∫ (tr DW) ⟪u, e⟫`,
+$`\int \langle \Omega W, e \rangle = \int \langle u, DW e \rangle - \int (\operatorname{tr} DW) \langle u, e \rangle`,
 
-where `DW e = ∇⟪W, e⟫` by symmetry, so the first term vanishes because `u` is solenoidal. In
-general, this is applied to `χ W` for a cutoff `χ` at scale `r`. The remaining terms are at most
-a multiple of `∫ ‖Dχ‖ ‖W‖ ‖u‖`. On the shell `r < ‖x‖ ≤ 2 r` the factor `‖Dχ‖ ‖W‖` is
-`O(r ^ (-d))`, so they are bounded by the average of `‖u‖` over a ball of radius `3 r`, which
-tends to zero as `r → ∞` because `u ∈ Lᵖ` with `p < ∞`.
+where $`DW e = \nabla \langle W, e \rangle` by symmetry, so the first term vanishes because $`u` is
+solenoidal. In general, this is applied to $`\chi W` for a cutoff $`\chi` at scale $`r`. The
+remaining terms are at most a multiple of $`\int \|D\chi\| \|W\| \|u\|`. On the shell
+$`r < \|x\| \le 2 r` the factor $`\|D\chi\| \|W\|` is $`O(r^{-d})`, so they are bounded by the
+average of $`\|u\|` over a ball of radius $`3 r`, which tends to zero as $`r \to \infty` because
+$`u \in L^p` with $`p < \infty`.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press (2002), Propositions 2.1 and 2.16 (the laws in two and three dimensions, for smooth
   decaying vorticity).
 -/
@@ -78,8 +85,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   {u : E → E} {A : E → E →L[ℝ] E}
 
-/-- The distributional identity `⟪A a, b⟫ = ∂_a ⟪u, b⟫ - ∂_b ⟪u, a⟫` for the vorticity, tested
-against a vector field instead of a scalar function. -/
+/-- The distributional identity
+$`\langle A a, b \rangle = \partial_a \langle u, b \rangle - \partial_b \langle u, a \rangle` for
+the vorticity, tested against a vector field instead of a scalar function. -/
 private theorem integral_inner_apply_testField
     (hu : LocallyIntegrable u μ) (hA : LocallyIntegrable A μ)
     (hcurl : ∀ (φ : 𝓓((⊤ : Opens E), ℝ)) (a b : E), ∫ x, φ x * ⟪A x a, b⟫_ℝ ∂μ =
@@ -128,7 +136,7 @@ private theorem integral_inner_apply_testField
 variable [μ.IsAddHaarMeasure]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The terms left over by the cutoff are at most `3 ‖e‖ ‖Dχ‖ ‖W‖ ‖u‖`. -/
+/-- The terms left over by the cutoff are at most $`3 \|e\| \|D\chi\| \|W\| \|u\|`. -/
 private theorem norm_cutoff_terms_le (L : E →L[ℝ] ℝ) (e u W : E) :
     ‖L e * ⟪u, W⟫_ℝ - L W * ⟪u, e⟫_ℝ - ⟪W, e⟫_ℝ * L u‖ ≤ 3 * ‖e‖ * (‖L‖ * ‖W‖ * ‖u‖) := by
   have h (v w z : E) : ‖L v * ⟪w, z⟫_ℝ‖ ≤ ‖L‖ * ‖v‖ * (‖w‖ * ‖z‖) := by
@@ -139,9 +147,9 @@ private theorem norm_cutoff_terms_le (L : E →L[ℝ] ℝ) (e u W : E) :
   linarith [h e u W, h W u e, h u W e]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The pointwise identity behind the localized law: if `DW` is symmetric with trace `φ`, then
-in the combination on the left all second-order terms cancel, and only terms with a derivative on
-the cutoff `χ` remain. -/
+/-- The pointwise identity behind the localized law: if $`DW` is symmetric with trace $`\varphi`,
+then in the combination on the left all second-order terms cancel, and only terms with a derivative
+on the cutoff {lean}`χ` remain. -/
 private theorem cutoff_terms_eq {W : E → E} {χ : E → ℝ} {x : E} {t : ℝ}
     (hW : DifferentiableAt ℝ W x) (hχ : DifferentiableAt ℝ χ x)
     (hsymm : ∀ v w, ⟪fderiv ℝ W x w, v⟫_ℝ = ⟪fderiv ℝ W x v, w⟫_ℝ)
@@ -171,9 +179,11 @@ private theorem cutoff_terms_eq {W : E → E} {χ : E → ℝ} {x : E} {t : ℝ}
   ring
 
 omit [μ.IsAddHaarMeasure] in
-/-- **The localized law.** Let `W` be a smooth field whose derivative is symmetric with trace `φ`.
-For a solenoidal field `u` with distributional vorticity `A` and a cutoff `χ`, the sum of
-`∫ χ ⟪A W, e⟫` and `∫ χ φ ⟪u, e⟫` only involves the derivative of the cutoff. -/
+/-- *The localized law.* Let {lean}`W` be a smooth field whose derivative is symmetric with trace
+{lean}`φ`. For a solenoidal field {lean}`u` with distributional vorticity {lean}`A` and a cutoff
+{lean}`χ`, the sum of $`\int \chi \langle A W, e \rangle` and
+$`\int \chi \varphi \langle u, e \rangle` only involves the derivative of the cutoff.
+-/
 private theorem integral_cutoff_add_eq (hul : LocallyIntegrable u μ) (hu : IsSolenoidalOn μ ⊤ u)
     (hA : LocallyIntegrable A μ)
     (hcurl : ∀ (φ : 𝓓((⊤ : Opens E), ℝ)) (a b : E), ∫ x, φ x * ⟪A x a, b⟫_ℝ ∂μ =
@@ -219,9 +229,10 @@ private theorem integral_cutoff_add_eq (hul : LocallyIntegrable u μ) (hu : IsSo
         exact integral_congr_ae (ae_of_all _ fun x ↦ cutoff_terms_eq
           (hW.differentiable (by simp) x) (hχ.differentiable (by simp) x) (hsymm x) (htr x) e (u x))
 
-/-- **The error of the localized law at scale `r`.** If `‖W y‖ ≤ C ‖y‖ ^ (1 - d)` for `‖y‖ ≥ r`
-and `χ` is a cutoff with `‖Dχ‖ ≤ D / r` and `Dχ = 0` outside the shell `r < ‖x‖ ≤ 2 r`, then
-`∫ ‖Dχ‖ ‖W‖ ‖u‖` is at most a multiple of the average of `‖u‖` over the ball of radius `3 r`. -/
+/-- *The error of the localized law at scale {lean}`r`.* If $`\|W y\| \le C \|y\|^{1 - d}` for
+$`\|y\| \ge r` and {lean}`χ` is a cutoff with $`\|D\chi\| \le D / r` and $`D\chi = 0` outside the
+shell $`r < \|x\| \le 2 r`, then $`\int \|D\chi\| \|W\| \|u\|` is at most a multiple of the average
+of $`\|u\|` over the ball of radius $`3 r`. -/
 private theorem integral_cutoff_error_le [Nontrivial E] (hul : LocallyIntegrable u μ)
     {W : E → E} {χ : E → ℝ} {C D r : ℝ} (hC : 0 ≤ C) (hD : 0 ≤ D) (hr : 0 < r)
     (hW : ∀ y, r ≤ ‖y‖ → ‖W y‖ ≤ C * ‖y‖ ^ (1 - (finrank ℝ E : ℝ)))
@@ -262,9 +273,10 @@ private theorem integral_cutoff_error_le [Nontrivial E] (hul : LocallyIntegrable
     setAverage_eq, hvol, smul_eq_mul]
   field_simp
 
-/-- **Removing the cutoff.** Let `W` be a smooth field whose derivative is symmetric with trace
-`φ`, with `W = O(‖y‖ ^ (1 - d))` at infinity. If `u ∈ Lᵖ`, `1 ≤ p < ∞`, is solenoidal with
-distributional vorticity `A`, then `∫ ⟪A W, e⟫ = -∫ φ ⟪u, e⟫`. -/
+/-- *Removing the cutoff.* Let {lean}`W` be a smooth field whose derivative is symmetric with trace
+{lean}`φ`, with $`W = O(\|y\|^{1 - d})` at infinity. If $`u \in L^p`, $`1 \le p < \infty`, is
+solenoidal with distributional vorticity {lean}`A`, then
+$`\int \langle A W, e \rangle = -\int \varphi \langle u, e \rangle`. -/
 private theorem integral_inner_apply_add_eq_zero [Nontrivial E] (hu : IsSolenoidalOn μ ⊤ u)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ⊤) (hup : MemLp u p μ) (hA : LocallyIntegrable A μ)
     (hcurl : ∀ (φ : 𝓓((⊤ : Opens E), ℝ)) (a b : E), ∫ x, φ x * ⟪A x a, b⟫_ℝ ∂μ =
@@ -317,10 +329,12 @@ private theorem integral_inner_apply_add_eq_zero [Nontrivial E] (hu : IsSolenoid
   exact integral_cutoff_error_le hul hC hD (hr n) (fun y hy ↦ hdecay y (hRr.trans hy)) hχ'
     fun x ↦ (hdχ n x).fderiv ▸ hχD n x
 
-/-- **The Biot–Savart law for distributional vorticity.** Let `u ∈ Lᵖ`, `1 ≤ p < ∞`, be
-solenoidal, and let its vorticity be an integrable operator field `A` in the sense of
-distributions: `⟪A a, b⟫ = ∂_a ⟪u, b⟫ - ∂_b ⟪u, a⟫` for all vectors `a` and `b`. Then
-`u x = ∫ A y (G (x - y)) dy` for almost every `x`, where `G` is the divergence kernel. -/
+/-- *The Biot–Savart law for distributional vorticity.* Let $`u \in L^p`, $`1 \le p < \infty`, be
+solenoidal, and let its vorticity be an integrable operator field {lean}`A` in the sense of
+distributions:
+$`\langle A a, b \rangle = \partial_a \langle u, b \rangle - \partial_b \langle u, a \rangle` for
+all vectors $`a` and $`b`. Then $`u(x) = \int A(y)(G(x - y)) \, dy` for almost every $`x`, where
+$`G` is the divergence kernel. -/
 theorem IsSolenoidalOn.ae_eq_convolution_divergenceKernel (hu : IsSolenoidalOn μ ⊤ u)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ⊤) (hup : MemLp u p μ) (hA : Integrable A μ)
     (hcurl : ∀ (φ : 𝓓((⊤ : Opens E), ℝ)) (a b : E), ∫ x, φ x * ⟪A x a, b⟫_ℝ ∂μ =
@@ -357,9 +371,10 @@ theorem IsSolenoidalOn.ae_eq_convolution_divergenceKernel (hu : IsSolenoidalOn �
   simp only [ContinuousLinearMap.id_apply]
   rw [inner_zero_left, inner_add_left, hφe, hAe, add_comm, key]
 
-/-- **The Biot–Savart law** in every dimension. Let `u ∈ Lᵖ`, `1 ≤ p < ∞`, be a solenoidal field
-with weak derivative `U`, and suppose that its vorticity `Ω = U - U†` is integrable. Then
-`u x = ∫ Ω y (G (x - y)) dy` for almost every `x`, where `G` is the divergence kernel. -/
+/-- *The Biot–Savart law* in every dimension. Let $`u \in L^p`, $`1 \le p < \infty`, be a solenoidal
+field with weak derivative {lean}`U`, and suppose that its vorticity $`\Omega = U - U^\dagger` is
+integrable. Then $`u(x) = \int \Omega(y)(G(x - y)) \, dy` for almost every $`x`, where $`G` is the
+divergence kernel. -/
 theorem HasWeakFDerivOn.ae_eq_convolution_divergenceKernel {U : E → E →L[ℝ] E}
     (hU : HasWeakFDerivOn μ ⊤ u U) (hu : IsSolenoidalOn μ ⊤ u) {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hp' : p ≠ ⊤) (hup : MemLp u p μ)

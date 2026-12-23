@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.Harmonic.Poisson
 public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harnack's inequality on a planar disk
@@ -20,23 +23,25 @@ The Poisson formula first gives the estimate for a function that is harmonic on 
 continuous on its closure and nonnegative on the boundary circle.  Applying this result on
 concentric intermediate disks and passing to the outer radius gives the usual formulation for a
 nonnegative harmonic function on an open disk.  The pairwise form on a closed subdisk has the
-standard constant `((R + r) / (R - r)) ^ 2`.
+standard constant $`((R + r) / (R - r))^2`.
 
-The argument is the classical Poisson-kernel proof; see Evans, *Partial Differential Equations*,
+The argument is the classical Poisson-kernel proof; see Evans, _Partial Differential Equations_,
 Chapter 2, Section 2.2.
 
 ## Main declarations
 
-* `InnerProductSpace.HarmonicOnNhd.harnack_inequality_center`: the sharp two-sided comparison
-  with the value at the center of a disk.
-* `InnerProductSpace.HarmonicOnNhd.harnack_inequality`: any two values on a smaller closed disk
-  differ by at most the standard Harnack factor.
-* `InnerProductSpace.HarmonicOnNhd.eqOn_zero_of_nonneg_of_eq_zero`: a nonnegative harmonic
+* {forward}`InnerProductSpace.HarmonicOnNhd.harnack_inequality_center`: the sharp two-sided
+  comparison with the value at the center of a disk.
+* {forward}`InnerProductSpace.HarmonicOnNhd.harnack_inequality`: any two values on a smaller closed
+  disk differ by at most the standard Harnack factor.
+* {forward}`InnerProductSpace.HarmonicOnNhd.eqOn_zero_of_nonneg_of_eq_zero`: a nonnegative harmonic
   function that vanishes at an interior point vanishes throughout the disk.
 
-Each has a counterpart in the `InnerProductSpace.HarmonicContOnCl` namespace, with suffix
-`_of_nonneg_on_sphere`, for a function continuous on the closed disk and nonnegative only on its
-boundary circle.
+Each has a counterpart in the {name}`InnerProductSpace.HarmonicContOnCl` namespace, for a function
+continuous on the closed disk and nonnegative only on its boundary circle:
+{forward}`InnerProductSpace.HarmonicContOnCl.harnack_inequality_center_of_nonneg_on_sphere`,
+{forward}`InnerProductSpace.HarmonicContOnCl.harnack_inequality_of_nonneg_on_sphere` and
+{forward}`InnerProductSpace.HarmonicContOnCl.eqOn_zero_of_nonneg_on_sphere_of_eq_zero`.
 -/
 
 public section
@@ -56,13 +61,12 @@ private lemma le_harnack_factor_mul_of_mul_le {R d a b : ℝ} (hd : 0 ≤ d) (hd
 
 variable {f : ℂ → ℝ} {c w : ℂ} {R : ℝ}
 
-/-- **The centered Harnack inequality on a planar disk.**
+/-- *The centered Harnack inequality on a planar disk.*
 
-If `f` is harmonic on the open disk of radius `R` about `c`, continuous on its closure and
-nonnegative on its boundary circle, then every `w` in the open disk satisfies
+If {lean}`f` is harmonic on the open disk of radius {lean}`R` about {lean}`c`, continuous on its
+closure and nonnegative on its boundary circle, then every {lean}`w` in the open disk satisfies
 
-`(R - ‖w - c‖) / (R + ‖w - c‖) * f c ≤ f w
-  ≤ (R + ‖w - c‖) / (R - ‖w - c‖) * f c`. -/
+{lean}`(R - ‖w - c‖) / (R + ‖w - c‖) * f c ≤ f w ∧ f w ≤ (R + ‖w - c‖) / (R - ‖w - c‖) * f c`. -/
 theorem _root_.InnerProductSpace.HarmonicContOnCl.harnack_inequality_center_of_nonneg_on_sphere
     (hf : HarmonicContOnCl f (ball c R)) (hnonneg : ∀ z ∈ sphere c R, 0 ≤ f z)
     (hw : w ∈ ball c R) :
@@ -106,13 +110,13 @@ theorem _root_.InnerProductSpace.HarmonicContOnCl.nonneg_of_nonneg_on_sphere
   refine (mul_nonneg ?_ hfc).trans (hf.harnack_inequality_center_of_nonneg_on_sphere hnonneg hw).1
   exact div_nonneg (by linarith) (by linarith [norm_nonneg (w - c)])
 
-/-- **The centered Harnack inequality on an open planar disk.**
+/-- *The centered Harnack inequality on an open planar disk.*
 
-If `f` is harmonic and nonnegative throughout the open disk of radius `R` about `c`, then
-every `w` in the disk satisfies the sharp two-sided comparison with `f c`
+If {lean}`f` is harmonic and nonnegative throughout the open disk of radius {lean}`R` about
+{lean}`c`, then every {lean}`w` in the disk satisfies the sharp two-sided comparison with
+{lean}`f c`
 
-`(R - ‖w - c‖) / (R + ‖w - c‖) * f c ≤ f w
-  ≤ (R + ‖w - c‖) / (R - ‖w - c‖) * f c`. -/
+{lean}`(R - ‖w - c‖) / (R + ‖w - c‖) * f c ≤ f w ∧ f w ≤ (R + ‖w - c‖) / (R - ‖w - c‖) * f c`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.harnack_inequality_center
     (hf : HarmonicOnNhd f (ball c R)) (hnonneg : ∀ z ∈ ball c R, 0 ≤ f z) (hw : w ∈ ball c R) :
     (R - ‖w - c‖) / (R + ‖w - c‖) * f c ≤ f w ∧
@@ -132,12 +136,12 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.harnack_inequality_center
   · refine ge_of_tendsto (Tendsto.mono_left ?_ nhdsWithin_le_nhds) (hρ.mono fun _ ↦ And.right)
     exact ContinuousAt.tendsto (by fun_prop (disch := exact (sub_pos.2 hdR).ne'))
 
-/-- **Harnack's inequality on a smaller closed disk.**
+/-- *Harnack's inequality on a smaller closed disk.*
 
-If `f` is harmonic and nonnegative throughout `ball c R` and `r < R`, then for any
-`x, y ∈ closedBall c r`,
+If {lean}`f` is harmonic and nonnegative throughout {lean}`ball c R` and $`r < R`, then for any
+$`x, y \in \operatorname{closedBall}(c, r)`,
 
-`f x ≤ ((R + r) / (R - r)) ^ 2 * f y`. -/
+{lean}`f x ≤ ((R + r) / (R - r)) ^ 2 * f y`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.harnack_inequality
     (hf : HarmonicOnNhd f (ball c R)) (hnonneg : ∀ z ∈ ball c R, 0 ≤ f z) {r : ℝ} (hrR : r < R)
     {x y : ℂ} (hx : x ∈ closedBall c r) (hy : y ∈ closedBall c r) :
@@ -159,12 +163,12 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.harnack_inequality
     _ ≤ (R + r) / (R - r) * ((R + r) / (R - r) * f y) := by gcongr; linarith
     _ = ((R + r) / (R - r)) ^ 2 * f y := by ring
 
-/-- **Harnack's inequality on a smaller closed disk, from boundary nonnegativity.**
+/-- *Harnack's inequality on a smaller closed disk, from boundary nonnegativity.*
 
-If `f` is harmonic on `ball c R`, continuous on its closure and nonnegative on its boundary
-circle, and `r < R`, then for any `x, y ∈ closedBall c r`,
+If {lean}`f` is harmonic on {lean}`ball c R`, continuous on its closure and nonnegative on its
+boundary circle, and $`r < R`, then for any $`x, y \in \operatorname{closedBall}(c, r)`,
 
-`f x ≤ ((R + r) / (R - r)) ^ 2 * f y`. -/
+{lean}`f x ≤ ((R + r) / (R - r)) ^ 2 * f y`. -/
 theorem _root_.InnerProductSpace.HarmonicContOnCl.harnack_inequality_of_nonneg_on_sphere
     (hf : HarmonicContOnCl f (ball c R)) (hnonneg : ∀ z ∈ sphere c R, 0 ≤ f z) {r : ℝ}
     (hrR : r < R) {x y : ℂ} (hx : x ∈ closedBall c r) (hy : y ∈ closedBall c r) :

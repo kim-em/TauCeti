@@ -19,125 +19,147 @@ import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak maximum principle for elliptic operators in non-divergence form
 
-Let `K` be a compact subset of `ℝⁿ = EuclideanSpace ℝ ι`. This file proves the classical weak
-maximum principle for the second-order operator in non-divergence form
+Let $`K` be a compact subset of $`\mathbb{R}^n` ({name}`EuclideanSpace` over $`\mathbb{R}` indexed
+by $`\iota`). This file proves the classical weak maximum principle for the second-order operator in
+non-divergence form
 
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu`
+$`L u = \sum_{ij} a^{ij} \partial_i\partial_j u + b^i \partial_i u`
 
-with a variable coefficient matrix `a`, elliptic with constant `λ > 0` in the sense that
-`λ ‖ξ‖² ≤ ξᵀ a(x) ξ`, and a drift `b` bounded by `β`, both on the interior of `K`. In Lean,
-`∂ᵢ∂ⱼu` at `x` is `fderiv ℝ (fderiv ℝ u) x eᵢ eⱼ` for the standard basis vectors
-`eᵢ = EuclideanSpace.single i 1`, and `bⁱ ∂ᵢu` is `fderiv ℝ u x (b x)`.
+with a variable coefficient matrix $`a`, elliptic with constant $`\lambda > 0` in the sense that
+$`\lambda \|\xi\|^2 \le \xi^T a(x) \xi`, and a drift $`b` bounded by $`\beta`, both on the interior
+of $`K`. In Lean, $`\partial_i\partial_j u` at $`x` is
+$`\operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, u), x, e_i, e_j)` for the
+standard basis vectors $`e_i = \operatorname{single}(i, 1)` ({name}`EuclideanSpace.single`), and
+$`b^i \partial_i u` is $`\operatorname{fderiv}(\mathbb{R}, u, x, b(x))`.
 
-If `c ≥ 0` and a function `u`, continuous on `K` and `C²` in its interior, satisfies
-`c u ≤ L u` there, then every nonnegative upper bound for `u` on `frontier K` bounds `u` on all of
-`K`. The coefficients need no regularity, not even measurability, since the argument is pointwise;
-`a` need not be symmetric; and nothing beyond `c ≥ 0` is asked of the zeroth-order coefficient.
+If $`c \ge 0` and a function $`u`, continuous on $`K` and $`C^2` in its interior, satisfies
+$`c u \le L u` there, then every nonnegative upper bound for $`u` on $`\operatorname{frontier}(K)`
+bounds $`u` on all of $`K`. The coefficients need no regularity, not even measurability, since the
+argument is pointwise; $`a` need not be symmetric; and nothing beyond $`c \ge 0` is asked of the
+zeroth-order coefficient.
 
 The principle, the comparison principle and uniqueness for the Dirichlet problem also hold in
-Gilbarg–Trudinger's form, on a bounded open set `Ω` for `u ∈ C²(Ω) ∩ C⁰(closure Ω)`: continuous on
-`closure Ω`, `C²` on `Ω`, with every hypothesis imposed on `Ω` only and the boundary values taken
-on `frontier Ω`. This is the general form, and the one on `K` is its case `Ω = interior K`. It says
-more when `interior (closure Ω)` is larger than `Ω`, as for a disc with a slit removed, where
-nothing is assumed of `u` along the slit beyond continuity.
+Gilbarg–Trudinger's form, on a bounded open set $`\Omega` for
+$`u \in C^2(\Omega) \cap C^0(\operatorname{closure}(\Omega))`: continuous on
+$`\operatorname{closure}(\Omega)`, $`C^2` on $`\Omega`, with every hypothesis imposed on $`\Omega`
+only and the boundary values taken on $`\operatorname{frontier}(\Omega)`. This is the general form,
+and the one on $`K` is its case $`\Omega = \operatorname{interior}(K)`. It says more when
+$`\operatorname{interior}(\operatorname{closure}(\Omega))` is larger than $`\Omega`, as for a disc
+with a slit removed, where nothing is assumed of $`u` along the slit beyond continuity.
 
 The minimum principle and the two-sided bound for solutions follow, and so does the quantitative
-form: if instead
-`c u - F ≤ L u` for a constant `F ≥ 0`, then `u ≤ m + (exp ((β / λ + 1) diam K) - 1) F / λ`, with
-a constant depending only on `β / λ`, `λ` and the diameter of `K`. Applied to `-u` it gives the
-matching lower bound, and together the two give the bound on `sup |u|` in terms of
-`sup_{frontier K} |u|` and `sup |L u - c u|` that the Schauder theory of the Dirichlet problem uses.
+form: if instead $`c u - F \le L u` for a constant $`F \ge 0`, then
+$`u \le m + (\exp((\beta / \lambda + 1) \operatorname{diam}(K)) - 1) F / \lambda`, with a constant
+depending only on $`\beta / \lambda`, $`\lambda` and the diameter of $`K`. Applied to $`-u` it gives
+the matching lower bound, and together the two give the bound on $`\sup |u|` in terms of
+$`\sup_{\operatorname{frontier}(K)} |u|` and $`\sup |L u - c u|` that the Schauder theory of the
+Dirichlet problem uses.
 
 Only the lower ellipticity bound is used, so a coefficient field with
-`TauCeti.PDE.UniformlyEllipticOn (interior K) a λ Λ` supplies the hypotheses through
-`UniformlyEllipticOn.pos` and `UniformlyEllipticOn.lower_bound`. The same principles with a
-positive function `λ` in place of the constant, under the structural condition `‖b‖ ≤ β λ`, are in
-`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.VariableEllipticity`.
+$`\operatorname{UniformlyEllipticOn}(\operatorname{interior}(K), a, \lambda, \Lambda)` supplies the
+hypotheses through {name (full := TauCeti.PDE.UniformlyEllipticOn.pos)}`UniformlyEllipticOn.pos` and
+{name (full := TauCeti.PDE.UniformlyEllipticOn.lower_bound)}`UniformlyEllipticOn.lower_bound`. The
+same principles with a positive function $`\lambda` in place of the constant, under the structural
+condition $`\|b\| \le \beta \lambda`, are in
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.VariableEllipticity`.
 
-The Laplacian is the case `a = 1`, treated in
-`TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple`. The weak maximum
-principle for weak solutions of equations in divergence form is
-`TauCeti.Analysis.PDE.MaximumPrinciple.Weak`; neither form of the principle implies the other.
+The Laplacian is the case $`a = 1`, treated in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple`. The weak
+maximum principle for weak solutions of equations in divergence form is
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.Weak`; neither form of the principle implies
+the other.
 
 ## The argument
 
-At an interior local maximum of a `C²` function the gradient vanishes and the Hessian is negative
-semidefinite. The negated Hessian is then a sum of rank-one matrices `vₖ vₖᵀ`
-(`Matrix.posSemidef_iff_eq_sum_vecMulVec`), so `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = -∑ₖ vₖᵀ a vₖ ≤ 0`, and a strict
-subsolution `L u > 0` has no interior local maximum. For the weak principle one perturbs `u` by
-`ε w`, where `w = exp (α ⟪e, ·⟫)` for a unit vector `e` and `α = β / λ + 1`, so that
-`L w = (α² eᵀ a e + α ⟪e, b⟫) w ≥ α λ w > 0`, and lets `ε → 0`. For the a priori bound one
-compares `u` with `m + (F / λ) (exp (α d) - exp (α (⟪e, ·⟫ - s)))`, where `K` lies in the slab
-`s ≤ ⟪e, ·⟫ ≤ s + d` and `d` is the diameter of `K`.
+At an interior local maximum of a $`C^2` function the gradient vanishes and the Hessian is negative
+semidefinite. The negated Hessian is then a sum of rank-one matrices $`v_k v_k^T`
+({name}`Matrix.posSemidef_iff_eq_sum_vecMulVec`), so
+$`\sum_{ij} a^{ij} \partial_i\partial_j u = -\sum_k v_k^T a v_k \le 0`, and a strict subsolution
+$`L u > 0` has no interior local maximum. For the weak principle one perturbs $`u` by
+$`\varepsilon w`, where $`w = \exp(\alpha \langle e, \cdot \rangle)` for a unit vector $`e` and
+$`\alpha = \beta / \lambda + 1`, so that
+$`L w = (\alpha^2 e^T a e + \alpha \langle e, b \rangle) w \ge \alpha \lambda w > 0`, and lets
+$`\varepsilon \to 0`. For the a priori bound one compares $`u` with
+$`m + (F / \lambda) (\exp(\alpha d) - \exp(\alpha (\langle e, \cdot \rangle - s)))`, where $`K` lies
+in the slab $`s \le \langle e, \cdot \rangle \le s + d` and $`d` is the diameter of $`K`.
 
 ## Main declarations
 
-* `TauCeti.PDE.posSemidef_neg_fderiv_fderiv`: where the second derivative of a `C²` function is
-  nonpositive on the diagonal, for instance at a local maximum, the negated Hessian matrix is
-  positive semidefinite.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos`: where the second derivative of a `C²` function is
-  nonpositive on the diagonal, the principal part of an elliptic operator is nonpositive.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos_of_isLocalMax`: at a local maximum of a `C²` function,
-  the principal part of an elliptic operator is nonpositive.
-* `TauCeti.PDE.not_isLocalMax_of_sum_mul_fderiv_fderiv_add_fderiv_pos`: a strict subsolution of
-  `L` has no local maximum.
-* `TauCeti.PDE.mul_exp_le_sum_mul_fderiv_fderiv_add_fderiv_exp_inner`: the exponential barrier is
-  a strict subsolution of `L`, with an explicit lower bound for `L w`.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_add_smul`,
-  `TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_neg`: linearity of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v`.
-* `TauCeti.PDE.sum_smul_mul_fderiv_fderiv_add_fderiv_smul`: homogeneity of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v`
-  in its coefficients.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_const_mul`: the principal part commutes with multiplication
-  by a constant.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_norm_sq`: the operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v`
-  applied to `‖x‖²` is `2 tr A + 2 ⟪x, v⟫`.
-* `TauCeti.PDE.sum_coefficientSymmetricPart_mul_fderiv_fderiv`: the principal part only sees the
-  symmetric part of the coefficient matrix.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_mul`: the principal part of a product.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_comp`: the chain rule for
-  `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` applied to `F ∘ f` with scalar `F`.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_fin_one`: the operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` on
-  the line `ℝ¹`, applied to a function of the coordinate.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_log`: the operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` applied
-  to a logarithm.
-* `TauCeti.PDE.exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq`: conjugation of
-  `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_b + c` by a weight `exp ∘ ℓ`, for functions that are `C²` at a point.
-* `TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen`: **the weak
-  maximum principle** for `-L + c`, `c ≥ 0`, on a bounded open set.
-* `TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`: the weak maximum
+* {forward}`TauCeti.PDE.posSemidef_neg_fderiv_fderiv`: where the second derivative of a $`C^2`
+  function is nonpositive on the diagonal, for instance at a local maximum, the negated Hessian
+  matrix is positive semidefinite.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos`: where the second derivative of a $`C^2`
+  function is nonpositive on the diagonal, the principal part of an elliptic operator is
+  nonpositive.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos_of_isLocalMax`: at a local maximum of a $`C^2`
+  function, the principal part of an elliptic operator is nonpositive.
+* {forward}`TauCeti.PDE.not_isLocalMax_of_sum_mul_fderiv_fderiv_add_fderiv_pos`: a strict
+  subsolution of $`L` has no local maximum.
+* {forward}`TauCeti.PDE.mul_exp_le_sum_mul_fderiv_fderiv_add_fderiv_exp_inner`: the exponential
+  barrier is a strict subsolution of $`L`, with an explicit lower bound for $`L w`.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_add_smul`,
+  {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_neg`: linearity of
+  $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v`.
+* {forward}`TauCeti.PDE.sum_smul_mul_fderiv_fderiv_add_fderiv_smul`: homogeneity of
+  $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` in its coefficients.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_const_mul`: the principal part commutes with
+  multiplication by a constant.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_norm_sq`: the operator
+  $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` applied to $`\|x\|^2` is
+  $`2 \operatorname{tr} A + 2 \langle x, v \rangle`.
+* {forward}`TauCeti.PDE.sum_coefficientSymmetricPart_mul_fderiv_fderiv`: the principal part only
+  sees the symmetric part of the coefficient matrix.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_mul`: the principal part of a product.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_comp`: the chain rule for
+  $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` applied to $`F \circ f` with scalar $`F`.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_fin_one`: the operator
+  $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` on the line $`\mathbb{R}^1`, applied to a
+  function of the coordinate.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_log`: the operator
+  $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` applied to a logarithm.
+* {forward}`TauCeti.PDE.exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq`: conjugation of
+  $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_b + c` by a weight $`\exp \circ \mathcal{l}`,
+  for functions that are $`C^2` at a point.
+* {forward}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen`: *the
+  weak maximum principle* for $`-L + c`, $`c \ge 0`, on a bounded open set.
+* {forward}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`: the weak maximum
   principle on a compact set.
-* `TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_pos`: the weak
-  maximum principle for `-L + c` with `c > 0`, for degenerate `a` and arbitrary drift.
-* `TauCeti.PDE.ge_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_ge_frontier`: the weak minimum
+* {forward}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_pos`: the weak
+  maximum principle for $`-L + c` with $`c > 0`, for degenerate $`a` and arbitrary drift.
+* {forward}`TauCeti.PDE.ge_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_ge_frontier`: the weak minimum
   principle.
-* `TauCeti.PDE.abs_le_of_sum_mul_fderiv_fderiv_add_fderiv_eq_mul_abs_le_frontier`: the two-sided
-  bound for solutions.
-* `TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen`,
-  `TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier`: the comparison
-  principle, on a bounded open set and on a compact set.
-* `TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_isOpen`,
-  `TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier`: uniqueness
-  for the Dirichlet problem, on a bounded open set and on a compact set.
-* `TauCeti.PDE.le_add_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`: the a priori
-  bound.
-* `TauCeti.PDE.sub_le_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_add_ge_frontier`: the a priori
-  lower bound.
-* `TauCeti.PDE.abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_abs_le_frontier`: the
-  a priori bound on `sup |u|`.
-* `TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero_frontier`:
-  the same bound for zero boundary values on the closure of a bounded domain `Ω` with
-  `interior (closure Ω) = Ω`, for the operator `L u + c u` with `c ≤ 0`.
-* `TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_tendsto_frontier`:
-  the same bound on an open `Ω` for functions that are `C²` on `Ω` and tend to `0` at `frontier Ω`,
-  with nothing assumed of them outside `Ω`.
+* {forward}`TauCeti.PDE.abs_le_of_sum_mul_fderiv_fderiv_add_fderiv_eq_mul_abs_le_frontier`: the
+  two-sided bound for solutions.
+* {forward}`TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen`,
+  {forward}`TauCeti.PDE.le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier`: the
+  comparison principle, on a bounded open set and on a compact set.
+* {forward}`TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_isOpen`,
+  {forward}`TauCeti.PDE.eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier`:
+  uniqueness for the Dirichlet problem, on a bounded open set and on a compact set.
+* {forward}`TauCeti.PDE.le_add_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`: the a
+  priori bound.
+* {forward}`TauCeti.PDE.sub_le_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_add_ge_frontier`: the a
+  priori lower bound.
+* {forward}`TauCeti.PDE.abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_abs_le_frontier`:
+  the a priori bound on $`\sup |u|`.
+* {forward}`TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero_frontier`:
+  the same bound for zero boundary values on the closure of a bounded domain $`\Omega` with
+  $`\operatorname{interior}(\operatorname{closure}(\Omega)) = \Omega`, for the operator $`L u + c u`
+  with $`c \le 0`.
+* {forward}`TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_tendsto_frontier`:
+  the same bound on an open $`\Omega` for functions that are $`C^2` on $`\Omega` and tend to $`0` at
+  $`\operatorname{frontier}(\Omega)`, with nothing assumed of them outside $`\Omega`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 3.1 (Theorem 3.1 and Corollaries 3.2 and 3.3) and Section 3.3 (Theorem 3.7).
 -/
 
@@ -154,9 +176,9 @@ open scoped Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The negated Hessian matrix.** If `f` is `C²` at `x` and its second derivative there is
-nonpositive on the diagonal, `D²f(x)(w, w) ≤ 0` for every `w`, as at a local maximum, then the
-negated Hessian matrix `(-∂ᵢ∂ⱼf(x))ᵢⱼ` is positive semidefinite. -/
+/-- *The negated Hessian matrix.* If {lean}`f` is $`C^2` at {lean}`x` and its second derivative
+there is nonpositive on the diagonal, $`D^2f(x)(w, w) \le 0` for every $`w`, as at a local maximum,
+then the negated Hessian matrix $`(-\partial_i\partial_j f(x))_{ij}` is positive semidefinite. -/
 theorem posSemidef_neg_fderiv_fderiv {f : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι}
     (hf : ContDiffAt ℝ 2 f x) (hneg : ∀ w, fderiv ℝ (fderiv ℝ f) x w w ≤ 0) :
     (Matrix.of fun i j ↦ -fderiv ℝ (fderiv ℝ f) x (EuclideanSpace.single i 1)
@@ -185,9 +207,9 @@ theorem posSemidef_neg_fderiv_fderiv {f : EuclideanSpace ℝ ι → ℝ} {x : Eu
       exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
     linarith
 
-/-- **The principal part at a point of nonpositive Hessian.** If the matrix `A` has nonnegative
-quadratic form, `f` is `C²` at `x` and `D²f(x)(w, w) ≤ 0` for every `w`, then
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼf(x) ≤ 0`. The matrix need not be symmetric. -/
+/-- *The principal part at a point of nonpositive Hessian.* If the matrix {lean}`A` has nonnegative
+quadratic form, {lean}`f` is $`C^2` at {lean}`x` and $`D^2f(x)(w, w) \le 0` for every $`w`, then
+$`\sum_{ij} A_{ij} \partial_i\partial_j f(x) \le 0`. The matrix need not be symmetric. -/
 theorem sum_mul_fderiv_fderiv_nonpos {A : Matrix ι ι ℝ}
     (hA : ∀ ξ : EuclideanSpace ℝ ι, 0 ≤ A.toQuadraticForm' ξ) {f : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hf : ContDiffAt ℝ 2 f x)
@@ -219,9 +241,9 @@ theorem sum_mul_fderiv_fderiv_nonpos {A : Matrix ι ι ℝ}
   rw [key, neg_nonpos]
   exact Finset.sum_nonneg fun k _ ↦ by simpa using hA (WithLp.toLp 2 (v k))
 
-/-- **The principal part at a local maximum.** If the matrix `A` has nonnegative quadratic form
-and `f` is `C²` at a local maximum `x`, then `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼf(x) ≤ 0`. The matrix need not be
-symmetric. -/
+/-- *The principal part at a local maximum.* If the matrix {lean}`A` has nonnegative quadratic form
+and {lean}`f` is $`C^2` at a local maximum {lean}`x`, then
+$`\sum_{ij} A_{ij} \partial_i\partial_j f(x) \le 0`. The matrix need not be symmetric. -/
 theorem sum_mul_fderiv_fderiv_nonpos_of_isLocalMax {A : Matrix ι ι ℝ}
     (hA : ∀ ξ : EuclideanSpace ℝ ι, 0 ≤ A.toQuadraticForm' ξ) {f : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hf : ContDiffAt ℝ 2 f x) (hmax : IsLocalMax f x) :
@@ -230,9 +252,10 @@ theorem sum_mul_fderiv_fderiv_nonpos_of_isLocalMax {A : Matrix ι ι ℝ}
   sum_mul_fderiv_fderiv_nonpos hA hf (fderiv_fderiv_self_nonpos_of_isLocalMax
     (hf.eventually_differentiableAt (by norm_num)) hmax)
 
-/-- **Strict interior obstruction.** If `A` has nonnegative quadratic form, `f` is `C²` at `x`
-and `0 < ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼf(x) + ∂_v f(x)`, then `f` has no local maximum at `x`. The direction `v` is
-arbitrary: at a local maximum the derivative of `f` vanishes. -/
+/-- *Strict interior obstruction.* If {lean}`A` has nonnegative quadratic form, {lean}`f` is $`C^2`
+at {lean}`x` and $`0 < \sum_{ij} A_{ij} \partial_i\partial_j f(x) + \partial_v f(x)`, then {lean}`f`
+has no local maximum at {lean}`x`. The direction {lean}`v` is arbitrary: at a local maximum the
+derivative of {lean}`f` vanishes. -/
 theorem not_isLocalMax_of_sum_mul_fderiv_fderiv_add_fderiv_pos {A : Matrix ι ι ℝ}
     (hA : ∀ ξ : EuclideanSpace ℝ ι, 0 ≤ A.toQuadraticForm' ξ) {f : EuclideanSpace ℝ ι → ℝ}
     {x v : EuclideanSpace ℝ ι} (hf : ContDiffAt ℝ 2 f x)
@@ -243,9 +266,12 @@ theorem not_isLocalMax_of_sum_mul_fderiv_fderiv_add_fderiv_pos {A : Matrix ι ι
   rw [hmax.fderiv_eq_zero, _root_.zero_apply, add_zero] at hpos
   exact (sum_mul_fderiv_fderiv_nonpos_of_isLocalMax hA hf hmax).not_gt hpos
 
-/-- **The exponential barrier.** Let `A` satisfy `λ ‖ξ‖² ≤ ξᵀ A ξ` with `0 < λ`, let `e` be a unit
-vector and let `‖b‖ ≤ β`. Then `w = exp (α ⟪e, ·⟫)` with `α = β / λ + 1` satisfies
-`α λ w ≤ ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼw + ∂_b w` at every point; in particular it is a strict subsolution. -/
+/-- *The exponential barrier.* Let {lean}`A` satisfy $`\lambda \|\xi\|^2 \le \xi^T A \xi` with
+$`0 < \lambda`, let {lean}`e` be a unit vector and let $`\|b\| \le \beta`. Then
+$`w = \exp(\alpha \langle e, \cdot \rangle)` with $`\alpha = \beta / \lambda + 1` satisfies
+$`\alpha \lambda w \le \sum_{ij} A_{ij} \partial_i\partial_j w + \partial_b w` at every point; in
+particular it is a strict subsolution.
+-/
 theorem mul_exp_le_sum_mul_fderiv_fderiv_add_fderiv_exp_inner {A : Matrix ι ι ℝ} {lam β : ℝ}
     (hlam : 0 < lam) (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     {e b : EuclideanSpace ℝ ι} (he : ‖e‖ = 1) (hb : ‖b‖ ≤ β) (x : EuclideanSpace ℝ ι) :
@@ -278,7 +304,8 @@ theorem mul_exp_le_sum_mul_fderiv_fderiv_add_fderiv_exp_inner {A : Matrix ι ι 
     mul_le_mul_of_nonneg_right hinner (mul_nonneg hα.le hw.le),
     congrArg (· * (α * Real.exp (α * ⟪e, x⟫))) hαlam]
 
-/-- The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` is linear on functions that are `C²` at the point. -/
+/-- The operator $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` is linear on functions that
+are $`C^2` at the point. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_add_smul {A : Matrix ι ι ℝ}
     {f g : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι} (hf : ContDiffAt ℝ 2 f x)
     (hg : ContDiffAt ℝ 2 g x) (r : ℝ) (v : EuclideanSpace ℝ ι) :
@@ -301,7 +328,7 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_add_smul {A : Matrix ι ι ℝ}
   rw [h]
   ring
 
-/-- The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` commutes with negation. -/
+/-- The operator $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` commutes with negation. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_neg (A : Matrix ι ι ℝ)
     (f : EuclideanSpace ℝ ι → ℝ) (x v : EuclideanSpace ℝ ι) :
     ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ (-f)) x (EuclideanSpace.single i 1)
@@ -311,8 +338,8 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_neg (A : Matrix ι ι ℝ)
   have h : fderiv ℝ (-f) = -fderiv ℝ f := funext fun _ ↦ fderiv_neg
   simp only [h, fderiv_neg, _root_.neg_apply, mul_neg, Finset.sum_neg_distrib, neg_add]
 
-/-- The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` is homogeneous in its coefficients: scaling `A` and `v` by
-`r` scales its value by `r`. -/
+/-- The operator $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` is homogeneous in its
+coefficients: scaling {lean}`A` and {lean}`v` by {lean}`r` scales its value by {lean}`r`. -/
 theorem sum_smul_mul_fderiv_fderiv_add_fderiv_smul (A : Matrix ι ι ℝ)
     (f : EuclideanSpace ℝ ι → ℝ) (r : ℝ) (x v : EuclideanSpace ℝ ι) :
     ∑ i, ∑ j, (r • A) i j * fderiv ℝ (fderiv ℝ f) x (EuclideanSpace.single i 1)
@@ -321,7 +348,8 @@ theorem sum_smul_mul_fderiv_fderiv_add_fderiv_smul (A : Matrix ι ι ℝ)
       (EuclideanSpace.single j 1) + fderiv ℝ f x v) := by
   simp only [Matrix.smul_apply, smul_eq_mul, map_smul, mul_add, Finset.mul_sum, mul_assoc]
 
-/-- The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ` commutes with multiplication by a constant. -/
+/-- The operator $`\sum_{ij} A_{ij} \partial_i\partial_j` commutes with multiplication by a
+constant. -/
 theorem sum_mul_fderiv_fderiv_const_mul (A : Matrix ι ι ℝ) (u : EuclideanSpace ℝ ι → ℝ)
     (r : ℝ) (x : EuclideanSpace ℝ ι) :
     ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ fun y ↦ r * u y) x
@@ -332,7 +360,8 @@ theorem sum_mul_fderiv_fderiv_const_mul (A : Matrix ι ι ℝ) (u : EuclideanSpa
   simp only [h, fderiv_fderiv_const_smul, _root_.smul_apply, smul_eq_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` applied to the squared norm `‖x‖²` is `2 tr A + 2 ⟪x, v⟫`. -/
+/-- The operator $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` applied to the squared norm
+$`\|x\|^2` is $`2 \operatorname{tr} A + 2 \langle x, v \rangle`. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_norm_sq {A : Matrix ι ι ℝ}
     {x v : EuclideanSpace ℝ ι} :
     ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ fun y : EuclideanSpace ℝ ι ↦ ‖y‖ ^ 2) x
@@ -341,8 +370,9 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_norm_sq {A : Matrix ι ι ℝ}
   simp only [fderiv_fderiv_norm_sq_apply]
   simp [EuclideanSpace.inner_single_left, Matrix.trace, Finset.mul_sum, mul_comm]
 
-/-- Since the Hessian of a `C²` function is symmetric, the principal part `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼf` only sees
-the symmetric part `(A + Aᵀ) / 2` of the coefficient matrix. -/
+/-- Since the Hessian of a $`C^2` function is symmetric, the principal part
+$`\sum_{ij} A_{ij} \partial_i\partial_j f` only sees the symmetric part $`(A + A^T) / 2` of the
+coefficient matrix. -/
 theorem sum_coefficientSymmetricPart_mul_fderiv_fderiv {A : Matrix ι ι ℝ}
     {f : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι} (hf : ContDiffAt ℝ 2 f x) :
     ∑ i, ∑ j, coefficientSymmetricPart A i j * fderiv ℝ (fderiv ℝ f) x
@@ -359,8 +389,9 @@ theorem sum_coefficientSymmetricPart_mul_fderiv_fderiv {A : Matrix ι ι ℝ}
     div_mul_eq_mul_div, ← Finset.sum_div]
   rw [hswap, add_halves]
 
-/-- **The principal part of a product.** For `η` and `u` that are `C²` at the point,
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ(η u) = η ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu + u ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼη + ∑ᵢⱼ Aᵢⱼ (∂ᵢη ∂ⱼu + ∂ᵢu ∂ⱼη)`. -/
+/-- *The principal part of a product.* For {lean}`η` and {lean}`u` that are $`C^2` at the point,
+$`\sum_{ij} A_{ij} \partial_i\partial_j(\eta u) = \eta \sum_{ij} A_{ij} \partial_i\partial_j u + u \sum_{ij} A_{ij} \partial_i\partial_j \eta + \sum_{ij} A_{ij} (\partial_i \eta \partial_j u + \partial_i u \partial_j \eta)`.
+-/
 theorem sum_mul_fderiv_fderiv_mul (A : Matrix ι ι ℝ) {η u : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hη : ContDiffAt ℝ 2 η x) (hu : ContDiffAt ℝ 2 u x) :
     ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ (η * u)) x (EuclideanSpace.single i 1)
@@ -375,12 +406,13 @@ theorem sum_mul_fderiv_fderiv_mul (A : Matrix ι ι ℝ) {η u : EuclideanSpace 
   simp only [fderiv_fderiv_mul_apply hη hu, Finset.mul_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- **The chain rule for `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v`.** For a function `f` that is `C²` at `x` and a
-scalar function `F` that is `C²` at `f x`, with `L = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v`,
+/-- *The chain rule for $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v`.* For a function
+{lean}`f` that is $`C^2` at {lean}`x` and a scalar function {lean}`F` that is $`C^2` at {lean}`f x`,
+with $`L = \sum_{ij} A_{ij} \partial_i\partial_j + \partial_v`,
 
-`L (F ∘ f) = F' (f) L f + F'' (f) ∑ᵢⱼ Aᵢⱼ ∂ᵢf ∂ⱼf`
+$`L(F \circ f) = F'(f) L f + F''(f) \sum_{ij} A_{ij} \partial_i f \partial_j f`
 
-at `x`. For `A = 1` and `v = 0` this is `ContDiffAt.laplacian_comp`. -/
+at {lean}`x`. For $`A = 1` and $`v = 0` this is {name}`ContDiffAt.laplacian_comp`. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_comp (A : Matrix ι ι ℝ) {F : ℝ → ℝ}
     {f : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι} (hF : ContDiffAt ℝ 2 F (f x))
     (hf : ContDiffAt ℝ 2 f x) (v : EuclideanSpace ℝ ι) :
@@ -400,10 +432,12 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_comp (A : Matrix ι ι ℝ) {F : ℝ �
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` on the line.** On `ℝ¹ = EuclideanSpace ℝ (Fin 1)`, for
-a function `f` of one variable, the operator with `1 × 1` coefficient matrix `A` and drift `v`
-sends `y ↦ f (y 0)` to `A₀₀ f'' + v₀ f'` at `x 0`. No differentiability of `f` is needed, since
-the coordinate is a linear equivalence (`ContinuousLinearEquiv.fderiv_fderiv_comp_right_apply`). -/
+/-- *The operator $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` on the line.* On
+$`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ (Fin 1)`, for a function {lean}`f` of one variable, the
+operator with $`1 \times 1` coefficient matrix {lean}`A` and drift {lean}`v` sends
+$`y \mapsto f (y 0)` to $`A_{00} f'' + v_0 f'` at {lean}`x 0`. No differentiability of {lean}`f` is
+needed, since the coordinate is a linear equivalence
+({name}`ContinuousLinearEquiv.fderiv_fderiv_comp_right_apply`). -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_fin_one (A : Matrix (Fin 1) (Fin 1) ℝ) (f : ℝ → ℝ)
     (x v : EuclideanSpace ℝ (Fin 1)) :
     ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ fun y : EuclideanSpace ℝ (Fin 1) ↦ f (y 0)) x
@@ -418,12 +452,13 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_fin_one (A : Matrix (Fin 1) (Fin 1) ℝ
   rw [he, ContinuousLinearEquiv.comp_right_fderiv]
   simp [ContinuousLinearEquiv.fderiv_fderiv_comp_right_apply, mul_comm]
 
-/-- **The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v` applied to a logarithm.** For a function `f` that is `C²`
-at `x` with `f x ≠ 0`, with `L = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ + ∂_v`,
+/-- *The operator $`\sum_{ij} A_{ij} \partial_i\partial_j + \partial_v` applied to a logarithm.* For
+a function {lean}`f` that is $`C^2` at {lean}`x` with {lean}`f x ≠ 0`, with
+$`L = \sum_{ij} A_{ij} \partial_i\partial_j + \partial_v`,
 
-`L (log f) = L f / f - ∑ᵢⱼ Aᵢⱼ ∂ᵢf ∂ⱼf / f²`
+$`L(\log f) = L f / f - \sum_{ij} A_{ij} \partial_i f \partial_j f / f^2`
 
-at `x`. For `A = 1` and `v = 0` this is `ContDiffAt.laplacian_log`. -/
+at {lean}`x`. For $`A = 1` and $`v = 0` this is {name}`ContDiffAt.laplacian_log`. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_log (A : Matrix ι ι ℝ) {f : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hf : ContDiffAt ℝ 2 f x) (hfx : f x ≠ 0) (v : EuclideanSpace ℝ ι) :
     ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ fun y ↦ Real.log (f y)) x (EuclideanSpace.single i 1)
@@ -438,12 +473,13 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_log (A : Matrix ι ι ℝ) {f : Euclide
   ring
 
 omit [DecidableEq ι] in
-/-- The algebra behind conjugation by a weight `W = exp ℓ`. Writing `A`, `c` for the
-coefficients, `L = ∂ℓ`, `M = ∂²ℓ`, `D`, `H`, `V` for the gradient, Hessian and value of `v`, and
-`Db`, `Lb` for the derivatives of `v` and `ℓ` along the drift, the operator
-`∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_b + c` applied to `W v` is `W` times the operator with drift
-`b + ∑ᵢ (∑ⱼ (Aⁱʲ + Aʲⁱ) Lⱼ) eᵢ` and zeroth-order coefficient `c + ∑ Aⁱʲ (Mᵢⱼ + Lᵢ Lⱼ) + Lb`
-applied to `v`. -/
+/-- The algebra behind conjugation by a weight $`W = \exp \mathcal{l}`. Writing {lean}`A`, {lean}`c`
+for the coefficients, $`L = \partial\mathcal{l}`, $`M = \partial^2 \mathcal{l}`, {lean}`D`,
+{lean}`H`, {lean}`V` for the gradient, Hessian and value of $`v`, and {lean}`Db`, {lean}`Lb` for the
+derivatives of $`v` and $`\mathcal{l}` along the drift, the operator
+$`\sum_{ij} A^{ij} \partial_i\partial_j + \partial_b + c` applied to $`W v` is {lean}`W` times the
+operator with drift $`b + \sum_i (\sum_j (A^{ij} + A^{ji}) L_j) e_i` and zeroth-order coefficient
+$`c + \sum A^{ij} (M_{ij} + L_i L_j) + L_b` applied to $`v`. -/
 private theorem weighted_expression_eq (W V c Db Lb : ℝ) (A H M : ι → ι → ℝ) (L D : ι → ℝ) :
     W * (∑ i, ∑ j, A i j * H i j + (Db + ∑ i, (∑ j, (A i j + A j i) * L j) * D i) +
       (c + ∑ i, ∑ j, A i j * (M i j + L i * L j) + Lb) * V) =
@@ -462,12 +498,15 @@ private theorem weighted_expression_eq (W V c Db Lb : ℝ) (A H M : ι → ι �
   rw [hsplit, hdrift, ← hswap]
   ring
 
-/-- **Conjugation of a non-divergence-form operator by a weight.** Let `ℓ` and `v` be `C²` at
-`x`. For the operator `∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_b + c`, with a constant matrix `A`, a vector `b` and a
-scalar `c`, the operator applied to the weighted function `exp ℓ * v` at `x` is `exp (ℓ x)` times
-the operator with the same principal part, the drift `b + ∑ᵢ (∑ⱼ (Aⁱʲ + Aʲⁱ) ∂ⱼℓ) eᵢ` and the
-zeroth-order coefficient `c + ∑ᵢⱼ Aⁱʲ (∂ᵢ∂ⱼℓ + ∂ᵢℓ ∂ⱼℓ) + ∂_b ℓ`, applied to `v`. No symmetry of
-`A` is assumed. -/
+/-- *Conjugation of a non-divergence-form operator by a weight.* Let {lean}`ℓ` and {lean}`v` be
+$`C^2` at {lean}`x`. For the operator $`\sum_{ij} A^{ij} \partial_i\partial_j + \partial_b + c`,
+with a constant matrix {lean}`A`, a vector {lean}`b` and a scalar {lean}`c`, the operator applied to
+the weighted function $`\exp \mathcal{l} \cdot v` at {lean}`x` is $`\exp(\mathcal{l}(x))` times the
+operator with the same principal part, the drift
+$`b + \sum_i (\sum_j (A^{ij} + A^{ji}) \partial_j \mathcal{l}) e_i` and the zeroth-order coefficient
+$`c + \sum_{ij} A^{ij} (\partial_i\partial_j \mathcal{l} + \partial_i \mathcal{l} \partial_j \mathcal{l}) + \partial_b \mathcal{l}`,
+applied to {lean}`v`. No symmetry of {lean}`A` is assumed.
+-/
 theorem exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq (A : Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι) (c : ℝ) {ℓ v : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι}
     (hℓ : ContDiffAt ℝ 2 ℓ x) (hv : ContDiffAt ℝ 2 v x) :
@@ -514,15 +553,15 @@ theorem exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq (A : Matrix ι ι �
     (fun i ↦ fderiv ℝ ℓ x (EuclideanSpace.single i 1))
     (fun i ↦ fderiv ℝ v x (EuclideanSpace.single i 1))
 
-/-- **The weak maximum principle with a positive zeroth-order coefficient.** Let `K` be compact,
-and on its interior let `a` have nonnegative quadratic form, `0 ≤ ξᵀ a(x) ξ`, and let `c > 0`. If
-`f` is continuous on `K`, `C²` on its interior, and satisfies
-`c f ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there, then every nonnegative bound `m` for `f` on `frontier K`
-bounds `f` on `K`.
+/-- *The weak maximum principle with a positive zeroth-order coefficient.* Let {lean}`K` be compact,
+and on its interior let {lean}`a` have nonnegative quadratic form, $`0 \le \xi^T a(x) \xi`, and let
+$`c > 0`. If {lean}`f` is continuous on {lean}`K`, $`C^2` on its interior, and satisfies
+$`c f \le \sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f` there, then every nonnegative
+bound {lean}`m` for {lean}`f` on {lean}`frontier K` bounds {lean}`f` on {lean}`K`.
 
-Unlike `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, the operator may be
-degenerate, the drift `b` is arbitrary and the index type may be empty: the positivity of `c`
-alone rules out an interior maximum above `m`. -/
+Unlike {forward}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, the operator may be
+degenerate, the drift {lean}`b` is arbitrary and the index type may be empty: the positivity of
+{lean}`c` alone rules out an interior maximum above {lean}`m`. -/
 theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_pos
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} {m : ℝ}
@@ -547,17 +586,19 @@ theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_pos
 
 variable [Nonempty ι]
 
-/-- **The weak maximum principle for elliptic operators in non-divergence form on a bounded open
-set.** Let `Ω` be a bounded open set, and on `Ω` let `a` satisfy `λ ‖ξ‖² ≤ ξᵀ a(x) ξ` with
-`0 < λ`, let `‖b‖ ≤ β` and `c ≥ 0`. If `f` is continuous on `closure Ω`, `C²` on `Ω`, and satisfies
-`c f ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there, then every nonnegative bound `m` for `f` on `frontier Ω`
-bounds `f` on `closure Ω`.
+/-- *The weak maximum principle for elliptic operators in non-divergence form on a bounded open
+set.* Let {lean}`Ω` be a bounded open set, and on {lean}`Ω` let {lean}`a` satisfy
+$`\lambda \|\xi\|^2 \le \xi^T a(x) \xi` with $`0 < \lambda`, let $`\|b\| \le \beta` and $`c \ge 0`.
+If {lean}`f` is continuous on {lean}`closure Ω`, $`C^2` on {lean}`Ω`, and satisfies
+$`c f \le \sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f` there, then every nonnegative
+bound {lean}`m` for {lean}`f` on {lean}`frontier Ω` bounds {lean}`f` on {lean}`closure Ω`.
 
-This is Gilbarg–Trudinger's setting `f ∈ C²(Ω) ∩ C⁰(closure Ω)`. Nothing is assumed of `f` at
-points of `interior (closure Ω)` outside `Ω`, such as the points of a slit removed from a disc; the
-form on a compact set is `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`.
+This is Gilbarg–Trudinger's setting $`f \in C^2(\Omega) \cap C^0(\operatorname{closure}(\Omega))`.
+Nothing is assumed of {lean}`f` at points of {lean}`interior (closure Ω)` outside {lean}`Ω`, such as
+the points of a slit removed from a disc; the form on a compact set is
+{forward}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`.
 
-The index type `ι` is nonempty: in dimension zero the whole space is a bounded open set with
+The index type {lean}`ι` is nonempty: in dimension zero the whole space is a bounded open set with
 empty frontier, and the statement fails. -/
 theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
@@ -603,15 +644,16 @@ theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen
   refine ⟨z, hzK, ?_, hfz⟩
   simpa only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using isMaxOn_iff.mp hzmax x hxK
 
-/-- **The weak maximum principle for elliptic operators in non-divergence form.** Let `K` be
-compact, and on its interior let `a` satisfy `λ ‖ξ‖² ≤ ξᵀ a(x) ξ` with `0 < λ`, let `‖b‖ ≤ β`
-and `c ≥ 0`. If `f` is continuous on `K`, `C²` on its interior, and satisfies
-`c f ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there, then every nonnegative bound `m` for `f` on `frontier K`
-bounds `f` on `K`.
+/-- *The weak maximum principle for elliptic operators in non-divergence form.* Let {lean}`K` be
+compact, and on its interior let {lean}`a` satisfy $`\lambda \|\xi\|^2 \le \xi^T a(x) \xi` with
+$`0 < \lambda`, let $`\|b\| \le \beta` and $`c \ge 0`. If {lean}`f` is continuous on {lean}`K`,
+$`C^2` on its interior, and satisfies
+$`c f \le \sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f` there, then every nonnegative
+bound {lean}`m` for {lean}`f` on {lean}`frontier K` bounds {lean}`f` on {lean}`K`.
 
-This is `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen` on the bounded open
-set `interior K`. The index type `ι` is nonempty: in dimension zero every compact set is open, its
-frontier is empty, and the statement fails. -/
+This is {name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen` on the bounded
+open set {lean}`interior K`. The index type {lean}`ι` is nonempty: in dimension zero every compact
+set is open, its frontier is empty, and the statement fails. -/
 theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} {lam β m : ℝ}
@@ -630,10 +672,10 @@ theorem le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier
       (hK.isBounded.subset interior_subset) hlam ha hb hc hm
       (hcont.mono hK.isClosed.closure_interior_subset) hcd hsub) hbdry
 
-/-- **The weak minimum principle for elliptic operators in non-divergence form.** Under the
-hypotheses of `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, a supersolution
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf ≤ c f` is bounded below on `K` by every nonpositive lower bound `m` of
-its values on `frontier K`. -/
+/-- *The weak minimum principle for elliptic operators in non-divergence form.* Under the hypotheses
+of {name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, a supersolution
+$`\sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f \le c f` is bounded below on {lean}`K`
+by every nonpositive lower bound {lean}`m` of its values on {lean}`frontier K`. -/
 theorem ge_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_ge_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} {lam β m : ℝ}
@@ -656,10 +698,10 @@ theorem ge_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_ge_frontier
     (fun y hy ↦ by simpa using hbdry hy) hx
   simpa using h
 
-/-- **The maximum principle for solutions.** Under the hypotheses of
-`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, a solution of
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf = c f` is bounded in absolute value on `K` by every bound for its absolute
-value on `frontier K`. -/
+/-- *The maximum principle for solutions.* Under the hypotheses of
+{name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, a solution of
+$`\sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f = c f` is bounded in absolute value on
+{lean}`K` by every bound for its absolute value on {lean}`frontier K`. -/
 theorem abs_le_of_sum_mul_fderiv_fderiv_add_fderiv_eq_mul_abs_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} {lam β M : ℝ}
@@ -682,11 +724,12 @@ theorem abs_le_of_sum_mul_fderiv_fderiv_add_fderiv_eq_mul_abs_le_frontier
     le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier hK hlam ha hb hc hM hcont hcd
       (fun _ hy ↦ (hsol hy).ge) (fun _ hy ↦ (abs_le.mp (hbdry hy)).2) hx⟩
 
-/-- **The comparison principle for elliptic operators in non-divergence form on a bounded open
-set.** Write `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu - c u` with `a`, `b`, `c` as in
-`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen`. If `f` and `g` are
-continuous on `closure Ω` and `C²` on `Ω`, `L g ≤ L f` there and `f ≤ g` on `frontier Ω`, then
-`f ≤ g` on `closure Ω`. -/
+/-- *The comparison principle for elliptic operators in non-divergence form on a bounded open set.*
+Write $`L u = \sum_{ij} a^{ij} \partial_i\partial_j u + b^i \partial_i u - c u` with {lean}`a`,
+{lean}`b`, {lean}`c` as in
+{name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier_of_isOpen`. If {lean}`f` and
+{lean}`g` are continuous on {lean}`closure Ω` and $`C^2` on {lean}`Ω`, $`L g \le L f` there and
+$`f \le g` on {lean}`frontier Ω`, then $`f \le g` on {lean}`closure Ω`. -/
 theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -714,12 +757,13 @@ theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOp
     (fun y hy ↦ sub_nonpos.mpr (hbdry hy)) hx
   exact sub_nonpos.mp h
 
-/-- **The comparison principle for elliptic operators in non-divergence form.** Write
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu - c u` with `a`, `b`, `c` as in
-`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`. If `f` and `g` are continuous on `K`
-and `C²` on its interior, `L g ≤ L f` there and `f ≤ g` on `frontier K`, then `f ≤ g` on `K`. This
-is `le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen` on the bounded
-open set `interior K`. -/
+/-- *The comparison principle for elliptic operators in non-divergence form.* Write
+$`L u = \sum_{ij} a^{ij} \partial_i\partial_j u + b^i \partial_i u - c u` with {lean}`a`, {lean}`b`,
+{lean}`c` as in {name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`. If {lean}`f` and
+{lean}`g` are continuous on {lean}`K` and $`C^2` on its interior, $`L g \le L f` there and
+$`f \le g` on {lean}`frontier K`, then $`f \le g` on {lean}`K`. This is
+{name}`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen` on the bounded
+open set {lean}`interior K`. -/
 theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f g : EuclideanSpace ℝ ι → ℝ} {lam β : ℝ}
@@ -743,10 +787,10 @@ theorem le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier
       (hfcont.mono hK.isClosed.closure_interior_subset)
       (hgcont.mono hK.isClosed.closure_interior_subset) hfcd hgcd hL) hbdry
 
-/-- **Uniqueness for the Dirichlet problem on a bounded open set.** With `L` as in
-`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen`, two functions that are
-continuous on `closure Ω`, `C²` on `Ω`, have the same values of `L` there and agree on
-`frontier Ω` agree on `closure Ω`. -/
+/-- *Uniqueness for the Dirichlet problem on a bounded open set.* With $`L` as in
+{name}`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen`, two functions
+that are continuous on {lean}`closure Ω`, $`C^2` on {lean}`Ω`, have the same values of $`L` there
+and agree on {lean}`frontier Ω` agree on {lean}`closure Ω`. -/
 theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_isOpen
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -766,12 +810,12 @@ theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_
   (le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier_of_isOpen hΩo hΩ hlam ha hb hc
     hgcont hfcont hgcd hfcd (fun _ hy ↦ (hL hy).le) (fun _ hy ↦ (hbdry hy).ge) hx)
 
-/-- **Uniqueness for the Dirichlet problem.** With `L` as in
-`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier`, two functions that are
-continuous on `K`, `C²` on its interior, have the same values of `L` there and agree on
-`frontier K` agree on `K`. This is
-`eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_isOpen` on the bounded
-open set `interior K`. -/
+/-- *Uniqueness for the Dirichlet problem.* With $`L` as in
+{name}`le_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_of_le_frontier`, two functions that are
+continuous on {lean}`K`, $`C^2` on its interior, have the same values of $`L` there and agree on
+{lean}`frontier K` agree on {lean}`K`. This is
+{name}`eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier_of_isOpen` on the
+bounded open set {lean}`interior K`. -/
 theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f g : EuclideanSpace ℝ ι → ℝ} {lam β : ℝ}
@@ -794,9 +838,10 @@ theorem eqOn_of_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_eq_of_eqOn_frontier
     hfcont hgcd hfcd (fun _ hy ↦ (hL hy).le) (fun _ hy ↦ (hbdry hy).ge) hx)
 
 omit [Nonempty ι] in
-/-- The supersolution estimate for the comparison function `g = C - r exp (α ⟪e, ·⟫)` with
-`α = β / λ + 1`: if `r w ≥ F / λ` at `y`, `0 ≤ c` and `0 ≤ g y`, then
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼg + ∂_b g - c g ≤ -F` at `y`. -/
+/-- The supersolution estimate for the comparison function
+$`g = C - r \exp(\alpha \langle e, \cdot \rangle)` with $`\alpha = \beta / \lambda + 1`: if
+$`r w \ge F / \lambda` at {lean}`y`, $`0 \le c` and {lean}`0 ≤ g y`, then
+$`\sum_{ij} A_{ij} \partial_i\partial_j g + \partial_b g - c g \le -F` at {lean}`y`. -/
 private theorem sum_mul_fderiv_fderiv_add_fderiv_sub_mul_const_sub_smul_exp_inner_le
     {A : Matrix ι ι ℝ} {lam β C r F c : ℝ} {e b y : EuclideanSpace ℝ ι}
     {g : EuclideanSpace ℝ ι → ℝ} (hlam : 0 < lam)
@@ -827,15 +872,17 @@ private theorem sum_mul_fderiv_fderiv_add_fderiv_sub_mul_const_sub_smul_exp_inne
   rw [hgdef] at hcg
   linarith [mul_le_mul_of_nonneg_left hLw hr]
 
-/-- **The a priori bound for elliptic operators in non-divergence form.** Let `a`, `b`, `c` be as
-in `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, and let `f`, continuous on `K` and
-`C²` on its interior, satisfy `c f - F ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf` there for a constant `F ≥ 0`.
-Then every nonnegative bound `m` for `f` on `frontier K` gives
+/-- *The a priori bound for elliptic operators in non-divergence form.* Let {lean}`a`, {lean}`b`,
+{lean}`c` be as in {name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, and let
+{lean}`f`, continuous on {lean}`K` and $`C^2` on its interior, satisfy
+$`c f - F \le \sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f` there for a constant
+$`F \ge 0`. Then every nonnegative bound {lean}`m` for {lean}`f` on {lean}`frontier K` gives
 
-`f ≤ m + (exp ((β / λ + 1) diam K) - 1) F / λ` on `K`.
+$`f \le m + (\exp((\beta / \lambda + 1) \operatorname{diam}(K)) - 1) F / \lambda` on {lean}`K`.
 
-The constant depends only on `β / λ`, `λ` and the diameter of `K`. The hypothesis `0 ≤ β`, automatic
-when `K` has interior points, keeps the bound valid when it has none. -/
+The constant depends only on $`\beta / \lambda`, $`\lambda` and the diameter of {lean}`K`. The
+hypothesis $`0 \le \beta`, automatic when {lean}`K` has interior points, keeps the bound valid when
+it has none. -/
 theorem le_add_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} {lam β m F : ℝ}
@@ -904,12 +951,12 @@ theorem le_add_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier
     ring
   linarith [hg x, (hrwK x hxK).1]
 
-/-- **The a priori lower bound for elliptic operators in non-divergence form.** Under the
-hypotheses of `le_add_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, but with
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf ≤ c f + F` on the interior of `K`, every nonpositive lower bound `m` for
-`f` on `frontier K` gives
+/-- *The a priori lower bound for elliptic operators in non-divergence form.* Under the hypotheses
+of {name}`le_add_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, but with
+$`\sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f \le c f + F` on the interior of
+{lean}`K`, every nonpositive lower bound {lean}`m` for {lean}`f` on {lean}`frontier K` gives
 
-`m - (exp ((β / λ + 1) diam K) - 1) F / λ ≤ f` on `K`. -/
+$`m - (\exp((\beta / \lambda + 1) \operatorname{diam}(K)) - 1) F / \lambda \le f` on {lean}`K`. -/
 theorem sub_le_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_add_ge_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} {lam β m F : ℝ}
@@ -934,12 +981,14 @@ theorem sub_le_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_add_ge_frontier
   rw [Pi.neg_apply] at h
   linarith
 
-/-- **The a priori bound on `sup |u|` for elliptic operators in non-divergence form.** Let `a`,
-`b`, `c` be as in `le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, and let `f`,
-continuous on `K` and `C²` on its interior, satisfy `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf - c f| ≤ F` there.
-Then every bound `M` for `|f|` on `frontier K` gives
+/-- *The a priori bound on $`\sup |u|` for elliptic operators in non-divergence form.* Let
+{lean}`a`, {lean}`b`, {lean}`c` be as in
+{name}`le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, and let {lean}`f`, continuous on
+{lean}`K` and $`C^2` on its interior, satisfy
+$`|\sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f - c f| \le F` there. Then every bound
+{lean}`M` for $`|f|` on {lean}`frontier K` gives
 
-`|f| ≤ M + (exp ((β / λ + 1) diam K) - 1) F / λ` on `K`. -/
+$`|f| \le M + (\exp((\beta / \lambda + 1) \operatorname{diam}(K)) - 1) F / \lambda` on {lean}`K`. -/
 theorem abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_abs_le_frontier
     {K : Set (EuclideanSpace ℝ ι)} (hK : IsCompact K) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} {lam β M F : ℝ}
@@ -964,17 +1013,21 @@ theorem abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_abs_le_fro
     (fun _ hy ↦ (abs_le.mp (hbdry hy)).1) hx
   exact abs_le.mpr ⟨by linarith, hle⟩
 
-/-- **The bound on `sup |u|` for zero boundary values.** Let `Ω` be a bounded subset of
-`ℝⁿ = EuclideanSpace ℝ ι` that is the interior of its closure, for instance a Lipschitz domain
-(`Set.IsLipschitzDomain.interior_closure`). Let `a` be elliptic with constant `λ > 0`, let the drift
-`b` be bounded by `β` and let `c ≤ 0`, all on `Ω`. If `f` is continuous on `closure Ω`, `C²` on `Ω`
-and zero on `frontier Ω`, and `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf + c f| ≤ F` on `Ω`, then
+/-- *The bound on $`\sup |u|` for zero boundary values.* Let {lean}`Ω` be a bounded subset of
+$`\mathbb{R}^n` = {lean}`EuclideanSpace ℝ ι` that is the interior of its closure, for instance a
+Lipschitz domain
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Basic")}`Set.IsLipschitzDomain.interior_closure`).
+Let {lean}`a` be elliptic with constant $`\lambda > 0`, let the drift {lean}`b` be bounded by
+{lean}`β` and let $`c \le 0`, all on {lean}`Ω`. If {lean}`f` is continuous on {lean}`closure Ω`,
+$`C^2` on {lean}`Ω` and zero on {lean}`frontier Ω`, and
+$`|\sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f + c f| \le F` on {lean}`Ω`, then
 
-`|f| ≤ (exp ((β / λ + 1) diam (closure Ω)) - 1) / λ * F` on `closure Ω`.
+$`|f| \le (\exp((\beta / \lambda + 1) \operatorname{diam}(\operatorname{closure}(\Omega))) - 1) / \lambda \cdot F`
+on {lean}`closure Ω`.
 
-This is `abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_abs_le_frontier` on the
-compact set `closure Ω`, for the operator `L f + c f` with `c ≤ 0`, the sign convention of the
-Schauder theory. -/
+This is {name}`abs_le_add_of_abs_sum_mul_fderiv_fderiv_add_fderiv_sub_mul_le_abs_le_frontier` on the
+compact set {lean}`closure Ω`, for the operator $`L f + c f` with $`c \le 0`, the sign convention of
+the Schauder theory. -/
 theorem abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero_frontier
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩ : Bornology.IsBounded Ω) (hint : interior (closure Ω) = Ω)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -1000,16 +1053,20 @@ theorem abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero
     (fun _ hy ↦ by rw [hbdry (frontier_closure_subset hy), abs_zero]) hx
   rwa [zero_add, mul_div_right_comm] at h
 
-/-- **The bound on `sup |u|` for functions tending to zero at the boundary.** Let `Ω` be a bounded
-open subset of `ℝⁿ = EuclideanSpace ℝ ι` that is the interior of its closure, and let `a`, `b`, `c`
-be as in `abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero_frontier`. If
-`f` is `C²` on `Ω`, tends to `0` at every frontier point of `Ω` from inside `Ω`, and
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼf + bⁱ ∂ᵢf + c f| ≤ F` on `Ω`, then
+/-- *The bound on $`\sup |u|` for functions tending to zero at the boundary.* Let {lean}`Ω` be a
+bounded open subset of $`\mathbb{R}^n` = {lean}`EuclideanSpace ℝ ι` that is the interior of its
+closure, and let {lean}`a`, {lean}`b`, {lean}`c` be as in
+{name}`abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero_frontier`. If
+{lean}`f` is $`C^2` on {lean}`Ω`, tends to $`0` at every frontier point of {lean}`Ω` from inside
+{lean}`Ω`, and $`|\sum_{ij} a^{ij} \partial_i\partial_j f + b^i \partial_i f + c f| \le F` on
+{lean}`Ω`, then
 
-`|f| ≤ (exp ((β / λ + 1) diam (closure Ω)) - 1) / λ * F` on `Ω`.
+$`|f| \le (\exp((\beta / \lambda + 1) \operatorname{diam}(\operatorname{closure}(\Omega))) - 1) / \lambda \cdot F`
+on {lean}`Ω`.
 
-Nothing is assumed of `f` outside `Ω`, and no bound on `f` or its derivatives: the zero boundary
-value bound applies to `f` cut off to zero outside `Ω`, which is continuous on `closure Ω`. -/
+Nothing is assumed of {lean}`f` outside {lean}`Ω`, and no bound on {lean}`f` or its derivatives: the
+zero boundary value bound applies to {lean}`f` cut off to zero outside {lean}`Ω`, which is
+continuous on {lean}`closure Ω`. -/
 theorem abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_tendsto_frontier
     {Ω : Set (EuclideanSpace ℝ ι)} (hΩo : IsOpen Ω) (hΩ : Bornology.IsBounded Ω)
     (hint : interior (closure Ω) = Ω) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}

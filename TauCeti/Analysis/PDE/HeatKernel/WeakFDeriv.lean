@@ -9,29 +9,33 @@ public import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultipli
 public import TauCeti.Analysis.InnerProductSpace.Complexification
 public import TauCeti.Analysis.PDE.HeatKernel.TemperedDistribution
 public import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat semigroup commutes with weak derivatives
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure, let `G` be a real
-Hilbert space and let `1 ≤ p < ∞`. If `f ∈ Lᵖ(E; G)` has the weak derivative `D ∈ Lᵖ` on the whole
-space, then for every `t ≥ 0` the heat flow `e^{tΔ} f` has the weak derivative `e^{tΔ} D`
-(`TauCeti.HasWeakFDerivOn.heatSemigroup`), and similarly for a single direction
-(`TauCeti.HasWeakLineDerivOn.heatSemigroup`). In particular, for `t > 0` the gradient of `e^{tΔ} f`
-is not only some `Lᵖ` field, as `TauCeti.exists_hasWeakFDerivOn_heatSemigroup` says, but the heat
-flow of the gradient of `f`.
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure, let $`G` be a real
+Hilbert space and let $`1 \le p < \infty`. If $`f \in L^p(E; G)` has the weak derivative
+$`D \in L^p` on the whole space, then for every $`t \ge 0` the heat flow $`e^{t\Delta} f` has the
+weak derivative $`e^{t\Delta} D` ({forward}`TauCeti.HasWeakFDerivOn.heatSemigroup`), and similarly
+for a single direction ({forward}`TauCeti.HasWeakLineDerivOn.heatSemigroup`). In particular, for
+$`t > 0` the gradient of $`e^{t\Delta} f` is not only some $`L^p` field, as
+{name (scope := "TauCeti.Analysis.PDE.HeatKernel.GradientEnergy")}`TauCeti.exists_hasWeakFDerivOn_heatSemigroup`
+says, but the heat flow of the gradient of $`f`.
 
 ## The argument
 
 The heat kernel is not compactly supported, so the statement does not follow from the mollification
 lemmas. On tempered distributions the heat semigroup is the Fourier multiplier with symbol
-`exp(-4π² t ‖ξ‖²)`, and Fourier multipliers of temperate growth commute with directional derivatives
-(`TemperedDistribution.lineDerivOp_fourierMultiplierCLM`). Weak derivatives of `Lᵖ` functions on the
-whole space are derivatives of tempered distributions
-(`TauCeti.HasWeakLineDerivOn.lineDerivOp_toTemperedDistribution_eq` and its converse). Tempered
-distributions take values in complex spaces, so the real field `f` is first embedded into the
-complexification of `G`, which commutes with the heat semigroup, and the real part is taken at the
-end.
+$`\exp(-4\pi^2 t \|\xi\|^2)`, and Fourier multipliers of temperate growth commute with directional
+derivatives ({name}`TemperedDistribution.lineDerivOp_fourierMultiplierCLM`). Weak derivatives of
+$`L^p` functions on the whole space are derivatives of tempered distributions
+({name}`TauCeti.HasWeakLineDerivOn.lineDerivOp_toTemperedDistribution_eq` and its converse).
+Tempered distributions take values in complex spaces, so the real field $`f` is first embedded into
+the complexification of $`G`, which commutes with the heat semigroup, and the real part is taken at
+the end.
 -/
 
 public section
@@ -48,9 +52,9 @@ variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [CompleteSpace G]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The heat flow of a weak directional derivative.** If `f ∈ Lᵖ(E; G)`, `1 ≤ p < ∞`, has the
-weak derivative `d ∈ Lᵖ` in the direction `v` on the whole space, then `e^{tΔ} f` has the weak
-derivative `e^{tΔ} d` in the direction `v`. -/
+/-- *The heat flow of a weak directional derivative.* If $`f \in L^p(E; G)`, $`1 \le p < \infty`,
+has the weak derivative $`d \in L^p` in the direction {lean}`v` on the whole space, then
+$`e^{t\Delta} f` has the weak derivative $`e^{t\Delta} d` in the direction {lean}`v`. -/
 theorem HasWeakLineDerivOn.heatSemigroup (hp : p ≠ ∞) {f d : Lp G p (volume : Measure E)}
     {v : E} (h : HasWeakLineDerivOn volume ⊤ f d v) (t : ℝ≥0) :
     HasWeakLineDerivOn volume ⊤ (TauCeti.heatSemigroup hp t f)
@@ -84,9 +88,10 @@ theorem HasWeakLineDerivOn.heatSemigroup (hp : p ≠ ∞) {f d : Lp G p (volume 
     rw [hx, hL, LinearIsometry.coe_toContinuousLinearMap,
       WithLp.complexificationReCLM_complexificationOfRealₗᵢ]
 
-/-- **The heat flow of a weak gradient.** If `f ∈ Lᵖ(E; G)`, `1 ≤ p < ∞`, has the weak derivative
-`D ∈ Lᵖ(E; E →L[ℝ] G)` on the whole space, then for every `t ≥ 0` the heat flow `e^{tΔ} f` has the
-weak derivative `e^{tΔ} D`. -/
+/-- *The heat flow of a weak gradient.* If $`f \in L^p(E; G)`, $`1 \le p < \infty`, has the weak
+derivative $`D \in L^p(E; \cdot)` with values in the continuous $`\mathbb{R}`-linear maps from $`E`
+to $`G` on the whole space, then for every $`t \ge 0` the heat flow $`e^{t\Delta} f` has the weak
+derivative $`e^{t\Delta} D`. -/
 theorem HasWeakFDerivOn.heatSemigroup (hp : p ≠ ∞) {f : Lp G p (volume : Measure E)}
     {D : Lp (E →L[ℝ] G) p (volume : Measure E)} (h : HasWeakFDerivOn volume ⊤ f D) (t : ℝ≥0) :
     HasWeakFDerivOn volume ⊤ (TauCeti.heatSemigroup hp t f) (TauCeti.heatSemigroup hp t D) := by

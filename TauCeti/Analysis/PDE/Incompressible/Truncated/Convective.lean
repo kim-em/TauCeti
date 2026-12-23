@@ -11,27 +11,34 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.FourierTruncation
 public import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.PDE.Incompressible.EnergyEstimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The energy and commutator estimates for band-limited fields in `Hˢ`
+# The energy and commutator estimates for band-limited fields in $`H^s`
 
-Velocity fields `u : E → E` are handled in the Hilbert Bessel-potential spaces `Hˢ(E; E_ℂ)` of
-their complexifications, `E_ℂ = WithLp 2 (Complexification E)`, and `(u · ∇) v` is the convective
-term `BesselPotentialSpace.convectiveCLM`. For a real band-limited field `u ∈ Hˢ`, `s > d / 2 + 1`,
-with continuous representative `U` that is divergence-free and has `‖∇U‖ ≤ K`, the lift
-`P_N u ∈ H^{s+1}` of `u` and the Kato–Ponce commutator estimate give
-`|Re ⟪(u · ∇) P_N u, u⟫_{Hˢ}| ≤ C K ‖u‖²_{Hˢ}` with `C` independent of `N`
-(`BesselPotentialSpace.exists_abs_re_inner_convectiveCLM_le`).
+Velocity fields $`u : E \to E` are handled in the Hilbert Bessel-potential spaces
+$`H^s(E; E_{\mathbb{C}})` of their complexifications,
+$`E_{\mathbb{C}} = \operatorname{WithLp}(2, \operatorname{Complexification}(E))`, and
+$`(u \cdot \nabla) v` is the convective term {name}`BesselPotentialSpace.convectiveCLM`. For a real
+band-limited field $`u \in H^s`, $`s > d / 2 + 1`, with continuous representative $`U` that is
+divergence-free and has $`\|\nabla U\| \le K`, the lift $`P_N u \in H^{s+1}` of $`u` and the
+Kato–Ponce commutator estimate give
+$`|\operatorname{Re} \langle (u \cdot \nabla) P_N u, u \rangle_{H^s}| \le C K \|u\|^2_{H^s}` with
+$`C` independent of $`N` ({forward}`BesselPotentialSpace.exists_abs_re_inner_convectiveCLM_le`).
 
-For two fields, a real solenoidal `u ∈ Hˢ` and a real `w ∈ Hˢ` band-limited at level `N`, the
-commutator estimate gives `|Re ⟪(u · ∇) P_N w, w⟫_{Hˢ}| ≤ C ‖u‖ ‖w‖²` with `C` independent of `N`
-(`BesselPotentialSpace.exists_abs_re_inner_convectiveCLM_truncationCLM_le`).
+For two fields, a real solenoidal $`u \in H^s` and a real $`w \in H^s` band-limited at level $`N`,
+the commutator estimate gives
+$`|\operatorname{Re} \langle (u \cdot \nabla) P_N w, w \rangle_{H^s}| \le C \|u\| \|w\|^2` with $`C`
+independent of $`N`
+({forward}`BesselPotentialSpace.exists_abs_re_inner_convectiveCLM_truncationCLM_le`).
 
 ## References
 
-* T. Kato and G. Ponce, *Commutator estimates and the Euler and Navier–Stokes equations*, Comm.
-  Pure Appl. Math. **41** (1988), 891–907.
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* T. Kato and G. Ponce, _Commutator estimates and the Euler and Navier–Stokes equations_, Comm.
+  Pure Appl. Math. *41* (1988), 891–907.
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Section 3.2.
 -/
 
@@ -51,10 +58,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 local notation "E_ℂ" => WithLp 2 (Complexification E)
 
-/-- **The energy estimate for band-limited fields.** Let `s > d / 2 + 1`. There is `C` such that
-for every band-limited field `u ∈ Hˢ`, `P_N u = u`, whose continuous representative is the
-complexification of a divergence-free field `U` with `‖∇U‖ ≤ K`,
-`|Re ⟪(u · ∇) P_N u, u⟫_{Hˢ}| ≤ C K ‖u‖²`, where `P_N u ∈ H^{s+1}` is the lift of `u`. -/
+/-- *The energy estimate for band-limited fields.* Let $`s > d / 2 + 1`. There is $`C` such that for
+every band-limited field $`u \in H^s`, $`P_N u = u`, whose continuous representative is the
+complexification of a divergence-free field $`U` with $`\|\nabla U\| \le K`,
+$`|\operatorname{Re} \langle (u \cdot \nabla) P_N u, u \rangle_{H^s}| \le C K \|u\|^2`, where
+$`P_N u \in H^{s+1}` is the lift of $`u`. -/
 theorem exists_abs_re_inner_convectiveCLM_le (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {N K : ℝ} {u : H^{s}(E, E_ℂ)} {U : E → E},
       truncationCLM N s s u = u →
@@ -102,7 +110,7 @@ theorem exists_abs_re_inner_convectiveCLM_le (hs : (finrank ℝ E : ℝ) + 2 < 2
 
 /-! ### The convective term of two fields -/
 
-/-- The complexified derivative `∇V · U` of bounded fields is essentially bounded. -/
+/-- The complexified derivative $`\nabla V \cdot U` of bounded fields is essentially bounded. -/
 private theorem memLp_top_fderiv_apply {U V : E → E} (hUc : Continuous U) (hVc : ContDiff ℝ 1 V)
     {A B : ℝ} (hA : ∀ x, ‖U x‖ ≤ A) (hB : ∀ x, ‖fderiv ℝ V x‖ ≤ B) (hB0 : 0 ≤ B) :
     MemLp (fun x ↦ (complexificationOfRealₗᵢ E).toContinuousLinearMap (fderiv ℝ V x (U x))) ∞
@@ -115,9 +123,9 @@ private theorem memLp_top_fderiv_apply {U V : E → E} (hUc : Continuous U) (hVc
     (complexificationOfRealₗᵢ E).norm_toContinuousLinearMap_le).trans ?_
   exact ((fderiv ℝ V x).le_opNorm _).trans (mul_le_mul (hB x) (hA x) (norm_nonneg _) hB0)
 
-/-- **The commutator estimate.** Let `s > d / 2 + 1`. There is `C` such that
-`|Re ⟪(u · ∇) P_N w, w⟫_{Hˢ}| ≤ C ‖u‖ ‖w‖²` for every `N`, every real solenoidal `u ∈ Hˢ` and
-every real `w ∈ Hˢ` band-limited at level `N`. -/
+/-- *The commutator estimate.* Let $`s > d / 2 + 1`. There is $`C` such that
+$`|\operatorname{Re} \langle (u \cdot \nabla) P_N w, w \rangle_{H^s}| \le C \|u\| \|w\|^2` for every
+$`N`, every real solenoidal $`u \in H^s` and every real $`w \in H^s` band-limited at level $`N`. -/
 theorem exists_abs_re_inner_convectiveCLM_truncationCLM_le
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ {N : ℝ} {u w : H^{s}(E, E_ℂ)}, lerayProjectionCLM s u = u →

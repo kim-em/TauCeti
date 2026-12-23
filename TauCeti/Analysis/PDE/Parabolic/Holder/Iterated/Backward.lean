@@ -8,58 +8,70 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Operator
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.TimeReversal
 import Mathlib.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The backward parabolic operator at every order
 
-For `0 ≤ α ≤ 1` and coefficient fields `A`, `B`, `C` in the bounded parabolic Hölder space
-`C_{par,b}^{k+α}` on the slab `E × [a, b]`, `a < b`, this file defines the backward operator
-`P_back u = ∂ₜu + A·D_x²u + B·D_xu + C·u` as a bounded linear map
-`C_{par,b}^{k+2+α} → C_{par,b}^{k+α}`, and the terminal-data operator `u ↦ (P_back u, u(·, b))`
-into `C_{par,b}^{k+α} × C_b^{k+2,α}`.
+For $`0 \le \alpha \le 1` and coefficient fields $`A`, $`B`, $`C` in the bounded parabolic Hölder
+space $`C_{par,b}^{k+\alpha}` on the slab $`E \times [a, b]`, $`a < b`, this file defines the
+backward operator
+$`P_{\mathrm{back}}(u) = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` as a bounded
+linear map $`C_{par,b}^{k+2+\alpha} \to C_{par,b}^{k+\alpha}`, and the terminal-data operator
+$`u \mapsto (P_{\mathrm{back}}(u), u(\cdot, b))` into
+$`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}`.
 
-The time reversal `R (x, s) = (x, T - s)` turns the backward operator into a forward one:
-`P_R (u ∘ R) = -(P_back u) ∘ R`, where `P_R` has the reversed coefficients
-(`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_timeReverseLIE`). So the initial data of
-`u ∘ R` are the terminal data `(f, g)` of `u` transported to `(-f ∘ R, g)`, and the terminal-data
-operator is bijective exactly when the initial-data operator of the reversed forward problem is.
-This reduces terminal-value problems to Cauchy problems.
+The time reversal $`R(x, s) = (x, T - s)` turns the backward operator into a forward one:
+$`P_R(u \circ R) = -(P_{\mathrm{back}}(u)) \circ R`, where $`P_R` has the reversed coefficients
+({forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_timeReverseLIE`). So the initial data
+of $`u \circ R` are the terminal data $`(f, g)` of $`u` transported to $`(-f \circ R, g)`, and the
+terminal-data operator is bijective exactly when the initial-data operator of the reversed forward
+problem is. This reduces terminal-value problems to Cauchy problems.
 
-These are the order-`k` forms of the order-two declarations
-`TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL`,
-`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_timeReverseLIE` and
-`TauCeti.ParabolicC2HolderSpace.bijective_backwardParabolicOperatorL_prod_spatialTraceL_iff`,
+These are the order-$`k` forms of the order-two declarations
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Backward")}`TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL`,
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Backward")}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_timeReverseLIE`
+and
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Backward")}`TauCeti.ParabolicC2HolderSpace.bijective_backwardParabolicOperatorL_prod_spatialTraceL_iff`,
 and follow their proofs.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL`: the backward operator.
-* `TauCeti.ParabolicCkHolderSpace.terminalDataL`: the operator `u ↦ (P_back u, u(·, b))`.
-* `TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_restrictL`: the backward operator
-  commutes with restriction to a smaller slab.
-* `TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_sub_backwardParabolicOperatorL`,
-  `terminalDataL_sub_terminalDataL` and `norm_terminalDataL_sub`: differences of backward and
-  terminal-data operators in terms of the differences of the coefficients.
-* `TauCeti.ParabolicCkHolderSpace.norm_backwardParabolicOperatorL_sub_le` and
-  `norm_terminalDataL_sub_le`: their Lipschitz dependence on the coefficients.
-* `TauCeti.ParabolicCkHolderSpace.continuous_terminalDataL` and
-  `TauCeti.ParabolicCkHolderSpace.continuousAt_inverse_terminalDataL`: continuity of the
+* {forward}`TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL`: the backward operator.
+* {forward}`TauCeti.ParabolicCkHolderSpace.terminalDataL`: the operator
+  $`u \mapsto (P_{\mathrm{back}}(u), u(\cdot, b))`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_restrictL`: the backward
+  operator commutes with restriction to a smaller slab.
+* {forward}`TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_sub_backwardParabolicOperatorL`,
+  {forward (full := TauCeti.ParabolicCkHolderSpace.terminalDataL_sub_terminalDataL)}`terminalDataL_sub_terminalDataL`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.norm_terminalDataL_sub)}`norm_terminalDataL_sub`:
+  differences of backward and terminal-data operators in terms of the differences of the
+  coefficients.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_backwardParabolicOperatorL_sub_le` and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.norm_terminalDataL_sub_le)}`norm_terminalDataL_sub_le`:
+  their Lipschitz dependence on the coefficients.
+* {forward}`TauCeti.ParabolicCkHolderSpace.continuous_terminalDataL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.continuousAt_inverse_terminalDataL`: continuity of the
   terminal-data operator, and of the inverse of an invertible one, in the coefficients.
-* `TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_timeReverseLIE`: its time reversal.
-* `TauCeti.ParabolicCkHolderSpace.initialDataL_timeReverseLIE`: the initial data of `u ∘ R` are the
-  reversed terminal data of `u`.
-* `TauCeti.ParabolicCkHolderSpace.bijective_terminalDataL_iff`: the terminal-data operator is
-  bijective iff the reversed initial-data operator is.
-* `TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_backwardParabolicOperatorL`: the backward operator
-  commutes with the inclusions between orders, and so do the terminal data
-  (`TauCeti.ParabolicCkHolderSpace.terminalDataL_inclusionOfLEL_fst` and
-  `TauCeti.ParabolicCkHolderSpace.coe_terminalDataL_inclusionOfLEL_snd`).
-* `TauCeti.ParabolicCkHolderSpace.timeReverseLIE_euclideanSecondOrderCoeff` and its first- and
-  zeroth-order companions: time reversal of the coordinate coefficient fields on `ℝⁿ`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_timeReverseLIE`: its time reversal.
+* {forward}`TauCeti.ParabolicCkHolderSpace.initialDataL_timeReverseLIE`: the initial data of
+  $`u \circ R` are the reversed terminal data of $`u`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.bijective_terminalDataL_iff`: the terminal-data operator
+  is bijective iff the reversed initial-data operator is.
+* {forward}`TauCeti.ParabolicCkHolderSpace.inclusionOfLEL_backwardParabolicOperatorL`: the backward
+  operator commutes with the inclusions between orders, and so do the terminal data
+  ({forward}`TauCeti.ParabolicCkHolderSpace.terminalDataL_inclusionOfLEL_fst` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.coe_terminalDataL_inclusionOfLEL_snd`).
+* {forward}`TauCeti.ParabolicCkHolderSpace.timeReverseLIE_euclideanSecondOrderCoeff` and its first-
+  and zeroth-order companions: time reversal of the coordinate coefficient fields on
+  $`\mathbb{R}^n`.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 4
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 4
   (backward equations and time reversal).
 -/
 
@@ -80,9 +92,12 @@ attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
-/-- **The backward parabolic operator** `P_back u = ∂ₜu + A·D_x²u + B·D_xu + C·u` with coefficient
-fields in `C_{par,b}^{k+α}`, `α ≤ 1`, as a continuous linear map from `C_{par,b}^{(k+2)+α}` to
-`C_{par,b}^{k+α}`. The time derivative is taken within `[a, b]`, so one-sided at the endpoints. -/
+/-- *The backward parabolic operator*
+$`P_{\mathrm{back}}(u) = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` with
+coefficient fields in $`C_{par,b}^{k+\alpha}`, $`\alpha \le 1`, as a continuous linear map from
+$`C_{par,b}^{(k+2)+\alpha}` to $`C_{par,b}^{k+\alpha}`. The time derivative is taken within
+$`[a, b]`, so one-sided at the endpoints.
+-/
 def backwardParabolicOperatorL (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -97,7 +112,7 @@ theorem backwardParabolicOperatorL_def (hα : α ≤ 1)
     backwardParabolicOperatorL hα A B C = timeDerivL k α E F hab + spatialOperatorL hα A B C :=
   (rfl)
 
-/-- The values of the backward operator, in terms of the fields of `u`. -/
+/-- The values of the backward operator, in terms of the fields of {lean}`u`. -/
 @[simp]
 theorem backwardParabolicOperatorL_apply (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
@@ -109,9 +124,9 @@ theorem backwardParabolicOperatorL_apply (hα : α ≤ 1)
         B p (spatialFDerivBCF u p) + C p (u p)) := by
   simp [backwardParabolicOperatorL]
 
-/-- The values of the backward operator at `(x, t)`, in terms of the time derivative within
-`[a, b]` and the spatial Fréchet derivatives of `u`: the equation `∂ₜu + A·D_x²u + B·D_xu + C·u`
-read classically. -/
+/-- The values of the backward operator at $`(x, t)`, in terms of the time derivative within
+$`[a, b]` and the spatial Fréchet derivatives of {lean}`u`: the equation
+$`\partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` read classically. -/
 theorem backwardParabolicOperatorL_slabMk (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -125,9 +140,9 @@ theorem backwardParabolicOperatorL_slabMk (hα : α ≤ 1)
   simp only [backwardParabolicOperatorL_def, _root_.add_apply, coe_add, Pi.add_apply,
     timeDerivL_slabMk, spatialOperatorL_slabMk]
 
-/-- **The operator bound for the backward operator.**
-`‖P_back‖ ≤ 1 + 21 (k + 1)² 2ᵏ (‖A‖ + 8 (k + 1)² ‖B‖ + 64 (k + 1)² (k + 2)² ‖C‖)`, uniformly over
-the spaces and the slab. -/
+/-- *The operator bound for the backward operator.*
+$`\|P_{\mathrm{back}}\| \le 1 + 21 (k + 1)^2 2^k (\|A\| + 8 (k + 1)^2 \|B\| + 64 (k + 1)^2 (k + 2)^2 \|C\|)`,
+uniformly over the spaces and the slab. -/
 theorem norm_backwardParabolicOperatorL_le (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -136,8 +151,9 @@ theorem norm_backwardParabolicOperatorL_le (hα : α ≤ 1)
       (‖A‖ + 8 * (k + 1) ^ 2 * ‖B‖ + 64 * (k + 1) ^ 2 * (k + 2) ^ 2 * ‖C‖) :=
   (norm_add_le _ _).trans (add_le_add norm_timeDerivL_le_one (norm_spatialOperatorL_le hα A B C))
 
-/-- The backward operator commutes with restriction to a smaller slab: restricting `u` and the
-coefficient fields `A`, `B`, `C` to `E × [a', b']` restricts `P_back u`. -/
+/-- The backward operator commutes with restriction to a smaller slab: restricting {lean}`u` and the
+coefficient fields {lean}`A`, {lean}`B`, {lean}`C` to $`E \times [a', b']` restricts
+$`P_{\mathrm{back}}(u)`. -/
 theorem backwardParabolicOperatorL_restrictL (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -148,8 +164,9 @@ theorem backwardParabolicOperatorL_restrictL (hα : α ≤ 1)
       restrictL ha hb hab' (backwardParabolicOperatorL hα A B C u) :=
   ext fun p ↦ by simp
 
-/-- The terminal-data operator `u ↦ (P_back u, u(·, b))` from `C_{par,b}^{(k+2)+α}` to
-`C_{par,b}^{k+α} × C_b^{k+2,α}`, for `α ≤ 1`: the forcing and the terminal spatial trace of `u`. -/
+/-- The terminal-data operator $`u \mapsto (P_{\mathrm{back}}(u), u(\cdot, b))` from
+$`C_{par,b}^{(k+2)+\alpha}` to $`C_{par,b}^{k+\alpha} \times C_b^{k+2,\alpha}`, for $`\alpha \le 1`:
+the forcing and the terminal spatial trace of $`u`. -/
 def terminalDataL (hα : α ≤ 1)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -195,17 +212,17 @@ variable (hα : α ≤ 1)
 
 /-- The difference of two backward operators is the spatial operator of the difference of their
 coefficients. This is the backward form of
-`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_sub_parabolicOperatorL`. -/
+{name}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_sub_parabolicOperatorL`. -/
 theorem backwardParabolicOperatorL_sub_backwardParabolicOperatorL :
     backwardParabolicOperatorL hα A B C - backwardParabolicOperatorL hα A' B' C' =
       spatialOperatorL hα (A - A') (B - B') (C - C') := by
   rw [spatialOperatorL_sub, backwardParabolicOperatorL_def, backwardParabolicOperatorL_def]
   abel
 
-/-- **Lipschitz dependence on the coefficients.** In operator norm,
-`‖P_back - P_back'‖ ≤
-  21 (k + 1)² 2ᵏ (‖A - A'‖ + 8 (k + 1)² ‖B - B'‖ + 64 (k + 1)² (k + 2)² ‖C - C'‖)`. This is the
-backward form of `TauCeti.ParabolicCkHolderSpace.norm_parabolicOperatorL_sub_le`. -/
+/-- *Lipschitz dependence on the coefficients.* In operator norm,
+$`\|P_{\mathrm{back}} - P_{\mathrm{back}}'\| \le 21 (k + 1)^2 2^k (\|A - A'\| + 8 (k + 1)^2 \|B - B'\| + 64 (k + 1)^2 (k + 2)^2 \|C - C'\|)`.
+This is the backward form of {name}`TauCeti.ParabolicCkHolderSpace.norm_parabolicOperatorL_sub_le`.
+-/
 theorem norm_backwardParabolicOperatorL_sub_le :
     ‖backwardParabolicOperatorL hα A B C - backwardParabolicOperatorL hα A' B' C'‖ ≤
       21 * (k + 1) ^ 2 * 2 ^ k *
@@ -229,9 +246,9 @@ theorem norm_terminalDataL_sub :
 
 /-- A coefficient perturbation has the same explicit bound for the full terminal-data operator as
 for its backward component:
-`‖(P_back, ·(b)) - (P_back', ·(b))‖ ≤
-  21 (k + 1)² 2ᵏ (‖A - A'‖ + 8 (k + 1)² ‖B - B'‖ + 64 (k + 1)² (k + 2)² ‖C - C'‖)`. This is the
-terminal-data form of `TauCeti.ParabolicCkHolderSpace.norm_initialDataL_sub_le`. -/
+$`\|(P_{\mathrm{back}}, \cdot(b)) - (P_{\mathrm{back}}', \cdot(b))\| \le 21 (k + 1)^2 2^k (\|A - A'\| + 8 (k + 1)^2 \|B - B'\| + 64 (k + 1)^2 (k + 2)^2 \|C - C'\|)`.
+This is the terminal-data form of {name}`TauCeti.ParabolicCkHolderSpace.norm_initialDataL_sub_le`.
+-/
 theorem norm_terminalDataL_sub_le :
     ‖terminalDataL hα A B C - terminalDataL hα A' B' C'‖ ≤
       21 * (k + 1) ^ 2 * 2 ^ k *
@@ -240,7 +257,7 @@ theorem norm_terminalDataL_sub_le :
   exact norm_backwardParabolicOperatorL_sub_le hα A A' B B' C C'
 
 /-- The terminal-data operator depends continuously on the coefficients, in operator norm. This is
-the terminal-data form of `TauCeti.ParabolicCkHolderSpace.continuous_initialDataL`. -/
+the terminal-data form of {name}`TauCeti.ParabolicCkHolderSpace.continuous_initialDataL`. -/
 theorem continuous_terminalDataL :
     Continuous fun abc : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab ×
         ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab ×
@@ -253,11 +270,11 @@ theorem continuous_terminalDataL :
 
 end Coefficients
 
-/-- **The terminal solution operator depends continuously on the coefficients.** If the
-terminal-data operator with coefficients `(A, B, C)` is invertible, its inverse
-`(f, g) ↦ u`, the solution operator of `P_back u = f`, `u(·, b) = g`, is continuous in operator norm
-as a function of the coefficients at `(A, B, C)`. This is the terminal-data form of
-`TauCeti.ParabolicCkHolderSpace.continuousAt_inverse_initialDataL`. -/
+/-- *The terminal solution operator depends continuously on the coefficients.* If the terminal-data
+operator with coefficients $`(A, B, C)` is invertible, its inverse $`(f, g) \mapsto u`, the solution
+operator of $`P_{\mathrm{back}}(u) = f`, $`u(\cdot, b) = g`, is continuous in operator norm as a
+function of the coefficients at $`(A, B, C)`. This is the terminal-data form of
+{name}`TauCeti.ParabolicCkHolderSpace.continuousAt_inverse_initialDataL`. -/
 theorem continuousAt_inverse_terminalDataL [CompleteSpace F] (hα : α ≤ 1)
     {A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab}
     {B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab}
@@ -276,8 +293,8 @@ section TimeReversal
 
 variable {a' b' T : ℝ} {ha : a' = T - b} {hb : b' = T - a}
 
-/-- **Time reversal of the backward operator.** With `R (x, s) = (x, T - s)`, the forward operator
-with the reversed coefficients satisfies `P_R (u ∘ R) = -(P_back u) ∘ R`. -/
+/-- *Time reversal of the backward operator.* With $`R(x, s) = (x, T - s)`, the forward operator
+with the reversed coefficients satisfies $`P_R(u \circ R) = -(P_{\mathrm{back}}(u)) \circ R`. -/
 theorem parabolicOperatorL_timeReverseLIE
     (hα : α ≤ 1) (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -290,9 +307,9 @@ theorem parabolicOperatorL_timeReverseLIE
   simp [parabolicOperatorL_apply]
   abel
 
-/-- **The reversed initial data are the transported terminal data.** With `R (x, s) = (x, T - s)`,
-the initial data of `u ∘ R` for the forward operator with the reversed coefficients are
-`(-f ∘ R, g)`, where `(f, g)` are the terminal data of `u` for the backward operator. -/
+/-- *The reversed initial data are the transported terminal data.* With $`R(x, s) = (x, T - s)`,
+the initial data of $`u \circ R` for the forward operator with the reversed coefficients are
+$`(-f \circ R, g)`, where $`(f, g)` are the terminal data of {lean}`u` for the backward operator. -/
 theorem initialDataL_timeReverseLIE
     (hα : α ≤ 1) (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -304,10 +321,10 @@ theorem initialDataL_timeReverseLIE
   rw [initialDataL_apply, terminalDataL_fst, terminalDataL_snd, parabolicOperatorL_timeReverseLIE,
     spatialTraceL_timeReverseLIE_left]
 
-/-- **Solvability of the terminal-value problem by time reversal.** With
-`R (x, s) = (x, T - s)`, the terminal-data operator `u ↦ (P_back u, u(·, b))` on `E × [a, b]` is
-bijective if and only if the initial-data operator `v ↦ (P_R v, v(·, T - b))` on
-`E × [T - b, T - a]` with the reversed coefficients is. -/
+/-- *Solvability of the terminal-value problem by time reversal.* With $`R(x, s) = (x, T - s)`, the
+terminal-data operator $`u \mapsto (P_{\mathrm{back}}(u), u(\cdot, b))` on $`E \times [a, b]` is
+bijective if and only if the initial-data operator $`v \mapsto (P_R v, v(\cdot, T - b))` on
+$`E \times [T - b, T - a]` with the reversed coefficients is. -/
 theorem bijective_terminalDataL_iff
     (hα : α ≤ 1) (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -330,8 +347,9 @@ end TimeReversal
 
 /-! ### Reading the operator at a lower order -/
 
-/-- The backward operator commutes with the inclusions between orders: reading `P_back u` at a
-lower order `m` is applying the operator with the coefficients and `u` read at that order. -/
+/-- The backward operator commutes with the inclusions between orders: reading
+$`P_{\mathrm{back}}(u)` at a lower order {lean}`m` is applying the operator with the coefficients
+and {lean}`u` read at that order. -/
 theorem inclusionOfLEL_backwardParabolicOperatorL (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -343,8 +361,8 @@ theorem inclusionOfLEL_backwardParabolicOperatorL (hα : α ≤ 1) {m : ℕ} (h 
   rw [backwardParabolicOperatorL_def, backwardParabolicOperatorL_def, _root_.add_apply, map_add,
     _root_.add_apply, inclusionOfLEL_timeDerivL, inclusionOfLEL_spatialOperatorL]
 
-/-- Reading `u` and the coefficients at a lower order `m` reads the forcing of the terminal data at
-that order. -/
+/-- Reading {lean}`u` and the coefficients at a lower order {lean}`m` reads the forcing of the
+terminal data at that order. -/
 theorem terminalDataL_inclusionOfLEL_fst (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)
@@ -355,7 +373,7 @@ theorem terminalDataL_inclusionOfLEL_fst (hα : α ≤ 1) {m : ℕ} (h : m ≤ k
       inclusionOfLEL hα h (terminalDataL hα A B C u).1 := by
   rw [terminalDataL_fst, terminalDataL_fst, inclusionOfLEL_backwardParabolicOperatorL]
 
-/-- Reading `u` and the coefficients at a lower order keeps the terminal trace. -/
+/-- Reading {lean}`u` and the coefficients at a lower order keeps the terminal trace. -/
 theorem coe_terminalDataL_inclusionOfLEL_snd (hα : α ≤ 1) {m : ℕ} (h : m ≤ k)
     (A : ParabolicCkHolderSpace k α E ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) hab)
     (B : ParabolicCkHolderSpace k α E ((E →L[ℝ] F) →L[ℝ] F) hab)

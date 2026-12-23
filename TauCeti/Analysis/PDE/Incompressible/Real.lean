@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.PDE.Incompressible.Solenoidal
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Real
 
-/-!
-# Solenoidal `Lᵖ` fields on the real line
+set_option doc.verso true
 
-A solenoidal field on the real line is almost everywhere constant. Membership in `Lᵖ` for
-`1 ≤ p < ∞` forces this constant to vanish.
+/-!
+# Solenoidal $`L^p` fields on the real line
+
+A solenoidal field on the real line is almost everywhere constant. Membership in $`L^p` for
+$`1 \le p < \infty` forces this constant to vanish.
 -/
 
 public section
@@ -22,7 +24,7 @@ namespace TauCeti
 open MeasureTheory Set TopologicalSpace
 open scoped ENNReal
 
-/-- For every finite exponent `p ≥ 1`, the solenoidal subspace on the real line is zero. -/
+/-- For every finite exponent $`p \ge 1`, the solenoidal subspace on the real line is zero. -/
 theorem solenoidalLp_real_eq_bot {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     solenoidalLp ℝ p volume = ⊥ := by
   refine le_antisymm (fun u hu ↦ ClosedSubmodule.mem_bot.mpr ?_) bot_le

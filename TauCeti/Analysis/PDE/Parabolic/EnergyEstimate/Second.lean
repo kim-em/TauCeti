@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.ODE.Gronwall.Integrable
 import TauCeti.Analysis.Normed.Operator.Bilinear
 
+set_option doc.verso true
+
 /-!
 # The second energy estimate for symmetric parabolic equations
 
@@ -22,7 +24,7 @@ The estimates use derivatives within the time interval and square-integrable piv
 forcing. Only the energy inequality tested against the velocity is required, so projected
 Galerkin equations suffice. The form-relative derivative bound involves no coordinate-space
 norm and is preserved on non-isometric trial spaces. A coercive specialization supplies the
-rate `M / α` from separate norm bounds.
+rate $`M / \alpha` from separate norm bounds.
 
 Symmetry is essential to this argument. No estimate for a nonsymmetric energy form is
 asserted. In the autonomous case, no coercivity is needed for the energy inequality itself.
@@ -31,9 +33,9 @@ and allow a seminormed ambient energy space. The existence corollary also retain
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.3, Theorem 5
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.3, Theorem 5
   (the second Galerkin energy estimate).
-* J.-L. Lions, *Équations différentielles opérationnelles et problèmes aux limites*,
+* J.-L. Lions, _Équations différentielles opérationnelles et problèmes aux limites_,
   Chapter III.
 -/
 
@@ -62,7 +64,7 @@ private theorem continuousOn_secondEnergy_data {H₀ : Type*} [SeminormedAddComm
   exact ⟨hAc, huc, (ι.continuous.comp_continuousOn hu').norm.pow 2,
     (hA'.clm_apply huc).clm_apply huc⟩
 
-/-- **The second energy inequality before absorption.** The velocity-tested inequality
+/-- *The second energy inequality before absorption.* The velocity-tested inequality
 bounds terminal diagonal energy plus the accumulated squared pivot norm of the velocity
 by initial energy, squared forcing, and the integral of the derivative of the form.
 All differentiability and continuity assumptions are local to the time interval. -/
@@ -106,9 +108,9 @@ theorem apply_self_add_integral_norm_sq_le_add_integral
     intervalIntegral.integral_add hFi hEi] at hint
   linarith
 
-/-- **The second parabolic energy estimate with a form-relative bound.** If the time
-variation of the symmetric form along the curve is at most `K` times its diagonal energy,
-where `K ≥ 0`, Grönwall bounds terminal energy and the squared velocity integral. No
+/-- *The second parabolic energy estimate with a form-relative bound.* If the time
+variation of the symmetric form along the curve is at most {lean}`K` times its diagonal energy,
+where $`K \ge 0`, Grönwall bounds terminal energy and the squared velocity integral. No
 coercivity or coordinate-space norm bound is required. -/
 theorem apply_self_add_integral_norm_sq_le_mul_exp
     (hA : ∀ s ∈ Icc a b, HasDerivWithinAt A (A' s) (Icc a b) s)
@@ -154,7 +156,9 @@ theorem apply_self_add_integral_norm_sq_le_mul_exp
     (ae_restrict_of_forall_mem measurableSet_Icc hgr) htt (hgr t htt)
 
 /-- The coercive specialization of the second energy estimate: coercivity with constant
-`α > 0` and an upper derivative bound `M ‖v‖²`, with `M ≥ 0`, give the rate `M / α`. -/
+$`\alpha > 0` and an upper derivative bound $`M \|v\|^2`, with $`M \ge 0`, give the rate
+$`M / \alpha`.
+-/
 theorem apply_self_add_integral_norm_sq_le_mul_exp_of_coercive
     (hA : ∀ s ∈ Icc a b, HasDerivWithinAt A (A' s) (Icc a b) s)
     (hA' : ContinuousOn A' (Icc a b))
@@ -179,7 +183,7 @@ theorem apply_self_add_integral_norm_sq_le_mul_exp_of_coercive
       exact (le_div_iff₀ hα).2 (by simpa [mul_comm] using hcoer s hs (u s))
     _ = M / α * A s (u s) (u s) := by ring
 
-/-- **Autonomous second energy estimate.** For a fixed symmetric form, no coercivity is
+/-- *Autonomous second energy estimate.* For a fixed symmetric form, no coercivity is
 needed to bound terminal diagonal energy plus the squared pivot velocity integral. -/
 theorem apply_self_add_integral_norm_sq_le
     {B : V →L[ℝ] StrongDual ℝ V} (hsym : ∀ x y, B x y = B y x)
@@ -247,7 +251,7 @@ theorem apply_apply_self_add_integral_norm_sq_le
 
 /-- The time-dependent second energy estimate on a trial space, with a form-relative bound
 in the ambient space. No coordinate norm, injectivity, or isometry of the trial map enters
-the estimate, so the rate `K` is unchanged by restriction to a Galerkin space. -/
+the estimate, so the rate {lean}`K` is unchanged by restriction to a Galerkin space. -/
 theorem apply_apply_self_add_integral_norm_sq_le_mul_exp
     {A A' : ℝ → V →L[ℝ] StrongDual ℝ V} {K : ℝ}
     (hA : ∀ s ∈ Icc a b, HasDerivWithinAt A (A' s) (Icc a b) s)
@@ -271,7 +275,7 @@ theorem apply_apply_self_add_integral_norm_sq_le_mul_exp
 
 end TrialMap
 
-/-- **Galerkin approximations with the second energy estimate.** For a fixed symmetric
+/-- *Galerkin approximations with the second energy estimate.* For a fixed symmetric
 energy form and continuous pivot-space forcing, a finite-dimensional trial map injective
 into the pivot space admits a unique global classical Galerkin solution. Its terminal energy
 plus the squared velocity integral is bounded by initial energy plus squared forcing, with

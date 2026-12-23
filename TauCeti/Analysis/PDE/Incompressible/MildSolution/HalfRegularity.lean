@@ -10,44 +10,50 @@ public import TauCeti.Analysis.PDE.Incompressible.MildSolution.FujitaKato
 public import TauCeti.Analysis.PDE.Incompressible.MildSolution.LerayHopf
 public import TauCeti.Analysis.Sobolev.BesselPotential.HomogeneousEmbedding
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fujita–Kato solutions with data in `H^{1/2}` stay in `H^{1/2}`
+# Fujita–Kato solutions with data in $`H^{1/2}` stay in $`H^{1/2}`
 
-Let `E` have dimension three and `ν > 0`. Let `u ∈ L⁴(0, T; H¹)` be a Fujita–Kato solution of the
-Navier–Stokes equations on `(0, T)` with no force and initial datum `u₀ ∈ L²_σ(E) ∩ H^{1/2}`, such
-as the one of `TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE`. It agrees almost everywhere
-with a Leray–Hopf solution `v` that has a continuous representative `w` in `L²_σ(E)`
-(`TauCeti.IsNavierStokesMildSolutionAE.exists_isLerayHopfSolution`). This file shows that
+Let $`E` have dimension three and $`\nu > 0`. Let $`u \in L^4(0, T; H^1)` be a Fujita–Kato solution
+of the Navier–Stokes equations on $`(0, T)` with no force and initial datum
+$`u_0 \in L^2_{\sigma}(E) \cap H^{1/2}`, such as the one of
+{name}`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE`. It agrees almost everywhere with a
+Leray–Hopf solution $`v` that has a continuous representative $`w` in $`L^2_{\sigma}(E)`
+({name}`TauCeti.IsNavierStokesMildSolutionAE.exists_isLerayHopfSolution`). This file shows that
 
-`sup_{t ∈ [0, T]} |w(t)|_{\dot H^{1/2}} < ∞`  and  `∫₀ᵀ |v(r)|²_{\dot H^{3/2}} dr < ∞`,
+$`\sup_{t \in [0, T]} |w(t)|_{\dot H^{1/2}} < \infty` and
+$`\int_0^T |v(r)|^2_{\dot H^{3/2}} \, dr < \infty`,
 
-with a bound uniform in `t ∈ [0, T]`
-(`TauCeti.IsNavierStokesMildSolutionAE.exists_eHomogeneousSobolevNorm_le`).
-This is the regularity `L^∞(0, T; H^{1/2}) ∩ L²(0, T; H^{3/2})` of Fujita and Kato. Continuity in
-time with values in `H^{1/2}` and the smoothing of the solution for positive times are not proved
-here.
+with a bound uniform in $`t \in [0, T]`
+({forward}`TauCeti.IsNavierStokesMildSolutionAE.exists_eHomogeneousSobolevNorm_le`). This is the
+regularity $`L^\infty(0, T; H^{1/2}) \cap L^2(0, T; H^{3/2})` of Fujita and Kato. Continuity in time
+with values in $`H^{1/2}` and the smoothing of the solution for positive times are not proved here.
 
 ## The argument
 
-The solution `v` solves the linear Stokes system `∂ₜv - νΔv + ∇p = div F` with the force
-`F = -u ⊗ u` (`TauCeti.IsNavierStokesWeakSolution.isLinearStokesSolution`), and the `\dot H^{1/2}`
-energy estimate for that system
-(`TauCeti.IsLinearStokesSolution.eHomogeneousSobolevNorm_sq_add_le`) applies once the force is
-bounded on fields `y` with finite `|y|_{\dot H^{1/2}}`:
+The solution $`v` solves the linear Stokes system
+$`\partial_t v - \nu \Delta v + \nabla p = \operatorname{div} F` with the force $`F = -u \otimes u`
+({name}`TauCeti.IsNavierStokesWeakSolution.isLinearStokesSolution`), and the $`\dot H^{1/2}` energy
+estimate for that system ({name}`TauCeti.IsLinearStokesSolution.eHomogeneousSobolevNorm_sq_add_le`)
+applies once the force is bounded on fields $`y` with finite $`|y|_{\dot H^{1/2}}`:
 
-`|⟨div F, y⟩| = |∫ ⟪(v · ∇) v, y⟫| ≤ ‖∇v‖₂ ‖v‖₆ ‖y‖₃ ≤ C ‖u‖²_{H¹} (‖y‖₂ + |y|_{\dot H^{1/2}})`,
+$`|\langle \operatorname{div} F, y\rangle| = \left|\int \langle (v \cdot \nabla) v, y\rangle\right| \le \|\nabla v\|_2 \|v\|_6 \|y\|_3 \le C \|u\|^2_{H^1} (\|y\|_2 + |y|_{\dot H^{1/2}})`,
 
-by Hölder's inequality, the Sobolev embedding `H¹ ⊆ L⁶` and the embedding `H^{1/2} ⊆ L³`
-(`MeasureTheory.Lp.exists_eLpNorm_le_mul_enorm_add_eHomogeneousSobolevNorm`), which gives
-`TauCeti.exists_abs_convectiveFormL_le`. Since `u ∈ L⁴(0, T; H¹)`, the factor `G = C ‖u‖²_{H¹}`
-lies in `L²(0, T)` (`TauCeti.exists_memLp_abs_divergenceL_tensorLpL_le`).
+by Hölder's inequality, the Sobolev embedding $`H^1 \subseteq L^6` and the embedding
+$`H^{1/2} \subseteq L^3`
+({name}`MeasureTheory.Lp.exists_eLpNorm_le_mul_enorm_add_eHomogeneousSobolevNorm`), which gives
+{forward}`TauCeti.exists_abs_convectiveFormL_le`. Since $`u \in L^4(0, T; H^1)`, the factor
+$`G = C \|u\|^2_{H^1}` lies in $`L^2(0, T)`
+({forward}`TauCeti.exists_memLp_abs_divergenceL_tensorLpL_le`).
 
 ## References
 
-* H. Fujita, T. Kato, *On the Navier–Stokes initial value problem I*, Arch. Rational Mech. Anal. 16
+* H. Fujita, T. Kato, _On the Navier–Stokes initial value problem I_, Arch. Rational Mech. Anal. 16
   (1964), 269–315, Theorem 3.1.
-* J. C. Robinson, J. L. Rodrigo, W. Sadowski, *The Three-Dimensional Navier–Stokes Equations*,
+* J. C. Robinson, J. L. Rodrigo, W. Sadowski, _The Three-Dimensional Navier–Stokes Equations_,
   Cambridge University Press, 2016, Chapter 7.
 -/
 
@@ -65,9 +71,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)]
   [ENNReal.HolderTriple r r p] {ν T : ℝ}
 
-/-- **The convective force on fields in `H^{1/2}`.** Let `E` have dimension three, so that `r = 6`.
-There is `C` such that for all `v, y ∈ H¹_σ(E)` with `|y|_{\dot H^{1/2}}` finite,
-`|∫ ⟪(v · ∇) v, y⟫| ≤ C ‖v‖²_{H¹} (‖y‖₂ + |y|_{\dot H^{1/2}})`. -/
+/-- *The convective force on fields in $`H^{1/2}`.* Let {lean}`E` have dimension three, so that
+$`r = 6`. There is $`C` such that for all $`v, y \in H^1_{\sigma}(E)` with $`|y|_{\dot H^{1/2}}`
+finite,
+$`\left|\int \langle (v \cdot \nabla) v, y\rangle\right| \le C \|v\|^2_{H^1} (\|y\|_2 + |y|_{\dot H^{1/2}})`.
+-/
 theorem exists_abs_convectiveFormL_le (hE : finrank ℝ E = 3) (hr : r ≠ ∞)
     (hexp : r⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ v y : SolenoidalW1p E 2 (volume : Measure E),
@@ -127,12 +135,12 @@ theorem exists_abs_convectiveFormL_le (hE : finrank ℝ E = 3) (hr : r ≠ ∞)
         (K * (‖Y‖ + β.toReal)) * (‖v‖ * (‖S‖ * ‖v‖)) := by gcongr
     _ = _ := by ring
 
-/-- **The convective force of a path in `L⁴(0, T; H¹)`.** Let `E` have dimension three, so that
-`r = 6`, let `u ∈ L⁴(0, T; H¹)` and let `v` be a path in `H¹_σ(E)` that agrees with `u` at almost
-every time. There is `G ∈ L²(0, T)` such that for almost every `s ∈ (0, T)` and every
-`y ∈ H¹_σ(E)` with `|y|_{\dot H^{1/2}}` finite,
-`|⟨div (u(s) ⊗ u(s)), y⟩| ≤ G(s) (‖y‖₂ + |y|_{\dot H^{1/2}})`. One can take
-`G = C ‖u‖²_{H¹}`. -/
+/-- *The convective force of a path in $`L^4(0, T; H^1)`.* Let {lean}`E` have dimension three, so
+that $`r = 6`, let $`u \in L^4(0, T; H^1)` and let {lean}`v` be a path in $`H^1_{\sigma}(E)` that
+agrees with {lean}`u` at almost every time. There is $`G \in L^2(0, T)` such that for almost every
+$`s \in (0, T)` and every $`y \in H^1_{\sigma}(E)` with $`|y|_{\dot H^{1/2}}` finite,
+$`|\langle \operatorname{div}(u(s) \otimes u(s)), y\rangle| \le G(s) (\|y\|_2 + |y|_{\dot H^{1/2}})`.
+One can take $`G = C \|u\|^2_{H^1}`. -/
 theorem exists_memLp_abs_divergenceL_tensorLpL_le (hE : finrank ℝ E = 3) (hr : r ≠ ∞)
     (hexp : r⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹)
     {u : ℝ → WeakDerivStep volume ⊤ 2
@@ -168,16 +176,17 @@ theorem exists_memLp_abs_divergenceL_tensorLpL_le (hE : finrank ℝ E = 3) (hr :
   refine (hK (v s) y hy).trans_eq ?_
   rw [← (subtypeₗᵢ E 2 volume).norm_map (v s), hs]
 
-/-- **Fujita–Kato solutions with data in `H^{1/2}` are bounded in `H^{1/2}`.** Let `E` have
-dimension three, so that `r = 6` and `p = 3`, and let `ν > 0` and `T > 0`. Let `u ∈ L⁴(0, T; H¹)`
-be a path whose image in `Lʳ` is a mild solution on `(0, T)` with initial datum `u₀ ∈ L²_σ(E)`,
-and suppose that `u₀ ∈ H^{1/2}`. Then `u` agrees at almost every time with a Leray–Hopf solution
-`v` with no force and initial value `u₀`, which agrees almost everywhere on `(0, T)` with a path
-`w` continuous on `[0, T]` with values in `L²_σ(E)`, `w 0 = u₀`, and there is `C` with
+/-- *Fujita–Kato solutions with data in $`H^{1/2}` are bounded in $`H^{1/2}`.* Let {lean}`E` have
+dimension three, so that $`r = 6` and $`p = 3`, and let $`\nu > 0` and $`T > 0`. Let
+$`u \in L^4(0, T; H^1)` be a path whose image in $`L^r` is a mild solution on $`(0, T)` with initial
+datum $`u_0 \in L^2_{\sigma}(E)`, and suppose that $`u_0 \in H^{1/2}`. Then {lean}`u` agrees at
+almost every time with a Leray–Hopf solution $`v` with no force and initial value {lean}`u₀`, which
+agrees almost everywhere on $`(0, T)` with a path $`w` continuous on $`[0, T]` with values in
+$`L^2_{\sigma}(E)`, $`w 0 = u_0`, and there is $`C` with
 
-`|w(t)|²_{\dot H^{1/2}} + ν ∫₀ᵗ |v(r)|²_{\dot H^{3/2}} dr ≤ C`
+$`|w(t)|^2_{\dot H^{1/2}} + \nu \int_0^t |v(r)|^2_{\dot H^{3/2}} \, dr \le C`
 
-for every `t ∈ [0, T]`. Seminorms of real fields are those of their complexifications. -/
+for every $`t \in [0, T]`. Seminorms of real fields are those of their complexifications. -/
 theorem IsNavierStokesMildSolutionAE.exists_eHomogeneousSobolevNorm_le {hr : r ≠ ∞}
     {hexp : r⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹} (hE : finrank ℝ E = 3) (hν : 0 < ν) (hT : 0 < T)
     {u₀ : (solenoidalLp E 2 (volume : Measure E)).toSubmodule}

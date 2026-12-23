@@ -14,71 +14,82 @@ import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.PDE.HeatKernel.ApproximateIdentity
 import TauCeti.Analysis.PDE.HeatKernel.Derivatives
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat convolution solves the heat equation
 
-Let `g` be a measurable, essentially bounded function on a finite-dimensional real inner product
-space `E`, with values in a real normed space `F` that need not be complete: when `F` is not
-complete the Bochner integral, hence every convolution `K_t ⋆ g`, is zero, and the smoothing,
+Let $`g` be a measurable, essentially bounded function on a finite-dimensional real inner product
+space $`E`, with values in a real normed space $`F` that need not be complete: when $`F` is not
+complete the Bochner integral, hence every convolution $`K_t \star g`, is zero, and the smoothing,
 derivative and heat-equation statements below hold trivially. Duhamel's formula and the initial
-condition need `F` complete. The candidate solution of the Cauchy problem `∂ₜu = Δu`,
-`u(0, ·) = g`, is `u(t, x) = (K_t ⋆ g)(x)`, where `K_t` is the heat kernel. The initial condition
-holds pointwise at every point `x₀` where `g` is continuous (for `F` a Banach space):
-`u(t, x) → g(x₀)` as `(t, x) → (0⁺, x₀)`, which is `TauCeti.tendsto_heatKernel_convolution`.
-At points where `g` is discontinuous no such limit is asserted. This file proves the equation:
+condition need $`F` complete. The candidate solution of the Cauchy problem
+$`\partial_t u = \Delta u`, $`u(0, \cdot) = g`, is $`u(t, x) = (K_t \star g)(x)`, where $`K_t` is
+the heat kernel. The initial condition holds pointwise at every point $`x_0` where $`g` is
+continuous (for $`F` a Banach space): $`u(t, x) \to g(x_0)` as $`(t, x) \to (0^+, x_0)`, which is
+{name}`TauCeti.tendsto_heatKernel_convolution`. At points where $`g` is discontinuous no such limit
+is asserted. This file proves the equation:
 
-* `u(t, ·)` is smooth for every `t > 0`, however rough `g` is, and its derivatives are
-  `D^m u(t, ·) = D^m K_t ⋆ g`, bounded by `‖D^m K_t‖_{L¹}` times the bound of `g`; for `m ≥ 1`,
-  since `∫ D^m K_t = 0`, an `α`-Hölder datum gives the sharper bound
-  `H ∫ ‖D^m K_t(z)‖ ‖z‖^α dz`, and similarly the difference of these derivatives at two times
-  `a, b` is at most `H ∫ ‖D^m K_b(z) - D^m K_a(z)‖ ‖z‖^α dz`;
-* `Δu(t, ·) = ΔK_t ⋆ g`, and `∂ₜu(t, x) = (ΔK_t ⋆ g)(x)`, so `∂ₜu = Δu` for `t > 0`.
+* $`u(t, \cdot)` is smooth for every $`t > 0`, however rough $`g` is, and its derivatives are
+  $`D^m u(t, \cdot) = D^m K_t \star g`, bounded by $`\|D^m K_t\|_{L^1}` times the bound of $`g`; for
+  $`m \ge 1`, since $`\int D^m K_t = 0`, an $`\alpha`-Hölder datum gives the sharper bound
+  $`H \int \|D^m K_t(z)\| \|z\|^\alpha \, dz`, and similarly the difference of these derivatives at
+  two times $`a, b` is at most $`H \int \|D^m K_b(z) - D^m K_a(z)\| \|z\|^\alpha \, dz`;
+* $`\Delta u(t, \cdot) = \Delta K_t \star g`, and $`\partial_t u(t, x) = (\Delta K_t \star g)(x)`,
+  so $`\partial_t u = \Delta u` for $`t > 0`.
 
-Both derivatives are taken under the integral sign. In space, every derivative of `K_t` is
-dominated, uniformly on unit translates, by a multiple of `K_{4t}`
-(`TauCeti.exists_integrable_norm_iteratedFDeriv_heatKernel_add_le`), and this feeds the general
-smoothness theorem `MeasureTheory.contDiff_convolution_left_of_dominated`. In time,
-`∂ₜK_s = ΔK_s` is dominated for `s` near `t` by a multiple of `K_{4t}`.
+Both derivatives are taken under the integral sign. In space, every derivative of $`K_t` is
+dominated, uniformly on unit translates, by a multiple of $`K_{4t}`
+({name}`TauCeti.exists_integrable_norm_iteratedFDeriv_heatKernel_add_le`), and this feeds the
+general smoothness theorem {name}`MeasureTheory.contDiff_convolution_left_of_dominated`. In time,
+$`\partial_t K_s = \Delta K_s` is dominated for $`s` near $`t` by a multiple of $`K_{4t}`.
 
 ## Main declarations
 
-* `TauCeti.contDiff_heatKernel_convolution`: `K_t ⋆ g` is smooth for `t > 0`.
-* `TauCeti.iteratedFDeriv_heatKernel_convolution`,
-  `TauCeti.iteratedFDeriv_heatKernel_convolution_eq_integral_sub`: `D^m (K_t ⋆ g) = D^m K_t ⋆ g`,
-  with the value at the base point subtracted for `m ≥ 1`.
-* `TauCeti.iteratedFDeriv_heatKernel_convolution_eq_smul_integral`: the parabolic scaling
-  `D^m (K_t ⋆ g)(x) = (√t)⁻¹ ^ m ∫ D^m K_1(y) ⊗ g(x - √t • y) dy`.
-* `TauCeti.norm_iteratedFDeriv_heatKernel_convolution_le`,
-  `TauCeti.norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`: bounds on these
+* {forward}`TauCeti.contDiff_heatKernel_convolution`: $`K_t \star g` is smooth for $`t > 0`.
+* {forward}`TauCeti.iteratedFDeriv_heatKernel_convolution`,
+  {forward}`TauCeti.iteratedFDeriv_heatKernel_convolution_eq_integral_sub`:
+  $`D^m (K_t \star g) = D^m K_t \star g`, with the value at the base point subtracted for
+  $`m \ge 1`.
+* {forward}`TauCeti.iteratedFDeriv_heatKernel_convolution_eq_smul_integral`: the parabolic scaling
+  $`D^m (K_t \star g)(x) = ((\sqrt{t})^{-1})^m \int D^m K_1(y) \otimes g(x - \sqrt{t} \cdot y) \, dy`.
+* {forward}`TauCeti.norm_iteratedFDeriv_heatKernel_convolution_le`,
+  {forward}`TauCeti.norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`: bounds on these
   derivatives for bounded and for Hölder data.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`: the bound
-  `‖D^m (K_t ⋆ g)(x)‖ ≤ C H t^((α - m)/2)` for `m ≥ 1` and bounded `α`-Hölder data.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_norm`: `D^m (K_t ⋆ g)` is
-  Lipschitz with constant `C H t^((α - m - 1)/2)` for bounded `α`-Hölder data.
-* `TauCeti.exists_norm_laplacian_heatKernel_convolution_le`: the bound
-  `‖Δ (K_t ⋆ g)(x)‖ ≤ C H t^((α - 2)/2)` for bounded `α`-Hölder data.
-* `TauCeti.norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`: the corresponding
-  bound on their differences between two times, for Hölder data.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`: the bound
-  `C H (b - a) a^((α - m - 2)/2)` on these differences for `0 < a ≤ b ≤ 2a`.
-* `TauCeti.laplacian_heatKernel_convolution`: `Δ (K_t ⋆ g) = ΔK_t ⋆ g`.
-* `TauCeti.hasDerivAt_heatKernel_convolution`: **the heat equation**
-  `∂ₜ (K_t ⋆ g)(x) = Δ (K_t ⋆ g)(x)` for `t > 0`.
-* `TauCeti.hasFDerivAt_heatKernel_convolution_uncurry`: joint Fréchet differentiability of
-  `(t, x) ↦ (K_t ⋆ g)(x)` for `t > 0` and essentially bounded `g`.
-* `TauCeti.hasDerivAt_integral_heatKernel`: the time derivative of a heat-kernel mixture against
-  any finite measure is the mixture of its Laplacians.
-* `TauCeti.hasDerivAt_heatKernel_convolution_of_hasCompactSupport`: the heat equation in the form
-  `∂ₜ (K_t ⋆ φ) = K_t ⋆ Δ φ` for `C²` data `φ` with compact support.
-* `TauCeti.heatKernel_convolution_sub_eq_integral`: Duhamel's formula
-  `(K_t ⋆ φ)(x) - φ(x) = ∫₀ᵗ (K_s ⋆ Δ φ)(x) ds` for such `φ`, when `F` is complete.
-* `TauCeti.stronglyMeasurable_heatKernel_convolution`: `(s, x) ↦ (K_{τ(s)} ⋆ f(s, ·))(x)` is
-  jointly strongly measurable for measurable `τ` and jointly measurable `f`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith`: the bound
+  $`\|D^m (K_t \star g)(x)\| \le C H t^{(\alpha - m)/2}` for $`m \ge 1` and bounded $`\alpha`-Hölder
+  data.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_norm`:
+  $`D^m (K_t \star g)` is Lipschitz with constant $`C H t^{(\alpha - m - 1)/2}` for bounded
+  $`\alpha`-Hölder data.
+* {forward}`TauCeti.exists_norm_laplacian_heatKernel_convolution_le`: the bound
+  $`\|\Delta (K_t \star g)(x)\| \le C H t^{(\alpha - 2)/2}` for bounded $`\alpha`-Hölder data.
+* {forward}`TauCeti.norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`: the
+  corresponding bound on their differences between two times, for Hölder data.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith`: the
+  bound $`C H (b - a) a^{(\alpha - m - 2)/2}` on these differences for $`0 < a \le b \le 2a`.
+* {forward}`TauCeti.laplacian_heatKernel_convolution`: $`\Delta (K_t \star g) = \Delta K_t \star g`.
+* {forward}`TauCeti.hasDerivAt_heatKernel_convolution`: *the heat equation*
+  $`\partial_t (K_t \star g)(x) = \Delta (K_t \star g)(x)` for $`t > 0`.
+* {forward}`TauCeti.hasFDerivAt_heatKernel_convolution_uncurry`: joint Fréchet differentiability of
+  $`(t, x) \mapsto (K_t \star g)(x)` for $`t > 0` and essentially bounded $`g`.
+* {forward}`TauCeti.hasDerivAt_integral_heatKernel`: the time derivative of a heat-kernel mixture
+  against any finite measure is the mixture of its Laplacians.
+* {forward}`TauCeti.hasDerivAt_heatKernel_convolution_of_hasCompactSupport`: the heat equation in
+  the form $`\partial_t (K_t \star \varphi) = K_t \star \Delta \varphi` for $`C^2` data $`\varphi`
+  with compact support.
+* {forward}`TauCeti.heatKernel_convolution_sub_eq_integral`: Duhamel's formula
+  $`(K_t \star \varphi)(x) - \varphi(x) = \int_0^t (K_s \star \Delta \varphi)(x) \, ds` for such
+  $`\varphi`, when $`F` is complete.
+* {forward}`TauCeti.stronglyMeasurable_heatKernel_convolution`:
+  $`(s, x) \mapsto (K_{\tau(s)} \star f(s, \cdot))(x)` is jointly strongly measurable for measurable
+  $`\tau` and jointly measurable $`f`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.3.1, Theorem 1.
+* L. C. Evans, _Partial Differential Equations_, Section 2.3.1, Theorem 1.
 -/
 
 public section
@@ -93,8 +104,8 @@ open scoped Convolution ContDiff NNReal
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {g : E → F} {M t : ℝ}
 
-/-- For `s` within a factor two of `t`, the time derivative `∂ₛK_s = ΔK_s` of the heat kernel is
-dominated by a fixed multiple of `K_{4t}`. -/
+/-- For $`s` within a factor two of {lean}`t`, the time derivative $`\partial_s K_s = \Delta K_s` of
+the heat kernel is dominated by a fixed multiple of $`K_{4t}`. -/
 private theorem exists_abs_laplacian_heatKernel_le (ht : 0 < t) :
     ∃ B, 0 ≤ B ∧ ∀ s, t / 2 < s → s ≤ 2 * t → ∀ y : E,
       |Δ (heatKernel s : E → ℝ) y| ≤ B * heatKernel (4 * t) y := by
@@ -107,8 +118,8 @@ private theorem exists_abs_laplacian_heatKernel_le (ht : 0 < t) :
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- If one of the integrands of `K_t ⋆ g`, `t > 0`, is a.e. strongly measurable, then so is `g`,
-because `K_t` is continuous and positive. -/
+/-- If one of the integrands of $`K_t \star g`, $`t > 0`, is a.e. strongly measurable, then so is
+{lean}`g`, because $`K_t` is continuous and positive. -/
 private theorem aestronglyMeasurable_of_aestronglyMeasurable_heatKernel_smul_sub (ht : 0 < t)
     (x : E) (h : AEStronglyMeasurable fun y => heatKernel t y • g (x - y)) :
     AEStronglyMeasurable g := by
@@ -119,8 +130,8 @@ private theorem aestronglyMeasurable_of_aestronglyMeasurable_heatKernel_smul_sub
   simpa [Function.comp_def] using h1.comp_quasiMeasurePreserving
     (quasiMeasurePreserving_sub_left_of_right_invariant (volume : Measure E) x)
 
-/-- If `g` is not a.e. strongly measurable, then `K_t ⋆ g = 0` for `t > 0`, by the junk value of
-the Bochner integral. -/
+/-- If {lean}`g` is not a.e. strongly measurable, then $`K_t \star g = 0` for $`t > 0`, by the junk
+value of the Bochner integral. -/
 private theorem heatKernel_convolution_of_not_aestronglyMeasurable (ht : 0 < t)
     (hg : ¬AEStronglyMeasurable g) : heatKernel t ⋆ g = fun _ => 0 := by
   funext x
@@ -129,8 +140,8 @@ private theorem heatKernel_convolution_of_not_aestronglyMeasurable (ht : 0 < t)
   simp only [lsmul_apply] at h
   exact aestronglyMeasurable_of_aestronglyMeasurable_heatKernel_smul_sub ht x h
 
-/-- **Smoothing by the heat kernel.** For `t > 0` and `g` essentially bounded, `K_t ⋆ g` is
-smooth. -/
+/-- *Smoothing by the heat kernel.* For $`t > 0` and {lean}`g` essentially bounded, $`K_t \star g`
+is smooth. -/
 theorem contDiff_heatKernel_convolution (ht : 0 < t) (hM : ∀ᵐ y, ‖g y‖ ≤ M) :
     ContDiff ℝ ∞ (heatKernel t ⋆ g) := by
   by_cases hg : AEStronglyMeasurable g
@@ -139,10 +150,10 @@ theorem contDiff_heatKernel_convolution (ht : 0 < t) (hM : ∀ᵐ y, ‖g y‖ �
   · rw [heatKernel_convolution_of_not_aestronglyMeasurable ht hg]
     exact contDiff_const
 
-/-- **Derivatives of a heat convolution.** For `t > 0` and `g` measurable and essentially
-bounded, every derivative of `K_t ⋆ g` is computed on the kernel:
-`D^m (K_t ⋆ g)(x) = ∫ D^m K_t(z) ⊗ g(x - z) dz`, where `A ⊗ b` is the multilinear map
-`v ↦ A v • b`. -/
+/-- *Derivatives of a heat convolution.* For $`t > 0` and {lean}`g` measurable and essentially
+bounded, every derivative of $`K_t \star g` is computed on the kernel:
+$`D^m (K_t \star g)(x) = \int D^m K_t(z) \otimes g(x - z) \, dz`, where $`A \otimes b` is the
+multilinear map $`v \mapsto A v \cdot b`. -/
 theorem iteratedFDeriv_heatKernel_convolution (ht : 0 < t) (hg : AEStronglyMeasurable g)
     (hM : ∀ᵐ y, ‖g y‖ ≤ M) (m : ℕ) (x : E) :
     iteratedFDeriv ℝ m (heatKernel t ⋆ g) x =
@@ -156,8 +167,8 @@ theorem iteratedFDeriv_heatKernel_convolution (ht : 0 < t) (hg : AEStronglyMeasu
     compContinuousMultilinearMapL_apply, ContinuousMultilinearMap.smulRight_apply,
     ContinuousLinearMap.compContinuousMultilinearMap_coe, toSpanSingleton_apply]
 
-/-- The integrand `z ↦ D^m K_t(z) ⊗ g(x - z)` of `TauCeti.iteratedFDeriv_heatKernel_convolution`
-is integrable. -/
+/-- The integrand $`z \mapsto D^m K_t(z) \otimes g(x - z)` of
+{name}`TauCeti.iteratedFDeriv_heatKernel_convolution` is integrable. -/
 private theorem integrable_smulRight_iteratedFDeriv_heatKernel (ht : 0 < t)
     (hg : AEStronglyMeasurable g) (hM : ∀ᵐ y, ‖g y‖ ≤ M) (m : ℕ) (x : E) :
     Integrable fun z => (iteratedFDeriv ℝ m (heatKernel t) z).smulRight (g (x - z)) := by
@@ -166,8 +177,8 @@ private theorem integrable_smulRight_iteratedFDeriv_heatKernel (ht : 0 < t)
       (ContinuousMultilinearMap.smulRightL ℝ (fun _ : Fin m => E) F)
       (integrable_iteratedFDeriv_heatKernel ht m) hg hM x
 
-/-- The integrand `z ↦ D^m K_t(z) ⊗ (g(x - z) - g(x))` of
-`TauCeti.iteratedFDeriv_heatKernel_convolution_eq_integral_sub` is integrable. -/
+/-- The integrand $`z \mapsto D^m K_t(z) \otimes (g(x - z) - g(x))` of
+{forward}`TauCeti.iteratedFDeriv_heatKernel_convolution_eq_integral_sub` is integrable. -/
 private theorem integrable_smulRight_iteratedFDeriv_heatKernel_sub (ht : 0 < t)
     (hg : AEStronglyMeasurable g) (hM : ∀ᵐ y, ‖g y‖ ≤ M) (m : ℕ) (x : E) :
     Integrable fun z => (iteratedFDeriv ℝ m (heatKernel t) z).smulRight (g (x - z) - g x) := by
@@ -177,8 +188,8 @@ private theorem integrable_smulRight_iteratedFDeriv_heatKernel_sub (ht : 0 < t)
   ext v
   simp [smul_sub]
 
-/-- **Bounds on the derivatives of a heat convolution.** If `‖g‖ ≤ M` almost everywhere, then
-`‖D^m (K_t ⋆ g)(x)‖ ≤ ‖D^m K_t‖_{L¹} M` for `t > 0`. -/
+/-- *Bounds on the derivatives of a heat convolution.* If $`\|g\| \le M` almost everywhere, then
+$`\|D^m (K_t \star g)(x)\| \le \|D^m K_t\|_{L^1} M` for $`t > 0`. -/
 theorem norm_iteratedFDeriv_heatKernel_convolution_le (ht : 0 < t) (hM : ∀ᵐ y, ‖g y‖ ≤ M)
     (m : ℕ) (x : E) :
     ‖iteratedFDeriv ℝ m (heatKernel t ⋆ g) x‖ ≤
@@ -196,10 +207,10 @@ theorem norm_iteratedFDeriv_heatKernel_convolution_le (ht : 0 < t) (hM : ∀ᵐ 
   rw [ContinuousMultilinearMap.norm_smulRight]
   exact mul_le_mul_of_nonneg_left hz (norm_nonneg _)
 
-/-- **Parabolic scaling of the derivatives of a heat convolution.** For `t > 0` and `g` measurable
-and essentially bounded,
-`D^m (K_t ⋆ g)(x) = (√t)⁻¹ ^ m ∫ D^m K_1(y) ⊗ g(x - √t • y) dy`, where `A ⊗ b` is the
-multilinear map `v ↦ A v • b`. -/
+/-- *Parabolic scaling of the derivatives of a heat convolution.* For $`t > 0` and {lean}`g`
+measurable and essentially bounded,
+$`D^m (K_t \star g)(x) = ((\sqrt{t})^{-1})^m \int D^m K_1(y) \otimes g(x - \sqrt{t} \cdot y) \, dy`,
+where $`A \otimes b` is the multilinear map $`v \mapsto A v \cdot b`. -/
 theorem iteratedFDeriv_heatKernel_convolution_eq_smul_integral (ht : 0 < t)
     (hg : AEStronglyMeasurable g) (hM : ∀ᵐ y, ‖g y‖ ≤ M) (m : ℕ) (x : E) :
     iteratedFDeriv ℝ m (heatKernel t ⋆ g) x = (√t)⁻¹ ^ m •
@@ -225,9 +236,9 @@ theorem iteratedFDeriv_heatKernel_convolution_eq_smul_integral (ht : 0 < t)
     Measure.integral_comp_inv_smul_of_nonneg _ _ hst.le, hφ_def, integral_smul, smul_smul,
     hscalar]
 
-/-- **Cancellation in the derivatives of a heat convolution.** Since `∫ D^m K_t = 0` for `m ≥ 1`,
-the value of `g` at the base point can be subtracted under the integral:
-`D^m (K_t ⋆ g)(x) = ∫ D^m K_t(z) ⊗ (g(x - z) - g(x)) dz`. -/
+/-- *Cancellation in the derivatives of a heat convolution.* Since $`\int D^m K_t = 0` for
+$`m \ge 1`, the value of {lean}`g` at the base point can be subtracted under the integral:
+$`D^m (K_t \star g)(x) = \int D^m K_t(z) \otimes (g(x - z) - g(x)) \, dz`. -/
 theorem iteratedFDeriv_heatKernel_convolution_eq_integral_sub (ht : 0 < t)
     (hg : AEStronglyMeasurable g) (hM : ∀ᵐ y, ‖g y‖ ≤ M) {m : ℕ} (hm : m ≠ 0) (x : E) :
     iteratedFDeriv ℝ m (heatKernel t ⋆ g) x =
@@ -256,11 +267,12 @@ theorem iteratedFDeriv_heatKernel_convolution_eq_integral_sub (ht : 0 < t)
   exact ((ContinuousMultilinearMap.smulRightL ℝ (fun _ : Fin m => E) F).flip
     (g x)).integrable_comp (integrable_iteratedFDeriv_heatKernel ht m)
 
-/-- **Hölder bounds on the derivatives of a heat convolution.** If `g` is bounded and `α`-Hölder
-with constant `H`, then for `m ≥ 1` and `t > 0`,
-`‖D^m (K_t ⋆ g)(x)‖ ≤ H ∫ ‖D^m K_t(z)‖ ‖z‖^α dz`. By
-`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le` the right side is
-`O(H t^((α - m) / 2))`, which for `m = 2` is integrable in time near `t = 0` when `α > 0`. -/
+/-- *Hölder bounds on the derivatives of a heat convolution.* If {lean}`g` is bounded and
+{lean}`α`-Hölder with constant {lean}`H`, then for $`m \ge 1` and $`t > 0`,
+$`\|D^m (K_t \star g)(x)\| \le H \int \|D^m K_t(z)\| \|z\|^\alpha \, dz`. By
+{name}`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_mul_rpow_le` the right side is
+$`O(H t^{(\alpha - m) / 2})`, which for $`m = 2` is integrable in time near $`t = 0` when
+$`\alpha > 0`. -/
 theorem norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith (ht : 0 < t)
     (hM : ∀ᵐ y, ‖g y‖ ≤ M) {H α : ℝ≥0} (hH : HolderWith H α g)
     {m : ℕ} (hm : m ≠ 0) (x : E) :
@@ -275,11 +287,11 @@ theorem norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith (ht : 0 < t)
     ((integrable_norm_iteratedFDeriv_heatKernel_mul_rpow ht m α.coe_nonneg).const_mul _)
     (ae_of_all _ fun z => by simpa using hH.norm_smulRight_sub_le _ (x - z) x)
 
-/-- **Spatial derivatives of a heat convolution of Hölder data.** For every order `m ≥ 1` and
-every exponent `α` there is a constant `C`, depending only on `m`, `α` and the dimension, such that
-for every essentially bounded `g` which is `α`-Hölder with constant `H`,
-`‖D^m (K_τ ⋆ g)(x)‖ ≤ C H τ^((α - m)/2)` for all `τ > 0` and `x`. The bound on `g` does not enter
-the estimate. -/
+/-- *Spatial derivatives of a heat convolution of Hölder data.* For every order $`m \ge 1` and every
+exponent {lean}`α` there is a constant $`C`, depending only on {lean}`m`, {lean}`α` and the
+dimension, such that for every essentially bounded $`g` which is {lean}`α`-Hölder with constant
+$`H`, $`\|D^m (K_\tau \star g)(x)\| \le C H \tau^{(\alpha - m)/2}` for all $`\tau > 0` and $`x`. The
+bound on $`g` does not enter the estimate. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith {m : ℕ} (hm : m ≠ 0)
     (α : ℝ≥0) :
     ∃ C ≥ 0, ∀ {g : E → F} {M τ : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H α g →
@@ -292,10 +304,11 @@ theorem exists_norm_iteratedFDeriv_heatKernel_convolution_le_of_holderWith {m : 
     _ ≤ H * (C * τ ^ (((α : ℝ) - m) / 2)) := mul_le_mul_of_nonneg_left (hC τ hτ) H.coe_nonneg
     _ = C * H * τ ^ (((α : ℝ) - m) / 2) := by ring
 
-/-- **Spatial increments of the derivatives of a heat convolution of Hölder data.** For every
-order `m` and every exponent `α` there is a constant `C`, depending only on `m`, `α` and the
-dimension, such that for every essentially bounded `g` which is `α`-Hölder with constant `H`, the
-derivative `D^m (K_τ ⋆ g)` is Lipschitz with constant `C H τ^((α - m - 1)/2)` for every `τ > 0`. -/
+/-- *Spatial increments of the derivatives of a heat convolution of Hölder data.* For every order
+{lean}`m` and every exponent {lean}`α` there is a constant $`C`, depending only on {lean}`m`,
+{lean}`α` and the dimension, such that for every essentially bounded $`g` which is {lean}`α`-Hölder
+with constant $`H`, the derivative $`D^m (K_\tau \star g)` is Lipschitz with constant
+$`C H \tau^{(\alpha - m - 1)/2}` for every $`\tau > 0`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_norm {m : ℕ} (α : ℝ≥0) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H α g →
       ∀ {τ : ℝ}, 0 < τ → ∀ x y,
@@ -313,9 +326,9 @@ theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_mul_norm {m : �
   rw [norm_fderiv_iteratedFDeriv]
   simpa [sub_sub] using hC hM hH hτ z
 
-/-- **Hölder bound on the Laplacian of a heat convolution.** The Laplacian of the heat convolution
-of a bounded `α`-Hölder function with constant `H` is `O(H τ^((α - 2)/2))`, uniformly in the
-function. -/
+/-- *Hölder bound on the Laplacian of a heat convolution.* The Laplacian of the heat convolution of
+a bounded {lean}`α`-Hölder function with constant $`H` is $`O(H \tau^{(\alpha - 2)/2})`, uniformly
+in the function. -/
 theorem exists_norm_laplacian_heatKernel_convolution_le {α : ℝ≥0} :
     ∃ C ≥ 0, ∀ {g : E → F} {M τ : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) →
       HolderWith H α g → 0 < τ → ∀ x,
@@ -331,11 +344,11 @@ theorem exists_norm_laplacian_heatKernel_convolution_le {α : ℝ≥0} :
     _ ≤ (finrank ℝ E : ℝ) * (C * H * τ ^ (((α : ℝ) - 2) / 2)) := by gcongr
     _ = _ := by ring
 
-/-- **Time differences of the derivatives of a heat convolution.** If `g` is bounded and
-`α`-Hölder with constant `H`, then for `m ≥ 1` and times `a, b > 0`,
-`‖D^m (K_b ⋆ g)(x) - D^m (K_a ⋆ g)(x)‖ ≤ H ∫ ‖D^m K_b(z) - D^m K_a(z)‖ ‖z‖^α dz`. By
-`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le` the right side is
-`O(H (b - a) a^((α - m - 2) / 2))` when `a ≤ b ≤ 2a`. -/
+/-- *Time differences of the derivatives of a heat convolution.* If {lean}`g` is bounded and
+{lean}`α`-Hölder with constant {lean}`H`, then for $`m \ge 1` and times $`a, b > 0`,
+$`\|D^m (K_b \star g)(x) - D^m (K_a \star g)(x)\| \le H \int \|D^m K_b(z) - D^m K_a(z)\| \|z\|^\alpha \, dz`.
+By {name}`TauCeti.exists_integral_norm_iteratedFDeriv_heatKernel_sub_mul_rpow_le` the right side is
+$`O(H (b - a) a^{(\alpha - m - 2) / 2})` when $`a \le b \le 2a`. -/
 theorem norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hM : ∀ᵐ y, ‖g y‖ ≤ M)
     {H α : ℝ≥0} (hH : HolderWith H α g) {m : ℕ} (hm : m ≠ 0) (x : E) :
@@ -371,11 +384,12 @@ theorem norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith
   rw [hsub]
   simpa using hH.norm_smulRight_sub_le _ (x - z) x
 
-/-- **Time increments of the derivatives of a heat convolution of Hölder data.** For every order
-`m ≥ 1` and every exponent `α` there is a constant `C`, depending only on `m`, `α` and the
-dimension, such that for every essentially bounded `g` which is `α`-Hölder with constant `H`,
-`‖D^m (K_b ⋆ g)(x) - D^m (K_a ⋆ g)(x)‖ ≤ C H (b - a) a^((α - m - 2)/2)` whenever
-`0 < a ≤ b ≤ 2a`. -/
+/-- *Time increments of the derivatives of a heat convolution of Hölder data.* For every order
+$`m \ge 1` and every exponent {lean}`α` there is a constant $`C`, depending only on {lean}`m`,
+{lean}`α` and the dimension, such that for every essentially bounded $`g` which is {lean}`α`-Hölder
+with constant $`H`,
+$`\|D^m (K_b \star g)(x) - D^m (K_a \star g)(x)\| \le C H (b - a) a^{(\alpha - m - 2)/2}` whenever
+$`0 < a \le b \le 2a`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith {m : ℕ}
     (hm : m ≠ 0) (α : ℝ≥0) :
     ∃ C ≥ 0, ∀ {g : E → F} {M : ℝ} {H : ℝ≥0}, (∀ᵐ y, ‖g y‖ ≤ M) → HolderWith H α g →
@@ -391,8 +405,8 @@ theorem exists_norm_iteratedFDeriv_heatKernel_convolution_sub_le_of_holderWith {
         mul_le_mul_of_nonneg_left (hC a b ha hab hb2) H.coe_nonneg
     _ = C * H * (b - a) * a ^ (((α : ℝ) - m - 2) / 2) := by ring
 
-/-- **The Laplacian of a heat convolution.** For `t > 0` and `g` measurable and essentially
-bounded, `Δ (K_t ⋆ g) = ΔK_t ⋆ g`. -/
+/-- *The Laplacian of a heat convolution.* For $`t > 0` and {lean}`g` measurable and essentially
+bounded, $`\Delta (K_t \star g) = \Delta K_t \star g`. -/
 theorem laplacian_heatKernel_convolution (ht : 0 < t)
     (hg : AEStronglyMeasurable g) (hM : ∀ᵐ y, ‖g y‖ ≤ M) (x : E) :
     Δ (heatKernel t ⋆ g) x = (Δ (heatKernel t : E → ℝ) ⋆ g) x := by
@@ -410,8 +424,8 @@ theorem laplacian_heatKernel_convolution (ht : 0 < t)
   rw [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, lsmul_apply, Finset.sum_smul]
   simp
 
-/-- **The heat equation.** For `t > 0` and `g` essentially bounded, the function
-`u(s, x) = (K_s ⋆ g)(x)` satisfies `∂ₜu(t, x) = Δu(t, x)`. -/
+/-- *The heat equation.* For $`t > 0` and {lean}`g` essentially bounded, the function
+$`u(s, x) = (K_s \star g)(x)` satisfies $`\partial_t u(t, x) = \Delta u(t, x)`. -/
 theorem hasDerivAt_heatKernel_convolution (ht : 0 < t) (hM : ∀ᵐ y, ‖g y‖ ≤ M) (x : E) :
     HasDerivAt (fun s => (heatKernel s ⋆ g) x) (Δ (heatKernel t ⋆ g) x) t := by
   by_cases hF : CompleteSpace F
@@ -596,9 +610,10 @@ private theorem hasFDerivAt_heatKernel_convolution_uncurry_aux (ht : 0 < t)
         (mul_le_mul_of_nonneg_left (norm_snd_le (dt, dx)) (half_pos hε).le)
     _ = ε * ‖(dt, dx)‖ := by ring
 
-/-- **Joint differentiability of a heat convolution.** For `t > 0` and essentially bounded `g`, the
-map `(s, y) ↦ (K_s ⋆ g)(y)` is Fréchet differentiable at `(t, x)` with partial derivatives
-`Δ (K_t ⋆ g)(x)` in time and `fderiv ℝ (K_t ⋆ g) x` in space. -/
+/-- *Joint differentiability of a heat convolution.* For $`t > 0` and essentially bounded {lean}`g`,
+the map $`(s, y) \mapsto (K_s \star g)(y)` is Fréchet differentiable at $`(t, x)` with partial
+derivatives $`\Delta (K_t \star g)(x)` in time and the derivative {name}`fderiv` over $`\mathbb{R}`
+of $`K_t \star g` at $`x` in space. -/
 theorem hasFDerivAt_heatKernel_convolution_uncurry (ht : 0 < t) (hM : ∀ᵐ y, ‖g y‖ ≤ M) (x : E) :
     HasFDerivAt (fun p : ℝ × E ↦ (heatKernel p.1 ⋆ g) p.2)
       ((ContinuousLinearMap.fst ℝ ℝ E).smulRight (Δ (heatKernel t ⋆ g) x) +
@@ -646,9 +661,9 @@ theorem hasDerivAt_integral_heatKernel {Ω : Type*} [MeasurableSpace Ω] {μ : M
       (mul_le_mul_of_nonneg_left (hw.2 (z a)) (Nat.cast_nonneg _)))
     (integrable_const _) (.of_forall fun a w hw ↦ hasDerivAt_heatKernel hw.1 _)).2
 
-/-- **The heat equation for `C²` data with compact support.** For `t > 0`, the function
-`s ↦ (K_s ⋆ φ)(x)` has derivative `(K_t ⋆ Δ φ)(x)` at `t`: the Laplacian of the solution is the
-heat convolution of the Laplacian of the datum. -/
+/-- *The heat equation for $`C^2` data with compact support.* For $`t > 0`, the function
+$`s \mapsto (K_s \star \varphi)(x)` has derivative $`(K_t \star \Delta \varphi)(x)` at {lean}`t`:
+the Laplacian of the solution is the heat convolution of the Laplacian of the datum. -/
 theorem hasDerivAt_heatKernel_convolution_of_hasCompactSupport {φ : E → F}
     (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ) (ht : 0 < t) (x : E) :
     HasDerivAt (fun s => (heatKernel s ⋆ φ) x) ((heatKernel t ⋆ Δ φ) x) t := by
@@ -656,8 +671,9 @@ theorem hasDerivAt_heatKernel_convolution_of_hasCompactSupport {φ : E → F}
   have h := hasDerivAt_heatKernel_convolution ht (ae_of_all _ hC) x
   rwa [hc.laplacian_convolution_right _ (integrable_heatKernel ht).locallyIntegrable hφ] at h
 
-/-- **Duhamel's formula for the heat equation.** For `φ` of class `C²` with compact support and
-`t > 0`, `(K_t ⋆ φ)(x) - φ(x) = ∫₀ᵗ (K_s ⋆ Δ φ)(x) ds` at every point `x`. -/
+/-- *Duhamel's formula for the heat equation.* For {lean}`φ` of class $`C^2` with compact support
+and $`t > 0`, $`(K_t \star \varphi)(x) - \varphi(x) = \int_0^t (K_s \star \Delta \varphi)(x) \, ds`
+at every point {lean}`x`. -/
 theorem heatKernel_convolution_sub_eq_integral [CompleteSpace F] {φ : E → F}
     (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ) (ht : 0 < t) (x : E) :
     (heatKernel t ⋆ φ) x - φ x = ∫ s in 0..t, (heatKernel s ⋆ Δ φ) x := by
@@ -680,9 +696,10 @@ theorem heatKernel_convolution_sub_eq_integral [CompleteSpace F] {φ : E → F}
   · exact (hasDerivAt_heatKernel_convolution_of_hasCompactSupport hφ hc ht x).continuousAt.tendsto
       |>.mono_left nhdsWithin_le_nhds
 
-/-- **Joint measurability of heat convolutions.** For a measurable time map `τ` and jointly
-measurable `f`, the function `(s, x) ↦ (K_{τ(s)} ⋆ f(s, ·))(x)` is jointly strongly measurable.
-No integrability of `f` is needed: where the convolution integral does not exist it is `0`. -/
+/-- *Joint measurability of heat convolutions.* For a measurable time map {lean}`τ` and jointly
+measurable {lean}`f`, the function $`(s, x) \mapsto (K_{\tau(s)} \star f(s, \cdot))(x)` is jointly
+strongly measurable. No integrability of {lean}`f` is needed: where the convolution integral does
+not exist it is $`0`. -/
 theorem stronglyMeasurable_heatKernel_convolution {τ : ℝ → ℝ} {f : ℝ → E → F}
     (hτ : Measurable τ) (hf : StronglyMeasurable (Function.uncurry f)) :
     StronglyMeasurable fun z : ℝ × E => (heatKernel (τ z.1) ⋆ f z.1) z.2 := by

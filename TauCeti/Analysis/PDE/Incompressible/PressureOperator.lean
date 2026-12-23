@@ -23,57 +23,67 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.Invariant
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pressure operator
 
-Let `E` be a finite-dimensional real inner product space of dimension `d`. For a matrix field
-`F : E → (E →L[ℝ] E)` in `Lᵖ`, `1 < p < ∞`, with entries `Fⱼₖ = ⟪eⱼ, F eₖ⟫` in an orthonormal
-basis, the **pressure operator** is
+Let $`E` be a finite-dimensional real inner product space of dimension $`d`. For a matrix field
+$`F`, a map from $`E` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`E`, in $`L^p`,
+$`1 < p < \infty`, with entries $`F_{jk} = \langle e_j, F e_k \rangle` in an orthonormal basis, the
+*pressure operator* is
 
-`Π F = ∑ⱼₖ Rⱼ Rₖ Fⱼₖ`,
+$`\Pi F = \sum_{j,k} R_j R_k F_{jk}`,
 
-where the `Rⱼ` are the Riesz transforms. It solves the Poisson equation `-Δ(ΠF) = ∂ⱼ∂ₖFⱼₖ` in
-distributions. The pressure of an incompressible flow with velocity `u` solves this equation for
-`F = u ⊗ u`, and `Π` is also the nonlocal part of the Leray projection on `Lᵖ`.
+where the $`R_j` are the Riesz transforms. It solves the Poisson equation
+$`-\Delta(\Pi F) = \partial_j \partial_k F_{jk}` in distributions. The pressure of an incompressible
+flow with velocity $`u` solves this equation for $`F = u \otimes u`, and $`\Pi` is also the nonlocal
+part of the Leray projection on $`L^p`.
 
 ## The argument
 
-On `L²`, the Riesz transforms act on real functions through the complex ones, and the `Lᵖ` bound
-for the Riesz transforms extends `Π` from `L² ∩ Lᵖ` to `Lᵖ`. The Poisson equation holds on
-`L²` (`TauCeti.integral_laplacian_smul_rieszTransform_rieszTransform`), and both of its sides are
-continuous on `Lᵖ`, so it holds there too. Paired with a test function `φ`, the right-hand side
-`∂ⱼ∂ₖFⱼₖ` is the integral of `∑ⱼₖ ∂ⱼ∂ₖφ Fⱼₖ = tr (D(∇φ) F)`, which does not refer to a basis
-(`TestFunction.trace_fderiv_gradient_comp_eq_sum`).
+On $`L^2`, the Riesz transforms act on real functions through the complex ones, and the $`L^p` bound
+for the Riesz transforms extends $`\Pi` from $`L^2 \cap L^p` to $`L^p`. The Poisson equation holds
+on $`L^2` ({name}`TauCeti.integral_laplacian_smul_rieszTransform_rieszTransform`), and both of its
+sides are continuous on $`L^p`, so it holds there too. Paired with a test function $`\varphi`, the
+right-hand side $`\partial_j \partial_k F_{jk}` is the integral of
+$`\sum_{j,k} \partial_j \partial_k \varphi \, F_{jk} = \operatorname{tr}(D(\nabla \varphi) F)`,
+which does not refer to a basis ({name}`TestFunction.trace_fderiv_gradient_comp_eq_sum`).
 
-For `E` nontrivial, solutions of the Poisson equation in Lebesgue spaces are unique, even when
-they lie in different spaces (`MeasureTheory.MemLp.ae_eq_of_integral_laplacian_smul_eq`). So `ΠF`
-is characterized by its equation (`TauCeti.ae_eq_pressureOperator_iff`). It follows that `ΠF`
-depends neither on the exponent nor on the basis, and that explicit pressures can be checked by
-differentiation.
+For $`E` nontrivial, solutions of the Poisson equation in Lebesgue spaces are unique, even when they
+lie in different spaces ({name}`MeasureTheory.MemLp.ae_eq_of_integral_laplacian_smul_eq`). So
+$`\Pi F` is characterized by its equation ({forward}`TauCeti.ae_eq_pressureOperator_iff`). It
+follows that $`\Pi F` depends neither on the exponent nor on the basis, and that explicit pressures
+can be checked by differentiation.
 
 ## Main declarations
 
-* `TauCeti.pressureOperator`: the pressure operator `Π` on `Lᵖ`, `1 < p < ∞`.
-* `TauCeti.integral_laplacian_mul_pressureOperator`: `-Δ(ΠF) = ∂ⱼ∂ₖFⱼₖ` in distributions.
-* `TauCeti.ae_eq_pressureOperator_iff`: for `E` nontrivial, `ΠF` is the only solution in a
-  Lebesgue space `Lʳ`, `1 ≤ r < ∞`; `TauCeti.ae_eq_pressureOperator_rankOne_iff` is the case
-  `F = v ⊗ u` with `v` constant.
-* `TauCeti.pressureOperator_ae_eq`: the pressure operators on different `Lᵖ` agree.
-* `TauCeti.pressureOperator_smul_id`: `Π(f · 1) = -f` for `E` nontrivial.
-* `TauCeti.pressureOperator_translateLp` and `TauCeti.HasWeakLineDerivOn.pressureOperator`: `Π`
-  commutes with translations, hence with weak derivatives.
-* `TauCeti.integral_laplacian_mul_pressureOperator_of_hasWeakLineDerivOn`: the Poisson equation
-  for the pressure `Π(∂_v F)` of a weak derivative, tested against `Δψ`.
-* `TauCeti.ofRealLI_pressureOperator_eq_sum_rieszTransform`: on `L²`,
-  `ΠF = ∑ⱼₖ Rⱼ Rₖ Fⱼₖ` in every orthonormal basis.
-* `TauCeti.norm_pressureOperator_le_of_ae_eq_rankOne` and
-  `TauCeti.norm_pressureOperator_two_le_of_ae_eq_rankOne`: Hölder bounds for `Π(u ⊗ v)`; for
-  `u, v ∈ L⁴`, `‖Π(u ⊗ v)‖₂ ≤ d² ‖u‖₄ ‖v‖₄`.
+* {forward}`TauCeti.pressureOperator`: the pressure operator $`\Pi` on $`L^p`, $`1 < p < \infty`.
+* {forward}`TauCeti.integral_laplacian_mul_pressureOperator`:
+  $`-\Delta(\Pi F) = \partial_j \partial_k F_{jk}` in distributions.
+* {forward}`TauCeti.ae_eq_pressureOperator_iff`: for $`E` nontrivial, $`\Pi F` is the only solution
+  in a Lebesgue space $`L^r`, $`1 \le r < \infty`;
+  {forward}`TauCeti.ae_eq_pressureOperator_rankOne_iff` is the case $`F = v \otimes u` with $`v`
+  constant.
+* {forward}`TauCeti.pressureOperator_ae_eq`: the pressure operators on different $`L^p` agree.
+* {forward}`TauCeti.pressureOperator_smul_id`: $`\Pi(f \cdot 1) = -f` for $`E` nontrivial.
+* {forward}`TauCeti.pressureOperator_translateLp` and
+  {forward}`TauCeti.HasWeakLineDerivOn.pressureOperator`: $`\Pi` commutes with translations, hence
+  with weak derivatives.
+* {forward}`TauCeti.integral_laplacian_mul_pressureOperator_of_hasWeakLineDerivOn`: the Poisson
+  equation for the pressure $`\Pi(\partial_v F)` of a weak derivative, tested against
+  $`\Delta \psi`.
+* {forward}`TauCeti.ofRealLI_pressureOperator_eq_sum_rieszTransform`: on $`L^2`,
+  $`\Pi F = \sum_{j,k} R_j R_k F_{jk}` in every orthonormal basis.
+* {forward}`TauCeti.norm_pressureOperator_le_of_ae_eq_rankOne` and
+  {forward}`TauCeti.norm_pressureOperator_two_le_of_ae_eq_rankOne`: Hölder bounds for
+  $`\Pi(u \otimes v)`; for $`u, v \in L^4`, $`\|\Pi(u \otimes v)\|_2 \le d^2 \|u\|_4 \|v\|_4`.
 
 ## References
 
-* T. Tao, *254A, Notes 2: Weak solutions of the Navier–Stokes equations*, 2018.
+* T. Tao, _254A, Notes 2: Weak solutions of the Navier–Stokes equations_, 2018.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
   Navier–Stokes Equations: An Introduction*, Graduate Studies in Mathematics 225, American
   Mathematical Society, 2022, §1.3.
@@ -93,7 +103,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Construction -/
 
-/-- The entry `A ↦ ⟪v, A w⟫` of an operator on `E`. -/
+/-- The entry {lean}`fun A : E →L[ℝ] E ↦ ⟪v, A w⟫` of an operator on {lean}`E`. -/
 private def entryCLM (v w : E) : (E →L[ℝ] E) →L[ℝ] ℝ :=
   innerSL ℝ v ∘L ContinuousLinearMap.apply ℝ E w
 
@@ -107,7 +117,7 @@ private theorem norm_entryCLM_apply_le {v w : E} (hv : ‖v‖ = 1) (hw : ‖w�
   refine (norm_inner_le_norm _ _).trans ?_
   simpa [hv, hw] using A.le_opNorm w
 
-/-- The composition `R_v R_w` of two Riesz transforms, as an operator on real functions. -/
+/-- The composition $`R_v R_w` of two Riesz transforms, as an operator on real functions. -/
 private def realRieszTransform₂ (v w : E) :
     Lp ℝ 2 (volume : Measure E) →L[ℝ] Lp ℝ 2 (volume : Measure E) :=
   Lp.reCLM ℂ 2 volume ∘L (rieszTransform ℂ v ∘L rieszTransform ℂ w).restrictScalars ℝ ∘L
@@ -118,8 +128,8 @@ private theorem realRieszTransform₂_apply (v w : E) (f : Lp ℝ 2 (volume : Me
       (rieszTransform ℂ v (rieszTransform ℂ w (Lp.ofRealLI ℂ 2 volume f))) := by
   simp [realRieszTransform₂]
 
-/-- `R_v R_w` maps real functions to real functions: for real `f`, the complex function `R_v R_w f`
-equals its real part, `realRieszTransform₂ v w f`. -/
+/-- $`R_v R_w` maps real functions to real functions: for real {lean}`f`, the complex function
+$`R_v R_w f` equals its real part, {lean}`realRieszTransform₂ v w f`. -/
 private theorem ofRealLI_realRieszTransform₂ (v w : E) (f : Lp ℝ 2 (volume : Measure E)) :
     Lp.ofRealLI ℂ 2 volume (realRieszTransform₂ v w f) =
       rieszTransform ℂ v (rieszTransform ℂ w (Lp.ofRealLI ℂ 2 volume f)) := by
@@ -128,12 +138,13 @@ private theorem ofRealLI_realRieszTransform₂ (v w : E) (f : Lp ℝ 2 (volume :
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The pressure operator `F ↦ ∑ⱼₖ RⱼRₖFⱼₖ` on `L²`, in an orthonormal basis. -/
+/-- The pressure operator $`F \mapsto \sum_{j,k} R_j R_k F_{jk}` on $`L^2`, in an orthonormal basis.
+-/
 private def pressureOperatorTwo (b : OrthonormalBasis ι ℝ E) :
     Lp (E →L[ℝ] E) 2 (volume : Measure E) →L[ℝ] Lp ℝ 2 (volume : Measure E) :=
   ∑ j, ∑ k, realRieszTransform₂ (b j) (b k) ∘L (entryCLM (b j) (b k)).compLpL 2 volume
 
-/-- `‖R_v R_w f‖_p ≤ C ‖f‖_p` for unit vectors `v` and `w` and real `f`. -/
+/-- $`\|R_v R_w f\|_p \le C \|f\|_p` for unit vectors $`v` and $`w` and real $`f`. -/
 private theorem exists_eLpNorm_realRieszTransform₂_le [Nontrivial E] (hp₁ : 1 < p) (hp : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ {v w : E}, ‖v‖ = 1 → ‖w‖ = 1 → ∀ f : Lp ℝ 2 (volume : Measure E),
       eLpNorm (realRieszTransform₂ v w f) p volume ≤ C * eLpNorm f p volume := by
@@ -158,7 +169,7 @@ private theorem exists_eLpNorm_realRieszTransform₂_le [Nontrivial E] (hp₁ : 
         filter_upwards [Lp.coeFn_ofRealLI (𝕜 := ℂ) f] with x hx
         simp [g, hx]
 
-/-- `‖ΠF‖_p ≤ C ‖F‖_p` for `F ∈ L²`. -/
+/-- $`\|\Pi F\|_p \le C \|F\|_p` for $`F \in L^2`. -/
 private theorem exists_eLpNorm_pressureOperatorTwo_le (b : OrthonormalBasis ι ℝ E)
     (hp₁ : 1 < p) (hp : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ F : Lp (E →L[ℝ] E) 2 (volume : Measure E),
@@ -189,9 +200,10 @@ private theorem exists_eLpNorm_pressureOperatorTwo_le (b : OrthonormalBasis ι �
   exact (eLpNorm_sum_le hp₁.le).trans (Finset.sum_le_sum fun j _ ↦
     (eLpNorm_sum_le hp₁.le).trans (Finset.sum_le_sum fun k _ ↦ hterm j k))
 
-/-- The **pressure operator** `Π F = ∑ⱼₖ Rⱼ Rₖ Fⱼₖ` on matrix fields in `Lᵖ`, `1 < p < ∞`. It is
-the continuous extension from `L² ∩ Lᵖ` of this sum of compositions of Riesz transforms, and
-`TauCeti.ae_eq_pressureOperator_iff` characterizes it without reference to a basis or to `L²`. -/
+/-- The *pressure operator* $`\Pi F = \sum_{j,k} R_j R_k F_{jk}` on matrix fields in $`L^p`,
+$`1 < p < \infty`. It is the continuous extension from $`L^2 \cap L^p` of this sum of compositions
+of Riesz transforms, and {forward}`TauCeti.ae_eq_pressureOperator_iff` characterizes it without
+reference to a basis or to $`L^2`. -/
 def pressureOperator [Fact (1 ≤ p)] (hp₁ : 1 < p) (hp : p ≠ ∞) :
     Lp (E →L[ℝ] E) p (volume : Measure E) →L[ℝ] Lp ℝ p (volume : Measure E) :=
   (pressureOperatorTwo (stdOrthonormalBasis ℝ E)).toLinearMap.strongTypeExtension
@@ -200,7 +212,7 @@ def pressureOperator [Fact (1 ≤ p)] (hp₁ : 1 < p) (hp : p ≠ ∞) :
 
 /-! ### The Poisson equation -/
 
-/-- `Δ (R_v R_w f) = -∂_v ∂_w f` in distributions, for real `f ∈ L²`. -/
+/-- $`\Delta(R_v R_w f) = -\partial_v \partial_w f` in distributions, for real $`f \in L^2`. -/
 private theorem integral_laplacian_mul_realRieszTransform₂ (v w : E)
     (f : Lp ℝ 2 (volume : Measure E)) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x * realRieszTransform₂ v w f x = -∫ x, (∂_{v} (∂_{w} φ)) x * f x := by
@@ -220,13 +232,16 @@ private theorem integral_laplacian_mul_realRieszTransform₂ (v w : E)
 
 variable [Fact (1 ≤ p)]
 
-/-- The functional `F ↦ ∑ⱼₖ ∫ ∂ⱼ∂ₖφ Fⱼₖ`, the pairing of `∂ⱼ∂ₖFⱼₖ` with the test function `φ`. -/
+/-- The functional $`F \mapsto \sum_{j,k} \int \partial_j \partial_k \varphi \, F_{jk}`, the pairing
+of $`\partial_j \partial_k F_{jk}` with the test function {lean}`φ`.
+-/
 private def hessianPairingCLM (b : OrthonormalBasis ι ℝ E) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     Lp (E →L[ℝ] E) p (volume : Measure E) →L[ℝ] ℝ :=
   ∑ j, ∑ k, TestFunction.lpPairingCLM (.mul ℝ ℝ) p volume (∂_{b j} (∂_{b k} φ)) ∘L
     (entryCLM (b j) (b k)).compLpL p volume
 
-/-- The pairing of `∂ⱼ∂ₖFⱼₖ` with a test function does not depend on the basis. -/
+/-- The pairing of $`\partial_j \partial_k F_{jk}` with a test function does not depend on the
+basis. -/
 private theorem hessianPairingCLM_apply (b : OrthonormalBasis ι ℝ E) (φ : 𝓓((⊤ : Opens E), ℝ))
     (F : Lp (E →L[ℝ] E) p (volume : Measure E)) :
     hessianPairingCLM b φ F =
@@ -245,7 +260,7 @@ private theorem hessianPairingCLM_apply (b : OrthonormalBasis ι ℝ E) (φ : �
   filter_upwards [(entryCLM (b j) (b k)).coeFn_compLpL F] with x hx
   rw [hx, entryCLM_apply]
 
-/-- The Poisson equation for the pressure operator on `L²`. -/
+/-- The Poisson equation for the pressure operator on $`L^2`. -/
 private theorem integral_laplacian_mul_pressureOperatorTwo (b : OrthonormalBasis ι ℝ E)
     (F : Lp (E →L[ℝ] E) 2 (volume : Measure E)) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x * pressureOperatorTwo b F x = -hessianPairingCLM b φ F := by
@@ -256,7 +271,7 @@ private theorem integral_laplacian_mul_pressureOperatorTwo (b : OrthonormalBasis
     ContinuousLinearMap.mul_apply', TestFunction.laplacianCLM_apply,
     integral_laplacian_mul_realRieszTransform₂, Finset.sum_neg_distrib]
 
-/-- On `L² ∩ Lᵖ`, the pressure operator is the one defined on `L²`. -/
+/-- On $`L^2 \cap L^p`, the pressure operator is the one defined on $`L^2`. -/
 private theorem coeFn_pressureOperator_of_memLp_two (hp₁ : 1 < p) (hp : p ≠ ∞)
     (F : Lp (E →L[ℝ] E) p (volume : Measure E)) (hF : MemLp F 2 volume) :
     pressureOperator hp₁ hp F =ᵐ[volume]
@@ -266,9 +281,12 @@ private theorem coeFn_pressureOperator_of_memLp_two (hp₁ : 1 < p) (hp : p ≠ 
   conv_lhs => rw [← h]
   exact LinearMap.strongTypeExtension_apply_of_memLp _ _ _ hp _ hFp
 
-/-- **The Poisson equation for the pressure.** For `F ∈ Lᵖ`, `-Δ(ΠF) = ∂ⱼ∂ₖFⱼₖ` in distributions:
-`∫ Δφ ΠF = -∫ tr (D(∇φ) F)` for every test function `φ`, where `tr (D(∇φ) F) = ∑ⱼₖ ∂ⱼ∂ₖφ Fⱼₖ`
-in every orthonormal basis (`TestFunction.trace_fderiv_gradient_comp_eq_sum`). -/
+/-- *The Poisson equation for the pressure.* For $`F \in L^p`,
+$`-\Delta(\Pi F) = \partial_j \partial_k F_{jk}` in distributions:
+$`\int \Delta\varphi \, \Pi F = -\int \operatorname{tr}(D(\nabla\varphi) F)` for every test function
+{lean}`φ`, where
+$`\operatorname{tr}(D(\nabla\varphi) F) = \sum_{j,k} \partial_j \partial_k \varphi \, F_{jk}` in
+every orthonormal basis ({name}`TestFunction.trace_fderiv_gradient_comp_eq_sum`). -/
 theorem integral_laplacian_mul_pressureOperator (hp₁ : 1 < p) (hp : p ≠ ∞)
     (F : Lp (E →L[ℝ] E) p (volume : Measure E)) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x * pressureOperator hp₁ hp F x =
@@ -286,9 +304,10 @@ theorem integral_laplacian_mul_pressureOperator (hp₁ : 1 < p) (hp : p ≠ ∞)
       fun x hx ↦ congrArg _ hx), h]
   exact congrArg Neg.neg (integral_congr_ae (hG₂.coeFn_toLp.mono fun x hx ↦ by simp only [hx]))
 
-/-- **The pressure is characterized by its Poisson equation.** For `E` nontrivial and `F ∈ Lᵖ`,
-the pressure `ΠF` is the only function in a Lebesgue space `Lʳ`, `1 ≤ r < ∞`, that solves
-`-Δq = ∂ⱼ∂ₖFⱼₖ` in distributions. The exponent `r` need not be `p`. -/
+/-- *The pressure is characterized by its Poisson equation.* For {lean}`E` nontrivial and
+$`F \in L^p`, the pressure $`\Pi F` is the only function in a Lebesgue space $`L^r`,
+$`1 \le r < \infty`, that solves $`-\Delta q = \partial_j \partial_k F_{jk}` in distributions. The
+exponent {lean}`r` need not be {lean}`p`. -/
 theorem ae_eq_pressureOperator_iff [Nontrivial E] (hp₁ : 1 < p) (hp : p ≠ ∞)
     (F : Lp (E →L[ℝ] E) p (volume : Measure E)) {q : E → ℝ} {r : ℝ≥0∞} (hr₁ : 1 ≤ r)
     (hr : r ≠ ∞) (hq : MemLp q r volume) :
@@ -301,8 +320,8 @@ theorem ae_eq_pressureOperator_iff [Nontrivial E] (hp₁ : 1 < p) (hp : p ≠ �
   · exact hq.ae_eq_of_integral_laplacian_smul_eq hr₁ hr Fact.out hp (Lp.memLp _) fun φ ↦
       (h φ).trans (integral_laplacian_mul_pressureOperator hp₁ hp F φ).symm
 
-/-- **The pressure does not depend on the exponent**: if `F ∈ Lᵖ ∩ L^q`, then the pressure
-operators on `Lᵖ` and on `L^q` send `F` to the same function. -/
+/-- *The pressure does not depend on the exponent*: if $`F \in L^p \cap L^q`, then the pressure
+operators on $`L^p` and on $`L^q` send {lean}`F` to the same function. -/
 theorem pressureOperator_ae_eq {q : ℝ≥0∞} [Fact (1 ≤ q)] (hp₁ : 1 < p) (hp : p ≠ ∞) (hq₁ : 1 < q)
     (hq : q ≠ ∞) {F : Lp (E →L[ℝ] E) p (volume : Measure E)}
     {G : Lp (E →L[ℝ] E) q (volume : Measure E)} (hFG : F =ᵐ[volume] G) :
@@ -318,8 +337,8 @@ theorem pressureOperator_ae_eq {q : ℝ≥0∞} [Fact (1 ≤ q)] (hp₁ : 1 < p)
   rw [integral_laplacian_mul_pressureOperator]
   exact congrArg Neg.neg (integral_congr_ae (hFG.mono fun x hx ↦ by simp only [hx]))
 
-/-- **The pressure of a scalar multiple of the identity** is `Π(f · 1) = ∑ⱼ Rⱼ Rⱼ f = -f`, for `E`
-nontrivial. -/
+/-- *The pressure of a scalar multiple of the identity* is
+$`\Pi(f \cdot 1) = \sum_j R_j R_j f = -f`, for {lean}`E` nontrivial. -/
 theorem pressureOperator_smul_id [Nontrivial E] (hp₁ : 1 < p) (hp : p ≠ ∞)
     (f : Lp ℝ p (volume : Measure E)) :
     pressureOperator hp₁ hp
@@ -333,10 +352,12 @@ theorem pressureOperator_smul_id [Nontrivial E] (hp₁ : 1 < p) (hp : p ≠ ∞)
   rw [h₁, h₂, laplacian_eq_trace_iteratedGradientChain_one]
   simp [mul_comm]
 
-/-- **The pressure of `v ⊗ u`, for a constant vector `v`.** For `E` nontrivial and `u ∈ Lᵖ`, the
-function `Π (v ⊗ u) = ∑ₖ R_v Rₖ uₖ` is the only function in a Lebesgue space `Lʳ`, `1 ≤ r < ∞`,
-that solves `-Δq = ∂_v (div u)` in distributions, that is, `∫ Δφ q = -∫ ⟪u, ∇(∂_v φ)⟫` for every
-test function `φ`. -/
+/-- *The pressure of $`v \otimes u`, for a constant vector {lean}`v`.* For {lean}`E` nontrivial and
+$`u \in L^p`, the function $`\Pi(v \otimes u) = \sum_k R_v R_k u_k` is the only function in a
+Lebesgue space $`L^r`, $`1 \le r < \infty`, that solves
+$`-\Delta q = \partial_v (\operatorname{div} u)` in distributions, that is,
+$`\int \Delta\varphi \, q = -\int \langle u, \nabla(\partial_v \varphi) \rangle` for every test
+function $`\varphi`. -/
 theorem ae_eq_pressureOperator_rankOne_iff [Nontrivial E] (hp₁ : 1 < p) (hp : p ≠ ∞) (v : E)
     (u : Lp E p (volume : Measure E)) {q : E → ℝ} {r : ℝ≥0∞} (hr₁ : 1 ≤ r) (hr : r ≠ ∞)
     (hq : MemLp q r volume) :
@@ -357,7 +378,8 @@ theorem ae_eq_pressureOperator_rankOne_iff [Nontrivial E] (hp₁ : 1 < p) (hp : 
 
 /-! ### Translations and weak derivatives -/
 
-/-- **The pressure operator commutes with translations**: `Π (F (· + a)) = (Π F) (· + a)`. -/
+/-- *The pressure operator commutes with translations*:
+$`\Pi (F (\cdot + a)) = (\Pi F) (\cdot + a)`. -/
 theorem pressureOperator_translateLp (hp₁ : 1 < p) (hp : p ≠ ∞) (a : E)
     (F : Lp (E →L[ℝ] E) p (volume : Measure E)) :
     pressureOperator hp₁ hp (volume.translateLp p a F) =
@@ -385,8 +407,9 @@ theorem pressureOperator_translateLp (hp₁ : 1 < p) (hp : p ≠ ∞) (a : E)
     a F
   rw [h₁, h₂, h]
 
-/-- **The pressure operator commutes with weak derivatives**: if `F ∈ Lᵖ` has weak derivative
-`F' ∈ Lᵖ` in the direction `v` on the whole space, then `ΠF` has weak derivative `ΠF'`. -/
+/-- *The pressure operator commutes with weak derivatives*: if $`F \in L^p` has weak derivative
+$`F' \in L^p` in the direction {lean}`v` on the whole space, then $`\Pi F` has weak derivative
+$`\Pi F'`. -/
 theorem HasWeakLineDerivOn.pressureOperator (hp₁ : 1 < p) (hp : p ≠ ∞)
     {F F' : Lp (E →L[ℝ] E) p (volume : Measure E)} {v : E}
     (h : HasWeakLineDerivOn volume ⊤ F F' v) :
@@ -394,8 +417,10 @@ theorem HasWeakLineDerivOn.pressureOperator (hp₁ : 1 < p) (hp : p ≠ ∞)
       (TauCeti.pressureOperator hp₁ hp F') v :=
   h.map_of_translateLp _ (pressureOperator_translateLp hp₁ hp) hp hp
 
-/-- **The pressure of a weak derivative**: if `F'` is the weak derivative of `F` in the direction
-`v`, then `∫ Δψ Π(F') = -∫ Δ(∂_v ψ) ΠF = ∫ tr (D(∇ ∂_v ψ) F)` for every test function `ψ`. -/
+/-- *The pressure of a weak derivative*: if {lean}`F'` is the weak derivative of {lean}`F` in the
+direction {lean}`v`, then
+$`\int \Delta\psi \, \Pi(F') = -\int \Delta(\partial_v \psi) \, \Pi F = \int \operatorname{tr}(D(\nabla \partial_v \psi) F)`
+for every test function {lean}`ψ`. -/
 theorem integral_laplacian_mul_pressureOperator_of_hasWeakLineDerivOn (hp₁ : 1 < p)
     (hp : p ≠ ∞) {F F' : Lp (E →L[ℝ] E) p (volume : Measure E)} {v : E}
     (h : HasWeakLineDerivOn volume ⊤ F F' v) (ψ : 𝓓((⊤ : Opens E), ℝ)) :
@@ -411,7 +436,7 @@ theorem integral_laplacian_mul_pressureOperator_of_hasWeakLineDerivOn (hp₁ : 1
 
 /-! ### The Riesz transforms -/
 
-/-- The pressure operator on `L²` can be computed in every orthonormal basis. -/
+/-- The pressure operator on $`L^2` can be computed in every orthonormal basis. -/
 private theorem pressureOperator_two_eq (b : OrthonormalBasis ι ℝ E) :
     pressureOperator ENNReal.one_lt_two ENNReal.ofNat_ne_top = pressureOperatorTwo b := by
   refine ContinuousLinearMap.ext fun F ↦ ?_
@@ -423,10 +448,10 @@ private theorem pressureOperator_two_eq (b : OrthonormalBasis ι ℝ E) :
     ENNReal.ofNat_ne_top (Lp.memLp _)).2 fun φ ↦ ?_)).symm
   simpa only [hessianPairingCLM_apply] using integral_laplacian_mul_pressureOperatorTwo b F φ
 
-/-- **The pressure operator in terms of the Riesz transforms.** For `F ∈ L²` and every
-orthonormal basis `eⱼ`, `ΠF = ∑ⱼₖ Rⱼ Rₖ Fⱼₖ` with `Fⱼₖ = ⟪eⱼ, F eₖ⟫`. The Riesz transforms act on
-complex functions, and this identity of complex functions includes the statement that the sum
-is real. -/
+/-- *The pressure operator in terms of the Riesz transforms.* For $`F \in L^2` and every orthonormal
+basis $`e_j`, $`\Pi F = \sum_{j,k} R_j R_k F_{jk}` with $`F_{jk} = \langle e_j, F e_k \rangle`. The
+Riesz transforms act on complex functions, and this identity of complex functions includes the
+statement that the sum is real. -/
 theorem ofRealLI_pressureOperator_eq_sum_rieszTransform (b : OrthonormalBasis ι ℝ E)
     (F : Lp (E →L[ℝ] E) 2 (volume : Measure E)) :
     Lp.ofRealLI ℂ 2 volume (pressureOperator ENNReal.one_lt_two ENNReal.ofNat_ne_top F) =
@@ -436,8 +461,8 @@ theorem ofRealLI_pressureOperator_eq_sum_rieszTransform (b : OrthonormalBasis ι
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.compLpL_apply,
     ofRealLI_realRieszTransform₂, entryCLM]
 
-/-- The operator norm of the pressure operator on `L²` is at most `d²`, where `d` is the
-dimension of `E`. -/
+/-- The operator norm of the pressure operator on $`L^2` is at most $`d^2`, where $`d` is the
+dimension of {lean}`E`. -/
 theorem norm_pressureOperator_two_le :
     ‖pressureOperator (E := E) ENNReal.one_lt_two ENNReal.ofNat_ne_top‖ ≤
       Module.finrank ℝ E ^ 2 := by
@@ -462,9 +487,9 @@ theorem norm_pressureOperator_two_le :
   refine (norm_sum_le_of_le _ fun j _ ↦ norm_sum_le_of_le _ fun k _ ↦ hterm j k).trans_eq ?_
   simp [sq, mul_assoc]
 
-/-- **Hölder's inequality for the pressure of a tensor product**: if `u ∈ Lʳ`, `v ∈ Lˢ` and
-`1/p = 1/r + 1/s`, then `‖Π(u ⊗ v)‖_p ≤ ‖Π‖ ‖u‖_r ‖v‖_s`. Here `‖Π‖` is the operator norm of `Π` on
-`Lᵖ`, which depends only on `E` and `p`. -/
+/-- *Hölder's inequality for the pressure of a tensor product*: if $`u \in L^r`, $`v \in L^s` and
+$`1/p = 1/r + 1/s`, then $`\|\Pi(u \otimes v)\|_p \le \|\Pi\| \|u\|_r \|v\|_s`. Here $`\|\Pi\|` is
+the operator norm of $`\Pi` on $`L^p`, which depends only on {lean}`E` and {lean}`p`. -/
 theorem norm_pressureOperator_le_of_ae_eq_rankOne (hp₁ : 1 < p) (hp : p ≠ ∞) {r s : ℝ≥0∞}
     [r.HolderTriple s p] (u : Lp E r (volume : Measure E))
     (v : Lp E s (volume : Measure E)) {F : Lp (E →L[ℝ] E) p (volume : Measure E)}
@@ -486,8 +511,8 @@ theorem norm_pressureOperator_le_of_ae_eq_rankOne (hp₁ : 1 < p) (hp : p ≠ �
   exact (B.norm_holder_apply_apply_le u v).trans
     (mul_le_mul_of_nonneg_right (mul_le_of_le_one_left hu hB) hv)
 
-/-- **The pressure of a tensor product of `L⁴` fields** is square integrable:
-`‖Π(u ⊗ v)‖₂ ≤ d² ‖u‖₄ ‖v‖₄`, where `d` is the dimension of `E`. -/
+/-- *The pressure of a tensor product of $`L^4` fields* is square integrable:
+$`\|\Pi(u \otimes v)\|_2 \le d^2 \|u\|_4 \|v\|_4`, where $`d` is the dimension of {lean}`E`. -/
 theorem norm_pressureOperator_two_le_of_ae_eq_rankOne
     (u v : Lp E 4 (volume : Measure E)) {F : Lp (E →L[ℝ] E) 2 (volume : Measure E)}
     (hF : F =ᵐ[volume] fun x ↦ rankOne ℝ (u x) (v x)) :

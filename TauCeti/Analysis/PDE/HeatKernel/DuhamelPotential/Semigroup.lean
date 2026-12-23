@@ -10,59 +10,64 @@ public import TauCeti.Analysis.PDE.HeatKernel.Generator
 public import TauCeti.Analysis.Semigroups.CauchyProblem.Inhomogeneous
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Duhamel's formula for the heat equation on `Lᵖ`
+# Duhamel's formula for the heat equation on $`L^p`
 
-Let `E` be a finite-dimensional real inner product space, `F` a real Banach space and
-`1 ≤ p < ∞`. The inhomogeneous heat equation
+Let $`E` be a finite-dimensional real inner product space, $`F` a real Banach space and
+$`1 \le p < \infty`. The inhomogeneous heat equation
 
-`∂ₜu = Δu + f`, `u(0) = u₀`,
+$`\partial_t u = \Delta u + f`, $`u(0) = u_0`,
 
-with `u₀ ∈ Lᵖ(E; F)` and a forcing `f` whose time slices lie in `Lᵖ`, is posed on `Lᵖ` through the
-heat semigroup `e^{tΔ}` (`TauCeti.heatSemigroup`), whose generator is the Laplacian `Δ` in the
-sense of distributions with domain `{u ∈ Lᵖ : Δu ∈ Lᵖ}`
-(`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). A *mild solution*
-(`TauCeti.Semigroups.IsForcedMildSolution`) is a continuous `u : ℝ → Lᵖ` whose time integrals lie
-in that domain, with
+with $`u_0 \in L^p(E; F)` and a forcing $`f` whose time slices lie in $`L^p`, is posed on $`L^p`
+through the heat semigroup $`e^{t\Delta}` ({name}`TauCeti.heatSemigroup`), whose generator is the
+Laplacian $`\Delta` in the sense of distributions with domain $`\{u \in L^p : \Delta u \in L^p\}`
+({name}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). A _mild solution_
+({name}`TauCeti.Semigroups.IsForcedMildSolution`) is a continuous $`u : \mathbb{R} \to L^p` whose
+time integrals lie in that domain, with
 
-`Δ (∫₀ᵗ u) = u(t) - u₀ - ∫₀ᵗ f`.
+$`\Delta \left(\int_0^t u\right) = u(t) - u_0 - \int_0^t f`.
 
-This file proves **Duhamel's formula**: for `f` locally integrable in time with values in `Lᵖ`,
-the heat equation has exactly one mild solution on `[0, ∞)`, namely
+This file proves *Duhamel's formula*: for $`f` locally integrable in time with values in $`L^p`,
+the heat equation has exactly one mild solution on $`[0, \infty)`, namely
 
-`u(t) = e^{tΔ} u₀ + ∫₀ᵗ e^{(t-s)Δ} f(s) ds`
+$`u(t) = e^{t\Delta} u_0 + \int_0^t e^{(t-s)\Delta} f(s) \, ds`
 
-(`TauCeti.isForcedMildSolution_weakLaplacianLp_iff`), and identifies it with the classical
-formula. The integral above is a Bochner integral of `Lᵖ`-valued functions. If `f` is given by a
-jointly measurable function `f(s, x)`, it is represented almost everywhere by the classical
-Duhamel heat potential `w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds` of
-`TauCeti.heatDuhamelPotential` (`TauCeti.duhamel_heatSemigroup_ae_eq_heatDuhamelPotential`), so the
-mild solution at time `t > 0` is represented by the convolution of the heat kernel `K_t` with
-`u₀` plus `w(t, ·)`
-(`TauCeti.Semigroups.IsForcedMildSolution.ae_eq_heatKernel_convolution_add_heatDuhamelPotential`).
+({forward}`TauCeti.isForcedMildSolution_weakLaplacianLp_iff`), and identifies it with the classical
+formula. The integral above is a Bochner integral of $`L^p`-valued functions. If $`f` is given by a
+jointly measurable function $`f(s, x)`, it is represented almost everywhere by the classical Duhamel
+heat potential $`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds` of
+{name}`TauCeti.heatDuhamelPotential`
+({forward}`TauCeti.duhamel_heatSemigroup_ae_eq_heatDuhamelPotential`), so the mild solution at time
+$`t > 0` is represented by the convolution of the heat kernel $`K_t` with $`u_0` plus $`w(t, \cdot)`
+({forward}`TauCeti.Semigroups.IsForcedMildSolution.ae_eq_heatKernel_convolution_add_heatDuhamelPotential`).
 Since the semigroup is a contraction, the potential obeys the estimate
-`‖w(t, ·)‖_p ≤ ∫₀ᵗ ‖f(s, ·)‖_p ds` (`TauCeti.eLpNorm_heatDuhamelPotential_le`).
+$`\|w(t, \cdot)\|_p \le \int_0^t \|f(s, \cdot)\|_p \, ds`
+({forward}`TauCeti.eLpNorm_heatDuhamelPotential_le`).
 
-The two integrals agree because the `Lᵖ`-valued time integral is represented by the pointwise time
-integral of the jointly measurable representatives `(K_{t-s} ⋆ f(s, ·))(x)` of `e^{(t-s)Δ} f(s)`
-(`MeasureTheory.Integrable.coeFn_integral_Lp`).
+The two integrals agree because the $`L^p`-valued time integral is represented by the pointwise time
+integral of the jointly measurable representatives $`(K_{t-s} \star f(s, \cdot))(x)` of
+$`e^{(t-s)\Delta} f(s)` ({name}`MeasureTheory.Integrable.coeFn_integral_Lp`).
 
 ## Main declarations
 
-* `TauCeti.isForcedMildSolution_weakLaplacianLp_iff`: **Duhamel's formula**, existence and
-  uniqueness of the mild solution of `∂ₜu = Δu + f`, `u(0) = u₀`, on `Lᵖ`.
-* `TauCeti.duhamel_heatSemigroup_ae_eq_heatDuhamelPotential`: the `Lᵖ`-valued Duhamel integral is
-  represented by the classical Duhamel heat potential.
-* `TauCeti.Semigroups.IsForcedMildSolution.ae_eq_heatKernel_convolution_add_heatDuhamelPotential`:
-  the mild solution is represented by `K_t ⋆ u₀ + w(t, ·)`.
-* `TauCeti.eLpNorm_heatDuhamelPotential_le`: the `Lᵖ` estimate of the Duhamel heat potential.
+* {forward}`TauCeti.isForcedMildSolution_weakLaplacianLp_iff`: *Duhamel's formula*, existence and
+  uniqueness of the mild solution of $`\partial_t u = \Delta u + f`, $`u(0) = u_0`, on $`L^p`.
+* {forward}`TauCeti.duhamel_heatSemigroup_ae_eq_heatDuhamelPotential`: the $`L^p`-valued Duhamel
+  integral is represented by the classical Duhamel heat potential.
+* {forward}`TauCeti.Semigroups.IsForcedMildSolution.ae_eq_heatKernel_convolution_add_heatDuhamelPotential`:
+  the mild solution is represented by $`K_t \star u_0 + w(t, \cdot)`.
+* {forward}`TauCeti.eLpNorm_heatDuhamelPotential_le`: the $`L^p` estimate of the Duhamel heat
+  potential.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.3.1 (Duhamel's principle for the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.3.1 (Duhamel's principle for the
   nonhomogeneous heat equation).
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Section 4.2 (mild solutions of the inhomogeneous Cauchy problem).
 -/
 
@@ -80,11 +85,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {G : ℝ → Lp F p (volume : Measure E)} {f : ℝ → E → F}
   {u₀ : Lp F p (volume : Measure E)} {u : ℝ → Lp F p (volume : Measure E)} {t : ℝ}
 
-/-- **Duhamel's formula for the heat equation on `Lᵖ`.** Let `1 ≤ p < ∞` and let the forcing
-`G : ℝ → Lᵖ` be locally integrable on `[0, ∞)`. Then `u` is a mild solution of `∂ₜu = Δu + G`,
-`u(0) = u₀`, for the Laplacian `Δ` in the sense of distributions, if and only if
-`u(t) = e^{tΔ} u₀ + ∫₀ᵗ e^{(t-s)Δ} G(s) ds` for every `t ≥ 0`. In particular the mild solution
-exists and is unique on `[0, ∞)`. -/
+/-- *Duhamel's formula for the heat equation on $`L^p`.* Let $`1 \le p < \infty` and let the forcing
+$`G : \mathbb{R} \to L^p` be locally integrable on $`[0, \infty)`. Then {lean}`u` is a mild solution
+of $`\partial_t u = \Delta u + G`, $`u(0) = u_0`, for the Laplacian $`\Delta` in the sense of
+distributions, if and only if $`u(t) = e^{t\Delta} u_0 + \int_0^t e^{(t-s)\Delta} G(s) \, ds` for
+every $`t \ge 0`. In particular the mild solution exists and is unique on $`[0, \infty)`. -/
 theorem isForcedMildSolution_weakLaplacianLp_iff (hp : p ≠ ∞) (hG : LocallyIntegrableOn G (Ici 0)) :
     IsForcedMildSolution (weakLaplacianLp E F p) G u₀ u ↔
       ∀ t, 0 ≤ t → u t = (heatSemigroup hp).realOperator t u₀ + (heatSemigroup hp).duhamel G t := by
@@ -93,11 +98,11 @@ theorem isForcedMildSolution_weakLaplacianLp_iff (hp : p ≠ ∞) (hG : LocallyI
     ((heatSemigroup hp).isForcedMildSolution_realOperator_add_duhamel hG u₀).congr
       fun t ht => (h t ht).symm⟩
 
-/-- **The `Lᵖ` Duhamel integral is the classical Duhamel heat potential.** Let `1 ≤ p < ∞`, `t ≥ 0`
-and let `G : ℝ → Lᵖ` be integrable on `(0, t]`. If `f` is jointly measurable and `G(s)` is the
-class of `f(s, ·)` for almost every `s ∈ (0, t]`, then the `Lᵖ`-valued integral
-`∫₀ᵗ e^{(t-s)Δ} G(s) ds` is represented almost everywhere by the Duhamel heat potential
-`w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds`. -/
+/-- *The $`L^p` Duhamel integral is the classical Duhamel heat potential.* Let $`1 \le p < \infty`,
+$`t \ge 0` and let $`G : \mathbb{R} \to L^p` be integrable on $`(0, t]`. If {lean}`f` is jointly
+measurable and $`G(s)` is the class of $`f(s, \cdot)` for almost every $`s \in (0, t]`, then the
+$`L^p`-valued integral $`\int_0^t e^{(t-s)\Delta} G(s) \, ds` is represented almost everywhere by
+the Duhamel heat potential $`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds`. -/
 theorem duhamel_heatSemigroup_ae_eq_heatDuhamelPotential (hp : p ≠ ∞) (ht : 0 ≤ t)
     (hG : IntegrableOn G (Ioc 0 t)) (hf : StronglyMeasurable (uncurry f))
     (hGf : ∀ᵐ s ∂volume.restrict (Ioc 0 t), G s =ᵐ[volume] f s) :
@@ -118,11 +123,12 @@ theorem duhamel_heatSemigroup_ae_eq_heatDuhamelPotential (hp : p ≠ ∞) (ht : 
   refine h.trans (.of_eq (funext fun x => ?_))
   rw [heatDuhamelPotential_def, intervalIntegral.integral_of_le ht]
 
-/-- **Duhamel's formula for the heat equation, in classical form.** Let `1 ≤ p < ∞`, `t > 0`, and
-let `u` be a mild solution on `Lᵖ` of `∂ₜu = Δu + G`, `u(0) = u₀`. If `f` is jointly measurable and
-`G(s)` is the class of `f(s, ·)` for almost every `s ∈ (0, t]`, then `u(t)` is represented almost
-everywhere by `K_t ⋆ u₀ + w(t, ·)`, where `K_t` is the heat kernel and
-`w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds` is the Duhamel heat potential. -/
+/-- *Duhamel's formula for the heat equation, in classical form.* Let $`1 \le p < \infty`, $`t > 0`,
+and let {lean}`u` be a mild solution on $`L^p` of $`\partial_t u = \Delta u + G`, $`u(0) = u_0`. If
+{lean}`f` is jointly measurable and $`G(s)` is the class of $`f(s, \cdot)` for almost every
+$`s \in (0, t]`, then $`u(t)` is represented almost everywhere by $`K_t \star u_0 + w(t, \cdot)`,
+where $`K_t` is the heat kernel and $`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds` is
+the Duhamel heat potential. -/
 theorem Semigroups.IsForcedMildSolution.ae_eq_heatKernel_convolution_add_heatDuhamelPotential
     (hp : p ≠ ∞) (hu : IsForcedMildSolution (weakLaplacianLp E F p) G u₀ u) (ht : 0 < t)
     (hf : StronglyMeasurable (uncurry f))
@@ -137,11 +143,12 @@ theorem Semigroups.IsForcedMildSolution.ae_eq_heatKernel_convolution_add_heatDuh
       (hu.locallyIntegrableOn.integrableOn_Ioc_of_Ici t) hf hGf] with x h₁ h₂ h₃
   rw [h₁, Pi.add_apply, h₂, h₃, Pi.add_apply]
 
-/-- **The `Lᵖ` estimate for the Duhamel heat potential.** Let `1 ≤ p < ∞`, `t ≥ 0` and let
-`G : ℝ → Lᵖ` be integrable on `(0, t]`. If `f` is jointly measurable and `G(s)` is the class of
-`f(s, ·)` for almost every `s ∈ (0, t]`, then the Duhamel heat potential
-`w(t, x) = ∫₀ᵗ (K_{t-s} ⋆ f(s, ·))(x) ds` satisfies `‖w(t, ·)‖_p ≤ ∫₀ᵗ ‖G(s)‖_p ds`, where
-`‖G(s)‖_p = ‖f(s, ·)‖_p` for almost every `s`. -/
+/-- *The $`L^p` estimate for the Duhamel heat potential.* Let $`1 \le p < \infty`, $`t \ge 0` and
+let $`G : \mathbb{R} \to L^p` be integrable on $`(0, t]`. If {lean}`f` is jointly measurable and
+$`G(s)` is the class of $`f(s, \cdot)` for almost every $`s \in (0, t]`, then the Duhamel heat
+potential $`w(t, x) = \int_0^t (K_{t-s} \star f(s, \cdot))(x) \, ds` satisfies
+$`\|w(t, \cdot)\|_p \le \int_0^t \|G(s)\|_p \, ds`, where $`\|G(s)\|_p = \|f(s, \cdot)\|_p` for
+almost every $`s`. -/
 theorem eLpNorm_heatDuhamelPotential_le (hp : p ≠ ∞) (ht : 0 ≤ t)
     (hG : IntegrableOn G (Ioc 0 t)) (hf : StronglyMeasurable (uncurry f))
     (hGf : ∀ᵐ s ∂volume.restrict (Ioc 0 t), G s =ᵐ[volume] f s) :

@@ -10,83 +10,91 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded parabolic Hölder maps of every order
 
-For `k : ℕ`, an exponent `α` (typically `0 < α < 1`) and a nondegenerate closed time slab
-`E × [a, b]`, this file constructs the Banach space `C_{par,b}^{k+α}` of bounded maps `u` on the
-slab whose mixed derivatives `D_t^r D_x^m u` of parabolic order `2 r + m ≤ k` exist, are bounded
-and continuous on the closed slab, and satisfy
+For $`k : \mathbb{N}`, an exponent $`\alpha` (typically $`0 < \alpha < 1`) and a nondegenerate
+closed time slab $`E \times [a, b]`, this file constructs the Banach space
+$`C_{\mathrm{par},b}^{k+\alpha}` of bounded maps $`u` on the slab whose mixed derivatives
+$`D_t^r D_x^m u` of parabolic order $`2 r + m \le k` exist, are bounded and continuous on the closed
+slab, and satisfy
 
-* for `2 r + m = k`: `D_t^r D_x^m u` is parabolically `α`-Hölder;
-* for `2 r + m = k - 1`: the time slices `t ↦ D_t^r D_x^m u (x, t)` are `(1 + α) / 2`-Hölder,
-  uniformly in `x`.
+* for $`2 r + m = k`: $`D_t^r D_x^m u` is parabolically $`\alpha`-Hölder;
+* for $`2 r + m = k - 1`: the time slices $`t \mapsto D_t^r D_x^m u (x, t)` are
+  $`(1 + \alpha) / 2`-Hölder, uniformly in $`x`.
 
 Spatial derivatives are iterated Fréchet derivatives, with values in continuous multilinear maps
-`E [×m]→L[ℝ] F`; time derivatives are derivatives within `[a, b]`, so at the endpoints they are
+from $`E^m` to $`F`; time derivatives are derivatives within $`[a, b]`, so at the endpoints they are
 the continuous one-sided derivatives. In the parabolic scaling one time derivative counts as two
-spatial ones, which is why the order is `2 r + m` and why a map of order `k` also carries the
-fractional time regularity `(1 + α) / 2` one order below the top. Mathematically, `k = 0` gives
-the parabolic Hölder space `C_b^{α,α/2}` and `k = 2` the space `C_b^{2+α,1+α/2}` with its full
-norm; `TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.LowOrder` identifies these orders and
-order one with `TauCeti.HolderSpace`, `TauCeti.ParabolicC1HolderSpace` and
-`TauCeti.ParabolicC2HolderSpace`. These are the solution
-and data spaces of the classical Schauder theory of parabolic equations at every order of
-differentiability.
+spatial ones, which is why the order is $`2 r + m` and why a map of order $`k` also carries the
+fractional time regularity $`(1 + \alpha) / 2` one order below the top. Mathematically, $`k = 0`
+gives the parabolic Hölder space $`C_b^{\alpha,\alpha/2}` and $`k = 2` the space
+$`C_b^{2+\alpha,1+\alpha/2}` with its full norm;
+{module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.LowOrder` identifies these orders
+and order one with {name}`TauCeti.HolderSpace`,
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.One")}`TauCeti.ParabolicC1HolderSpace` and
+{name}`TauCeti.ParabolicC2HolderSpace`. These are the solution and data spaces of the classical
+Schauder theory of parabolic equations at every order of differentiability.
 
-An element is represented by one entry for each pair `(r, m)` with `2 r + m ≤ k`: a bounded
-continuous field `D r m`, a family of `(1 + α) / 2`-Hölder time slices and a bounded `α`-Hölder
-field. The entries are subject to the conditions that `D r (m + 1)`, curried on the left, is the
-spatial Fréchet derivative of `D r m`, that `D (r + 1) m` is the time derivative of `D r m`
-within `[a, b]`, that the time slices are those of `D r m` when `2 r + m = k - 1` and vanish
-otherwise, and that the Hölder field is `D r m` when `2 r + m = k` and vanishes otherwise.
-Because a field `D r m` with `r, m ≥ 1` is reached both as a spatial derivative of
-`D r (m - 1)` and as a time derivative of `D (r - 1) m`, every ordering of the spatial and
-temporal derivatives exists and gives the same field. The conditions are closed under uniform
-convergence, which gives completeness. This closed-derivative-graph construction follows the
-spatial space `TauCeti.CkHolderSpace` (`TauCeti/Analysis/Holder/Iterated.lean`) and the order-two
-parabolic space `TauCeti.ParabolicC2HolderSpace`. The norm is
+An element is represented by one entry for each pair $`(r, m)` with $`2 r + m \le k`: a bounded
+continuous field $`D(r, m)`, a family of $`(1 + \alpha) / 2`-Hölder time slices and a bounded
+$`\alpha`-Hölder field. The entries are subject to the conditions that $`D(r, m + 1)`, curried on
+the left, is the spatial Fréchet derivative of $`D(r, m)`, that $`D(r + 1, m)` is the time
+derivative of $`D(r, m)` within $`[a, b]`, that the time slices are those of $`D(r, m)` when
+$`2 r + m = k - 1` and vanish otherwise, and that the Hölder field is $`D(r, m)` when $`2 r + m = k`
+and vanishes otherwise. Because a field $`D(r, m)` with $`r, m \ge 1` is reached both as a spatial
+derivative of $`D(r, m - 1)` and as a time derivative of $`D(r - 1, m)`, every ordering of the
+spatial and temporal derivatives exists and gives the same field. The conditions are closed under
+uniform convergence, which gives completeness. This closed-derivative-graph construction follows the
+spatial space {name (scope := "TauCeti.Analysis.Holder.Iterated")}`TauCeti.CkHolderSpace`
+({module -checked}`TauCeti.Analysis.Holder.Iterated`) and the order-two parabolic space
+{name}`TauCeti.ParabolicC2HolderSpace`. The norm is
 
-`‖u‖ = ∑_{2r+m ≤ k} ‖D_t^r D_x^m u‖_∞ + ∑_{2r+m = k} ‖D_t^r D_x^m u‖_{C^α} +
-  ∑_{2r+m = k-1} sup_x ‖t ↦ D_t^r D_x^m u (x, t)‖_{C^{(1+α)/2}}`,
+$`\|u\| = \sum_{2r+m \le k} \|D_t^r D_x^m u\|_\infty + \sum_{2r+m = k} \|D_t^r D_x^m u\|_{C^\alpha} + \sum_{2r+m = k-1} \sup_x \|t \mapsto D_t^r D_x^m u(x, t)\|_{C^{(1+\alpha)/2}}`,
 
-where `‖v‖_{C^γ}` is the supremum norm of `v` plus its `γ`-Hölder seminorm
-(`TauCeti.ParabolicCkHolderSpace.norm_eq`).
+where $`\|v\|_{C^{\gamma}}` is the supremum norm of $`v` plus its $`\gamma`-Hölder seminorm
+({forward}`TauCeti.ParabolicCkHolderSpace.norm_eq`).
 
-The fields are determined by the map: `D r m` at `(x, t)` is the `m`-th iterated Fréchet
-derivative in `x` of the `r`-th iterated derivative within `[a, b]` in `t`
-(`TauCeti.ParabolicCkHolderSpace.mixedDerivL_slabMk`).
+The fields are determined by the map: $`D(r, m)` at $`(x, t)` is the $`m`-th iterated Fréchet
+derivative in $`x` of the $`r`-th iterated derivative within $`[a, b]` in $`t`
+({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_slabMk`).
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace k α E F hab`: the space `C_{par,b}^{k+α}` on the slab
-  `E × [a, b]`, a Banach space when `F` is.
-* `TauCeti.ParabolicCkHolderSpace.mk`: an element from fields satisfying the derivative
+* {forward}`TauCeti.ParabolicCkHolderSpace`, for $`k`, $`\alpha`, $`E`, $`F` and a proof of
+  $`a < b`: the space $`C_{\mathrm{par},b}^{k+\alpha}` on the slab $`E \times [a, b]`, a Banach
+  space when $`F` is.
+* {forward}`TauCeti.ParabolicCkHolderSpace.mk`: an element from fields satisfying the derivative
   identities and the Hölder conditions.
-* `TauCeti.ParabolicCkHolderSpace.mixedDerivL`: the bounded continuous field `D_t^r D_x^m u`,
-  identified with iterated derivatives by `TauCeti.ParabolicCkHolderSpace.mixedDerivL_slabMk`.
-* `TauCeti.ParabolicCkHolderSpace.valueL` and `TauCeti.ParabolicCkHolderSpace.spatialFDerivBCF`:
-  the underlying map and the curried spatial gradient as bounded continuous fields, with the
-  norms of `D_t^0 D_x^0 u` and `D_t^0 D_x^1 u`.
-* `TauCeti.ParabolicCkHolderSpace.hasFDerivAt_mixedDerivL` and
-  `TauCeti.ParabolicCkHolderSpace.hasDerivWithinAt_mixedDerivL`: the spatial and time derivative
-  identities between the fields.
-* `TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL` and
-  `TauCeti.ParabolicCkHolderSpace.timeSliceL`: the top-order fields as bounded Hölder maps, and
-  the families of Hölder time slices one order below.
-* `TauCeti.ParabolicCkHolderSpace.norm_eq`,
-  `TauCeti.ParabolicCkHolderSpace.timeEHolderNorm_mixedDerivL_le` and
-  `TauCeti.ParabolicCkHolderSpace.norm_timeSliceL_le_norm_mixedDerivL_add_timeEHolderNorm`: the
-  norm as a sum of field norms, over the `TauCeti.parabolicDerivPairs k`, at most `(k + 1)²` pairs
-  (`TauCeti.card_parabolicDerivPairs_le`), and the two-sided comparison of the time-slice norms
-  with the temporal `(1 + α) / 2`-seminorms.
+* {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL`: the bounded continuous field
+  $`D_t^r D_x^m u`, identified with iterated derivatives by
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_slabMk`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.valueL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.spatialFDerivBCF`: the underlying map and the curried
+  spatial gradient as bounded continuous fields, with the norms of $`D_t^0 D_x^0 u` and
+  $`D_t^0 D_x^1 u`.
+* {forward}`TauCeti.ParabolicCkHolderSpace.hasFDerivAt_mixedDerivL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.hasDerivWithinAt_mixedDerivL`: the spatial and time
+  derivative identities between the fields.
+* {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivHolderL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.timeSliceL`: the top-order fields as bounded Hölder maps,
+  and the families of Hölder time slices one order below.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_eq`,
+  {forward}`TauCeti.ParabolicCkHolderSpace.timeEHolderNorm_mixedDerivL_le` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.norm_timeSliceL_le_norm_mixedDerivL_add_timeEHolderNorm`:
+  the norm as a sum of field norms, over the {forward_lean}`TauCeti.parabolicDerivPairs k`, at most
+  $`(k + 1)^2` pairs ({forward}`TauCeti.card_parabolicDerivPairs_le`), and the two-sided comparison
+  of the time-slice norms with the temporal $`(1 + \alpha) / 2`-seminorms.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3
-  (the parabolic Hölder spaces `C^{k+α,(k+α)/2}`).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3
+  (the parabolic Hölder spaces $`C^{k+\alpha,(k+\alpha)/2}`).
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996,
   Chapter 8.
 -/
 
@@ -102,10 +110,10 @@ variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSp
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ}
 
 variable (α E F a b) in
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on the slab. Without
-it and the following shortcuts, instance search for the structure of the `ℓ¹` products of these
-fields indexed by their order exceeds the default synthesis depth. They are local, and no public
-statement mentions them. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on the slab.
+Without it and the following shortcuts, instance search for the structure of the $`\mathcal{l}^1`
+products of these fields indexed by their order exceeds the default synthesis depth. They are local,
+and no public statement mentions them. -/
 local instance ParabolicCkHolderSpace.instNormedAddCommGroupField (n : ℕ) :
     NormedAddCommGroup (slab (E := E) a b →ᵇ (E [×n]→L[ℝ] F)) :=
   inferInstance
@@ -117,7 +125,7 @@ local instance ParabolicCkHolderSpace.instNormedSpaceField (n : ℕ) :
   inferInstance
 
 variable (α E F a b) in
-/-- Shortcut instance for families of Hölder time slices of `n`-multilinear fields. -/
+/-- Shortcut instance for families of Hölder time slices of {lean}`n`-multilinear fields. -/
 local instance ParabolicCkHolderSpace.instNormedAddCommGroupSlices (n : ℕ) :
     NormedAddCommGroup
       (lp (fun _ : E ↦ HolderSpace ((1 + α) / 2) (Icc a b) (E [×n]→L[ℝ] F)) ∞) :=
@@ -131,7 +139,7 @@ local instance ParabolicCkHolderSpace.instNormedSpaceSlices (n : ℕ) :
   inferInstance
 
 variable (α E F a b) in
-/-- Shortcut instance for bounded Hölder fields of `n`-multilinear maps on the slab. -/
+/-- Shortcut instance for bounded Hölder fields of {lean}`n`-multilinear maps on the slab. -/
 local instance ParabolicCkHolderSpace.instNormedAddCommGroupHolder (n : ℕ) :
     NormedAddCommGroup (HolderSpace α (slab (E := E) a b) (E [×n]→L[ℝ] F)) :=
   inferInstance
@@ -142,8 +150,8 @@ local instance ParabolicCkHolderSpace.instNormedSpaceHolder (n : ℕ) :
     NormedSpace ℝ (HolderSpace α (slab (E := E) a b) (E [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- The pairs `(r, m)` with `2 r + m ≤ k`: the numbers `r` of time derivatives and `m` of space
-derivatives of the mixed derivatives `D_t^r D_x^m` of parabolic order at most `k`. -/
+/-- The pairs $`(r, m)` with $`2 r + m \le k`: the numbers $`r` of time derivatives and $`m` of
+space derivatives of the mixed derivatives $`D_t^r D_x^m` of parabolic order at most {lean}`k`. -/
 def parabolicDerivPairs (k : ℕ) : Finset (ℕ × ℕ) :=
   {p ∈ Finset.range (k + 1) ×ˢ Finset.range (k + 1) | 2 * p.1 + p.2 ≤ k}
 
@@ -154,36 +162,38 @@ theorem mem_parabolicDerivPairs {k : ℕ} {p : ℕ × ℕ} :
     and_iff_right_iff_imp]
   omega
 
-/-- At order zero, `(0, 0)` is the sole parabolic derivative index. -/
+/-- At order zero, $`(0, 0)` is the sole parabolic derivative index. -/
 @[simp]
 theorem parabolicDerivPairs_zero : parabolicDerivPairs 0 = {(0, 0)} := by
   ext ⟨r, m⟩
   simp only [mem_parabolicDerivPairs, Finset.mem_singleton, Prod.mk.injEq]
   omega
 
-/-- At order one, the parabolic derivative indices are `(0, 0)` and `(0, 1)`. -/
+/-- At order one, the parabolic derivative indices are $`(0, 0)` and $`(0, 1)`. -/
 theorem parabolicDerivPairs_one : parabolicDerivPairs 1 = {(0, 0), (0, 1)} := by
   ext ⟨r, m⟩
   simp only [mem_parabolicDerivPairs, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq]
   omega
 
-/-- At order two, the parabolic derivative indices are `(0, 0)`, `(0, 1)`, `(0, 2)` and `(1, 0)`. -/
+/-- At order two, the parabolic derivative indices are $`(0, 0)`, $`(0, 1)`, $`(0, 2)` and
+$`(1, 0)`. -/
 theorem parabolicDerivPairs_two : parabolicDerivPairs 2 = {(0, 0), (0, 1), (0, 2), (1, 0)} := by
   ext ⟨r, m⟩
   simp only [mem_parabolicDerivPairs, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq]
   omega
 
-/-- There are at most `(k + 1)²` pairs `(r, m)` with `2 r + m ≤ k`. -/
+/-- There are at most $`(k + 1)^2` pairs $`(r, m)` with $`2 r + m \le k`. -/
 theorem card_parabolicDerivPairs_le (k : ℕ) : (parabolicDerivPairs k).card ≤ (k + 1) ^ 2 :=
   (Finset.card_filter_le _ _).trans_eq (by rw [Finset.card_product, Finset.card_range, sq])
 
 variable (k α E F) in
-/-- Bounded parabolic Hölder maps of order `k` on a nondegenerate closed time slab
-`E × [a, b]`: maps whose mixed derivatives `D_t^r D_x^m u` with `2 r + m ≤ k` exist and are
-bounded and continuous, are parabolically `α`-Hölder when `2 r + m = k`, and have
-`(1 + α) / 2`-Hölder time slices, uniformly in space, when `2 r + m = k - 1`. The norm is the sum
-of the supremum norms of the derivatives, the bounded Hölder norms of the top-order ones and the
-uniform bounded temporal Hölder norms of those one order below (`ParabolicCkHolderSpace.norm_eq`).
+/-- Bounded parabolic Hölder maps of order {lean}`k` on a nondegenerate closed time slab
+$`E \times [a, b]`: maps whose mixed derivatives $`D_t^r D_x^m u` with $`2 r + m \le k` exist and
+are bounded and continuous, are parabolically {lean}`α`-Hölder when $`2 r + m = k`, and have
+$`(1 + \alpha) / 2`-Hölder time slices, uniformly in space, when $`2 r + m = k - 1`. The norm is the
+sum of the supremum norms of the derivatives, the bounded Hölder norms of the top-order ones and the
+uniform bounded temporal Hölder norms of those one order below
+({forward}`ParabolicCkHolderSpace.norm_eq`).
 -/
 -- Exposure is needed for the module compiler to construct instances on this graph alias;
 -- the final irreducibility attribute keeps consumers at the characteristic API boundary.
@@ -283,8 +293,9 @@ variable {hab : a < b}
 /-! ### The jet space and the field projections -/
 
 variable (k α E F a b) in
-/-- The ambient jet space: for each pair `(r, m)` of parabolic order at most `k`, a bounded
-continuous field, a family of Hölder time slices and a bounded Hölder field, with the `ℓ¹` norm. -/
+/-- The ambient jet space: for each pair $`(r, m)` of parabolic order at most {lean}`k`, a bounded
+continuous field, a family of Hölder time slices and a bounded Hölder field, with the
+$`\mathcal{l}^1` norm. -/
 private abbrev Jet := PiLp 1 fun i : parabolicDerivPairs k ↦ WithLp 1
   ((slab (E := E) a b →ᵇ (E [×i.val.2]→L[ℝ] F)) ×
     WithLp 1 (lp (fun _ : E ↦ HolderSpace ((1 + α) / 2) (Icc a b) (E [×i.val.2]→L[ℝ] F)) ∞ ×
@@ -311,13 +322,13 @@ variable (k α E F a b) in
 private local instance instCompleteSpaceJet [CompleteSpace F] : CompleteSpace (Jet k α E F a b) :=
   inferInstance
 
-/-- The bounded continuous field of a jet at `(r, m)`, zero unless `2 r + m ≤ k`. -/
+/-- The bounded continuous field of a jet at $`(r, m)`, zero unless $`2 r + m \le k`. -/
 private def fieldL (r m : ℕ) : Jet k α E F a b →L[ℝ] (slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F)) :=
   if h : (r, m) ∈ parabolicDerivPairs k then
     (WithLp.fstL 1 ℝ _ _).comp (PiLp.proj 1 _ (⟨(r, m), h⟩ : parabolicDerivPairs k))
   else 0
 
-/-- The family of time slices of a jet at `(r, m)`, zero unless `2 r + m ≤ k`. -/
+/-- The family of time slices of a jet at $`(r, m)`, zero unless $`2 r + m \le k`. -/
 private def slicesL (r m : ℕ) : Jet k α E F a b →L[ℝ]
     lp (fun _ : E ↦ HolderSpace ((1 + α) / 2) (Icc a b) (E [×m]→L[ℝ] F)) ∞ :=
   if h : (r, m) ∈ parabolicDerivPairs k then
@@ -325,7 +336,7 @@ private def slicesL (r m : ℕ) : Jet k α E F a b →L[ℝ]
       ((WithLp.sndL 1 ℝ _ _).comp (PiLp.proj 1 _ (⟨(r, m), h⟩ : parabolicDerivPairs k)))
   else 0
 
-/-- The bounded Hölder field of a jet at `(r, m)`, zero unless `2 r + m ≤ k`. -/
+/-- The bounded Hölder field of a jet at $`(r, m)`, zero unless $`2 r + m \le k`. -/
 private def holderL (r m : ℕ) :
     Jet k α E F a b →L[ℝ] HolderSpace α (slab (E := E) a b) (E [×m]→L[ℝ] F) :=
   if h : (r, m) ∈ parabolicDerivPairs k then
@@ -374,7 +385,8 @@ private theorem jet_ext {J K : Jet k α E F a b} (hf : ∀ r m, fieldL r m J = f
   · simpa only [slicesL_apply] using hs i.val.1 i.val.2
   · simpa only [holderL_apply] using hh i.val.1 i.val.2
 
-/-- The derivative identities of a jet: the membership condition of `ParabolicCkHolderSpace`. -/
+/-- The derivative identities of a jet: the membership condition of {name}`ParabolicCkHolderSpace`.
+-/
 private def IsJetGraph (hab : a < b) (J : Jet k α E F a b) : Prop :=
   (∀ r m, 2 * r + m + 1 ≤ k → ∀ (t : Icc a b) (x : E),
     HasFDerivAt (fun y ↦ fieldL r m J (slabMk y t))
@@ -433,21 +445,23 @@ private theorem range_toJetL :
 
 /-! ### The derivative fields -/
 
-/-- The bounded continuous field `D_t^r D_x^m u` of `u ∈ C_{par,b}^{k+α}`, with values in
-`m`-multilinear maps. It is zero unless `2 r + m ≤ k`; for `2 r + m ≤ k` it is the `m`-th spatial
-derivative of the `r`-th time derivative of `u` (`ParabolicCkHolderSpace.mixedDerivL_slabMk`). -/
+/-- The bounded continuous field $`D_t^r D_x^m u` of $`u \in C_{\mathrm{par},b}^{k+\alpha}`, with
+values in {lean}`m`-multilinear maps. It is zero unless $`2 r + m \le k`; for $`2 r + m \le k` it is
+the {lean}`m`-th spatial derivative of the {lean}`r`-th time derivative of $`u`
+({forward}`ParabolicCkHolderSpace.mixedDerivL_slabMk`). -/
 def mixedDerivL (r m : ℕ) :
     ParabolicCkHolderSpace k α E F hab →L[ℝ] (slab (E := E) a b →ᵇ (E [×m]→L[ℝ] F)) :=
   (fieldL r m).comp toJetL
 
-/-- The top-order field `D_t^r D_x^m u`, `2 r + m = k`, as a bounded parabolically `α`-Hölder map.
-It is zero unless `2 r + m = k`. -/
+/-- The top-order field $`D_t^r D_x^m u`, $`2 r + m = k`, as a bounded parabolically
+{lean}`α`-Hölder map. It is zero unless $`2 r + m = k`. -/
 def mixedDerivHolderL (r m : ℕ) :
     ParabolicCkHolderSpace k α E F hab →L[ℝ] HolderSpace α (slab (E := E) a b) (E [×m]→L[ℝ] F) :=
   (holderL r m).comp toJetL
 
-/-- The family `x ↦ (t ↦ D_t^r D_x^m u (x, t))` of `(1 + α) / 2`-Hölder time slices of the field
-of order `2 r + m = k - 1`, bounded uniformly in `x`. It is zero unless `2 r + m + 1 = k`. -/
+/-- The family $`x \mapsto (t \mapsto D_t^r D_x^m u (x, t))` of $`(1 + \alpha) / 2`-Hölder time
+slices of the field of order $`2 r + m = k - 1`, bounded uniformly in $`x`. It is zero unless
+$`2 r + m + 1 = k`. -/
 def timeSliceL (r m : ℕ) : ParabolicCkHolderSpace k α E F hab →L[ℝ]
     lp (fun _ : E ↦ HolderSpace ((1 + α) / 2) (Icc a b) (E [×m]→L[ℝ] F)) ∞ :=
   (slicesL r m).comp toJetL
@@ -456,7 +470,7 @@ private theorem mixedDerivL_apply' (r m : ℕ) (f : ParabolicCkHolderSpace k α 
     mixedDerivL r m f = fieldL r m (toJetL f) :=
   rfl
 
-/-- The fields beyond the order `k` vanish. -/
+/-- The fields beyond the order {lean}`k` vanish. -/
 theorem mixedDerivL_of_lt {r m : ℕ} (h : k < 2 * r + m) :
     mixedDerivL (k := k) (α := α) (E := E) (F := F) (hab := hab) r m = 0 := by
   rw [mixedDerivL, fieldL_of_notMem (by simpa using h), ContinuousLinearMap.zero_comp]
@@ -470,15 +484,15 @@ theorem mixedDerivHolderL_of_ne {r m : ℕ} (h : 2 * r + m ≠ k) :
       ite_eq_right h, zero_apply, HolderSpace.zero_apply]
   · rw [mixedDerivHolderL, holderL_of_notMem hm, ContinuousLinearMap.zero_comp, zero_apply]
 
-/-- The family of time slices vanishes off the order `k - 1`. -/
+/-- The family of time slices vanishes off the order $`k - 1`. -/
 theorem timeSliceL_of_ne {r m : ℕ} (h : 2 * r + m + 1 ≠ k) :
     timeSliceL (k := k) (α := α) (E := E) (F := F) (hab := hab) r m = 0 := by
   refine ContinuousLinearMap.ext fun f ↦ lp.ext (funext fun x ↦ HolderSpace.ext fun t ↦ ?_)
   rw [timeSliceL, ContinuousLinearMap.comp_apply, (isJetGraph_toJetL f).2.2.1 r m x t,
     ite_eq_right h, zero_apply, FunLike.coe_zero, Pi.zero_apply, HolderSpace.zero_apply]
 
-/-- **Spatial derivatives.** For `2 r + m < k`, the field `D_t^r D_x^(m+1) u`, curried on the
-left, is the spatial Fréchet derivative of `D_t^r D_x^m u` on every time slice. -/
+/-- *Spatial derivatives.* For $`2 r + m < k`, the field $`D_t^r D_x^{m+1} u`, curried on the
+left, is the spatial Fréchet derivative of $`D_t^r D_x^m u` on every time slice. -/
 theorem hasFDerivAt_mixedDerivL (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 ≤ k) (t : Icc a b) (x : E) :
     HasFDerivAt (fun y ↦ mixedDerivL r m f (slabMk y t))
@@ -486,15 +500,15 @@ theorem hasFDerivAt_mixedDerivL (f : ParabolicCkHolderSpace k α E F hab) {r m :
   -- The left-currying equivalence applied to a map is `curryLeft` by definition.
   (isJetGraph_toJetL f).1 r m h t x
 
-/-- **Time derivatives.** For `2 r + m + 2 ≤ k`, the field `D_t^(r+1) D_x^m u` is the derivative of
-`D_t^r D_x^m u` in time within `[a, b]`, one-sided at the endpoints. -/
+/-- *Time derivatives.* For $`2 r + m + 2 \le k`, the field $`D_t^{r+1} D_x^m u` is the derivative
+of $`D_t^r D_x^m u` in time within $`[a, b]`, one-sided at the endpoints. -/
 theorem hasDerivWithinAt_mixedDerivL (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 2 ≤ k) (x : E) (t : Icc a b) :
     HasDerivWithinAt (ParabolicC2HolderSpace.timeExtension hab.le (mixedDerivL r m f) x)
       (mixedDerivL (r + 1) m f (slabMk x t)) (Icc a b) t :=
   (isJetGraph_toJetL f).2.1 r m h x t
 
-/-- The Hölder field of top order records the field `D_t^r D_x^m u`. -/
+/-- The Hölder field of top order records the field $`D_t^r D_x^m u`. -/
 theorem toBoundedContinuousFunction_mixedDerivHolderL (f : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m = k) :
     (mixedDerivHolderL r m f).toBoundedContinuousFunction = mixedDerivL r m f := by
@@ -503,28 +517,28 @@ theorem toBoundedContinuousFunction_mixedDerivHolderL (f : ParabolicCkHolderSpac
     ContinuousLinearMap.comp_apply, (isJetGraph_toJetL f).2.2.2 r m p, ite_eq_left h,
     mixedDerivL_apply']
 
-/-- The Hölder field of top order agrees pointwise with the field `D_t^r D_x^m u`. -/
+/-- The Hölder field of top order agrees pointwise with the field $`D_t^r D_x^m u`. -/
 theorem mixedDerivHolderL_apply (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m = k) (p : slab (E := E) a b) :
     mixedDerivHolderL r m f p = mixedDerivL r m f p := by
   rw [← toBoundedContinuousFunction_mixedDerivHolderL f h,
     HolderSpace.toBoundedContinuousFunction_apply]
 
-/-- The time slices of order `k - 1` are those of the field `D_t^r D_x^m u`. -/
+/-- The time slices of order $`k - 1` are those of the field $`D_t^r D_x^m u`. -/
 theorem timeSliceL_apply (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 = k) (x : E) (t : Icc a b) :
     timeSliceL r m f x t = mixedDerivL r m f (slabMk x t) := by
   rw [timeSliceL, ContinuousLinearMap.comp_apply, (isJetGraph_toJetL f).2.2.1 r m x t,
     ite_eq_left h, mixedDerivL_apply']
 
-/-- The time slice at `x` of order `k - 1` is the map `t ↦ D_t^r D_x^m u (x, t)`. -/
+/-- The time slice at {lean}`x` of order $`k - 1` is the map $`t \mapsto D_t^r D_x^m u (x, t)`. -/
 theorem coe_timeSliceL (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 = k) (x : E) :
     ⇑(timeSliceL r m f x) = fun t : Icc a b ↦ mixedDerivL r m f (slabMk x t) :=
   funext (timeSliceL_apply f h x)
 
-/-- The fields of top order `2 r + m = k` are parabolically `α`-Hölder, with the norm of their
-Hölder field as constant. -/
+/-- The fields of top order $`2 r + m = k` are parabolically {lean}`α`-Hölder, with the norm of
+their Hölder field as constant. -/
 theorem holderWith_mixedDerivL (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m = k) :
     HolderWith ‖mixedDerivHolderL r m f‖₊ α
@@ -533,13 +547,13 @@ theorem holderWith_mixedDerivL (f : ParabolicCkHolderSpace k α E F hab) {r m : 
   rwa [← HolderSpace.coe_toBoundedContinuousFunction,
     toBoundedContinuousFunction_mixedDerivHolderL f h] at hf
 
-/-- The fields of top order `2 r + m = k` are parabolically `α`-Hölder. -/
+/-- The fields of top order $`2 r + m = k` are parabolically {lean}`α`-Hölder. -/
 theorem memHolder_mixedDerivL (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m = k) : MemHolder α (mixedDerivL r m f : slab (E := E) a b → E [×m]→L[ℝ] F) :=
   ⟨_, holderWith_mixedDerivL f h⟩
 
-/-- The time slices of the fields of order `2 r + m = k - 1` are `(1 + α) / 2`-Hölder uniformly in
-space, with constant the norm of the family of slices. -/
+/-- The time slices of the fields of order $`2 r + m = k - 1` are $`(1 + \alpha) / 2`-Hölder
+uniformly in space, with constant the norm of the family of slices. -/
 theorem holderWith_mixedDerivL_slabMk (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 = k) (x : E) :
     HolderWith ‖timeSliceL r m f‖₊ ((1 + α) / 2)
@@ -549,7 +563,7 @@ theorem holderWith_mixedDerivL_slabMk (f : ParabolicCkHolderSpace k α E F hab) 
   rw [← coe_timeSliceL f h x]
   exact ((timeSliceL r m f x).holderWith_nnnorm).mono hx
 
-/-- The time slices of the fields of order `2 r + m = k - 1` are `(1 + α) / 2`-Hölder. -/
+/-- The time slices of the fields of order $`2 r + m = k - 1` are $`(1 + \alpha) / 2`-Hölder. -/
 theorem memHolder_mixedDerivL_slabMk (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 = k) (x : E) :
     MemHolder ((1 + α) / 2) fun t : Icc a b ↦ mixedDerivL r m f (slabMk x t) :=
@@ -558,17 +572,17 @@ theorem memHolder_mixedDerivL_slabMk (f : ParabolicCkHolderSpace k α E F hab) {
 /-! ### The underlying map -/
 
 /-- The underlying map of an element: its order-zero field, evaluated on the empty tuple. Use the
-coercion `⇑f` instead. -/
+coercion {lean}`⇑f` instead. -/
 def toFun (f : ParabolicCkHolderSpace k α E F hab) (p : slab (E := E) a b) : F :=
   (mixedDerivL 0 0 f p).curry0
 
-/-- The order-zero field is the map, read as a `0`-multilinear map. -/
+/-- The order-zero field is the map, read as a $`0`-multilinear map. -/
 private theorem timeExtension_toFun (f : ParabolicCkHolderSpace k α E F hab) (x : E) (s : ℝ) :
     ParabolicC2HolderSpace.timeExtension hab.le f.toFun x s =
       (ParabolicC2HolderSpace.timeExtension hab.le (mixedDerivL 0 0 f) x s).curry0 := by
   simp only [ParabolicC2HolderSpace.timeExtension_def, toFun]
 
-/-- The iterated time derivatives of the map are the fields `D_t^r u`. -/
+/-- The iterated time derivatives of the map are the fields $`D_t^r u`. -/
 private theorem iteratedDerivWithin_toFun (f : ParabolicCkHolderSpace k α E F hab) {r : ℕ}
     (h : 2 * r ≤ k) (x : E) : EqOn
       (iteratedDerivWithin r (ParabolicC2HolderSpace.timeExtension hab.le f.toFun x) (Icc a b))
@@ -592,8 +606,9 @@ private theorem iteratedDerivWithin_toFun (f : ParabolicCkHolderSpace k α E F h
       hd'.derivWithin (uniqueDiffOn_Icc hab s hs)]
     simp only [ParabolicC2HolderSpace.timeExtension_def, projIcc_of_mem hab.le hs]
 
-/-- The recorded spatial derivatives of `D_t^r u` form a Taylor series up to order `k - 2 r`: the
-fields `D_t^r D_x^m u` on a time slice are the spatial derivatives of `D_t^r u`. -/
+/-- The recorded spatial derivatives of $`D_t^r u` form a Taylor series up to order
+{lean}`k - 2 * r`: the fields $`D_t^r D_x^m u` on a time slice are the spatial derivatives of
+$`D_t^r u`. -/
 theorem hasFTaylorSeriesUpTo_mixedDerivL (f : ParabolicCkHolderSpace k α E F hab) (r : ℕ)
     (t : Icc a b) :
     HasFTaylorSeriesUpTo ((k - 2 * r : ℕ) : WithTop ℕ∞)
@@ -606,7 +621,7 @@ theorem hasFTaylorSeriesUpTo_mixedDerivL (f : ParabolicCkHolderSpace k α E F ha
   cont m _ := (mixedDerivL r m f).continuous.comp (continuous_slabMk.comp
     (continuous_id.prodMk continuous_const))
 
-/-- The spatial derivatives of `D_t^r u` are the fields `D_t^r D_x^m u`. -/
+/-- The spatial derivatives of $`D_t^r u` are the fields $`D_t^r D_x^m u`. -/
 theorem iteratedFDeriv_mixedDerivL_zero (f : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m ≤ k) (x : E) (t : Icc a b) :
     iteratedFDeriv ℝ m (fun y ↦ (mixedDerivL r 0 f (slabMk y t)).curry0) x =
@@ -675,13 +690,13 @@ theorem toFun_eq_coe (f : ParabolicCkHolderSpace k α E F hab) : f.toFun = ⇑f 
 theorem ext {f g : ParabolicCkHolderSpace k α E F hab} (h : ∀ p, f p = g p) : f = g :=
   DFunLike.ext f g h
 
-/-- The order-zero field is the underlying map, read as a `0`-multilinear map. -/
+/-- The order-zero field is the underlying map, read as a $`0`-multilinear map. -/
 @[simp]
 theorem mixedDerivL_zero_zero_apply (f : ParabolicCkHolderSpace k α E F hab)
     (p : slab (E := E) a b) (v : Fin 0 → E) : mixedDerivL 0 0 f p v = f p := by
   rw [Subsingleton.elim v 0, ← toFun_eq_coe, toFun, ContinuousMultilinearMap.curry0_apply]
 
-/-- The order-zero field is the underlying map, read as a `0`-multilinear map. -/
+/-- The order-zero field is the underlying map, read as a $`0`-multilinear map. -/
 theorem mixedDerivL_zero_zero_eq (f : ParabolicCkHolderSpace k α E F hab)
     (p : slab (E := E) a b) :
     mixedDerivL 0 0 f p = (continuousMultilinearCurryFin0 ℝ E F).symm (f p) :=
@@ -689,16 +704,17 @@ theorem mixedDerivL_zero_zero_eq (f : ParabolicCkHolderSpace k α E F hab)
     rw [mixedDerivL_zero_zero_apply, continuousMultilinearCurryFin0_symm_apply,
       ContinuousMultilinearMap.uncurry0_apply]
 
-/-- **The fields are the mixed derivatives.** For `2 r + m ≤ k`, the field `D_t^r D_x^m u` at
-`(x, t)` is the `m`-th iterated Fréchet derivative in `x` of the `r`-th iterated derivative of `u`
-in time within `[a, b]`. -/
+/-- *The fields are the mixed derivatives.* For $`2 r + m \le k`, the field $`D_t^r D_x^m u` at
+$`(x, t)` is the {lean}`m`-th iterated Fréchet derivative in {lean}`x` of the {lean}`r`-th iterated
+derivative of $`u` in time within $`[a, b]`. -/
 theorem mixedDerivL_slabMk (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m ≤ k) (x : E) (t : Icc a b) :
     mixedDerivL r m f (slabMk x t) = iteratedFDeriv ℝ m (fun y ↦ iteratedDerivWithin r
       (ParabolicC2HolderSpace.timeExtension hab.le f y) (Icc a b) t) x :=
   mixedDerivL_slabMk_toFun f h x t
 
-/-- For `m ≤ k`, the field `D_x^m u` is the `m`-th iterated spatial Fréchet derivative of `u`. -/
+/-- For $`m \le k`, the field $`D_x^m u` is the {lean}`m`-th iterated spatial Fréchet derivative of
+$`u`. -/
 theorem mixedDerivL_zero_slabMk (f : ParabolicCkHolderSpace k α E F hab) {m : ℕ} (h : m ≤ k)
     (x : E) (t : Icc a b) :
     mixedDerivL 0 m f (slabMk x t) = iteratedFDeriv ℝ m (fun y ↦ f (slabMk y t)) x := by
@@ -707,8 +723,8 @@ theorem mixedDerivL_zero_slabMk (f : ParabolicCkHolderSpace k α E F hab) {m : �
   funext y
   rw [iteratedDerivWithin_zero, ParabolicC2HolderSpace.timeExtension_of_mem]
 
-/-- For `2 r ≤ k`, the field `D_t^r u`, read as a `0`-multilinear map, is the `r`-th iterated
-derivative of `u` in time within `[a, b]`. -/
+/-- For $`2 r \le k`, the field $`D_t^r u`, read as a $`0`-multilinear map, is the {lean}`r`-th
+iterated derivative of $`u` in time within $`[a, b]`. -/
 theorem curry0_mixedDerivL_slabMk (f : ParabolicCkHolderSpace k α E F hab) {r : ℕ}
     (h : 2 * r ≤ k) (x : E) (t : Icc a b) :
     (mixedDerivL r 0 f (slabMk x t)).curry0 = iteratedDerivWithin r
@@ -742,7 +758,7 @@ theorem coe_sub (f g : ParabolicCkHolderSpace k α E F hab) : ⇑(f - g) = f - g
   rw [sub_eq_add_neg, coe_add, coe_neg, sub_eq_add_neg]
 
 /-- Forgetting the derivatives is a continuous linear map into bounded continuous maps on the
-slab, obtained by reading the order-zero field as an `F`-valued map. -/
+slab, obtained by reading the order-zero field as an {lean}`F`-valued map. -/
 def valueL : ParabolicCkHolderSpace k α E F hab →L[ℝ] (slab (E := E) a b →ᵇ F) :=
   ((continuousMultilinearCurryFin0 ℝ E F).toLinearIsometry.toContinuousLinearMap
     |>.compLeftContinuousBounded (slab (E := E) a b)).comp (mixedDerivL 0 0)
@@ -771,8 +787,8 @@ theorem norm_valueL (f : ParabolicCkHolderSpace k α E F hab) :
     ContinuousLinearMap.compLeftContinuousBounded_apply, LinearIsometry.coe_toContinuousLinearMap,
     LinearIsometry.norm_map]
 
-/-- The curried spatial gradient field `D_x u`, as a continuous linear map into bounded continuous
-gradient fields on the slab. It vanishes at order `k = 0`. -/
+/-- The curried spatial gradient field $`D_x u`, as a continuous linear map into bounded continuous
+gradient fields on the slab. It vanishes at order $`k = 0`. -/
 def spatialFDerivBCF :
     ParabolicCkHolderSpace k α E F hab →L[ℝ] (slab (E := E) a b →ᵇ (E →L[ℝ] F)) :=
   ((continuousMultilinearCurryFin1 ℝ E F).toLinearIsometry.toContinuousLinearMap
@@ -784,7 +800,7 @@ theorem spatialFDerivBCF_apply (f : ParabolicCkHolderSpace k α E F hab)
     spatialFDerivBCF f p = continuousMultilinearCurryFin1 ℝ E F (mixedDerivL 0 1 f p) :=
   (rfl)
 
-/-- The supremum norm of the curried spatial gradient equals that of the `(0, 1)` derivative
+/-- The supremum norm of the curried spatial gradient equals that of the $`(0, 1)` derivative
 field. -/
 theorem norm_spatialFDerivBCF (f : ParabolicCkHolderSpace k α E F hab) :
     ‖spatialFDerivBCF f‖ = ‖mixedDerivL 0 1 f‖ := by
@@ -793,7 +809,7 @@ theorem norm_spatialFDerivBCF (f : ParabolicCkHolderSpace k α E F hab) :
     ContinuousLinearMap.compLeftContinuousBounded_apply, LinearIsometry.coe_toContinuousLinearMap,
     LinearIsometry.norm_map]
 
-/-- At positive order `k + 1`, `spatialFDerivBCF` is the Fréchet derivative of every spatial
+/-- At positive order $`k + 1`, {name}`spatialFDerivBCF` is the Fréchet derivative of every spatial
 slice. -/
 theorem hasFDerivAt_spatialSlice (f : ParabolicCkHolderSpace (k + 1) α E F hab) (t : Icc a b)
     (x : E) :
@@ -819,7 +835,7 @@ private theorem coe_compContinuous_timeSlice {n : ℕ} (g : slab (E := E) a b �
     (x : E) : ⇑(g.compContinuous (timeSlice x)) = fun t ↦ g (slabMk x t) :=
   funext fun t ↦ by rw [BoundedContinuousFunction.compContinuous_apply, timeSlice_apply]
 
-/-- The families of Hölder time slices of the fields of order `k - 1` with uniformly Hölder time
+/-- The families of Hölder time slices of the fields of order $`k - 1` with uniformly Hölder time
 slices, and zero at the other orders. -/
 private def mkSlices (hs : ∀ r m, 2 * r + m + 1 = k → ∃ C, ∀ x : E,
       HolderWith C ((1 + α) / 2) fun t : Icc a b ↦ D r m (slabMk x t)) (r m : ℕ) :
@@ -899,11 +915,11 @@ private theorem isJetGraph_mkJet
       rfl
 
 variable (D) in
-/-- Construct an element from bounded continuous fields `D r m`, `2 r + m ≤ k`, such that
-`D r (m + 1)`, curried on the left, is the spatial derivative of `D r m` and `D (r + 1) m` is its
-time derivative within `[a, b]`, the fields of order `k - 1` have uniformly `(1 + α) / 2`-Hölder
-time slices, and the fields of order `k` are parabolically `α`-Hölder. The fields with
-`2 r + m > k` are ignored. -/
+/-- Construct an element from bounded continuous fields $`D(r, m)`, $`2 r + m \le k`, such that
+$`D(r, m + 1)`, curried on the left, is the spatial derivative of $`D(r, m)` and $`D(r + 1, m)` is
+its time derivative within $`[a, b]`, the fields of order $`k - 1` have uniformly
+$`(1 + \alpha) / 2`-Hölder time slices, and the fields of order {lean}`k` are parabolically
+{lean}`α`-Hölder. The fields with $`2 r + m > k` are ignored. -/
 def mk (hx : ∀ r m, 2 * r + m + 1 ≤ k → ∀ (t : Icc a b) (x : E),
       HasFDerivAt (fun y ↦ D r m (slabMk y t)) (D r (m + 1) (slabMk x t)).curryLeft x)
     (ht : ∀ r m, 2 * r + m + 2 ≤ k → ∀ (x : E) (t : Icc a b),
@@ -915,8 +931,8 @@ def mk (hx : ∀ r m, 2 * r + m + 1 ≤ k → ∀ (t : Icc a b) (x : E),
     ParabolicCkHolderSpace k α E F hab :=
   ofJet (mkJet D hs hh) (isJetGraph_mkJet hx ht)
 
-/-- The fields of `ParabolicCkHolderSpace.mk D _ _ _ _` of order at most `k` are the fields
-`D r m`. -/
+/-- The fields of {lean}`ParabolicCkHolderSpace.mk D _ _ _ _` of order at most {lean}`k` are the
+fields {lean}`D r m`. -/
 @[simp]
 theorem mixedDerivL_mk (hx ht hs hh) {r m : ℕ} (h : 2 * r + m ≤ k) :
     mixedDerivL r m (mk (k := k) (α := α) (hab := hab) D hx ht hs hh) = D r m := by
@@ -924,8 +940,8 @@ theorem mixedDerivL_mk (hx ht hs hh) {r m : ℕ} (h : 2 * r + m ≤ k) :
   -- The jet of an element built from a jet is that jet.
   rfl
 
-/-- The underlying map of `ParabolicCkHolderSpace.mk D _ _ _ _` is the order-zero field, read
-as a `0`-multilinear map. -/
+/-- The underlying map of {lean}`ParabolicCkHolderSpace.mk D _ _ _ _` is the order-zero field, read
+as a $`0`-multilinear map. -/
 @[simp]
 theorem mk_apply (hx ht hs hh) (p : slab (E := E) a b) :
     mk (k := k) (α := α) (hab := hab) D hx ht hs hh p = (D 0 0 p).curry0 := by
@@ -946,9 +962,9 @@ private theorem norm_jet (J : Jet k α E F a b) :
   -- The components of a `WithLp` product are the components of the underlying product.
   rfl
 
-/-- The norm is the sum, over the pairs `(r, m)` with `2 r + m ≤ k`, of the supremum norm of the
-field `D_t^r D_x^m u`, the norm of its family of Hölder time slices (zero unless
-`2 r + m = k - 1`) and its bounded Hölder norm (zero unless `2 r + m = k`). -/
+/-- The norm is the sum, over the pairs $`(r, m)` with $`2 r + m \le k`, of the supremum norm of the
+field $`D_t^r D_x^m u`, the norm of its family of Hölder time slices (zero unless
+$`2 r + m = k - 1`) and its bounded Hölder norm (zero unless $`2 r + m = k`). -/
 theorem norm_eq (f : ParabolicCkHolderSpace k α E F hab) :
     ‖f‖ = ∑ p ∈ parabolicDerivPairs k, (‖mixedDerivL p.1 p.2 f‖ +
       (‖timeSliceL p.1 p.2 f‖ + ‖mixedDerivHolderL p.1 p.2 f‖)) := by
@@ -966,11 +982,12 @@ theorem norm_mixedDerivL_le (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ
   · rw [mixedDerivL_of_lt (by simpa using h), zero_apply, norm_zero]
     exact norm_nonneg f
 
-/-- The supremum norm of the underlying map is bounded by the `C_{par,b}^{k+α}` norm. -/
+/-- The supremum norm of the underlying map is bounded by the $`C_{\mathrm{par},b}^{k+\alpha}` norm.
+-/
 theorem norm_valueL_le (f : ParabolicCkHolderSpace k α E F hab) : ‖valueL f‖ ≤ ‖f‖ :=
   (norm_valueL f).trans_le (f.norm_mixedDerivL_le 0 0)
 
-/-- Every point value is bounded in norm by the `C_{par,b}^{k+α}` norm. -/
+/-- Every point value is bounded in norm by the $`C_{\mathrm{par},b}^{k+\alpha}` norm. -/
 theorem norm_apply_le (f : ParabolicCkHolderSpace k α E F hab) (p : slab (E := E) a b) :
     ‖f p‖ ≤ ‖f‖ := by
   rw [← valueL_apply]
@@ -981,7 +998,8 @@ theorem norm_valueL_le_one :
     ‖valueL (k := k) (α := α) (E := E) (F := F) (hab := hab)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by simpa using f.norm_valueL_le
 
-/-- The supremum norm of the curried spatial gradient is bounded by the `C_{par,b}^{k+α}` norm. -/
+/-- The supremum norm of the curried spatial gradient is bounded by the
+$`C_{\mathrm{par},b}^{k+\alpha}` norm. -/
 theorem norm_spatialFDerivBCF_le (f : ParabolicCkHolderSpace k α E F hab) :
     ‖spatialFDerivBCF f‖ ≤ ‖f‖ :=
   (norm_spatialFDerivBCF f).trans_le (f.norm_mixedDerivL_le 0 1)
@@ -1017,7 +1035,7 @@ theorem norm_mixedDerivL_le_norm_mixedDerivHolderL (f : ParabolicCkHolderSpace k
   rw [← toBoundedContinuousFunction_mixedDerivHolderL f h]
   exact (mixedDerivHolderL r m f).norm_toBoundedContinuousFunction_le
 
-/-- The family of time slices of a field of order `k - 1` is bounded by the supremum norm of the
+/-- The family of time slices of a field of order $`k - 1` is bounded by the supremum norm of the
 field plus a common Hölder constant of its time slices. -/
 theorem norm_timeSliceL_le_of_holderWith (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 = k) {C : ℝ≥0}
@@ -1033,16 +1051,16 @@ theorem norm_timeSliceL_le_of_holderWith (f : ParabolicCkHolderSpace k α E F ha
           funext (timeSliceL_apply f h x)]
         exact hC x)
 
-/-- The Hölder norm of a top-order field `D_t^r D_x^m u` (`2 r + m = k`) is the sum of its
-supremum norm and its parabolic `α`-Hölder seminorm. -/
+/-- The Hölder norm of a top-order field $`D_t^r D_x^m u` ($`2 r + m = k`) is the sum of its
+supremum norm and its parabolic {lean}`α`-Hölder seminorm. -/
 theorem norm_mixedDerivHolderL (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m = k) :
     ‖mixedDerivHolderL r m f‖ = ‖mixedDerivL r m f‖ +
       nnHolderNorm α (mixedDerivL r m f : slab (E := E) a b → E [×m]→L[ℝ] F) := by
   rw [HolderSpace.norm_def, toBoundedContinuousFunction_mixedDerivHolderL f h]
 
-/-- Each time slice of a field of order `2 r + m = k - 1` has `(1 + α) / 2`-Hölder seminorm at
-most the norm of the family of time slices. -/
+/-- Each time slice of a field of order $`2 r + m = k - 1` has $`(1 + \alpha) / 2`-Hölder seminorm
+at most the norm of the family of time slices. -/
 private theorem eHolderNorm_mixedDerivL_slabMk_le (f : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m + 1 = k) (x : E) :
     eHolderNorm ((1 + α) / 2) (fun t : Icc a b ↦ mixedDerivL r m f (slabMk x t)) ≤
@@ -1056,22 +1074,23 @@ private theorem eHolderNorm_mixedDerivL_slabMk_le (f : ParabolicCkHolderSpace k 
   rw [HolderSpace.coe_toBoundedContinuousFunction, hcoe] at hle
   exact hle.trans (lp.norm_apply_le_norm ENNReal.top_ne_zero _ x)
 
-/-- For `2 r + m + 1 = k`, the temporal `(1 + α) / 2`-seminorm of `D_t^r D_x^m u` is at most the
-norm of its family of time slices. -/
+/-- For $`2 r + m + 1 = k`, the temporal $`(1 + \alpha) / 2`-seminorm of $`D_t^r D_x^m u` is at most
+the norm of its family of time slices. -/
 theorem timeEHolderNorm_mixedDerivL_le (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 = k) :
     timeEHolderNorm ((1 + α) / 2) (mixedDerivL r m f : slab (E := E) a b → E [×m]→L[ℝ] F) ≤
       ‖timeSliceL r m f‖₊ :=
   timeEHolderNorm_le_iff.2 fun x ↦ eHolderNorm_le_iff.1 (f.eHolderNorm_mixedDerivL_slabMk_le h x)
 
-/-- For `2 r + m + 1 = k`, the temporal `(1 + α) / 2`-seminorm of `D_t^r D_x^m u` is finite. -/
+/-- For $`2 r + m + 1 = k`, the temporal $`(1 + \alpha) / 2`-seminorm of $`D_t^r D_x^m u` is finite.
+-/
 theorem timeEHolderNorm_mixedDerivL_lt_top (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ}
     (h : 2 * r + m + 1 = k) :
     timeEHolderNorm ((1 + α) / 2) (mixedDerivL r m f : slab (E := E) a b → E [×m]→L[ℝ] F) < ∞ :=
   (f.timeEHolderNorm_mixedDerivL_le h).trans_lt ENNReal.coe_lt_top
 
-/-- The norm of the family of time slices at `(r, m)` is at most the supremum norm of
-`D_t^r D_x^m u` plus its temporal `(1 + α) / 2`-seminorm. -/
+/-- The norm of the family of time slices at $`(r, m)` is at most the supremum norm of
+$`D_t^r D_x^m u` plus its temporal $`(1 + \alpha) / 2`-seminorm. -/
 theorem norm_timeSliceL_le_norm_mixedDerivL_add_timeEHolderNorm
     (f : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) :
     ‖timeSliceL r m f‖ ≤ ‖mixedDerivL r m f‖ +
@@ -1094,9 +1113,10 @@ theorem norm_timeSliceL_le_norm_mixedDerivL_add_timeEHolderNorm
   · rw [timeSliceL_of_ne h, zero_apply, norm_zero]
     positivity
 
-/-- The contribution `‖D_t^r D_x^m u‖ + ‖time slices‖ + ‖Hölder field‖` of the pair `(r, m)` to the
-norm is at most `2 B + C`, where `B` bounds the field and `C` is a Hölder constant of its time
-slices (when `2 r + m + 1 = k`) or of the field itself (when `2 r + m = k`). -/
+/-- The contribution $`\|D_t^r D_x^m u\| + \|\text{time slices}\| + \|\text{Hölder field}\|` of the
+pair $`(r, m)` to the norm is at most {lean}`2 * B + (C : ℝ)`, where {lean}`B` bounds the field and
+{lean}`C` is a Hölder constant of its time slices (when $`2 r + m + 1 = k`) or of the field itself
+(when $`2 r + m = k`). -/
 theorem norm_add_norm_timeSliceL_add_norm_mixedDerivHolderL_le
     (f : ParabolicCkHolderSpace k α E F hab) {r m : ℕ} {B : ℝ} {C : ℝ≥0}
     (hB : ‖mixedDerivL r m f‖ ≤ B)
@@ -1196,7 +1216,7 @@ private theorem isClosed_isJetGraph :
     (isClosed_iInter fun r ↦ isClosed_iInter fun m ↦
       isClosed_iInter (isClosed_holderGraph (k := k) (α := α) (F := F) r m))))
 
-/-- Bounded parabolic Hölder maps of order `k` with Banach values form a Banach space. -/
+/-- Bounded parabolic Hölder maps of order {lean}`k` with Banach values form a Banach space. -/
 instance instCompleteSpace [CompleteSpace F] :
     CompleteSpace (ParabolicCkHolderSpace k α E F hab) := by
   have hiso : Isometry (toJetL (k := k) (α := α) (E := E) (F := F) (hab := hab)) :=

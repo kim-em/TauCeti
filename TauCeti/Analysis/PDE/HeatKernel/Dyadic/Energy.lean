@@ -11,38 +11,44 @@ public import TauCeti.Analysis.Sobolev.Homogeneous.Basic
 public import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.Analysis.PDE.HeatKernel.HomogeneousSobolev
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dyadic heat energies and the homogeneous seminorms of order `1/2` and `3/2`
+# Dyadic heat energies and the homogeneous seminorms of order $`1/2` and $`3/2`
 
-Let `E` be a finite-dimensional real inner product space with Lebesgue measure. For `k ∈ ℤ` let
-`τ_k = 1 / (8π² 4^k)` (`TauCeti.dyadicHeatTime`), so that the symbol of `e^{2τ_k Δ}` and of
-`(e^{τ_k Δ})^* e^{τ_k Δ}` is `exp(-(‖ξ‖ / 2^k)²)`. For `f ∈ L²` and `N ∈ ℕ` this file studies
+Let $`E` be a finite-dimensional real inner product space with Lebesgue measure. For
+$`k \in \mathbb{Z}` let $`\tau_k = 1 / (8\pi^2 4^k)` ({forward}`TauCeti.dyadicHeatTime`), so that
+the symbol of $`e^{2\tau_k \Delta}` and of $`(e^{\tau_k \Delta})^* e^{\tau_k \Delta}` is
+$`\exp(-(\|\xi\| / 2^k)^2)`. For $`f \in L^2` and $`N \in \mathbb{N}` this file studies
 
-* the **dyadic heat energy** `Q_N(f) = ∑_{|k| ≤ N} 2^k (‖f‖² - ‖e^{τ_k Δ} f‖²)`
-  (`TauCeti.dyadicHeatEnergy`), and
-* the **dyadic heat difference** `A_N f = ∑_{|k| ≤ N} 2^k (f - e^{2τ_k Δ} f)`
-  (`TauCeti.dyadicHeatDiff`), a bounded operator on `L²`.
+* the *dyadic heat energy* $`Q_N(f) = \sum_{|k| \le N} 2^k (\|f\|^2 - \|e^{\tau_k \Delta} f\|^2)`
+  ({forward}`TauCeti.dyadicHeatEnergy`), and
+* the *dyadic heat difference* $`A_N f = \sum_{|k| \le N} 2^k (f - e^{2\tau_k \Delta} f)`
+  ({forward}`TauCeti.dyadicHeatDiff`), a bounded operator on $`L^2`.
 
-On the Fourier side both are given by the dyadic heat weight `w_N` of
-`TauCeti.Analysis.PDE.HeatKernel.Dyadic.Weight`: `Q_N(f) = ∫ w_N(‖ξ‖) ‖f̂(ξ)‖²`
-(`TauCeti.ofReal_dyadicHeatEnergy`) and `(A_N f)^ = w_N(‖ξ‖) f̂`
-(`TauCeti.coeFn_fourier_dyadicHeatDiff`). Since `w_N(r) ≤ 4r` and `w_N(r) ≥ (1 - e⁻¹) r / 2` for
-large `N`, the energies `Q_N(f)` are bounded by `|f|²_{\dot H^{1/2}}` and their supremum controls
-`|f|²_{\dot H^{1/2}}` from above (`TauCeti.ofReal_dyadicHeatEnergy_le`,
-`TauCeti.le_iSup_ofReal_dyadicHeatEnergy`, both from the monotone convergence statement
-`TauCeti.ofReal_mul_lintegral_le_iSup_lintegral_dyadicHeatWeight`). Applied to the partial
-derivatives of a field with an `L²` gradient, the same weights control `|f|²_{\dot H^{3/2}}`
-(`TauCeti.le_iSup_ofReal_sum_dyadicHeatEnergy`).
+On the Fourier side both are given by the dyadic heat weight $`w_N` of
+{module}`TauCeti.Analysis.PDE.HeatKernel.Dyadic.Weight`:
+$`Q_N(f) = \int w_N(\|\xi\|) \|\hat{f}(\xi)\|^2` ({forward}`TauCeti.ofReal_dyadicHeatEnergy`) and
+$`\widehat{A_N f} = w_N(\|\xi\|) \hat{f}` ({forward}`TauCeti.coeFn_fourier_dyadicHeatDiff`). Since
+$`w_N(r) \le 4r` and $`w_N(r) \ge (1 - e^{-1}) r / 2` for large $`N`, the energies $`Q_N(f)` are
+bounded by $`|f|^2_{\dot H^{1/2}}` and their supremum controls $`|f|^2_{\dot H^{1/2}}` from above
+({forward}`TauCeti.ofReal_dyadicHeatEnergy_le`, {forward}`TauCeti.le_iSup_ofReal_dyadicHeatEnergy`,
+both from the monotone convergence statement
+{forward}`TauCeti.ofReal_mul_lintegral_le_iSup_lintegral_dyadicHeatWeight`). Applied to the partial
+derivatives of a field with an $`L^2` gradient, the same weights control $`|f|^2_{\dot H^{3/2}}`
+({forward}`TauCeti.le_iSup_ofReal_sum_dyadicHeatEnergy`).
 
-Each `Q_N(f)` is a finite combination of `L²` norms of heat flows, and `Q_N` is not larger than a
-constant times `2^N ‖f‖²`. This is what makes the dyadic energies useful for evolution equations:
-they can be computed from `L²` energy equalities, and the supremum over `N` is taken only at the
-end (see `TauCeti.Analysis.PDE.Incompressible.LinearStokes.HalfEnergy`).
+Each $`Q_N(f)` is a finite combination of $`L^2` norms of heat flows, and $`Q_N` is not larger than
+a constant times $`2^N \|f\|^2`. This is what makes the dyadic energies useful for evolution
+equations: they can be computed from $`L^2` energy equalities, and the supremum over $`N` is taken
+only at the end (see
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.LinearStokes.HalfEnergy`).
 
-Real fields are treated through their complexification `TauCeti.complexificationOfRealLpₗᵢ`,
-which commutes with the heat semigroup (`TauCeti.compLpₗᵢ_heatSemigroup`). This is the convention
-of `TauCeti` for the homogeneous seminorms of real fields.
+Real fields are treated through their complexification {name}`TauCeti.complexificationOfRealLpₗᵢ`,
+which commutes with the heat semigroup ({name}`TauCeti.compLpₗᵢ_heatSemigroup`). This is the
+convention of TauCeti for the homogeneous seminorms of real fields.
 -/
 
 public section
@@ -54,9 +60,9 @@ namespace TauCeti
 open MeasureTheory Real Finset
 open scoped ENNReal NNReal FourierTransform LineDeriv RealInnerProductSpace
 
-/-! ### The dyadic heat times -/
+/-! ## The dyadic heat times -/
 
-/-- The **dyadic heat time** `τ_k = 1 / (8π² 4^k)`. -/
+/-- The *dyadic heat time* $`\tau_k = 1 / (8\pi^2 4^k)`. -/
 def dyadicHeatTime (k : ℤ) : ℝ≥0 :=
   ⟨1 / (8 * π ^ 2 * ((2 : ℝ) ^ k) ^ 2), by positivity⟩
 
@@ -64,7 +70,7 @@ theorem coe_dyadicHeatTime (k : ℤ) :
     (dyadicHeatTime k : ℝ) = 1 / (8 * π ^ 2 * ((2 : ℝ) ^ k) ^ 2) :=
   (rfl)
 
-/-- The symbol of `e^{2τ_k Δ}` is `exp(-(‖ξ‖ / 2^k)²)`. -/
+/-- The symbol of $`e^{2\tau_k \Delta}` is $`\exp(-(\|\xi\| / 2^k)^2)`. -/
 theorem exp_two_mul_dyadicHeatTime (k : ℤ) (r : ℝ) :
     exp (-(4 * π ^ 2 * ((2 * dyadicHeatTime k : ℝ≥0) : ℝ) * r ^ 2)) = exp (-(r / 2 ^ k) ^ 2) := by
   have hπ : π ≠ 0 := pi_ne_zero
@@ -74,7 +80,7 @@ theorem exp_two_mul_dyadicHeatTime (k : ℤ) (r : ℝ) :
   field_simp
   ring
 
-/-- The square of the symbol of `e^{τ_k Δ}` is `exp(-(‖ξ‖ / 2^k)²)`. -/
+/-- The square of the symbol of $`e^{\tau_k \Delta}` is $`\exp(-(\|\xi\| / 2^k)^2)`. -/
 theorem exp_dyadicHeatTime_sq (k : ℤ) (r : ℝ) :
     exp (-(4 * π ^ 2 * (dyadicHeatTime k : ℝ) * r ^ 2)) ^ 2 = exp (-(r / 2 ^ k) ^ 2) := by
   have hπ : π ≠ 0 := pi_ne_zero
@@ -92,7 +98,8 @@ section Def
 variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- The **dyadic heat energy** `Q_N(f) = ∑_{|k| ≤ N} 2^k (‖f‖² - ‖e^{τ_k Δ} f‖²)` of `f ∈ L²`. -/
+/-- The *dyadic heat energy* $`Q_N(f) = \sum_{|k| \le N} 2^k (\|f\|^2 - \|e^{\tau_k \Delta} f\|^2)`
+of $`f \in L^2`. -/
 def dyadicHeatEnergy (N : ℕ) (f : Lp G 2 (volume : Measure E)) : ℝ :=
   ∑ k ∈ Icc (-(N : ℤ)) N, (2 : ℝ) ^ k *
     (‖f‖ ^ 2 - ‖heatSemigroup (p := 2) ENNReal.ofNat_ne_top (dyadicHeatTime k) f‖ ^ 2)
@@ -102,7 +109,8 @@ theorem dyadicHeatEnergy_def (N : ℕ) (f : Lp G 2 (volume : Measure E)) :
       (‖f‖ ^ 2 - ‖heatSemigroup (p := 2) ENNReal.ofNat_ne_top (dyadicHeatTime k) f‖ ^ 2) :=
   (rfl)
 
-/-- The **dyadic heat difference** `A_N f = ∑_{|k| ≤ N} 2^k (f - e^{2τ_k Δ} f)` on `L²`. -/
+/-- The *dyadic heat difference* $`A_N f = \sum_{|k| \le N} 2^k (f - e^{2\tau_k \Delta} f)` on
+$`L^2`. -/
 def dyadicHeatDiff (N : ℕ) : Lp G 2 (volume : Measure E) →L[ℝ] Lp G 2 (volume : Measure E) :=
   ∑ k ∈ Icc (-(N : ℤ)) N, (2 : ℝ) ^ k • (ContinuousLinearMap.id ℝ _ -
     heatSemigroup (p := 2) ENNReal.ofNat_ne_top (2 * dyadicHeatTime k))
@@ -134,7 +142,7 @@ theorem dyadicHeatEnergy_nonneg (N : ℕ) (f : Lp G 2 (volume : Measure E)) :
     0 ≤ dyadicHeatEnergy N f :=
   sum_nonneg fun k _ ↦ mul_nonneg (by positivity) (norm_sq_sub_norm_heatSemigroup_sq_nonneg _ _ f)
 
-/-- The dyadic heat energies increase with `N`. -/
+/-- The dyadic heat energies increase with $`N`. -/
 theorem dyadicHeatEnergy_mono (f : Lp G 2 (volume : Measure E)) :
     Monotone fun N ↦ dyadicHeatEnergy N f := by
   intro M N hMN
@@ -152,7 +160,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- **The dyadic heat energy on the Fourier side**: `Q_N(f) = ∫ w_N(‖ξ‖) ‖f̂(ξ)‖²`. -/
+/-- *The dyadic heat energy on the Fourier side*: $`Q_N(f) = \int w_N(\|\xi\|) \|\hat{f}(\xi)\|^2`.
+-/
 theorem ofReal_dyadicHeatEnergy (N : ℕ) (f : Lp F 2 (volume : Measure E)) :
     ENNReal.ofReal (dyadicHeatEnergy N f) =
       ∫⁻ ξ, ENNReal.ofReal (dyadicHeatWeight N ‖ξ‖) *
@@ -173,8 +182,8 @@ theorem ofReal_dyadicHeatEnergy (N : ℕ) (f : Lp F 2 (volume : Measure E)) :
         rw [← Finset.sum_mul, ← ENNReal.ofReal_sum_of_nonneg fun k _ ↦
           zpow_mul_one_sub_exp_nonneg k ‖ξ‖, dyadicHeatWeight_def]
 
-/-- **The dyadic heat energies are bounded by the `\dot H^{1/2}` seminorm**:
-`Q_N(f) ≤ (2 / π) |f|²_{\dot H^{1/2}}`. -/
+/-- *The dyadic heat energies are bounded by the $`\dot H^{1/2}` seminorm*:
+$`Q_N(f) \le (2 / \pi) |f|^2_{\dot H^{1/2}}`. -/
 theorem ofReal_dyadicHeatEnergy_le (N : ℕ) (f : Lp F 2 (volume : Measure E)) :
     ENNReal.ofReal (dyadicHeatEnergy N f) ≤
       ENNReal.ofReal (2 / π) * Lp.eHomogeneousSobolevNorm f (1 / 2) ^ 2 := by
@@ -198,8 +207,9 @@ private theorem ofReal_mul_le_iSup {c r : ℝ} (hc : c = (1 - exp (-1)) / 2) (hr
   rw [hc]
   ring
 
-/-- **The dyadic heat weights against a measure on the frequencies.** For every a.e.-measurable
-`g ≥ 0`, `(1 - e⁻¹) / (4π) ∫ 2π‖ξ‖ g(ξ) ≤ sup_N ∫ w_N(‖ξ‖) g(ξ)`, by monotone convergence. -/
+/-- *The dyadic heat weights against a measure on the frequencies.* For every a.e.-measurable
+$`g \ge 0`, $`(1 - e^{-1}) / (4\pi) \int 2\pi\|\xi\| g(\xi) \le \sup_N \int w_N(\|\xi\|) g(\xi)`, by
+monotone convergence. -/
 theorem ofReal_mul_lintegral_le_iSup_lintegral_dyadicHeatWeight {g : E → ℝ≥0∞}
     (hg : AEMeasurable g volume) :
     ENNReal.ofReal ((1 - exp (-1)) / (4 * π)) * ∫⁻ ξ, ENNReal.ofReal (2 * π * ‖ξ‖) * g ξ ≤
@@ -217,8 +227,8 @@ theorem ofReal_mul_lintegral_le_iSup_lintegral_dyadicHeatWeight {g : E → ℝ�
   rw [div_mul_eq_mul_div, div_eq_iff (by positivity)]
   ring
 
-/-- **The dyadic heat energies control the `\dot H^{1/2}` seminorm**:
-`(1 - e⁻¹) / (4π) |f|²_{\dot H^{1/2}} ≤ sup_N Q_N(f)`. -/
+/-- *The dyadic heat energies control the $`\dot H^{1/2}` seminorm*:
+$`(1 - e^{-1}) / (4\pi) |f|^2_{\dot H^{1/2}} \le \sup_N Q_N(f)`. -/
 theorem le_iSup_ofReal_dyadicHeatEnergy (f : Lp F 2 (volume : Measure E)) :
     ENNReal.ofReal ((1 - exp (-1)) / (4 * π)) * Lp.eHomogeneousSobolevNorm f (1 / 2) ^ 2 ≤
       ⨆ N, ENNReal.ofReal (dyadicHeatEnergy N f) := by
@@ -230,7 +240,7 @@ theorem le_iSup_ofReal_dyadicHeatEnergy (f : Lp F 2 (volume : Measure E)) :
   refine lintegral_congr fun ξ ↦ ?_
   rw [← sqrt_eq_rpow, sq_sqrt (by positivity)]
 
-/-- **The dyadic heat difference on the Fourier side**: `(A_N f)^ = w_N(‖ξ‖) f̂`. -/
+/-- *The dyadic heat difference on the Fourier side*: $`\widehat{A_N f} = w_N(\|\xi\|) \hat{f}`. -/
 theorem coeFn_fourier_dyadicHeatDiff (N : ℕ) (f : Lp F 2 (volume : Measure E)) :
     ⇑(𝓕 (dyadicHeatDiff N f) : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ dyadicHeatWeight N ‖ξ‖ • (𝓕 f : Lp F 2 (volume : Measure E)) ξ := by
@@ -259,7 +269,7 @@ theorem coeFn_fourier_dyadicHeatDiff (N : ℕ) (f : Lp F 2 (volume : Measure E))
   exact Finset.sum_congr rfl fun k hk ↦ h₂ k hk
 
 /-- The homogeneous seminorms of a dyadic heat difference:
-`|A_N f|²_{\dot H^s} = ∫ ((2π‖ξ‖)^s)² w_N(‖ξ‖)² ‖f̂(ξ)‖²`. -/
+$`|A_N f|^2_{\dot H^s} = \int ((2\pi\|\xi\|)^s)^2 w_N(\|\xi\|)^2 \|\hat{f}(\xi)\|^2`. -/
 theorem eHomogeneousSobolevNorm_dyadicHeatDiff_sq (N : ℕ) (s : ℝ)
     (f : Lp F 2 (volume : Measure E)) :
     Lp.eHomogeneousSobolevNorm (dyadicHeatDiff N f) s ^ 2 =
@@ -274,7 +284,7 @@ theorem eHomogeneousSobolevNorm_dyadicHeatDiff_sq (N : ℕ) (s : ℝ)
 
 end Fourier
 
-/-! ### Real fields with an `L²` gradient -/
+/-! ### Real fields with an $`L^2` gradient -/
 
 section Gradient
 
@@ -283,7 +293,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [CompleteSpace X]
 
 /-- The dyadic heat energies of the partial derivatives on the Fourier side:
-`∑ᵢ Q_N(∂ᵢ f) = ∫ w_N(‖ξ‖) (2π‖ξ‖)² ‖f̂(ξ)‖²`. -/
+$`\sum_i Q_N(\partial_i f) = \int w_N(\|\xi\|) (2\pi\|\xi\|)^2 \|\hat{f}(\xi)\|^2`. -/
 theorem ofReal_sum_dyadicHeatEnergy_apply {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (N : ℕ) {f : Lp X 2 (volume : Measure E)}
     {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)} (hD : HasWeakFDerivOn volume ⊤ f D) :
@@ -314,8 +324,8 @@ theorem ofReal_sum_dyadicHeatEnergy_apply {ι : Type*} [Fintype ι]
           hD.lineDerivOp_toTemperedDistribution_complexificationOfRealLpₗᵢ (b i)] with ξ hξ
         rw [hξ, ← mul_assoc, ← ENNReal.ofReal_mul (dyadicHeatWeight_nonneg _ _)]
 
-/-- **The `L²` norm of a dyadic heat difference is controlled by the gradient**:
-`‖A_N f‖² ≤ (4 / π²) ∑ᵢ ‖∂ᵢ f‖²`. -/
+/-- *The $`L^2` norm of a dyadic heat difference is controlled by the gradient*:
+$`\|A_N f\|^2 \le (4 / \pi^2) \sum_i \|\partial_i f\|^2`. -/
 theorem enorm_dyadicHeatDiff_sq_le {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (N : ℕ) {f : Lp X 2 (volume : Measure E)} {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)}
     (hD : HasWeakFDerivOn volume ⊤ f D) :
@@ -333,8 +343,8 @@ theorem enorm_dyadicHeatDiff_sq_le {ι : Type*} [Fintype ι] (b : OrthonormalBas
   calc dyadicHeatWeight N ‖ξ‖ ^ 2 ≤ (4 * ‖ξ‖) ^ 2 := pow_le_pow_left₀ h0 h 2
     _ = _ := by rw [div_mul_eq_mul_div, eq_div_iff (by positivity)]; ring
 
-/-- **The `\dot H^{1/2}` seminorm of a dyadic heat difference is controlled by the dyadic heat
-energies of the gradient**: `|A_N f|²_{\dot H^{1/2}} ≤ (2 / π) ∑ᵢ Q_N(∂ᵢ f)`. -/
+/-- *The $`\dot H^{1/2}` seminorm of a dyadic heat difference is controlled by the dyadic heat
+energies of the gradient*: $`|A_N f|^2_{\dot H^{1/2}} \le (2 / \pi) \sum_i Q_N(\partial_i f)`. -/
 theorem eHomogeneousSobolevNorm_dyadicHeatDiff_sq_le {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (N : ℕ) {f : Lp X 2 (volume : Measure E)}
     {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)} (hD : HasWeakFDerivOn volume ⊤ f D) :
@@ -357,8 +367,8 @@ theorem eHomogeneousSobolevNorm_dyadicHeatDiff_sq_le {ι : Type*} [Fintype ι]
         exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h h0) hξ
     _ = _ := by rw [div_mul_eq_mul_div, eq_div_iff pi_ne_zero]; ring
 
-/-- **The dyadic heat energies of the gradient control the `\dot H^{3/2}` seminorm**:
-`(1 - e⁻¹) / (4π) |f|²_{\dot H^{3/2}} ≤ sup_N ∑ᵢ Q_N(∂ᵢ f)`. -/
+/-- *The dyadic heat energies of the gradient control the $`\dot H^{3/2}` seminorm*:
+$`(1 - e^{-1}) / (4\pi) |f|^2_{\dot H^{3/2}} \le \sup_N \sum_i Q_N(\partial_i f)`. -/
 theorem le_iSup_ofReal_sum_dyadicHeatEnergy {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {f : Lp X 2 (volume : Measure E)}
     {D : Lp (E →L[ℝ] X) 2 (volume : Measure E)} (hD : HasWeakFDerivOn volume ⊤ f D) :

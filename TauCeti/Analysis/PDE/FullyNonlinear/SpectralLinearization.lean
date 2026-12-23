@@ -15,6 +15,9 @@ import TauCeti.Analysis.Convex.SpectralFunction
 import TauCeti.Analysis.Matrix.Eigenvalues.Continuous
 import TauCeti.Analysis.Matrix.Eigenvalues.SpectralGradient
 import Mathlib.Topology.Algebra.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearization of admissible spectral functions
@@ -22,19 +25,19 @@ import Mathlib.Topology.Algebra.Affine
 Along a segment of Hermitian matrices with admissible spectrum, the difference of an admissible
 spectral function is given by integrating its derivative along the segment. The resulting linear
 functional depends continuously on the endpoints. Its strict rank-one positivity uses
-`Matrix.fderiv_spectralFunction_selfAdjoint_apply_eq_re_trace`, Lewis's derivative formula.
+{name}`Matrix.fderiv_spectralFunction_selfAdjoint_apply_eq_re_trace`, Lewis's derivative formula.
 
-For eigenvalues relative to a positive definite metric `G`, the same linearization is taken
-between the matrices normalized by the inverse square root of `G`
-(`Matrix.relativeHermitianMatrix`) and precomposed with this normalization
-(`TauCeti.relativeSpectralLinearization`). It again evaluates on `B - A` as a difference of
-admissible values, is strictly positive on rank-one directions, and depends continuously on
-`(G, A, B)`. This is the coefficient of the linear equation satisfied by the difference of two
-solutions of a fully nonlinear equation in eigenvalues relative to a varying metric.
+For eigenvalues relative to a positive definite metric $`G`, the same linearization is taken between
+the matrices normalized by the inverse square root of $`G` ({name}`Matrix.relativeHermitianMatrix`)
+and precomposed with this normalization ({forward}`TauCeti.relativeSpectralLinearization`). It again
+evaluates on $`B - A` as a difference of admissible values, is strictly positive on rank-one
+directions, and depends continuously on $`(G, A, B)`. This is the coefficient of the linear equation
+satisfied by the difference of two solutions of a fully nonlinear equation in eigenvalues relative
+to a varying metric.
 
 ## References
 
-* A. S. Lewis, *Derivatives of spectral functions*, Math. Oper. Res. **21** (1996), 576–588,
+* A. S. Lewis, _Derivatives of spectral functions_, Math. Oper. Res. *21* (1996), 576–588,
   Theorem 1.1.
 -/
 
@@ -52,8 +55,8 @@ variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
 local notation "Hermitian" => selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)
 
-/-- The average derivative of an admissible spectral function along the segment from `A` to
-`B`, defined using the zero extension of the scalar function outside its admissible cone. -/
+/-- The average derivative of an admissible spectral function along the segment from {lean}`A` to
+{lean}`B`, defined using the zero extension of the scalar function outside its admissible cone. -/
 def admissibleSpectralLinearization
     (Γ : Set (Fin (Fintype.card ι) → ℝ)) (f : (Fin (Fintype.card ι) → ℝ) → ℝ)
     (A B : Hermitian) : Hermitian →L[ℝ] ℝ :=
@@ -181,10 +184,11 @@ theorem IsAdmissiblePair.admissibleSpectralLinearization_rankOne_pos
 
 /-! ### Linearization relative to a metric -/
 
-/-- The average derivative of an admissible function of the eigenvalues relative to the metric
-with Gram matrix `G`, along the segment from `A` to `B`: the linearization between the normalized
-matrices `Matrix.relativeHermitianMatrix G A` and `Matrix.relativeHermitianMatrix G B`, applied
-after normalizing the direction in the same way. -/
+/-- The average derivative of an admissible function of the eigenvalues relative to the metric with
+Gram matrix {lean}`G`, along the segment from {lean}`A` to {lean}`B`: the linearization between the
+normalized matrices {lean}`Matrix.relativeHermitianMatrix G A` and
+{lean}`Matrix.relativeHermitianMatrix G B`, applied after normalizing the direction in the same way.
+-/
 def relativeSpectralLinearization
     (Γ : Set (Fin (Fintype.card ι) → ℝ)) (f : (Fin (Fintype.card ι) → ℝ) → ℝ)
     (G : Matrix ι ι 𝕜) (A B : Hermitian) : Hermitian →L[ℝ] ℝ :=
@@ -203,8 +207,8 @@ theorem relativeSpectralLinearization_apply
   rw [relativeSpectralLinearization, ContinuousLinearMap.comp_apply,
     Matrix.toContinuousLinearMap_selfAdjointConjugate_apply]
 
-/-- The relative linearization evaluates on `B - A` as the difference of the admissible values of
-the relative spectra of `B` and `A`. -/
+/-- The relative linearization evaluates on $`B - A` as the difference of the admissible values of
+the relative spectra of {lean}`B` and {lean}`A`. -/
 theorem IsAdmissiblePair.relativeSpectralLinearization_sub
     (hf : IsAdmissiblePair Γ f) (hconv : Convex ℝ Γ) {G : Matrix ι ι 𝕜} {A B : Hermitian}
     (hA : (Matrix.relativeHermitianMatrix G A).property.isHermitian.eigenvalues₀ ∈ Γ)

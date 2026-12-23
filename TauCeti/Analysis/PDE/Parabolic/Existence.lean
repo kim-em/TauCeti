@@ -26,100 +26,114 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pettis
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence for linear parabolic equations
 
-Let `ι : V →L[ℝ] H` be a continuous linear map from a real Hilbert space `V` into a real inner
-product space `H`, inducing `H → V*` (`ContinuousLinearMap.gelfandDual`). No injectivity or dense
-range is assumed; with both, `V ↪ H ↪ V*` is a Gelfand triple. Consider on a time interval
-`(a, b)` the abstract linear parabolic problem
+Let $`\iota` be a continuous linear map from a real Hilbert space $`V` into a real inner
+product space $`H`, inducing $`H \to V^*` ({name}`ContinuousLinearMap.gelfandDual`). No injectivity
+or dense range is assumed; with both, $`V \hookrightarrow H \hookrightarrow V^*` is a Gelfand
+triple. Consider on a time interval $`(a, b)` the abstract linear parabolic problem
 
-`u' + A(t) u = f`, `u(a) = u₀`,
+$`u' + A(t) u = f`, $`u(a) = u_0`,
 
-with `A(t) : V →L[ℝ] V*` bounded and satisfying Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v`, `f ∈ L²(a, b; V*)` and `u₀ ∈ H`. Testing the equation against a
-`C¹` function `φ : ℝ → V` with `φ(b) = 0` and integrating the time derivative by parts turns it
-into the **variational formulation**
+with $`A(t)`, a continuous linear map from $`V` to $`V^*`, bounded and satisfying Gårding's
+inequality $`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t) v v`, $`f \in L^2(a, b; V^*)` and
+$`u_0 \in H`. Testing the equation against a $`C^1` function $`\varphi : \mathbb{R} \to V` with
+$`\varphi(b) = 0` and integrating the time derivative by parts turns it into the *variational
+formulation*
 
-`∫ₐᵇ (A(t) u(t) φ(t) - ⟪ι u(t), ι φ'(t)⟫) dt = ∫ₐᵇ f(t) φ(t) dt + ⟪u₀, ι φ(a)⟫`,
+$`\int_a^b (A(t) u(t) \varphi(t) - \langle \iota u(t), \iota \varphi'(t) \rangle)\, dt = \int_a^b f(t) \varphi(t)\, dt + \langle u_0, \iota \varphi(a) \rangle`,
 
-in which neither the time derivative of `u` nor its value at `t = a` appears: the initial
-condition is carried by the boundary term `⟪u₀, ι φ(a)⟫`. This term does not change when `u₀` is
-modified by an element of `(range ι)ᗮ`, so the formulation determines the initial value only
-modulo `(range ι)ᗮ`; it encodes `u(a) = u₀` itself only when `ι` has dense range, as it does for a
-genuine Gelfand triple. This file proves that the variational formulation has a
-solution `u ∈ L²(a, b; V)` (`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`).
+in which neither the time derivative of $`u` nor its value at $`t = a` appears: the initial
+condition is carried by the boundary term $`\langle u_0, \iota \varphi(a) \rangle`. This term does
+not change when $`u_0` is modified by an element of $`(\operatorname{range} \iota)^\perp`, so the
+formulation determines the initial value only modulo $`(\operatorname{range} \iota)^\perp`; it
+encodes $`u(a) = u_0` itself only when $`\iota` has dense range, as it does for a genuine Gelfand
+triple. This file proves that the variational formulation has a solution $`u \in L^2(a, b; V)`
+({forward}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`).
 
-When `V` is moreover separable, every solution `u` of the variational formulation is a weak
-solution in the sense of `TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`: its weak time
-derivative is `u' = f - A u ∈ L²(a, b; V*)`
-(`TauCeti.hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner`), and the value at
-`t = a` of a continuous representative of `ι ∘ u` agrees with `u₀` modulo `(range ι)ᗮ`
-(`TauCeti.gelfandDual_eq_of_forall_setIntegral_eq_add_inner`). For a Gelfand triple this gives
-existence of a weak solution of `u' + A(t) u = f`, `u(a) = u₀`
-(`TauCeti.exists_hasWeakLineDerivOn_gelfandDual`), which the energy estimate in
-`TauCeti.Analysis.PDE.Parabolic.EnergyEstimate.Basic` shows to be unique when `β ≥ 0`. This
-existence theorem holds for every separable Banach space `V`: Gårding's inequality at one time
-makes `V` isomorphic to a Hilbert space (`TauCeti.exists_isCoercive_of_ae_garding`,
-`IsCoercive.exists_hilbert_continuousLinearEquiv`), so the Hilbert space case applies. Separability
-makes `t ↦ A(t) u(t)` strongly measurable as a function into `V*`
-(`MeasureTheory.MemLp.clm_apply_of_forall_aestronglyMeasurable`, a consequence of Pettis'
-theorem), which a weak derivative in `L²(a, b; V*)` needs.
+When $`V` is moreover separable, every solution $`u` of the variational formulation is a weak
+solution in the sense of
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.EnergyEstimate.Basic")}`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`:
+its weak time derivative is $`u' = f - A u \in L^2(a, b; V^*)`
+({forward}`TauCeti.hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner`), and the
+value at $`t = a` of a continuous representative of $`\iota \circ u` agrees with $`u_0` modulo
+$`(\operatorname{range} \iota)^\perp`
+({forward}`TauCeti.gelfandDual_eq_of_forall_setIntegral_eq_add_inner`). For a Gelfand triple this
+gives existence of a weak solution of $`u' + A(t) u = f`, $`u(a) = u_0`
+({forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual`), which the energy estimate in
+{module -checked}`TauCeti.Analysis.PDE.Parabolic.EnergyEstimate.Basic` shows to be unique when
+$`\beta \ge 0`. This existence theorem holds for every separable Banach space $`V`: Gårding's
+inequality at one time makes $`V` isomorphic to a Hilbert space
+({forward}`TauCeti.exists_isCoercive_of_ae_garding`,
+{name}`IsCoercive.exists_hilbert_continuousLinearEquiv`), so the Hilbert space case applies.
+Separability makes $`t \mapsto A(t) u(t)` strongly measurable as a function into $`V^*`
+({name}`MeasureTheory.MemLp.clm_apply_of_forall_aestronglyMeasurable`, a consequence of Pettis'
+theorem), which a weak derivative in $`L^2(a, b; V^*)` needs.
 
 ## The proof
 
-For coercive `A(t)` (the case `β = 0`) this is an application of Lions' representation theorem
-(`LinearMap.exists_forall_apply_eq_and_norm_le_of_coercive`), with the Hilbert space
-`L²(a, b; V)` for the solution and the `C¹` functions `φ` with `φ(b) = 0` for the test
-functions. The left-hand side `E(φ, u)` is continuous in `u ∈ L²(a, b; V)`: its integrand is
-bounded by a multiple of `‖u(t)‖`, and `L²(a, b) ⊆ L¹(a, b)` continuously. On the diagonal,
-the fundamental theorem of calculus for `t ↦ ‖ι φ(t)‖²` and `φ(b) = 0` give
+For coercive $`A(t)` (the case $`\beta = 0`) this is an application of Lions' representation theorem
+({name}`LinearMap.exists_forall_apply_eq_and_norm_le_of_coercive`), with the Hilbert space
+$`L^2(a, b; V)` for the solution and the $`C^1` functions $`\varphi` with $`\varphi(b) = 0` for the
+test functions. The left-hand side $`E(\varphi, u)` is continuous in $`u \in L^2(a, b; V)`: its
+integrand is bounded by a multiple of $`\|u(t)\|`, and $`L^2(a, b) \subseteq L^1(a, b)`
+continuously. On the diagonal, the fundamental theorem of calculus for
+$`t \mapsto \|\iota \varphi(t)\|^2` and $`\varphi(b) = 0` give
 
-`E(φ, φ) = ∫ₐᵇ A(t) φ φ + ½ ‖ι φ(a)‖² ≥ α ‖φ‖²_{L²(V)} + ½ ‖ι φ(a)‖²`,
+$`E(\varphi, \varphi) = \int_a^b A(t) \varphi \varphi + \tfrac{1}{2} \|\iota \varphi(a)\|^2 \ge \alpha \|\varphi\|^2_{L^2(V)} + \tfrac{1}{2} \|\iota \varphi(a)\|^2`,
 
-so `c p(φ)² ≤ E(φ, φ)` for `p(φ) = (‖φ‖²_{L²(V)} + ‖ι φ(a)‖²)^{1/2}` and `c = min α ½`, and the
-right-hand side is bounded by `(‖f‖_{L²(V*)} + ‖u₀‖) p(φ)` by Cauchy–Schwarz.
+so $`c p(\varphi)^2 \le E(\varphi, \varphi)` for
+$`p(\varphi) = (\|\varphi\|^2_{L^2(V)} + \|\iota \varphi(a)\|^2)^{1/2}` and
+$`c = \min(\alpha, \tfrac{1}{2})`, and the right-hand side is bounded by
+$`(\|f\|_{L^2(V^*)} + \|u_0\|) p(\varphi)` by Cauchy–Schwarz.
 
-In general, `u = e^{β (t - a)} w` solves the problem exactly when `w` solves it for the coercive
-operator `A(t) + β ι* ι` and the right-hand side `e^{-β (t - a)} f`.
+In general, $`u = e^{\beta (t - a)} w` solves the problem exactly when $`w` solves it for the
+coercive operator $`A(t) + \beta \iota^* \iota` and the right-hand side $`e^{-\beta (t - a)} f`.
 
-The coefficient `A` is only assumed weakly measurable, `t ↦ A(t) u v` almost everywhere strongly
-measurable on `(a, b)` for all `u, v ∈ V` as in Lions and Showalter, and essentially bounded by
-`Λ`. This covers divergence-form operators with `L^∞` coefficients, which are in general not
-strongly measurable as maps into `V →L[ℝ] V*`. Measurability of `t ↦ A(t) u(t) φ(t)` for
-`u ∈ L²(a, b; V)` then follows from
-`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`, which approximates `(u, φ)`
-with simple functions, so the variational existence theorem needs no separability of `V`.
+The coefficient $`A` is only assumed weakly measurable, $`t \mapsto A(t) u v` almost everywhere
+strongly measurable on $`(a, b)` for all $`u, v \in V` as in Lions and Showalter, and essentially
+bounded by $`\Lambda`. This covers divergence-form operators with $`L^{\infty}` coefficients, which
+are in general not strongly measurable as maps into the space of continuous linear maps from $`V` to
+$`V^*`. Measurability of $`t \mapsto A(t) u(t) \varphi(t)` for $`u \in L^2(a, b; V)` then follows
+from {name}`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`, which approximates
+$`(u, \varphi)` with simple functions, so the variational existence theorem needs no separability of
+$`V`.
 
-For the weak derivative, test the variational formulation against `φ(t) = ψ(t) v` with `ψ`
-smooth and compactly supported in `(a, b)`. For the initial value, test it against
-`φ(t) = (b - t) / (b - a) v` and integrate by parts against the primitive of `u'`.
+For the weak derivative, test the variational formulation against $`\varphi(t) = \psi(t) v` with
+$`\psi` smooth and compactly supported in $`(a, b)`. For the initial value, test it against
+$`\varphi(t) = (b - t) / (b - a) v` and integrate by parts against the primitive of $`u'`.
 
 ## Main declarations
 
-* `TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`: the variational formulation of
-  `u' + A(t) u = f`, `u(a) = u₀`, has a solution in `L²(a, b; V)`.
-* `TauCeti.exists_memLp_forall_setIntegral_eq_add_inner_of_ae_eq`: the same, with the
-  hypotheses and the conclusion stated for bilinear functionals `B(t)` that agree with `A(t)` for
-  almost every `t`.
-* `TauCeti.hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner`: a solution of the
-  variational formulation has weak time derivative `f - A u`.
-* `TauCeti.gelfandDual_eq_of_forall_setIntegral_eq_add_inner`: its continuous representative
-  takes the initial value `u₀` modulo `(range ι)ᗮ`.
-* `TauCeti.exists_isCoercive_of_ae_garding`: Gårding's inequality gives a coercive form on `V`.
-* `TauCeti.exists_hasWeakLineDerivOn_gelfandDual`: existence of a weak solution of
-  `u' + A(t) u = f`, `u(a) = u₀`, in a Gelfand triple.
-* `TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_ae_eq`: the same, with the hypotheses and the
-  equation stated for bilinear functionals `B(t)` that agree with `A(t)` for almost every `t`.
+* {forward}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`: the variational formulation of
+  $`u' + A(t) u = f`, $`u(a) = u_0`, has a solution in $`L^2(a, b; V)`.
+* {forward}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner_of_ae_eq`: the same, with the
+  hypotheses and the conclusion stated for bilinear functionals $`B(t)` that agree with $`A(t)` for
+  almost every $`t`.
+* {forward}`TauCeti.hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner`: a solution
+  of the variational formulation has weak time derivative $`f - A u`.
+* {forward}`TauCeti.gelfandDual_eq_of_forall_setIntegral_eq_add_inner`: its continuous
+  representative takes the initial value $`u_0` modulo $`(\operatorname{range} \iota)^\perp`.
+* {forward}`TauCeti.exists_isCoercive_of_ae_garding`: Gårding's inequality gives a coercive form on
+  $`V`.
+* {forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual`: existence of a weak solution of
+  $`u' + A(t) u = f`, $`u(a) = u_0`, in a Gelfand triple.
+* {forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_ae_eq`: the same, with the hypotheses
+  and the equation stated for bilinear functionals $`B(t)` that agree with $`A(t)` for almost every
+  $`t`.
 
 ## References
 
-* J.-L. Lions, *Équations différentielles opérationnelles et problèmes aux limites*,
-  Grundlehren **111**, Springer, 1961.
+* J.-L. Lions, _Équations différentielles opérationnelles et problèmes aux limites_,
+  Grundlehren *111*, Springer, 1961.
 * R. E. Showalter, *Monotone Operators in Banach Space and Nonlinear Partial Differential
-  Equations*, Mathematical Surveys and Monographs **49**, AMS, 1997, Chapter III, Section 2.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2, which constructs weak solutions
+  Equations*, Mathematical Surveys and Monographs *49*, AMS, 1997, Chapter III, Section 2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2, which constructs weak solutions
   of second-order parabolic equations by the Galerkin method instead.
 -/
 
@@ -136,9 +150,10 @@ variable {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {A : ℝ → V →L[ℝ] StrongDual ℝ V}
   {f : ℝ → StrongDual ℝ V} {a b α β Λ : ℝ}
 
-/-- For a `C¹` test function `φ`, the integrand `A(t) u(t) φ(t) - ⟪ι u(t), ι φ'(t)⟫` of the
-variational formulation is integrable for every `u ∈ L²(a, b; V)`, and its integral is bounded by
-a multiple of `‖u‖_{L²}`. -/
+/-- For a $`C^1` test function {lean}`φ`, the integrand
+$`A(t) u(t) \varphi(t) - \langle \iota u(t), \iota \varphi'(t) \rangle` of the variational
+formulation is integrable for every $`u \in L^2(a, b; V)`, and its integral is bounded by a multiple
+of $`\|u\|_{L^2}`. -/
 private theorem exists_forall_integrable_and_abs_integral_le (ι : V →L[ℝ] H)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) {φ : ℝ → V}
@@ -178,10 +193,13 @@ private theorem exists_forall_integrable_and_abs_integral_le (ι : V →L[ℝ] H
         (ι.continuous.comp hφ').aestronglyMeasurable)
   · simpa only [Real.norm_eq_abs] using Lp.norm_integral_le_of_ae_norm_le_mul u (hdom u)
 
-/-- **The energy inequality behind coercivity.** For a `C¹` function `φ` with `φ(b) = 0`,
-integrating `d/dt ‖ι φ‖² = 2 ⟪ι φ, ι φ'⟫` by parts and using coercivity of `A` gives
+/-- *The energy inequality behind coercivity.* For a $`C^1` function {lean}`φ` with
+$`\varphi(b) = 0`, integrating
+$`\frac{d}{dt} \|\iota \varphi\|^2 = 2 \langle \iota \varphi, \iota \varphi' \rangle` by parts and
+using coercivity of {lean}`A` gives
 
-`α ∫ₐᵇ ‖φ‖² + ‖ι φ(a)‖² / 2 ≤ ∫ₐᵇ (A(t) φ φ - ⟪ι φ, ι φ'⟫)`. -/
+$`\alpha \int_a^b \|\varphi\|^2 + \|\iota \varphi(a)\|^2 / 2 \le \int_a^b (A(t) \varphi \varphi - \langle \iota \varphi, \iota \varphi' \rangle)`.
+-/
 private theorem mul_setIntegral_norm_sq_add_le (ι : V →L[ℝ] H) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ)
@@ -224,8 +242,8 @@ private theorem mul_setIntegral_norm_sq_add_le (ι : V →L[ℝ] H) (hab : a ≤
         linarith [ht (φ t)]
 
 variable (V b) in
-/-- The test functions of the variational formulation: the `C¹` functions `φ : ℝ → V` with
-`φ(b) = 0`. -/
+/-- The test functions of the variational formulation: the $`C^1` functions
+$`\varphi : \mathbb{R} \to V` with $`\varphi(b) = 0`. -/
 private def testFunctions : Submodule ℝ (ℝ → V) where
   carrier := {φ | ContDiff ℝ 1 φ ∧ φ b = 0}
   add_mem' hφ hψ := ⟨hφ.1.add hψ.1, by simp [hφ.2, hψ.2]⟩
@@ -242,7 +260,7 @@ private theorem memLp_testFunctions (φ : testFunctions V b) :
     measurableSet_Ioo Ioo_subset_Icc_self).mono_exponent le_top
 
 variable (a) in
-/-- The test functions as elements of `L²(a, b; V)`. -/
+/-- The test functions as elements of $`L^2(a, b; V)`. -/
 private noncomputable def testFunctionsToL2 :
     testFunctions V b →ₗ[ℝ] Lp V 2 (volume.restrict (Ioo a b)) where
   toFun φ := (memLp_testFunctions φ).toLp φ
@@ -253,9 +271,10 @@ private theorem coeFn_testFunctionsToL2 (φ : testFunctions V b) :
     (testFunctionsToL2 a φ : ℝ → V) =ᵐ[volume.restrict (Ioo a b)] φ :=
   (memLp_testFunctions φ).coeFn_toLp
 
-/-- The left-hand side `E(φ, u) = ∫ₐᵇ (A(t) u(t) φ(t) - ⟪ι u(t), ι φ'(t)⟫) dt` of the variational
-formulation, as a continuous linear functional of `u ∈ L²(a, b; V)` depending linearly on the
-test function `φ`. -/
+/-- The left-hand side
+$`E(\varphi, u) = \int_a^b (A(t) u(t) \varphi(t) - \langle \iota u(t), \iota \varphi'(t) \rangle)\, dt`
+of the variational formulation, as a continuous linear functional of $`u \in L^2(a, b; V)` depending
+linearly on the test function $`\varphi`. -/
 private noncomputable def variationalForm (ι : V →L[ℝ] H)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) :
@@ -311,7 +330,8 @@ private theorem variationalForm_apply (ι : V →L[ℝ] H)
       ∫ t in Ioo a b, (A t (u t) ((φ : ℝ → V) t) - ⟪ι (u t), ι (deriv (φ : ℝ → V) t)⟫_ℝ) :=
   rfl
 
-/-- **Coercivity of the variational form**: `α ‖φ‖²_{L²(V)} + ‖ι φ(a)‖² / 2 ≤ E(φ, φ)`. -/
+/-- *Coercivity of the variational form*:
+$`\alpha \|\varphi\|^2_{L^2(V)} + \|\iota \varphi(a)\|^2 / 2 \le E(\varphi, \varphi)`. -/
 private theorem mul_norm_sq_add_le_variationalForm (ι : V →L[ℝ] H) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ)
@@ -331,9 +351,10 @@ private theorem mul_norm_sq_add_le_variationalForm (ι : V →L[ℝ] H) (hab : a
   filter_upwards [coeFn_testFunctionsToL2 φ] with t ht
   rw [ht]
 
-/-- The variational formulation of `u' + A(t) u = f`, `u(a) = u₀`, has a solution when `A(t)` is
-coercive. This is the case `β = 0` of `TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`,
-to which the general case is reduced by an exponential change of the unknown. -/
+/-- The variational formulation of $`u' + A(t) u = f`, $`u(a) = u_0`, has a solution when $`A(t)` is
+coercive. This is the case $`\beta = 0` of
+{forward}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner`, to which the general case is
+reduced by an exponential change of the unknown. -/
 private theorem exists_memLp_forall_setIntegral_eq_add_inner_of_coercive [CompleteSpace V]
     (ι : V →L[ℝ] H) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
@@ -397,22 +418,23 @@ private theorem exists_memLp_forall_setIntegral_eq_add_inner_of_coercive [Comple
   have h := hu ⟨φ, mem_testFunctions.2 ⟨hφ, hφb⟩⟩
   rwa [variationalForm_apply, hℓ_apply] at h
 
-/-- **Existence for linear parabolic equations, in variational form.** Let `ι : V →L[ℝ] H`
-be any continuous linear map (neither injectivity nor dense range is assumed) with `V` a Hilbert
-space, and let `A(t) : V →L[ℝ] V*` be weakly
-measurable in `t` (`t ↦ A(t) u v` almost everywhere strongly measurable on `(a, b)` for all
-`u, v`), bounded by `Λ` and satisfy
-**Gårding's inequality** `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0`, for almost every
-`t ∈ (a, b)`. Then for every
-`f ∈ L²(a, b; V*)` and `u₀ ∈ H` there is `u ∈ L²(a, b; V)` with
+/-- *Existence for linear parabolic equations, in variational form.* Let {lean}`ι : V →L[ℝ] H` be
+any continuous linear map (neither injectivity nor dense range is assumed) with {lean}`V` a Hilbert
+space, and let $`A(t)`, a continuous linear map from $`V` to $`V^*`, be weakly measurable in $`t`
+($`t \mapsto A(t) u v` almost everywhere strongly measurable on $`(a, b)` for all $`u, v`), bounded
+by {lean}`Λ` and satisfy *Gårding's inequality* $`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t) v v`
+with $`\alpha > 0`, for almost every $`t \in (a, b)`. Then for every $`f \in L^2(a, b; V^*)` and
+$`u_0 \in H` there is $`u \in L^2(a, b; V)` with
 
-`∫ₐᵇ (A(t) u(t) φ(t) - ⟪ι u(t), ι φ'(t)⟫) dt = ∫ₐᵇ f(t) φ(t) dt + ⟪u₀, ι φ(a)⟫`
+$`\int_a^b (A(t) u(t) \varphi(t) - \langle \iota u(t), \iota \varphi'(t) \rangle)\, dt = \int_a^b f(t) \varphi(t)\, dt + \langle u_0, \iota \varphi(a) \rangle`
 
-for every `C¹` function `φ : ℝ → V` with `φ(b) = 0`. This is the weak formulation of
-`u' + A(t) u = f` with initial value `u₀`, obtained by integrating `⟪u', φ⟫` by parts. Since `u₀`
-enters only through `⟪u₀, ι φ(a)⟫`, it is seen only modulo `(range ι)ᗮ`; the condition is
-`u(a) = u₀` itself when `ι` has dense range. No sign is imposed on
-`β`. -/
+for every $`C^1` function $`\varphi : \mathbb{R} \to V` with $`\varphi(b) = 0`. This is the weak
+formulation of $`u' + A(t) u = f` with initial value {lean}`u₀`, obtained by integrating
+$`\langle u', \varphi \rangle` by parts. Since {lean}`u₀` enters only through
+$`\langle u_0, \iota \varphi(a) \rangle`, it is seen only modulo
+$`(\operatorname{range} \iota)^\perp`; the condition is $`u(a) = u_0` itself when {lean}`ι` has
+dense range. No sign is imposed on {lean}`β`.
+-/
 theorem exists_memLp_forall_setIntegral_eq_add_inner [CompleteSpace V] {ι : V →L[ℝ] H}
     (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
@@ -475,9 +497,9 @@ theorem exists_memLp_forall_setIntegral_eq_add_inner [CompleteSpace V] {ι : V �
   simp only [hlhs, hrhs]
   exact h
 
-/-- `TauCeti.exists_memLp_forall_setIntegral_eq_add_inner` with the operators `A(t)` known only
-through a family of bilinear functionals `B(t)` that they agree with for almost every `t`:
-measurability, boundedness and Gårding's inequality are then hypotheses on `B`, and so is the
+/-- {name}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner` with the operators $`A(t)` known
+only through a family of bilinear functionals $`B(t)` that they agree with for almost every $`t`:
+measurability, boundedness and Gårding's inequality are then hypotheses on {lean}`B`, and so is the
 conclusion. This is the form in which a concrete parabolic problem supplies its operators. -/
 theorem exists_memLp_forall_setIntegral_eq_add_inner_of_ae_eq [CompleteSpace V]
     (ι : V →L[ℝ] H) (hab : a ≤ b) {B : ℝ → V → V → ℝ}
@@ -514,14 +536,16 @@ section WeakSolution
 
 variable {ι : V →L[ℝ] H} {u : ℝ → V} {u₀ : H}
 
-/-- **The variational formulation gives the weak time derivative.** Let `V` be a separable Hilbert
-space, let `A(t) : V →L[ℝ] V*` be weakly measurable and essentially bounded on `(a, b)`, and let
-`f ∈ L²(a, b; V*)`. If `u ∈ L²(a, b; V)` satisfies the variational formulation
+/-- *The variational formulation gives the weak time derivative.* Let {lean}`V` be a separable
+Hilbert space, let $`A(t)`, a continuous linear map from $`V` to $`V^*`, be weakly measurable and
+essentially bounded on $`(a, b)`, and let $`f \in L^2(a, b; V^*)`. If $`u \in L^2(a, b; V)`
+satisfies the variational formulation
 
-`∫ₐᵇ (A(t) u(t) φ(t) - ⟪ι u(t), ι φ'(t)⟫) dt = ∫ₐᵇ f(t) φ(t) dt + ⟪u₀, ι φ(a)⟫`
+$`\int_a^b (A(t) u(t) \varphi(t) - \langle \iota u(t), \iota \varphi'(t) \rangle)\, dt = \int_a^b f(t) \varphi(t)\, dt + \langle u_0, \iota \varphi(a) \rangle`
 
-for every `C¹` function `φ : ℝ → V` with `φ(b) = 0`, then `u' = f - A u` is the weak time
-derivative of `ι.gelfandDual ∘ ι ∘ u` on `(a, b)`: `u` is a weak solution of `u' + A(t) u = f`. -/
+for every $`C^1` function $`\varphi : \mathbb{R} \to V` with $`\varphi(b) = 0`, then $`u' = f - A u`
+is the weak time derivative of {lean}`ι.gelfandDual ∘ ι ∘ u` on $`(a, b)`: {lean}`u` is a weak
+solution of $`u' + A(t) u = f`. -/
 theorem hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner [CompleteSpace V]
     [TopologicalSpace.SeparableSpace V]
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
@@ -574,10 +598,11 @@ theorem hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner [Compl
   rw [integral_sub (hI hf') (hI hAu)]
   linarith
 
-/-- **The variational formulation gives the initial value.** In the setting of
-`TauCeti.hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner`, let `a < b` and let
-`w` be a representative of `ι ∘ u` continuous on `[a, b]`. Then `w a` agrees with `u₀` modulo
-`(range ι)ᗮ`: `⟪w a, ι v⟫ = ⟪u₀, ι v⟫` for every `v ∈ V`. -/
+/-- *The variational formulation gives the initial value.* In the setting of
+{name}`TauCeti.hasWeakLineDerivOn_gelfandDual_of_forall_setIntegral_eq_add_inner`, let $`a < b` and
+let {lean}`w` be a representative of $`\iota \circ u` continuous on $`[a, b]`. Then {lean}`w a`
+agrees with {lean}`u₀` modulo $`(\operatorname{range} \iota)^\perp`:
+$`\langle w(a), \iota v \rangle = \langle u_0, \iota v \rangle` for every $`v \in V`. -/
 theorem gelfandDual_eq_of_forall_setIntegral_eq_add_inner [CompleteSpace V]
     [TopologicalSpace.SeparableSpace V] {w : ℝ → H} (hab : a < b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
@@ -643,8 +668,8 @@ theorem gelfandDual_eq_of_forall_setIntegral_eq_add_inner [CompleteSpace V]
   rw [integral_sub (hI hθ.continuous hAu) hIQ] at h
   linarith
 
-/-- The existence theorem `TauCeti.exists_hasWeakLineDerivOn_gelfandDual` below when `V` is a
-Hilbert space. -/
+/-- The existence theorem {forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual` below when
+{lean}`V` is a Hilbert space. -/
 private theorem exists_hasWeakLineDerivOn_gelfandDual_of_innerProductSpace [CompleteSpace V]
     [TopologicalSpace.SeparableSpace V] [CompleteSpace H] (hι : DenseRange ι) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
@@ -678,16 +703,16 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {A : ℝ → V →L[ℝ] StrongDual ℝ V}
   {f : ℝ → StrongDual ℝ V} {a b α β Λ : ℝ}
 
-/-- Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` remains true if `β` is replaced by a larger
-`β'`. -/
+/-- Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t) v v` remains true if
+{lean}`β` is replaced by a larger {lean}`β'`. -/
 theorem ae_garding_mono {μ : Measure ℝ} {β' : ℝ}
     (hA : ∀ᵐ t ∂μ, ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A t v v) (hβ : β ≤ β') :
     ∀ᵐ t ∂μ, ∀ v, α * ‖v‖ ^ 2 - β' * ‖ι v‖ ^ 2 ≤ A t v v := by
   filter_upwards [hA] with t ht v
   exact (sub_le_sub_left (mul_le_mul_of_nonneg_right hβ (sq_nonneg _)) _).trans (ht v)
 
-/-- If Gårding's inequality holds almost everywhere on a nonempty interval `(a, b)`, then it holds
-at some time, so its shift is a coercive form on `V`. -/
+/-- If Gårding's inequality holds almost everywhere on a nonempty interval $`(a, b)`, then it holds
+at some time, so its shift is a coercive form on {lean}`V`. -/
 theorem exists_isCoercive_of_ae_garding (hab : a < b) (hα : 0 < α)
     (hA : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A t v v) :
     ∃ B : V →L[ℝ] StrongDual ℝ V, IsCoercive B := by
@@ -695,9 +720,9 @@ theorem exists_isCoercive_of_ae_garding (hab : a < b) (hα : 0 < α)
   obtain ⟨t, ht⟩ := hA.exists
   exact ⟨_, ι.isCoercive_add_smul_gelfandDual_comp hα ht⟩
 
-/-- The existence theorem `TauCeti.exists_hasWeakLineDerivOn_gelfandDual` below when `V` is
-isomorphic to a Hilbert space `W`. The problem is solved in `W`, and the solution is carried back
-to `V`. -/
+/-- The existence theorem {forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual` below when
+{lean}`V` is isomorphic to a Hilbert space {lean}`W`. The problem is solved in {lean}`W`, and the
+solution is carried back to {lean}`V`. -/
 private theorem exists_hasWeakLineDerivOn_gelfandDual_of_continuousLinearEquiv [CompleteSpace H]
     {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
     [TopologicalSpace.SeparableSpace W] (e : W ≃L[ℝ] V) (hι : DenseRange ι) (hab : a ≤ b)
@@ -749,22 +774,28 @@ private theorem exists_hasWeakLineDerivOn_gelfandDual_of_continuousLinearEquiv [
     ext v
     simp [S', D, T]
 
-/-- **Existence of weak solutions for linear parabolic equations.** Let `V ↪ H ↪ V*` be a Gelfand
-triple: `V` a separable Banach space, `H` a Hilbert space and `ι : V →L[ℝ] H` with dense range.
-Let `A(t) : V →L[ℝ] V*` be weakly measurable (`t ↦ A(t) u v` almost everywhere strongly
-measurable on `(a, b)` for all `u, v`), bounded by `Λ` and satisfy **Gårding's inequality**
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0`, for almost every `t ∈ (a, b)`. Then for every
-`f ∈ L²(a, b; V*)` and `u₀ ∈ H` there is a weak solution of
+/-- *Existence of weak solutions for linear parabolic equations.* Let
+$`V \hookrightarrow H \hookrightarrow V^*` be a Gelfand triple: {lean}`V` a separable Banach space,
+{lean}`H` a Hilbert space and {lean}`ι : V →L[ℝ] H` with dense range. Let $`A(t)`, a continuous
+linear map from $`V` to $`V^*`, be weakly measurable ($`t \mapsto A(t) u v` almost everywhere
+strongly measurable on $`(a, b)` for all $`u, v`), bounded by {lean}`Λ` and satisfy *Gårding's
+inequality* $`\alpha \|v\|^2 - \beta \|\iota v\|^2 \le A(t) v v` with $`\alpha > 0`, for almost
+every $`t \in (a, b)`. Then for every $`f \in L^2(a, b; V^*)` and $`u_0 \in H` there is a weak
+solution of
 
-`u' + A(t) u = f`, `u(a) = u₀`:
+$`u' + A(t) u = f`, $`u(a) = u_0`:
 
-a `u ∈ L²(a, b; V)` such that `u' = f - A u ∈ L²(a, b; V*)` is the weak time derivative of
-`ι.gelfandDual ∘ ι ∘ u` on `(a, b)`, and a representative `w` of `ι ∘ u` continuous on `[a, b]`
-with `w a = u₀`. For `β ≥ 0` it is unique: see `TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual`
-and `TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`.
+a $`u \in L^2(a, b; V)` such that $`u' = f - A u \in L^2(a, b; V^*)` is the weak time derivative of
+$`\iota^* \circ \iota \circ u` on $`(a, b)`, where $`\iota^* : H \to V^*` is
+{name}`ContinuousLinearMap.gelfandDual`, and a representative $`w` of $`\iota \circ u` continuous
+on $`[a, b]` with $`w a = u_0`. For $`\beta \ge 0` it is unique: see
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.EnergyEstimate.Basic")}`TauCeti.HasWeakLineDerivOn.eqOn_of_gelfandDual`
+and
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.EnergyEstimate.Basic")}`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`.
 
-If `a < b`, boundedness and Gårding's inequality make `V` isomorphic to a Hilbert space, so `V` need
-not have an inner product. This covers Sobolev spaces whose norm does not come from one. -/
+If $`a < b`, boundedness and Gårding's inequality make {lean}`V` isomorphic to a Hilbert space, so
+{lean}`V` need not have an inner product. This covers Sobolev spaces whose norm does not come from
+one. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual [CompleteSpace V] [TopologicalSpace.SeparableSpace V]
     [CompleteSpace H] (hι : DenseRange ι) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t => A t u v) (volume.restrict (Ioo a b)))
@@ -791,11 +822,11 @@ theorem exists_hasWeakLineDerivOn_gelfandDual [CompleteSpace V] [TopologicalSpac
   exact exists_hasWeakLineDerivOn_gelfandDual_of_continuousLinearEquiv e hι hab hA hA_bound hα
     hA_garding hf u₀
 
-/-- `TauCeti.exists_hasWeakLineDerivOn_gelfandDual` with the operators `A(t)` known only through a
-family of bilinear functionals `B(t)` that they agree with for almost every `t`, as in
-`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner_of_ae_eq`: measurability, boundedness and
-Gårding's inequality are hypotheses on `B`, and the equation `u' + A(t) u = f` is stated tested
-against every `v ∈ V`, as `u'(t)(v) + B(t)(u(t), v) = f(t)(v)` for almost every `t`. -/
+/-- {name}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual` with the operators $`A(t)` known only
+through a family of bilinear functionals $`B(t)` that they agree with for almost every $`t`, as in
+{name}`TauCeti.exists_memLp_forall_setIntegral_eq_add_inner_of_ae_eq`: measurability, boundedness
+and Gårding's inequality are hypotheses on {lean}`B`, and the equation $`u' + A(t) u = f` is stated
+tested against every $`v \in V`, as $`u'(t)(v) + B(t)(u(t), v) = f(t)(v)` for almost every $`t`. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_of_ae_eq [CompleteSpace V]
     [TopologicalSpace.SeparableSpace V] [CompleteSpace H] (hι : DenseRange ι) (hab : a ≤ b)
     {B : ℝ → V → V → ℝ} (hAB : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ u v, A t u v = B t u v)

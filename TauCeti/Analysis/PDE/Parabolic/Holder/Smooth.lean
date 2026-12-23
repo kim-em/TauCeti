@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Smooth compactly supported maps in parabolic Hölder spaces
 
@@ -32,7 +34,7 @@ namespace TauCeti.ParabolicSpaceTime
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {α : ℝ≥0}
 
-/-- A compactly supported `C¹` map on ordinary space-time defines Hölder fields on
+/-- A compactly supported $`C^1` map on ordinary space-time defines Hölder fields on
 all translated slabs with one common norm bound. -/
 theorem exists_norm_le_holderSpace_comp_coords (hα : α ≤ 1) {f : E × ℝ → F}
     (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f) :
@@ -74,7 +76,7 @@ private local instance : NormedSpace ℝ (E →L[ℝ] F) := inferInstance
 private local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := inferInstance
 private local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) := inferInstance
 
-/-- Compactly supported `C³` functions on ordinary space-time have a common
+/-- Compactly supported $`C^3` functions on ordinary space-time have a common
 order-two parabolic Hölder norm bound on all translated closed slabs. -/
 theorem exists_norm_le_comp_coords (hα : α ≤ 1) {f : E × ℝ → F}
     (hf : ContDiff ℝ 3 f) (hs : HasCompactSupport f) :

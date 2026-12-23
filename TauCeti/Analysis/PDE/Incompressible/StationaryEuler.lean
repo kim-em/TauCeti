@@ -11,27 +11,32 @@ public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationary Euler flows: Bernoulli pressure and viscous decay
 
 This file gives two ways to produce pointwise solutions of the momentum equations of fluid
 dynamics. All results concern the momentum equations only: a solution of the incompressible Euler
-or Navier–Stokes equations must in addition satisfy `div u = 0`.
+or Navier–Stokes equations must in addition satisfy $`\operatorname{div}(u) = 0`.
 
-* If the antisymmetric part of `∇u` annihilates `u`, then `(u·∇)u = (∇u)† u = ∇(‖u‖² / 2)`, so `u`
-  with the pressure `p = −‖u‖² / 2` satisfies `(u·∇)u + ∇p = 0`
-  (`TauCeti.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`). In dimension three the
-  hypothesis says that the vorticity is parallel to `u`, as for irrotational flows and Beltrami
-  flows. Self-adjoint linear fields are a special case
-  (`ContinuousLinearMap.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`).
-* If `(u, p)` satisfies `(u·∇)u + ∇p = 0` and `Δu = −μ u`, then `(e^{−νμt} u, e^{−2νμt} p)`
-  satisfies the Navier–Stokes momentum equation with viscosity `ν`
-  (`TauCeti.deriv_add_fderiv_add_gradient_eq_smul_laplacian_of_laplacian_eq_neg_smul`).
+* If the antisymmetric part of $`\nabla u` annihilates $`u`, then
+  $`(u\cdot\nabla)u = (\nabla u)^\dagger u = \nabla(\|u\|^2 / 2)`, so $`u` with the pressure
+  $`p = -\|u\|^2 / 2` satisfies $`(u\cdot\nabla)u + \nabla p = 0`
+  ({forward}`TauCeti.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`). In dimension
+  three the hypothesis says that the vorticity is parallel to $`u`, as for irrotational flows and
+  Beltrami flows. Self-adjoint linear fields are a special case
+  ({forward}`ContinuousLinearMap.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`).
+* If $`(u, p)` satisfies $`(u\cdot\nabla)u + \nabla p = 0` and $`\Delta u = -\mu u`, then
+  $`(e^{-\nu\mu t} u, e^{-2\nu\mu t} p)` satisfies the Navier–Stokes momentum equation with
+  viscosity $`\nu`
+  ({forward}`TauCeti.deriv_add_fderiv_add_gradient_eq_smul_laplacian_of_laplacian_eq_neg_smul`).
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapters 1 and 2.
 -/
 
@@ -46,10 +51,11 @@ section Bernoulli
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- **Bernoulli pressure for a vanishing Lamb vector.** If the antisymmetric part of the
-derivative of `u` annihilates `u x`, that is `∇u (u x) = (∇u)† (u x)`, then the velocity `u`
-with the pressure `p y = −‖u y‖² / 2` satisfies the stationary Euler momentum equation
-`(u·∇)u + ∇p = 0` at `x`: in general `∇(‖u‖² / 2) = (∇u)† u`. Incompressibility `div u = 0` is
+/-- *Bernoulli pressure for a vanishing Lamb vector.* If the antisymmetric part of the derivative of
+{lean}`u` annihilates {lean}`u x`, that is $`\nabla u(u(x)) = (\nabla u)^\dagger(u(x))`, then the
+velocity {lean}`u` with the pressure $`p(y) = -\|u(y)\|^2 / 2` satisfies the stationary Euler
+momentum equation $`(u\cdot\nabla)u + \nabla p = 0` at {lean}`x`: in general
+$`\nabla(\|u\|^2 / 2) = (\nabla u)^\dagger u`. Incompressibility $`\operatorname{div}(u) = 0` is
 neither assumed nor concluded. -/
 theorem fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero {u : E → E} {x : E}
     (hu : DifferentiableAt ℝ u x)
@@ -64,10 +70,11 @@ theorem fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero {u : E → E}
     simp [ContinuousLinearMap.adjoint_inner_left]
   rw [hp.gradient, h, add_neg_cancel]
 
-/-- **Irrotational linear flows satisfy the Euler momentum equation.** A self-adjoint linear
-velocity field `u = L`, with pressure `p y = −‖L y‖² / 2`, satisfies the stationary Euler momentum
-equation `(u·∇)u + ∇p = 0` everywhere: `(u·∇)u = L (L x) = L† (L x) = −∇p`. In finite dimension
-the flow is moreover incompressible exactly when `L` has trace zero. -/
+/-- *Irrotational linear flows satisfy the Euler momentum equation.* A self-adjoint linear velocity
+field $`u = L`, with pressure $`p(y) = -\|L(y)\|^2 / 2`, satisfies the stationary Euler momentum
+equation $`(u\cdot\nabla)u + \nabla p = 0` everywhere:
+$`(u\cdot\nabla)u = L(L(x)) = L^\dagger(L(x)) = -\nabla p`. In finite dimension the flow is moreover
+incompressible exactly when {lean}`L` has trace zero. -/
 theorem _root_.ContinuousLinearMap.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero
     (L : E →L[ℝ] E) (hL : IsSelfAdjoint L) (x : E) :
     fderiv ℝ L x (L x) + ∇ (fun y ↦ -(‖L y‖ ^ 2 / 2)) x = 0 :=
@@ -80,10 +87,11 @@ section Decay
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Viscous decay of Laplacian eigenfields.** Suppose that `(u, p)` satisfies the stationary
-Euler momentum equation `(u·∇)u + ∇p = 0` at `x` and that `Δu = −μ u` at `x`.
-Then for every viscosity `ν` the velocity `U t = e^{−νμt} u` with pressure `P t = e^{−2νμt} p`
-satisfies the Navier–Stokes momentum equation `∂ₜU + (U·∇)U + ∇P = νΔU` at `(t, x)`. -/
+/-- *Viscous decay of Laplacian eigenfields.* Suppose that $`(u, p)` satisfies the stationary Euler
+momentum equation $`(u\cdot\nabla)u + \nabla p = 0` at {lean}`x` and that $`\Delta u = -\mu u` at
+{lean}`x`. Then for every viscosity {lean}`ν` the velocity $`U(t) = e^{-\nu\mu t} u` with pressure
+$`P(t) = e^{-2\nu\mu t} p` satisfies the Navier–Stokes momentum equation
+$`\partial_t U + (U\cdot\nabla)U + \nabla P = \nu\Delta U` at $`(t, x)`. -/
 theorem deriv_add_fderiv_add_gradient_eq_smul_laplacian_of_laplacian_eq_neg_smul
     {u : E → E} {p : E → ℝ} {x : E} {μ : ℝ} (hu : ContDiffAt ℝ 2 u x)
     (hE : fderiv ℝ u x (u x) + ∇ p x = 0) (hΔ : Δ u x = -μ • u x) (ν t : ℝ) :

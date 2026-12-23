@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green kernel of a Euclidean half-space
 
-The method of images gives a Dirichlet Green kernel for the half-space on the positive side
-of a hyperplane. Reflect the pole through the hyperplane and subtract its Newtonian kernel.
-The reflected pole lies outside the half-space, so the correction is harmonic inside
-(`TauCeti.harmonicOnNhd_newtonianKernel_sub_reflection`), while the two kernels agree on the
-boundary. The construction works for any unit normal vector.
-In dimension `n = 2`, the underlying `newtonianKernel` is degenerate; the Green-kernel
-interpretation here is for `n = 1` or `n ≥ 3`.
+The method of images gives a Dirichlet Green kernel for the half-space on the positive side of a
+hyperplane. Reflect the pole through the hyperplane and subtract its Newtonian kernel. The reflected
+pole lies outside the half-space, so the correction is harmonic inside
+({forward}`TauCeti.harmonicOnNhd_newtonianKernel_sub_reflection`), while the two kernels agree on
+the boundary. The construction works for any unit normal vector. In dimension $`n = 2`, the
+underlying {forward_lean (ns := TauCeti)}`newtonianKernel` is degenerate; the Green-kernel
+interpretation here is for $`n = 1` or $`n \ge 3`.
 
 The Poisson kernel, the negative normal derivative of the Green kernel on the hyperplane, is
 harmonic in its pole away from the hyperplane. On the hyperplane, a lower bound
-`‖y - x₁‖ ≤ A ‖y - x‖` on distances compares the Poisson kernels with poles `x` and `x₁`
-(`TauCeti.halfSpacePoissonKernel_le_mul`); in particular, near a pole `x₀` in the open half-space
-the kernel is dominated by a fixed multiple of the kernel with pole `x₀`
-(`TauCeti.halfSpacePoissonKernel_le_of_norm_sub_le`).
+$`\|y - x_1\| \le A \|y - x\|` on distances compares the Poisson kernels with poles $`x` and $`x_1`
+({forward}`TauCeti.halfSpacePoissonKernel_le_mul`); in particular, near a pole $`x_0` in the open
+half-space the kernel is dominated by a fixed multiple of the kernel with pole $`x_0`
+({forward}`TauCeti.halfSpacePoissonKernel_le_of_norm_sub_le`).
 
-The normalization follows Evans, *Partial Differential Equations*, Section 2.2.4.
+The normalization follows Evans, _Partial Differential Equations_, Section 2.2.4.
 -/
 
 public section
@@ -42,8 +45,9 @@ local notation "E" => EuclideanSpace ℝ (Fin n)
 local notation "U" => {w : EuclideanSpace ℝ (Fin n) // ‖w‖ = 1}
 
 /-- The method-of-images Dirichlet Green kernel for the half-space with unit inward normal
-`v`, evaluated at the pole `x` and variable `y`. The Newtonian normalization gives a genuine
-Green kernel for `n = 1` or `n ≥ 3`; at `n = 2` the Newtonian kernel is degenerate. -/
+{lean}`v`, evaluated at the pole {lean}`x` and variable {lean}`y`. The Newtonian normalization gives
+a genuine Green kernel for $`n = 1` or $`n \ge 3`; at $`n = 2` the Newtonian kernel is degenerate.
+-/
 def halfSpaceGreenKernel (n : ℕ) (v : {w : EuclideanSpace ℝ (Fin n) // ‖w‖ = 1})
     (x y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   newtonianKernel n (y - x) -
@@ -108,8 +112,9 @@ theorem harmonicOnNhd_halfSpaceGreenKernel {v : U} {x : E}
       have hypos : 0 < ⟪(v : E), y⟫_ℝ := hy.1
       linarith))
 
-/-- The image corrector `Φ(· - x*)` of a pole `x` in the closed half-space, with `x*` the
-reflection of `x` in the bounding hyperplane, is harmonic on the open half-space. -/
+/-- The image corrector $`\Phi(\cdot - x^*)` of a pole {lean}`x` in the closed half-space, with
+$`x^*` the reflection of {lean}`x` in the bounding hyperplane, is harmonic on the open half-space.
+-/
 theorem harmonicOnNhd_newtonianKernel_sub_reflection {v : U} {x : E}
     (hx : 0 ≤ ⟪(v : E), x⟫_ℝ) :
     HarmonicOnNhd (fun z ↦ newtonianKernel n (z - (ℝ ∙ (v : E))ᗮ.reflection x))
@@ -127,8 +132,9 @@ theorem harmonicAt_halfSpaceGreenKernel_left {v : U} {x y : E}
   rw [hfun]
   exact harmonicAt_halfSpaceGreenKernel hxy hxy'
 
-/-- The Poisson kernel for the half-space with unit inward normal `v`. Its boundary
-normalization is `2 ⟪v,x⟫ / (n ωₙ ‖y-x‖ⁿ)`, where `ωₙ` is the volume of the unit ball. -/
+/-- The Poisson kernel for the half-space with unit inward normal {lean}`v`. Its boundary
+normalization is $`2 \langle v, x \rangle / (n \omega_n \|y - x\|^n)`, where $`\omega_n` is the
+volume of the unit ball. -/
 def halfSpacePoissonKernel (n : ℕ)
     (v : {w : EuclideanSpace ℝ (Fin n) // ‖w‖ = 1})
     (x y : EuclideanSpace ℝ (Fin n)) : ℝ :=
@@ -153,9 +159,10 @@ theorem halfSpacePoissonKernel_eq_div (v : {w : E // ‖w‖ = 1}) (x y : E) :
   simp only [div_eq_mul_inv, mul_inv_rev]
   ring
 
-/-- **The half-space Poisson kernel through the Gamma function.** The normalizing factor
-`2 / (n ωₙ)` is `Γ(n / 2) / π ^ (n / 2)`, since `n ωₙ = 2 π ^ (n / 2) / Γ(n / 2)` is the area of
-the unit sphere, so `K(x, y) = Γ(n / 2) / π ^ (n / 2) · ⟪v, x⟫ ‖y - x‖ ^ (-n)`. -/
+/-- *The half-space Poisson kernel through the Gamma function.* The normalizing factor
+$`2 / (n \omega_n)` is $`\Gamma(n / 2) / \pi^{n / 2}`, since
+$`n \omega_n = 2 \pi^{n / 2} / \Gamma(n / 2)` is the area of the unit sphere, so
+$`K(x, y) = \Gamma(n / 2) / \pi^{n / 2} \cdot \langle v, x \rangle \|y - x\|^{-n}`. -/
 theorem halfSpacePoissonKernel_eq_Gamma (v : U) (x y : E) :
     halfSpacePoissonKernel n v x y =
       Real.Gamma (n / 2) / Real.pi ^ ((n : ℝ) / 2) * ⟪(v : E), x⟫_ℝ * ‖y - x‖ ^ (-(n : ℝ)) := by
@@ -179,8 +186,8 @@ theorem halfSpacePoissonKernel_pos {v : {w : E // ‖w‖ = 1}} {x y : E}
     (mul_pos (inv_pos.mpr (mul_pos hnreal (volume_real_unitBall_pos n)))
       (Real.rpow_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hxy)) _))
 
-/-- For a point `y` of the hyperplane, the Poisson kernel `x ↦ K(x, y)` is harmonic in its pole
-away from `y`. -/
+/-- For a point {lean}`y` of the hyperplane, the Poisson kernel $`x \mapsto K(x, y)` is harmonic in
+its pole away from {lean}`y`. -/
 theorem harmonicAt_halfSpacePoissonKernel_left (v : U) {x y : E} (hy : ⟪(v : E), y⟫_ℝ = 0)
     (hxy : x ≠ y) : HarmonicAt (fun z ↦ halfSpacePoissonKernel n v z y) x := by
   set c := 2 * ((n : ℝ) * volume.real (ball (0 : E) 1))⁻¹
@@ -197,8 +204,8 @@ theorem harmonicAt_halfSpacePoissonKernel_left (v : U) {x y : E} (hy : ⟪(v : E
   rw [heq]
   exact harmonicAt_comp_add_right_iff.2 hG
 
-/-- For a point `y` of the hyperplane, the Poisson kernel `x ↦ K(x, y)` is harmonic on the open
-half-space `0 < ⟪v, x⟫`. -/
+/-- For a point {lean}`y` of the hyperplane, the Poisson kernel $`x \mapsto K(x, y)` is harmonic on
+the open half-space $`0 < \langle v, x \rangle`. -/
 theorem harmonicOnNhd_halfSpacePoissonKernel_left (v : U) {y : E} (hy : ⟪(v : E), y⟫_ℝ = 0) :
     HarmonicOnNhd (fun z ↦ halfSpacePoissonKernel n v z y) {x | 0 < ⟪(v : E), x⟫_ℝ} :=
   fun _ hx ↦ harmonicAt_halfSpacePoissonKernel_left v hy fun h ↦ by
@@ -217,9 +224,10 @@ theorem halfSpacePoissonKernel_pos_on_hyperplane (v : U) {x : E} (hx : 0 < ⟪(v
   halfSpacePoissonKernel_pos hx
     (ne_of_inner_eq_zero v hx (Submodule.mem_orthogonal_singleton_iff_inner_right.1 y.property))
 
-/-- **Comparison of Poisson kernels.** If `y` lies on the hyperplane and
-`‖y - x₁‖ ≤ A ‖y - x‖`, then `K(x, y) ≤ (⟪v, x⟫ / ⟪v, x₁⟫) Aⁿ K(x₁, y)` for poles `x` in the
-closed and `x₁` in the open half-space. -/
+/-- *Comparison of Poisson kernels.* If {lean}`y` lies on the hyperplane and
+$`\|y - x_1\| \le A \|y - x\|`, then
+$`K(x, y) \le (\langle v, x \rangle / \langle v, x_1 \rangle) A^n K(x_1, y)` for poles {lean}`x` in
+the closed and {lean}`x₁` in the open half-space. -/
 theorem halfSpacePoissonKernel_le_mul (v : U) {x x₁ y : E} {A : ℝ} (hy : ⟪(v : E), y⟫_ℝ = 0)
     (hx : 0 ≤ ⟪(v : E), x⟫_ℝ) (hx₁ : 0 < ⟪(v : E), x₁⟫_ℝ) (h : ‖y - x₁‖ ≤ A * ‖y - x‖) :
     halfSpacePoissonKernel n v x y ≤
@@ -241,9 +249,9 @@ theorem halfSpacePoissonKernel_le_mul (v : U) {x x₁ y : E} {A : ℝ} (hy : ⟪
           (A ^ n * ‖y - x₁‖ ^ (-(n : ℝ)))) := by gcongr
     _ = _ := by field_simp
 
-/-- Near a pole `x₀` of height `t₀ > 0`, every pole `x` at distance at most `t₀ / 2` from it lies
-in the open half-space, and on the hyperplane the Poisson kernel with pole `x` is dominated by
-`3 / 2 * 2 ^ n` times the kernel with pole `x₀`. -/
+/-- Near a pole {lean}`x₀` of height $`t_0 > 0`, every pole {lean}`x` at distance at most $`t_0 / 2`
+from it lies in the open half-space, and on the hyperplane the Poisson kernel with pole {lean}`x` is
+dominated by $`3 / 2 \cdot 2^n` times the kernel with pole {lean}`x₀`. -/
 theorem halfSpacePoissonKernel_le_of_norm_sub_le (v : U) {x x₀ y : E}
     (hx₀ : 0 < ⟪(v : E), x₀⟫_ℝ) (hx : ‖x - x₀‖ ≤ ⟪(v : E), x₀⟫_ℝ / 2) (hy : ⟪(v : E), y⟫_ℝ = 0) :
     0 < ⟪(v : E), x⟫_ℝ ∧

@@ -21,45 +21,52 @@ import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
 import TauCeti.MeasureTheory.Measure.Haar.Unimodular
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation, convolution and mollification of solenoidal fields
 
-The closed solenoidal subspace `Lᵖ_σ(E)` of `Lᵖ(E; E)` is invariant under translations, and
-hence under convolution with an integrable scalar kernel: for `p < ∞` the convolution
-`TauCeti.convolutionLp` is the `Lᵖ`-valued Bochner integral `∫ k(y) • u(· - y) dy` of
-translates, and each pairing with a test gradient is a continuous linear functional, which
-commutes with the Bochner integral and vanishes on every translate.
+The closed solenoidal subspace $`L^p_{\sigma}(E)` of $`L^p(E; E)` is invariant under translations,
+and hence under convolution with an integrable scalar kernel: for $`p < \infty` the convolution
+{name}`TauCeti.convolutionLp` is the $`L^p`-valued Bochner integral
+$`\int k(y) \cdot u(\cdot - y) \, dy` of translates, and each pairing with a test gradient is a
+continuous linear functional, which commutes with the Bochner integral and vanishes on every
+translate.
 
 Mollification maps solenoidal fields to smooth ones: convolving a locally integrable solenoidal
-field with a compactly supported `C¹` kernel produces a `C¹` field whose classical divergence
+field with a compactly supported $`C^1` kernel produces a $`C^1` field whose classical divergence
 vanishes everywhere.
-Combined with the approximate identity `TauCeti.tendsto_normedBumpLp`, every
-field of `Lᵖ_σ`, `1 ≤ p < ∞`, is an `Lᵖ` limit of solenoidal fields with smooth
+Combined with the approximate identity {name}`TauCeti.tendsto_normedBumpLp`, every
+field of $`L^p_{\sigma}`, $`1 \le p < \infty`, is an $`L^p` limit of solenoidal fields with smooth
 representatives.
 
 ## Main declarations
 
-* `TauCeti.translateLp_mem_solenoidalLp_iff`: translation preserves and reflects `Lᵖ_σ`.
-* `TauCeti.convolutionLp_mem_solenoidalLp`: convolution with a scalar kernel preserves `Lᵖ_σ`.
-* `TauCeti.isSolenoidalOn_convolution`: the pointwise convolution of a field in `Lᵖ_σ` with an
-  integrable scalar kernel is weakly solenoidal.
-* `TauCeti.isSolenoidalOn_convolution_of_memLp`: so is the convolution of a field in `Lᵖ_σ`,
-  `1 < p < ∞`, with a scalar kernel in the conjugate `L^q`, which is bounded but need not lie in
-  any `Lʳ`, `r < ∞`.
-* `TestFunction.mollifyCLM_mem_solenoidalSubmodule`: mollification preserves the smooth compactly
-  supported solenoidal fields.
-* `TauCeti.IsSolenoidalOn.trace_fderiv_convolution_eq_zero`: the mollification of a solenoidal
-  field by a compactly supported `C¹` kernel has vanishing classical divergence at every point.
-* `TauCeti.isSolenoidalOn_convolution_of_forall_isSolenoidalOn`: convolution with an integrable
-  kernel that is itself solenoidal maps every `Lʳ` into the solenoidal fields.
-* `TauCeti.mem_closure_contDiff_of_mem_solenoidalLp`: fields of `Lᵖ_σ` are `Lᵖ` limits of fields
-  of `Lᵖ_σ` with smooth representatives.
+* {forward}`TauCeti.translateLp_mem_solenoidalLp_iff`: translation preserves and reflects
+  $`L^p_{\sigma}`.
+* {forward}`TauCeti.convolutionLp_mem_solenoidalLp`: convolution with a scalar kernel preserves
+  $`L^p_{\sigma}`.
+* {forward}`TauCeti.isSolenoidalOn_convolution`: the pointwise convolution of a field in
+  $`L^p_{\sigma}` with an integrable scalar kernel is weakly solenoidal.
+* {forward}`TauCeti.isSolenoidalOn_convolution_of_memLp`: so is the convolution of a field in
+  $`L^p_{\sigma}`, $`1 < p < \infty`, with a scalar kernel in the conjugate $`L^q`, which is bounded
+  but need not lie in any $`L^r`, $`r < \infty`.
+* {forward}`TestFunction.mollifyCLM_mem_solenoidalSubmodule`: mollification preserves the smooth
+  compactly supported solenoidal fields.
+* {forward}`TauCeti.IsSolenoidalOn.trace_fderiv_convolution_eq_zero`: the mollification of a
+  solenoidal field by a compactly supported $`C^1` kernel has vanishing classical divergence at
+  every point.
+* {forward}`TauCeti.isSolenoidalOn_convolution_of_forall_isSolenoidalOn`: convolution with an
+  integrable kernel that is itself solenoidal maps every $`L^r` into the solenoidal fields.
+* {forward}`TauCeti.mem_closure_contDiff_of_mem_solenoidalLp`: fields of $`L^p_{\sigma}` are $`L^p`
+  limits of fields of $`L^p_{\sigma}` with smooth representatives.
 
 ## References
 
-* T. Tao, *254A: Incompressible fluid equations*, Notes 1 (2018).
-* G. P. Galdi, *An Introduction to the Mathematical Theory of the Navier–Stokes Equations*,
+* T. Tao, _254A: Incompressible fluid equations_, Notes 1 (2018).
+* G. P. Galdi, _An Introduction to the Mathematical Theory of the Navier–Stokes Equations_,
   2nd ed., Springer, 2011, Section III.2.
 -/
 
@@ -78,7 +85,7 @@ section Translation
 variable [CompleteSpace E] [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
   [IsLocallyFiniteMeasure μ]
 
-/-- Translating an `Lᵖ` field preserves and reflects membership in the solenoidal subspace. -/
+/-- Translating an $`L^p` field preserves and reflects membership in the solenoidal subspace. -/
 theorem translateLp_mem_solenoidalLp_iff {u : Lp E p μ} {a : E} :
     μ.translateLp p a u ∈ solenoidalLp E p μ ↔ u ∈ solenoidalLp E p μ := by
   suffices h : ∀ (v : Lp E p μ) (b : E), v ∈ solenoidalLp E p μ →
@@ -97,9 +104,9 @@ section Convolution
 
 variable [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure]
 
-/-- **Convolution preserves solenoidality.** For `p < ∞`, convolution with a scalar kernel maps
-`Lᵖ_σ(E)` into itself. The kernel is unrestricted because `TauCeti.convolutionLp` is zero for a
-non-integrable kernel. -/
+/-- *Convolution preserves solenoidality.* For $`p < \infty`, convolution with a scalar kernel maps
+$`L^p_{\sigma}(E)` into itself. The kernel is unrestricted because {name}`TauCeti.convolutionLp` is
+zero for a non-integrable kernel. -/
 theorem convolutionLp_mem_solenoidalLp (hp : p ≠ ∞) (k : E → ℝ) {u : Lp E p μ}
     (hu : u ∈ solenoidalLp E p μ) : convolutionLp hp k μ u ∈ solenoidalLp E p μ := by
   by_cases hk : Integrable k μ
@@ -115,18 +122,19 @@ theorem convolutionLp_mem_solenoidalLp (hp : p ≠ ∞) (k : E → ℝ) {u : Lp 
   simp [fun y : E ↦ mem_solenoidalLp_iff_testGradientPairingCLM_eq_zero.mp
     (translateLp_mem_solenoidalLp_iff (a := -y) |>.mpr hu) φ]
 
-/-- The pointwise convolution `k ⋆ u` of a field `u ∈ Lᵖ_σ(E)`, `p < ∞`, with an integrable
-scalar kernel is weakly solenoidal on the whole space. -/
+/-- The pointwise convolution {lean}`k ⋆ u` of a field $`u \in L^p_{\sigma}(E)`, $`p < \infty`, with
+an integrable scalar kernel is weakly solenoidal on the whole space. -/
 theorem isSolenoidalOn_convolution (hp : p ≠ ∞) {k : E → ℝ} (hk : Integrable k μ)
     {u : Lp E p μ} (hu : u ∈ solenoidalLp E p μ) :
     IsSolenoidalOn μ ⊤ (k ⋆[lsmul ℝ ℝ, μ] (u : E → E)) :=
   (mem_solenoidalLp_iff.mp (convolutionLp_mem_solenoidalLp hp k hu)).congr_ae
     (ae_restrict_of_ae (convolutionLp_ae_eq_convolution_coeFn hp hk u))
 
-/-- **Convolution with a kernel of the conjugate exponent.** Let `1 < p < ∞` and let `q` be the
-conjugate exponent. The pointwise convolution `k ⋆ u` of a field `u ∈ Lᵖ_σ(E)` with a scalar
-kernel `k ∈ L^q` is weakly solenoidal on the whole space. By Young's inequality, `k ⋆ u` is
-bounded, but it need not lie in any `Lʳ` with `r < ∞`. -/
+/-- *Convolution with a kernel of the conjugate exponent.* Let $`1 < p < \infty` and let {lean}`q`
+be the conjugate exponent. The pointwise convolution {lean}`k ⋆ u` of a field
+$`u \in L^p_{\sigma}(E)` with a scalar kernel $`k \in L^q` is weakly solenoidal on the whole space.
+By Young's inequality, {lean}`k ⋆ u` is bounded, but it need not lie in any $`L^r` with
+$`r < \infty`. -/
 theorem isSolenoidalOn_convolution_of_memLp {q : ℝ≥0∞} [Fact (1 ≤ q)] [q.HolderConjugate p]
     (hp : p ≠ ∞) (hq : q ≠ ∞) {k : E → ℝ} (hk : MemLp k q μ) {u : Lp E p μ}
     (hu : u ∈ solenoidalLp E p μ) : IsSolenoidalOn μ ⊤ (k ⋆[lsmul ℝ ℝ, μ] (u : E → E)) := by
@@ -148,7 +156,7 @@ theorem isSolenoidalOn_convolution_of_memLp {q : ℝ≥0∞} [Fact (1 ≤ q)] [q
   exact (mem_solenoidalLp_iff.1 hK).congr_ae
     (ae_restrict_of_ae ((lsmul ℝ ℝ).coeFn_convolutionLpL hpq _ u))
 
-/-- **Mollification preserves solenoidal test fields.** -/
+/-- *Mollification preserves solenoidal test fields.* -/
 theorem _root_.TestFunction.mollifyCLM_mem_solenoidalSubmodule (ρ : ContDiffBump (0 : E))
     {φ : 𝓓((⊤ : Opens E), E)} (hφ : φ ∈ TestFunction.solenoidalSubmodule ⊤) :
     TestFunction.mollifyCLM μ ρ φ ∈ TestFunction.solenoidalSubmodule ⊤ := by
@@ -159,11 +167,11 @@ theorem _root_.TestFunction.mollifyCLM_mem_solenoidalSubmodule (ρ : ContDiffBum
   exact (funext (TestFunction.mollifyCLM_apply (μ := μ) (ρ := ρ) φ)) ▸ h
 
 omit [Fact (1 ≤ p)] in
-/-- **Mollification of solenoidal fields.** If `ρ` is a compactly supported `C¹` scalar kernel
-and `u` is a solenoidal field on the whole space, then the `C¹` field `ρ ⋆ u` has vanishing
-classical divergence at every point. Its smoothness is
-`HasCompactSupport.contDiff_convolution_left`. Only local integrability of `u` is needed. For a
-field of `Lᵖ_σ(E)`, the hypothesis is `mem_solenoidalLp_iff`. -/
+/-- *Mollification of solenoidal fields.* If {lean}`ρ` is a compactly supported $`C^1` scalar kernel
+and {lean}`u` is a solenoidal field on the whole space, then the $`C^1` field {lean}`ρ ⋆ u` has
+vanishing classical divergence at every point. Its smoothness is
+{name}`HasCompactSupport.contDiff_convolution_left`. Only local integrability of {lean}`u` is
+needed. For a field of $`L^p_{\sigma}(E)`, the hypothesis is {name}`mem_solenoidalLp_iff`. -/
 theorem IsSolenoidalOn.trace_fderiv_convolution_eq_zero {u : E → E} (hu : IsSolenoidalOn μ ⊤ u)
     {ρ : E → ℝ} (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ 1 ρ) (x : E) :
     LinearMap.trace ℝ E (fderiv ℝ (ρ ⋆[lsmul ℝ ℝ, μ] u) x) = 0 := by
@@ -197,9 +205,9 @@ theorem IsSolenoidalOn.trace_fderiv_convolution_eq_zero {u : E → E} (hu : IsSo
         simp
     _ = 0 := htest
 
-/-- For `p < ∞`, every field of `Lᵖ_σ(E)` is an `Lᵖ` limit of fields of `Lᵖ_σ(E)` with smooth
-representatives: the mollifications `ρₙ ⋆ u` of `u` by the shrinking normalized smooth bumps
-`ContDiffBump.shrinking`. -/
+/-- For $`p < \infty`, every field of $`L^p_{\sigma}(E)` is an $`L^p` limit of fields of
+$`L^p_{\sigma}(E)` with smooth representatives: the mollifications $`\rho_n \star u` of {lean}`u` by
+the shrinking normalized smooth bumps {name}`ContDiffBump.shrinking`. -/
 theorem mem_closure_contDiff_of_mem_solenoidalLp (hp : p ≠ ∞) {u : Lp E p μ}
     (hu : u ∈ solenoidalLp E p μ) :
     u ∈ closure {v : Lp E p μ | v ∈ solenoidalLp E p μ ∧
@@ -221,9 +229,9 @@ section SolenoidalKernel
 variable [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] {V W : Type*} [NormedAddCommGroup V]
   [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- **Convolution with a solenoidal kernel.** Let `k` be an integrable kernel for which every
-field `x ↦ L (k x) w` is solenoidal. Then the convolution of `k` with any `f ∈ Lʳ`, `1 ≤ r ≤ ∞`,
-is solenoidal. -/
+/-- *Convolution with a solenoidal kernel.* Let {lean}`k` be an integrable kernel for which every
+field $`x \mapsto L(k(x), w)` is solenoidal. Then the convolution of {lean}`k` with any
+$`f \in L^r`, $`1 \le r \le \infty`, is solenoidal. -/
 theorem isSolenoidalOn_convolution_of_forall_isSolenoidalOn {r : ℝ≥0∞} (hr : 1 ≤ r)
     (L : V →L[ℝ] W →L[ℝ] E) {k : E → V} {f : E → W} (hk : Integrable k μ) (hf : MemLp f r μ)
     (hL : ∀ w, IsSolenoidalOn μ ⊤ fun x ↦ L (k x) w) : IsSolenoidalOn μ ⊤ (k ⋆[L, μ] f) := by

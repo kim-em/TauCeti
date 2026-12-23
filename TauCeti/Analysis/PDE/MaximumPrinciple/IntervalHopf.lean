@@ -21,89 +21,98 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.Topology.EMetricSpace.BoundedVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf's boundary-point lemma for weak supersolutions on an interval
 
-On an interval `(x₀, x₁)` consider the divergence-form operator
+On an interval $`(x_0, x_1)` consider the divergence-form operator
 
-`L u = (a u' + b u)' + c u' + d u`
+$`L u = (a u' + b u)' + c u' + d u`
 
-in the sign convention of Gilbarg–Trudinger, Chapter 8: `u ∈ W^{1,2}(x₀, x₁)` is a *weak
-supersolution*, `L u ≤ 0`, when
+in the sign convention of Gilbarg–Trudinger, Chapter 8: $`u \in W^{1,2}(x_0, x_1)` is a *weak
+supersolution*, $`L u \le 0`, when
 
-`∫ ((a u' + b u) w' - (c u' + d u) w) ≥ 0` for every `w ∈ W^{1,2}_0(x₀, x₁)` with `w ≥ 0`.
+$`\int ((a u' + b u) w' - (c u' + d u) w) \ge 0` for every $`w \in W^{1,2}_0(x_0, x_1)` with
+$`w \ge 0`.
 
-The coefficients are only assumed to satisfy `λ ≤ a ≤ Λ` with `λ > 0` and `|b| ≤ β` almost
-everywhere, `a` and `b` measurable, and `c` and `d` integrable, so in particular any
-`c, d ∈ L^q` with `q ≥ 1` are allowed. For `c ∉ L²` the product `c u'` of an integrable `c` with
-`u' ∈ L²` need not be integrable; the definition of a weak supersolution asks for the
-integrability of the pairing, and nothing more is assumed about `c u'`. **Hopf's lemma**
-(`TauCeti.PDE.IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`) says that
-if the continuous representative of such a `u` vanishes at `x₀` and is positive on `(x₀, x₁)`,
-then it leaves `x₀` at a positive linear rate: `ε h ≤ u (x₀ + h)` for some `ε > 0` and all small
-`h > 0`. In particular a right derivative of `u` at `x₀`, if it exists, is positive
-(`TauCeti.PDE.IsIntervalWeakSupersolution.pos_of_hasDerivWithinAt_intervalRepresentativeL`).
-No sign condition is imposed on `b`, `c` or `d`. In higher dimensions the divergence-form Hopf
+The coefficients are only assumed to satisfy $`\lambda \le a \le \Lambda` with $`\lambda > 0` and
+$`|b| \le \beta` almost everywhere, $`a` and $`b` measurable, and $`c` and $`d` integrable, so in
+particular any $`c, d \in L^q` with $`q \ge 1` are allowed. For $`c \notin L^2` the product $`c u'`
+of an integrable $`c` with $`u' \in L^2` need not be integrable; the definition of a weak
+supersolution asks for the integrability of the pairing, and nothing more is assumed about $`c u'`.
+*Hopf's lemma*
+({forward}`TauCeti.PDE.IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`) says
+that if the continuous representative of such a $`u` vanishes at $`x_0` and is positive on
+$`(x_0, x_1)`, then it leaves $`x_0` at a positive linear rate: $`\varepsilon h \le u (x_0 + h)` for
+some $`\varepsilon > 0` and all small $`h > 0`. In particular a right derivative of $`u` at $`x_0`,
+if it exists, is positive
+({forward}`TauCeti.PDE.IsIntervalWeakSupersolution.pos_of_hasDerivWithinAt_intervalRepresentativeL`).
+No sign condition is imposed on $`b`, $`c` or $`d`. In higher dimensions the divergence-form Hopf
 lemma needs some continuity of the coefficients at the boundary point (Rosales assumes Hölder
-continuous `a` and `b`). In one dimension no continuity of the coefficients is needed: the
+continuous $`a` and $`b`). In one dimension no continuity of the coefficients is needed: the
 weighted flux is monotone up to an integrable error.
 
-The same estimate describes the flux itself: `a u' + b u` agrees almost everywhere with a function
-of locally bounded variation on `(x₀, x₁)`
-(`TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq`). Bounded
-variation is the right regularity: the flux need not be continuous, since `L u ≤ 0` lets it jump
-down, as it does at the corner of the concave function `min (x + 1) (1 + x / 3)`.
+The same estimate describes the flux itself: $`a u' + b u` agrees almost everywhere with a function
+of locally bounded variation on $`(x_0, x_1)`
+({forward}`TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq`). Bounded
+variation is the right regularity: the flux need not be continuous, since $`L u \le 0` lets it jump
+down, as it does at the corner of the concave function {forward_lean}`min (x + 1) (1 + x / 3)`.
 
 ## The argument
 
-Let `q = c / a` and let `m = exp (∫ q)` be the integrating factor. Testing the supersolution
-inequality with `m φ` cancels the first-order term: for the weighted flux `Φ = m (a u' + b u)`
-and `k = m (d - q b) u`,
+Let $`q = c / a` and let $`m = \exp(\int q)` be the integrating factor. Testing the supersolution
+inequality with $`m \varphi` cancels the first-order term: for the weighted flux
+$`\Phi = m (a u' + b u)` and $`k = m (d - q b) u`,
 
-`∫ k φ ≤ ∫ Φ φ'` for every absolutely continuous `φ ≥ 0` with `φ' ∈ L²`, vanishing at `x₀` and
-`x₁`.
+$`\int k \varphi \le \int \Phi \varphi'` for every absolutely continuous $`\varphi \ge 0` with
+$`\varphi' \in L^2`, vanishing at $`x_0` and $`x_1`.
 
-When `q ∈ L²` the function `m φ` is itself an admissible test function. In general `q` is only
-integrable, and `m` is approximated by the integrating factors `mₙ` of the bounded truncations
-`qₙ = max (-n) (min n q)`. Testing with `mₙ φ` leaves the error `∫ mₙ (c - qₙ a) u' φ`. Its
-integrand tends to `0` and is dominated by `2 exp (∫ |q|) |c u' φ|`, which is integrable because
-the pairing of `u` with `φ` is, so the error vanishes in the limit.
+When $`q \in L^2` the function $`m \varphi` is itself an admissible test function. In general $`q`
+is only integrable, and $`m` is approximated by the integrating factors $`m_n` of the bounded
+truncations $`q_n = \max (-n) (\min n q)`. Testing with $`m_n \varphi` leaves the error
+$`\int m_n (c - q_n a) u' \varphi`. Its integrand tends to $`0` and is dominated by
+$`2 \exp(\int |q|) |c u' \varphi|`, which is integrable because the pairing of $`u` with $`\varphi`
+is, so the error vanishes in the limit.
 
-Taking for `φ` the difference of two ramps of width `δ` and letting `δ → 0` at two Lebesgue
-points `s < t` of `Φ` gives `Φ t ≤ Φ s + ∫ y in s..t, |k y|`. So either `Φ s` exceeds the mass of
-`|k|` on `(x₀, s)` at some Lebesgue point `s`, and then the flux, hence `u'`, is bounded below by
-a positive constant near `x₀`; or `Φ y ≤ ∫ z in x₀..y, |k z|` almost everywhere. In the second case
-`k` is controlled by `u`, so `u' ≤ C max_{[x₀, x₀ + h]} u` on `(x₀, x₀ + h)`, and integrating from
-`x₀`, where `u` vanishes, forces `u = 0` on a short interval, contradicting its positivity.
+Taking for $`\varphi` the difference of two ramps of width $`\delta` and letting $`\delta \to 0` at
+two Lebesgue points $`s < t` of $`\Phi` gives $`\Phi(t) \le \Phi(s) + \int_s^t |k(y)| \, dy`. So
+either $`\Phi s` exceeds the mass of $`|k|` on $`(x_0, s)` at some Lebesgue point $`s`, and then the
+flux, hence $`u'`, is bounded below by a positive constant near $`x_0`; or
+$`\Phi(y) \le \int_{x_0}^y |k(z)| \, dz` almost everywhere. In the second case $`k` is controlled by
+$`u`, so $`u' \le C \max_{[x_0, x_0 + h]} u` on $`(x_0, x_0 + h)`, and integrating from $`x_0`,
+where $`u` vanishes, forces $`u = 0` on a short interval, contradicting its positivity.
 
-The same inequality says that `y ↦ ∫ z in x₀..y, |k z| - Φ y` is monotone on the Lebesgue points
-of `Φ`. They are dense, so it agrees there with a function monotone on the whole interval, and
-`a u' + b u = Φ / m` agrees almost everywhere with a product of an absolutely continuous function
-and a difference of two monotone ones, which has locally bounded variation.
+The same inequality says that $`y \mapsto \int_{x_0}^y |k(z)| \, dz - \Phi(y)` is monotone on the
+Lebesgue points of $`\Phi`. They are dense, so it agrees there with a function monotone on the whole
+interval, and $`a u' + b u = \Phi / m` agrees almost everywhere with a product of an absolutely
+continuous function and a difference of two monotone ones, which has locally bounded variation.
 
 ## Main declarations
 
-* `TauCeti.PDE.IsIntervalWeakSupersolution`: `u ∈ W^{1,2}(x₀, x₁)` is a weak supersolution of
-  `(a u' + b u)' + c u' + d u ≤ 0`.
-* `TauCeti.PDE.IsIntervalWeakSupersolution.of_integral_nonneg`: for `a ∈ L^∞`, `b ∈ L²`,
-  `c ∈ L²` and `d ∈ L¹`, the integral inequality alone gives a weak supersolution.
-* `TauCeti.PDE.IsIntervalWeakSupersolution.integral_nonneg_of_absolutelyContinuousOnInterval`:
-  absolutely continuous `ψ ≥ 0` vanishing at both endpoints, with `ψ' ∈ L²`, are admissible test
-  functions.
-* `TauCeti.PDE.IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`:
-  **Hopf's lemma** for weak supersolutions on an interval, in difference-quotient form.
-* `TauCeti.PDE.IsIntervalWeakSupersolution.pos_of_hasDerivWithinAt_intervalRepresentativeL`: the
-  derivative form.
-* `TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq`: the flux
-  `a u' + b u` of a weak supersolution agrees almost everywhere with a function of locally bounded
-  variation.
+* {forward}`TauCeti.PDE.IsIntervalWeakSupersolution`: $`u \in W^{1,2}(x_0, x_1)` is a weak
+  supersolution of $`(a u' + b u)' + c u' + d u \le 0`.
+* {forward}`TauCeti.PDE.IsIntervalWeakSupersolution.of_integral_nonneg`: for $`a \in L^{\infty}`,
+  $`b \in L^2`, $`c \in L^2` and $`d \in L^1`, the integral inequality alone gives a weak
+  supersolution.
+* {forward}`TauCeti.PDE.IsIntervalWeakSupersolution.integral_nonneg_of_absolutelyContinuousOnInterval`:
+  absolutely continuous $`\psi \ge 0` vanishing at both endpoints, with $`\psi' \in L^2`, are
+  admissible test functions.
+* {forward}`TauCeti.PDE.IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`:
+  *Hopf's lemma* for weak supersolutions on an interval, in difference-quotient form.
+* {forward}`TauCeti.PDE.IsIntervalWeakSupersolution.pos_of_hasDerivWithinAt_intervalRepresentativeL`:
+  the derivative form.
+* {forward}`TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq`: the
+  flux $`a u' + b u` of a weak supersolution agrees almost everywhere with a function of locally
+  bounded variation.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 8.1 (weak supersolutions) and Lemma 3.4 (the classical Hopf lemma).
-* L. Rosales, *Generalizing Hopf's boundary point lemma*, Canad. Math. Bull. (2019),
+* L. Rosales, _Generalizing Hopf's boundary point lemma_, Canad. Math. Bull. (2019),
   arXiv:1806.07003 (the divergence-form Hopf lemma for weak supersolutions).
 -/
 
@@ -116,15 +125,16 @@ namespace TauCeti.PDE
 
 variable {x₀ x₁ s t δ x : ℝ} {a b c d q Φ k : ℝ → ℝ}
 
-/-- `u ∈ W^{1,2}(x₀, x₁)` is a **weak supersolution** of `(a u' + b u)' + c u' + d u ≤ 0`, in the
-sign convention of Gilbarg–Trudinger, Chapter 8: for every `w ∈ W^{1,2}_0(x₀, x₁)` with `w ≥ 0`
-almost everywhere, the pairing `(a u' + b u) w' - (c u' + d u) w` is integrable on `(x₀, x₁)`
-with `∫ ((a u' + b u) w' - (c u' + d u) w) ≥ 0`.
+/-- $`u \in W^{1,2}(x_0, x_1)` is a *weak supersolution* of $`(a u' + b u)' + c u' + d u \le 0`, in
+the sign convention of Gilbarg–Trudinger, Chapter 8: for every $`w \in W^{1,2}_0(x_0, x_1)` with
+$`w \ge 0` almost everywhere, the pairing $`(a u' + b u) w' - (c u' + d u) w` is integrable on
+$`(x_0, x_1)` with $`\int ((a u' + b u) w' - (c u' + d u) w) \ge 0`.
 
-The integrability is part of the definition, since the Bochner integral of a non-integrable
-function is `0`. The coefficients are unconstrained here; for `a ∈ L^∞`, `b ∈ L²`, `c ∈ L²` and
-`d ∈ L¹` the pairing is integrable for every `u` and `w`, so the integral inequality alone
-suffices (`TauCeti.PDE.IsIntervalWeakSupersolution.of_integral_nonneg`). -/
+The integrability is part of the definition, since the Bochner integral of a non-integrable function
+is $`0`. The coefficients are unconstrained here; for $`a \in L^{\infty}`, $`b \in L^2`,
+$`c \in L^2` and $`d \in L^1` the pairing is integrable for every {lean}`u` and $`w`, so the
+integral inequality alone suffices
+({forward}`TauCeti.PDE.IsIntervalWeakSupersolution.of_integral_nonneg`). -/
 def IsIntervalWeakSupersolution (a b c d : ℝ → ℝ) (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) :
     Prop :=
   ∀ w : W1p0 volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2,
@@ -140,7 +150,7 @@ def IsIntervalWeakSupersolution (a b c d : ℝ → ℝ) (u : W1p volume ⟨Ioo x
         W1p.value (w : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) y)
 
 /-- Being a weak supersolution, written out as the integrability of the pairing with nonnegative
-`w ∈ W^{1,2}_0(x₀, x₁)` and the integral inequality. -/
+$`w \in W^{1,2}_0(x_0, x_1)` and the integral inequality. -/
 theorem isIntervalWeakSupersolution_iff {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2} :
     IsIntervalWeakSupersolution a b c d u ↔
       ∀ w : W1p0 volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2,
@@ -234,9 +244,9 @@ theorem add (hu : IsIntervalWeakSupersolution a b c d u)
     simp only [h₁, h₂, Pi.add_apply]
     ring
 
-/-- **Introduction rule.** For `a ∈ L^∞`, `b ∈ L²`, `c ∈ L²` and `d ∈ L¹` the pairing is
-integrable for every `u` and `w`, since `u` is essentially bounded on the interval, so the
-integral inequality alone makes `u` a weak supersolution. -/
+/-- *Introduction rule.* For $`a \in L^{\infty}`, $`b \in L^2`, $`c \in L^2` and $`d \in L^1` the
+pairing is integrable for every {lean}`u` and {lean}`w`, since {lean}`u` is essentially bounded on
+the interval, so the integral inequality alone makes {lean}`u` a weak supersolution. -/
 theorem of_integral_nonneg (ha : MemLp a ⊤ (volume.restrict (Ioo x₀ x₁)))
     (hb : MemLp b 2 (volume.restrict (Ioo x₀ x₁)))
     (hc : MemLp c 2 (volume.restrict (Ioo x₀ x₁))) (hd : IntegrableOn d (Ioo x₀ x₁))
@@ -264,15 +274,16 @@ theorem of_integral_nonneg (ha : MemLp a ⊤ (volume.restrict (Ioo x₀ x₁)))
 
 end IsIntervalWeakSupersolution
 
-/-- The test inequality `∫ k φ ≤ ∫ Φ φ'` for every absolutely continuous `φ ≥ 0` on `[x₀, x₁]`
-with `φ' ∈ L²`, vanishing at `x₀` and `x₁`. -/
+/-- The test inequality $`\int k \varphi \le \int \Phi \varphi'` for every absolutely continuous
+$`\varphi \ge 0` on $`[x_0, x_1]` with $`\varphi' \in L^2`, vanishing at {lean}`x₀` and {lean}`x₁`.
+-/
 private def FluxTestInequality (x₀ x₁ : ℝ) (k Φ : ℝ → ℝ) : Prop :=
   ∀ φ : ℝ → ℝ, AbsolutelyContinuousOnInterval φ x₀ x₁ →
     MemLp (deriv φ) 2 (volume.restrict (Ioo x₀ x₁)) → φ x₀ = 0 → φ x₁ = 0 →
     (∀ y ∈ Ioo x₀ x₁, 0 ≤ φ y) →
     ∫ y in Ioo x₀ x₁, k y * φ y ≤ ∫ y in Ioo x₀ x₁, Φ y * deriv φ y
 
-/-- The integrating factor `t ↦ exp (∫ s in x₀..t, q s)`. -/
+/-- The integrating factor {lean}`fun t ↦ Real.exp (∫ s in x₀..t, q s)`. -/
 private noncomputable def integratingFactor (x₀ : ℝ) (q : ℝ → ℝ) (t : ℝ) : ℝ :=
   Real.exp (∫ s in x₀..t, q s)
 
@@ -309,13 +320,14 @@ private theorem memLp_top_integratingFactor (hq : Integrable q) {μ : Measure �
     (.of_forall fun y ↦ (Real.norm_of_nonneg (integratingFactor_pos y).le).trans_le
       (integratingFactor_le hq y))
 
-/-- Multiplying by the bounded integrating factor preserves `Lᵖ`. -/
+/-- Multiplying by the bounded integrating factor preserves $`L^p`. -/
 private theorem memLp_integratingFactor_mul (hq : Integrable q) {μ : Measure ℝ}
     {p : ENNReal} {f : ℝ → ℝ} (hf : MemLp f p μ) :
     MemLp (fun y ↦ integratingFactor x₀ q y * f y) p μ :=
   (memLp_top_integratingFactor hq).fun_mul hf
 
-/-- A lower bound `σ > 0` for `m y F` gives the lower bound `σ exp (-∫ |q|)` for `F`. -/
+/-- A lower bound $`\sigma > 0` for $`m(y) F` gives the lower bound $`\sigma \exp(-\int |q|)` for
+{lean}`F`. -/
 private theorem mul_exp_neg_le_of_le_integratingFactor_mul (hq : Integrable q) {y σ F : ℝ}
     (hσ : 0 < σ) (h : σ ≤ integratingFactor x₀ q y * F) :
     σ * Real.exp (-∫ s, |q s|) ≤ F := by
@@ -325,7 +337,8 @@ private theorem mul_exp_neg_le_of_le_integratingFactor_mul (hq : Integrable q) {
         exact h.trans (mul_le_mul_of_nonneg_right (integratingFactor_le hq y) hF.le)
     _ = F := by rw [Real.exp_neg]; field_simp
 
-/-- An upper bound `K ≥ 0` for `m y F` gives the upper bound `exp (∫ |q|) K` for `F`. -/
+/-- An upper bound $`K \ge 0` for $`m(y) F` gives the upper bound $`\exp(\int |q|) K` for {lean}`F`.
+-/
 private theorem le_exp_mul_of_integratingFactor_mul_le (hq : Integrable q) {y K F : ℝ}
     (hK : 0 ≤ K) (h : integratingFactor x₀ q y * F ≤ K) :
     F ≤ Real.exp (∫ s, |q s|) * K := by
@@ -337,8 +350,8 @@ private theorem le_exp_mul_of_integratingFactor_mul_le (hq : Integrable q) {y K 
         gcongr
         exact (mul_le_mul_of_nonneg_right (exp_neg_le_integratingFactor hq y) hF.le).trans h
 
-/-- Testing `Φ` against the derivative of a difference of two ramps gives the difference of its
-averages over `(s, s + δ)` and `(t, t + δ)`. -/
+/-- Testing {lean}`Φ` against the derivative of a difference of two ramps gives the difference of
+its averages over $`(s, s + \delta)` and $`(t, t + \delta)`. -/
 private theorem integral_mul_deriv_ramp_sub (hΦ : IntegrableOn Φ (Ioo x₀ x₁))
     (hs : x₀ ≤ s) (hδ : 0 < δ) (hst : s + δ ≤ t) (ht : t + δ ≤ x₁) :
     ∫ y in Ioo x₀ x₁, Φ y * deriv (ramp s δ - ramp t δ) y =
@@ -363,8 +376,8 @@ private theorem integral_mul_deriv_ramp_sub (hΦ : IntegrableOn Φ (Ioo x₀ x�
         rw [integral_sub (hint s) (hint t), hind s (Ioo_subset_Ioo hs (by linarith)),
           hind t (Ioo_subset_Ioo (by linarith) ht)]
 
-/-- Since `0 ≤ ramp s δ - ramp t δ ≤ 1` vanishes off `(s, t + δ)`, testing `k` against it costs
-at most the mass of `|k|` there. -/
+/-- Since $`0 \le \operatorname{ramp}(s, \delta) - \operatorname{ramp}(t, \delta) \le 1` vanishes
+off $`(s, t + \delta)`, testing {lean}`k` against it costs at most the mass of $`|k|` there. -/
 private theorem neg_setIntegral_abs_le_integral_mul_ramp_sub (hk : IntegrableOn k (Ioo x₀ x₁))
     (hs : x₀ ≤ s) (hδ : 0 < δ) (hst : s ≤ t) (ht : t + δ ≤ x₁) :
     -∫ y in Ioo s (t + δ), |k y| ≤ ∫ y in Ioo x₀ x₁, k y * (ramp s δ - ramp t δ) y := by
@@ -387,8 +400,8 @@ private theorem neg_setIntegral_abs_le_integral_mul_ramp_sub (hk : IntegrableOn 
       mul_le_mul_of_nonneg_left h01.2 (abs_nonneg (k y))]
   · rw [indicator_of_notMem hy, neg_zero, ramp_sub_ramp_eq_zero_of_notMem hδ hst hy, mul_zero]
 
-/-- The test inequality for the difference of two ramps: averages of `Φ` over `(t, t + δ)`
-exceed those over `(s, s + δ)` by at most the mass of `|k|` in between. -/
+/-- The test inequality for the difference of two ramps: averages of {lean}`Φ` over
+$`(t, t + \delta)` exceed those over $`(s, s + \delta)` by at most the mass of $`|k|` in between. -/
 private theorem ramp_average_le
     (hΦ : IntegrableOn Φ (Ioo x₀ x₁)) (hk : IntegrableOn k (Ioo x₀ x₁))
     (hKI : FluxTestInequality x₀ x₁ k Φ)
@@ -406,8 +419,8 @@ private theorem ramp_average_le
   rw [integral_mul_deriv_ramp_sub hΦ hs hδ hst ht] at h
   linarith [neg_setIntegral_abs_le_integral_mul_ramp_sub hk hs hδ hst' ht]
 
-/-- **The flux is almost decreasing.** At two Lebesgue points `s < t` of `Φ`, the inequality of
-`ramp_average_le` passes to the limit: `Φ t ≤ Φ s + ∫ y in s..t, |k y|`. -/
+/-- *The flux is almost decreasing.* At two Lebesgue points $`s < t` of {lean}`Φ`, the inequality of
+{name}`ramp_average_le` passes to the limit: {lean}`Φ t ≤ Φ s + ∫ y in s..t, |k y|`. -/
 private theorem le_add_intervalIntegral_abs
     (hΦ : IntegrableOn Φ (Ioo x₀ x₁)) (hk : IntegrableOn k (Ioo x₀ x₁))
     (hKI : FluxTestInequality x₀ x₁ k Φ)
@@ -447,16 +460,16 @@ private theorem le_add_intervalIntegral_abs
       hka.setIntegral_Ioo_eq_sub hx₀ hs.1.le hst.le ht.2.le]
   linarith
 
-/-- Almost every point `y` of `(x₀, x₁)` is a Lebesgue point of an integrable `Φ`: there
-`∫ z in x₀..y, Φ z` has derivative `Φ y`. -/
+/-- Almost every point $`y` of $`(x_0, x_1)` is a Lebesgue point of an integrable {lean}`Φ`: there
+$`\int_{x_0}^y \Phi(z) \, dz` has derivative $`\Phi y`. -/
 private theorem ae_hasDerivAt_intervalIntegral (hx : x₀ < x₁) (hΦ : IntegrableOn Φ (Ioo x₀ x₁)) :
     ∀ᵐ y, y ∈ Ioo x₀ x₁ → HasDerivAt (fun y ↦ ∫ z in x₀..y, Φ z) (Φ y) y := by
   filter_upwards [((intervalIntegrable_iff_integrableOn_Ioo_of_le hx.le).2
     hΦ).ae_hasDerivAt_integral] with y hy hyI
   exact hy (by rw [uIcc_of_le hx.le]; exact Ioo_subset_Icc_self hyI) x₀ left_mem_uIcc
 
-/-- Below a Lebesgue point `s` of `Φ`, the function `Φ` stays almost everywhere above
-`Φ s - ∫ y in x₀..s, |k y|`. -/
+/-- Below a Lebesgue point {lean}`s` of {lean}`Φ`, the function {lean}`Φ` stays almost everywhere
+above {lean}`Φ s - ∫ y in x₀..s, |k y|`. -/
 private theorem ae_sub_le_of_hasDerivAt
     (hΦ : IntegrableOn Φ (Ioo x₀ x₁)) (hk : IntegrableOn k (Ioo x₀ x₁))
     (hKI : FluxTestInequality x₀ x₁ k Φ)
@@ -473,11 +486,11 @@ private theorem ae_sub_le_of_hasDerivAt
         ⟨hs.1.le, hs.2.le⟩)
   linarith
 
-/-- **The flux is almost decreasing**, on the whole interval: a function `Φ` satisfying the test
-inequality agrees almost everywhere on `(x₀, x₁)` with `K - h`, where `K y = ∫ z in x₀..y, |k z|`
-and `h` is monotone on `(x₀, x₁)`. On the Lebesgue points of `Φ` the function `K - Φ` is monotone
-by `le_add_intervalIntegral_abs`; since they are dense, `h t` is the infimum of `K - Φ` over the
-Lebesgue points to the right of `t`. -/
+/-- *The flux is almost decreasing*, on the whole interval: a function {lean}`Φ` satisfying the test
+inequality agrees almost everywhere on $`(x_0, x_1)` with $`K - h`, where
+$`K(y) = \int_{x_0}^y |k(z)| \, dz` and $`h` is monotone on $`(x_0, x_1)`. On the Lebesgue points of
+{lean}`Φ` the function $`K - \Phi` is monotone by {name}`le_add_intervalIntegral_abs`; since they
+are dense, $`h(t)` is the infimum of $`K - \Phi` over the Lebesgue points to the right of $`t`. -/
 private theorem exists_monotoneOn_ae_eq_sub (hx : x₀ < x₁)
     (hΦ : IntegrableOn Φ (Ioo x₀ x₁)) (hk : IntegrableOn k (Ioo x₀ x₁))
     (hKI : FluxTestInequality x₀ x₁ k Φ) :
@@ -518,8 +531,8 @@ private theorem exists_monotoneOn_ae_eq_sub (hx : x₀ < x₁)
     have hleast : IsLeast (E ∩ Ici y) y := ⟨⟨hy hyI, le_rfl⟩, fun _ hz ↦ hz.2⟩
     rw [((hmono.mono inter_subset_left).map_isLeast hleast).csInf_eq, sub_sub_cancel]
 
-/-- For an absolutely continuous `ψ ≥ 0` vanishing at both endpoints, with derivative in `L²`,
-the pairing with a weak supersolution is integrable. -/
+/-- For an absolutely continuous $`\psi \ge 0` vanishing at both endpoints, with derivative in
+$`L^2`, the pairing with a weak supersolution is integrable. -/
 theorem IsIntervalWeakSupersolution.integrableOn_of_absolutelyContinuousOnInterval
     (hx : x₀ < x₁)
     {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2}
@@ -541,7 +554,7 @@ theorem IsIntervalWeakSupersolution.integrableOn_of_absolutelyContinuousOnInterv
   filter_upwards [hwv, hwg, W1p.value_ae_eq_intervalRepresentativeL hx u] with t h1 h2 h3
   rw [h1, h2, h3]
 
-/-- An absolutely continuous `ψ ≥ 0` vanishing at both endpoints, with derivative in `L²`,
+/-- An absolutely continuous $`\psi \ge 0` vanishing at both endpoints, with derivative in $`L^2`,
 is an admissible test function in the weak supersolution inequality. -/
 theorem IsIntervalWeakSupersolution.integral_nonneg_of_absolutelyContinuousOnInterval
     (hx : x₀ < x₁)
@@ -574,8 +587,8 @@ private theorem deriv_integratingFactor_mul_ae (hx : x₀ < x₁) (hq : Integrab
   have hd' := (hd (by rw [uIcc_of_le hx.le]; exact Ioo_subset_Icc_self hy)).hasDerivAt
   rw [(hm.mul hd').deriv]
 
-/-- The integrating factor times an absolutely continuous function with `L²` derivative again
-has `L²` derivative, given `q ∈ L²`. -/
+/-- The integrating factor times an absolutely continuous function with $`L^2` derivative again
+has $`L^2` derivative, given $`q \in L^2`. -/
 private theorem memLp_deriv_integratingFactor_mul (hx : x₀ < x₁) (hq : Integrable q)
     (hq2 : MemLp q 2 (volume.restrict (Ioo x₀ x₁))) {φ : ℝ → ℝ}
     (hφ : AbsolutelyContinuousOnInterval φ x₀ x₁)
@@ -589,14 +602,14 @@ private theorem memLp_deriv_integratingFactor_mul (hx : x₀ < x₁) (hq : Integ
   filter_upwards [deriv_integratingFactor_mul_ae hx hq hφ] with y hy
   rw [hy, Pi.add_apply, mul_assoc]
 
-/-- The integrating factor of `q'` with `|q'| ≤ |q|` is at most `exp (∫ |q|)`. -/
+/-- The integrating factor of {lean}`q'` with $`|q'| \le |q|` is at most $`\exp(\int |q|)`. -/
 private theorem integratingFactor_le_of_abs_le (hq : Integrable q) {q' : ℝ → ℝ}
     (hq' : Integrable q') (h : ∀ y, |q' y| ≤ |q y|) (t : ℝ) :
     integratingFactor x₀ q' t ≤ Real.exp (∫ s, |q s|) :=
   (integratingFactor_le hq' t).trans (Real.exp_le_exp.2 (integral_mono hq'.abs hq.abs h))
 
-/-- The integrating factors of functions `Qₙ` dominated by `|q|` and converging pointwise to `q`
-converge to that of `q`. -/
+/-- The integrating factors of functions $`Q_n` dominated by $`|q|` and converging pointwise to
+{lean}`q` converge to that of {lean}`q`. -/
 private theorem tendsto_integratingFactor (hq : Integrable q) {Q : ℕ → ℝ → ℝ}
     (hQm : ∀ n, AEStronglyMeasurable (Q n) volume) (hQ : ∀ n y, |Q n y| ≤ |q y|)
     (hlim : ∀ y, Tendsto (fun n ↦ Q n y) atTop (𝓝 (q y))) (t : ℝ) :
@@ -606,9 +619,10 @@ private theorem tendsto_integratingFactor (hq : Integrable q) {Q : ℕ → ℝ �
       (.of_forall fun n ↦ (hQm n).restrict) (.of_forall fun n ↦ .of_forall fun s _ ↦ hQ n s)
       hq.abs.intervalIntegrable (.of_forall fun s _ ↦ hlim s)
 
-/-- **Dominated convergence for the integrating factors.** For functions `Qₙ` dominated by `|q|`
-and converging pointwise to `q`, and `f` integrable on the interval,
-`∫ mₙ f → ∫ m f`, where `mₙ` and `m` are the integrating factors of `Qₙ` and `q`. -/
+/-- *Dominated convergence for the integrating factors.* For functions $`Q_n` dominated by $`|q|`
+and converging pointwise to {lean}`q`, and {lean}`f` integrable on the interval,
+$`\int m_n f \to \int m f`, where $`m_n` and $`m` are the integrating factors of $`Q_n` and
+{lean}`q`. -/
 private theorem tendsto_setIntegral_integratingFactor_mul (hq : Integrable q)
     {Q : ℕ → ℝ → ℝ} (hQm : ∀ n, AEStronglyMeasurable (Q n) volume)
     (hQ : ∀ n y, |Q n y| ≤ |q y|) (hlim : ∀ y, Tendsto (fun n ↦ Q n y) atTop (𝓝 (q y)))
@@ -624,8 +638,8 @@ private theorem tendsto_setIntegral_integratingFactor_mul (hq : Integrable q)
   exact mul_le_mul_of_nonneg_right (integratingFactor_le_of_abs_le hq (hQi n) (hQ n) y)
     (norm_nonneg _)
 
-/-- The continuous representative of `u` times an absolutely continuous `φ` is essentially
-bounded on the interval. -/
+/-- The continuous representative of {lean}`u` times an absolutely continuous {lean}`φ` is
+essentially bounded on the interval. -/
 private theorem memLp_top_intervalRepresentativeL_mul (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) {φ : ℝ → ℝ}
     (hφ : AbsolutelyContinuousOnInterval φ x₀ x₁) :
@@ -636,9 +650,9 @@ private theorem memLp_top_intervalRepresentativeL_mul (hx : x₀ < x₁)
     (hφ.continuousOn.memLp_top_restrict_of_subset_isCompact isCompact_uIcc measurableSet_Ioo
       (Ioo_subset_Icc_self.trans Icc_subset_uIcc))
 
-/-- For an admissible `φ ≥ 0`, the product `c u' φ` is integrable on the interval, since the
-pairing of the weak supersolution `u` with `φ`, the product of the flux `F ∈ L²` with `φ'`, and
-`d u φ` are. -/
+/-- For an admissible $`\varphi \ge 0`, the product $`c u' \varphi` is integrable on the interval,
+since the pairing of the weak supersolution {lean}`u` with {lean}`φ`, the product of the flux
+$`F \in L^2` with $`\varphi'`, and $`d u \varphi` are. -/
 private theorem IsIntervalWeakSupersolution.integrable_mul_gradient_mul (hx : x₀ < x₁)
     {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2}
     (hsuper : IsIntervalWeakSupersolution a b c d u)
@@ -655,8 +669,8 @@ private theorem IsIntervalWeakSupersolution.integrable_mul_gradient_mul (hx : x�
     (.of_forall fun y ↦ by simp only [Pi.sub_apply, Pi.mul_apply]; ring)
 
 /-- The pointwise bound behind the dominated convergence in
-`integral_mul_le_integral_mul_deriv`: for `0 ≤ m ≤ M`, `|e| ≤ E` and `|f| ≤ |c|`,
-`|m ((d - e) w₁ + (c - f) w₂)| ≤ M ((|d| + E) |w₁| + 2 |c w₂|)`. -/
+{forward}`TauCeti.PDE.integral_mul_le_integral_mul_deriv`: for $`0 \le m \le M`, $`|e| \le E` and
+$`|f| \le |c|`, $`|m ((d - e) w_1 + (c - f) w_2)| \le M ((|d| + E) |w_1| + 2 |c w_2|)`. -/
 private theorem abs_mul_add_mul_le {m M d e E c f w₁ w₂ : ℝ} (hm : 0 ≤ m) (hmM : m ≤ M)
     (he : |e| ≤ E) (hf : |f| ≤ |c|) :
     |m * ((d - e) * w₁ + (c - f) * w₂)| ≤ M * ((|d| + E) * |w₁| + 2 * |c * w₂|) := by
@@ -670,10 +684,10 @@ private theorem abs_mul_add_mul_le {m M d e E c f w₁ w₂ : ℝ} (hm : 0 ≤ m
     _ ≤ (|d| + E) * |w₁| + 2 * |c| * |w₂| := by gcongr
     _ = (|d| + E) * |w₁| + 2 * (|c| * |w₂|) := by ring
 
-/-- **Testing with an integrating factor.** Write `F = a u' + b u` for the flux and
-`m = exp (∫ q)` for some `q ∈ L²`. Testing the supersolution inequality with `m φ` gives
-`∫ m ((d - q b) u + (c - q a) u') φ ≤ ∫ m F φ'` for every admissible `φ ≥ 0`, with an integrable
-integrand on the left. -/
+/-- *Testing with an integrating factor.* Write $`F = a u' + b u` for the flux and
+$`m = \exp(\int q)` for some $`q \in L^2`. Testing the supersolution inequality with $`m \varphi`
+gives $`\int m ((d - q b) u + (c - q a) u') \varphi \le \int m F \varphi'` for every admissible
+$`\varphi \ge 0`, with an integrable integrand on the left. -/
 private theorem integrable_and_integral_mul_le_integral_mul_deriv (hx : x₀ < x₁)
     {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2}
     (hsuper : IsIntervalWeakSupersolution a b c d u)
@@ -721,17 +735,19 @@ private theorem integrable_and_integral_mul_le_integral_mul_deriv (hx : x₀ < x
   rw [integral_congr_ae hcongr, integral_sub i1 hG] at hN
   linarith
 
-/-- **Testing with the integrating factor.** Write `F = a u' + b u` for the flux and
-`m = exp (∫ q)` with `q a = c` on the interval, where `a ≥ 0` and `q`, `d` and `q b` are
-integrable. Testing the supersolution inequality with `m φ` removes the first-order term:
-`∫ m (d - q b) u φ ≤ ∫ m F φ'` for every admissible `φ ≥ 0`.
+/-- *Testing with the integrating factor.* Write $`F = a u' + b u` for the flux and
+$`m = \exp(\int q)` with $`q a = c` on the interval, where $`a \ge 0` and {lean}`q`, {lean}`d` and
+$`q b` are integrable. Testing the supersolution inequality with $`m \varphi` removes the
+first-order term: $`\int m (d - q b) u \varphi \le \int m F \varphi'` for every admissible
+$`\varphi \ge 0`.
 
-Since `q` need not lie in `L²`, neither need the derivative `m (q φ + φ')` of the test function.
-So `m` is approximated by the integrating factors `mₙ` of the truncations
-`qₙ = max (-n) (min n q)`, which are bounded. Testing with `mₙ φ` leaves the error term
-`∫ mₙ (c - qₙ a) u' φ`, whose integrand tends to `0` and is bounded by `2 exp (∫ |q|) |c u' φ|`,
-since `|qₙ| a ≤ |q| a = |c|`. The product `c u' φ` is integrable because the pairing of `u` with
-`φ` is, so the error term vanishes in the limit by dominated convergence. -/
+Since {lean}`q` need not lie in $`L^2`, neither need the derivative $`m (q \varphi + \varphi')` of
+the test function. So $`m` is approximated by the integrating factors $`m_n` of the truncations
+$`q_n = \max (-n) (\min n q)`, which are bounded. Testing with $`m_n \varphi` leaves the error term
+$`\int m_n (c - q_n a) u' \varphi`, whose integrand tends to $`0` and is bounded by
+$`2 \exp(\int |q|) |c u' \varphi|`, since $`|q_n| a \le |q| a = |c|`. The product $`c u' \varphi` is
+integrable because the pairing of {lean}`u` with {lean}`φ` is, so the error term vanishes in the
+limit by dominated convergence. -/
 private theorem integral_mul_le_integral_mul_deriv (hx : x₀ < x₁)
     {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2}
     (hsuper : IsIntervalWeakSupersolution a b c d u)
@@ -794,8 +810,9 @@ private theorem integral_mul_le_integral_mul_deriv (hx : x₀ < x₁)
   rw [← hlim_eq]
   exact le_of_tendsto_of_tendsto' hL hR fun n ↦ (hstep n).2
 
-/-- The weighted flux `Φ = m (a u' + b u)` and the weighted zeroth-order term `k = m (d - q b) u`
-of a weak supersolution are integrable and satisfy the test inequality `∫ k φ ≤ ∫ Φ φ'`. -/
+/-- The weighted flux $`\Phi = m (a u' + b u)` and the weighted zeroth-order term
+$`k = m (d - q b) u` of a weak supersolution are integrable and satisfy the test inequality
+$`\int k \varphi \le \int \Phi \varphi'`. -/
 private theorem integrableOn_and_fluxTestInequality (hx : x₀ < x₁)
     {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2}
     (hsuper : IsIntervalWeakSupersolution a b c d u)
@@ -823,8 +840,8 @@ private theorem integrableOn_and_fluxTestInequality (hx : x₀ < x₁)
     hk1.mul_of_top_right (memLp_top_integratingFactor hq), fun _ h₁ h₂ h₃ h₄ h₅ ↦
       integral_mul_le_integral_mul_deriv hx hsuper hq ha hqa hF hd hqb h₁ h₂ h₃ h₄ h₅⟩
 
-/-- If `u` vanishes at `x₀` and its weak gradient is at least `σ` on `(x₀, y)`, then
-`(y - x₀) σ ≤ u y`. -/
+/-- If {lean}`u` vanishes at {lean}`x₀` and its weak gradient is at least {lean}`σ` on $`(x_0, y)`,
+then $`(y - x_0) \sigma \le u y`. -/
 private theorem mul_le_intervalRepresentativeL_of_le_gradient (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2)
     (hu₀ : W1p.intervalRepresentativeL hx u (projIcc x₀ x₁ hx.le x₀) = 0) {y σ : ℝ}
@@ -835,8 +852,8 @@ private theorem mul_le_intervalRepresentativeL_of_le_gradient (hx : x₀ < x₁)
     W1p.mul_le_intervalRepresentativeL_sub_of_le_gradient hx u
       (s := ⟨x₀, left_mem_Icc.2 hx.le⟩) (t := ⟨y, hy⟩) hy.1 hσ
 
-/-- If `u` vanishes at `x₀` and its weak gradient is at most `σ` on `(x₀, y)`, then
-`u y ≤ (y - x₀) σ`. -/
+/-- If {lean}`u` vanishes at {lean}`x₀` and its weak gradient is at most {lean}`σ` on $`(x_0, y)`,
+then $`u y \le (y - x_0) \sigma`. -/
 private theorem intervalRepresentativeL_le_mul_of_gradient_le (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2)
     (hu₀ : W1p.intervalRepresentativeL hx u (projIcc x₀ x₁ hx.le x₀) = 0) {y σ : ℝ}
@@ -847,8 +864,9 @@ private theorem intervalRepresentativeL_le_mul_of_gradient_le (hx : x₀ < x₁)
     W1p.intervalRepresentativeL_sub_le_mul_of_gradient_le hx u
       (s := ⟨x₀, left_mem_Icc.2 hx.le⟩) (t := ⟨y, hy⟩) hy.1 hσ
 
-/-- **Positive flux gives linear growth.** If the flux `a u' + b u` is bounded below by `σ > 0`
-near `x₀`, where `u` vanishes and `a ≤ Λ`, then `u` grows at least linearly from `x₀`. -/
+/-- *Positive flux gives linear growth.* If the flux $`a u' + b u` is bounded below by $`\sigma > 0`
+near {lean}`x₀`, where {lean}`u` vanishes and $`a \le \Lambda`, then {lean}`u` grows at least
+linearly from {lean}`x₀`. -/
 private theorem exists_pos_mul_le_of_le_flux (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) {Λ β σ s : ℝ}
     (ha : ∀ y ∈ Ioo x₀ x₁, 0 < a y) (haΛ : ∀ y ∈ Ioo x₀ x₁, a y ≤ Λ)
@@ -894,10 +912,10 @@ private theorem exists_pos_mul_le_of_le_flux (hx : x₀ < x₁)
   rw [add_sub_cancel_left] at hle
   linarith
 
-/-- **A flux controlled by the solution forces it to vanish.** Suppose that `u` vanishes at `x₀`,
-that `a ≥ λ > 0` and `|b| ≤ β`, and that on each short interval `(x₀, x₀ + h)` the flux
-`a u' + b u` is at most `C U` for every bound `U ≥ 0` of `u` on `[x₀, x₀ + h]`. Then `u` cannot
-be positive on the whole interval. -/
+/-- *A flux controlled by the solution forces it to vanish.* Suppose that {lean}`u` vanishes at
+{lean}`x₀`, that $`a \ge \lambda > 0` and $`|b| \le \beta`, and that on each short interval
+$`(x_0, x_0 + h)` the flux $`a u' + b u` is at most $`C U` for every bound $`U \ge 0` of {lean}`u`
+on $`[x_0, x_0 + h]`. Then {lean}`u` cannot be positive on the whole interval. -/
 private theorem not_forall_pos_of_flux_le (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) {lam β C : ℝ} (hlam : 0 < lam)
     (ha : ∀ y ∈ Ioo x₀ x₁, lam ≤ a y) (hb : ∀ y ∈ Ioo x₀ x₁, |b y| ≤ β) (hC : 0 ≤ C)
@@ -953,8 +971,8 @@ private theorem not_forall_pos_of_flux_le (hx : x₀ < x₁)
       _ = U / 2 := by ring
   linarith
 
-/-- The mass of `|m (d - q b) u|` on `(x₀, y)` is at most `exp L · U · ∫ |d - q b|` when
-`0 ≤ u ≤ U` there. -/
+/-- The mass of $`|m (d - q b) u|` on $`(x_0, y)` is at most $`\exp(L) \cdot U \cdot \int |d - q b|`
+when $`0 \le u \le U` there. -/
 private theorem intervalIntegral_abs_le (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) (hq : Integrable q)
     (he : IntegrableOn (fun y ↦ d y - q y * b y) (Ioo x₀ x₁)) {y U : ℝ}
@@ -990,7 +1008,8 @@ private theorem intervalIntegral_abs_le (hx : x₀ < x₁)
           (.of_forall fun _ ↦ abs_nonneg _) (ae_of_all _ (Ioc_subset_Ioo_right hy.2)))
           (by positivity)
 
-/-- The Hopf lemma for a weak supersolution, given an integrating factor `q` with `q a = c`. -/
+/-- The Hopf lemma for a weak supersolution, given an integrating factor {lean}`q` with $`q a = c`.
+-/
 private theorem exists_pos_mul_le_of_integratingFactor (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) {lam Λ β : ℝ} (hlam : 0 < lam)
     (ha : ∀ y ∈ Ioo x₀ x₁, lam ≤ a y) (haΛ : ∀ y ∈ Ioo x₀ x₁, a y ≤ Λ)
@@ -1041,9 +1060,9 @@ private theorem exists_pos_mul_le_of_integratingFactor (hx : x₀ < x₁)
     exact (le_exp_mul_of_integratingFactor_mul_le hq (by positivity)
       ((hA y hyI (hy hyI)).trans hKU)).trans_eq (by ring)
 
-/-- Under bounds on the coefficients holding at every point of the interval, `q = c / a` on
-`(x₀, x₁)`, extended by zero, is integrable, with `q a = c` there and `q b` integrable, and the flux
-`a u' + b u` lies in `L²`. -/
+/-- Under bounds on the coefficients holding at every point of the interval, $`q = c / a` on
+$`(x_0, x_1)`, extended by zero, is integrable, with $`q a = c` there and $`q b` integrable, and the
+flux $`a u' + b u` lies in $`L^2`. -/
 private theorem exists_integrable_mul_eq_and_memLp_flux (hx : x₀ < x₁)
     (u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2) {lam Λ β : ℝ} (hlam : 0 < lam)
     (ha : ∀ y ∈ Ioo x₀ x₁, lam ≤ a y) (haΛ : ∀ y ∈ Ioo x₀ x₁, a y ≤ Λ)
@@ -1082,9 +1101,9 @@ private theorem exists_integrable_mul_eq_and_memLp_flux (hx : x₀ < x₁)
     hgrad.add hbv⟩
   rw [indicator_of_mem hy, div_mul_cancel₀ _ (hlam.trans_le (ha y hy)).ne']
 
-/-- Measurable coefficients with `λ ≤ a ≤ Λ` and `|b| ≤ β` almost everywhere on a nondegenerate
-interval agree almost everywhere there with measurable coefficients obeying these bounds
-everywhere. -/
+/-- Measurable coefficients with $`\lambda \le a \le \Lambda` and $`|b| \le \beta` almost everywhere
+on a nondegenerate interval agree almost everywhere there with measurable coefficients obeying these
+bounds everywhere. -/
 private theorem exists_ae_eq_forall_bounds (hx : x₀ < x₁) {lam Λ β : ℝ}
     (ha : ∀ᵐ y ∂volume.restrict (Ioo x₀ x₁), lam ≤ a y)
     (haΛ : ∀ᵐ y ∂volume.restrict (Ioo x₀ x₁), a y ≤ Λ)
@@ -1107,14 +1126,16 @@ private theorem exists_ae_eq_forall_bounds (hx : x₀ < x₁) {lam Λ β : ℝ}
   exact ⟨a', b', fun y ↦ ha' (mem_range_self y), fun y ↦ hb' (mem_range_self y),
     ham.congr haa, hbm.congr hbb, haa, hbb⟩
 
-/-- **Hopf's boundary-point lemma for weak supersolutions on an interval.** Let
-`L u = (a u' + b u)' + c u' + d u` on `(x₀, x₁)` with `λ ≤ a ≤ Λ`, `λ > 0` and `|b| ≤ β` almost
-everywhere, `a` and `b` measurable, and `c` and `d` integrable, and let `u ∈ W^{1,2}(x₀, x₁)` be a
-weak supersolution, `L u ≤ 0`: the pairing `(a u' + b u) w' - (c u' + d u) w` is integrable with
-`∫ ((a u' + b u) w' - (c u' + d u) w) ≥ 0` for every `w ∈ W^{1,2}_0(x₀, x₁)` with `w ≥ 0`. If the
-continuous representative of `u` vanishes at `x₀` and is positive on `(x₀, x₁)`, then it leaves
-`x₀` at a positive linear rate: `ε h ≤ u (x₀ + h)` for some `ε > 0` and all small `h > 0`. No sign
-condition is imposed on `b`, `c` or `d`, and no continuity on `a` or `b`. -/
+/-- *Hopf's boundary-point lemma for weak supersolutions on an interval.* Let
+$`L u = (a u' + b u)' + c u' + d u` on $`(x_0, x_1)` with $`\lambda \le a \le \Lambda`,
+$`\lambda > 0` and $`|b| \le \beta` almost everywhere, {lean}`a` and {lean}`b` measurable, and
+{lean}`c` and {lean}`d` integrable, and let $`u \in W^{1,2}(x_0, x_1)` be a weak supersolution,
+$`L u \le 0`: the pairing $`(a u' + b u) w' - (c u' + d u) w` is integrable with
+$`\int ((a u' + b u) w' - (c u' + d u) w) \ge 0` for every $`w \in W^{1,2}_0(x_0, x_1)` with
+$`w \ge 0`. If the continuous representative of {lean}`u` vanishes at {lean}`x₀` and is positive on
+$`(x_0, x_1)`, then it leaves {lean}`x₀` at a positive linear rate: $`\varepsilon h \le u (x_0 + h)`
+for some $`\varepsilon > 0` and all small $`h > 0`. No sign condition is imposed on {lean}`b`,
+{lean}`c` or {lean}`d`, and no continuity on {lean}`a` or {lean}`b`. -/
 theorem IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL
     (hx : x₀ < x₁) {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2} {lam Λ β : ℝ} (hlam : 0 < lam)
     (ha : ∀ᵐ y ∂volume.restrict (Ioo x₀ x₁), lam ≤ a y)
@@ -1138,9 +1159,9 @@ theorem IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL
     (fun y _ ↦ (ha' y).2) (fun y _ ↦ hb' y) (hsuper.congr_ae haa hbb (ae_eq_refl c) (ae_eq_refl d))
     hq hqa hF hd hqb (by rwa [projIcc_left]) hpos
 
-/-- **Hopf's boundary-point lemma for weak supersolutions on an interval**, derivative form: under
-the hypotheses of `IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`, a right
-derivative of the continuous representative at `x₀`, if it exists, is positive. -/
+/-- *Hopf's boundary-point lemma for weak supersolutions on an interval*, derivative form: under the
+hypotheses of {name}`IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`, a right
+derivative of the continuous representative at {lean}`x₀`, if it exists, is positive. -/
 theorem IsIntervalWeakSupersolution.pos_of_hasDerivWithinAt_intervalRepresentativeL
     (hx : x₀ < x₁) {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2} {lam Λ β : ℝ} (hlam : 0 < lam)
     (ha : ∀ᵐ y ∂volume.restrict (Ioo x₀ x₁), lam ≤ a y)
@@ -1169,16 +1190,16 @@ theorem IsIntervalWeakSupersolution.pos_of_hasDerivWithinAt_intervalRepresentati
 
 /-! ### The flux has locally bounded variation -/
 
-/-- `exp (∫ -q)` is the reciprocal of the integrating factor `exp (∫ q)`. -/
+/-- $`\exp(\int -q)` is the reciprocal of the integrating factor $`\exp(\int q)`. -/
 private theorem integratingFactor_neg_mul (t : ℝ) :
     integratingFactor x₀ (-q) t * integratingFactor x₀ q t = 1 := by
   simp only [integratingFactor, Pi.neg_apply, intervalIntegral.integral_neg, ← Real.exp_add,
     neg_add_cancel, Real.exp_zero]
 
-/-- The flux of a weak supersolution has locally bounded variation, given an integrating factor `q`
-with `q a = c`. By `exists_monotoneOn_ae_eq_sub` the weighted flux `m (a u' + b u)` is almost
-everywhere the difference of two functions monotone on the interval, and `1 / m` is absolutely
-continuous. -/
+/-- The flux of a weak supersolution has locally bounded variation, given an integrating factor
+{lean}`q` with $`q a = c`. By {name}`exists_monotoneOn_ae_eq_sub` the weighted flux
+$`m (a u' + b u)` is almost everywhere the difference of two functions monotone on the interval, and
+$`1 / m` is absolutely continuous. -/
 private theorem exists_locallyBoundedVariationOn_ae_eq_of_integratingFactor (hx : x₀ < x₁)
     {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2}
     (hsuper : IsIntervalWeakSupersolution a b c d u)
@@ -1207,14 +1228,14 @@ private theorem exists_locallyBoundedVariationOn_ae_eq_of_integratingFactor (hx 
   filter_upwards [hae] with y hy
   rw [← hy, ← mul_assoc, integratingFactor_neg_mul, one_mul]
 
-/-- **The flux of a weak supersolution on an interval has locally bounded variation.** Let
-`L u = (a u' + b u)' + c u' + d u` on `(x₀, x₁)` with `λ ≤ a ≤ Λ`, `λ > 0` and `|b| ≤ β` almost
-everywhere, `a` and `b` measurable, and `c` and `d` integrable, and let `u ∈ W^{1,2}(x₀, x₁)` be a
-weak supersolution, `L u ≤ 0`. Then the flux `a u' + b u` agrees almost everywhere on `(x₀, x₁)`
-with a function of locally bounded variation there. It need not agree almost everywhere with a
-continuous function: `L u ≤ 0` only says that the distributional derivative of the flux is at most
-the locally integrable function `-(c u' + d u)`, and a weak supersolution of `u'' ≤ 0` may have a
-corner. -/
+/-- *The flux of a weak supersolution on an interval has locally bounded variation.* Let
+$`L u = (a u' + b u)' + c u' + d u` on $`(x_0, x_1)` with $`\lambda \le a \le \Lambda`,
+$`\lambda > 0` and $`|b| \le \beta` almost everywhere, {lean}`a` and {lean}`b` measurable, and
+{lean}`c` and {lean}`d` integrable, and let $`u \in W^{1,2}(x_0, x_1)` be a weak supersolution,
+$`L u \le 0`. Then the flux $`a u' + b u` agrees almost everywhere on $`(x_0, x_1)` with a function
+of locally bounded variation there. It need not agree almost everywhere with a continuous function:
+$`L u \le 0` only says that the distributional derivative of the flux is at most the locally
+integrable function $`-(c u' + d u)`, and a weak supersolution of $`u'' \le 0` may have a corner. -/
 theorem IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq
     (hx : x₀ < x₁) {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ 2} {lam Λ β : ℝ} (hlam : 0 < lam)
     (ha : ∀ᵐ y ∂volume.restrict (Ioo x₀ x₁), lam ≤ a y)

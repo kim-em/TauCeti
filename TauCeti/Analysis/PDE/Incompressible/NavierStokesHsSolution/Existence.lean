@@ -12,64 +12,70 @@ import TauCeti.Analysis.Calculus.UniformLimitsDeriv.Deriv
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Analysis.Sobolev.BesselPotential.Ehrling
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kato's theorem for the Navier–Stokes and Euler equations in `Hˢ`
+# Kato's theorem for the Navier–Stokes and Euler equations in $`H^s`
 
-Let `s > d / 2 + 1`, where `d` is the dimension of `E`. This file proves local existence of
-solutions of the Navier–Stokes equations with viscosity `ν ≥ 0` in `Hˢ`, for `Hˢ` solutions in the
-sense of `TauCeti.IsNavierStokesHsSolution`, and, for `s ≥ 2`, where uniqueness is available
-(`TauCeti.IsNavierStokesHsSolution.eqOn`), local well-posedness: continuous dependence on the data
-and the inviscid limit. `ν = 0` gives the Euler equations. Every constant depends only on `s` and
-`E`, never on `ν`.
+Let $`s > d / 2 + 1`, where $`d` is the dimension of $`E`. This file proves local existence of
+solutions of the Navier–Stokes equations with viscosity $`\nu \ge 0` in $`H^s`, for $`H^s` solutions
+in the sense of {name}`TauCeti.IsNavierStokesHsSolution`, and, for $`s \ge 2`, where uniqueness is
+available ({name}`TauCeti.IsNavierStokesHsSolution.eqOn`), local well-posedness: continuous
+dependence on the data and the inviscid limit. $`\nu = 0` gives the Euler equations. Every constant
+depends only on $`s` and $`E`, never on $`\nu`.
 
-* **Existence** (`TauCeti.exists_isNavierStokesHsSolution`): for real solenoidal `w₀ ∈ Hˢ` and
-  `2 C T ‖w₀‖ ≤ 1` there is a solution on `[0, T]`, with a pressure, whose lift `w` to `Hˢ` is
-  continuous in time, with `w(0) = w₀` and `‖w(t)‖ ≤ ‖w₀‖ / (1 - C t ‖w₀‖) ≤ 2 ‖w₀‖`. As for every
-  `Hˢ` solution, `w ∈ C([0, T]; Hˢ) ∩ C¹([0, T]; H^{s-2})`.
-* **Continuous dependence** (`TauCeti.exists_tendstoUniformlyOn_of_isNavierStokesHsSolution`), for
-  `s ≥ 2`: if `ws k (0) → w(0)` in `Hˢ` and `2 C T ‖w(0)‖ < 1`, then `ws k → w` uniformly on
-  `[0, T]` in `Hˢ`.
-* **The inviscid limit**, for `s ≥ 2`: with the same data,
-  `‖w^ν(t) - w⁰(t)‖_{L²} ≤ C ν t ‖w(0)‖ e^{C ‖w(0)‖ t}`
-  (`TauCeti.exists_norm_inclusion_sub_le_of_isNavierStokesHsSolution`), and `w^ν → w⁰` uniformly on
-  `[0, T]` in `Hʳ` for every `r < s` as `ν → 0⁺`
-  (`TauCeti.exists_tendstoUniformlyOn_inclusion_of_isNavierStokesHsSolution`).
+* *Existence* ({forward}`TauCeti.exists_isNavierStokesHsSolution`): for real solenoidal
+  $`w_0 \in H^s` and $`2 C T \|w_0\| \le 1` there is a solution on $`[0, T]`, with a pressure, whose
+  lift $`w` to $`H^s` is continuous in time, with $`w(0) = w_0` and
+  $`\|w(t)\| \le \|w_0\| / (1 - C t \|w_0\|) \le 2 \|w_0\|`. As for every $`H^s` solution,
+  $`w \in C([0, T]; H^s) \cap C^1([0, T]; H^{s-2})`.
+* *Continuous dependence*
+  ({forward}`TauCeti.exists_tendstoUniformlyOn_of_isNavierStokesHsSolution`), for $`s \ge 2`: if
+  $`ws k (0) \to w(0)` in $`H^s` and $`2 C T \|w(0)\| < 1`, then $`ws k \to w` uniformly on
+  $`[0, T]` in $`H^s`.
+* *The inviscid limit*, for $`s \ge 2`: with the same data,
+  $`\|w^{\nu}(t) - w^0(t)\|_{L^2} \le C \nu t \|w(0)\| e^{C \|w(0)\| t}`
+  ({forward}`TauCeti.exists_norm_inclusion_sub_le_of_isNavierStokesHsSolution`), and
+  $`w^{\nu} \to w^0` uniformly on $`[0, T]` in $`H^r` for every $`r < s` as $`\nu \to 0^+`
+  ({forward}`TauCeti.exists_tendstoUniformlyOn_inclusion_of_isNavierStokesHsSolution`).
 
 The solution is the uniform limit of the solutions of the Fourier-truncated equations with data
-`P_n w₀`, which are Cauchy in `C([0, T]; Hˢ)` by the Bona–Smith argument
-(`TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`). The truncated fields
-converge uniformly in `H^{s-2}` to `-ℙ ((w · ∇) w) + ν Δ w`, so the limit is differentiable in
-`H^{s-2}` (`Convex.hasDerivWithinAt_of_tendstoLocallyUniformlyOn`). The continuous representative
-of `ℙ ((w · ∇) w)` is `(w · ∇) w + ∇p` for a pressure `p` by the Helmholtz–Weyl decomposition
-(`BesselPotentialSpace.exists_toZeroAtInfty_lerayProjectionCLM_eq`). The data of a solution are
-solenoidal (`BesselPotentialSpace.lerayProjectionCLM_eq_self_of_trace_fderiv_eq_zero`). For
-continuous dependence and the inviscid limit, uniqueness (`TauCeti.IsNavierStokesHsSolution.eqOn`)
-identifies every solution with the limit of the truncated solutions, and the estimates for the
-truncated solutions pass to the limit.
+$`P_n w_0`, which are Cauchy in $`C([0, T]; H^s)` by the Bona–Smith argument
+({name}`TauCeti.exists_uniformCauchySeqOn_of_isTruncatedNavierStokesSolution`). The truncated fields
+converge uniformly in $`H^{s-2}` to $`-\mathbb{P} ((w \cdot \nabla) w) + \nu \Delta w`, so the limit
+is differentiable in $`H^{s-2}` ({name}`Convex.hasDerivWithinAt_of_tendstoLocallyUniformlyOn`). The
+continuous representative of $`\mathbb{P} ((w \cdot \nabla) w)` is $`(w \cdot \nabla) w + \nabla p`
+for a pressure $`p` by the Helmholtz–Weyl decomposition
+({name}`BesselPotentialSpace.exists_toZeroAtInfty_lerayProjectionCLM_eq`). The data of a solution
+are solenoidal ({name}`BesselPotentialSpace.lerayProjectionCLM_eq_self_of_trace_fderiv_eq_zero`).
+For continuous dependence and the inviscid limit, uniqueness
+({name}`TauCeti.IsNavierStokesHsSolution.eqOn`) identifies every solution with the limit of the
+truncated solutions, and the estimates for the truncated solutions pass to the limit.
 
 ## Main declarations
 
-* `TauCeti.exists_isNavierStokesHsSolution`: Kato's theorem.
-* `TauCeti.exists_tendstoUniformlyOn_of_isNavierStokesHsSolution`: continuous dependence on the
-  data.
-* `TauCeti.exists_norm_inclusion_sub_le_of_isNavierStokesHsSolution`: the `L²` rate of the inviscid
-  limit.
-* `TauCeti.exists_tendstoUniformlyOn_inclusion_of_isNavierStokesHsSolution`: the inviscid limit in
-  `Hʳ`, `r < s`.
+* {forward}`TauCeti.exists_isNavierStokesHsSolution`: Kato's theorem.
+* {forward}`TauCeti.exists_tendstoUniformlyOn_of_isNavierStokesHsSolution`: continuous dependence on
+  the data.
+* {forward}`TauCeti.exists_norm_inclusion_sub_le_of_isNavierStokesHsSolution`: the $`L^2` rate of
+  the inviscid limit.
+* {forward}`TauCeti.exists_tendstoUniformlyOn_inclusion_of_isNavierStokesHsSolution`: the inviscid
+  limit in $`H^r`, $`r < s`.
 
 ## References
 
-* T. Kato, *Nonstationary flows of viscous and ideal fluids in `ℝ³`*, J. Funct. Anal. **9** (1972),
-  296–305.
+* T. Kato, _Nonstationary flows of viscous and ideal fluids in $`\mathbb{R}^3`_, J. Funct. Anal. *9*
+  (1972), 296–305.
 * T. Kato, *Quasi-linear equations of evolution, with applications to partial differential
-  equations*, Lecture Notes in Math. **448**, Springer, 1975, 25–70.
-* J. L. Bona and R. Smith, *The initial-value problem for the Korteweg–de Vries equation*, Philos.
-  Trans. Roy. Soc. London Ser. A **278** (1975), 555–601 (the regularized data `P_m b`).
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+  equations*, Lecture Notes in Math. *448*, Springer, 1975, 25–70.
+* J. L. Bona and R. Smith, _The initial-value problem for the Korteweg–de Vries equation_, Philos.
+  Trans. Roy. Soc. London Ser. A *278* (1975), 555–601 (the regularized data $`P_m b`).
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 3.
 * J. Bedrossian and V. Vicol, *The Mathematical Analysis of the Incompressible Euler and
-  Navier–Stokes Equations*, Graduate Studies in Math. **225**, AMS, 2022, Chapter 4.
+  Navier–Stokes Equations*, Graduate Studies in Math. *225*, AMS, 2022, Chapter 4.
 -/
 
 public section
@@ -91,21 +97,22 @@ local notation "E_ℂ" => WithLp 2 (Complexification E)
 
 /-! ### The limit field -/
 
-/-- The nonlinear term `-ℙ((u · ∇) u) ∈ H^{s-1}` of `u ∈ Hˢ`. -/
+/-- The nonlinear term $`-\mathbb{P}((u \cdot \nabla) u) \in H^{s-1}` of $`u \in H^s`. -/
 private def nonlinearTerm (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) (u : H^{s}(E, E_ℂ)) :
     H^{s - 1}(E, E_ℂ) :=
   -lerayProjectionCLM (s - 1) (convectiveCLM
     (by exact_mod_cast (by linarith : (finrank ℝ E : ℝ) < 2 * (s - 1)))
     (inclusion (by linarith) u) (inclusion (r := s - 1 + 1) (by linarith) u))
 
-/-- The right side `-ℙ((u · ∇) u) + νΔu ∈ H^{s-2}` of the Navier–Stokes equations. -/
+/-- The right side $`-\mathbb{P}((u \cdot \nabla) u) + \nu \Delta u \in H^{s-2}` of the
+Navier–Stokes equations. -/
 private def limitField (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) (ν : ℝ) (u : H^{s}(E, E_ℂ)) :
     H^{s - 2}(E, E_ℂ) :=
   inclusion (by linarith) (nonlinearTerm hs u) +
     (ν : ℂ) • laplacianCLM (s - 2) (u.copy (s - 2 + 2) (by ring))
 
-/-- For a band-limited real solenoidal field `x`, the convective term `(x · ∇) P_N x` of the
-truncated equations is `(x · ∇) x` in `H^{s-1}`. -/
+/-- For a band-limited real solenoidal field {lean}`x`, the convective term
+$`(x \cdot \nabla) P_N x` of the truncated equations is $`(x \cdot \nabla) x` in $`H^{s-1}`. -/
 private theorem inclusion_convectiveCLM_truncationCLM (hs : (finrank ℝ E : ℝ) + 2 < 2 * s)
     {N : ℝ} {x : H^{s}(E, E_ℂ)} (hx : truncatedSolenoidalRealProjectionCLM N s x = x) :
     inclusion (r := s - 1) (by linarith) (convectiveCLM
@@ -125,9 +132,9 @@ private theorem inclusion_convectiveCLM_truncationCLM (hs : (finrank ℝ E : ℝ
       (fun z ↦ by rw [toZeroAtInfty_inclusion (hs := hs0)]; exact hU z)
       (fun z ↦ by rw [toZeroAtInfty_inclusion (hs := hs0)]; exact hU z)]
 
-/-- On a band-limited real solenoidal field `x`, the right side of the truncated equations differs
-from that of the Navier–Stokes equations in `H^{s-2}` only by the high frequencies `‖ξ‖ > N` of the
-nonlinear term. -/
+/-- On a band-limited real solenoidal field {lean}`x`, the right side of the truncated equations
+differs from that of the Navier–Stokes equations in $`H^{s-2}` only by the high frequencies
+$`\|\xi\| > N` of the nonlinear term. -/
 private theorem norm_inclusion_truncatedNavierStokesField_sub_le
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) (ν : ℝ) {N : ℝ} (hN : 0 ≤ N) {x : H^{s}(E, E_ℂ)}
     (hx : truncatedSolenoidalRealProjectionCLM N s x = x) :
@@ -209,8 +216,8 @@ private theorem continuous_limitField (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) (
     simpa using hc.tendsto x
   exact squeeze_zero (fun _ ↦ norm_nonneg _) (fun y ↦ (h ν y x).2) h₁
 
-/-- If bounded solutions of the truncated equations at the levels `n` converge uniformly on
-`[0, T]`, then so do their time derivatives in `H^{s-2}`, to the limit field of the limit. -/
+/-- If bounded solutions of the truncated equations at the levels $`n` converge uniformly on
+$`[0, T]`, then so do their time derivatives in $`H^{s-2}`, to the limit field of the limit. -/
 private theorem tendstoUniformlyOn_limitField (hs : (finrank ℝ E : ℝ) + 2 < 2 * s)
     {ν T R : ℝ} {u : ℕ → ℝ → H^{s}(E, E_ℂ)} {w : ℝ → H^{s}(E, E_ℂ)}
     (hu : ∀ n : ℕ, IsTruncatedNavierStokesSolution (by linarith) ν n T (u n))
@@ -265,7 +272,7 @@ private theorem lerayProjectionCLM_eq_and_complexConjCLM_eq_of_tendsto {N : ℕ 
     tendsto_nhds_unique (((complexConjCLM E s).continuous.tendsto _).comp hy)
       (hy.congr fun n ↦ (h n).2.2.symm)⟩
 
-/-- A solution of the truncated equations is differentiable in `H^{s-2}`. -/
+/-- A solution of the truncated equations is differentiable in $`H^{s-2}`. -/
 private theorem hasDerivWithinAt_inclusion_of_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) + 2 < 2 * s) {ν N T τ : ℝ} {u : ℝ → H^{s}(E, E_ℂ)}
     (hu : IsTruncatedNavierStokesSolution (by linarith) ν N T u) (hτ : τ ∈ Icc 0 T) :
@@ -276,10 +283,10 @@ private theorem hasDerivWithinAt_inclusion_of_isTruncatedNavierStokesSolution
     |>.comp_hasDerivWithinAt τ (hu.hasDerivWithinAt τ hτ)
   simpa only [ContinuousLinearMap.coe_restrictScalars', Function.comp_def] using h
 
-/-- **Uniform limits of solutions of the truncated equations are `Hˢ` solutions.** If bounded
-solutions `u n` of the truncated equations at the levels `n` converge uniformly on `[0, T]` in
-`Hˢ` to `w`, then the continuous representatives of `w` form an `Hˢ` solution of the Navier–Stokes
-equations on `[0, T]`, with a pressure given by the Helmholtz–Weyl decomposition. -/
+/-- *Uniform limits of solutions of the truncated equations are $`H^s` solutions.* If bounded
+solutions $`u(n)` of the truncated equations at the levels $`n` converge uniformly on $`[0, T]` in
+$`H^s` to {lean}`w`, then the continuous representatives of {lean}`w` form an $`H^s` solution of the
+Navier–Stokes equations on $`[0, T]`, with a pressure given by the Helmholtz–Weyl decomposition. -/
 private theorem exists_isNavierStokesHsSolution_of_tendstoUniformlyOn
     (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) {ν T R : ℝ} {u : ℕ → ℝ → H^{s}(E, E_ℂ)}
     {w : ℝ → H^{s}(E, E_ℂ)}
@@ -337,9 +344,9 @@ private theorem exists_isNavierStokesHsSolution_of_tendstoUniformlyOn
     (continuous_limitField hs' ν).comp_continuousOn hwc, hd, hU, hn, fun t _ ↦ hw' t⟩, hdiv,
     fun t ht ↦ hp t ht⟩, hU⟩
 
-/-- **The truncated solutions converge.** For a real solenoidal `b ∈ Hˢ`, `s > d / 2 + 1`, and
-`2 C T ‖b‖ ≤ 1`, the solutions of the truncated equations at the levels `n` with data `P_n b`
-converge uniformly on `[0, T]` in `Hˢ`, to a path `w` with `w(0) = b` and the Riccati bound. -/
+/-- *The truncated solutions converge.* For a real solenoidal $`b \in H^s`, $`s > d / 2 + 1`, and
+$`2 C T \|b\| \le 1`, the solutions of the truncated equations at the levels $`n` with data $`P_n b`
+converge uniformly on $`[0, T]` in $`H^s`, to a path $`w` with $`w(0) = b` and the Riccati bound. -/
 private theorem exists_tendstoUniformlyOn_isTruncatedNavierStokesSolution
     (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν T : ℝ} {b : H^{s}(E, E_ℂ)}, 0 ≤ ν → lerayProjectionCLM s b = b →
@@ -383,12 +390,13 @@ private theorem exists_tendstoUniformlyOn_isTruncatedNavierStokesSolution
 
 /-! ### Kato's theorem -/
 
-/-- **Kato's theorem: local existence of `Hˢ` solutions of the Navier–Stokes and Euler equations.**
-Let `s > d / 2 + 1`. There is `C ≥ 0` such that for every viscosity `ν ≥ 0`, every real solenoidal
-`w₀ ∈ Hˢ` and every `T` with `2 C T ‖w₀‖ ≤ 1`, there is an `Hˢ` solution `u` of the Navier–Stokes
-equations on `[0, T]`, with a pressure `p`, whose lift `w` to `Hˢ` is continuous with `w(0) = w₀`
-and satisfies the Riccati bound `‖w(t)‖ ≤ ‖w₀‖ / (1 - C t ‖w₀‖) ≤ 2 ‖w₀‖`. Neither `C` nor the
-time of existence depends on `ν`; `ν = 0` gives the Euler equations. -/
+/-- *Kato's theorem: local existence of $`H^s` solutions of the Navier–Stokes and Euler equations.*
+Let $`s > d / 2 + 1`. There is $`C \ge 0` such that for every viscosity $`\nu \ge 0`, every real
+solenoidal $`w_0 \in H^s` and every $`T` with $`2 C T \|w_0\| \le 1`, there is an $`H^s` solution
+$`u` of the Navier–Stokes equations on $`[0, T]`, with a pressure $`p`, whose lift $`w` to $`H^s` is
+continuous with $`w(0) = w_0` and satisfies the Riccati bound
+$`\|w(t)\| \le \|w_0\| / (1 - C t \|w_0\|) \le 2 \|w_0\|`. Neither $`C` nor the time of existence
+depends on $`\nu`; $`\nu = 0` gives the Euler equations. -/
 theorem exists_isNavierStokesHsSolution (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν T : ℝ} {w₀ : H^{s}(E, E_ℂ)}, 0 ≤ ν → lerayProjectionCLM s w₀ = w₀ →
       complexConjCLM E s w₀ = w₀ → 2 * C * T * ‖w₀‖ ≤ 1 →
@@ -406,7 +414,7 @@ theorem exists_isNavierStokesHsSolution (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
 
 /-! ### Solenoidal data and uniqueness -/
 
-/-- The data of an `Hˢ` solution are real and solenoidal. -/
+/-- The data of an $`H^s` solution are real and solenoidal. -/
 private theorem data_of_isNavierStokesHsSolution (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {ν T : ℝ} {w : ℝ → H^{s}(E, E_ℂ)} {u : ℝ → E → E} {p : ℝ → E → ℝ}
     (hu : IsNavierStokesHsSolution hs ν 0 T u p)
@@ -417,7 +425,7 @@ private theorem data_of_isNavierStokesHsSolution (hs : (finrank ℝ E : ℝ) / 2
     (hu.trace_fderiv_eq_zero 0 ⟨le_rfl, hT⟩),
     complexConjCLM_eq_self_of_toZeroAtInfty_eq (by linarith) (hw 0 ⟨le_rfl, hT⟩)⟩
 
-/-- Two `Hˢ` solutions, `s ≥ 2`, with the same data have the same lift to `Hˢ`. -/
+/-- Two $`H^s` solutions, $`s \ge 2`, with the same data have the same lift to $`H^s`. -/
 private theorem eqOn_of_isNavierStokesHsSolution (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     {ν T : ℝ} (hν : 0 ≤ ν) (hs2 : 2 ≤ s) {w w' : ℝ → H^{s}(E, E_ℂ)} {u u' : ℝ → E → E}
     {p p' : ℝ → E → ℝ} (hu : IsNavierStokesHsSolution hs ν 0 T u p)
@@ -435,7 +443,7 @@ private theorem eqOn_of_isNavierStokesHsSolution (hs : (finrank ℝ E : ℝ) / 2
     (ZeroAtInftyContinuousMap.ext fun x ↦ ?_)
   rw [hw t ht, hw' t ht, hut]
 
-/-- **Every `Hˢ` solution with small data is the limit of the truncated solutions.** -/
+/-- *Every $`H^s` solution with small data is the limit of the truncated solutions.* -/
 private theorem
     exists_tendstoUniformlyOn_isTruncatedNavierStokesSolution_of_isNavierStokesHsSolution
     (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) (hs2 : 2 ≤ s) :
@@ -457,10 +465,11 @@ private theorem
 
 /-! ### Continuous dependence on the data -/
 
-/-- **Continuous dependence on the data.** Let `s > d / 2 + 1`, `s ≥ 2`. There is `C ≥ 0` such
-that for `ν ≥ 0`, `Hˢ` solutions `u` and `us k` of the Navier–Stokes equations on `[0, T]` with
-lifts `w` and `ws k` to `Hˢ`, `2 C T ‖w(0)‖ < 1` and `ws k (0) → w(0)` in `Hˢ`, the lifts
-converge: `ws k → w` uniformly on `[0, T]` in `Hˢ`. -/
+/-- *Continuous dependence on the data.* Let $`s > d / 2 + 1`, $`s \ge 2`. There is $`C \ge 0` such
+that for $`\nu \ge 0`, $`H^s` solutions $`u` and $`\operatorname{us}(k)` of the Navier–Stokes
+equations on $`[0, T]` with lifts $`w` and $`\operatorname{ws}(k)` to $`H^s`, $`2 C T \|w(0)\| < 1`
+and $`ws k (0) \to w(0)` in $`H^s`, the lifts converge: $`ws k \to w` uniformly on $`[0, T]` in
+$`H^s`. -/
 theorem exists_tendstoUniformlyOn_of_isNavierStokesHsSolution (hs : (finrank ℝ E : ℝ) / 2 + 1 < s)
     (hs2 : 2 ≤ s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν T : ℝ} {w : ℝ → H^{s}(E, E_ℂ)} {ws : ℕ → ℝ → H^{s}(E, E_ℂ)}
@@ -503,12 +512,13 @@ theorem exists_tendstoUniformlyOn_of_isNavierStokesHsSolution (hs : (finrank ℝ
 
 /-! ### The inviscid limit -/
 
-/-- **The rate of the inviscid limit in `L²`.** Let `s > d / 2 + 1`, `s ≥ 2`. There is `C ≥ 0`
-such that `Hˢ` solutions `u` of the Navier–Stokes equations with `ν ≥ 0` and `ue` of the Euler
-equations on `[0, T]` with the same data, lifts `w` and `we` to `Hˢ` and `2 C T ‖w(0)‖ ≤ 1`
-satisfy `‖w(t) - we(t)‖_{L²} ≤ C ν t ‖w(0)‖ exp (C ‖w(0)‖ t)` and `‖w(t)‖, ‖we(t)‖ ≤ 2 ‖w(0)‖`.
-Unlike `TauCeti.IsNavierStokesHsSolution.eLpNorm_sub_le_of_eq_of_isEulerHsSolution`, this needs
-no bound on `Δ ue`. -/
+/-- *The rate of the inviscid limit in $`L^2`.* Let $`s > d / 2 + 1`, $`s \ge 2`. There is
+$`C \ge 0` such that $`H^s` solutions $`u` of the Navier–Stokes equations with $`\nu \ge 0` and
+$`ue` of the Euler equations on $`[0, T]` with the same data, lifts $`w` and $`we` to $`H^s` and
+$`2 C T \|w(0)\| \le 1` satisfy $`\|w(t) - we(t)\|_{L^2} \le C \nu t \|w(0)\| \exp (C \|w(0)\| t)`
+and $`\|w(t)\|, \|we(t)\| \le 2 \|w(0)\|`. Unlike
+{name}`TauCeti.IsNavierStokesHsSolution.eLpNorm_sub_le_of_eq_of_isEulerHsSolution`, this needs no
+bound on $`\Delta ue`. -/
 theorem exists_norm_inclusion_sub_le_of_isNavierStokesHsSolution
     (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) (hs2 : 2 ≤ s) :
     ∃ C, 0 ≤ C ∧ ∀ {ν T : ℝ} {w we : ℝ → H^{s}(E, E_ℂ)} {u ue : ℝ → E → E}
@@ -559,10 +569,11 @@ theorem exists_norm_inclusion_sub_le_of_isNavierStokesHsSolution
         exact mul_nonneg (mul_nonneg (mul_nonneg (le_max_of_le_left hC₁) hν) ht.1) hw0
     _ = _ := by ring_nf
 
-/-- **The inviscid limit.** Let `s > d / 2 + 1`, `s ≥ 2` and `r < s`. There is `C ≥ 0` such that
-for `Hˢ` solutions `u ν` of the Navier–Stokes equations with viscosities `ν ≥ 0` on `[0, T]` with
-the same data, lifts `w ν` to `Hˢ` and `2 C T ‖w 0 (0)‖ ≤ 1`, the solutions converge to the
-solution `w 0` of the Euler equations as `ν → 0`, uniformly on `[0, T]` in `Hʳ`. -/
+/-- *The inviscid limit.* Let $`s > d / 2 + 1`, $`s \ge 2` and $`r < s`. There is $`C \ge 0` such
+that for $`H^s` solutions $`u \nu` of the Navier–Stokes equations with viscosities $`\nu \ge 0` on
+$`[0, T]` with the same data, lifts $`w \nu` to $`H^s` and $`2 C T \|w 0 (0)\| \le 1`, the solutions
+converge to the solution $`w 0` of the Euler equations as $`\nu \to 0`, uniformly on $`[0, T]` in
+$`H^r`. -/
 theorem exists_tendstoUniformlyOn_inclusion_of_isNavierStokesHsSolution
     (hs : (finrank ℝ E : ℝ) / 2 + 1 < s) (hs2 : 2 ≤ s) :
     ∃ C, 0 ≤ C ∧ ∀ {T r : ℝ} {w : ℝ → ℝ → H^{s}(E, E_ℂ)} {u : ℝ → ℝ → E → E}

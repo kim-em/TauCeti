@@ -7,62 +7,71 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Schauder
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic Schauder estimates at positive times
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `ℝⁿ × [0, T]`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`\mathbb{R}^n \times [0, T]`, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have coefficients in the bounded parabolic Hölder space `C_b^{α,α/2}`, with `0 < α < 1`, and let
-`a` be uniformly elliptic. The global Schauder estimate bounds the norm of `u` in the order-two
-space `C_b^{2+α,1+α/2}` by `‖P u‖_{α,par}` and the `C^{2,α}` norm of the initial values `u(·, 0)`.
-Away from the initial time no regularity of the initial values is needed: there is a constant `C`,
-depending only on `n`, `α`, the ellipticity constants, a bound on the Hölder norms of the
-coefficients and a bound on the horizon, such that for every `0 < δ < T`
+have coefficients in the bounded parabolic Hölder space $`C_b^{\alpha,\alpha/2}`, with
+$`0 < \alpha < 1`, and let $`a` be uniformly elliptic. The global Schauder estimate bounds the norm
+of $`u` in the order-two space $`C_b^{2+\alpha,1+\alpha/2}` by $`\|P u\|_{\alpha,\mathrm{par}}` and
+the $`C^{2,\alpha}` norm of the initial values $`u(\cdot, 0)`. Away from the initial time no
+regularity of the initial values is needed: there is a constant $`C`, depending only on $`n`,
+$`\alpha`, the ellipticity constants, a bound on the Hölder norms of the coefficients and a bound on
+the horizon, such that for every $`0 < \delta < T`
 
-`δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≤ C (‖P u‖_{α,par} + ‖u(·, 0)‖_∞)`,
+$`\delta^{1 + \alpha/2} \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \le C (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_\infty)`,
 
-where `‖u‖_{2+α,par;[δ,T]}` is the order-two norm of the restriction of `u` to `ℝⁿ × [δ, T]`
-(`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`).
-The weight `δ^(1 + α/2)` is the parabolic scaling of the top-order Hölder seminorms. The constant
-is uniform in `u` and only the supremum of the initial values enters, as needed to pass to limits
-of smooth approximations of bounded uniformly continuous initial data at positive times
-(`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_euclideanCauchySolutionBUCRestrictL_le`).
+where $`\|u\|_{2+\alpha,\mathrm{par};[\delta,T]}` is the order-two norm of the restriction of $`u`
+to $`\mathbb{R}^n \times [\delta, T]`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`).
+The weight $`\delta^{1 + \alpha/2}` is the parabolic scaling of the top-order Hölder seminorms. The
+constant is uniform in $`u` and only the supremum of the initial values enters, as needed to pass to
+limits of smooth approximations of bounded uniformly continuous initial data at positive times
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData")}`TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_euclideanCauchySolutionBUCRestrictL_le`).
 
 ## The argument
 
-Fix a scale `s` with `2 s < T` and a time cutoff `χ` vanishing up to time `s` and equal to one
-from time `2 s` on (`TauCeti.ParabolicC2HolderSpace.exists_timeCutoff`). The map `χ u` vanishes
-at the initial time and `P (χ u) = χ P u + (∂ₜχ) u`
-(`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero`), so the
-global Schauder estimate bounds `‖u‖_{2+α,par;[2s,T]}` by `‖χ P u‖ + ‖(∂ₜχ) u‖`. The derivative
-`∂ₜχ` vanishes before time `s`, has size `s⁻¹` and seminorm `s^(-(1 + α/2))`, so
-`‖(∂ₜχ) u‖ ≲ s⁻¹ ‖u‖_{α,par;[s,T]} + s^(-(1 + α/2)) ‖u‖_∞`. The interpolation inequality at the
-time step `η s` (`TauCeti.ParabolicC2HolderSpace.norm_valueHolderL_le`) bounds
-`‖u‖_{α,par;[s,T]}` by `2 η s ‖u‖_{2+α,par;[s,T]}` plus a multiple of `‖u‖_∞`. After
-multiplication by `(2 s)^(1 + α/2)`, the weighted norm at the scale `2 s` is therefore at most a
-multiple of `η` times the weighted norm at the scale `s`, plus a multiple of
-`‖P u‖_{α,par} + ‖u‖_∞`. For `η` small, the supremum over all scales, which is finite for `u` in
-the closed-slab space, absorbs the first term. Finally the comparison principle bounds `‖u‖_∞`
-by `‖u(·, 0)‖_∞` and `‖P u‖_∞`.
+Fix a scale $`s` with $`2 s < T` and a time cutoff $`\chi` vanishing up to time $`s` and equal to
+one from time $`2 s` on ({name}`TauCeti.ParabolicC2HolderSpace.exists_timeCutoff`). The map
+$`\chi u` vanishes at the initial time and $`P(\chi u) = \chi P u + (\partial_t \chi) u`
+({name}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero`), so the
+global Schauder estimate bounds $`\|u\|_{2+\alpha,\mathrm{par};[2s,T]}` by
+$`\|\chi P u\| + \|(\partial_t \chi) u\|`. The derivative $`\partial_t \chi` vanishes before time
+$`s`, has size $`s^{-1}` and seminorm $`s^{-(1 + \alpha/2)}`, so
+$`\|(\partial_t \chi) u\| \lesssim s^{-1} \|u\|_{\alpha,\mathrm{par};[s,T]} + s^{-(1 + \alpha/2)} \|u\|_\infty`.
+The interpolation inequality at the time step $`\eta s`
+({name}`TauCeti.ParabolicC2HolderSpace.norm_valueHolderL_le`) bounds
+$`\|u\|_{\alpha,\mathrm{par};[s,T]}` by $`2 \eta s \|u\|_{2+\alpha,\mathrm{par};[s,T]}` plus a
+multiple of $`\|u\|_{\infty}`. After multiplication by $`(2 s)^{1 + \alpha/2}`, the weighted norm at
+the scale $`2 s` is therefore at most a multiple of $`\eta` times the weighted norm at the scale
+$`s`, plus a multiple of $`\|P u\|_{\alpha,\mathrm{par}} + \|u\|_\infty`. For $`\eta` small, the
+supremum over all scales, which is finite for $`u` in the closed-slab space, absorbs the first term.
+Finally the comparison principle bounds $`\|u\|_{\infty}` by $`\|u(\cdot, 0)\|_{\infty}` and
+$`\|P u\|_{\infty}`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.ParabolicC2HolderSpace` namespace.
+All declarations are in the {name}`TauCeti.ParabolicC2HolderSpace` namespace.
 
-* `exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL_add_norm_valueL`: the weighted
-  estimate with `‖u‖_∞` on the right.
-* `exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`: the weighted estimate with the
-  supremum of the initial values on the right.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL_add_norm_valueL)}`exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL_add_norm_valueL`:
+  the weighted estimate with $`\|u\|_{\infty}` on the right.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL)}`exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL`:
+  the weighted estimate with the supremum of the initial values on the right.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964, Chapter 3
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964, Chapter 3
   (Schauder estimates with weights vanishing at the boundary of the domain).
-* A. Lunardi, *Analytic semigroups and optimal regularity in parabolic problems*, Birkhäuser,
-  1995, Chapter 5 (Hölder estimates with weights in time near `t = 0`).
+* A. Lunardi, _Analytic semigroups and optimal regularity in parabolic problems_, Birkhäuser,
+  1995, Chapter 5 (Hölder estimates with weights in time near $`t = 0`).
 -/
 
 public section
@@ -83,9 +92,10 @@ variable {a b : ℝ} {hab : a < b}
 attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
   instNormedSpaceRealContinuousLinearMapId
 
-/-- **Products with a factor vanishing before time `s`.** If `g` vanishes before time `s` and
-`|g| ≤ G`, then `‖g u‖_{α,par} ≤ G ‖u‖_{α,par;[s,b]} + [g]_{α,par} ‖u‖_∞`: the value of `u`
-enters through its parabolic Hölder norm on `E × [s, b]` only. -/
+/-- *Products with a factor vanishing before time {lean}`s`.* If {lean}`g` vanishes before time
+{lean}`s` and $`|g| \le G`, then
+$`\|g u\|_{\alpha,\mathrm{par}} \le G \|u\|_{\alpha,\mathrm{par};[s,b]} + [g]_{\alpha,\mathrm{par}} \|u\|_\infty`:
+the value of {lean}`u` enters through its parabolic Hölder norm on $`E \times [s, b]` only. -/
 private theorem norm_mul_valueHolderL_le (hα : α ≤ 1) (g : HolderSpace α (slab (E := E) a b) ℝ)
     (u : ParabolicC2HolderSpace α E ℝ hab) {s G : ℝ} (has : a ≤ s) (hsb : s < b)
     (hg : ∀ p : slab (E := E) a b, (p : ParabolicSpaceTime E).time < s → g p = 0)
@@ -101,13 +111,14 @@ private theorem norm_mul_valueHolderL_le (hα : α ≤ 1) (g : HolderSpace α (s
   refine (mul_le_of_le_one_left (by positivity) (ContinuousLinearMap.opNorm_mul_le ℝ ℝ)).trans ?_
   gcongr
 
-/-- **The estimate at one scale.** Let `C_S` be a Schauder constant for `P` on `E × [0, T]`, and
-let `χ` be a time cutoff vanishing up to time `s`, equal to one from time `δ` on, with
-`[χ]_{α,par} ≤ K₀`, with time derivative vanishing before `s`, bounded by `K₁` and with
-`[∂ₜχ]_{α,par} ≤ K₂`. Then for every time step `τ > 0` with `2 τ ≤ T - s`,
+/-- *The estimate at one scale.* Let {lean}`C_S` be a Schauder constant for $`P` on
+$`E \times [0, T]`, and let {lean}`χ` be a time cutoff vanishing up to time {lean}`s`, equal to one
+from time {lean}`δ` on, with $`[\chi]_{\alpha,\mathrm{par}} \le K_0`, with time derivative vanishing
+before {lean}`s`, bounded by {lean}`K₁` and with $`[\partial_t \chi]_{\alpha,\mathrm{par}} \le K_2`.
+Then for every time step $`\tau > 0` with $`2 \tau \le T - s`,
 
-`‖u‖_{2+α,par;[δ,T]} ≤ C_S ((1 + K₀) ‖P u‖ + K₁ (2 τ ‖u‖_{2+α,par;[s,T]} +
-  (1 + 40 τ^(-α/2)) ‖u‖_∞) + K₂ ‖u‖_∞)`. -/
+$`\|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \le C_S ((1 + K_0) \|P u\| + K_1 (2 \tau \|u\|_{2+\alpha,\mathrm{par};[s,T]} + (1 + 40 \tau^{-\alpha/2}) \|u\|_\infty) + K_2 \|u\|_\infty)`.
+-/
 private theorem norm_restrictL_le_of_timeCutoff (hα : α ≤ 1) {T : ℝ} {hT : 0 < T}
     {A : HolderSpace α (slab (E := E) 0 T) ((E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ)}
     {B : HolderSpace α (slab (E := E) 0 T) ((E →L[ℝ] ℝ) →L[ℝ] ℝ)}
@@ -161,9 +172,10 @@ private theorem norm_restrictL_le_of_timeCutoff (hα : α ≤ 1) {T : ℝ} {hT :
     parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero hα A B C χ u hD]
   exact (norm_add_le _ _).trans (by linarith)
 
-/-- The arithmetic of the weighted absorption at one scale `s`, with `ρ = s^(α/2)`,
-`ζ = η^(-α/2)`, `X = ‖u‖_{2+α,par;[2s,T]}`, `Y = ‖u‖_{2+α,par;[s,T]}` and the weight
-`W = (2 s)^(1 + α/2) ≤ 4 s ρ`. -/
+/-- The arithmetic of the weighted absorption at one scale {lean}`s`, with $`\rho = s^{\alpha/2}`,
+$`\zeta = \eta^{-\alpha/2}`, $`X = \|u\|_{2+\alpha,\mathrm{par};[2s,T]}`,
+$`Y = \|u\|_{2+\alpha,\mathrm{par};[s,T]}` and the weight $`W = (2 s)^{1 + \alpha/2} \le 4 s \rho`.
+-/
 private theorem weighted_arith {s ρ ζ η C_S Cχ f M₀ X Y N W T₀ : ℝ} (hs : 0 < s) (hρ : 0 < ρ)
     (hζ : 0 ≤ ζ) (hη : 0 ≤ η) (hC_S : 0 ≤ C_S) (hCχ : 0 ≤ Cχ) (hf : 0 ≤ f) (hM₀ : 0 ≤ M₀)
     (hX₀ : 0 ≤ X) (hY₀ : 0 ≤ Y) (hW : W ≤ 4 * (s * ρ)) (hsT : s ≤ T₀) (hρT : ρ ≤ 1 + T₀)
@@ -195,7 +207,7 @@ private theorem weighted_arith {s ρ ζ η C_S Cχ f M₀ X Y N W T₀ : ℝ} (h
         nlinarith [mul_le_mul_of_nonneg_right hηC hN, mul_nonneg (mul_nonneg hC_S ha) hM₀,
           mul_nonneg (mul_nonneg hC_S hb) hf]
 
-/-- The powers of a scale `s > 0` met in the weighted estimate, written through `s^(α/2)`. -/
+/-- The powers of a scale $`s > 0` met in the weighted estimate, written through $`s^{\alpha/2}`. -/
 private theorem rpow_scale_eqs {s η : ℝ} (hs : 0 < s) (hη : 0 ≤ η) :
     s ^ (1 + (α : ℝ) / 2) = s * s ^ ((α : ℝ) / 2) ∧
       s ^ (-((α : ℝ) / 2)) = (s ^ ((α : ℝ) / 2))⁻¹ ∧
@@ -206,7 +218,8 @@ private theorem rpow_scale_eqs {s η : ℝ} (hs : 0 < s) (hη : 0 ≤ η) :
   refine ⟨h₁, Real.rpow_neg hs.le _, by rw [Real.rpow_neg hs.le, h₁], ?_⟩
   rw [Real.mul_rpow hη hs.le, Real.rpow_neg hs.le]
 
-/-- The weight `(2 s)^(1 + α/2)` is at most `4 s^(1 + α/2)`, and `s^(α/2) ≤ 1 + s`. -/
+/-- The weight $`(2 s)^{1 + \alpha/2}` is at most $`4 s^{1 + \alpha/2}`, and
+$`s^{\alpha/2} \le 1 + s`. -/
 private theorem rpow_two_mul_le {s : ℝ} (hs : 0 < s) (hα : α ≤ 1) :
     (2 * s) ^ (1 + (α : ℝ) / 2) ≤ 4 * (s * s ^ ((α : ℝ) / 2)) ∧ s ^ ((α : ℝ) / 2) ≤ 1 + s := by
   have hα' : (α : ℝ) ≤ 1 := hα
@@ -221,11 +234,13 @@ private theorem rpow_two_mul_le {s : ℝ} (hs : 0 < s) (hα : α ≤ 1) :
     · calc s ^ ((α : ℝ) / 2) ≤ s ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le h (by linarith)
         _ ≤ 1 + s := by rw [Real.rpow_one]; linarith
 
-/-- **The weighted estimate at one scale.** With the cutoff `χ` of `exists_timeCutoff` at the
-scale `s` and the time step `η s` for the interpolation, where `8 C_S Cχ η ≤ 1/2`, the weighted
-norm on `E × [2 s, T]` is at most half of any bound `N` for the weighted norm on `E × [s, T]`,
-plus a multiple of `‖P u‖ + ‖u‖_∞`. The two restrictions of `u` enter as named elements `r` and
-`r'`: stating the norms of restrictions directly makes unification unfold the order-two norm. -/
+/-- *The weighted estimate at one scale.* With the cutoff {lean}`χ` of {name}`exists_timeCutoff` at
+the scale {lean}`s` and the time step $`\eta s` for the interpolation, where
+$`8 C_S C_\chi \eta \le 1/2`, the weighted norm on $`E \times [2 s, T]` is at most half of any bound
+{lean}`N` for the weighted norm on $`E \times [s, T]`, plus a multiple of
+$`\|P u\| + \|u\|_{\infty}`. The two restrictions of {lean}`u` enter as named elements {lean}`r` and
+{lean}`r'`: stating the norms of restrictions directly makes unification unfold the order-two norm.
+-/
 private theorem rpow_mul_norm_restrictL_le_of_timeCutoff (hα : α ≤ 1) {T : ℝ} {hT : 0 < T}
     {A : HolderSpace α (slab (E := E) 0 T) ((E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ)}
     {B : HolderSpace α (slab (E := E) 0 T) ((E →L[ℝ] ℝ) →L[ℝ] ℝ)}
@@ -263,11 +278,12 @@ private theorem rpow_mul_norm_restrictL_le_of_timeCutoff (hα : α ≤ 1) {T : �
     (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (hsd ▸ hW) hsT₀
     (by linarith) hest hN hηC
 
-/-- **Absorption over the scales.** If at every scale `d = 2 s < T` the weighted norm
-`d^(1 + α/2) ‖u‖_{2+α,par;[d,T]}` is at most half of any bound for the weighted norm at the scale
-`s`, plus `A`, then every weighted norm is at most `2 A`. The supremum of the weighted norms is
-finite, since each is at most `T^(1 + α/2) ‖u‖`, and it absorbs half of itself. As in
-`rpow_mul_norm_restrictL_le_of_timeCutoff`, the restrictions enter as named elements. -/
+/-- *Absorption over the scales.* If at every scale $`d = 2 s < T` the weighted norm
+$`d^{1 + \alpha/2} \|u\|_{2+\alpha,\mathrm{par};[d,T]}` is at most half of any bound for the
+weighted norm at the scale $`s`, plus {lean}`A`, then every weighted norm is at most {lean}`2 * A`.
+The supremum of the weighted norms is finite, since each is at most $`T^{1 + \alpha/2} \|u\|`, and
+it absorbs half of itself. As in {name}`rpow_mul_norm_restrictL_le_of_timeCutoff`, the restrictions
+enter as named elements. -/
 private theorem rpow_mul_norm_le_of_forall_two_mul {T : ℝ} {hT : 0 < T}
     (u : ParabolicC2HolderSpace α E ℝ hT) {A : ℝ} (hA : 0 ≤ A)
     (hstep : ∀ (s d N : ℝ) (hs : 0 < s) (hsT : s < T) (hd : 0 < d) (hdT : d < T), d = 2 * s →
@@ -325,16 +341,18 @@ section Euclidean
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {lam Lam : ℝ}
 
-/-- **Interior Schauder estimate at positive times.** For `0 < α < 1`, ellipticity constants
-`λ > 0` and `Λ`, a bound `K` on the Hölder norms of the coefficients and a bound `T₀` on the
-horizon, there is a constant `C` such that on `ℝⁿ × [0, T]`, `T ≤ T₀`, every
-`u ∈ C_b^{2+α,1+α/2}` and every `0 < δ < T` satisfy
+/-- *Interior Schauder estimate at positive times.* For $`0 < \alpha < 1`, ellipticity constants
+$`\lambda > 0` and $`\Lambda`, a bound {lean}`K` on the Hölder norms of the coefficients and a bound
+{lean}`T₀` on the horizon, there is a constant $`C` such that on $`\mathbb{R}^n \times [0, T]`,
+$`T \le T_0`, every $`u \in C_b^{2+\alpha,1+\alpha/2}` and every $`0 < \delta < T` satisfy
 
-`δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≤ C (‖P u‖_{α,par} + ‖u‖_∞)`,
+$`\delta^{1 + \alpha/2} \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \le C (\|P u\|_{\alpha,\mathrm{par}} + \|u\|_\infty)`,
 
-where `‖u‖_{2+α,par;[δ,T]}` is the norm of the restriction of `u` to `ℝⁿ × [δ, T]` and
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. Unlike the global Schauder estimate, the right side
-does not involve the `C^{2,α}` norm of the initial values. -/
+where $`\|u\|_{2+\alpha,\mathrm{par};[\delta,T]}` is the norm of the restriction of $`u` to
+$`\mathbb{R}^n \times [\delta, T]` and
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. Unlike the global
+Schauder estimate, the right side does not involve the $`C^{2,\alpha}` norm of the initial values.
+-/
 theorem exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL_add_norm_valueL (hα₀ : 0 < α)
     (hα₁ : α < 1) (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -376,15 +394,16 @@ theorem exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL_add_norm_v
     hsT (hsT.le.trans (by exact_mod_cast hTT₀)) hχ₀ hχ₁ hχ01 hD hK₀ hχt₀ hK₁ hK₂ u hr hr' hN
   rwa [← euclideanParabolicOperatorL_def] at h
 
-/-- **Interior Schauder estimate at positive times, from the initial values.** For `0 < α < 1`,
-ellipticity constants `λ > 0` and `Λ`, a bound `K` on the Hölder norms of the coefficients and a
-bound `T₀` on the horizon, there is a constant `C` such that on `ℝⁿ × [0, T]`, `T ≤ T₀`, every
-`u ∈ C_b^{2+α,1+α/2}` with `|u(·, 0)| ≤ M` and every `0 < δ < T` satisfy
+/-- *Interior Schauder estimate at positive times, from the initial values.* For $`0 < \alpha < 1`,
+ellipticity constants $`\lambda > 0` and $`\Lambda`, a bound {lean}`K` on the Hölder norms of the
+coefficients and a bound {lean}`T₀` on the horizon, there is a constant $`C` such that on
+$`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, every $`u \in C_b^{2+\alpha,1+\alpha/2}` with
+$`|u(\cdot, 0)| \le M` and every $`0 < \delta < T` satisfy
 
-`δ^(1 + α/2) ‖u‖_{2+α,par;[δ,T]} ≤ C (‖P u‖_{α,par} + M)`,
+$`\delta^{1 + \alpha/2} \|u\|_{2+\alpha,\mathrm{par};[\delta,T]} \le C (\|P u\|_{\alpha,\mathrm{par}} + M)`,
 
-where `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. Only the supremum of the initial values enters,
-not their `C^{2,α}` norm. -/
+where $`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. Only the
+supremum of the initial values enters, not their $`C^{2,\alpha}` norm. -/
 theorem exists_rpow_mul_norm_restrictL_le_euclideanParabolicOperatorL (hα₀ : 0 < α) (hα₁ : α < 1)
     (hlam : 0 < lam) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →

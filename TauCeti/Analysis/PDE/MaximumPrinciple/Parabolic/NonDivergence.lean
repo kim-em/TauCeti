@@ -7,80 +7,95 @@ module
 
 public import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parabolic maximum principle on a bounded cylinder with variable coefficients
 
-Let `K` be a compact subset of `ℝⁿ = EuclideanSpace ℝ ι` and `T` a time. On the space-time
-cylinder `[0, T] × K` consider the parabolic operator in non-divergence form
+Let $`K` be a compact subset of $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`
+and $`T` a time. On the space-time cylinder $`[0, T] \times K` consider the parabolic operator in
+non-divergence form
 
-`P u = ∂ₜu - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - \sum_{ij} a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-with time-dependent coefficients `a : ℝ → ℝⁿ → Matrix ι ι ℝ`, `b : ℝ → ℝⁿ → ℝⁿ` and
-`c : ℝ → ℝⁿ → ℝ`. As in `TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace`, a function
-`u : ℝ → ℝⁿ → ℝ` has time first, `∂ᵢ∂ⱼu` at `(t, x)` is
-`fderiv ℝ (fderiv ℝ (u t)) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)`, `bⁱ ∂ᵢu`
-is `fderiv ℝ (u t) x (b t x)` and `∂ₜu` is `deriv (fun s ↦ u s x) t`.
+with time-dependent coefficients
+$`a : \mathbb{R} \to \mathbb{R}^n \to \operatorname{Matrix}(\iota, \iota, \mathbb{R})`,
+$`b : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}^n` and
+$`c : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`. As in
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace`, a function
+$`u : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}` has time first, $`\partial_i \partial_j u` at
+$`(t, x)` is
+$`\operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, u(t)), x, \operatorname{EuclideanSpace.single}(i, 1), \operatorname{EuclideanSpace.single}(j, 1))`,
+$`b^i \partial_i u` is $`\operatorname{fderiv}(\mathbb{R}, u(t), x, b(t, x))` and $`\partial_t u` is
+$`\operatorname{deriv}(s \mapsto u(s, x), t)`.
 
-The **parabolic boundary** of the cylinder is its bottom `{0} × K` together with its lateral side
-`[0, T] × frontier K`. The functions considered are continuous on the closed cylinder, `C²` in
-space and differentiable in time on the open cylinder `(0, T) × interior K`. Of the coefficients
-only the following is asked, on the open cylinder: `a(t, x)` has nonnegative quadratic form
-(degenerate ellipticity; `a` need not be symmetric), and `c` is bounded above. Nothing is asked of
-the drift `b`, and no regularity or measurability of any coefficient is needed, since the argument
-is pointwise.
+The *parabolic boundary* of the cylinder is its bottom $`\{0\} \times K` together with its lateral
+side $`[0, T] \times \operatorname{frontier}(K)`. The functions considered are continuous on the
+closed cylinder, $`C^2` in space and differentiable in time on the open cylinder
+$`(0, T) \times \operatorname{interior}(K)`. Of the coefficients only the following is asked, on the
+open cylinder: $`a(t, x)` has nonnegative quadratic form (degenerate ellipticity; $`a` need not be
+symmetric), and $`c` is bounded above. Nothing is asked of the drift $`b`, and no regularity or
+measurability of any coefficient is needed, since the argument is pointwise.
 
-* If `c ≤ 0` and `P u ≤ 0`, then every nonnegative bound `m` for `u` on the parabolic boundary
-  bounds `u` on the whole cylinder; without a zeroth-order term every bound `m` does.
-* If `c ≤ γ` with `0 ≤ γ`, `P u ≤ F` and `u ≤ M` on the parabolic boundary, where `0 ≤ M` and
-  `0 ≤ F`, then `u(t, x) ≤ exp (γ t) (M + t F)`. Applied to `-u` it gives the two-sided bound
-  `|u(t, x)| ≤ exp (γ t) (M + t F)` for `|P u| ≤ F` and `|u| ≤ M` on the parabolic boundary.
+* If $`c \le 0` and $`P u \le 0`, then every nonnegative bound $`m` for $`u` on the parabolic
+  boundary bounds $`u` on the whole cylinder; without a zeroth-order term every bound $`m` does.
+* If $`c \le \gamma` with $`0 \le \gamma`, $`P u \le F` and $`u \le M` on the parabolic boundary,
+  where $`0 \le M` and $`0 \le F`, then $`u(t, x) \le \exp(\gamma(t), M + t(F))`. Applied to $`-u`
+  it gives the two-sided bound $`|u(t, x)| \le \exp (\gamma t) (M + t F)` for $`|P u| \le F` and
+  $`|u| \le M` on the parabolic boundary.
 * The comparison principle and uniqueness for the initial-boundary value problem follow, for
   every zeroth-order coefficient that is bounded above.
 
-The heat operator `∂ₜ - Δ - b·∇` on a compact subset of an arbitrary finite-dimensional inner
-product space is treated in `TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic`, and the
-whole-space problem, where the boundedness of `u` replaces the lateral boundary condition, in
-`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace`.
+The heat operator $`\partial_t - \Delta - b \cdot \nabla` on a compact subset of an arbitrary
+finite-dimensional inner product space is treated in
+{module}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Basic`, and the whole-space problem, where
+the boundedness of $`u` replaces the lateral boundary condition, in
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeSpace`.
 
 ## The argument
 
-For `ε > 0` the function `u - εt` cannot attain its maximum over `[0, τ] × K` (for `τ < T`) at a
-point `(t₀, x₀)` of the open cylinder where it exceeds the bound `m ≥ 0`: there `u > 0`, so
-`c u ≤ 0`; `x₀` is a spatial local maximum, so the gradient vanishes and
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ 0` (`TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos_of_isLocalMax`); and `t₀` is a
-maximum from the left, so `∂ₜu ≥ ε`, contradicting `P u ≤ 0`. Letting `ε → 0` gives the bound
-for `t < T`, and continuity carries it to the top; this part of the argument is shared with the
-heat operator as `TauCeti.le_of_deriv_nonpos_of_isLocalMax_le_parabolicBoundary`. The
-perturbation `εt` does not depend on the space variable, which is why neither a lower ellipticity
-constant nor a bound on `b` is needed.
-The general bound follows by applying this to `exp (-γ t) u - (M + t F)`, which satisfies
-`P w ≤ 0` for the zeroth-order coefficient `c - γ ≤ 0`
-(`TauCeti.PDE.deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_of_eq_exp_neg_mul_mul_sub`).
+For $`\varepsilon > 0` the function $`u - \varepsilon t` cannot attain its maximum over
+$`[0, \tau] \times K` (for $`\tau < T`) at a point $`(t_0, x_0)` of the open cylinder where it
+exceeds the bound $`m \ge 0`: there $`u > 0`, so $`c u \le 0`; $`x_0` is a spatial local maximum, so
+the gradient vanishes and $`\sum_{ij} a^{ij} \partial_i \partial_j u \le 0`
+({name}`TauCeti.PDE.sum_mul_fderiv_fderiv_nonpos_of_isLocalMax`); and $`t_0` is a maximum from the
+left, so $`\partial_t u \ge \varepsilon`, contradicting $`P u \le 0`. Letting $`\varepsilon \to 0`
+gives the bound for $`t < T`, and continuity carries it to the top; this part of the argument is
+shared with the heat operator as
+{name}`TauCeti.le_of_deriv_nonpos_of_isLocalMax_le_parabolicBoundary`. The perturbation
+$`\varepsilon t` does not depend on the space variable, which is why neither a lower ellipticity
+constant nor a bound on $`b` is needed. The general bound follows by applying this to
+$`\exp(-\gamma t)\, u - (M + t F)`, which satisfies $`P w \le 0` for the zeroth-order coefficient
+$`c - \gamma \le 0`
+({forward}`TauCeti.PDE.deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_of_eq_exp_neg_mul_mul_sub`).
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_of_eq_exp_neg_mul_mul_sub`: the exponential
-  change of variables, pointwise.
-* `le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_parabolicBoundary`: the **weak
-  maximum principle** for `P` when `c ≤ 0`.
-* `le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_le_parabolicBoundary`: the weak maximum
-  principle for `∂ₜ - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼ - bⁱ ∂ᵢ`, with no zeroth-order term.
-* `le_exp_mul_mul_add_mul_of_le_parabolicBoundary`:
-  **the a priori bound** `u ≤ exp (γ t) (M + t F)`.
-* `abs_le_exp_mul_mul_add_mul_of_abs_le_parabolicBoundary`:
+* {forward (full := TauCeti.PDE.deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_of_eq_exp_neg_mul_mul_sub)}`deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_of_eq_exp_neg_mul_mul_sub`:
+  the exponential change of variables, pointwise.
+* {forward (full := TauCeti.PDE.le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_parabolicBoundary)}`le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_parabolicBoundary`:
+  the *weak maximum principle* for $`P` when $`c \le 0`.
+* {forward (full := TauCeti.PDE.le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_le_parabolicBoundary)}`le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_le_parabolicBoundary`:
+  the weak maximum principle for
+  $`\partial_t - \sum_{ij} a^{ij} \partial_i \partial_j - b^i \partial_i`, with no zeroth-order
+  term.
+* {forward (full := TauCeti.PDE.le_exp_mul_mul_add_mul_of_le_parabolicBoundary)}`le_exp_mul_mul_add_mul_of_le_parabolicBoundary`:
+  *the a priori bound* $`u \le \exp(\gamma(t), M + t(F))`.
+* {forward (full := TauCeti.PDE.abs_le_exp_mul_mul_add_mul_of_abs_le_parabolicBoundary)}`abs_le_exp_mul_mul_add_mul_of_abs_le_parabolicBoundary`:
   the two-sided a priori bound.
-* `le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_parabolicBoundary`:
-  **the comparison principle**.
-* `eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_parabolicBoundary`:
+* {forward (full := TauCeti.PDE.le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_parabolicBoundary)}`le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_parabolicBoundary`:
+  *the comparison principle*.
+* {forward (full := TauCeti.PDE.eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_parabolicBoundary)}`eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_parabolicBoundary`:
   uniqueness for the initial-boundary value problem.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 7.1.4, Theorems 8 and 9.
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 7.1.4, Theorems 8 and 9.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 1.
 -/
 
 public section
@@ -95,10 +110,10 @@ open Matrix Set
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The exponential change of variables.** If `P u ≤ F` at `(t, x)` with `c ≤ γ` there, then
-`w = exp (-γ t) u - (M + t F)` satisfies `P w ≤ 0` at `(t, x)` for the zeroth-order coefficient
-`c - γ`, provided `0 ≤ γ t`, `0 ≤ M + t F` and `0 ≤ F`. Here `A` and `v` are the values of the
-principal and drift coefficients at `(t, x)`. -/
+/-- *The exponential change of variables.* If $`P u \le F` at $`(t, x)` with $`c \le \gamma` there,
+then $`w = \exp(-\gamma t)\, u - (M + t F)` satisfies $`P w \le 0` at $`(t, x)` for the zeroth-order
+coefficient $`c - \gamma`, provided $`0 \le \gamma t`, $`0 \le M + t F` and $`0 \le F`. Here
+{lean}`A` and {lean}`v` are the values of the principal and drift coefficients at $`(t, x)`. -/
 theorem deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_of_eq_exp_neg_mul_mul_sub
     {A : Matrix ι ι ℝ} {u w : ℝ → EuclideanSpace ℝ ι → ℝ} {c γ M F t : ℝ} {x v : EuclideanSpace ℝ ι}
     (hw : ∀ s y, w s y = Real.exp (-(γ * s)) * u s y - (M + s * F))
@@ -133,8 +148,8 @@ variable {K : Set (EuclideanSpace ℝ ι)} {T : ℝ} {a : ℝ → EuclideanSpace
   {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : ℝ → EuclideanSpace ℝ ι → ℝ}
   {u v : ℝ → EuclideanSpace ℝ ι → ℝ}
 
-/-- The weak maximum principle for `P` under the pointwise sign condition `c u ≤ 0` wherever
-`u > m`, from which both public forms follow. -/
+/-- The weak maximum principle for $`P` under the pointwise sign condition $`c u \le 0` wherever
+$`u > m`, from which both public forms follow. -/
 private theorem le_of_deriv_le_of_mul_nonpos (hK : IsCompact K)
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ∀ ξ : EuclideanSpace ℝ ι,
       0 ≤ (a t x).toQuadraticForm' ξ) {m : ℝ}
@@ -159,14 +174,16 @@ private theorem le_of_deriv_le_of_mul_nonpos (hK : IsCompact K)
         hcu ht hx hlt])
     hinit hlat
 
-/-- **The weak maximum principle for parabolic equations in non-divergence form.**
+/-- *The weak maximum principle for parabolic equations in non-divergence form.*
 
-Let `K` be compact, and on the open cylinder `(0, T) × interior K` let `a(t, x)` have nonnegative
-quadratic form and `c ≤ 0`. Suppose `u` is continuous on the closed cylinder `[0, T] × K`, is `C²`
-in space and differentiable in time on the open cylinder, and is a subsolution there:
-`∂ₜu ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u`. If `u ≤ m` on the parabolic boundary, that is on the bottom
-`{0} × K` and on the lateral side `[0, T] × frontier K`, and `0 ≤ m`, then `u ≤ m` on all of
-`[0, T] × K`. No bound on the drift `b` and no lower ellipticity constant are needed. -/
+Let {lean}`K` be compact, and on the open cylinder $`(0, T) \times \operatorname{interior}(K)` let
+$`a(t, x)` have nonnegative quadratic form and $`c \le 0`. Suppose {lean}`u` is continuous on the
+closed cylinder $`[0, T] \times K`, is $`C^2` in space and differentiable in time on the open
+cylinder, and is a subsolution there:
+$`\partial_t u \le \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`. If $`u \le m`
+on the parabolic boundary, that is on the bottom $`\{0\} \times K` and on the lateral side
+$`[0, T] \times \operatorname{frontier}(K)`, and $`0 \le m`, then $`u \le m` on all of
+$`[0, T] \times K`. No bound on the drift {lean}`b` and no lower ellipticity constant are needed. -/
 theorem le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_parabolicBoundary
     (hK : IsCompact K)
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ∀ ξ : EuclideanSpace ℝ ι,
@@ -186,10 +203,11 @@ theorem le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_parabolicBoun
     (fun _ ht _ hx hlt ↦ mul_nonpos_of_nonpos_of_nonneg (hc ht hx) (hm.trans hlt.le))
     hcont hcd hdiff hsub hinit hlat
 
-/-- **The weak maximum principle without a zeroth-order term.** Under the hypotheses of
-`le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_parabolicBoundary` with `c = 0`, a
-subsolution `∂ₜu ≤ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu` is bounded on `[0, T] × K` by every bound `m` it
-satisfies on the parabolic boundary, with no sign condition on `m`. -/
+/-- *The weak maximum principle without a zeroth-order term.* Under the hypotheses of
+{name}`le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_parabolicBoundary` with $`c = 0`,
+a subsolution $`\partial_t u \le \sum_{ij} a^{ij} \partial_i \partial_j u + b^i \partial_i u` is
+bounded on $`[0, T] \times K` by every bound {lean}`m` it satisfies on the parabolic boundary, with
+no sign condition on {lean}`m`. -/
 theorem le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_le_parabolicBoundary (hK : IsCompact K)
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ∀ ξ : EuclideanSpace ℝ ι,
       0 ≤ (a t x).toQuadraticForm' ξ) {m : ℝ}
@@ -206,13 +224,14 @@ theorem le_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_le_parabolicBoundary (hK
   le_of_deriv_le_of_mul_nonpos (c := 0) hK ha (fun _ _ _ _ _ ↦ by simp) hcont hcd hdiff
     (fun _ ht _ hx ↦ by simpa using hsub ht hx) hinit hlat
 
-/-- **The a priori bound for parabolic equations on a bounded cylinder.** Let
-`P u = ∂ₜu - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` where, on the open cylinder `(0, T) × interior K` over
-a compact `K`, the matrix `a(t, x)` has nonnegative quadratic form and `c(t, x) ≤ γ` with
-`0 ≤ γ`. Let `u` be continuous on `[0, T] × K`, `C²` in space and differentiable in time on the
-open cylinder, with `P u ≤ F` there, and let `u ≤ M` on the parabolic boundary
-`({0} × K) ∪ ([0, T] × frontier K)`, where `0 ≤ M` and `0 ≤ F`. Then
-`u(t, x) ≤ exp (γ t) (M + t F)` on `[0, T] × K`. -/
+/-- *The a priori bound for parabolic equations on a bounded cylinder.* Let
+$`P u = \partial_t u - \sum_{ij} a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` where, on
+the open cylinder $`(0, T) \times \operatorname{interior}(K)` over a compact {lean}`K`, the matrix
+$`a(t, x)` has nonnegative quadratic form and $`c(t, x) \le \gamma` with $`0 \le \gamma`. Let
+{lean}`u` be continuous on $`[0, T] \times K`, $`C^2` in space and differentiable in time on the
+open cylinder, with $`P u \le F` there, and let $`u \le M` on the parabolic boundary
+$`(\{0\} \times K) \cup ([0, T] \times \operatorname{frontier}(K))`, where $`0 \le M` and
+$`0 \le F`. Then $`u(t, x) \le \exp(\gamma(t), M + t(F))` on $`[0, T] \times K`. -/
 theorem le_exp_mul_mul_add_mul_of_le_parabolicBoundary
     (hK : IsCompact K)
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ∀ ξ : EuclideanSpace ℝ ι,
@@ -260,11 +279,11 @@ theorem le_exp_mul_mul_add_mul_of_le_parabolicBoundary
   have h := hwle ht hx
   rwa [hw, sub_nonpos, Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)] at h
 
-/-- **The two-sided a priori bound on a bounded cylinder.** Under the hypotheses on `a` and `c`
-of `le_exp_mul_mul_add_mul_of_le_parabolicBoundary`,
-a function `u` that is continuous on `[0, T] × K`, `C²` in space and differentiable in time on the
-open cylinder, with `|P u| ≤ F` there and `|u| ≤ M` on the parabolic boundary, satisfies
-`|u(t, x)| ≤ exp (γ t) (M + t F)` on `[0, T] × K`. -/
+/-- *The two-sided a priori bound on a bounded cylinder.* Under the hypotheses on {lean}`a` and
+{lean}`c` of {name}`le_exp_mul_mul_add_mul_of_le_parabolicBoundary`, a function {lean}`u` that is
+continuous on $`[0, T] \times K`, $`C^2` in space and differentiable in time on the open cylinder,
+with $`|P u| \le F` there and $`|u| \le M` on the parabolic boundary, satisfies
+$`|u(t, x)| \le \exp (\gamma t) (M + t F)` on $`[0, T] \times K`. -/
 theorem abs_le_exp_mul_mul_add_mul_of_abs_le_parabolicBoundary
     (hK : IsCompact K)
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ∀ ξ : EuclideanSpace ℝ ι,
@@ -308,12 +327,13 @@ theorem abs_le_exp_mul_mul_add_mul_of_abs_le_parabolicBoundary
   simp only [Pi.neg_apply] at hge
   exact abs_le.mpr ⟨by linarith, hle⟩
 
-/-- **The comparison principle for parabolic equations on a bounded cylinder.** Let `a(t, x)` have
-nonnegative quadratic form and let `c` be bounded above on the open cylinder
-`(0, T) × interior K` over a compact `K`. Let `u` and `v` be continuous on `[0, T] × K`, `C²` in
-space and differentiable in time on the open cylinder. If `P u ≤ P v` there and `u ≤ v` on the
-parabolic boundary `({0} × K) ∪ ([0, T] × frontier K)`, then `u ≤ v` on `[0, T] × K`. No sign
-condition on `c` is needed. -/
+/-- *The comparison principle for parabolic equations on a bounded cylinder.* Let $`a(t, x)` have
+nonnegative quadratic form and let {lean}`c` be bounded above on the open cylinder
+$`(0, T) \times \operatorname{interior}(K)` over a compact {lean}`K`. Let {lean}`u` and {lean}`v` be
+continuous on $`[0, T] \times K`, $`C^2` in space and differentiable in time on the open cylinder.
+If $`P u \le P v` there and $`u \le v` on the parabolic boundary
+$`(\{0\} \times K) \cup ([0, T] \times \operatorname{frontier}(K))`, then $`u \le v` on
+$`[0, T] \times K`. No sign condition on {lean}`c` is needed. -/
 theorem le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_parabolicBoundary
     (hK : IsCompact K)
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ∀ ξ : EuclideanSpace ℝ ι,
@@ -362,11 +382,12 @@ theorem le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_parabo
   rw [hw, mul_zero, add_zero, mul_zero] at this
   linarith
 
-/-- **Uniqueness for the initial-boundary value problem on a bounded cylinder.** With `a` and `c`
-as in `le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_parabolicBoundary`, two
-functions that are continuous on `[0, T] × K`, `C²` in space and differentiable in time on the
-open cylinder, with `P u = P v` there and `u = v` on the parabolic boundary, agree on
-`[0, T] × K`. -/
+/-- *Uniqueness for the initial-boundary value problem on a bounded cylinder.* With {lean}`a` and
+{lean}`c` as in
+{name}`le_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_le_parabolicBoundary`, two
+functions that are continuous on $`[0, T] \times K`, $`C^2` in space and differentiable in time on
+the open cylinder, with $`P u = P v` there and $`u = v` on the parabolic boundary, agree on
+$`[0, T] \times K`. -/
 theorem eqOn_of_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_of_eqOn_parabolicBoundary
     (hK : IsCompact K)
     (ha : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ ⦃x⦄, x ∈ interior K → ∀ ξ : EuclideanSpace ℝ ι,

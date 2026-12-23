@@ -12,67 +12,73 @@ import TauCeti.Analysis.Normed.Lp.SmoothApprox
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Hessian
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
 import TauCeti.MeasureTheory.Function.Lp.Integral.BoundedSmul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Hessian Fourier multiplier and the Riesz transforms of the Newtonian potential
 
-For `v, w ∈ ℝⁿ`, the Fourier multiplier `T_{m_{v,w}}` on `L²(ℝⁿ, F)` with symbol
-`m_{v,w}(ξ) = ⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` (`TauCeti.hessianSymbolLp`) is the operator `∂_v ∂_w Δ⁻¹`
-(`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`). This file shows that for
-`n ≥ 3` it is a singular integral operator whose kernel is the Hessian of the Newtonian kernel
-`Gₙ = TauCeti.newtonianKernel n`: if `f ∈ L²` vanishes off a compact set `s`, then for almost
-every `x ∉ s`
+For $`v, w \in \mathbb{R}^n`, the Fourier multiplier $`T_{m_{v,w}}` on $`L^2(\mathbb{R}^n, F)` with
+symbol $`m_{v,w}(\xi) = \langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2`
+({name}`TauCeti.hessianSymbolLp`) is the operator $`\partial_v \partial_w \Delta^{-1}`
+({name}`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`). This file shows that for
+$`n \ge 3` it is a singular integral operator whose kernel is the Hessian of the Newtonian kernel
+$`G_n`, that is {name}`TauCeti.newtonianKernel` at $`n`: if $`f \in L^2` vanishes off a compact set
+$`s`, then for almost every $`x \notin s`
 
-`T_{m_{v,w}} f (x) = -∫ D²Gₙ(x - y)(v, w) f(y) dy`
+$`T_{m_{v,w}} f(x) = -\int D^2G_n(x - y)(v, w) f(y) \, dy`
 
-(`TauCeti.ae_fourierMultiplierCLM_hessianSymbolLp_eq_neg_integral`). Together with the size and
-smoothness estimates of `D²Gₙ` (`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_le`,
-`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_sub_le`), this is the kernel representation that
-the Calderón–Zygmund theory asks of an `L²`-bounded operator before it bounds the operator on
-`Lᵖ`, `1 < p < ∞`; for `T_{m_{v,w}}` that bound is the estimate `‖∂_v ∂_w u‖_p ≤ C ‖Δu‖_p`.
+({forward}`TauCeti.ae_fourierMultiplierCLM_hessianSymbolLp_eq_neg_integral`). Together with the size
+and smoothness estimates of $`D^2G_n` ({name}`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_le`,
+{name}`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_sub_le`), this is the kernel representation
+that the Calderón–Zygmund theory asks of an $`L^2`-bounded operator before it bounds the operator on
+$`L^p`, $`1 < p < \infty`; for $`T_{m_{v,w}}` that bound is the estimate
+$`\|\partial_v \partial_w u\|_p \le C \|\Delta u\|_p`.
 
 ## The argument
 
-For `φ` smooth with compact support, the Newtonian potential `u = Gₙ ⋆ φ` solves `-Δu = φ`, so
-`T_{m_{v,w}} φ` should be `-∂_v ∂_w u`. The identity `∂_v ∂_w = T_{m_{v,w}} ∘ Δ` holds on Schwartz
-functions, and `u` is not one, but the identity extends to smooth solutions of Poisson's equation
-that grow slowly enough at infinity
-(`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`).
-For `n ≥ 3` the potential decays: `u = O(‖x‖ ^ (2 - n))` and `Du = O(‖x‖ ^ (1 - n))`
-(`TauCeti.norm_newtonianKernel_convolution_le`,
-`TauCeti.norm_fderiv_newtonianKernel_convolution_le`). In dimension one `u` grows linearly
-(`TauCeti.norm_newtonianKernel_one_convolution_le`) and `Du` is bounded, which is still slow
-enough. Hence `T_{m_{v,w}} φ = -∂_v ∂_w u` almost everywhere for `n = 1` and `n ≥ 3`
-(`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp`). Since `T_{m_{v,w}} = -R_v R_w` for
-the Riesz transforms, this gives `D²u(v, w) = R_v R_w φ`
-(`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel`).
+For $`\varphi` smooth with compact support, the Newtonian potential $`u = G_n \star \varphi` solves
+$`-\Delta u = \varphi`, so $`T_{m_{v,w}} \varphi` should be $`-\partial_v \partial_w u`. The
+identity $`\partial_v \partial_w = T_{m_{v,w}} \circ \Delta` holds on Schwartz functions, and $`u`
+is not one, but the identity extends to smooth solutions of Poisson's equation that grow slowly
+enough at infinity
+({name}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`). For
+$`n \ge 3` the potential decays: $`u = O(\|x\|^{2 - n})` and $`Du = O(\|x\|^{1 - n})`
+({name}`TauCeti.norm_newtonianKernel_convolution_le`,
+{name}`TauCeti.norm_fderiv_newtonianKernel_convolution_le`). In dimension one $`u` grows linearly
+({name}`TauCeti.norm_newtonianKernel_one_convolution_le`) and $`Du` is bounded, which is still slow
+enough. Hence $`T_{m_{v,w}} \varphi = -\partial_v \partial_w u` almost everywhere for $`n = 1` and
+$`n \ge 3` ({forward}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp`). Since
+$`T_{m_{v,w}} = -R_v R_w` for the Riesz transforms, this gives $`D^2u(v, w) = R_v R_w \varphi`
+({forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel`).
 
-Off the support of `φ`, integrating by parts twice moves the derivatives from `φ` onto the
-kernel: `D²u(x)(v, w) = ∫ D²Gₙ(x - y)(v, w) φ(y) dy`
-(`TauCeti.iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport`). A general
-`f ∈ L²` vanishing off `s` is the `L²` limit of smooth functions supported in shrinking
-thickenings of `s`
-(`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`).
-For `x ∉ s` the kernel is bounded on a fixed thickening of `s`, so the kernel integrals converge
-(`TauCeti.tendsto_integral_smul_of_tendsto_eLpNorm_sub`), while `T_{m_{v,w}}` of the approximations
-converges almost everywhere along a subsequence.
+Off the support of $`\varphi`, integrating by parts twice moves the derivatives from $`\varphi` onto
+the kernel: $`D^2u(x)(v, w) = \int D^2G_n(x - y)(v, w) \varphi(y) \, dy`
+({name}`TauCeti.iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport`). A general
+$`f \in L^2` vanishing off $`s` is the $`L^2` limit of smooth functions supported in shrinking
+thickenings of $`s` ({name}`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`). For
+$`x \notin s` the kernel is bounded on a fixed thickening of $`s`, so the kernel integrals converge
+({name}`TauCeti.tendsto_integral_smul_of_tendsto_eLpNorm_sub`), while $`T_{m_{v,w}}` of the
+approximations converges almost everywhere along a subsequence.
 
 ## Main declarations
 
-* `TauCeti.iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport`: the second
-  derivatives of the Newtonian potential off the support of the density.
-* `TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp`: `T_{m_{v,w}} φ = -D²(Gₙ ⋆ φ)(v, w)`
-  for `φ` smooth with compact support, `n = 1` or `n ≥ 3`.
-* `TauCeti.coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel`:
-  `D²(Gₙ ⋆ φ)(v, w) = R_v R_w φ` for `n = 1` and `n ≥ 3`.
-* `TauCeti.ae_fourierMultiplierCLM_hessianSymbolLp_eq_neg_integral`: the kernel representation of
-  `T_{m_{v,w}}` off the support of its argument.
+* {name}`TauCeti.iteratedFDeriv_two_newtonianKernel_convolution_apply_of_notMem_tsupport`: the
+  second derivatives of the Newtonian potential off the support of the density.
+* {forward}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp`:
+  $`T_{m_{v,w}} \varphi = -D^2(G_n \star \varphi)(v, w)` for $`\varphi` smooth with compact support,
+  $`n = 1` or $`n \ge 3`.
+* {forward}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel`:
+  $`D^2(G_n \star \varphi)(v, w) = R_v R_w \varphi` for $`n = 1` and $`n \ge 3`.
+* {forward}`TauCeti.ae_fourierMultiplierCLM_hessianSymbolLp_eq_neg_integral`: the kernel
+  representation of $`T_{m_{v,w}}` off the support of its argument.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.4 and Section 9.4.
 -/
 
@@ -89,12 +95,12 @@ variable {n : ℕ}
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : EuclideanSpace ℝ (Fin n) → F}
 
-/-- For `n = 1` and for `n ≥ 3`, the Newtonian potential `u = Gₙ ⋆ φ` of a continuous `φ` with
-compact support satisfies the growth conditions of
-`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`:
-`‖x‖ ^ (n/2 - 2) ‖u x‖ → 0` and `‖x‖ ^ (n/2 - 1) ‖Du x‖ → 0` at infinity. For `n ≥ 3` this is the
-decay `u = O(‖x‖ ^ (2 - n))`, `Du = O(‖x‖ ^ (1 - n))`; for `n = 1` the potential grows linearly
-and its derivative is bounded. -/
+/-- For $`n = 1` and for $`n \ge 3`, the Newtonian potential $`u = G_n \star \varphi` of a
+continuous {lean}`φ` with compact support satisfies the growth conditions of
+{name}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`:
+$`\|x\|^{n/2 - 2} \|u x\| \to 0` and $`\|x\|^{n/2 - 1} \|Du(x)\| \to 0` at infinity. For $`n \ge 3`
+this is the decay $`u = O(\|x\|^{2 - n})`, $`Du = O(\|x\|^{1 - n})`; for $`n = 1` the potential
+grows linearly and its derivative is bounded. -/
 private theorem tendsto_newtonianKernel_convolution_growth (hn : n = 1 ∨ 3 ≤ n)
     (hφ : Continuous φ) (hc : HasCompactSupport φ) :
     Tendsto (fun x => ‖x‖ ^ ((Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) : ℝ) / 2 - 2) *
@@ -148,8 +154,8 @@ private theorem tendsto_newtonianKernel_convolution_growth (hn : n = 1 ∨ 3 ≤
           gcongr
       _ = _ := by ring
 
-/-- Away from a closed set `s`, the kernel `y ↦ D²Gₙ(x - y)(v, w)` is continuous and bounded on a
-closed thickening of `s`. -/
+/-- Away from a closed set {lean}`s`, the kernel $`y \mapsto D^2G_n(x - y)(v, w)` is continuous and
+bounded on a closed thickening of {lean}`s`. -/
 private theorem exists_continuousOn_norm_le_cthickening {s : Set (EuclideanSpace ℝ (Fin n))}
     (hs : IsClosed s) {x : EuclideanSpace ℝ (Fin n)} (hx : x ∉ s) (v w : EuclideanSpace ℝ (Fin n)) :
     ∃ η > 0, x ∉ cthickening η s ∧ ∃ B, 0 ≤ B ∧
@@ -191,13 +197,15 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteS
 
 open scoped Laplacian LineDeriv SchwartzMap
 
-/-- **The Hessian multiplier on smooth functions with compact support.** For `n = 1` or `n ≥ 3`
-and `φ` smooth with compact support on `ℝⁿ`, the Fourier multiplier `T_{m_{v,w}}` with symbol
-`⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` sends `φ` to `-D²(Gₙ ⋆ φ)(v, w)`. Since `-Δ (Gₙ ⋆ φ) = φ`, this says that
-`T_{m_{v,w}} = ∂_v ∂_w Δ⁻¹` on such functions, with `Δ⁻¹` given by the Newtonian potential.
+/-- *The Hessian multiplier on smooth functions with compact support.* For $`n = 1` or $`n \ge 3`
+and {lean}`φ` smooth with compact support on $`\mathbb{R}^n`, the Fourier multiplier $`T_{m_{v,w}}`
+with symbol $`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` sends {lean}`φ` to
+$`-D^2(G_n \star \varphi)(v, w)`. Since $`-\Delta (G_n \star \varphi) = \varphi`, this says that
+$`T_{m_{v,w}} = \partial_v \partial_w \Delta^{-1}` on such functions, with $`\Delta^{-1}` given by
+the Newtonian potential.
 
-The Newtonian potential `u = Gₙ ⋆ φ` is not a Schwartz function, but it grows slowly enough for
-`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`. -/
+The Newtonian potential $`u = G_n \star \varphi` is not a Schwartz function, but it grows slowly
+enough for {name}`TauCeti.coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp_of_laplacian_eq_neg`. -/
 theorem coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp (hn : n = 1 ∨ 3 ≤ n)
     (hφ : ContDiff ℝ ∞ φ)
     (hc : HasCompactSupport φ) (v w : EuclideanSpace ℝ (Fin n)) :
@@ -210,16 +218,19 @@ theorem coeFn_fourierMultiplierCLM_hessianSymbolLp_toLp (hn : n = 1 ∨ 3 ≤ n)
     (tendsto_newtonianKernel_convolution_growth hn hφ.continuous hc).1
     (tendsto_newtonianKernel_convolution_growth hn hφ.continuous hc).2 v w
 
-/-- **Second derivatives of the Newtonian potential are Riesz transforms.** For `n = 1` or
-`n ≥ 3` and `φ` smooth with compact support on `ℝⁿ`, the Newtonian potential `u = Gₙ ⋆ φ`, the
-solution of `-Δu = φ`, has second derivatives
+/-- *Second derivatives of the Newtonian potential are Riesz transforms.* For $`n = 1` or $`n \ge 3`
+and {lean}`φ` smooth with compact support on $`\mathbb{R}^n`, the Newtonian potential
+$`u = G_n \star \varphi`, the solution of $`-\Delta u = \varphi`, has second derivatives
 
-`D²u(v, w) = R_v R_w φ`
+$`D^2u(v, w) = R_v R_w \varphi`
 
-almost everywhere, where `R_v` is the Riesz transform with symbol `-i ⟪ξ, v⟫ / ‖ξ‖`. On the
-Fourier side both sides have symbol `-⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` times that of `φ`. In dimension one
-`R_v R_w = -⟪v, w⟫` and the identity is `u'' = -φ`; in the plane the logarithmic kernel takes the
-place of `Gₙ` (`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel_comp`). -/
+almost everywhere, where $`R_v` is the Riesz transform with symbol
+$`-i \langle \xi, v \rangle / \|\xi\|`. On the Fourier side both sides have symbol
+$`-\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` times that of {lean}`φ`. In dimension
+one $`R_v R_w = -\langle v, w \rangle` and the identity is $`u'' = -\varphi`; in the plane the
+logarithmic kernel takes the place of $`G_n`
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.FourierMultiplier")}`TauCeti.coeFn_rieszTransform_rieszTransform_toLp_planarNewtonianKernel_comp`).
+-/
 theorem coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel (hn : n = 1 ∨ 3 ≤ n)
     (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) (v w : EuclideanSpace ℝ (Fin n)) :
     rieszTransform F v (rieszTransform F w
@@ -231,15 +242,17 @@ theorem coeFn_rieszTransform_rieszTransform_toLp_newtonianKernel (hn : n = 1 ∨
     (tendsto_newtonianKernel_convolution_growth hn hφ.continuous hc).1
     (tendsto_newtonianKernel_convolution_growth hn hφ.continuous hc).2 v w
 
-/-- **The kernel of the Hessian multiplier.** Let `n ≥ 3` and `v, w ∈ ℝⁿ`, and let `T_{m_{v,w}}`
-be the Fourier multiplier with symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²`, that is `∂_v ∂_w Δ⁻¹`. If `f ∈ L²`
-vanishes almost everywhere off a compact set `s`, then for almost every `x ∉ s`
+/-- *The kernel of the Hessian multiplier.* Let $`n \ge 3` and $`v, w \in \mathbb{R}^n`, and let
+$`T_{m_{v,w}}` be the Fourier multiplier with symbol
+$`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2`, that is
+$`\partial_v \partial_w \Delta^{-1}`. If $`f \in L^2` vanishes almost everywhere off a compact set
+{lean}`s`, then for almost every $`x \notin s`
 
-`T_{m_{v,w}} f (x) = -∫ D²Gₙ(x - y)(v, w) f(y) dy`.
+$`T_{m_{v,w}} f(x) = -\int D^2G_n(x - y)(v, w) f(y) \, dy`.
 
-So off the support of its argument, `T_{m_{v,w}}` is the singular integral operator with kernel
-`-D²Gₙ(x - y)(v, w)`, the Hessian of the Newtonian kernel; the integral converges because the
-kernel is bounded for `y ∈ s` and `x` away from `s`. -/
+So off the support of its argument, $`T_{m_{v,w}}` is the singular integral operator with kernel
+$`-D^2G_n(x - y)(v, w)`, the Hessian of the Newtonian kernel; the integral converges because the
+kernel is bounded for $`y \in s` and $`x` away from {lean}`s`. -/
 theorem ae_fourierMultiplierCLM_hessianSymbolLp_eq_neg_integral (hn : 3 ≤ n)
     (v w : EuclideanSpace ℝ (Fin n)) (f : Lp F 2 (volume : Measure (EuclideanSpace ℝ (Fin n))))
     {s : Set (EuclideanSpace ℝ (Fin n))} (hs : IsCompact s) (hf : ∀ᵐ x, x ∉ s → f x = 0) :

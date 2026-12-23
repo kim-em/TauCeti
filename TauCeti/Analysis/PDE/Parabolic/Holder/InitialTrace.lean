@@ -8,46 +8,53 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.InitialTrace
 import TauCeti.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rate of attainment of the initial trace
 
-Let `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` on the slab `ℝⁿ × [t₀, t₁]`, with degenerate elliptic
-Hölder coefficients bounded by `|aⁱʲ| ≤ Λ`, `|bⁱ| ≤ β` and `|c| ≤ γ`. This file shows that an
-element `u` of `C_b^{2+α,1+α/2}` attains its initial trace `g = u(·, t₀)` at a rate governed only
-by the modulus of continuity of `g`, by `‖P u‖_∞` and by `‖g‖_∞`: if `|P u| ≤ K`, `|g| ≤ M` and
-`g` moves by at most `η` over distances at most `√s`, where `s = t - t₀`, then
+Let $`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` on the slab
+$`\mathbb{R}^n \times [t_0, t_1]`, with degenerate elliptic Hölder coefficients bounded by
+$`|a^{ij}| \le \Lambda`, $`|b^i| \le \beta` and $`|c| \le \gamma`. This file shows that an element
+$`u` of $`C_b^{2+\alpha,1+\alpha/2}` attains its initial trace $`g = u(\cdot, t_0)` at a rate
+governed only by the modulus of continuity of $`g`, by $`\|P u\|_{\infty}` and by $`\|g\|_{\infty}`:
+if $`|P u| \le K`, $`|g| \le M` and $`g` moves by at most $`\eta` over distances at most
+$`\sqrt{s}`, where $`s = t - t_0`, then
 
-`|u(x, t) - g(x)| ≤ C (η + s (M + K))`
+$`|u(x, t) - g(x)| \le C (\eta + s (M + K))`
 
-(`TauCeti.ParabolicC2HolderSpace.exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le`), where
-`C` depends only on the dimension, `t₁ - t₀`, `Λ`, `β` and `γ`. No Hölder norm of `g` or of the
-coefficients enters, so for a uniformly bounded family of solutions with uniformly bounded `P u`
-whose initial traces are uniformly equicontinuous, `u(·, t) → u(·, t₀)` uniformly in the family as
-`t → t₀` (`TauCeti.ParabolicC2HolderSpace.exists_forall_abs_sub_lt_of_uniformEquicontinuous`).
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le`),
+where $`C` depends only on the dimension, $`t_1 - t_0`, $`\Lambda`, $`\beta` and $`\gamma`. No
+Hölder norm of $`g` or of the coefficients enters, so for a uniformly bounded family of solutions
+with uniformly bounded $`P u` whose initial traces are uniformly equicontinuous,
+$`u(\cdot, t) \to u(\cdot, t_0)` uniformly in the family as $`t \to t_0`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_forall_abs_sub_lt_of_uniformEquicontinuous`).
 
 ## The argument
 
-Shifted to start at time `0`, `u` is a bounded classical solution of the coordinate form of `P`
-(`hasDerivAt_slabMk_projIcc_add` and
-`deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolicOperatorL`, in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`), so the modulus estimate for classical
-solutions of `TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.InitialTrace`
-(`exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`)
-applies to it with the nondecreasing modulus `ω(r) = η` for `r ≤ √s` and `ω(r) = η + 2 |M|`
-beyond.
+Shifted to start at time $`0`, $`u` is a bounded classical solution of the coordinate form of $`P`
+({name (full := TauCeti.ParabolicC2HolderSpace.hasDerivAt_slabMk_projIcc_add)}`hasDerivAt_slabMk_projIcc_add`
+and
+{name (full := TauCeti.ParabolicC2HolderSpace.deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolicOperatorL)}`deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq_euclideanParabolicOperatorL`,
+in {module}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`), so the modulus estimate for classical
+solutions of {module}`TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.InitialTrace`
+({name (full := TauCeti.PDE.exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le)}`exists_abs_sub_le_mul_add_mul_of_abs_deriv_sub_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le`)
+applies to it with the nondecreasing modulus $`\omega(r) = \eta` for $`r \le \sqrt{s}` and
+$`\omega(r) = \eta + 2 |M|` beyond.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le`: the
-  rate of attainment of the initial trace.
-* `TauCeti.ParabolicC2HolderSpace.exists_forall_abs_sub_lt_of_uniformEquicontinuous`: uniform
-  attainment for families with uniformly equicontinuous initial traces.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le`:
+  the rate of attainment of the initial trace.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_forall_abs_sub_lt_of_uniformEquicontinuous`:
+  uniform attainment for families with uniformly equicontinuous initial traces.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes (2004), Chapter 4.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Hölder Spaces*, Section 8.1
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes (2004), Chapter 4.
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Hölder Spaces_, Section 8.1
   (the Cauchy problem with continuous initial data).
 -/
 
@@ -60,8 +67,9 @@ namespace TauCeti.ParabolicC2HolderSpace
 open Real Set ParabolicSpaceTime
 open scoped NNReal
 
-/-- A bounded function that moves by at most `η` over distances at most `r₀` has the
-nondecreasing modulus of continuity `ω(r) = η` for `r ≤ r₀` and `ω(r) = η + 2 |M|` beyond. -/
+/-- A bounded function that moves by at most {lean}`η` over distances at most {lean}`r₀` has the
+nondecreasing modulus of continuity $`\omega(r) = \eta` for $`r \le r_0` and
+$`\omega(r) = \eta + 2 |M|` beyond. -/
 private theorem exists_monotoneOn_abs_sub_le_of_dist_le {X : Type*} [PseudoMetricSpace X]
     {g : X → ℝ} {M η r₀ : ℝ} (hη0 : 0 ≤ η) (hM : ∀ x, |g x| ≤ M)
     (hη : ∀ x y, dist x y ≤ r₀ → |g x - g y| ≤ η) :
@@ -78,14 +86,16 @@ private theorem exists_monotoneOn_abs_sub_le_of_dist_le {X : Type*} [PseudoMetri
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- **The rate of attainment of the initial trace.** There is a constant `C`, depending only on
-the dimension, `t₁ - t₀`, `Λ`, `β` and `γ`, with the following property. Let
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` have degenerate elliptic Hölder coefficients on the slab
-`ℝⁿ × [t₀, t₁]` with `|aⁱʲ| ≤ Λ`, `|bⁱ| ≤ β` and `|c| ≤ γ`, and let `u ∈ C_b^{2+α,1+α/2}` satisfy
-`|P u| ≤ K` and `|u(·, t₀)| ≤ M`. If, at a point `(x, t)` of the slab with `s = t - t₀`, the
-initial trace `u(·, t₀)` moves by at most `η` over distances at most `√s`, then
+/-- *The rate of attainment of the initial trace.* There is a constant $`C`, depending only on the
+dimension, $`t_1 - t_0`, {lean}`Λ`, {lean}`β` and {lean}`γ`, with the following property. Let
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` have degenerate
+elliptic Hölder coefficients on the slab $`\mathbb{R}^n \times [t_0, t_1]` with
+$`|a^{ij}| \le \Lambda`, $`|b^i| \le \beta` and $`|c| \le \gamma`, and let
+$`u \in C_b^{2+\alpha,1+\alpha/2}` satisfy $`|P u| \le K` and $`|u(\cdot, t_0)| \le M`. If, at a
+point $`(x, t)` of the slab with $`s = t - t_0`, the initial trace $`u(\cdot, t_0)` moves by at most
+$`\eta` over distances at most $`\sqrt{s}`, then
 
-`|u(x, t) - u(x, t₀)| ≤ C (η + s (M + K))`.
+$`|u(x, t) - u(x, t_0)| \le C (\eta + s (M + K))`.
 
 No Hölder norm of the trace or of the coefficients enters the bound. -/
 theorem exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le (Λ β γ : ℝ) :
@@ -146,10 +156,11 @@ theorem exists_abs_sub_le_of_abs_euclideanParabolicOperatorL_le (Λ β γ : ℝ)
     hsT (p : ParabolicSpaceTime _).space
   simpa only [hτ, slabMk_space_slabTime, zero_add, projIcc_left, hωs] using key
 
-/-- **Uniform attainment for equicontinuous families.** Let `P` have degenerate elliptic Hölder
-coefficients on the slab `ℝⁿ × [t₀, t₁]`, and let `(u_k)` be a family in `C_b^{2+α,1+α/2}` with
-`|P u_k| ≤ K` and `|u_k(·, t₀)| ≤ M`, whose initial traces `u_k(·, t₀)` are uniformly
-equicontinuous. Then `u_k(x, t) → u_k(x, t₀)` as `t → t₀`, uniformly in `k` and `x`. -/
+/-- *Uniform attainment for equicontinuous families.* Let $`P` have degenerate elliptic Hölder
+coefficients on the slab $`\mathbb{R}^n \times [t_0, t_1]`, and let $`(u_k)` be a family in
+$`C_b^{2+\alpha,1+\alpha/2}` with $`|P u_k| \le K` and $`|u_k(\cdot, t_0)| \le M`, whose initial
+traces $`u_k(\cdot, t_0)` are uniformly equicontinuous. Then $`u_k(x, t) \to u_k(x, t_0)` as
+$`t \to t_0`, uniformly in $`k` and $`x`. -/
 theorem exists_forall_abs_sub_lt_of_uniformEquicontinuous {α : ℝ≥0} (hα : α ≤ 1)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
     {b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}

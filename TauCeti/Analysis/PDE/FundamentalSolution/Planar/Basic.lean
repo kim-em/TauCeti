@@ -11,43 +11,50 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar Newtonian kernel away from its pole
 
 This file introduces the logarithmic kernel for the negative Laplacian on the complex plane,
 
-`G(z) = -(2 * π)⁻¹ * log ‖z‖`,
+$`G(z) = -(2 \cdot \pi)^{-1} \cdot \log \|z\|`,
 
-and establishes its classical pointwise properties away from the pole.  In particular, `G` and
-each translate `z ↦ G (z - a)` are harmonic away from their poles.  The distributional identity
-`-Δ G = δ₀` is `TauCeti.integral_laplacian_mul_planarNewtonianKernel`, in
-`TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian`.
+and establishes its classical pointwise properties away from the pole. In particular, $`G` and each
+translate $`z \mapsto G (z - a)` are harmonic away from their poles. The distributional identity
+$`-\Delta G = \delta_0` is
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian")}`TauCeti.integral_laplacian_mul_planarNewtonianKernel`,
+in {module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian`.
 
-Harmonicity follows from Mathlib's `AnalyticAt.harmonicAt_log_norm`: `G ∘ f` is harmonic wherever
-`f` is analytic and nonzero.  The remaining results record the smoothness, translation, symmetry,
-and scaling API used when the kernel is integrated against a source to form a Newtonian potential.
+Harmonicity follows from Mathlib's {name}`AnalyticAt.harmonicAt_log_norm`: $`G \circ f` is harmonic
+wherever $`f` is analytic and nonzero. The remaining results record the smoothness, translation,
+symmetry, and scaling API used when the kernel is integrated against a source to form a Newtonian
+potential.
 
 ## Main declarations
 
-* `TauCeti.planarNewtonianKernel`: the logarithmic kernel for `-Δ` on `ℂ`.
-* `TauCeti.measurable_planarNewtonianKernel`: `G` is measurable.
-* `TauCeti.planarNewtonianKernel_nonneg_iff`: `G` is nonnegative exactly on the closed unit disk.
-* `TauCeti.planarNewtonianKernel_smul`: scaling the argument by `r ≠ 0` shifts `G` by
-  `-(2π)⁻¹ log r`.
-* `TauCeti.harmonicAt_planarNewtonianKernel`: harmonicity away from the origin.
-* `TauCeti.harmonicAt_planarNewtonianKernel_sub`: harmonicity of a kernel with pole `a`.
-* `AnalyticAt.harmonicAt_planarNewtonianKernel`: harmonicity of `G ∘ f` for analytic `f` off the
-  zeros of `f`.
-* `TauCeti.contDiffAt_planarNewtonianKernel`: smoothness away from the origin.
-* `TauCeti.hasFDerivAt_planarNewtonianKernel`, `TauCeti.fderiv_planarNewtonianKernel_sub_apply`:
-  the Fréchet derivative and the directional derivative of a kernel with pole `a` (the junk value
-  `0` at the pole, where the kernel is not differentiable).
-* `TauCeti.laplacian_planarNewtonianKernel`: the pointwise equation `Δ G = 0` (genuine off the pole;
-  the value at the pole is a junk value).
-* `TauCeti.laplacian_planarNewtonianKernel_sub`: the same for a kernel with pole `a`.
-* `TauCeti.tendsto_planarNewtonianKernel_sub_sub_cocompact`: moving the pole changes the kernel
-  by a function vanishing at infinity.
+* {forward}`TauCeti.planarNewtonianKernel`: the logarithmic kernel for $`-\Delta` on $`\mathbb{C}`.
+* {forward}`TauCeti.measurable_planarNewtonianKernel`: $`G` is measurable.
+* {forward}`TauCeti.planarNewtonianKernel_nonneg_iff`: $`G` is nonnegative exactly on the closed
+  unit disk.
+* {forward}`TauCeti.planarNewtonianKernel_smul`: scaling the argument by $`r \ne 0` shifts $`G` by
+  $`-(2\pi)^{-1} \log r`.
+* {forward}`TauCeti.harmonicAt_planarNewtonianKernel`: harmonicity away from the origin.
+* {forward}`TauCeti.harmonicAt_planarNewtonianKernel_sub`: harmonicity of a kernel with pole $`a`.
+* {forward}`AnalyticAt.harmonicAt_planarNewtonianKernel`: harmonicity of $`G \circ f` for analytic
+  $`f` off the zeros of $`f`.
+* {forward}`TauCeti.contDiffAt_planarNewtonianKernel`: smoothness away from the origin.
+* {forward}`TauCeti.hasFDerivAt_planarNewtonianKernel`,
+  {forward}`TauCeti.fderiv_planarNewtonianKernel_sub_apply`: the Fréchet derivative and the
+  directional derivative of a kernel with pole $`a` (the junk value $`0` at the pole, where the
+  kernel is not differentiable).
+* {forward}`TauCeti.laplacian_planarNewtonianKernel`: the pointwise equation $`\Delta G = 0`
+  (genuine off the pole; the value at the pole is a junk value).
+* {forward}`TauCeti.laplacian_planarNewtonianKernel_sub`: the same for a kernel with pole $`a`.
+* {forward}`TauCeti.tendsto_planarNewtonianKernel_sub_sub_cocompact`: moving the pole changes the
+  kernel by a function vanishing at infinity.
 -/
 
 public section
@@ -58,11 +65,11 @@ namespace TauCeti
 
 open Filter InnerProductSpace Laplacian Topology
 
-/-- The Newtonian kernel for the negative Laplacian on the plane, represented as `ℂ`.
+/-- The Newtonian kernel for the negative Laplacian on the plane, represented as $`\mathbb{C}`.
 
-The value assigned at the pole is immaterial for the pointwise theory in this file.  Lean's
-convention `Real.log 0 = 0` makes this a total function; analytically, the kernel has a logarithmic
-singularity there. -/
+The value assigned at the pole is immaterial for the pointwise theory in this file. Lean's
+convention {lean}`Real.log 0 = 0` makes this a total function; analytically, the kernel has a
+logarithmic singularity there. -/
 def planarNewtonianKernel (z : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * Real.log ‖z‖
 
@@ -71,8 +78,8 @@ theorem planarNewtonianKernel_def (z : ℂ) :
     planarNewtonianKernel z = -(2 * Real.pi)⁻¹ * Real.log ‖z‖ := by
   rw [planarNewtonianKernel]
 
-/-- At a real point the planar Newtonian kernel is `-(2π)⁻¹ log r`; the logarithm sees only `|r|`
-(`Real.log_abs`). -/
+/-- At a real point the planar Newtonian kernel is $`-(2\pi)^{-1} \log r`; the logarithm sees only
+$`|r|` ({name}`Real.log_abs`). -/
 theorem planarNewtonianKernel_ofReal (r : ℝ) :
     planarNewtonianKernel r = -(2 * Real.pi)⁻¹ * Real.log r := by
   rw [planarNewtonianKernel_def, Complex.norm_real, Real.norm_eq_abs, Real.log_abs]
@@ -97,14 +104,14 @@ theorem planarNewtonianKernel_eq_of_norm_eq {z w : ℂ} (h : ‖z‖ = ‖w‖) 
     planarNewtonianKernel z = planarNewtonianKernel w := by
   rw [planarNewtonianKernel_def, planarNewtonianKernel_def, h]
 
-/-- The norm of the planar Newtonian kernel is `(2π)⁻¹ |log ‖z‖|`. -/
+/-- The norm of the planar Newtonian kernel is $`(2\pi)^{-1} |\log \|z\||`. -/
 theorem norm_planarNewtonianKernel (z : ℂ) :
     ‖planarNewtonianKernel z‖ = (2 * Real.pi)⁻¹ * |Real.log ‖z‖| := by
   rw [planarNewtonianKernel_def, Real.norm_eq_abs, abs_mul, abs_neg, abs_inv,
     abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)]
 
 /-- The planar Newtonian kernel is nonnegative exactly on the closed unit disk: the negative
-factor `-(2π)⁻¹` flips the sign of `log ‖z‖`. -/
+factor $`-(2\pi)^{-1}` flips the sign of $`\log \|z\|`. -/
 theorem planarNewtonianKernel_nonneg_iff {z : ℂ} : 0 ≤ planarNewtonianKernel z ↔ ‖z‖ ≤ 1 := by
   have hc : 0 < (2 * Real.pi)⁻¹ := by positivity
   rw [planarNewtonianKernel_def, neg_mul, ← mul_neg, mul_nonneg_iff_of_pos_left hc, neg_nonneg,
@@ -122,21 +129,22 @@ theorem planarNewtonianKernel_mul {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0) :
     Real.log_mul (norm_ne_zero_iff.mpr hz) (norm_ne_zero_iff.mpr hw)]
   ring
 
-/-- **Scaling the planar Newtonian kernel.** For a nonzero real factor `r` and `z ≠ 0`,
-`G(r • z) = G(z) - (2π)⁻¹ log r`; the logarithm sees only `|r|` (`Real.log_abs`). -/
+/-- *Scaling the planar Newtonian kernel.* For a nonzero real factor {lean}`r` and $`z \ne 0`,
+$`G(r \cdot z) = G(z) - (2\pi)^{-1} \log r`; the logarithm sees only $`|r|` ({name}`Real.log_abs`).
+-/
 theorem planarNewtonianKernel_smul {r : ℝ} {z : ℂ} (hr : r ≠ 0) (hz : z ≠ 0) :
     planarNewtonianKernel (r • z) = planarNewtonianKernel z - (2 * Real.pi)⁻¹ * Real.log r := by
   rw [planarNewtonianKernel_def, planarNewtonianKernel_def, norm_smul, Real.norm_eq_abs,
     Real.log_mul (abs_ne_zero.2 hr) (norm_ne_zero_iff.2 hz), Real.log_abs]
   ring
 
-/-- The kernel with pole `a` is symmetric in its two spatial arguments. -/
+/-- The kernel with pole {lean}`a` is symmetric in its two spatial arguments. -/
 theorem planarNewtonianKernel_sub_comm (z a : ℂ) :
     planarNewtonianKernel (z - a) = planarNewtonianKernel (a - z) := by
   rw [← neg_sub a z, planarNewtonianKernel_neg]
 
-/-- The planar Newtonian kernel composed with an analytic function `f` is harmonic at every
-point where `f` does not vanish. -/
+/-- The planar Newtonian kernel composed with an analytic function {lean}`f` is harmonic at every
+point where {lean}`f` does not vanish. -/
 theorem _root_.AnalyticAt.harmonicAt_planarNewtonianKernel {f : ℂ → ℂ} {z : ℂ}
     (hf : AnalyticAt ℂ f z) (hfz : f z ≠ 0) :
     HarmonicAt (fun w : ℂ ↦ planarNewtonianKernel (f w)) z := by
@@ -146,12 +154,13 @@ theorem _root_.AnalyticAt.harmonicAt_planarNewtonianKernel {f : ℂ → ℂ} {z 
     simp [planarNewtonianKernel_def]
   exact hkernel ▸ (hf.harmonicAt_log_norm hfz).const_smul
 
-/-- The translated kernel `z ↦ G(z - a)` is harmonic at every point other than its pole `a`. -/
+/-- The translated kernel $`z \mapsto G(z - a)` is harmonic at every point other than its pole
+{lean}`a`. -/
 theorem harmonicAt_planarNewtonianKernel_sub {z a : ℂ} (hza : z ≠ a) :
     HarmonicAt (fun w : ℂ ↦ planarNewtonianKernel (w - a)) z :=
   (analyticAt_id.sub analyticAt_const).harmonicAt_planarNewtonianKernel (sub_ne_zero.mpr hza)
 
-/-- The logarithmic Newtonian kernel is harmonic at every point away from its pole at `0`. -/
+/-- The logarithmic Newtonian kernel is harmonic at every point away from its pole at $`0`. -/
 theorem harmonicAt_planarNewtonianKernel {z : ℂ} (hz : z ≠ 0) :
     HarmonicAt planarNewtonianKernel z := by
   simpa only [sub_zero] using
@@ -162,12 +171,12 @@ theorem harmonicOnNhd_planarNewtonianKernel :
     HarmonicOnNhd planarNewtonianKernel ({0}ᶜ : Set ℂ) :=
   fun _ hz ↦ harmonicAt_planarNewtonianKernel (Set.mem_compl_singleton_iff.mp hz)
 
-/-- A planar Newtonian kernel with pole `a` is harmonic on the complement of that pole. -/
+/-- A planar Newtonian kernel with pole {lean}`a` is harmonic on the complement of that pole. -/
 theorem harmonicOnNhd_planarNewtonianKernel_sub (a : ℂ) :
     HarmonicOnNhd (fun z : ℂ ↦ planarNewtonianKernel (z - a)) ({a}ᶜ : Set ℂ) :=
   fun _ hz ↦ harmonicAt_planarNewtonianKernel_sub (Set.mem_compl_singleton_iff.mp hz)
 
-/-- Away from its pole, a translated planar Newtonian kernel is `C^n` for every `n`. -/
+/-- Away from its pole, a translated planar Newtonian kernel is $`C^n` for every {lean}`n`. -/
 theorem contDiffAt_planarNewtonianKernel_sub {n : WithTop ℕ∞} {z a : ℂ} (hza : z ≠ a) :
     ContDiffAt ℝ n (fun w : ℂ ↦ planarNewtonianKernel (w - a)) z := by
   have hne : z - a ≠ 0 := sub_ne_zero.mpr hza
@@ -176,14 +185,14 @@ theorem contDiffAt_planarNewtonianKernel_sub {n : WithTop ℕ∞} {z a : ℂ} (h
   simp only [planarNewtonianKernel_def]
   exact contDiffAt_const.mul (hnorm.log (norm_ne_zero_iff.mpr hne))
 
-/-- Away from its pole, the planar Newtonian kernel is `C^n` for every `n`. -/
+/-- Away from its pole, the planar Newtonian kernel is $`C^n` for every {lean}`n`. -/
 theorem contDiffAt_planarNewtonianKernel {n : WithTop ℕ∞} {z : ℂ} (hz : z ≠ 0) :
     ContDiffAt ℝ n planarNewtonianKernel z := by
   simpa only [sub_zero] using
     (contDiffAt_planarNewtonianKernel_sub (n := n) (z := z) (a := 0) hz)
 
 /-- Away from the origin, the planar Newtonian kernel has derivative
-`-(2π)⁻¹ ‖z‖⁻² ⟪z, ·⟫`. -/
+$`-(2\pi)^{-1} \|z\|^{-2} \langle z, \cdot \rangle`. -/
 theorem hasFDerivAt_planarNewtonianKernel {z : ℂ} (hz : z ≠ 0) :
     HasFDerivAt planarNewtonianKernel
       ((-(2 * Real.pi)⁻¹ * (‖z‖ ^ 2)⁻¹) • innerSL ℝ z) z := by
@@ -211,7 +220,7 @@ theorem hasFDerivAt_planarNewtonianKernel {z : ℂ} (hz : z ≠ 0) :
   exact hlog.const_mul (-(2 * Real.pi)⁻¹ / 2)
 
 /-- The planar Newtonian kernel is not differentiable at its pole: it is unbounded there, but
-takes the value `0` at the origin. -/
+takes the value $`0` at the origin. -/
 theorem not_differentiableAt_planarNewtonianKernel_zero :
     ¬DifferentiableAt ℝ planarNewtonianKernel 0 := by
   intro h
@@ -225,7 +234,7 @@ theorem not_differentiableAt_planarNewtonianKernel_zero :
   exact not_tendsto_nhds_of_tendsto_atTop hatTop _ hc
 
 /-- The Fréchet derivative of the planar Newtonian kernel as a continuous linear functional.
-At the pole, where the kernel is not differentiable, both sides are `0`. -/
+At the pole, where the kernel is not differentiable, both sides are $`0`. -/
 theorem fderiv_planarNewtonianKernel (z : ℂ) :
     fderiv ℝ planarNewtonianKernel z =
       (-(2 * Real.pi)⁻¹ * (‖z‖ ^ 2)⁻¹) • innerSL ℝ z := by
@@ -234,42 +243,44 @@ theorem fderiv_planarNewtonianKernel (z : ℂ) :
     simp
   · exact (hasFDerivAt_planarNewtonianKernel hz).fderiv
 
-/-- The evaluation of `fderiv` of the planar Newtonian kernel in the direction `v` is the radial
-inner product `⟪z, v⟫` scaled by `-(2π ‖z‖²)⁻¹`. Away from the pole this is the directional
-derivative; at the pole, where the kernel is not differentiable, `fderiv` takes the default
-value `0` and both sides are `0` (it is not an actual directional derivative). -/
+/-- The evaluation of {name}`fderiv` of the planar Newtonian kernel in the direction {lean}`v` is
+the radial inner product {lean}`⟪z, v⟫_ℝ` scaled by $`-(2\pi \|z\|^2)^{-1}`. Away from the pole this
+is the directional derivative; at the pole, where the kernel is not differentiable, {name}`fderiv`
+takes the default value $`0` and both sides are $`0` (it is not an actual directional derivative).
+-/
 theorem fderiv_planarNewtonianKernel_apply (z v : ℂ) :
     fderiv ℝ planarNewtonianKernel z v =
       (-(2 * Real.pi)⁻¹ * (‖z‖ ^ 2)⁻¹) * ⟪z, v⟫_ℝ := by
   rw [fderiv_planarNewtonianKernel]
   simp only [smul_apply, smul_eq_mul, innerSL_apply_apply]
 
-/-- A planar Newtonian kernel with pole at `a` has the translated Fréchet derivative. -/
+/-- A planar Newtonian kernel with pole at {lean}`a` has the translated Fréchet derivative. -/
 theorem hasFDerivAt_planarNewtonianKernel_sub {z a : ℂ} (hza : z ≠ a) :
     HasFDerivAt (fun w : ℂ ↦ planarNewtonianKernel (w - a))
       ((-(2 * Real.pi)⁻¹ * (‖z - a‖ ^ 2)⁻¹) • innerSL ℝ (z - a)) z := by
   rw [hasFDerivAt_comp_sub]
   exact hasFDerivAt_planarNewtonianKernel (sub_ne_zero.mpr hza)
 
-/-- The formula for `fderiv` of a planar Newtonian kernel with pole at `a`; at the pole it is the
-default value `0`, not an actual derivative. -/
+/-- The formula for {name}`fderiv` of a planar Newtonian kernel with pole at {lean}`a`; at the pole
+it is the default value $`0`, not an actual derivative. -/
 theorem fderiv_planarNewtonianKernel_sub (z a : ℂ) :
     fderiv ℝ (fun w : ℂ ↦ planarNewtonianKernel (w - a)) z =
       (-(2 * Real.pi)⁻¹ * (‖z - a‖ ^ 2)⁻¹) • innerSL ℝ (z - a) := by
   rw [fderiv_comp_sub]
   exact fderiv_planarNewtonianKernel (z - a)
 
-/-- The evaluation of `fderiv` of a planar Newtonian kernel with pole at `a` in the direction `v`.
-Away from `a` this is the directional derivative; at the pole `fderiv` takes the default value
-`0` and both sides are `0` (it is not an actual directional derivative). -/
+/-- The evaluation of {name}`fderiv` of a planar Newtonian kernel with pole at {lean}`a` in the
+direction {lean}`v`. Away from {lean}`a` this is the directional derivative; at the pole
+{name}`fderiv` takes the default value $`0` and both sides are $`0` (it is not an actual directional
+derivative). -/
 theorem fderiv_planarNewtonianKernel_sub_apply (z a v : ℂ) :
     fderiv ℝ (fun w : ℂ ↦ planarNewtonianKernel (w - a)) z v =
       (-(2 * Real.pi)⁻¹ * (‖z - a‖ ^ 2)⁻¹) * ⟪z - a, v⟫_ℝ := by
   rw [fderiv_planarNewtonianKernel_sub]
   simp only [smul_apply, smul_eq_mul, innerSL_apply_apply]
 
-/-- Along the real axis through the pole `a`, the derivative of the translated planar Newtonian
-kernel in the direction `1` is `-(2 π t)⁻¹`. -/
+/-- Along the real axis through the pole {lean}`a`, the derivative of the translated planar
+Newtonian kernel in the direction $`1` is $`-(2 \pi t)^{-1}`. -/
 private theorem fderiv_planarNewtonianKernel_sub_apply_one {a : ℂ} {t : ℝ} (ht : 0 < t) :
     fderiv ℝ (fun w : ℂ ↦ planarNewtonianKernel (w - a)) (a + t) 1 = -(2 * Real.pi)⁻¹ * t⁻¹ := by
   rw [fderiv_planarNewtonianKernel_sub_apply]
@@ -296,7 +307,7 @@ private theorem not_differentiableAt_fderiv_planarNewtonianKernel_sub (a : ℂ) 
   exact not_tendsto_nhds_of_tendsto_atBot h2 _ (hg.tendsto.mono_left nhdsWithin_le_nhds)
 
 /-- A translated planar Newtonian kernel solves the homogeneous Laplace equation pointwise. At
-the pole the value `0` is the junk value of the non-differentiable kernel. Its nonzero
+the pole the value $`0` is the junk value of the non-differentiable kernel. Its nonzero
 distributional Laplacian is concentrated at the pole. -/
 @[simp]
 theorem laplacian_planarNewtonianKernel_sub {z a : ℂ} :
@@ -308,14 +319,14 @@ theorem laplacian_planarNewtonianKernel_sub {z a : ℂ} :
   · exact (harmonicAt_planarNewtonianKernel_sub hza).2.self_of_nhds
 
 /-- The planar Newtonian kernel solves the homogeneous Laplace equation pointwise. At the pole the
-value `0` is the junk value of the non-differentiable kernel. Its nonzero distributional Laplacian
-`-δ₀` is concentrated at the pole. -/
+value $`0` is the junk value of the non-differentiable kernel. Its nonzero distributional Laplacian
+$`-\delta_0` is concentrated at the pole. -/
 @[simp]
 theorem laplacian_planarNewtonianKernel {z : ℂ} : Δ planarNewtonianKernel z = 0 := by
   simpa using laplacian_planarNewtonianKernel_sub (z := z) (a := 0)
 
-/-- Moving the pole of the planar Newtonian kernel by at most `R` changes its value at a point `z`
-with `2 R ≤ ‖z‖` by at most `π⁻¹ R / ‖z‖`. -/
+/-- Moving the pole of the planar Newtonian kernel by at most {lean}`R` changes its value at a point
+{lean}`z` with $`2 R \le \|z\|` by at most $`\pi^{-1} R / \|z\|`. -/
 theorem abs_planarNewtonianKernel_sub_sub_le {z y : ℂ} {R : ℝ} (hy : ‖y‖ ≤ R)
     (hz : 2 * R ≤ ‖z‖) (hz₀ : 0 < ‖z‖) :
     |planarNewtonianKernel (z - y) - planarNewtonianKernel z| ≤ Real.pi⁻¹ * (R / ‖z‖) := by
@@ -348,7 +359,7 @@ theorem abs_planarNewtonianKernel_sub_sub_le {z y : ℂ} {R : ℝ} (hy : ‖y‖
     _ = Real.pi⁻¹ * (R / ‖z‖) := by field_simp
 
 /-- Moving the pole of the planar Newtonian kernel changes it by a function vanishing at
-infinity: `G(z - y) - G z → 0` as `z → ∞`. -/
+infinity: $`G(z - y) - G z \to 0` as $`z \to \infty`. -/
 theorem tendsto_planarNewtonianKernel_sub_sub_cocompact (y : ℂ) :
     Tendsto (fun z ↦ planarNewtonianKernel (z - y) - planarNewtonianKernel z) (cocompact ℂ)
       (𝓝 0) := by

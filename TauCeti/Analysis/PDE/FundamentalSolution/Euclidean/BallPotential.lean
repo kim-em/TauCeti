@@ -16,81 +16,90 @@ import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newtonian potential of a ball
 
-Let `Gₙ = TauCeti.newtonianKernel n` be the Newtonian kernel of `ℝⁿ`, `n = 1` or `n ≥ 3`. This
-file computes the Newtonian potential of a uniform ball,
+Let $`G_n` = {name}`TauCeti.newtonianKernel` $`n` be the Newtonian kernel of $`\mathbb{R}^n`,
+$`n = 1` or $`n \ge 3`. This file computes the Newtonian potential of a uniform ball,
 
-`v(x) = ∫_{B(c, R)} Gₙ(x - y) dy`,
+$`v(x) = \int_{B(c, R)} G_n(x - y) dy`,
 
-the potential `Gₙ ⋆ 1_{B(c, R)}` of the indicator of the ball. Inside the ball it is the quadratic
+the potential $`G_n \star 1_{B(c, R)}` of the indicator of the ball. Inside the ball it is the
+quadratic
 
-`v(x) = (n R² - (n - 2) ‖x - c‖²) / (2 n (n - 2))`
+$`v(x) = (n R^2 - (n - 2) \|x - c\|^2) / (2 n (n - 2))`
 
-(`TauCeti.setIntegral_ball_newtonianKernel_sub_of_norm_sub_le`), so `-Δv = 1` there
-(`TauCeti.laplacian_setIntegral_ball_newtonianKernel_sub`), and on the sphere `‖x - c‖ = R` it
-takes the constant value `R² / (n (n - 2))`. Outside the ball it is the potential of a point mass
-`|B(c, R)|` at the centre, `v(x) = |B(c, R)| Gₙ(x - c)`
-(`TauCeti.setIntegral_ball_newtonianKernel_sub_of_le_norm_sub`). For the unit ball of `ℝ³` this
-is `v(x) = (3 - ‖x‖²) / 6` inside, with the value `1 / 3` on the unit sphere and `1 / (3 ‖x‖)`
-outside; in dimension one it is `-(1 + x²) / 2` on `[-1, 1]`, the integral of `-|x - y| / 2`.
+({forward}`TauCeti.setIntegral_ball_newtonianKernel_sub_of_norm_sub_le`), so $`-\Delta v = 1` there
+({forward}`TauCeti.laplacian_setIntegral_ball_newtonianKernel_sub`), and on the sphere
+$`\|x - c\| = R` it takes the constant value $`R^2 / (n (n - 2))`. Outside the ball it is the
+potential of a point mass $`|B(c, R)|` at the centre, $`v(x) = |B(c, R)| G_n(x - c)`
+({forward}`TauCeti.setIntegral_ball_newtonianKernel_sub_of_le_norm_sub`). For the unit ball of
+$`\mathbb{R}^3` this is $`v(x) = (3 - \|x\|^2) / 6` inside, with the value $`1 / 3` on the unit
+sphere and $`1 / (3 \|x\|)` outside; in dimension one it is $`-(1 + x^2) / 2` on $`[-1, 1]`, the
+integral of $`-|x - y| / 2`.
 
-The ball formulas follow from **Newton's theorems** on the attraction of spherical shells
-(`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_lt_norm` and
-`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_norm_lt`) by integrating over the shells in
-polar coordinates (`TauCeti.setIntegral_ball_zero_eq_integral_Ioo`).
+The ball formulas follow from *Newton's theorems* on the attraction of spherical shells
+({name}`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_lt_norm` and
+{name}`TauCeti.integral_toSphere_newtonianKernel_sub_smul_of_norm_lt`) by integrating over the
+shells in polar coordinates ({name}`TauCeti.setIntegral_ball_zero_eq_integral_Ioo`).
 
-Dividing by the volume of the ball gives the averages `⨍_{B(c, R)} Gₙ(x - y) dy` of the kernel with
-pole `x`, which is harmonic on `ℝⁿ ∖ {x}` and, for `n ≥ 3`, a multiple of `‖· - x‖^(2 - n)`. They
-show that `Gₙ` has no harmonic extension across its pole: the mean-value property
-`⨍_{B(c, R)} Gₙ(x - y) dy = Gₙ(x - c)` holds exactly for the balls that do not contain the pole
-(`TauCeti.setAverage_ball_newtonianKernel_sub_eq_iff`). On a ball containing the pole off its centre
-the average is strictly smaller than the value at the centre
-(`TauCeti.setAverage_ball_newtonianKernel_sub_lt`), the kernel being superharmonic across the pole.
-On the balls centred at the pole the average is `n / 2` times the value of the kernel on the
-bounding sphere (`TauCeti.setAverage_ball_newtonianKernel_sub_self`), a strictly decreasing
-function of the radius (`TauCeti.strictAntiOn_setAverage_ball_newtonianKernel_sub`), so no value
-assigned at the pole satisfies the mean-value property for two different radii.
+Dividing by the volume of the ball gives the averages
+$`\mathop{\rlap{\hspace{0.25em}-}\int}_{B(c, R)} G_n(x - y)\,dy` of the kernel with pole $`x`, which
+is harmonic on $`\mathbb{R}^n \setminus \{x\}` and, for $`n \ge 3`, a multiple of
+$`\|\cdot - x\|^{2 - n}`. They show that $`G_n` has no harmonic extension across its pole: the
+mean-value property $`\mathop{\rlap{\hspace{0.25em}-}\int}_{B(c, R)} G_n(x - y)\,dy = G_n(x - c)`
+holds exactly for the balls that do not contain the pole
+({forward}`TauCeti.setAverage_ball_newtonianKernel_sub_eq_iff`). On a ball containing the pole off
+its centre the average is strictly smaller than the value at the centre
+({forward}`TauCeti.setAverage_ball_newtonianKernel_sub_lt`), the kernel being superharmonic across
+the pole. On the balls centred at the pole the average is $`n / 2` times the value of the kernel on
+the bounding sphere ({forward}`TauCeti.setAverage_ball_newtonianKernel_sub_self`), a strictly
+decreasing function of the radius
+({forward}`TauCeti.strictAntiOn_setAverage_ball_newtonianKernel_sub`), so no value assigned at the
+pole satisfies the mean-value property for two different radii.
 
 ## The argument
 
-For a pole `x` at distance `0 < ρ < R` from the centre `c`, the two ball formulas compare the
-potential `(R² + (n - 2) (R² - ρ²) / 2) / (n (n - 2))` of the ball at `x` with the potential
-`|B(c, R)| Gₙ(x - c) = Rⁿ ρ^(2 - n) / (n (n - 2))` of its mass placed at the centre. With
-`u = (R / ρ)² > 1` the first is `ρ² (1 + (n / 2) (u - 1)) / (n (n - 2))` and the second is
-`ρ² u^(n / 2) / (n (n - 2))`, so Bernoulli's inequality `1 + p (u - 1) < u ^ p` for `p = n / 2 > 1`
-(`one_add_mul_self_lt_rpow_one_add`) shows that the first is smaller for `n ≥ 3`; for `n = 1` the
-reverse inequality at `p = 1 / 2` (`rpow_one_add_lt_one_add_mul_self`) and the sign of `n (n - 2)`
-give the same conclusion.
+For a pole $`x` at distance $`0 < \rho < R` from the centre $`c`, the two ball formulas compare the
+potential $`(R^2 + (n - 2) (R^2 - \rho^2) / 2) / (n (n - 2))` of the ball at $`x` with the potential
+$`|B(c, R)| G_n(x - c) = R^n \rho^{2 - n} / (n (n - 2))` of its mass placed at the centre. With
+$`u = (R / \rho)^2 > 1` the first is $`\rho^2 (1 + (n / 2) (u - 1)) / (n (n - 2))` and the second is
+$`\rho^2 u^{n / 2} / (n (n - 2))`, so Bernoulli's inequality $`1 + p (u - 1) < u^p` for
+$`p = n / 2 > 1` ({name}`one_add_mul_self_lt_rpow_one_add`) shows that the first is smaller for
+$`n \ge 3`; for $`n = 1` the reverse inequality at $`p = 1 / 2`
+({name}`rpow_one_add_lt_one_add_mul_self`) and the sign of $`n(n - 2)` give the same conclusion.
 
 ## Main declarations
 
-* `TauCeti.setIntegral_ball_newtonianKernel_sub_of_le_norm_sub`: outside a ball its Newtonian
-  potential is that of a point mass at the centre.
-* `TauCeti.setIntegral_ball_newtonianKernel_sub_of_norm_sub_le`: the Newtonian potential of a ball
-  on the closed ball.
-* `TauCeti.laplacian_setIntegral_ball_newtonianKernel_sub`: it solves `-Δv = 1` in the ball.
-* `TauCeti.setIntegral_ball_newtonianKernel_sub_lt`,
-  `TauCeti.setAverage_ball_newtonianKernel_sub_lt`: the kernel exceeds its averages over the balls
-  containing its pole off their centre.
-* `TauCeti.setAverage_ball_newtonianKernel_sub_of_le_norm_sub`: the kernel equals its averages
-  over the balls not containing its pole.
-* `TauCeti.setAverage_ball_newtonianKernel_sub_eq_iff`: the mean-value property holds exactly on
-  the balls not containing the pole.
-* `TauCeti.setAverage_ball_newtonianKernel_sub_le`: the kernel dominates its averages over the
-  balls not centred at the pole.
-* `TauCeti.setAverage_ball_newtonianKernel_sub_self`,
-  `TauCeti.strictAntiOn_setAverage_ball_newtonianKernel_sub`: the averages over the balls centred
-  at the pole.
+* {forward}`TauCeti.setIntegral_ball_newtonianKernel_sub_of_le_norm_sub`: outside a ball its
+  Newtonian potential is that of a point mass at the centre.
+* {forward}`TauCeti.setIntegral_ball_newtonianKernel_sub_of_norm_sub_le`: the Newtonian potential of
+  a ball on the closed ball.
+* {forward}`TauCeti.laplacian_setIntegral_ball_newtonianKernel_sub`: it solves $`-\Delta v = 1` in
+  the ball.
+* {forward}`TauCeti.setIntegral_ball_newtonianKernel_sub_lt`,
+  {forward}`TauCeti.setAverage_ball_newtonianKernel_sub_lt`: the kernel exceeds its averages over
+  the balls containing its pole off their centre.
+* {forward}`TauCeti.setAverage_ball_newtonianKernel_sub_of_le_norm_sub`: the kernel equals its
+  averages over the balls not containing its pole.
+* {forward}`TauCeti.setAverage_ball_newtonianKernel_sub_eq_iff`: the mean-value property holds
+  exactly on the balls not containing the pole.
+* {forward}`TauCeti.setAverage_ball_newtonianKernel_sub_le`: the kernel dominates its averages over
+  the balls not centred at the pole.
+* {forward}`TauCeti.setAverage_ball_newtonianKernel_sub_self`,
+  {forward}`TauCeti.strictAntiOn_setAverage_ball_newtonianKernel_sub`: the averages over the balls
+  centred at the pole.
 
 ## References
 
-* I. Newton, *Philosophiæ Naturalis Principia Mathematica*, Book I, Section XII, Propositions 70
+* I. Newton, _Philosophiæ Naturalis Principia Mathematica_, Book I, Section XII, Propositions 70
   and 71.
-* E. H. Lieb, M. Loss, *Analysis*, 2nd ed., Theorem 9.7 (Newton's theorem).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.1.
+* E. H. Lieb, M. Loss, _Analysis_, 2nd ed., Theorem 9.7 (Newton's theorem).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.1.
 -/
 
 public section
@@ -105,14 +114,14 @@ variable {n : ℕ}
 
 section Ball
 
-/-- The kernel `y ↦ Gₙ(x - y)` with pole `x` is integrable on every ball. -/
+/-- The kernel $`y \mapsto G_n(x - y)` with pole {lean}`x` is integrable on every ball. -/
 theorem integrableOn_ball_newtonianKernel_sub (x c : EuclideanSpace ℝ (Fin n)) (R : ℝ) :
     IntegrableOn (fun y ↦ newtonianKernel n (x - y)) (ball c R) :=
   ((locallyIntegrable_newtonianKernel n).comp_sub_left x).integrableOn_isCompact
     (isCompact_closedBall c R) |>.mono_set ball_subset_closedBall
 
 /-- The Newtonian potential of a ball centred at the origin, in polar coordinates: the integral
-over the radii `s ∈ (r, R)` of the potentials of the spheres of radius `s`. -/
+over the radii $`s \in (r, R)` of the potentials of the spheres of radius $`s`. -/
 private theorem setIntegral_ball_sdiff_closedBall_newtonianKernel_sub
     [Nontrivial (EuclideanSpace ℝ (Fin n))] (x : EuclideanSpace ℝ (Fin n)) {r : ℝ} (hr : 0 ≤ r)
     (R : ℝ) :
@@ -122,9 +131,9 @@ private theorem setIntegral_ball_sdiff_closedBall_newtonianKernel_sub
   simpa [finrank_euclideanSpace_fin] using setIntegral_ball_sdiff_closedBall_zero_eq_integral_Ioo
     (μ := volume) hr ((integrableOn_ball_newtonianKernel_sub x 0 R).mono_set sdiff_subset)
 
-/-- **The Newtonian potential of a ball, outside the ball.** At a point `x` with
-`R ≤ ‖x - c‖`, the Newtonian potential of the ball `B(c, R)` is that of its total mass placed at
-the centre: `∫_{B(c, R)} Gₙ(x - y) dy = |B(c, R)| Gₙ(x - c)`. -/
+/-- *The Newtonian potential of a ball, outside the ball.* At a point {lean}`x` with
+$`R \le \|x - c\|`, the Newtonian potential of the ball $`B(c, R)` is that of its total mass placed
+at the centre: $`\int_{B(c, R)} G_n(x - y) dy = |B(c, R)| G_n(x - c)`. -/
 theorem setIntegral_ball_newtonianKernel_sub_of_le_norm_sub {x c : EuclideanSpace ℝ (Fin n)}
     {R : ℝ} (hR : R ≤ ‖x - c‖) :
     ∫ y in ball c R, newtonianKernel n (x - y) =
@@ -138,9 +147,9 @@ theorem setIntegral_ball_newtonianKernel_sub_of_le_norm_sub {x c : EuclideanSpac
       rw [integral_toSphere_newtonianKernel_sub_smul_of_lt_norm hs.1.le (hs.2.trans_le hR)],
     integral_smul_const, smul_eq_mul, ← mul_assoc, integral_Ioo_pow_mul_toSphere_real_univ]
 
-/-- The Newtonian kernel at `x` times the volume `‖x‖ⁿ |B(0, 1)|` of the ball through `x` is
-`‖x‖² / (n (n - 2))`: the potential at `x` of the ball `B(0, ‖x‖)`, whose mass is placed at the
-centre. -/
+/-- The Newtonian kernel at {lean}`x` times the volume $`\|x\|^n |B(0, 1)|` of the ball through
+{lean}`x` is $`\|x\|^2 / (n (n - 2))`: the potential at {lean}`x` of the ball $`B(0, \|x\|)`, whose
+mass is placed at the centre. -/
 theorem pow_norm_mul_measureReal_ball_mul_newtonianKernel (x : EuclideanSpace ℝ (Fin n)) :
     ‖x‖ ^ n * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1) * newtonianKernel n x =
       ‖x‖ ^ 2 / (n * (n - 2)) := by
@@ -162,8 +171,8 @@ theorem pow_norm_mul_measureReal_ball_mul_newtonianKernel (x : EuclideanSpace �
       rw [← Real.rpow_natCast, ← Real.rpow_add hx]
       norm_num
 
-/-- The surface measure of the unit sphere times the Newtonian kernel at radius `s > 0`, weighted
-by the radial Jacobian `s ^ (n - 1)`, is `s / (n - 2)`: the integrand of the potential of a ball
+/-- The surface measure of the unit sphere times the Newtonian kernel at radius $`s > 0`, weighted
+by the radial Jacobian $`s^{n - 1}`, is $`s / (n - 2)`: the integrand of the potential of a ball
 at its centre. -/
 private theorem pow_mul_integral_toSphere_newtonianKernel_smul (hn : n ≠ 0) {s : ℝ} (hs : 0 < s) :
     s ^ (n - 1) * ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin n)) 1,
@@ -174,14 +183,16 @@ private theorem pow_mul_integral_toSphere_newtonianKernel_smul (hn : n ≠ 0) {s
   rw [integral_toSphere_newtonianKernel_smul hn hs.le, ← mul_div_assoc, ← Real.rpow_natCast,
     ← Real.rpow_add hs, hexp, Real.rpow_one]
 
-/-- **The Newtonian potential of a ball, inside the ball.** For `n ≠ 2` and a point `x` of the
-closed ball `‖x - c‖ ≤ R`, the Newtonian potential of the ball `B(c, R)` is
+/-- *The Newtonian potential of a ball, inside the ball.* For $`n \ne 2` and a point {lean}`x` of
+the closed ball $`\|x - c\| \le R`, the Newtonian potential of the ball $`B(c, R)` is
 
-`∫_{B(c, R)} Gₙ(x - y) dy = R² / (n (n - 2)) + (R² - ‖x - c‖²) / (2 n)`.
+$`\int_{B(c, R)} G_n(x - y)\,dy = R^2 / (n (n - 2)) + (R^2 - \|x - c\|^2) / (2 n)`.
 
-The first term is the constant value of the potential on the sphere `‖x - c‖ = R`, the second is
-the torsion function of the ball, which solves `-Δu = 1` with zero boundary values. For the unit
-ball of `ℝ³` the potential is `(3 - ‖x‖²) / 6`; in dimension one it is `-(1 + x²) / 2`. -/
+The first term is the constant value of the potential on the sphere $`\|x - c\| = R`, the second is
+the torsion function of the ball, which solves $`-\Delta u = 1` with zero boundary values. For the
+unit ball of $`\mathbb{R}^3` the potential is $`(3 - \|x\|^2) / 6`; in dimension one it is
+$`-(1 + x^2) / 2`.
+-/
 theorem setIntegral_ball_newtonianKernel_sub_of_norm_sub_le (hn : n ≠ 2)
     {x c : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hx : ‖x - c‖ ≤ R) :
     ∫ y in ball c R, newtonianKernel n (x - y) =
@@ -217,9 +228,9 @@ theorem setIntegral_ball_newtonianKernel_sub_of_norm_sub_le (hn : n ≠ 2)
   field_simp
   ring
 
-/-- **The Newtonian potential of a ball solves Poisson's equation in the ball.** For `n = 1` or
-`n ≥ 3`, the Newtonian potential `v(x) = ∫_{B(c, R)} Gₙ(x - y) dy` of the ball `B(c, R)` satisfies
-`-Δv = 1` at every point of the ball. -/
+/-- *The Newtonian potential of a ball solves Poisson's equation in the ball.* For $`n = 1` or
+$`n \ge 3`, the Newtonian potential $`v(x) = \int_{B(c, R)} G_n(x - y) dy` of the ball $`B(c, R)`
+satisfies $`-\Delta v = 1` at every point of the ball. -/
 theorem laplacian_setIntegral_ball_newtonianKernel_sub (hn : n ≠ 2) (hn0 : n ≠ 0)
     {x c : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hx : x ∈ ball c R) :
     Δ (fun x ↦ ∫ y in ball c R, newtonianKernel n (x - y)) x = -1 := by
@@ -255,9 +266,9 @@ end Ball
 
 section Average
 
-/-- For `n = 1` or `n ≥ 3` and `0 < ρ < R`, the Newtonian potential of the ball `B(c, R)` at a
-point at distance `ρ` from the centre is less than the potential `Rⁿ ρ² / (n (n - 2) ρⁿ)` of the
-same mass placed at the centre. -/
+/-- For $`n = 1` or $`n \ge 3` and $`0 < \rho < R`, the Newtonian potential of the ball $`B(c, R)`
+at a point at distance {lean}`ρ` from the centre is less than the potential
+$`R^n \rho^2 / (n (n - 2) \rho^n)` of the same mass placed at the centre. -/
 private theorem add_div_lt_pow_mul_div_div_pow (hn : n ≠ 2) (hn0 : n ≠ 0) {ρ R : ℝ}
     (hρ : 0 < ρ) (hρR : ρ < R) :
     R ^ 2 / (n * (n - 2)) + (R ^ 2 - ρ ^ 2) / (2 * n) <
@@ -301,10 +312,10 @@ private theorem add_div_lt_pow_mul_div_div_pow (hn : n ≠ 2) (hn0 : n ≠ 0) {�
     exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (pow_pos hρ 2) (by linarith))
       (by nlinarith)
 
-/-- **The Newtonian kernel exceeds its potential over a ball containing the pole.** For `n = 1` or
-`n ≥ 3` and a ball `B(c, R)` containing the pole `x` of `y ↦ Gₙ(x - y)` but not centred there, the
-Newtonian potential of the ball at `x` is less than the potential of the same mass placed at the
-centre: `∫_{B(c, R)} Gₙ(x - y) dy < |B(c, R)| Gₙ(x - c)`. -/
+/-- *The Newtonian kernel exceeds its potential over a ball containing the pole.* For $`n = 1` or
+$`n \ge 3` and a ball $`B(c, R)` containing the pole {lean}`x` of $`y \mapsto G_n(x - y)` but not
+centred there, the Newtonian potential of the ball at {lean}`x` is less than the potential of the
+same mass placed at the centre: $`\int_{B(c, R)} G_n(x - y) dy < |B(c, R)| G_n(x - c)`. -/
 theorem setIntegral_ball_newtonianKernel_sub_lt (hn : n ≠ 2) {x c : EuclideanSpace ℝ (Fin n)}
     {R : ℝ} (hxc : x ≠ c) (hR : ‖x - c‖ < R) :
     ∫ y in ball c R, newtonianKernel n (x - y) <
@@ -323,10 +334,11 @@ theorem setIntegral_ball_newtonianKernel_sub_lt (hn : n ≠ 2) {x c : EuclideanS
     Measure.addHaar_real_ball _ _ (hρ.trans hR).le, finrank_euclideanSpace_fin, mul_assoc, hG]
   exact add_div_lt_pow_mul_div_div_pow hn hn0 hρ hR
 
-/-- **The mean-value property fails on the balls containing the pole off their centre.** For
-`n = 1` or `n ≥ 3`, the Newtonian kernel `y ↦ Gₙ(x - y)`, harmonic away from its pole `x`, is
-strictly larger at the centre `c ≠ x` of a ball `B(c, R)` containing the pole than its average over
-the ball: `⨍_{B(c, R)} Gₙ(x - y) dy < Gₙ(x - c)`. -/
+/-- *The mean-value property fails on the balls containing the pole off their centre.* For $`n = 1`
+or $`n \ge 3`, the Newtonian kernel $`y \mapsto G_n(x - y)`, harmonic away from its pole {lean}`x`,
+is strictly larger at the centre $`c \ne x` of a ball $`B(c, R)` containing the pole than its
+average over the ball:
+$`\mathop{\rlap{\hspace{0.25em}-}\int}_{B(c, R)} G_n(x - y)\,dy < G_n(x - c)`. -/
 theorem setAverage_ball_newtonianKernel_sub_lt (hn : n ≠ 2) {x c : EuclideanSpace ℝ (Fin n)}
     {R : ℝ} (hxc : x ≠ c) (hR : ‖x - c‖ < R) :
     ⨍ y in ball c R, newtonianKernel n (x - y) < newtonianKernel n (x - c) := by
@@ -335,9 +347,10 @@ theorem setAverage_ball_newtonianKernel_sub_lt (hn : n ≠ 2) {x c : EuclideanSp
   rw [setAverage_eq, smul_eq_mul, inv_mul_lt_iff₀ hpos]
   exact setIntegral_ball_newtonianKernel_sub_lt hn hxc hR
 
-/-- **The average of the Newtonian kernel over a ball centred at its pole** is `n / 2` times the
-value of the kernel on the bounding sphere: `⨍_{B(x, ‖x - z‖)} Gₙ(x - y) dy = (n / 2) Gₙ(x - z)`.
-For `n ≥ 3` the average is finite although the kernel tends to `+∞` at the pole. -/
+/-- *The average of the Newtonian kernel over a ball centred at its pole* is $`n / 2` times the
+value of the kernel on the bounding sphere:
+$`\mathop{\rlap{\hspace{0.25em}-}\int}_{B(x, \|x - z\|)} G_n(x - y)\,dy = (n / 2) G_n(x - z)`. For
+$`n \ge 3` the average is finite although the kernel tends to $`+\infty` at the pole. -/
 theorem setAverage_ball_newtonianKernel_sub_self (x z : EuclideanSpace ℝ (Fin n)) :
     ⨍ y in ball x ‖x - z‖, newtonianKernel n (x - y) = n / 2 * newtonianKernel n (x - z) := by
   rcases eq_or_ne n 2 with rfl | hn
@@ -363,15 +376,16 @@ theorem setAverage_ball_newtonianKernel_sub_self (x z : EuclideanSpace ℝ (Fin 
   field_simp
   ring
 
-/-- `setAverage_ball_newtonianKernel_sub_self` with the radius written as the norm of a vector. -/
+/-- {name}`setAverage_ball_newtonianKernel_sub_self` with the radius written as the norm of a
+vector. -/
 private theorem setAverage_ball_norm_newtonianKernel_sub (x v : EuclideanSpace ℝ (Fin n)) :
     ⨍ y in ball x ‖v‖, newtonianKernel n (x - y) = n / 2 * newtonianKernel n v := by
   simpa only [sub_sub_cancel] using setAverage_ball_newtonianKernel_sub_self x (x - v)
 
-/-- **No value at the pole gives the mean-value property.** For `n = 1` or `n ≥ 3`, the average of
-the Newtonian kernel `y ↦ Gₙ(x - y)` over the ball `B(x, R)` centred at its pole is a strictly
-decreasing function of the radius `R > 0`. So whatever value is assigned at the pole, it is the
-average over `B(x, R)` for at most one radius. -/
+/-- *No value at the pole gives the mean-value property.* For $`n = 1` or $`n \ge 3`, the average of
+the Newtonian kernel $`y \mapsto G_n(x - y)` over the ball $`B(x, R)` centred at its pole is a
+strictly decreasing function of the radius $`R > 0`. So whatever value is assigned at the pole, it
+is the average over $`B(x, R)` for at most one radius. -/
 theorem strictAntiOn_setAverage_ball_newtonianKernel_sub (hn : n ≠ 2) (hn0 : n ≠ 0)
     (x : EuclideanSpace ℝ (Fin n)) :
     StrictAntiOn (fun R ↦ ⨍ y in ball x R, newtonianKernel n (x - y)) (Ioi 0) := by
@@ -387,20 +401,21 @@ theorem strictAntiOn_setAverage_ball_newtonianKernel_sub (hn : n ≠ 2) (hn0 : n
   exact mul_lt_mul_of_pos_left (newtonianKernel_lt_newtonianKernel_of_norm_lt n hn
     (norm_pos_iff.1 (hv₁ ▸ hR₁)) (by rw [hv₁, hv₂]; exact hR)) hn'
 
-/-- **The mean-value property of the Newtonian kernel off its pole.** For a ball `B(c, R)`,
-`R > 0`, not containing the pole `x` of `y ↦ Gₙ(x - y)`, the average of the kernel over the ball
-is its value at the centre: `⨍_{B(c, R)} Gₙ(x - y) dy = Gₙ(x - c)`. -/
+/-- *The mean-value property of the Newtonian kernel off its pole.* For a ball $`B(c, R)`, $`R > 0`,
+not containing the pole {lean}`x` of $`y \mapsto G_n(x - y)`, the average of the kernel over the
+ball is its value at the centre:
+$`\mathop{\rlap{\hspace{0.25em}-}\int}_{B(c, R)} G_n(x - y)\,dy = G_n(x - c)`. -/
 theorem setAverage_ball_newtonianKernel_sub_of_le_norm_sub {x c : EuclideanSpace ℝ (Fin n)}
     {R : ℝ} (hR : 0 < R) (hRx : R ≤ ‖x - c‖) :
     ⨍ y in ball c R, newtonianKernel n (x - y) = newtonianKernel n (x - c) := by
   rw [setAverage_eq, setIntegral_ball_newtonianKernel_sub_of_le_norm_sub hRx, smul_eq_mul,
     inv_mul_cancel_left₀ (Metric.measureReal_ball_pos volume c hR).ne']
 
-/-- **The mean-value property of the Newtonian kernel holds exactly off the pole.** For `n = 1` or
-`n ≥ 3` and `R > 0`, the average of `y ↦ Gₙ(x - y)` over the ball `B(c, R)` equals its value
-`Gₙ(x - c)` at the centre if and only if the ball does not contain the pole `x`. At the pole the
-value `Gₙ(0) = 0` (the continuous value for `n = 1`, a junk value for `n ≥ 3`) is not the average
-either. -/
+/-- *The mean-value property of the Newtonian kernel holds exactly off the pole.* For $`n = 1` or
+$`n \ge 3` and $`R > 0`, the average of $`y \mapsto G_n(x - y)` over the ball $`B(c, R)` equals its
+value $`G_n(x - c)` at the centre if and only if the ball does not contain the pole {lean}`x`. At
+the pole the value $`G_n(0) = 0` (the continuous value for $`n = 1`, a junk value for $`n \ge 3`) is
+not the average either. -/
 theorem setAverage_ball_newtonianKernel_sub_eq_iff (hn : n ≠ 2) (hn0 : n ≠ 0)
     {x c : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R) :
     ⨍ y in ball c R, newtonianKernel n (x - y) = newtonianKernel n (x - c) ↔ R ≤ ‖x - c‖ := by
@@ -421,11 +436,11 @@ theorem setAverage_ball_newtonianKernel_sub_eq_iff (hn : n ≠ 2) (hn0 : n ≠ 0
     · exact (setAverage_ball_newtonianKernel_sub_lt hn hxc hlt).ne h
   · exact setAverage_ball_newtonianKernel_sub_of_le_norm_sub hR h
 
-/-- **The Newtonian kernel dominates its averages over balls not centred at the pole.** For
-`x ≠ c` and `R > 0`, `⨍_{B(c, R)} Gₙ(x - y) dy ≤ Gₙ(x - c)`. For `n ≠ 2` equality holds exactly
-when the ball does not contain the pole (`TauCeti.setAverage_ball_newtonianKernel_sub_eq_iff`);
-for `n = 2` the totalized kernel is zero. This is the super-mean-value inequality of `Gₙ` across
-its pole. -/
+/-- *The Newtonian kernel dominates its averages over balls not centred at the pole.* For $`x \ne c`
+and $`R > 0`, $`\mathop{\rlap{\hspace{0.25em}-}\int}_{B(c, R)} G_n(x - y)\,dy \le G_n(x - c)`. For
+$`n \ne 2` equality holds exactly when the ball does not contain the pole
+({name}`TauCeti.setAverage_ball_newtonianKernel_sub_eq_iff`); for $`n = 2` the totalized kernel is
+zero. This is the super-mean-value inequality of $`G_n` across its pole. -/
 theorem setAverage_ball_newtonianKernel_sub_le {x c : EuclideanSpace ℝ (Fin n)}
     {R : ℝ} (hxc : x ≠ c) (hR : 0 < R) :
     ⨍ y in ball c R, newtonianKernel n (x - y) ≤ newtonianKernel n (x - c) := by

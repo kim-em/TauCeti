@@ -6,61 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Solvability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy and terminal-value problems on a shorter horizon
 
-On `ℝⁿ = EuclideanSpace ℝ ι` let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have coefficients `aⁱʲ`, `bⁱ`, `c` in `C_b^{α,α/2}(ℝⁿ × [0, T'])`, with `0 < α < 1` and `a`
-uniformly elliptic, and let `0 < T ≤ T'`. This file compares the Cauchy problem
-`P u = f`, `u(·, 0) = g` on the slab `ℝⁿ × [0, T']` with the same problem on the shorter slab
-`ℝⁿ × [0, T]`, where the coefficients are restricted.
+have coefficients $`a^{ij}`, $`b^i`, $`c` in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T'])`,
+with $`0 < \alpha < 1` and $`a` uniformly elliptic, and let $`0 < T \le T'`. This file compares the
+Cauchy problem $`P u = f`, $`u(\cdot, 0) = g` on the slab $`\mathbb{R}^n \times [0, T']` with the
+same problem on the shorter slab $`\mathbb{R}^n \times [0, T]`, where the coefficients are
+restricted.
 
-* **Causality.** The solution on `ℝⁿ × [0, T]` is the restriction of the solution on
-  `ℝⁿ × [0, T']`: the values of `u` up to time `T` depend on the forcing only up to time `T`
-  (`TauCeti.ParabolicC2HolderSpace.restrictL_euclideanInitialDataCLE_symm_apply`).
-* **Monotonicity of the Schauder constant in the horizon.** Extending a forcing from
-  `[0, T]` to `[0, T']` by holding it constant after time `T` does not increase its
-  `C_b^{α,α/2}` norm. With causality, the solution operator on the shorter slab therefore has
-  operator norm at most that of the solution operator on the longer slab
-  (`TauCeti.ParabolicC2HolderSpace.norm_euclideanInitialDataCLE_symm_mono`), and every constant
-  `K` in the Schauder estimate `‖u‖_{2+α,par} ≤ K (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})` on the longer
-  slab is valid on the shorter one
-  (`TauCeti.ParabolicC2HolderSpace.norm_le_of_forall_norm_le_euclideanParabolicOperatorL`).
+* *Causality.* The solution on $`\mathbb{R}^n \times [0, T]` is the restriction of the solution on
+  $`\mathbb{R}^n \times [0, T']`: the values of $`u` up to time $`T` depend on the forcing only up
+  to time $`T`
+  ({forward}`TauCeti.ParabolicC2HolderSpace.restrictL_euclideanInitialDataCLE_symm_apply`).
+* *Monotonicity of the Schauder constant in the horizon.* Extending a forcing from $`[0, T]` to
+  $`[0, T']` by holding it constant after time $`T` does not increase its $`C_b^{\alpha,\alpha/2}`
+  norm. With causality, the solution operator on the shorter slab therefore has operator norm at
+  most that of the solution operator on the longer slab
+  ({forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanInitialDataCLE_symm_mono`), and every
+  constant $`K` in the Schauder estimate
+  $`\|u\|_{2+\alpha,\mathrm{par}} \le K (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha})`
+  on the longer slab is valid on the shorter one
+  ({forward}`TauCeti.ParabolicC2HolderSpace.norm_le_of_forall_norm_le_euclideanParabolicOperatorL`).
   The same holds for a constant valid uniformly over all coefficients with a given ellipticity
   constant and a given bound on their Hölder norms, the form of
-  `TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_symm_le`
-  (`TauCeti.ParabolicC2HolderSpace.norm_euclideanInitialDataCLE_symm_le_of_forall_norm_le`):
-  the best such constant is a nondecreasing function of the horizon. When `λ ≤ K`, no constant is
-  uniform over all horizons:
-  `TauCeti.ParabolicC2HolderSpace.not_exists_forall_norm_le_euclideanParabolicOperatorL` shows this
-  for the a-priori-estimate form, over coefficients that also have an upper ellipticity bound
-  `Λ ≥ λ`.
-* **The terminal-value problem.** The same monotonicity holds for the uniform bound on the
-  solution operators of the terminal-value problems `P_back u = f`, `u(·, T) = g` for the
-  backward operator `P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u`
-  (`TauCeti.ParabolicC2HolderSpace.norm_euclideanTerminalDataCLE_symm_le_of_forall_norm_le`).
-  Under time reversal `R (x, s) = (x, T - s)` the terminal-value solution operator has the norm of
+  {name}`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_symm_le`
+  ({forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanInitialDataCLE_symm_le_of_forall_norm_le`):
+  the best such constant is a nondecreasing function of the horizon. When $`\lambda \le K`, no
+  constant is uniform over all horizons:
+  {name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.Horizon")}`TauCeti.ParabolicC2HolderSpace.not_exists_forall_norm_le_euclideanParabolicOperatorL`
+  shows this for the a-priori-estimate form, over coefficients that also have an upper ellipticity
+  bound $`\Lambda \ge \lambda`.
+* *The terminal-value problem.* The same monotonicity holds for the uniform bound on the solution
+  operators of the terminal-value problems $`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g` for the
+  backward operator
+  $`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`
+  ({forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanTerminalDataCLE_symm_le_of_forall_norm_le`).
+  Under time reversal $`R(x, s) = (x, T - s)` the terminal-value solution operator has the norm of
   the Cauchy solution operator with the reversed coefficients
-  (`norm_euclideanTerminalDataCLE_symm_eq_norm_euclideanInitialDataCLE_symm`, in the same
-  namespace). Reversal maps the class of coefficients with a given ellipticity constant and a
-  given bound on their Hölder norms onto itself, so on each horizon a uniform bound for one
-  problem is a uniform bound for the other, and the monotonicity passes from the Cauchy problem
-  to the terminal-value problem.
+  ({name (full := TauCeti.ParabolicC2HolderSpace.norm_euclideanTerminalDataCLE_symm_eq_norm_euclideanInitialDataCLE_symm)}`norm_euclideanTerminalDataCLE_symm_eq_norm_euclideanInitialDataCLE_symm`,
+  in the same namespace). Reversal maps the class of coefficients with a given ellipticity constant
+  and a given bound on their Hölder norms onto itself, so on each horizon a uniform bound for one
+  problem is a uniform bound for the other, and the monotonicity passes from the Cauchy problem to
+  the terminal-value problem.
 
-The extension holding the forcing constant after time `T` is precomposition with the clamping
-map `TauCeti.ParabolicSpaceTime.slabProjIcc`, `(x, t) ↦ (x, min t T)`, which is `1`-Lipschitz
-for the parabolic distance and keeps the norm
-(`TauCeti.HolderSpace.norm_compLipschitzL_slabProjIcc`). The solution with the forcing `f` on
-`ℝⁿ × [0, T]` is the restriction of the solution with this extended forcing
-(`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_apply_eq_restrictL`).
+The extension holding the forcing constant after time $`T` is precomposition with the clamping map
+{name}`TauCeti.ParabolicSpaceTime.slabProjIcc`, $`(x, t) \mapsto (x, \min t T)`, which is
+$`1`-Lipschitz for the parabolic distance and keeps the norm
+({name}`TauCeti.HolderSpace.norm_compLipschitzL_slabProjIcc`). The solution with the forcing $`f` on
+$`\mathbb{R}^n \times [0, T]` is the restriction of the solution with this extended forcing
+({forward}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_apply_eq_restrictL`).
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (the Schauder estimates for the Cauchy problem on a finite horizon).
 -/
 
@@ -77,12 +84,14 @@ namespace ParabolicC2HolderSpace
 variable {α : ℝ≥0} {ι : Type*} [Fintype ι] [DecidableEq ι] {T T' : ℝ≥0}
   {hα₀ : 0 < α} {hα₁ : α < 1} {hT : (0 : ℝ) < T} {hT' : (0 : ℝ) < T'}
 
-/-- **Causality of the Cauchy problem.** Let `0 < T ≤ T'` and let the coefficients `aⁱʲ`, `bⁱ`,
-`c` on `ℝⁿ × [0, T]` be the restrictions of `a'ⁱʲ`, `b'ⁱ`, `c'` on `ℝⁿ × [0, T']`. The solution of
-`P u = f`, `u(·, 0) = g` on `ℝⁿ × [0, T]`, with `f` the restriction of a forcing `f'` on
-`ℝⁿ × [0, T']`, is the restriction of the solution of `P' u' = f'`, `u'(·, 0) = g` on
-`ℝⁿ × [0, T']`. The ellipticity hypothesis `ha` on the restricted coefficients follows from `ha'`;
-it is an argument because the isomorphism on `ℝⁿ × [0, T]` takes it. -/
+/-- *Causality of the Cauchy problem.* Let $`0 < T \le T'` and let the coefficients $`a^{ij}`,
+$`b^i`, {lean}`c` on $`\mathbb{R}^n \times [0, T]` be the restrictions of $`a'^{ij}`, $`b'^i`,
+{lean}`c'` on $`\mathbb{R}^n \times [0, T']`. The solution of $`P u = f`, $`u(\cdot, 0) = g` on
+$`\mathbb{R}^n \times [0, T]`, with $`f` the restriction of a forcing {lean}`f'` on
+$`\mathbb{R}^n \times [0, T']`, is the restriction of the solution of $`P' u' = f'`,
+$`u'(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T']`. The ellipticity hypothesis {lean}`ha` on the
+restricted coefficients follows from {lean}`ha'`; it is an argument because the isomorphism on
+$`\mathbb{R}^n \times [0, T]` takes it. -/
 theorem restrictL_euclideanInitialDataCLE_symm_apply (hTT' : (T : ℝ) ≤ T')
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ}
@@ -119,12 +128,13 @@ theorem restrictL_euclideanInitialDataCLE_symm_apply (hTT' : (T : ℝ) ≤ T')
   refine Prod.ext rfl (CkHolderSpace.ext fun x ↦ ?_)
   simp [spatialTraceL_apply]
 
-/-- **The solution on a shorter horizon is a restriction.** Let `0 < T ≤ T'` and let the
-coefficients `aⁱʲ`, `bⁱ`, `c` on `ℝⁿ × [0, T]` be the restrictions of `a'ⁱʲ`, `b'ⁱ`, `c'` on
-`ℝⁿ × [0, T']`. The solution of `P u = f`, `u(·, 0) = g` on `ℝⁿ × [0, T]` is the restriction of the
-solution on `ℝⁿ × [0, T']` whose forcing is `f` held constant in time after `T`. As in
-`restrictL_euclideanInitialDataCLE_symm_apply`, `ha` follows from `ha'` and is an argument because
-the isomorphism on `ℝⁿ × [0, T]` takes it. -/
+/-- *The solution on a shorter horizon is a restriction.* Let $`0 < T \le T'` and let the
+coefficients $`a^{ij}`, $`b^i`, {lean}`c` on $`\mathbb{R}^n \times [0, T]` be the restrictions of
+$`a'^{ij}`, $`b'^i`, {lean}`c'` on $`\mathbb{R}^n \times [0, T']`. The solution of $`P u = f`,
+$`u(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T]` is the restriction of the solution on
+$`\mathbb{R}^n \times [0, T']` whose forcing is {lean}`f` held constant in time after {lean}`T`. As
+in {name}`restrictL_euclideanInitialDataCLE_symm_apply`, {lean}`ha` follows from {lean}`ha'` and is
+an argument because the isomorphism on $`\mathbb{R}^n \times [0, T]` takes it. -/
 theorem euclideanInitialDataCLE_symm_apply_eq_restrictL (hTT' : (T : ℝ) ≤ T')
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ}
@@ -151,12 +161,13 @@ theorem euclideanInitialDataCLE_symm_apply_eq_restrictL (hTT' : (T : ℝ) ≤ T'
   rw [restrictL_euclideanInitialDataCLE_symm_apply hTT' ha' ha hra hrb hrc,
     HolderSpace.compLipschitzL_inclusion_compLipschitzL_slabProjIcc]
 
-/-- **The solution operator grows with the horizon.** Let `0 < T ≤ T'` and let the coefficients
-`aⁱʲ`, `bⁱ`, `c` on `ℝⁿ × [0, T]` be the restrictions of `a'ⁱʲ`, `b'ⁱ`, `c'` on `ℝⁿ × [0, T']`.
-The solution operator `(f, g) ↦ u` of the Cauchy problem on `ℝⁿ × [0, T]` has operator norm at
-most that of the solution operator on `ℝⁿ × [0, T']`. As in
-`restrictL_euclideanInitialDataCLE_symm_apply`, `ha` follows from `ha'` and is an argument because
-the isomorphism on `ℝⁿ × [0, T]` takes it. -/
+/-- *The solution operator grows with the horizon.* Let $`0 < T \le T'` and let the coefficients
+$`a^{ij}`, $`b^i`, {lean}`c` on $`\mathbb{R}^n \times [0, T]` be the restrictions of $`a'^{ij}`,
+$`b'^i`, {lean}`c'` on $`\mathbb{R}^n \times [0, T']`. The solution operator $`(f, g) \mapsto u` of
+the Cauchy problem on $`\mathbb{R}^n \times [0, T]` has operator norm at most that of the solution
+operator on $`\mathbb{R}^n \times [0, T']`. As in
+{name}`restrictL_euclideanInitialDataCLE_symm_apply`, {lean}`ha` follows from {lean}`ha'` and is an
+argument because the isomorphism on $`\mathbb{R}^n \times [0, T]` takes it. -/
 theorem norm_euclideanInitialDataCLE_symm_mono (hTT' : (T : ℝ) ≤ T')
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ}
@@ -198,11 +209,14 @@ theorem norm_euclideanInitialDataCLE_symm_mono (hTT' : (T : ℝ) ≤ T')
   -- which `le_trans` fails to unify, as in `exists_norm_euclideanInitialDataCLE_symm_sub_le`.
   convert h₂ using 1
 
-/-- **A Schauder constant for a longer horizon is valid for a shorter one.** Let `0 < T ≤ T'`
-and let the coefficients `aⁱʲ`, `bⁱ`, `c` on `ℝⁿ × [0, T]` be the restrictions of `a'ⁱʲ`, `b'ⁱ`,
-`c'` on `ℝⁿ × [0, T']`, with `a'` uniformly elliptic. If every `u'` on `ℝⁿ × [0, T']` satisfies
-`‖u'‖_{2+α,par} ≤ K (‖P' u'‖_{α,par} + ‖u'(·, 0)‖_{2,α})`, then every `u` on `ℝⁿ × [0, T]`
-satisfies `‖u‖_{2+α,par} ≤ K (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})`. -/
+/-- *A Schauder constant for a longer horizon is valid for a shorter one.* Let $`0 < T \le T'` and
+let the coefficients $`a^{ij}`, $`b^i`, {lean}`c` on $`\mathbb{R}^n \times [0, T]` be the
+restrictions of $`a'^{ij}`, $`b'^i`, {lean}`c'` on $`\mathbb{R}^n \times [0, T']`, with {lean}`a'`
+uniformly elliptic. If every $`u'` on $`\mathbb{R}^n \times [0, T']` satisfies
+$`\|u'\|_{2+\alpha,\mathrm{par}} \le K (\|P' u'\|_{\alpha,\mathrm{par}} + \|u'(\cdot, 0)\|_{2,\alpha})`,
+then every {lean}`u` on $`\mathbb{R}^n \times [0, T]` satisfies
+$`\|u\|_{2+\alpha,\mathrm{par}} \le K (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha})`.
+-/
 theorem norm_le_of_forall_norm_le_euclideanParabolicOperatorL (hα₀ : 0 < α)
     (hTT' : (T : ℝ) ≤ T') {K : ℝ}
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ}
@@ -249,10 +263,11 @@ theorem norm_le_of_forall_norm_le_euclideanParabolicOperatorL (hα₀ : 0 < α)
           spatialTraceL_euclideanInitialDataCLE_symm_apply,
           HolderSpace.norm_compLipschitzL_slabProjIcc _ (slab_subset_slab le_rfl hTT')]
 
-/-- **The uniform Schauder constant is nondecreasing in the horizon.** Let `0 < T ≤ T'`, `λ > 0`
-and `K`. If `C` bounds the solution operators of the Cauchy problems on `ℝⁿ × [0, T']` for all
-coefficients with ellipticity constant `λ` and Hölder norms at most `K`, then `C` bounds the
-solution operators on `ℝⁿ × [0, T]` for all such coefficients. -/
+/-- *The uniform Schauder constant is nondecreasing in the horizon.* Let $`0 < T \le T'`,
+$`\lambda > 0` and {lean}`K`. If {lean}`C` bounds the solution operators of the Cauchy problems on
+$`\mathbb{R}^n \times [0, T']` for all coefficients with ellipticity constant $`\lambda` and Hölder
+norms at most {lean}`K`, then {lean}`C` bounds the solution operators on
+$`\mathbb{R}^n \times [0, T]` for all such coefficients. -/
 theorem norm_euclideanInitialDataCLE_symm_le_of_forall_norm_le (hTT' : (T : ℝ) ≤ T')
     {lam K C : ℝ} (hlam : 0 < lam)
     (h : ∀ (a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ)
@@ -282,11 +297,12 @@ theorem norm_euclideanInitialDataCLE_symm_le_of_forall_norm_le (hTT' : (T : ℝ)
       (fun i ↦ (HolderSpace.norm_compLipschitzL_apply_le hL _).trans (hbk i))
       ((HolderSpace.norm_compLipschitzL_apply_le hL _).trans hck))
 
-/-- **The uniform Schauder constant of the terminal-value problem is nondecreasing in the
-horizon.** Let `0 < T ≤ T'`, `λ > 0` and `K`. If `C` bounds the solution operators of the
-terminal-value problems `P_back u = f`, `u(·, T') = g` on `ℝⁿ × [0, T']` for all coefficients with
-ellipticity constant `λ` and Hölder norms at most `K`, then `C` bounds the solution operators of
-the terminal-value problems on `ℝⁿ × [0, T]` for all such coefficients. -/
+/-- *The uniform Schauder constant of the terminal-value problem is nondecreasing in the horizon.*
+Let $`0 < T \le T'`, $`\lambda > 0` and {lean}`K`. If {lean}`C` bounds the solution operators of the
+terminal-value problems $`P_{\mathrm{back}} u = f`, $`u(\cdot, T') = g` on
+$`\mathbb{R}^n \times [0, T']` for all coefficients with ellipticity constant $`\lambda` and Hölder
+norms at most {lean}`K`, then {lean}`C` bounds the solution operators of the terminal-value problems
+on $`\mathbb{R}^n \times [0, T]` for all such coefficients. -/
 theorem norm_euclideanTerminalDataCLE_symm_le_of_forall_norm_le (hTT' : (T : ℝ) ≤ T')
     {lam K C : ℝ} (hlam : 0 < lam)
     (h : ∀ (a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T') ℝ)

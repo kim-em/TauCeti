@@ -16,53 +16,61 @@ import TauCeti.Analysis.PDE.HeatKernel.TimeIntegral
 import TauCeti.Analysis.PDE.Incompressible.Convolution
 import TauCeti.Analysis.PDE.Incompressible.HelmholtzWeyl
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Oseen kernel and the Leray projection
 
-On a finite-dimensional real inner product space `E`, this file identifies convolution with the
-Oseen kernel `O_t` (`TauCeti.oseenKernel`) as the operator `ℙ e^{tΔ} div` on `L²`, where `ℙ` is the
-Leray projection and the divergence of a matrix field is taken in the second index. It also shows
-that `O_t ⋆ F` is solenoidal for every matrix field `F ∈ Lᵖ`, `1 ≤ p ≤ ∞`, including the exponents
-for which `ℙ` is not defined. So `O_t ⋆ F` can replace `ℙ e^{tΔ} div F` in Duhamel's formula for
-the Stokes and Navier–Stokes equations, and the resulting velocity is divergence free.
+On a finite-dimensional real inner product space $`E`, this file identifies convolution with the
+Oseen kernel $`O_t` ({name}`TauCeti.oseenKernel`) as the operator
+$`\mathbb{P} e^{t\Delta} \operatorname{div}` on $`L^2`, where $`\mathbb{P}` is the Leray projection
+and the divergence of a matrix field is taken in the second index. It also shows that $`O_t \star F`
+is solenoidal for every matrix field $`F \in L^p`, $`1 \le p \le \infty`, including the exponents
+for which $`\mathbb{P}` is not defined. So $`O_t \star F` can replace
+$`\mathbb{P} e^{t\Delta} \operatorname{div} F` in Duhamel's formula for the Stokes and Navier–Stokes
+equations, and the resulting velocity is divergence free.
 
 ## The argument
 
-Moving the divergence onto the heat kernel writes `e^{tΔ} div F` as the convolution of `F` with the
-kernel `A ↦ A (∇K_t(x))`. Let `G_t(x) A = O_t(x) A - A (∇K_t(x))`. By its explicit formula, `G_t(x)`
-involves only the time integrals of the heat kernel, whose gradients are again time integrals
-(`TauCeti.hasGradientAt_integral_heatKernel_div_pow`). This gives two pointwise facts for every
-matrix `A`.
+Moving the divergence onto the heat kernel writes $`e^{t\Delta} \operatorname{div} F` as the
+convolution of $`F` with the kernel $`A \mapsto A (\nabla K_t(x))`. Let
+$`G_t(x) A = O_t(x) A - A (\nabla K_t(x))`. By its explicit formula, $`G_t(x)` involves only the
+time integrals of the heat kernel, whose gradients are again time integrals
+({name}`TauCeti.hasGradientAt_integral_heatKernel_div_pow`). This gives two pointwise facts for
+every matrix $`A`.
 
-* The derivative of `x ↦ G_t(x) A` is symmetric, so this field is curl free.
-* The divergence of `x ↦ O_t(x) A` is the sum of a multiple of `tr A` and a multiple of
-  `⟪x, A x⟫`. Both coefficients vanish by the heat equation, in the form
-  `TauCeti.integral_heatKernel_div_pow_succ_sub` for `n = 1` and `n = 2`.
+* The derivative of $`x \mapsto G_t(x) A` is symmetric, so this field is curl free.
+* The divergence of $`x \mapsto O_t(x) A` is the sum of a multiple of $`\operatorname{tr} A` and a
+  multiple of $`\langle x, A x \rangle`. Both coefficients vanish by the heat equation, in the form
+  {name}`TauCeti.integral_heatKernel_div_pow_succ_sub` for $`n = 1` and $`n = 2`.
 
-Fubini's theorem passes both facts to the convolutions with `F`, and the uniqueness of the
+Fubini's theorem passes both facts to the convolutions with $`F`, and the uniqueness of the
 Helmholtz–Weyl decomposition gives the Leray projection
-(`TauCeti.coeFn_lerayProjection_of_ae_eq_integral`).
+({name}`TauCeti.coeFn_lerayProjection_of_ae_eq_integral`).
 
 ## Main declarations
 
-* `TauCeti.trace_fderiv_oseenKernel_apply`: the field `x ↦ O_t(x) A` has zero divergence.
-* `TauCeti.isSolenoidalOn_oseenKernel_convolution`: `O_t ⋆ F` is solenoidal for `F ∈ Lᵖ`,
-  `1 ≤ p ≤ ∞`.
-* `TauCeti.oseenConvolutionL_mem_solenoidalLp`: the same for the operator
-  `TauCeti.oseenConvolutionL`, whose values lie in the solenoidal subspace of `L^q`.
-* `TauCeti.coeFn_lerayProjection_eq_oseenKernel_convolution`: for `F ∈ L²`, the Leray projection of
-  `x ↦ ∫ F(y) ∇K_t(x - y) dy` is `O_t ⋆ F`.
-* `TauCeti.heatKernel_convolution_eq_integral_apply_gradient`: that field is `K_t ⋆ div F` when the
-  weak divergence of `F` is in the same `Lᵖ` as `F`.
-* `TauCeti.coeFn_lerayProjection_heatSemigroup_eq_oseenKernel_convolution`:
-  `ℙ e^{tΔ} div F = O_t ⋆ F` when `F` and its weak divergence are in `L²`.
+* {forward}`TauCeti.trace_fderiv_oseenKernel_apply`: the field $`x \mapsto O_t(x) A` has zero
+  divergence.
+* {forward}`TauCeti.isSolenoidalOn_oseenKernel_convolution`: $`O_t \star F` is solenoidal for
+  $`F \in L^p`, $`1 \le p \le \infty`.
+* {forward}`TauCeti.oseenConvolutionL_mem_solenoidalLp`: the same for the operator
+  {name}`TauCeti.oseenConvolutionL`, whose values lie in the solenoidal subspace of $`L^q`.
+* {forward}`TauCeti.coeFn_lerayProjection_eq_oseenKernel_convolution`: for $`F \in L^2`, the Leray
+  projection of $`x \mapsto \int F(y) \nabla K_t(x - y) \, dy` is $`O_t \star F`.
+* {forward}`TauCeti.heatKernel_convolution_eq_integral_apply_gradient`: that field is
+  $`K_t \star \operatorname{div} F` when the weak divergence of $`F` is in the same $`L^p` as $`F`.
+* {forward}`TauCeti.coeFn_lerayProjection_heatSemigroup_eq_oseenKernel_convolution`:
+  $`\mathbb{P} e^{t\Delta} \operatorname{div} F = O_t \star F` when $`F` and its weak divergence are
+  in $`L^2`.
 
 ## References
 
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787, §2.1.
-* C. Wang, *Introduction of the Navier–Stokes equations*, lecture notes, Beijing Normal
+* C. Wang, _Introduction of the Navier–Stokes equations_, lecture notes, Beijing Normal
   University, 2013, Lemma 6.10.
 -/
 
@@ -79,7 +87,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The pointwise identities -/
 
-/-- The kernel `A ↦ O_t(x) A - A (∇K_t(x))`, the gradient part of the Oseen kernel. -/
+/-- The kernel $`A \mapsto O_t(x) A - A (\nabla K_t(x))`, the gradient part of the Oseen kernel. -/
 private def oseenGradientKernel (t : ℝ) (x : E) : (E →L[ℝ] E) →L[ℝ] E :=
   oseenKernel t x - ContinuousLinearMap.apply ℝ E (∇ (heatKernel t) x)
 
@@ -93,7 +101,7 @@ private theorem oseenGradientKernel_apply (t : ℝ) (x : E) (A : E →L[ℝ] E) 
   match_scalars <;> field_simp
   ring
 
-/-- At a fixed matrix `A`, the gradient part of the Oseen kernel is `C¹`. -/
+/-- At a fixed matrix {lean}`A`, the gradient part of the Oseen kernel is $`C^1`. -/
 private theorem contDiff_oseenGradientKernel_apply {t : ℝ} (ht : 0 < t) (A : E →L[ℝ] E) :
     ContDiff ℝ 1 fun x : E => oseenGradientKernel t x A := by
   simp only [oseenGradientKernel_apply]
@@ -103,7 +111,7 @@ private theorem contDiff_oseenGradientKernel_apply {t : ℝ} (ht : 0 < t) (A : E
   have hadj : ContDiff ℝ 1 (adjoint A) := ContinuousLinearMap.contDiff _
   fun_prop
 
-/-- The derivative of the gradient part of the Oseen kernel, at a fixed matrix `A`. -/
+/-- The derivative of the gradient part of the Oseen kernel, at a fixed matrix {lean}`A`. -/
 private theorem hasFDerivAt_oseenGradientKernel_apply {t : ℝ} (ht : 0 < t) (x : E)
     (A : E →L[ℝ] E) : HasFDerivAt (fun y : E => oseenGradientKernel t y A)
       (((∫ s in Ioi t, heatKernel s x / s ^ 2) / 4) •
@@ -146,8 +154,8 @@ private theorem inner_fderiv_oseenGradientKernel_apply_comm {t : ℝ} (ht : 0 < 
     real_inner_comm a (A x), real_inner_comm (A a) x]
   ring
 
-/-- **The columns of the Oseen kernel are divergence free**: for every matrix `A` the field
-`x ↦ O_t(x) A` has vanishing divergence. -/
+/-- *The columns of the Oseen kernel are divergence free*: for every matrix {lean}`A` the field
+$`x \mapsto O_t(x) A` has vanishing divergence. -/
 theorem trace_fderiv_oseenKernel_apply {t : ℝ} (ht : 0 < t) (A : E →L[ℝ] E) (x : E) :
     LinearMap.trace ℝ E (fderiv ℝ (fun y : E => oseenKernel t y A) x : E →ₗ[ℝ] E) = 0 := by
   have hO (y : E) : oseenKernel t y A =
@@ -166,18 +174,18 @@ theorem trace_fderiv_oseenKernel_apply {t : ℝ} (ht : 0 < t) (A : E →L[ℝ] E
     adjoint_inner_right, real_inner_comm x (A x)]
   linear_combination (LinearMap.trace ℝ E (A : E →ₗ[ℝ] E) / 2) * h1 - (⟪x, A x⟫ / 4) * h2
 
-/-! ### The identification with `ℙ e^{tΔ} div` -/
+/-! ### The identification with $`\mathbb{P} e^{t\Delta} \operatorname{div}` -/
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- At a fixed matrix `A`, the field `x ↦ O_t(x) A` is solenoidal. -/
+/-- At a fixed matrix {lean}`A`, the field $`x \mapsto O_t(x) A` is solenoidal. -/
 private theorem isSolenoidalOn_oseenKernel_apply {t : ℝ} (ht : 0 < t) (A : E →L[ℝ] E) :
     IsSolenoidalOn volume ⊤ fun x : E => oseenKernel t x A :=
   ((contDiff_clm_apply_iff.1 (contDiff_oseenKernel ht (n := 1)) A).contDiffOn.isSolenoidalOn_iff).2
     fun x _ => trace_fderiv_oseenKernel_apply ht A x
 
-/-- **Convolution with the Oseen kernel is solenoidal.** For `t > 0` and a matrix field `F ∈ Lᵖ`,
-`1 ≤ p ≤ ∞`, the convolution `O_t ⋆ F` with the Oseen kernel is solenoidal. -/
+/-- *Convolution with the Oseen kernel is solenoidal.* For $`t > 0` and a matrix field $`F \in L^p`,
+$`1 \le p \le \infty`, the convolution $`O_t \star F` with the Oseen kernel is solenoidal. -/
 theorem isSolenoidalOn_oseenKernel_convolution {t : ℝ} (ht : 0 < t) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {F : E → E →L[ℝ] E} (hF : MemLp F p volume) :
     IsSolenoidalOn volume ⊤ (convolution (𝕜 := ℝ) (oseenKernel t) F
@@ -200,9 +208,10 @@ theorem oseenConvolutionL_mem_solenoidalLp {p q : ℝ≥0∞} [Fact (1 ≤ p)] [
   · exact mem_solenoidalLp_iff.2 ((isSolenoidalOn_oseenKernel_convolution ht Fact.out
       (Lp.memLp F)).congr_ae (ae_restrict_of_ae (coeFn_oseenConvolutionL hpq ht F).symm))
 
-/-- **The Oseen kernel is the kernel of `ℙ e^{tΔ} div` on `L²`.** For `t > 0` and a matrix field
-`F ∈ L²`, moving the divergence onto the heat kernel writes `e^{tΔ} div F` as the field
-`x ↦ ∫ F(y) ∇K_t(x - y) dy`. Its Leray projection is `O_t ⋆ F`. -/
+/-- *The Oseen kernel is the kernel of $`\mathbb{P} e^{t\Delta} \operatorname{div}` on $`L^2`.* For
+$`t > 0` and a matrix field $`F \in L^2`, moving the divergence onto the heat kernel writes
+$`e^{t\Delta} \operatorname{div} F` as the field $`x \mapsto \int F(y) \nabla K_t(x - y) \, dy`. Its
+Leray projection is $`O_t \star F`. -/
 theorem coeFn_lerayProjection_eq_oseenKernel_convolution {t : ℝ} (ht : 0 < t)
     {F : E → E →L[ℝ] E} (hF : MemLp F 2 volume) {u : Lp E 2 (volume : Measure E)}
     (hu : u =ᵐ[volume] fun x => ∫ y, F y (∇ (heatKernel t) (x - y))) :
@@ -223,9 +232,10 @@ theorem coeFn_lerayProjection_eq_oseenKernel_convolution {t : ℝ} (ht : 0 < t)
   · rw [hsub, fderiv_neg]
     simp only [neg_apply, inner_neg_right, inner_fderiv_oseenGradientKernel_apply_comm ht A x a b]
 
-/-- **The heat evolution of a divergence.** Let the matrix field `F ∈ Lᵖ`, `1 ≤ p ≤ ∞`, have weak
-divergence `f ∈ Lᵖ` in the second index, `fⱼ = ∂ₖFⱼₖ`: for every `a`, the field `F† a` has weak
-divergence `⟪a, f⟫`. Then `(K_t ⋆ f)(x) = ∫ F(y) ∇K_t(x - y) dy` for every `t > 0` and `x`. -/
+/-- *The heat evolution of a divergence.* Let the matrix field $`F \in L^p`, $`1 \le p \le \infty`,
+have weak divergence $`f \in L^p` in the second index, $`f_j = \partial_k F_{jk}`: for every $`a`,
+the field $`F^\dagger a` has weak divergence $`\langle a, f \rangle`. Then
+$`(K_t \star f)(x) = \int F(y) \nabla K_t(x - y) \, dy` for every $`t > 0` and {lean}`x`. -/
 theorem heatKernel_convolution_eq_integral_apply_gradient {t : ℝ} (ht : 0 < t) {p : ℝ≥0∞}
     (hp : 1 ≤ p) {F : E → E →L[ℝ] E} {f : E → E} (hF : MemLp F p volume) (hf : MemLp f p volume)
     (hdiv : ∀ a, HasWeakDivergenceOn volume ⊤ (fun x => adjoint (F x) a) fun x => ⟪a, f x⟫)
@@ -273,9 +283,10 @@ theorem heatKernel_convolution_eq_integral_apply_gradient {t : ℝ} (ht : 0 < t)
     (memLp_one_iff_integrable.1 ((lsmul ℝ ℝ).memLp_of_bilin 1 hK (hFa a)))
   simp only [hl, hr, integral_neg, h, neg_neg]
 
-/-- **`ℙ e^{tΔ} div F = O_t ⋆ F`.** Let the matrix field `F ∈ L²` have weak divergence `f ∈ L²` in
-the second index, `fⱼ = ∂ₖFⱼₖ`: for every `a`, the field `F† a` has weak divergence `⟪a, f⟫`. Then
-for every `t > 0` the Leray projection of `e^{tΔ} f` is the convolution of `F` with the Oseen
+/-- *$`\mathbb{P} e^{t\Delta} \operatorname{div} F = O_t \star F`.* Let the matrix field
+$`F \in L^2` have weak divergence $`f \in L^2` in the second index, $`f_j = \partial_k F_{jk}`: for
+every $`a`, the field $`F^\dagger a` has weak divergence $`\langle a, f \rangle`. Then for every
+$`t > 0` the Leray projection of $`e^{t\Delta} f` is the convolution of {lean}`F` with the Oseen
 kernel. -/
 theorem coeFn_lerayProjection_heatSemigroup_eq_oseenKernel_convolution {t : ℝ≥0} (ht : t ≠ 0)
     {F : E → E →L[ℝ] E} (hF : MemLp F 2 volume) (f : Lp E 2 (volume : Measure E))

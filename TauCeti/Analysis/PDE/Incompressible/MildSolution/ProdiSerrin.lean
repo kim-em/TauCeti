@@ -9,40 +9,45 @@ public import TauCeti.Analysis.PDE.Incompressible.MildSolution.Basic
 public import TauCeti.Data.ENNReal.Holder
 public import TauCeti.Data.ENNReal.Inv
 import TauCeti.Analysis.ODE.WeaklySingular.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of mild solutions in the Prodi–Serrin class
 
-Let `E` be a real inner product space of finite dimension `d`. The mixed Lebesgue spaces
-`L^q(0, T; Lʳ)` with
+Let $`E` be a real inner product space of finite dimension $`d`. The mixed Lebesgue spaces
+$`L^q(0, T; L^r)` with
 
-`2 / q + d / r = 1`, `2 < q < ∞`, `d < r < ∞`,
+$`2 / q + d / r = 1`, $`2 < q < \infty`, $`d < r < \infty`,
 
 are invariant under the scaling of the Navier–Stokes equations. They are the spaces of Prodi and
 Serrin, without the endpoints. This file proves that the bilinear Duhamel term of the
-Navier–Stokes equations is bounded on `L^q(0, T; Lʳ)`, and that mild solutions in this class are
-determined by their initial datum. For `d = 3` and `(q, r) = (4, 6)`, the class contains
-`L⁴(0, T; H¹)`, in which Fujita–Kato solutions are constructed.
+Navier–Stokes equations is bounded on $`L^q(0, T; L^r)`, and that mild solutions in this class are
+determined by their initial datum. For $`d = 3` and $`(q, r) = (4, 6)`, the class contains
+$`L^4(0, T; H^1)`, in which Fujita–Kato solutions are constructed.
 
-The operator `e^{νtΔ} ℙ div` maps `L^{r/2}` to `Lʳ` with norm at most `C (νt)^(-(1 - 1/q))`, so the
-abstract theory of `TauCeti.Analysis.ODE.WeaklySingular.Lp` applies. The constants do not depend on
-`T`.
+The operator $`e^{\nu t \Delta} \mathbb{P} \operatorname{div}` maps $`L^{r/2}` to $`L^r` with norm
+at most $`C (\nu t)^{-(1 - 1/q)}`, so the abstract theory of
+{module}`TauCeti.Analysis.ODE.WeaklySingular.Lp` applies. The constants do not depend on $`T`.
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_oseenDuhamel_le`: the bilinear estimate, with the constant
-  `C ν^(-(1 - 1/q))`.
-* `TauCeti.IsNavierStokesMildSolutionAE.ae_eq`: uniqueness.
-* `TauCeti.ae_intervalIntegrable_oseenConvolutionL_tensorLpL_four`: for `U, V ∈ L⁴(0, T; L⁴)`
-  the Duhamel integral of `U ⊗ V`, through `L²`, converges in `Lˢ` at almost every time whenever the
-  singularity of `e^{tΔ} ℙ div` from `L²` to `Lˢ` is at most `t^{-3/4}`. It identifies Duhamel
-  integrals in different spaces when weak solutions are compared with mild solutions.
+* {forward}`TauCeti.exists_eLpNorm_oseenDuhamel_le`: the bilinear estimate, with the constant
+  $`C \nu^{-(1 - 1/q)}`.
+* {forward}`TauCeti.IsNavierStokesMildSolutionAE.ae_eq`: uniqueness.
+* {forward}`TauCeti.ae_intervalIntegrable_oseenConvolutionL_tensorLpL_four`: for
+  $`U, V \in L^4(0, T; L^4)` the Duhamel integral of $`U \otimes V`, through $`L^2`, converges in
+  $`L^s` at almost every time whenever the singularity of
+  $`e^{t \Delta} \mathbb{P} \operatorname{div}` from $`L^2` to $`L^s` is at most $`t^{-3/4}`. It
+  identifies Duhamel integrals in different spaces when weak solutions are compared with mild
+  solutions.
 
 ## References
 
 * E. B. Fabes, B. F. Jones, N. M. Rivière, *The initial value problem for the Navier–Stokes
-  equations with data in `Lᵖ`*, Arch. Rational Mech. Anal. 45 (1972), 222–240.
-* P. G. Lemarié-Rieusset, *The Navier–Stokes Problem in the 21st Century*, 2nd ed., CRC Press,
+  equations with data in $`L^p`*, Arch. Rational Mech. Anal. 45 (1972), 222–240.
+* P. G. Lemarié-Rieusset, _The Navier–Stokes Problem in the 21st Century_, 2nd ed., CRC Press,
   2023, Chapter 7.
 -/
 
@@ -59,7 +64,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [Fact (1 ≤ p)] [Fact (1 ≤ r)] [ENNReal.HolderTriple r r p] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] in
-/-- The space exponent of a Prodi–Serrin class with `2 < q` is finite. -/
+/-- The space exponent of a Prodi–Serrin class with $`2 < q` is finite. -/
 private theorem ne_top_of_two_div_add_div_eq_one (hq : 2 < q)
     (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) : r ≠ ∞ := by
   rintro rfl
@@ -68,8 +73,8 @@ private theorem ne_top_of_two_div_add_div_eq_one (hq : 2 < q)
   exact hq'.ne hqr
 
 omit [Fact (1 ≤ p)] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- In a Prodi–Serrin class, the operator `e^{tΔ} ℙ div` from `Lᵖ`, `p = r / 2`, to `Lʳ` has the
-singularity `t^(-(1 - 1/q))`. -/
+/-- In a Prodi–Serrin class, the operator $`e^{t \Delta} \mathbb{P} \operatorname{div}` from $`L^p`,
+$`p = r / 2`, to $`L^r` has the singularity $`t^{-(1 - 1/q)}`. -/
 private theorem neg_half_sub_eq (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) :
     -(1 / 2 : ℝ) - finrank ℝ E / 2 * (1 / p.toReal - 1 / r.toReal) = -(1 - (q : ℝ)⁻¹) := by
   have hrinv : r⁻¹ ≠ ∞ := ENNReal.inv_ne_top.2 (zero_lt_one.trans_le (Fact.out : 1 ≤ r)).ne'
@@ -96,10 +101,11 @@ private theorem exists_norm_oseenConvolutionL_tensorLpL_le
     (mul_le_mul_of_nonneg_left (norm_tensorLpL_le x y) (by positivity))
 
 variable (E p r) in
-/-- **The bilinear estimate in the Prodi–Serrin class.** Let `2 < q < ∞` and `2/q + d/r = 1`, where
-`d` is the dimension of `E`. There is a constant `C`, independent of `ν`, `T`, `u` and `v`, such
-that the Duhamel term `∫₀ᵗ e^{ν(t-s)Δ} ℙ div (u ⊗ v)(s) ds` has norm at most
-`C ν^(-(1 - 1/q)) ‖u‖ ‖v‖` in `L^q(0, T; Lʳ)`. -/
+/-- *The bilinear estimate in the Prodi–Serrin class.* Let $`2 < q < \infty` and $`2/q + d/r = 1`,
+where $`d` is the dimension of {lean}`E`. There is a constant $`C`, independent of $`\nu`, $`T`,
+$`u` and $`v`, such that the Duhamel term
+$`\int_0^t e^{\nu(t-s)\Delta} \mathbb{P} \operatorname{div} (u \otimes v)(s) \, ds` has norm at most
+$`C \nu^{-(1 - 1/q)} \|u\| \|v\|` in $`L^q(0, T; L^r)`. -/
 theorem exists_eLpNorm_oseenDuhamel_le (hq : 2 < q)
     (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃ν T : ℝ⦄, 0 < ν → ∀ ⦃u v : ℝ → Lp E r (volume : Measure E)⦄,
@@ -121,10 +127,11 @@ theorem exists_eLpNorm_oseenDuhamel_le (hq : 2 < q)
     funext (oseenDuhamel_def _ ν u v)]
   exact h
 
-/-- **The Duhamel integral converges in the Prodi–Serrin class.** Let `2 < q < ∞` and
-`2/q + d/r = 1`, where `d` is the dimension of `E`, and let `ν > 0`. For `u, v ∈ L^q(0, T; Lʳ)`,
-the integral `∫₀ᵗ e^{ν(t-s)Δ} ℙ div (u ⊗ v)(s) ds` defining `TauCeti.oseenDuhamel` converges in
-`Lʳ` at almost every time `t ∈ (0, T)`. -/
+/-- *The Duhamel integral converges in the Prodi–Serrin class.* Let $`2 < q < \infty` and
+$`2/q + d/r = 1`, where $`d` is the dimension of {lean}`E`, and let $`\nu > 0`. For
+$`u, v \in L^q(0, T; L^r)`, the integral
+$`\int_0^t e^{\nu(t-s)\Delta} \mathbb{P} \operatorname{div} (u \otimes v)(s) \, ds` defining
+{name}`TauCeti.oseenDuhamel` converges in $`L^r` at almost every time $`t \in (0, T)`. -/
 theorem ae_intervalIntegrable_oseenConvolutionL (hq : 2 < q)
     (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) (hν : 0 < ν)
     {u v : ℝ → Lp E r (volume : Measure E)} (hu : MemLp u q (volume.restrict (Ioo 0 T)))
@@ -140,11 +147,12 @@ theorem ae_intervalIntegrable_oseenConvolutionL (hq : 2 < q)
     (continuousOn_oseenConvolutionL_mul_apply _ (ne_top_of_two_div_add_div_eq_one hq hqr) hν)
     (fun t ht x y ↦ hb hν t ht.1 x y) hu hv
 
-/-- The operator `e^{ντΔ} ℙ div` from `L²` to `Lˢ`, `2 ≤ s`, applied to tensor products of `L⁴`
-fields, is bounded by a multiple of `τ^{-3/4}` for `0 < τ < T`, provided its singularity
-`-1/2 - (d/2)(1/2 - 1/s)`, where `d` is the dimension of `E`, is `e - 3/4` with `0 ≤ e`: the extra
-power `τ^e` is at most `T^e`. This covers `s = 2` in every dimension (`e = 1/4`) and `2 ≤ s ≤ 4` in
-the plane (`e = 1/s - 1/4`). -/
+/-- The operator $`e^{\nu \tau \Delta} \mathbb{P} \operatorname{div}` from $`L^2` to $`L^s`,
+$`2 \le s`, applied to tensor products of $`L^4` fields, is bounded by a multiple of $`\tau^{-3/4}`
+for $`0 < \tau < T`, provided its singularity $`-1/2 - (d/2)(1/2 - 1/s)`, where $`d` is the
+dimension of {lean}`E`, is $`e - 3/4` with $`0 \le e`: the extra power $`\tau^e` is at most $`T^e`.
+This covers $`s = 2` in every dimension ($`e = 1/4`) and $`2 \le s \le 4` in the plane
+($`e = 1/s - 1/4`). -/
 theorem exists_norm_oseenConvolutionL_tensorLpL_four_le (hν : 0 < ν) {s : ℝ≥0∞} [Fact (1 ≤ s)]
     (hs : 2 ≤ s) {e : ℝ} (he : 0 ≤ e)
     (hexp : -(1 / 2 : ℝ) - finrank ℝ E / 2 * (1 / 2 - 1 / s.toReal) = e - 3 / 4) :
@@ -170,9 +178,10 @@ theorem exists_norm_oseenConvolutionL_tensorLpL_four_le (hν : 0 < ν) {s : ℝ�
         gcongr
     _ = _ := by ring
 
-/-- For `U, V ∈ L⁴(0, T; L⁴)` and `2 ≤ s < ∞` as in
-`TauCeti.exists_norm_oseenConvolutionL_tensorLpL_four_le`, the Duhamel integral
-`∫₀ᵗ e^{ν(t-τ)Δ} ℙ div (U ⊗ V)(τ) dτ` converges in `Lˢ` at almost every time `t ∈ (0, T)`. -/
+/-- For $`U, V \in L^4(0, T; L^4)` and $`2 \le s < \infty` as in
+{name}`TauCeti.exists_norm_oseenConvolutionL_tensorLpL_four_le`, the Duhamel integral
+$`\int_0^t e^{\nu(t-\tau)\Delta} \mathbb{P} \operatorname{div} (U \otimes V)(\tau) \, d\tau`
+converges in $`L^s` at almost every time $`t \in (0, T)`. -/
 theorem ae_intervalIntegrable_oseenConvolutionL_tensorLpL_four (hν : 0 < ν) {s : ℝ≥0∞}
     [Fact (1 ≤ s)] (hs : 2 ≤ s) (hs' : s ≠ ∞) {e : ℝ} (he : 0 ≤ e)
     (hexp : -(1 / 2 : ℝ) - finrank ℝ E / 2 * (1 / 2 - 1 / s.toReal) = e - 3 / 4)
@@ -189,10 +198,10 @@ theorem ae_intervalIntegrable_oseenConvolutionL_tensorLpL_four (hν : 0 < ν) {s
     (B := tensorLpL 2) (S := fun τ ↦ oseenConvolutionL hs (ν * τ)) (P₁ := .id ℝ _)
     (P₂ := .id ℝ _) (by norm_num) (continuousOn_oseenConvolutionL_mul_apply hs hs' hν) hK hU' hV'
 
-/-- **Uniqueness in the Prodi–Serrin class.** Let `2 < q < ∞` and `2/q + d/r = 1`, where `d` is the
-dimension of `E`, and let `ν > 0`. Two mild solutions at almost every time in `(0, T)` that have the
-same initial datum and belong to `L^q(0, T; Lʳ)` agree at almost every time. The datum may be in any
-`L^p₀`, `p₀ < ∞`, and no smallness is assumed. -/
+/-- *Uniqueness in the Prodi–Serrin class.* Let $`2 < q < \infty` and $`2/q + d/r = 1`, where $`d`
+is the dimension of {lean}`E`, and let $`\nu > 0`. Two mild solutions at almost every time in
+$`(0, T)` that have the same initial datum and belong to $`L^q(0, T; L^r)` agree at almost every
+time. The datum may be in any $`L^p_0`, $`p_0 < \infty`, and no smallness is assumed. -/
 theorem IsNavierStokesMildSolutionAE.ae_eq {p₀ : ℝ≥0∞} [Fact (1 ≤ p₀)] {hp₀ : p₀ ≠ ∞}
     {u₀ : Lp E p₀ (volume : Measure E)} {u v : ℝ → Lp E r (volume : Measure E)}
     (hu : IsNavierStokesMildSolutionAE p hp₀ ν T u₀ u)

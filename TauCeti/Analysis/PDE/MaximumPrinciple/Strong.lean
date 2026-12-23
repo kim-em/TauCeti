@@ -9,71 +9,82 @@ public import TauCeti.Analysis.PDE.Regularity.Harnack
 import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.MeasureTheory.Integral.Average.Rpow.Vanishing
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong maximum principle for weak subsolutions
 
-Let `a` be measurable and uniformly elliptic on a connected open set `Ω ⊆ ℝⁿ`, `n ≥ 1`, with
-constants `0 < λ ≤ Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let
-`u ∈ H¹(Ω)` be a weak subsolution of the divergence-form equation
+Let $`a` be measurable and uniformly elliptic on a connected open set
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, with constants $`0 < \lambda \le \Lambda`, let $`b`
+and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` in $`\Omega`,
 
-meaning `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`. This file proves the **strong maximum
-principle**: if `u ≤ M` almost everywhere on `Ω`, `c M ≥ 0` almost everywhere on `Ω`, and `u`
-comes essentially arbitrarily close to `M` near some point of `Ω`, then `u = M` almost everywhere
-on `Ω`. No regularity of the coefficients beyond measurability is assumed, so `u` has no pointwise
-values and the maximum is an essential one. Two forms of the hypothesis on `M` are provided:
+meaning $`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`. This file proves the *strong
+maximum principle*: if $`u \le M` almost everywhere on $`\Omega`, $`c M \ge 0` almost everywhere on
+$`\Omega`, and $`u` comes essentially arbitrarily close to $`M` near some point of $`\Omega`, then
+$`u = M` almost everywhere on $`\Omega`. No regularity of the coefficients beyond measurability is
+assumed, so $`u` has no pointwise values and the maximum is an essential one. Two forms of the
+hypothesis on $`M` are provided:
 
-* near a point `y ∈ Ω`: for every ball `B(y, ρ) ⊆ Ω` and every `ε > 0`, the set `{u > M - ε}`
-  meets `B(y, ρ)` in positive measure, that is, the essential supremum of `u` on every ball about
-  `y` is `M`;
-* on a compact `K ⊆ Ω`: the essential supremum of `u` on `K` is `M`. This is the form of
-  Gilbarg–Trudinger, Theorem 8.19, where `K` is the closure of a ball compactly contained in `Ω`.
+* near a point $`y \in \Omega`: for every ball $`B(y, \rho) \subseteq \Omega` and every
+  $`\varepsilon > 0`, the set $`\{u > M - \varepsilon\}` meets $`B(y, \rho)` in positive measure,
+  that is, the essential supremum of $`u` on every ball about $`y` is $`M`;
+* on a compact $`K \subseteq \Omega`: the essential supremum of $`u` on $`K` is $`M`. This is the
+  form of Gilbarg–Trudinger, Theorem 8.19, where $`K` is the closure of a ball compactly contained
+  in $`\Omega`.
 
-The sign condition `c M ≥ 0` holds in the two cases of Gilbarg–Trudinger's theorem: without a mass
-term, `c = 0`, for every `M`; and for `c ≥ 0` when `M ≥ 0`. Some such condition is needed: on
-`(0, π)`, `u = sin x` solves `-u'' - u = 0`, so it is a weak subsolution for `c = -1`, and it
-attains its maximum `M = 1` at `π / 2` without being constant. No smallness of the drift is
-needed. Supersolutions satisfy the corresponding strong minimum principle, under `c m ≤ 0`.
+The sign condition $`c M \ge 0` holds in the two cases of Gilbarg–Trudinger's theorem: without a
+mass term, $`c = 0`, for every $`M`; and for $`c \ge 0` when $`M \ge 0`. Some such condition is
+needed: on $`(0, \pi)`, $`u = \sin x` solves $`-u'' - u = 0`, so it is a weak subsolution for
+$`c = -1`, and it attains its maximum $`M = 1` at $`\pi / 2` without being constant. No smallness of
+the drift is needed. Supersolutions satisfy the corresponding strong minimum principle, under
+$`c m \le 0`.
 
-The input is Moser's weak Harnack inequality at a small exponent `p₀`
-(`TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`), which holds for a
-mass coefficient of either sign. It applies to `w = M - u` on a ball `B(y, 8√n r) ⊆ Ω` with
-`βr ≤ λ` and `γr² ≤ λ`: `a(M - u, v) = -a(u, v) + ∫ c M v ≥ 0` for nonnegative `v`, so `w` is a
-nonnegative weak supersolution
-(`TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg_of_mul_nonneg`), and
+The input is Moser's weak Harnack inequality at a small exponent $`p_0`
+({name}`TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`), which holds
+for a mass coefficient of either sign. It applies to $`w = M - u` on a ball
+$`B(y, 8\sqrt{n} r) \subseteq \Omega` with $`\beta r \le \lambda` and $`\gamma r^2 \le \lambda`:
+$`a(M - u, v) = -a(u, v) + \int c M v \ge 0` for nonnegative $`v`, so $`w` is a nonnegative weak
+supersolution ({name}`TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg_of_mul_nonneg`), and
 
-`(⨍_{B(y, 2r)} (M - u)^{p₀})^{1/p₀} ≤ C (M - u)(x)` for almost every `x ∈ B(y, r)`.
+$`\left(\mathop{\rlap{\,-}\!\!\int}_{B(y, 2r)} (M - u)^{p_0}\right)^{1/p_0} \le C (M - u)(x)` for
+almost every $`x \in B(y, r)`.
 
-If `M - u` takes values below every `ε > 0` on subsets of `B(y, r)` of positive measure, the left
-side vanishes, so `u = M` almost everywhere on `B(y, r)`. The set of points near which `u = M`
-almost everywhere is therefore open, and relatively closed in `Ω`: a point of `Ω` in its closure
-has a ball `B(y, r)` meeting a ball on which `u = M`, in an open set of positive measure.
-Connectedness of `Ω` does the rest.
+If $`M - u` takes values below every $`\varepsilon > 0` on subsets of $`B(y, r)` of positive
+measure, the left side vanishes, so $`u = M` almost everywhere on $`B(y, r)`. The set of points near
+which $`u = M` almost everywhere is therefore open, and relatively closed in $`\Omega`: a point of
+$`\Omega` in its closure has a ball $`B(y, r)` meeting a ball on which $`u = M`, in an open set of
+positive measure. Connectedness of $`\Omega` does the rest.
 
-Connectedness is needed: on the union of two disjoint balls, a function equal to `0` on one and
-to `-1` on the other is a weak solution which attains its maximum without being constant.
+Connectedness is needed: on the union of two disjoint balls, a function equal to $`0` on one and
+to $`-1` on the other is a weak solution which attains its maximum without being constant.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_lowerOrder`: the strong
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_lowerOrder`: the strong
   maximum principle for weak subsolutions, with the essential maximum attained near a point.
-* `TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_of_isCompact_lowerOrder`: the
-  same, with the essential maximum attained on a compact subset of `Ω`.
-* `TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_lowerOrder` and
-  `TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_of_isCompact_lowerOrder`: the
-  strong minimum principle for weak supersolutions.
-* `TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt`,
-  `ae_value_eq_of_frequently_sub_lt_of_isCompact`, `ae_value_eq_of_frequently_lt_add` and
-  `ae_value_eq_of_frequently_lt_add_of_isCompact` (in the same namespace): the four principles for
-  `-∂ᵢ(aⁱʲ ∂ⱼu)`, without lower-order terms and with no condition on `M`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_of_isCompact_lowerOrder`:
+  the same, with the essential maximum attained on a compact subset of $`\Omega`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_lowerOrder` and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_of_isCompact_lowerOrder`:
+  the strong minimum principle for weak supersolutions.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt`,
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_of_isCompact)}`ae_value_eq_of_frequently_sub_lt_of_isCompact`,
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add)}`ae_value_eq_of_frequently_lt_add`
+  and
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_of_isCompact)}`ae_value_eq_of_frequently_lt_add_of_isCompact`
+  (in the same namespace): the four principles for $`-\partial_i(a^{ij} \partial_j u)`, without
+  lower-order terms and with no condition on $`M`.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.19.
 -/
 
@@ -92,9 +103,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ} {lam Lam beta gamma : ℝ} {u : W1p mu Omega 2} {M : ℝ}
 
-/-- The local step of the strong maximum principle. If `u ≤ M` is a weak subsolution on `Ω` with
-`c M ≥ 0`, `B(y, 8√n r) ⊆ Ω`, `βr ≤ λ` and `γr² ≤ λ`, and `u` exceeds `M - ε` on a subset of
-`B(y, r)` of positive measure for every `ε > 0`, then `u = M` almost everywhere on `B(y, r)`. -/
+/-- The local step of the strong maximum principle. If $`u \le M` is a weak subsolution on $`\Omega`
+with $`c M \ge 0`, $`B(y, 8\sqrt{n} r) \subseteq \Omega`, $`\beta r \le \lambda` and
+$`\gamma r^2 \le \lambda`, and {lean}`u` exceeds $`M - \varepsilon` on a subset of $`B(y, r)` of
+positive measure for every $`\varepsilon > 0`, then $`u = M` almost everywhere on $`B(y, r)`. -/
 private theorem UniformlyEllipticOn.ae_ball_value_eq_of_frequently_sub_lt_lowerOrder [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -161,8 +173,9 @@ private theorem UniformlyEllipticOn.ae_ball_value_eq_of_frequently_sub_lt_lowerO
   linarith
 
 omit [DecidableEq ι] in
-/-- Every point `z` of `Ω` is the centre of a ball `B(z, r)` with `B(z, 8√n r) ⊆ Ω`, `βr ≤ λ` and
-`γr² ≤ λ`, for `λ > 0` and `β, γ ≥ 0`. -/
+/-- Every point {lean}`z` of $`\Omega` is the centre of a ball $`B(z, r)` with
+$`B(z, 8\sqrt{n} r) \subseteq \Omega`, $`\beta r \le \lambda` and $`\gamma r^2 \le \lambda`, for
+$`\lambda > 0` and $`\beta, \gamma \ge 0`. -/
 private theorem exists_pos_ball_subset_and_mul_le [Nonempty ι] (hlam : 0 < lam) (hβ0 : 0 ≤ beta)
     (hγ0 : 0 ≤ gamma) {z : EuclideanSpace ℝ ι} (hz : z ∈ Omega) :
     ∃ r > 0, ball z (8 * √(Fintype.card ι) * r) ⊆ (Omega : Set (EuclideanSpace ℝ ι)) ∧
@@ -183,14 +196,16 @@ private theorem exists_pos_ball_subset_and_mul_le [Nonempty ι] (hlam : 0 < lam)
   · nlinarith [mul_nonneg hγ0 hr0.le]
   · nlinarith [mul_nonneg hβ0 hr0.le]
 
-/-- **The strong maximum principle for weak subsolutions with lower-order terms.** Let `a` be
-measurable and uniformly elliptic on a connected open set `Ω` with constants `λ, Λ`, let `b` and
-`c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`.
-Suppose that `u ≤ M` and `c M ≥ 0` almost everywhere on `Ω`, and that `M` is the essential
-supremum of `u` on every ball about a point `y ∈ Ω`: for every ball `B(y, ρ) ⊆ Ω` and every
-`ε > 0`, `u > M - ε` on a subset of `B(y, ρ)` of positive measure. Then `u = M` almost everywhere
-on `Ω`. -/
+/-- *The strong maximum principle for weak subsolutions with lower-order terms.* Let {lean}`a` be
+measurable and uniformly elliptic on a connected open set $`\Omega` with constants
+$`\lambda, \Lambda`, let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`, that is $`a(u, v) \le 0` for
+every nonnegative $`v \in H^1_0(\Omega)`. Suppose that $`u \le M` and $`c M \ge 0` almost everywhere
+on $`\Omega`, and that {lean}`M` is the essential supremum of {lean}`u` on every ball about a point
+$`y \in \Omega`: for every ball $`B(y, \rho) \subseteq \Omega` and every $`\varepsilon > 0`,
+$`u > M - \varepsilon` on a subset of $`B(y, \rho)` of positive measure. Then $`u = M` almost
+everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_lowerOrder [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -254,12 +269,14 @@ theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_lowerOrder [Nonempt
   refine ⟨_, inter_mem_nhdsWithin _ (ball_mem_nhds z hρ), measure_mono_null (fun x hx => ?_) hzρ⟩
   exact not_imp.2 ⟨hx.2, (not_imp.1 hx.1).2⟩
 
-/-- **The strong maximum principle for weak subsolutions with lower-order terms, compact form.**
-Let `a` be measurable and uniformly elliptic on a connected open set `Ω` with constants `λ, Λ`, let
-`b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak
-subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`. If `u ≤ M` and `c M ≥ 0` almost everywhere on
-`Ω` and the essential supremum of `u` on a compact `K ⊆ Ω` is `M`, that is, `u > M - ε` on a
-subset of `K` of positive measure for every `ε > 0`, then `u = M` almost everywhere on `Ω`. -/
+/-- *The strong maximum principle for weak subsolutions with lower-order terms, compact form.* Let
+{lean}`a` be measurable and uniformly elliptic on a connected open set $`\Omega` with constants
+$`\lambda, \Lambda`, let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`. If $`u \le M` and $`c M \ge 0`
+almost everywhere on $`\Omega` and the essential supremum of {lean}`u` on a compact
+$`K \subseteq \Omega` is {lean}`M`, that is, $`u > M - \varepsilon` on a subset of {lean}`K` of
+positive measure for every $`\varepsilon > 0`, then $`u = M` almost everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_of_isCompact_lowerOrder [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -298,14 +315,16 @@ theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_of_isCompact_lowerO
   obtain ⟨x, hx1, hx2⟩ := ((hfreq ε hε).and_eventually hK').exists
   linarith
 
-/-- **The strong minimum principle for weak supersolutions with lower-order terms.** Let `a` be
-measurable and uniformly elliptic on a connected open set `Ω` with constants `λ, Λ`, let `b` and
-`c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak supersolution
-of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`.
-Suppose that `m ≤ u` and `c m ≤ 0` almost everywhere on `Ω`, and that `m` is the essential infimum
-of `u` on every ball about a point `y ∈ Ω`: for every ball `B(y, ρ) ⊆ Ω` and every `ε > 0`,
-`u < m + ε` on a subset of `B(y, ρ)` of positive measure. Then `u = m` almost everywhere on
-`Ω`. -/
+/-- *The strong minimum principle for weak supersolutions with lower-order terms.* Let {lean}`a` be
+measurable and uniformly elliptic on a connected open set $`\Omega` with constants
+$`\lambda, \Lambda`, let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, that is $`a(u, v) \ge 0` for
+every nonnegative $`v \in H^1_0(\Omega)`. Suppose that $`m \le u` and $`c m \le 0` almost everywhere
+on $`\Omega`, and that {lean}`m` is the essential infimum of {lean}`u` on every ball about a point
+$`y \in \Omega`: for every ball $`B(y, \rho) \subseteq \Omega` and every $`\varepsilon > 0`,
+$`u < m + \varepsilon` on a subset of $`B(y, \rho)` of positive measure. Then $`u = m` almost
+everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_lowerOrder [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -337,12 +356,14 @@ theorem UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_lowerOrder [Nonempt
   rw [hxn, Pi.neg_apply] at hx
   linarith
 
-/-- **The strong minimum principle for weak supersolutions with lower-order terms, compact form.**
-Let `a` be measurable and uniformly elliptic on a connected open set `Ω` with constants `λ, Λ`, let
-`b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`. If `m ≤ u` and `c m ≤ 0` almost everywhere on
-`Ω` and the essential infimum of `u` on a compact `K ⊆ Ω` is `m`, that is, `u < m + ε` on a subset
-of `K` of positive measure for every `ε > 0`, then `u = m` almost everywhere on `Ω`. -/
+/-- *The strong minimum principle for weak supersolutions with lower-order terms, compact form.* Let
+{lean}`a` be measurable and uniformly elliptic on a connected open set $`\Omega` with constants
+$`\lambda, \Lambda`, let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`. If $`m \le u` and $`c m \le 0`
+almost everywhere on $`\Omega` and the essential infimum of {lean}`u` on a compact
+$`K \subseteq \Omega` is {lean}`m`, that is, $`u < m + \varepsilon` on a subset of {lean}`K` of
+positive measure for every $`\varepsilon > 0`, then $`u = m` almost everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_of_isCompact_lowerOrder [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -376,12 +397,14 @@ theorem UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_of_isCompact_lowerO
 
 /-! ### Without lower-order terms -/
 
-/-- **The strong maximum principle for weak subsolutions.** Let `a` be measurable and uniformly
-elliptic on a connected open set `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak
-subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`.
-Suppose that `u ≤ M` almost everywhere on `Ω`, and that `M` is the essential supremum of `u` on
-every ball about a point `y ∈ Ω`: for every ball `B(y, ρ) ⊆ Ω` and every `ε > 0`, `u > M - ε` on
-a subset of `B(y, ρ)` of positive measure. Then `u = M` almost everywhere on `Ω`. -/
+/-- *The strong maximum principle for weak subsolutions.* Let {lean}`a` be measurable and uniformly
+elliptic on a connected open set $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0`, that is
+$`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`. Suppose that $`u \le M` almost
+everywhere on $`\Omega`, and that {lean}`M` is the essential supremum of {lean}`u` on every ball
+about a point $`y \in \Omega`: for every ball $`B(y, \rho) \subseteq \Omega` and every
+$`\varepsilon > 0`, $`u > M - \varepsilon` on a subset of $`B(y, \rho)` of positive measure. Then
+$`u = M` almost everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -397,11 +420,12 @@ theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt [Nonempty ι]
     aestronglyMeasurable_const aestronglyMeasurable_const (fun _ _ => by simp)
     (fun _ _ => by simp) hΩ hu hM (.of_forall fun _ => by simp) hy hfreq
 
-/-- **The strong maximum principle for weak subsolutions, compact form.** Let `a` be measurable
-and uniformly elliptic on a connected open set `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a
-weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`. If `u ≤ M` almost everywhere on `Ω` and the essential
-supremum of `u` on a compact `K ⊆ Ω` is `M`, that is, `u > M - ε` on a subset of `K` of positive
-measure for every `ε > 0`, then `u = M` almost everywhere on `Ω`. -/
+/-- *The strong maximum principle for weak subsolutions, compact form.* Let {lean}`a` be measurable
+and uniformly elliptic on a connected open set $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0`. If
+$`u \le M` almost everywhere on $`\Omega` and the essential supremum of {lean}`u` on a compact
+$`K \subseteq \Omega` is {lean}`M`, that is, $`u > M - \varepsilon` on a subset of {lean}`K` of
+positive measure for every $`\varepsilon > 0`, then $`u = M` almost everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_of_isCompact [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -417,12 +441,14 @@ theorem UniformlyEllipticOn.ae_value_eq_of_frequently_sub_lt_of_isCompact [Nonem
     (gamma := 0) ha aestronglyMeasurable_const aestronglyMeasurable_const (fun _ _ => by simp)
     (fun _ _ => by simp) hΩ hu hM (.of_forall fun _ => by simp) hK hKΩ hfreq
 
-/-- **The strong minimum principle for weak supersolutions.** Let `a` be measurable and uniformly
-elliptic on a connected open set `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`.
-Suppose that `m ≤ u` almost everywhere on `Ω`, and that `m` is the essential infimum of `u` on
-every ball about a point `y ∈ Ω`: for every ball `B(y, ρ) ⊆ Ω` and every `ε > 0`, `u < m + ε` on
-a subset of `B(y, ρ)` of positive measure. Then `u = m` almost everywhere on `Ω`. -/
+/-- *The strong minimum principle for weak supersolutions.* Let {lean}`a` be measurable and
+uniformly elliptic on a connected open set $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`. Suppose that $`m \le u` almost
+everywhere on $`\Omega`, and that {lean}`m` is the essential infimum of {lean}`u` on every ball
+about a point $`y \in \Omega`: for every ball $`B(y, \rho) \subseteq \Omega` and every
+$`\varepsilon > 0`, $`u < m + \varepsilon` on a subset of $`B(y, \rho)` of positive measure. Then
+$`u = m` almost everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -439,11 +465,13 @@ theorem UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add [Nonempty ι]
     aestronglyMeasurable_const aestronglyMeasurable_const (fun _ _ => by simp)
     (fun _ _ => by simp) hΩ hu hm (.of_forall fun _ => by simp) hy hfreq
 
-/-- **The strong minimum principle for weak supersolutions, compact form.** Let `a` be measurable
-and uniformly elliptic on a connected open set `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a
-weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`. If `m ≤ u` almost everywhere on `Ω` and the essential
-infimum of `u` on a compact `K ⊆ Ω` is `m`, that is, `u < m + ε` on a subset of `K` of positive
-measure for every `ε > 0`, then `u = m` almost everywhere on `Ω`. -/
+/-- *The strong minimum principle for weak supersolutions, compact form.* Let {lean}`a` be
+measurable and uniformly elliptic on a connected open set $`\Omega` with constants
+$`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0`. If $`m \le u` almost everywhere on $`\Omega` and the
+essential infimum of {lean}`u` on a compact $`K \subseteq \Omega` is {lean}`m`, that is,
+$`u < m + \varepsilon` on a subset of {lean}`K` of positive measure for every $`\varepsilon > 0`,
+then $`u = m` almost everywhere on $`\Omega`. -/
 theorem UniformlyEllipticOn.ae_value_eq_of_frequently_lt_add_of_isCompact [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))

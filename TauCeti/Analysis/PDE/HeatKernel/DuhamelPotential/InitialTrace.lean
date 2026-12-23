@@ -10,29 +10,31 @@ public import TauCeti.Analysis.PDE.HeatKernel.CauchyPotential
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Holder
 
+set_option doc.verso true
+
 /-!
 # The initial time derivative of the Duhamel heat potential
 
 For bounded measurable forcing that is uniformly α-Hölder in space and approaches its initial
-slice at rate `t^(α/2)`, the Duhamel potential satisfies
+slice at rate $`t^{\alpha/2}`, the Duhamel potential satisfies
 
-`‖w(t, x) - t • f(0, x)‖ ≤ (H M_α + L) t^(1 + α/2)`.
+$`\|w(t, x) - t \cdot f(0, x)\| \le (H M_{\alpha} + L) t^{1 + \alpha/2}`.
 
-Here `H` is the spatial Hölder constant, `L` controls the approach to the initial slice, and
-`M_α` is the moment `TauCeti.heatKernelMoment`. In particular, `w(t, ·) / t` converges uniformly
-to `f(0, ·)`, and the right time derivative at zero is `f(0, x)`. Only almost-everywhere bounds
-on positive-time slices are needed. These endpoint identities are needed when extending the
-inhomogeneous heat equation to a closed time slab; the interior time derivative is a separate
-statement.
+Here $`H` is the spatial Hölder constant, $`L` controls the approach to the initial slice, and
+$`M_{\alpha}` is the moment {name}`TauCeti.heatKernelMoment`. In particular, $`w(t, \cdot) / t`
+converges uniformly to $`f(0, \cdot)`, and the right time derivative at zero is $`f(0, x)`. Only
+almost-everywhere bounds on positive-time slices are needed. These endpoint identities are needed
+when extending the inhomogeneous heat equation to a closed time slab; the interior time derivative
+is a separate statement.
 
 The estimate combines the spatial approximate-identity bound for the Cauchy potential with
 the temporal modulus of the forcing, before integrating in time.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1, Section 3
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1, Section 3
   (the volume potential).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Chapter 4 (closed-slab heat potentials).
 -/
 
@@ -50,8 +52,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {f : ℝ → E → F} {M t T : ℝ} {H L α : ℝ≥0}
 
-/-- The Duhamel potential has first-order expansion `t • f(0, x)`, uniformly in space, with
-remainder of order `t^(1 + α/2)`. The forcing need only approach its initial slice at the
+/-- The Duhamel potential has first-order expansion $`t \cdot f(0, x)`, uniformly in space, with
+remainder of order $`t^{1 + \alpha/2}`. The forcing need only approach its initial slice at the
 parabolic Hölder rate; no time derivative of the forcing is assumed. -/
 theorem norm_heatDuhamelPotential_sub_smul_le
     (hf : StronglyMeasurable (Function.uncurry f))
@@ -99,7 +101,8 @@ theorem norm_heatDuhamelPotential_sub_smul_le
     ring
 
 /-- For bounded forcing uniformly Hölder in space and approaching its initial slice at rate
-`t^(α/2)` on a positive time horizon, `w(t, ·) / t` converges uniformly to `f(0, ·)`. -/
+$`t^{\alpha/2}` on a positive time horizon, $`w(t, \cdot) / t` converges uniformly to
+$`f(0, \cdot)`. -/
 theorem tendstoUniformly_inv_smul_heatDuhamelPotential
     (hf : StronglyMeasurable (Function.uncurry f))
     (hfM : ∀ᵐ s ∂volume.restrict (Ioo 0 T), ∀ᵐ y, ‖f s y‖ ≤ M)
@@ -152,7 +155,7 @@ theorem hasDerivWithinAt_heatDuhamelPotential_zero
   simpa only [hslope] using
     (tendstoUniformly_inv_smul_heatDuhamelPotential hf hfM hH hL hα hT).tendsto_at x
 
-/-- Parabolic Hölder forcing on a closed slab gives the initial time derivative `f(0, x)`
+/-- Parabolic Hölder forcing on a closed slab gives the initial time derivative $`f(0, x)`
 of the Duhamel potential within that slab. -/
 theorem hasDerivWithinAt_heatDuhamelPotential_zero_of_holderOnWith
     (hf : StronglyMeasurable (Function.uncurry f))

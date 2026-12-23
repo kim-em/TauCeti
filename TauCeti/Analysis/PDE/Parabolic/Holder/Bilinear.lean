@@ -10,49 +10,58 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Trace
 public import TauCeti.Analysis.Holder.Bilinear
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous bilinear operations on order-two parabolic Hölder spaces
 
-A continuous bilinear map `B : F →L[ℝ] G →L[ℝ] H` acts pointwise on bounded order-two parabolic
-Hölder maps on a slab `E × [a, b]`: for `u ∈ C_b^{2+α,1+α/2}(F)` and `v ∈ C_b^{2+α,1+α/2}(G)`
-with `α ≤ 1`, the map `(x, t) ↦ B (u (x, t)) (v (x, t))` belongs to `C_b^{2+α,1+α/2}(H)`. Its
-fields are given by the Leibniz rule,
+A continuous bilinear map $`B \in \mathcal{L}_{\mathbb{R}}(F, \mathcal{L}_{\mathbb{R}}(G, H))` acts
+pointwise on bounded order-two parabolic Hölder maps on a slab $`E \times [a, b]`: for
+$`u \in C_b^{2+\alpha,1+\alpha/2}(F)` and
+$`v \in C_b^{2+\alpha,1+\alpha/2}(G)` with $`\alpha \le 1`, the map
+$`(x, t) \mapsto B (u (x, t)) (v (x, t))` belongs to $`C_b^{2+\alpha,1+\alpha/2}(H)`. Its fields are
+given by the Leibniz rule,
 
-* `D_x (B u v) h = B u (D_x v h) + B (D_x u h) v`;
-* `D_x² (B u v) h k = B u (D_x² v h k) + B (D_x u h) (D_x v k) + B (D_x u k) (D_x v h) +
-  B (D_x² u h k) v`;
-* `∂ₜ (B u v) = B u (∂ₜ v) + B (∂ₜ u) v`, also at the endpoints of `[a, b]`,
+* $`D_x(B(u, v))(h) = B(u, D_x(v)(h)) + B(D_x(u)(h), v)`;
+* $`D_x^2(B(u, v))(h, k) = B(u, D_x^2(v)(h, k)) + B(D_x(u)(h), D_x(v)(k)) + B(D_x(u)(k), D_x(v)(h)) + B(D_x^2(u)(h, k), v)`;
+* $`\partial_t(B(u, v)) = B(u, \partial_t v) + B(\partial_t u, v)`, also at the endpoints of
+  $`[a, b]`,
 
-and the resulting continuous bilinear map has operator norm at most `1200 ‖B‖`, uniformly over the
-spaces and the slab. The Hessian and the time derivative are parabolically `α`-Hölder because the
-value and the spatial gradient of an order-two parabolic Hölder map are (the absorption estimate
-`ParabolicC2HolderSpace.norm_valueHolderL_add_norm_spatialFDerivHolderL_le`, which is the source of
-the constant), and products of bounded Hölder fields are Hölder (`ContinuousLinearMap.compHolder₂`).
+and the resulting continuous bilinear map has operator norm at most $`1200 \|B\|`, uniformly over
+the spaces and the slab. The Hessian and the time derivative are parabolically $`\alpha`-Hölder
+because the value and the spatial gradient of an order-two parabolic Hölder map are (the absorption
+estimate
+{name (full := TauCeti.ParabolicC2HolderSpace.norm_valueHolderL_add_norm_spatialFDerivHolderL_le)}`ParabolicC2HolderSpace.norm_valueHolderL_add_norm_spatialFDerivHolderL_le`,
+which is the source of the constant), and products of bounded Hölder fields are Hölder
+({name}`ContinuousLinearMap.compHolder₂`).
 
-With `B` the multiplication of `ℝ` or the scalar multiplication `ℝ × F → F`, this is the product
-estimate of the order-two space: multiplying a solution by a space-time cutoff or a smooth weight
-stays in the space, with norm controlled by the product of the norms. This is what localization
-in parabolic Schauder estimates uses.
+With $`B` the multiplication of $`\mathbb{R}` or the scalar multiplication
+$`\mathbb{R} \times F \to F`, this is the product estimate of the order-two space: multiplying a
+solution by a space-time cutoff or a smooth weight stays in the space, with norm controlled by the
+product of the norms. This is what localization in parabolic Schauder estimates uses.
 
 ## Main declarations
 
-* `ContinuousLinearMap.compParabolicC2Holder₂`: pointwise application of `B` as a continuous
-  bilinear map of order-two parabolic Hölder spaces.
-* `ContinuousLinearMap.spatialFDerivL_compParabolicC2Holder₂`,
-  `ContinuousLinearMap.spatialSecondFDerivL_compParabolicC2Holder₂` and
-  `ContinuousLinearMap.timeDerivL_compParabolicC2Holder₂`: the Leibniz rules for its fields.
-* `ContinuousLinearMap.norm_compParabolicC2Holder₂_le`: the operator-norm bound `1200 ‖B‖`.
-* `ContinuousLinearMap.norm_valueL_compParabolicC2Holder₂_le`: the supremum-norm bound
-  `‖B u v‖_∞ ≤ ‖B‖ ‖u‖_∞ ‖v‖_∞`.
-* `ContinuousLinearMap.spatialTraceL_compParabolicC2Holder₂_eq_zero`: `B u v` has vanishing trace
-  at every time where `v` does.
-* `ContinuousLinearMap.norm_compHolder₂_valueHolderL_le_of_eq_zero`: the product of `u` with a
-  Hölder factor vanishing before a time `s` only sees the Hölder norm of `u` after `s`.
+* {forward}`ContinuousLinearMap.compParabolicC2Holder₂`: pointwise application of $`B` as a
+  continuous bilinear map of order-two parabolic Hölder spaces.
+* {forward}`ContinuousLinearMap.spatialFDerivL_compParabolicC2Holder₂`,
+  {forward}`ContinuousLinearMap.spatialSecondFDerivL_compParabolicC2Holder₂` and
+  {forward}`ContinuousLinearMap.timeDerivL_compParabolicC2Holder₂`: the Leibniz rules for its
+  fields.
+* {forward}`ContinuousLinearMap.norm_compParabolicC2Holder₂_le`: the operator-norm bound
+  $`1200 \|B\|`.
+* {forward}`ContinuousLinearMap.norm_valueL_compParabolicC2Holder₂_le`: the supremum-norm bound
+  $`\|B u v\|_{\infty} \le \|B\| \|u\|_{\infty} \|v\|_{\infty}`.
+* {forward}`ContinuousLinearMap.spatialTraceL_compParabolicC2Holder₂_eq_zero`: $`B(u, v)` has
+  vanishing trace at every time where $`v` does.
+* {forward}`ContinuousLinearMap.norm_compHolder₂_valueHolderL_le_of_eq_zero`: the product of $`u`
+  with a Hölder factor vanishing before a time $`s` only sees the Hölder norm of $`u` after $`s`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004, Chapter 3
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004, Chapter 3
   (the parabolic Hölder norms).
 -/
 
@@ -68,16 +77,18 @@ variable {α : ℝ≥0} {E F G H : Type*} [NormedAddCommGroup E] [NormedSpace �
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup H] [NormedSpace ℝ H] {a b : ℝ} {hab : a < b}
 
-/-- A local shortcut for the norm on `G`-valued gradients. Without these shortcuts, instance search
-for the operator norms of `B.precompR E` and of `(B.precompR E).precompR E`, whose domains and
-codomains are spaces of gradients and Hessians, fails: the norm instance on such a space only arises
-as a nested instance problem during unification. -/
+/-- A local shortcut for the norm on {lean}`G`-valued gradients. Without these shortcuts, instance
+search for the operator norms of {name}`ContinuousLinearMap.precompR` applied to $`B` with $`E` and
+of {name}`ContinuousLinearMap.precompR` applied twice to $`B` with $`E`, whose domains and codomains
+are spaces of gradients and Hessians, fails: the norm instance on such a space only arises as a
+nested instance problem during unification. -/
 private local instance instNormedAddCommGroupGradient : NormedAddCommGroup (E →L[ℝ] G) :=
   inferInstance
-/-- A local shortcut for the norm on `H`-valued Hessians, needed for the same reason. -/
+/-- A local shortcut for the norm on {lean}`H`-valued Hessians, needed for the same reason. -/
 private local instance instNormedAddCommGroupHessian : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] H) :=
   inferInstance
-/-- A local shortcut for scalar operations on `H`-valued Hessians, needed for the same reason. -/
+/-- A local shortcut for scalar operations on {lean}`H`-valued Hessians, needed for the same reason.
+-/
 private local instance instNormedSpaceHessian : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] H) :=
   inferInstance
 
@@ -85,18 +96,20 @@ variable (B : F →L[ℝ] G →L[ℝ] H) (hα : α ≤ 1)
 
 /-! ### The fields of the pointwise product -/
 
-/-- The value field `B u v`, as a parabolically Hölder field. -/
+/-- The value field $`B(u, v)`, as a parabolically Hölder field. -/
 private def valueField (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) : HolderSpace α (slab (E := E) a b) H :=
   B.compHolder₂ (valueHolderL hα u) (valueHolderL hα v)
 
-/-- The spatial gradient field `B u (D_x v) + B (D_x u) v` of `B u v`. -/
+/-- The spatial gradient field $`B(u, D_x v) + B(D_x u, v)` of $`B(u, v)`. -/
 private def spatialFDerivField (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) : HolderSpace α (slab (E := E) a b) (E →L[ℝ] H) :=
   (B.precompR E).compHolder₂ (valueHolderL hα u) (spatialFDerivHolderL hα v) +
     (B.precompL E).compHolder₂ (spatialFDerivHolderL hα u) (valueHolderL hα v)
 
-/-- The spatial Hessian field of `B u v`, the derivative of `spatialFDerivField` term by term. -/
+/-- The spatial Hessian field of $`B(u, v)`, the derivative of {name}`spatialFDerivField` term by
+term.
+-/
 private def spatialSecondFDerivField (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) :
     HolderSpace α (slab (E := E) a b) (E →L[ℝ] E →L[ℝ] H) :=
@@ -107,13 +120,13 @@ private def spatialSecondFDerivField (u : ParabolicC2HolderSpace α E F hab)
         (spatialFDerivHolderL hα v) +
       ((B.precompL E).precompL E).compHolder₂ (spatialSecondFDerivL u) (valueHolderL hα v))
 
-/-- The time-derivative field `B u (∂ₜ v) + B (∂ₜ u) v` of `B u v`. -/
+/-- The time-derivative field $`B(u, \partial_t v) + B(\partial_t u, v)` of $`B(u, v)`. -/
 private def timeDerivField (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) : HolderSpace α (slab (E := E) a b) H :=
   B.compHolder₂ (valueHolderL hα u) (timeDerivL v) +
     B.compHolder₂ (timeDerivL u) (valueHolderL hα v)
 
-/-- The pointwise product `B u v` as an order-two parabolic Hölder map. -/
+/-- The pointwise product $`B(u, v)` as an order-two parabolic Hölder map. -/
 private def compParabolicC2HolderAux (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) : ParabolicC2HolderSpace α E H hab :=
   ParabolicC2HolderSpace.mk (valueField B hα u v).toBoundedContinuousFunction
@@ -201,8 +214,8 @@ private theorem norm_compParabolicC2HolderAux_le (u : ParabolicC2HolderSpace α 
 
 /-! ### The bundled bilinear map -/
 
-/-- For `α ≤ 1`, pointwise application `(u, v) ↦ B u v` of a continuous bilinear map, as a
-continuous bilinear map of bounded order-two parabolic Hölder spaces on a slab. -/
+/-- For $`\alpha \le 1`, pointwise application $`(u, v) \mapsto B u v` of a continuous bilinear map,
+as a continuous bilinear map of bounded order-two parabolic Hölder spaces on a slab. -/
 def compParabolicC2Holder₂ :
     ParabolicC2HolderSpace α E F hab →L[ℝ] ParabolicC2HolderSpace α E G hab →L[ℝ]
       ParabolicC2HolderSpace α E H hab :=
@@ -231,7 +244,7 @@ theorem compParabolicC2Holder₂_apply (u : ParabolicC2HolderSpace α E F hab)
     B.compParabolicC2Holder₂ hα u v p = B (u p) (v p) := by
   rw [compParabolicC2Holder₂_eq, compParabolicC2HolderAux_apply]
 
-/-- **The Leibniz rule for the spatial gradient.** -/
+/-- *The Leibniz rule for the spatial gradient.* -/
 @[simp]
 theorem spatialFDerivL_compParabolicC2Holder₂ (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) (p : slab (E := E) a b) (h : E) :
@@ -239,7 +252,7 @@ theorem spatialFDerivL_compParabolicC2Holder₂ (u : ParabolicC2HolderSpace α E
       B (u p) (spatialFDerivL v p h) + B (spatialFDerivL u p h) (v p) := by
   simp [compParabolicC2Holder₂_eq, compParabolicC2HolderAux, spatialFDerivField]
 
-/-- **The Leibniz rule for the spatial Hessian.** -/
+/-- *The Leibniz rule for the spatial Hessian.* -/
 @[simp]
 theorem spatialSecondFDerivL_compParabolicC2Holder₂ (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) (p : slab (E := E) a b) (h k : E) :
@@ -250,7 +263,7 @@ theorem spatialSecondFDerivL_compParabolicC2Holder₂ (u : ParabolicC2HolderSpac
   simp [compParabolicC2Holder₂_eq, compParabolicC2HolderAux, spatialSecondFDerivField,
     HolderSpace.add_apply]
 
-/-- **The Leibniz rule for the time derivative**, also at the endpoints of the slab. -/
+/-- *The Leibniz rule for the time derivative*, also at the endpoints of the slab. -/
 @[simp]
 theorem timeDerivL_compParabolicC2Holder₂ (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) (p : slab (E := E) a b) :
@@ -258,22 +271,22 @@ theorem timeDerivL_compParabolicC2Holder₂ (u : ParabolicC2HolderSpace α E F h
       B (u p) (timeDerivL v p) + B (timeDerivL u p) (v p) := by
   simp [compParabolicC2Holder₂_eq, compParabolicC2HolderAux, timeDerivField, HolderSpace.add_apply]
 
-/-- **The product estimate.** Pointwise application of `B` to order-two parabolic Hölder maps has
-operator norm at most `1200 ‖B‖`, uniformly over the spaces and the slab. -/
+/-- *The product estimate.* Pointwise application of {lean}`B` to order-two parabolic Hölder maps
+has operator norm at most $`1200 \|B\|`, uniformly over the spaces and the slab. -/
 theorem norm_compParabolicC2Holder₂_le :
     ‖B.compParabolicC2Holder₂ (E := E) (hab := hab) hα‖ ≤ 1200 * ‖B‖ :=
   opNorm_le_bound₂ _ (by positivity) fun u v ↦ by
     rw [compParabolicC2Holder₂_eq]
     exact norm_compParabolicC2HolderAux_le B hα u v
 
-/-- The order-two norm of `B u v` is at most `1200 ‖B‖ ‖u‖ ‖v‖`. -/
+/-- The order-two norm of $`B(u, v)` is at most $`1200 \|B\| \|u\| \|v\|`. -/
 theorem norm_compParabolicC2Holder₂_apply_le (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) :
     ‖B.compParabolicC2Holder₂ hα u v‖ ≤ 1200 * ‖B‖ * ‖u‖ * ‖v‖ := by
   rw [compParabolicC2Holder₂_eq]
   exact norm_compParabolicC2HolderAux_le B hα u v
 
-/-- The supremum norm of `B u v` is at most `‖B‖ ‖u‖_∞ ‖v‖_∞`. -/
+/-- The supremum norm of $`B(u, v)` is at most $`\|B\| \|u\|_{\infty} \|v\|_{\infty}`. -/
 theorem norm_valueL_compParabolicC2Holder₂_le (u : ParabolicC2HolderSpace α E F hab)
     (v : ParabolicC2HolderSpace α E G hab) :
     ‖valueL (B.compParabolicC2Holder₂ hα u v)‖ ≤ ‖B‖ * ‖valueL u‖ * ‖valueL v‖ :=
@@ -283,7 +296,7 @@ theorem norm_valueL_compParabolicC2Holder₂_le (u : ParabolicC2HolderSpace α E
     rw [valueL_apply, compParabolicC2Holder₂_apply]
     exact (B.le_opNorm₂ _ _).trans (by gcongr)
 
-/-- If `v` has vanishing trace at time `t`, so does `B u v`. -/
+/-- If {lean}`v` has vanishing trace at time {lean}`t`, so does $`B(u, v)`. -/
 theorem spatialTraceL_compParabolicC2Holder₂_eq_zero (u : ParabolicC2HolderSpace α E F hab)
     {v : ParabolicC2HolderSpace α E G hab} {t : Icc a b} (hv : spatialTraceL t v = 0) :
     spatialTraceL t (B.compParabolicC2Holder₂ hα u v) = 0 :=
@@ -300,7 +313,7 @@ theorem compParabolicC2Holder₂_flip :
   ext v u p
   simp
 
-/-- On constant maps, `B` acts by its value on the constants. -/
+/-- On constant maps, {lean}`B` acts by its value on the constants. -/
 @[simp]
 theorem compParabolicC2Holder₂_const (f : F) (g : G) :
     B.compParabolicC2Holder₂ hα (ParabolicC2HolderSpace.const (E := E) (hab := hab) f)
@@ -311,12 +324,13 @@ theorem compParabolicC2Holder₂_const (f : F) (g : G) :
 
 /-! ### Products with a factor vanishing before a time -/
 
-/-- **Products with a Hölder factor vanishing before a time `s`.** Let `g` be a parabolically
-`α`-Hölder field on `E × [a, b]` vanishing at all times before `s ∈ [a, b)`, and let
-`u ∈ C_b^{2+α,1+α/2}`. Then the Hölder norm of `B (g, u)` involves the Hölder norm of `u` on the
-later slab `E × [s, b]` only:
+/-- *Products with a Hölder factor vanishing before a time {lean}`s`.* Let {lean}`g` be a
+parabolically {lean}`α`-Hölder field on $`E \times [a, b]` vanishing at all times before
+$`s \in [a, b)`, and let $`u \in C_b^{2+\alpha,1+\alpha/2}`. Then the Hölder norm of $`B(g, u)`
+involves the Hölder norm of {lean}`u` on the later slab $`E \times [s, b]` only:
 
-`‖B (g, u)‖_{α,par} ≤ ‖B‖ (‖g‖_∞ ‖u‖_{α,par; [s, b]} + [g]_{α,par} ‖u‖_∞)`. -/
+$`\|B(g, u)\|_{\alpha,\mathrm{par}} \le \|B\| (\|g\|_{\infty} \|u\|_{\alpha,\mathrm{par}; [s, b]} + [g]_{\alpha,\mathrm{par}} \|u\|_{\infty})`.
+-/
 theorem norm_compHolder₂_valueHolderL_le_of_eq_zero {s : ℝ} (has : a ≤ s) (hsb : s < b)
     {g : HolderSpace α (slab (E := E) a b) F}
     (hg : ∀ p : slab (E := E) a b, (p : ParabolicSpaceTime E).time < s → g p = 0)

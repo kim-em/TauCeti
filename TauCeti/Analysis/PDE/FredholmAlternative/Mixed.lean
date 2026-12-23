@@ -16,9 +16,9 @@ set_option doc.verso true
 # The Fredholm alternative for the mixed problem
 
 Let $`\Omega` be an open set, $`\Gamma` a set, typically a part of the boundary, and
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` a divergence-form operator with bounded energy form $`B`
-({name}`TauCeti.PDE.energyFormH1`). The weak mixed problem asks, for $`g \in H^1(\Omega)` and
-$`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, for $`u \in H^1(\Omega)` with
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` a divergence-form operator with
+bounded energy form $`B` ({name}`TauCeti.PDE.energyFormH1`). The weak mixed problem asks, for
+$`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`, for $`u \in H^1(\Omega)` with
 
 $`u - g \in H^1_{\Gamma}(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
 $`v \in H^1_{\Gamma}(\Omega)`,
@@ -28,18 +28,19 @@ vanishing on $`\Gamma`; for $`\Gamma` the frontier this is the Dirichlet problem
 $`\Gamma = \emptyset` the Neumann problem. The coercive case is
 {module}`TauCeti.Analysis.PDE.MixedProblem`. This file drops coercivity.
 
-Suppose that $`B` satisfies *Gårding's inequality* `C₀‖w‖²_{H¹} ≤ B(w, w) + β‖w‖²_{L²}` on
-$`H^1_{\Gamma}(\Omega)`, with $`C_0 > 0` and no sign condition on $`\beta`, and that the value map
-$`H^1_{\Gamma}(\Omega) \to L^2(\Omega)` is compact. This holds when $`\Omega` has the *Rellich
-property*, that the value map $`H^1(\Omega) \to L^2(\Omega)` is compact. Then the abstract
-variational Fredholm alternative ({name}`IsCompactOperator.exists_forall_apply_eq_iff_of_garding`)
-applies on the closed subspace $`H^1_{\Gamma}(\Omega)`:
+Suppose that $`B` satisfies *Gårding's inequality*
+$`C_0 \|w\|^2_{H^1} \le B(w, w) + \beta \|w\|^2_{L^2}` on $`H^1_{\Gamma}(\Omega)`, with $`C_0 > 0`
+and no sign condition on $`\beta`, and that the value map $`H^1_{\Gamma}(\Omega) \to L^2(\Omega)` is
+compact. This holds when $`\Omega` has the *Rellich property*, that the value map
+$`H^1(\Omega) \to L^2(\Omega)` is compact. Then the abstract variational Fredholm alternative
+({name}`IsCompactOperator.exists_forall_apply_eq_iff_of_garding`) applies on the closed subspace
+$`H^1_{\Gamma}(\Omega)`:
 
 * $`B(u, \cdot) = \mathcal{l}` has a solution $`u \in g + H^1_{\Gamma}(\Omega)` exactly when
   $`\mathcal{l} w = B(g, w)` for every $`w` in the *weak adjoint kernel*
-  `{w ∈ H¹_Γ(Ω) | ∀ v ∈ H¹_Γ(Ω), B(v, w) = 0}`;
-* the kernel `{w ∈ H¹_Γ(Ω) | ∀ v, B(w, v) = 0}` and the adjoint kernel are finite dimensional of
-  the same dimension, and the solution set is a translate of the kernel;
+  $`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v \in H^1_{\Gamma}(\Omega),\ B(v, w) = 0\}`;
+* the kernel $`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v,\ B(w, v) = 0\}` and the adjoint kernel
+  are finite dimensional of the same dimension, and the solution set is a translate of the kernel;
 * so if the homogeneous problem has only the trivial solution, the mixed problem has exactly one
   solution for every $`g` and $`\mathcal{l}`, although $`B` need not be coercive.
 
@@ -71,11 +72,11 @@ $`H^1_0(\Omega) \to L^2(\Omega)` is always compact.
   and
   {forward}`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_garding`:
   the same with a Dirichlet datum $`g \in H^1(\Omega)` on $`\Gamma`.
-* `exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff`,
-  `finiteDimensional_ker_energyFormH1LVanishingOn` and
-  `existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`, in the namespace
-  {name}`TauCeti.PDE.UniformlyEllipticOn`: the statements for uniformly elliptic operators with
-  bounded measurable coefficients.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff`,
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.finiteDimensional_ker_energyFormH1LVanishingOn` and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`,
+  in the namespace {name}`TauCeti.PDE.UniformlyEllipticOn`: the statements for uniformly elliptic
+  operators with bounded measurable coefficients.
 * The same three in the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`, for an inverse-coercive
   principal coefficient, not necessarily symmetric, and lower-order coefficients bounded almost
   everywhere, through Gårding's inequality
@@ -83,10 +84,12 @@ $`H^1_0(\Omega) \to L^2(\Omega)` is always compact.
 * The versions {name}`TauCeti.PDE.IsUniformlyEllipticAE` of the compatibility condition and of the
   finite dimension of the kernel in both namespaces, and of unique solvability in the namespace
   {name}`TauCeti.PDE.UniformlyEllipticOn`, on a bounded Lipschitz domain
-  `(Ω : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E` for every additive Haar measure, where the
-  compactness hypothesis is discharged by Rellich–Kondrachov. (For an inverse-coercive operator, the
-  unique-solvability name `..._of_isLipschitzDomain` belongs to the coercive case on a connected
-  Lipschitz domain, in {module}`TauCeti.Analysis.PDE.MixedProblem`.)
+  {lean}`fun {ι E : Type} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E] (Ω : Set (EuclideanSpace ℝ ι)) => Ω.IsLipschitzDomain E`
+  for every additive Haar measure, where the compactness hypothesis is discharged by
+  Rellich–Kondrachov. (For an inverse-coercive operator, the unique-solvability statement
+  {name}`TauCeti.PDE.IsUniformlyEllipticAE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_of_isLipschitzDomain`
+  belongs to the coercive case on a connected Lipschitz domain, in
+  {module}`TauCeti.Analysis.PDE.MixedProblem`.)
 
 ## References
 
@@ -133,10 +136,10 @@ open scoped Pointwise in
 /-- *The solution set of the mixed problem is a translate of the kernel.* Let $`u_0 \in H^1(\Omega)`
 solve $`B(u_0, \cdot) = \mathcal{l}` on $`H^1_{\Gamma}(\Omega)` with Dirichlet datum {lean}`g` on
 {lean}`Γ`, that is $`u_0 - g \in H^1_{\Gamma}(\Omega)`. Then the solutions $`u` with the same datum
-are exactly the functions $`u_0 + w` with $`w` in the kernel `{w ∈ H¹_Γ(Ω) | ∀ v, B(w, v) = 0}` of
-weak solutions of the homogeneous problem. Nothing is assumed about the coefficients beyond
-boundedness; under Gårding's inequality, with a compact value map on $`H^1_{\Gamma}(\Omega)`, the
-kernel is finite dimensional
+are exactly the functions $`u_0 + w` with $`w` in the kernel
+$`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v,\ B(w, v) = 0\}` of weak solutions of the homogeneous
+problem. Nothing is assumed about the coefficients beyond boundedness; under Gårding's inequality,
+with a compact value map on $`H^1_{\Gamma}(\Omega)`, the kernel is finite dimensional
 ({forward}`TauCeti.PDE.finiteDimensional_ker_energyFormH1LVanishingOn_of_garding`). -/
 theorem setOf_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_eq_vadd
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -197,10 +200,11 @@ private theorem garding_energyFormH1LVanishingOn (w : W1pVanishingOn mu Omega 2 
 
 /-- *The Fredholm compatibility condition for the mixed problem.* Let the value map
 $`H^1_{\Gamma}(\Omega) \to L^2(\Omega)` be compact and let the energy form $`B` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` satisfy Gårding's inequality `C₀‖w‖²_{H¹} ≤ B(w, w) + β‖w‖²_{L²}` on
-$`H^1_{\Gamma}(\Omega)`, with $`C_0 > 0`. For $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak
-problem $`B(u, \cdot) = \mathcal{l}` has a solution $`u \in H^1_{\Gamma}(\Omega)` exactly when
-{lean}`ℓ` vanishes on the weak adjoint kernel `{w | ∀ v, B(v, w) = 0}`. -/
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` satisfy Gårding's inequality
+$`C_0 \|w\|^2_{H^1} \le B(w, w) + \beta \|w\|^2_{L^2}` on $`H^1_{\Gamma}(\Omega)`, with $`C_0 > 0`.
+For $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak problem $`B(u, \cdot) = \mathcal{l}` has a
+solution $`u \in H^1_{\Gamma}(\Omega)` exactly when {lean}`ℓ` vanishes on the weak adjoint kernel
+$`\{w \mid \forall v,\ B(v, w) = 0\}`. -/
 theorem exists_forall_energyFormH1LVanishingOn_eq_iff_of_garding
     (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
     (∃ u : W1pVanishingOn mu Omega 2 Γ, ∀ v, energyFormH1LVanishingOn hcoeff Γ u v = ℓ v) ↔
@@ -250,7 +254,7 @@ inequality, with a compact value map on $`H^1_{\Gamma}(\Omega)`, let $`g \in H^1
 $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*`. The weak mixed problem $`B(u, \cdot) = \mathcal{l}` on
 $`H^1_{\Gamma}(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` has a solution $`u \in H^1(\Omega)`
 exactly when $`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
-`{w ∈ H¹_Γ(Ω) | ∀ v ∈ H¹_Γ(Ω), B(v, w) = 0}`. -/
+$`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v \in H^1_{\Gamma}(\Omega),\ B(v, w) = 0\}`. -/
 theorem exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_of_garding
     (g : W1p mu Omega 2) (ℓ : StrongDual ℝ (W1pVanishingOn mu Omega 2 Γ)) :
     (∃ u : W1p mu Omega 2, u - g ∈ w1pVanishingOnSubmodule mu Omega 2 Γ ∧
@@ -320,9 +324,9 @@ and let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and $`|c| 
 everywhere, with no sign condition on {lean}`c` and no smallness of {lean}`b`. For
 $`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak problem
 $`L u = \mathcal{l}` in $`\Omega`, $`u = g` on {lean}`Γ`, with the natural boundary condition on the
-rest of the boundary, for `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u`, has a solution exactly when
-$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
-`{w ∈ H¹_Γ(Ω) | ∀ v ∈ H¹_Γ(Ω), B(v, w) = 0}`. -/
+rest of the boundary, for $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`, has a
+solution exactly when $`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
+$`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v \in H^1_{\Gamma}(\Omega),\ B(v, w) = 0\}`. -/
 theorem exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -364,9 +368,10 @@ theorem finiteDimensional_ker_energyFormH1LVanishingOn
 value map $`H^1_{\Gamma}(\Omega) \to L^2(\Omega)` be compact, as it is when $`\Omega` has the
 Rellich property. Let {lean}`a` be measurable and inverse-coercive and let {lean}`b` and {lean}`c`
 be measurable and essentially bounded. If the homogeneous mixed problem for
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` has only the trivial weak solution in $`H^1_{\Gamma}(\Omega)`, then
-for every $`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` there is exactly one
-$`u \in H^1(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the trivial weak solution in
+$`H^1_{\Gamma}(\Omega)`, then for every $`g \in H^1(\Omega)` and
+$`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` there is exactly one $`u \in H^1(\Omega)` with
+$`u - g \in H^1_{\Gamma}(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
 $`v \in H^1_{\Gamma}(\Omega)`. -/
 theorem existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -401,9 +406,9 @@ the Rellich property. Let {lean}`a` be uniformly elliptic and let {lean}`b` and 
 and measurable, with no sign condition on {lean}`c` and no smallness of {lean}`b`. For
 $`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak problem
 $`L u = \mathcal{l}` in $`\Omega`, $`u = g` on {lean}`Γ`, with the natural boundary condition on the
-rest of the boundary, for `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u`, has a solution exactly when
-$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
-`{w ∈ H¹_Γ(Ω) | ∀ v ∈ H¹_Γ(Ω), B(v, w) = 0}`. -/
+rest of the boundary, for $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`, has a
+solution exactly when $`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
+$`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v \in H^1_{\Gamma}(\Omega),\ B(v, w) = 0\}`. -/
 theorem exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -447,8 +452,9 @@ theorem finiteDimensional_ker_energyFormH1LVanishingOn
 /-- *Uniqueness implies existence for the mixed problem of a uniformly elliptic operator.* Let the
 value map $`H^1_{\Gamma}(\Omega) \to L^2(\Omega)` be compact, as it is when $`\Omega` has the
 Rellich property. Let {lean}`a` be uniformly elliptic and let {lean}`b` and {lean}`c` be bounded and
-measurable. If the homogeneous mixed problem for `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` has only the trivial
-weak solution in $`H^1_{\Gamma}(\Omega)`, then for every $`g \in H^1(\Omega)` and
+measurable. If the homogeneous mixed problem for
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` has only the trivial weak solution in
+$`H^1_{\Gamma}(\Omega)`, then for every $`g \in H^1(\Omega)` and
 $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` there is exactly one $`u \in H^1(\Omega)` with
 $`u - g \in H^1_{\Gamma}(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
 $`v \in H^1_{\Gamma}(\Omega)`. -/
@@ -490,13 +496,14 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 namespace IsUniformlyEllipticAE
 
 /-- *The Fredholm alternative for the mixed problem of an inverse-coercive operator on a Lipschitz
-domain.* Let `Ω ⊆ EuclideanSpace ℝ ι` be a bounded Lipschitz domain, $`\mu` an additive Haar measure
-and {lean}`Γ` any set. Let {lean}`a` be measurable and inverse-coercive, not necessarily symmetric,
-and let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` almost
-everywhere. For $`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak mixed
-problem $`B(u, \cdot) = \mathcal{l}` on $`H^1_{\Gamma}(\Omega)` with
-$`u - g \in H^1_{\Gamma}(\Omega)` has a solution exactly when $`\mathcal{l} w = B(g, w)` for every
-$`w` in the weak adjoint kernel `{w ∈ H¹_Γ(Ω) | ∀ v ∈ H¹_Γ(Ω), B(v, w) = 0}`. -/
+domain.* Let $`\Omega \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` be a bounded
+Lipschitz domain, $`\mu` an additive Haar measure and {lean}`Γ` any set. Let {lean}`a` be measurable
+and inverse-coercive, not necessarily symmetric, and let {lean}`b` and {lean}`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere. For $`g \in H^1(\Omega)` and
+$`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak mixed problem $`B(u, \cdot) = \mathcal{l}` on
+$`H^1_{\Gamma}(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` has a solution exactly when
+$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
+$`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v \in H^1_{\Gamma}(\Omega),\ B(v, w) = 0\}`. -/
 theorem exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_of_isLipschitzDomain
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -538,12 +545,13 @@ end IsUniformlyEllipticAE
 namespace UniformlyEllipticOn
 
 /-- *The Fredholm alternative for the mixed problem on a Lipschitz domain.* Let
-`Ω ⊆ EuclideanSpace ℝ ι` be a bounded Lipschitz domain, $`\mu` an additive Haar measure and
-{lean}`Γ` any set. Let {lean}`a` be uniformly elliptic and let {lean}`b` and {lean}`c` be bounded
-and measurable. For $`g \in H^1(\Omega)` and $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak
-mixed problem $`B(u, \cdot) = \mathcal{l}` on $`H^1_{\Gamma}(\Omega)` with
-$`u - g \in H^1_{\Gamma}(\Omega)` has a solution exactly when $`\mathcal{l} w = B(g, w)` for every
-$`w` in the weak adjoint kernel `{w ∈ H¹_Γ(Ω) | ∀ v ∈ H¹_Γ(Ω), B(v, w) = 0}`. -/
+$`\Omega \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` be a bounded Lipschitz domain,
+$`\mu` an additive Haar measure and {lean}`Γ` any set. Let {lean}`a` be uniformly elliptic and let
+{lean}`b` and {lean}`c` be bounded and measurable. For $`g \in H^1(\Omega)` and
+$`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` the weak mixed problem $`B(u, \cdot) = \mathcal{l}` on
+$`H^1_{\Gamma}(\Omega)` with $`u - g \in H^1_{\Gamma}(\Omega)` has a solution exactly when
+$`\mathcal{l} w = B(g, w)` for every $`w` in the weak adjoint kernel
+$`\{w \in H^1_{\Gamma}(\Omega) \mid \forall v \in H^1_{\Gamma}(\Omega),\ B(v, w) = 0\}`. -/
 theorem exists_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq_iff_of_isLipschitzDomain
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -581,10 +589,10 @@ theorem finiteDimensional_ker_energyFormH1LVanishingOn_of_isLipschitzDomain
     ((W1p.isCompactOperator_value_of_isLipschitzDomain hΩ hΩb).comp_clm _)
 
 /-- *Uniqueness implies existence for the mixed problem on a Lipschitz domain.* Let
-`Ω ⊆ EuclideanSpace ℝ ι` be a bounded Lipschitz domain, $`\mu` an additive Haar measure and
-{lean}`Γ` any set. Let {lean}`a` be uniformly elliptic and let {lean}`b` and {lean}`c` be bounded
-and measurable. If the homogeneous mixed problem has only the trivial weak solution in
-$`H^1_{\Gamma}(\Omega)`, then for every $`g \in H^1(\Omega)` and
+$`\Omega \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` be a bounded Lipschitz domain,
+$`\mu` an additive Haar measure and {lean}`Γ` any set. Let {lean}`a` be uniformly elliptic and let
+{lean}`b` and {lean}`c` be bounded and measurable. If the homogeneous mixed problem has only the
+trivial weak solution in $`H^1_{\Gamma}(\Omega)`, then for every $`g \in H^1(\Omega)` and
 $`\mathcal{l} \in (H^1_{\Gamma}(\Omega))^*` there is exactly one $`u \in H^1(\Omega)` with
 $`u - g \in H^1_{\Gamma}(\Omega)` and $`B(u, v) = \mathcal{l} v` for every
 $`v \in H^1_{\Gamma}(\Omega)`. -/

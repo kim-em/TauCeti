@@ -13,34 +13,38 @@ import TauCeti.Analysis.PDE.HeatKernel.Bounds
 import TauCeti.Analysis.PDE.HeatKernel.OffDiagonal
 import TauCeti.Analysis.PDE.HeatKernel.Smoothing
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Carleson estimate for the heat flow of a bounded function
 
-Let `g` be a function bounded by `M`, with values in a real Hilbert space, and let `f ∈ L²`. At the
-dyadic scale `2^{-k}` the difference `K_{(3/4) 4^{-k}} ⋆ g - K_{4^{-k}} ⋆ g` of two heat averages
-of `g` is a piece of `g` with frequencies of size about `2^k`. These pieces are bounded, but their
-squares need not be summable over `k` in `L²`. They are summable against the averages of `f` at
-the same scales: with `d` the dimension,
+Let $`g` be a function bounded by $`M`, with values in a real Hilbert space, and let $`f \in L^2`.
+At the dyadic scale $`2^{-k}` the difference $`K_{(3/4) 4^{-k}} \star g - K_{4^{-k}} \star g` of two
+heat averages of $`g` is a piece of $`g` with frequencies of size about $`2^k`. These pieces are
+bounded, but their squares need not be summable over $`k` in $`L^2`. They are summable against the
+averages of $`f` at the same scales: with $`d` the dimension,
 
-`∑ₖ ∫ ‖K_{4^{-k}} ⋆ f‖² ‖K_{(3/4) 4^{-k}} ⋆ g - K_{4^{-k}} ⋆ g‖² ≤ 18 (3/2)^{d/2} M² ‖f‖₂²`
+$`\sum_k \int \|K_{4^{-k}} \star f\|^2 \, \|K_{(3/4) 4^{-k}} \star g - K_{4^{-k}} \star g\|^2 \le 18 (3/2)^{d/2} M^2 \|f\|_2^2`
 
-(`TauCeti.sum_integral_norm_heatKernel_convolution_sq_mul_norm_sub_sq_le`). This is the endpoint
-estimate behind the `L²` bounds for paraproducts and resonant products with a bounded factor at
-total regularity zero, where the terms of the series are only square-summable.
+({forward}`TauCeti.sum_integral_norm_heatKernel_convolution_sq_mul_norm_sub_sq_le`). This is the
+endpoint estimate behind the $`L^2` bounds for paraproducts and resonant products with a bounded
+factor at total regularity zero, where the terms of the series are only square-summable.
 
-The usual proof combines the Carleson measure property of the pieces of `g` with the Carleson
-embedding theorem and the Hardy–Littlewood maximal function of `f`. Here the estimate comes from
-averaging alone. From the time `4^{-(k+1)}` to the time `4^{-k}` both functions are averaged
-against the same kernel, and the loss of mass of `|K_t ⋆ f|² ‖K_t ⋆ g‖²`, corrected by `8 M²`
-times that of `|K_t ⋆ f|²`, controls the `k`-th term
-(`MeasureTheory.integral_sq_convolution_mul_norm_convolution_sub_sq_le`). These losses telescope.
+The usual proof combines the Carleson measure property of the pieces of $`g` with the Carleson
+embedding theorem and the Hardy–Littlewood maximal function of $`f`. Here the estimate comes from
+averaging alone. From the time $`4^{-(k+1)}` to the time $`4^{-k}` both functions are averaged
+against the same kernel, and the loss of mass of $`|K_t \star f|^2 \, \|K_t \star g\|^2`, corrected
+by $`8 M^2` times that of $`|K_t \star f|^2`, controls the $`k`-th term
+({name}`MeasureTheory.integral_sq_convolution_mul_norm_convolution_sub_sq_le`). These losses
+telescope.
 
 ## References
 
-* L. Carleson, *Interpolations by bounded analytic functions and the corona problem*, Ann. of
-  Math. (2) **76** (1962), 547–559 (Carleson measures).
-* R. R. Coifman and Y. Meyer, *Au delà des opérateurs pseudo-différentiels*, Astérisque **57**
+* L. Carleson, _Interpolations by bounded analytic functions and the corona problem_, Ann. of
+  Math. (2) *76* (1962), 547–559 (Carleson measures).
+* R. R. Coifman and Y. Meyer, _Au delà des opérateurs pseudo-différentiels_, Astérisque *57*
   (1978) (paraproducts with a bounded factor).
 -/
 
@@ -57,8 +61,9 @@ variable {E F H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- One scale of the Carleson estimate: the loss of mass from the time `t / 4` to the time `t`
-controls the difference of the heat averages of `g` at the times `3 t / 4` and `t`. -/
+/-- One scale of the Carleson estimate: the loss of mass from the time $`t / 4` to the time
+{lean}`t` controls the difference of the heat averages of {lean}`g` at the times $`3 t / 4` and
+{lean}`t`. -/
 private theorem integral_sq_heatKernel_convolution_mul_norm_sub_sq_le {f : E → ℝ}
     (hf : MemLp f 2 volume) {g : E → H} {M : ℝ} (hg : MemLp g ⊤ volume)
     (hM : ∀ᵐ y, ‖g y‖ ≤ M) {t : ℝ} (ht : 0 < t) :
@@ -134,12 +139,12 @@ private theorem sum_integral_sq_heatKernel_convolution_mul_norm_sub_sq_le {f : E
       nlinarith [hVU n, mul_le_mul_of_nonneg_left (hV n) (sq_nonneg M)]
     _ = _ := by ring
 
-/-- **A Carleson estimate for the heat flow.** Let `f ∈ L²` and let `g`, with values in a real
-Hilbert space, satisfy `‖g‖ ≤ M` almost everywhere. Weighted by the heat averages of `f` at the
-same scales, the differences of heat averages of `g` at the scales `2^{-k}` are square-summable:
-for every `n`, with `d` the dimension,
-`∑_{k < n} ∫ ‖K_{4^{-k}} ⋆ f‖² ‖K_{(3/4) 4^{-k}} ⋆ g - K_{4^{-k}} ⋆ g‖²` is at most
-`18 (3/2)^{d/2} M² ∫ ‖f‖²`. -/
+/-- *A Carleson estimate for the heat flow.* Let $`f \in L^2` and let {lean}`g`, with values in a
+real Hilbert space, satisfy $`\|g\| \le M` almost everywhere. Weighted by the heat averages of
+{lean}`f` at the same scales, the differences of heat averages of {lean}`g` at the scales $`2^{-k}`
+are square-summable: for every {lean}`n`, with $`d` the dimension,
+$`\sum_{k < n} \int \|K_{4^{-k}} \star f\|^2 \, \|K_{(3/4) 4^{-k}} \star g - K_{4^{-k}} \star g\|^2`
+is at most $`18 (3/2)^{d/2} M^2 \int \|f\|^2`. -/
 theorem sum_integral_norm_heatKernel_convolution_sq_mul_norm_sub_sq_le {f : E → F}
     (hf : MemLp f 2 volume) {g : E → H} {M : ℝ} (hg : AEStronglyMeasurable g volume)
     (hM : ∀ᵐ y, ‖g y‖ ≤ M) (n : ℕ) :

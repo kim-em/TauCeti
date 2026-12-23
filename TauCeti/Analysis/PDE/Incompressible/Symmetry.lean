@@ -10,25 +10,31 @@ public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.AffineIsom
 public import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.Analysis.Normed.Affine.Isometry.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigid motions and dilations of solenoidal fields
 
-The incompressibility constraint `div u = 0` does not depend on the choice of Cartesian
-coordinates or of the unit of length. An affine isometry `g` of `E` with linear part `L` moves a
-vector field `u` to the field `x ↦ L (u (g⁻¹ x))`, which rotates both the points and the values,
-and a dilation moves `u` to a multiple of `x ↦ u (r⁻¹ x)`. Both operations are linear isometric
-equivalences of `Lᵖ(μ; E)` (`MeasureTheory.Lp.rigidMotionₗᵢ` and
-`MeasureTheory.Measure.dilateLp`), for an additive Haar measure `μ`, and this file shows that they
-preserve and reflect membership in the solenoidal subspace `Lᵖ_σ`. In general, rotating only the
-points or only the values does not preserve it. The corresponding statement for
-`MeasureTheory.Measure.translateLp` is `TauCeti.translateLp_mem_solenoidalLp_iff`.
+The incompressibility constraint $`\operatorname{div}(u) = 0` does not depend on the choice of
+Cartesian coordinates or of the unit of length. An affine isometry $`g` of $`E` with linear part
+$`L` moves a vector field $`u` to the field $`x \mapsto L(u(g^{-1}(x)))`, which rotates both the
+points and the values, and a dilation moves $`u` to a multiple of $`x \mapsto u(r^{-1} x)`. Both
+operations are linear isometric equivalences of $`L^p(\mu; E)`
+({name}`MeasureTheory.Lp.rigidMotionₗᵢ` and {name}`MeasureTheory.Measure.dilateLp`), for an additive
+Haar measure $`\mu`, and this file shows that they preserve and reflect membership in the solenoidal
+subspace $`L^p_{\sigma}`. In general, rotating only the points or only the values does not preserve
+it. The corresponding statement for
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Translation")}`MeasureTheory.Measure.translateLp`
+is
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.Convolution")}`TauCeti.translateLp_mem_solenoidalLp_iff`.
 
 ## Main declarations
 
-* `TauCeti.rigidMotionₗᵢ_mem_solenoidalLp_iff`: the action of an affine isometry preserves and
-  reflects `Lᵖ_σ`.
-* `TauCeti.dilateLp_mem_solenoidalLp_iff`: so does the normalized dilation by `r > 0`.
+* {forward}`TauCeti.rigidMotionₗᵢ_mem_solenoidalLp_iff`: the action of an affine isometry preserves
+  and reflects $`L^p_{\sigma}`.
+* {forward}`TauCeti.dilateLp_mem_solenoidalLp_iff`: so does the normalized dilation by $`r > 0`.
 -/
 
 public section
@@ -42,8 +48,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **Rigid motions preserve and reflect solenoidality.** For an affine isometry `g` of `E` with
-linear part `L`, the field `x ↦ L (u (g⁻¹ x))` is solenoidal exactly when `u` is. -/
+/-- *Rigid motions preserve and reflect solenoidality.* For an affine isometry {lean}`g` of
+{lean}`E` with linear part $`L`, the field $`x \mapsto L(u(g^{-1}(x)))` is solenoidal exactly when
+{lean}`u` is. -/
 theorem rigidMotionₗᵢ_mem_solenoidalLp_iff {g : E ≃ᵃⁱ[ℝ] E} {u : Lp E p μ} :
     Lp.rigidMotionₗᵢ μ p g.linearIsometryEquiv g.symm u ∈ solenoidalLp E p μ ↔
       u ∈ solenoidalLp E p μ := by
@@ -64,7 +71,7 @@ theorem rigidMotionₗᵢ_mem_solenoidalLp_iff {g : E ≃ᵃⁱ[ℝ] E} {u : Lp 
     simpa [AffineIsometryEquiv.linearIsometryEquiv_symm] using f.symm.map_vadd 0 x
   rw [hx, h]
 
-/-- **Dilations preserve and reflect solenoidality.** -/
+/-- *Dilations preserve and reflect solenoidality.* -/
 theorem dilateLp_mem_solenoidalLp_iff {r : ℝ} (hr : 0 < r) {u : Lp E p μ} :
     μ.dilateLp ℝ p r hr u ∈ solenoidalLp E p μ ↔ u ∈ solenoidalLp E p μ := by
   suffices h : ∀ (s : ℝ) (hs : 0 < s) (v : Lp E p μ), v ∈ solenoidalLp E p μ →

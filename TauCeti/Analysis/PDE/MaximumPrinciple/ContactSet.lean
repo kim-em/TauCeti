@@ -15,67 +15,74 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Convex.Subgradient.Image
 
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper contact set and its gradient image
 
-For a function `u : E → ℝ` on a subset `Ω` of a real inner product space, the *upper contact set*
-`TauCeti.PDE.upperContactSet u Ω` is the set of points `y ∈ Ω` at which an affine function touches
-`u` from above on all of `Ω`: `u x ≤ u y + ⟪p, x - y⟫` for every `x ∈ Ω` and some slope `p`.
+For a function $`u : E \to \mathbb{R}` on a subset $`\Omega` of a real inner product space, the
+_upper contact set_ {forward_lean}`TauCeti.PDE.upperContactSet u Ω` is the set of points
+$`y \in \Omega` at which an affine function touches $`u` from above on all of $`\Omega`:
+$`u(x) \le u(y) + \langle p, x - y \rangle` for every $`x \in \Omega` and some slope $`p`.
 
 This file proves the geometric half of the Aleksandrov–Bakelman–Pucci maximum principle
-(Gilbarg–Trudinger, Lemma 9.2). Let `Ω` be bounded and open in a finite-dimensional space, let `u`
-be continuous on `closure Ω` and `C²` in `Ω`, let `m` bound `u` on `frontier Ω`, and let `x ∈ Ω`.
-Every vector `p` with `‖p‖ diam Ω < u x - m` is the gradient of `u` at a point of the upper
-contact set: on the frontier `u` lies below the affine function through `(x, u x)` with slope
-`p`, so `p` supports `u` from above at some point of `Ω`
-(`TauCeti.exists_forall_add_inner_add_le_of_forall_frontier_le`, applied to `-u`), where the
-gradient is `p`. The gradient is `C¹` with derivative the Hessian operator, so the
+(Gilbarg–Trudinger, Lemma 9.2). Let $`\Omega` be bounded and open in a finite-dimensional space, let
+$`u` be continuous on $`\operatorname{closure}(\Omega)` and $`C^2` in $`\Omega`, let $`m` bound $`u`
+on $`\operatorname{frontier}(\Omega)`, and let $`x \in \Omega`. Every vector $`p` with
+$`\|p\| \operatorname{diam} \Omega < u x - m` is the gradient of $`u` at a point of the upper
+contact set: on the frontier $`u` lies below the affine function through $`(x, u(x))` with slope
+$`p`, so $`p` supports $`u` from above at some point of $`\Omega`
+({name}`TauCeti.exists_forall_add_inner_add_le_of_forall_frontier_le`, applied to $`-u`), where the
+gradient is $`p`. The gradient is $`C^1` with derivative the Hessian operator, so the
 change-of-variables inequality bounds the measure of the gradient image, and
 
-`μ (ball 0 ((u x - m) / diam Ω)) ≤ ∫⁻ y in upperContactSet u Ω, |det D²u(y)| ∂μ`
+$`\mu(\operatorname{ball}(0, (u(x) - m) / \operatorname{diam} \Omega)) \le \int^{-}_{y \in \operatorname{upperContactSet}(u, \Omega)} |\det D^2 u(y)| \, d\mu`
 
-for every additive Haar measure `μ`. On the upper contact set the Hessian is negative
-semidefinite, which is what turns this measure estimate into a bound on `u` in terms of an
+for every additive Haar measure $`\mu`. On the upper contact set the Hessian is negative
+semidefinite, which is what turns this measure estimate into a bound on $`u` in terms of an
 elliptic operator applied to it, in
-`TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Basic`.
+{module -checked}`TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Basic`.
 
 ## Main declarations
 
-* `TauCeti.PDE.upperContactSet`: the upper contact set of `u` on `Ω`.
-* `TauCeti.PDE.mem_upperContactSet_of_forall_le_add_inner`: on a superlevel set `S ⊆ Ω`, contact
-  points with small slopes are contact points on `Ω`.
-* `TauCeti.PDE.norm_le_of_forall_le_add_inner`: supporting slopes of a bounded function at a
-  point with a ball around it are bounded.
-* `TauCeti.PDE.norm_mul_le_sub_of_forall_le_add_inner`: a supporting slope small enough for the
-  affine function to stay above `m` on `Ω` is at most the height of `u` above `m` divided by the
-  distance to the complement of `Ω`.
-* `TauCeti.PDE.exists_mem_forall_le_add_inner_of_frequently`: supporting slopes in a closed set
-  persist along pointwise convergent sequences of functions uniformly bounded on growing sets
-  `Vₖ`, which is how the estimate passes from smooth approximations to their limit.
-* `TauCeti.PDE.mem_upperContactSet_of_frequently`: hence upper contact sets are upper
+* {forward}`TauCeti.PDE.upperContactSet`: the upper contact set of $`u` on $`\Omega`.
+* {forward}`TauCeti.PDE.mem_upperContactSet_of_forall_le_add_inner`: on a superlevel set
+  $`S \subseteq \Omega`, contact points with small slopes are contact points on $`\Omega`.
+* {forward}`TauCeti.PDE.norm_le_of_forall_le_add_inner`: supporting slopes of a bounded function at
+  a point with a ball around it are bounded.
+* {forward}`TauCeti.PDE.norm_mul_le_sub_of_forall_le_add_inner`: a supporting slope small enough for
+  the affine function to stay above $`m` on $`\Omega` is at most the height of $`u` above $`m`
+  divided by the distance to the complement of $`\Omega`.
+* {forward}`TauCeti.PDE.exists_mem_forall_le_add_inner_of_frequently`: supporting slopes in a closed
+  set persist along pointwise convergent sequences of functions uniformly bounded on growing sets
+  $`V_k`, which is how the estimate passes from smooth approximations to their limit.
+* {forward}`TauCeti.PDE.mem_upperContactSet_of_frequently`: hence upper contact sets are upper
   semicontinuous along such sequences.
-* `TauCeti.PDE.mem_upperContactSet_iff_gradient`: on an open set where `u` is differentiable,
-  the supporting slope at a contact point is the gradient.
-* `TauCeti.PDE.measurableSet_upperContactSet`: for `u` of class `C¹` on an open set, the upper
-  contact set is relatively closed, hence measurable.
-* `TauCeti.PDE.fderiv_fderiv_self_nonpos_of_mem_upperContactSet`: the second derivative of a `C²`
-  function is nonpositive on the diagonal at a point of the upper contact set.
-* `TauCeti.PDE.isPositive_neg_hessianOperator_of_mem_upperContactSet`: there the negated Hessian
-  operator is positive.
-* `TauCeti.PDE.ball_subset_image_gradient_upperContactSet`: the ball of radius
-  `(u x - m) / diam Ω` lies in the gradient image of the upper contact set.
-* `TauCeti.PDE.addHaar_image_gradient_le_lintegral_abs_det_hessianOperator`: the measure of the
-  gradient image of a measurable subset of `Ω` is at most the integral of `|det D²u|` over it.
-* `TauCeti.PDE.addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator`: the two
-  combined, for the slopes in a ball of radius `r ≤ (u x - m) / diam Ω`: `μ (ball 0 r)` is at most
-  the integral of `|det D²u|` over the contact points where `‖∇ u‖ < r`.
-* `TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_hessianOperator`: the case
-  `r = (u x - m) / diam Ω`, over the whole upper contact set.
+* {forward}`TauCeti.PDE.mem_upperContactSet_iff_gradient`: on an open set where $`u` is
+  differentiable, the supporting slope at a contact point is the gradient.
+* {forward}`TauCeti.PDE.measurableSet_upperContactSet`: for $`u` of class $`C^1` on an open set, the
+  upper contact set is relatively closed, hence measurable.
+* {forward}`TauCeti.PDE.fderiv_fderiv_self_nonpos_of_mem_upperContactSet`: the second derivative of
+  a $`C^2` function is nonpositive on the diagonal at a point of the upper contact set.
+* {forward}`TauCeti.PDE.isPositive_neg_hessianOperator_of_mem_upperContactSet`: there the negated
+  Hessian operator is positive.
+* {forward}`TauCeti.PDE.ball_subset_image_gradient_upperContactSet`: the ball of radius
+  $`(u x - m) / \operatorname{diam} \Omega` lies in the gradient image of the upper contact set.
+* {forward}`TauCeti.PDE.addHaar_image_gradient_le_lintegral_abs_det_hessianOperator`: the measure of
+  the gradient image of a measurable subset of $`\Omega` is at most the integral of $`|\det D^2u|`
+  over it.
+* {forward}`TauCeti.PDE.addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator`: the two
+  combined, for the slopes in a ball of radius $`r \le (u x - m) / \operatorname{diam} \Omega`:
+  $`\mu(\operatorname{ball}(0, r))` is at most the integral of $`|\det D^2u|` over the contact
+  points where $`\|\nabla u\| < r`.
+* {forward}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_hessianOperator`: the case
+  $`r = (u x - m) / \operatorname{diam} \Omega`, over the whole upper contact set.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.1 (Lemma 9.2).
 -/
 
@@ -93,9 +100,9 @@ namespace PDE
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u : E → ℝ} {Ω : Set E}
   {x y p : E}
 
-/-- The *upper contact set* of `u` on `Ω`: the points `y ∈ Ω` at which an affine function touches
-`u` from above on all of `Ω`, that is, `u x ≤ u y + ⟪p, x - y⟫` for every `x ∈ Ω` and some slope
-`p`. -/
+/-- The _upper contact set_ of {lean}`u` on {lean}`Ω`: the points $`y \in \Omega` at which an affine
+function touches {lean}`u` from above on all of {lean}`Ω`, that is,
+$`u(x) \le u(y) + \langle p, x - y \rangle` for every $`x \in \Omega` and some slope $`p`. -/
 def upperContactSet (u : E → ℝ) (Ω : Set E) : Set E :=
   {y | y ∈ Ω ∧ ∃ p : E, ∀ x ∈ Ω, u x ≤ u y + ⟪p, x - y⟫}
 
@@ -106,11 +113,12 @@ theorem mem_upperContactSet :
 
 theorem upperContactSet_subset : upperContactSet u Ω ⊆ Ω := fun _ hy => hy.1
 
-/-- **Contact points on a subset.** Let `x ∈ S ⊆ Ω` with `Ω` bounded, and let `u ≤ c` on `Ω \ S`.
-If the affine function with slope `p` through `(y, u y)` lies above `u` on `S`, and
-`‖p‖ diam Ω ≤ u x - c`, then it lies above `u` on all of `Ω`, so `y` is in the upper contact set
-of `u` on `Ω`. Applied to a superlevel set `S = {u > c}`, this says that contact points on `S` with
-small slopes are contact points on `Ω`. -/
+/-- *Contact points on a subset.* Let $`x \in S \subseteq \Omega` with {lean}`Ω` bounded, and let
+$`u \le c` on {lean}`Ω \ S`. If the affine function with slope {lean}`p` through {lean}`(y, u y)`
+lies above {lean}`u` on {lean}`S`, and $`\|p\| \operatorname{diam} \Omega \le u x - c`, then it lies
+above {lean}`u` on all of {lean}`Ω`, so {lean}`y` is in the upper contact set of {lean}`u` on
+{lean}`Ω`. Applied to a superlevel set $`S = \{u > c\}`, this says that contact points on {lean}`S`
+with small slopes are contact points on {lean}`Ω`. -/
 theorem mem_upperContactSet_of_forall_le_add_inner {S : Set E} {c : ℝ}
     (hΩb : Bornology.IsBounded Ω) (hSΩ : S ⊆ Ω) (hc : ∀ z ∈ Ω, z ∉ S → u z ≤ c) (hxS : x ∈ S)
     (hyS : y ∈ S) (hpc : ‖p‖ * diam Ω ≤ u x - c) (hsupp : ∀ z ∈ S, u z ≤ u y + ⟪p, z - y⟫) :
@@ -126,8 +134,9 @@ theorem mem_upperContactSet_of_forall_le_add_inner {S : Set E} {c : ℝ}
   rw [inner_sub_right] at hpzx hxy ⊢
   linarith [hc z hz hzS]
 
-/-- **Supporting slopes are bounded.** If an affine function with slope `p` touches `u` from above
-at `x` on a set `Ω` containing `ball x r`, and `|u| ≤ M` on `Ω`, then `‖p‖ ≤ 4 M / r`. -/
+/-- *Supporting slopes are bounded.* If an affine function with slope {lean}`p` touches {lean}`u`
+from above at {lean}`x` on a set {lean}`Ω` containing {lean}`ball x r`, and $`|u| \le M` on
+{lean}`Ω`, then $`\|p\| \le 4 M / r`. -/
 theorem norm_le_of_forall_le_add_inner {r M : ℝ} (hr : 0 < r) (hball : ball x r ⊆ Ω)
     (hM : ∀ y ∈ Ω, |u y| ≤ M) (hp : ∀ y ∈ Ω, u y ≤ u x + ⟪p, y - x⟫) : ‖p‖ ≤ 4 * M / r := by
   rw [le_div_iff₀ hr]
@@ -151,11 +160,12 @@ theorem norm_le_of_forall_le_add_inner {r M : ℝ} (hr : 0 < r) (hball : ball x 
   have h2 := neg_abs_le (u y) |>.trans' (neg_le_neg (hM y hy))
   linarith
 
-/-- **Supporting slopes below the height of `u`.** Let `Ω` be bounded and let an affine function
-with slope `p` touch `u` from above on `Ω` at `y`. If `‖p‖ diam Ω ≤ u x₀ - m` for some `x₀ ∈ Ω`,
-then the affine function is at least `m` on `Ω`, so its slope is at most the height of `u y`
-above `m` divided by the distance to the complement: `‖p‖ r ≤ u y - m` whenever
-`ball y r ⊆ Ω`. -/
+/-- *Supporting slopes below the height of {lean}`u`.* Let {lean}`Ω` be bounded and let an affine
+function with slope {lean}`p` touch {lean}`u` from above on {lean}`Ω` at {lean}`y`. If
+$`\|p\| \operatorname{diam} \Omega \le u x_0 - m` for some $`x_0 \in \Omega`, then the affine
+function is at least {lean}`m` on {lean}`Ω`, so its slope is at most the height of {lean}`u y` above
+{lean}`m` divided by the distance to the complement: $`\|p\| r \le u y - m` whenever
+{lean}`ball y r ⊆ Ω`. -/
 theorem norm_mul_le_sub_of_forall_le_add_inner {r m : ℝ} {x₀ : E} (hΩb : Bornology.IsBounded Ω)
     (hx₀ : x₀ ∈ Ω) (hp : ∀ x ∈ Ω, u x ≤ u y + ⟪p, x - y⟫) (hpd : ‖p‖ * diam Ω ≤ u x₀ - m)
     (hr : 0 < r) (hball : ball y r ⊆ Ω) : ‖p‖ * r ≤ u y - m := by
@@ -191,11 +201,12 @@ theorem norm_mul_le_sub_of_forall_le_add_inner {r m : ℝ} {x₀ : E} (hΩb : Bo
   have : t / ‖p‖ * ‖p‖ ^ 2 = t * ‖p‖ := by field_simp
   linarith
 
-/-- **Limits of supporting slopes.** Let `uₖ` converge pointwise to `u` on `Ω`, and let `Vₖ` be
-sets such that every point of `Ω` lies in `Vₖ` for all large `k`, a fixed ball around `x ∈ Ω` lies
-in `Vₖ` for all large `k`, and the `uₖ` are eventually bounded on `Vₖ` uniformly in `k`. If for
-infinitely many `k` an affine function with slope in a closed set `K` touches `uₖ` from above at
-`x` on `Vₖ`, then an affine function with slope in `K` touches `u` from above at `x` on `Ω`. -/
+/-- *Limits of supporting slopes.* Let $`u_k` converge pointwise to {lean}`u` on {lean}`Ω`, and let
+$`V_k` be sets such that every point of {lean}`Ω` lies in $`V_k` for all large $`k`, a fixed ball
+around $`x \in \Omega` lies in $`V_k` for all large $`k`, and the $`u_k` are eventually bounded on
+$`V_k` uniformly in $`k`. If for infinitely many $`k` an affine function with slope in a closed set
+{lean}`K` touches $`u_k` from above at {lean}`x` on $`V_k`, then an affine function with slope in
+{lean}`K` touches {lean}`u` from above at {lean}`x` on {lean}`Ω`. -/
 theorem exists_mem_forall_le_add_inner_of_frequently [ProperSpace E] {us : ℕ → E → ℝ}
     {V : ℕ → Set E} {K : Set E} {r M : ℝ} (hK : IsClosed K) (hr : 0 < r)
     (hball : ∀ᶠ k in atTop, ball x r ⊆ V k) (hmem : ∀ y ∈ Ω, ∀ᶠ k in atTop, y ∈ V k)
@@ -219,11 +230,12 @@ theorem exists_mem_forall_le_add_inner_of_frequently [ProperSpace E] {us : ℕ �
   filter_upwards [hk.eventually (hmem y hy)] with j hj
   exact hP (ψ j) y hj
 
-/-- **Upper semicontinuity of upper contact sets.** Let `uₖ` converge pointwise to `u` on `Ω`, and
-let `Vₖ` be sets such that every point of `Ω` lies in `Vₖ` for all large `k`, a fixed ball around
-`x ∈ Ω` lies in `Vₖ` for all large `k`, and the `uₖ` are eventually bounded on `Vₖ` uniformly in
-`k`. If `x` lies in the upper contact set of `uₖ` on `Vₖ` for infinitely many `k`, then `x` lies in
-the upper contact set of `u` on `Ω`. -/
+/-- *Upper semicontinuity of upper contact sets.* Let $`u_k` converge pointwise to {lean}`u` on
+{lean}`Ω`, and let $`V_k` be sets such that every point of {lean}`Ω` lies in $`V_k` for all large
+$`k`, a fixed ball around $`x \in \Omega` lies in $`V_k` for all large $`k`, and the $`u_k` are
+eventually bounded on $`V_k` uniformly in $`k`. If {lean}`x` lies in the upper contact set of $`u_k`
+on $`V_k` for infinitely many $`k`, then {lean}`x` lies in the upper contact set of {lean}`u` on
+{lean}`Ω`. -/
 theorem mem_upperContactSet_of_frequently [ProperSpace E] {us : ℕ → E → ℝ} {V : ℕ → Set E}
     {r M : ℝ} (hr : 0 < r) (hball : ∀ᶠ k in atTop, ball x r ⊆ V k)
     (hmem : ∀ y ∈ Ω, ∀ᶠ k in atTop, y ∈ V k) (hM : ∀ᶠ k in atTop, ∀ y ∈ V k, |us k y| ≤ M)
@@ -233,9 +245,9 @@ theorem mem_upperContactSet_of_frequently [ProperSpace E] {us : ℕ → E → �
   ⟨hx, (exists_mem_forall_le_add_inner_of_frequently isClosed_univ hr hball hmem hM hconv hx
     (hfreq.mono fun _ h => h.2.imp fun p hp => ⟨mem_univ p, hp⟩)).imp fun _ h => h.2⟩
 
-/-- **The Hessian on the upper contact set.** At a point of the upper contact set of a function
-that is `C²` on an open set, the second derivative is nonpositive on the diagonal:
-`D²u(y)(w, w) ≤ 0`. -/
+/-- *The Hessian on the upper contact set.* At a point of the upper contact set of a function
+that is $`C^2` on an open set, the second derivative is nonpositive on the diagonal:
+$`D^2u(y)(w, w) \le 0`. -/
 theorem fderiv_fderiv_self_nonpos_of_mem_upperContactSet (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 2 u Ω) (hy : y ∈ upperContactSet u Ω) (w : E) :
     fderiv ℝ (fderiv ℝ u) y w w ≤ 0 := by
@@ -252,15 +264,15 @@ theorem fderiv_fderiv_self_nonpos_of_mem_upperContactSet (hΩ : IsOpen Ω)
 
 variable [CompleteSpace E]
 
-/-- On an open set where `u` is differentiable, the supporting slope at a point of the upper
-contact set is the gradient of `u`. -/
+/-- On an open set where {lean}`u` is differentiable, the supporting slope at a point of the upper
+contact set is the gradient of {lean}`u`. -/
 theorem mem_upperContactSet_iff_gradient (hΩ : IsOpen Ω) (hu : DifferentiableOn ℝ u Ω) :
     y ∈ upperContactSet u Ω ↔ y ∈ Ω ∧ ∀ x ∈ Ω, u x ≤ u y + ⟪∇ u y, x - y⟫ := by
   refine ⟨fun ⟨hy, p, hp⟩ => ⟨hy, ?_⟩, fun ⟨hy, h⟩ => ⟨hy, _, h⟩⟩
   rwa [← eq_gradient_of_forall_le (hΩ.mem_nhds hy) (hu.differentiableAt (hΩ.mem_nhds hy)) hp]
 
-/-- For `u` of class `C¹` on an open set `Ω`, the upper contact set is relatively closed in `Ω`,
-hence measurable. -/
+/-- For {lean}`u` of class $`C^1` on an open set {lean}`Ω`, the upper contact set is relatively
+closed in {lean}`Ω`, hence measurable. -/
 theorem measurableSet_upperContactSet [MeasurableSpace E] [OpensMeasurableSpace E]
     (hΩ : IsOpen Ω) (hu : ContDiffOn ℝ 1 u Ω) : MeasurableSet (upperContactSet u Ω) := by
   have hdiff : DifferentiableOn ℝ u Ω := hu.differentiableOn one_ne_zero
@@ -281,7 +293,7 @@ theorem measurableSet_upperContactSet [MeasurableSpace E] [OpensMeasurableSpace 
   filter_upwards [self_mem_nhdsWithin] with z hz
   exact ((mem_upperContactSet_iff_gradient hΩ hdiff).1 hz).2 x hx
 
-/-- At a point of the upper contact set of a function that is `C²` on an open set, the negated
+/-- At a point of the upper contact set of a function that is $`C^2` on an open set, the negated
 Hessian operator is positive. -/
 theorem isPositive_neg_hessianOperator_of_mem_upperContactSet (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 2 u Ω) (hy : y ∈ upperContactSet u Ω) :
@@ -294,10 +306,11 @@ theorem isPositive_neg_hessianOperator_of_mem_upperContactSet (hΩ : IsOpen Ω)
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The gradient image of the upper contact set** (Gilbarg–Trudinger, Lemma 9.2). Let `Ω` be
-bounded and open, let `u` be continuous on `closure Ω` and differentiable in `Ω`, and let `m`
-bound `u` on `frontier Ω`. For `x ∈ Ω`, every vector of norm less than `(u x - m) / diam Ω` is the
-gradient of `u` at a point of the upper contact set. The ball is empty unless `u x > m`. -/
+/-- *The gradient image of the upper contact set* (Gilbarg–Trudinger, Lemma 9.2). Let {lean}`Ω` be
+bounded and open, let {lean}`u` be continuous on {lean}`closure Ω` and differentiable in {lean}`Ω`,
+and let {lean}`m` bound {lean}`u` on {lean}`frontier Ω`. For $`x \in \Omega`, every vector of norm
+less than {lean}`(u x - m) / diam Ω` is the gradient of {lean}`u` at a point of the upper contact
+set. The ball is empty unless {lean}`u x > m`. -/
 theorem ball_subset_image_gradient_upperContactSet {m : ℝ} (hΩb : Bornology.IsBounded Ω)
     (hΩ : IsOpen Ω) (hcont : ContinuousOn u (closure Ω)) (hdiff : DifferentiableOn ℝ u Ω)
     (hm : ∀ z ∈ frontier Ω, u z ≤ m) (hx : x ∈ Ω) :
@@ -324,18 +337,20 @@ theorem ball_subset_image_gradient_upperContactSet {m : ℝ} (hΩb : Bornology.I
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- For a function `C²` on an open set `Ω`, the measure of the gradient image of a measurable
-`s ⊆ Ω` is at most the integral of the absolute Hessian determinant over `s`. -/
+/-- For a function $`C^2` on an open set {lean}`Ω`, the measure of the gradient image of a
+measurable $`s \subseteq \Omega` is at most the integral of the absolute Hessian determinant over
+{lean}`s`. -/
 theorem addHaar_image_gradient_le_lintegral_abs_det_hessianOperator {s : Set E} (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 2 u Ω) (hs : MeasurableSet s) (hsΩ : s ⊆ Ω) :
     μ (∇ u '' s) ≤ ∫⁻ y in s, ENNReal.ofReal |(hessianOperator u y).det| ∂μ :=
   addHaar_image_le_lintegral_abs_det_fderiv μ hs fun _ hy =>
     (hu.contDiffAt (hΩ.mem_nhds (hsΩ hy))).hasFDerivAt_gradient.hasFDerivWithinAt
 
-/-- **The Aleksandrov measure estimate for bounded slopes.** Let `Ω` be bounded and open, let `u`
-be continuous on `closure Ω` and `C²` in `Ω`, and let `m` bound `u` on `frontier Ω`. For `x ∈ Ω`,
-`r ≤ (u x - m) / diam Ω` and every additive Haar measure `μ`, `μ (ball 0 r)` is at most the
-integral of `|det D²u|` over the points of the upper contact set at which `‖∇ u‖ < r`. -/
+/-- *The Aleksandrov measure estimate for bounded slopes.* Let {lean}`Ω` be bounded and open, let
+{lean}`u` be continuous on {lean}`closure Ω` and $`C^2` in {lean}`Ω`, and let {lean}`m` bound
+{lean}`u` on {lean}`frontier Ω`. For $`x \in \Omega`, {lean}`r ≤ (u x - m) / diam Ω` and every
+additive Haar measure {lean}`μ`, {lean}`μ (ball 0 r)` is at most the integral of $`|\det D^2u|` over
+the points of the upper contact set at which $`\|\nabla u\| < r`. -/
 theorem addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator {m r : ℝ}
     (hΩb : Bornology.IsBounded Ω) (hΩ : IsOpen Ω) (hcont : ContinuousOn u (closure Ω))
     (hu : ContDiffOn ℝ 2 u Ω) (hm : ∀ z ∈ frontier Ω, u z ≤ m) (hx : x ∈ Ω)
@@ -354,10 +369,12 @@ theorem addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator {m r : 
     _ ≤ _ := addHaar_image_gradient_le_lintegral_abs_det_hessianOperator μ hΩ hu hs
         (inter_subset_left.trans upperContactSet_subset)
 
-/-- **The Aleksandrov measure estimate** (Gilbarg–Trudinger, Lemma 9.2). Let `Ω` be bounded and
-open, let `u` be continuous on `closure Ω` and `C²` in `Ω`, and let `m` bound `u` on
-`frontier Ω`. For `x ∈ Ω` and every additive Haar measure `μ`,
-`μ (ball 0 ((u x - m) / diam Ω)) ≤ ∫⁻ y in upperContactSet u Ω, |det D²u(y)| ∂μ`. -/
+/-- *The Aleksandrov measure estimate* (Gilbarg–Trudinger, Lemma 9.2). Let {lean}`Ω` be bounded and
+open, let {lean}`u` be continuous on {lean}`closure Ω` and $`C^2` in {lean}`Ω`, and let {lean}`m`
+bound {lean}`u` on {lean}`frontier Ω`. For $`x \in \Omega` and every additive Haar measure
+{lean}`μ`,
+$`\mu(\operatorname{ball}(0, (u(x) - m) / \operatorname{diam} \Omega)) \le \int^{-}_{y \in \operatorname{upperContactSet}(u, \Omega)} |\det D^2 u(y)| \, d\mu`.
+-/
 theorem addHaar_ball_le_lintegral_abs_det_hessianOperator {m : ℝ}
     (hΩb : Bornology.IsBounded Ω) (hΩ : IsOpen Ω) (hcont : ContinuousOn u (closure Ω))
     (hu : ContDiffOn ℝ 2 u Ω) (hm : ∀ z ∈ frontier Ω, u z ≤ m) (hx : x ∈ Ω) :

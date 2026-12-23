@@ -10,16 +10,18 @@ public import TauCeti.Topology.ContinuousOn.CompactDomination
 public import Mathlib.Topology.ContinuousOn
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # Uniform decay for a moving smooth exponential barrier
 
-For compact coefficient data, the glued profile `expNegInvGlue` admits one exponential decay
+For compact coefficient data, the glued profile {name}`expNegInvGlue` admits one exponential decay
 rate provided the squared-gradient coefficient is positive on its zero level. The rate is
 uniform in the evaluation point and is used by expanding parabolic comparison barriers.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollaries 4.14–4.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollaries 4.14–4.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

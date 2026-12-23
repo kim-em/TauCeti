@@ -8,50 +8,59 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Tychonoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat equation with Gaussian initial values
 
-Functions `u : ℝ → ℝ → ℝ` take the time first, as in Tychonoff's comparison principle
-(`TauCeti.PDE.eq_of_deriv_sub_iteratedDeriv_two_eq_of_abs_sub_le_mul_exp`): `u t` is the spatial
-slice at time `t`, and the heat equation `∂ₜu = ∂ₓ²u` on the line reads
-`HasDerivAt (fun s ↦ u s x) (iteratedDeriv 2 (u t) x) t`.
+Functions $`u : \mathbb{R} \to \mathbb{R} \to \mathbb{R}` take the time first, as in Tychonoff's
+comparison principle
+({name}`TauCeti.PDE.eq_of_deriv_sub_iteratedDeriv_two_eq_of_abs_sub_le_mul_exp`): $`u(t)` is the
+spatial slice at time $`t`, and the heat equation $`\partial_t u = \partial_x^2 u` on the line reads
+$`\partial_s u(s, x)\big|_{s = t} = \partial_x^2 u(t, x)`.
 
-For a real `a`, the Cauchy problem `∂ₜu = ∂ₓ²u`, `u(0, x) = exp (a x²)` has the explicit solution
+For a real $`a`, the Cauchy problem $`\partial_t u = \partial_x^2 u`, $`u(0, x) = \exp(a(x^2))` has
+the explicit solution
 
-`G(t, x) = (1 - 4 a t)^(-1/2) exp (a x² / (1 - 4 a t))`, `4 a t < 1`
+$`G(t, x) = (1 - 4 a t)^{-1/2} \exp (a x^2 / (1 - 4 a t))`, $`4 a t < 1`
 
-(`TauCeti.PDE.gaussianHeatSolution`, `TauCeti.PDE.hasDerivAt_gaussianHeatSolution`). This file
-proves that it is the only solution in Tychonoff's class, and draws two consequences.
+({forward}`TauCeti.PDE.gaussianHeatSolution`,
+{forward}`TauCeti.PDE.hasDerivAt_gaussianHeatSolution`). This file proves that it is the only
+solution in Tychonoff's class, and draws two consequences.
 
-* **Uniqueness.** On `[0, T) × ℝ`, every continuous solution, `C²` in space, with
-  `|u(t, x)| ≤ C exp (b x²)` for some `C` and `b` is `G`
-  (`TauCeti.PDE.eq_gaussianHeatSolution_of_abs_le_mul_exp`). The proof compares `u` with `G` by
-  Tychonoff's comparison principle on `[0, T')` for `T' < T` with `4 a T' < 1`, where `G` lies in
-  Tychonoff's class; for `4 a T ≥ 1` the lifespan argument below shows there is no such `u`.
-* **Lifespan.** For `a > 0`, `G(t, 0) = (1 - 4 a t)^(-1/2)` tends to `∞` as `t → 1 / (4 a)`
-  (`TauCeti.PDE.tendsto_gaussianHeatSolution_nhdsLT_atTop`). So the Cauchy problem has a solution in
-  Tychonoff's class on `[0, T) × ℝ` exactly when `4 a T < 1`: `G` is one, with the bound
-  `TauCeti.PDE.abs_gaussianHeatSolution_le`, and conversely the existence of one forces
-  `4 a T < 1` (`TauCeti.PDE.four_mul_mul_lt_one_of_abs_le_mul_exp`).
-* **No solution grows like its datum.** For `a ≠ 0` and every `T > 0`, no solution on
-  `[0, T) × ℝ` satisfies `|u(t, x)| ≤ C exp (a x²)`
-  (`TauCeti.PDE.not_exists_forall_abs_le_mul_exp`).
-  Indeed `G(t, x) / exp (a x²) = (1 - 4 a t)^(-1/2) exp (4 a² t x² / (1 - 4 a t))` is unbounded
-  in `x` for every `t > 0`: the Gaussian spreads, whatever the sign of `a`.
+* *Uniqueness.* On $`[0, T) \times \mathbb{R}`, every continuous solution, $`C^2` in space, with
+  $`|u(t, x)| \le C \exp (b x^2)` for some $`C` and $`b` is $`G`
+  ({forward}`TauCeti.PDE.eq_gaussianHeatSolution_of_abs_le_mul_exp`). The proof compares $`u` with
+  $`G` by Tychonoff's comparison principle on $`[0, T')` for $`T' < T` with $`4 a T' < 1`, where
+  $`G` lies in Tychonoff's class; for $`4 a T \ge 1` the lifespan argument below shows there is no
+  such $`u`.
+* *Lifespan.* For $`a > 0`, $`G(t, 0) = (1 - 4 a t)^{-1/2}` tends to $`\infty` as $`t \to 1 / (4 a)`
+  ({forward}`TauCeti.PDE.tendsto_gaussianHeatSolution_nhdsLT_atTop`). So the Cauchy problem has a
+  solution in Tychonoff's class on $`[0, T) \times \mathbb{R}` exactly when $`4 a T < 1`: $`G` is
+  one, with the bound {forward}`TauCeti.PDE.abs_gaussianHeatSolution_le`, and conversely the
+  existence of one forces $`4 a T < 1`
+  ({forward}`TauCeti.PDE.four_mul_mul_lt_one_of_abs_le_mul_exp`).
+* *No solution grows like its datum.* For $`a \ne 0` and every $`T > 0`, no solution on
+  $`[0, T) \times \mathbb{R}` satisfies $`|u(t, x)| \le C \exp (a x^2)`
+  ({forward}`TauCeti.PDE.not_exists_forall_abs_le_mul_exp`). Indeed
+  $`G(t, x) / \exp (a x^2) = (1 - 4 a t)^{-1/2} \exp (4 a^2 t x^2 / (1 - 4 a t))` is unbounded in
+  $`x` for every $`t > 0`: the Gaussian spreads, whatever the sign of $`a`.
 
 The last statement shows that the weighted theory of the Cauchy problem does not extend to the
-weight `w(x) = exp (a x²)`, whose logarithm has the unbounded derivative `2 a x`. Every element
-`u` of a weighted class `w C_b^{2+α,1+α/2}` satisfies `|u| ≤ C w`, and for the heat equation with
-the datum `w` itself no classical solution does, on any time interval. For weights whose logarithm
-has bounded derivatives, such as `exp x` or `1 + exp x`, the weighted problem is uniquely solvable
-(`TauCeti.ParabolicC2HolderSpace.existsUnique_exp_mul`).
+weight $`w(x) = \exp(a(x^2))`, whose logarithm has the unbounded derivative $`2 a x`. Every element
+$`u` of a weighted class $`w C_b^{2+\alpha,1+\alpha/2}` satisfies $`|u| \le C w`, and for the heat
+equation with the datum $`w` itself no classical solution does, on any time interval. For weights
+whose logarithm has bounded derivatives, such as $`\exp x` or $`1 + \exp x`, the weighted problem is
+uniquely solvable
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Solvability")}`TauCeti.ParabolicC2HolderSpace.existsUnique_exp_mul`).
 
 ## References
 
-* A. Tychonoff, *Théorèmes d'unicité pour l'équation de la chaleur*, Mat. Sb. 42 (1935),
+* A. Tychonoff, _Théorèmes d'unicité pour l'équation de la chaleur_, Mat. Sb. 42 (1935),
   199–216.
-* D. V. Widder, *The Heat Equation*, Academic Press, 1975.
+* D. V. Widder, _The Heat Equation_, Academic Press, 1975.
 -/
 
 public section
@@ -66,9 +75,11 @@ open Set Filter Topology Real
 
 variable {u : ℝ → ℝ → ℝ} {a b C T t m : ℝ}
 
-/-- The solution `G(t, x) = (1 - 4 a t)^(-1/2) exp (a x² / (1 - 4 a t))` of the heat equation
-`∂ₜu = ∂ₓ²u` on the line with initial values `exp (a x²)`, on the region `4 a t < 1`. For `a > 0`
-it blows up at `t = 1 / (4 a)`; outside the region `4 a t < 1` its values carry no meaning. -/
+/-- The solution $`G(t, x) = (1 - 4 a t)^{-1/2} \exp (a x^2 / (1 - 4 a t))` of the heat equation
+$`\partial_t u = \partial_x^2 u` on the line with initial values $`\exp(a(x^2))`, on the region
+$`4 a t < 1`. For $`a > 0` it blows up at $`t = 1 / (4 a)`; outside the region $`4 a t < 1` its
+values carry no meaning.
+-/
 def gaussianHeatSolution (a t x : ℝ) : ℝ :=
   (1 - 4 * a * t) ^ (-(1 / 2 : ℝ)) * exp (a * x ^ 2 / (1 - 4 * a * t))
 
@@ -76,12 +87,12 @@ theorem gaussianHeatSolution_def (a t x : ℝ) :
     gaussianHeatSolution a t x =
       (1 - 4 * a * t) ^ (-(1 / 2 : ℝ)) * exp (a * x ^ 2 / (1 - 4 * a * t)) := (rfl)
 
-/-- At time `0` the solution is the datum `exp (a x²)`. -/
+/-- At time $`0` the solution is the datum $`\exp(a(x^2))`. -/
 @[simp] theorem gaussianHeatSolution_zero (a x : ℝ) :
     gaussianHeatSolution a 0 x = exp (a * x ^ 2) := by
   simp [gaussianHeatSolution_def]
 
-/-- The solution is positive on the region `4 a t < 1`. -/
+/-- The solution is positive on the region $`4 a t < 1`. -/
 theorem gaussianHeatSolution_pos (h : 4 * a * t < 1) (x : ℝ) :
     0 < gaussianHeatSolution a t x := by
   rw [gaussianHeatSolution_def]
@@ -93,7 +104,7 @@ theorem contDiff_gaussianHeatSolution (a t : ℝ) {n : WithTop ℕ∞} :
   unfold gaussianHeatSolution
   fun_prop
 
-/-- The solution is jointly continuous on the region `4 a t < 1`. -/
+/-- The solution is jointly continuous on the region $`4 a t < 1`. -/
 theorem continuousOn_gaussianHeatSolution (a : ℝ) :
     ContinuousOn (Function.uncurry (gaussianHeatSolution a)) {p : ℝ × ℝ | 4 * a * p.1 < 1} := by
   intro p hp
@@ -105,9 +116,9 @@ theorem continuousOn_gaussianHeatSolution (a : ℝ) :
     ((((continuous_const.mul (continuous_snd.pow 2)).continuousAt).div hlin.continuousAt
       hs).rexp)
 
-/-- **The Gaussian bound.** If `0 < m ≤ 1 - 4 a t`, then
-`|G(t, x)| ≤ m^(-1/2) exp (|a| x² / m)`. On a time interval `[0, T']` with `4 a T' < 1`, the
-choice `m = min 1 (1 - 4 a T')` puts `G` in Tychonoff's class. -/
+/-- *The Gaussian bound.* If $`0 < m \le 1 - 4 a t`, then
+$`|G(t, x)| \le m^{-1/2} \exp (|a| x^2 / m)`. On a time interval $`[0, T']` with $`4 a T' < 1`, the
+choice $`m = \min(1, 1 - 4 a T')` puts $`G` in Tychonoff's class. -/
 theorem abs_gaussianHeatSolution_le (hm : 0 < m) (hmt : m ≤ 1 - 4 * a * t) (x : ℝ) :
     |gaussianHeatSolution a t x| ≤ m ^ (-(1 / 2 : ℝ)) * exp (|a| / m * x ^ 2) := by
   have hs : 0 < 1 - 4 * a * t := hm.trans_le hmt
@@ -120,7 +131,7 @@ theorem abs_gaussianHeatSolution_le (hm : 0 < m) (hmt : m ≤ 1 - 4 * a * t) (x 
     _ ≤ |a| * x ^ 2 / m := by gcongr
     _ = |a| / m * x ^ 2 := by ring
 
-/-- The spatial derivative `∂ₓG(t, x) = 2 a x / (1 - 4 a t) · G(t, x)`. -/
+/-- The spatial derivative $`\partial_x G(t, x) = 2 a x / (1 - 4 a t) \cdot G(t, x)`. -/
 theorem hasDerivAt_gaussianHeatSolution_space (a t x : ℝ) :
     HasDerivAt (gaussianHeatSolution a t)
       (2 * a * x / (1 - 4 * a * t) * gaussianHeatSolution a t x) x := by
@@ -135,7 +146,7 @@ theorem hasDerivAt_gaussianHeatSolution_space (a t x : ℝ) :
   ring
 
 /-- The spatial second derivative
-`∂ₓ²G(t, x) = (2 a / (1 - 4 a t) + (2 a x / (1 - 4 a t))²) G(t, x)`. -/
+$`\partial_x^2 G(t, x) = (2 a / (1 - 4 a t) + (2 a x / (1 - 4 a t))^2) G(t, x)`. -/
 theorem iteratedDeriv_two_gaussianHeatSolution (a t x : ℝ) :
     iteratedDeriv 2 (gaussianHeatSolution a t) x =
       (2 * a / (1 - 4 * a * t) + (2 * a * x / (1 - 4 * a * t)) ^ 2) *
@@ -151,7 +162,8 @@ theorem iteratedDeriv_two_gaussianHeatSolution (a t x : ℝ) :
     ring
   rw [iteratedDeriv_succ, iteratedDeriv_one, hd, h2.deriv]
 
-/-- **The heat equation.** On the region `4 a t < 1`, `∂ₜG(t, x) = ∂ₓ²G(t, x)`. -/
+/-- *The heat equation.* On the region $`4 a t < 1`, $`\partial_t G(t, x) = \partial_x^2 G(t, x)`.
+-/
 theorem hasDerivAt_gaussianHeatSolution (h : 4 * a * t < 1) (x : ℝ) :
     HasDerivAt (fun s ↦ gaussianHeatSolution a s x)
       (iteratedDeriv 2 (gaussianHeatSolution a t) x) t := by
@@ -170,8 +182,8 @@ theorem hasDerivAt_gaussianHeatSolution (h : 4 * a * t < 1) (x : ℝ) :
   field_simp
   ring
 
-/-- **Blow-up.** For `a > 0`, `G(t, 0) = (1 - 4 a t)^(-1/2)` tends to `∞` as `t` increases to
-`1 / (4 a)`. -/
+/-- *Blow-up.* For $`a > 0`, $`G(t, 0) = (1 - 4 a t)^{-1/2}` tends to $`\infty` as $`t` increases to
+$`1 / (4 a)`. -/
 theorem tendsto_gaussianHeatSolution_nhdsLT_atTop (ha : 0 < a) :
     Tendsto (fun t ↦ gaussianHeatSolution a t 0) (𝓝[<] (1 / (4 * a))) atTop := by
   have hlim : Tendsto (fun t ↦ 1 - 4 * a * t) (𝓝[<] (1 / (4 * a))) (𝓝[>] 0) := by
@@ -186,9 +198,10 @@ theorem tendsto_gaussianHeatSolution_nhdsLT_atTop (ha : 0 < a) :
     fun t ↦ ?_
   simp [gaussianHeatSolution_def]
 
-/-- Uniqueness in Tychonoff's class on `[0, T) × ℝ` when `4 a T ≤ 1`, so that `G` is defined on
-`[0, T) × ℝ`. The hypothesis is removed in `TauCeti.PDE.eq_gaussianHeatSolution_of_abs_le_mul_exp`
-once the lifespan theorem shows that it always holds. -/
+/-- Uniqueness in Tychonoff's class on $`[0, T) \times \mathbb{R}` when $`4 a T \le 1`, so that $`G`
+is defined on $`[0, T) \times \mathbb{R}`. The hypothesis is removed in
+{forward}`TauCeti.PDE.eq_gaussianHeatSolution_of_abs_le_mul_exp` once the lifespan theorem shows
+that it always holds. -/
 private theorem eq_gaussianHeatSolution_of_four_mul_mul_le_one (hT : 4 * a * T ≤ 1)
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, ContDiffAt ℝ 2 (u t) x)
@@ -237,11 +250,12 @@ private theorem eq_gaussianHeatSolution_of_four_mul_mul_le_one (hT : 4 * a * T �
         abs_sub _ _
     _ ≤ _ := by rw [add_mul]; exact add_le_add hu hv
 
-/-- **The lifespan of Gaussian data.** If the heat equation on `[0, T) × ℝ`, `T ≥ 0`, has a
-solution with initial values `exp (a x²)` in Tychonoff's class (continuous on `[0, T) × ℝ`, `C²` in
-space, with `|u(t, x)| ≤ C exp (b x²)` on `(0, T) × ℝ`), then `4 a T < 1`. Conversely, for
-`4 a T < 1` the solution `G` is one (`TauCeti.PDE.hasDerivAt_gaussianHeatSolution`,
-`TauCeti.PDE.abs_gaussianHeatSolution_le`). -/
+/-- *The lifespan of Gaussian data.* If the heat equation on $`[0, T) \times \mathbb{R}`,
+$`T \ge 0`, has a solution with initial values $`\exp(a(x^2))` in Tychonoff's class (continuous on
+$`[0, T) \times \mathbb{R}`, $`C^2` in space, with $`|u(t, x)| \le C \exp (b x^2)` on
+$`(0, T) \times \mathbb{R}`), then $`4 a T < 1`. Conversely, for $`4 a T < 1` the solution $`G` is
+one ({name}`TauCeti.PDE.hasDerivAt_gaussianHeatSolution`,
+{name}`TauCeti.PDE.abs_gaussianHeatSolution_le`). -/
 theorem four_mul_mul_lt_one_of_abs_le_mul_exp (hT : 0 ≤ T)
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, ContDiffAt ℝ 2 (u t) x)
@@ -271,11 +285,12 @@ theorem four_mul_mul_lt_one_of_abs_le_mul_exp (hT : 0 ≤ T)
   norm_num at hbound
   linarith [le_abs_self (gaussianHeatSolution a s 0)]
 
-/-- **Uniqueness in Tychonoff's class.** Let `u` be continuous on `[0, T) × ℝ`, `C²` in space and
-a solution of the heat equation `∂ₜu = ∂ₓ²u` at every point of `(0, T) × ℝ`, with
-`|u(t, x)| ≤ C exp (b x²)` there and `u(0, x) = exp (a x²)`. Then `u = G` on `[0, T) × ℝ`. In
-particular `4 a T < 1` whenever `T > 0` (`TauCeti.PDE.four_mul_mul_lt_one_of_abs_le_mul_exp`), so
-`G` is defined there. -/
+/-- *Uniqueness in Tychonoff's class.* Let {lean}`u` be continuous on $`[0, T) \times \mathbb{R}`,
+$`C^2` in space and a solution of the heat equation $`\partial_t u = \partial_x^2 u` at every point
+of $`(0, T) \times \mathbb{R}`, with $`|u(t, x)| \le C \exp (b x^2)` there and
+$`u(0, x) = \exp(a(x^2))`. Then $`u = G` on $`[0, T) \times \mathbb{R}`. In particular $`4 a T < 1`
+whenever $`T > 0` ({name}`TauCeti.PDE.four_mul_mul_lt_one_of_abs_le_mul_exp`), so $`G` is defined
+there. -/
 theorem eq_gaussianHeatSolution_of_abs_le_mul_exp
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, ContDiffAt ℝ 2 (u t) x)
@@ -288,12 +303,13 @@ theorem eq_gaussianHeatSolution_of_abs_le_mul_exp
     (four_mul_mul_lt_one_of_abs_le_mul_exp (ht.1.trans ht.2.le) hcont hcd hheat hgrowth hinit).le
     hcont hcd hheat hgrowth hinit ht
 
-/-- **No solution grows like its datum.** For `a ≠ 0` and `T > 0`, let `u` be continuous on
-`[0, T) × ℝ`, `C²` in space and a solution of the heat equation `∂ₜu = ∂ₓ²u` at every point of
-`(0, T) × ℝ`, with `u(0, x) = exp (a x²)`. Then no constant `C` bounds `|u(t, x)|` by
-`C exp (a x²)` on `(0, T) × ℝ`: in the class of solutions with `u / exp (a x²)` bounded, the
-Cauchy problem with the datum `exp (a x²)` has no solution. For `a = 0` the solution `1` is such
-a bound. -/
+/-- *No solution grows like its datum.* For $`a \ne 0` and $`T > 0`, let {lean}`u` be continuous on
+$`[0, T) \times \mathbb{R}`, $`C^2` in space and a solution of the heat equation
+$`\partial_t u = \partial_x^2 u` at every point of $`(0, T) \times \mathbb{R}`, with
+$`u(0, x) = \exp(a(x^2))`. Then no constant $`C` bounds $`|u(t, x)|` by $`C \exp (a x^2)` on
+$`(0, T) \times \mathbb{R}`: in the class of solutions with $`u / \exp(a(x^2))` bounded, the Cauchy
+problem with the datum $`\exp(a(x^2))` has no solution. For $`a = 0` the solution $`1` is such a
+bound. -/
 theorem not_exists_forall_abs_le_mul_exp (ha : a ≠ 0) (hT : 0 < T)
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, ContDiffAt ℝ 2 (u t) x)

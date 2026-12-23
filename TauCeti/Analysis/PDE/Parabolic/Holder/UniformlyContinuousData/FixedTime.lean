@@ -7,80 +7,90 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.UniformlyContinuousData
 public import TauCeti.Analysis.PDE.Parabolic.Holder.UniformlyContinuousData.Terminal.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solution with uniformly continuous data at a fixed time
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab `Q = ℝⁿ × [0, T]`, let
+On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab $`Q = \mathbb{R}^n \times [0, T]`, let
 
 `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
 
-have coefficients in `C_b^{α,α/2}(Q)`, `0 < α < 1`, with `a` uniformly elliptic. For a forcing
-`f ∈ C_b^{α,α/2}(Q)` and an initial datum `g` that is only bounded and uniformly continuous, the
-solution `u` of the Cauchy problem `P u = f`, `u(·, 0) = g` is
-`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`. This file proves that at every fixed
-time `0 < t ≤ T` the slice `u(·, t)` lies in `C_b^{2,α}(ℝⁿ)`, and that the solution map
+have coefficients in $`C_b^{\alpha,\alpha/2}(Q)`, $`0 < \alpha < 1`, with $`a` uniformly elliptic.
+For a forcing $`f \in C_b^{\alpha,\alpha/2}(Q)` and an initial datum $`g` that is only bounded and
+uniformly continuous, the solution $`u` of the Cauchy problem `P u = f`, $`u(\cdot, 0) = g` is
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`. This file proves that at every
+fixed time $`0 < t \le T` the slice $`u(\cdot, t)` lies in $`C_b^{2,\alpha}(\mathbb{R}^n)`, and that
+the solution map
 
-`(f, g) ↦ u(·, t)`, `C_b^{α,α/2}(Q) × BUC(ℝⁿ) →L[ℝ] C_b^{2,α}(ℝⁿ)`,
+$`(f, g) \mapsto u(\cdot, t)`, `C_b^{α,α/2}(Q) × BUC(ℝⁿ) →L[ℝ] C_b^{2,α}(ℝⁿ)`,
 
 is a bounded linear operator, `euclideanCauchySolutionBUCSpatialTraceL`, with
 
 `t^(1 + α/2) ‖u(·, t)‖_{C_b^{2,α}} ≤ C max (‖f‖_{α,par}, sup |g|)`
 
-for a constant `C` independent of `t`, depending only on `n`, `α`, the ellipticity constant, a bound
-on the Hölder norms of the coefficients and a bound on the horizon
-(`exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le`). The exponent `1 + α/2` is the
-parabolic order of `C^{2+α,1+α/2}`, and only the supremum of the initial datum enters: the
-smoothing of the equation turns a datum that is merely uniformly continuous into a `C^{2,α}`
-function at every positive time. On `C_b^{2,α}` initial data the operator is the fixed-time slice of
-the classical solution (`euclideanCauchySolutionBUCSpatialTraceL_toBUC`).
+for a constant $`C` independent of $`t`, depending only on $`n`, $`\alpha`, the ellipticity
+constant, a bound on the Hölder norms of the coefficients and a bound on the horizon
+({forward (full := TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le)}`exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le`).
+The exponent $`1 + \alpha/2` is the parabolic order of $`C^{2+\alpha,1+\alpha/2}`, and only the
+supremum of the initial datum enters: the smoothing of the equation turns a datum that is merely
+uniformly continuous into a $`C^{2,\alpha}` function at every positive time. On $`C_b^{2,\alpha}`
+initial data the operator is the fixed-time slice of the classical solution
+(`euclideanCauchySolutionBUCSpatialTraceL_toBUC`).
 
 The same holds before the terminal time for the terminal-value problem
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`, whose solution with bounded uniformly
-continuous terminal datum is `TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`: for
-`0 ≤ t < T` the slice is given by `euclideanTerminalSolutionBUCSpatialTraceL`, with the weight
-`(T - t)^(1 + α/2)` in the estimate
-(`exists_rpow_mul_norm_euclideanTerminalSolutionBUCSpatialTraceL_le`).
+`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, $`u(\cdot, T) = g`, whose solution with bounded uniformly
+continuous terminal datum is {name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`:
+for $`0 \le t < T` the slice is given by `euclideanTerminalSolutionBUCSpatialTraceL`, with the
+weight $`(T - t)^{1 + \alpha/2}` in the estimate
+({forward (full := TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_euclideanTerminalSolutionBUCSpatialTraceL_le)}`exists_rpow_mul_norm_euclideanTerminalSolutionBUCSpatialTraceL_le`).
 
-With coefficients and forcing in the parabolic Hölder space `C_{par,b}^{k+α}` of order `k`, the
-slices are as regular as these allow: `(f, g) ↦ u(·, t)` is a bounded linear operator into
-`C_b^{k+2,α}(ℝⁿ)` (`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCSpatialTraceL` and
-`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCSpatialTraceL`), with a norm bounded
-uniformly in the times at least `s` away from the time of the datum, for every `s > 0`
-(`TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanCauchySolutionBUCSpatialTraceL_le` and
-`TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanTerminalSolutionBUCSpatialTraceL_le`).
+With coefficients and forcing in the parabolic Hölder space `C_{par,b}^{k+α}` of order $`k`, the
+slices are as regular as these allow: $`(f, g) \mapsto u(\cdot, t)` is a bounded linear operator
+into $`C_b^{k+2,\alpha}(\mathbb{R}^n)`
+({forward}`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCSpatialTraceL` and
+{forward}`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCSpatialTraceL`), with a norm
+bounded uniformly in the times at least $`s` away from the time of the datum, for every $`s > 0`
+({forward}`TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanCauchySolutionBUCSpatialTraceL_le`
+and
+{forward}`TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanTerminalSolutionBUCSpatialTraceL_le`).
 
 ## The argument
 
-At a time `t > 0` the solution is the slice at `t` of its restriction to `ℝⁿ × [δ, T]` for any
-`0 < δ ≤ t`, which lies in `C_b^{2+α,1+α/2}(ℝⁿ × [δ, T])`
-(`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCRestrictL`), and the slice of a map in
-that space at a fixed time is in `C_b^{2,α}(ℝⁿ)`, of no larger norm
-(`TauCeti.ParabolicC2HolderSpace.spatialTraceL`). The operator is defined with `δ = t/2`, and its
-values do not depend on this choice (`spatialTraceL_euclideanCauchySolutionBUCRestrictL`). The
-Schauder estimate at positive times bounds the restriction by `C δ^(-(1 + α/2)) ‖(f, g)‖`, and
-`δ = t/2` turns this into the weight `t^(1 + α/2)`, with the constant multiplied by
-`2^(1 + α/2)`. The terminal-value problem and the higher orders are treated in the same way, with
-the restrictions `TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUCRestrictL`,
-`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL` and
-`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL`.
+At a time $`t > 0` the solution is the slice at $`t` of its restriction to
+$`\mathbb{R}^n \times [\delta, T]` for any $`0 < \delta \le t`, which lies in
+$`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [\delta, T])`
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCRestrictL`), and the slice of a map
+in that space at a fixed time is in $`C_b^{2,\alpha}(\mathbb{R}^n)`, of no larger norm
+({name}`TauCeti.ParabolicC2HolderSpace.spatialTraceL`). The operator is defined with
+$`\delta = t/2`, and its values do not depend on this choice
+(`spatialTraceL_euclideanCauchySolutionBUCRestrictL`). The Schauder estimate at positive times
+bounds the restriction by $`C \delta^{-(1 + \alpha/2)} \|(f, g)\|`, and $`\delta = t/2` turns this
+into the weight $`t^{1 + \alpha/2}`, with the constant multiplied by $`2^{1 + \alpha/2}`. The
+terminal-value problem and the higher orders are treated in the same way, with the restrictions
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUCRestrictL`,
+{name}`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL` and
+{name}`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCSpatialTraceL`: the solution of the
-  Cauchy problem at a time `0 < t ≤ T`, as a map into `C_b^{2,α}(ℝⁿ)`, with `_apply`, `_toBUC` and
-  the weighted estimate `exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le`.
-* `TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUCSpatialTraceL`: the solution of the
-  terminal-value problem at a time `0 ≤ t < T`, with the same API.
-* `TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCSpatialTraceL` and
-  `TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCSpatialTraceL`: the same at every
-  order, as maps into `C_b^{k+2,α}(ℝⁿ)`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUCSpatialTraceL`: the solution of
+  the Cauchy problem at a time $`0 < t \le T`, as a map into $`C_b^{2,\alpha}(\mathbb{R}^n)`, with
+  `_apply`, `_toBUC` and the weighted estimate
+  {forward (full := TauCeti.ParabolicC2HolderSpace.exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le)}`exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUCSpatialTraceL`: the solution
+  of the terminal-value problem at a time $`0 \le t < T`, with the same API.
+* {forward}`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCSpatialTraceL` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCSpatialTraceL`: the same at
+  every order, as maps into $`C_b^{k+2,\alpha}(\mathbb{R}^n)`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (solutions with continuous initial data as limits of solutions with smooth data).
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964, Chapter 3
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964, Chapter 3
   (Schauder estimates away from the initial time).
 -/
 
@@ -104,12 +114,14 @@ variable {α : ℝ≥0} {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
 
 section Cauchy
 
-/-- **The solution with uniformly continuous initial datum at a fixed positive time.** For
-`0 < t ≤ T`, the map `(f, g) ↦ u(·, t)` sending a forcing `f ∈ C_b^{α,α/2}(ℝⁿ × [0, T])` and a
-bounded uniformly continuous initial datum `g` to the slice at time `t` of the solution of
-`P u = f`, `u(·, 0) = g`, as a continuous linear map into `C_b^{2,α}(ℝⁿ)`. Its values are those of
-`euclideanCauchySolutionBUC` (`euclideanCauchySolutionBUCSpatialTraceL_apply`), and its norm is at
-most `C t^(-(1 + α/2))` (`exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le`). -/
+/-- *The solution with uniformly continuous initial datum at a fixed positive time.* For
+$`0 < t \le T`, the map $`(f, g) \mapsto u(\cdot, t)` sending a forcing
+$`f \in C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` and a bounded uniformly continuous
+initial datum $`g` to the slice at time {lean}`t` of the solution of `P u = f`, $`u(\cdot, 0) = g`,
+as a continuous linear map into $`C_b^{2,\alpha}(\mathbb{R}^n)`. Its values are those of
+{name}`euclideanCauchySolutionBUC` ({forward}`euclideanCauchySolutionBUCSpatialTraceL_apply`), and
+its norm is at most $`C t^{-(1 + \alpha/2)}`
+({forward}`exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le`). -/
 def euclideanCauchySolutionBUCSpatialTraceL (t : Ioc (0 : ℝ) T) :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -120,8 +132,8 @@ def euclideanCauchySolutionBUCSpatialTraceL (t : Ioc (0 : ℝ) T) :
 
 variable {a b c}
 
-/-- The values of the solution at time `t` are those of the extended solution
-`euclideanCauchySolutionBUC` on the slice `ℝⁿ × {t}`. -/
+/-- The values of the solution at time {lean}`t` are those of the extended solution
+{name}`euclideanCauchySolutionBUC` on the slice `ℝⁿ × {t}`. -/
 @[simp]
 theorem euclideanCauchySolutionBUCSpatialTraceL_apply (t : Ioc (0 : ℝ) T)
     (d : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
@@ -133,8 +145,9 @@ theorem euclideanCauchySolutionBUCSpatialTraceL_apply (t : Ioc (0 : ℝ) T)
   rw [euclideanCauchySolutionBUCSpatialTraceL, ContinuousLinearMap.comp_apply, spatialTraceL_apply,
     euclideanCauchySolutionBUCRestrictL_apply, inclusion_slabMk]
 
-/-- **The slice does not depend on the restriction.** For every `0 < δ < T`, the slice at a time
-`t ∈ [δ, T]` of the solution on `ℝⁿ × [δ, T]` is the solution at time `t`. -/
+/-- *The slice does not depend on the restriction.* For every $`0 < \delta < T`, the slice at a time
+$`t \in [\delta, T]` of the solution on $`\mathbb{R}^n \times [\delta, T]` is the solution at time
+{lean}`t`. -/
 @[simp]
 theorem spatialTraceL_euclideanCauchySolutionBUCRestrictL {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
     (t : Icc δ T)
@@ -147,9 +160,9 @@ theorem spatialTraceL_euclideanCauchySolutionBUCRestrictL {δ : ℝ} (hδ : 0 < 
   rw [spatialTraceL_apply, euclideanCauchySolutionBUCRestrictL_apply, inclusion_slabMk,
     euclideanCauchySolutionBUCSpatialTraceL_apply]
 
-/-- **Agreement with the classical solution.** On a bounded `C^{2,α}` initial datum `g`, the
-solution at time `t` is the slice at `t` of the solution in `C_b^{2+α,1+α/2}(ℝⁿ × [0, T])` of
-`P u = f`, `u(·, 0) = g`. -/
+/-- *Agreement with the classical solution.* On a bounded $`C^{2,\alpha}` initial datum {lean}`g`,
+the solution at time {lean}`t` is the slice at {lean}`t` of the solution in
+$`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` of `P u = f`, $`u(\cdot, 0) = g`. -/
 @[simp]
 theorem euclideanCauchySolutionBUCSpatialTraceL_toBUC (t : Ioc (0 : ℝ) T)
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -161,10 +174,11 @@ theorem euclideanCauchySolutionBUCSpatialTraceL_toBUC (t : Ioc (0 : ℝ) T)
   rw [euclideanCauchySolutionBUCSpatialTraceL_apply, euclideanCauchySolutionBUC_toBUC,
     valueL_apply, spatialTraceL_apply]
 
-/-- **The solution map at a fixed time is bounded from `BUC` to `C_b^{2,α}`.** For `0 < α < 1`,
-an ellipticity constant `λ > 0`, a bound `K` on the Hölder norms of the coefficients and a bound
-`T₀` on the horizon, there is a constant `C` such that the solution `u` of `P u = f`,
-`u(·, 0) = g` on `ℝⁿ × [0, T]`, `T ≤ T₀`, satisfies at every time `0 < t ≤ T`
+/-- *The solution map at a fixed time is bounded from `BUC` to $`C_b^{2,\alpha}`.* For
+$`0 < \alpha < 1`, an ellipticity constant `λ > 0`, a bound {lean}`K` on the Hölder norms of the
+coefficients and a bound {lean}`T₀` on the horizon, there is a constant {name}`C` such that the
+solution $`u` of `P u = f`, $`u(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T]`, $`T \le T_0`,
+satisfies at every time $`0 < t \le T`
 
 `t^(1 + α/2) ‖u(·, t)‖_{C_b^{2,α}} ≤ C max (‖f‖_{α,par}, ‖g‖_∞)`. -/
 theorem exists_rpow_mul_norm_euclideanCauchySolutionBUCSpatialTraceL_le {lam : ℝ}
@@ -208,13 +222,15 @@ end Cauchy
 
 section Terminal
 
-/-- **The terminal-value solution with uniformly continuous terminal datum at a fixed time.** For
-`0 ≤ t < T`, the map `(f, g) ↦ u(·, t)` sending a forcing `f ∈ C_b^{α,α/2}(ℝⁿ × [0, T])` and a
-bounded uniformly continuous terminal datum `g` to the slice at time `t` of the solution of
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`, as a continuous linear map into
-`C_b^{2,α}(ℝⁿ)`. Its values are those of `euclideanTerminalSolutionBUC`
-(`euclideanTerminalSolutionBUCSpatialTraceL_apply`), and its norm is at most
-`C (T - t)^(-(1 + α/2))` (`exists_rpow_mul_norm_euclideanTerminalSolutionBUCSpatialTraceL_le`). -/
+/-- *The terminal-value solution with uniformly continuous terminal datum at a fixed time.* For
+$`0 \le t < T`, the map $`(f, g) \mapsto u(\cdot, t)` sending a forcing
+$`f \in C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` and a bounded uniformly continuous
+terminal datum $`g` to the slice at time {lean}`t` of the solution of
+`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, $`u(\cdot, T) = g`, as a continuous linear map into
+$`C_b^{2,\alpha}(\mathbb{R}^n)`. Its values are those of {name}`euclideanTerminalSolutionBUC`
+({forward}`euclideanTerminalSolutionBUCSpatialTraceL_apply`), and its norm is at most
+$`C (T - t)^{-(1 + \alpha/2)}`
+({forward}`exists_rpow_mul_norm_euclideanTerminalSolutionBUCSpatialTraceL_le`). -/
 def euclideanTerminalSolutionBUCSpatialTraceL (t : Ico (0 : ℝ) T) :
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -225,8 +241,8 @@ def euclideanTerminalSolutionBUCSpatialTraceL (t : Ico (0 : ℝ) T) :
 
 variable {a b c}
 
-/-- The values of the terminal-value solution at time `t` are those of the extended solution
-`euclideanTerminalSolutionBUC` on the slice `ℝⁿ × {t}`. -/
+/-- The values of the terminal-value solution at time {lean}`t` are those of the extended solution
+{name}`euclideanTerminalSolutionBUC` on the slice `ℝⁿ × {t}`. -/
 @[simp]
 theorem euclideanTerminalSolutionBUCSpatialTraceL_apply (t : Ico (0 : ℝ) T)
     (d : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ ×
@@ -238,9 +254,9 @@ theorem euclideanTerminalSolutionBUCSpatialTraceL_apply (t : Ico (0 : ℝ) T)
   rw [euclideanTerminalSolutionBUCSpatialTraceL, ContinuousLinearMap.comp_apply,
     spatialTraceL_apply, euclideanTerminalSolutionBUCRestrictL_apply, inclusion_slabMk]
 
-/-- **The slice does not depend on the restriction.** For every `0 < δ < T`, the slice at a time
-`t ∈ [0, T - δ]` of the terminal-value solution on `ℝⁿ × [0, T - δ]` is the solution at time
-`t`. -/
+/-- *The slice does not depend on the restriction.* For every $`0 < \delta < T`, the slice at a time
+$`t \in [0, T - \delta]` of the terminal-value solution on $`\mathbb{R}^n \times [0, T - \delta]` is
+the solution at time {lean}`t`. -/
 @[simp]
 theorem spatialTraceL_euclideanTerminalSolutionBUCRestrictL {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
     (t : Icc (0 : ℝ) (T - δ))
@@ -253,9 +269,10 @@ theorem spatialTraceL_euclideanTerminalSolutionBUCRestrictL {δ : ℝ} (hδ : 0 
   rw [spatialTraceL_apply, euclideanTerminalSolutionBUCRestrictL_apply, inclusion_slabMk,
     euclideanTerminalSolutionBUCSpatialTraceL_apply]
 
-/-- **Agreement with the classical solution.** On a bounded `C^{2,α}` terminal datum `g`, the
-solution at time `t` is the slice at `t` of the solution in `C_b^{2+α,1+α/2}(ℝⁿ × [0, T])` of
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`. -/
+/-- *Agreement with the classical solution.* On a bounded $`C^{2,\alpha}` terminal datum {lean}`g`,
+the solution at time {lean}`t` is the slice at {lean}`t` of the solution in
+$`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`,
+$`u(\cdot, T) = g`. -/
 @[simp]
 theorem euclideanTerminalSolutionBUCSpatialTraceL_toBUC (t : Ico (0 : ℝ) T)
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -267,11 +284,11 @@ theorem euclideanTerminalSolutionBUCSpatialTraceL_toBUC (t : Ico (0 : ℝ) T)
   rw [euclideanTerminalSolutionBUCSpatialTraceL_apply, euclideanTerminalSolutionBUC_toBUC,
     valueL_apply, spatialTraceL_apply]
 
-/-- **The terminal-value solution map at a fixed time is bounded from `BUC` to `C_b^{2,α}`.** For
-`0 < α < 1`, an ellipticity constant `λ > 0`, a bound `K` on the Hölder norms of the coefficients
-and a bound `T₀` on the horizon, there is a constant `C` such that the solution `u` of
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` on `ℝⁿ × [0, T]`, `T ≤ T₀`, satisfies at every
-time `0 ≤ t < T`
+/-- *The terminal-value solution map at a fixed time is bounded from `BUC` to $`C_b^{2,\alpha}`.*
+For $`0 < \alpha < 1`, an ellipticity constant `λ > 0`, a bound {lean}`K` on the Hölder norms of the
+coefficients and a bound {lean}`T₀` on the horizon, there is a constant {name}`C` such that the
+solution $`u` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, $`u(\cdot, T) = g` on
+$`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, satisfies at every time $`0 \le t < T`
 
 `(T - t)^(1 + α/2) ‖u(·, t)‖_{C_b^{2,α}} ≤ C max (‖f‖_{α,par}, ‖g‖_∞)`. -/
 theorem exists_rpow_mul_norm_euclideanTerminalSolutionBUCSpatialTraceL_le {lam : ℝ}
@@ -338,13 +355,14 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ} {α T : ℝ≥0} {
 
 section Cauchy
 
-/-- **The solution with uniformly continuous initial datum at a fixed positive time, at every
-order.** For coefficients `aⁱʲ`, `bⁱ`, `c` in `C_{par,b}^{k+α}(ℝⁿ × [0, T])` with `a` uniformly
-elliptic and `0 < t ≤ T`, the map `(f, g) ↦ u(·, t)` sending a forcing `f ∈ C_{par,b}^{k+α}` and a
-bounded uniformly continuous initial datum `g` to the slice at time `t` of the solution of
-`P u = f`, `u(·, 0) = g`, as a continuous linear map into `C_b^{k+2,α}(ℝⁿ)`. Its values are those
-of `TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`
-(`euclideanCauchySolutionBUCSpatialTraceL_apply`). -/
+/-- *The solution with uniformly continuous initial datum at a fixed positive time, at every order.*
+For coefficients $`a^{ij}`, $`b^i`, {lean}`c` in `C_{par,b}^{k+α}(ℝⁿ × [0, T])` with {lean}`a`
+uniformly elliptic and $`0 < t \le T`, the map $`(f, g) \mapsto u(\cdot, t)` sending a forcing
+`f ∈ C_{par,b}^{k+α}` and a bounded uniformly continuous initial datum $`g` to the slice at time
+{lean}`t` of the solution of `P u = f`, $`u(\cdot, 0) = g`, as a continuous linear map into
+$`C_b^{k+2,\alpha}(\mathbb{R}^n)`. Its values are those of
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC`
+({forward}`euclideanCauchySolutionBUCSpatialTraceL_apply`). -/
 def euclideanCauchySolutionBUCSpatialTraceL (t : Ioc (0 : ℝ) T) :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -355,10 +373,10 @@ def euclideanCauchySolutionBUCSpatialTraceL (t : Ioc (0 : ℝ) T) :
 
 variable {a b c}
 
-/-- The values of the solution at time `t` are those of the solution
-`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` on the slice `ℝⁿ × {t}`, for
-coefficients `a'`, `b'`, `c'` and a forcing `f'` in `C_b^{α,α/2}` with the values of `a`, `b`, `c`
-and `f`. -/
+/-- The values of the solution at time {lean}`t` are those of the solution
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` on the slice `ℝⁿ × {t}`, for
+coefficients {lean}`a'`, {lean}`b'`, {lean}`c'` and a forcing {lean}`f'` in $`C_b^{\alpha,\alpha/2}`
+with the values of {lean}`a`, {lean}`b`, {lean}`c` and {lean}`f`. -/
 theorem euclideanCauchySolutionBUCSpatialTraceL_apply
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -377,8 +395,9 @@ theorem euclideanCauchySolutionBUCSpatialTraceL_apply
     euclideanCauchySolutionBUCRestrictL_apply hα₀ hα₁ ha _ _ ha' haa' hbb' hcc' hff',
     inclusion_slabMk]
 
-/-- **The slice does not depend on the restriction.** For every `0 < δ < T`, the slice at a time
-`t ∈ [δ, T]` of the solution on `ℝⁿ × [δ, T]` is the solution at time `t`. -/
+/-- *The slice does not depend on the restriction.* For every $`0 < \delta < T`, the slice at a time
+$`t \in [\delta, T]` of the solution on $`\mathbb{R}^n \times [\delta, T]` is the solution at time
+{lean}`t`. -/
 @[simp]
 theorem spatialTraceL_euclideanCauchySolutionBUCRestrictL {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
     (t : Icc δ T)
@@ -395,9 +414,9 @@ theorem spatialTraceL_euclideanCauchySolutionBUCRestrictL {δ : ℝ} (hδ : 0 < 
     hbb' hcc' hff', inclusion_slabMk,
     euclideanCauchySolutionBUCSpatialTraceL_apply hα₀ hα₁ ha ha' haa' hbb' hcc' hff']
 
-/-- **Agreement with the classical solution.** On an initial datum `g ∈ C_b^{k+2,α}`, the solution
-at time `t` is the slice at `t` of the solution in `C_{par,b}^{k+2+α}(ℝⁿ × [0, T])` of `P u = f`,
-`u(·, 0) = g`. -/
+/-- *Agreement with the classical solution.* On an initial datum $`g \in C_b^{k+2,\alpha}`, the
+solution at time {lean}`t` is the slice at {lean}`t` of the solution in
+`C_{par,b}^{k+2+α}(ℝⁿ × [0, T])` of `P u = f`, $`u(\cdot, 0) = g`. -/
 @[simp]
 theorem euclideanCauchySolutionBUCSpatialTraceL_toBUC (t : Ioc (0 : ℝ) T)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -410,11 +429,11 @@ theorem euclideanCauchySolutionBUCSpatialTraceL_toBUC (t : Ioc (0 : ℝ) T)
     euclideanCauchySolutionBUCRestrictL_toBUC, spatialTraceL_apply, restrictL_apply,
     inclusion_slabMk, spatialTraceL_apply]
 
-/-- **The solution map at a fixed time is bounded from `BUC` to `C_b^{k+2,α}`, at every order.**
-For `0 < α < 1`, an ellipticity constant `λ > 0`, `k : ℕ`, a bound `K` on the norms of the
-coefficients in `C_{par,b}^{k+α}`, a bound `T₀` on the horizon and a time `s > 0`, there is a
-constant `C` such that the solution `u` of `P u = f`, `u(·, 0) = g` on `ℝⁿ × [0, T]`, `T ≤ T₀`,
-satisfies at every time `s ≤ t ≤ T`
+/-- *The solution map at a fixed time is bounded from `BUC` to $`C_b^{k+2,\alpha}`, at every order.*
+For $`0 < \alpha < 1`, an ellipticity constant `λ > 0`, $`k : \mathbb{N}`, a bound {lean}`K` on the
+norms of the coefficients in `C_{par,b}^{k+α}`, a bound {lean}`T₀` on the horizon and a time
+$`s > 0`, there is a constant {name}`C` such that the solution $`u` of `P u = f`, $`u(\cdot, 0) = g`
+on $`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, satisfies at every time $`s \le t \le T`
 
 `‖u(·, t)‖_{C_b^{k+2,α}} ≤ C max (‖f‖_{k+α}, ‖g‖_∞)`. -/
 theorem exists_norm_euclideanCauchySolutionBUCSpatialTraceL_le {lam : ℝ} (hlam : 0 < lam) (k : ℕ)
@@ -449,14 +468,14 @@ end Cauchy
 
 section Terminal
 
-/-- **The terminal-value solution with uniformly continuous terminal datum at a fixed time, at every
-order.** For coefficients `aⁱʲ`, `bⁱ`, `c` in `C_{par,b}^{k+α}(ℝⁿ × [0, T])` with `a` uniformly
-elliptic and `0 ≤ t < T`, the map `(f, g) ↦ u(·, t)` sending a forcing `f ∈ C_{par,b}^{k+α}` and a
-bounded uniformly continuous terminal datum `g` to the slice at time `t` of the solution of
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`, as a continuous linear map into
-`C_b^{k+2,α}(ℝⁿ)`. Its values are those of
-`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`
-(`euclideanTerminalSolutionBUCSpatialTraceL_apply`). -/
+/-- *The terminal-value solution with uniformly continuous terminal datum at a fixed time, at every
+order.* For coefficients $`a^{ij}`, $`b^i`, {lean}`c` in `C_{par,b}^{k+α}(ℝⁿ × [0, T])` with
+{lean}`a` uniformly elliptic and $`0 \le t < T`, the map $`(f, g) \mapsto u(\cdot, t)` sending a
+forcing `f ∈ C_{par,b}^{k+α}` and a bounded uniformly continuous terminal datum $`g` to the slice at
+time {lean}`t` of the solution of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, $`u(\cdot, T) = g`, as a
+continuous linear map into $`C_b^{k+2,\alpha}(\mathbb{R}^n)`. Its values are those of
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`
+({forward}`euclideanTerminalSolutionBUCSpatialTraceL_apply`). -/
 def euclideanTerminalSolutionBUCSpatialTraceL (t : Ico (0 : ℝ) T) :
     ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT ×
       uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ →L[ℝ]
@@ -467,10 +486,10 @@ def euclideanTerminalSolutionBUCSpatialTraceL (t : Ico (0 : ℝ) T) :
 
 variable {a b c}
 
-/-- The values of the terminal-value solution at time `t` are those of the solution
-`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC` on the slice `ℝⁿ × {t}`, for
-coefficients `a'`, `b'`, `c'` and a forcing `f'` in `C_b^{α,α/2}` with the values of `a`, `b`, `c`
-and `f`. -/
+/-- The values of the terminal-value solution at time {lean}`t` are those of the solution
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC` on the slice `ℝⁿ × {t}`, for
+coefficients {lean}`a'`, {lean}`b'`, {lean}`c'` and a forcing {lean}`f'` in $`C_b^{\alpha,\alpha/2}`
+with the values of {lean}`a`, {lean}`b`, {lean}`c` and {lean}`f`. -/
 theorem euclideanTerminalSolutionBUCSpatialTraceL_apply
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -490,9 +509,9 @@ theorem euclideanTerminalSolutionBUCSpatialTraceL_apply
     euclideanTerminalSolutionBUCRestrictL_apply hα₀ hα₁ ha _ _ ha' haa' hbb' hcc' hff',
     inclusion_slabMk]
 
-/-- **The slice does not depend on the restriction.** For every `0 < δ < T`, the slice at a time
-`t ∈ [0, T - δ]` of the terminal-value solution on `ℝⁿ × [0, T - δ]` is the solution at time
-`t`. -/
+/-- *The slice does not depend on the restriction.* For every $`0 < \delta < T`, the slice at a time
+$`t \in [0, T - \delta]` of the terminal-value solution on $`\mathbb{R}^n \times [0, T - \delta]` is
+the solution at time {lean}`t`. -/
 @[simp]
 theorem spatialTraceL_euclideanTerminalSolutionBUCRestrictL {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
     (t : Icc (0 : ℝ) (T - δ))
@@ -509,9 +528,9 @@ theorem spatialTraceL_euclideanTerminalSolutionBUCRestrictL {δ : ℝ} (hδ : 0 
     hbb' hcc' hff', inclusion_slabMk,
     euclideanTerminalSolutionBUCSpatialTraceL_apply hα₀ hα₁ ha ha' haa' hbb' hcc' hff']
 
-/-- **Agreement with the classical solution.** On a terminal datum `g ∈ C_b^{k+2,α}`, the solution
-at time `t` is the slice at `t` of the solution in `C_{par,b}^{k+2+α}(ℝⁿ × [0, T])` of
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g`. -/
+/-- *Agreement with the classical solution.* On a terminal datum $`g \in C_b^{k+2,\alpha}`, the
+solution at time {lean}`t` is the slice at {lean}`t` of the solution in
+`C_{par,b}^{k+2+α}(ℝⁿ × [0, T])` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, $`u(\cdot, T) = g`. -/
 @[simp]
 theorem euclideanTerminalSolutionBUCSpatialTraceL_toBUC (t : Ico (0 : ℝ) T)
     (f : ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -524,11 +543,12 @@ theorem euclideanTerminalSolutionBUCSpatialTraceL_toBUC (t : Ico (0 : ℝ) T)
     euclideanTerminalSolutionBUCRestrictL_toBUC, spatialTraceL_apply, restrictL_apply,
     inclusion_slabMk, spatialTraceL_apply]
 
-/-- **The terminal-value solution map at a fixed time is bounded from `BUC` to `C_b^{k+2,α}`, at
-every order.** For `0 < α < 1`, an ellipticity constant `λ > 0`, `k : ℕ`, a bound `K` on the norms
-of the coefficients in `C_{par,b}^{k+α}`, a bound `T₀` on the horizon and a time `s > 0`, there is a
-constant `C` such that the solution `u` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, `u(·, T) = g` on
-`ℝⁿ × [0, T]`, `T ≤ T₀`, satisfies at every time `0 ≤ t ≤ T - s`
+/-- *The terminal-value solution map at a fixed time is bounded from `BUC` to $`C_b^{k+2,\alpha}`,
+at every order.* For $`0 < \alpha < 1`, an ellipticity constant `λ > 0`, $`k : \mathbb{N}`, a bound
+{lean}`K` on the norms of the coefficients in `C_{par,b}^{k+α}`, a bound {lean}`T₀` on the horizon
+and a time $`s > 0`, there is a constant {name}`C` such that the solution $`u` of
+`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = f`, $`u(\cdot, T) = g` on $`\mathbb{R}^n \times [0, T]`,
+$`T \le T_0`, satisfies at every time $`0 \le t \le T - s`
 
 `‖u(·, t)‖_{C_b^{k+2,α}} ≤ C max (‖f‖_{k+α}, ‖g‖_∞)`. -/
 theorem exists_norm_euclideanTerminalSolutionBUCSpatialTraceL_le {lam : ℝ} (hlam : 0 < lam)

@@ -9,42 +9,51 @@ public import TauCeti.Analysis.PDE.Incompressible.Density
 public import TauCeti.Analysis.PDE.Incompressible.LerayRegularization.Basic
 public import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Function.Lp.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of Leray's regularized convective term
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, for
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, for
 example Lebesgue measure. Leray constructs weak solutions of the Navier–Stokes equations as limits
-of solutions `uᵢ` of the regularized equations
+of solutions $`u_i` of the regularized equations
 
-`∂ₜu + ℙ ((ρᵢ ⋆ u) · ∇) u = ν Δu + ℙf`, `div u = 0`,
+$`\partial_t u + \mathbb{P}((\rho_i \star u) \cdot \nabla) u = \nu \Delta u + \mathbb{P} f`,
+$`\operatorname{div}(u) = 0`,
 
-in which the kernels `ρᵢ` are normalized bumps whose radii tend to zero. The energy bounds and the
-bounds on the time derivatives of the regularized solutions give, through the Aubin–Lions theorem,
-a subsequence that converges strongly in `L²(a, b; L²(B))` for every bounded set `B ⊆ E`. This
-file shows that this local convergence passes to the limit in the convective term, the only
-nonlinear term of the equations. Tested against a test field `φ`,
+in which the kernels $`\rho_i` are normalized bumps whose radii tend to zero. The energy bounds and
+the bounds on the time derivatives of the regularized solutions give, through the Aubin–Lions
+theorem, a subsequence that converges strongly in $`L^2(a, b; L^2(B))` for every bounded set
+$`B \subseteq E`. This file shows that this local convergence passes to the limit in the convective
+term, the only nonlinear term of the equations. Tested against a test field $`\varphi`,
 
-`∫ ⟪uᵢ, ((ρᵢ ⋆ uᵢ) · ∇) φ⟫ → ∫ ⟪u, (u · ∇) φ⟫` in `L¹` in time
+$`\int \langle u_i, ((\rho_i \star u_i) \cdot \nabla) \varphi \rangle \to \int \langle u, (u \cdot \nabla) \varphi \rangle`
+in $`L^1` in time
 
-(`TauCeti.SolenoidalW1p.tendsto_eLpNorm_lerayConvectiveL_add_integral_inner`). The left-hand side
-is minus Leray's regularized convective term `ℙ ((ρᵢ ⋆ uᵢ) · ∇) uᵢ`
-(`TauCeti.SolenoidalW1p.lerayConvectiveL`) applied to the element of `H¹_σ(E)` given by `φ`, and
-the right-hand side is the convective term of the weak formulation of the Navier–Stokes equations
-(`TauCeti.IsNavierStokesWeakSolution`). Time is an arbitrary measure space here.
+({forward}`TauCeti.SolenoidalW1p.tendsto_eLpNorm_lerayConvectiveL_add_integral_inner`). The
+left-hand side is minus Leray's regularized convective term
+$`\mathbb{P}((\rho_i \star u_i) \cdot \nabla) u_i` ({name}`TauCeti.SolenoidalW1p.lerayConvectiveL`)
+applied to the element of $`H^1_{\sigma}(E)` given by $`\varphi`, and the right-hand side is the
+convective term of the weak formulation of the Navier–Stokes equations
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.WeakSolution")}`TauCeti.IsNavierStokesWeakSolution`).
+Time is an arbitrary measure space here.
 
 ## The argument
 
-The derivative `∇φ` vanishes outside the compact support `K` of `φ`. So both sides are values of
-the bounded bilinear form `(a, b) ↦ ∫_K ⟪a, (b · ∇) φ⟫` on `L²(K)`: at the restrictions to `K` of
-`uᵢ` and `ρᵢ ⋆ uᵢ`, and at that of `u` twice. Mollification only sees a function near `K`, so
-`ρᵢ ⋆ uᵢ → u` in `L²(a, b; L²(K))` as well
-(`TauCeti.tendsto_eLpNorm_LpToLpRestrictCLM_normedBumpLp_sub`), and Hölder's inequality in time
-gives the convergence of the products in `L¹` (`ContinuousLinearMap.tendsto_eLpNorm_bilin_sub`).
+The derivative $`\nabla\varphi` vanishes outside the compact support $`K` of $`\varphi`. So both
+sides are values of the bounded bilinear form
+$`(a, b) \mapsto \int_K \langle a, (b \cdot \nabla) \varphi \rangle` on $`L^2(K)`: at the
+restrictions to $`K` of $`u_i` and $`\rho_i \star u_i`, and at that of $`u` twice. Mollification
+only sees a function near $`K`, so $`\rho_i \star u_i \to u` in $`L^2(a, b; L^2(K))` as well
+({name}`TauCeti.tendsto_eLpNorm_LpToLpRestrictCLM_normedBumpLp_sub`), and Hölder's inequality in
+time gives the convergence of the products in $`L^1`
+({name}`ContinuousLinearMap.tendsto_eLpNorm_bilin_sub`).
 
 ## References
 
-* J. Leray, *Sur le mouvement d'un liquide visqueux emplissant l'espace*, Acta Math. **63**
+* J. Leray, _Sur le mouvement d'un liquide visqueux emplissant l'espace_, Acta Math. *63*
   (1934), 193–248.
 * W. S. Ozanski, B. C. Pooley, *Leray's fundamental work on the Navier–Stokes equations: a modern
   review of Sur le mouvement d'un liquide visqueux emplissant l'espace*, arXiv:1708.09787,
@@ -69,8 +78,9 @@ section Form
 
 variable (μ) (φ : 𝓓((⊤ : Opens E), E))
 
-/-- The convective form `(a, b) ↦ ∫_K ⟪a, (b · ∇) φ⟫` of a test field `φ`, as a bounded bilinear
-form on `L²(K; E)`, where `K` is the support of `φ`. -/
+/-- The convective form $`(a, b) \mapsto \int_K \langle a, (b \cdot \nabla) \varphi \rangle` of a
+test field {lean}`φ`, as a bounded bilinear form on $`L^2(K; E)`, where $`K` is the support of
+{lean}`φ`. -/
 private def testConvectiveForm :
     Lp E 2 (μ.restrict (tsupport (φ : E → E))) →L[ℝ]
       Lp E 2 (μ.restrict (tsupport (φ : E → E))) →L[ℝ] ℝ :=
@@ -80,8 +90,9 @@ private def testConvectiveForm :
         (TestFunction.ambientToLp ℝ ∞ μ (TestFunction.fderivCLM ℝ ⊤ ⊤ φ))))
 
 omit [FiniteDimensional ℝ E] in
-/-- The integral `∫ ⟪a, (b · ∇) φ⟫` only involves `a` and `b` on the support of `φ`, where it is
-the value of `testConvectiveForm` at their restrictions. -/
+/-- The integral $`\int \langle a, (b \cdot \nabla) \varphi \rangle` only involves {lean}`a` and
+{lean}`b` on the support of {lean}`φ`, where it is the value of {name}`testConvectiveForm` at their
+restrictions. -/
 private theorem integral_inner_fderiv_apply_eq_testConvectiveForm (a b : Lp E 2 μ) :
     ∫ x, ⟪a x, fderiv ℝ (φ : E → E) x (b x)⟫_ℝ ∂μ =
       testConvectiveForm μ φ (LpToLpRestrictCLM E E ℝ μ 2 (tsupport (φ : E → E)) a)
@@ -105,9 +116,9 @@ private theorem integral_inner_fderiv_apply_eq_testConvectiveForm (a b : Lp E 2 
 
 variable {μ φ}
 
-/-- Leray's regularized convective term, for a kernel `ρ` represented by a normalized bump, at the
-element of `H¹_σ(E)` given by a test field `φ`, is minus the value of `testConvectiveForm` at the
-restrictions of `w` and of its mollification. -/
+/-- Leray's regularized convective term, for a kernel {lean}`ρ` represented by a normalized bump, at
+the element of $`H^1_{\sigma}(E)` given by a test field {lean}`φ`, is minus the value of
+{name}`testConvectiveForm` at the restrictions of {lean}`w` and of its mollification. -/
 private theorem lerayConvectiveL_apply_eq_neg {ρ : Lp ℝ 2 μ} {phi : ContDiffBump (0 : E)}
     (hρ : (ρ : E → ℝ) =ᵐ[μ] phi.normed μ) (w : (solenoidalLp E 2 μ).toSubmodule)
     {v : SolenoidalW1p E 2 μ} (hv : v.IsTestField φ) :
@@ -130,14 +141,15 @@ private theorem lerayConvectiveL_apply_eq_neg {ρ : Lp ℝ 2 μ} {phi : ContDiff
 
 end Form
 
-/-- **Leray's regularized convective term passes to the limit under local strong convergence.**
-Let `ρᵢ ∈ L²(E; ℝ)` be represented by normalized bumps whose outer radii tend to zero. Let `wᵢ` and
-`u` be functions on a measure space `(T, τ)` with values in `L²_σ(E)` and in `L²(E; E)`, with `wᵢ`
-almost everywhere strongly measurable and `u ∈ L²(τ; L²(E; E))`, such that `wᵢ → u` in
-`L²(τ; L²(B; E))` for every bounded set `B ⊆ E`. Then
-for every `v ∈ H¹_σ(E)` given by a test field `φ`, Leray's regularized convective term
-`ℙ ((ρᵢ ⋆ wᵢ) · ∇) wᵢ` at `v`, which is `-∫ ⟪wᵢ, ((ρᵢ ⋆ wᵢ) · ∇) φ⟫`, converges in `L¹(τ)` to
-`-∫ ⟪u, (u · ∇) φ⟫`. -/
+/-- *Leray's regularized convective term passes to the limit under local strong convergence.* Let
+$`\rho_i \in L^2(E; \mathbb{R})` be represented by normalized bumps whose outer radii tend to zero.
+Let $`w_i` and {lean}`u` be functions on a measure space $`(T, \tau)` with values in
+$`L^2_{\sigma}(E)` and in $`L^2(E; E)`, with $`w_i` almost everywhere strongly measurable and
+$`u \in L^2(\tau; L^2(E; E))`, such that $`w_i \to u` in $`L^2(\tau; L^2(B; E))` for every bounded
+set $`B \subseteq E`. Then for every $`v \in H^1_{\sigma}(E)` given by a test field {lean}`φ`,
+Leray's regularized convective term $`\mathbb{P}((\rho_i \star w_i) \cdot \nabla) w_i` at {lean}`v`,
+which is $`-\int \langle w_i, ((\rho_i \star w_i) \cdot \nabla) \varphi \rangle`, converges in
+$`L^1(\tau)` to $`-\int \langle u, (u \cdot \nabla) \varphi \rangle`. -/
 theorem tendsto_eLpNorm_lerayConvectiveL_add_integral_inner {T ι : Type*} [MeasurableSpace T]
     {τ : Measure T} {l : Filter ι} [l.IsCountablyGenerated] {phi : ι → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i ↦ (phi i).rOut) l (𝓝 0)) {ρ : ι → Lp ℝ 2 μ}

@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization errors for parabolic operators
 
-For a scalar parabolic operator `P = ∂ₜ - A·D_x² - B·D_x - C` and a space-time cutoff `χ`,
-the commutator `P(χu) - χ Pu` contains only the value and first spatial derivative of `u`.
-This file proves its product formula in bounded parabolic Hölder spaces and estimates it by
-`‖u‖_{α,par} + ‖D_x u‖_{α,par}`. In particular the zeroth-order coefficient cancels, and no
-ellipticity assumption is needed.
+For a scalar parabolic operator $`P = \partial_t - A \cdot D_x^2 - B \cdot D_x - C` and a space-time
+cutoff $`\chi`, the commutator $`P(\chi u) - \chi P u` contains only the value and first spatial
+derivative of $`u`. This file proves its product formula in bounded parabolic Hölder spaces and
+estimates it by $`\|u\|_{\alpha,\mathrm{par}} + \|D_x u\|_{\alpha,\mathrm{par}}`. In particular the
+zeroth-order coefficient cancels, and no ellipticity assumption is needed.
 
-For `α < 1`, interpolation makes this error at most `η ‖u‖_{2+α,par} + K ‖u‖_∞`, for any
-`η > 0`. The constant is uniform over slabs, coefficients and cutoffs with the stated bound
-on their derivative norms. This is the lower-order error estimate used when localizing a
-parabolic Schauder estimate; it does not assert the principal-part estimate itself.
+For $`\alpha < 1`, interpolation makes this error at most
+$`\eta \|u\|_{2+\alpha,\mathrm{par}} + K \|u\|_\infty`, for any $`\eta > 0`. The constant is uniform
+over slabs, coefficients and cutoffs with the stated bound on their derivative norms. This is the
+lower-order error estimate used when localizing a parabolic Schauder estimate; it does not assert
+the principal-part estimate itself.
 
-When the cutoff depends on time alone, its spatial derivatives vanish and the commutator is
-just `(∂ₜχ) u` (`parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero`); this localizes in time.
+When the cutoff depends on time alone, its spatial derivatives vanish and the commutator is just
+$`(\partial_t \chi) u`
+({forward (full := TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero)}`parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero`);
+this localizes in time.
 
 The Hessian cross terms are kept separately, so the formula also applies to nonsymmetric
 second-order coefficients. Time derivatives include the one-sided derivatives at both endpoints
@@ -31,7 +37,7 @@ of the closed slab.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 3 (localization
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 3 (localization
   and a priori estimates).
 -/
 
@@ -61,9 +67,9 @@ variable (hα : α ≤ 1)
   (C : HolderSpace α (slab (E := E) t₀ t₁) (ℝ →L[ℝ] ℝ))
   (χ u : ParabolicC2HolderSpace α E ℝ ht)
 
-/-- **The localization commutator.** In `P(χu) - χ Pu`, the zeroth-order coefficient and the
-second derivatives of `u` cancel. The two Hessian cross terms are the tensors
-`Dχ ⊗ Du` and `Du ⊗ Dχ`, respectively. -/
+/-- *The localization commutator.* In $`P(\chi u) - \chi P u`, the zeroth-order coefficient and the
+second derivatives of {lean}`u` cancel. The two Hessian cross terms are the tensors
+$`D\chi \otimes Du` and $`Du \otimes D\chi`, respectively. -/
 theorem parabolicOperatorL_mul_sub_mul_parabolicOperatorL :
     parabolicOperatorL hα A B C ((ContinuousLinearMap.mul ℝ ℝ).compParabolicC2Holder₂ hα χ u) -
       (ContinuousLinearMap.mul ℝ ℝ).compHolder₂ (valueHolderL hα χ)
@@ -104,8 +110,8 @@ theorem parabolicOperatorL_mul_sub_mul_parabolicOperatorL :
   rw [hc]
   ring
 
-/-- **Localization in time.** If the cutoff `χ` has vanishing spatial gradient, as for a function
-of time alone, then `P (χ u) = χ P u + (∂ₜχ) u`. -/
+/-- *Localization in time.* If the cutoff {lean}`χ` has vanishing spatial gradient, as for a
+function of time alone, then $`P(\chi u) = \chi P u + (\partial_t \chi) u`. -/
 theorem parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero (h₁ : spatialFDerivL χ = 0) :
     parabolicOperatorL hα A B C ((ContinuousLinearMap.mul ℝ ℝ).compParabolicC2Holder₂ hα χ u) =
       (ContinuousLinearMap.mul ℝ ℝ).compHolder₂ (valueHolderL hα χ)
@@ -120,9 +126,9 @@ theorem parabolicOperatorL_mul_eq_of_spatialFDerivL_eq_zero (h₁ : spatialFDeri
   rw [← sub_eq_iff_eq_add', parabolicOperatorL_mul_sub_mul_parabolicOperatorL, hD, hL, sub_zero]
   simp
 
-/-- **The lower-order commutator bound.** Only the time derivative, spatial Hessian and
-spatial gradient of the cutoff enter the bound. In particular it is independent of `C` and
-of the second derivatives and time derivative of `u`. -/
+/-- *The lower-order commutator bound.* Only the time derivative, spatial Hessian and
+spatial gradient of the cutoff enter the bound. In particular it is independent of {lean}`C` and
+of the second derivatives and time derivative of {lean}`u`. -/
 theorem norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le :
     ‖parabolicOperatorL hα A B C
         ((ContinuousLinearMap.mul ℝ ℝ).compParabolicC2Holder₂ hα χ u) -
@@ -173,9 +179,9 @@ theorem norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le :
     mul_nonneg (by positivity : 0 ≤ ‖A‖ * ‖spatialFDerivHolderL hα χ‖)
       (norm_nonneg (valueHolderL hα u))]
 
-/-- **Uniform absorption of localization errors.** Given a common bound `M` on the cutoff
-derivative/coefficient expression, the remainder constant depends only on `α`, `M` and `η`.
-It is independent of the slab, the particular cutoff and the zeroth-order coefficient. -/
+/-- *Uniform absorption of localization errors.* Given a common bound {lean}`M` on the cutoff
+derivative/coefficient expression, the remainder constant depends only on {lean}`α`, {lean}`M` and
+{lean}`η`. It is independent of the slab, the particular cutoff and the zeroth-order coefficient. -/
 theorem exists_norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le
     (hα : α < 1) {M η : ℝ} (hM : 0 ≤ M) (hη : 0 < η) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {t₀ t₁ : ℝ} {ht : t₀ < t₁}

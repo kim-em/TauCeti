@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.DuhamelPotential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spatial Hessian of the bounded Hölder Duhamel potential
 
-The spatial slices of `heatDuhamelPotentialHolderL` are `C²`, including the initial slice.
-Their Hessians form a bounded parabolic Hölder field, and taking this field is a continuous
-linear map `heatDuhamelPotentialHessianL`. The Hessians use the native continuous multilinear
-operator norm. The estimate is uniform in the time horizon apart from the factor
-`1 + (√T)^α`.
+The spatial slices of
+{name (full := TauCeti.heatDuhamelPotentialHolderL)}`heatDuhamelPotentialHolderL` are $`C^2`,
+including the initial slice. Their Hessians form a bounded parabolic Hölder field, and taking this
+field is a continuous linear map
+{forward (full := TauCeti.heatDuhamelPotentialHessianL)}`heatDuhamelPotentialHessianL`. The Hessians
+use the native continuous multilinear operator norm. The estimate is uniform in the time horizon
+apart from the factor $`1 + (\sqrt{T})^{\alpha}`.
 
 This supplies the top-order spatial field for the classical inhomogeneous heat solution
 operator. It does not assert a time derivative or the heat equation. The joint Hölder bound
 uses the spatial and temporal estimates for the Hessian in
-`TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Basic`.
+{module}`TauCeti.Analysis.PDE.HeatKernel.DuhamelPotential.Basic`.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 1, Section 3.
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 1, Section 3.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
 -/
 
 public section
@@ -40,7 +45,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {α T : ℝ≥0}
 
-/-- Every spatial slice of the bounded Hölder Duhamel potential is `C²`, including time zero.
+/-- Every spatial slice of the bounded Hölder Duhamel potential is $`C^2`, including time zero.
 Only positivity of the spatial Hölder exponent is needed for this regularity. -/
 theorem contDiff_spatialSlice_heatDuhamelPotentialHolderL
     (hα : 0 < α) (hα₂ : α ≤ 2)
@@ -145,7 +150,7 @@ private theorem norm_hessianHolder_le (hα : 0 < α) (hα₁ : α < 1)
   nlinarith
 
 /-- The spatial Hessian of the Duhamel heat potential as a continuous linear map between
-bounded parabolic Hölder spaces, for `0 < α < 1`. The target uses continuous multilinear
+bounded parabolic Hölder spaces, for $`0 < \alpha < 1`. The target uses continuous multilinear
 second derivatives and their operator norms. -/
 def heatDuhamelPotentialHessianL (hα : 0 < α) (hα₁ : α < 1) :
     HolderSpace α (slab (E := E) 0 T) F →L[ℝ]
@@ -181,7 +186,7 @@ theorem heatDuhamelPotentialHessianL_apply (hα : 0 < α) (hα₁ : α < 1)
   hessianHolder_apply hα hα₁ f p
 
 /-- A horizon-independent constant controls the Hessian operator norm, with the explicit
-horizon factor `1 + (√T)^α`. -/
+horizon factor $`1 + (\sqrt{T})^{\alpha}`. -/
 theorem exists_norm_heatDuhamelPotentialHessianL_le (hα : 0 < α) (hα₁ : α < 1) :
     ∃ C : ℝ≥0, ∀ T : ℝ≥0,
       ‖heatDuhamelPotentialHessianL (E := E) (F := F) (T := T) hα hα₁‖ ≤

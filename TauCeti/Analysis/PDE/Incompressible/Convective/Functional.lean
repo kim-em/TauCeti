@@ -9,36 +9,45 @@ public import TauCeti.Analysis.PDE.Incompressible.LinearStokes
 import TauCeti.Analysis.PDE.Incompressible.Convective.Basic
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convective functional of a bounded field
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`. For a
-bounded field `a` and `b ∈ L²(E; E)`, the functional `TauCeti.SolenoidalW1p.convectiveL μ a b`
-on `H¹_σ(E)` is the weak form `v ↦ -∫ ⟪b, (a · ∇) v⟫` of `div (b ⊗ a)`, where `(b ⊗ a)ⱼₖ = bⱼ aₖ`.
-If `a` is solenoidal and `b ∈ H¹_σ(E)`, then it is `v ↦ ∫ ⟪(a · ∇) b, v⟫`, the weak form of
-`ℙ (a · ∇) b`. It is `TauCeti.SolenoidalW1p.divergenceL` applied to the matrix field `b ⊗ a`, so
-an equation whose convective term is transported by a bounded field is a linear Stokes system of
-`TauCeti.IsLinearStokesSolution` with a matrix force. This is the case of Leray's regularized
-equations, `TauCeti.SolenoidalW1p.lerayConvectiveL`.
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`. For
+a bounded field $`a` and $`b \in L^2(E; E)`, the functional
+{forward}`TauCeti.SolenoidalW1p.convectiveL` applied to $`\mu`, $`a` and $`b`, on
+$`H^1_{\sigma}(E)`, is the weak form
+$`v \mapsto -\int \langle b, (a \cdot \nabla) v \rangle` of $`\operatorname{div}(b \otimes a)`,
+where $`(b \otimes a)_{jk} = b_j a_k`. If $`a` is solenoidal and $`b \in H^1_{\sigma}(E)`, then it
+is $`v \mapsto \int \langle (a \cdot \nabla) b, v \rangle`, the weak form of
+$`\mathbb{P} (a \cdot \nabla) b`. It is {name}`TauCeti.SolenoidalW1p.divergenceL` applied to the
+matrix field $`b \otimes a`, so an equation whose convective term is transported by a bounded field
+is a linear Stokes system of {name}`TauCeti.IsLinearStokesSolution` with a matrix force. This is the
+case of Leray's regularized equations,
+{name (scope := "TauCeti.Analysis.PDE.Incompressible.LerayRegularization.Basic")}`TauCeti.SolenoidalW1p.lerayConvectiveL`.
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.convectiveL`: the functional `div (b ⊗ a)` on `H¹_σ(E)`, bilinear in
-  `a ∈ L^∞` and `b ∈ L²`, with norm at most `‖a‖_∞ ‖b‖₂`
-  (`TauCeti.SolenoidalW1p.norm_convectiveL_apply_le`). If `a` and `b` also lie in `L⁴`, its norm
-  is at most `‖a‖₄ ‖b‖₄` (`TauCeti.SolenoidalW1p.norm_convectiveL_apply_le_of_memLp`), a bound
-  that does not see `‖a‖_∞`.
-* `TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply`: for solenoidal `a` and `b ∈ H¹_σ(E)` it is
-  the weak form of `(a · ∇) b`, and `TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply_self` is
-  the cancellation `∫ ⟪(a · ∇) v, v⟫ = 0`.
+* {forward}`TauCeti.SolenoidalW1p.convectiveL`: the functional $`\operatorname{div}(b \otimes a)` on
+  $`H^1_{\sigma}(E)`, bilinear in $`a \in L^{\infty}` and $`b \in L^2`, with norm at most
+  $`\|a\|_{\infty} \|b\|_2` ({forward}`TauCeti.SolenoidalW1p.norm_convectiveL_apply_le`). If $`a`
+  and $`b` also lie in $`L^4`, its norm is at most $`\|a\|_4 \|b\|_4`
+  ({forward}`TauCeti.SolenoidalW1p.norm_convectiveL_apply_le_of_memLp`), a bound that does not see
+  $`\|a\|_{\infty}`.
+* {forward}`TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply`: for solenoidal $`a` and
+  $`b \in H^1_{\sigma}(E)` it is the weak form of $`(a \cdot \nabla) b`, and
+  {forward}`TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply_self` is the cancellation
+  $`\int \langle (a \cdot \nabla) v, v \rangle = 0`.
 
 The cancellation is the antisymmetry of the convective form for a bounded velocity,
-`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top`.
+{name}`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero_of_memLp_top`.
 
 ## References
 
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter II, §1 (the trilinear form and its antisymmetry).
 -/
 
@@ -57,24 +66,26 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace SolenoidalW1p
 
 variable (μ) in
-/-- The **convective functional** of a bounded field `a` acting on `b ∈ L²(E; E)`: the functional
-`v ↦ -∫ ⟪b, (a · ∇) v⟫` on `H¹_σ(E)` (`TauCeti.SolenoidalW1p.convectiveL_apply_apply_apply`). It is
-the weak form of `div (b ⊗ a)`, where `(b ⊗ a)ⱼₖ = bⱼ aₖ`
-(`TauCeti.SolenoidalW1p.convectiveL_apply_apply`). If `a` is solenoidal and `b ∈ H¹_σ(E)`, it is
-the weak form of the convective term `(a · ∇) b`
-(`TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply`). -/
+/-- The *convective functional* of a bounded field $`a` acting on $`b \in L^2(E; E)`: the functional
+$`v \mapsto -\int \langle b, (a \cdot \nabla) v \rangle` on $`H^1_{\sigma}(E)`
+({forward}`TauCeti.SolenoidalW1p.convectiveL_apply_apply_apply`). It is the weak form of
+$`\operatorname{div}(b \otimes a)`, where $`(b \otimes a)_{jk} = b_j a_k`
+({forward}`TauCeti.SolenoidalW1p.convectiveL_apply_apply`). If $`a` is solenoidal and
+$`b \in H^1_{\sigma}(E)`, it is the weak form of the convective term $`(a \cdot \nabla) b`
+({forward}`TauCeti.SolenoidalW1p.convectiveL_apply_toLpL_apply`). -/
 def convectiveL : Lp E ∞ μ →L[ℝ] Lp E 2 μ →L[ℝ] StrongDual ℝ (SolenoidalW1p E 2 μ) :=
   compL ℝ (Lp E 2 μ) (Lp (E →L[ℝ] E) 2 μ) (StrongDual ℝ (SolenoidalW1p E 2 μ)) (divergenceL μ) ∘L
     ((rankOne ℝ : E →L[ℝ] E →L[ℝ] E →L[ℝ] E).holderL μ 2 ∞ 2).flip
 
-/-- The convective functional of `a` on `b` is the divergence of the matrix field `b ⊗ a`, with
-`(b ⊗ a)(x) = rankOne ℝ (b x) (a x)`. -/
+/-- The convective functional of {lean}`a` on {lean}`b` is the divergence of the matrix field
+$`b \otimes a`, with $`(b \otimes a)(x) = \operatorname{rankOne}(\mathbb{R}, b(x), a(x))`. -/
 theorem convectiveL_apply_apply (a : Lp E ∞ μ) (b : Lp E 2 μ) :
     convectiveL μ a b =
       divergenceL μ ((rankOne ℝ : E →L[ℝ] E →L[ℝ] E →L[ℝ] E).holderL μ 2 ∞ 2 b a) :=
   (rfl)
 
-/-- The convective functional of `a` on `b` sends `v` to `-∫ ⟪b, (a · ∇) v⟫`. -/
+/-- The convective functional of {lean}`a` on {lean}`b` sends {lean}`v` to
+$`-\int \langle b, (a \cdot \nabla) v \rangle`. -/
 theorem convectiveL_apply_apply_apply (a : Lp E ∞ μ) (b : Lp E 2 μ) (v : SolenoidalW1p E 2 μ) :
     convectiveL μ a b v = -∫ x, ⟪b x, weakFDerivL E 2 μ v x (a x)⟫_ℝ ∂μ := by
   rw [convectiveL_apply_apply, divergenceL_apply_apply]
@@ -86,7 +97,8 @@ theorem convectiveL_apply_apply_apply (a : Lp E ∞ μ) (b : Lp E 2 μ) (v : Sol
   filter_upwards [hT] with x hx
   rw [hx, hilbertSchmidtInner_rankOne_left]
 
-/-- The convective functional of `a` on `b` has norm at most `‖a‖_∞ ‖b‖₂`. -/
+/-- The convective functional of {lean}`a` on {lean}`b` has norm at most $`\|a\|_{\infty} \|b\|_2`.
+-/
 theorem norm_convectiveL_apply_le (a : Lp E ∞ μ) (b : Lp E 2 μ) :
     ‖convectiveL μ a b‖ ≤ ‖a‖ * ‖b‖ := by
   refine opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -109,9 +121,10 @@ theorem norm_convectiveL_apply_le (a : Lp E ∞ μ) (b : Lp E 2 μ) :
     _ ≤ ‖b‖ * (‖v‖ * ‖a‖) := by gcongr
     _ = ‖a‖ * ‖b‖ * ‖v‖ := by ring
 
-/-- **The convective functional in `L⁴`.** If the bounded field `a` and the field `b` also lie in
-`L⁴`, then the convective functional of `a` on `b` has norm at most `‖a‖₄ ‖b‖₄`, by Hölder's
-inequality `|∫ ⟪b, (a · ∇) v⟫| ≤ ‖b‖₄ ‖∇v‖₂ ‖a‖₄`. -/
+/-- *The convective functional in $`L^4`.* If the bounded field {lean}`a` and the field {lean}`b`
+also lie in $`L^4`, then the convective functional of {lean}`a` on {lean}`b` has norm at most
+$`\|a\|_4 \|b\|_4`, by Hölder's inequality
+$`\left|\int \langle b, (a \cdot \nabla) v \rangle\right| \le \|b\|_4 \|\nabla v\|_2 \|a\|_4`. -/
 theorem norm_convectiveL_apply_le_of_memLp {a : Lp E ∞ μ} {b : Lp E 2 μ} (ha : MemLp a 4 μ)
     (hb : MemLp b 4 μ) :
     ‖convectiveL μ a b‖ ≤ (eLpNorm a 4 μ).toReal * (eLpNorm b 4 μ).toReal := by
@@ -132,8 +145,9 @@ theorem norm_convectiveL_apply_le_of_memLp {a : Lp E ∞ μ} {b : Lp E 2 μ} (ha
         exact norm_weakFDerivL_apply_le v
     _ = (eLpNorm a 4 μ).toReal * (eLpNorm b 4 μ).toReal * ‖v‖ := by ring
 
-/-- **The convective functional is the convective term.** If `a ∈ L^∞` is solenoidal and
-`w ∈ H¹_σ(E)`, then the convective functional of `a` on `w` sends `v` to `∫ ⟪(a · ∇) w, v⟫`. -/
+/-- *The convective functional is the convective term.* If $`a \in L^{\infty}` is solenoidal and
+$`w \in H^1_{\sigma}(E)`, then the convective functional of {lean}`a` on {lean}`w` sends {lean}`v`
+to $`\int \langle (a \cdot \nabla) w, v \rangle`. -/
 theorem convectiveL_apply_toLpL_apply {a : Lp E ∞ μ} (ha : a ∈ solenoidalLp E ∞ μ)
     (w v : SolenoidalW1p E 2 μ) :
     convectiveL μ a (toLpL E 2 μ w) v =
@@ -143,8 +157,8 @@ theorem convectiveL_apply_toLpL_apply {a : Lp E ∞ μ} (ha : a ∈ solenoidalLp
       (hasWeakFDerivOn w) (hasWeakFDerivOn v) (Lp.memLp a) (Lp.memLp _) (Lp.memLp _)
       (Lp.memLp _) (Lp.memLp _)]
 
-/-- **Cancellation of the convective term.** If `a ∈ L^∞` is solenoidal, then
-`∫ ⟪(a · ∇) v, v⟫ = 0` for every `v ∈ H¹_σ(E)`. -/
+/-- *Cancellation of the convective term.* If $`a \in L^{\infty}` is solenoidal, then
+$`\int \langle (a \cdot \nabla) v, v \rangle = 0` for every $`v \in H^1_{\sigma}(E)`. -/
 theorem convectiveL_apply_toLpL_apply_self {a : Lp E ∞ μ} (ha : a ∈ solenoidalLp E ∞ μ)
     (v : SolenoidalW1p E 2 μ) : convectiveL μ a (toLpL E 2 μ v) v = 0 := by
   rw [convectiveL_apply_toLpL_apply ha]

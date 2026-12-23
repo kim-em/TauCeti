@@ -15,65 +15,73 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar Biot–Savart kernel and the velocity of a bounded integrable vorticity
 
-In an oriented Euclidean plane `E` with quarter turn `J = o.rightAngleRotation`, the velocity
-field of a scalar vorticity `ω` is `u = K ⋆ ω`, where
+In an oriented Euclidean plane $`E` with quarter turn $`J = \operatorname{rightAngleRotation}(o)`,
+the velocity field of a scalar vorticity $`\omega` is $`u = K \star \omega`, where
 
-`K x = J x / (2π ‖x‖²)`
+$`K(x) = J(x) / (2\pi \|x\|^2)`
 
-is the Biot–Savart kernel (`Orientation.biotSavartKernel`). On `EuclideanSpace ℝ (Fin 2)`,
-oriented by its standard basis, `J (x₁, x₂) = (-x₂, x₁)`, so `K x = x^⊥ / (2π ‖x‖²)`; on `ℂ`,
-oriented by `Complex.orientation`, `K w = (i / (2π)) conj w⁻¹`
-(`Complex.biotSavartKernel_eq_mul_conj_inv`). The kernel
-has size `‖K x‖ = 1 / (2π ‖x‖)`, and since `x ↦ x / ‖x‖²` is the inversion in the unit circle,
-its values at two points `x ≠ 0` and `y ≠ 0` differ by exactly
-`‖K x - K y‖ = ‖x - y‖ / (2π ‖x‖ ‖y‖)`.
+is the Biot–Savart kernel ({forward}`Orientation.biotSavartKernel`). On
+{lean}`EuclideanSpace ℝ (Fin 2)`, oriented by its standard basis, $`J (x_1, x_2) = (-x_2, x_1)`, so
+$`K(x) = x^{\perp} / (2\pi \|x\|^2)`; on $`\mathbb{C}`, oriented by {name}`Complex.orientation`,
+$`K(w) = (i / (2\pi)) \overline{w^{-1}}` ({forward}`Complex.biotSavartKernel_eq_mul_conj_inv`). The
+kernel has size $`\|K x\| = 1 / (2\pi \|x\|)`, and since $`x \mapsto x / \|x\|^2` is the inversion
+in the unit circle, its values at two points $`x \ne 0` and $`y \ne 0` differ by exactly
+$`\|K x - K y\| = \|x - y\| / (2\pi \|x\| \|y\|)`.
 
-For a vorticity `ω ∈ L¹ ∩ L^∞`, with `A = ∫ |ω|` and `|ω| ≤ M` almost everywhere, this file
-proves:
+For a vorticity $`\omega \in L^1 \cap L^{\infty}`, with $`A = \int |\omega|` and $`|\omega| \le M`
+almost everywhere, this file proves:
 
-* `Orientation.convolutionExistsAt_biotSavartKernel`: the integral
-  `u x = ∫ ω y • K (x - y) dy` converges absolutely at every point `x`;
-* `Orientation.norm_convolution_biotSavartKernel_le`: `u` is bounded, with
-  `‖u x‖ ≤ √(2 A M / π)` at every point;
-* `Orientation.norm_convolution_biotSavartKernel_sub_le`: `u` is log-Lipschitz,
-  `‖u x - u y‖ ≤ 7 (A + M) ℓ(‖x - y‖)` with `ℓ(r) = r (1 + log⁺ (1 / r))`, which is
-  `r (1 - log r)` for `r < 1` and `r` for `r ≥ 1`. This follows from the same bound on the
-  weighted variation `∫ |ω z| ‖K (x - z) - K (y - z)‖ dz` of the kernel
-  (`Orientation.integral_norm_mul_norm_biotSavartKernel_sub_le`).
+* {forward}`Orientation.convolutionExistsAt_biotSavartKernel`: the integral
+  $`u(x) = \int \omega(y) \cdot K(x - y) \, dy` converges absolutely at every point $`x`;
+* {forward}`Orientation.norm_convolution_biotSavartKernel_le`: $`u` is bounded, with
+  $`\|u x\| \le \sqrt{2 A M / \pi}` at every point;
+* {forward}`Orientation.norm_convolution_biotSavartKernel_sub_le`: $`u` is log-Lipschitz,
+  $`\|u x - u y\| \le 7 (A + M) \mathcal{l}(\|x - y\|)` with
+  $`\mathcal{l}(r) = r (1 + \log^+ (1 / r))`, which is $`r(1 - \log r)` for $`r < 1` and $`r` for
+  $`r \ge 1`. This follows from the same bound on the weighted variation
+  $`\int |\omega(z)| \|K(x - z) - K(y - z)\| \, dz` of the kernel
+  ({forward}`Orientation.integral_norm_mul_norm_biotSavartKernel_sub_le`).
 
-In the notation of `TauCeti.LogLipschitzWith`, `u` is log-Lipschitz with constant `7 (A + M)`
-(`Orientation.logLipschitzWith_convolution_biotSavartKernel`). The bound on the velocity of a
-difference of vorticities (`Orientation.norm_convolution_biotSavartKernel_sub_le_sqrt`) shows that
-the velocity at each point depends continuously on a uniformly bounded vorticity in `L¹`
-(`Orientation.continuousOn_convolution_biotSavartKernel`).
-Conversely, for any `ω`, convergence of the Biot–Savart integral at `x` forces `ω` to be
-integrable on the closed disc of radius `‖x‖`, where `‖K (x - y)‖ ≥ 1 / (4π ‖x‖)`
-(`Orientation.integrableOn_closedBall_of_convolutionExistsAt`).
+In the notation of {name}`TauCeti.LogLipschitzWith`, $`u` is log-Lipschitz with constant
+$`7 (A + M)` ({forward}`Orientation.logLipschitzWith_convolution_biotSavartKernel`). The bound on
+the velocity of a difference of vorticities
+({forward}`Orientation.norm_convolution_biotSavartKernel_sub_le_sqrt`) shows that the velocity at
+each point depends continuously on a uniformly bounded vorticity in $`L^1`
+({forward}`Orientation.continuousOn_convolution_biotSavartKernel`). Conversely, for any $`\omega`,
+convergence of the Biot–Savart integral at $`x` forces $`\omega` to be integrable on the closed disc
+of radius $`\|x\|`, where $`\|K (x - y)\| \ge 1 / (4\pi \|x\|)`
+({forward}`Orientation.integrableOn_closedBall_of_convolutionExistsAt`).
 
-The kernel is integrable near its pole, with `∫ in ball x R, ‖K (x - t)‖ dt = R`
-(`Orientation.integrableOn_biotSavartKernel_sub_ball`,
-`Orientation.integral_norm_biotSavartKernel_sub_ball`).
+The kernel is integrable near its pole, with
+$`\int_{\operatorname{ball}(x, R)} \|K(x - t)\| \, dt = R`
+({forward}`Orientation.integrableOn_biotSavartKernel_sub_ball`,
+{forward}`Orientation.integral_norm_biotSavartKernel_sub_ball`).
 
-The bound follows by splitting the integral at the radius `R = √(A / (2π M))`: the singular part
-contributes at most `M R` and the tail at most `A / (2π R)`. The log-Lipschitz modulus follows by
-splitting at the radii `2r` and `max 1 (2r)` around `x`, where `r = ‖x - y‖`: near `x` both
-kernels are integrated separately, and further out the difference of the kernels is at most
-`r / (π ‖x - z‖²)`, whose integral over the annulus `2r < ‖x - z‖ < 1` is `2 r log (1 / (2r))`.
+The bound follows by splitting the integral at the radius $`R = \sqrt{A / (2\pi M)}`: the singular
+part contributes at most $`M R` and the tail at most $`A / (2\pi R)`. The log-Lipschitz modulus
+follows by splitting at the radii $`2r` and $`\max(1, 2r)` around $`x`, where $`r = \|x - y\|`: near
+$`x` both kernels are integrated separately, and further out the difference of the kernels is at
+most $`r / (\pi \|x - z\|^2)`, whose integral over the annulus $`2r < \|x - z\| < 1` is
+$`2 r \log(1 / (2r))`.
 
-For every integrable `ω`, the field `K ⋆ ω` is solenoidal with vorticity `ω`; this and the
-Biot–Savart law itself are in `TauCeti.Analysis.PDE.Incompressible.BiotSavart.Planar`.
+For every integrable $`\omega`, the field $`K \star \omega` is solenoidal with vorticity $`\omega`;
+this and the Biot–Savart law itself are in
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.BiotSavart.Planar`.
 
-The log-Lipschitz modulus satisfies Osgood's condition, which is what makes the flow of `u`
+The log-Lipschitz modulus satisfies Osgood's condition, which is what makes the flow of $`u`
 unique; this is the basis of Yudovich's theory of two-dimensional Euler flows with bounded
 vorticity.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press (2002), Proposition 2.1 and Lemma 8.1.
 * G. Crippa and G. Stefani, *An elementary proof of existence and uniqueness for the Euler flow
   in localized Yudovich spaces*, Calc. Var. Partial Differential Equations 63 (2024),
@@ -94,9 +102,9 @@ namespace Orientation
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] (o : Orientation ℝ E (Fin 2))
 
-/-- The Biot–Savart kernel `K x = J x / (2π ‖x‖²)` of an oriented Euclidean plane, where `J` is
-the quarter turn `o.rightAngleRotation`; its value at `0` is `0`. The velocity field of a scalar
-vorticity `ω` is the convolution `K ⋆ ω`. -/
+/-- The Biot–Savart kernel $`K(x) = J(x) / (2\pi \|x\|^2)` of an oriented Euclidean plane, where
+$`J` is the quarter turn {lean}`o.rightAngleRotation`; its value at $`0` is $`0`. The velocity field
+of a scalar vorticity $`\omega` is the convolution $`K \star \omega`. -/
 def biotSavartKernel (x : E) : E :=
   (2 * π * ‖x‖ ^ 2)⁻¹ • o.rightAngleRotation x
 
@@ -121,7 +129,7 @@ theorem measurable_biotSavartKernel [MeasurableSpace E] [BorelSpace E] :
   rw [h]
   fun_prop
 
-/-- The Biot–Savart kernel has norm `1 / (2π ‖x‖)`, including at `x = 0`. -/
+/-- The Biot–Savart kernel has norm $`1 / (2\pi \|x\|)`, including at $`x = 0`. -/
 @[simp]
 theorem norm_biotSavartKernel (x : E) : ‖o.biotSavartKernel x‖ = (2 * π * ‖x‖)⁻¹ := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -130,17 +138,18 @@ theorem norm_biotSavartKernel (x : E) : ‖o.biotSavartKernel x‖ = (2 * π * �
     Real.norm_of_nonneg (by positivity)]
   field_simp
 
-/-- The Biot–Savart kernel is equivariant under linear isometries: the kernel of the plane `F`,
-oriented by the image of `o` under `φ : E ≃ₗᵢ[ℝ] F`, takes the value `φ (K x)` at `φ x`. -/
+/-- The Biot–Savart kernel is equivariant under linear isometries: the kernel of the plane
+{lean}`F`, oriented by the image of {lean}`o` under {lean}`φ : E ≃ₗᵢ[ℝ] F`, takes the value
+$`\varphi(K(x))` at {lean}`φ x`. -/
 theorem biotSavartKernel_map {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [Fact (Module.finrank ℝ F = 2)] (φ : E ≃ₗᵢ[ℝ] F) (x : E) :
     (Orientation.map (Fin 2) φ.toLinearEquiv o).biotSavartKernel (φ x) =
       φ (o.biotSavartKernel x) := by
   simp [biotSavartKernel_apply, rightAngleRotation_map]
 
-/-- For `x ≠ 0` and `y ≠ 0`, the values of the Biot–Savart kernel at `x` and `y` differ by
-exactly `‖K x - K y‖ = ‖x - y‖ / (2π ‖x‖ ‖y‖)`, since `x ↦ x / ‖x‖²` is the inversion in the
-unit circle. -/
+/-- For $`x \ne 0` and $`y \ne 0`, the values of the Biot–Savart kernel at {lean}`x` and {lean}`y`
+differ by exactly $`\|K x - K y\| = \|x - y\| / (2\pi \|x\| \|y\|)`, since $`x \mapsto x / \|x\|^2`
+is the inversion in the unit circle. -/
 theorem norm_biotSavartKernel_sub_biotSavartKernel {x y : E} (hx : x ≠ 0) (hy : y ≠ 0) :
     ‖o.biotSavartKernel x - o.biotSavartKernel y‖ = ‖x - y‖ / (2 * π * (‖x‖ * ‖y‖)) := by
   have h := dist_div_norm_sq_smul hx hy 1
@@ -152,8 +161,9 @@ theorem norm_biotSavartKernel_sub_biotSavartKernel {x y : E} (hx : x ≠ 0) (hy 
   rw [hK, norm_smul, LinearIsometryEquiv.norm_map, h, Real.norm_of_nonneg (by positivity)]
   field_simp
 
-/-- Away from both poles the Biot–Savart kernel varies by at most `r / (π ‖a‖²)`, where
-`r = ‖a - b‖`: if `2 ‖a - b‖ ≤ ‖a‖`, then `‖K a - K b‖ ≤ ‖a - b‖ / (π ‖a‖²)`. -/
+/-- Away from both poles the Biot–Savart kernel varies by at most $`r / (\pi \|a\|^2)`, where
+$`r = \|a - b\|`: if $`2 \|a - b\| \le \|a\|`, then
+$`\|K(a) - K(b)\| \le \|a - b\| / (\pi \|a\|^2)`. -/
 theorem norm_biotSavartKernel_sub_le {a b : E} (h : 2 * ‖a - b‖ ≤ ‖a‖) :
     ‖o.biotSavartKernel a - o.biotSavartKernel b‖ ≤ ‖a - b‖ / (π * ‖a‖ ^ 2) := by
   rcases eq_or_ne a b with rfl | hab
@@ -179,8 +189,8 @@ private lemma aestronglyMeasurable_smul_biotSavartKernel (hω : Integrable ω) (
   hω.aestronglyMeasurable.smul
     (by fun_prop : Measurable fun t ↦ o.biotSavartKernel (x - t)).aestronglyMeasurable
 
-/-- The Biot–Savart kernel is integrable near its pole: `t ↦ K (x - t)` is integrable on every
-ball about `x`. -/
+/-- The Biot–Savart kernel is integrable near its pole: $`t \mapsto K (x - t)` is integrable on
+every ball about {lean}`x`. -/
 theorem integrableOn_biotSavartKernel_sub_ball (x : E) (R : ℝ) :
     IntegrableOn (fun t ↦ o.biotSavartKernel (x - t)) (ball x R) := by
   have hfin : Module.finrank ℝ E = 2 := Fact.out
@@ -191,8 +201,8 @@ theorem integrableOn_biotSavartKernel_sub_ball (x : E) (R : ℝ) :
     (by fun_prop : Measurable fun t ↦ o.biotSavartKernel (x - t)).aestronglyMeasurable).1 ?_
   simpa only [o.norm_biotSavartKernel, mul_inv] using hg.const_mul (2 * π)⁻¹
 
-/-- The Biot–Savart kernel has norm integral `R` over the ball of radius `R` about its pole:
-`∫ in ball x R, ‖K (x - t)‖ dt = R`. -/
+/-- The Biot–Savart kernel has norm integral {lean}`R` over the ball of radius {lean}`R` about its
+pole: $`\int_{\operatorname{ball}(x, R)} \|K(x - t)\| \, dt = R`. -/
 theorem integral_norm_biotSavartKernel_sub_ball (x : E) {R : ℝ} (hR : 0 ≤ R) :
     ∫ t in ball x R, ‖o.biotSavartKernel (x - t)‖ = R := by
   have hfin : Module.finrank ℝ E = 2 := Fact.out
@@ -203,7 +213,7 @@ theorem integral_norm_biotSavartKernel_sub_ball (x : E) {R : ℝ} (hR : 0 ≤ R)
   norm_num
   field_simp
 
-/-- Near the pole the integrand is integrable, with `∫ in ball x R ≤ M R`. -/
+/-- Near the pole the integrand is integrable, with $`\int_{\operatorname{ball}(x, R)} \le M R`. -/
 private lemma integrableOn_ball_smul_biotSavartKernel (hω : Integrable ω)
     (hM : ∀ᵐ y, ‖ω y‖ ≤ M) (x : E) {R : ℝ} (hR : 0 ≤ R) :
     IntegrableOn (fun t ↦ ω t • o.biotSavartKernel (x - t)) (ball x R) ∧
@@ -222,7 +232,7 @@ private lemma integrableOn_ball_smul_biotSavartKernel (hω : Integrable ω)
     _ = M * R := by rw [integral_const_mul, o.integral_norm_biotSavartKernel_sub_ball x hR]
 
 /-- Away from the pole the integrand is integrable, with
-`∫ in (ball x R)ᶜ ≤ (2π R)⁻¹ ∫ |ω|`. -/
+$`\int_{\operatorname{ball}(x, R)^c} \le (2\pi R)^{-1} \int |\omega|`. -/
 private lemma integrableOn_compl_ball_smul_biotSavartKernel (hω : Integrable ω) (x : E) {R : ℝ}
     (hR : 0 < R) :
     IntegrableOn (fun t ↦ ω t • o.biotSavartKernel (x - t)) (ball x R)ᶜ ∧
@@ -247,8 +257,10 @@ private lemma integrableOn_compl_ball_smul_biotSavartKernel (hω : Integrable ω
         setIntegral_le_integral hg (ae_of_all _ fun t ↦ by positivity)
     _ = (2 * π * R)⁻¹ * ∫ t, ‖ω t‖ := integral_const_mul _ _
 
-/-- **The Biot–Savart integral converges absolutely.** For a vorticity `ω ∈ L¹ ∩ L^∞`, the
-integral `(K ⋆ ω)(x) = ∫ ω y • K (x - y) dy` converges absolutely at every point `x`. -/
+/-- *The Biot–Savart integral converges absolutely.* For a vorticity
+$`\omega \in L^1 \cap L^{\infty}`, the integral
+$`(K \star \omega)(x) = \int \omega(y) \cdot K(x - y) \, dy` converges absolutely at every point
+{lean}`x`. -/
 theorem convolutionExistsAt_biotSavartKernel (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M)
     (x : E) : ConvolutionExistsAt ω o.biotSavartKernel x (lsmul ℝ ℝ) volume := by
   have h := (o.integrableOn_ball_smul_biotSavartKernel hω hM x zero_le_one).1.union
@@ -256,9 +268,9 @@ theorem convolutionExistsAt_biotSavartKernel (hω : Integrable ω) (hM : ∀ᵐ 
   rw [union_compl_self, integrableOn_univ] at h
   simpa [ConvolutionExistsAt] using h
 
-/-- If the Biot–Savart integral of `ω` converges at `x`, then `ω` is integrable on the closed disc
-of radius `‖x‖`, on which `‖K (x - y)‖ ≥ 1 / (4π ‖x‖)` away from `y = x`, hence almost
-everywhere. -/
+/-- If the Biot–Savart integral of {lean}`ω` converges at {lean}`x`, then {lean}`ω` is integrable on
+the closed disc of radius $`\|x\|`, on which $`\|K (x - y)\| \ge 1 / (4\pi \|x\|)` away from
+$`y = x`, hence almost everywhere. -/
 theorem integrableOn_closedBall_of_convolutionExistsAt {x : E}
     (h : ConvolutionExistsAt ω o.biotSavartKernel x (lsmul ℝ ℝ)) :
     IntegrableOn ω (closedBall 0 ‖x‖) := by
@@ -295,8 +307,8 @@ theorem integrableOn_closedBall_of_convolutionExistsAt {x : E}
       _ ≤ 2 * π * ‖g y‖ * (2 * ‖x‖) := by gcongr
       _ = 4 * π * ‖x‖ * ‖g y‖ := by ring
 
-/-- The velocity of a vorticity `ω ∈ L¹ ∩ L^∞` with `|ω| ≤ M` is bounded at every point by
-`M R + (2π R)⁻¹ ∫ |ω|`, for every radius `R > 0`. -/
+/-- The velocity of a vorticity $`\omega \in L^1 \cap L^{\infty}` with $`|\omega| \le M` is bounded
+at every point by $`M R + (2\pi R)^{-1} \int |\omega|`, for every radius $`R > 0`. -/
 private lemma norm_convolution_biotSavartKernel_le_add (hω : Integrable ω)
     (hM : ∀ᵐ y, ‖ω y‖ ≤ M) (x : E) {R : ℝ} (hR : 0 < R) :
     ‖(ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x‖ ≤ M * R + (2 * π * R)⁻¹ * ∫ t, ‖ω t‖ := by
@@ -317,9 +329,10 @@ private lemma convolution_biotSavartKernel_eq_zero (hω : ω =ᵐ[volume] 0) (x 
   rw [convolution_lsmul]
   exact integral_eq_zero_of_ae (hω.mono fun t ht ↦ by simp [ht])
 
-/-- **The velocity of a bounded integrable vorticity is bounded.** For a vorticity
-`ω ∈ L¹ ∩ L^∞` with `|ω| ≤ M` almost everywhere, the velocity `u = K ⋆ ω` satisfies
-`‖u x‖ ≤ √(2 ‖ω‖₁ M / π)` at every point `x`. -/
+/-- *The velocity of a bounded integrable vorticity is bounded.* For a vorticity
+$`\omega \in L^1 \cap L^{\infty}` with $`|\omega| \le M` almost everywhere, the velocity
+$`u = K \star \omega` satisfies $`\|u(x)\| \le \sqrt{2 \|\omega\|_1 M / \pi}` at every point
+{lean}`x`. -/
 theorem norm_convolution_biotSavartKernel_le (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M)
     (x : E) :
     ‖(ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x‖ ≤ √(2 * (∫ y, ‖ω y‖) * M / π) := by
@@ -353,8 +366,9 @@ theorem norm_convolution_biotSavartKernel_le (hω : Integrable ω) (hM : ∀ᵐ 
 
 /-! ### The log-Lipschitz modulus -/
 
-/-- Near `x`, the two kernels are integrated separately:
-`∫ in closedBall x (2r), ‖ω z • K (x - z) - ω z • K (y - z)‖ ≤ 7 M r` with `r = dist x y`. -/
+/-- Near {lean}`x`, the two kernels are integrated separately:
+$`\int_{\operatorname{closedBall}(x, 2r)} \|\omega(z) \cdot K(x - z) - \omega(z) \cdot K(y - z)\| \le 7 M r`
+with $`r = \operatorname{dist}(x, y)`. -/
 private lemma integral_closedBall_norm_sub_le (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M)
     {x y : E} (hxy : x ≠ y) :
     ∫ z in closedBall x (2 * dist x y),
@@ -391,8 +405,8 @@ private lemma integral_closedBall_norm_sub_le (hω : Integrable ω) (hM : ∀ᵐ
     _ = 7 * M * dist x y := by ring
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Away from `x`, the difference of the kernels is at most `r / (π ‖x - z‖²)`, with
-`r = dist x y`. -/
+/-- Away from {lean}`x`, the difference of the kernels is at most $`r / (\pi \|x - z\|^2)`, with
+$`r = \operatorname{dist}(x, y)`. -/
 private lemma norm_smul_sub_smul_le {x y z : E} (hz : 2 * dist x y ≤ dist z x) :
     ‖ω z • o.biotSavartKernel (x - z) - ω z • o.biotSavartKernel (y - z)‖ ≤
       ‖ω z‖ * (dist x y / π * (‖x - z‖ ^ 2)⁻¹) := by
@@ -405,8 +419,8 @@ private lemma norm_smul_sub_smul_le {x y z : E} (hz : 2 * dist x y ≤ dist z x)
   gcongr
   exact h.trans_eq (by ring)
 
-/-- On the annulus `2r < ‖x - z‖ < ρ`, with `r = dist x y`, the integral is at most
-`2 M r log (ρ / (2r))`. -/
+/-- On the annulus $`2r < \|x - z\| < \rho`, with $`r = \operatorname{dist}(x, y)`, the integral is
+at most $`2 M r \log (\rho / (2r))`. -/
 private lemma integral_annulus_norm_sub_le (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M)
     {x y : E} (hxy : x ≠ y) {ρ : ℝ} (hρ : 2 * dist x y ≤ ρ) :
     ∫ z in ball x ρ \ closedBall x (2 * dist x y),
@@ -440,8 +454,8 @@ private lemma integral_annulus_norm_sub_le (hω : Integrable ω) (hM : ∀ᵐ y,
       rw [integral_const_mul, hint]
       field_simp
 
-/-- Far from `x`, where `‖x - z‖ ≥ max 1 (2r)` with `r = dist x y`, the integral is at most
-`(r / π) ∫ |ω|`. -/
+/-- Far from {lean}`x`, where $`\|x - z\| \ge \max 1 (2r)` with $`r = \operatorname{dist}(x, y)`,
+the integral is at most $`(r / \pi) \int |\omega|`. -/
 private lemma integral_far_norm_sub_le (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M) {x y : E}
     {ρ : ℝ} (hρ1 : 1 ≤ ρ) (hρ : 2 * dist x y ≤ ρ) :
     ∫ z in (closedBall x (2 * dist x y))ᶜ \ ball x ρ,
@@ -475,8 +489,8 @@ private lemma integral_far_norm_sub_le (hω : Integrable ω) (hM : ∀ᵐ y, ‖
     _ = dist x y / π * ∫ z, ‖ω z‖ := integral_const_mul _ _
 
 omit [MeasurableSpace E] [BorelSpace E] [Fact (Module.finrank ℝ E = 2)] in
-/-- The logarithm of the ratio of the radii of the annulus `2r < ‖x - z‖ < max 1 (2r)` is at
-most `log⁺ (1 / r)`. -/
+/-- The logarithm of the ratio of the radii of the annulus $`2r < \|x - z\| < \max 1 (2r)` is at
+most $`\log^+ (1 / r)`. -/
 private lemma log_max_one_div_le_posLog_inv {r : ℝ} (hr : 0 < r) :
     Real.log (max 1 (2 * r) / (2 * r)) ≤ log⁺ r⁻¹ := by
   rw [Real.posLog_eq_log_max_one (inv_nonneg.2 hr.le)]
@@ -489,9 +503,10 @@ private lemma log_max_one_div_le_posLog_inv {r : ℝ} (hr : 0 < r) :
     rw [one_div, inv_le_inv₀ (by positivity) hr]
     linarith
 
-/-- The integral of the difference of the integrands of the velocity at `x` and at `y` is at
-most `7 M r + 2 M r log⁺ (1 / r) + (r / π) ∫ |ω|`, with `r = dist x y`: split it at the radii `2r`
-and `ρ = max 1 (2r)` around `x`. -/
+/-- The integral of the difference of the integrands of the velocity at {lean}`x` and at {lean}`y`
+is at most $`7 M r + 2 M r \log^+(1 / r) + (r / \pi) \int |\omega|`, with
+$`r = \operatorname{dist}(x, y)`: split it at the radii $`2r` and $`\rho = \max 1 (2r)` around
+{lean}`x`. -/
 private lemma integral_norm_smul_sub_smul_le (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M)
     {x y : E} (hxy : x ≠ y) :
     ∫ z, ‖ω z • o.biotSavartKernel (x - z) - ω z • o.biotSavartKernel (y - z)‖ ≤
@@ -515,12 +530,14 @@ private lemma integral_norm_smul_sub_smul_le (hω : Integrable ω) (hM : ∀ᵐ 
       (mul_le_mul_of_nonneg_left (log_max_one_div_le_posLog_inv hr) (by positivity)))
       (o.integral_far_norm_sub_le hω hM (le_max_left _ _) (le_max_right _ _)))
 
-/-- **The weighted variation of the kernel.** For a vorticity `ω ∈ L¹ ∩ L^∞` with `|ω| ≤ M`
-almost everywhere, the kernels centred at `x` and at `y` differ, in the mean weighted by `|ω|`, by
-`∫ |ω z| ‖K (x - z) - K (y - z)‖ dz ≤ 7 (‖ω‖₁ + M) ℓ(‖x - y‖)`, with the modulus
-`ℓ(r) = r (1 + log⁺ (1 / r))`. This bounds the difference of the velocities `K ⋆ ω` at `x` and at
-`y`, and it also bounds differences of velocities written in Lagrangian coordinates, where the
-points `x` and `y` are the positions of two particles. -/
+/-- *The weighted variation of the kernel.* For a vorticity $`\omega \in L^1 \cap L^{\infty}` with
+$`|\omega| \le M` almost everywhere, the kernels centred at {lean}`x` and at {lean}`y` differ, in
+the mean weighted by $`|\omega|`, by
+$`\int |\omega(z)| \|K(x - z) - K(y - z)\| \, dz \le 7 (\|\omega\|_1 + M) \ell(\|x - y\|)`, with the
+modulus $`\mathcal{l}(r) = r (1 + \log^+ (1 / r))`. This bounds the difference of the velocities
+$`K \star \omega` at {lean}`x` and at {lean}`y`, and it also bounds differences of velocities
+written in Lagrangian coordinates, where the points {lean}`x` and {lean}`y` are the positions of two
+particles. -/
 theorem integral_norm_mul_norm_biotSavartKernel_sub_le (hω : Integrable ω)
     (hM : ∀ᵐ y, ‖ω y‖ ≤ M) (x y : E) :
     ∫ z, ‖ω z‖ * ‖o.biotSavartKernel (x - z) - o.biotSavartKernel (y - z)‖ ≤
@@ -543,10 +560,11 @@ theorem integral_norm_mul_norm_biotSavartKernel_sub_le (hω : Integrable ω)
         nlinarith [mul_nonneg hA hr.le, mul_nonneg (mul_nonneg hA hr.le) hL,
           mul_nonneg (mul_nonneg hM0 hr.le) hL, mul_le_mul_of_nonneg_right hπ hA]
 
-/-- **The velocity of a bounded integrable vorticity is log-Lipschitz.** For a vorticity
-`ω ∈ L¹ ∩ L^∞` with `|ω| ≤ M` almost everywhere, the velocity `u = K ⋆ ω` satisfies
-`‖u x - u y‖ ≤ 7 (‖ω‖₁ + M) ℓ(‖x - y‖)` for all `x, y`, with the modulus
-`ℓ(r) = r (1 + log⁺ (1 / r))`, equal to `r (1 - log r)` for `r < 1` and to `r` for `r ≥ 1`. -/
+/-- *The velocity of a bounded integrable vorticity is log-Lipschitz.* For a vorticity
+$`\omega \in L^1 \cap L^{\infty}` with $`|\omega| \le M` almost everywhere, the velocity
+$`u = K \star \omega` satisfies $`\|u(x) - u(y)\| \le 7 (\|\omega\|_1 + M) \ell(\|x - y\|)` for all
+$`x, y`, with the modulus $`\mathcal{l}(r) = r (1 + \log^+ (1 / r))`, equal to $`r(1 - \log r)` for
+$`r < 1` and to $`r` for $`r \ge 1`. -/
 theorem norm_convolution_biotSavartKernel_sub_le (hω : Integrable ω) (hM : ∀ᵐ y, ‖ω y‖ ≤ M)
     (x y : E) :
     ‖(ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x - (ω ⋆[lsmul ℝ ℝ] o.biotSavartKernel) y‖ ≤
@@ -564,8 +582,8 @@ theorem norm_convolution_biotSavartKernel_sub_le (hω : Integrable ω) (hM : ∀
     _ ≤ 7 * ((∫ z, ‖ω z‖) + M) * (dist x y * (1 + log⁺ (dist x y)⁻¹)) :=
         o.integral_norm_mul_norm_biotSavartKernel_sub_le hω hM x y
 
-/-- The velocity of a vorticity `ω ∈ L¹ ∩ L^∞` with `|ω| ≤ M` almost everywhere is log-Lipschitz
-with constant `7 (‖ω‖₁ + M)`. -/
+/-- The velocity of a vorticity $`\omega \in L^1 \cap L^{\infty}` with $`|\omega| \le M` almost
+everywhere is log-Lipschitz with constant $`7 (\|\omega\|_1 + M)`. -/
 theorem logLipschitzWith_convolution_biotSavartKernel (hω : Integrable ω)
     (hM : ∀ᵐ y, ‖ω y‖ ≤ M) :
     TauCeti.LogLipschitzWith (7 * ((∫ z, ‖ω z‖) + M)).toNNReal
@@ -578,8 +596,9 @@ theorem logLipschitzWith_convolution_biotSavartKernel (hω : Integrable ω)
   refine h.trans (mul_le_mul_of_nonneg_right (le_coe_toNNReal _) ?_)
   exact mul_nonneg dist_nonneg (by linarith [log_nonpos dist_nonneg hxy])
 
-/-- The velocities of two vorticities in `L¹ ∩ L^∞` differ at every point by at most
-`√(2 ‖ω₁ - ω₂‖₁ (M₁ + M₂) / π)`, where `|ωᵢ| ≤ Mᵢ` almost everywhere. -/
+/-- The velocities of two vorticities in $`L^1 \cap L^{\infty}` differ at every point by at most
+$`\sqrt{2 \|\omega_1 - \omega_2\|_1 (M_1 + M_2) / \pi}`, where $`|\omega_i| \le M_i` almost
+everywhere. -/
 theorem norm_convolution_biotSavartKernel_sub_le_sqrt {ω₁ ω₂ : E → ℝ} {M₁ M₂ : ℝ}
     (hω₁ : Integrable ω₁) (hω₂ : Integrable ω₂) (hM₁ : ∀ᵐ y, ‖ω₁ y‖ ≤ M₁)
     (hM₂ : ∀ᵐ y, ‖ω₂ y‖ ≤ M₂) (x : E) :
@@ -595,7 +614,7 @@ theorem norm_convolution_biotSavartKernel_sub_le_sqrt {ω₁ ω₂ : E → ℝ} 
     simp
   rwa [hsub] at h
 
-/-- If a vorticity depends continuously in `L¹` on a parameter and is uniformly bounded, then its
+/-- If a vorticity depends continuously in $`L^1` on a parameter and is uniformly bounded, then its
 velocity at each point depends continuously on the parameter. -/
 theorem continuousOn_convolution_biotSavartKernel {T : Type*} [TopologicalSpace T] {S : Set T}
     {w : T → E → ℝ} (hw : ∀ s ∈ S, Integrable (w s)) (hM : ∀ s ∈ S, ∀ᵐ y, ‖w s y‖ ≤ M)
@@ -620,8 +639,8 @@ open scoped ComplexConjugate
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- On `ℂ`, oriented by `Complex.orientation`, the Biot–Savart kernel is `i / (2π)` times the
-conjugate of the Cauchy kernel: `K w = (i / (2π)) conj w⁻¹`. -/
+/-- On $`\mathbb{C}`, oriented by {name}`Complex.orientation`, the Biot–Savart kernel is
+$`i / (2\pi)` times the conjugate of the Cauchy kernel: $`K(w) = (i / (2\pi)) \overline{w^{-1}}`. -/
 theorem biotSavartKernel_eq_mul_conj_inv (w : ℂ) :
     Complex.orientation.biotSavartKernel w = I / (2 * π) * conj w⁻¹ := by
   rw [Orientation.biotSavartKernel_apply, Complex.rightAngleRotation, map_inv₀, inv_def, conj_conj,

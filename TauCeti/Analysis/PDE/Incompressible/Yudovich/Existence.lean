@@ -16,59 +16,65 @@ import TauCeti.Dynamics.Ergodic.MeasurePreserving
 import TauCeti.Dynamics.Flow.LogLipschitz
 import TauCeti.MeasureTheory.Constructions.Polish.Graph
 import TauCeti.MeasureTheory.Function.EssSup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Yudovich solutions of the two-dimensional Euler equations
 
-For every initial vorticity `ω₀ ∈ L¹ ∩ L^∞` on an oriented Euclidean plane and every time interval
-`[a, b]` there is a Yudovich solution `ω` of the vorticity equation with initial value `ω₀`
-(`Orientation.exists_isYudovichSolution`). It is Lagrangian: the flow `φ` of its velocity
-`u t = ω t ⋆ K` consists of area-preserving homeomorphisms and carries the initial vorticity,
-`ω t ∘ φ t = ω₀` almost everywhere. The theorem also records that each `ω t` has the `L¹` norm
-and the `L^∞` bound of `ω₀` and that `u` is continuous in time. These are the hypotheses of the
-uniqueness theorem `Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`, so among
-Lagrangian solutions with these properties the flow, and hence `ω t` almost everywhere, is unique:
-this is Yudovich's theorem in Lagrangian form.
+For every initial vorticity $`\omega_0 \in L^1 \cap L^{\infty}` on an oriented Euclidean plane and
+every time interval $`[a, b]` there is a Yudovich solution $`\omega` of the vorticity equation with
+initial value $`\omega_0` ({forward}`Orientation.exists_isYudovichSolution`). It is Lagrangian: the
+flow $`\varphi` of its velocity $`u t = \omega t \star K` consists of area-preserving homeomorphisms
+and carries the initial vorticity, $`\omega t \circ \varphi t = \omega_0` almost everywhere. The
+theorem also records that each $`\omega t` has the $`L^1` norm and the $`L^{\infty}` bound of
+$`\omega_0` and that $`u` is continuous in time. These are the hypotheses of the uniqueness theorem
+{name}`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`, so among Lagrangian solutions
+with these properties the flow, and hence $`\omega t` almost everywhere, is unique: this is
+Yudovich's theorem in Lagrangian form.
 
-By this uniqueness the solutions on the intervals `[a, a + n]` share their flows and glue to one
-solution for all time (`Orientation.exists_forall_isYudovichSolution`), which also conserves the
-distribution and every `Lᵖ` norm of the vorticity.
+By this uniqueness the solutions on the intervals $`[a, a + n]` share their flows and glue to one
+solution for all time ({forward}`Orientation.exists_forall_isYudovichSolution`), which also
+conserves the distribution and every $`L^p` norm of the vorticity.
 
 ## The construction
 
-The solution is a fixed point of the map that sends a flow `φ` to the flow of the velocity of the
-vorticity it carries, `(ω₀ ∘ (φ t)⁻¹) ⋆ K`. Starting from the identity, Picard iteration gives
-flows `φₙ`. The velocities of carried vorticities are bounded by `V = √(2 A M / π)` and
-log-Lipschitz with constant `7 (A + M)`, where `A = ∫ |ω₀|` and `M` bounds `|ω₀|`, so each step
-is defined by `Orientation.exists_isFlowOn_convolution_biotSavartKernel`.
+The solution is a fixed point of the map that sends a flow $`\varphi` to the flow of the velocity of
+the vorticity it carries, $`(\omega_0 \circ (\varphi t)^{-1}) \star K`. Starting from the identity,
+Picard iteration gives flows $`\varphi_n`. The velocities of carried vorticities are bounded by
+$`V = \sqrt{2 A M / \pi}` and log-Lipschitz with constant $`7 (A + M)`, where $`A = \int |\omega_0|`
+and $`M` bounds $`|\omega_0|`, so each step is defined by
+{name}`Orientation.exists_isFlowOn_convolution_biotSavartKernel`.
 
 Convergence rests on the stability estimate
-`Orientation.norm_convolution_biotSavartKernel_sub_le_of_dist_le`: if two area-preserving maps
-carry `ω₀` and lie within `δ` of each other everywhere, then their velocities differ by at most
-`26 (A + M) δ (1 + log⁺ δ⁻¹)`. Writing `D N t` for the largest distance between `φₙ t` and
-`φₘ t` over `n, m ≥ N`, it follows that `D (N + 1) t ≤ ∫_a^t 33 (A + M) ℓ (D N s) ds` with
-`ℓ r = r (1 + log⁺ r⁻¹)`. Osgood's lemma for decreasing sequences
-(`TauCeti.tendstoUniformlyOn_zero_of_le_integral_mul_one_add_posLog_inv`) shows that `D N → 0`
-uniformly, so the velocities converge uniformly to a field `u`. The limit `u` is bounded,
-log-Lipschitz and divergence-free (`TauCeti.IsSolenoidalOn.of_tendsto`), so its flow `φ`
-preserves area; the flows `φₙ` converge to it
-(`TauCeti.IsFlowOn.tendstoUniformlyOn_of_logLipschitzWith`), and the stability estimate again
-identifies `u` with the velocity carried by `φ`.
+{name}`Orientation.norm_convolution_biotSavartKernel_sub_le_of_dist_le`: if two area-preserving maps
+carry $`\omega_0` and lie within $`\delta` of each other everywhere, then their velocities differ by
+at most $`26 (A + M) \delta (1 + \log^+ \delta^{-1})`. Writing $`D N t` for the largest distance
+between $`\varphi_n t` and $`\varphi_m t` over $`n, m \ge N`, it follows that
+$`D (N + 1) t \le \int_a^t 33 (A + M) \ell (D N s) \, ds` with
+$`\mathcal{l} r = r (1 + \log^+ r^{-1})`. Osgood's lemma for decreasing sequences
+({name}`TauCeti.tendstoUniformlyOn_zero_of_le_integral_mul_one_add_posLog_inv`) shows that
+$`D N \to 0` uniformly, so the velocities converge uniformly to a field $`u`. The limit $`u` is
+bounded, log-Lipschitz and divergence-free ({name}`TauCeti.IsSolenoidalOn.of_tendsto`), so its flow
+$`\varphi` preserves area; the flows $`\varphi_n` converge to it
+({name}`TauCeti.IsFlowOn.tendstoUniformlyOn_of_logLipschitzWith`), and the stability estimate again
+identifies $`u` with the velocity carried by $`\varphi`.
 
-The vorticity `ω t x = ω₀ ((φ t)⁻¹ x)` is jointly measurable in `(t, x)`: the map
-`(t, x) ↦ (t, φ t x)` is a continuous bijection of `ℝ × E` (after clamping `t` to `[a, b]`), hence
-a measurable embedding by the Lusin–Souslin theorem, so the fibrewise inverse `(t, x) ↦ (φ t)⁻¹ x`
-is measurable (`TauCeti.measurable_uncurry_invFun`). The
-weak form of the vorticity equation then comes from
-`Orientation.isYudovichSolution_of_isFlowOn`.
+The vorticity $`\omega t x = \omega_0 ((\varphi t)^{-1} x)` is jointly measurable in $`(t, x)`: the
+map $`(t, x) \mapsto (t, \varphi t x)` is a continuous bijection of $`\mathbb{R} \times E` (after
+clamping $`t` to $`[a, b]`), hence a measurable embedding by the Lusin–Souslin theorem, so the
+fibrewise inverse $`(t, x) \mapsto (\varphi t)^{-1} x` is measurable
+({name}`TauCeti.measurable_uncurry_invFun`). The weak form of the vorticity equation then comes from
+{name}`Orientation.isYudovichSolution_of_isFlowOn`.
 
 ## References
 
-* V. I. Yudovich, *Non-stationary flow of an ideal incompressible liquid*, Zh. Vychisl. Mat. i
+* V. I. Yudovich, _Non-stationary flow of an ideal incompressible liquid_, Zh. Vychisl. Mat. i
   Mat. Fiz. 3 (1963), 1032–1066.
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8, §8.2.
-* C. Marchioro, M. Pulvirenti, *Mathematical Theory of Incompressible Nonviscous Fluids*,
+* C. Marchioro, M. Pulvirenti, _Mathematical Theory of Incompressible Nonviscous Fluids_,
   Springer, 1994, Chapter 2.
 * G. Crippa, G. Stefani, *An elementary proof of existence and uniqueness for the Euler flow in
   localized Yudovich spaces*, Calc. Var. Partial Differential Equations 63 (2024).
@@ -89,13 +95,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2)] [MeasurableSpace E] [BorelSpace E] (o : Orientation ℝ E (Fin 2))
   {g : E → ℝ} {M V a b t : ℝ} {φ ψ : ℝ → E → E}
 
-/-- The velocity at time `t` of the vorticity `g` carried by the flow `φ`, namely
-`(g ∘ (φ t)⁻¹) ⋆ K`. -/
+/-- The velocity at time {lean}`t` of the vorticity {lean}`g` carried by the flow {lean}`φ`, namely
+$`(g \circ (\varphi t)^{-1}) \star K`. -/
 private def carriedVelocity (g : E → ℝ) (φ : ℝ → E → E) (t : ℝ) : E → E :=
   (g ∘ invFun (φ t)) ⋆[lsmul ℝ ℝ] o.biotSavartKernel
 
 /-- The flows on which the Picard iteration runs: they start at the identity, their time maps are
-area-preserving homeomorphisms, and their trajectories move with speed at most `V`. -/
+area-preserving homeomorphisms, and their trajectories move with speed at most {lean}`V`. -/
 private structure IsAdmissibleFlow (V a b : ℝ) (φ : ℝ → E → E) : Prop where
   initial (x : E) : φ a x = x
   homeomorph : ∀ t ∈ Icc a b, ∃ e : E ≃ₜ E, (e : E → E) = φ t ∧ MeasurePreserving e
@@ -123,27 +129,27 @@ private lemma IsAdmissibleFlow.integrable_carried (hg : Integrable g)
   rw [he]
   exact hmp.integrable_comp_of_integrable hg
 
-/-- The vorticity carried by an admissible flow has the `L¹` norm of `g`. -/
+/-- The vorticity carried by an admissible flow has the $`L^1` norm of {lean}`g`. -/
 private lemma IsAdmissibleFlow.integral_norm_carried (hφ : IsAdmissibleFlow V a b φ)
     (ht : t ∈ Icc a b) : ∫ y, ‖(g ∘ invFun (φ t)) y‖ = ∫ y, ‖g y‖ := by
   obtain ⟨e, he, hmp⟩ := hφ.exists_invFun_eq ht
   rw [he]
   exact hmp.integral_comp e.measurableEmbedding fun y ↦ ‖g y‖
 
-/-- The vorticity carried by an admissible flow has the `L^∞` bound of `g`. -/
+/-- The vorticity carried by an admissible flow has the $`L^{\infty}` bound of {lean}`g`. -/
 private lemma IsAdmissibleFlow.ae_norm_carried_le (hM : ∀ᵐ x, ‖g x‖ ≤ M)
     (hφ : IsAdmissibleFlow V a b φ) (ht : t ∈ Icc a b) : ∀ᵐ y, ‖(g ∘ invFun (φ t)) y‖ ≤ M := by
   obtain ⟨e, he, hmp⟩ := hφ.exists_invFun_eq ht
   rw [he]
   exact hmp.quasiMeasurePreserving.ae hM
 
-/-- The vorticity carried by an admissible flow is carried back to `g` by the flow. -/
+/-- The vorticity carried by an admissible flow is carried back to {lean}`g` by the flow. -/
 private lemma IsAdmissibleFlow.carried_apply (hφ : IsAdmissibleFlow V a b φ) (ht : t ∈ Icc a b)
     (x : E) : (g ∘ invFun (φ t)) (φ t x) = g x := by
   obtain ⟨e, he, -⟩ := hφ.homeomorph t ht
   rw [comp_apply, leftInverse_invFun (he ▸ e.injective) x]
 
-/-- The carried velocity is bounded by `√(2 A M / π)`. -/
+/-- The carried velocity is bounded by $`\sqrt{2 A M / \pi}`. -/
 private lemma norm_carriedVelocity_le (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖ ≤ M)
     (hφ : IsAdmissibleFlow V a b φ) (ht : t ∈ Icc a b) (p : E) :
     ‖o.carriedVelocity g φ t p‖ ≤ √(2 * (∫ y, ‖g y‖) * M / π) := by
@@ -151,7 +157,7 @@ private lemma norm_carriedVelocity_le (hg : Integrable g) (hM : ∀ᵐ x, ‖g x
     (hφ.ae_norm_carried_le hM ht) p
   rwa [hφ.integral_norm_carried ht] at h
 
-/-- The carried velocity has the log-Lipschitz modulus `7 (A + M) ℓ`. -/
+/-- The carried velocity has the log-Lipschitz modulus $`7 (A + M) \mathcal{l}`. -/
 private lemma norm_carriedVelocity_sub_le (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖ ≤ M)
     (hφ : IsAdmissibleFlow V a b φ) (ht : t ∈ Icc a b) (p q : E) :
     ‖o.carriedVelocity g φ t p - o.carriedVelocity g φ t q‖ ≤
@@ -167,8 +173,8 @@ private lemma logLipschitzWith_carriedVelocity (hg : Integrable g) (hM : ∀ᵐ 
     (hφ.ae_norm_carried_le hM ht)
   rwa [hφ.integral_norm_carried ht] at h
 
-/-- **Stability.** If two admissible flows at times `s` and `t` lie within `δ` of each other, then
-their carried velocities differ by at most `26 (A + M) ℓ δ`. -/
+/-- *Stability.* If two admissible flows at times {lean}`s` and {lean}`t` lie within {lean}`δ` of
+each other, then their carried velocities differ by at most $`26 (A + M) \mathcal{l} \delta`. -/
 private lemma norm_carriedVelocity_sub_carriedVelocity_le (hg : Integrable g)
     (hM : ∀ᵐ x, ‖g x‖ ≤ M) (hφ : IsAdmissibleFlow V a b φ) (hψ : IsAdmissibleFlow V a b ψ)
     {s : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) {δ : ℝ} (hδ : ∀ x, dist (φ s x) (ψ t x) ≤ δ)
@@ -180,7 +186,7 @@ private lemma norm_carriedVelocity_sub_carriedVelocity_le (hg : Integrable g)
     (hφ.integral_norm_carried hs).le (hφ.ae_norm_carried_le hM hs) (hψ.ae_norm_carried_le hM ht)
     (.of_forall (hφ.carried_apply hs)) (.of_forall (hψ.carried_apply ht)) hδ p
 
-/-- **Uniform stability.** Admissible flows that are uniformly close at times `s` and `t` carry
+/-- *Uniform stability.* Admissible flows that are uniformly close at times $`s` and $`t` carry
 uniformly close velocities. -/
 private lemma exists_pos_forall_norm_carriedVelocity_sub_lt (hg : Integrable g)
     (hM : ∀ᵐ x, ‖g x‖ ≤ M) {ε : ℝ} (hε : 0 < ε) :
@@ -223,7 +229,7 @@ private lemma continuousOn_carriedVelocity_comp (hg : Integrable g) (hM : ∀ᵐ
     (o.continuousOn_carriedVelocity hg hM hφ)).comp
     (continuousOn_id.prodMk (hψ.isIntegralCurveOn x).continuousOn) fun _ hs ↦ ⟨hs, mem_univ _⟩
 
-/-- **One Picard step.** The carried velocity of an admissible flow has an admissible flow. -/
+/-- *One Picard step.* The carried velocity of an admissible flow has an admissible flow. -/
 private lemma exists_step (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖ ≤ M)
     (hV : √(2 * (∫ y, ‖g y‖) * M / π) ≤ V) (hφ : IsAdmissibleFlow V a b φ) :
     ∃ ψ, IsAdmissibleFlow V a b ψ ∧ IsFlowOn (o.carriedVelocity g φ) ψ a b := by
@@ -239,7 +245,7 @@ private lemma exists_step (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖ ≤ M)
 
 /-! ### The gaps between the Picard iterates -/
 
-/-- The largest distance at time `t` between two iterates of index at least `N`. -/
+/-- The largest distance at time {lean}`t` between two iterates of index at least {lean}`N`. -/
 private def gap (Φ : ℕ → ℝ → E → E) (N : ℕ) (t : ℝ) : ℝ :=
   ⨆ q : ℕ × ℕ × E, dist (Φ (N + q.1) t q.2.2) (Φ (N + q.2.1) t q.2.2)
 
@@ -278,7 +284,8 @@ private lemma lipschitzOnWith_gap (hΦ : ∀ n, IsAdmissibleFlow V a b (Φ n)) (
   linarith [dist_triangle4 (Φ (N + n) t x) (Φ (N + n) s x) (Φ (N + m) s x) (Φ (N + m) t x),
     dist_comm (Φ (N + m) t x) (Φ (N + m) s x)]
 
-/-- **The Picard recursion.** The gaps satisfy `D (N + 1) t ≤ ∫_a^t 33 (A + M) ℓ (D N s) ds`. -/
+/-- *The Picard recursion.* The gaps satisfy
+$`D (N + 1) t \le \int_a^t 33 (A + M) \ell (D N s) \, ds`. -/
 private lemma gap_succ_le_integral (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖ ≤ M)
     (hΦ : ∀ n, IsAdmissibleFlow V a b (Φ n))
     (hflow : ∀ n, IsFlowOn (o.carriedVelocity g (Φ n)) (Φ (n + 1)) a b) (N : ℕ)
@@ -315,7 +322,7 @@ private lemma gap_succ_le_integral (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖
   simp only at h₃ ⊢
   linarith
 
-/-- **Convergence of the Picard iteration.** The gaps tend to zero uniformly on `[a, b]`. -/
+/-- *Convergence of the Picard iteration.* The gaps tend to zero uniformly on $`[a, b]`. -/
 private lemma tendstoUniformlyOn_gap (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖ ≤ M)
     (hΦ : ∀ n, IsAdmissibleFlow V a b (Φ n))
     (hflow : ∀ n, IsFlowOn (o.carriedVelocity g (Φ n)) (Φ (n + 1)) a b) :
@@ -328,7 +335,7 @@ private lemma tendstoUniformlyOn_gap (hg : Integrable g) (hM : ∀ᵐ x, ‖g x�
   rw [Real.coe_toNNReal _ (by positivity)]
   exact o.gap_succ_le_integral hg hM hΦ hflow N ht
 
-/-- The carried velocities of the Picard iterates converge uniformly on `[a, b] × E`. -/
+/-- The carried velocities of the Picard iterates converge uniformly on $`[a, b] \times E`. -/
 private lemma exists_tendstoUniformlyOn_carriedVelocity (hg : Integrable g)
     (hM : ∀ᵐ x, ‖g x‖ ≤ M) (hΦ : ∀ n, IsAdmissibleFlow V a b (Φ n))
     (hflow : ∀ n, IsFlowOn (o.carriedVelocity g (Φ n)) (Φ (n + 1)) a b) :
@@ -394,7 +401,7 @@ private lemma tendsto_carriedVelocity (hg : Integrable g) (hM : ∀ᵐ x, ‖g x
   rw [dist_comm]
   exact (hN n hn (t, x) ⟨ht, mem_univ x⟩).le
 
-/-- **The Lagrangian fixed point.** There is an admissible flow of the velocity it carries. -/
+/-- *The Lagrangian fixed point.* There is an admissible flow of the velocity it carries. -/
 private lemma exists_isFlowOn_carriedVelocity (hg : Integrable g) (hM : ∀ᵐ x, ‖g x‖ ≤ M) :
     ∃ φ, IsAdmissibleFlow (√(2 * (∫ y, ‖g y‖) * M / π)) a b φ ∧
       IsFlowOn (o.carriedVelocity g φ) φ a b := by
@@ -427,10 +434,10 @@ private lemma exists_isFlowOn_carriedVelocity (hg : Integrable g) (hM : ∀ᵐ x
   rw [hvel t ht]
   exact hφ.isIntegralCurveOn x t ht
 
-/-- **Joint measurability.** The vorticity `g ∘ (φ t)⁻¹` carried by an admissible flow is jointly
-measurable in time and space, after modification outside `[a, b]`: clamping time to `[a, b]`
-gives a continuous family of bijections, whose fibrewise inverse is measurable
-(`TauCeti.measurable_uncurry_invFun`). -/
+/-- *Joint measurability.* The vorticity $`g \circ (\varphi t)^{-1}` carried by an admissible flow
+is jointly measurable in time and space, after modification outside $`[a, b]`: clamping time to
+$`[a, b]` gives a continuous family of bijections, whose fibrewise inverse is measurable
+({name}`TauCeti.measurable_uncurry_invFun`). -/
 private lemma exists_measurable_uncurry (hgm : Measurable g)
     (hab : a ≤ b) (hφ : IsAdmissibleFlow V a b φ)
     (hφc : ContinuousOn (uncurry φ) (Icc a b ×ˢ univ)) :
@@ -467,18 +474,20 @@ private lemma exists_isYudovichSolution_of_lt (hba : b < a) :
     fun _ ↦ by simp [hI], by simp [hI]⟩
 
 variable (a b) in
-/-- **Yudovich's existence theorem.** For every initial vorticity `ω₀ ∈ L¹ ∩ L^∞` on an oriented
-Euclidean plane and every time interval `[a, b)` there is a Yudovich solution `ω` of the
-two-dimensional Euler equations with initial vorticity `ω₀`. It is Lagrangian: its velocity
-`u s = ω s ⋆ K` is continuous in time on `[a, b]` and has a flow `φ` on `[a, b]` whose time maps
-`φ t` are area-preserving homeomorphisms carrying `ω₀` to `ω t`, in the sense that
-`ω t ∘ φ t = ω₀` almost everywhere; equivalently `ω t = ω₀ ∘ (φ t)⁻¹` almost everywhere. Each
-`ω t` with `t ∈ [a, b]` is integrable with the `L¹` norm of `ω₀` and the bound `M`.
+/-- *Yudovich's existence theorem.* For every initial vorticity $`\omega_0 \in L^1 \cap L^{\infty}`
+on an oriented Euclidean plane and every time interval $`[a, b)` there is a Yudovich solution
+$`\omega` of the two-dimensional Euler equations with initial vorticity {lean}`ω₀`. It is
+Lagrangian: its velocity $`u s = \omega s \star K` is continuous in time on $`[a, b]` and has a flow
+$`\varphi` on $`[a, b]` whose time maps $`\varphi t` are area-preserving homeomorphisms carrying
+{lean}`ω₀` to $`\omega t`, in the sense that $`\omega t \circ \varphi t = \omega_0` almost
+everywhere; equivalently $`\omega t = \omega_0 \circ (\varphi t)^{-1}` almost everywhere. Each
+$`\omega t` with $`t \in [a, b]` is integrable with the $`L^1` norm of {lean}`ω₀` and the bound
+{lean}`M`.
 
-These are the hypotheses of `Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel` (with
-`A = ∫ ‖ω₀‖`), so any two solutions with these properties have the same flow on `[a, b]`, and
-then, as the flow preserves area, the same vorticity `ω t` almost everywhere for each
-`t ∈ [a, b]`. -/
+These are the hypotheses of {name}`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel` (with
+$`A = \int \|\omega_0\|`), so any two solutions with these properties have the same flow on
+$`[a, b]`, and then, as the flow preserves area, the same vorticity $`\omega t` almost everywhere
+for each $`t \in [a, b]`. -/
 theorem exists_isYudovichSolution (hω₀ : Integrable ω₀) (hM : ∀ᵐ x, ‖ω₀ x‖ ≤ M) :
     ∃ (ω : ℝ → E → ℝ) (φ : ℝ → E → E), o.IsYudovichSolution ω₀ ω a b ∧
       IsFlowOn (fun s ↦ ω s ⋆[lsmul ℝ ℝ] o.biotSavartKernel) φ a b ∧
@@ -532,30 +541,30 @@ theorem exists_isYudovichSolution (hω₀ : Integrable ω₀) (hM : ∀ᵐ x, �
 
 variable {ω ω' : ℝ → E → ℝ}
 
-/-- The Lagrangian properties on `[a, b]` of the solutions of
-`Orientation.exists_isYudovichSolution`: `φ` is a flow of the velocity of `ω`, continuous in
-time, by area-preserving homeomorphisms that carry `ω₀` to `ω t`, and `ω t` keeps the `L¹` norm
-and the bound `M` of `ω₀`. -/
+/-- The Lagrangian properties on $`[a, b]` of the solutions of
+{name}`Orientation.exists_isYudovichSolution`: {lean}`φ` is a flow of the velocity of {lean}`ω`,
+continuous in time, by area-preserving homeomorphisms that carry {lean}`ω₀` to $`\omega t`, and
+$`\omega t` keeps the $`L^1` norm and the bound {lean}`M` of {lean}`ω₀`. -/
 private structure IsLagrangianOn (ω₀ : E → ℝ) (M : ℝ) (ω : ℝ → E → ℝ) (φ : ℝ → E → E)
     (a b : ℝ) : Prop where
-  /-- `φ` is a flow of the velocity of `ω` on `[a, b]`. -/
+  /-- {lean}`φ` is a flow of the velocity of {lean}`ω` on $`[a, b]`. -/
   isFlowOn : IsFlowOn (fun s ↦ ω s ⋆[lsmul ℝ ℝ] o.biotSavartKernel) φ a b
-  /-- The velocity is continuous in time on `[a, b]` at every point. -/
+  /-- The velocity is continuous in time on $`[a, b]` at every point. -/
   continuousOn (x : E) :
     ContinuousOn (fun s ↦ (ω s ⋆[lsmul ℝ ℝ] o.biotSavartKernel) x) (Icc a b)
   /-- Each time map is an area-preserving homeomorphism. -/
   homeomorph : ∀ t ∈ Icc a b, ∃ e : E ≃ₜ E, ⇑e = φ t ∧ MeasurePreserving e
-  /-- Each `ω t` is integrable. -/
+  /-- Each {lean}`ω t` is integrable. -/
   integrable : ∀ t ∈ Icc a b, Integrable (ω t)
-  /-- Each `ω t` has the `L¹` norm of `ω₀`. -/
+  /-- Each {lean}`ω t` has the $`L^1` norm of {lean}`ω₀`. -/
   integral_norm : ∀ t ∈ Icc a b, ∫ y, ‖ω t y‖ = ∫ y, ‖ω₀ y‖
-  /-- Each `ω t` is bounded by `M` almost everywhere. -/
+  /-- Each {lean}`ω t` is bounded by {lean}`M` almost everywhere. -/
   ae_norm_le : ∀ t ∈ Icc a b, ∀ᵐ y, ‖ω t y‖ ≤ M
-  /-- The flow carries `ω₀` to `ω t`. -/
+  /-- The flow carries {lean}`ω₀` to {lean}`ω t`. -/
   comp_ae_eq : ∀ t ∈ Icc a b, ω t ∘ φ t =ᵐ[volume] ω₀
 
 variable (a b) in
-/-- `Orientation.exists_isYudovichSolution` gives Lagrangian solutions on every `[a, b]`. -/
+/-- {name}`Orientation.exists_isYudovichSolution` gives Lagrangian solutions on every $`[a, b]`. -/
 private lemma exists_isLagrangianOn (hω₀ : Integrable ω₀) (hM : ∀ᵐ x, ‖ω₀ x‖ ≤ M) :
     ∃ (ω : ℝ → E → ℝ) (φ : ℝ → E → E), o.IsLagrangianOn ω₀ M ω φ a b := by
   obtain ⟨ω, φ, -, hφ, hc, h⟩ := o.exists_isYudovichSolution a b hω₀ hM
@@ -566,7 +575,7 @@ section Glue
 
 variable {o}
 
-/-- A Lagrangian solution on `[a, b]` is one on `[a, b']` for every `b' ≤ b`. -/
+/-- A Lagrangian solution on $`[a, b]` is one on $`[a, b']` for every $`b' \le b`. -/
 private lemma IsLagrangianOn.mono {b' : ℝ} (h : o.IsLagrangianOn ω₀ M ω φ a b) (hb : b' ≤ b) :
     o.IsLagrangianOn ω₀ M ω φ a b' where
   isFlowOn := h.isFlowOn.mono hb
@@ -578,15 +587,15 @@ private lemma IsLagrangianOn.mono {b' : ℝ} (h : o.IsLagrangianOn ω₀ M ω φ
   comp_ae_eq t ht := h.comp_ae_eq t ⟨ht.1, ht.2.trans hb⟩
 
 /-- Two Lagrangian solutions have the same flow
-(`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`). -/
+({name}`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`). -/
 private lemma IsLagrangianOn.eqOn (h : o.IsLagrangianOn ω₀ M ω φ a b)
     (h' : o.IsLagrangianOn ω₀ M ω' ψ a b) : EqOn φ ψ (Icc a b) :=
   o.eqOn_of_isFlowOn_convolution_biotSavartKernel h.integrable h'.integrable
     (fun s hs ↦ (h.integral_norm s hs).le) (fun s hs ↦ (h'.integral_norm s hs).le) h.ae_norm_le
     h'.ae_norm_le h.continuousOn h'.continuousOn h.isFlowOn h'.isFlowOn h.comp_ae_eq h'.comp_ae_eq
 
-/-- A Lagrangian solution on `[a, b]` passes to a vorticity `ω` carried to `g = ω₀` a.e. by a
-map `φ` that agrees on `[a, b]` with its flow. -/
+/-- A Lagrangian solution on $`[a, b]` passes to a vorticity {lean}`ω` carried to $`g = \omega_0`
+a.e. by a map {lean}`φ` that agrees on $`[a, b]` with its flow. -/
 private lemma IsLagrangianOn.of_eqOn (h : o.IsLagrangianOn ω₀ M ω' ψ a b) (hg : g =ᵐ[volume] ω₀)
     (hφa : ∀ x, φ a x = x) (hφ : EqOn φ ψ (Icc a b))
     (htr : ∀ t ∈ Icc a b, ∀ x, ω t (φ t x) = g x) : o.IsLagrangianOn ω₀ M ω φ a b := by
@@ -607,8 +616,8 @@ private lemma IsLagrangianOn.of_eqOn (h : o.IsLagrangianOn ω₀ M ω' ψ a b) (
   · filter_upwards [h.ae_norm_le t ht, hae t ht] with y hy hy'
     rwa [hy']
 
-/-- The vorticity `g ∘ (φ t)⁻¹` carried by a map that agrees on `[a, b]` with the flow of a
-Lagrangian solution is jointly measurable on `(a, b) × E`. -/
+/-- The vorticity $`g \circ (\varphi t)^{-1}` carried by a map that agrees on $`[a, b]` with the
+flow of a Lagrangian solution is jointly measurable on $`(a, b) \times E`. -/
 private lemma IsLagrangianOn.aestronglyMeasurable (h : o.IsLagrangianOn ω₀ M ω' ψ a b)
     (hgm : Measurable g) (hab : a ≤ b) (hφ : EqOn φ ψ (Icc a b)) :
     AEStronglyMeasurable (uncurry fun t ↦ g ∘ invFun (φ t))
@@ -633,8 +642,8 @@ private lemma IsLagrangianOn.aestronglyMeasurable (h : o.IsLagrangianOn ω₀ M 
   have ht : t ∈ Icc a b := Ioo_subset_Icc_self hq.1
   simp [χ, projIcc_of_mem hab ht, hφ ht]
 
-/-- The flows of the solutions of `Orientation.exists_isYudovichSolution` on `[a, a + n]` glue
-to one map, which agrees with each of them on its interval. -/
+/-- The flows of the solutions of {name}`Orientation.exists_isYudovichSolution` on $`[a, a + n]`
+glue to one map, which agrees with each of them on its interval. -/
 private lemma exists_eqOn_of_isLagrangianOn {Ω : ℕ → ℝ → E → ℝ} {Φ : ℕ → ℝ → E → E}
     (hΦ : ∀ n : ℕ, o.IsLagrangianOn ω₀ M (Ω n) (Φ n) a (a + n)) :
     ∃ φ : ℝ → E → E, ∀ n : ℕ, EqOn φ (Φ n) (Icc a (a + n)) := by
@@ -646,17 +655,19 @@ private lemma exists_eqOn_of_isLagrangianOn {Ω : ℕ → ℝ → E → ℝ} {Φ
 end Glue
 
 variable (a) in
-/-- **Yudovich solutions for all time.** For every initial vorticity `ω₀ ∈ L¹ ∩ L^∞` on an
-oriented Euclidean plane there is one vorticity `ω` and one map `φ` that have, on every interval
-`[a, b]`, the properties of `Orientation.exists_isYudovichSolution`: `ω` is a Yudovich solution
-on `[a, b)` with initial vorticity `ω₀`, and `φ` is the flow of its velocity by area-preserving
-homeomorphisms with `ω t ∘ φ t = ω₀` almost everywhere. So `ω t = ω₀ ∘ (φ t)⁻¹`, and the
-distribution and every `Lᵖ` norm of `ω t` are those of `ω₀`.
+/-- *Yudovich solutions for all time.* For every initial vorticity
+$`\omega_0 \in L^1 \cap L^{\infty}` on an oriented Euclidean plane there is one vorticity $`\omega`
+and one map $`\varphi` that have, on every interval $`[a, b]`, the properties of
+{name}`Orientation.exists_isYudovichSolution`: $`\omega` is a Yudovich solution on $`[a, b)` with
+initial vorticity {lean}`ω₀`, and $`\varphi` is the flow of its velocity by area-preserving
+homeomorphisms with $`\omega t \circ \varphi t = \omega_0` almost everywhere. So
+$`\omega t = \omega_0 \circ (\varphi t)^{-1}`, and the distribution and every $`L^p` norm of
+$`\omega t` are those of {lean}`ω₀`.
 
-Test functions supported in `(-∞, b) × E` for some `b` are exactly the compactly supported test
-functions on `[a, ∞) × E`, so `ω` is a weak solution on `[a, ∞)`. The solutions on the intervals
-`[a, a + n]` share their flow by uniqueness
-(`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`) and glue. -/
+Test functions supported in $`(-\infty, b) \times E` for some $`b` are exactly the compactly
+supported test functions on $`[a, \infty) \times E`, so $`\omega` is a weak solution on
+$`[a, \infty)`. The solutions on the intervals $`[a, a + n]` share their flow by uniqueness
+({name}`Orientation.eqOn_of_isFlowOn_convolution_biotSavartKernel`) and glue. -/
 theorem exists_forall_isYudovichSolution (hω₀ : Integrable ω₀) (hM : ∀ᵐ x, ‖ω₀ x‖ ≤ M) :
     ∃ (ω : ℝ → E → ℝ) (φ : ℝ → E → E), ∀ b, o.IsYudovichSolution ω₀ ω a b ∧
       IsFlowOn (fun s ↦ ω s ⋆[lsmul ℝ ℝ] o.biotSavartKernel) φ a b ∧

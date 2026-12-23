@@ -19,75 +19,84 @@ import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Potential
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Sobolev
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import TauCeti.Geometry.Euclidean.Volume.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green potential of the ball through the Poisson integral of a trace
 
-Let `B` be the unit ball of `ℝⁿ`, `Φ = TauCeti.newtonianKernel n` the Newtonian kernel and
-`G = TauCeti.ballGreenKernel n` the Green kernel of `B`. The Green potential of `f` is the
-Newtonian potential `Φ ⋆ f` corrected by the harmonic function in `B` whose boundary values are
-those of `Φ ⋆ f` on the sphere `S = ∂B`. This file writes that correction as the Poisson integral
-`TauCeti.ballPoissonIntegral` of the boundary values, so that
+Let $`B` be the unit ball of $`\mathbb{R}^n`, $`\Phi` = {name}`TauCeti.newtonianKernel` $`n` the
+Newtonian kernel and $`G` = {name}`TauCeti.ballGreenKernel` $`n` the Green kernel of $`B`. The Green
+potential of $`f` is the Newtonian potential $`\Phi \star f` corrected by the harmonic function in
+$`B` whose boundary values are those of $`\Phi \star f` on the sphere $`S = \partial B`. This file
+writes that correction as the Poisson integral {name}`TauCeti.ballPoissonIntegral` of the boundary
+values, so that
 
-`∫_B G(x, y) f(y) dy = (Φ ⋆ f)(x) - P[(Φ ⋆ f)|_S](x)`.
+$`\int_B G(x, y) f(y)\,dy = (\Phi \star f)(x) - P[(\Phi \star f)|_S](x)`.
 
-The kernel `TauCeti.newtonianKernel 2` is degenerate, and in the plane the statements are made for
-the unit disk with the logarithmic kernel `Φ ∘ e`, `Φ = TauCeti.planarNewtonianKernel`,
-`Φ(z) = -(2π)⁻¹ log ‖z‖`, read in the coordinates of a linear isometry `e : ℝ² ≃ ℂ`, and the Green
-kernel `G(x, y) = TauCeti.planarGreenKernel (e x) (e y)` of the disk.
+The kernel {lean}`TauCeti.newtonianKernel 2` is degenerate, and in the plane the statements are made
+for the unit disk with the logarithmic kernel $`\Phi \circ e`,
+{forward_lean}`Φ = TauCeti.planarNewtonianKernel`, $`\Phi(z) = -(2\pi)^{-1} \log \|z\|`, read in the
+coordinates of a linear isometry $`e : \mathbb{R}^2 \simeq \mathbb{C}`, and the Green kernel
+$`G(x, y)` = {name}`TauCeti.planarGreenKernel` applied to $`e(x)` and $`e(y)` of the disk.
 
-* **Continuous data.** For `f` continuous with `tsupport f ⊆ B`, the potential `Φ ⋆ f` is
-  continuous, and the identity holds at every point of `B`
-  (`TauCeti.integral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral`, and for the disk
-  `TauCeti.integral_planarGreenKernel_mul_eq_sub_ballPoissonIntegral`). The harmonic correction of
-  `TauCeti.integral_ballGreenKernel_mul_eq_sub` (for the disk, of
-  `TauCeti.integral_planarGreenKernel_mul_eq_sub`) is continuous on the closed ball with boundary
-  values `Φ ⋆ f`, so it is the Poisson integral of these values
-  (`TauCeti.eqOn_ballPoissonIntegral_of_harmonicOnNhd`).
-* **Integrable data.** For `f` integrable on `B` the Newtonian potential of `f`, extended by zero
-  off `B`, need not be continuous, and its boundary values are its Sobolev trace: `Φ ⋆ f` lies in
-  `W^{1,1}(B)` (`TauCeti.exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution`, and for the
-  disk `TauCeti.exists_w1p_value_gradient_ae_eq_planarNewtonianKernel_comp_convolution`), and the
-  trace `T : W^{1,1}(B) → L¹(S)` of the Lipschitz domain `B`
-  (`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`) gives an integrable function on the sphere. The
-  identity holds for almost every `x ∈ B`, with `T(Φ ⋆ f)` in place of `(Φ ⋆ f)|_S`
-  (`TauCeti.ae_setIntegral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral`, and for the disk
-  `TauCeti.ae_setIntegral_planarGreenKernel_mul_eq_sub_ballPoissonIntegral`). The surface measure
-  of the Poisson integral is normalized Hausdorff measure on `S`
-  (`TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure`), the measure of the trace.
-* **Weak solutions.** For `f ∈ L²(B)`, the weak solution `u ∈ H¹₀(B)` of `-Δu = f` is the Green
-  potential of `f`
-  (`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_ballGreenKernel_mul` for `n = 1`
-  or `n ≥ 3`, and for the disk
-  `TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_planarGreenKernel_mul`), hence
-  `u = Φ ⋆ f - P[T(Φ ⋆ f)]` almost everywhere in `B`
-  (`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_sub_ballPoissonIntegral`, and for the disk
-  its counterpart in the same namespace,
-  `value_ae_eq_planarNewtonianKernel_comp_convolution_sub_ballPoissonIntegral`).
+* *Continuous data.* For $`f` continuous with $`\operatorname{tsupport}(f) \subseteq B`, the
+  potential $`\Phi \star f` is continuous, and the identity holds at every point of $`B`
+  ({forward}`TauCeti.integral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral`, and for the disk
+  {forward}`TauCeti.integral_planarGreenKernel_mul_eq_sub_ballPoissonIntegral`). The harmonic
+  correction of {name}`TauCeti.integral_ballGreenKernel_mul_eq_sub` (for the disk, of
+  {name}`TauCeti.integral_planarGreenKernel_mul_eq_sub`) is continuous on the closed ball with
+  boundary values $`\Phi \star f`, so it is the Poisson integral of these values
+  ({name}`TauCeti.eqOn_ballPoissonIntegral_of_harmonicOnNhd`).
+* *Integrable data.* For $`f` integrable on $`B` the Newtonian potential of $`f`, extended by zero
+  off $`B`, need not be continuous, and its boundary values are its Sobolev trace: $`\Phi \star f`
+  lies in $`W^{1,1}(B)`
+  ({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Sobolev")}`TauCeti.exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution`,
+  and for the disk
+  {name}`TauCeti.exists_w1p_value_gradient_ae_eq_planarNewtonianKernel_comp_convolution`), and the
+  trace $`T : W^{1,1}(B) \to L^1(S)` of the Lipschitz domain $`B`
+  ({name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`) gives an integrable function on the sphere.
+  The identity holds for almost every $`x \in B`, with $`T(\Phi \star f)` in place of
+  $`(\Phi \star f)|_S`
+  ({forward}`TauCeti.ae_setIntegral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral`, and for the
+  disk {forward}`TauCeti.ae_setIntegral_planarGreenKernel_mul_eq_sub_ballPoissonIntegral`). The
+  surface measure of the Poisson integral is normalized Hausdorff measure on $`S`
+  ({name}`TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure`), the measure of the trace.
+* *Weak solutions.* For $`f \in L^2(B)`, the weak solution $`u \in H^1_0(B)` of $`-\Delta u = f` is
+  the Green potential of $`f`
+  ({name}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_ballGreenKernel_mul` for
+  $`n = 1` or $`n \ge 3`, and for the disk
+  {name}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_setIntegral_planarGreenKernel_mul`), hence
+  $`u = \Phi \star f - P[T(\Phi \star f)]` almost everywhere in $`B`
+  ({forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_sub_ballPoissonIntegral`, and for the
+  disk its counterpart in the same namespace,
+  {forward (full := TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_planarNewtonianKernel_comp_convolution_sub_ballPoissonIntegral)}`value_ae_eq_planarNewtonianKernel_comp_convolution_sub_ballPoissonIntegral`).
   So the Green representation holds in every positive dimension.
 
 ## The argument for integrable data
 
 The argument is the same for both kernels, and is carried out once for a locally integrable kernel
-`K` with locally integrable weak derivative and a Green kernel dominated by `|K(x - y)| + C` on `B`.
-Test functions `φₖ` on `B` converge to `f` in `L¹(B)`
-(`TestFunction.exists_seq_tendsto_eLpNorm_sub`), and the identity holds for each `φₖ` at every
-point. On `B` the potential only sees the kernel on the ball of radius `2`, so by Young's
-inequality (`MeasureTheory.LocallyIntegrable.exists_eLpNorm_convolution_restrict_ball_le`)
-`φ ↦ K ⋆ φ` and `φ ↦ DK ⋆ φ` are bounded from `L¹(B)` to `L¹(B)`, and the Green operator is
-bounded on `L¹(B)` (`MeasureTheory.LocallyIntegrable.exists_eLpNorm_setIntegral_mul_le_of_abs_le`).
-So
-`K ⋆ φₖ → K ⋆ f` in `W^{1,1}(B)`, their traces converge in `L¹(S)`, and the Poisson integrals
-converge at every point of `B` (`TauCeti.tendsto_ballPoissonIntegral_of_tendsto_lintegral`). The
-other two terms converge in `L¹(B)`, hence almost everywhere along a subsequence. Surface measure
-and normalized Hausdorff measure on `S` are compared by `TauCeti.ae_toSphere_volume_iff`,
-`TauCeti.lintegral_toSphere_volume` and `TauCeti.integrable_toSphere_volume_iff`.
+$`K` with locally integrable weak derivative and a Green kernel dominated by $`|K(x - y)| + C` on
+$`B`. Test functions $`\varphi_k` on $`B` converge to $`f` in $`L^1(B)`
+({name}`TestFunction.exists_seq_tendsto_eLpNorm_sub`), and the identity holds for each $`\varphi_k`
+at every point. On $`B` the potential only sees the kernel on the ball of radius $`2`, so by Young's
+inequality ({name}`MeasureTheory.LocallyIntegrable.exists_eLpNorm_convolution_restrict_ball_le`)
+$`\varphi \mapsto K \star \varphi` and $`\varphi \mapsto DK \star \varphi` are bounded from
+$`L^1(B)` to $`L^1(B)`, and the Green operator is bounded on $`L^1(B)`
+({name}`MeasureTheory.LocallyIntegrable.exists_eLpNorm_setIntegral_mul_le_of_abs_le`). So
+$`K \star \varphi_k \to K \star f` in $`W^{1,1}(B)`, their traces converge in $`L^1(S)`, and the
+Poisson integrals converge at every point of $`B`
+({name}`TauCeti.tendsto_ballPoissonIntegral_of_tendsto_lintegral`). The other two terms converge in
+$`L^1(B)`, hence almost everywhere along a subsequence. Surface measure and normalized Hausdorff
+measure on $`S` are compared by {name}`TauCeti.ae_toSphere_volume_iff`,
+{name}`TauCeti.lintegral_toSphere_volume` and {name}`TauCeti.integrable_toSphere_volume_iff`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.2.4 (Green's function and the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.2.4 (Green's function and the
   corrector) and Section 5.5 (traces).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Sections 2.4 and 2.5.
 -/
 
@@ -102,13 +111,14 @@ variable {n : ℕ}
 
 /-! ### Continuous data -/
 
-/-- **The Green potential through the Poisson integral, for continuous data.** For `n ≠ 0` and
-`f` continuous with `tsupport f` inside the unit ball `B` of `ℝⁿ`, at every `x ∈ B`
+/-- *The Green potential through the Poisson integral, for continuous data.* For $`n \ne 0` and
+{lean}`f` continuous with {lean}`tsupport f` inside the unit ball $`B` of $`\mathbb{R}^n`, at every
+$`x \in B`
 
-`∫ G(x, y) f(y) dy = (Φ ⋆ f)(x) - P[(Φ ⋆ f)|_S](x)`,
+$`\int G(x, y) f(y)\,dy = (\Phi \star f)(x) - P[(\Phi \star f)|_S](x)`,
 
-where `Φ` is the Newtonian kernel and `P` the Poisson integral of the unit sphere `S`: the Green
-potential is the Newtonian potential minus the harmonic extension of its boundary values. -/
+where $`\Phi` is the Newtonian kernel and $`P` the Poisson integral of the unit sphere $`S`: the
+Green potential is the Newtonian potential minus the harmonic extension of its boundary values. -/
 theorem integral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral (hn : n ≠ 0)
     {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : Continuous f) (hsupp : tsupport f ⊆ ball 0 1)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ ball 0 1) :
@@ -125,15 +135,15 @@ theorem integral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral (hn : n ≠ 0)
   funext y
   exact integral_ballGreenCorrector_mul_eq_convolution (norm_eq_of_mem_sphere y)
 
-/-- **The Green potential of the disk through the Poisson integral, for continuous data.** Let
-`e : ℝ² ≃ ℂ` be a linear isometry and `G(x, y) = TauCeti.planarGreenKernel (e x) (e y)` the Green
-kernel of the unit disk `B` of `ℝ²`. For `f` continuous with `tsupport f` inside `B`, at every
-`x ∈ B`
+/-- *The Green potential of the disk through the Poisson integral, for continuous data.* Let
+$`e : \mathbb{R}^2 \simeq \mathbb{C}` be a linear isometry and
+$`G(x, y) = \operatorname{planarGreenKernel}(e(x), e(y))` the Green kernel of the unit disk $`B` of
+$`\mathbb{R}^2`. For {lean}`f` continuous with {lean}`tsupport f` inside $`B`, at every $`x \in B`
 
-`∫ G(x, y) f(y) dy = ((Φ ∘ e) ⋆ f)(x) - P[((Φ ∘ e) ⋆ f)|_S](x)`,
+$`\int G(x, y) f(y)\,dy = ((\Phi \circ e) \star f)(x) - P[((\Phi \circ e) \star f)|_S](x)`,
 
-where `Φ(z) = -(2π)⁻¹ log ‖z‖` is the logarithmic kernel and `P` the Poisson integral of the unit
-circle `S`. -/
+where $`\Phi(z) = -(2\pi)^{-1} \log \|z\|` is the logarithmic kernel and $`P` the Poisson integral
+of the unit circle $`S`. -/
 theorem integral_planarGreenKernel_mul_eq_sub_ballPoissonIntegral
     (e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ) {f : EuclideanSpace ℝ (Fin 2) → ℝ} (hf : Continuous f)
     (hsupp : tsupport f ⊆ ball 0 1) {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ ball 0 1) :
@@ -179,10 +189,10 @@ private theorem forall_notMem_ball_sub_eq_zero {g₁ g₂ : EuclideanSpace ℝ (
     ∀ y ∉ ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, (g₁ - g₂) y = 0 :=
   fun y hy ↦ by simp [hs₁ y hy, hs₂ y hy]
 
-/-- **The potential of a weakly differentiable kernel is bounded from `L¹(B)` to `W^{1,1}(B)`.**
-Let `K` be locally integrable with locally integrable weak derivative `K'`. There is a finite `C`
-such that every `v ∈ W^{1,1}(B)` whose value is the potential `K ⋆ g` of an integrable `g` vanishing
-off `B` has `‖v‖ ≤ C ‖g‖_{L¹(B)}`. -/
+/-- *The potential of a weakly differentiable kernel is bounded from $`L^1(B)` to $`W^{1,1}(B)`.*
+Let {lean}`K` be locally integrable with locally integrable weak derivative {lean}`K'`. There is a
+finite $`C` such that every $`v \in W^{1,1}(B)` whose value is the potential $`K \star g` of an
+integrable $`g` vanishing off $`B` has $`\|v\| \le C \|g\|_{L^1(B)}`. -/
 private theorem exists_enorm_le_of_value_ae_eq_convolution (hK : LocallyIntegrable K)
     (hK' : LocallyIntegrable K')
     (hibp : ∀ g : EuclideanSpace ℝ (Fin (n + 1)) → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g →
@@ -208,7 +218,7 @@ private theorem exists_enorm_le_of_value_ae_eq_convolution (hK : LocallyIntegrab
   rw [hΩ, add_mul]
   exact add_le_add (hC₀le hg.aestronglyMeasurable hgs) (hC₁le hg.aestronglyMeasurable hgs)
 
-/-- **Poisson integrals of traces.** If `uₖ → u` in `W^{1,1}(B)`, then the Poisson integrals of
+/-- *Poisson integrals of traces.* If $`u_k \to u` in $`W^{1,1}(B)`, then the Poisson integrals of
 their traces converge at every point. -/
 private theorem tendsto_ballPoissonIntegral_frontierTrace
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1)
@@ -239,10 +249,11 @@ private theorem tendsto_ballPoissonIntegral_frontierTrace
     eLpNorm_one_eq_lintegral_eNorm ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))]
   simp only [Function.comp_apply, Pi.sub_apply]
 
-/-- **The identity for continuous data, with the trace.** Let the Green kernel `G` represent the
-Green potential of continuous data through the Poisson integral of the boundary values of `K ⋆ φ`.
-For `φ` continuous with `tsupport φ` inside the unit ball `B` and `w ∈ W^{1,1}(B)` with value
-`K ⋆ φ`, at every `x ∈ B` `∫_B G(x, y) φ(y) dy - (K ⋆ φ)(x) = -P[T w](x)`. -/
+/-- *The identity for continuous data, with the trace.* Let the Green kernel {lean}`G` represent the
+Green potential of continuous data through the Poisson integral of the boundary values of
+{lean}`K ⋆ φ`. For {lean}`φ` continuous with {lean}`tsupport φ` inside the unit ball $`B` and
+$`w \in W^{1,1}(B)` with value {lean}`K ⋆ φ`, at every $`x \in B`
+$`\int_B G(x, y) \varphi(y)\,dy - (K \star \varphi)(x) = -P[T w](x)`. -/
 private theorem setIntegral_mul_sub_eq_neg_ballPoissonIntegral
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1)
     (hL : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain
@@ -277,9 +288,10 @@ private theorem setIntegral_mul_sub_eq_neg_ballPoissonIntegral
     hrep φ hφ hφB x hx, hP]
   ring
 
-/-- **Potentials converge in `W^{1,1}(B)`.** Let `K` be locally integrable with locally integrable
-weak derivative `K'`. If `hₖ → h` in `L¹(B)`, all of them integrable and vanishing off `B`, then the
-elements of `W^{1,1}(B)` with values `K ⋆ hₖ` converge to the element with value `K ⋆ h`. -/
+/-- *Potentials converge in $`W^{1,1}(B)`.* Let {lean}`K` be locally integrable with locally
+integrable weak derivative {lean}`K'`. If $`h_k \to h` in $`L^1(B)`, all of them integrable and
+vanishing off $`B`, then the elements of $`W^{1,1}(B)` with values $`K \star h_k` converge to the
+element with value $`K \star h`. -/
 private theorem tendsto_of_value_ae_eq_convolution (hK : LocallyIntegrable K)
     (hK' : LocallyIntegrable K')
     (hibp : ∀ g : EuclideanSpace ℝ (Fin (n + 1)) → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g →
@@ -309,10 +321,10 @@ private theorem tendsto_of_value_ae_eq_convolution (hK : LocallyIntegrable K)
     with x h₁ h₂ h₃ h₄
   rw [h₁, Pi.sub_apply, h₂, h₃, h₄]
 
-/-- **The Green potential minus the potential of `K` is continuous on `L¹(B)`.** Let `G` be a
-kernel on `B` dominated by `|K(x - y)| + C`. If `hₖ → h` in `L¹(B)`, all of them integrable and
-vanishing off `B`, then `x ↦ ∫_B G(x, y) hₖ(y) dy - (K ⋆ hₖ)(x)` converges in `L¹(B)` to the same
-expression for `h`. -/
+/-- *The Green potential minus the potential of {lean}`K` is continuous on $`L^1(B)`.* Let {lean}`G`
+be a kernel on $`B` dominated by $`|K(x - y)| + C`. If $`h_k \to h` in $`L^1(B)`, all of them
+integrable and vanishing off $`B`, then $`x \mapsto \int_B G(x, y) h_k(y)\,dy - (K \star h_k)(x)`
+converges in $`L^1(B)` to the same expression for {lean}`h`. -/
 private theorem tendsto_eLpNorm_setIntegral_mul_sub_convolution (hK : LocallyIntegrable K)
     {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     (hGm : AEStronglyMeasurable (Function.uncurry G)
@@ -356,12 +368,12 @@ private theorem tendsto_eLpNorm_setIntegral_mul_sub_convolution (hK : LocallyInt
   exact (eLpNorm_sub_le le_rfl).trans (add_le_add (hGle _ ((hi k).sub hi₀).1.restrict)
     (hΦle ((hi k).sub hi₀).1 (forall_notMem_ball_sub_eq_zero (hs k) hs₀)))
 
-/-- **The Green potential through the Poisson integral of the trace, for any kernel.** Let `K` be
-locally integrable with locally integrable weak derivative `K'`, and let `G` be a kernel on the unit
-ball `B` dominated by `|K(x - y)| + C` that represents the Green potential of continuous data
-supported in `B` as `K ⋆ φ - P[(K ⋆ φ)|_S]`. Then for `f` integrable on `B` and `w ∈ W^{1,1}(B)`
-with value `K ⋆ f`, extended by zero off `B`, for almost every `x ∈ B`
-`∫_B G(x, y) f(y) dy = (K ⋆ f)(x) - P[T w](x)`. -/
+/-- *The Green potential through the Poisson integral of the trace, for any kernel.* Let {lean}`K`
+be locally integrable with locally integrable weak derivative {lean}`K'`, and let {lean}`G` be a
+kernel on the unit ball $`B` dominated by $`|K(x - y)| + C` that represents the Green potential of
+continuous data supported in $`B` as $`K \star \varphi - P[(K \star \varphi)|_S]`. Then for
+{lean}`f` integrable on $`B` and $`w \in W^{1,1}(B)` with value {lean}`K ⋆ f`, extended by zero off
+$`B`, for almost every $`x \in B` $`\int_B G(x, y) f(y)\,dy = (K \star f)(x) - P[T w](x)`. -/
 private theorem ae_setIntegral_mul_eq_sub_ballPoissonIntegral
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1)
     (hL : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain
@@ -424,19 +436,23 @@ private theorem ae_setIntegral_mul_eq_sub_ballPoissonIntegral
   rw [hfF]
   linarith
 
-/-- **The Green potential through the Poisson integral of the trace.** Let the open set `Ω` be the
-unit ball `B` of `ℝⁿ⁺¹`, and let `T : W^{1,1}(B) → L¹(∂B)` be its trace
-(`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`). For `f` integrable on `B`, let `w ∈ W^{1,1}(B)`
-be the Newtonian potential `Φ ⋆ f` of `f` extended by zero off `B`, which exists by
-`TauCeti.exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution`. Then for almost every
-`x ∈ B`
+/-- *The Green potential through the Poisson integral of the trace.* Let the open set $`\Omega` be
+the unit ball $`B` of $`\mathbb{R}^{n+1}`, and let $`T : W^{1,1}(B) \to L^1(\partial B)` be its
+trace ({name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`). For {lean}`f` integrable on $`B`, let
+$`w \in W^{1,1}(B)` be the Newtonian potential $`\Phi \star f` of {lean}`f` extended by zero off
+$`B`, which exists by
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Sobolev")}`TauCeti.exists_w1p_value_gradient_ae_eq_newtonianKernel_convolution`.
+Then for almost every $`x \in B`
 
-`∫_B G(x, y) f(y) dy = (Φ ⋆ f)(x) - P[T w](x)`:
+$`\int_B G(x, y) f(y)\,dy = (\Phi \star f)(x) - P[T w](x)`:
 
 the Green potential is the Newtonian potential minus the Poisson integral of its trace. The
-hypotheses `hL` and `hb` are those of the trace; the unit ball is bounded and, having `C^{2,α}`
-boundary (`TauCeti.hasC2HolderBoundary_ball`), it is a Lipschitz domain
-(`Set.HasLipschitzGraphBoundary.isLipschitzDomain`). -/
+hypotheses {lean}`hL` and {lean}`hb` are those of the trace; the unit ball is bounded and, having
+$`C^{2,\alpha}` boundary
+({name (scope := "TauCeti.Analysis.Holder.C2HolderBoundary.Ball")}`TauCeti.hasC2HolderBoundary_ball`),
+it is a Lipschitz domain
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch")}`Set.HasLipschitzGraphBoundary.isLipschitzDomain`).
+-/
 theorem ae_setIntegral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1)
     (hL : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain
@@ -460,16 +476,18 @@ theorem ae_setIntegral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral
       integral_ballGreenKernel_mul_eq_sub_ballPoissonIntegral (by omega) hφ hφB hx)
     hf hw
 
-/-- **The Green potential of the disk through the Poisson integral of the trace.** Let the open set
-`Ω` be the unit disk `B` of `ℝ²`, identified with the unit disk of `ℂ` by a linear isometry
-`e : ℝ² ≃ ℂ`, let `G(x, y) = TauCeti.planarGreenKernel (e x) (e y)` be its Green kernel and
-`T : W^{1,1}(B) → L¹(∂B)` its trace (`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`). For `f`
-integrable on `B`, let `w ∈ W^{1,1}(B)` be the Newtonian potential `(Φ ∘ e) ⋆ f` of `f` extended by
-zero off `B`, with the logarithmic kernel `Φ(z) = -(2π)⁻¹ log ‖z‖`, which exists by
-`TauCeti.exists_w1p_value_gradient_ae_eq_planarNewtonianKernel_comp_convolution`. Then for almost
-every `x ∈ B`
+/-- *The Green potential of the disk through the Poisson integral of the trace.* Let the open set
+$`\Omega` be the unit disk $`B` of $`\mathbb{R}^2`, identified with the unit disk of $`\mathbb{C}`
+by a linear isometry $`e : \mathbb{R}^2 \simeq \mathbb{C}`, let $`G(x, y)` =
+{name}`TauCeti.planarGreenKernel` applied to $`e(x)` and $`e(y)` be its Green kernel and
+$`T : W^{1,1}(B) \to L^1(\partial B)` its trace
+({name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`). For {lean}`f` integrable on $`B`, let
+$`w \in W^{1,1}(B)` be the Newtonian potential $`(\Phi \circ e) \star f` of {lean}`f` extended by
+zero off $`B`, with the logarithmic kernel $`\Phi(z) = -(2\pi)^{-1} \log \|z\|`, which exists by
+{name}`TauCeti.exists_w1p_value_gradient_ae_eq_planarNewtonianKernel_comp_convolution`. Then for
+almost every $`x \in B`
 
-`∫_B G(x, y) f(y) dy = ((Φ ∘ e) ⋆ f)(x) - P[T w](x)`:
+$`\int_B G(x, y) f(y)\,dy = ((\Phi \circ e) \star f)(x) - P[T w](x)`:
 
 the Green potential is the Newtonian potential minus the Poisson integral of its trace. -/
 theorem ae_setIntegral_planarGreenKernel_mul_eq_sub_ballPoissonIntegral
@@ -503,13 +521,13 @@ namespace PDE
 
 variable {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- **The weak solution through the Poisson integral of the trace.** Let `n ≠ 1`, so that the
-dimension `n + 1` is `1` or at least `3`, let the open set `Ω` be the unit ball `B`, and let
-`T : W^{1,1}(B) → L¹(∂B)` be its trace. For `f ∈ L²(B)`, let `w ∈ W^{1,1}(B)` be the Newtonian
-potential `Φ ⋆ f` of `f` extended by zero off `B`. The weak solution `u ∈ H¹₀(B)` of `-Δu = f` in
-`B`, `u = 0` on `∂B`, is
+/-- *The weak solution through the Poisson integral of the trace.* Let $`n \ne 1`, so that the
+dimension $`n + 1` is $`1` or at least $`3`, let the open set $`\Omega` be the unit ball $`B`, and
+let $`T : W^{1,1}(B) \to L^1(\partial B)` be its trace. For $`f \in L^2(B)`, let $`w \in W^{1,1}(B)`
+be the Newtonian potential $`\Phi \star f` of {lean}`f` extended by zero off $`B`. The weak solution
+$`u \in H^1_0(B)` of $`-\Delta u = f` in $`B`, $`u = 0` on $`\partial B`, is
 
-`u = Φ ⋆ f - P[T w]` almost everywhere in `B`. -/
+$`u = \Phi \star f - P[T w]` almost everywhere in $`B`. -/
 theorem IsWeakSolutionDirichlet.value_ae_eq_sub_ballPoissonIntegral (hn : n ≠ 1)
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1)
     (hL : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain
@@ -536,14 +554,15 @@ theorem IsWeakSolutionDirichlet.value_ae_eq_sub_ballPoissonIntegral (hn : n ≠ 
 
 namespace IsWeakSolutionDirichlet
 
-/-- **The weak solution on the disk through the Poisson integral of the trace.** Let the open set
-`Ω` be the unit disk `B` of `ℝ²`, identified with the unit disk of `ℂ` by a linear isometry
-`e : ℝ² ≃ ℂ`, and let `T : W^{1,1}(B) → L¹(∂B)` be its trace. For `f ∈ L²(B)`, let
-`w ∈ W^{1,1}(B)` be the Newtonian potential `(Φ ∘ e) ⋆ f` of `f` extended by zero off `B`, with the
-logarithmic kernel `Φ(z) = -(2π)⁻¹ log ‖z‖`. The weak solution `u ∈ H¹₀(B)` of `-Δu = f` in `B`,
-`u = 0` on `∂B`, is
+/-- *The weak solution on the disk through the Poisson integral of the trace.* Let the open set
+$`\Omega` be the unit disk $`B` of $`\mathbb{R}^2`, identified with the unit disk of $`\mathbb{C}`
+by a linear isometry $`e : \mathbb{R}^2 \simeq \mathbb{C}`, and let
+$`T : W^{1,1}(B) \to L^1(\partial B)` be its trace. For $`f \in L^2(B)`, let $`w \in W^{1,1}(B)` be
+the Newtonian potential $`(\Phi \circ e) \star f` of {lean}`f` extended by zero off $`B`, with the
+logarithmic kernel $`\Phi(z) = -(2\pi)^{-1} \log \|z\|`. The weak solution $`u \in H^1_0(B)` of
+$`-\Delta u = f` in $`B`, $`u = 0` on $`\partial B`, is
 
-`u = (Φ ∘ e) ⋆ f - P[T w]` almost everywhere in `B`. -/
+$`u = (\Phi \circ e) \star f - P[T w]` almost everywhere in $`B`. -/
 theorem value_ae_eq_planarNewtonianKernel_comp_convolution_sub_ballPoissonIntegral
     (e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ) {Omega : Opens (EuclideanSpace ℝ (Fin 2))}
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 2))) = ball 0 1)

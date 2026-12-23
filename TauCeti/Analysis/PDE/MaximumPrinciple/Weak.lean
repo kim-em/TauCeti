@@ -9,41 +9,50 @@ public import TauCeti.Analysis.PDE.DirichletProblem
 public import TauCeti.Analysis.Sobolev.W1p.Truncation
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.Analysis.PDE.EnergyForm.Garding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak maximum and comparison principles
 
-For a coercive divergence-form energy form, a weak subsolution with nonpositive boundary data
-is nonpositive almost everywhere. The boundary condition is expressed by membership of the
-positive part in `W^{1,2}_0(Ω)`. It is meaningful on arbitrary open domains and requires no trace
-operator or regularity of the boundary. The corresponding condition on `(u - v)⁺` gives the
-weak comparison principle. For nonnegative potential, a boundary bound `k ≥ 0` is expressed
-by `(u - k)⁺ ∈ W^{1,2}_0(Ω)` and implies `u ≤ k` almost everywhere.
+For a coercive divergence-form energy form, a weak subsolution with nonpositive boundary data is
+nonpositive almost everywhere. The boundary condition is expressed by membership of the positive
+part in $`W^{1,2}_0(\Omega)`. It is meaningful on arbitrary open domains and requires no trace
+operator or regularity of the boundary. The corresponding condition on $`(u - v)^+` gives the weak
+comparison principle. For nonnegative potential, a boundary bound $`k \ge 0` is expressed by
+$`(u - k)^+ \in W^{1,2}_0(\Omega)` and implies $`u \le k` almost everywhere.
 
-For `-div(a ∇u) + b · ∇u + c u`, uniform ellipticity, bounded measurable coefficients,
-`c ≥ 0`, a Poincaré bound `P`, and drift smallness `βP < λ` suffice. On a domain contained
-in a ball of radius `R`, one may take `P = 2R`. For weak Dirichlet solutions, nonpositive
-forcing gives a nonpositive solution, and ordered forcing terms give ordered solutions, with a
-positive quadratic lower bound.
+For $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + c(u)`, uniform ellipticity, bounded
+measurable coefficients, $`c \ge 0`, a Poincaré bound $`P`, and drift smallness $`\beta P < \lambda`
+suffice. On a domain contained in a ball of radius $`R`, one may take $`P = 2R`. For weak Dirichlet
+solutions, nonpositive forcing gives a nonpositive solution, and ordered forcing terms give ordered
+solutions, with a positive quadratic lower bound.
 
 ## Main declarations
 
-* `TauCeti.PDE.value_eq_zero_of_energyFormH1_self_nonpos`: coercivity forces a zero-boundary
-  function with nonpositive energy to vanish.
-* `TauCeti.PDE.value_nonpos_of_energyFormH1_nonpos`: the coercive weak maximum principle.
-* `TauCeti.PDE.value_le_of_energyFormH1_nonpos`: the maximum principle with boundary bound `k ≥ 0`.
-* `TauCeti.PDE.value_le_of_energyFormH1_le`: the coercive weak comparison principle.
-* `TauCeti.PDE.IsWeakSolutionDirichlet.value_nonpos_of_energy_bound`: the sign of a weak solution.
-* `TauCeti.PDE.IsWeakSolutionDirichlet.value_le_of_energy_bound`: comparison for ordered forcing.
-* `TauCeti.PDE.UniformlyEllipticOn.value_nonpos_of_small_drift_of_poincare`: the weak maximum
-  principle from a Poincaré bound.
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_small_drift_of_poincare`: its constant-bound
-  version.
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_of_small_drift_of_poincare`: its comparison theorem.
-* `TauCeti.PDE.UniformlyEllipticOn.value_nonpos_of_small_drift_of_subset_ball`: the ball corollary.
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_small_drift_of_subset_ball`: the ball
-  corollary with boundary bound `k ≥ 0`.
-* `TauCeti.PDE.UniformlyEllipticOn.value_le_of_small_drift_of_subset_ball`: ball comparison.
+* {forward}`TauCeti.PDE.value_eq_zero_of_energyFormH1_self_nonpos`: coercivity forces a
+  zero-boundary function with nonpositive energy to vanish.
+* {forward}`TauCeti.PDE.value_nonpos_of_energyFormH1_nonpos`: the coercive weak maximum principle.
+* {forward}`TauCeti.PDE.value_le_of_energyFormH1_nonpos`: the maximum principle with boundary bound
+  $`k \ge 0`.
+* {forward}`TauCeti.PDE.value_le_of_energyFormH1_le`: the coercive weak comparison principle.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_nonpos_of_energy_bound`: the sign of a weak
+  solution.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_le_of_energy_bound`: comparison for ordered
+  forcing.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_nonpos_of_small_drift_of_poincare`: the weak
+  maximum principle from a Poincaré bound.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_small_drift_of_poincare`: its
+  constant-bound version.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_small_drift_of_poincare`: its comparison
+  theorem.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_nonpos_of_small_drift_of_subset_ball`: the ball
+  corollary.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_const_of_small_drift_of_subset_ball`: the ball
+  corollary with boundary bound $`k \ge 0`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.value_le_of_small_drift_of_subset_ball`: ball
+  comparison.
 -/
 
 public section
@@ -59,7 +68,7 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ}
 
-/-- Testing the energy form against the positive part of `u` gives the energy of that positive
+/-- Testing the energy form against the positive part of {lean}`u` gives the energy of that positive
 part. This identity holds for all coefficients, without integrability assumptions. -/
 @[simp]
 theorem energyFormH1_posPart_right (u : W1p mu Omega 2) :
@@ -87,8 +96,8 @@ theorem energyFormH1_posPart_right (u : W1p mu Omega 2) :
     rw [hjet]
     simp only [map_zero]
 
-/-- The energy of `(u - k)⁺` is bounded by the energy obtained by testing `u` against it,
-provided the potential and the truncation level `k` are nonnegative. -/
+/-- The energy of $`(u - k)^+` is bounded by the energy obtained by testing {lean}`u` against it,
+provided the potential and the truncation level {lean}`k` are nonnegative. -/
 theorem energyFormH1_posPartAbove_self_le
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hc : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ c x) {k : ℝ} (hk : 0 ≤ k)
@@ -119,7 +128,7 @@ theorem energyFormH1_posPartAbove_self_le
     simp only [hjet, map_zero, le_refl]
 
 /-- A zero-boundary Sobolev function with nonpositive energy vanishes almost everywhere when
-the energy form has a positive quadratic lower bound on `W^{1,2}_0(Ω)`. -/
+the energy form has a positive quadratic lower bound on $`W^{1,2}_0(\Omega)`. -/
 theorem value_eq_zero_of_energyFormH1_self_nonpos {C : ℝ} (hC : 0 < C)
     (hlower : ∀ w : W1p0 mu Omega 2,
       C * ‖w‖ ^ 2 ≤ energyFormH1 a b c (w : W1p mu Omega 2) (w : W1p mu Omega 2))
@@ -138,7 +147,7 @@ theorem value_eq_zero_of_energyFormH1_self_nonpos {C : ℝ} (hC : 0 < C)
   exact Lp.coeFn_zero (E := ℝ) (p := 2) (μ := mu.restrict Omega)
 
 /-- A weak subsolution of a coercive divergence-form operator is nonpositive almost everywhere
-if its positive part belongs to `W^{1,2}_0(Ω)`. The quadratic lower bound is required only on
+if its positive part belongs to $`W^{1,2}_0(\Omega)`. The quadratic lower bound is required only on
 the zero-boundary Sobolev space. -/
 theorem value_nonpos_of_energyFormH1_nonpos {u : W1p mu Omega 2}
     (hboundary : W1p.posPart (by norm_num) u ∈ w1p0Submodule mu Omega 2)
@@ -165,9 +174,9 @@ theorem value_nonpos_of_energyFormH1_nonpos {u : W1p mu Omega 2}
   rw [hz] at hx
   exact (le_max_left _ _).trans hx.symm.le
 
-/-- A weak subsolution with boundary values at most `k ≥ 0` is at most `k` almost everywhere
-when the potential is nonnegative and the energy is coercive on `W^{1,2}_0(Ω)`. The boundary
-condition is expressed by `(u - k)⁺ ∈ W^{1,2}_0(Ω)`. -/
+/-- A weak subsolution with boundary values at most $`k \ge 0` is at most {lean}`k` almost
+everywhere when the potential is nonnegative and the energy is coercive on $`W^{1,2}_0(\Omega)`. The
+boundary condition is expressed by $`(u - k)^+ \in W^{1,2}_0(\Omega)`. -/
 theorem value_le_of_energyFormH1_nonpos
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hc : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ c x) {k : ℝ} (hk : 0 ≤ k)
@@ -194,7 +203,7 @@ theorem value_le_of_energyFormH1_nonpos
   exact sub_nonpos.mp ((le_max_left _ _).trans hx.symm.le)
 
 /-- Weak comparison for a coercive energy form: ordered weak operator values and
-`(u - v)⁺ ∈ W^{1,2}_0(Ω)` imply `u ≤ v` almost everywhere. -/
+$`(u - v)^+ \in W^{1,2}_0(\Omega)` imply $`u \le v` almost everywhere. -/
 theorem value_le_of_energyFormH1_le {u v : W1p mu Omega 2}
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hboundary : W1p.posPart (by norm_num) (u - v) ∈ w1p0Submodule mu Omega 2)
@@ -219,7 +228,7 @@ theorem value_le_of_energyFormH1_le {u v : W1p mu Omega 2}
   exact sub_nonpos.mp hx
 
 /-- A homogeneous weak Dirichlet solution with nonpositive forcing is nonpositive almost
-everywhere when the energy form has a positive quadratic lower bound on `W^{1,2}_0(Ω)`. -/
+everywhere when the energy form has a positive quadratic lower bound on $`W^{1,2}_0(\Omega)`. -/
 theorem IsWeakSolutionDirichlet.value_nonpos_of_energy_bound
     {f : Lp ℝ 2 (mu.restrict Omega)} {u : W1p0 mu Omega 2}
     (hu : IsWeakSolutionDirichlet a b c f u) {C : ℝ} (hC : 0 < C)
@@ -235,7 +244,7 @@ theorem IsWeakSolutionDirichlet.value_nonpos_of_energy_bound
     mul_nonpos_of_nonpos_of_nonneg hx.1 hx.2)
 
 /-- Homogeneous weak Dirichlet solutions with ordered forcing are ordered almost everywhere
-when the energy form is bounded and has a positive quadratic lower bound on `W^{1,2}_0(Ω)`. -/
+when the energy form is bounded and has a positive quadratic lower bound on $`W^{1,2}_0(\Omega)`. -/
 theorem IsWeakSolutionDirichlet.value_le_of_energy_bound
     {f g : Lp ℝ 2 (mu.restrict Omega)} {u v : W1p0 mu Omega 2}
     (hu : IsWeakSolutionDirichlet a b c f u) (hv : IsWeakSolutionDirichlet a b c g v)
@@ -264,9 +273,9 @@ section Poincare
 
 variable [DecidableEq ι] {lam Lam beta gamma P : ℝ}
 
-/-- For `-div(a ∇u) + b · ∇u + cu` with uniformly elliptic, bounded measurable
-coefficients and `c ≥ 0`, a Poincaré bound `P` and `βP < λ` imply that a weak subsolution
-with `u⁺ ∈ W^{1,2}_0(Ω)` is nonpositive almost everywhere. -/
+/-- For $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + cu` with uniformly elliptic, bounded
+measurable coefficients and $`c \ge 0`, a Poincaré bound {lean}`P` and $`\beta P < \lambda` imply
+that a weak subsolution with $`u^+ \in W^{1,2}_0(\Omega)` is nonpositive almost everywhere. -/
 theorem UniformlyEllipticOn.value_nonpos_of_small_drift_of_poincare
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -293,9 +302,10 @@ theorem UniformlyEllipticOn.value_nonpos_of_small_drift_of_poincare
     (fun x hx ↦ (hb_bound x hx).trans (le_max_left beta 0)) hc_bound hc_nonneg
     ((hpoincare w).trans (mul_le_mul_of_nonneg_right (le_max_left P 0) (norm_nonneg _)))
 
-/-- For `-div(a ∇u) + b · ∇u + cu` with uniformly elliptic, bounded measurable
-coefficients and `c ≥ 0`, a Poincaré bound `P` and `βP < λ` imply that a weak subsolution
-with `k ≥ 0` and `(u - k)⁺ ∈ W^{1,2}_0(Ω)` is at most `k` almost everywhere. -/
+/-- For $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + cu` with uniformly elliptic, bounded
+measurable coefficients and $`c \ge 0`, a Poincaré bound {lean}`P` and $`\beta P < \lambda` imply
+that a weak subsolution with $`k \ge 0` and $`(u - k)^+ \in W^{1,2}_0(\Omega)` is at most {lean}`k`
+almost everywhere. -/
 theorem UniformlyEllipticOn.value_le_const_of_small_drift_of_poincare
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -326,9 +336,11 @@ theorem UniformlyEllipticOn.value_le_const_of_small_drift_of_poincare
     (fun x hx ↦ (hb_bound x hx).trans (le_max_left beta 0)) hc_bound hc_nonneg
     ((hpoincare w).trans (mul_le_mul_of_nonneg_right (le_max_left P 0) (norm_nonneg _)))
 
-/-- For `-div(a ∇u) + b · ∇u + cu` with uniformly elliptic, bounded measurable
-coefficients and `c ≥ 0`, a Poincaré bound `P` and `βP < λ` imply `u ≤ v` almost
-everywhere when `(u - v)⁺ ∈ W^{1,2}_0(Ω)` and the weak operator values are ordered. -/
+/-- For $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + cu` with uniformly elliptic, bounded
+measurable coefficients and $`c \ge 0`, a Poincaré bound {lean}`P` and $`\beta P < \lambda` imply
+$`u \le v` almost everywhere when $`(u - v)^+ \in W^{1,2}_0(\Omega)` and the weak operator values
+are ordered.
+-/
 theorem UniformlyEllipticOn.value_le_of_small_drift_of_poincare
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -367,9 +379,9 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {b : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {c : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {lam Lam beta gamma : ℝ}
 
-/-- For `-div(a ∇u) + b · ∇u + cu` on `Ω ⊆ B(z, R)` with uniformly elliptic,
-bounded measurable coefficients, `c ≥ 0`, and `β(2R) < λ`, a weak subsolution with
-`u⁺ ∈ W^{1,2}_0(Ω)` is nonpositive almost everywhere. -/
+/-- For $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + cu` on $`\Omega \subseteq B(z, R)`
+with uniformly elliptic, bounded measurable coefficients, $`c \ge 0`, and $`\beta(2R) < \lambda`, a
+weak subsolution with $`u^+ \in W^{1,2}_0(\Omega)` is nonpositive almost everywhere. -/
 theorem UniformlyEllipticOn.value_nonpos_of_small_drift_of_subset_ball
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -392,9 +404,10 @@ theorem UniformlyEllipticOn.value_nonpos_of_small_drift_of_subset_ball
     (fun w ↦ W1p.norm_value_le_mul_norm_gradient_of_subset_ball hOmega w.property)
     hsmall hboundary hu
 
-/-- For `-div(a ∇u) + b · ∇u + cu` on `Ω ⊆ B(z, R)` with uniformly elliptic,
-bounded measurable coefficients, `c ≥ 0`, and `β(2R) < λ`, a weak subsolution with
-`k ≥ 0` and `(u - k)⁺ ∈ W^{1,2}_0(Ω)` is at most `k` almost everywhere. -/
+/-- For $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + cu` on $`\Omega \subseteq B(z, R)`
+with uniformly elliptic, bounded measurable coefficients, $`c \ge 0`, and $`\beta(2R) < \lambda`, a
+weak subsolution with $`k \ge 0` and $`(u - k)^+ \in W^{1,2}_0(\Omega)` is at most {lean}`k` almost
+everywhere. -/
 theorem UniformlyEllipticOn.value_le_const_of_small_drift_of_subset_ball
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -417,9 +430,10 @@ theorem UniformlyEllipticOn.value_le_const_of_small_drift_of_subset_ball
     (fun w ↦ W1p.norm_value_le_mul_norm_gradient_of_subset_ball hOmega w.property)
     hsmall hk hboundary hu
 
-/-- For `-div(a ∇u) + b · ∇u + cu` on `Ω ⊆ B(z, R)` with uniformly elliptic,
-bounded measurable coefficients, `c ≥ 0`, and `β(2R) < λ`, ordered weak operator values
-and `(u - v)⁺ ∈ W^{1,2}_0(Ω)` imply `u ≤ v` almost everywhere. -/
+/-- For $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + cu` on $`\Omega \subseteq B(z, R)`
+with uniformly elliptic, bounded measurable coefficients, $`c \ge 0`, and $`\beta(2R) < \lambda`,
+ordered weak operator values and $`(u - v)^+ \in W^{1,2}_0(\Omega)` imply $`u \le v` almost
+everywhere. -/
 theorem UniformlyEllipticOn.value_le_of_small_drift_of_subset_ball
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))

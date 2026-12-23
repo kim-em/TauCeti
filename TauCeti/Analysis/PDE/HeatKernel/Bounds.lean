@@ -11,58 +11,65 @@ public import TauCeti.Analysis.PDE.HeatKernel.Basic
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian bounds for the heat kernel and its derivatives
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the heat kernel
-`K_t(x) = (4πt)^(-n/2) exp(-‖x‖² / (4t))` is controlled by the heat kernel at a later time:
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the heat kernel
+$`K_t(x) = (4\pi t)^{-n/2} \exp(-\|x\|^2 / (4t))` is controlled by the heat kernel at a later time:
 trading time for decay absorbs polynomial weights and translations. This file records the bounds
 used to differentiate heat convolutions under the integral sign:
 
-* the comparison `K_s ≤ (s' / s)^(n/2) K_{s'}` for `0 < s ≤ s'`;
-* translations: `K_t(z + h) ≤ 2^(n/2) exp(‖h‖² / (4t)) K_{2t}(z)`;
-* polynomial weights: `(1 + ‖x‖)^m K_t(x) ≤ C K_{2t}(x)` for some `C > 0`, and, for `α ≥ 0`,
-  `‖x‖^α K_t(x) ≤ C t^(α / 2) K_{2t}(x)` with `C` independent of `t > 0`;
+* the comparison $`K_s \le (s' / s)^{n/2} K_{s'}` for $`0 < s \le s'`;
+* translations: $`K_t(z + h) \le 2^{n/2} \exp(\|h\|^2 / (4t)) K_{2t}(z)`;
+* polynomial weights: $`(1 + \|x\|)^m K_t(x) \le C K_{2t}(x)` for some $`C > 0`, and, for
+  $`\alpha \ge 0`, $`\|x\|^{\alpha} K_t(x) \le C t^{\alpha / 2} K_{2t}(x)` with $`C` independent of
+  $`t > 0`;
 * the sharp Gaussian bounds of orders zero and one,
-  `K_t(x) ≤ (4π)^(-n/2) t^(-n/2) exp(-‖x‖² / (8t))` and
-  `‖∇K_t(x)‖ ≤ (4π)^(-n/2) e^(-1/2) t^(-(n+1)/2) exp(-‖x‖² / (8t))`. The constant of the
-  first bound is the least possible, attained at `x = 0`; on a nontrivial space so is the
-  constant of the second, attained where `‖x‖ = 2√t` (on the zero space `∇K_t = 0`);
+  $`K_t(x) \le (4\pi)^{-n/2} t^{-n/2} \exp(-\|x\|^2 / (8t))` and
+  $`\|\nabla K_t(x)\| \le (4\pi)^{-n/2} e^{-1/2} t^{-(n+1)/2} \exp(-\|x\|^2 / (8t))`. The constant
+  of the first bound is the least possible, attained at $`x = 0`; on a nontrivial space so is the
+  constant of the second, attained where $`\|x\| = 2\sqrt{t}` (on the zero space $`\nabla K_t = 0`);
 * derivatives of every order, against every polynomial weight:
-  `(1 + ‖x‖)^p ‖D^k K_t(x)‖ ≤ C K_{2t}(x)` for some `C > 0`, so that each derivative is
+  $`(1 + \|x\|)^p \|D^k K_t(x)\| \le C K_{2t}(x)` for some $`C > 0`, so that each derivative is
   integrable and is dominated, uniformly on translates of any bounded radius, by an integrable
   function.
 
-The derivative bound comes from Mathlib's Faà di Bruno estimate
-`norm_iteratedFDeriv_comp_le` for `exp ∘ (-‖·‖² / (4t))`, together with the temperate growth of
-`‖·‖²`.
+The derivative bound comes from Mathlib's Faà di Bruno estimate {name}`norm_iteratedFDeriv_comp_le`
+for $`\exp \circ (-\|\cdot\|^2 / (4t))`, together with the temperate growth of $`\|\cdot\|^2`.
 
 ## Main declarations
 
-* `TauCeti.heatKernel_le_mul_heatKernel`: comparison of heat kernels at two times.
-* `TauCeti.heatKernel_eq_mul_heatKernel_two_mul`: `K_t = 2^(n/2) exp(-‖x‖² / (8t)) K_{2t}`.
-* `TauCeti.heatKernel_add_le`: the translation bound.
-* `TauCeti.exists_one_add_norm_pow_mul_heatKernel_le`: polynomial weights.
-* `TauCeti.exists_norm_rpow_mul_heatKernel_le`: absorbing the weight `‖x‖^α` into `K_{2t}`, with a
-  constant independent of the time.
-* `TauCeti.isLeast_heatKernel_le_mul_rpow_mul_exp`: the sharp Gaussian bound on `K_t`.
-* `TauCeti.norm_fderiv_heatKernel_le` and
-  `TauCeti.isLeast_norm_fderiv_heatKernel_le_mul_rpow_mul_exp`: the sharp Gaussian bound on `∇K_t`.
-* `TauCeti.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_heatKernel_le` and
-  `TauCeti.exists_norm_iteratedFDeriv_heatKernel_le`: Gaussian bounds on all derivatives, with and
-  without polynomial weights.
-* `TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_const`: every derivative is bounded.
-* `TauCeti.integrable_iteratedFDeriv_heatKernel_comp`: every derivative composed with an
+* {forward}`TauCeti.heatKernel_le_mul_heatKernel`: comparison of heat kernels at two times.
+* {forward}`TauCeti.heatKernel_eq_mul_heatKernel_two_mul`:
+  $`K_t = 2^{n/2} \exp(-\|x\|^2 / (8t)) K_{2t}`.
+* {forward}`TauCeti.heatKernel_add_le`: the translation bound.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_heatKernel_le`: polynomial weights.
+* {forward}`TauCeti.exists_norm_rpow_mul_heatKernel_le`: absorbing the weight $`\|x\|^{\alpha}` into
+  $`K_{2t}`, with a constant independent of the time.
+* {forward}`TauCeti.isLeast_heatKernel_le_mul_rpow_mul_exp`: the sharp Gaussian bound on $`K_t`.
+* {forward}`TauCeti.norm_fderiv_heatKernel_le` and
+  {forward}`TauCeti.isLeast_norm_fderiv_heatKernel_le_mul_rpow_mul_exp`: the sharp Gaussian bound on
+  $`\nabla K_t`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_heatKernel_le` and
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_le`: Gaussian bounds on all derivatives,
+  with and without polynomial weights.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_heatKernel_le_const`: every derivative is bounded.
+* {forward}`TauCeti.integrable_iteratedFDeriv_heatKernel_comp`: every derivative composed with an
   almost everywhere strongly measurable map is integrable against any finite measure.
-* `TauCeti.integrable_heatKernel_comp`, `TauCeti.integrable_fderiv_heatKernel_comp`, and
-  `TauCeti.integrable_laplacian_heatKernel_comp`: the kernel, derivative and Laplacian cases.
-* `TauCeti.exists_integrable_norm_iteratedFDeriv_heatKernel_add_le`: integrable domination of the
-  derivatives on translates of any bounded radius.
-* `TauCeti.memLp_iteratedFDeriv_heatKernel`, `TauCeti.memLp_gradient_heatKernel` and
-  `TauCeti.memLp_laplacian_heatKernel`: the derivatives, the gradient and the Laplacian of `K_t`
-  lie in every `Lᵠ`.
-* `TauCeti.integrable_iteratedFDeriv_heatKernel`: every derivative is integrable.
+* {forward}`TauCeti.integrable_heatKernel_comp`,
+  {forward}`TauCeti.integrable_fderiv_heatKernel_comp`, and
+  {forward}`TauCeti.integrable_laplacian_heatKernel_comp`: the kernel, derivative and Laplacian
+  cases.
+* {forward}`TauCeti.exists_integrable_norm_iteratedFDeriv_heatKernel_add_le`: integrable domination
+  of the derivatives on translates of any bounded radius.
+* {forward}`TauCeti.memLp_iteratedFDeriv_heatKernel`, {forward}`TauCeti.memLp_gradient_heatKernel`
+  and {forward}`TauCeti.memLp_laplacian_heatKernel`: the derivatives, the gradient and the Laplacian
+  of $`K_t` lie in every $`L^q`.
+* {forward}`TauCeti.integrable_iteratedFDeriv_heatKernel`: every derivative is integrable.
 -/
 
 public section
@@ -76,15 +83,15 @@ open scoped ENNReal Nat
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The normalizing constant of the heat kernel in dimension `n` at time `t` is `2^(n/2)` times the
-one at time `2t`, for every real `t`. -/
+/-- The normalizing constant of the heat kernel in dimension {lean}`n` at time {lean}`t` is
+$`2^{n/2}` times the one at time $`2t`, for every real {lean}`t`. -/
 private theorem rpow_heatKernel_const_eq (n : ℕ) (t : ℝ) :
     (4 * π * t) ^ (-(n : ℝ) / 2) = 2 ^ ((n : ℝ) / 2) * (4 * π * (2 * t)) ^ (-(n : ℝ) / 2) := by
   rw [show 4 * π * (2 * t) = 2 * (4 * π * t) by ring, mul_rpow_of_nonneg_left two_pos.le,
     ← mul_assoc, ← rpow_add two_pos]
   simp [neg_div]
 
-/-- **Comparison of heat kernels.** For `0 < s ≤ s'`, `K_s ≤ (s' / s)^(n/2) K_{s'}`. -/
+/-- *Comparison of heat kernels.* For $`0 < s \le s'`, $`K_s \le (s' / s)^{n/2} K_{s'}`. -/
 theorem heatKernel_le_mul_heatKernel {s s' : ℝ} (hs : 0 < s) (hss' : s ≤ s') (x : E) :
     heatKernel s x ≤ (s' / s) ^ ((finrank ℝ E : ℝ) / 2) * heatKernel s' x := by
   have hs' : 0 < s' := hs.trans_le hss'
@@ -101,9 +108,10 @@ theorem heatKernel_le_mul_heatKernel {s s' : ℝ} (hs : 0 < s) (hss' : s ≤ s')
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (exp_le_exp.2 hexp) (by positivity))
     (by positivity)
 
-/-- The heat kernel at time `t` is the heat kernel at time `2t` times a Gaussian factor:
-`K_t(x) = 2^(n/2) exp(-‖x‖² / (8t)) K_{2t}(x)`. This holds for every real `t`; for `t ≤ 0` both
-sides are junk values, by Mathlib's conventions for real powers and division by zero. -/
+/-- The heat kernel at time {lean}`t` is the heat kernel at time $`2t` times a Gaussian factor:
+$`K_t(x) = 2^{n/2} \exp(-\|x\|^2 / (8t)) K_{2t}(x)`. This holds for every real {lean}`t`; for
+$`t \le 0` both sides are junk values, by Mathlib's conventions for real powers and division by
+zero. -/
 theorem heatKernel_eq_mul_heatKernel_two_mul {t : ℝ} (x : E) :
     heatKernel t x =
       2 ^ ((finrank ℝ E : ℝ) / 2) * exp (-‖x‖ ^ 2 / (8 * t)) * heatKernel (2 * t) x := by
@@ -112,7 +120,7 @@ theorem heatKernel_eq_mul_heatKernel_two_mul {t : ℝ} (x : E) :
     exp_add]
   ring
 
-/-- **Translating the heat kernel.** `K_t(z + h) ≤ 2^(n/2) exp(‖h‖² / (4t)) K_{2t}(z)`: a
+/-- *Translating the heat kernel.* $`K_t(z + h) \le 2^{n/2} \exp(\|h\|^2 / (4t)) K_{2t}(z)`: a
 translate of the heat kernel is dominated by the heat kernel at twice the time. -/
 theorem heatKernel_add_le {t : ℝ} (ht : 0 < t) (z h : E) :
     heatKernel t (z + h) ≤
@@ -135,8 +143,8 @@ theorem heatKernel_add_le {t : ℝ} (ht : 0 < t) (z h : E) :
         gcongr
     _ = _ := by ring
 
-/-- **Polynomial weights.** For every `m`, `(1 + ‖x‖)^m K_t(x) ≤ C K_{2t}(x)` for some
-positive `C`. -/
+/-- *Polynomial weights.* For every {lean}`m`, $`(1 + \|x\|)^m K_t(x) \le C K_{2t}(x)` for some
+positive $`C`. -/
 theorem exists_one_add_norm_pow_mul_heatKernel_le {t : ℝ} (ht : 0 < t) (m : ℕ) :
     ∃ C > 0, ∀ x : E, (1 + ‖x‖) ^ m * heatKernel t x ≤ C * heatKernel (2 * t) x := by
   refine ⟨2 ^ ((finrank ℝ E : ℝ) / 2) * (m ! * exp (1 + 2 * t)), by positivity, fun x => ?_⟩
@@ -162,8 +170,9 @@ theorem exists_one_add_norm_pow_mul_heatKernel_le {t : ℝ} (ht : 0 < t) (m : �
           _ = m ! * exp (1 + r + -r ^ 2 / (8 * t)) := by rw [exp_add (1 + r)]; ring
           _ ≤ m ! * exp (1 + 2 * t) := by gcongr
 
-/-- **Scale-invariant polynomial weights.** For `α ≥ 0` there is a constant `C > 0`, independent of
-the time, with `‖x‖^α K_t(x) ≤ C t^(α/2) K_{2t}(x)` for all `t > 0` and all `x`. -/
+/-- *Scale-invariant polynomial weights.* For $`\alpha \ge 0` there is a constant $`C > 0`,
+independent of the time, with $`\|x\|^{\alpha} K_t(x) \le C t^{\alpha/2} K_{2t}(x)` for all $`t > 0`
+and all $`x`. -/
 theorem exists_norm_rpow_mul_heatKernel_le {α : ℝ} (hα : 0 ≤ α) :
     ∃ C > 0, ∀ t, 0 < t → ∀ x : E,
       ‖x‖ ^ α * heatKernel t x ≤ C * t ^ (α / 2) * heatKernel (2 * t) x := by
@@ -192,9 +201,9 @@ theorem exists_norm_rpow_mul_heatKernel_le {α : ℝ} (hα : 0 ≤ α) :
         mul_le_mul_of_nonneg_left (hC y) (by positivity)
     _ = C * t ^ (α / 2) * ((√t)⁻¹ ^ finrank ℝ E * heatKernel 2 y) := by ring
 
-/-- **Weighted Gaussian bounds on the derivatives of the heat kernel.** For every order `k` and
-every weight exponent `p` there is a positive constant `C` with
-`(1 + ‖x‖)^p ‖D^k K_t(x)‖ ≤ C K_{2t}(x)` for all `x`. -/
+/-- *Weighted Gaussian bounds on the derivatives of the heat kernel.* For every order {lean}`k` and
+every weight exponent {lean}`p` there is a positive constant $`C` with
+$`(1 + \|x\|)^p \|D^k K_t(x)\| \le C K_{2t}(x)` for all $`x`. -/
 theorem exists_one_add_norm_pow_mul_norm_iteratedFDeriv_heatKernel_le {t : ℝ} (ht : 0 < t)
     (k p : ℕ) :
     ∃ C > 0, ∀ x : E,
@@ -233,14 +242,14 @@ theorem exists_one_add_norm_pow_mul_norm_iteratedFDeriv_heatKernel_le {t : ℝ} 
         mul_le_mul_of_nonneg_left (hC₁ x) (by positivity)
     _ = k ! * (1 + C₀) ^ k * C₁ * heatKernel (2 * t) x := by ring
 
-/-- **Gaussian bounds on the derivatives of the heat kernel.** For every order `k` there is a
-positive constant `C` with `‖D^k K_t(x)‖ ≤ C K_{2t}(x)` for all `x`. -/
+/-- *Gaussian bounds on the derivatives of the heat kernel.* For every order {lean}`k` there is a
+positive constant $`C` with $`\|D^k K_t(x)\| \le C K_{2t}(x)` for all $`x`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_le {t : ℝ} (ht : 0 < t) (k : ℕ) :
     ∃ C > 0, ∀ x : E, ‖iteratedFDeriv ℝ k (heatKernel t) x‖ ≤ C * heatKernel (2 * t) x := by
   simpa using exists_one_add_norm_pow_mul_norm_iteratedFDeriv_heatKernel_le (E := E) ht k 0
 
-/-- **Every derivative of the heat kernel is bounded.** For `t > 0` and every order `k` there is a
-constant `C` with `‖D^k K_t(x)‖ ≤ C` for all `x`. -/
+/-- *Every derivative of the heat kernel is bounded.* For $`t > 0` and every order {lean}`k` there
+is a constant $`C` with $`\|D^k K_t(x)\| \le C` for all $`x`. -/
 theorem exists_norm_iteratedFDeriv_heatKernel_le_const {t : ℝ} (ht : 0 < t) (k : ℕ) :
     ∃ C, ∀ x : E, ‖iteratedFDeriv ℝ k (heatKernel t) x‖ ≤ C := by
   obtain ⟨C, hC₀, hC⟩ := exists_norm_iteratedFDeriv_heatKernel_le (E := E) ht k
@@ -251,9 +260,11 @@ theorem exists_norm_iteratedFDeriv_heatKernel_le_const {t : ℝ} (ht : 0 < t) (k
 
 section Sharp
 
-/-- **The sharp Gaussian bound on the heat kernel.** For `t > 0`,
-`K_t(x) ≤ (4π)^(-n/2) t^(-n/2) exp(-‖x‖² / (8t))`, and `(4π)^(-n/2)` is the least constant `C`
-with `K_t(x) ≤ C t^(-n/2) exp(-‖x‖² / (8t))` for all `t > 0` and `x`: equality holds at `x = 0`. -/
+/-- *The sharp Gaussian bound on the heat kernel.* For $`t > 0`,
+$`K_t(x) \le (4\pi)^{-n/2} t^{-n/2} \exp(-\|x\|^2 / (8t))`, and $`(4\pi)^{-n/2}` is the least
+constant $`C` with $`K_t(x) \le C t^{-n/2} \exp(-\|x\|^2 / (8t))` for all $`t > 0` and $`x`:
+equality holds at $`x = 0`.
+-/
 theorem isLeast_heatKernel_le_mul_rpow_mul_exp :
     IsLeast {C : ℝ | ∀ t, 0 < t → ∀ x : E,
         heatKernel t x ≤ C * t ^ (-(finrank ℝ E : ℝ) / 2) * exp (-‖x‖ ^ 2 / (8 * t))}
@@ -267,8 +278,8 @@ theorem isLeast_heatKernel_le_mul_rpow_mul_exp :
 
 variable [CompleteSpace E]
 
-/-- **The sharp Gaussian bound on the gradient of the heat kernel.** For `t > 0`,
-`‖∇K_t(x)‖ ≤ (4π)^(-n/2) e^(-1/2) t^(-(n+1)/2) exp(-‖x‖² / (8t))`. -/
+/-- *The sharp Gaussian bound on the gradient of the heat kernel.* For $`t > 0`,
+$`\|\nabla K_t(x)\| \le (4\pi)^{-n/2} e^{-1/2} t^{-(n+1)/2} \exp(-\|x\|^2 / (8t))`. -/
 theorem norm_fderiv_heatKernel_le {t : ℝ} (ht : 0 < t) (x : E) :
     ‖fderiv ℝ (heatKernel t) x‖ ≤ (4 * π) ^ (-(finrank ℝ E : ℝ) / 2) * exp (-(1 / 2)) *
       t ^ (-(finrank ℝ E + 1 : ℝ) / 2) * exp (-‖x‖ ^ 2 / (8 * t)) := by
@@ -302,9 +313,9 @@ theorem norm_fderiv_heatKernel_le {t : ℝ} (ht : 0 < t) (x : E) :
         (exp (-(1 / 2)) * (√t)⁻¹) := by gcongr
     _ = _ := by ring
 
-/-- **The gradient bound is sharp.** On a nontrivial space, `(4π)^(-n/2) e^(-1/2)` is the least
-constant `C` with `‖∇K_t(x)‖ ≤ C t^(-(n+1)/2) exp(-‖x‖² / (8t))` for all `t > 0` and `x`: equality
-holds where `‖x‖ = 2√t`. -/
+/-- *The gradient bound is sharp.* On a nontrivial space, $`(4\pi)^{-n/2} e^{-1/2}` is the least
+constant $`C` with $`\|\nabla K_t(x)\| \le C t^{-(n+1)/2} \exp(-\|x\|^2 / (8t))` for all $`t > 0`
+and $`x`: equality holds where $`\|x\| = 2\sqrt{t}`. -/
 theorem isLeast_norm_fderiv_heatKernel_le_mul_rpow_mul_exp [Nontrivial E] :
     IsLeast {C : ℝ | ∀ t, 0 < t → ∀ x : E, ‖fderiv ℝ (heatKernel t) x‖ ≤
         C * t ^ (-(finrank ℝ E + 1 : ℝ) / 2) * exp (-‖x‖ ^ 2 / (8 * t))}
@@ -369,7 +380,7 @@ end FiniteMeasure
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-- Every derivative of the heat kernel is dominated, uniformly on translates of norm at most
-`R`, by an integrable function (a multiple of `K_{4t}`). -/
+{lean}`R`, by an integrable function (a multiple of $`K_{4t}`). -/
 theorem exists_integrable_norm_iteratedFDeriv_heatKernel_add_le {t : ℝ} (ht : 0 < t) (k : ℕ)
     (R : ℝ) :
     ∃ w : E → ℝ, Integrable w ∧
@@ -388,8 +399,8 @@ theorem exists_integrable_norm_iteratedFDeriv_heatKernel_add_le {t : ℝ} (ht : 
         · exact (heatKernel_pos (by positivity) z).le
     _ = _ := by ring
 
-/-- At every positive time `t`, each derivative `D^m K_t` of the heat kernel belongs to every `Lᵠ`,
-`0 < q ≤ ∞`: it is dominated by a multiple of `K_{2t}`. -/
+/-- At every positive time {lean}`t`, each derivative $`D^m K_t` of the heat kernel belongs to every
+$`L^q`, $`0 < q \le \infty`: it is dominated by a multiple of $`K_{2t}`. -/
 theorem memLp_iteratedFDeriv_heatKernel {t : ℝ} (ht : 0 < t) (m : ℕ) {q : ℝ≥0∞} (hq : q ≠ 0) :
     MemLp (iteratedFDeriv ℝ m (heatKernel t : E → ℝ)) q volume := by
   obtain ⟨C, -, hC⟩ := exists_norm_iteratedFDeriv_heatKernel_le (E := E) ht m
@@ -403,8 +414,8 @@ theorem integrable_iteratedFDeriv_heatKernel {t : ℝ} (ht : 0 < t) (m : ℕ) :
     Integrable (iteratedFDeriv ℝ m (heatKernel t : E → ℝ)) :=
   memLp_one_iff_integrable.1 (memLp_iteratedFDeriv_heatKernel ht m one_ne_zero)
 
-/-- At every positive time `t`, the gradient `∇K_t` of the heat kernel belongs to every `Lᵠ`,
-`0 < q ≤ ∞`. -/
+/-- At every positive time {lean}`t`, the gradient $`\nabla K_t` of the heat kernel belongs to every
+$`L^q`, $`0 < q \le \infty`. -/
 theorem memLp_gradient_heatKernel {t : ℝ} (ht : 0 < t) {q : ℝ≥0∞} (hq : q ≠ 0) :
     MemLp (gradient (heatKernel t : E → ℝ)) q volume := by
   have hc : Continuous (gradient (heatKernel t : E → ℝ)) :=
@@ -414,8 +425,8 @@ theorem memLp_gradient_heatKernel {t : ℝ} (ht : 0 < t) {q : ℝ≥0∞} (hq : 
     (Filter.Eventually.of_forall fun x => ?_)
   rw [norm_iteratedFDeriv_one, gradient, LinearIsometryEquiv.norm_map]
 
-/-- At every positive time `t`, the Laplacian `Δ K_t` of the heat kernel belongs to every `Lᵠ`,
-`0 < q ≤ ∞`: it is dominated by a multiple of `K_{2t}`. -/
+/-- At every positive time {lean}`t`, the Laplacian $`\Delta K_t` of the heat kernel belongs to
+every $`L^q`, $`0 < q \le \infty`: it is dominated by a multiple of $`K_{2t}`. -/
 theorem memLp_laplacian_heatKernel {t : ℝ} (ht : 0 < t) {q : ℝ≥0∞} (hq : q ≠ 0) :
     MemLp (Laplacian.laplacian (heatKernel t : E → ℝ)) q volume := by
   obtain ⟨C, hC₀, hC⟩ := exists_norm_iteratedFDeriv_heatKernel_le (E := E) ht 2

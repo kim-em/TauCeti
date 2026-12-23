@@ -14,34 +14,38 @@ import TauCeti.Analysis.PDE.Incompressible.BiotSavart.TimeContinuity
 import TauCeti.Analysis.PDE.Transport.LogLipschitz
 import TauCeti.Dynamics.Flow.LogLipschitz
 import TauCeti.Dynamics.Flow.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Yudovich solutions
 
-Every Yudovich solution of the two-dimensional Euler equations is Lagrangian.
-Pass to its weakly continuous representative `ω'` (`Yudovich/WeakContinuity.lean`). Then `ω'`
-is carried by the flow `φ` of its own velocity: `ω' t ∘ φ t = ω' a` almost everywhere
-(`Orientation.IsYudovichSolution.exists_lagrangian`).
+Every Yudovich solution of the two-dimensional Euler equations is Lagrangian. Pass to its weakly
+continuous representative $`\omega'`
+({module}`TauCeti.Analysis.PDE.Incompressible.Yudovich.WeakContinuity`). Then $`\omega'` is carried
+by the flow $`\varphi` of its own velocity: $`\omega' t \circ \varphi t = \omega' a` almost
+everywhere ({forward}`Orientation.IsYudovichSolution.exists_lagrangian`).
 
-The difference `ω' t - ω' a ∘ (φ t)⁻¹` solves the linear continuity equation with the
-log-Lipschitz velocity `ω' ⋆ K`, with initial value `0`. So it vanishes, by
-`TauCeti.ae_eq_zero_of_weak_continuity_equation`. Uniqueness of Lagrangian evolutions
-(`Orientation.ae_eq_of_isFlowOn_convolution_biotSavartKernel`) then gives Yudovich's uniqueness
-theorem (`Orientation.IsYudovichSolution.ae_eq`): two Yudovich solutions with the same initial
-vorticity agree.
+The difference $`\omega' t - \omega' a \circ (\varphi t)^{-1}` solves the linear continuity equation
+with the log-Lipschitz velocity $`\omega' \star K`, with initial value $`0`. So it vanishes, by
+{name}`TauCeti.ae_eq_zero_of_weak_continuity_equation`. Uniqueness of Lagrangian evolutions
+({name}`Orientation.ae_eq_of_isFlowOn_convolution_biotSavartKernel`) then gives Yudovich's
+uniqueness theorem ({forward}`Orientation.IsYudovichSolution.ae_eq`): two Yudovich solutions with
+the same initial vorticity agree.
 
 ## Main declarations
 
-* `Orientation.comp_ae_eq_of_isFlowOn_convolution_biotSavartKernel`: weakly continuous weak
+* {forward}`Orientation.comp_ae_eq_of_isFlowOn_convolution_biotSavartKernel`: weakly continuous weak
   solutions are carried by their flow.
-* `Orientation.IsYudovichSolution.exists_lagrangian`: Yudovich solutions are Lagrangian.
-* `Orientation.IsYudovichSolution.ae_eq`: uniqueness of Yudovich solutions.
+* {forward}`Orientation.IsYudovichSolution.exists_lagrangian`: Yudovich solutions are Lagrangian.
+* {forward}`Orientation.IsYudovichSolution.ae_eq`: uniqueness of Yudovich solutions.
 
 ## References
 
-* V. I. Yudovich, *Non-stationary flow of an ideal incompressible liquid*, Zh. Vychisl. Mat. Mat.
+* V. I. Yudovich, _Non-stationary flow of an ideal incompressible liquid_, Zh. Vychisl. Mat. Mat.
   Fiz. 3 (1963), 1032–1066.
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8.
 -/
 
@@ -59,11 +63,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {ω₀ : E → ℝ} {ω : ℝ → E → ℝ} {a b c : ℝ}
 
 variable (o) in
-/-- **Weak solutions are carried by their flow.** Let `w t` be bounded in `L¹ ∩ L^∞` for
-`t ∈ [a, c]` and weakly continuous against continuous compactly supported functions, with
-velocity `u t = w t ⋆ K` continuous in time at every point, and let it solve the vorticity equation
-`∂ₜw + u · ∇w = 0` weakly on `[a, c)` with initial value `w a`. Then `w` is carried by every flow
-`φ` of `u` on `[a, c]`: `w t ∘ φ t = w a` almost everywhere for every `t ∈ [a, c]`. -/
+/-- *Weak solutions are carried by their flow.* Let {lean}`w t` be bounded in $`L^1 \cap L^{\infty}`
+for $`t \in [a, c]` and weakly continuous against continuous compactly supported functions, with
+velocity $`u(t) = w(t) \star K` continuous in time at every point, and let it solve the vorticity
+equation $`\partial_t w + u \cdot \nabla w = 0` weakly on $`[a, c)` with initial value {lean}`w a`.
+Then {lean}`w` is carried by every flow {lean}`φ` of $`u` on $`[a, c]`: {lean}`w t ∘ φ t = w a`
+almost everywhere for every $`t \in [a, c]`. -/
 theorem comp_ae_eq_of_isFlowOn_convolution_biotSavartKernel (hac : a < c) {w : ℝ → E → ℝ} {A M : ℝ}
     (hω : ∀ t ∈ Icc a c, Integrable (w t)) (hA : ∀ t ∈ Icc a c, ∫ y, ‖w t y‖ ≤ A)
     (hM : ∀ t ∈ Icc a c, ∀ᵐ y, ‖w t y‖ ≤ M)
@@ -120,10 +125,10 @@ theorem comp_ae_eq_of_isFlowOn_convolution_biotSavartKernel (hac : a < c) {w : �
     rw [Pi.sub_apply, ← integral_sub (hbd hg hgc (hω t ht)) (hbd hg hgc (hint t ht))]
     congr 1; ext x; ring
 
-/-- **Yudovich solutions are Lagrangian.** A Yudovich solution on `[a, b)` agrees at almost every
-time with a family `ω'` that starts at `ω₀` in the sense of distributions, is bounded in
-`L¹ ∩ L^∞` on `[a, b]`, has velocity continuous in time at every point, and, on every `[a, c]` with
-`c < b`, is carried by a flow `φ` of its velocity. -/
+/-- *Yudovich solutions are Lagrangian.* A Yudovich solution on $`[a, b)` agrees at almost every
+time with a family $`\omega'` that starts at {lean}`ω₀` in the sense of distributions, is bounded in
+$`L^1 \cap L^{\infty}` on $`[a, b]`, has velocity continuous in time at every point, and, on every
+$`[a, c]` with $`c < b`, is carried by a flow $`\varphi` of its velocity. -/
 theorem IsYudovichSolution.exists_lagrangian (h : o.IsYudovichSolution ω₀ ω a b) (hab : a < b) :
     ∃ ω' : ℝ → E → ℝ, (∀ᵐ t ∂volume.restrict (Ioo a b), ω' t =ᵐ[volume] ω t) ∧
       (∀ ζ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) ζ → HasCompactSupport ζ →
@@ -151,8 +156,8 @@ theorem IsYudovichSolution.exists_lagrangian (h : o.IsYudovichSolution ω₀ ω 
   exact (h.mono hc'.2.le).integral_integral_mul_fderiv_add_integral_mul_eq_zero_of_ae_eq
     (ae_restrict_of_ae_restrict_of_subset (Ioo_subset_Ioo_right hc'.2.le) hae) hi hψ hψc hψs
 
-/-- **Uniqueness of Yudovich solutions.** Two Yudovich solutions of the two-dimensional Euler
-equations on `[a, b)` with the same initial vorticity `ω₀` agree at almost every time,
+/-- *Uniqueness of Yudovich solutions.* Two Yudovich solutions of the two-dimensional Euler
+equations on $`[a, b)` with the same initial vorticity {lean}`ω₀` agree at almost every time,
 almost everywhere in space. -/
 theorem IsYudovichSolution.ae_eq {ω' : ℝ → E → ℝ} (h : o.IsYudovichSolution ω₀ ω a b)
     (h' : o.IsYudovichSolution ω₀ ω' a b) :

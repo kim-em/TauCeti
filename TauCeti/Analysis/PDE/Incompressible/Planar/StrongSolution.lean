@@ -11,43 +11,47 @@ import TauCeti.Analysis.PDE.HeatKernel.WeakHessian
 import TauCeti.Analysis.PDE.Incompressible.LerayExistence
 import TauCeti.Analysis.PDE.Incompressible.LerayRegularization.Strong
 import TauCeti.Analysis.PDE.Incompressible.WeakCompactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong solutions of the Navier–Stokes equations in the plane
 
-Let `E` be a real inner product space of dimension two with Lebesgue measure, let `ν > 0` and
-`a < b`, and let the force `f` lie in `L²(a, b; L²(E; E))`. For an initial value `u₀ ∈ H¹_σ(E)` the
-Navier–Stokes equations have a strong solution on `(a, b)`
-(`TauCeti.exists_isNavierStokesStrongSolution_of_finrank_eq_two`): a weak solution whose gradient
-lies in `L^∞(a, b; L²)` and whose Laplacian lies in `L²(a, b; L²)`. Since weak solutions are unique
-in the plane, every weak solution with these data is strong
-(`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`).
+Let $`E` be a real inner product space of dimension two with Lebesgue measure, let $`\nu > 0` and
+$`a < b`, and let the force $`f` lie in $`L^2(a, b; L^2(E; E))`. For an initial value
+$`u_0 \in H^1_{\sigma}(E)` the Navier–Stokes equations have a strong solution on $`(a, b)`
+({forward}`TauCeti.exists_isNavierStokesStrongSolution_of_finrank_eq_two`): a weak solution whose
+gradient lies in $`L^\infty(a, b; L^2)` and whose Laplacian lies in $`L^2(a, b; L^2)`. Since weak
+solutions are unique in the plane, every weak solution with these data is strong
+({forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`).
 
 ## The construction
 
-The solution is the limit of Leray's regularized solutions `uₙ`
-(`TauCeti.IsLerayRegularizedSolution`) built in `TauCeti.exists_subseq_isLerayHopfSolution`. In
-the plane their gradients in `L^∞(a, b; L²)` and Laplacians in `L²(a, b; L²)` are bounded
-independently of the mollifier
-(`TauCeti.IsLerayRegularizedSolution.exists_bound_of_finrank_eq_two`). At almost every time a
-subsequence converges in `L²(E; E)`. There the gradient bound passes to the limit by weak
-compactness in `H¹_σ` (`TauCeti.SolenoidalW1p.norm_weakFDerivL_le_of_tendsto`), and the Laplacian
-of the limit exists, with `‖Δv(t)‖₂² ≤ liminf ‖Δuₙ(t)‖₂²`, because the graph of the Laplacian is
-weakly closed (`TauCeti.exists_mem_graph_weakLaplacianLp_ofReal_norm_sq_le_liminf`). Fatou's
-lemma then bounds `∫ ‖Δv‖₂²`.
+The solution is the limit of Leray's regularized solutions $`u_n`
+({name}`TauCeti.IsLerayRegularizedSolution`) built in
+{name}`TauCeti.exists_subseq_isLerayHopfSolution`. In the plane their gradients in
+$`L^\infty(a, b; L^2)` and Laplacians in $`L^2(a, b; L^2)` are bounded independently of the
+mollifier ({name}`TauCeti.IsLerayRegularizedSolution.exists_bound_of_finrank_eq_two`). At almost
+every time a subsequence converges in $`L^2(E; E)`. There the gradient bound passes to the limit by
+weak compactness in $`H^1_{\sigma}` ({name}`TauCeti.SolenoidalW1p.norm_weakFDerivL_le_of_tendsto`),
+and the Laplacian of the limit exists, with
+$`\|\Delta v(t)\|_2^2 \le \liminf \|\Delta u_n(t)\|_2^2`, because the graph of the Laplacian is
+weakly closed ({name}`TauCeti.exists_mem_graph_weakLaplacianLp_ofReal_norm_sq_le_liminf`). Fatou's
+lemma then bounds $`\int \|\Delta v\|_2^2`.
 
 ## Main statements
 
-* `TauCeti.exists_isNavierStokesStrongSolution_of_finrank_eq_two`: existence of strong solutions
-  in the plane for initial values in `H¹_σ` and forces in `L²(a, b; L²)`.
-* `TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`: in the
-  plane, a weak solution with such data is strong.
+* {forward}`TauCeti.exists_isNavierStokesStrongSolution_of_finrank_eq_two`: existence of strong
+  solutions in the plane for initial values in $`H^1_{\sigma}` and forces in $`L^2(a, b; L^2)`.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two`: in
+  the plane, a weak solution with such data is strong.
 
 ## References
 
-* O. A. Ladyzhenskaya, *The Mathematical Theory of Viscous Incompressible Flow*, 2nd ed., Gordon
+* O. A. Ladyzhenskaya, _The Mathematical Theory of Viscous Incompressible Flow_, 2nd ed., Gordon
   and Breach, 1969, Chapter 6, §4.
-* J. C. Robinson, J. L. Rodrigo, W. Sadowski, *The Three-Dimensional Navier–Stokes Equations*,
+* J. C. Robinson, J. L. Rodrigo, W. Sadowski, _The Three-Dimensional Navier–Stokes Equations_,
   Cambridge University Press, 2016, §6.1.
 -/
 
@@ -69,10 +73,11 @@ section Planar
 
 variable {ν a b : ℝ} {f : ℝ → Lp E 2 (volume : Measure E)}
 
-/-- **The Laplacian of the limit.** Let `uₙ(t) → v(t)` in `L²(E; E)` for almost every time, and
-let `Lₙ ∈ L²(a, b; L²)` be Laplacians of `uₙ` with `∫ ‖Lₙ‖₂² ≤ K`. Then `v` has a Laplacian in
-`L²(a, b; L²)`: at almost every time `liminf ‖Lₙ(t)‖₂² < ∞` by Fatou's lemma, and there the
-Laplacian of `v(t)` exists with `‖Δv(t)‖₂² ≤ liminf ‖Lₙ(t)‖₂²`. -/
+/-- *The Laplacian of the limit.* Let $`u_n(t) \to v(t)` in $`L^2(E; E)` for almost every time, and
+let $`L_n \in L^2(a, b; L^2)` be Laplacians of $`u_n` with $`\int \|L_n\|_2^2 \le K`. Then {lean}`v`
+has a Laplacian in $`L^2(a, b; L^2)`: at almost every time $`\liminf \|L_n(t)\|_2^2 < \infty` by
+Fatou's lemma, and there the Laplacian of $`v(t)` exists with
+$`\|\Delta v(t)\|_2^2 \le \liminf \|L_n(t)\|_2^2`. -/
 private theorem exists_memLp_laplacian_of_tendsto {u : ℕ → ℝ → SolenoidalW1p E 2 volume}
     {v : ℝ → SolenoidalW1p E 2 volume} {L : ℕ → ℝ → Lp E 2 (volume : Measure E)} {K : ℝ}
     (hv : AEStronglyMeasurable (fun t ↦ (toLpL E 2 volume (v t) : Lp E 2 (volume : Measure E)))
@@ -131,11 +136,11 @@ private theorem exists_memLp_laplacian_of_tendsto {u : ℕ → ℝ → Solenoida
   refine lt_of_le_of_lt (lintegral_mono_ae ?_) (hfatou.trans_lt ENNReal.ofReal_lt_top)
   filter_upwards [hgood] with t ht using (hℓ t ht).2
 
-/-- **Strong solutions in the plane.** In dimension two, for `ν > 0`, `a < b`, a force
-`f ∈ L²(a, b; L²(E; E))` and an initial value `v₀ ∈ H¹_σ(E)`, the Navier–Stokes equations have a
-strong solution on `(a, b)` with initial value `v₀`: a weak solution with
-`∇v ∈ L^∞(a, b; L²)` and `Δv ∈ L²(a, b; L²)`. It is the limit of solutions of Leray's
-regularized equations, whose strong bounds are uniform in the plane. -/
+/-- *Strong solutions in the plane.* In dimension two, for $`\nu > 0`, $`a < b`, a force
+$`f \in L^2(a, b; L^2(E; E))` and an initial value $`v_0 \in H^1_{\sigma}(E)`, the Navier–Stokes
+equations have a strong solution on $`(a, b)` with initial value {lean}`v₀`: a weak solution with
+$`\nabla v \in L^\infty(a, b; L^2)` and $`\Delta v \in L^2(a, b; L^2)`. It is the limit of solutions
+of Leray's regularized equations, whose strong bounds are uniform in the plane. -/
 theorem exists_isNavierStokesStrongSolution_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (hν : 0 < ν) (hab : a < b) (hf : MemLp f 2 (volume.restrict (Ioo a b)))
     (v₀ : SolenoidalW1p E 2 (volume : Measure E)) :
@@ -163,12 +168,12 @@ theorem exists_isNavierStokesStrongSolution_of_finrank_eq_two (hE : finrank ℝ 
     exists_memLp_laplacian_of_tendsto hv.memLp_top.aestronglyMeasurable hconv
       (fun n ↦ hL (φ n)) (fun n ↦ hLg (φ n)) (fun n ↦ hLK (φ n))⟩
 
-/-- **Weak solutions in the plane are strong.** In dimension two, for `ν > 0`, `a < b`, a force
-`f ∈ L²(a, b; L²(E; E))` and an initial value in `H¹_σ(E)`, every weak solution of the
-Navier–Stokes equations on `(a, b)` is strong: its gradient lies in `L^∞(a, b; L²)` and its
-Laplacian in `L²(a, b; L²)`. It agrees almost everywhere with the strong solution of
-`TauCeti.exists_isNavierStokesStrongSolution_of_finrank_eq_two`, by uniqueness of weak solutions in
-the plane. -/
+/-- *Weak solutions in the plane are strong.* In dimension two, for $`\nu > 0`, $`a < b`, a force
+$`f \in L^2(a, b; L^2(E; E))` and an initial value in $`H^1_{\sigma}(E)`, every weak solution of the
+Navier–Stokes equations on $`(a, b)` is strong: its gradient lies in $`L^\infty(a, b; L^2)` and its
+Laplacian in $`L^2(a, b; L^2)`. It agrees almost everywhere with the strong solution of
+{name}`TauCeti.exists_isNavierStokesStrongSolution_of_finrank_eq_two`, by uniqueness of weak
+solutions in the plane. -/
 theorem IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_finrank_eq_two
     (hE : finrank ℝ E = 2) (hν : 0 < ν) (hab : a < b)
     (hf : MemLp f 2 (volume.restrict (Ioo a b))) {v₀ : SolenoidalW1p E 2 (volume : Measure E)}

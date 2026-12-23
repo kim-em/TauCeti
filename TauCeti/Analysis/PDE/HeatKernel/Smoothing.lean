@@ -11,56 +11,62 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.PDE.HeatKernel.Derivatives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing by the heat semigroup
 
-Convolution with the heat kernel sends `Lᵖ` data to bounded functions at every positive time.
-In dimension `n`, the estimate is
+Convolution with the heat kernel sends $`L^p` data to bounded functions at every positive time.
+In dimension $`n`, the estimate is
 
-`‖K_t ⋆ f‖_∞ ≤ (4πt)^(-n/(2p)) ‖f‖_p`.
+$`\|K_t \star f\|_\infty \le (4\pi t)^{-n/(2p)} \|f\|_p`.
 
-The pointwise convolution estimate includes both endpoints `p = 1` and `p = ∞`, and allows
-Banach-space-valued data. For `p < ∞` it also bounds the essentially bounded representative of
-the existing `Lᵖ` heat semigroup. These estimates quantify instantaneous improvement of
-integrability, unlike the `Lᵖ` contraction estimate. Splitting the evolution into two positive
-time steps then gives a smooth representative for every `Lᵖ` datum with `p < ∞`.
+The pointwise convolution estimate includes both endpoints $`p = 1` and $`p = \infty`, and allows
+Banach-space-valued data. For $`p < \infty` it also bounds the essentially bounded representative of
+the existing $`L^p` heat semigroup. These estimates quantify instantaneous improvement of
+integrability, unlike the $`L^p` contraction estimate. Splitting the evolution into two positive
+time steps then gives a smooth representative for every $`L^p` datum with $`p < \infty`.
 
-The kernel estimate uses its mass one and its pointwise bound by `(4πt)^(-n/2)`; it does not
+The kernel estimate uses its mass one and its pointwise bound by $`(4\pi t)^{-n/2}`; it does not
 assert the optimal constant for intermediate exponents.
 
-The same splitting gives the **smoothing estimates** in every `Lᵖ`, `1 ≤ p < ∞`: the smooth
-representative `u` of `e^{tΔ} f` satisfies
+The same splitting gives the *smoothing estimates* in every $`L^p`, $`1 \le p < \infty`: the smooth
+representative $`u` of $`e^{t\Delta} f` satisfies
 
-`‖D^m u‖_q ≤ C t^(-m/2 - (n/2)(1/p - 1/q)) ‖f‖_p` for `p ≤ q ≤ ∞`,
+$`\|D^m u\|_q \le C t^{-m/2 - (n/2)(1/p - 1/q)} \|f\|_p` for $`p \le q \le \infty`,
 
-with `C` depending only on `m` and the dimension. The derivatives of `K_{t/2} ⋆ g` are the
-convolutions `D^m K_{t/2} ⋆ g`, so Young's inequality bounds them by `‖D^m K_{t/2}‖_{L¹} ‖g‖_q`,
-the kernel bound `‖D^m K_s‖_{L¹} ≤ C s^(-m/2)` supplies the derivative power of `t`, and the
-off-diagonal estimates of the semigroup control `‖g‖_q` for `g = e^{(t/2)Δ} f`.
-For `m = 2` and `q = p` this bounds `‖Δ u‖_p` by `C t⁻¹ ‖f‖_p`. For essentially bounded
-data the estimate holds directly, including `p = ∞`.
+with $`C` depending only on $`m` and the dimension. The derivatives of $`K_{t/2} \star g` are the
+convolutions $`D^m K_{t/2} \star g`, so Young's inequality bounds them by
+$`\|D^m K_{t/2}\|_{L^1} \|g\|_q`, the kernel bound $`\|D^m K_s\|_{L^1} \le C s^{-m/2}` supplies the
+derivative power of $`t`, and the off-diagonal estimates of the semigroup control $`\|g\|_q` for
+$`g = e^{(t/2)\Delta} f`. For $`m = 2` and $`q = p` this bounds $`\|\Delta u\|_p` by
+$`C t^{-1} \|f\|_p`. For essentially bounded data the estimate holds directly, including
+$`p = \infty`.
 
 ## Main declarations
 
-* `TauCeti.heatKernel_convolution_heatKernel_convolution`: the semigroup law
-  `K_s ⋆ (K_t ⋆ f) = K_{s+t} ⋆ f` at every point, for `f ∈ Lᵖ` and `1 ≤ p ≤ ∞`.
-* `TauCeti.enorm_heatKernel_convolution_le`, `TauCeti.eLpNorm_heatSemigroup_top_le`:
-  ultracontractivity.
-* `TauCeti.exists_contDiff_ae_eq_heatSemigroup`: the smooth representative.
-* `TauCeti.eLpNorm_iteratedFDeriv_heatKernel_convolution_le`,
-  `TauCeti.exists_eLpNorm_iteratedFDeriv_heatKernel_convolution_le`: the `Lᵖ` bounds on the
-  derivatives of `K_t ⋆ g` for essentially bounded `g`.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup_of_le`: the off-diagonal
+* {forward}`TauCeti.heatKernel_convolution_heatKernel_convolution`: the semigroup law
+  $`K_s \star (K_t \star f) = K_{s+t} \star f` at every point, for $`f \in L^p` and
+  $`1 \le p \le \infty`.
+* {forward}`TauCeti.enorm_heatKernel_convolution_le`,
+  {forward}`TauCeti.eLpNorm_heatSemigroup_top_le`: ultracontractivity.
+* {forward}`TauCeti.exists_contDiff_ae_eq_heatSemigroup`: the smooth representative.
+* {forward}`TauCeti.eLpNorm_iteratedFDeriv_heatKernel_convolution_le`,
+  {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_heatKernel_convolution_le`: the $`L^p` bounds on
+  the derivatives of $`K_t \star g` for essentially bounded $`g`.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup_of_le`: the off-diagonal
   derivative estimates for the heat semigroup.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup`: their diagonal specialization.
-* `TauCeti.exists_eLpNorm_laplacian_le_of_ae_eq_heatSemigroup`: the `Lᵖ` bound on the
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup`: their diagonal
+  specialization.
+* {forward}`TauCeti.exists_eLpNorm_laplacian_le_of_ae_eq_heatSemigroup`: the $`L^p` bound on the
   Laplacian.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.3.1.
-* E. B. Davies, *Heat Kernels and Spectral Theory*, Chapter 2 (ultracontractivity).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.3.1.
+* E. B. Davies, _Heat Kernels and Spectral Theory_, Chapter 2 (ultracontractivity).
 -/
 
 public section
@@ -77,9 +83,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Pointwise heat smoothing.** For `1 ≤ p ≤ ∞`,
-`‖(K_t ⋆ f)(x)‖ ≤ (4πt)^(-n/(2p)) ‖f‖_p`, including `p = 1, ∞`.
-The `Lᵖ` norm is written as an extended norm so the estimate also applies to measurable data
+/-- *Pointwise heat smoothing.* For $`1 \le p \le \infty`,
+$`\|(K_t \star f)(x)\| \le (4\pi t)^{-n/(2p)} \|f\|_p`, including $`p = 1, \infty`.
+The $`L^p` norm is written as an extended norm so the estimate also applies to measurable data
 without an integrability assumption. -/
 theorem enorm_heatKernel_convolution_le {t : ℝ} (ht : 0 < t) {p : ℝ≥0∞}
     (hp : 1 ≤ p) {f : E → F} (hf : AEStronglyMeasurable f volume) (x : E) :
@@ -110,8 +116,9 @@ theorem enorm_heatKernel_convolution_le {t : ℝ} (ht : 0 < t) {p : ℝ≥0∞}
           gcongr
           exact eLpNorm_heatKernel_le ht (ENNReal.HolderConjugate.one_le q p)
 
-/-- **The semigroup law for the heat flow of `Lᵖ` data.** For `f ∈ Lᵖ`, `1 ≤ p ≤ ∞`, the identity
-`K_s ⋆ (K_t ⋆ f) = K_{s+t} ⋆ f` holds at every point, not just almost everywhere. -/
+/-- *The semigroup law for the heat flow of $`L^p` data.* For $`f \in L^p`, $`1 \le p \le \infty`,
+the identity $`K_s \star (K_t \star f) = K_{s+t} \star f` holds at every point, not just almost
+everywhere. -/
 theorem heatKernel_convolution_heatKernel_convolution [CompleteSpace F] {s t : ℝ} (hs : 0 < s)
     (ht : 0 < t) {p : ℝ≥0∞} (hp : 1 ≤ p) {f : E → F} (hf : MemLp f p volume) :
     heatKernel s ⋆ (heatKernel t ⋆ f) = heatKernel (s + t) ⋆ f := by
@@ -129,8 +136,8 @@ theorem heatKernel_convolution_heatKernel_convolution [CompleteSpace F] {s t : �
       (by simp [ENNReal.conjExponent])).norm
       (htn.memLp_convolution _ hf.norm hp) x)).symm
 
-/-- **Ultracontractivity of the heat semigroup.** At every positive time its `Lᵖ` output
-is essentially bounded, with `‖e^{tΔ} f‖_∞ ≤ (4πt)^(-n/(2p)) ‖f‖_p`. -/
+/-- *Ultracontractivity of the heat semigroup.* At every positive time its $`L^p` output
+is essentially bounded, with $`\|e^{t\Delta} f\|_\infty \le (4\pi t)^{-n/(2p)} \|f\|_p`. -/
 theorem eLpNorm_heatSemigroup_top_le [CompleteSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) {t : ℝ≥0} (ht : t ≠ 0)
     (f : Lp F p (volume : Measure E)) :
@@ -143,9 +150,10 @@ theorem eLpNorm_heatSemigroup_top_le [CompleteSpace F] {p : ℝ≥0∞} [Fact (1
   rw [hx]
   exact enorm_heatKernel_convolution_le (by positivity) Fact.out (Lp.aestronglyMeasurable f) x
 
-/-- **`Lᵖ` bounds on the derivatives of a heat convolution.** If `g` is essentially bounded, then
-for `t > 0` and `1 ≤ p ≤ ∞`, `‖D^m (K_t ⋆ g)‖_p ≤ ‖D^m K_t‖_{L¹} ‖g‖_p`. The essential bound on
-`g` only makes `K_t ⋆ g` smooth; it does not enter the estimate. -/
+/-- *$`L^p` bounds on the derivatives of a heat convolution.* If {lean}`g` is essentially bounded,
+then for $`t > 0` and $`1 \le p \le \infty`,
+$`\|D^m (K_t \star g)\|_p \le \|D^m K_t\|_{L^1} \|g\|_p`. The essential bound on {lean}`g` only
+makes $`K_t \star g` smooth; it does not enter the estimate. -/
 theorem eLpNorm_iteratedFDeriv_heatKernel_convolution_le {t M : ℝ} (ht : 0 < t) {g : E → F}
     (hg : AEStronglyMeasurable g volume) (hM : ∀ᵐ y, ‖g y‖ ≤ M) (m : ℕ) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
@@ -174,10 +182,10 @@ theorem eLpNorm_iteratedFDeriv_heatKernel_convolution_le {t M : ℝ} (ht : 0 < t
         rw [one_mul, eLpNorm_one_eq_lintegral_eNorm hK.aestronglyMeasurable,
           ofReal_integral_norm_eq_lintegral_eNorm hK]
 
-/-- **Heat smoothing of essentially bounded data, in every `Lᵖ`.** For each order `m` there is a
-constant `C`, depending only on `m` and the dimension, such that for every `t > 0`, every
-essentially bounded `g` and every `1 ≤ p ≤ ∞`,
-`‖D^m (K_t ⋆ g)‖_p ≤ C t^(-m/2) ‖g‖_p`. -/
+/-- *Heat smoothing of essentially bounded data, in every $`L^p`.* For each order {lean}`m` there is
+a constant $`C`, depending only on {lean}`m` and the dimension, such that for every $`t > 0`, every
+essentially bounded $`g` and every $`1 \le p \le \infty`,
+$`\|D^m (K_t \star g)\|_p \le C t^{-m/2} \|g\|_p`. -/
 theorem exists_eLpNorm_iteratedFDeriv_heatKernel_convolution_le (m : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃t M : ℝ⦄, 0 < t → ∀ ⦃g : E → F⦄, AEStronglyMeasurable g volume →
       (∀ᵐ y, ‖g y‖ ≤ M) → ∀ ⦃p : ℝ≥0∞⦄, 1 ≤ p →
@@ -204,7 +212,7 @@ private theorem ae_norm_heatSemigroup_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp :
       ((eLpNorm_heatSemigroup_top_le hp ht f).trans_lt (by finiteness))
   simpa only [toReal_eLpNorm] using ae_le_lpNorm_exponent_top hg
 
-/-- **Instantaneous smoothness for `Lᵖ` data.** At every positive time the heat semigroup
+/-- *Instantaneous smoothness for $`L^p` data.* At every positive time the heat semigroup
 has a smooth representative. No boundedness of the initial datum is required. -/
 theorem exists_contDiff_ae_eq_heatSemigroup {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) {t : ℝ≥0} (ht : t ≠ 0)
@@ -216,10 +224,10 @@ theorem exists_contDiff_ae_eq_heatSemigroup {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (ae_norm_heatSemigroup_le hp (by positivity) f),
     heatSemigroup_ae_eq_convolution_heatSemigroup_half hp ht f⟩
 
-/-- **Off-diagonal derivative estimates.** For each order `m`, a constant depending only
-on `m` and the dimension bounds `‖D^m e^{tΔ} f‖_q` by
-`C t^(-m/2 - (d/2)(1/p - 1/q)) ‖f‖_p`, simultaneously for `1 ≤ p ≤ q ≤ ∞`, `p < ∞`.
-The estimate holds for every continuous representative of the heat evolution. -/
+/-- *Off-diagonal derivative estimates.* For each order {lean}`m`, a constant depending only on
+{lean}`m` and the dimension bounds $`\|D^m e^{t\Delta} f\|_q` by
+$`C t^{-m/2 - (d/2)(1/p - 1/q)} \|f\|_p`, simultaneously for $`1 \le p \le q \le \infty`,
+$`p < \infty`. The estimate holds for every continuous representative of the heat evolution. -/
 theorem exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup_of_le (m : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃p q : ℝ≥0∞⦄ [Fact (1 ≤ p)] (hp : p ≠ ∞), p ≤ q →
       ∀ ⦃t : ℝ≥0⦄, t ≠ 0 → ∀ (f : Lp F p (volume : Measure E)) ⦃u : E → F⦄,
@@ -270,11 +278,11 @@ theorem exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup_of_le (m : ℕ) 
   congr 2
   ring
 
-/-- **Smoothing estimates for the heat semigroup on `Lᵖ`.** For each order `m` there is a
-constant `C`, depending only on `m` and the dimension, such that for every `1 ≤ p < ∞`, every
-`t > 0` and every `f ∈ Lᵖ`, the continuous representative `u` of `e^{tΔ} f` (which is smooth, by
-`TauCeti.exists_contDiff_ae_eq_heatSemigroup`) satisfies
-`‖D^m u‖_p ≤ C t^(-m/2) ‖f‖_p`. -/
+/-- *Smoothing estimates for the heat semigroup on $`L^p`.* For each order {lean}`m` there is a
+constant $`C`, depending only on {lean}`m` and the dimension, such that for every
+$`1 \le p < \infty`, every $`t > 0` and every $`f \in L^p`, the continuous representative $`u` of
+$`e^{t\Delta} f` (which is smooth, by {name}`TauCeti.exists_contDiff_ae_eq_heatSemigroup`) satisfies
+$`\|D^m u\|_p \le C t^{-m/2} \|f\|_p`. -/
 theorem exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup (m : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃p : ℝ≥0∞⦄ [Fact (1 ≤ p)] (hp : p ≠ ∞) ⦃t : ℝ≥0⦄, t ≠ 0 →
       ∀ (f : Lp F p (volume : Measure E)) ⦃u : E → F⦄, Continuous u →
@@ -286,11 +294,12 @@ theorem exists_eLpNorm_iteratedFDeriv_le_of_ae_eq_heatSemigroup (m : ℕ) :
   refine ⟨C, hC₀, fun p _ hp t ht f u hu hfu => ?_⟩
   simpa using hC hp le_rfl ht f hu hfu
 
-/-- **The `Lᵖ` bound on the Laplacian of the heat semigroup.** There is a constant `C`, depending
-only on the dimension, such that for every `1 ≤ p < ∞`, every `t > 0` and every `f ∈ Lᵖ`, the
-continuous representative `u` of `e^{tΔ} f` satisfies `‖Δ u‖_p ≤ C t⁻¹ ‖f‖_p`. Formally
-`∂ₜ e^{tΔ} f = Δ e^{tΔ} f`, so this is the `1 / t` bound characteristic of the analytic heat
-semigroup; the time derivative of the semigroup in `Lᵖ` is not computed here. -/
+/-- *The $`L^p` bound on the Laplacian of the heat semigroup.* There is a constant $`C`, depending
+only on the dimension, such that for every $`1 \le p < \infty`, every $`t > 0` and every
+$`f \in L^p`, the continuous representative $`u` of $`e^{t\Delta} f` satisfies
+$`\|\Delta u\|_p \le C t^{-1} \|f\|_p`. Formally $`\partial_t e^{t\Delta} f = \Delta e^{t\Delta} f`,
+so this is the $`1 / t` bound characteristic of the analytic heat semigroup; the time derivative of
+the semigroup in $`L^p` is not computed here. -/
 theorem exists_eLpNorm_laplacian_le_of_ae_eq_heatSemigroup :
     ∃ C, 0 ≤ C ∧ ∀ ⦃p : ℝ≥0∞⦄ [Fact (1 ≤ p)] (hp : p ≠ ∞) ⦃t : ℝ≥0⦄, t ≠ 0 →
       ∀ (f : Lp F p (volume : Measure E)) ⦃u : E → F⦄, Continuous u →

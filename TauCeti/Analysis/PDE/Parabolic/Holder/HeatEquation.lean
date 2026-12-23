@@ -9,17 +9,21 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.Holder.DuhamelPotential.Basic
 public import TauCeti.Analysis.PDE.Parabolic.Holder.InitialData
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat equation as an initial-data isomorphism
 
-The map `u ↦ (∂ₜu - Δu, u(·,0))` is a bounded linear isomorphism from
-`C_b^{2+α,1+α/2}` onto `C_b^{α,α/2} × C_b^{2,α}` on a finite positive time slab, for
-`0 < α < 1`. Its inverse is the sum of the Duhamel potential of the forcing and the
-Cauchy potential of the initial datum. This is the starting isomorphism for perturbation
-and method-of-continuity arguments for parabolic equations. The theorem
-`existsUnique_initialDataL_eq_of_norm_heatSolutionL_mul_lt` applies the coefficient perturbation
-criterion to obtain existence and uniqueness near the heat operator.
+The map $`u \mapsto (\partial_t u - \Delta u, u(\cdot, 0))` is a bounded linear isomorphism from
+$`C_b^{2+\alpha,1+\alpha/2}` onto $`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}` on a finite
+positive time slab, for $`0 < \alpha < 1`. Its inverse is the sum of the Duhamel potential of the
+forcing and the Cauchy potential of the initial datum. This is the starting isomorphism for
+perturbation and method-of-continuity arguments for parabolic equations. The theorem
+{forward (full := TauCeti.existsUnique_initialDataL_eq_of_norm_heatSolutionL_mul_lt)}`existsUnique_initialDataL_eq_of_norm_heatSolutionL_mul_lt`
+applies the coefficient perturbation criterion to obtain existence and uniqueness near the heat
+operator.
 
 The data and solution operators work on finite-dimensional real inner product spaces
 with Banach-valued data. The isomorphism is proved for scalar functions on Euclidean space,
@@ -27,12 +31,13 @@ using the whole-space comparison theorem for uniqueness. Both endpoint time deri
 are included in the equation, and no boundary condition at spatial infinity is imposed
 beyond the bounded Hölder norm.
 
-The construction uses `TauCeti.heatCauchyPotentialL` and `TauCeti.heatDuhamelPotentialL`;
-uniqueness uses `ParabolicC2HolderSpace.eq_of_euclideanParabolicOperatorL_eq`.
+The construction uses {name}`TauCeti.heatCauchyPotentialL` and
+{name}`TauCeti.heatDuhamelPotentialL`; uniqueness uses
+{name (full := TauCeti.ParabolicC2HolderSpace.eq_of_euclideanParabolicOperatorL_eq)}`ParabolicC2HolderSpace.eq_of_euclideanParabolicOperatorL_eq`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Corollary 4.2.10.
 -/
 
@@ -65,7 +70,8 @@ theorem heatInitialDataL_eq_initialDataL (hα : α ≤ 1) (hT : (0 : ℝ) < T) :
     heatInitialDataL (E := E) (F := F) hα hT =
       initialDataL hα (HolderSpace.const (traceL (E := E) (F := F))) 0 0 := (rfl)
 
-/-- The first component is `∂ₜu - Δu`, with the recorded one-sided derivatives at endpoints. -/
+/-- The first component is $`\partial_t u - \Delta u`, with the recorded one-sided derivatives at
+endpoints. -/
 @[simp]
 theorem heatInitialDataL_fst_apply (hα : α ≤ 1) (u : ParabolicC2HolderSpace α E F hT)
     (p : slab (E := E) 0 T) :
@@ -215,7 +221,7 @@ theorem heatSolutionL_comp_heatInitialDataL (hα₀ : 0 < α) (hα₁ : α < 1) 
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
     heatSolutionL_heatInitialDataL hα₀ hα₁ u
 
-/-- The heat initial-data map is invertible for `0 < α < 1`. -/
+/-- The heat initial-data map is invertible for $`0 < \alpha < 1`. -/
 @[simp]
 theorem isInvertible_heatInitialDataL (hα₀ : 0 < α) (hα₁ : α < 1) :
     (heatInitialDataL (E := EuclideanSpace ℝ ι) (F := ℝ) hα₁.le hT).IsInvertible := by
@@ -271,7 +277,7 @@ theorem norm_inverse_initialDataL_le_of_norm_heatSolutionL_mul_lt :
     (by rw [← heatInitialDataL_eq_initialDataL, inverse_heatInitialDataL hα₀ hα₁])
     (A' := A) (B' := B) (C' := C) (by simpa using hsmall)
 
-/-- **The Cauchy problem near the heat operator.** If the coefficient distance to the heat
+/-- *The Cauchy problem near the heat operator.* If the coefficient distance to the heat
 operator is small against the heat solution norm, every Hölder forcing and order-two initial
 datum has a unique solution in the closed-slab order-two parabolic Hölder space. -/
 theorem existsUnique_initialDataL_eq_of_norm_heatSolutionL_mul_lt

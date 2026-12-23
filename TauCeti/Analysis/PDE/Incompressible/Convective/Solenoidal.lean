@@ -7,49 +7,59 @@ module
 
 public import TauCeti.Analysis.PDE.Incompressible.Convective.Form
 public import TauCeti.Analysis.PDE.Incompressible.LinearStokes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The convective term in the dual of `H¹_σ`
+# The convective term in the dual of $`H^1_{\sigma}`
 
-Let `E` be a real inner product space of dimension `d ∈ {2, 3, 4}`, and write `H¹_σ(E)` for the
-solenoidal Sobolev space `TauCeti.SolenoidalW1p E 2 volume`. Restricting the convective form
-`b(u, v, w) = ∫ ⟪(u · ∇) v, w⟫` of `TauCeti.convectiveForm` to divergence-free fields gives the
-continuous bilinear map
+Let $`E` be a real inner product space of dimension $`d \in \{2, 3, 4\}`, and write
+$`H^1_{\sigma}(E)` for the solenoidal Sobolev space {name}`TauCeti.SolenoidalW1p` on $`E` with
+$`p = 2` and the measure {name}`MeasureTheory.volume`. Restricting the convective form
+$`b(u, v, w) = \int \langle (u \cdot \nabla) v, w \rangle` of {name}`TauCeti.convectiveForm`
+to divergence-free fields gives the continuous bilinear map
 
-`B : H¹_σ(E) × H¹_σ(E) → (H¹_σ(E))*`, `B(u, v) w = ∫ ⟪(u · ∇) v, w⟫`,
+$`B : H^1_{\sigma}(E) \times H^1_{\sigma}(E) \to (H^1_{\sigma}(E))^*`,
+$`B(u, v) w = \int \langle (u \cdot \nabla) v, w \rangle`,
 
-`TauCeti.SolenoidalW1p.convectiveForm`. This is the nonlinear term of the weak formulation of the
-Navier–Stokes equations: a weak solution `u` satisfies `∂ₜu = νΔu - B(u, u) + ℙf` in `(H¹_σ)*`.
-When `(u · ∇) v` is square integrable, `B(u, v)` is the functional of its Leray projection
-`ℙ((u · ∇) v)` in the Gelfand triple `H¹_σ ↪ L²_σ ↪ (H¹_σ)*`
-(`TauCeti.SolenoidalW1p.convectiveForm_apply_eq_gelfandDual`). In general `(u · ∇) v` only lies in
-`L^{4/3}`, and `B(u, v)` is the weak form of `ℙ((u · ∇) v)`.
+{forward}`TauCeti.SolenoidalW1p.convectiveForm`. This is the nonlinear term of the weak formulation
+of the Navier–Stokes equations: a weak solution $`u` satisfies
+$`\partial_t u = \nu \Delta u - B(u, u) + \mathbb{P} f` in $`(H^1_{\sigma})^*`. When
+$`(u \cdot \nabla) v` is square integrable, $`B(u, v)` is the functional of its Leray projection
+$`\mathbb{P}((u \cdot \nabla) v)` in the Gelfand triple
+$`H^1_{\sigma} \hookrightarrow L^2_{\sigma} \hookrightarrow (H^1_{\sigma})^*`
+({forward}`TauCeti.SolenoidalW1p.convectiveForm_apply_eq_gelfandDual`). In general
+$`(u \cdot \nabla) v` only lies in $`L^{4/3}`, and $`B(u, v)` is the weak form of
+$`\mathbb{P}((u \cdot \nabla) v)`.
 
-Since `u` is divergence-free, `B(u, v) w = -B(u, w) v` and `B(u, v) v = 0`. Moving the derivative
-onto `w` bounds `‖B(u, v)‖` by `‖u‖₄ ‖v‖₄`, so by Ladyzhenskaya's inequality
+Since $`u` is divergence-free, $`B(u, v) w = -B(u, w) v` and $`B(u, v) v = 0`. Moving the derivative
+onto $`w` bounds $`\|B(u, v)\|` by $`\|u\|_4 \|v\|_4`, so by Ladyzhenskaya's inequality
 
-`‖B(u, u)‖ ≤ C² ‖u‖₂ ^ (2 - d / 2) ‖∇u‖₂ ^ (d / 2)`,
+$`\|B(u, u)\| \le C^2 \|u\|_2^{2 - d / 2} \|\nabla u\|_2^{d / 2}`,
 
-with `C = TauCeti.ladyzhenskayaConst d`. This is `‖u‖₂ ‖∇u‖₂` in dimension two and
-`C² ‖u‖₂ ^ (1 / 2) ‖∇u‖₂ ^ (3 / 2)` in dimension three. For a time-dependent field in the energy
-class `L^∞(L²_σ) ∩ L²(H¹_σ)`, the functional `B(u, u)` therefore lies in `L^{4/d}` in time with
-values in `(H¹_σ)*`: in `L²` for `d = 2` and in `L^{4/3}` for `d = 3`.
+with {forward_lean}`C = TauCeti.ladyzhenskayaConst d`. This is $`\|u\|_2 \|\nabla u\|_2` in
+dimension two and $`C^2 \|u\|_2^{1 / 2} \|\nabla u\|_2^{3 / 2}` in dimension three. For a
+time-dependent field in the energy class $`L^{\infty}(L^2_{\sigma}) \cap L^2(H^1_{\sigma})`, the
+functional $`B(u, u)` therefore lies in $`L^{4/d}` in time with values in $`(H^1_{\sigma})^*`: in
+$`L^2` for $`d = 2` and in $`L^{4/3}` for $`d = 3`.
 
 ## Main declarations
 
-* `TauCeti.SolenoidalW1p.convectiveForm`: the map `B`, with its integral formula
-  `TauCeti.SolenoidalW1p.convectiveForm_apply_apply_apply`.
-* `TauCeti.SolenoidalW1p.convectiveForm_apply_eq_gelfandDual`: `B(u, v)` is the functional of
-  `ℙ((u · ∇) v)` when `(u · ∇) v ∈ L²`.
-* `TauCeti.SolenoidalW1p.convectiveForm_apply_eq_neg`,
-  `TauCeti.SolenoidalW1p.convectiveForm_apply_self_eq_zero`: antisymmetry and `B(u, v) v = 0`.
-* `TauCeti.SolenoidalW1p.norm_convectiveForm_le`,
-  `TauCeti.SolenoidalW1p.norm_convectiveForm_self_le`: the bounds in `(H¹_σ)*`.
-* `TauCeti.SolenoidalW1p.memLp_convectiveForm_comp`: integrability in time.
+* {forward}`TauCeti.SolenoidalW1p.convectiveForm`: the map $`B`, with its integral formula
+  {forward}`TauCeti.SolenoidalW1p.convectiveForm_apply_apply_apply`.
+* {forward}`TauCeti.SolenoidalW1p.convectiveForm_apply_eq_gelfandDual`: $`B(u, v)` is the functional
+  of $`\mathbb{P}((u \cdot \nabla) v)` when $`(u \cdot \nabla) v \in L^2`.
+* {forward}`TauCeti.SolenoidalW1p.convectiveForm_apply_eq_neg`,
+  {forward}`TauCeti.SolenoidalW1p.convectiveForm_apply_self_eq_zero`: antisymmetry and
+  $`B(u, v) v = 0`.
+* {forward}`TauCeti.SolenoidalW1p.norm_convectiveForm_le`,
+  {forward}`TauCeti.SolenoidalW1p.norm_convectiveForm_self_le`: the bounds in $`(H^1_{\sigma})^*`.
+* {forward}`TauCeti.SolenoidalW1p.memLp_convectiveForm_comp`: integrability in time.
 
 ## References
 
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter II, §1 and Chapter III, §3.
 -/
 
@@ -68,9 +78,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 variable (E) in
-/-- **The convective term** `B(u, v) = ℙ((u · ∇) v)` as a continuous bilinear map from `H¹_σ(E)` to
-its dual, in dimension `d ∈ {2, 3, 4}`: `B(u, v) w = ∫ ⟪(u · ∇) v, w⟫`. It is the restriction of
-the convective form `TauCeti.convectiveForm` on `H¹(E, E)` to divergence-free fields. -/
+/-- *The convective term* $`B(u, v) = \mathbb{P}((u \cdot \nabla) v)` as a continuous bilinear map
+from $`H^1_{\sigma}(E)` to its dual, in dimension $`d \in \{2, 3, 4\}`:
+$`B(u, v) w = \int \langle (u \cdot \nabla) v, w \rangle`. It is the restriction of the convective
+form {name}`TauCeti.convectiveForm` on $`H^1(E, E)` to divergence-free fields. -/
 def convectiveForm (hd : finrank ℝ E ∈ Icc 2 4) :
     SolenoidalW1p E 2 volume →L[ℝ] SolenoidalW1p E 2 volume →L[ℝ]
       StrongDual ℝ (SolenoidalW1p E 2 volume) :=
@@ -82,14 +93,15 @@ def convectiveForm (hd : finrank ℝ E ∈ Icc 2 4) :
 
 variable (hd : finrank ℝ E ∈ Icc 2 4) (u v w : SolenoidalW1p E 2 volume)
 
-/-- `B(u, v) w` is the convective form `b(u, v, w)` of the fields in `H¹(E, E)`. -/
+/-- $`B(u, v) w` is the convective form $`b(u, v, w)` of the fields in $`H^1(E, E)`. -/
 theorem convectiveForm_apply_apply_apply_eq_convectiveForm :
     convectiveForm E hd u v w =
       TauCeti.convectiveForm E hd (subtypeₗᵢ E 2 volume u) (subtypeₗᵢ E 2 volume v)
         (subtypeₗᵢ E 2 volume w) :=
   (rfl)
 
-/-- **The defining formula** `B(u, v) w = ∫ ⟪(u · ∇) v, w⟫` of the convective term. -/
+/-- *The defining formula* $`B(u, v) w = \int \langle (u \cdot \nabla) v, w \rangle` of the
+convective term. -/
 theorem convectiveForm_apply_apply_apply :
     convectiveForm E hd u v w =
       ∫ x, ⟪weakFDerivL E 2 volume v x ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)) x),
@@ -98,9 +110,10 @@ theorem convectiveForm_apply_apply_apply :
     coe_toLpL_apply, weakFDerivL_apply, WeakDerivStep.coeFn_topBaseL,
     WeakDerivStep.coeFn_topWeakFDerivL, ContinuousLinearMap.id_apply]
 
-/-- **The convective term is the weak form of `ℙ((u · ∇) v)`.** If the convective derivative
-`(u · ∇) v` is almost everywhere equal to a field `g ∈ L²`, then `B(u, v)` is the functional of the
-Leray projection `ℙg` in the Gelfand triple `H¹_σ ↪ L²_σ ↪ (H¹_σ)*`. -/
+/-- *The convective term is the weak form of $`\mathbb{P}((u \cdot \nabla) v)`.* If the convective
+derivative $`(u \cdot \nabla) v` is almost everywhere equal to a field $`g \in L^2`, then $`B(u, v)`
+is the functional of the Leray projection $`\mathbb{P} g` in the Gelfand triple
+$`H^1_{\sigma} \hookrightarrow L^2_{\sigma} \hookrightarrow (H^1_{\sigma})^*`. -/
 theorem convectiveForm_apply_eq_gelfandDual {g : Lp E 2 (volume : Measure E)}
     (hg : ⇑g =ᵐ[volume] fun x ↦
       weakFDerivL E 2 volume v x ((toLpL E 2 volume u : Lp E 2 (volume : Measure E)) x)) :
@@ -111,17 +124,17 @@ theorem convectiveForm_apply_eq_gelfandDual {g : Lp E 2 (volume : Measure E)}
     L2.inner_def]
   exact integral_congr_ae (hg.mono fun x hx ↦ by simp only [hx])
 
-/-- **Antisymmetry of the convective term**: `B(u, v) w = -B(u, w) v`. -/
+/-- *Antisymmetry of the convective term*: $`B(u, v) w = -B(u, w) v`. -/
 theorem convectiveForm_apply_eq_neg :
     convectiveForm E hd u v w = -convectiveForm E hd u w v :=
   TauCeti.convectiveForm_apply_eq_neg_of_isSolenoidalOn hd _ _ (u.isSolenoidalOn)
 
-/-- **The convective term vanishes against its own field**: `B(u, v) v = 0`. -/
+/-- *The convective term vanishes against its own field*: $`B(u, v) v = 0`. -/
 @[simp]
 theorem convectiveForm_apply_self_eq_zero : convectiveForm E hd u v v = 0 :=
   TauCeti.convectiveForm_apply_self_eq_zero_of_isSolenoidalOn hd _ (u.isSolenoidalOn)
 
-/-- `B(u, v)` has norm at most that of the functional `b(u, v, ·)` on `H¹(E, E)`. -/
+/-- $`B(u, v)` has norm at most that of the functional $`b(u, v, \cdot)` on $`H^1(E, E)`. -/
 private theorem norm_convectiveForm_le_norm :
     ‖convectiveForm E hd u v‖ ≤
       ‖TauCeti.convectiveForm E hd (subtypeₗᵢ E 2 volume u) (subtypeₗᵢ E 2 volume v)‖ :=
@@ -130,7 +143,7 @@ private theorem norm_convectiveForm_le_norm :
       ← (subtypeₗᵢ E 2 volume).norm_map w]
     exact le_opNorm _ _
 
-/-- **The convective term in the dual of `H¹_σ`**: `‖B(u, v)‖ ≤ ‖u‖₄ ‖v‖₄`. -/
+/-- *The convective term in the dual of $`H^1_{\sigma}`*: $`\|B(u, v)\| \le \|u\|_4 \|v\|_4`. -/
 theorem norm_convectiveForm_le :
     ‖convectiveForm E hd u v‖ ≤
       ‖WeakDerivStep.toLpFourL hd (subtypeₗᵢ E 2 volume u)‖ *
@@ -138,8 +151,9 @@ theorem norm_convectiveForm_le :
   (norm_convectiveForm_le_norm hd u v).trans
     (norm_convectiveForm_le_of_isSolenoidalOn hd _ (u.isSolenoidalOn))
 
-/-- **The quadratic convective term in the dual of `H¹_σ`**, in dimension `d ∈ {2, 3, 4}`:
-`‖B(u, u)‖ ≤ C² ‖u‖₂ ^ (2 - d / 2) ‖∇u‖₂ ^ (d / 2)` with `C = TauCeti.ladyzhenskayaConst d`. -/
+/-- *The quadratic convective term in the dual of $`H^1_{\sigma}`*, in dimension
+$`d \in \{2, 3, 4\}`: $`\|B(u, u)\| \le C^2 \|u\|_2^{2 - d / 2} \|\nabla u\|_2^{d / 2}` with
+{forward_lean}`C = TauCeti.ladyzhenskayaConst d`. -/
 theorem norm_convectiveForm_self_le :
     ‖convectiveForm E hd u u‖ ≤ ladyzhenskayaConst (finrank ℝ E) ^ 2 *
       ‖toLpL E 2 volume u‖ ^ (2 - finrank ℝ E / 2 : ℝ) *
@@ -148,7 +162,7 @@ theorem norm_convectiveForm_self_le :
   exact (norm_convectiveForm_le_norm hd u u).trans
     (norm_convectiveForm_self_le_of_isSolenoidalOn hd (u.isSolenoidalOn))
 
-/-- **The quadratic convective term in dimension two**: `‖B(u, u)‖ ≤ ‖u‖₂ ‖∇u‖₂`. -/
+/-- *The quadratic convective term in dimension two*: $`\|B(u, u)\| \le \|u\|_2 \|\nabla u\|_2`. -/
 theorem norm_convectiveForm_self_le_of_finrank_eq_two (hE : finrank ℝ E = 2) :
     ‖convectiveForm E (by rw [hE]; norm_num) u u‖ ≤
       ‖toLpL E 2 volume u‖ * ‖weakFDerivL E 2 volume u‖ := by
@@ -157,9 +171,9 @@ theorem norm_convectiveForm_self_le_of_finrank_eq_two (hE : finrank ℝ E = 2) :
   norm_num [-norm_prev_subtypeₗᵢ, -norm_weakFDeriv_subtypeₗᵢ] at h ⊢
   exact h
 
-/-- **The quadratic convective term in dimension three**:
-`‖B(u, u)‖ ≤ C² ‖u‖₂ ^ (1 / 2) ‖∇u‖₂ ^ (3 / 2)` with the absolute constant
-`C = TauCeti.ladyzhenskayaConst 3`. -/
+/-- *The quadratic convective term in dimension three*:
+$`\|B(u, u)\| \le C^2 \|u\|_2^{1 / 2} \|\nabla u\|_2^{3 / 2}` with the absolute constant
+{forward_lean}`C = TauCeti.ladyzhenskayaConst 3`. -/
 theorem norm_convectiveForm_self_le_of_finrank_eq_three (hE : finrank ℝ E = 3) :
     ‖convectiveForm E (by rw [hE]; norm_num) u u‖ ≤
       ladyzhenskayaConst 3 ^ 2 * ‖toLpL E 2 volume u‖ ^ (1 / 2 : ℝ) *
@@ -174,9 +188,11 @@ theorem norm_convectiveForm_self_le_of_finrank_eq_three (hE : finrank ℝ E = 3)
 variable {α : Type*} [MeasurableSpace α] {ν : Measure α}
   {u v : α → SolenoidalW1p E 2 volume}
 
-/-- **The convective term in time**: for families `u(t)` and `v(t)` in `H¹_σ(E)`,
-`‖B(u, v)‖_{L^{4/d}((H¹_σ)*)} ≤ ‖u‖_{L^{8/d}(L⁴)} ‖v‖_{L^{8/d}(L⁴)}`. The theorem
-`TauCeti.WeakDerivStep.eLpNorm_toLpFourL_comp_le` bounds the two factors by the energy norms. -/
+/-- *The convective term in time*: for families $`u(t)` and $`v(t)` in $`H^1_{\sigma}(E)`,
+$`\|B(u, v)\|_{L^{4/d}((H^1_{\sigma})^*)} \le \|u\|_{L^{8/d}(L^4)} \|v\|_{L^{8/d}(L^4)}`. The
+theorem {name}`TauCeti.WeakDerivStep.eLpNorm_toLpFourL_comp_le` bounds the two factors by the energy
+norms.
+-/
 theorem eLpNorm_convectiveForm_comp_le (hu : AEStronglyMeasurable u ν)
     (hv : AEStronglyMeasurable v ν) :
     eLpNorm (fun t ↦ convectiveForm E hd (u t) (v t)) (4 / finrank ℝ E) ν ≤
@@ -199,9 +215,10 @@ theorem eLpNorm_convectiveForm_comp_le (hu : AEStronglyMeasurable u ν)
     (TauCeti.eLpNorm_convectiveForm_comp_le hd (hι.comp_aestronglyMeasurable hu)
       (hι.comp_aestronglyMeasurable hv) (.of_forall fun t ↦ (u t).isSolenoidalOn))
 
-/-- **The convective term of a field in the energy class** in dimension `d ∈ {2, 3, 4}`: if `u(t)`
-and `v(t)` are families in `H¹_σ(E)` that lie in `L^∞(L²)`, with gradients in `L²(L²)`, then
-`B(u, v)` lies in `L^{4/d}((H¹_σ)*)`. The exponent is `2` for `d = 2` and `4 / 3` for `d = 3`. -/
+/-- *The convective term of a field in the energy class* in dimension $`d \in \{2, 3, 4\}`: if
+$`u(t)` and $`v(t)` are families in $`H^1_{\sigma}(E)` that lie in $`L^{\infty}(L^2)`, with
+gradients in $`L^2(L^2)`, then $`B(u, v)` lies in $`L^{4/d}((H^1_{\sigma})^*)`. The exponent is $`2`
+for $`d = 2` and $`4 / 3` for $`d = 3`. -/
 theorem memLp_convectiveForm_comp (hu : AEStronglyMeasurable u ν) (hv : AEStronglyMeasurable v ν)
     (hu2 : MemLp (fun t ↦ (toLpL E 2 volume (u t) : Lp E 2 (volume : Measure E))) ∞ ν)
     (hU : MemLp (fun t ↦ weakFDerivL E 2 volume (u t)) 2 ν)

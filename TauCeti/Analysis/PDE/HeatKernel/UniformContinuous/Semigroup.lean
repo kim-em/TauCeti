@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Analysis.PDE.HeatKernel.UniformContinuous
 public import TauCeti.Analysis.Semigroups.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat semigroup on bounded uniformly continuous functions
 
-Convolution with the heat kernel defines a strongly continuous contraction semigroup on the
-closed subspace `BoundedContinuousFunction.uniformContinuousSubmodule ℝ E F` of bounded uniformly
-continuous functions. Its time-zero value is the identity. This is the supremum-norm setting for
-the heat Cauchy problem with uniformly continuous initial data, rather than the `Lᵖ` setting.
+Convolution with the heat kernel defines a strongly continuous contraction semigroup on the closed
+subspace {name}`BoundedContinuousFunction.uniformContinuousSubmodule` ℝ $`E` $`F` of bounded
+uniformly continuous functions. Its time-zero value is the identity. This is the supremum-norm
+setting for the heat Cauchy problem with uniformly continuous initial data, rather than the $`L^p`
+setting.
 
-`heatSemigroupBUC` bundles the heat regularizations `heatCauchyPotentialBUC` in the semigroup
-interface. The semigroup law follows from convolution associativity and the heat-kernel identity;
-strong continuity follows from uniform attainment of the initial trace. Since the heat kernel has
-mass one, the semigroup fixes the constants (`heatSemigroupBUC_apply_of_eq_const`). The general
-semigroup API then gives continuity of the orbit at every time, generators and Laplace resolvents.
+{forward (full := TauCeti.heatSemigroupBUC)}`heatSemigroupBUC` bundles the heat regularizations
+{name (full := TauCeti.heatCauchyPotentialBUC)}`heatCauchyPotentialBUC` in the semigroup interface.
+The semigroup law follows from convolution associativity and the heat-kernel identity; strong
+continuity follows from uniform attainment of the initial trace. Since the heat kernel has mass one,
+the semigroup fixes the constants
+({forward (full := TauCeti.heatSemigroupBUC_apply_of_eq_const)}`heatSemigroupBUC_apply_of_eq_const`).
+The general semigroup API then gives continuity of the orbit at every time, generators and Laplace
+resolvents.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Chapter II, 2.12 (diffusion on bounded uniformly continuous functions).
 -/
 
@@ -86,8 +93,9 @@ theorem coe_heatSemigroupBUC_of_pos {t : ℝ≥0} (ht : 0 < t)
   rw [heatSemigroupBUC_apply, coe_heatCauchyPotentialBUC,
     coe_heatCauchyPotentialBCF_of_pos (by exact_mod_cast ht)]
 
-/-- **The heat semigroup fixes the constants** on bounded uniformly continuous functions: since the
-heat kernel has mass one, `e^{tΔ} c = c` for every constant `c` and every time `t`. -/
+/-- *The heat semigroup fixes the constants* on bounded uniformly continuous functions: since the
+heat kernel has mass one, $`e^{t\Delta} c = c` for every constant {lean}`c` and every time
+{lean}`t`. -/
 theorem heatSemigroupBUC_apply_of_eq_const {f : uniformContinuousSubmodule ℝ E F} {c : F}
     (hf : (f.val : E → F) = fun _ => c) (t : ℝ≥0) : heatSemigroupBUC t f = f := by
   rcases eq_zero_or_pos t with rfl | ht

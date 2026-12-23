@@ -6,52 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freezing the principal coefficient of a parabolic operator
 
-Let `A` be a principal coefficient field in the bounded parabolic Hölder space `C_b^{α,α/2}` on
-the slab `E × [a, b]`, with values in the continuous linear maps on Hessians, and let `u` be in
-the order-two space `C_b^{2+α,1+α/2}`. Freezing `A` at a constant `A₀` changes the parabolic
-operator `P u = ∂ₜu - A·D_x²u - B·D_xu - C·u` by the principal error `(A - A₀)·D_x²u`, which is
-`spatialOperatorL hα (A - A₀) 0 0 u` (see `parabolicOperatorL_sub_parabolicOperatorL`). This file
-bounds that error in the norm of `C_b^{α,α/2}`.
+Let $`A` be a principal coefficient field in the bounded parabolic Hölder space
+$`C_b^{\alpha,\alpha/2}` on the slab $`E \times [a, b]`, with values in the continuous linear maps
+on Hessians, and let $`u` be in the order-two space $`C_b^{2+\alpha,1+\alpha/2}`. Freezing $`A` at a
+constant $`A_0` changes the parabolic operator
+$`P u = \partial_t u - A\cdot D_x^2u - B\cdot D_x u - C\cdot u` by the principal error
+$`(A - A_0)\cdot D_x^2u`, which is
+{name (full := TauCeti.ParabolicC2HolderSpace.spatialOperatorL)}`spatialOperatorL` applied to hα, A
+- A₀, 0, 0 and u (see
+{name (full := TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_sub_parabolicOperatorL)}`parabolicOperatorL_sub_parabolicOperatorL`).
+This file bounds that error in the norm of $`C_b^{\alpha,\alpha/2}`.
 
-If `‖A - A₀‖ ≤ δ` wherever `D_x²u` does not vanish, then
+If $`\|A - A_0\| \le \delta` wherever $`D_x^2u` does not vanish, then
 
-`‖(A - A₀)·D_x²u‖_{α,par} ≤ δ ‖D_x²u‖_{α,par} + [A]_{α,par} ‖D_x²u‖_∞`.
+$`\|(A - A_0)\cdot D_x^2u\|_{\alpha,\mathrm{par}} \le \delta \|D_x^2u\|_{\alpha,\mathrm{par}} + [A]_{\alpha,\mathrm{par}} \|D_x^2u\|_\infty`.
 
-When `D_x²u` vanishes outside the closed parabolic ball of radius `r` about `z₀` and `A` is frozen
-at `A₀ = A(z₀)`, the Hölder bound on `A` gives `δ = [A]_{α,par} r^α`. Combined with the
-interpolation inequality for the Hessian, for every `ε > 0` this becomes
+When $`D_x^2u` vanishes outside the closed parabolic ball of radius $`r` about $`z_0` and $`A` is
+frozen at $`A_0 = A(z_0)`, the Hölder bound on $`A` gives
+$`\delta = [A]_{\alpha,\mathrm{par}} r^\alpha`. Combined with the interpolation inequality for the
+Hessian, for every $`\varepsilon > 0` this becomes
 
-`‖(A - A(z₀))·D_x²u‖_{α,par} ≤ [A]_{α,par} ((r^α + 2 ε^α) ‖u‖ + 32 ε⁻² ‖u‖_∞)`,
+$`\|(A - A(z_0))\cdot D_x^2u\|_{\alpha,\mathrm{par}} \le [A]_{\alpha,\mathrm{par}} ((r^\alpha + 2 \varepsilon^\alpha) \|u\| + 32 \varepsilon^{-2} \|u\|_\infty)`,
 
-where `‖u‖` is the order-two norm. Hence for `α > 0`, every bound `K` on `[A]_{α,par}` and every
-`η > 0` there are a radius `r₀ > 0` and a constant `C`, depending only on `α`, `K` and `η`, such
-that the frozen error is at most `η ‖u‖ + C ‖u‖_∞` whenever `r ≤ r₀`. The constants are independent
-of the centre `z₀`, the slab and the spaces `E` and `F`. This is the freezing step of the
-localization argument for parabolic Schauder estimates with variable coefficients: the
-constant-coefficient estimate is applied to `u` localized near `z₀`, and the frozen error is
-absorbed.
+where $`\|u\|` is the order-two norm. Hence for $`\alpha > 0`, every bound $`K` on
+$`[A]_{\alpha,\mathrm{par}}` and every $`\eta > 0` there are a radius $`r_0 > 0` and a constant
+$`C`, depending only on $`\alpha`, $`K` and $`\eta`, such that the frozen error is at most
+$`\eta \|u\| + C \|u\|_{\infty}` whenever $`r \le r_0`. The constants are independent of the centre
+$`z_0`, the slab and the spaces $`E` and $`F`. This is the freezing step of the localization
+argument for parabolic Schauder estimates with variable coefficients: the constant-coefficient
+estimate is applied to $`u` localized near $`z_0`, and the frozen error is absorbed.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_le`: the error of freezing a
-  coefficient of small oscillation on the support of the Hessian.
-* `TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le` and
-  `TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le_add`: the error of
-  freezing at the centre of a parabolic ball containing the support of the Hessian, before and
+* {forward}`TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_le`: the error of
+  freezing a coefficient of small oscillation on the support of the Hessian.
+* {forward}`TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le_add`: the error
+  of freezing at the centre of a parabolic ball containing the support of the Hessian, before and
   after interpolation.
-* `TauCeti.ParabolicC2HolderSpace.exists_norm_spatialOperatorL_sub_const_apply_le`: the absorbable
-  form, with a radius and constant uniform in the centre and the slab.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_norm_spatialOperatorL_sub_const_apply_le`: the
+  absorbable form, with a radius and constant uniform in the centre and the slab.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (freezing the coefficients in the interior Schauder estimate).
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996.
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
 -/
 
 public section
@@ -66,7 +74,7 @@ variable {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {hab : a < b}
 
 /-- A local shortcut for the norm on Hessians. Without it, instance search for the operator norm on
-`(E →L[ℝ] E →L[ℝ] F) →L[ℝ] F`, the coefficient space of the second-order term, fails: the norm
+{lean}`(E →L[ℝ] E →L[ℝ] F) →L[ℝ] F`, the coefficient space of the second-order term, fails: the norm
 instance on its domain only arises as a nested instance problem during unification. -/
 local instance instNormedAddCommGroupHessian :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := inferInstance
@@ -83,9 +91,10 @@ private theorem spatialOperatorL_zero_zero (hα : α ≤ 1)
   ext p
   simp
 
-/-- **Freezing a coefficient of small oscillation.** If `‖A - A₀‖ ≤ δ` wherever the Hessian of
-`u` does not vanish, then
-`‖(A - A₀)·D_x²u‖_{α,par} ≤ δ ‖D_x²u‖_{α,par} + [A]_{α,par} ‖D_x²u‖_∞`. -/
+/-- *Freezing a coefficient of small oscillation.* If $`\|A - A_0\| \le \delta` wherever the Hessian
+of {lean}`u` does not vanish, then
+$`\|(A - A_0)\cdot D_x^2u\|_{\alpha,\mathrm{par}} \le \delta \|D_x^2u\|_{\alpha,\mathrm{par}} + [A]_{\alpha,\mathrm{par}} \|D_x^2u\|_\infty`.
+-/
 theorem norm_spatialOperatorL_sub_const_le (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F))
     (A₀ : (E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) (u : ParabolicC2HolderSpace α E F hab) {δ : ℝ≥0}
@@ -111,9 +120,10 @@ theorem norm_spatialOperatorL_sub_const_le (hα : α ≤ 1)
       exact ContinuousLinearMap.norm_id_le
     _ = _ := one_mul _
 
-/-- **Freezing at the centre of a parabolic ball.** If the Hessian of `u` vanishes outside the
-closed parabolic ball of radius `r` about `z₀`, then
-`‖(A - A(z₀))·D_x²u‖_{α,par} ≤ [A]_{α,par} (r^α ‖D_x²u‖_{α,par} + ‖D_x²u‖_∞)`. -/
+/-- *Freezing at the centre of a parabolic ball.* If the Hessian of {lean}`u` vanishes outside the
+closed parabolic ball of radius {lean}`r` about {lean}`z₀`, then
+$`\|(A - A(z_0))\cdot D_x^2u\|_{\alpha,\mathrm{par}} \le [A]_{\alpha,\mathrm{par}} (r^\alpha \|D_x^2u\|_{\alpha,\mathrm{par}} + \|D_x^2u\|_\infty)`.
+-/
 theorem norm_spatialOperatorL_sub_const_apply_le (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F))
     (z₀ : slab (E := E) a b) (u : ParabolicC2HolderSpace α E F hab) {r : ℝ}
@@ -140,9 +150,11 @@ theorem norm_spatialOperatorL_sub_const_apply_le (hα : α ≤ 1)
   · rw [NNReal.coe_mul, hrα]
     ring
 
-/-- **Freezing at the centre of a parabolic ball, after interpolation.** If the Hessian of `u`
-vanishes outside the closed parabolic ball of radius `r` about `z₀`, then for every `ε > 0`
-`‖(A - A(z₀))·D_x²u‖_{α,par} ≤ [A]_{α,par} ((r^α + 2 ε^α) ‖u‖ + 32 ε⁻² ‖u‖_∞)`. -/
+/-- *Freezing at the centre of a parabolic ball, after interpolation.* If the Hessian of {lean}`u`
+vanishes outside the closed parabolic ball of radius {lean}`r` about {lean}`z₀`, then for every
+$`\varepsilon > 0`
+$`\|(A - A(z_0))\cdot D_x^2u\|_{\alpha,\mathrm{par}} \le [A]_{\alpha,\mathrm{par}} ((r^\alpha + 2 \varepsilon^\alpha) \|u\| + 32 \varepsilon^{-2} \|u\|_\infty)`.
+-/
 theorem norm_spatialOperatorL_sub_const_apply_le_add (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F))
     (z₀ : slab (E := E) a b) (u : ParabolicC2HolderSpace α E F hab) {r : ℝ} (hr : 0 ≤ r)
@@ -159,12 +171,12 @@ theorem norm_spatialOperatorL_sub_const_apply_le_add (hα : α ≤ 1)
   refine mul_le_mul_of_nonneg_left ?_ (NNReal.coe_nonneg _)
   nlinarith [mul_le_mul_of_nonneg_left hH hrα, mul_le_mul_of_nonneg_left hsemi hεα]
 
-/-- **Absorbable freezing error.** For `0 < α ≤ 1`, a bound `K` on the Hölder seminorm of the
-principal coefficient and every `η > 0`, there are a radius `r₀ > 0` and a constant `C`, depending
-only on `α`, `K` and `η`, with the following property. On every slab, for every coefficient field
-`A` with `[A]_{α,par} ≤ K`, every centre `z₀` and every `u` whose Hessian vanishes outside the
-closed parabolic ball of radius `r ≤ r₀` about `z₀`,
-`‖(A - A(z₀))·D_x²u‖_{α,par} ≤ η ‖u‖ + C ‖u‖_∞`. -/
+/-- *Absorbable freezing error.* For $`0 < \alpha \le 1`, a bound {lean}`K` on the Hölder seminorm
+of the principal coefficient and every $`\eta > 0`, there are a radius $`r_0 > 0` and a constant
+$`C`, depending only on {lean}`α`, {lean}`K` and {lean}`η`, with the following property. On every
+slab, for every coefficient field $`A` with $`[A]_{\alpha,\mathrm{par}} \le K`, every centre $`z_0`
+and every $`u` whose Hessian vanishes outside the closed parabolic ball of radius $`r \le r_0` about
+$`z_0`, $`\|(A - A(z_0))\cdot D_x^2u\|_{\alpha,\mathrm{par}} \le \eta \|u\| + C \|u\|_\infty`. -/
 theorem exists_norm_spatialOperatorL_sub_const_apply_le (hα₀ : 0 < α) (hα : α ≤ 1) (K : ℝ≥0)
     {η : ℝ} (hη : 0 < η) :
     ∃ r₀ > 0, ∃ C : ℝ, ∀ {a b : ℝ} {hab : a < b}

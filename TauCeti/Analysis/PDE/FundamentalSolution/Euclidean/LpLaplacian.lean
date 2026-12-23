@@ -11,31 +11,35 @@ import TauCeti.Analysis.Distribution.Dirac
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Newtonian singularity has no Laplacian in `Lᵖ`
+# The Newtonian singularity has no Laplacian in $`L^p`
 
-For `n = 1` or `n ≥ 3` the Newtonian kernel `Gₙ` satisfies `-Δ Gₙ = δ₀` in the sense of
-distributions (`TauCeti.integral_laplacian_mul_newtonianKernel`). This file draws the consequence
-for the Laplacian on `Lᵖ(ℝⁿ)` in the sense of distributions (`TauCeti.weakLaplacianLp`): an `Lᵖ`
-function which agrees near a point `a` with a nonzero multiple `c Gₙ(· - a)` of the kernel with pole
-`a` is not in its domain
-(`TauCeti.notMem_domain_weakLaplacianLp_of_ae_eq_mul_newtonianKernel_sub`). Its distributional
-Laplacian is `-c δₐ` near `a`, and a nonzero multiple of a Dirac mass is not a locally integrable
-function (`TauCeti.eq_zero_of_integral_contDiff_smul_eq_apply_smul`).
+For $`n = 1` or $`n \ge 3` the Newtonian kernel $`G_n` satisfies $`-\Delta G_n = \delta_0` in the
+sense of distributions ({name}`TauCeti.integral_laplacian_mul_newtonianKernel`). This file draws the
+consequence for the Laplacian on $`L^p(\mathbb{R}^n)` in the sense of distributions
+({name}`TauCeti.weakLaplacianLp`): an $`L^p` function which agrees near a point $`a` with a nonzero
+multiple $`c G_n(\cdot - a)` of the kernel with pole $`a` is not in its domain
+({forward}`TauCeti.notMem_domain_weakLaplacianLp_of_ae_eq_mul_newtonianKernel_sub`). Its
+distributional Laplacian is $`-c \delta_a` near $`a`, and a nonzero multiple of a Dirac mass is not
+a locally integrable function ({name}`TauCeti.eq_zero_of_integral_contDiff_smul_eq_apply_smul`).
 
-Such functions exist in `Lᵖ` whenever the singularity is `p`-integrable: a bounded cutoff `χ`
-with bounded support makes `χ Gₙ(· - a)` an `Lᵖ` function as soon as `(n - 2) p < n`
-(`TauCeti.memLp_mul_newtonianKernel_sub`), for instance for `p < 3` in dimension three, where
-`G₃(x) = 1 / (4π ‖x‖)`, and for every finite `p` in dimension one. Taking `χ` equal to `1` near
-`a`, the two results together exhibit an element of `Lᵖ(ℝⁿ)` outside the domain of the `Lᵖ`
-Laplacian, which is the domain of the generator of the heat semigroup on `Lᵖ(ℝⁿ)`
-(`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`): for such `p` that domain is a proper
-subspace.
+Such functions exist in $`L^p` whenever the singularity is $`p`-integrable: a bounded cutoff $`\chi`
+with bounded support makes $`\chi G_n(\cdot - a)` an $`L^p` function as soon as $`(n - 2) p < n`
+({forward}`TauCeti.memLp_mul_newtonianKernel_sub`), for instance for $`p < 3` in dimension three,
+where $`G_3(x) = 1 / (4\pi \|x\|)`, and for every finite $`p` in dimension one. Taking $`\chi` equal
+to $`1` near $`a`, the two results together exhibit an element of $`L^p(\mathbb{R}^n)` outside the
+domain of the $`L^p` Laplacian, which is the domain of the generator of the heat semigroup on
+$`L^p(\mathbb{R}^n)`
+({name (scope := "TauCeti.Analysis.PDE.HeatKernel.Generator")}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`):
+for such $`p` that domain is a proper subspace.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.1 (the fundamental solution of
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.1 (the fundamental solution of
   Laplace's equation).
 -/
 
@@ -49,10 +53,11 @@ open scoped ENNReal Distributions Laplacian
 
 variable {n : ℕ}
 
-/-- **An `Lᵖ` function with a Newtonian singularity has no Laplacian in `Lᵖ`.** For `n = 1` or
-`n ≥ 3`, if `f ∈ Lᵖ(ℝⁿ)` agrees almost everywhere near `a` with `c Gₙ(· - a)` for some `c ≠ 0`,
-then `f` is not in the domain of the Laplacian on `Lᵖ` in the sense of distributions: near `a`
-its distributional Laplacian is `-c δₐ`. -/
+/-- *An $`L^p` function with a Newtonian singularity has no Laplacian in $`L^p`.* For $`n = 1` or
+$`n \ge 3`, if $`f \in L^p(\mathbb{R}^n)` agrees almost everywhere near {lean}`a` with
+$`c G_n(\cdot - a)` for some $`c \ne 0`, then {lean}`f` is not in the domain of the Laplacian on
+$`L^p` in the sense of distributions: near {lean}`a` its distributional Laplacian is $`-c \delta_a`.
+-/
 theorem notMem_domain_weakLaplacianLp_of_ae_eq_mul_newtonianKernel_sub (hn : n ≠ 2)
     (hn0 : n ≠ 0) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {f : Lp ℝ p (volume : Measure (EuclideanSpace ℝ (Fin n)))} {a : EuclideanSpace ℝ (Fin n)}
@@ -83,8 +88,9 @@ theorem notMem_domain_weakLaplacianLp_of_ae_eq_mul_newtonianKernel_sub (hn : n �
           (hφ.of_le (by simp)) hφc, smul_eq_mul]
         ring
 
-/-- **A cutoff Newtonian kernel lies in `Lᵖ`.** If `χ` is bounded, almost everywhere strongly
-measurable and has bounded support, and `(n - 2) p < n`, then `χ Gₙ(· - a)` lies in `Lᵖ(ℝⁿ)`. -/
+/-- *A cutoff Newtonian kernel lies in $`L^p`.* If {lean}`χ` is bounded, almost everywhere strongly
+measurable and has bounded support, and $`(n - 2) p < n`, then $`\chi G_n(\cdot - a)` lies in
+$`L^p(\mathbb{R}^n)`. -/
 theorem memLp_mul_newtonianKernel_sub {p : ℝ≥0∞} (hp : p ≠ ∞)
     (hnp : ((n : ℝ) - 2) * p.toReal < n) {χ : EuclideanSpace ℝ (Fin n) → ℝ}
     (hχm : AEStronglyMeasurable χ volume) {M : ℝ} (hχM : ∀ x, ‖χ x‖ ≤ M)

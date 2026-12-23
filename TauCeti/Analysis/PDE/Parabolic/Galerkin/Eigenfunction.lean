@@ -9,55 +9,62 @@ public import TauCeti.Analysis.PDE.Parabolic.Galerkin.Basic
 public import TauCeti.Analysis.PDE.Parabolic.DirichletProblem
 public import TauCeti.Analysis.PDE.Spectrum.Interval.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galerkin approximations on a space spanned by eigenfunctions
 
-Let `ι : V →L[ℝ] H` be the inclusion of a Gelfand triple `V ↪ H ↪ V*`, `A : V →L[ℝ] V*` an
-energy operator and `e : F →L[ℝ] V` a finite-dimensional trial map, injective into the pivot
-space `H`. The Galerkin approximation of the homogeneous equation `u' + A u = 0` is the solution
-`c : ℝ → F` of
+Let $`\iota` (a continuous $`\mathbb{R}`-linear map from $`V` to $`H`) be the inclusion of a Gelfand
+triple $`V \hookrightarrow H \hookrightarrow V^*`, $`A` (a continuous $`\mathbb{R}`-linear map from
+$`V` to $`V^*`) an energy operator and $`e` (a continuous $`\mathbb{R}`-linear map from $`F` to
+$`V`) a finite-dimensional trial map, injective into the pivot space $`H`. The Galerkin
+approximation of the homogeneous equation $`u' + A u = 0` is the solution $`c : \mathbb{R} \to F` of
 
-`⟪ι (e c'(t)), ι (e v)⟫ + A (e (c t)) (e v) = 0` for every `v : F`
+$`\langle \iota(e(c'(t))), \iota(e(v)) \rangle + A(e(c(t)))(e(v)) = 0` for every $`v : F`
 
-(`TauCeti.PDE.existsUnique_galerkinSolution`). When the trial space is spanned by eigenvectors of
-`A` relative to the pivot inner product, `A (e sⱼ) (e v) = κⱼ ⟪ι (e sⱼ), ι (e v)⟫`, the Galerkin
-system decouples: its solution with initial value `∑ⱼ xⱼ sⱼ` at time `t₀` is
+({name}`TauCeti.PDE.existsUnique_galerkinSolution`). When the trial space is spanned by eigenvectors
+of $`A` relative to the pivot inner product,
+$`A(e(s_j))(e(v)) = \kappa_j \langle \iota(e(s_j)), \iota(e(v)) \rangle`, the Galerkin system
+decouples: its solution with initial value $`\sum_j x_j s_j` at time $`t_0` is
 
-`c(t) = ∑ⱼ e^{-κⱼ (t - t₀)} xⱼ sⱼ`
+$`c(t) = \sum_j e^{-\kappa_j (t - t_0)} x_j s_j`
 
-(`TauCeti.PDE.galerkin_iff_eq_sum_exp_smul`). If moreover the eigenvector relation holds against
-every test vector of `V`, not only those of the trial space, then the Galerkin approximation solves
-the full equation `u' + A u = 0` in `V*` (`TauCeti.PDE.gelfandDual_add_eq_zero_of_galerkin`): the
-Galerkin method is exact for initial data in the span of such eigenvectors.
+({forward}`TauCeti.PDE.galerkin_iff_eq_sum_exp_smul`). If moreover the eigenvector relation holds
+against every test vector of $`V`, not only those of the trial space, then the Galerkin
+approximation solves the full equation $`u' + A u = 0` in $`V^*`
+({forward}`TauCeti.PDE.gelfandDual_add_eq_zero_of_galerkin`): the Galerkin method is exact for
+initial data in the span of such eigenvectors.
 
-On the interval `(a, b)`, with `V = H¹₀(a, b)`, `H = L²(a, b)` and `A` the Dirichlet energy
-`∫ u' v'` of `-Δ`, the sine modes `sⱼ = sin ((j + 1) π (x - a) / (b - a))`, `j < m`, are such
-eigenvectors, with eigenvalues `κⱼ = ((j + 1) π / (b - a))²`. Their span is the trial space of
-the Galerkin method for the heat equation built on the Dirichlet eigenbasis, and
+On the interval $`(a, b)`, with $`V = H^1_0(a, b)`, $`H = L^2(a, b)` and $`A` the Dirichlet energy
+$`\int u' v'` of $`-\Delta`, the sine modes $`s_j = \sin ((j + 1) \pi (x - a) / (b - a))`, $`j < m`,
+are such eigenvectors, with eigenvalues $`\kappa_j = ((j + 1) \pi / (b - a))^2`. Their span is the
+trial space of the Galerkin method for the heat equation built on the Dirichlet eigenbasis, and
 
 * the coordinates of the Galerkin approximation in the sine modes are
-  `cⱼ(t) = e^{-κⱼ (t - t₀)} cⱼ(t₀)`
-  (`TauCeti.PDE.galerkin_iff_apply_eq_exp_mul_intervalDomain`);
+  $`c_j(t) = e^{-\kappa_j (t - t_0)} c_j(t_0)`
+  ({forward}`TauCeti.PDE.galerkin_iff_apply_eq_exp_mul_intervalDomain`);
 * the Galerkin approximation agrees with every weak solution of the heat equation
-  `∂ₜu - Δu = 0` with zero boundary values and the same initial value
-  (`TauCeti.PDE.eqOn_valueL_sum_smul_of_galerkin_intervalDomain`).
+  $`\partial_t u - \Delta u = 0` with zero boundary values and the same initial value
+  ({forward}`TauCeti.PDE.eqOn_valueL_sum_smul_of_galerkin_intervalDomain`).
 
-On `(0, π)` with `u₀ = sin x` and any `m ≥ 1`, the initial value is the first trial vector, and
-every Galerkin approximation is the exact solution `u(t) = e^{-t} sin x`.
+On $`(0, \pi)` with $`u_0 = \sin x` and any $`m \ge 1`, the initial value is the first trial vector,
+and every Galerkin approximation is the exact solution $`u(t) = e^{-t} \sin x`.
 
 ## Main declarations
 
-* `TauCeti.PDE.galerkin_iff_eq_sum_exp_smul`: the Galerkin system on a span of eigenvectors.
-* `TauCeti.PDE.gelfandDual_add_eq_zero_of_galerkin`: such a Galerkin approximation solves the
-  full equation.
-* `TauCeti.PDE.galerkin_iff_apply_eq_exp_mul_intervalDomain`,
-  `TauCeti.PDE.eqOn_valueL_sum_smul_of_galerkin_intervalDomain`: the heat equation on an
+* {forward}`TauCeti.PDE.galerkin_iff_eq_sum_exp_smul`: the Galerkin system on a span of
+  eigenvectors.
+* {forward}`TauCeti.PDE.gelfandDual_add_eq_zero_of_galerkin`: such a Galerkin approximation solves
+  the full equation.
+* {forward}`TauCeti.PDE.galerkin_iff_apply_eq_exp_mul_intervalDomain`,
+  {forward}`TauCeti.PDE.eqOn_valueL_sum_smul_of_galerkin_intervalDomain`: the heat equation on an
   interval with the sine modes as trial vectors.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2 (Galerkin approximations, built
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2 (Galerkin approximations, built
   on the Dirichlet eigenbasis).
 -/
 
@@ -77,7 +84,8 @@ variable {V H F J : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [Fintype J]
 
 omit [FiniteDimensional ℝ F] in
-/-- The curve `t ↦ ∑ⱼ e^{-κⱼ (t - t₀)} xⱼ sⱼ` has derivative `∑ⱼ -κⱼ e^{-κⱼ (t - t₀)} xⱼ sⱼ`. -/
+/-- The curve $`t \mapsto \sum_j e^{-\kappa_j (t - t_0)} x_j s_j` has derivative
+$`\sum_j -\kappa_j e^{-\kappa_j (t - t_0)} x_j s_j`. -/
 private theorem hasDerivAt_sum_exp_smul (s : J → F) (κ x : J → ℝ) (t₀ t : ℝ) :
     HasDerivAt (fun t ↦ ∑ j, (Real.exp (-κ j * (t - t₀)) * x j) • s j)
       (∑ j, (-κ j * (Real.exp (-κ j * (t - t₀)) * x j)) • s j) t := by
@@ -87,12 +95,12 @@ private theorem hasDerivAt_sum_exp_smul (s : J → F) (κ x : J → ℝ) (t₀ t
   convert h using 2
   ring
 
-/-- **Galerkin approximations on a span of eigenvectors.** Let the trial vectors `sⱼ` be
+/-- *Galerkin approximations on a span of eigenvectors.* Let the trial vectors $`s_j` be
 eigenvectors of the energy operator relative to the pivot inner product on the trial space:
-`A (e sⱼ) (e v) = κⱼ ⟪ι (e sⱼ), ι (e v)⟫` for every `v`. Then a curve `c` is the Galerkin
-approximation of `u' + A u = 0` with initial value `∑ⱼ xⱼ sⱼ` at time `t₀` exactly when
-`c(t) = ∑ⱼ e^{-κⱼ (t - t₀)} xⱼ sⱼ`: the Galerkin system decouples into the scalar equations
-`cⱼ' = -κⱼ cⱼ`. -/
+$`A(e(s_j))(e(v)) = \kappa_j \langle \iota(e(s_j)), \iota(e(v)) \rangle` for every $`v`. Then a
+curve {lean}`c` is the Galerkin approximation of $`u' + A u = 0` with initial value
+$`\sum_j x_j s_j` at time {lean}`t₀` exactly when $`c(t) = \sum_j e^{-\kappa_j (t - t_0)} x_j s_j`:
+the Galerkin system decouples into the scalar equations $`c_j' = -\kappa_j c_j`. -/
 theorem galerkin_iff_eq_sum_exp_smul (ι : V →L[ℝ] H) (A : V →L[ℝ] StrongDual ℝ V)
     (e : F →L[ℝ] V) (he : Function.Injective (ι.comp e)) {s : J → F} {κ : J → ℝ}
     (hs : ∀ j v, A (e (s j)) (e v) = κ j * ⟪ι (e (s j)), ι (e v)⟫_ℝ) (x : J → ℝ) (t₀ : ℝ)
@@ -117,11 +125,11 @@ theorem galerkin_iff_eq_sum_exp_smul (ι : V →L[ℝ] H) (A : V →L[ℝ] Stron
   · simpa using hc.2.2 t v
   · simpa using hdsol.2.2 t v
 
-/-- **Galerkin approximations on a span of eigenvectors solve the full equation.** Let the trial
-vectors `sⱼ` be eigenvectors of the energy operator against every test vector:
-`A (e sⱼ) w = κⱼ ⟪ι (e sⱼ), ι w⟫` for every `w : V`. Then the Galerkin approximation `c` of
-`u' + A u = 0` with initial value in their span solves the equation in `V*` at every time:
-`ι* ι (e c'(t)) + A (e (c t)) = 0`. -/
+/-- *Galerkin approximations on a span of eigenvectors solve the full equation.* Let the trial
+vectors $`s_j` be eigenvectors of the energy operator against every test vector:
+$`A(e(s_j))(w) = \kappa_j \langle \iota(e(s_j)), \iota(w) \rangle` for every $`w : V`. Then the
+Galerkin approximation {lean}`c` of $`u' + A u = 0` with initial value in their span solves the
+equation in $`V^*` at every time: $`\iota^* \iota(e(c'(t))) + A(e(c(t))) = 0`. -/
 theorem gelfandDual_add_eq_zero_of_galerkin (ι : V →L[ℝ] H) (A : V →L[ℝ] StrongDual ℝ V)
     (e : F →L[ℝ] V) (he : Function.Injective (ι.comp e)) {s : J → F} {κ : J → ℝ}
     (hs : ∀ j w, A (e (s j)) w = κ j * ⟪ι (e (s j)), ι w⟫_ℝ) {x : J → ℝ} {t₀ : ℝ}
@@ -146,7 +154,7 @@ attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpac
 
 variable {a b : ℝ} {m : ℕ} {s : Fin m → W1p0 volume (intervalDomain a b) 2}
 
-/-- The trial map `x ↦ ∑ⱼ xⱼ sⱼ` of a finite family in `H¹₀(a, b)`. -/
+/-- The trial map $`x \mapsto \sum_j x_j s_j` of a finite family in $`H^1_0(a, b)`. -/
 private def trialL (s : Fin m → W1p0 volume (intervalDomain a b) 2) :
     (Fin m → ℝ) →L[ℝ] W1p0 volume (intervalDomain a b) 2 :=
   (Fintype.linearCombination ℝ s).toContinuousLinearMap
@@ -154,7 +162,7 @@ private def trialL (s : Fin m → W1p0 volume (intervalDomain a b) 2) :
 private theorem trialL_apply (x : Fin m → ℝ) : trialL s x = ∑ j, x j • s j :=
   Fintype.linearCombination_apply ℝ s x
 
-/-- The sine modes are linearly independent in `L²(a, b)`, so the trial map is injective into the
+/-- The sine modes are linearly independent in $`L^2(a, b)`, so the trial map is injective into the
 pivot space. -/
 private theorem injective_valueL_comp_trialL (hab : a < b)
     (hs : ∀ j : Fin m, W1p.value (s j : W1p volume (intervalDomain a b) 2)
@@ -182,8 +190,8 @@ private theorem injective_valueL_comp_trialL (hab : a < b)
   ext x
   simp [trialL_apply, Fintype.linearCombination_apply]
 
-/-- The trial vectors `sⱼ` are eigenvectors of the Dirichlet energy of `-Δ` against every test
-vector of `H¹₀(a, b)`, with eigenvalues `((j + 1) π / (b - a))²`. -/
+/-- The trial vectors $`s_j` are eigenvectors of the Dirichlet energy of $`-\Delta` against every
+test vector of $`H^1_0(a, b)`, with eigenvalues $`((j + 1) \pi / (b - a))^2`. -/
 private theorem energyFormH1L0_trialL_single (hab : a < b)
     (hs : ∀ j : Fin m, W1p.value (s j : W1p volume (intervalDomain a b) 2)
       =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -197,7 +205,7 @@ private theorem energyFormH1L0_trialL_single (hab : a < b)
   exact energyFormH1_eq_of_value_ae_eq_sin hab _ (hs j) w
 
 /-- The Galerkin equation in the sine modes, tested against the trial space, in the form of
-`TauCeti.PDE.galerkin_iff_eq_sum_exp_smul`. -/
+{name}`TauCeti.PDE.galerkin_iff_eq_sum_exp_smul`. -/
 private theorem galerkin_trialL_iff (c : ℝ → Fin m → ℝ) :
     (∀ t (v : Fin m → ℝ),
       ⟪W1p0.valueL (trialL s (deriv c t)), W1p0.valueL (trialL s v)⟫_ℝ +
@@ -212,15 +220,17 @@ private theorem galerkin_trialL_iff (c : ℝ → Fin m → ℝ) :
               W1p volume (intervalDomain a b) 2) = 0 := by
   simp only [trialL_apply, energyFormH1L0_apply]
 
-/-- **The Galerkin system of the heat equation in the sine modes.** On the interval `(a, b)` let
-the trial vectors `sⱼ ∈ H¹₀(a, b)`, `j < m`, be the sine modes
-`sin ((j + 1) π (x - a) / (b - a))`. A curve of coordinates `c : ℝ → ℝᵐ` is a Galerkin
-approximation of the heat equation `∂ₜu - Δu = 0` with zero boundary values, that is
+/-- *The Galerkin system of the heat equation in the sine modes.* On the interval $`(a, b)` let the
+trial vectors $`s_j \in H^1_0(a, b)`, $`j < m`, be the sine modes
+$`\sin ((j + 1) \pi (x - a) / (b - a))`. A curve of coordinates $`c : \mathbb{R} \to \mathbb{R}^m`
+is a Galerkin approximation of the heat equation $`\partial_t u - \Delta u = 0` with zero boundary
+values, that is
 
-`∫ ∂ₜuₘ v + ∫ ∂ₓuₘ ∂ₓv = 0` for every `v` in the span of the `sⱼ`, `uₘ(t) = ∑ⱼ cⱼ(t) sⱼ`,
+$`\int \partial_t u_m v + \int \partial_x u_m \partial_x v = 0` for every $`v` in the span of the
+$`s_j`, $`u_m(t) = \sum_j c_j(t) s_j`,
 
 exactly when each coordinate decays at its own rate:
-`cⱼ(t) = e^{-((j + 1) π / (b - a))² (t - t₀)} cⱼ(t₀)`. -/
+$`c_j(t) = e^{-((j + 1) \pi / (b - a))^2 (t - t_0)} c_j(t_0)`. -/
 theorem galerkin_iff_apply_eq_exp_mul_intervalDomain (hab : a < b)
     (hs : ∀ j : Fin m, W1p.value (s j : W1p volume (intervalDomain a b) 2)
       =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -244,17 +254,17 @@ theorem galerkin_iff_apply_eq_exp_mul_intervalDomain (hab : a < b)
   · funext t j
     simp [Finset.sum_apply, Pi.single_apply, h t j]
 
-/-- **Galerkin approximations of the heat equation in the sine modes are exact.** On the interval
-`(a, b)` let the trial vectors `sⱼ ∈ H¹₀(a, b)`, `j < m`, be the sine modes
-`sin ((j + 1) π (x - a) / (b - a))`, and let `uₘ(t) = ∑ⱼ cⱼ(t) sⱼ` be a Galerkin approximation of
-the heat equation `∂ₜu - Δu = 0` with zero boundary values, as in
-`TauCeti.PDE.galerkin_iff_apply_eq_exp_mul_intervalDomain`. Then every weak solution of the heat
-equation on `(t₀, t₁) × (a, b)` with zero boundary values and initial value `uₘ(t₀)`, in the sense
-of `TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, agrees with `uₘ`: its
-continuous `L²(a, b)`-valued representative is `uₘ(t)` on `[t₀, t₁]`.
+/-- *Galerkin approximations of the heat equation in the sine modes are exact.* On the interval
+$`(a, b)` let the trial vectors $`s_j \in H^1_0(a, b)`, $`j < m`, be the sine modes
+$`\sin ((j + 1) \pi (x - a) / (b - a))`, and let $`u_m(t) = \sum_j c_j(t) s_j` be a Galerkin
+approximation of the heat equation $`\partial_t u - \Delta u = 0` with zero boundary values, as in
+{name}`TauCeti.PDE.galerkin_iff_apply_eq_exp_mul_intervalDomain`. Then every weak solution of the
+heat equation on $`(t_0, t_1) \times (a, b)` with zero boundary values and initial value
+$`u_m(t_0)`, in the sense of {name}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`,
+agrees with $`u_m`: its continuous $`L^2(a, b)`-valued representative is $`u_m(t)` on $`[t_0, t_1]`.
 
-On `(0, π)` with initial value `sin x = s₀`, for any `m ≥ 1`, every Galerkin approximation is
-therefore the exact solution `u(t) = e^{-(t - t₀)} sin x`. -/
+On $`(0, \pi)` with initial value $`\sin x = s_0`, for any $`m \ge 1`, every Galerkin approximation
+is therefore the exact solution $`u(t) = e^{-(t - t_0)} \sin x`. -/
 theorem eqOn_valueL_sum_smul_of_galerkin_intervalDomain (hab : a < b)
     (hs : ∀ j : Fin m, W1p.value (s j : W1p volume (intervalDomain a b) 2)
       =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]

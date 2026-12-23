@@ -6,55 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.InitialData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward parabolic operators and time reversal
 
-For coefficient fields `A`, `B`, `C` in `C_b^{α,α/2}` on the slab `E × [a, b]`, this file defines
-the backward parabolic operator `P_back u = ∂ₜu + A·D_x²u + B·D_xu + C·u` as a bounded linear map
-from `C_b^{2+α,1+α/2}` (`ParabolicC2HolderSpace`) to `C_b^{α,α/2}`, and shows that time reversal
-turns backward problems with terminal data into forward problems with initial data.
+For coefficient fields $`A`, $`B`, $`C` in $`C_b^{\alpha,\alpha/2}` on the slab $`E \times [a, b]`,
+this file defines the backward parabolic operator
+$`P_{\mathrm{back}} u = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` as a bounded
+linear map from $`C_b^{2+\alpha,1+\alpha/2}`
+({forward_lean (ns := TauCeti.ParabolicC2HolderSpace)}`ParabolicC2HolderSpace`) to
+$`C_b^{\alpha,\alpha/2}`, and shows that time reversal turns backward problems with terminal data
+into forward problems with initial data.
 
-Let `R (x, s) = (x, T - s)`, mapping `E × [T - b, T - a]` onto `E × [a, b]`, and put `v = u ∘ R`,
-`A_R = A ∘ R`, `B_R = B ∘ R`, `C_R = C ∘ R`. Since `R` keeps the spatial derivatives and negates the
-time derivative, the forward operator `P_R = ∂ₜ - A_R·D_x² - B_R·D_x - C_R` satisfies
-`P_R v = -(P_back u) ∘ R`. Hence `P_back u = g` if and only if `P_R v = -g ∘ R`, and the initial
-trace of `v` at `T - b` is the terminal trace of `u` at `b`. Consequently the terminal-data map
-`u ↦ (P_back u, u(·, b))` is bijective exactly when the initial-data map
-`v ↦ (P_R v, v(·, T - b))` of the reversed forward problem is.
+Let $`R(x, s) = (x, T - s)`, mapping $`E \times [T - b, T - a]` onto $`E \times [a, b]`, and put
+$`v = u \circ R`, $`A_R = A \circ R`, $`B_R = B \circ R`, $`C_R = C \circ R`. Since $`R` keeps the
+spatial derivatives and negates the time derivative, the forward operator
+$`P_R = \partial_t - A_R \cdot D_x^2 - B_R \cdot D_x - C_R` satisfies
+$`P_R v = -(P_{\mathrm{back}} u) \circ R`. Hence $`P_{\mathrm{back}} u = g` if and only if
+$`P_R v = -g \circ R`, and the initial trace of $`v` at $`T - b` is the terminal trace of $`u` at
+$`b`. Consequently the terminal-data map $`u \mapsto (P_{\mathrm{back}} u, u(\cdot, b))` is
+bijective exactly when the initial-data map $`v \mapsto (P_R v, v(\cdot, T - b))` of the reversed
+forward problem is.
 
-On `ℝⁿ = EuclideanSpace ℝ ι` with scalar coefficients `aⁱʲ`, `bⁱ`, `c`, the forward comparison
-principle then yields the backward one: for degenerate elliptic `a` and `c ≤ γ` with `0 ≤ γ`,
-`P_back u ≥ -K` and `u(·, t₁) ≤ M`, where `0 ≤ M` and `0 ≤ K`, imply
-`u(x, t) ≤ exp (γ (t₁ - t)) (M + (t₁ - t) K)`, with the two-sided bound and uniqueness for the
-terminal-value problem.
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` with scalar coefficients
+$`a^{ij}`, $`b^i`, $`c`, the forward comparison principle then yields the backward one: for
+degenerate elliptic $`a` and $`c \le \gamma` with $`0 \le \gamma`, $`P_{\mathrm{back}} u \ge -K` and
+$`u(\cdot, t_1) \le M`, where $`0 \le M` and $`0 \le K`, imply
+$`u(x, t) \le \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`, with the two-sided bound and uniqueness
+for the terminal-value problem.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL`: the operator `P_back = ∂ₜ + L`.
-* `TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_timeReverseLIE`: `P_R v = -(P_back u) ∘ R`.
-* `TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL_eq_iff`:
-  `P_back u = g ↔ P_R v = -g ∘ R`.
-* `TauCeti.ParabolicC2HolderSpace.bijective_backwardParabolicOperatorL_prod_spatialTraceL_iff`: the
-  terminal-data map is bijective iff the reversed initial-data map is.
-* `TauCeti.ParabolicC2HolderSpace.hasDerivAt_timeSlice_const_sub`: a time slice read backward
-  from the terminal time has the negated time derivative as its ordinary derivative.
-* `TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_compLipschitzL_euclidean`: reversing the
-  scalar coefficients in time commutes with assembling the Euclidean operator.
-* `TauCeti.ParabolicC2HolderSpace.continuous_euclideanBackwardParabolicOperatorL`: the Euclidean
-  backward operator depends continuously on its coefficients in operator norm, being the forward
-  operator with negated coefficients
-  (`euclideanBackwardParabolicOperatorL_eq_euclideanParabolicOperatorL_neg`).
-* `TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL` with the terminal-value
-  bounds `le_exp_mul_mul_add_mul_of_le_euclideanBackwardParabolicOperatorL`,
-  `abs_le_exp_mul_mul_add_mul_of_abs_euclideanBackwardParabolicOperatorL_le` and uniqueness
-  `eq_of_euclideanBackwardParabolicOperatorL_eq`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL`: the operator
+  $`P_{\mathrm{back}} = \partial_t + L`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_timeReverseLIE`:
+  $`P_R v = -(P_{\mathrm{back}} u) \circ R`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL_eq_iff`:
+  $`P_{\mathrm{back}} u = g \iff P_R v = -g \circ R`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.bijective_backwardParabolicOperatorL_prod_spatialTraceL_iff`:
+  the terminal-data map is bijective iff the reversed initial-data map is.
+* {forward}`TauCeti.ParabolicC2HolderSpace.hasDerivAt_timeSlice_const_sub`: a time slice read
+  backward from the terminal time has the negated time derivative as its ordinary derivative.
+* {forward}`TauCeti.ParabolicC2HolderSpace.parabolicOperatorL_compLipschitzL_euclidean`: reversing
+  the scalar coefficients in time commutes with assembling the Euclidean operator.
+* {forward}`TauCeti.ParabolicC2HolderSpace.continuous_euclideanBackwardParabolicOperatorL`: the
+  Euclidean backward operator depends continuously on its coefficients in operator norm, being the
+  forward operator with negated coefficients
+  ({forward (full := TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL_eq_euclideanParabolicOperatorL_neg)}`euclideanBackwardParabolicOperatorL_eq_euclideanParabolicOperatorL_neg`).
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL` with the
+  terminal-value bounds
+  {forward (full := TauCeti.ParabolicC2HolderSpace.le_exp_mul_mul_add_mul_of_le_euclideanBackwardParabolicOperatorL)}`le_exp_mul_mul_add_mul_of_le_euclideanBackwardParabolicOperatorL`,
+  {forward (full := TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_mul_add_mul_of_abs_euclideanBackwardParabolicOperatorL_le)}`abs_le_exp_mul_mul_add_mul_of_abs_euclideanBackwardParabolicOperatorL_le`
+  and uniqueness
+  {forward (full := TauCeti.ParabolicC2HolderSpace.eq_of_euclideanBackwardParabolicOperatorL_eq)}`eq_of_euclideanBackwardParabolicOperatorL_eq`.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Chapter 4.
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2, Section 4.
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2, Section 4.
 -/
 
 public section
@@ -69,7 +82,7 @@ variable {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- A local shortcut for the norm on Hessians; see the same shortcut in the file defining
-`parabolicOperatorL`, whose coefficient space needs it for instance search. -/
+{name}`parabolicOperatorL`, whose coefficient space needs it for instance search. -/
 local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := inferInstance
 /-- A local shortcut for scalar operations on Hessians, needed for the same reason. -/
 local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) := inferInstance
@@ -80,8 +93,10 @@ section Backward
 
 variable {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- The backward parabolic operator `P_back u = ∂ₜu + A·D_x²u + B·D_xu + C·u` with coefficient
-fields in `C_b^{α,α/2}`, as a continuous linear map from `C_b^{2+α,1+α/2}` to `C_b^{α,α/2}`. -/
+/-- The backward parabolic operator
+$`P_{\mathrm{back}} u = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` with coefficient
+fields in $`C_b^{\alpha,\alpha/2}`, as a continuous linear map from $`C_b^{2+\alpha,1+\alpha/2}` to
+$`C_b^{\alpha,\alpha/2}`. -/
 def backwardParabolicOperatorL (hα : α ≤ 1)
     (A : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F))
     (B : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] F) →L[ℝ] F))
@@ -106,15 +121,17 @@ theorem backwardParabolicOperatorL_apply (u : ParabolicC2HolderSpace α E F ht)
         C p (u p)) := by
   simp [backwardParabolicOperatorL]
 
-/-- **The operator bound for the backward operator.**
-`‖P_back‖ ≤ 1 + ‖A‖ + 24 (‖B‖ + ‖C‖)`, uniformly over the spaces and the slab. -/
+/-- *The operator bound for the backward operator.*
+$`\|P_{\mathrm{back}}\| \le 1 + \|A\| + 24 (\|B\| + \|C\|)`, uniformly over the spaces and the slab.
+-/
 theorem norm_backwardParabolicOperatorL_le :
     ‖backwardParabolicOperatorL (ht := ht) hα A B C‖ ≤ 1 + ‖A‖ + 24 * (‖B‖ + ‖C‖) := by
   rw [backwardParabolicOperatorL_def, add_assoc]
   exact (norm_add_le _ _).trans (add_le_add norm_timeDerivL_le_one (norm_spatialOperatorL_le hα))
 
-/-- **Lipschitz dependence on the coefficients.** In operator norm,
-`‖P_back_{A,B,C} - P_back_{A',B',C'}‖ ≤ ‖A - A'‖ + 24 (‖B - B'‖ + ‖C - C'‖)`. -/
+/-- *Lipschitz dependence on the coefficients.* In operator norm,
+$`\|P_{\mathrm{back}, A,B,C} - P_{\mathrm{back}, A',B',C'}\| \le \|A - A'\| + 24 (\|B - B'\| + \|C - C'\|)`.
+-/
 theorem norm_backwardParabolicOperatorL_sub_le :
     ‖backwardParabolicOperatorL (ht := ht) hα A B C - backwardParabolicOperatorL hα A' B' C'‖ ≤
       ‖A - A'‖ + 24 * (‖B - B'‖ + ‖C - C'‖) := by
@@ -133,9 +150,9 @@ variable {a b a' b' T : ℝ} {hab : a < b} {ha : a' = T - b} {hb : b' = T - a} (
   {B : HolderSpace α (slab (E := E) a b) ((E →L[ℝ] F) →L[ℝ] F)}
   {C : HolderSpace α (slab (E := E) a b) (F →L[ℝ] F)}
 
-/-- **Time reversal of the backward operator.** With `R (x, s) = (x, T - s)` and `v = u ∘ R`,
-the forward operator with the reversed coefficients `A ∘ R`, `B ∘ R`, `C ∘ R` satisfies
-`P_R v = -(P_back u) ∘ R`. -/
+/-- *Time reversal of the backward operator.* With $`R(x, s) = (x, T - s)` and $`v = u \circ R`, the
+forward operator with the reversed coefficients $`A \circ R`, $`B \circ R`, $`C \circ R` satisfies
+$`P_R v = -(P_{\mathrm{back}} u) \circ R`. -/
 theorem parabolicOperatorL_timeReverseLIE (u : ParabolicC2HolderSpace α E F hab) :
     parabolicOperatorL hα
         (HolderSpace.compLipschitzL _ (slabTimeReverse T ha hb).isometry.lipschitzWith A)
@@ -150,9 +167,10 @@ theorem parabolicOperatorL_timeReverseLIE (u : ParabolicC2HolderSpace α E F hab
     HolderSpace.compLipschitzL_apply, HolderSpace.neg_apply, backwardParabolicOperatorL_apply]
   abel
 
-/-- **Backward problems are reversed forward problems.** With `R (x, s) = (x, T - s)`,
-`P_back u = g` holds if and only if the time reversal `v = u ∘ R` solves the forward equation
-`P_R v = -g ∘ R` with the reversed coefficients `A ∘ R`, `B ∘ R`, `C ∘ R`. -/
+/-- *Backward problems are reversed forward problems.* With $`R(x, s) = (x, T - s)`,
+$`P_{\mathrm{back}} u = g` holds if and only if the time reversal $`v = u \circ R` solves the
+forward equation $`P_R v = -g \circ R` with the reversed coefficients $`A \circ R`, $`B \circ R`,
+$`C \circ R`. -/
 theorem backwardParabolicOperatorL_eq_iff (u : ParabolicC2HolderSpace α E F hab)
     (g : HolderSpace α (slab (E := E) a b) F) :
     backwardParabolicOperatorL hα A B C u = g ↔
@@ -169,11 +187,11 @@ theorem backwardParabolicOperatorL_eq_iff (u : ParabolicC2HolderSpace α E F hab
     w ((slabTimeReverse T ha hb).symm q)) h
   simpa only [HolderSpace.compLipschitzL_apply, IsometryEquiv.apply_symm_apply] using hq
 
-/-- **Solvability of the terminal-value problem by time reversal.** With
-`R (x, s) = (x, T - s)`, the terminal-data map `u ↦ (P_back u, u(·, b))` of the backward problem
-on `E × [a, b]` is bijective if and only if the initial-data map `v ↦ (P_R v, v(·, T - b))` of
-the forward problem on `E × [T - b, T - a]` with the reversed coefficients `A ∘ R`, `B ∘ R`,
-`C ∘ R` is bijective. -/
+/-- *Solvability of the terminal-value problem by time reversal.* With $`R(x, s) = (x, T - s)`, the
+terminal-data map $`u \mapsto (P_{\mathrm{back}} u, u(\cdot, b))` of the backward problem on
+$`E \times [a, b]` is bijective if and only if the initial-data map
+$`v \mapsto (P_R v, v(\cdot, T - b))` of the forward problem on $`E \times [T - b, T - a]` with the
+reversed coefficients $`A \circ R`, $`B \circ R`, $`C \circ R` is bijective. -/
 theorem bijective_backwardParabolicOperatorL_prod_spatialTraceL_iff :
     Function.Bijective ((backwardParabolicOperatorL (ht := hab) hα A B C).prod
         (spatialTraceL ⟨b, right_mem_Icc.2 hab.le⟩)) ↔
@@ -207,9 +225,9 @@ theorem bijective_backwardParabolicOperatorL_prod_spatialTraceL_iff :
   rw [← Function.Bijective.of_comp_iff' hΦb, ← hcomp,
     Function.Bijective.of_comp_iff _ (timeReverseLIE T ha hb).bijective]
 
-/-- At an interior remaining time `τ ∈ (0, t₁ - t₀)`, the time slice through `x` read backward
-from `t₁`, `σ ↦ u (x, t₁ - σ)`, has the negated recorded time derivative `-∂ₜu (x, t₁ - τ)` as its
-ordinary derivative. -/
+/-- At an interior remaining time $`\tau \in (0, t_1 - t_0)`, the time slice through {lean}`x` read
+backward from {lean}`t₁`, $`\sigma \mapsto u (x, t_1 - \sigma)`, has the negated recorded time
+derivative $`-\partial_t u(x, t_1 - \tau)` as its ordinary derivative. -/
 theorem hasDerivAt_timeSlice_const_sub {t₀ t₁ : ℝ} {ht : t₀ < t₁}
     (u : ParabolicC2HolderSpace α E F ht) (x : E) {τ : ℝ} (h : τ ∈ Ioo 0 (t₁ - t₀)) :
     HasDerivAt (fun σ ↦ u (slabMk x (projIcc t₀ t₁ ht.le (t₁ - σ))))
@@ -229,14 +247,14 @@ section SelfReversal
 
 variable {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- Time reversal about `t₀ + t₁` exchanges the endpoints `t₀` and `t₁`, so it maps the slab
-`E × [t₀, t₁]` onto itself. -/
+/-- Time reversal about $`t_0 + t_1` exchanges the endpoints {lean}`t₀` and {lean}`t₁`, so it maps
+the slab $`E \times [t_0, t_1]` onto itself. -/
 private theorem left_eq_add_sub : t₀ = t₀ + t₁ - t₁ := by ring
 
 private theorem right_eq_add_sub : t₁ = t₀ + t₁ - t₀ := by ring
 
-/-- The time reversal of `u` about `t₀ + t₁` evaluated at the initial time `t₀` is `u` at the
-terminal time `t₁`. -/
+/-- The time reversal of {lean}`u` about $`t_0 + t_1` evaluated at the initial time {lean}`t₀` is
+{lean}`u` at the terminal time {lean}`t₁`. -/
 private theorem timeReverseLIE_slabMk_left
     (u : ParabolicC2HolderSpace α E F ht) (x : E) :
     timeReverseLIE (t₀ + t₁) left_eq_add_sub right_eq_add_sub u
@@ -244,7 +262,8 @@ private theorem timeReverseLIE_slabMk_left
       u (slabMk x ⟨t₁, right_mem_Icc.2 ht.le⟩) := by
   rw [timeReverseLIE_apply, slabTimeReverse_slabMk, iccTimeReverse_left _ _ _ ht.le]
 
-/-- The time reversal of `u` about `t₀ + t₁`, evaluated at the reversal of `p`, is `u p`. -/
+/-- The time reversal of {lean}`u` about $`t_0 + t_1`, evaluated at the reversal of {lean}`p`, is
+{lean}`u p`. -/
 private theorem timeReverseLIE_symm_apply
     (u : ParabolicC2HolderSpace α E F ht)
     (p : slab (E := E) t₀ t₁) :
@@ -253,8 +272,8 @@ private theorem timeReverseLIE_symm_apply
   rw [timeReverseLIE_apply, IsometryEquiv.apply_symm_apply]
 
 omit [NormedSpace ℝ E] in
-/-- The time elapsed since `t₀` at the reversal of `p` is the time remaining from `p` to the
-terminal time `t₁`. -/
+/-- The time elapsed since {lean}`t₀` at the reversal of {lean}`p` is the time remaining from
+{lean}`p` to the terminal time {lean}`t₁`. -/
 private theorem slabTime_slabTimeReverse_symm_sub (p : slab (E := E) t₀ t₁) :
     (slabTime ((slabTimeReverse (t₀ + t₁) left_eq_add_sub right_eq_add_sub).symm p) : ℝ) - t₀ =
       t₁ - slabTime p := by
@@ -269,9 +288,11 @@ section Euclidean
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- The backward parabolic operator `P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u` on
-`ℝⁿ = EuclideanSpace ℝ ι` with scalar coefficients `aⁱʲ`, `bⁱ`, `c` in `C_b^{α,α/2}`, as a
-continuous linear map from `C_b^{2+α,1+α/2}` to `C_b^{α,α/2}`. -/
+/-- The backward parabolic operator
+$`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u` on
+$`\mathbb{R}^n` = {lean}`EuclideanSpace ℝ ι` with scalar coefficients $`a^{ij}`, $`b^i`, {lean}`c`
+in $`C_b^{\alpha,\alpha/2}`, as a continuous linear map from $`C_b^{2+\alpha,1+\alpha/2}` to
+$`C_b^{\alpha,\alpha/2}`. -/
 def euclideanBackwardParabolicOperatorL (hα : α ≤ 1)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -305,7 +326,8 @@ theorem euclideanBackwardParabolicOperatorL_apply
   simp [euclideanBackwardParabolicOperatorL]
 
 /-- The backward operator is the forward operator with negated coefficients:
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = ∂ₜu - (-aⁱʲ) ∂ᵢ∂ⱼu - (-bⁱ) ∂ᵢu - (-c) u`. -/
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = \partial_t u - (-a^{ij}) \partial_i \partial_j u - (-b^i) \partial_i u - (-c) u`.
+-/
 theorem euclideanBackwardParabolicOperatorL_eq_euclideanParabolicOperatorL_neg
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
     {b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
@@ -326,9 +348,9 @@ theorem continuous_euclideanBackwardParabolicOperatorL :
   simp_rw [euclideanBackwardParabolicOperatorL_eq_euclideanParabolicOperatorL_neg]
   exact (continuous_euclideanParabolicOperatorL hα).comp continuous_neg
 
-/-- **Time reversal of the Euclidean backward operator.** With `R (x, s) = (x, T - s)` and
-`v = u ∘ R`, the forward operator with the reversed coefficients `aⁱʲ ∘ R`, `bⁱ ∘ R`, `c ∘ R`
-satisfies `P_R v = -(P_back u) ∘ R`. -/
+/-- *Time reversal of the Euclidean backward operator.* With $`R(x, s) = (x, T - s)` and
+$`v = u \circ R`, the forward operator with the reversed coefficients $`a^{ij} \circ R`,
+$`b^i \circ R`, $`c \circ R` satisfies $`P_R v = -(P_{\mathrm{back}} u) \circ R`. -/
 theorem euclideanParabolicOperatorL_timeReverseLIE {a b a' b' T : ℝ} {hab : a < b}
     {ha : a' = T - b} {hb : b' = T - a}
     {A : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) a b) ℝ}
@@ -351,9 +373,10 @@ theorem euclideanParabolicOperatorL_timeReverseLIE {a b a' b' T : ℝ} {hab : a 
     euclideanBackwardParabolicOperatorL_apply]
   ring
 
-/-- **Time reversal of the Euclidean coefficients.** With `R (x, s) = (x, T - s)`, the forward
-operator built from the reversed assembled coefficients `A ∘ R`, `B ∘ R`, `C ∘ R` is the Euclidean
-operator with the reversed scalar coefficients `aⁱʲ ∘ R`, `bⁱ ∘ R`, `c ∘ R`. -/
+/-- *Time reversal of the Euclidean coefficients.* With $`R(x, s) = (x, T - s)`, the forward
+operator built from the reversed assembled coefficients $`A \circ R`, $`B \circ R`, $`C \circ R` is
+the Euclidean operator with the reversed scalar coefficients $`a^{ij} \circ R`, $`b^i \circ R`,
+$`c \circ R`. -/
 theorem parabolicOperatorL_compLipschitzL_euclidean {a b a' b' T : ℝ} (hab : a < b)
     {ha : a' = T - b} {hb : b' = T - a}
     (A : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) a b) ℝ)
@@ -375,8 +398,8 @@ theorem parabolicOperatorL_compLipschitzL_euclidean {a b a' b' T : ℝ} (hab : a
   ext u p
   simp [parabolicOperatorL_apply, HolderSpace.compLipschitzL_apply]
 
-/-- Uniform ellipticity of the coefficients `aⁱʲ` passes to the precomposed coefficients
-`aⁱʲ ∘ g`, with the same constant. -/
+/-- Uniform ellipticity of the coefficients $`a^{ij}` passes to the precomposed coefficients
+$`a^{ij} \circ g`, with the same constant. -/
 theorem mul_norm_sq_le_toQuadraticForm'_compLipschitzL {X : Type*} [MetricSpace X]
     {K : ℝ≥0} {g : X → slab (E := EuclideanSpace ℝ ι) t₀ t₁} (hg : LipschitzWith K g)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ} {lam : ℝ}
@@ -391,10 +414,10 @@ variable {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t�
   {b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
   {c : HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ}
 
-/-- **The one-sided a priori bound for the terminal-value problem.** Let `a` be degenerate
-elliptic and `c ≤ γ` with `0 ≤ γ`. If `u ∈ C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` satisfies
-`P_back u ≥ -K` and `u(·, t₁) ≤ M` with `0 ≤ M` and `0 ≤ K`, then
-`u(x, t) ≤ exp (γ (t₁ - t)) (M + (t₁ - t) K)`. -/
+/-- *The one-sided a priori bound for the terminal-value problem.* Let {lean}`a` be degenerate
+elliptic and $`c \le \gamma` with $`0 \le \gamma`. If $`u \in C_b^{2+\alpha,1+\alpha/2}` on
+$`\mathbb{R}^n \times [t_0, t_1]` satisfies $`P_{\mathrm{back}} u \ge -K` and $`u(\cdot, t_1) \le M`
+with $`0 \le M` and $`0 \le K`, then $`u(x, t) \le \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`. -/
 theorem le_exp_mul_mul_add_mul_of_le_euclideanBackwardParabolicOperatorL
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {γ : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ) {M K : ℝ} (hM : 0 ≤ M) (hK : 0 ≤ K)
@@ -421,9 +444,10 @@ theorem le_exp_mul_mul_add_mul_of_le_euclideanBackwardParabolicOperatorL
     ((slabTimeReverse (t₀ + t₁) left_eq_add_sub right_eq_add_sub).symm p)
   rwa [timeReverseLIE_symm_apply, slabTime_slabTimeReverse_symm_sub] at h
 
-/-- **The a priori bound for the terminal-value problem.** Let `a` be degenerate elliptic and
-`c ≤ γ` with `0 ≤ γ`. If `u ∈ C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` satisfies `|P_back u| ≤ K` and
-`|u(·, t₁)| ≤ M`, then `|u(x, t)| ≤ exp (γ (t₁ - t)) (M + (t₁ - t) K)`. -/
+/-- *The a priori bound for the terminal-value problem.* Let {lean}`a` be degenerate elliptic and
+$`c \le \gamma` with $`0 \le \gamma`. If $`u \in C_b^{2+\alpha,1+\alpha/2}` on
+$`\mathbb{R}^n \times [t_0, t_1]` satisfies $`|P_{\mathrm{back}} u| \le K` and
+$`|u(\cdot, t_1)| \le M`, then $`|u(x, t)| \le \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`. -/
 theorem abs_le_exp_mul_mul_add_mul_of_abs_euclideanBackwardParabolicOperatorL_le
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {γ : ℝ} (hc : ∀ p, c p ≤ γ) (hγ : 0 ≤ γ) {M K : ℝ}
@@ -449,9 +473,9 @@ theorem abs_le_exp_mul_mul_add_mul_of_abs_euclideanBackwardParabolicOperatorL_le
     ((slabTimeReverse (t₀ + t₁) left_eq_add_sub right_eq_add_sub).symm p)
   rwa [timeReverseLIE_symm_apply, slabTime_slabTimeReverse_symm_sub] at h
 
-/-- **Uniqueness for the terminal-value problem.** For degenerate elliptic `a`, an element of
-`C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` is determined by `P_back u` and its terminal trace
-`u(·, t₁)`. -/
+/-- *Uniqueness for the terminal-value problem.* For degenerate elliptic {lean}`a`, an element of
+$`C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R}^n \times [t_0, t_1]` is determined by
+$`P_{\mathrm{back}} u` and its terminal trace $`u(\cdot, t_1)`. -/
 theorem eq_of_euclideanBackwardParabolicOperatorL_eq
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {u v : ParabolicC2HolderSpace α (EuclideanSpace ℝ ι) ℝ ht}

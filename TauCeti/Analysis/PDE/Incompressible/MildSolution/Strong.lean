@@ -13,42 +13,47 @@ public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 import TauCeti.Analysis.PDE.Incompressible.MildSolution.FujitaKato
 import TauCeti.Analysis.PDE.Incompressible.ProdiSerrinRegularity
 import TauCeti.MeasureTheory.Function.LpSeminorm.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fujita–Kato solutions with initial values in `H¹` are strong
+# Fujita–Kato solutions with initial values in $`H^1` are strong
 
-Let `E` have dimension three, let `ν > 0` and let `u₀ ∈ H¹_σ(E)`. The Fujita–Kato solution with
-initial value `u₀` is a strong solution of the Navier–Stokes equations
-(`TauCeti.IsNavierStokesStrongSolution`): its gradient lies in `L^∞(0, T; L²)` and its Laplacian in
-`L²(0, T; L²)`. It exists, and is strong, on `(0, T)` whenever `T ‖∇u₀‖₂⁴ ≤ c ν³` for an absolute
-constant `c > 0`, and on `(0, T)` for every `T` when `‖u₀‖₂ ‖∇u₀‖₂ ≤ c ν²`. The two existence
-statements and their smallness conditions are the Fujita–Kato existence theorems
-`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_mul_pow_four_le` and
-`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_enorm_mul_le`; this file shows that
+Let $`E` have dimension three, let $`\nu > 0` and let $`u_0 \in H^1_{\sigma}(E)`. The Fujita–Kato
+solution with initial value $`u_0` is a strong solution of the Navier–Stokes equations
+({name}`TauCeti.IsNavierStokesStrongSolution`): its gradient lies in $`L^\infty(0, T; L^2)` and its
+Laplacian in $`L^2(0, T; L^2)`. It exists, and is strong, on $`(0, T)` whenever
+$`T \|\nabla u_0\|_2^4 \le c \nu^3` for an absolute constant $`c > 0`, and on $`(0, T)` for every
+$`T` when $`\|u_0\|_2 \|\nabla u_0\|_2 \le c \nu^2`. The two existence statements and their
+smallness conditions are the Fujita–Kato existence theorems
+{name}`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_mul_pow_four_le` and
+{name}`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_enorm_mul_le`; this file shows that
 their solutions are strong.
 
 A Fujita–Kato solution agrees with a weak solution
-(`TauCeti.IsNavierStokesMildSolutionAE.exists_isNavierStokesWeakSolution`) in the Prodi–Serrin
-class `L⁴(0, T; L⁶)`, so it is strong by the regularity theorem
-`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_memLp`, which compares the
+({name}`TauCeti.IsNavierStokesMildSolutionAE.exists_isNavierStokesWeakSolution`) in the Prodi–Serrin
+class $`L^4(0, T; L^6)`, so it is strong by the regularity theorem
+{name}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_memLp`, which compares the
 solution with its translates.
 
-For `u₀ ∈ H¹_σ(E)` the seminorm `|u₀|_{\dot H^1}` is `‖∇u₀‖₂`, the square root of
-`TauCeti.SolenoidalW1p.gradientForm` on the diagonal
-(`TauCeti.SolenoidalW1p.eHomogeneousSobolevNorm_one_eq`), so both existence theorems can be stated
-with `‖∇u₀‖₂` and the exponents `p = 3`, `r = 6` fixed.
+For $`u_0 \in H^1_{\sigma}(E)` the seminorm $`|u_0|_{\dot H^1}` is $`\|\nabla u_0\|_2`, the square
+root of {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal
+({forward}`TauCeti.SolenoidalW1p.eHomogeneousSobolevNorm_one_eq`), so both existence theorems can be
+stated with $`\|\nabla u_0\|_2` and the exponents $`p = 3`, $`r = 6` fixed.
 
 ## Main declarations
 
-* `TauCeti.IsNavierStokesMildSolutionAE.exists_isNavierStokesStrongSolution`: a Fujita–Kato
-  solution with initial value in `H¹_σ` agrees at almost every time with a strong solution.
-* `TauCeti.exists_isNavierStokesStrongSolution_of_mul_pow_four_le`: strong solutions on `(0, T)`
-  whenever `T ‖∇u₀‖₂⁴ ≤ c ν³`.
-* `TauCeti.exists_isNavierStokesStrongSolution_of_enorm_mul_le`: strong solutions on `(0, T)` for
-  every `T` when `‖u₀‖₂ ‖∇u₀‖₂ ≤ c ν²`.
-* `TauCeti.exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le` and
-  `TauCeti.exists_isNavierStokesStrongSolution_of_norm_mul_sqrt_le`: the same two statements for
-  `u₀ ∈ H¹_σ(E)`, with `‖∇u₀‖₂` the square root of `TauCeti.SolenoidalW1p.gradientForm`.
+* {forward}`TauCeti.IsNavierStokesMildSolutionAE.exists_isNavierStokesStrongSolution`: a Fujita–Kato
+  solution with initial value in $`H^1_{\sigma}` agrees at almost every time with a strong solution.
+* {forward}`TauCeti.exists_isNavierStokesStrongSolution_of_mul_pow_four_le`: strong solutions on
+  $`(0, T)` whenever $`T \|\nabla u_0\|_2^4 \le c \nu^3`.
+* {forward}`TauCeti.exists_isNavierStokesStrongSolution_of_enorm_mul_le`: strong solutions on
+  $`(0, T)` for every $`T` when $`\|u_0\|_2 \|\nabla u_0\|_2 \le c \nu^2`.
+* {forward}`TauCeti.exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le` and
+  {forward}`TauCeti.exists_isNavierStokesStrongSolution_of_norm_mul_sqrt_le`: the same two
+  statements for $`u_0 \in H^1_{\sigma}(E)`, with $`\|\nabla u_0\|_2` the square root of
+  {name}`TauCeti.SolenoidalW1p.gradientForm`.
 
 ## References
 
@@ -77,10 +82,11 @@ namespace IsNavierStokesMildSolutionAE
 
 variable {hr : r ≠ ∞} {hexp : r⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹}
 
-/-- **Fujita–Kato solutions with initial values in `H¹_σ` are strong.** Let `E` have dimension
-three, so that `r = 6` and `p = 3`, and let `ν > 0` and `T > 0`. A path `u ∈ L⁴(0, T; H¹)` whose
-image in `Lʳ` is a mild solution on `(0, T)` with initial datum `u₀ ∈ H¹_σ(E)` agrees at almost
-every time with a strong solution `v` with no force and initial value `u₀`. -/
+/-- *Fujita–Kato solutions with initial values in $`H^1_{\sigma}` are strong.* Let {lean}`E` have
+dimension three, so that $`r = 6` and $`p = 3`, and let $`\nu > 0` and $`T > 0`. A path
+$`u \in L^4(0, T; H^1)` whose image in $`L^r` is a mild solution on $`(0, T)` with initial datum
+$`u_0 \in H^1_{\sigma}(E)` agrees at almost every time with a strong solution $`v` with no force and
+initial value {lean}`u₀`. -/
 theorem exists_isNavierStokesStrongSolution (hE : finrank ℝ E = 3) (hν : 0 < ν) (hT : 0 < T)
     {u₀ : SolenoidalW1p E 2 (volume : Measure E)}
     (hu : IsNavierStokesMildSolutionAE p ENNReal.ofNat_ne_top ν T
@@ -100,12 +106,13 @@ theorem exists_isNavierStokesStrongSolution (hE : finrank ℝ E = 3) (hν : 0 < 
 end IsNavierStokesMildSolutionAE
 
 variable (E p r) in
-/-- **Strong solutions for initial values in `H¹_σ`.** Let `E` have dimension three, so that
-`r = 6` and `p = 3`. There is a constant `c > 0`, independent of `ν`, `u₀` and `T`, with the
-following property. Let `ν > 0`, `T > 0` and `u₀ ∈ H¹_σ(E)` with `T |u₀|⁴_{\dot H^1} ≤ c ν³`.
-Then there is a Fujita–Kato solution `u ∈ L⁴(0, T; H¹)` with initial datum `u₀`, given by
-`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_mul_pow_four_le`, and it agrees at almost
-every time with a strong solution on `(0, T)` with no force and initial value `u₀`. -/
+/-- *Strong solutions for initial values in $`H^1_{\sigma}`.* Let {lean}`E` have dimension three, so
+that $`r = 6` and $`p = 3`. There is a constant $`c > 0`, independent of $`\nu`, $`u_0` and $`T`,
+with the following property. Let $`\nu > 0`, $`T > 0` and $`u_0 \in H^1_{\sigma}(E)` with
+$`T |u_0|^4_{\dot H^1} \le c \nu^3`. Then there is a Fujita–Kato solution $`u \in L^4(0, T; H^1)`
+with initial datum $`u_0`, given by
+{name}`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_mul_pow_four_le`, and it agrees at
+almost every time with a strong solution on $`(0, T)` with no force and initial value $`u_0`. -/
 theorem exists_isNavierStokesStrongSolution_of_mul_pow_four_le (hE : finrank ℝ E = 3)
     (hr : r ≠ ∞) (hexp : r⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) :
     ∃ c, 0 < c ∧ ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ (u₀ : SolenoidalW1p E 2 (volume : Measure E)) (T : ℝ),
@@ -129,12 +136,13 @@ theorem exists_isNavierStokesStrongSolution_of_mul_pow_four_le (hE : finrank ℝ
   exact ⟨u, hu', hu, hu.exists_isNavierStokesStrongSolution hE hν hT hu'⟩
 
 variable (E p r) in
-/-- **Global strong solutions for initial values in `H¹_σ`.** Let `E` have dimension three, so that
-`r = 6` and `p = 3`. There is a constant `c > 0`, independent of `ν`, `u₀` and `T`, such that for
-every `ν > 0`, every `u₀ ∈ H¹_σ(E)` with `‖u₀‖₂ |u₀|_{\dot H^1} ≤ c ν²` and every `T > 0` there is a
-Fujita–Kato solution `u ∈ L⁴(0, T; H¹)` with initial datum `u₀`, given by
-`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_enorm_mul_le`, and it agrees at almost
-every time with a strong solution on `(0, T)` with no force and initial value `u₀`. -/
+/-- *Global strong solutions for initial values in $`H^1_{\sigma}`.* Let {lean}`E` have dimension
+three, so that $`r = 6` and $`p = 3`. There is a constant $`c > 0`, independent of $`\nu`, $`u_0`
+and $`T`, such that for every $`\nu > 0`, every $`u_0 \in H^1_{\sigma}(E)` with
+$`\|u_0\|_2 |u_0|_{\dot H^1} \le c \nu^2` and every $`T > 0` there is a Fujita–Kato solution
+$`u \in L^4(0, T; H^1)` with initial datum $`u_0`, given by
+{name}`TauCeti.exists_memLp_four_isNavierStokesMildSolutionAE_of_enorm_mul_le`, and it agrees at
+almost every time with a strong solution on $`(0, T)` with no force and initial value $`u_0`. -/
 theorem exists_isNavierStokesStrongSolution_of_enorm_mul_le (hE : finrank ℝ E = 3)
     (hr : r ≠ ∞) (hexp : r⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) :
     ∃ c, 0 < c ∧ ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ u₀ : SolenoidalW1p E 2 (volume : Measure E),
@@ -157,12 +165,12 @@ theorem exists_isNavierStokesStrongSolution_of_enorm_mul_le (hE : finrank ℝ E 
   obtain ⟨u, hu', hu, -⟩ := h hν _ hsmall T
   exact ⟨u, hu', hu, hu.exists_isNavierStokesStrongSolution hE hν hT hu'⟩
 
-/-! ### The conditions in terms of `‖∇u₀‖₂` -/
+/-! ### The conditions in terms of $`\|\nabla u_0\|_2` -/
 
-/-- **The homogeneous seminorm of order one on `H¹_σ`.** For `u ∈ H¹_σ(E)`, the seminorm
-`|u|_{\dot H^1}`, computed for the complexification of `u`, is `‖∇u‖₂`, the square root of
-`TauCeti.SolenoidalW1p.gradientForm` on the diagonal
-(`TauCeti.HasWeakFDerivOn.eHomogeneousSobolevNorm_one_eq_eLpNorm_hilbertSchmidtNorm`). -/
+/-- *The homogeneous seminorm of order one on $`H^1_{\sigma}`.* For $`u \in H^1_{\sigma}(E)`, the
+seminorm $`|u|_{\dot H^1}`, computed for the complexification of {lean}`u`, is $`\|\nabla u\|_2`,
+the square root of {name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal
+({name}`TauCeti.HasWeakFDerivOn.eHomogeneousSobolevNorm_one_eq_eLpNorm_hilbertSchmidtNorm`). -/
 theorem SolenoidalW1p.eHomogeneousSobolevNorm_one_eq (u : SolenoidalW1p E 2 (volume : Measure E)) :
     Lp.eHomogeneousSobolevNorm ((WithLp.complexificationOfRealₗᵢ E).compLpₗᵢ 2 volume
       (toLpL E 2 volume u : Lp E 2 (volume : Measure E))) 1 =
@@ -178,7 +186,7 @@ theorem SolenoidalW1p.eHomogeneousSobolevNorm_one_eq (u : SolenoidalW1p E 2 (vol
   · norm_num
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The exponents `p = 3`, `r = 6` of the Fujita–Kato theory in dimension three. -/
+/-- The exponents $`p = 3`, $`r = 6` of the Fujita–Kato theory in dimension three. -/
 private theorem inv_six_add_finrank_inv (hE : finrank ℝ E = 3) :
     (6 : ℝ≥0∞)⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹ := by
   rw [hE, ← ENNReal.toReal_eq_toReal_iff' (by simp) (by simp),
@@ -186,12 +194,13 @@ private theorem inv_six_add_finrank_inv (hE : finrank ℝ E = 3) :
   norm_num
 
 variable (E) in
-/-- **Strong solutions for initial values in `H¹_σ`, in terms of `‖∇u₀‖₂`.** Let `E` have
-dimension three. There is a constant `c > 0`, independent of `ν`, `u₀` and `T`, such that for
-`ν > 0`, `T > 0` and `u₀ ∈ H¹_σ(E)` with `T ‖∇u₀‖₂⁴ ≤ c ν³` there is a strong solution on `(0, T)`
-with no force and initial value `u₀`. Here `‖∇u₀‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the
-diagonal. This is `TauCeti.exists_isNavierStokesStrongSolution_of_mul_pow_four_le` with
-`TauCeti.SolenoidalW1p.eHomogeneousSobolevNorm_one_eq`. -/
+/-- *Strong solutions for initial values in $`H^1_{\sigma}`, in terms of $`\|\nabla u_0\|_2`.* Let
+{lean}`E` have dimension three. There is a constant $`c > 0`, independent of $`\nu`, $`u_0` and
+$`T`, such that for $`\nu > 0`, $`T > 0` and $`u_0 \in H^1_{\sigma}(E)` with
+$`T \|\nabla u_0\|_2^4 \le c \nu^3` there is a strong solution on $`(0, T)` with no force and
+initial value $`u_0`. Here $`\|\nabla u_0\|_2^2` is {name}`TauCeti.SolenoidalW1p.gradientForm` on
+the diagonal. This is {name}`TauCeti.exists_isNavierStokesStrongSolution_of_mul_pow_four_le` with
+{name}`TauCeti.SolenoidalW1p.eHomogeneousSobolevNorm_one_eq`. -/
 theorem exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le (hE : finrank ℝ E = 3) :
     ∃ c, 0 < c ∧ ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ (u₀ : SolenoidalW1p E 2 (volume : Measure E)) (T : ℝ),
       0 < T → T * gradientForm volume u₀ u₀ ^ 2 ≤ c * ν ^ 3 →
@@ -212,12 +221,14 @@ theorem exists_isNavierStokesStrongSolution_of_mul_gradientForm_sq_le (hE : finr
   exact ⟨v, hv⟩
 
 variable (E) in
-/-- **Global strong solutions for initial values in `H¹_σ`, in terms of `‖∇u₀‖₂`.** Let `E` have
-dimension three. There is a constant `c > 0`, independent of `ν`, `u₀` and `T`, such that for
-`ν > 0` and `u₀ ∈ H¹_σ(E)` with `‖u₀‖₂ ‖∇u₀‖₂ ≤ c ν²` there is a strong solution on every `(0, T)`
-with no force and initial value `u₀`. Here `‖∇u₀‖₂²` is `TauCeti.SolenoidalW1p.gradientForm` on the
-diagonal. This is `TauCeti.exists_isNavierStokesStrongSolution_of_enorm_mul_le` with
-`TauCeti.SolenoidalW1p.eHomogeneousSobolevNorm_one_eq`. -/
+/-- *Global strong solutions for initial values in $`H^1_{\sigma}`, in terms of
+$`\|\nabla u_0\|_2`.* Let {lean}`E` have dimension three. There is a constant $`c > 0`, independent
+of $`\nu`, $`u_0` and $`T`, such that for $`\nu > 0` and $`u_0 \in H^1_{\sigma}(E)` with
+$`\|u_0\|_2 \|\nabla u_0\|_2 \le c \nu^2` there is a strong solution on every $`(0, T)` with no
+force and initial value $`u_0`. Here $`\|\nabla u_0\|_2^2` is
+{name}`TauCeti.SolenoidalW1p.gradientForm` on the diagonal. This is
+{name}`TauCeti.exists_isNavierStokesStrongSolution_of_enorm_mul_le` with
+{name}`TauCeti.SolenoidalW1p.eHomogeneousSobolevNorm_one_eq`. -/
 theorem exists_isNavierStokesStrongSolution_of_norm_mul_sqrt_le (hE : finrank ℝ E = 3) :
     ∃ c, 0 < c ∧ ∀ ⦃ν : ℝ⦄, 0 < ν → ∀ u₀ : SolenoidalW1p E 2 (volume : Measure E),
       ‖(toLpL E 2 volume u₀ : Lp E 2 (volume : Measure E))‖ * √(gradientForm volume u₀ u₀) ≤

@@ -6,51 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hessian of the Newtonian kernel
 
-For `n ≠ 2`, the second derivatives of the Newtonian kernel `Gₙ = TauCeti.newtonianKernel n`
-on `ℝⁿ` are, away from the pole,
+For $`n \ne 2`, the second derivatives of the Newtonian kernel $`G_n` =
+{name}`TauCeti.newtonianKernel` $`n` on $`\mathbb{R}^n` are, away from the pole,
 
-`D²Gₙ(x)(v, w) = ωₙ⁻¹ ‖x‖⁻ⁿ⁻² ⟪x, v⟫ ⟪x, w⟫ - (n ωₙ)⁻¹ ‖x‖⁻ⁿ ⟪v, w⟫`,
+$`D^2G_n(x)(v, w) = \omega_n^{-1} \|x\|^{-n-2} \langle x, v\rangle \langle x, w\rangle - (n \omega_n)^{-1} \|x\|^{-n} \langle v, w\rangle`,
 
-where `ωₙ` is the volume of the unit ball. This file proves that formula and the two estimates
-that make `K(x, y) = D²Gₙ(x - y)` a **standard Calderón–Zygmund kernel**:
+where $`\omega_n` is the volume of the unit ball. This file proves that formula and the two
+estimates that make $`K(x, y) = D^2G_n(x - y)` a *standard Calderón–Zygmund kernel*:
 
-* the size estimate `‖D²Gₙ(x)‖ ≤ (n + 1) (n ωₙ)⁻¹ ‖x‖⁻ⁿ`;
-* the smoothness estimate `‖D²Gₙ(a) - D²Gₙ(b)‖ ≤ 2ⁿ⁺¹ (n + 5) ωₙ⁻¹ ‖a - b‖ ‖b‖⁻ⁿ⁻¹` whenever
-  `2 ‖a - b‖ ≤ ‖b‖`; with `a = x - y` and `b = x - y'` it reads
-  `‖K(x, y) - K(x, y')‖ ≤ C ‖y - y'‖ ‖x - y'‖⁻ⁿ⁻¹` for `2 ‖y - y'‖ ≤ ‖x - y'‖`.
+* the size estimate $`\|D^2G_n(x)\| \le (n + 1) (n \omega_n)^{-1} \|x\|^{-n}`;
+* the smoothness estimate
+  $`\|D^2G_n(a) - D^2G_n(b)\| \le 2^{n+1} (n + 5) \omega_n^{-1} \|a - b\| \|b\|^{-n-1}` whenever
+  $`2 \|a - b\| \le \|b\|`; with $`a = x - y` and $`b = x - y'` it reads
+  $`\|K(x, y) - K(x, y')\| \le C \|y - y'\| \|x - y'\|^{-n-1}` for $`2 \|y - y'\| \le \|x - y'\|`.
 
-For `n ≥ 3` the kernel is nonzero and homogeneous of degree `-n`, so it is not locally
-integrable, and the operator `f ↦ D²(Gₙ ⋆ f)` is a singular integral. (In dimension one the
-formula vanishes identically, and in dimension two the totalized kernel is zero; see
-below.) The two estimates are the kernel hypotheses of the Calderón–Zygmund theory of such
-operators; together with the `L²` bound of the operator, that theory gives the `Lᵖ` bound
-`‖D²u‖_p ≤ C ‖Δu‖_p`, `1 < p < ∞`, behind the `W^{2,p}` estimates for the Laplacian.
+For $`n \ge 3` the kernel is nonzero and homogeneous of degree $`-n`, so it is not locally
+integrable, and the operator $`f \mapsto D^2(G_n \star f)` is a singular integral. (In dimension one
+the formula vanishes identically, and in dimension two the totalized kernel is zero; see below.) The
+two estimates are the kernel hypotheses of the Calderón–Zygmund theory of such operators; together
+with the $`L^2` bound of the operator, that theory gives the $`L^p` bound
+$`\|D^2u\|_p \le C \|\Delta u\|_p`, $`1 < p < \infty`, behind the $`W^{2,p}` estimates for the
+Laplacian.
 
-In dimension two `TauCeti.newtonianKernel 2` is the zero function (its normalizing constant is
-`0⁻¹ = 0`), so the formula needs `n ≠ 2`; the two estimates are stated for every `n`, and hold
-trivially at `n = 2`. The logarithmic planar kernel `TauCeti.planarNewtonianKernel` is not
-covered here.
+In dimension two {lean}`TauCeti.newtonianKernel 2` is the zero function (its normalizing constant is
+$`0^{-1} = 0`), so the formula needs $`n \ne 2`; the two estimates are stated for every $`n`, and
+hold trivially at $`n = 2`. The logarithmic planar kernel
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic")}`TauCeti.planarNewtonianKernel`
+is not covered here.
 
-Both estimates are instances of the general bounds for the Hessian of `x ↦ ‖x‖ ^ p`,
-`TauCeti.norm_iteratedFDeriv_two_norm_rpow_le` and
-`TauCeti.norm_iteratedFDeriv_two_norm_rpow_sub_le`, at `p = 2 - n`.
+Both estimates are instances of the general bounds for the Hessian of $`x \mapsto \|x\|^p`,
+{name}`TauCeti.norm_iteratedFDeriv_two_norm_rpow_le` and
+{name}`TauCeti.norm_iteratedFDeriv_two_norm_rpow_sub_le`, at $`p = 2 - n`.
 
 ## Main declarations
 
-* `TauCeti.iteratedFDeriv_two_newtonianKernel_apply`: the Hessian formula, and its evenness
-  `TauCeti.iteratedFDeriv_two_newtonianKernel_neg`.
-* `TauCeti.norm_iteratedFDeriv_two_newtonianKernel_le`: the size estimate.
-* `TauCeti.norm_iteratedFDeriv_two_newtonianKernel_sub_le`: the smoothness estimate.
+* {forward}`TauCeti.iteratedFDeriv_two_newtonianKernel_apply`: the Hessian formula, and its evenness
+  {forward}`TauCeti.iteratedFDeriv_two_newtonianKernel_neg`.
+* {forward}`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_le`: the size estimate.
+* {forward}`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_sub_le`: the smoothness estimate.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.4 (the derivatives of the fundamental solution) and Section 9.4.
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II, §2
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II, §2
   and §3.
 -/
 
@@ -66,8 +72,8 @@ open scoped RealInnerProductSpace
 
 variable {n : ℕ}
 
-/-- Away from the pole, the Hessian of `Gₙ` is the Hessian of `‖x‖ ^ (2 - n)` scaled by the
-normalizing constant of `Gₙ`. -/
+/-- Away from the pole, the Hessian of $`G_n` is the Hessian of $`\|x\|^{2 - n}` scaled by the
+normalizing constant of $`G_n`. -/
 private theorem iteratedFDeriv_two_newtonianKernel_eq_smul {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ≠ 0) :
     iteratedFDeriv ℝ 2 (newtonianKernel n) x = ((n : ℝ) * ((n : ℝ) - 2) *
@@ -108,8 +114,8 @@ private theorem not_differentiableAt_fderiv_newtonianKernel_zero (hn : n ≠ 2) 
   nlinarith
 
 /-- The Hessian of the totalized Newtonian kernel vanishes at the pole, in every dimension: in
-dimension two because the kernel is `0`, in dimension zero because `ℝ⁰` is a point, and otherwise
-because the gradient of the kernel is not differentiable at the pole. -/
+dimension two because the kernel is $`0`, in dimension zero because $`\mathbb{R}^0` is a point, and
+otherwise because the gradient of the kernel is not differentiable at the pole. -/
 @[simp]
 theorem iteratedFDeriv_two_newtonianKernel_zero :
     iteratedFDeriv ℝ 2 (newtonianKernel n) 0 = 0 := by
@@ -122,9 +128,9 @@ theorem iteratedFDeriv_two_newtonianKernel_zero :
   · simp [fderiv_zero_of_not_differentiableAt
       (not_differentiableAt_fderiv_newtonianKernel_zero hn hn0)]
 
-/-- **The Hessian of the Newtonian kernel:**
-`D²Gₙ(x)(v, w) = ωₙ⁻¹ ‖x‖⁻ⁿ⁻² ⟪x, v⟫ ⟪x, w⟫ - (n ωₙ)⁻¹ ‖x‖⁻ⁿ ⟪v, w⟫`. At the pole both sides
-vanish by the junk-value conventions. -/
+/-- *The Hessian of the Newtonian kernel:*
+$`D^2G_n(x)(v, w) = \omega_n^{-1} \|x\|^{-n-2} \langle x, v\rangle \langle x, w\rangle - (n \omega_n)^{-1} \|x\|^{-n} \langle v, w\rangle`.
+At the pole both sides vanish by the junk-value conventions. -/
 theorem iteratedFDeriv_two_newtonianKernel_apply (hn : n ≠ 2)
     (x v w : EuclideanSpace ℝ (Fin n)) :
     iteratedFDeriv ℝ 2 (newtonianKernel n) x ![v, w] =
@@ -147,7 +153,7 @@ theorem iteratedFDeriv_two_newtonianKernel_apply (hn : n ≠ 2)
   field_simp
   ring
 
-/-- The Hessian of the Newtonian kernel is even: `D²Gₙ(-x) = D²Gₙ(x)`. -/
+/-- The Hessian of the Newtonian kernel is even: $`D^2G_n(-x) = D^2G_n(x)`. -/
 @[simp]
 theorem iteratedFDeriv_two_newtonianKernel_neg (x : EuclideanSpace ℝ (Fin n)) :
     iteratedFDeriv ℝ 2 (newtonianKernel n) (-x) = iteratedFDeriv ℝ 2 (newtonianKernel n) x := by
@@ -161,9 +167,9 @@ theorem iteratedFDeriv_two_newtonianKernel_neg (x : EuclideanSpace ℝ (Fin n)) 
     iteratedFDeriv_two_newtonianKernel_apply hn, norm_neg, inner_neg_left, inner_neg_left]
   ring
 
-/-- **The size estimate for the Hessian of the Newtonian kernel**:
-`‖D²Gₙ(x)‖ ≤ (n + 1) (n ωₙ)⁻¹ ‖x‖⁻ⁿ`. At the pole both sides vanish by the junk-value
-conventions. -/
+/-- *The size estimate for the Hessian of the Newtonian kernel*:
+$`\|D^2G_n(x)\| \le (n + 1) (n \omega_n)^{-1} \|x\|^{-n}`. At the pole both sides vanish by the
+junk-value conventions. -/
 theorem norm_iteratedFDeriv_two_newtonianKernel_le (x : EuclideanSpace ℝ (Fin n)) :
     ‖iteratedFDeriv ℝ 2 (newtonianKernel n) x‖ ≤
       ((n : ℝ) + 1) * ((n : ℝ) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
@@ -186,14 +192,14 @@ theorem norm_iteratedFDeriv_two_newtonianKernel_le (x : EuclideanSpace ℝ (Fin 
     abs_sub_comm (n : ℝ), he₂, abs_neg, abs_of_pos hn0]
   field_simp
 
-/-- **The smoothness estimate for the Hessian of the Newtonian kernel.** If
-`2 ‖a - b‖ ≤ ‖b‖`, then
+/-- *The smoothness estimate for the Hessian of the Newtonian kernel.* If
+$`2 \|a - b\| \le \|b\|`, then
 
-`‖D²Gₙ(a) - D²Gₙ(b)‖ ≤ 2ⁿ⁺¹ (n + 5) ωₙ⁻¹ ‖a - b‖ ‖b‖⁻ⁿ⁻¹`.
+$`\|D^2G_n(a) - D^2G_n(b)\| \le 2^{n+1} (n + 5) \omega_n^{-1} \|a - b\| \|b\|^{-n-1}`.
 
-With `a = x - y` and `b = x - y'`, this is the smoothness estimate
-`‖K(x, y) - K(x, y')‖ ≤ C ‖y - y'‖ ‖x - y'‖⁻ⁿ⁻¹` for `2 ‖y - y'‖ ≤ ‖x - y'‖` of the
-Calderón–Zygmund kernel `K(x, y) = D²Gₙ(x - y)`. -/
+With $`a = x - y` and $`b = x - y'`, this is the smoothness estimate
+$`\|K(x, y) - K(x, y')\| \le C \|y - y'\| \|x - y'\|^{-n-1}` for $`2 \|y - y'\| \le \|x - y'\|` of
+the Calderón–Zygmund kernel $`K(x, y) = D^2G_n(x - y)`. -/
 theorem norm_iteratedFDeriv_two_newtonianKernel_sub_le {a b : EuclideanSpace ℝ (Fin n)}
     (hab : 2 * ‖a - b‖ ≤ ‖b‖) :
     ‖iteratedFDeriv ℝ 2 (newtonianKernel n) a - iteratedFDeriv ℝ 2 (newtonianKernel n) b‖ ≤

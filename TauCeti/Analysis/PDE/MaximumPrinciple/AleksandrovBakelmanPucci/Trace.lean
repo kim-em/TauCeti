@@ -14,124 +14,147 @@ import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak maximum principle for strong subsolutions in trace form
 
-Let `Ω` be a bounded open subset of a finite-dimensional real inner product space `F` of
-dimension `n`, and let `u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on `closure Ω`. A
-non-divergence-form operator `L u = tr (A ∘ D²u) + c u` with coefficients `A(x) : F → F` and
-`c(x) ∈ ℝ` is written here without coordinates, as the trace of the composition of `A(x)` with the
-weak Hessian `D²u(x)`; in an orthonormal basis it is `∑ᵢⱼ aʲⁱ ∂ᵢ∂ⱼu + c u`. This file proves the
-**weak maximum principle** for strong subsolutions, `L u ≥ 0` almost everywhere: if `A(x)` is
-positive definite, `⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, almost everywhere, then
+Let $`\Omega` be a bounded open subset of a finite-dimensional real inner product space $`F` of
+dimension $`n`, and let $`u \in W^{2,n}(\Omega)` have a representative {forward_lean}`ū` continuous
+on $`\operatorname{closure}(\Omega)`. A non-divergence-form operator
+$`L u = tr (A \circ D^2u) + c u` with coefficients $`A(x) : F \to F` and $`c(x) \in \mathbb{R}` is
+written here without coordinates, as the trace of the composition of $`A(x)` with the weak Hessian
+$`D^2u(x)`; in an orthonormal basis it is $`\sum_{i,j} a^{ji} \partial_i \partial_j u + c u`. This
+file proves the *weak maximum principle* for strong subsolutions, $`L u \ge 0` almost everywhere: if
+$`A(x)` is positive definite, $`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, almost
+everywhere, then
 
-* for `c = 0`, `ū ≤ m` on `Ω` whenever `ū ≤ m` on `frontier Ω`
-  (`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier`);
-* for `c ≤ 0`, `ū ≤ m` on `Ω` whenever `ū ≤ m` on `frontier Ω` and `m ≥ 0`
-  (`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier`).
+* for $`c = 0`, $`\bar{u} \le m` on $`\Omega` whenever $`\bar{u} \le m` on
+  $`\operatorname{frontier}(\Omega)`
+  ({forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier`);
+* for $`c \le 0`, $`\bar{u} \le m` on $`\Omega` whenever $`\bar{u} \le m` on
+  $`\operatorname{frontier}(\Omega)` and $`m \ge 0`
+  ({forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier`).
 
 Both principles hold under Gilbarg–Trudinger's weaker hypothesis
-`u ∈ W^{2,n}_loc(Ω) ∩ C⁰(closure Ω)`: it suffices that every compact subset of `Ω` lie in an open
-set `V` on which `ū` is the value of some `v ∈ W^{2,n}(V)` satisfying the differential inequality
-there (`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier_of_wkpLoc` and
-`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier_of_wkpLoc`). This
-form applies to strong solutions in `W^{2,p}(Ω)` with `p < n` that interior regularity places in
-`W^{2,n}` away from the boundary.
+$`u \in W^{2,n}_{\mathrm{loc}}(\Omega) \cap C^0(\operatorname{closure}(\Omega))`: it suffices that
+every compact subset of $`\Omega` lie in an open set $`V` on which {forward_lean}`ū` is the value of
+some $`v \in W^{2,n}(V)` satisfying the differential inequality there
+({forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier_of_wkpLoc` and
+{forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier_of_wkpLoc`).
+This form applies to strong solutions in $`W^{2,p}(\Omega)` with $`p < n` that interior regularity
+places in $`W^{2,n}` away from the boundary.
 
-For uniformly elliptic `A`, `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫`, the principle is quantitative: this is the
-**Aleksandrov–Bakelman–Pucci estimate** in trace form. If `f ≤ tr (A ∘ D²u)` almost everywhere on
-`Ω` and `ū ≤ m` on `frontier Ω`, then `ū ≤ m + diam Ω / (n λ |B(0, 1)|^{1/n}) ‖f⁻‖_{Lⁿ(Ω)}` on `Ω`
-(`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient`). The same holds
-for `f ≤ tr (A ∘ D²u) + c u` with `c ≤ 0`, when `m ≥ 0`
-(`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_mul`). The
-constant depends on the coefficients only through `λ`, which is what a priori estimates uniform in
-the coefficients need.
+For uniformly elliptic $`A`, $`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle`, the principle
+is quantitative: this is the *Aleksandrov–Bakelman–Pucci estimate* in trace form. If
+$`f \le tr (A \circ D^2u)` almost everywhere on $`\Omega` and $`\bar{u} \le m` on
+$`\operatorname{frontier}(\Omega)`, then
+$`\bar{u} \le m + \operatorname{diam} \Omega / (n \lambda |B(0, 1)|^{1/n}) \|f^-\|_{L^n(\Omega)}` on
+$`\Omega` ({forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient`).
+The same holds for $`f \le tr (A \circ D^2u) + c u` with $`c \le 0`, when $`m \ge 0`
+({forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_mul`).
+The constant depends on the coefficients only through $`\lambda`, which is what a priori estimates
+uniform in the coefficients need.
 
-The coefficients need no regularity, not even measurability, and `A(x)` need not be symmetric.
-This is the uniqueness input for strong solutions of the Dirichlet problem: two solutions in
-`W^{2,n}(Ω)` with the same continuous boundary values agree. The sign condition `c ≤ 0` cannot be
-dropped: `u = sin x` on `(0, π)` solves `u'' + u = 0`, vanishes on the boundary and is positive
-inside.
+The coefficients need no regularity, not even measurability, and $`A(x)` need not be symmetric. This
+is the uniqueness input for strong solutions of the Dirichlet problem: two solutions in
+$`W^{2,n}(\Omega)` with the same continuous boundary values agree. The sign condition $`c \le 0`
+cannot be dropped: $`u = \sin x` on $`(0, \pi)` solves $`u'' + u = 0`, vanishes on the boundary and
+is positive inside.
 
-The same conclusions hold for operators with a drift, `L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`, with
-the weak gradient `∇u`, when `|b| / D*` lies in `Lⁿ(Ω)`, where `D* = (det S)^{1/n}` for the
-symmetric part `S = (A + A†) / 2` of `A`
-(`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_nonneg_le_frontier` and
-`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier`). This is
-the hypothesis of Gilbarg–Trudinger, Theorem 9.1. No differentiability of `ū` is needed, so the
-drift form applies to the strong solutions of `W^{2,p}` Dirichlet problems with bounded drift for
-every `p ≥ n`. It also holds for `u ∈ W^{2,n}_loc(Ω)` with `ū` continuous on `closure Ω`
-(`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier_of_wkpLoc`),
-which covers strong solutions in `W^{2,p}(Ω)` with `p < n` that interior regularity places in
-`W^{2,n}` away from the boundary. A bounded drift `b` satisfies the integrability
-hypothesis whenever `A` is uniformly elliptic, since then `det S ≥ λⁿ`
-(`TauCeti.PDE.setLIntegral_ofReal_norm_pow_div_det_ne_top`).
+The same conclusions hold for operators with a drift,
+$`L u = \operatorname{tr} (A \circ D^2u) + \langle b, \nabla u \rangle + c u`, with the weak
+gradient $`\nabla u`, when $`|b| / D^*` lies in $`L^n(\Omega)`, where $`D^* = (\det S)^{1/n}` for
+the symmetric part $`S = (A + A^\dagger) / 2` of $`A`
+({forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_nonneg_le_frontier` and
+{forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier`).
+This is the hypothesis of Gilbarg–Trudinger, Theorem 9.1. No differentiability of {forward_lean}`ū`
+is needed, so the drift form applies to the strong solutions of $`W^{2,p}` Dirichlet problems with
+bounded drift for every $`p \ge n`. It also holds for $`u \in W^{2,n}_{\mathrm{loc}}(\Omega)` with
+{forward_lean}`ū` continuous on $`\operatorname{closure}(\Omega)`
+({forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier_of_wkpLoc`),
+which covers strong solutions in $`W^{2,p}(\Omega)` with $`p < n` that interior regularity places in
+$`W^{2,n}` away from the boundary. A bounded drift $`b` satisfies the integrability hypothesis
+whenever $`A` is uniformly elliptic, since then $`\det S \ge \lambda^n`
+({forward}`TauCeti.PDE.setLIntegral_ofReal_norm_pow_div_det_ne_top`).
 
-With a bounded drift the principle is quantitative as well: this is the
-**Aleksandrov–Bakelman–Pucci estimate with a drift**. Let `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `‖b(x)‖ ≤ β`
-almost everywhere, with `ū` continuous on `closure Ω`. If
-`f ≤ tr (A ∘ D²u) + ⟪b, ∇u⟫` almost everywhere on `Ω` and `ū ≤ m` on `frontier Ω`, then
-`ū ≤ m + 2^{K + 1} diam Ω / λ ‖f⁻‖_{Lⁿ(Ω)}` on `Ω`, where
-`K = 2 ((1 + β |Ω|^{1/n} / λ) / n)ⁿ / |B(0, 1)|`
-(`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`; the
-constant `2^{K + 1} diam Ω / λ` is `TauCeti.PDE.abpDriftConst`). The same
-holds for `f ≤ tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u` with `c ≤ 0`, when `m ≥ 0`
-(`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner_add_mul`).
-The constant depends on the coefficients only through `λ` and `β`, and on `Ω` only through its
-diameter and its measure.
+With a bounded drift the principle is quantitative as well: this is the *Aleksandrov–Bakelman–Pucci
+estimate with a drift*. Let $`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and
+$`\|b(x)\| \le \beta` almost everywhere, with {forward_lean}`ū` continuous on
+$`\operatorname{closure}(\Omega)`. If
+$`f \le \operatorname{tr} (A \circ D^2u) + \langle b, \nabla u \rangle` almost everywhere on
+$`\Omega` and $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)`, then
+$`\bar{u} \le m + 2^{K + 1} \operatorname{diam} \Omega / \lambda \|f^-\|_{L^n(\Omega)}` on
+$`\Omega`, where $`K = 2 ((1 + \beta |\Omega|^{1/n} / \lambda) / n)^n / |B(0, 1)|`
+({forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`;
+the constant $`2^{K + 1} \operatorname{diam} \Omega / \lambda` is
+{forward}`TauCeti.PDE.abpDriftConst`). The same holds for
+$`f \le \operatorname{tr} (A \circ D^2u) + \langle b, \nabla u \rangle + c u` with $`c \le 0`, when
+$`m \ge 0`
+({forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner_add_mul`).
+The constant depends on the coefficients only through $`\lambda` and $`\beta`, and on $`\Omega` only
+through its diameter and its measure.
 
 ## The argument
 
-The case `c = 0` is the Aleksandrov–Bakelman–Pucci estimate
-`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkp` with right-hand side `0`, after
-transporting `u` to `EuclideanSpace ℝ (Fin n)` along the coordinate isometry of an orthonormal
-basis `(bᵢ)` (`TauCeti.Wkp.compLinearIsometryEquiv`). There the coefficient matrix is that of the
-symmetric part `S = (A + A†) / 2` of `A` in this basis, which is positive definite. Since the weak
-Hessian is self-adjoint almost everywhere (`TauCeti.Wkp.adjoint_iteratedGradient_one_ae_eq`),
-`∑ᵢⱼ ⟪bᵢ, S bⱼ⟫ ⟪bᵢ, D²u bⱼ⟫ = tr (S ∘ D²u) = tr (A ∘ D²u)`.
+The case $`c = 0` is the Aleksandrov–Bakelman–Pucci estimate
+{name}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_div_det_rpow_of_wkp` with right-hand side $`0`, after
+transporting $`u` to {forward_lean}`EuclideanSpace ℝ (Fin n)` along the coordinate isometry of an
+orthonormal basis $`(b_i)` ({name}`TauCeti.Wkp.compLinearIsometryEquiv`). There the coefficient
+matrix is that of the symmetric part $`S = (A + A^\dagger) / 2` of $`A` in this basis, which is
+positive definite. Since the weak Hessian is self-adjoint almost everywhere
+({name}`TauCeti.Wkp.adjoint_iteratedGradient_one_ae_eq`),
+$`\sum_{i,j} \langle b_i, S b_j \rangle \langle b_i, D^2u\, b_j \rangle = \operatorname{tr} (S \circ D^2u) = \operatorname{tr} (A \circ D^2u)`.
 
-For `c ≤ 0`, apply the case `c = 0` on the open set `{x ∈ Ω | ū x > m}`, where `ū > 0` and hence
-`tr (A ∘ D²u) ≥ -c ū ≥ 0`, and whose frontier points satisfy `ū ≤ m`.
+For $`c \le 0`, apply the case $`c = 0` on the open set $`\{x \in \Omega \mid \bar{u}(x) > m\}`,
+where {forward_lean}`ū > 0` and hence $`\operatorname{tr} (A \circ D^2u) \ge -c \bar{u} \ge 0`, and
+whose frontier points satisfy $`\bar{u} \le m`.
 
 For the quantitative estimate, the Aleksandrov measure estimate
-(`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient`) bounds
-`|B(0, (ū x - m) / diam Ω)|` by the integral of `|det D²u|` over the upper contact set, where `-D²u`
-is positive. There the pointwise bound
-(`TauCeti.PDE.abs_det_le_negPart_div_finrank_pow_div_det_symmPart`) and `det S ≥ λⁿ` give
-`|det D²u| ≤ (f⁻ / (n λ))ⁿ`, so `|B(0, 1)| ((ū x - m) / diam Ω)ⁿ ≤ (‖f⁻‖_{Lⁿ} / (n λ))ⁿ`. A
-zeroth-order term `c ≤ 0` is handled on the same superlevel set as above.
+({name}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient`) bounds
+$`|B(0, (\bar{u}(x) - m) / \operatorname{diam} \Omega)|` by the integral of $`|\det D^2u|` over the
+upper contact set, where $`-D^2u` is positive. There the pointwise bound
+({forward}`TauCeti.PDE.abs_det_le_negPart_div_finrank_pow_div_det_symmPart`) and
+$`\det S \ge \lambda^n` give $`|\det D^2u| \le (f^- / (n \lambda))^n`, so
+$`|B(0, 1)| ((\bar{u}(x) - m) / \operatorname{diam} \Omega)^n \le (\|f^-\|_{L^n} / (n \lambda))^n`.
+A zeroth-order term $`c \le 0` is handled on the same superlevel set as above.
 
-For `u ∈ W^{2,n}_loc(Ω)`, suppose that `ū x > m` and pick `m < m' < ū x`. The open set
-`S = {y ∈ Ω | ū y > m'}` contains `x`, and its closure is a compact subset of `Ω`, since `ū ≤ m` on
-`frontier Ω`. So `u ∈ W^{2,n}(S)`, and the `W^{2,n}` principle on `S`, whose frontier points satisfy
-`ū ≤ m'`, gives `ū x ≤ m'`, which is absurd.
+For $`u \in W^{2,n}_{\mathrm{loc}}(\Omega)`, suppose that $`\bar{u}(x) > m` and pick
+$`m < m' < \bar{u}(x)`. The open set $`S = \{y \in \Omega \mid \bar{u}(y) > m'\}` contains $`x`, and
+its closure is a compact subset of $`\Omega`, since $`\bar{u} \le m` on
+$`\operatorname{frontier}(\Omega)`. So $`u \in W^{2,n}(S)`, and the $`W^{2,n}` principle on $`S`,
+whose frontier points satisfy $`\bar{u} \le m'`, gives $`\bar{u}(x) \le m'`, which is absurd.
 
-With a drift, suppose that `ū x > m` and let `R = (ū x - m) / diam Ω`. For `0 < r ≤ R` the
-Aleksandrov measure estimate restricted to slopes of norm at most `r`
-(`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le`) bounds `|B(0, r)|` by the
-integral of `|det D²u|` over the contact points whose supporting slope has norm at most `r` and
-at which the weak gradient has norm `|∇u| ≤ r`. There `tr (A ∘ D²u) ≥ -⟪b, ∇u⟫ ≥ -|b| r`, so the
-pointwise bound
-(`TauCeti.PDE.abs_det_le_negPart_div_finrank_pow_div_det_symmPart`) gives
-`|det D²u| ≤ (r / n)ⁿ |b|ⁿ / det S`, and it gives `0` where `∇u = 0`. Hence
-`|B(0, 1)| ≤ n⁻ⁿ ∫ |b|ⁿ / det S` over the points where `0 < |∇u| ≤ r`. As `r → 0` these sets
-decrease to the empty set, so the right side tends to `0`, which is absurd. In `W^{2,n}_loc`, the
-superlevel-set reduction above applies to the drift form as well, since `|b|ⁿ / det S` is integrable
-on every subset of `Ω`.
+With a drift, suppose that $`\bar{u}(x) > m` and let
+$`R = (\bar{u}(x) - m) / \operatorname{diam} \Omega`. For $`0 < r \le R` the Aleksandrov measure
+estimate restricted to slopes of norm at most $`r`
+({name}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le`) bounds $`|B(0, r)|`
+by the integral of $`|\det D^2u|` over the contact points whose supporting slope has norm at most
+$`r` and at which the weak gradient has norm $`|\nabla u| \le r`. There
+$`\operatorname{tr} (A \circ D^2u) \ge -\langle b, \nabla u \rangle \ge -|b| r`, so the pointwise
+bound ({forward}`TauCeti.PDE.abs_det_le_negPart_div_finrank_pow_div_det_symmPart`) gives
+$`|\det D^2u| \le (r / n)^n |b|^n / \det S`, and it gives $`0` where $`\nabla u = 0`. Hence
+$`|B(0, 1)| \le n^{-n} \int |b|^n / \det S` over the points where $`0 < |\nabla u| \le r`. As
+$`r \to 0` these sets decrease to the empty set, so the right side tends to $`0`, which is absurd.
+In $`W^{2,n}_{\mathrm{loc}}`, the superlevel-set reduction above applies to the drift form as well,
+since $`|b|^n / \det S` is integrable on every subset of $`\Omega`.
 
 For the estimate with a drift, the same restricted measure estimate and pointwise bound give, for
-`r ≤ R`, `|B(0, r)| ≤ ∫ ((f⁻ + β |∇u|) / (n λ))ⁿ` over the points of `Ω` where `|∇u| ≤ r`.
-Gilbarg–Trudinger integrate the gradient image against a weight; here the radii are dyadic instead.
-Let `μ = ‖f⁻‖_{Lⁿ} / λ` and suppose that `2ᴺ μ ≤ R`. Adding the estimates at the radii `2ᵏ μ`,
-`k < N`, with the weights `(2ᵏ μ)⁻ⁿ` gives `N |B(0, 1)|` on the left. On the right, at a point where
-`|∇u| = g`, only the radii `2ᵏ μ ≥ max g μ` contribute, and their weights form a geometric series,
-so the integrand is at most `2 ((f⁻ / μ + β) / (n λ))ⁿ` whatever `N` is. Its integral is at most
-`2 ((1 + β |Ω|^{1/n} / λ) / n)ⁿ` by Minkowski's inequality, so `N ≤ K`. Hence `R < 2^{K + 1} μ`.
+$`r \le R`, $`|B(0, r)| \le \int ((f^- + \beta |\nabla u|) / (n \lambda))^n` over the points of
+$`\Omega` where $`|\nabla u| \le r`. Gilbarg–Trudinger integrate the gradient image against a
+weight; here the radii are dyadic instead. Let $`\mu = \|f^-\|_{L^n} / \lambda` and suppose that
+$`2^N \mu \le R`. Adding the estimates at the radii $`2^k \mu`, $`k < N`, with the weights
+$`(2^k \mu)^{-n}` gives $`N |B(0, 1)|` on the left. On the right, at a point where
+$`|\nabla u| = g`, only the radii $`2^k \mu \ge \max g \mu` contribute, and their weights form a
+geometric series, so the integrand is at most $`2 ((f^- / \mu + \beta) / (n \lambda))^n` whatever
+$`N` is. Its integral is at most $`2 ((1 + \beta |\Omega|^{1/n} / \lambda) / n)^n` by Minkowski's
+inequality, so $`N \le K`. Hence $`R < 2^{K + 1} \mu`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.1 and Lemma 9.3.
 -/
 
@@ -150,11 +173,13 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {Ω : Opens F} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {ū : F → ℝ} {A : F → F →L[ℝ] F} {m : ℝ}
 
-/-- **The weak maximum principle for strong subsolutions** (Gilbarg–Trudinger, Theorem 9.1 with
-`b = 0`, `c = 0` and `f = 0`). Let `Ω` be a bounded open subset of a real inner product space of
-dimension `n`, let `u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on `closure Ω`, and let
-`A(x)` be positive definite, `⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, for almost every `x ∈ Ω`. If
-`tr (A ∘ D²u) ≥ 0` almost everywhere on `Ω` and `ū ≤ m` on `frontier Ω`, then `ū ≤ m` on `Ω`. -/
+/-- *The weak maximum principle for strong subsolutions* (Gilbarg–Trudinger, Theorem 9.1 with
+$`b = 0`, $`c = 0` and $`f = 0`). Let {lean}`Ω` be a bounded open subset of a real inner product
+space of dimension $`n`, let $`u \in W^{2,n}(\Omega)` have a representative {lean}`ū` continuous on
+$`\operatorname{closure}(\Omega)`, and let $`A(x)` be positive definite,
+$`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, for almost every $`x \in \Omega`. If
+$`tr (A \circ D^2u) \ge 0` almost everywhere on {lean}`Ω` and $`\bar{u} \le m` on
+$`\operatorname{frontier}(\Omega)`, then $`\bar{u} \le m` on {lean}`Ω`. -/
 theorem le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -209,9 +234,10 @@ theorem le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier
   exact congrArg (fun v => (b.repr (Wkp.iteratedGradient 1 u (e.symm y) v)).ofLp i)
     (b.repr_symm_single j).symm
 
-/-- The reduction of the weak maximum principles with `c ≤ 0` to `c = 0`: if `ū x > m ≥ 0` at
-`x ∈ Ω`, then `x` lies in the open set `V = {y ∈ Ω | m < ū y} ⊆ Ω`, on whose frontier `ū ≤ m`, and
-`c u ≤ 0` almost everywhere on `V`. -/
+/-- The reduction of the weak maximum principles with $`c \le 0` to $`c = 0`: if
+$`\bar{u}(x) > m \ge 0` at $`x \in \Omega`, then {lean}`x` lies in the open set
+$`V = \{y \in \Omega \mid m < \bar{u}(y)\} \subseteq \Omega`, on whose frontier $`\bar{u} \le m`,
+and $`c u \le 0` almost everywhere on $`V`. -/
 private theorem exists_le_and_mem_and_le_frontier_and_mul_value_nonpos
     (hcont : ContinuousOn ū (closure Ω)) {u : Wkp volume Ω p 2}
     (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū) {c : F → ℝ}
@@ -231,12 +257,14 @@ private theorem exists_le_and_mem_and_le_frontier_and_mul_value_nonpos
   rw [hūy]
   exact mul_nonpos_of_nonpos_of_nonneg hcy (hm0.trans hyV.2.le)
 
-/-- **The weak maximum principle for strong subsolutions with a zeroth-order term**
-(Gilbarg–Trudinger, Theorem 9.1 with `b = 0` and `f = 0`). Let `Ω` be a bounded open subset of a
-real inner product space of dimension `n`, let `u ∈ W^{2,n}(Ω)` have a representative `ū`
-continuous on `closure Ω`, let `A(x)` be positive definite, `⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, and let
-`c(x) ≤ 0`, for almost every `x ∈ Ω`. If `tr (A ∘ D²u) + c u ≥ 0` almost everywhere on `Ω` and
-`ū ≤ m` on `frontier Ω` with `m ≥ 0`, then `ū ≤ m` on `Ω`. -/
+/-- *The weak maximum principle for strong subsolutions with a zeroth-order term*
+(Gilbarg–Trudinger, Theorem 9.1 with $`b = 0` and $`f = 0`). Let {lean}`Ω` be a bounded open subset
+of a real inner product space of dimension $`n`, let $`u \in W^{2,n}(\Omega)` have a representative
+{lean}`ū` continuous on $`\operatorname{closure}(\Omega)`, let $`A(x)` be positive definite,
+$`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, and let $`c(x) \le 0`, for almost every
+$`x \in \Omega`. If $`tr (A \circ D^2u) + c u \ge 0` almost everywhere on {lean}`Ω` and
+$`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)` with $`m \ge 0`, then $`\bar{u} \le m` on
+{lean}`Ω`. -/
 theorem le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -259,10 +287,12 @@ theorem le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier
   rw [hD]
   linarith
 
-/-- The superlevel-set reduction of the `W^{2,n}_loc` maximum principles below. Suppose that every
-compact `K ⊆ Ω` lies in an open set `V` on which `ū` is the value of some `v ∈ W^{2,n}(V)` with
-`P V v`. If `ū ≤ m'` on every open `S ⊆ Ω` with `ū ≤ m'` on `frontier S`, for every `m' ≥ m` and
-every such `V ⊇ S` and `v`, then `ū ≤ m` on `frontier Ω` gives `ū ≤ m` on `Ω`. -/
+/-- The superlevel-set reduction of the $`W^{2,n}_{\mathrm{loc}}` maximum principles below. Suppose
+that every compact $`K \subseteq \Omega` lies in an open set $`V` on which {lean}`ū` is the value of
+some $`v \in W^{2,n}(V)` with $`P(V, v)`. If $`\bar{u} \le m'` on every open $`S \subseteq \Omega`
+with $`\bar{u} \le m'` on $`\operatorname{frontier}(S)`, for every $`m' \ge m` and every such
+$`V \supseteq S` and $`v`, then $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)` gives
+$`\bar{u} \le m` on {lean}`Ω`. -/
 private theorem le_of_forall_le_of_frontier_le_of_wkpLoc
     {P : (V : Opens F) → Wkp volume V p 2 → Prop}
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hcont : ContinuousOn ū (closure Ω))
@@ -283,13 +313,15 @@ private theorem le_of_forall_le_of_frontier_le_of_wkpLoc
   exact (h ⟨S₀, hSo⟩ V v _ hm'.le hSΩ (fun y hy => hSV (subset_closure hy)) hv hP hSm x
     hxS).not_gt hm'x
 
-/-- **The weak maximum principle for strong subsolutions in `W^{2,n}_loc`** (Gilbarg–Trudinger,
-Theorem 9.1 with `b = 0`, `c = 0` and `f = 0`, for `u ∈ W^{2,n}_loc(Ω) ∩ C⁰(closure Ω)`). Let `Ω`
-be a bounded open subset of a real inner product space of dimension `n`, let `ū` be continuous on
-`closure Ω`, and let `A(x)` be positive definite, `⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, for almost every
-`x ∈ Ω`. Suppose that every compact `K ⊆ Ω` lies in an open set `V` on which `ū` is the value of
-some `v ∈ W^{2,n}(V)` with `tr (A ∘ D²v) ≥ 0` almost everywhere on `V`. If `ū ≤ m` on
-`frontier Ω`, then `ū ≤ m` on `Ω`. -/
+/-- *The weak maximum principle for strong subsolutions in $`W^{2,n}_{\mathrm{loc}}`*
+(Gilbarg–Trudinger, Theorem 9.1 with $`b = 0`, $`c = 0` and $`f = 0`, for
+$`u \in W^{2,n}_{\mathrm{loc}}(\Omega) \cap C^0(\operatorname{closure}(\Omega))`). Let {lean}`Ω` be
+a bounded open subset of a real inner product space of dimension $`n`, let {lean}`ū` be continuous
+on $`\operatorname{closure}(\Omega)`, and let $`A(x)` be positive definite,
+$`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, for almost every $`x \in \Omega`. Suppose
+that every compact $`K \subseteq \Omega` lies in an open set $`V` on which {lean}`ū` is the value of
+some $`v \in W^{2,n}(V)` with $`tr (A \circ D^2v) \ge 0` almost everywhere on $`V`. If
+$`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)`, then $`\bar{u} \le m` on {lean}`Ω`. -/
 theorem le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier_of_wkpLoc
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F)
     (hcont : ContinuousOn ū (closure Ω))
@@ -309,13 +341,15 @@ theorem le_of_traceCLM_comp_iteratedGradient_nonneg_le_frontier_of_wkpLoc
     Wkp.iteratedGradient_restrictL_ae hSV 1 v] with y hy hD
   rwa [hD]
 
-/-- **The weak maximum principle for strong subsolutions in `W^{2,n}_loc` with a zeroth-order
-term** (Gilbarg–Trudinger, Theorem 9.1 with `b = 0` and `f = 0`, for
-`u ∈ W^{2,n}_loc(Ω) ∩ C⁰(closure Ω)`). Let `Ω` be a bounded open subset of a real inner product
-space of dimension `n`, let `ū` be continuous on `closure Ω`, let `A(x)` be positive definite and
-`c(x) ≤ 0` for almost every `x ∈ Ω`. Suppose that every compact `K ⊆ Ω` lies in an open set `V` on
-which `ū` is the value of some `v ∈ W^{2,n}(V)` with `tr (A ∘ D²v) + c v ≥ 0` almost everywhere on
-`V`. If `ū ≤ m` on `frontier Ω` with `m ≥ 0`, then `ū ≤ m` on `Ω`. -/
+/-- *The weak maximum principle for strong subsolutions in $`W^{2,n}_{\mathrm{loc}}` with a
+zeroth-order term* (Gilbarg–Trudinger, Theorem 9.1 with $`b = 0` and $`f = 0`, for
+$`u \in W^{2,n}_{\mathrm{loc}}(\Omega) \cap C^0(\operatorname{closure}(\Omega))`). Let {lean}`Ω` be
+a bounded open subset of a real inner product space of dimension $`n`, let {lean}`ū` be continuous
+on $`\operatorname{closure}(\Omega)`, let $`A(x)` be positive definite and $`c(x) \le 0` for almost
+every $`x \in \Omega`. Suppose that every compact $`K \subseteq \Omega` lies in an open set $`V` on
+which {lean}`ū` is the value of some $`v \in W^{2,n}(V)` with $`tr (A \circ D^2v) + c v \ge 0`
+almost everywhere on $`V`. If $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)` with
+$`m \ge 0`, then $`\bar{u} \le m` on {lean}`Ω`. -/
 theorem le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier_of_wkpLoc
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F)
     (hcont : ContinuousOn ū (closure Ω)) {c : F → ℝ}
@@ -341,7 +375,7 @@ theorem le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier_of_wkpLo
 section Drift
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-/-- The exponent `p = n` of the maximum principles is at least `1`, so the dimension `n` is
+/-- The exponent $`p = n` of the maximum principles is at least $`1`, so the dimension $`n` is
 positive. -/
 private theorem one_le_finrank_of_eq (hp : p = finrank ℝ F) : 1 ≤ finrank ℝ F := by
   have h1 : (1 : ℝ≥0∞) ≤ p := Fact.out
@@ -349,17 +383,18 @@ private theorem one_le_finrank_of_eq (hp : p = finrank ℝ F) : 1 ≤ finrank �
   exact_mod_cast h1
 
 omit [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- The set where a strongly measurable `G` is nonzero with `‖G‖ ≤ r` is measurable. -/
+/-- The set where a strongly measurable {lean}`G` is nonzero with $`\|G\| \le r` is measurable. -/
 private theorem measurableSet_setOf_ne_zero_and_norm_le {G : F → F} (hG : StronglyMeasurable G)
     (r : ℝ) : MeasurableSet {y | G y ≠ 0 ∧ ‖G y‖ ≤ r} :=
   (hG.measurable (measurableSet_singleton 0)).compl.inter
     (measurableSet_le hG.measurable.norm measurable_const)
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- **The pointwise bound by the elliptic operator, without coordinates.** If `-T` is a positive
-operator on a real inner product space of dimension `n`, `A` is positive definite and
-`c ≤ tr (A ∘ T)`, then `|det T| ≤ (c⁻ / n)ⁿ / det S` for the symmetric part `S = (A + A†) / 2` of
-`A`. This is `TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det` read in an orthonormal basis. -/
+/-- *The pointwise bound by the elliptic operator, without coordinates.* If $`-T` is a positive
+operator on a real inner product space of dimension $`n`, {lean}`A` is positive definite and
+$`c \le tr (A \circ T)`, then $`|\det T| \le (c^- / n)^n / \det S` for the symmetric part
+$`S = (A + A^\dagger) / 2` of {lean}`A`. This is
+{name}`TauCeti.PDE.abs_det_le_negPart_div_card_pow_div_det` read in an orthonormal basis. -/
 theorem abs_det_le_negPart_div_finrank_pow_div_det_symmPart {T A : F →L[ℝ] F}
     (hT : (-T).IsPositive) (hA : ∀ ξ, ξ ≠ 0 → 0 < ⟪A ξ, ξ⟫) {c : ℝ}
     (hc : c ≤ traceCLM ℝ F (A ∘L T)) :
@@ -392,9 +427,10 @@ theorem abs_det_le_negPart_div_finrank_pow_div_det_symmPart {T A : F →L[ℝ] F
   exact key
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- The pointwise bound with a drift: if `-T` is positive, `A` is positive definite,
-`tr (A ∘ T) + ⟪b, v⟫ ≥ 0` and `‖v‖ ≤ r`, then `|det T| ≤ (r / n)ⁿ |b|ⁿ / det S` for the symmetric
-part `S` of `A`. For `v = 0` this is `det T = 0`, the case `r = 0`. -/
+/-- The pointwise bound with a drift: if $`-T` is positive, {lean}`A` is positive definite,
+$`\operatorname{tr} (A \circ T) + \langle b, v \rangle \ge 0` and $`\|v\| \le r`, then
+$`|\det T| \le (r / n)^n |b|^n / \det S` for the symmetric part $`S` of {lean}`A`. For $`v = 0` this
+is $`\det T = 0`, the case $`r = 0`. -/
 private theorem abs_det_le_div_finrank_pow_mul_norm_pow_div_det {T A : F →L[ℝ] F}
     (hT : (-T).IsPositive) (hA : ∀ ξ, ξ ≠ 0 → 0 < ⟪A ξ, ξ⟫) {b v : F} {r : ℝ}
     (hL : 0 ≤ traceCLM ℝ F (A ∘L T) + ⟪b, v⟫) (hv : ‖v‖ ≤ r) :
@@ -415,8 +451,8 @@ private theorem abs_det_le_div_finrank_pow_mul_norm_pow_div_det {T A : F →L[�
 
 omit [MeasurableSpace F] [BorelSpace F] in
 /-- The integrand of the Aleksandrov measure estimate with a drift: under the hypotheses of
-`abs_det_le_div_finrank_pow_mul_norm_pow_div_det` in positive dimension, `|det T|` is at most
-`(r / n)ⁿ |b|ⁿ / det S` where `v ≠ 0`, and it vanishes where `v = 0`. -/
+{name}`abs_det_le_div_finrank_pow_mul_norm_pow_div_det` in positive dimension, $`|\det T|` is at
+most $`(r / n)^n |b|^n / \det S` where $`v \ne 0`, and it vanishes where $`v = 0`. -/
 private theorem ofReal_abs_det_le_indicator {T A : F →L[ℝ] F} (hn : finrank ℝ F ≠ 0)
     (hT : (-T).IsPositive) (hA : ∀ ξ, ξ ≠ 0 → 0 < ⟪A ξ, ξ⟫) {b v : F} {r : ℝ}
     (hL : 0 ≤ traceCLM ℝ F (A ∘L T) + ⟪b, v⟫) (hv : ‖v‖ ≤ r) :
@@ -433,8 +469,9 @@ private theorem ofReal_abs_det_le_indicator {T A : F →L[ℝ] F} (hn : finrank 
 
 open Metric in
 /-- The contact-set step of the measure estimates, for one radius: under the hypotheses of
-`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le`, if `g` bounds
-`|det D²u|` a.e. on `Ω` wherever `|∇u| ≤ r` and `-D²u` is positive, then `|B(0, r)| ≤ ∫_Ω g`. -/
+{name}`TauCeti.PDE.addHaar_ball_le_lintegral_abs_det_iteratedGradient_of_le`, if {lean}`g` bounds
+$`|\det D^2u|` a.e. on {lean}`Ω` wherever $`|\nabla u| \le r` and $`-D^2u` is positive, then
+$`|B(0, r)| \le \int_{\Omega} g`. -/
 private theorem volume_ball_le_setLIntegral_of_ofReal_abs_det_le
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -468,9 +505,10 @@ private theorem volume_ball_le_setLIntegral_of_ofReal_abs_det_le
 
 open Metric in
 /-- The measure estimate with a drift, for one radius: under the hypotheses of
-`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_nonneg_le_frontier`, for
-`0 ≤ r ≤ (ū x - m) / diam Ω`, `|B(0, r)| ≤ (r / n)ⁿ ∫ |b|ⁿ / det S` over the points of `Ω` where
-`∇u ≠ 0` and `|∇u| ≤ r`. -/
+{forward}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_nonneg_le_frontier`, for
+$`0 \le r \le (\bar{u}(x) - m) / \operatorname{diam} \Omega`,
+$`|B(0, r)| \le (r / n)^n \int |b|^n / \det S` over the points of {lean}`Ω` where $`\nabla u \ne 0`
+and $`|\nabla u| \le r`. -/
 private theorem volume_ball_le_ofReal_mul_setLIntegral_of_add_inner_nonneg
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -505,8 +543,8 @@ private theorem volume_ball_le_ofReal_mul_setLIntegral_of_add_inner_nonneg
         exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
 open Topology in
-/-- Under a finite integral `∫_Ω g`, the integrals of `g` over the sets where `G ≠ 0` and
-`‖G‖ ≤ R / (k + 1)` tend to `0`: these sets decrease to the empty set. -/
+/-- Under a finite integral $`\int_{\Omega} g`, the integrals of {lean}`g` over the sets where
+$`G \ne 0` and $`\|G\| \le R / (k + 1)` tend to $`0`: these sets decrease to the empty set. -/
 private theorem tendsto_setLIntegral_setOf_ne_zero_and_norm_le {G : F → F}
     (hG : StronglyMeasurable G) {g : F → ℝ≥0∞} (hg : ∫⁻ y in Ω, g y ≠ ∞) {R : ℝ} (hR : 0 ≤ R) :
     Filter.Tendsto (fun k : ℕ => ∫⁻ y in {y | G y ≠ 0 ∧ ‖G y‖ ≤ R / (k + 1)}, g y
@@ -533,14 +571,16 @@ private theorem tendsto_setLIntegral_setOf_ne_zero_and_norm_le {G : F → F}
   simpa only [Function.comp_def, hν] using h
 
 open Filter Metric Topology in
-/-- **The weak maximum principle for strong subsolutions with a drift** (Gilbarg–Trudinger,
-Theorem 9.1 with `c = 0` and `f = 0`). Let `Ω` be a bounded open subset of a real inner product
-space of dimension `n`, and let `u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on
-`closure Ω`. Let `A(x)` be positive definite,
-`⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, for almost every `x ∈ Ω`, with symmetric part
-`S(x) = (A(x) + A(x)†) / 2`, and let the drift `b` satisfy `∫_Ω |b|ⁿ / det S < ∞`, that is
-`|b| / D* ∈ Lⁿ(Ω)` for `D* = (det S)^{1/n}`. If `tr (A ∘ D²u) + ⟪b, ∇u⟫ ≥ 0` almost everywhere on
-`Ω` and `ū ≤ m` on `frontier Ω`, then `ū ≤ m` on `Ω`. -/
+/-- *The weak maximum principle for strong subsolutions with a drift* (Gilbarg–Trudinger, Theorem
+9.1 with $`c = 0` and $`f = 0`). Let {lean}`Ω` be a bounded open subset of a real inner product
+space of dimension $`n`, and let $`u \in W^{2,n}(\Omega)` have a representative {lean}`ū` continuous
+on $`\operatorname{closure}(\Omega)`. Let $`A(x)` be positive definite,
+$`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, for almost every $`x \in \Omega`, with
+symmetric part $`S(x) = (A(x) + A(x)^\dagger) / 2`, and let the drift {lean}`b` satisfy
+$`\int_\Omega |b|^n / \det S < \infty`, that is $`|b| / D^* \in L^n(\Omega)` for
+$`D^* = (\det S)^{1/n}`. If $`\operatorname{tr} (A \circ D^2u) + \langle b, \nabla u \rangle \ge 0`
+almost everywhere on {lean}`Ω` and $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)`, then
+$`\bar{u} \le m` on {lean}`Ω`. -/
 theorem le_of_traceCLM_comp_iteratedGradient_add_inner_nonneg_le_frontier
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -582,14 +622,16 @@ theorem le_of_traceCLM_comp_iteratedGradient_add_inner_nonneg_le_frontier
     exact ge_of_tendsto this (Eventually.of_forall hV)
   exact (measure_ball_pos volume (0 : F) one_pos).ne' (le_antisymm h0 zero_le)
 
-/-- **The weak maximum principle for strong subsolutions with a drift and a zeroth-order term**
-(Gilbarg–Trudinger, Theorem 9.1 with `f = 0`). Let `Ω` be a bounded open subset
-of a real inner product space of dimension `n`, and let `u ∈ W^{2,n}(Ω)` have a representative `ū`
-continuous on `closure Ω`. Let `A(x)` be positive definite, `⟪A(x) ξ, ξ⟫ > 0` for
-`ξ ≠ 0`, and `c(x) ≤ 0`, for almost every `x ∈ Ω`, and let the drift `b` satisfy
-`∫_Ω |b|ⁿ / det S < ∞` for the symmetric part `S = (A + A†) / 2` of `A`. If
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u ≥ 0` almost everywhere on `Ω` and `ū ≤ m` on `frontier Ω` with
-`m ≥ 0`, then `ū ≤ m` on `Ω`. -/
+/-- *The weak maximum principle for strong subsolutions with a drift and a zeroth-order term*
+(Gilbarg–Trudinger, Theorem 9.1 with $`f = 0`). Let {lean}`Ω` be a bounded open subset of a real
+inner product space of dimension $`n`, and let $`u \in W^{2,n}(\Omega)` have a representative
+{lean}`ū` continuous on $`\operatorname{closure}(\Omega)`. Let $`A(x)` be positive definite,
+$`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, and $`c(x) \le 0`, for almost every
+$`x \in \Omega`, and let the drift {lean}`b` satisfy $`\int_\Omega |b|^n / \det S < \infty` for the
+symmetric part $`S = (A + A^\dagger) / 2` of {lean}`A`. If
+$`\operatorname{tr} (A \circ D^2u) + \langle b, \nabla u \rangle + c u \ge 0` almost everywhere on
+{lean}`Ω` and $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)` with $`m \ge 0`, then
+$`\bar{u} \le m` on {lean}`Ω`. -/
 theorem le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -620,15 +662,18 @@ theorem le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontie
   rw [hD, hG]
   linarith
 
-/-- **The weak maximum principle for strong subsolutions in `W^{2,n}_loc` with a drift and a
-zeroth-order term** (Gilbarg–Trudinger, Theorem 9.1 with `f = 0`, for
-`u ∈ W^{2,n}_loc(Ω) ∩ C⁰(closure Ω)`). Let `Ω` be a bounded open subset of a real inner product
-space of dimension `n`, let `ū` be continuous on `closure Ω`, let `A(x)` be positive definite and
-`c(x) ≤ 0` for almost every `x ∈ Ω`, and let the
-drift `b` satisfy `∫_Ω |b|ⁿ / det S < ∞` for the symmetric part `S = (A + A†) / 2` of `A`. Suppose
-that every compact `K ⊆ Ω` lies in an open set `V` on which `ū` is the value of some
-`v ∈ W^{2,n}(V)` with `tr (A ∘ D²v) + ⟪b, ∇v⟫ + c v ≥ 0` almost everywhere on `V`. If `ū ≤ m` on
-`frontier Ω` with `m ≥ 0`, then `ū ≤ m` on `Ω`. -/
+/-- *The weak maximum principle for strong subsolutions in $`W^{2,n}_{\mathrm{loc}}` with a drift
+and a zeroth-order term* (Gilbarg–Trudinger, Theorem 9.1 with $`f = 0`, for
+$`u \in W^{2,n}_{\mathrm{loc}}(\Omega) \cap C^0(\operatorname{closure}(\Omega))`). Let {lean}`Ω` be
+a bounded open subset of a real inner product space of dimension $`n`, let {lean}`ū` be continuous
+on $`\operatorname{closure}(\Omega)`, let $`A(x)` be positive definite and $`c(x) \le 0` for almost
+every $`x \in \Omega`, and let the drift {lean}`b` satisfy $`\int_\Omega |b|^n / \det S < \infty`
+for the symmetric part $`S = (A + A^\dagger) / 2` of {lean}`A`. Suppose that every compact
+$`K \subseteq \Omega` lies in an open set $`V` on which {lean}`ū` is the value of some
+$`v \in W^{2,n}(V)` with
+$`\operatorname{tr} (A \circ D^2v) + \langle b, \nabla v \rangle + c v \ge 0` almost everywhere on
+$`V`. If $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)` with $`m \ge 0`, then
+$`\bar{u} \le m` on {lean}`Ω`. -/
 theorem le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier_of_wkpLoc
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F)
     (hcont : ContinuousOn ū (closure Ω)) {b : F → F} {c : F → ℝ}
@@ -661,10 +706,11 @@ theorem le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontie
   rwa [hD, hG, hval]
 
 omit [BorelSpace F] in
-/-- **Bounded drifts satisfy the integrability hypothesis of the drift maximum principles.** If
-`λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` for every `ξ`, `λ > 0`, and `‖b(x)‖ ≤ β` for almost every `x` in a set `s` of
-finite measure, then `∫_s |b|ⁿ / det S < ∞` for the symmetric part `S = (A + A†) / 2` of `A`, since
-`det S ≥ λⁿ`. -/
+/-- *Bounded drifts satisfy the integrability hypothesis of the drift maximum principles.* If
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` for every $`\xi`, $`\lambda > 0`, and
+$`\|b(x)\| \le \beta` for almost every $`x` in a set {lean}`s` of finite measure, then
+$`\int_s |b|^n / \det S < \infty` for the symmetric part $`S = (A + A^\dagger) / 2` of {lean}`A`,
+since $`\det S \ge \lambda^n`. -/
 theorem setLIntegral_ofReal_norm_pow_div_det_ne_top {μ : Measure F} {s : Set F} (hs : μ s ≠ ∞)
     {lam : ℝ} (hlam : 0 < lam) (hell : ∀ᵐ x ∂μ.restrict s, ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A x ξ, ξ⟫)
     {b : F → F} {β : ℝ} (hbβ : ∀ᵐ x ∂μ.restrict s, ‖b x‖ ≤ β) :
@@ -687,8 +733,11 @@ section Estimate
 open Metric
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- The pointwise bound with a bounded drift: if `-T` is positive, `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` with
-`λ > 0`, `‖b‖ ≤ β` and `c ≤ tr (A ∘ T) + ⟪b, v⟫`, then `|det T| ≤ ((c⁻ + β ‖v‖) / (n λ))ⁿ`. -/
+/-- The pointwise bound with a bounded drift: if $`-T` is positive,
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` with $`\lambda > 0`, $`\|b\| \le \beta` and
+$`c \le \operatorname{tr} (A \circ T) + \langle b, v \rangle`, then
+$`|\det T| \le ((c^- + \beta \|v\|) / (n \lambda))^n`.
+-/
 private theorem abs_det_le_negPart_add_mul_norm_div_pow {T A : F →L[ℝ] F}
     (hT : (-T).IsPositive) {lam : ℝ} (hlam : 0 < lam) (hA : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A ξ, ξ⟫)
     {b v : F} {β c : ℝ} (hb : ‖b‖ ≤ β) (hc : c ≤ traceCLM ℝ F (A ∘L T) + ⟪b, v⟫) :
@@ -709,9 +758,11 @@ private theorem abs_det_le_negPart_add_mul_norm_div_pow {T A : F →L[ℝ] F}
         gcongr
     _ = _ := by rw [← div_pow, div_div]
 
-/-- The measure step of the Aleksandrov–Bakelman–Pucci estimate for uniformly elliptic operators:
-if `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫`, `f ≤ tr (A ∘ D²u)` almost everywhere on `Ω` and `ū ≤ m` on
-`frontier Ω`, then `|B(0, (ū x - m) / diam Ω)| ≤ ∫_Ω (f⁻ / (n λ))ⁿ = (‖f⁻‖_{Lⁿ(Ω)} / (n λ))ⁿ`. -/
+/-- The measure step of the Aleksandrov–Bakelman–Pucci estimate for uniformly elliptic operators: if
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle`, $`f \le tr (A \circ D^2u)` almost everywhere on
+{lean}`Ω` and $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)`, then
+$`|B(0, (\bar{u}(x) - m) / \operatorname{diam} \Omega)| \le \int_\Omega (f^- / (n \lambda))^n = (\|f^-\|_{L^n(\Omega)} / (n \lambda))^n`.
+-/
 private theorem volume_ball_le_ofReal_eLpNorm_negPart_div_pow
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -748,17 +799,18 @@ private theorem volume_ball_le_ofReal_eLpNorm_negPart_div_pow
   refine lintegral_congr fun y => ?_
   rw [Pi.smul_apply, smul_eq_mul, inv_mul_eq_div, Real.eNorm_of_nonneg (by positivity)]
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate for uniformly elliptic operators in trace form**
-(Gilbarg–Trudinger, Theorem 9.1 with `b = 0` and `c = 0`). Let `Ω` be a bounded open subset of a
-real inner product space of dimension `n`, and let `u ∈ W^{2,n}(Ω)` have a representative `ū`
-continuous on `closure Ω`. Let `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` for almost every `x ∈ Ω`, with `λ > 0`, and
-let `f⁻ ∈ Lⁿ(Ω)`. If `f ≤ tr (A ∘ D²u)` almost everywhere on `Ω` and `ū ≤ m` on `frontier Ω`, then
-for every `x ∈ Ω`
+/-- *The Aleksandrov–Bakelman–Pucci estimate for uniformly elliptic operators in trace form*
+(Gilbarg–Trudinger, Theorem 9.1 with $`b = 0` and $`c = 0`). Let {lean}`Ω` be a bounded open subset
+of a real inner product space of dimension $`n`, and let $`u \in W^{2,n}(\Omega)` have a
+representative {lean}`ū` continuous on $`\operatorname{closure}(\Omega)`. Let
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` for almost every $`x \in \Omega`, with
+$`\lambda > 0`, and let $`f^- \in L^n(\Omega)`. If $`f \le tr (A \circ D^2u)` almost everywhere on
+{lean}`Ω` and $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)`, then for every $`x \in \Omega`
 
-`ū x ≤ m + diam Ω / (n λ |B(0, 1)|^{1/n}) ‖f⁻‖_{Lⁿ(Ω)}`.
+$`\bar{u}(x) \le m + \operatorname{diam} \Omega / (n \lambda |B(0, 1)|^{1/n}) \|f^-\|_{L^n(\Omega)}`.
 
-The constant depends on the coefficients only through the ellipticity constant `λ`: nothing else is
-assumed of `A`, not even measurability, and `A` need not be symmetric. -/
+The constant depends on the coefficients only through the ellipticity constant $`\lambda`: nothing
+else is assumed of {lean}`A`, not even measurability, and {lean}`A` need not be symmetric. -/
 theorem le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -802,17 +854,20 @@ theorem le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient
     _ ≤ m + N / (n * lam * ω ^ (n : ℝ)⁻¹) * diam (Ω : Set F) := by gcongr
     _ = _ := by ring
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate for uniformly elliptic operators in trace form, with
-a zeroth-order term** (Gilbarg–Trudinger, Theorem 9.1 with `b = 0`). Let `Ω` be a bounded open
-subset of a real inner product space of dimension `n`, and let `u ∈ W^{2,n}(Ω)` have a
-representative `ū` continuous on `closure Ω`. Let `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `c(x) ≤ 0` for
-almost every `x ∈ Ω`, with `λ > 0`, and let `f⁻ ∈ Lⁿ(Ω)`. If `f ≤ tr (A ∘ D²u) + c u` almost
-everywhere on `Ω` and `ū ≤ m` on `frontier Ω` with `m ≥ 0`, then for every `x ∈ Ω`
+/-- *The Aleksandrov–Bakelman–Pucci estimate for uniformly elliptic operators in trace form, with a
+zeroth-order term* (Gilbarg–Trudinger, Theorem 9.1 with $`b = 0`). Let {lean}`Ω` be a bounded open
+subset of a real inner product space of dimension $`n`, and let $`u \in W^{2,n}(\Omega)` have a
+representative {lean}`ū` continuous on $`\operatorname{closure}(\Omega)`. Let
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and $`c(x) \le 0` for almost every
+$`x \in \Omega`, with $`\lambda > 0`, and let $`f^- \in L^n(\Omega)`. If
+$`f \le tr (A \circ D^2u) + c u` almost everywhere on {lean}`Ω` and $`\bar{u} \le m` on
+$`\operatorname{frontier}(\Omega)` with $`m \ge 0`, then for every $`x \in \Omega`
 
-`ū x ≤ m + diam Ω / (n λ |B(0, 1)|^{1/n}) ‖f⁻‖_{Lⁿ(Ω)}`.
+$`\bar{u}(x) \le m + \operatorname{diam} \Omega / (n \lambda |B(0, 1)|^{1/n}) \|f^-\|_{L^n(\Omega)}`.
 
-The constant depends on the coefficients only through the ellipticity constant `λ`: nothing else is
-assumed of `A` and `c`, not even measurability, and `A` need not be symmetric. -/
+The constant depends on the coefficients only through the ellipticity constant $`\lambda`: nothing
+else is assumed of {lean}`A` and {lean}`c`, not even measurability, and {lean}`A` need not be
+symmetric. -/
 theorem le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_mul
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -856,10 +911,11 @@ section DriftEstimate
 
 open Metric
 
-/-- The constant `2^{K + 1} diam s / λ` of the Aleksandrov–Bakelman–Pucci estimate with a drift
-`‖b‖ ≤ β` on `s ⊆ F`, where `K = 2 ((1 + β |s|^{1/n} / λ) / n)ⁿ / |B(0, 1)|` and `n` is the
-dimension of `F`
-(`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`). -/
+/-- The constant $`2^{K + 1} \operatorname{diam} s / \lambda` of the Aleksandrov–Bakelman–Pucci
+estimate with a drift $`\|b\| \le \beta` on $`s \subseteq F`, where
+$`K = 2 ((1 + \beta |s|^{1/n} / \lambda) / n)^n / |B(0, 1)|` and $`n` is the dimension of {lean}`F`
+({forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`).
+-/
 def abpDriftConst (s : Set F) (lam β : ℝ) : ℝ :=
   2 ^ (2 * ((1 + β * (volume s).toReal ^ (finrank ℝ F : ℝ)⁻¹ / lam) / finrank ℝ F) ^ finrank ℝ F /
     (volume (ball (0 : F) 1)).toReal + 1) * diam s / lam
@@ -890,8 +946,9 @@ theorem abpDriftConst_mono {s : Set F} {lam : ℝ} (hlam : 0 ≤ lam) {β β' : 
   gcongr
   exact one_le_two
 
-/-- The geometric sum behind the dyadic weights of the drift estimate: for `x ≥ 0` and `n ≠ 0`,
-the terms `(x / 2ᵏ)ⁿ` with `x ≤ 2ᵏ`, `k < N`, add up to at most `2 min x 1`. -/
+/-- The geometric sum behind the dyadic weights of the drift estimate: for $`x \ge 0` and
+$`n \ne 0`, the terms $`(x / 2^k)^n` with $`x \le 2^k`, $`k < N`, add up to at most $`2 \min(x, 1)`.
+-/
 private theorem sum_range_ite_div_pow_le {n : ℕ} (hn : n ≠ 0) :
     ∀ (N : ℕ) {x : ℝ}, 0 ≤ x →
       ∑ k ∈ Finset.range N, (if x ≤ 2 ^ k then (x / 2 ^ k) ^ n else 0) ≤ 2 * min x 1
@@ -914,9 +971,10 @@ private theorem sum_range_ite_div_pow_le {n : ℕ} (hn : n ≠ 0) :
     · rw [min_eq_right (not_le.1 hx1).le]
       linarith [min_le_right (x / 2) 1]
 
-/-- The dyadic weights of the drift estimate at one point. Let `μ > 0`, and let `a, g, β ≥ 0` and
-`D > 0`. Summing `((a + β g) / D)ⁿ / (2ᵏ μ)ⁿ` over the radii `2ᵏ μ ≥ g`, `k < N`, gives at most
-`2 ((a / μ + β) / D)ⁿ`, independently of `N` and `g`. -/
+/-- The dyadic weights of the drift estimate at one point. Let $`\mu > 0`, and let
+$`a, g, \beta \ge 0` and $`D > 0`. Summing $`((a + \beta g) / D)^n / (2^k \mu)^n` over the radii
+$`2^k \mu \ge g`, $`k < N`, gives at most $`2 ((a / \mu + \beta) / D)^n`, independently of {lean}`N`
+and {lean}`g`. -/
 private theorem sum_range_ite_div_pow_le_two_mul {μ : ℝ} (hμ : 0 < μ) {a g β D : ℝ} (ha : 0 ≤ a)
     (hg : 0 ≤ g) (hβ : 0 ≤ β) (hD : 0 < D) {n : ℕ} (hn : n ≠ 0) (N : ℕ) :
     ∑ k ∈ Finset.range N,
@@ -952,8 +1010,8 @@ private theorem sum_range_ite_div_pow_le_two_mul {μ : ℝ} (hμ : 0 < μ) {a g 
         have : 0 ≤ ((a / μ + β) / D) ^ n := by positivity
         nlinarith
 
-/-- The dyadic weights of the drift estimate at one point, in `ℝ≥0∞`: the form of
-`sum_range_ite_div_pow_le_two_mul` in which the weighted measure estimates are added. -/
+/-- The dyadic weights of the drift estimate at one point, in $`\mathbb{R}\ge0\infty`: the form of
+{name}`sum_range_ite_div_pow_le_two_mul` in which the weighted measure estimates are added. -/
 private theorem sum_range_ofReal_inv_mul_ite_le {μ : ℝ} (hμ : 0 < μ) {a g β D : ℝ} (ha : 0 ≤ a)
     (hg : 0 ≤ g) (hβ : 0 ≤ β) (hD : 0 < D) {n : ℕ} (hn : n ≠ 0) (N : ℕ) :
     ∑ k ∈ Finset.range N, ENNReal.ofReal (((2 ^ k * μ) ^ n)⁻¹) *
@@ -973,9 +1031,10 @@ private theorem sum_range_ofReal_inv_mul_ite_le {μ : ℝ} (hμ : 0 < μ) {a g �
 
 /-- The measure step of the Aleksandrov–Bakelman–Pucci estimate with a bounded drift, for one
 radius. Under the hypotheses of
-`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`, for
-`r ≤ (ū x - m) / diam Ω`, `|B(0, r)| ≤ ∫ ((f⁻ + β |∇u|) / (n λ))ⁿ` over the points of `Ω` where
-`|∇u| ≤ r`. -/
+{forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`,
+for $`r \le (\bar{u}(x) - m) / \operatorname{diam} \Omega`,
+$`|B(0, r)| \le \int ((f^- + \beta |\nabla u|) / (n \lambda))^n` over the points of {lean}`Ω` where
+$`|\nabla u| \le r`. -/
 private theorem volume_ball_le_setLIntegral_indicator_of_le_add_inner
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -997,9 +1056,10 @@ private theorem volume_ball_le_setLIntegral_indicator_of_le_add_inner
   exact ENNReal.ofReal_le_ofReal (abs_det_le_negPart_add_mul_norm_div_pow hpos hlam hAy hby hLy)
 
 /-- The dyadic form of the measure step. Under the hypotheses of
-`volume_ball_le_setLIntegral_indicator_of_le_add_inner`, let `μ > 0` and
-`2ᴺ μ ≤ (ū x - m) / diam Ω`. Weighting the measure estimates at the radii `2ᵏ μ`, `k < N`, by
-`(2ᵏ μ)⁻ⁿ` and adding them gives `N |B(0, 1)| ≤ 2 ∫_Ω ((f⁻ / μ + β) / (n λ))ⁿ`. -/
+{name}`volume_ball_le_setLIntegral_indicator_of_le_add_inner`, let $`\mu > 0` and
+$`2^N \mu \le (\bar{u}(x) - m) / \operatorname{diam} \Omega`. Weighting the measure estimates at the
+radii $`2^k \mu`, $`k < N`, by $`(2^k \mu)^{-n}` and adding them gives
+$`N |B(0, 1)| \le 2 \int_\Omega ((f^- / \mu + \beta) / (n \lambda))^n`. -/
 private theorem natCast_mul_volume_ball_le_of_le_add_inner [Nontrivial F]
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -1055,8 +1115,10 @@ private theorem natCast_mul_volume_ball_le_of_le_add_inner [Nontrivial F]
             (mul_pos (Nat.cast_pos.2 finrank_pos) hlam) finrank_pos.ne' N
     _ = _ := lintegral_const_mul' _ _ (by simp)
 
-/-- The integral bound of the drift estimate: for `μ > 0` and `β ≥ 0`, Minkowski's inequality gives
-`∫_Ω ((f⁻ / μ + β) / (n λ))ⁿ ≤ ((‖f⁻‖_{Lⁿ(Ω)} / μ + β |Ω|^{1/n}) / (n λ))ⁿ`. -/
+/-- The integral bound of the drift estimate: for $`\mu > 0` and $`\beta \ge 0`, Minkowski's
+inequality gives
+$`\int_\Omega ((f^- / \mu + \beta) / (n \lambda))^n \le ((\|f^-\|_{L^n(\Omega)} / \mu + \beta |\Omega|^{1/n}) / (n \lambda))^n`.
+-/
 private theorem setLIntegral_ofReal_div_pow_le (hΩb : Bornology.IsBounded (Ω : Set F))
     (hΩ0 : volume (Ω : Set F) ≠ 0) {n : ℕ} (hn : n ≠ 0) {f : F → ℝ}
     (hf : eLpNorm (fun y => (f y)⁻) n (volume.restrict Ω) ≠ ∞) {μ β lam : ℝ} (hμ : 0 < μ)
@@ -1108,9 +1170,10 @@ private theorem setLIntegral_ofReal_div_pow_le (hΩb : Bornology.IsBounded (Ω :
         gcongr
 
 /-- The dyadic count of the drift estimate. Under the hypotheses of
-`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`, with
-`‖f⁻‖_{Lⁿ(Ω)} > 0`, if `2ᴺ ‖f⁻‖_{Lⁿ(Ω)} / λ ≤ (ū x - m) / diam Ω` then
-`N ≤ K = 2 ((1 + β |Ω|^{1/n} / λ) / n)ⁿ / |B(0, 1)|`. -/
+{forward}`TauCeti.PDE.le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner`,
+with $`\|f^-\|_{L^n(\Omega)} > 0`, if
+$`2^N \|f^-\|_{L^n(\Omega)} / \lambda \le (\bar{u}(x) - m) / \operatorname{diam} \Omega` then
+$`N \le K = 2 ((1 + \beta |\Omega|^{1/n} / \lambda) / n)^n / |B(0, 1)|`. -/
 private theorem natCast_le_of_le_add_inner [Nontrivial F]
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -1147,20 +1210,22 @@ private theorem natCast_le_of_le_add_inner [Nontrivial F]
   rw [le_div_iff₀ hω]
   linarith
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate with a drift, for uniformly elliptic operators in
-trace form** (Gilbarg–Trudinger, Theorem 9.1 with `c = 0`). Let `Ω` be a bounded open subset of a
-real inner product space of dimension `n`, and let `u ∈ W^{2,n}(Ω)` have a representative `ū`
-continuous on `closure Ω`. Let `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `‖b(x)‖ ≤ β` for almost
-every `x ∈ Ω`, with `λ > 0`, and let `f⁻ ∈ Lⁿ(Ω)`. If `f ≤ tr (A ∘ D²u) + ⟪b, ∇u⟫` almost
-everywhere on `Ω` and `ū ≤ m` on `frontier Ω`, then for every `x ∈ Ω`
+/-- *The Aleksandrov–Bakelman–Pucci estimate with a drift, for uniformly elliptic operators in trace
+form* (Gilbarg–Trudinger, Theorem 9.1 with $`c = 0`). Let {lean}`Ω` be a bounded open subset of a
+real inner product space of dimension $`n`, and let $`u \in W^{2,n}(\Omega)` have a representative
+{lean}`ū` continuous on $`\operatorname{closure}(\Omega)`. Let
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and $`\|b(x)\| \le \beta` for almost every
+$`x \in \Omega`, with $`\lambda > 0`, and let $`f^- \in L^n(\Omega)`. If
+$`f \le \operatorname{tr} (A \circ D^2u) + \langle b, \nabla u \rangle` almost everywhere on
+{lean}`Ω` and $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)`, then for every $`x \in \Omega`
 
-`ū x ≤ m + 2^{K + 1} diam Ω / λ ‖f⁻‖_{Lⁿ(Ω)}`, where
-`K = 2 ((1 + β |Ω|^{1/n} / λ) / n)ⁿ / |B(0, 1)|`; the constant `2^{K + 1} diam Ω / λ` is
-`TauCeti.PDE.abpDriftConst Ω λ β`.
+$`\bar{u}(x) \le m + 2^{K + 1} \operatorname{diam} \Omega / \lambda \|f^-\|_{L^n(\Omega)}`, where
+$`K = 2 ((1 + \beta |\Omega|^{1/n} / \lambda) / n)^n / |B(0, 1)|`; the constant
+$`2^{K + 1} \operatorname{diam} \Omega / \lambda` is {lean}`abpDriftConst (Ω : Set F) lam β`.
 
-The constant depends on the coefficients only through `λ` and `β`, and on `Ω` only through its
-diameter and its measure: nothing else is assumed of `A` and `b`, not even measurability, and `A`
-need not be symmetric. -/
+The constant depends on the coefficients only through $`\lambda` and {lean}`β`, and on {lean}`Ω`
+only through its diameter and its measure: nothing else is assumed of {lean}`A` and {lean}`b`, not
+even measurability, and {lean}`A` need not be symmetric. -/
 theorem le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)
@@ -1213,20 +1278,23 @@ theorem le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inne
         exact hlt.le.trans (mul_le_mul_of_nonneg_right hpow (div_pos hNpos hlam).le)
     _ = _ := by ring
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate with a drift and a zeroth-order term, for uniformly
-elliptic operators in trace form** (Gilbarg–Trudinger, Theorem 9.1). Let `Ω` be a bounded open
-subset of a real inner product space of dimension `n`, and let `u ∈ W^{2,n}(Ω)` have a
-representative `ū` continuous on `closure Ω`. Let `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫`,
-`‖b(x)‖ ≤ β` and `c(x) ≤ 0` for almost every `x ∈ Ω`, with `λ > 0`, and let `f⁻ ∈ Lⁿ(Ω)`. If
-`f ≤ tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u` almost everywhere on `Ω` and `ū ≤ m` on `frontier Ω` with
-`m ≥ 0`, then for every `x ∈ Ω`
+/-- *The Aleksandrov–Bakelman–Pucci estimate with a drift and a zeroth-order term, for uniformly
+elliptic operators in trace form* (Gilbarg–Trudinger, Theorem 9.1). Let {lean}`Ω` be a bounded open
+subset of a real inner product space of dimension $`n`, and let $`u \in W^{2,n}(\Omega)` have a
+representative {lean}`ū` continuous on $`\operatorname{closure}(\Omega)`. Let
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle`, $`\|b(x)\| \le \beta` and $`c(x) \le 0` for
+almost every $`x \in \Omega`, with $`\lambda > 0`, and let $`f^- \in L^n(\Omega)`. If
+$`f \le \operatorname{tr} (A \circ D^2u) + \langle b, \nabla u \rangle + c u` almost everywhere on
+{lean}`Ω` and $`\bar{u} \le m` on $`\operatorname{frontier}(\Omega)` with $`m \ge 0`, then for every
+$`x \in \Omega`
 
-`ū x ≤ m + 2^{K + 1} diam Ω / λ ‖f⁻‖_{Lⁿ(Ω)}`, where
-`K = 2 ((1 + β |Ω|^{1/n} / λ) / n)ⁿ / |B(0, 1)|`; the constant `2^{K + 1} diam Ω / λ` is
-`TauCeti.PDE.abpDriftConst Ω λ β`.
+$`\bar{u}(x) \le m + 2^{K + 1} \operatorname{diam} \Omega / \lambda \|f^-\|_{L^n(\Omega)}`, where
+$`K = 2 ((1 + \beta |\Omega|^{1/n} / \lambda) / n)^n / |B(0, 1)|`; the constant
+$`2^{K + 1} \operatorname{diam} \Omega / \lambda` is {lean}`abpDriftConst (Ω : Set F) lam β`.
 
-The constant depends on the coefficients only through `λ` and `β`: nothing else is assumed of `A`,
-`b` and `c`, not even measurability, and `A` need not be symmetric. -/
+The constant depends on the coefficients only through $`\lambda` and {lean}`β`: nothing else is
+assumed of {lean}`A`, {lean}`b` and {lean}`c`, not even measurability, and {lean}`A` need not be
+symmetric. -/
 theorem le_add_mul_eLpNorm_negPart_of_le_traceCLM_comp_iteratedGradient_add_inner_add_mul
     (hΩb : Bornology.IsBounded (Ω : Set F)) (hp : p = finrank ℝ F) (u : Wkp volume Ω p 2)
     (hcont : ContinuousOn ū (closure Ω)) (hū : Wkp.value 2 u =ᵐ[volume.restrict Ω] ū)

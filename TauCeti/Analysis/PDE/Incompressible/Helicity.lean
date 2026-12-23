@@ -13,47 +13,58 @@ import TauCeti.Analysis.PDE.Incompressible.Annihilator
 import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Helicity of the Euler equations in three dimensions
 
-In `ℝ³` the vorticity tensor `Ω = ∇u - (∇u)†` of a velocity field `u` is the cross product with
-the *vorticity vector* `ω = curl u`: `Ω v = ω × v`. As in Cauchy's vorticity formula
-(`TauCeti.IsFlowOn.eq_fderiv_apply_of_vorticity_eq`), the vorticity vector is given by this
-identity rather than by a separate definition; it is `ω = ∑ⱼ eⱼ × ∂ⱼu` in the standard basis
-(`TauCeti.eq_sum_euclideanCrossProduct_of_vorticity_eq`).
+In $`\mathbb{R}^3` the vorticity tensor $`\Omega = \nabla u - (\nabla u)^\dagger` of a velocity
+field $`u` is the cross product with the _vorticity vector_ $`\omega = \operatorname{curl}(u)`:
+$`\Omega v = \omega \times v`. As in Cauchy's vorticity formula
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.CauchyFormula")}`TauCeti.IsFlowOn.eq_fderiv_apply_of_vorticity_eq`),
+the vorticity vector is given by this identity rather than by a separate definition; it is
+$`\omega = \sum_j e_j \times \partial_j u` in the standard basis
+({name}`TauCeti.eq_sum_euclideanCrossProduct_of_vorticity_eq`).
 
-The *helicity* of `u` is `∫ ⟪u, ω⟫`. This file proves that the helicity of an `Hˢ` solution of
-the Euler equations on `ℝ³` (`TauCeti.IsEulerHsSolution`, `s > 5 / 2`) is conserved
-(`TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`).
+The _helicity_ of $`u` is $`\int \langle u, \omega \rangle`. This file proves that the helicity of
+an $`H^s` solution of the Euler equations on $`\mathbb{R}^3` ({name}`TauCeti.IsEulerHsSolution`,
+$`s > 5 / 2`) is conserved ({forward}`TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`).
 
-Two facts about the curl underlie the proof: it is symmetric for the `L²` pairing,
-`∫ ⟪U, curl V⟫ = ∫ ⟪curl U, V⟫` (`TauCeti.integral_inner_eq_integral_inner_of_vorticity_eq`), and
-it is weakly divergence-free (`TauCeti.isSolenoidalOn_of_vorticity_eq`).
+Two facts about the curl underlie the proof: it is symmetric for the $`L^2` pairing,
+$`\int \langle U, \operatorname{curl}(V) \rangle = \int \langle \operatorname{curl}(U), V \rangle`
+({name}`TauCeti.integral_inner_eq_integral_inner_of_vorticity_eq`), and it is weakly divergence-free
+({name}`TauCeti.isSolenoidalOn_of_vorticity_eq`).
 
-For an `Hˢ` solution the velocity `t ↦ u t` is differentiable in `L²` and the vorticity
-`t ↦ ω t` is continuous in `L²`. By the symmetry of the curl, the difference quotient of the
-helicity between `t` and `τ` is `⟪(u τ - u t) / (τ - t), ω τ + ω t⟫`, so the helicity has
-derivative `2 ∫ ⟪∂ₜu, ω⟫`. With `∂ₜu = -((u·∇)u + ∇p)` and `(u·∇)u = ω × u + ∇(‖u‖² / 2)`, the
-integrand is `-⟪∇(p + ‖u‖² / 2), ω⟫`, since `ω × u` is orthogonal to `ω`. The field
-`∇(p + ‖u‖² / 2)` is a square integrable gradient and `ω` is solenoidal and square integrable, so
-the integral vanishes (`TauCeti.IsSolenoidalOn.integral_inner_eq_zero_of_hasWeakFDerivOn`). The
-divergence-free condition on `u` is not used.
+For an $`H^s` solution the velocity $`t \mapsto u t` is differentiable in $`L^2` and the vorticity
+$`t \mapsto \omega t` is continuous in $`L^2`. By the symmetry of the curl, the difference quotient
+of the helicity between $`t` and $`\tau` is
+$`\langle (u(\tau) - u(t)) / (\tau - t), \omega(\tau) + \omega(t) \rangle`, so the helicity has
+derivative $`2 \int \langle \partial_t u, \omega \rangle`. With
+$`\partial_t u = -((u\cdot\nabla)u + \nabla p)` and
+$`(u\cdot\nabla)u = \omega \times u + \nabla(\|u\|^2 / 2)`, the integrand is
+$`-\langle \nabla(p + \|u\|^2 / 2), \omega \rangle`, since $`\omega \times u` is orthogonal to
+$`\omega`. The field $`\nabla(p + \|u\|^2 / 2)` is a square integrable gradient and $`\omega` is
+solenoidal and square integrable, so the integral vanishes
+({name}`TauCeti.IsSolenoidalOn.integral_inner_eq_zero_of_hasWeakFDerivOn`). The divergence-free
+condition on $`u` is not used.
 
 ## Main results
 
-* `TauCeti.IsEulerHsSolution.memLp_two_of_vorticity_eq`: the vorticity of an `Hˢ` solution is
-  square integrable, so its helicity density is integrable
-  (`TauCeti.IsEulerHsSolution.integrable_inner_of_vorticity_eq`).
-* `TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`: **conservation of helicity**.
+* {forward}`TauCeti.IsEulerHsSolution.memLp_two_of_vorticity_eq`: the vorticity of an $`H^s`
+  solution is square integrable, so its helicity density is integrable
+  ({forward}`TauCeti.IsEulerHsSolution.integrable_inner_of_vorticity_eq`).
+* {forward}`TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`: *conservation of
+  helicity*.
 
 ## References
 
-* H. K. Moffatt, *The degree of knottedness of tangled vortex lines*, J. Fluid Mech. 35 (1969),
+* H. K. Moffatt, _The degree of knottedness of tangled vortex lines_, J. Fluid Mech. 35 (1969),
   117–129 (helicity and its conservation).
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
-  2002, Chapter 1 (vorticity, the identity `(u·∇)u = ω × u + ∇(‖u‖² / 2)` and conserved
-  quantities).
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
+  2002, Chapter 1 (vorticity, the identity
+  $`(u\cdot\nabla)u = \omega \times u + \nabla(\|u\|^2 / 2)` and conserved quantities).
 -/
 
 public section
@@ -67,7 +78,7 @@ namespace TauCeti
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-/-! ### Velocity and vorticity of an element of `Hˢ` as `L²` functions -/
+/-! ### Velocity and vorticity of an element of $`H^s` as $`L^2` functions -/
 
 section Hs
 
@@ -75,24 +86,25 @@ open BesselPotentialSpace
 
 local notation "ℂ³" => WithLp 2 (Complexification ℝ³)
 
-/-- The real part of the `L²` function of an element of `H^r`, `r ≥ 0`. -/
+/-- The real part of the $`L^2` function of an element of $`H^r`, $`r \ge 0`. -/
 private def reLp {r : ℝ} (hr : 0 ≤ r) : H^{r}(ℝ³, ℂ³) →L[ℝ] Lp ℝ³ 2 (volume : Measure ℝ³) :=
   (complexificationReCLM ℝ³).compLpL 2 volume ∘L (inclusionLp (p := 2) hr).restrictScalars ℝ
 
 variable {s : ℝ}
 
-/-- `H^{s-1} ⊆ L²` for `s > 5 / 2`. -/
+/-- $`H^{s-1} \subseteq L^2` for $`s > 5 / 2`. -/
 private theorem sub_one_nonneg (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s) : 0 ≤ s - 1 :=
   nonneg_of_finrank_lt_two_mul (E := ℝ³) (by linarith)
 
-/-- The real part of the directional derivative `∂ᵥ : H^s → H^{s-1}`, as an `L²` function. -/
+/-- The real part of the directional derivative $`\partial_v : H^s \to H^{s-1}`, as an $`L^2`
+function. -/
 private def lineDerivLp (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s) (v : ℝ³) :
     H^{s}(ℝ³, ℂ³) →L[ℝ] Lp ℝ³ 2 (volume : Measure ℝ³) :=
   reLp (sub_one_nonneg hs) ∘L
     ((lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top v).restrictScalars ℝ ∘L
       (BesselPotentialSpace.inclusion (sub_add_cancel s 1).le).restrictScalars ℝ)
 
-/-- The curl `∑ⱼ eⱼ × ∂ⱼ`, from `H^s` to `L²`. -/
+/-- The curl $`\sum_j e_j \times \partial_j`, from $`H^s` to $`L^2`. -/
 private def curlLp (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s) :
     H^{s}(ℝ³, ℂ³) →L[ℝ] Lp ℝ³ 2 (volume : Measure ℝ³) :=
   ∑ j, (LinearMap.toContinuousLinearMap
@@ -105,7 +117,8 @@ private theorem reLp_inclusion {r : ℝ} (hr : 0 ≤ r) (h : r ≤ s) (w : H^{s}
 
 variable {w : H^{s}(ℝ³, ℂ³)} {U ω : ℝ³ → ℝ³}
 
-/-- The real field `U` represented by `w` is the `L²` function `reLp w`. -/
+/-- The real field {lean}`U` represented by {lean}`w` is the $`L^2` function
+{lean}`reLp (nonneg_of_finrank_lt_two_mul hs) w`. -/
 private theorem reLp_ae_eq (hs : (finrank ℝ ℝ³ : ℝ) < 2 * s)
     (hw : ∀ x, toZeroAtInfty hs w x = complexificationOfRealₗᵢ ℝ³ (U x)) :
     reLp (nonneg_of_finrank_lt_two_mul hs) w =ᵐ[volume] U := by
@@ -115,8 +128,8 @@ private theorem reLp_ae_eq (hs : (finrank ℝ ℝ³ : ℝ) < 2 * s)
   simp only [reLp, ContinuousLinearMap.comp_apply, coe_restrictScalars']
   rw [h₁, h₂, complexificationReCLM_complexificationOfRealₗᵢ]
 
-/-- The directional derivative of the real `C¹` field `U` represented by `w ∈ Hˢ`, `s > 5 / 2`, is
-the `L²` function `lineDerivLp v w`. -/
+/-- The directional derivative of the real $`C^1` field {lean}`U` represented by $`w \in H^s`,
+$`s > 5 / 2`, is the $`L^2` function {lean}`lineDerivLp hs v w`. -/
 private theorem lineDerivLp_ae_eq (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s)
     (hw : ∀ x, toZeroAtInfty (by linarith) w x = complexificationOfRealₗᵢ ℝ³ (U x)) (v : ℝ³) :
     lineDerivLp hs v w =ᵐ[volume] fun x ↦ fderiv ℝ U x v := by
@@ -129,8 +142,8 @@ private theorem lineDerivLp_ae_eq (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s)
   simp only [lineDerivLp, reLp, ContinuousLinearMap.comp_apply, coe_restrictScalars']
   rw [h₁, h₂, complexificationReCLM_complexificationOfRealₗᵢ]
 
-/-- The vorticity vector `ω` of the real field `U` represented by `w ∈ Hˢ`, `s > 5 / 2`, is the
-`L²` function `curlLp w`. -/
+/-- The vorticity vector {lean}`ω` of the real field {lean}`U` represented by $`w \in H^s`,
+$`s > 5 / 2`, is the $`L^2` function {lean}`curlLp hs w`. -/
 private theorem curlLp_ae_eq (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s)
     (hw : ∀ x, toZeroAtInfty (by linarith) w x = complexificationOfRealₗᵢ ℝ³ (U x))
     (hω : ∀ x v, vorticity U x v = euclideanCrossProduct (ω x) v) :
@@ -152,8 +165,9 @@ private theorem curlLp_ae_eq (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s)
   rw [h₂, Finset.sum_apply, eq_sum_euclideanCrossProduct_of_vorticity_eq (hω x)]
   exact Finset.sum_congr rfl fun j _ ↦ h₁ j
 
-/-- The `L²` pairing of the real field `U'` represented by `w' ∈ H^r`, `r > 3 / 2`, with the
-vorticity vector `ω` of the real field represented by `w ∈ Hˢ`, `s > 5 / 2`, is `∫ ⟪U', ω⟫`. -/
+/-- The $`L^2` pairing of the real field {lean}`U'` represented by $`w' \in H^r`, $`r > 3 / 2`, with
+the vorticity vector {lean}`ω` of the real field represented by $`w \in H^s`, $`s > 5 / 2`, is
+$`\int \langle U', \omega \rangle`. -/
 private theorem inner_reLp_curlLp_eq_integral (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s) {r : ℝ}
     (hr : (finrank ℝ ℝ³ : ℝ) < 2 * r) {w' : H^{r}(ℝ³, ℂ³)} {U' : ℝ³ → ℝ³}
     (hw' : ∀ x, toZeroAtInfty hr w' x = complexificationOfRealₗᵢ ℝ³ (U' x))
@@ -165,8 +179,10 @@ private theorem inner_reLp_curlLp_eq_integral (hs : (finrank ℝ ℝ³ : ℝ) / 
   filter_upwards [reLp_ae_eq hr hw', curlLp_ae_eq hs hw hω] with x h₁ h₂
   rw [h₁, h₂]
 
-/-- **The curl is symmetric on `Hˢ`.** For real fields `U₁` and `U₂` represented by elements
-`w₁` and `w₂` of `Hˢ`, `s > 5 / 2`, `⟪U₁, curl U₂⟫ = ⟪curl U₁, U₂⟫` in `L²`. -/
+/-- *The curl is symmetric on $`H^s`.* For real fields {lean}`U₁` and {lean}`U₂` represented by
+elements {lean}`w₁` and {lean}`w₂` of $`H^s`, $`s > 5 / 2`,
+$`\langle U_1, \operatorname{curl}(U_2) \rangle = \langle \operatorname{curl}(U_1), U_2 \rangle` in
+$`L^2`. -/
 private theorem inner_reLp_curlLp_comm (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s)
     {w₁ w₂ : H^{s}(ℝ³, ℂ³)} {U₁ U₂ ω₁ ω₂ : ℝ³ → ℝ³}
     (hw₁ : ∀ x, toZeroAtInfty (by linarith) w₁ x = complexificationOfRealₗᵢ ℝ³ (U₁ x))
@@ -190,12 +206,13 @@ private theorem inner_reLp_curlLp_comm (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 <
   exact integral_inner_eq_integral_inner_of_vorticity_eq hd₁ hd₂ hω₁ hω₂
     (h₁.norm.integrable_mul h₂.norm) (h₁.norm.integrable_mul h₂') (h₁'.integrable_mul h₂.norm)
 
-/-- **The helicity flux of the Euler nonlinearity vanishes.** Let `U` be a bounded `C¹` field on
-`ℝ³` with square integrable vorticity vector `ω`, and let `q` be differentiable with
-`A = (U·∇)U + ∇q` continuous and square integrable. Then `∫ ⟪A, ω⟫ = 0`: since
-`(U·∇)U = ω × U + ∇(‖U‖² / 2)`, the field `A - ω × U` is the square integrable gradient of
-`q + ‖U‖² / 2`, which is orthogonal to the solenoidal field `ω`, and `ω × U` is orthogonal to `ω`
-pointwise. -/
+/-- *The helicity flux of the Euler nonlinearity vanishes.* Let {lean}`U` be a bounded $`C^1` field
+on $`\mathbb{R}^3` with square integrable vorticity vector {lean}`ω`, and let {lean}`q` be
+differentiable with $`A = (U\cdot\nabla)U + \nabla q` continuous and square integrable. Then
+$`\int \langle A, \omega \rangle = 0`: since
+$`(U\cdot\nabla)U = \omega \times U + \nabla(\|U\|^2 / 2)`, the field $`A - \omega \times U` is the
+square integrable gradient of $`q + \|U\|^2 / 2`, which is orthogonal to the solenoidal field
+{lean}`ω`, and $`\omega \times U` is orthogonal to {lean}`ω` pointwise. -/
 private theorem integral_inner_fderiv_apply_add_gradient_eq_zero {U ω : ℝ³ → ℝ³} {q : ℝ³ → ℝ}
     {M : ℝ} (hU1 : ContDiff ℝ 1 U) (hUM : ∀ x, ‖U x‖ ≤ M)
     (hω : ∀ x v, vorticity U x v = euclideanCrossProduct (ω x) v) (hω2 : MemLp ω 2 volume)
@@ -232,9 +249,10 @@ private theorem integral_inner_fderiv_apply_add_gradient_eq_zero {U ω : ℝ³ �
   refine integral_congr_ae (.of_forall fun x ↦ ?_)
   simp only [G, inner_sub_right, inner_self_euclideanCrossProduct, sub_zero, real_inner_comm]
 
-/-- **The helicity flux vanishes at one time.** Let `w ∈ Hˢ`, `s > 5 / 2`, represent the real
-field `U`, with vorticity vector `ω`, and let `w' ∈ H^{s-1}` represent `-((U·∇)U + ∇q)`. Then
-`⟪w', curl U⟫ = 0` in `L²`. -/
+/-- *The helicity flux vanishes at one time.* Let $`w \in H^s`, $`s > 5 / 2`, represent the real
+field {lean}`U`, with vorticity vector {lean}`ω`, and let $`w' \in H^{s-1}` represent
+$`-((U\cdot\nabla)U + \nabla q)`. Then $`\langle w', \operatorname{curl}(U) \rangle = 0` in $`L^2`.
+-/
 private theorem inner_reLp_curlLp_eq_zero (hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s)
     {w' : H^{s - 1}(ℝ³, ℂ³)} {q : ℝ³ → ℝ}
     (hw : ∀ x, toZeroAtInfty (by linarith) w x = complexificationOfRealₗᵢ ℝ³ (U x))
@@ -271,24 +289,26 @@ namespace IsEulerHsSolution
 variable {s : ℝ} {hs : (finrank ℝ ℝ³ : ℝ) / 2 + 1 < s} {a b t : ℝ} {u : ℝ → ℝ³ → ℝ³}
   {p : ℝ → ℝ³ → ℝ}
 
-/-- The vorticity vector of an `Hˢ` solution of the Euler equations on `ℝ³` is square integrable
-at every time. -/
+/-- The vorticity vector of an $`H^s` solution of the Euler equations on $`\mathbb{R}^3` is square
+integrable at every time. -/
 theorem memLp_two_of_vorticity_eq (h : IsEulerHsSolution hs a b u p) (ht : t ∈ Icc a b)
     {ω : ℝ³ → ℝ³} (hω : ∀ x v, vorticity (u t) x v = euclideanCrossProduct (ω x) v) :
     MemLp ω 2 volume := by
   obtain ⟨w, -, -, -, -, hu, -⟩ := h.exists_hasDerivWithinAt
   exact (Lp.memLp _).ae_eq (curlLp_ae_eq hs (hu t ht) hω)
 
-/-- The helicity density `⟪u, ω⟫` of an `Hˢ` solution of the Euler equations on `ℝ³` is integrable
-at every time. -/
+/-- The helicity density $`\langle u, \omega \rangle` of an $`H^s` solution of the Euler equations
+on $`\mathbb{R}^3` is integrable at every time. -/
 theorem integrable_inner_of_vorticity_eq (h : IsEulerHsSolution hs a b u p) (ht : t ∈ Icc a b)
     {ω : ℝ³ → ℝ³} (hω : ∀ x v, vorticity (u t) x v = euclideanCrossProduct (ω x) v) :
     Integrable (fun x ↦ ⟪u t x, ω x⟫_ℝ) volume :=
   (h.memLp_two ht).integrable_inner (h.memLp_two_of_vorticity_eq ht hω)
 
-/-- **Conservation of helicity.** The helicity `∫ ⟪u, ω⟫` of an `Hˢ` solution of the Euler
-equations on `ℝ³`, with vorticity vector `ω t = curl (u t)`, is constant in time:
-`∫ ⟪u t, ω t⟫ = ∫ ⟪u a, ω a⟫` for `t ∈ [a, b]`. -/
+/-- *Conservation of helicity.* The helicity $`\int \langle u, \omega \rangle` of an $`H^s` solution
+of the Euler equations on $`\mathbb{R}^3`, with vorticity vector
+$`\omega(t) = \operatorname{curl}(u(t))`, is constant in time:
+$`\int \langle u(t), \omega(t) \rangle = \int \langle u(a), \omega(a) \rangle` for $`t \in [a, b]`.
+-/
 theorem integral_inner_eq_of_vorticity_eq (h : IsEulerHsSolution hs a b u p)
     {ω : ℝ → ℝ³ → ℝ³}
     (hω : ∀ t ∈ Icc a b, ∀ x v, vorticity (u t) x v = euclideanCrossProduct (ω t x) v)

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.PDE.Ellipticity.Basic
 public import TauCeti.Analysis.PDE.MaximumPrinciple.AleksandrovBakelmanPucci.Sobolev
 public import TauCeti.Analysis.Sobolev.Wkp.Exponent
 
+set_option doc.verso true
+
 /-!
 # Aleksandrov–Bakelman–Pucci comparison on balls
 
@@ -19,7 +21,7 @@ signs gives uniqueness for boundary-zero homogeneous solutions.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.3 and Theorem 9.1.
 -/
 
@@ -130,7 +132,7 @@ private theorem strongSolution_abp_le_of_le_boundary
   exact add_le_add (le_refl b) (mul_le_mul_of_nonneg_left hNorm hc)
 
 /-- The pointwise Aleksandrov–Bakelman–Pucci estimate on a ball with boundary values
-bounded above by `b`. The forcing is measured by the Lebesgue norm of its negative part
+bounded above by {lean}`b`. The forcing is measured by the Lebesgue norm of its negative part
 on the whole ball. -/
 theorem le_add_div_mul_eLpNorm_negPart_of_forall_sphere_le
     {z : E} {r lam Lam b : ℝ} (hr : 0 < r)

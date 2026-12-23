@@ -13,70 +13,85 @@ import Mathlib.Analysis.Fourier.Inversion
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Analysis.Fourier.Convolution
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat kernel on a Euclidean space
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the **heat kernel**
-(Gauss–Weierstrass kernel) at time `t > 0` is the Gaussian
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the *heat kernel*
+(Gauss–Weierstrass kernel) at time $`t > 0` is the Gaussian
 
-`K_t(x) = (4πt)^(-n/2) exp(-‖x‖² / (4t))`.
+$`K_t(x) = (4\pi t)^{-n/2} \exp(-\|x\|^2 / (4t))`.
 
-It is the fundamental solution of the heat equation `∂ₜu = Δu` on `ℝⁿ`: the solution of the Cauchy
-problem with initial datum `g` is `u(t, ·) = K_t ⋆ g`, and the heat semigroup is convolution with
-`K_t`. This file records the basic properties of the kernel itself on which that theory rests:
+It is the fundamental solution of the heat equation $`\partial_t u = \Delta u` on $`\mathbb{R}^n`:
+the solution of the Cauchy problem with initial datum $`g` is $`u(t, \cdot) = K_t \star g`, and the
+heat semigroup is convolution with $`K_t`. This file records the basic properties of the kernel
+itself on which that theory rests:
 
-* `K_t` is smooth in `x`, positive, and has total mass one;
-* `K` solves the heat equation: `∂ₜ K_t(x) = Δ K_t(x)` for `t > 0`;
-* the semigroup (Chapman–Kolmogorov) identity `K_t ⋆ K_s = K_{t+s}`;
-* its Fourier transform, in Mathlib's convention `𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`, is
-  `𝓕 K_t(ξ) = exp(-4π² t ‖ξ‖²)`.
+* $`K_t` is smooth in $`x`, positive, and has total mass one;
+* $`K` solves the heat equation: $`\partial_t K_t(x) = \Delta K_t(x)` for $`t > 0`;
+* the semigroup (Chapman–Kolmogorov) identity $`K_t \star K_s = K_{t+s}`;
+* its Fourier transform, in Mathlib's convention
+  $`\mathcal{F} f(\xi) = \int e^{-2\pi i \langle x, \xi \rangle} f(x) \, dx`, is
+  $`\mathcal{F} K_t(\xi) = \exp(-4\pi^2 t \|\xi\|^2)`.
 
-The value of `heatKernel t x` for `t ≤ 0` carries no meaning: it is whatever Mathlib's conventions
-for real powers and division by zero give. Statements that use the kernel as a heat kernel
-(positivity, mass one, the heat equation, the semigroup and Fourier identities) assume `0 < t`.
-Identities that follow formally from the defining formula, such as the parabolic scaling (stated
-for `0 ≤ t`) or the formula for the Laplacian (stated for every `t`), carry no such hypothesis and
-hold in the degenerate cases only through those conventions.
+The value of $`K_t(x)` for $`t \le 0` carries no meaning: it is whatever Mathlib's
+conventions for real powers and division by zero give. Statements that use the kernel as a heat
+kernel (positivity, mass one, the heat equation, the semigroup and Fourier identities) assume
+$`0 < t`. Identities that follow formally from the defining formula, such as the parabolic scaling
+(stated for $`0 \le t`) or the formula for the Laplacian (stated for every $`t`), carry no such
+hypothesis and hold in the degenerate cases only through those conventions.
 
 ## Main declarations
 
-* `TauCeti.heatKernel`: the heat kernel `K_t(x)`.
-* `TauCeti.heatKernel_pos`: `K_t > 0` for `t > 0`.
-* `TauCeti.heatKernel_le`: the pointwise bound by `(4πt)^(-n/2)`.
-* `TauCeti.heatKernel_mul_eq_mul_heatKernel_smul`: the parabolic scaling between two times,
-  `K_{ts}(x) = (√t)⁻¹ ^ n K_s((√t)⁻¹ • x)` for `t ≥ 0`.
-* `TauCeti.heatKernel_eq_mul_heatKernel_one_smul`: its case `s = 1`,
-  `K_t(x) = (√t)⁻¹ ^ n K_1((√t)⁻¹ • x)` for `t ≥ 0`.
-* `TauCeti.contDiff_heatKernel`: `K_t` is smooth.
-* `TauCeti.contDiffAt_heatKernel_uncurry`, `TauCeti.differentiableAt_heatKernel_uncurry`: joint
-  smoothness and differentiability in time and space for `t > 0`.
-* `TauCeti.hasGradientAt_heatKernel`: the gradient of `K_t` at `x` is `-(2t)⁻¹ K_t(x) x`.
-* `TauCeti.norm_fderiv_heatKernel`: its size, `‖∇K_t(x)‖ = ‖x‖ / (2t) K_t(x)` for `t ≥ 0`.
-* `TauCeti.integral_heatKernel`: `∫ K_t = 1` for `t > 0`.
-* `TauCeti.eLpNorm_heatKernel_le`: an explicit `Lᵠ` bound for `1 ≤ q ≤ ∞`.
-* `TauCeti.memLp_heatKernel`: for `t > 0`, `K_t` belongs to every `Lᵠ`, `0 < q ≤ ∞`.
-* `TauCeti.laplacian_heatKernel`: `Δ K_t(x) = (‖x‖² / (4t²) - n / (2t)) K_t(x)`.
-* `TauCeti.fderiv_heatKernel_apply_self`: the radial derivative in terms of the kernel and its
-  Laplacian, `D K_t(x) x = -n K_t(x) - 2t Δ K_t(x)`.
-* `TauCeti.hasDerivAt_heatKernel`: the heat equation `∂ₜ K_t(x) = Δ K_t(x)` for `t > 0`.
-* `TauCeti.heatKernel_convolution_heatKernel`: the semigroup identity `K_t ⋆ K_s = K_{t+s}`.
-* `TauCeti.fourier_heatKernel`: `𝓕 K_t(ξ) = exp(-4π² t ‖ξ‖²)`.
-* `TauCeti.heatKernel_convolution_cexp_inner`, `TauCeti.heatKernel_convolution_sin_inner`,
-  `TauCeti.heatKernel_convolution_cos_inner`: the plane waves are eigenfunctions of the heat flow,
-  `K_t ⋆ exp (i ⟪ξ, ·⟫) = exp (-t ‖ξ‖²) exp (i ⟪ξ, ·⟫)`, and likewise for `sin ⟪ξ, ·⟫` and
-  `cos ⟪ξ, ·⟫`.
-* `TauCeti.fourierInv_exp_neg_mul_norm_sq`: the inverse Fourier transform of `exp(-4π² t ‖ξ‖²)`
-  is `K_t`.
-* `TauCeti.fourier_heatKernel_convolution`: `𝓕 (K_t ⋆ f)(ξ) = exp(-4π² t ‖ξ‖²) • 𝓕 f(ξ)` for
-  integrable `f`.
-* `TauCeti.heatKernel_convolution_eq_intervalIntegral`: on `ℝ`, the heat kernel smoothing of a
-  function supported in `[a, b]` is an integral over `[a, b]` against a Gaussian.
+* {forward}`TauCeti.heatKernel`: the heat kernel $`K_t(x)`.
+* {forward}`TauCeti.heatKernel_pos`: $`K_t > 0` for $`t > 0`.
+* {forward}`TauCeti.heatKernel_le`: the pointwise bound by $`(4\pi t)^{-n/2}`.
+* {forward}`TauCeti.heatKernel_mul_eq_mul_heatKernel_smul`: the parabolic scaling between two times,
+  $`K_{ts}(x) = (\sqrt{t}{)^{-1}}^n K_s((\sqrt{t})^{-1} \cdot x)` for $`t \ge 0`.
+* {forward}`TauCeti.heatKernel_eq_mul_heatKernel_one_smul`: its case $`s = 1`,
+  $`K_t(x) = (\sqrt{t}{)^{-1}}^n K_1((\sqrt{t})^{-1} \cdot x)` for $`t \ge 0`.
+* {forward}`TauCeti.contDiff_heatKernel`: $`K_t` is smooth.
+* {forward}`TauCeti.contDiffAt_heatKernel_uncurry`,
+  {forward}`TauCeti.differentiableAt_heatKernel_uncurry`: joint smoothness and differentiability in
+  time and space for $`t > 0`.
+* {forward}`TauCeti.hasGradientAt_heatKernel`: the gradient of $`K_t` at $`x` is
+  $`-(2t)^{-1} K_t(x) x`.
+* {forward}`TauCeti.norm_fderiv_heatKernel`: its size, $`\|\nabla K_t(x)\| = \|x\| / (2t) K_t(x)`
+  for $`t \ge 0`.
+* {forward}`TauCeti.integral_heatKernel`: $`\int K_t = 1` for $`t > 0`.
+* {forward}`TauCeti.eLpNorm_heatKernel_le`: an explicit $`L^q` bound for $`1 \le q \le \infty`.
+* {forward}`TauCeti.memLp_heatKernel`: for $`t > 0`, $`K_t` belongs to every $`L^q`,
+  $`0 < q \le \infty`.
+* {forward}`TauCeti.laplacian_heatKernel`:
+  $`\Delta K_t(x) = \left(\|x\|^2 / (4t^2) - n / (2t)\right) K_t(x)`.
+* {forward}`TauCeti.fderiv_heatKernel_apply_self`: the radial derivative in terms of the kernel and
+  its Laplacian, $`D K_t(x) x = -n K_t(x) - 2t \Delta K_t(x)`.
+* {forward}`TauCeti.hasDerivAt_heatKernel`: the heat equation $`\partial_t K_t(x) = \Delta K_t(x)`
+  for $`t > 0`.
+* {forward}`TauCeti.heatKernel_convolution_heatKernel`: the semigroup identity
+  $`K_t \star K_s = K_{t+s}`.
+* {forward}`TauCeti.fourier_heatKernel`: $`\mathcal{F} K_t(\xi) = \exp(-4\pi^2 t \|\xi\|^2)`.
+* {forward}`TauCeti.heatKernel_convolution_cexp_inner`,
+  {forward}`TauCeti.heatKernel_convolution_sin_inner`,
+  {forward}`TauCeti.heatKernel_convolution_cos_inner`: the plane waves are eigenfunctions of the
+  heat flow,
+  $`K_t \star \exp(i \langle \xi, \cdot \rangle) = \exp(-t \|\xi\|^2) \exp(i \langle \xi, \cdot \rangle)`,
+  and likewise for $`\sin \langle \xi, \cdot \rangle` and $`\cos \langle \xi, \cdot \rangle`.
+* {forward}`TauCeti.fourierInv_exp_neg_mul_norm_sq`: the inverse Fourier transform of
+  $`\exp(-4\pi^2 t \|\xi\|^2)` is $`K_t`.
+* {forward}`TauCeti.fourier_heatKernel_convolution`:
+  $`\mathcal{F}(K_t \star f)(\xi) = \exp(-4\pi^2 t \|\xi\|^2) \cdot \mathcal{F} f(\xi)` for
+  integrable $`f`.
+* {forward}`TauCeti.heatKernel_convolution_eq_intervalIntegral`: on $`\mathbb{R}`, the heat kernel
+  smoothing of a function supported in $`[a, b]` is an integral over $`[a, b]` against a Gaussian.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.3.1.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter I,
+* L. C. Evans, _Partial Differential Equations_, Section 2.3.1.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter I,
   Theorem 1.13.
 -/
 
@@ -91,9 +106,9 @@ open scoped RealInnerProductSpace Convolution FourierTransform ContDiff ENNReal 
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **heat kernel** (Gauss–Weierstrass kernel) on a finite-dimensional real inner product
-space `E` of dimension `n`: `K_t(x) = (4πt)^(-n/2) exp(-‖x‖² / (4t))`. It is meaningful only for
-`t > 0`. -/
+/-- The *heat kernel* (Gauss–Weierstrass kernel) on a finite-dimensional real inner product space
+{lean}`E` of dimension $`n`: $`K_t(x) = (4\pi t)^{-n/2} \exp(-\|x\|^2 / (4t))`. It is meaningful
+only for $`t > 0`. -/
 def heatKernel (t : ℝ) (x : E) : ℝ :=
   (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) * exp (-‖x‖ ^ 2 / (4 * t))
 
@@ -102,14 +117,14 @@ theorem heatKernel_apply (t : ℝ) (x : E) :
     heatKernel t x = (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) * exp (-‖x‖ ^ 2 / (4 * t)) :=
   (rfl)
 
-/-- On a plane the heat kernel is `K_t(x) = exp(-‖x‖² / (4t)) / (4πt)`. -/
+/-- On a plane the heat kernel is $`K_t(x) = \exp(-\|x\|^2 / (4t)) / (4\pi t)`. -/
 theorem heatKernel_apply_of_finrank_eq_two (hE : Module.finrank ℝ E = 2) (t : ℝ) (x : E) :
     heatKernel t x = exp (-‖x‖ ^ 2 / (4 * t)) / (4 * π * t) := by
   -- In dimension two the normalising exponent `-n / 2` is `-1`.
   have hexp : -((2 : ℕ) : ℝ) / 2 = -1 := by norm_num
   rw [heatKernel_apply, hE, hexp, rpow_neg_one, inv_mul_eq_div]
 
-/-- On the line the heat kernel is `K_t(x) = (4πt)^(-1/2) exp(-x² / (4t))`. -/
+/-- On the line the heat kernel is $`K_t(x) = (4\pi t)^{-1/2} \exp(-x^2 / (4t))`. -/
 theorem heatKernel_real_apply (t x : ℝ) :
     heatKernel t x = (4 * π * t) ^ (-(1 : ℝ) / 2) * exp (-x ^ 2 / (4 * t)) := by
   simp [heatKernel_apply, Module.finrank_self, sq_abs]
@@ -144,9 +159,10 @@ theorem heatKernel_le_heatKernel_of_norm_le {t : ℝ} (ht : 0 < t) {x y : E} (h 
   rw [heatKernel_apply, heatKernel_apply]
   gcongr
 
-/-- **Parabolic scaling of the heat kernel between two times.** For `t ≥ 0`,
-`K_{ts}(x) = (√t)⁻¹ ^ n K_s((√t)⁻¹ • x)` with `n = dim E`. At `t = 0` both sides are the junk
-values given by `(√0)⁻¹ = 0` and Mathlib's conventions for real powers and division by zero. -/
+/-- *Parabolic scaling of the heat kernel between two times.* For $`t \ge 0`,
+$`K_{ts}(x) = (\sqrt{t}{)^{-1}}^n K_s((\sqrt{t})^{-1} \cdot x)` with $`n = \dim E`. At $`t = 0` both
+sides are the junk values given by $`(\sqrt{0})^{-1} = 0` and Mathlib's conventions for real powers
+and division by zero. -/
 theorem heatKernel_mul_eq_mul_heatKernel_smul {t s : ℝ} (ht : 0 ≤ t) (x : E) :
     heatKernel (t * s) x = (√t)⁻¹ ^ Module.finrank ℝ E * heatKernel s ((√t)⁻¹ • x) := by
   have hnorm : ‖(√t)⁻¹ • x‖ ^ 2 = ‖x‖ ^ 2 / t := by
@@ -157,15 +173,16 @@ theorem heatKernel_mul_eq_mul_heatKernel_smul {t s : ℝ} (ht : 0 ≤ t) (x : E)
     show -‖x‖ ^ 2 / (4 * (t * s)) = -(‖x‖ ^ 2 / t) / (4 * s) by ring]
   ring
 
-/-- **Parabolic scaling of the heat kernel.** For `t ≥ 0`,
-`K_t(x) = (√t)⁻¹ ^ n K_1((√t)⁻¹ • x)` with `n = dim E`: for `t > 0`, `K_t` is the `L¹`-normalized
-dilation of `K_1` by the factor `(√t)⁻¹`, and at `t = 0` both sides are junk values. This is the
-case `s = 1` of `TauCeti.heatKernel_mul_eq_mul_heatKernel_smul`. -/
+/-- *Parabolic scaling of the heat kernel.* For $`t \ge 0`,
+$`K_t(x) = (\sqrt{t}{)^{-1}}^n K_1((\sqrt{t})^{-1} \cdot x)` with $`n = \dim E`: for $`t > 0`,
+$`K_t` is the $`L^1`-normalized dilation of $`K_1` by the factor $`(\sqrt{t})^{-1}`, and at $`t = 0`
+both sides are junk values. This is the case $`s = 1` of
+{name}`TauCeti.heatKernel_mul_eq_mul_heatKernel_smul`. -/
 theorem heatKernel_eq_mul_heatKernel_one_smul {t : ℝ} (ht : 0 ≤ t) (x : E) :
     heatKernel t x = (√t)⁻¹ ^ Module.finrank ℝ E * heatKernel 1 ((√t)⁻¹ • x) := by
   simpa only [mul_one] using heatKernel_mul_eq_mul_heatKernel_smul (s := 1) ht x
 
-/-- The heat kernel `K_t` is smooth in the space variable (for every `t`). -/
+/-- The heat kernel $`K_t` is smooth in the space variable (for every {lean}`t`). -/
 theorem contDiff_heatKernel (t : ℝ) {k : WithTop ℕ∞} : ContDiff ℝ k (heatKernel t : E → ℝ) :=
   contDiff_const.mul (((contDiff_norm_sq ℝ).neg.div_const _).exp)
 
@@ -183,8 +200,9 @@ theorem differentiableAt_heatKernel_uncurry {p : ℝ × E} (hp : 0 < p.1) :
     DifferentiableAt ℝ (fun q : ℝ × E ↦ heatKernel q.1 q.2) p :=
   (contDiffAt_heatKernel_uncurry hp (k := 1)).differentiableAt one_ne_zero
 
-/-- The gradient of the heat kernel: `∇ K_t(x) = -(2t)⁻¹ K_t(x) x`. The formula holds for every `t`
-(at `t = 0` both sides vanish through Mathlib's conventions for division by zero). -/
+/-- The gradient of the heat kernel: $`\nabla K_t(x) = -(2t)^{-1} K_t(x) x`. The formula holds for
+every {lean}`t` (at $`t = 0` both sides vanish through Mathlib's conventions for division by zero).
+-/
 theorem hasGradientAt_heatKernel [CompleteSpace E] (t : ℝ) (x : E) :
     HasGradientAt (heatKernel t) (-(2 * t)⁻¹ • heatKernel t x • x) x := by
   have hfun : heatKernel t = fun z : E ↦
@@ -200,14 +218,15 @@ theorem hasGradientAt_heatKernel [CompleteSpace E] (t : ℝ) (x : E) :
     coe_innerSL_apply, nsmul_eq_mul, Nat.cast_ofNat, smul_eq_mul, map_smul, toDual_apply_apply]
   ring
 
-/-- The derivative in space of the heat kernel on the line: `∂ₓK_t(y) = -(2t)⁻¹ K_t(y) y`. The
-formula holds for every `t`, as in `TauCeti.hasGradientAt_heatKernel`. -/
+/-- The derivative in space of the heat kernel on the line:
+$`\partial_x K_t(y) = -(2t)^{-1} K_t(y) y`. The formula holds for every {lean}`t`, as in
+{name}`TauCeti.hasGradientAt_heatKernel`. -/
 theorem hasDerivAt_heatKernel_real_space (t y : ℝ) :
     HasDerivAt (heatKernel t) (-(2 * t)⁻¹ * (heatKernel t y * y)) y := by
   simpa using (hasGradientAt_heatKernel (E := ℝ) t y).hasDerivAt
 
-/-- **The size of the gradient of the heat kernel.** For `t ≥ 0`,
-`‖∇K_t(x)‖ = ‖x‖ / (2t) K_t(x)`. -/
+/-- *The size of the gradient of the heat kernel.* For $`t \ge 0`,
+$`\|\nabla K_t(x)\| = \|x\| / (2t) K_t(x)`. -/
 theorem norm_fderiv_heatKernel [CompleteSpace E] {t : ℝ} (ht : 0 ≤ t) (x : E) :
     ‖fderiv ℝ (heatKernel t) x‖ = ‖x‖ / (2 * t) * heatKernel t x := by
   have hK : 0 ≤ heatKernel t x := by rw [heatKernel_apply]; positivity
@@ -219,7 +238,8 @@ section Laplacian
 
 variable [FiniteDimensional ℝ E]
 
-/-- The Laplacian of the heat kernel: `Δ K_t(x) = (‖x‖² / (4t²) - n / (2t)) K_t(x)`. -/
+/-- The Laplacian of the heat kernel:
+$`\Delta K_t(x) = \left(\|x\|^2 / (4t^2) - n / (2t)\right) K_t(x)`. -/
 theorem laplacian_heatKernel (t : ℝ) (x : E) :
     Δ (heatKernel t : E → ℝ) x =
       (‖x‖ ^ 2 / (4 * t ^ 2) - Module.finrank ℝ E / (2 * t)) * heatKernel t x := by
@@ -257,7 +277,8 @@ theorem fderiv_heatKernel_apply_self (t : ℝ) (x : E) :
     field_simp [ht]
     ring
 
-/-- **The heat equation.** For `t > 0`, the heat kernel solves `∂ₜ K_t(x) = Δ K_t(x)`. -/
+/-- *The heat equation.* For $`t > 0`, the heat kernel solves $`\partial_t K_t(x) = \Delta K_t(x)`.
+-/
 theorem hasDerivAt_heatKernel {t : ℝ} (ht : 0 < t) (x : E) :
     HasDerivAt (fun s => heatKernel s x) (Δ (heatKernel t : E → ℝ) x) t := by
   set p : ℝ := -(Module.finrank ℝ E : ℝ) / 2
@@ -302,8 +323,8 @@ theorem integral_heatKernel {t : ℝ} (ht : 0 < t) : ∫ x : E, heatKernel t x =
 theorem integrable_heatKernel {t : ℝ} (ht : 0 < t) : Integrable (heatKernel t : E → ℝ) :=
   Integrable.of_integral_ne_zero (by simp [integral_heatKernel ht])
 
-/-- The heat kernel has finite `Lᵠ` norm for every `1 ≤ q ≤ ∞`, with the explicit bound
-`‖K_t‖_q ≤ (4πt)^(-(n/2)(1 - 1/q))`. -/
+/-- The heat kernel has finite $`L^q` norm for every $`1 \le q \le \infty`, with the explicit bound
+$`\|K_t\|_q \le (4\pi t)^{-(n/2)(1 - 1/q)}`. -/
 theorem eLpNorm_heatKernel_le {t : ℝ} (ht : 0 < t) {q : ℝ≥0∞} (hq : 1 ≤ q) :
     eLpNorm (heatKernel t : E → ℝ) q volume ≤
       ENNReal.ofReal ((4 * π * t) ^
@@ -352,7 +373,8 @@ theorem eLpNorm_heatKernel_le {t : ℝ} (ht : 0 < t) {q : ℝ≥0∞} (hq : 1 �
   rw [he]
   simp only [c, ← rpow_mul (by positivity : 0 ≤ 4 * π * t)]
 
-/-- At every positive time `t`, the heat kernel `K_t` belongs to every `Lᵠ`, `0 < q ≤ ∞`. -/
+/-- At every positive time {lean}`t`, the heat kernel $`K_t` belongs to every $`L^q`,
+$`0 < q \le \infty`. -/
 theorem memLp_heatKernel {t : ℝ} (ht : 0 < t) {q : ℝ≥0∞} (hq : q ≠ 0) :
     MemLp (heatKernel t : E → ℝ) q volume := by
   -- `K_t` is a constant multiple of the real part of the Schwartz Gaussian at `(4t)⁻¹`.
@@ -365,8 +387,8 @@ theorem memLp_heatKernel {t : ℝ} (ht : 0 < t) {q : ℝ≥0∞} (hq : q ≠ 0) 
   rw [heatKernel_apply, RCLike.re_to_complex, Complex.ofReal_re]
   ring_nf
 
-/-- **The semigroup property of the heat kernel** (Chapman–Kolmogorov):
-`K_t ⋆ K_s = K_{t+s}` for `t, s > 0`. -/
+/-- *The semigroup property of the heat kernel* (Chapman–Kolmogorov):
+$`K_t \star K_s = K_{t+s}` for $`t, s > 0`. -/
 theorem heatKernel_convolution_heatKernel {t s : ℝ} (ht : 0 < t) (hs : 0 < s) :
     heatKernel t ⋆ heatKernel s = (heatKernel (t + s) : E → ℝ) := by
   set p : ℝ := (Module.finrank ℝ E : ℝ) / 2
@@ -400,8 +422,9 @@ theorem heatKernel_convolution_heatKernel {t s : ℝ} (ht : 0 < t) (hs : 0 < s) 
   field_simp
   simp only [p]
 
-/-- **The Fourier transform of the heat kernel.** In Mathlib's normalization
-`𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`, `𝓕 K_t(ξ) = exp(-4π² t ‖ξ‖²)` for `t > 0`. -/
+/-- *The Fourier transform of the heat kernel.* In Mathlib's normalization
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i \langle x, \xi \rangle} f(x) \, dx`,
+$`\mathcal{F} K_t(\xi) = \exp(-4\pi^2 t \|\xi\|^2)` for $`t > 0`. -/
 theorem fourier_heatKernel {t : ℝ} (ht : 0 < t) (ξ : E) :
     𝓕 (fun x : E => (heatKernel t x : ℂ)) ξ = (exp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) : ℂ) := by
   set c : ℝ := (4 * π * t) ^ (-(Module.finrank ℝ E : ℝ) / 2)
@@ -436,8 +459,9 @@ theorem fourier_heatKernel {t : ℝ} (ht : 0 < t) (ξ : E) :
     rw [rpow_neg (by positivity), inv_mul_cancel₀ (by positivity)]
   rw [hpow, hexp, ← mul_assoc, ← Complex.ofReal_mul, hc, Complex.ofReal_one, one_mul]
 
-/-- **The plane waves are eigenfunctions of the heat flow.** For `t > 0` and `ξ ∈ E`,
-`K_t ⋆ exp (i ⟪ξ, ·⟫) = exp (-t ‖ξ‖²) exp (i ⟪ξ, ·⟫)`. -/
+/-- *The plane waves are eigenfunctions of the heat flow.* For $`t > 0` and $`\xi \in E`,
+$`K_t \star \exp(i \langle \xi, \cdot \rangle) = \exp(-t \|\xi\|^2) \exp(i \langle \xi, \cdot \rangle)`.
+-/
 theorem heatKernel_convolution_cexp_inner {t : ℝ} (ht : 0 < t) (ξ x : E) :
     (heatKernel t ⋆ fun y ↦ Complex.exp (⟪ξ, y⟫ * Complex.I)) x =
       exp (-(t * ‖ξ‖ ^ 2)) • Complex.exp (⟪ξ, x⟫ * Complex.I) := by
@@ -461,10 +485,11 @@ theorem heatKernel_convolution_cexp_inner {t : ℝ} (ht : 0 < t) (ξ x : E) :
   field_simp
   simp [mul_assoc, ← Complex.exp_add]
 
-/-- **Real parts of the complex plane-wave identity.** If a real-linear functional `L` sends
-`exp (i a)` to `φ a` for every `a`, then `K_t ⋆ φ ⟪ξ, ·⟫ = exp (-t ‖ξ‖²) φ ⟪ξ, ·⟫`: apply `L` to
-`TauCeti.heatKernel_convolution_cexp_inner`. With `L = Im` and `L = Re` this gives the sine and
-cosine plane waves. -/
+/-- *Real parts of the complex plane-wave identity.* If a real-linear functional {lean}`L` sends
+$`\exp(i(a))` to $`\varphi a` for every $`a`, then
+$`K_t \star \varphi \langle \xi, \cdot \rangle = \exp(-t \|\xi\|^2) \varphi \langle \xi, \cdot \rangle`:
+apply {lean}`L` to {name}`TauCeti.heatKernel_convolution_cexp_inner`. With $`L = \operatorname{Im}`
+and $`L = \operatorname{Re}` this gives the sine and cosine plane waves. -/
 private theorem heatKernel_convolution_comp_inner_of_clm {t : ℝ} (ht : 0 < t) (ξ x : E)
     (L : ℂ →L[ℝ] ℝ) {φ : ℝ → ℝ} (hφ : ∀ a : ℝ, L (Complex.exp (a * Complex.I)) = φ a) :
     (heatKernel t ⋆ fun y ↦ φ ⟪ξ, y⟫) x = exp (-(t * ‖ξ‖ ^ 2)) * φ ⟪ξ, x⟫ := by
@@ -478,23 +503,25 @@ private theorem heatKernel_convolution_comp_inner_of_clm {t : ℝ} (ht : 0 < t) 
   rw [convolution_lsmul, ← h]
   simp only [smul_eq_mul]
 
-/-- **The heat flow of a sine wave.** For `t > 0` and `ξ ∈ E`,
-`K_t ⋆ sin ⟪ξ, ·⟫ = exp (-t ‖ξ‖²) sin ⟪ξ, ·⟫`. -/
+/-- *The heat flow of a sine wave.* For $`t > 0` and $`\xi \in E`,
+$`K_t \star \sin \langle \xi, \cdot \rangle = \exp(-t \|\xi\|^2) \sin \langle \xi, \cdot \rangle`.
+-/
 theorem heatKernel_convolution_sin_inner {t : ℝ} (ht : 0 < t) (ξ x : E) :
     (heatKernel t ⋆ fun y ↦ sin ⟪ξ, y⟫) x = exp (-(t * ‖ξ‖ ^ 2)) * sin ⟪ξ, x⟫ :=
   heatKernel_convolution_comp_inner_of_clm ht ξ x Complex.imCLM fun a ↦ by
     rw [Complex.imCLM_apply, Complex.exp_ofReal_mul_I_im]
 
-/-- **The cosine plane waves are eigenfunctions of the heat flow.** For `t > 0` and `ξ ∈ E`,
-`K_t ⋆ cos ⟪ξ, ·⟫ = exp (-t ‖ξ‖²) cos ⟪ξ, ·⟫`. -/
+/-- *The cosine plane waves are eigenfunctions of the heat flow.* For $`t > 0` and $`\xi \in E`,
+$`K_t \star \cos \langle \xi, \cdot \rangle = \exp(-t \|\xi\|^2) \cos \langle \xi, \cdot \rangle`.
+-/
 theorem heatKernel_convolution_cos_inner {t : ℝ} (ht : 0 < t) (ξ x : E) :
     (heatKernel t ⋆ fun y ↦ cos ⟪ξ, y⟫) x = exp (-(t * ‖ξ‖ ^ 2)) * cos ⟪ξ, x⟫ :=
   heatKernel_convolution_comp_inner_of_clm ht ξ x Complex.reCLM fun a ↦ by
     rw [Complex.reCLM_apply, Complex.exp_ofReal_mul_I_re]
 
-/-- **The heat kernel is the inverse Fourier transform of the heat symbol.** For `t > 0`,
-`𝓕⁻ (ξ ↦ exp(-4π² t ‖ξ‖²)) = K_t`. This is Fourier inversion applied to
-`TauCeti.fourier_heatKernel`. -/
+/-- *The heat kernel is the inverse Fourier transform of the heat symbol.* For $`t > 0`,
+$`\mathcal{F}^{-1}(\xi \mapsto \exp(-4\pi^2 t \|\xi\|^2)) = K_t`. This is Fourier inversion applied
+to {name}`TauCeti.fourier_heatKernel`. -/
 theorem fourierInv_exp_neg_mul_norm_sq {t : ℝ} (ht : 0 < t) :
     𝓕⁻ (fun ξ : E ↦ ((exp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) : ℝ) : ℂ)) =
       fun x ↦ (heatKernel t x : ℂ) := by
@@ -513,16 +540,16 @@ theorem fourierInv_exp_neg_mul_norm_sq {t : ℝ} (ht : 0 < t) :
     (contDiff_heatKernel (k := 0) t).continuous).fourierInv_fourier_eq
       (integrable_heatKernel ht).ofReal (hF ▸ (SchwartzMap.gaussian hb).integrable)
 
-/-- **The Fourier transform of a heat convolution.** For integrable `f` and `t > 0`, the Fourier
-integral of `K_t ⋆ f` is `exp(-4π² t ‖ξ‖²) • 𝓕 f ξ`. -/
+/-- *The Fourier transform of a heat convolution.* For integrable {lean}`f` and $`t > 0`, the
+Fourier integral of $`K_t \star f` is $`\exp(-4\pi^2 t \|\xi\|^2) \cdot \mathcal{F} f(\xi)`. -/
 theorem fourier_heatKernel_convolution {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [CompleteSpace F] {t : ℝ} (ht : 0 < t) {f : E → F} (hf : Integrable f) (ξ : E) :
     𝓕 (heatKernel t ⋆ f) ξ = exp (-(4 * π ^ 2 * t * ‖ξ‖ ^ 2)) • 𝓕 f ξ := by
   rw [fourier_convolution_eq (integrable_heatKernel ht) hf, fourier_heatKernel ht,
     Complex.coe_smul]
 
-/-- On `ℝ`, the heat kernel smoothing of a function supported in `[a, b]` is the Gaussian
-transform `x ↦ ∫ y in a..b, (4πt)^(-1/2) g y exp (-(x - y)² / (4t))`. -/
+/-- On $`\mathbb{R}`, the heat kernel smoothing of a function supported in $`[a, b]` is the Gaussian
+transform $`x \mapsto \int_a^b (4\pi t)^{-1/2} g(y) \exp(-(x - y)^2 / (4t)) \, dy`. -/
 theorem heatKernel_convolution_eq_intervalIntegral {t a b : ℝ} {g : ℝ → ℝ}
     (hgs : Function.support g ⊆ Set.Icc a b) (x : ℝ) :
     (heatKernel t ⋆ g) x =

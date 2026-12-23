@@ -18,68 +18,77 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interval domain
 
-This file realizes the open interval `(a, b)` as the open subset `TauCeti.PDE.intervalDomain a b`
-of the Euclidean line `EuclideanSpace ℝ (Fin 1)`, the setting of the Sobolev spaces and the energy
-forms of the PDE library. Composition with the isometry `TauCeti.PDE.lineEquiv : t ↦ t e₀`
-identifies its Sobolev spaces with those of the real interval `(a, b)`
-(`TauCeti.PDE.intervalDomainEquivL`), where functions have continuous representatives and
+This file realizes the open interval $`(a, b)` as the open subset
+{forward_lean}`TauCeti.PDE.intervalDomain a b` of the Euclidean line
+{lean}`EuclideanSpace ℝ (Fin 1)`, the setting of the Sobolev spaces and the energy forms of the PDE
+library. Composition with the isometry {forward}`TauCeti.PDE.lineEquiv`, $`t \mapsto t e_0`,
+identifies its Sobolev spaces with those of the real interval $`(a, b)`
+({forward}`TauCeti.PDE.intervalDomainEquivL`), where functions have continuous representatives and
 endpoint values.
 
 ## Main declarations
 
-* `TauCeti.PDE.intervalDomain`: the interval `(a, b)` as an open subset of the Euclidean line.
-* `TauCeti.PDE.lineEquiv`: the isometry `t ↦ t e₀` of `ℝ` onto the Euclidean line.
-* `TauCeti.PDE.isBounded_intervalDomain`: the interval domain is bounded, so it has finite volume.
-* `TauCeti.PDE.coe_intervalDomain_eq_ball`: the interval domain is a ball of the line, and
-  `TauCeti.PDE.coe_intervalDomain_sub_add_eq_ball` writes every ball of the line as an interval
-  domain.
-* `TauCeti.PDE.forall_starConvex_intervalDomain`, `TauCeti.PDE.closure_intervalDomain`: the
-  interval domain is star-shaped with respect to every point of that ball, and its closure is the
-  closed ball.
-* `TauCeti.PDE.gradient_comp_apply_zero`: the gradient of `x ↦ g (x 0)` is `g' (x 0)` along the
-  unit vector.
-* `TauCeti.PDE.holderOnWith_lineEquiv_comp_ofLp_zero`: a Hölder function of the reals, read at
-  the coordinate and embedded in the line, is Hölder on the line with the same constant.
-* `TauCeti.PDE.volume_intervalDomain`, `TauCeti.PDE.volume_real_intervalDomain_of_le`: the
-  interval domain `(a, b)` has length `b - a`.
-* `TauCeti.PDE.setIntegral_intervalDomain`: integrals over the interval domain are integrals over
-  the real interval.
-* `TauCeti.PDE.exists_testFunction_eq_comp_apply_zero`: a test function on the real interval,
-  composed with the coordinate, is a test function on every open set containing the interval
-  domain.
-* `TauCeti.PDE.setIntegral_mul_gradient_mul_deriv_eq_sub`: a weak solution of
-  `-(a u')' = f - G'` on an open set of the line, restricted and transferred to an interval domain
-  inside it, solves the same equation on the real interval in the sense of distributions.
-* `TauCeti.PDE.measurePreserving_lineEquiv_restrict`: `TauCeti.PDE.lineEquiv` carries Lebesgue
-  measure on `(a, b)` to Lebesgue measure on the interval domain.
-* `TauCeti.PDE.setIntegral_mul_eq_neg_setIntegral_inner_primitive`: integration by parts
-  `∫ f φ = -∫ ⟨Φ, ∇φ⟩` against the primitive `Φ(x) = ∫_{a}^{x} f`, for test functions `φ` on the
+* {forward}`TauCeti.PDE.intervalDomain`: the interval $`(a, b)` as an open subset of the Euclidean
+  line.
+* {forward}`TauCeti.PDE.lineEquiv`: the isometry $`t \mapsto t e_0` of $`\mathbb{R}` onto the
+  Euclidean line.
+* {forward}`TauCeti.PDE.isBounded_intervalDomain`: the interval domain is bounded, so it has finite
+  volume.
+* {forward}`TauCeti.PDE.coe_intervalDomain_eq_ball`: the interval domain is a ball of the line, and
+  {forward}`TauCeti.PDE.coe_intervalDomain_sub_add_eq_ball` writes every ball of the line as an
   interval domain.
-* `TauCeti.PDE.holderOnWith_lineEquiv_primitive`: the primitive of `g ∈ L^q(a, b)`, `q ≥ 1`, is
-  `(1 - 1/q)`-Hölder on the interval domain with constant `‖g‖_q`.
-* `TauCeti.PDE.intervalDomainEquivL`: `W^{1,p}` of the interval domain is `W^{1,p}` of the real
-  interval, with the value, derivative, integral, boundary part and Dirichlet form transferred by
-  `TauCeti.PDE.value_intervalDomainEquivL_ae`, `TauCeti.PDE.gradient_intervalDomainEquivL_ae`,
-  their inverse forms `TauCeti.PDE.value_intervalDomainEquivL_symm_ae` and
-  `TauCeti.PDE.gradient_intervalDomainEquivL_symm_ae`, the derivative of the transfer of a
-  restriction `TauCeti.PDE.gradient_intervalDomainEquivL_restrictL_ae`, the transfers of an a.e.
-  formula for the value `TauCeti.PDE.value_intervalDomainEquivL_ae_comp` and
-  `TauCeti.PDE.value_intervalDomainEquivL_symm_ae_comp`,
-  `TauCeti.PDE.setIntegral_value_intervalDomainEquivL`,
-  `TauCeti.PDE.intervalDomainEquivL_mem_w1p0Submodule_iff`,
-  `TauCeti.PDE.intervalDomainEquivL_mem_w1pVanishingOnSubmodule_iff`,
-  `TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_intervalDomainEquivL` and
-  `TauCeti.PDE.inner_value_eq_setIntegral_intervalDomainEquivL`.
-* `TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`: for finite `p`,
-  `W^{1,p}_∅(a, b)` is all of `W^{1,p}(a, b)`, so with no Dirichlet part the mixed problem on the
-  interval domain is the Neumann problem. Its membership form is
-  `TauCeti.PDE.mem_w1pVanishingOnSubmodule_empty_intervalDomain`.
-* `TauCeti.PDE.norm_value_le_mul_norm_gradient_intervalDomain`: the Poincaré–Friedrichs inequality
-  `‖u‖ ≤ (b - a) ‖u'‖` on `W^{1,p}_{{a}}(a, b)`.
+* {forward}`TauCeti.PDE.forall_starConvex_intervalDomain`,
+  {forward}`TauCeti.PDE.closure_intervalDomain`: the interval domain is star-shaped with respect to
+  every point of that ball, and its closure is the closed ball.
+* {forward}`TauCeti.PDE.gradient_comp_apply_zero`: the gradient of $`x \mapsto g (x 0)` is
+  $`g'(x(0))` along the unit vector.
+* {forward}`TauCeti.PDE.holderOnWith_lineEquiv_comp_ofLp_zero`: a Hölder function of the reals, read
+  at the coordinate and embedded in the line, is Hölder on the line with the same constant.
+* {forward}`TauCeti.PDE.volume_intervalDomain`,
+  {forward}`TauCeti.PDE.volume_real_intervalDomain_of_le`: the interval domain $`(a, b)` has length
+  $`b - a`.
+* {forward}`TauCeti.PDE.setIntegral_intervalDomain`: integrals over the interval domain are
+  integrals over the real interval.
+* {forward}`TauCeti.PDE.exists_testFunction_eq_comp_apply_zero`: a test function on the real
+  interval, composed with the coordinate, is a test function on every open set containing the
+  interval domain.
+* {forward}`TauCeti.PDE.setIntegral_mul_gradient_mul_deriv_eq_sub`: a weak solution of
+  $`-(a u')' = f - G'` on an open set of the line, restricted and transferred to an interval domain
+  inside it, solves the same equation on the real interval in the sense of distributions.
+* {forward}`TauCeti.PDE.measurePreserving_lineEquiv_restrict`: {forward}`TauCeti.PDE.lineEquiv`
+  carries Lebesgue measure on $`(a, b)` to Lebesgue measure on the interval domain.
+* {forward}`TauCeti.PDE.setIntegral_mul_eq_neg_setIntegral_inner_primitive`: integration by parts
+  $`\int f \varphi = -\int \langle \Phi, \nabla \varphi \rangle` against the primitive
+  $`\Phi(x) = \int_a^x f`, for test functions $`\varphi` on the interval domain.
+* {forward}`TauCeti.PDE.holderOnWith_lineEquiv_primitive`: the primitive of $`g \in L^q(a, b)`,
+  $`q \ge 1`, is $`(1 - 1/q)`-Hölder on the interval domain with constant $`\|g\|_q`.
+* {forward}`TauCeti.PDE.intervalDomainEquivL`: $`W^{1,p}` of the interval domain is $`W^{1,p}` of
+  the real interval, with the value, derivative, integral, boundary part and Dirichlet form
+  transferred by {forward}`TauCeti.PDE.value_intervalDomainEquivL_ae`,
+  {forward}`TauCeti.PDE.gradient_intervalDomainEquivL_ae`, their inverse forms
+  {forward}`TauCeti.PDE.value_intervalDomainEquivL_symm_ae` and
+  {forward}`TauCeti.PDE.gradient_intervalDomainEquivL_symm_ae`, the derivative of the transfer of a
+  restriction {forward}`TauCeti.PDE.gradient_intervalDomainEquivL_restrictL_ae`, the transfers of an
+  a.e. formula for the value {forward}`TauCeti.PDE.value_intervalDomainEquivL_ae_comp` and
+  {forward}`TauCeti.PDE.value_intervalDomainEquivL_symm_ae_comp`,
+  {forward}`TauCeti.PDE.setIntegral_value_intervalDomainEquivL`,
+  {forward}`TauCeti.PDE.intervalDomainEquivL_mem_w1p0Submodule_iff`,
+  {forward}`TauCeti.PDE.intervalDomainEquivL_mem_w1pVanishingOnSubmodule_iff`,
+  {forward}`TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_intervalDomainEquivL` and
+  {forward}`TauCeti.PDE.inner_value_eq_setIntegral_intervalDomainEquivL`.
+* {forward}`TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`: for finite $`p`,
+  $`W^{1,p}_\emptyset(a, b)` is all of $`W^{1,p}(a, b)`, so with no Dirichlet part the mixed problem
+  on the interval domain is the Neumann problem. Its membership form is
+  {forward}`TauCeti.PDE.mem_w1pVanishingOnSubmodule_empty_intervalDomain`.
+* {forward}`TauCeti.PDE.norm_value_le_mul_norm_gradient_intervalDomain`: the Poincaré–Friedrichs
+  inequality $`\|u\| \le (b - a) \|u'\|` on $`W^{1,p}_{\{a\}}(a, b)`.
 -/
 
 public section
@@ -92,7 +101,8 @@ namespace PDE
 
 open Bornology _root_.MeasureTheory Set TopologicalSpace
 
-/-- The open interval `(a, b)`, as an open subset of the Euclidean line `EuclideanSpace ℝ (Fin 1)`.
+/-- The open interval $`(a, b)`, as an open subset of the Euclidean line
+{lean}`EuclideanSpace ℝ (Fin 1)`.
 -/
 def intervalDomain (a b : ℝ) : Opens (EuclideanSpace ℝ (Fin 1)) :=
   ⟨{x | x 0 ∈ Ioo a b}, isOpen_Ioo.preimage (by fun_prop)⟩
@@ -103,24 +113,25 @@ theorem mem_intervalDomain {a b : ℝ} {x : EuclideanSpace ℝ (Fin 1)} :
   Iff.rfl
 
 /-- As a set, the interval domain consists of the points of the line whose coordinate lies in
-`(a, b)`. -/
+$`(a, b)`. -/
 theorem coe_intervalDomain (a b : ℝ) :
     (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) = {x | x 0 ∈ Ioo a b} := by
   ext x
   exact mem_intervalDomain
 
-/-- The interval domain `(a, b)` is preconnected. -/
+/-- The interval domain $`(a, b)` is preconnected. -/
 theorem isPreconnected_intervalDomain (a b : ℝ) :
     IsPreconnected (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) :=
   ((convex_Ioo a b).linear_preimage (EuclideanSpace.projₗ (0 : Fin 1))).isPreconnected
 
 variable {a b : ℝ}
 
-/-- The Euclidean line is isometric to `ℝ`, through `t ↦ t e₀`, with inverse `x ↦ x 0`. -/
+/-- The Euclidean line is isometric to $`\mathbb{R}`, through $`t \mapsto t e_0`, with inverse
+$`x \mapsto x 0`. -/
 def lineEquiv : ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (OrthonormalBasis.singleton (Fin 1) ℝ).repr
 
-/-- The inverse of `TauCeti.PDE.lineEquiv` is the coordinate `x ↦ x 0`. -/
+/-- The inverse of {name}`TauCeti.PDE.lineEquiv` is the coordinate $`x \mapsto x 0`. -/
 @[simp] theorem lineEquiv_symm_apply (x : EuclideanSpace ℝ (Fin 1)) :
     lineEquiv.symm x = x 0 := by
   rw [LinearIsometryEquiv.symm_apply_eq]
@@ -128,27 +139,28 @@ def lineEquiv : ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 1) :=
   fin_cases i
   exact (OrthonormalBasis.singleton_repr (ι := Fin 1) (𝕜 := ℝ) (x 0) 0).symm
 
-/-- `TauCeti.PDE.lineEquiv` preserves Lebesgue measure. -/
+/-- {name}`TauCeti.PDE.lineEquiv` preserves Lebesgue measure. -/
 theorem measurePreserving_lineEquiv : MeasurePreserving lineEquiv volume volume :=
   (OrthonormalBasis.singleton (Fin 1) ℝ).measurePreserving_repr
 
-/-- The inverse of `TauCeti.PDE.lineEquiv` preserves Lebesgue measure. -/
+/-- The inverse of {name}`TauCeti.PDE.lineEquiv` preserves Lebesgue measure. -/
 theorem measurePreserving_lineEquiv_symm :
     MeasurePreserving lineEquiv.symm volume volume :=
   (OrthonormalBasis.singleton (Fin 1) ℝ).measurePreserving_repr_symm
 
-/-- The coordinate of `TauCeti.PDE.lineEquiv t` is `t`. -/
+/-- The coordinate of {lean}`TauCeti.PDE.lineEquiv t` is {lean}`t`. -/
 @[simp] theorem lineEquiv_apply_zero (t : ℝ) : lineEquiv t 0 = t := by
   rw [← lineEquiv_symm_apply, LinearIsometryEquiv.symm_apply_apply]
 
-/-- A point of the Euclidean line is `TauCeti.PDE.lineEquiv` of its coordinate. Together with
-the simp lemma `TauCeti.PDE.lineEquiv_symm_apply`, this lets `simp` close
-`lineEquiv (lineEquiv.symm x) = x`. -/
+/-- A point of the Euclidean line is {name}`TauCeti.PDE.lineEquiv` of its coordinate. Together with
+the simp lemma {name}`TauCeti.PDE.lineEquiv_symm_apply`, this lets {tactic}`simp` close
+{lean}`lineEquiv (lineEquiv.symm x) = x`. -/
 @[simp] theorem lineEquiv_ofLp_zero (x : EuclideanSpace ℝ (Fin 1)) : lineEquiv (x 0) = x := by
   rw [← lineEquiv_symm_apply, LinearIsometryEquiv.apply_symm_apply]
 
 open scoped Gradient in
-/-- The gradient of `x ↦ g (x 0)` on the Euclidean line is `g' (x 0)` along the unit vector. -/
+/-- The gradient of $`x \mapsto g (x 0)` on the Euclidean line is $`g'(x(0))` along the unit vector.
+-/
 theorem gradient_comp_apply_zero (g : ℝ → ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
     ∇ (fun y : EuclideanSpace ℝ (Fin 1) => g (y 0)) x = lineEquiv (deriv g (x 0)) := by
   have h : (fun y : EuclideanSpace ℝ (Fin 1) => g (y 0)) = g ∘ lineEquiv.symm := by
@@ -158,9 +170,9 @@ theorem gradient_comp_apply_zero (g : ℝ → ℝ) (x : EuclideanSpace ℝ (Fin 
     gradient_eq_deriv', lineEquiv_symm_apply]
 
 open scoped NNReal in
-/-- A Hölder bound for `g` on `s` gives one with the same constant and exponent for any `h` on a
-set `t` that `TauCeti.PDE.lineEquiv` maps into `s`, provided `h` varies on `t` at most as much as
-`g ∘ lineEquiv`. -/
+/-- A Hölder bound for {lean}`g` on {lean}`s` gives one with the same constant and exponent for any
+{lean}`h` on a set {lean}`t` that {name}`TauCeti.PDE.lineEquiv` maps into {lean}`s`, provided
+{lean}`h` varies on {lean}`t` at most as much as {lean}`g ∘ lineEquiv`. -/
 theorem holderOnWith_of_dist_le_comp_lineEquiv {Y : Type*} [PseudoMetricSpace Y]
     {C α : ℝ≥0} {g : EuclideanSpace ℝ (Fin 1) → Y} {s : Set (EuclideanSpace ℝ (Fin 1))}
     (hg : HolderOnWith C α g s) {t : Set ℝ} (hts : MapsTo lineEquiv t s) {Z : Type*}
@@ -171,9 +183,9 @@ theorem holderOnWith_of_dist_le_comp_lineEquiv {Y : Type*} [PseudoMetricSpace Y]
     (by simpa only [lineEquiv.dist_map] using hg.dist_le (hts hτ) (hts hσ))
 
 open scoped NNReal in
-/-- A function `β`-Hölder on a set `T` of reals gives, read at the coordinate and embedded in the
-line by `TauCeti.PDE.lineEquiv`, a function `β`-Hölder with the same constant on every set `S` of
-the line whose points have their coordinate in `T`. -/
+/-- A function {lean}`β`-Hölder on a set {lean}`T` of reals gives, read at the coordinate and
+embedded in the line by {name}`TauCeti.PDE.lineEquiv`, a function {lean}`β`-Hölder with the same
+constant on every set {lean}`S` of the line whose points have their coordinate in {lean}`T`. -/
 theorem holderOnWith_lineEquiv_comp_ofLp_zero {S : Set (EuclideanSpace ℝ (Fin 1))} {T : Set ℝ}
     {g : ℝ → ℝ} {K β : ℝ≥0} (hg : HolderOnWith K β g T) (hST : ∀ x ∈ S, x 0 ∈ T) :
     HolderOnWith K β (fun x => lineEquiv (g (x 0))) S := by
@@ -187,22 +199,22 @@ theorem coe_intervalDomain_eq_preimage :
   ext x
   simp
 
-/-- The real interval is the preimage of the interval domain under `TauCeti.PDE.lineEquiv`. -/
+/-- The real interval is the preimage of the interval domain under {name}`TauCeti.PDE.lineEquiv`. -/
 @[simp] theorem preimage_lineEquiv_intervalDomain :
     lineEquiv ⁻¹' (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) = Ioo a b := by
   rw [coe_intervalDomain_eq_preimage, ← preimage_comp]
   simp
 
-/-- `TauCeti.PDE.lineEquiv` carries Lebesgue measure on the real interval `(a, b)` to Lebesgue
-measure on the interval domain. -/
+/-- {name}`TauCeti.PDE.lineEquiv` carries Lebesgue measure on the real interval $`(a, b)` to
+Lebesgue measure on the interval domain. -/
 theorem measurePreserving_lineEquiv_restrict :
     MeasurePreserving lineEquiv (volume.restrict (Ioo a b))
       (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))) := by
   have := measurePreserving_lineEquiv.restrict_preimage (intervalDomain a b).isOpen.measurableSet
   rwa [preimage_lineEquiv_intervalDomain] at this
 
-/-- The inverse of `TauCeti.PDE.lineEquiv` carries Lebesgue measure on the interval domain to
-Lebesgue measure on the real interval `(a, b)`. -/
+/-- The inverse of {name}`TauCeti.PDE.lineEquiv` carries Lebesgue measure on the interval domain to
+Lebesgue measure on the real interval $`(a, b)`. -/
 theorem measurePreserving_lineEquiv_symm_restrict :
     MeasurePreserving lineEquiv.symm
       (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))))
@@ -211,8 +223,8 @@ theorem measurePreserving_lineEquiv_symm_restrict :
   rwa [← coe_intervalDomain_eq_preimage] at this
 
 open scoped ENNReal in
-/-- The `Lᵠ` norm of `f ∘ lineEquiv` on `(a, b)` is at most that of `f` on any set containing
-the interval domain `(a, b)`, on which `f` is in `Lᵠ`. -/
+/-- The $`L^q` norm of {lean}`f ∘ lineEquiv` on $`(a, b)` is at most that of {lean}`f` on any set
+containing the interval domain $`(a, b)`, on which {lean}`f` is in $`L^q`. -/
 theorem toReal_eLpNorm_comp_lineEquiv_le {s : Set (EuclideanSpace ℝ (Fin 1))}
     (hs : (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) ⊆ s)
     {E : Type*} [NormedAddCommGroup E] {f : EuclideanSpace ℝ (Fin 1) → E} {q : ℝ≥0∞}
@@ -225,13 +237,13 @@ theorem toReal_eLpNorm_comp_lineEquiv_le {s : Set (EuclideanSpace ℝ (Fin 1))}
   exact ENNReal.toReal_mono hf.eLpNorm_ne_top
     (eLpNorm_mono_measure _ (Measure.restrict_mono hs le_rfl))
 
-/-- The interval domain `(a, b)` is bounded. -/
+/-- The interval domain $`(a, b)` is bounded. -/
 theorem isBounded_intervalDomain :
     IsBounded (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) := by
   rw [coe_intervalDomain_eq_preimage]
   exact lineEquiv.symm.antilipschitzWith.isBounded_preimage (Metric.isBounded_Ioo a b)
 
-/-- The interval domain `(a, b)` is the ball of radius `(b - a) / 2` about the midpoint. -/
+/-- The interval domain $`(a, b)` is the ball of radius $`(b - a) / 2` about the midpoint. -/
 theorem coe_intervalDomain_eq_ball :
     (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) =
       Metric.ball (lineEquiv ((a + b) / 2)) ((b - a) / 2) := by
@@ -241,40 +253,41 @@ theorem coe_intervalDomain_eq_ball :
     mem_intervalDomain, mem_Ioo, lineEquiv_symm_apply]
   constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
 
-/-- The ball `B(x₀, r)` of the line is the interval domain `(x₀ 0 - r, x₀ 0 + r)`. -/
+/-- The ball $`B(x_0, r)` of the line is the interval domain {lean}`(x₀ 0 - r, x₀ 0 + r)`. -/
 theorem coe_intervalDomain_sub_add_eq_ball (x₀ : EuclideanSpace ℝ (Fin 1)) (r : ℝ) :
     (intervalDomain (x₀ 0 - r) (x₀ 0 + r) : Set (EuclideanSpace ℝ (Fin 1))) =
       Metric.ball x₀ r := by
   rw [coe_intervalDomain_eq_ball, show (x₀ 0 - r + (x₀ 0 + r)) / 2 = x₀ 0 by ring,
     show (x₀ 0 + r - (x₀ 0 - r)) / 2 = r by ring, lineEquiv_ofLp_zero]
 
-/-- The interval domain `(a, b)` is star-shaped with respect to every point of the ball of radius
-`(b - a) / 2` about the midpoint, since it is that ball. -/
+/-- The interval domain $`(a, b)` is star-shaped with respect to every point of the ball of radius
+$`(b - a) / 2` about the midpoint, since it is that ball. -/
 theorem forall_starConvex_intervalDomain :
     ∀ y ∈ Metric.ball (lineEquiv ((a + b) / 2)) ((b - a) / 2),
       StarConvex ℝ y (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) := by
   rw [coe_intervalDomain_eq_ball]
   exact fun y hy => (convex_ball _ _).starConvex hy
 
-/-- For `a < b`, the closure of the interval domain `(a, b)` is the closed ball of radius
-`(b - a) / 2` about the midpoint. -/
+/-- For $`a < b`, the closure of the interval domain $`(a, b)` is the closed ball of radius
+$`(b - a) / 2` about the midpoint. -/
 theorem closure_intervalDomain (hab : a < b) :
     closure (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) =
       Metric.closedBall (lineEquiv ((a + b) / 2)) ((b - a) / 2) := by
   rw [coe_intervalDomain_eq_ball, closure_ball _ (half_pos (sub_pos.2 hab)).ne']
 
-/-- `TauCeti.PDE.lineEquiv` maps `[x₀ 0 - r, x₀ 0 + r]` into `B(x₀, ρ)` when `r < ρ`. -/
+/-- {name}`TauCeti.PDE.lineEquiv` maps {lean}`[x₀ 0 - r, x₀ 0 + r]` into $`B(x_0, \rho)` when
+$`r < \rho`. -/
 theorem mapsTo_lineEquiv_Icc_ball (x₀ : EuclideanSpace ℝ (Fin 1)) {r ρ : ℝ} (hrρ : r < ρ) :
     MapsTo lineEquiv (Icc (x₀ 0 - r) (x₀ 0 + r)) (Metric.ball x₀ ρ) := fun t ht => by
   rw [Metric.mem_ball, ← lineEquiv_ofLp_zero x₀, lineEquiv.dist_map, Real.dist_eq, abs_lt]
   constructor <;> linarith [ht.1, ht.2]
 
-/-- The interval domain `(a, b)` has finite volume. -/
+/-- The interval domain $`(a, b)` has finite volume. -/
 instance instIsFiniteMeasureRestrictIntervalDomain :
     IsFiniteMeasure (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))) :=
   isFiniteMeasure_restrict.2 isBounded_intervalDomain.measure_lt_top.ne
 
-/-- The interval domain `(a, b)` has volume `b - a`. -/
+/-- The interval domain $`(a, b)` has volume $`b - a`. -/
 @[simp]
 theorem volume_intervalDomain :
     volume (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) = ENNReal.ofReal (b - a) := by
@@ -282,13 +295,14 @@ theorem volume_intervalDomain :
     measurePreserving_lineEquiv_symm.measure_preimage measurableSet_Ioo.nullMeasurableSet,
     Real.volume_Ioo]
 
-/-- The interval domain `(a, b)` with `a ≤ b` has length `b - a`. -/
+/-- The interval domain $`(a, b)` with $`a \le b` has length $`b - a`. -/
 theorem volume_real_intervalDomain_of_le (hab : a ≤ b) :
     volume.real (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) = b - a := by
   rw [measureReal_def, volume_intervalDomain, ENNReal.toReal_ofReal (sub_nonneg.2 hab)]
 
-/-- Integrals over the interval domain are integrals over the real interval: for `f : ℝ → E`,
-the integral of `x ↦ f (x 0)` over `TauCeti.PDE.intervalDomain a b` is `∫ t in Ioo a b, f t`. -/
+/-- Integrals over the interval domain are integrals over the real interval: for
+$`f : \mathbb{R} \to E`, the integral of $`x \mapsto f (x 0)` over
+{lean}`TauCeti.PDE.intervalDomain a b` is {lean}`∫ t in Ioo a b, f t`. -/
 theorem setIntegral_intervalDomain {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℝ → E) :
     ∫ x in (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))), f (x 0) =
@@ -306,9 +320,10 @@ section Primitive
 
 open scoped Distributions ENNReal Gradient InnerProductSpace NNReal
 
-/-- **Integration by parts against a primitive on the line.** For a test function `φ` on the
-interval domain `(s₀, s₁)` and `f` integrable along it, `∫ f φ = -∫ ⟨Φ, ∇φ⟩`, where
-`Φ(x) = ∫_{s₀}^{x} f` along the unit vector. -/
+/-- *Integration by parts against a primitive on the line.* For a test function {lean}`φ` on the
+interval domain $`(s_0, s_1)` and {lean}`f` integrable along it,
+$`\int f \varphi = -\int \langle \Phi, \nabla \varphi \rangle`, where $`\Phi(x) = \int_{s_0}^x f`
+along the unit vector. -/
 theorem setIntegral_mul_eq_neg_setIntegral_inner_primitive {s₀ s₁ : ℝ} (hs : s₀ ≤ s₁)
     {f : EuclideanSpace ℝ (Fin 1) → ℝ}
     (hf : IntervalIntegrable (fun t => f (lineEquiv t)) volume s₀ s₁)
@@ -350,8 +365,9 @@ theorem setIntegral_mul_eq_neg_setIntegral_inner_primitive {s₀ s₁ : ℝ} (hs
         simp only [hgrad, LinearIsometryEquiv.inner_map_map, smul_eq_mul]
         simp [mul_comm]
 
-/-- The primitive `Φ(x) = ∫_{s₀}^{x} g` of `g ∈ L^q(s₀, s₁)`, `q ≥ 1`, along the unit vector of
-the line is `(1 - 1/q)`-Hölder on the interval domain `(s₀, s₁)` with constant `‖g‖_q`. -/
+/-- The primitive $`\Phi(x) = \int_{s_0}^x g` of $`g \in L^q(s_0, s_1)`, $`q \ge 1`, along the unit
+vector of the line is $`(1 - 1/q)`-Hölder on the interval domain $`(s_0, s_1)` with constant
+$`\|g\|_q`. -/
 theorem holderOnWith_lineEquiv_primitive {s₀ s₁ : ℝ} (hs : s₀ < s₁) {g : ℝ → ℝ}
     {q : ℝ≥0∞} (hq : 1 ≤ q) (hg : MemLp g q (volume.restrict (Ioo s₀ s₁))) :
     HolderOnWith (eLpNorm g q (volume.restrict (Ioo s₀ s₁))).toNNReal
@@ -394,9 +410,9 @@ private theorem coe_intervalDomain_eq_preimage_Ioo :
   rw [LinearIsometryEquiv.coe_toAffineIsometryEquiv_symm]
   exact coe_intervalDomain_eq_preimage
 
-/-- **Sobolev functions on the interval domain are Sobolev functions on the real interval.**
-Composition with `TauCeti.PDE.lineEquiv` identifies `W^{1,p}` of the interval domain `(a, b)` of
-the Euclidean line with `W^{1,p}` of the real interval `(a, b)`. -/
+/-- *Sobolev functions on the interval domain are Sobolev functions on the real interval.*
+Composition with {name}`TauCeti.PDE.lineEquiv` identifies $`W^{1,p}` of the interval domain
+$`(a, b)` of the Euclidean line with $`W^{1,p}` of the real interval $`(a, b)`. -/
 def intervalDomainEquivL (a b : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     W1p volume (intervalDomain a b) p ≃L[ℝ] W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p :=
   .ofContinuousLinearMap
@@ -421,8 +437,8 @@ private theorem intervalDomainEquivL_symm_apply (w : W1p volume ⟨Ioo a b, isOp
       lineEquiv.toAffineIsometryEquiv.symm coe_intervalDomain_eq_preimage_Ioo w :=
   rfl
 
-/-- The value of the transfer of `u` to the real interval is the value of `u` along
-`TauCeti.PDE.lineEquiv`. -/
+/-- The value of the transfer of {lean}`u` to the real interval is the value of {lean}`u` along
+{name}`TauCeti.PDE.lineEquiv`. -/
 theorem value_intervalDomainEquivL_ae (u : W1p volume (intervalDomain a b) p) :
     W1p.value (intervalDomainEquivL a b p u) =ᵐ[volume.restrict (Ioo a b)]
       fun t => W1p.value u (lineEquiv t) := by
@@ -430,8 +446,9 @@ theorem value_intervalDomainEquivL_ae (u : W1p volume (intervalDomain a b) p) :
     coe_Ioo_eq_preimage_intervalDomain u] with t ht
   rw [intervalDomainEquivL_apply, ht, LinearIsometryEquiv.coe_toAffineIsometryEquiv]
 
-/-- If the value of `u` is `f` almost everywhere on the interval domain, then the value of its
-transfer to the real interval is `f ∘ TauCeti.PDE.lineEquiv` almost everywhere on `(a, b)`. -/
+/-- If the value of {lean}`u` is {lean}`f` almost everywhere on the interval domain, then the value
+of its transfer to the real interval is {lean}`f ∘ TauCeti.PDE.lineEquiv` almost everywhere on
+$`(a, b)`. -/
 theorem value_intervalDomainEquivL_ae_comp {u : W1p volume (intervalDomain a b) p}
     {f : EuclideanSpace ℝ (Fin 1) → ℝ}
     (hu : W1p.value u =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))] f) :
@@ -441,8 +458,8 @@ theorem value_intervalDomainEquivL_ae_comp {u : W1p volume (intervalDomain a b) 
     measurePreserving_lineEquiv_restrict.quasiMeasurePreserving.ae hu] with t h1 h2
   rw [h1, h2]
 
-/-- The weak derivative of the transfer of `u` to the real interval is the coordinate of the weak
-gradient of `u` along `TauCeti.PDE.lineEquiv`. -/
+/-- The weak derivative of the transfer of {lean}`u` to the real interval is the coordinate of the
+weak gradient of {lean}`u` along {name}`TauCeti.PDE.lineEquiv`. -/
 theorem gradient_intervalDomainEquivL_ae (u : W1p volume (intervalDomain a b) p) :
     W1p.gradient (intervalDomainEquivL a b p u) =ᵐ[volume.restrict (Ioo a b)]
       fun t => W1p.gradient u (lineEquiv t) 0 := by
@@ -452,8 +469,8 @@ theorem gradient_intervalDomainEquivL_ae (u : W1p volume (intervalDomain a b) p)
     LinearIsometryEquiv.toAffineIsometryEquiv_linearIsometryEquiv,
     LinearIsometryEquiv.coe_toAffineIsometryEquiv, lineEquiv_symm_apply]
 
-/-- The weak derivative of the transfer to `(a, b)` of the restriction of `u` to the interval
-domain is the coordinate of the weak gradient of `u` along `TauCeti.PDE.lineEquiv`. -/
+/-- The weak derivative of the transfer to $`(a, b)` of the restriction of {lean}`u` to the interval
+domain is the coordinate of the weak gradient of {lean}`u` along {name}`TauCeti.PDE.lineEquiv`. -/
 theorem gradient_intervalDomainEquivL_restrictL_ae {Ω : Opens (EuclideanSpace ℝ (Fin 1))}
     (hU : intervalDomain a b ≤ Ω) (u : W1p volume Ω p) :
     W1p.gradient (intervalDomainEquivL a b p (W1p.restrictL hU u))
@@ -463,8 +480,8 @@ theorem gradient_intervalDomainEquivL_restrictL_ae {Ω : Opens (EuclideanSpace �
       (W1p.gradient_restrictL_ae hU u)] with t h1 h2
   rw [h1, h2]
 
-/-- The value of the transfer of `w` back to the interval domain is the value of `w` at the
-coordinate `x 0`. -/
+/-- The value of the transfer of {lean}`w` back to the interval domain is the value of {lean}`w` at
+the coordinate $`x(0)`. -/
 theorem value_intervalDomainEquivL_symm_ae (w : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     W1p.value ((intervalDomainEquivL a b p).symm w)
       =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -474,8 +491,8 @@ theorem value_intervalDomainEquivL_symm_ae (w : W1p volume ⟨Ioo a b, isOpen_Io
   rw [intervalDomainEquivL_symm_apply, hx, LinearIsometryEquiv.coe_toAffineIsometryEquiv_symm,
     lineEquiv_symm_apply]
 
-/-- If the value of `w` is `f` almost everywhere on `(a, b)`, then the value of its transfer back
-to the interval domain is `f (x 0)` almost everywhere. -/
+/-- If the value of {lean}`w` is {lean}`f` almost everywhere on $`(a, b)`, then the value of its
+transfer back to the interval domain is $`f(x(0))` almost everywhere. -/
 theorem value_intervalDomainEquivL_symm_ae_comp {w : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     {f : ℝ → ℝ} (hw : W1p.value w =ᵐ[volume.restrict (Ioo a b)] f) :
     W1p.value ((intervalDomainEquivL a b p).symm w)
@@ -486,8 +503,9 @@ theorem value_intervalDomainEquivL_symm_ae_comp {w : W1p volume ⟨Ioo a b, isOp
   rw [h1]
   simpa using h2
 
-/-- The weak gradient of the transfer of `w` back to the interval domain is the weak derivative
-of `w` at the coordinate `x 0`, embedded in the line by `TauCeti.PDE.lineEquiv`. -/
+/-- The weak gradient of the transfer of {lean}`w` back to the interval domain is the weak
+derivative of {lean}`w` at the coordinate $`x(0)`, embedded in the line by
+{name}`TauCeti.PDE.lineEquiv`. -/
 theorem gradient_intervalDomainEquivL_symm_ae (w : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     W1p.gradient ((intervalDomainEquivL a b p).symm w)
       =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -498,18 +516,18 @@ theorem gradient_intervalDomainEquivL_symm_ae (w : W1p volume ⟨Ioo a b, isOpen
     LinearIsometryEquiv.toAffineIsometryEquiv_linearIsometryEquiv, LinearIsometryEquiv.symm_symm,
     LinearIsometryEquiv.coe_toAffineIsometryEquiv_symm, lineEquiv_symm_apply]
 
-/-- The transfer to the real interval preserves the `Lᵖ` norm of the value. -/
+/-- The transfer to the real interval preserves the $`L^p` norm of the value. -/
 theorem norm_value_intervalDomainEquivL (u : W1p volume (intervalDomain a b) p) :
     ‖W1p.value (intervalDomainEquivL a b p u)‖ = ‖W1p.value u‖ :=
   W1p.norm_value_compAffineIsometryEquivL _ _ u
 
-/-- The transfer to the real interval preserves the `Lᵖ` norm of the weak gradient. -/
+/-- The transfer to the real interval preserves the $`L^p` norm of the weak gradient. -/
 theorem norm_gradient_intervalDomainEquivL (u : W1p volume (intervalDomain a b) p) :
     ‖W1p.gradient (intervalDomainEquivL a b p u)‖ = ‖W1p.gradient u‖ :=
   W1p.norm_gradient_compAffineIsometryEquivL _ _ u
 
-/-- **Boundary parts under the transfer to the real interval.** The transfer of `u` vanishes on
-`lineEquiv⁻¹(Γ)` exactly when `u` vanishes on `Γ`. -/
+/-- *Boundary parts under the transfer to the real interval.* The transfer of {lean}`u` vanishes on
+$`\operatorname{lineEquiv}^{-1}(\Gamma)` exactly when {lean}`u` vanishes on {lean}`Γ`. -/
 theorem intervalDomainEquivL_mem_w1pVanishingOnSubmodule_iff
     {Γ : Set (EuclideanSpace ℝ (Fin 1))} {u : W1p volume (intervalDomain a b) p} :
     intervalDomainEquivL a b p u ∈
@@ -521,16 +539,16 @@ theorem intervalDomainEquivL_mem_w1pVanishingOnSubmodule_iff
   exact W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule_iff
     lineEquiv.toAffineIsometryEquiv coe_Ioo_eq_preimage_intervalDomain
 
-/-- **Zero boundary values under the transfer to the real interval.** The transfer of `u` lies in
-`W^{1,p}_0(a, b)` exactly when `u` lies in `W^{1,p}_0` of the interval domain. -/
+/-- *Zero boundary values under the transfer to the real interval.* The transfer of {lean}`u` lies
+in $`W^{1,p}_0(a, b)` exactly when {lean}`u` lies in $`W^{1,p}_0` of the interval domain. -/
 theorem intervalDomainEquivL_mem_w1p0Submodule_iff {u : W1p volume (intervalDomain a b) p} :
     intervalDomainEquivL a b p u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p ↔
       u ∈ w1p0Submodule volume (intervalDomain a b) p := by
   rw [intervalDomainEquivL_apply]
   exact W1p.compAffineIsometryEquivL_mem_w1p0Submodule_iff _ _
 
-/-- The transfer of `u` to the real interval vanishes at `c` exactly when `u` vanishes at the
-point `TauCeti.PDE.lineEquiv c` of the Euclidean line. -/
+/-- The transfer of {lean}`u` to the real interval vanishes at {lean}`c` exactly when {lean}`u`
+vanishes at the point {lean}`TauCeti.PDE.lineEquiv c` of the Euclidean line. -/
 theorem intervalDomainEquivL_mem_w1pVanishingOnSubmodule_singleton_iff {c : ℝ}
     {u : W1p volume (intervalDomain a b) p} :
     intervalDomainEquivL a b p u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ p {c} ↔
@@ -540,18 +558,18 @@ theorem intervalDomainEquivL_mem_w1pVanishingOnSubmodule_singleton_iff {c : ℝ}
     simp
   rw [← intervalDomainEquivL_mem_w1pVanishingOnSubmodule_iff, h]
 
-/-- **`W^{1,p}_∅` of the interval domain is all of `W^{1,p}`.** For `1 ≤ p < ∞`, every Sobolev
-function on the interval domain `(a, b)` lies in the space `W^{1,p}_∅(a, b)` of the mixed problem
-with no Dirichlet part, as on the real interval
-(`TauCeti.W1p.w1pVanishingOnSubmodule_empty_Ioo_eq_top`). -/
+/-- *$`W^{1,p}_\emptyset` of the interval domain is all of $`W^{1,p}`.* For $`1 \le p < \infty`,
+every Sobolev function on the interval domain $`(a, b)` lies in the space $`W^{1,p}_\emptyset(a, b)`
+of the mixed problem with no Dirichlet part, as on the real interval
+({name}`TauCeti.W1p.w1pVanishingOnSubmodule_empty_Ioo_eq_top`). -/
 theorem w1pVanishingOnSubmodule_empty_intervalDomain_eq_top (hp : p ≠ ⊤) :
     w1pVanishingOnSubmodule volume (intervalDomain a b) p ∅ = ⊤ :=
   eq_top_iff.2 fun u _ => intervalDomainEquivL_mem_w1pVanishingOnSubmodule_iff.1 <| by
     rw [preimage_empty, W1p.w1pVanishingOnSubmodule_empty_Ioo_eq_top hp]
     exact ClosedSubmodule.mem_top
 
-/-- For `1 ≤ p < ∞`, every `u ∈ W^{1,p}(a, b)` lies in `W^{1,p}_∅(a, b)`
-(`TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`). -/
+/-- For $`1 \le p < \infty`, every $`u \in W^{1,p}(a, b)` lies in $`W^{1,p}_\emptyset(a, b)`
+({name}`TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`). -/
 @[simp]
 theorem mem_w1pVanishingOnSubmodule_empty_intervalDomain (hp : p ≠ ⊤)
     (u : W1p volume (intervalDomain a b) p) :
@@ -559,8 +577,8 @@ theorem mem_w1pVanishingOnSubmodule_empty_intervalDomain (hp : p ≠ ⊤)
   rw [w1pVanishingOnSubmodule_empty_intervalDomain_eq_top hp]
   exact ClosedSubmodule.mem_top
 
-/-- **The Poincaré–Friedrichs inequality on the interval domain with `Γ = {a}`**: every
-`u ∈ W^{1,p}_{{a}}(a, b)` satisfies `‖u‖_{Lᵖ} ≤ (b - a) ‖u'‖_{Lᵖ}`. -/
+/-- *The Poincaré–Friedrichs inequality on the interval domain with $`\Gamma = \{a\}`*: every
+$`u \in W^{1,p}_{\{a\}}(a, b)` satisfies $`\|u\|_{L^p} \le (b - a) \|u'\|_{L^p}`. -/
 theorem norm_value_le_mul_norm_gradient_intervalDomain (hab : a < b)
     {u : W1p volume (intervalDomain a b) p}
     (hu : u ∈ w1pVanishingOnSubmodule volume (intervalDomain a b) p {lineEquiv a}) :
@@ -571,7 +589,7 @@ theorem norm_value_le_mul_norm_gradient_intervalDomain (hab : a < b)
       (intervalDomainEquivL_mem_w1pVanishingOnSubmodule_singleton_iff.2 hu))
 
 /-- Integrals over the interval domain are integrals over the real interval along
-`TauCeti.PDE.lineEquiv`. -/
+{name}`TauCeti.PDE.lineEquiv`. -/
 theorem setIntegral_intervalDomain_eq_setIntegral_Ioo {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (F : EuclideanSpace ℝ (Fin 1) → E) :
     ∫ x in (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))), F x =
@@ -579,8 +597,9 @@ theorem setIntegral_intervalDomain_eq_setIntegral_Ioo {E : Type*} [NormedAddComm
   rw [← setIntegral_intervalDomain]
   simp_rw [← lineEquiv_symm_apply, LinearIsometryEquiv.apply_symm_apply]
 
-/-- An integral over a measurable set `s` of a function `g` vanishing off an interval domain
-`(a, b) ⊆ s` is the integral of `g ∘ lineEquiv` over the real interval `(a, b)`. -/
+/-- An integral over a measurable set {lean}`s` of a function {lean}`g` vanishing off an interval
+domain $`(a, b) \subseteq s` is the integral of {lean}`g ∘ lineEquiv` over the real interval
+$`(a, b)`. -/
 theorem setIntegral_eq_setIntegral_Ioo_of_forall_notMem {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set (EuclideanSpace ℝ (Fin 1))} (hs : MeasurableSet s)
     (hB : (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))) ⊆ s)
@@ -590,8 +609,9 @@ theorem setIntegral_eq_setIntegral_Ioo_of_forall_notMem {E : Type*} [NormedAddCo
     fun x hx => hg x (by simpa using hx.2), setIntegral_intervalDomain_eq_setIntegral_Ioo]
 
 open scoped Distributions in
-/-- A test function `φ` on the real interval `(a, b)` gives the test function `x ↦ φ (x 0)` on
-every open set `Ω` of the line containing the interval domain `(a, b)`. -/
+/-- A test function {lean}`φ` on the real interval $`(a, b)` gives the test function
+$`x \mapsto \varphi (x 0)` on every open set {lean}`Ω` of the line containing the interval domain
+$`(a, b)`. -/
 theorem exists_testFunction_eq_comp_apply_zero {Ω : Opens (EuclideanSpace ℝ (Fin 1))}
     (hU : intervalDomain a b ≤ Ω) (φ : 𝓓(⟨Ioo a b, isOpen_Ioo⟩, ℝ)) :
     ∃ ψ : 𝓓(Ω, ℝ), (ψ : EuclideanSpace ℝ (Fin 1) → ℝ) = fun y => φ (y 0) := by
@@ -601,7 +621,7 @@ theorem exists_testFunction_eq_comp_apply_zero {Ω : Opens (EuclideanSpace ℝ (
   refine ⟨lineEquiv.toContinuousLinearEquiv.transportTestFunction ℝ hmaps φ, funext fun y => ?_⟩
   simp
 
-/-- The integral of `u` over the interval domain is the integral of its transfer over the real
+/-- The integral of {lean}`u` over the interval domain is the integral of its transfer over the real
 interval. -/
 theorem setIntegral_value_intervalDomainEquivL (u : W1p volume (intervalDomain a b) p) :
     ∫ x in (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))), W1p.value u x =
@@ -609,8 +629,8 @@ theorem setIntegral_value_intervalDomainEquivL (u : W1p volume (intervalDomain a
   rw [setIntegral_intervalDomain_eq_setIntegral_Ioo]
   exact integral_congr_ae (value_intervalDomainEquivL_ae u).symm
 
-/-- The Dirichlet form of `-Δ` on the interval domain is `∫_a^b v' u'`, computed on the real
-interval. -/
+/-- The Dirichlet form of $`-\Delta` on the interval domain is $`\int_a^b v' u'`, computed on the
+real interval. -/
 theorem energyFormH1_one_zero_zero_eq_setIntegral_intervalDomainEquivL
     (u v : W1p volume (intervalDomain a b) 2) :
     energyFormH1 (fun _ => 1) 0 0 u v =
@@ -622,7 +642,7 @@ theorem energyFormH1_one_zero_zero_eq_setIntegral_intervalDomainEquivL
     with t hu hv
   simp [hu, hv, dotProduct]
 
-/-- The `L²` pairing on the interval domain is `∫_a^b u v`, computed on the real interval. -/
+/-- The $`L^2` pairing on the interval domain is $`\int_a^b u v`, computed on the real interval. -/
 theorem inner_value_eq_setIntegral_intervalDomainEquivL
     (u v : W1p volume (intervalDomain a b) 2) :
     ⟪W1p.value u, W1p.value v⟫_ℝ =
@@ -634,11 +654,12 @@ theorem inner_value_eq_setIntegral_intervalDomainEquivL
   rw [hu, hv]
 
 open scoped Distributions Gradient in
-/-- **The weak equation on the line, restricted to an interval.** Let `u ∈ H¹(Ω)` solve
-`-(a u')' = f - G'` weakly on an open set `Ω` of the Euclidean line, tested against test functions
-on `Ω`, and let the interval domain `(c₀, c₁)` lie in `Ω`. Then the transfer `v` of `u` to the real
-interval `(c₀, c₁)` solves `-(a₀₀ v')' = f + F'` there in the sense of distributions, with the
-coefficient, the field and the datum read along `TauCeti.PDE.lineEquiv` and `F = -G₀`. -/
+/-- *The weak equation on the line, restricted to an interval.* Let $`u \in H^1(\Omega)` solve
+$`-(a u')' = f - G'` weakly on an open set $`\Omega` of the Euclidean line, tested against test
+functions on $`\Omega`, and let the interval domain $`(c_0, c_1)` lie in $`\Omega`. Then the
+transfer $`v` of {lean}`u` to the real interval $`(c_0, c_1)` solves $`-(a_{00} v')' = f + F'` there
+in the sense of distributions, with the coefficient, the field and the datum read along
+{name}`TauCeti.PDE.lineEquiv` and $`F = -G_0`. -/
 theorem setIntegral_mul_gradient_mul_deriv_eq_sub
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {c₀ c₁ : ℝ} (hB : intervalDomain c₀ c₁ ≤ Omega)
     {u : W1p volume Omega 2}

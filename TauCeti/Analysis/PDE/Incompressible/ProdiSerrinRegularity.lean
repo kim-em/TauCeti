@@ -19,53 +19,57 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Reflexive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of weak solutions in the Prodi–Serrin class
 
-In dimension `d ∈ {2, 3, 4}`, let `u` be a weak solution of the Navier–Stokes equations on `(a, b)`
-with viscosity `ν > 0`, no force and initial value `u₀ ∈ H¹_σ`, lying in a Prodi–Serrin class
-`L^q(a, b; Lʳ)`, `2 / q + d / r = 1`, `d < r`. Then `u` is a strong solution: `∇u ∈ L^∞(a, b; L²)`
-and `Δu ∈ L²(a, b; L²)`
-(`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_memLp`). This is the regularity
-criterion of Prodi and Serrin, with `H¹` data.
+In dimension $`d \in \{2, 3, 4\}`, let $`u` be a weak solution of the Navier–Stokes equations on
+$`(a, b)` with viscosity $`\nu > 0`, no force and initial value $`u_0 \in H^1_{\sigma}`, lying in a
+Prodi–Serrin class $`L^q(a, b; L^r)`, $`2 / q + d / r = 1`, $`d < r`. Then $`u` is a strong
+solution: $`\nabla u \in L^\infty(a, b; L^2)` and $`\Delta u \in L^2(a, b; L^2)`
+({forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_memLp`). This is the
+regularity criterion of Prodi and Serrin, with $`H^1` data.
 
-In the Prodi–Serrin class `u` is a Leray–Hopf solution
-(`TauCeti.IsNavierStokesWeakSolution.isLerayHopfSolution_of_memLp`) and agrees almost everywhere
-with a path `w` continuous in `L²` on `[a, b]` with `w a = u₀`
-(`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_ae_eq_of_memLp`). The proof compares `u`
-with its translates `u (· + h)`, which are then weak solutions with initial value `u₀ (· + h)`
-(`TauCeti.IsNavierStokesWeakSolution.translate`); this is Nirenberg's method of difference
-quotients. Weak–strong stability with dissipation
-(`TauCeti.exists_ae_norm_sub_sq_add_integral_le_mul_exp_of_memLp`) and
-`‖u₀ (· + h) - u₀‖₂ ≤ ‖h‖ ‖∇u₀‖₂` give a constant `K` such that for every `h` and almost every `t`
+In the Prodi–Serrin class $`u` is a Leray–Hopf solution
+({name}`TauCeti.IsNavierStokesWeakSolution.isLerayHopfSolution_of_memLp`) and agrees almost
+everywhere with a path $`w` continuous in $`L^2` on $`[a, b]` with $`w a = u_0`
+({name}`TauCeti.IsNavierStokesWeakSolution.exists_continuousOn_ae_eq_of_memLp`). The proof compares
+$`u` with its translates $`u (\cdot + h)`, which are then weak solutions with initial value
+$`u_0 (\cdot + h)` ({name}`TauCeti.IsNavierStokesWeakSolution.translate`); this is Nirenberg's
+method of difference quotients. Weak–strong stability with dissipation
+({name}`TauCeti.exists_ae_norm_sub_sq_add_integral_le_mul_exp_of_memLp`) and
+$`\|u_0(\cdot + h) - u_0\|_2 \le \|h\| \|\nabla u_0\|_2` give a constant $`K` such that for every
+$`h` and almost every $`t`
 
-`‖u t (· + h) - u t‖₂² + ν ∫ₐᵗ ‖∇u (· + h) - ∇u‖₂² ≤ K ‖h‖²`.
+$`\|u(t)(\cdot + h) - u(t)\|_2^2 + \nu \int_a^t \|\nabla u(\cdot + h) - \nabla u\|_2^2 \le K \|h\|^2`.
 
-The first term bounds the difference quotients of `u t`, and bounded difference quotients in `L²`
-are weak derivatives
-(`TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_frequently_norm_translateLp_sub_le`), so
-`‖∇u t‖₂` is bounded. The second term and Fatou's lemma bound the difference quotients of
-`∇u t` for almost every `t`; they give second weak derivatives of `u t` and with them its Laplacian
-(`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_sum`). The Laplacian is
-measurable in time because it is the limit of `n (e^{Δ/n} u t - u t)`, the difference quotients of
-the heat semigroup (`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). The equations are not
-regularized.
+The first term bounds the difference quotients of $`u(t)`, and bounded difference quotients in
+$`L^2` are weak derivatives
+({name}`TauCeti.HasRNP.exists_hasWeakLineDerivOn_of_frequently_norm_translateLp_sub_le`), so
+$`\|\nabla u(t)\|_2` is bounded. The second term and Fatou's lemma bound the difference quotients of
+$`\nabla u t` for almost every $`t`; they give second weak derivatives of $`u(t)` and with them its
+Laplacian ({name}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_sum`). The
+Laplacian is measurable in time because it is the limit of $`n (e^{\Delta/n} u(t) - u(t))`, the
+difference quotients of the heat semigroup
+({name}`TauCeti.generator_heatSemigroup_eq_weakLaplacianLp`). The equations are not regularized.
 
 ## Main declarations
 
-* `TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_memLp`: weak solutions in the
-  Prodi–Serrin class with initial value in `H¹_σ` are strong solutions.
+* {forward}`TauCeti.IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_memLp`: weak
+  solutions in the Prodi–Serrin class with initial value in $`H^1_{\sigma}` are strong solutions.
 
 ## References
 
-* G. Prodi, *Un teorema di unicità per le equazioni di Navier–Stokes*, Ann. Mat. Pura Appl. 48
+* G. Prodi, _Un teorema di unicità per le equazioni di Navier–Stokes_, Ann. Mat. Pura Appl. 48
   (1959), 173–182.
-* J. Serrin, *On the interior regularity of weak solutions of the Navier–Stokes equations*, Arch.
+* J. Serrin, _On the interior regularity of weak solutions of the Navier–Stokes equations_, Arch.
   Rational Mech. Anal. 9 (1962), 187–195.
-* L. Nirenberg, *On elliptic partial differential equations*, Ann. Scuola Norm. Sup. Pisa 13 (1959),
+* L. Nirenberg, _On elliptic partial differential equations_, Ann. Scuola Norm. Sup. Pisa 13 (1959),
   115–162 (the method of difference quotients).
-* J. C. Robinson, J. L. Rodrigo, W. Sadowski, *The Three-Dimensional Navier–Stokes Equations*,
+* J. C. Robinson, J. L. Rodrigo, W. Sadowski, _The Three-Dimensional Navier–Stokes Equations_,
   Cambridge University Press, 2016, Chapters 6 and 8 (strong solutions and the Serrin condition).
 -/
 
@@ -86,15 +90,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable {ν a b : ℝ} {v₀ : SolenoidalW1p E 2 (volume : Measure E)}
   {v : ℝ → SolenoidalW1p E 2 (volume : Measure E)}
 
-/-- The distance from `u ∈ H¹_σ` to its translate is the `L²` norm of `u (· + h) - u`. -/
+/-- The distance from $`u \in H^1_{\sigma}` to its translate is the $`L^2` norm of
+$`u (\cdot + h) - u`. -/
 private theorem norm_toLpL_sub_toLpL_translateL (h : E) (u : SolenoidalW1p E 2 volume) :
     ‖toLpL E 2 volume u - toLpL E 2 volume (translateL E 2 h u)‖ =
       ‖(volume : Measure E).translateLp 2 h (toLpL E 2 volume u) -
         (toLpL E 2 volume u : Lp E 2 (volume : Measure E))‖ := by
   rw [← Submodule.norm_coe, Submodule.coe_sub, coe_toLpL_translateL, norm_sub_rev]
 
-/-- The gradient differences `∇u (· + h) - ∇u` of a path in `L²(a, b; H¹_σ)` are square-integrable
-in time. -/
+/-- The gradient differences $`\nabla u (\cdot + h) - \nabla u` of a path in
+$`L^2(a, b; H^1_{\sigma})` are square-integrable in time. -/
 private theorem integrableOn_norm_translateLp_weakFDerivL_sub_sq
     (hv : MemLp v 2 (volume.restrict (Ioo a b))) (h : E) :
     IntegrableOn (fun s ↦ ‖(volume : Measure E).translateLp 2 h (weakFDerivL E 2 volume (v s)) -
@@ -103,8 +108,8 @@ private theorem integrableOn_norm_translateLp_weakFDerivL_sub_sq
   have hτ := ((volume.translateLp 2 h).lipschitzWith.comp_memLp (map_zero _) hG).sub hG
   exact (memLp_two_iff_integrable_sq_norm hτ.aestronglyMeasurable).1 hτ
 
-/-- The gradient form of `u - u (· + h)` for a path `u` in `L²(a, b; H¹_σ)` is integrable in
-time. -/
+/-- The gradient form of $`u - u (\cdot + h)` for a path $`u` in $`L^2(a, b; H^1_{\sigma})` is
+integrable in time. -/
 private theorem integrableOn_gradientForm_sub_translateL
     (hv : MemLp v 2 (volume.restrict (Ioo a b))) (h : E) :
     IntegrableOn (fun s ↦ gradientForm volume (v s - translateL E 2 h (v s))
@@ -112,10 +117,11 @@ private theorem integrableOn_gradientForm_sub_translateL
   MemLp.integrable_gradientForm_self
     (hv.sub ((translateL E 2 h).lipschitzWith.comp_memLp (map_zero _) hv))
 
-/-- **Translates stay close.** Let `u` be a Leray–Hopf solution in the Prodi–Serrin class with
-initial value `u₀ ∈ H¹_σ`, agreeing almost everywhere with a path `w` continuous on `[a, b]` with
-`w a = u₀`. There is `K` such that for every `h ∈ E` and almost every `t ∈ (a, b)`,
-`‖u t - u t (· + h)‖₂² + ν ∫ₐᵗ ‖∇(u - u (· + h))‖² ≤ K ‖h‖²`. -/
+/-- *Translates stay close.* Let $`u` be a Leray–Hopf solution in the Prodi–Serrin class with
+initial value $`u_0 \in H^1_{\sigma}`, agreeing almost everywhere with a path {lean}`w` continuous
+on $`[a, b]` with $`w a = u_0`. There is $`K` such that for every $`h \in E` and almost every
+$`t \in (a, b)`,
+$`\|u(t) - u(t)(\cdot + h)\|_2^2 + \nu \int_a^t \|\nabla(u - u(\cdot + h))\|^2 \le K \|h\|^2`. -/
 private theorem exists_ae_norm_sub_translateL_sq_add_integral_le
     {r : ℝ≥0∞} [Fact (1 ≤ r)] {q : ℝ≥0} (hd : finrank ℝ E ∈ Icc 2 4)
     (hr : (finrank ℝ E : ℝ≥0∞) < r) (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1)
@@ -173,7 +179,7 @@ private theorem exists_ae_norm_sub_translateL_sq_add_integral_le
 
 /-! ### The gradient is bounded -/
 
-/-- **The gradient lies in `L^∞(a, b; L²)`.** -/
+/-- *The gradient lies in $`L^\infty(a, b; L^2)`.* -/
 private theorem memLp_weakFDerivL_top_of_forall_ae_le (hν : 0 < ν)
     (hv : MemLp v 2 (volume.restrict (Ioo a b))) {K : ℝ}
     (hK : ∀ h : E, ∀ᵐ t ∂volume.restrict (Ioo a b),
@@ -223,7 +229,7 @@ private theorem memLp_weakFDerivL_top_of_forall_ae_le (hν : 0 < ν)
 
 /-! ### The Laplacian is square-integrable -/
 
-/-- The time integral of the squared gradient differences is at most `K ‖h‖² / ν`. -/
+/-- The time integral of the squared gradient differences is at most $`K \|h\|^2 / \nu`. -/
 private theorem integral_norm_translateLp_weakFDerivL_sub_sq_le (hν : 0 < ν) (hab : a < b)
     (hv : MemLp v 2 (volume.restrict (Ioo a b))) {K : ℝ} {h : E}
     (hK : ∀ᵐ t ∂volume.restrict (Ioo a b),
@@ -253,9 +259,10 @@ private theorem integral_norm_translateLp_weakFDerivL_sub_sq_le (hν : 0 < ν) (
   rw [le_div_iff₀' hν]
   nlinarith [sq_nonneg ‖toLpL E 2 volume (v t) - toLpL E 2 volume (translateL E 2 h (v t))‖]
 
-/-- **The Laplacian from difference quotients of the gradient.** Let `u ∈ H¹_σ`, let `e` be an
-orthonormal basis and `0 ≤ M`. If `∑ᵢ (n + 1)² ‖∇u (· + eᵢ / (n + 1)) - ∇u‖₂² ≤ M` for
-infinitely many `n`, then `Δu ∈ L²` with `‖Δu‖₂ ≤ d √M`. -/
+/-- *The Laplacian from difference quotients of the gradient.* Let $`u \in H^1_{\sigma}`, let
+{lean}`e` be an orthonormal basis and $`0 \le M`. If
+$`\sum_i (n + 1)^2 \|\nabla u(\cdot + e_i / (n + 1)) - \nabla u\|_2^2 \le M` for infinitely many
+$`n`, then $`\Delta u \in L^2` with $`\|\Delta u\|_2 \le d \sqrt{M}`. -/
 private theorem exists_mem_graph_weakLaplacianLp_of_frequently
     (e : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E) (u : SolenoidalW1p E 2 volume) {M : ℝ}
     (hM₀ : 0 ≤ M) (hM : ∃ᶠ n : ℕ in atTop, ∑ i, ENNReal.ofReal (((n : ℝ) + 1) ^ 2 *
@@ -297,9 +304,9 @@ private theorem exists_mem_graph_weakLaplacianLp_of_frequently
   exact (eLpNorm_mono ((hHm i).aestronglyMeasurable.apply_continuousLinearMap (e i)) fun x ↦ by
     simpa [e.orthonormal.1 i] using (H i x).le_opNorm (e i)).trans (hHM i)
 
-/-- **Fatou's lemma for the difference quotients of the gradient.** The `liminf` `Λ` of the
-squared difference quotients of `∇v` along `eᵢ / (n + 1)` has finite integral over `(a, b)`, and
-at almost every time they are at most `Λ + 1` for infinitely many `n`. -/
+/-- *Fatou's lemma for the difference quotients of the gradient.* The {name}`liminf` $`\Lambda` of
+the squared difference quotients of $`\nabla v` along $`e_i / (n + 1)` has finite integral over
+$`(a, b)`, and at almost every time they are at most $`\Lambda + 1` for infinitely many $`n`. -/
 private theorem exists_lintegral_lt_top_and_frequently_le (hν : 0 < ν) (hab : a < b)
     (hv : MemLp v 2 (volume.restrict (Ioo a b))) {K : ℝ}
     (hK : ∀ h : E, ∀ᵐ t ∂volume.restrict (Ioo a b),
@@ -351,8 +358,8 @@ private theorem exists_lintegral_lt_top_and_frequently_le (hν : 0 < ν) (hab : 
     linarith
   exact ⟨ht, (frequently_lt_of_liminf_lt (h := hlt)).mono fun n hn ↦ hn.le⟩
 
-/-- A function with `‖L t‖ ≤ c √(Λ t + 1)` almost everywhere on `(a, b)`, for some `Λ` with
-finite integral, lies in `L²(a, b)`. -/
+/-- A function with $`\|L t\| \le c \sqrt{\Lambda t + 1}` almost everywhere on $`(a, b)`, for some
+{lean}`Λ` with finite integral, lies in $`L^2(a, b)`. -/
 private theorem memLp_two_of_norm_le_mul_sqrt {F : Type*} [NormedAddCommGroup F] {L : ℝ → F}
     {Λ : ℝ → ℝ≥0∞} {c : ℝ} (hLm : AEStronglyMeasurable L (volume.restrict (Ioo a b)))
     (hΛ : ∫⁻ t in Ioo a b, Λ t < ∞)
@@ -378,7 +385,7 @@ private theorem memLp_two_of_norm_le_mul_sqrt {F : Type*} [NormedAddCommGroup F]
         exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
           (ENNReal.add_lt_top.2 ⟨hΛ, ENNReal.ofReal_lt_top⟩)
 
-/-- **The Laplacian lies in `L²(a, b; L²)`.** -/
+/-- *The Laplacian lies in $`L^2(a, b; L^2)`.* -/
 private theorem exists_memLp_laplacian_of_forall_ae_le (hν : 0 < ν) (hab : a < b)
     (hv : MemLp v 2 (volume.restrict (Ioo a b)))
     (hvm : AEStronglyMeasurable (fun t ↦ (toLpL E 2 volume (v t) : Lp E 2 (volume : Measure E)))
@@ -424,11 +431,12 @@ private theorem exists_memLp_laplacian_of_forall_ae_le (hν : 0 < ν) (hab : a <
 
 /-! ### The regularity theorem -/
 
-/-- **Weak solutions in the Prodi–Serrin class with `H¹` initial values are strong.** In
-dimension `d ∈ {2, 3, 4}`, let `d < r ≤ ∞` and `2 / q + d / r = 1`. Let `u` be a weak solution on
-`(a, b)`, `a < b`, with viscosity `ν > 0`, no force and initial value `u₀ ∈ H¹_σ`, that agrees
-almost everywhere on `(a, b)` with a path `W ∈ L^q(a, b; Lʳ)`. Then `u` is a strong solution:
-`∇u ∈ L^∞(a, b; L²)` and `Δu ∈ L²(a, b; L²)`. -/
+/-- *Weak solutions in the Prodi–Serrin class with $`H^1` initial values are strong.* In dimension
+$`d \in \{2, 3, 4\}`, let $`d < r \le \infty` and $`2 / q + d / r = 1`. Let $`u` be a weak solution
+on $`(a, b)`, $`a < b`, with viscosity $`\nu > 0`, no force and initial value
+$`u_0 \in H^1_{\sigma}`, that agrees almost everywhere on $`(a, b)` with a path
+$`W \in L^q(a, b; L^r)`. Then $`u` is a strong solution: $`\nabla u \in L^\infty(a, b; L^2)` and
+$`\Delta u \in L^2(a, b; L^2)`. -/
 theorem IsNavierStokesWeakSolution.isNavierStokesStrongSolution_of_memLp {r : ℝ≥0∞}
     [Fact (1 ≤ r)] {q : ℝ≥0} (hd : finrank ℝ E ∈ Icc 2 4) (hr : (finrank ℝ E : ℝ≥0∞) < r)
     (hqr : 2 / (q : ℝ) + finrank ℝ E / r.toReal = 1) (hν : 0 < ν) (hab : a < b)

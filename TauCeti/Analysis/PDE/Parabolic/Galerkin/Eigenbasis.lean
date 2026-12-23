@@ -9,47 +9,53 @@ public import TauCeti.Analysis.InnerProductSpace.Variational.EigenExpansion
 public import TauCeti.Analysis.PDE.Parabolic.Galerkin.Convergence
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
 import TauCeti.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galerkin method in an eigenbasis
 
-Let `ι : V →L[ℝ] H` define a Gelfand triple `V ↪ H ↪ V*`, with `V` a real Hilbert space and `ι`
-injective, and let `B` be a bounded, coercive, symmetric bilinear form on `V`. Suppose `H` has a
-Hilbert basis `e` of images `e i = ι (φ i)` of variational eigenvectors of `B`,
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`V` to $`H`, define a Gelfand triple
+$`V \hookrightarrow H \hookrightarrow V^*`, with $`V` a real Hilbert space and $`\iota` injective,
+and let $`B` be a bounded, coercive, symmetric bilinear form on $`V`. Suppose $`H` has a Hilbert
+basis $`e` of images $`e(i) = \iota(\varphi(i))` of variational eigenvectors of $`B`,
 
-`B (φ i) v = κ i ⟪ι (φ i), ι v⟫` for every `v : V`,
+$`B(\varphi(i), v) = \kappa(i) \langle \iota(\varphi(i)), \iota(v) \rangle` for every $`v : V`,
 
-as for the Dirichlet eigenfunctions of an elliptic operator in `H¹₀(Ω) ↪ L²(Ω)`. The classical
-**Galerkin method** for the linear parabolic equation `u' + A(t) u = f`, `u(a) = u₀`, looks for
-approximations in the spans `V_K = span {φ i | i ∈ K}` of finitely many eigenvectors, starting
-from the truncated expansion `∑_{i ∈ K} ⟪e i, u₀⟫ e i` of the initial value.
+as for the Dirichlet eigenfunctions of an elliptic operator in
+$`H^1_0(\Omega) \hookrightarrow L^2(\Omega)`. The classical *Galerkin method* for the linear
+parabolic equation $`u' + A(t) u = f`, $`u(a) = u_0`, looks for approximations in the spans
+$`V_K = \operatorname{span} \{\varphi(i) \mid i \in K\}` of finitely many eigenvectors, starting
+from the truncated expansion $`\sum_{i \in K} \langle e(i), u_0 \rangle e(i)` of the initial value.
 
-This file proves that the method converges for any sequence of finite index sets `K m` that
-eventually contains every finite set, such as the first `m` indices of an enumeration: the
-Galerkin approximations `u_m` tend to the weak solution `u` in `L²(a, b; V)`, and their
-continuous `H`-valued representatives tend to that of `u` uniformly on `[a, b]`. The operator
-`A(t)` need not be related to `B`: it is only assumed to satisfy Gårding's inequality, to be
+This file proves that the method converges for any sequence of finite index sets $`K(m)` that
+eventually contains every finite set, such as the first $`m` indices of an enumeration: the
+Galerkin approximations $`u_m` tend to the weak solution $`u` in $`L^2(a, b; V)`, and their
+continuous $`H`-valued representatives tend to that of $`u` uniformly on $`[a, b]`. The operator
+$`A(t)` need not be related to $`B`: it is only assumed to satisfy Gårding's inequality, to be
 bounded, and to be weakly measurable in time.
 
 The input to the abstract convergence theorem
-`TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin` is
-the convergence of the projections `v ↦ ∑_{i ∈ K m} ⟪e i, ι v⟫ φ i` to the identity of `V`. It
-holds because the eigenvector expansion of every `v : V` converges in `V`
-(`IsCoercive.hasSum_inner_smul`): the eigenvectors, rescaled by `κ i ^ (-1/2)`, are orthonormal
-for the energy `B`, so the projection in `H` onto their span is also the projection in the
-energy space. The uniform convergence on `[a, b]` uses that the partial sums of the expansion in
-`e` converge to the identity of `H` uniformly on the compact set of values of the solution
-(`TauCeti.tendstoUniformlyOn_of_lipschitzWith`), since they are the coordinate projections
-`HilbertBasis.projection`, of norm at most `1` (`HilbertBasis.norm_projection_le`).
+{name}`TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin`
+is the convergence of the projections
+$`v \mapsto \sum_{i \in K(m)} \langle e(i), \iota(v) \rangle \varphi(i)` to the identity of $`V`. It
+holds because the eigenvector expansion of every $`v : V` converges in $`V`
+({name}`IsCoercive.hasSum_inner_smul`): the eigenvectors, rescaled by $`\kappa i^{-1/2}`, are
+orthonormal for the energy $`B`, so the projection in $`H` onto their span is also the projection in
+the energy space. The uniform convergence on $`[a, b]` uses that the partial sums of the expansion
+in $`e` converge to the identity of $`H` uniformly on the compact set of values of the solution
+({name}`TauCeti.tendstoUniformlyOn_of_lipschitzWith`), since they are the coordinate projections
+{name}`HilbertBasis.projection`, of norm at most $`1` ({name}`HilbertBasis.norm_projection_le`).
 
 ## Main declarations
 
 * Convergence of the Galerkin method in an eigenbasis:
-  `HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_eigenbasis`.
+  {forward (full := TauCeti.HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_eigenbasis)}`HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_eigenbasis`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2, Theorems 1–3, where the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2, Theorems 1–3, where the
   Galerkin approximations are built on the Dirichlet eigenfunctions of the Laplacian.
 -/
 
@@ -64,8 +70,8 @@ variable {V H s : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {e : HilbertBasis s ℝ H}
   {φ : s → V}
 
-/-- The coordinates `h ↦ ∑_{i ∈ K} ⟪e i, h⟫ φ i` of the truncated expansion, as a map into the span
-of the vectors `φ i`, `i ∈ K`. -/
+/-- The coordinates $`h \mapsto \sum_{i \in K} \langle e(i), h \rangle \varphi(i)` of the truncated
+expansion, as a map into the span of the vectors $`\varphi i`, $`i \in K`. -/
 private noncomputable def galerkinCoord (e : HilbertBasis s ℝ H) (φ : s → V) (K : Finset s) :
     H →L[ℝ] Submodule.span ℝ (φ '' K) :=
   ∑ i : K, (innerSL ℝ (e i)).smulRight
@@ -78,8 +84,8 @@ private theorem coe_galerkinCoord_apply (K : Finset s) (h : H) :
     Submodule.coe_smul]
   exact Finset.sum_coe_sort K fun i ↦ ⟪e i, h⟫_ℝ • φ i
 
-/-- The coordinate projection onto the basis vectors `e i`, `i ∈ K`, is the identity against the
-span of the vectors `φ i`, `i ∈ K`. -/
+/-- The coordinate projection onto the basis vectors $`e(i)`, $`i \in K`, is the identity against
+the span of the vectors $`\varphi i`, $`i \in K`. -/
 private theorem inner_projection_apply_of_mem_span (hιφ : ∀ i, ι (φ i) = e i) (K : Finset s)
     (h : H) {x : V} (hx : x ∈ Submodule.span ℝ (φ '' K)) :
     ⟪e.projection K h, ι x⟫_ℝ = ⟪h, ι x⟫_ℝ := by
@@ -97,19 +103,22 @@ variable {K : ℕ → Finset s}
 variable [CompleteSpace V] {B : V →L[ℝ] V →L[ℝ] ℝ} {κ : s → ℝ} {A : ℝ → V →L[ℝ] StrongDual ℝ V}
   {a b α β Λ : ℝ} {u : ℝ → V} {u' f : ℝ → StrongDual ℝ V} {w : ℝ → H}
 
-/-- **Convergence of the Galerkin method in an eigenbasis.** Let `ι : V →L[ℝ] H` be injective, let
-`B` be a coercive symmetric form on `V`, and let `e i = ι (φ i)` be a Hilbert basis of `H` made of
-eigenvectors, `B (φ i) v = κ i ⟪ι (φ i), ι v⟫`. Let `K m` be finite index sets tending to
-`atTop`, so that every finite set of indices is eventually contained in `K m`.
+/-- *Convergence of the Galerkin method in an eigenbasis.* Let {lean}`ι : V →L[ℝ] H` be injective,
+let {lean}`B` be a coercive symmetric form on {lean}`V`, and let $`e(i) = \iota(\varphi(i))` be a
+Hilbert basis of {lean}`H` made of eigenvectors,
+$`B(\varphi(i), v) = \kappa(i) \langle \iota(\varphi(i)), \iota(v) \rangle`. Let $`K(m)` be finite
+index sets tending to {name}`atTop`, so that every finite set of indices is eventually contained in
+$`K(m)`.
 
-Let `A(t)` satisfy Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v`, with `α > 0` and `β ≥ 0`,
-and `‖A(t)‖ ≤ Λ` for almost every `t ∈ (a, b)`, with `t ↦ A(t) v w` measurable, and let
-`u ∈ L²(a, b; V)` be a weak solution of `u' + A(t) u = f` with continuous representative `w` of
-`ι ∘ u` on `[a, b]`. Let `u_m ∈ L²(a, b; V_m)` be Galerkin approximations in
-`V_m = span {φ i | i ∈ K m}`: `u_m' + A(t) u_m = f` tested against `V_m`, with continuous
-representatives `w_m` of `ι ∘ u_m` starting from the truncated expansion
-`w_m(a) = ∑_{i ∈ K m} ⟪e i, w(a)⟫ e i` of the initial value. Then `u_m → u` in `L²(a, b; V)`
-and `w_m → w` uniformly on `[a, b]`. -/
+Let $`A(t)` satisfy Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)`,
+with $`\alpha > 0` and $`\beta \ge 0`, and $`\|A(t)\| \le \Lambda` for almost every $`t \in (a, b)`,
+with $`t \mapsto A(t) v w` measurable, and let $`u \in L^2(a, b; V)` be a weak solution of
+$`u' + A(t) u = f` with continuous representative {lean}`w` of $`\iota \circ u` on $`[a, b]`. Let
+$`u_m \in L^2(a, b; V_m)` be Galerkin approximations in
+$`V_m = \operatorname{span} \{\varphi(i) \mid i \in K(m)\}`: $`u_m' + A(t) u_m = f` tested against
+$`V_m`, with continuous representatives $`w_m` of $`\iota \circ u_m` starting from the truncated
+expansion $`w_m(a) = \sum_{i \in K(m)} \langle e(i), w(a) \rangle e(i)` of the initial value. Then
+$`u_m \to u` in $`L^2(a, b; V)` and $`w_m \to w` uniformly on $`[a, b]`. -/
 theorem
     HasWeakLineDerivOn.tendsto_integral_norm_sub_sq_and_tendstoUniformlyOn_of_galerkin_eigenbasis
     (hB : IsCoercive B) (hsymm : ∀ v w, B v w = B w v) (hι : Function.Injective ι)

@@ -10,34 +10,40 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.Analysis.Normed.Module.Multilinear.Curry
 import TauCeti.Analysis.Normed.Operator.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Postcomposition with a continuous linear map on parabolic Hölder spaces of every order
 
-For a continuous linear map `L : F →L[ℝ] G`, postcomposition `u ↦ L ∘ u` maps the bounded
-parabolic Hölder space `C_{par,b}^{k+α}(E × [a, b], F)` (`TauCeti.ParabolicCkHolderSpace`) to the
-same space with values in `G`, as a continuous linear map
-`TauCeti.ParabolicCkHolderSpace.compLeftL L` of operator norm at most `‖L‖`. Its fields
-are those of `u` followed by `L`:
+For a continuous $`\mathbb{R}`-linear map $`L \colon F \to G`, postcomposition
+$`u \mapsto L \circ u` maps the bounded parabolic Hölder space
+$`C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b], F)`
+({name}`TauCeti.ParabolicCkHolderSpace`) to the same space with values in $`G`, as a continuous
+linear map {forward}`TauCeti.ParabolicCkHolderSpace.compLeftL` $`L` of operator norm at most
+$`\|L\|`. Its fields are those of $`u` followed by $`L`:
 
-`D_t^r D_x^m (L ∘ u) = L ∘ D_t^r D_x^m u`
+$`D_t^r D_x^m (L \circ u) = L \circ D_t^r D_x^m u`
 
-(`TauCeti.ParabolicCkHolderSpace.mixedDerivL_compLeftL_apply`). It reads off components of
-vector-valued maps, such as the directional derivatives `∂ₑu = (D_x u) e` of a spatial gradient,
-and assembles vector-valued maps from scalar ones, such as `D_x u = ∑ᵢ ∂ᵢu • dxᵢ` on `ℝⁿ`. It is
-the parabolic counterpart of `TauCeti.CkHolderSpace.compLeftL`.
+({forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_compLeftL_apply`). It reads off components of
+vector-valued maps, such as the directional derivatives $`\partial_e u = (D_x u)(e)` of a spatial
+gradient, and assembles vector-valued maps from scalar ones, such as
+$`D_x u = \sum_i \partial_i u \cdot dx_i` on $`\mathbb{R}^n`. It is the parabolic counterpart of
+{name (scope := "TauCeti.Analysis.Holder.CompLinear")}`TauCeti.CkHolderSpace.compLeftL`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicCkHolderSpace.compLeftL`: postcomposition with `L` as a continuous linear map.
-* `TauCeti.ParabolicCkHolderSpace.compLeftL_apply` and
-  `TauCeti.ParabolicCkHolderSpace.mixedDerivL_compLeftL_apply`: its values and its fields.
-* `TauCeti.ParabolicCkHolderSpace.norm_compLeftL_le`: the operator-norm bound.
+* {forward}`TauCeti.ParabolicCkHolderSpace.compLeftL`: postcomposition with $`L` as a continuous
+  linear map.
+* {forward}`TauCeti.ParabolicCkHolderSpace.compLeftL_apply` and
+  {forward}`TauCeti.ParabolicCkHolderSpace.mixedDerivL_compLeftL_apply`: its values and its fields.
+* {forward}`TauCeti.ParabolicCkHolderSpace.norm_compLeftL_le`: the operator-norm bound.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 3
-  (the parabolic Hölder spaces `C^{k+α,(k+α)/2}`).
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 3
+  (the parabolic Hölder spaces $`C^{k+\alpha,(k+\alpha)/2}`).
 -/
 
 public section
@@ -52,11 +58,11 @@ variable {k : ℕ} {α : ℝ≥0} {E F G : Type*} [NormedAddCommGroup E] [Normed
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
   {a b : ℝ} {hab : a < b}
 
-/-- Postcomposition of `m`-multilinear maps with `L`, as a continuous linear map. -/
+/-- Postcomposition of {lean}`m`-multilinear maps with {lean}`L`, as a continuous linear map. -/
 private abbrev compMultilinearL (L : F →L[ℝ] G) (m : ℕ) : (E [×m]→L[ℝ] F) →L[ℝ] E [×m]→L[ℝ] G :=
   ContinuousLinearMap.compContinuousMultilinearMapL ℝ (fun _ : Fin m ↦ E) F G L
 
-/-- The fields `L ∘ D_t^r D_x^m u` of the postcomposition. -/
+/-- The fields $`L \circ D_t^r D_x^m u` of the postcomposition. -/
 private def compLeftFields (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace k α E F hab) (r m : ℕ) :
     slab (E := E) a b →ᵇ (E [×m]→L[ℝ] G) :=
   (compMultilinearL L m).compLeftContinuousBounded _ (mixedDerivL r m u)
@@ -106,7 +112,7 @@ private theorem holderWith_compLeftFields (L : F →L[ℝ] G)
   rw [coe_compLeftFields]
   exact hc
 
-/-- Postcomposition with `L`; `compLeftL` is its bundled form. -/
+/-- Postcomposition with {lean}`L`; {forward}`compLeftL` is its bundled form. -/
 private def compLeft (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace k α E F hab) :
     ParabolicCkHolderSpace k α E G hab :=
   mk (compLeftFields L u) (hasFDerivAt_compLeftFields L u) (hasDerivWithinAt_compLeftFields L u)
@@ -123,7 +129,7 @@ private theorem compLeft_apply (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace k
     ContinuousMultilinearMap.curry0_apply, ContinuousLinearMap.compContinuousMultilinearMap_coe,
     Function.comp_apply]
 
-/-- Postcomposition with `L` multiplies the norm by at most `‖L‖`. -/
+/-- Postcomposition with {lean}`L` multiplies the norm by at most $`\|L\|`. -/
 private theorem norm_compLeft_le (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace k α E F hab) :
     ‖compLeft L u‖ ≤ ‖L‖ * ‖u‖ := by
   have hL (m : ℕ) : ‖compMultilinearL (E := E) L m‖ ≤ ‖L‖ :=
@@ -163,9 +169,10 @@ private theorem norm_compLeft_le (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace
   rw [mul_add, mul_add]
   exact add_le_add (hfield (mem_parabolicDerivPairs.1 hi)) (add_le_add (hslice _ _) (hholder _ _))
 
-/-- **Postcomposition** `u ↦ L ∘ u` with a continuous linear map `L : F →L[ℝ] G`, as a continuous
-linear map from `C_{par,b}^{k+α}(E × [a, b], F)` to `C_{par,b}^{k+α}(E × [a, b], G)`. Its fields
-are those of `u` followed by `L` (`ParabolicCkHolderSpace.mixedDerivL_compLeftL_apply`). -/
+/-- *Postcomposition* $`u \mapsto L \circ u` with a continuous linear map {lean}`L : F →L[ℝ] G`, as
+a continuous linear map from $`C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b], F)` to
+$`C_{\mathrm{par},b}^{k+\alpha}(E \times [a, b], G)`. Its fields are those of $`u` followed by
+{lean}`L` ({forward}`ParabolicCkHolderSpace.mixedDerivL_compLeftL_apply`). -/
 def compLeftL (L : F →L[ℝ] G) :
     ParabolicCkHolderSpace k α E F hab →L[ℝ] ParabolicCkHolderSpace k α E G hab :=
   LinearMap.mkContinuous
@@ -174,7 +181,7 @@ def compLeftL (L : F →L[ℝ] G) :
       map_smul' c u := ext fun p ↦ by simp [compLeft_apply] }
     ‖L‖ (norm_compLeft_le L)
 
-/-- The values of the postcomposition are those of `u` followed by `L`. -/
+/-- The values of the postcomposition are those of {lean}`u` followed by {lean}`L`. -/
 @[simp]
 theorem compLeftL_apply (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace k α E F hab)
     (p : slab (E := E) a b) : compLeftL L u p = L (u p) :=
@@ -184,8 +191,8 @@ theorem coe_compLeftL (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace k α E F h
     ⇑(compLeftL L u) = L ∘ u :=
   funext (compLeftL_apply L u)
 
-/-- The fields of the postcomposition are those of `u` followed by `L`:
-`D_t^r D_x^m (L ∘ u) = L ∘ D_t^r D_x^m u`. -/
+/-- The fields of the postcomposition are those of {lean}`u` followed by {lean}`L`:
+$`D_t^r D_x^m (L \circ u) = L \circ D_t^r D_x^m u`. -/
 @[simp]
 theorem mixedDerivL_compLeftL_apply (L : F →L[ℝ] G) (u : ParabolicCkHolderSpace k α E F hab)
     {r m : ℕ} (h : 2 * r + m ≤ k) (p : slab (E := E) a b) :
@@ -193,7 +200,7 @@ theorem mixedDerivL_compLeftL_apply (L : F →L[ℝ] G) (u : ParabolicCkHolderSp
   rw [← compLeftFields_apply]
   exact DFunLike.congr_fun (mixedDerivL_compLeft L u h) p
 
-/-- The operator norm of postcomposition with `L` is at most `‖L‖`. -/
+/-- The operator norm of postcomposition with {lean}`L` is at most $`\|L\|`. -/
 theorem norm_compLeftL_le (L : F →L[ℝ] G) :
     ‖compLeftL (k := k) (α := α) (E := E) (hab := hab) L‖ ≤ ‖L‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg L) _
