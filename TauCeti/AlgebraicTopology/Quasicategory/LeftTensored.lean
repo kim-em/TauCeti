@@ -8,50 +8,62 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.LM
 public import TauCeti.AlgebraicTopology.Quasicategory.Monoidal
 import TauCeti.CategoryTheory.CategoryOfOperators.Nerve.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-tensored quasicategories
 
-A left-tensored quasicategory is a coCartesian fibration of `∞`-operads `p : O^⊗ ⟶ N(LM^⊗)` over
-the `∞`-operad `LM` of left modules (`SSet.LeftTensoredQuasicategory`). Concretely, it is a
-coCartesian fibration such that for every word `w` of colors the functors `O_w ⟶ O_{w i}`
-associated to the projections `TauCeti.LM.ρ i` together give a categorical equivalence
-`O_w ⟶ ∏ᵢ O_{w i}` (`SSet.leftTensoredQuasicategory_iff`).
+A left-tensored quasicategory is a coCartesian fibration of $`\infty`-operads
+$`p \colon O^{\otimes} \longrightarrow N(\mathrm{LM}^{\otimes})` over the $`\infty`-operad
+{name}`TauCeti.LM` of left modules ({forward}`SSet.LeftTensoredQuasicategory`). Concretely, it is a
+coCartesian fibration such that for every word $`w` of colors the functors
+$`O_w \longrightarrow O_{w i}` associated to the projections {forward_lean}`TauCeti.LM.ρ i` together
+give a categorical equivalence $`O_w \longrightarrow \prod_i O_{w i}`
+({forward}`SSet.leftTensoredQuasicategory_iff`).
 
-It has two underlying quasicategories, the fibres over the two colors of `LM`. Restricting `p` along
-the inclusion `N(Assoc^⊗) ⟶ N(LM^⊗)` of the algebra color `a` gives a monoidal quasicategory
-`C^⊗ ⟶ N(Assoc^⊗)` (`SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`), with
-underlying quasicategory the fibre over `a`
-(`SSet.LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback`). The fibre over the module color
-`m` is the quasicategory `M` on which `C` acts (`SSet.LeftTensoredQuasicategory.moduleFiber`): the
-functor associated to the active map from the word `(a, m)` to `m` is the action `C × M ⟶ M`.
+It has two underlying quasicategories, the fibres over the two colors of {name}`TauCeti.LM`.
+Restricting $`p` along the inclusion
+$`N(\mathrm{Assoc}^{\otimes}) \longrightarrow N(\mathrm{LM}^{\otimes})` of the algebra color $`a`
+gives a monoidal quasicategory $`C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})`
+({forward}`SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`), with underlying
+quasicategory the fibre over $`a`
+({forward}`SSet.LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback`). The fibre over the module
+color $`m` is the quasicategory $`M` on which $`C` acts
+({forward}`SSet.LeftTensoredQuasicategory.moduleFiber`): the functor associated to the active map
+from the word $`(a, m)` to $`m` is the action $`C \times M \longrightarrow M`.
 
-A monoidal quasicategory `p : C^⊗ ⟶ N(Assoc^⊗)` is left-tensored over itself: its base change along
-the map `N(LM^⊗) ⟶ N(Assoc^⊗)` forgetting colors is left-tensored
-(`SSet.MonoidalQuasicategory.leftTensoredQuasicategory_of_isPullback`), its module quasicategory is
-the underlying quasicategory `C` (`SSet.MonoidalQuasicategory.moduleFiberIsoOfIsPullback`), and its
-restriction to `N(Assoc^⊗)` is `p` again
-(`SSet.MonoidalQuasicategory.isIso_comp_of_isPullback_of_isPullback`), since forgetting the colors
-of the algebra color is the identity of `Assoc^⊗`.
+A monoidal quasicategory $`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` is
+left-tensored over itself: its base change along the map
+$`N(\mathrm{LM}^{\otimes}) \longrightarrow N(\mathrm{Assoc}^{\otimes})` forgetting colors is
+left-tensored ({forward}`SSet.MonoidalQuasicategory.leftTensoredQuasicategory_of_isPullback`), its
+module quasicategory is the underlying quasicategory $`C`
+({forward}`SSet.MonoidalQuasicategory.moduleFiberIsoOfIsPullback`), and its restriction to
+$`N(\mathrm{Assoc}^{\otimes})` is $`p` again
+({forward}`SSet.MonoidalQuasicategory.isIso_comp_of_isPullback_of_isPullback`), since forgetting the
+colors of the algebra color is the identity of $`\mathrm{Assoc}^{\otimes}`.
 
 ## Main definitions
 
-* `SSet.LeftTensoredQuasicategory p`: the map `p : O^⊗ ⟶ N(LM^⊗)` is a left-tensored
-  quasicategory.
-* `SSet.LeftTensoredQuasicategory.algebraFiber p`, `SSet.LeftTensoredQuasicategory.moduleFiber p`:
-  the fibres over the algebra color and over the module color.
+* {forward_lean}`SSet.LeftTensoredQuasicategory p`: the map
+  $`p \colon O^{\otimes} \longrightarrow N(\mathrm{LM}^{\otimes})` is a left-tensored quasicategory.
+* {forward_lean}`SSet.LeftTensoredQuasicategory.algebraFiber p`,
+  {forward_lean}`SSet.LeftTensoredQuasicategory.moduleFiber p`: the fibres over the algebra color
+  and over the module color.
 
 ## Main results
 
-* `SSet.leftTensoredQuasicategory_iff`: the Segal condition for the projections of `LM^⊗`.
-* `SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`: the monoidal quasicategory
-  acting on a left-tensored quasicategory.
-* `SSet.MonoidalQuasicategory.leftTensoredQuasicategory_of_isPullback`: a monoidal quasicategory is
-  left-tensored over itself.
+* {forward}`SSet.leftTensoredQuasicategory_iff`: the Segal condition for the projections of
+  $`\mathrm{LM}^{\otimes}`.
+* {forward}`SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`: the monoidal
+  quasicategory acting on a left-tensored quasicategory.
+* {forward}`SSet.MonoidalQuasicategory.leftTensoredQuasicategory_of_isPullback`: a monoidal
+  quasicategory is left-tensored over itself.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §4.2.1 (Definitions 4.2.1.7 and 4.2.1.19).
+* J. Lurie, _Higher Algebra_, §4.2.1 (Definitions 4.2.1.7 and 4.2.1.19).
 -/
 
 public section
@@ -64,16 +76,18 @@ namespace SSet
 
 variable {X X' X'' : SSet.{u}}
 
-/-- A left-tensored quasicategory: a coCartesian fibration of `∞`-operads `p : O^⊗ ⟶ N(LM^⊗)` over
-the `∞`-operad of left modules. The fibre over the module color is left-tensored over the monoidal
-quasicategory obtained by restriction to the algebra color. -/
+/-- A left-tensored quasicategory: a coCartesian fibration of $`\infty`-operads
+$`p \colon O^{\otimes} \longrightarrow N(\mathrm{LM}^{\otimes})` over the $`\infty`-operad of left
+modules. The fibre over the module color is left-tensored over the monoidal quasicategory obtained
+by restriction to the algebra color. -/
 abbrev LeftTensoredQuasicategory (p : X ⟶ nerve LM.{u}) : Prop :=
   OperadicCoCartesianFibration.{u} (nerveMap LM.toFinPointed.{u}) p
 
-/-- **The Segal condition for left-tensored quasicategories**: a coCartesian fibration
-`p : O^⊗ ⟶ N(LM^⊗)` is a left-tensored quasicategory exactly when, for every word `w` of colors,
-the functors associated to the projections `LM.ρ i : w ⟶ w i` give a categorical equivalence
-`O_w ⟶ ∏ᵢ O_{w i}`. -/
+/-- *The Segal condition for left-tensored quasicategories*: a coCartesian fibration
+$`p \colon O^{\otimes} \longrightarrow N(\mathrm{LM}^{\otimes})` is a left-tensored quasicategory
+exactly when, for every word $`w` of colors, the functors associated to the projections {name}`LM.ρ`
+$`i \colon w \longrightarrow w i` give a categorical equivalence
+$`O_w \longrightarrow \prod_i O_{w i}`. -/
 theorem leftTensoredQuasicategory_iff (p : X ⟶ nerve LM.{u}) [CoCartesianFibration p] :
     LeftTensoredQuasicategory p ↔
       ∀ w : LM.{u}, IsSegalAlong p fun i : Fin w.len ↦ nerve.edgeMk (LM.ρ i) :=
@@ -86,28 +100,31 @@ theorem leftTensoredQuasicategory_iff (p : X ⟶ nerve LM.{u}) [CoCartesianFibra
 
 namespace LeftTensoredQuasicategory
 
-/-- The fibre of `p : O^⊗ ⟶ N(LM^⊗)` over the algebra color `a`. When `p` is left-tensored, it is
-the underlying quasicategory of the monoidal quasicategory obtained by restriction to `Assoc^⊗`
-(`LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback`). -/
+/-- The fibre of $`p \colon O^{\otimes} \longrightarrow N(\mathrm{LM}^{\otimes})` over the algebra
+color $`a`. When {lean}`p` is left-tensored, it is the underlying quasicategory of the monoidal
+quasicategory obtained by restriction to $`\mathrm{Assoc}^{\otimes}`
+({forward}`LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback`). -/
 abbrev algebraFiber (p : X ⟶ nerve LM.{u}) : SSet.{u} :=
   fiber p LM.Color.a.vertex
 
-/-- The module quasicategory of `p : O^⊗ ⟶ N(LM^⊗)`: the fibre over the module color `m`. When `p`
-is left-tensored, it is left-tensored over the monoidal quasicategory obtained by restriction to
-`Assoc^⊗`. -/
+/-- The module quasicategory of $`p \colon O^{\otimes} \longrightarrow N(\mathrm{LM}^{\otimes})`:
+the fibre over the module color $`m`. When {lean}`p` is left-tensored, it is left-tensored over the
+monoidal quasicategory obtained by restriction to $`\mathrm{Assoc}^{\otimes}`. -/
 abbrev moduleFiber (p : X ⟶ nerve LM.{u}) : SSet.{u} :=
   fiber p LM.Color.m.vertex
 
-/-- **The monoidal quasicategory acting on a left-tensored quasicategory**: the base change of a
-left-tensored quasicategory along the inclusion `N(Assoc^⊗) ⟶ N(LM^⊗)` of the algebra color is a
+/-- *The monoidal quasicategory acting on a left-tensored quasicategory*: the base change of a
+left-tensored quasicategory along the inclusion
+$`N(\mathrm{Assoc}^{\otimes}) \longrightarrow N(\mathrm{LM}^{\otimes})` of the algebra color is a
 monoidal quasicategory. -/
 theorem monoidalQuasicategory_of_isPullback {p : X ⟶ nerve LM.{u}} [LeftTensoredQuasicategory p]
     {t : X' ⟶ X} {p' : X' ⟶ nerve Assoc.{u}} (sq : IsPullback t p' p (nerveMap Assoc.toLM.{u})) :
     MonoidalQuasicategory p' :=
   .of_isPullback Assoc.toLMOperadHom (p := p) (t := t) (by rwa [Assoc.toLMOperadHom_hom])
 
-/-- The underlying quasicategory of the restriction of `p : O^⊗ ⟶ N(LM^⊗)` to `N(Assoc^⊗)` is the
-fibre of `p` over the algebra color. -/
+/-- The underlying quasicategory of the restriction of
+$`p \colon O^{\otimes} \longrightarrow N(\mathrm{LM}^{\otimes})` to $`N(\mathrm{Assoc}^{\otimes})`
+is the fibre of {lean}`p` over the algebra color. -/
 noncomputable def algebraFiberIsoOfIsPullback {p : X ⟶ nerve LM.{u}} {t : X' ⟶ X}
     {p' : X' ⟶ nerve Assoc.{u}} (sq : IsPullback t p' p (nerveMap Assoc.toLM.{u})) :
     (fiber p' (nerveEquiv.symm (Assoc.mk 1)) : SSet) ≅ algebraFiber p :=
@@ -136,16 +153,18 @@ end LeftTensoredQuasicategory
 
 namespace MonoidalQuasicategory
 
-/-- **A monoidal quasicategory is left-tensored over itself**: the base change of a monoidal
-quasicategory along the map `N(LM^⊗) ⟶ N(Assoc^⊗)` forgetting colors is a left-tensored
-quasicategory. -/
+/-- *A monoidal quasicategory is left-tensored over itself*: the base change of a monoidal
+quasicategory along the map $`N(\mathrm{LM}^{\otimes}) \longrightarrow N(\mathrm{Assoc}^{\otimes})`
+forgetting colors is a left-tensored quasicategory. -/
 theorem leftTensoredQuasicategory_of_isPullback {p : X ⟶ nerve Assoc.{u}}
     [MonoidalQuasicategory p] {t : X' ⟶ X} {p' : X' ⟶ nerve LM.{u}}
     (sq : IsPullback t p' p (nerveMap LM.toAssoc.{u})) : LeftTensoredQuasicategory p' :=
   .of_isPullback LM.toAssocOperadHom (p := p) (t := t) (by rwa [LM.toAssocOperadHom_hom])
 
-/-- The module quasicategory of the base change of `p : C^⊗ ⟶ N(Assoc^⊗)` along the map
-`N(LM^⊗) ⟶ N(Assoc^⊗)` forgetting colors is the underlying quasicategory of `p`. -/
+/-- The module quasicategory of the base change of
+$`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` along the map
+$`N(\mathrm{LM}^{\otimes}) \longrightarrow N(\mathrm{Assoc}^{\otimes})` forgetting colors is the
+underlying quasicategory of {lean}`p`. -/
 noncomputable def moduleFiberIsoOfIsPullback {p : X ⟶ nerve Assoc.{u}} {t : X' ⟶ X}
     {p' : X' ⟶ nerve LM.{u}} (sq : IsPullback t p' p (nerveMap LM.toAssoc.{u})) :
     LeftTensoredQuasicategory.moduleFiber p' ≅
@@ -169,10 +188,14 @@ lemma moduleFiberIsoOfIsPullback_inv_ι {p : X ⟶ nerve Assoc.{u}} {t : X' ⟶ 
             (const_comp _ _).symm)) :=
   fiber.isoOfIsPullbackOfEq_inv_ι sq _
 
-/-- **The monoidal quasicategory acting on a monoidal quasicategory `p` left-tensored over itself
-is `p`**: restricting the base change of `p : C^⊗ ⟶ N(Assoc^⊗)` along `N(LM^⊗) ⟶ N(Assoc^⊗)` to the
-algebra color gives back `C^⊗`, since the composite `N(Assoc^⊗) ⟶ N(LM^⊗) ⟶ N(Assoc^⊗)` is the
-identity. The isomorphism `t' ≫ t` lies over `N(Assoc^⊗)`, by the two squares. -/
+/-- *The monoidal quasicategory acting on a monoidal quasicategory {lean}`p` left-tensored over
+itself is {lean}`p`*: restricting the base change of
+$`p \colon C^{\otimes} \longrightarrow N(\mathrm{Assoc}^{\otimes})` along
+$`N(\mathrm{LM}^{\otimes}) \longrightarrow N(\mathrm{Assoc}^{\otimes})` to the algebra color gives
+back $`C^{\otimes}`, since the composite
+$`N(\mathrm{Assoc}^{\otimes}) \longrightarrow N(\mathrm{LM}^{\otimes}) \longrightarrow N(\mathrm{Assoc}^{\otimes})`
+is the identity. The isomorphism $`t' \gg t` lies over $`N(\mathrm{Assoc}^{\otimes})`, by the two
+squares. -/
 theorem isIso_comp_of_isPullback_of_isPullback {p : X ⟶ nerve Assoc.{u}} {t : X' ⟶ X}
     {p' : X' ⟶ nerve LM.{u}} (sq : IsPullback t p' p (nerveMap LM.toAssoc.{u}))
     {t' : X'' ⟶ X'} {p'' : X'' ⟶ nerve Assoc.{u}}

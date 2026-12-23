@@ -11,72 +11,82 @@ public import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup
 import TauCeti.Algebra.Module.Torsion.Int
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Acyclic
 import TauCeti.AlgebraicTopology.Singular.Coefficients.FlatBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion homotopy groups from the homology of loop spaces
 
-Let `S` be a submonoid of `ℤ`, for instance the nonzero integers or the powers of an integer `d`.
-Serre's theorem modulo `S`-torsion says that the homotopy groups of a simply connected space whose
-reduced integral homology is `S`-torsion are `S`-torsion
-(`TauCeti.isTorsion'_homotopyGroup_of_isTorsion'_singularHomology`), and its path-component form
-(`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_pathComponent`) needs only
-the path component of the base point to be simply connected. This file
-applies it to the component `Ω₀X` of the constant loop in the loop space of a pointed space
-`(X, x)`, and then to the double loop space `Ω²X`.
+Let $`S` be a submonoid of $`\mathbb{Z}`, for instance the nonzero integers or the powers of an
+integer $`d`. Serre's theorem modulo $`S`-torsion says that the homotopy groups of a simply
+connected space whose reduced integral homology is $`S`-torsion are $`S`-torsion
+({name}`TauCeti.isTorsion'_homotopyGroup_of_isTorsion'_singularHomology`), and its path-component
+form ({name}`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_pathComponent`) needs
+only the path component of the base point to be simply connected. This file applies it to the
+component $`\Omega_0X` of the constant loop in the loop space of a pointed space $`(X, x)`, and then
+to the double loop space $`\Omega^2X`.
 
-Suppose that `π₂(X, x)` is trivial, so that `Ω₀X` is simply connected and `Ω²X` is path connected.
+Suppose that $`\pi_2(X, x)` is trivial, so that $`\Omega_0X` is simply connected and $`\Omega^2X` is
+path connected.
 
-* If `Ω₀X` has the homology of a point with coefficients in the localization `S⁻¹ℤ`, then every
-  homotopy group `πₙ₊₃(X, x) ≅ πₙ₊₂(Ω₀X)` is `S`-torsion
-  (`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_loopSpace`, and
-  `TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_mooreLoopSpace` for the Moore
-  loops).
-* If `Ω²X` has the homology of a point over `S⁻¹ℤ`, so does its delooping `Ω₀X`, through the path
-  fibration `Ω²X → P → Ω₀X` with contractible total space
-  (`TauCeti.isIso_singularHomologyMap_pathComponent_of_isIso_loopSpace`). By flat base change,
-  the hypothesis says that the positive-degree integral homology of `Ω²X` is `S`-torsion
-  (`TauCeti.isTorsion'_homotopyGroup_of_isTorsion'_singularHomology_doubleLoopSpace`).
+* If $`\Omega_0X` has the homology of a point with coefficients in the localization
+  $`S^{-1}\mathbb{Z}`, then every homotopy group $`\pi_{n+3}(X, x) \cong \pi_{n+2}(\Omega_0X)` is
+  $`S`-torsion
+  ({forward}`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_loopSpace`, and
+  {forward}`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_mooreLoopSpace` for
+  the Moore loops).
+* If $`\Omega^2X` has the homology of a point over $`S^{-1}\mathbb{Z}`, so does its delooping
+  $`\Omega_0X`, through the path fibration $`\Omega^2X \to P \to \Omega_0X` with contractible total
+  space ({name}`TauCeti.isIso_singularHomologyMap_pathComponent_of_isIso_loopSpace`). By flat base
+  change, the hypothesis says that the positive-degree integral homology of $`\Omega^2X` is
+  $`S`-torsion
+  ({forward}`TauCeti.isTorsion'_homotopyGroup_of_isTorsion'_singularHomology_doubleLoopSpace`).
 
-Contrapositively, if `π₂(X, x)` is nontrivial, or if some `π_ℓ(X, x)`, `ℓ ≥ 3`, has an element
-killed by no element of `S`, then the reduced integral homology `H~_*(Ω²X; ℤ)` has a class killed
-by no element of `S`, provided `0 ∉ S`
-(`TauCeti.exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace`). In degree zero this is
-the copy of `ℤ` in `H~₀(Ω²X; ℤ)` indexed by a nontrivial element of `π₂(X, x)`
-(`TauCeti.exists_injective_doubleLoopSpaceReducedHomology₀`). For the nonzero integers: if
-`π₂(X, x) ≠ 0` or some `π_ℓ(X, x)`, `ℓ ≥ 3`, has an element of infinite order, then `H~_*(Ω²X; ℤ)`
-is not a torsion group (`TauCeti.exists_not_isAddTorsion_reducedSingularHomology_doubleLoopSpace`).
+Contrapositively, if $`\pi_2(X, x)` is nontrivial, or if some $`\pi_{\mathcal{l}}(X, x)`,
+$`\mathcal{l} \ge 3`, has an element killed by no element of $`S`, then the reduced integral
+homology $`\tilde{H}_*(\Omega^2 X; \mathbb{Z})` has a class killed by no element of $`S`, provided
+$`0 \notin S` ({forward}`TauCeti.exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace`). In
+degree zero this is the copy of $`\mathbb{Z}` in $`\tilde{H}_0(\Omega^2 X; \mathbb{Z})` indexed by a
+nontrivial element of $`\pi_2(X, x)`
+({name}`TauCeti.exists_injective_doubleLoopSpaceReducedHomology₀`). For the nonzero integers: if
+$`\pi_2(X, x) \ne 0` or some $`\pi_{\mathcal{l}}(X, x)`, $`\mathcal{l} \ge 3`, has an element of
+infinite order, then $`\tilde{H}_*(\Omega^2 X; \mathbb{Z})` is not a torsion group
+({forward}`TauCeti.exists_not_isAddTorsion_reducedSingularHomology_doubleLoopSpace`).
 
 This is the topological input of Barraud–Damian–Humilière–Oancea's proof of their Theorem 5.14
-(Theorem B of the introduction): there the kernel of the map `i_{Q*}` induced by the constant loops
-is identified with `H~_*(Ω²Q; ℤ)`, and the theorem needs it to contain a non-torsion class. With
-`S` the powers of an integer `d`, it gives an elementwise analogue of the homotopy-to-homology
-content of the second part of their Proposition 5.11. Here `d`-torsion is elementwise, each element
-being annihilated by some power of `d`, while the source states that proposition for groups
-annihilated by a single power of `d`, a stronger condition for groups that are not finitely
-generated. Their proof applies the Hurewicz theorem modulo the class of torsion groups (their
-Theorem 5.12) to `Ω₀Q` and the Leray–Serre spectral sequence of the path fibration over `Ω₀Q`; here
-both steps are replaced by the vanishing theorems with localized coefficients.
+(Theorem B of the introduction): there the kernel of the map $`i_{Q^*}` induced by the constant
+loops is identified with $`\tilde{H}_*(\Omega^2 Q; \mathbb{Z})`, and the theorem needs it to contain
+a non-torsion class. With $`S` the powers of an integer $`d`, it gives an elementwise analogue of
+the homotopy-to-homology content of the second part of their Proposition 5.11. Here $`d`-torsion is
+elementwise, each element being annihilated by some power of $`d`, while the source states that
+proposition for groups annihilated by a single power of $`d`, a stronger condition for groups that
+are not finitely generated. Their proof applies the Hurewicz theorem modulo the class of torsion
+groups (their Theorem 5.12) to $`\Omega_0Q` and the Leray–Serre spectral sequence of the path
+fibration over $`\Omega_0Q`; here both steps are replaced by the vanishing theorems with localized
+coefficients.
 
-The double loop space is the fixed-interval model `Ω (Ω X x) (Path.refl x)`.
+The double loop space is the fixed-interval model $`\Omega(\Omega(X, x), \operatorname{refl}(x))`,
+based at {name}`Path.refl` of $`x`.
 
 ## Main results
 
-* `TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_loopSpace`,
-  `TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_mooreLoopSpace`: if
-  `π₂(X, x) = 0` and the contractible loops at `x` have the homology of a point over `S⁻¹ℤ`, the
-  homotopy groups `πₙ₊₃(X, x)` are `S`-torsion.
-* `TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_doubleLoopSpace`: the same
-  with the hypothesis on the double loop space.
-* `TauCeti.isTorsion'_homotopyGroup_of_isTorsion'_singularHomology_doubleLoopSpace`: if
-  `π₂(X, x) = 0` and the positive-degree integral homology of `Ω²X` is `S`-torsion, so are the
-  homotopy groups `πₙ₊₃(X, x)`.
-* `TauCeti.exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace`,
-  `TauCeti.exists_not_isAddTorsion_reducedSingularHomology_doubleLoopSpace`: the contrapositive,
-  stated on the reduced homology of `Ω²X`.
+* {forward}`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_loopSpace`,
+  {forward}`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_mooreLoopSpace`: if
+  $`\pi_2(X, x) = 0` and the contractible loops at $`x` have the homology of a point over
+  $`S^{-1}\mathbb{Z}`, the homotopy groups $`\pi_{n+3}(X, x)` are $`S`-torsion.
+* {forward}`TauCeti.isTorsion'_homotopyGroup_of_subsingleton_singularHomology_doubleLoopSpace`: the
+  same with the hypothesis on the double loop space.
+* {forward}`TauCeti.isTorsion'_homotopyGroup_of_isTorsion'_singularHomology_doubleLoopSpace`: if
+  $`\pi_2(X, x) = 0` and the positive-degree integral homology of $`\Omega^2X` is $`S`-torsion, so
+  are the homotopy groups $`\pi_{n+3}(X, x)`.
+* {forward}`TauCeti.exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace`,
+  {forward}`TauCeti.exists_not_isAddTorsion_reducedSingularHomology_doubleLoopSpace`: the
+  contrapositive, stated on the reduced homology of $`\Omega^2X`.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 5.11 and the proof of
@@ -95,10 +105,10 @@ namespace TauCeti
 
 variable (S : Submonoid ℤ) {X : Type} [TopologicalSpace X] (x : X)
 
-/-- **Torsion homotopy groups from the contractible loops.** Let `k` be a localization of `ℤ` at a
-submonoid `S`. If `π₂(X, x)` is trivial and the path component of the constant loop in the loop
-space `Ω X x` has the `k`-homology of a point, then every homotopy group `πₙ₊₃(X, x)` is
-`S`-torsion. -/
+/-- *Torsion homotopy groups from the contractible loops.* Let {lean}`k` be a localization of
+$`\mathbb{Z}` at a submonoid {lean}`S`. If $`\pi_2(X, x)` is trivial and the path component of the
+constant loop in the loop space $`\Omega X x` has the {lean}`k`-homology of a point, then every
+homotopy group $`\pi_{n+3}(X, x)` is {lean}`S`-torsion. -/
 theorem isTorsion'_homotopyGroup_of_subsingleton_singularHomology_loopSpace (k : Type) [CommRing k]
     [Algebra ℤ k] [IsLocalization S k] [Subsingleton (π_ 2 X x)]
     (hX : ∀ i, Subsingleton
@@ -111,10 +121,10 @@ theorem isTorsion'_homotopyGroup_of_subsingleton_singularHomology_loopSpace (k :
     (isTorsion'_homotopyGroup_of_subsingleton_singularHomology_pathComponent S k (Path.refl x) hX
       n)
 
-/-- **Torsion homotopy groups from the contractible Moore loops.** Let `k` be a localization of
-`ℤ` at a submonoid `S`. If `π₂(X, x)` is trivial and the path component of the constant loop `1` in
-the Moore loop space has the `k`-homology of a point, then every homotopy group `πₙ₊₃(X, x)` is
-`S`-torsion. -/
+/-- *Torsion homotopy groups from the contractible Moore loops.* Let {lean}`k` be a localization of
+$`\mathbb{Z}` at a submonoid {lean}`S`. If $`\pi_2(X, x)` is trivial and the path component of the
+constant loop $`1` in the Moore loop space has the {lean}`k`-homology of a point, then every
+homotopy group $`\pi_{n+3}(X, x)` is {lean}`S`-torsion. -/
 theorem isTorsion'_homotopyGroup_of_subsingleton_singularHomology_mooreLoopSpace (k : Type)
     [CommRing k] [Algebra ℤ k] [IsLocalization S k] [Subsingleton (π_ 2 X x)]
     (hX : ∀ i, Subsingleton (((singularChains k).obj
@@ -128,10 +138,11 @@ theorem isTorsion'_homotopyGroup_of_subsingleton_singularHomology_mooreLoopSpace
     (isTorsion'_homotopyGroup_of_subsingleton_singularHomology_pathComponent S k
       (1 : MooreLoopSpace X x) hX n)
 
-/-- **Torsion homotopy groups from the double loop space.** Let `k` be a localization of `ℤ` at a
-submonoid `S`. If `π₂(X, x)` is trivial and the double loop space `Ω²X` has no `k`-homology in
-positive degrees, then every homotopy group `πₙ₊₃(X, x)` is `S`-torsion. The double loop space is
-then path connected, so it has the `k`-homology of a point, and so does its delooping `Ω₀X`. -/
+/-- *Torsion homotopy groups from the double loop space.* Let {lean}`k` be a localization of
+$`\mathbb{Z}` at a submonoid {lean}`S`. If $`\pi_2(X, x)` is trivial and the double loop space
+$`\Omega^2X` has no {lean}`k`-homology in positive degrees, then every homotopy group
+$`\pi_{n+3}(X, x)` is {lean}`S`-torsion. The double loop space is then path connected, so it has the
+{lean}`k`-homology of a point, and so does its delooping $`\Omega_0X`. -/
 theorem isTorsion'_homotopyGroup_of_subsingleton_singularHomology_doubleLoopSpace (k : Type)
     [CommRing k] [Algebra ℤ k] [IsLocalization S k] [Subsingleton (π_ 2 X x)]
     (hX : ∀ i, Subsingleton (((singularChains k).obj
@@ -155,10 +166,10 @@ theorem isTorsion'_homotopyGroup_of_subsingleton_singularHomology_doubleLoopSpac
     (TopCat.isTerminalPUnit.from (TopCat.of (pathComponent (Path.refl x)))) (i + 1)).2
     (ModuleCat.isZero_iff_subsingleton.1 (hpt i))
 
-/-- **Torsion homotopy groups from the integral homology of the double loop space.** Let `S` be a
-submonoid of `ℤ`. If `π₂(X, x)` is trivial and every class of the positive-degree integral homology
-of the double loop space `Ω²X` is killed by an element of `S`, then so is every element of every
-homotopy group `πₙ₊₃(X, x)`. -/
+/-- *Torsion homotopy groups from the integral homology of the double loop space.* Let {lean}`S` be
+a submonoid of $`\mathbb{Z}`. If $`\pi_2(X, x)` is trivial and every class of the positive-degree
+integral homology of the double loop space $`\Omega^2X` is killed by an element of {lean}`S`, then
+so is every element of every homotopy group $`\pi_{n+3}(X, x)`. -/
 theorem isTorsion'_homotopyGroup_of_isTorsion'_singularHomology_doubleLoopSpace
     [Subsingleton (π_ 2 X x)]
     (hX : ∀ i, Module.IsTorsion' (((singularChains ℤ).obj
@@ -174,10 +185,11 @@ theorem isTorsion'_homotopyGroup_of_isTorsion'_singularHomology_doubleLoopSpace
     | i + 1, _ => ((reducedSingularHomologySuccIso (ModuleCat.of ℤ ℤ) i).app
         (TopCat.of (Ω (Ω X x) (Path.refl x)))).toLinearEquiv.toAddEquiv.isTorsion'_iff.2 (hX i)
 
-/-- **The reduced homology of the double loop space is not `S`-torsion.** Let `S` be a submonoid
-of `ℤ` not containing `0`. If `π₂(X, x)` is nontrivial, or if some homotopy group `πₙ₊₃(X, x)` has
-an element killed by no element of `S`, then some reduced integral homology group `H~ᵢ(Ω²X; ℤ)`
-has a class killed by no element of `S`. -/
+/-- *The reduced homology of the double loop space is not {lean}`S`-torsion.* Let {lean}`S` be a
+submonoid of $`\mathbb{Z}` not containing $`0`. If $`\pi_2(X, x)` is nontrivial, or if some homotopy
+group $`\pi_{n+3}(X, x)` has an element killed by no element of {lean}`S`, then some reduced
+integral homology group $`\tilde{H}_i(\Omega^2 X; \mathbb{Z})` has a class killed by no element of
+{lean}`S`. -/
 theorem exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace (hS : (0 : ℤ) ∉ S)
     (h : Nontrivial (π_ 2 X x) ∨ ∃ n, ¬ Module.IsTorsion' (Additive (π_ (n + 3) X x)) S) :
     ∃ i, ¬ Module.IsTorsion' ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) i).obj
@@ -190,9 +202,9 @@ theorem exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace (hS : (0 :
       exists_forall_smul_ne_zero_reducedSingularHomology_doubleLoopSpace x S (n + 1) hn
     exact ⟨k, Module.not_isTorsion'_iff.2 ⟨y, hy⟩⟩
 
-/-- **The reduced homology of the double loop space is not torsion.** If `π₂(X, x)` is
-nontrivial, or if some homotopy group `πₙ₊₃(X, x)` has an element of infinite order, then the
-reduced integral homology of the double loop space `Ω²X` is not a torsion group in some
+/-- *The reduced homology of the double loop space is not torsion.* If $`\pi_2(X, x)` is
+nontrivial, or if some homotopy group $`\pi_{n+3}(X, x)` has an element of infinite order, then the
+reduced integral homology of the double loop space $`\Omega^2X` is not a torsion group in some
 degree. -/
 theorem exists_not_isAddTorsion_reducedSingularHomology_doubleLoopSpace
     (h : Nontrivial (π_ 2 X x) ∨ ∃ n, ∃ g : π_ (n + 3) X x, ¬ IsOfFinOrder g) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.CompStruct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of base for coCartesian transports
@@ -19,15 +22,16 @@ of target fibres, as used by Segal conditions on categories of operators.
 
 ## Main declarations
 
-* `SSet.CoCartesianTransport.baseChange`: pullback of a chosen transport.
-* `SSet.CoCartesianTransport.baseChange_id` and `baseChange_paste_horiz`: compatibility
-  with identity and iterated change of base.
-* `SSet.CoCartesianTransport.piFunctor_baseChange`: comparison of the product maps.
+* {forward}`SSet.CoCartesianTransport.baseChange`: pullback of a chosen transport.
+* {forward}`SSet.CoCartesianTransport.baseChange_id` and
+  {forward (full := SSet.CoCartesianTransport.baseChange_paste_horiz)}`baseChange_paste_horiz`:
+  compatibility with identity and iterated change of base.
+* {forward}`SSet.CoCartesianTransport.piFunctor_baseChange`: comparison of the product maps.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Remark 2.4.1.9.
-* J. Lurie, *Higher Algebra*, §§4.1.1 and 4.2.1.
+* J. Lurie, _Higher Topos Theory_, Remark 2.4.1.9.
+* J. Lurie, _Higher Algebra_, §§4.1.1 and 4.2.1.
 -/
 
 public section

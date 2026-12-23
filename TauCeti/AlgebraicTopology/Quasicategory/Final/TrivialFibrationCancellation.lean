@@ -8,19 +8,23 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.Final
 import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Slice
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation of trivial fibrations in finality
 
-`SSet.isFinal_precomp_iff_of_rlp_monomorphisms` and
-`SSet.isFinal_postcomp_iff_of_rlp_monomorphisms` show that precomposition and
+{forward}`SSet.isFinal_precomp_iff_of_rlp_monomorphisms` and
+{forward}`SSet.isFinal_postcomp_iff_of_rlp_monomorphisms` show that precomposition and
 postcomposition by a trivial fibration preserve and reflect finality. Thus one can replace the
-source or target of a map along a trivial fibration when testing finality.
-Precomposition uses Mathlib's `MorphismProperty.pullbackLift_fst_snd`; postcomposition uses
-`SSet.coslice.rlp_monomorphisms_lift` to compare the comma simplicial sets over corresponding
-vertices.
+source or target of a map along a trivial fibration when testing finality. Precomposition uses
+Mathlib's
+{name (full := CategoryTheory.MorphismProperty.pullbackLift_fst_snd)}`MorphismProperty.pullbackLift_fst_snd`;
+postcomposition uses {name}`SSet.coslice.rlp_monomorphisms_lift` to compare the comma simplicial
+sets over corresponding vertices.
 
-See Lurie's *Higher Topos Theory*, Theorem 4.1.3.1, for the coslice criterion for finality.
+See Lurie's _Higher Topos Theory_, Theorem 4.1.3.1, for the coslice criterion for finality.
 -/
 
 public section

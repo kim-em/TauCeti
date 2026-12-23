@@ -6,41 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated local systems of tensor products
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G`, and let `k` be a
-commutative ring. A representation `A` of `G` has an associated local system `L_A` on `B`
-(`IsQuotientCoveringMap.associatedLocalSystem`), and a sheet `e` over `x` identifies its fibre
-over `x` with `A` (`IsQuotientCoveringMap.associatedLocalSystemFiberIso`). This file shows that
-taking associated local systems turns the tensor product of representations into the pointwise
-tensor product of local systems:
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G`, and let
+$`k` be a commutative ring. A representation $`A` of $`G` has an associated local system $`L_A` on
+$`B` ({name}`IsQuotientCoveringMap.associatedLocalSystem`), and a sheet $`e` over $`x` identifies
+its fibre over $`x` with $`A` ({name}`IsQuotientCoveringMap.associatedLocalSystemFiberIso`). This
+file shows that taking associated local systems turns the tensor product of representations into the
+pointwise tensor product of local systems:
 
-`L_{A ⊗ A'} ≅ L_A ⊗ L_{A'}`
+$`L_{A \otimes A'} \cong L_A \otimes L_{A'}`
 
-(`IsQuotientCoveringMap.associatedLocalSystemTensorIso`), naturally in both representations
-(`IsQuotientCoveringMap.associatedLocalSystemTensorIso_hom_naturality`). In the coordinates of any
-sheet `e` it is the identity of `A ⊗ A'`, read on the right through the coordinates of `e` on both
-factors. It is built by recognizing `L_A ⊗ L_{A'}` through these sheet coordinates
-(`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`): moving `e` to `g • e`
-multiplies the coordinates of both factors by the action of `g`, which is the diagonal action on
-`A ⊗ A'`.
+({forward}`IsQuotientCoveringMap.associatedLocalSystemTensorIso`), naturally in both representations
+({forward}`IsQuotientCoveringMap.associatedLocalSystemTensorIso_hom_naturality`). In the coordinates
+of any sheet $`e` it is the identity of $`A \otimes A'`, read on the right through the coordinates
+of $`e` on both factors. It is built by recognizing $`L_A \otimes L_{A'}` through these sheet
+coordinates ({name}`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`): moving $`e`
+to $`g \cdot e` multiplies the coordinates of both factors by the action of $`g`, which is the
+diagonal action on $`A \otimes A'`.
 
-A typical use twists a local system by a character. For a character `χ : G →* kˣ` and the
-universal cover, `L_{D ⊗ k_χ}` is the tensor product of `L_D` with the rank-one local system
-`L_{k_χ}`; this is how the target of the equivariant Thom isomorphism
-(`TauCeti.quotientTwistedHomologyThomIso`) is identified with a local system twisted by the
-orientation local system.
+A typical use twists a local system by a character. For a character $`\chi`, a group homomorphism
+from $`G` to $`k^\times` and the universal cover, $`L_{D \otimes k_{\chi}}` is the tensor product of
+$`L_D` with the rank-one local system $`L_{k_{\chi}}`; this is how the target of the equivariant
+Thom isomorphism
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.EquivariantCap")}`TauCeti.quotientTwistedHomologyThomIso`)
+is identified with a local system twisted by the orientation local system.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.associatedLocalSystemTensorIso`: `L_{A ⊗ A'} ≅ L_A ⊗ L_{A'}`.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemTensorIso`:
+  $`L_{A \otimes A'} \cong L_A \otimes L_{A'}`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
 -/
 
 public section
@@ -56,14 +61,14 @@ namespace IsQuotientCoveringMap
 variable {E B : TopCat.{u}} {p : E ⟶ B} {G : Type u} [Group G] [MulAction G E]
   (hG : IsQuotientCoveringMap p G) (k : Type u) [CommRing k] (A A' : Rep.{u} k G)
 
-/-- The sheet coordinates of `L_A ⊗ L_{A'}`: those of the sheet `e` on both factors. -/
+/-- The sheet coordinates of $`L_A \otimes L_{A'}`: those of the sheet {lean}`e` on both factors. -/
 private abbrev tensorCoordinates {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as}) :
     (hG.associatedLocalSystem k A ⊗ hG.associatedLocalSystem k A').obj x ≅
       ModuleCat.of k (A ⊗ A' : Rep.{u} k G) :=
   hG.associatedLocalSystemFiberIso k A e ⊗ᵢ hG.associatedLocalSystemFiberIso k A' e
 
-/-- Moving the sheet by `g` composes the coordinates of both factors with the action of `g`, which
-is the diagonal action on the tensor product. -/
+/-- Moving the sheet by {lean}`g` composes the coordinates of both factors with the action of
+{lean}`g`, which is the diagonal action on the tensor product. -/
 private lemma tensorCoordinates_smul {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as}) (g : G) :
     letI := hG.mulActionFiber x.as
     (tensorCoordinates hG k A A' (g • e)).hom =
@@ -76,8 +81,8 @@ private lemma tensorCoordinates_smul {x : FundamentalGroupoid B} (e : p ⁻¹' {
   rw [ModuleCat.hom_tensorHom, ModuleCat.hom_ofHom, ModuleCat.hom_ofHom, ModuleCat.hom_ofHom,
     Rep.tensor_ρ, Representation.tprod_apply]
 
-/-- Transport in `L_A ⊗ L_{A'}` is the identity in the coordinates of a sheet and of its transport,
-factor by factor. -/
+/-- Transport in $`L_A \otimes L_{A'}` is the identity in the coordinates of a sheet and of its
+transport, factor by factor. -/
 private lemma tensorCoordinates_map {x y : FundamentalGroupoid B} (γ : x ⟶ y)
     (e : p ⁻¹' {x.as}) :
     (hG.associatedLocalSystem k A ⊗ hG.associatedLocalSystem k A').map γ ≫
@@ -88,19 +93,20 @@ private lemma tensorCoordinates_map {x y : FundamentalGroupoid B} (γ : x ⟶ y)
   exact (tensorHom_comp_tensorHom _ _ _ _).trans (by
     rw [associatedLocalSystemFiberIso_map_hom, associatedLocalSystemFiberIso_map_hom])
 
-/-- **The associated local system of a tensor product is the tensor product of the associated local
-systems.** For representations `A` and `A'` of `G`, the local system associated to `A ⊗ A'` is the
-pointwise tensor product `L_A ⊗ L_{A'}`, by the isomorphism which in the coordinates of any sheet
-`e` is the identity of `A ⊗ A'` (`associatedLocalSystemTensorIso_hom_app_comp`): the class of
-`(a ⊗ a') ⊗ [e]` goes to the tensor product of the classes of `a ⊗ [e]` and `a' ⊗ [e]`. -/
+/-- *The associated local system of a tensor product is the tensor product of the associated local
+systems.* For representations {lean}`A` and {lean}`A'` of {lean}`G`, the local system associated to
+$`A \otimes A'` is the pointwise tensor product $`L_A \otimes L_{A'}`, by the isomorphism which in
+the coordinates of any sheet $`e` is the identity of $`A \otimes A'`
+({forward}`associatedLocalSystemTensorIso_hom_app_comp`): the class of $`(a \otimes a') \otimes [e]`
+goes to the tensor product of the classes of $`a \otimes [e]` and $`a' \otimes [e]`. -/
 def associatedLocalSystemTensorIso :
     hG.associatedLocalSystem k (A ⊗ A') ≅
       hG.associatedLocalSystem k A ⊗ hG.associatedLocalSystem k A' :=
   hG.associatedLocalSystemIsoOfSheetCoordinates k (tensorCoordinates hG k A A')
     (tensorCoordinates_smul hG k A A') (tensorCoordinates_map hG k A A')
 
-/-- In the coordinates of any sheet `e`, on the tensor product read factor by factor, the
-isomorphism `L_{A ⊗ A'} ≅ L_A ⊗ L_{A'}` is the identity of `A ⊗ A'`. -/
+/-- In the coordinates of any sheet {lean}`e`, on the tensor product read factor by factor, the
+isomorphism $`L_{A \otimes A'} \cong L_A \otimes L_{A'}` is the identity of $`A \otimes A'`. -/
 -- Not a simp lemma: `simp` first rewrites the middle object of the composite to the tensor product
 -- of the fibres (`Monoidal.tensorObj_obj`), after which the left-hand side no longer matches.
 @[reassoc]
@@ -113,8 +119,9 @@ lemma associatedLocalSystemTensorIso_hom_app_comp {x : FundamentalGroupoid B}
   hG.associatedLocalSystemIsoOfSheetCoordinates_hom_app_comp k (tensorCoordinates hG k A A')
     (tensorCoordinates_smul hG k A A') (tensorCoordinates_map hG k A A') e
 
-/-- In the coordinates of any sheet `e`, on the tensor product read factor by factor, the inverse
-isomorphism `L_A ⊗ L_{A'} ≅ L_{A ⊗ A'}` is the identity of `A ⊗ A'`. -/
+/-- In the coordinates of any sheet {lean}`e`, on the tensor product read factor by factor, the
+inverse isomorphism $`L_A \otimes L_{A'} \cong L_{A \otimes A'}` is the identity of $`A \otimes A'`.
+-/
 -- Only the unassociated form is a simp lemma: `simp` proves the reassociated one from it.
 @[simp, reassoc]
 lemma associatedLocalSystemTensorIso_comp_inv_app {x : FundamentalGroupoid B}
@@ -126,8 +133,9 @@ lemma associatedLocalSystemTensorIso_comp_inv_app {x : FundamentalGroupoid B}
   hG.associatedLocalSystemIsoOfSheetCoordinates_comp_inv_app k (tensorCoordinates hG k A A')
     (tensorCoordinates_smul hG k A A') (tensorCoordinates_map hG k A A') e
 
-/-- The isomorphism `L_{A ⊗ A'} ≅ L_A ⊗ L_{A'}` reads the fibre in the coordinates of a sheet `e`
-and returns to the tensor product through the coordinates of `e` on both factors. -/
+/-- The isomorphism $`L_{A \otimes A'} \cong L_A \otimes L_{A'}` reads the fibre in the coordinates
+of a sheet {lean}`e` and returns to the tensor product through the coordinates of {lean}`e` on both
+factors. -/
 lemma associatedLocalSystemTensorIso_hom_app {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as}) :
     (hG.associatedLocalSystemTensorIso k A A').hom.app x =
       (hG.associatedLocalSystemFiberIso k (A ⊗ A') e).hom ≫
@@ -136,8 +144,9 @@ lemma associatedLocalSystemTensorIso_hom_app {x : FundamentalGroupoid B} (e : p 
   (Iso.eq_comp_inv (tensorCoordinates hG k A A' e)).2
     (hG.associatedLocalSystemTensorIso_hom_app_comp k A A' e)
 
-/-- The isomorphism `L_{A ⊗ A'} ≅ L_A ⊗ L_{A'}` sends the class of `(a ⊗ a') ⊗ [e]` to the tensor
-product of the classes of `a ⊗ [e]` and `a' ⊗ [e]`. -/
+/-- The isomorphism $`L_{A \otimes A'} \cong L_A \otimes L_{A'}` sends the class of
+$`(a \otimes a') \otimes [e]` to the tensor product of the classes of $`a \otimes [e]` and
+$`a' \otimes [e]`. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 lemma associatedLocalSystemTensorIso_hom_app_coinvariantsTensorMk_tmul
     {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as}) (a : A) (a' : A') :
@@ -156,8 +165,9 @@ lemma associatedLocalSystemTensorIso_hom_app_coinvariantsTensorMk_tmul
     (congrArg₂ (· ⊗ₜ[k] ·) (hG.associatedLocalSystemFiberIso_inv_apply k A e a)
       (hG.associatedLocalSystemFiberIso_inv_apply k A' e a'))
 
-/-- The inverse isomorphism `L_A ⊗ L_{A'} ≅ L_{A ⊗ A'}` sends the tensor product of the classes of
-`a ⊗ [e]` and `a' ⊗ [e]` to the class of `(a ⊗ a') ⊗ [e]`. -/
+/-- The inverse isomorphism $`L_A \otimes L_{A'} \cong L_{A \otimes A'}` sends the tensor product of
+the classes of $`a \otimes [e]` and $`a' \otimes [e]` to the class of $`(a \otimes a') \otimes [e]`.
+-/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 lemma associatedLocalSystemTensorIso_inv_app_tmul {x : FundamentalGroupoid B}
     (e : p ⁻¹' {x.as}) (a : A) (a' : A') :
@@ -172,7 +182,8 @@ lemma associatedLocalSystemTensorIso_inv_app_tmul {x : FundamentalGroupoid B}
     (hG.associatedLocalSystemTensorIso_hom_app_coinvariantsTensorMk_tmul k A A' e a a').symm).trans
       (((hG.associatedLocalSystemTensorIso k A A').app x).hom_inv_id_apply _)
 
-/-- The isomorphism `L_{A ⊗ A'} ≅ L_A ⊗ L_{A'}` is natural in both representations. -/
+/-- The isomorphism $`L_{A \otimes A'} \cong L_A \otimes L_{A'}` is natural in both representations.
+-/
 @[reassoc]
 lemma associatedLocalSystemTensorIso_hom_naturality {A₁ A₂ A₁' A₂' : Rep.{u} k G}
     (f : A₁ ⟶ A₂) (f' : A₁' ⟶ A₂') :

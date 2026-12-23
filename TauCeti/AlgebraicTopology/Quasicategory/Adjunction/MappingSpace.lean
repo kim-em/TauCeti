@@ -7,36 +7,42 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Adjunction
 public import TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Precomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions of quasicategories and mapping spaces
 
-An adjunction `F ⊣ G` of quasicategories, with `F : C ⟶ D` and `G : D ⟶ C`, is an adjunction
-`CategoryTheory.Bicategory.Adjunction F G` in the bicategory `SSet.QCat.bicategory`. We prove that
-it induces weak homotopy equivalences of right mapping spaces: for vertices `c` of `C` and `d` of
-`D`, the map `Hom^R_D(F c, d) ⟶ Hom^R_C(c, G d)` which applies `G` and then precomposes with an
-edge representing the unit at `c` is a weak homotopy equivalence.
+An adjunction $`F \dashv G` of quasicategories, with $`F : C \longrightarrow D` and
+$`G : D \longrightarrow C`, is an adjunction {name}`CategoryTheory.Bicategory.Adjunction` of $`F`
+and $`G` in the bicategory {name}`SSet.QCat.bicategory`. We prove that it induces weak homotopy
+equivalences of right mapping spaces: for vertices $`c` of $`C` and $`d` of $`D`, the map
+$`\operatorname{Hom}^R_D(F c, d) \longrightarrow \operatorname{Hom}^R_C(c, G d)` which applies $`G`
+and then precomposes with an edge representing the unit at $`c` is a weak homotopy equivalence.
 
 ## Main results
 
-* `CategoryTheory.Bicategory.Adjunction.exists_homotopy_unit` and
-  `CategoryTheory.Bicategory.Adjunction.exists_homotopy_counit`: homotopies whose edges represent
-  the components of the unit and the counit of the induced adjunction of homotopy categories.
-* `CategoryTheory.Bicategory.Adjunction.isWeakHomotopyEquivalence_map_comp_precomp`: the map of
-  right mapping spaces induced by an adjunction is a weak homotopy equivalence.
+* {forward}`CategoryTheory.Bicategory.Adjunction.exists_homotopy_unit` and
+  {forward}`CategoryTheory.Bicategory.Adjunction.exists_homotopy_counit`: homotopies whose edges
+  represent the components of the unit and the counit of the induced adjunction of homotopy
+  categories.
+* {forward}`CategoryTheory.Bicategory.Adjunction.isWeakHomotopyEquivalence_map_comp_precomp`: the
+  map of right mapping spaces induced by an adjunction is a weak homotopy equivalence.
 
 ## Implementation notes
 
-An inverse up to homotopy applies `F` and then postcomposes with the counit at `d`, realized as a
-map of slice models `D_{/F (G d)} ⟶ D_{/d}` over `D`. The two composites are compared with the
-identity in the homotopy category of Kan complexes: maps out of a slice model over the same map
-are homotopic as soon as they agree at the cone vertex up to homotopy, and the unit and counit
-homotopies lift along the right fibrations `C_{/G d} ⟶ C` and `D_{/d} ⟶ D`. The triangle
-identities of the adjunction of homotopy categories then close the argument.
+An inverse up to homotopy applies $`F` and then postcomposes with the counit at $`d`, realized as a
+map of slice models $`D_{/F(G(d))} \longrightarrow D_{/d}` over $`D`. The two composites are
+compared with the identity in the homotopy category of Kan complexes: maps out of a slice model over
+the same map are homotopic as soon as they agree at the cone vertex up to homotopy, and the unit and
+counit homotopies lift along the right fibrations $`C_{/G d} \longrightarrow C` and
+$`D_{/d} \longrightarrow D`. The triangle identities of the adjunction of homotopy categories then
+close the argument.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §5.2.2, the definition of adjunctions by mapping spaces.
+* J. Lurie, _Higher Topos Theory_, §5.2.2, the definition of adjunctions by mapping spaces.
 -/
 
 public section
@@ -53,8 +59,8 @@ open SSet SSet.QCat SSet.rightMappingSpace
 
 variable {C D : QCat.{u}} {F : C ⟶ D} {G : D ⟶ C} (adj : Bicategory.Adjunction F G)
 
-/-- For a `2`-morphism `α` of quasicategories there is a homotopy whose edge at each vertex
-represents the component of the natural transformation induced by `α`, conjugated by any
+/-- For a $`2`-morphism {lean}`α` of quasicategories there is a homotopy whose edge at each vertex
+represents the component of the natural transformation induced by {lean}`α`, conjugated by any
 identifications of functors. -/
 private lemma exists_homotopy_app_eq_eqToHom_comp_homMk {A B : QCat.{u}} {f f' : A ⟶ B}
     (α : f ⟶ f') {P Q : A.obj.HomotopyCategory ⥤ B.obj.HomotopyCategory}
@@ -76,7 +82,7 @@ private lemma exists_homotopy_app_eq_eqToHom_comp_homMk {A B : QCat.{u}} {f f' :
   -- `he'` is stated with the quiver instance of `Cat`, so it is applied up to unfolding.
   exact congrArg (fun t ↦ _ ≫ t ≫ _) he'
 
-/-- There is a homotopy from the identity to `F ≫ G` whose edge at each vertex represents the
+/-- There is a homotopy from the identity to $`F \gg G` whose edge at each vertex represents the
 component at that vertex of the unit of the induced adjunction of homotopy categories. -/
 lemma exists_homotopy_unit :
     ∃ H : Homotopy (𝟙 C.obj) (F.hom ≫ G.hom), ∀ c : C.obj _⦋0⦌,
@@ -91,7 +97,7 @@ lemma exists_homotopy_unit :
   -- Both identifications of functors are the identity on the object `HomotopyCategory.mk c`.
   exact he'.trans ((Category.id_comp _).trans (Category.comp_id _))
 
-/-- There is a homotopy from `G ≫ F` to the identity whose edge at each vertex represents the
+/-- There is a homotopy from $`G \gg F` to the identity whose edge at each vertex represents the
 component at that vertex of the counit of the induced adjunction of homotopy categories. -/
 lemma exists_homotopy_counit :
     ∃ H : Homotopy (G.hom ≫ F.hom) (𝟙 D.obj), ∀ d : D.obj _⦋0⦌,
@@ -135,8 +141,8 @@ private lemma cls_id {X : SSet.{u}} [X.Quasicategory] (x y : X _⦋0⦌) :
     cls (𝟙 (X.rightMappingSpace x y : SSet.{u})) = 𝟙 _ :=
   SpacesΔ.homotopyClass_id _
 
-/-- The composite of the maps of slices induced by `F`, by a map `κ` of slices over `D` and by `G`
-lies over `F ≫ G`. -/
+/-- The composite of the maps of slices induced by {lean}`F`, by a map {lean}`κ` of slices over
+{lean}`D` and by {lean}`G` lies over $`F \gg G`. -/
 private lemma sliceModelMap_comp_comp_sliceModelπ₁ (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj) :
@@ -145,8 +151,8 @@ private lemma sliceModelMap_comp_comp_sliceModelπ₁ (d : D.obj _⦋0⦌)
   simp only [Category.assoc, sliceModelMap_sliceModelπ, reassoc_of% hκ,
     sliceModelMap_sliceModelπ_assoc]
 
-/-- The composite of the maps of slices induced by `G`, by `F` and by a map `κ` of slices over `D`
-lies over `G ≫ F`. -/
+/-- The composite of the maps of slices induced by {lean}`G`, by {lean}`F` and by a map {lean}`κ` of
+slices over {lean}`D` lies over $`G \gg F`. -/
 private lemma sliceModelMap_comp_comp_sliceModelπ₂ (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj) :
@@ -155,8 +161,8 @@ private lemma sliceModelMap_comp_comp_sliceModelπ₂ (d : D.obj _⦋0⦌)
   simp only [Category.assoc]
   rw [hκ, Category.comp_id, sliceModelMap_sliceModelπ, sliceModelMap_sliceModelπ_assoc]
 
-/-- The maps of right mapping spaces induced by `F`, by a map `κ` of slices over `D` and by `G`
-compose to the map induced by the composite of the maps of slices. -/
+/-- The maps of right mapping spaces induced by {lean}`F`, by a map {lean}`κ` of slices over
+{lean}`D` and by {lean}`G` compose to the map induced by the composite of the maps of slices. -/
 private lemma fiberMap_comp_eq₁ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj) :
@@ -172,8 +178,8 @@ private lemma fiberMap_comp_eq₁ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
   exact congrArg (_ ≫ ·) ((fiberMap_comp _ κ (𝟙 D.obj) hκ _ G.hom
     (sliceModelMap_sliceModelπ _ _)).trans (by rw [fiberMap_sliceModelMap]; rfl))
 
-/-- The maps of right mapping spaces induced by `G`, by `F` and by a map `κ` of slices over `D`
-compose to the map induced by the composite of the maps of slices. -/
+/-- The maps of right mapping spaces induced by {lean}`G`, by {lean}`F` and by a map {lean}`κ` of
+slices over {lean}`D` compose to the map induced by the composite of the maps of slices. -/
 private lemma fiberMap_comp_eq₂ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj) :
@@ -191,11 +197,13 @@ private lemma fiberMap_comp_eq₂ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
   exact congrArg (_ ≫ ·) ((fiberMap_comp _ _ F.hom (sliceModelMap_sliceModelπ _ _) κ (𝟙 D.obj)
     hκ).trans (by rw [fiberMap_sliceModelMap]))
 
-/-- The fibre stage of `comp_eq_id₁`. Let `T` be a homotopy, lying over a homotopy `Hη` from the
-identity to `F ≫ G`, from a map `t` of slices `C_{/G d} ⟶ C_{/G d}` over `C` to the composite of
-the maps of slices induced by `F`, `κ` and `G`, and let `Y` be a homotopy over `C` from `t` to the
-identity. If `η` is homotopic to the component of `Hη` at `c`, then the composite of the maps
-of right mapping spaces is the identity in the homotopy category of Kan complexes. -/
+/-- The fibre stage of {forward}`CategoryTheory.Bicategory.Adjunction.comp_eq_id₁`. Let {lean}`T` be
+a homotopy, lying over a homotopy {lean}`Hη` from the identity to $`F \gg G`, from a map {lean}`t`
+of slices $`C_{/G d} \longrightarrow C_{/G d}` over {lean}`C` to the composite of the maps of slices
+induced by {lean}`F`, {lean}`κ` and {lean}`G`, and let {lean}`Y` be a homotopy over {lean}`C` from
+{lean}`t` to the identity. If {lean}`η` is homotopic to the component of {lean}`Hη` at {lean}`c`,
+then the composite of the maps of right mapping spaces is the identity in the homotopy category of
+Kan complexes. -/
 private lemma comp_eq_id₁_of_homotopy (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj)
@@ -234,11 +242,14 @@ private lemma comp_eq_id₁_of_homotopy (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌
   simp only [Category.assoc] at e₁ ⊢
   exact e₁
 
-/-- **`ψ ≫ φ` is homotopic to the identity.** Here `φ : Hom^R_D(F c, d) ⟶ Hom^R_C(c, G d)` applies
-`G` and precomposes with the unit, and `ψ : Hom^R_C(c, G d) ⟶ Hom^R_D(F c, d)` applies `F` and
-postcomposes with the counit through a map of slices `κ`. Both maps of slices
-`C_{/G d} ⟶ C_{/G d}` given by the identity and by `F`, `κ` and `G` are compared through the unit
-homotopy, by the uniqueness of maps out of a slice and the triangle identity. -/
+/-- *$`\psi \gg \varphi` is homotopic to the identity.* Here
+$`\varphi : \operatorname{Hom}^R_D(F c, d) \longrightarrow \operatorname{Hom}^R_C(c, G d)` applies
+{lean}`G` and precomposes with the unit, and
+$`\psi : \operatorname{Hom}^R_C(c, G d) \longrightarrow \operatorname{Hom}^R_D(F c, d)` applies
+{lean}`F` and postcomposes with the counit through a map of slices {lean}`κ`. Both maps of slices
+$`C_{/G d} \longrightarrow C_{/G d}` given by the identity and by {lean}`F`, {lean}`κ` and {lean}`G`
+are compared through the unit homotopy, by the uniqueness of maps out of a slice and the triangle
+identity. -/
 private lemma comp_eq_id₁ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj)
@@ -293,12 +304,13 @@ private lemma comp_eq_id₁ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
   obtain ⟨ηc, hηc, hηc'⟩ := hHη c
   exact comp_eq_id₁_of_homotopy c d κ hκ η Hη ht T hT Y hY ηc hηc (hη.symm.trans hηc')
 
-/-- The fibre stage of `comp_eq_id₂`. Let `T` be a homotopy, lying over a homotopy `Hε` from
-`G ≫ F` to the identity, from a map `τ` of slices `D_{/d} ⟶ D_{/d}` to the identity, and let `N`
-be a homotopy over `D` to `τ` from the composite of the maps of slices induced by `G`, `F` and
-`κ`. If the component `εx` of `Hε` at `F c` is a left inverse of `F η` in the homotopy category,
-then the composite of the maps of right mapping spaces is the identity in the homotopy category of
-Kan complexes. -/
+/-- The fibre stage of {forward}`CategoryTheory.Bicategory.Adjunction.comp_eq_id₂`. Let {lean}`T` be
+a homotopy, lying over a homotopy {lean}`Hε` from $`G \gg F` to the identity, from a map {lean}`τ`
+of slices $`D_{/d} \longrightarrow D_{/d}` to the identity, and let {name}`N` be a homotopy over
+{lean}`D` to {lean}`τ` from the composite of the maps of slices induced by {lean}`G`, {lean}`F` and
+{lean}`κ`. If the component {lean}`εx` of {lean}`Hε` at $`F(c)` is a left inverse of $`F \eta` in
+the homotopy category, then the composite of the maps of right mapping spaces is the identity in the
+homotopy category of Kan complexes. -/
 private lemma comp_eq_id₂_of_homotopy (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj)
@@ -347,11 +359,12 @@ private lemma comp_eq_id₂_of_homotopy (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌
   have hηF : (η.map F.hom).map (𝟙 D.obj) = η.map F.hom := rfl
   rw [Category.assoc, ← reassoc_of% e₁, ← e₂, reassoc_of% e₅, ← e₆, hηF, e₃, e₄]
 
-/-- **`φ ≫ ψ` is homotopic to the identity**, for the maps `φ` and `ψ` of `comp_eq_id₁`. The maps of
-slices `D_{/d} ⟶ D_{/d}` given by `G`, `F` and `κ` and by lifting the counit homotopy are
-homotopic, by the uniqueness of maps out of a slice; on fibres, this identifies `φ ≫ ψ` with
-precomposition with the counit followed by precomposition with the image of the unit, which is
-homotopic to the identity by the triangle identity. -/
+/-- *$`\varphi \gg \psi` is homotopic to the identity*, for the maps $`\varphi` and $`\psi` of
+{name}`comp_eq_id₁`. The maps of slices $`D_{/d} \longrightarrow D_{/d}` given by {lean}`G`,
+{lean}`F` and {lean}`κ` and by lifting the counit homotopy are homotopic, by the uniqueness of maps
+out of a slice; on fibres, this identifies $`\varphi \gg \psi` with precomposition with the counit
+followed by precomposition with the image of the unit, which is homotopic to the identity by the
+triangle identity. -/
 private lemma comp_eq_id₂ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
     (κ : (sliceModel D.obj (F.hom.app _ (G.hom.app _ d)) : SSet.{u}) ⟶ sliceModel D.obj d)
     (hκ : κ ≫ sliceModelπ D.obj d = sliceModelπ D.obj _ ≫ 𝟙 D.obj)
@@ -408,10 +421,11 @@ private lemma comp_eq_id₂ (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
   rw [hη]
   rfl
 
-/-- **Adjunctions of quasicategories induce weak equivalences of mapping spaces.** For an
-adjunction `F ⊣ G` of quasicategories, vertices `c` of `C` and `d` of `D`, and an edge
-`η : c ⟶ G (F c)` representing the unit at `c`, the map `Hom^R_D(F c, d) ⟶ Hom^R_C(c, G d)` which
-applies `G` and then precomposes with `η` is a weak homotopy equivalence. -/
+/-- *Adjunctions of quasicategories induce weak equivalences of mapping spaces.* For an adjunction
+{lean}`F ⊣ G` of quasicategories, vertices {lean}`c` of {lean}`C` and {lean}`d` of {lean}`D`, and an
+edge $`\eta : c \longrightarrow G(F(c))` representing the unit at {lean}`c`, the map
+$`\operatorname{Hom}^R_D(F c, d) \longrightarrow \operatorname{Hom}^R_C(c, G d)` which applies
+{lean}`G` and then precomposes with {lean}`η` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_map_comp_precomp (c : C.obj _⦋0⦌) (d : D.obj _⦋0⦌)
     (η : Edge c (G.hom.app _ (F.hom.app _ c)))
     (hη : adj.mapHomotopyCategory.unit.app (HomotopyCategory.mk c) = HomotopyCategory.homMk η) :

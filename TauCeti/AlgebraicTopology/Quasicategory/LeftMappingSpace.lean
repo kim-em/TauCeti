@@ -8,63 +8,78 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace
 public import TauCeti.AlgebraicTopology.Quasicategory.Slice
 import TauCeti.AlgebraicTopology.SimplicialSet.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left mapping spaces of simplicial sets
 
-For vertices `x` and `y` of a simplicial set `X`, the left mapping space `Hom^L_X(x, y)` is the
-simplicial set whose `n`-simplices are the `(n + 1)`-simplices of `X` with initial vertex `x` whose
-face opposite to the initial vertex is the constant simplex at `y`. Its vertices are the edges from
-`x` to `y`. It is the fibre over `y` of the projection `X_{x/} ⟶ X` from the coslice under `x`
-(`SSet.leftMappingSpace.cosliceFiberIso`, through `Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`). It is the dual of the
-right mapping space `Hom^R_X(x, y)` of `TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace`.
+For vertices $`x` and $`y` of a simplicial set $`X`, the left mapping space
+$`\operatorname{Hom}^L_X(x, y)` is the simplicial set whose $`n`-simplices are the
+$`(n + 1)`-simplices of $`X` with initial vertex $`x` whose face opposite to the initial vertex is
+the constant simplex at $`y`. Its vertices are the edges from $`x` to $`y`. It is the fibre over
+$`y` of the projection $`X_{x/} \longrightarrow X` from the coslice under $`x`
+({forward}`SSet.leftMappingSpace.cosliceFiberIso`, through
+$`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`). It is the dual of the right mapping space
+$`\operatorname{Hom}^R_X(x, y)` of
+{module}`TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace`.
 
-We realise it as a subcomplex of `SimplexCategory.vertexJoin.op ⋙ X`, the simplicial set whose
-`n`-simplices are the `(n + 1)`-simplices of `X`, with simplicial operators acting on the last
-`n + 1` vertices and fixing the initial one. Since `SimplexCategory.vertexJoin` is the conjugate of
-`SimplexCategory.joinVertex` by the reversal of the vertices, reversing the vertices identifies
-`Hom^L_X(x, y)` with the opposite of the right mapping space `Hom^R_{Xᵒᵖ}(y, x)`
-(`SSet.leftMappingSpace.rightMappingSpaceOpIso`). As the opposite of a Kan complex is a Kan complex,
-`Hom^L_X(x, y)` is a Kan complex when `X` is a quasicategory (`SSet.leftMappingSpace.kanComplex`).
+We realise it as a subcomplex of {forward_lean}`SimplexCategory.vertexJoin.op ⋙ X`, the simplicial
+set whose $`n`-simplices are the $`(n + 1)`-simplices of $`X`, with simplicial operators acting on
+the last $`n + 1` vertices and fixing the initial one. Since {name}`SimplexCategory.vertexJoin` is
+the conjugate of {name}`SimplexCategory.joinVertex` by the reversal of the vertices, reversing the
+vertices identifies $`\operatorname{Hom}^L_X(x, y)` with the opposite of the right mapping space
+$`\operatorname{Hom}^R_{X^{\mathrm{op}}}(y, x)`
+({forward}`SSet.leftMappingSpace.rightMappingSpaceOpIso`). As the opposite of a Kan complex is a Kan
+complex, $`\operatorname{Hom}^L_X(x, y)` is a Kan complex when $`X` is a quasicategory
+({forward}`SSet.leftMappingSpace.kanComplex`).
 
-An edge of `Hom^L_X(x, y)` from `s₀` to `s₁` is a `2`-simplex of `X` exhibiting `s₁` as a
-composite of `s₀` and the identity of `y`, that is, a left homotopy from `s₀` to `s₁`. When `X` is
-a quasicategory, the connected components of `Hom^L_X(x, y)` are therefore the morphisms from `x`
-to `y` in the homotopy category of `X`.
+An edge of $`\operatorname{Hom}^L_X(x, y)` from $`s_0` to $`s_1` is a $`2`-simplex of $`X`
+exhibiting $`s_1` as a composite of $`s_0` and the identity of $`y`, that is, a left homotopy from
+$`s_0` to $`s_1`. When $`X` is a quasicategory, the connected components of
+$`\operatorname{Hom}^L_X(x, y)` are therefore the morphisms from $`x` to $`y` in the homotopy
+category of $`X`.
 
-The comparison `Hom^L_X(x, y) ⟶ Hom_X(x, y)` with the two-sided mapping space
-(`SSet.leftMappingSpace.toMappingSpace`) is constructed in
-`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace`, beside the comparison for the right mapping
-space.
+The comparison $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}_X(x, y)` with the
+two-sided mapping space
+({name (scope := "TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic")}`SSet.leftMappingSpace.toMappingSpace`)
+is constructed in {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic`,
+beside the comparison for the right mapping space.
 
 ## Main definitions
 
-* `SSet.leftMappingSpace X x y`: the left mapping space `Hom^L_X(x, y)`.
-* `SSet.leftMappingSpace.obj₀Equiv`: its vertices are the edges from `x` to `y`.
-* `SSet.leftMappingSpace.map x y f`: the map `Hom^L_X(x, y) ⟶ Hom^L_Y(f x, f y)` induced by
-  `f : X ⟶ Y`.
-* `SSet.leftMappingSpace.rightMappingSpaceOpIso x y`: the isomorphism
-  `Hom^L_X(x, y) ≅ (Hom^R_{Xᵒᵖ}(y, x))ᵒᵖ`.
-* `SSet.leftMappingSpace.edgeEquiv`: the edges of `Hom^L_X(x, y)` from `s₀` to `s₁` are the
-  `2`-simplices of `X` exhibiting `s₁` as a composite of `s₀` and the identity of `y`.
-* `SSet.leftMappingSpace.π₀Equiv x y`: for a quasicategory `X`, the connected components of
-  `Hom^L_X(x, y)` are the morphisms from `x` to `y` in the homotopy category of `X`.
-* `SSet.leftMappingSpace.toCosliceModel x y`: the inclusion of `Hom^L_X(x, y)` into the coslice
-  model `SSet.cosliceModel X x` of `TauCeti.AlgebraicTopology.SimplicialSet.Slice.Model`.
-* `SSet.leftMappingSpace.cosliceModelFiberIso x y`: `Hom^L_X(x, y)` is the fibre over `y` of
-  `SSet.cosliceModelπ X x`.
-* `SSet.leftMappingSpace.cosliceFiberIso x y`: `Hom^L_X(x, y)` is the fibre over `y` of the
-  projection `X_{x/} ⟶ X` from the coslice under `x`.
+* {forward_lean}`SSet.leftMappingSpace X x y`: the left mapping space
+  $`\operatorname{Hom}^L_X(x, y)`.
+* {forward}`SSet.leftMappingSpace.obj₀Equiv`: its vertices are the edges from $`x` to $`y`.
+* {forward_lean}`SSet.leftMappingSpace.map x y f`: the map
+  $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}^L_Y(f x, f y)` induced by
+  $`f : X \longrightarrow Y`.
+* {forward_lean}`SSet.leftMappingSpace.rightMappingSpaceOpIso x y`: the isomorphism
+  $`\operatorname{Hom}^L_X(x, y) \cong (\operatorname{Hom}^R_{X^{\mathrm{op}}}(y, x))^{\mathrm{op}}`.
+* {forward}`SSet.leftMappingSpace.edgeEquiv`: the edges of $`\operatorname{Hom}^L_X(x, y)` from
+  $`s_0` to $`s_1` are the $`2`-simplices of $`X` exhibiting $`s_1` as a composite of $`s_0` and the
+  identity of $`y`.
+* {forward}`SSet.leftMappingSpace.π₀Equiv`: for a quasicategory $`X`, the connected components of
+  $`\operatorname{Hom}^L_X(x, y)` are the morphisms from $`x` to $`y` in the homotopy category of
+  $`X`.
+* {forward_lean}`SSet.leftMappingSpace.toCosliceModel x y`: the inclusion of
+  $`\operatorname{Hom}^L_X(x, y)` into the coslice model {forward_lean}`SSet.cosliceModel X x` of
+  {module}`TauCeti.AlgebraicTopology.SimplicialSet.Slice.Model`.
+* {forward_lean}`SSet.leftMappingSpace.cosliceModelFiberIso x y`: $`\operatorname{Hom}^L_X(x, y)` is
+  the fibre over $`y` of {forward_lean}`SSet.cosliceModelπ X x`.
+* {forward_lean}`SSet.leftMappingSpace.cosliceFiberIso x y`: $`\operatorname{Hom}^L_X(x, y)` is the
+  fibre over $`y` of the projection $`X_{x/} \longrightarrow X` from the coslice under $`x`.
 
 ## Main results
 
-* `SSet.leftMappingSpace.kanComplex`: the left mapping spaces of a quasicategory are Kan
+* {forward}`SSet.leftMappingSpace.kanComplex`: the left mapping spaces of a quasicategory are Kan
   complexes.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.2 (the left mapping space `Hom^L_S(x, y)`, the opposite
-  of `Hom^R_{Sᵒᵖ}(y, x)`).
+* J. Lurie, _Higher Topos Theory_, §1.2.2 (the left mapping space $`\operatorname{Hom}^L_S(x, y)`,
+  the opposite of $`\operatorname{Hom}^R_{S^{\mathrm{op}}}(y, x)`).
 -/
 
 public section
@@ -79,10 +94,11 @@ open SimplexCategory
 
 variable (X : SSet.{u})
 
-/-- The left mapping space `Hom^L_X(x, y)` between vertices `x` and `y` of a simplicial set `X`.
-It is the subcomplex of `vertexJoin.op ⋙ X` whose `n`-simplices are the `(n + 1)`-simplices of `X`
-with initial vertex `x` whose face opposite to the initial vertex is the constant simplex at `y`.
-Equivalently, it is the fibre over `y` of the projection to `X` of the coslice `X_{x/}`. -/
+/-- The left mapping space $`\operatorname{Hom}^L_X(x, y)` between vertices {lean}`x` and {lean}`y`
+of a simplicial set {lean}`X`. It is the subcomplex of {lean}`vertexJoin.op ⋙ X` whose
+$`n`-simplices are the $`(n + 1)`-simplices of {lean}`X` with initial vertex {lean}`x` whose face
+opposite to the initial vertex is the constant simplex at {lean}`y`. Equivalently, it is the fibre
+over {lean}`y` of the projection to {lean}`X` of the coslice $`X_{x/}`. -/
 def leftMappingSpace (x y : X _⦋0⦌) : Subcomplex (vertexJoin.op ⋙ X) where
   obj m := {σ | X.map (SimplexCategory.const ⦋0⦌ ⦋m.unop.len + 1⦌ 0).op σ = x ∧
       X.δ (n := m.unop.len) 0 σ = X.map (SimplexCategory.const ⦋m.unop.len⦌ ⦋0⦌ 0).op y}
@@ -103,8 +119,9 @@ def leftMappingSpace (x y : X _⦋0⦌) : Subcomplex (vertexJoin.op ⋙ X) where
 
 variable {X} {x y : X _⦋0⦌}
 
-/-- An `(n + 1)`-simplex of `X` is an `n`-simplex of `Hom^L_X(x, y)` exactly when its initial
-vertex is `x` and its face opposite to the initial vertex is the constant simplex at `y`. -/
+/-- An $`(n + 1)`-simplex of {lean}`X` is an {lean}`n`-simplex of $`\operatorname{Hom}^L_X(x, y)`
+exactly when its initial vertex is {lean}`x` and its face opposite to the initial vertex is the
+constant simplex at {lean}`y`. -/
 theorem mem_leftMappingSpace_iff {n : ℕ} (σ : X _⦋n + 1⦌) :
     σ ∈ (X.leftMappingSpace x y).obj (op ⦋n⦌) ↔
       X.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ 0).op σ = x ∧
@@ -113,7 +130,8 @@ theorem mem_leftMappingSpace_iff {n : ℕ} (σ : X _⦋n + 1⦌) :
 
 namespace leftMappingSpace
 
-/-- The vertices of the left mapping space `Hom^L_X(x, y)` are the edges from `x` to `y`. -/
+/-- The vertices of the left mapping space $`\operatorname{Hom}^L_X(x, y)` are the edges from
+{lean}`x` to {lean}`y`. -/
 def obj₀Equiv : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌ ≃ Edge x y where
   toFun σ := Edge.mk (σ.val : X _⦋1⦌)
     (by
@@ -126,43 +144,45 @@ def obj₀Equiv : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌ ≃ Edge x y wher
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The edge attached to a vertex of `Hom^L_X(x, y)` is that vertex, as a `1`-simplex of `X`. -/
+/-- The edge attached to a vertex of $`\operatorname{Hom}^L_X(x, y)` is that vertex, as a
+$`1`-simplex of {lean}`X`. -/
 @[simp]
 theorem obj₀Equiv_apply_edge (σ : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌) :
     dsimp% (obj₀Equiv σ).edge = σ.val :=
   (rfl)
 
-/-- The vertex of `Hom^L_X(x, y)` attached to an edge is that edge, as a `1`-simplex of `X`. -/
+/-- The vertex of $`\operatorname{Hom}^L_X(x, y)` attached to an edge is that edge, as a
+$`1`-simplex of {lean}`X`. -/
 @[simp]
 theorem obj₀Equiv_symm_apply_coe (e : Edge x y) :
     dsimp% (obj₀Equiv.symm e).val = e.edge :=
   (rfl)
 
-/-- The `j`-th face of an `(n + 1)`-simplex of `Hom^L_X(x, y)` is the `(j + 1)`-th face of the
-corresponding `(n + 2)`-simplex of `X`. -/
+/-- The {lean}`j`-th face of an $`(n + 1)`-simplex of $`\operatorname{Hom}^L_X(x, y)` is the
+$`(j + 1)`-th face of the corresponding $`(n + 2)`-simplex of {lean}`X`. -/
 @[simp]
 theorem coe_δ {n : ℕ} (j : Fin (n + 2)) (s : (X.leftMappingSpace x y : SSet.{u}) _⦋n + 1⦌) :
     dsimp% (SimplicialObject.δ (X.leftMappingSpace x y : SSet.{u}) j s).val =
       X.δ j.succ (s.val : X _⦋n + 2⦌) :=
   (ConcreteCategory.congr_hom (X.vertexJoin_op_comp_δ j) s.val :)
 
-/-- The `j`-th degeneracy of an `n`-simplex of `Hom^L_X(x, y)` is the `(j + 1)`-th degeneracy of
-the corresponding `(n + 1)`-simplex of `X`. -/
+/-- The {lean}`j`-th degeneracy of an {lean}`n`-simplex of $`\operatorname{Hom}^L_X(x, y)` is the
+$`(j + 1)`-th degeneracy of the corresponding $`(n + 1)`-simplex of {lean}`X`. -/
 @[simp]
 theorem coe_σ {n : ℕ} (j : Fin (n + 1)) (s : (X.leftMappingSpace x y : SSet.{u}) _⦋n⦌) :
     dsimp% (SimplicialObject.σ (X.leftMappingSpace x y : SSet.{u}) j s).val =
       X.σ j.succ (s.val : X _⦋n + 1⦌) :=
   (ConcreteCategory.congr_hom (X.vertexJoin_op_comp_σ j) s.val :)
 
-/-- The initial vertex of an `n`-simplex of `Hom^L_X(x, y)`, an `(n + 1)`-simplex of `X`, is
-`x`. -/
+/-- The initial vertex of an {lean}`n`-simplex of $`\operatorname{Hom}^L_X(x, y)`, an
+$`(n + 1)`-simplex of {lean}`X`, is {lean}`x`. -/
 @[simp]
 theorem map_const_zero {n : ℕ} (s : (X.leftMappingSpace x y : SSet.{u}) _⦋n⦌) :
     X.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ 0).op (s.val : X _⦋n + 1⦌) = x :=
   ((mem_leftMappingSpace_iff _).1 s.property).1
 
-/-- The last `n + 1` vertices of an `n`-simplex of `Hom^L_X(x, y)`, an `(n + 1)`-simplex of `X`,
-are `y`. -/
+/-- The last $`n + 1` vertices of an {lean}`n`-simplex of $`\operatorname{Hom}^L_X(x, y)`, an
+$`(n + 1)`-simplex of {lean}`X`, are {lean}`y`. -/
 @[simp]
 theorem map_const_succ {n : ℕ} (s : (X.leftMappingSpace x y : SSet.{u}) _⦋n⦌) (j : Fin (n + 1)) :
     X.map (SimplexCategory.const ⦋0⦌ ⦋n + 1⦌ j.succ).op (s.val : X _⦋n + 1⦌) = y :=
@@ -174,8 +194,8 @@ section map
 
 variable {Y Z : SSet.{u}}
 
-/-- A map of simplicial sets `f : X ⟶ Y` sends the simplices of `Hom^L_X(x, y)` to simplices of
-`Hom^L_Y(f x, f y)`. -/
+/-- A map of simplicial sets $`f : X \longrightarrow Y` sends the simplices of
+$`\operatorname{Hom}^L_X(x, y)` to simplices of $`\operatorname{Hom}^L_Y(f x, f y)`. -/
 private theorem range_le_leftMappingSpace (f : X ⟶ Y) (x y : X _⦋0⦌) :
     Subcomplex.range ((X.leftMappingSpace x y).ι ≫ Functor.whiskerLeft vertexJoin.op f) ≤
       Y.leftMappingSpace (f.app _ x) (f.app _ y) := by
@@ -186,24 +206,25 @@ private theorem range_le_leftMappingSpace (f : X ⟶ Y) (x y : X _⦋0⦌) :
       ((congrArg (f.app _) s.property.2).trans (NatTrans.naturality_apply f _ y))⟩
 
 variable (x y) in
-/-- The map `Hom^L_X(x, y) ⟶ Hom^L_Y(f x, f y)` induced by a map of simplicial sets
-`f : X ⟶ Y`: it sends an `n`-simplex of `Hom^L_X(x, y)`, an `(n + 1)`-simplex of `X`, to its image
-under `f`. -/
+/-- The map $`\operatorname{Hom}^L_X(x, y) \longrightarrow \operatorname{Hom}^L_Y(f x, f y)` induced
+by a map of simplicial sets $`f : X \longrightarrow Y`: it sends an $`n`-simplex of
+$`\operatorname{Hom}^L_X(x, y)`, an $`(n + 1)`-simplex of {lean}`X`, to its image under {lean}`f`.
+-/
 def map (f : X ⟶ Y) :
     (X.leftMappingSpace x y : SSet.{u}) ⟶ (Y.leftMappingSpace (f.app _ x) (f.app _ y) : SSet.{u}) :=
   Subcomplex.lift _ (range_le_leftMappingSpace f x y)
 
 variable (x y) in
-/-- The map induced on left mapping spaces is the restriction of the map induced by `f` on
-`vertexJoin.op ⋙ X`. -/
+/-- The map induced on left mapping spaces is the restriction of the map induced by {lean}`f` on
+{lean}`vertexJoin.op ⋙ X`. -/
 @[reassoc (attr := simp)]
 theorem map_ι (f : X ⟶ Y) :
     map x y f ≫ (Y.leftMappingSpace (f.app _ x) (f.app _ y)).ι =
       (X.leftMappingSpace x y).ι ≫ Functor.whiskerLeft vertexJoin.op f :=
   (rfl)
 
-/-- The map induced on left mapping spaces sends an `(n + 1)`-simplex of `X` to its image under
-`f`. -/
+/-- The map induced on left mapping spaces sends an $`(n + 1)`-simplex of {lean}`X` to its image
+under {lean}`f`. -/
 @[simp]
 theorem map_app_coe (f : X ⟶ Y) {n : ℕ} (s : (X.leftMappingSpace x y : SSet.{u}) _⦋n⦌) :
     dsimp% ((map x y f).app _ s).val = f.app _ (s.val : X _⦋n + 1⦌) :=
@@ -222,7 +243,7 @@ theorem map_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
     map x y (f ≫ g) = map x y f ≫ map (f.app _ x) (f.app _ y) g :=
   (rfl)
 
-/-- On vertices, the map induced on left mapping spaces is the map of edges induced by `f`. -/
+/-- On vertices, the map induced on left mapping spaces is the map of edges induced by {lean}`f`. -/
 @[simp]
 theorem obj₀Equiv_map_app (f : X ⟶ Y) (s : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌) :
     dsimp% obj₀Equiv ((map x y f).app _ s) = (obj₀Equiv s).map f :=
@@ -259,8 +280,9 @@ section op
 
 variable (x y)
 
-/-- An `(n + 1)`-simplex `σ` of `X` is a simplex of `Hom^L_X(x, y)` exactly when the same simplex
-of `Xᵒᵖ` is a simplex of `Hom^R_{Xᵒᵖ}(y, x)`: reversal exchanges the initial and the last vertex,
+/-- An $`(n + 1)`-simplex {name}`σ` of {lean}`X` is a simplex of $`\operatorname{Hom}^L_X(x, y)`
+exactly when the same simplex of $`X^{\mathrm{op}}` is a simplex of
+$`\operatorname{Hom}^R_{X^{\mathrm{op}}}(y, x)`: reversal exchanges the initial and the last vertex,
 and the faces opposite to them. -/
 private theorem mem_rightMappingSpace_op_iff {n : ℕ} (σ : X _⦋n + 1⦌) :
     X.opObjEquiv.symm σ ∈
@@ -274,9 +296,10 @@ private theorem mem_rightMappingSpace_op_iff {n : ℕ} (σ : X _⦋n + 1⦌) :
     Equiv.apply_symm_apply, Equiv.apply_eq_iff_eq]
   exact and_comm
 
-/-- **The left mapping space is the opposite of a right mapping space of the opposite**:
-`Hom^L_X(x, y) ≅ (Hom^R_{Xᵒᵖ}(y, x))ᵒᵖ`. Both sides have the `(n + 1)`-simplices of `X` as
-`n`-simplices; reversing their vertices exchanges the conditions defining the two mapping spaces. -/
+/-- *The left mapping space is the opposite of a right mapping space of the opposite*:
+$`\operatorname{Hom}^L_X(x, y) \cong (\operatorname{Hom}^R_{X^{\mathrm{op}}}(y, x))^{\mathrm{op}}`.
+Both sides have the $`(n + 1)`-simplices of {lean}`X` as $`n`-simplices; reversing their vertices
+exchanges the conditions defining the two mapping spaces. -/
 noncomputable def rightMappingSpaceOpIso :
     (X.leftMappingSpace x y : SSet.{u}) ≅
       (X.op.rightMappingSpace (X.opObjEquiv.symm y) (X.opObjEquiv.symm x) : SSet.{u}).op :=
@@ -291,8 +314,9 @@ noncomputable def rightMappingSpaceOpIso :
     -- simplicial operators act on `Xᵒᵖ`, so both actions of an operator are the same map of `X`.
     (fun _ ↦ rfl)
 
-/-- The simplex of `Xᵒᵖ` underlying the image of a simplex of `Hom^L_X(x, y)` in
-`(Hom^R_{Xᵒᵖ}(y, x))ᵒᵖ` is the same simplex, viewed in `Xᵒᵖ`. -/
+/-- The simplex of $`X^{\mathrm{op}}` underlying the image of a simplex of
+$`\operatorname{Hom}^L_X(x, y)` in $`(\operatorname{Hom}^R_{X^{\mathrm{op}}}(y, x))^{\mathrm{op}}`
+is the same simplex, viewed in $`X^{\mathrm{op}}`. -/
 @[simp]
 theorem coe_opObjEquiv_rightMappingSpaceOpIso_hom_app {n : ℕ}
     (s : (X.leftMappingSpace x y : SSet.{u}) _⦋n⦌) :
@@ -300,8 +324,9 @@ theorem coe_opObjEquiv_rightMappingSpaceOpIso_hom_app {n : ℕ}
       X.opObjEquiv.symm (s.val : X _⦋n + 1⦌) :=
   (rfl)
 
-/-- The simplex of `X` underlying the image of a simplex of `(Hom^R_{Xᵒᵖ}(y, x))ᵒᵖ` in
-`Hom^L_X(x, y)` is the same simplex, viewed in `X`. -/
+/-- The simplex of {lean}`X` underlying the image of a simplex of
+$`(\operatorname{Hom}^R_{X^{\mathrm{op}}}(y, x))^{\mathrm{op}}` in $`\operatorname{Hom}^L_X(x, y)`
+is the same simplex, viewed in {lean}`X`. -/
 @[simp]
 theorem coe_rightMappingSpaceOpIso_inv_app {n : ℕ}
     (t : (X.op.rightMappingSpace (X.opObjEquiv.symm y) (X.opObjEquiv.symm x) : SSet.{u}).op _⦋n⦌) :
@@ -310,8 +335,8 @@ theorem coe_rightMappingSpaceOpIso_inv_app {n : ℕ}
   (rfl)
 
 open modelCategoryQuillen in
-/-- **The left mapping spaces of a quasicategory are Kan complexes**: `Hom^L_X(x, y)` is isomorphic
-to the opposite of the Kan complex `Hom^R_{Xᵒᵖ}(y, x)`. -/
+/-- *The left mapping spaces of a quasicategory are Kan complexes*: $`\operatorname{Hom}^L_X(x, y)`
+is isomorphic to the opposite of the Kan complex $`\operatorname{Hom}^R_{X^{\mathrm{op}}}(y, x)`. -/
 instance kanComplex [X.Quasicategory] : KanComplex (X.leftMappingSpace x y : SSet.{u}) :=
   HomotopicalAlgebra.isFibrant_of_fibration (rightMappingSpaceOpIso x y).hom
 
@@ -321,8 +346,9 @@ end op
 
 section π₀
 
-/-- An edge of `Hom^L_X(x, y)` from `s₀` to `s₁`, a `2`-simplex of `X`, is the same as a
-`2`-simplex exhibiting the edge `s₁` as a composite of the edge `s₀` and the identity of `y`. -/
+/-- An edge of $`\operatorname{Hom}^L_X(x, y)` from {lean}`s₀` to {lean}`s₁`, a $`2`-simplex of
+{lean}`X`, is the same as a $`2`-simplex exhibiting the edge {lean}`s₁` as a composite of the edge
+{lean}`s₀` and the identity of {lean}`y`. -/
 def edgeEquiv (s₀ s₁ : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌) :
     Edge s₀ s₁ ≃ Edge.CompStruct (obj₀Equiv s₀) (Edge.id y) (obj₀Equiv s₁) where
   toFun e := Edge.CompStruct.mk (e.edge.val : X _⦋2⦌)
@@ -343,13 +369,13 @@ def edgeEquiv (s₀ s₁ : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The `2`-simplex attached to an edge of `Hom^L_X(x, y)` is that edge. -/
+/-- The $`2`-simplex attached to an edge of $`\operatorname{Hom}^L_X(x, y)` is that edge. -/
 @[simp]
 theorem edgeEquiv_apply_simplex {s₀ s₁ : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌}
     (e : Edge s₀ s₁) : dsimp% (edgeEquiv s₀ s₁ e).simplex = e.edge.val :=
   (rfl)
 
-/-- The edge of `Hom^L_X(x, y)` attached to a `2`-simplex is that `2`-simplex. -/
+/-- The edge of $`\operatorname{Hom}^L_X(x, y)` attached to a $`2`-simplex is that $`2`-simplex. -/
 @[simp]
 theorem coe_edgeEquiv_symm_apply_edge {s₀ s₁ : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌}
     (h : Edge.CompStruct (obj₀Equiv s₀) (Edge.id y) (obj₀Equiv s₁)) :
@@ -359,9 +385,10 @@ theorem coe_edgeEquiv_symm_apply_edge {s₀ s₁ : (X.leftMappingSpace x y : SSe
 variable [X.Quasicategory]
 
 variable (x y) in
-/-- For a quasicategory `X`, the connected components of the left mapping space `Hom^L_X(x, y)`
-are the morphisms from `x` to `y` in the homotopy category of `X`: a vertex of `Hom^L_X(x, y)`,
-an edge from `x` to `y`, is sent to its class. -/
+/-- For a quasicategory {lean}`X`, the connected components of the left mapping space
+$`\operatorname{Hom}^L_X(x, y)` are the morphisms from {lean}`x` to {lean}`y` in the homotopy
+category of {lean}`X`: a vertex of $`\operatorname{Hom}^L_X(x, y)`, an edge from {lean}`x` to
+{lean}`y`, is sent to its class. -/
 noncomputable def π₀Equiv :
     π₀ (X.leftMappingSpace x y : SSet.{u}) ≃ (HomotopyCategory.mk x ⟶ HomotopyCategory.mk y) :=
   Equiv.ofBijective (π₀.lift (fun s ↦ HomotopyCategory.homMk (obj₀Equiv s))
@@ -376,15 +403,15 @@ noncomputable def π₀Equiv :
       obtain ⟨e, rfl⟩ := HomotopyCategory.homMk_surjective φ
       exact ⟨π₀.mk (obj₀Equiv.symm e), by simp⟩⟩
 
-/-- The connected component of a vertex of `Hom^L_X(x, y)` corresponds to the class of the edge
-it is. -/
+/-- The connected component of a vertex of $`\operatorname{Hom}^L_X(x, y)` corresponds to the class
+of the edge it is. -/
 @[simp]
 theorem π₀Equiv_mk (s : (X.leftMappingSpace x y : SSet.{u}) _⦋0⦌) :
     π₀Equiv x y (π₀.mk s) = HomotopyCategory.homMk (obj₀Equiv s) :=
   (rfl)
 
 /-- The class of an edge corresponds to the connected component of the corresponding vertex of
-`Hom^L_X(x, y)`. -/
+$`\operatorname{Hom}^L_X(x, y)`. -/
 @[simp]
 theorem π₀Equiv_symm_homMk (e : Edge x y) :
     (π₀Equiv x y).symm (HomotopyCategory.homMk e) = π₀.mk (obj₀Equiv.symm e) :=
@@ -392,8 +419,8 @@ theorem π₀Equiv_symm_homMk (e : Edge x y) :
 
 variable {Y : SSet.{u}} [Y.Quasicategory]
 
-/-- Under `π₀Equiv`, the map induced by `f : X ⟶ Y` on connected components of left mapping
-spaces is the action of the functor of homotopy categories induced by `f`. -/
+/-- Under {name}`π₀Equiv`, the map induced by $`f : X \longrightarrow Y` on connected components of
+left mapping spaces is the action of the functor of homotopy categories induced by {lean}`f`. -/
 @[simp]
 theorem π₀Equiv_mapπ₀_map (f : X ⟶ Y) (c : π₀ (X.leftMappingSpace x y : SSet.{u})) :
     π₀Equiv (f.app _ x) (f.app _ y) (mapπ₀ (map x y f) c) =
@@ -412,7 +439,7 @@ private lemma leftMappingSpace_le_cosliceModel : X.leftMappingSpace x y ≤ cosl
   exact (mem_cosliceModel_obj_iff x σ).2 ((mem_leftMappingSpace_iff σ).1 hσ).1
 
 variable (x y) in
-/-- The inclusion of `Hom^L_X(x, y)` into `cosliceModel X x`. -/
+/-- The inclusion of $`\operatorname{Hom}^L_X(x, y)` into {lean}`cosliceModel X x`. -/
 noncomputable def toCosliceModel :
     (X.leftMappingSpace x y : SSet.{u}) ⟶ (cosliceModel X x : SSet.{u}) :=
   Subcomplex.homOfLE (leftMappingSpace_le_cosliceModel x y)
@@ -477,17 +504,20 @@ lemma cosliceModelFiberIso_inv_ι :
     Subcomplex.homOfLE_ι]
   exact Subcomplex.isoOfRangeEq_inv_comp _ _ _
 
-/-- **The left mapping space `Hom^L_X(x, y)` is the fibre over `y` of the projection
-`X_{x/} ⟶ X`** of the coslice under `x`. Through `Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`, an `n`-simplex
-`Δ[0] ⋆ Δ[n] ⟶ X` of the coslice is an `(n + 1)`-simplex of `X` with initial vertex `x`, and it lies
-over `y` exactly when its face opposite to the initial vertex is constant at `y`. -/
+/-- *The left mapping space $`\operatorname{Hom}^L_X(x, y)` is the fibre over {lean}`y` of the
+projection $`X_{x/} \longrightarrow X`* of the coslice under {lean}`x`. Through
+$`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`, an $`n`-simplex
+$`\Delta[0] \star \Delta[n] \longrightarrow X` of the coslice is an $`(n + 1)`-simplex of {lean}`X`
+with initial vertex {lean}`x`, and it lies over {lean}`y` exactly when its face opposite to the
+initial vertex is constant at {lean}`y`. -/
 noncomputable def cosliceFiberIso :
     (fiber (coslice.π (yonedaEquiv.symm x)) y : SSet.{u}) ≅ (X.leftMappingSpace x y : SSet.{u}) :=
   fiber.mapIso (cosliceModelIso x) (cosliceModelIso_hom_cosliceModelπ _) y ≪≫
     cosliceModelFiberIso x y
 
-/-- The simplex of `Hom^L_X(x, y)` attached to a simplex `Δ[0] ⋆ Δ[n] ⟶ X` of the fibre of
-`X_{x/} ⟶ X` is its composite with `Δ[n + 1] ≅ Δ[0] ⋆ Δ[n]`. -/
+/-- The simplex of $`\operatorname{Hom}^L_X(x, y)` attached to a simplex
+$`\Delta[0] \star \Delta[n] \longrightarrow X` of the fibre of $`X_{x/} \longrightarrow X` is its
+composite with $`\Delta[n + 1] \cong \Delta[0] \star \Delta[n]`. -/
 @[simp]
 theorem cosliceFiberIso_hom_app_coe {n : ℕ}
     (s : (fiber (coslice.π (yonedaEquiv.symm x)) y : SSet.{u}) _⦋n⦌) :
@@ -500,8 +530,9 @@ by
       cosliceModelFiberIso_hom_toCosliceModel, fiber.mapIso_hom, fiber.map_ι]
   exact (congrArg (fun f ↦ (f.app _ s).val) h).trans (cosliceModelIso_hom_app_val x s.val)
 
-/-- The simplex `Δ[0] ⋆ Δ[n] ⟶ X` of the fibre of `X_{x/} ⟶ X` attached to a simplex of
-`Hom^L_X(x, y)` is its composite with `Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`. -/
+/-- The simplex $`\Delta[0] \star \Delta[n] \longrightarrow X` of the fibre of
+$`X_{x/} \longrightarrow X` attached to a simplex of $`\operatorname{Hom}^L_X(x, y)` is its
+composite with $`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`. -/
 @[simp]
 theorem cosliceFiberIso_inv_app_coe {n : ℕ} (t : (X.leftMappingSpace x y : SSet.{u}) _⦋n⦌) :
     dsimp% (coslice.objEquiv ((cosliceFiberIso x y).inv.app _ t).val).val =

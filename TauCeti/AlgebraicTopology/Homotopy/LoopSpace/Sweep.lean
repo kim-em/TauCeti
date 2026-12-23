@@ -8,53 +8,60 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Suspension
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Models
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sweep of a family of Moore paths
 
-Let `f : A → P_b X` be a continuous family of Moore paths from `b`. Its **sweep**
-(`TauCeti.MoorePathFrom.sweep`) is the map
+Let $`f : A \to P_b X` be a continuous family of Moore paths from $`b`. Its *sweep*
+({forward}`TauCeti.MoorePathFrom.sweep`) is the map
 
-`I × A → X`,  `(t, a) ↦ f a (t · length (f a))`,
+$`I \times A \to X`,  $`(t, a) \mapsto f(a)(t \cdot \operatorname{length}(f(a)))`,
 
-which runs along the path `f a` as `t` goes from `0` to `1`. The interval is read as the lifted
-one-dimensional cube `ULift (I^(Fin 1))`, the ambient space of the cube pair of dimension one, so
-that its identity cube is `TauCeti.upCube 1`.
+which runs along the path $`f(a)` as $`t` goes from $`0` to $`1`. The interval is read as the lifted
+one-dimensional cube $`\operatorname{ULift}(I^{\operatorname{Fin}(1)})`, the ambient space of the
+cube pair of dimension one, so that its identity cube is {lean}`TauCeti.upCube 1`.
 
 The homology suspension of the based path fibration is computed by sweeps
-(`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension`): read through the end
-point, the cone on a chain of `P_b X` along the truncation contraction is the chain of its sweeps
-(`TauCeti.MoorePathFrom.endpoint_cone_apply`). This file makes that statement global on chains of
-the parameter space: for a chain `z` of `A`, the end points of the cone on the push-forward of `z`
-are the push-forward along the sweep of the cross product of the identity cube of the interval
-with `z`, reindexed along `1 + q = q + 1` (`TauCeti.MoorePathFrom.sweepChain`,
-`TauCeti.MoorePathFrom.map_endpoint_cone_map_eq_sweepChain`). The cone puts the new coordinate
-first, as the cross product with a factor of dimension one on the left does, so no sign appears.
+({name}`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension`): read through the
+end point, the cone on a chain of $`P_b X` along the truncation contraction is the chain of its
+sweeps ({name}`TauCeti.MoorePathFrom.endpoint_cone_apply`). This file makes that statement global on
+chains of the parameter space: for a chain $`z` of $`A`, the end points of the cone on the
+push-forward of $`z` are the push-forward along the sweep of the cross product of the identity cube
+of the interval with $`z`, reindexed along $`1 + q = q + 1`
+({forward}`TauCeti.MoorePathFrom.sweepChain`,
+{forward}`TauCeti.MoorePathFrom.map_endpoint_cone_map_eq_sweepChain`). The cone puts the new
+coordinate first, as the cross product with a factor of dimension one on the left does, so no sign
+appears.
 
-So the suspension of the class of a cycle of loops pushed forward from `A` is minus the class of
-its swept cross product, a chain of `X` built from `A` and the interval alone
-(`TauCeti.MoorePathFrom.isCubicalRepresentative_sweepChain_neg_cubicalHomologySuspension`). This
-is how the suspension of the evaluated chain of a space of trajectories is compared with the
+So the suspension of the class of a cycle of loops pushed forward from $`A` is minus the class of
+its swept cross product, a chain of $`X` built from $`A` and the interval alone
+({forward}`TauCeti.MoorePathFrom.isCubicalRepresentative_sweepChain_neg_cubicalHomologySuspension`).
+This is how the suspension of the evaluated chain of a space of trajectories is compared with the
 fundamental class of the space the trajectories sweep out.
 
 ## Main definitions
 
-* `TauCeti.MoorePathFrom.sweep f`: the sweep `I × A → X` of a family `f` of Moore paths. It
-  starts at `b` and ends at the end points of the paths (`TauCeti.MoorePathFrom.sweep_apply_zero`,
-  `TauCeti.MoorePathFrom.sweep_apply_one`), so a family of loops is swept from `b` to `b`.
-* `TauCeti.MoorePathFrom.sweepChain k f q`: the swept cross product `z ↦ (sweep f)_*([I] × z)` on
-  chains of `A`.
+* {forward}`TauCeti.MoorePathFrom.sweep` of $`f`: the sweep $`I \times A \to X` of a family $`f` of
+  Moore paths. It starts at $`b` and ends at the end points of the paths
+  ({forward}`TauCeti.MoorePathFrom.sweep_apply_zero`,
+  {forward}`TauCeti.MoorePathFrom.sweep_apply_one`), so a family of loops is swept from $`b` to
+  $`b`.
+* {forward}`TauCeti.MoorePathFrom.sweepChain` applied to $`k`, $`f` and $`q`: the swept cross
+  product $`z \mapsto \operatorname{sweep}(f)_*([I] \times z)` on chains of $`A`.
 
 ## Main results
 
-* `TauCeti.MoorePathFrom.map_endpoint_cone_map_eq_sweepChain`: the end points of the cone on a
-  pushed-forward chain are its swept cross product.
-* `TauCeti.MoorePathFrom.isCubicalRepresentative_sweepChain_neg_cubicalHomologySuspension`: the
-  swept cross product of a pushed-forward cycle of loops represents minus its suspension.
+* {forward}`TauCeti.MoorePathFrom.map_endpoint_cone_map_eq_sweepChain`: the end points of the cone
+  on a pushed-forward chain are its swept cross product.
+* {forward}`TauCeti.MoorePathFrom.isCubicalRepresentative_sweepChain_neg_cubicalHomologySuspension`:
+  the swept cross product of a pushed-forward cycle of loops represents minus its suspension.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter IV.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4 (the path-loop fibration of the
@@ -76,8 +83,9 @@ namespace MoorePathFrom
 
 variable {X : Type u} [TopologicalSpace X] {b : X} {A : Type u} [TopologicalSpace A]
 
-/-- **The sweep of a family of Moore paths** `f : A → P_b X`: at `(t, a)` it is the point of the
-path `f a` at the time `t · length (f a)`, the interval being read as the lifted one-cube. -/
+/-- *The sweep of a family of Moore paths* $`f : A \to P_b X`: at $`(t, a)` it is the point of the
+path $`f(a)` at the time $`t \cdot \operatorname{length}(f(a))`, the interval being read as the
+lifted one-cube. -/
 def sweep (f : C(A, MoorePathFrom X b)) : C(ULift.{u} (I^(Fin 1)) × A, X) where
   toFun q := (f q.2).toMoorePath
     (unitInterval.toNNReal (q.1.down 0) * (f q.2).toMoorePath.length)
@@ -96,7 +104,7 @@ theorem sweep_apply (f : C(A, MoorePathFrom X b)) (y : ULift.{u} (I^(Fin 1))) (a
       (f a).toMoorePath (unitInterval.toNNReal (y.down 0) * (f a).toMoorePath.length) :=
   (rfl)
 
-/-- At the start of the interval, the sweep is at the base point `b` of the paths. -/
+/-- At the start of the interval, the sweep is at the base point {lean}`b` of the paths. -/
 theorem sweep_apply_zero (f : C(A, MoorePathFrom X b)) (a : A) : sweep f (⟨0⟩, a) = b := by
   simp only [sweep_apply, Pi.zero_apply, unitInterval.toNNReal_zero, zero_mul]
   exact ((f a).toMoorePath.source_def.symm).trans (f a).source
@@ -107,13 +115,13 @@ theorem sweep_apply_one (f : C(A, MoorePathFrom X b)) (a : A) :
   simp only [sweep_apply, Pi.one_apply, unitInterval.toNNReal_one, one_mul]
   exact ((f a).toMoorePath.target_def.symm).trans (endpoint_apply (f a)).symm
 
-/-- The sweep of a family of loops ends at the base point `b`, as it starts. -/
+/-- The sweep of a family of loops ends at the base point {lean}`b`, as it starts. -/
 theorem sweep_toMoorePathFrom_comp_apply_one (g : C(A, MooreLoopSpace X b)) (a : A) :
     sweep (MooreLoopSpace.toMoorePathFrom.comp g) (⟨1⟩, a) = b := by
   rw [sweep_apply_one, ContinuousMap.comp_apply, MooreLoopSpace.endpoint_toMoorePathFrom]
 
 /-- On a cube, the end points of the cone along the truncation contraction are the sweep of the
-cross product with the identity cube of the interval, reindexed along `1 + q = q + 1`. -/
+cross product with the identity cube of the interval, reindexed along $`1 + q = q + 1`. -/
 private theorem endpoint_comp_cone_comp_eq_cast_sweep_comp_crossProduct
     (f : C(A, MoorePathFrom X b)) {q : ℕ} (c : SingularCube A q) :
     (endpoint X b).comp (SingularCube.cone truncateHomotopy (f.comp c)) =
@@ -130,15 +138,16 @@ private theorem endpoint_comp_cone_comp_eq_cast_sweep_comp_crossProduct
 
 variable (k : Type u) [CommRing k]
 
-/-- **The swept cross product** of a family `f : A → P_b X` of Moore paths, on chains of `A`: the
-push-forward along the sweep of `f` of the cross product `[I] × z` of the identity cube of the
-interval with a chain `z` of dimension `q`, reindexed along `1 + q = q + 1`. -/
+/-- *The swept cross product* of a family $`f : A \to P_b X` of Moore paths, on chains of {lean}`A`:
+the push-forward along the sweep of {lean}`f` of the cross product $`[I] \times z` of the identity
+cube of the interval with a chain $`z` of dimension {lean}`q`, reindexed along $`1 + q = q + 1`. -/
 def sweepChain (f : C(A, MoorePathFrom X b)) (q : ℕ) :
     NormalizedCubicalChain A k q →ₗ[k] NormalizedCubicalChain X k (q + 1) :=
   NormalizedCubicalChain.cast k (add_comm 1 q) ∘ₗ NormalizedCubicalChain.map k (sweep f) (1 + q) ∘ₗ
     NormalizedCubicalChain.crossProduct _ A k 1 q (NormalizedCubicalChain.ofCube _ k (upCube.{u} 1))
 
-/-- The swept cross product of `z` is the push-forward along the sweep of `[I] × z`, reindexed. -/
+/-- The swept cross product of {lean}`z` is the push-forward along the sweep of $`[I] \times z`,
+reindexed. -/
 theorem sweepChain_apply (f : C(A, MoorePathFrom X b)) {q : ℕ} (z : NormalizedCubicalChain A k q) :
     sweepChain k f q z =
       NormalizedCubicalChain.cast k (add_comm 1 q)
@@ -147,8 +156,9 @@ theorem sweepChain_apply (f : C(A, MoorePathFrom X b)) {q : ℕ} (z : Normalized
             (NormalizedCubicalChain.ofCube _ k (upCube.{u} 1)) z)) :=
   (rfl)
 
-/-- On a cube `c`, the swept cross product is the class of the cube
-`(t, d) ↦ f (c d) (t · length (f (c d)))`, the end points of the cone on `f ∘ c`. -/
+/-- On a cube {lean}`c`, the swept cross product is the class of the cube
+$`(t, d) \mapsto f(c(d))(t \cdot \operatorname{length}(f(c(d))))`, the end points of the cone on
+$`f \circ c`. -/
 @[simp]
 theorem sweepChain_ofCube (f : C(A, MoorePathFrom X b)) {q : ℕ} (c : SingularCube A q) :
     sweepChain k f q (NormalizedCubicalChain.ofCube A k c) =
@@ -158,10 +168,11 @@ theorem sweepChain_ofCube (f : C(A, MoorePathFrom X b)) {q : ℕ} (c : SingularC
     NormalizedCubicalChain.map_ofCube, NormalizedCubicalChain.cast_ofCube,
     endpoint_comp_cone_comp_eq_cast_sweep_comp_crossProduct]
 
-/-- **The end points of the cone on a pushed-forward chain are its swept cross product.** For a
-family `f : A → P_b X` of Moore paths and a chain `z` of `A` of dimension `q`, the end points of the
-cone on `f_* z` along the truncation contraction of `P_b X` are the push-forward along the sweep of
-`f` of the cross product `[I] × z` of the identity cube of the interval with `z`. -/
+/-- *The end points of the cone on a pushed-forward chain are its swept cross product.* For a family
+$`f : A \to P_b X` of Moore paths and a chain {lean}`z` of {lean}`A` of dimension {lean}`q`, the end
+points of the cone on $`f_* z` along the truncation contraction of $`P_b X` are the push-forward
+along the sweep of {lean}`f` of the cross product $`[I] \times z` of the identity cube of the
+interval with {lean}`z`. -/
 theorem map_endpoint_cone_map_eq_sweepChain (f : C(A, MoorePathFrom X b)) {q : ℕ}
     (z : NormalizedCubicalChain A k q) :
     NormalizedCubicalChain.map k (endpoint X b) (q + 1)
@@ -175,11 +186,11 @@ theorem map_endpoint_cone_map_eq_sweepChain (f : C(A, MoorePathFrom X b)) {q : �
     rw [sweepChain_ofCube, NormalizedCubicalChain.map_ofCube, NormalizedCubicalChain.cone_ofCube,
       NormalizedCubicalChain.map_ofCube]
 
-/-- **The swept cross product of a pushed-forward cycle of loops represents minus its suspension.**
-For a family `g : A → Ω_b X` of Moore loops and a chain `z` of `A` of dimension `q + 1` whose
-push-forward is a cycle `w` of the loops, the swept cross product of `z` for the corresponding
-family of paths represents minus the homology suspension of the class of `w` in
-`H_{q+2}(X, {b})`. -/
+/-- *The swept cross product of a pushed-forward cycle of loops represents minus its suspension.*
+For a family $`g : A \to \Omega_b X` of Moore loops and a chain {lean}`z` of {lean}`A` of dimension
+$`q + 1` whose push-forward is a cycle {lean}`w` of the loops, the swept cross product of {lean}`z`
+for the corresponding family of paths represents minus the homology suspension of the class of
+{lean}`w` in $`H_{q+2}(X, \{b\})`. -/
 theorem isCubicalRepresentative_sweepChain_neg_cubicalHomologySuspension
     (g : C(A, MooreLoopSpace X b)) {q : ℕ} (z : NormalizedCubicalChain A k (q + 1))
     (w : ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).cycles (q + 1))

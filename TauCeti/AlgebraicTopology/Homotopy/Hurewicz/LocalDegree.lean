@@ -10,37 +10,42 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
 public import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hurewicz classes of spheres detected by a fibre
 
-A generalized loop `p : Iⁿ⁺² → Sⁿ⁺²` of a sphere has a Hurewicz class generating the top integral
-homology `Hₙ₊₂(Sⁿ⁺²; ℤ)` as soon as its pointed map `GenLoop.toSphere p : Sⁿ⁺² → Sⁿ⁺²` covers some
-nonempty open set `V` bijectively, that is, every point of `V` has exactly one preimage
-(`GenLoop.isIso_hurewicz_of_bijOn_toSphere`). Away from `V` the loop may fold and overlap
+A generalized loop $`p : I^{n+2} \to S^{n+2}` of a sphere has a Hurewicz class generating the top
+integral homology $`H_{n+2}(S^{n+2}; \mathbb{Z})` as soon as its pointed map
+$`\operatorname{toSphere}(p) : S^{n+2} \to S^{n+2}` covers some nonempty open set $`V` bijectively,
+that is, every point of $`V` has exactly one preimage
+({forward}`GenLoop.isIso_hurewicz_of_bijOn_toSphere`). Away from $`V` the loop may fold and overlap
 arbitrarily.
 
-This extends `GenLoop.isIso_hurewicz_of_bijective_toSphere`, where `V` is the whole sphere, to the
-cubes met in practice when loops are concatenated or transported along paths: their pieces retrace
-arcs and cover only part of the sphere once. The proof reads the degree of the pointed map at a
-point of `V`. A continuous map of compact Hausdorff spaces is closed, so it restricts to a
-homeomorphism from the preimage of `V` onto `V` (`IsClosedMap.isLocalHomeomorphOn_preimage`); the
-local index at the single preimage of a point of `V` is therefore `±1`, and so is the degree. A
-self-map of the sphere of degree `±1` induces an isomorphism on top homology, and the Hurewicz
-class of `p` is the image under it of the class of the tautological loop
-(`GenLoop.hurewicz_eq_hurewicz_sphereGenLoop_comp`), which generates.
+This extends {name}`GenLoop.isIso_hurewicz_of_bijective_toSphere`, where $`V` is the whole sphere,
+to the cubes met in practice when loops are concatenated or transported along paths: their pieces
+retrace arcs and cover only part of the sphere once. The proof reads the degree of the pointed map
+at a point of $`V`. A continuous map of compact Hausdorff spaces is closed, so it restricts to a
+homeomorphism from the preimage of $`V` onto $`V`
+({name}`IsClosedMap.isLocalHomeomorphOn_preimage`); the local index at the single preimage of a
+point of $`V` is therefore $`\pm1`, and so is the degree. A self-map of the sphere of degree $`\pm1`
+induces an isomorphism on top homology, and the Hurewicz class of $`p` is the image under it of the
+class of the tautological loop ({name}`GenLoop.hurewicz_eq_hurewicz_sphereGenLoop_comp`), which
+generates.
 
 The sphere has dimension at least two, so that it is simply connected and the orientations needed
 for the degree exist without further hypotheses.
 
 ## Main results
 
-* `GenLoop.isIso_hurewicz_of_bijOn_toSphere`: a generalized loop of `Sⁿ⁺²` that covers a nonempty
-  open set bijectively has a Hurewicz class generating `Hₙ₊₂(Sⁿ⁺²; ℤ)`.
+* {forward}`GenLoop.isIso_hurewicz_of_bijOn_toSphere`: a generalized loop of $`S^{n+2}` that covers
+  a nonempty open set bijectively has a Hurewicz class generating $`H_{n+2}(S^{n+2}; \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Proposition 2.30 (the degree of a map of spheres as a sum of local degrees), and
   Section 4.2 (the Hurewicz map).
 -/
@@ -54,10 +59,11 @@ namespace GenLoop
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
-/-- **A generalized loop of a sphere covering an open set once has a generating Hurewicz class.**
-Let `E` have dimension `n + 3`, and let `p` be a generalized loop of the unit sphere `Sⁿ⁺²` of `E`.
-If the pointed map `GenLoop.toSphere p` sends the preimage of a nonempty open set `V` bijectively
-onto `V`, then the integral Hurewicz class of `p` is an isomorphism `ℤ ≅ Hₙ₊₂(Sⁿ⁺²; ℤ)`. -/
+/-- *A generalized loop of a sphere covering an open set once has a generating Hurewicz class.* Let
+{lean}`E` have dimension $`n + 3`, and let {lean}`p` be a generalized loop of the unit sphere
+$`S^{n+2}` of {lean}`E`. If the pointed map {lean}`GenLoop.toSphere p` sends the preimage of a
+nonempty open set {lean}`V` bijectively onto {lean}`V`, then the integral Hurewicz class of
+{lean}`p` is an isomorphism $`\mathbb{Z} \cong H_{n+2}(S^{n+2}; \mathbb{Z})`. -/
 theorem isIso_hurewicz_of_bijOn_toSphere (hE : finrank ℝ E = n + 3) {x : sphere (0 : E) 1}
     (p : Ω^ (Fin (n + 2)) (sphere (0 : E) 1) x) {V : Set (sphere (0 : E) 1)} (hV : IsOpen V)
     (hVne : V.Nonempty) (hp : Set.BijOn (toSphere p) (toSphere p ⁻¹' V) V) :

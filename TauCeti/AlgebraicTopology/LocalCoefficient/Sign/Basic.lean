@@ -9,70 +9,77 @@ public import Mathlib.Algebra.Module.ULift
 public import TauCeti.AlgebraicTopology.LocalCoefficient
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
 import TauCeti.LinearAlgebra.Pi.SignChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign local system of a covering with an involution
 
-Let `p : E → X` be a covering map and `σ : E → E` a continuous map over `X`, typically the deck
-involution of a double cover. Over each point `x` consider the `R`-module of functions `f` on the
-fibre `p ⁻¹' {x}` that change sign under `σ`, that is `f (σ e) = -f e`
-(`TauCeti.signFiber`). Monodromy commutes with `σ`, so precomposition with monodromy along the
-inverse path transports these modules along path classes, and they form a local coefficient system
-(`IsCoveringMap.signLocalSystem`), whose fibres are identified with these modules by
-`IsCoveringMap.signLocalSystemObjEquiv`.
+Let $`p : E \to X` be a covering map and $`\sigma : E \to E` a continuous map over $`X`, typically
+the deck involution of a double cover. Over each point $`x` consider the $`R`-module of functions
+$`f` on the fibre {forward_lean}`p ⁻¹' {x}` that change sign under $`\sigma`, that is
+$`f(\sigma(e)) = -f(e)` ({forward}`TauCeti.signFiber`). Monodromy commutes with $`\sigma`, so
+precomposition with monodromy along the inverse path transports these modules along path classes,
+and they form a local coefficient system ({forward}`IsCoveringMap.signLocalSystem`), whose fibres
+are identified with these modules by {forward}`IsCoveringMap.signLocalSystemObjEquiv`.
 
-When the fibres of `p` are the pairs `{e, σ e}` with `σ e ≠ e`, evaluation at either point of a
-fibre identifies its sign module with `R` (`TauCeti.signFiberEquiv`), and evaluation at the other
-point gives the negative of that identification. Transport along a path sends evaluation at a
-point to evaluation at the endpoint of its lift
-(`IsCoveringMap.signLocalSystemObjEquiv_map_apply_monodromy`). Monodromy follows continuous
-sections (`IsCoveringMap.monodromy_section`), so a continuous section of such a double cover
-trivializes the sign local system (`IsCoveringMap.signLocalSystemIsoOfSection`). More generally, a
-map `f` over `X` from a double cover to another one, intertwining their involutions, is a bijection
-on each fibre, so precomposition with `f` identifies their sign local systems
-(`IsCoveringMap.signLocalSystemIsoOfMap`): monodromy commutes with `f`. If `2 = 0` in `R`, a
-function on a fibre changing sign under `σ` is constant on it
-(`TauCeti.apply_eq_of_mem_signFiber_of_two_eq_zero`), so the sign local system of such a double
-cover is constant even without a section (`IsCoveringMap.signLocalSystemIsoOfTwoEqZero`).
+When the fibres of $`p` are the pairs $`\{e, \sigma(e)\}` with $`\sigma e \ne e`, evaluation at
+either point of a fibre identifies its sign module with $`R` ({forward}`TauCeti.signFiberEquiv`),
+and evaluation at the other point gives the negative of that identification. Transport along a path
+sends evaluation at a point to evaluation at the endpoint of its lift
+({forward}`IsCoveringMap.signLocalSystemObjEquiv_map_apply_monodromy`). Monodromy follows continuous
+sections ({name}`IsCoveringMap.monodromy_section`), so a continuous section of such a double cover
+trivializes the sign local system ({forward}`IsCoveringMap.signLocalSystemIsoOfSection`). More
+generally, a map $`f` over $`X` from a double cover to another one, intertwining their involutions,
+is a bijection on each fibre, so precomposition with $`f` identifies their sign local systems
+({forward}`IsCoveringMap.signLocalSystemIsoOfMap`): monodromy commutes with $`f`. If $`2 = 0` in
+$`R`, a function on a fibre changing sign under $`\sigma` is constant on it
+({forward}`TauCeti.apply_eq_of_mem_signFiber_of_two_eq_zero`), so the sign local system of such a
+double cover is constant even without a section
+({forward}`IsCoveringMap.signLocalSystemIsoOfTwoEqZero`).
 
-For the orientation double cover of a real vector bundle `E` with integral coefficients this is
-the orientation local system `o(E)`: its fibre over `b` is a copy of `ℤ` whose two generators are
-the two orientations of `E_b`, and an orientation of the bundle trivializes it.
+For the orientation double cover of a real vector bundle $`E` with integral coefficients this is the
+orientation local system $`o(E)`: its fibre over $`b` is a copy of $`\mathbb{Z}` whose two
+generators are the two orientations of $`E_b`, and an orientation of the bundle trivializes it.
 
 ## Main definitions
 
-* `TauCeti.signFiber`: the functions on a fibre that change sign under `σ`.
-* `TauCeti.antisymmetrize`: for an involution `σ`, the map sending a formal sum `f` of points of a
-  fibre to the function `e ↦ f e - f (σ e)`.
-* `TauCeti.signFiberEquiv`: for a double cover, evaluation at a point of the fibre.
-* `IsCoveringMap.signLocalSystem`: these modules as a local coefficient system.
-* `IsCoveringMap.signLocalSystemObjEquiv`: the fibres of the sign local system are the modules
-  `TauCeti.signFiber`.
-* `IsCoveringMap.signLocalSystemIsoOfSection`: the trivialization given by a continuous section.
-* `TauCeti.signFiberComapEquiv`: for a map of double covers, precomposition on the sign modules.
-* `IsCoveringMap.signLocalSystemIsoOfMap`: the isomorphism of sign local systems induced by a map
-  of double covers.
-* `IsCoveringMap.signLocalSystemIsoOfTwoEqZero`: the trivialization when `2 = 0` in `R`.
+* {forward}`TauCeti.signFiber`: the functions on a fibre that change sign under $`\sigma`.
+* {forward}`TauCeti.antisymmetrize`: for an involution $`\sigma`, the map sending a formal sum $`f`
+  of points of a fibre to the function $`e \mapsto f(e) - f(\sigma(e))`.
+* {forward}`TauCeti.signFiberEquiv`: for a double cover, evaluation at a point of the fibre.
+* {forward}`IsCoveringMap.signLocalSystem`: these modules as a local coefficient system.
+* {forward}`IsCoveringMap.signLocalSystemObjEquiv`: the fibres of the sign local system are the
+  modules {forward}`TauCeti.signFiber`.
+* {forward}`IsCoveringMap.signLocalSystemIsoOfSection`: the trivialization given by a continuous
+  section.
+* {forward}`TauCeti.signFiberComapEquiv`: for a map of double covers, precomposition on the sign
+  modules.
+* {forward}`IsCoveringMap.signLocalSystemIsoOfMap`: the isomorphism of sign local systems induced by
+  a map of double covers.
+* {forward}`IsCoveringMap.signLocalSystemIsoOfTwoEqZero`: the trivialization when $`2 = 0` in $`R`.
 
 ## Main results
 
-* `TauCeti.sum_eq_zero_of_mem_signFiber` and `TauCeti.mem_signFiber_of_sum_eq_zero`: for a double
-  cover, the functions on a finite fibre changing sign under `σ` are those whose values sum to zero.
-* `TauCeti.apply_eq_of_mem_signFiber_of_two_eq_zero`: for a double cover and `2 = 0` in `R`, a
-  function on a fibre changing sign under `σ` is constant.
-* `IsCoveringMap.signLocalSystemObjEquiv_map_apply_monodromy`: transport along a path evaluated
-  at the endpoint of a lift is the original function evaluated at its starting point.
-* `IsCoveringMap.monodromyRepresentation_signLocalSystem_eq_one` and
-  `IsCoveringMap.monodromyRepresentation_signLocalSystem_eq_neg_one`: for a double cover, a loop
-  acts by `1` when its lift starting at `e` closes up and by `-1` when that lift ends at `σ e`;
-  every loop does one or the other
-  (`IsCoveringMap.monodromyRepresentation_signLocalSystem_eq_one_or_eq_neg_one`).
+* {forward}`TauCeti.sum_eq_zero_of_mem_signFiber` and
+  {forward}`TauCeti.mem_signFiber_of_sum_eq_zero`: for a double cover, the functions on a finite
+  fibre changing sign under $`\sigma` are those whose values sum to zero.
+* {forward}`TauCeti.apply_eq_of_mem_signFiber_of_two_eq_zero`: for a double cover and $`2 = 0` in
+  $`R`, a function on a fibre changing sign under $`\sigma` is constant.
+* {forward}`IsCoveringMap.signLocalSystemObjEquiv_map_apply_monodromy`: transport along a path
+  evaluated at the endpoint of a lift is the original function evaluated at its starting point.
+* {forward}`IsCoveringMap.monodromyRepresentation_signLocalSystem_eq_one` and
+  {forward}`IsCoveringMap.monodromyRepresentation_signLocalSystem_eq_neg_one`: for a double cover, a
+  loop acts by $`1` when its lift starting at $`e` closes up and by $`-1` when that lift ends at
+  $`\sigma e`; every loop does one or the other
+  ({forward}`IsCoveringMap.monodromyRepresentation_signLocalSystem_eq_one_or_eq_neg_one`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficient systems as functors out of the
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficient systems as functors out of the
   fundamental groupoid, and the orientation system of a manifold).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover of a vector bundle).
 -/
 
@@ -88,8 +95,9 @@ namespace TauCeti
 
 variable (R : Type u) [Ring R] {E : Type w} {X : Type*} {p : E → X}
 
-/-- The functions on the fibre of `p` over `x` that change sign under the map `σ` over `X`:
-those `f` with `f (σ e) = -f e`. It is the kernel of `f ↦ f ∘ σ + f`. -/
+/-- The functions on the fibre of {lean}`p` over {lean}`x` that change sign under the map {lean}`σ`
+over {lean}`X`: those $`f` with $`f(\sigma(e)) = -f(e)`. It is the kernel of
+$`f \mapsto f \circ \sigma + f`. -/
 def signFiber (σ : E → E) (hσ : p ∘ σ = p) (x : X) : Submodule R (p ⁻¹' {x} → R) :=
   LinearMap.ker (LinearMap.funLeft R R (Function.fiberMap σ hσ x) + LinearMap.id)
 
@@ -102,9 +110,9 @@ theorem mem_signFiber_iff {σ : E → E} {hσ : p ∘ σ = p} {x : X} {f : p ⁻
     LinearMap.funLeft_apply, Pi.neg_apply, add_eq_zero_iff_eq_neg]
 
 variable (R) in
-/-- Antisymmetrization on the fibre of `p` over `x` for an involution `σ` over `X`: a formal sum
-`f` of points of the fibre goes to the function `e ↦ f e - f (σ e)`, which changes sign under
-`σ`. -/
+/-- Antisymmetrization on the fibre of {lean}`p` over {lean}`x` for an involution {lean}`σ` over
+{lean}`X`: a formal sum $`f` of points of the fibre goes to the function
+$`e \mapsto f(e) - f(\sigma(e))`, which changes sign under {lean}`σ`. -/
 def antisymmetrize {σ : E → E} (hσ : p ∘ σ = p) (hσσ : Function.Involutive σ) (x : X) :
     ((p ⁻¹' {x}) →₀ R) →ₗ[R] signFiber R σ hσ x :=
   LinearMap.codRestrict (signFiber R σ hσ x)
@@ -112,7 +120,7 @@ def antisymmetrize {σ : E → E} (hσ : p ∘ σ = p) (hσσ : Function.Involut
     fun f ↦ mem_signFiber_iff.2 fun e ↦ by
       simp [Function.fiberMap_fiberMap_of_involutive hσσ hσ]
 
-/-- Antisymmetrization evaluated at a point `e` of the fibre is `f e - f (σ e)`. -/
+/-- Antisymmetrization evaluated at a point {lean}`e` of the fibre is $`f(e) - f(\sigma(e))`. -/
 @[simp]
 theorem coe_antisymmetrize_apply {σ : E → E} (hσ : p ∘ σ = p) (hσσ : Function.Involutive σ)
     (x : X) (f : (p ⁻¹' {x}) →₀ R) (e : p ⁻¹' {x}) :
@@ -136,8 +144,9 @@ private theorem signFiber_eval_bijective {x : X} (e : p ⁻¹' {x}) :
   · exact .inl (Subtype.ext h)
   · exact .inr (Subtype.ext (h.trans (Function.fiberMap_apply_coe σ hσ x e).symm))
 
-/-- When the fibres of `p` are the pairs `{e, σ e}` with `σ e ≠ e`, evaluation at a point `e` of
-the fibre over `x` identifies the functions changing sign under `σ` with `R`. -/
+/-- When the fibres of {lean}`p` are the pairs $`\{e, \sigma(e)\}` with {lean}`σ e ≠ e`, evaluation
+at a point {lean}`e` of the fibre over {lean}`x` identifies the functions changing sign under
+{lean}`σ` with {lean}`R`. -/
 def signFiberEquiv {x : X} (e : p ⁻¹' {x}) : signFiber R σ hσ x ≃ₗ[R] R :=
   LinearEquiv.ofBijective ((LinearMap.proj e).comp (signFiber R σ hσ x).subtype)
     (signFiber_eval_bijective hfix hfib e)
@@ -147,21 +156,23 @@ theorem signFiberEquiv_apply {x : X} (e : p ⁻¹' {x}) (f : signFiber R σ hσ 
     signFiberEquiv hfix hfib e f = (f : p ⁻¹' {x} → R) e :=
   (rfl)
 
-/-- Evaluation at the other point of the fibre is the negative of evaluation at `e`. It has high
-priority so that `simp` applies it before unfolding the evaluation by `signFiberEquiv_apply`. -/
+/-- Evaluation at the other point of the fibre is the negative of evaluation at {lean}`e`. It has
+high priority so that {tactic}`simp` applies it before unfolding the evaluation by
+{name}`signFiberEquiv_apply`. -/
 @[simp high]
 theorem signFiberEquiv_fiberMap {x : X} (e : p ⁻¹' {x}) (f : signFiber R σ hσ x) :
     signFiberEquiv hfix hfib (Function.fiberMap σ hσ x e) f = -signFiberEquiv hfix hfib e f := by
   simp [mem_signFiber_iff.1 f.property]
 
-/-- The function changing sign under `σ` with value `r` at `e`, evaluated at `e`. -/
+/-- The function changing sign under {lean}`σ` with value {lean}`r` at {lean}`e`, evaluated at
+{lean}`e`. -/
 @[simp]
 theorem signFiberEquiv_symm_apply_self {x : X} (e : p ⁻¹' {x}) (r : R) :
     ((signFiberEquiv (hσ := hσ) hfix hfib e).symm r : p ⁻¹' {x} → R) e = r :=
   (signFiberEquiv_apply hfix hfib e _).symm.trans (LinearEquiv.apply_symm_apply _ r)
 
-/-- The function changing sign under `σ` with value `r` at `e`, evaluated at the other point of
-the fibre. -/
+/-- The function changing sign under {lean}`σ` with value {lean}`r` at {lean}`e`, evaluated at the
+other point of the fibre. -/
 @[simp]
 theorem signFiberEquiv_symm_apply_fiberMap {x : X} (e : p ⁻¹' {x}) (r : R) :
     ((signFiberEquiv (hσ := hσ) hfix hfib e).symm r : p ⁻¹' {x} → R)
@@ -181,8 +192,8 @@ theorem sum_eq_zero_of_mem_signFiber (hσσ : Function.Involutive σ) {x : X}
     (fun e _ ↦ Function.fiberMap_fiberMap_of_involutive hσσ hσ x e)
 
 include hfix hfib in
-/-- When every fibre of `p` is a pair `{e, σ e}` with `σ e ≠ e`, a function on a finite fibre whose
-values sum to zero changes sign under `σ`. -/
+/-- When every fibre of {lean}`p` is a pair $`\{e, \sigma(e)\}` with $`\sigma e \ne e`, a function
+on a finite fibre whose values sum to zero changes sign under {lean}`σ`. -/
 theorem mem_signFiber_of_sum_eq_zero {x : X} [Fintype (p ⁻¹' {x})] {g : p ⁻¹' {x} → R}
     (hg : ∑ e, g e = 0) : g ∈ signFiber R σ hσ x := by
   classical
@@ -197,9 +208,9 @@ theorem mem_signFiber_of_sum_eq_zero {x : X} [Fintype (p ⁻¹' {x})] {g : p ⁻
   exact eq_neg_of_add_eq_zero_right hg
 
 include hfib in
-/-- When every fibre of `p` is a pair `{e, σ e}` and `2 = 0` in `R`, a function on a fibre that
-changes sign under `σ` is constant: since `-1 = 1` in `R`, changing sign under `σ` is the same as
-being invariant under it. -/
+/-- When every fibre of {lean}`p` is a pair $`\{e, \sigma(e)\}` and $`2 = 0` in {lean}`R`, a
+function on a fibre that changes sign under {lean}`σ` is constant: since $`-1 = 1` in {lean}`R`,
+changing sign under {lean}`σ` is the same as being invariant under it. -/
 theorem apply_eq_of_mem_signFiber_of_two_eq_zero (h2 : (2 : R) = 0) {x : X}
     {f : p ⁻¹' {x} → R} (hf : f ∈ signFiber R σ hσ x) (e e' : p ⁻¹' {x}) : f e' = f e := by
   rcases hfib e e' (e'.property.trans e.property.symm) with h | h
@@ -217,8 +228,9 @@ variable {F : Type*} {q : F → X} {σ : E → E} {hσ : p ∘ σ = p} {τ : F �
 
 include hfστ in
 variable (R) in
-/-- Precomposition with a map over `X` intertwining `σ` and `τ` carries the functions on a fibre of
-`q` changing sign under `τ` to the functions on the fibre of `p` changing sign under `σ`. -/
+/-- Precomposition with a map over {lean}`X` intertwining {lean}`σ` and {lean}`τ` carries the
+functions on a fibre of {lean}`q` changing sign under {lean}`τ` to the functions on the fibre of
+{lean}`p` changing sign under {lean}`σ`. -/
 def signFiberComap (x : X) : signFiber R τ hτ x →ₗ[R] signFiber R σ hσ x :=
   ((LinearMap.funLeft R R (Function.fiberMap f hf x)).comp
     (signFiber R τ hτ x).subtype).codRestrict _ fun g ↦ mem_signFiber_iff.2 fun e ↦ by
@@ -237,9 +249,9 @@ variable (hfixτ : ∀ e, τ e ≠ e) (hfib : ∀ e e', p e' = p e → e' = e �
 
 include hfixτ hfib hfibτ hsurj in
 variable (R) in
-/-- For a map of double covers over `X` intertwining the involutions, precomposition identifies the
-functions on a fibre of `q` changing sign under `τ` with those on the fibre of `p` changing sign
-under `σ` (`TauCeti.signFiberComap`). -/
+/-- For a map of double covers over {lean}`X` intertwining the involutions, precomposition
+identifies the functions on a fibre of {lean}`q` changing sign under {lean}`τ` with those on the
+fibre of {lean}`p` changing sign under {lean}`σ` ({name}`TauCeti.signFiberComap`). -/
 def signFiberComapEquiv (x : X) : signFiber R τ hτ x ≃ₗ[R] signFiber R σ hσ x := by
   refine LinearEquiv.ofBijective (signFiberComap R hf hfστ x) ⟨fun g₁ g₂ h ↦ ?_, fun g ↦ ?_⟩
   all_goals
@@ -264,8 +276,8 @@ theorem coe_signFiberComapEquiv_apply {x : X} (g : signFiber R τ hτ x) (e : p 
       (g : q ⁻¹' {x} → R) (Function.fiberMap f hf x e) :=
   (rfl)
 
-/-- The inverse of precomposition with a map of double covers takes, at the image of `e`, the value
-at `e`. -/
+/-- The inverse of precomposition with a map of double covers takes, at the image of {lean}`e`, the
+value at {lean}`e`. -/
 @[simp]
 theorem coe_signFiberComapEquiv_symm_apply_fiberMap {x : X} (g : signFiber R σ hσ x)
     (e : p ⁻¹' {x}) :
@@ -283,11 +295,11 @@ variable {E : Type w} [TopologicalSpace E] {X : TopCat.{v}} {p : E → X}
 
 variable (R : Type u) [Ring R]
 
-/-- The sign local system of a covering `p` with a continuous map `σ` over the base: its fibre over
-`x` is the module `TauCeti.signFiber` of functions on the fibre of `p` that change sign under `σ`
-(`IsCoveringMap.signLocalSystemObjEquiv`), and a path class transports such a function by
-precomposition with monodromy along the inverse path. For the deck involution of a double cover,
-each fibre is a copy of `R` (`TauCeti.signFiberEquiv`). -/
+/-- The sign local system of a covering {lean}`p` with a continuous map {lean}`σ` over the base: its
+fibre over $`x` is the module {name}`TauCeti.signFiber` of functions on the fibre of {lean}`p` that
+change sign under {lean}`σ` ({forward}`IsCoveringMap.signLocalSystemObjEquiv`), and a path class
+transports such a function by precomposition with monodromy along the inverse path. For the deck
+involution of a double cover, each fibre is a copy of {lean}`R` ({name}`TauCeti.signFiberEquiv`). -/
 def signLocalSystem (hp : IsCoveringMap p) (σ : C(E, E)) (hσ : p ∘ σ = p) :
     TauCeti.LocalCoefficientSystem.{u, v, max w u} R X where
   obj x := ModuleCat.of R (TauCeti.signFiber R σ hσ x.as)
@@ -307,8 +319,8 @@ def signLocalSystem (hp : IsCoveringMap p) (σ : C(E, E)) (hσ : p ∘ σ = p) :
 
 variable {R} (hp : IsCoveringMap p) (σ : C(E, E)) (hσ : p ∘ σ = p)
 
-/-- The fibre of the sign local system over `x` is the module of functions on the fibre of `p`
-changing sign under `σ`. -/
+/-- The fibre of the sign local system over {lean}`x` is the module of functions on the fibre of
+{lean}`p` changing sign under {lean}`σ`. -/
 def signLocalSystemObjEquiv (x : FundamentalGroupoid X) :
     (hp.signLocalSystem R σ hσ).obj x ≃ₗ[R] TauCeti.signFiber R σ hσ x.as :=
   LinearEquiv.refl R _
@@ -322,8 +334,8 @@ theorem signLocalSystemObjEquiv_map_apply {x y : FundamentalGroupoid X} (γ : x 
       (hp.signLocalSystemObjEquiv σ hσ x f : p ⁻¹' {x.as} → R) (hp.monodromy (inv γ) e) :=
   (rfl)
 
-/-- Transport along a path, evaluated at the endpoint of the lift starting at `e`, is the
-original function evaluated at `e`. -/
+/-- Transport along a path, evaluated at the endpoint of the lift starting at {lean}`e`, is the
+original function evaluated at {lean}`e`. -/
 theorem signLocalSystemObjEquiv_map_apply_monodromy {x y : FundamentalGroupoid X} (γ : x ⟶ y)
     (f : (hp.signLocalSystem R σ hσ).obj x) (e : p ⁻¹' {x.as}) :
     (hp.signLocalSystemObjEquiv σ hσ y (((hp.signLocalSystem R σ hσ).map γ).hom f) :
@@ -338,8 +350,9 @@ section DoubleCover
 variable {σ hσ} (hfix : ∀ e, σ e ≠ e) (hfib : ∀ e e', p e' = p e → e' = e ∨ e' = σ e)
   (s : C(X, E)) (hs : ∀ x, s x ∈ p ⁻¹' {x})
 
-/-- A continuous section `s` of a double cover whose sheets are exchanged by `σ` trivializes the
-sign local system: over `x`, the isomorphism with the constant system evaluates at `s x`. -/
+/-- A continuous section {lean}`s` of a double cover whose sheets are exchanged by {lean}`σ`
+trivializes the sign local system: over $`x`, the isomorphism with the constant system evaluates at
+$`s(x)`. -/
 def signLocalSystemIsoOfSection :
     hp.signLocalSystem R σ hσ ≅
       (TauCeti.LocalCoefficientSystem.constantFunctor X).obj (ModuleCat.of R (ULift.{w} R)) :=
@@ -359,8 +372,8 @@ theorem signLocalSystemIsoOfSection_hom_app_apply (x : FundamentalGroupoid X)
       ULift.up ((hp.signLocalSystemObjEquiv σ hσ x f : p ⁻¹' {x.as} → R) ⟨s x.as, hs x.as⟩) :=
   (rfl)
 
-/-- The inverse of the trivialization sends `r` to the function changing sign under `σ` with value
-`r` at `s x`. -/
+/-- The inverse of the trivialization sends {lean}`r` to the function changing sign under {lean}`σ`
+with value {lean}`r` at $`s(x)`. -/
 @[simp]
 theorem signLocalSystemIsoOfSection_inv_app_apply (x : FundamentalGroupoid X) (r : R) :
     (hp.signLocalSystemObjEquiv σ hσ x
@@ -369,8 +382,8 @@ theorem signLocalSystemIsoOfSection_inv_app_apply (x : FundamentalGroupoid X) (r
         p ⁻¹' {x.as} → R) ⟨s x.as, hs x.as⟩ = r :=
   TauCeti.signFiberEquiv_symm_apply_self hfix hfib _ r
 
-/-- The inverse of the trivialization sends `r` to a function whose value at the other point of
-the fibre over `x` is `-r`. -/
+/-- The inverse of the trivialization sends {lean}`r` to a function whose value at the other point
+of the fibre over {lean}`x` is $`-r`. -/
 @[simp]
 theorem signLocalSystemIsoOfSection_inv_app_apply_fiberMap (x : FundamentalGroupoid X) (r : R) :
     (hp.signLocalSystemObjEquiv σ hσ x
@@ -381,12 +394,12 @@ theorem signLocalSystemIsoOfSection_inv_app_apply_fiberMap (x : FundamentalGroup
 
 variable (hsurj : Function.Surjective p) (h2 : (2 : R) = 0)
 
-/-- **The sign local system in characteristic two.** If `2 = 0` in `R`, the sign local system of a
-double cover whose sheets are exchanged by `σ` is constant, with no section needed: a function on
-a fibre changing sign under `σ` is then constant on the fibre
-(`TauCeti.apply_eq_of_mem_signFiber_of_two_eq_zero`), and over `x` the isomorphism with the
+/-- *The sign local system in characteristic two.* If $`2 = 0` in {lean}`R`, the sign local system
+of a double cover whose sheets are exchanged by {lean}`σ` is constant, with no section needed: a
+function on a fibre changing sign under {lean}`σ` is then constant on the fibre
+({name}`TauCeti.apply_eq_of_mem_signFiber_of_two_eq_zero`), and over $`x` the isomorphism with the
 constant system takes its value at any point of the fibre
-(`IsCoveringMap.signLocalSystemIsoOfTwoEqZero_hom_app_apply`). -/
+({forward}`IsCoveringMap.signLocalSystemIsoOfTwoEqZero_hom_app_apply`). -/
 def signLocalSystemIsoOfTwoEqZero :
     hp.signLocalSystem R σ hσ ≅
       (TauCeti.LocalCoefficientSystem.constantFunctor X).obj (ModuleCat.of R (ULift.{w} R)) :=
@@ -402,8 +415,8 @@ def signLocalSystemIsoOfTwoEqZero :
         (hp.monodromy (inv γ) ⟨(hsurj y.as).choose, (hsurj y.as).choose_spec⟩)
 
 -- Not `simp`: the point `e` of the fibre appears only on the right-hand side.
-/-- The trivialization of the sign local system in characteristic two evaluates at any point `e`
-of the fibre over `x`. -/
+/-- The trivialization of the sign local system in characteristic two evaluates at any point
+{lean}`e` of the fibre over {lean}`x`. -/
 theorem signLocalSystemIsoOfTwoEqZero_hom_app_apply (x : FundamentalGroupoid X)
     (f : (hp.signLocalSystem R σ hσ).obj x) (e : p ⁻¹' {x.as}) :
     (ModuleCat.Hom.hom (B := ModuleCat.of R (ULift.{w} R))
@@ -411,8 +424,8 @@ theorem signLocalSystemIsoOfTwoEqZero_hom_app_apply (x : FundamentalGroupoid X)
       ULift.up ((hp.signLocalSystemObjEquiv σ hσ x f : p ⁻¹' {x.as} → R) e) :=
   congrArg ULift.up (TauCeti.apply_eq_of_mem_signFiber_of_two_eq_zero hfib h2 f.property e _)
 
-/-- The inverse of the trivialization of the sign local system in characteristic two sends `r` to
-the constant function with value `r` on the fibre over `x`. -/
+/-- The inverse of the trivialization of the sign local system in characteristic two sends {lean}`r`
+to the constant function with value {lean}`r` on the fibre over {lean}`x`. -/
 @[simp]
 theorem signLocalSystemIsoOfTwoEqZero_inv_app_apply (x : FundamentalGroupoid X) (r : R)
     (e : p ⁻¹' {x.as}) :
@@ -435,8 +448,8 @@ variable {σ hσ} (hfix : ∀ e, σ e ≠ e) (hfib : ∀ e e', p e' = p e → e'
 
 include hfix hfib
 
-/-- A loop at `x` whose lift starting at `e` closes up acts trivially on the sign local system of a
-double cover. -/
+/-- A loop at {lean}`x` whose lift starting at {lean}`e` closes up acts trivially on the sign local
+system of a double cover. -/
 theorem monodromyRepresentation_signLocalSystem_eq_one {x : X} {g : FundamentalGroup X x}
     {e : p ⁻¹' {x}} (he : hp.monodromy g.asHom e = e) :
     monodromyRepresentation (hp.signLocalSystem R σ hσ) x g = 1 := by
@@ -444,8 +457,8 @@ theorem monodromyRepresentation_signLocalSystem_eq_one {x : X} {g : FundamentalG
   apply ((hp.signLocalSystemObjEquiv σ hσ _).trans (TauCeti.signFiberEquiv hfix hfib e)).injective
   simpa [he] using hp.signLocalSystemObjEquiv_map_apply_monodromy σ hσ g.asHom f e
 
-/-- A loop at `x` whose lift starting at `e` ends at `σ e` acts by `-1` on the sign local system of
-a double cover. -/
+/-- A loop at {lean}`x` whose lift starting at {lean}`e` ends at {lean}`σ e` acts by $`-1` on the
+sign local system of a double cover. -/
 theorem monodromyRepresentation_signLocalSystem_eq_neg_one {x : X} {g : FundamentalGroup X x}
     {e : p ⁻¹' {x}} (he : hp.monodromy g.asHom e = Function.fiberMap σ hσ x e) :
     monodromyRepresentation (hp.signLocalSystem R σ hσ) x g = -1 := by
@@ -456,7 +469,7 @@ theorem monodromyRepresentation_signLocalSystem_eq_neg_one {x : X} {g : Fundamen
   rw [he, TauCeti.mem_signFiber_iff.1 (hp.signLocalSystemObjEquiv σ hσ _ _).property] at h
   simpa [neg_eq_iff_eq_neg] using h
 
-/-- Every loop at `x` acts by `1` or by `-1` on the sign local system of a double cover. -/
+/-- Every loop at {lean}`x` acts by $`1` or by $`-1` on the sign local system of a double cover. -/
 theorem monodromyRepresentation_signLocalSystem_eq_one_or_eq_neg_one {x : X}
     (g : FundamentalGroup X x) :
     monodromyRepresentation (hp.signLocalSystem R σ hσ) x g = 1 ∨
@@ -482,11 +495,11 @@ variable {F : Type w} [TopologicalSpace F] {q : F → X} (hq : IsCoveringMap q) 
   (hfixτ : ∀ e, τ e ≠ e) (hfib : ∀ e e', p e' = p e → e' = e ∨ e' = σ e)
   (hfibτ : ∀ e e', q e' = q e → e' = e ∨ e' = τ e) (hsurj : Function.Surjective p)
 
-/-- **A map of double covers identifies their sign local systems.** Let `f` be a map over `X` from
-a double cover `p` to a double cover `q`, intertwining the involutions `σ` and `τ` exchanging the
-two points of each fibre, and let the fibres of `p` be nonempty. Then precomposition with `f`
-(`TauCeti.signFiberComapEquiv`) is an isomorphism from the sign local system of `τ` to that of
-`σ`: monodromy commutes with `f`. -/
+/-- *A map of double covers identifies their sign local systems.* Let {lean}`f` be a map over
+{lean}`X` from a double cover {lean}`p` to a double cover {lean}`q`, intertwining the involutions
+{lean}`σ` and {lean}`τ` exchanging the two points of each fibre, and let the fibres of {lean}`p` be
+nonempty. Then precomposition with {lean}`f` ({name}`TauCeti.signFiberComapEquiv`) is an isomorphism
+from the sign local system of {lean}`τ` to that of {lean}`σ`: monodromy commutes with {lean}`f`. -/
 def signLocalSystemIsoOfMap : hq.signLocalSystem R τ hτ ≅ hp.signLocalSystem R σ hσ :=
   NatIso.ofComponents
     (fun x ↦ (hq.signLocalSystemObjEquiv τ hτ x ≪≫ₗ
@@ -509,7 +522,7 @@ theorem signLocalSystemObjEquiv_signLocalSystemIsoOfMap_hom_app_apply
   (rfl)
 
 /-- The inverse of the isomorphism of sign local systems induced by a map of double covers takes,
-at the image of `e`, the value at `e`. -/
+at the image of {lean}`e`, the value at {lean}`e`. -/
 @[simp]
 theorem signLocalSystemObjEquiv_signLocalSystemIsoOfMap_inv_app_apply_fiberMap
     (x : FundamentalGroupoid X) (g : (hp.signLocalSystem R σ hσ).obj x) (e : p ⁻¹' {x.as}) :

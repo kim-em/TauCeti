@@ -8,19 +8,22 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.Slice
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Join
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.IteratedSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting cocones under families of cones in a quasicategory
 
-Let `p : K ⟶ C` be a diagram in a quasicategory. Restricting a family of cones over `p` along a
-right anodyne extension, for example to the last vertex of a simplex, does not change the cocones
-`SSet.slice.under` under it: the restriction is a trivial fibration (`SSet.slice.under.rlp_map`,
-`SSet.slice.under.rlp_δ_zero`). Dually for cones over families of cocones
-(`SSet.coslice.over.rlp_map`, `SSet.coslice.over.rlp_δ_one`).
+Let $`p : K \longrightarrow C` be a diagram in a quasicategory. Restricting a family of cones over
+$`p` along a right anodyne extension, for example to the last vertex of a simplex, does not change
+the cocones {name}`SSet.slice.under` under it: the restriction is a trivial fibration
+({forward}`SSet.slice.under.rlp_map`, {forward}`SSet.slice.under.rlp_δ_zero`). Dually for cones over
+families of cocones ({forward}`SSet.coslice.over.rlp_map`, {forward}`SSet.coslice.over.rlp_δ_one`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.9 and §2.1.2.
+* J. Lurie, _Higher Topos Theory_, §1.2.9 and §2.1.2.
 -/
 
 public section

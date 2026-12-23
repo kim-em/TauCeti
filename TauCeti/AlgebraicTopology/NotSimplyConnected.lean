@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
 
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of a space not being simply connected
@@ -16,28 +19,28 @@ import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 A space whose fundamental group at some basepoint is nontrivial is not simply connected, and a
 non-simply-connected space inherits the standard topological obstructions: it is not
 contractible, and it is not homotopy equivalent (in particular, not homeomorphic) to any simply
-connected space — for instance to any real topological vector space, such as `ℝ`.
+connected space — for instance to any real topological vector space, such as $`\mathbb{R}`.
 
 These facts use the space only through the (non-)triviality of its fundamental group, so they are
-stated once here for an arbitrary space and then specialised to concrete spaces such as circles
-and real projective spaces. Non-simple-connectivity follows because a simply connected space
-has a subsingleton fundamental group; the homotopy-equivalence statements consume Mathlib's
-transfer of `SimplyConnectedSpace` along a homotopy equivalence
-(`ContinuousMap.HomotopyEquiv.simplyConnectedSpace`) and the contractibility of a real
-topological vector space (`RealTopologicalVectorSpace.contractibleSpace`). A homeomorphism `e`
-is turned into a homotopy equivalence by `e.toHomotopyEquiv`.
+stated once here for an arbitrary space and then specialised to concrete spaces such as circles and
+real projective spaces. Non-simple-connectivity follows because a simply connected space has a
+subsingleton fundamental group; the homotopy-equivalence statements consume Mathlib's transfer of
+{name}`SimplyConnectedSpace` along a homotopy equivalence
+({name}`ContinuousMap.HomotopyEquiv.simplyConnectedSpace`) and the contractibility of a real
+topological vector space ({name}`RealTopologicalVectorSpace.contractibleSpace`). A homeomorphism
+$`e` is turned into a homotopy equivalence by {name}`Homeomorph.toHomotopyEquiv` (applied to $`e`).
 
 ## Main declarations
 
-* `TauCeti.not_simplyConnectedSpace_of_nontrivial_fundamentalGroup`: a space with a nontrivial
-  fundamental group at some basepoint is not simply connected.
-* `TauCeti.simplyConnectedSpace_iff_forall_subsingleton_fundamentalGroup`: conversely, a path
-  connected space with trivial fundamental groups is simply connected.
-* `TauCeti.not_contractibleSpace_of_not_simplyConnectedSpace`: a non-simply-connected space is
-  not contractible.
-* `TauCeti.isEmpty_homotopyEquiv_of_not_simplyConnectedSpace`,
-  `TauCeti.isEmpty_homotopyEquiv_real_of_not_simplyConnectedSpace`: a non-simply-connected space
-  is not homotopy equivalent to a simply connected space, or to `ℝ`.
+* {forward}`TauCeti.not_simplyConnectedSpace_of_nontrivial_fundamentalGroup`: a space with a
+  nontrivial fundamental group at some basepoint is not simply connected.
+* {forward}`TauCeti.simplyConnectedSpace_iff_forall_subsingleton_fundamentalGroup`: conversely, a
+  path connected space with trivial fundamental groups is simply connected.
+* {forward}`TauCeti.not_contractibleSpace_of_not_simplyConnectedSpace`: a non-simply-connected space
+  is not contractible.
+* {forward}`TauCeti.isEmpty_homotopyEquiv_of_not_simplyConnectedSpace`,
+  {forward}`TauCeti.isEmpty_homotopyEquiv_real_of_not_simplyConnectedSpace`: a non-simply-connected
+  space is not homotopy equivalent to a simply connected space, or to $`\mathbb{R}`.
 -/
 
 public section
@@ -46,13 +49,13 @@ open scoped ContinuousMap
 
 namespace TauCeti
 
-/-- A space with a nontrivial fundamental group at some basepoint is **not simply connected**: a
+/-- A space with a nontrivial fundamental group at some basepoint is *not simply connected*: a
 simply connected space has a subsingleton fundamental group. -/
 theorem not_simplyConnectedSpace_of_nontrivial_fundamentalGroup {X : Type*} [TopologicalSpace X]
     (x : X) [Nontrivial (FundamentalGroup X x)] : ¬ SimplyConnectedSpace X :=
   fun _ => false_of_nontrivial_of_subsingleton (FundamentalGroup X x)
 
-/-- **Simple connectedness from the fundamental groups.** A space is simply connected exactly when
+/-- *Simple connectedness from the fundamental groups.* A space is simply connected exactly when
 it is path connected and its fundamental group at every basepoint is trivial. -/
 theorem simplyConnectedSpace_iff_forall_subsingleton_fundamentalGroup {X : Type*}
     [TopologicalSpace X] :
@@ -62,13 +65,13 @@ theorem simplyConnectedSpace_iff_forall_subsingleton_fundamentalGroup {X : Type*
   exact simply_connected_iff_loops_nullhomotopic.2
     ⟨inferInstance, fun x => subsingleton_fundamentalGroup_iff.1 (h x)⟩
 
-/-- A **not simply connected** space is **not contractible**: a contractible space is simply
+/-- A *not simply connected* space is *not contractible*: a contractible space is simply
 connected. -/
 theorem not_contractibleSpace_of_not_simplyConnectedSpace {X : Type*} [TopologicalSpace X]
     (h : ¬ SimplyConnectedSpace X) : ¬ ContractibleSpace X :=
   fun _ => h inferInstance
 
-/-- A **not simply connected** space is not homotopy equivalent (in particular, not
+/-- A *not simply connected* space is not homotopy equivalent (in particular, not
 homeomorphic) to any simply connected space, since simple connectivity transfers along homotopy
 equivalences. -/
 theorem isEmpty_homotopyEquiv_of_not_simplyConnectedSpace {X : Type*} [TopologicalSpace X]
@@ -76,8 +79,8 @@ theorem isEmpty_homotopyEquiv_of_not_simplyConnectedSpace {X : Type*} [Topologic
     IsEmpty (X ≃ₕ Y) :=
   ⟨fun e => h e.simplyConnectedSpace⟩
 
-/-- A **not simply connected** space is not homotopy equivalent (in particular, not
-homeomorphic) to the real line: `ℝ` is contractible, hence simply connected. -/
+/-- A *not simply connected* space is not homotopy equivalent (in particular, not
+homeomorphic) to the real line: $`\mathbb{R}` is contractible, hence simply connected. -/
 theorem isEmpty_homotopyEquiv_real_of_not_simplyConnectedSpace {X : Type*} [TopologicalSpace X]
     (h : ¬ SimplyConnectedSpace X) : IsEmpty (X ≃ₕ ℝ) :=
   isEmpty_homotopyEquiv_of_not_simplyConnectedSpace h ℝ

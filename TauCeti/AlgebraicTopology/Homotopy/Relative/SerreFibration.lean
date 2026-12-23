@@ -7,60 +7,67 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Basic
 public import TauCeti.Topology.Homotopy.SerreFibration.RelativeCube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homotopy sets of preimage pairs under a Serre fibration
 
-Let `p : E → B` be a Serre fibration, `A ⊆ B` and `e ∈ p⁻¹(A)`. Then `p` induces a bijection
+Let $`p : E \to B` be a Serre fibration, $`A \subseteq B` and $`e \in p^{-1}(A)`. Then $`p` induces
+a bijection
 
-`π_{n+1}(E, p⁻¹(A), e) → π_{n+1}(B, A, p e)`
+$`\pi_{n+1}(E, p^{-1}(A), e) \to \pi_{n+1}(B, A, p e)`
 
-of relative homotopy sets for every `n ≥ 0`
-(`TauCeti.TopCat.relHomotopyGroup_map_bijective_of_mem_serreFibrations`). For `A = {b}` this is
-Hatcher's Theorem 4.41, `π_{n+1}(E, F, e) ≅ π_{n+1}(B, b, b)` for the fibre `F = p⁻¹(b)`, through
-which the exact sequence of the pair `(E, F)` becomes the homotopy exact sequence of the fibration.
+of relative homotopy sets for every $`n \ge 0`
+({forward}`TauCeti.TopCat.relHomotopyGroup_map_bijective_of_mem_serreFibrations`). For $`A = \{b\}`
+this is Hatcher's Theorem 4.41, $`\pi_{n+1}(E, F, e) \cong \pi_{n+1}(B, b, b)` for the fibre
+$`F = p^{-1}(b)`, through which the exact sequence of the pair $`(E, F)` becomes the homotopy exact
+sequence of the fibration.
 
 Both halves are proved by relative cube lifting:
 
-* **surjectivity**: a relative cube `q : I × Iⁿ → B` of `(B, A, p e)` is constant at `p e` on the
-  face `{1} × Iⁿ` and on the sides. Lifting it from the constant map at `e` there gives a cube of
-  `E` that is constant at `e` there, and whose free face `{0} × Iⁿ` lies over `A`, that is, in
-  `p⁻¹(A)` (`TauCeti.TopCat.relHomotopyGroup_map_surjective_of_mem_serreFibrations`);
-* **injectivity**: if the images of two relative cubes `γ₀`, `γ₁` of `(E, p⁻¹(A), e)` are
-  homotopic through relative cubes, the homotopy lifts to one from `γ₀` to `γ₁` that stays at `e`
-  on the face `{1} × Iⁿ` and on the sides
-  (`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`). On the free face it lies over
-  `A`, so it is a homotopy through relative cubes of `(E, p⁻¹(A), e)`
-  (`TauCeti.TopCat.relHomotopyGroup_map_injective_of_mem_serreFibrations`).
+* *surjectivity*: a relative cube $`q : I \times I^n \to B` of $`(B, A, p(e))` is constant at
+  $`p(e)` on the face $`\{1\} \times I^n` and on the sides. Lifting it from the constant map at $`e`
+  there gives a cube of $`E` that is constant at $`e` there, and whose free face $`\{0\} \times I^n`
+  lies over $`A`, that is, in $`p^{-1}(A)`
+  ({forward}`TauCeti.TopCat.relHomotopyGroup_map_surjective_of_mem_serreFibrations`);
+* *injectivity*: if the images of two relative cubes $`\gamma_0`, $`\gamma_1` of
+  $`(E, p^{-1}(A), e)` are homotopic through relative cubes, the homotopy lifts to one from
+  $`\gamma_0` to $`\gamma_1` that stays at $`e` on the face $`\{1\} \times I^n` and on the sides
+  ({name}`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`). On the free face it lies
+  over $`A`, so it is a homotopy through relative cubes of $`(E, p^{-1}(A), e)`
+  ({forward}`TauCeti.TopCat.relHomotopyGroup_map_injective_of_mem_serreFibrations`).
 
-So for every `n ≥ 0`, `π_{n+1}(E, p⁻¹(A), e)` is trivial exactly when `π_{n+1}(B, A, p e)` is;
-the direction from `B` to `E` is
-`TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`. Likewise, if every
-point of `B` is joined by a path to a point of `A`, every point of `E` is joined by a path to a
-point of `p⁻¹(A)` (`TauCeti.TopCat.exists_joined_preimage_of_mem_serreFibrations`). Together, a
-Serre fibration pulls `n`-connected pairs `(B, A)` back to `n`-connected pairs `(E, p⁻¹(A))`: the
-pair `(E, p⁻¹(A))` is at least as highly connected as `(B, A)`. For the skeleta `Xⁱ ⊆ Xⁱ⁺¹` of a
-CW complex this says that the pairs `(p⁻¹(Xⁱ⁺¹), p⁻¹(Xⁱ))` of the skeletal filtration of a
-fibration over `X` are `i`-connected, which is what places the first page of its spectral sequence
-in nonnegative fibre degrees.
+So for every $`n \ge 0`, $`\pi_{n+1}(E, p^{-1}(A), e)` is trivial exactly when
+$`\pi_{n+1}(B, A, p e)` is; the direction from $`B` to $`E` is
+{forward}`TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`. Likewise,
+if every point of $`B` is joined by a path to a point of $`A`, every point of $`E` is joined by a
+path to a point of $`p^{-1}(A)`
+({forward}`TauCeti.TopCat.exists_joined_preimage_of_mem_serreFibrations`). Together, a Serre
+fibration pulls $`n`-connected pairs $`(B, A)` back to $`n`-connected pairs $`(E, p^{-1}(A))`: the
+pair $`(E, p^{-1}(A))` is at least as highly connected as $`(B, A)`. For the skeleta
+$`X^i \subseteq X^{i+1}` of a CW complex this says that the pairs $`(p^{-1}(X^{i+1}), p^{-1}(X^i))`
+of the skeletal filtration of a fibration over $`X` are $`i`-connected, which is what places the
+first page of its spectral sequence in nonnegative fibre degrees.
 
 ## Main definitions
 
-* `TauCeti.TopCat.preimageBasedPairHom`: `p` as a morphism of based pairs
-  `(E, p⁻¹(A), e) ⟶ (B, A, p e)`.
+* {forward}`TauCeti.TopCat.preimageBasedPairHom`: $`p` as a morphism of based pairs
+  $`(E, p^{-1}(A), e) \longrightarrow (B, A, p e)`.
 
 ## Main results
 
-* `TauCeti.TopCat.relHomotopyGroup_map_bijective_of_mem_serreFibrations`: a Serre fibration
-  induces bijections `π_{n+1}(E, p⁻¹(A), e) → π_{n+1}(B, A, p e)`.
-* `TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`:
-  `π_{n+1}(E, p⁻¹(A), e)` is trivial when `π_{n+1}(B, A, p e)` is.
-* `TauCeti.TopCat.exists_joined_preimage_of_mem_serreFibrations`: points of `E` are joined to
-  `p⁻¹(A)` when points of `B` are joined to `A`.
+* {forward}`TauCeti.TopCat.relHomotopyGroup_map_bijective_of_mem_serreFibrations`: a Serre fibration
+  induces bijections $`\pi_{n+1}(E, p^{-1}(A), e) \to \pi_{n+1}(B, A, p e)`.
+* {forward}`TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`:
+  $`\pi_{n+1}(E, p^{-1}(A), e)` is trivial when $`\pi_{n+1}(B, A, p e)` is.
+* {forward}`TauCeti.TopCat.exists_joined_preimage_of_mem_serreFibrations`: points of $`E` are joined
+  to $`p^{-1}(A)` when points of $`B` are joined to $`A`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.2, Theorem 4.41 and its proof (relative homotopy groups of a fibration and of its
   base).
 -/
@@ -79,7 +86,8 @@ namespace TopCat
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B}
 
 variable (p) in
-/-- The map `p : E ⟶ B` as a morphism of based pairs `(E, p⁻¹(A), e) ⟶ (B, A, p e)`. -/
+/-- The map $`p : E \longrightarrow B` as a morphism of based pairs
+$`(E, p^{-1}(A), e) \longrightarrow (B, A, p e)`. -/
 def preimageBasedPairHom (A : Set B) (e : p ⁻¹' A) :
     (⟨TopPair.ofSubset (p ⁻¹' A), e⟩ : BasedTopPair) ⟶ ⟨TopPair.ofSubset A, ⟨p e, e.property⟩⟩ :=
   ⟨TopPair.ofSubsetMap p fun _ h ↦ h, Subtype.ext (TopPair.ofSubsetMap_snd_apply _ _ _)⟩
@@ -95,9 +103,10 @@ theorem preimageBasedPairHom_snd_apply (A : Set B) (e : p ⁻¹' A)
     (TopPair.Hom.snd (preimageBasedPairHom p A e).toTopPairHom x).val = p x.val :=
   TopPair.ofSubsetMap_snd_apply p _ x
 
-/-- **A Serre fibration induces surjections of relative homotopy sets.** For a Serre fibration
-`p : E ⟶ B`, `A ⊆ B` and `e ∈ p⁻¹(A)`, every class of `π_{n+1}(B, A, p e)` is the image of a class
-of `π_{n+1}(E, p⁻¹(A), e)`, where `n` is the cardinality of `N`. -/
+/-- *A Serre fibration induces surjections of relative homotopy sets.* For a Serre fibration
+$`p : E \longrightarrow B`, $`A \subseteq B` and $`e \in p^{-1}(A)`, every class of
+$`\pi_{n+1}(B, A, p e)` is the image of a class of $`\pi_{n+1}(E, p^{-1}(A), e)`, where $`n` is the
+cardinality of {lean}`N`. -/
 theorem relHomotopyGroup_map_surjective_of_mem_serreFibrations (hp : serreFibrations p)
     {N : Type v} [Finite N] (A : Set B) (e : p ⁻¹' A) :
     Function.Surjective (RelHomotopyGroup.map (N := N) (preimageBasedPairHom p A e)) := by
@@ -126,9 +135,10 @@ theorem relHomotopyGroup_map_surjective_of_mem_serreFibrations (hp : serreFibrat
     -- The relative cube built from `G` evaluates as the composite of `G` with the time reversal.
     exact (hpG _).trans (congrArg q.val (Prod.ext (symm_symm _) rfl))
 
-/-- **A Serre fibration induces injections of relative homotopy sets.** For a Serre fibration
-`p : E ⟶ B`, `A ⊆ B` and `e ∈ p⁻¹(A)`, two classes of `π_{n+1}(E, p⁻¹(A), e)` with the same image
-in `π_{n+1}(B, A, p e)` are equal, where `n` is the cardinality of `N`. -/
+/-- *A Serre fibration induces injections of relative homotopy sets.* For a Serre fibration
+$`p : E \longrightarrow B`, $`A \subseteq B` and $`e \in p^{-1}(A)`, two classes of
+$`\pi_{n+1}(E, p^{-1}(A), e)` with the same image in $`\pi_{n+1}(B, A, p e)` are equal, where $`n`
+is the cardinality of {lean}`N`. -/
 theorem relHomotopyGroup_map_injective_of_mem_serreFibrations (hp : serreFibrations p)
     {N : Type v} [Finite N] (A : Set B) (e : p ⁻¹' A) :
     Function.Injective (RelHomotopyGroup.map (N := N) (preimageBasedPairHom p A e)) := by
@@ -158,19 +168,20 @@ theorem relHomotopyGroup_map_injective_of_mem_serreFibrations (hp : serreFibrati
   rw [TopPair.range_ofSubset_map] at hF
   rwa [mem_preimage, hL]
 
-/-- **A Serre fibration induces bijections of relative homotopy sets** (Hatcher, Theorem 4.41).
-For a Serre fibration `p : E ⟶ B`, `A ⊆ B` and `e ∈ p⁻¹(A)`, the map
-`π_{n+1}(E, p⁻¹(A), e) → π_{n+1}(B, A, p e)` induced by `p` is a bijection, where `n` is the
-cardinality of `N`. -/
+/-- *A Serre fibration induces bijections of relative homotopy sets* (Hatcher, Theorem 4.41). For a
+Serre fibration $`p : E \longrightarrow B`, $`A \subseteq B` and $`e \in p^{-1}(A)`, the map
+$`\pi_{n+1}(E, p^{-1}(A), e) \to \pi_{n+1}(B, A, p e)` induced by {lean}`p` is a bijection, where
+$`n` is the cardinality of {lean}`N`. -/
 theorem relHomotopyGroup_map_bijective_of_mem_serreFibrations (hp : serreFibrations p)
     {N : Type v} [Finite N] (A : Set B) (e : p ⁻¹' A) :
     Function.Bijective (RelHomotopyGroup.map (N := N) (preimageBasedPairHom p A e)) :=
   ⟨relHomotopyGroup_map_injective_of_mem_serreFibrations hp A e,
     relHomotopyGroup_map_surjective_of_mem_serreFibrations hp A e⟩
 
-/-- **A Serre fibration pulls back trivial relative homotopy sets.** If `p : E ⟶ B` is a Serre
-fibration, `A ⊆ B` and `e ∈ p⁻¹(A)`, and the relative homotopy set `π_{n+1}(B, A, p e)` is
-trivial, then so is `π_{n+1}(E, p⁻¹(A), e)`, where `n` is the cardinality of `N`. -/
+/-- *A Serre fibration pulls back trivial relative homotopy sets.* If $`p : E \longrightarrow B` is
+a Serre fibration, $`A \subseteq B` and $`e \in p^{-1}(A)`, and the relative homotopy set
+$`\pi_{n+1}(B, A, p e)` is trivial, then so is $`\pi_{n+1}(E, p^{-1}(A), e)`, where $`n` is the
+cardinality of {lean}`N`. -/
 theorem subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations (hp : serreFibrations p)
     {N : Type v} [Finite N] {A : Set B} (e : p ⁻¹' A)
     (h : Subsingleton (RelHomotopyGroup N ⟨TopPair.ofSubset A, ⟨p e, e.property⟩⟩)) :
@@ -178,9 +189,9 @@ theorem subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations (hp : serr
   haveI := h
   (relHomotopyGroup_map_injective_of_mem_serreFibrations hp A e).subsingleton
 
-/-- **A Serre fibration pulls back path-connectedness to a subspace.** If `p : E ⟶ B` is a Serre
-fibration and every point of `B` is joined by a path to a point of `A ⊆ B`, then every point of
-`E` is joined by a path to a point of `p⁻¹(A)`. -/
+/-- *A Serre fibration pulls back path-connectedness to a subspace.* If $`p : E \longrightarrow B`
+is a Serre fibration and every point of {lean}`B` is joined by a path to a point of
+$`A \subseteq B`, then every point of {lean}`E` is joined by a path to a point of $`p^{-1}(A)`. -/
 theorem exists_joined_preimage_of_mem_serreFibrations (hp : serreFibrations p) {A : Set B}
     (h : ∀ b : B, ∃ a ∈ A, Joined b a) (x : E) : ∃ y ∈ p ⁻¹' A, Joined x y := by
   obtain ⟨a, ha, ⟨γ⟩⟩ := h (p x)

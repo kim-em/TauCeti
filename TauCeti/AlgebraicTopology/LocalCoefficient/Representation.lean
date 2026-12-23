@@ -11,72 +11,88 @@ public import TauCeti.CategoryTheory.Groupoid.ConnectedFunctor
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local system of a representation of the fundamental group
 
-On a path-connected pointed space `(X, x)`, every representation `ρ` of `π₁(X, x)` on an
-`R`-module `V` is the monodromy representation of a local system: every fiber is `V`, and a path
-class from `y` to `z` acts by `ρ` of the loop at `x` obtained by closing it up with chosen paths
-from `x` to `y` and to `z`.  The chosen path at `x` itself is the constant one, so the monodromy at
-`x` is `ρ` on the nose (`monodromyRepresentation_ofRepresentation`).  Conversely, every local
-system `L` is the local system of its monodromy representation at `x`, up to an isomorphism which
-is the identity at `x` (`ofRepresentationMonodromyIso`), so `ofRepresentation` inverts the
+On a path-connected pointed space $`(X, x)`, every representation $`\rho` of $`\pi_1(X, x)` on an
+$`R`-module $`V` is the monodromy representation of a local system: every fiber is $`V`, and a path
+class from $`y` to $`z` acts by $`\rho` of the loop at $`x` obtained by closing it up with chosen
+paths from $`x` to $`y` and to $`z`. The chosen path at $`x` itself is the constant one, so the
+monodromy at $`x` is $`\rho` on the nose
+({forward (full := TauCeti.LocalCoefficientSystem.monodromyRepresentation_ofRepresentation)}`monodromyRepresentation_ofRepresentation`).
+Conversely, every local system $`L` is the local system of its monodromy representation at $`x`, up
+to an isomorphism which is the identity at $`x`
+({forward (full := TauCeti.LocalCoefficientSystem.ofRepresentationMonodromyIso)}`ofRepresentationMonodromyIso`),
+so {forward (full := TauCeti.LocalCoefficientSystem.ofRepresentation)}`ofRepresentation` inverts the
 monodromy representation up to isomorphism.
 
-The construction is functorial. A linear map intertwining two representations induces the
-morphism of their local systems which is that map on every fiber (`ofRepresentationMap`), and it
-is the only morphism with that component at `x` (`eq_ofRepresentationMap`); conversely the
-component at `x` of any morphism of local systems intertwines the representations
-(`ofRepresentationHomEquiv`). An equivalence of representations induces an isomorphism of their
-local systems in the same way (`ofRepresentationIso`). On the category `Rep R π₁(X, x)` this is a
-fully faithful functor (`ofRepresentationFunctor`), essentially surjective because every local
-system is the local system of its monodromy, hence an equivalence. In particular it preserves
-limits and colimits, so a short exact sequence of representations gives a short exact sequence of
-local systems (`shortExact_map_ofRepresentationFunctor`). Composing with `Rep.resFunctor`
-gives the same for the local systems of representations of any group `G` pulled back along a
-homomorphism `π₁(X, x) →* G`, which is how the coefficients of group (co)homology of `G` become
-local systems on a space with fundamental group `G`. Pulling back the local system of `ρ` along a
-map `f : Z → X` sending `z` to `x` gives the local system of `ρ` restricted along the induced
-homomorphism `π₁(Z, z) →* π₁(X, x)` (`ofRepresentationPullbackIso`). The local system of a
-trivial representation on `V` is the constant system with fibre `V`
-(`ofRepresentationIsoConstantOfIsTrivial`).
+The construction is functorial. A linear map intertwining two representations induces the morphism
+of their local systems which is that map on every fiber
+({forward (full := TauCeti.LocalCoefficientSystem.ofRepresentationMap)}`ofRepresentationMap`), and
+it is the only morphism with that component at $`x`
+({forward (full := TauCeti.LocalCoefficientSystem.eq_ofRepresentationMap)}`eq_ofRepresentationMap`);
+conversely the component at $`x` of any morphism of local systems intertwines the representations
+({forward (full := TauCeti.LocalCoefficientSystem.ofRepresentationHomEquiv)}`ofRepresentationHomEquiv`).
+An equivalence of representations induces an isomorphism of their local systems in the same way
+({forward (full := TauCeti.LocalCoefficientSystem.ofRepresentationIso)}`ofRepresentationIso`). On
+the category $`\operatorname{Rep}(R, \pi_1(X, x))` this is a fully faithful functor
+({forward (full := TauCeti.LocalCoefficientSystem.ofRepresentationFunctor)}`ofRepresentationFunctor`),
+essentially surjective because every local system is the local system of its monodromy, hence an
+equivalence. In particular it preserves limits and colimits, so a short exact sequence of
+representations gives a short exact sequence of local systems
+({forward (full := TauCeti.LocalCoefficientSystem.shortExact_map_ofRepresentationFunctor)}`shortExact_map_ofRepresentationFunctor`).
+Composing with {name (scope := "Mathlib.RepresentationTheory.Rep.Res")}`Rep.resFunctor` gives the
+same for the local systems of representations of any group $`G` pulled back along a homomorphism
+$`\pi_1(X, x) \to G`, which is how the coefficients of group (co)homology of $`G` become local
+systems on a space with fundamental group $`G`. Pulling back the local system of $`\rho` along a map
+$`f : Z \to X` sending $`z` to $`x` gives the local system of $`\rho` restricted along the induced
+homomorphism $`\pi_1(Z, z) \to \pi_1(X, x)`
+({forward (full := TauCeti.LocalCoefficientSystem.ofRepresentationPullbackIso)}`ofRepresentationPullbackIso`).
+The local system of a trivial representation on $`V` is the constant system with fibre $`V`
+({forward (full := TauCeti.LocalCoefficientSystem.ofRepresentationIsoConstantOfIsTrivial)}`ofRepresentationIsoConstantOfIsTrivial`).
 
-The functor out of the fundamental groupoid is `TauCeti.Groupoid.functorOfEndHom`, which only
-uses that every point is joined to `x`.
+The functor out of the fundamental groupoid is {name}`TauCeti.Groupoid.functorOfEndHom`, which only
+uses that every point is joined to $`x`.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.pathFromBase`: the chosen path classes out of the basepoint.
-* `TauCeti.LocalCoefficientSystem.ofRepresentation`: the local system of a representation.
-* `TauCeti.LocalCoefficientSystem.ofRepresentationMap`: an intertwining map induces a morphism of
-  local systems.
-* `TauCeti.LocalCoefficientSystem.ofRepresentationHomEquiv`: morphisms between the local systems
-  of two representations are the intertwining maps.
-* `TauCeti.LocalCoefficientSystem.ofRepresentationIso`: equivalent representations have isomorphic
-  local systems.
-* `TauCeti.LocalCoefficientSystem.ofRepresentationFunctor`: the local system of a representation,
-  as a functor out of `Rep R π₁(X, x)`; it is an equivalence onto local systems on `X`.
-* `TauCeti.LocalCoefficientSystem.ofRepresentationMonodromyIso`: a local system is the local system
-  of its monodromy representation.
-* `TauCeti.LocalCoefficientSystem.ofRepresentationPullbackIso`: the pullback of the local system of
-  a representation along a pointed map is the local system of its restriction.
-* `TauCeti.LocalCoefficientSystem.ofRepresentationIsoConstantOfIsTrivial`: the local system of a
-  trivial representation is constant.
+* {forward}`TauCeti.LocalCoefficientSystem.pathFromBase`: the chosen path classes out of the
+  basepoint.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentation`: the local system of a representation.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentationMap`: an intertwining map induces a
+  morphism of local systems.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentationHomEquiv`: morphisms between the local
+  systems of two representations are the intertwining maps.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentationIso`: equivalent representations have
+  isomorphic local systems.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentationFunctor`: the local system of a
+  representation, as a functor out of $`\operatorname{Rep}(R, \pi_1(X, x))`; it is an equivalence
+  onto local systems on $`X`.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentationMonodromyIso`: a local system is the
+  local system of its monodromy representation.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentationPullbackIso`: the pullback of the local
+  system of a representation along a pointed map is the local system of its restriction.
+* {forward}`TauCeti.LocalCoefficientSystem.ofRepresentationIsoConstantOfIsTrivial`: the local system
+  of a trivial representation is constant.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.monodromyRepresentation_ofRepresentation`: its monodromy at the
-  basepoint is the given representation.
-* `TauCeti.LocalCoefficientSystem.eq_ofRepresentationMap`, `eq_ofRepresentationIso`: a morphism or
-  isomorphism of such local systems is determined by its component at the basepoint.
-* `TauCeti.LocalCoefficientSystem.shortExact_map_ofRepresentationFunctor`: short exact sequences
-  of representations give short exact sequences of local systems.
+* {forward}`TauCeti.LocalCoefficientSystem.monodromyRepresentation_ofRepresentation`: its monodromy
+  at the basepoint is the given representation.
+* {forward}`TauCeti.LocalCoefficientSystem.eq_ofRepresentationMap`,
+  {forward (full := TauCeti.LocalCoefficientSystem.eq_ofRepresentationIso)}`eq_ofRepresentationIso`:
+  a morphism or isomorphism of such local systems is determined by its component at the basepoint.
+* {forward}`TauCeti.LocalCoefficientSystem.shortExact_map_ofRepresentationFunctor`: short exact
+  sequences of representations give short exact sequences of local systems.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
-  1978, Chapter VI, §1 (local systems on a path-connected space and `π₁`-modules).
+* G. W. Whitehead, _Elements of Homotopy Theory_, Graduate Texts in Mathematics 61, Springer,
+  1978, Chapter VI, §1 (local systems on a path-connected space and $`\pi_1`-modules).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 2 and 7.
 -/
@@ -94,8 +110,8 @@ namespace TauCeti.LocalCoefficientSystem
 variable {X : TopCat.{v}} [PathConnectedSpace X] (x : X)
 
 /-- Chosen path classes out of the basepoint of a path-connected space, normalized to be the
-identity at the basepoint: a chosen path to `y` preceded by the inverse of the chosen loop at
-`x`. -/
+identity at the basepoint: a chosen path to {lean}`y` preceded by the inverse of the chosen loop at
+{lean}`x`. -/
 def pathFromBase (y : FundamentalGroupoid X) : FundamentalGroupoid.mk x ⟶ y :=
   inv (show FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x from
       (⟦PathConnectedSpace.somePath x x⟧ : Path.Homotopic.Quotient x x)) ≫
@@ -108,9 +124,10 @@ theorem pathFromBase_mk : pathFromBase x (FundamentalGroupoid.mk x) = 𝟙 _ :=
 
 variable {R : Type u} [Ring R] {V : Type w} [AddCommGroup V] [Module R V]
 
-/-- **The local system of a representation of the fundamental group**: on a path-connected space,
-every fiber is `V`, and a path class from `y` to `z` acts by `ρ` of the loop at `x` closed up by
-the chosen paths `pathFromBase x y` and `pathFromBase x z`. -/
+/-- *The local system of a representation of the fundamental group*: on a path-connected space,
+every fiber is {lean}`V`, and a path class from $`y` to $`z` acts by {lean}`ρ` of the loop at
+{lean}`x` closed up by the chosen paths {lean}`pathFromBase x` at $`y` and {lean}`pathFromBase x` at
+$`z`. -/
 -- Exposed so that the fibers are `V` by definition downstream: identifying the DG local system
 -- of this local system with a given module needs its carrier to be that module.
 @[expose] def ofRepresentation (ρ : Representation R (FundamentalGroup X x) V) :
@@ -120,7 +137,7 @@ the chosen paths `pathFromBase x y` and `pathFromBase x z`. -/
         Module.End R V →* End (ModuleCat.of R V)).comp ρ) ⋙
     Groupoid.singleObjFunctor (ModuleCat.of R V)
 
-/-- Every fiber of the local system of a representation on `V` is `V`. -/
+/-- Every fiber of the local system of a representation on {lean}`V` is {lean}`V`. -/
 @[simp]
 theorem ofRepresentation_obj (ρ : Representation R (FundamentalGroup X x) V)
     (y : FundamentalGroupoid X) : (ofRepresentation x ρ).obj y = ModuleCat.of R V :=
@@ -138,8 +155,8 @@ instance projective_ofRepresentation_obj [Module.Projective R V] {Y : Type v}
     Projective ((ofRepresentation (X := TopCat.of Y) y ρ).obj z) :=
   inferInstanceAs (Projective (ModuleCat.of R V))
 
-/-- A path class acts on the fibers, all equal to `V`, by `ρ` of the loop at the basepoint
-closed up by the chosen paths. -/
+/-- A path class acts on the fibers, all equal to {lean}`V`, by {lean}`ρ` of the loop at the
+basepoint closed up by the chosen paths. -/
 theorem ofRepresentation_map_apply (ρ : Representation R (FundamentalGroup X x) V)
     {y z : FundamentalGroupoid X} (p : y ⟶ z) (v : V) :
     (ofRepresentation x ρ).map p v =
@@ -154,14 +171,14 @@ theorem ofRepresentation_map_apply (ρ : Representation R (FundamentalGroup X x)
   -- `endRingEquiv.symm f` is `End.of (ModuleCat.ofHom f)` by definition, whose linear map is `f`.
   rfl
 
-/-- A loop at the basepoint acts on the fiber `V` by `ρ`. -/
+/-- A loop at the basepoint acts on the fiber {lean}`V` by {lean}`ρ`. -/
 @[simp]
 theorem ofRepresentation_map_asHom_apply (ρ : Representation R (FundamentalGroup X x) V)
     (g : FundamentalGroup X x) (v : V) : (ofRepresentation x ρ).map g.asHom v = ρ g v := by
   rw [ofRepresentation_map_apply, pathFromBase_mk, IsIso.inv_id, Category.id_comp,
     Category.comp_id]
 
-/-- **The monodromy of the local system of a representation is that representation.** -/
+/-- *The monodromy of the local system of a representation is that representation.* -/
 @[simp]
 theorem monodromyRepresentation_ofRepresentation
     (ρ : Representation R (FundamentalGroup X x) V) :
@@ -174,10 +191,10 @@ section Map
 variable {W : Type w} [AddCommGroup W] [Module R W] {ρ : Representation R (FundamentalGroup X x) V}
   {σ : Representation R (FundamentalGroup X x) W}
 
-/-- **An intertwining map of representations is a morphism of their local systems**: a linear map
-`f : V → W` intertwining `ρ` and `σ` is the morphism `ofRepresentation x ρ ⟶ ofRepresentation x σ`
-which is `f` on every fiber. It is the only morphism with component `f` at the basepoint
-(`eq_ofRepresentationMap`). -/
+/-- *An intertwining map of representations is a morphism of their local systems*: a linear map
+$`f : V \to W` intertwining {lean}`ρ` and {lean}`σ` is the morphism
+{lean}`ofRepresentation x ρ ⟶ ofRepresentation x σ` which is {lean}`f` on every fiber. It is the
+only morphism with component {lean}`f` at the basepoint ({forward}`eq_ofRepresentationMap`). -/
 def ofRepresentationMap (f : ρ.IntertwiningMap σ) :
     ofRepresentation x ρ ⟶ ofRepresentation x σ where
   app _ := ModuleCat.ofHom f.toLinearMap
@@ -219,10 +236,10 @@ theorem ofRepresentationMap_comp {U : Type w} [AddCommGroup U] [Module R U]
     ofRepresentationMap x (g.comp f) = ofRepresentationMap x f ≫ ofRepresentationMap x g :=
   ((eq_ofRepresentationMap x _ _ fun _ ↦ rfl).symm)
 
-/-- **Morphisms between the local systems of representations are intertwining maps**: taking the
+/-- *Morphisms between the local systems of representations are intertwining maps*: taking the
 component at the basepoint is a bijection from morphisms
-`ofRepresentation x ρ ⟶ ofRepresentation x σ` to intertwining maps from `ρ` to `σ`, whose inverse
-is `ofRepresentationMap`. -/
+{lean}`ofRepresentation x ρ ⟶ ofRepresentation x σ` to intertwining maps from {lean}`ρ` to
+{lean}`σ`, whose inverse is {name}`ofRepresentationMap`. -/
 def ofRepresentationHomEquiv :
     (ofRepresentation x ρ ⟶ ofRepresentation x σ) ≃ ρ.IntertwiningMap σ where
   toFun α :=
@@ -245,15 +262,15 @@ theorem ofRepresentationHomEquiv_apply_apply (α : ofRepresentation x ρ ⟶ ofR
     (v : V) : ofRepresentationHomEquiv x α v = (α.app (FundamentalGroupoid.mk x)).hom v :=
   (rfl)
 
-/-- The inverse of `ofRepresentationHomEquiv` is `ofRepresentationMap`. -/
+/-- The inverse of {name}`ofRepresentationHomEquiv` is {name}`ofRepresentationMap`. -/
 @[simp]
 theorem ofRepresentationHomEquiv_symm_apply (f : ρ.IntertwiningMap σ) :
     (ofRepresentationHomEquiv x).symm f = ofRepresentationMap x f :=
   (rfl)
 
-/-- **Equivalent representations have isomorphic local systems**: an equivalence `e` of
-representations of `π₁(X, x)` is an isomorphism of their local systems which is `e` on every
-fiber. -/
+/-- *Equivalent representations have isomorphic local systems*: an equivalence {lean}`e` of
+representations of $`\pi_1(X, x)` is an isomorphism of their local systems which is {lean}`e` on
+every fiber. -/
 def ofRepresentationIso (e : ρ.Equiv σ) : ofRepresentation x ρ ≅ ofRepresentation x σ where
   hom := ofRepresentationMap x e.toIntertwiningMap
   inv := ofRepresentationMap x e.symm.toIntertwiningMap
@@ -300,9 +317,9 @@ theorem eq_ofRepresentationIso (e : ρ.Equiv σ) (α : ofRepresentation x ρ ≅
 
 end Map
 
-/-- **A local system is the local system of its monodromy representation**: on a path-connected
-space, the isomorphism `ofRepresentation x (monodromyRepresentation L x) ≅ L` which is the
-identity of the fiber at `x`. -/
+/-- *A local system is the local system of its monodromy representation*: on a path-connected
+space, the isomorphism {lean}`ofRepresentation x (monodromyRepresentation L x) ≅ L` which is the
+identity of the fiber at {lean}`x`. -/
 def ofRepresentationMonodromyIso (L : LocalCoefficientSystem.{u, v, w} R X) :
     ofRepresentation x (monodromyRepresentation L x) ≅ L :=
   Groupoid.natIsoOfEnd (FundamentalGroupoid.nonempty_hom _) (Iso.refl (L.obj _)) fun g ↦ by
@@ -314,16 +331,16 @@ def ofRepresentationMonodromyIso (L : LocalCoefficientSystem.{u, v, w} R X) :
     rw [pathFromBase_mk, IsIso.inv_id, Category.id_comp, Category.comp_id]
     exact monodromyRepresentation_apply L x (FundamentalGroup.fromArrow g) v
 
-/-- The isomorphism `ofRepresentationMonodromyIso` is the identity at the basepoint. -/
+/-- The isomorphism {name}`ofRepresentationMonodromyIso` is the identity at the basepoint. -/
 @[simp]
 theorem ofRepresentationMonodromyIso_app_mk (L : LocalCoefficientSystem.{u, v, w} R X) :
     (ofRepresentationMonodromyIso x L).app (FundamentalGroupoid.mk x) = Iso.refl _ :=
   Groupoid.natIsoOfEnd_app_self _ _ _
 
-/-- **The local system of a trivial representation is constant**: when `ρ` fixes every vector,
-every path class acts on the fibres, all equal to `V`, by the identity, so `ofRepresentation x ρ`
-is the constant local system with fibre `V`, by the isomorphism which is the identity of `V` on
-every fibre. -/
+/-- *The local system of a trivial representation is constant*: when {lean}`ρ` fixes every vector,
+every path class acts on the fibres, all equal to {lean}`V`, by the identity, so
+{lean}`ofRepresentation x ρ` is the constant local system with fibre {lean}`V`, by the isomorphism
+which is the identity of {lean}`V` on every fibre. -/
 def ofRepresentationIsoConstantOfIsTrivial (ρ : Representation R (FundamentalGroup X x) V)
     [ρ.IsTrivial] : ofRepresentation x ρ ≅ (constantFunctor X).obj (ModuleCat.of R V) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun p ↦ by
@@ -334,15 +351,15 @@ def ofRepresentationIsoConstantOfIsTrivial (ρ : Representation R (FundamentalGr
     change (ofRepresentation x ρ).map p v = v
     exact (ofRepresentation_map_apply x ρ p v).trans (ρ.isTrivial_apply _ v)
 
-/-- `ofRepresentationIsoConstantOfIsTrivial` is the identity of `V` on every fibre. -/
+/-- {name}`ofRepresentationIsoConstantOfIsTrivial` is the identity of {lean}`V` on every fibre. -/
 @[simp]
 theorem ofRepresentationIsoConstantOfIsTrivial_hom_app
     (ρ : Representation R (FundamentalGroup X x) V) [ρ.IsTrivial] (y : FundamentalGroupoid X) :
     (ofRepresentationIsoConstantOfIsTrivial x ρ).hom.app y = 𝟙 (ModuleCat.of R V) :=
   (rfl)
 
-/-- The inverse of `ofRepresentationIsoConstantOfIsTrivial` is the identity of `V` on every
-fibre. -/
+/-- The inverse of {name}`ofRepresentationIsoConstantOfIsTrivial` is the identity of {lean}`V` on
+every fibre. -/
 @[simp]
 theorem ofRepresentationIsoConstantOfIsTrivial_inv_app
     (ρ : Representation R (FundamentalGroup X x) V) [ρ.IsTrivial] (y : FundamentalGroupoid X) :
@@ -354,11 +371,11 @@ section Pullback
 variable {Z : TopCat.{v₁}} [PathConnectedSpace Z] (f : C(Z, X)) {z : Z} (hz : f z = x)
   (ρ : Representation R (FundamentalGroup X x) V)
 
-/-- **The pullback of the local system of a representation is the local system of its
-restriction**: along a map `f : Z → X` of path-connected spaces sending `z` to the basepoint `x`,
-the pullback of `ofRepresentation x ρ` is the local system of `ρ` restricted along the induced
-homomorphism `π₁(Z, z) →* π₁(X, x)`. The isomorphism is the identity of `V` at `z`
-(`ofRepresentationPullbackIso_app_mk`). -/
+/-- *The pullback of the local system of a representation is the local system of its restriction*:
+along a map $`f : Z \to X` of path-connected spaces sending {lean}`z` to the basepoint {lean}`x`,
+the pullback of {lean}`ofRepresentation x ρ` is the local system of {lean}`ρ` restricted along the
+induced homomorphism $`\pi_1(Z, z) \to \pi_1(X, x)`. The isomorphism is the identity of {lean}`V` at
+{lean}`z` ({forward}`ofRepresentationPullbackIso_app_mk`). -/
 def ofRepresentationPullbackIso :
     ofRepresentation z (ρ.comp (FundamentalGroup.mapOfEq f hz)) ≅
       (pullback f).obj (ofRepresentation x ρ) :=
@@ -374,13 +391,14 @@ def ofRepresentationPullbackIso :
     rw [MonoidHom.comp_apply, FundamentalGroup.mapOfEq_rfl]
     exact congrArg (fun γ ↦ ρ γ v) (End.ext (FundamentalGroup.map_apply_asHom f z _))
 
-/-- The isomorphism `ofRepresentationPullbackIso` is the identity at the point `z`. -/
+/-- The isomorphism {name}`ofRepresentationPullbackIso` is the identity at the point {lean}`z`. -/
 @[simp]
 theorem ofRepresentationPullbackIso_app_mk :
     (ofRepresentationPullbackIso x f hz ρ).app (FundamentalGroupoid.mk z) = Iso.refl _ :=
   Groupoid.natIsoOfEnd_app_self _ _ _
 
-/-- The isomorphism `ofRepresentationPullbackIso` fixes every element of the fiber `V` at `z`. -/
+/-- The isomorphism {name}`ofRepresentationPullbackIso` fixes every element of the fiber {lean}`V`
+at {lean}`z`. -/
 theorem ofRepresentationPullbackIso_hom_app_mk_apply (v : V) :
     ((ofRepresentationPullbackIso x f hz ρ).hom.app (FundamentalGroupoid.mk z)).hom v = v :=
   congrArg (fun e ↦ e.hom.hom v) (ofRepresentationPullbackIso_app_mk x f hz ρ)
@@ -390,9 +408,9 @@ end Pullback
 section Functor
 
 variable (R) in
-/-- **The local system of a representation, as a functor** from representations of `π₁(X, x)` over
-`R` to local coefficient systems on `X`: a morphism of representations goes to the morphism of
-local systems which is that morphism on every fiber. -/
+/-- *The local system of a representation, as a functor* from representations of $`\pi_1(X, x)` over
+{lean}`R` to local coefficient systems on {lean}`X`: a morphism of representations goes to the
+morphism of local systems which is that morphism on every fiber. -/
 -- Exposed, like `ofRepresentation`, so that the fibers of `(ofRepresentationFunctor x R).obj A`
 -- are the module of `A` by definition: the statement of `ofRepresentationFunctor_map` needs it.
 @[expose, simps]
@@ -404,7 +422,7 @@ def ofRepresentationFunctor :
   map_comp f g := ofRepresentationMap_comp x f.hom g.hom
 
 variable (R) in
-/-- **The local system functor is fully faithful**: a morphism between the local systems of two
+/-- *The local system functor is fully faithful*: a morphism between the local systems of two
 representations is induced by a unique morphism of representations, its component at the
 basepoint. -/
 def ofRepresentationFunctorFullyFaithful : (ofRepresentationFunctor x R).FullyFaithful where
@@ -419,22 +437,22 @@ instance : (ofRepresentationFunctor x R).Faithful :=
   (ofRepresentationFunctorFullyFaithful x R).faithful
 
 /-- Every local system is the local system of its monodromy representation
-(`ofRepresentationMonodromyIso`), so the local system functor is essentially surjective. -/
+({name}`ofRepresentationMonodromyIso`), so the local system functor is essentially surjective. -/
 instance : (ofRepresentationFunctor x R).EssSurj :=
   ⟨fun L ↦ ⟨Rep.of (monodromyRepresentation L x), ⟨ofRepresentationMonodromyIso x L⟩⟩⟩
 
-/-- **Local systems are representations of the fundamental group**: on a path-connected space,
-the local system functor is an equivalence between representations of `π₁(X, x)` and local
-systems on `X`. -/
+/-- *Local systems are representations of the fundamental group*: on a path-connected space,
+the local system functor is an equivalence between representations of $`\pi_1(X, x)` and local
+systems on {lean}`X`. -/
 instance : (ofRepresentationFunctor x R).IsEquivalence where
 
 instance : (ofRepresentationFunctor x R).Additive where
   -- Both sums are computed componentwise on the underlying linear maps.
   map_add := rfl
 
-/-- **A short exact sequence of representations gives a short exact sequence of local
-systems**: for a short exact sequence `0 → A₁ → A₂ → A₃ → 0` of representations of `π₁(X, x)`,
-the sequence of their local systems `0 → L(A₁) → L(A₂) → L(A₃) → 0` is short exact. -/
+/-- *A short exact sequence of representations gives a short exact sequence of local systems*: for a
+short exact sequence $`0 \to A_1 \to A_2 \to A_3 \to 0` of representations of $`\pi_1(X, x)`, the
+sequence of their local systems $`0 \to L(A_1) \to L(A_2) \to L(A_3) \to 0` is short exact. -/
 theorem shortExact_map_ofRepresentationFunctor
     {S : ShortComplex (Rep.{w} R (FundamentalGroup X x))} (hS : S.ShortExact) :
     (S.map (ofRepresentationFunctor x R)).ShortExact :=

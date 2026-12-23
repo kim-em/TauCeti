@@ -7,29 +7,34 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Functors
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.FixedRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-restriction functors preserving coCartesian edges
 
-Pulling back `SSet.coCartesianFunctors p q` to `SSet.ihomOver.fixedRestriction i a` gives
-its full subquasicategory of functors preserving coCartesian edges. Higher simplices retain
-all relative natural transformations between the preserving extensions. Evaluation on a
-fibre of the base is the existing `SSet.ihomOver.evalFiber` after the inclusions.
+Pulling back {forward_lean}`SSet.coCartesianFunctors p q` to
+{forward_lean}`SSet.ihomOver.fixedRestriction i a` gives its full subquasicategory of functors
+preserving coCartesian edges. Higher simplices retain all relative natural transformations between
+the preserving extensions. Evaluation on a fibre of the base is the existing
+{name}`SSet.ihomOver.evalFiber` after the inclusions.
 
 Restriction along the identity leaves a terminal preserving subcategory when the prescribed
 functor preserves coCartesian edges.
 
-The vertices are the coCartesian functors `SSet.CoCartesianFunctor p q` whose restriction along
-`i` is `a` (`SSet.ihomOver.fixedRestriction.coCartesianFunctors.obj₀EquivCoCartesianFunctor`).
-The identities and composites of `SSet.ihomOver.fixedRestriction` preserve coCartesian edges, so
+The vertices are the coCartesian functors {forward_lean}`SSet.CoCartesianFunctor p q` whose
+restriction along $`i` is $`a`
+({forward}`SSet.ihomOver.fixedRestriction.coCartesianFunctors.obj₀EquivCoCartesianFunctor`). The
+identities and composites of {name}`SSet.ihomOver.fixedRestriction` preserve coCartesian edges, so
 these subcomplexes have identities and an associative and unital composition
-(`SSet.ihomOver.fixedRestriction.coCartesianFunctors.id`,
-`SSet.ihomOver.fixedRestriction.coCartesianFunctors.comp`), which forget to the identities and
-composites of `SSet.coCartesianFunctors`.
+({forward}`SSet.ihomOver.fixedRestriction.coCartesianFunctors.id`,
+{forward}`SSet.ihomOver.fixedRestriction.coCartesianFunctors.comp`), which forget to the identities
+and composites of {name}`SSet.coCartesianFunctors`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §3.1.3.
+* J. Lurie, _Higher Topos Theory_, §3.1.3.
 -/
 
 public section
@@ -98,7 +103,7 @@ lemma range_le_coCartesianFunctors_iff (φ : Z ⟶ fixedRestriction i a) :
   rw [coCartesianFunctors_eq_fullEnhancedSubcategory, range_le_fullEnhancedSubcategory_iff]
 
 /-- When the whole source is prescribed, every extension preserves coCartesian edges if
-`a` does. -/
+{lean}`a` does. -/
 lemma coCartesianFunctors_id_eq_top
     (a : {a : X ⟶ Y // a ≫ q = (𝟙 X) ≫ p})
     (ha : ∀ ⦃x y : X _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian p →
@@ -141,7 +146,7 @@ instance quasicategory [Mono i] [InnerFibration q] :
     Quasicategory (coCartesianFunctors i a : SSet) :=
   quasicategory_of_innerFibration (coCartesianFunctors i a).ι
 
-/-- Vertices are relative extensions of `a` preserving coCartesian edges. -/
+/-- Vertices are relative extensions of {lean}`a` preserving coCartesian edges. -/
 noncomputable def obj₀Equiv :
     (coCartesianFunctors i a : SSet) _⦋0⦌ ≃
       {f : {f : {f : X ⟶ Y // f ≫ q = p} // i ≫ f.val = a.val} //
@@ -165,7 +170,7 @@ lemma obj₀Equiv_symm_apply_val
     dsimp% ((obj₀Equiv i a).symm f).val = (fixedRestriction.obj₀Equiv i a).symm f.val :=
   (rfl)
 
-/-- Preserving extensions along the identity form a terminal simplicial set when `a` preserves
+/-- Preserving extensions along the identity form a terminal simplicial set when {lean}`a` preserves
 coCartesian edges. This does not require fibrancy. -/
 noncomputable def isTerminalId
     (a : {a : X ⟶ Y // a ≫ q = (𝟙 X) ≫ p})
@@ -186,14 +191,15 @@ lemma isTerminalId_from_ι
       (fixedRestriction.isTerminalId a).from Z :=
   (fixedRestriction.isTerminalId a).hom_ext _ _
 
-/-- A family of extensions of `a` preserves coCartesian edges exactly when its underlying family
-of relative functors does. -/
+/-- A family of extensions of {lean}`a` preserves coCartesian edges exactly when its underlying
+family of relative functors does. -/
 lemma range_le_iff_range_comp_ι_le (φ : Z ⟶ fixedRestriction i a) :
     Subcomplex.range φ ≤ coCartesianFunctors i a ↔
       Subcomplex.range (φ ≫ (fixedRestriction i a).ι) ≤ SSet.coCartesianFunctors p q := by
   rw [coCartesianFunctors_eq_preimage, Subcomplex.range_comp, Subcomplex.image_le_iff]
 
-/-- Vertices are the coCartesian functors from `p` to `q` whose restriction along `i` is `a`. -/
+/-- Vertices are the coCartesian functors from {lean}`p` to {lean}`q` whose restriction along
+{lean}`i` is {lean}`a`. -/
 noncomputable def obj₀EquivCoCartesianFunctor :
     (coCartesianFunctors i a : SSet) _⦋0⦌ ≃
       {F : CoCartesianFunctor p q // i ≫ F.hom = a.val} :=
@@ -235,8 +241,8 @@ section Composition
 variable {W P : SSet.{u}} {r : Z ⟶ B} {s : W ⟶ B}
   (b : {b : A ⟶ Z // b ≫ r = a.val ≫ q}) (c : {c : A ⟶ W // c ≫ s = b.val ≫ r})
 
-/-- The identity relative functor preserves coCartesian edges, and its restriction along `i` is
-`i` itself. -/
+/-- The identity relative functor preserves coCartesian edges, and its restriction along {lean}`i`
+is {lean}`i` itself. -/
 noncomputable def id (i : A ⟶ X) : 𝟙_ SSet.{u} ⟶ coCartesianFunctors (p := p) i ⟨i, rfl⟩ :=
   Subcomplex.lift (fixedRestriction.id i) ((range_le_iff_range_comp_ι_le i _ _).2 (by
     rw [fixedRestriction.id_ι, ← SSet.coCartesianFunctors.id_ι]
@@ -268,7 +274,7 @@ lemma obj₀EquivCoCartesianFunctor_id_app (i : A ⟶ X) (z : (𝟙_ SSet.{u}) _
     SSet.coCartesianFunctors.obj₀EquivCoCartesianFunctor_id_app]
 
 /-- The composite of the underlying families preserves coCartesian edges, and its restriction
-along `i` is `b`. -/
+along {lean}`i` is {lean}`b`. -/
 private lemma range_compHom_le :
     Subcomplex.range (fixedRestriction.compHom i a b
         (fst _ _ ≫ (coCartesianFunctors i a).ι) (snd _ _ ≫ (coCartesianFunctors a.val b).ι)) ≤
@@ -283,8 +289,8 @@ private lemma range_compHom_le :
     ((Subfunctor.range_comp_le _ _).trans (Subfunctor.range_ι _).le)
 
 /-- Composition of coCartesian-preserving functors with prescribed restrictions: if the first
-restricts along `i` to `a` and the second along `a` to `b`, the composite restricts along `i`
-to `b`. -/
+restricts along {lean}`i` to {lean}`a` and the second along {lean}`a` to {lean}`b`, the composite
+restricts along {lean}`i` to {lean}`b`. -/
 noncomputable def comp :
     (coCartesianFunctors i a : SSet) ⊗ (coCartesianFunctors a.val b : SSet) ⟶
       coCartesianFunctors i ⟨b.val, b.property.trans a.property⟩ :=

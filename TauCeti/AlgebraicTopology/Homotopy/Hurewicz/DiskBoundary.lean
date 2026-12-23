@@ -9,37 +9,44 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 import TauCeti.Algebra.Group.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hurewicz classes as images of the sphere generator
 
-A generalized loop `p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) → (X, x)` is also a pointed map `Sⁿ⁺¹ → X`, the attaching
-map `GenLoop.diskBoundaryMap p` of the cell that kills its class. With integer coefficients, the
-image under this map of the standard generator `[Sⁿ⁺¹]` of the homology of the sphere
-`TopCat.diskBoundary (n + 2)` (`TauCeti.reducedSingularHomologyTopCatSphereIso`) is the Hurewicz
-class of `p`, up to a sign that depends neither on the space nor on the loop
-(`TauCeti.exists_singularHomologyMap_diskBoundaryMap_eq_units_smul_hurewicz`). In particular
-the two classes lie in the same submodules
-(`GenLoop.singularHomologyMap_diskBoundaryMap_mem_iff`).
+A generalized loop $`p : (I^{n+1}, \partial I^{n+1}) \to (X, x)` is also a pointed map
+$`S^{n+1} \to X`, the attaching map $`\operatorname{diskBoundaryMap}(p)` of the cell that kills its
+class. With integer coefficients, the image under this map of the standard generator $`[S^{n+1}]` of
+the homology of the sphere {forward_lean}`TopCat.diskBoundary (n + 2)`
+({name}`TauCeti.reducedSingularHomologyTopCatSphereIso`) is the Hurewicz class of $`p`, up to a sign
+that depends neither on the space nor on the loop
+({forward}`TauCeti.exists_singularHomologyMap_diskBoundaryMap_eq_units_smul_hurewicz`). In
+particular the two classes lie in the same submodules
+({forward}`GenLoop.singularHomologyMap_diskBoundaryMap_mem_iff`).
 
-Both classes are natural in based maps, and every generalized loop factors through the
-tautological loop of the sphere (`GenLoop.hurewicz_eq_hurewicz_sphereGenLoop_comp`), so it
-suffices to compare them on the sphere. There both generate the infinite cyclic group
-`Hₙ₊₁(Sⁿ⁺¹; ℤ)` (`TauCeti.isIso_hurewicz_sphereGenLoop`), so they differ by a unit.
+Both classes are natural in based maps, and every generalized loop factors through the tautological
+loop of the sphere ({name}`GenLoop.hurewicz_eq_hurewicz_sphereGenLoop_comp`), so it suffices to
+compare them on the sphere. There both generate the infinite cyclic group
+$`H_{n+1}(S^{n+1}; \mathbb{Z})` ({name}`TauCeti.isIso_hurewicz_sphereGenLoop`), so they differ by a
+unit.
 
-This identifies the homology classes killed by attaching cells along generalized loops, as
-computed by `TauCeti.ker_singularHomologyMap_cellAttachmentIncl`, with Hurewicz classes.
+This identifies the homology classes killed by attaching cells along generalized loops, as computed
+by
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.CellAttachment")}`TauCeti.ker_singularHomologyMap_cellAttachmentIncl`,
+with Hurewicz classes.
 
-Conversely, every map `h : Sⁿ⁺² → Z`, based or not, is the attaching map of the generalized loop it
-defines at the image of the north pole. When `Z` is `(n + 1)`-connected, the Hurewicz theorem then
-shows that `h` is null-homotopic exactly when `h_*[Sⁿ⁺²] = 0`
-(`TopCat.Hom.nullhomotopic_iff_singularHomologyMap_eq_zero`): a map out of a sphere extends over
-the disk exactly when it is null-homologous, which is how maps are extended over cells attached
+Conversely, every map $`h : S^{n+2} \to Z`, based or not, is the attaching map of the generalized
+loop it defines at the image of the north pole. When $`Z` is $`(n + 1)`-connected, the Hurewicz
+theorem then shows that $`h` is null-homotopic exactly when $`h_*[S^{n+2}] = 0`
+({forward}`TopCat.Hom.nullhomotopic_iff_singularHomologyMap_eq_zero`): a map out of a sphere extends
+over the disk exactly when it is null-homologous, which is how maps are extended over cells attached
 along spheres.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.2, the Hurewicz map.
 -/
 
@@ -54,15 +61,16 @@ namespace TauCeti
 
 open _root_.GenLoop
 
-/-- The sphere `TopCat.diskBoundary (n + 2)`, read as the unit sphere of
-`EuclideanSpace ℝ (Fin (n + 2))`. -/
+/-- The sphere {lean}`TopCat.diskBoundary (n + 2)`, read as the unit sphere of
+{lean}`EuclideanSpace ℝ (Fin (n + 2))`. -/
 private abbrev diskBoundaryIso (n : ℕ) :
     TopCat.diskBoundary.{0} (n + 2) ≅
       TopCat.of (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) :=
   TopCat.isoOfHomeo Homeomorph.ulift
 
-/-- The generator `[Sⁿ⁺¹]` of the integral homology of the sphere `TopCat.diskBoundary (n + 2)`,
-read on the unit sphere of `EuclideanSpace ℝ (Fin (n + 2))`. -/
+/-- The generator $`[S^{n+1}]` of the integral homology of the sphere
+{lean}`TopCat.diskBoundary (n + 2)`, read on the unit sphere of
+{lean}`EuclideanSpace ℝ (Fin (n + 2))`. -/
 private abbrev sphereClass (n : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1)).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1)) :=
@@ -71,7 +79,7 @@ private abbrev sphereClass (n : ℕ) :
     ((reducedSingularHomologyι (ModuleCat.of ℤ ℤ) (n + 1)).app (TopCat.diskBoundary.{0} (n + 2))
       ((reducedSingularHomologyTopCatSphereIso (ModuleCat.of ℤ ℤ) (n + 1)).inv 1))
 
-/-- On the sphere, the image of the generator `[Sⁿ⁺¹]` is a unit multiple of the Hurewicz class
+/-- On the sphere, the image of the generator $`[S^{n+1}]` is a unit multiple of the Hurewicz class
 of the tautological loop. -/
 private lemma exists_sphereClass_eq_units_smul (n : ℕ) :
     ∃ ε : ℤˣ, sphereClass n =
@@ -105,10 +113,11 @@ private lemma exists_sphereClass_eq_units_smul (n : ℕ) :
   refine ⟨ε⁻¹, ?_⟩
   rw [hε, smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul]
 
-/-- **The attaching sphere of a generalized loop carries its Hurewicz class, up to a universal
-sign.** There is a unit `ε` of `ℤ` such that for every generalized loop
-`p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) → (X, x)`, the image of the generator `[Sⁿ⁺¹]` of the homology of the sphere
-under the attaching map `GenLoop.diskBoundaryMap p` is `ε` times the Hurewicz class of `p`. -/
+/-- *The attaching sphere of a generalized loop carries its Hurewicz class, up to a universal sign.*
+There is a unit $`\varepsilon` of $`\mathbb{Z}` such that for every generalized loop
+$`p : (I^{n+1}, \partial I^{n+1}) \to (X, x)`, the image of the generator $`[S^{n+1}]` of the
+homology of the sphere under the attaching map {name}`GenLoop.diskBoundaryMap` of $`p` is
+$`\varepsilon` times the Hurewicz class of $`p`. -/
 theorem exists_singularHomologyMap_diskBoundaryMap_eq_units_smul_hurewicz (n : ℕ) :
     ∃ ε : ℤˣ, ∀ (X : TopCat.{0}) (x : X) (p : Ω^ (Fin (n + 1)) X x),
       (((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1)).obj (ModuleCat.of ℤ ℤ)).map
@@ -128,10 +137,10 @@ theorem exists_singularHomologyMap_diskBoundaryMap_eq_units_smul_hurewicz (n : �
   erw [Functor.map_comp]
   rfl
 
-/-- **The attaching sphere of a generalized loop and its Hurewicz class lie in the same
-submodules.** Since the two classes differ by a unit of `ℤ`, the image of the generator `[Sⁿ⁺¹]`
-under `GenLoop.diskBoundaryMap p` lies in a submodule `S` of `Hₙ₊₁(X; ℤ)` exactly when the
-Hurewicz class of `p` does. -/
+/-- *The attaching sphere of a generalized loop and its Hurewicz class lie in the same submodules.*
+Since the two classes differ by a unit of $`\mathbb{Z}`, the image of the generator $`[S^{n+1}]`
+under {lean}`GenLoop.diskBoundaryMap p` lies in a submodule {lean}`S` of $`H_{n+1}(X; \mathbb{Z})`
+exactly when the Hurewicz class of {lean}`p` does. -/
 theorem _root_.GenLoop.singularHomologyMap_diskBoundaryMap_mem_iff {n : ℕ} {X : TopCat.{0}} {x : X}
     (p : Ω^ (Fin (n + 1)) X x)
     (S : Submodule ℤ
@@ -145,10 +154,11 @@ theorem _root_.GenLoop.singularHomologyMap_diskBoundaryMap_mem_iff {n : ℕ} {X 
   rw [hε X x p, ← Units.smul_def]
   exact S.smul_mem_iff' ε
 
-/-- **A sphere in an `(n + 1)`-connected space is null-homotopic exactly when it is
-null-homologous.** If the homotopy groups `πₖ(Z, z)` vanish for every `k < n + 2`, a map
-`h : Sⁿ⁺² → Z` is null-homotopic if and only if it sends the generator `[Sⁿ⁺²]` of the integral
-homology of the sphere to zero. The map `h` need not be based, and `z` need not be in its image. -/
+/-- *A sphere in an $`(n + 1)`-connected space is null-homotopic exactly when it is
+null-homologous.* If the homotopy groups $`\pi_k(Z, z)` vanish for every $`k < n + 2`, a map
+$`h : S^{n+2} \to Z` is null-homotopic if and only if it sends the generator $`[S^{n+2}]` of the
+integral homology of the sphere to zero. The map {lean}`h` need not be based, and {lean}`z` need not
+be in its image. -/
 theorem _root_.TopCat.Hom.nullhomotopic_iff_singularHomologyMap_eq_zero {n : ℕ} {Z : TopCat.{0}}
     {z : Z} (hZ : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) Z z))
     (h : TopCat.diskBoundary.{0} (n + 3) ⟶ Z) :

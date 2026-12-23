@@ -7,44 +7,49 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.SphereMappingCone.HomotopyGroup
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.NonTorsionKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degrees detected by the homotopy groups of a Moore space
 
 Barraud, Damian, Humilière and Oancea find closed characteristics on the cotangent bundle of a
-closed manifold `Q` around the image of a map `S → T*Q` of degree `d` when the homotopy groups of
-`Q` *detect* `d` (`TauCeti.HomotopyGroupsDetectDegree`): `d ≠ 0` and `π₂(Q)` is nontrivial, or
-the first nontrivial group `π_{k+3}(Q)` above `π₂` has an element `a` with `a ^ d ≠ 1`, or some
-`π_{ℓ+3}(Q)` is annihilated by no power of `d`. This file decides the condition on the Moore
-spaces `X = Sⁿ⁺³ ∪_f Dⁿ⁺⁴`, `f` of degree `m`, whose first nontrivial homotopy group is
-`π_{n+3}(X) ≅ ℤ/m` (`TauCeti.sphereMappingConeHomotopyGroupAddEquiv`):
+closed manifold $`Q` around the image of a map $`S \to T\cdot Q` of degree $`d` when the homotopy
+groups of $`Q` _detect_ $`d` ({name}`TauCeti.HomotopyGroupsDetectDegree`): $`d \ne 0` and
+$`\pi_2(Q)` is nontrivial, or the first nontrivial group $`\pi_{k+3}(Q)` above $`\pi_2` has an
+element $`a` with $`a^d \ne 1`, or some $`\pi_{\mathcal{l}+3}(Q)` is annihilated by no power of
+$`d`. This file decides the condition on the Moore spaces $`X = S^{n+3} \cup_f D^{n+4}`, $`f` of
+degree $`m`, whose first nontrivial homotopy group is $`\pi_{n+3}(X) \cong \mathbb{Z}/m`
+({name}`TauCeti.sphereMappingConeHomotopyGroupAddEquiv`):
 
-`X` detects `d` exactly when `m` does not divide `d`
+$`X` detects $`d` exactly when $`m` does not divide $`d`
 
-(`TauCeti.homotopyGroupsDetectDegree_sphereMappingCone_iff`).
+({forward}`TauCeti.homotopyGroupsDetectDegree_sphereMappingCone_iff`).
 
-If `m ∤ d`, the generator `a` of `π_{n+3}(X) ≅ ℤ/m` has `a ^ d ≠ 1`, and the groups below it are
-trivial. Conversely, let `m ∣ d`. Then `π₂(X)` is trivial and every element of `π_{n+3}(X)` has
-`a ^ d = 1`. Every higher homotopy group of `X` is annihilated by a power of `m`, by Serre's
-Hurewicz theorem modulo a class (`TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`),
-hence by a power of `d`, which excludes the third alternative. The second alternative at a group
-above `π_{n+3}(X)` would need `π_{n+3}(X) ≅ ℤ/m` to be trivial, so `m = ±1`, and then every
-homotopy group of `X` is trivial.
+If $`m \nmid d`, the generator $`a` of $`\pi_{n+3}(X) \cong \mathbb{Z}/m` has $`a^d \ne 1`, and the
+groups below it are trivial. Conversely, let $`m \mid d`. Then $`\pi_2(X)` is trivial and every
+element of $`\pi_{n+3}(X)` has $`a^d = 1`. Every higher homotopy group of $`X` is annihilated by a
+power of $`m`, by Serre's Hurewicz theorem modulo a class
+({name}`TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`), hence by a power of $`d`,
+which excludes the third alternative. The second alternative at a group above $`\pi_{n+3}(X)` would
+need $`\pi_{n+3}(X) \cong \mathbb{Z}/m` to be trivial, so $`m = \pm1`, and then every homotopy group
+of $`X` is trivial.
 
-For `d = 2`, the Moore space `M(ℤ/3, 3)` detects `d` although each of its homotopy groups is a
-torsion group (`TauCeti.isMulTorsion_homotopyGroup_sphereMappingCone`), while `M(ℤ/2, 3)` does not
-detect `d`.
+For $`d = 2`, the Moore space $`M(\mathbb{Z}/3, 3)` detects $`d` although each of its homotopy
+groups is a torsion group ({name}`TauCeti.isMulTorsion_homotopyGroup_sphereMappingCone`), while
+$`M(\mathbb{Z}/2, 3)` does not detect $`d`.
 
 ## Main results
 
-* `TauCeti.homotopyGroupsDetectDegree_sphereMappingCone_iff`: the Moore space `Sⁿ⁺³ ∪_f Dⁿ⁺⁴`,
-  `f` of degree `m`, detects `d` exactly when `m ∤ d`.
+* {forward}`TauCeti.homotopyGroupsDetectDegree_sphereMappingCone_iff`: the Moore space
+  $`S^{n+3} \cup_f D^{n+4}`, $`f` of degree $`m`, detects $`d` exactly when $`m \nmid d`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 5.11 and Theorem 5.10.
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Chapter III.
 -/
 
@@ -68,7 +73,9 @@ variable {ι : Type} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1 + 1
     m • (reducedSingularHomologySphereIso (ModuleCat.of ℤ ℤ) b).inv)
 
 include h hf in
-/-- In `π_{n+3}(Sⁿ⁺³ ∪_f Dⁿ⁺⁴) ≅ ℤ/m`, every element satisfies `a ^ d = 1` exactly when `m ∣ d`. -/
+/-- In $`\pi_{n+3}(S^{n+3} \cup_f D^{n+4}) \cong \mathbb{Z}/m`, every element satisfies $`a^d = 1`
+exactly when $`m \mid d`.
+-/
 private theorem forall_zpow_eq_one_iff_dvd (x : sphereMappingCone f) {d : ℤ} :
     (∀ a : π_ (n + 3) (sphereMappingCone f) x, a ^ d = 1) ↔ m ∣ d := by
   let e := sphereMappingConeHomotopyGroupAddEquiv (n := n + 1) h f b hf x
@@ -83,10 +90,10 @@ private theorem forall_zpow_eq_one_iff_dvd (x : sphereMappingCone f) {d : ℤ} :
   · rw [key, (ZMod.intCast_zmod_eq_zero_iff_dvd d m.natAbs).2 (Int.natAbs_dvd.2 hmd), zero_mul]
 
 include h hf in
-/-- **The degrees detected by a Moore space.** Let `f : Sⁿ⁺³ → Sⁿ⁺³` have degree `m`, so that
-`Sⁿ⁺³ ∪_f Dⁿ⁺⁴` is the Moore space `M(ℤ/m, n + 3)` for `m ≠ 0`. Its homotopy groups detect the
-integer `d`, in the sense of the alternatives of Proposition 5.11 of
-Barraud–Damian–Humilière–Oancea, exactly when `m` does not divide `d`. -/
+/-- *The degrees detected by a Moore space.* Let $`f : S^{n+3} \to S^{n+3}` have degree {lean}`m`,
+so that $`S^{n+3} \cup_f D^{n+4}` is the Moore space $`M(\mathbb{Z}/m, n + 3)` for $`m \ne 0`. Its
+homotopy groups detect the integer {lean}`d`, in the sense of the alternatives of Proposition 5.11
+of Barraud–Damian–Humilière–Oancea, exactly when {lean}`m` does not divide {lean}`d`. -/
 theorem homotopyGroupsDetectDegree_sphereMappingCone_iff (x : sphereMappingCone f) {d : ℤ} :
     HomotopyGroupsDetectDegree (sphereMappingCone f) x d ↔ ¬ m ∣ d := by
   have hconn (j : ℕ) (hj : j ≤ n + 2) : Subsingleton (π_ j (sphereMappingCone f) x) :=

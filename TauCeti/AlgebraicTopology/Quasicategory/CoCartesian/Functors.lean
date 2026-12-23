@@ -7,27 +7,31 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Sections
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative functors preserving coCartesian edges
 
-For maps `p : X ⟶ B` and `q : Y ⟶ B`, `SSet.coCartesianFunctors p q` is the full
-subcomplex of `Fun_B(X, Y)` spanned by functors preserving coCartesian edges. When `q` is
-an inner fibration it is a quasicategory. Its higher simplices are relative families whose
-functors at parameter vertices preserve coCartesian edges; no preservation condition is
-imposed on transformation edges.
+For maps $`p : X \longrightarrow B` and $`q : Y \longrightarrow B`,
+{forward_lean}`SSet.coCartesianFunctors p q` is the full subcomplex of $`\operatorname{Fun}_B(X, Y)`
+spanned by functors preserving coCartesian edges. When $`q` is an inner fibration it is a
+quasicategory. Its higher simplices are relative families whose functors at parameter vertices
+preserve coCartesian edges; no preservation condition is imposed on transformation edges.
 
-Composition and units restrict from relative internal homs. The case with source `𝟙 B`
-recovers `SSet.coCartesianSections q`.
+Composition and units restrict from relative internal homs. The case with source
+{forward_lean (ns := SSet)}`CategoryTheory.CategoryStruct.id (B : SSet)` recovers
+{forward_lean}`SSet.coCartesianSections q`.
 
-The vertices of `SSet.coCartesianFunctors p q` are the coCartesian functors
-`SSet.CoCartesianFunctor p q`: maps over `B` sending `p`-coCartesian edges to `q`-coCartesian
-edges, with their identities, composites and induced maps of fibres. Over the nerve of the category
-of finite pointed sets they are the symmetric monoidal functors.
+The vertices of {forward_lean}`SSet.coCartesianFunctors p q` are the coCartesian functors
+{forward_lean}`SSet.CoCartesianFunctor p q`: maps over $`B` sending $`p`-coCartesian edges to
+$`q`-coCartesian edges, with their identities, composites and induced maps of fibres. Over the nerve
+of the category of finite pointed sets they are the symmetric monoidal functors.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §3.1.3 (marked mapping objects) and
+* J. Lurie, _Higher Topos Theory_, §3.1.3 (marked mapping objects) and
   Corollary 3.3.3.2 (the coCartesian dual for sections).
 -/
 
@@ -210,8 +214,9 @@ lemma coCartesianFunctors_id_left (q : Y ⟶ B) :
 
 /-! ### CoCartesian functors -/
 
-/-- A coCartesian functor from `p : X ⟶ B` to `q : Y ⟶ B`: a map `X ⟶ Y` over `B` sending
-`p`-coCartesian edges to `q`-coCartesian edges. -/
+/-- A coCartesian functor from $`p : X \longrightarrow B` to $`q : Y \longrightarrow B`: a map
+$`X \longrightarrow Y` over {lean}`B` sending {lean}`p`-coCartesian edges to {lean}`q`-coCartesian
+edges. -/
 @[ext]
 structure CoCartesianFunctor (p : X ⟶ B) (q : Y ⟶ B) where
   /-- The underlying map of total spaces. -/
@@ -258,7 +263,8 @@ lemma comp_assoc (F : CoCartesianFunctor p q) (G : CoCartesianFunctor q r)
     (H : CoCartesianFunctor r s) : (F.comp G).comp H = F.comp (G.comp H) :=
   CoCartesianFunctor.ext (Category.assoc _ _ _)
 
-/-- The map `X_b ⟶ Y_b` of fibres over a vertex `b` induced by a coCartesian functor. -/
+/-- The map $`X_b \longrightarrow Y_b` of fibres over a vertex {lean}`b` induced by a coCartesian
+functor. -/
 abbrev fiberMap (F : CoCartesianFunctor p q) (b : B _⦋0⦌) :
     (fiber p b : SSet) ⟶ (fiber q b : SSet) :=
   fiber.map F.hom F.hom_comp b
@@ -278,8 +284,8 @@ end CoCartesianFunctor
 
 namespace coCartesianFunctors
 
-/-- The vertices of the simplicial set `SSet.coCartesianFunctors p q` are the coCartesian functors
-from `p` to `q`. -/
+/-- The vertices of the simplicial set {lean}`SSet.coCartesianFunctors p q` are the coCartesian
+functors from {lean}`p` to {lean}`q`. -/
 def obj₀EquivCoCartesianFunctor :
     (coCartesianFunctors p q : SSet) _⦋0⦌ ≃ CoCartesianFunctor p q where
   toFun f :=

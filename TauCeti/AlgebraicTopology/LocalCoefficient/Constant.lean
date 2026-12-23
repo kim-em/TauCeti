@@ -8,38 +8,45 @@ module
 public import TauCeti.AlgebraicTopology.LocalCoefficient
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 import Mathlib.CategoryTheory.HomCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant local coefficient systems and global trivializations
 
-Over a path-connected space `X`, `FundamentalGroupoid X` is connected as a category
-(`FundamentalGroupoid.instIsConnected`), so `TauCeti.LocalCoefficientSystem.constantFunctor` is
-fully faithful and every isomorphism between constant local systems is induced by its component at
-a point (`constantFunctor_iso_eq_mapIso`). Consequently, once a local system `L` admits a
-reference trivialization `e₀ : L ≅ (constantFunctor X).obj M`, all trivializations
-`L ≅ (constantFunctor X).obj N` correspond bijectively to linear equivalences `M ≃ₗ[R] N`
-(`trivializationEquivLinearEquiv`); in particular, global markings by `M` form a principal
-homogeneous set under `M ≃ₗ[R] M`.
+Over a path-connected space $`X`, {forward_lean}`FundamentalGroupoid X` is connected as a category
+({name}`FundamentalGroupoid.instIsConnected`), so
+{name}`TauCeti.LocalCoefficientSystem.constantFunctor` is fully faithful and every isomorphism
+between constant local systems is induced by its component at a point
+({forward (full := TauCeti.LocalCoefficientSystem.constantFunctor_iso_eq_mapIso)}`constantFunctor_iso_eq_mapIso`).
+Consequently, once a local system $`L` admits a reference trivialization
+$`e_0 \colon L \cong \operatorname{constantFunctor}(X)(M)`, all trivializations
+$`L \cong \operatorname{constantFunctor}(X)(N)` correspond bijectively to linear equivalences
+$`M \simeq_{R} N`
+({forward (full := TauCeti.LocalCoefficientSystem.trivializationEquivLinearEquiv)}`trivializationEquivLinearEquiv`);
+in particular, global markings by $`M` form a principal homogeneous set under $`M \simeq_{R} M`.
 
-Without any connectedness hypothesis on `X`, any trivializable local system has trivial path
+Without any connectedness hypothesis on $`X`, any trivializable local system has trivial path
 endomorphisms and trivial monodromy representation at every basepoint
-(`monodromyRepresentation_eq_trivial_of_iso_constant`, `monodromyIsoTrivial`).
+({forward (full := TauCeti.LocalCoefficientSystem.monodromyRepresentation_eq_trivial_of_iso_constant)}`monodromyRepresentation_eq_trivial_of_iso_constant`,
+{forward (full := TauCeti.LocalCoefficientSystem.monodromyIsoTrivial)}`monodromyIsoTrivial`).
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.constantMonodromyIso`,
-  `TauCeti.LocalCoefficientSystem.monodromyIsoTrivial`: the monodromy of a constant or
-  trivializable local system at `x` is isomorphic in `Rep` to the trivial representation.
-* `TauCeti.LocalCoefficientSystem.trivializationEquivLinearEquiv`: over a path-connected space,
-  equivalence `(L ≅ (constantFunctor X).obj N) ≃ (M ≃ₗ[R] N)` induced by a reference
-  trivialization `e₀ : L ≅ (constantFunctor X).obj M`.
+* {forward}`TauCeti.LocalCoefficientSystem.constantMonodromyIso`,
+  {forward}`TauCeti.LocalCoefficientSystem.monodromyIsoTrivial`: the monodromy of a constant or
+  trivializable local system at $`x` is isomorphic in {name}`Rep` to the trivial representation.
+* {forward}`TauCeti.LocalCoefficientSystem.trivializationEquivLinearEquiv`: over a path-connected
+  space, equivalence $`(L \cong \operatorname{constantFunctor}(X)(N)) \simeq (M \simeq_{R} N)`
+  induced by a reference trivialization $`e_0 \colon L \cong \operatorname{constantFunctor}(X)(M)`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.monodromyRepresentation_eq_trivial_of_iso_constant`: a
+* {forward}`TauCeti.LocalCoefficientSystem.monodromyRepresentation_eq_trivial_of_iso_constant`: a
   trivializable local system has trivial monodromy representation at every point.
-* `TauCeti.LocalCoefficientSystem.constantFunctor_iso_eq_mapIso`: over a path-connected space,
-  every isomorphism between constant local systems is induced by its component at a point.
+* {forward}`TauCeti.LocalCoefficientSystem.constantFunctor_iso_eq_mapIso`: over a path-connected
+  space, every isomorphism between constant local systems is induced by its component at a point.
 -/
 
 public section
@@ -54,8 +61,8 @@ namespace TauCeti.LocalCoefficientSystem
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}}
 
-/-- Under a trivialization `e : L ≅ (constantFunctor X).obj M`, transport along any path class `p`
-factors through `M` as `(e.app x).hom ≫ (e.app y).inv`. -/
+/-- Under a trivialization {lean}`e : L ≅ (constantFunctor X).obj M`, transport along any path class
+{lean}`p` factors through {lean}`M` as {lean}`(e.app x).hom ≫ (e.app y).inv`. -/
 theorem map_eq_of_iso_constant {L : LocalCoefficientSystem.{u, v, w} R X} {M : ModuleCat.{w} R}
     (e : L ≅ (constantFunctor (R := R) X).obj M) {x y : FundamentalGroupoid X} (p : x ⟶ y) :
     L.map p = (e.app x).hom ≫ (e.app y).inv := by
@@ -63,7 +70,7 @@ theorem map_eq_of_iso_constant {L : LocalCoefficientSystem.{u, v, w} R X} {M : M
   have h : (e.app y).hom (L.map p a) = (e.app x).hom a := e.hom.naturality_apply p a
   exact ((e.app y).hom_inv_id_apply (L.map p a)).symm.trans (congrArg (e.app y).inv h)
 
-/-- Under a trivialization of `L`, every loop class acts as the identity on its fiber. -/
+/-- Under a trivialization of {lean}`L`, every loop class acts as the identity on its fiber. -/
 theorem map_end_eq_id_of_iso_constant {L : LocalCoefficientSystem.{u, v, w} R X}
     {M : ModuleCat.{w} R} (e : L ≅ (constantFunctor (R := R) X).obj M)
     {x : FundamentalGroupoid X} (p : x ⟶ x) :
@@ -81,7 +88,7 @@ theorem monodromyRepresentation_eq_trivial_of_iso_constant
   simp [map_end_eq_id_of_iso_constant e g.asHom]
 
 /-- The monodromy representation of a trivializable local system is trivial in the sense of
-`Representation.IsTrivial`. -/
+{name}`Representation.IsTrivial`. -/
 theorem isTrivial_monodromyRepresentation_of_iso_constant
     {L : LocalCoefficientSystem.{u, v, w} R X} {M : ModuleCat.{w} R}
     (e : L ≅ (constantFunctor (R := R) X).obj M) (x : X) :
@@ -89,8 +96,8 @@ theorem isTrivial_monodromyRepresentation_of_iso_constant
   rw [monodromyRepresentation_eq_trivial_of_iso_constant e x]
   infer_instance
 
-/-- The monodromy object of a constant local system at `x` is canonically isomorphic in `Rep` to
-`(Rep.trivialFunctor R (FundamentalGroup X x)).obj M`. -/
+/-- The monodromy object of a constant local system at {lean}`x` is canonically isomorphic in
+{name}`Rep` to {lean}`(Rep.trivialFunctor R (FundamentalGroup X x)).obj M`. -/
 def constantMonodromyIso (X : TopCat.{v}) (M : ModuleCat.{w} R) (x : X) :
     (monodromyFunctor R X x).obj ((constantFunctor (R := R) X).obj M) ≅
       (Rep.trivialFunctor R (FundamentalGroup X x)).obj M where
@@ -105,8 +112,9 @@ theorem constantMonodromyIso_inv_apply (X : TopCat.{v}) (M : ModuleCat.{w} R) (x
     (constantMonodromyIso X M x).inv m = m :=
   (rfl)
 
-/-- A trivialization `e : L ≅ (constantFunctor X).obj M` identifies the monodromy representation
-`(monodromyFunctor R X x).obj L` in `Rep` with the trivial representation on `M`. -/
+/-- A trivialization {lean}`e : L ≅ (constantFunctor X).obj M` identifies the monodromy
+representation {lean}`(monodromyFunctor R X x).obj L` in {name}`Rep` with the trivial representation
+on {lean}`M`. -/
 def monodromyIsoTrivial {L : LocalCoefficientSystem.{u, v, w} R X} {M : ModuleCat.{w} R}
     (e : L ≅ (constantFunctor (R := R) X).obj M) (x : X) :
     (monodromyFunctor R X x).obj L ≅ (Rep.trivialFunctor R (FundamentalGroup X x)).obj M :=
@@ -156,10 +164,10 @@ theorem constantFunctor_iso_eq_mapIso {M N : ModuleCat.{w} R}
   exact (hF.isoEquiv.apply_symm_apply e).symm.trans
     (congrArg (constantFunctor (R := R) X).mapIso (preimageIso_constantFunctor_eq_app e x))
 
-/-- Given a reference trivialization `e₀ : L ≅ (constantFunctor X).obj M` over a path-connected
-space `X`, all trivializations `L ≅ (constantFunctor X).obj N` correspond bijectively to linear
-equivalences `M ≃ₗ[R] N`. When `N = M`, this exhibits the set of global markings of `L` by `M` as
-a torsor under `M ≃ₗ[R] M`. -/
+/-- Given a reference trivialization {lean}`e₀ : L ≅ (constantFunctor X).obj M` over a
+path-connected space {lean}`X`, all trivializations {lean}`L ≅ (constantFunctor X).obj N` correspond
+bijectively to linear equivalences {lean}`M ≃ₗ[R] N`. When $`N = M`, this exhibits the set of global
+markings of {lean}`L` by {lean}`M` as a torsor under {lean}`M ≃ₗ[R] M`. -/
 def trivializationEquivLinearEquiv {L : LocalCoefficientSystem.{u, v, w} R X}
     {M : ModuleCat.{w} R} (e₀ : L ≅ (constantFunctor (R := R) X).obj M) (N : ModuleCat.{w} R) :
     (L ≅ (constantFunctor (R := R) X).obj N) ≃ (M ≃ₗ[R] N) :=
@@ -172,8 +180,8 @@ def trivializationEquivLinearEquiv {L : LocalCoefficientSystem.{u, v, w} R X}
         left_inv i := by ext; rfl
         right_inv α := by ext; rfl }
 
-/-- Evaluating `trivializationEquivLinearEquiv` agrees with comparing the two trivializations at
-any point of the path-connected base. -/
+/-- Evaluating {name}`trivializationEquivLinearEquiv` agrees with comparing the two trivializations
+at any point of the path-connected base. -/
 theorem trivializationEquivLinearEquiv_apply {L : LocalCoefficientSystem.{u, v, w} R X}
     {M : ModuleCat.{w} R} (e₀ : L ≅ (constantFunctor (R := R) X).obj M) (N : ModuleCat.{w} R)
     (e : L ≅ (constantFunctor (R := R) X).obj N) (x : FundamentalGroupoid X) :

@@ -7,32 +7,36 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat
 public import TauCeti.Topology.Category.BasedTopologicalSpace.ReducedSuspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced suspension functor on the pointed homotopy category
 
-The reduced suspension of based spaces carries pointed-homotopic maps to pointed-homotopic maps,
-so it descends to an endofunctor `TauCeti.PointedHomotopyCat.reducedSuspension` of the pointed
-homotopy category, sending the class of a based map `f` to the class of `Σf`. By construction it
-commutes with the quotient functor from based spaces
-(`TauCeti.PointedHomotopyCat.quotient_comp_reducedSuspension`).
+The reduced suspension of based spaces carries pointed-homotopic maps to pointed-homotopic maps, so
+it descends to an endofunctor {forward}`TauCeti.PointedHomotopyCat.reducedSuspension` of the pointed
+homotopy category, sending the class of a based map $`f` to the class of $`\Sigma f`. By
+construction it commutes with the quotient functor from based spaces
+({forward}`TauCeti.PointedHomotopyCat.quotient_comp_reducedSuspension`).
 
 This is the suspension in the suspension axiom of reduced cohomology theories. Such a theory is a
-family of functors `E~ⁿ` on (a subcategory of) the pointed homotopy category, and its suspension
-isomorphisms `E~ⁿ(X) ≅ E~ⁿ⁺¹(ΣX)` are natural in `X` with respect to this functor.
+family of functors $`\tilde{E}^n` on (a subcategory of) the pointed homotopy category, and its
+suspension isomorphisms $`\tilde{E}^n(X) \cong \tilde{E}^{n+1}(\Sigma X)` are natural in $`X` with
+respect to this functor.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.homotopicRel_reducedSuspension_map`: the reduced suspensions of
-  pointed-homotopic based maps are pointed homotopic.
-* `TauCeti.PointedHomotopyCat.reducedSuspension`: the reduced suspension functor on the pointed
-  homotopy category.
-* `TauCeti.PointedHomotopyCat.quotient_comp_reducedSuspension`: it commutes with the quotient
-  functor from based spaces.
+* {forward}`TauCeti.BasedTopologicalSpace.homotopicRel_reducedSuspension_map`: the reduced
+  suspensions of pointed-homotopic based maps are pointed homotopic.
+* {forward}`TauCeti.PointedHomotopyCat.reducedSuspension`: the reduced suspension functor on the
+  pointed homotopy category.
+* {forward}`TauCeti.PointedHomotopyCat.quotient_comp_reducedSuspension`: it commutes with the
+  quotient functor from based spaces.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 (the reduced
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 (the reduced
   suspension) and Section 4.E, p. 448 (the suspension axiom of reduced cohomology theories).
 -/
 
@@ -50,7 +54,7 @@ namespace BasedTopologicalSpace
 
 variable {X Y : BasedTopologicalSpace.{u}}
 
-/-- **Suspension preserves pointed homotopy.** The reduced suspensions of two based maps that are
+/-- *Suspension preserves pointed homotopy.* The reduced suspensions of two based maps that are
 homotopic relative to the base point are homotopic relative to the base point. -/
 theorem homotopicRel_reducedSuspension_map {f g : X ⟶ Y} (h : homotopicRel f g) :
     homotopicRel (reducedSuspension.map f) (reducedSuspension.map g) :=
@@ -60,10 +64,10 @@ end BasedTopologicalSpace
 
 namespace PointedHomotopyCat
 
-/-- The **reduced suspension functor on the pointed homotopy category**: a based space goes to its
-reduced suspension, and the pointed homotopy class of a based map `f` to that of `Σf`. It is well
-defined because suspension preserves pointed homotopy
-(`TauCeti.BasedTopologicalSpace.homotopicRel_reducedSuspension_map`). -/
+/-- The *reduced suspension functor on the pointed homotopy category*: a based space goes to its
+reduced suspension, and the pointed homotopy class of a based map $`f` to that of $`\Sigma f`. It is
+well defined because suspension preserves pointed homotopy
+({name}`TauCeti.BasedTopologicalSpace.homotopicRel_reducedSuspension_map`). -/
 @[expose] def reducedSuspension : PointedHomotopyCat.{u} ⥤ PointedHomotopyCat.{u} :=
   CategoryTheory.Quotient.lift _ (BasedTopologicalSpace.reducedSuspension ⋙ quotient)
     fun _ _ _ _ h ↦ (quotient_map_eq_iff _ _).2

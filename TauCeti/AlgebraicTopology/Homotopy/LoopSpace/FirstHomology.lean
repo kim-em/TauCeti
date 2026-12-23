@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic
 public import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First homology of loop spaces
@@ -17,16 +20,18 @@ For a path-connected based loop space, degree-one Hurewicz and the loop-space sh
 its integral first homology with the second homotopy group of the original space. The
 abelianization disappears because higher homotopy groups are commutative.
 
-When `π₂(X, x)` vanishes, the double Moore loop space is path connected and
-`H₁(ΩᴹΩᴹX; ℤ) ≅ π₃(X, x)`. This is the low-degree homological input to detecting higher
-homotopy through double loop spaces. The Moore comparisons use the specified normalization
-homotopy equivalences; the final `doubleFirstCubicalHomologyAddEquiv` transports the result to
-normalized cubical homology through `singularCubicalHomologyIso`. No connectedness assumption
-on `X` is needed.
+When $`\pi_2(X, x)` vanishes, the double Moore loop space is path connected and
+$`H_1(\Omega^{\mathrm{M}}\Omega^{\mathrm{M}}X; \mathbb{Z}) \cong \pi_3(X, x)`. This is the
+low-degree homological input to detecting higher homotopy through double loop spaces. The Moore
+comparisons use the specified normalization homotopy equivalences; the final
+{forward (full := TauCeti.MooreLoopSpace.doubleFirstCubicalHomologyAddEquiv)}`doubleFirstCubicalHomologyAddEquiv`
+transports the result to normalized cubical homology through
+{forward_lean (ns := TauCeti.MooreLoopSpace)}`singularCubicalHomologyIso`. No connectedness
+assumption on $`X` is needed.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 2A.1 and §4.1.
+* A. Hatcher, _Algebraic Topology_, Theorem 2A.1 and §4.1.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 5.11.
 -/
@@ -79,8 +84,8 @@ def firstHomologyAddEquiv (x : X) [PathConnectedSpace (MooreLoopSpace X x)] :
   (pathLoopSpaceFirstHomologyAddEquiv x).trans
     ((homotopyEquivPath x).singularHomologyIso (ModuleCat.of ℤ ℤ) 1).symm.toLinearEquiv.toAddEquiv
 
-/-- When `π₂(X, x)` vanishes, the first integral homology of the double Moore loop space
-is the third homotopy group of `X`, using the specified normalization comparisons. -/
+/-- When $`\pi_2(X, x)` vanishes, the first integral homology of the double Moore loop space
+is the third homotopy group of {lean}`X`, using the specified normalization comparisons. -/
 def doubleFirstHomologyAddEquiv (x : X) [Subsingleton (π_ 2 X x)] :
     Additive (π_ 3 X x) ≃+
       ((singularChains ℤ).obj (TopCat.of (MooreLoopSpace (MooreLoopSpace X x) 1))).homology 1 :=

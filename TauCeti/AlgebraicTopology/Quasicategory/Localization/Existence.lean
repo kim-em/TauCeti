@@ -8,46 +8,50 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.Localization.Attachment
 public import TauCeti.AlgebraicTopology.Quasicategory.Localization.Uniqueness
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of localizations
 
-Every simplicial set `C` has a localization at every set `W` of its edges, with a quasicategory as
+Every simplicial set $`C` has a localization at every set $`W` of its edges, with a quasicategory as
 target. The construction has two stages.
 
-* The map from `C` to its walking-equivalence attachment at `W` is a localization
-  (`SSet.equivalenceAttachment.isLocalization_ι`): for a quasicategory `E`, restriction from the
-  functors on the attachment to the functors on `C` inverting `W` is a trivial fibration
-  (`SSet.equivalenceAttachment.rlp_monomorphisms_precomp`).
+* The map from $`C` to its walking-equivalence attachment at $`W` is a localization
+  ({forward}`SSet.equivalenceAttachment.isLocalization_ι`): for a quasicategory $`E`, restriction
+  from the functors on the attachment to the functors on $`C` inverting $`W` is a trivial fibration
+  ({forward}`SSet.equivalenceAttachment.rlp_monomorphisms_precomp`).
 * A localization followed by an inner anodyne extension is a localization
-  (`SSet.IsLocalization.comp_innerAnodyneExtensions`).
+  ({forward}`SSet.IsLocalization.comp_innerAnodyneExtensions`).
 
-Factoring a map from the attachment to a simplicial set `B` as an inner anodyne extension followed
-by an inner fibration gives localizations over `B`. A map `C ⟶ B` to a quasicategory extends to the
-attachment exactly when it sends `W` to equivalences, and a map to any simplicial set extends when
-it sends `W` to degenerate edges.
+Factoring a map from the attachment to a simplicial set $`B` as an inner anodyne extension followed
+by an inner fibration gives localizations over $`B`. A map $`C \longrightarrow B` to a quasicategory
+extends to the attachment exactly when it sends $`W` to equivalences, and a map to any simplicial
+set extends when it sends $`W` to degenerate edges.
 
-As an example, the map `Δ[1] ⟶ Δ[0]` is a localization at the nondegenerate edge of `Δ[1]`, whose
-attachment is the contractible coherent isomorphism, and it is not a localization at the empty set
-of edges.
+As an example, the map $`\Delta[1] \longrightarrow \Delta[0]` is a localization at the nondegenerate
+edge of $`\Delta[1]`, whose attachment is the contractible coherent isomorphism, and it is not a
+localization at the empty set of edges.
 
 ## Main results
 
-* `SSet.exists_isLocalization`: existence of localizations.
-* `SSet.exists_isLocalization_innerFibration`: the relative form, for a map to a quasicategory
-  sending the marked edges to equivalences.
-* `SSet.exists_isLocalization_innerFibration_of_degenerate`: the relative form, for a map to an
-  arbitrary simplicial set sending the marked edges to degenerate edges.
-* `SSet.stdSimplex.isLocalization_isTerminalObj₀_from` and
-  `SSet.stdSimplex.not_isLocalization_isTerminalObj₀_from_empty`: the map `Δ[1] ⟶ Δ[0]`.
+* {forward}`SSet.exists_isLocalization`: existence of localizations.
+* {forward}`SSet.exists_isLocalization_innerFibration`: the relative form, for a map to a
+  quasicategory sending the marked edges to equivalences.
+* {forward}`SSet.exists_isLocalization_innerFibration_of_degenerate`: the relative form, for a map
+  to an arbitrary simplicial set sending the marked edges to degenerate edges.
+* {forward}`SSet.stdSimplex.isLocalization_isTerminalObj₀_from` and
+  {forward}`SSet.stdSimplex.not_isLocalization_isTerminalObj₀_from_empty`: the map
+  $`\Delta[1] \longrightarrow \Delta[0]`.
 
 ## References
 
-* R. Haugseng, [*Introduction to ∞-Categories*]
+* R. Haugseng, \[_Introduction to ∞-Categories_\]
   (https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Haugseng-intro.pdf),
   Proposition 6.5.3 and Corollary 6.5.4.
-* J. Lurie, *Higher Algebra*, Definition 1.3.4.1 and Remark 1.3.4.2.
-* J. Lurie, *Higher Topos Theory*, §1.2.7.
+* J. Lurie, _Higher Algebra_, Definition 1.3.4.1 and Remark 1.3.4.2.
+* J. Lurie, _Higher Topos Theory_, §1.2.7.
 -/
 
 public section
@@ -72,9 +76,9 @@ lemma isIso_homotopyCategoryHomMk_map_ι (w : C _⦋1⦌) (hw : w ∈ W) :
     exact isEquivalence_ι_app W ⟨w, hw⟩
   exact he.isIso_homotopyCategoryHomMk
 
-/-- **The functor-space universal property of the attachment.** For a quasicategory `E`, restriction
-from `Fun(C.equivalenceAttachment W, E)` to the functors `C ⟶ E` inverting `W` is a trivial
-fibration. -/
+/-- *The functor-space universal property of the attachment.* For a quasicategory {lean}`E`,
+restriction from the functor space $`\operatorname{Fun}(-, E)` out of {lean}`C.equivalenceAttachment W` to the functors $`C \longrightarrow E`
+inverting {lean}`W` is a trivial fibration. -/
 theorem rlp_monomorphisms_precomp (E : SSet.{u}) [Quasicategory E] :
     (monomorphisms SSet.{u}).rlp
       (functorsInverting.precomp (ι W) (isIso_homotopyCategoryHomMk_map_ι W) E) := by
@@ -107,14 +111,14 @@ theorem rlp_monomorphisms_precomp (E : SSet.{u}) [Quasicategory E] :
     apply (ihomSwapEquiv _ L E).injective
     rw [ihomSwapEquiv_comp_pre_app, Equiv.apply_symm_apply, hl]
 
-/-- **The map to the walking-equivalence attachment is a localization.** -/
+/-- *The map to the walking-equivalence attachment is a localization.* -/
 theorem isLocalization_ι : IsLocalization (ι W) W where
   isIso_homotopyCategoryHomMk_map := isIso_homotopyCategoryHomMk_map_ι W
   isCategoricalEquivalence E _ := .of_rlp_monomorphisms (rlp_monomorphisms_precomp W E)
 
 end equivalenceAttachment
 
-/-- **A localization followed by an inner anodyne extension is a localization.** No fibrancy of the
+/-- *A localization followed by an inner anodyne extension is a localization.* No fibrancy of the
 targets is assumed. -/
 theorem IsLocalization.comp_innerAnodyneExtensions {D' : SSet.{u}} {W : Set (C _⦋1⦌)} {f : C ⟶ D}
     (hf : IsLocalization f W) {i : D ⟶ D'} (hi : innerAnodyneExtensions i) :
@@ -130,8 +134,8 @@ theorem IsLocalization.comp_innerAnodyneExtensions {D' : SSet.{u}} {W : Set (C _
 
 variable {B : SSet.{u}} (W : Set (C _⦋1⦌))
 
-/-- Every map from the attachment to a simplicial set `B` gives a localization over `B`, by
-factoring it as an inner anodyne extension followed by an inner fibration. -/
+/-- Every map from the attachment to a simplicial set {lean}`B` gives a localization over {lean}`B`,
+by factoring it as an inner anodyne extension followed by an inner fibration. -/
 private lemma exists_isLocalization_of_equivalenceAttachment (g : C.equivalenceAttachment W ⟶ B) :
     ∃ (D : SSet.{u}) (f : C ⟶ D) (q : D ⟶ B), InnerFibration q ∧ IsLocalization f W ∧
       f ≫ q = equivalenceAttachment.ι W ≫ g := by
@@ -139,9 +143,10 @@ private lemma exists_isLocalization_of_equivalenceAttachment (g : C.equivalenceA
   exact ⟨F.Z, equivalenceAttachment.ι W ≫ F.i, F.p, ⟨F.hp⟩,
     (equivalenceAttachment.isLocalization_ι W).comp_innerAnodyneExtensions F.hi, by simp⟩
 
-/-- **Existence of relative localizations.** A map `p : C ⟶ B` to a quasicategory that sends every
-edge of `W` to an equivalence factors as a localization `f : C ⟶ D` at `W` followed by an inner
-fibration `q : D ⟶ B`. In particular `D` is a quasicategory. -/
+/-- *Existence of relative localizations.* A map $`p : C \longrightarrow B` to a quasicategory that
+sends every edge of {lean}`W` to an equivalence factors as a localization $`f : C \longrightarrow D`
+at {lean}`W` followed by an inner fibration $`q : D \longrightarrow B`. In particular $`D` is a
+quasicategory. -/
 theorem exists_isLocalization_innerFibration [Quasicategory B] (p : C ⟶ B)
     (hp : ∀ w ∈ W, ((Edge.mk' w).map p).IsEquivalence) :
     ∃ (D : SSet.{u}) (f : C ⟶ D) (q : D ⟶ B), Quasicategory D ∧ InnerFibration q ∧
@@ -152,10 +157,10 @@ theorem exists_isLocalization_innerFibration [Quasicategory B] (p : C ⟶ B)
   obtain ⟨D, f, q, hq, hf, h⟩ := exists_isLocalization_of_equivalenceAttachment W g
   exact ⟨D, f, q, quasicategory_of_innerFibration q, hq, hf, h⟩
 
-/-- **Existence of relative localizations, for degenerate edges.** A map `p : C ⟶ B` to a simplicial
-set that sends every edge of `W` to a degenerate edge factors as a localization `f : C ⟶ D` at `W`
-followed by an inner fibration `q : D ⟶ B`. If `B` is a quasicategory, then so is `D`
-(`SSet.quasicategory_of_innerFibration`). -/
+/-- *Existence of relative localizations, for degenerate edges.* A map $`p : C \longrightarrow B` to
+a simplicial set that sends every edge of {lean}`W` to a degenerate edge factors as a localization
+$`f : C \longrightarrow D` at {lean}`W` followed by an inner fibration $`q : D \longrightarrow B`.
+If {lean}`B` is a quasicategory, then so is $`D` ({name}`SSet.quasicategory_of_innerFibration`). -/
 theorem exists_isLocalization_innerFibration_of_degenerate (p : C ⟶ B)
     (hp : ∀ w ∈ W, p.app _ w ∈ B.degenerate 1) :
     ∃ (D : SSet.{u}) (f : C ⟶ D) (q : D ⟶ B), InnerFibration q ∧ IsLocalization f W ∧
@@ -170,7 +175,7 @@ theorem exists_isLocalization_innerFibration_of_degenerate (p : C ⟶ B)
     (equivalenceAttachment.descOfDegenerate W p b hb)
 
 variable (C) in
-/-- **Existence of localizations.** Every simplicial set has a localization at every set of its
+/-- *Existence of localizations.* Every simplicial set has a localization at every set of its
 edges, with a quasicategory as target. -/
 theorem exists_isLocalization :
     ∃ (D : SSet.{u}) (f : C ⟶ D), Quasicategory D ∧ IsLocalization f W := by
@@ -181,7 +186,8 @@ theorem exists_isLocalization :
 
 namespace stdSimplex
 
-/-- **The map `Δ[1] ⟶ Δ[0]` is a localization at the nondegenerate edge of `Δ[1]`.** -/
+/-- *The map $`\Delta[1] \longrightarrow \Delta[0]` is a localization at the nondegenerate edge of
+$`\Delta[1]`.* -/
 theorem isLocalization_isTerminalObj₀_from :
     IsLocalization (isTerminalObj₀.from (Δ[1] : SSet.{u})) {yonedaEquiv (𝟙 Δ[1])} := by
   have hJ : IsLocalization coherentIso.edgeInclusion.{u} {yonedaEquiv (𝟙 Δ[1])} := by
@@ -195,8 +201,8 @@ theorem isLocalization_isTerminalObj₀_from :
     .of_rlp_monomorphisms h
   exact (IsLocalization.comp_iff hg).2 hJ
 
-/-- The map `Δ[1] ⟶ Δ[0]` is not a localization at the empty set of edges: the nondegenerate edge of
-`Δ[1]` is not an equivalence. -/
+/-- The map $`\Delta[1] \longrightarrow \Delta[0]` is not a localization at the empty set of edges:
+the nondegenerate edge of $`\Delta[1]` is not an equivalence. -/
 theorem not_isLocalization_isTerminalObj₀_from_empty :
     ¬ IsLocalization (isTerminalObj₀.from (Δ[1] : SSet.{u})) ∅ := by
   rw [isLocalization_empty_iff]

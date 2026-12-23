@@ -12,40 +12,45 @@ import TauCeti.AlgebraicTopology.Quasicategory.Final.RightAnodyne
 import TauCeti.AlgebraicTopology.Quasicategory.Final.TrivialFibrationCancellation
 import TauCeti.AlgebraicTopology.Quasicategory.Slice
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting diagrams along final maps preserves colimits
 
-Let `f : K ⟶ L` be a final map of simplicial sets into a quasicategory and `p : L ⟶ C` a diagram in
-a quasicategory. Restriction of cocones `C_{p/} ⟶ C_{f ≫ p/}` induces a weak homotopy equivalence on
-the fibres over every vertex of `C`
-(`SSet.coslice.isWeakHomotopyEquivalence_fiber_map_of_isFinal`). A cocone under `p` is a colimit
-cocone exactly when its restriction along `f` is (`SSet.coslice.isColimit_map_iff_of_isFinal`), and
-`p` has a colimit cocone exactly when `f ≫ p` has one
-(`SSet.coslice.exists_isColimit_iff_of_isFinal`). Dually, restriction along a map whose opposite is
-final preserves and reflects limit cones
-(`SSet.slice.isWeakHomotopyEquivalence_fiber_map_of_isFinal_op`,
-`SSet.slice.isLimit_map_iff_of_isFinal_op`, `SSet.slice.exists_isLimit_iff_of_isFinal_op`).
+Let $`f : K \longrightarrow L` be a final map of simplicial sets into a quasicategory and
+$`p : L \longrightarrow C` a diagram in a quasicategory. Restriction of cocones
+$`C_{p/} \longrightarrow C_{f \gg p/}` induces a weak homotopy equivalence on the fibres over every
+vertex of $`C` ({forward}`SSet.coslice.isWeakHomotopyEquivalence_fiber_map_of_isFinal`). A cocone
+under $`p` is a colimit cocone exactly when its restriction along $`f` is
+({forward}`SSet.coslice.isColimit_map_iff_of_isFinal`), and $`p` has a colimit cocone exactly when
+$`f \gg p` has one ({forward}`SSet.coslice.exists_isColimit_iff_of_isFinal`). Dually, restriction
+along a map whose opposite is final preserves and reflects limit cones
+({forward}`SSet.slice.isWeakHomotopyEquivalence_fiber_map_of_isFinal_op`,
+{forward}`SSet.slice.isLimit_map_iff_of_isFinal_op`,
+{forward}`SSet.slice.exists_isLimit_iff_of_isFinal_op`).
 
-Restriction of cocones along a right anodyne map is a trivial fibration. Since `f` is a right
-anodyne map `i : K ⟶ X` followed by a trivial fibration `q : X ⟶ L`, and a section `s` of `q` is
-again right anodyne, restriction along `f` is the composite of restriction along `q`, which is a
-section of the trivial fibration given by `s`, and of the trivial fibration given by `i`. Trivial
-fibrations induce weak homotopy equivalences on fibres, and they preserve and reflect initial
-vertices.
+Restriction of cocones along a right anodyne map is a trivial fibration. Since $`f` is a right
+anodyne map $`i : K \longrightarrow X` followed by a trivial fibration $`q : X \longrightarrow L`,
+and a section $`s` of $`q` is again right anodyne, restriction along $`f` is the composite of
+restriction along $`q`, which is a section of the trivial fibration given by $`s`, and of the
+trivial fibration given by $`i`. Trivial fibrations induce weak homotopy equivalences on fibres, and
+they preserve and reflect initial vertices.
 
-For instance, if `x` is a terminal vertex of `L`, a cocone under a diagram on `L` is a colimit
-cocone exactly when its edge at `x` is an equivalence
-(`SSet.IsTerminalVertex.isColimit_iff_isEquivalence_edge`), and dually for limit cones and initial
-vertices (`SSet.IsInitialVertex.isLimit_iff_isEquivalence_edge`). Finality cannot be dropped: the
-inclusion of the vertex `0` into `Δ[1]` is not final, the identity of `Δ[1]` has a colimit cocone
-(`SSet.stdSimplex.exists_isColimit_id_one`), and its restriction to the vertex `0` is not a colimit
-cocone (`SSet.stdSimplex.not_isColimit_map_const_zero`).
+For instance, if $`x` is a terminal vertex of $`L`, a cocone under a diagram on $`L` is a colimit
+cocone exactly when its edge at $`x` is an equivalence
+({forward}`SSet.IsTerminalVertex.isColimit_iff_isEquivalence_edge`), and dually for limit cones and
+initial vertices ({forward}`SSet.IsInitialVertex.isLimit_iff_isEquivalence_edge`). Finality cannot
+be dropped: the inclusion of the vertex $`0` into $`\Delta[1]` is not final, the identity of
+$`\Delta[1]` has a colimit cocone ({forward}`SSet.stdSimplex.exists_isColimit_id_one`), and its
+restriction to the vertex $`0` is not a colimit cocone
+({forward}`SSet.stdSimplex.not_isColimit_map_const_zero`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 4.1.1.1, Proposition 4.1.1.8 and Theorem 4.1.3.1.
-* A. Joyal, *The Theory of Quasi-Categories and its Applications*, 2008, Chapter 8.
+* J. Lurie, _Higher Topos Theory_, Definition 4.1.1.1, Proposition 4.1.1.8 and Theorem 4.1.3.1.
+* A. Joyal, _The Theory of Quasi-Categories and its Applications_, 2008, Chapter 8.
 -/
 
 public section
@@ -93,8 +98,8 @@ namespace coslice
 
 variable [Quasicategory C] {p : L ⟶ C} {r : K ⟶ C}
 
-/-- Restriction of cocones along a final map `f` is a section `m` of a trivial fibration `b`
-followed by a trivial fibration `a`, over `C`. -/
+/-- Restriction of cocones along a final map {lean}`f` is a section $`m` of a trivial fibration $`b`
+followed by a trivial fibration $`a`, over {lean}`C`. -/
 private lemma exists_comp_eq_map_of_isFinal [Quasicategory L] (hf : IsFinal f)
     (h : f ≫ p ≫ 𝟙 C = r) :
     ∃ (D : SSet.{u}) (m : coslice p ⟶ D) (b : D ⟶ coslice p) (a : D ⟶ coslice r),
@@ -113,19 +118,20 @@ private lemma exists_comp_eq_map_of_isFinal [Quasicategory L] (hf : IsFinal f)
   · simp [map_comp, hiq]
   · rw [map_π, map_π]
 
-/-- **Restriction of cocones along a final map is a fibrewise weak homotopy equivalence**. For a
-final map `f : K ⟶ L` into a quasicategory and a diagram `p : L ⟶ C` in a
-quasicategory, restriction of cocones `C_{p/} ⟶ C_{f ≫ p/}` along `f` induces a weak homotopy
-equivalence on the fibres over every vertex of `C`. -/
+/-- *Restriction of cocones along a final map is a fibrewise weak homotopy equivalence*. For a final
+map $`f : K \longrightarrow L` into a quasicategory and a diagram $`p : L \longrightarrow C` in a
+quasicategory, restriction of cocones $`C_{p/} \longrightarrow C_{f \gg p/}` along {lean}`f` induces
+a weak homotopy equivalence on the fibres over every vertex of {lean}`C`. -/
 theorem isWeakHomotopyEquivalence_fiber_map_of_isFinal [Quasicategory L] (hf : IsFinal f)
     (h : f ≫ p ≫ 𝟙 C = r) (hπ : map f (𝟙 C) h ≫ π r = π p) (y : C _⦋0⦌) :
     IsWeakHomotopyEquivalence (fiber.map (map f (𝟙 C) h) hπ y) := by
   obtain ⟨D, m, b, a, hb, ha, hmb, hma, hba⟩ := exists_comp_eq_map_of_isFinal hf h
   exact isWeakHomotopyEquivalence_fiber_map_of_section hb ha hmb hma hba hπ y
 
-/-- **Colimit cocones are invariant under restriction along final maps** (HTT
-Proposition 4.1.1.8). For a final map `f : K ⟶ L` into a quasicategory, a cocone under a diagram
-`p : L ⟶ C` in a quasicategory is a colimit cocone exactly when its restriction along `f` is. -/
+/-- *Colimit cocones are invariant under restriction along final maps* (HTT Proposition 4.1.1.8).
+For a final map $`f : K \longrightarrow L` into a quasicategory, a cocone under a diagram
+$`p : L \longrightarrow C` in a quasicategory is a colimit cocone exactly when its restriction along
+{lean}`f` is. -/
 theorem isColimit_map_iff_of_isFinal [Quasicategory L] (hf : IsFinal f) (h : f ≫ p ≫ 𝟙 C = r)
     (c : (coslice p) _⦋0⦌) : IsColimit r ((map f (𝟙 C) h).app _ c) ↔ IsColimit p c := by
   obtain ⟨D, m, b, a, hb, ha, hmb, hma, -⟩ := exists_comp_eq_map_of_isFinal hf h
@@ -134,8 +140,9 @@ theorem isColimit_map_iff_of_isFinal [Quasicategory L] (hf : IsFinal f) (h : f �
     ← isInitialVertex_app_iff_of_rlp_monomorphisms hb, ← NatTrans.comp_app_apply, hmb,
     NatTrans.id_app, types_id_apply]
 
-/-- For a final map `f : K ⟶ L` into a quasicategory, a diagram `p : L ⟶ C` in a quasicategory has a
-colimit cocone exactly when its restriction along `f` has one. -/
+/-- For a final map $`f : K \longrightarrow L` into a quasicategory, a diagram
+$`p : L \longrightarrow C` in a quasicategory has a colimit cocone exactly when its restriction
+along {lean}`f` has one. -/
 theorem exists_isColimit_iff_of_isFinal [Quasicategory L] (hf : IsFinal f)
     (h : f ≫ p ≫ 𝟙 C = r) : (∃ c, IsColimit r c) ↔ ∃ c, IsColimit p c := by
   refine ⟨fun ⟨c, hc⟩ ↦ ?_, fun ⟨c, hc⟩ ↦ ⟨_, (isColimit_map_iff_of_isFinal hf h c).2 hc⟩⟩
@@ -152,8 +159,8 @@ namespace slice
 
 variable [Quasicategory C] {p : L ⟶ C} {r : K ⟶ C}
 
-/-- Restriction of cones along a map `f` whose opposite is final is a section `m` of a trivial
-fibration `b` followed by a trivial fibration `a`, over `C`. -/
+/-- Restriction of cones along a map {lean}`f` whose opposite is final is a section $`m` of a
+trivial fibration $`b` followed by a trivial fibration $`a`, over {lean}`C`. -/
 private lemma exists_comp_eq_map_of_isFinal_op [Quasicategory L] (hf : IsFinal (opFunctor.map f))
     (h : f ≫ p ≫ 𝟙 C = r) :
     ∃ (D : SSet.{u}) (m : slice p ⟶ D) (b : D ⟶ slice p) (a : D ⟶ slice r),
@@ -172,21 +179,22 @@ private lemma exists_comp_eq_map_of_isFinal_op [Quasicategory L] (hf : IsFinal (
   · simp [map_comp, hiq]
   · rw [map_π, map_π]
 
-/-- **Restriction of cones along a map whose opposite is final is a fibrewise weak homotopy
-equivalence**. If the opposite of `f : K ⟶ L` is final, for a diagram `p : L ⟶ C` and
-quasicategories `L` and `C`, restriction of cones `C_{/p} ⟶ C_{/f ≫ p}` along `f` induces a weak
-homotopy equivalence on the fibres over every vertex of `C`. It is dual to
-`SSet.coslice.isWeakHomotopyEquivalence_fiber_map_of_isFinal`. -/
+/-- *Restriction of cones along a map whose opposite is final is a fibrewise weak homotopy
+equivalence*. If the opposite of $`f : K \longrightarrow L` is final, for a diagram
+$`p : L \longrightarrow C` and quasicategories {lean}`L` and {lean}`C`, restriction of cones
+$`C_{/p} \longrightarrow C_{/f \gg p}` along {lean}`f` induces a weak homotopy equivalence on the
+fibres over every vertex of {lean}`C`. It is dual to
+{name}`SSet.coslice.isWeakHomotopyEquivalence_fiber_map_of_isFinal`. -/
 theorem isWeakHomotopyEquivalence_fiber_map_of_isFinal_op [Quasicategory L]
     (hf : IsFinal (opFunctor.map f)) (h : f ≫ p ≫ 𝟙 C = r) (hπ : map f (𝟙 C) h ≫ π r = π p)
     (y : C _⦋0⦌) : IsWeakHomotopyEquivalence (fiber.map (map f (𝟙 C) h) hπ y) := by
   obtain ⟨D, m, b, a, hb, ha, hmb, hma, hba⟩ := exists_comp_eq_map_of_isFinal_op hf h
   exact isWeakHomotopyEquivalence_fiber_map_of_section hb ha hmb hma hba hπ y
 
-/-- **Limit cones are invariant under restriction along maps whose opposite is final**. If the
-opposite of `f : K ⟶ L` is final, for a diagram `p : L ⟶ C` and quasicategories `L` and `C`, a cone
-over `p` is a limit cone exactly when its restriction along `f` is. It is dual to
-`SSet.coslice.isColimit_map_iff_of_isFinal`. -/
+/-- *Limit cones are invariant under restriction along maps whose opposite is final*. If the
+opposite of $`f : K \longrightarrow L` is final, for a diagram $`p : L \longrightarrow C` and
+quasicategories {lean}`L` and {lean}`C`, a cone over {lean}`p` is a limit cone exactly when its
+restriction along {lean}`f` is. It is dual to {name}`SSet.coslice.isColimit_map_iff_of_isFinal`. -/
 theorem isLimit_map_iff_of_isFinal_op [Quasicategory L] (hf : IsFinal (opFunctor.map f))
     (h : f ≫ p ≫ 𝟙 C = r) (c : (slice p) _⦋0⦌) :
     IsLimit r ((map f (𝟙 C) h).app _ c) ↔ IsLimit p c := by
@@ -196,8 +204,9 @@ theorem isLimit_map_iff_of_isFinal_op [Quasicategory L] (hf : IsFinal (opFunctor
     ← isTerminalVertex_app_iff_of_rlp_monomorphisms hb, ← NatTrans.comp_app_apply, hmb,
     NatTrans.id_app, types_id_apply]
 
-/-- If the opposite of `f : K ⟶ L` is final, for quasicategories `L` and `C`, a diagram `p : L ⟶ C`
-has a limit cone exactly when its restriction along `f` has one. -/
+/-- If the opposite of $`f : K \longrightarrow L` is final, for quasicategories {lean}`L` and
+{lean}`C`, a diagram $`p : L \longrightarrow C` has a limit cone exactly when its restriction along
+{lean}`f` has one. -/
 theorem exists_isLimit_iff_of_isFinal_op [Quasicategory L] (hf : IsFinal (opFunctor.map f))
     (h : f ≫ p ≫ 𝟙 C = r) : (∃ c, IsLimit r c) ↔ ∃ c, IsLimit p c := by
   refine ⟨fun ⟨c, hc⟩ ↦ ?_, fun ⟨c, hc⟩ ↦ ⟨_, (isLimit_map_iff_of_isFinal_op hf h c).2 hc⟩⟩
@@ -214,8 +223,9 @@ namespace IsTerminalVertex
 
 variable [Quasicategory L] [Quasicategory C] {x : L _⦋0⦌}
 
-/-- For a terminal vertex `x` of a quasicategory `L`, a cocone under a diagram `p : L ⟶ C` in a
-quasicategory is a colimit cocone exactly when its edge at `x` is an equivalence. -/
+/-- For a terminal vertex {lean}`x` of a quasicategory {lean}`L`, a cocone under a diagram
+$`p : L \longrightarrow C` in a quasicategory is a colimit cocone exactly when its edge at {lean}`x`
+is an equivalence. -/
 theorem isColimit_iff_isEquivalence_edge (hx : L.IsTerminalVertex x) {p : L ⟶ C}
     (c : (coslice p) _⦋0⦌) : coslice.IsColimit p c ↔ (coslice.edge c x).IsEquivalence := by
   rw [← coslice.isColimit_map_iff_of_isFinal hx.isFinal_const rfl,
@@ -223,8 +233,9 @@ theorem isColimit_iff_isEquivalence_edge (hx : L.IsTerminalVertex x) {p : L ⟶ 
 
 end IsTerminalVertex
 
-/-- For an initial vertex `x` of a quasicategory `L`, a cone over a diagram `p : L ⟶ C` in a
-quasicategory is a limit cone exactly when its edge at `x` is an equivalence. -/
+/-- For an initial vertex {lean}`x` of a quasicategory {lean}`L`, a cone over a diagram
+$`p : L \longrightarrow C` in a quasicategory is a limit cone exactly when its edge at {lean}`x` is
+an equivalence. -/
 theorem IsInitialVertex.isLimit_iff_isEquivalence_edge [Quasicategory L] [Quasicategory C]
     {x : L _⦋0⦌} (hx : L.IsInitialVertex x) {p : L ⟶ C} (c : (slice p) _⦋0⦌) :
     slice.IsLimit p c ↔ (slice.edge c x).IsEquivalence := by
@@ -240,14 +251,14 @@ theorem IsInitialVertex.isLimit_iff_isEquivalence_edge [Quasicategory L] [Quasic
 
 namespace stdSimplex
 
-/-- The identity of `Δ[1]` has a colimit cocone. -/
+/-- The identity of $`\Delta[1]` has a colimit cocone. -/
 lemma exists_isColimit_id_one : ∃ c, coslice.IsColimit (𝟙 (Δ[1] : SSet.{u})) c :=
   (coslice.exists_isColimit_iff_of_isFinal (isFinal_const_last 1) (by simp)).1
     (coslice.exists_isColimit_const (obj₀Equiv.symm (Fin.last 1)))
 
-/-- Restriction along the inclusion of the vertex `0` into `Δ[1]`, which is not final, does not
-preserve colimit cocones: no cocone under the identity of `Δ[1]`, in particular no colimit cocone,
-restricts to a colimit cocone. -/
+/-- Restriction along the inclusion of the vertex $`0` into $`\Delta[1]`, which is not final, does
+not preserve colimit cocones: no cocone under the identity of $`\Delta[1]`, in particular no colimit
+cocone, restricts to a colimit cocone. -/
 theorem not_isColimit_map_const_zero (c : (coslice (𝟙 (Δ[1] : SSet.{u}))) _⦋0⦌)
     {r : Δ[0] ⟶ (Δ[1] : SSet.{u})} (h : SSet.const (obj₀Equiv.symm 0) ≫ 𝟙 _ ≫ 𝟙 _ = r) :
     ¬ coslice.IsColimit r ((coslice.map (SSet.const (obj₀Equiv.symm 0)) (𝟙 _) h).app _ c) := by

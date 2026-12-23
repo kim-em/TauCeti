@@ -11,34 +11,39 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Based.Retraction
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Basic
 
 import TauCeti.AlgebraicTopology.Singular.Cubical.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical Hurewicz isomorphism
 
-Let `X` be `(m - 1)`-connected at `x`, in the sense that `πₖ(X, x)` is trivial for every
-`k < m`. Eilenberg's coherent deformation retracts the normalized cubical chains of `X` onto
-the chains spanned by `m`-based cubes. In degree `m`, these cubes are precisely generalized
-loops. The face relation identifies the resulting quotient by boundaries with `πₘ(X, x)`.
+Let $`X` be $`(m - 1)`-connected at $`x`, in the sense that $`\pi_k(X, x)` is trivial for every
+$`k < m`. Eilenberg's coherent deformation retracts the normalized cubical chains of $`X` onto
+the chains spanned by $`m`-based cubes. In degree $`m`, these cubes are precisely generalized
+loops. The face relation identifies the resulting quotient by boundaries with $`\pi_m(X, x)`.
 
-This file carries out that last step when `m ≥ 2`, in any universe `u`, by working over any
-coefficient ring `R : Type u` isomorphic to `ℤ`: retraction onto based cubes proves surjectivity,
-while transporting chains along `R ≃+* ℤ` and applying the based-cube class map to a bounding chain
-proves injectivity. Specializing to `ℤ` in `Type 0` and to `ULift.{u} ℤ` in `Type u` packages the
-resulting bijections as additive equivalences (`HomotopyGroup.cubicalHurewiczAddEquiv` and
-`HomotopyGroup.cubicalHurewiczUliftAddEquiv`).
+This file carries out that last step when $`m \ge 2`, in any universe $`u`, by working over any
+coefficient ring $`R : \operatorname{Type} u` isomorphic to $`\mathbb{Z}`: retraction onto based
+cubes proves surjectivity, while transporting chains along $`R \simeq_{+*} \mathbb{Z}` and applying
+the based-cube class map to a bounding chain proves injectivity. Specializing to $`\mathbb{Z}` in
+{lean}`Type 0` and to {forward_lean}`ULift.{u} ℤ` in {forward_lean}`Type u` packages the resulting
+bijections as additive equivalences ({forward}`HomotopyGroup.cubicalHurewiczAddEquiv` and
+{forward}`HomotopyGroup.cubicalHurewiczUliftAddEquiv`).
 
 The inductive Hurewicz criteria
-`TauCeti.subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex`,
-`TauCeti.subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex_ulift_of_le`,
-and `TauCeti.subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex_ulift`
+{forward}`TauCeti.subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex`,
+{forward}`TauCeti.subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex_ulift_of_le`,
+and
+{forward}`TauCeti.subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex_ulift`
 show that a simply connected space with vanishing integral normalized cubical homology in degrees at
-least two (up to `k`, or in every degree) has trivial homotopy groups in that range.
+least two (up to $`k`, or in every degree) has trivial homotopy groups in that range.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407--447.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 4.32.
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407--447.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 4.32.
 -/
 
 public section
@@ -227,8 +232,8 @@ private theorem cubicalHurewiczHom_surjective (e : R ≃+* ℤ)
       simpa only [HomologicalComplex.homologyMap_id, ModuleCat.id_apply] using
         (ConcreteCategory.congr_hom hm ((K R X).homologyπ (n + 2) z)).symm
 
-/-- A based chain that is the cycle underlying a boundary in the complex `K R X` is the boundary
-of the corresponding normalized cubical chain. -/
+/-- A based chain that is the cycle underlying a boundary in the complex {lean}`K R X` is the
+boundary of the corresponding normalized cubical chain. -/
 private theorem boundary_chainTo_eq_of_toCycles_eq
     {g : NormalizedCubicalChain X R (n + 2)}
     (hg : g ∈ Submodule.span R
@@ -248,7 +253,7 @@ private theorem boundary_chainTo_eq_of_toCycles_eq
           (HomologicalComplex.toCycles_i (K R X) (n + 3) (n + 2)) b).symm
     _ = g := hi'.trans (iCycles_basedCycle g hg)
 
-/-- If the dimensions below `n + 2` have trivial homotopy groups, a based cube whose chain is a
+/-- If the dimensions below $`n + 2` have trivial homotopy groups, a based cube whose chain is a
 boundary has trivial based class. -/
 private theorem basedClassHom_ofCube_eq_zero_of_boundary_eq (e : R ≃+* ℤ)
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x))
@@ -305,8 +310,8 @@ section Small
 
 variable {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
 
-/-- **The cubical Hurewicz isomorphism.** If `πₖ(X, x)` is trivial for every `k < n + 2`, then
-the degree-`n + 2` cubical Hurewicz homomorphism is an additive equivalence from `π_{n+2}(X, x)`
+/-- *The cubical Hurewicz isomorphism.* If $`\pi_k(X, x)` is trivial for every $`k < n + 2`, then
+the degree-$`n + 2` cubical Hurewicz homomorphism is an additive equivalence from $`\pi_{n+2}(X, x)`
 to normalized cubical homology. -/
 def cubicalHurewiczAddEquiv
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x)) :
@@ -330,9 +335,10 @@ section Universe
 
 variable {X : Type u} [TopologicalSpace X] {x : X} {n : ℕ}
 
-/-- **The cubical Hurewicz isomorphism in an arbitrary universe.** If `πₖ(X, x)` is trivial for
-every `k < n + 2`, then the degree-`n + 2` cubical Hurewicz homomorphism with coefficients in
-`ULift.{u} ℤ` is an additive equivalence from `π_{n+2}(X, x)` to normalized cubical homology. -/
+/-- *The cubical Hurewicz isomorphism in an arbitrary universe.* If $`\pi_k(X, x)` is trivial for
+every $`k < n + 2`, then the degree-$`n + 2` cubical Hurewicz homomorphism with coefficients in
+{lean}`ULift.{u} ℤ` is an additive equivalence from $`\pi_{n+2}(X, x)` to normalized cubical
+homology. -/
 def cubicalHurewiczUliftAddEquiv
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x)) :
     Additive (HomotopyGroup (Fin (n + 2)) X x) ≃+
@@ -341,8 +347,8 @@ def cubicalHurewiczUliftAddEquiv
     ⟨cubicalHurewiczHom_injective ULift.ringEquiv hX,
       cubicalHurewiczHom_surjective ULift.ringEquiv hX⟩
 
-/-- `HomotopyGroup.cubicalHurewiczUliftAddEquiv` has the cubical Hurewicz homomorphism over
-`ULift.{u} ℤ` as its forward map. -/
+/-- {name}`HomotopyGroup.cubicalHurewiczUliftAddEquiv` has the cubical Hurewicz homomorphism over
+{lean}`ULift.{u} ℤ` as its forward map. -/
 @[simp]
 theorem cubicalHurewiczUliftAddEquiv_apply
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x))
@@ -374,9 +380,10 @@ private theorem subsingleton_homotopyGroup_of_isZero_homology_of_ringEquiv
       exact ((cubicalHurewiczHom_injective e fun m hm ↦
         ih m hm fun j hj ↦ hH j (hj.trans hm.le)).comp Additive.ofMul.injective).subsingleton
 
-/-- **Inductive Hurewicz vanishing criterion up to `k` (normalized cubical homology, arbitrary
-universe).** If `X : Type u` is path connected with trivial `π_ 1 X x` and its normalized cubical
-homology over `ULift.{u} ℤ` vanishes in every degree `n + 2 ≤ k`, then `π_ k X x` is trivial. -/
+/-- *Inductive Hurewicz vanishing criterion up to {lean}`k` (normalized cubical homology, arbitrary
+universe).* If {lean}`X : Type u` is path connected with trivial {lean}`π_ 1 X x` and its normalized
+cubical homology over {lean}`ULift.{u} ℤ` vanishes in every degree $`n + 2 \le k`, then
+{lean}`π_ k X x` is trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex_ulift_of_le
     {X : Type u} [TopologicalSpace X] (x : X) [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]
     {k : ℕ}
@@ -385,9 +392,10 @@ theorem subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComp
     Subsingleton (π_ k X x) :=
   subsingleton_homotopyGroup_of_isZero_homology_of_ringEquiv ULift.ringEquiv x hH
 
-/-- **Inductive Hurewicz vanishing criterion (normalized cubical homology, arbitrary universe).**
-If `X : Type u` is path connected with trivial `π_ 1 X x` and its normalized cubical homology over
-`ULift.{u} ℤ` vanishes in every degree `n + 2`, then all homotopy groups `π_ k X x` are trivial. -/
+/-- *Inductive Hurewicz vanishing criterion (normalized cubical homology, arbitrary universe).* If
+{lean}`X : Type u` is path connected with trivial {lean}`π_ 1 X x` and its normalized cubical
+homology over {lean}`ULift.{u} ℤ` vanishes in every degree $`n + 2`, then all homotopy groups
+{lean}`π_ k X x` are trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex_ulift
     {X : Type u} [TopologicalSpace X] (x : X) [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]
     (hH : ∀ n : ℕ,
@@ -396,9 +404,9 @@ theorem subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComp
   subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex_ulift_of_le x
     fun n _ ↦ hH n
 
-/-- **Inductive Hurewicz vanishing criterion (normalized cubical homology).** If `X` is path
-connected with trivial `π_ 1 X x` and its integral normalized cubical homology vanishes in every
-degree `n + 2`, then all homotopy groups `π_ k X x` are trivial. -/
+/-- *Inductive Hurewicz vanishing criterion (normalized cubical homology).* If {lean}`X` is path
+connected with trivial {lean}`π_ 1 X x` and its integral normalized cubical homology vanishes in
+every degree $`n + 2`, then all homotopy groups {lean}`π_ k X x` are trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex
     {X : Type} [TopologicalSpace X] (x : X)
     [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]

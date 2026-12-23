@@ -9,94 +9,101 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Hurewicz
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Pair
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Compression.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the relative Hurewicz map, and the isomorphism for highly connected spaces
 
-Let `A` be a path-connected subspace of a space `X` and `a₀ ∈ A`. Suppose that every point of `X`
-is joined by a path to a point of `A`, and that the relative homotopy sets `πₖ(X, A, a₀)` are
-trivial for `0 < k < n`, where `n ≥ 2`. This file proves that the relative Hurewicz map
-`πₙ(X, A, a₀) → Hₙ(X, A; ℤ)`, `[p] ↦ p_*[Iⁿ]`, is surjective
-(`TauCeti.RelHomotopyGroup.surjective_hurewicz`).
+Let $`A` be a path-connected subspace of a space $`X` and $`a_0 \in A`. Suppose that every point of
+$`X` is joined by a path to a point of $`A`, and that the relative homotopy sets $`\pi_k(X, A, a_0)`
+are trivial for $`0 < k < n`, where $`n \ge 2`. This file proves that the relative Hurewicz map
+$`\pi_n(X, A, a_0) \to H_n(X, A; \mathbb{Z})`, $`[p] \mapsto p_*[I^n]`, is surjective
+({forward}`TauCeti.RelHomotopyGroup.surjective_hurewicz`).
 
-This is half of the relative Hurewicz theorem in degree `n`. Unlike injectivity, it needs no
-assumption on the fundamental group of `A`: under these hypotheses the relative Hurewicz map
-identifies `Hₙ(X, A; ℤ)` with the quotient of `πₙ(X, A, a₀)` by the action of `π₁(A, a₀)`
-(Hatcher, Theorem 4.37), which is trivial when `A` is simply connected.
+This is half of the relative Hurewicz theorem in degree $`n`. Unlike injectivity, it needs no
+assumption on the fundamental group of $`A`: under these hypotheses the relative Hurewicz map
+identifies $`H_n(X, A; \mathbb{Z})` with the quotient of $`\pi_n(X, A, a_0)` by the action of
+$`\pi_1(A, a_0)` (Hatcher, Theorem 4.37), which is trivial when $`A` is simply connected.
 
-The file then proves injectivity, and so the relative Hurewicz isomorphism in degree `n`, when
-`A` and `X` are both `(n - 1)`-connected
-(`TauCeti.RelHomotopyGroup.bijective_hurewicz_of_subsingleton_homotopyGroup`). In degree two
-this is the full relative Hurewicz theorem: if `A` and `X` are simply connected, then
-`π₂(X, A, a₀)`, which is commutative (`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`), is
-isomorphic to `H₂(X, A; ℤ)`. The proof of injectivity is a diagram chase. As `πₙ₋₁(A, a₀)` is
-trivial, every relative class comes from `πₙ(X, a₀)`; the relative Hurewicz map extends the
-absolute one (`TauCeti.RelHomotopyGroup.hurewicz_ofHomotopyGroup`), and the absolute Hurewicz
-theorem for `A` and `X` (`HomotopyGroup.bijective_hurewicz`), together with exactness of the
-homology sequence of the pair at `Hₙ(X; ℤ)`, shows that a class in the kernel comes from
-`πₙ(A, a₀)`, hence is trivial in `πₙ(X, A, a₀)`. For `n ≥ 3` the relative Hurewicz theorem only
-needs `A` to be simply connected; that case is not covered here.
+The file then proves injectivity, and so the relative Hurewicz isomorphism in degree $`n`, when $`A`
+and $`X` are both $`(n - 1)`-connected
+({forward}`TauCeti.RelHomotopyGroup.bijective_hurewicz_of_subsingleton_homotopyGroup`). In degree
+two this is the full relative Hurewicz theorem: if $`A` and $`X` are simply connected, then
+$`\pi_2(X, A, a_0)`, which is commutative
+({name}`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`), is isomorphic to
+$`H_2(X, A; \mathbb{Z})`. The proof of injectivity is a diagram chase. As $`\pi_{n-1}(A, a_0)` is
+trivial, every relative class comes from $`\pi_n(X, a_0)`; the relative Hurewicz map extends the
+absolute one ({name}`TauCeti.RelHomotopyGroup.hurewicz_ofHomotopyGroup`), and the absolute Hurewicz
+theorem for $`A` and $`X` ({name}`HomotopyGroup.bijective_hurewicz`), together with exactness of the
+homology sequence of the pair at $`H_n(X; \mathbb{Z})`, shows that a class in the kernel comes from
+$`\pi_n(A, a_0)`, hence is trivial in $`\pi_n(X, A, a_0)`. For $`n \ge 3` the relative Hurewicz
+theorem only needs $`A` to be simply connected; that case is not covered here.
 
-The injectivity diagram chase only requires the preceding homotopy group of `A` to vanish,
-the absolute Hurewicz map of `A` to be surjective, and that of `X` to be injective. The criterion
-`TauCeti.RelHomotopyGroup.injective_hurewicz_of_absolute_hurewicz` records these conditions
+The injectivity diagram chase only requires the preceding homotopy group of $`A` to vanish,
+the absolute Hurewicz map of $`A` to be surjective, and that of $`X` to be injective. The criterion
+{forward}`TauCeti.RelHomotopyGroup.injective_hurewicz_of_absolute_hurewicz` records these conditions
 separately, and the highly connected case is its corollary.
 
 ## Proof
 
-The proof is Eilenberg's deformation of singular chains, as for the vanishing of `Hₖ(X, A)` below
-degree `n` (`TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`).
+The proof is Eilenberg's deformation of singular chains, as for the vanishing of $`H_k(X, A)` below
+degree $`n`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Homotopy.RelHomotopyGroup")}`TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`).
 
-* By the compression lemma the singular cubes of `X` deform coherently into `A` below dimension
-  `n` (`TauCeti.nonempty_subspaceCubeDeformation_of_relHomotopyGroup`). On relative normalized
-  cubical chains the end of the deformation is chain homotopic to the identity, and it carries
-  every `n`-cube to a cube whose faces, of dimension `n - 1`, lie in `A`. So every class of
-  `Hₙ(X, A)` in cubical homology is a combination of classes of single `n`-cubes `c` sending the
-  boundary of the cube into `A` (`TauCeti.SubspaceCubeDeformation.homologyπ_mem_of_cube`).
-* Such a cube is a map of pairs `c : (Iⁿ, ∂Iⁿ) ⟶ (X, A)`, and its class is the image under `c_*`
-  of the class of the fundamental cycle of `(Iⁿ, ∂Iⁿ)`
-  (`TauCeti.homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle`). The comparison of relative
-  cubical and simplicial chains is natural, so in singular homology every class of `Hₙ(X, A; ℤ)`
-  is a combination of the images `c_*(x)` with `x ∈ Hₙ(Iⁿ, ∂Iⁿ; ℤ) ≅ ℤ`, that is, of integer
-  multiples of the classes `c_*[Iⁿ]`.
+* By the compression lemma the singular cubes of $`X` deform coherently into $`A` below dimension
+  $`n` ({name}`TauCeti.nonempty_subspaceCubeDeformation_of_relHomotopyGroup`). On relative
+  normalized cubical chains the end of the deformation is chain homotopic to the identity, and it
+  carries every $`n`-cube to a cube whose faces, of dimension $`n - 1`, lie in $`A`. So every class
+  of $`H_n(X, A)` in cubical homology is a combination of classes of single $`n`-cubes $`c` sending
+  the boundary of the cube into $`A`
+  ({name}`TauCeti.SubspaceCubeDeformation.homologyπ_mem_of_cube`).
+* Such a cube is a map of pairs $`c : (I^n, \partial I^n) \longrightarrow (X, A)`, and its class is
+  the image under $`c_*` of the class of the fundamental cycle of $`(I^n, \partial I^n)`
+  ({name}`TauCeti.homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle`). The comparison of
+  relative cubical and simplicial chains is natural, so in singular homology every class of
+  $`H_n(X, A; \mathbb{Z})` is a combination of the images $`c_*(x)` with
+  $`x \in H_n(I^n, \partial I^n; \mathbb{Z}) \cong \mathbb{Z}`, that is, of integer multiples of the
+  classes $`c_*[I^n]`.
 * A map of pairs out of the cube is homotopic, through maps of pairs, to a relative cube at some
-  point of `A` (`TauCeti.exists_homotopicWith_relGenLoop`), and transporting that relative cube
-  along a path in `A` to `a₀` is another homotopy through maps of pairs
-  (`TauCeti.RelGenLoop.HomotopyAlong.homotopicWith`). Hence `c_*[Iⁿ]` is the relative Hurewicz
-  class of a relative cube at `a₀`
-  (`TauCeti.RelHomotopyGroup.exists_hurewicz_eq_singularHomologyMap`), and every `c_*(x)` is a
-  relative Hurewicz image
-  (`TauCeti.RelHomotopyGroup.exists_hurewicz_apply_one_eq_singularHomologyMap`). So the class of
-  every such cube, read in singular homology, is a relative Hurewicz image
-  (`TauCeti.RelHomotopyGroup.exists_hurewicz_apply_one_eq_singularCubicalHomologyIso_inv`).
+  point of $`A` ({name}`TauCeti.exists_homotopicWith_relGenLoop`), and transporting that relative
+  cube along a path in $`A` to $`a_0` is another homotopy through maps of pairs
+  ({name}`TauCeti.RelGenLoop.HomotopyAlong.homotopicWith`). Hence $`c_*[I^n]` is the relative
+  Hurewicz class of a relative cube at $`a_0`
+  ({forward}`TauCeti.RelHomotopyGroup.exists_hurewicz_eq_singularHomologyMap`), and every $`c_*(x)`
+  is a relative Hurewicz image
+  ({forward}`TauCeti.RelHomotopyGroup.exists_hurewicz_apply_one_eq_singularHomologyMap`). So the
+  class of every such cube, read in singular homology, is a relative Hurewicz image
+  ({forward}`TauCeti.RelHomotopyGroup.exists_hurewicz_apply_one_eq_singularCubicalHomologyIso_inv`).
 
 As the relative Hurewicz map is a homomorphism in degrees at least two
-(`TauCeti.RelHomotopyGroup.hurewiczIntHom`), its image is a subgroup, and it contains a set of
-generators of `Hₙ(X, A; ℤ)`.
+({name}`TauCeti.RelHomotopyGroup.hurewiczIntHom`), its image is a subgroup, and it contains a set of
+generators of $`H_n(X, A; \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.RelHomotopyGroup.exists_hurewicz_eq_singularHomologyMap`: when `A` is path connected,
-  the image of the generator of `Hₙ(Iⁿ, ∂Iⁿ)` under a cube sending the boundary of the cube into
-  `A` is a relative Hurewicz class at any point of `A`.
-* `TauCeti.RelHomotopyGroup.surjective_hurewicz`: the relative Hurewicz map
-  `πₙ₊₂(X, A, a₀) → Hₙ₊₂(X, A; ℤ)` is surjective when `A` is path connected and the pair is
-  `(n + 1)`-connected.
-* `TauCeti.RelHomotopyGroup.injective_hurewicz_of_absolute_hurewicz`: the injectivity criterion
-  from vanishing of the preceding homotopy group of the subspace, surjectivity of its absolute
-  Hurewicz map, and injectivity of the ambient absolute Hurewicz map.
-* `TauCeti.RelHomotopyGroup.injective_hurewicz_of_subsingleton_homotopyGroup`,
-  `TauCeti.RelHomotopyGroup.bijective_hurewicz_of_subsingleton_homotopyGroup`: the relative
-  Hurewicz map `πₙ₊₂(X, A, a₀) → Hₙ₊₂(X, A; ℤ)` is injective, and bijective, when `A` and `X`
-  are `(n + 1)`-connected.
-* `TauCeti.RelHomotopyGroup.hurewiczAddEquivOfSubsingletonHomotopyGroup`: the resulting additive
-  isomorphism `πₙ₊₂(X, A, a₀) ≃ Hₙ₊₂(X, A; ℤ)`.
+* {forward}`TauCeti.RelHomotopyGroup.exists_hurewicz_eq_singularHomologyMap`: when $`A` is path
+  connected, the image of the generator of $`H_n(I^n, \partial I^n)` under a cube sending the
+  boundary of the cube into $`A` is a relative Hurewicz class at any point of $`A`.
+* {forward}`TauCeti.RelHomotopyGroup.surjective_hurewicz`: the relative Hurewicz map
+  $`\pi_{n+2}(X, A, a_0) \to H_{n+2}(X, A; \mathbb{Z})` is surjective when $`A` is path connected
+  and the pair is $`(n + 1)`-connected.
+* {forward}`TauCeti.RelHomotopyGroup.injective_hurewicz_of_absolute_hurewicz`: the injectivity
+  criterion from vanishing of the preceding homotopy group of the subspace, surjectivity of its
+  absolute Hurewicz map, and injectivity of the ambient absolute Hurewicz map.
+* {forward}`TauCeti.RelHomotopyGroup.injective_hurewicz_of_subsingleton_homotopyGroup`,
+  {forward}`TauCeti.RelHomotopyGroup.bijective_hurewicz_of_subsingleton_homotopyGroup`: the relative
+  Hurewicz map $`\pi_{n+2}(X, A, a_0) \to H_{n+2}(X, A; \mathbb{Z})` is injective, and bijective,
+  when $`A` and $`X` are $`(n + 1)`-connected.
+* {forward}`TauCeti.RelHomotopyGroup.hurewiczAddEquivOfSubsingletonHomotopyGroup`: the resulting
+  additive isomorphism $`\pi_{n+2}(X, A, a_0) \simeq_{+} H_{n+2}(X, A; \mathbb{Z})`.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407–447, for the
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407–447, for the
   deformation of singular chains of a highly connected pair.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.2, Theorem 4.32 (the relative Hurewicz theorem) and Theorem 4.37.
 -/
 
@@ -120,10 +127,12 @@ section Coefficients
 variable {Y : TopCat.{u}} {B : Set Y}
 variable {C : Type*} [Category C] [HasCoproducts.{u} C] [Abelian C] (R : C)
 
-/-- **The class of a cube with boundary in a path-connected subspace is a relative Hurewicz
-class.** If `B` is path connected and `b ∈ B`, then for every singular `(n + 1)`-cube `c` sending
-the boundary of the cube into `B`, the image under `c : (Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (Y, B)` of the generator
-of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R)` is the relative Hurewicz class of a relative cube at `b`. -/
+/-- *The class of a cube with boundary in a path-connected subspace is a relative Hurewicz class.*
+If {lean}`B` is path connected and $`b \in B`, then for every singular $`(n + 1)`-cube {lean}`c`
+sending the boundary of the cube into {lean}`B`, the image under
+$`c : (I^{n+1}, \partial I^{n+1}) \longrightarrow (Y, B)` of the generator of
+$`H_{n+1}(I^{n+1}, \partial I^{n+1}; R)` is the relative Hurewicz class of a relative cube at
+{lean}`b`. -/
 theorem exists_hurewicz_eq_singularHomologyMap (b : B) (hB : IsPathConnected B) {n : ℕ}
     (c : SingularCube (TopPair.ofSubset B).fst (n + 1))
     (hc : MapsTo c (Cube.boundary (Fin (n + 1))) (range (TopPair.ofSubset B).map)) :
@@ -163,9 +172,11 @@ end Coefficients
 
 variable {Y : TopCat.{0}} {B : Set Y}
 
-/-- Over `ℤ`, if `B` is path connected and `b ∈ B`, then for every singular `(n + 2)`-cube `c`
-sending the boundary of the cube into `B`, the image of every class of `Hₙ₊₂(Iⁿ⁺², ∂Iⁿ⁺²; ℤ)` under
-`c : (Iⁿ⁺², ∂Iⁿ⁺²) ⟶ (Y, B)` is the relative Hurewicz image of a class of `πₙ₊₂(Y, B, b)`. -/
+/-- Over $`\mathbb{Z}`, if {lean}`B` is path connected and $`b \in B`, then for every singular
+$`(n + 2)`-cube {lean}`c` sending the boundary of the cube into {lean}`B`, the image of every class
+of $`H_{n+2}(I^{n+2}, \partial I^{n+2}; \mathbb{Z})` under
+$`c : (I^{n+2}, \partial I^{n+2}) \longrightarrow (Y, B)` is the relative Hurewicz image of a class
+of $`\pi_{n+2}(Y, B, b)`. -/
 theorem exists_hurewicz_apply_one_eq_singularHomologyMap (b : B) (hB : IsPathConnected B) {n : ℕ}
     (c : SingularCube (TopPair.ofSubset B).fst (n + 2))
     (hc : MapsTo c (Cube.boundary (Fin (n + 2))) (range (TopPair.ofSubset B).map))
@@ -183,9 +194,10 @@ theorem exists_hurewicz_apply_one_eq_singularHomologyMap (b : B) (hB : IsPathCon
   rw [← hurewiczIntHom_apply, map_zsmul, hurewiczIntHom_apply, toMul_ofMul, ha, map_zsmul,
     ModuleCat.comp_apply]
 
-/-- Over `ℤ`, if `B` is path connected and `b ∈ B`, then the class of every singular `(n + 2)`-cube
-`c` sending the boundary of the cube into `B`, read in relative singular homology
-`Hₙ₊₂(Y, B; ℤ)`, is the relative Hurewicz image of a class of `πₙ₊₂(Y, B, b)`. -/
+/-- Over $`\mathbb{Z}`, if {lean}`B` is path connected and $`b \in B`, then the class of every
+singular $`(n + 2)`-cube {lean}`c` sending the boundary of the cube into {lean}`B`, read in relative
+singular homology $`H_{n+2}(Y, B; \mathbb{Z})`, is the relative Hurewicz image of a class of
+$`\pi_{n+2}(Y, B, b)`. -/
 theorem exists_hurewicz_apply_one_eq_singularCubicalHomologyIso_inv (b : B)
     (hB : IsPathConnected B) {n : ℕ} (c : SingularCube (TopPair.ofSubset B).fst (n + 2))
     (hc : MapsTo c (Cube.boundary (Fin (n + 2))) (range (TopPair.ofSubset B).map)) :
@@ -199,10 +211,11 @@ theorem exists_hurewicz_apply_one_eq_singularCubicalHomologyIso_inv (b : B)
     TopPair.singularCubicalHomologyIso_inv_naturality, ModuleCat.comp_apply]
   exact exists_hurewicz_apply_one_eq_singularHomologyMap b hB c hc _
 
-/-- **The relative Hurewicz map is surjective.** Let `B` be a path-connected subset of `Y` and
-`b ∈ B`. If every point of `Y` is joined by a path to a point of `B`, and the relative homotopy set
-`π_{k+1}(Y, B, b)` is trivial for every `k + 1 < n + 2`, then the relative Hurewicz map
-`πₙ₊₂(Y, B, b) → Hₙ₊₂(Y, B; ℤ)`, `[p] ↦ p_*[Iⁿ⁺²]`, is surjective. -/
+/-- *The relative Hurewicz map is surjective.* Let {lean}`B` be a path-connected subset of {lean}`Y`
+and $`b \in B`. If every point of {lean}`Y` is joined by a path to a point of {lean}`B`, and the
+relative homotopy set $`\pi_{k+1}(Y, B, b)` is trivial for every $`k + 1 < n + 2`, then the relative
+Hurewicz map $`\pi_{n+2}(Y, B, b) \to H_{n+2}(Y, B; \mathbb{Z})`, $`[p] \mapsto p_*[I^{n+2}]`, is
+surjective. -/
 theorem surjective_hurewicz (b : B) {n : ℕ} (h₀ : ∀ y : Y, ∃ a ∈ B, Joined y a)
     (hB : IsPathConnected B)
     (h : ∀ k : ℕ, k + 1 < n + 2 →
@@ -284,10 +297,11 @@ theorem injective_hurewicz_of_absolute_hurewicz
   rw [← e.apply_symm_apply α, ← hγ, ← HomotopyGroup.map_congrEquiv,
     ofHomotopyGroup_homotopyGroupMap, one_eq_default]
 
-/-- **Injectivity of the relative Hurewicz map for highly connected spaces.** If `πₖ(A, a₀)` and
-`πₖ(X, a₀)` are trivial for every `k < n + 2`, then the relative Hurewicz map
-`πₙ₊₂(X, A, a₀) → Hₙ₊₂(X, A; ℤ)`, `[p] ↦ p_*[Iⁿ⁺²]`, is injective. In degree two, that is for
-`n = 0`, the hypotheses say that `A` and `X` are simply connected. -/
+/-- *Injectivity of the relative Hurewicz map for highly connected spaces.* If $`\pi_k(A, a_0)` and
+$`\pi_k(X, a_0)` are trivial for every $`k < n + 2`, then the relative Hurewicz map
+$`\pi_{n+2}(X, A, a_0) \to H_{n+2}(X, A; \mathbb{Z})`, $`[p] \mapsto p_*[I^{n+2}]`, is injective. In
+degree two, that is for $`n = 0`, the hypotheses say that $`A` and {lean}`X` are simply connected.
+-/
 theorem injective_hurewicz_of_subsingleton_homotopyGroup
     (hA : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X.pair.snd X.basepoint))
     (hX : ∀ k < n + 2,
@@ -297,10 +311,11 @@ theorem injective_hurewicz_of_subsingleton_homotopyGroup
   exact injective_hurewicz_of_absolute_hurewicz (hA (n + 1) (by lia))
     (HomotopyGroup.bijective_hurewicz hA).2 (HomotopyGroup.bijective_hurewicz hX).1
 
-/-- **The relative Hurewicz isomorphism for highly connected spaces.** Let `B` be a subspace of
-`Y` and `b ∈ B`. If `πₖ(B, b)` and `πₖ(Y, b)` are trivial for every `k < n + 2`, then the
-relative Hurewicz map `πₙ₊₂(Y, B, b) → Hₙ₊₂(Y, B; ℤ)`, `[p] ↦ p_*[Iⁿ⁺²]`, is bijective. In degree
-two, that is for `n = 0`, the hypotheses say that `B` and `Y` are simply connected. -/
+/-- *The relative Hurewicz isomorphism for highly connected spaces.* Let {lean}`B` be a subspace of
+{lean}`Y` and $`b \in B`. If $`\pi_k(B, b)` and $`\pi_k(Y, b)` are trivial for every $`k < n + 2`,
+then the relative Hurewicz map $`\pi_{n+2}(Y, B, b) \to H_{n+2}(Y, B; \mathbb{Z})`,
+$`[p] \mapsto p_*[I^{n+2}]`, is bijective. In degree two, that is for $`n = 0`, the hypotheses say
+that {lean}`B` and {lean}`Y` are simply connected. -/
 theorem bijective_hurewicz_of_subsingleton_homotopyGroup (b : B)
     (hB : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) B b))
     (hY : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) Y b)) :
@@ -322,10 +337,11 @@ theorem bijective_hurewicz_of_subsingleton_homotopyGroup (b : B)
   exact @Equiv.subsingleton _ _ (HomotopyGroup.congrEquiv (finSuccEquiv k)).symm
     (hY (k + 1) (by lia))
 
-/-- **The relative Hurewicz isomorphism** `πₙ₊₂(Y, B, b) ≃ Hₙ₊₂(Y, B; ℤ)`, `[p] ↦ p_*[Iⁿ⁺²]`,
-when `πₖ(B, b)` and `πₖ(Y, b)` are trivial for every `k < n + 2`. In degree two, where `B` and `Y`
-are simply connected, this identifies `π₂(Y, B, b)`, which is then commutative
-(`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`), with `H₂(Y, B; ℤ)`. -/
+/-- *The relative Hurewicz isomorphism* $`\pi_{n+2}(Y, B, b) \simeq_{+} H_{n+2}(Y, B; \mathbb{Z})`,
+$`[p] \mapsto p_*[I^{n+2}]`, when $`\pi_k(B, b)` and $`\pi_k(Y, b)` are trivial for every
+$`k < n + 2`. In degree two, where {lean}`B` and {lean}`Y` are simply connected, this identifies
+$`\pi_2(Y, B, b)`, which is then commutative
+({name}`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`), with $`H_2(Y, B; \mathbb{Z})`. -/
 def hurewiczAddEquivOfSubsingletonHomotopyGroup (b : B)
     (hB : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) B b))
     (hY : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) Y b)) :

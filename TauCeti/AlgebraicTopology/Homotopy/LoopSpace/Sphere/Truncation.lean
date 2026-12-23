@@ -9,45 +9,49 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Truncation
 public import TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
 import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chains on the loops of a sphere, and the stupid truncation
 
-Let `Sⁿ`, `n ≥ 2`, be the unit sphere of an `(n + 1)`-dimensional real normed space, with a base
-point `x`, and let `C_*(ΩSⁿ; k)` be the normalized cubical chains on its Moore loops at `x`, the DG
-algebra `TauCeti.loopChainAlgebra` with `C_j` in cohomological degree `-j`. Its homology is `k` in
-every degree divisible by `n - 1` (`TauCeti.singularHomologyMooreLoopSpaceSphereIso`), so for
-nontrivial `k` it has nonzero chains in each of these degrees
-(`TauCeti.cubicalChainGrading_mooreLoopSpace_sphere_ne_bot`): it is not concentrated in finitely
-many degrees.
+Let $`S^n`, $`n \ge 2`, be the unit sphere of an $`(n + 1)`-dimensional real normed space, with a
+base point $`x`, and let $`C_*(\Omega S^n; k)` be the normalized cubical chains on its Moore loops
+at $`x`, the DG algebra {name}`TauCeti.loopChainAlgebra` with $`C_j` in cohomological degree $`-j`.
+Its homology is $`k` in every degree divisible by $`n - 1`
+({name}`TauCeti.singularHomologyMooreLoopSpaceSphereIso`), so for nontrivial $`k` it has nonzero
+chains in each of these degrees
+({forward}`TauCeti.cubicalChainGrading_mooreLoopSpace_sphere_ne_bot`): it is not concentrated in
+finitely many degrees.
 
 Consequently the two truncations of a DG local system behave differently. The canonical truncation
-`τ^{≤ m}`, which keeps the elements of degree below `m` and the cycles of degree `m`, is a sub-DG
-module of every DG module over `C_*(ΩSⁿ)` (`TauCeti.DGRightModuleCat.truncLESubmodule`). The stupid
-truncation `σ^{≥ m}`, which keeps the elements of cohomological degree at least `m`, that is of
-homological degree at most `-m`, is a subcomplex
-(`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`), but for `C_*(ΩSⁿ)` acting on
-itself and every `m ≤ 0` it is not a sub-DG module
-(`TauCeti.not_forall_op_smul_mem_stupidTruncGESubmodule_loopChain_sphere`): the unit lies in it, and
-its product with a nonzero chain of homological degree `j (n - 1) > -m` is that chain. For `S³`,
-whose loop homology is `ℤ` in every even degree, and homological degree at most `0` or `1`, the
-nonzero chains of degree `2` already leave the truncation. This is why DG local systems
-with homology bounded below are reached from arbitrary ones through the canonical truncations,
-in the passage of Barraud, Damian, Humilière and Oancea from their Theorem K to their
+$`\tau^{\le m}`, which keeps the elements of degree below $`m` and the cycles of degree $`m`, is a
+sub-DG module of every DG module over $`C_*(\Omega S^n)`
+({name}`TauCeti.DGRightModuleCat.truncLESubmodule`). The stupid truncation $`\sigma^{\ge m}`, which
+keeps the elements of cohomological degree at least $`m`, that is of homological degree at most
+$`-m`, is a subcomplex ({name}`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`),
+but for $`C_*(\Omega S^n)` acting on itself and every $`m \le 0` it is not a sub-DG module
+({forward}`TauCeti.not_forall_op_smul_mem_stupidTruncGESubmodule_loopChain_sphere`): the unit lies
+in it, and its product with a nonzero chain of homological degree $`j(n - 1) > -m` is that chain.
+For $`S^3`, whose loop homology is $`\mathbb{Z}` in every even degree, and homological degree at
+most $`0` or $`1`, the nonzero chains of degree $`2` already leave the truncation. This is why DG
+local systems with homology bounded below are reached from arbitrary ones through the canonical
+truncations, in the passage of Barraud, Damian, Humilière and Oancea from their Theorem K to their
 Corollary 4.17.
 
 ## Main results
 
-* `TauCeti.cubicalChainGrading_mooreLoopSpace_sphere_ne_bot`: the chains on the loops of `Sⁿ` are
-  nonzero in every degree divisible by `n - 1`.
-* `TauCeti.not_forall_op_smul_mem_stupidTruncGESubmodule_loopChain_sphere`: the stupid truncations
-  of `C_*(ΩSⁿ)` acting on itself are not sub-DG modules.
+* {forward}`TauCeti.cubicalChainGrading_mooreLoopSpace_sphere_ne_bot`: the chains on the loops of
+  $`S^n` are nonzero in every degree divisible by $`n - 1`.
+* {forward}`TauCeti.not_forall_op_smul_mem_stupidTruncGESubmodule_loopChain_sphere`: the stupid
+  truncations of $`C_*(\Omega S^n)` acting on itself are not sub-DG modules.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951)
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951)
   (the homology of the loops of a sphere).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §1.2 (truncations).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Theorem K and Corollary 4.17.
@@ -66,10 +70,11 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ} (hE :
 
 include hE hn
 
-/-- **The chains on the loops of a sphere are nonzero in every degree divisible by `n - 1`.** For
-the unit sphere `Sⁿ`, `n ≥ 2`, of an `(n + 1)`-dimensional real normed space and nontrivial
-coefficients `k`, the normalized cubical chains on the Moore loops at any point have a nonzero
-element of cohomological degree `-j (n - 1)` for every `j`: their homology in that degree is `k`. -/
+/-- *The chains on the loops of a sphere are nonzero in every degree divisible by $`n - 1`.* For the
+unit sphere $`S^n`, $`n \ge 2`, of an $`(n + 1)`-dimensional real normed space and nontrivial
+coefficients {lean}`k`, the normalized cubical chains on the Moore loops at any point have a nonzero
+element of cohomological degree $`-j(n - 1)` for every {lean}`j`: their homology in that degree is
+{lean}`k`. -/
 theorem cubicalChainGrading_mooreLoopSpace_sphere_ne_bot (j : ℕ) :
     cubicalChainGrading (MooreLoopSpace (sphere (0 : E) 1) x) k (-((j * (n - 1) : ℕ) : ℤ)) ≠
       ⊥ :=
@@ -79,13 +84,13 @@ theorem cubicalChainGrading_mooreLoopSpace_sphere_ne_bot (j : ℕ) :
       ((singularHomologyMooreLoopSpaceSphereIso hE hn x k j).symm ≪≫
         singularCubicalHomologyIso k _ _)))
 
-/-- **The stupid truncations of the chains on the loops of a sphere are not sub-DG modules.** For
-the unit sphere `Sⁿ`, `n ≥ 2`, of an `(n + 1)`-dimensional real normed space, nontrivial
-coefficients `k` and `m ≤ 0`, the elements of `C_*(ΩSⁿ; k)` of cohomological degree at least `m`
-(homological degree at most `-m`) are not stable under right multiplication by `C_*(ΩSⁿ; k)`: the
-chains do not vanish in the degrees `-j (n - 1) < m`
-(`TauCeti.cubicalChainGrading_mooreLoopSpace_sphere_ne_bot`). They do form a subcomplex
-(`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`). -/
+/-- *The stupid truncations of the chains on the loops of a sphere are not sub-DG modules.* For the
+unit sphere $`S^n`, $`n \ge 2`, of an $`(n + 1)`-dimensional real normed space, nontrivial
+coefficients {lean}`k` and $`m \le 0`, the elements of $`C_*(\Omega S^n; k)` of cohomological degree
+at least {lean}`m` (homological degree at most $`-m`) are not stable under right multiplication by
+$`C_*(\Omega S^n; k)`: the chains do not vanish in the degrees $`-j(n - 1) < m`
+({name}`TauCeti.cubicalChainGrading_mooreLoopSpace_sphere_ne_bot`). They do form a subcomplex
+({name}`TauCeti.DGRightModuleCat.differential_mem_stupidTruncGESubmodule`). -/
 theorem not_forall_op_smul_mem_stupidTruncGESubmodule_loopChain_sphere {m : ℤ} (hm : m ≤ 0) :
     ¬ ∀ (a : loopChainAlgebra (sphere (0 : E) 1) x k)
       (y : DGRightModuleCat.of (loopChain_isDGAlgebra (sphere (0 : E) 1) x k).isDGRightModule),

@@ -10,70 +10,79 @@ public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ModTwoVanishing
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.PowerTorsion
 
 import TauCeti.Algebra.Module.ZMod.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The alternatives of Proposition 5.11, and the kernel of the constant loops
 
-Let `Q` be a space with a point `x`, and `d` an integer. The inclusion of path spaces
-`P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` (`TauCeti.basedConstContractibleMoorePathsInclusion`) has, on
-homology, the kernel `H~_*(Ω²Q)` (`TauCeti.kernelBasedConstContractibleMoorePathsInclusionIso`).
-Barraud, Damian, Humilière and Oancea detect closed characteristics on cotangent bundles by
-finding in this kernel a class that `d` does not kill, where `d` is the degree of a map to `Q`.
-Their Proposition 5.11 finds one under each of three conditions on the homotopy groups of `Q`;
-this file packages the three as one predicate, `TauCeti.HomotopyGroupsDetectDegree Q x d` (the
-homotopy groups provide a kernel class detecting the degree `d`):
+Let $`Q` be a space with a point $`x`, and $`d` an integer. The inclusion of path spaces
+$`P_{\star\to Q}\mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q}\mathcal{L}_0Q`
+({name}`TauCeti.basedConstContractibleMoorePathsInclusion`) has, on homology, the kernel
+$`\tilde{H}_*(\Omega^2 Q)` ({name}`TauCeti.kernelBasedConstContractibleMoorePathsInclusionIso`).
+Barraud, Damian, Humilière and Oancea detect closed characteristics on cotangent bundles by finding
+in this kernel a class that $`d` does not kill, where $`d` is the degree of a map to $`Q`. Their
+Proposition 5.11 finds one under each of three conditions on the homotopy groups of $`Q`; this file
+packages the three as one predicate, {forward}`TauCeti.HomotopyGroupsDetectDegree` of $`Q`, $`x` and
+$`d` (the homotopy groups provide a kernel class detecting the degree $`d`):
 
-* `d ≠ 0` and `π₂(Q, x)` is nontrivial;
-* `π₃(Q, x), …, π_{k+2}(Q, x)` vanish and some `a ∈ π_{k+3}(Q, x)` has `a ^ d ≠ 1`;
-* some `π_{ℓ+3}(Q, x)` is annihilated by no power `d ^ m`, `m ≥ 1`.
+* $`d \ne 0` and $`\pi_2(Q, x)` is nontrivial;
+* $`\pi_3(Q, x), \ldots, \pi_{k+2}(Q, x)` vanish and some $`a \in \pi_{k+3}(Q, x)` has $`a^d \ne 1`;
+* some $`\pi_{\mathcal{l}+3}(Q, x)` is annihilated by no power $`d^m`, $`m \ge 1`.
 
-Each alternative forces `d ≠ 0` (`TauCeti.HomotopyGroupsDetectDegree.ne_zero`). Under the predicate
-the kernel of the inclusion contains a class `z` with `d • z ≠ 0`, by
-`HomotopyGroupsDetectDegree.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`.
+Each alternative forces $`d \ne 0` ({forward}`TauCeti.HomotopyGroupsDetectDegree.ne_zero`). Under
+the predicate the kernel of the inclusion contains a class $`z` with $`d \cdot z \ne 0`, by
+{forward (full := TauCeti.HomotopyGroupsDetectDegree.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths)}`HomotopyGroupsDetectDegree.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`.
 The three cases are
-`TauCeti.exists_injective_singularHomology_basedConstContractibleMoorePaths_zero`
-(a copy of `ℤ` in degree zero), the Hurewicz isomorphism
-`TauCeti.basedConstContractibleMoorePathsHomologyAddEquiv` in degree `k + 1`, and
-`TauCeti.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths` (Serre's Hurewicz
-theorem modulo the groups annihilated by a power of `d`).
+{name}`TauCeti.exists_injective_singularHomology_basedConstContractibleMoorePaths_zero` (a copy of
+$`\mathbb{Z}` in degree zero), the Hurewicz isomorphism
+{name}`TauCeti.basedConstContractibleMoorePathsHomologyAddEquiv` in degree $`k + 1`, and
+{name}`TauCeti.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths` (Serre's
+Hurewicz theorem modulo the groups annihilated by a power of $`d`).
 
 Two special cases are the hypotheses of the source's Theorem A.
 
-* For `d = ±1` the predicate says exactly that some `π_{j+2}(Q, x)` is nontrivial
-  (`TauCeti.homotopyGroupsDetectDegree_iff_exists_nontrivial`), which for a path-connected `Q` is
-  that `Q` is not aspherical (`TauCeti.homotopyGroupsDetectDegree_iff_not_isAspherical`).
-* For `d ≠ 0`, a homotopy group `π_{ℓ+2}(Q, x)` that is not a torsion group gives the predicate
-  (`TauCeti.HomotopyGroupsDetectDegree.of_not_isMulTorsion`).
+* For $`d = \pm1` the predicate says exactly that some $`\pi_{j+2}(Q, x)` is nontrivial
+  ({forward}`TauCeti.homotopyGroupsDetectDegree_iff_exists_nontrivial`), which for a path-connected
+  $`Q` is that $`Q` is not aspherical
+  ({forward}`TauCeti.homotopyGroupsDetectDegree_iff_not_isAspherical`).
+* For $`d \ne 0`, a homotopy group $`\pi_{\mathcal{l}+2}(Q, x)` that is not a torsion group gives
+  the predicate ({forward}`TauCeti.HomotopyGroupsDetectDegree.of_not_isMulTorsion`).
 
 The mod-two analogue, the input of the source's Theorems 5.15 and C, is
-`TauCeti.exists_ne_zero_singularHomology_zmod_two_basedConstContractibleMoorePaths`: if `π₂(Q, x)`
-is nontrivial or squaring is not surjective on some `π_{ℓ+3}(Q, x)`, the kernel of the inclusion on
-mod-two homology is nonzero. The second alternative says that `π_{ℓ+3}(Q, x) ⊗ ℤ/2` is nonzero,
-and mod-two vanishing for the double loop space applies.
+{forward}`TauCeti.exists_ne_zero_singularHomology_zmod_two_basedConstContractibleMoorePaths`: if
+$`\pi_2(Q, x)` is nontrivial or squaring is not surjective on some $`\pi_{\mathcal{l}+3}(Q, x)`, the
+kernel of the inclusion on mod-two homology is nonzero. The second alternative says that
+$`\pi_{\mathcal{l}+3}(Q, x) \otimes \mathbb{Z}/2` is nonzero, and mod-two vanishing for the double
+loop space applies.
 
-The source identifies this kernel with the kernel of the map `i_{Q*}` induced by the constant loops
-`Q → 𝓛₀Q` on DG Morse homology with coefficients in the chains on the based loops of `𝓛₀Q`, through
-the fibration theorem. For the direct map of a Brown model that identification is
-`TauCeti.BrownModel.homologyMap_directMap_moorePathFromSingularHomologyIso_hom`, and the results of
-this file transfer to `ker i_{Q*}` as
-`TauCeti.BrownModel.exists_smul_ne_zero_homologyMap_directMap_constContractibleLoop` and
-`TauCeti.BrownModel.exists_ne_zero_homologyMap_directMap_constContractibleLoop_zmod_two`.
+The source identifies this kernel with the kernel of the map $`i_{Q^*}` induced by the constant
+loops $`Q \to \mathcal{L}_0Q` on DG Morse homology with coefficients in the chains on the based
+loops of $`\mathcal{L}_0Q`, through the fibration theorem. For the direct map of a Brown model that
+identification is
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop")}`TauCeti.BrownModel.homologyMap_directMap_moorePathFromSingularHomologyIso_hom`,
+and the results of this file transfer to $`\ker i_{Q^*}` as
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop")}`TauCeti.BrownModel.exists_smul_ne_zero_homologyMap_directMap_constContractibleLoop`
+and
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop")}`TauCeti.BrownModel.exists_ne_zero_homologyMap_directMap_constContractibleLoop_zmod_two`.
 
 ## Main definitions
 
-* `TauCeti.HomotopyGroupsDetectDegree`: the three alternatives of Proposition 5.11.
+* {forward}`TauCeti.HomotopyGroupsDetectDegree`: the three alternatives of Proposition 5.11.
 
 ## Main results
 
-* `HomotopyGroupsDetectDegree.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`
-  in the namespace `TauCeti`: under the alternatives, the kernel of the inclusion of path spaces on
-  integral homology has a class not killed by `d`.
-* `TauCeti.homotopyGroupsDetectDegree_iff_not_isAspherical`: for `d = ±1` and path-connected `Q`
-  the alternatives say that `Q` is not aspherical.
-* `TauCeti.HomotopyGroupsDetectDegree.of_not_isMulTorsion`: a non-torsion higher homotopy group
-  gives the alternatives for every `d ≠ 0`.
-* `TauCeti.exists_ne_zero_singularHomology_zmod_two_basedConstContractibleMoorePaths`: the mod-two
-  kernel is nonzero when `π₂` is nontrivial or squaring is not onto some higher homotopy group.
+* {forward (full := TauCeti.HomotopyGroupsDetectDegree.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths)}`HomotopyGroupsDetectDegree.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`
+  in the namespace TauCeti: under the alternatives, the kernel of the inclusion of path spaces on
+  integral homology has a class not killed by $`d`.
+* {forward}`TauCeti.homotopyGroupsDetectDegree_iff_not_isAspherical`: for $`d = \pm1` and
+  path-connected $`Q` the alternatives say that $`Q` is not aspherical.
+* {forward}`TauCeti.HomotopyGroupsDetectDegree.of_not_isMulTorsion`: a non-torsion higher homotopy
+  group gives the alternatives for every $`d \ne 0`.
+* {forward}`TauCeti.exists_ne_zero_singularHomology_zmod_two_basedConstContractibleMoorePaths`: the
+  mod-two kernel is nonzero when $`\pi_2` is nontrivial or squaring is not onto some higher homotopy
+  group.
 
 ## References
 
@@ -99,19 +108,19 @@ section Predicate
 variable {Q : Type u} [TopologicalSpace Q] {x : Q} {d : ℤ}
 
 variable (Q x d) in
-/-- **The homotopy groups of `Q` at `x` detect the degree `d`**: the three alternatives of
-Proposition 5.11 of Barraud–Damian–Humilière–Oancea. Either `d ≠ 0` and `π₂(Q, x)` is
-nontrivial; or the groups `π₃(Q, x), …, π_{k+2}(Q, x)` vanish and `π_{k+3}(Q, x)` has an element
-`a` with `a ^ d ≠ 1`; or some `π_{ℓ+3}(Q, x)` has, for every `m ≥ 1`, an element `a` with
-`a ^ (d ^ m) ≠ 1`, that is, it is annihilated by no power of `d`. Under this condition the kernel
-of the inclusion of the constant loops on path spaces, which is the reduced homology of the double
-loop space, has a class not killed by `d`. -/
+/-- *The homotopy groups of {lean}`Q` at {lean}`x` detect the degree {lean}`d`*: the three
+alternatives of Proposition 5.11 of Barraud–Damian–Humilière–Oancea. Either $`d \ne 0` and
+$`\pi_2(Q, x)` is nontrivial; or the groups $`\pi_3(Q, x), \ldots, \pi_{k+2}(Q, x)` vanish and
+$`\pi_{k+3}(Q, x)` has an element $`a` with $`a^d \ne 1`; or some $`\pi_{\mathcal{l}+3}(Q, x)` has,
+for every $`m \ge 1`, an element $`a` with $`a^{d^m} \ne 1`, that is, it is annihilated by no power
+of {lean}`d`. Under this condition the kernel of the inclusion of the constant loops on path spaces,
+which is the reduced homology of the double loop space, has a class not killed by {lean}`d`. -/
 def HomotopyGroupsDetectDegree : Prop :=
   (d ≠ 0 ∧ Nontrivial (π_ 2 Q x)) ∨
     (∃ k : ℕ, (∀ j < k, Subsingleton (π_ (j + 3) Q x)) ∧ ∃ a : π_ (k + 3) Q x, a ^ d ≠ 1) ∨
     ∃ ℓ : ℕ, ∀ m : ℕ, 1 ≤ m → ∃ a : π_ (ℓ + 3) Q x, a ^ (d ^ m) ≠ 1
 
-/-- The defining disjunction of `TauCeti.HomotopyGroupsDetectDegree`. -/
+/-- The defining disjunction of {name}`TauCeti.HomotopyGroupsDetectDegree`. -/
 theorem homotopyGroupsDetectDegree_iff :
     HomotopyGroupsDetectDegree Q x d ↔
       (d ≠ 0 ∧ Nontrivial (π_ 2 Q x)) ∨
@@ -121,24 +130,25 @@ theorem homotopyGroupsDetectDegree_iff :
 
 namespace HomotopyGroupsDetectDegree
 
-/-- A nontrivial `π₂(Q, x)` gives the alternatives for every `d ≠ 0`. -/
+/-- A nontrivial $`\pi_2(Q, x)` gives the alternatives for every $`d \ne 0`. -/
 theorem of_nontrivial_two (hd : d ≠ 0) [Nontrivial (π_ 2 Q x)] :
     HomotopyGroupsDetectDegree Q x d :=
   Or.inl ⟨hd, ‹_›⟩
 
-/-- An element `a` of the first possibly nontrivial group `π_{k+3}(Q, x)` above `π₂`, with
-`a ^ d ≠ 1`, gives the alternatives. -/
+/-- An element {lean}`a` of the first possibly nontrivial group $`\pi_{k+3}(Q, x)` above $`\pi_2`,
+with $`a^d \ne 1`, gives the alternatives. -/
 theorem of_zpow_ne_one {k : ℕ} (hk : ∀ j < k, Subsingleton (π_ (j + 3) Q x))
     (a : π_ (k + 3) Q x) (ha : a ^ d ≠ 1) : HomotopyGroupsDetectDegree Q x d :=
   Or.inr (Or.inl ⟨k, hk, a, ha⟩)
 
-/-- A group `π_{ℓ+3}(Q, x)` annihilated by no power `d ^ m`, `m ≥ 1`, gives the alternatives. -/
+/-- A group $`\pi_{\mathcal{l}+3}(Q, x)` annihilated by no power $`d^m`, $`m \ge 1`, gives the
+alternatives. -/
 theorem of_forall_exists_zpow_pow_ne_one {ℓ : ℕ}
     (h : ∀ m : ℕ, 1 ≤ m → ∃ a : π_ (ℓ + 3) Q x, a ^ (d ^ m) ≠ 1) :
     HomotopyGroupsDetectDegree Q x d :=
   Or.inr (Or.inr ⟨ℓ, h⟩)
 
-/-- Each alternative forces `d ≠ 0`. -/
+/-- Each alternative forces $`d \ne 0`. -/
 theorem ne_zero (h : HomotopyGroupsDetectDegree Q x d) : d ≠ 0 := by
   rintro rfl
   rcases h with ⟨hd, -⟩ | ⟨k, -, a, ha⟩ | ⟨ℓ, hℓ⟩
@@ -147,7 +157,7 @@ theorem ne_zero (h : HomotopyGroupsDetectDegree Q x d) : d ≠ 0 := by
   · obtain ⟨a, ha⟩ := hℓ 1 le_rfl
     exact ha (by rw [pow_one, zpow_zero])
 
-/-- Under the alternatives some higher homotopy group `π_{j+2}(Q, x)` is nontrivial. -/
+/-- Under the alternatives some higher homotopy group $`\pi_{j+2}(Q, x)` is nontrivial. -/
 theorem exists_nontrivial (h : HomotopyGroupsDetectDegree Q x d) :
     ∃ j : ℕ, Nontrivial (π_ (j + 2) Q x) := by
   rcases h with ⟨-, h2⟩ | ⟨k, -, a, ha⟩ | ⟨ℓ, hℓ⟩
@@ -158,10 +168,10 @@ theorem exists_nontrivial (h : HomotopyGroupsDetectDegree Q x d) :
     refine ⟨ℓ + 1, nontrivial_of_ne a 1 fun h ↦ ha ?_⟩
     rw [h, one_zpow]
 
-/-- **A non-torsion higher homotopy group gives the alternatives.** If `d ≠ 0` and some
-`π_{ℓ+2}(Q, x)` is not a torsion group, then the homotopy groups of `Q` detect `d`: either `ℓ = 0`
-and `π₂(Q, x)` is nontrivial, or an element of infinite order of `π_{ℓ+2}(Q, x)` is killed by no
-power of `d`. -/
+/-- *A non-torsion higher homotopy group gives the alternatives.* If $`d \ne 0` and some
+$`\pi_{\mathcal{l}+2}(Q, x)` is not a torsion group, then the homotopy groups of {lean}`Q` detect
+{lean}`d`: either $`\mathcal{l} = 0` and $`\pi_2(Q, x)` is nontrivial, or an element of infinite
+order of $`\pi_{\mathcal{l}+2}(Q, x)` is killed by no power of {lean}`d`. -/
 theorem of_not_isMulTorsion (hd : d ≠ 0) {ℓ : ℕ} (h : ¬ IsMulTorsion (π_ (ℓ + 2) Q x)) :
     HomotopyGroupsDetectDegree Q x d := by
   obtain ⟨a, ha⟩ := (not_isMulTorsion_iff _).1 h
@@ -177,9 +187,9 @@ theorem of_not_isMulTorsion (hd : d ≠ 0) {ℓ : ℕ} (h : ¬ IsMulTorsion (π_
 
 end HomotopyGroupsDetectDegree
 
-/-- **A group killed by a power of a divisor of `d` fails the third alternative.** If a power of
-`e` annihilates `π_{ℓ+3}(Q, x)` and `e ∣ d`, then some power `d ^ m`, `m ≥ 1`, annihilates
-`π_{ℓ+3}(Q, x)` as well. -/
+/-- *A group killed by a power of a divisor of {lean}`d` fails the third alternative.* If a power of
+{lean}`e` annihilates $`\pi_{\mathcal{l}+3}(Q, x)` and $`e \mid d`, then some power $`d^m`,
+$`m \ge 1`, annihilates $`\pi_{\mathcal{l}+3}(Q, x)` as well. -/
 theorem not_forall_exists_zpow_pow_ne_one_of_isKilledBySomePower {ℓ e : ℕ}
     (he : AddCommGrpCat.isKilledBySomePower e (AddCommGrpCat.of (Additive (π_ (ℓ + 3) Q x))))
     (hed : (e : ℤ) ∣ d) : ¬ ∀ m : ℕ, 1 ≤ m → ∃ a : π_ (ℓ + 3) Q x, a ^ (d ^ m) ≠ 1 := by
@@ -192,10 +202,10 @@ theorem not_forall_exists_zpow_pow_ne_one_of_isKilledBySomePower {ℓ e : ℕ}
   refine ha (Additive.ofMul.injective ?_)
   simpa [ofMul_zpow, hc, mul_smul] using hn (c • Additive.ofMul a)
 
-/-- **For `d = ±1` the alternatives say that a higher homotopy group is nontrivial.** If `d` is a
-unit of `ℤ`, the homotopy groups of `Q` at `x` detect `d` exactly when some
-`π_{j+2}(Q, x)` is nontrivial: the first such group has a nontrivial element `a`, and
-`a ^ d ≠ 1`. -/
+/-- *For $`d = \pm1` the alternatives say that a higher homotopy group is nontrivial.* If {lean}`d`
+is a unit of $`\mathbb{Z}`, the homotopy groups of {lean}`Q` at {lean}`x` detect {lean}`d` exactly
+when some $`\pi_{j+2}(Q, x)` is nontrivial: the first such group has a nontrivial element $`a`, and
+$`a^d \ne 1`. -/
 theorem homotopyGroupsDetectDegree_iff_exists_nontrivial (hd : IsUnit d) :
     HomotopyGroupsDetectDegree Q x d ↔ ∃ j : ℕ, Nontrivial (π_ (j + 2) Q x) := by
   refine ⟨HomotopyGroupsDetectDegree.exists_nontrivial, fun h ↦ ?_⟩
@@ -217,9 +227,10 @@ theorem homotopyGroupsDetectDegree_iff_exists_nontrivial (hd : IsUnit d) :
     · rwa [zpow_one]
     · rwa [zpow_neg_one, ne_eq, inv_eq_one]
 
-/-- **For `d = ±1` the alternatives say that `Q` is not aspherical** (the first case of Theorem A of
-Barraud–Damian–Humilière–Oancea). For a path-connected `Q` and a unit `d` of `ℤ`, the homotopy
-groups of `Q` at `x` detect `d` exactly when `Q` is not aspherical. -/
+/-- *For $`d = \pm1` the alternatives say that {lean}`Q` is not aspherical* (the first case of
+Theorem A of Barraud–Damian–Humilière–Oancea). For a path-connected {lean}`Q` and a unit {lean}`d`
+of $`\mathbb{Z}`, the homotopy groups of {lean}`Q` at {lean}`x` detect {lean}`d` exactly when
+{lean}`Q` is not aspherical. -/
 theorem homotopyGroupsDetectDegree_iff_not_isAspherical [PathConnectedSpace Q] (hd : IsUnit d) :
     HomotopyGroupsDetectDegree Q x d ↔ ¬ IsAspherical Q x := by
   simp only [homotopyGroupsDetectDegree_iff_exists_nontrivial hd, isAspherical_iff,
@@ -232,10 +243,11 @@ section Kernel
 
 variable {Q : Type} [TopologicalSpace Q] (x : Q) {d : ℤ}
 
-/-- **Proposition 5.11 of Barraud–Damian–Humilière–Oancea, case `π₂(Q, x) ≠ 0`, not killed by
-`d`.** If
-`π₂(Q, x)` is nontrivial and `d ≠ 0`, the kernel of the map induced on `H₀(-; ℤ)` by the inclusion
-`P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` has a class not killed by `d`. -/
+/-- *Proposition 5.11 of Barraud–Damian–Humilière–Oancea, case $`\pi_2(Q, x) \ne 0`, not killed by
+{lean}`d`.* If $`\pi_2(Q, x)` is nontrivial and $`d \ne 0`, the kernel of the map induced on
+$`H_0(-; \mathbb{Z})` by the inclusion
+$`P_{\star\to Q}\mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q}\mathcal{L}_0Q` has a class not killed
+by {lean}`d`. -/
 theorem exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths_zero
     [Nontrivial (π_ 2 Q x)] (hd : d ≠ 0) :
     ∃ z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 0).obj (ModuleCat.of ℤ ℤ)).obj
@@ -248,11 +260,13 @@ theorem exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths_ze
   refine ⟨f 1, hf0 1, fun h ↦ hd (hf ?_)⟩
   rw [map_zero, ← h, ← map_zsmul, smul_eq_mul, mul_one]
 
-/-- **Proposition 5.11 of Barraud–Damian–Humilière–Oancea, case of a first nontrivial group
-`π_{k+3}(Q, x)` above `π₂`, not killed by `d`.** If
-`π_{j+2}(Q, x)` vanishes for `j ≤ k` and `a ∈ π_{k+3}(Q, x)` has `a ^ d ≠ 1`, the class of `a` in
-`H_{k+1}(P_{⋆→Q} 𝓛₀Q; ℤ) ≅ π_{k+3}(Q, x)` lies in the kernel of the map induced by the inclusion
-`P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` and is not killed by `d`. -/
+/-- *Proposition 5.11 of Barraud–Damian–Humilière–Oancea, case of a first nontrivial group
+$`\pi_{k+3}(Q, x)` above $`\pi_2`, not killed by {lean}`d`.* If $`\pi_{j+2}(Q, x)` vanishes for
+$`j \le k` and $`a \in \pi_{k+3}(Q, x)` has $`a^d \ne 1`, the class of {lean}`a` in
+$`H_{k+1}(P_{\star\to Q}\mathcal{L}_0Q; \mathbb{Z}) \cong \pi_{k+3}(Q, x)` lies in the kernel of the
+map induced by the inclusion
+$`P_{\star\to Q}\mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q}\mathcal{L}_0Q` and is not killed by
+{lean}`d`. -/
 theorem exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths_succ {k : ℕ}
     (hk : ∀ j ≤ k, Subsingleton (π_ (j + 2) Q x)) (a : π_ (k + 3) Q x) (ha : a ^ d ≠ 1) :
     ∃ z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (k + 1)).obj (ModuleCat.of ℤ ℤ)).obj
@@ -271,10 +285,10 @@ theorem exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths_su
 
 namespace HomotopyGroupsDetectDegree
 
-/-- **Proposition 5.11 of Barraud–Damian–Humilière–Oancea, on path spaces.** If the homotopy groups
-of `Q` at `x` detect `d`, then the kernel of the map induced on integral homology by the
-inclusion `P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` is not killed by `d`: in some degree `i` it has an
-element `z` with `d • z ≠ 0`. -/
+/-- *Proposition 5.11 of Barraud–Damian–Humilière–Oancea, on path spaces.* If the homotopy groups of
+{lean}`Q` at {lean}`x` detect {lean}`d`, then the kernel of the map induced on integral homology by
+the inclusion $`P_{\star\to Q}\mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q}\mathcal{L}_0Q` is not
+killed by {lean}`d`: in some degree $`i` it has an element $`z` with $`d \cdot z \ne 0`. -/
 theorem exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths
     (h : HomotopyGroupsDetectDegree Q x d) :
     ∃ i, ∃ z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) i).obj (ModuleCat.of ℤ ℤ)).obj
@@ -310,10 +324,12 @@ theorem exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths
 
 end HomotopyGroupsDetectDegree
 
-/-- **The mod-two kernel of the inclusion of the constant loops is nonzero** (the topological input
-to Theorem 5.15 of Barraud–Damian–Humilière–Oancea). If `π₂(Q, x)` is nontrivial, or squaring is
-not surjective on some `π_{ℓ+3}(Q, x)`, then the kernel of the map induced on mod-two homology by
-the inclusion `P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` is nonzero in some degree. -/
+/-- *The mod-two kernel of the inclusion of the constant loops is nonzero* (the topological input to
+Theorem 5.15 of Barraud–Damian–Humilière–Oancea). If $`\pi_2(Q, x)` is nontrivial, or squaring is
+not surjective on some $`\pi_{\mathcal{l}+3}(Q, x)`, then the kernel of the map induced on mod-two
+homology by the inclusion
+$`P_{\star\to Q}\mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q}\mathcal{L}_0Q` is nonzero in some
+degree. -/
 theorem exists_ne_zero_singularHomology_zmod_two_basedConstContractibleMoorePaths
     (h : Nontrivial (π_ 2 Q x) ∨
       ∃ ℓ : ℕ, ¬ Function.Surjective fun a : π_ (ℓ + 3) Q x ↦ a ^ 2) :
@@ -336,10 +352,11 @@ theorem exists_ne_zero_singularHomology_zmod_two_basedConstContractibleMoorePath
     exists_injective_singularHomology_basedConstContractibleMoorePaths (R := ZMod 2) x i
   exact ⟨i, f w, hf0 w, (map_ne_zero_iff f hf).2 hw⟩
 
-/-- **The mod-two kernel of the inclusion of the constant loops is nonzero** (the topological input
-to Theorem C of Barraud–Damian–Humilière–Oancea). If squaring is not surjective on some higher
-homotopy group `π_{ℓ+2}(Q, x)`, then the kernel of the map induced on mod-two homology by the
-inclusion `P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` is nonzero in some degree. -/
+/-- *The mod-two kernel of the inclusion of the constant loops is nonzero* (the topological input to
+Theorem C of Barraud–Damian–Humilière–Oancea). If squaring is not surjective on some higher homotopy
+group $`\pi_{\mathcal{l}+2}(Q, x)`, then the kernel of the map induced on mod-two homology by the
+inclusion $`P_{\star\to Q}\mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q}\mathcal{L}_0Q` is nonzero in
+some degree. -/
 theorem exists_ne_zero_singularHomology_zmod_two_basedConstContractibleMoorePaths_of_not_surjective
     {ℓ : ℕ} (h : ¬ Function.Surjective fun a : π_ (ℓ + 2) Q x ↦ a ^ 2) :
     ∃ i, ∃ z : ((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) i).obj

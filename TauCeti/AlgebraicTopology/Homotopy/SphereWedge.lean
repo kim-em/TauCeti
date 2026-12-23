@@ -8,86 +8,96 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.Incidence
 public import TauCeti.AlgebraicTopology.Homotopy.CellAttachment
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy group of a wedge of spheres in its dimension
 
-The wedge `⋁ᵢ Sⁿ` of `n`-spheres indexed by a type `ι` (`TauCeti.sphereWedge ι n`) is the space
-obtained from a point by attaching one `n`-cell along the constant map for each `i : ι`. The
-characteristic map of the `i`-th cell, read on the cube through `TauCeti.diskHomeomorphCube`,
-sends the boundary of the cube to the base point, so it is a generalized loop
-`TauCeti.sphereWedgeLoop ι n i`: the `i`-th sphere of the wedge. This is the CW model of the
-wedge, with one `0`-cell and one `n`-cell for each `i`, as needed to compute its homology
-cellularly and to attach further cells to it; it is not compared here with the quotient model
-`TauCeti.WedgeSum` of a wedge of pointed spaces.
+The wedge $`\bigvee_i S^n` of $`n`-spheres indexed by a type $`\iota`
+({forward_lean}`TauCeti.sphereWedge ι n`) is the space obtained from a point by attaching one
+$`n`-cell along the constant map for each $`i : \iota`. The characteristic map of the $`i`-th cell,
+read on the cube through {name}`TauCeti.diskHomeomorphCube`, sends the boundary of the cube to the
+base point, so it is a generalized loop {forward_lean}`TauCeti.sphereWedgeLoop ι n i`: the $`i`-th
+sphere of the wedge. This is the CW model of the wedge, with one $`0`-cell and one $`n`-cell for
+each $`i`, as needed to compute its homology cellularly and to attach further cells to it; it is not
+compared here with the quotient model
+{name (scope := "TauCeti.Topology.WedgeSum")}`TauCeti.WedgeSum` of a wedge of pointed spaces.
 
-The wedge of `(n + 1)`-spheres is `n`-connected
-(`TauCeti.subsingleton_homotopyGroup_sphereWedge`), since attaching `(n + 1)`-cells is onto on
-`π_k` for `k ≤ n`. For `n ≥ 2` the classes of the spheres form a basis of the abelian group
-`πₙ(⋁ᵢ Sⁿ)`, which is therefore free abelian on `ι` (`TauCeti.sphereWedgeHomotopyGroupBasis`),
-with no finiteness assumption on `ι`.
+The wedge of $`(n + 1)`-spheres is $`n`-connected
+({forward}`TauCeti.subsingleton_homotopyGroup_sphereWedge`), since attaching $`(n + 1)`-cells is
+onto on $`\pi_k` for $`k \le n`. For $`n \ge 2` the classes of the spheres form a basis of the
+abelian group $`\pi_n(\bigvee_i S^n)`, which is therefore free abelian on $`\iota`
+({forward}`TauCeti.sphereWedgeHomotopyGroupBasis`), with no finiteness assumption on $`\iota`.
 
-The proof goes through homology. The wedge is `(n - 1)`-connected, so the Hurewicz map is an
-isomorphism `πₙ(⋁ᵢ Sⁿ) ≅ Hₙ(⋁ᵢ Sⁿ; ℤ)` (`HomotopyGroup.hurewiczAddEquiv`), and `Hₙ(⋁ᵢ Sⁿ; ℤ)`
-is the relative homology of the wedge modulo its base point
-(`TauCeti.singularHomologyIsoOfSubsetSingleton`). Read as a relative CW complex over the point,
-the wedge has all its cells in dimension `n`, so this relative homology is the cellular chain
-group in degree `n`, which has the cellular basis `TauCeti.cellularChainBasis` indexed by the
-cells. The Hurewicz class of a sphere is the image of the generator of the disk pair under the
-characteristic map of its cell, read on the cube; the cellular basis vector of that cell is the
-image of the same generator under the same map, read on the disk. The cube and the disk are
-identified by `TauCeti.diskHomeomorphCube`, which the generator of the cube pair is defined to
-respect (`TauCeti.singularHomologyCubeBoundaryPairIso_inv`), so the two classes agree on the nose,
+The proof goes through homology. The wedge is $`(n - 1)`-connected, so the Hurewicz map is an
+isomorphism $`\pi_n(\bigvee_i S^n) \cong H_n(\bigvee_i S^n; \mathbb{Z})`
+({name}`HomotopyGroup.hurewiczAddEquiv`), and $`H_n(\bigvee_i S^n; \mathbb{Z})` is the relative
+homology of the wedge modulo its base point ({name}`TauCeti.singularHomologyIsoOfSubsetSingleton`).
+Read as a relative CW complex over the point, the wedge has all its cells in dimension $`n`, so this
+relative homology is the cellular chain group in degree $`n`, which has the cellular basis
+{name}`TauCeti.cellularChainBasis` indexed by the cells. The Hurewicz class of a sphere is the image
+of the generator of the disk pair under the characteristic map of its cell, read on the cube; the
+cellular basis vector of that cell is the image of the same generator under the same map, read on
+the disk. The cube and the disk are identified by {name}`TauCeti.diskHomeomorphCube`, which the
+generator of the cube pair is defined to respect
+({name}`TauCeti.singularHomologyCubeBoundaryPairIso_inv`), so the two classes agree on the nose,
 without a sign.
 
-This is the first stage of the construction of an Eilenberg–MacLane space `K(A, n)` from a
-presentation of an abelian group `A`: start with a wedge of `n`-spheres, one for each generator,
-and attach `(n + 1)`-cells along the relations
-(`TauCeti.cellAttachmentHomotopyGroupMulEquiv`).
+This is the first stage of the construction of an Eilenberg–MacLane space $`K(A, n)` from a
+presentation of an abelian group $`A`: start with a wedge of $`n`-spheres, one for each generator,
+and attach $`(n + 1)`-cells along the relations
+({name (scope := "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.CellAttachment")}`TauCeti.cellAttachmentHomotopyGroupMulEquiv`).
 
-Maps out of the wedge are families of generalized loops. For generalized loops `γ i` at `z` in a
-space `Z`, `TauCeti.sphereWedgeLift γ : ⋁ᵢ Sⁿ ⟶ Z` sends the base point to `z` and the `i`-th
-sphere onto `γ i`, on the nose (`TauCeti.genLoopMap_sphereWedgeLift_sphereWedgeLoop`), and every
-based map out of the wedge is of this form, for the images of its spheres
-(`TauCeti.sphereWedgeLift_genLoopMap_sphereWedgeLoop`). Combined with the basis of
-`πₙ₊₂(⋁ᵢ Sⁿ⁺²)`, this realizes homomorphisms by maps: every homomorphism
-`πₙ₊₂(⋁ᵢ Sⁿ⁺²) → πₙ₊₂(Z, z)` is induced by a based map (`TauCeti.exists_sphereWedge_mapHom_eq`),
-and, when `Z` is `(n + 1)`-connected, so is every homomorphism `Hₙ₊₂(⋁ᵢ Sⁿ⁺²; ℤ) → Hₙ₊₂(Z; ℤ)`
-on integral homology (`TauCeti.exists_sphereWedge_singularHomologyMap_eq`), through the Hurewicz
-isomorphisms of both spaces. This is the first step in mapping the presentation model of
-`K(A, n)` to another space: the generator spheres are sent to representatives of the prescribed
-classes, before the map is extended over the relation cells and the higher cells.
+Maps out of the wedge are families of generalized loops. For generalized loops $`\gamma i` at $`z`
+in a space $`Z`, $`\operatorname{sphereWedgeLift}(\gamma) : \bigvee_i S^n \to Z` sends the base
+point to $`z` and the $`i`-th sphere onto $`\gamma i`, on the nose
+({forward}`TauCeti.genLoopMap_sphereWedgeLift_sphereWedgeLoop`), and every based map out of the
+wedge is of this form, for the images of its spheres
+({forward}`TauCeti.sphereWedgeLift_genLoopMap_sphereWedgeLoop`). Combined with the basis of
+$`\pi_{n+2}(\bigvee_i S^{n+2})`, this realizes homomorphisms by maps: every homomorphism
+$`\pi_{n+2}(\bigvee_i S^{n+2}) \to \pi_{n+2}(Z, z)` is induced by a based map
+({forward}`TauCeti.exists_sphereWedge_mapHom_eq`), and, when $`Z` is $`(n + 1)`-connected, so is
+every homomorphism $`H_{n+2}(\bigvee_i S^{n+2}; \mathbb{Z}) \to H_{n+2}(Z; \mathbb{Z})` on integral
+homology ({forward}`TauCeti.exists_sphereWedge_singularHomologyMap_eq`), through the Hurewicz
+isomorphisms of both spaces. This is the first step in mapping the presentation model of $`K(A, n)`
+to another space: the generator spheres are sent to representatives of the prescribed classes,
+before the map is extended over the relation cells and the higher cells.
 
 ## Main definitions
 
-* `TauCeti.sphereWedge ι n`: the wedge of `n`-spheres indexed by `ι`, a cell attachment to a
-  point.
-* `TauCeti.sphereWedgeBase ι n`: its base point.
-* `TauCeti.sphereWedgeLoop ι n i`: the `i`-th sphere, as a generalized loop at the base point.
-* `TauCeti.sphereWedgeHomotopyGroupBasis ι n`: the basis of `πₙ₊₂(⋁ᵢ Sⁿ⁺²)` given by the classes
-  of the spheres (`TauCeti.sphereWedgeHomotopyGroupBasis_apply`).
-* `TauCeti.sphereWedgeLift γ`: the map out of the wedge sending the `i`-th sphere onto the
-  generalized loop `γ i`.
+* {forward_lean}`TauCeti.sphereWedge ι n`: the wedge of $`n`-spheres indexed by $`\iota`, a cell
+  attachment to a point.
+* {forward_lean}`TauCeti.sphereWedgeBase ι n`: its base point.
+* {forward_lean}`TauCeti.sphereWedgeLoop ι n i`: the $`i`-th sphere, as a generalized loop at the
+  base point.
+* {forward_lean}`TauCeti.sphereWedgeHomotopyGroupBasis ι n`: the basis of
+  $`\pi_{n+2}(\bigvee_i S^{n+2})` given by the classes of the spheres
+  ({forward}`TauCeti.sphereWedgeHomotopyGroupBasis_apply`).
+* {forward_lean}`TauCeti.sphereWedgeLift γ`: the map out of the wedge sending the $`i`-th sphere
+  onto the generalized loop $`\gamma i`.
 
 ## Main results
 
-* `TauCeti.subsingleton_homotopyGroup_sphereWedge`: the wedge of `(n + 1)`-spheres is
-  `n`-connected.
-* `TauCeti.sphereWedgeLift_genLoopMap_sphereWedgeLoop`: a based map out of the wedge is the lift of
-  the images of its spheres.
-* `TauCeti.sphereWedge_hom_ext`: maps out of the wedge agreeing on the base point and on the
-  spheres are equal.
-* `TauCeti.sphereWedge_homotopyGroup_hom_ext`: homomorphisms out of `πₙ₊₂(⋁ᵢ Sⁿ⁺²)` into a
-  monoid are determined on the spheres.
-* `TauCeti.exists_sphereWedge_mapHom_eq`: every homomorphism `πₙ₊₂(⋁ᵢ Sⁿ⁺²) → πₙ₊₂(Z, z)` is
-  induced by a based map.
-* `TauCeti.exists_sphereWedge_singularHomologyMap_eq`: every homomorphism
-  `Hₙ₊₂(⋁ᵢ Sⁿ⁺²; ℤ) → Hₙ₊₂(Z; ℤ)` into an `(n + 1)`-connected space is induced by a based map.
+* {forward}`TauCeti.subsingleton_homotopyGroup_sphereWedge`: the wedge of $`(n + 1)`-spheres is
+  $`n`-connected.
+* {forward}`TauCeti.sphereWedgeLift_genLoopMap_sphereWedgeLoop`: a based map out of the wedge is the
+  lift of the images of its spheres.
+* {forward}`TauCeti.sphereWedge_hom_ext`: maps out of the wedge agreeing on the base point and on
+  the spheres are equal.
+* {forward}`TauCeti.sphereWedge_homotopyGroup_hom_ext`: homomorphisms out of
+  $`\pi_{n+2}(\bigvee_i S^{n+2})` into a monoid are determined on the spheres.
+* {forward}`TauCeti.exists_sphereWedge_mapHom_eq`: every homomorphism
+  $`\pi_{n+2}(\bigvee_i S^{n+2}) \to \pi_{n+2}(Z, z)` is induced by a based map.
+* {forward}`TauCeti.exists_sphereWedge_singularHomologyMap_eq`: every homomorphism
+  $`H_{n+2}(\bigvee_i S^{n+2}; \mathbb{Z}) \to H_{n+2}(Z; \mathbb{Z})` into an $`(n + 1)`-connected
+  space is induced by a based map.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.2: the homotopy group `πₙ` of a wedge of `n`-spheres, Theorem 4.32 (the Hurewicz
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 4.2: the homotopy group $`\pi_n` of a wedge of $`n`-spheres, Theorem 4.32 (the Hurewicz
   theorem), and the construction of Eilenberg–MacLane spaces from a presentation; Lemma 4.31,
   whose proof begins by sending the generator spheres to representatives of the prescribed classes.
 -/
@@ -103,13 +113,13 @@ namespace TauCeti
 
 variable (ι : Type) (n : ℕ)
 
-/-- The attaching maps of the wedge of spheres: every `n`-cell is attached to the point along the
-constant map. -/
+/-- The attaching maps of the wedge of spheres: every {lean}`n`-cell is attached to the point along
+the constant map. -/
 abbrev sphereWedgeAttachingMap : ι → (TopCat.diskBoundary.{0} n ⟶ TopCat.of PUnit) :=
   fun _ ↦ TopCat.ofHom (ContinuousMap.const _ PUnit.unit)
 
-/-- The wedge `⋁ᵢ Sⁿ` of `n`-spheres indexed by `ι`: the space obtained from a point by attaching
-one `n`-cell along the constant map for each `i : ι`. -/
+/-- The wedge $`\bigvee_i S^n` of {lean}`n`-spheres indexed by {lean}`ι`: the space obtained from a
+point by attaching one {lean}`n`-cell along the constant map for each $`i : \iota`. -/
 abbrev sphereWedge : TopCat.{0} :=
   cellAttachment (sphereWedgeAttachingMap ι n)
 
@@ -124,24 +134,25 @@ lemma sphereWedgeBase_def :
     sphereWedgeBase ι n = cellAttachmentIncl (sphereWedgeAttachingMap ι n) PUnit.unit :=
   (rfl)
 
-/-- **The `i`-th sphere of a wedge of spheres**, as a generalized loop at the base point: the
-characteristic map of the `i`-th cell, read on the cube through `TauCeti.diskHomeomorphCube`
-(`TauCeti.sphereWedgeLoop_apply`), a case of `TauCeti.cellAttachmentCellLoop`. The boundary of the
-cube goes to the boundary sphere of the disk, which is attached at the base point. -/
+/-- *The {lean}`i`-th sphere of a wedge of spheres*, as a generalized loop at the base point: the
+characteristic map of the {lean}`i`-th cell, read on the cube through
+{name}`TauCeti.diskHomeomorphCube` ({forward}`TauCeti.sphereWedgeLoop_apply`), a case of
+{name}`TauCeti.cellAttachmentCellLoop`. The boundary of the cube goes to the boundary sphere of the
+disk, which is attached at the base point. -/
 def sphereWedgeLoop (i : ι) : Ω^ (Fin n) (sphereWedge ι n) (sphereWedgeBase ι n) :=
   cellAttachmentCellLoop (sphereWedgeAttachingMap ι n) i rfl
 
 variable {ι n} in
-/-- The `i`-th sphere of the wedge is the characteristic map of the `i`-th cell, read on the cube
-through `TauCeti.diskHomeomorphCube`. -/
+/-- The {lean}`i`-th sphere of the wedge is the characteristic map of the {lean}`i`-th cell, read on
+the cube through {name}`TauCeti.diskHomeomorphCube`. -/
 @[simp]
 lemma sphereWedgeLoop_apply (i : ι) (t : I^(Fin n)) :
     sphereWedgeLoop ι n i t =
       cellAttachmentCell (sphereWedgeAttachingMap ι n) i ((diskHomeomorphCube n).symm t) :=
   cellAttachmentCellLoop_apply _ i rfl t
 
-/-- **A wedge of `(n + 1)`-spheres is `n`-connected**: its homotopy groups `π_k` vanish for
-`k ≤ n`, because attaching `(n + 1)`-cells to a point is onto on `π_k` for `k ≤ n`. -/
+/-- *A wedge of $`(n + 1)`-spheres is {lean}`n`-connected*: its homotopy groups $`\pi_k` vanish for
+$`k \le n`, because attaching $`(n + 1)`-cells to a point is onto on $`\pi_k` for $`k \le n`. -/
 theorem subsingleton_homotopyGroup_sphereWedge {k : ℕ} (hk : k ≤ n) :
     Subsingleton (HomotopyGroup (Fin k) (sphereWedge ι (n + 1)) (sphereWedgeBase ι (n + 1))) :=
   (surjective_homotopyGroupMap_cellAttachmentIncl (sphereWedgeAttachingMap ι (n + 1))
@@ -149,40 +160,40 @@ theorem subsingleton_homotopyGroup_sphereWedge {k : ℕ} (hk : k ≤ n) :
 
 section Basis
 
-/-! ### The basis of `πₙ₊₂` given by the spheres -/
+/-! ### The basis of $`\pi_{n+2}` given by the spheres -/
 
-/-- The homotopy groups of the wedge of `(n + 2)`-spheres below degree `n + 2` vanish, in the form
+/-- The homotopy groups of the wedge of $`(n + 2)`-spheres below degree $`n + 2` vanish, in the form
 consumed by the Hurewicz theorem. -/
 private lemma subsingleton_homotopyGroup_sphereWedge_of_lt :
     ∀ k < n + 2, Subsingleton
       (HomotopyGroup (Fin k) (sphereWedge ι (n + 2)) (sphereWedgeBase ι (n + 2))) :=
   fun _ hk ↦ subsingleton_homotopyGroup_sphereWedge ι (n + 1) (by omega)
 
-/-- The wedge of `(n + 2)`-spheres, obtained by attaching `(n + 2)`-disks to the point. -/
+/-- The wedge of $`(n + 2)`-spheres, obtained by attaching $`(n + 2)`-disks to the point. -/
 private abbrev sphereWedgeAttachCells :
     HomotopicalAlgebra.AttachCells.{0} (TopCat.RelativeCWComplex.basicCell (n + 2))
       (cellAttachmentIncl (sphereWedgeAttachingMap ι (n + 2))) :=
   cellAttachmentAttachCells (sphereWedgeAttachingMap ι (n + 2))
 
-/-- The wedge of `(n + 2)`-spheres as a classical relative CW complex over the point. -/
+/-- The wedge of $`(n + 2)`-spheres as a classical relative CW complex over the point. -/
 private abbrev sphereWedgeRelCWComplex :=
   (sphereWedgeAttachCells ι n).toRelativeCWComplex.toRelCWComplex
 
 attribute [local instance] sphereWedgeRelCWComplex
 
-/-- The `(n + 2)`-cells of the wedge of `(n + 2)`-spheres, read as a classical relative CW complex,
-are indexed by `ι`. -/
+/-- The $`(n + 2)`-cells of the wedge of $`(n + 2)`-spheres, read as a classical relative CW
+complex, are indexed by {lean}`ι`. -/
 private abbrev sphereWedgeCellEquiv : cell (univ : Set (sphereWedge ι (n + 2))) (n + 2) ≃ ι :=
   (sphereWedgeAttachCells ι n).cellToRelCWComplexEquiv
 
-/-- The skeleton of dimension `n + 2` of the wedge of `(n + 2)`-spheres, read as a relative CW
+/-- The skeleton of dimension $`n + 2` of the wedge of $`(n + 2)`-spheres, read as a relative CW
 complex over the point, is the whole wedge. -/
 private lemma skeletonLT_sphereWedge_eq_univ :
     (skeletonLT (univ : Set (sphereWedge ι (n + 2))) (n + 2 + 1 : ℕ) :
       Set (sphereWedge ι (n + 2))) = univ :=
   (sphereWedgeAttachCells ι n).skeletonLT_toRelCWComplex_eq_univ (by omega)
 
-/-- The skeleton of dimension `n + 1` of the wedge of `(n + 2)`-spheres, read as a relative CW
+/-- The skeleton of dimension $`n + 1` of the wedge of $`(n + 2)`-spheres, read as a relative CW
 complex over the point, is the base point. -/
 private lemma skeletonLT_sphereWedge_eq_singleton :
     (skeletonLT (univ : Set (sphereWedge ι (n + 2))) (n + 2 : ℕ) :
@@ -192,7 +203,7 @@ private lemma skeletonLT_sphereWedge_eq_singleton :
   rfl
 
 /-- The identity of the wedge as a map of pairs from the wedge modulo its base point to the
-skeletal pair in dimension `n + 2`. -/
+skeletal pair in dimension $`n + 2`. -/
 private def sphereWedgePairToSkeletonPair :
     TopPair.ofSubset ({sphereWedgeBase ι (n + 2)} : Set (TopCat.of (sphereWedge ι (n + 2)))) ⟶
       skeletonPair (univ : Set (sphereWedge ι (n + 2))) (n + 2) :=
@@ -222,8 +233,10 @@ private instance isIso_singularHomologyMap_sphereWedgePairToSkeletonPair (k : �
   have := isIso_sphereWedgePairToSkeletonPair ι n
   exact (TopPair.toSSetPair ⋙ SSetPair.homologyFunctor (ModuleCat.of ℤ ℤ) k).map_isIso _
 
-/-- The Hurewicz isomorphism `πₙ₊₂(⋁ᵢ Sⁿ⁺²) ≅ Hₙ₊₂(⋁ᵢ Sⁿ⁺²; ℤ)`, followed by the identification
-of `Hₙ₊₂(⋁ᵢ Sⁿ⁺²; ℤ)` with the cellular chain group of the wedge in degree `n + 2`. -/
+/-- The Hurewicz isomorphism
+$`\pi_{n+2}(\bigvee_i S^{n+2}) \cong H_{n+2}(\bigvee_i S^{n+2}; \mathbb{Z})`, followed by the
+identification of $`H_{n+2}(\bigvee_i S^{n+2}; \mathbb{Z})` with the cellular chain group of the
+wedge in degree $`n + 2`. -/
 private def sphereWedgeCellularEquiv :
     Additive (HomotopyGroup (Fin (n + 2)) (sphereWedge ι (n + 2)) (sphereWedgeBase ι (n + 2)))
       ≃ₗ[ℤ]
@@ -235,7 +248,8 @@ private def sphereWedgeCellularEquiv :
       asIso (TopPair.singularHomologyMap (sphereWedgePairToSkeletonPair ι n)
         (ModuleCat.of ℤ ℤ) (n + 2))).toLinearEquiv
 
-/-- The Hurewicz class of the `i`-th sphere is the cellular basis vector of the `i`-th cell. -/
+/-- The Hurewicz class of the {lean}`i`-th sphere is the cellular basis vector of the {lean}`i`-th
+cell. -/
 private lemma sphereWedgeCellularEquiv_sphereWedgeLoop (i : ι) :
     sphereWedgeCellularEquiv ι n (Additive.ofMul
       (⟦sphereWedgeLoop ι (n + 2) i⟧ : HomotopyGroup (Fin (n + 2)) (sphereWedge ι (n + 2)) _)) =
@@ -278,18 +292,18 @@ private lemma sphereWedgeCellularEquiv_sphereWedgeLoop (i : ι) :
   -- The two sides differ only in how the morphisms of `ModuleCat ℤ` are coerced to functions.
   rfl
 
-/-- **The homotopy group of a wedge of spheres is free on the spheres.** For `n ≥ 0`, the classes
-of the spheres `TauCeti.sphereWedgeLoop ι (n + 2) i` form a basis of the abelian group
-`πₙ₊₂(⋁ᵢ Sⁿ⁺²)` (`TauCeti.sphereWedgeHomotopyGroupBasis_apply`), for an arbitrary index type
-`ι`. -/
+/-- *The homotopy group of a wedge of spheres is free on the spheres.* For $`n \ge 0`, the classes
+of the spheres {forward_lean}`TauCeti.sphereWedgeLoop ι (n + 2) i` form a basis of the abelian group
+$`\pi_{n+2}(\bigvee_i S^{n+2})` ({forward}`TauCeti.sphereWedgeHomotopyGroupBasis_apply`), for an
+arbitrary index type {lean}`ι`. -/
 def sphereWedgeHomotopyGroupBasis :
     Module.Basis ι ℤ (Additive
       (HomotopyGroup (Fin (n + 2)) (sphereWedge ι (n + 2)) (sphereWedgeBase ι (n + 2)))) :=
   ((cellularChainBasis (univ : Set (sphereWedge ι (n + 2))) ℤ (n + 2)).reindex
     (sphereWedgeCellEquiv ι n)).map (sphereWedgeCellularEquiv ι n).symm
 
-/-- The basis vector of `TauCeti.sphereWedgeHomotopyGroupBasis` at `i` is the class of the `i`-th
-sphere. -/
+/-- The basis vector of {name}`TauCeti.sphereWedgeHomotopyGroupBasis` at {lean}`i` is the class of
+the {lean}`i`-th sphere. -/
 @[simp]
 theorem sphereWedgeHomotopyGroupBasis_apply (i : ι) :
     sphereWedgeHomotopyGroupBasis ι n i = Additive.ofMul
@@ -306,15 +320,16 @@ section Lift
 
 variable {ι n} {Z : TopCat.{0}} {z : Z}
 
-/-- A wedge of `(n + 1)`-spheres is path connected. -/
+/-- A wedge of $`(n + 1)`-spheres is path connected. -/
 instance : PathConnectedSpace (sphereWedge ι (n + 1)) :=
   (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero (sphereWedgeBase ι (n + 1))).2
     (subsingleton_homotopyGroup_sphereWedge ι n (Nat.zero_le n))
 
-/-- **The map out of a wedge of spheres with prescribed spheres.** For generalized loops
-`γ i : Ω^ (Fin n) Z z`, the map `⋁ᵢ Sⁿ ⟶ Z` sending the base point to `z` and the `i`-th sphere
-onto `γ i` (`TauCeti.genLoopMap_sphereWedgeLift_sphereWedgeLoop`): on the `i`-th cell it is
-`γ i`, read on the disk through `TauCeti.diskHomeomorphCube`. -/
+/-- *The map out of a wedge of spheres with prescribed spheres.* For generalized loops $`\gamma(i)`
+of type {lean}`Ω^ (Fin n) Z z`, the map $`\bigvee_i S^n \to Z` sending the base point to {lean}`z`
+and the $`i`-th sphere onto $`\gamma i`
+({forward}`TauCeti.genLoopMap_sphereWedgeLift_sphereWedgeLoop`): on the $`i`-th cell it is
+$`\gamma i`, read on the disk through {name}`TauCeti.diskHomeomorphCube`. -/
 def sphereWedgeLift (γ : ι → Ω^ (Fin n) Z z) : sphereWedge ι n ⟶ Z :=
   cellAttachmentLift (sphereWedgeAttachingMap ι n) (TopCat.ofHom (ContinuousMap.const _ z))
     (fun i ↦ GenLoop.diskMap (γ i)) fun i ↦ by
@@ -334,23 +349,23 @@ theorem sphereWedgeLift_sphereWedgeBase (γ : ι → Ω^ (Fin n) Z z) :
   simp
 
 /-- On the point to which the cells are attached, the map out of the wedge with prescribed spheres
-is constant at `z`. -/
+is constant at {lean}`z`. -/
 @[reassoc (attr := simp)]
 theorem cellAttachmentIncl_sphereWedgeLift (γ : ι → Ω^ (Fin n) Z z) :
     cellAttachmentIncl (sphereWedgeAttachingMap ι n) ≫ sphereWedgeLift γ =
       TopCat.ofHom (ContinuousMap.const _ z) :=
   cellAttachmentIncl_lift _ _ _ _
 
-/-- On the `i`-th cell, the map out of the wedge with prescribed spheres is `γ i`, read on the
-disk. -/
+/-- On the {lean}`i`-th cell, the map out of the wedge with prescribed spheres is {lean}`γ i`, read
+on the disk. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem cellAttachmentCell_sphereWedgeLift (γ : ι → Ω^ (Fin n) Z z) (i : ι) :
     cellAttachmentCell (sphereWedgeAttachingMap ι n) i ≫ sphereWedgeLift γ =
       GenLoop.diskMap (γ i) :=
   cellAttachmentCell_lift _ _ _ _ i
 
-/-- The map out of the wedge with prescribed spheres sends the `i`-th sphere onto `γ i`, on the
-nose. -/
+/-- The map out of the wedge with prescribed spheres sends the {lean}`i`-th sphere onto {lean}`γ i`,
+on the nose. -/
 @[simp]
 theorem genLoopMap_sphereWedgeLift_sphereWedgeLoop (γ : ι → Ω^ (Fin n) Z z) (i : ι) :
     GenLoop.map (sphereWedgeLift γ).hom (sphereWedgeLift_sphereWedgeBase γ)
@@ -359,9 +374,9 @@ theorem genLoopMap_sphereWedgeLift_sphereWedgeLoop (γ : ι → Ω^ (Fin n) Z z)
   rw [GenLoop.map_apply, sphereWedgeLoop_apply, ← ConcreteCategory.comp_apply,
     cellAttachmentCell_sphereWedgeLift, GenLoop.diskMap_apply, Homeomorph.apply_symm_apply]
 
-/-- **Maps out of a wedge of spheres are determined by their spheres.** A map `f : ⋁ᵢ Sⁿ ⟶ Z`
-sending the base point to `z` is the map out of the wedge whose prescribed spheres are the images
-`f ∘ Sⁿᵢ` of the spheres of the wedge. -/
+/-- *Maps out of a wedge of spheres are determined by their spheres.* A map
+$`f : \bigvee_i S^n \to Z` sending the base point to {lean}`z` is the map out of the wedge whose
+prescribed spheres are the images $`f \circ S^n_i` of the spheres of the wedge. -/
 @[simp]
 theorem sphereWedgeLift_genLoopMap_sphereWedgeLoop (f : sphereWedge ι n ⟶ Z)
     (hf : f (sphereWedgeBase ι n) = z) :
@@ -392,7 +407,7 @@ theorem sphereWedgeLift_const :
   simpa using
     sphereWedgeLift_genLoopMap_sphereWedgeLoop (TopCat.ofHom (ContinuousMap.const _ z)) rfl
 
-/-- **Extensionality for maps out of a wedge of spheres.** Two maps out of the wedge that agree on
+/-- *Extensionality for maps out of a wedge of spheres.* Two maps out of the wedge that agree on
 the base point and on every sphere are equal. -/
 theorem sphereWedge_hom_ext {f g : sphereWedge ι n ⟶ Z}
     (hbase : f (sphereWedgeBase ι n) = g (sphereWedgeBase ι n))
@@ -409,13 +424,13 @@ end Lift
 
 section Realization
 
-/-! ### Realizing homomorphisms on `πₙ₊₂` -/
+/-! ### Realizing homomorphisms on $`\pi_{n+2}` -/
 
 variable {ι n}
 
-/-- **Homomorphisms out of `πₙ₊₂` of a wedge of spheres are determined by the spheres.** Two
-homomorphisms from `πₙ₊₂(⋁ᵢ Sⁿ⁺²)` to a monoid that agree on the class of every sphere are equal,
-since these classes generate `πₙ₊₂(⋁ᵢ Sⁿ⁺²)`. -/
+/-- *Homomorphisms out of $`\pi_{n+2}` of a wedge of spheres are determined by the spheres.* Two
+homomorphisms from $`\pi_{n+2}(\bigvee_i S^{n+2})` to a monoid that agree on the class of every
+sphere are equal, since these classes generate $`\pi_{n+2}(\bigvee_i S^{n+2})`. -/
 theorem sphereWedge_homotopyGroup_hom_ext {G : Type*} [Monoid G]
     {φ ψ : HomotopyGroup (Fin (n + 2)) (sphereWedge ι (n + 2)) (sphereWedgeBase ι (n + 2)) →* G}
     (h : ∀ i, φ (⟦sphereWedgeLoop ι (n + 2) i⟧ : HomotopyGroup (Fin (n + 2)) _ _) =
@@ -440,10 +455,11 @@ theorem sphereWedge_homotopyGroup_hom_ext {G : Type*} [Monoid G]
 
 variable {Z : TopCat.{0}} {z : Z}
 
-/-- **Every homomorphism out of `πₙ₊₂` of a wedge of spheres is induced by a map**: for a
-homomorphism `φ : πₙ₊₂(⋁ᵢ Sⁿ⁺²) → πₙ₊₂(Z, z)` there is a map `f : ⋁ᵢ Sⁿ⁺² ⟶ Z` sending the base
-point to `z` and inducing `φ`. See `TauCeti.sphereWedgeLift` to construct an explicit such map
-from chosen representatives of the images of the spheres. -/
+/-- *Every homomorphism out of $`\pi_{n+2}` of a wedge of spheres is induced by a map*: for a
+homomorphism $`\varphi : \pi_{n+2}(\bigvee_i S^{n+2}) \to \pi_{n+2}(Z, z)` there is a map
+$`f : \bigvee_i S^{n+2} \to Z` sending the base point to {lean}`z` and inducing {lean}`φ`. See
+{name}`TauCeti.sphereWedgeLift` to construct an explicit such map from chosen representatives of the
+images of the spheres. -/
 theorem exists_sphereWedge_mapHom_eq
     (φ : HomotopyGroup (Fin (n + 2)) (sphereWedge ι (n + 2)) (sphereWedgeBase ι (n + 2)) →*
       HomotopyGroup (Fin (n + 2)) Z z) :
@@ -456,10 +472,11 @@ theorem exists_sphereWedge_mapHom_eq
   rw [← hγ i, ← genLoopMap_sphereWedgeLift_sphereWedgeLoop γ i]
   exact (HomotopyGroup.mapHom_apply _ _ _).trans (HomotopyGroup.map_mk _ _ _)
 
-/-- **Every homomorphism on `Hₙ₊₂` out of a wedge of spheres into an `(n + 1)`-connected space is
-induced by a map.** If `πₖ(Z, z)` is trivial for every `k < n + 2`, then every homomorphism
-`χ : Hₙ₊₂(⋁ᵢ Sⁿ⁺²; ℤ) → Hₙ₊₂(Z; ℤ)` is the map induced on integral singular homology by a map
-`f : ⋁ᵢ Sⁿ⁺² ⟶ Z` sending the base point to `z`. -/
+/-- *Every homomorphism on $`H_{n+2}` out of a wedge of spheres into an $`(n + 1)`-connected space
+is induced by a map.* If $`\pi_k(Z, z)` is trivial for every $`k < n + 2`, then every homomorphism
+$`\chi : H_{n+2}(\bigvee_i S^{n+2}; \mathbb{Z}) \to H_{n+2}(Z; \mathbb{Z})` is the map induced on
+integral singular homology by a map $`f : \bigvee_i S^{n+2} \to Z` sending the base point to
+{lean}`z`. -/
 theorem exists_sphereWedge_singularHomologyMap_eq
     (hZ : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) Z z))
     (χ : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj (ModuleCat.of ℤ ℤ)).obj

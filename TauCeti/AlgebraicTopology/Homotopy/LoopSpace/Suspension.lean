@@ -8,59 +8,67 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Cone
 public import TauCeti.Topology.PathSpace.Moore.From
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology suspension of the based Moore path fibration
 
-Let `b` be a point of a space `X`. The Moore paths from `b` form a contractible space `P_b X`
-(`TauCeti.MoorePathFrom`), which contains the Moore loops `Ω_b X` as the paths ending at `b`, and
-the end point is a map of pairs `(P_b X, Ω_b X) ⟶ (X, {b})`
-(`TauCeti.MoorePathFrom.endpointPairHom`). Since `P_b X` is contractible, the connecting morphism
-`H_{q+2}(P_b X, Ω_b X) ⟶ H_{q+1}(Ω_b X)` of normalized cubical homology is an isomorphism, and
-its inverse followed by the end point gives the **homology suspension**
+Let $`b` be a point of a space $`X`. The Moore paths from $`b` form a contractible space $`P_b X`
+({name}`TauCeti.MoorePathFrom`), which contains the Moore loops $`\Omega_b X` as the paths ending at
+$`b`, and the end point is a map of pairs $`(P_b X, \Omega_b X) \longrightarrow (X, \{b\})`
+({forward}`TauCeti.MoorePathFrom.endpointPairHom`). Since $`P_b X` is contractible, the connecting
+morphism $`H_{q+2}(P_b X, \Omega_b X) \longrightarrow H_{q+1}(\Omega_b X)` of normalized cubical
+homology is an isomorphism, and its inverse followed by the end point gives the *homology
+suspension*
 
-`s : H_{q+1}(Ω_b X; k) ⟶ H_{q+2}(X, {b}; k)`
+$`s : H_{q+1}(\Omega_b X; k) \longrightarrow H_{q+2}(X, \{b\}; k)`
 
-(`TauCeti.MoorePathFrom.cubicalHomologySuspension`), Serre's suspension of the path fibration, on
-normalized cubical homology of Moore loops.
+({forward}`TauCeti.MoorePathFrom.cubicalHomologySuspension`), Serre's suspension of the path
+fibration, on normalized cubical homology of Moore loops.
 
-It is computed on representatives. If a chain `c` of `P_b X` has as boundary the image of a cycle
-`z` of loops, then the end points of `c` represent `s[z]`
-(`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension_of_boundary_eq`). The
-truncation contraction of `P_b X` (`TauCeti.MoorePathFrom.truncateHomotopy`) provides such a chain:
-the cone on the image of `z`, whose cubes are the families of truncations of the loops of `z`, has
-boundary minus that image (`TauCeti.NormalizedCubicalChain.boundary_cone_add_cone_boundary`). Read
-through the end point, a cube of this cone is the **sweep** of a family `ω` of loops,
-`(t, d) ↦ ω d (t · length (ω d))`, which runs along each loop `ω d` as `t` goes from `0` to `1`
-(`TauCeti.MoorePathFrom.endpoint_cone_apply`). So `s[z]` is minus the class of the sweep of `z`
-(`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension`).
+It is computed on representatives. If a chain $`c` of $`P_b X` has as boundary the image of a cycle
+$`z` of loops, then the end points of $`c` represent $`s[z]`
+({forward}`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension_of_boundary_eq`).
+The truncation contraction of $`P_b X` ({name}`TauCeti.MoorePathFrom.truncateHomotopy`) provides
+such a chain: the cone on the image of $`z`, whose cubes are the families of truncations of the
+loops of $`z`, has boundary minus that image
+({name}`TauCeti.NormalizedCubicalChain.boundary_cone_add_cone_boundary`). Read through the end
+point, a cube of this cone is the *sweep* of a family $`\omega` of loops,
+$`(t, d) \mapsto \omega(d)(t \cdot \operatorname{length}(\omega(d)))`, which runs along each loop
+$`\omega d` as $`t` goes from $`0` to $`1` ({forward}`TauCeti.MoorePathFrom.endpoint_cone_apply`).
+So $`s[z]` is minus the class of the sweep of $`z`
+({forward}`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension`).
 
-For the sphere `Sⁿ`, the suspension of the attaching cycle of its top cell is the class of the
-characteristic cube, a generator of `Hₙ(Sⁿ, {b})`; this is computed in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Suspension`, where it identifies the
-coefficient of an `(n - 1)`-cycle of loops on the attaching cycle with the coordinate of its
-suspension.
+For the sphere $`S^n`, the suspension of the attaching cycle of its top cell is the class of the
+characteristic cube, a generator of $`H_n(S^n, \{b\})`; this is computed in
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Suspension`, where it
+identifies the coefficient of an $`(n - 1)`-cycle of loops on the attaching cycle with the
+coordinate of its suspension.
 
 ## Main definitions
 
-* `TauCeti.MoorePathFrom.endpointPairHom X b`: the end point `(P_b X, Ω_b X) ⟶ (X, {b})`.
-* `TauCeti.MoorePathFrom.cubicalHomologySuspension X b k q`: the homology suspension
-  `H_{q+1}(Ω_b X; k) ⟶ H_{q+2}(X, {b}; k)`.
+* {forward}`TauCeti.MoorePathFrom.endpointPairHom` applied to $`X` and $`b`: the end point
+  $`(P_b X, \Omega_b X) \longrightarrow (X, \{b\})`.
+* {forward}`TauCeti.MoorePathFrom.cubicalHomologySuspension` applied to $`X`, $`b`, $`k` and $`q`:
+  the homology suspension $`H_{q+1}(\Omega_b X; k) \longrightarrow H_{q+2}(X, \{b\}; k)`.
 
 ## Main results
 
-* `TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension_of_boundary_eq`: the
-  suspension of `[z]` is represented by the end points of any chain of `P_b X` bounding `z`.
-* `TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension`: it is minus the class
-  of the sweep of `z`, the end points of the cone on `z` along the truncation contraction.
-* `TauCeti.MoorePathFrom.endpoint_cone_apply`: the cubes of that cone, read through the end point,
-  are the sweeps of the families of loops.
+* {forward}`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension_of_boundary_eq`:
+  the suspension of $`[z]` is represented by the end points of any chain of $`P_b X` bounding $`z`.
+* {forward}`TauCeti.MoorePathFrom.isCubicalRepresentative_cubicalHomologySuspension`: it is minus
+  the class of the sweep of $`z`, the end points of the cone on $`z` along the truncation
+  contraction.
+* {forward}`TauCeti.MoorePathFrom.endpoint_cone_apply`: the cubes of that cone, read through the end
+  point, are the sweeps of the families of loops.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
-  Chapter IV (the suspension `H_{q}(ΩX) → H_{q+1}(X)` of the path fibration).
-* G. W. Whitehead, *Elements of Homotopy Theory*, Springer GTM 61, 1978, Chapter VIII.
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
+  Chapter IV (the suspension $`H_{q}(\Omega X) \to H_{q+1}(X)` of the path fibration).
+* G. W. Whitehead, _Elements of Homotopy Theory_, Springer GTM 61, 1978, Chapter VIII.
 -/
 
 public section
@@ -78,15 +86,15 @@ namespace MoorePathFrom
 
 variable (X : Type u) [TopologicalSpace X] (b : X)
 
-/-- The **end point as a map of pairs** `(P_b X, Ω_b X) ⟶ (X, {b})`: a Moore path from `b` goes to
-its end point, and a Moore loop at `b` ends at `b`. -/
+/-- The *end point as a map of pairs* $`(P_b X, \Omega_b X) \longrightarrow (X, \{b\})`: a Moore
+path from {lean}`b` goes to its end point, and a Moore loop at {lean}`b` ends at {lean}`b`. -/
 def endpointPairHom : loopPair X b ⟶ TopPair.ofSubset ({b} : Set (TopCat.of X)) :=
   TopPair.ofHom (TopCat.ofHom (endpoint X b))
     (TopCat.ofHom ⟨fun _ ↦ ⟨b, rfl⟩, continuous_const⟩) (by
       ext ω
       exact (MooreLoopSpace.endpoint_toMoorePathFrom ω).symm)
 
-/-- On the ambient spaces, `TauCeti.MoorePathFrom.endpointPairHom` is the end point. -/
+/-- On the ambient spaces, {name}`TauCeti.MoorePathFrom.endpointPairHom` is the end point. -/
 @[simp]
 theorem endpointPairHom_fst_apply (γ : (loopPair X b).fst) :
     TopPair.Hom.fst (endpointPairHom X b) γ = endpoint X b γ :=
@@ -94,8 +102,9 @@ theorem endpointPairHom_fst_apply (γ : (loopPair X b).fst) :
 
 variable (k : Type u) [Ring k]
 
-/-- The connecting morphism `H_{q+2}(P_b X, Ω_b X) ≅ H_{q+1}(Ω_b X)` of the pair of the based path
-space and the Moore loops, an isomorphism since the based path space is contractible. -/
+/-- The connecting morphism $`H_{q+2}(P_b X, \Omega_b X) \cong H_{q+1}(\Omega_b X)` of the pair of
+the based path space and the Moore loops, an isomorphism since the based path space is contractible.
+-/
 def loopPairCubicalHomologyδIso (q : ℕ) :
     ((loopPair X b).cubicalChainComplex k).homology (q + 2) ≅
       ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).homology (q + 1) :=
@@ -104,24 +113,26 @@ def loopPairCubicalHomologyδIso (q : ℕ) :
   @asIso _ _ _ _ ((loopPair X b).cubicalHomologyδ k (q + 2) (q + 1) rfl)
     (TopPair.isIso_cubicalHomologyδ_of_contractibleSpace k _ q)
 
-/-- `TauCeti.MoorePathFrom.loopPairCubicalHomologyδIso` is the connecting morphism of the pair. -/
+/-- {name}`TauCeti.MoorePathFrom.loopPairCubicalHomologyδIso` is the connecting morphism of the
+pair. -/
 @[simp]
 theorem loopPairCubicalHomologyδIso_hom (q : ℕ) :
     (loopPairCubicalHomologyδIso X b k q).hom =
       (loopPair X b).cubicalHomologyδ k (q + 2) (q + 1) rfl :=
   (rfl)
 
-/-- **The homology suspension** `H_{q+1}(Ω_b X; k) ⟶ H_{q+2}(X, {b}; k)` of the based Moore path
-fibration: the inverse of the connecting isomorphism `H_{q+2}(P_b X, Ω_b X) ≅ H_{q+1}(Ω_b X)`,
-followed by the end point `(P_b X, Ω_b X) ⟶ (X, {b})`. -/
+/-- *The homology suspension* $`H_{q+1}(\Omega_b X; k) \longrightarrow H_{q+2}(X, \{b\}; k)` of the
+based Moore path fibration: the inverse of the connecting isomorphism
+$`H_{q+2}(P_b X, \Omega_b X) \cong H_{q+1}(\Omega_b X)`, followed by the end point
+$`(P_b X, \Omega_b X) \longrightarrow (X, \{b\})`. -/
 def cubicalHomologySuspension (q : ℕ) :
     ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).homology (q + 1) ⟶
       ((TopPair.ofSubset ({b} : Set (TopCat.of X))).cubicalChainComplex k).homology (q + 2) :=
   (loopPairCubicalHomologyδIso X b k q).inv ≫
     homologyMap (TopPair.cubicalChainComplexMap k (endpointPairHom X b)) (q + 2)
 
-/-- `TauCeti.MoorePathFrom.cubicalHomologySuspension` is the inverse of the connecting isomorphism
-followed by the map induced by the end point. -/
+/-- {name}`TauCeti.MoorePathFrom.cubicalHomologySuspension` is the inverse of the connecting
+isomorphism followed by the map induced by the end point. -/
 theorem cubicalHomologySuspension_def (q : ℕ) :
     cubicalHomologySuspension X b k q = (loopPairCubicalHomologyδIso X b k q).inv ≫
       homologyMap (TopPair.cubicalChainComplexMap k (endpointPairHom X b)) (q + 2) :=
@@ -129,9 +140,9 @@ theorem cubicalHomologySuspension_def (q : ℕ) :
 
 variable {X b k}
 
-/-- **The homology suspension on representatives.** If a chain `c` of `P_b X` has as boundary the
-image of a cycle `z` of the Moore loops at `b`, the end points of `c` represent the suspension of
-the class of `z` in `H_{q+2}(X, {b})`. -/
+/-- *The homology suspension on representatives.* If a chain {lean}`c` of $`P_b X` has as boundary
+the image of a cycle {lean}`z` of the Moore loops at {lean}`b`, the end points of {lean}`c`
+represent the suspension of the class of {lean}`z` in $`H_{q+2}(X, \{b\})`. -/
 theorem isCubicalRepresentative_cubicalHomologySuspension_of_boundary_eq {q : ℕ}
     (z : ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).cycles (q + 1))
     {c : NormalizedCubicalChain (MoorePathFrom X b) k (q + 2)}
@@ -165,9 +176,9 @@ theorem isCubicalRepresentative_cubicalHomologySuspension_of_boundary_eq {q : �
   rw [hμ'] at hμ
   exact hμ.map (endpointPairHom X b)
 
-/-- Read through the end point, the cone on a cube `c` of `P_b X` along the truncation contraction
-**sweeps the paths of `c`**: at `(t, d)` it is the point of the path `c d` at the time
-`t · length (c d)`. -/
+/-- Read through the end point, the cone on a cube {lean}`c` of $`P_b X` along the truncation
+contraction *sweeps the paths of {lean}`c`*: at $`(t, d)` it is the point of the path $`c(d)` at the
+time $`t \cdot \operatorname{length}(c(d))`. -/
 theorem endpoint_cone_apply {n : ℕ} (c : SingularCube (MoorePathFrom X b) n)
     (d : Fin (n + 1) → I) :
     endpoint X b (SingularCube.cone truncateHomotopy c d) =
@@ -176,11 +187,12 @@ theorem endpoint_cone_apply {n : ℕ} (c : SingularCube (MoorePathFrom X b) n)
   rw [SingularCube.cone_apply, endpoint_apply, toMoorePath_truncateHomotopy,
     MoorePath.target_truncate]
 
-/-- **The homology suspension is minus the class of the sweep.** For a cycle `z` of the Moore loops
-at `b`, of positive degree `q + 1`, let `w` be its image in `P_b X`. The cone on `w` along the
-truncation contraction `TauCeti.MoorePathFrom.truncateHomotopy` bounds `-w`, so the end points of
-minus this cone, the sweep of the loops of `z` with the opposite sign
-(`TauCeti.MoorePathFrom.endpoint_cone_apply`), represent the suspension of the class of `z`. -/
+/-- *The homology suspension is minus the class of the sweep.* For a cycle {lean}`z` of the Moore
+loops at {lean}`b`, of positive degree $`q + 1`, let $`w` be its image in $`P_b X`. The cone on $`w`
+along the truncation contraction {name}`TauCeti.MoorePathFrom.truncateHomotopy` bounds $`-w`, so the
+end points of minus this cone, the sweep of the loops of {lean}`z` with the opposite sign
+({name}`TauCeti.MoorePathFrom.endpoint_cone_apply`), represent the suspension of the class of
+{lean}`z`. -/
 theorem isCubicalRepresentative_cubicalHomologySuspension {q : ℕ}
     (z : ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).cycles
       (q + 1)) :

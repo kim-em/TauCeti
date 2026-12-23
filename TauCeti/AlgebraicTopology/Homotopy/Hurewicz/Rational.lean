@@ -10,59 +10,67 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.SerreClass
 public import TauCeti.AlgebraicTopology.Singular.Coefficients.FlatBaseChange
 import TauCeti.Algebra.Module.Torsion.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational Hurewicz theorem
 
-For a pointed space `(X, x)`, tensoring the integral Hurewicz morphism
-`πₙ₊₂(X, x) → Hₙ₊₂(X; ℤ)` (`HomotopyGroup.hurewiczModuleCatHom`) with `ℚ` and following it by the
-flat base change `ℚ ⊗ Hₙ₊₂(X; ℤ) ≅ Hₙ₊₂(X; ℚ)` (`TauCeti.singularHomologyTensorIso`) gives the
-**rational Hurewicz map** `ℚ ⊗ πₙ₊₂(X, x) → Hₙ₊₂(X; ℚ)` (`HomotopyGroup.rationalHurewicz`). It is
-natural in based maps (`HomotopyGroup.rationalHurewicz_naturality`).
+For a pointed space $`(X, x)`, tensoring the integral Hurewicz morphism
+$`\pi_{n+2}(X, x) \to H_{n+2}(X; \mathbb{Z})` ({name}`HomotopyGroup.hurewiczModuleCatHom`) with
+$`\mathbb{Q}` and following it by the flat base change
+$`\mathbb{Q} \otimes H_{n+2}(X; \mathbb{Z}) \cong H_{n+2}(X; \mathbb{Q})`
+({name}`TauCeti.singularHomologyTensorIso`) gives the *rational Hurewicz map*
+$`\mathbb{Q} \otimes \pi_{n+2}(X, x) \to H_{n+2}(X; \mathbb{Q})`
+({forward}`HomotopyGroup.rationalHurewicz`). It is natural in based maps
+({forward}`HomotopyGroup.rationalHurewicz_naturality`).
 
-**Theorem** (Serre). Let `Y` be a simply connected space.
+*Theorem* (Serre). Let $`Y` be a simply connected space.
 
-* If the homotopy groups `πᵢ(Y)` are torsion groups for `2 ≤ i ≤ n + 1`, the rational Hurewicz map
-  `ℚ ⊗ πₙ₊₂(Y) → Hₙ₊₂(Y; ℚ)` is bijective
-  (`TauCeti.bijective_rationalHurewicz_of_isMulTorsion_homotopyGroup`).
-* The homotopy groups `πᵢ(Y)` are torsion groups for `2 ≤ i ≤ k` exactly when the rational
-  homology `Hᵢ(Y; ℚ)` vanishes for `1 ≤ i ≤ k`
-  (`TauCeti.forall_isMulTorsion_homotopyGroup_iff_forall_subsingleton_singularHomology`).
+* If the homotopy groups $`\pi_i(Y)` are torsion groups for $`2 \le i \le n + 1`, the rational
+  Hurewicz map $`\mathbb{Q} \otimes \pi_{n+2}(Y) \to H_{n+2}(Y; \mathbb{Q})` is bijective
+  ({forward}`TauCeti.bijective_rationalHurewicz_of_isMulTorsion_homotopyGroup`).
+* The homotopy groups $`\pi_i(Y)` are torsion groups for $`2 \le i \le k` exactly when the rational
+  homology $`H_i(Y; \mathbb{Q})` vanishes for $`1 \le i \le k`
+  ({forward}`TauCeti.forall_isMulTorsion_homotopyGroup_iff_forall_subsingleton_singularHomology`).
 
-So the first rational homotopy group `ℚ ⊗ πₙ(Y)` that does not vanish, `n ≥ 2`, and the first
-positive-degree rational homology group that does not vanish sit in the same degree, and the
-rational Hurewicz map identifies them.
+So the first rational homotopy group $`\mathbb{Q} \otimes \pi_n(Y)` that does not vanish,
+$`n \ge 2`, and the first positive-degree rational homology group that does not vanish sit in the
+same degree, and the rational Hurewicz map identifies them.
 
 The first statement is Serre's Hurewicz theorem modulo the class of torsion groups
-(`TauCeti.isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup`): an isomorphism modulo
-torsion is exactly a morphism that becomes bijective after tensoring with `ℚ`
-(`AddCommGrpCat.isoModSerre_inverseImage_isTorsion_iff`). In the second, torsion homotopy groups
-give torsion integral homology
-(`TauCeti.isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup`), that is, vanishing
-rational homology (`TauCeti.isAddTorsion_singularChains_homology_iff`). Conversely, if the rational
-homology vanishes in degrees `1, …, k`, induction on the degree shows that the homotopy groups are
-torsion: once they are torsion below degree `i ≤ k`, the rational Hurewicz map embeds `ℚ ⊗ πᵢ(Y)`
-in `Hᵢ(Y; ℚ) = 0`, so `πᵢ(Y)` is torsion as well
-(`TauCeti.isAddTorsion_iff_subsingleton_rat_tensorProduct`).
+({name}`TauCeti.isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup`): an isomorphism
+modulo torsion is exactly a morphism that becomes bijective after tensoring with $`\mathbb{Q}`
+({name}`AddCommGrpCat.isoModSerre_inverseImage_isTorsion_iff`). In the second, torsion homotopy
+groups give torsion integral homology
+({name}`TauCeti.isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup`), that is, vanishing
+rational homology ({name}`TauCeti.isAddTorsion_singularChains_homology_iff`). Conversely, if the
+rational homology vanishes in degrees $`1, \ldots, k`, induction on the degree shows that the
+homotopy groups are torsion: once they are torsion below degree $`i \le k`, the rational Hurewicz
+map embeds $`\mathbb{Q} \otimes \pi_i(Y)` in $`H_i(Y; \mathbb{Q}) = 0`, so $`\pi_i(Y)` is torsion as
+well ({name}`TauCeti.isAddTorsion_iff_subsingleton_rat_tensorProduct`).
 
 ## Main definitions
 
-* `HomotopyGroup.rationalHurewicz`: the rational Hurewicz map `ℚ ⊗ πₙ₊₂(X, x) → Hₙ₊₂(X; ℚ)`.
+* {forward}`HomotopyGroup.rationalHurewicz`: the rational Hurewicz map
+  $`\mathbb{Q} \otimes \pi_{n+2}(X, x) \to H_{n+2}(X; \mathbb{Q})`.
 
 ## Main results
 
-* `HomotopyGroup.rationalHurewicz_naturality`: the rational Hurewicz map is natural in based maps.
-* `TauCeti.bijective_rationalHurewicz_of_isMulTorsion_homotopyGroup`: the rational Hurewicz
+* {forward}`HomotopyGroup.rationalHurewicz_naturality`: the rational Hurewicz map is natural in
+  based maps.
+* {forward}`TauCeti.bijective_rationalHurewicz_of_isMulTorsion_homotopyGroup`: the rational Hurewicz
   theorem.
-* `TauCeti.forall_isMulTorsion_homotopyGroup_iff_forall_subsingleton_singularHomology`: a simply
-  connected space has torsion homotopy groups through degree `k` exactly when its rational
-  homology vanishes in the positive degrees through `k`.
+* {forward}`TauCeti.forall_isMulTorsion_homotopyGroup_iff_forall_subsingleton_singularHomology`: a
+  simply connected space has torsion homotopy groups through degree $`k` exactly when its rational
+  homology vanishes in the positive degrees through $`k`.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Chapter III.
-* A. Hatcher, *Spectral Sequences*, Chapter 1, Serre classes.
+* A. Hatcher, _Spectral Sequences_, Chapter 1, Serre classes.
 -/
 
 public section
@@ -77,17 +85,20 @@ namespace HomotopyGroup
 
 open TauCeti
 
-/-- **The rational Hurewicz map** `ℚ ⊗ πₙ₊₂(X, x) → Hₙ₊₂(X; ℚ)`: the integral Hurewicz morphism
-`HomotopyGroup.hurewiczModuleCatHom` tensored with `ℚ`, followed by the flat base change
-`ℚ ⊗ Hₙ₊₂(X; ℤ) ≅ Hₙ₊₂(X; ℚ)` (`TauCeti.singularHomologyTensorIso`). -/
+/-- *The rational Hurewicz map* $`\mathbb{Q} \otimes \pi_{n+2}(X, x) \to H_{n+2}(X; \mathbb{Q})`:
+the integral Hurewicz morphism {name}`HomotopyGroup.hurewiczModuleCatHom` tensored with
+$`\mathbb{Q}`, followed by the flat base change
+$`\mathbb{Q} \otimes H_{n+2}(X; \mathbb{Z}) \cong H_{n+2}(X; \mathbb{Q})`
+({name}`TauCeti.singularHomologyTensorIso`). -/
 def rationalHurewicz (X : Type) [TopologicalSpace X] (x : X) (n : ℕ) :
     ℚ ⊗[ℤ] Additive (π_ (n + 2) X x) →ₗ[ℚ]
       ((singularChains ℚ).obj (TopCat.of X)).homology (n + 2) :=
   (singularHomologyTensorIso ℤ ℚ (TopCat.of X) (n + 2)).hom.hom ∘ₗ
     (hurewiczModuleCatHom X x n).hom.baseChange ℚ
 
-/-- The rational Hurewicz map sends `q ⊗ a` to the image of `q ⊗ h(a)` under the flat base change
-`ℚ ⊗ Hₙ₊₂(X; ℤ) ≅ Hₙ₊₂(X; ℚ)`, where `h(a)` is the integral Hurewicz class of `a`. -/
+/-- The rational Hurewicz map sends $`q \otimes a` to the image of $`q \otimes h(a)` under the flat
+base change $`\mathbb{Q} \otimes H_{n+2}(X; \mathbb{Z}) \cong H_{n+2}(X; \mathbb{Q})`, where $`h(a)`
+is the integral Hurewicz class of {lean}`a`. -/
 @[simp]
 theorem rationalHurewicz_tmul (X : Type) [TopologicalSpace X] (x : X) (n : ℕ) (q : ℚ)
     (a : Additive (π_ (n + 2) X x)) :
@@ -103,9 +114,11 @@ theorem rationalHurewicz_tmul (X : Type) [TopologicalSpace X] (x : X) (n : ℕ) 
     rw [LinearMap.baseChange_tmul, hurewiczModuleCatHom_apply]
   exact congrArg (singularHomologyTensorIso ℤ ℚ (TopCat.of X) (n + 2)).hom.hom h
 
-/-- **Naturality of the rational Hurewicz map**: for a based map `f : (X, x) → (Y, y)`, the square
-formed by `ℚ ⊗ f_* : ℚ ⊗ πₙ₊₂(X, x) → ℚ ⊗ πₙ₊₂(Y, y)`, `f_* : Hₙ₊₂(X; ℚ) → Hₙ₊₂(Y; ℚ)` and the two
-rational Hurewicz maps commutes. -/
+/-- *Naturality of the rational Hurewicz map*: for a based map $`f : (X, x) \to (Y, y)`, the square
+formed by
+$`\mathbb{Q} \otimes f_* : \mathbb{Q} \otimes \pi_{n+2}(X, x) \to \mathbb{Q} \otimes \pi_{n+2}(Y, y)`,
+$`f_* : H_{n+2}(X; \mathbb{Q}) \to H_{n+2}(Y; \mathbb{Q})` and the two rational Hurewicz maps
+commutes. -/
 theorem rationalHurewicz_naturality {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     {x : X} {y : Y} (f : C(X, Y)) (hf : f x = y) (n : ℕ) :
     rationalHurewicz Y y n ∘ₗ
@@ -136,9 +149,9 @@ end HomotopyGroup
 
 namespace TauCeti
 
-/-- **The rational Hurewicz theorem** (Serre). Let `Y` be a simply connected space whose homotopy
-groups `πᵢ(Y)` are torsion groups for `2 ≤ i ≤ n + 1`. Then the rational Hurewicz map
-`ℚ ⊗ πₙ₊₂(Y) → Hₙ₊₂(Y; ℚ)` is bijective. -/
+/-- *The rational Hurewicz theorem* (Serre). Let {lean}`Y` be a simply connected space whose
+homotopy groups $`\pi_i(Y)` are torsion groups for $`2 \le i \le n + 1`. Then the rational Hurewicz
+map $`\mathbb{Q} \otimes \pi_{n+2}(Y) \to H_{n+2}(Y; \mathbb{Q})` is bijective. -/
 theorem bijective_rationalHurewicz_of_isMulTorsion_homotopyGroup {Y : Type} [TopologicalSpace Y]
     [SimplyConnectedSpace Y] (y : Y) (n : ℕ) (hY : ∀ i, i < n → IsMulTorsion (π_ (i + 2) Y y)) :
     Function.Bijective (HomotopyGroup.rationalHurewicz Y y n) :=
@@ -146,9 +159,9 @@ theorem bijective_rationalHurewicz_of_isMulTorsion_homotopyGroup {Y : Type} [Top
     ((AddCommGrpCat.isoModSerre_inverseImage_isTorsion_iff _).1
       (isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup y n hY))
 
-/-- **Torsion homotopy groups are detected by rational homology** (Serre). A simply connected
-space `Y` has torsion homotopy groups `πᵢ(Y)` for `2 ≤ i ≤ k` exactly when its rational homology
-`Hᵢ(Y; ℚ)` vanishes for `1 ≤ i ≤ k`. -/
+/-- *Torsion homotopy groups are detected by rational homology* (Serre). A simply connected space
+{lean}`Y` has torsion homotopy groups $`\pi_i(Y)` for $`2 \le i \le k` exactly when its rational
+homology $`H_i(Y; \mathbb{Q})` vanishes for $`1 \le i \le k`. -/
 theorem forall_isMulTorsion_homotopyGroup_iff_forall_subsingleton_singularHomology {Y : Type}
     [TopologicalSpace Y] [SimplyConnectedSpace Y] (y : Y) (k : ℕ) :
     (∀ j, j + 2 ≤ k → IsMulTorsion (π_ (j + 2) Y y)) ↔

@@ -12,26 +12,29 @@ public import TauCeti.Topology.OpenPartialHomeomorph.Ball
 import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Analysis.Convex.Parallel
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local coefficient systems are constant on chart balls
 
-Let `L` be a local coefficient system on a space `M` modelled on a real normed space `E`. Over
-the part of a chart lying over a set star-convex about the image of `x`, straight lines to `x`
-identify `L` with the constant system at its fibre over `x`
-(`TauCeti.LocalCoefficientSystem.nonempty_iso_constant_of_starConvex`). Hence `L` is identified
-with a constant system on an open neighbourhood of the closure of the preimage of a compact
-star-convex subset of the target of a chart
-(`TauCeti.LocalCoefficientSystem.exists_iso_constant_of_isCompact`), and every neighbourhood of a
-point `x` contains an open neighbourhood of `x`, in which every point is joined to `x`, on which
-`L` is identified with a constant system
-(`TauCeti.LocalCoefficientSystem.exists_iso_constant_of_mem`). An identification of `L` on a set
-`U` with a constant system is invariant under transport along paths in `U`
-(`TauCeti.LocalCoefficientSystem.map_comp_iso_hom_app`).
+Let $`L` be a local coefficient system on a space $`M` modelled on a real normed space $`E`. Over
+the part of a chart lying over a set star-convex about the image of $`x`, straight lines to $`x`
+identify $`L` with the constant system at its fibre over $`x`
+({forward}`TauCeti.LocalCoefficientSystem.nonempty_iso_constant_of_starConvex`). Hence $`L` is
+identified with a constant system on an open neighbourhood of the closure of the preimage of a
+compact star-convex subset of the target of a chart
+({forward}`TauCeti.LocalCoefficientSystem.exists_iso_constant_of_isCompact`), and every
+neighbourhood of a point $`x` contains an open neighbourhood of $`x`, in which every point is joined
+to $`x`, on which $`L` is identified with a constant system
+({forward}`TauCeti.LocalCoefficientSystem.exists_iso_constant_of_mem`). An identification of $`L` on
+a set $`U` with a constant system is invariant under transport along paths in $`U`
+({forward}`TauCeti.LocalCoefficientSystem.map_comp_iso_hom_app`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
 -/
 
 public section
@@ -49,8 +52,8 @@ variable {R : Type u} [Ring R] {M : Type v} [TopologicalSpace M]
   [NormedSpace ℝ E]
 
 variable {L} in
-/-- An identification of `L` on `U` with a constant system is invariant under transport along
-paths in `U`. -/
+/-- An identification of {lean}`L` on {lean}`U` with a constant system is invariant under transport
+along paths in {lean}`U`. -/
 lemma map_comp_iso_hom_app {U : Set M} {N : ModuleCat.{w} R}
     (e : (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(TopCat.of U, TopCat.of M))).obj L ≅
@@ -72,8 +75,8 @@ lemma map_comp_iso_hom_app {U : Set M} {N : ModuleCat.{w} R}
   rw [← hγ']
   exact h.trans (Category.comp_id _)
 
-/-- Over the part of a chart lying over a set star-convex about `φ x`, straight lines to `x`
-identify `L` with the constant system at its fibre over `x`. -/
+/-- Over the part of a chart lying over a set star-convex about {lean}`φ x`, straight lines to
+{lean}`x` identify {lean}`L` with the constant system at its fibre over {lean}`x`. -/
 lemma nonempty_iso_constant_of_starConvex (φ : OpenPartialHomeomorph M E) {V : Set E} {x : M}
     (hx : x ∈ φ.source) (hV : StarConvex ℝ (φ x) V) (hVφ : V ⊆ φ.target) :
     Nonempty ((pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -85,9 +88,9 @@ lemma nonempty_iso_constant_of_starConvex (φ : OpenPartialHomeomorph M E) {V : 
       (g := ⟨Subtype.val, continuous_subtypeVal⟩) fun z ↦ z.property) L ≪≫
     (pullbackConstantIso _ _).symm⟩
 
-/-- Near a compact subset `K` of the target of a chart that is star-convex about one of its points,
-`L` is identified with a constant system: on an open set containing the closure of the preimage of
-`K`. -/
+/-- Near a compact subset {lean}`K` of the target of a chart that is star-convex about one of its
+points, {lean}`L` is identified with a constant system: on an open set containing the closure of the
+preimage of {lean}`K`. -/
 lemma exists_iso_constant_of_isCompact [T2Space M] (φ : OpenPartialHomeomorph M E) {K : Set E}
     {z : E} (hK : StarConvex ℝ z K) (hKc : IsCompact K) (hKφ : K ⊆ φ.target) (hz : z ∈ K) :
     ∃ U : Set M, IsOpen U ∧ closure (φ.symm '' K) ⊆ U ∧ ∃ N : ModuleCat.{w} R,
@@ -111,8 +114,9 @@ lemma exists_iso_constant_of_isCompact [T2Space M] (φ : OpenPartialHomeomorph M
 variable (E) [ChartedSpace E M]
 
 include E in
-/-- Every open neighbourhood `V` of `x` contains an open neighbourhood `W` of `x`, in which every
-point is joined to `x` by a path in `W`, on which `L` is identified with a constant system. -/
+/-- Every open neighbourhood {lean}`V` of {lean}`x` contains an open neighbourhood $`W` of
+{lean}`x`, in which every point is joined to {lean}`x` by a path in $`W`, on which {lean}`L` is
+identified with a constant system. -/
 lemma exists_iso_constant_of_mem {V : Set M} (hV : IsOpen V) {x : M} (hx : x ∈ V) :
     ∃ W : Set M, IsOpen W ∧ x ∈ W ∧ W ⊆ V ∧ (∀ y ∈ W, JoinedIn W x y) ∧
       ∃ N : ModuleCat.{w} R,

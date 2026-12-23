@@ -7,26 +7,33 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Nerve
 public import TauCeti.CategoryTheory.CategoryOfOperators.Assoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The associative `∞`-operad
+# The associative $`\infty`-operad
 
-The nerve of the functor `Assoc^⊗ ⥤ Fin_*` from the category of operators of the associative
-operad is an `∞`-operad (`TauCeti.Assoc.infinityOperad`), the associative `∞`-operad over which
-monoidal quasicategories are fibred. It satisfies the criterion `SSet.InfinityOperad.of_nerveMap`:
-inert maps lift to strongly coCartesian morphisms (`TauCeti.Assoc.Hom.ofBase`), the only object
-over `⟨1⟩` is `⟨1⟩`, and the morphisms over the inert projections are the projections `Assoc.ρ`,
-so the Segal condition is the decomposition `TauCeti.Assoc.homLiftEquiv` of a morphism into
-single-output lifts.
+The nerve of the functor $`\mathrm{Assoc}^{\otimes} \to \mathrm{Fin}_*`
+({name}`TauCeti.Assoc.toFinPointed`) from the category of operators of the associative operad is an
+$`\infty`-operad ({forward}`TauCeti.Assoc.infinityOperad`), the associative $`\infty`-operad over
+which monoidal quasicategories are fibred. It satisfies the criterion
+{name}`SSet.InfinityOperad.of_nerveMap`: inert maps lift to strongly coCartesian morphisms
+({name}`TauCeti.Assoc.Hom.ofBase`), the only object over $`\langle1\rangle` is $`\langle1\rangle`,
+and the morphisms over the inert projections are the projections
+{name (full := TauCeti.Assoc.ρ)}`Assoc.ρ`, so the Segal condition is the decomposition
+{name}`TauCeti.Assoc.homLiftEquiv` of a morphism into single-output lifts.
 
 ## Main results
 
-* `TauCeti.Assoc.infinityOperad`: the nerve of `Assoc^⊗ ⥤ Fin_*` is an `∞`-operad.
-* `TauCeti.Assoc.isCoCartesian_of_inert`: every edge over an inert map is coCartesian.
+* {forward}`TauCeti.Assoc.infinityOperad`: the nerve of
+  $`\mathrm{Assoc}^{\otimes} \to \mathrm{Fin}_*` ({name}`TauCeti.Assoc.toFinPointed`) is an
+  $`\infty`-operad.
+* {forward}`TauCeti.Assoc.isCoCartesian_of_inert`: every edge over an inert map is coCartesian.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §2.1.1 and Definition 4.1.1.3 (the associative `∞`-operad).
+* J. Lurie, _Higher Algebra_, §2.1.1 and Definition 4.1.1.3 (the associative $`\infty`-operad).
 -/
 
 public section
@@ -39,9 +46,11 @@ namespace TauCeti
 
 namespace Assoc
 
-/-- **The associative `∞`-operad**: the nerve of the functor `Assoc^⊗ ⥤ Fin_*` from the category
-of operators of the associative operad is an `∞`-operad. Its only color is `⟨1⟩`, and its
-multi-operations from `n` copies of it to it are the linear orders on `n` elements. -/
+/-- *The associative $`\infty`-operad*: the nerve of the functor
+$`\mathrm{Assoc}^{\otimes} \to \mathrm{Fin}_*` ({name}`TauCeti.Assoc.toFinPointed`) from the
+category of operators of the associative operad is an $`\infty`-operad. Its only color is
+$`\langle1\rangle`, and its multi-operations from $`n` copies of it to it are the linear orders on
+$`n` elements. -/
 instance infinityOperad : SSet.InfinityOperad.{u} (nerveMap toFinPointed.{u}) :=
   SSet.InfinityOperad.of_nerveMap _
     (fun {x n} g hg ↦ by
@@ -69,13 +78,15 @@ instance infinityOperad : SSet.InfinityOperad.{u} (nerveMap toFinPointed.{u}) :=
         (by rw [isHomLift_iff.1 (hφ i)]; exact FinPointed.isInert_ρ (n := FinPointed.mk y.len) i)
       exact ⟨homLiftEquiv e, homLiftEquiv_apply_val e⟩)
 
-/-- The edge of `N(Assoc^⊗)` given by a morphism over an inert map is coCartesian. -/
+/-- The edge of $`N(\mathrm{Assoc}^{\otimes})` given by a morphism over an inert map is coCartesian.
+-/
 lemma isCoCartesian_edgeMk_of_isInert {a b : Assoc.{u}} (φ : a ⟶ b) (hφ : φ.base.IsInert) :
     (nerve.edgeMk φ).IsCoCartesian (nerveMap toFinPointed.{u}) :=
   have := isStronglyCocartesian_of_isInert φ hφ
   nerve.isCoCartesian_edgeMk_of_isStronglyCocartesian toFinPointed φ.base φ
 
-/-- Every edge of `N(Assoc^⊗)` over an inert map of finite pointed sets is coCartesian. -/
+/-- Every edge of $`N(\mathrm{Assoc}^{\otimes})` over an inert map of finite pointed sets is
+coCartesian. -/
 lemma isCoCartesian_of_inert {x y : (nerve Assoc.{u}) _⦋0⦌} (e : SSet.Edge x y)
     (he : FinPointed.inert (e.map (nerveMap toFinPointed.{u})).edge.hom) :
     e.IsCoCartesian (nerveMap toFinPointed.{u}) :=

@@ -9,49 +9,56 @@ public import TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Iterated
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor from cones to cocones given by colimits
 
-Let `p : K ⟶ C` be a diagram in a quasicategory. A cone `x` over `p` is a diagram `Δ[0] ⋆ K ⟶ C`;
-a colimit cocone `e x` under it has an underlying cocone under `p`. This file shows that `x ↦ e x`
-is a functor from the homotopy category of `C_{/p}` to that of `C_{p/}`
-(`SSet.slice.under.colimitFunctor`). If moreover every `e x`, read as a cone over its underlying
-cocone, is a limit cone, and every cocone under `p` arises in this way, then the functor is an
-equivalence (`SSet.slice.under.colimitEquivalence`).
+Let $`p : K \longrightarrow C` be a diagram in a quasicategory. A cone $`x` over $`p` is a diagram
+$`\Delta[0] \star K \longrightarrow C`; a colimit cocone $`e(x)` under it has an underlying cocone
+under $`p`. This file shows that $`x \mapsto e x` is a functor from the homotopy category of
+$`C_{/p}` to that of $`C_{p/}` ({forward}`SSet.slice.under.colimitFunctor`). If moreover every
+$`e(x)`, read as a cone over its underlying cocone, is a limit cone, and every cocone under $`p`
+arises in this way, then the functor is an equivalence
+({forward}`SSet.slice.under.colimitEquivalence`).
 
-The case of two points `K = ∂Δ[1]` with values at a zero vertex is the suspension functor of a
-pointed quasicategory: `e x` is then a pushout square with two zero corners, and in a stable
-quasicategory these squares are also pullback squares.
+The case of two points $`K = \partial\Delta[1]` with values at a zero vertex is the suspension
+functor of a pointed quasicategory: $`e(x)` is then a pushout square with two zero corners, and in a
+stable quasicategory these squares are also pullback squares.
 
-Since colimit cocones are only unique up to contractible choice, the functor is not strictly
-defined on simplices. On morphisms it is characterized by the relation
-`SSet.slice.under.Compatible e e' φ ψ`, which says that a morphism `φ : x ⟶ x'` of cones and a
-morphism `ψ` of the cocones underlying `e` and `e'` form a square which commutes up to homotopy.
-If `e` is a colimit cocone, each `φ` has exactly one compatible `ψ`, and this is functorial: the
-existence uses that cocones under an edge `x ⟶ x'` of cones and cocones under `x'` agree up to a
-trivial fibration, and the compatibility with composition uses the same statement for a triangle
-of cones. The relation is self-dual under the exchange of cocones under cones with cones over
-cocones (`SSet.slice.under.compatible_toOver_iff`), so that if `e'` is a limit cone then each `ψ`
-has exactly one compatible `φ`.
+Since colimit cocones are only unique up to contractible choice, the functor is not strictly defined
+on simplices. On morphisms it is characterized by the relation
+{forward_lean}`SSet.slice.under.Compatible e e' φ ψ`, which says that a morphism
+$`\varphi : x \longrightarrow x'` of cones and a morphism $`\psi` of the cocones underlying $`e` and
+$`e'` form a square which commutes up to homotopy. If $`e` is a colimit cocone, each $`\varphi` has
+exactly one compatible $`\psi`, and this is functorial: the existence uses that cocones under an
+edge $`x \longrightarrow x'` of cones and cocones under $`x'` agree up to a trivial fibration, and
+the compatibility with composition uses the same statement for a triangle of cones. The relation is
+self-dual under the exchange of cocones under cones with cones over cocones
+({forward}`SSet.slice.under.compatible_toOver_iff`), so that if $`e'` is a limit cone then each
+$`\psi` has exactly one compatible $`\varphi`.
 
 ## Main definitions
 
-* `SSet.slice.under.Compatible`, `SSet.coslice.over.Compatible`: compatible morphisms of cones and
-  cocones.
-* `SSet.slice.under.colimitFunctor`: the functor given by colimit cocones.
-* `SSet.slice.under.colimitEquivalence`: the equivalence, when colimit cocones are limit cones.
+* {forward}`SSet.slice.under.Compatible`, {forward}`SSet.coslice.over.Compatible`: compatible
+  morphisms of cones and cocones.
+* {forward}`SSet.slice.under.colimitFunctor`: the functor given by colimit cocones.
+* {forward}`SSet.slice.under.colimitEquivalence`: the equivalence, when colimit cocones are limit
+  cones.
 
 ## Main results
 
-* `SSet.slice.under.colimitFunctor_map_eq_iff`: the characterization on morphisms.
-* `SSet.slice.under.compatible_toOver_iff`: self-duality of compatibility.
-* `SSet.slice.under.isoOfIsInitialVertex`: uniqueness of colimit cocones in the homotopy category.
+* {forward}`SSet.slice.under.colimitFunctor_map_eq_iff`: the characterization on morphisms.
+* {forward}`SSet.slice.under.compatible_toOver_iff`: self-duality of compatibility.
+* {forward}`SSet.slice.under.isoOfIsInitialVertex`: uniqueness of colimit cocones in the homotopy
+  category.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.13 and §4.3.2.
-* J. Lurie, *Higher Algebra*, §1.1.2.
+* J. Lurie, _Higher Topos Theory_, §1.2.13 and §4.3.2.
+* J. Lurie, _Higher Algebra_, §1.1.2.
 -/
 
 public section
@@ -71,12 +78,13 @@ namespace slice
 
 /-! ### Compatible morphisms for cocones under cones -/
 
-/-- Let `e` and `e'` be cocones under the cones `x` and `x'` over `p`. Morphisms `φ : x ⟶ x'` of
-cones and `ψ : e ⟶ e'` of the underlying cocones under `p`, in the homotopy categories, are
-*compatible* if `φ` is the class of an edge `f` of cones and there is a cocone `m` under `f` which
-restricts to `e'` under `x'`, together with an edge under `x` from `e` to the restriction of `m`
-whose class is `ψ`. Informally, the square formed by `φ`, `ψ`, `e` and `e'` commutes up to
-homotopy, relative to `p`. -/
+/-- Let {lean}`e` and {lean}`e'` be cocones under the cones {lean}`x` and {lean}`x'` over {lean}`p`.
+Morphisms $`\varphi : x \longrightarrow x'` of cones and $`\psi : e \longrightarrow e'` of the
+underlying cocones under {lean}`p`, in the homotopy categories, are _compatible_ if {lean}`φ` is the
+class of an edge $`f` of cones and there is a cocone $`m` under $`f` which restricts to {lean}`e'`
+under {lean}`x'`, together with an edge under {lean}`x` from {lean}`e` to the restriction of $`m`
+whose class is {lean}`ψ`. Informally, the square formed by {lean}`φ`, {lean}`ψ`, {lean}`e` and
+{lean}`e'` commutes up to homotopy, relative to {lean}`p`. -/
 def under.Compatible {x x' : (slice p) _⦋0⦌} (e : (under (yonedaEquiv.symm x)) _⦋0⦌)
     (e' : (under (yonedaEquiv.symm x')) _⦋0⦌) (φ : mk x ⟶ mk x')
     (ψ : mk ((under.π _).app _ e) ⟶ mk ((under.π _).app _ e')) : Prop :=
@@ -131,7 +139,8 @@ section
 variable [Quasicategory C] {x x' x'' : (slice p) _⦋0⦌} {e : (under (yonedaEquiv.symm x)) _⦋0⦌}
   {e' : (under (yonedaEquiv.symm x')) _⦋0⦌} {e'' : (under (yonedaEquiv.symm x'')) _⦋0⦌}
 
-/-- If `e` is a colimit cocone, every morphism of cones has a compatible morphism of cocones. -/
+/-- If {lean}`e` is a colimit cocone, every morphism of cones has a compatible morphism of cocones.
+-/
 lemma under.exists_compatible (he : IsInitialVertex e) (e' : (under (yonedaEquiv.symm x')) _⦋0⦌)
     (φ : mk x ⟶ mk x') : ∃ ψ, under.Compatible e e' φ ψ := by
   obtain ⟨f, rfl⟩ := homMk_surjective φ
@@ -140,7 +149,7 @@ lemma under.exists_compatible (he : IsInitialVertex e) (e' : (under (yonedaEquiv
   exact ⟨_, f, m, hm, ε, rfl, rfl⟩
 
 /-- Two cocones under an edge of cones with the same restriction to the target are joined by an
-edge whose class on underlying cocones under `p` is an identity. -/
+edge whose class on underlying cocones under {lean}`p` is an identity. -/
 private lemma under.exists_edge_edgeClass_eq_id {f : (slice p).Edge x x'}
     {m m' : (under (yonedaEquiv.symm f.edge)) _⦋0⦌}
     (h : (under.δ 0 f.edge f.tgt_eq).app _ m = e')
@@ -156,7 +165,7 @@ private lemma under.exists_edge_edgeClass_eq_id {f : (slice p).Edge x x'}
   exact (congrArg ((under.π _).app (op ⦋1⦌)) (Edge.ofEq_edge (.id e') h.symm h'.symm)).trans
     (by rw [Edge.id_edge, σ_naturality_apply, ← h, under.π_app_map_app, hz])
 
-/-- Every cocone under the last vertex of a `2`-simplex of cones extends to the simplex. -/
+/-- Every cocone under the last vertex of a $`2`-simplex of cones extends to the simplex. -/
 private lemma under.exists_δ_zero_δ_zero_eq {f : (slice p).Edge x x'} {f' : (slice p).Edge x' x''}
     {f'' : (slice p).Edge x x''} (F : Edge.CompStruct f f' f'')
     (e'' : (under (yonedaEquiv.symm x'')) _⦋0⦌) :
@@ -174,7 +183,7 @@ private lemma under.exists_δ_zero_δ_zero_eq {f : (slice p).Edge x x'} {f' : (s
     (stdSimplex.map_comp _ _).symm.trans (congrArg _ (by ext i; fin_cases i; rfl))
   exact ⟨M, by rw [← hM, ← NatTrans.comp_app_apply, under.map_comp, under.map_congr this]⟩
 
-/-- The composite of two compatible pairs, over a given composite `f''` of edges of cones. -/
+/-- The composite of two compatible pairs, over a given composite {lean}`f''` of edges of cones. -/
 private lemma under.exists_edgeClass_eq_comp {f : (slice p).Edge x x'} {f' : (slice p).Edge x' x''}
     {f'' : (slice p).Edge x x''} (F : Edge.CompStruct f f' f'')
     {m : (under (yonedaEquiv.symm f.edge)) _⦋0⦌} (hm : (under.δ 0 f.edge f.tgt_eq).app _ m = e')
@@ -235,7 +244,7 @@ lemma under.Compatible.comp {φ : mk x ⟶ mk x'} {φ' : mk x' ⟶ mk x''} {ψ �
   obtain ⟨M, hM, χ, hχ⟩ := under.exists_edgeClass_eq_comp F hm ε hm' ε'
   exact ⟨f'', M, hM, χ, (homMk_comp_homMk F).symm, hχ _ _ _⟩
 
-/-- If `e` is a colimit cocone, the morphism of cocones compatible with a composite is the
+/-- If {lean}`e` is a colimit cocone, the morphism of cocones compatible with a composite is the
 composite of the compatible morphisms. -/
 private lemma under.Compatible.eq_comp (he : IsInitialVertex e) {φ : mk x ⟶ mk x'}
     {φ' : mk x' ⟶ mk x''} {ψ ψ' ψ''} (h : under.Compatible e e' φ ψ)
@@ -264,10 +273,11 @@ namespace coslice
 
 /-! ### Compatible morphisms for cones over cocones -/
 
-/-- The dual of `SSet.slice.under.Compatible`, for cones `e` and `e'` over the cocones `z` and
-`z'` under `p`, with underlying cones `x` and `x'` over `p`: `ψ` is the class of an edge `g` of
-cocones and there is a cone over `g` which restricts to `e` over `z`, together with an edge over
-`z'` from its restriction to `e'` whose class is `φ`. -/
+/-- The dual of {name}`SSet.slice.under.Compatible`, for cones {lean}`e` and {lean}`e'` over the
+cocones {lean}`z` and {lean}`z'` under {lean}`p`, with underlying cones {lean}`x` and {lean}`x'`
+over {lean}`p`: {lean}`ψ` is the class of an edge $`g` of cocones and there is a cone over $`g`
+which restricts to {lean}`e` over {lean}`z`, together with an edge over {lean}`z'` from its
+restriction to {lean}`e'` whose class is {lean}`φ`. -/
 def over.Compatible {z z' : (coslice p) _⦋0⦌} (e : (over (yonedaEquiv.symm z)) _⦋0⦌)
     (e' : (over (yonedaEquiv.symm z')) _⦋0⦌) {x x' : (slice p) _⦋0⦌}
     (hx : (over.π _).app _ e = x) (hx' : (over.π _).app _ e' = x')
@@ -326,7 +336,7 @@ section
 variable [Quasicategory C] {z z' z'' : (coslice p) _⦋0⦌} {e : (over (yonedaEquiv.symm z)) _⦋0⦌}
   {e' : (over (yonedaEquiv.symm z')) _⦋0⦌} {e'' : (over (yonedaEquiv.symm z'')) _⦋0⦌}
 
-/-- If `e'` is a limit cone, every morphism of cocones has a compatible morphism of cones. -/
+/-- If {lean}`e'` is a limit cone, every morphism of cocones has a compatible morphism of cones. -/
 lemma over.exists_compatible (e : (over (yonedaEquiv.symm z)) _⦋0⦌) (he' : IsTerminalVertex e')
     {x x' : (slice p) _⦋0⦌} (hx : (over.π _).app _ e = x) (hx' : (over.π _).app _ e' = x')
     (ψ : mk z ⟶ mk z') : ∃ φ, over.Compatible e e' hx hx' φ ψ := by
@@ -336,7 +346,7 @@ lemma over.exists_compatible (e : (over (yonedaEquiv.symm z)) _⦋0⦌) (he' : I
   exact ⟨_, g, m, hm, ε, rfl, rfl⟩
 
 /-- Two cones over an edge of cocones with the same restriction to the source are joined by an
-edge whose class on underlying cones over `p` is an identity. -/
+edge whose class on underlying cones over {lean}`p` is an identity. -/
 private lemma over.exists_edge_edgeClass_eq_id {g : (coslice p).Edge z z'}
     {m m' : (over (yonedaEquiv.symm g.edge)) _⦋0⦌}
     (h : (over.δ 1 g.edge g.src_eq).app _ m = e) (h' : (over.δ 1 g.edge g.src_eq).app _ m' = e) :
@@ -351,7 +361,7 @@ private lemma over.exists_edge_edgeClass_eq_id {g : (coslice p).Edge z z'}
   exact (congrArg ((over.π _).app (op ⦋1⦌)) (Edge.ofEq_edge (.id e) h.symm h'.symm)).trans
     (by rw [Edge.id_edge, σ_naturality_apply, ← h, over.π_app_map_app, hx])
 
-/-- Every cone over the first vertex of a `2`-simplex of cocones extends to the simplex. -/
+/-- Every cone over the first vertex of a $`2`-simplex of cocones extends to the simplex. -/
 private lemma over.exists_δ_one_δ_two_eq {g : (coslice p).Edge z z'} {g' : (coslice p).Edge z' z''}
     {g'' : (coslice p).Edge z z''} (F : Edge.CompStruct g g' g'')
     (e : (over (yonedaEquiv.symm z)) _⦋0⦌) :
@@ -369,7 +379,8 @@ private lemma over.exists_δ_one_δ_two_eq {g : (coslice p).Edge z z'} {g' : (co
     (stdSimplex.map_comp _ _).symm.trans (congrArg _ (by ext i; fin_cases i; rfl))
   exact ⟨M, by rw [← hM, ← NatTrans.comp_app_apply, over.map_comp, over.map_congr this]⟩
 
-/-- The composite of two compatible pairs, over a given composite `g''` of edges of cocones. -/
+/-- The composite of two compatible pairs, over a given composite {lean}`g''` of edges of cocones.
+-/
 private lemma over.exists_edgeClass_eq_comp {g : (coslice p).Edge z z'}
     {g' : (coslice p).Edge z' z''} {g'' : (coslice p).Edge z z''} (F : Edge.CompStruct g g' g'')
     {m : (over (yonedaEquiv.symm g.edge)) _⦋0⦌} (hm : (over.δ 1 g.edge g.src_eq).app _ m = e)
@@ -434,8 +445,8 @@ lemma over.Compatible.comp {ψ : mk z ⟶ mk z'} {ψ' : mk z' ⟶ mk z''} {φ φ
   obtain ⟨M, hM, χ, hχ⟩ := over.exists_edgeClass_eq_comp F hm ε hm' ε'
   exact ⟨g'', M, hM, χ, (homMk_comp_homMk F).symm, hχ _ _ _⟩
 
-/-- If `e''` is a limit cone, the morphism of cones compatible with a composite is the composite
-of the compatible morphisms. -/
+/-- If {lean}`e''` is a limit cone, the morphism of cones compatible with a composite is the
+composite of the compatible morphisms. -/
 private lemma over.Compatible.eq_comp (he : IsTerminalVertex e'') {ψ : mk z ⟶ mk z'}
     {ψ' : mk z' ⟶ mk z''} {φ φ' φ''} (h : over.Compatible e e' hx hx' φ ψ)
     (h' : over.Compatible e' e'' hx' hx'' φ' ψ')
@@ -456,7 +467,8 @@ private lemma over.Compatible.eq_comp (he : IsTerminalVertex e'') {ψ : mk z ⟶
     Category.id_comp] at key
   exact key.trans (hχ _ _ _)
 
-/-- If `e'` is a limit cone, a morphism of cocones has at most one compatible morphism of cones.
+/-- If {lean}`e'` is a limit cone, a morphism of cocones has at most one compatible morphism of
+cones.
 -/
 lemma over.Compatible.unique_left (he' : IsTerminalVertex e') {φ φ' : mk x ⟶ mk x'}
     {ψ : mk z ⟶ mk z'} (h : over.Compatible e e' hx hx' φ ψ)
@@ -464,8 +476,8 @@ lemma over.Compatible.unique_left (he' : IsTerminalVertex e') {φ φ' : mk x ⟶
   rw [h'.eq_comp he' (over.compatible_id _ _) (φ'' := φ) (by rwa [Category.comp_id]),
     Category.comp_id]
 
-/-- An isomorphism of cocones is compatible with an isomorphism of the cones over `p` underlying
-limit cones `e` and `e'`. -/
+/-- An isomorphism of cocones is compatible with an isomorphism of the cones over {lean}`p`
+underlying limit cones {lean}`e` and {lean}`e'`. -/
 lemma over.exists_iso_compatible (he : IsTerminalVertex e) (he' : IsTerminalVertex e')
     (hx : (over.π _).app _ e = x) (hx' : (over.π _).app _ e' = x') (ψ : mk z ≅ mk z') :
     ∃ φ : mk x ≅ mk x', over.Compatible e e' hx hx' φ.hom ψ.hom := by
@@ -591,7 +603,7 @@ private lemma under.compatible_of_toOver {φ : mk x ⟶ mk x'}
     exact (yonedaEquiv_comp _ _).symm.trans
       ((congrArg _ N.property).trans (Equiv.apply_symm_apply _ _))
 
-/-- **Compatibility is self-dual**: it agrees for cocones under cones and for the corresponding
+/-- *Compatibility is self-dual*: it agrees for cocones under cones and for the corresponding
 cones over cocones. -/
 lemma under.compatible_toOver_iff {φ : mk x ⟶ mk x'}
     {ψ : mk ((under.π _).app _ e) ⟶ mk ((under.π _).app _ e')} :
@@ -604,22 +616,22 @@ lemma under.compatible_toOver_iff {φ : mk x ⟶ mk x'}
 
 variable [Quasicategory C]
 
-/-- If `e` is a colimit cocone, a morphism of cones has at most one compatible morphism of
+/-- If {lean}`e` is a colimit cocone, a morphism of cones has at most one compatible morphism of
 cocones. -/
 lemma under.Compatible.unique_right (he : IsInitialVertex e) {φ : mk x ⟶ mk x'} {ψ ψ'}
     (h : under.Compatible e e' φ ψ) (h' : under.Compatible e e' φ ψ') : ψ = ψ' := by
   rw [(under.compatible_id e).eq_comp he h' (ψ'' := ψ) (by rwa [Category.id_comp]),
     Category.id_comp]
 
-/-- If `e'`, read as a cone, is a limit cone, a morphism of cocones has at most one compatible
+/-- If {lean}`e'`, read as a cone, is a limit cone, a morphism of cocones has at most one compatible
 morphism of cones. -/
 lemma under.Compatible.unique_left (he' : IsTerminalVertex (under.toOver e'))
     {φ φ' : mk x ⟶ mk x'} {ψ} (h : under.Compatible e e' φ ψ) (h' : under.Compatible e e' φ' ψ) :
     φ = φ' :=
   (under.compatible_toOver h).unique_left he' (under.compatible_toOver h')
 
-/-- If `e'`, read as a cone, is a limit cone, every morphism of cocones has a compatible morphism
-of cones. -/
+/-- If {lean}`e'`, read as a cone, is a limit cone, every morphism of cocones has a compatible
+morphism of cones. -/
 lemma under.exists_compatible_left (he' : IsTerminalVertex (under.toOver e'))
     (ψ : mk ((under.π _).app _ e) ⟶ mk ((under.π _).app _ e')) :
     ∃ φ, under.Compatible e e' φ ψ := by
@@ -627,9 +639,9 @@ lemma under.exists_compatible_left (he' : IsTerminalVertex (under.toOver e'))
     (under.π_app_toOver e') ψ
   exact ⟨φ, under.compatible_of_toOver h⟩
 
-/-- An isomorphism `φ` of cones in the homotopy category induces an isomorphism of the cocones
-under `p` underlying colimit cocones `e` and `e'`. For `φ` the identity, this is the uniqueness of
-colimit cocones under a cone. -/
+/-- An isomorphism {lean}`φ` of cones in the homotopy category induces an isomorphism of the cocones
+under {lean}`p` underlying colimit cocones {lean}`e` and {lean}`e'`. For {lean}`φ` the identity,
+this is the uniqueness of colimit cocones under a cone. -/
 noncomputable def under.isoOfIsInitialVertex (φ : mk x ≅ mk x') (he : IsInitialVertex e)
     (he' : IsInitialVertex e') : mk ((under.π _).app _ e) ≅ mk ((under.π _).app _ e') where
   hom := (under.exists_compatible he e' φ.hom).choose
@@ -641,16 +653,17 @@ noncomputable def under.isoOfIsInitialVertex (φ : mk x ≅ mk x') (he : IsIniti
     simpa using (under.exists_compatible he' e φ.inv).choose_spec.comp
       (under.exists_compatible he e' φ.hom).choose_spec)).symm
 
-/-- The comparison of two colimit cocones along `φ` is compatible with `φ`. -/
+/-- The comparison of two colimit cocones along {lean}`φ` is compatible with {lean}`φ`. -/
 lemma under.compatible_isoOfIsInitialVertex_hom (φ : mk x ≅ mk x') (he : IsInitialVertex e)
     (he' : IsInitialVertex e') :
     under.Compatible e e' φ.hom (under.isoOfIsInitialVertex φ he he').hom :=
   (under.exists_compatible he e' φ.hom).choose_spec
 
-/-- For a choice of a colimit cocone `e x` under every cone `x` over `p`, the functor between
-homotopy categories that sends `x` to the cocone under `p` underlying `e x`. On morphisms it is
-characterized by `SSet.slice.under.colimitFunctor_map_eq_iff`. Its body is exposed so that
-`colimitFunctor_obj_mk` holds by definition, which the statements about its morphisms use. -/
+/-- For a choice of a colimit cocone $`e(x)` under every cone $`x` over {lean}`p`, the functor
+between homotopy categories that sends $`x` to the cocone under {lean}`p` underlying $`e(x)`. On
+morphisms it is characterized by {forward}`SSet.slice.under.colimitFunctor_map_eq_iff`. Its body is
+exposed so that {forward (full := SSet.slice.under.colimitFunctor_obj_mk)}`colimitFunctor_obj_mk`
+holds by definition, which the statements about its morphisms use. -/
 @[expose]
 noncomputable def under.colimitFunctor (e : ∀ x : (slice p) _⦋0⦌, (under (yonedaEquiv.symm x)) _⦋0⦌)
     (he : ∀ x, IsInitialVertex (e x)) :
@@ -669,20 +682,20 @@ section
 variable (e : ∀ x : (slice p) _⦋0⦌, (under (yonedaEquiv.symm x)) _⦋0⦌)
   (he : ∀ x, IsInitialVertex (e x))
 
-/-- The value of `SSet.slice.under.colimitFunctor` at a cone. -/
+/-- The value of {name}`SSet.slice.under.colimitFunctor` at a cone. -/
 lemma under.colimitFunctor_obj_mk (x : (slice p) _⦋0⦌) :
     (under.colimitFunctor e he).obj (mk x) = mk ((under.π _).app _ (e x)) := rfl
 
-/-- The value of `SSet.slice.under.colimitFunctor` at `φ` is the unique morphism compatible with
-`φ`. -/
+/-- The value of {name}`SSet.slice.under.colimitFunctor` at {lean}`φ` is the unique morphism
+compatible with {lean}`φ`. -/
 lemma under.colimitFunctor_map_eq_iff (φ : mk x ⟶ mk x') (ψ) :
     (under.colimitFunctor e he).map φ = ψ ↔ under.Compatible (e x) (e x') φ ψ := by
   have h := (under.exists_compatible (he x) (e x') φ).choose_spec
   exact ⟨fun h' ↦ h' ▸ h, fun h' ↦ h.unique_right (he _) h'⟩
 
-/-- The comparison of the chosen colimit cocones `e x` with other colimit cocones `e₁` and `e₂`
-under `x` and `x'` is natural: it carries the functor given by colimit cocones to compatible
-morphisms. -/
+/-- The comparison of the chosen colimit cocones {lean}`e x` with other colimit cocones {lean}`e₁`
+and {lean}`e₂` under {lean}`x` and {lean}`x'` is natural: it carries the functor given by colimit
+cocones to compatible morphisms. -/
 lemma under.colimitFunctor_map_comp_isoOfIsInitialVertex_hom
     {e₁ : (under (yonedaEquiv.symm x)) _⦋0⦌} {e₂ : (under (yonedaEquiv.symm x')) _⦋0⦌}
     (h₁ : IsInitialVertex e₁) (h₂ : IsInitialVertex e₂) {φ : mk x ⟶ mk x'}
@@ -699,7 +712,7 @@ lemma under.colimitFunctor_map_comp_isoOfIsInitialVertex_hom
   · simpa only [Iso.refl_hom, Category.id_comp] using
       (under.compatible_isoOfIsInitialVertex_hom (Iso.refl _) (he x) h₁).comp h
 
-/-- If the colimit cocones `e x` are also limit cones, the functor they define is faithful. -/
+/-- If the colimit cocones $`e(x)` are also limit cones, the functor they define is faithful. -/
 lemma under.faithful_colimitFunctor (hl : ∀ x, IsTerminalVertex (under.toOver (e x))) :
     (under.colimitFunctor e he).Faithful where
   map_injective {a b φ φ'} h :=
@@ -707,7 +720,7 @@ lemma under.faithful_colimitFunctor (hl : ∀ x, IsTerminalVertex (under.toOver 
       (x' := HomotopyCategory.objEquiv b) φ _).1 h).unique_left (hl _)
         ((under.colimitFunctor_map_eq_iff e he φ' _).1 rfl)
 
-/-- If the colimit cocones `e x` are also limit cones, the functor they define is full. -/
+/-- If the colimit cocones $`e(x)` are also limit cones, the functor they define is full. -/
 lemma under.full_colimitFunctor (hl : ∀ x, IsTerminalVertex (under.toOver (e x))) :
     (under.colimitFunctor e he).Full where
   map_surjective {a b} ψ := by
@@ -715,8 +728,8 @@ lemma under.full_colimitFunctor (hl : ∀ x, IsTerminalVertex (under.toOver (e x
       (hl (HomotopyCategory.objEquiv b)) ψ
     exact ⟨φ, (under.colimitFunctor_map_eq_iff e he _ _).2 h⟩
 
-/-- If every cocone under `p` underlies a colimit cocone under some cone, the functor defined by
-the `e x` is essentially surjective. -/
+/-- If every cocone under {lean}`p` underlies a colimit cocone under some cone, the functor defined
+by the $`e(x)` is essentially surjective. -/
 lemma under.essSurj_colimitFunctor (h : ∀ z : (coslice p) _⦋0⦌,
       ∃ (x : (slice p) _⦋0⦌) (e' : (under (yonedaEquiv.symm x)) _⦋0⦌),
         IsInitialVertex e' ∧ (under.π _).app _ e' = z) :
@@ -726,11 +739,11 @@ lemma under.essSurj_colimitFunctor (h : ∀ z : (coslice p) _⦋0⦌,
     obtain rfl : mk _ = b := (congrArg mk h').trans (HomotopyCategory.objEquiv.symm_apply_apply b)
     exact ⟨mk x, ⟨under.isoOfIsInitialVertex (Iso.refl _) (he x) he'⟩⟩
 
-/-- **Colimits and limits give inverse equivalences between cones and cocones.** Suppose that
-every cone `x` over `p` has a colimit cocone `e x` which, read as a cone over its underlying
-cocone under `p`, is a limit cone, and that every cocone under `p` underlies a colimit cocone
-under some cone. Then `x ↦ e x` is an equivalence between the homotopy categories of `C_{/p}` and
-`C_{p/}`. -/
+/-- *Colimits and limits give inverse equivalences between cones and cocones.* Suppose that every
+cone $`x` over {lean}`p` has a colimit cocone $`e(x)` which, read as a cone over its underlying
+cocone under {lean}`p`, is a limit cone, and that every cocone under {lean}`p` underlies a colimit
+cocone under some cone. Then $`x \mapsto e x` is an equivalence between the homotopy categories of
+$`C_{/p}` and $`C_{p/}`. -/
 noncomputable def under.colimitEquivalence (hl : ∀ x, IsTerminalVertex (under.toOver (e x)))
     (hs : ∀ z : (coslice p) _⦋0⦌, ∃ (x : (slice p) _⦋0⦌) (e' : (under (yonedaEquiv.symm x)) _⦋0⦌),
       IsInitialVertex e' ∧ (under.π _).app _ e' = z) :
@@ -741,7 +754,7 @@ noncomputable def under.colimitEquivalence (hl : ∀ x, IsTerminalVertex (under.
   have : (under.colimitFunctor e he).IsEquivalence := { }
   (under.colimitFunctor e he).asEquivalence
 
-/-- The functor underlying `SSet.slice.under.colimitEquivalence`. -/
+/-- The functor underlying {name}`SSet.slice.under.colimitEquivalence`. -/
 @[simp]
 lemma under.colimitEquivalence_functor (hl) (hs) :
     (under.colimitEquivalence e he hl hs).functor = under.colimitFunctor e he :=

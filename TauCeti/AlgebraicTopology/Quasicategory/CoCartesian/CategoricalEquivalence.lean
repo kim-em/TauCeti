@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of base and categorical equivalences of product transports
@@ -18,17 +21,18 @@ original product need to be assumed quasicategories: the pulled-back ones are is
 
 ## Main results
 
-* `SSet.fiber.quasicategory_of_isPullback`, `SSet.fiber.quasicategory_piObj_of_isPullback`: the
-  fibres of a pulled-back map, and their products, are quasicategories when the original ones are.
-* `SSet.CoCartesianTransport.isCategoricalEquivalence_piFunctor_baseChange_iff`:
+* {forward}`SSet.fiber.quasicategory_of_isPullback`,
+  {forward}`SSet.fiber.quasicategory_piObj_of_isPullback`: the fibres of a pulled-back map, and
+  their products, are quasicategories when the original ones are.
+* {forward}`SSet.CoCartesianTransport.isCategoricalEquivalence_piFunctor_baseChange_iff`:
   preservation and reflection of the categorical-equivalence condition on those products.
-* `SSet.CoCartesianTransport.isCategoricalEquivalence_piFunctor_ofEdgeEq_baseChange_iff`:
+* {forward}`SSet.CoCartesianTransport.isCategoricalEquivalence_piFunctor_ofEdgeEq_baseChange_iff`:
   the same for transports along edges only propositionally equal to the images of the new ones.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Remark 2.4.1.9.
-* J. Lurie, *Higher Algebra*, §§4.1.1 and 4.2.1.
+* J. Lurie, _Higher Topos Theory_, Remark 2.4.1.9.
+* J. Lurie, _Higher Algebra_, §§4.1.1 and 4.2.1.
 -/
 
 public section
@@ -63,7 +67,7 @@ namespace CoCartesianTransport
 /-- Change of base preserves and reflects the assertion that a family of chosen transports
 gives a categorical equivalence to the product of its target fibres. Only the original source
 fibre and the original product are assumed to be quasicategories, which holds for an inner
-fibration `p` and a product of its fibres. -/
+fibration {lean}`p` and a product of its fibres. -/
 lemma isCategoricalEquivalence_piFunctor_baseChange_iff
     {ι : Type v} {s : S' _⦋0⦌} {r : ι → S' _⦋0⦌} {e : ∀ i, Edge s (r i)}
     (T : ∀ i, CoCartesianTransport p ((e i).map b)) (sq : IsPullback t p' p b)
@@ -116,9 +120,9 @@ lemma isCategoricalEquivalence_piFunctor_baseChange_iff
     exact (QCat.IsCategoricalEquivalence.of_isIso a.hom).comp
       (h.comp (QCat.IsCategoricalEquivalence.of_isIso c.inv))
 
-/-- When the edges of a family `e'` map to the edges `e` of a family of chosen transports, the
-transports reindexed along these equalities and pulled back to `e'` give a categorical
-equivalence to the product of the target fibres exactly when the original ones do. -/
+/-- When the edges of a family {lean}`e'` map to the edges {lean}`e` of a family of chosen
+transports, the transports reindexed along these equalities and pulled back to {lean}`e'` give a
+categorical equivalence to the product of the target fibres exactly when the original ones do. -/
 theorem isCategoricalEquivalence_piFunctor_ofEdgeEq_baseChange_iff
     {ι : Type v} {s : S' _⦋0⦌} {r : ι → S' _⦋0⦌}
     {e' : ∀ i, Edge s (r i)} {e : ∀ i, Edge (b.app _ s) (b.app _ (r i))}

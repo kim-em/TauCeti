@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalFibration
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.HornFilling
 
+set_option doc.verso true
+
 /-!
 # Cartesian and coCartesian lifts of equivalences
 

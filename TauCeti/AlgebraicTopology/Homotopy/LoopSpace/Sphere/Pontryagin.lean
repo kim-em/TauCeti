@@ -8,60 +8,68 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Wang
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Sphere.Basic
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by the boundary loops of the top cell on the homology of `Ω Sⁿ⁺¹`
+# Multiplication by the boundary loops of the top cell on the homology of $`\Omega S^{n+1}`
 
-Let `Sⁿ⁺¹` be the unit sphere of `EuclideanSpace ℝ ι`, `Fintype.card ι = n + 2`, with its CW
-structure of one `0`-cell, the pole `b`, and one `(n + 1)`-cell. Read on the cube `Iⁿ⁺¹`, the
-characteristic map `f` of the top cell (`TauCeti.sphereTopCellCube`) sends the boundary of the cube
-to the pole (`TauCeti.sphereTopCellCube_of_mem_boundary`). A path from the pole to the centre of
-the cell followed by the images of radial segments is a family of Moore paths from `b` to the
-points `f d` (`TauCeti.sphereTopCellPaths`), and the boundary of this cube of paths is a cycle `y`
-of degree `n` of the Moore loops at `b` (`TauCeti.sphereBoundaryLoopCycle`): the loops swept out by
-the boundary of the top cell.
+Let $`S^{n+1}` be the unit sphere of {forward_lean}`EuclideanSpace ℝ ι`,
+$`\operatorname{card}(\iota) = n + 2`, with its CW structure of one $`0`-cell, the pole $`b`, and
+one $`(n + 1)`-cell. Read on the cube $`I^{n+1}`, the characteristic map $`f` of the top cell
+({forward}`TauCeti.sphereTopCellCube`) sends the boundary of the cube to the pole
+({forward}`TauCeti.sphereTopCellCube_of_mem_boundary`). A path from the pole to the centre of the
+cell followed by the images of radial segments is a family of Moore paths from $`b` to the points
+$`f(d)` ({forward}`TauCeti.sphereTopCellPaths`), and the boundary of this cube of paths is a cycle
+$`y` of degree $`n` of the Moore loops at $`b` ({forward}`TauCeti.sphereBoundaryLoopCycle`): the
+loops swept out by the boundary of the top cell.
 
 The projection of the pullback of the based path fibration over the cube to the based path space
-induces isomorphisms `H_*(f^*P_b Sⁿ⁺¹, f^*P_b Sⁿ⁺¹|_{∂Iⁿ⁺¹}) ≅ H_*(P_b Sⁿ⁺¹, Ω_b Sⁿ⁺¹)`
-(`TauCeti.isIso_singularHomologyMap_toPathFromLoopPair_sphere`). It is the cellular computation of
-the skeletal filtration of a Serre fibration
-(`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`), for the CW structure of the
-sphere, whose `n`-skeleton is the pole. So the Wang map of the top cell is bijective
-(`TauCeti.bijective_wangMap_sphere`), and by its computation
-`TauCeti.wangMap_homologyπ_sphere`, right Pontryagin multiplication by `y` is an
-isomorphism `H_q(Ω Sⁿ⁺¹) ≅ H_{q+n}(Ω Sⁿ⁺¹)` of cubical homology with coefficients in any
-commutative ring, whenever `q + n ≥ 1`: it is onto
-(`TauCeti.exists_homologyπ_eq_mulCycles_sphereBoundaryLoopCycle`) and injective
-(`TauCeti.homologyπ_eq_zero_of_mulCycles_sphereBoundaryLoopCycle`).
+induces isomorphisms
+$`H_*(f^*P_b S^{n+1}, f^*P_b S^{n+1}|_{\partial I^{n+1}}) \cong H_*(P_b S^{n+1}, \Omega_b S^{n+1})`
+({forward}`TauCeti.isIso_singularHomologyMap_toPathFromLoopPair_sphere`). It is the cellular
+computation of the skeletal filtration of a Serre fibration
+({name}`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`), for the CW structure of the
+sphere, whose $`n`-skeleton is the pole. So the Wang map of the top cell is bijective
+({forward}`TauCeti.bijective_wangMap_sphere`), and by its computation
+{forward}`TauCeti.wangMap_homologyπ_sphere`, right Pontryagin multiplication by $`y` is an
+isomorphism $`H_q(\Omega S^{n+1}) \cong H_{q+n}(\Omega S^{n+1})` of cubical homology with
+coefficients in any commutative ring, whenever $`q + n \ge 1`: it is onto
+({forward}`TauCeti.exists_homologyπ_eq_mulCycles_sphereBoundaryLoopCycle`) and injective
+({forward}`TauCeti.homologyπ_eq_zero_of_mulCycles_sphereBoundaryLoopCycle`).
 
 This is the multiplicative form of the Wang sequence of the path fibration of a sphere, the input
-for the computation of the Pontryagin ring of `Ω Sⁿ⁺¹` as a polynomial ring on a class of degree
-`n`.
+for the computation of the Pontryagin ring of $`\Omega S^{n+1}` as a polynomial ring on a class of
+degree $`n`.
 
 ## Main definitions
 
-* `TauCeti.sphereTopCellCube`: the characteristic map of the top cell of `Sⁿ⁺¹`, on the cube.
-* `TauCeti.sphereTopCellPaths`: the family of paths from the pole to the points of the top cell.
-* `TauCeti.sphereBoundaryLoopCycle`: the cycle of loops swept out by the boundary of the top cell.
+* {forward}`TauCeti.sphereTopCellCube`: the characteristic map of the top cell of $`S^{n+1}`, on the
+  cube.
+* {forward}`TauCeti.sphereTopCellPaths`: the family of paths from the pole to the points of the top
+  cell.
+* {forward}`TauCeti.sphereBoundaryLoopCycle`: the cycle of loops swept out by the boundary of the
+  top cell.
 
 ## Main results
 
-* `TauCeti.isIso_singularHomologyMap_toPathFromLoopPair_sphere`: the pullback over the top cell
-  computes the homology of `(P_b Sⁿ⁺¹, Ω_b Sⁿ⁺¹)`.
-* `TauCeti.bijective_wangMap_sphere`: the Wang map of the top cell is bijective.
-* `TauCeti.wangMap_homologyπ_sphere`: the Wang map of the top cell is right multiplication by the
-  boundary loops, up to sign.
-* `TauCeti.exists_homologyπ_eq_mulCycles_sphereBoundaryLoopCycle`,
-  `TauCeti.homologyπ_eq_zero_of_mulCycles_sphereBoundaryLoopCycle`: right multiplication by the
-  boundary loops is onto and injective on homology.
+* {forward}`TauCeti.isIso_singularHomologyMap_toPathFromLoopPair_sphere`: the pullback over the top
+  cell computes the homology of $`(P_b S^{n+1}, \Omega_b S^{n+1})`.
+* {forward}`TauCeti.bijective_wangMap_sphere`: the Wang map of the top cell is bijective.
+* {forward}`TauCeti.wangMap_homologyπ_sphere`: the Wang map of the top cell is right multiplication
+  by the boundary loops, up to sign.
+* {forward}`TauCeti.exists_homologyπ_eq_mulCycles_sphereBoundaryLoopCycle`,
+  {forward}`TauCeti.homologyπ_eq_zero_of_mulCycles_sphereBoundaryLoopCycle`: right multiplication by
+  the boundary loops is onto and injective on homology.
 
 ## References
 
-* R. Bott, H. Samelson, *On the Pontryagin product in spaces of paths*, Comment. Math. Helv. 27
+* R. Bott, H. Samelson, _On the Pontryagin product in spaces of paths_, Comment. Math. Helv. 27
   (1953), 320–337.
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.C.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.C.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.2, Propositions 6.17 and 6.18.
 -/
@@ -75,8 +83,8 @@ namespace TauCeti
 
 variable {ι : Type} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1)
 
-/-- The characteristic map of the top cell of the CW structure on the unit sphere `Sⁿ⁺¹`, on the
-closed unit ball of `Fin (n + 1) → ℝ`. -/
+/-- The characteristic map of the top cell of the CW structure on the unit sphere $`S^{n+1}`, on the
+closed unit ball of {lean}`Fin (n + 1) → ℝ`. -/
 def sphereTopCellBall :
     C(closedBall (0 : Fin (n + 1) → ℝ) 1, sphere (0 : EuclideanSpace ℝ ι) 1) :=
   letI := TopCat.sphereRelCWComplex h
@@ -92,8 +100,8 @@ theorem sphereTopCellBall_apply (v : closedBall (0 : Fin (n + 1) → ℝ) 1) :
       sigmaCellMap (univ : Set (sphere (0 : EuclideanSpace ℝ ι) 1)) (n + 1) ⟨default, v⟩ :=
   (rfl)
 
-/-- The characteristic map of the top cell of the CW structure on the unit sphere `Sⁿ⁺¹`, read on
-the cube `Iⁿ⁺¹`. -/
+/-- The characteristic map of the top cell of the CW structure on the unit sphere $`S^{n+1}`, read
+on the cube $`I^{n+1}`. -/
 def sphereTopCellCube : C(Fin (n + 1) → I, sphere (0 : EuclideanSpace ℝ ι) 1) :=
   (sphereTopCellBall h).comp (cubeHomeomorphClosedBall (Fin (n + 1))).toContinuousMap
 
@@ -117,7 +125,7 @@ theorem sphereTopCellCube_of_mem_boundary {d : Fin (n + 1) → I} (hd : d ∈ Cu
       (sphere (0 : EuclideanSpace ℝ ι) 1))) (n + 1) default hmem
   rwa [TopCat.skeletonLT_sphereRelCWComplex h (by omega) le_rfl] at this
 
-/-- A Moore path from the pole to the centre of the top cell of `Sⁿ⁺¹`. -/
+/-- A Moore path from the pole to the centre of the top cell of $`S^{n+1}`. -/
 def sphereTopCellCenterPath :
     MoorePathBetween (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h)
       (sphereTopCellBall h ⟨0, mem_closedBall_self zero_le_one⟩) :=
@@ -128,8 +136,8 @@ def sphereTopCellCenterPath :
     (sphereTopCellBall h ⟨0, mem_closedBall_self zero_le_one⟩)
   ⟨p.toMoorePath, Path.source_toMoorePath p, Path.target_toMoorePath p⟩
 
-/-- The family of Moore paths from the pole of `Sⁿ⁺¹` to the points of its top cell: a fixed path
-to the centre of the cell followed by the image of a radial segment, read on the cube. -/
+/-- The family of Moore paths from the pole of $`S^{n+1}` to the points of its top cell: a fixed
+path to the centre of the cell followed by the image of a radial segment, read on the cube. -/
 def sphereTopCellPaths : C(Fin (n + 1) → I, MoorePath (sphere (0 : EuclideanSpace ℝ ι) 1)) :=
   (MoorePathPullback.radialPaths ((convex_closedBall 0 1).starConvex
     (mem_closedBall_self zero_le_one)) (mem_closedBall_self zero_le_one) (sphereTopCellBall h)
@@ -230,7 +238,7 @@ private theorem skeletonLT_eq_pole :
   TopCat.skeletonLT_sphereRelCWComplex h (by omega) le_rfl
 
 /-- The pair of consecutive stages of the skeletal filtration of the based path fibration of the
-sphere is the pair `(P_b Sⁿ⁺¹, Ω_b Sⁿ⁺¹)`. -/
+sphere is the pair $`(P_b S^{n+1}, \Omega_b S^{n+1})`. -/
 private def skeletonPairHom :
     letI := TopCat.sphereRelCWComplex h
     TopCat.preimageSkeletonPair (TopCat.ofHom (MoorePathFrom.endpoint _ (spherePolePoint h)))
@@ -286,9 +294,11 @@ private theorem toPathFromLoopPair_eq :
       (spherePolePoint h))) (C := (univ : Set (sphere (0 : EuclideanSpace ℝ ι) 1))) (n + 1)
         (topCellPullbackHomeomorph h ⟨(d, γ), hx⟩)).symm
 
-/-- **The projection of the pullback over the top cell is a relative homology isomorphism**: the
-map of pairs `(f^*P_b Sⁿ⁺¹, f^*P_b Sⁿ⁺¹|_{∂Iⁿ⁺¹}) ⟶ (P_b Sⁿ⁺¹, Ω_b Sⁿ⁺¹)`, for the characteristic
-map `f` of the top cell and the pole `b`, induces isomorphisms on relative singular homology. -/
+/-- *The projection of the pullback over the top cell is a relative homology isomorphism*: the map
+of pairs
+$`(f^*P_b S^{n+1}, f^*P_b S^{n+1}|_{\partial I^{n+1}}) \longrightarrow (P_b S^{n+1}, \Omega_b S^{n+1})`,
+for the characteristic map $`f` of the top cell and the pole $`b`, induces isomorphisms on relative
+singular homology. -/
 theorem isIso_singularHomologyMap_toPathFromLoopPair_sphere (k : Type) [Ring k] (i : ℕ) :
     IsIso (TopPair.singularHomologyMap (MoorePathPullback.toPathFromLoopPair
       (fun _ hd ↦ sphereTopCellCube_of_mem_boundary h hd)) (ModuleCat.of k k) i) := by
@@ -307,9 +317,10 @@ theorem isIso_singularHomologyMap_toPathFromLoopPair_sphere (k : Type) [Ring k] 
   rw [toPathFromLoopPair_eq, TopPair.singularHomologyMap_comp, TopPair.singularHomologyMap_comp]
   infer_instance
 
-/-- **The Wang map of the top cell of `Sⁿ⁺¹` is bijective** in every degree `q` with
-`q + n ≥ 1`: right Pontryagin multiplication by the cycle of loops swept out by the boundary of the
-top cell is an isomorphism `H_q(Ω Sⁿ⁺¹) ≅ H_{q+n}(Ω Sⁿ⁺¹)` of cubical homology. -/
+/-- *The Wang map of the top cell of $`S^{n+1}` is bijective* in every degree {lean}`q` with
+$`q + n \ge 1`: right Pontryagin multiplication by the cycle of loops swept out by the boundary of
+the top cell is an isomorphism $`H_q(\Omega S^{n+1}) \cong H_{q+n}(\Omega S^{n+1})` of cubical
+homology. -/
 theorem bijective_wangMap_sphere (k : Type) [CommRing k] (q : ℕ) (hq : q + n ≠ 0) :
     Function.Bijective (MoorePathPullback.wangMap
       (fun _ hd ↦ sphereTopCellCube_of_mem_boundary h hd) (sphereTopCellPaths h)
@@ -320,8 +331,8 @@ theorem bijective_wangMap_sphere (k : Type) [CommRing k] (q : ℕ) (hq : q + n �
 
 variable (k : Type) [CommRing k]
 
-/-- The cycle of Moore loops at the pole of `Sⁿ⁺¹` swept out by the boundary of its top cell: the
-boundary of the cube of paths `TauCeti.sphereTopCellPaths`. -/
+/-- The cycle of Moore loops at the pole of $`S^{n+1}` swept out by the boundary of its top cell:
+the boundary of the cube of paths {name}`TauCeti.sphereTopCellPaths`. -/
 def sphereBoundaryLoopCycle :
     ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h)))).cycles
@@ -330,16 +341,16 @@ def sphereBoundaryLoopCycle :
     (sphereTopCellPaths h) (source_sphereTopCellPaths h) (target_sphereTopCellPaths h) k
 
 /-- The cycle of boundary loops of the top cell is the cycle of boundary loops of the cube of
-paths `TauCeti.sphereTopCellPaths`. -/
+paths {name}`TauCeti.sphereTopCellPaths`. -/
 theorem sphereBoundaryLoopCycle_def :
     sphereBoundaryLoopCycle h k =
       MoorePathPullback.boundaryLoopCycle (fun _ hd ↦ sphereTopCellCube_of_mem_boundary h hd)
         (sphereTopCellPaths h) (source_sphereTopCellPaths h) (target_sphereTopCellPaths h) k :=
   (rfl)
 
-/-- **The Wang map of the top cell of `Sⁿ⁺¹` is right multiplication by its boundary loops**, up to
-the sign `(-1) ^ q`: it sends the class of a cycle `z` of degree `q` to `(-1) ^ q [z · y]`, where
-`y` is `TauCeti.sphereBoundaryLoopCycle`. -/
+/-- *The Wang map of the top cell of $`S^{n+1}` is right multiplication by its boundary loops*, up
+to the sign $`(-1)^q`: it sends the class of a cycle {lean}`z` of degree {lean}`q` to
+$`(-1)^q [z \cdot y]`, where $`y` is {name}`TauCeti.sphereBoundaryLoopCycle`. -/
 theorem wangMap_homologyπ_sphere (q : ℕ)
     (z : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h)))).cycles
@@ -353,9 +364,10 @@ theorem wangMap_homologyπ_sphere (q : ℕ)
         (NormalizedCubicalChain.mulCycles k z (sphereBoundaryLoopCycle h k)) := by
   rw [MoorePathPullback.wangMap_homologyπ, sphereBoundaryLoopCycle_def]
 
-/-- **Right multiplication by the boundary loops of the top cell is onto** the homology of
-`Ω Sⁿ⁺¹` in positive degrees: every cycle `w` of degree `q + n ≥ 1` is homologous to `z · y` for a
-cycle `z` of degree `q`, where `y` is `TauCeti.sphereBoundaryLoopCycle`. -/
+/-- *Right multiplication by the boundary loops of the top cell is onto* the homology of
+$`\Omega S^{n+1}` in positive degrees: every cycle {lean}`w` of degree $`q + n \ge 1` is homologous
+to $`z \cdot y` for a cycle $`z` of degree {lean}`q`, where $`y` is
+{name}`TauCeti.sphereBoundaryLoopCycle`. -/
 theorem exists_homologyπ_eq_mulCycles_sphereBoundaryLoopCycle (q : ℕ) (hq : q + n ≠ 0)
     (w : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h)))).cycles
@@ -380,9 +392,9 @@ theorem exists_homologyπ_eq_mulCycles_sphereBoundaryLoopCycle (q : ℕ) (hq : q
     (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h)))).homologyπ (q + n)).hom w), ← ha,
     hsq]
 
-/-- **Right multiplication by the boundary loops of the top cell is injective** on the homology of
-`Ω Sⁿ⁺¹` in degrees `q` with `q + n ≥ 1`: if `z · y` is a boundary, so is `z`, where `y` is
-`TauCeti.sphereBoundaryLoopCycle`. -/
+/-- *Right multiplication by the boundary loops of the top cell is injective* on the homology of
+$`\Omega S^{n+1}` in degrees {lean}`q` with $`q + n \ge 1`: if $`z \cdot y` is a boundary, so is
+{lean}`z`, where $`y` is {name}`TauCeti.sphereBoundaryLoopCycle`. -/
 theorem homologyπ_eq_zero_of_mulCycles_sphereBoundaryLoopCycle (q : ℕ) (hq : q + n ≠ 0)
     (z : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h)))).cycles

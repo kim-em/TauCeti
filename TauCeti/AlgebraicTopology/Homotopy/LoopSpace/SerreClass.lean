@@ -13,49 +13,53 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.PathComponent
 public import TauCeti.Topology.Homotopy.MappingPath.PathFibration
 public import TauCeti.Topology.PathComponent
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of a space modulo a Serre class, from that of its loop space
 
-Let `Y` be a path-connected space with trivial fundamental group at `y`, let `P` be a Serre class of
-`R`-modules, and let `Q ≤ P` be a property containing zero and closed under isomorphisms and
+Let $`Y` be a path-connected space with trivial fundamental group at $`y`, let $`P` be a Serre class
+of $`R`-modules, and let $`Q \le P` be a property containing zero and closed under isomorphisms and
 direct sums, such as the modules killed by a fixed integer inside the Serre class of modules killed
-by some power of it. If the homology of the loop space `Ω Y y` lies in `Q` in the positive degrees
-up to `k`, then the homology of `Y` in the positive degree `k` lies in `P`
-(`TauCeti.prop_singularHomology_of_prop_loopSpace`). This is the comparison theorem modulo a Serre
-class (`TauCeti.TopCat.prop_singularHomology_of_contractibleSpace`) for the based path fibration of
-`Y`: its total space, the paths ending at `y`, is contractible, and its fibres are homotopy
-equivalent to `Ω Y y`, which is path connected because `π₁(Y, y)` is trivial.
+by some power of it. If the homology of the loop space $`\Omega Y y` lies in $`Q` in the positive
+degrees up to $`k`, then the homology of $`Y` in the positive degree $`k` lies in $`P`
+({forward}`TauCeti.prop_singularHomology_of_prop_loopSpace`). This is the comparison theorem modulo
+a Serre class ({name}`TauCeti.TopCat.prop_singularHomology_of_contractibleSpace`) for the based path
+fibration of $`Y`: its total space, the paths ending at $`y`, is contractible, and its fibres are
+homotopy equivalent to $`\Omega Y y`, which is path connected because $`\pi_1(Y, y)` is trivial.
 
-The application is to the space `Ω₀X` of contractible loops of a pointed space `(X, x)`, the path
-component of the constant loop in `Ω X x`. Its loop space is the double loop space
-`Ω (Ω X x) (Path.refl x)` (`Path.subtypeHomeomorphOfPathComponentSubset`), and its fundamental
-group is `π₂(X, x)`. So when `π₂(X, x)` is trivial, a property of the homology of the double loop
-space modulo `Q` passes to the homology of `Ω₀X` modulo `P`
-(`TauCeti.prop_singularHomology_pathComponent_refl_of_prop_doubleLoopSpace`). For the integers and
-a natural number `d`: if `d` kills the integral homology of `Ω²X` in the positive degrees up to
-`k`, then some power of `d` kills `Hₖ(Ω₀X; ℤ)`
-(`TauCeti.exists_pow_smul_eq_zero_singularHomology_pathComponent_refl`).
+The application is to the space $`\Omega_0X` of contractible loops of a pointed space $`(X, x)`, the
+path component of the constant loop in $`\Omega X x`. Its loop space is the double loop space
+$`\Omega(\Omega X x, \operatorname{refl}(x))` ({name}`Path.subtypeHomeomorphOfPathComponentSubset`),
+and its fundamental group is $`\pi_2(X, x)`. So when $`\pi_2(X, x)` is trivial, a property of the
+homology of the double loop space modulo $`Q` passes to the homology of $`\Omega_0X` modulo $`P`
+({forward}`TauCeti.prop_singularHomology_pathComponent_refl_of_prop_doubleLoopSpace`). For the
+integers and a natural number $`d`: if $`d` kills the integral homology of $`\Omega^2X` in the
+positive degrees up to $`k`, then some power of $`d` kills $`H_k(\Omega_0X; \mathbb{Z})`
+({forward}`TauCeti.exists_pow_smul_eq_zero_singularHomology_pathComponent_refl`).
 
 This is the spectral-sequence step in the proof of the second part of Proposition 5.11 of
-Barraud–Damian–Humilière–Oancea. There, if the reduced homology of `Ω²Q`, which is the kernel of
-`i_{Q*}`, were killed by `d`, the Leray–Serre spectral sequence of the path-loop fibration
-`Ω²Q → P Ω₀Q → Ω₀Q` would make every `Hₗ(Ω₀Q; ℤ)` killed by a power of `d`. Here the comparison
-theorem modulo a Serre class replaces the spectral sequence.
+Barraud–Damian–Humilière–Oancea. There, if the reduced homology of $`\Omega^2Q`, which is the kernel
+of $`i_{Q^*}`, were killed by $`d`, the Leray–Serre spectral sequence of the path-loop fibration
+$`\Omega^2Q \to P \Omega_0Q \to \Omega_0Q` would make every $`H_l(\Omega_0Q; \mathbb{Z})` killed by
+a power of $`d`. Here the comparison theorem modulo a Serre class replaces the spectral sequence.
 
 ## Main results
 
-* `TauCeti.prop_singularHomology_of_prop_loopSpace`: for a path-connected space with trivial
-  fundamental group, homology of the loop space in `Q` gives homology of the space in `P`.
-* `TauCeti.prop_singularHomology_pathComponent_refl_of_prop_doubleLoopSpace`: if `π₂(X, x)` is
-  trivial, homology of `Ω²X` in `Q` gives homology of the contractible loops `Ω₀X` in `P`.
-* `TauCeti.exists_pow_smul_eq_zero_singularHomology_pathComponent_refl`: if `π₂(X, x)` is trivial
-  and `d` kills the integral homology of `Ω²X` in the positive degrees up to `k`, then some power
-  of `d` kills `Hₖ(Ω₀X; ℤ)`.
+* {forward}`TauCeti.prop_singularHomology_of_prop_loopSpace`: for a path-connected space with
+  trivial fundamental group, homology of the loop space in $`Q` gives homology of the space in $`P`.
+* {forward}`TauCeti.prop_singularHomology_pathComponent_refl_of_prop_doubleLoopSpace`: if
+  $`\pi_2(X, x)` is trivial, homology of $`\Omega^2X` in $`Q` gives homology of the contractible
+  loops $`\Omega_0X` in $`P`.
+* {forward}`TauCeti.exists_pow_smul_eq_zero_singularHomology_pathComponent_refl`: if $`\pi_2(X, x)`
+  is trivial and $`d` kills the integral homology of $`\Omega^2X` in the positive degrees up to
+  $`k`, then some power of $`d` kills $`H_k(\Omega_0X; \mathbb{Z})`.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Chapter I.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, proof of Proposition 5.11.
@@ -78,11 +82,12 @@ variable {R : Type u} [Ring R] (P Q : ObjectProperty (ModuleCat.{u} R)) [P.IsSer
   [Q.IsClosedUnderIsomorphisms] [Q.ContainsZero]
   [∀ J : Type u, Q.IsClosedUnderColimitsOfShape (Discrete J)]
 
-/-- **The homology of a simply connected space modulo a Serre class, from its loop space.** Let `P`
-be a Serre class of `R`-modules and `Q ≤ P` a property containing zero and closed under
-isomorphisms and direct sums. Let `Y` be a path-connected space with trivial fundamental group at
-`y`. If the `R`-homology of the loop space `Ω Y y` lies in `Q` in the positive degrees `q ≤ k`, then
-the `R`-homology of `Y` in the positive degree `k` lies in `P`. -/
+/-- *The homology of a simply connected space modulo a Serre class, from its loop space.* Let
+{lean}`P` be a Serre class of {lean}`R`-modules and $`Q \le P` a property containing zero and closed
+under isomorphisms and direct sums. Let {lean}`Y` be a path-connected space with trivial fundamental
+group at {lean}`y`. If the {lean}`R`-homology of the loop space {lean}`Ω Y y` lies in {lean}`Q` in
+the positive degrees $`q \le k`, then the {lean}`R`-homology of {lean}`Y` in the positive degree
+{lean}`k` lies in {lean}`P`. -/
 theorem prop_singularHomology_of_prop_loopSpace (hQP : Q ≤ P) {Y : Type u} [TopologicalSpace Y]
     [PathConnectedSpace Y] (y : Y) (hY : Subsingleton (π_ 1 Y y)) {k : ℕ} (hk : k ≠ 0)
     (hΩ : ∀ q, q ≠ 0 → q ≤ k → Q (((singularHomologyFunctor (ModuleCat.{u} R) q).obj
@@ -102,12 +107,13 @@ theorem prop_singularHomology_of_prop_loopSpace (hQP : Q ≤ P) {Y : Type u} [To
     (fun b ↦ (e b).symm.pathConnectedSpace)
     fun b q hq hqk ↦ Q.prop_of_iso ((e b).singularHomologyIso _ q).symm (hΩ q hq hqk)
 
-/-- **The homology of the contractible loops modulo a Serre class, from the double loop space.**
-Let `P` be a Serre class of `R`-modules and `Q ≤ P` a property containing zero and closed under
-isomorphisms and direct sums. Let `(X, x)` be a pointed space with `π₂(X, x)` trivial. If the
-`R`-homology of the double loop space `Ω (Ω X x) (Path.refl x)` lies in `Q` in the positive degrees
-`q ≤ k`, then the `R`-homology in the positive degree `k` of the contractible loops `Ω₀X`, the path
-component of the constant loop in `Ω X x`, lies in `P`. -/
+/-- *The homology of the contractible loops modulo a Serre class, from the double loop space.* Let
+{lean}`P` be a Serre class of {lean}`R`-modules and $`Q \le P` a property containing zero and closed
+under isomorphisms and direct sums. Let $`(X, x)` be a pointed space with $`\pi_2(X, x)` trivial. If
+the {lean}`R`-homology of the double loop space {lean}`Ω (Ω X x) (Path.refl x)` lies in {lean}`Q` in
+the positive degrees $`q \le k`, then the {lean}`R`-homology in the positive degree {lean}`k` of the
+contractible loops $`\Omega_0X`, the path component of the constant loop in {lean}`Ω X x`, lies in
+{lean}`P`. -/
 theorem prop_singularHomology_pathComponent_refl_of_prop_doubleLoopSpace (hQP : Q ≤ P)
     {X : Type u} [TopologicalSpace X] (x : X) (hX : Subsingleton (π_ 2 X x)) {k : ℕ} (hk : k ≠ 0)
     (hΩ : ∀ q, q ≠ 0 → q ≤ k → Q (((singularHomologyFunctor (ModuleCat.{u} R) q).obj
@@ -130,11 +136,11 @@ theorem prop_singularHomology_pathComponent_refl_of_prop_doubleLoopSpace (hQP : 
 
 end General
 
-/-- **A power of `d` kills the homology of the contractible loops.** Let `(X, x)` be a pointed space
-with `π₂(X, x)` trivial, and `d` a natural number which kills the integral homology of the double
-loop space `Ω (Ω X x) (Path.refl x)` in every positive degree `q ≤ k`. Then some power of `d` kills
-the integral homology in the positive degree `k` of the contractible loops `Ω₀X`, the path component
-of the constant loop in `Ω X x`. -/
+/-- *A power of {lean}`d` kills the homology of the contractible loops.* Let $`(X, x)` be a pointed
+space with $`\pi_2(X, x)` trivial, and {lean}`d` a natural number which kills the integral homology
+of the double loop space {lean}`Ω (Ω X x) (Path.refl x)` in every positive degree $`q \le k`. Then
+some power of {lean}`d` kills the integral homology in the positive degree {lean}`k` of the
+contractible loops $`\Omega_0X`, the path component of the constant loop in {lean}`Ω X x`. -/
 theorem exists_pow_smul_eq_zero_singularHomology_pathComponent_refl {X : Type} [TopologicalSpace X]
     (x : X) (hX : Subsingleton (π_ 2 X x)) (d : ℕ) {k : ℕ} (hk : k ≠ 0)
     (hΩ : ∀ q, q ≠ 0 → q ≤ k → ∀ z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj

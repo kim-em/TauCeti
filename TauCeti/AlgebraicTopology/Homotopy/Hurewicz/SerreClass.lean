@@ -16,82 +16,90 @@ import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Basic
 import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 import TauCeti.AlgebraicTopology.Singular.Cubical.Based.Retraction
 import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre's Hurewicz theorem modulo a class
 
-**Theorem** (Serre). Let `P` be a Serre class of abelian groups and `Y` a simply connected space
-whose homotopy groups `πᵢ(Y)` lie in `P` for `2 ≤ i ≤ k`. Then the integral homology groups
-`Hᵢ(Y; ℤ)` lie in `P` for `1 ≤ i ≤ k`
-(`TauCeti.prop_singularHomology_of_prop_homotopyGroup`), and the Hurewicz map
-`πₖ₊₁(Y) → Hₖ₊₁(Y; ℤ)` is an isomorphism modulo `P`: its kernel and cokernel lie in `P`
-(`TauCeti.isoModSerre_hurewiczModuleCatHom_of_prop_homotopyGroup`). This is Serre's Hurewicz
-theorem modulo a class: its direction "homotopy in `P` implies homology in `P`" (Theorem 5.12 of
-Barraud–Damian–Humilière–Oancea) and its comparison of `πₖ₊₁` with `Hₖ₊₁`. No finite generation
-and no CW structure is assumed. For the class of torsion groups: a simply connected space with
-torsion homotopy groups through degree `k` has torsion integral homology through degree `k`
-(`TauCeti.isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup`), and its Hurewicz map in
-degree `k + 1` has torsion kernel and cokernel
-(`TauCeti.isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup`). The Hurewicz map is
-read as a morphism of `ModuleCat ℤ` (`HomotopyGroup.hurewiczModuleCatHom`), so that being an
-isomorphism modulo `P` is Mathlib's `CategoryTheory.ObjectProperty.isoModSerre`.
+*Theorem* (Serre). Let $`P` be a Serre class of abelian groups and $`Y` a simply connected space
+whose homotopy groups $`\pi_i(Y)` lie in $`P` for $`2 \le i \le k`. Then the integral homology
+groups $`H_i(Y; \mathbb{Z})` lie in $`P` for $`1 \le i \le k`
+({forward}`TauCeti.prop_singularHomology_of_prop_homotopyGroup`), and the Hurewicz map
+$`\pi_{k+1}(Y) \to H_{k+1}(Y; \mathbb{Z})` is an isomorphism modulo $`P`: its kernel and cokernel
+lie in $`P` ({forward}`TauCeti.isoModSerre_hurewiczModuleCatHom_of_prop_homotopyGroup`). This is
+Serre's Hurewicz theorem modulo a class: its direction "homotopy in $`P` implies homology in $`P`"
+(Theorem 5.12 of Barraud–Damian–Humilière–Oancea) and its comparison of $`\pi_{k+1}` with
+$`H_{k+1}`. No finite generation and no CW structure is assumed. For the class of torsion groups: a
+simply connected space with torsion homotopy groups through degree $`k` has torsion integral
+homology through degree $`k`
+({forward}`TauCeti.isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup`), and its Hurewicz
+map in degree $`k + 1` has torsion kernel and cokernel
+({forward}`TauCeti.isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup`). The Hurewicz
+map is read as a morphism of {lean}`ModuleCat ℤ` ({name}`HomotopyGroup.hurewiczModuleCatHom`), so
+that being an isomorphism modulo $`P` is Mathlib's
+{name}`CategoryTheory.ObjectProperty.isoModSerre`.
 
-The class must satisfy Serre's axiom on Eilenberg--Mac Lane spaces: a `K(G, n)` space with `G ∈ P`
-has its positive-degree homology in `P`. As in the comparison theorem for Serre fibrations modulo a
-class (`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_prop_fiber`), the homology of the fibres
-is asked to lie in a property `Q ≤ P` closed under direct sums
-(`CategoryTheory.ObjectProperty.SatisfiesEilenbergMacLaneAxiom`). Only finitely many degrees matter:
-`1, …, k` for the homology statement and `1, …, k + 1` for the Hurewicz comparison in degree
-`k + 1`. `Q` may be chosen separately for each `G` and `n`, so `P` need not be closed under infinite
-direct sums. For the groups annihilated by some power of `d`, `Q` can be the groups annihilated by a
-single power `dᴺ`: all `K(G, n + 1)` spaces have isomorphic homology, so in finitely many degrees
-(`1, …, k` or `1, …, k + 1`) it is annihilated by one power of `d` as soon as each degree lies in
-the class. When `P` itself is closed under direct sums, the axiom for `K(G, 1)` spaces implies it
-for all `K(G, n)`, through the based path fibrations `K(G, n) → E → K(G, n + 1)` with contractible
-total space (`TauCeti.IsEilenbergMacLaneSpace.prop_singularHomology_of_one`).
+The class must satisfy Serre's axiom on Eilenberg--Mac Lane spaces: a $`K(G, n)` space with
+$`G \in P` has its positive-degree homology in $`P`. As in the comparison theorem for Serre
+fibrations modulo a class ({name}`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_prop_fiber`),
+the homology of the fibres is asked to lie in a property $`Q \le P` closed under direct sums
+({name}`CategoryTheory.ObjectProperty.SatisfiesEilenbergMacLaneAxiom`). Only finitely many degrees
+matter: $`1, \ldots, k` for the homology statement and $`1, \ldots, k + 1` for the Hurewicz
+comparison in degree $`k + 1`. $`Q` may be chosen separately for each $`G` and $`n`, so $`P` need
+not be closed under infinite direct sums. For the groups annihilated by some power of $`d`, $`Q` can
+be the groups annihilated by a single power $`d^N`: all $`K(G, n + 1)` spaces have isomorphic
+homology, so in finitely many degrees ($`1, \ldots, k` or $`1, \ldots, k + 1`) it is annihilated by
+one power of $`d` as soon as each degree lies in the class. When $`P` itself is closed under direct
+sums, the axiom for $`K(G, 1)` spaces implies it for all $`K(G, n)`, through the based path
+fibrations $`K(G, n) \to E \to K(G, n + 1)` with contractible total space
+({name}`TauCeti.IsEilenbergMacLaneSpace.prop_singularHomology_of_one`).
 
 The proof climbs the Whitehead tower.
 
-* **Top of the tower.** A `k`-connected space has no homology in the positive degrees at most
-  `k` (`TauCeti.isZero_singularHomologyFunctor_of_subsingleton_homotopyGroup`).
-* **One step down.** If `Z` is `(n - 1)`-connected, `n ≥ 2`, the `n`-connected cover
-  `Z⟨n⟩ → Z` is a fibration with `K(πₙ Z, n - 1)` fibres
-  (`TauCeti.isEilenbergMacLaneSpace_fiber_nConnectedCoverProj`). When the homology of these
-  fibres lies in `Q ≤ P`, it is an isomorphism on homology modulo `P`, so the homology of `Z` lies
-  in `P` wherever that of `Z⟨n⟩` does (`TauCeti.prop_singularHomology_of_nConnectedCover`). The
-  induction supplies such a `Q` because `πₙ Z ∈ P`.
-* **The induction.** `Z⟨n⟩` is `n`-connected and has the homotopy groups of `Z` above `n`. Each
-  stage is replaced by its CW approximation, which is Hausdorff and changes neither homotopy nor
-  homology.
+* *Top of the tower.* A $`k`-connected space has no homology in the positive degrees at most
+  $`k` ({name}`TauCeti.isZero_singularHomologyFunctor_of_subsingleton_homotopyGroup`).
+* *One step down.* If $`Z` is $`(n - 1)`-connected, $`n \ge 2`, the $`n`-connected cover
+  $`Z\langle n\rangle \to Z` is a fibration with $`K(\pi_n Z, n - 1)` fibres
+  ({name}`TauCeti.isEilenbergMacLaneSpace_fiber_nConnectedCoverProj`). When the homology of these
+  fibres lies in $`Q \le P`, it is an isomorphism on homology modulo $`P`, so the homology of $`Z`
+  lies in $`P` wherever that of $`Z\langle n\rangle` does
+  ({forward}`TauCeti.prop_singularHomology_of_nConnectedCover`). The induction supplies such a $`Q`
+  because $`\pi_n Z \in P`.
+* *The induction.* $`Z\langle n\rangle` is $`n`-connected and has the homotopy groups of $`Z` above
+  $`n`. Each stage is replaced by its CW approximation, which is Hausdorff and changes neither
+  homotopy nor homology.
 
-The comparison climbs the same tower. Each projection `Z⟨n⟩ → Z` with `n ≤ k` is bijective on
-`πₖ₊₁` and an isomorphism modulo `P` on `Hₖ₊₁`, and the Hurewicz map is natural, so the Hurewicz
-map of `Z` is an isomorphism modulo `P` as soon as that of `Z⟨n⟩` is. At the top of the tower the
-stage is `k`-connected and the ordinary Hurewicz theorem
-(`HomotopyGroup.hurewiczAddEquiv`) makes the Hurewicz map an isomorphism.
+The comparison climbs the same tower. Each projection $`Z\langle n\rangle \to Z` with $`n \le k` is
+bijective on $`\pi_{k+1}` and an isomorphism modulo $`P` on $`H_{k+1}`, and the Hurewicz map is
+natural, so the Hurewicz map of $`Z` is an isomorphism modulo $`P` as soon as that of
+$`Z\langle n\rangle` is. At the top of the tower the stage is $`k`-connected and the ordinary
+Hurewicz theorem ({name}`HomotopyGroup.hurewiczAddEquiv`) makes the Hurewicz map an isomorphism.
 
 The converse direction, from homology to homotopy, is not treated here.
 
 ## Main results
 
-* `TauCeti.prop_singularHomology_of_nConnectedCover`: one step down the Whitehead tower.
-* `TauCeti.prop_singularHomology_of_prop_homotopyGroup`: Serre's theorem, homotopy groups in `P`
-  through degree `k` give homology in `P` through degree `k`.
-* `TauCeti.isoModSerre_hurewiczModuleCatHom_of_prop_homotopyGroup`: Serre's theorem, homotopy
-  groups in `P` through degree `k` make the Hurewicz map in degree `k + 1` an isomorphism
-  modulo `P`.
-* `TauCeti.satisfiesEilenbergMacLaneAxiom_isTorsion`: the torsion groups satisfy the axiom in
-  every degree.
-* `TauCeti.isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup`: torsion homotopy groups
-  through degree `k` give torsion homology through degree `k`.
-* `TauCeti.isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup`: torsion homotopy
-  groups through degree `k` make the Hurewicz map in degree `k + 1` an isomorphism modulo torsion.
+* {forward}`TauCeti.prop_singularHomology_of_nConnectedCover`: one step down the Whitehead tower.
+* {forward}`TauCeti.prop_singularHomology_of_prop_homotopyGroup`: Serre's theorem, homotopy groups
+  in $`P` through degree $`k` give homology in $`P` through degree $`k`.
+* {forward}`TauCeti.isoModSerre_hurewiczModuleCatHom_of_prop_homotopyGroup`: Serre's theorem,
+  homotopy groups in $`P` through degree $`k` make the Hurewicz map in degree $`k + 1` an
+  isomorphism modulo $`P`.
+* {forward}`TauCeti.satisfiesEilenbergMacLaneAxiom_isTorsion`: the torsion groups satisfy the axiom
+  in every degree.
+* {forward}`TauCeti.isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup`: torsion homotopy
+  groups through degree $`k` give torsion homology through degree $`k`.
+* {forward}`TauCeti.isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup`: torsion
+  homotopy groups through degree $`k` make the Hurewicz map in degree $`k + 1` an isomorphism modulo
+  torsion.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294.
-* A. Hatcher, *Spectral Sequences in Algebraic Topology*, Chapter 1 (Serre classes).
+* A. Hatcher, _Spectral Sequences in Algebraic Topology_, Chapter 1 (Serre classes).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Theorem 5.12.
 -/
@@ -111,10 +119,11 @@ namespace TauCeti
 variable (P Q : ObjectProperty (ModuleCat.{0} ℤ)) [P.IsSerreClass] [Q.IsClosedUnderIsomorphisms]
   [Q.ContainsZero] [∀ J : Type, Q.IsClosedUnderColimitsOfShape (Discrete J)]
 
-/-- **One step down the Whitehead tower.** Let `X` be a Hausdorff path-connected space whose
-homotopy groups `πⱼ` vanish for `1 ≤ j < m + 2`, and suppose that the homology in degrees
-`1, …, i` of every `K(πₘ₊₂(X), m + 1)` space lies in `Q ≤ P`. Then the homology `Hᵢ(X; ℤ)`
-lies in `P` whenever the homology of the `(m + 2)`-connected cover `X⟨m + 2⟩` does. -/
+/-- *One step down the Whitehead tower.* Let {lean}`X` be a Hausdorff path-connected space whose
+homotopy groups $`\pi_j` vanish for $`1 \le j < m + 2`, and suppose that the homology in degrees
+$`1, \ldots, i` of every $`K(\pi_{m+2}(X), m + 1)` space lies in $`Q \le P`. Then the homology
+$`H_i(X; \mathbb{Z})` lies in {lean}`P` whenever the homology of the $`(m + 2)`-connected cover
+$`X\langle m + 2\rangle` does. -/
 theorem prop_singularHomology_of_nConnectedCover (hQP : Q ≤ P) (X : TopCat.{0}) [T2Space X]
     [PathConnectedSpace X] (x : X) (m i : ℕ)
     (hX : ∀ k, k ≠ 0 → k < m + 2 → Subsingleton (π_ k X x))
@@ -139,10 +148,10 @@ theorem prop_singularHomology_of_nConnectedCover (hQP : Q ≤ P) (X : TopCat.{0}
 
 /-! ### The induction -/
 
-/-- **Hausdorff models.** The CW approximation of a path-connected space `Z` is a Hausdorff
-path-connected space with the homotopy groups of `Z`
-(`TauCeti.cwApproximationHomotopyGroupMulEquiv`), and its map to `Z` is an isomorphism on integral
-homology. -/
+/-- *Hausdorff models.* The CW approximation of a path-connected space {lean}`Z` is a Hausdorff
+path-connected space with the homotopy groups of {lean}`Z`
+({name}`TauCeti.cwApproximationHomotopyGroupMulEquiv`), and its map to {lean}`Z` is an isomorphism
+on integral homology. -/
 private theorem cwApproximation_pathConnectedSpace_and_isIso {Z : Type} [TopologicalSpace Z]
     [PathConnectedSpace Z] (z : Z) :
     PathConnectedSpace (cwApproximation (TopCat.of Z) z) ∧ ∀ i,
@@ -152,9 +161,9 @@ private theorem cwApproximation_pathConnectedSpace_and_isIso {Z : Type} [Topolog
   exact ⟨hf.pathConnectedSpace_iff.2 inferInstance,
     fun i ↦ hf.isIso_singularHomologyMap (ModuleCat.of ℤ ℤ) i⟩
 
-/-- A statement about the homology of a path-connected space `Z` holds as soon as it holds for
-every Hausdorff path-connected space with the homotopy groups of `Z`: its CW approximation is such
-a space, with the homology of `Z`. -/
+/-- A statement about the homology of a path-connected space {lean}`Z` holds as soon as it holds for
+every Hausdorff path-connected space with the homotopy groups of {lean}`Z`: its CW approximation is
+such a space, with the homology of {lean}`Z`. -/
 private theorem prop_singularHomology_of_cwApproximation {Z : Type} [TopologicalSpace Z]
     [PathConnectedSpace Z] (z : Z) (i : ℕ)
     (h : ∀ (X : TopCat.{0}) [T2Space X] [PathConnectedSpace X] (x₀ : X),
@@ -169,9 +178,9 @@ private theorem prop_singularHomology_of_cwApproximation {Z : Type} [Topological
     (h _ (cwApproximationBasepoint (TopCat.of Z) z) fun j _ ↦
       ⟨cwApproximationHomotopyGroupMulEquiv (TopCat.of Z) z j⟩)
 
-/-- **Passing to a model.** If the homotopy groups of `X` in positive degrees are isomorphic to
-those of `Z`, then `X` is `(j + 1)`-connected and has its homotopy groups `π_{i + 2}` in `P` for
-`j ≤ i` and `i + 2 ≤ k` as soon as `Z` does. -/
+/-- *Passing to a model.* If the homotopy groups of {lean}`X` in positive degrees are isomorphic to
+those of {lean}`Z`, then {lean}`X` is $`(j + 1)`-connected and has its homotopy groups
+$`\pi_{i + 2}` in {lean}`P` for $`j \le i` and $`i + 2 \le k` as soon as {lean}`Z` does. -/
 private theorem subsingleton_and_prop_homotopyGroup_of_mulEquiv {X Z : Type} [TopologicalSpace X]
     [TopologicalSpace Z] {x : X} {z : Z} (e : ∀ i [NeZero i], Nonempty (π_ i X x ≃* π_ i Z z))
     {j k : ℕ} (hZ : ∀ i, i ≠ 0 → i < j + 2 → Subsingleton (π_ i Z z))
@@ -185,9 +194,10 @@ private theorem subsingleton_and_prop_homotopyGroup_of_mulEquiv {X Z : Type} [To
   · exact P.prop_of_iso (LinearEquiv.toModuleIso (e (i + 2)).some.toAdditive.toIntLinearEquiv).symm
       (hπ i hji hik)
 
-/-- **The next stage of the tower.** The `(j + 2)`-connected cover of a Hausdorff path-connected
-space `X` is `(j + 2)`-connected, and has its homotopy groups `π_{i + 2}` in `P` for `j < i` and
-`i + 2 ≤ k` as soon as `X` has them in `P` for `j ≤ i` and `i + 2 ≤ k`. -/
+/-- *The next stage of the tower.* The $`(j + 2)`-connected cover of a Hausdorff path-connected
+space {lean}`X` is $`(j + 2)`-connected, and has its homotopy groups $`\pi_{i + 2}` in {lean}`P` for
+$`j < i` and $`i + 2 \le k` as soon as {lean}`X` has them in {lean}`P` for $`j \le i` and
+$`i + 2 \le k`. -/
 private theorem subsingleton_and_prop_homotopyGroup_nConnectedCover (X : TopCat.{0}) [T2Space X]
     [PathConnectedSpace X] (x₀ : X) {j k : ℕ}
     (hπ : ∀ i, j ≤ i → i + 2 ≤ k → P (ModuleCat.of ℤ (Additive (π_ (i + 2) X x₀)))) :
@@ -201,10 +211,10 @@ private theorem subsingleton_and_prop_homotopyGroup_nConnectedCover (X : TopCat.
       (nConnectedCoverHomotopyGroupMulEquiv (j + 2) X x₀ (i + 2)
         (by omega)).toAdditive.toIntLinearEquiv).symm (hπ i (by omega) hik)⟩
 
-/-- The induction along the Whitehead tower: for an `(n + 1)`-connected space whose homotopy
-groups `π_{j + 2}` lie in `P` for `n ≤ j` and `j + 2 ≤ k`, the homology `Hᵢ` lies in `P` for
-`0 < i ≤ k`. The number of homotopy groups still to be killed is `d = k - n`, by induction on
-`d`. -/
+/-- The induction along the Whitehead tower: for an $`(n + 1)`-connected space whose homotopy groups
+$`\pi_{j + 2}` lie in {lean}`P` for $`n \le j` and $`j + 2 \le k`, the homology $`H_i` lies in
+{lean}`P` for $`0 < i \le k`. The number of homotopy groups still to be killed is $`d = k - n`, by
+induction on {lean}`d`. -/
 private theorem prop_singularHomology_of_add (k : ℕ)
     (hK : P.SatisfiesEilenbergMacLaneAxiom k) (d : ℕ) :
     ∀ (n : ℕ) {Z : Type} [TopologicalSpace Z] [PathConnectedSpace Z] (z : Z),
@@ -241,11 +251,12 @@ private theorem prop_singularHomology_of_add (k : ℕ)
       (fun Z' _ z' hZ' q hq hqi ↦ hQ Z' z' hZ' q hq (hqi.trans hik)) ?_
     exact ih (n + 1) _ (by omega) hC hπC i hi0 hik
 
-/-- **Serre's Hurewicz theorem modulo a class, from homotopy to homology.** Let `P` be a Serre
-class of abelian groups such that for every `G ∈ P` and `n ≥ 1` there is a property `Q ≤ P`
-closed under isomorphisms and direct sums containing the integral homology in degrees `1, …, k`
-of every `K(G, n)` space. Let `Y` be a simply connected space whose homotopy groups `πᵢ(Y)` lie
-in `P` for `2 ≤ i ≤ k`. Then `Hᵢ(Y; ℤ)` lies in `P` for `1 ≤ i ≤ k`. -/
+/-- *Serre's Hurewicz theorem modulo a class, from homotopy to homology.* Let {lean}`P` be a Serre
+class of abelian groups such that for every $`G \in P` and $`n \ge 1` there is a property $`Q \le P`
+closed under isomorphisms and direct sums containing the integral homology in degrees
+$`1, \ldots, k` of every $`K(G, n)` space. Let {lean}`Y` be a simply connected space whose homotopy
+groups $`\pi_i(Y)` lie in {lean}`P` for $`2 \le i \le k`. Then $`H_i(Y; \mathbb{Z})` lies in
+{lean}`P` for $`1 \le i \le k`. -/
 theorem prop_singularHomology_of_prop_homotopyGroup (k : ℕ)
     (hK : P.SatisfiesEilenbergMacLaneAxiom k)
     {Y : Type} [TopologicalSpace Y] [SimplyConnectedSpace Y] (y : Y)
@@ -263,9 +274,10 @@ theorem prop_singularHomology_of_prop_homotopyGroup (k : ℕ)
 /-! ### The Hurewicz map modulo a class -/
 
 variable {P} in
-/-- **Naturality of the Hurewicz map modulo `P`.** Along a based map `f : (X, x) → (Z, z)` which is
-bijective on `πₙ₊₂` and an isomorphism modulo `P` on `Hₙ₊₂`, the Hurewicz map of `Z` in degree
-`n + 2` is an isomorphism modulo `P` as soon as that of `X` is. -/
+/-- *Naturality of the Hurewicz map modulo {lean}`P`.* Along a based map $`f : (X, x) \to (Z, z)`
+which is bijective on $`\pi_{n+2}` and an isomorphism modulo {lean}`P` on $`H_{n+2}`, the Hurewicz
+map of {lean}`Z` in degree $`n + 2` is an isomorphism modulo {lean}`P` as soon as that of {lean}`X`
+is. -/
 private theorem isoModSerre_hurewiczModuleCatHom_of_map {X Z : Type} [TopologicalSpace X]
     [TopologicalSpace Z] {x : X} {z : Z} {n : ℕ} (f : C(X, Z)) (hf : f x = z)
     (hπ : Function.Bijective (HomotopyGroup.map (N := Fin (n + 2)) f hf))
@@ -284,17 +296,18 @@ private theorem isoModSerre_hurewiczModuleCatHom_of_map {X Z : Type} [Topologica
     HomotopyGroup.hurewiczModuleCatHom_naturality]
   exact P.isoModSerre.comp_mem _ _ (P.isoModSerre_of_isIso _) (P.isoModSerre.comp_mem _ _ hX hH)
 
-/-- The Hurewicz map of an `(n + 1)`-connected space is an isomorphism, hence an isomorphism
-modulo `P`. -/
+/-- The Hurewicz map of an $`(n + 1)`-connected space is an isomorphism, hence an isomorphism
+modulo {lean}`P`. -/
 private theorem isoModSerre_hurewiczModuleCatHom_of_subsingleton {X : Type} [TopologicalSpace X]
     {x : X} {n : ℕ} (hX : ∀ k < n + 2, Subsingleton (π_ k X x)) :
     P.isoModSerre (HomotopyGroup.hurewiczModuleCatHom X x n) :=
   have := HomotopyGroup.isIso_hurewiczModuleCatHom hX
   P.isoModSerre_of_isIso _
 
-/-- The Hurewicz map of a path-connected space `Z` is an isomorphism modulo `P` as soon as it is
-for every Hausdorff path-connected space with the homotopy groups of `Z`: the CW approximation of
-`Z` is such a space, and its map to `Z` is bijective on homotopy groups and on homology. -/
+/-- The Hurewicz map of a path-connected space {lean}`Z` is an isomorphism modulo {lean}`P` as soon
+as it is for every Hausdorff path-connected space with the homotopy groups of {lean}`Z`: the CW
+approximation of {lean}`Z` is such a space, and its map to {lean}`Z` is bijective on homotopy groups
+and on homology. -/
 private theorem isoModSerre_hurewiczModuleCatHom_of_cwApproximation {Z : Type}
     [TopologicalSpace Z] [PathConnectedSpace Z] (z : Z) (n : ℕ)
     (h : ∀ (X : TopCat.{0}) [T2Space X] [PathConnectedSpace X] (x₀ : X),
@@ -311,9 +324,10 @@ private theorem isoModSerre_hurewiczModuleCatHom_of_cwApproximation {Z : Type}
   funext a
   exact (cwApproximationHomotopyGroupMulEquiv_apply (TopCat.of Z) z (n + 2) a).symm
 
-/-- The induction along the Whitehead tower: for a `(j + 1)`-connected space whose homotopy groups
-`π_{i + 2}` lie in `P` for `j ≤ i < n`, the Hurewicz map `πₙ₊₂ → Hₙ₊₂` is an isomorphism modulo
-`P`. The number of homotopy groups still to be killed is at most `d`, by induction on `d`. -/
+/-- The induction along the Whitehead tower: for a $`(j + 1)`-connected space whose homotopy groups
+$`\pi_{i + 2}` lie in {lean}`P` for $`j \le i < n`, the Hurewicz map $`\pi_{n+2} \to H_{n+2}` is an
+isomorphism modulo {lean}`P`. The number of homotopy groups still to be killed is at most {lean}`d`,
+by induction on {lean}`d`. -/
 private theorem isoModSerre_hurewiczModuleCatHom_of_add (n : ℕ)
     (hK : P.SatisfiesEilenbergMacLaneAxiom (n + 2)) (d : ℕ) :
     ∀ (j : ℕ) {Z : Type} [TopologicalSpace Z] [PathConnectedSpace Z] (z : Z),
@@ -354,12 +368,12 @@ private theorem isoModSerre_hurewiczModuleCatHom_of_add (n : ℕ)
         (fun b q hq0 hqn ↦ hQ _ _ (hfib b).choose_spec q hq0 hqn))
       (ih (j + 1) _ (by omega) hC hπC)
 
-/-- **Serre's Hurewicz theorem modulo a class.** Let `P` be a Serre class of abelian groups such
-that for every `G ∈ P` and `m ≥ 1` there is a property `Q ≤ P` closed under isomorphisms and
-direct sums containing the integral homology in degrees `1, …, n + 2` of every `K(G, m)` space.
-Let `Y` be a simply connected space whose homotopy groups `πᵢ(Y)` lie in `P` for
-`2 ≤ i ≤ n + 1`. Then the Hurewicz map `πₙ₊₂(Y) → Hₙ₊₂(Y; ℤ)` is an isomorphism modulo `P`: its
-kernel and cokernel lie in `P`. -/
+/-- *Serre's Hurewicz theorem modulo a class.* Let {lean}`P` be a Serre class of abelian groups such
+that for every $`G \in P` and $`m \ge 1` there is a property $`Q \le P` closed under isomorphisms
+and direct sums containing the integral homology in degrees $`1, \ldots, n + 2` of every $`K(G, m)`
+space. Let {lean}`Y` be a simply connected space whose homotopy groups $`\pi_i(Y)` lie in {lean}`P`
+for $`2 \le i \le n + 1`. Then the Hurewicz map $`\pi_{n+2}(Y) \to H_{n+2}(Y; \mathbb{Z})` is an
+isomorphism modulo {lean}`P`: its kernel and cokernel lie in {lean}`P`. -/
 theorem isoModSerre_hurewiczModuleCatHom_of_prop_homotopyGroup (n : ℕ)
     (hK : P.SatisfiesEilenbergMacLaneAxiom (n + 2))
     {Y : Type} [TopologicalSpace Y] [SimplyConnectedSpace Y] (y : Y)
@@ -374,9 +388,9 @@ theorem isoModSerre_hurewiczModuleCatHom_of_prop_homotopyGroup (n : ℕ)
 
 /-! ### Torsion homotopy groups -/
 
-/-- **Serre's axiom for the torsion groups**, in every degree: for a torsion abelian group `G`,
-the positive-degree homology of every `K(G, m + 1)` space is torsion, and the torsion groups are
-closed under direct sums, so they serve as `Q`. The axiom holds because the positive-degree
+/-- *Serre's axiom for the torsion groups*, in every degree: for a torsion abelian group {lean}`G`,
+the positive-degree homology of every $`K(G, m + 1)` space is torsion, and the torsion groups are
+closed under direct sums, so they serve as $`Q`. The axiom holds because the positive-degree
 homology of the classifying space of a torsion abelian group is torsion. -/
 theorem satisfiesEilenbergMacLaneAxiom_isTorsion (k : ℕ) :
     (AddCommGrpCat.isTorsion.inverseImage (forget₂ (ModuleCat.{0} ℤ)
@@ -399,7 +413,7 @@ theorem satisfiesEilenbergMacLaneAxiom_isTorsion (k : ℕ) :
       rw [singularHomologyFunctor_obj_obj]
       exact isAddTorsion_classifyingSpace_singularHomology ℤ q))
 
-/-- A torsion homotopy group, read as a `ℤ`-module, lies in the torsion class. -/
+/-- A torsion homotopy group, read as a $`\mathbb{Z}`-module, lies in the torsion class. -/
 private theorem prop_isTorsion_homotopyGroup {Y : Type} [TopologicalSpace Y] {y : Y} {j : ℕ}
     (h : IsMulTorsion (π_ (j + 2) Y y)) :
     AddCommGrpCat.isTorsion.inverseImage (forget₂ (ModuleCat.{0} ℤ) AddCommGrpCat)
@@ -407,11 +421,11 @@ private theorem prop_isTorsion_homotopyGroup {Y : Type} [TopologicalSpace Y] {y 
   (AddCommGrpCat.prop_inverseImage_isTorsion_iff _).2 fun a : Additive (π_ (j + 2) Y y) ↦
     (isOfFinAddOrder_ofMul_iff (x := a.toMul)).2 (h _)
 
-/-- **Torsion homotopy groups give torsion homology** (Serre). Let `Y` be a simply connected space
-whose homotopy groups `πᵢ(Y)` are torsion groups for `2 ≤ i ≤ k`. Then the integral homology
-groups `Hᵢ(Y; ℤ)` are torsion groups for `1 ≤ i ≤ k`. This is the case of the Serre class of
-torsion groups, for which Serre's axiom holds because the positive-degree homology of the
-classifying space of a torsion abelian group is torsion. -/
+/-- *Torsion homotopy groups give torsion homology* (Serre). Let {lean}`Y` be a simply connected
+space whose homotopy groups $`\pi_i(Y)` are torsion groups for $`2 \le i \le k`. Then the integral
+homology groups $`H_i(Y; \mathbb{Z})` are torsion groups for $`1 \le i \le k`. This is the case of
+the Serre class of torsion groups, for which Serre's axiom holds because the positive-degree
+homology of the classifying space of a torsion abelian group is torsion. -/
 theorem isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup {Y : Type}
     [TopologicalSpace Y] [SimplyConnectedSpace Y] (y : Y) (k : ℕ)
     (hY : ∀ j, j + 2 ≤ k → IsMulTorsion (π_ (j + 2) Y y)) {i : ℕ} (hi0 : i ≠ 0) (hik : i ≤ k) :
@@ -421,10 +435,10 @@ theorem isAddTorsion_singularHomology_of_isMulTorsion_homotopyGroup {Y : Type}
     (prop_singularHomology_of_prop_homotopyGroup _ k (satisfiesEilenbergMacLaneAxiom_isTorsion k) y
       (fun j hj ↦ prop_isTorsion_homotopyGroup (hY j hj)) hi0 hik)
 
-/-- **The Hurewicz map modulo torsion** (Serre). Let `Y` be a simply connected space whose
-homotopy groups `πᵢ(Y)` are torsion groups for `2 ≤ i ≤ n + 1`. Then the Hurewicz map
-`πₙ₊₂(Y) → Hₙ₊₂(Y; ℤ)` is an isomorphism modulo torsion: its kernel and cokernel are torsion
-groups. -/
+/-- *The Hurewicz map modulo torsion* (Serre). Let {lean}`Y` be a simply connected space whose
+homotopy groups $`\pi_i(Y)` are torsion groups for $`2 \le i \le n + 1`. Then the Hurewicz map
+$`\pi_{n+2}(Y) \to H_{n+2}(Y; \mathbb{Z})` is an isomorphism modulo torsion: its kernel and cokernel
+are torsion groups. -/
 theorem isoModSerre_hurewiczModuleCatHom_of_isMulTorsion_homotopyGroup {Y : Type}
     [TopologicalSpace Y] [SimplyConnectedSpace Y] (y : Y) (n : ℕ)
     (hY : ∀ i, i < n → IsMulTorsion (π_ (i + 2) Y y)) :

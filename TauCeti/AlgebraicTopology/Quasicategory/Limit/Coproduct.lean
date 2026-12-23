@@ -7,21 +7,24 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic
 import TauCeti.AlgebraicTopology.Quasicategory.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits across a coproduct of shapes
 
 A cocone on a coproduct of simplicial diagrams consists of cocones on the summands with a
 common apex. If each summand has a colimit cocone, the whole diagram has a colimit if and
-only if their apices have a coproduct. This is the coproduct step of Lurie's *Higher Topos Theory*,
+only if their apices have a coproduct. This is the coproduct step of Lurie's _Higher Topos Theory_,
 Proposition 4.4.2.6.
 
-For a diagram on a coproduct of cone shapes `K i ⋆ Δ[0]`, restricting cocones to the coproduct of
-the apices is a trivial fibration, compatibly with pushing cocones forward along a map of
-quasicategories. So such a map preserves the colimits of the diagram exactly when it preserves those
-of its restriction to the apices (`SSet.coslice.forall_isColimit_map_sigma_join_iff`), the
-coproduct step of the criterion for preservation of colimits, *Higher Topos Theory*, Proposition
-4.4.2.7.
+For a diagram on a coproduct of cone shapes $`K(i) \star \Delta[0]`, restricting cocones to the
+coproduct of the apices is a trivial fibration, compatibly with pushing cocones forward along a map
+of quasicategories. So such a map preserves the colimits of the diagram exactly when it preserves
+those of its restriction to the apices
+({forward}`SSet.coslice.forall_isColimit_map_sigma_join_iff`), the coproduct step of the criterion
+for preservation of colimits, _Higher Topos Theory_, Proposition 4.4.2.7.
 -/
 
 public section
@@ -126,9 +129,9 @@ theorem exists_isColimit_sigma_join_iff [Quasicategory X]
       rlp_map_inr_stdSimplex_zero (Sigma.ι (fun i ↦ (K i).join Δ[0]) i ≫ q))
 
 omit [HasCoproduct K] in
-/-- **Preservation of colimits across a coproduct of cone shapes.** A map `G` of quasicategories
-preserves the colimits of a diagram on a coproduct of cone shapes `K i ⋆ Δ[0]` exactly when it
-preserves the colimits of its restriction to the coproduct of their apices. -/
+/-- *Preservation of colimits across a coproduct of cone shapes.* A map {lean}`G` of quasicategories
+preserves the colimits of a diagram on a coproduct of cone shapes $`K(i) \star \Delta[0]` exactly
+when it preserves the colimits of its restriction to the coproduct of their apices. -/
 theorem forall_isColimit_map_sigma_join_iff {Y : SSet.{u}} [Quasicategory X] [Quasicategory Y]
     (G : X ⟶ Y) [HasCoproduct (fun _ : I ↦ (Δ[0] : SSet.{u}))]
     [HasCoproduct (fun i ↦ (K i).join Δ[0])] (q : ∐ (fun i ↦ (K i).join Δ[0]) ⟶ X) :

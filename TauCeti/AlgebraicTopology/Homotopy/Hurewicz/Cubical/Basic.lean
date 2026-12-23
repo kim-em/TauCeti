@@ -10,60 +10,71 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Prism
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical Hurewicz homomorphism
 
-A generalized loop `p : Ω^ (Fin (n + 1)) X x` is a singular `(n + 1)`-cube of `X` sending the
-boundary of the cube to `x`, so all of its faces are the constant cube at `x`
-(`GenLoop.face_eq_const`) and it is a cycle of the normalized cubical chains
-(`GenLoop.boundary_ofCube_eq_zero`). Its class in normalized cubical homology is the
-**cubical Hurewicz class** `GenLoop.cubicalHurewicz R p`, for any coefficient ring `R`.
+A generalized loop $`p : \Omega^{\operatorname{Fin}(n + 1)}(X, x)` is a singular $`(n + 1)`-cube of
+$`X` sending the boundary of the cube to $`x`, so all of its faces are the constant cube at $`x`
+({forward}`GenLoop.face_eq_const`) and it is a cycle of the normalized cubical chains
+({forward}`GenLoop.boundary_ofCube_eq_zero`). Its class in normalized cubical homology is the
+*cubical Hurewicz class* {forward}`GenLoop.cubicalHurewicz` of $`p` with coefficients in $`R`, for
+any coefficient ring $`R`.
 
-This file shows that the cubical Hurewicz class only depends on the homotopy class of `p` and
-that it turns the product of `π_{n+1}(X, x)` into the sum of homology classes, so that it defines
+This file shows that the cubical Hurewicz class only depends on the homotopy class of $`p` and
+that it turns the product of $`\pi_{n+1}(X, x)` into the sum of homology classes, so that it defines
 a homomorphism
 
-`HomotopyGroup.cubicalHurewiczHom R n : π_{n+1}(X, x) →+ H^□ₙ₊₁(X; R)`,
+{forward}`HomotopyGroup.cubicalHurewiczHom` for $`R` and $`n`, of type
+$`\pi_{n+1}(X, x) \to_{+} H^{\square}_{n+1}(X; R)`,
 
-natural in based maps (`HomotopyGroup.cubicalHurewicz_map`). Both facts are witnessed by explicit
-cubes of one dimension more.
+natural in based maps ({forward}`HomotopyGroup.cubicalHurewicz_map`). Both facts are witnessed by
+explicit cubes of one dimension more.
 
-* A homotopy `H` relative to the boundary from `p` to `q` sweeps out an `(n + 2)`-cube
-  (`TauCeti.SingularCube.prism`), with time as the first coordinate. Its two faces in the first
-  coordinate are `p` and `q`, and all of its other faces are constant, so its boundary is `p - q`.
-* Mathlib represents the product `[p] * [q]` by the concatenation `f = transAt 0 q p`, which runs
-  `q` on the first half of the first coordinate and `p` on the second half. Precomposing `f` with
-  the reparametrisation `(s, t, w) ↦ (s / 2 + t (1 - s / 2), w)` gives an `(n + 2)`-cube whose
-  faces are `f` and `p` for `s = 0, 1`, `q` and the constant cube for `t = 0, 1`, and constant
-  cubes in the remaining coordinates. Constant cubes of positive dimension are degenerate, so its
-  boundary is `f - p - q` in the normalized chains.
+* A homotopy $`H` relative to the boundary from $`p` to $`q` sweeps out an $`(n + 2)`-cube
+  ({name}`TauCeti.SingularCube.prism`), with time as the first coordinate. Its two faces in the
+  first coordinate are $`p` and $`q`, and all of its other faces are constant, so its boundary is
+  $`p - q`.
+* Mathlib represents the product $`[p] \cdot [q]` by the concatenation
+  $`f = \operatorname{transAt}(0, q, p)`, which runs $`q` on the first half of the first coordinate
+  and $`p` on the second half. Precomposing $`f` with the reparametrisation
+  $`(s, t, w) \mapsto (s / 2 + t (1 - s / 2), w)` gives an $`(n + 2)`-cube whose faces are $`f` and
+  $`p` for $`s = 0, 1`, $`q` and the constant cube for $`t = 0, 1`, and constant cubes in the
+  remaining coordinates. Constant cubes of positive dimension are degenerate, so its boundary is
+  $`f - p - q` in the normalized chains.
 
 In normalized cubical chains a generalized loop is itself a cycle, with no choice of
 representative or of a generator of the homology of the cube. This makes the cubical Hurewicz map
 the form of the Hurewicz map suited to chain-level arguments, such as Eilenberg's deformation of
-the singular chains of an `(n - 1)`-connected space into combinations of generalized loops.
+the singular chains of an $`(n - 1)`-connected space into combinations of generalized loops.
 
 ## Main definitions
 
-* `GenLoop.cubicalCycle R p`: a generalized loop as a cycle of the normalized cubical chains.
-* `GenLoop.cubicalHurewicz R p`: the class of a generalized loop in normalized cubical homology,
-  characterized by `GenLoop.homologyπ_eq_cubicalHurewicz`.
-* `HomotopyGroup.cubicalHurewicz R n`: the induced map on `π_{n+1}(X, x)`.
-* `HomotopyGroup.cubicalHurewiczHom R n`: the same map, as a homomorphism from `π_{n+1}(X, x)`
-  written additively.
+* {forward}`GenLoop.cubicalCycle` of $`p` with coefficients in $`R`: a generalized loop as a cycle
+  of the normalized cubical chains.
+* {forward}`GenLoop.cubicalHurewicz` of $`p` with coefficients in $`R`: the class of a generalized
+  loop in normalized cubical homology, characterized by
+  {forward}`GenLoop.homologyπ_eq_cubicalHurewicz`.
+* {forward}`HomotopyGroup.cubicalHurewicz` for $`R` and $`n`: the induced map on $`\pi_{n+1}(X, x)`.
+* {forward}`HomotopyGroup.cubicalHurewiczHom` for $`R` and $`n`: the same map, as a homomorphism
+  from $`\pi_{n+1}(X, x)` written additively.
 
 ## Main results
 
-* `GenLoop.cubicalHurewicz_eq_of_homotopic`: homotopic generalized loops have the same class.
-* `HomotopyGroup.cubicalHurewicz_mul`: the cubical Hurewicz map is additive.
-* `GenLoop.cubicalHurewicz_map`, `HomotopyGroup.cubicalHurewicz_map`: naturality in based maps.
+* {forward}`GenLoop.cubicalHurewicz_eq_of_homotopic`: homotopic generalized loops have the same
+  class.
+* {forward}`HomotopyGroup.cubicalHurewicz_mul`: the cubical Hurewicz map is additive.
+* {forward}`GenLoop.cubicalHurewicz_map`, {forward}`HomotopyGroup.cubicalHurewicz_map`: naturality
+  in based maps.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, for singular cubes
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, for singular cubes
   and normalized cubical chains.
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407–447, for the
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407–447, for the
   comparison of homotopy and homology through singular chains sending a skeleton to the base point.
 -/
 
@@ -92,7 +103,8 @@ theorem face_eq_const (p : Ω^ (Fin (n + 1)) X x) (i : Fin (n + 1)) {t : I} (ht 
 
 variable (R : Type*) [Ring R]
 
-/-- The `i`-th term of the boundary of a cube vanishes when the cube's two `i`-faces coincide. -/
+/-- The {lean}`i`-th term of the boundary of a cube vanishes when the cube's two {lean}`i`-faces
+coincide. -/
 private lemma boundaryTerm_eq_zero_of_face_eq (c : SingularCube X (n + 1)) (i : Fin (n + 1))
     (h : SingularCube.face i 0 c = SingularCube.face i 1 c) :
     (-1 : R) ^ (i : ℕ) • (NormalizedCubicalChain.ofCube X R (SingularCube.face i 0 c) -
@@ -123,8 +135,8 @@ private lemma face_succ_prism_eq_const {p q : Ω^ (Fin (n + 1)) X x}
     ⟨j, by rwa [Fin.insertNth_apply_same]⟩
   exact (H.eq_fst _ hb).trans (GenLoop.boundary p _ hb)
 
-/-- The boundary of the cube swept out by a homotopy relative to the boundary from `p` to `q` is
-`p - q`. -/
+/-- The boundary of the cube swept out by a homotopy relative to the boundary from {lean}`p` to
+{lean}`q` is $`p - q`. -/
 private lemma boundary_ofCube_prism {p q : Ω^ (Fin (n + 1)) X x}
     (H : p.val.HomotopyRel q.val (Cube.boundary (Fin (n + 1)))) :
     NormalizedCubicalChain.boundary X R (n + 1) (NormalizedCubicalChain.ofCube X R
@@ -140,8 +152,8 @@ private lemma boundary_ofCube_prism {p q : Ω^ (Fin (n + 1)) X x}
 
 /-! ### The cube relating a concatenation to its two halves -/
 
-/-- The reparametrisation `(s, t) ↦ s / 2 + t (1 - s / 2)` of the unit interval: it is `t` for
-`s = 0`, `(1 + t) / 2` for `s = 1`, `s / 2` for `t = 0` and `1` for `t = 1`. -/
+/-- The reparametrisation $`(s, t) \mapsto s / 2 + t (1 - s / 2)` of the unit interval: it is
+{lean}`t` for $`s = 0`, $`(1 + t) / 2` for $`s = 1`, $`s / 2` for $`t = 0` and $`1` for $`t = 1`. -/
 private def addParam (s t : I) : I :=
   ⟨s / 2 + t * (1 - s / 2), by
     constructor <;> nlinarith [s.property.1, s.property.2, t.property.1, t.property.2,
@@ -160,7 +172,8 @@ private lemma continuous_addParam : Continuous fun z : I × I ↦ addParam z.1 z
 @[simp] private lemma addParam_one_right (s : I) : addParam s 1 = 1 := by
   ext; simp
 
-/-- The point of `Iⁿ⁺¹` at which the cube `addCube` evaluates the concatenation. -/
+/-- The point of $`I^{n+1}` at which the cube {forward}`GenLoop.addCube` evaluates the
+concatenation. -/
 private def addPoint (z : Fin (n + 2) → I) : Fin (n + 1) → I :=
   Fin.cons (addParam (z 0) (z 1)) (Fin.tail (Fin.tail z))
 
@@ -182,8 +195,9 @@ private lemma addPoint_insertNth_succ_succ_succ (j : Fin n) (t : I) (w : Fin (n 
     addPoint (Fin.insertNth j.succ.succ t w) j.succ = t := by
   simp [addPoint, Fin.tail]
 
-/-- The `(n + 2)`-cube `(s, t, w) ↦ (transAt 0 q p) (s / 2 + t (1 - s / 2), w)`, whose boundary is
-`transAt 0 q p - p - q` in the normalized chains. -/
+/-- The $`(n + 2)`-cube
+$`(s, t, w) \mapsto \operatorname{transAt}(0, q, p)(s / 2 + t(1 - s / 2), w)`, whose boundary is
+$`\operatorname{transAt}(0, q, p) - p - q` in the normalized chains. -/
 private def addCube (p q : Ω^ (Fin (n + 1)) X x) : SingularCube X (n + 2) :=
   ⟨fun z ↦ transAt 0 q p (addPoint z), (transAt 0 q p).val.continuous.comp continuous_addPoint⟩
 
@@ -191,7 +205,7 @@ private lemma addCube_apply (p q : Ω^ (Fin (n + 1)) X x) (z : Fin (n + 2) → I
     addCube p q z = transAt 0 q p (addPoint z) :=
   (rfl)
 
-/-- A generalized loop is `x` at every point whose first coordinate is `0` or `1`. -/
+/-- A generalized loop is {lean}`x` at every point whose first coordinate is $`0` or $`1`. -/
 private lemma apply_cons_eq (p : Ω^ (Fin (n + 1)) X x) {t : I} (ht : t = 0 ∨ t = 1)
     (w : Fin n → I) : p (Fin.cons t w) = x :=
   GenLoop.boundary p _ ⟨0, by rwa [Fin.cons_zero]⟩
@@ -235,7 +249,8 @@ private lemma face_succ_succ_addCube (p q : Ω^ (Fin (n + 1)) X x) (j : Fin n) {
   rw [SingularCube.face_apply, addCube_apply, ContinuousMap.const_apply]
   exact GenLoop.boundary _ _ ⟨j.succ, by rwa [addPoint_insertNth_succ_succ_succ]⟩
 
-/-- The boundary of `addCube p q` is `transAt 0 q p - p - q` in the normalized chains. -/
+/-- The boundary of {lean}`addCube p q` is $`\operatorname{transAt}(0, q, p) - p - q` in the
+normalized chains. -/
 private lemma boundary_ofCube_addCube (p q : Ω^ (Fin (n + 1)) X x) :
     NormalizedCubicalChain.boundary X R (n + 1) (NormalizedCubicalChain.ofCube X R
       (addCube p q)) =
@@ -273,15 +288,15 @@ theorem iCycles_cubicalCycle (p : Ω^ (Fin (n + 1)) X x) :
       NormalizedCubicalChain.ofCube X R (p : SingularCube X (n + 1)) :=
   HomologicalComplex.iCycles_moduleCatCyclesMk ..
 
-/-- **The cubical Hurewicz class of a generalized loop** `p : Iⁿ⁺¹ → X`: the class of the cycle
-`p` in the normalized cubical homology `H^□ₙ₊₁(X; R)`. It is characterized by
-`GenLoop.homologyπ_eq_cubicalHurewicz`. -/
+/-- *The cubical Hurewicz class of a generalized loop* $`p : I^{n+1} \to X`: the class of the cycle
+{lean}`p` in the normalized cubical homology $`H^{\square}_{n+1}(X; R)`. It is characterized by
+{forward}`GenLoop.homologyπ_eq_cubicalHurewicz`. -/
 def cubicalHurewicz (p : Ω^ (Fin (n + 1)) X x) :
     ((normalizedCubicalChainComplex R).obj (TopCat.of X)).homology (n + 1) :=
   ((normalizedCubicalChainComplex R).obj (TopCat.of X)).homologyπ (n + 1) (cubicalCycle R p)
 
-/-- The homology class of any cycle whose underlying chain is the cube `p` is the cubical
-Hurewicz class of `p`. -/
+/-- The homology class of any cycle whose underlying chain is the cube {lean}`p` is the cubical
+Hurewicz class of {lean}`p`. -/
 theorem homologyπ_eq_cubicalHurewicz (p : Ω^ (Fin (n + 1)) X x)
     {z : ((normalizedCubicalChainComplex R).obj (TopCat.of X)).cycles (n + 1)}
     (hz : ((normalizedCubicalChainComplex R).obj (TopCat.of X)).iCycles (n + 1) z =
@@ -307,8 +322,8 @@ theorem cubicalHurewicz_eq_of_homotopic {p q : Ω^ (Fin (n + 1)) X x}
   -- The two sides differ only by reading `X` as the carrier of `TopCat.of X`.
   rfl
 
-/-- The cubical Hurewicz class of the concatenation `transAt 0 q p`, which represents
-`[p] * [q]`, is the sum of the classes of `p` and `q`. -/
+/-- The cubical Hurewicz class of the concatenation {lean}`transAt 0 q p`, which represents
+$`[p] \cdot [q]`, is the sum of the classes of {lean}`p` and {lean}`q`. -/
 private lemma cubicalHurewicz_transAt (p q : Ω^ (Fin (n + 1)) X x) :
     cubicalHurewicz R (transAt 0 q p) = cubicalHurewicz R p + cubicalHurewicz R q := by
   rw [cubicalHurewicz, cubicalHurewicz, cubicalHurewicz, ← map_add]
@@ -321,8 +336,8 @@ private lemma cubicalHurewicz_transAt (p q : Ω^ (Fin (n + 1)) X x) :
 
 /-! ### Naturality -/
 
-/-- **Naturality of the cubical Hurewicz class**: for a based map `f : (X, x) → (Y, y)`, the
-cubical Hurewicz class of `f ∘ p` is the image of that of `p` under `f_*`. -/
+/-- *Naturality of the cubical Hurewicz class*: for a based map $`f : (X, x) \to (Y, y)`, the
+cubical Hurewicz class of $`f \circ p` is the image of that of {lean}`p` under $`f_*`. -/
 theorem cubicalHurewicz_map (f : C(X, Y)) (hf : f x = y) (p : Ω^ (Fin (n + 1)) X x) :
     cubicalHurewicz R (GenLoop.map f hf p) =
       HomologicalComplex.homologyMap ((normalizedCubicalChainComplex R).map (TopCat.ofHom f))
@@ -348,9 +363,9 @@ namespace HomotopyGroup
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
   (R : Type u) [Ring R] (n : ℕ)
 
-/-- **The cubical Hurewicz map** `π_{n+1}(X, x) → H^□ₙ₊₁(X; R)`, sending the class of a
-generalized loop `p` to the class `GenLoop.cubicalHurewicz R p` of the cycle `p` in normalized
-cubical homology. -/
+/-- *The cubical Hurewicz map* $`\pi_{n+1}(X, x) \to H^{\square}_{n+1}(X; R)`, sending the class of
+a generalized loop $`p` to the class {name}`GenLoop.cubicalHurewicz` (for $`R` and $`p`) of the
+cycle $`p` in normalized cubical homology. -/
 def cubicalHurewicz :
     HomotopyGroup (Fin (n + 1)) X x →
       ((normalizedCubicalChainComplex R).obj (TopCat.of X)).homology (n + 1) :=
@@ -362,7 +377,7 @@ lemma cubicalHurewicz_mk (p : Ω^ (Fin (n + 1)) X x) :
     cubicalHurewicz R n (⟦p⟧ : HomotopyGroup (Fin (n + 1)) X x) = GenLoop.cubicalHurewicz R p :=
   (rfl)
 
-/-- **The cubical Hurewicz map is additive**: it sends a product of homotopy classes to the sum
+/-- *The cubical Hurewicz map is additive*: it sends a product of homotopy classes to the sum
 of their cubical Hurewicz classes. -/
 @[simp]
 theorem cubicalHurewicz_mul (a b : HomotopyGroup (Fin (n + 1)) X x) :
@@ -383,16 +398,16 @@ theorem cubicalHurewicz_inv (a : HomotopyGroup (Fin (n + 1)) X x) :
     cubicalHurewicz R n a⁻¹ = -cubicalHurewicz R n a :=
   eq_neg_of_add_eq_zero_left (by rw [← cubicalHurewicz_mul, inv_mul_cancel, cubicalHurewicz_one])
 
-/-- **Naturality of the cubical Hurewicz map**: for a based map `f : (X, x) → (Y, y)`, the cubical
-Hurewicz class of `f_* a` is the image of the class of `a` under `f_*`. -/
+/-- *Naturality of the cubical Hurewicz map*: for a based map $`f : (X, x) \to (Y, y)`, the cubical
+Hurewicz class of $`f_*(a)` is the image of the class of {lean}`a` under $`f_*`. -/
 theorem cubicalHurewicz_map (f : C(X, Y)) (hf : f x = y) (a : HomotopyGroup (Fin (n + 1)) X x) :
     cubicalHurewicz R n (HomotopyGroup.map f hf a) =
       HomologicalComplex.homologyMap ((normalizedCubicalChainComplex R).map (TopCat.ofHom f))
         (n + 1) (cubicalHurewicz R n a) :=
   Quotient.inductionOn a (GenLoop.cubicalHurewicz_map R f hf)
 
-/-- **The cubical Hurewicz homomorphism** `π_{n+1}(X, x) → H^□ₙ₊₁(X; R)`, from the homotopy group
-written additively to normalized cubical homology. -/
+/-- *The cubical Hurewicz homomorphism* $`\pi_{n+1}(X, x) \to H^{\square}_{n+1}(X; R)`, from the
+homotopy group written additively to normalized cubical homology. -/
 def cubicalHurewiczHom :
     Additive (HomotopyGroup (Fin (n + 1)) X x) →+
       ((normalizedCubicalChainComplex R).obj (TopCat.of X)).homology (n + 1) where

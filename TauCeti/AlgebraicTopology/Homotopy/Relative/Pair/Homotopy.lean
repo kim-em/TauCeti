@@ -10,62 +10,69 @@ public import TauCeti.AlgebraicTopology.Homotopy.Relative.BasepointChange
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Disk
 
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cubes homotopic through maps of pairs
 
-A relative cube of a based pair `(X, A, a₀)` is in particular a map of pairs
-`(I × Iⁿ, ∂(I × Iⁿ)) → (X, A)` (`TauCeti.RelGenLoop.mapsTo_prodBoundary`), and a homotopy
-through relative cubes is a homotopy through maps of pairs
-(`TauCeti.RelGenLoop.Homotopic.homotopicWith`). The converse fails in general: along a
-homotopy of maps of pairs the open box `{1} × Iⁿ ∪ I × ∂Iⁿ`, which a relative cube sends to `a₀`,
-may move inside `A`. This file shows that the only difference is the action of `π₁(A, a₀)` by
+A relative cube of a based pair $`(X, A, a_0)` is in particular a map of pairs
+$`(I \times I^n, \partial(I \times I^n)) \to (X, A)`
+({name}`TauCeti.RelGenLoop.mapsTo_prodBoundary`), and a homotopy through relative cubes is a
+homotopy through maps of pairs ({name}`TauCeti.RelGenLoop.Homotopic.homotopicWith`). The converse
+fails in general: along a homotopy of maps of pairs the open box
+$`\{1\} \times I^n \cup I \times \partial I^n`, which a relative cube sends to $`a_0`, may move
+inside $`A`. This file shows that the only difference is the action of $`\pi_1(A, a_0)` by
 base-point change, as for free and based homotopy classes of maps of spheres (Hatcher, Sections 4.1
 and 4.A).
 
-* If two relative cubes `p` and `q` at `a₀` are homotopic through maps of pairs, then there is a
-  loop `γ` in `A` at `a₀` and a homotopy along `γ` from `p` to `q`
-  (`TauCeti.RelGenLoop.exists_homotopyAlong_of_homotopicWith`), so the class of `q` is the
-  transport of the class of `p` along `γ`
-  (`TauCeti.RelHomotopyGroup.exists_transport_mk_eq_mk_of_homotopicWith`).
-* Hence, when `π₁(A, a₀)` is trivial, two relative cubes have the same class in
-  `π_{n+1}(X, A, a₀)` exactly when they are homotopic through maps of pairs
-  (`TauCeti.RelHomotopyGroup.mk_eq_mk_iff_homotopicWith`). Combined with the deformation of a map
-  of pairs into a relative cube (`TauCeti.exists_homotopicWith_relGenLoop`), every map of pairs
-  `(I × Iⁿ, ∂(I × Iⁿ)) → (Y, B)` into a simply connected subspace `B` then has a well-defined class
-  in `π_{n+1}(Y, B, b)` (`TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`): the free homotopy
-  classes of maps of pairs are the relative homotopy group.
+* If two relative cubes $`p` and $`q` at $`a_0` are homotopic through maps of pairs, then there is a
+  loop $`\gamma` in $`A` at $`a_0` and a homotopy along $`\gamma` from $`p` to $`q`
+  ({forward}`TauCeti.RelGenLoop.exists_homotopyAlong_of_homotopicWith`), so the class of $`q` is the
+  transport of the class of $`p` along $`\gamma`
+  ({forward}`TauCeti.RelHomotopyGroup.exists_transport_mk_eq_mk_of_homotopicWith`).
+* Hence, when $`\pi_1(A, a_0)` is trivial, two relative cubes have the same class in
+  $`\pi_{n+1}(X, A, a_0)` exactly when they are homotopic through maps of pairs
+  ({forward}`TauCeti.RelHomotopyGroup.mk_eq_mk_iff_homotopicWith`). Combined with the deformation of
+  a map of pairs into a relative cube ({name}`TauCeti.exists_homotopicWith_relGenLoop`), every map
+  of pairs $`(I \times I^n, \partial(I \times I^n)) \to (Y, B)` into a simply connected subspace
+  $`B` then has a well-defined class in $`\pi_{n+1}(Y, B, b)`
+  ({forward}`TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`): the free homotopy classes of
+  maps of pairs are the relative homotopy group.
 
 So a singular cube with boundary in a simply connected subspace, as it occurs in relative singular
 chains, determines an element of the relative homotopy group.
 
 ## Proof
 
-Let `H` be a homotopy through maps of pairs from `p` to `q`, a map on the cube `I × (I × Iⁿ)` whose
-first coordinate is time. Contract the open box `J = {1} × Iⁿ ∪ I × ∂Iⁿ` to the centre of its top
-face (`TauCeti.openBoxContraction`), and precompose `H` at every time with this contraction on `J`.
-As `p` and `q` are constant on `J`, this deformation is stationary on the faces at times `0` and
-`1`. On the face `{0} × Iⁿ` at all times, whose boundary lies in `J`, the deformation extends to a
-deformation with values in `A` by the homotopy extension property of the boundary of `I × Iⁿ`. The
-resulting deformation of `H` on the boundary of the cube `I × (I × Iⁿ)` extends over the cube, by
-the homotopy extension property again. At its end, every time slice sends `J` to the point
-`γ t = H (t, (1, c))`, so it is a homotopy along the loop `γ`.
+Let $`H` be a homotopy through maps of pairs from $`p` to $`q`, a map on the cube
+$`I \times (I \times I^n)` whose first coordinate is time. Contract the open box
+$`J = \{1\} \times I^n \cup I \times \partial I^n` to the centre of its top face
+({name}`TauCeti.openBoxContraction`), and precompose $`H` at every time with this contraction on
+$`J`. As $`p` and $`q` are constant on $`J`, this deformation is stationary on the faces at times
+$`0` and $`1`. On the face $`\{0\} \times I^n` at all times, whose boundary lies in $`J`, the
+deformation extends to a deformation with values in $`A` by the homotopy extension property of the
+boundary of $`I \times I^n`. The resulting deformation of $`H` on the boundary of the cube
+$`I \times (I \times I^n)` extends over the cube, by the homotopy extension property again. At its
+end, every time slice sends $`J` to the point $`\gamma t = H (t, (1, c))`, so it is a homotopy along
+the loop $`\gamma`.
 
 ## Main results
 
-* `TauCeti.RelGenLoop.exists_homotopyAlong_of_homotopicWith`: relative cubes homotopic through
-  maps of pairs are homotopic along a loop in the subspace.
-* `TauCeti.RelHomotopyGroup.exists_transport_mk_eq_mk_of_homotopicWith`: their classes lie in one
-  orbit of the action of `π₁(A, a₀)`.
-* `TauCeti.RelHomotopyGroup.mk_eq_mk_iff_homotopicWith`: if `π₁(A, a₀)` is trivial, relative
-  cubes have the same class exactly when they are homotopic through maps of pairs.
-* `TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`: for simply connected `B`, a map of pairs
-  out of the cube is homotopic through maps of pairs to relative cubes of a single class.
+* {forward}`TauCeti.RelGenLoop.exists_homotopyAlong_of_homotopicWith`: relative cubes homotopic
+  through maps of pairs are homotopic along a loop in the subspace.
+* {forward}`TauCeti.RelHomotopyGroup.exists_transport_mk_eq_mk_of_homotopicWith`: their classes lie
+  in one orbit of the action of $`\pi_1(A, a_0)`.
+* {forward}`TauCeti.RelHomotopyGroup.mk_eq_mk_iff_homotopicWith`: if $`\pi_1(A, a_0)` is trivial,
+  relative cubes have the same class exactly when they are homotopic through maps of pairs.
+* {forward}`TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`: for simply connected $`B`, a map
+  of pairs out of the cube is homotopic through maps of pairs to relative cubes of a single class.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.1, the action of `π₁(A, x₀)` on `πₙ(X, A, x₀)` by change of base point, and
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 4.1, the action of $`\pi_1(A, x_0)` on $`\pi_n(X, A, x_0)` by change of base point, and
   Section 4.A, based and free homotopy classes.
 -/
 
@@ -86,15 +93,17 @@ variable {N : Type v} {X : BasedTopPair.{u}}
 
 section Deformation
 
-/-- A relative cube sends the open box `{1} × I^N ∪ I × ∂I^N` to the basepoint. -/
+/-- A relative cube sends the open box $`\{1\} \times I^N \cup I \times \partial I^N` to the
+basepoint. -/
 private theorem apply_eq_of_openBox (p : RelGenLoop N X) {w : I × I^N}
     (hw : w.1 = 1 ∨ w.2 ∈ Cube.boundary N) : p w = X.pair.map X.basepoint :=
   (RelGenLoop.mem_iff.1 p.property).2 w.1 w.2 hw
 
 variable {p q : RelGenLoop N X}
 
-/-- At times `0` and `1`, a homotopy through maps of pairs from `p` to `q` does not see the
-contraction of the open box `{1} × I^N ∪ I × ∂I^N`, since `p` and `q` are constant there. -/
+/-- At times $`0` and $`1`, a homotopy through maps of pairs from {lean}`p` to {lean}`q` does not
+see the contraction of the open box $`\{1\} \times I^N \cup I \times \partial I^N`, since {lean}`p`
+and {lean}`q` are constant there. -/
 private theorem apply_openBoxContraction
     (H : (p : C(I × (I^N), X.pair.fst)).HomotopyWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map))
@@ -109,8 +118,9 @@ private theorem apply_openBoxContraction
 
 variable [Finite N]
 
-/-- The deformation on the boundary of the face `I × ({0} × I^N)` of `exists_bottomHomotopy` is
-continuous: it is continuous on each of the three closed pieces of the boundary of the face. -/
+/-- The deformation on the boundary of the face $`I \times (\{0\} \times I^N)` of
+{forward}`TauCeti.exists_bottomHomotopy` is continuous: it is continuous on each of the three closed
+pieces of the boundary of the face. -/
 private theorem continuousOn_bottomBoundary
     (H : (p : C(I × (I^N), X.pair.fst)).HomotopyWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map))
@@ -146,10 +156,10 @@ private theorem continuousOn_bottomBoundary
     obtain ⟨u, t, z⟩ := x
     exact hk hx
 
-/-- The deformation of a homotopy `H` through maps of pairs, from `p` to `q`, on the face
-`I × ({0} × I^N)` of the cube `I × (I × I^N)`, the first coordinate being time: it starts at `H`,
-has values in the subspace, is stationary at times `0` and `1`, and on the boundary of the face
-precomposes `H` with the contraction of the open box. -/
+/-- The deformation of a homotopy {lean}`H` through maps of pairs, from {lean}`p` to {lean}`q`, on
+the face $`I \times (\{0\} \times I^N)` of the cube $`I \times (I \times I^N)`, the first coordinate
+being time: it starts at {lean}`H`, has values in the subspace, is stationary at times $`0` and
+$`1`, and on the boundary of the face precomposes {lean}`H` with the contraction of the open box. -/
 private theorem exists_bottomHomotopy
     (H : (p : C(I × (I^N), X.pair.fst)).HomotopyWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map)) :
@@ -205,8 +215,10 @@ private theorem exists_bottomHomotopy
   · exact (hL' u 1 z (Cube.mk_mem_prodBoundary (.inl rfl))).trans (hk₁ u z)
   · exact (hL' u t z (Cube.mem_prodBoundary_iff.2 (Or.inr hz))).trans (hk hz)
 
-/-- The deformation `K` of `exists_homotopy_eq_on_openBox` is continuous on `I × T`, where `T` is
-the boundary of the cube `I × (I × I^N)`, the union of four closed faces. -/
+/-- The deformation {lean}`K` of {forward}`TauCeti.exists_homotopy_eq_on_openBox` is continuous on
+$`I \times T`, where $`T` is the boundary of the cube $`I \times (I \times I^N)`, the union of four
+closed faces.
+-/
 private theorem continuousOn_openBoxDeformation
     (H : (p : C(I × (I^N), X.pair.fst)).HomotopyWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map))
@@ -257,10 +269,11 @@ private theorem continuousOn_openBoxDeformation
     obtain ⟨u, t, w⟩ := x
     exact hKJ u t hx
 
-/-- Let `K` be a deformation of a homotopy `H` of relative cubes on `I × ∂(I × (I × I^N))`: it
-agrees with `L` on `s = 0`, with `p` and `q` at the two ends, and with `H ∘ openBoxContraction` on
-the open box. Then there is a homotopy `p ≃ q` which sends `{0} × I^N` into the subspace and the
-open box to `H (t, (1, cubeCenter))`. -/
+/-- Let {lean}`K` be a deformation of a homotopy {lean}`H` of relative cubes on
+$`I \times \partial(I \times (I \times I^N))`: it agrees with {lean}`L` on $`s = 0`, with {lean}`p`
+and {lean}`q` at the two ends, and with {forward_lean}`H ∘ openBoxContraction` on the open box. Then
+there is a homotopy $`p \simeq q` which sends $`\{0\} \times I^N` into the subspace and the open box
+to $`H(t, (1, \operatorname{cubeCenter}))`. -/
 private theorem exists_homotopy_of_deformation
     (H : (p : C(I × (I^N), X.pair.fst)).HomotopyWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map))
@@ -304,10 +317,10 @@ private theorem exists_homotopy_of_deformation
   · exact (hG' t w (Or.inr (Cube.mk_mem_prodBoundary hw))).trans ((hKJ 1 t hw).trans
       (congrArg (H ⟨t, ·⟩) (openBoxContraction_one _)))
 
-/-- A homotopy `H` through maps of pairs from `p` to `q` can be deformed, keeping its ends, into a
-homotopy whose stages send the face `{0} × I^N` into the subspace and the open box
-`{1} × I^N ∪ I × ∂I^N` to the point `H (t, (1, c))`, the image under `H` of the centre `c` of the
-top face. -/
+/-- A homotopy {lean}`H` through maps of pairs from {lean}`p` to {lean}`q` can be deformed, keeping
+its ends, into a homotopy whose stages send the face $`\{0\} \times I^N` into the subspace and the
+open box $`\{1\} \times I^N \cup I \times \partial I^N` to the point $`H(t, (1, c))`, the image
+under {lean}`H` of the centre $`c` of the top face. -/
 private theorem exists_homotopy_eq_on_openBox
     (H : (p : C(I × (I^N), X.pair.fst)).HomotopyWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map)) :
@@ -351,10 +364,10 @@ private theorem exists_homotopy_eq_on_openBox
 
 namespace RelGenLoop
 
-/-- **Relative cubes homotopic through maps of pairs are homotopic along a loop.** If two relative
-cubes `p` and `q` of `(X, A, a₀)` are homotopic through maps of pairs
-`(I × I^N, ∂(I × I^N)) → (X, A)`, then there is a loop `γ` in `A` at `a₀` and a homotopy along `γ`
-from `p` to `q`. -/
+/-- *Relative cubes homotopic through maps of pairs are homotopic along a loop.* If two relative
+cubes {lean}`p` and {lean}`q` of $`(X, A, a_0)` are homotopic through maps of pairs
+$`(I \times I^N, \partial(I \times I^N)) \to (X, A)`, then there is a loop $`\gamma` in $`A` at
+$`a_0` and a homotopy along $`\gamma` from {lean}`p` to {lean}`q`. -/
 theorem exists_homotopyAlong_of_homotopicWith
     (h : (p : C(I × (I^N), X.pair.fst)).HomotopicWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map)) :
@@ -389,9 +402,9 @@ namespace RelHomotopyGroup
 
 variable {p q : RelGenLoop N X}
 
-/-- **Relative cubes homotopic through maps of pairs differ by the action of `π₁(A, a₀)`.** If two
-relative cubes of `(X, A, a₀)` are homotopic through maps of pairs, then the class of the second is
-the transport of the class of the first along a loop in `A` at `a₀`. -/
+/-- *Relative cubes homotopic through maps of pairs differ by the action of $`\pi_1(A, a_0)`.* If
+two relative cubes of $`(X, A, a_0)` are homotopic through maps of pairs, then the class of the
+second is the transport of the class of the first along a loop in $`A` at $`a_0`. -/
 theorem exists_transport_mk_eq_mk_of_homotopicWith [Fintype N]
     (h : (p : C(I × (I^N), X.pair.fst)).HomotopicWith q
       fun f ↦ MapsTo f (Cube.prodBoundary N) (range X.pair.map)) :
@@ -399,9 +412,10 @@ theorem exists_transport_mk_eq_mk_of_homotopicWith [Fintype N]
   let ⟨γ, ⟨F⟩⟩ := RelGenLoop.exists_homotopyAlong_of_homotopicWith h
   ⟨γ, F.transport_mk⟩
 
-/-- **Relative homotopy classes for a subspace with trivial fundamental group.** If `π₁(A, a₀)` is
-trivial, two relative cubes of `(X, A, a₀)` have the same class in `π_{n+1}(X, A, a₀)` exactly when
-they are homotopic through maps of pairs `(I × I^N, ∂(I × I^N)) → (X, A)`. -/
+/-- *Relative homotopy classes for a subspace with trivial fundamental group.* If $`\pi_1(A, a_0)`
+is trivial, two relative cubes of $`(X, A, a_0)` have the same class in $`\pi_{n+1}(X, A, a_0)`
+exactly when they are homotopic through maps of pairs
+$`(I \times I^N, \partial(I \times I^N)) \to (X, A)`. -/
 theorem mk_eq_mk_iff_homotopicWith [Finite N]
     [Subsingleton (FundamentalGroup X.pair.snd X.basepoint)] :
     mk p = mk q ↔ (p : C(I × (I^N), X.pair.fst)).HomotopicWith q
@@ -413,9 +427,10 @@ theorem mk_eq_mk_iff_homotopicWith [Finite N]
   have hγ' := subsingleton_fundamentalGroup_iff.1 ‹_› γ
   rw [← hγ, transport_congr hγ', transport_refl, id]
 
-/-- **The relative homotopy class of a map of pairs.** If `B ⊆ Y` is simply connected and `b ∈ B`,
-then every map of pairs `g : (I × I^N, ∂(I × I^N)) → (Y, B)` is homotopic through maps of pairs to
-a relative cube at `b`, and all such relative cubes have the same class in `π_{n+1}(Y, B, b)`. -/
+/-- *The relative homotopy class of a map of pairs.* If $`B \subseteq Y` is simply connected and
+$`b \in B`, then every map of pairs $`g : (I \times I^N, \partial(I \times I^N)) \to (Y, B)` is
+homotopic through maps of pairs to a relative cube at {lean}`b`, and all such relative cubes have
+the same class in $`\pi_{n+1}(Y, B, b)`. -/
 theorem existsUnique_homotopicWith [Finite N] {Y : TopCat.{u}} {B : Set Y}
     [SimplyConnectedSpace B] (b : B) (g : C(I × (I^N), Y)) (hg : MapsTo g (Cube.prodBoundary N) B) :
     ∃! x : RelHomotopyGroup N ⟨TopPair.ofSubset B, b⟩,

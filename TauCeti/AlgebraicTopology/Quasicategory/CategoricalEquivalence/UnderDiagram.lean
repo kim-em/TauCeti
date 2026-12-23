@@ -8,16 +8,18 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 
+set_option doc.verso true
+
 /-!
 # Invariance for functors on quasicategories under a fixed diagram
 
-A functor out of quasicategories equipped with a diagram of shape `K` preserves underlying
+A functor out of quasicategories equipped with a diagram of shape $`K` preserves underlying
 categorical equivalences if it sends underlying trivial fibrations to categorical equivalences.
 Indeed, naturally equivalent maps factor through a common map followed by two trivial
 fibrations. Apply this to both composites with a quasi-inverse and use two out of six.
 
 This reduction is used for invariance of slices under categorical equivalence
-(Lurie, *Higher Topos Theory*, Proposition 1.2.9.3).
+(Lurie, _Higher Topos Theory_, Proposition 1.2.9.3).
 -/
 
 public section
@@ -31,7 +33,7 @@ namespace SSet.QCat
 
 variable {Y Z : QCat.{u}}
 
-/-- Quasicategories with a chosen diagram of shape `K`. -/
+/-- Quasicategories with a chosen diagram of shape {lean}`K`. -/
 abbrev UnderDiagram (K : SSet.{u}) := StructuredArrow K (ObjectProperty.ι Quasicategory)
 
 namespace UnderDiagram

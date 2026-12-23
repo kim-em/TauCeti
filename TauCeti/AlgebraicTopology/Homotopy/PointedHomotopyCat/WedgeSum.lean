@@ -7,19 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat
 public import TauCeti.Topology.Category.BasedTopologicalSpace.WedgeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wedge sum is the coproduct in the pointed homotopy category
 
-The wedge sum `⋁ᵢ Xᵢ` of a family of based spaces, with the classes of the inclusions of the
-summands, is the coproduct of the `Xᵢ` in the pointed homotopy category
-(`TauCeti.PointedHomotopyCat.wedgeSumCofanIsColimit`). Existence of the induced map is the strict
-universal property of the wedge sum among based spaces, applied to representatives. Uniqueness
-holds because two based maps out of a wedge sum are pointed homotopic as soon as their
-restrictions to every summand are (`TauCeti.BasedTopologicalSpace.homotopicRel_wedgeSum_iff`):
-pointed homotopies of the summands fix the base points, so they glue along the wedge point. No
-hypothesis on the summands is needed, since the cylinder `I × ⋁ᵢ Xᵢ` is a quotient of the
-cylinders `I × Xᵢ`, the interval being locally compact.
+The wedge sum $`\bigvee_i X_i` of a family of based spaces, with the classes of the inclusions of
+the summands, is the coproduct of the $`X_i` in the pointed homotopy category
+({forward}`TauCeti.PointedHomotopyCat.wedgeSumCofanIsColimit`). Existence of the induced map is the
+strict universal property of the wedge sum among based spaces, applied to representatives.
+Uniqueness holds because two based maps out of a wedge sum are pointed homotopic as soon as their
+restrictions to every summand are
+({forward}`TauCeti.BasedTopologicalSpace.homotopicRel_wedgeSum_iff`): pointed homotopies of the
+summands fix the base points, so they glue along the wedge point. No hypothesis on the summands is
+needed, since the cylinder $`I \times \bigvee_i X_i` is a quotient of the cylinders $`I \times X_i`,
+the interval being locally compact.
 
 Consequently the pointed homotopy category has all coproducts indexed by types of its universe,
 and the quotient functor from based spaces preserves them. This is the coproduct against which
@@ -28,17 +32,18 @@ pointed homotopy category, sends this coproduct to the product of its values on 
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.homotopicRel_wedgeSum_iff`: two based maps out of a wedge sum are
-  pointed homotopic exactly when their restrictions to every summand are.
-* `TauCeti.PointedHomotopyCat.wedgeSumCofanIsColimit`: the wedge sum is the coproduct in the
-  pointed homotopy category.
-* `TauCeti.PointedHomotopyCat.instHasCoproducts`: the pointed homotopy category has coproducts.
-* `TauCeti.PointedHomotopyCat.instPreservesColimitsOfShapeDiscreteQuotient`: the quotient functor
-  from based spaces preserves coproducts.
+* {forward}`TauCeti.BasedTopologicalSpace.homotopicRel_wedgeSum_iff`: two based maps out of a wedge
+  sum are pointed homotopic exactly when their restrictions to every summand are.
+* {forward}`TauCeti.PointedHomotopyCat.wedgeSumCofanIsColimit`: the wedge sum is the coproduct in
+  the pointed homotopy category.
+* {forward}`TauCeti.PointedHomotopyCat.instHasCoproducts`: the pointed homotopy category has
+  coproducts.
+* {forward}`TauCeti.PointedHomotopyCat.instPreservesColimitsOfShapeDiscreteQuotient`: the quotient
+  functor from based spaces preserves coproducts.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 for the wedge
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 for the wedge
   sum, and Section 4.E, p. 448, for the wedge axiom of reduced cohomology theories.
 -/
 
@@ -54,9 +59,9 @@ namespace BasedTopologicalSpace
 
 variable {ι : Type u} {X : ι → BasedTopologicalSpace.{u}} {Y : BasedTopologicalSpace.{u}}
 
-/-- **Pointed homotopy of based maps out of a wedge sum is detected on the summands.** Two based
-maps out of `⋁ᵢ Xᵢ` are homotopic relative to the wedge point exactly when their restrictions to
-every summand `Xᵢ` are homotopic relative to its base point. -/
+/-- *Pointed homotopy of based maps out of a wedge sum is detected on the summands.* Two based maps
+out of $`\bigvee_i X_i` are homotopic relative to the wedge point exactly when their restrictions to
+every summand $`X_i` are homotopic relative to its base point. -/
 theorem homotopicRel_wedgeSum_iff {f g : wedgeSum X ⟶ Y} :
     homotopicRel f g ↔ ∀ i, homotopicRel (wedgeSumι X i ≫ f) (wedgeSumι X i ≫ g) := by
   simp only [homotopicRel_iff, comp_eq_hom_comp, Hom.toContinuousMap_comp,
@@ -75,7 +80,7 @@ open BasedTopologicalSpace
 
 variable {ι : Type u} (X : ι → BasedTopologicalSpace.{u})
 
-/-- **The wedge sum is the coproduct in the pointed homotopy category**, with the classes of the
+/-- *The wedge sum is the coproduct in the pointed homotopy category*, with the classes of the
 inclusions of the summands as coprojections. -/
 noncomputable def wedgeSumCofanIsColimit :
     IsColimit (Cofan.mk (quotient.obj (wedgeSum X)) fun i ↦ quotient.map (wedgeSumι X i)) :=

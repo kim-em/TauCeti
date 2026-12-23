@@ -11,74 +11,82 @@ public import TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace
 public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.PiZero
 public import TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fully faithful maps of simplicial sets
 
-A map of simplicial sets `f : X ⟶ Y` is *fully faithful* (`SSet.IsFullyFaithful f`) when, for all
-vertices `x` and `y` of `X`, the induced map of right mapping spaces
-`Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)` is a weak equivalence for the Kan–Quillen model structure.
-For quasicategories this is the notion of a fully faithful functor of `∞`-categories: the right
-mapping spaces model the spaces of maps, and a weak equivalence is an isomorphism in the homotopy
-category of spaces. It is the mapping-space condition in the characterization of the categorical
-equivalences of quasicategories as the fully faithful and essentially surjective maps; that
-categorical equivalences are fully faithful is
-`SSet.QCat.IsCategoricalEquivalence.isFullyFaithful`.
+A map of simplicial sets $`f : X \longrightarrow Y` is _fully faithful_
+({forward_lean}`SSet.IsFullyFaithful f`) when, for all vertices $`x` and $`y` of $`X`, the induced
+map of right mapping spaces
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)` is a weak
+equivalence for the Kan–Quillen model structure. For quasicategories this is the notion of a fully
+faithful functor of $`\infty`-categories: the right mapping spaces model the spaces of maps, and a
+weak equivalence is an isomorphism in the homotopy category of spaces. It is the mapping-space
+condition in the characterization of the categorical equivalences of quasicategories as the fully
+faithful and essentially surjective maps; that categorical equivalences are fully faithful is
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence")}`SSet.QCat.IsCategoricalEquivalence.isFullyFaithful`.
 
-Fully faithful maps are closed under composition and have the right cancellation property, and
-every isomorphism is fully faithful. So is every trivial fibration: it induces trivial fibrations
-of right mapping spaces (`SSet.rightMappingSpace.rlp_map`), since a lifting problem against the
-map of right mapping spaces is, through `SSet.rightMappingSpace.sliceFiberIso`, one against a
+Fully faithful maps are closed under composition and have the right cancellation property, and every
+isomorphism is fully faithful. So is every trivial fibration: it induces trivial fibrations of right
+mapping spaces ({forward}`SSet.rightMappingSpace.rlp_map`), since a lifting problem against the map
+of right mapping spaces is, through {name}`SSet.rightMappingSpace.sliceFiberIso`, one against a
 relative slice map along the empty diagram. The inclusion of a full enhanced subcategory is fully
 faithful: a simplex of a right mapping space has only its two endpoints as vertices, so the right
 mapping spaces of the full enhanced subcategory are those of the ambient simplicial set. The right
 mapping spaces of the nerve of a category are discrete on its morphisms, and the nerve of a fully
 faithful functor is fully faithful.
 
-Weak equivalences are bijective on connected components, and the connected components of the
-right mapping spaces of a quasicategory are the morphisms of its homotopy category
-(`SSet.rightMappingSpace.π₀Equiv`). Hence a fully faithful map of quasicategories is fully faithful
-on homotopy categories, and, if it is also essentially surjective on homotopy categories, it induces
-an equivalence of homotopy categories. Since the equivalences of a quasicategory are the edges
-whose classes are invertible in the homotopy category, a fully faithful map of quasicategories
+Weak equivalences are bijective on connected components, and the connected components of the right
+mapping spaces of a quasicategory are the morphisms of its homotopy category
+({name}`SSet.rightMappingSpace.π₀Equiv`). Hence a fully faithful map of quasicategories is fully
+faithful on homotopy categories, and, if it is also essentially surjective on homotopy categories,
+it induces an equivalence of homotopy categories. Since the equivalences of a quasicategory are the
+edges whose classes are invertible in the homotopy category, a fully faithful map of quasicategories
 reflects equivalences.
 
-Full faithfulness is invariant under natural equivalence. A natural transformation `α : F ⟶ G` of
-maps `X ⟶ Y` into a quasicategory which is an equivalence of `Fun(X, Y)` has invertible components
-(`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`), so it is a map from `X` to the
-quasicategory of equivalences `SSet.isom Y` whose evaluations at the two vertices of `Δ[1]` are
-`F` and `G`. These evaluations are trivial fibrations (`SSet.isom.rlp_evalAt`), hence induce weak
-homotopy equivalences of right mapping spaces, and two out of three shows that `F` and `G` induce
-weak homotopy equivalences, or weak equivalences, of right mapping spaces together.
+Full faithfulness is invariant under natural equivalence. A natural transformation
+$`\alpha : F \longrightarrow G` of maps $`X \longrightarrow Y` into a quasicategory which is an
+equivalence of $`\operatorname{Fun}(X, Y)` has invertible components
+({name}`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`), so it is a map from $`X` to
+the quasicategory of equivalences {forward_lean}`SSet.isom Y` whose evaluations at the two vertices
+of $`\Delta[1]` are $`F` and $`G`. These evaluations are trivial fibrations
+({name}`SSet.isom.rlp_evalAt`), hence induce weak homotopy equivalences of right mapping spaces, and
+two out of three shows that $`F` and $`G` induce weak homotopy equivalences, or weak equivalences,
+of right mapping spaces together.
 
 ## Main definitions
 
-* `SSet.IsFullyFaithful f`: the maps induced by `f` on right mapping spaces are weak equivalences.
+* {forward_lean}`SSet.IsFullyFaithful f`: the maps induced by $`f` on right mapping spaces are weak
+  equivalences.
 
 ## Main results
 
-* `SSet.IsFullyFaithful.comp`, `SSet.IsFullyFaithful.of_comp`: composition and right
-  cancellation.
-* `SSet.IsFullyFaithful.fullEnhancedSubcategory_ι`: the inclusion of a full enhanced subcategory is
-  fully faithful.
-* `SSet.IsFullyFaithful.nerveMap`: the nerve of a fully faithful functor is fully faithful.
-* `SSet.IsFullyFaithful.faithful_mapHomotopyCategory`,
-  `SSet.IsFullyFaithful.full_mapHomotopyCategory`: a fully faithful map of quasicategories is fully
-  faithful on homotopy categories, and `SSet.IsFullyFaithful.isEquivalence_mapHomotopyCategory`:
-  it induces an equivalence of homotopy categories when it is also essentially surjective on them.
-* `SSet.Edge.isEquivalence_map_iff_of_isFullyFaithful`: a fully faithful map of quasicategories
-  reflects equivalences.
-* `SSet.rightMappingSpace.rlp_map`, `SSet.IsFullyFaithful.of_rlp_monomorphisms`: a trivial
-  fibration induces trivial fibrations of right mapping spaces, and is fully faithful.
-* `SSet.rightMappingSpace.isWeakHomotopyEquivalence_map_iff_of_isEquivalence`,
-  `SSet.rightMappingSpace.weakEquivalence_map_iff_of_isEquivalence`,
-  `SSet.isFullyFaithful_iff_of_isEquivalence`: naturally equivalent maps into a quasicategory
-  induce weak homotopy equivalences, or weak equivalences, of right mapping spaces together, and
-  are fully faithful together.
+* {forward}`SSet.IsFullyFaithful.comp`, {forward}`SSet.IsFullyFaithful.of_comp`: composition and
+  right cancellation.
+* {forward}`SSet.IsFullyFaithful.fullEnhancedSubcategory_ι`: the inclusion of a full enhanced
+  subcategory is fully faithful.
+* {forward}`SSet.IsFullyFaithful.nerveMap`: the nerve of a fully faithful functor is fully faithful.
+* {forward}`SSet.IsFullyFaithful.faithful_mapHomotopyCategory`,
+  {forward}`SSet.IsFullyFaithful.full_mapHomotopyCategory`: a fully faithful map of quasicategories
+  is fully faithful on homotopy categories, and
+  {forward}`SSet.IsFullyFaithful.isEquivalence_mapHomotopyCategory`: it induces an equivalence of
+  homotopy categories when it is also essentially surjective on them.
+* {forward}`SSet.Edge.isEquivalence_map_iff_of_isFullyFaithful`: a fully faithful map of
+  quasicategories reflects equivalences.
+* {forward}`SSet.rightMappingSpace.rlp_map`, {forward}`SSet.IsFullyFaithful.of_rlp_monomorphisms`: a
+  trivial fibration induces trivial fibrations of right mapping spaces, and is fully faithful.
+* {forward}`SSet.rightMappingSpace.isWeakHomotopyEquivalence_map_iff_of_isEquivalence`,
+  {forward}`SSet.rightMappingSpace.weakEquivalence_map_iff_of_isEquivalence`,
+  {forward}`SSet.isFullyFaithful_iff_of_isEquivalence`: naturally equivalent maps into a
+  quasicategory induce weak homotopy equivalences, or weak equivalences, of right mapping spaces
+  together, and are fully faithful together.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 1.2.10.1 and §1.2.2.
+* J. Lurie, _Higher Topos Theory_, Definition 1.2.10.1 and §1.2.2.
 -/
 
 public section
@@ -136,11 +144,13 @@ private noncomputable def slicePullbackMap (p : X ⟶ Y) (x y : X _⦋0⦌) :
   simp only [mappedFiberToSlice, fiberToSlice, Category.assoc, slice.map_π,
     Category.comp_id, fiber.ι_comp, comp_const]
 
-/-- **The map of right mapping spaces is a base change of a relative slice map.** For a map
-`p : X ⟶ Y` and vertices `x` and `y` of `X`, the map `Hom^R_X(x, y) ⟶ Hom^R_Y(p x, p y)` is,
-through `SSet.rightMappingSpace.sliceFiberIso`, the base change of the relative slice map
-`X_{/y} ⟶ X_{/∅} ×_{Y_{/∅}} Y_{/p y}` along the empty diagram. The bottom map is constant
-at `x` in `X_{/∅} ≅ X` and includes `Hom^R_Y(p x, p y)` as the fibre of `Y_{/p y}` over `p x`. -/
+/-- *The map of right mapping spaces is a base change of a relative slice map.* For a map
+$`p : X \longrightarrow Y` and vertices {lean}`x` and {lean}`y` of {lean}`X`, the map
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(p x, p y)` is, through
+{name}`SSet.rightMappingSpace.sliceFiberIso`, the base change of the relative slice map
+$`X_{/y} \longrightarrow X_{/\emptyset} \times_{Y_{/\emptyset}} Y_{/p(y)}` along the empty diagram.
+The bottom map is constant at {lean}`x` in $`X_{/\emptyset} \cong X` and includes
+$`\operatorname{Hom}^R_Y(p x, p y)` as the fibre of $`Y_{/p y}` over $`p(x)`. -/
 private lemma isPullback_map (p : X ⟶ Y) (x y : X _⦋0⦌) :
     IsPullback (fiberToSlice x y) (map x y p)
       (slice.restrictionMap (⊥ : (Δ[0] : SSet.{u}).Subcomplex).ι p (yonedaEquiv.symm y))
@@ -185,11 +195,12 @@ private lemma isPullback_map (p : X ⟶ Y) (x y : X _⦋0⦌) :
   rw [← cancel_mono φ, Category.assoc, ← hsnd, ← Category.assoc _ fE, hlift,
     reassoc_of% s.condition, hg₂]
 
-/-- **A trivial fibration induces trivial fibrations of right mapping spaces**: if
-`p : X ⟶ Y` has the right lifting property with respect to every monomorphism, then so does
-`Hom^R_X(x, y) ⟶ Hom^R_Y(p x, p y)`. It is a base change of the relative slice map
-`X_{/y} ⟶ X ×_Y Y_{/p y}` along the empty diagram (`isPullback_map`), which lifts against
-monomorphisms since the pushout-joins of monomorphisms with `∅ ⟶ Δ[0]` are monomorphisms. -/
+/-- *A trivial fibration induces trivial fibrations of right mapping spaces*: if
+$`p : X \longrightarrow Y` has the right lifting property with respect to every monomorphism, then
+so does $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(p x, p y)`. It is a
+base change of the relative slice map $`X_{/y} \longrightarrow X \times_Y Y_{/p(y)}` along the empty
+diagram ({name}`isPullback_map`), which lifts against monomorphisms since the pushout-joins of
+monomorphisms with $`\emptyset \longrightarrow \Delta[0]` are monomorphisms. -/
 theorem rlp_map {p : X ⟶ Y} (hp : (monomorphisms SSet.{u}).rlp p) (x y : X _⦋0⦌) :
     (monomorphisms SSet.{u}).rlp (map x y p) :=
   MorphismProperty.of_isPullback (isPullback_map p x y)
@@ -197,8 +208,9 @@ theorem rlp_map {p : X ⟶ Y} (hp : (monomorphisms SSet.{u}).rlp p) (x y : X _�
 
 end rightMappingSpace
 
-/-- A map of simplicial sets `f : X ⟶ Y` is fully faithful when, for all vertices `x` and `y` of
-`X`, the induced map of right mapping spaces `Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)` is a weak
+/-- A map of simplicial sets $`f : X \longrightarrow Y` is fully faithful when, for all vertices
+$`x` and $`y` of {lean}`X`, the induced map of right mapping spaces
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)` is a weak
 equivalence. -/
 class IsFullyFaithful (f : X ⟶ Y) : Prop where
   weakEquivalence_map (x y : X _⦋0⦌) : WeakEquivalence (rightMappingSpace.map x y f)
@@ -230,7 +242,7 @@ instance comp [IsFullyFaithful f] [IsFullyFaithful g] : IsFullyFaithful (f ≫ g
     rw [rightMappingSpace.map_comp]
     infer_instance⟩
 
-/-- If `g` and `f ≫ g` are fully faithful, so is `f`. -/
+/-- If {lean}`g` and $`f \gg g` are fully faithful, so is {lean}`f`. -/
 lemma of_comp [IsFullyFaithful g] [IsFullyFaithful (f ≫ g)] : IsFullyFaithful f :=
   ⟨fun x y ↦ by
     have := weakEquivalence_map (f := f ≫ g) x y
@@ -238,8 +250,8 @@ lemma of_comp [IsFullyFaithful g] [IsFullyFaithful (f ≫ g)] : IsFullyFaithful 
     exact weakEquivalence_of_postcomp _ (rightMappingSpace.map (f.app _ x) (f.app _ y) g)⟩
 
 /-- The inclusion of a full enhanced subcategory is fully faithful: a simplex of a right mapping
-space between vertices satisfying `P` has only these two vertices, so it lies in the full enhanced
-subcategory. -/
+space between vertices satisfying {lean}`P` has only these two vertices, so it lies in the full
+enhanced subcategory. -/
 instance fullEnhancedSubcategory_ι (P : X _⦋0⦌ → Prop) :
     IsFullyFaithful (X.fullEnhancedSubcategory P).ι :=
   of_isIso_map _ (rightMappingSpace.isIso_map_fullEnhancedSubcategory_ι P)
@@ -267,9 +279,9 @@ section HomotopyCategory
 
 variable [X.Quasicategory] [Y.Quasicategory] [IsFullyFaithful f]
 
-/-- Under `rightMappingSpace.π₀Equiv`, the action of `mapHomotopyCategory f` on morphisms from `x`
-to `y` is the bijection induced on connected components by the weak equivalence
-`Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)`. -/
+/-- Under {name}`rightMappingSpace.π₀Equiv`, the action of {lean}`mapHomotopyCategory f` on
+morphisms from {lean}`x` to {lean}`y` is the bijection induced on connected components by the weak
+equivalence $`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)`. -/
 private theorem bijective_map_mapHomotopyCategory (x y : X _⦋0⦌) :
     Function.Bijective ((mapHomotopyCategory f).map :
       (HomotopyCategory.mk x ⟶ HomotopyCategory.mk y) → _) := by
@@ -315,10 +327,12 @@ open MonoidalCategory CartesianMonoidalCategory MonoidalClosed
 
 variable {F G : ((ihom X).obj Y) _⦋0⦌}
 
-/-- For a natural transformation `α : F ⟶ G` of maps `X ⟶ Y` into a quasicategory which is an
-equivalence of `Fun(X, Y)`, the maps of right mapping spaces induced by `F` and `G` satisfy together
-any property `P` of maps which is invariant under postcomposition with trivial fibrations: by
-`exists_isom_factorization_of_isEquivalence`, they are one map followed by trivial fibrations. -/
+/-- For a natural transformation $`\alpha : F \longrightarrow G` of maps $`X \longrightarrow Y` into
+a quasicategory which is an equivalence of $`\operatorname{Fun}(X, Y)`, the maps of right mapping
+spaces induced by {lean}`F` and {lean}`G` satisfy together any property {lean}`P` of maps which is
+invariant under postcomposition with trivial fibrations: by
+{name}`exists_isom_factorization_of_isEquivalence`, they are one map followed by trivial fibrations.
+-/
 private lemma map_iff_of_isEquivalence [Y.Quasicategory] (P : ∀ {A B : SSet.{u}}, (A ⟶ B) → Prop)
     (hP : ∀ {A B C : SSet.{u}} (f : A ⟶ B) (g : B ⟶ C),
       (MorphismProperty.monomorphisms SSet.{u}).rlp g → (P (f ≫ g) ↔ P f))
@@ -330,9 +344,11 @@ private lemma map_iff_of_isEquivalence [Y.Quasicategory] (P : ∀ {A B : SSet.{u
     hP _ _ (rightMappingSpace.rlp_map (isom.rlp_evalAt 0) _ _),
     hP _ _ (rightMappingSpace.rlp_map (isom.rlp_evalAt 1) _ _)]
 
-/-- For a natural transformation `α : F ⟶ G` of maps `X ⟶ Y` into a quasicategory which is an
-equivalence of `Fun(X, Y)`, **`F` and `G` induce weak homotopy equivalences
-`Hom^R_X(x, y) ⟶ Hom^R_Y(F x, F y)` and `Hom^R_X(x, y) ⟶ Hom^R_Y(G x, G y)` together.** -/
+/-- For a natural transformation $`\alpha : F \longrightarrow G` of maps $`X \longrightarrow Y` into
+a quasicategory which is an equivalence of $`\operatorname{Fun}(X, Y)`, *{lean}`F` and {lean}`G`
+induce weak homotopy equivalences
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(F x, F y)` and
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(G x, G y)` together.* -/
 theorem rightMappingSpace.isWeakHomotopyEquivalence_map_iff_of_isEquivalence [Y.Quasicategory]
     {α : Edge F G}
     (hα : α.IsEquivalence) (x y : X _⦋0⦌) :
@@ -342,9 +358,9 @@ theorem rightMappingSpace.isWeakHomotopyEquivalence_map_iff_of_isEquivalence [Y.
     have := isWeakHomotopyEquivalence_of_rlp_monomorphisms hg
     ⟨fun _ ↦ .of_postcomp f g, fun _ ↦ inferInstance⟩) hα x y
 
-/-- For a natural transformation `α : F ⟶ G` of maps `X ⟶ Y` into a quasicategory which is an
-equivalence of `Fun(X, Y)`, `F` and `G` induce weak equivalences of right mapping spaces
-together. -/
+/-- For a natural transformation $`\alpha : F \longrightarrow G` of maps $`X \longrightarrow Y` into
+a quasicategory which is an equivalence of $`\operatorname{Fun}(X, Y)`, {lean}`F` and {lean}`G`
+induce weak equivalences of right mapping spaces together. -/
 theorem rightMappingSpace.weakEquivalence_map_iff_of_isEquivalence [Y.Quasicategory]
     {α : Edge F G}
     (hα : α.IsEquivalence) (x y : X _⦋0⦌) :
@@ -354,9 +370,10 @@ theorem rightMappingSpace.weakEquivalence_map_iff_of_isEquivalence [Y.Quasicateg
     have := modelCategoryQuillen.weakEquivalence_of_rlp_monomorphisms hg
     weakEquivalence_postcomp_iff f g) hα x y
 
-/-- **Full faithfulness is invariant under natural equivalence**: for an equivalence `α : F ⟶ G`
-of `Fun(X, Y)`, with `Y` a quasicategory, the map `X ⟶ Y` given by `F` is fully faithful exactly
-when the one given by `G` is. -/
+/-- *Full faithfulness is invariant under natural equivalence*: for an equivalence
+$`\alpha : F \longrightarrow G` of $`\operatorname{Fun}(X, Y)`, with {lean}`Y` a quasicategory, the
+map $`X \longrightarrow Y` given by {lean}`F` is fully faithful exactly when the one given by
+{lean}`G` is. -/
 theorem isFullyFaithful_iff_of_isEquivalence [Y.Quasicategory] {α : Edge F G}
     (hα : α.IsEquivalence) :
     IsFullyFaithful (ihomObj₀Equiv X Y F) ↔ IsFullyFaithful (ihomObj₀Equiv X Y G) :=
@@ -367,8 +384,9 @@ theorem isFullyFaithful_iff_of_isEquivalence [Y.Quasicategory] {α : Edge F G}
 
 end isom
 
-/-- **Fully faithful maps reflect equivalences**: for a fully faithful map `f` of quasicategories,
-an edge of the source is an equivalence exactly when its image under `f` is. -/
+/-- *Fully faithful maps reflect equivalences*: for a fully faithful map {lean}`f` of
+quasicategories, an edge of the source is an equivalence exactly when its image under {lean}`f` is.
+-/
 theorem Edge.isEquivalence_map_iff_of_isFullyFaithful [X.Quasicategory] [Y.Quasicategory]
     (f : X ⟶ Y) [IsFullyFaithful f] {x₀ x₁ : X _⦋0⦌} (e : Edge x₀ x₁) :
     (e.map f).IsEquivalence ↔ e.IsEquivalence := by

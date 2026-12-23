@@ -8,19 +8,21 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.ConeComposition
 
+set_option doc.verso true
+
 /-!
 # The mapping-space criterion for limits and colimits
 
-For a quasicategory `C`, a cone is a limit exactly when composition with it induces a weak
+For a quasicategory $`C`, a cone is a limit exactly when composition with it induces a weak
 homotopy equivalence on each vertex fibre. Dually a cocone is a colimit exactly when
 precomposition with it induces these equivalences.
 The composition maps and their section factorizations are defined in
-`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.ConeComposition`.
+{module}`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.ConeComposition`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Lemma 4.2.4.3.
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), §4.
+* J. Lurie, _Higher Topos Theory_, Lemma 4.2.4.3.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), §4.
 -/
 
 public section
@@ -37,11 +39,11 @@ namespace slice
 
 variable (c : (slice p) _⦋0⦌)
 
-/-- **The mapping-space criterion for limits** (HTT Lemma 4.2.4.3). For a quasicategory `C`, a cone
-`c` over a diagram `p : K ⟶ C` is a limit cone exactly when, for every vertex `y` of `C`,
-postcomposition with `c` is a weak homotopy equivalence from the right mapping space
-`Hom^R_C(y, x)` into the cone point `x` of `c` to the fibre over `y` of the projection
-`C_{/p} ⟶ C`. -/
+/-- *The mapping-space criterion for limits* (HTT Lemma 4.2.4.3). For a quasicategory {lean}`C`, a
+cone {lean}`c` over a diagram $`p : K \longrightarrow C` is a limit cone exactly when, for every
+vertex $`y` of {lean}`C`, postcomposition with {lean}`c` is a weak homotopy equivalence from the
+right mapping space $`\operatorname{Hom}^R_C(y, x)` into the cone point $`x` of {lean}`c` to the
+fibre over $`y` of the projection $`C_{/p} \longrightarrow C`. -/
 theorem isLimit_iff_forall_isWeakHomotopyEquivalence_postcomp :
     IsLimit p c ↔ ∀ y : C _⦋0⦌, IsWeakHomotopyEquivalence (postcomp (π p) y c) := by
   rw [isLimit_iff]
@@ -53,11 +55,11 @@ namespace coslice
 
 variable (c : (coslice p) _⦋0⦌)
 
-/-- **The mapping-space criterion for colimits**, dually to HTT Lemma 4.2.4.3. For a quasicategory
-`C`, a cocone `c` under a diagram `p : K ⟶ C` is a colimit cocone exactly when, for every vertex
-`y` of `C`, precomposition with `c` is a weak homotopy equivalence from the left mapping space
-`Hom^L_C(x, y)` out of the cocone point `x` of `c` to the fibre over `y` of the projection
-`C_{p/} ⟶ C`. -/
+/-- *The mapping-space criterion for colimits*, dually to HTT Lemma 4.2.4.3. For a quasicategory
+{lean}`C`, a cocone {lean}`c` under a diagram $`p : K \longrightarrow C` is a colimit cocone exactly
+when, for every vertex $`y` of {lean}`C`, precomposition with {lean}`c` is a weak homotopy
+equivalence from the left mapping space $`\operatorname{Hom}^L_C(x, y)` out of the cocone point $`x`
+of {lean}`c` to the fibre over $`y` of the projection $`C_{p/} \longrightarrow C`. -/
 theorem isColimit_iff_forall_isWeakHomotopyEquivalence_precomp :
     IsColimit p c ↔ ∀ y : C _⦋0⦌, IsWeakHomotopyEquivalence (precomp (π p) c y) := by
   rw [isColimit_iff]

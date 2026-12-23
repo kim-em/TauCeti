@@ -10,69 +10,80 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic
 public import TauCeti.AlgebraicTopology.Sphere.CubeQuotient
 import TauCeti.Algebra.Group.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hurewicz class of the tautological loop of a sphere
 
-The map `TauCeti.cubeToSphere : Iⁿ⁺¹ → Sⁿ⁺¹` collapses the boundary of the cube to the north pole
-`N`, so it is a generalized loop `TauCeti.sphereGenLoop (n + 1)` of the sphere at `N`, with
-universe-lifted counterpart `TauCeti.diskBoundaryGenLoop (n + 1)` on `TopCat.diskBoundary (n + 2)`.
-This file proves that its Hurewicz class generates the top homology of the sphere in every
-universe: `GenLoop.hurewicz R (diskBoundaryGenLoop (n + 1))` (and hence
-`GenLoop.hurewicz R (sphereGenLoop (n + 1))` in `Type 0`) is an isomorphism, for coefficients `R`
-in any abelian category with coproducts (`TauCeti.isIso_hurewicz_diskBoundaryGenLoop`,
-`TauCeti.isIso_hurewicz_sphereGenLoop`). Equivalently, the quotient map `(Iⁿ⁺¹, ∂Iⁿ⁺¹) → (Sⁿ⁺¹, N)`
-sends the fundamental class of the cube to a fundamental class of the sphere, inducing an
-isomorphism `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R) ≅ Hₙ₊₁(Sⁿ⁺¹, N; R)`
-(`TauCeti.isIso_singularHomologyMap_toCubeBoundaryPairHom_diskBoundaryGenLoop`,
-`TauCeti.isIso_singularHomologyMap_toCubeBoundaryPairHom_sphereGenLoop`). Transported along a
-homeomorphism `Sⁿ⁺¹ ≃ₜ X`, the class of the image of the tautological loop generates
-`Hₙ₊₁(X; ℤ)` (`TauCeti.zmultiples_hurewiczIntHom_map_sphereGenLoop`), and the class of the
-tautological loop has infinite order in `πₙ₊₁(Sⁿ⁺¹)` (`TauCeti.orderOf_sphereGenLoopClass`).
+The map $`I^{n+1} \to S^{n+1}` collapses the boundary of the cube to the north pole $`N`, so it is a
+generalized loop {forward_lean}`TauCeti.sphereGenLoop (n + 1)` of the sphere at $`N`, with
+universe-lifted counterpart {forward_lean}`TauCeti.diskBoundaryGenLoop (n + 1)` on
+{forward_lean}`TopCat.diskBoundary (n + 2)`. This file proves that its Hurewicz class generates the
+top homology of the sphere in every universe:
+{forward_lean (ns := TauCeti)}`GenLoop.hurewicz R (diskBoundaryGenLoop (n + 1))`
+(and hence {name}`GenLoop.hurewicz` applied to $`R` and {forward}`TauCeti.sphereGenLoop` at $`n + 1`
+in {lean}`Type 0`) is an isomorphism, for coefficients $`R` in any abelian category with coproducts
+({forward}`TauCeti.isIso_hurewicz_diskBoundaryGenLoop`,
+{forward}`TauCeti.isIso_hurewicz_sphereGenLoop`). Equivalently, the quotient map
+$`(I^{n+1}, \partial I^{n+1}) \to (S^{n+1}, N)` sends the fundamental class of the cube to a
+fundamental class of the sphere, inducing an isomorphism
+$`H_{n+1}(I^{n+1}, \partial I^{n+1}; R) \cong H_{n+1}(S^{n+1}, N; R)`
+({forward}`TauCeti.isIso_singularHomologyMap_toCubeBoundaryPairHom_diskBoundaryGenLoop`,
+{forward}`TauCeti.isIso_singularHomologyMap_toCubeBoundaryPairHom_sphereGenLoop`). Transported along
+a homeomorphism $`S^{n+1} \simeq_t X`, the class of the image of the tautological loop generates
+$`H_{n+1}(X; \mathbb{Z})` ({forward}`TauCeti.zmultiples_hurewiczIntHom_map_sphereGenLoop`), and the
+class of the tautological loop has infinite order in $`\pi_{n+1}(S^{n+1})`
+({forward}`TauCeti.orderOf_sphereGenLoopClass`).
 
 Every generalized loop factors through the tautological one
-(`GenLoop.map_diskBoundaryMap_diskBoundaryGenLoop`, `GenLoop.map_toSphere_sphereGenLoop`), so this
-is the universal example of the Hurewicz map: every Hurewicz class is the image of that of the
-tautological loop (`GenLoop.hurewicz_eq_hurewicz_diskBoundaryGenLoop_comp`,
-`GenLoop.hurewicz_eq_hurewicz_sphereGenLoop_comp`), which pins down the Hurewicz map on all spaces
-up to its value on `π_{n+1}(Sⁿ⁺¹)`. In particular a generalized loop whose pointed map out of the
-sphere is bijective onto a Hausdorff space, that is a surjective loop identifying only points of
-the boundary of the cube, has a generating Hurewicz class
-(`GenLoop.isIso_hurewicz_of_bijective_toSphere`, `GenLoop.isIso_hurewicz_of_forall_ne`).
+({name}`GenLoop.map_diskBoundaryMap_diskBoundaryGenLoop`,
+{name}`GenLoop.map_toSphere_sphereGenLoop`), so this is the universal example of the Hurewicz map:
+every Hurewicz class is the image of that of the tautological loop
+({forward}`GenLoop.hurewicz_eq_hurewicz_diskBoundaryGenLoop_comp`,
+{forward}`GenLoop.hurewicz_eq_hurewicz_sphereGenLoop_comp`), which pins down the Hurewicz map on all
+spaces up to its value on $`\pi_{n+1}(S^{n+1})`. In particular a generalized loop whose pointed map
+out of the sphere is bijective onto a Hausdorff space, that is a surjective loop identifying only
+points of the boundary of the cube, has a generating Hurewicz class
+({forward}`GenLoop.isIso_hurewicz_of_bijective_toSphere`,
+{forward}`GenLoop.isIso_hurewicz_of_forall_ne`).
 
-Since a homotopy of generalized loops along a path is a free homotopy of the corresponding maps
-out of the sphere (`TauCeti.GenLoop.HomotopyAlong.homotopic_toSphere`), and homotopic maps induce
+Since a homotopy of generalized loops along a path is a free homotopy of the corresponding maps out
+of the sphere ({name}`TauCeti.GenLoop.HomotopyAlong.homotopic_toSphere`), and homotopic maps induce
 the same map on singular homology, base-point change along a path preserves Hurewicz classes
-(`HomotopyGroup.hurewicz_homotopyGroupTransport`), and the images of the integral Hurewicz
+({forward}`HomotopyGroup.hurewicz_homotopyGroupTransport`), and the images of the integral Hurewicz
 homomorphisms at two points joined by a path coincide
-(`HomotopyGroup.range_hurewiczIntHom_eq_of_joined`,
-`HomotopyGroup.range_hurewiczUliftIntHom_eq_of_joined`). With integer coefficients, the image of the
-top homology of the sphere under the pointed map of a generalized loop is contained in the cyclic
-group generated by the Hurewicz class of the loop
-(`GenLoop.singularHomologyMap_toSphere_mem_zmultiples`,
-`GenLoop.singularHomologyMap_diskBoundaryMap_mem_zmultiples`,
-`GenLoop.singularHomologyMap_diskBoundaryMap_ulift_mem_zmultiples`).
+({forward}`HomotopyGroup.range_hurewiczIntHom_eq_of_joined`,
+{forward}`HomotopyGroup.range_hurewiczUliftIntHom_eq_of_joined`). With integer coefficients, the
+image of the top homology of the sphere under the pointed map of a generalized loop is contained in
+the cyclic group generated by the Hurewicz class of the loop
+({forward}`GenLoop.singularHomologyMap_toSphere_mem_zmultiples`,
+{forward}`GenLoop.singularHomologyMap_diskBoundaryMap_mem_zmultiples`,
+{forward}`GenLoop.singularHomologyMap_diskBoundaryMap_ulift_mem_zmultiples`).
 
-The proof reads the Hurewicz class in the local homology `Hₙ₊₁(Sⁿ⁺¹, Sⁿ⁺¹ ∖ {s})` at the south pole
-`s`, the image of the centre `0` of the disk `Dⁿ⁺¹` under `TauCeti.closedBallToSphere`, through
-which `TauCeti.cubeToSphere` factors.
+The proof reads the Hurewicz class in the local homology
+$`H_{n+1}(S^{n+1}, S^{n+1} \setminus \{s\})` at the south pole $`s`, the image of the centre $`0` of
+the disk $`D^{n+1}` under {name}`TauCeti.closedBallToSphere`, through which
+{name}`TauCeti.cubeToSphere` factors.
 
-* The punctured sphere `Sⁿ⁺¹ ∖ {s}` is contractible, so `Hₙ₊₁(Sⁿ⁺¹) ⟶ Hₙ₊₁(Sⁿ⁺¹, Sⁿ⁺¹ ∖ {s})` is an
-  isomorphism.
-* The boundary sphere `Sⁿ` of the disk is a deformation retract of `Dⁿ⁺¹ ∖ {0}`, so
-  `(Dⁿ⁺¹, Sⁿ) ⟶ (Dⁿ⁺¹, Dⁿ⁺¹ ∖ {0})` induces isomorphisms on relative homology
-  (`TauCeti.isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter`).
-* The collapse map is a homeomorphism from the open ball onto `Sⁿ⁺¹ ∖ {N}`, and only the centre
-  goes to `s`. So it is a chart at the centre of the disk, and the local homology comparison
-  `TauCeti.singularHomologyComplSingletonIsoOfChart` shows that
-  `(Dⁿ⁺¹, Dⁿ⁺¹ ∖ {0}) ⟶ (Sⁿ⁺¹, Sⁿ⁺¹ ∖ {s})` induces isomorphisms on relative homology.
+* The punctured sphere $`S^{n+1} \setminus \{s\}` is contractible, so
+  $`H_{n+1}(S^{n+1}) \to H_{n+1}(S^{n+1}, S^{n+1} \setminus \{s\})` is an isomorphism.
+* The boundary sphere $`S^n` of the disk is a deformation retract of $`D^{n+1} \setminus \{0\}`, so
+  $`(D^{n+1}, S^n) \to (D^{n+1}, D^{n+1} \setminus \{0\})` induces isomorphisms on relative homology
+  ({name}`TauCeti.isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter`).
+* The collapse map is a homeomorphism from the open ball onto $`S^{n+1} \setminus \{N\}`, and only
+  the centre goes to $`s`. So it is a chart at the centre of the disk, and the local homology
+  comparison {name}`TauCeti.singularHomologyComplSingletonIsoOfChart` shows that
+  $`(D^{n+1}, D^{n+1} \setminus \{0\}) \to (S^{n+1}, S^{n+1} \setminus \{s\})` induces isomorphisms
+  on relative homology.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 2.1, Proposition 2.22 (the quotient map of a good pair, here
-  `(Dⁿ, ∂Dⁿ) → (Dⁿ / ∂Dⁿ, pt)`), Section 4.1, the change of base point for higher homotopy
-  groups, and Section 4.2, the Hurewicz map.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 2.1,
+  Proposition 2.22 (the quotient map of a good pair, here
+  $`(D^n, \partial D^n) \to (D^n / \partial D^n, pt)`), Section 4.1, the change of base point for
+  higher homotopy groups, and Section 4.2, the Hurewicz map.
 -/
 
 public section
@@ -92,9 +103,9 @@ private lemma diskBoundary_ext_iff {m : ℕ} {x y : TopCat.diskBoundary.{w} m} :
 
 variable (n : ℕ)
 
-/-- The collapse `x ↦ (2 √(1 - ‖x‖²) x, 2 ‖x‖² - 1)` of the disk `𝔻 (n + 1)` onto the boundary
-sphere `∂𝔻 (n + 2)` in universe `w`, through which `TauCeti.diskBoundaryGenLoop (n + 1)`
-factors. -/
+/-- The collapse $`x \mapsto (2 \sqrt{1 - \|x\|^2}\, x, 2 \|x\|^2 - 1)` of the disk
+$`\mathbb{D} (n + 1)` onto the boundary sphere $`\partial\mathbb{D} (n + 2)` in universe $`w`,
+through which {lean}`TauCeti.diskBoundaryGenLoop (n + 1)` factors. -/
 private def diskToDiskBoundary :
     TopCat.disk.{w} (n + 1) ⟶ TopCat.diskBoundary.{w} (n + 2) :=
   TopCat.ofHom (X := TopCat.disk.{w} (n + 1)) (Y := TopCat.diskBoundary.{w} (n + 2))
@@ -167,7 +178,7 @@ private lemma diskToDiskBoundaryChart_apply (z : TopCat.disk.{w} (n + 1)) :
     diskToDiskBoundaryChart.{w} n z = diskToDiskBoundary.{w} n z :=
   (rfl)
 
-/-- The south pole of `∂𝔻 (n + 2)`, the image of the centre of the disk. -/
+/-- The south pole of $`\partial\mathbb{D} (n + 2)`, the image of the centre of the disk. -/
 private abbrev southPole : TopCat.diskBoundary.{w} (n + 2) :=
   diskToDiskBoundaryChart.{w} n (diskCenter.{w} (n + 1))
 
@@ -198,7 +209,8 @@ private lemma mapsTo_diskToDiskBoundary_compl :
   fun _ hz h ↦ hz ((diskToDiskBoundary_eq_southPole_iff n).1 h)
 
 /-- The collapse map as a map of pairs
-`(𝔻 (n + 1), 𝔻 (n + 1) ∖ {0}) ⟶ (∂𝔻 (n + 2), ∂𝔻 (n + 2) ∖ {s})`. -/
+$`(\mathbb{D}(n + 1), \mathbb{D}(n + 1) \setminus \{0\}) \to (\partial\mathbb{D}(n + 2), \partial\mathbb{D}(n + 2) \setminus \{s\})`.
+-/
 private def diskToDiskBoundaryPairMap :
     TopPair.ofSubset ({diskCenter.{w} (n + 1)}ᶜ : Set (TopCat.disk.{w} (n + 1))) ⟶
       TopPair.ofSubset
@@ -209,9 +221,9 @@ section Universe
 
 variable {C : Type*} [Category C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- **Local homology at the centre of the disk.** The collapse map induces isomorphisms
-`Hₖ(𝔻 (n + 1), 𝔻 (n + 1) ∖ {0}) ≅ Hₖ(∂𝔻 (n + 2), ∂𝔻 (n + 2) ∖ {s})` in any universe `w`, since it is
-a homeomorphism near the centre. -/
+/-- *Local homology at the centre of the disk.* The collapse map induces isomorphisms
+$`H_k(\mathbb{D}(n + 1), \mathbb{D}(n + 1) \setminus \{0\}) \cong H_k(\partial\mathbb{D}(n + 2), \partial\mathbb{D}(n + 2) \setminus \{s\})`
+in any universe $`w`, since it is a homeomorphism near the centre. -/
 private lemma isIso_singularHomologyMap_diskToDiskBoundaryPairMap (k : ℕ) :
     IsIso (TopPair.singularHomologyMap (diskToDiskBoundaryPairMap.{w} n) R k) := by
   have hx := diskCenter_mem_diskToDiskBoundaryChart_source.{w} n
@@ -269,10 +281,12 @@ private lemma diskHomeomorphCube_symm_diskHomeomorphCube_down (z : TopCat.disk.{
     rw [coe_diskHomeomorphClosedBall_apply, coe_diskHomeomorphClosedBall_apply]
   rw [hz, Homeomorph.symm_apply_apply]
 
-/-- The tautological loop on `∂𝔻 (n + 2)`, read on the disk, is the collapse map: the composite
-`(𝔻 (n + 1), ∂𝔻 (n + 1)) ⟶ (Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (∂𝔻 (n + 2), {N}) ⟶ (∂𝔻 (n + 2), ∂𝔻 (n + 2) ∖ {s})`
+/-- The tautological loop on $`\partial\mathbb{D} (n + 2)`, read on the disk, is the collapse map:
+the composite
+$`(\mathbb{D}(n + 1), \partial\mathbb{D}(n + 1)) \to (I^{n+1}, \partial I^{n+1}) \to (\partial\mathbb{D}(n + 2), \{N\}) \to (\partial\mathbb{D}(n + 2), \partial\mathbb{D}(n + 2) \setminus \{s\})`
 equals
-`(𝔻 (n + 1), ∂𝔻 (n + 1)) ⟶ (𝔻 (n + 1), 𝔻 (n + 1) ∖ {0}) ⟶ (∂𝔻 (n + 2), ∂𝔻 (n + 2) ∖ {s})`. -/
+$`(\mathbb{D}(n + 1), \partial\mathbb{D}(n + 1)) \to (\mathbb{D}(n + 1), \mathbb{D}(n + 1) \setminus \{0\}) \to (\partial\mathbb{D}(n + 2), \partial\mathbb{D}(n + 2) \setminus \{s\})`.
+-/
 private lemma diskBoundaryPairToCube_comp_toCubeBoundaryPairHom :
     diskBoundaryPairToCube.{w} (n + 1) ≫
         GenLoop.toCubeBoundaryPairHom (diskBoundaryGenLoop.{w} (n + 1)) ≫
@@ -292,9 +306,9 @@ private lemma diskBoundaryPairToCube_comp_toCubeBoundaryPairHom :
   -- Both sides are now the underlying point of `diskToDiskBoundary n z`.
   rfl
 
-/-- **The Hurewicz class of the tautological loop generates the top homology of the lifted sphere**
-in every universe `w`: `GenLoop.hurewicz R (diskBoundaryGenLoop (n + 1))` is an isomorphism
-`R ≅ Hₙ₊₁(∂𝔻 (n + 2); R)`. -/
+/-- *The Hurewicz class of the tautological loop generates the top homology of the lifted sphere*
+in every universe $`w`: {lean}`GenLoop.hurewicz R (diskBoundaryGenLoop (n + 1))` is an isomorphism
+$`R \cong H_{n+1}(\partial\mathbb{D}(n + 2); R)`. -/
 instance isIso_hurewicz_diskBoundaryGenLoop :
     IsIso (GenLoop.hurewicz R (diskBoundaryGenLoop.{w} (n + 1))) := by
   have hN := mapsTo_id_diskBoundaryNorthPole.{w} n
@@ -334,8 +348,8 @@ instance isIso_hurewicz_diskBoundaryGenLoop :
       diskBoundaryPairToCube_comp_toCubeBoundaryPairHom, TopPair.singularHomologyMap_comp]
   exact IsIso.of_isIso_fac_right hfac
 
-/-- **The collapse of the boundary of the cube onto `∂𝔻 (n + 2)` induces an isomorphism on relative
-homology** in every universe `w`. -/
+/-- *The collapse of the boundary of the cube onto $`\partial\mathbb{D} (n + 2)` induces an
+isomorphism on relative homology* in every universe $`w`. -/
 instance isIso_singularHomologyMap_toCubeBoundaryPairHom_diskBoundaryGenLoop :
     IsIso (TopPair.singularHomologyMap
       (GenLoop.toCubeBoundaryPairHom.{w} (diskBoundaryGenLoop.{w} (n + 1))) R (n + 1)) := by
@@ -350,10 +364,10 @@ section Small
 
 variable {C : Type*} [Category C] [HasCoproducts.{0} C] [Abelian C] (R : C)
 
-/-- **The Hurewicz class of the tautological loop generates the top homology of the sphere.**
-The class of `TauCeti.cubeToSphere : (Iⁿ⁺¹, ∂Iⁿ⁺¹) → (Sⁿ⁺¹, N)` under the Hurewicz map is an
-isomorphism `R ≅ Hₙ₊₁(Sⁿ⁺¹; R)`: the collapse of the boundary of the cube sends the fundamental
-class of the cube to a fundamental class of the sphere. -/
+/-- *The Hurewicz class of the tautological loop generates the top homology of the sphere.* The
+class of $`(I^{n+1}, \partial I^{n+1}) \to (S^{n+1}, N)` under the Hurewicz map is an isomorphism
+$`R \cong H_{n+1}(S^{n+1}; R)`: the collapse of the boundary of the cube sends the fundamental class
+of the cube to a fundamental class of the sphere. -/
 instance isIso_hurewicz_sphereGenLoop :
     IsIso (GenLoop.hurewicz R (sphereGenLoop (n + 1))) := by
   let e : TopCat.diskBoundary.{0} (n + 2) ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1 :=
@@ -372,9 +386,9 @@ instance isIso_hurewicz_sphereGenLoop :
   rw [← hloop, GenLoop.hurewicz_map]
   infer_instance
 
-/-- **The collapse of the boundary of the cube induces an isomorphism on relative homology.** The
-map of pairs `TauCeti.cubeToSphere : (Iⁿ⁺¹, ∂Iⁿ⁺¹) → (Sⁿ⁺¹, N)` induces an isomorphism
-`Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R) ≅ Hₙ₊₁(Sⁿ⁺¹, N; R)`. -/
+/-- *The collapse of the boundary of the cube induces an isomorphism on relative homology.* The
+map of pairs $`(I^{n+1}, \partial I^{n+1}) \to (S^{n+1}, N)` induces an isomorphism
+$`H_{n+1}(I^{n+1}, \partial I^{n+1}; R) \cong H_{n+1}(S^{n+1}, N; R)`. -/
 instance isIso_singularHomologyMap_toCubeBoundaryPairHom_sphereGenLoop :
     IsIso (TopPair.singularHomologyMap
       (GenLoop.toCubeBoundaryPairHom.{0} (sphereGenLoop (n + 1))) R (n + 1)) := by
@@ -385,24 +399,24 @@ instance isIso_singularHomologyMap_toCubeBoundaryPairHom_sphereGenLoop :
 
 end Small
 
-/-- **The top integral homology of the sphere is cyclic, generated by the Hurewicz class of the
-tautological loop**: every class in `Hₙ₊₁(Sⁿ⁺¹; ℤ)` is an integer multiple of the image of the
-fundamental class of the cube under `TauCeti.cubeToSphere`. -/
+/-- *The top integral homology of the sphere is cyclic, generated by the Hurewicz class of the
+tautological loop*: every class in $`H_{n+1}(S^{n+1}; \mathbb{Z})` is an integer multiple of the
+image of the fundamental class of the cube under {name}`TauCeti.cubeToSphere`. -/
 theorem zmultiples_hurewicz_sphereGenLoop :
     AddSubgroup.zmultiples
       ((GenLoop.hurewicz (ModuleCat.of ℤ ℤ) (sphereGenLoop (n + 1))).hom 1) = ⊤ :=
   GenLoop.zmultiples_hurewicz_of_isIso _
 
 /-- The top integral homology of the sphere is generated by the integral Hurewicz class of the
-tautological loop: `TauCeti.zmultiples_hurewicz_sphereGenLoop` in terms of
-`HomotopyGroup.hurewiczIntHom`. -/
+tautological loop: {name}`TauCeti.zmultiples_hurewicz_sphereGenLoop` in terms of
+{name}`HomotopyGroup.hurewiczIntHom`. -/
 theorem zmultiples_hurewiczIntHom_sphereGenLoop :
     AddSubgroup.zmultiples (HomotopyGroup.hurewiczIntHom _ (sphereNorthPole (n + 1)) n
       (Additive.ofMul (⟦sphereGenLoop (n + 1)⟧ : HomotopyGroup (Fin (n + 1)) _ _))) = ⊤ := by
   simpa using zmultiples_hurewicz_sphereGenLoop n
 
-/-- Every class in `Hₙ₊₁(Sⁿ⁺¹; ℤ)` is an integer multiple of the Hurewicz class of the tautological
-loop. -/
+/-- Every class in $`H_{n+1}(S^{n+1}; \mathbb{Z})` is an integer multiple of the Hurewicz class of
+the tautological loop. -/
 theorem exists_zsmul_hurewicz_sphereGenLoop
     (b : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1)).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1))) :
@@ -410,9 +424,9 @@ theorem exists_zsmul_hurewicz_sphereGenLoop
   AddSubgroup.mem_zmultiples_iff.1
     ((AddSubgroup.eq_top_iff' _).1 (zmultiples_hurewicz_sphereGenLoop n) b)
 
-/-- **The class `ιₙ₊₁` of the tautological loop has infinite order in `πₙ₊₁(Sⁿ⁺¹)`**: its
-integral Hurewicz class is the image of `1` under an isomorphism `ℤ ≅ Hₙ₊₁(Sⁿ⁺¹; ℤ)`, so no
-positive power of it is trivial. -/
+/-- *The class $`\iota_{n+1}` of the tautological loop has infinite order in $`\pi_{n+1}(S^{n+1})`*:
+its integral Hurewicz class is the image of $`1` under an isomorphism
+$`\mathbb{Z} \cong H_{n+1}(S^{n+1}; \mathbb{Z})`, so no positive power of it is trivial. -/
 theorem orderOf_sphereGenLoopClass : orderOf (sphereGenLoopClass (n + 1)) = 0 := by
   refine orderOf_eq_zero_iff'.2 fun m hm h ↦ hm.ne' ?_
   -- The Hurewicz class of `ιᵐ` is `m` times that of `ι`, which is injective on `ℤ`.
@@ -427,9 +441,9 @@ theorem orderOf_sphereGenLoopClass : orderOf (sphereGenLoopClass (n + 1)) = 0 :=
   simpa using hinj (a₁ := (m • 1 : ℤ)) (a₂ := 0) (h''.trans (map_zero _).symm)
 
 variable {n} in
-/-- **The top integral homology of a space homeomorphic to a sphere is cyclic**: for a
-homeomorphism `e : Sⁿ⁺¹ ≃ₜ X`, every class in `Hₙ₊₁(X; ℤ)` is an integer multiple of the integral
-Hurewicz class of the image under `e` of the tautological loop. -/
+/-- *The top integral homology of a space homeomorphic to a sphere is cyclic*: for a homeomorphism
+$`e : S^{n+1} \simeq_t X`, every class in $`H_{n+1}(X; \mathbb{Z})` is an integer multiple of the
+integral Hurewicz class of the image under {lean}`e` of the tautological loop. -/
 theorem zmultiples_hurewiczIntHom_map_sphereGenLoop {X : Type} [TopologicalSpace X]
     (e : sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1 ≃ₜ X) :
     AddSubgroup.zmultiples (HomotopyGroup.hurewiczIntHom X (e (sphereNorthPole (n + 1))) n
@@ -453,9 +467,11 @@ section Small
 variable {C : Type*} [Category C] [HasCoproducts.{0} C] [Abelian C] (R : C) {n : ℕ}
   {X : Type} [TopologicalSpace X] {x : X}
 
-/-- **Every Hurewicz class is the image of that of the tautological loop**: the Hurewicz class of
-a generalized loop `p` is the image of the Hurewicz class of `TauCeti.sphereGenLoop (n + 1)` under
-`(GenLoop.toSphere p)_* : Hₙ₊₁(Sⁿ⁺¹; R) ⟶ Hₙ₊₁(X; R)`. -/
+/-- *Every Hurewicz class is the image of that of the tautological loop*: the Hurewicz class of a
+generalized loop {lean}`p` is the image of the Hurewicz class of
+{lean}`TauCeti.sphereGenLoop (n + 1)` under the map $`H_{n+1}(S^{n+1}; R) \to H_{n+1}(X; R)` induced
+by {lean}`GenLoop.toSphere p`.
+-/
 theorem hurewicz_eq_hurewicz_sphereGenLoop_comp (p : Ω^ (Fin (n + 1)) X x) :
     hurewicz R p = hurewicz R (sphereGenLoop (n + 1)) ≫
       ((singularHomologyFunctor C (n + 1)).obj R).map (TopCat.ofHom (toSphere p)) := by
@@ -468,9 +484,10 @@ section Universe
 variable {C : Type*} [Category C] [HasCoproducts.{w} C] [Abelian C] (R : C) {n : ℕ}
   {X : Type w} [TopologicalSpace X] {x : X}
 
-/-- **Every Hurewicz class in universe `w` is the image of that of `diskBoundaryGenLoop`**: the
-Hurewicz class of `p` is the image of `GenLoop.hurewicz R (diskBoundaryGenLoop (n + 1))` under
-`(GenLoop.diskBoundaryMap p)_* : Hₙ₊₁(∂𝔻 (n + 2); R) ⟶ Hₙ₊₁(X; R)`. -/
+/-- *Every Hurewicz class in universe $`w` is the image of that of {name}`diskBoundaryGenLoop`*: the
+Hurewicz class of {lean}`p` is the image of {lean}`GenLoop.hurewicz R (diskBoundaryGenLoop (n + 1))`
+under the map $`H_{n+1}(\partial\mathbb{D}(n + 2); R) \to H_{n+1}(X; R)` induced by
+{lean}`GenLoop.diskBoundaryMap (X := TopCat.of X) p`. -/
 theorem hurewicz_eq_hurewicz_diskBoundaryGenLoop_comp (p : Ω^ (Fin (n + 1)) X x) :
     hurewicz R p = hurewicz R (diskBoundaryGenLoop.{w} (n + 1)) ≫
       ((singularHomologyFunctor C (n + 1)).obj R).map (diskBoundaryMap (X := TopCat.of X) p) :=
@@ -479,11 +496,12 @@ theorem hurewicz_eq_hurewicz_diskBoundaryGenLoop_comp (p : Ω^ (Fin (n + 1)) X x
       (diskBoundaryMap_diskBoundaryNorthPole (X := TopCat.of X) p)
       (diskBoundaryGenLoop.{w} (n + 1)))
 
-/-- **A generalized loop that is a homeomorphism off the boundary has a generating Hurewicz class.**
-If the pointed map `GenLoop.toSphere p : Sⁿ⁺¹ → X` is bijective onto a Hausdorff space `X`, it is a
-homeomorphism, so the Hurewicz class of `p` is an isomorphism `R ≅ Hₙ₊₁(X; R)`, like that of the
-tautological loop. By `GenLoop.injective_toSphere_iff` and `GenLoop.surjective_toSphere_iff`, the
-hypothesis says that `p` is surjective and identifies only points of the boundary of the cube. -/
+/-- *A generalized loop that is a homeomorphism off the boundary has a generating Hurewicz class.*
+If the pointed map $`S^{n+1} \to X` given by {lean}`GenLoop.toSphere p` is bijective onto a
+Hausdorff space {lean}`X`, it is a homeomorphism, so the Hurewicz class of {lean}`p` is an
+isomorphism $`R \cong H_{n+1}(X; R)`, like that of the tautological loop. By
+{name}`GenLoop.injective_toSphere_iff` and {name}`GenLoop.surjective_toSphere_iff`, the hypothesis
+says that {lean}`p` is surjective and identifies only points of the boundary of the cube. -/
 theorem isIso_hurewicz_of_bijective_toSphere [T2Space X] {p : Ω^ (Fin (n + 1)) X x}
     (hp : Function.Bijective (toSphere p)) : IsIso (hurewicz R p) := by
   have : IsIso (diskBoundaryMap (X := TopCat.of X) p) :=
@@ -493,9 +511,9 @@ theorem isIso_hurewicz_of_bijective_toSphere [T2Space X] {p : Ω^ (Fin (n + 1)) 
   rw [hurewicz_eq_hurewicz_diskBoundaryGenLoop_comp]
   infer_instance
 
-/-- **A generalized loop that covers everything but the base point and identifies only boundary
-points has a generating Hurewicz class.** The base point is the image of the boundary, so such a
-loop is surjective, and `GenLoop.isIso_hurewicz_of_bijective_toSphere` applies. -/
+/-- *A generalized loop that covers everything but the base point and identifies only boundary
+points has a generating Hurewicz class.* The base point is the image of the boundary, so such a
+loop is surjective, and {name}`GenLoop.isIso_hurewicz_of_bijective_toSphere` applies. -/
 theorem isIso_hurewicz_of_forall_ne [T2Space X] {p : Ω^ (Fin (n + 1)) X x}
     (hs : ∀ q, q ≠ x → ∃ y, p y = q)
     (hi : ∀ y z, p y = p z → y = z ∨ y ∈ Cube.boundary (Fin (n + 1)) ∧
@@ -521,8 +539,8 @@ section Transport
 variable {X : Type w} [TopologicalSpace X] {x y : X}
   {C : Type*} [Category C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
 
-/-- **The Hurewicz map is invariant under base-point change.** Transporting a class of
-`πₙ₊₁(X, x)` along a path does not change its Hurewicz class in `Hₙ₊₁(X; R)`. -/
+/-- *The Hurewicz map is invariant under base-point change.* Transporting a class of
+$`\pi_{n+1}(X, x)` along a path does not change its Hurewicz class in $`H_{n+1}(X; R)`. -/
 @[simp]
 theorem hurewicz_homotopyGroupTransport (γ : Path x y) (a : HomotopyGroup (Fin (n + 1)) X x) :
     hurewicz R n (homotopyGroupTransport γ a) = hurewicz R n a := by
@@ -594,9 +612,9 @@ open TauCeti
 
 variable {n : ℕ}
 
-/-- The image of the integral homology of the sphere `Sⁿ⁺¹` under the pointed map
-`GenLoop.toSphere p` of a generalized loop `p` is contained in the cyclic group generated by the
-Hurewicz class of `p`. -/
+/-- The image of the integral homology of the sphere $`S^{n+1}` under the pointed map
+{lean}`GenLoop.toSphere p` of a generalized loop {lean}`p` is contained in the cyclic group
+generated by the Hurewicz class of {lean}`p`. -/
 theorem singularHomologyMap_toSphere_mem_zmultiples {X : Type} [TopologicalSpace X] {x : X}
     (p : Ω^ (Fin (n + 1)) X x)
     (b : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1)).obj
@@ -609,9 +627,9 @@ theorem singularHomologyMap_toSphere_mem_zmultiples {X : Type} [TopologicalSpace
   rw [map_zsmul, hurewicz_eq_hurewicz_sphereGenLoop_comp, ModuleCat.hom_comp,
     LinearMap.comp_apply]
 
-/-- The image of the integral homology of the boundary sphere `∂𝔻ⁿ⁺²` under the attaching map
-`GenLoop.diskBoundaryMap p` of a generalized loop `p` is contained in the cyclic group generated
-by the Hurewicz class of `p`. -/
+/-- The image of the integral homology of the boundary sphere $`\partial\mathbb{D}^{n+2}` under the
+attaching map {lean}`GenLoop.diskBoundaryMap p` of a generalized loop {lean}`p` is contained in the
+cyclic group generated by the Hurewicz class of {lean}`p`. -/
 theorem singularHomologyMap_diskBoundaryMap_mem_zmultiples {X : TopCat.{0}} {x : X}
     (p : Ω^ (Fin (n + 1)) X x)
     (b : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1)).obj
@@ -639,9 +657,10 @@ theorem singularHomologyMap_diskBoundaryMap_mem_zmultiples {X : TopCat.{0}} {x :
   rw [e]
   exact singularHomologyMap_toSphere_mem_zmultiples p _
 
-/-- The image of the universe-lifted integral homology of the boundary sphere `∂𝔻ⁿ⁺²` under the
-attaching map `GenLoop.diskBoundaryMap p` of a generalized loop `p` in universe `w` is contained in
-the cyclic group generated by the Hurewicz class of `p`. -/
+/-- The image of the universe-lifted integral homology of the boundary sphere
+$`\partial\mathbb{D}^{n+2}` under the attaching map {lean}`GenLoop.diskBoundaryMap p` of a
+generalized loop {lean}`p` in universe $`w` is contained in the cyclic group generated by the
+Hurewicz class of {lean}`p`. -/
 theorem singularHomologyMap_diskBoundaryMap_ulift_mem_zmultiples {X : TopCat.{w}} {x : X}
     (p : Ω^ (Fin (n + 1)) X x)
     (b : ((singularHomologyFunctor (ModuleCat.{w} ℤ) (n + 1)).obj

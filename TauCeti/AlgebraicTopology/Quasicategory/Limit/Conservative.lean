@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic
 
+set_option doc.verso true
+
 /-!
 # Reflecting colimits along conservative functors
 
@@ -18,7 +20,7 @@ preservation for the given diagram.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Theorem 4.7.3.5.
+* J. Lurie, _Higher Algebra_, Theorem 4.7.3.5.
 -/
 
 public section
@@ -35,7 +37,7 @@ namespace coslice
 
 variable {p : K ⟶ X} {c d : (coslice p) _⦋0⦌}
 
-/-- **Reflection of colimits by conservative functors.** Suppose a colimit cocone remains
+/-- *Reflection of colimits by conservative functors.* Suppose a colimit cocone remains
 a colimit after applying a conservative functor and restricting along a map of diagram shapes.
 If the same operation takes another cocone to a colimit, it was a colimit already. -/
 theorem IsColimit.of_map [Quasicategory X] {L : SSet.{u}} {q : L ⟶ Y}

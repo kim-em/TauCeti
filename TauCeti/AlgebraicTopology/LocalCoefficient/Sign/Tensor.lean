@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor square of a sign local system
 
 The tensor square of the sign local system of a double cover is canonically constant.
-On each fibre the pairing sends `f ⊗ g` to `f(e) * g(e)`. Changing the point `e` to the
+On each fibre the pairing sends $`f \otimes g` to $`f(e) \cdot g(e)`. Changing the point $`e` to the
 other sheet negates both factors, so this pairing needs no choice of a sheet. It is a
 linear equivalence and commutes with path transport. In particular, an orientation
 local system has a canonical perfect pairing with itself, even on a nonorientable bundle.
 The pairing is natural in maps of double covers: the induced isomorphism of sign local
-systems (`IsCoveringMap.signLocalSystemIsoOfMap`), tensored with itself, carries the
+systems ({name}`IsCoveringMap.signLocalSystemIsoOfMap`), tensored with itself, carries the
 pairing of one cover to that of the other
-(`IsCoveringMap.signLocalSystemIsoOfMap_hom_tensorHom_signLocalSystemTensorIso_hom`).
+({forward}`IsCoveringMap.signLocalSystemIsoOfMap_hom_tensorHom_signLocalSystemTensorIso_hom`).
 
 The coefficient ring is commutative, with no restriction on its characteristic. The
 cover must be surjective, with exactly two points in each fibre exchanged by its deck map.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (the orientation local system).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §12 (twisted coefficients).
+* A. Hatcher, _Algebraic Topology_, Section 3.H (the orientation local system).
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §12 (twisted coefficients).
 -/
 
 public section
@@ -81,8 +84,8 @@ theorem signFiberTensorEquiv_eq {x : X} (e e' : p ⁻¹' {x}) :
   exact (signFiberTensorEquiv_tmul_eq hfix hfib e e' f g).trans
     (signFiberTensorEquiv_tmul hfix hfib e' f g).symm
 
-/-- In coordinates on either sheet, the inverse pairing sends `a * b` to the tensor of the
-sign functions with values `a` and `b`. In particular, the inverse image of `1` is the
+/-- In coordinates on either sheet, the inverse pairing sends $`a \cdot b` to the tensor of the
+sign functions with values {lean}`a` and {lean}`b`. In particular, the inverse image of $`1` is the
 square of either orientation generator. -/
 theorem signFiberTensorEquiv_symm_mul {x : X} (e e' : p ⁻¹' {x}) (a b : R) :
     (signFiberTensorEquiv (hσ := hσ) hfix hfib e).symm (a * b) =
@@ -173,10 +176,10 @@ variable {F : Type u} [TopologicalSpace F] {q : F → X} (hq : IsCoveringMap q) 
   (hfixτ : ∀ e, τ e ≠ e) (hfibτ : ∀ e e', q e' = q e → e' = e ∨ e' = τ e)
   (hsurjτ : Function.Surjective q)
 
-/-- **The tensor pairing is natural in maps of double covers.** The isomorphism of sign local
-systems induced by a map of double covers (`IsCoveringMap.signLocalSystemIsoOfMap`), tensored with
-itself, carries the canonical pairing of the source cover to that of the target cover: both
-multiply the values of two sign functions at a point and at its image. -/
+/-- *The tensor pairing is natural in maps of double covers.* The isomorphism of sign local systems
+induced by a map of double covers ({name}`IsCoveringMap.signLocalSystemIsoOfMap`), tensored with
+itself, carries the canonical pairing of the source cover to that of the target cover: both multiply
+the values of two sign functions at a point and at its image. -/
 @[reassoc]
 theorem signLocalSystemIsoOfMap_hom_tensorHom_signLocalSystemTensorIso_hom :
     ((hp.signLocalSystemIsoOfMap (R := R) hq hf hfστ hfixτ hfib hfibτ hsurj).hom ⊗ₘ

@@ -7,40 +7,50 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Assoc
 public import TauCeti.CategoryTheory.CategoryOfOperators.LM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `∞`-operad of left modules
+# The $`\infty`-operad of left modules
 
-The nerve of the functor `LM^⊗ ⥤ Fin_*` from the category of operators of the operad `LM` of left
-modules is an `∞`-operad (`TauCeti.LM.infinityOperad`), over which left-tensored quasicategories
-are fibred. It satisfies the criterion `SSet.InfinityOperad.of_nerveMap`: inert maps lift to
-strongly coCartesian morphisms (`TauCeti.LM.Hom.ofInert`), the objects over `⟨1⟩` are the words
-of one color, and the morphisms over the inert projections are the projections `LM.ρ`, so the
-Segal condition is the decomposition `TauCeti.LM.homLiftEquiv` of a morphism into colored
-single-output lifts.
+The nerve of the functor $`\mathrm{LM}^{\otimes} \to \mathrm{Fin}_*` from the category of operators
+of the operad {forward_lean (ns := TauCeti.LM.Color)}`LM` of left modules is an $`\infty`-operad
+({forward}`TauCeti.LM.infinityOperad`), over which left-tensored quasicategories are fibred. It
+satisfies the criterion {name}`SSet.InfinityOperad.of_nerveMap`: inert maps lift to strongly
+coCartesian morphisms ({name}`TauCeti.LM.Hom.ofInert`), the objects over $`\langle1\rangle` are the
+words of one color, and the morphisms over the inert projections are the projections
+{forward_lean (ns := TauCeti.LM.Color)}`LM.ρ`, so the Segal condition is the decomposition
+{name}`TauCeti.LM.homLiftEquiv` of a morphism into colored single-output lifts.
 
-Every edge of `N(LM^⊗)` over an inert map is coCartesian (`TauCeti.LM.isCoCartesian_of_inert`), as
-is every edge of `N(Assoc^⊗)` over an inert map. So the inclusion `Assoc^⊗ ⥤ LM^⊗` of the algebra
-color and the functor `LM^⊗ ⥤ Assoc^⊗` forgetting colors give maps of `∞`-operads
-(`TauCeti.Assoc.toLMOperadHom` and `TauCeti.LM.toAssocOperadHom`), whose composite
-`N(Assoc^⊗) ⟶ N(Assoc^⊗)` is the identity. Restriction along the first takes a left-tensored
-quasicategory to the monoidal quasicategory acting on it; base change along the second makes a
-monoidal quasicategory left-tensored over itself.
+Every edge of $`N(\mathrm{LM}^{\otimes})` over an inert map is coCartesian
+({forward}`TauCeti.LM.isCoCartesian_of_inert`), as is every edge of $`N(\mathrm{Assoc}^{\otimes})`
+over an inert map. So the inclusion $`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}` of the
+algebra color and the functor $`\mathrm{LM}^{\otimes} \to \mathrm{Assoc}^{\otimes}` forgetting
+colors give maps of $`\infty`-operads ({forward}`TauCeti.Assoc.toLMOperadHom` and
+{forward}`TauCeti.LM.toAssocOperadHom`), whose composite
+$`N(\mathrm{Assoc}^{\otimes}) \to N(\mathrm{Assoc}^{\otimes})` is the identity. Restriction along
+the first takes a left-tensored quasicategory to the monoidal quasicategory acting on it; base
+change along the second makes a monoidal quasicategory left-tensored over itself.
 
 ## Main definitions
 
-* `TauCeti.LM.Color.vertex`: the vertex of `N(LM^⊗)` given by a color.
-* `TauCeti.Assoc.toLMOperadHom`: the map of `∞`-operads `N(Assoc^⊗) ⟶ N(LM^⊗)`.
-* `TauCeti.LM.toAssocOperadHom`: the map of `∞`-operads `N(LM^⊗) ⟶ N(Assoc^⊗)`.
+* {forward}`TauCeti.LM.Color.vertex`: the vertex of $`N(\mathrm{LM}^{\otimes})` given by a color.
+* {forward}`TauCeti.Assoc.toLMOperadHom`: the map of $`\infty`-operads
+  $`N(\mathrm{Assoc}^{\otimes}) \to N(\mathrm{LM}^{\otimes})`.
+* {forward}`TauCeti.LM.toAssocOperadHom`: the map of $`\infty`-operads
+  $`N(\mathrm{LM}^{\otimes}) \to N(\mathrm{Assoc}^{\otimes})`.
 
 ## Main results
 
-* `TauCeti.LM.infinityOperad`: the nerve of `LM^⊗ ⥤ Fin_*` is an `∞`-operad.
-* `TauCeti.LM.isCoCartesian_of_inert`: every edge over an inert map is coCartesian.
+* {forward}`TauCeti.LM.infinityOperad`: the nerve of $`\mathrm{LM}^{\otimes} \to \mathrm{Fin}_*` is
+  an $`\infty`-operad.
+* {forward}`TauCeti.LM.isCoCartesian_of_inert`: every edge over an inert map is coCartesian.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §2.1.1, Definition 4.2.1.7 and §4.2.1 (the `∞`-operad `LM`).
+* J. Lurie, _Higher Algebra_, §2.1.1, Definition 4.2.1.7 and §4.2.1 (the $`\infty`-operad
+  {forward_lean (ns := TauCeti.LM.Color)}`LM`).
 -/
 
 public section
@@ -53,9 +63,9 @@ namespace TauCeti
 
 namespace LM
 
-/-- **The `∞`-operad of left modules**: the nerve of the functor `LM^⊗ ⥤ Fin_*` from the category
-of operators of the operad `LM` is an `∞`-operad. Its colors are the algebra color `a` and the
-module color `m`. -/
+/-- *The $`\infty`-operad of left modules*: the nerve of the functor
+$`\mathrm{LM}^{\otimes} \to \mathrm{Fin}_*` from the category of operators of the operad {name}`LM`
+is an $`\infty`-operad. Its colors are the algebra color $`a` and the module color $`m`. -/
 instance infinityOperad : SSet.InfinityOperad.{u} (nerveMap toFinPointed.{u}) :=
   SSet.InfinityOperad.of_nerveMap _
     (fun {x n} g hg ↦ ⟨⟨n.len, x.pushforwardColor g⟩, Hom.ofInert x g hg,
@@ -85,25 +95,27 @@ instance infinityOperad : SSet.InfinityOperad.{u} (nerveMap toFinPointed.{u}) :=
         hom_ext ((hφ' i).trans (ρ_toAssoc i).symm)
       exact ⟨homLiftEquiv e, homLiftEquiv_apply_val e⟩)
 
-/-- The edge of `N(LM^⊗)` given by a morphism over an inert map is coCartesian. -/
+/-- The edge of $`N(\mathrm{LM}^{\otimes})` given by a morphism over an inert map is coCartesian. -/
 lemma isCoCartesian_edgeMk_of_isInert {a b : LM.{u}} (φ : a ⟶ b) (hφ : φ.toAssoc.base.IsInert) :
     (nerve.edgeMk φ).IsCoCartesian (nerveMap toFinPointed.{u}) :=
   have := isStronglyCocartesian_of_isInert φ hφ
   nerve.isCoCartesian_edgeMk_of_isStronglyCocartesian toFinPointed φ.toAssoc.base φ
 
-/-- Every edge of `N(LM^⊗)` over an inert map of finite pointed sets is coCartesian. -/
+/-- Every edge of $`N(\mathrm{LM}^{\otimes})` over an inert map of finite pointed sets is
+coCartesian. -/
 lemma isCoCartesian_of_inert {x y : (nerve LM.{u}) _⦋0⦌} (e : SSet.Edge x y)
     (he : FinPointed.inert (e.map (nerveMap toFinPointed.{u})).edge.hom) :
     e.IsCoCartesian (nerveMap toFinPointed.{u}) :=
   nerve.isCoCartesian_of_inert toFinPointed isStronglyCocartesian_of_isInert e he
 
-/-- The vertex of `N(LM^⊗)` given by the word of length one of color `c`: the colors of the
-`∞`-operad `LM` are `Color.a.vertex` and `Color.m.vertex`. -/
+/-- The vertex of $`N(\mathrm{LM}^{\otimes})` given by the word of length one of color {lean}`c`:
+the colors of the $`\infty`-operad {name}`LM` are {lean}`Color.a.vertex` and {lean}`Color.m.vertex`.
+-/
 abbrev Color.vertex (c : Color) : (nerve LM.{u}) _⦋0⦌ :=
   nerveEquiv.symm ⟨1, fun _ ↦ c⟩
 
-/-- The map of `∞`-operads `N(LM^⊗) ⟶ N(Assoc^⊗)` forgetting colors. It sends both colors to the
-unique color of `Assoc`. -/
+/-- The map of $`\infty`-operads $`N(\mathrm{LM}^{\otimes}) \to N(\mathrm{Assoc}^{\otimes})`
+forgetting colors. It sends both colors to the unique color of {name}`Assoc`. -/
 def toAssocOperadHom :
     SSet.InfinityOperad.Hom.{u} (nerveMap toFinPointed.{u}) (nerveMap Assoc.toFinPointed.{u}) where
   hom := nerveMap toAssoc
@@ -119,7 +131,8 @@ end LM
 
 namespace Assoc
 
-/-- The map of `∞`-operads `N(Assoc^⊗) ⟶ N(LM^⊗)` including `Assoc` as the algebra color. -/
+/-- The map of $`\infty`-operads $`N(\mathrm{Assoc}^{\otimes}) \to N(\mathrm{LM}^{\otimes})`
+including {name}`Assoc` as the algebra color. -/
 def toLMOperadHom :
     SSet.InfinityOperad.Hom.{u} (nerveMap toFinPointed.{u}) (nerveMap LM.toFinPointed.{u}) where
   hom := nerveMap toLM
@@ -131,7 +144,8 @@ def toLMOperadHom :
 lemma toLMOperadHom_hom : toLMOperadHom.{u}.hom = nerveMap toLM :=
   (rfl)
 
-/-- Including `Assoc` into `LM` and then forgetting colors is the identity map of `∞`-operads. -/
+/-- Including {name}`Assoc` into {name}`LM` and then forgetting colors is the identity map of
+$`\infty`-operads. -/
 @[simp]
 lemma toLMOperadHom_comp_toAssocOperadHom :
     toLMOperadHom.{u}.comp LM.toAssocOperadHom = .id _ :=

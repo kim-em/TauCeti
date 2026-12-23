@@ -8,29 +8,33 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Exact
 public import TauCeti.Topology.Homotopy.DeformationRetract
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homotopy sets of weakly equivalent pairs
 
-If the inclusion `A ↪ X` of the subspace of a based pair `(X, A, a₀)` is a weak homotopy
-equivalence, then every relative homotopy set `π_{n+1}(X, A, a₀)` is trivial
-(`TauCeti.RelHomotopyGroup.subsingleton_of_isWeakHomotopyEquivalence`): the inclusion is bijective
-on all homotopy groups, and the exact homotopy sequence of the pair
-(`TauCeti.RelHomotopyGroup.subsingleton_of_injective_of_surjective`) concludes.
+If the inclusion $`A \hookrightarrow X` of the subspace of a based pair $`(X, A, a_0)` is a weak
+homotopy equivalence, then every relative homotopy set $`\pi_{n+1}(X, A, a_0)` is trivial
+({forward}`TauCeti.RelHomotopyGroup.subsingleton_of_isWeakHomotopyEquivalence`): the inclusion is
+bijective on all homotopy groups, and the exact homotopy sequence of the pair
+({name}`TauCeti.RelHomotopyGroup.subsingleton_of_injective_of_surjective`) concludes.
 
-The inclusion is a homotopy equivalence in particular when `X` deforms into `A` in the weak sense:
-by a homotopy that starts at the identity, ends inside `A`, and keeps `A` inside `A` at all times,
-but need not fix `A` (`ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction`). This gives
-`TauCeti.RelHomotopyGroup.subsingleton_ofSubset_of_deformation`. Straight-line deformations of a
-convex set into a star-convex subset, which slide the points of the subset within it, are of this
-kind.
+The inclusion is a homotopy equivalence in particular when $`X` deforms into $`A` in the weak sense:
+by a homotopy that starts at the identity, ends inside $`A`, and keeps $`A` inside $`A` at all
+times, but need not fix $`A` ({name}`ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction`). This
+gives {forward}`TauCeti.RelHomotopyGroup.subsingleton_ofSubset_of_deformation`. Straight-line
+deformations of a convex set into a star-convex subset, which slide the points of the subset within
+it, are of this kind.
 
 ## Main results
 
-* `TauCeti.RelHomotopyGroup.subsingleton_of_isWeakHomotopyEquivalence`: `π_{n+1}(X, A, a₀)` is
-  trivial when the inclusion `A ↪ X` is a weak homotopy equivalence.
-* `TauCeti.RelHomotopyGroup.subsingleton_ofSubset_of_deformation`: `π_{n+1}(X, A, a)` is trivial
-  when `X` deforms into `A` in the weak sense.
+* {forward}`TauCeti.RelHomotopyGroup.subsingleton_of_isWeakHomotopyEquivalence`:
+  $`\pi_{n+1}(X, A, a_0)` is trivial when the inclusion $`A \hookrightarrow X` is a weak homotopy
+  equivalence.
+* {forward}`TauCeti.RelHomotopyGroup.subsingleton_ofSubset_of_deformation`: $`\pi_{n+1}(X, A, a)` is
+  trivial when $`X` deforms into $`A` in the weak sense.
 -/
 
 public section
@@ -45,18 +49,19 @@ namespace RelHomotopyGroup
 
 variable {N : Type v} [Finite N]
 
-/-- **Relative homotopy sets of a weakly equivalent pair are trivial.** If the inclusion of the
-subspace of a based pair `(X, A, a₀)` is a weak homotopy equivalence, then `π_{n+1}(X, A, a₀)` is
-trivial, where `n` is the cardinality of `N`. -/
+/-- *Relative homotopy sets of a weakly equivalent pair are trivial.* If the inclusion of the
+subspace of a based pair $`(X, A, a_0)` is a weak homotopy equivalence, then $`\pi_{n+1}(X, A, a_0)`
+is trivial, where $`n` is the cardinality of {lean}`N`. -/
 theorem subsingleton_of_isWeakHomotopyEquivalence {X : BasedTopPair.{u}}
     (h : X.pair.map.hom.IsWeakHomotopyEquivalence) : Subsingleton (RelHomotopyGroup N X) :=
   subsingleton_of_injective_of_surjective (h.map_bijective N X.basepoint).injective
     (h.map_bijective (Option N) X.basepoint).surjective
 
-/-- **A weak deformation into the subspace trivializes the relative homotopy sets.** Let `A` be a
-subset of a space `X`, and let `H : I × X → X` be a homotopy that starts at the identity, ends
-inside `A`, and keeps `A` inside `A` at all times. Then `π_{n+1}(X, A, a)` is trivial for every
-`a ∈ A`, where `n` is the cardinality of `N`. -/
+/-- *A weak deformation into the subspace trivializes the relative homotopy sets.* Let {lean}`A` be
+a subset of a space {lean}`X`, and let $`H : I \times X \to X` be a homotopy that starts at the
+identity, ends inside {lean}`A`, and keeps {lean}`A` inside {lean}`A` at all times. Then
+$`\pi_{n+1}(X, A, a)` is trivial for every $`a \in A`, where $`n` is the cardinality of {lean}`N`.
+-/
 theorem subsingleton_ofSubset_of_deformation {X : TopCat.{u}} {A : Set X} (H : C(I × X, X))
     (h₀ : ∀ x, H (0, x) = x) (h₁ : ∀ x, H (1, x) ∈ A) (hA : ∀ t, ∀ x ∈ A, H (t, x) ∈ A)
     (a : A) : Subsingleton (RelHomotopyGroup N ⟨TopPair.ofSubset A, a⟩) := by

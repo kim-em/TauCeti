@@ -6,54 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.JamesReducedProduct.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The James–Hopf map
 
-Let `(X, x₀)` be a pointed space, `J X` its James reduced product and `X ∧ X` its smash square,
-the quotient of `X²` by the fat wedge `X × {x₀} ∪ {x₀} × X`, with the smash `x ∧ y` of two points
-(`TauCeti.smashMk`). The **James–Hopf map** `h : J X → J(X ∧ X)`
-(`TauCeti.JamesReducedProduct.jamesHopf`) sends a reduced word to the word of its ordered
-length-two subwords, in lexicographic order:
+Let $`(X, x_0)` be a pointed space, $`J X` its James reduced product and $`X \land X` its smash
+square, the quotient of $`X^2` by the fat wedge $`X \times \{x_0\} \cup \{x_0\} \times X`, with the
+smash $`x \land y` of two points ({name}`TauCeti.smashMk`). The *James–Hopf map*
+$`h : J X \to J(X \land X)` ({forward}`TauCeti.JamesReducedProduct.jamesHopf`) sends a reduced word
+to the word of its ordered length-two subwords, in lexicographic order:
 
-`h(x₁ x₂ ⋯ xₙ) = ∏_{i < j} (xᵢ ∧ xⱼ)`.
+$`h(x_1 x_2 \cdots x_n) = \prod_{i < j} (x_i \land x_j)`.
 
-So `h` kills one-letter words, sends `x y` to the one-letter word `x ∧ y`, and sends `x y z` to
-`(x ∧ y)(x ∧ z)(y ∧ z)`. It is well defined because a pair containing the basepoint smashes to
-the basepoint, and it is continuous for the compactly generated topologies of the two James
-reduced products. For spheres, `J(Sⁿ) ≃ ΩSⁿ⁺¹` and `J(S²ⁿ) ≃ ΩS²ⁿ⁺¹`, and `h` induces the Hopf
-invariant `H : π_q(Sⁿ⁺¹) → π_q(S²ⁿ⁺¹)` of the EHP sequence.
+So $`h` kills one-letter words, sends $`x y` to the one-letter word $`x \land y`, and sends $`x y z`
+to $`(x \land y)(x \land z)(y \land z)`. It is well defined because a pair containing the basepoint
+smashes to the basepoint, and it is continuous for the compactly generated topologies of the two
+James reduced products. For spheres, $`J(S^n) \simeq \Omega S^{n+1}` and
+$`J(S^{2n}) \simeq \Omega S^{2n+1}`, and $`h` induces the Hopf invariant
+$`H : \pi_q(S^{n+1}) \to \pi_q(S^{2n+1})` of the EHP sequence.
 
-The map is determined by `h 1 = 1` and the recursion
-`h (x w) = (x ∧ w) · h w` (`TauCeti.JamesReducedProduct.jamesHopf_letter_mul`), where `x ∧ w`
-smashes `x` with each letter of `w`, that is the image of `w` under the map `J X → J(X ∧ X)`
-induced by `y ↦ x ∧ y`. On a word `v` of length `n` it is the reduced word of the word
-`TauCeti.JamesReducedProduct.jamesHopfWord` of length `n.choose 2`.
+The map is determined by $`h(1) = 1` and the recursion $`h(x w) = (x \land w) \cdot h(w)`
+({forward}`TauCeti.JamesReducedProduct.jamesHopf_letter_mul`), where $`x \land w` smashes $`x` with
+each letter of $`w`, that is the image of $`w` under the map $`J X \to J(X \land X)` induced by
+$`y \mapsto x \land y`. On a word $`v` of length $`n` it is the reduced word of the word
+{forward}`TauCeti.JamesReducedProduct.jamesHopfWord` of length
+{forward_lean (ns := TauCeti.JamesReducedProduct)}`Nat.choose n 2`.
 
 ## Main definitions
 
-* `TauCeti.JamesReducedProduct.jamesHopfWord`: the word of the smashes `v i ∧ v j`, `i < j`, of a
-  word `v`, in lexicographic order.
-* `TauCeti.JamesReducedProduct.jamesHopf`: the James–Hopf map `J X → J(X ∧ X)`.
+* {forward}`TauCeti.JamesReducedProduct.jamesHopfWord`: the word of the smashes $`v i \land v j`,
+  $`i < j`, of a word $`v`, in lexicographic order.
+* {forward}`TauCeti.JamesReducedProduct.jamesHopf`: the James–Hopf map $`J X \to J(X \land X)`.
 
 ## Main results
 
-* `TauCeti.JamesReducedProduct.jamesHopf_mk`, `TauCeti.JamesReducedProduct.jamesHopf_letter_mul`:
-  the value on words and the recursion.
-* `TauCeti.JamesReducedProduct.length_jamesHopf`: a reduced word of length `r` goes to a reduced
-  word of length `r.choose 2`, so `h` maps `J_r X` into `J_(r.choose 2)(X ∧ X)`
-  (`TauCeti.JamesReducedProduct.mapsTo_jamesHopf_filtration`).
-* `TauCeti.JamesReducedProduct.jamesHopf_eq_letter_filtrationQuotientHomeomorph_symm`: on `J₂ X`
-  the James–Hopf map is the collapse `J₂ X → J₂ X / J₁ X ≅ X ∧ X` followed by the inclusion of the
-  one-letter words `X ∧ X → J(X ∧ X)`.
-* `TauCeti.JamesReducedProduct.jamesHopf_map`: naturality, `h ∘ J f = J(f ∧ f) ∘ h` for a based
-  continuous map `f`.
+* {forward}`TauCeti.JamesReducedProduct.jamesHopf_mk`,
+  {forward}`TauCeti.JamesReducedProduct.jamesHopf_letter_mul`: the value on words and the recursion.
+* {forward}`TauCeti.JamesReducedProduct.length_jamesHopf`: a reduced word of length $`r` goes to a
+  reduced word of length {forward_lean}`Nat.choose r 2`, so $`h` maps $`J_r X` into
+  $`J_{\binom{r}{2}}(X \land X)`
+  ({forward}`TauCeti.JamesReducedProduct.mapsTo_jamesHopf_filtration`).
+* {forward}`TauCeti.JamesReducedProduct.jamesHopf_eq_letter_filtrationQuotientHomeomorph_symm`: on
+  $`J_2 X` the James–Hopf map is the collapse $`J_2 X \to J_2 X / J_1 X \cong X \land X` followed by
+  the inclusion of the one-letter words $`X \land X \to J(X \land X)`.
+* {forward}`TauCeti.JamesReducedProduct.jamesHopf_map`: naturality,
+  $`h \circ J f = J(f \land f) \circ h` for a based continuous map $`f`.
 
 ## References
 
-* I. M. James, *On the suspension sequence*, Ann. of Math. (2) 65 (1957), 74–107.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.J.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VII.2.
+* I. M. James, _On the suspension sequence_, Ann. of Math. (2) 65 (1957), 74–107.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.J.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VII.2.
 -/
 
 public section
@@ -73,9 +79,9 @@ variable {X : Type u} [TopologicalSpace X] {x₀ : X}
 /-! ### The word of ordered pairs -/
 
 variable (x₀) in
-/-- The word of the **ordered pairs** of a word `v` of length `n`: the smashes `v i ∧ v j` for
-`i < j`, in lexicographic order of `(i, j)`, a word of length `n.choose 2`. For `v = x y z` it is
-`(x ∧ y)(x ∧ z)(y ∧ z)`. -/
+/-- The word of the *ordered pairs* of a word $`v` of length {lean}`n`: the smashes $`v i \land v j`
+for $`i < j`, in lexicographic order of $`(i, j)`, a word of length {lean}`n.choose 2`. For
+$`v = x y z` it is $`(x \land y)(x \land z)(y \land z)`. -/
 def jamesHopfWord :
     {n : ℕ} → (Fin n → X) → Fin (n.choose 2) → (fatWedgePair X x₀ 2).ordinaryPairQuotient
   | 0, _ => fun i => absurd i.isLt (by simp)
@@ -83,15 +89,16 @@ def jamesHopfWord :
       (jamesHopfWord (Fin.tail v)) ∘ Fin.cast ((Nat.choose_succ_succ' n 1).trans
         (by rw [Nat.choose_one_right]))
 
-/-- The word of ordered pairs of `x v` lists the pairs `x ∧ v j`, then the ordered pairs of `v`. -/
+/-- The word of ordered pairs of $`x v` lists the pairs $`x \land v j`, then the ordered pairs of
+{lean}`v`. -/
 theorem jamesHopfWord_cons {n : ℕ} (x : X) (v : Fin n → X) :
     jamesHopfWord x₀ (Fin.cons x v) =
       Fin.append (fun j => smashMk x₀ x (v j)) (jamesHopfWord x₀ v) ∘
         Fin.cast ((Nat.choose_succ_succ' n 1).trans (by rw [Nat.choose_one_right])) := by
   simp only [jamesHopfWord, Fin.cons_zero, Fin.cons_succ, Fin.tail_cons]
 
-/-- The reduced word of the ordered pairs of `x v` is the reduced word of the pairs `x ∧ v j`,
-followed by the reduced word of the ordered pairs of `v`. -/
+/-- The reduced word of the ordered pairs of $`x v` is the reduced word of the pairs $`x \land v j`,
+followed by the reduced word of the ordered pairs of {lean}`v`. -/
 @[simp]
 theorem mk_jamesHopfWord_cons {n : ℕ} (x : X) (v : Fin n → X) :
     (mk (jamesHopfWord x₀ (Fin.cons x v)) :
@@ -121,8 +128,8 @@ private theorem mk_jamesHopfWord_fin_zero (v : Fin 0 → X) :
       JamesReducedProduct _ (fatWedgePair X x₀ 2).ordinaryPairQuotientBasepoint) = 1 := by
   rw [mk_def, List.ofFn_eq_nil_iff.2 (Nat.choose_zero_succ 1), List.prod_nil]
 
-/-- Smashing `x` with each letter of the reduced word of `v` gives the reduced word of the smashes
-`x ∧ v j`. -/
+/-- Smashing {lean}`x` with each letter of the reduced word of {lean}`v` gives the reduced word of
+the smashes $`x \land v j`. -/
 theorem map_smashMk_mk (x : X) {n : ℕ} (v : Fin n → X) :
     map ⟨smashMk x₀ x, by fun_prop⟩ (smashMk_basepoint_right x) (mk v : JamesReducedProduct X x₀) =
       mk fun j => smashMk x₀ x (v j) :=
@@ -169,9 +176,9 @@ private theorem jamesHopfFun_mk {n : ℕ} (v : Fin n → X) :
     · rw [jamesHopfFun_letter_mul_of_ne hx, ih, map_smashMk_mk]
 
 variable (x₀) in
-/-- The **James–Hopf map** `h : J X → J(X ∧ X)`, sending a reduced word `x₁ ⋯ xₙ` to the word
-`∏_{i < j} (xᵢ ∧ xⱼ)` of its ordered length-two subwords, in lexicographic order
-(`TauCeti.JamesReducedProduct.jamesHopf_mk`). -/
+/-- The *James–Hopf map* $`h : J X \to J(X \land X)`, sending a reduced word $`x_1 \cdots x_n` to
+the word $`\prod_{i < j} (x_i \land x_j)` of its ordered length-two subwords, in lexicographic order
+({forward}`TauCeti.JamesReducedProduct.jamesHopf_mk`). -/
 def jamesHopf :
     C(JamesReducedProduct X x₀,
       JamesReducedProduct _ (fatWedgePair X x₀ 2).ordinaryPairQuotientBasepoint) where
@@ -180,8 +187,8 @@ def jamesHopf :
     simp_rw [jamesHopfFun_mk]
     exact continuous_mk (continuous_jamesHopfWord.comp g.continuous)
 
-/-- The James–Hopf map sends the reduced word of `v` to the reduced word of the word of ordered
-pairs of `v`. -/
+/-- The James–Hopf map sends the reduced word of {lean}`v` to the reduced word of the word of
+ordered pairs of {lean}`v`. -/
 @[simp]
 theorem jamesHopf_mk {n : ℕ} (v : Fin n → X) :
     jamesHopf x₀ (mk v) = mk (jamesHopfWord x₀ v) :=
@@ -192,8 +199,8 @@ theorem jamesHopf_mk {n : ℕ} (v : Fin n → X) :
 theorem jamesHopf_one : jamesHopf x₀ (1 : JamesReducedProduct X x₀) = 1 := by
   rw [← mk_fin_zero (x₀ := x₀) Fin.elim0, jamesHopf_mk, mk_jamesHopfWord_fin_zero]
 
-/-- **The recursion for the James–Hopf map**: `h (x w) = (x ∧ w) · h w`, where `x ∧ w` smashes
-`x` with each letter of `w`. -/
+/-- *The recursion for the James–Hopf map*: $`h(x w) = (x \land w) \cdot h(w)`, where $`x \land w`
+smashes {lean}`x` with each letter of {lean}`w`. -/
 theorem jamesHopf_letter_mul (x : X) (w : JamesReducedProduct X x₀) :
     jamesHopf x₀ (letter x * w) =
       map ⟨smashMk x₀ x, by fun_prop⟩ (smashMk_basepoint_right x) w * jamesHopf x₀ w := by
@@ -205,21 +212,21 @@ theorem jamesHopf_letter_mul (x : X) (w : JamesReducedProduct X x₀) :
 theorem jamesHopf_letter (x : X) : jamesHopf x₀ (letter x : JamesReducedProduct X x₀) = 1 := by
   simpa using jamesHopf_letter_mul (x₀ := x₀) x 1
 
-/-- The James–Hopf map sends the two-letter word `x y` to the one-letter word `x ∧ y`. -/
+/-- The James–Hopf map sends the two-letter word $`x y` to the one-letter word $`x \land y`. -/
 @[simp]
 theorem jamesHopf_letter_mul_letter (x y : X) :
     jamesHopf x₀ (letter x * letter y : JamesReducedProduct X x₀) = letter (smashMk x₀ x y) := by
   simp [jamesHopf_letter_mul]
 
-/-- The James–Hopf map sends the three-letter word `x y z` to the word `(x ∧ y)(x ∧ z)(y ∧ z)` of
-its three ordered pairs. -/
+/-- The James–Hopf map sends the three-letter word $`x y z` to the word
+$`(x \land y)(x \land z)(y \land z)` of its three ordered pairs. -/
 theorem jamesHopf_letter_mul_letter_mul_letter (x y z : X) :
     jamesHopf x₀ (letter x * letter y * letter z : JamesReducedProduct X x₀) =
       letter (smashMk x₀ x y) * letter (smashMk x₀ x z) * letter (smashMk x₀ y z) := by
   simp [mul_assoc, jamesHopf_letter_mul]
 
-/-- The James–Hopf map sends a reduced word of length `r` to a reduced word of length
-`r.choose 2`, one letter for each pair of its letters. -/
+/-- The James–Hopf map sends a reduced word of length $`r` to a reduced word of length
+{forward_lean}`Nat.choose r 2`, one letter for each pair of its letters. -/
 @[simp]
 theorem length_jamesHopf (w : JamesReducedProduct X x₀) :
     length (jamesHopf x₀ w) = (length w).choose 2 := by
@@ -231,8 +238,8 @@ theorem length_jamesHopf (w : JamesReducedProduct X x₀) :
       length_letter_of_ne hx, ih]
     grind [Nat.choose_succ_succ', Nat.choose_one_right]
 
-/-- The James–Hopf map sends the stage `J_r X` of the word-length filtration into the stage
-`J_(r.choose 2)(X ∧ X)`. -/
+/-- The James–Hopf map sends the stage $`J_r X` of the word-length filtration into the stage
+$`J_{\binom{r}{2}}(X \land X)`. -/
 theorem mapsTo_jamesHopf_filtration (r : ℕ) :
     MapsTo (jamesHopf x₀) (filtration X x₀ r)
       (filtration _ (fatWedgePair X x₀ 2).ordinaryPairQuotientBasepoint (r.choose 2)) :=
@@ -240,10 +247,10 @@ theorem mapsTo_jamesHopf_filtration (r : ℕ) :
     rw [mem_filtration_iff, length_jamesHopf]
     exact Nat.choose_le_choose 2 (mem_filtration_iff.1 hw)
 
-/-- **The James–Hopf map on `J₂ X`.** For a closed basepoint and compactly generated `X²`, the
-James–Hopf map restricted to the stage `J₂ X` is the collapse `J₂ X → J₂ X / J₁ X`, followed by
-the identification `J₂ X / J₁ X ≅ X ∧ X` and the inclusion of the one-letter words
-`X ∧ X → J(X ∧ X)`. -/
+/-- *The James–Hopf map on $`J_2 X`.* For a closed basepoint and compactly generated $`X^2`, the
+James–Hopf map restricted to the stage $`J_2 X` is the collapse $`J_2 X \to J_2 X / J_1 X`, followed
+by the identification $`J_2 X / J_1 X \cong X \land X` and the inclusion of the one-letter words
+$`X \land X \to J(X \land X)`. -/
 theorem jamesHopf_eq_letter_filtrationQuotientHomeomorph_symm (h : IsClosed ({x₀} : Set X))
     [UCompactlyGeneratedSpace.{u} (Fin 2 → X)] (w : filtration X x₀ 2) :
     jamesHopf x₀ (w : JamesReducedProduct X x₀) =
@@ -263,8 +270,9 @@ theorem jamesHopf_eq_letter_filtrationQuotientHomeomorph_symm (h : IsClosed ({x�
 -- The James reduced product is a functor on the spaces of one universe.
 variable {Y : Type u} [TopologicalSpace Y] {y₀ : Y}
 
-/-- **Naturality of the James–Hopf map**: for a based continuous map `f : X → Y`, the James–Hopf
-map intertwines `J f` with `J(f ∧ f)`, where `f ∧ f : X ∧ X → Y ∧ Y` is the smash square of `f`. -/
+/-- *Naturality of the James–Hopf map*: for a based continuous map $`f : X \to Y`, the James–Hopf
+map intertwines $`J f` with $`J(f \land f)`, where $`f \land f : X \land X \to Y \land Y` is the
+smash square of {lean}`f`. -/
 theorem jamesHopf_map (f : C(X, Y)) (hf : f x₀ = y₀) (w : JamesReducedProduct X x₀) :
     jamesHopf y₀ (map f hf w) =
       map (TopPair.ordinaryPairQuotientMap (fatWedgePairMap f hf 2)).hom

@@ -11,49 +11,54 @@ public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.Topology.Homotopy.MappingPath.Fiber
 public import TauCeti.Topology.Homotopy.MappingPath.PathFibration
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of the loop space of a sphere
 
-For `n ≥ 2` and the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real normed space, the singular
-homology of the loop space `ΩSⁿ` with coefficients in a ring `R` is `R` in every degree divisible
-by `n - 1` and zero in every other degree:
+For $`n \ge 2` and the unit sphere $`S^n` of an $`(n + 1)`-dimensional real normed space, the
+singular homology of the loop space $`\Omega S^n` with coefficients in a ring $`R` is $`R` in every
+degree divisible by $`n - 1` and zero in every other degree:
 
-* `H_{k+n-1}(ΩSⁿ; R) ≅ H_k(ΩSⁿ; R)` for every `k`
-  (`TauCeti.singularHomologyLoopSpaceSphereShiftIso`);
-* `H_{j(n-1)}(ΩSⁿ; R) ≅ R` for every `j` (`TauCeti.singularHomologyLoopSpaceSphereIso`);
-* `H_k(ΩSⁿ; R) = 0` when `n - 1` does not divide `k`
-  (`TauCeti.isZero_singularHomology_loopSpace_sphere`).
+* $`H_{k+n-1}(\Omega S^n; R) \cong H_k(\Omega S^n; R)` for every $`k`
+  ({forward}`TauCeti.singularHomologyLoopSpaceSphereShiftIso`);
+* $`H_{j(n-1)}(\Omega S^n; R) \cong R` for every $`j`
+  ({forward}`TauCeti.singularHomologyLoopSpaceSphereIso`);
+* $`H_k(\Omega S^n; R) = 0` when $`n - 1` does not divide $`k`
+  ({forward}`TauCeti.isZero_singularHomology_loopSpace_sphere`).
 
 The same holds for the Moore loop space, which is homotopy equivalent to the loop space on the unit
-interval (`TauCeti.singularHomologyMooreLoopSpaceSphereShiftIso`,
-`TauCeti.singularHomologyMooreLoopSpaceSphereIso` and
-`TauCeti.isZero_singularHomology_mooreLoopSpace_sphere`).
+interval ({forward}`TauCeti.singularHomologyMooreLoopSpaceSphereShiftIso`,
+{forward}`TauCeti.singularHomologyMooreLoopSpaceSphereIso` and
+{forward}`TauCeti.isZero_singularHomology_mooreLoopSpace_sphere`).
 
-The computation is the Wang sequence of the path fibration. The paths in `Sⁿ` ending at the base
-point `x` form a contractible space `P`, and sending a path to its starting point is a Hurewicz
-fibration `P → Sⁿ` (`TauCeti.MappingPathFiber.isHurewiczFibration_proj`) whose fibre over a point
-`b` is the space of paths from `b` to `x`, homotopy equivalent to `ΩSⁿ`
-(`TauCeti.MappingPathFiber.projFiberHomotopyEquivLoopSpace`). Read on the CW structure of the
-sphere with one `0`-cell and one `n`-cell, the contractible total space gives
-`H~_{k+n-1}(ΩSⁿ) ≅ H_k(ΩSⁿ)` (`TauCeti.TopCat.reducedSingularHomologySphereFibrationIso`) and
-`H~_k(ΩSⁿ) = 0` for `k < n - 1`
-(`TauCeti.TopCat.isZero_reducedSingularHomology_sphereFibration_of_lt`). Since `n - 1 ≥ 1`, reduced
-and ordinary homology agree in the degrees `k + n - 1`, and the loop space is path-connected
-because the sphere is simply connected (`TauCeti.pathConnectedSpace_loopSpace_sphere`), so
-`H_0(ΩSⁿ; R) ≅ R`.
+The computation is the Wang sequence of the path fibration. The paths in $`S^n` ending at the base
+point $`x` form a contractible space $`P`, and sending a path to its starting point is a Hurewicz
+fibration $`P \to S^n` ({name}`TauCeti.MappingPathFiber.isHurewiczFibration_proj`) whose fibre over
+a point $`b` is the space of paths from $`b` to $`x`, homotopy equivalent to $`\Omega S^n`
+({name}`TauCeti.MappingPathFiber.projFiberHomotopyEquivLoopSpace`). Read on the CW structure of the
+sphere with one $`0`-cell and one $`n`-cell, the contractible total space gives
+$`\tilde{H}_{k+n-1}(\Omega S^n) \cong H_k(\Omega S^n)`
+({name}`TauCeti.TopCat.reducedSingularHomologySphereFibrationIso`) and
+$`\tilde{H}_k(\Omega S^n) = 0` for $`k < n - 1`
+({name}`TauCeti.TopCat.isZero_reducedSingularHomology_sphereFibration_of_lt`). Since $`n - 1 \ge 1`,
+reduced and ordinary homology agree in the degrees $`k + n - 1`, and the loop space is
+path-connected because the sphere is simply connected
+({name}`TauCeti.pathConnectedSpace_loopSpace_sphere`), so $`H_0(\Omega S^n; R) \cong R`.
 
-The hypothesis `n ≥ 2` is needed for the identification `H_0(ΩSⁿ; R) ≅ R`: the loop space of the
-circle has one contractible path component for every integer, so `H_0(ΩS¹; R)` is a sum of copies
-of `R` indexed by `ℤ`.
+The hypothesis $`n \ge 2` is needed for the identification $`H_0(\Omega S^n; R) \cong R`: the loop
+space of the circle has one contractible path component for every integer, so $`H_0(\Omega S^1; R)`
+is a sum of copies of $`R` indexed by $`\mathbb{Z}`.
 
 ## References
 
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951).
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951).
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1 (the Wang sequence of a fibration over a sphere).
 -/
 
@@ -74,8 +79,8 @@ section PathFibration
 
 variable {m : ℕ} (hE : finrank ℝ E = m + 1 + 1) (x : sphere (0 : E) 1) (R : Type u) [Ring R]
 
-/-- The model sphere `Sᵐ⁺¹` of `EuclideanSpace ℝ (ULift (Fin (m + 2)))`, which carries the CW
-structure with one `0`-cell and one `(m + 1)`-cell. -/
+/-- The model sphere $`S^{m+1}` of {lean}`EuclideanSpace ℝ (ULift (Fin (m + 2)))`, which carries the
+CW structure with one $`0`-cell and one $`(m + 1)`-cell. -/
 private abbrev ModelSphere (m : ℕ) : Type u :=
   sphere (0 : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1 + 1)))) 1
 
@@ -83,13 +88,13 @@ private lemma card_ulift_fin : Fintype.card (ULift.{u} (Fin (m + 1 + 1))) = m + 
   (Fintype.card_ulift _).trans (Fintype.card_fin _)
 
 include hE in
-/-- The unit sphere of `E` is homeomorphic to the model sphere. -/
+/-- The unit sphere of {lean}`E` is homeomorphic to the model sphere. -/
 private def modelHomeomorph : sphere (0 : E) 1 ≃ₜ ModelSphere.{u} m :=
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_pos (by omega)
   sphereHomeomorphOfFinrankEq (by simp [hE])
 
-/-- The path fibration of the sphere, read on the model sphere: a path in `sphere 0 1` ending at
-`x` is sent to its starting point, transported to the model sphere. -/
+/-- The path fibration of the sphere, read on the model sphere: a path in {lean}`sphere 0 1` ending
+at {lean}`x` is sent to its starting point, transported to the model sphere. -/
 private abbrev pathProj :
     _root_.TopCat.of (MappingPathFiber (ContinuousMap.id (sphere (0 : E) 1)) x) ⟶
       _root_.TopCat.of (ModelSphere.{u} m) :=
@@ -101,8 +106,8 @@ private lemma serreFibrations_pathProj : TopCat.serreFibrations (pathProj hE x) 
     (MappingPathFiber.isHurewiczFibration_proj.{0} (ContinuousMap.id (sphere (0 : E) 1))
       x).mem_serreFibrations
 
-/-- The fibre of the path fibration over a point `b` of the model sphere is homotopy equivalent to
-the loop space of the sphere at `x`. -/
+/-- The fibre of the path fibration over a point {lean}`b` of the model sphere is homotopy
+equivalent to the loop space of the sphere at {lean}`x`. -/
 private def pathProjFiberHomotopyEquiv (b : ModelSphere.{u} m) :
     ContinuousMap.HomotopyEquiv (pathProj hE x ⁻¹' {b}) (Ω (sphere (0 : E) 1) x) :=
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_pos (by omega)
@@ -115,8 +120,8 @@ private def pathProjFiberHomotopyEquiv (b : ModelSphere.{u} m) :
     (MappingPathFiber.projFiberHomotopyEquivLoopSpace (ContinuousMap.id _) x
       ((modelHomeomorph hE).symm b) (PathConnectedSpace.somePath _ _))
 
-/-- **The Wang isomorphism of the path fibration of a sphere**:
-`H~_{k+m}(ΩSᵐ⁺¹; R) ≅ H_k(ΩSᵐ⁺¹; R)`. -/
+/-- *The Wang isomorphism of the path fibration of a sphere*:
+$`\tilde{H}_{k+m}(\Omega S^{m+1}; R) \cong H_k(\Omega S^{m+1}; R)`. -/
 private def reducedSingularHomologyLoopSpaceIso (k : ℕ) :
     (reducedSingularHomologyFunctor (ModuleCat.of R R) (k + m)).obj
         (_root_.TopCat.of (Ω (sphere (0 : E) 1) x)) ≅
@@ -131,7 +136,7 @@ private def reducedSingularHomologyLoopSpaceIso (k : ℕ) :
       (sphereTopCellCenter card_ulift_fin)).singularHomologyIso (ModuleCat.of R R) k
 
 include hE in
-/-- The reduced homology of `ΩSᵐ⁺¹` vanishes below degree `m`. -/
+/-- The reduced homology of $`\Omega S^{m+1}` vanishes below degree {lean}`m`. -/
 private lemma isZero_reducedSingularHomology_loopSpace {k : ℕ} (hk : k < m) :
     IsZero ((reducedSingularHomologyFunctor (ModuleCat.of R R) k).obj
       (_root_.TopCat.of (Ω (sphere (0 : E) 1) x))) :=
@@ -147,9 +152,9 @@ variable {n : ℕ} (hE : finrank ℝ E = n + 1) (hn : 2 ≤ n) (x : sphere (0 : 
 
 section LoopSpace
 
-/-- **The homology of `ΩSⁿ` is periodic of period `n - 1`**:
-`H_{k+n-1}(ΩSⁿ; R) ≅ H_k(ΩSⁿ; R)` for the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real normed
-space, `n ≥ 2`, and every `k`. -/
+/-- *The homology of $`\Omega S^n` is periodic of period $`n - 1`*:
+$`H_{k+n-1}(\Omega S^n; R) \cong H_k(\Omega S^n; R)` for the unit sphere $`S^n` of an
+$`(n + 1)`-dimensional real normed space, $`n \ge 2`, and every {lean}`k`. -/
 def singularHomologyLoopSpaceSphereShiftIso (k : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (k + (n - 1))).obj (ModuleCat.of R R)).obj
         (_root_.TopCat.of (Ω (sphere (0 : E) 1) x)) ≅
@@ -161,9 +166,9 @@ def singularHomologyLoopSpaceSphereShiftIso (k : ℕ) :
     ((reducedSingularHomologySuccIso (ModuleCat.of R R) (k + (n - 2))).app _).symm ≪≫
     reducedSingularHomologyLoopSpaceIso (m := n - 2 + 1) (hE.trans (by omega)) x R k
 
-/-- **The homology of `ΩSⁿ` in the degrees divisible by `n - 1`**:
-`H_{j(n-1)}(ΩSⁿ; R) ≅ R` for the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real normed space,
-`n ≥ 2`, and every `j`. In degree `0` this is the augmentation. -/
+/-- *The homology of $`\Omega S^n` in the degrees divisible by $`n - 1`*:
+$`H_{j(n-1)}(\Omega S^n; R) \cong R` for the unit sphere $`S^n` of an $`(n + 1)`-dimensional real
+normed space, $`n \ge 2`, and every {lean}`j`. In degree $`0` this is the augmentation. -/
 def singularHomologyLoopSpaceSphereIso : (j : ℕ) →
     ((singularHomologyFunctor (ModuleCat.{u} R) (j * (n - 1))).obj (ModuleCat.of R R)).obj
         (_root_.TopCat.of (Ω (sphere (0 : E) 1) x)) ≅ ModuleCat.of R R
@@ -176,8 +181,9 @@ def singularHomologyLoopSpaceSphereIso : (j : ℕ) →
       singularHomologyLoopSpaceSphereIso j
 
 include hE hn in
-/-- **The homology of `ΩSⁿ` vanishes in the degrees not divisible by `n - 1`**, with coefficients
-in any ring, for the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real normed space, `n ≥ 2`. -/
+/-- *The homology of $`\Omega S^n` vanishes in the degrees not divisible by $`n - 1`*, with
+coefficients in any ring, for the unit sphere $`S^n` of an $`(n + 1)`-dimensional real normed space,
+$`n \ge 2`. -/
 theorem isZero_singularHomology_loopSpace_sphere {k : ℕ} (hk : ¬ (n - 1) ∣ k) :
     IsZero (((singularHomologyFunctor (ModuleCat.{u} R) k).obj (ModuleCat.of R R)).obj
       (_root_.TopCat.of (Ω (sphere (0 : E) 1) x))) := by
@@ -199,9 +205,9 @@ end LoopSpace
 
 section MooreLoopSpace
 
-/-- **The homology of the Moore loop space of `Sⁿ` is periodic of period `n - 1`**:
-`H_{k+n-1}(ΩSⁿ; R) ≅ H_k(ΩSⁿ; R)` for the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real normed
-space, `n ≥ 2`, and every `k`. -/
+/-- *The homology of the Moore loop space of $`S^n` is periodic of period $`n - 1`*:
+$`H_{k+n-1}(\Omega S^n; R) \cong H_k(\Omega S^n; R)` for the unit sphere $`S^n` of an
+$`(n + 1)`-dimensional real normed space, $`n \ge 2`, and every {lean}`k`. -/
 def singularHomologyMooreLoopSpaceSphereShiftIso (k : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (k + (n - 1))).obj (ModuleCat.of R R)).obj
         (_root_.TopCat.of (MooreLoopSpace (sphere (0 : E) 1) x)) ≅
@@ -211,9 +217,9 @@ def singularHomologyMooreLoopSpaceSphereShiftIso (k : ℕ) :
     singularHomologyLoopSpaceSphereShiftIso hE hn x R k ≪≫
     ((MooreLoopSpace.homotopyEquivPath x).singularHomologyIso _ _).symm
 
-/-- **The homology of the Moore loop space of `Sⁿ` in the degrees divisible by `n - 1`**:
-`H_{j(n-1)}(ΩSⁿ; R) ≅ R` for the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real normed space,
-`n ≥ 2`, and every `j`. -/
+/-- *The homology of the Moore loop space of $`S^n` in the degrees divisible by $`n - 1`*:
+$`H_{j(n-1)}(\Omega S^n; R) \cong R` for the unit sphere $`S^n` of an $`(n + 1)`-dimensional real
+normed space, $`n \ge 2`, and every {lean}`j`. -/
 def singularHomologyMooreLoopSpaceSphereIso (j : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (j * (n - 1))).obj (ModuleCat.of R R)).obj
         (_root_.TopCat.of (MooreLoopSpace (sphere (0 : E) 1) x)) ≅ ModuleCat.of R R :=
@@ -221,9 +227,9 @@ def singularHomologyMooreLoopSpaceSphereIso (j : ℕ) :
     singularHomologyLoopSpaceSphereIso hE hn x R j
 
 include hE hn in
-/-- **The homology of the Moore loop space of `Sⁿ` vanishes in the degrees not divisible by
-`n - 1`**, with coefficients in any ring, for the unit sphere `Sⁿ` of an `(n + 1)`-dimensional
-real normed space, `n ≥ 2`. -/
+/-- *The homology of the Moore loop space of $`S^n` vanishes in the degrees not divisible by
+$`n - 1`*, with coefficients in any ring, for the unit sphere $`S^n` of an $`(n + 1)`-dimensional
+real normed space, $`n \ge 2`. -/
 theorem isZero_singularHomology_mooreLoopSpace_sphere {k : ℕ} (hk : ¬ (n - 1) ∣ k) :
     IsZero (((singularHomologyFunctor (ModuleCat.{u} R) k).obj (ModuleCat.of R R)).obj
       (_root_.TopCat.of (MooreLoopSpace (sphere (0 : E) 1) x))) :=

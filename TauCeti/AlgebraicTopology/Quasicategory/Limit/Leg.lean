@@ -8,23 +8,27 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory
 public import TauCeti.AlgebraicTopology.SimplicialSet.Coslice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legs of cones and cocones
 
-Let `p : K ⟶ C` be a map of simplicial sets and `k` a vertex of `K`. A cone `x` over `p`, that is,
-a vertex of the slice `SSet.slice p`, has a leg `SSet.slice.leg x k` from its cone point to `p k`,
-the restriction of `x` along `Δ[0] ⋆ Δ[0] ⟶ Δ[0] ⋆ K`. Dually a cocone `z` under `p` has a leg
-`SSet.coslice.leg z k` from `p k` to its cone point.
+Let $`p : K \longrightarrow C` be a map of simplicial sets and $`k` a vertex of $`K`. A cone $`x`
+over $`p`, that is, a vertex of the slice {forward_lean}`SSet.slice p`, has a leg
+{forward_lean}`SSet.slice.leg x k` from its cone point to $`p(k)`, the restriction of $`x` along
+$`\Delta[0] \star \Delta[0] \longrightarrow \Delta[0] \star K`. Dually a cocone $`z` under $`p` has
+a leg {forward_lean}`SSet.coslice.leg z k` from $`p(k)` to its cone point.
 
-An edge of cones is compatible with the legs up to a given `2`-simplex, so the legs at `k` form a
+An edge of cones is compatible with the legs up to a given $`2`-simplex, so the legs at $`k` form a
 commutative triangle with any morphism in the homotopy category of the slice
-(`SSet.slice.mapHomotopyCategory_map_comp_homMk_leg`,
-`SSet.coslice.homMk_leg_comp_mapHomotopyCategory_map`).
+({forward}`SSet.slice.mapHomotopyCategory_map_comp_homMk_leg`,
+{forward}`SSet.coslice.homMk_leg_comp_mapHomotopyCategory_map`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.9.
+* J. Lurie, _Higher Topos Theory_, §1.2.9.
 -/
 
 public section
@@ -41,7 +45,8 @@ variable {K C : SSet.{u}} {p : K ⟶ C}
 
 namespace slice
 
-/-- The leg at the vertex `k` of a cone `x` over `p : K ⟶ C`, from the cone point to `p k`. -/
+/-- The leg at the vertex {lean}`k` of a cone {lean}`x` over $`p : K \longrightarrow C`, from the
+cone point to $`p(k)`. -/
 noncomputable def leg (x : (slice p) _⦋0⦌) (k : K _⦋0⦌) :
     C.Edge ((slice.π p).app _ x) (p.app _ k) :=
   Edge.mk (yonedaEquiv ((join.stdSimplexIso 0 0).inv ≫ join.map (𝟙 _) (yonedaEquiv.symm k) ≫
@@ -52,7 +57,7 @@ noncomputable def leg (x : (slice p) _⦋0⦌) (k : K _⦋0⦌) :
       join.inr_map_assoc, (slice.objEquiv x).property, yonedaEquiv_comp,
       Equiv.apply_symm_apply])
 
-/-- The simplex underlying `SSet.slice.leg`. -/
+/-- The simplex underlying {name}`SSet.slice.leg`. -/
 lemma leg_edge (x : (slice p) _⦋0⦌) (k : K _⦋0⦌) : (leg x k).edge =
     yonedaEquiv ((join.stdSimplexIso 0 0).inv ≫ join.map (𝟙 _) (yonedaEquiv.symm k) ≫
       (slice.objEquiv x).val) :=
@@ -106,7 +111,8 @@ end slice
 
 namespace coslice
 
-/-- The leg at the vertex `k` of a cocone `z` under `p : K ⟶ C`, from `p k` to the cone point. -/
+/-- The leg at the vertex {lean}`k` of a cocone {lean}`z` under $`p : K \longrightarrow C`, from
+$`p(k)` to the cone point. -/
 noncomputable def leg (z : (coslice p) _⦋0⦌) (k : K _⦋0⦌) :
     C.Edge (p.app _ k) ((coslice.π p).app _ z) :=
   Edge.mk (yonedaEquiv ((join.stdSimplexIso 0 0).inv ≫ join.map (yonedaEquiv.symm k) (𝟙 _) ≫
@@ -117,7 +123,7 @@ noncomputable def leg (z : (coslice p) _⦋0⦌) (k : K _⦋0⦌) :
     (by rw [← stdSimplex.yonedaEquiv_δ_comp, reassoc_of% join.δ_zero_comp_stdSimplexIso_inv,
       join.inr_map_assoc, Category.id_comp, coslice.π_app])
 
-/-- The simplex underlying `SSet.coslice.leg`. -/
+/-- The simplex underlying {name}`SSet.coslice.leg`. -/
 lemma leg_edge (z : (coslice p) _⦋0⦌) (k : K _⦋0⦌) : (leg z k).edge =
     yonedaEquiv ((join.stdSimplexIso 0 0).inv ≫ join.map (yonedaEquiv.symm k) (𝟙 _) ≫
       (coslice.objEquiv z).val) :=

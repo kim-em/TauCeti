@@ -10,54 +10,60 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.Op
 public import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 import TauCeti.AlgebraicTopology.SimplicialSet.CompStruct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CoCartesian edges and coCartesian fibrations
 
-Let `p : X ⟶ S` be a map of simplicial sets. An edge `f : x ⟶ y` of `X` is `p`-coCartesian when
-the reversed edge `y ⟶ x` of the opposite simplicial set `Xᵒᵖ` is Cartesian for the opposite map
-`pᵒᵖ : Xᵒᵖ ⟶ Sᵒᵖ` (`SSet.Edge.IsCartesian`). Since slices of `Xᵒᵖ` are the opposites of coslices
-of `X` (`SSet.coslice.opSliceIso`), this says that the map of coslices
-`X_{f/} ⟶ X_{x/} ×_{S_{p x/}} S_{p f/}` is a trivial fibration. A coCartesian fibration is an
-inner fibration `p` along which every edge of `S` starting at the image of a vertex `x` of `X`
-lifts to a `p`-coCartesian edge starting at `x`.
+Let $`p : X \longrightarrow S` be a map of simplicial sets. An edge $`f : x \longrightarrow y` of
+$`X` is $`p`-coCartesian when the reversed edge $`y \longrightarrow x` of the opposite simplicial
+set $`X^{\mathrm{op}}` is Cartesian for the opposite map
+$`p^{\mathrm{op}} : X^{\mathrm{op}} \longrightarrow S^{\mathrm{op}}`
+({name}`SSet.Edge.IsCartesian`). Since slices of $`X^{\mathrm{op}}` are the opposites of coslices of
+$`X` ({name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.Coslice")}`SSet.coslice.opSliceIso`),
+this says that the map of coslices $`X_{f/} \longrightarrow X_{x/} \times_{S_{p(x)/}} S_{p(f)/}` is
+a trivial fibration. A coCartesian fibration is an inner fibration $`p` along which every edge of
+$`S` starting at the image of a vertex $`x` of $`X` lifts to a $`p`-coCartesian edge starting at
+$`x`.
 
-CoCartesian fibrations over `S` are the fibrations which straightening identifies with covariant
-functors from `S` to `∞`-categories. For instance, symmetric monoidal quasicategories are
+CoCartesian fibrations over $`S` are the fibrations which straightening identifies with covariant
+functors from $`S` to $`\infty`-categories. For instance, symmetric monoidal quasicategories are
 coCartesian fibrations over the nerve of the category of finite pointed sets. This file sets up
 the definitions and their formal properties: stability under isomorphisms, base change and
 composition, deduced from the corresponding properties of Cartesian edges.
 
-An edge `e : s ⟶ t` of `S` acts on the fibers of a coCartesian fibration through the functors
-associated to it: a map `F : X_s ⟶ X_t` of fibers is associated to `e` when it is the end of a
-homotopy `X_s × Δ[1] ⟶ X` over `e`, starting at the inclusion of `X_s`, whose edges
-`{x} × Δ[1]` are all `p`-coCartesian. Such a homotopy, with its end, is recorded by the structure
-`SSet.CoCartesianTransport p e`.
+An edge $`e : s \longrightarrow t` of $`S` acts on the fibers of a coCartesian fibration through the
+functors associated to it: a map $`F : X_s \longrightarrow X_t` of fibers is associated to $`e` when
+it is the end of a homotopy $`X_s \times \Delta[1] \longrightarrow X` over $`e`, starting at the
+inclusion of $`X_s`, whose edges $`\{x\} \times \Delta[1]` are all $`p`-coCartesian. Such a
+homotopy, with its end, is recorded by the structure {forward_lean}`SSet.CoCartesianTransport p e`.
 
 ## Main definitions
 
-* `SSet.Edge.IsCoCartesian f p`: the edge `f` is `p`-coCartesian.
-* `SSet.CoCartesianFibration p`: the inner fibration `p` admits coCartesian lifts of all edges
-  with specified source.
-* `SSet.CoCartesianTransport.piFunctor`: the map to the product of target fibres of a family
-  of transports with a common source.
-* `SSet.CoCartesianTransport p e`: a functor `X_s ⟶ X_t` of fibers associated to the edge
-  `e : s ⟶ t`, with a coCartesian homotopy exhibiting it.
+* {forward_lean}`SSet.Edge.IsCoCartesian f p`: the edge $`f` is $`p`-coCartesian.
+* {forward_lean}`SSet.CoCartesianFibration p`: the inner fibration $`p` admits coCartesian lifts of
+  all edges with specified source.
+* {forward}`SSet.CoCartesianTransport.piFunctor`: the map to the product of target fibres of a
+  family of transports with a common source.
+* {forward_lean}`SSet.CoCartesianTransport p e`: a functor $`X_s \longrightarrow X_t` of fibers
+  associated to the edge $`e : s \longrightarrow t`, with a coCartesian homotopy exhibiting it.
 
 ## Main results
 
-* `SSet.Edge.isCoCartesian_of_isIso`: every edge is coCartesian along an isomorphism.
-* `SSet.Edge.IsCoCartesian.of_isPullback`: in a pullback square, an edge is coCartesian along the
-  pulled-back map when its image is coCartesian along the original one.
-* `SSet.Edge.IsCoCartesian.comp`: if `f` is `p`-coCartesian and `p f` is `r`-coCartesian, then
-  `f` is `p ≫ r`-coCartesian.
-* `SSet.CoCartesianFibration.of_isPullback`, `SSet.CoCartesianFibration.comp`: coCartesian
-  fibrations are stable under base change and composition, and isomorphisms are coCartesian
-  fibrations.
+* {forward}`SSet.Edge.isCoCartesian_of_isIso`: every edge is coCartesian along an isomorphism.
+* {forward}`SSet.Edge.IsCoCartesian.of_isPullback`: in a pullback square, an edge is coCartesian
+  along the pulled-back map when its image is coCartesian along the original one.
+* {forward}`SSet.Edge.IsCoCartesian.comp`: if $`f` is $`p`-coCartesian and $`p(f)` is
+  $`r`-coCartesian, then $`f` is $`p \gg r`-coCartesian.
+* {forward}`SSet.CoCartesianFibration.of_isPullback`, {forward}`SSet.CoCartesianFibration.comp`:
+  coCartesian fibrations are stable under base change and composition, and isomorphisms are
+  coCartesian fibrations.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Remark 2.4.1.9 and Definition 2.4.2.1 (the dual notions),
+* J. Lurie, _Higher Topos Theory_, Remark 2.4.1.9 and Definition 2.4.2.1 (the dual notions),
   and §2.4.1 for the functors associated to an edge.
 -/
 public section
@@ -72,14 +78,16 @@ namespace Edge
 
 variable {X S : SSet.{u}} {x y : X _⦋0⦌}
 
-/-- An edge `f : x ⟶ y` of `X` is `p`-coCartesian for `p : X ⟶ S` if the reversed edge
-`y ⟶ x` of `Xᵒᵖ` is Cartesian for `pᵒᵖ : Xᵒᵖ ⟶ Sᵒᵖ`, that is, if the map of coslices
-`X_{f/} ⟶ X_{x/} ×_{S_{p x/}} S_{p f/}` is a trivial fibration. -/
+/-- An edge $`f : x \longrightarrow y` of {lean}`X` is {lean}`p`-coCartesian for
+$`p : X \longrightarrow S` if the reversed edge $`y \longrightarrow x` of $`X^{\mathrm{op}}` is
+Cartesian for $`p^{\mathrm{op}} : X^{\mathrm{op}} \longrightarrow S^{\mathrm{op}}`, that is, if the
+map of coslices $`X_{f/} \longrightarrow X_{x/} \times_{S_{p(x)/}} S_{p(f)/}` is a trivial
+fibration. -/
 def IsCoCartesian (f : Edge x y) (p : X ⟶ S) : Prop :=
   (opEquiv f).IsCartesian (opFunctor.map p)
 
-/-- An edge is `p`-coCartesian exactly when the reversed edge of the opposite simplicial set is
-Cartesian for the opposite of `p`. -/
+/-- An edge is {lean}`p`-coCartesian exactly when the reversed edge of the opposite simplicial set
+is Cartesian for the opposite of {lean}`p`. -/
 lemma isCoCartesian_iff_isCartesian_opEquiv (f : Edge x y) (p : X ⟶ S) :
     f.IsCoCartesian p ↔ (opEquiv f).IsCartesian (opFunctor.map p) :=
   Iff.rfl
@@ -97,13 +105,13 @@ lemma isCartesian_iff_isCoCartesian_opEquiv (f : Edge x y) (p : X ⟶ S) :
   rw [isCoCartesian_iff_isCartesian_opEquiv, ← isCartesian_map_iff_of_iso sq f]
   exact ⟨fun h ↦ h.of_edge_eq he.symm, fun h ↦ h.of_edge_eq he⟩
 
-/-- Being `p`-coCartesian only depends on the underlying `1`-simplex of an edge. -/
+/-- Being {lean}`p`-coCartesian only depends on the underlying $`1`-simplex of an edge. -/
 lemma IsCoCartesian.of_edge_eq {x' y' : X _⦋0⦌} {f : Edge x y} {f' : Edge x' y'} {p : X ⟶ S}
     (hf : f.IsCoCartesian p) (h : f.edge = f'.edge) : f'.IsCoCartesian p :=
   IsCartesian.of_edge_eq hf (by simp [h])
 
-/-- Reversing an edge of `Xᵒᵖ` gives a `p`-coCartesian edge exactly when the original edge is
-Cartesian for the opposite of `p`. -/
+/-- Reversing an edge of $`X^{\mathrm{op}}` gives a {lean}`p`-coCartesian edge exactly when the
+original edge is Cartesian for the opposite of {lean}`p`. -/
 lemma isCoCartesian_opEquiv_symm_iff
     (f : X.op.Edge (X.opObjEquiv.symm y) (X.opObjEquiv.symm x)) (p : X ⟶ S) :
     (opEquiv.symm f).IsCoCartesian p ↔ f.IsCartesian (opFunctor.map p) := by
@@ -114,15 +122,16 @@ lemma isCoCartesian_of_isIso (f : Edge x y) (p : X ⟶ S) [IsIso p] : f.IsCoCart
   isCartesian_of_isIso _ _
 
 /-- CoCartesian edges are stable under base change: given a pullback square with sides
-`t : X' ⟶ X`, `p' : X' ⟶ S'`, `p : X ⟶ S` and `b : S' ⟶ S`, an edge of `X'` is `p'`-coCartesian
-when its image in `X` is `p`-coCartesian. -/
+$`t : X' \longrightarrow X`, $`p' : X' \longrightarrow S'`, $`p : X \longrightarrow S` and
+$`b : S' \longrightarrow S`, an edge of {lean}`X'` is {lean}`p'`-coCartesian when its image in
+{lean}`X` is {lean}`p`-coCartesian. -/
 lemma IsCoCartesian.of_isPullback {X' S' : SSet.{u}} {t : X' ⟶ X} {p' : X' ⟶ S'} {p : X ⟶ S}
     {b : S' ⟶ S} (sq : IsPullback t p' p b) {x' y' : X' _⦋0⦌} {f : Edge x' y'}
     (hf : (f.map t).IsCoCartesian p) : f.IsCoCartesian p' :=
   IsCartesian.of_isPullback (sq.map opFunctor) (IsCartesian.of_edge_eq hf (opEquiv_map_edge f t))
 
-/-- If `f` is `p`-coCartesian and its image `p f` is `r`-coCartesian, then `f` is
-`p ≫ r`-coCartesian. -/
+/-- If {lean}`f` is {lean}`p`-coCartesian and its image $`p(f)` is {lean}`r`-coCartesian, then
+{lean}`f` is $`p \gg r`-coCartesian. -/
 lemma IsCoCartesian.comp {Z : SSet.{u}} {f : Edge x y} {p : X ⟶ S} {r : S ⟶ Z}
     (hf : f.IsCoCartesian p) (hpf : (f.map p).IsCoCartesian r) : f.IsCoCartesian (p ≫ r) := by
   rw [IsCoCartesian, Functor.map_comp]
@@ -130,9 +139,9 @@ lemma IsCoCartesian.comp {Z : SSet.{u}} {f : Edge x y} {p : X ⟶ S} {r : S ⟶ 
 
 end Edge
 
-/-- A map `p : X ⟶ S` is a coCartesian fibration if it is an inner fibration and every edge
-`e : p x ⟶ t` of `S` starting at the image of a vertex `x` of `X` lifts to a `p`-coCartesian edge
-`f : x ⟶ y` with `p f = e`. -/
+/-- A map $`p : X \longrightarrow S` is a coCartesian fibration if it is an inner fibration and
+every edge $`e : p x \longrightarrow t` of {name}`S` starting at the image of a vertex $`x` of
+{lean}`X` lifts to a {lean}`p`-coCartesian edge $`f : x \longrightarrow y` with $`p(f) = e`. -/
 class CoCartesianFibration {X S : SSet.{u}} (p : X ⟶ S) : Prop extends InnerFibration p where
   exists_isCoCartesian_lift {x : X _⦋0⦌} {t : S _⦋0⦌} (e : Edge (p.app _ x) t) :
     ∃ (y : X _⦋0⦌) (f : Edge x y), f.IsCoCartesian p ∧ (f.map p).edge = e.edge
@@ -179,9 +188,10 @@ instance of_isIso (p : X ⟶ S) [IsIso p] : CoCartesianFibration p where
       Edge.isCoCartesian_of_isIso _ _, by simp⟩
 
 /-- CoCartesian fibrations are stable under base change: in a pullback square with sides
-`t : X' ⟶ X`, `p' : X' ⟶ S'`, `p : X ⟶ S` and `b : S' ⟶ S`, the map `p'` is a coCartesian
-fibration when `p` is. A coCartesian lift of an edge `e` of `S'` is assembled from `e` and a
-coCartesian lift of its image in `S`. -/
+$`t : X' \longrightarrow X`, $`p' : X' \longrightarrow S'`, $`p : X \longrightarrow S` and
+$`b : S' \longrightarrow S`, the map {lean}`p'` is a coCartesian fibration when {lean}`p` is. A
+coCartesian lift of an edge $`e` of {lean}`S'` is assembled from $`e` and a coCartesian lift of its
+image in {name}`S`. -/
 lemma of_isPullback {X' S' : SSet.{u}} {t : X' ⟶ X} {p' : X' ⟶ S'} {p : X ⟶ S} {b : S' ⟶ S}
     (sq : IsPullback t p' p b) [CoCartesianFibration p] : CoCartesianFibration p' where
   toInnerFibration := InnerFibration.of_isPullback sq
@@ -196,7 +206,7 @@ lemma of_isPullback {X' S' : SSet.{u}} {t : X' ⟶ X} {p' : X' ⟶ S'} {p : X �
     exact ⟨y', f', Edge.IsCoCartesian.of_isPullback sq (hf.of_edge_eq hf't.symm), hf'p'⟩
 
 /-- A composite of coCartesian fibrations is a coCartesian fibration: lift an edge first along
-`r` and then along `p`. -/
+{lean}`r` and then along {lean}`p`. -/
 instance comp {Z : SSet.{u}} (p : X ⟶ S) (r : S ⟶ Z) [CoCartesianFibration p]
     [CoCartesianFibration r] : CoCartesianFibration (p ≫ r) where
   mem := innerFibrations.comp_mem _ _ (mem_innerFibrations p) (mem_innerFibrations r)
@@ -232,19 +242,21 @@ instance CoCartesianFibration.op {X S : SSet.{u}} (p : X ⟶ S) [CoCartesianFibr
     rw [Edge.opEquiv_edge, h]
     exact Edge.opObjEquiv_symm_opEquiv_symm_edge e
 
-/-- A coCartesian transport of the fibers of `p : X ⟶ S` along an edge `e : s ⟶ t` of `S`: a
-map of fibers `X_s ⟶ X_t` together with a homotopy `X_s × Δ[1] ⟶ X` lying over `e`, from the
-inclusion of the fiber `X_s` to this map, whose edge `{x} × Δ[1]` is `p`-coCartesian for every
-vertex `x` of `X_s`. The map of fibers is then a functor *associated to* `e`. -/
+/-- A coCartesian transport of the fibers of $`p : X \longrightarrow S` along an edge
+$`e : s \longrightarrow t` of {name}`S`: a map of fibers $`X_s \longrightarrow X_t` together with a
+homotopy $`X_s \times \Delta[1] \longrightarrow X` lying over {lean}`e`, from the inclusion of the
+fiber $`X_s` to this map, whose edge $`\{x\} \times \Delta[1]` is {lean}`p`-coCartesian for every
+vertex $`x` of $`X_s`. The map of fibers is then a functor _associated to_ {lean}`e`. -/
 structure CoCartesianTransport {X S : SSet.{u}} (p : X ⟶ S) {s t : S _⦋0⦌} (e : Edge s t) where
-  /-- The functor `X_s ⟶ X_t` of fibers associated to the edge `e`. -/
+  /-- The functor $`X_s \longrightarrow X_t` of fibers associated to the edge {lean}`e`. -/
   functor : (fiber p s : SSet) ⟶ (fiber p t : SSet)
-  /-- The homotopy from the inclusion of the fiber `X_s` to `functor`. -/
+  /-- The homotopy from the inclusion of the fiber $`X_s` to
+  {name (full := SSet.CoCartesianTransport.functor)}`functor`. -/
   homotopy : (fiber p s : SSet) ⊗ Δ[1] ⟶ X
   ι₀_homotopy : ι₀ ≫ homotopy = (fiber p s).ι
   ι₁_homotopy : ι₁ ≫ homotopy = functor ≫ (fiber p t).ι
   homotopy_comp : homotopy ≫ p = snd _ _ ≫ yonedaEquiv.symm e.edge
-  /-- The edges `{x} × Δ[1]` of the homotopy are `p`-coCartesian. -/
+  /-- The edges $`\{x\} \times \Delta[1]` of the homotopy are {lean}`p`-coCartesian. -/
   isCoCartesian (x : (fiber p s : SSet) _⦋0⦌) :
     (Edge.mk' (yonedaEquiv (lift (const x) (𝟙 Δ[1]) ≫ homotopy))).IsCoCartesian p
 
@@ -321,8 +333,8 @@ lemma piFunctor_ofEdgeEq {ι : Type v} {s : S _⦋0⦌} {r : ι → S _⦋0⦌}
     piFunctor (fun i ↦ (T i).ofEdgeEq (h i)) = piFunctor T :=
   Pi.hom_ext _ _ fun i ↦ by simp
 
-/-- Along an isomorphism `p`, every edge `e` of the base has a coCartesian transport: the
-fibers are terminal, and the homotopy is `e` lifted along the inverse of `p`. -/
+/-- Along an isomorphism {lean}`p`, every edge {lean}`e` of the base has a coCartesian transport:
+the fibers are terminal, and the homotopy is {lean}`e` lifted along the inverse of {lean}`p`. -/
 noncomputable def ofIsIso (p : X ⟶ S) [IsIso p] {s t : S _⦋0⦌} (e : Edge s t) :
     CoCartesianTransport p e where
   functor := (fiber.isTerminalOfIsIso p t).from _

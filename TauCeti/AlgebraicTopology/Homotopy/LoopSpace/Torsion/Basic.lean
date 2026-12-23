@@ -10,48 +10,60 @@ public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ReducedHomology
 import TauCeti.Algebra.Module.Torsion.Int
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Acyclic
 import TauCeti.Topology.Homotopy.HomotopyGroup.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detection of non-torsion higher homotopy groups in loop space homology
 
-For any submonoid `S : Submonoid ℤ`, this file applies Serre's Hurewicz theorem modulo `S`-torsion
-(`TauCeti.forall_isTorsion'_homotopyGroup_iff_subsingleton_singularHomology`) and loop-space
-acyclicity transfer (`TauCeti.isIso_singularHomologyMap_of_isIso_loopSpace`) to detect
-non-`S`-torsion higher homotopy groups in the reduced integral homology of single and double loop
-spaces (fixed-interval `Ω²Q` and Moore `ΩᴹΩᴹQ`), without any connectedness hypothesis on `Q`. This
-provides the homological content of the second part of Proposition 5.11 of
-Barraud--Damian--Humilière--Oancea; the identification of `H~_*(Ω²Q)` with `ker i_{Q*}` is in
-`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ConstantLoopKernel`, the normalized cubical
-comparison is in `TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Torsion.Cubical`, and the
+For any submonoid $`S` of $`\mathbb{Z}`, this file applies Serre's Hurewicz theorem modulo
+$`S`-torsion ({name}`TauCeti.forall_isTorsion'_homotopyGroup_iff_subsingleton_singularHomology`) and
+loop-space acyclicity transfer ({name}`TauCeti.isIso_singularHomologyMap_of_isIso_loopSpace`) to
+detect non-$`S`-torsion higher homotopy groups in the reduced integral homology of single and double
+loop spaces (fixed-interval $`\Omega^2Q` and Moore $`\Omega^{M}\Omega^{M}Q`), without any
+connectedness hypothesis on $`Q`. This provides the homological content of the second part of
+Proposition 5.11 of Barraud--Damian--Humilière--Oancea; the identification of
+$`\tilde{H}_*(\Omega^2 Q)` with $`\ker i_{Q^*}` is in
+{module -checked}`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ConstantLoopKernel`, the normalized
+cubical comparison is in
+{module -checked}`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Torsion.Cubical`, and the
 vanishing/contrapositive forms are in
-`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Torsion.Vanishing`.
+{module -checked}`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Torsion.Vanishing`.
 
 ## Proof outline
 
-* For a single loop space `Ω X x`, split on whether `π₁(X, x)` is trivial. If nontrivial,
-  `H~₀(Ω X x; ℤ)` contains a copy of `ℤ`, forcing `0 ∈ S` if it is `S`-torsion. If trivial,
-  restrict to `Y = pathComponent x` (simply connected with `Ω Y ≃ₜ Ω X x` path-connected),
-  transfer acyclicity of `Ω Y` over `S⁻¹ℤ` to `Y`, and apply Hurewicz modulo `S`-torsion.
-* For double loop spaces `Ω²Q` (and `ΩᴹΩᴹQ`), `m = 0` (`π₂`) uses degree-0 reduced homology, while
-  `m = n + 1` applies the single-loop-space result to `Ω Q q` via `pathLoopSpaceMulEquiv`.
+* For a single loop space $`\Omega X x`, split on whether $`\pi_1(X, x)` is trivial. If nontrivial,
+  $`\tilde{H}_0(\Omega X x; \mathbb{Z})` contains a copy of $`\mathbb{Z}`, forcing $`0 \in S` if it
+  is $`S`-torsion. If trivial, restrict to $`Y = \operatorname{pathComponent}(x)` (simply connected
+  with $`\Omega Y`, homeomorphic to $`\Omega X x`, path-connected), transfer acyclicity of
+  $`\Omega Y` over $`S^{-1}\mathbb{Z}` to $`Y`, and apply Hurewicz modulo $`S`-torsion.
+* For double loop spaces $`\Omega^2Q` (and $`\Omega^{M}\Omega^{M}Q`), $`m = 0` ($`\pi_2`) uses
+  degree-0 reduced homology, while $`m = n + 1` applies the single-loop-space result to
+  $`\Omega Q q` via {name (full := HomotopyGroup.pathLoopSpaceMulEquiv)}`pathLoopSpaceMulEquiv`.
 
 ## Main results
 
-* `TauCeti.isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_loopSpace`,
-  `TauCeti.isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_mooreLoopSpace`:
-  `S`-torsion of `H~_k(Ω X x; ℤ)` for `k ≤ m + 2` implies `S`-torsion of `π_{m + 2}(X, x)`.
-* `TauCeti.isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_doubleLoopSpace`,
-  `TauCeti.exists_forall_smul_ne_zero_reducedSingularHomology_doubleLoopSpace`,
-  `TauCeti.exists_forall_pow_smul_ne_zero_reducedSingularHomology_doubleLoopSpace`,
-  `TauCeti.exists_not_isOfFinAddOrder_reducedSingularHomology_doubleLoopSpace`: detection of
-  non-`S`-torsion higher homotopy groups in `H~_*(Ω²Q; ℤ)`, with mirrors for the double Moore
-  loop space `ΩᴹΩᴹQ` (`…_doubleMooreLoopSpace`).
+* {forward}`TauCeti.isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_loopSpace`,
+  {forward}`TauCeti.isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_mooreLoopSpace`:
+  $`S`-torsion of $`\tilde{H}_k(\Omega X x; \mathbb{Z})` for $`k \le m + 2` implies $`S`-torsion of
+  $`\pi_{m + 2}(X, x)`.
+* {forward}`TauCeti.isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_doubleLoopSpace`,
+  {forward}`TauCeti.exists_forall_smul_ne_zero_reducedSingularHomology_doubleLoopSpace`,
+  {forward}`TauCeti.exists_forall_pow_smul_ne_zero_reducedSingularHomology_doubleLoopSpace`,
+  {forward}`TauCeti.exists_not_isOfFinAddOrder_reducedSingularHomology_doubleLoopSpace`: detection
+  of non-$`S`-torsion higher homotopy groups in $`\tilde{H}_*(\Omega^2 Q; \mathbb{Z})`, with mirrors
+  for the double Moore loop space $`\Omega^{M}\Omega^{M}Q`:
+  {forward}`TauCeti.isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_doubleMooreLoopSpace`,
+  {forward}`TauCeti.exists_forall_smul_ne_zero_reducedSingularHomology_doubleMooreLoopSpace`,
+  {forward}`TauCeti.exists_forall_pow_smul_ne_zero_reducedSingularHomology_doubleMooreLoopSpace` and
+  {forward}`TauCeti.exists_not_isOfFinAddOrder_reducedSingularHomology_doubleMooreLoopSpace`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 5.11.
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   Chapter III, Theorem 1.
 -/
 
@@ -68,9 +80,9 @@ namespace TauCeti
 
 section Helpers
 
-/-- Degree-zero torsion transfer for double loop spaces: if `π₂(Q, q)` injects `ℤ` into an
-`S`-torsion reduced zeroth homology group `H₀` whenever it is nontrivial, then `π₂(Q, q)` is
-`S`-torsion. -/
+/-- Degree-zero torsion transfer for double loop spaces: if $`\pi_2(Q, q)` injects $`\mathbb{Z}`
+into an {lean}`S`-torsion reduced zeroth homology group {lean}`H₀` whenever it is nontrivial, then
+$`\pi_2(Q, q)` is {lean}`S`-torsion. -/
 private lemma isTorsion'_pi2_of_isTorsion'_homology₀ {Q : Type} [TopologicalSpace Q]
     (q : Q) {S : Submonoid ℤ} {H₀ : Type*} [AddCommGroup H₀] [Module ℤ H₀]
     (hH₀ : Module.IsTorsion' H₀ S)
@@ -90,9 +102,10 @@ section SingleLoopSpace
 
 variable {X : Type} [TopologicalSpace X]
 
-/-- **Single loop-space torsion detection.** For any pointed space `(X, x)`, submonoid
-`S : Submonoid ℤ`, and `m : ℕ`, if the reduced integral singular homology `H~_k(Ω X x; ℤ)` is
-`S`-torsion for all `k ≤ m + 2`, then `π_{m + 2}(X, x)` is `S`-torsion. -/
+/-- *Single loop-space torsion detection.* For any pointed space $`(X, x)`, submonoid
+{lean}`S : Submonoid ℤ`, and $`m : \mathbb{N}`, if the reduced integral singular homology
+$`\tilde{H}_k(\Omega X x; \mathbb{Z})` is {lean}`S`-torsion for all $`k \le m + 2`, then
+$`\pi_{m + 2}(X, x)` is {lean}`S`-torsion. -/
 theorem isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_loopSpace
     (x : X) (S : Submonoid ℤ) (m : ℕ)
     (hH : ∀ k ≤ m + 2, Module.IsTorsion'
@@ -133,9 +146,10 @@ theorem isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_lo
     exact Module.isTorsion'_of_zero_mem
       (f.toAddMonoidHom.zero_mem_of_injective_of_isTorsion' hf (hH 0 (Nat.zero_le _)))
 
-/-- **Single Moore loop-space torsion detection.** For any pointed space `(X, x)`, submonoid
-`S : Submonoid ℤ`, and `m : ℕ`, if the reduced integral singular homology `H~_k(Ωᴹ X x; ℤ)` is
-`S`-torsion for all `k ≤ m + 2`, then `π_{m + 2}(X, x)` is `S`-torsion. -/
+/-- *Single Moore loop-space torsion detection.* For any pointed space $`(X, x)`, submonoid
+{lean}`S : Submonoid ℤ`, and $`m : \mathbb{N}`, if the reduced integral singular homology
+$`\tilde{H}_k(\Omega^{M} X x; \mathbb{Z})` is {lean}`S`-torsion for all $`k \le m + 2`, then
+$`\pi_{m + 2}(X, x)` is {lean}`S`-torsion. -/
 theorem isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_mooreLoopSpace
     (x : X) (S : Submonoid ℤ) (m : ℕ)
     (hH : ∀ k ≤ m + 2, Module.IsTorsion'
@@ -154,9 +168,9 @@ section DoubleLoopSpace
 
 variable {Q : Type} [TopologicalSpace Q]
 
-/-- **Double loop-space torsion detection.** For any pointed space `(Q, q)`, submonoid
-`S : Submonoid ℤ`, and `m : ℕ`, if `H~_k(Ω²Q; ℤ)` is `S`-torsion for all `k < m + 2`, then
-`π_{m + 2}(Q, q)` is `S`-torsion. -/
+/-- *Double loop-space torsion detection.* For any pointed space $`(Q, q)`, submonoid
+{lean}`S : Submonoid ℤ`, and $`m : \mathbb{N}`, if $`\tilde{H}_k(\Omega^2 Q; \mathbb{Z})` is
+{lean}`S`-torsion for all $`k < m + 2`, then $`\pi_{m + 2}(Q, q)` is {lean}`S`-torsion. -/
 theorem isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_doubleLoopSpace
     (q : Q) (S : Submonoid ℤ) (m : ℕ)
     (hH : ∀ k < m + 2, Module.IsTorsion'
@@ -172,10 +186,11 @@ theorem isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_do
       (isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_loopSpace
         (Path.refl q) S n fun k hk ↦ hH k (Nat.lt_succ_of_le hk))
 
-/-- **Detection of non-`S`-torsion higher homotopy groups in `H~_*(Ω²Q; ℤ)`** (homological content
-of Proposition 5.11 of Barraud--Damian--Humilière--Oancea). If `π_{m + 2}(Q, q)` is not
-`S`-torsion, then there exist `k < m + 2` and a class in `H~_k(Ω²Q; ℤ)` not annihilated by any
-element of `S`. -/
+/-- *Detection of non-{lean}`S`-torsion higher homotopy groups in
+$`\tilde{H}_*(\Omega^2 Q; \mathbb{Z})`* (homological content of Proposition 5.11 of
+Barraud--Damian--Humilière--Oancea). If $`\pi_{m + 2}(Q, q)` is not {lean}`S`-torsion, then there
+exist $`k < m + 2` and a class in $`\tilde{H}_k(\Omega^2 Q; \mathbb{Z})` not annihilated by any
+element of {lean}`S`. -/
 theorem exists_forall_smul_ne_zero_reducedSingularHomology_doubleLoopSpace
     (q : Q) (S : Submonoid ℤ) (m : ℕ)
     (hπ : ¬ Module.IsTorsion' (Additive (π_ (m + 2) Q q)) S) :
@@ -185,9 +200,10 @@ theorem exists_forall_smul_ne_zero_reducedSingularHomology_doubleLoopSpace
   Module.exists_forall_smul_ne_zero_of_imp_of_not_isTorsion'
     (isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_doubleLoopSpace q S m) hπ
 
-/-- **Power-torsion detection in `H~_*(Ω²Q; ℤ)`.** If `π_{m + 2}(Q, q)` contains an element not
-killed by any power `d ^ r`, then in some degree `k < m + 2` the reduced integral homology
-`H~_k(Ω²Q; ℤ)` contains a class not killed by any power `d ^ r`. -/
+/-- *Power-torsion detection in $`\tilde{H}_*(\Omega^2 Q; \mathbb{Z})`.* If $`\pi_{m + 2}(Q, q)`
+contains an element not killed by any power $`d^r`, then in some degree $`k < m + 2` the reduced
+integral homology $`\tilde{H}_k(\Omega^2 Q; \mathbb{Z})` contains a class not killed by any power
+$`d^r`. -/
 theorem exists_forall_pow_smul_ne_zero_reducedSingularHomology_doubleLoopSpace
     (q : Q) (d : ℤ) (m : ℕ)
     (hπ : ∃ a : Additive (π_ (m + 2) Q q), ∀ r : ℕ, (d ^ r) • a ≠ 0) :
@@ -198,9 +214,9 @@ theorem exists_forall_pow_smul_ne_zero_reducedSingularHomology_doubleLoopSpace
     (Submonoid.powers d) m (by simpa [Submodule.isTorsion'_powers_iff] using hπ)
   exact ⟨k, hk, x, fun r ↦ hx (d ^ r) ⟨r, rfl⟩⟩
 
-/-- **Infinite-order class in `H~_*(Ω²Q; ℤ)`.** If `π_{m + 2}(Q, q)` is not a torsion group, then
-in some degree `k < m + 2` the reduced integral homology `H~_k(Ω²Q; ℤ)` contains an element of
-infinite additive order. -/
+/-- *Infinite-order class in $`\tilde{H}_*(\Omega^2 Q; \mathbb{Z})`.* If $`\pi_{m + 2}(Q, q)` is not
+a torsion group, then in some degree $`k < m + 2` the reduced integral homology
+$`\tilde{H}_k(\Omega^2 Q; \mathbb{Z})` contains an element of infinite additive order. -/
 theorem exists_not_isOfFinAddOrder_reducedSingularHomology_doubleLoopSpace
     (q : Q) (m : ℕ)
     (hπ : ¬ IsAddTorsion (Additive (π_ (m + 2) Q q))) :
@@ -223,9 +239,9 @@ section DoubleMooreLoopSpace
 
 variable {Q : Type} [TopologicalSpace Q]
 
-/-- **Double Moore loop-space torsion detection.** For any pointed space `(Q, q)`, submonoid
-`S : Submonoid ℤ`, and `m : ℕ`, if `H~_k(ΩᴹΩᴹQ; ℤ)` is `S`-torsion for all `k < m + 2`, then
-`π_{m + 2}(Q, q)` is `S`-torsion. -/
+/-- *Double Moore loop-space torsion detection.* For any pointed space $`(Q, q)`, submonoid
+{lean}`S : Submonoid ℤ`, and $`m : \mathbb{N}`, if $`\tilde{H}_k(\Omega^{M}\Omega^{M}Q; \mathbb{Z})`
+is {lean}`S`-torsion for all $`k < m + 2`, then $`\pi_{m + 2}(Q, q)` is {lean}`S`-torsion. -/
 theorem isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_doubleMooreLoopSpace
     (q : Q) (S : Submonoid ℤ) (m : ℕ)
     (hH : ∀ k < m + 2, Module.IsTorsion'
@@ -241,9 +257,10 @@ theorem isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_do
       (isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_mooreLoopSpace
         (1 : MooreLoopSpace Q q) S n fun k hk ↦ hH k (Nat.lt_succ_of_le hk))
 
-/-- **Detection of non-`S`-torsion higher homotopy groups in `H~_*(ΩᴹΩᴹQ; ℤ)`.** If
-`π_{m + 2}(Q, q)` is not `S`-torsion, then there exist `k < m + 2` and a class in
-`H~_k(ΩᴹΩᴹQ; ℤ)` not annihilated by any element of `S`. -/
+/-- *Detection of non-{lean}`S`-torsion higher homotopy groups in
+$`\tilde{H}_*(\Omega^{M}\Omega^{M}Q; \mathbb{Z})`.* If $`\pi_{m + 2}(Q, q)` is not
+{lean}`S`-torsion, then there exist $`k < m + 2` and a class in
+$`\tilde{H}_k(\Omega^{M}\Omega^{M}Q; \mathbb{Z})` not annihilated by any element of {lean}`S`. -/
 theorem exists_forall_smul_ne_zero_reducedSingularHomology_doubleMooreLoopSpace
     (q : Q) (S : Submonoid ℤ) (m : ℕ)
     (hπ : ¬ Module.IsTorsion' (Additive (π_ (m + 2) Q q)) S) :
@@ -254,9 +271,10 @@ theorem exists_forall_smul_ne_zero_reducedSingularHomology_doubleMooreLoopSpace
     (isTorsion'_homotopyGroup_of_forall_isTorsion'_reducedSingularHomology_doubleMooreLoopSpace
       q S m) hπ
 
-/-- **Power-torsion detection in `H~_*(ΩᴹΩᴹQ; ℤ)`.** If `π_{m + 2}(Q, q)` contains an element not
-killed by any power `d ^ r`, then in some degree `k < m + 2` the reduced integral homology
-`H~_k(ΩᴹΩᴹQ; ℤ)` contains a class not killed by any power `d ^ r`. -/
+/-- *Power-torsion detection in $`\tilde{H}_*(\Omega^{M}\Omega^{M}Q; \mathbb{Z})`.* If
+$`\pi_{m + 2}(Q, q)` contains an element not killed by any power $`d^r`, then in some degree
+$`k < m + 2` the reduced integral homology $`\tilde{H}_k(\Omega^{M}\Omega^{M}Q; \mathbb{Z})`
+contains a class not killed by any power $`d^r`. -/
 theorem exists_forall_pow_smul_ne_zero_reducedSingularHomology_doubleMooreLoopSpace
     (q : Q) (d : ℤ) (m : ℕ)
     (hπ : ∃ a : Additive (π_ (m + 2) Q q), ∀ r : ℕ, (d ^ r) • a ≠ 0) :
@@ -267,9 +285,10 @@ theorem exists_forall_pow_smul_ne_zero_reducedSingularHomology_doubleMooreLoopSp
     (Submonoid.powers d) m (by simpa [Submodule.isTorsion'_powers_iff] using hπ)
   exact ⟨k, hk, x, fun r ↦ hx (d ^ r) ⟨r, rfl⟩⟩
 
-/-- **Infinite-order class in `H~_*(ΩᴹΩᴹQ; ℤ)`.** If `π_{m + 2}(Q, q)` is not a torsion group,
-then in some degree `k < m + 2` the reduced integral homology `H~_k(ΩᴹΩᴹQ; ℤ)` contains an element
-of infinite additive order. -/
+/-- *Infinite-order class in $`\tilde{H}_*(\Omega^{M}\Omega^{M}Q; \mathbb{Z})`.* If
+$`\pi_{m + 2}(Q, q)` is not a torsion group, then in some degree $`k < m + 2` the reduced integral
+homology $`\tilde{H}_k(\Omega^{M}\Omega^{M}Q; \mathbb{Z})` contains an element of infinite additive
+order. -/
 theorem exists_not_isOfFinAddOrder_reducedSingularHomology_doubleMooreLoopSpace
     (q : Q) (m : ℕ)
     (hπ : ¬ IsAddTorsion (Additive (π_ (m + 2) Q q))) :

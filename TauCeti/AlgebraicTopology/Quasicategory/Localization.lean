@@ -10,65 +10,78 @@ public import TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 public import TauCeti.CategoryTheory.Localization.Predicate
 public import TauCeti.CategoryTheory.Monoidal.Closed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of simplicial sets at sets of edges
 
-Let `C` be a simplicial set and `W` a set of edges of `C`. For a quasicategory `E`, the maps
-`C ⟶ E` sending every edge of `W` to an equivalence span a full subquasicategory
-`SSet.functorsInverting W E` of the functor quasicategory `Fun(C, E)`. A map `f : C ⟶ D` sending
-`W` to isomorphisms of `ho D` is a *localization of `C` at `W`* (`SSet.IsLocalization f W`) when,
-for every quasicategory `E`, precomposition with `f` is a categorical equivalence from `Fun(D, E)`
-to `SSet.functorsInverting W E`. This is the functor-space universal property of the
-`∞`-categorical localization `C[W⁻¹]`: sending `W` to isomorphisms of `ho D` is exactly what makes
-every composite `C ⟶ D ⟶ E` with a quasicategory `E` send `W` to equivalences (test on
-`E = N (ho D)`), and for a quasicategory `D` it means sending `W` to equivalences of `D`.
+Let $`C` be a simplicial set and $`W` a set of edges of $`C`. For a quasicategory $`E`, the maps
+$`C \longrightarrow E` sending every edge of $`W` to an equivalence span a full subquasicategory
+{forward_lean}`SSet.functorsInverting W E` of the functor quasicategory $`\operatorname{Fun}(C, E)`.
+A map $`f : C \longrightarrow D` sending $`W` to isomorphisms of $`\operatorname{ho}(D)` is a
+_localization of $`C` at $`W`_ ({forward_lean}`SSet.IsLocalization f W`) when, for every
+quasicategory $`E`, precomposition with $`f` is a categorical equivalence from
+$`\operatorname{Fun}(D, E)` to {forward_lean}`SSet.functorsInverting W E`. This is the functor-space
+universal property of the $`\infty`-categorical localization $`C[W^{-1}]`: sending $`W` to
+isomorphisms of $`\operatorname{ho}(D)` is exactly what makes every composite
+$`C \longrightarrow D \longrightarrow E` with a quasicategory $`E` send $`W` to equivalences (test
+on $`E = N(\operatorname{ho}(D))`), and for a quasicategory $`D` it means sending $`W` to
+equivalences of $`D`.
 
 A localization induces a localization of homotopy categories
-`ho C ⥤ ho D` at the classes of the edges of `W`, in the sense of Mathlib's
-`CategoryTheory.Functor.IsLocalization`. To see this, the universal property is tested against the
-nerves `E = N A` of categories: the comparison `ho Fun(X, N A) ⥤ (ho X ⥤ ho (N A))` is an
-equivalence (`SSet.isEquivalence_ihomHoFunctor_nerve`), so the categorical equivalence
-`Fun(D, N A) ⟶ SSet.functorsInverting W (N A)` says that precomposition with `ho f` reflects
-isomorphisms of functors `ho D ⥤ A` and reaches every functor `ho C ⥤ A` inverting the classes of
-`W` up to isomorphism. This recognizes a localization of categories
-(`CategoryTheory.Functor.IsLocalization.of_exists_comp_iso_Q`).
+$`\operatorname{ho}(C) \to \operatorname{ho}(D)` at the classes of the edges of $`W`, in the sense
+of Mathlib's {name}`CategoryTheory.Functor.IsLocalization`. To see this, the universal property is
+tested against the nerves {forward_lean (ns := SSet.IsLocalization)}`E = N A` of categories: the
+comparison
+$`\operatorname{ho}(\operatorname{Fun}(X, N(A))) \to (\operatorname{ho}(X) \to \operatorname{ho}(N(A)))`
+is an equivalence ({name}`SSet.isEquivalence_ihomHoFunctor_nerve`), so the categorical equivalence
+$`\operatorname{Fun}(D, N(A)) \longrightarrow`
+{forward_lean (ns := SSet.IsLocalization)}`SSet.functorsInverting W (N A)` says that precomposition
+with $`\operatorname{ho}(f)` reflects isomorphisms of functors $`\operatorname{ho}(D) \to A` and
+reaches every functor $`\operatorname{ho}(C) \to A` inverting the classes of $`W` up to isomorphism.
+This recognizes a localization of categories
+({name}`CategoryTheory.Functor.IsLocalization.of_exists_comp_iso_Q`).
 
 ## Main declarations
 
-* `SSet.functorsInverting W E`: the full subquasicategory of `Fun(C, E)` on the maps sending every
-  edge of `W` to an equivalence.
-* `SSet.functorsInverting.precomp`: precomposition with a map `f : C ⟶ D` sending `W` to
-  isomorphisms of `ho D`, as a map `Fun(D, E) ⟶ SSet.functorsInverting W E`.
-* `SSet.functorsInverting.unionIso`: the maps inverting `W ∪ W'` are the full subquasicategory of
-  `SSet.functorsInverting W E` on the maps that also invert `W'`.
-* `SSet.IsLocalization f W`: `f` is a localization of `C` at `W`.
-* `SSet.IsLocalization.exists_factorization_up_to_equivalence`: maps inverting the marked edges
-  factor through a localization up to an equivalence edge.
-* `SSet.IsLocalization.of_subset`: a localization at `W` is a localization at every larger set of
-  edges that it inverts.
-* `SSet.IsLocalization.isEquivalence_edgeMk_map`,
-  `SSet.IsLocalization.isEquivalence_map_nerveMap_comp`: a localization of the nerve of a category
-  at a class of maps, possibly after the nerve of a functor preserving the classes, sends the edges
-  of the class to equivalences.
-* `SSet.IsLocalization.of_isEquivalence`: transport localization along an equivalence edge.
-* `SSet.IsLocalization.iff_of_isEquivalence`: naturally equivalent maps localize together.
-* `SSet.IsLocalization.of_iso`: transport localization and its marked edges along isomorphisms.
-* `SSet.IsLocalization.of_iso_preimage`: the same, with the transported marked edges written as a
-  preimage under the inverse of the source isomorphism.
-* `SSet.IsLocalization.of_functorCategoryIso`: transport the functor-space universal property
-  through compatible isomorphisms of the functor quasicategories.
-* `SSet.IsLocalization.comp_iff`: the property is invariant under categorical equivalences of
-  the target.
-* `SSet.IsLocalization.isLocalization_mapHomotopyCategory`: a localization `f` induces a
-  localization of homotopy categories `ho C ⥤ ho D` at the classes of the edges of `W`.
-* `SSet.isLocalization_id`: the identity of `D` is a localization at any set of edges invertible
-  in `ho D`, for instance at the equivalences of a quasicategory.
+* {forward_lean}`SSet.functorsInverting W E`: the full subquasicategory of
+  $`\operatorname{Fun}(C, E)` on the maps sending every edge of $`W` to an equivalence.
+* {forward}`SSet.functorsInverting.precomp`: precomposition with a map $`f : C \longrightarrow D`
+  sending $`W` to isomorphisms of $`\operatorname{ho}(D)`, as a map
+  $`\operatorname{Fun}(D, E) \longrightarrow` {forward_lean}`SSet.functorsInverting W E`.
+* {forward}`SSet.functorsInverting.unionIso`: the maps inverting $`W \cup W'` are the full
+  subquasicategory of {forward_lean}`SSet.functorsInverting W E` on the maps that also invert $`W'`.
+* {forward_lean}`SSet.IsLocalization f W`: $`f` is a localization of $`C` at $`W`.
+* {forward}`SSet.IsLocalization.exists_factorization_up_to_equivalence`: maps inverting the marked
+  edges factor through a localization up to an equivalence edge.
+* {forward}`SSet.IsLocalization.of_subset`: a localization at $`W` is a localization at every larger
+  set of edges that it inverts.
+* {forward}`SSet.IsLocalization.isEquivalence_edgeMk_map`,
+  {forward}`SSet.IsLocalization.isEquivalence_map_nerveMap_comp`: a localization of the nerve of a
+  category at a class of maps, possibly after the nerve of a functor preserving the classes, sends
+  the edges of the class to equivalences.
+* {forward}`SSet.IsLocalization.of_isEquivalence`: transport localization along an equivalence edge.
+* {forward}`SSet.IsLocalization.iff_of_isEquivalence`: naturally equivalent maps localize together.
+* {forward}`SSet.IsLocalization.of_iso`: transport localization and its marked edges along
+  isomorphisms.
+* {forward}`SSet.IsLocalization.of_iso_preimage`: the same, with the transported marked edges
+  written as a preimage under the inverse of the source isomorphism.
+* {forward}`SSet.IsLocalization.of_functorCategoryIso`: transport the functor-space universal
+  property through compatible isomorphisms of the functor quasicategories.
+* {forward}`SSet.IsLocalization.comp_iff`: the property is invariant under categorical equivalences
+  of the target.
+* {forward}`SSet.IsLocalization.isLocalization_mapHomotopyCategory`: a localization $`f` induces a
+  localization of homotopy categories $`\operatorname{ho}(C) \to \operatorname{ho}(D)` at the
+  classes of the edges of $`W`.
+* {forward}`SSet.isLocalization_id`: the identity of $`D` is a localization at any set of edges
+  invertible in $`\operatorname{ho}(D)`, for instance at the equivalences of a quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 1.3.4.1.
-* J. Lurie, *Higher Topos Theory*, §1.2.7 (functor `∞`-categories).
+* J. Lurie, _Higher Algebra_, Definition 1.3.4.1.
+* J. Lurie, _Higher Topos Theory_, §1.2.7 (functor $`\infty`-categories).
 -/
 
 public section
@@ -81,36 +94,39 @@ namespace SSet
 
 variable {C D : SSet.{u}} (W : Set (C _⦋1⦌))
 
-/-- The full subquasicategory of the functor quasicategory `Fun(C, E)` on the maps `C ⟶ E` that
-send every edge of `W` to an equivalence. Vertices correspond to maps via `SSet.ihomObj₀Equiv`. -/
+/-- The full subquasicategory of the functor quasicategory $`\operatorname{Fun}(C, E)` on the maps
+$`C \longrightarrow E` that send every edge of {lean}`W` to an equivalence. Vertices correspond to
+maps via {name}`SSet.ihomObj₀Equiv`. -/
 def functorsInverting (E : SSet.{u}) : ((ihom C).obj E).Subcomplex :=
   ((ihom C).obj E).fullEnhancedSubcategory fun v ↦
     ∀ w ∈ W, ((Edge.mk' w).map (ihomObj₀Equiv _ _ v)).IsEquivalence
 
-/-- The vertex of `Fun(C, E)` given by a map `g : C ⟶ E` lies in `SSet.functorsInverting W E`
-exactly when `g` sends every edge of `W` to an equivalence. -/
+/-- The vertex of $`\operatorname{Fun}(C, E)` given by a map $`g : C \longrightarrow E` lies in
+{lean}`SSet.functorsInverting W E` exactly when {lean}`g` sends every edge of {lean}`W` to an
+equivalence. -/
 lemma ihomObj₀Equiv_symm_mem_functorsInverting_iff {E : SSet.{u}} (g : C ⟶ E) :
     (ihomObj₀Equiv _ _).symm g ∈ (functorsInverting W E).obj (op ⦋0⦌) ↔
       ∀ w ∈ W, ((Edge.mk' w).map g).IsEquivalence := by
   rw [functorsInverting, mem_fullEnhancedSubcategory_obj_zero_iff, Equiv.apply_symm_apply]
 
-/-- A vertex of `Fun(C, E)` lies in `SSet.functorsInverting W E` exactly when the corresponding map
-sends every edge of `W` to an equivalence. -/
+/-- A vertex of $`\operatorname{Fun}(C, E)` lies in {lean}`SSet.functorsInverting W E` exactly when
+the corresponding map sends every edge of {lean}`W` to an equivalence. -/
 @[simp]
 lemma mem_functorsInverting_obj_zero_iff {E : SSet.{u}} (v : ((ihom C).obj E) _⦋0⦌) :
     v ∈ (functorsInverting W E).obj (op ⦋0⦌) ↔
       ∀ w ∈ W, ((Edge.mk' w).map (ihomObj₀Equiv _ _ v)).IsEquivalence :=
   mem_fullEnhancedSubcategory_obj_zero_iff _ v
 
-/-- A map to `Fun(C, E)` factors through `SSet.functorsInverting W E` exactly when the map
-corresponding to each vertex of its image sends every edge of `W` to an equivalence. -/
+/-- A map to $`\operatorname{Fun}(C, E)` factors through {lean}`SSet.functorsInverting W E` exactly
+when the map corresponding to each vertex of its image sends every edge of {lean}`W` to an
+equivalence. -/
 lemma range_le_functorsInverting_iff {E Z : SSet.{u}} (g : Z ⟶ (ihom C).obj E) :
     Subcomplex.range g ≤ functorsInverting W E ↔
       ∀ z : Z _⦋0⦌, ∀ w ∈ W, ((Edge.mk' w).map (ihomObj₀Equiv _ _ (g.app _ z))).IsEquivalence :=
   range_le_fullEnhancedSubcategory_iff _ g
 
-/-- A simplex of `Fun(C, E)` lies in `SSet.functorsInverting W E` exactly when each of its vertices
-sends every edge of `W` to an equivalence. -/
+/-- A simplex of $`\operatorname{Fun}(C, E)` lies in {lean}`SSet.functorsInverting W E` exactly when
+each of its vertices sends every edge of {lean}`W` to an equivalence. -/
 lemma mem_functorsInverting_obj_iff {E : SSet.{u}} {n : SimplexCategoryᵒᵖ}
     (x : ((ihom C).obj E).obj n) : x ∈ (functorsInverting W E).obj n ↔
       ∀ v : ⦋0⦌ ⟶ n.unop, ∀ w ∈ W, ((Edge.mk' w).map
@@ -120,8 +136,8 @@ lemma mem_functorsInverting_obj_iff {E : SSet.{u}} {n : SimplexCategoryᵒᵖ}
 instance (E : SSet.{u}) [Quasicategory E] : Quasicategory (functorsInverting W E : SSet) :=
   inferInstanceAs (Quasicategory (((ihom C).obj E).fullEnhancedSubcategory _ : SSet))
 
-/-- A map sending every edge of `W` to an isomorphism of the homotopy category composes with any
-map of simplicial sets to another such map. -/
+/-- A map sending every edge of {lean}`W` to an isomorphism of the homotopy category composes with
+any map of simplicial sets to another such map. -/
 lemma isIso_homotopyCategoryHomMk_map_comp {f : C ⟶ D}
     (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))) {E : SSet.{u}} (g : D ⟶ E) :
     ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map (f ≫ g))) :=
@@ -131,8 +147,8 @@ lemma isIso_homotopyCategoryHomMk_map_comp {f : C ⟶ D}
     exact (inferInstance : IsIso ((mapHomotopyCategory g).map
       (HomotopyCategory.homMk ((Edge.mk' w).map f))))
 
-/-- A map sending every edge of `W` to an isomorphism of the homotopy category, followed by a map
-to a quasicategory, sends every edge of `W` to an equivalence. -/
+/-- A map sending every edge of {lean}`W` to an isomorphism of the homotopy category, followed by a
+map to a quasicategory, sends every edge of {lean}`W` to an equivalence. -/
 lemma isEquivalence_map_comp {f : C ⟶ D}
     (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))) {E : SSet.{u}}
     [Quasicategory E] (g : D ⟶ E) :
@@ -144,8 +160,10 @@ namespace functorsInverting
 
 variable {W}
 
-/-- Precomposition `Fun(D, E) ⟶ Fun(C, E)` with a map `f : C ⟶ D` sending every edge of `W` to an
-isomorphism of `ho D`, which lands in `SSet.functorsInverting W E` for a quasicategory `E`. -/
+/-- Precomposition $`\operatorname{Fun}(D, E) \longrightarrow \operatorname{Fun}(C, E)` with a map
+$`f : C \longrightarrow D` sending every edge of {lean}`W` to an isomorphism of
+$`\operatorname{ho}(D)`, which lands in {lean}`SSet.functorsInverting W E` for a quasicategory
+{lean}`E`. -/
 noncomputable def precomp (f : C ⟶ D)
     (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))) (E : SSet.{u})
     [Quasicategory E] : (ihom D).obj E ⟶ (functorsInverting W E : SSet) :=
@@ -160,7 +178,8 @@ lemma precomp_ι (f : C ⟶ D) (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk 
     precomp f hf E ≫ (functorsInverting W E).ι = (pre f).app E :=
   (rfl)
 
-/-- Precomposition with `f ≫ g` is precomposition with `g` followed by precomposition with `f`. -/
+/-- Precomposition with $`f \gg g` is precomposition with {lean}`g` followed by precomposition with
+{lean}`f`. -/
 lemma precomp_comp {D' : SSet.{u}} (f : C ⟶ D)
     (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))) (g : D ⟶ D') (E : SSet.{u})
     [Quasicategory E] :
@@ -169,8 +188,8 @@ lemma precomp_comp {D' : SSet.{u}} (f : C ⟶ D)
   rw [← cancel_mono (functorsInverting W E).ι, precomp_ι, Category.assoc, precomp_ι, pre_map,
     NatTrans.comp_app]
 
-/-- In the category of quasicategories, precomposition with `f ≫ g` is precomposition with `g`
-followed by precomposition with `f`. -/
+/-- In the category of quasicategories, precomposition with $`f \gg g` is precomposition with
+{lean}`g` followed by precomposition with {lean}`f`. -/
 lemma homMk_precomp_comp {D' : SSet.{u}} (f : C ⟶ D)
     (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))) (g : D ⟶ D') (E : SSet.{u})
     [Quasicategory E] :
@@ -181,7 +200,7 @@ lemma homMk_precomp_comp {D' : SSet.{u}} (f : C ⟶ D)
   ext1
   exact precomp_comp f hf g E
 
-/-- Precomposition with `f` acts on vertices by precomposition with `f`. -/
+/-- Precomposition with {lean}`f` acts on vertices by precomposition with {lean}`f`. -/
 @[simp]
 lemma ihomObj₀Equiv_precomp_app (f : C ⟶ D)
     (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))) (E : SSet.{u})
@@ -194,8 +213,8 @@ lemma ihomObj₀Equiv_precomp_app (f : C ⟶ D)
   rw [h, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
 variable (W) in
-/-- The maps inverting `W ∪ W'` form the full subquasicategory of `SSet.functorsInverting W E` on
-the maps that also invert `W'`. -/
+/-- The maps inverting $`W \cup W'` form the full subquasicategory of
+{lean}`SSet.functorsInverting W E` on the maps that also invert {lean}`W'`. -/
 noncomputable def unionIso (W' : Set (C _⦋1⦌)) (E : SSet.{u}) :
     ((functorsInverting W E : SSet).fullEnhancedSubcategory fun g ↦
       ∀ w ∈ W', ((Edge.mk' w).map (ihomObj₀Equiv _ _ g.val)).IsEquivalence : SSet) ≅
@@ -220,7 +239,8 @@ noncomputable def unionIso (W' : Set (C _⦋1⦌)) (E : SSet.{u}) :
     simp
 
 variable (W) in
-/-- The isomorphism `SSet.functorsInverting.unionIso` is the identity on the underlying maps. -/
+/-- The isomorphism {name}`SSet.functorsInverting.unionIso` is the identity on the underlying maps.
+-/
 @[reassoc (attr := simp)]
 lemma unionIso_hom_ι (W' : Set (C _⦋1⦌)) (E : SSet.{u}) :
     (unionIso W W' E).hom ≫ (functorsInverting (W ∪ W') E).ι =
@@ -228,7 +248,7 @@ lemma unionIso_hom_ι (W' : Set (C _⦋1⦌)) (E : SSet.{u}) :
   simp [unionIso]
 
 variable (W) in
-/-- The inverse of the isomorphism `SSet.functorsInverting.unionIso` is the identity on the
+/-- The inverse of the isomorphism {name}`SSet.functorsInverting.unionIso` is the identity on the
 underlying maps. -/
 @[reassoc (attr := simp)]
 lemma unionIso_inv_ι_ι (W' : Set (C _⦋1⦌)) (E : SSet.{u}) :
@@ -293,9 +313,10 @@ private lemma ihomObj₀Equiv_precompFamilyOfSubcomplex_app
   rw [← cancel_mono (functorsInverting W E).ι, precomp_ι]
   exact ihomObj₀Equiv_precompFamilyOfSubcomplex_app_ι A E hA v
 
-/-- Equivalent maps sending `W` to isomorphisms in `ho D` induce equivalent restricted
-precomposition maps into `functorsInverting W E` for every quasicategory `E`. The inversion
-condition need not put the maps in `functorsInverting W D` unless `D` is a quasicategory. -/
+/-- Equivalent maps sending {lean}`W` to isomorphisms in $`\operatorname{ho}(D)` induce equivalent
+restricted precomposition maps into {lean}`functorsInverting W E` for every quasicategory {lean}`E`.
+The inversion condition need not put the maps in {lean}`functorsInverting W D` unless {lean}`D` is a
+quasicategory. -/
 lemma exists_isEquivalence_between_precomps {f g : C ⟶ D}
     (hf : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f)))
     (α : Edge ((ihomObj₀Equiv _ _).symm f) ((ihomObj₀Equiv _ _).symm g))
@@ -336,15 +357,18 @@ lemma exists_isEquivalence_between_precomps {f g : C ⟶ D}
 
 end functorsInverting
 
-/-- A map `f : C ⟶ D` is a *localization of `C` at the set of edges `W`* when it sends every edge of
-`W` to an isomorphism of `ho D` and, for every quasicategory `E`, precomposition with `f` is a
-categorical equivalence from the functor quasicategory `Fun(D, E)` to its full subquasicategory
-`SSet.functorsInverting W E` on the maps sending `W` to equivalences (HA Definition 1.3.4.1).
+/-- A map $`f : C \longrightarrow D` is a _localization of {lean}`C` at the set of edges {lean}`W`_
+when it sends every edge of {lean}`W` to an isomorphism of $`\operatorname{ho}(D)` and, for every
+quasicategory $`E`, precomposition with {lean}`f` is a categorical equivalence from the functor
+quasicategory $`\operatorname{Fun}(D, E)` to its full subquasicategory
+{forward_lean}`SSet.functorsInverting W E` on the maps sending {lean}`W` to equivalences (HA
+Definition 1.3.4.1).
 
-The first condition says exactly that every composite of `f` with a map to a quasicategory sends
-`W` to equivalences, as it must for precomposition to land in `SSet.functorsInverting W E`; for a
-quasicategory `D` it says that `f` sends `W` to equivalences
-(`SSet.Edge.isEquivalence_iff_isIso_homotopyCategoryHomMk`). -/
+The first condition says exactly that every composite of {lean}`f` with a map to a quasicategory
+sends {lean}`W` to equivalences, as it must for precomposition to land in
+{forward_lean}`SSet.functorsInverting W E`; for a quasicategory {lean}`D` it says that {lean}`f`
+sends {lean}`W` to equivalences ({name}`SSet.Edge.isEquivalence_iff_isIso_homotopyCategoryHomMk`).
+-/
 structure IsLocalization (f : C ⟶ D) (W : Set (C _⦋1⦌)) : Prop where
   isIso_homotopyCategoryHomMk_map : ∀ w ∈ W, IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))
   isCategoricalEquivalence (E : SSet.{u}) [Quasicategory E] :
@@ -421,18 +445,19 @@ universe v₁ u₁
 
 variable {A B : Type u₁} [Category.{v₁} A] [Category.{v₁} B] {X : SSet.{max u₁ v₁}}
 
-/-- A localization of the nerve of `A` at the maps of a class `W`, with quasicategory target,
-sends the edge of every map of `W` to an equivalence. -/
+/-- A localization of the nerve of {lean}`A` at the maps of a class {lean}`W`, with quasicategory
+target, sends the edge of every map of {lean}`W` to an equivalence. -/
 lemma isEquivalence_edgeMk_map [Quasicategory X] {W : MorphismProperty A} {L : nerve A ⟶ X}
     (hL : IsLocalization L {e | W e.hom}) {a b : A} {f : a ⟶ b} (hf : W f) :
     ((nerve.edgeMk f).map L).IsEquivalence :=
   -- Both edges are the image under `L` of the edge `mk₁ f` of the nerve.
   (Edge.isEquivalence_iff_of_edge_eq (by rfl)).1 (hL.isEquivalence_map (nerve.edgeMk f).edge hf)
 
-/-- A functor `F : B ⥤ A` sending a class `W'` of maps of `B` into a class `W`, followed by a
-localization `L` of the nerve of `A` at `W` with quasicategory target, sends every edge of `W'` to
-an equivalence. This is the input of `SSet.IsLocalization.exists_factorization_up_to_equivalence`
-for factoring `nerveMap F ≫ L` through a localization of the nerve of `B` at `W'`. -/
+/-- A functor {lean}`F : B ⥤ A` sending a class {lean}`W'` of maps of {lean}`B` into a class
+{lean}`W`, followed by a localization {lean}`L` of the nerve of {lean}`A` at {lean}`W` with
+quasicategory target, sends every edge of {lean}`W'` to an equivalence. This is the input of
+{forward}`SSet.IsLocalization.exists_factorization_up_to_equivalence` for factoring
+{lean}`nerveMap F ≫ L` through a localization of the nerve of {lean}`B` at {lean}`W'`. -/
 lemma isEquivalence_map_nerveMap_comp [Quasicategory X] {W : MorphismProperty A}
     {L : nerve A ⟶ X} (hL : IsLocalization L {e | W e.hom}) (F : B ⥤ A)
     {W' : MorphismProperty B} (hF : W' ≤ W.inverseImage F) :
@@ -468,10 +493,10 @@ theorem of_iso {f : C ⟶ D} (hf : IsLocalization f W) {C' D' : SSet.{u}}
     rw [Set.forall_mem_image]
     exact forall₂_congr fun w _ ↦ key w
 
-/-- Localization is invariant under isomorphisms of the source and target, with the marked edges
-of the new source described as a preimage: if `g` is a localization of `C` at `W` and
-`i.inv ≫ g ≫ j.hom = f`, then `f` is a localization of `C'` at the edges that `i.inv` sends into
-`W`. -/
+/-- Localization is invariant under isomorphisms of the source and target, with the marked edges of
+the new source described as a preimage: if {lean}`g` is a localization of {lean}`C` at {lean}`W` and
+{lean}`i.inv ≫ g ≫ j.hom = f`, then {lean}`f` is a localization of {lean}`C'` at the edges that
+{lean}`i.inv` sends into {lean}`W`. -/
 theorem of_iso_preimage {g : C ⟶ D} (hg : IsLocalization g W) {C' D' : SSet.{u}}
     (i : C ≅ C') (j : D ≅ D') {f : C' ⟶ D'} (hf : i.inv ≫ g ≫ j.hom = f) :
     IsLocalization f (i.inv.app _ ⁻¹' W) := by
@@ -480,8 +505,9 @@ theorem of_iso_preimage {g : C ⟶ D} (hg : IsLocalization g W) {C' D' : SSet.{u
     (Iso.inv_hom_id_app_apply i _)]
   exact hg.of_iso i j
 
-/-- **Invariance under categorical equivalences of the target**: for a categorical equivalence
-`g : D ⟶ D'` of quasicategories, `f ≫ g` is a localization of `C` at `W` exactly when `f` is. -/
+/-- *Invariance under categorical equivalences of the target*: for a categorical equivalence
+$`g : D \longrightarrow D'` of quasicategories, $`f \gg g` is a localization of {lean}`C` at
+{lean}`W` exactly when {lean}`f` is. -/
 theorem comp_iff [Quasicategory D] {D' : SSet.{u}} [Quasicategory D'] {f : C ⟶ D} {g : D ⟶ D'}
     (hg : QCat.IsCategoricalEquivalence (X := ⟨D, inferInstance⟩) (Y := ⟨D', inferInstance⟩)
       (ObjectProperty.homMk g)) :
@@ -498,8 +524,8 @@ theorem comp_iff [Quasicategory D] {D' : SSet.{u}} [Quasicategory D'] {f : C ⟶
       functorsInverting.homMk_precomp_comp f h.isIso_homotopyCategoryHomMk_map g E ▸
         (hg.pre_app E).comp (h.isCategoricalEquivalence E)⟩
 
-/-- Precomposition with `f` factors through the homotopy category of the full subcategory
-of functors inverting `W`. -/
+/-- Precomposition with {lean}`f` factors through the homotopy category of the full subcategory
+of functors inverting {lean}`W`. -/
 private lemma mapHomotopyCategory_pre_app_eq {f : C ⟶ D} (h : IsLocalization f W)
     (E : SSet.{u}) [Quasicategory E] :
     mapHomotopyCategory ((pre f).app E) =
@@ -508,8 +534,9 @@ private lemma mapHomotopyCategory_pre_app_eq {f : C ⟶ D} (h : IsLocalization f
   rw [← functorsInverting.precomp_ι f h.isIso_homotopyCategoryHomMk_map]
   exact mapHomotopyCategory_comp _ _
 
-/-- Precomposition along a localization `f : C ⟶ D` is fully faithful from `ho Fun(D, E)` to
-`ho Fun(C, E)`, where `E` is a quasicategory and `C` and `D` are arbitrary simplicial sets. -/
+/-- Precomposition along a localization $`f : C \longrightarrow D` is fully faithful from
+$`\operatorname{ho}(\operatorname{Fun}(D, E))` to $`\operatorname{ho}(\operatorname{Fun}(C, E))`,
+where {lean}`E` is a quasicategory and {lean}`C` and {lean}`D` are arbitrary simplicial sets. -/
 noncomputable def fullyFaithfulMapHomotopyCategoryPreApp {f : C ⟶ D} (h : IsLocalization f W)
     (E : SSet.{u}) [Quasicategory E] :
     (mapHomotopyCategory ((pre f).app E)).FullyFaithful := by
@@ -541,8 +568,9 @@ theorem iff_of_isEquivalence {f g : C ⟶ D}
   ⟨fun hf ↦ hf.of_isEquivalence α hα, fun hg ↦ hg.of_isEquivalence hα.invStruct.inv
     hα.invStruct.invStructInv.isEquivalence⟩
 
-/-- Every map `C ⟶ E` into a quasicategory `E` that inverts the marked edges factors through a
-localization `f : C ⟶ D`, up to an equivalence edge. No fibrancy assumption on `D` is needed. -/
+/-- Every map $`C \longrightarrow E` into a quasicategory {lean}`E` that inverts the marked edges
+factors through a localization $`f : C \longrightarrow D`, up to an equivalence edge. No fibrancy
+assumption on {lean}`D` is needed. -/
 theorem exists_factorization_up_to_equivalence {f : C ⟶ D} (hf : IsLocalization f W)
     {E : SSet.{u}} [Quasicategory E]
     (g : C ⟶ E) (hg : ∀ w ∈ W, ((Edge.mk' w).map g).IsEquivalence) :
@@ -562,10 +590,10 @@ theorem exists_factorization_up_to_equivalence {f : C ⟶ D} (hf : IsLocalizatio
   exact ⟨h, (e.map (functorsInverting W E).ι).ofEq hsrc htgt,
     (Edge.isEquivalence_ofEq_iff _ _).2 (he.map _)⟩
 
-/-- **Enlarging the marked edges.** A localization `f` of `C` at `W` is also a localization of `C`
-at every larger set `W'` of edges that `f` sends to isomorphisms of `ho D`: a map to a
-quasicategory inverting `W` factors through `f` up to an equivalence edge, so it inverts `W'`
-too. -/
+/-- *Enlarging the marked edges.* A localization {lean}`f` of {lean}`C` at {lean}`W` is also a
+localization of {lean}`C` at every larger set {lean}`W'` of edges that {lean}`f` sends to
+isomorphisms of $`\operatorname{ho}(D)`: a map to a quasicategory inverting {lean}`W` factors
+through {lean}`f` up to an equivalence edge, so it inverts {lean}`W'` too. -/
 theorem of_subset {f : C ⟶ D} (hf : IsLocalization f W) {W' : Set (C _⦋1⦌)} (hWW' : W ⊆ W')
     (hW' : ∀ w ∈ W', IsIso (HomotopyCategory.homMk ((Edge.mk' w).map f))) :
     IsLocalization f W' := by
@@ -585,7 +613,8 @@ section HomotopyCategory
 variable {f : C ⟶ D} (h : IsLocalization f W) (A : Type u) [Category.{u} A]
 include h
 
-/-- Two functors `ho D ⥤ ho (N A)` are isomorphic as soon as their composites with `ho f` are. -/
+/-- Two functors $`\operatorname{ho}(D) \to \operatorname{ho}(N(A))` are isomorphic as soon as their
+composites with $`\operatorname{ho}(f)` are. -/
 private lemma nonempty_iso_of_nonempty_iso_comp
     (F₁ F₂ : D.HomotopyCategory ⥤ (nerve A).HomotopyCategory)
     (α : Nonempty (mapHomotopyCategory f ⋙ F₁ ≅ mapHomotopyCategory f ⋙ F₂)) :
@@ -603,8 +632,9 @@ private lemma nonempty_iso_of_nonempty_iso_comp
   exact ⟨(ΘD.objObjPreimageIso F₁).symm ≪≫ ΘD.mapIso (M.preimageIso (ΘC.preimageIso β)) ≪≫
     ΘD.objObjPreimageIso F₂⟩
 
-/-- Every functor `ho C ⥤ ho (N A)` inverting the classes of `W` is isomorphic to the composite of
-`ho f` with a functor `ho D ⥤ ho (N A)`. -/
+/-- Every functor $`\operatorname{ho}(C) \to \operatorname{ho}(N(A))` inverting the classes of
+{lean}`W` is isomorphic to the composite of $`\operatorname{ho}(f)` with a functor
+$`\operatorname{ho}(D) \to \operatorname{ho}(N(A))`. -/
 private lemma exists_nonempty_iso_comp (F : C.HomotopyCategory ⥤ (nerve A).HomotopyCategory)
     (hF : (MorphismProperty.ofHoms fun w : W ↦
       HomotopyCategory.homMk (Edge.mk' (w : C _⦋1⦌))).IsInvertedBy F) :
@@ -629,9 +659,10 @@ private lemma exists_nonempty_iso_comp (F : C.HomotopyCategory ⥤ (nerve A).Hom
     exact (mapHomotopyCategory_comp f k).symm
   · rw [ihomHoFunctor_obj_mk_ihomObj₀Equiv_symm]
 
-/-- **The homotopy category of a localization.** If `f : C ⟶ D` is a localization of `C` at `W`,
-then the induced functor of homotopy categories `ho C ⥤ ho D` is a localization of categories at
-the classes of the edges of `W`. -/
+/-- *The homotopy category of a localization.* If $`f : C \longrightarrow D` is a localization of
+{lean}`C` at {lean}`W`, then the induced functor of homotopy categories
+$`\operatorname{ho}(C) \to \operatorname{ho}(D)` is a localization of categories at the classes of
+the edges of {lean}`W`. -/
 theorem isLocalization_mapHomotopyCategory :
     (mapHomotopyCategory f).IsLocalization
       (MorphismProperty.ofHoms fun w : W ↦ HomotopyCategory.homMk (Edge.mk' (w : C _⦋1⦌))) := by
@@ -662,9 +693,9 @@ end HomotopyCategory
 
 end IsLocalization
 
-/-- The identity of a simplicial set `D` is a localization of `D` at any set `W` of edges that are
-invertible in `ho D`, for instance at the equivalences of a quasicategory `D`
-(`SSet.Edge.IsEquivalence.isIso_homotopyCategoryHomMk`). -/
+/-- The identity of a simplicial set {lean}`D` is a localization of {lean}`D` at any set {lean}`W`
+of edges that are invertible in $`\operatorname{ho}(D)`, for instance at the equivalences of a
+quasicategory {lean}`D` ({name}`SSet.Edge.IsEquivalence.isIso_homotopyCategoryHomMk`). -/
 theorem isLocalization_id (W : Set (D _⦋1⦌))
     (hW : ∀ w ∈ W, IsIso (HomotopyCategory.homMk (Edge.mk' w))) :
     IsLocalization (𝟙 D) W := by

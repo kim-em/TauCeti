@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import TauCeti.AlgebraicTopology.Quasicategory.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the two homotopy categories of a quasicategory
@@ -20,37 +23,37 @@ In particular an edge is an equivalence exactly when its class in the generators
 homotopy category is invertible. This is the form needed when using comparison functors out
 of that homotopy category, for example for the differential graded nerve. The class of an
 equivalence is invertible in any simplicial set
-(`SSet.Edge.IsEquivalence.isIso_homotopyCategoryHomMk`).
+({forward}`SSet.Edge.IsEquivalence.isIso_homotopyCategoryHomMk`).
 
 The comparison also describes the generators-and-relations homotopy category of a quasicategory
 directly: every morphism between two vertices is the class of an edge
-(`SSet.HomotopyCategory.homMk_surjective`), two edges have the same class exactly when a
-`2`-simplex exhibits one as a composite of the identity and the other
-(`SSet.HomotopyCategory.homMk_eq_homMk_iff`), the class of an edge is the composite of the classes
-of two others exactly when a `2`-simplex exhibits it as their composite
-(`SSet.HomotopyCategory.homMk_comp_homMk_eq_iff`), and two vertices are isomorphic exactly when an
-equivalence joins them (`SSet.HomotopyCategory.nonempty_iso_mk_iff`). Consequently a map into a
-quasicategory is essentially surjective on homotopy categories exactly when every vertex of the
-target is joined by an equivalence to a vertex of the image
-(`SSet.essSurj_mapHomotopyCategory_iff`).
+({forward}`SSet.HomotopyCategory.homMk_surjective`), two edges have the same class exactly when a
+$`2`-simplex exhibits one as a composite of the identity and the other
+({forward}`SSet.HomotopyCategory.homMk_eq_homMk_iff`), the class of an edge is the composite of the
+classes of two others exactly when a $`2`-simplex exhibits it as their composite
+({forward}`SSet.HomotopyCategory.homMk_comp_homMk_eq_iff`), and two vertices are isomorphic exactly
+when an equivalence joins them ({forward}`SSet.HomotopyCategory.nonempty_iso_mk_iff`). Consequently
+a map into a quasicategory is essentially surjective on homotopy categories exactly when every
+vertex of the target is joined by an equivalence to a vertex of the image
+({forward}`SSet.essSurj_mapHomotopyCategory_iff`).
 
-For arbitrary simplicial sets, two edges with the same underlying `1`-simplex have the same class
+For arbitrary simplicial sets, two edges with the same underlying $`1`-simplex have the same class
 up to identifications of their endpoints
-(`SSet.HomotopyCategory.congr_eqToHom_comp_homMk_comp_eqToHom`), and the induced functors of
-homotopy categories preserve identities and composition
-(`SSet.mapHomotopyCategory_id`, `SSet.mapHomotopyCategory_comp`). The image of a degenerate edge
-has invertible class (`SSet.Edge.isIso_homotopyCategoryHomMk_map_mk'_σ_zero`), and the image of an
-edge `(a, b)` of a product has invertible class as soon as the images of `(a, σ₀ y₀)` and
-`(σ₀ x₁, b)` do, as it is their composite
-(`SSet.Edge.isIso_homotopyCategoryHomMk_map_mk'_tensor`).
+({forward}`SSet.HomotopyCategory.congr_eqToHom_comp_homMk_comp_eqToHom`), and the induced functors
+of homotopy categories preserve identities and composition ({forward}`SSet.mapHomotopyCategory_id`,
+{forward}`SSet.mapHomotopyCategory_comp`). The image of a degenerate edge has invertible class
+({forward}`SSet.Edge.isIso_homotopyCategoryHomMk_map_mk'_σ_zero`), and the image of an edge
+$`(a, b)` of a product has invertible class as soon as the images of $`(a, \sigma_0 y_0)` and
+$`(\sigma_0 x_1, b)` do, as it is their composite
+({forward}`SSet.Edge.isIso_homotopyCategoryHomMk_map_mk'_tensor`).
 
-For an arbitrary simplicial-set map, `SSet.HomotopyCategory.edgeClass` represents the image of
-an edge with endpoints transported by equalities; its congruence and composition lemmas do not
+For an arbitrary simplicial-set map, {forward}`SSet.HomotopyCategory.edgeClass` represents the image
+of an edge with endpoints transported by equalities; its congruence and composition lemmas do not
 require a quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.3 and §1.2.4.
+* J. Lurie, _Higher Topos Theory_, §1.2.3 and §1.2.4.
 -/
 
 public section
@@ -172,7 +175,7 @@ lemma IsEquivalence.isIso_homotopyCategoryHomMk {X : SSet.{u}} {x y : X _⦋0⦌
     (HomotopyCategory.homMk_comp_homMk he.invStruct.homInvId).trans (HomotopyCategory.homMk_id x),
     (HomotopyCategory.homMk_comp_homMk he.invStruct.invHomId).trans (HomotopyCategory.homMk_id y)⟩
 
-/-- In any simplicial set, two edges with the same underlying `1`-simplex have classes in the
+/-- In any simplicial set, two edges with the same underlying $`1`-simplex have classes in the
 homotopy category that are isomorphisms together. -/
 lemma isIso_homotopyCategoryHomMk_iff_of_edge_eq {X : SSet.{u}} {x₀ x₁ y₀ y₁ : X _⦋0⦌}
     {e : X.Edge x₀ x₁} {e' : X.Edge y₀ y₁} (h : e.edge = e'.edge) :
@@ -192,15 +195,17 @@ lemma isIso_homotopyCategoryHomMk_map_mk'_σ_zero {X Z : SSet.{u}} (φ : X ⟶ Z
   infer_instance
 
 open MonoidalCategory in
-/-- In the homotopy category, the image under a map `φ : X ⊗ Y ⟶ Z` of an edge `(a, b)` of a
-product is invertible as soon as the images of `(a, σ₀ y₀)` and `(σ₀ x₁, b)` are, where `y₀` is the
-source of `b` and `x₁` the target of `a`: the `2`-simplex `(σ₁ a, σ₀ b)` exhibits `(a, b)` as the
-composite of these two edges.
+/-- In the homotopy category, the image under a map $`\varphi : X \otimes Y \longrightarrow Z` of an
+edge $`(a, b)` of a product is invertible as soon as the images of $`(a, \sigma_0 y_0)` and
+$`(\sigma_0 x_1, b)` are, where $`y_0` is the source of {lean}`b` and $`x_1` the target of
+{lean}`a`: the $`2`-simplex $`(\sigma_1 a, \sigma_0 b)` exhibits $`(a, b)` as the composite of these
+two edges.
 
 The decomposition follows Mathlib's
-`SSet.Truncated.HomotopyCategory.BinaryProduct.inverse_map_mkHom_homMk_homMk` for `2`-truncated
-simplicial sets, which composes the same two edges through `SSet.Truncated.Edge.CompStruct.tensor`
-of `CompStruct.compId` and `CompStruct.idComp`. -/
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.HoFunctorMonoidal")}`SSet.Truncated.HomotopyCategory.BinaryProduct.inverse_map_mkHom_homMk_homMk`
+for $`2`-truncated simplicial sets, which composes the same two edges through
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.HoFunctorMonoidal")}`SSet.Truncated.Edge.CompStruct.tensor`
+of {name}`CompStruct.compId` and {name}`CompStruct.idComp`. -/
 lemma isIso_homotopyCategoryHomMk_map_mk'_tensor {X Y Z : SSet.{u}} (φ : X ⊗ Y ⟶ Z)
     (a : X _⦋1⦌) (b : Y _⦋1⦌)
     (h₁ : IsIso (HomotopyCategory.homMk
@@ -239,8 +244,9 @@ namespace SSet.HomotopyCategory
 
 variable {Q Q' T : SSet.{u}}
 
-/-- For a map `q : Q ⟶ T` and an edge `η` of `Q`, the class of `q η` in the homotopy category of
-`T`, as a morphism between any two vertices equal to the endpoints of `q η`. -/
+/-- For a map $`q : Q \longrightarrow T` and an edge {lean}`η` of {lean}`Q`, the class of $`q \eta`
+in the homotopy category of {lean}`T`, as a morphism between any two vertices equal to the endpoints
+of $`q \eta`. -/
 noncomputable def edgeClass (q : Q ⟶ T) {a b : Q _⦋0⦌} (η : Q.Edge a b) {z z' : T _⦋0⦌}
     (h : q.app _ a = z) (h' : q.app _ b = z') : mk z ⟶ mk z' :=
   homMk (Edge.mk (q.app _ η.edge) (by rw [← h, ← δ_naturality_apply, η.src_eq])
@@ -252,7 +258,7 @@ lemma edgeClass_eq_homMk (q : Q ⟶ T) {a b : Q _⦋0⦌} (η : Q.Edge a b) {z z
     edgeClass q η h h' = homMk ((η.map q).ofEq h h') :=
   (rfl)
 
-/-- `SSet.HomotopyCategory.edgeClass q η` depends only on the edge `q η`. -/
+/-- {lean}`SSet.HomotopyCategory.edgeClass q η` depends only on the edge $`q \eta`. -/
 lemma edgeClass_congr {q : Q ⟶ T} {q' : Q' ⟶ T} {a b : Q _⦋0⦌} {a' b' : Q' _⦋0⦌}
     {η : Q.Edge a b} {η' : Q'.Edge a' b'} {z z' : T _⦋0⦌}
     (h₀ : q.app _ a = z) (h₁ : q.app _ b = z') (h₀' : q'.app _ a' = z) (h₁' : q'.app _ b' = z')
@@ -260,7 +266,7 @@ lemma edgeClass_congr {q : Q ⟶ T} {q' : Q' ⟶ T} {a b : Q _⦋0⦌} {a' b' : 
     edgeClass q η h₀ h₁ = edgeClass q' η' h₀' h₁' := by
   simp only [edgeClass, h]
 
-/-- If `q η` is degenerate, its class is an identity. -/
+/-- If $`q \eta` is degenerate, its class is an identity. -/
 lemma edgeClass_eq_id (q : Q ⟶ T) {a b : Q _⦋0⦌} {η : Q.Edge a b} {z : T _⦋0⦌}
     (h : q.app _ a = z) (h' : q.app _ b = z) (e : q.app _ η.edge = T.σ 0 z) :
     edgeClass q η h h' = 𝟙 _ := by
@@ -297,7 +303,7 @@ lemma homMk_surjective : Function.Surjective (homMk : X.Edge x y → (mk x ⟶ m
   exact ⟨Edge.ofTruncated e, (toHomotopyCategory_map_homMk_toTruncated _).symm.trans hψ⟩
 
 /-- In a quasicategory, two edges with the same endpoints have the same class in the homotopy
-category exactly when a `2`-simplex exhibits the second as a composite of the identity and the
+category exactly when a $`2`-simplex exhibits the second as a composite of the identity and the
 first. -/
 lemma homMk_eq_homMk_iff (e e' : X.Edge x y) :
     homMk e = homMk e' ↔ Nonempty (Edge.CompStruct (.id x) e e') := by
@@ -312,8 +318,9 @@ lemma homMk_eq_homMk_iff (e e' : X.Edge x y) :
         (Truncated.HomotopyCategory₂.homMk_eq_iff_homotopicR.2 ⟨h.toTruncated⟩)).trans
         (toHomotopyCategory_map_homMk_toTruncated e'))
 
-/-- In a quasicategory, the class of an edge `g` is the composite of the classes of `e` and `f`
-exactly when a `2`-simplex exhibits `g` as a composite of `e` and `f`. -/
+/-- In a quasicategory, the class of an edge {lean}`g` is the composite of the classes of {lean}`e`
+and {lean}`f` exactly when a $`2`-simplex exhibits {lean}`g` as a composite of {lean}`e` and
+{lean}`f`. -/
 lemma homMk_comp_homMk_eq_iff {z : X _⦋0⦌} (e : X.Edge x y) (f : X.Edge y z) (g : X.Edge x z) :
     homMk e ≫ homMk f = homMk g ↔ Nonempty (Edge.CompStruct e f g) := by
   refine ⟨fun h ↦ ?_, fun ⟨h⟩ ↦ homMk_comp_homMk h⟩
@@ -339,7 +346,7 @@ namespace SSet
 
 namespace HomotopyCategory
 
-/-- Two edges with the same underlying `1`-simplex have the same class in the homotopy category,
+/-- Two edges with the same underlying $`1`-simplex have the same class in the homotopy category,
 up to identifications of their endpoints. -/
 lemma congr_eqToHom_comp_homMk_comp_eqToHom {V : SSet.{u}} {a b : V.HomotopyCategory}
     {x y x' y' : V _⦋0⦌} (e : Edge x y) (e' : Edge x' y') (h : e.edge = e'.edge)
@@ -371,8 +378,9 @@ lemma Edge.exists_compStruct {X : SSet.{u}} [Quasicategory X] {x y z : X _⦋0�
     (HomotopyCategory.homMk e ≫ HomotopyCategory.homMk f)
   exact ⟨g, (HomotopyCategory.homMk_comp_homMk_eq_iff _ _ _).1 hg.symm⟩
 
-/-- A map `f : X ⟶ Y` to a quasicategory is essentially surjective on homotopy categories exactly
-when every vertex of `Y` is joined by an equivalence to a vertex in the image of `f`. -/
+/-- A map $`f : X \longrightarrow Y` to a quasicategory is essentially surjective on homotopy
+categories exactly when every vertex of {lean}`Y` is joined by an equivalence to a vertex in the
+image of {lean}`f`. -/
 lemma essSurj_mapHomotopyCategory_iff {X Y : SSet.{u}} [Quasicategory Y] (f : X ⟶ Y) :
     (mapHomotopyCategory f).EssSurj ↔
       ∀ y : Y _⦋0⦌, ∃ (x : X _⦋0⦌) (e : Edge (f.app _ x) y), e.IsEquivalence := by

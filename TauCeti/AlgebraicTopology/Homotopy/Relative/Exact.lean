@@ -7,64 +7,73 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Compression
 public import TauCeti.Topology.Homotopy.Cube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact homotopy sequence of a based pair
 
-Let `X = (X, A, a₀)` be a based pair and let `n` be the cardinality of the index type `N`. This
-file constructs the map `j : π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀)` and proves that the sequence of
-pointed sets
+Let $`X = (X, A, a_0)` be a based pair and let $`n` be the cardinality of the index type $`N`. This
+file constructs the map $`j : \pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)` and proves that the
+sequence of pointed sets
 
-`π_{n+1}(A, a₀) → π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀) → π_n(A, a₀) → π_n(X, a₀)`
+$`\pi_{n+1}(A, a_0) \to \pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0) \to \pi_n(X, a_0)`
 
-is exact at its three middle terms, for every `N`. Here the first and last maps are induced by
-the inclusion `A ↪ X`, and the third is `TauCeti.RelHomotopyGroup.boundary`. Exactness of a
-sequence of pointed sets `f`, `g` means that the elements sent by `g` to the distinguished point
-are exactly the image of `f`.
+is exact at its three middle terms, for every $`N`. Here the first and last maps are induced by the
+inclusion $`A \hookrightarrow X`, and the third is {name}`TauCeti.RelHomotopyGroup.boundary`.
+Exactness of a sequence of pointed sets $`f`, $`g` means that the elements sent by $`g` to the
+distinguished point are exactly the image of $`f`.
 
-The absolute group `π_{n+1}(X, a₀)` is Mathlib's `HomotopyGroup (Option N) X a₀`, whose cube
-`I^(Option N)` is the relative cube `I × I^N` with the coordinate `none` as the distinguished first
-direction (`TauCeti.piOptionEquivProdHomeomorph`, `Cube.boundary_option_iff`). The map `j` regards
-an absolute cube as a relative one.
+The absolute group $`\pi_{n+1}(X, a_0)` is Mathlib's {name}`HomotopyGroup` with index type
+$`\operatorname{Option}(N)`, whose cube $`I^{\operatorname{Option}(N)}` is the relative cube
+$`I \times I^N` with the coordinate {name}`none` as the distinguished first direction
+({name}`TauCeti.piOptionEquivProdHomeomorph`, {name}`Cube.boundary_option_iff`). The map $`j`
+regards an absolute cube as a relative one.
 
-Since `N` is arbitrary (and may be empty), the three statements cover every term of the long exact
+Since $`N` is arbitrary (and may be empty), the three statements cover every term of the long exact
 sequence
 
-`⋯ → π_{n+1}(X, A) → π_n(A) → π_n(X) → π_n(X, A) → ⋯ → π_1(X, A) → π_0(A) → π_0(X)`
+$`\cdots \to \pi_{n+1}(X, A) \to \pi_n(A) \to \pi_n(X) \to \pi_n(X, A) \to \cdots \to \pi_1(X, A) \to \pi_0(A) \to \pi_0(X)`
 
-of pointed sets. To chain two consecutive degrees, the group `π_n(X, a₀)` receiving the inclusion
-from `π_n(A, a₀)` (modelled on `I^N`) is matched with the source of `j` (modelled on `I^(Option M)`
-for an index type `M` with `Option M ≃ N`) by reindexing the cube along
-`HomotopyGroup.congrEquiv`.
+of pointed sets. To chain two consecutive degrees, the group $`\pi_n(X, a_0)` receiving the
+inclusion from $`\pi_n(A, a_0)` (modelled on $`I^N`) is matched with the source of $`j` (modelled on
+$`I^{\operatorname{Option}(M)}` for an index type $`M` with {forward_lean}`Option M ≃ N`) by
+reindexing the cube along
+{name (scope := "TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace")}`HomotopyGroup.congrEquiv`.
 
 ## Implementation notes
 
-The three exactness proofs are the standard cube manipulations of Hatcher, *Algebraic Topology*,
+The three exactness proofs are the standard cube manipulations of Hatcher, _Algebraic Topology_,
 Theorem 4.3.
 
-* At `π_n(A)`: a relative cube is literally a null-homotopy in `X` of its face in `A`, and
+* At $`\pi_n(A)`: a relative cube is literally a null-homotopy in $`X` of its face in $`A`, and
   conversely.
-* At `π_{n+1}(X, A)`: if the face of a relative cube `p` is null-homotopic in `A`, glue that
-  null-homotopy in front of `p` along the distinguished direction. Shrinking the glued part gives
-  a homotopy through relative cubes from `p` to a cube whose distinguished face is constant, that
+* At $`\pi_{n+1}(X, A)`: if the face of a relative cube $`p` is null-homotopic in $`A`, glue that
+  null-homotopy in front of $`p` along the distinguished direction. Shrinking the glued part gives
+  a homotopy through relative cubes from $`p` to a cube whose distinguished face is constant, that
   is, to an absolute cube.
-* At `π_{n+1}(X)`: by the compression criterion
-  (`TauCeti.RelGenLoop.exists_homotopicRel_of_homotopic_const`), an absolute cube that is
-  trivial as a relative cube is homotopic, relative to the boundary, to a cube in `A`.
+* At $`\pi_{n+1}(X)`: by the compression criterion
+  ({name}`TauCeti.RelGenLoop.exists_homotopicRel_of_homotopic_const`), an absolute cube that is
+  trivial as a relative cube is homotopic, relative to the boundary, to a cube in $`A`.
 
 ## Main declarations
 
-* `TauCeti.RelGenLoop.ofGenLoop`, `TauCeti.RelHomotopyGroup.ofHomotopyGroup`: the map
-  `π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀)`, natural by `TauCeti.RelHomotopyGroup.map_ofHomotopyGroup`.
-* `TauCeti.RelHomotopyGroup.mem_range_homotopyGroupMap_iff`: exactness at `π_{n+1}(X, a₀)`.
-* `TauCeti.RelHomotopyGroup.mem_range_ofHomotopyGroup_iff`: exactness at `π_{n+1}(X, A, a₀)`.
-* `TauCeti.RelHomotopyGroup.mem_range_boundary_iff`: exactness at `π_n(A, a₀)`.
-* `TauCeti.RelHomotopyGroup.subsingleton_of_injective_of_surjective`: `π_{n+1}(X, A, a₀)` is
-  trivial when `π_n(A, a₀) → π_n(X, a₀)` is injective and `π_{n+1}(A, a₀) → π_{n+1}(X, a₀)` is
-  surjective, and `TauCeti.RelHomotopyGroup.subsingleton_of_subsingleton_homotopyGroup` in
-  particular when `π_n(A, a₀)` and `π_{n+1}(X, a₀)` are trivial.
-* `TauCeti.RelHomotopyGroup.surjective_ofHomotopyGroup_of_subsingleton`: every class of
-  `π_{n+1}(X, A, a₀)` comes from `π_{n+1}(X, a₀)` when `π_n(A, a₀)` is trivial.
+* {forward}`TauCeti.RelGenLoop.ofGenLoop`, {forward}`TauCeti.RelHomotopyGroup.ofHomotopyGroup`: the
+  map $`\pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)`, natural by
+  {forward}`TauCeti.RelHomotopyGroup.map_ofHomotopyGroup`.
+* {forward}`TauCeti.RelHomotopyGroup.mem_range_homotopyGroupMap_iff`: exactness at
+  $`\pi_{n+1}(X, a_0)`.
+* {forward}`TauCeti.RelHomotopyGroup.mem_range_ofHomotopyGroup_iff`: exactness at
+  $`\pi_{n+1}(X, A, a_0)`.
+* {forward}`TauCeti.RelHomotopyGroup.mem_range_boundary_iff`: exactness at $`\pi_n(A, a_0)`.
+* {forward}`TauCeti.RelHomotopyGroup.subsingleton_of_injective_of_surjective`:
+  $`\pi_{n+1}(X, A, a_0)` is trivial when $`\pi_n(A, a_0) \to \pi_n(X, a_0)` is injective and
+  $`\pi_{n+1}(A, a_0) \to \pi_{n+1}(X, a_0)` is surjective, and
+  {forward}`TauCeti.RelHomotopyGroup.subsingleton_of_subsingleton_homotopyGroup` in particular when
+  $`\pi_n(A, a_0)` and $`\pi_{n+1}(X, a_0)` are trivial.
+* {forward}`TauCeti.RelHomotopyGroup.surjective_ofHomotopyGroup_of_subsingleton`: every class of
+  $`\pi_{n+1}(X, A, a_0)` comes from $`\pi_{n+1}(X, a_0)` when $`\pi_n(A, a_0)` is trivial.
 -/
 
 public section
@@ -82,9 +91,9 @@ namespace RelGenLoop
 
 /-! ### Absolute cubes as relative cubes -/
 
-/-- An absolute generalized loop `I^(Option N) → X` at the basepoint, regarded as a relative cube
-`I × I^N → X` with the coordinate `none` as the distinguished first direction. Its face
-`{0} × I^N` is constant at the basepoint. -/
+/-- An absolute generalized loop {forward_lean}`I^(Option N) → X` at the basepoint, regarded as a
+relative cube $`I \times I^N \to X` with the coordinate {name}`none` as the distinguished first
+direction. Its face $`\{0\} \times I^N` is constant at the basepoint. -/
 def ofGenLoop (γ : Ω^ (Option N) X.pair.fst (X.pair.map X.basepoint)) : RelGenLoop N X :=
   mk ((γ : C(I^(Option N), X.pair.fst)).comp
       (piOptionEquivProdHomeomorph fun _ : Option N => I).symm.toContinuousMap)
@@ -140,9 +149,10 @@ theorem Homotopic.ofGenLoop {γ δ : Ω^ (Option N) X.pair.fst (X.pair.map X.bas
         have hb := piOptionEquivProdHomeomorph_symm_mem_boundary (Cube.mk_mem_prodBoundary h)
         exact (F.eq_fst r hb).trans (γ.property _ hb) }) h
 
-/-! ### Exactness at `π_n(A)` -/
+/-! ### Exactness at $`\pi_n(A)` -/
 
-/-- A relative cube is a null-homotopy in `X`, relative to the boundary, of its face in `A`. -/
+/-- A relative cube is a null-homotopy in {lean}`X`, relative to the boundary, of its face in $`A`.
+-/
 theorem homotopic_map_boundary_const (p : RelGenLoop N X) :
     GenLoop.Homotopic (GenLoop.map X.pair.map.hom rfl (boundary p)) GenLoop.const :=
   ⟨{ toContinuousMap := p
@@ -151,7 +161,8 @@ theorem homotopic_map_boundary_const (p : RelGenLoop N X) :
      prop' r t ht := by
        simp [apply_of_mem_boundary _ _ ht] }⟩
 
-/-- A generalized loop in `A` that is null-homotopic in `X` is the face of a relative cube. -/
+/-- A generalized loop in $`A` that is null-homotopic in {lean}`X` is the face of a relative cube.
+-/
 theorem exists_boundary_eq {β : Ω^ N X.pair.snd X.basepoint}
     (h : GenLoop.Homotopic (GenLoop.map X.pair.map.hom rfl β) GenLoop.const) :
     ∃ p : RelGenLoop N X, boundary p = β := by
@@ -166,7 +177,7 @@ theorem exists_boundary_eq {β : Ω^ N X.pair.snd X.basepoint}
     rw [boundary_apply_eq_iff]
     simp
 
-/-! ### Exactness at `π_{n+1}(X, A)` -/
+/-! ### Exactness at $`\pi_{n+1}(X, A)` -/
 
 section Glue
 
@@ -174,9 +185,9 @@ variable (p : RelGenLoop N X)
   (G : (boundary p : C(I^N, X.pair.snd)).HomotopyRel
     (GenLoop.const : Ω^ N X.pair.snd X.basepoint) (Cube.boundary N))
 
-/-- The relative cube `p` with a null-homotopy `G` of its face glued in front of it: a map
-`[-1, 1] × I^N → X` (extended to `ℝ × I^N`), equal to `G` reversed on `[-1, 0]` and to `p` on
-`[0, 1]`. -/
+/-- The relative cube {lean}`p` with a null-homotopy {lean}`G` of its face glued in front of it: a
+map $`[-1, 1] \times I^N \to X` (extended to $`\mathbb{R} \times I^N`), equal to {lean}`G` reversed
+on $`[-1, 0]` and to {lean}`p` on $`[0, 1]`. -/
 private noncomputable def glue : C(ℝ × (I^N), X.pair.fst) where
   toFun y := if y.1 ≤ 0 then X.pair.map (G (projIcc 0 1 zero_le_one (-y.1), y.2))
     else p (projIcc 0 1 zero_le_one y.1, y.2)
@@ -222,8 +233,8 @@ private theorem glue_neg_one (t : I^N) : glue p G (-1, t) = X.pair.map X.basepoi
 private theorem glue_one (t : I^N) : glue p G (1, t) = X.pair.map X.basepoint := by
   rw [glue_of_pos p G one_pos, projIcc_eq_one.2 le_rfl, apply_one]
 
-/-- The absolute cube obtained by gluing the null-homotopy `G` of the face of `p` in front of
-`p`, reparametrized to unit length. -/
+/-- The absolute cube obtained by gluing the null-homotopy {lean}`G` of the face of {lean}`p` in
+front of {lean}`p`, reparametrized to unit length. -/
 private noncomputable def glueGenLoop : Ω^ (Option N) X.pair.fst (X.pair.map X.basepoint) :=
   ⟨⟨fun y => glue p G ((y none : ℝ) - (1 - y none), fun k => y (some k)), by fun_prop⟩,
     fun y hy => by
@@ -236,8 +247,8 @@ private theorem glueGenLoop_apply (y : I^(Option N)) :
     glueGenLoop p G y = glue p G ((y none : ℝ) - (1 - y none), fun k => y (some k)) :=
   (rfl)
 
-/-- Shrinking the glued null-homotopy is a homotopy through relative cubes from `p` to the
-absolute cube `glueGenLoop p G`. -/
+/-- Shrinking the glued null-homotopy is a homotopy through relative cubes from {lean}`p` to the
+absolute cube {lean}`glueGenLoop p G`. -/
 private theorem homotopic_ofGenLoop_glueGenLoop : Homotopic p (ofGenLoop (glueGenLoop p G)) :=
   homotopic_iff.2
     ⟨{ toFun y := glue p G ((y.2.1 : ℝ) - y.1 * (1 - y.2.1), y.2.2)
@@ -254,7 +265,7 @@ private theorem homotopic_ofGenLoop_glueGenLoop : Homotopic p (ofGenLoop (glueGe
 
 end Glue
 
-/-- If the face of a relative cube is null-homotopic in `A`, the cube is homotopic through
+/-- If the face of a relative cube is null-homotopic in $`A`, the cube is homotopic through
 relative cubes to an absolute cube. -/
 theorem exists_homotopic_ofGenLoop {p : RelGenLoop N X}
     (h : GenLoop.Homotopic (boundary p) GenLoop.const) :
@@ -262,10 +273,10 @@ theorem exists_homotopic_ofGenLoop {p : RelGenLoop N X}
   let ⟨G⟩ := h
   ⟨glueGenLoop p G, homotopic_ofGenLoop_glueGenLoop p G⟩
 
-/-! ### Exactness at `π_{n+1}(X)` -/
+/-! ### Exactness at $`\pi_{n+1}(X)` -/
 
-/-- If the relative cube of an absolute cube `γ` is homotopic through relative cubes to the
-constant cube, then `γ` is homotopic relative to the boundary to a cube in `A`. -/
+/-- If the relative cube of an absolute cube {lean}`γ` is homotopic through relative cubes to the
+constant cube, then {lean}`γ` is homotopic relative to the boundary to a cube in $`A`. -/
 theorem exists_homotopic_map_of_homotopic_const
     {γ : Ω^ (Option N) X.pair.fst (X.pair.map X.basepoint)}
     (h : Homotopic (ofGenLoop γ) const) :
@@ -296,8 +307,8 @@ end RelGenLoop
 
 namespace RelHomotopyGroup
 
-/-- The map `π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀)` regarding an absolute cube as a relative cube,
-where `π_{n+1}(X, a₀)` is modelled on the cube `I^(Option N)`. -/
+/-- The map $`\pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)` regarding an absolute cube as a relative
+cube, where $`\pi_{n+1}(X, a_0)` is modelled on the cube {lean}`I^(Option N)`. -/
 def ofHomotopyGroup :
     HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint) → RelHomotopyGroup N X :=
   Quotient.lift (fun γ => mk (RelGenLoop.ofGenLoop γ)) fun _ _ h =>
@@ -309,14 +320,14 @@ theorem ofHomotopyGroup_mk (γ : Ω^ (Option N) X.pair.fst (X.pair.map X.basepoi
       mk (RelGenLoop.ofGenLoop γ) :=
   (rfl)
 
-/-- The map `π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀)` preserves the distinguished points. -/
+/-- The map $`\pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)` preserves the distinguished points. -/
 @[simp]
 theorem ofHomotopyGroup_one [DecidableEq N] :
     ofHomotopyGroup (1 : HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint)) =
       (default : RelHomotopyGroup N X) := by
   rw [HomotopyGroup.one_def, ofHomotopyGroup_mk, RelGenLoop.ofGenLoop_const, default_eq]
 
-/-- The map `π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀)` is natural in the based pair. -/
+/-- The map $`\pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)` is natural in the based pair. -/
 theorem map_ofHomotopyGroup (f : X ⟶ Y)
     (a : HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint)) :
     map f (ofHomotopyGroup a) =
@@ -326,7 +337,7 @@ theorem map_ofHomotopyGroup (f : X ⟶ Y)
   rw [ofHomotopyGroup_mk, map_mk, RelGenLoop.map_ofGenLoop, HomotopyGroup.map_mk,
     ofHomotopyGroup_mk]
 
-/-- The composite `π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀) → π_n(A, a₀)` is trivial. -/
+/-- The composite $`\pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0)` is trivial. -/
 @[simp]
 theorem boundary_ofHomotopyGroup
     (a : HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint)) :
@@ -335,7 +346,7 @@ theorem boundary_ofHomotopyGroup
   induction a using Quotient.inductionOn
   rw [ofHomotopyGroup_mk, boundary_mk, RelGenLoop.boundary_ofGenLoop]
 
-/-- The composite `π_{n+1}(A, a₀) → π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀)` is trivial. -/
+/-- The composite $`\pi_{n+1}(A, a_0) \to \pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)` is trivial. -/
 @[simp]
 theorem ofHomotopyGroup_homotopyGroupMap
     (a : HomotopyGroup (Option N) X.pair.snd X.basepoint) :
@@ -347,7 +358,7 @@ theorem ofHomotopyGroup_homotopyGroupMap
     rw [RelGenLoop.ofGenLoop_apply, GenLoop.map_apply]
     exact mem_range_self _
 
-/-- The composite `π_{n+1}(X, A, a₀) → π_n(A, a₀) → π_n(X, a₀)` is trivial. -/
+/-- The composite $`\pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0) \to \pi_n(X, a_0)` is trivial. -/
 @[simp]
 theorem homotopyGroupMap_boundary (a : RelHomotopyGroup N X) :
     HomotopyGroup.map X.pair.map.hom rfl (boundary a) =
@@ -356,8 +367,8 @@ theorem homotopyGroupMap_boundary (a : RelHomotopyGroup N X) :
   rw [boundary_mk, HomotopyGroup.map_mk]
   exact Quotient.sound (RelGenLoop.homotopic_map_boundary_const p)
 
-/-- **Exactness at `π_{n+1}(X, a₀)`.** A class in `π_{n+1}(X, a₀)` comes from `π_{n+1}(A, a₀)`
-exactly when it becomes trivial in `π_{n+1}(X, A, a₀)`. -/
+/-- *Exactness at $`\pi_{n+1}(X, a_0)`.* A class in $`\pi_{n+1}(X, a_0)` comes from
+$`\pi_{n+1}(A, a_0)` exactly when it becomes trivial in $`\pi_{n+1}(X, A, a_0)`. -/
 theorem mem_range_homotopyGroupMap_iff
     {a : HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint)} :
     a ∈ range (HomotopyGroup.map X.pair.map.hom rfl) ↔
@@ -368,8 +379,8 @@ theorem mem_range_homotopyGroupMap_iff
   obtain ⟨α, hα⟩ := RelGenLoop.exists_homotopic_map_of_homotopic_const h
   exact ⟨⟦α⟧, (Quotient.sound hα).symm⟩
 
-/-- **Exactness at `π_{n+1}(X, A, a₀)`.** A relative class comes from `π_{n+1}(X, a₀)` exactly
-when its boundary in `π_n(A, a₀)` is trivial. -/
+/-- *Exactness at $`\pi_{n+1}(X, A, a_0)`.* A relative class comes from $`\pi_{n+1}(X, a_0)` exactly
+when its boundary in $`\pi_n(A, a_0)` is trivial. -/
 theorem mem_range_ofHomotopyGroup_iff {a : RelHomotopyGroup N X} :
     a ∈ range ofHomotopyGroup ↔
       boundary a = (⟦GenLoop.const⟧ : HomotopyGroup N X.pair.snd X.basepoint) := by
@@ -379,8 +390,8 @@ theorem mem_range_ofHomotopyGroup_iff {a : RelHomotopyGroup N X} :
   obtain ⟨γ, hγ⟩ := RelGenLoop.exists_homotopic_ofGenLoop (Quotient.exact h)
   exact ⟨⟦γ⟧, (mk_eq_mk.2 hγ).symm⟩
 
-/-- **Exactness at `π_n(A, a₀)`.** A class in `π_n(A, a₀)` is the boundary of a relative class
-exactly when it becomes trivial in `π_n(X, a₀)`. -/
+/-- *Exactness at $`\pi_n(A, a_0)`.* A class in $`\pi_n(A, a_0)` is the boundary of a relative class
+exactly when it becomes trivial in $`\pi_n(X, a_0)`. -/
 theorem mem_range_boundary_iff {b : HomotopyGroup N X.pair.snd X.basepoint} :
     b ∈ range (boundary (X := X)) ↔
       HomotopyGroup.map X.pair.map.hom rfl b =
@@ -390,9 +401,9 @@ theorem mem_range_boundary_iff {b : HomotopyGroup N X.pair.snd X.basepoint} :
   obtain ⟨p, hp⟩ := RelGenLoop.exists_boundary_eq (Quotient.exact h)
   exact ⟨mk p, by rw [boundary_mk, hp]⟩
 
-/-- If the inclusion `A ↪ X` induces an injection `π_n(A, a₀) → π_n(X, a₀)` and a surjection
-`π_{n+1}(A, a₀) → π_{n+1}(X, a₀)`, then the relative homotopy set `π_{n+1}(X, A, a₀)` is
-trivial. -/
+/-- If the inclusion $`A \hookrightarrow X` induces an injection $`\pi_n(A, a_0) \to \pi_n(X, a_0)`
+and a surjection $`\pi_{n+1}(A, a_0) \to \pi_{n+1}(X, a_0)`, then the relative homotopy set
+$`\pi_{n+1}(X, A, a_0)` is trivial. -/
 theorem subsingleton_of_injective_of_surjective
     (hinj : Function.Injective
       (HomotopyGroup.map (N := N) (x := X.basepoint) X.pair.map.hom rfl))
@@ -408,7 +419,7 @@ theorem subsingleton_of_injective_of_surjective
   obtain ⟨d, rfl⟩ := hsurj c
   exact ofHomotopyGroup_homotopyGroupMap d
 
-/-- If `π_n(A, a₀)` and `π_{n+1}(X, a₀)` are trivial, then so is `π_{n+1}(X, A, a₀)`. -/
+/-- If $`\pi_n(A, a_0)` and $`\pi_{n+1}(X, a_0)` are trivial, then so is $`\pi_{n+1}(X, A, a_0)`. -/
 theorem subsingleton_of_subsingleton_homotopyGroup
     (_ : Subsingleton (HomotopyGroup N X.pair.snd X.basepoint))
     (_ : Subsingleton (HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint))) :
@@ -416,8 +427,8 @@ theorem subsingleton_of_subsingleton_homotopyGroup
   subsingleton_of_injective_of_surjective (fun _ _ _ => Subsingleton.elim _ _)
     fun _ => ⟨⟦GenLoop.const⟧, Subsingleton.elim _ _⟩
 
-/-- If `π_n(A, a₀)` is trivial, then every class of `π_{n+1}(X, A, a₀)` comes from
-`π_{n+1}(X, a₀)`. -/
+/-- If $`\pi_n(A, a_0)` is trivial, then every class of $`\pi_{n+1}(X, A, a_0)` comes from
+$`\pi_{n+1}(X, a_0)`. -/
 theorem surjective_ofHomotopyGroup_of_subsingleton
     (_ : Subsingleton (HomotopyGroup N X.pair.snd X.basepoint)) :
     Function.Surjective (ofHomotopyGroup : _ → RelHomotopyGroup N X) :=

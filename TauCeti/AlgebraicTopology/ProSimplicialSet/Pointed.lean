@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Pro.Under
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of pro-simplicial sets
@@ -20,16 +23,16 @@ These supply the basepoints used for levelwise homotopy groups.
 The equivalence is natural in level maps and in reindexing. In particular initial
 reindexing preserves points, including the obstruction to having any point.
 
-Under the equivalence `TauCeti.Pro.underEquivalence Δ[0]` between pro-objects of pointed
-simplicial sets and pointed pro-simplicial sets, the pointed pro-simplicial set presented by
-compatible vertices corresponds to the pro-object presented by the diagram of pointed simplicial
-sets they determine (`TauCeti.ProSSet.underEquivalenceInverseObjMkPointedIso`). Levelwise
+Under the equivalence {name}`TauCeti.Pro.underEquivalence` at $`\Delta[0]` between pro-objects
+of pointed simplicial sets and pointed pro-simplicial sets, the pointed pro-simplicial set presented
+by compatible vertices corresponds to the pro-object presented by the diagram of pointed simplicial
+sets they determine ({forward}`TauCeti.ProSSet.underEquivalenceInverseObjMkPointedIso`). Levelwise
 invariants of pointed simplicial sets therefore prolong to pointed pro-simplicial sets, with the
 expected values on such presentations.
 
 ## References
 
-* D. C. Isaksen, *A model structure on the category of pro-simplicial sets*,
+* D. C. Isaksen, _A model structure on the category of pro-simplicial sets_,
   §§4–6 (pointed pro-spaces).
 -/
 
@@ -277,9 +280,9 @@ def underEquivalenceInverseObjMkPointedIso (F : I ⥤ SSet.{u}) (x : Vertices F)
     Pro.underEquivalenceInverseObjMkIso (pointedDiagram F x)
 
 /-- Read in pro-simplicial sets through the levelwise comparison, the image of
-`underEquivalenceInverseObjMkPointedIso F x` is the underlying map of the counit of
-`Pro.underEquivalence Δ[0]`: the identification of the underlying pro-simplicial sets is the
-identity of `Pro.mk F`. -/
+{lean}`underEquivalenceInverseObjMkPointedIso F x` is the underlying map of the counit of
+{lean}`Pro.underEquivalence Δ[0]`: the identification of the underlying pro-simplicial sets is the
+identity of {lean}`Pro.mk F`. -/
 @[reassoc (attr := simp)]
 theorem mapPro_map_underEquivalenceInverseObjMkPointedIso_hom_comp
     (F : I ⥤ SSet.{u}) (x : Vertices F) :

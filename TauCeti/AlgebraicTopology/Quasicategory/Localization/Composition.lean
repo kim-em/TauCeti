@@ -7,29 +7,33 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Localization
 public import TauCeti.AlgebraicTopology.Quasicategory.FullSubcategory.CategoricalEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites of localizations
 
-Let `f₁ : X ⟶ Y` be a localization at a set `V₁` of edges of `X` and `f₂ : Y ⟶ Z` a localization
-at a set `V₂` of edges of `Y`. Suppose that `f₁` sends a set `V` of edges of `X` into `V₂`, and
-that `V₂` is inverted by every map `g : Y ⟶ E` to a quasicategory whose composite `f₁ ≫ g` inverts
-`V`. Then `f₁ ≫ f₂` is a localization of `X` at `V₁ ∪ V` (`SSet.IsLocalization.comp`).
+Let $`f_1 : X \longrightarrow Y` be a localization at a set $`V_1` of edges of $`X` and
+$`f_2 : Y \longrightarrow Z` a localization at a set $`V_2` of edges of $`Y`. Suppose that $`f_1`
+sends a set $`V` of edges of $`X` into $`V_2`, and that $`V_2` is inverted by every map
+$`g : Y \longrightarrow E` to a quasicategory whose composite $`f_1 \gg g` inverts $`V`. Then
+$`f_1 \gg f_2` is a localization of $`X` at $`V_1 \cup V` ({forward}`SSet.IsLocalization.comp`).
 
-The universal property of `f₁` identifies the functor quasicategory `Fun(Y, E)` with the maps
-`X ⟶ E` inverting `V₁`. Under this identification the maps `Y ⟶ E` inverting `V₂` are those
-whose composite with `f₁` inverts `V` as well. This condition is invariant under equivalences of
-functors, so the identification restricts to these full subcategories
-(`SSet.QCat.IsCategoricalEquivalence.fullEnhancedSubcategory_map`), and composing with the
-universal property of `f₂` gives that of `f₁ ≫ f₂`.
+The universal property of $`f_1` identifies the functor quasicategory $`\operatorname{Fun}(Y, E)`
+with the maps $`X \longrightarrow E` inverting $`V_1`. Under this identification the maps
+$`Y \longrightarrow E` inverting $`V_2` are those whose composite with $`f_1` inverts $`V` as well.
+This condition is invariant under equivalences of functors, so the identification restricts to these
+full subcategories ({name}`SSet.QCat.IsCategoricalEquivalence.fullEnhancedSubcategory_map`), and
+composing with the universal property of $`f_2` gives that of $`f_1 \gg f_2`.
 
-The typical application localizes in stages: a product `f ⊗ g` of localizations is the
-composite of `f ▷ C'` and `D ◁ g`.
+The typical application localizes in stages: a product $`f \otimes g` of localizations is the
+composite of $`f \triangleright C'` and $`D \triangleleft g`.
 
 ## References
 
-* D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, §7.1.
-* J. Lurie, *Higher Algebra*, Definition 1.3.4.1.
+* D.-C. Cisinski, _Higher Categories and Homotopical Algebra_, §7.1.
+* J. Lurie, _Higher Algebra_, Definition 1.3.4.1.
 -/
 
 public section
@@ -45,10 +49,11 @@ namespace IsLocalization
 variable {X Y Z : SSet.{u}} {f₁ : X ⟶ Y} {f₂ : Y ⟶ Z} {V₁ V : Set (X _⦋1⦌)}
   {V₂ : Set (Y _⦋1⦌)}
 
-/-- The restriction stage of `SSet.IsLocalization.comp`: if `f₁` is a localization at `V₁` and
-the maps `g : Y ⟶ E` inverting `V₂` are those for which `f₁ ≫ g` inverts `V`, then precomposition
-with `f₁` is a categorical equivalence from the maps `Y ⟶ E` inverting `V₂` to the maps `X ⟶ E`
-inverting `V₁ ∪ V`. -/
+/-- The restriction stage of {forward}`SSet.IsLocalization.comp`: if {lean}`f₁` is a localization at
+{lean}`V₁` and the maps $`g : Y \longrightarrow E` inverting {lean}`V₂` are those for which
+$`f_1 \gg g` inverts {lean}`V`, then precomposition with {lean}`f₁` is a categorical equivalence
+from the maps $`Y \longrightarrow E` inverting {lean}`V₂` to the maps $`X \longrightarrow E`
+inverting $`V_1 \cup V`. -/
 private lemma isCategoricalEquivalence_lift_precomp (h₁ : IsLocalization f₁ V₁)
     (E : SSet.{u}) [Quasicategory E]
     (hiff : ∀ g : Y ⟶ E, (∀ v ∈ V₂, ((Edge.mk' v).map g).IsEquivalence) ↔
@@ -106,10 +111,11 @@ private lemma isCategoricalEquivalence_lift_precomp (h₁ : IsLocalization f₁ 
     (hR.comp (QCat.IsCategoricalEquivalence.of_isIso
       (ObjectProperty.isoMk (P := Quasicategory) (X := QB) (Y := Q) j).hom))
 
-/-- **Composites of localizations.** Let `f₁ : X ⟶ Y` be a localization at `V₁` and
-`f₂ : Y ⟶ Z` a localization at `V₂`. If `f₁` sends the edges of `V` into `V₂`, and every map
-`g : Y ⟶ E` to a quasicategory such that `f₁ ≫ g` inverts `V` also inverts `V₂`, then
-`f₁ ≫ f₂` is a localization at `V₁ ∪ V`. -/
+/-- *Composites of localizations.* Let $`f_1 : X \longrightarrow Y` be a localization at {lean}`V₁`
+and $`f_2 : Y \longrightarrow Z` a localization at {lean}`V₂`. If {lean}`f₁` sends the edges of
+{lean}`V` into {lean}`V₂`, and every map $`g : Y \longrightarrow E` to a quasicategory such that
+$`f_1 \gg g` inverts {lean}`V` also inverts {lean}`V₂`, then $`f_1 \gg f_2` is a localization at
+$`V_1 \cup V`. -/
 theorem comp (h₁ : IsLocalization f₁ V₁) (h₂ : IsLocalization f₂ V₂)
     (hV : ∀ v ∈ V, f₁.app _ v ∈ V₂)
     (hV₂ : ∀ (E : SSet.{u}) [Quasicategory E] (g : Y ⟶ E),

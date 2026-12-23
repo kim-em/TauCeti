@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.Quasicategory.InnerFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of inner fibrations and isomorphisms of quasicategories
 
 The pullback of an inner fibration along any map of simplicial sets is an inner fibration.
-`SSet.InnerFibration.of_isPullback` supplies this structure from a pullback square.
+{forward}`SSet.InnerFibration.of_isPullback` supplies this structure from a pullback square.
 An isomorphism is an inner fibration, so quasicategories are stable under isomorphism
-(`SSet.quasicategory_of_iso`).
+({forward}`SSet.quasicategory_of_iso`).
 -/
 
 public section

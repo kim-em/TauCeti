@@ -7,35 +7,39 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Basic
 public import TauCeti.AlgebraicTopology.Homotopy.NConnectedCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction along the Whitehead tower
 
 Many vanishing theorems for homotopy groups are proved one homotopy group at a time, by climbing
-the Whitehead tower of a space. Let `H` be a property of spaces, typically a condition on their
-homology, and `Q` a property of groups. Suppose that
+the Whitehead tower of a space. Let $`H` be a property of spaces, typically a condition on their
+homology, and $`Q` a property of groups. Suppose that
 
-* **(first homotopy group)** every `(N + 1)`-connected space `Z` with `H Z` has `Q (π_{N+2} Z)`,
-  typically by the Hurewicz theorem;
-* **(one step up the tower)** for `n < N`, the `(n + 2)`-connected cover `X⟨n + 2⟩` of an
-  `(n + 1)`-connected Hausdorff space `X` with `H X` again satisfies `H`, typically by a
-  comparison theorem for the fibration `X⟨n + 2⟩ → X`.
+* *(first homotopy group)* every $`(N + 1)`-connected space $`Z` with $`H(Z)` has
+  $`Q (\pi_{N+2} Z)`, typically by the Hurewicz theorem;
+* *(one step up the tower)* for $`n < N`, the $`(n + 2)`-connected cover $`X\langle n + 2\rangle` of
+  an $`(n + 1)`-connected Hausdorff space $`X` with $`H(X)` again satisfies $`H`, typically by a
+  comparison theorem for the fibration $`X\langle n + 2\rangle \to X`.
 
-Then every `(n + 1)`-connected space `Y` with `H Y`, `n ≤ N`, has `Q (π_{N+2} Y)`
-(`TauCeti.whiteheadTower_induction`). The cover `X⟨n + 2⟩` is `(n + 2)`-connected and has the
-homotopy groups of `X` above `n + 2`, so the induction runs from `n` up to `N`. Each stage is first
-replaced by its CW approximation, which is Hausdorff and weakly homotopy equivalent to it, so `H`
-must be invariant under weak homotopy equivalences and `Q` under isomorphisms.
+Then every $`(n + 1)`-connected space $`Y` with $`H(Y)`, $`n \le N`, has $`Q (\pi_{N+2} Y)`
+({forward}`TauCeti.whiteheadTower_induction`). The cover $`X\langle n + 2\rangle` is
+$`(n + 2)`-connected and has the homotopy groups of $`X` above $`n + 2`, so the induction runs from
+$`n` up to $`N`. Each stage is first replaced by its CW approximation, which is Hausdorff and weakly
+homotopy equivalent to it, so $`H` must be invariant under weak homotopy equivalences and $`Q` under
+isomorphisms.
 
 ## Main results
 
-* `TauCeti.whiteheadTower_induction`: the induction principle above.
+* {forward}`TauCeti.whiteheadTower_induction`: the induction principle above.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Sections 4.1–4.3.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Sections 4.1–4.3.
 -/
 
 public section
@@ -48,11 +52,12 @@ namespace TauCeti
 
 universe u
 
-/-- **Induction along the Whitehead tower.** Let `H` be a property of spaces that passes from the
-target to the source of a weak homotopy equivalence, and `Q` an isomorphism-invariant property of
-groups. Suppose that every `(N + 1)`-connected space with `H` has `Q (π_{N+2})` (`base`), and that
-for `n < N` the `(n + 2)`-connected cover of an `(n + 1)`-connected Hausdorff space with `H` has
-`H` (`step`). Then every `(n + 1)`-connected space `Y` with `H Y`, `n ≤ N`, has `Q (π_{N+2} Y)`. -/
+/-- *Induction along the Whitehead tower.* Let {lean}`H` be a property of spaces that passes from
+the target to the source of a weak homotopy equivalence, and {lean}`Q` an isomorphism-invariant
+property of groups. Suppose that every $`(N + 1)`-connected space with {lean}`H` has
+$`Q (\pi_{N+2})` ({name}`base`), and that for $`n < N` the $`(n + 2)`-connected cover of an
+$`(n + 1)`-connected Hausdorff space with {lean}`H` has {lean}`H` ({lean}`step`). Then every
+$`(n + 1)`-connected space {lean}`Y` with $`H(Y)`, $`n \le N`, has $`Q (\pi_{N+2} Y)`. -/
 theorem whiteheadTower_induction (H : TopCat.{u} → Prop) (Q : ∀ (G : Type u) [CommGroup G], Prop)
     (hH : ∀ ⦃X Y : TopCat.{u}⦄ (f : X ⟶ Y), f.hom.IsWeakHomotopyEquivalence → H Y → H X)
     (hQ : ∀ ⦃G G' : Type u⦄ [CommGroup G] [CommGroup G'], G ≃* G' → Q G → Q G') {N : ℕ}

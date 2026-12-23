@@ -7,64 +7,70 @@ module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Pullback
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing an associated local system by its sheet coordinates
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G`, in the sense of Mathlib's
-`IsQuotientCoveringMap`, let `k` be a commutative ring and `A` a representation of `G`. A choice of
-sheet `e` over `x` identifies the fibre `(A ⊗ k[p⁻¹ x])_G` of the associated local system `L_A`
-(`IsQuotientCoveringMap.associatedLocalSystem`) with `A`
-(`IsQuotientCoveringMap.associatedLocalSystemFiberIso`); moving the sheet to `g • e` multiplies
-these coordinates by `A.ρ g`, and transport along a path keeps them when the sheet is transported
-too.
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G`, in the
+sense of Mathlib's {name}`IsQuotientCoveringMap`, let $`k` be a commutative ring and $`A` a
+representation of $`G`. A choice of sheet $`e` over $`x` identifies the fibre
+$`(A \otimes k[p^{-1} x])_G` of the associated local system $`L_A`
+({name}`IsQuotientCoveringMap.associatedLocalSystem`) with $`A`
+({name}`IsQuotientCoveringMap.associatedLocalSystemFiberIso`); moving the sheet to $`g \cdot e`
+multiplies these coordinates by $`\rho_A(g)`, and transport along a path keeps them when the sheet
+is transported too.
 
-These two properties characterize `L_A`. Let `S` be a local system on `B` with, for every point `x`
-and every sheet `e` over `x`, an identification `ψ e : S_x ≅ A` such that `ψ (g • e) = A.ρ g ∘ ψ e`
-and such that transport along a path `γ` reads in the coordinates `ψ e` and `ψ (γ_* e)` as the
-identity, `γ_* e` being the endpoint of the lift of `γ` starting at `e`. Then `L_A ≅ S`, by the
-isomorphism which in the coordinates of any sheet is the identity of `A`
-(`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`): the class of `a ⊗ r[e]` goes
-to `(ψ e)⁻¹ (r • a)`. No sheet is distinguished, since the coordinates of different sheets over a
-point differ by the action on both sides. This isomorphism is natural in maps of quotient covers:
-along an equivariant map lying over `b : B ⟶ C`, the pullback isomorphism of associated local
-systems (`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`) reads through the
-isomorphisms on both bases as any comparison `b^* S' ⟶ S` which is the identity in the
-coordinates of each sheet and of its image
-(`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates_hom_naturality_over`).
+These two properties characterize $`L_A`. Let $`S` be a local system on $`B` with, for every point
+$`x` and every sheet $`e` over $`x`, an identification $`\psi e : S_x \cong A` such that
+$`\psi (g \cdot e) = \rho_A(g) \circ \psi e` and such that transport along a path $`\gamma` reads in
+the coordinates $`\psi e` and $`\psi (\gamma_* e)` as the identity, $`\gamma_* e` being the endpoint
+of the lift of $`\gamma` starting at $`e`. Then $`L_A \cong S`, by the isomorphism which in the
+coordinates of any sheet is the identity of $`A`
+({forward}`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`): the class of
+$`a \otimes r[e]` goes to $`(\psi e)^{-1} (r \cdot a)`. No sheet is distinguished, since the
+coordinates of different sheets over a point differ by the action on both sides. This isomorphism is
+natural in maps of quotient covers: along an equivariant map lying over $`b : B \longrightarrow C`,
+the pullback isomorphism of associated local systems
+({name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`) reads through the isomorphisms on
+both bases as any comparison $`b^* S' \longrightarrow S` which is the identity in the coordinates of
+each sheet and of its image
+({forward}`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates_hom_naturality_over`).
 
-The simplest instance is a trivial representation, whose coordinates do not depend on the sheet:
-the local system associated to the trivial representation on a module `M` is the constant system
-`M` (`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`). So the homology of the base with
+The simplest instance is a trivial representation, whose coordinates do not depend on the sheet: the
+local system associated to the trivial representation on a module $`M` is the constant system $`M`
+({forward}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`). So the homology of the base with
 constant coefficients is the homology of the coinvariants of the chains of the cover. This
 identification is natural in maps of quotient covers: along an equivariant map lying over
-`b : B ⟶ C`, the pullback isomorphism of associated local systems
-(`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`) reads, through the identifications on
-both bases, as the identity of the constant system `M`
-(`IsQuotientCoveringMap.associatedLocalSystemTrivialIso_hom_naturality_over`). The sign
-representation of `ℤˣ` and the sign local system of a double cover are another instance, treated in
-`TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Sign`.
+$`b : B \longrightarrow C`, the pullback isomorphism of associated local systems
+({name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`) reads, through the
+identifications on both bases, as the identity of the constant system $`M`
+({forward}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso_hom_naturality_over`). The sign
+representation of $`\mathbb{Z}^x` and the sign local system of a double cover are another instance,
+treated in {module -checked}`TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Sign`.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`: the isomorphism of the
-  associated local system with a local system carrying compatible sheet coordinates.
-* `IsQuotientCoveringMap.associatedLocalSystemTrivialIso`: the local system associated to a trivial
-  representation is constant.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`: the isomorphism of
+  the associated local system with a local system carrying compatible sheet coordinates.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`: the local system associated to a
+  trivial representation is constant.
 
 ## Main results
 
-* `IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates_hom_naturality_over`: the
-  isomorphism given by sheet coordinates is natural in maps of quotient covers whose comparison of
-  target systems is the identity in sheet coordinates.
-* `IsQuotientCoveringMap.associatedLocalSystemTrivialIso_hom_naturality_over`: the identification
-  of the local system of a trivial representation with the constant system is natural in maps of
-  quotient covers.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates_hom_naturality_over`:
+  the isomorphism given by sheet coordinates is natural in maps of quotient covers whose comparison
+  of target systems is the identity in sheet coordinates.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso_hom_naturality_over`: the
+  identification of the local system of a trivial representation with the constant system is natural
+  in maps of quotient covers.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
 -/
 
 public section
@@ -93,8 +99,10 @@ variable (hsmul : ∀ {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as}) (g : G),
 variable {ψ} in
 include hsmul in
 /-- Sheet coordinates compatible with the action identify the fibre of the associated local system
-with that of `S` independently of the sheet: the coordinates of the associated local system and
-those of `S` change by the same `A.ρ g` when the sheet `e` is moved to `g • e`. -/
+with that of {lean}`S` independently of the sheet: the coordinates of the associated local system
+and those of {lean}`S` change by the same $`\rho_A(g)` when the sheet {lean}`e` is moved to
+$`g \cdot e`.
+-/
 lemma associatedLocalSystemFiberIso_hom_comp_inv_eq {x : FundamentalGroupoid B}
     (e e' : p ⁻¹' {x.as}) :
     (hG.associatedLocalSystemFiberIso k A e').hom ≫ (ψ e').inv =
@@ -106,12 +114,13 @@ lemma associatedLocalSystemFiberIso_hom_comp_inv_eq {x : FundamentalGroupoid B}
   congr 1
   rw [Iso.comp_inv_eq, hsmul, Iso.inv_hom_id_assoc]
 
-/-- **An associated local system is recognized by its sheet coordinates.** Let `S` be a local
-system on `B` with, for every sheet `e` over a point `x`, an identification `ψ e : S_x ≅ A`, such
-that moving the sheet to `g • e` composes the coordinates with `A.ρ g` and transport along a path
-`γ` is the identity in the coordinates of `e` and of the endpoint `γ_* e` of its lift. Then `S` is
-isomorphic to the local system associated to `A`, by the isomorphism which is the identity of `A`
-in the coordinates of any sheet (`associatedLocalSystemIsoOfSheetCoordinates_hom_app_comp`). -/
+/-- *An associated local system is recognized by its sheet coordinates.* Let {lean}`S` be a local
+system on {lean}`B` with, for every sheet $`e` over a point $`x`, an identification
+$`\psi e : S_x \cong A`, such that moving the sheet to $`g \cdot e` composes the coordinates with
+$`\rho_A(g)` and transport along a path $`\gamma` is the identity in the coordinates of $`e` and of
+the endpoint $`\gamma_* e` of its lift. Then {lean}`S` is isomorphic to the local system associated
+to {lean}`A`, by the isomorphism which is the identity of {lean}`A` in the coordinates of any sheet
+({forward}`associatedLocalSystemIsoOfSheetCoordinates_hom_app_comp`). -/
 def associatedLocalSystemIsoOfSheetCoordinates : hG.associatedLocalSystem k A ≅ S :=
   NatIso.ofComponents
     (fun x ↦ hG.associatedLocalSystemFiberIso k A ⟨_, (hG.surjective x.as).choose_spec⟩ ≪≫
@@ -126,8 +135,8 @@ def associatedLocalSystemIsoOfSheetCoordinates : hG.associatedLocalSystem k A �
       congr 1
       rw [Iso.eq_inv_comp, Iso.comp_inv_eq, hmap]
 
-/-- In the coordinates of any sheet `e`, the isomorphism of the associated local system with `S`
-given by compatible sheet coordinates is the identity of `A`. -/
+/-- In the coordinates of any sheet {lean}`e`, the isomorphism of the associated local system with
+{lean}`S` given by compatible sheet coordinates is the identity of {lean}`A`. -/
 @[reassoc (attr := simp)]
 lemma associatedLocalSystemIsoOfSheetCoordinates_hom_app_comp {x : FundamentalGroupoid B}
     (e : p ⁻¹' {x.as}) :
@@ -140,8 +149,8 @@ lemma associatedLocalSystemIsoOfSheetCoordinates_hom_app_comp {x : FundamentalGr
     rfl
   rw [← Iso.eq_comp_inv, h, hG.associatedLocalSystemFiberIso_hom_comp_inv_eq k hsmul _ e]
 
-/-- In the coordinates of any sheet `e`, the inverse of the isomorphism given by compatible sheet
-coordinates is the identity of `A`. -/
+/-- In the coordinates of any sheet {lean}`e`, the inverse of the isomorphism given by compatible
+sheet coordinates is the identity of {lean}`A`. -/
 @[reassoc (attr := simp)]
 lemma associatedLocalSystemIsoOfSheetCoordinates_comp_inv_app {x : FundamentalGroupoid B}
     (e : p ⁻¹' {x.as}) :
@@ -152,8 +161,8 @@ lemma associatedLocalSystemIsoOfSheetCoordinates_comp_inv_app {x : FundamentalGr
     Iso.hom_inv_id_app, associatedLocalSystemIsoOfSheetCoordinates_hom_app_comp_assoc,
     Iso.hom_inv_id]
 
-/-- The isomorphism given by compatible sheet coordinates sends the class of `a ⊗ r[e]` to the
-element of `S_x` with coordinates `r • a` in the sheet `e`. -/
+/-- The isomorphism given by compatible sheet coordinates sends the class of $`a \otimes r[e]` to
+the element of $`S_x` with coordinates $`r \cdot a` in the sheet {lean}`e`. -/
 lemma associatedLocalSystemIsoOfSheetCoordinates_hom_app_coinvariantsTensorMk
     {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as}) (a : A) (r : k) :
     ((hG.associatedLocalSystemIsoOfSheetCoordinates k ψ hsmul hmap).hom.app x).hom
@@ -170,14 +179,16 @@ lemma associatedLocalSystemIsoOfSheetCoordinates_hom_app_coinvariantsTensorMk
 
 end Coordinates
 
-/-- **The isomorphism given by sheet coordinates is natural in maps of quotient covers.** Let
-`f : E ⟶ F` be equivariant along `φ : G →* H` and lie over `b : B ⟶ C`, for quotient covers
-`p : E ⟶ B` and `q : F ⟶ C`. Let `ψ` be compatible sheet coordinates of a local system `S` on `B`
-for the restriction of a representation `D` of `H`, let `ψ'` be compatible sheet coordinates of a
-local system `S'` on `C` for `D`, and let `θ : b^* S' ⟶ S` read as the identity of `D` in the
-coordinates of each sheet `e` and of its image `f e`. Then the pullback isomorphism of associated
-local systems (`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`), followed by the
-identification on `C` and by `θ`, is the identification on `B`. -/
+/-- *The isomorphism given by sheet coordinates is natural in maps of quotient covers.* Let
+$`f : E \longrightarrow F` be equivariant along {lean}`φ : G →* H` and lie over
+$`b : B \longrightarrow C`, for quotient covers $`p : E \longrightarrow B` and
+$`q : F \longrightarrow C`. Let {lean}`ψ` be compatible sheet coordinates of a local system
+{lean}`S` on {lean}`B` for the restriction of a representation {lean}`D` of {lean}`H`, let
+{lean}`ψ'` be compatible sheet coordinates of a local system {lean}`S'` on {lean}`C` for {lean}`D`,
+and let $`\theta : b^* S' \longrightarrow S` read as the identity of {lean}`D` in the coordinates of
+each sheet $`e` and of its image $`f(e)`. Then the pullback isomorphism of associated local systems
+({name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`), followed by the identification
+on {lean}`C` and by {lean}`θ`, is the identification on {lean}`B`. -/
 @[reassoc]
 theorem associatedLocalSystemIsoOfSheetCoordinates_hom_naturality_over
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -225,7 +236,8 @@ section Trivial
 
 variable (M : Type u) [AddCommGroup M] [Module k M]
 
-/-- The sheet coordinates of the constant system `M`: the identity of `M` for every sheet. -/
+/-- The sheet coordinates of the constant system {lean}`M`: the identity of {lean}`M` for every
+sheet. -/
 private abbrev trivialCoordinates {x : FundamentalGroupoid B} (_ : p ⁻¹' {x.as}) :
     ((LocalCoefficientSystem.constantFunctor B).obj (ModuleCat.of k M)).obj x ≅
       ModuleCat.of k (Rep.trivial k G M) :=
@@ -247,9 +259,10 @@ private lemma trivialCoordinates_map {x y : FundamentalGroupoid B} (γ : x ⟶ y
   rw [LocalCoefficientSystem.constantFunctor_obj_map]
   exact Category.id_comp _
 
-/-- **The local system associated to a trivial representation is constant.** For the trivial
-representation of `G` on a `k`-module `M`, the fibre `(M ⊗ k[p⁻¹ x])_G` is identified with `M`,
-sending the class of `m ⊗ r[e]` to `r • m` whatever the sheet `e`, compatibly with transport. -/
+/-- *The local system associated to a trivial representation is constant.* For the trivial
+representation of {lean}`G` on a {lean}`k`-module {lean}`M`, the fibre $`(M \otimes k[p^{-1} x])_G`
+is identified with {lean}`M`, sending the class of $`m \otimes r[e]` to $`r \cdot m` whatever the
+sheet $`e`, compatibly with transport. -/
 def associatedLocalSystemTrivialIso :
     hG.associatedLocalSystem k (Rep.trivial k G M) ≅
       (LocalCoefficientSystem.constantFunctor B).obj (ModuleCat.of k M) :=
@@ -257,7 +270,7 @@ def associatedLocalSystemTrivialIso :
     (hG.trivialCoordinates_smul k M) (hG.trivialCoordinates_map k M)
 
 /-- The identification of the local system associated to a trivial representation with the constant
-system sends the class of `m ⊗ r[e]` to `r • m`. -/
+system sends the class of $`m \otimes r[e]` to $`r \cdot m`. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 lemma associatedLocalSystemTrivialIso_hom_app_coinvariantsTensorMk {x : FundamentalGroupoid B}
     (e : p ⁻¹' {x.as}) (m : M) (r : k) :
@@ -268,8 +281,9 @@ lemma associatedLocalSystemTrivialIso_hom_app_coinvariantsTensorMk {x : Fundamen
   hG.associatedLocalSystemIsoOfSheetCoordinates_hom_app_coinvariantsTensorMk k
     (trivialCoordinates k M) (hG.trivialCoordinates_smul k M) (hG.trivialCoordinates_map k M) e m r
 
-/-- The inverse identification of the constant system with the local system associated to a
-trivial representation sends `m` to the class of `m ⊗ [e]`, for any sheet `e` over the point. -/
+/-- The inverse identification of the constant system with the local system associated to a trivial
+representation sends {lean}`m` to the class of $`m \otimes [e]`, for any sheet {lean}`e` over the
+point. -/
 -- Not a simp lemma: `simp` rewrites the domain of the component by
 -- `TauCeti.LocalCoefficientSystem.constantFunctor_obj_obj` first.
 lemma associatedLocalSystemTrivialIso_inv_app_apply {x : FundamentalGroupoid B}
@@ -281,13 +295,14 @@ lemma associatedLocalSystemTrivialIso_inv_app_apply {x : FundamentalGroupoid B}
     (trivialCoordinates k M) (hG.trivialCoordinates_smul k M) (hG.trivialCoordinates_map k M)
       e)).trans (hG.associatedLocalSystemFiberIso_inv_apply k (Rep.trivial k G M) e m)
 
-/-- **The local system of a trivial representation is constant, naturally in the cover.** Let
-`f : E ⟶ F` be equivariant along `φ : G →* H` and lie over `b : B ⟶ C`, for quotient covers
-`p : E ⟶ B` and `q : F ⟶ C`. The pullback isomorphism `L_M ≅ b^* L_M` of the local systems
-associated to the trivial representations on `M`
-(`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`), followed by the identification of
-`L_M` on `C` with the constant system and by `b^* M = M`, is the identification of `L_M` on `B`
-with the constant system `M`. -/
+/-- *The local system of a trivial representation is constant, naturally in the cover.* Let
+$`f : E \longrightarrow F` be equivariant along {lean}`φ : G →* H` and lie over
+$`b : B \longrightarrow C`, for quotient covers $`p : E \longrightarrow B` and
+$`q : F \longrightarrow C`. The pullback isomorphism $`L_M \cong b^* L_M` of the local systems
+associated to the trivial representations on {lean}`M`
+({name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`), followed by the identification
+of $`L_M` on {lean}`C` with the constant system and by $`b^* M = M`, is the identification of $`L_M`
+on {lean}`B` with the constant system {lean}`M`. -/
 @[reassoc]
 theorem associatedLocalSystemTrivialIso_hom_naturality_over
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -302,10 +317,10 @@ theorem associatedLocalSystemTrivialIso_hom_naturality_over
     (trivialCoordinates k M) (hH.trivialCoordinates_smul k M) (hH.trivialCoordinates_map k M) _
     fun _ ↦ by rw [LocalCoefficientSystem.pullbackConstantIso_hom_app]; exact Category.id_comp _
 
-/-- The inverse form of `associatedLocalSystemTrivialIso_hom_naturality_over`: the identification
-of the constant system `M` on `B` with the local system of the trivial representation is
-`b^* M = M`, followed by the pullback of the identification on `C` and by the inverse of the
-pullback isomorphism of associated local systems. -/
+/-- The inverse form of {name}`associatedLocalSystemTrivialIso_hom_naturality_over`: the
+identification of the constant system {lean}`M` on {lean}`B` with the local system of the trivial
+representation is $`b^* M = M`, followed by the pullback of the identification on {lean}`C` and by
+the inverse of the pullback isomorphism of associated local systems. -/
 @[reassoc]
 theorem associatedLocalSystemTrivialIso_inv_naturality_over
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]

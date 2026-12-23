@@ -9,40 +9,47 @@ public import TauCeti.Topology.MappingSpace.HomotopyGroup
 public import TauCeti.Topology.Homotopy.HomotopyGroup.IteratedLoopSpace.Basic
 public import TauCeti.Topology.MappingSpace.Fibration
 public import TauCeti.Topology.MappingSpace.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of mapping spaces out of spheres
 
-Let `Sᵏ ⊆ ℝᵏ⁺¹` be the unit sphere, `k ≥ 1`, with a basepoint `s₀`. For every space `Q`, evaluation
-`Map(Sᵏ, Q) → Q` at `s₀` is a Hurewicz fibration
-(`TauCeti.isHurewiczFibration_mappingSpaceEval_sphere`) with fibre over `x` the based maps
-`Map_*(Sᵏ, Q)`, a copy of the `k`-fold loop space `Ωᵏ_x Q`, and the constant maps are a section.
-So its exact homotopy sequence splits (`TauCeti.injective_homotopyGroupMap_basedMap_val`,
-`TauCeti.mem_range_homotopyGroupMap_basedMap_val_iff`): for `m ≥ 0` there are split short exact
-sequences of groups
+Let $`S^k \subseteq \mathbb{R}^{k+1}` be the unit sphere, $`k \ge 1`, with a basepoint $`s_0`. For
+every space $`Q`, evaluation $`\operatorname{Map}(S^k, Q) \to Q` at $`s_0` is a Hurewicz fibration
+({name}`TauCeti.isHurewiczFibration_mappingSpaceEval_sphere`) with fibre over $`x` the based maps
+$`\operatorname{Map}_*(S^k, Q)`, a copy of the $`k`-fold loop space $`\Omega^k_x Q`, and the
+constant maps are a section. So its exact homotopy sequence splits
+({name}`TauCeti.injective_homotopyGroupMap_basedMap_val`,
+{name}`TauCeti.mem_range_homotopyGroupMap_basedMap_val_iff`): for $`m \ge 0` there are split short
+exact sequences of groups
 
-`1 → π_{m+1+k}(Q, x) → π_{m+1}(Map(Sᵏ, Q), x) → π_{m+1}(Q, x) → 1`,
+$`1 \to \pi_{m+1+k}(Q, x) \to \pi_{m+1}(\operatorname{Map}(S^k, Q), x) \to \pi_{m+1}(Q, x) \to 1`,
 
-at the constant map at `x`. The first map is the inclusion of the based maps after the shift
-`π_{m+1}(Map_*(Sᵏ, Q)) ≅ π_{m+1}(Ωᵏ Q) ≅ π_{m+1+k}(Q, x)`
-(`TauCeti.basedMapSphereHomotopyGroupMulEquiv`), the second is evaluation, and the splitting is
-given by the constant maps (`TauCeti.mapHom_mappingSpaceEval_comp_mapHom_const`). For `k = 1` this
-is the free-loop sequence of `TauCeti.AlgebraicTopology.Homotopy.LoopSpace.FreeLoop`, on a
-different model of the circle; for `k = 2` it is the evaluation sequence of `Map(S², Q) → Q`, with
-fibre the double loop space `Ω²Q`.
+at the constant map at $`x`. The first map is the inclusion of the based maps after the shift
+$`\pi_{m+1}(\operatorname{Map}_*(S^k, Q)) \cong \pi_{m+1}(\Omega^k Q) \cong \pi_{m+1+k}(Q, x)`
+({forward}`TauCeti.basedMapSphereHomotopyGroupMulEquiv`), the second is evaluation, and the
+splitting is given by the constant maps ({name}`TauCeti.mapHom_mappingSpaceEval_comp_mapHom_const`).
+For $`k = 1` this is the free-loop sequence of
+{module -checked}`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.FreeLoop`, on a different model of
+the circle; for $`k = 2` it is the evaluation sequence of $`\operatorname{Map}(S^2, Q) \to Q`, with
+fibre the double loop space $`\Omega^2Q`.
 
 ## Main declarations
 
-* `TauCeti.basedMapSphereHomotopyGroupMulEquiv`: the shift
-  `π_{m+1}(Map_*(Sᵏ, Q)) ≅ π_{m+1+k}(Q, x)` on the based-map fibre.
-* `TauCeti.sphereMapHomotopyGroupHom`: the injection `π_{m+1+k}(Q, x) → π_{m+1}(Map(Sᵏ, Q), x)`,
-  with `TauCeti.injective_sphereMapHomotopyGroupHom` and `TauCeti.range_sphereMapHomotopyGroupHom`,
-  split by `TauCeti.mapHom_mappingSpaceEval_comp_mapHom_const`.
+* {forward}`TauCeti.basedMapSphereHomotopyGroupMulEquiv`: the shift
+  $`\pi_{m+1}(\operatorname{Map}_*(S^k, Q)) \cong \pi_{m+1+k}(Q, x)` on the based-map fibre.
+* {forward}`TauCeti.sphereMapHomotopyGroupHom`: the injection
+  $`\pi_{m+1+k}(Q, x) \to \pi_{m+1}(\operatorname{Map}(S^k, Q), x)`, with
+  {forward}`TauCeti.injective_sphereMapHomotopyGroupHom` and
+  {forward}`TauCeti.range_sphereMapHomotopyGroupHom`, split by
+  {name}`TauCeti.mapHom_mappingSpaceEval_comp_mapHom_const`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I and IV.8.
-* A. Hatcher, *Algebraic Topology*, Section 4.2, the long exact sequence of a fibration.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I and IV.8.
+* A. Hatcher, _Algebraic Topology_, Section 4.2, the long exact sequence of a fibration.
 -/
 
 public section
@@ -62,11 +69,12 @@ variable (k : ℕ) {Q : Type u} [TopologicalSpace Q] (x : Q)
 
 /-! ### The based-map fibre -/
 
-/-- **The based-map fibre computes the shifted homotopy groups.** For `k ≥ 1`, the shift
-`π_{m+1}(Map_*(Sᵏ, Q)) ≅ π_{m+1+k}(Q, x)` at the constant map: the based maps are the `k`-fold loop
-space (`TauCeti.BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace`), whose homotopy
-groups are those of `Q` shifted by `k`
-(`TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv`). -/
+/-- *The based-map fibre computes the shifted homotopy groups.* For $`k \ge 1`, the shift
+$`\pi_{m+1}(\operatorname{Map}_*(S^k, Q)) \cong \pi_{m+1+k}(Q, x)` at the constant map: the based
+maps are the {lean}`k`-fold loop space
+({name}`TauCeti.BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace`), whose homotopy
+groups are those of {lean}`Q` shifted by {lean}`k`
+({name}`TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv`). -/
 def basedMapSphereHomotopyGroupMulEquiv [NeZero k] (m : ℕ) :
     π_ (m + 1) (BasedMap (sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) Q s₀ x)
         ⟨ContinuousMap.const _ x, ContinuousMap.const_apply x s₀⟩ ≃*
@@ -77,8 +85,9 @@ def basedMapSphereHomotopyGroupMulEquiv [NeZero k] (m : ℕ) :
     (piIteratedLoopSpaceMulEquiv k ⟨Q, x⟩ m)
 
 /-- The shift on the based maps is the map induced by
-`TauCeti.BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace`, followed by the shift
-`TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv` of the iterated loop space. -/
+{name}`TauCeti.BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace`, followed by the
+shift {name}`TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv` of the iterated loop space.
+-/
 @[simp]
 theorem basedMapSphereHomotopyGroupMulEquiv_apply [NeZero k] (m : ℕ)
     (a : π_ (m + 1) (BasedMap (sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) Q s₀ x)
@@ -95,17 +104,17 @@ theorem basedMapSphereHomotopyGroupMulEquiv_apply [NeZero k] (m : ℕ)
 
 /-! ### All maps -/
 
-/-- The injection `π_{m+1+k}(Q, x) → π_{m+1}(Map(Sᵏ, Q), x)` at the constant map: the inverse of
-the shift `TauCeti.basedMapSphereHomotopyGroupMulEquiv`, followed by the inclusion of the based
-maps (`TauCeti.basedMapHomotopyGroupHom`). -/
+/-- The injection $`\pi_{m+1+k}(Q, x) \to \pi_{m+1}(\operatorname{Map}(S^k, Q), x)` at the constant
+map: the inverse of the shift {name}`TauCeti.basedMapSphereHomotopyGroupMulEquiv`, followed by the
+inclusion of the based maps ({name}`TauCeti.basedMapHomotopyGroupHom`). -/
 def sphereMapHomotopyGroupHom [NeZero k] (m : ℕ) :
     π_ (m + 1 + k) Q x →*
       π_ (m + 1) C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1, Q) (ContinuousMap.const _ x) :=
   basedMapHomotopyGroupHom (basedMapSphereHomotopyGroupMulEquiv k x s₀ m)
 
-/-- On the shift of a class of based maps, `TauCeti.sphereMapHomotopyGroupHom` is the map induced
-by the inclusion of the based maps. Not `@[simp]`: the simp normal form unfolds the shift through
-`TauCeti.basedMapSphereHomotopyGroupMulEquiv_apply`. -/
+/-- On the shift of a class of based maps, {name}`TauCeti.sphereMapHomotopyGroupHom` is the map
+induced by the inclusion of the based maps. Not {attr}`@[simp]`: the simp normal form unfolds the
+shift through {name}`TauCeti.basedMapSphereHomotopyGroupMulEquiv_apply`. -/
 theorem sphereMapHomotopyGroupHom_basedMapSphereHomotopyGroupMulEquiv [NeZero k] (m : ℕ)
     (a : π_ (m + 1) (BasedMap (sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) Q s₀ x)
       ⟨ContinuousMap.const _ x, ContinuousMap.const_apply x s₀⟩) :
@@ -113,15 +122,15 @@ theorem sphereMapHomotopyGroupHom_basedMapSphereHomotopyGroupMulEquiv [NeZero k]
       HomotopyGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ rfl a :=
   basedMapHomotopyGroupHom_apply_mulEquiv _ a
 
-/-- The injection `π_{m+1+k}(Q, x) → π_{m+1}(Map(Sᵏ, Q), x)` is injective. -/
+/-- The injection $`\pi_{m+1+k}(Q, x) \to \pi_{m+1}(\operatorname{Map}(S^k, Q), x)` is injective. -/
 theorem injective_sphereMapHomotopyGroupHom [NeZero k] (m : ℕ) :
     Function.Injective (sphereMapHomotopyGroupHom k x s₀ m) :=
   injective_basedMapHomotopyGroupHom
     (isHurewiczFibration_mappingSpaceEval_sphere.{0} k s₀).mem_serreFibrations _
 
-/-- **Exactness of the sphere-map sequence.** The image of
-`π_{m+1+k}(Q, x) → π_{m+1}(Map(Sᵏ, Q), x)` is the kernel of evaluation
-`π_{m+1}(Map(Sᵏ, Q), x) → π_{m+1}(Q, x)`. -/
+/-- *Exactness of the sphere-map sequence.* The image of
+$`\pi_{m+1+k}(Q, x) \to \pi_{m+1}(\operatorname{Map}(S^k, Q), x)` is the kernel of evaluation
+$`\pi_{m+1}(\operatorname{Map}(S^k, Q), x) \to \pi_{m+1}(Q, x)`. -/
 theorem range_sphereMapHomotopyGroupHom [NeZero k] (m : ℕ) :
     (sphereMapHomotopyGroupHom k x s₀ m).range =
       (HomotopyGroup.mapHom (N := Fin (m + 1)) (mappingSpaceEval (X := Q) s₀)

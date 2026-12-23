@@ -9,61 +9,66 @@ public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Sphere
 public import TauCeti.Topology.MappingSpace.Sphere.ThreeSphere
 public import TauCeti.Topology.PathSpace.Moore.Comparison.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of the free loop space of the three-sphere
 
-Let `S³` be the unit sphere of a real normed space of dimension `4`. The singular homology of its
-free loop space `𝓛S³`, with coefficients in a ring `R`, is `R` in degree `0` and in every degree
-`p ≥ 2`, and vanishes in degree `1`:
+Let $`S^3` be the unit sphere of a real normed space of dimension $`4`. The singular homology of its
+free loop space $`\mathcal{L}S^3`, with coefficients in a ring $`R`, is $`R` in degree $`0` and in
+every degree $`p \ge 2`, and vanishes in degree $`1`:
 
-* `H_{2j}(𝓛S³; R) ≅ R` for every `j`
-  (`TauCeti.singularHomologyCircleMapThreeSphereEvenIso`);
-* `H_{2j+3}(𝓛S³; R) ≅ R` for every `j`
-  (`TauCeti.singularHomologyCircleMapThreeSphereOddIso`);
-* `H_1(𝓛S³; R) = 0` (`TauCeti.isZero_singularHomology_one_circleMap_threeSphere`).
+* $`H_{2j}(\mathcal{L}S^3; R) \cong R` for every $`j`
+  ({forward}`TauCeti.singularHomologyCircleMapThreeSphereEvenIso`);
+* $`H_{2j+3}(\mathcal{L}S^3; R) \cong R` for every $`j`
+  ({forward}`TauCeti.singularHomologyCircleMapThreeSphereOddIso`);
+* $`H_1(\mathcal{L}S^3; R) = 0`
+  ({forward}`TauCeti.isZero_singularHomology_one_circleMap_threeSphere`).
 
-So for a nontrivial ring, `H_p(𝓛S³; R) ≅ R` exactly when `p ≠ 1`
-(`TauCeti.nonempty_singularHomology_circleMap_threeSphere_iso_iff`). The same holds for the Moore
-free loop space, which is homotopy equivalent to `C(S¹, S³)`
-(`TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`).
+So for a nontrivial ring, $`H_p(\mathcal{L}S^3; R) \cong R` exactly when $`p \ne 1`
+({forward}`TauCeti.nonempty_singularHomology_circleMap_threeSphere_iso_iff`). The same holds for the
+Moore free loop space, which is homotopy equivalent to $`C(S^1, S^3)`
+({name}`TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`).
 
-The computation uses the splitting `𝓛S³ ≃ₜ S³ × ΩS³`
-(`TauCeti.circleMapThreeSphereHomeomorphProd`) given by the group structure on `S³` transported
-from the unit quaternions. The loop space `ΩS³` has homology `R` in every even degree and `0` in
-every odd degree
-(`TauCeti.singularHomologyLoopSpaceSphereIso`, `TauCeti.isZero_singularHomology_loopSpace_sphere`).
-By the Künneth formula for a sphere factor, `Hₘ(S³ × B) ≅ Hₘ(B) ⊕ H_{m-3}(B)`, of which only one
-summand is nonzero in each degree here: in even degree `m` the inclusion `B → S³ × B` is an
-isomorphism, since `H_{m-3}(ΩS³)` vanishes
-(`TauCeti.isIso_singularHomologyMap_prodMk_sphere_iff`), and in odd degree `m ≥ 3`
-`Hₘ(S³ × B) ≅ H_{m-3}(B)`, since `Hₘ(ΩS³)` vanishes (`TauCeti.singularHomologySphereProdIso`).
+The computation uses the splitting $`\mathcal{L}S^3 \simeq_{t} S^3 \times \Omega S^3`
+({name}`TauCeti.circleMapThreeSphereHomeomorphProd`) given by the group structure on $`S^3`
+transported from the unit quaternions. The loop space $`\Omega S^3` has homology $`R` in every even
+degree and $`0` in every odd degree ({name}`TauCeti.singularHomologyLoopSpaceSphereIso`,
+{name}`TauCeti.isZero_singularHomology_loopSpace_sphere`). By the Künneth formula for a sphere
+factor, $`H_m(S^3 \times B) \cong H_m(B) \oplus H_{m-3}(B)`, of which only one summand is nonzero in
+each degree here: in even degree $`m` the inclusion $`B \to S^3 \times B` is an isomorphism, since
+$`H_{m-3}(\Omega S^3)` vanishes ({name}`TauCeti.isIso_singularHomologyMap_prodMk_sphere_iff`), and
+in odd degree $`m \ge 3` $`H_m(S^3 \times B) \cong H_{m-3}(B)`, since $`H_m(\Omega S^3)` vanishes
+({name}`TauCeti.singularHomologySphereProdIso`).
 
-This is the free loop space homology `H_*(𝓛S³; ℤ)`, `ℤ` for `p = 0` and every `p ≥ 2` and `0` for
-`p = 1`, of the example of Barraud, Damian, Humilière and Oancea comparing the twisted symplectic
-homology of `T*S³` with the homology of `𝓛S³` for coefficients concentrated in infinitely many
-degrees.
+This is the free loop space homology $`H_*(\mathcal{L}S^3; \mathbb{Z})`, $`\mathbb{Z}` for $`p = 0`
+and every $`p \ge 2` and $`0` for $`p = 1`, of the example of Barraud, Damian, Humilière and Oancea
+comparing the twisted symplectic homology of $`T\cdot S^3` with the homology of $`\mathcal{L}S^3`
+for coefficients concentrated in infinitely many degrees.
 
 ## Main results
 
-* `TauCeti.singularHomologyCircleMapThreeSphereEvenIso`,
-  `TauCeti.singularHomologyCircleMapThreeSphereOddIso`: `H_{2j}(𝓛S³; R) ≅ R` and
-  `H_{2j+3}(𝓛S³; R) ≅ R`.
-* `TauCeti.isZero_singularHomology_one_circleMap_threeSphere`: `H_1(𝓛S³; R) = 0`.
-* `TauCeti.nonempty_singularHomology_circleMap_threeSphere_iso_iff`: `H_p(𝓛S³; R) ≅ R` exactly when
-  `p ≠ 1`.
-* `TauCeti.singularHomologyMooreFreeLoopSpaceThreeSphereEvenIso`,
-  `TauCeti.singularHomologyMooreFreeLoopSpaceThreeSphereOddIso`,
-  `TauCeti.isZero_singularHomology_one_mooreFreeLoopSpace_threeSphere`,
-  `TauCeti.nonempty_singularHomology_mooreFreeLoopSpace_threeSphere_iso_iff`: the same for the
-  Moore free loop space.
+* {forward}`TauCeti.singularHomologyCircleMapThreeSphereEvenIso`,
+  {forward}`TauCeti.singularHomologyCircleMapThreeSphereOddIso`:
+  $`H_{2j}(\mathcal{L}S^3; R) \cong R` and $`H_{2j+3}(\mathcal{L}S^3; R) \cong R`.
+* {forward}`TauCeti.isZero_singularHomology_one_circleMap_threeSphere`:
+  $`H_1(\mathcal{L}S^3; R) = 0`.
+* {forward}`TauCeti.nonempty_singularHomology_circleMap_threeSphere_iso_iff`:
+  $`H_p(\mathcal{L}S^3; R) \cong R` exactly when $`p \ne 1`.
+* {forward}`TauCeti.singularHomologyMooreFreeLoopSpaceThreeSphereEvenIso`,
+  {forward}`TauCeti.singularHomologyMooreFreeLoopSpaceThreeSphereOddIso`,
+  {forward}`TauCeti.isZero_singularHomology_one_mooreFreeLoopSpace_threeSphere`,
+  {forward}`TauCeti.nonempty_singularHomology_mooreFreeLoopSpace_threeSphere_iso_iff`: the same for
+  the Moore free loop space.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1 (the homology of the loop space of a sphere).
 -/
 
@@ -82,7 +87,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (hE : finrank �
 
 section Homology
 
-/-- `Hₘ(C(S¹, S³); R) ≅ Hₘ(S³ × ΩS³; R)`. -/
+/-- $`H_m(C(S^1, S^3); R) \cong H_m(S^3 \times \Omega S^3; R)`. -/
 private def singularHomologyCircleMapThreeSphereIsoProd (m : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) m).obj (ModuleCat.of R R)).obj
         (TopCat.of C(Circle, sphere (0 : E) 1)) ≅
@@ -90,16 +95,17 @@ private def singularHomologyCircleMapThreeSphereIsoProd (m : ℕ) :
         (TopCat.of (sphere (0 : E) 1 × Path (threeSphereOne hE) (threeSphereOne hE))) :=
   (circleMapThreeSphereHomeomorphProd hE).toHomotopyEquiv.singularHomologyIso _ m
 
-/-- `H_{2j}(ΩS³; R) ≅ R`. -/
+/-- $`H_{2j}(\Omega S^3; R) \cong R`. -/
 private def singularHomologyLoopSpaceThreeSphereEvenIso (x : sphere (0 : E) 1) (j : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (2 * j)).obj (ModuleCat.of R R)).obj
         (TopCat.of (Path x x)) ≅ ModuleCat.of R R :=
   eqToIso (by rw [show 2 * j = j * (3 - 1) by omega]) ≪≫
     singularHomologyLoopSpaceSphereIso hE (by norm_num) x R j
 
-/-- **The even-degree homology of the free loop space of `S³`**: `H_{2j}(C(S¹, S³); R) ≅ R` for
-the unit sphere `S³` of a four-dimensional real normed space, every ring `R` and every `j`. The
-inclusion of the loop space `ΩS³` at a point is an isomorphism in these degrees. -/
+/-- *The even-degree homology of the free loop space of $`S^3`*: $`H_{2j}(C(S^1, S^3); R) \cong R`
+for the unit sphere $`S^3` of a four-dimensional real normed space, every ring {lean}`R` and every
+{lean}`j`. The inclusion of the loop space $`\Omega S^3` at a point is an isomorphism in these
+degrees. -/
 def singularHomologyCircleMapThreeSphereEvenIso (j : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (2 * j)).obj (ModuleCat.of R R)).obj
         (TopCat.of C(Circle, sphere (0 : E) 1)) ≅ ModuleCat.of R R :=
@@ -116,9 +122,10 @@ def singularHomologyCircleMapThreeSphereEvenIso (j : ℕ) :
   singularHomologyCircleMapThreeSphereIsoProd hE R (2 * j) ≪≫ (@asIso _ _ _ _ _ hiso).symm ≪≫
     singularHomologyLoopSpaceThreeSphereEvenIso hE R x j
 
-/-- **The odd-degree homology of the free loop space of `S³`**: `H_{2j+3}(C(S¹, S³); R) ≅ R` for
-the unit sphere `S³` of a four-dimensional real normed space, every ring `R` and every `j`. By the
-Künneth formula it is `H_{2j}(ΩS³; R)`, since `H_{2j+3}(ΩS³; R)` vanishes. -/
+/-- *The odd-degree homology of the free loop space of $`S^3`*: $`H_{2j+3}(C(S^1, S^3); R) \cong R`
+for the unit sphere $`S^3` of a four-dimensional real normed space, every ring {lean}`R` and every
+{lean}`j`. By the Künneth formula it is $`H_{2j}(\Omega S^3; R)`, since $`H_{2j+3}(\Omega S^3; R)`
+vanishes. -/
 def singularHomologyCircleMapThreeSphereOddIso (j : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (2 * j + 3)).obj (ModuleCat.of R R)).obj
         (TopCat.of C(Circle, sphere (0 : E) 1)) ≅ ModuleCat.of R R :=
@@ -128,8 +135,8 @@ def singularHomologyCircleMapThreeSphereOddIso (j : ℕ) :
     singularHomologyLoopSpaceThreeSphereEvenIso hE R _ j
 
 include hE in
-/-- **The first homology of the free loop space of `S³` vanishes**: `H_1(C(S¹, S³); R) = 0` for the
-unit sphere `S³` of a four-dimensional real normed space and every ring `R`. -/
+/-- *The first homology of the free loop space of $`S^3` vanishes*: $`H_1(C(S^1, S^3); R) = 0` for
+the unit sphere $`S^3` of a four-dimensional real normed space and every ring {lean}`R`. -/
 theorem isZero_singularHomology_one_circleMap_threeSphere :
     IsZero (((singularHomologyFunctor (ModuleCat.{u} R) 1).obj (ModuleCat.of R R)).obj
       (TopCat.of C(Circle, sphere (0 : E) 1))) :=
@@ -138,9 +145,9 @@ theorem isZero_singularHomology_one_circleMap_threeSphere :
     (singularHomologyCircleMapThreeSphereIsoProd hE R 1)
 
 include hE in
-/-- **The homology of the free loop space of `S³`**: for the unit sphere `S³` of a
-four-dimensional real normed space and a nontrivial ring `R`, `H_p(C(S¹, S³); R) ≅ R` exactly when
-`p ≠ 1`. -/
+/-- *The homology of the free loop space of $`S^3`*: for the unit sphere $`S^3` of a
+four-dimensional real normed space and a nontrivial ring {lean}`R`, $`H_p(C(S^1, S^3); R) \cong R`
+exactly when $`p \ne 1`. -/
 theorem nonempty_singularHomology_circleMap_threeSphere_iso_iff [Nontrivial R] (p : ℕ) :
     Nonempty (((singularHomologyFunctor (ModuleCat.{u} R) p).obj (ModuleCat.of R R)).obj
         (TopCat.of C(Circle, sphere (0 : E) 1)) ≅ ModuleCat.of R R) ↔ p ≠ 1 := by
@@ -159,7 +166,7 @@ end Homology
 
 section Moore
 
-/-- `Hₘ` of the Moore free loop space of `S³` is that of `C(S¹, S³)`. -/
+/-- $`H_m` of the Moore free loop space of $`S^3` is that of $`C(S^1, S^3)`. -/
 private def singularHomologyMooreFreeLoopSpaceThreeSphereIso (m : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) m).obj (ModuleCat.of R R)).obj
         (TopCat.of (MooreFreeLoopSpace (sphere (0 : E) 1))) ≅
@@ -167,16 +174,18 @@ private def singularHomologyMooreFreeLoopSpaceThreeSphereIso (m : ℕ) :
         (TopCat.of C(Circle, sphere (0 : E) 1)) :=
   (MooreFreeLoopSpace.homotopyEquivCircleMap (sphere (0 : E) 1)).singularHomologyIso _ m
 
-/-- **The even-degree homology of the Moore free loop space of `S³`**: `H_{2j}(𝓛S³; R) ≅ R` for
-the unit sphere `S³` of a four-dimensional real normed space, every ring `R` and every `j`. -/
+/-- *The even-degree homology of the Moore free loop space of $`S^3`*:
+$`H_{2j}(\mathcal{L}S^3; R) \cong R` for the unit sphere $`S^3` of a four-dimensional real normed
+space, every ring {lean}`R` and every {lean}`j`. -/
 def singularHomologyMooreFreeLoopSpaceThreeSphereEvenIso (j : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (2 * j)).obj (ModuleCat.of R R)).obj
         (TopCat.of (MooreFreeLoopSpace (sphere (0 : E) 1))) ≅ ModuleCat.of R R :=
   singularHomologyMooreFreeLoopSpaceThreeSphereIso R _ ≪≫
     singularHomologyCircleMapThreeSphereEvenIso hE R j
 
-/-- **The odd-degree homology of the Moore free loop space of `S³`**: `H_{2j+3}(𝓛S³; R) ≅ R` for
-the unit sphere `S³` of a four-dimensional real normed space, every ring `R` and every `j`. -/
+/-- *The odd-degree homology of the Moore free loop space of $`S^3`*:
+$`H_{2j+3}(\mathcal{L}S^3; R) \cong R` for the unit sphere $`S^3` of a four-dimensional real normed
+space, every ring {lean}`R` and every {lean}`j`. -/
 def singularHomologyMooreFreeLoopSpaceThreeSphereOddIso (j : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) (2 * j + 3)).obj (ModuleCat.of R R)).obj
         (TopCat.of (MooreFreeLoopSpace (sphere (0 : E) 1))) ≅ ModuleCat.of R R :=
@@ -184,8 +193,9 @@ def singularHomologyMooreFreeLoopSpaceThreeSphereOddIso (j : ℕ) :
     singularHomologyCircleMapThreeSphereOddIso hE R j
 
 include hE in
-/-- **The first homology of the Moore free loop space of `S³` vanishes**: `H_1(𝓛S³; R) = 0` for the
-unit sphere `S³` of a four-dimensional real normed space and every ring `R`. -/
+/-- *The first homology of the Moore free loop space of $`S^3` vanishes*:
+$`H_1(\mathcal{L}S^3; R) = 0` for the unit sphere $`S^3` of a four-dimensional real normed space and
+every ring {lean}`R`. -/
 theorem isZero_singularHomology_one_mooreFreeLoopSpace_threeSphere :
     IsZero (((singularHomologyFunctor (ModuleCat.{u} R) 1).obj (ModuleCat.of R R)).obj
       (TopCat.of (MooreFreeLoopSpace (sphere (0 : E) 1)))) :=
@@ -193,9 +203,9 @@ theorem isZero_singularHomology_one_mooreFreeLoopSpace_threeSphere :
     (singularHomologyMooreFreeLoopSpaceThreeSphereIso R 1)
 
 include hE in
-/-- **The homology of the Moore free loop space of `S³`**: for the unit sphere `S³` of a
-four-dimensional real normed space and a nontrivial ring `R`, `H_p(𝓛S³; R) ≅ R` exactly when
-`p ≠ 1`. -/
+/-- *The homology of the Moore free loop space of $`S^3`*: for the unit sphere $`S^3` of a
+four-dimensional real normed space and a nontrivial ring {lean}`R`,
+$`H_p(\mathcal{L}S^3; R) \cong R` exactly when $`p \ne 1`. -/
 theorem nonempty_singularHomology_mooreFreeLoopSpace_threeSphere_iso_iff [Nontrivial R] (p : ℕ) :
     Nonempty (((singularHomologyFunctor (ModuleCat.{u} R) p).obj (ModuleCat.of R R)).obj
         (TopCat.of (MooreFreeLoopSpace (sphere (0 : E) 1))) ≅ ModuleCat.of R R) ↔ p ≠ 1 :=

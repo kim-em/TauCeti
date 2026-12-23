@@ -11,46 +11,53 @@ import TauCeti.Analysis.MeanInequalities
 import TauCeti.Basic.PEquiv
 import TauCeti.Data.Option.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.PEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein distances between persistence diagrams
 
-For `q > 0` the `q`-cost of a matching `M` of two persistence diagrams is the `ℓ^q` norm of its
-distances: the `q`-th root of the sum of the `q`-th powers of the `ℓ^∞` distances between matched
-points and of the distances of the unmatched points of either diagram to the diagonal. The sums
-are unconditional sums in `ℝ≥0∞`, so diagrams with infinitely many points are allowed. The
-`q`-Wasserstein distance between two diagrams is the infimum of the `q`-costs of their matchings
-(Dey–Wang, Definition 3.10, p. 75; Oudot, p. 63). Points are compared in `ℓ^∞`, where Dey–Wang use
-the `ℓ^q` norm of the plane; the `ℓ^∞` distance is the smaller.
+For $`q > 0` the $`q`-cost of a matching $`M` of two persistence diagrams is the $`\mathcal{l}^q`
+norm of its distances: the $`q`-th root of the sum of the $`q`-th powers of the
+$`\mathcal{l}^{\infty}` distances between matched points and of the distances of the unmatched
+points of either diagram to the diagonal. The sums are unconditional sums in
+$`\mathbb{R}\ge0\infty`, so diagrams with infinitely many points are allowed. The $`q`-Wasserstein
+distance between two diagrams is the infimum of the $`q`-costs of their matchings (Dey–Wang,
+Definition 3.10, p. 75; Oudot, p. 63). Points are compared in $`\mathcal{l}^{\infty}`, where
+Dey–Wang use the $`\mathcal{l}^q` norm of the plane; the $`\mathcal{l}^{\infty}` distance is the
+smaller.
 
 ## Main definitions
 
-* `TauCeti.Matching.qCost M q`: the `q`-cost of a matching.
-* `TauCeti.wassersteinDist q D E`: the `q`-Wasserstein distance between two diagrams.
+* {forward_lean}`TauCeti.Matching.qCost M q`: the $`q`-cost of a matching.
+* {forward_lean}`TauCeti.wassersteinDist q D E`: the $`q`-Wasserstein distance between two diagrams.
 
 ## Main results
 
-* `TauCeti.Matching.cost_le_qCost`: for `q > 0` the bottleneck cost is at most the `q`-cost.
-* `TauCeti.Matching.qCost_symm`, `TauCeti.Matching.qCost_refl`: the inverse matching has the same
-  `q`-cost, and the identity matching has `q`-cost `0` for `q > 0`.
-* `TauCeti.Matching.qCost_trans_le`: for `q ≥ 1`, composing matchings adds at most their
-  `q`-costs (Minkowski's inequality).
-* `TauCeti.le_wassersteinDist_iff`, `TauCeti.wassersteinDist_lt_iff`: the infimum
-  characterisation of the `q`-Wasserstein distance.
-* `TauCeti.bottleneckDist_le_wassersteinDist`: for `q > 0`, `d_B ≤ W_q`.
-* `TauCeti.wassersteinDist_triangle`, `TauCeti.wassersteinDist_comm`,
-  `TauCeti.wassersteinDist_self`: for `q ≥ 1` the `q`-Wasserstein distance is an extended
-  pseudometric on diagrams.
+* {forward}`TauCeti.Matching.cost_le_qCost`: for $`q > 0` the bottleneck cost is at most the
+  $`q`-cost.
+* {forward}`TauCeti.Matching.qCost_symm`, {forward}`TauCeti.Matching.qCost_refl`: the inverse
+  matching has the same $`q`-cost, and the identity matching has $`q`-cost $`0` for $`q > 0`.
+* {forward}`TauCeti.Matching.qCost_trans_le`: for $`q \ge 1`, composing matchings adds at most their
+  $`q`-costs (Minkowski's inequality).
+* {forward}`TauCeti.le_wassersteinDist_iff`, {forward}`TauCeti.wassersteinDist_lt_iff`: the infimum
+  characterisation of the $`q`-Wasserstein distance.
+* {forward}`TauCeti.bottleneckDist_le_wassersteinDist`: for $`q > 0`, $`d_B \le W_q`.
+* {forward}`TauCeti.wassersteinDist_triangle`, {forward}`TauCeti.wassersteinDist_comm`,
+  {forward}`TauCeti.wassersteinDist_self`: for $`q \ge 1` the $`q`-Wasserstein distance is an
+  extended pseudometric on diagrams.
 
 ## References
 
-* T. K. Dey and Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press,
+* T. K. Dey and Y. Wang, _Computational Topology for Data Analysis_, Cambridge University Press,
   2022, Definition 3.10, p. 75.
-* S. Y. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, Mathematical
+* S. Y. Oudot, _Persistence Theory: From Quiver Representations to Data Analysis_, Mathematical
   Surveys and Monographs 209, American Mathematical Society, 2015, p. 63.
 
-The composition argument follows B. Braams, `lean-CKSD` (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Geometry/Persistence/DiagramDistances.lean` (`diagramWassersteinEDist_triangle`, for
+The composition argument follows B. Braams, lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+CKSD/Geometry/Persistence/DiagramDistances.lean (the source's triangle inequality lemma, for
 finite diagrams), here for unconditional sums.
 -/
 
@@ -66,22 +73,23 @@ namespace Matching
 
 variable {D E F : Diagram}
 
-/-- The `q`-cost of a matching: the `q`-th root of the sum, over the points `x` of the first
-diagram, of the `q`-th power of the distance from `x` to its matched point, or to the diagonal
-when `x` is unmatched, plus the sum of the `q`-th powers of the distances of the unmatched points
-of the second diagram to the diagonal. The sums are unconditional sums in `ℝ≥0∞`. -/
+/-- The {lean}`q`-cost of a matching: the {lean}`q`-th root of the sum, over the points $`x` of the
+first diagram, of the {lean}`q`-th power of the distance from $`x` to its matched point, or to the
+diagonal when $`x` is unmatched, plus the sum of the {lean}`q`-th powers of the distances of the
+unmatched points of the second diagram to the diagonal. The sums are unconditional sums in
+$`\mathbb{R}\ge0\infty`. -/
 def qCost (M : Matching D E) (q : ℝ) : ℝ≥0∞ :=
   ((∑' x : D.Pt, (M x).elim (diagDist x.point ^ q) fun y ↦ pointDist x.point y.point ^ q) +
     ∑' y : E.Pt, (M.symm y).elim (diagDist y.point ^ q) fun _ ↦ 0) ^ (1 / q)
 
-/-- Unfolding `TauCeti.Matching.qCost`. -/
+/-- Unfolding {name}`TauCeti.Matching.qCost`. -/
 theorem qCost_def (M : Matching D E) (q : ℝ) :
     qCost M q =
       ((∑' x : D.Pt, (M x).elim (diagDist x.point ^ q) fun y ↦ pointDist x.point y.point ^ q) +
         ∑' y : E.Pt, (M.symm y).elim (diagDist y.point ^ q) fun _ ↦ 0) ^ (1 / q) :=
   (rfl)
 
-/-- The sum inside the `q`-cost, with the matched pairs read from the second diagram. -/
+/-- The sum inside the {lean}`q`-cost, with the matched pairs read from the second diagram. -/
 private theorem tsum_add_tsum_eq_symm (M : Matching D E) (q : ℝ) :
     (∑' x : D.Pt, (M x).elim (diagDist x.point ^ q) fun y ↦ pointDist x.point y.point ^ q) +
         ∑' y : E.Pt, (M.symm y).elim (diagDist y.point ^ q) (fun _ ↦ 0) =
@@ -102,7 +110,7 @@ private theorem tsum_add_tsum_eq_symm (M : Matching D E) (q : ℝ) :
   rw [hL, hR, M.tsum_elim_zero_comm fun x y ↦ pointDist x.point y.point ^ q]
   ring
 
-/-- The inverse of a matching has the same `q`-cost. -/
+/-- The inverse of a matching has the same {lean}`q`-cost. -/
 @[simp]
 theorem qCost_symm (M : Matching D E) (q : ℝ) : qCost M.symm q = qCost M q := by
   have h (y : E.Pt) : ((M.symm y).elim (diagDist y.point ^ q) fun x ↦
@@ -113,20 +121,20 @@ theorem qCost_symm (M : Matching D E) (q : ℝ) : qCost M.symm q = qCost M q := 
 
 /-- The distances of a matching, indexed by the points of both diagrams: a point of the first
 diagram carries its distance to its matched point, or to the diagonal when it is unmatched, and a
-point of the second diagram carries its distance to the diagonal when it is unmatched, and `0`
+point of the second diagram carries its distance to the diagonal when it is unmatched, and $`0`
 otherwise. -/
 private def qVec (M : Matching D E) : D.Pt ⊕ E.Pt → ℝ≥0∞ :=
   Sum.elim (fun x ↦ (M x).elim (diagDist x.point) fun y ↦ pointDist x.point y.point)
     fun y ↦ (M.symm y).elim (diagDist y.point) fun _ ↦ 0
 
-/-- For `q > 0` the `q`-cost is the `ℓ^q` norm of `qVec`. -/
+/-- For $`q > 0` the {lean}`q`-cost is the $`\mathcal{l}^q` norm of {name}`qVec`. -/
 private theorem qCost_eq_tsum_qVec (M : Matching D E) {q : ℝ} (hq : 0 < q) :
     qCost M q = (∑' s, qVec M s ^ q) ^ (1 / q) := by
   rw [qCost_def, Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable]
   simp only [qVec, Sum.elim_inl, Sum.elim_inr, ← Option.elim_comp (· ^ q),
     ENNReal.zero_rpow_of_pos hq]
 
-/-- For `q > 0` the bottleneck cost of a matching is at most its `q`-cost. -/
+/-- For $`q > 0` the bottleneck cost of a matching is at most its {lean}`q`-cost. -/
 theorem cost_le_qCost (M : Matching D E) {q : ℝ} (hq : 0 < q) : M.cost ≤ qCost M q := by
   have key (s : D.Pt ⊕ E.Pt) : qVec M s ≤ qCost M q := by
     rw [qCost_eq_tsum_qVec M hq]
@@ -137,15 +145,15 @@ theorem cost_le_qCost (M : Matching D E) {q : ℝ} (hq : 0 < q) : M.cost ≤ qCo
   · simpa [qVec, h] using key (.inl x)
   · simpa [qVec, h] using key (.inr y)
 
-/-- For `q > 0` the identity matching of a diagram with itself has `q`-cost `0`. -/
+/-- For $`q > 0` the identity matching of a diagram with itself has {lean}`q`-cost $`0`. -/
 @[simp]
 theorem qCost_refl (D : Diagram) {q : ℝ} (hq : 0 < q) : qCost (PEquiv.refl D.Pt) q = 0 := by
   simp [qCost_def, PEquiv.refl_apply, PEquiv.symm_refl, ENNReal.zero_rpow_of_pos hq, hq]
 
-/-- The index of a term of the `q`-cost of a composite matching `M.trans N` among the points of
-the three diagrams: a point of the first diagram matched by `M` to `y` goes to `y`, and an
-unmatched point of the third diagram that `N` matches to a point `y` left unmatched by `M` goes to
-`y`. -/
+/-- The index of a term of the $`q`-cost of a composite matching {lean}`M.trans N` among the points
+of the three diagrams: a point of the first diagram matched by {lean}`M` to $`y` goes to $`y`, and
+an unmatched point of the third diagram that {lean}`N` matches to a point $`y` left unmatched by
+{lean}`M` goes to $`y`. -/
 private def transIndex (M : Matching D E) (N : Matching E F) :
     D.Pt ⊕ F.Pt → D.Pt ⊕ (E.Pt ⊕ F.Pt) :=
   Sum.elim (fun x ↦ (M x).elim (.inl x) fun y ↦ .inr (.inl y))
@@ -195,17 +203,17 @@ private theorem transIndex_injective (M : Matching D E) (N : Matching E F) :
         exact congrArg _ (N.symm.inj hz hz')
       · rw [h]
 
-/-- The terms of the `q`-cost of `M`, with the matched pairs read from the second diagram, as a
-vector on the points of the three diagrams. -/
+/-- The terms of the $`q`-cost of {lean}`M`, with the matched pairs read from the second diagram, as
+a vector on the points of the three diagrams. -/
 private def transLeft (M : Matching D E) : D.Pt ⊕ (E.Pt ⊕ F.Pt) → ℝ≥0∞ :=
   Sum.elim (fun x ↦ (M x).elim (diagDist x.point) fun _ ↦ 0)
     (Sum.elim (fun y ↦ (M.symm y).elim (diagDist y.point) fun x ↦ pointDist x.point y.point) 0)
 
-/-- The terms of the `q`-cost of `N` as a vector on the points of the three diagrams. -/
+/-- The terms of the $`q`-cost of {lean}`N` as a vector on the points of the three diagrams. -/
 private def transRight (N : Matching E F) : D.Pt ⊕ (E.Pt ⊕ F.Pt) → ℝ≥0∞ :=
   Sum.elim 0 (qVec N)
 
-/-- The `q`-th powers of `transLeft M` sum to those of `qVec M`. -/
+/-- The {lean}`q`-th powers of {lean}`transLeft M` sum to those of {lean}`qVec M`. -/
 private theorem tsum_transLeft_rpow (M : Matching D E) {q : ℝ} (hq : 0 < q) :
     ∑' t, transLeft (F := F) M t ^ q = ∑' s, qVec M s ^ q := by
   rw [Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable,
@@ -215,15 +223,15 @@ private theorem tsum_transLeft_rpow (M : Matching D E) {q : ℝ} (hq : 0 < q) :
     ENNReal.zero_rpow_of_pos hq, tsum_zero, add_zero]
   rw [tsum_add_tsum_eq_symm M q, add_comm]
 
-/-- The `q`-th powers of `transRight N` sum to those of `qVec N`. -/
+/-- The {lean}`q`-th powers of {lean}`transRight N` sum to those of {lean}`qVec N`. -/
 private theorem tsum_transRight_rpow (N : Matching E F) {q : ℝ} (hq : 0 < q) :
     ∑' t, transRight (D := D) N t ^ q = ∑' s, qVec N s ^ q := by
   rw [Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable]
   simp only [transRight, Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, ENNReal.zero_rpow_of_pos hq,
     tsum_zero, zero_add]
 
-/-- Each term of the `q`-cost of `M.trans N` is at most the sum of the terms of the `q`-costs of
-`M` and `N` at its index. -/
+/-- Each term of the $`q`-cost of {lean}`M.trans N` is at most the sum of the terms of the
+$`q`-costs of {lean}`M` and {lean}`N` at its index. -/
 private theorem qVec_trans_le (M : Matching D E) (N : Matching E F) (s : D.Pt ⊕ F.Pt) :
     qVec (M.trans N) s ≤
       transLeft M (transIndex M N s) + transRight N (transIndex M N s) := by
@@ -246,8 +254,8 @@ private theorem qVec_trans_le (M : Matching D E) (N : Matching E F) (s : D.Pt �
           add_comm] using diagDist_le_pointDist_add z.point y.point
       · simp [qVec, transIndex, transLeft, transRight, hz, hy, hP]
 
-/-- For `q ≥ 1`, composing matchings adds at most their `q`-costs: the terms of the composite are
-bounded by sums of terms of the two matchings, and Minkowski's inequality applies. -/
+/-- For $`q \ge 1`, composing matchings adds at most their {lean}`q`-costs: the terms of the
+composite are bounded by sums of terms of the two matchings, and Minkowski's inequality applies. -/
 theorem qCost_trans_le (M : Matching D E) (N : Matching E F) {q : ℝ} (hq : 1 ≤ q) :
     qCost (M.trans N) q ≤ qCost M q + qCost N q := by
   have hq0 : 0 < q := zero_lt_one.trans_le hq
@@ -263,52 +271,52 @@ theorem qCost_trans_le (M : Matching D E) (N : Matching E F) {q : ℝ} (hq : 1 �
 
 end Matching
 
-/-- The `q`-Wasserstein distance between two persistence diagrams: the infimum of the `q`-costs of
-their matchings. -/
+/-- The {lean}`q`-Wasserstein distance between two persistence diagrams: the infimum of the
+{lean}`q`-costs of their matchings. -/
 def wassersteinDist (q : ℝ) (D E : Diagram) : ℝ≥0∞ :=
   ⨅ M : Matching D E, M.qCost q
 
-/-- Unfolding `TauCeti.wassersteinDist`. -/
+/-- Unfolding {name}`TauCeti.wassersteinDist`. -/
 theorem wassersteinDist_def (q : ℝ) (D E : Diagram) :
     wassersteinDist q D E = ⨅ M : Matching D E, M.qCost q :=
   (rfl)
 
 variable {D E F : Diagram}
 
-/-- The `q`-Wasserstein distance is at most the `q`-cost of any matching. -/
+/-- The {lean}`q`-Wasserstein distance is at most the {lean}`q`-cost of any matching. -/
 theorem wassersteinDist_le_qCost (q : ℝ) (M : Matching D E) : wassersteinDist q D E ≤ M.qCost q :=
   iInf_le _ M
 
-/-- A lower bound for the `q`-Wasserstein distance is a lower bound for the `q`-cost of every
-matching. -/
+/-- A lower bound for the {lean}`q`-Wasserstein distance is a lower bound for the {lean}`q`-cost of
+every matching. -/
 theorem le_wassersteinDist_iff {q : ℝ} {r : ℝ≥0∞} :
     r ≤ wassersteinDist q D E ↔ ∀ M : Matching D E, r ≤ M.qCost q :=
   le_iInf_iff
 
-/-- The `q`-Wasserstein distance is below `r` exactly when some matching has `q`-cost below
-`r`. -/
+/-- The {lean}`q`-Wasserstein distance is below {lean}`r` exactly when some matching has
+{lean}`q`-cost below {lean}`r`. -/
 theorem wassersteinDist_lt_iff {q : ℝ} {r : ℝ≥0∞} :
     wassersteinDist q D E < r ↔ ∃ M : Matching D E, M.qCost q < r :=
   iInf_lt_iff
 
-/-- For `q > 0` the bottleneck distance is at most the `q`-Wasserstein distance. -/
+/-- For $`q > 0` the bottleneck distance is at most the {lean}`q`-Wasserstein distance. -/
 theorem bottleneckDist_le_wassersteinDist {q : ℝ} (hq : 0 < q) (D E : Diagram) :
     bottleneckDist D E ≤ wassersteinDist q D E :=
   le_iInf fun M ↦ (bottleneckDist_le_cost M).trans (M.cost_le_qCost hq)
 
-/-- The `q`-Wasserstein distance is symmetric. -/
+/-- The {lean}`q`-Wasserstein distance is symmetric. -/
 theorem wassersteinDist_comm (q : ℝ) (D E : Diagram) :
     wassersteinDist q D E = wassersteinDist q E D :=
   le_antisymm (le_iInf fun M ↦ by simpa using wassersteinDist_le_qCost q M.symm)
     (le_iInf fun M ↦ by simpa using wassersteinDist_le_qCost q M.symm)
 
-/-- For `q > 0` the `q`-Wasserstein distance from a diagram to itself is `0`. -/
+/-- For $`q > 0` the {lean}`q`-Wasserstein distance from a diagram to itself is $`0`. -/
 @[simp]
 theorem wassersteinDist_self {q : ℝ} (hq : 0 < q) (D : Diagram) : wassersteinDist q D D = 0 :=
   le_antisymm ((wassersteinDist_le_qCost q (PEquiv.refl D.Pt)).trans_eq
     (Matching.qCost_refl D hq)) bot_le
 
-/-- The triangle inequality for the `q`-Wasserstein distance, `q ≥ 1`. -/
+/-- The triangle inequality for the {lean}`q`-Wasserstein distance, $`q \ge 1`. -/
 theorem wassersteinDist_triangle {q : ℝ} (hq : 1 ≤ q) (D E F : Diagram) :
     wassersteinDist q D F ≤ wassersteinDist q D E + wassersteinDist q E F :=
   ENNReal.le_iInf_add_iInf fun M N ↦

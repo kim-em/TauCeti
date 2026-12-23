@@ -16,81 +16,92 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.FunctorCategory
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.Realization
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 public import TauCeti.CategoryTheory.Bicategory.CatEnriched
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical equivalences of quasicategories
 
-Mathlib's strict bicategory `SSet.QCat.bicategory` has quasicategories as objects, maps of
-simplicial sets as `1`-morphisms, and as hom-categories the homotopy categories of the
-simplicial internal homs `Fun(X, Y)`. A map `f : X ⟶ Y` of quasicategories is a *categorical
-equivalence* when it is an equivalence in this bicategory: it has a quasi-inverse `g` together
-with invertible natural transformations `𝟙 ≅ f ≫ g` and `g ≫ f ≅ 𝟙` in the homotopy categories
-of `Fun(X, X)` and `Fun(Y, Y)`.
+Mathlib's strict bicategory {name}`SSet.QCat.bicategory` has quasicategories as objects, maps of
+simplicial sets as $`1`-morphisms, and as hom-categories the homotopy categories of the simplicial
+internal homs $`\operatorname{Fun}(X, Y)`. A map $`f : X \longrightarrow Y` of quasicategories is a
+*categorical equivalence* when it is an equivalence in this bicategory: it has a quasi-inverse $`g`
+together with invertible natural transformations $`𝟙 \cong f \gg g` and $`g \gg f \cong 𝟙` in the
+homotopy categories of $`\operatorname{Fun}(X, X)` and $`\operatorname{Fun}(Y, Y)`.
 
 Equivalence of homotopy categories alone is weaker, since categorical equivalences also identify
 the higher mapping spaces. The comparison in the other direction is supplied here: the homotopy
-category functor acts on hom-categories through `SSet.ihomHoFunctor`, so every categorical
+category functor acts on hom-categories through {name}`SSet.ihomHoFunctor`, so every categorical
 equivalence induces an equivalence of homotopy categories. For nerves of ordinary categories the
 two notions agree with equivalence of categories.
 
-A categorical equivalence is moreover fully faithful (`SSet.IsFullyFaithful`): it induces weak
-equivalences of right mapping spaces. An invertible `2`-morphism `f ≅ g` is the class of an
-equivalence of `Fun(X, Y)` (`SSet.QCat.exists_isEquivalence_of_iso`), so `f` and `g` induce weak
-homotopy equivalences of right mapping spaces together
-(`SSet.rightMappingSpace.isWeakHomotopyEquivalence_map_iff_of_isEquivalence`). For a quasi-inverse
-`g` of `f`, the composites `f ≫ g` and `g ≫ f` are thus fully faithful, and two out of six gives
-the full faithfulness of `f`.
+A categorical equivalence is moreover fully faithful ({name}`SSet.IsFullyFaithful`): it induces weak
+equivalences of right mapping spaces. An invertible $`2`-morphism $`f \cong g` is the class of an
+equivalence of $`\operatorname{Fun}(X, Y)` ({forward}`SSet.QCat.exists_isEquivalence_of_iso`), so
+$`f` and $`g` induce weak homotopy equivalences of right mapping spaces together
+({name}`SSet.rightMappingSpace.isWeakHomotopyEquivalence_map_iff_of_isEquivalence`). For a
+quasi-inverse $`g` of $`f`, the composites $`f \gg g` and $`g \gg f` are thus fully faithful, and
+two out of six gives the full faithfulness of $`f`.
 
 ## Main declarations
 
-* `SSet.QCat.homotopyCategoryFunctor X Y`: the functor from the hom-category `X ⟶ Y` of the
-  bicategory of quasicategories to `ho X ⥤ ho Y`, which sends `f` to `mapHomotopyCategory f.hom`.
-* `SSet.QCat.nonempty_iso_homMk_pre_app`: an invertible `2`-morphism `h ≅ h'` gives an invertible
-  `2`-morphism between the precomposition maps `Fun(Y, E) ⟶ Fun(X, E)`.
-* `SSet.QCat.IsCategoricalEquivalence`: categorical equivalences of quasicategories, with
-  `SSet.QCat.isCategoricalEquivalence_iff_exists_equivalence` identifying them with the
-  `1`-morphisms underlying equivalences in the bicategory. They contain the isomorphisms, are
-  closed under composition, are invariant under invertible `2`-morphisms and satisfy two out of
+* {forward_lean}`SSet.QCat.homotopyCategoryFunctor X Y`: the functor from the hom-category
+  $`X \longrightarrow Y` of the bicategory of quasicategories to the functor category
+  $`\operatorname{ho} X \rightsquigarrow \operatorname{ho} Y`, which sends $`f` to the map of
+  homotopy categories induced by the underlying map of $`f`.
+* {forward}`SSet.QCat.nonempty_iso_homMk_pre_app`: an invertible $`2`-morphism $`h \cong h'` gives
+  an invertible $`2`-morphism between the precomposition maps
+  $`\operatorname{Fun}(Y, E) \longrightarrow \operatorname{Fun}(X, E)`.
+* {forward}`SSet.QCat.IsCategoricalEquivalence`: categorical equivalences of quasicategories, with
+  {forward}`SSet.QCat.isCategoricalEquivalence_iff_exists_equivalence` identifying them with the
+  $`1`-morphisms underlying equivalences in the bicategory. They contain the isomorphisms, are
+  closed under composition, are invariant under invertible $`2`-morphisms and satisfy two out of
   three.
-* `SSet.QCat.IsCategoricalEquivalence.pre_app`: precomposition `Fun(Y, E) ⟶ Fun(X, E)` with a
-  categorical equivalence `X ⟶ Y` is a categorical equivalence.
-* `SSet.QCat.IsCategoricalEquivalence.of_rlp_monomorphisms`: a trivial fibration between
+* {forward}`SSet.QCat.IsCategoricalEquivalence.pre_app`: precomposition
+  $`\operatorname{Fun}(Y, E) \longrightarrow \operatorname{Fun}(X, E)` with a categorical
+  equivalence $`X \longrightarrow Y` is a categorical equivalence.
+* {forward}`SSet.QCat.IsCategoricalEquivalence.of_rlp_monomorphisms`: a trivial fibration between
   quasicategories is a categorical equivalence.
-* `SSet.HomotopyCategory.nonempty_iso_mk_of_rlp_monomorphisms`: vertices with the same image under a
-  trivial fibration are isomorphic in the homotopy category.
-* `SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`: a categorical
+* {forward}`SSet.HomotopyCategory.nonempty_iso_mk_of_rlp_monomorphisms`: vertices with the same
+  image under a trivial fibration are isomorphic in the homotopy category.
+* {forward}`SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`: a categorical
   equivalence induces an equivalence of homotopy categories.
-* `SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`: a categorical equivalence is
+* {forward}`SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`: a categorical equivalence is
   essentially surjective, every vertex of the target being joined by an equivalence to a vertex of
   the image.
-* `SSet.QCat.IsCategoricalEquivalence.isEquivalence_map_iff`: a categorical equivalence preserves
-  and reflects equivalences.
-* `SSet.QCat.homEquiv_eq_mk`, `SSet.QCat.exists_isEquivalence_of_iso`: the objects of the
-  hom-categories are the vertices of `Fun(X, Y)`, and their isomorphisms are classes of
-  equivalences of `Fun(X, Y)`.
-* `SSet.QCat.nonempty_iso_of_isEquivalence`: conversely, an equivalence of `Fun(X, Y)` between the
-  vertices corresponding to `f` and `g` gives an invertible `2`-morphism `f ≅ g`.
-* `SSet.QCat.isCategoricalEquivalence_of_isEquivalence_comp`: a map is a categorical equivalence
-  when both composites with some map back are equivalent to the identities in the functor
-  quasicategories.
-* `SSet.QCat.IsCategoricalEquivalence.of_iso`,
-  `SSet.QCat.IsCategoricalEquivalence.of_isEquivalence`: categorical equivalences are invariant
-  under invertible `2`-morphisms, that is under equivalences of `Fun(X, Y)`.
-* `SSet.QCat.isFullyFaithful_iff_of_iso`: isomorphic `1`-morphisms are fully faithful together.
-* `SSet.QCat.IsCategoricalEquivalence.isFullyFaithful`: **a categorical equivalence is fully
-  faithful.**
-* `CategoryTheory.Iso.nerveMap`: a natural isomorphism of functors gives an invertible natural
-  transformation between their nerves, with components computed by
-  `CategoryTheory.Iso.nerveMap_hom_base` and `CategoryTheory.Iso.nerveMap_inv_base`.
-* `SSet.QCat.isCategoricalEquivalence_homMk_nerveMap_iff`: a functor between categories is an
-  equivalence exactly when its nerve is a categorical equivalence.
+* {forward}`SSet.QCat.IsCategoricalEquivalence.isEquivalence_map_iff`: a categorical equivalence
+  preserves and reflects equivalences.
+* {forward}`SSet.QCat.homEquiv_eq_mk`, {forward}`SSet.QCat.exists_isEquivalence_of_iso`: the objects
+  of the hom-categories are the vertices of $`\operatorname{Fun}(X, Y)`, and their isomorphisms are
+  classes of equivalences of $`\operatorname{Fun}(X, Y)`.
+* {forward}`SSet.QCat.nonempty_iso_of_isEquivalence`: conversely, an equivalence of
+  $`\operatorname{Fun}(X, Y)` between the vertices corresponding to $`f` and $`g` gives an
+  invertible $`2`-morphism $`f \cong g`.
+* {forward}`SSet.QCat.isCategoricalEquivalence_of_isEquivalence_comp`: a map is a categorical
+  equivalence when both composites with some map back are equivalent to the identities in the
+  functor quasicategories.
+* {forward}`SSet.QCat.IsCategoricalEquivalence.of_iso`,
+  {forward}`SSet.QCat.IsCategoricalEquivalence.of_isEquivalence`: categorical equivalences are
+  invariant under invertible $`2`-morphisms, that is under equivalences of
+  $`\operatorname{Fun}(X, Y)`.
+* {forward}`SSet.QCat.isFullyFaithful_iff_of_iso`: isomorphic $`1`-morphisms are fully faithful
+  together.
+* {forward}`SSet.QCat.IsCategoricalEquivalence.isFullyFaithful`: *a categorical equivalence is fully
+  faithful.*
+* {forward}`CategoryTheory.Iso.nerveMap`: a natural isomorphism of functors gives an invertible
+  natural transformation between their nerves, with components computed by
+  {forward}`CategoryTheory.Iso.nerveMap_hom_base` and
+  {forward}`CategoryTheory.Iso.nerveMap_inv_base`.
+* {forward}`SSet.QCat.isCategoricalEquivalence_homMk_nerveMap_iff`: a functor between categories is
+  an equivalence exactly when its nerve is a categorical equivalence.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.10 and §2.4.6.
-* J. Lurie, *Kerodon*, §4.5 (equivalences of ∞-categories) and §4.6.2 (fully faithful and
+* J. Lurie, _Higher Topos Theory_, §1.2.10 and §2.4.6.
+* J. Lurie, _Kerodon_, §4.5 (equivalences of ∞-categories) and §4.6.2 (fully faithful and
   essentially surjective functors).
-* E. Riehl and D. Verity, *The 2-category theory of quasi-categories*, Adv. Math. 280 (2015).
+* E. Riehl and D. Verity, _The 2-category theory of quasi-categories_, Adv. Math. 280 (2015).
 -/
 
 public section
@@ -102,7 +113,7 @@ open CategoryTheory MonoidalCategory MonoidalClosed Simplicial
 namespace SSet.QCat
 
 /-- The hom-categories of the bicategory of quasicategories, made available to instance
-search on the type `X ⟶ Y` of maps of quasicategories. -/
+search on the type $`X \longrightarrow Y` of maps of quasicategories. -/
 instance homCategory (X Y : QCat.{u}) : Category (X ⟶ Y) := Bicategory.homCategory X Y
 
 /-- The underlying simplicial set of an object of the category of quasicategories is a
@@ -112,9 +123,9 @@ instance quasicategory_obj (X : QCat.{u}) : X.obj.Quasicategory :=
 
 variable {X Y Z : QCat.{u}}
 
-/-- The functor from the hom-category `X ⟶ Y` of the bicategory of quasicategories to the
-category of functors between the homotopy categories. It sends a map `f` to
-`mapHomotopyCategory f.hom`, see `homotopyCategoryFunctor_obj`. -/
+/-- The functor from the hom-category $`X \longrightarrow Y` of the bicategory of quasicategories to
+the category of functors between the homotopy categories. It sends a map $`f` to the map of homotopy
+categories induced by the underlying map of $`f`, see {forward}`homotopyCategoryFunctor_obj`. -/
 noncomputable def homotopyCategoryFunctor (X Y : QCat.{u}) :
     (X ⟶ Y) ⥤ (X.obj.HomotopyCategory ⥤ Y.obj.HomotopyCategory) where
   obj f := (ihomHoFunctor X.obj Y.obj).obj (CatEnrichedOrdinary.homEquiv f)
@@ -129,16 +140,17 @@ lemma homotopyCategoryFunctor_obj (f : X ⟶ Y) :
   -- uncurries to `f.hom` by definition.
   ihomHoFunctor_obj_mk _
 
-/-- The value of `homotopyCategoryFunctor X Y` on `f` is the value of `ihomHoFunctor` on the
-vertex of `Fun(X, Y)` corresponding to `f`. -/
+/-- The value of {lean}`homotopyCategoryFunctor X Y` on {lean}`f` is the value of
+{name}`ihomHoFunctor` on the vertex of $`\operatorname{Fun}(X, Y)` corresponding to {lean}`f`. -/
 lemma homotopyCategoryFunctor_obj_eq_ihomHoFunctor_obj (f : X ⟶ Y) :
     (homotopyCategoryFunctor X Y).obj f =
       (ihomHoFunctor X.obj Y.obj).obj (CatEnrichedOrdinary.homEquiv f) :=
   (rfl)
 
-/-- On a `2`-morphism `α`, the functor `homotopyCategoryFunctor X Y` is `ihomHoFunctor` applied to
-the underlying morphism of `ho Fun(X, Y)`; its components are computed on edges by
-`ihomHoFunctor_map_homMk_app`. -/
+/-- On a $`2`-morphism {lean}`α`, the functor {lean}`homotopyCategoryFunctor X Y` is
+{name}`ihomHoFunctor` applied to the underlying morphism of
+$`\operatorname{ho} \operatorname{Fun}(X, Y)`; its components are computed on edges by
+{name}`ihomHoFunctor_map_homMk_app`. -/
 @[simp]
 lemma homotopyCategoryFunctor_map {f g : X ⟶ Y} (α : f ⟶ g) :
     (homotopyCategoryFunctor X Y).map α =
@@ -147,8 +159,9 @@ lemma homotopyCategoryFunctor_map {f g : X ⟶ Y} (α : f ⟶ g) :
         eqToHom (homotopyCategoryFunctor_obj_eq_ihomHoFunctor_obj g).symm :=
   ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- The object of the hom-category `X ⟶ Y` underlying a `1`-morphism `f` of the bicategory of
-quasicategories is the vertex of `Fun(X, Y)` corresponding to the map `f.hom`. -/
+/-- The object of the hom-category $`X \longrightarrow Y` underlying a $`1`-morphism {lean}`f` of
+the bicategory of quasicategories is the vertex of $`\operatorname{Fun}(X, Y)` corresponding to the
+map {lean}`f.hom`. -/
 lemma homEquiv_eq_mk (f : X ⟶ Y) :
     CatEnrichedOrdinary.homEquiv f = HomotopyCategory.mk ((ihomObj₀Equiv X.obj Y.obj).symm f.hom) :=
   -- The `Cat`-enrichment is transported from the `SSet`-enrichment along `hoFunctor`, so by
@@ -157,8 +170,9 @@ lemma homEquiv_eq_mk (f : X ⟶ Y) :
   congrArg HomotopyCategory.mk
     ((Equiv.eq_symm_apply _).2 (ihomObj₀Equiv_unitHomEquiv (eHomEquiv SSet f)))
 
-/-- An invertible `2`-morphism `f ≅ g` of the bicategory of quasicategories is the class of an
-equivalence of `Fun(X, Y)` between the vertices corresponding to `f` and `g`. -/
+/-- An invertible $`2`-morphism $`f \cong g` of the bicategory of quasicategories is the class of an
+equivalence of $`\operatorname{Fun}(X, Y)` between the vertices corresponding to {lean}`f` and
+{lean}`g`. -/
 lemma exists_isEquivalence_of_iso {f g : X ⟶ Y} (e : f ≅ g) :
     ∃ α : Edge ((ihomObj₀Equiv X.obj Y.obj).symm f.hom) ((ihomObj₀Equiv X.obj Y.obj).symm g.hom),
       α.IsEquivalence := by
@@ -168,8 +182,9 @@ lemma exists_isEquivalence_of_iso {f g : X ⟶ Y} (e : f ≅ g) :
       eqToIso (homEquiv_eq_mk g)
   exact HomotopyCategory.nonempty_iso_mk_iff.1 ⟨φ⟩
 
-/-- An equivalence of `Fun(X, Y)` between the vertices corresponding to `f` and `g` gives an
-invertible `2`-morphism `f ≅ g` of the bicategory of quasicategories. -/
+/-- An equivalence of $`\operatorname{Fun}(X, Y)` between the vertices corresponding to {lean}`f`
+and {lean}`g` gives an invertible $`2`-morphism $`f \cong g` of the bicategory of quasicategories.
+-/
 lemma nonempty_iso_of_isEquivalence {f g : X ⟶ Y}
     {α : Edge ((ihomObj₀Equiv X.obj Y.obj).symm f.hom) ((ihomObj₀Equiv X.obj Y.obj).symm g.hom)}
     (hα : α.IsEquivalence) : Nonempty (f ≅ g) := by
@@ -178,7 +193,7 @@ lemma nonempty_iso_of_isEquivalence {f g : X ⟶ Y}
     eqToIso (homEquiv_eq_mk f) ≪≫ φ ≪≫ eqToIso (homEquiv_eq_mk g).symm
   exact ⟨CatEnrichedOrdinary.isoEquiv.symm ψ⟩
 
-/-- Isomorphic `1`-morphisms of the bicategory of quasicategories induce weak homotopy
+/-- Isomorphic $`1`-morphisms of the bicategory of quasicategories induce weak homotopy
 equivalences of right mapping spaces together. -/
 private lemma isWeakHomotopyEquivalence_map_of_iso {f g : X ⟶ Y} (e : f ≅ g) (x y : X.obj _⦋0⦌)
     (hf : IsWeakHomotopyEquivalence (rightMappingSpace.map x y f.hom)) :
@@ -188,18 +203,21 @@ private lemma isWeakHomotopyEquivalence_map_of_iso {f g : X ⟶ Y} (e : f ≅ g)
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at h
   exact h.1 hf
 
-/-- **Full faithfulness is invariant under isomorphism of `1`-morphisms**: if `f` and `g` are
-isomorphic in the hom-category `X ⟶ Y` of the bicategory of quasicategories, then `f` is fully
-faithful exactly when `g` is. -/
+/-- *Full faithfulness is invariant under isomorphism of $`1`-morphisms*: if {lean}`f` and {lean}`g`
+are isomorphic in the hom-category $`X \longrightarrow Y` of the bicategory of quasicategories, then
+{lean}`f` is fully faithful exactly when {lean}`g` is. -/
 lemma isFullyFaithful_iff_of_iso {f g : X ⟶ Y} (e : f ≅ g) :
     IsFullyFaithful f.hom ↔ IsFullyFaithful g.hom := by
   obtain ⟨α, hα⟩ := exists_isEquivalence_of_iso e
   simpa only [Equiv.apply_symm_apply] using isFullyFaithful_iff_of_isEquivalence hα
 
-/-- An invertible `2`-morphism `h ≅ h'` between maps `X ⟶ Y` of quasicategories gives an
-invertible `2`-morphism between the precomposition maps `Fun(Y, E) ⟶ Fun(X, E)`: it is the image of
-`h ≅ h'` under precomposition as a map `Fun(X, Y) ⟶ Fun(Fun(Y, E), Fun(X, E))`, which sends the
-vertex of `k` to the vertex of `pre k` (`SSet.curry_braiding_comp_app_ihomObj₀Equiv_symm`). -/
+/-- An invertible $`2`-morphism $`h \cong h'` between maps $`X \longrightarrow Y` of quasicategories
+gives an invertible $`2`-morphism between the precomposition maps
+$`\operatorname{Fun}(Y, E) \longrightarrow \operatorname{Fun}(X, E)`: it is the image of
+$`h \cong h'` under precomposition as a map
+$`\operatorname{Fun}(X, Y) \longrightarrow \operatorname{Fun}(\operatorname{Fun}(Y, E), \operatorname{Fun}(X, E))`,
+which sends the vertex of $`k` to the vertex of $`\operatorname{pre}(k)`
+({name}`SSet.curry_braiding_comp_app_ihomObj₀Equiv_symm`). -/
 lemma nonempty_iso_homMk_pre_app {h h' : X ⟶ Y} (α : h ≅ h') (E : SSet.{u}) [Quasicategory E] :
     Nonempty ((ObjectProperty.homMk ((pre h.hom).app E) :
         (⟨(ihom Y.obj).obj E, inferInstance⟩ : QCat.{u}) ⟶ ⟨(ihom X.obj).obj E, inferInstance⟩) ≅
@@ -223,16 +241,16 @@ transformations relating the two composites with the identities. -/
 def IsCategoricalEquivalence (f : X ⟶ Y) : Prop :=
   ∃ g : Y ⟶ X, Nonempty (𝟙 X ≅ f ≫ g) ∧ Nonempty (g ≫ f ≅ 𝟙 Y)
 
-/-- Categorical equivalences are the `1`-morphisms underlying equivalences in the bicategory of
+/-- Categorical equivalences are the $`1`-morphisms underlying equivalences in the bicategory of
 quasicategories. -/
 lemma isCategoricalEquivalence_iff_exists_equivalence (f : X ⟶ Y) :
     IsCategoricalEquivalence f ↔ ∃ e : Bicategory.Equivalence X Y, e.hom = f :=
   ⟨fun ⟨_, ⟨η⟩, ⟨ε⟩⟩ ↦ ⟨.mkOfAdjointifyCounit η ε, rfl⟩,
     fun ⟨e, he⟩ ↦ he ▸ ⟨e.inv, ⟨e.unit⟩, ⟨e.counit⟩⟩⟩
 
-/-- A map `f : X ⟶ Y` of quasicategories is a categorical equivalence when some `g : Y ⟶ X` has
-both composites `f ≫ g` and `g ≫ f` related to the identities by equivalences of the functor
-quasicategories. -/
+/-- A map $`f : X \longrightarrow Y` of quasicategories is a categorical equivalence when some
+$`g : Y \longrightarrow X` has both composites $`f \gg g` and $`g \gg f` related to the identities
+by equivalences of the functor quasicategories. -/
 lemma isCategoricalEquivalence_of_isEquivalence_comp {f : X ⟶ Y} (g : Y ⟶ X)
     {α : Edge ((ihomObj₀Equiv X.obj X.obj).symm (f ≫ g).hom)
       ((ihomObj₀Equiv X.obj X.obj).symm (𝟙 X : X ⟶ X).hom)} (hα : α.IsEquivalence)
@@ -260,7 +278,7 @@ lemma of_isIso (f : X ⟶ Y) [IsIso f] : IsCategoricalEquivalence f :=
   ⟨inv f, ⟨eqToIso (IsIso.hom_inv_id f).symm⟩, ⟨eqToIso (IsIso.inv_hom_id f)⟩⟩
 
 open MorphismProperty Limits in
-/-- **A trivial fibration between quasicategories is a categorical equivalence.** -/
+/-- *A trivial fibration between quasicategories is a categorical equivalence.* -/
 theorem of_rlp_monomorphisms {p : X ⟶ Y}
     (hp : (monomorphisms SSet.{u}).rlp p.hom) : IsCategoricalEquivalence p := by
   -- A section `s` of `p` is a quasi-inverse: `s ≫ p` is the identity, and a homotopy over `Y` from
@@ -291,7 +309,7 @@ theorem of_rlp_monomorphisms {p : X ⟶ Y}
   exact (isCategoricalEquivalence_iff_exists_equivalence p).2
     ⟨.mkOfAdjointifyCounit η (eqToIso hε), rfl⟩
 
-/-- Categorical equivalences are invariant under invertible `2`-morphisms. -/
+/-- Categorical equivalences are invariant under invertible $`2`-morphisms. -/
 lemma of_iso {f f' : X ⟶ Y} (i : f ≅ f') (hf : IsCategoricalEquivalence f) :
     IsCategoricalEquivalence f' := by
   obtain ⟨e, rfl⟩ := (isCategoricalEquivalence_iff_exists_equivalence _).1 hf
@@ -299,8 +317,8 @@ lemma of_iso {f f' : X ⟶ Y} (i : f ≅ f') (hf : IsCategoricalEquivalence f) :
     ⟨.mkOfAdjointifyCounit (e.unit ≪≫ Bicategory.whiskerRightIso i e.inv)
       (Bicategory.whiskerLeftIso e.inv i.symm ≪≫ e.counit), rfl⟩
 
-/-- **Two out of three** for categorical equivalences: if `f` and `f ≫ g` are categorical
-equivalences, so is `g`. -/
+/-- *Two out of three* for categorical equivalences: if {lean}`f` and $`f \gg g` are categorical
+equivalences, so is {lean}`g`. -/
 lemma of_comp_left {f : X ⟶ Y} {g : Y ⟶ Z} (hf : IsCategoricalEquivalence f)
     (hfg : IsCategoricalEquivalence (f ≫ g)) : IsCategoricalEquivalence g := by
   obtain ⟨e, rfl⟩ := (isCategoricalEquivalence_iff_exists_equivalence f).1 hf
@@ -308,8 +326,8 @@ lemma of_comp_left {f : X ⟶ Y} {g : Y ⟶ Z} (hf : IsCategoricalEquivalence f)
     Bicategory.leftUnitor g)
     (((isCategoricalEquivalence_iff_exists_equivalence _).2 ⟨e.symm, rfl⟩).comp hfg)
 
-/-- **Two out of three** for categorical equivalences: if `g` and `f ≫ g` are categorical
-equivalences, so is `f`. -/
+/-- *Two out of three* for categorical equivalences: if {lean}`g` and $`f \gg g` are categorical
+equivalences, so is {lean}`f`. -/
 lemma of_comp_right {f : X ⟶ Y} {g : Y ⟶ Z} (hg : IsCategoricalEquivalence g)
     (hfg : IsCategoricalEquivalence (f ≫ g)) : IsCategoricalEquivalence f := by
   obtain ⟨e, rfl⟩ := (isCategoricalEquivalence_iff_exists_equivalence _).1 hg
@@ -336,8 +354,9 @@ lemma of_comp_of_comp {W : QCat.{u}} {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z}
   exact (isCategoricalEquivalence_iff_exists_equivalence _).mpr
     ⟨.mkOfAdjointifyCounit (d ≪≫ Bicategory.whiskerLeftIso _ i.symm) e, rfl⟩
 
-/-- Precomposition `Fun(Y, E) ⟶ Fun(X, E)` with a categorical equivalence `g : X ⟶ Y` is a
-categorical equivalence, with quasi-inverse the precomposition with a quasi-inverse of `g`. -/
+/-- Precomposition $`\operatorname{Fun}(Y, E) \longrightarrow \operatorname{Fun}(X, E)` with a
+categorical equivalence $`g : X \longrightarrow Y` is a categorical equivalence, with quasi-inverse
+the precomposition with a quasi-inverse of {lean}`g`. -/
 lemma pre_app {g : X ⟶ Y} (hg : IsCategoricalEquivalence g) (E : SSet.{u}) [Quasicategory E] :
     IsCategoricalEquivalence (X := ⟨(ihom Y.obj).obj E, inferInstance⟩)
       (Y := ⟨(ihom X.obj).obj E, inferInstance⟩) (ObjectProperty.homMk ((pre g.hom).app E)) := by
@@ -355,7 +374,7 @@ lemma pre_app {g : X ⟶ Y} (hg : IsCategoricalEquivalence g) (E : SSet.{u}) [Qu
   · exact NatTrans.congr_app (pre_id X.obj) E
 
 /-- A map of quasicategories joined to a categorical equivalence by an equivalence of the functor
-quasicategory `Fun(X, Y)` is a categorical equivalence. -/
+quasicategory $`\operatorname{Fun}(X, Y)` is a categorical equivalence. -/
 lemma of_isEquivalence {f g : X ⟶ Y} (hf : IsCategoricalEquivalence f)
     (α : Edge ((ihomObj₀Equiv X.obj Y.obj).symm f.hom) ((ihomObj₀Equiv X.obj Y.obj).symm g.hom))
     (hα : α.IsEquivalence) : IsCategoricalEquivalence g :=
@@ -377,8 +396,9 @@ lemma isEquivalence_mapHomotopyCategory {f : X ⟶ Y} (hf : IsCategoricalEquival
       eqToIso (mapHomotopyCategory_id Y.obj))).isEquivalence_functor
 
 open modelCategoryQuillen in
-/-- **A categorical equivalence of quasicategories is fully faithful**: for all vertices `x` and
-`y` of `X`, the map of right mapping spaces `Hom^R_X(x, y) ⟶ Hom^R_Y(f x, f y)` is a weak
+/-- *A categorical equivalence of quasicategories is fully faithful*: for all vertices $`x` and $`y`
+of {lean}`X`, the map of right mapping spaces
+$`\operatorname{Hom}^R_X(x, y) \longrightarrow \operatorname{Hom}^R_Y(f x, f y)` is a weak
 equivalence. -/
 theorem isFullyFaithful {f : X ⟶ Y} (hf : IsCategoricalEquivalence f) : IsFullyFaithful f.hom := by
   -- For a quasi-inverse `g`, the composites `f ≫ g` and `g ≫ f` are isomorphic to identities, so
@@ -412,7 +432,7 @@ lemma exists_isEquivalence {f : X ⟶ Y} (hf : IsCategoricalEquivalence f) (y : 
   (essSurj_mapHomotopyCategory_iff f.hom).1 inferInstance y
 
 /-- A categorical equivalence of quasicategories preserves and reflects equivalences, being fully
-faithful (`SSet.Edge.isEquivalence_map_iff_of_isFullyFaithful`). -/
+faithful ({name}`SSet.Edge.isEquivalence_map_iff_of_isFullyFaithful`). -/
 lemma isEquivalence_map_iff {f : X ⟶ Y} (hf : IsCategoricalEquivalence f) {x₀ x₁ : X.obj _⦋0⦌}
     (e : Edge x₀ x₁) : (e.map f.hom).IsEquivalence ↔ e.IsEquivalence :=
   have := hf.isFullyFaithful
@@ -432,8 +452,8 @@ namespace CategoryTheory.Iso
 
 open SSet
 
-/-- A natural isomorphism `F ≅ G` gives an invertible `2`-morphism between the nerves of `F`
-and `G` in the bicategory of quasicategories. -/
+/-- A natural isomorphism $`F \cong G` gives an invertible $`2`-morphism between the nerves of
+{lean}`F` and {lean}`G` in the bicategory of quasicategories. -/
 noncomputable def nerveMap {F G : C ⥤ D} (α : F ≅ G) :
     (ObjectProperty.homMk (nerveMap F) :
       (⟨nerve C, inferInstance⟩ : QCat.{u}) ⟶ ⟨nerve D, inferInstance⟩) ≅
@@ -452,8 +472,10 @@ noncomputable def nerveMap {F G : C ⥤ D} (α : F ≅ G) :
     hom_inv_id := CatEnrichedOrdinary.Hom.ext _ _ β.hom_inv_id
     inv_hom_id := CatEnrichedOrdinary.Hom.ext _ _ β.inv_hom_id }
 
-/-- The `2`-cell `α.nerveMap.hom` is the image under the comparison `N(C ⥤ D) ⟶ Fun(N C, N D)`
-of the edge of `N(C ⥤ D)` given by `α.hom`. -/
+/-- The $`2`-cell {lean}`α.nerveMap.hom` is the image under the comparison
+$`N(C \rightsquigarrow D) \longrightarrow \operatorname{Fun}(N C, N D)`, that is
+{lean}`TauCeti.nerveFunctorCategoryToIhom C D` of the edge of $`N(C \rightsquigarrow D)` given by
+{lean}`α.hom`. -/
 @[simp]
 lemma nerveMap_hom_base {F G : C ⥤ D} (α : F ≅ G) :
     α.nerveMap.hom.base =
@@ -473,8 +495,10 @@ lemma nerveMap_hom_base {F G : C ⥤ D} (α : F ≅ G) :
   -- The remaining step is `mapHomotopyCategory_map_homMk`, which holds by `rfl`.
   rfl
 
-/-- The `2`-cell `α.nerveMap.inv` is the image under the comparison `N(C ⥤ D) ⟶ Fun(N C, N D)`
-of the edge of `N(C ⥤ D)` given by `α.inv`. -/
+/-- The $`2`-cell {lean}`α.nerveMap.inv` is the image under the comparison
+$`N(C \rightsquigarrow D) \longrightarrow \operatorname{Fun}(N C, N D)`, that is
+{lean}`TauCeti.nerveFunctorCategoryToIhom C D` of the edge of $`N(C \rightsquigarrow D)` given by
+{lean}`α.inv`. -/
 @[simp]
 lemma nerveMap_inv_base {F G : C ⥤ D} (α : F ≅ G) :
     α.nerveMap.inv.base =

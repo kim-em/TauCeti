@@ -8,55 +8,61 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Compression
 public import TauCeti.Topology.CWComplex.Classical.Compression
 public import TauCeti.Topology.Homotopy.Extension.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of disk pairs and relative homotopy groups
 
-The relative homotopy set `π_{n+1}(Y, B, b) = TauCeti.RelHomotopyGroup (Fin n) _` is built from
-relative cubes: maps `I × Iⁿ → Y` sending the face `{0} × Iⁿ` into `B` and the rest of the
-boundary of the cube to `b`. The cells of a CW complex are instead attached along maps of pairs
-`(Dⁿ⁺¹, Sⁿ) → (Y, B)` that need not be constant on any part of the sphere. This file connects the
-two, and so states the compression lemma in its usual form (Hatcher, Lemma 4.6): if
-`π_n(Y, B, b) = 0` for every `b ∈ B` and every `n` such that a relative CW complex `(C, D)` has
-`n`-cells, then every map `(C, D) → (Y, B)` is homotopic relative to `D` to a map into `B`
-(`TauCeti.exists_homotopicRel_range_subset_of_relHomotopyGroup`).
+The relative homotopy set $`\pi_{n+1}(Y, B, b)`, the type
+{forward_lean}`TauCeti.RelHomotopyGroup (Fin n) P` for the based pair $`P = (Y, B, b)`, is built
+from relative cubes: maps $`I \times I^n \to Y` sending the face $`\{0\} \times I^n` into $`B` and the
+rest of the boundary of the cube to $`b`. The cells of a CW complex are instead attached along maps
+of pairs $`(D^{n+1}, S^n) \to (Y, B)` that need not be constant on any part of the sphere. This file
+connects the two, and so states the compression lemma in its usual form (Hatcher, Lemma 4.6): if
+$`\pi_n(Y, B, b) = 0` for every $`b \in B` and every $`n` such that a relative CW complex $`(C, D)`
+has $`n`-cells, then every map $`(C, D) \to (Y, B)` is homotopic relative to $`D` to a map into $`B`
+({forward}`TauCeti.exists_homotopicRel_range_subset_of_relHomotopyGroup`).
 
-* A map of pairs `g : (I × Iⁿ, ∂(I × Iⁿ)) → (Y, B)` is homotopic, through maps of pairs, to a
-  relative cube (`TauCeti.exists_homotopicWith_relGenLoop`). The open box
-  `{1} × Iⁿ ∪ I × ∂Iⁿ` contracts to the centre of its top face; along the face `{0} × Iⁿ`, whose
-  boundary lies in the open box, this contraction extends to a homotopy into `B` because `∂Iⁿ`
-  has the homotopy extension property in `Iⁿ`. The resulting homotopy of `g` on the boundary of
-  the cube extends over the cube because that boundary has the homotopy extension property too
-  (`TauCeti.hasHomotopyExtensionProperty_prodBoundary`).
-* If `π_{n+1}(Y, B, b)` is trivial for every `b ∈ B`, every map of pairs
-  `(Dⁿ⁺¹, Sⁿ) → (Y, B)` is homotopic relative to `Sⁿ` to a map into `B`
-  (`TauCeti.exists_homotopicRel_range_subset_of_subsingleton`). Here `Dⁿ⁺¹` and `Sⁿ` are the closed
-  unit ball and the unit sphere of the sup norm on `Fin (n + 1) → ℝ`, the domains of the
-  characteristic maps of `Topology.RelCWComplex`; they are the cube `I × Iⁿ` and its boundary. By
-  the previous item and the triviality of the resulting relative cube, the map is homotopic through
-  maps of pairs to a constant map with value in `B`, and sweeping that homotopy across the ball
-  (`ContinuousMap.HomotopicWith.exists_homotopicRel_range_subset`) gives a homotopy relative to the
-  sphere.
+* A map of pairs $`g : (I \times I^n, \partial(I \times I^n)) \to (Y, B)` is homotopic, through maps
+  of pairs, to a relative cube ({forward}`TauCeti.exists_homotopicWith_relGenLoop`). The open box
+  $`\{1\} \times I^n \cup I \times \partial I^n` contracts to the centre of its top face; along the
+  face $`\{0\} \times I^n`, whose boundary lies in the open box, this contraction extends to a
+  homotopy into $`B` because $`\partial I^n` has the homotopy extension property in $`I^n`. The
+  resulting homotopy of $`g` on the boundary of the cube extends over the cube because that boundary
+  has the homotopy extension property too
+  ({name}`TauCeti.hasHomotopyExtensionProperty_prodBoundary`).
+* If $`\pi_{n+1}(Y, B, b)` is trivial for every $`b \in B`, every map of pairs
+  $`(D^{n+1}, S^n) \to (Y, B)` is homotopic relative to $`S^n` to a map into $`B`
+  ({forward}`TauCeti.exists_homotopicRel_range_subset_of_subsingleton`). Here $`D^{n+1}` and $`S^n`
+  are the closed unit ball and the unit sphere of the sup norm on {forward_lean}`Fin (n + 1) → ℝ`,
+  the domains of the characteristic maps of {name}`Topology.RelCWComplex`; they are the cube
+  $`I \times I^n` and its boundary. By the previous item and the triviality of the resulting
+  relative cube, the map is homotopic through maps of pairs to a constant map with value in $`B`,
+  and sweeping that homotopy across the ball
+  ({name}`ContinuousMap.HomotopicWith.exists_homotopicRel_range_subset`) gives a homotopy relative
+  to the sphere.
 
-The hypothesis of the compression lemma for `0`-cells is that every point of `Y` is joined by a
-path to a point of `B`, which is what `π_0(Y, B, b) = 0` means; relative homotopy sets are only
+The hypothesis of the compression lemma for $`0`-cells is that every point of $`Y` is joined by a
+path to a point of $`B`, which is what $`\pi_0(Y, B, b) = 0` means; relative homotopy sets are only
 defined here in positive degrees.
 
 ## Main declarations
 
-* `TauCeti.exists_homotopicWith_relGenLoop`: a map of pairs out of the cube `I × Iⁿ` is homotopic
-  through maps of pairs to a relative cube.
-* `TauCeti.exists_homotopyWith_relGenLoop_of_openBox`: the same, by a homotopy that follows a
-  prescribed contraction of the open box `{1} × Iⁿ ∪ I × ∂Iⁿ`, so that maps sharing a face of the
-  cube can be deformed compatibly.
-* `TauCeti.exists_homotopicRel_range_subset_of_subsingleton`: maps of disk pairs compress into `B`
-  when the relative homotopy sets vanish.
-* `TauCeti.exists_homotopicRel_range_subset_of_relHomotopyGroup`: **the compression lemma**, with
-  its hypotheses on relative homotopy sets.
+* {forward}`TauCeti.exists_homotopicWith_relGenLoop`: a map of pairs out of the cube $`I \times I^n`
+  is homotopic through maps of pairs to a relative cube.
+* {forward}`TauCeti.exists_homotopyWith_relGenLoop_of_openBox`: the same, by a homotopy that follows
+  a prescribed contraction of the open box $`\{1\} \times I^n \cup I \times \partial I^n`, so that
+  maps sharing a face of the cube can be deformed compatibly.
+* {forward}`TauCeti.exists_homotopicRel_range_subset_of_subsingleton`: maps of disk pairs compress
+  into $`B` when the relative homotopy sets vanish.
+* {forward}`TauCeti.exists_homotopicRel_range_subset_of_relHomotopyGroup`: *the compression lemma*,
+  with its hypotheses on relative homotopy sets.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Lemma 4.6 (the compression lemma) and the compression criterion preceding
   Theorem 4.3.
 -/
@@ -76,11 +82,11 @@ namespace TauCeti
 
 variable {N : Type v} [Finite N] {Y : TopCat.{u}} {B : Set Y}
 
-/-- Let `R` be a deformation of the open box `{1} × I^N ∪ I × ∂I^N` of `I × I^N` inside the
-boundary of the cube, starting at the identity. A map of pairs
-`g : (I × I^N, ∂(I × I^N)) → (Y, B)`, restricted to the boundary of the cube, is homotopic through
-maps into `B` to a map that agrees with `g ∘ R 1` on the open box, by a homotopy that is `g ∘ R t`
-on the open box at every time `t`. -/
+/-- Let {lean}`R` be a deformation of the open box $`\{1\} \times I^N \cup I \times \partial I^N` of
+$`I \times I^N` inside the boundary of the cube, starting at the identity. A map of pairs
+$`g : (I \times I^N, \partial(I \times I^N)) \to (Y, B)`, restricted to the boundary of the cube, is
+homotopic through maps into {lean}`B` to a map that agrees with {lean}`g ∘ R 1` on the open box, by
+a homotopy that is $`g \circ R t` on the open box at every time $`t`. -/
 private theorem exists_boundaryHomotopy (R : I → I × (I^N) → I × (I^N))
     (hR : Continuous fun q : I × (I × I^N) ↦ R q.1 q.2) (hR₀ : ∀ z, R 0 z = z)
     (hRJ : ∀ {z : I × I^N}, (z.1 = 1 ∨ z.2 ∈ Cube.boundary N) → ∀ t, R t z ∈ Cube.prodBoundary N)
@@ -137,11 +143,13 @@ private theorem exists_boundaryHomotopy (R : I → I × (I^N) → I × (I^N))
     · rw [ContinuousMap.coe_mk, hS (show (t, (z : I × I^N)) ∈ S from hS' z.property hs)]
       exact hg (hRJ (hS' z.property hs) t)
 
-/-- **A map of pairs is homotopic to a relative cube along a contraction of the open box.** Let
-`R` be a deformation of the open box `{1} × I^N ∪ I × ∂I^N` of `I × I^N` inside the boundary of the
-cube, starting at the identity and ending at the constant map to a point `v`. Every map of pairs
-`g : (I × I^N, ∂(I × I^N)) → (Y, B)` is homotopic, through maps of pairs, to a relative cube at
-`g v`, by a homotopy that is `g ∘ R t` on the open box at every time `t`. -/
+/-- *A map of pairs is homotopic to a relative cube along a contraction of the open box.* Let
+{lean}`R` be a deformation of the open box $`\{1\} \times I^N \cup I \times \partial I^N` of
+$`I \times I^N` inside the boundary of the cube, starting at the identity and ending at the constant
+map to a point {lean}`v`. Every map of pairs
+$`g : (I \times I^N, \partial(I \times I^N)) \to (Y, B)` is homotopic, through maps of pairs, to a
+relative cube at {lean}`g v`, by a homotopy that is $`g \circ R t` on the open box at every time
+$`t`. -/
 theorem exists_homotopyWith_relGenLoop_of_openBox (R : I → I × (I^N) → I × (I^N))
     (hR : Continuous fun q : I × (I × I^N) ↦ R q.1 q.2) (hR₀ : ∀ z, R 0 z = z)
     (hRJ : ∀ {z : I × I^N}, (z.1 = 1 ∨ z.2 ∈ Cube.boundary N) → ∀ t, R t z ∈ Cube.prodBoundary N)
@@ -174,9 +182,9 @@ theorem exists_homotopyWith_relGenLoop_of_openBox (R : I → I × (I^N) → I ×
         (RelGenLoop.coe_mk (X := ⟨TopPair.ofSubset B, ⟨g v, hv⟩⟩) c hface _) z).symm
       prop' t z hz := (hG t ⟨z, hz⟩).symm ▸ hB t ⟨z, hz⟩ }, fun t z hz ↦ hGJ t hz⟩
 
-/-- **A map of pairs `(I × I^N, ∂(I × I^N)) → (Y, B)` is homotopic, through maps of pairs, to a
-relative cube.** Its basepoint `b ∈ B` is the value of the given map at the centre of the face
-`{1} × I^N`. -/
+/-- *A map of pairs $`(I \times I^N, \partial(I \times I^N)) \to (Y, B)` is homotopic, through maps
+of pairs, to a relative cube.* Its basepoint $`b \in B` is the value of the given map at the centre
+of the face $`\{1\} \times I^N`. -/
 theorem exists_homotopicWith_relGenLoop (g : C(I × I^N, Y))
     (hg : MapsTo g (Cube.prodBoundary N) B) :
     ∃ b : B, (b : Y) = g (1, cubeCenter) ∧ ∃ p : RelGenLoop N ⟨TopPair.ofSubset B, b⟩,
@@ -188,10 +196,10 @@ theorem exists_homotopicWith_relGenLoop (g : C(I × I^N, Y))
 
 /-! ### Compressing maps of disk pairs -/
 
-/-- **Compressing a map of disk pairs.** Let `B ⊆ Y` be such that the relative homotopy set
-`π_{n+1}(Y, B, b)` is trivial for every `b ∈ B`. Then every map from the closed unit ball of the
-sup norm on `Fin (n + 1) → ℝ` to `Y` sending the unit sphere into `B` is homotopic, relative to the
-unit sphere, to a map with values in `B`. -/
+/-- *Compressing a map of disk pairs.* Let $`B \subseteq Y` be such that the relative homotopy set
+$`\pi_{n+1}(Y, B, b)` is trivial for every $`b \in B`. Then every map from the closed unit ball of
+the sup norm on {lean}`Fin (n + 1) → ℝ` to {lean}`Y` sending the unit sphere into {lean}`B` is
+homotopic, relative to the unit sphere, to a map with values in {lean}`B`. -/
 theorem exists_homotopicRel_range_subset_of_subsingleton {n : ℕ}
     (h : ∀ b : B, Subsingleton (RelHomotopyGroup (Fin n) ⟨TopPair.ofSubset B, b⟩))
     (g : C(closedBall (0 : Fin (n + 1) → ℝ) 1, Y))
@@ -224,11 +232,12 @@ theorem exists_homotopicRel_range_subset_of_subsingleton {n : ℕ}
 
 /-! ### The compression lemma -/
 
-/-- **The compression lemma** in terms of relative homotopy groups (Hatcher, Lemma 4.6). Let `C`
-be a relative CW complex with base `D`, and let `B ⊆ Y`. Suppose that every point of `Y` is joined
-by a path to a point of `B` if `C` has `0`-cells, and that the relative homotopy set
-`π_{n+1}(Y, B, b)` is trivial for every `b ∈ B` if `C` has `(n + 1)`-cells. Then every map
-`f : C → Y` sending `D` into `B` is homotopic, relative to `D`, to a map into `B`. -/
+/-- *The compression lemma* in terms of relative homotopy groups (Hatcher, Lemma 4.6). Let {lean}`C`
+be a relative CW complex with base {lean}`D`, and let $`B \subseteq Y`. Suppose that every point of
+{lean}`Y` is joined by a path to a point of {lean}`B` if {lean}`C` has $`0`-cells, and that the
+relative homotopy set $`\pi_{n+1}(Y, B, b)` is trivial for every $`b \in B` if {lean}`C` has
+$`(n + 1)`-cells. Then every map $`f : C \to Y` sending {lean}`D` into {lean}`B` is homotopic,
+relative to {lean}`D`, to a map into {lean}`B`. -/
 theorem exists_homotopicRel_range_subset_of_relHomotopyGroup
     {X : Type*} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D]
     (h₀ : Nonempty (cell C 0) → ∀ y : Y, ∃ b ∈ B, Joined y b)

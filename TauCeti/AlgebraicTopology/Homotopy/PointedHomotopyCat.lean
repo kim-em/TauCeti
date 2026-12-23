@@ -11,45 +11,50 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import TauCeti.Topology.Category.BasedTopologicalSpace
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Homotopy
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointed homotopy category
 
-The pointed homotopy category `TauCeti.PointedHomotopyCat` has the based topological spaces as
-objects, and as morphisms the pointed homotopy classes of base-point-preserving continuous maps:
-two based maps are identified when they are homotopic relative to the base point of the source.
-It is the quotient of the category `TauCeti.BasedTopologicalSpace` by the congruence
-`TauCeti.BasedTopologicalSpace.homotopicRel`, built with Mathlib's `CategoryTheory.Quotient`, so a
-functor into based spaces that is defined strictly descends to the pointed homotopy category by
-composing with `TauCeti.PointedHomotopyCat.quotient`.
+The pointed homotopy category {forward}`TauCeti.PointedHomotopyCat` has the based topological spaces
+as objects, and as morphisms the pointed homotopy classes of base-point-preserving continuous maps:
+two based maps are identified when they are homotopic relative to the base point of the source. It
+is the quotient of the category {name}`TauCeti.BasedTopologicalSpace` by the congruence
+{forward}`TauCeti.BasedTopologicalSpace.homotopicRel`, built with Mathlib's
+{name}`CategoryTheory.Quotient`, so a functor into based spaces that is defined strictly descends to
+the pointed homotopy category by composing with {forward}`TauCeti.PointedHomotopyCat.quotient`.
 
-Pointed-homotopic maps induce the same homomorphism of fundamental groups, so the fundamental
-group at the base point is a functor `TauCeti.PointedHomotopyCat.fundamentalGroupFunctor` on the
+Pointed-homotopic maps induce the same homomorphism of fundamental groups, so the fundamental group
+at the base point is a functor {forward}`TauCeti.PointedHomotopyCat.fundamentalGroupFunctor` on the
 pointed homotopy category. It factors the fundamental-group functor
-`TauCeti.BasedTopologicalSpace.fundamentalGroupFunctor` of based spaces through the quotient.
+{forward}`TauCeti.BasedTopologicalSpace.fundamentalGroupFunctor` of based spaces through the
+quotient.
 
 ## Main definitions
 
-* `TauCeti.BasedTopologicalSpace.homotopicRel`: pointed homotopy, as a congruence on based maps.
-* `TauCeti.PointedHomotopyCat`: the pointed homotopy category.
-* `TauCeti.PointedHomotopyCat.quotient`: the quotient functor from based spaces.
-* `TauCeti.BasedTopologicalSpace.fundamentalGroupFunctor`: the fundamental group at the base
-  point, as a functor on based spaces.
-* `TauCeti.PointedHomotopyCat.fundamentalGroupFunctor`: the induced functor on the pointed
+* {forward}`TauCeti.BasedTopologicalSpace.homotopicRel`: pointed homotopy, as a congruence on based
+  maps.
+* {forward}`TauCeti.PointedHomotopyCat`: the pointed homotopy category.
+* {forward}`TauCeti.PointedHomotopyCat.quotient`: the quotient functor from based spaces.
+* {forward}`TauCeti.BasedTopologicalSpace.fundamentalGroupFunctor`: the fundamental group at the
+  base point, as a functor on based spaces.
+* {forward}`TauCeti.PointedHomotopyCat.fundamentalGroupFunctor`: the induced functor on the pointed
   homotopy category.
 
 ## Main results
 
-* `TauCeti.PointedHomotopyCat.quotient_map_eq_iff` and
-  `TauCeti.PointedHomotopyCat.quotient_map_comp_eq_id`: two based maps have the same class exactly
-  when they are homotopic relative to the base point, and compose to the identity when their
+* {forward}`TauCeti.PointedHomotopyCat.quotient_map_eq_iff` and
+  {forward}`TauCeti.PointedHomotopyCat.quotient_map_comp_eq_id`: two based maps have the same class
+  exactly when they are homotopic relative to the base point, and compose to the identity when their
   composite is homotopic to the identity relative to the base point.
-* `TauCeti.PointedHomotopyCat.quotient_comp_fundamentalGroupFunctor`: the fundamental group of
-  based spaces factors through the pointed homotopy category.
+* {forward}`TauCeti.PointedHomotopyCat.quotient_comp_fundamentalGroupFunctor`: the fundamental group
+  of based spaces factors through the pointed homotopy category.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 and Section 1.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 and Section 1.1.
 -/
 
 public section
@@ -64,8 +69,9 @@ namespace TauCeti
 
 namespace BasedTopologicalSpace
 
-/-- **Pointed homotopy** of based maps: two morphisms `f g : X ⟶ Y` of based spaces are related
-when their underlying continuous maps are homotopic relative to the base point of `X`. -/
+/-- *Pointed homotopy* of based maps: two morphisms $`f g : X \longrightarrow Y` of based spaces are
+related when their underlying continuous maps are homotopic relative to the base point of {lean}`X`.
+-/
 def homotopicRel : HomRel BasedTopologicalSpace.{u} := fun X _ f g ↦
   f.toContinuousMap.HomotopicRel g.toContinuousMap {X.basepoint}
 
@@ -84,8 +90,8 @@ instance : Congruence homotopicRel.{u} where
     simp only [homotopicRel_iff, comp_eq_hom_comp, Hom.toContinuousMap_comp]
     exact h.comp_continuousMap g.toContinuousMap
 
-/-- **The fundamental group at the base point**, as a functor from based spaces to groups. A based
-map induces `FundamentalGroup.mapOfEq` along its base-point equation. -/
+/-- *The fundamental group at the base point*, as a functor from based spaces to groups. A based
+map induces {name}`FundamentalGroup.mapOfEq` along its base-point equation. -/
 @[expose] def fundamentalGroupFunctor : BasedTopologicalSpace.{u} ⥤ GrpCat.{u} where
   obj X := GrpCat.of (FundamentalGroup X.carrier X.basepoint)
   map f := GrpCat.ofHom (FundamentalGroup.mapOfEq f.toContinuousMap f.map_basepoint)
@@ -112,7 +118,7 @@ theorem fundamentalGroupFunctor_map_hom {X Y : BasedTopologicalSpace.{u}} (f : X
   (rfl)
 
 /-- Based maps inducing the same morphism of fundamental groups induce the same homomorphism
-`FundamentalGroup.mapOfEq`. -/
+{name}`FundamentalGroup.mapOfEq`. -/
 theorem mapOfEq_eq_of_fundamentalGroupFunctor_map_eq {X Y : BasedTopologicalSpace.{u}}
     {f g : X ⟶ Y} (h : fundamentalGroupFunctor.map f = fundamentalGroupFunctor.map g) :
     FundamentalGroup.mapOfEq f.toContinuousMap f.map_basepoint =
@@ -127,7 +133,7 @@ theorem fundamentalGroupFunctor_map_eq_of_homotopicRel {X Y : BasedTopologicalSp
 
 end BasedTopologicalSpace
 
-/-- **The pointed homotopy category.** Its objects are the based topological spaces, and its
+/-- *The pointed homotopy category.* Its objects are the based topological spaces, and its
 morphisms are the classes of based maps up to homotopy relative to the base point. -/
 @[expose] def PointedHomotopyCat : Type (u + 1) :=
   CategoryTheory.Quotient BasedTopologicalSpace.homotopicRel.{u}
@@ -147,15 +153,15 @@ instance : quotient.{u}.Full :=
 instance : quotient.{u}.EssSurj :=
   inferInstanceAs (CategoryTheory.Quotient.functor _).EssSurj
 
-/-- **Two based maps have the same pointed homotopy class exactly when they are homotopic
-relative to the base point.** -/
+/-- *Two based maps have the same pointed homotopy class exactly when they are homotopic
+relative to the base point.* -/
 theorem quotient_map_eq_iff {X Y : BasedTopologicalSpace.{u}} (f g : X ⟶ Y) :
     quotient.map f = quotient.map g ↔
       f.toContinuousMap.HomotopicRel g.toContinuousMap {X.basepoint} :=
   CategoryTheory.Quotient.functor_map_eq_iff _ f g
 
 /-- Two based maps whose composite is homotopic to the identity relative to the base point compose
-to the identity in `PointedHomotopyCat`. -/
+to the identity in {name}`PointedHomotopyCat`. -/
 theorem quotient_map_comp_eq_id {X Y : BasedTopologicalSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
     (h : (g.toContinuousMap.comp f.toContinuousMap).HomotopicRel (.id X.carrier) {X.basepoint}) :
     quotient.map f ≫ quotient.map g = 𝟙 (quotient.obj X) := by
@@ -164,7 +170,7 @@ theorem quotient_map_comp_eq_id {X Y : BasedTopologicalSpace.{u}} (f : X ⟶ Y) 
     BasedTopologicalSpace.id_eq_hom_id, BasedTopologicalSpace.Hom.toContinuousMap_id]
   exact h
 
-/-- **The fundamental group on the pointed homotopy category**, induced by the fundamental group of
+/-- *The fundamental group on the pointed homotopy category*, induced by the fundamental group of
 based spaces: pointed-homotopic maps induce the same homomorphism. -/
 @[expose] def fundamentalGroupFunctor : PointedHomotopyCat.{u} ⥤ GrpCat.{u} :=
   CategoryTheory.Quotient.lift _ BasedTopologicalSpace.fundamentalGroupFunctor

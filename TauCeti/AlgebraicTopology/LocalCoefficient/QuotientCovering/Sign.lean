@@ -8,59 +8,66 @@ module
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Coordinates
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Permutation
 public import TauCeti.Topology.Covering.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign representation of a double cover and its sign local system
 
-Let `p : E ⟶ B` be the quotient covering map of an action of `ℤˣ = {1, -1}`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, so that `p` is a double cover whose fibres are the pairs
-`{e, -1 • e}`, and let `σ` be the involution `e ↦ -1 • e`. Over a commutative ring `k` there are two
-natural rank-one local systems on `B` attached to it:
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of
+$`\mathbb{Z}^\times = \{1, -1\}`, in the sense of Mathlib's {name}`IsQuotientCoveringMap`, so that
+$`p` is a double cover whose fibres are the pairs $`\{e, -1 \cdot e\}`, and let $`\sigma` be the
+involution $`e \mapsto -1 \cdot e`. Over a commutative ring $`k` there are two natural rank-one
+local systems on $`B` attached to it:
 
-* the local system associated to the sign representation of `ℤˣ` on `k`, `u ↦ (r ↦ u • r)`
-  (`IsQuotientCoveringMap.associatedLocalSystem`), whose fibre over `x` is the coinvariants
-  `(k ⊗ k[p⁻¹ x])_{ℤˣ}`, so that `a ⊗ [-1 • e]` and `-a ⊗ [e]` have the same class;
-* the sign local system of `σ` (`IsCoveringMap.signLocalSystem`), whose fibre over `x` is the module
-  of functions on `p⁻¹ x` changing sign under `σ`.
+* the local system associated to the sign representation of $`\mathbb{Z}^x` on $`k`,
+  $`u \mapsto (r \mapsto u \cdot r)` ({name}`IsQuotientCoveringMap.associatedLocalSystem`), whose
+  fibre over $`x` is the coinvariants $`(k \otimes k[p^{-1} x])_{\mathbb{Z}^x}`, so that
+  $`a \otimes [-1 \cdot e]` and $`-a \otimes [e]` have the same class;
+* the sign local system of $`\sigma` ({name}`IsCoveringMap.signLocalSystem`), whose fibre over $`x`
+  is the module of functions on $`p^{-1} x` changing sign under $`\sigma`.
 
-They are isomorphic (`IsQuotientCoveringMap.associatedLocalSystemSignIso`): the class of `a ⊗ r[e]`
-goes to the function taking the value `r * a` at `e` and `-(r * a)` at `-1 • e`. In the coordinates
-given by a sheet `e`, evaluation at `e` on the sign local system and the identification of the
-coinvariants with `k` on the associated one, the isomorphism is the identity of `k`
-(`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`); both coordinates change sign
-when `e` is replaced by `-1 • e` and both are carried along by transport.
+They are isomorphic ({forward}`IsQuotientCoveringMap.associatedLocalSystemSignIso`): the class of
+$`a \otimes r[e]` goes to the function taking the value $`r \cdot a` at $`e` and $`-(r \cdot a)` at
+$`-1 \cdot e`. In the coordinates given by a sheet $`e`, evaluation at $`e` on the sign local system
+and the identification of the coinvariants with $`k` on the associated one, the isomorphism is the
+identity of $`k` ({name}`IsQuotientCoveringMap.associatedLocalSystemIsoOfSheetCoordinates`); both
+coordinates change sign when $`e` is replaced by $`-1 \cdot e` and both are carried along by
+transport.
 
-The isomorphism is natural in maps of double covers. Let `f : E ⟶ F` be an equivariant map over
-`B` to a second quotient cover `q : F ⟶ B` by `ℤˣ`. On the side of representations, `f` gives the
-pullback isomorphism of associated local systems
-(`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`); on the side of sign local systems,
-precomposition with `f` identifies the sign local system of `F` with that of `E`
-(`IsCoveringMap.signLocalSystemIsoOfMap`). These correspond under the identifications for `E` and
-for `F` (`IsQuotientCoveringMap.associatedLocalSystemSignIso_hom_naturality_over`).
+The isomorphism is natural in maps of double covers. Let $`f : E \longrightarrow F` be an
+equivariant map over $`B` to a second quotient cover $`q : F \longrightarrow B` by $`\mathbb{Z}^x`.
+On the side of representations, $`f` gives the pullback isomorphism of associated local systems
+({name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`); on the side of sign local
+systems, precomposition with $`f` identifies the sign local system of $`F` with that of $`E`
+({name}`IsCoveringMap.signLocalSystemIsoOfMap`). These correspond under the identifications for $`E`
+and for $`F` ({forward}`IsQuotientCoveringMap.associatedLocalSystemSignIso_hom_naturality_over`).
 
 So for the orientation double cover of a real vector bundle, whose sign local system is the
 orientation local system, the orientation-twisted chains of the base are the coinvariants of the
 chains of the cover tensored with the sign representation; this is in
-`TauCeti.Topology.VectorBundle.Orientation.Cover.SignRepresentation`.
+{module -checked}`TauCeti.Topology.VectorBundle.Orientation.Cover.SignRepresentation`.
 
-The spaces may lie in any universe `u`. Associated local systems need the acting group in that
-universe, so the sign representation is one of the copy `ULift ℤˣ` of `ℤˣ`, acting on `E` and on
-`k` through `ULift.down` (`IsQuotientCoveringMap.ulift`).
+The spaces may lie in any universe $`u`. Associated local systems need the acting group in that
+universe, so the sign representation is one of the copy {lean}`ULift ℤˣ` of $`\mathbb{Z}^x`, acting
+on $`E` and on $`k` through {name}`ULift.down` ({name}`IsQuotientCoveringMap.ulift`).
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.associatedLocalSystemSignIso`: the local system associated to the sign
-  representation of `ℤˣ` is the sign local system of the involution `e ↦ -1 • e`.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemSignIso`: the local system associated to the
+  sign representation of $`\mathbb{Z}^x` is the sign local system of the involution
+  $`e \mapsto -1 \cdot e`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.associatedLocalSystemSignIso_hom_naturality_over`: this identification is
-  natural in equivariant maps of double covers over the base.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemSignIso_hom_naturality_over`: this
+  identification is natural in equivariant maps of double covers over the base.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
 -/
 
 public section
@@ -78,8 +85,8 @@ variable {E B : TopCat.{u}} {p : E ⟶ B} [MulAction ℤˣ E] (hG : IsQuotientCo
 
 include hG hσ
 
-/-- A function on a fibre changing sign under `e ↦ -1 • e` is equivariant for the sign
-representation: its value at `u • e` is `u` times its value at `e`. -/
+/-- A function on a fibre changing sign under $`e \mapsto -1 \cdot e` is equivariant for the sign
+representation: its value at $`u \cdot e` is {lean}`u` times its value at {lean}`e`. -/
 theorem apply_smul_of_mem_signFiber {x : FundamentalGroupoid B} (u : ℤˣ) (e : p ⁻¹' {x.as})
     {f : p ⁻¹' {x.as} → k}
     (hf : f ∈ signFiber k σ (hG.comp_eq_of_forall_eq_neg_one_smul hσ) x.as) :
@@ -101,14 +108,15 @@ private abbrev signCoordinates {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as})
     signFiberEquiv (hG.ne_self_of_forall_eq_neg_one_smul hσ)
       (hG.eq_or_eq_of_forall_eq_neg_one_smul hσ) e).toModuleIso
 
-/-- The sheet coordinate of a function changing sign under `σ` is its value at the sheet. -/
+/-- The sheet coordinate of a function changing sign under {lean}`σ` is its value at the sheet. -/
 private lemma signCoordinates_hom_apply {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as})
     (f : (hG.isCoveringMap.signLocalSystem k σ (hG.comp_eq_of_forall_eq_neg_one_smul hσ)).obj x) :
     (hG.signCoordinates k hσ e).hom.hom f =
       (hG.isCoveringMap.signLocalSystemObjEquiv σ _ x f : p ⁻¹' {x.as} → k) e :=
   signFiberEquiv_apply (R := k) _ _ e _
 
-/-- Moving the sheet from `e` to `u • e` multiplies the evaluation by the sign `u`. -/
+/-- Moving the sheet from {lean}`e` to $`u \cdot e` multiplies the evaluation by the sign {lean}`u`.
+-/
 private lemma signCoordinates_smul {x : FundamentalGroupoid B} (e : p ⁻¹' {x.as})
     (u : ULift.{u} ℤˣ) :
     letI := hG.ulift.mulActionFiber x.as
@@ -134,11 +142,11 @@ private lemma signCoordinates_map {x y : FundamentalGroupoid B} (γ : x ⟶ y) (
       signCoordinates_hom_apply]
     exact hG.isCoveringMap.signLocalSystemObjEquiv_map_apply_monodromy σ _ γ f e)
 
-/-- **The local system of the sign representation is the sign local system.** For a quotient cover
-by `ℤˣ` and the involution `σ = (-1 • ·)`, the local system associated to the sign representation
-of `ℤˣ` on `k` is the sign local system of `σ`: the class of `a ⊗ r[e]` goes to the function
-changing sign under `σ` whose value at `e` is `r * a`
-(`associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk`). -/
+/-- *The local system of the sign representation is the sign local system.* For a quotient cover by
+$`\mathbb{Z}^x` and the involution $`\sigma = (-1 \cdot \cdot)`, the local system associated to the
+sign representation of $`\mathbb{Z}^x` on {lean}`k` is the sign local system of {lean}`σ`: the class
+of $`a \otimes r[e]` goes to the function changing sign under {lean}`σ` whose value at $`e` is
+$`r \cdot a` ({forward}`associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk`). -/
 def associatedLocalSystemSignIso :
     hG.ulift.associatedLocalSystem k (Rep.ofDistribMulAction k (ULift.{u} ℤˣ) k) ≅
       hG.isCoveringMap.signLocalSystem k σ (hG.comp_eq_of_forall_eq_neg_one_smul hσ) :=
@@ -146,7 +154,7 @@ def associatedLocalSystemSignIso :
     (hG.signCoordinates_smul k hσ) (hG.signCoordinates_map k hσ)
 
 /-- The identification of the local system of the sign representation with the sign local system
-sends the class of `a ⊗ r[e]` to the function whose value at `e` is `r * a`. -/
+sends the class of $`a \otimes r[e]` to the function whose value at {lean}`e` is $`r \cdot a`. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 lemma associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk {x : FundamentalGroupoid B}
     (e : p ⁻¹' {x.as}) (a r : k) :
@@ -166,8 +174,9 @@ lemma associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk {x : Fundamental
   rfl
 
 /-- The identification of the local system of the sign representation with the sign local system
-sends the class of `a ⊗ f`, for a formal sum `f` of sheets over the point, to `a` times the
-antisymmetrization `e ↦ f e - f (σ e)` of `f` (`IsCoveringMap.permutationLocalSystemToSignApp`). -/
+sends the class of $`a \otimes f`, for a formal sum {lean}`f` of sheets over the point, to {lean}`a`
+times the antisymmetrization $`e \mapsto f(e) - f(\sigma(e))` of {lean}`f`
+({name}`IsCoveringMap.permutationLocalSystemToSignApp`). -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 lemma associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk_eq_smul
     {x : FundamentalGroupoid B} (a : k) (f : p ⁻¹' {x.as} →₀ k) :
@@ -198,8 +207,8 @@ lemma associatedLocalSystemSignIso_hom_app_coinvariantsTensorMk_eq_smul
       Finsupp.single_eq_same, Finsupp.single_eq_of_ne he, sub_zero, smul_eq_mul, mul_comm]
 
 /-- The inverse identification of the sign local system with the local system of the sign
-representation sends a function changing sign under `σ` to the class of `f e ⊗ [e]`, for any sheet
-`e` over the point. -/
+representation sends a function changing sign under {lean}`σ` to the class of $`f e \otimes [e]`,
+for any sheet {lean}`e` over the point. -/
 -- Not a simp lemma: the sheet `e` occurs only on the right-hand side.
 lemma associatedLocalSystemSignIso_inv_app_apply {x : FundamentalGroupoid B}
     (e : p ⁻¹' {x.as})
@@ -224,14 +233,14 @@ lemma associatedLocalSystemSignIso_inv_app_apply {x : FundamentalGroupoid B}
         exact hG.ulift.associatedLocalSystemFiberIso_inv_apply k
           (Rep.ofDistribMulAction k (ULift.{u} ℤˣ) k) e _
 
-/-- **The sign representation and the sign local system, naturally in the double cover.** Let
-`f : E ⟶ F` be an equivariant map over `B` from the quotient cover `p` by `ℤˣ` to a second one
-`q`, with involutions `σ = (-1 • ·)` and `τ = (-1 • ·)`. The pullback isomorphism of the local
-systems associated to the sign representation
-(`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`), followed by the identification of
-the local system on the side of `q` with the sign local system of `τ`, and by precomposition with
-`f` from the sign local system of `τ` to that of `σ` (`IsCoveringMap.signLocalSystemIsoOfMap`), is
-the identification on the side of `p`. -/
+/-- *The sign representation and the sign local system, naturally in the double cover.* Let
+$`f : E \longrightarrow F` be an equivariant map over {lean}`B` from the quotient cover {lean}`p` by
+$`\mathbb{Z}^x` to a second one {lean}`q`, with involutions $`\sigma = (-1 \cdot \cdot)` and
+$`\tau = (-1 \cdot \cdot)`. The pullback isomorphism of the local systems associated to the sign
+representation ({name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`), followed by the
+identification of the local system on the side of {lean}`q` with the sign local system of {lean}`τ`,
+and by precomposition with {lean}`f` from the sign local system of {lean}`τ` to that of {lean}`σ`
+({name}`IsCoveringMap.signLocalSystemIsoOfMap`), is the identification on the side of {lean}`p`. -/
 @[reassoc]
 theorem associatedLocalSystemSignIso_hom_naturality_over {F : TopCat.{u}} {q : F ⟶ B}
     [MulAction ℤˣ F] (hH : IsQuotientCoveringMap q ℤˣ) {τ : C(F, F)}

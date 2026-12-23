@@ -9,62 +9,70 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.PowerTorsion
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ConstantLoopKernel
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.SerreClass
 import TauCeti.AlgebraicTopology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy groups annihilated by a power of `d`, from the double loop space
+# Homotopy groups annihilated by a power of $`d`, from the double loop space
 
-Let `d` be a natural number and `(X, x)` a pointed space. This file proves the third case of
-Proposition 5.11 of Barraud–Damian–Humilière–Oancea on the double loop space `Ω²X` and on the path
-spaces of the constant loops: if some homotopy group `π_ℓ(X, x)`, `ℓ ≥ 3`, is annihilated by no
-power `dᵐ`, then the reduced integral homology `H~_*(Ω²X; ℤ)` has a class not killed by `d`.
+Let $`d` be a natural number and $`(X, x)` a pointed space. This file proves the third case of
+Proposition 5.11 of Barraud–Damian–Humilière–Oancea on the double loop space $`\Omega^2X` and on the
+path spaces of the constant loops: if some homotopy group $`\pi_{\mathcal{l}}(X, x)`,
+$`\mathcal{l} \ge 3`, is annihilated by no power $`d^m`, then the reduced integral homology
+$`\tilde{H}_*(\Omega^2X; \mathbb{Z})` has a class not killed by $`d`.
 
-The source assumes `π₂(X, x) = 0`; the statements here do not. When `π₂(X, x)` is nontrivial, the
-reduced zeroth homology `H~₀(Ω²X; ℤ)` contains a copy of `ℤ`
-(`TauCeti.exists_injective_doubleLoopSpaceReducedHomology₀`), and a group annihilated by no power
-of `d` forces `d ≠ 0`, so `d` does not kill that copy. When `π₂(X, x)` is trivial, the proof is
-the source's, with its spectral-sequence step replaced by the comparison theorem modulo a Serre
-class.
+The source assumes $`\pi_2(X, x) = 0`; the statements here do not. When $`\pi_2(X, x)` is
+nontrivial, the reduced zeroth homology $`\tilde{H}_0(\Omega^2X; \mathbb{Z})` contains a copy of
+$`\mathbb{Z}` ({name}`TauCeti.exists_injective_doubleLoopSpaceReducedHomology₀`), and a group
+annihilated by no power of $`d` forces $`d \ne 0`, so $`d` does not kill that copy. When
+$`\pi_2(X, x)` is trivial, the proof is the source's, with its spectral-sequence step replaced by
+the comparison theorem modulo a Serre class.
 
-* If `d` kills `Hq(Ω²X; ℤ)` for `1 ≤ q ≤ k`, then some power of `d` kills `Hk(Ω₀X; ℤ)`, where
-  `Ω₀X` is the path component of the constant loop in `Ω X x`
-  (`TauCeti.exists_pow_smul_eq_zero_singularHomology_pathComponent_refl`).
-* The space `Ω₀X` is simply connected, since its fundamental group is `π₂(X, x)`. By Serre's
-  Hurewicz theorem modulo the groups annihilated by a power of `d`
-  (`TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`), its
-  homotopy groups `πₙ₊₂(Ω₀X) ≅ πₙ₊₃(X, x)` are annihilated by powers of `d`
-  (`TauCeti.isKilledBySomePower_homotopyGroup_of_smul_eq_zero_singularHomology_doubleLoopSpace`).
+* If $`d` kills $`H_q(\Omega^2X; \mathbb{Z})` for $`1 \le q \le k`, then some power of $`d` kills
+  $`H_k(\Omega_0X; \mathbb{Z})`, where $`\Omega_0X` is the path component of the constant loop in
+  $`\Omega X x` ({name}`TauCeti.exists_pow_smul_eq_zero_singularHomology_pathComponent_refl`).
+* The space $`\Omega_0X` is simply connected, since its fundamental group is $`\pi_2(X, x)`. By
+  Serre's Hurewicz theorem modulo the groups annihilated by a power of $`d`
+  ({name}`TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`), its
+  homotopy groups $`\pi_{n+2}(\Omega_0X) \cong \pi_{n+3}(X, x)` are annihilated by powers of $`d`
+  ({forward}`TauCeti.isKilledBySomePower_homotopyGroup_of_smul_eq_zero_singularHomology_doubleLoopSpace`).
 
-Here, as in the source, "annihilated by a power of `d`" is a property of the whole group,
-`∃ m, dᵐ • G = 0`, not of each element separately. The elementwise analogue is
-`TauCeti.exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace`; the two differ for
-groups that are not finitely generated, such as `⨁ₘ ℤ/dᵐ`.
+Here, as in the source, "annihilated by a power of $`d`" is a property of the whole group,
+$`\exists m,\ d^m \cdot G = 0`, not of each element separately. The elementwise analogue is
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Torsion.Vanishing")}`TauCeti.exists_not_isTorsion'_reducedSingularHomology_doubleLoopSpace`;
+the two differ for groups that are not finitely generated, such as $`\bigoplus_m \mathbb{Z}/d^m`.
 
-The source identifies the kernel of the map `i_{Q*}` induced by the constant loops, for the DG
-local system of the path fibration of `𝓛₀Q`, with the kernel of the inclusion of path spaces
-`P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` on homology, through the fibration theorem of DG Morse homology.
-For the direct map of a Brown model that identification is
-`TauCeti.BrownModel.homologyMap_directMap_moorePathFromSingularHomologyIso_hom`. The kernel of the
-inclusion of path spaces is
-`H~_*(Ω²Q)` (`TauCeti.kernelBasedConstContractibleMoorePathsInclusionIso`), and the third case is
-proved for it (`TauCeti.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`).
-The first two cases are in `TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ConstantLoopKernel`.
+The source identifies the kernel of the map $`i_{Q^*}` induced by the constant loops, for the DG
+local system of the path fibration of $`\mathcal{L}_0Q`, with the kernel of the inclusion of path
+spaces $`P_{\star\to Q} \mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q} \mathcal{L}_0Q` on homology,
+through the fibration theorem of DG Morse homology. For the direct map of a Brown model that
+identification is
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop")}`TauCeti.BrownModel.homologyMap_directMap_moorePathFromSingularHomologyIso_hom`.
+The kernel of the inclusion of path spaces is $`\tilde{H}_*(\Omega^2Q)`
+({name}`TauCeti.kernelBasedConstContractibleMoorePathsInclusionIso`), and the third case is proved
+for it ({forward}`TauCeti.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`).
+The first two cases are in
+{module}`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ConstantLoopKernel`.
 
 ## Main results
 
-* `TauCeti.isKilledBySomePower_homotopyGroup_of_smul_eq_zero_singularHomology_doubleLoopSpace`:
-  if `π₂(X, x)` is trivial and `d` kills `Hq(Ω²X; ℤ)` for `1 ≤ q ≤ n + 2`, then `πₙ₊₃(X, x)` is
-  annihilated by a power of `d`.
-* `TauCeti.exists_smul_ne_zero_reducedSingularHomology_doubleLoopSpace`: if `πₙ₊₃(X, x)` is
-  annihilated by no power of `d`, then `d` does not kill `H~ᵢ(Ω²X; ℤ)` for some `i ≤ n + 2`.
-* `TauCeti.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`: **Proposition
-  5.11, third case, on path spaces.** Under the same hypothesis, the kernel of the inclusion
-  `P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` on integral homology has an element not killed by `d`.
+* {forward}`TauCeti.isKilledBySomePower_homotopyGroup_of_smul_eq_zero_singularHomology_doubleLoopSpace`:
+  if $`\pi_2(X, x)` is trivial and $`d` kills $`H_q(\Omega^2X; \mathbb{Z})` for
+  $`1 \le q \le n + 2`, then $`\pi_{n+3}(X, x)` is annihilated by a power of $`d`.
+* {forward}`TauCeti.exists_smul_ne_zero_reducedSingularHomology_doubleLoopSpace`: if
+  $`\pi_{n+3}(X, x)` is annihilated by no power of $`d`, then $`d` does not kill
+  $`\tilde{H}_i(\Omega^2X; \mathbb{Z})` for some $`i \le n + 2`.
+* {forward}`TauCeti.exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths`:
+  *Proposition 5.11, third case, on path spaces.* Under the same hypothesis, the kernel of the
+  inclusion $`P_{\star\to Q} \mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q} \mathcal{L}_0Q` on
+  integral homology has an element not killed by $`d`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 5.11 and its proof.
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Theorem 1.
 -/
 
@@ -80,9 +88,10 @@ namespace TauCeti
 
 variable {X : Type} [TopologicalSpace X] (x : X) (d : ℕ)
 
-/-- **Homotopy groups annihilated by a power of `d`, from the double loop space.** If `π₂(X, x)` is
-trivial and `d` kills the integral homology `Hq(Ω²X; ℤ)` of the double loop space for
-`1 ≤ q ≤ n + 2`, then the homotopy group `πₙ₊₃(X, x)` is annihilated by some power of `d`. -/
+/-- *Homotopy groups annihilated by a power of {lean}`d`, from the double loop space.* If
+$`\pi_2(X, x)` is trivial and {lean}`d` kills the integral homology $`H_q(\Omega^2X; \mathbb{Z})` of
+the double loop space for $`1 \le q \le n + 2`, then the homotopy group $`\pi_{n+3}(X, x)` is
+annihilated by some power of {lean}`d`. -/
 theorem isKilledBySomePower_homotopyGroup_of_smul_eq_zero_singularHomology_doubleLoopSpace
     [Subsingleton (π_ 2 X x)] {n : ℕ}
     (hΩ : ∀ q, q ≠ 0 → q ≤ n + 2 → ∀ z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj
@@ -105,10 +114,10 @@ theorem isKilledBySomePower_homotopyGroup_of_smul_eq_zero_singularHomology_doubl
       (HomotopyGroup.pathLoopSpaceMulEquiv (n + 1))
   exact (AddCommGrpCat.isKilledBySomePower d).prop_of_iso e.toAdditive.toAddCommGrpIso hπ
 
-/-- **The reduced homology of the double loop space is not killed by `d`.** If the homotopy group
-`πₙ₊₃(X, x)` is annihilated by no power of `d`, then some reduced integral homology group
-`H~ᵢ(Ω²X; ℤ)`, `i ≤ n + 2`, has a class not killed by `d`. No assumption on `π₂(X, x)` is
-needed. -/
+/-- *The reduced homology of the double loop space is not killed by {lean}`d`.* If the homotopy
+group $`\pi_{n+3}(X, x)` is annihilated by no power of {lean}`d`, then some reduced integral
+homology group $`\tilde{H}_i(\Omega^2X; \mathbb{Z})`, $`i \le n + 2`, has a class not killed by
+{lean}`d`. No assumption on $`\pi_2(X, x)` is needed. -/
 theorem exists_smul_ne_zero_reducedSingularHomology_doubleLoopSpace {n : ℕ}
     (h : ¬ AddCommGrpCat.isKilledBySomePower d (AddCommGrpCat.of (Additive (π_ (n + 3) X x)))) :
     ∃ i ≤ n + 2, ∃ z : (reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) i).obj
@@ -128,10 +137,11 @@ theorem exists_smul_ne_zero_reducedSingularHomology_doubleLoopSpace {n : ℕ}
       simpa [← map_zsmul] using hT 0 (Nat.zero_le _) (f 1)
     exact h ((AddCommGrpCat.prop_isKilledBySomePower_iff _ _).2 ⟨1, fun z ↦ by simp [hd]⟩)
 
-/-- **Proposition 5.11 of Barraud–Damian–Humilière–Oancea, third case, on path spaces.** If the
-homotopy group `πₙ₊₃(Q, x)` is annihilated by no power of `d`, then the kernel of the map induced
-on integral homology by the inclusion `P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` is not killed by `d`: in some
-degree `i ≤ n + 2` it has an element `z` with `d • z ≠ 0`. -/
+/-- *Proposition 5.11 of Barraud–Damian–Humilière–Oancea, third case, on path spaces.* If the
+homotopy group $`\pi_{n+3}(Q, x)` is annihilated by no power of {lean}`d`, then the kernel of the
+map induced on integral homology by the inclusion
+$`P_{\star\to Q} \mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q} \mathcal{L}_0Q` is not killed by
+{lean}`d`: in some degree $`i \le n + 2` it has an element $`z` with $`d \cdot z \ne 0`. -/
 theorem exists_smul_ne_zero_singularHomology_basedConstContractibleMoorePaths {Q : Type}
     [TopologicalSpace Q] (x : Q) {n : ℕ}
     (h : ¬ AddCommGrpCat.isKilledBySomePower d (AddCommGrpCat.of (Additive (π_ (n + 3) Q x)))) :

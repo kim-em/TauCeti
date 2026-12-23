@@ -10,31 +10,37 @@ public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of paracompact Hausdorff spaces
 
-`TauCeti.ParacompactHomotopyCat`, written `HoPara`, is the `CategoryTheory.Quotient` of the full
-subcategory of `TopCat` on the paracompact Hausdorff spaces (`TauCeti.isParacompactT2`) by
-homotopy of continuous maps. Its morphisms are the homotopy classes of continuous maps
-(`TauCeti.ParacompactHomotopyCat.homMk`, `homMk_surjective`, `homMk_eq_homMk_iff`).
+{forward}`TauCeti.ParacompactHomotopyCat`, written $`\mathrm{HoPara}`, is the
+{name}`CategoryTheory.Quotient` of the full subcategory of {name}`TopCat` on the paracompact
+Hausdorff spaces ({forward}`TauCeti.isParacompactT2`) by homotopy of continuous maps. Its morphisms
+are the homotopy classes of continuous maps ({forward}`TauCeti.ParacompactHomotopyCat.homMk`,
+{forward (full := TauCeti.ParacompactHomotopyCat.homMk_surjective)}`homMk_surjective`,
+{forward (full := TauCeti.ParacompactHomotopyCat.homMk_eq_homMk_iff)}`homMk_eq_homMk_iff`).
 
 ## Main definitions
 
-* `TauCeti.isParacompactT2`: the paracompact Hausdorff spaces.
-* `TauCeti.paracompactHomotopicRel`: homotopy of maps, a congruence.
-* `TauCeti.ParacompactHomotopyCat`: the homotopy category.
-* `TauCeti.ParacompactHomotopyCat.homMk`: the homotopy class of a continuous map.
-* `TauCeti.ParacompactHomotopyCat.homotopicQuotientEquivHom`: morphisms are the free homotopy
-  classes.
+* {forward}`TauCeti.isParacompactT2`: the paracompact Hausdorff spaces.
+* {forward}`TauCeti.paracompactHomotopicRel`: homotopy of maps, a congruence.
+* {forward}`TauCeti.ParacompactHomotopyCat`: the homotopy category.
+* {forward}`TauCeti.ParacompactHomotopyCat.homMk`: the homotopy class of a continuous map.
+* {forward}`TauCeti.ParacompactHomotopyCat.homotopicQuotientEquivHom`: morphisms are the free
+  homotopy classes.
 
 ## Main results
 
-* `TauCeti.ParacompactHomotopyCat.homMk_surjective`: every morphism is a homotopy class.
-* `TauCeti.ParacompactHomotopyCat.homMk_eq_homMk_iff`: two maps have the same class iff they are
-  homotopic.
-* `TauCeti.ParacompactHomotopyCat.homMk_id`, `TauCeti.ParacompactHomotopyCat.homMk_comp`: `homMk`
-  is functorial.
+* {forward}`TauCeti.ParacompactHomotopyCat.homMk_surjective`: every morphism is a homotopy class.
+* {forward}`TauCeti.ParacompactHomotopyCat.homMk_eq_homMk_iff`: two maps have the same class iff
+  they are homotopic.
+* {forward}`TauCeti.ParacompactHomotopyCat.homMk_id`,
+  {forward}`TauCeti.ParacompactHomotopyCat.homMk_comp`:
+  {forward (full := TauCeti.ParacompactHomotopyCat.homMk)}`homMk` is functorial.
 -/
 
 public section
@@ -72,8 +78,8 @@ instance : Congruence paracompactHomotopicRel.{u} where
   comp_left f _ _ h := h.comp (.refl f.hom.hom)
   comp_right g h := (ContinuousMap.Homotopic.refl g.hom.hom).comp h
 
-/-- **The homotopy category of paracompact Hausdorff spaces**, `HoPara`: paracompact Hausdorff
-spaces and homotopy classes of continuous maps. -/
+/-- *The homotopy category of paracompact Hausdorff spaces*, $`\mathrm{HoPara}`: paracompact
+Hausdorff spaces and homotopy classes of continuous maps. -/
 abbrev ParacompactHomotopyCat : Type (u + 1) :=
   CategoryTheory.Quotient paracompactHomotopicRel.{u}
 
@@ -87,7 +93,7 @@ abbrev of (X : TopCat.{u}) [ParacompactSpace X] [T2Space X] : ParacompactHomotop
 abbrev homMk {X Y : ParacompactHomotopyCat.{u}} (f : C(X.as.obj, Y.as.obj)) : X ⟶ Y :=
   (CategoryTheory.Quotient.functor _).map (ObjectProperty.homMk (TopCat.ofHom f))
 
-/-- Every morphism of `HoPara` is the homotopy class of a continuous map. -/
+/-- Every morphism of $`\mathrm{HoPara}` is the homotopy class of a continuous map. -/
 theorem homMk_surjective {X Y : ParacompactHomotopyCat.{u}} :
     Function.Surjective (homMk : C(X.as.obj, Y.as.obj) → (X ⟶ Y)) := fun g ↦ by
   obtain ⟨f, rfl⟩ := (CategoryTheory.Quotient.functor paracompactHomotopicRel).map_surjective g
@@ -111,7 +117,8 @@ theorem homMk_comp {X Y Z : ParacompactHomotopyCat.{u}} (f : C(X.as.obj, Y.as.ob
   (CategoryTheory.Quotient.functor _).map_comp
     (ObjectProperty.homMk (TopCat.ofHom f)) (ObjectProperty.homMk (TopCat.ofHom g))
 
-/-- The morphisms `X ⟶ Y` of `HoPara` are the free homotopy classes of continuous maps. -/
+/-- The morphisms $`X \longrightarrow Y` of $`\mathrm{HoPara}` are the free homotopy classes of
+continuous maps. -/
 noncomputable def homotopicQuotientEquivHom (X Y : ParacompactHomotopyCat.{u}) :
     Quotient (homotopicSetoid X.as.obj Y.as.obj) ≃ (X ⟶ Y) :=
   Equiv.ofBijective

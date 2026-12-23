@@ -8,21 +8,24 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Monomorphisms
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import TauCeti.AlgebraicTopology.Quasicategory.CoherentIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching walking equivalences
 
-For a simplicial set `C` and a set `W` of its edges, `C.equivalenceAttachment W` is the
-pushout attaching a coherent isomorphism along every edge in `W`. A map from `C` to
-a quasicategory extends across this pushout exactly when it inverts every edge of `W`.
-Maps sending the marked edges to degenerate edges extend using constant maps on the
-attached copies. Extensions can also be chosen relative to a quasicategory `B`, along any
-categorical fibration to `B` (`SSet.equivalenceAttachment.exists_lift`). The pushout itself
-need not be a quasicategory.
+For a simplicial set $`C` and a set $`W` of its edges,
+{forward_lean (ns := SSet)}`SSet.equivalenceAttachment C W` is the pushout attaching a coherent
+isomorphism along every edge in $`W`. A map from $`C` to a quasicategory extends across this pushout
+exactly when it inverts every edge of $`W`. Maps sending the marked edges to degenerate edges extend
+using constant maps on the attached copies. Extensions can also be chosen relative to a
+quasicategory $`B`, along any categorical fibration to $`B`
+({forward}`SSet.equivalenceAttachment.exists_lift`). The pushout itself need not be a quasicategory.
 
 ## References
 
-* R. Haugseng, [*Introduction to ∞-Categories*]
+* R. Haugseng, \[_Introduction to ∞-Categories_\]
   (https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Haugseng-intro.pdf),
   §6.5, especially the walking-equivalence pushout in the proof of Proposition 6.5.3
   and the localization construction in Corollary 6.5.4.
@@ -36,7 +39,7 @@ open CategoryTheory Limits Simplicial
 
 namespace SSet
 
-/-- Attach one coherent isomorphism along each edge in `W`. -/
+/-- Attach one coherent isomorphism along each edge in {lean}`W`. -/
 noncomputable def equivalenceAttachment (C : SSet.{u}) (W : Set (C _⦋1⦌)) : SSet.{u} :=
   pushout (Sigma.desc (fun w : W ↦ yonedaEquiv.symm w.val))
     (Limits.Sigma.map (fun _ : W ↦ coherentIso.edgeInclusion))
@@ -52,7 +55,7 @@ noncomputable def ι : C ⟶ C.equivalenceAttachment W := pushout.inl _ _
 noncomputable def ofCoproduct : (∐ fun _ : W ↦ coherentIso.{u}) ⟶
     C.equivalenceAttachment W := pushout.inr _ _
 
-/-- The canonical map from the coherent-isomorphism summand indexed by `w`
+/-- The canonical map from the coherent-isomorphism summand indexed by {lean}`w`
 into the pushout. -/
 noncomputable def ofEdge (w : W) : coherentIso ⟶ C.equivalenceAttachment W :=
   Sigma.ι (fun _ : W ↦ coherentIso.{u}) w ≫ ofCoproduct W
@@ -100,7 +103,7 @@ lemma ofEdge_desc (f : C ⟶ D) (g : W → (coherentIso ⟶ D)) (h) (w : W) :
     ofEdge W w ≫ desc W f g h = g w := by
   rw [← sigmaι_ofCoproduct, Category.assoc, ofCoproduct_desc, Sigma.ι_comp_desc]
 
-/-- Maps out of the attachment are determined by their restrictions to `C` and every
+/-- Maps out of the attachment are determined by their restrictions to {lean}`C` and every
 attached coherent isomorphism. -/
 @[ext]
 theorem hom_ext {f g : C.equivalenceAttachment W ⟶ D}
@@ -169,9 +172,10 @@ theorem isEquivalence_of_extension {f : C ⟶ D} {g : C.equivalenceAttachment W 
     simp only [Edge.map_edge, Edge.mk'_edge, NatTrans.comp_app, types_comp_apply])).1
       ((isEquivalence_ι_app W w).map g)
 
-/-- **Relative extension across the attachment.** Let `p : D ⟶ B` be a categorical fibration over a
-quasicategory. A map `f : C ⟶ D` sending all the marked edges to equivalences, together with an
-extension `g` of `f ≫ p` across the attachment, extends across the attachment over `B`. -/
+/-- *Relative extension across the attachment.* Let $`p : D \longrightarrow B` be a categorical
+fibration over a quasicategory. A map $`f : C \longrightarrow D` sending all the marked edges to
+equivalences, together with an extension {lean}`g` of $`f \gg p` across the attachment, extends
+across the attachment over {lean}`B`. -/
 theorem exists_lift [Quasicategory B] (p : D ⟶ B) [CategoricalFibration p] (f : C ⟶ D)
     (g : C.equivalenceAttachment W ⟶ B) (h : f ≫ p = ι W ≫ g)
     (hf : ∀ w : W, (Edge.mk' (f.app _ w.val)).IsEquivalence) :

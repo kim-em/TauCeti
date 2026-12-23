@@ -9,36 +9,40 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Hurewicz map in degree one
 
-The Hurewicz map `π₁(X, x) → H₁(X; R)` of `TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic`
-is natural in continuous maps, with respect to the map induced on the first homology group of the
-singular chain complex, and it does not depend on the base point: changing the base point along a
-path, which conjugates loops by the path, does not change their homology classes. The spaces live
-in an arbitrary universe `u` and the coefficients in any ring `R : Type u`.
+The Hurewicz map $`\pi_1(X, x) \to H_1(X; R)` of
+{module}`TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic` is natural in continuous maps, with
+respect to the map induced on the first homology group of the singular chain complex, and it does
+not depend on the base point: changing the base point along a path, which conjugates loops by the
+path, does not change their homology classes. The spaces live in an arbitrary universe $`u` and the
+coefficients in any ring $`R` in the same universe $`u`.
 
 ## Main results
 
-* `ContinuousMap.singularHomologyMap_loopClass`: the map induced on first singular homology by a
-  continuous map sends the class of a loop to the class of its image.
-* `TauCeti.HurewiczOne.homologyMap_H₁AddEquivHomology_hurewiczAb`: naturality of the Hurewicz
-  map on the abelianized fundamental group.
-* `TauCeti.HurewiczOne.homologyMap_hurewiczHomologyAddEquiv`: the same for the Hurewicz
+* {forward}`ContinuousMap.singularHomologyMap_loopClass`: the map induced on first singular homology
+  by a continuous map sends the class of a loop to the class of its image.
+* {forward}`TauCeti.HurewiczOne.homologyMap_H₁AddEquivHomology_hurewiczAb`: naturality of the
+  Hurewicz map on the abelianized fundamental group.
+* {forward}`TauCeti.HurewiczOne.homologyMap_hurewiczHomologyAddEquiv`: the same for the Hurewicz
   isomorphism of path-connected spaces.
-* `TauCeti.HurewiczOne.homologyMap_hurewiczHomologyAddEquiv_mapOfEq`: the same for a map carrying
-  the base point to a prescribed base point of the target.
-* `TauCeti.HurewiczOne.hurewicz₁_fundamentalGroupMulEquivOfPath`: the Hurewicz map is invariant
-  under the change of base point along a path.
-* `ContinuousMap.singularHomologyMap_one_surjective` and
-  `ContinuousMap.ker_singularHomologyMap_one_toAddSubgroup`: a continuous map of path-connected
-  spaces that is surjective on fundamental groups is surjective on first integral homology, and
-  its kernel there is spanned by the Hurewicz classes of the loops it kills.
+* {forward}`TauCeti.HurewiczOne.homologyMap_hurewiczHomologyAddEquiv_mapOfEq`: the same for a map
+  carrying the base point to a prescribed base point of the target.
+* {forward}`TauCeti.HurewiczOne.hurewicz₁_fundamentalGroupMulEquivOfPath`: the Hurewicz map is
+  invariant under the change of base point along a path.
+* {forward}`ContinuousMap.singularHomologyMap_one_surjective` and
+  {forward}`ContinuousMap.ker_singularHomologyMap_one_toAddSubgroup`: a continuous map of
+  path-connected spaces that is surjective on fundamental groups is surjective on first integral
+  homology, and its kernel there is spanned by the Hurewicz classes of the loops it kills.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 2A.1.
+* A. Hatcher, _Algebraic Topology_, Theorem 2A.1.
 -/
 
 public section
@@ -59,7 +63,7 @@ lemma map_mem_cycles₁ {c : ((singularChains R).obj X).X 1} (hc : c ∈ cycles�
   exact mem_cycles₁ (by rw [HomologicalComplex.Hom.comm_apply, hc', map_zero])
 
 /-- The map induced on the first homology group of the singular chain complex sends the class of
-a `1`-cycle to the class of its image. -/
+a $`1`-cycle to the class of its image. -/
 lemma homologyMap_H₁AddEquivHomology_mk (c : cycles₁ R X) :
     (HomologicalComplex.homologyMap ((singularChains R).map f) 1).hom
         (H₁AddEquivHomology R X (H₁.mk c)) =
@@ -88,7 +92,7 @@ lemma homologyMap_H₁AddEquivHomology_loopClass {x : X} (γ : Path x x) :
     (congrArg (pathChain R) (ContinuousMap.ext fun t ↦ ?_)))
   simp
 
-/-- **Naturality of the Hurewicz map**: for a continuous map `f`, the map induced on the first
+/-- *Naturality of the Hurewicz map*: for a continuous map {lean}`f`, the map induced on the first
 homology group of the singular chain complex corresponds to the map induced on fundamental
 groups. -/
 theorem homologyMap_H₁AddEquivHomology_hurewiczAb {x : X}
@@ -105,7 +109,7 @@ theorem homologyMap_H₁AddEquivHomology_hurewiczAb {x : X}
     FundamentalGroup.map_fromPath f.hom x γ, hurewiczAb_ofMul_of_mk,
     hurewiczAb_ofMul_of_mk, homologyMap_H₁AddEquivHomology_loopClass]
 
-/-- **Naturality of the Hurewicz isomorphism** of path-connected spaces. -/
+/-- *Naturality of the Hurewicz isomorphism* of path-connected spaces. -/
 theorem homologyMap_hurewiczHomologyAddEquiv [PathConnectedSpace X] [PathConnectedSpace Y]
     {x : X} (e : R ≃+* ℤ) (a : Additive (Group.Abelianization (FundamentalGroup X x))) :
     (HomologicalComplex.homologyMap ((singularChains R).map f) 1).hom
@@ -115,8 +119,8 @@ theorem homologyMap_hurewiczHomologyAddEquiv [PathConnectedSpace X] [PathConnect
   rw [hurewiczHomologyAddEquiv_apply, hurewiczHomologyAddEquiv_apply,
     homologyMap_H₁AddEquivHomology_hurewiczAb]
 
-/-- **Naturality of the Hurewicz isomorphism** of path-connected spaces, for a continuous map
-carrying the base point `x` to a prescribed base point `y` of the target. -/
+/-- *Naturality of the Hurewicz isomorphism* of path-connected spaces, for a continuous map
+carrying the base point {lean}`x` to a prescribed base point {lean}`y` of the target. -/
 theorem homologyMap_hurewiczHomologyAddEquiv_mapOfEq [PathConnectedSpace X]
     [PathConnectedSpace Y] {x : X} {y : Y} (h : f x = y) (e : R ≃+* ℤ)
     (a : Additive (Group.Abelianization (FundamentalGroup X x))) :
@@ -127,7 +131,7 @@ theorem homologyMap_hurewiczHomologyAddEquiv_mapOfEq [PathConnectedSpace X]
   subst h
   rw [FundamentalGroup.mapOfEq_rfl, homologyMap_hurewiczHomologyAddEquiv]
 
-/-- **Independence of the base point**: the Hurewicz map is invariant under the change of base
+/-- *Independence of the base point*: the Hurewicz map is invariant under the change of base
 point along a path. -/
 -- Not a simp lemma: `FundamentalGroup.fundamentalGroupMulEquivOfPath_apply` is a simp lemma and
 -- rewrites the left-hand side first, so the `simpNF` linter rejects it.
@@ -178,9 +182,9 @@ variable {R : Type u} [Ring R] {Y Z : Type u} [TopologicalSpace Y] [TopologicalS
 
 include e
 
-/-- **A map surjective on `π₁` is surjective on `H₁`.** A continuous map of path-connected spaces
-that is surjective on fundamental groups at some base point is surjective on first singular
-homology with integer coefficients, read through a ring `R ≃+* ℤ`. -/
+/-- *A map surjective on $`\pi_1` is surjective on {name}`H₁`.* A continuous map of path-connected
+spaces that is surjective on fundamental groups at some base point is surjective on first singular
+homology with integer coefficients, read through a ring {lean}`R ≃+* ℤ`. -/
 theorem singularHomologyMap_one_surjective
     (hg : Function.Surjective (FundamentalGroup.map g y)) :
     Function.Surjective (singularHomologyMap R 1 g) := by
@@ -193,11 +197,12 @@ theorem singularHomologyMap_one_surjective
     Group.Abelianization.map_of]
   simp only [TopCat.hom_ofHom]
 
-/-- **The kernel on `H₁` of a map surjective on `π₁`.** For a continuous map `g` of path-connected
-spaces that is surjective on fundamental groups at `y`, the kernel of the induced map on first
-singular homology with integer coefficients, read through a ring `R ≃+* ℤ`, is the image under the
-Hurewicz isomorphism of the kernel of `g` on `π₁(Y, y)`: a class dies in `H₁` exactly when it is
-the Hurewicz class of a loop that `g` makes null-homotopic. -/
+/-- *The kernel on {name}`H₁` of a map surjective on $`\pi_1`.* For a continuous map {lean}`g` of
+path-connected spaces that is surjective on fundamental groups at {lean}`y`, the kernel of the
+induced map on first singular homology with integer coefficients, read through a ring
+{lean}`R ≃+* ℤ`, is the image under the Hurewicz isomorphism of the kernel of {lean}`g` on
+$`\pi_1(Y, y)`: a class dies in {name}`H₁` exactly when it is the Hurewicz class of a loop that
+{lean}`g` makes null-homotopic. -/
 theorem ker_singularHomologyMap_one_toAddSubgroup
     (hg : Function.Surjective (FundamentalGroup.map g y)) :
     (LinearMap.ker (singularHomologyMap R 1 g)).toAddSubgroup =

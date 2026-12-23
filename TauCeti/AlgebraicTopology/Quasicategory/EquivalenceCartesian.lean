@@ -9,68 +9,76 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.HornCriterion
 public import TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic
 import TauCeti.AlgebraicTopology.Quasicategory.TerminalVertex
 import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences are the edges Cartesian over a point
 
-Let `X` be a quasicategory and `f : x ⟶ y` an edge of `X`. The following are equivalent
-(HTT Proposition 2.4.1.5 over a point, Joyal):
+Let $`X` be a quasicategory and $`f : x \longrightarrow y` an edge of $`X`. The following are
+equivalent (HTT Proposition 2.4.1.5 over a point, Joyal):
 
-* `f` is an equivalence;
-* the restriction of cones `X_{/f} ⟶ X_{/y}` is a trivial fibration, that is, has the right
-  lifting property with respect to all monomorphisms;
-* `f` is Cartesian for the map from `X` to a terminal simplicial set.
+* $`f` is an equivalence;
+* the restriction of cones $`X_{/f} \longrightarrow X_{/y}` is a trivial fibration, that is, has the
+  right lifting property with respect to all monomorphisms;
+* $`f` is Cartesian for the map from $`X` to a terminal simplicial set.
 
-The second and the third conditions agree for every simplicial set `X`
-(`SSet.Edge.isCartesian_iff_rlp_slice_map`, in
-`TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic`):
-over a terminal simplicial set `S` every slice of `S` is terminal (`SSet.slice.isTerminal`), so
-the map `X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}` defining Cartesian edges is the restriction of
-cones `X_{/f} ⟶ X_{/y}` followed by an isomorphism.
+The second and the third conditions agree for every simplicial set $`X`
+({name}`SSet.Edge.isCartesian_iff_rlp_slice_map`, in
+{module}`TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic`): over a terminal simplicial set
+$`S` every slice of $`S` is terminal ({name}`SSet.slice.isTerminal`), so the map
+$`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}` defining Cartesian edges is the
+restriction of cones $`X_{/f} \longrightarrow X_{/y}` followed by an isomorphism.
 
-For the first two, a lifting problem of the boundary inclusion `∂Δ[n] ⟶ Δ[n]` against
-`X_{/f} ⟶ X_{/y}` is, by the universal property of the slice, an extension problem for maps into
-`X` along `(∂Δ[n] ⋆ Δ[1]) ∪ (Δ[n] ⋆ Λ[1, 1]) ⟶ Δ[n] ⋆ Δ[1]`, where `Λ[1, 1]` is the target vertex
-of `Δ[1]`. Under `Δ[n] ⋆ Δ[1] ≅ Δ[n + 2]` this is the horn inclusion
-`Λ[n + 2, n + 2] ⟶ Δ[n + 2]` (`SSet.join.preimage_unionJoin_boundary_horn`), and the final edge of
-the horn, from `n + 1` to `n + 2`, is `f`. By Mathlib's description of the trivial fibrations
-as the maps lifting against boundary inclusions (`SSet.rlp_monomorphisms`), the restriction of
-cones is a trivial fibration exactly when all these horns can be filled, which by Joyal's
-characterization of equivalences (`SSet.Edge.isEquivalence_iff_hornFilling_last`) means that `f`
-is an equivalence. This reduction of outer horn filling to lifting against a restriction of cones,
-through the identification of the horn with a pushout-join, is the method of Kerodon's proof of
-Joyal's theorem (Kerodon Theorem 4.4.2.6), used in the same way in
-`TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic`.
+For the first two, a lifting problem of the boundary inclusion
+$`\partial\Delta[n] \longrightarrow \Delta[n]` against $`X_{/f} \longrightarrow X_{/y}` is, by the
+universal property of the slice, an extension problem for maps into $`X` along
+$`(\partial\Delta[n] \star \Delta[1]) \cup (\Delta[n] \star \Lambda[1, 1]) \longrightarrow \Delta[n] \star \Delta[1]`,
+where $`\Lambda[1, 1]` is the target vertex of $`\Delta[1]`. Under
+$`\Delta[n] \star \Delta[1] \cong \Delta[n + 2]` this is the horn inclusion
+$`\Lambda[n + 2, n + 2] \longrightarrow \Delta[n + 2]`
+({name}`SSet.join.preimage_unionJoin_boundary_horn`), and the final edge of the horn, from $`n + 1`
+to $`n + 2`, is $`f`. By Mathlib's description of the trivial fibrations as the maps lifting against
+boundary inclusions ({name}`SSet.rlp_monomorphisms`), the restriction of cones is a trivial
+fibration exactly when all these horns can be filled, which by Joyal's characterization of
+equivalences ({name}`SSet.Edge.isEquivalence_iff_hornFilling_last`) means that $`f` is an
+equivalence. This reduction of outer horn filling to lifting against a restriction of cones, through
+the identification of the horn with a pushout-join, is the method of Kerodon's proof of Joyal's
+theorem (Kerodon Theorem 4.4.2.6), used in the same way in
+{module}`TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic`.
 
 The same identification, applied to the relative restriction of cones
-`X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}` of a map `p : X ⟶ S`, shows that the horns
-`Λ[n + 2, n + 2]` whose final edge is `p`-Cartesian lift along `p` (HTT Remark 2.4.1.4).
-Conversely, an edge is `p`-Cartesian once these horns lift
-(`SSet.Edge.isCartesian_of_hornFilling_last`, proved in
-`TauCeti.AlgebraicTopology.Quasicategory.Cartesian.HornCriterion`).
+$`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}` of a map $`p : X \longrightarrow S`,
+shows that the horns $`\Lambda[n + 2, n + 2]` whose final edge is $`p`-Cartesian lift along $`p`
+(HTT Remark 2.4.1.4). Conversely, an edge is $`p`-Cartesian once these horns lift
+({name}`SSet.Edge.isCartesian_of_hornFilling_last`, proved in
+{module}`TauCeti.AlgebraicTopology.Quasicategory.Cartesian.HornCriterion`).
 
 ## Main results
 
-* `SSet.Edge.IsCartesian.exists_lift_horn_last`: a horn `Λ[n + 2, n + 2]` whose final edge is
-  `p`-Cartesian lifts along `p` over every `(n + 2)`-simplex of the base.
+* {forward}`SSet.Edge.IsCartesian.exists_lift_horn_last`: a horn $`\Lambda[n + 2, n + 2]` whose
+  final edge is $`p`-Cartesian lifts along $`p` over every $`(n + 2)`-simplex of the base.
 
-* `SSet.Edge.isEquivalence_iff_rlp_slice_map`: an edge `f : x ⟶ y` of a quasicategory is an
-  equivalence exactly when the restriction of cones `X_{/f} ⟶ X_{/y}` is a trivial fibration.
-* `SSet.Edge.isEquivalence_iff_rlp_coslice_map`: dually, `f` is an equivalence exactly when the
-  restriction of cocones `X_{f/} ⟶ X_{x/}` is a trivial fibration.
-* `SSet.Edge.isEquivalence_iff_isCartesian`: **an edge of a quasicategory is an equivalence
-  exactly when it is Cartesian over a point.**
-* `SSet.Edge.isCartesian_of_kanComplex`, `CategoryTheory.nerve.isCartesian_edgeMk_iff`,
-  `SSet.stdSimplex.not_isCartesian_of_lt`: every edge of a Kan complex, for example of the nerve
-  of a groupoid, is Cartesian over a point; an edge of the nerve of a category is Cartesian over
-  a point exactly when its morphism is an isomorphism; and an edge of `Δ[n]` between distinct
-  vertices, such as the edge from `0` to `1` of `Δ[1]`, is not.
+* {forward}`SSet.Edge.isEquivalence_iff_rlp_slice_map`: an edge $`f : x \longrightarrow y` of a
+  quasicategory is an equivalence exactly when the restriction of cones
+  $`X_{/f} \longrightarrow X_{/y}` is a trivial fibration.
+* {forward}`SSet.Edge.isEquivalence_iff_rlp_coslice_map`: dually, $`f` is an equivalence exactly
+  when the restriction of cocones $`X_{f/} \longrightarrow X_{x/}` is a trivial fibration.
+* {forward}`SSet.Edge.isEquivalence_iff_isCartesian`: *an edge of a quasicategory is an equivalence
+  exactly when it is Cartesian over a point.*
+* {forward}`SSet.Edge.isCartesian_of_kanComplex`,
+  {forward}`CategoryTheory.nerve.isCartesian_edgeMk_iff`,
+  {forward}`SSet.stdSimplex.not_isCartesian_of_lt`: every edge of a Kan complex, for example of the
+  nerve of a groupoid, is Cartesian over a point; an edge of the nerve of a category is Cartesian
+  over a point exactly when its morphism is an isomorphism; and an edge of $`\Delta[n]` between
+  distinct vertices, such as the edge from $`0` to $`1` of $`\Delta[1]`, is not.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.2.4.3, Proposition 2.4.1.5 and Remark 2.4.1.4.
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), Theorem 1.3.
-* J. Lurie, *Kerodon*, Theorem 4.4.2.6 (the pushout-join description of outer horns, used for the
+* J. Lurie, _Higher Topos Theory_, Proposition 1.2.4.3, Proposition 2.4.1.5 and Remark 2.4.1.4.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), Theorem 1.3.
+* J. Lurie, _Kerodon_, Theorem 4.4.2.6 (the pushout-join description of outer horns, used for the
   equivalence of the first two conditions).
 -/
 
@@ -88,10 +96,12 @@ variable {X : SSet.{u}}
 
 variable {x y : X _⦋0⦌}
 
-/-- The lifting property of `∂Δ[n] ⟶ Δ[n]` against `X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}` for a
-`p`-Cartesian edge `f`, read through the universal property of slices: cones `A` over `f` and `B`
-over its target, agreeing on `∂Δ[n] ⋆ Δ[0]`, and a cone `C` over `p f` under them, extend to a cone
-`Δ[n] ⋆ Δ[1] ⟶ X` over `f` lying over `C`. -/
+/-- The lifting property of $`\partial\Delta[n] \longrightarrow \Delta[n]` against
+$`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}` for a {lean}`p`-Cartesian edge
+{lean}`f`, read through the universal property of slices: cones {lean}`A` over {lean}`f` and
+{lean}`B` over its target, agreeing on {lean}`join (∂Δ[n] : SSet.{u}) Δ[0]`, and a cone {lean}`C`
+over $`p(f)` under them, extend to a cone $`\Delta[n] \star \Delta[1] \longrightarrow X` over
+{lean}`f` lying over {lean}`C`. -/
 private lemma IsCartesian.exists_lift_join {S : SSet.{u}} {p : X ⟶ S} {f : Edge x y}
     (hf : f.IsCartesian p) {n : ℕ} (A : join (∂Δ[n] : SSet.{u}) Δ[1] ⟶ X)
     (B : join Δ[n] Δ[0] ⟶ X) (C : join Δ[n] Δ[1] ⟶ S)
@@ -124,9 +134,11 @@ private lemma IsCartesian.exists_lift_join {S : SSet.{u}} {p : X ⟶ S} {f : Edg
     Equiv.apply_symm_apply, Category.comp_id, join.map_id, Category.id_comp, b, c] at h₂ h₃
   exact ⟨_, h₁, h₂, h₃⟩
 
-/-- **Horn filling along a Cartesian edge** (HTT Remark 2.4.1.4). Let `f` be a `p`-Cartesian edge
-for `p : X ⟶ S`. A horn `Λ[n + 2, n + 2] ⟶ X` whose final edge, from `n + 1` to `n + 2`, is `f`,
-lying over an `(n + 2)`-simplex `τ` of `S`, extends to an `(n + 2)`-simplex of `X` over `τ`. -/
+/-- *Horn filling along a Cartesian edge* (HTT Remark 2.4.1.4). Let {lean}`f` be a
+{lean}`p`-Cartesian edge for $`p : X \longrightarrow S`. A horn
+$`\Lambda[n + 2, n + 2] \longrightarrow X` whose final edge, from $`n + 1` to $`n + 2`, is
+{lean}`f`, lying over an $`(n + 2)`-simplex {lean}`τ` of {name}`S`, extends to an $`(n + 2)`-simplex
+of {lean}`X` over {lean}`τ`. -/
 theorem IsCartesian.exists_lift_horn_last {S : SSet.{u}} {p : X ⟶ S} {f : Edge x y}
     (hf : f.IsCartesian p) {n : ℕ} (σ₀ : (Λ[n + 2, Fin.last (n + 2)] : SSet) ⟶ X)
     (hσ₀ : σ₀.app _ (horn.edge (n + 2) (Fin.last (n + 2)) (Fin.last (n + 1)).castSucc
@@ -192,9 +204,9 @@ theorem IsCartesian.exists_lift_horn_last {S : SSet.{u}} {p : X ⟶ S} {f : Edge
   · rw [← join.unionJoinBoundaryHornOneOneIso_inv_ι_assoc, hL, Iso.inv_hom_id_assoc]
   · rw [Category.assoc, hL₃, Iso.inv_hom_id_assoc]
 
-/-- **An edge `f : x ⟶ y` of a quasicategory is an equivalence exactly when the restriction of
-cones `X_{/f} ⟶ X_{/y}` is a trivial fibration**, that is, has the right lifting property with
-respect to every monomorphism. -/
+/-- *An edge $`f : x \longrightarrow y` of a quasicategory is an equivalence exactly when the
+restriction of cones $`X_{/f} \longrightarrow X_{/y}` is a trivial fibration*, that is, has the
+right lifting property with respect to every monomorphism. -/
 theorem isEquivalence_iff_rlp_slice_map [Quasicategory X] (f : Edge x y) :
     f.IsEquivalence ↔ (monomorphisms SSet.{u}).rlp (slice.map (stdSimplex.δ 0) (𝟙 X) (by simp) :
       slice (yonedaEquiv.symm f.edge) ⟶ slice (stdSimplex.δ 0 ≫ yonedaEquiv.symm f.edge)) := by
@@ -214,8 +226,8 @@ theorem isEquivalence_iff_rlp_slice_map [Quasicategory X] (f : Edge x y) :
       (stdSimplex.isTerminalObj₀.hom_ext _ _)
     exact ⟨σ, hσ.symm⟩
 
-/-- An edge `f : x ⟶ y` of a quasicategory `X` is an equivalence exactly when the restriction of
-cocones `X_{f/} ⟶ X_{x/}` is a trivial fibration. -/
+/-- An edge $`f : x \longrightarrow y` of a quasicategory {lean}`X` is an equivalence exactly when
+the restriction of cocones $`X_{f/} \longrightarrow X_{x/}` is a trivial fibration. -/
 theorem isEquivalence_iff_rlp_coslice_map [Quasicategory X] (f : Edge x y) :
     f.IsEquivalence ↔ (monomorphisms SSet.{u}).rlp (coslice.map (stdSimplex.δ 1) (𝟙 X) (by simp) :
       coslice (yonedaEquiv.symm f.edge) ⟶ coslice (stdSimplex.δ 1 ≫ yonedaEquiv.symm f.edge)) := by
@@ -259,9 +271,9 @@ theorem isEquivalence_iff_rlp_coslice_map [Quasicategory X] (f : Edge x y) :
     ← rlp_monomorphisms_opFunctor_map_iff]
   exact (monomorphisms SSet.{u}).rlp.arrow_mk_iso_iff e₂
 
-/-- **An edge of a quasicategory is an equivalence exactly when it is Cartesian over a point**
-(HTT Proposition 2.4.1.5 over a point): for the map `p` to a terminal simplicial set, the
-`p`-Cartesian edges are the equivalences. -/
+/-- *An edge of a quasicategory is an equivalence exactly when it is Cartesian over a point*
+(HTT Proposition 2.4.1.5 over a point): for the map {lean}`p` to a terminal simplicial set, the
+{lean}`p`-Cartesian edges are the equivalences. -/
 theorem isEquivalence_iff_isCartesian [Quasicategory X] (f : Edge x y) {S : SSet.{u}}
     (p : X ⟶ S) (hS : IsTerminal S) : f.IsEquivalence ↔ f.IsCartesian p := by
   rw [isEquivalence_iff_rlp_slice_map, isCartesian_iff_rlp_slice_map f p hS]
@@ -276,8 +288,8 @@ end Edge
 
 namespace stdSimplex
 
-/-- An edge of `Δ[n]` from a vertex `a` to a vertex `b > a`, such as the edge from `0` to `1` of
-`Δ[1]`, is not Cartesian over a point: it has no inverse. -/
+/-- An edge of $`\Delta[n]` from a vertex {lean}`a` to a vertex $`b > a`, such as the edge from $`0`
+to $`1` of $`\Delta[1]`, is not Cartesian over a point: it has no inverse. -/
 lemma not_isCartesian_of_lt {n : ℕ} {a b : Fin (n + 1)} (hab : a < b)
     (f : Edge (obj₀Equiv.{u}.symm a) (obj₀Equiv.symm b)) {S : SSet.{u}} (p : Δ[n] ⟶ S)
     (hS : IsTerminal S) : ¬ f.IsCartesian p := fun h ↦

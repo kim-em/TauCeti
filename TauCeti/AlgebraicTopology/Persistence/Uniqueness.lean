@@ -10,21 +10,24 @@ public import TauCeti.LinearAlgebra.InvariantBasisNumber
 import TauCeti.Algebra.Category.ModuleCat.FunctorCategory
 import TauCeti.Algebra.Category.ModuleCat.Products
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the barcode
 
 Interval decompositions of isomorphic persistence modules agree up to reindexing, even for
 infinite multiplicities. This is the uniqueness theorem of Chazal, de Silva, Glisse and Oudot,
-*The Structure and Stability of Persistence Modules*, Theorem 2.7, here over any ring with
+_The Structure and Stability of Persistence Modules_, Theorem 2.7, here over any ring with
 invariant basis number.
 
-Fix a nonempty interval `I`. A composite from its interval module back to itself through a
-different interval module vanishes. Thus the block on copies of `I` in an isomorphism is itself
+Fix a nonempty interval $`I`. A composite from its interval module back to itself through a
+different interval module vanishes. Thus the block on copies of $`I` in an isomorphism is itself
 invertible, with inverse the same block of the inverse. This works for arbitrary coproducts
-because vectors have finite support at each parameter. Evaluation anywhere in `I` now identifies
-two free modules with bases indexed by the copies of `I`. Matching their bases for each `I`
-gives the interval-preserving bijection `TauCeti.IntervalDecomposition.exists_equiv`.
+because vectors have finite support at each parameter. Evaluation anywhere in $`I` now identifies
+two free modules with bases indexed by the copies of $`I`. Matching their bases for each $`I`
+gives the interval-preserving bijection {forward}`TauCeti.IntervalDecomposition.exists_equiv`.
 -/
 
 public section
@@ -122,7 +125,7 @@ theorem nonempty_equiv_fiber [InvariantBasisNumber R] (e : V ≅ W) (I : Set ℝ
     have := empty E
     exact ⟨Equiv.equivOfIsEmpty _ _⟩
 
-/-- **Uniqueness of the barcode.** Any two interval decompositions of isomorphic persistence
+/-- *Uniqueness of the barcode.* Any two interval decompositions of isomorphic persistence
 modules over a ring with invariant basis number agree up to an interval-preserving bijection.
 Neither the index types nor the modules at individual parameters need be finite. -/
 theorem exists_equiv [InvariantBasisNumber R] (e : V ≅ W) :

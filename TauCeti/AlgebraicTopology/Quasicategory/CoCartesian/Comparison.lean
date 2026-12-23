@@ -8,19 +8,23 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Uniqueness
 import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Equivalence
 import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing coCartesian edges along composites and base changes
 
 Two comparisons of coCartesian edges for a composite of maps of simplicial sets.
 
-* `SSet.Edge.IsCoCartesian.map_of_comp`: for `p : X ⟶ Y` and an inner fibration `q : Y ⟶ Z` over
-  a quasicategory, a `(p ≫ q)`-coCartesian edge `e` of `X` has a `q`-coCartesian image as soon as
-  some `p`-coCartesian edge with the same source and the same image in `Z` does. The two edges
-  differ by an equivalence of the fibre of `p ≫ q`.
-* `SSet.Edge.isCoCartesian_comp_iff_of_isPullback`: in a pullback square along a coCartesian
-  fibration `p : X ⟶ S` over a quasicategory, an edge of the base change whose image in `S'` is
-  coCartesian is coCartesian over `S` exactly when its image in `X` is `p`-coCartesian.
+* {forward}`SSet.Edge.IsCoCartesian.map_of_comp`: for $`p : X \longrightarrow Y` and an inner
+  fibration $`q : Y \longrightarrow Z` over a quasicategory, a $`(p \gg q)`-coCartesian edge $`e` of
+  $`X` has a $`q`-coCartesian image as soon as some $`p`-coCartesian edge with the same source and
+  the same image in $`Z` does. The two edges differ by an equivalence of the fibre of $`p \gg q`.
+* {forward}`SSet.Edge.isCoCartesian_comp_iff_of_isPullback`: in a pullback square along a
+  coCartesian fibration $`p : X \longrightarrow S` over a quasicategory, an edge of the base change
+  whose image in $`S'` is coCartesian is coCartesian over $`S` exactly when its image in $`X` is
+  $`p`-coCartesian.
 -/
 
 public section
@@ -33,10 +37,11 @@ namespace SSet
 
 variable {X X' Y Z : SSet.{u}}
 
-/-- **Comparison of coCartesian edges along a composite.** Let `q : Y ⟶ Z` be an inner fibration
-over a quasicategory and let `e` be a `(p ≫ q)`-coCartesian edge of `X`. If some `p`-coCartesian
-edge `f` with the same source as `e` and the same image in `Z` has a `q`-coCartesian image in `Y`,
-then so does `e`: the two edges differ by an equivalence of the fibre of `p ≫ q`. -/
+/-- *Comparison of coCartesian edges along a composite.* Let $`q : Y \longrightarrow Z` be an inner
+fibration over a quasicategory and let {lean}`e` be a $`(p \gg q)`-coCartesian edge of {lean}`X`. If
+some {lean}`p`-coCartesian edge {lean}`f` with the same source as {lean}`e` and the same image in
+{lean}`Z` has a {lean}`q`-coCartesian image in {lean}`Y`, then so does {lean}`e`: the two edges
+differ by an equivalence of the fibre of $`p \gg q`. -/
 lemma Edge.IsCoCartesian.map_of_comp {p : X ⟶ Y} {q : Y ⟶ Z} [InnerFibration q] [Quasicategory Z]
     {x y z : X _⦋0⦌} {e : Edge x y} (he : e.IsCoCartesian (p ≫ q)) {f : Edge x z}
     (hf : f.IsCoCartesian p) (hfq : (f.map p).IsCoCartesian q)
@@ -53,10 +58,12 @@ lemma Edge.IsCoCartesian.map_of_comp {p : X ⟶ Y} {q : Y ⟶ Z} [InnerFibration
   obtain ⟨a, ha, c, _⟩ := (hf.comp hfq).exists_isEquivalence (y := z') (y' := y') he hfe.symm
   exact hfq.of_compStruct (((ha.map _).map p).isCoCartesian q) (c.map p)
 
-/-- **CoCartesian edges of a base change.** In a pullback square with sides `t : X' ⟶ X`,
-`p' : X' ⟶ S'`, `p : X ⟶ S` and `b : S' ⟶ S`, where `p` is a coCartesian fibration over a
-quasicategory, let `f` be an edge of `X'` whose image in `S'` is `b`-coCartesian. Then `f` is
-`(p' ≫ b)`-coCartesian exactly when its image in `X` is `p`-coCartesian. -/
+/-- *CoCartesian edges of a base change.* In a pullback square with sides
+$`t : X' \longrightarrow X`, $`p' : X' \longrightarrow S'`, $`p : X \longrightarrow S` and
+$`b : S' \longrightarrow S`, where {lean}`p` is a coCartesian fibration over a quasicategory, let
+{lean}`f` be an edge of {lean}`X'` whose image in {lean}`S'` is {lean}`b`-coCartesian. Then
+{lean}`f` is $`(p' \gg b)`-coCartesian exactly when its image in {lean}`X` is {lean}`p`-coCartesian.
+-/
 lemma Edge.isCoCartesian_comp_iff_of_isPullback {S S' : SSet.{u}} {t : X' ⟶ X} {p' : X' ⟶ S'}
     {p : X ⟶ S} {b : S' ⟶ S} (sq : IsPullback t p' p b) [CoCartesianFibration p]
     [Quasicategory S] {x' y' : X' _⦋0⦌} (f : Edge x' y') (hf : (f.map p').IsCoCartesian b) :

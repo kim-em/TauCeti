@@ -7,35 +7,40 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.RightFibration
 public import TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.RelativeAlgebras
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative functor quasicategory of maps of infinity-operads
 
-For maps to `N(Fin_*)`, restrict the relative functor complex to the full subcategory
-on the maps of infinity-operads. These preserve coCartesian edges over inert maps.
-For symmetric monoidal quasicategories this gives the quasicategory of lax symmetric
-monoidal functors. It is the case of the commutative `∞`-operad, the identity of `N(Fin_*)`, of
-the algebras over an `∞`-operad: `SSet.InfinityOperad.functors p q` is
-`SSet.InfinityOperad.functorsOver (𝟙 _) p q`, whose membership tests, vertices, identity,
-evaluation and quasicategory instance it uses. Its vertices are identified with
-`SSet.InfinityOperad.Hom` through `SSet.InfinityOperad.HomOver.equivHom`.
+For maps to $`N(\mathrm{Fin}_*)`, restrict the relative functor complex to the full subcategory on
+the maps of infinity-operads. These preserve coCartesian edges over inert maps. For symmetric
+monoidal quasicategories this gives the quasicategory of lax symmetric monoidal functors. It is the
+case of the commutative $`\infty`-operad, the identity of $`N(\mathrm{Fin}_*)`, of the algebras over
+an $`\infty`-operad: {forward_lean}`SSet.InfinityOperad.functors p q` is
+{name}`SSet.InfinityOperad.functorsOver` applied to the identity $`\mathbb{1}` of
+$`N(\mathrm{Fin}_*)`, $`p` and $`q`, whose membership tests, vertices, identity, evaluation and
+quasicategory instance it uses. Its vertices are identified with {name}`SSet.InfinityOperad.Hom`
+through {name}`SSet.InfinityOperad.HomOver.equivHom`.
 
 The comparison from functors preserving all coCartesian edges is fully faithful.
-Composition, the identity and evaluation at the fiber over `⟨1⟩` are simplicial.
+Composition, the identity and evaluation at the fiber over $`\langle1\rangle` are simplicial.
 On vertices these operations recover the corresponding operations on
-`SSet.InfinityOperad.Hom`.
+{name}`SSet.InfinityOperad.Hom`.
 
-Evaluation at a color `x` of `p`, a vertex of the fiber of `p` over `⟨1⟩`, is the simplicial map
-`SSet.InfinityOperad.functors.evalColor p q x` to the fiber of `q` over `⟨1⟩`, the case of
-`SSet.InfinityOperad.functorsOver.evalVertex` at the vertex `⟨1⟩` of `N(Fin_*)`; it is compatible
-with identities and composites. When `q` is a left fibration every relative functor is a map of
-infinity-operads (`SSet.InfinityOperad.functors.eq_top_of_leftFibration`), and when `q` is an
-isomorphism the maps of infinity-operads form a terminal simplicial set
-(`SSet.InfinityOperad.functors.isTerminalOfIsIso`).
+Evaluation at a color $`x` of $`p`, a vertex of the fiber of $`p` over $`\langle1\rangle`, is the
+simplicial map {forward_lean}`SSet.InfinityOperad.functors.evalColor p q x` to the fiber of $`q`
+over $`\langle1\rangle`, the case of {name}`SSet.InfinityOperad.functorsOver.evalVertex` at the
+vertex $`\langle1\rangle` of $`N(\mathrm{Fin}_*)`; it is compatible with identities and composites.
+When $`q` is a left fibration every relative functor is a map of infinity-operads
+({forward}`SSet.InfinityOperad.functors.eq_top_of_leftFibration`), and when $`q` is an isomorphism
+the maps of infinity-operads form a terminal simplicial set
+({forward}`SSet.InfinityOperad.functors.isTerminalOfIsIso`).
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §§2.1.2 and 2.1.3.
+* J. Lurie, _Higher Algebra_, §§2.1.2 and 2.1.3.
 -/
 
 public section
@@ -49,8 +54,9 @@ namespace SSet.InfinityOperad
 variable {X Y Z W : SSet.{u}} (p : X ⟶ nerve FinPointed.{u}) (q : Y ⟶ nerve FinPointed.{u})
   (r : Z ⟶ nerve FinPointed.{u}) (s : W ⟶ nerve FinPointed.{u})
 
-/-- The full subcategory of relative functors spanned by the maps of infinity-operads: the
-algebras over `p` in `q` over the commutative `∞`-operad, the identity of `N(Fin_*)`. -/
+/-- The full subcategory of relative functors spanned by the maps of infinity-operads: the algebras
+over {lean}`p` in {lean}`q` over the commutative $`\infty`-operad, the identity of
+$`N(\mathrm{Fin}_*)`. -/
 abbrev functors : (ihomOver q p : SSet).Subcomplex :=
   functorsOver (𝟙 (nerve FinPointed.{u})) p q
 
@@ -70,8 +76,8 @@ namespace functors
 variable {p q r s}
 
 /-- A vertex lies in the subcategory precisely if the relative map preserves
-coCartesian lifts of inert morphisms. This is `SSet.InfinityOperad.functorsOver.mem_obj₀_iff`
-with `p ≫ 𝟙` written `p`. -/
+coCartesian lifts of inert morphisms. This is {name}`SSet.InfinityOperad.functorsOver.mem_obj₀_iff`
+with $`p \gg 𝟙` written {lean}`p`. -/
 lemma mem_obj₀_iff (f : (ihomOver q p : SSet) _⦋0⦌) :
     f ∈ (functors p q).obj (op ⦋0⦌) ↔
       ∀ ⦃x y : X _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian p → FinPointed.inert (e.map p).edge.hom →
@@ -229,9 +235,10 @@ lemma comp_underlying :
 
 /-! ### Evaluation at a color -/
 
-/-- **Evaluation of algebras at a color.** For a color `x` of `p`, a vertex of the fiber of `p`
-over `⟨1⟩`, the map from the algebras over `p` with values in `q` to the fiber of `q` over `⟨1⟩`
-that evaluates the underlying functor on colors at `x`: evaluation at the vertex `x` over `⟨1⟩`. -/
+/-- *Evaluation of algebras at a color.* For a color {lean}`x` of {lean}`p`, a vertex of the fiber
+of {lean}`p` over $`\langle1\rangle`, the map from the algebras over {lean}`p` with values in
+{lean}`q` to the fiber of {lean}`q` over $`\langle1\rangle` that evaluates the underlying functor on
+colors at {lean}`x`: evaluation at the vertex {lean}`x` over $`\langle1\rangle`. -/
 noncomputable abbrev evalColor (x : (fiber p (FinPointed.mk 1).vertex : SSet) _⦋0⦌) :
     (functors p q : SSet) ⟶ fiber q (FinPointed.mk 1).vertex :=
   functorsOver.evalVertex (𝟙 _) p q (FinPointed.mk 1).vertex x
@@ -245,15 +252,16 @@ section
 
 variable {p q r}
 
-/-- On vertices, evaluation at a color evaluates the map of `∞`-operads at that color:
-`SSet.InfinityOperad.functorsOver.coe_evalVertex_app` at `⟨1⟩`, through `functors.obj₀Equiv`. -/
+/-- On vertices, evaluation at a color evaluates the map of $`\infty`-operads at that color:
+{name}`SSet.InfinityOperad.functorsOver.coe_evalVertex_app` at $`\langle1\rangle`, through
+{name}`functors.obj₀Equiv`. -/
 lemma coe_evalColor_app (x : (fiber p (FinPointed.mk 1).vertex : SSet) _⦋0⦌)
     (f : (functors p q : SSet) _⦋0⦌) :
     dsimp% ((evalColor p q x).app _ f).val = (obj₀Equiv f).hom.app _ x.val := by
   rw [obj₀Equiv_apply_hom, ← functorsOver.obj₀Equiv_apply_hom]
   exact functorsOver.coe_evalVertex_app _ x f
 
-/-- Evaluating a composite of maps of `∞`-operads at a color evaluates the second map at the
+/-- Evaluating a composite of maps of $`\infty`-operads at a color evaluates the second map at the
 value of the first. -/
 @[simp]
 lemma evalColor_comp_app (x : (fiber p (FinPointed.mk 1).vertex : SSet) _⦋0⦌)
@@ -268,16 +276,17 @@ end
 
 /-! ### Left fibrations and isomorphisms as targets -/
 
-/-- When `q` is a left fibration, every relative functor is a map of `∞`-operads: every edge of
-a left fibration is coCartesian. -/
+/-- When {lean}`q` is a left fibration, every relative functor is a map of $`\infty`-operads: every
+edge of a left fibration is coCartesian. -/
 @[simp]
 lemma eq_top_of_leftFibration [LeftFibration q] : functors p q = ⊤ := by
   rw [functors_eq_fullEnhancedSubcategory]
   exact top_unique ((le_fullEnhancedSubcategory_iff _ _).2 fun _ _ _ _ _ _ _ ↦
     Edge.isCoCartesian_of_leftFibration _ _)
 
-/-- **Algebras in the terminal symmetric monoidal quasicategory.** When `q` is an isomorphism onto
-`N(Fin_*)`, the algebras over any `p` with values in `q` form a terminal simplicial set. -/
+/-- *Algebras in the terminal symmetric monoidal quasicategory.* When {lean}`q` is an isomorphism
+onto $`N(\mathrm{Fin}_*)`, the algebras over any {lean}`p` with values in {lean}`q` form a terminal
+simplicial set. -/
 noncomputable def isTerminalOfIsIso [IsIso q] : Limits.IsTerminal (functors p q : SSet) :=
   functorsOver.isTerminalOfIsIso fun _ _ _ _ _ ↦ Edge.isCoCartesian_of_isIso _ _
 

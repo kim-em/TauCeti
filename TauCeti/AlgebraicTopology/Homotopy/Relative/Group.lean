@@ -9,58 +9,63 @@ public import TauCeti.AlgebraicTopology.Homotopy.Relative.Exact
 public import TauCeti.Topology.Homotopy.Cube.Concatenation
 public import TauCeti.Topology.Homotopy.Homotopic.With
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group structure on relative homotopy groups
 
-Let `X = (X, A, a₀)` be a based pair and let `n` be the cardinality of the index type `N`. This
-file makes the relative homotopy set `π_{n+1}(X, A, a₀) = TauCeti.RelHomotopyGroup N X` a group
-when `N` is nonempty, that is in degrees at least two, and a commutative group when `N` is
-nontrivial, that is in degrees at least three. It then proves that the induced maps, the boundary
-map `π_{n+1}(X, A, a₀) → π_n(A, a₀)` and the map `π_{n+1}(X, a₀) → π_{n+1}(X, A, a₀)` of the long
-exact sequence are homomorphisms. For `N` empty, `π_1(X, A, a₀)` remains a pointed set, and
-`π_2(X, A, a₀)` receives no commutative structure; it is commutative when `π_1(A, a₀)` is trivial
-(`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`).
+Let $`X = (X, A, a_0)` be a based pair and let $`n` be the cardinality of the index type $`N`. This
+file makes the relative homotopy set $`\pi_{n+1}(X, A, a_0) =`
+{forward_lean}`TauCeti.RelHomotopyGroup N X` a group when $`N` is nonempty, that is in degrees at
+least two, and a commutative group when $`N` is nontrivial, that is in degrees at least three. It
+then proves that the induced maps, the boundary map $`\pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0)` and
+the map $`\pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)` of the long exact sequence are homomorphisms.
+For $`N` empty, $`\pi_1(X, A, a_0)` remains a pointed set, and $`\pi_2(X, A, a_0)` receives no
+commutative structure; it is commutative when $`\pi_1(A, a_0)` is trivial
+({forward}`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`).
 
-The group structure is transported from Mathlib's `HomotopyGroup`. Let `P` be the space
-`TauCeti.BasedTopPair.pathSpace X` of paths in `X` from a point of `A` to `a₀`, with the
-compact-open topology, pointed by the constant path `c` at `a₀`. Currying a relative cube
-`p : I × I^N → X` in its distinguished first coordinate gives the generalized loop
-`t ↦ (s ↦ p (s, t))` in `P`, and this is a homeomorphism
-`TauCeti.RelGenLoop.pathSpaceHomeo : RelGenLoop N X ≃ₜ Ω^ N P c`. Homotopy through relative cubes
-is path connectedness in the space of relative cubes (`TauCeti.RelGenLoop.homotopic_iff_joined`),
-and homotopy of generalized loops is path connectedness in `Ω^ N P c`
-(`GenLoop.homotopic_iff_joined`), so the homeomorphism descends to a bijection
-`π_{n+1}(X, A, a₀) ≃ π_n(P, c)`. The group axioms, the independence of the direction of
+The group structure is transported from Mathlib's {name}`HomotopyGroup`. Let $`P` be the space
+{forward_lean}`TauCeti.BasedTopPair.pathSpace X` of paths in $`X` from a point of $`A` to $`a_0`,
+with the compact-open topology, pointed by the constant path $`c` at $`a_0`. Currying a relative
+cube $`p : I \times I^N \to X` in its distinguished first coordinate gives the generalized loop
+$`t \mapsto (s \mapsto p (s, t))` in $`P`, and this is a homeomorphism between the relative cubes
+$`\operatorname{RelGenLoop}(N, X)` and $`\Omega^N P c`. Homotopy through relative cubes is path
+connectedness in the space of relative cubes ({forward}`TauCeti.RelGenLoop.homotopic_iff_joined`),
+and homotopy of generalized loops is path connectedness in $`\Omega^N P c`
+({name}`GenLoop.homotopic_iff_joined`), so the homeomorphism descends to a bijection
+$`\pi_{n+1}(X, A, a_0) \simeq \pi_n(P, c)`. The group axioms, the independence of the direction of
 concatenation and the Eckmann–Hilton argument are therefore inherited from Mathlib.
 
-Concretely, the product of two classes is the class of the concatenation of representatives in
-any direction `i : N` of the cube `I^N` (`TauCeti.RelHomotopyGroup.mul_spec`), never in the
-distinguished direction, and in the order of Mathlib's `HomotopyGroup.mul_spec`.
+Concretely, the product of two classes is the class of the concatenation of representatives in any
+direction $`i : N` of the cube $`I^N` ({forward}`TauCeti.RelHomotopyGroup.mul_spec`), never in the
+distinguished direction, and in the order of Mathlib's {name}`HomotopyGroup.mul_spec`.
 
 ## Main declarations
 
-* `TauCeti.BasedTopPair.pathSpace`: the space of paths from `A` to `a₀`.
-* `TauCeti.RelGenLoop.pathSpaceHomeo`: relative cubes are generalized loops in the path space.
-* `TauCeti.RelGenLoop.transAt`, `TauCeti.RelGenLoop.symmAt`: concatenation and reversal of
-  relative cubes along a direction of `I^N`, which are `TauCeti.cubeTransAt` and
-  `TauCeti.cubeSymmAt` on the underlying maps (`TauCeti.RelGenLoop.coe_transAt`,
-  `TauCeti.RelGenLoop.coe_symmAt`).
-* `TauCeti.RelHomotopyGroup.pathSpaceEquiv`, `TauCeti.RelHomotopyGroup.pathSpaceMulEquiv`:
-  `π_{n+1}(X, A, a₀) ≅ π_n(P, c)`.
-* `TauCeti.RelHomotopyGroup.group`, `TauCeti.RelHomotopyGroup.commGroup`: the group structures,
-  characterised by `TauCeti.RelHomotopyGroup.one_def`, `TauCeti.RelHomotopyGroup.mul_spec` and
-  `TauCeti.RelHomotopyGroup.inv_spec`.
-* `TauCeti.RelHomotopyGroup.mapHom`, `TauCeti.RelHomotopyGroup.boundaryHom`,
-  `TauCeti.RelHomotopyGroup.ofHomotopyGroupHom`: the maps of the long exact sequence as
+* {forward}`TauCeti.BasedTopPair.pathSpace`: the space of paths from $`A` to $`a_0`.
+* {forward}`TauCeti.RelGenLoop.pathSpaceHomeo`: relative cubes are generalized loops in the path
+  space.
+* {forward}`TauCeti.RelGenLoop.transAt`, {forward}`TauCeti.RelGenLoop.symmAt`: concatenation and
+  reversal of relative cubes along a direction of $`I^N`, which are {name}`TauCeti.cubeTransAt` and
+  {name}`TauCeti.cubeSymmAt` on the underlying maps ({forward}`TauCeti.RelGenLoop.coe_transAt`,
+  {forward}`TauCeti.RelGenLoop.coe_symmAt`).
+* {forward}`TauCeti.RelHomotopyGroup.pathSpaceEquiv`,
+  {forward}`TauCeti.RelHomotopyGroup.pathSpaceMulEquiv`: $`\pi_{n+1}(X, A, a_0) \cong \pi_n(P, c)`.
+* {forward}`TauCeti.RelHomotopyGroup.group`, {forward}`TauCeti.RelHomotopyGroup.commGroup`: the
+  group structures, characterised by {forward}`TauCeti.RelHomotopyGroup.one_def`,
+  {forward}`TauCeti.RelHomotopyGroup.mul_spec` and {forward}`TauCeti.RelHomotopyGroup.inv_spec`.
+* {forward}`TauCeti.RelHomotopyGroup.mapHom`, {forward}`TauCeti.RelHomotopyGroup.boundaryHom`,
+  {forward}`TauCeti.RelHomotopyGroup.ofHomotopyGroupHom`: the maps of the long exact sequence as
   homomorphisms.
-* `TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`: `π_{n+1}(X, A, a₀)` is commutative when
-  `π_n(A, a₀)` is trivial; in particular `π_2(X, A, a₀)` is commutative when `A` is simply
-  connected.
+* {forward}`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`: $`\pi_{n+1}(X, A, a_0)` is
+  commutative when $`\pi_n(A, a_0)` is trivial; in particular $`\pi_2(X, A, a_0)` is commutative
+  when $`A` is simply connected.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.1, for relative homotopy groups and their group
+* A. Hatcher, _Algebraic Topology_, Section 4.1, for relative homotopy groups and their group
   structure, and Section 4.3, where the space of paths from the subspace to the basepoint appears
   as the homotopy fibre of the inclusion.
 -/
@@ -80,9 +85,9 @@ namespace BasedTopPair
 
 variable (X : BasedTopPair.{u})
 
-/-- The space of paths in the based pair `X = (X, A, a₀)` that start in `A` and end at `a₀`, as a
-subspace of `C(I, X)` with the compact-open topology. Its homotopy groups at the constant path are
-the relative homotopy groups of `X`, shifted down by one degree. -/
+/-- The space of paths in the based pair $`X = (X, A, a_0)` that start in $`A` and end at $`a_0`, as
+a subspace of $`C(I, X)` with the compact-open topology. Its homotopy groups at the constant path
+are the relative homotopy groups of {lean}`X`, shifted down by one degree. -/
 def pathSpace : Set C(I, X.pair.fst) :=
   {γ | γ 0 ∈ Set.range X.pair.map ∧ γ 1 = X.pair.map X.basepoint}
 
@@ -90,7 +95,7 @@ theorem mem_pathSpace_iff {γ : C(I, X.pair.fst)} :
     γ ∈ X.pathSpace ↔ γ 0 ∈ Set.range X.pair.map ∧ γ 1 = X.pair.map X.basepoint :=
   Iff.rfl
 
-/-- The constant path at `a₀`, the basepoint of the path space. -/
+/-- The constant path at $`a_0`, the basepoint of the path space. -/
 def pathSpaceBase : X.pathSpace :=
   ⟨ContinuousMap.const _ (X.pair.map X.basepoint), ⟨X.basepoint, rfl⟩, rfl⟩
 
@@ -105,7 +110,7 @@ namespace RelGenLoop
 
 variable {N : Type v} {X Y : BasedTopPair.{u}}
 
-/-- The path `s ↦ p (s, t)` in the distinguished direction of a relative cube `p`. -/
+/-- The path $`s \mapsto p (s, t)` in the distinguished direction of a relative cube {lean}`p`. -/
 private def toPathSpace (p : RelGenLoop N X) (t : I^N) : X.pathSpace :=
   ⟨⟨fun s => p (s, t),
       (map_continuous (p : C(I × (I^N), X.pair.fst))).comp (Continuous.prodMk_left t)⟩,
@@ -115,8 +120,9 @@ private theorem continuous_toPathSpace (p : RelGenLoop N X) : Continuous (toPath
   refine Continuous.subtype_mk (ContinuousMap.continuous_of_continuous_uncurry _ ?_) _
   exact (map_continuous (p : C(I × (I^N), X.pair.fst))).comp continuous_swap
 
-/-- Currying a relative cube `p : I × I^N → X` in its distinguished first coordinate identifies it
-with the generalized loop `t ↦ (s ↦ p (s, t))` in the space of paths from `A` to `a₀`. -/
+/-- Currying a relative cube $`p : I \times I^N \to X` in its distinguished first coordinate
+identifies it with the generalized loop $`t \mapsto (s \mapsto p (s, t))` in the space of paths from
+$`A` to $`a_0`. -/
 def pathSpaceHomeo : RelGenLoop N X ≃ₜ Ω^ N X.pathSpace X.pathSpaceBase where
   toFun p := ⟨⟨toPathSpace p, continuous_toPathSpace p⟩, fun t ht => Subtype.ext <|
     ContinuousMap.ext fun s => apply_of_mem_boundary p s ht⟩
@@ -174,8 +180,8 @@ theorem homotopic_pathSpaceHomeo_iff {p q : RelGenLoop N X} :
 
 variable [DecidableEq N]
 
-/-- Concatenation of two relative cubes along a direction `i : N` of the cube `I^N`: the first on
-the half `t i ≤ 1 / 2` and the second on the other half, both reparametrised. -/
+/-- Concatenation of two relative cubes along a direction $`i : N` of the cube $`I^N`: the first on
+the half $`t i \le 1 / 2` and the second on the other half, both reparametrised. -/
 def transAt (i : N) (p q : RelGenLoop N X) : RelGenLoop N X :=
   pathSpaceHomeo.symm (GenLoop.transAt i (pathSpaceHomeo p) (pathSpaceHomeo q))
 
@@ -186,7 +192,8 @@ theorem transAt_apply (i : N) (p q : RelGenLoop N X) (s : I) (t : I^N) :
   rw [transAt, pathSpaceHomeo_symm_apply, GenLoop.transAt, GenLoop.coe_copy]
   split_ifs <;> exact pathSpaceHomeo_apply_apply _ _ _
 
-/-- Reversal of a relative cube along a direction `i : N` of the cube `I^N`, by `t i ↦ 1 - t i`. -/
+/-- Reversal of a relative cube along a direction $`i : N` of the cube $`I^N`, by
+$`t i \mapsto 1 - t i`. -/
 def symmAt (i : N) (p : RelGenLoop N X) : RelGenLoop N X :=
   pathSpaceHomeo.symm (GenLoop.symmAt i (pathSpaceHomeo p))
 
@@ -231,8 +238,8 @@ theorem boundary_transAt (i : N) (p q : RelGenLoop N X) :
   rw [boundary_apply_eq_iff, transAt_apply, GenLoop.transAt, GenLoop.coe_copy]
   split_ifs <;> exact (map_boundary_apply _ _).symm
 
-/-- Regarding absolute cubes as relative cubes carries a concatenation in the direction `some i`
-of `I^(Option N)` to a concatenation in the direction `i`. -/
+/-- Regarding absolute cubes as relative cubes carries a concatenation in the direction
+{lean}`some i` of {lean}`I^(Option N)` to a concatenation in the direction {lean}`i`. -/
 theorem ofGenLoop_transAt (i : N) (γ δ : Ω^ (Option N) X.pair.fst (X.pair.map X.basepoint)) :
     ofGenLoop (GenLoop.transAt (some i) γ δ) = transAt i (ofGenLoop γ) (ofGenLoop δ) := by
   ext ⟨s, t⟩
@@ -247,8 +254,8 @@ namespace RelHomotopyGroup
 
 variable {N : Type v} {X Y : BasedTopPair.{u}}
 
-/-- The relative homotopy set `π_{n+1}(X, A, a₀)` is the homotopy set `π_n(P, c)` of the space `P`
-of paths from `A` to `a₀`, based at the constant path `c`. -/
+/-- The relative homotopy set $`\pi_{n+1}(X, A, a_0)` is the homotopy set $`\pi_n(P, c)` of the
+space $`P` of paths from $`A` to $`a_0`, based at the constant path $`c`. -/
 def pathSpaceEquiv : RelHomotopyGroup N X ≃ HomotopyGroup N X.pathSpace X.pathSpaceBase where
   toFun := lift (β := Quotient (GenLoop.Homotopic.setoid N X.pathSpaceBase))
     (fun p => ⟦RelGenLoop.pathSpaceHomeo p⟧) fun _ _ h =>
@@ -279,12 +286,13 @@ theorem pathSpaceEquiv_symm_mk (γ : Ω^ N X.pathSpace X.pathSpaceBase) :
 
 variable [DecidableEq N]
 
-/-- The group structure on `π_{n+1}(X, A, a₀)` for `n ≥ 1`, transported from `π_n(P, c)`. Its
-product is concatenation of relative cubes in any direction of `I^N`, by `mul_spec`. -/
+/-- The group structure on $`\pi_{n+1}(X, A, a_0)` for $`n \ge 1`, transported from $`\pi_n(P, c)`.
+Its product is concatenation of relative cubes in any direction of $`I^N`, by {forward}`mul_spec`.
+-/
 instance group [Nonempty N] : Group (RelHomotopyGroup N X) :=
   pathSpaceEquiv.group
 
-/-- The group isomorphism `π_{n+1}(X, A, a₀) ≃* π_n(P, c)`, for `n ≥ 1`. -/
+/-- The group isomorphism $`\pi_{n+1}(X, A, a_0) \simeq_{*} \pi_n(P, c)`, for $`n \ge 1`. -/
 def pathSpaceMulEquiv [Nonempty N] :
     RelHomotopyGroup N X ≃* HomotopyGroup N X.pathSpace X.pathSpaceBase :=
   pathSpaceEquiv.mulEquiv
@@ -300,22 +308,23 @@ theorem pathSpaceMulEquiv_symm_apply [Nonempty N]
     pathSpaceMulEquiv.symm b = pathSpaceEquiv.symm b :=
   (rfl)
 
-/-- `π_{n+1}(X, A, a₀)` is commutative for `n ≥ 2`. -/
+/-- $`\pi_{n+1}(X, A, a_0)` is commutative for $`n \ge 2`. -/
 instance commGroup [Nontrivial N] : CommGroup (RelHomotopyGroup N X) where
   mul_comm a b := pathSpaceMulEquiv.injective <| by rw [map_mul, map_mul, mul_comm]
 
-/-- The identity of `π_{n+1}(X, A, a₀)` is the class of the constant cube. -/
+/-- The identity of $`\pi_{n+1}(X, A, a_0)` is the class of the constant cube. -/
 theorem one_def [Nonempty N] : (1 : RelHomotopyGroup N X) = mk RelGenLoop.const := by
   apply pathSpaceMulEquiv.injective
   rw [map_one, pathSpaceMulEquiv_apply, pathSpaceEquiv_mk, RelGenLoop.pathSpaceHomeo_const]
   exact HomotopyGroup.one_def
 
-/-- The identity of `π_{n+1}(X, A, a₀)` is its distinguished point. -/
+/-- The identity of $`\pi_{n+1}(X, A, a_0)` is its distinguished point. -/
 theorem one_eq_default [Nonempty N] : (1 : RelHomotopyGroup N X) = default :=
   one_def
 
 /-- The product of two relative homotopy classes is represented by the concatenation of
-representatives along any direction `i` of `I^N`, in the order of `HomotopyGroup.mul_spec`. -/
+representatives along any direction {lean}`i` of $`I^N`, in the order of
+{name}`HomotopyGroup.mul_spec`. -/
 theorem mul_spec [Nonempty N] {i : N} {p q : RelGenLoop N X} :
     mk p * mk q = mk (RelGenLoop.transAt i q p) := by
   apply pathSpaceMulEquiv.injective
@@ -324,7 +333,7 @@ theorem mul_spec [Nonempty N] {i : N} {p q : RelGenLoop N X} :
   exact HomotopyGroup.mul_spec
 
 /-- The inverse of a relative homotopy class is represented by the reversal of a representative
-along any direction `i` of `I^N`. -/
+along any direction {lean}`i` of $`I^N`. -/
 theorem inv_spec [Nonempty N] {i : N} {p : RelGenLoop N X} :
     (mk p)⁻¹ = mk (RelGenLoop.symmAt i p) := by
   apply pathSpaceMulEquiv.injective
@@ -334,7 +343,7 @@ theorem inv_spec [Nonempty N] {i : N} {p : RelGenLoop N X} :
 
 /-! ### Homomorphisms -/
 
-/-- The homomorphism `π_{n+1}(X, A, a₀) →* π_{n+1}(Y, B, b₀)` induced by a morphism of based
+/-- The homomorphism $`\pi_{n+1}(X, A, a_0) \to \pi_{n+1}(Y, B, b_0)` induced by a morphism of based
 pairs. -/
 def mapHom [Nonempty N] (f : X ⟶ Y) : RelHomotopyGroup N X →* RelHomotopyGroup N Y where
   toFun := map f
@@ -369,7 +378,7 @@ theorem map_mul [Nonempty N] (f : X ⟶ Y) (a b : RelHomotopyGroup N X) :
 theorem map_one [Nonempty N] (f : X ⟶ Y) : map f (1 : RelHomotopyGroup N X) = 1 :=
   (mapHom f).map_one
 
-/-- The boundary map `π_{n+1}(X, A, a₀) →* π_n(A, a₀)` as a homomorphism. -/
+/-- The boundary map $`\pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0)` as a homomorphism. -/
 def boundaryHom [Nonempty N] : RelHomotopyGroup N X →* HomotopyGroup N X.pair.snd X.basepoint where
   toFun := boundary
   map_one' := by rw [one_def, boundary_mk, RelGenLoop.boundary_const, HomotopyGroup.one_def]
@@ -395,15 +404,16 @@ theorem boundary_one [Nonempty N] :
     boundary (1 : RelHomotopyGroup N X) = 1 :=
   boundaryHom.map_one
 
-/-- The boundary homomorphism `π_{n+1}(X, A, a₀) →* π_n(A, a₀)` is natural in the based pair. -/
+/-- The boundary homomorphism $`\pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0)` is natural in the based
+pair. -/
 theorem boundaryHom_comp_mapHom [Nonempty N] (f : X ⟶ Y) :
     boundaryHom.comp (mapHom (N := N) f) =
       (HomotopyGroup.mapHom (TopPair.Hom.snd f.toTopPairHom).hom f.map_basepoint).comp
         boundaryHom :=
   MonoidHom.ext fun a => by simp [boundary_map]
 
-/-- The map `π_{n+1}(X, a₀) →* π_{n+1}(X, A, a₀)` as a homomorphism, where `π_{n+1}(X, a₀)` is
-modelled on the cube `I^(Option N)`. -/
+/-- The map $`\pi_{n+1}(X, a_0) \to \pi_{n+1}(X, A, a_0)` as a homomorphism, where
+$`\pi_{n+1}(X, a_0)` is modelled on the cube {lean}`I^(Option N)`. -/
 def ofHomotopyGroupHom [Nonempty N] :
     HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint) →* RelHomotopyGroup N X where
   toFun := ofHomotopyGroup
@@ -425,10 +435,10 @@ theorem ofHomotopyGroup_mul [Nonempty N]
     (ofHomotopyGroup (a * b) : RelHomotopyGroup N X) = ofHomotopyGroup a * ofHomotopyGroup b :=
   ofHomotopyGroupHom.map_mul a b
 
-/-- **`π_{n+1}(X, A, a₀)` is commutative when `π_n(A, a₀)` is trivial**, for `n ≥ 1`. In degree
-two this says that `π_2(X, A, a₀)` is commutative when `π_1(A, a₀)` is trivial: every relative
-class then comes from the commutative group `π_2(X, a₀)`
-(`TauCeti.RelHomotopyGroup.surjective_ofHomotopyGroup_of_subsingleton`). -/
+/-- *$`\pi_{n+1}(X, A, a_0)` is commutative when $`\pi_n(A, a_0)` is trivial*, for $`n \ge 1`. In
+degree two this says that $`\pi_2(X, A, a_0)` is commutative when $`\pi_1(A, a_0)` is trivial: every
+relative class then comes from the commutative group $`\pi_2(X, a_0)`
+({name}`TauCeti.RelHomotopyGroup.surjective_ofHomotopyGroup_of_subsingleton`). -/
 theorem mul_comm_of_subsingleton [Nonempty N]
     (hA : Subsingleton (HomotopyGroup N X.pair.snd X.basepoint)) (a b : RelHomotopyGroup N X) :
     a * b = b * a := by

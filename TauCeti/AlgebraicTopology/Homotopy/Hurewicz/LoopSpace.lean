@@ -8,31 +8,37 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Comparison
 import TauCeti.Algebra.Group.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hurewicz generators of loop spaces in every positive degree
 
-Let `ΩX` be a loop space whose homotopy groups vanish below degree `n + 1`. The Hurewicz class of a
-generalized loop `p` of `ΩX` of degree `n + 1` is an isomorphism `ℤ ≅ Hₙ₊₁(ΩX; ℤ)` exactly when the
-class of `p` generates `πₙ₊₁(ΩX)` freely
-(`HomotopyGroup.isIso_hurewicz_loopSpace_iff_bijective_zmultiplesHom`).
+Let $`\Omega X` be a loop space whose homotopy groups vanish below degree $`n + 1`. The Hurewicz
+class of a generalized loop $`p` of $`\Omega X` of degree $`n + 1` is an isomorphism
+$`\mathbb{Z} \cong H_{n+1}(\Omega X; \mathbb{Z})` exactly when the class of $`p` generates
+$`\pi_{n+1}(\Omega X)` freely
+({forward}`HomotopyGroup.isIso_hurewicz_loopSpace_iff_bijective_zmultiplesHom`).
 
-For `n ≥ 1` this is the Hurewicz theorem
-(`HomotopyGroup.isIso_hurewicz_iff_bijective_zmultiplesHom`), which needs nothing of `ΩX` beyond
-its connectivity. In degree one the Hurewicz map identifies `H₁` only with the abelianization of
-`π₁`, and the statement holds because the fundamental group of a loop space is commutative: the
-loop-space shift identifies it with `π₂(X, x)` (`HomotopyGroup.mul_comm_pathLoopSpace`,
-`HomotopyGroup.isIso_hurewicz_iff_bijective_zmultiplesHom_of_commute`). So the criterion holds
+For $`n \ge 1` this is the Hurewicz theorem
+({name}`HomotopyGroup.isIso_hurewicz_iff_bijective_zmultiplesHom`), which needs nothing of
+$`\Omega X` beyond its connectivity. In degree one the Hurewicz map identifies $`H_1` only with the
+abelianization of $`\pi_1`, and the statement holds because the fundamental group of a loop space is
+commutative: the loop-space shift identifies it with $`\pi_2(X, x)`
+({name}`HomotopyGroup.mul_comm_pathLoopSpace`,
+{name}`HomotopyGroup.isIso_hurewicz_iff_bijective_zmultiplesHom_of_commute`). So the criterion holds
 uniformly in the degree for loop spaces, which is the form in which it applies to iterated loop
 spaces, such as the double loop spaces of spheres.
 
-Combined with the Hurewicz theorem for `X`, the criterion shows that the loop-space shift
-`πₙ₊₁(Ω_x X) ≅ πₙ₊₂(X, x)` matches generating Hurewicz classes of `Ω_x X` and of `X`
-(`HomotopyGroup.isIso_hurewicz_genLoopLoopHomeomorph_iff`), in every degree `n + 1 ≥ 1`.
+Combined with the Hurewicz theorem for $`X`, the criterion shows that the loop-space shift
+$`\pi_{n+1}(\Omega_x X) \cong \pi_{n+2}(X, x)` matches generating Hurewicz classes of $`\Omega_x X`
+and of $`X` ({forward}`HomotopyGroup.isIso_hurewicz_genLoopLoopHomeomorph_iff`), in every degree
+$`n + 1 \ge 1`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 2A.1 and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 2A.1 and
   Theorem 4.32.
 -/
 
@@ -45,11 +51,12 @@ namespace HomotopyGroup
 
 variable {X : Type} [TopologicalSpace X] {x : X}
 
-/-- **The Hurewicz class of a generalized loop of a loop space generates exactly when its homotopy
-class does.** For a loop space `ΩX` whose homotopy groups vanish below degree `n + 1`, the Hurewicz
-class of `p` is an isomorphism `ℤ ≅ Hₙ₊₁(ΩX; ℤ)` exactly when the class of `p` generates
-`πₙ₊₁(ΩX)` freely. In degree one, `n = 0`, the fundamental group of the loop space is commutative,
-so the abelianization in the degree-one Hurewicz theorem is not needed. -/
+/-- *The Hurewicz class of a generalized loop of a loop space generates exactly when its homotopy
+class does.* For a loop space $`\Omega X` whose homotopy groups vanish below degree $`n + 1`, the
+Hurewicz class of {lean}`p` is an isomorphism $`\mathbb{Z} \cong H_{n+1}(\Omega X; \mathbb{Z})`
+exactly when the class of {lean}`p` generates $`\pi_{n+1}(\Omega X)` freely. In degree one,
+$`n = 0`, the fundamental group of the loop space is commutative, so the abelianization in the
+degree-one Hurewicz theorem is not needed. -/
 theorem isIso_hurewicz_loopSpace_iff_bijective_zmultiplesHom {n : ℕ}
     (hX : ∀ k < n + 1, Subsingleton (HomotopyGroup (Fin k) (Ω X x) (Path.refl x)))
     (p : Ω^ (Fin (n + 1)) (Ω X x) (Path.refl x)) :
@@ -64,11 +71,11 @@ theorem isIso_hurewicz_loopSpace_iff_bijective_zmultiplesHom {n : ℕ}
     exact isIso_hurewicz_iff_bijective_zmultiplesHom_of_commute (mul_comm_pathLoopSpace 0) p
   | succ n => exact isIso_hurewicz_iff_bijective_zmultiplesHom hX p
 
-/-- **The loop-space shift preserves generating Hurewicz classes.** If `πₖ(X, x)` vanishes for
-`k < n + 2`, a generalized loop `g` of the loop space `Ω_x X` at the constant loop has a Hurewicz
-class generating `Hₙ₊₁(Ω_x X; ℤ)` exactly when the generalized loop
-`GenLoop.genLoopLoopHomeomorph x (n + 1) g` of `X` it corresponds to has one generating
-`Hₙ₊₂(X; ℤ)`. -/
+/-- *The loop-space shift preserves generating Hurewicz classes.* If $`\pi_k(X, x)` vanishes for
+$`k < n + 2`, a generalized loop {lean}`g` of the loop space $`\Omega_x X` at the constant loop has
+a Hurewicz class generating $`H_{n+1}(\Omega_x X; \mathbb{Z})` exactly when the generalized loop
+{lean}`GenLoop.genLoopLoopHomeomorph x (n + 1) g` of {lean}`X` it corresponds to has one generating
+$`H_{n+2}(X; \mathbb{Z})`. -/
 theorem isIso_hurewicz_genLoopLoopHomeomorph_iff {n : ℕ}
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x))
     (g : Ω^ (Fin (n + 1)) (Ω X x) (Path.refl x)) :

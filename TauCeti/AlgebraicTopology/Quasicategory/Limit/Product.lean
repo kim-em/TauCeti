@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Product
 public import TauCeti.AlgebraicTopology.Quasicategory.Stable
 public import TauCeti.AlgebraicTopology.SimplicialSet.Product
 
+set_option doc.verso true
+
 /-!
 # Limits and colimits in products of quasicategories
 

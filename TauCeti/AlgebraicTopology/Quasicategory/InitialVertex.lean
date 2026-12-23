@@ -15,53 +15,60 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 import TauCeti.AlgebraicTopology.Quasicategory.Isom
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.Slice
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Initial vertices of simplicial sets
 
-A vertex `x` of a simplicial set `X` is initial (`SSet.IsInitialVertex`) if it is a terminal vertex
-of the opposite simplicial set `Xᵒᵖ` (`SSet.IsTerminalVertex`), which reverses the order of the
-vertices of every simplex. This is the definition of an initial object of a quasicategory in
-Higher Topos Theory, and colimits of diagrams in a quasicategory are the initial vertices of its
-coslices.
+A vertex $`x` of a simplicial set $`X` is initial ({forward}`SSet.IsInitialVertex`) if it is a
+terminal vertex of the opposite simplicial set $`X^{\mathrm{op}}` ({name}`SSet.IsTerminalVertex`),
+which reverses the order of the vertices of every simplex. This is the definition of an initial
+object of a quasicategory in Higher Topos Theory, and colimits of diagrams in a quasicategory are
+the initial vertices of its coslices.
 
-Equivalently, every simplex boundary whose first vertex is `x` extends to a simplex
-(`SSet.isInitialVertex_iff`). This criterion uses reversal of simplex boundaries. Equivalently, the
-projection `X_{x/} ⟶ X` from the coslice under `x` is a trivial fibration
-(`SSet.isInitialVertex_iff_rlp_monomorphisms_π`): it is the opposite of the projection from the
-slice of `Xᵒᵖ` over `x`, which is a trivial fibration exactly when `x` is terminal in `Xᵒᵖ`.
+Equivalently, every simplex boundary whose first vertex is $`x` extends to a simplex
+({forward}`SSet.isInitialVertex_iff`). This criterion uses reversal of simplex boundaries.
+Equivalently, the projection $`X_{x/} \longrightarrow X` from the coslice under $`x` is a trivial
+fibration ({forward}`SSet.isInitialVertex_iff_rlp_monomorphisms_π`): it is the opposite of the
+projection from the slice of $`X^{\mathrm{op}}` over $`x`, which is a trivial fibration exactly when
+$`x` is terminal in $`X^{\mathrm{op}}`.
 
-Through the identification of the edges and `2`-simplices of `Xᵒᵖ` with those of `X`
-(`SSet.Edge.opEquiv`, `SSet.Edge.CompStruct.opEquiv`), the properties of terminal vertices give
-an edge from an initial vertex to every vertex (`SSet.IsInitialVertex.nonempty_edge`), a
-`2`-simplex filling every triangle starting at an initial vertex
-(`SSet.IsInitialVertex.nonempty_compStruct`), and inverses of the edges between initial vertices
-(`SSet.IsInitialVertex.nonempty_invStruct`), so that initial vertices are unique up to
-equivalence. An initial vertex is an initial object of the homotopy category
-(`SSet.IsInitialVertex.isInitialMk`). In a quasicategory, initiality is invariant under equivalence
-(`SSet.Edge.IsEquivalence.isInitialVertex_iff`).
+Through the identification of the edges and $`2`-simplices of $`X^{\mathrm{op}}` with those of $`X`
+({name}`SSet.Edge.opEquiv`, {name}`SSet.Edge.CompStruct.opEquiv`), the properties of terminal
+vertices give an edge from an initial vertex to every vertex
+({forward}`SSet.IsInitialVertex.nonempty_edge`), a $`2`-simplex filling every triangle starting at
+an initial vertex ({forward}`SSet.IsInitialVertex.nonempty_compStruct`), and inverses of the edges
+between initial vertices ({forward}`SSet.IsInitialVertex.nonempty_invStruct`), so that initial
+vertices are unique up to equivalence. An initial vertex is an initial object of the homotopy
+category ({forward}`SSet.IsInitialVertex.isInitialMk`). In a quasicategory, initiality is invariant
+under equivalence ({forward}`SSet.Edge.IsEquivalence.isInitialVertex_iff`).
 
-Terminal vertices of `X` are the initial vertices of `Xᵒᵖ`
-(`SSet.isInitialVertex_op_iff`). Since the nerve of `Cᵒᵖ` is the opposite of the nerve of `C`
-(`CategoryTheory.nerve.opIso`), a vertex of the nerve of a category is initial exactly when it is
-an initial object (`CategoryTheory.nerve.isInitialVertex_iff`), and the first vertex of `Δ[n]` is
-initial (`SSet.stdSimplex.isInitialVertex_zero`). Every vertex of a terminal simplicial set, such
-as `Δ[0]`, is initial (`SSet.isInitialVertex_of_isTerminal`). A simplicial set with an initial
-vertex or a terminal vertex is weakly contractible (`SSet.IsInitialVertex.isWeaklyContractible`,
-`SSet.IsTerminalVertex.isWeaklyContractible`). Trivial fibrations preserve and reflect initial
-vertices and terminal vertices (`SSet.isInitialVertex_app_iff_of_rlp_monomorphisms`,
-`SSet.isTerminalVertex_app_iff_of_rlp_monomorphisms`), so a simplicial set has an initial vertex
-exactly when the target of a trivial fibration out of it does
-(`SSet.exists_isInitialVertex_iff_of_rlp`). Through two pairs of trivial fibrations out of a common
-source, preservation of initial vertices by a map transfers from one target to the other
-(`SSet.forall_isInitialVertex_app_iff_of_rlp`); this compares preservation of the colimits of two
-diagrams whose cocones are related through a simplicial set of cocones. Cocones under a span
-`Λ[2, 0] ⟶ Y` whose source is an initial vertex are, up to a trivial fibration, pairs of cocones
-under its two targets with a common cone point (`SSet.coslice.rlp_lift_map_horn₂₀`).
+Terminal vertices of $`X` are the initial vertices of $`X^{\mathrm{op}}`
+({forward}`SSet.isInitialVertex_op_iff`). Since the nerve of $`C^{\mathrm{op}}` is the opposite of
+the nerve of $`C` ({name}`CategoryTheory.nerve.opIso`), a vertex of the nerve of a category is
+initial exactly when it is an initial object ({forward}`CategoryTheory.nerve.isInitialVertex_iff`),
+and the first vertex of $`\Delta[n]` is initial ({forward}`SSet.stdSimplex.isInitialVertex_zero`).
+Every vertex of a terminal simplicial set, such as $`\Delta[0]`, is initial
+({forward}`SSet.isInitialVertex_of_isTerminal`). A simplicial set with an initial vertex or a
+terminal vertex is weakly contractible ({forward}`SSet.IsInitialVertex.isWeaklyContractible`,
+{forward}`SSet.IsTerminalVertex.isWeaklyContractible`). Trivial fibrations preserve and reflect
+initial vertices and terminal vertices
+({forward}`SSet.isInitialVertex_app_iff_of_rlp_monomorphisms`,
+{forward}`SSet.isTerminalVertex_app_iff_of_rlp_monomorphisms`), so a simplicial set has an initial
+vertex exactly when the target of a trivial fibration out of it does
+({forward}`SSet.exists_isInitialVertex_iff_of_rlp`). Through two pairs of trivial fibrations out of
+a common source, preservation of initial vertices by a map transfers from one target to the other
+({forward}`SSet.forall_isInitialVertex_app_iff_of_rlp`); this compares preservation of the colimits
+of two diagrams whose cocones are related through a simplicial set of cocones. Cocones under a span
+$`\Lambda[2, 0] \longrightarrow Y` whose source is an initial vertex are, up to a trivial fibration,
+pairs of cocones under its two targets with a common cone point
+({forward}`SSet.coslice.rlp_lift_map_horn₂₀`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.12 (initial and final objects) and §4.2.3.
+* J. Lurie, _Higher Topos Theory_, §1.2.12 (initial and final objects) and §4.2.3.
 -/
 
 public section
@@ -74,9 +81,9 @@ namespace SSet
 
 variable {X Y : SSet.{u}}
 
-/-- A vertex `x` of a simplicial set `X` is *initial* if it is a terminal vertex
-(`SSet.IsTerminalVertex`) of the opposite simplicial set `Xᵒᵖ`, which reverses the order of the
-vertices of every simplex. -/
+/-- A vertex {lean}`x` of a simplicial set {lean}`X` is _initial_ if it is a terminal vertex
+({name}`SSet.IsTerminalVertex`) of the opposite simplicial set $`X^{\mathrm{op}}`, which reverses
+the order of the vertices of every simplex. -/
 def IsInitialVertex (x : X _⦋0⦌) : Prop :=
   X.op.IsTerminalVertex (X.opObjEquiv.symm x)
 
@@ -84,7 +91,8 @@ lemma isInitialVertex_iff_isTerminalVertex_op (x : X _⦋0⦌) :
     X.IsInitialVertex x ↔ X.op.IsTerminalVertex (X.opObjEquiv.symm x) :=
   Iff.rfl
 
-/-- The terminal vertices of a simplicial set `X` are the initial vertices of `Xᵒᵖ`. -/
+/-- The terminal vertices of a simplicial set {lean}`X` are the initial vertices of
+$`X^{\mathrm{op}}`. -/
 lemma isInitialVertex_op_iff (x : X _⦋0⦌) :
     X.op.IsInitialVertex (X.opObjEquiv.symm x) ↔ X.IsTerminalVertex x :=
   isTerminalVertex_iff_of_iso (opFunctorCompOpFunctorIso.app X).symm x
@@ -129,7 +137,7 @@ variable {x : X _⦋0⦌}
 lemma nonempty_edge (hx : X.IsInitialVertex x) (y : X _⦋0⦌) : Nonempty (X.Edge x y) :=
   (IsTerminalVertex.nonempty_edge hx (X.opObjEquiv.symm y)).map Edge.opEquiv.symm
 
-/-- Every triangle whose first vertex is initial is filled by a `2`-simplex. In particular, any two
+/-- Every triangle whose first vertex is initial is filled by a $`2`-simplex. In particular, any two
 edges from an initial vertex to a vertex are homotopic. -/
 lemma nonempty_compStruct (hx : X.IsInitialVertex x) {x₁ x₂ : X _⦋0⦌} (e₀₁ : X.Edge x x₁)
     (e₁₂ : X.Edge x₁ x₂) (e₀₂ : X.Edge x x₂) : Nonempty (Edge.CompStruct e₀₁ e₁₂ e₀₂) :=
@@ -157,11 +165,13 @@ lemma isInitialVertex_iff_of_iso (e : X ≅ Y) (x : X _⦋0⦌) :
   isTerminalVertex_iff_of_iso (opFunctor.mapIso e) _
 
 open MorphismProperty in
-/-- **A vertex `x` is initial exactly when the projection `X_{x/} ⟶ X` from the coslice under `x`
-is a trivial fibration**: it has the right lifting property with respect to all monomorphisms.
-Through `SSet.coslice.opSliceIso`, this projection is the opposite of the projection from the slice
-of `Xᵒᵖ` over `x` (`SSet.coslice.opSliceIso_inv_comp_π`), so this is the criterion
-`SSet.isTerminalVertex_iff_rlp_monomorphisms_π` for the terminal vertex `x` of `Xᵒᵖ`. -/
+/-- *A vertex {lean}`x` is initial exactly when the projection $`X_{x/} \longrightarrow X` from the
+coslice under {lean}`x` is a trivial fibration*: it has the right lifting property with respect to
+all monomorphisms. Through {name}`SSet.coslice.opSliceIso`, this projection is the opposite of the
+projection from the slice of $`X^{\mathrm{op}}` over {lean}`x`
+({name}`SSet.coslice.opSliceIso_inv_comp_π`), so this is the criterion
+{name}`SSet.isTerminalVertex_iff_rlp_monomorphisms_π` for the terminal vertex {lean}`x` of
+$`X^{\mathrm{op}}`. -/
 theorem isInitialVertex_iff_rlp_monomorphisms_π (x : X _⦋0⦌) :
     X.IsInitialVertex x ↔
       (monomorphisms SSet.{u}).rlp (coslice.π (yonedaEquiv.symm x)) := by
@@ -194,14 +204,14 @@ lemma IsTerminalVertex.isWeaklyContractible {x : X _⦋0⦌} (hx : X.IsTerminalV
     IsWeaklyContractible X :=
   (isWeaklyContractible_op_iff X).1 ((isInitialVertex_op_iff x).2 hx).isWeaklyContractible
 
-/-- Every vertex of a terminal simplicial set, such as `Δ[0]`, is initial. -/
+/-- Every vertex of a terminal simplicial set, such as $`\Delta[0]`, is initial. -/
 lemma isInitialVertex_of_isTerminal (hX : IsTerminal X) (x : X _⦋0⦌) : X.IsInitialVertex x :=
   (isInitialVertex_iff x).2 fun _ _ _ ↦ ⟨hX.from _, hX.hom_ext _ _⟩
 
 open MorphismProperty in
-/-- **Trivial fibrations preserve and reflect initial vertices**: for a map `f : X ⟶ Y` with the
-right lifting property with respect to all monomorphisms, a vertex `x` of `X` is initial exactly
-when `f x` is initial in `Y`. -/
+/-- *Trivial fibrations preserve and reflect initial vertices*: for a map $`f : X \longrightarrow Y`
+with the right lifting property with respect to all monomorphisms, a vertex {lean}`x` of {lean}`X`
+is initial exactly when {lean}`f.app _ x` is initial in {lean}`Y`. -/
 theorem isInitialVertex_app_iff_of_rlp_monomorphisms {f : X ⟶ Y}
     (hf : (monomorphisms SSet.{u}).rlp f) (x : X _⦋0⦌) :
     Y.IsInitialVertex (f.app _ x) ↔ X.IsInitialVertex x := by
@@ -253,7 +263,7 @@ open MorphismProperty
 variable {Z A B Z' A' B' : SSet.{u}} {a : Z ⟶ A} {b : Z ⟶ B} {a' : Z' ⟶ A'} {b' : Z' ⟶ B'}
   {m : Z ⟶ Z'} {mA : A ⟶ A'} {mB : B ⟶ B'}
 
-/-- One direction of `SSet.forall_isInitialVertex_app_iff_of_rlp`. -/
+/-- One direction of {forward}`SSet.forall_isInitialVertex_app_iff_of_rlp`. -/
 private lemma forall_isInitialVertex_app_of_rlp (ha : (monomorphisms SSet.{u}).rlp a)
     (hb : (monomorphisms SSet.{u}).rlp b) (ha' : (monomorphisms SSet.{u}).rlp a')
     (hb' : (monomorphisms SSet.{u}).rlp b') (hA : a ≫ mA = m ≫ a') (hB : b ≫ mB = m ≫ b')
@@ -269,13 +279,14 @@ private lemma forall_isInitialVertex_app_of_rlp (ha : (monomorphisms SSet.{u}).r
     ConcreteCategory.comp_apply]
   exact (isInitialVertex_app_iff_of_rlp_monomorphisms hb' _).2 hmz
 
-/-- **Transfer of preservation of initial vertices along trivial fibrations.** Let
-`a : Z ⟶ A`, `b : Z ⟶ B`, `a' : Z' ⟶ A'` and `b' : Z' ⟶ B'` be trivial fibrations, and let
-`m : Z ⟶ Z'`, `mA : A ⟶ A'` and `mB : B ⟶ B'` be maps with `a ≫ mA = m ≫ a'` and
-`b ≫ mB = m ≫ b'`. Then `mA` sends initial vertices to initial vertices exactly when `mB` does.
-For a map of quasicategories and a comparison of two diagrams through a simplicial set of cocones,
-this says that the map preserves the colimits of one diagram exactly when it preserves those of the
-other. -/
+/-- *Transfer of preservation of initial vertices along trivial fibrations.* Let
+$`a : Z \longrightarrow A`, $`b : Z \longrightarrow B`, $`a' : Z' \longrightarrow A'` and
+$`b' : Z' \longrightarrow B'` be trivial fibrations, and let $`m : Z \longrightarrow Z'`,
+{lean}`mA : A ⟶ A'` and {lean}`mB : B ⟶ B'` be maps with {lean}`a ≫ mA = m ≫ a'` and
+{lean}`b ≫ mB = m ≫ b'`. Then {lean}`mA` sends initial vertices to initial vertices exactly when
+{lean}`mB` does. For a map of quasicategories and a comparison of two diagrams through a simplicial
+set of cocones, this says that the map preserves the colimits of one diagram exactly when it
+preserves those of the other. -/
 theorem forall_isInitialVertex_app_iff_of_rlp (ha : (monomorphisms SSet.{u}).rlp a)
     (hb : (monomorphisms SSet.{u}).rlp b) (ha' : (monomorphisms SSet.{u}).rlp a')
     (hb' : (monomorphisms SSet.{u}).rlp b') (hA : a ≫ mA = m ≫ a') (hB : b ≫ mB = m ≫ b') :
@@ -310,10 +321,10 @@ namespace coslice
 
 open MorphismProperty
 
-/-- **Cocones under a span with an initial source.** Let `s : Λ[2, 0] ⟶ Y` be a span whose source,
-the vertex `0`, is an initial vertex of `Y`. Then restricting cocones under `s` to pairs of
-cocones under its other two vertices `1` and `2` with the same cone point is a trivial
-fibration. -/
+/-- *Cocones under a span with an initial source.* Let $`s : \Lambda[2, 0] \longrightarrow Y` be a
+span whose source, the vertex $`0`, is an initial vertex of {lean}`Y`. Then restricting cocones
+under {lean}`s` to pairs of cocones under its other two vertices $`1` and $`2` with the same cone
+point is a trivial fibration. -/
 theorem rlp_lift_map_horn₂₀ {s : (Λ[2, 0] : SSet.{u}) ⟶ Y}
     (hs : Y.IsInitialVertex (yonedaEquiv (stdSimplex.δ 1 ≫ horn₂₀.ι₀₁ ≫ s))) :
     (monomorphisms SSet.{u}).rlp (pullback.lift
@@ -480,7 +491,7 @@ end CategoryTheory.nerve
 
 namespace SSet.stdSimplex
 
-/-- The first vertex of the standard simplex `Δ[n]` is initial. -/
+/-- The first vertex of the standard simplex $`\Delta[n]` is initial. -/
 theorem isInitialVertex_zero (n : ℕ) :
     (Δ[n] : SSet.{u}).IsInitialVertex (obj₀Equiv.symm 0) := by
   rw [isInitialVertex_iff_isTerminalVertex_op, ← isTerminalVertex_iff_of_iso (opIso ⦋n⦌)]

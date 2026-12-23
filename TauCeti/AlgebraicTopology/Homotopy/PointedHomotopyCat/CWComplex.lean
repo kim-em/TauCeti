@@ -13,34 +13,40 @@ public import TauCeti.Topology.CWComplex.Classical.PairQuotient
 public import TauCeti.Topology.CWComplex.Classical.ReducedSuspension
 public import TauCeti.Topology.CWComplex.Classical.WedgeSum.Basic
 public import TauCeti.Topology.CWComplex.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointed homotopy category of pointed CW complexes
 
-A based space is a **pointed CW complex** (`TauCeti.BasedTopologicalSpace.isPointedCW`) when it is
-Hausdorff and carries a classical CW structure on the whole space in which its basepoint is a
-`0`-cell. Only the existence of such a structure is recorded: morphisms are all based maps, so
-the choice of cells plays no role in the homotopy category. The property is invariant under
+A based space is a *pointed CW complex* ({forward}`TauCeti.BasedTopologicalSpace.isPointedCW`) when
+it is Hausdorff and carries a classical CW structure on the whole space in which its basepoint is a
+$`0`-cell. Only the existence of such a structure is recorded: morphisms are all based maps, so the
+choice of cells plays no role in the homotopy category. The property is invariant under
 homeomorphisms preserving the basepoints
-(`TauCeti.BasedTopologicalSpace.isPointedCW_of_homeomorph`), and such a homeomorphism is an
-isomorphism of `TauCeti.PointedCWHomotopyCat` (`TauCeti.PointedCWHomotopyCat.isoOfHomeo`).
+({forward}`TauCeti.BasedTopologicalSpace.isPointedCW_of_homeomorph`), and such a homeomorphism is an
+isomorphism of {forward}`TauCeti.PointedCWHomotopyCat`
+({forward}`TauCeti.PointedCWHomotopyCat.isoOfHomeo`).
 
 The full subcategory of the pointed homotopy category on these spaces is
-`TauCeti.PointedCWHomotopyCat`. It is the domain of reduced cohomology theories, and it is closed
-under the operations their axioms use:
+{forward}`TauCeti.PointedCWHomotopyCat`. It is the domain of reduced cohomology theories, and it is
+closed under the operations their axioms use:
 
-* reduced suspension, giving the endofunctor `TauCeti.PointedCWHomotopyCat.reducedSuspension`;
-* wedge sums of arbitrary families (`TauCeti.PointedCWHomotopyCat.wedge`), which are the
-  coproducts of `TauCeti.PointedCWHomotopyCat` (`TauCeti.PointedCWHomotopyCat.wedgeIsColimit`);
-* for a Hausdorff CW complex `X` based at a `0`-cell and a subcomplex `A` containing the
-  basepoint, the subcomplex `A` and the quotient `X/A`, with the maps `A → X → X/A` of the
-  cofiber sequence of the pair (`TauCeti.PointedCWHomotopyCat.ofSubcomplexι`,
-  `TauCeti.PointedCWHomotopyCat.pairQuotientπ`), whose composite is the class of the
-  basepoint-constant map (`TauCeti.PointedCWHomotopyCat.ofSubcomplexι_comp_pairQuotientπ`).
+* reduced suspension, giving the endofunctor
+  {forward}`TauCeti.PointedCWHomotopyCat.reducedSuspension`;
+* wedge sums of arbitrary families ({forward}`TauCeti.PointedCWHomotopyCat.wedge`), which are the
+  coproducts of {forward}`TauCeti.PointedCWHomotopyCat`
+  ({forward}`TauCeti.PointedCWHomotopyCat.wedgeIsColimit`);
+* for a Hausdorff CW complex $`X` based at a $`0`-cell and a subcomplex $`A` containing the
+  basepoint, the subcomplex $`A` and the quotient $`X/A`, with the maps $`A \to X \to X/A` of the
+  cofiber sequence of the pair ({forward}`TauCeti.PointedCWHomotopyCat.ofSubcomplexι`,
+  {forward}`TauCeti.PointedCWHomotopyCat.pairQuotientπ`), whose composite is the class of the
+  basepoint-constant map ({forward}`TauCeti.PointedCWHomotopyCat.ofSubcomplexι_comp_pairQuotientπ`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 (operations on
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 (operations on
   CW complexes) and Section 4.E, p. 448 (reduced cohomology theories on pointed CW complexes).
 -/
 
@@ -56,8 +62,8 @@ namespace TauCeti
 
 namespace BasedTopologicalSpace
 
-/-- A based space is a **pointed CW complex** if it is Hausdorff and admits a CW structure on the
-whole space in which the basepoint is a `0`-cell. -/
+/-- A based space is a *pointed CW complex* if it is Hausdorff and admits a CW structure on the
+whole space in which the basepoint is a $`0`-cell. -/
 def isPointedCW : ObjectProperty BasedTopologicalSpace.{u} := fun X ↦
   ∃ (_ : T2Space X.carrier) (_ : CWComplex (univ : Set X.carrier)),
     X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1
@@ -67,7 +73,7 @@ lemma isPointedCW_iff (X : BasedTopologicalSpace.{u}) :
       X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1 :=
   Iff.rfl
 
-/-- A Hausdorff CW complex based at a `0`-cell is a pointed CW complex. -/
+/-- A Hausdorff CW complex based at a $`0`-cell is a pointed CW complex. -/
 lemma isPointedCW_of_cwComplex (X : BasedTopologicalSpace.{u}) [T2Space X.carrier]
     [CWComplex (univ : Set X.carrier)] (hX : X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1) :
     isPointedCW X :=
@@ -108,7 +114,7 @@ section Pair
 
 variable (X : BasedTopologicalSpace.{u}) [T2Space X.carrier] [CWComplex (univ : Set X.carrier)]
 
-/-- The quotient `X/A` of a Hausdorff CW complex by a subcomplex is a pointed CW complex. -/
+/-- The quotient $`X/A` of a Hausdorff CW complex by a subcomplex is a pointed CW complex. -/
 lemma isPointedCW_pairQuotient (A : CWComplex.Subcomplex (univ : Set X.carrier)) :
     isPointedCW (pairQuotient X A) :=
   ⟨inferInstanceAs (T2Space (TopPair.ofSubset (X := TopCat.of X.carrier) A).ordinaryPairQuotient),
@@ -116,8 +122,8 @@ lemma isPointedCW_pairQuotient (A : CWComplex.Subcomplex (univ : Set X.carrier))
       (univ : Set (TopPair.ofSubset (X := TopCat.of X.carrier) A).ordinaryPairQuotient)),
     A.instFactBasepointMemSkeletonLTOneOrdinaryPairQuotient.out⟩
 
-/-- A subcomplex `A` of a Hausdorff CW complex `X` based at a `0`-cell, containing the basepoint,
-is itself a pointed CW complex. -/
+/-- A subcomplex {lean}`A` of a Hausdorff CW complex {lean}`X` based at a $`0`-cell, containing the
+basepoint, is itself a pointed CW complex. -/
 lemma isPointedCW_ofSubset (hX : X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1)
     (A : CWComplex.Subcomplex (univ : Set X.carrier)) (hA : X.basepoint ∈ A) :
     isPointedCW (ofSubset X A hA) := by
@@ -148,8 +154,8 @@ namespace PointedHomotopyCat
 
 end PointedHomotopyCat
 
-/-- The **pointed homotopy category of pointed CW complexes**: the full subcategory of the pointed
-homotopy category on the Hausdorff CW complexes based at a `0`-cell. -/
+/-- The *pointed homotopy category of pointed CW complexes*: the full subcategory of the pointed
+homotopy category on the Hausdorff CW complexes based at a $`0`-cell. -/
 abbrev PointedCWHomotopyCat : Type (u + 1) :=
   PointedHomotopyCat.isPointedCW.{u}.FullSubcategory
 
@@ -157,7 +163,7 @@ namespace PointedCWHomotopyCat
 
 open BasedTopologicalSpace
 
-/-- A pointed CW complex, as an object of `TauCeti.PointedCWHomotopyCat`. -/
+/-- A pointed CW complex, as an object of {name}`TauCeti.PointedCWHomotopyCat`. -/
 abbrev of (X : BasedTopologicalSpace.{u}) (hX : isPointedCW X) : PointedCWHomotopyCat.{u} :=
   ⟨PointedHomotopyCat.quotient.obj X, hX⟩
 
@@ -166,15 +172,15 @@ abbrev homMk {X Y : BasedTopologicalSpace.{u}} {hX : isPointedCW X} {hY : isPoin
     (f : X ⟶ Y) : of X hX ⟶ of Y hY :=
   ObjectProperty.homMk (PointedHomotopyCat.quotient.map f)
 
-/-- The class of the identity is the identity. The identity of `X` is written
-`BasedTopologicalSpace.Hom.id X`, the simp normal form of `𝟙 X`. -/
+/-- The class of the identity is the identity. The identity of {lean}`X` is written
+{lean}`BasedTopologicalSpace.Hom.id X`, the simp normal form of {lean}`𝟙 X`. -/
 @[simp]
 lemma homMk_id {X : BasedTopologicalSpace.{u}} (hX : isPointedCW X) :
     homMk (hX := hX) (hY := hX) (BasedTopologicalSpace.Hom.id X) = 𝟙 (of X hX) :=
   ObjectProperty.hom_ext _ (PointedHomotopyCat.quotient.map_id X)
 
-/-- The class of a composite is the composite of the classes. The composite `f ≫ g` is written
-`BasedTopologicalSpace.Hom.comp g f`, its simp normal form. -/
+/-- The class of a composite is the composite of the classes. The composite $`f \gg g` is written
+{lean}`BasedTopologicalSpace.Hom.comp g f`, its simp normal form. -/
 @[simp]
 lemma homMk_comp {X Y Z : BasedTopologicalSpace.{u}} {hX : isPointedCW X} {hY : isPointedCW Y}
     {hZ : isPointedCW Z} (f : X ⟶ Y) (g : Y ⟶ Z) :
@@ -215,7 +221,7 @@ lemma isoOfHomeo_inv {X Y : BasedTopologicalSpace.{u}} {hX : isPointedCW X}
       homMk ⟨⟨e.symm, e.symm.continuous⟩, e.symm_apply_eq.2 he.symm⟩ :=
   (rfl)
 
-/-- Every morphism of `TauCeti.PointedCWHomotopyCat` is the class of a based map. -/
+/-- Every morphism of {name}`TauCeti.PointedCWHomotopyCat` is the class of a based map. -/
 lemma homMk_surjective {X Y : BasedTopologicalSpace.{u}} {hX : isPointedCW X}
     {hY : isPointedCW Y} (f : of X hX ⟶ of Y hY) : ∃ g : X ⟶ Y, homMk g = f :=
   let ⟨g, hg⟩ := PointedHomotopyCat.quotient.map_surjective f.hom
@@ -223,7 +229,7 @@ lemma homMk_surjective {X Y : BasedTopologicalSpace.{u}} {hX : isPointedCW X}
 
 /-! ### Reduced suspension -/
 
-/-- The **reduced suspension** endofunctor of `TauCeti.PointedCWHomotopyCat`, restricting the
+/-- The *reduced suspension* endofunctor of {name}`TauCeti.PointedCWHomotopyCat`, restricting the
 reduced suspension of the pointed homotopy category. -/
 @[expose] def reducedSuspension : PointedCWHomotopyCat.{u} ⥤ PointedCWHomotopyCat.{u} :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ PointedHomotopyCat.reducedSuspension)
@@ -248,7 +254,7 @@ section Wedge
 
 variable {ι : Type u} (X : ι → PointedCWHomotopyCat.{u})
 
-/-- The **wedge sum** of a family of pointed CW complexes. -/
+/-- The *wedge sum* of a family of pointed CW complexes. -/
 abbrev wedge : PointedCWHomotopyCat.{u} :=
   of (wedgeSum fun i ↦ (X i).obj.as) (isPointedCW_wedgeSum fun i ↦ (X i).property)
 
@@ -256,8 +262,8 @@ abbrev wedge : PointedCWHomotopyCat.{u} :=
 abbrev wedgeι (i : ι) : X i ⟶ wedge X :=
   ObjectProperty.homMk (PointedHomotopyCat.quotient.map (wedgeSumι (fun i ↦ (X i).obj.as) i))
 
-/-- **The wedge sum is the coproduct** in `TauCeti.PointedCWHomotopyCat`, with the classes of the
-inclusions of the summands as coprojections. -/
+/-- *The wedge sum is the coproduct* in {name}`TauCeti.PointedCWHomotopyCat`, with the classes of
+the inclusions of the summands as coprojections. -/
 def wedgeIsColimit : IsColimit (Cofan.mk (wedge X) (wedgeι X)) :=
   isColimitOfReflects (ObjectProperty.ι _)
     ((isColimitMapCoconeCofanMkEquiv _ _ _).symm
@@ -302,29 +308,31 @@ variable (X : BasedTopologicalSpace.{u}) [T2Space X.carrier] [CWComplex (univ : 
   [hX : Fact (X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1)]
   (A : CWComplex.Subcomplex (univ : Set X.carrier)) (hA : X.basepoint ∈ A)
 
-/-- A Hausdorff CW complex based at a `0`-cell, as an object of `TauCeti.PointedCWHomotopyCat`. -/
+/-- A Hausdorff CW complex based at a $`0`-cell, as an object of
+{name}`TauCeti.PointedCWHomotopyCat`. -/
 abbrev ofCWComplex : PointedCWHomotopyCat.{u} :=
   of X (isPointedCW_of_cwComplex X hX.out)
 
-/-- A subcomplex containing the basepoint, as an object of `TauCeti.PointedCWHomotopyCat`. -/
+/-- A subcomplex containing the basepoint, as an object of {name}`TauCeti.PointedCWHomotopyCat`. -/
 abbrev ofSubcomplex : PointedCWHomotopyCat.{u} :=
   of (ofSubset X A hA) (isPointedCW_ofSubset X hX.out A hA)
 
-/-- The inclusion `A ⟶ X` of a subcomplex containing the basepoint. -/
+/-- The inclusion $`A \longrightarrow X` of a subcomplex containing the basepoint. -/
 abbrev ofSubcomplexι : ofSubcomplex X A hA ⟶ ofCWComplex X :=
   homMk (ofSubsetι X hA)
 
-/-- The quotient `X/A` of a CW complex by a subcomplex, as an object of
-`TauCeti.PointedCWHomotopyCat`. -/
+/-- The quotient $`X/A` of a CW complex by a subcomplex, as an object of
+{name}`TauCeti.PointedCWHomotopyCat`. -/
 abbrev pairQuotient : PointedCWHomotopyCat.{u} :=
   of (BasedTopologicalSpace.pairQuotient X A) (isPointedCW_pairQuotient X A)
 
-/-- The collapse map `X ⟶ X/A` of a CW pair whose subcomplex contains the basepoint. -/
+/-- The collapse map $`X \longrightarrow X/A` of a CW pair whose subcomplex contains the basepoint.
+-/
 abbrev pairQuotientπ : ofCWComplex X ⟶ pairQuotient X A :=
   homMk (BasedTopologicalSpace.pairQuotientπ X hA)
 
-/-- The composite `A ⟶ X ⟶ X/A` of the cofiber sequence of a CW pair is the class of the
-basepoint-constant map. -/
+/-- The composite $`A \longrightarrow X \longrightarrow X/A` of the cofiber sequence of a CW pair is
+the class of the basepoint-constant map. -/
 @[reassoc]
 lemma ofSubcomplexι_comp_pairQuotientπ :
     ofSubcomplexι X A hA ≫ pairQuotientπ X A hA =

@@ -9,65 +9,74 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Localization.Composition
 public import TauCeti.AlgebraicTopology.Quasicategory.PointwiseEquivalence
 import TauCeti.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of localizations of simplicial sets
 
 This file shows that localizations of simplicial sets are stable under products: first with a
 fixed simplicial set (`K ◁ f` and `f ▷ K`), then for a product `f ⊗ₘ g` of two localizations, and
-for a finite product `Pi.map f` of localizations.
+for a finite product {forward_lean}`Pi.map f` of localizations.
 
-Let `f : C ⟶ D` be a localization of a simplicial set `C` at a set `W` of edges, and let `K` be a
-simplicial set. Then `K ◁ f : K ⊗ C ⟶ K ⊗ D` is a localization of `K ⊗ C` at the edges
-`(σ₀ k, w)` with `k` a vertex of `K` and `w ∈ W`, and symmetrically for `f ▷ K`. The edges
-`(σ₀ k, w)` are the edges of `W` in the copies `{k} ⊗ C` of `C`: localizing `K ⊗ C` at them
-universally inverts `W` in each such copy, without imposing additional independent inversion
-conditions.
+Let $`f : C \longrightarrow D` be a localization of a simplicial set $`C` at a set $`W` of edges,
+and let $`K` be a simplicial set. Then `K ◁ f : K ⊗ C ⟶ K ⊗ D` is a localization of $`K \otimes C`
+at the edges $`(\sigma_0 k, w)` with $`k` a vertex of $`K` and $`w \in W`, and symmetrically for
+`f ▷ K`. The edges $`(\sigma_0 k, w)` are the edges of $`W` in the copies `{k} ⊗ C` of $`C`:
+localizing $`K \otimes C` at them universally inverts $`W` in each such copy, without imposing
+additional independent inversion conditions.
 
-The proof curries: the functor quasicategory `Fun(K ⊗ D, E)` is isomorphic to
-`Fun(D, Fun(K, E))` (`CategoryTheory.MonoidalClosed.ihomCurryIso`), compatibly with precomposition
-(`CategoryTheory.MonoidalClosed.pre_whiskerLeft_app_comp_ihomCurryIso_hom`), and it acts on
-vertices by currying (`SSet.ihomObj₀Equiv_ihomCurry_app`). Under this isomorphism, a map
-`K ⊗ C ⟶ E` sends the edges `(σ₀ k, w)` to equivalences exactly when its curried form
-`C ⟶ Fun(K, E)` sends `W` to equivalences, since equivalences of `Fun(K, E)` are tested
-pointwise (`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`). So precomposition with
-`K ◁ f` is identified with precomposition with `f` for the quasicategory `Fun(K, E)`, which is a
-categorical equivalence onto the functors inverting `W` because `f` is a localization.
+The proof curries: the functor quasicategory $`\operatorname{Fun}(K \otimes D, E)` is isomorphic to
+$`\operatorname{Fun}(D, \operatorname{Fun}(K, E))`
+({name}`CategoryTheory.MonoidalClosed.ihomCurryIso`), compatibly with precomposition
+({name}`CategoryTheory.MonoidalClosed.pre_whiskerLeft_app_comp_ihomCurryIso_hom`), and it acts on
+vertices by currying ({name}`SSet.ihomObj₀Equiv_ihomCurry_app`). Under this isomorphism, a map
+$`K \otimes C \longrightarrow E` sends the edges $`(\sigma_0 k, w)` to equivalences exactly when its
+curried form $`C \longrightarrow \operatorname{Fun}(K, E)` sends $`W` to equivalences, since
+equivalences of $`\operatorname{Fun}(K, E)` are tested pointwise
+({name}`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`). So precomposition with
+`K ◁ f` is identified with precomposition with $`f` for the quasicategory
+$`\operatorname{Fun}(K, E)`, which is a categorical equivalence onto the functors inverting $`W`
+because $`f` is a localization.
 
 A product `f ⊗ₘ g` of two localizations is the composite of `f ▷ C'` and `D ◁ g`, so it is a
-localization at the edges of `W` and of `W'` in the copies of `C` and of `C'`
-(`SSet.IsLocalization.comp`). The second stage needs that a map `h : D ⊗ C' ⟶ E` inverting the
-edges of `W'` in the copies `{d} ⊗ C'`, for vertices `d` in the image of `f`, inverts them in the
-copies `{d} ⊗ C'` for every vertex `d` of `D`: curried, this says that precomposition with `f`
-reflects equivalences of functor quasicategories, which holds as it is fully faithful on homotopy
-categories.
+localization at the edges of $`W` and of $`W'` in the copies of $`C` and of $`C'`
+({name}`SSet.IsLocalization.comp`). The second stage needs that a map
+$`h : D \otimes C' \longrightarrow E` inverting the edges of $`W'` in the copies `{d} ⊗ C'`, for
+vertices $`d` in the image of $`f`, inverts them in the copies `{d} ⊗ C'` for every vertex $`d` of
+$`D`: curried, this says that precomposition with $`f` reflects equivalences of functor
+quasicategories, which holds as it is fully faithful on homotopy categories.
 
-The localization `f ⊗ₘ g` also inverts every edge `(a, b)` with `a` marked or degenerate and `b`
-marked or degenerate, since `(a, b)` is the composite of `(a, σ₀ b₀)` and `(σ₀ a₁, b)` in the
-homotopy category; so it is a localization at these edges too
-(`SSet.IsLocalization.of_subset`). In this form the statement passes to finite products by
-induction on the index type: a product indexed by `Option α` is the product of its factor at
-`none` with the product of the others. Finite products of localizations describe the fibres of
-the localization of the operator category of a symmetric monoidal category at the tuples of weak
-equivalences, and the products of fibres in its Segal condition.
+The localization `f ⊗ₘ g` also inverts every edge $`(a, b)` with $`a` marked or degenerate and $`b`
+marked or degenerate, since $`(a, b)` is the composite of $`(a, \sigma_0 b_0)` and
+$`(\sigma_0 a_1, b)` in the homotopy category; so it is a localization at these edges too
+({name}`SSet.IsLocalization.of_subset`). In this form the statement passes to finite products by
+induction on the index type: a product indexed by {forward_lean}`Option α` is the product of its
+factor at {name}`none` with the product of the others. Finite products of localizations describe the
+fibres of the localization of the operator category of a symmetric monoidal category at the tuples
+of weak equivalences, and the products of fibres in its Segal condition.
 
 ## Main results
 
-* `SSet.IsLocalization.whiskerLeft`: `K ◁ f` is a localization at `Set.range (K.σ 0) ×ˢ W`.
-* `SSet.IsLocalization.whiskerRight`: `f ▷ K` is a localization at `W ×ˢ Set.range (K.σ 0)`.
-* `SSet.IsLocalization.tensorHom`: `f ⊗ₘ g` is a localization at
+* {forward}`SSet.IsLocalization.whiskerLeft`: `K ◁ f` is a localization at `Set.range (K.σ 0) ×ˢ W`.
+* {forward}`SSet.IsLocalization.whiskerRight`: `f ▷ K` is a localization at
+  `W ×ˢ Set.range (K.σ 0)`.
+* {forward}`SSet.IsLocalization.tensorHom`: `f ⊗ₘ g` is a localization at
   `W ×ˢ Set.range (C'.σ 0) ∪ Set.range (C.σ 0) ×ˢ W'`.
-* `SSet.IsLocalization.tensorHom_prod`: `f ⊗ₘ g` is a localization at
+* {forward}`SSet.IsLocalization.tensorHom_prod`: `f ⊗ₘ g` is a localization at
   `(W ∪ Set.range (C.σ 0)) ×ˢ (W' ∪ Set.range (C'.σ 0))`.
-* `SSet.IsLocalization.piMap`: for a finite family of localizations `f i` at `W i`, `Pi.map f` is a
-  localization at the edges whose every component `i` is in `W i` or degenerate.
+* {forward}`SSet.IsLocalization.piMap`: for a finite family of localizations `f i` at `W i`,
+  {forward_lean}`Pi.map f` is a localization at the edges whose every component $`i` is in `W i` or
+  degenerate.
 
 ## References
 
-* D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, Proposition 7.1.13.
-* J. Lurie, *Higher Algebra*, Definition 1.3.4.1.
+* D.-C. Cisinski, _Higher Categories and Homotopical Algebra_, Proposition 7.1.13.
+* J. Lurie, _Higher Algebra_, Definition 1.3.4.1.
 * Mathlib's `CategoryTheory.Functor.IsLocalization.pi` (Joël Riou), the same statement for
-  localizations of categories, whose induction on the finite index type `piMap` follows.
+  localizations of categories, whose induction on the finite index type
+  {forward (full := SSet.IsLocalization.piMap)}`piMap` follows.
 -/
 
 public section
@@ -80,7 +89,7 @@ namespace SSet
 
 variable {C D : SSet.{u}}
 
-/-- Currying identifies maps inverting the edges `(σ₀ k, w)` with maps sending `W` to
+/-- Currying identifies maps inverting the edges $`(\sigma_0 k, w)` with maps sending {lean}`W` to
 pointwise equivalences in the functor quasicategory. -/
 lemma forall_isEquivalence_map_prod_range_σ_zero_iff {K E : SSet.{u}} [Quasicategory E]
     (W : Set (C _⦋1⦌)) (g : K ⊗ C ⟶ E) :
@@ -102,9 +111,10 @@ namespace IsLocalization
 
 variable {W : Set (C _⦋1⦌)}
 
-/-- **Localization commutes with products by a simplicial set, on the left.** If `f : C ⟶ D` is a
-localization at `W`, then `K ◁ f : K ⊗ C ⟶ K ⊗ D` is a localization at the edges `(σ₀ k, w)` of
-`K ⊗ C` with `k` a vertex of `K` and `w ∈ W`. -/
+/-- *Localization commutes with products by a simplicial set, on the left.* If
+$`f : C \longrightarrow D` is a localization at {lean}`W`, then {lean}`K ◁ f : K ⊗ C ⟶ K ⊗ D` is a
+localization at the edges $`(\sigma_0 k, w)` of $`K \otimes C` with $`k` a vertex of {lean}`K` and
+$`w \in W`. -/
 theorem whiskerLeft {f : C ⟶ D} (hf : IsLocalization f W) (K : SSet.{u}) :
     IsLocalization (K ◁ f) (Set.range (K.σ 0) ×ˢ W) := by
   refine hf.of_functorCategoryIso (fun E ↦ (ihom K).obj E) (fun _ _ ↦ inferInstance) ?_
@@ -121,9 +131,10 @@ theorem whiskerLeft {f : C ⟶ D} (hf : IsLocalization f W) (K : SSet.{u}) :
   · rw [ihomCurryIso_hom, ihomObj₀Equiv_ihomCurry_app]
     exact forall_isEquivalence_map_prod_range_σ_zero_iff W _
 
-/-- **Localization commutes with products by a simplicial set, on the right.** If `f : C ⟶ D` is a
-localization at `W`, then `f ▷ K : C ⊗ K ⟶ D ⊗ K` is a localization at the edges `(w, σ₀ k)` of
-`C ⊗ K` with `w ∈ W` and `k` a vertex of `K`. -/
+/-- *Localization commutes with products by a simplicial set, on the right.* If
+$`f : C \longrightarrow D` is a localization at {lean}`W`, then {lean}`f ▷ K : C ⊗ K ⟶ D ⊗ K` is a
+localization at the edges $`(w, \sigma_0 k)` of $`C \otimes K` with $`w \in W` and $`k` a vertex of
+{lean}`K`. -/
 theorem whiskerRight {f : C ⟶ D} (hf : IsLocalization f W) (K : SSet.{u}) :
     IsLocalization (f ▷ K) (W ×ˢ Set.range (K.σ 0)) := by
   have h := (hf.whiskerLeft K).of_iso (β_ K C) (β_ K D)
@@ -135,9 +146,10 @@ theorem whiskerRight {f : C ⟶ D} (hf : IsLocalization f W) (K : SSet.{u}) :
       (Set.image_swap_prod _ _)
   rwa [hmap, hW] at h
 
-/-- **Products of localizations.** If `f : C ⟶ D` is a localization at `W` and `g : C' ⟶ D'` is a
-localization at `W'`, then `f ⊗ₘ g : C ⊗ C' ⟶ D ⊗ D'` is a localization of `C ⊗ C'` at the edges
-`(w, σ₀ c')` and `(σ₀ c, w')` with `w ∈ W`, `w' ∈ W'`, and `c` and `c'` vertices of `C` and `C'`. -/
+/-- *Products of localizations.* If $`f : C \longrightarrow D` is a localization at {lean}`W` and
+$`g : C' \longrightarrow D'` is a localization at {lean}`W'`, then {lean}`f ⊗ₘ g : C ⊗ C' ⟶ D ⊗ D'`
+is a localization of $`C \otimes C'` at the edges $`(w, \sigma_0 c')` and $`(\sigma_0 c, w')` with
+$`w \in W`, $`w' \in W'`, and $`c` and $`c'` vertices of {lean}`C` and {lean}`C'`. -/
 theorem tensorHom {C' D' : SSet.{u}} {W' : Set (C' _⦋1⦌)} {f : C ⟶ D} {g : C' ⟶ D'}
     (hf : IsLocalization f W) (hg : IsLocalization g W') :
     IsLocalization (f ⊗ₘ g) (W ×ˢ Set.range (C'.σ 0) ∪ Set.range (C.σ 0) ×ˢ W') := by
@@ -158,12 +170,14 @@ theorem tensorHom {C' D' : SSet.{u}} {W' : Set (C' _⦋1⦌)} {f : C ⟶ D} {g :
       (@Functor.FullyFaithful.isIso_of_isIso_map _ _ _ _ _
         (hf.fullyFaithfulMapHomotopyCategoryPreApp E) _ _ _ h')
 
-/-- **Products of localizations, at the pairs of marked or degenerate edges.** If `f : C ⟶ D` is a
-localization at `W` and `g : C' ⟶ D'` is a localization at `W'`, then `f ⊗ₘ g` is a localization
-of `C ⊗ C'` at the edges `(a, b)` with `a` in `W` or degenerate and `b` in `W'` or degenerate.
+/-- *Products of localizations, at the pairs of marked or degenerate edges.* If
+$`f : C \longrightarrow D` is a localization at {lean}`W` and $`g : C' \longrightarrow D'` is a
+localization at {lean}`W'`, then {lean}`f ⊗ₘ g` is a localization of $`C \otimes C'` at the edges
+$`(a, b)` with $`a` in {lean}`W` or degenerate and $`b` in {lean}`W'` or degenerate.
 
-This enlarges the marked edges of `SSet.IsLocalization.tensorHom`: an edge `(a, b)` is the composite
-of `(a, σ₀ b₀)` and `(σ₀ a₁, b)` in the homotopy category, so `f ⊗ₘ g` inverts it. -/
+This enlarges the marked edges of {name}`SSet.IsLocalization.tensorHom`: an edge $`(a, b)` is the
+composite of $`(a, \sigma_0 b_0)` and $`(\sigma_0 a_1, b)` in the homotopy category, so
+{lean}`f ⊗ₘ g` inverts it. -/
 theorem tensorHom_prod {C' D' : SSet.{u}} {W' : Set (C' _⦋1⦌)} {f : C ⟶ D} {g : C' ⟶ D'}
     (hf : IsLocalization f W) (hg : IsLocalization g W') :
     IsLocalization (f ⊗ₘ g) ((W ∪ Set.range (C.σ 0)) ×ˢ (W' ∪ Set.range (C'.σ 0))) := by
@@ -189,8 +203,8 @@ theorem tensorHom_prod {C' D' : SSet.{u}} {W' : Set (C' _⦋1⦌)} {f : C ⟶ D}
 
 /-! ### Finite products of localizations -/
 
-/-- In a product `∏ᶜ C`, the degenerate edges are among the edges whose every component is marked
-or degenerate, since the components of a degenerate edge are degenerate. -/
+/-- In a product {lean}`∏ᶜ C`, the degenerate edges are among the edges whose every component is
+marked or degenerate, since the components of a degenerate edge are degenerate. -/
 private lemma pi_union_range_σ_zero {ι : Type*} {C : ι → SSet.{u}} [HasProduct C]
     (W : ∀ i, Set ((C i) _⦋1⦌)) :
     {x : (∏ᶜ C) _⦋1⦌ | ∀ i, (Pi.π C i).app _ x ∈ W i ∪ Set.range ((C i).σ 0)} ∪
@@ -200,8 +214,8 @@ private lemma pi_union_range_σ_zero {ι : Type*} {C : ι → SSet.{u}} [HasProd
   rintro _ ⟨x, rfl⟩ i
   exact Or.inr ⟨_, (σ_naturality_apply (Pi.π C i) 0 x).symm⟩
 
-/-- `SSet.IsLocalization.piMap` for an empty family: `∏ᶜ C` is terminal, so all its edges are
-degenerate, and `Pi.map f` is an isomorphism. -/
+/-- {forward}`SSet.IsLocalization.piMap` for an empty family: {lean}`∏ᶜ C` is terminal, so all its
+edges are degenerate, and {forward_lean}`Pi.map f` is an isomorphism. -/
 private lemma piMap_pempty {C D : PEmpty.{w + 1} → SSet.{u}} (W : ∀ i, Set ((C i) _⦋1⦌))
     (f : ∀ i, C i ⟶ D i) :
     IsLocalization (Limits.Pi.map f)
@@ -217,8 +231,8 @@ private lemma piMap_pempty {C D : PEmpty.{w + 1} → SSet.{u}} (W : ∀ i, Set (
   have : ∀ i, IsIso (f i) := fun i ↦ i.elim
   simpa using (isLocalization_id _ hW).of_iso (Iso.refl _) (asIso (Limits.Pi.map f))
 
-/-- The step of `SSet.IsLocalization.piMap` along an equivalence `e : α ≃ β` of index types:
-products indexed by `β` are reindexed by `Pi.reindex e`. -/
+/-- The step of {forward}`SSet.IsLocalization.piMap` along an equivalence $`e : \alpha \simeq \beta`
+of index types: products indexed by {lean}`β` are reindexed by `Pi.reindex e`. -/
 private lemma piMap_of_equiv {α β : Type*} [Finite α] [Finite β] (e : α ≃ β)
     {C D : β → SSet.{u}} {W : ∀ b, Set ((C b) _⦋1⦌)} {f : ∀ b, C b ⟶ D b}
     (h : IsLocalization (Limits.Pi.map (f := C ∘ e) (g := D ∘ e) fun a ↦ f (e a))
@@ -235,8 +249,9 @@ private lemma piMap_of_equiv {α β : Type*} [Finite α] [Finite β] (e : α ≃
   simp only [Set.mem_ofPred_eq, Set.mem_preimage, ← NatTrans.comp_app_apply, Pi.reindex_inv_π]
   exact e.forall_congr_right.symm
 
-/-- The step of `SSet.IsLocalization.piMap` from `α` to `Option α`: the product indexed by
-`Option α` is the product of the factor at `none` with the product of the others. -/
+/-- The step of {forward}`SSet.IsLocalization.piMap` from {lean}`α` to {lean}`Option α`: the product
+indexed by {lean}`Option α` is the product of the factor at {name}`none` with the product of the
+others. -/
 private lemma piMap_option {α : Type*} [Finite α]
     {C D : Option α → SSet.{u}} {W : ∀ o, Set ((C o) _⦋1⦌)} {f : ∀ o, C o ⟶ D o}
     (hnone : IsLocalization (f none) (W none))
@@ -263,12 +278,12 @@ private lemma piMap_option {α : Type*} [Finite α]
   simp only [Set.mem_ofPred_eq, Set.mem_preimage, Iso.symm_inv, Option.forall]
   exact and_congr (by rw [h₁]) (forall_congr' fun a ↦ by rw [h₂ a])
 
-/-- **Finite products of localizations.** If `f i : C i ⟶ D i` is a localization at `W i` for
-every `i` of a finite type, then `Pi.map f : ∏ᶜ C ⟶ ∏ᶜ D` is a localization of `∏ᶜ C` at the
-edges whose every component is in `W i` or degenerate.
+/-- *Finite products of localizations.* If $`f i : C i \longrightarrow D i` is a localization at
+`W i` for every $`i` of a finite type, then `Pi.map f : ∏ᶜ C ⟶ ∏ᶜ D` is a localization of
+{lean}`∏ᶜ C` at the edges whose every component is in `W i` or degenerate.
 
-For instance, a product of `n` copies of a localization of the nerve of a category at a class of
-maps containing the identities is a localization at the families of `n` maps of the class. -/
+For instance, a product of $`n` copies of a localization of the nerve of a category at a class of
+maps containing the identities is a localization at the families of $`n` maps of the class. -/
 theorem piMap {ι : Type w} [Finite ι] {C D : ι → SSet.{u}} {W : ∀ i, Set ((C i) _⦋1⦌)}
     {f : ∀ i, C i ⟶ D i} (hf : ∀ i, IsLocalization (f i) (W i)) :
     IsLocalization (Limits.Pi.map f)

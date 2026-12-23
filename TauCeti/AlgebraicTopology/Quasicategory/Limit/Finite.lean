@@ -10,6 +10,8 @@ import TauCeti.AlgebraicTopology.Quasicategory.Limit.ShapePushout
 import TauCeti.AlgebraicTopology.Quasicategory.VertexContraction
 import TauCeti.AlgebraicTopology.SimplicialSet.CellAttachment
 
+set_option doc.verso true
+
 /-!
 # Finite limits and colimits in quasicategories
 
@@ -23,7 +25,7 @@ over a terminal vertex computes a binary product.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Corollary 4.4.2.4.
+* J. Lurie, _Higher Topos Theory_, Corollary 4.4.2.4.
 -/
 
 public section
@@ -131,7 +133,7 @@ private theorem exists_isColimit_of_dimension (d : ℕ) :
 
 include hpush hinitial in
 /-- A quasicategory with an initial vertex and pushouts has colimits of all finite simplicial
-diagrams. A pushout is the colimit of a span indexed by `Λ[2, 0]`. -/
+diagrams. A pushout is the colimit of a span indexed by $`\Lambda[2, 0]`. -/
 theorem exists_isColimit_of_finite [K.Finite] (p : K ⟶ C) :
     ∃ c, IsColimit p c := by
   obtain ⟨d, _⟩ := K.hasDimensionLT_of_finite
@@ -168,8 +170,8 @@ private lemma isLimit_op_iff_isLimit_op_coprod_targets_of_isTerminalVertex
   exact h₁.symm.trans ((coslice.isColimit_iff_isColimit_coprod_targets_of_isInitialVertex
     ((isInitialVertex_iff_isTerminalVertex_op _).2 hs) d).trans h₂)
 
-/-- If the apex `2` of the cospan `q` is a terminal vertex of `C`, then the apex `0` of the
-corresponding span `s` in `Cᵒᵖ` is a terminal vertex of `Cᵒᵖᵒᵖ`. -/
+/-- If the apex $`2` of the cospan {lean}`q` is a terminal vertex of {lean}`C`, then the apex $`0`
+of the corresponding span {lean}`s` in $`C^{\mathrm{op}}` is a terminal vertex of $`C^{opop}`. -/
 private lemma isTerminalVertex_op_op_of_isTerminalVertex {q : (Λ[2, 2] : SSet.{u}) ⟶ C}
     {s : (Λ[2, 0] : SSet.{u}) ⟶ C.op}
     (hs : (horn.opIso 2 0).hom ≫ q ≫ (opFunctorCompOpFunctorIso.app C).inv = opFunctor.map s)
@@ -229,7 +231,7 @@ theorem isLimit_iff_isLimit_coprod_sources_of_isTerminalVertex
   rw [← isLimit_map_iff_of_isIso k E.hom hr, hm]
 
 /-- A quasicategory with a terminal vertex and pullbacks has limits of all finite simplicial
-diagrams. A pullback is the limit of a cospan indexed by `Λ[2, 2]`. -/
+diagrams. A pullback is the limit of a cospan indexed by $`\Lambda[2, 2]`. -/
 theorem exists_isLimit_of_finite [C.Quasicategory]
     (hpull : ∀ q : (Λ[2, 2] : SSet.{u}) ⟶ C, ∃ c, IsLimit q c)
     (hterminal : ∃ x, C.IsTerminalVertex x) [K.Finite] (p : K ⟶ C) :

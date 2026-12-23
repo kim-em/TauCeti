@@ -15,29 +15,33 @@ import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.BaseC
 import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.WeakHomotopyEquivalence
 import TauCeti.AlgebraicTopology.SimplicialSet.Join.Cylinder
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Final maps and right anodyne maps
 
-Let `L` be a quasicategory. A map `f : K ⟶ L` is final exactly when it is a right anodyne map
-followed by a trivial fibration (`SSet.isFinal_iff_exists_rightAnodyneExtensions_comp`), and a
-monomorphism into `L` is final exactly when it is right anodyne
-(`SSet.isFinal_iff_rightAnodyneExtensions`).
+Let $`L` be a quasicategory. A map $`f : K \longrightarrow L` is final exactly when it is a right
+anodyne map followed by a trivial fibration
+({forward}`SSet.isFinal_iff_exists_rightAnodyneExtensions_comp`), and a monomorphism into $`L` is
+final exactly when it is right anodyne ({forward}`SSet.isFinal_iff_rightAnodyneExtensions`).
 
-A right anodyne map `i` into `L` is final (`SSet.rightAnodyneExtensions.isFinal`), since its base
-change `K ×_L L_{y/} ⟶ L_{y/}` along the left fibration `L_{y/} ⟶ L` is again right anodyne
-(`SSet.rightAnodyneExtensions.of_isPullback`) and `L_{y/}` is weakly contractible. Conversely,
-factor a final map as a right anodyne map followed by a right fibration `q : X ⟶ L`, so that
-`X ×_L L_{y/}` is weakly contractible for every vertex `y` of `L`. The fibre of `q` over `y` is a
-homotopy retract of this simplicial set: the cone with apex `y` on `X ×_L L_{y/}` is a homotopy from
-the constant map at `y` to the projection to `L`, along which the projection to `X` is transported
-to a map to the fibre. Hence the fibres of `q` are contractible Kan complexes, and `q` is a trivial
-fibration.
+A right anodyne map $`i` into $`L` is final ({forward}`SSet.rightAnodyneExtensions.isFinal`), since
+its base change $`K \times_L L_{y/} \longrightarrow L_{y/}` along the left fibration
+$`L_{y/} \longrightarrow L` is again right anodyne
+({name}`SSet.rightAnodyneExtensions.of_isPullback`) and $`L_{y/}` is weakly contractible.
+Conversely, factor a final map as a right anodyne map followed by a right fibration
+$`q : X \longrightarrow L`, so that $`X \times_L L_{y/}` is weakly contractible for every vertex
+$`y` of $`L`. The fibre of $`q` over $`y` is a homotopy retract of this simplicial set: the cone
+with apex $`y` on $`X \times_L L_{y/}` is a homotopy from the constant map at $`y` to the projection
+to $`L`, along which the projection to $`X` is transported to a map to the fibre. Hence the fibres
+of $`q` are contractible Kan complexes, and $`q` is a trivial fibration.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 4.1.1.3, Proposition 4.1.2.10 and Theorem 4.1.3.1.
-* A. Joyal, *The Theory of Quasi-Categories and its Applications*, 2008, Chapter 8.
+* J. Lurie, _Higher Topos Theory_, Proposition 4.1.1.3, Proposition 4.1.2.10 and Theorem 4.1.3.1.
+* A. Joyal, _The Theory of Quasi-Categories and its Applications_, 2008, Chapter 8.
 -/
 
 public section
@@ -60,8 +64,8 @@ theorem rightAnodyneExtensions.isFinal [Quasicategory L] {i : K ⟶ L}
   exact (isWeaklyContractible_iff_of_isWeakHomotopyEquivalence (comma.toCoslice i y)).2
     inferInstance
 
-/-- The fibre of a right fibration `q : X ⟶ L` over a vertex `y` is weakly contractible when the
-fibre product `X ×_L L_{y/}` is. -/
+/-- The fibre of a right fibration $`q : X \longrightarrow L` over a vertex {lean}`y` is weakly
+contractible when the fibre product $`X \times_L L_{y/}` is. -/
 lemma RightFibration.isWeaklyContractible_fiber_of_isWeaklyContractible_comma (q : X ⟶ L)
     [RightFibration q] (y : L _⦋0⦌) [IsWeaklyContractible (comma q y)] :
     IsWeaklyContractible (fiber q y : SSet) := by
@@ -101,7 +105,8 @@ theorem RightFibration.isFinal_iff_rlp_monomorphisms (q : X ⟶ L)
     exact (isWeaklyContractible_iff_of_isWeakHomotopyEquivalence
       (comma.toCoslice (𝟙 L) y)).2 inferInstance
 
-/-- For a right anodyne map `i`, finality of `i ≫ q` into a quasicategory is finality of `q`. -/
+/-- For a right anodyne map {lean}`i`, finality of $`i \gg q` into a quasicategory is finality of
+{lean}`q`. -/
 theorem rightAnodyneExtensions.isFinal_comp_iff [Quasicategory L] {i : K ⟶ X}
     (hi : rightAnodyneExtensions i) (q : X ⟶ L) : IsFinal (i ≫ q) ↔ IsFinal q := by
   simp only [isFinal_iff]

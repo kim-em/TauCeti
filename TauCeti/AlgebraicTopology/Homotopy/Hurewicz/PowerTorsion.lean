@@ -11,53 +11,60 @@ public import TauCeti.AlgebraicTopology.Homotopy.NConnectedCover
 import TauCeti.AlgebraicTopology.Homotopy.WhiteheadTower
 import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
 import TauCeti.CategoryTheory.Abelian.SerreClass.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hurewicz theorem modulo the groups annihilated by a power of `d`
+# The Hurewicz theorem modulo the groups annihilated by a power of $`d`
 
-**Theorem** (Serre). Let `d` be a natural number, `Y` a simply connected space and `k` a natural
-number such that every integral homology group `Hᵢ(Y; ℤ)`, `1 ≤ i ≤ k`, is annihilated by some
-power of `d`. Then so is every homotopy group `πᵢ(Y)`, `2 ≤ i ≤ k`
-(`TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`). No finite
-generation and no CW structure is assumed.
+*Theorem* (Serre). Let $`d` be a natural number, $`Y` a simply connected space and $`k` a natural
+number such that every integral homology group $`H_i(Y; \mathbb{Z})`, $`1 \le i \le k`, is
+annihilated by some power of $`d`. Then so is every homotopy group $`\pi_i(Y)`, $`2 \le i \le k`
+({forward}`TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`). No
+finite generation and no CW structure is assumed.
 
 This is the vanishing half of Serre's Hurewicz theorem modulo a class of abelian groups, for the
-Serre class `AddCommGrpCat.isKilledBySomePower d` of groups annihilated by *some* power of `d`.
-The groups annihilated by one fixed power `dᵐ`, `d ≥ 2`, `m ≥ 1`, do not form a Serre class, and
-the class is not the class of groups each of whose elements is annihilated by some power of `d`:
-`⨁ₘ ℤ/dᵐ` lies in the second and not in the first. For finitely generated groups the two agree.
+Serre class {forward_lean}`AddCommGrpCat.isKilledBySomePower d` of groups annihilated by _some_
+power of $`d`. The groups annihilated by one fixed power $`d^m`, $`d \ge 2`, $`m \ge 1`, do not form
+a Serre class, and the class is not the class of groups each of whose elements is annihilated by
+some power of $`d`: $`\bigoplus_m \mathbb{Z}/d^m` lies in the second and not in the first. For
+finitely generated groups the two agree.
 
 The proof climbs the Whitehead tower one homotopy group at a time, as for mod-two vanishing.
 
-* **First homotopy group.** If `Z` is `(n - 1)`-connected, `n ≥ 2`, the Hurewicz isomorphism
-  `πₙ(Z) ≅ Hₙ(Z; ℤ)` puts `πₙ(Z)` in the class as soon as `Hₙ(Z; ℤ)` is.
-* **One step up the tower.** The projection `Z⟨n⟩ → Z` of the `n`-connected cover is a fibration
-  whose fibres are homotopy equivalent to the loop space of a `K(πₙ(Z), n)`, a `K(πₙ(Z), n - 1)`
-  (`TauCeti.nConnectedCoverFiberHomotopyEquivLoopSpace`). Its homology in positive degrees is in
-  the class (`TauCeti.IsEilenbergMacLaneSpace.isKilledBySomePower_singularHomology`), and in the
-  finitely many degrees up to `k` it is annihilated by one common power of `d`. The comparison
-  theorem modulo a Serre class (`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_prop_fiber`)
-  then makes the projection an isomorphism on `Hᵢ(-; ℤ)` modulo the class for `i ≤ k`, so
-  `Hᵢ(Z⟨n⟩; ℤ)` is in the class for `1 ≤ i ≤ k`
-  (`TauCeti.isKilledBySomePower_singularHomology_nConnectedCover`).
-* **The induction.** The cover `Z⟨n⟩` is `n`-connected and has the homotopy groups of `Z` above
-  `n`, so the first step applies to it in degree `n + 1`. This is the shared induction along the
-  Whitehead tower, `TauCeti.whiteheadTower_induction`.
+* *First homotopy group.* If $`Z` is $`(n - 1)`-connected, $`n \ge 2`, the Hurewicz isomorphism
+  $`\pi_n(Z) \cong H_n(Z; \mathbb{Z})` puts $`\pi_n(Z)` in the class as soon as
+  $`H_n(Z; \mathbb{Z})` is.
+* *One step up the tower.* The projection $`Z\langle n\rangle \to Z` of the $`n`-connected cover is
+  a fibration whose fibres are homotopy equivalent to the loop space of a $`K(\pi_n(Z), n)`, a
+  $`K(\pi_n(Z), n - 1)` ({name}`TauCeti.nConnectedCoverFiberHomotopyEquivLoopSpace`). Its homology
+  in positive degrees is in the class
+  ({name}`TauCeti.IsEilenbergMacLaneSpace.isKilledBySomePower_singularHomology`), and in the
+  finitely many degrees up to $`k` it is annihilated by one common power of $`d`. The comparison
+  theorem modulo a Serre class
+  ({name}`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_prop_fiber`) then makes the projection
+  an isomorphism on $`H_i(-; \mathbb{Z})` modulo the class for $`i \le k`, so
+  $`H_i(Z\langle n\rangle; \mathbb{Z})` is in the class for $`1 \le i \le k`
+  ({forward}`TauCeti.isKilledBySomePower_singularHomology_nConnectedCover`).
+* *The induction.* The cover $`Z\langle n\rangle` is $`n`-connected and has the homotopy groups of
+  $`Z` above $`n`, so the first step applies to it in degree $`n + 1`. This is the shared induction
+  along the Whitehead tower, {name}`TauCeti.whiteheadTower_induction`.
 
 ## Main results
 
-* `TauCeti.isKilledBySomePower_singularHomology_nConnectedCover`: the `n`-connected cover of an
-  `(n - 1)`-connected Hausdorff space whose homology in degrees `1, …, k`, `2 ≤ n ≤ k`, is
-  annihilated by powers of `d` has the same property.
-* `TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`: the
-  homotopy groups `πᵢ(Y)`, `2 ≤ i ≤ k`, of a simply connected space whose homology in degrees
-  `1, …, k` is annihilated by powers of `d` are annihilated by powers of `d`.
+* {forward}`TauCeti.isKilledBySomePower_singularHomology_nConnectedCover`: the $`n`-connected cover
+  of an $`(n - 1)`-connected Hausdorff space whose homology in degrees $`1, \ldots, k`,
+  $`2 \le n \le k`, is annihilated by powers of $`d` has the same property.
+* {forward}`TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`: the
+  homotopy groups $`\pi_i(Y)`, $`2 \le i \le k`, of a simply connected space whose homology in
+  degrees $`1, \ldots, k` is annihilated by powers of $`d` are annihilated by powers of $`d`.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Theorem 1 (the Hurewicz theorem modulo a class).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Sections 4.1–4.3.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Sections 4.1–4.3.
 -/
 
 public section
@@ -72,9 +79,9 @@ namespace TauCeti
 
 variable {d : ℕ}
 
-/-- The first possible homotopy group: the homotopy group `πₙ₊₂` of an `(n + 1)`-connected space
-whose homology `Hₙ₊₂(-; ℤ)` is annihilated by some power of `d` is annihilated by some power of
-`d`, by the Hurewicz theorem. -/
+/-- The first possible homotopy group: the homotopy group $`\pi_{n+2}` of an $`(n + 1)`-connected
+space whose homology $`H_{n+2}(-; \mathbb{Z})` is annihilated by some power of {lean}`d` is
+annihilated by some power of {lean}`d`, by the Hurewicz theorem. -/
 private theorem isKilledBySomePower_homotopyGroup_of_connected {Z : Type} [TopologicalSpace Z]
     [PathConnectedSpace Z] {z : Z} {n : ℕ}
     (hZ : ∀ q, q ≠ 0 → q < n + 2 → Subsingleton (π_ q Z z))
@@ -87,11 +94,11 @@ private theorem isKilledBySomePower_homotopyGroup_of_connected {Z : Type} [Topol
   · exact (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero z).1 inferInstance
   · exact hZ q hq0 hq
 
-/-- **The `n`-connected cover, modulo the groups annihilated by a power of `d`.** Let `X` be a
-Hausdorff, path-connected space whose homotopy groups `π_q` vanish for `1 ≤ q < m + 2`, and whose
-integral homology `H_q(X; ℤ)` is annihilated by some power of `d` for `1 ≤ q ≤ k`, where
-`m + 2 ≤ k`. Then the integral homology of its `(m + 2)`-connected cover `X⟨m + 2⟩` is annihilated
-by some power of `d` in the same degrees. -/
+/-- *The $`n`-connected cover, modulo the groups annihilated by a power of {lean}`d`.* Let {lean}`X`
+be a Hausdorff, path-connected space whose homotopy groups $`\pi_q` vanish for $`1 \le q < m + 2`,
+and whose integral homology $`H_q(X; \mathbb{Z})` is annihilated by some power of {lean}`d` for
+$`1 \le q \le k`, where $`m + 2 \le k`. Then the integral homology of its $`(m + 2)`-connected cover
+$`X\langle m + 2\rangle` is annihilated by some power of {lean}`d` in the same degrees. -/
 theorem isKilledBySomePower_singularHomology_nConnectedCover (X : TopCat.{0}) [T2Space X]
     [PathConnectedSpace X] (x : X) (m : ℕ) {k : ℕ} (hmk : m + 2 ≤ k)
     (hX : ∀ q, q ≠ 0 → q < m + 2 → Subsingleton (π_ q X x))
@@ -128,10 +135,11 @@ theorem isKilledBySomePower_singularHomology_nConnectedCover (X : TopCat.{0}) [T
     fun b j hj0 hj ↦ hM b j hj0 (hj.trans hq)
   exact P.prop_of_monoModSerre hiso.1 (hXd q hq0 hq)
 
-/-- **The Hurewicz theorem modulo the groups annihilated by a power of `d`** (Serre). Let `Y` be a
-simply connected space whose integral homology `Hᵢ(Y; ℤ)` is annihilated by some power of `d` for
-every `1 ≤ i ≤ k`. Then every homotopy group `πᵢ(Y)`, `2 ≤ i ≤ k`, is annihilated by some power of
-`d`. No finite generation or CW structure is assumed. -/
+/-- *The Hurewicz theorem modulo the groups annihilated by a power of {lean}`d`* (Serre). Let
+{lean}`Y` be a simply connected space whose integral homology $`H_i(Y; \mathbb{Z})` is annihilated
+by some power of {lean}`d` for every $`1 \le i \le k`. Then every homotopy group $`\pi_i(Y)`,
+$`2 \le i \le k`, is annihilated by some power of {lean}`d`. No finite generation or CW structure is
+assumed. -/
 theorem isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology {Y : Type}
     [TopologicalSpace Y] [SimplyConnectedSpace Y] {k : ℕ}
     (hY : ∀ i, i ≠ 0 → i ≤ k → AddCommGrpCat.isKilledBySomePower d

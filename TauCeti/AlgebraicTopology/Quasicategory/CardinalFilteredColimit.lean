@@ -8,54 +8,64 @@ module
 public import Mathlib.CategoryTheory.Presentable.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.CardinalFiltered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinal filtered colimits in quasicategories
 
-Let `κ` be a cardinal, typically an infinite regular cardinal. A simplicial set `C`, typically a
-quasicategory, *has `κ`-filtered colimits* (`SSet.HasCardinalFilteredColimits`) if every diagram
-`p : K ⟶ C` indexed by a `κ`-filtered simplicial set `K` (`SSet.IsCardinalFiltered`) has a colimit
-cocone, an initial vertex of the coslice `C_{p/}` (`SSet.coslice.IsColimit`). A map `f : C ⟶ D`
-*preserves `κ`-filtered colimits* (`SSet.PreservesCardinalFilteredColimits`) if pushing cocones
-forward along `f` (`SSet.coslice.map`) sends the colimit cocones of such diagrams to colimit
-cocones. For `κ : Cardinal.{w}`, the diagrams are indexed by `w`-small simplicial sets, those
-whose simplices form a `w`-small type, as in Mathlib's `CategoryTheory.HasCardinalFilteredColimits`,
-which quantifies over `κ`-filtered categories in `Type w`. These are the notions through which
-`κ`-compact objects, accessible and presentable quasicategories are defined.
+Let $`\kappa` be a cardinal, typically an infinite regular cardinal. A simplicial set $`C`,
+typically a quasicategory, _has $`\kappa`-filtered colimits_
+({forward}`SSet.HasCardinalFilteredColimits`) if every diagram $`p : K \longrightarrow C` indexed by
+a $`\kappa`-filtered simplicial set $`K` ({name}`SSet.IsCardinalFiltered`) has a colimit cocone, an
+initial vertex of the coslice $`C_{p/}` ({name}`SSet.coslice.IsColimit`). A map
+$`f : C \longrightarrow D` _preserves $`\kappa`-filtered colimits_
+({forward}`SSet.PreservesCardinalFilteredColimits`) if pushing cocones forward along $`f`
+({name}`SSet.coslice.map`) sends the colimit cocones of such diagrams to colimit cocones. For
+{forward_lean (ns := SSet)}`(κ : Cardinal.{w})`, the diagrams are indexed by $`w`-small simplicial
+sets, those whose simplices form a $`w`-small type, as in Mathlib's
+{name}`CategoryTheory.HasCardinalFilteredColimits`, which quantifies over $`\kappa`-filtered
+categories in {forward_lean}`Type w`. These are the notions through which $`\kappa`-compact objects,
+accessible and presentable quasicategories are defined.
 
-Isomorphisms, and in particular identities, preserve `κ`-filtered colimits, and so do composites
-of maps preserving them. As a `κ'`-filtered simplicial set is `κ`-filtered for `κ ≤ κ'`, having and
-preserving `κ`-filtered colimits imply having and preserving `κ'`-filtered colimits.
+Isomorphisms, and in particular identities, preserve $`\kappa`-filtered colimits, and so do
+composites of maps preserving them. As a $`\kappa'`-filtered simplicial set is $`\kappa`-filtered
+for $`\kappa \le \kappa'`, having and preserving $`\kappa`-filtered colimits imply having and
+preserving $`\kappa'`-filtered colimits.
 
-For the nerve of a preorder `P`, colimit cocones are least upper bounds
-(`SSet.coslice.isColimit_iff_isLUB`), and the nerve of `P` has `κ`-filtered colimits exactly when
-every `w`-small subset of `P` whose subsets with fewer than `κ` elements are bounded above in it
-has a least upper bound (`SSet.hasCardinalFilteredColimits_nerve_iff`). For a regular cardinal `κ`
-this is the existence of colimits of `κ`-filtered diagrams in `P` in the sense of Mathlib's
-`CategoryTheory.HasCardinalFilteredColimits`
-(`SSet.hasCardinalFilteredColimits_nerve_iff_hasCardinalFilteredColimits`).
+For the nerve of a preorder $`P`, colimit cocones are least upper bounds
+({name}`SSet.coslice.isColimit_iff_isLUB`), and the nerve of $`P` has $`\kappa`-filtered colimits
+exactly when every $`w`-small subset of $`P` whose subsets with fewer than $`\kappa` elements are
+bounded above in it has a least upper bound ({forward}`SSet.hasCardinalFilteredColimits_nerve_iff`).
+For a regular cardinal $`\kappa` this is the existence of colimits of $`\kappa`-filtered diagrams in
+$`P` in the sense of Mathlib's {name}`CategoryTheory.HasCardinalFilteredColimits`
+({forward}`SSet.hasCardinalFilteredColimits_nerve_iff_hasCardinalFilteredColimits`).
 
 ## Main declarations
 
-* `SSet.HasCardinalFilteredColimits C κ`: the simplicial set `C` has `κ`-filtered colimits.
-* `SSet.PreservesCardinalFilteredColimits f κ`: the map `f` preserves `κ`-filtered colimits.
-* `SSet.HasCardinalFilteredColimits.of_le`, `SSet.PreservesCardinalFilteredColimits.of_le`:
-  monotonicity in `κ`.
-* `SSet.HasCardinalFilteredColimits.of_iso`: invariance under isomorphism.
-* `SSet.PreservesCardinalFilteredColimits.of_isIso`, `SSet.PreservesCardinalFilteredColimits.comp`:
-  isomorphisms preserve `κ`-filtered colimits, and preservation is stable under composition.
-* `SSet.hasCardinalFilteredColimits_of_isTerminal`: a terminal simplicial set, such as `Δ[0]`, has
-  `κ`-filtered colimits for every `κ`.
-* `SSet.hasCardinalFilteredColimits_nerve_iff`: the order-theoretic characterization for the nerve
-  of a preorder.
-* `SSet.hasCardinalFilteredColimits_nerve_iff_hasCardinalFilteredColimits`: the comparison with
-  Mathlib's `κ`-filtered colimits for the nerve of a preorder.
-* `SSet.hasCardinalFilteredColimits_nerve_discrete`: the nerve of a discrete category has
-  `κ`-filtered colimits for `κ > 2`.
+* {forward_lean}`SSet.HasCardinalFilteredColimits C κ`: the simplicial set $`C` has
+  $`\kappa`-filtered colimits.
+* {forward_lean}`SSet.PreservesCardinalFilteredColimits f κ`: the map $`f` preserves
+  $`\kappa`-filtered colimits.
+* {forward}`SSet.HasCardinalFilteredColimits.of_le`,
+  {forward}`SSet.PreservesCardinalFilteredColimits.of_le`: monotonicity in $`\kappa`.
+* {forward}`SSet.HasCardinalFilteredColimits.of_iso`: invariance under isomorphism.
+* {forward}`SSet.PreservesCardinalFilteredColimits.of_isIso`,
+  {forward}`SSet.PreservesCardinalFilteredColimits.comp`: isomorphisms preserve $`\kappa`-filtered
+  colimits, and preservation is stable under composition.
+* {forward}`SSet.hasCardinalFilteredColimits_of_isTerminal`: a terminal simplicial set, such as
+  $`\Delta[0]`, has $`\kappa`-filtered colimits for every $`\kappa`.
+* {forward}`SSet.hasCardinalFilteredColimits_nerve_iff`: the order-theoretic characterization for
+  the nerve of a preorder.
+* {forward}`SSet.hasCardinalFilteredColimits_nerve_iff_hasCardinalFilteredColimits`: the comparison
+  with Mathlib's $`\kappa`-filtered colimits for the nerve of a preorder.
+* {forward}`SSet.hasCardinalFilteredColimits_nerve_discrete`: the nerve of a discrete category has
+  $`\kappa`-filtered colimits for $`\kappa > 2`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 5.3.1.7, Example 5.3.1.8 and §5.3.
+* J. Lurie, _Higher Topos Theory_, Definition 5.3.1.7, Example 5.3.1.8 and §5.3.
 -/
 
 public section
@@ -66,18 +76,19 @@ universe w u
 
 namespace SSet
 
-/-- A simplicial set `C` *has `κ`-filtered colimits* if every diagram `p : K ⟶ C` indexed by a
-`κ`-filtered simplicial set `K` whose simplices form a `w`-small type has a colimit cocone. -/
+/-- A simplicial set {lean}`C` _has {lean}`κ`-filtered colimits_ if every diagram
+$`p : K \longrightarrow C` indexed by a {lean}`κ`-filtered simplicial set $`K` whose simplices form
+a $`w`-small type has a colimit cocone. -/
 class HasCardinalFilteredColimits (C : SSet.{u}) (κ : Cardinal.{w}) : Prop where
   exists_isColimit ⦃K : SSet.{u}⦄ [Small.{w} (Σ n : ℕ, K _⦋n⦌)] [K.IsCardinalFiltered κ]
     (p : K ⟶ C) :
     ∃ c : (coslice p) _⦋0⦌, coslice.IsColimit p c
 
-/-- A map `f : C ⟶ D` *preserves `κ`-filtered colimits* if, for every diagram `p : K ⟶ C` indexed
-by a `κ`-filtered simplicial set `K` whose simplices form a `w`-small type, pushing cocones forward
-along `f` sends colimit cocones under `p` to colimit cocones under `p ≫ f`. The pushed-forward
-cocone is the image under `SSet.coslice.map`, and the diagram `q = p ≫ f` is allowed up to
-equality. -/
+/-- A map $`f : C \longrightarrow D` _preserves {lean}`κ`-filtered colimits_ if, for every diagram
+$`p : K \longrightarrow C` indexed by a {lean}`κ`-filtered simplicial set $`K` whose simplices form
+a $`w`-small type, pushing cocones forward along {lean}`f` sends colimit cocones under $`p` to
+colimit cocones under $`p \gg f`. The pushed-forward cocone is the image under
+{name}`SSet.coslice.map`, and the diagram $`q = p \gg f` is allowed up to equality. -/
 class PreservesCardinalFilteredColimits {C D : SSet.{u}} (f : C ⟶ D) (κ : Cardinal.{w}) :
     Prop where
   isColimit_map ⦃K : SSet.{u}⦄ [Small.{w} (Σ n : ℕ, K _⦋n⦌)] [K.IsCardinalFiltered κ]
@@ -90,14 +101,14 @@ variable {C D E : SSet.{u}} {κ κ' : Cardinal.{w}}
 namespace HasCardinalFilteredColimits
 
 variable (C) in
-/-- Having `κ`-filtered colimits is monotone in `κ`: for `κ ≤ κ'`, every `κ'`-filtered simplicial
-set is `κ`-filtered. -/
+/-- Having {lean}`κ`-filtered colimits is monotone in {lean}`κ`: for $`\kappa \le \kappa'`, every
+{lean}`κ'`-filtered simplicial set is {lean}`κ`-filtered. -/
 lemma of_le [C.HasCardinalFilteredColimits κ] (h : κ ≤ κ') : C.HasCardinalFilteredColimits κ' where
   exists_isColimit K _ _ p :=
     have := IsCardinalFiltered.of_le K h
     exists_isColimit κ p
 
-/-- Having `κ`-filtered colimits is invariant under isomorphism. -/
+/-- Having {lean}`κ`-filtered colimits is invariant under isomorphism. -/
 lemma of_iso [C.HasCardinalFilteredColimits κ] (e : C ≅ D) : D.HasCardinalFilteredColimits κ where
   exists_isColimit _ _ _ p := by
     obtain ⟨c, hc⟩ := exists_isColimit (C := C) κ (p ≫ e.inv)
@@ -107,15 +118,16 @@ end HasCardinalFilteredColimits
 
 namespace PreservesCardinalFilteredColimits
 
-/-- Isomorphisms preserve `κ`-filtered colimits. -/
+/-- Isomorphisms preserve {lean}`κ`-filtered colimits. -/
 instance of_isIso (f : C ⟶ D) [IsIso f] : PreservesCardinalFilteredColimits f κ where
   isColimit_map _ _ _ _ _ h _ hc := (coslice.isColimit_map_iff_of_isIso (𝟙 _) f h _).2 hc
 
-/-- The identity preserves `κ`-filtered colimits. -/
+/-- The identity preserves {lean}`κ`-filtered colimits. -/
 instance id : PreservesCardinalFilteredColimits (𝟙 C) κ :=
   of_isIso _
 
-/-- A composite of maps preserving `κ`-filtered colimits preserves `κ`-filtered colimits. -/
+/-- A composite of maps preserving {lean}`κ`-filtered colimits preserves {lean}`κ`-filtered
+colimits. -/
 instance comp (f : C ⟶ D) (g : D ⟶ E) [PreservesCardinalFilteredColimits f κ]
     [PreservesCardinalFilteredColimits g κ] : PreservesCardinalFilteredColimits (f ≫ g) κ where
   isColimit_map K _ _ p q h c hc := by
@@ -130,28 +142,28 @@ instance comp (f : C ⟶ D) (g : D ⟶ E) [PreservesCardinalFilteredColimits f �
 
 variable (f : C ⟶ D)
 
-/-- Preserving `κ`-filtered colimits is monotone in `κ`. -/
+/-- Preserving {lean}`κ`-filtered colimits is monotone in {lean}`κ`. -/
 lemma of_le [PreservesCardinalFilteredColimits f κ] (h : κ ≤ κ') :
     PreservesCardinalFilteredColimits f κ' where
   isColimit_map K _ _ _ _ hq _ hc :=
     have := IsCardinalFiltered.of_le K h
     isColimit_map κ hq hc
 
-/-- Every map to a terminal simplicial set, such as `Δ[0]`, preserves `κ`-filtered colimits, since
-every cocone in a terminal simplicial set is a colimit cocone. -/
+/-- Every map to a terminal simplicial set, such as $`\Delta[0]`, preserves {lean}`κ`-filtered
+colimits, since every cocone in a terminal simplicial set is a colimit cocone. -/
 lemma of_isTerminal (hD : IsTerminal D) : PreservesCardinalFilteredColimits f κ where
   isColimit_map _ _ _ _ q _ _ _ := coslice.isColimit_of_isTerminal q hD _
 
 end PreservesCardinalFilteredColimits
 
-/-- A terminal simplicial set, such as `Δ[0]`, has `κ`-filtered colimits for every `κ`: every
-cocone in it is a colimit cocone. -/
+/-- A terminal simplicial set, such as $`\Delta[0]`, has {lean}`κ`-filtered colimits for every
+{lean}`κ`: every cocone in it is a colimit cocone. -/
 lemma hasCardinalFilteredColimits_of_isTerminal (hC : IsTerminal C) :
     C.HasCardinalFilteredColimits κ where
   exists_isColimit _ _ _ p :=
     ⟨yonedaEquiv ((coslice.isTerminal p hC).from Δ[0]), coslice.isColimit_of_isTerminal p hC _⟩
 
-/-- The standard `0`-simplex has `κ`-filtered colimits for every `κ`. -/
+/-- The standard $`0`-simplex has {lean}`κ`-filtered colimits for every {lean}`κ`. -/
 instance hasCardinalFilteredColimits_stdSimplex_zero :
     (Δ[0] : SSet.{u}).HasCardinalFilteredColimits κ :=
   hasCardinalFilteredColimits_of_isTerminal stdSimplex.isTerminalObj₀
@@ -160,9 +172,9 @@ section Preorder
 
 variable {P : Type u} [Preorder P]
 
-/-- The nerve of a preorder `P` has `κ`-filtered colimits exactly when every `w`-small subset `s`
-of `P` that is `κ`-directed, in the sense that its subsets with fewer than `κ` elements are bounded
-above in `s`, has a least upper bound. -/
+/-- The nerve of a preorder {lean}`P` has {lean}`κ`-filtered colimits exactly when every $`w`-small
+subset $`s` of {lean}`P` that is {lean}`κ`-directed, in the sense that its subsets with fewer than
+{lean}`κ` elements are bounded above in $`s`, has a least upper bound. -/
 theorem hasCardinalFilteredColimits_nerve_iff :
     (nerve P).HasCardinalFilteredColimits κ ↔
       ∀ s : Set P, Small.{w} s → (∀ t : Set s, HasCardinalLT t κ → BddAbove t) →
@@ -192,9 +204,9 @@ theorem hasCardinalFilteredColimits_nerve_iff :
     exact ⟨⟨_, z, rfl⟩, fun x hx ↦
       (hk ⟨x, hx⟩).symm.trans_le (nerve.le_of_edge p (hz ⟨x, hx⟩).some)⟩
 
-/-- For a regular cardinal `κ`, the nerve of a preorder `P` has `κ`-filtered colimits exactly when
-`P` has colimits of all `κ`-filtered diagrams in the sense of Mathlib's
-`CategoryTheory.HasCardinalFilteredColimits`. -/
+/-- For a regular cardinal {lean}`κ`, the nerve of a preorder {lean}`P` has {lean}`κ`-filtered
+colimits exactly when {lean}`P` has colimits of all {lean}`κ`-filtered diagrams in the sense of
+Mathlib's {name}`CategoryTheory.HasCardinalFilteredColimits`. -/
 theorem hasCardinalFilteredColimits_nerve_iff_hasCardinalFilteredColimits (κ : Cardinal.{w})
     [Fact κ.IsRegular] :
     (nerve P).HasCardinalFilteredColimits κ ↔
@@ -221,8 +233,8 @@ end Preorder
 
 section Discrete
 
-/-- A type with the discrete order, in which `a ≤ b` exactly when `a = b`. Its nerve is the nerve
-of the discrete category. -/
+/-- A type with the discrete order, in which $`a \le b` exactly when $`a = b`. Its nerve is the
+nerve of the discrete category. -/
 private def DiscreteOrder (α : Type u) : Type u := α
 
 private instance (α : Type u) : PartialOrder (DiscreteOrder α) :=
@@ -231,14 +243,16 @@ private instance (α : Type u) : PartialOrder (DiscreteOrder α) :=
 private lemma DiscreteOrder.le_iff {α : Type u} {a b : DiscreteOrder α} : a ≤ b ↔ a = b :=
   Set.singleton_subset_singleton
 
-/-- The identification of the discrete category on `α` with the discrete order on `α`. -/
+/-- The identification of the discrete category on {lean}`α` with the discrete order on {lean}`α`.
+-/
 private def DiscreteOrder.functor (α : Type u) : DiscreteOrder α ⥤ Discrete α where
   obj a := ⟨a⟩
   map f := eqToHom (congrArg Discrete.mk (DiscreteOrder.le_iff.1 f.le))
   map_id _ := Subsingleton.elim _ _
   map_comp _ _ := Subsingleton.elim _ _
 
-/-- The nerve of the discrete category on `α` is the nerve of the discrete order on `α`. -/
+/-- The nerve of the discrete category on {lean}`α` is the nerve of the discrete order on {lean}`α`.
+-/
 private def nerveDiscreteIso (α : Type u) : nerve (Discrete α) ≅ nerve (DiscreteOrder α) where
   hom := nerveMap (Discrete.functor fun a : α ↦ (a : DiscreteOrder α))
   inv := nerveMap (DiscreteOrder.functor α)
@@ -249,10 +263,10 @@ private def nerveDiscreteIso (α : Type u) : nerve (Discrete α) ≅ nerve (Disc
     ext n s : 4
     exact nerve.ext_of_isThin rfl
 
-/-- The nerve of a discrete category has `κ`-filtered colimits for every `κ > 2`, for instance for
-every infinite `κ`: a `κ`-filtered diagram in it is constant at a single object, which is its
-colimit. For `κ ≤ 2` this fails when there are two objects, since two vertices of a `κ`-filtered
-simplicial set then need not have a common cocone. -/
+/-- The nerve of a discrete category has {lean}`κ`-filtered colimits for every $`\kappa > 2`, for
+instance for every infinite {lean}`κ`: a {lean}`κ`-filtered diagram in it is constant at a single
+object, which is its colimit. For $`\kappa \le 2` this fails when there are two objects, since two
+vertices of a {lean}`κ`-filtered simplicial set then need not have a common cocone. -/
 theorem hasCardinalFilteredColimits_nerve_discrete (α : Type u) (hκ : HasCardinalLT Bool κ) :
     (nerve (Discrete α)).HasCardinalFilteredColimits κ := by
   suffices (nerve (DiscreteOrder α)).HasCardinalFilteredColimits κ from

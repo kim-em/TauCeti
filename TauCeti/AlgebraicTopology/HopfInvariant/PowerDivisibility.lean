@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.Multiplicity
 import Mathlib.RingTheory.Coprime.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The Adams–Atiyah coefficient equation
 
 The integer coefficient equation
-`3 ^ r * (3 ^ r - 1) * b₂ = 2 ^ r * (2 ^ r - 1) * b₃` with odd `b₂` forces
-`2 ^ r ∣ 3 ^ r - 1`, hence `r = 1, 2, 4` for positive `r`.
+$`3^r \cdot (3^r - 1) \cdot b_2 = 2^r \cdot (2^r - 1) \cdot b_3` with odd $`b_2` forces
+$`2^r \mid 3^r - 1`, hence $`r = 1, 2, 4` for positive $`r`.
 
 This is the arithmetic step in the Adams–Atiyah exclusion of odd Hopf invariant:
 commuting the second and third Adams operations produces the coefficient equation.
@@ -21,7 +23,7 @@ No K-theory or Hopf-invariant comparison is asserted here.
 
 ## References
 
-J. F. Adams and M. F. Atiyah, *K-theory and the Hopf invariant*,
+J. F. Adams and M. F. Atiyah, _K-theory and the Hopf invariant_,
 Quart. J. Math. Oxford (2) 17 (1966), 31–38.
 -/
 
@@ -30,7 +32,7 @@ public section
 namespace TauCeti
 
 /-- An odd second coefficient in the Adams-operation equation forces
-`2 ^ r ∣ 3 ^ r - 1`. The coefficients may be negative. -/
+$`2^r \mid 3^r - 1`. The coefficients may be negative. -/
 theorem two_pow_dvd_three_pow_sub_one_of_odd_mul_eq {r : ℕ} {b₂ b₃ : ℤ}
     (hb₂ : Odd b₂)
     (h : (3 : ℤ) ^ r * (3 ^ r - 1) * b₂ = 2 ^ r * (2 ^ r - 1) * b₃) :
@@ -45,8 +47,8 @@ theorem two_pow_dvd_three_pow_sub_one_of_odd_mul_eq {r : ℕ} {b₂ b₃ : ℤ}
   have hle : 1 ≤ (3 : ℕ) ^ r := Nat.one_le_pow _ _ (by decide)
   exact_mod_cast hdvd'
 
-/-- For a positive exponent, the Adams-operation coefficient equation with odd `b₂`
-allows only `r = 1, 2, 4`. -/
+/-- For a positive exponent, the Adams-operation coefficient equation with odd {lean}`b₂`
+allows only $`r = 1, 2, 4`. -/
 theorem eq_one_or_eq_two_or_eq_four_of_odd_mul_eq {r : ℕ} {b₂ b₃ : ℤ}
     (hr : 0 < r) (hb₂ : Odd b₂)
     (h : (3 : ℤ) ^ r * (3 ^ r - 1) * b₂ = 2 ^ r * (2 ^ r - 1) * b₃) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalFibration.Core
 public import TauCeti.AlgebraicTopology.SimplicialSet.CoherentIso
 
+set_option doc.verso true
+
 /-!
 # Extending equivalence edges to coherent isomorphisms
 
@@ -18,7 +20,7 @@ attaching walking equivalences in quasicategory localization.
 
 ## References
 
-* R. Haugseng, [*Introduction to ∞-Categories*]
+* R. Haugseng, \[_Introduction to ∞-Categories_\]
   (https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Haugseng-intro.pdf),
   Proposition 5.5.3, for extending equivalences through the Kan core.
 -/
@@ -39,9 +41,9 @@ theorem isEquivalence_of_extension_coherentIso {D : SSet.{u}}
   subst f
   exact (coherentIso.invStructOfEqMapHom (g := g) (by simp [yonedaEquiv_comp])).isEquivalence
 
-/-- **Equivalences lift coherently along a categorical fibration over a quasicategory**: an
-equivalence `f` of `X` and an extension of its image in `Y` to a coherent isomorphism lift to an
-extension of `f` to a coherent isomorphism of `X`. -/
+/-- *Equivalences lift coherently along a categorical fibration over a quasicategory*: an
+equivalence {lean}`f` of {lean}`X` and an extension of its image in {lean}`Y` to a coherent
+isomorphism lift to an extension of {lean}`f` to a coherent isomorphism of {lean}`X`. -/
 theorem CategoricalFibration.exists_lift_coherentIso {X Y : SSet.{u}} [Quasicategory Y]
     (p : X ⟶ Y) [CategoricalFibration p] (f : Δ[1] ⟶ X) (g : coherentIso ⟶ Y)
     (h : f ≫ p = coherentIso.edgeInclusion ≫ g) (hf : (Edge.mk' (yonedaEquiv f)).IsEquivalence) :

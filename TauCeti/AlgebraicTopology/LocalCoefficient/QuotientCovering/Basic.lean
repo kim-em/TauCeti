@@ -9,48 +9,52 @@ public import TauCeti.AlgebraicTopology.LocalCoefficient.Covering
 public import TauCeti.RepresentationTheory.Rep.CoinvariantsTensor
 public import TauCeti.Topology.Category.TopCat.Fiber
 public import Mathlib.Topology.Covering.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local coefficient systems associated to representations
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G` on `E`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, and let `k` be a commutative ring. The group `G` permutes each
-fibre of `p`, and covering-space monodromy commutes with this action
-(`IsQuotientCoveringMap.monodromy_smul`). So the free modules `k[p⁻¹ x]` on the fibres form a
-functor from the fundamental groupoid of `B` to representations of `G`
-(`IsQuotientCoveringMap.permutationRepFunctor`); forgetting the action gives the permutation local
-system `IsCoveringMap.permutationLocalSystem`.
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G` on $`E`, in
+the sense of Mathlib's {name}`IsQuotientCoveringMap`, and let $`k` be a commutative ring. The group
+$`G` permutes each fibre of $`p`, and covering-space monodromy commutes with this action
+({forward}`IsQuotientCoveringMap.monodromy_smul`). So the free modules $`k[p^{-1} x]` on the fibres
+form a functor from the fundamental groupoid of $`B` to representations of $`G`
+({forward}`IsQuotientCoveringMap.permutationRepFunctor`); forgetting the action gives the
+permutation local system {name}`IsCoveringMap.permutationLocalSystem`.
 
-For a representation `A` of `G`, composing with `(A ⊗ -)_G` gives the local coefficient system on
-`B` associated to `A` (`IsQuotientCoveringMap.associatedLocalSystem`). Its fibre over `x` is
-`(A ⊗ k[p⁻¹ x])_G`; since `G` acts simply transitively on `p⁻¹ x`, a choice of point in the fibre
-identifies it with `A`. This is the system of local coefficients of the bundle `E ×_G A` over `B`.
+For a representation $`A` of $`G`, composing with $`(A \otimes -)_G` gives the local coefficient
+system on $`B` associated to $`A` ({forward}`IsQuotientCoveringMap.associatedLocalSystem`). Its
+fibre over $`x` is $`(A \otimes k[p^{-1} x])_G`; since $`G` acts simply transitively on $`p^{-1} x`,
+a choice of point in the fibre identifies it with $`A`. This is the system of local coefficients of
+the bundle $`E \times_G A` over $`B`.
 
 An equivariant map of quotient covers over a map of bases, together with a coefficient map
-compatible with the group homomorphism, induces a map to the pullback of the target associated
-local system (`IsQuotientCoveringMap.associatedLocalSystemMapOver`). It applies the coefficient
+compatible with the group homomorphism, induces a map to the pullback of the target associated local
+system ({forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver`). It applies the coefficient
 map to the tensor factor and the covering map to the sheet.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.fiberRepresentation`: the permutation representation on the free module
-  on a fibre.
-* `IsQuotientCoveringMap.fiberRepresentationIsoLeftRegular`: a choice of sheet identifies the
-  fibre representation with the left regular representation.
-* `IsQuotientCoveringMap.permutationRepFunctor`: these representations as a functor on the
+* {forward}`IsQuotientCoveringMap.fiberRepresentation`: the permutation representation on the free
+  module on a fibre.
+* {forward}`IsQuotientCoveringMap.fiberRepresentationIsoLeftRegular`: a choice of sheet identifies
+  the fibre representation with the left regular representation.
+* {forward}`IsQuotientCoveringMap.permutationRepFunctor`: these representations as a functor on the
   fundamental groupoid of the base.
-* `IsQuotientCoveringMap.permutationRepMap`: the map of permutation-representation functors
+* {forward}`IsQuotientCoveringMap.permutationRepMap`: the map of permutation-representation functors
   induced by an equivariant map of quotient covers.
-* `IsQuotientCoveringMap.associatedLocalSystem`: the local coefficient system associated to a
-  representation.
-* `IsQuotientCoveringMap.associatedLocalSystemMap`: the morphism of associated local systems
-  induced by a morphism of representations.
-* `IsQuotientCoveringMap.associatedLocalSystemMapOver`: the map of associated local systems over
-  a map of bases, induced by an equivariant cover map and a compatible coefficient map.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystem`: the local coefficient system associated to
+  a representation.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemMap`: the morphism of associated local
+  systems induced by a morphism of representations.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver`: the map of associated local systems
+  over a map of bases, induced by an equivariant cover map and a compatible coefficient map.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -87,15 +91,16 @@ section Permutation
 
 variable (k : Type u) [Ring k]
 
-/-- The permutation representation of `G` on the free `k`-module on the fibre of `p` over `b`. -/
+/-- The permutation representation of {lean}`G` on the free {lean}`k`-module on the fibre of
+{lean}`p` over {lean}`b`. -/
 def fiberRepresentation (b : B) : Representation k G (p ⁻¹' {b} →₀ k) :=
   letI := hG.mulActionFiber b
   { toFun g := Finsupp.lmapDomain k k (g • ·)
     map_one' := by ext; simp
     map_mul' g h := by ext; simp [mul_smul] }
 
-/-- An element of `G` moves a basis vector of the free module on a fibre to the basis vector of
-the translated point. -/
+/-- An element of {lean}`G` moves a basis vector of the free module on a fibre to the basis vector
+of the translated point. -/
 @[simp]
 theorem fiberRepresentation_single (b : B) (g : G) (e : p ⁻¹' {b}) (r : k) :
     letI := hG.mulActionFiber b
@@ -121,8 +126,8 @@ def fiberRepresentationIsoLeftRegular {x : B} (e : p ⁻¹' {x}) :
     simp only [coe_mulActionFiber_smul, mul_smul, fiberEquivGroup_smul_self]
   simp [fiberRepresentation_single, he]
 
-/-- The chosen-sheet identification sends the basis vector at `e'` to the group element
-carrying the chosen sheet to `e'`. -/
+/-- The chosen-sheet identification sends the basis vector at {lean}`e'` to the group element
+carrying the chosen sheet to {lean}`e'`. -/
 -- Match before simplification changes the implicit representation carriers.
 @[simp↓]
 lemma fiberRepresentationIsoLeftRegular_hom_single {x : B} (e e' : p ⁻¹' {x})
@@ -137,10 +142,11 @@ section Permutation
 
 variable (k : Type u) [Ring k]
 
-/-- The permutation representations of `G` on the free `k`-modules on the fibres of `p`, as a
-functor on the fundamental groupoid of `B`. A path class acts by the linear extension of
-monodromy, as in the permutation local system `IsCoveringMap.permutationLocalSystem`; this
-commutes with the action of `G` (`IsQuotientCoveringMap.monodromy_smul`). -/
+/-- The permutation representations of {lean}`G` on the free {lean}`k`-modules on the fibres of
+{lean}`p`, as a functor on the fundamental groupoid of {lean}`B`. A path class acts by the linear
+extension of monodromy, as in the permutation local system
+{name}`IsCoveringMap.permutationLocalSystem`; this commutes with the action of {lean}`G`
+({name}`IsQuotientCoveringMap.monodromy_smul`). -/
 -- The body is exposed so that the representation over `x` is `fiberRepresentation` by
 -- definition, as `IsQuotientCoveringMap.associatedLocalSystem_obj` and its consumers rely on.
 @[expose] def permutationRepFunctor : FundamentalGroupoid B ⥤ Rep.{u} k G where
@@ -153,7 +159,8 @@ commutes with the action of `G` (`IsQuotientCoveringMap.monodromy_smul`). -/
   map_comp γ δ := Rep.hom_ext (Representation.IntertwiningMap.ext
     (congrArg ModuleCat.Hom.hom ((hG.isCoveringMap.permutationLocalSystem k).map_comp γ δ)))
 
-/-- The representation over `x` is the permutation representation on the fibre over `x`. -/
+/-- The representation over {lean}`x` is the permutation representation on the fibre over {lean}`x`.
+-/
 theorem permutationRepFunctor_obj (x : FundamentalGroupoid B) :
     (hG.permutationRepFunctor k).obj x = Rep.of (hG.fiberRepresentation k x.as) :=
   (rfl)
@@ -227,7 +234,7 @@ theorem permutationRepMap_app_hom_apply (x : FundamentalGroupoid B)
       Finsupp.lmapDomain k k ((CommSq.mk hb.symm).fiberMap x.as) v :=
   (rfl)
 
-/-- The map of permutation representations sends the sheet `e` to the sheet `f e`. -/
+/-- The map of permutation representations sends the sheet {lean}`e` to the sheet {lean}`f e`. -/
 -- Match before simplification changes the presentation of the restricted representation.
 @[simp↓]
 theorem permutationRepMap_app_hom_single (x : FundamentalGroupoid B)
@@ -242,24 +249,24 @@ end Permutation
 
 variable (k : Type u) [CommRing k] (A : Rep.{u} k G)
 
-/-- **The local coefficient system associated to a representation**: for a representation `A` of
-`G`, the local coefficient system on `B` whose fibre over `x` is `(A ⊗ k[p⁻¹ x])_G`, the
-coinvariants of `A` tensored with the permutation representation on the fibre over `x`, with
-transport induced by monodromy. It is the system of local coefficients of the bundle `E ×_G A`
-over `B`. -/
+/-- *The local coefficient system associated to a representation*: for a representation {lean}`A` of
+{lean}`G`, the local coefficient system on {lean}`B` whose fibre over $`x` is
+$`(A \otimes k[p^{-1} x])_G`, the coinvariants of {lean}`A` tensored with the permutation
+representation on the fibre over $`x`, with transport induced by monodromy. It is the system of
+local coefficients of the bundle $`E \times_G A` over {lean}`B`. -/
 -- The body is exposed so that its fibres are `(A ⊗ k[p⁻¹ x])_G` by definition; the comparison of
 -- twisted chains with coinvariant chains is stated on elements of these fibres.
 @[expose] def associatedLocalSystem : LocalCoefficientSystem k B :=
   hG.permutationRepFunctor k ⋙ (Rep.coinvariantsTensor k G).obj A
 
-/-- The fibre of the associated local system over `x` is `(A ⊗ k[p⁻¹ x])_G`. -/
+/-- The fibre of the associated local system over {lean}`x` is $`(A \otimes k[p^{-1} x])_G`. -/
 theorem associatedLocalSystem_obj (x : FundamentalGroupoid B) :
     (hG.associatedLocalSystem k A).obj x =
       ((Rep.coinvariantsTensor k G).obj A).obj (Rep.of (hG.fiberRepresentation k x.as)) :=
   (rfl)
 
-/-- Transport in the associated local system moves the class of `a ⊗ v` to the class of
-`a ⊗ γ_* v`, where `γ_*` is the linear extension of monodromy. -/
+/-- Transport in the associated local system moves the class of $`a \otimes v` to the class of
+$`a \otimes \gamma_* v`, where $`\gamma_*` is the linear extension of monodromy. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 theorem associatedLocalSystem_map_coinvariantsTensorMk {x y : FundamentalGroupoid B} (γ : x ⟶ y)
     (a : A) (v : p ⁻¹' {x.as} →₀ k) :
@@ -271,15 +278,15 @@ theorem associatedLocalSystem_map_coinvariantsTensorMk {x y : FundamentalGroupoi
 
 variable {A} {A' A'' : Rep.{u} k G}
 
-/-- The morphism of associated local coefficient systems induced by a morphism of
-representations `f : A ⟶ A'`: on the fibre over `x` it is the map `(A ⊗ k[p⁻¹ x])_G ⟶
-(A' ⊗ k[p⁻¹ x])_G` induced by `f`. -/
+/-- The morphism of associated local coefficient systems induced by a morphism of representations
+$`f : A \longrightarrow A'`: on the fibre over $`x` it is the map
+$`(A \otimes k[p^{-1} x])_G \longrightarrow (A' \otimes k[p^{-1} x])_G` induced by {lean}`f`. -/
 def associatedLocalSystemMap (f : A ⟶ A') :
     hG.associatedLocalSystem k A ⟶ hG.associatedLocalSystem k A' :=
   Functor.whiskerLeft (hG.permutationRepFunctor k) ((Rep.coinvariantsTensor k G).map f)
 
-/-- The morphism of associated local systems induced by `f` sends the class of `a ⊗ v` to the
-class of `f a ⊗ v`. -/
+/-- The morphism of associated local systems induced by {lean}`f` sends the class of $`a \otimes v`
+to the class of $`f a \otimes v`. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 theorem associatedLocalSystemMap_app_coinvariantsTensorMk (f : A ⟶ A')
     (x : FundamentalGroupoid B) (a : A) (v : p ⁻¹' {x.as} →₀ k) :
@@ -309,9 +316,9 @@ variable {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
 
 variable {D : Rep.{u} k H} (ξ : A ⟶ Rep.res φ D)
 
-/-- A map of quotient covers equivariant along `φ`, together with a compatible coefficient map
-`ξ`, induces a map from the associated local system to the pullback of the target system.
-On fibres it sends `⟦a ⊗ e⟧` to `⟦ξ a ⊗ f e⟧`. -/
+/-- A map of quotient covers equivariant along {lean}`φ`, together with a compatible coefficient map
+{lean}`ξ`, induces a map from the associated local system to the pullback of the target system.
+On fibres it sends $`[a \otimes e]` to $`[\xi(a) \otimes f(e)]`. -/
 def associatedLocalSystemMapOver :
     hG.associatedLocalSystem k A ⟶
       (LocalCoefficientSystem.pullback b.hom).obj (hH.associatedLocalSystem k D) where
@@ -322,8 +329,8 @@ def associatedLocalSystemMapOver :
       ((hH.permutationRepFunctor k).map ((FundamentalGroupoid.map b.hom).map γ))
       ((hG.permutationRepMap k hH f hf b hb).naturality γ).symm
 
-/-- Over `x`, `associatedLocalSystemMapOver` is the change-of-groups map on tensor coinvariants
-induced by `ξ` and the fibre permutation map over `x`. -/
+/-- Over {lean}`x`, {name}`associatedLocalSystemMapOver` is the change-of-groups map on tensor
+coinvariants induced by {lean}`ξ` and the fibre permutation map over {lean}`x`. -/
 -- Not a simp lemma: it would fire on the left-hand side of
 -- `associatedLocalSystemMapOver_app_mk_single`.
 theorem associatedLocalSystemMapOver_app (x : FundamentalGroupoid B) :
@@ -331,8 +338,8 @@ theorem associatedLocalSystemMapOver_app (x : FundamentalGroupoid B) :
       φ.coinvariantsTensorMap ξ ((hG.permutationRepMap k hH f hf b hb).app x) :=
   (rfl)
 
-/-- On a tensor class at a sheet, the map of associated local systems applies `ξ` to the
-coefficient and `f` to the sheet. -/
+/-- On a tensor class at a sheet, the map of associated local systems applies {lean}`ξ` to the
+coefficient and {lean}`f` to the sheet. -/
 @[simp↓]
 theorem associatedLocalSystemMapOver_app_mk_single (x : FundamentalGroupoid B) (a : A)
     (e : p ⁻¹' {x.as}) (r : k) :

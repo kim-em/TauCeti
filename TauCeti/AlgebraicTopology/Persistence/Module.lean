@@ -19,50 +19,58 @@ import TauCeti.Algebra.Category.ModuleCat.Products
 import TauCeti.CategoryTheory.Limits.FunctorCategory.Shapes.Products
 import TauCeti.LinearAlgebra.Dimension.DirectSum
 import TauCeti.LinearAlgebra.Dimension.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Persistence modules, rank invariants and `q`-tameness
+# Persistence modules, rank invariants and $`q`-tameness
 
-A real-indexed persistence module over a ring `R` is a functor `ℝ ⥤ ModuleCat R`, with `ℝ` the
-preorder category of Mathlib (`Preorder.smallCategory`): a family of modules `V_t` with maps
-`V_s → V_t` for `s ≤ t`, compatible with composition (Chazal–de Silva–Glisse–Oudot, *The
-Structure and Stability of Persistence Modules*, §2.1, p. 17). Its rank invariant
-`rankInv V s t` is the rank of `V_s → V_t` as an element of `ℕ∞` when `s ≤ t`, with infinite
-ranks sent to `⊤`, and is `0` when `t < s`. The module is `q`-tame when every structure map across
+A real-indexed persistence module over a ring $`R` is a functor
+$`\mathbb{R} \to \operatorname{ModuleCat}(R)`, with $`\mathbb{R}` the preorder category of Mathlib
+({name}`Preorder.smallCategory`): a family of modules $`V_t` with maps $`V_s \to V_t` for
+$`s \le t`, compatible with composition (Chazal–de Silva–Glisse–Oudot, *The Structure and Stability
+of Persistence Modules*, §2.1, p. 17). Its rank invariant $`\operatorname{rankInv}(V, s, t)` is the
+rank of $`V_s \to V_t` as an element of {lean}`ℕ∞` when $`s \le t`, with infinite ranks sent to
+{lean}`(⊤ : ℕ∞)`, and is $`0` when $`t < s`. The module is $`q`-tame when every structure map across
 a positive gap has finite rank.
 
 ## Main definitions
 
-* `TauCeti.PersistenceModule R`: the functor category `ℝ ⥤ ModuleCat.{0} R`.
-* `TauCeti.IsPFD V`: every `V_t` is a finite `R`-module (pointwise finite generation; over a
-  field this is pointwise finite-dimensionality).
-* `TauCeti.PersistenceModule.IsCriticalSet V A`: the structure maps are isomorphisms across
-  intervals `(s, t]` avoiding `A`.
-* `TauCeti.PersistenceModule.IsFiniteType V`: `IsPFD V` with a finite critical set.
-* `TauCeti.rankInv V s t`: the rank invariant.
-* `TauCeti.IsQTame V`: `rankInv V s t < ⊤` whenever `s < t`.
+* {forward}`TauCeti.PersistenceModule` $`R`: the functor category
+  $`\mathbb{R} \to \operatorname{ModuleCat}(R)`.
+* {forward}`TauCeti.IsPFD` $`V`: every $`V_t` is a finite $`R`-module (pointwise finite generation;
+  over a field this is pointwise finite-dimensionality).
+* {forward}`TauCeti.PersistenceModule.IsCriticalSet` $`V` $`A`: the structure maps are isomorphisms
+  across intervals $`(s, t]` avoiding $`A`.
+* {forward}`TauCeti.PersistenceModule.IsFiniteType` $`V`: {forward (full := TauCeti.IsPFD)}`IsPFD`
+  $`V` with a finite critical set.
+* {forward}`TauCeti.rankInv` $`V` $`s` $`t`: the rank invariant.
+* {forward}`TauCeti.IsQTame` $`V`: $`\operatorname{rankInv}(V, s, t) < \top` whenever $`s < t`.
 
 ## Main results
 
-* `TauCeti.rankInv_le_rankInv`: ranks are monotone, `rankInv V s' t' ≤ rankInv V s t` for
-  `s' ≤ s ≤ t ≤ t'`, since the long map factors through the short one; the one-sided forms are
-  `TauCeti.rankInv_le_rankInv_left` and `TauCeti.rankInv_le_rankInv_right`.
-* `TauCeti.rankInv_self`: on the diagonal the rank invariant is the rank of `V_t`.
-* `CategoryTheory.Iso.rankInv_congr`, `CategoryTheory.Iso.isPFD_congr`,
-  `CategoryTheory.Iso.isQTame_congr`: the three notions are invariant under isomorphism of
+* {forward}`TauCeti.rankInv_le_rankInv`: ranks are monotone,
+  $`\operatorname{rankInv}(V, s', t') \le \operatorname{rankInv}(V, s, t)` for
+  $`s' \le s \le t \le t'`, since the long map factors through the short one; the one-sided forms
+  are {forward}`TauCeti.rankInv_le_rankInv_left` and {forward}`TauCeti.rankInv_le_rankInv_right`.
+* {forward}`TauCeti.rankInv_self`: on the diagonal the rank invariant is the rank of $`V_t`.
+* {forward}`CategoryTheory.Iso.rankInv_congr`, {forward}`CategoryTheory.Iso.isPFD_congr`,
+  {forward}`CategoryTheory.Iso.isQTame_congr`: the three notions are invariant under isomorphism of
   persistence modules.
-* `TauCeti.IsPFD.isQTame`: over a ring with the strong rank condition (for instance a field),
-  every pointwise finitely generated module is `q`-tame.
-* `TauCeti.rankInv_sigma`: ranks are additive over coproducts. The coproduct of persistence
+* {forward}`TauCeti.IsPFD.isQTame`: over a ring with the strong rank condition (for instance a
+  field), every pointwise finitely generated module is $`q`-tame.
+* {forward}`TauCeti.rankInv_sigma`: ranks are additive over coproducts. The coproduct of persistence
   modules is computed pointwise, its structure maps are the direct sums of the structure maps of
   the summands, and the rank of a direct sum of maps with free ranges is the sum of the ranks.
 
 The definitions are stated over any ring; the usual setting is a field, which is a special case.
-Over a field `𝕜`, `IsPFD` says that every `V_t` is finite-dimensional, and `rankInv V s t` is the
-dimension of the image of `V_s → V_t`, with infinite dimensions collapsed to `⊤`: it counts the
-features present at `s` that survive to `t`, and persistence diagrams are built from it. For
-field-valued modules, `q`-tameness is the finiteness condition under which
-Chazal–de Silva–Glisse–Oudot define the persistence diagram.
+Over a field $`\mathbb{k}`, {forward (full := TauCeti.IsPFD)}`IsPFD` says that every $`V_t` is
+finite-dimensional, and $`\operatorname{rankInv}(V, s, t)` is the dimension of the image of
+$`V_s \to V_t`, with infinite dimensions collapsed to {lean}`(⊤ : ℕ∞)`: it counts the features
+present at $`s` that survive to $`t`, and persistence diagrams are built from it. For field-valued
+modules, $`q`-tameness is the finiteness condition under which Chazal–de Silva–Glisse–Oudot define
+the persistence diagram.
 -/
 
 public section
@@ -77,19 +85,20 @@ universe u
 
 variable (R : Type u) [Ring R]
 
-/-- A real-indexed persistence module over `R`: a functor from the real line, as a preorder
-category, to modules over `R`. -/
+/-- A real-indexed persistence module over {lean}`R`: a functor from the real line, as a preorder
+category, to modules over {lean}`R`. -/
 abbrev PersistenceModule := ℝ ⥤ ModuleCat.{0} R
 
 variable {R}
 
-/-- A persistence module is pointwise finitely generated when every `V_t` is a finite `R`-module.
-Over a field this says that every `V_t` is finite-dimensional (pointwise finite-dimensional). -/
+/-- A persistence module is pointwise finitely generated when every $`V_t` is a finite
+{lean}`R`-module. Over a field this says that every $`V_t` is finite-dimensional (pointwise
+finite-dimensional). -/
 def IsPFD (V : PersistenceModule R) : Prop :=
   ∀ t, Module.Finite R (V.obj t)
 
-/-- A finite set `A` is a critical set for `V` if the structure map from `s` to `t` is an
-isomorphism whenever `(s, t]` avoids `A`. The set need not be minimal. -/
+/-- A finite set {lean}`A` is a critical set for {lean}`V` if the structure map from $`s` to $`t` is
+an isomorphism whenever $`(s, t]` avoids {lean}`A`. The set need not be minimal. -/
 def PersistenceModule.IsCriticalSet (V : PersistenceModule R) (A : Finset ℝ) : Prop :=
   ∀ s t (h : s ≤ t), (∀ a ∈ A, a ∉ Set.Ioc s t) → IsIso (V.map (homOfLE h))
 
@@ -98,8 +107,8 @@ theorem PersistenceModule.isCriticalSet_iff {V : PersistenceModule R} {A : Finse
     V.IsCriticalSet A ↔ ∀ s t (h : s ≤ t), (∀ a ∈ A, a ∉ Set.Ioc s t) →
       IsIso (V.map (homOfLE h)) := Iff.rfl
 
-/-- A persistence module is of **finite type** if each fiber is finitely generated and
-the structure maps are isomorphisms across every interval `(s, t]` avoiding some fixed
+/-- A persistence module is of *finite type* if each fiber is finitely generated and
+the structure maps are isomorphisms across every interval $`(s, t]` avoiding some fixed
 finite set of critical parameters. -/
 def PersistenceModule.IsFiniteType (V : PersistenceModule R) : Prop :=
   IsPFD V ∧ ∃ A, V.IsCriticalSet A
@@ -108,30 +117,30 @@ def PersistenceModule.IsFiniteType (V : PersistenceModule R) : Prop :=
 theorem PersistenceModule.isFiniteType_iff {V : PersistenceModule R} :
     V.IsFiniteType ↔ IsPFD V ∧ ∃ A, V.IsCriticalSet A := Iff.rfl
 
-/-- The rank invariant: `rankInv V s t` is the rank of the structure map `V_s → V_t` in `ℕ∞`
-(an infinite rank is `⊤`) when `s ≤ t`, and `0` when `t < s`. -/
+/-- The rank invariant: {lean}`rankInv V s t` is the rank of the structure map $`V_s \to V_t` in
+{lean}`ℕ∞` (an infinite rank is {lean}`(⊤ : ℕ∞)`) when $`s \le t`, and $`0` when $`t < s`. -/
 def rankInv (V : PersistenceModule R) (s t : ℝ) : ℕ∞ :=
   if h : s ≤ t then Cardinal.toENat (V.map (homOfLE h)).hom.rank else 0
 
-/-- A persistence module is `q`-tame when every structure map across a positive gap has finite
+/-- A persistence module is $`q`-tame when every structure map across a positive gap has finite
 rank. -/
 def IsQTame (V : PersistenceModule R) : Prop :=
   ∀ s t, s < t → rankInv V s t < ⊤
 
 variable {V W : PersistenceModule R} {s s' t t' : ℝ}
 
-/-- Unfolding `IsPFD`. -/
+/-- Unfolding {name}`IsPFD`. -/
 theorem isPFD_iff : IsPFD V ↔ ∀ t, Module.Finite R (V.obj t) := Iff.rfl
 
-/-- Unfolding `rankInv`. -/
+/-- Unfolding {name}`rankInv`. -/
 theorem rankInv_def (V : PersistenceModule R) (s t : ℝ) :
     rankInv V s t =
       if h : s ≤ t then Cardinal.toENat (V.map (homOfLE h)).hom.rank else 0 := (rfl)
 
-/-- Unfolding `IsQTame`. -/
+/-- Unfolding {name}`IsQTame`. -/
 theorem isQTame_iff : IsQTame V ↔ ∀ s t, s < t → rankInv V s t < ⊤ := Iff.rfl
 
-/-- For `s ≤ t`, the rank invariant is the rank of the structure map `V_s → V_t`. -/
+/-- For $`s \le t`, the rank invariant is the rank of the structure map $`V_s \to V_t`. -/
 theorem rankInv_of_le (V : PersistenceModule R) (h : s ≤ t) :
     rankInv V s t = Cardinal.toENat (V.map (homOfLE h)).hom.rank := by
   simp [rankInv_def, h]
@@ -141,7 +150,7 @@ theorem rankInv_of_le (V : PersistenceModule R) (h : s ≤ t) :
 theorem rankInv_eq_zero_of_gt (V : PersistenceModule R) (h : t < s) : rankInv V s t = 0 := by
   simp [rankInv_def, h.not_ge]
 
-/-- On the diagonal, the rank invariant is the rank of `V_t`. -/
+/-- On the diagonal, the rank invariant is the rank of $`V_t`. -/
 @[simp]
 theorem rankInv_self (V : PersistenceModule R) (t : ℝ) :
     rankInv V t t = Cardinal.toENat (Module.rank R (V.obj t)) :=
@@ -165,7 +174,7 @@ theorem rankInv_le_rank_obj_right (V : PersistenceModule R) (s t : ℝ) :
   · exact OrderHomClass.mono _ (LinearMap.rank_le_range _)
   · exact zero_le
 
-/-- The structure map across `r ≤ s ≤ t` is the composite of the two shorter structure maps,
+/-- The structure map across $`r \le s \le t` is the composite of the two shorter structure maps,
 as linear maps. -/
 private theorem hom_map_homOfLE_trans (V : PersistenceModule R) {r : ℝ} (hrs : r ≤ s)
     (hst : s ≤ t) :
@@ -173,22 +182,22 @@ private theorem hom_map_homOfLE_trans (V : PersistenceModule R) {r : ℝ} (hrs :
       (V.map (homOfLE hst)).hom ∘ₗ (V.map (homOfLE hrs)).hom := by
   simp [← ModuleCat.hom_comp, ← V.map_comp]
 
-/-- Lowering the first index can only lower the rank invariant: for `s' ≤ s ≤ t`, the map
-`V_{s'} → V_t` factors through `V_s → V_t`. -/
+/-- Lowering the first index can only lower the rank invariant: for $`s' \le s \le t`, the map
+$`V_{s'} \to V_t` factors through $`V_s \to V_t`. -/
 theorem rankInv_le_rankInv_left (V : PersistenceModule R) (hs : s' ≤ s) (hst : s ≤ t) :
     rankInv V s' t ≤ rankInv V s t := by
   rw [rankInv_of_le V (hs.trans hst), rankInv_of_le V hst, hom_map_homOfLE_trans V hs hst]
   exact OrderHomClass.mono _ (LinearMap.rank_comp_le_left _ _)
 
-/-- Raising the second index can only lower the rank invariant: for `s ≤ t ≤ t'`, the map
-`V_s → V_{t'}` factors through `V_s → V_t`. -/
+/-- Raising the second index can only lower the rank invariant: for $`s \le t \le t'`, the map
+$`V_s \to V_{t'}` factors through $`V_s \to V_t`. -/
 theorem rankInv_le_rankInv_right (V : PersistenceModule R) (hst : s ≤ t) (ht : t ≤ t') :
     rankInv V s t' ≤ rankInv V s t := by
   rw [rankInv_of_le V (hst.trans ht), rankInv_of_le V hst, hom_map_homOfLE_trans V hst ht]
   exact OrderHomClass.mono _ (LinearMap.rank_comp_le_right _ _)
 
-/-- Ranks are monotone: `rankInv V s' t' ≤ rankInv V s t` for `s' ≤ s ≤ t ≤ t'`, since the map
-`V_{s'} → V_{t'}` factors through `V_s → V_t`. -/
+/-- Ranks are monotone: {lean}`rankInv V s' t' ≤ rankInv V s t` for $`s' \le s \le t \le t'`, since
+the map $`V_{s'} \to V_{t'}` factors through $`V_s \to V_t`. -/
 theorem rankInv_le_rankInv (V : PersistenceModule R) (hs : s' ≤ s) (hst : s ≤ t)
     (ht : t ≤ t') : rankInv V s' t' ≤ rankInv V s t :=
   (rankInv_le_rankInv_left V hs (hst.trans ht)).trans (rankInv_le_rankInv_right V hst ht)
@@ -202,7 +211,7 @@ theorem IsPFD.rankInv_lt_top [StrongRankCondition R] (hV : IsPFD V) (s t : ℝ) 
     (Cardinal.toENat_lt_top.2 (Module.rank_lt_aleph0 R (V.obj s)))
 
 /-- Over a ring with the strong rank condition (for instance a field), every pointwise finitely
-generated persistence module is `q`-tame. -/
+generated persistence module is $`q`-tame. -/
 theorem IsPFD.isQTame [StrongRankCondition R] (hV : IsPFD V) : IsQTame V :=
   fun s t _ => hV.rankInv_lt_top s t
 
@@ -210,9 +219,9 @@ section Coproduct
 
 variable {ι : Type}
 
-/-- The structure map `V_s → V_t` of a coproduct of persistence modules has the rank of the direct
-sum of the structure maps of the summands: evaluation identifies `(∐ F)_u` with `⨁ j, (F j)_u`
-for every `u`, and these identifications carry the one map to the other. -/
+/-- The structure map $`V_s \to V_t` of a coproduct of persistence modules has the rank of the
+direct sum of the structure maps of the summands: evaluation identifies $`(\coprod F)_u` with
+$`\bigoplus j, (F j)_u` for every $`u`, and these identifications carry the one map to the other. -/
 private theorem rank_map_sigma (F : ι → PersistenceModule R) (h : s ≤ t) :
     ((∐ F).map (homOfLE h)).hom.rank =
       (lmap fun j ↦ ((F j).map (homOfLE h)).hom).rank := by
@@ -229,7 +238,7 @@ private theorem rank_map_sigma (F : ι → PersistenceModule R) (h : s ≤ t) :
     ModuleCat.hom_comp, ModuleCat.hom_comp]
   exact (LinearMap.rank_equiv_comp_comp (e s).symm.toLinearEquiv (e t).toLinearEquiv _).symm
 
-/-- **Ranks are additive over coproducts.** The rank invariant of a coproduct of persistence
+/-- *Ranks are additive over coproducts.* The rank invariant of a coproduct of persistence
 modules is the sum of the ranks of the structure maps of the summands, when each of these maps has
 a free range (automatic over a field). -/
 theorem rankInv_sigma [StrongRankCondition R] (F : ι → PersistenceModule R) (h : s ≤ t)
@@ -257,12 +266,12 @@ theorem rankInv_congr (e : V ≅ W) (s t : ℝ) : rankInv V s t = rankInv W s t 
     simp [← ModuleCat.hom_comp]
   · rfl
 
-/-- Pointwise finite generation (`IsPFD`) is invariant under isomorphism. -/
+/-- Pointwise finite generation ({name}`IsPFD`) is invariant under isomorphism. -/
 theorem isPFD_congr (e : V ≅ W) : IsPFD V ↔ IsPFD W :=
   ⟨fun hV t => (hV t).equiv (e.app t).toLinearEquiv,
     fun hW t => (hW t).equiv (e.app t).symm.toLinearEquiv⟩
 
-/-- `q`-tameness is invariant under isomorphism. -/
+/-- $`q`-tameness is invariant under isomorphism. -/
 theorem isQTame_congr (e : V ≅ W) : IsQTame V ↔ IsQTame W := by
   simp only [isQTame_iff, e.rankInv_congr]
 

@@ -7,26 +7,29 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory.Pseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions of quasicategories
 
-An adjunction of quasicategories is an adjunction `F ⊣ G` in Mathlib's bicategory
-`SSet.QCat.bicategory`. It induces an adjunction of homotopy categories: the image of the
-adjunction under the homotopy category `2`-functor `SSet.QCat.homotopyCategoryPseudofunctor`,
+An adjunction of quasicategories is an adjunction $`F \dashv G` in Mathlib's bicategory
+{name}`SSet.QCat.bicategory`. It induces an adjunction of homotopy categories: the image of the
+adjunction under the homotopy category $`2`-functor {name}`SSet.QCat.homotopyCategoryPseudofunctor`,
 whose unit and counit are induced by the unit and counit of the adjunction of quasicategories.
 
 ## Main declarations
 
-* `CategoryTheory.Bicategory.Adjunction.mapHomotopyCategory`: the adjunction of homotopy
+* {forward}`CategoryTheory.Bicategory.Adjunction.mapHomotopyCategory`: the adjunction of homotopy
   categories induced by an adjunction of quasicategories.
-* `CategoryTheory.Bicategory.Adjunction.mapHomotopyCategory_unit`,
-  `CategoryTheory.Bicategory.Adjunction.mapHomotopyCategory_counit`: its unit and counit.
+* {forward}`CategoryTheory.Bicategory.Adjunction.mapHomotopyCategory_unit`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.mapHomotopyCategory_counit`: its unit and counit.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Annals of Mathematics Studies 170 (2009), §5.2.2.
-* E. Riehl and D. Verity, *The 2-category theory of quasi-categories*, Adv. Math. 280 (2015),
+* J. Lurie, _Higher Topos Theory_, Annals of Mathematics Studies 170 (2009), §5.2.2.
+* E. Riehl and D. Verity, _The 2-category theory of quasi-categories_, Adv. Math. 280 (2015),
   549–642.
 -/
 

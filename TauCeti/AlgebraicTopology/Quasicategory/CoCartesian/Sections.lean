@@ -8,30 +8,34 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CoCartesian sections
 
-The section category used in the coCartesian dual of Lurie's *Higher Topos Theory*,
-Corollary 3.3.3.2, is the full subcategory of `SSet.coherentSections p` spanned by sections
-carrying base edges to `SSet.Edge.IsCoCartesian` edges over `p`.
+The section category used in the coCartesian dual of Lurie's _Higher Topos Theory_, Corollary
+3.3.3.2, is the full subcategory of {forward_lean}`SSet.coherentSections p` spanned by sections
+carrying base edges to {name}`SSet.Edge.IsCoCartesian` edges over $`p`.
 
 ## Main declarations
 
-* `SSet.coCartesianSections` constructs that subcategory using `SSet.fullEnhancedSubcategory`.
-* `SSet.mem_coCartesianSections_obj_iff` tests a family over the base at each parameter vertex,
-  using `SSet.ihomOver.objEquiv` and Mathlib's `SSet.stdSimplex.map`.
-* `SSet.le_coCartesianSections_iff` and `SSet.range_le_coCartesianSections_iff` characterize
-  subcomplex containment and factorization through the inclusion by testing vertices.
-* The inclusion is fully faithful by `SSet.IsFullyFaithful.fullEnhancedSubcategory_ι` and is
+* {forward}`SSet.coCartesianSections` constructs that subcategory using
+  {name}`SSet.fullEnhancedSubcategory`.
+* {forward}`SSet.mem_coCartesianSections_obj_iff` tests a family over the base at each parameter
+  vertex, using {name}`SSet.ihomOver.objEquiv` and Mathlib's {lean}`SSet.stdSimplex.map`.
+* {forward}`SSet.le_coCartesianSections_iff` and {forward}`SSet.range_le_coCartesianSections_iff`
+  characterize subcomplex containment and factorization through the inclusion by testing vertices.
+* The inclusion is fully faithful by {name}`SSet.IsFullyFaithful.fullEnhancedSubcategory_ι` and is
   an inner fibration by the corresponding full-subcategory instance.
-* `SSet.coCartesianSections.quasicategory` gives the quasicategory for an inner fibration, and
-  `SSet.coCartesianSections.isTerminalId` identifies the section category of the identity as
-  terminal.
+* {forward}`SSet.coCartesianSections.quasicategory` gives the quasicategory for an inner fibration,
+  and {forward}`SSet.coCartesianSections.isTerminalId` identifies the section category of the
+  identity as terminal.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Corollary 3.3.3.2 (coCartesian dual).
+* J. Lurie, _Higher Topos Theory_, Corollary 3.3.3.2 (coCartesian dual).
 -/
 
 public section
@@ -44,8 +48,9 @@ universe u
 
 variable {E B : SSet.{u}} (p : E ⟶ B)
 
-/-- The full subcomplex of sections of `p` which send all edges of `B` to edges
-coCartesian over `p`, as in the coCartesian dual of *Higher Topos Theory*, Corollary 3.3.3.2. -/
+/-- The full subcomplex of sections of {lean}`p` which send all edges of {lean}`B` to edges
+coCartesian over {lean}`p`, as in the coCartesian dual of _Higher Topos Theory_, Corollary 3.3.3.2.
+-/
 def coCartesianSections : (coherentSections p : SSet).Subcomplex :=
   (coherentSections p : SSet).fullEnhancedSubcategory fun s ↦
     ∀ ⦃x y : B _⦋0⦌⦄ (e : Edge x y), (e.map (ihomOver.obj₀Equiv s).val).IsCoCartesian p
@@ -86,7 +91,7 @@ variable {p} in
 /-- A subcomplex of coherent sections lies in the coCartesian section complex exactly when
 each of its vertices represents a section that sends base edges to coCartesian edges.
 Use this as an explicit rewrite to switch from the subcomplex order to a vertexwise condition.
-The simp rule for map factorization is `range_le_coCartesianSections_iff`. -/
+The simp rule for map factorization is {forward}`range_le_coCartesianSections_iff`. -/
 lemma le_coCartesianSections_iff (A : (coherentSections p : SSet).Subcomplex) :
     A ≤ coCartesianSections p ↔ ∀ s ∈ A.obj (op ⦋0⦌),
       ∀ ⦃x y : B _⦋0⦌⦄ (e : Edge x y), (e.map (ihomOver.obj₀Equiv s).val).IsCoCartesian p := by
@@ -118,7 +123,7 @@ instance isFullyFaithful_ι : IsFullyFaithful (coCartesianSections p).ι :=
 instance innerFibration_ι : InnerFibration (coCartesianSections p).ι :=
   inferInstanceAs (InnerFibration ((coherentSections p : SSet).fullEnhancedSubcategory _).ι)
 
-/-- The vertices of the coCartesian section complex are the coCartesian sections of `p`. -/
+/-- The vertices of the coCartesian section complex are the coCartesian sections of {lean}`p`. -/
 def obj₀Equiv :
     (coCartesianSections p).obj (op ⦋0⦌) ≃
       {s : {g : B ⟶ E // g ≫ p = 𝟙 B} //
@@ -142,7 +147,7 @@ lemma obj₀Equiv_symm_apply_val
     ((obj₀Equiv p).symm s).val = ihomOver.obj₀Equiv.symm s.val :=
   fullEnhancedSubcategory.verticesEquiv_symm_apply_coe _ _
 
-/-- If `p` is an inner fibration, its coCartesian sections form a quasicategory. -/
+/-- If {lean}`p` is an inner fibration, its coCartesian sections form a quasicategory. -/
 instance quasicategory [InnerFibration p] : Quasicategory (coCartesianSections p : SSet) :=
   inferInstanceAs (Quasicategory ((coherentSections p : SSet).fullEnhancedSubcategory _ : SSet))
 

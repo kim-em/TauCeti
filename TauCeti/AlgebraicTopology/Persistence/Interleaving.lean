@@ -8,52 +8,60 @@ module
 public import TauCeti.AlgebraicTopology.Persistence.Interval
 public import Mathlib.Basic.ENNReal.Operations
 public import Mathlib.Basic.ENNReal.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interleavings of persistence modules and the interleaving distance
 
-For `ε ≥ 0`, an `ε`-interleaving of two persistence modules `V` and `W` consists of families of
-maps `φ_t : V_t → W_{t+ε}` and `ψ_t : W_t → V_{t+ε}`, natural in `t`, whose composites
-`V_t → W_{t+ε} → V_{t+2ε}` and `W_t → V_{t+ε} → W_{t+2ε}` are the structure maps of `V` and `W`
-(Oudot, *Persistence Theory*, Def 3.3, p. 52). The interleaving distance is the infimum of the `ε`
-admitting an interleaving, valued in `ℝ≥0∞` and `⊤` when there is none. It is the distance in
-which the stability theorems of persistence are stated: sublevel modules of functions at uniform
-distance `δ` are `δ`-interleaved, and the isometry theorem identifies the interleaving distance of
-`q`-tame modules with the bottleneck distance of their persistence diagrams
-(Chazal–de Silva–Glisse–Oudot, *The Structure and Stability of Persistence Modules*).
+For $`\varepsilon \ge 0`, an $`\varepsilon`-interleaving of two persistence modules $`V` and $`W`
+consists of families of maps $`\varphi_t : V_t \to W_{t+\varepsilon}` and
+$`\psi_t : W_t \to V_{t+\varepsilon}`, natural in $`t`, whose composites
+$`V_t \to W_{t+\varepsilon} \to V_{t+2\varepsilon}` and
+$`W_t \to V_{t+\varepsilon} \to W_{t+2\varepsilon}` are the structure maps of $`V` and $`W` (Oudot,
+_Persistence Theory_, Def 3.3, p. 52). The interleaving distance is the infimum of the
+$`\varepsilon` admitting an interleaving, valued in $`\mathbb{R}\ge0\infty` and
+{lean}`(⊤ : ENNReal)` when there is none. It is the distance in which the stability theorems of
+persistence are stated: sublevel modules of functions at uniform distance $`\delta` are
+$`\delta`-interleaved, and the isometry theorem identifies the interleaving distance of $`q`-tame
+modules with the bottleneck distance of their persistence diagrams (Chazal–de Silva–Glisse–Oudot,
+_The Structure and Stability of Persistence Modules_).
 
-The maps are stated pointwise, indexed by `t + ε`, so that no equality of objects of `ℝ` such as
-`t + ε + ε = t + 2ε` is needed; composing interleavings inserts structure maps between indices
-that are equal but not definitionally so.
+The maps are stated pointwise, indexed by $`t + \varepsilon`, so that no equality of objects of
+$`\mathbb{R}` such as $`t + \varepsilon + \varepsilon = t + 2\varepsilon` is needed; composing
+interleavings inserts structure maps between indices that are equal but not definitionally so.
 
 ## Main definitions
 
-* `TauCeti.Interleaving V W ε`: the data of an `ε`-interleaving.
-* `TauCeti.IsInterleaved V W ε`: `V` and `W` are `ε`-interleaved.
-* `TauCeti.interleavingDist V W`: the interleaving distance.
+* {forward}`TauCeti.Interleaving` of $`V` and $`W`: the data of an $`\varepsilon`-interleaving.
+* {forward}`TauCeti.IsInterleaved` of $`V`, $`W` and $`\varepsilon`:
+  $`V` and $`W` are $`\varepsilon`-interleaved.
+* {forward}`TauCeti.interleavingDist` of $`V` and $`W`: the interleaving distance.
 
 ## Main results
 
-* `TauCeti.Interleaving.trans`: an `ε`-interleaving of `U` and `V` and a `δ`-interleaving of `V`
-  and `W` compose to an `(ε + δ)`-interleaving of `U` and `W`
-  (Chazal–de Silva–Glisse–Oudot, Prop 5.3, p. 82).
-* `TauCeti.Interleaving.ofMonotone`: two monotone families `F`, `G` in a preorder with
-  `F t ≤ G (t + ε)` and `G t ≤ F (t + ε)` give, after any functor to modules, `ε`-interleaved
-  persistence modules; this is how filtrations that are nested up to a shift become interleaved.
-* `TauCeti.isInterleaved_zero_iff`: two modules are `0`-interleaved if and only if they are
-  isomorphic.
-* `TauCeti.interleavingDist_triangle`, `TauCeti.interleavingDist_comm`,
-  `TauCeti.interleavingDist_self`: the interleaving distance is an extended pseudometric, and
-  `CategoryTheory.Iso.interleavingDist_congr` makes it invariant under isomorphism.
-* `TauCeti.Interleaving.sigma`, `TauCeti.interleavingDist_sigma_le`: interleavings of the summands
-  of two coproducts assemble into an interleaving of the coproducts, so the interleaving distance
-  of the coproducts is at most the supremum of those of the summands.
-* `TauCeti.isInterleaved_iff_map_eq_zero_of_isZero`: a module is `ε`-interleaved with a zero
-  module if and only if all its structure maps across `2ε` vanish.
-* `TauCeti.interleavingDist_intervalModule_Ico_of_isZero`: over a nontrivial ring, the interval
-  module of `[a, b)` is at interleaving distance `(b - a) / 2` from a zero module, half the length
-  of the bar, while `TauCeti.interleavingDist_intervalModule_Ici_of_isZero` puts the interval
-  module of `[a, ∞)` at distance `⊤` from it.
+* {forward}`TauCeti.Interleaving.trans`: an $`\varepsilon`-interleaving of $`U` and $`V` and a
+  $`\delta`-interleaving of $`V` and $`W` compose to an $`(\varepsilon + \delta)`-interleaving of
+  $`U` and $`W` (Chazal–de Silva–Glisse–Oudot, Prop 5.3, p. 82).
+* {forward}`TauCeti.Interleaving.ofMonotone`: two monotone families $`F`, $`G` in a preorder with
+  $`F t \le G (t + \varepsilon)` and $`G t \le F (t + \varepsilon)` give, after any functor to
+  modules, $`\varepsilon`-interleaved persistence modules; this is how filtrations that are nested
+  up to a shift become interleaved.
+* {forward}`TauCeti.isInterleaved_zero_iff`: two modules are $`0`-interleaved if and only if they
+  are isomorphic.
+* {forward}`TauCeti.interleavingDist_triangle`, {forward}`TauCeti.interleavingDist_comm`,
+  {forward}`TauCeti.interleavingDist_self`: the interleaving distance is an extended pseudometric,
+  and {forward}`CategoryTheory.Iso.interleavingDist_congr` makes it invariant under isomorphism.
+* {forward}`TauCeti.Interleaving.sigma`, {forward}`TauCeti.interleavingDist_sigma_le`: interleavings
+  of the summands of two coproducts assemble into an interleaving of the coproducts, so the
+  interleaving distance of the coproducts is at most the supremum of those of the summands.
+* {forward}`TauCeti.isInterleaved_iff_map_eq_zero_of_isZero`: a module is $`\varepsilon`-interleaved
+  with a zero module if and only if all its structure maps across $`2\varepsilon` vanish.
+* {forward}`TauCeti.interleavingDist_intervalModule_Ico_of_isZero`: over a nontrivial ring, the
+  interval module of $`[a, b)` is at interleaving distance $`(b - a) / 2` from a zero module, half
+  the length of the bar, while {forward}`TauCeti.interleavingDist_intervalModule_Ici_of_isZero` puts
+  the interval module of $`[a, \infty)` at distance {lean}`(⊤ : ENNReal)` from it.
 -/
 
 public section
@@ -67,35 +75,41 @@ namespace TauCeti
 
 variable {R : Type*} [Ring R]
 
-/-- An `ε`-interleaving of the persistence modules `V` and `W`: maps `φ t : V_t → W_{t+ε}` and
-`ψ t : W_t → V_{t+ε}`, natural in `t`, such that `ψ (t + ε) ∘ φ t` is the structure map
-`V_t → V_{t+ε+ε}` and `φ (t + ε) ∘ ψ t` is the structure map `W_t → W_{t+ε+ε}`. -/
+/-- An {lean}`ε`-interleaving of the persistence modules {lean}`V` and {lean}`W`: maps
+$`\varphi t : V_t \to W_{t+\varepsilon}` and $`\psi t : W_t \to V_{t+\varepsilon}`, natural in $`t`,
+such that $`\psi (t + \varepsilon) \circ \varphi t` is the structure map
+$`V_t \to V_{t+\varepsilon+\varepsilon}` and $`\varphi (t + \varepsilon) \circ \psi t` is the
+structure map $`W_t \to W_{t+\varepsilon+\varepsilon}`. -/
 @[ext]
 structure Interleaving (V W : PersistenceModule R) (ε : ℝ≥0) where
-  /-- The maps `V_t → W_{t+ε}`. -/
+  /-- The maps $`V_t \to W_{t+\varepsilon}`. -/
   φ (t : ℝ) : V.obj t ⟶ W.obj (t + ε)
-  /-- The maps `W_t → V_{t+ε}`. -/
+  /-- The maps $`W_t \to V_{t+\varepsilon}`. -/
   ψ (t : ℝ) : W.obj t ⟶ V.obj (t + ε)
-  /-- The maps `φ` are natural in `t`. -/
+  /-- The maps {name (full := TauCeti.Interleaving.φ)}`φ` are natural in {lean}`t`. -/
   map_comp_φ {s t : ℝ} (f : s ⟶ t) :
     V.map f ≫ φ t = φ s ≫ W.map (homOfLE (by simpa using leOfHom f))
-  /-- The maps `ψ` are natural in `t`. -/
+  /-- The maps {name (full := TauCeti.Interleaving.ψ)}`ψ` are natural in {lean}`t`. -/
   map_comp_ψ {s t : ℝ} (f : s ⟶ t) :
     W.map f ≫ ψ t = ψ s ≫ V.map (homOfLE (by simpa using leOfHom f))
-  /-- Going from `V` to `W` and back is the structure map of `V` across `2ε`. -/
+  /-- Going from {lean}`V` to {lean}`W` and back is the structure map of {lean}`V` across
+  $`2\varepsilon`. -/
   φ_comp_ψ (t : ℝ) : φ t ≫ ψ (t + ε) = V.map (homOfLE (by simp [add_assoc]))
-  /-- Going from `W` to `V` and back is the structure map of `W` across `2ε`. -/
+  /-- Going from {lean}`W` to {lean}`V` and back is the structure map of {lean}`W` across
+  $`2\varepsilon`. -/
   ψ_comp_φ (t : ℝ) : ψ t ≫ φ (t + ε) = W.map (homOfLE (by simp [add_assoc]))
 
 attribute [reassoc] Interleaving.map_comp_φ Interleaving.map_comp_ψ Interleaving.φ_comp_ψ
   Interleaving.ψ_comp_φ
 
-/-- Two persistence modules are `ε`-interleaved when an `ε`-interleaving of them exists. -/
+/-- Two persistence modules are {lean}`ε`-interleaved when an {lean}`ε`-interleaving of them exists.
+-/
 def IsInterleaved (V W : PersistenceModule R) (ε : ℝ≥0) : Prop :=
   Nonempty (Interleaving V W ε)
 
-/-- The interleaving distance: the infimum of the `ε` for which `V` and `W` are `ε`-interleaved,
-and `⊤` when they are `ε`-interleaved for no `ε`. -/
+/-- The interleaving distance: the infimum of the $`\varepsilon` for which {lean}`V` and {lean}`W`
+are $`\varepsilon`-interleaved, and {lean}`(⊤ : ENNReal)` when they are $`\varepsilon`-interleaved
+for no $`\varepsilon`. -/
 def interleavingDist (V W : PersistenceModule R) : ℝ≥0∞ :=
   ⨅ (ε : ℝ≥0) (_ : IsInterleaved V W ε), (ε : ℝ≥0∞)
 
@@ -103,7 +117,8 @@ variable {U V W : PersistenceModule R} {ε δ : ℝ≥0}
 
 namespace Interleaving
 
-/-- The `ε`-interleaving of `W` and `V` obtained by exchanging the two families of maps. -/
+/-- The {lean}`ε`-interleaving of {lean}`W` and {lean}`V` obtained by exchanging the two families of
+maps. -/
 @[expose, simps]
 def symm (I : Interleaving V W ε) : Interleaving W V ε where
   φ := I.ψ
@@ -113,8 +128,8 @@ def symm (I : Interleaving V W ε) : Interleaving W V ε where
   φ_comp_ψ := I.ψ_comp_φ
   ψ_comp_φ := I.φ_comp_ψ
 
-/-- An isomorphism of persistence modules is a `0`-interleaving: its components, followed by the
-identifications `W_t → W_{t+0}` and `V_t → V_{t+0}`. -/
+/-- An isomorphism of persistence modules is a $`0`-interleaving: its components, followed by the
+identifications $`W_t \to W_{t+0}` and $`V_t \to V_{t+0}`. -/
 @[expose, simps]
 def ofIso (e : V ≅ W) : Interleaving V W 0 where
   φ t := e.hom.app t ≫ W.map (homOfLE (by rw [NNReal.coe_zero, add_zero]))
@@ -136,8 +151,8 @@ def ofIso (e : V ≅ W) : Interleaving V W 0 where
       ← Functor.map_comp]
     congr 1
 
-/-- An `ε`-interleaving is a `δ`-interleaving for every `δ ≥ ε`: follow each map by the structure
-map across `δ - ε`. -/
+/-- An {lean}`ε`-interleaving is a {lean}`δ`-interleaving for every $`\delta \ge \varepsilon`:
+follow each map by the structure map across $`\delta - \varepsilon`. -/
 @[expose, simps]
 def mono (I : Interleaving V W ε) (h : ε ≤ δ) : Interleaving V W δ where
   φ t := I.φ t ≫ W.map (homOfLE (by have := NNReal.coe_le_coe.2 h; linarith))
@@ -153,9 +168,10 @@ def mono (I : Interleaving V W ε) (h : ε ≤ δ) : Interleaving V W δ where
     simp only [Category.assoc, I.map_comp_φ_assoc, I.ψ_comp_φ_assoc, ← Functor.map_comp,
       homOfLE_comp]
 
-/-- **Composition of interleavings.** An `ε`-interleaving of `U` and `V` and a `δ`-interleaving of
-`V` and `W` compose to an `(ε + δ)`-interleaving of `U` and `W`
-(Chazal–de Silva–Glisse–Oudot, Prop 5.3, p. 82). -/
+/-- *Composition of interleavings.* An {lean}`ε`-interleaving of {lean}`U` and {lean}`V` and a
+{lean}`δ`-interleaving of {lean}`V` and {lean}`W` compose to an
+$`(\varepsilon + \delta)`-interleaving of {lean}`U` and {lean}`W` (Chazal–de Silva–Glisse–Oudot,
+Prop 5.3, p. 82). -/
 @[expose, simps]
 def trans (I : Interleaving U V ε) (J : Interleaving V W δ) : Interleaving U W (ε + δ) where
   φ t := I.φ t ≫ J.φ (t + ε) ≫ W.map (homOfLE (le_of_eq (by push_cast; ring)))
@@ -175,8 +191,8 @@ def trans (I : Interleaving U V ε) (J : Interleaving V W δ) : Interleaving U W
     simp only [Category.assoc, I.map_comp_φ_assoc, I.ψ_comp_φ_assoc,
       homOfLE_comp, J.map_comp_φ_assoc, J.ψ_comp_φ_assoc, ← Functor.map_comp]
 
-/-- A `0`-interleaving yields an isomorphism: its maps, followed by the identifications
-`W_{t+0} → W_t` and `V_{t+0} → V_t`, are mutually inverse natural transformations. -/
+/-- A $`0`-interleaving yields an isomorphism: its maps, followed by the identifications
+$`W_{t+0} \to W_t` and $`V_{t+0} \to V_t`, are mutually inverse natural transformations. -/
 @[expose, simps]
 def isoOfZero (I : Interleaving V W 0) : V ≅ W where
   hom :=
@@ -201,10 +217,11 @@ def isoOfZero (I : Interleaving V W 0) : V ≅ W where
       I.ψ_comp_φ_assoc, ← Functor.map_comp, homOfLE_comp, homOfLE_refl,
       CategoryTheory.Functor.map_id]
 
-/-- **Interleaved filtrations.** Let `F` and `G` be monotone families in a preorder `P` with
-`F t ≤ G (t + ε)` and `G t ≤ F (t + ε)` for every `t`. For every functor `K` from `P` to modules,
-the persistence modules `t ↦ K (F t)` and `t ↦ K (G t)` are `ε`-interleaved by the images under
-`K` of these comparisons. -/
+/-- *Interleaved filtrations.* Let {lean}`F` and {lean}`G` be monotone families in a preorder
+{lean}`P` with $`F t \le G (t + \varepsilon)` and $`G t \le F (t + \varepsilon)` for every $`t`. For
+every functor {lean}`K` from {lean}`P` to modules, the persistence modules
+{lean}`fun t ↦ K.obj (F t)` and {lean}`fun t ↦ K.obj (G t)` are {lean}`ε`-interleaved by the images
+under {lean}`K` of these comparisons. -/
 @[expose, simps]
 def ofMonotone {P : Type*} [Preorder P] (K : P ⥤ ModuleCat.{0} R) {F G : ℝ → P}
     (hF : Monotone F) (hG : Monotone G) (hFG : ∀ t, F t ≤ G (t + ε))
@@ -222,9 +239,9 @@ section Coproduct
 
 variable {ι : Type} {F G : ι → PersistenceModule R}
 
-/-- **Coproducts of interleavings.** Interleavings `I j` of the summands `F j` and `G j`, with a
-common parameter `ε`, give an `ε`-interleaving of the coproducts `∐ F` and `∐ G`, acting summand
-by summand. -/
+/-- *Coproducts of interleavings.* Interleavings $`I(j)` of the summands $`F(j)` and $`G(j)`, with a
+common parameter {lean}`ε`, give an {lean}`ε`-interleaving of the coproducts {lean}`∐ F` and
+{lean}`∐ G`, acting summand by summand. -/
 @[expose, simps]
 def sigma (I : ∀ j, Interleaving (F j) (G j) ε) : Interleaving (∐ F) (∐ G) ε where
   φ t := (sigmaObjIso F t).hom ≫ Limits.Sigma.map (fun j ↦ (I j).φ t) ≫ (sigmaObjIso G (t + ε)).inv
@@ -250,21 +267,21 @@ end Coproduct
 
 end Interleaving
 
-/-- Unfolding `IsInterleaved`. -/
+/-- Unfolding {name}`IsInterleaved`. -/
 theorem isInterleaved_iff : IsInterleaved V W ε ↔ Nonempty (Interleaving V W ε) := Iff.rfl
 
 /-- An interleaving witnesses that two modules are interleaved. -/
 theorem Interleaving.isInterleaved (I : Interleaving V W ε) : IsInterleaved V W ε := ⟨I⟩
 
-/-- Being `ε`-interleaved is symmetric. -/
+/-- Being {lean}`ε`-interleaved is symmetric. -/
 theorem IsInterleaved.symm (h : IsInterleaved V W ε) : IsInterleaved W V ε :=
   h.map Interleaving.symm
 
-/-- Being `ε`-interleaved is symmetric. -/
+/-- Being {lean}`ε`-interleaved is symmetric. -/
 theorem isInterleaved_comm : IsInterleaved V W ε ↔ IsInterleaved W V ε :=
   ⟨IsInterleaved.symm, IsInterleaved.symm⟩
 
-/-- Being `ε`-interleaved is monotone in `ε`. -/
+/-- Being {lean}`ε`-interleaved is monotone in {lean}`ε`. -/
 theorem IsInterleaved.mono (h : IsInterleaved V W ε) (hεδ : ε ≤ δ) : IsInterleaved V W δ :=
   h.map (·.mono hεδ)
 
@@ -274,17 +291,17 @@ theorem IsInterleaved.trans (h₁ : IsInterleaved U V ε) (h₂ : IsInterleaved 
   let ⟨I⟩ := h₁
   h₂.map I.trans
 
-/-- Every persistence module is `ε`-interleaved with itself, for every `ε`. -/
+/-- Every persistence module is {lean}`ε`-interleaved with itself, for every {lean}`ε`. -/
 @[simp]
 theorem isInterleaved_self (V : PersistenceModule R) (ε : ℝ≥0) : IsInterleaved V V ε :=
   ((Interleaving.ofIso (Iso.refl V)).mono (zero_le : 0 ≤ ε)).isInterleaved
 
-/-- Two persistence modules are `0`-interleaved if and only if they are isomorphic. -/
+/-- Two persistence modules are $`0`-interleaved if and only if they are isomorphic. -/
 theorem isInterleaved_zero_iff : IsInterleaved V W 0 ↔ Nonempty (V ≅ W) :=
   ⟨Nonempty.map Interleaving.isoOfZero, Nonempty.map Interleaving.ofIso⟩
 
-/-- A module is `ε`-interleaved with a zero module if and only if each of its structure maps
-`V_t → V_{t+ε+ε}` vanishes. -/
+/-- A module is {lean}`ε`-interleaved with a zero module if and only if each of its structure maps
+$`V_t \to V_{t+\varepsilon+\varepsilon}` vanishes. -/
 theorem isInterleaved_iff_map_eq_zero_of_isZero (hW : IsZero W) :
     IsInterleaved V W ε ↔
       ∀ t : ℝ, V.map (homOfLE (by simp [add_assoc] : t ≤ t + ε + ε)) = 0 := by
@@ -309,14 +326,14 @@ theorem le_interleavingDist_iff {r : ℝ≥0∞} :
     r ≤ interleavingDist V W ↔ ∀ ε : ℝ≥0, IsInterleaved V W ε → r ≤ ε :=
   le_iInf₂_iff
 
-/-- The interleaving distance is below `r` exactly when the modules are `ε`-interleaved for some
-`ε < r`. -/
+/-- The interleaving distance is below {lean}`r` exactly when the modules are
+$`\varepsilon`-interleaved for some $`\varepsilon < r`. -/
 theorem interleavingDist_lt_iff {r : ℝ≥0∞} :
     interleavingDist V W < r ↔ ∃ ε : ℝ≥0, IsInterleaved V W ε ∧ (ε : ℝ≥0∞) < r := by
   simp [interleavingDist, iInf_lt_iff]
 
-/-- The interleaving distance is at most `r` exactly when the modules are `ε`-interleaved for every
-`ε > r`. -/
+/-- The interleaving distance is at most {lean}`r` exactly when the modules are
+$`\varepsilon`-interleaved for every $`\varepsilon > r`. -/
 theorem interleavingDist_le_iff {r : ℝ≥0∞} :
     interleavingDist V W ≤ r ↔ ∀ ε : ℝ≥0, r < ε → IsInterleaved V W ε := by
   refine ⟨fun h ε hε => ?_, fun h => le_of_forall_gt fun c hc => ?_⟩
@@ -325,12 +342,13 @@ theorem interleavingDist_le_iff {r : ℝ≥0∞} :
   · obtain ⟨ε, hrε, hεc⟩ := ENNReal.lt_iff_exists_nnreal_btwn.1 hc
     exact (h ε hrε).interleavingDist_le.trans_lt hεc
 
-/-- A `0`-interleaving puts two modules at interleaving distance `0`. -/
+/-- A $`0`-interleaving puts two modules at interleaving distance $`0`. -/
 theorem IsInterleaved.interleavingDist_eq_zero (h : IsInterleaved V W 0) :
     interleavingDist V W = 0 :=
   nonpos_iff_eq_zero.1 <| by simpa using h.interleavingDist_le
 
-/-- The interleaving distance is `⊤` exactly when the modules are `ε`-interleaved for no `ε`. -/
+/-- The interleaving distance is {lean}`(⊤ : ENNReal)` exactly when the modules are
+$`\varepsilon`-interleaved for no $`\varepsilon`. -/
 theorem interleavingDist_eq_top_iff :
     interleavingDist V W = ⊤ ↔ ∀ ε : ℝ≥0, ¬IsInterleaved V W ε := by
   simp [interleavingDist]
@@ -340,12 +358,12 @@ theorem interleavingDist_comm (V W : PersistenceModule R) :
     interleavingDist V W = interleavingDist W V := by
   simp only [interleavingDist, isInterleaved_comm]
 
-/-- Every persistence module is at interleaving distance `0` from itself. -/
+/-- Every persistence module is at interleaving distance $`0` from itself. -/
 @[simp]
 theorem interleavingDist_self (V : PersistenceModule R) : interleavingDist V V = 0 :=
   (isInterleaved_self V 0).interleavingDist_eq_zero
 
-/-- **Triangle inequality** for the interleaving distance
+/-- *Triangle inequality* for the interleaving distance
 (Chazal–de Silva–Glisse–Oudot, Prop 5.3, p. 82). -/
 theorem interleavingDist_triangle (U V W : PersistenceModule R) :
     interleavingDist U W ≤ interleavingDist U V + interleavingDist V W := by
@@ -357,7 +375,8 @@ section Coproduct
 
 variable {ι : Type} {F G : ι → PersistenceModule R}
 
-/-- Coproducts of modules that are `ε`-interleaved summand by summand are `ε`-interleaved. -/
+/-- Coproducts of modules that are {lean}`ε`-interleaved summand by summand are
+{lean}`ε`-interleaved. -/
 theorem IsInterleaved.sigma (h : ∀ j, IsInterleaved (F j) (G j) ε) :
     IsInterleaved (∐ F) (∐ G) ε :=
   (Interleaving.sigma fun j ↦ (h j).some).isInterleaved
@@ -376,8 +395,8 @@ section IntervalModule
 
 variable {R : Type} [Ring R] [Nontrivial R] {I : Set ℝ} {hI : I.OrdConnected}
 
-/-- An interval module over a nontrivial ring is `ε`-interleaved with a zero module if and only if
-no two points of the interval are `2ε` apart. -/
+/-- An interval module over a nontrivial ring is {lean}`ε`-interleaved with a zero module if and
+only if no two points of the interval are $`2\varepsilon` apart. -/
 theorem isInterleaved_intervalModule_iff_of_isZero {W : PersistenceModule R} (hW : IsZero W) :
     IsInterleaved (intervalModule R I hI) W ε ↔ ∀ t ∈ I, t + 2 * ε ∉ I := by
   rw [isInterleaved_iff_map_eq_zero_of_isZero hW]
@@ -387,8 +406,8 @@ theorem isInterleaved_intervalModule_iff_of_isZero {W : PersistenceModule R} (hW
     · exact intervalModule_map_of_notMem_right _ (by rw [add_assoc, ← two_mul]; exact h ht)
     · exact intervalModule_map_of_notMem_left _ ht
 
-/-- The interval module of `[a, b)` over a nontrivial ring is `ε`-interleaved with a zero module
-if and only if the bar has length at most `2ε`. -/
+/-- The interval module of $`[a, b)` over a nontrivial ring is {lean}`ε`-interleaved with a zero
+module if and only if the bar has length at most $`2\varepsilon`. -/
 theorem isInterleaved_intervalModule_Ico_iff_of_isZero {a b : ℝ} {W : PersistenceModule R}
     (hW : IsZero W) :
     IsInterleaved (intervalModule R (Set.Ico a b) Set.ordConnected_Ico) W ε ↔ b - a ≤ 2 * ε := by
@@ -399,8 +418,8 @@ theorem isInterleaved_intervalModule_Ico_iff_of_isZero {a b : ℝ} {W : Persiste
     exact h a ⟨le_rfl, by linarith [not_le.1 hlt]⟩ ⟨by linarith, by linarith [not_le.1 hlt]⟩
   · linarith [ht.1, hε.2]
 
-/-- **The interleaving distance of a bar from zero.** The interval module of `[a, b)` over a
-nontrivial ring is at interleaving distance `(b - a) / 2` from a zero module. -/
+/-- *The interleaving distance of a bar from zero.* The interval module of $`[a, b)` over a
+nontrivial ring is at interleaving distance $`(b - a) / 2` from a zero module. -/
 theorem interleavingDist_intervalModule_Ico_of_isZero {a b : ℝ} {W : PersistenceModule R}
     (hW : IsZero W) :
     interleavingDist (intervalModule R (Set.Ico a b) Set.ordConnected_Ico) W =
@@ -415,8 +434,8 @@ theorem interleavingDist_intervalModule_Ico_of_isZero {a b : ℝ} {W : Persisten
     rw [← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- The interval module of `[a, ∞)` over a nontrivial ring is at interleaving distance `⊤` from a
-zero module: its essential class is never interleaved away. -/
+/-- The interval module of $`[a, \infty)` over a nontrivial ring is at interleaving distance
+{lean}`(⊤ : ENNReal)` from a zero module: its essential class is never interleaved away. -/
 theorem interleavingDist_intervalModule_Ici_of_isZero {a : ℝ} {W : PersistenceModule R}
     (hW : IsZero W) :
     interleavingDist (intervalModule R (Set.Ici a) Set.ordConnected_Ici) W = ⊤ := by
@@ -434,12 +453,12 @@ open TauCeti
 
 variable {R : Type*} [Ring R]
 
-/-- Isomorphic modules are at interleaving distance `0`. -/
+/-- Isomorphic modules are at interleaving distance $`0`. -/
 theorem interleavingDist_eq_zero {V W : PersistenceModule R} (e : V ≅ W) :
     interleavingDist V W = 0 :=
   (isInterleaved_zero_iff.2 ⟨e⟩).interleavingDist_eq_zero
 
-/-- Being `ε`-interleaved is invariant under isomorphism in both arguments. -/
+/-- Being {lean}`ε`-interleaved is invariant under isomorphism in both arguments. -/
 theorem isInterleaved_congr {V W V' W' : PersistenceModule R} {ε : ℝ≥0} (e : V ≅ V')
     (e' : W ≅ W') : IsInterleaved V W ε ↔ IsInterleaved V' W' ε := by
   have key : ∀ {V W V' W' : PersistenceModule R}, (V ≅ V') → (W ≅ W') →

@@ -7,37 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The horn criteria for Cartesian and coCartesian edges
 
-Let `p : X ⟶ S` be a map of simplicial sets and `f : x ⟶ y` an edge of `X`. The edge `f` is
-`p`-Cartesian when the map `X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}` is a trivial fibration. By
-Mathlib's description of the trivial fibrations as the maps lifting against boundary inclusions
-(`SSet.rlp_monomorphisms`), it suffices to solve the lifting problems of `∂Δ[n] ⟶ Δ[n]` against
-this map. By the universal property of the slice, such a problem is an extension problem for maps
-into `X`, over `S`, along `(∂Δ[n] ⋆ Δ[1]) ∪ (Δ[n] ⋆ Λ[1, 1]) ⟶ Δ[n] ⋆ Δ[1]`, where `Λ[1, 1]` is the
-target vertex of `Δ[1]`. Under `Δ[n] ⋆ Δ[1] ≅ Δ[n + 2]` this is the horn inclusion
-`Λ[n + 2, n + 2] ⟶ Δ[n + 2]` (`SSet.join.unionJoinBoundaryHornOneOneIso`), and the final edge of
-the horn, from `n + 1` to `n + 2`, is `f`. So `f` is `p`-Cartesian as soon as the horns
-`Λ[n + 2, n + 2]` whose final edge is `f` lift along `p` over every `(n + 2)`-simplex of `S`
-(HTT Remark 2.4.1.4). Reversing simplices through `SSet.horn.opIso` gives the dual criterion for
-coCartesian edges, with the horns `Λ[n + 2, 0]` whose initial edge is `f`.
+Let $`p : X \longrightarrow S` be a map of simplicial sets and $`f : x \longrightarrow y` an edge of
+$`X`. The edge $`f` is $`p`-Cartesian when the map
+$`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}` is a trivial fibration. By Mathlib's
+description of the trivial fibrations as the maps lifting against boundary inclusions
+({name}`SSet.rlp_monomorphisms`), it suffices to solve the lifting problems of
+$`\partial\Delta[n] \longrightarrow \Delta[n]` against this map. By the universal property of the
+slice, such a problem is an extension problem for maps into $`X`, over $`S`, along
+$`(\partial\Delta[n] \star \Delta[1]) \cup (\Delta[n] \star \Lambda[1, 1]) \longrightarrow \Delta[n] \star \Delta[1]`,
+where $`\Lambda[1, 1]` is the target vertex of $`\Delta[1]`. Under
+$`\Delta[n] \star \Delta[1] \cong \Delta[n + 2]` this is the horn inclusion
+$`\Lambda[n + 2, n + 2] \longrightarrow \Delta[n + 2]`
+({name}`SSet.join.unionJoinBoundaryHornOneOneIso`), and the final edge of the horn, from $`n + 1` to
+$`n + 2`, is $`f`. So $`f` is $`p`-Cartesian as soon as the horns $`\Lambda[n + 2, n + 2]` whose
+final edge is $`f` lift along $`p` over every $`(n + 2)`-simplex of $`S` (HTT Remark 2.4.1.4).
+Reversing simplices through {name}`SSet.horn.opIso` gives the dual criterion for coCartesian edges,
+with the horns $`\Lambda[n + 2, 0]` whose initial edge is $`f`.
 
 For instance, these criteria show that equivalences of a quasicategory are Cartesian over a
-point (`TauCeti.AlgebraicTopology.Quasicategory.EquivalenceCartesian`), and
+point ({module -checked}`TauCeti.AlgebraicTopology.Quasicategory.EquivalenceCartesian`), and
 that strongly coCartesian morphisms of ordinary categories give coCartesian edges of nerves
-(`TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Nerve`).
+({module -checked}`TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Nerve`).
 
 ## Main results
 
-* `SSet.Edge.isCartesian_of_hornFilling_last`: the horn criterion for `p`-Cartesian edges.
-* `SSet.Edge.isCoCartesian_of_hornFilling_zero`: the horn criterion for `p`-coCartesian edges.
+* {forward}`SSet.Edge.isCartesian_of_hornFilling_last`: the horn criterion for $`p`-Cartesian edges.
+* {forward}`SSet.Edge.isCoCartesian_of_hornFilling_zero`: the horn criterion for $`p`-coCartesian
+  edges.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Remark 2.4.1.4 and Remark 2.4.1.9.
-* J. Lurie, *Kerodon*, Theorem 4.4.2.6 (the pushout-join description of outer horns).
+* J. Lurie, _Higher Topos Theory_, Remark 2.4.1.4 and Remark 2.4.1.9.
+* J. Lurie, _Kerodon_, Theorem 4.4.2.6 (the pushout-join description of outer horns).
 -/
 
 public section
@@ -58,12 +66,15 @@ section boundary
 
 variable {n : ℕ}
 
-/-- Horn filling over `S` gives the extensions of cones `Δ[n] ⋆ Δ[1] ⟶ X` that the map
-`X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}` lifts. Let `A : ∂Δ[n] ⋆ Δ[1] ⟶ X` be a cone over the edge
-`f` given by `s` and `B : Δ[n] ⋆ Δ[0] ⟶ X` a cone agreeing with `A` on `∂Δ[n] ⋆ Δ[0]`, both lying
-under `C : Δ[n] ⋆ Δ[1] ⟶ S`. Under `Δ[n] ⋆ Δ[1] ≅ Δ[n + 2]`, they glue to a horn
-`Λ[n + 2, n + 2]` with final edge `s` over `C`, and a filler over `C` is the required
-extension. -/
+/-- Horn filling over {name}`S` gives the extensions of cones
+$`\Delta[n] \star \Delta[1] \longrightarrow X` that the map
+$`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}` lifts. Let
+$`A : \partial\Delta[n] \star \Delta[1] \longrightarrow X` be a cone over the edge $`f` given by
+{lean}`s` and $`B : \Delta[n] \star \Delta[0] \longrightarrow X` a cone agreeing with {lean}`A` on
+$`\partial\Delta[n] \star \Delta[0]`, both lying under
+$`C : \Delta[n] \star \Delta[1] \longrightarrow S`. Under
+$`\Delta[n] \star \Delta[1] \cong \Delta[n + 2]`, they glue to a horn $`\Lambda[n + 2, n + 2]` with
+final edge {lean}`s` over {lean}`C`, and a filler over {lean}`C` is the required extension. -/
 private lemma exists_lift_join_of_hornFilling {S : SSet.{u}} (p : X ⟶ S) (s : X _⦋1⦌)
     (H : ∀ (σ₀ : (Λ[n + 2, Fin.last (n + 2)] : SSet) ⟶ X) (τ : Δ[n + 2] ⟶ S),
       σ₀.app _ (horn.edge (n + 2) (Fin.last (n + 2)) (Fin.last (n + 1)).castSucc
@@ -114,9 +125,10 @@ private lemma exists_lift_join_of_hornFilling {S : SSet.{u}} (p : X ⟶ S) (s : 
           stdSimplex.isTerminalObj₀.hom_ext (horn.ι 1 0 _ ≫ t) (𝟙 _), join.map_id,
           Category.id_comp]
 
-/-- A lifting problem of `∂Δ[n] ⟶ Δ[n]` against the map `X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}`
-for the edge `f` given by `s` has a solution when every horn `Λ[n + 2, n + 2]` with final edge `s`
-lifts along `p` over every `(n + 2)`-simplex of `S`. -/
+/-- A lifting problem of $`\partial\Delta[n] \longrightarrow \Delta[n]` against the map
+$`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}` for the edge $`f` given by {lean}`s`
+has a solution when every horn $`\Lambda[n + 2, n + 2]` with final edge {lean}`s` lifts along
+{lean}`p` over every $`(n + 2)`-simplex of {name}`S`. -/
 private lemma hasLiftingProperty_of_hornFilling {S : SSet.{u}} (p : X ⟶ S) (s : X _⦋1⦌)
     (H : ∀ (σ₀ : (Λ[n + 2, Fin.last (n + 2)] : SSet) ⟶ X) (τ : Δ[n + 2] ⟶ S),
       σ₀.app _ (horn.edge (n + 2) (Fin.last (n + 2)) (Fin.last (n + 1)).castSucc
@@ -160,10 +172,11 @@ end boundary
 
 variable {x y : X _⦋0⦌}
 
-/-- **The horn criterion for Cartesian edges** (HTT Remark 2.4.1.4). An edge `f` of `X` is
-`p`-Cartesian for `p : X ⟶ S` as soon as every horn `Λ[n + 2, n + 2] ⟶ X` whose final edge, from
-`n + 1` to `n + 2`, is `f`, lying over an `(n + 2)`-simplex `τ` of `S`, extends to an
-`(n + 2)`-simplex of `X` over `τ`. -/
+/-- *The horn criterion for Cartesian edges* (HTT Remark 2.4.1.4). An edge {lean}`f` of {lean}`X` is
+{lean}`p`-Cartesian for $`p : X \longrightarrow S` as soon as every horn
+$`\Lambda[n + 2, n + 2] \longrightarrow X` whose final edge, from $`n + 1` to $`n + 2`, is
+{lean}`f`, lying over an $`(n + 2)`-simplex $`\tau` of {name}`S`, extends to an $`(n + 2)`-simplex
+of {lean}`X` over $`\tau`. -/
 theorem isCartesian_of_hornFilling_last {S : SSet.{u}} (f : Edge x y) (p : X ⟶ S)
     (H : ∀ (n : ℕ) (σ₀ : (Λ[n + 2, Fin.last (n + 2)] : SSet) ⟶ X) (τ : Δ[n + 2] ⟶ S),
       σ₀.app _ (horn.edge (n + 2) (Fin.last (n + 2)) (Fin.last (n + 1)).castSucc
@@ -175,10 +188,11 @@ theorem isCartesian_of_hornFilling_last {S : SSet.{u}} (f : Edge x y) (p : X ⟶
   rintro _ _ _ ⟨n⟩
   exact hasLiftingProperty_of_hornFilling p f.edge (H n)
 
-/-- **The horn criterion for coCartesian edges** (HTT Remark 2.4.1.4, in the dual form of
-Remark 2.4.1.9). An edge `f` of `X` is `p`-coCartesian for `p : X ⟶ S` as soon as every horn
-`Λ[n + 2, 0] ⟶ X` whose initial edge, from `0` to `1`, is `f`, lying over an `(n + 2)`-simplex `τ`
-of `S`, extends to an `(n + 2)`-simplex of `X` over `τ`. -/
+/-- *The horn criterion for coCartesian edges* (HTT Remark 2.4.1.4, in the dual form of Remark
+2.4.1.9). An edge {lean}`f` of {lean}`X` is {lean}`p`-coCartesian for $`p : X \longrightarrow S` as
+soon as every horn $`\Lambda[n + 2, 0] \longrightarrow X` whose initial edge, from $`0` to $`1`, is
+{lean}`f`, lying over an $`(n + 2)`-simplex $`\tau` of {name}`S`, extends to an $`(n + 2)`-simplex
+of {lean}`X` over $`\tau`. -/
 theorem isCoCartesian_of_hornFilling_zero {S : SSet.{u}} (f : Edge x y) (p : X ⟶ S)
     (H : ∀ (n : ℕ) (σ₀ : (Λ[n + 2, 0] : SSet) ⟶ X) (τ : Δ[n + 2] ⟶ S),
       σ₀.app _ (horn.edge (n + 2) 0 0 1 (Fin.zero_le _) (by simp)) = f.edge →

@@ -8,61 +8,72 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Comparison
 public import TauCeti.AlgebraicTopology.Quasicategory.SymmetricMonoidal
 import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# CoCartesian fibrations of `∞`-operads
+# CoCartesian fibrations of $`\infty`-operads
 
-Let `q : O^⊗ ⟶ N(Fin_*)` be an `∞`-operad. A coCartesian fibration of `∞`-operads over `q`, also
-called an `O`-monoidal quasicategory, is a coCartesian fibration `p : C^⊗ ⟶ O^⊗` satisfying the
-*Segal condition*: for every vertex `y` of `O^⊗` over `⟨n⟩` and every family of coCartesian lifts
-`y ⟶ cᵢ` of the inert projections `ρ i : ⟨n⟩ ⟶ ⟨1⟩`, the associated functors of fibres together give
-a categorical equivalence `C_y ⟶ ∏ᵢ C_{cᵢ}`. Thus `C^⊗` assigns a quasicategory `C_c` to each color
-`c` of `O`, and to each multi-operation from `(c₁, …, cₙ)` to `c` a functor `∏ᵢ C_{cᵢ} ⟶ C_c`.
+Let $`q : O^{\otimes} \longrightarrow N(\mathrm{Fin}_*)` be an $`\infty`-operad. A coCartesian
+fibration of $`\infty`-operads over $`q`, also called an $`O`-monoidal quasicategory, is a
+coCartesian fibration $`p : C^{\otimes} \longrightarrow O^{\otimes}` satisfying the _Segal
+condition_: for every vertex $`y` of $`O^{\otimes}` over $`\langle n\rangle` and every family of
+coCartesian lifts $`y \longrightarrow c_i` of the inert projections
+$`\rho i : \langle n\rangle \longrightarrow \langle1\rangle`, the associated functors of fibres
+together give a categorical equivalence $`C_y \longrightarrow \prod_i C_{c_i}`. Thus $`C^{\otimes}`
+assigns a quasicategory $`C_c` to each color $`c` of $`O`, and to each multi-operation from
+$`(c_1, \ldots, c_n)` to $`c` a functor $`\prod_i C_{c_i} \longrightarrow C_c`.
 
-Lurie defines these fibrations by the condition that the composite `p ≫ q : C^⊗ ⟶ N(Fin_*)` is an
-`∞`-operad, and proves that, for a coCartesian fibration `p` over an `∞`-operad, this condition is
-equivalent to the Segal condition (*Higher Algebra*, Proposition 2.1.2.12). As for symmetric
-monoidal quasicategories, we take the Segal condition as the definition; the equivalence is not
-proved here. For `O^⊗ = N(Fin_*)` the definition gives the symmetric monoidal quasicategories
-(`SSet.symmetricMonoidal_iff_operadicCoCartesianFibration`).
+Lurie defines these fibrations by the condition that the composite
+$`p \gg q : C^{\otimes} \longrightarrow N(\mathrm{Fin}_*)` is an $`\infty`-operad, and proves that,
+for a coCartesian fibration $`p` over an $`\infty`-operad, this condition is equivalent to the Segal
+condition (_Higher Algebra_, Proposition 2.1.2.12). As for symmetric monoidal quasicategories, we
+take the Segal condition as the definition; the equivalence is not proved here. For
+$`O^{\otimes} = N(\mathrm{Fin}_*)` the definition gives the symmetric monoidal quasicategories
+({forward}`SSet.symmetricMonoidal_iff_operadicCoCartesianFibration`).
 
-Such fibrations pull back along maps of `∞`-operads
-(`SSet.OperadicCoCartesianFibration.of_isPullback`). In particular a symmetric monoidal
-quasicategory pulls back to an `O`-monoidal one for every `∞`-operad `O`
-(`SSet.SymmetricMonoidal.operadicCoCartesianFibration_of_isPullback`).
+Such fibrations pull back along maps of $`\infty`-operads
+({forward}`SSet.OperadicCoCartesianFibration.of_isPullback`). In particular a symmetric monoidal
+quasicategory pulls back to an $`O`-monoidal one for every $`\infty`-operad $`O`
+({forward}`SSet.SymmetricMonoidal.operadicCoCartesianFibration_of_isPullback`).
 
-An `O`-monoidal functor is a map over `O^⊗` preserving coCartesian edges, that is a
-`SSet.CoCartesianFunctor`. A lax `O`-monoidal functor is a map of `∞`-operads over `O^⊗`
-(`SSet.InfinityOperad.HomOver`). These are the maps over `O^⊗` preserving `p`-coCartesian edges
-whose images are inert in `O^⊗` (`SSet.InfinityOperad.HomOver.equivInert`). In particular,
-`O`-monoidal functors are lax `O`-monoidal (`SSet.CoCartesianFunctor.toHomOver`).
+An $`O`-monoidal functor is a map over $`O^{\otimes}` preserving coCartesian edges, that is a
+{name}`SSet.CoCartesianFunctor`. A lax $`O`-monoidal functor is a map of $`\infty`-operads over
+$`O^{\otimes}` ({forward}`SSet.InfinityOperad.HomOver`). These are the maps over $`O^{\otimes}`
+preserving $`p`-coCartesian edges whose images are inert in $`O^{\otimes}`
+({forward}`SSet.InfinityOperad.HomOver.equivInert`). In particular, $`O`-monoidal functors are lax
+$`O`-monoidal ({forward}`SSet.CoCartesianFunctor.toHomOver`).
 
 ## Main definitions
 
-* `SSet.OperadicCoCartesianFibration q p`: the map `p : C^⊗ ⟶ O^⊗` is a coCartesian fibration of
-  `∞`-operads over `q : O^⊗ ⟶ N(Fin_*)`.
-* `SSet.InfinityOperad.HomOver q p p'`: maps of `∞`-operads over `O^⊗`, with their identities,
-  composites and induced maps of fibres.
-* `SSet.InfinityOperad.HomOver.equivHom`: over the commutative `∞`-operad these are the maps of
-  `∞`-operads.
-* `SSet.InfinityOperad.HomOver.equivInert`: these are the maps over `O^⊗` preserving the coCartesian
-  edges over inert edges of `O^⊗`.
-* `SSet.CoCartesianFunctor.toHomOver`: the lax `O`-monoidal functor underlying an `O`-monoidal one.
+* {forward}`SSet.OperadicCoCartesianFibration` applied to $`q` and $`p`: the map
+  $`p : C^{\otimes} \longrightarrow O^{\otimes}` is a coCartesian fibration of $`\infty`-operads
+  over $`q : O^{\otimes} \longrightarrow N(\mathrm{Fin}_*)`.
+* {forward_lean}`SSet.InfinityOperad.HomOver q p p'`: maps of $`\infty`-operads over $`O^{\otimes}`,
+  with their identities, composites and induced maps of fibres.
+* {forward}`SSet.InfinityOperad.HomOver.equivHom`: over the commutative $`\infty`-operad these are
+  the maps of $`\infty`-operads.
+* {forward}`SSet.InfinityOperad.HomOver.equivInert`: these are the maps over $`O^{\otimes}`
+  preserving the coCartesian edges over inert edges of $`O^{\otimes}`.
+* {forward}`SSet.CoCartesianFunctor.toHomOver`: the lax $`O`-monoidal functor underlying an
+  $`O`-monoidal one.
 
 ## Main results
 
-* `SSet.symmetricMonoidal_iff_operadicCoCartesianFibration`: over the commutative `∞`-operad, these
-  are the symmetric monoidal quasicategories.
-* `SSet.operadicCoCartesianFibration_nerveMap_iff`: over the nerve of a category of operators, the
-  Segal condition along chosen lifts of the inert projections at every object.
-* `SSet.OperadicCoCartesianFibration.of_isPullback`: stability under base change along maps of
-  `∞`-operads.
-* `SSet.Edge.IsCoCartesian.map_of_comp_of_inert`: for a coCartesian fibration `p` over an
-  `∞`-operad `q`, a `(p ≫ q)`-coCartesian edge over an inert map has a `q`-coCartesian image.
+* {forward}`SSet.symmetricMonoidal_iff_operadicCoCartesianFibration`: over the commutative
+  $`\infty`-operad, these are the symmetric monoidal quasicategories.
+* {forward}`SSet.operadicCoCartesianFibration_nerveMap_iff`: over the nerve of a category of
+  operators, the Segal condition along chosen lifts of the inert projections at every object.
+* {forward}`SSet.OperadicCoCartesianFibration.of_isPullback`: stability under base change along maps
+  of $`\infty`-operads.
+* {forward}`SSet.Edge.IsCoCartesian.map_of_comp_of_inert`: for a coCartesian fibration $`p` over an
+  $`\infty`-operad $`q`, a $`(p \gg q)`-coCartesian edge over an inert map has a $`q`-coCartesian
+  image.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Proposition 2.1.2.12, Definition 2.1.2.13, Definition 2.1.2.7 and
+* J. Lurie, _Higher Algebra_, Proposition 2.1.2.12, Definition 2.1.2.13, Definition 2.1.2.7 and
   Definition 2.1.3.7.
 -/
 
@@ -76,17 +87,19 @@ namespace SSet
 
 variable {O O' X X' Y Z : SSet.{u}}
 
-/-- A coCartesian fibration of `∞`-operads `p : C^⊗ ⟶ O^⊗` over `q : O^⊗ ⟶ N(Fin_*)`, exhibiting
-`C^⊗` as an `O`-monoidal quasicategory: a coCartesian fibration satisfying the Segal condition along
-every family of coCartesian lifts `y ⟶ cᵢ` of the inert projections `ρ i : ⟨n⟩ ⟶ ⟨1⟩`. -/
+/-- A coCartesian fibration of $`\infty`-operads $`p : C^{\otimes} \longrightarrow O^{\otimes}` over
+$`q : O^{\otimes} \longrightarrow N(\mathrm{Fin}_*)`, exhibiting $`C^{\otimes}` as an
+{lean}`O`-monoidal quasicategory: a coCartesian fibration satisfying the Segal condition along every
+family of coCartesian lifts $`y \longrightarrow c_i` of the inert projections
+$`\rho i : \langle n\rangle \longrightarrow \langle1\rangle`. -/
 class OperadicCoCartesianFibration (q : O ⟶ nerve FinPointed.{u}) [InfinityOperad q]
     (p : X ⟶ O) : Prop
     extends CoCartesianFibration p where
   isSegalAlong {n : FinPointed.{u}} {y : O _⦋0⦌} (L : InertProjectionLifts q n y) :
     IsSegalAlong p L.edge
 
-/-- **Over the commutative `∞`-operad `N(Fin_*)`, coCartesian fibrations of `∞`-operads are the
-symmetric monoidal quasicategories.** -/
+/-- *Over the commutative $`\infty`-operad $`N(\mathrm{Fin}_*)`, coCartesian fibrations of
+$`\infty`-operads are the symmetric monoidal quasicategories.* -/
 theorem symmetricMonoidal_iff_operadicCoCartesianFibration (p : X ⟶ nerve FinPointed.{u}) :
     SymmetricMonoidal p ↔ OperadicCoCartesianFibration (𝟙 (nerve FinPointed.{u})) p := by
   refine ⟨fun h ↦ { isSegalAlong := fun {n y} L ↦ ?_ }, fun h ↦ { isSegal := ?_ }⟩
@@ -101,12 +114,13 @@ theorem symmetricMonoidal_iff_operadicCoCartesianFibration (p : X ⟶ nerve FinP
         isCoCartesian _ := Edge.isCoCartesian_of_isIso _ _
         map_edge _ := congrArg Edge.edge (Edge.map_id_hom _) }
 
-/-- **The Segal condition over the nerve of a category of operators.** Let `F : E ⥤ Fin_*` have an
-`∞`-operad as its nerve, and choose at every object `a` of `E` morphisms `ρ a i : a ⟶ c a i` whose
-edges are coCartesian lifts of the inert projections `ρ i` and are the only edges out of `a` over
-them. Then a coCartesian fibration `p : C^⊗ ⟶ N(E)` is a coCartesian fibration of `∞`-operads
-exactly when, at every object `a`, it satisfies the Segal condition along the edges of the
-`ρ a i`. -/
+/-- *The Segal condition over the nerve of a category of operators.* Let
+$`F : E \longrightarrow \mathrm{Fin}_*` have an $`\infty`-operad as its nerve, and choose at every
+object $`a` of {lean}`E` morphisms $`\rho a i : a \longrightarrow c a i` whose edges are coCartesian
+lifts of the inert projections $`\rho i` and are the only edges out of $`a` over them. Then a
+coCartesian fibration $`p : C^{\otimes} \longrightarrow N(E)` is a coCartesian fibration of
+$`\infty`-operads exactly when, at every object $`a`, it satisfies the Segal condition along the
+edges of the $`\rho a i`. -/
 theorem operadicCoCartesianFibration_nerveMap_iff {E : Type u} [SmallCategory E]
     (F : E ⥤ FinPointed.{u}) [InfinityOperad.{u} (nerveMap F)] (p : X ⟶ nerve E)
     [CoCartesianFibration p] {c : ∀ a : E, Fin (F.obj a).len → E} (ρ : ∀ a i, a ⟶ c a i)
@@ -136,15 +150,16 @@ namespace OperadicCoCartesianFibration
 
 variable {q : O ⟶ nerve FinPointed.{u}} {q' : O' ⟶ nerve FinPointed.{u}}
 
-/-- An isomorphism `p : C^⊗ ⟶ O^⊗` is a coCartesian fibration of `∞`-operads. For instance the
-identity of `O^⊗` is the terminal `O`-monoidal quasicategory. -/
+/-- An isomorphism $`p : C^{\otimes} \longrightarrow O^{\otimes}` is a coCartesian fibration of
+$`\infty`-operads. For instance the identity of $`O^{\otimes}` is the terminal {lean}`O`-monoidal
+quasicategory. -/
 instance of_isIso (q : O ⟶ nerve FinPointed.{u}) [InfinityOperad q] (p : X ⟶ O) [IsIso p] :
     OperadicCoCartesianFibration q p where
   isSegalAlong _ := isSegalAlong_of_isIso _ _
 
-/-- **CoCartesian fibrations of `∞`-operads are stable under base change along maps of
-`∞`-operads**: for a map of `∞`-operads `F` from `q'` to `q`, an `O`-monoidal quasicategory pulls
-back along `F` to an `O'`-monoidal one. -/
+/-- *CoCartesian fibrations of $`\infty`-operads are stable under base change along maps of
+$`\infty`-operads*: for a map of $`\infty`-operads {lean}`F` from {lean}`q'` to {lean}`q`, an
+{lean}`O`-monoidal quasicategory pulls back along {lean}`F` to an {lean}`O'`-monoidal one. -/
 theorem of_isPullback [InfinityOperad q] [InfinityOperad q']
     (F : InfinityOperad.Hom q' q) {t : X' ⟶ X} {p' : X' ⟶ O'} {p : X ⟶ O}
     (sq : IsPullback t p' p F.hom) [h : OperadicCoCartesianFibration q p] :
@@ -157,9 +172,10 @@ theorem of_isPullback [InfinityOperad q] [InfinityOperad q']
 
 end OperadicCoCartesianFibration
 
-/-- **A symmetric monoidal quasicategory restricts to an `O`-monoidal quasicategory** for every
-`∞`-operad `q : O^⊗ ⟶ N(Fin_*)`, by base change along `q`. The fibre over a color of `O` is
-identified with the underlying quasicategory by `SSet.fiber.isoOfIsPullback`. -/
+/-- *A symmetric monoidal quasicategory restricts to an {lean}`O`-monoidal quasicategory* for every
+$`\infty`-operad $`q : O^{\otimes} \longrightarrow N(\mathrm{Fin}_*)`, by base change along
+{lean}`q`. The fibre over a color of {lean}`O` is identified with the underlying quasicategory by
+{name}`SSet.fiber.isoOfIsPullback`. -/
 theorem SymmetricMonoidal.operadicCoCartesianFibration_of_isPullback
     {p : X ⟶ nerve FinPointed.{u}} [SymmetricMonoidal p] {q : O ⟶ nerve FinPointed.{u}}
     [InfinityOperad q] {t : X' ⟶ X} {p' : X' ⟶ O} (sq : IsPullback t p' p q) :
@@ -169,9 +185,10 @@ theorem SymmetricMonoidal.operadicCoCartesianFibration_of_isPullback
 
 /-! ### CoCartesian edges over inert maps -/
 
-/-- Let `p : C^⊗ ⟶ O^⊗` be a coCartesian fibration over an `∞`-operad `q : O^⊗ ⟶ N(Fin_*)`. A
-`(p ≫ q)`-coCartesian edge of `C^⊗` lying over an inert map of finite pointed sets has a
-`q`-coCartesian image in `O^⊗`. -/
+/-- Let $`p : C^{\otimes} \longrightarrow O^{\otimes}` be a coCartesian fibration over an
+$`\infty`-operad $`q : O^{\otimes} \longrightarrow N(\mathrm{Fin}_*)`. A $`(p \gg q)`-coCartesian
+edge of $`C^{\otimes}` lying over an inert map of finite pointed sets has a {lean}`q`-coCartesian
+image in $`O^{\otimes}`. -/
 lemma Edge.IsCoCartesian.map_of_comp_of_inert {q : O ⟶ nerve FinPointed.{u}} {p : X ⟶ O}
     [CoCartesianFibration p] [InfinityOperad q] {x y : X _⦋0⦌} {e : Edge x y}
     (he : e.IsCoCartesian (p ≫ q)) (hinert : FinPointed.inert (e.map (p ≫ q)).edge.hom) :
@@ -193,13 +210,15 @@ namespace InfinityOperad
 
 variable (q : O ⟶ nerve FinPointed.{u}) (p : X ⟶ O) (p' : Y ⟶ O) (p'' : Z ⟶ O)
 
-/-- A map of `∞`-operads over `O^⊗` from `p : C^⊗ ⟶ O^⊗` to `p' : D^⊗ ⟶ O^⊗`, where
-`q : O^⊗ ⟶ N(Fin_*)`: a map `C^⊗ ⟶ D^⊗` over `O^⊗` sending the `(p ≫ q)`-coCartesian edges lying
-over inert maps to `(p' ≫ q)`-coCartesian edges. Between `O`-monoidal quasicategories, these are
-the lax `O`-monoidal functors. -/
+/-- A map of $`\infty`-operads over $`O^{\otimes}` from
+$`p : C^{\otimes} \longrightarrow O^{\otimes}` to $`p' : D^{\otimes} \longrightarrow O^{\otimes}`,
+where $`q : O^{\otimes} \longrightarrow N(\mathrm{Fin}_*)`: a map
+$`C^{\otimes} \longrightarrow D^{\otimes}` over $`O^{\otimes}` sending the $`(p \gg q)`-coCartesian
+edges lying over inert maps to $`(p' \gg q)`-coCartesian edges. Between {lean}`O`-monoidal
+quasicategories, these are the lax {lean}`O`-monoidal functors. -/
 @[ext]
 structure HomOver where
-  /-- The underlying map `C^⊗ ⟶ D^⊗`. -/
+  /-- The underlying map $`C^{\otimes} \longrightarrow D^{\otimes}`. -/
   hom : X ⟶ Y
   hom_comp : hom ≫ p' = p
   isCoCartesian_map {x y : X _⦋0⦌} (f : Edge x y) (hf : f.IsCoCartesian (p ≫ q))
@@ -211,7 +230,7 @@ namespace HomOver
 
 variable {q p p' p''}
 
-/-- The underlying map of `∞`-operads, forgetting the maps to `O^⊗`. -/
+/-- The underlying map of $`\infty`-operads, forgetting the maps to $`O^{\otimes}`. -/
 def toOperadHom (F : HomOver q p p') : Hom (p ≫ q) (p' ≫ q) where
   hom := F.hom
   hom_comp := by simp
@@ -221,8 +240,8 @@ def toOperadHom (F : HomOver q p p') : Hom (p ≫ q) (p' ≫ q) where
 lemma toOperadHom_hom (F : HomOver q p p') : F.toOperadHom.hom = F.hom :=
   (rfl)
 
-/-- Over the commutative `∞`-operad, the identity of `N(Fin_*)`, the maps of `∞`-operads over it
-are the maps of `∞`-operads. -/
+/-- Over the commutative $`\infty`-operad, the identity of $`N(\mathrm{Fin}_*)`, the maps of
+$`\infty`-operads over it are the maps of $`\infty`-operads. -/
 def equivHom (r : X ⟶ nerve FinPointed.{u}) (r' : Y ⟶ nerve FinPointed.{u}) :
     HomOver (𝟙 _) r r' ≃ Hom r r' where
   toFun F := ⟨F.hom, F.hom_comp, F.isCoCartesian_map⟩
@@ -241,7 +260,7 @@ lemma equivHom_symm_apply_hom {r : X ⟶ nerve FinPointed.{u}} {r' : Y ⟶ nerve
   (rfl)
 
 variable (q p) in
-/-- The identity map of `∞`-operads over `O^⊗`. -/
+/-- The identity map of $`\infty`-operads over $`O^{\otimes}`. -/
 def id : HomOver q p p where
   hom := 𝟙 X
   hom_comp := Category.id_comp p
@@ -251,7 +270,7 @@ def id : HomOver q p p where
 lemma id_hom : (id q p).hom = 𝟙 X :=
   (rfl)
 
-/-- The composite of two maps of `∞`-operads over `O^⊗`. -/
+/-- The composite of two maps of $`\infty`-operads over $`O^{\otimes}`. -/
 def comp (F : HomOver q p p') (G : HomOver q p' p'') : HomOver q p p'' where
   hom := F.hom ≫ G.hom
   hom_comp := by simp
@@ -283,8 +302,8 @@ lemma toOperadHom_comp (F : HomOver q p p') (G : HomOver q p' p'') :
     (F.comp G).toOperadHom = F.toOperadHom.comp G.toOperadHom :=
   Hom.ext (by simp)
 
-/-- The map `C_b ⟶ D_b` of fibres over a vertex `b` of `O^⊗` induced by a map of `∞`-operads over
-`O^⊗`. -/
+/-- The map $`C_b \longrightarrow D_b` of fibres over a vertex {lean}`b` of $`O^{\otimes}` induced
+by a map of $`\infty`-operads over $`O^{\otimes}`. -/
 abbrev fiberMap (F : HomOver q p p') (b : O _⦋0⦌) : (fiber p b : SSet) ⟶ (fiber p' b : SSet) :=
   fiber.map F.hom F.hom_comp b
 
@@ -301,16 +320,16 @@ lemma comp_fiberMap (F : HomOver q p p') (G : HomOver q p' p'') (b : O _⦋0⦌)
 
 /-! ### Edges over inert edges of the base -/
 
-/-- A map of `∞`-operads over `O^⊗` sends `p`-coCartesian edges lying over inert edges of `O^⊗`
-to `p'`-coCartesian edges. -/
+/-- A map of $`\infty`-operads over $`O^{\otimes}` sends {lean}`p`-coCartesian edges lying over
+inert edges of $`O^{\otimes}` to {lean}`p'`-coCartesian edges. -/
 lemma isCoCartesian_map_of_inert [InnerFibration p'] (F : HomOver q p p') {x y : X _⦋0⦌}
     (f : Edge x y) (hf : f.IsCoCartesian p) (hbase : (f.map p).IsCoCartesian q)
     (hinert : FinPointed.inert (f.map (p ≫ q)).edge.hom) : (f.map F.hom).IsCoCartesian p' :=
   (F.isCoCartesian_map f (hf.comp hbase) hinert).of_comp
     (hbase.of_edge_eq (f.map_map_edge_of_comp_eq F.hom_comp).symm)
 
-/-- A map over `O^⊗` sending `p`-coCartesian edges over inert edges of `O^⊗` to `p'`-coCartesian
-edges is a map of `∞`-operads over `O^⊗`. -/
+/-- A map over $`O^{\otimes}` sending {lean}`p`-coCartesian edges over inert edges of $`O^{\otimes}`
+to {lean}`p'`-coCartesian edges is a map of $`\infty`-operads over $`O^{\otimes}`. -/
 def ofInert [CoCartesianFibration p] [InfinityOperad q] (f : X ⟶ Y) (hf : f ≫ p' = p)
     (H : ∀ ⦃x y : X _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian p → (e.map p).IsCoCartesian q →
       FinPointed.inert (e.map (p ≫ q)).edge.hom → (e.map f).IsCoCartesian p') :
@@ -329,8 +348,8 @@ lemma ofInert_hom [CoCartesianFibration p] [InfinityOperad q] (f : X ⟶ Y) (hf 
     (ofInert f hf H).hom = f :=
   (rfl)
 
-/-- **Lax `O`-monoidal functors are the maps over `O^⊗` preserving the coCartesian edges over inert
-edges of `O^⊗`.** -/
+/-- *Lax {lean}`O`-monoidal functors are the maps over $`O^{\otimes}` preserving the coCartesian
+edges over inert edges of $`O^{\otimes}`.* -/
 def equivInert [CoCartesianFibration p] [InnerFibration p'] [InfinityOperad q] :
     HomOver q p p' ≃ {f : {f : X ⟶ Y // f ≫ p' = p} //
       ∀ ⦃x y : X _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian p → (e.map p).IsCoCartesian q →
@@ -340,14 +359,14 @@ def equivInert [CoCartesianFibration p] [InnerFibration p'] [InfinityOperad q] :
   left_inv _ := HomOver.ext (ofInert_hom _ _ _)
   right_inv f := Subtype.ext (Subtype.ext (ofInert_hom f.val.val f.val.property f.property))
 
-/-- The preserving map of a map of `∞`-operads over `O^⊗` is its underlying map. -/
+/-- The preserving map of a map of $`\infty`-operads over $`O^{\otimes}` is its underlying map. -/
 @[simp]
 lemma equivInert_apply_val_val [CoCartesianFibration p] [InnerFibration p'] [InfinityOperad q]
     (F : HomOver q p p') : dsimp% (equivInert F).val.val = F.hom :=
   (rfl)
 
-/-- The map of `∞`-operads over `O^⊗` given by a map preserving the coCartesian edges over inert
-maps has that underlying map. -/
+/-- The map of $`\infty`-operads over $`O^{\otimes}` given by a map preserving the coCartesian edges
+over inert maps has that underlying map. -/
 @[simp]
 lemma equivInert_symm_apply_hom [CoCartesianFibration p] [InnerFibration p'] [InfinityOperad q]
     (f : {f : {f : X ⟶ Y // f ≫ p' = p} //
@@ -365,7 +384,7 @@ namespace CoCartesianFunctor
 variable {q : O ⟶ nerve FinPointed.{u}} {p : X ⟶ O} {p' : Y ⟶ O} {p'' : Z ⟶ O}
   [CoCartesianFibration p] [InfinityOperad q]
 
-/-- An `O`-monoidal functor is lax `O`-monoidal. -/
+/-- An {lean}`O`-monoidal functor is lax {lean}`O`-monoidal. -/
 def toHomOver (F : CoCartesianFunctor p p') : InfinityOperad.HomOver q p p' :=
   .ofInert F.hom F.hom_comp fun _ _ e he _ _ ↦ F.isCoCartesian_map e he
 

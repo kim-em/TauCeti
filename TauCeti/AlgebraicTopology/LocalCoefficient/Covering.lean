@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.LocalCoefficient
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
 import Mathlib.LinearAlgebra.Finsupp.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local coefficients from covering spaces
@@ -16,28 +19,30 @@ A covering transports its fibre along paths by monodromy. Applying the free-modu
 to this set-valued local system gives a module-valued local coefficient system whose fibres are
 the finitely supported formal sums of sheets. This is the permutation local system used to
 describe singular transfer for finite covers, including covers that are not regular. Its fibre
-over `x` is identified with the module of finitely supported functions on the sheets over `x` by
-`IsCoveringMap.permutationLocalSystemObjEquiv`.
+over $`x` is identified with the module of finitely supported functions on the sheets over $`x` by
+{forward}`IsCoveringMap.permutationLocalSystemObjEquiv`.
 
 The construction does not require finite fibres: finiteness is needed only by later transfer
 formulas, not to define the local system. The basis-vector formula records the sheet-level
 transport explicitly, so a later chain-level transfer can use the same path-lifting data.
 
-For a ring `R` in the universe of the spaces, the permutation local system is related to the
-constant system with fibre `R` by two morphisms of local systems. The augmentation
-`IsCoveringMap.permutationLocalSystemAugmentation` adds up the coefficients of all sheets, and, when
-the fibres are finite, the transfer `IsCoveringMap.permutationLocalSystemTransfer` sends `r` to the
-sum of all sheets with coefficient `r`. On singular chains they induce the projection and the
-transfer of the covering (`TauCeti.AlgebraicTopology.Singular.Transfer.PermutationLocalSystem`).
+For a ring $`R` in the universe of the spaces, the permutation local system is related to the
+constant system with fibre $`R` by two morphisms of local systems. The augmentation
+{forward}`IsCoveringMap.permutationLocalSystemAugmentation` adds up the coefficients of all sheets,
+and, when the fibres are finite, the transfer
+{forward}`IsCoveringMap.permutationLocalSystemTransfer` sends $`r` to the sum of all sheets with
+coefficient $`r`. On singular chains they induce the projection and the transfer of the covering
+({module -checked}`TauCeti.AlgebraicTopology.Singular.Transfer.PermutationLocalSystem`).
 
-A continuous map `σ : E → E` over the base commutes with monodromy, so moving each sheet by `σ`
-is an endomorphism of the permutation local system
-(`IsCoveringMap.permutationLocalSystemFiberMap`). On singular chains it induces `σ_*`. Likewise
-monodromy follows a continuous section `s` of `p`, so `r ↦ r • s x` is a morphism from the
-constant system (`IsCoveringMap.permutationLocalSystemSection`), which induces `s_*`.
+A continuous map $`\sigma : E \to E` over the base commutes with monodromy, so moving each sheet by
+$`\sigma` is an endomorphism of the permutation local system
+({forward}`IsCoveringMap.permutationLocalSystemFiberMap`). On singular chains it induces
+$`\sigma_*`. Likewise monodromy follows a continuous section $`s` of $`p`, so
+$`r \mapsto r \cdot s x` is a morphism from the constant system
+({forward}`IsCoveringMap.permutationLocalSystemSection`), which induces $`s_*`.
 
-The local-system viewpoint follows Hatcher, *Algebraic Topology*, Section 3.H; the covering
-monodromy is Mathlib's `IsCoveringMap.monodromyFunctor`.
+The local-system viewpoint follows Hatcher, _Algebraic Topology_, Section 3.H; the covering
+monodromy is Mathlib's {name}`IsCoveringMap.monodromyFunctor`.
 -/
 
 public section
@@ -50,7 +55,7 @@ namespace IsCoveringMap
 
 variable {E B : TopCat.{u}} {p : E ⟶ B}
 
-/-- The permutation local coefficient system of a covering map, with fibre the free `R`-module
+/-- The permutation local coefficient system of a covering map, with fibre the free {lean}`R`-module
 on the sheet over each point. Its transport maps are the linear extensions of path lifting. -/
 @[expose] noncomputable def permutationLocalSystem (hp : IsCoveringMap p) (R : Type v)
     [Ring R] : TauCeti.LocalCoefficientSystem R B where
@@ -70,16 +75,16 @@ on the sheet over each point. Its transport maps are the linear extensions of pa
     ext f e
     simp [hmon]
 
-/-- The fibre of the permutation local coefficient system over `x` is the free module on the
-sheet over `x`. -/
+/-- The fibre of the permutation local coefficient system over {lean}`x` is the free module on the
+sheet over {lean}`x`. -/
 theorem permutationLocalSystem_obj (hp : IsCoveringMap p) (R : Type v) [Ring R]
     (x : FundamentalGroupoid B) :
     (hp.permutationLocalSystem R).obj x =
       ModuleCat.of R ((p ⁻¹' {x.as}) →₀ R) :=
   rfl
 
-/-- The fibre of the permutation local system over `x` is the module of finitely supported
-functions on the sheets over `x`. The two are equal by definition, but their module structures
+/-- The fibre of the permutation local system over {lean}`x` is the module of finitely supported
+functions on the sheets over {lean}`x`. The two are equal by definition, but their module structures
 agree only after unfolding, so computations in the fibre pass through this equivalence. -/
 noncomputable def permutationLocalSystemObjEquiv (hp : IsCoveringMap p) (R : Type v) [Ring R]
     (x : FundamentalGroupoid B) :
@@ -129,13 +134,14 @@ section Transfer
 
 variable (hp : IsCoveringMap p) (R : Type u) [Ring R]
 
-/-- The inclusion of the coefficients at a single sheet `e` into the fibre of the permutation local
-coefficient system over `x`, that is `r ↦ Finsupp.single e r`. -/
+/-- The inclusion of the coefficients at a single sheet {lean}`e` into the fibre of the permutation
+local coefficient system over {lean}`x`, that is {lean}`fun r : R => Finsupp.single e r`. -/
 noncomputable def permutationLocalSystemSingle (x : FundamentalGroupoid B) (e : p ⁻¹' {x.as}) :
     ModuleCat.of R R ⟶ (hp.permutationLocalSystem R).obj x :=
   ModuleCat.ofHom (Finsupp.lsingle e)
 
-/-- The inclusion of the coefficients at a sheet `e` sends `r` to `Finsupp.single e r`. -/
+/-- The inclusion of the coefficients at a sheet {lean}`e` sends {lean}`r` to
+{lean}`Finsupp.single e r`. -/
 @[simp]
 theorem permutationLocalSystemSingle_hom_apply (x : FundamentalGroupoid B) (e : p ⁻¹' {x.as})
     (r : R) :
@@ -206,7 +212,7 @@ theorem permutationLocalSystemSingle_augmentation_app (x : FundamentalGroupoid B
   exact LinearMap.ext_ring (Finsupp.linearCombination_single R 1 e |>.trans (mul_one (1 : R)))
 
 /-- The transfer of the permutation local coefficient system of a covering with finite fibres: on
-the fibre over each point it sends `r` to the formal sum of all sheets with coefficient `r`. It
+the fibre over each point it sends $`r` to the formal sum of all sheets with coefficient $`r`. It
 commutes with transport because monodromy permutes the sheets bijectively. -/
 noncomputable def permutationLocalSystemTransfer (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) :
     (TauCeti.LocalCoefficientSystem.constantFunctor B).obj (ModuleCat.of R R) ⟶
@@ -238,7 +244,7 @@ theorem permutationLocalSystemTransfer_app (hfin : ∀ b, Finite ↥(p ⁻¹' {b
   refine LinearMap.ext_ring ?_
   simp [Finsupp.equivFunOnFinite_symm_eq_sum]
 
-/-- The transfer of the permutation local system has coefficient `r` at every sheet. -/
+/-- The transfer of the permutation local system has coefficient {lean}`r` at every sheet. -/
 theorem permutationLocalSystemTransfer_app_hom_apply_apply (hfin : ∀ b, Finite ↥(p ⁻¹' {b}))
     (x : FundamentalGroupoid B) (r : R) (e : p ⁻¹' {x.as}) :
     DFunLike.coe (F := (p ⁻¹' {x.as}) →₀ R)
@@ -257,8 +263,8 @@ section Section
 variable (hp : IsCoveringMap p) (R : Type u) [Ring R] (s : C(B, E)) (hs : ∀ b, s b ∈ p ⁻¹' {b})
 
 /-- The morphism from the constant system to the permutation local system given by a continuous
-section `s` of `p`: on the fibre over `x` it sends `r` to the formal sum `r • s x`. It commutes
-with transport because monodromy follows continuous sections. -/
+section {lean}`s` of {lean}`p`: on the fibre over $`x` it sends $`r` to the formal sum
+$`r \cdot s x`. It commutes with transport because monodromy follows continuous sections. -/
 noncomputable def permutationLocalSystemSection :
     (TauCeti.LocalCoefficientSystem.constantFunctor B).obj (ModuleCat.of R R) ⟶
       hp.permutationLocalSystem R where
@@ -269,8 +275,8 @@ noncomputable def permutationLocalSystemSection :
     rw [Category.id_comp, permutationLocalSystemSingle_map]
     exact congrArg _ (hp.monodromy_section s.continuous hs γ).symm
 
-/-- The morphism given by a section `s` is, over `x`, the inclusion of the coefficients at the
-sheet `s x`. -/
+/-- The morphism given by a section {lean}`s` is, over {lean}`x`, the inclusion of the coefficients
+at the sheet {lean}`s x.as`. -/
 @[simp]
 theorem permutationLocalSystemSection_app (x : FundamentalGroupoid B) :
     (hp.permutationLocalSystemSection R s hs).app x =
@@ -283,9 +289,9 @@ section FiberMap
 
 variable (hp : IsCoveringMap p) (R : Type u) [Ring R] (σ : C(E, E)) (hσ : ⇑p ∘ ⇑σ = ⇑p)
 
-/-- The endomorphism of the permutation local system of `p` moving each sheet by a map `σ` over
-the base: on the fibre over `x` it is the linear extension of `σ` restricted to that fibre. It
-commutes with transport because `σ` commutes with monodromy. -/
+/-- The endomorphism of the permutation local system of {lean}`p` moving each sheet by a map
+{lean}`σ` over the base: on the fibre over $`x` it is the linear extension of {lean}`σ` restricted
+to that fibre. It commutes with transport because {lean}`σ` commutes with monodromy. -/
 noncomputable def permutationLocalSystemFiberMap :
     hp.permutationLocalSystem R ⟶ hp.permutationLocalSystem R where
   app x := ModuleCat.ofHom (Finsupp.lmapDomain R R (Function.fiberMap σ hσ x.as))
@@ -296,7 +302,8 @@ noncomputable def permutationLocalSystemFiberMap :
     refine Finsupp.lhom_ext' fun e ↦ LinearMap.ext_ring ?_
     simp [hp.fiberMap_monodromy hp σ hσ]
 
-/-- The endomorphism moving the sheets by `σ` is the linear extension of `σ` on each fibre. -/
+/-- The endomorphism moving the sheets by {lean}`σ` is the linear extension of {lean}`σ` on each
+fibre. -/
 @[simp]
 theorem permutationLocalSystemFiberMap_app_apply (x : FundamentalGroupoid B)
     (f : (p ⁻¹' {x.as}) →₀ R) :
@@ -304,8 +311,8 @@ theorem permutationLocalSystemFiberMap_app_apply (x : FundamentalGroupoid B)
       Finsupp.mapDomain (Function.fiberMap σ hσ x.as) f :=
   (rfl)
 
-/-- The endomorphism moving the sheets by `σ` sends the coefficients at a sheet `e` to the
-coefficients at `σ e`. -/
+/-- The endomorphism moving the sheets by {lean}`σ` sends the coefficients at a sheet {lean}`e` to
+the coefficients at {lean}`σ e`. -/
 @[reassoc (attr := simp)]
 theorem permutationLocalSystemSingle_fiberMap_app (x : FundamentalGroupoid B)
     (e : p ⁻¹' {x.as}) :

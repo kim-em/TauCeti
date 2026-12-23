@@ -10,17 +10,19 @@ public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
 import TauCeti.AlgebraicTopology.Quasicategory.Slice
 import TauCeti.AlgebraicTopology.SimplicialSet.Join.Pushout
 
+set_option doc.verso true
+
 /-!
 # Composition of Cartesian and coCartesian edges
 
-For an inner fibration `p : X ⟶ S` over a quasicategory, the long edge of a triangle in `X`
-is `p`-Cartesian if both short edges are `p`-Cartesian. The dual result holds for
-`p`-coCartesian edges. In particular, successive Cartesian lifts of arrows in the base
-compose to a Cartesian lift of their composite.
+For an inner fibration $`p : X \longrightarrow S` over a quasicategory, the long edge of a triangle
+in $`X` is $`p`-Cartesian if both short edges are $`p`-Cartesian. The dual result holds for
+$`p`-coCartesian edges. In particular, successive Cartesian lifts of arrows in the base compose to a
+Cartesian lift of their composite.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 2.4.1.7.
+* J. Lurie, _Higher Topos Theory_, Proposition 2.4.1.7.
 -/
 
 public section

@@ -13,55 +13,64 @@ public import Mathlib.RingTheory.LocalRing.Defs
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval modules and interval decompositions
 
-For an order-connected set `I ⊆ ℝ`, the interval module `intervalModule R I hI` is the persistence
-module whose space at `t` is `R` when `t ∈ I` and `0` otherwise, with identity maps inside `I`
-(Chazal–de Silva–Glisse–Oudot, *The Structure and Stability of Persistence Modules*; Oudot,
-*Persistence Theory*). Order-connectedness is what makes it a functor:
-if `s ≤ t ≤ u` with `s, u ∈ I`, then `t ∈ I`, so the composite `V_s → V_t → V_u` is the identity,
-like `V_s → V_u`. The space at `t` is realised as the functions on `{_u : Unit // t ∈ I}`, a type
-with one point when `t ∈ I` and none otherwise.
+For an order-connected set $`I \subseteq \mathbb{R}`, the interval module
+{forward (full := TauCeti.intervalModule)}`intervalModule` of $`R`, $`I` and $`hI` is the
+persistence module whose space at $`t` is $`R` when $`t \in I` and $`0` otherwise, with identity
+maps inside {forward (full := TauCeti.IntervalDecomposition.I)}`I` (Chazal–de Silva–Glisse–Oudot,
+_The Structure and Stability of Persistence Modules_; Oudot, _Persistence Theory_).
+Order-connectedness is what makes it a functor: if $`s \le t \le u` with $`s, u \in I`, then
+$`t \in I`, so the composite $`V_s \to V_t \to V_u` is the identity, like $`V_s \to V_u`. The space
+at $`t` is realised as the functions on $`\{u : \mathrm{Unit} \mid t \in I\}`, a type with one point
+when $`t \in I` and none otherwise.
 
-An interval decomposition of a persistence module `V` is an isomorphism of `V` with a coproduct of
+An interval decomposition of a persistence module $`V` is an isomorphism of $`V` with a coproduct of
 interval modules of nonempty order-connected sets. Its intervals are the bars of the barcode of
-`V`, and the rank invariant counts them: for `s ≤ t`, `rankInv V s t` is the number of intervals
-containing both `s` and `t`. The rank invariant is defined for every module, so this count is how
-statements about barcodes and persistence diagrams reach modules through their ranks. The proof
-uses that ranks are additive over coproducts (`TauCeti.rankInv_sigma`).
+$`V`, and the rank invariant counts them: for $`s \le t`, $`\operatorname{rankInv}(V, s, t)` is the
+number of intervals containing both $`s` and $`t`. The rank invariant is defined for every module,
+so this count is how statements about barcodes and persistence diagrams reach modules through their
+ranks. The proof uses that ranks are additive over coproducts ({name}`TauCeti.rankInv_sigma`).
 
 ## Main definitions
 
-* `TauCeti.intervalModule R I hI`: the interval module of an order-connected set `I`.
-* `TauCeti.IntervalDecomposition V`: an interval decomposition of `V`.
+* {forward}`TauCeti.intervalModule` of $`R`, $`I` and $`hI`: the interval module of an
+  order-connected set {forward (full := TauCeti.IntervalDecomposition.I)}`I`.
+* {forward}`TauCeti.IntervalDecomposition` of $`V`: an interval decomposition of $`V`.
 
 ## Main results
 
-* `TauCeti.rankInv_intervalModule_of_mem`, `TauCeti.rankInv_intervalModule_of_notMem_left`,
-  `TauCeti.rankInv_intervalModule_of_notMem_right`: the rank invariant of an interval module at
-  `s ≤ t` is `1` when `s, t ∈ I` and `0` otherwise.
-* `TauCeti.rankInv_sigma_intervalModule`: the rank invariant of a coproduct of interval modules at
-  `s ≤ t` is the number of intervals containing `s` and `t`.
-* `TauCeti.rankInv_eq_encard_of_decomposition`: **the rank invariant counts intervals**, for any
-  interval decomposition.
-* `TauCeti.rankInv_eq_encard_of_decomposition_Ico`: for a decomposition into half-open bars
-  `[b j, d j)`, the persistent Betti number at `s ≤ t` counts the bars with `b j ≤ s` and
-  `t < d j`.
-* `TauCeti.isIso_intervalModule_map`: the structure maps inside the interval are isomorphisms.
-* `TauCeti.intervalModule_comp_eq_zero_of_ne`: an endomorphism factoring through a different
-  interval module vanishes.
-* `TauCeti.intervalModule_end_app_injective` and `TauCeti.intervalModuleEndRingEquiv`:
-  evaluation at a point of the interval determines and realizes all fiber endomorphisms.
-* `TauCeti.intervalModuleEndOfFiber`: extend an endomorphism of a fiber on the support.
-* `TauCeti.isLocalRing_end_intervalModule`: a nonempty interval module over a local ring has
-  a local endomorphism ring.
-* `CategoryTheory.Iso.intervalModule_eq`: over a nontrivial ring, isomorphic interval modules
-  have the same support interval.
+* {forward}`TauCeti.rankInv_intervalModule_of_mem`,
+  {forward}`TauCeti.rankInv_intervalModule_of_notMem_left`,
+  {forward}`TauCeti.rankInv_intervalModule_of_notMem_right`: the rank invariant of an interval
+  module at $`s \le t` is $`1` when $`s, t \in I` and $`0` otherwise.
+* {forward}`TauCeti.rankInv_sigma_intervalModule`: the rank invariant of a coproduct of interval
+  modules at $`s \le t` is the number of intervals containing $`s` and $`t`.
+* {forward}`TauCeti.rankInv_eq_encard_of_decomposition`: *the rank invariant counts intervals*, for
+  any interval decomposition.
+* {forward}`TauCeti.rankInv_eq_encard_of_decomposition_Ico`: for a decomposition into half-open bars
+  $`[b(j), d(j))`, the persistent Betti number at $`s \le t` counts the bars with $`b j \le s` and
+  $`t < d(j)`.
+* {forward}`TauCeti.isIso_intervalModule_map`: the structure maps inside the interval are
+  isomorphisms.
+* {forward}`TauCeti.intervalModule_comp_eq_zero_of_ne`: an endomorphism factoring through a
+  different interval module vanishes.
+* {forward}`TauCeti.intervalModule_end_app_injective` and
+  {forward}`TauCeti.intervalModuleEndRingEquiv`: evaluation at a point of the interval determines
+  and realizes all fiber endomorphisms.
+* {forward}`TauCeti.intervalModuleEndOfFiber`: extend an endomorphism of a fiber on the support.
+* {forward}`TauCeti.isLocalRing_end_intervalModule`: a nonempty interval module over a local ring
+  has a local endomorphism ring.
+* {forward}`CategoryTheory.Iso.intervalModule_eq`: over a nontrivial ring, isomorphic interval
+  modules have the same support interval.
 
-The coefficient ring `R` lives in `Type`, as the space of an interval module is `R` itself and
-persistence modules take values in `ModuleCat.{0}`; the usual setting is a field.
+The coefficient ring $`R` lives in {lean}`Type`, as the space of an interval module is $`R` itself
+and persistence modules take values in {lean}`ModuleCat.{0}`; the usual setting is a field.
 -/
 
 public section
@@ -75,9 +84,10 @@ namespace TauCeti
 variable (R : Type) [Ring R]
 
 open scoped Classical in
-/-- The interval module of an order-connected set `I ⊆ ℝ`: its space at `t` is `R` when `t ∈ I` and
-`0` otherwise, realised as the functions on `{_u : Unit // t ∈ I}`, and its structure maps are the
-identity of `R` inside `I` and zero otherwise. -/
+/-- The interval module of an order-connected set $`I \subseteq \mathbb{R}`: its space at $`t` is
+{lean}`R` when $`t \in I` and $`0` otherwise, realised as the functions on
+$`\{u : \mathrm{Unit} \mid t \in I\}`, and its structure maps are the identity of {lean}`R` inside
+{lean}`I` and zero otherwise. -/
 def intervalModule (I : Set ℝ) (hI : I.OrdConnected) : PersistenceModule R where
   obj t := ModuleCat.of R ({_u : Unit // t ∈ I} → R)
   map {s _} _ := if hs : s ∈ I then
@@ -94,13 +104,13 @@ def intervalModule (I : Set ℝ) (hI : I.OrdConnected) : PersistenceModule R whe
 
 variable {R} {I : Set ℝ} {hI : I.OrdConnected} {s t : ℝ}
 
-/-- Inside the interval, the space of an interval module is `R`. -/
+/-- Inside the interval, the space of an interval module is {lean}`R`. -/
 def intervalModuleObjEquiv (ht : t ∈ I) : (intervalModule R I hI).obj t ≃ₗ[R] R :=
   have : Unique {_u : Unit // t ∈ I} := ⟨⟨(), ht⟩, fun _ ↦ rfl⟩
   LinearEquiv.funUnique {_u : Unit // t ∈ I} R R
 
-/-- Inside the interval, `intervalModuleObjEquiv` evaluates a function on
-`{_u : Unit // t ∈ I}` at its unique point. -/
+/-- Inside the interval, {name}`intervalModuleObjEquiv` evaluates a function on
+{lean}`{_u : Unit // t ∈ I}` at its unique point. -/
 private theorem intervalModuleObjEquiv_apply (ht : t ∈ I) (x : (intervalModule R I hI).obj t) :
     intervalModuleObjEquiv ht x = (x : {_u : Unit // t ∈ I} → R) ⟨(), ht⟩ :=
   -- `LinearEquiv.funUnique` evaluates at `default`, which is `⟨(), ht⟩` for the `Unique` instance
@@ -108,7 +118,7 @@ private theorem intervalModuleObjEquiv_apply (ht : t ∈ I) (x : (intervalModule
   rfl
 
 /-- Out of a point of the interval, a structure map of an interval module evaluates a function
-on `{_u : Unit // s ∈ I}` at its unique point. -/
+on {lean}`{_u : Unit // s ∈ I}` at its unique point. -/
 private theorem intervalModule_map_hom_apply_of_mem (f : s ⟶ t) (hs : s ∈ I)
     (x : (intervalModule R I hI).obj s) (u : {_u : Unit // t ∈ I}) :
     (((intervalModule R I hI).map f).hom x : {_u : Unit // t ∈ I} → R) u =
@@ -119,7 +129,7 @@ private theorem intervalModule_map_hom_apply_of_mem (f : s ⟶ t) (hs : s ∈ I)
   -- `ModuleCat.of`, which is the function type only after unfolding, so it is applied directly
   exact LinearMap.pi_apply _ _ _
 
-/-- Inside the interval, the structure maps of an interval module are the identity of `R`. -/
+/-- Inside the interval, the structure maps of an interval module are the identity of {lean}`R`. -/
 @[simp]
 theorem intervalModuleObjEquiv_map_hom_apply (f : s ⟶ t) (hs : s ∈ I) (ht : t ∈ I)
     (x : (intervalModule R I hI).obj s) :
@@ -151,7 +161,7 @@ theorem intervalModule_map_of_notMem_right (f : s ⟶ t) (ht : t ∉ I) :
   exact Subsingleton.elim _ _
 
 /-- Inside the interval, the structure maps of an interval module over a nontrivial ring are
-nonzero: they are the identity of `R`. -/
+nonzero: they are the identity of {lean}`R`. -/
 theorem intervalModule_map_ne_zero [Nontrivial R] (f : s ⟶ t) (hs : s ∈ I) (ht : t ∈ I) :
     (intervalModule R I hI).map f ≠ 0 := fun h ↦ by
   have := intervalModuleObjEquiv_map_hom_apply (R := R) (hI := hI) f hs ht
@@ -163,7 +173,7 @@ finite-dimensional). -/
 theorem isPFD_intervalModule : IsPFD (intervalModule R I hI) :=
   isPFD_iff.2 fun t ↦ inferInstanceAs (Module.Finite R ({_u : Unit // t ∈ I} → R))
 
-/-- Inside the interval, the structure map `V_s → V_t` of an interval module is surjective. -/
+/-- Inside the interval, the structure map $`V_s \to V_t` of an interval module is surjective. -/
 private theorem surjective_intervalModule_map (f : s ⟶ t) (hs : s ∈ I) (ht : t ∈ I) :
     Function.Surjective ((intervalModule R I hI).map f).hom := fun y ↦
   ⟨(intervalModuleObjEquiv hs).symm (intervalModuleObjEquiv ht y),
@@ -223,7 +233,8 @@ theorem intervalModule_comp_eq_zero_of_ne (hne : I ≠ J)
 
 end
 
-/-- The range of a structure map `V_s → V_t` of an interval module is zero unless `s, t ∈ I`. -/
+/-- The range of a structure map $`V_s \to V_t` of an interval module is zero unless $`s, t \in I`.
+-/
 private theorem subsingleton_range_intervalModule_map (f : s ⟶ t)
     (hst : s ∉ I ∨ t ∉ I) :
     Subsingleton (LinearMap.range ((intervalModule R I hI).map f).hom) := by
@@ -242,8 +253,8 @@ private theorem free_range_intervalModule_map (f : s ⟶ t) :
   · have := subsingleton_range_intervalModule_map (R := R) (hI := hI) f (not_and_or.1 hst)
     infer_instance
 
-/-- The rank of a structure map `V_s → V_t` of an interval module is the number of points of
-`{_u : Unit // s ∈ I ∧ t ∈ I}`: one when `s, t ∈ I`, none otherwise. -/
+/-- The rank of a structure map $`V_s \to V_t` of an interval module is the number of points of
+{lean}`{_u : Unit // s ∈ I ∧ t ∈ I}`: one when $`s, t \in I`, none otherwise. -/
 private theorem rank_intervalModule_map [StrongRankCondition R] (f : s ⟶ t) :
     ((intervalModule R I hI).map f).hom.rank = Cardinal.mk {_u : Unit // s ∈ I ∧ t ∈ I} := by
   by_cases hst : s ∈ I ∧ t ∈ I
@@ -254,7 +265,7 @@ private theorem rank_intervalModule_map [StrongRankCondition R] (f : s ⟶ t) :
     have : IsEmpty {_u : Unit // s ∈ I ∧ t ∈ I} := ⟨fun u ↦ hst u.property⟩
     rw [LinearMap.rank, rank_subsingleton', Cardinal.mk_eq_zero]
 
-/-- The rank invariant of an interval module at `s ≤ t` with `s, t ∈ I` is `1`. -/
+/-- The rank invariant of an interval module at $`s \le t` with $`s, t \in I` is $`1`. -/
 theorem rankInv_intervalModule_of_mem [StrongRankCondition R] (hs : s ∈ I) (ht : t ∈ I)
     (hst : s ≤ t) : rankInv (intervalModule R I hI) s t = 1 := by
   have : Unique {_u : Unit // s ∈ I ∧ t ∈ I} := ⟨⟨(), hs, ht⟩, fun _ ↦ rfl⟩
@@ -278,8 +289,8 @@ theorem rankInv_intervalModule_of_notMem_right [Nontrivial R] (ht : t ∉ I) :
     rw [LinearMap.rank, rank_subsingleton', map_zero]
   · rfl
 
-/-- The rank invariant of a coproduct of interval modules at `s ≤ t` is the number of intervals
-containing both `s` and `t`. -/
+/-- The rank invariant of a coproduct of interval modules at $`s \le t` is the number of intervals
+containing both {lean}`s` and {lean}`t`. -/
 theorem rankInv_sigma_intervalModule [StrongRankCondition R] {ι : Type} (I : ι → Set ℝ)
     (hI : ∀ j, (I j).OrdConnected) (hst : s ≤ t) :
     rankInv (∐ fun j ↦ intervalModule R (I j) (hI j)) s t = {j | s ∈ I j ∧ t ∈ I j}.encard := by
@@ -295,9 +306,9 @@ theorem rankInv_sigma_intervalModule [StrongRankCondition R] {ι : Type} (I : ι
   rw [← Cardinal.mk_sigma, Cardinal.mk_congr e, Cardinal.toENat_mk, Set.encard]
 
 variable (R) in
-/-- An interval decomposition of a persistence module `V`: an indexed family of nonempty
-order-connected sets `I j ⊆ ℝ` and an isomorphism of `V` with the coproduct of their interval
-modules. The intervals `I j` are the bars of the barcode of `V`. -/
+/-- An interval decomposition of a persistence module {lean}`V`: an indexed family of nonempty
+order-connected sets $`I j \subseteq \mathbb{R}` and an isomorphism of {lean}`V` with the coproduct
+of their interval modules. The intervals $`I(j)` are the bars of the barcode of {lean}`V`. -/
 structure IntervalDecomposition (V : PersistenceModule R) where
   /-- The index type of the summands. -/
   ι : Type
@@ -307,7 +318,7 @@ structure IntervalDecomposition (V : PersistenceModule R) where
   nonempty : ∀ j, (I j).Nonempty
   /-- Every interval is order-connected. -/
   ordConnected : ∀ j, (I j).OrdConnected
-  /-- The isomorphism of `V` with the coproduct of the interval modules. -/
+  /-- The isomorphism of {lean}`V` with the coproduct of the interval modules. -/
   iso : V ≅ ∐ fun j ↦ intervalModule R (I j) (ordConnected j)
 
 /-- The interval module of a nonempty order-connected set is its own one-summand interval
@@ -322,16 +333,17 @@ def IntervalDecomposition.ofIntervalModule (hne : I.Nonempty) :
 
 variable {V : PersistenceModule R}
 
-/-- **The rank invariant counts intervals.** For any interval decomposition of `V` and `s ≤ t`,
-`rankInv V s t` is the number of intervals containing both `s` and `t`. -/
+/-- *The rank invariant counts intervals.* For any interval decomposition of {lean}`V` and
+$`s \le t`, {lean}`rankInv V s t` is the number of intervals containing both {lean}`s` and
+{lean}`t`. -/
 theorem rankInv_eq_encard_of_decomposition [StrongRankCondition R] (D : IntervalDecomposition R V)
     (hst : s ≤ t) : rankInv V s t = {j | s ∈ D.I j ∧ t ∈ D.I j}.encard := by
   rw [D.iso.rankInv_congr, rankInv_sigma_intervalModule _ _ hst]
 
-/-- **The persistent Betti numbers of a barcode of half-open bars.** If every interval of a
-decomposition of `V` is a half-open bar `[b j, d j)`, then for `s ≤ t` the rank invariant
-`rankInv V s t` counts the bars with `b j ≤ s` and `t < d j`; on the diagonal, `rankInv V t t`
-counts the bars alive at `t`. -/
+/-- *The persistent Betti numbers of a barcode of half-open bars.* If every interval of a
+decomposition of {lean}`V` is a half-open bar $`[b(j), d(j))`, then for $`s \le t` the rank
+invariant {lean}`rankInv V s t` counts the bars with $`b j \le s` and $`t < d(j)`; on the diagonal,
+{lean}`rankInv V t t` counts the bars alive at {lean}`t`. -/
 theorem rankInv_eq_encard_of_decomposition_Ico [StrongRankCondition R]
     (D : IntervalDecomposition R V) {b d : D.ι → ℝ} (hD : ∀ j, D.I j = Set.Ico (b j) (d j))
     (hst : s ≤ t) : rankInv V s t = {j | b j ≤ s ∧ t < d j}.encard := by
@@ -364,8 +376,8 @@ theorem intervalModule_end_app_injective (ht : t ∈ I) :
     exact (ModuleCat.isZero_of_subsingleton (F.obj b)).eq_of_tgt _ _
 
 open scoped Classical in
-/-- Extend an endomorphism of a fiber inside the interval to the whole interval module,
-by transporting it through `intervalModuleObjEquiv` on the support and using zero elsewhere. -/
+/-- Extend an endomorphism of a fiber inside the interval to the whole interval module, by
+transporting it through {name}`intervalModuleObjEquiv` on the support and using zero elsewhere. -/
 def intervalModuleEndOfFiber (ht : t ∈ I) (g : End ((intervalModule R I hI).obj t)) :
     End (intervalModule R I hI) :=
   let F := intervalModule R I hI
@@ -418,7 +430,7 @@ theorem intervalModuleEndOfFiber_asHom_app (ht : t ∈ I)
 
 /-- Evaluation at a point of an interval identifies endomorphisms of its interval module
 with endomorphisms of the fiber at that point. This is the evaluation form of
-Chazal–de Silva–Glisse–Oudot, *The Structure and Stability of Persistence Modules*, Prop. 2.5. -/
+Chazal–de Silva–Glisse–Oudot, _The Structure and Stability of Persistence Modules_, Prop. 2.5. -/
 def intervalModuleEndRingEquiv (ht : t ∈ I) :
     End (intervalModule R I hI) ≃+* End ((intervalModule R I hI).obj t) where
   toFun α := End.of (α.asHom.app t)

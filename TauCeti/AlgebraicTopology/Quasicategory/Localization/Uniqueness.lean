@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of localizations
 
-Using the factorization theorem from `TauCeti.AlgebraicTopology.Quasicategory.Localization`,
+Using the factorization theorem from {module}`TauCeti.AlgebraicTopology.Quasicategory.Localization`,
 this file detects equivalences between factorizations through a localization. Consequently two
 localizations of the same simplicial set at the same marking, with quasicategory targets, are
 related by a categorical equivalence,
@@ -20,22 +23,22 @@ localizing at the empty marking is equivalent to being a categorical equivalence
 
 ## Main results
 
-* `SSet.IsLocalization.nonempty_iso_comp_iff`: restriction along a localization detects
+* {forward}`SSet.IsLocalization.nonempty_iso_comp_iff`: restriction along a localization detects
   isomorphisms between maps in the homotopy category of the functor quasicategory.
-* `SSet.IsLocalization.nonempty_iso_comp_id_of_isEquivalence`: maps `g` and `h` with `a ≫ g`
-  equivalent to `b` and `b ≫ h` equivalent to a localization `a` compose to a map equivalent to
-  the identity.
-* `SSet.IsLocalization.isCategoricalEquivalence_of_isEquivalence`: a compatible comparison map
-  between localizations with quasicategory targets is a categorical equivalence.
-* `SSet.IsLocalization.exists_isCategoricalEquivalence`: any two such localizations admit a
+* {forward}`SSet.IsLocalization.nonempty_iso_comp_id_of_isEquivalence`: maps $`g` and $`h` with
+  $`a \gg g` equivalent to $`b` and $`b \gg h` equivalent to a localization $`a` compose to a map
+  equivalent to the identity.
+* {forward}`SSet.IsLocalization.isCategoricalEquivalence_of_isEquivalence`: a compatible comparison
+  map between localizations with quasicategory targets is a categorical equivalence.
+* {forward}`SSet.IsLocalization.exists_isCategoricalEquivalence`: any two such localizations admit a
   compatible categorical equivalence.
-* `SSet.isLocalization_empty_iff`: a map between quasicategories localizes at the empty marking
-  exactly when it is a categorical equivalence.
+* {forward}`SSet.isLocalization_empty_iff`: a map between quasicategories localizes at the empty
+  marking exactly when it is a categorical equivalence.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 1.3.4.1.
-* J. Lurie, *Higher Topos Theory*, §1.2.7.
+* J. Lurie, _Higher Algebra_, Definition 1.3.4.1.
+* J. Lurie, _Higher Topos Theory_, §1.2.7.
 -/
 
 public section
@@ -48,8 +51,8 @@ namespace SSet.IsLocalization
 
 variable {C D E : SSet.{u}} {W : Set (C _⦋1⦌)} {f : C ⟶ D}
 
-/-- Two maps `g, h : D ⟶ E` from a localization into a quasicategory `E` are equivalent exactly
-when their restrictions along the localization map are. -/
+/-- Two maps $`g, h : D \longrightarrow E` from a localization into a quasicategory {lean}`E` are
+equivalent exactly when their restrictions along the localization map are. -/
 lemma nonempty_iso_comp_iff (hf : IsLocalization f W) [Quasicategory E] (g h : D ⟶ E) :
     Nonempty (HomotopyCategory.mk ((ihomObj₀Equiv _ _).symm (f ≫ g)) ≅
       HomotopyCategory.mk ((ihomObj₀Equiv _ _).symm (f ≫ h))) ↔
@@ -66,9 +69,10 @@ lemma nonempty_iso_comp_iff (hf : IsLocalization f W) [Quasicategory E] (g h : D
   exact ⟨fun ⟨e⟩ ↦ ⟨hF.preimageIso (eqToIso hg ≪≫ e ≪≫ (eqToIso hh).symm)⟩,
     fun ⟨e⟩ ↦ ⟨(eqToIso hg).symm ≪≫ F.mapIso e ≪≫ eqToIso hh⟩⟩
 
-/-- Let `a : C ⟶ A` be a localization with quasicategory target and `b : C ⟶ B` any map. Maps
-`g : A ⟶ B` and `h : B ⟶ A` such that `a ≫ g` is equivalent to `b` and `b ≫ h` to `a` compose to a
-map `g ≫ h` equivalent to the identity of `A`. -/
+/-- Let $`a : C \longrightarrow A` be a localization with quasicategory target and
+$`b : C \longrightarrow B` any map. Maps $`g : A \longrightarrow B` and $`h : B \longrightarrow A`
+such that $`a \gg g` is equivalent to {lean}`b` and $`b \gg h` to {lean}`a` compose to a map
+$`g \gg h` equivalent to the identity of {lean}`A`. -/
 lemma nonempty_iso_comp_id_of_isEquivalence {A B : SSet.{u}} [Quasicategory A]
     {a : C ⟶ A} {b : C ⟶ B} (ha : IsLocalization a W) {g : A ⟶ B} {h : B ⟶ A}
     (α : Edge ((ihomObj₀Equiv _ _).symm (a ≫ g)) ((ihomObj₀Equiv _ _).symm b))

@@ -8,45 +8,49 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.CompStruct
 public import TauCeti.AlgebraicTopology.Quasicategory.InnerFibration
 public import TauCeti.AlgebraicTopology.SimplicialSet.Slice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartesian edges and Cartesian fibrations
 
-Let `p : X ⟶ S` be a map of simplicial sets. An edge `f : x ⟶ y` of `X` is `p`-Cartesian when the
-map of slices
-`X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}`
-is a trivial fibration, that is, has the right lifting property with respect to all
-monomorphisms. Here `X_{/y}` is the slice over the restriction of `f` to its target vertex, and
-the map is `SSet.slice.restrictionMap`. A Cartesian fibration is an inner fibration `p` along which
-every edge of `S` ending at the image of a vertex `y` of `X` lifts to a `p`-Cartesian edge ending
-at `y`.
+Let $`p : X \longrightarrow S` be a map of simplicial sets. An edge $`f : x \longrightarrow y` of
+$`X` is $`p`-Cartesian when the map of slices
+$`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}` is a trivial fibration, that is, has
+the right lifting property with respect to all monomorphisms. Here $`X_{/y}` is the slice over the
+restriction of $`f` to its target vertex, and the map is {name}`SSet.slice.restrictionMap`. A
+Cartesian fibration is an inner fibration $`p` along which every edge of $`S` ending at the image of
+a vertex $`y` of $`X` lifts to a $`p`-Cartesian edge ending at $`y`.
 
-Cartesian fibrations over `S` are the fibrations which straightening identifies with contravariant
-functors from `S` to `∞`-categories; coCartesian fibrations, their duals, correspond to covariant
-functors. This file sets up the definitions and their formal properties: stability under
+Cartesian fibrations over $`S` are the fibrations which straightening identifies with contravariant
+functors from $`S` to $`\infty`-categories; coCartesian fibrations, their duals, correspond to
+covariant functors. This file sets up the definitions and their formal properties: stability under
 isomorphisms, base change and composition.
 
 ## Main definitions
 
-* `SSet.Edge.IsCartesian f p`: the edge `f` is `p`-Cartesian.
-* `SSet.CartesianFibration p`: the inner fibration `p` admits Cartesian lifts of all edges with
-  specified target.
+* {forward_lean}`SSet.Edge.IsCartesian f p`: the edge $`f` is $`p`-Cartesian.
+* {forward_lean}`SSet.CartesianFibration p`: the inner fibration $`p` admits Cartesian lifts of all
+  edges with specified target.
 
 ## Main results
 
-* `SSet.Edge.isCartesian_of_isIso`: every edge is Cartesian along an isomorphism.
-* `SSet.Edge.isCartesian_iff_rlp_slice_map`: over a terminal simplicial set, an edge `f : x ⟶ y`
-  is Cartesian exactly when the restriction of cones `X_{/f} ⟶ X_{/y}` is a trivial fibration.
-* `SSet.Edge.IsCartesian.of_isPullback`: in a pullback square, an edge is Cartesian along the
-  pulled-back map when its image is Cartesian along the original one.
-* `SSet.Edge.IsCartesian.comp`: if `f` is `p`-Cartesian and `p f` is `r`-Cartesian, then `f` is
-  `p ≫ r`-Cartesian.
-* `SSet.CartesianFibration.of_isPullback`, `SSet.CartesianFibration.comp`: Cartesian fibrations
-  are stable under base change and composition, and isomorphisms are Cartesian fibrations.
+* {forward}`SSet.Edge.isCartesian_of_isIso`: every edge is Cartesian along an isomorphism.
+* {forward}`SSet.Edge.isCartesian_iff_rlp_slice_map`: over a terminal simplicial set, an edge
+  $`f : x \longrightarrow y` is Cartesian exactly when the restriction of cones
+  $`X_{/f} \longrightarrow X_{/y}` is a trivial fibration.
+* {forward}`SSet.Edge.IsCartesian.of_isPullback`: in a pullback square, an edge is Cartesian along
+  the pulled-back map when its image is Cartesian along the original one.
+* {forward}`SSet.Edge.IsCartesian.comp`: if $`f` is $`p`-Cartesian and $`p(f)` is $`r`-Cartesian,
+  then $`f` is $`p \gg r`-Cartesian.
+* {forward}`SSet.CartesianFibration.of_isPullback`, {forward}`SSet.CartesianFibration.comp`:
+  Cartesian fibrations are stable under base change and composition, and isomorphisms are Cartesian
+  fibrations.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 2.4.1.1, Proposition 2.4.1.3, Definition 2.4.2.1
+* J. Lurie, _Higher Topos Theory_, Definition 2.4.1.1, Proposition 2.4.1.3, Definition 2.4.2.1
   and Proposition 2.4.2.3.
 -/
 public section
@@ -61,24 +65,25 @@ namespace Edge
 
 variable {X S : SSet.{u}} {x y : X _⦋0⦌}
 
-/-- An edge `f : x ⟶ y` of `X` is `p`-Cartesian for `p : X ⟶ S` if the map
-`X_{/f} ⟶ X_{/y} ×_{S_{/p y}} S_{/p f}` restricting a cone over `f` to the target vertex `y` and
-pushing it forward along `p` is a trivial fibration. -/
+/-- An edge $`f : x \longrightarrow y` of {lean}`X` is {lean}`p`-Cartesian for
+$`p : X \longrightarrow S` if the map $`X_{/f} \longrightarrow X_{/y} \times_{S_{/p(y)}} S_{/p(f)}`
+restricting a cone over {lean}`f` to the target vertex {lean}`y` and pushing it forward along
+{lean}`p` is a trivial fibration. -/
 def IsCartesian (f : Edge x y) (p : X ⟶ S) : Prop :=
   (monomorphisms SSet.{u}).rlp (slice.restrictionMap (stdSimplex.δ 0) p (yonedaEquiv.symm f.edge))
 
-/-- An edge is `p`-Cartesian exactly when its restriction map
-`SSet.slice.restrictionMap (stdSimplex.δ 0) p` is a trivial fibration. -/
+/-- An edge is {lean}`p`-Cartesian exactly when its restriction map
+{lean}`SSet.slice.restrictionMap (stdSimplex.δ 0) p` is a trivial fibration. -/
 lemma isCartesian_iff (f : Edge x y) (p : X ⟶ S) :
     f.IsCartesian p ↔
       (monomorphisms SSet.{u}).rlp
         (slice.restrictionMap (stdSimplex.δ 0) p (yonedaEquiv.symm f.edge)) :=
   Iff.rfl
 
-/-- **Over a terminal simplicial set, an edge `f : x ⟶ y` is Cartesian exactly when the
-restriction of cones `X_{/f} ⟶ X_{/y}` is a trivial fibration**: all slices of a terminal
-simplicial set are terminal, so the map defining Cartesian edges is this restriction of cones
-followed by an isomorphism. -/
+/-- *Over a terminal simplicial set, an edge $`f : x \longrightarrow y` is Cartesian exactly when
+the restriction of cones $`X_{/f} \longrightarrow X_{/y}` is a trivial fibration*: all slices of a
+terminal simplicial set are terminal, so the map defining Cartesian edges is this restriction of
+cones followed by an isomorphism. -/
 theorem isCartesian_iff_rlp_slice_map (f : Edge x y) (p : X ⟶ S) (hS : IsTerminal S) :
     f.IsCartesian p ↔ (monomorphisms SSet.{u}).rlp (slice.map (stdSimplex.δ 0) (𝟙 X) (by simp) :
       slice (yonedaEquiv.symm f.edge) ⟶ slice (stdSimplex.δ 0 ≫ yonedaEquiv.symm f.edge)) := by
@@ -92,7 +97,7 @@ theorem isCartesian_iff_rlp_slice_map (f : Edge x y) (p : X ⟶ S) (hS : IsTermi
     (slice.restrictionMap (stdSimplex.δ 0) p (yonedaEquiv.symm f.edge)) (pullback.fst _ _),
     slice.restrictionMap_fst]
 
-/-- Being `p`-Cartesian only depends on the underlying `1`-simplex of an edge. -/
+/-- Being {lean}`p`-Cartesian only depends on the underlying $`1`-simplex of an edge. -/
 lemma IsCartesian.of_edge_eq {x' y' : X _⦋0⦌} {f : Edge x y} {f' : Edge x' y'} {p : X ⟶ S}
     (hf : f.IsCartesian p) (h : f.edge = f'.edge) : f'.IsCartesian p := by
   rwa [isCartesian_iff, ← h]
@@ -102,8 +107,9 @@ lemma isCartesian_of_isIso (f : Edge x y) (p : X ⟶ S) [IsIso p] : f.IsCartesia
   rlp_of_isIso _ _
 
 /-- Cartesian edges are stable under base change: given a pullback square with sides
-`t : X' ⟶ X`, `p' : X' ⟶ S'`, `p : X ⟶ S` and `b : S' ⟶ S`, an edge of `X'` is `p'`-Cartesian when
-its image in `X` is `p`-Cartesian. -/
+$`t : X' \longrightarrow X`, $`p' : X' \longrightarrow S'`, $`p : X \longrightarrow S` and
+$`b : S' \longrightarrow S`, an edge of {lean}`X'` is {lean}`p'`-Cartesian when its image in
+{lean}`X` is {lean}`p`-Cartesian. -/
 lemma IsCartesian.of_isPullback {X' S' : SSet.{u}} {t : X' ⟶ X} {p' : X' ⟶ S'} {p : X ⟶ S}
     {b : S' ⟶ S} (sq : IsPullback t p' p b) {x' y' : X' _⦋0⦌} {f : Edge x' y'}
     (hf : (f.map t).IsCartesian p) : f.IsCartesian p' := by
@@ -120,9 +126,9 @@ lemma isCartesian_map_iff_of_iso {X' S' : SSet.{u}} {p : X ⟶ S} {p' : X' ⟶ S
   apply hf.of_edge_eq
   simp [map_edge]
 
-/-- If `f` is `p`-Cartesian and its image `p f` is `r`-Cartesian, then `f` is `p ≫ r`-Cartesian:
-the restriction map for `p ≫ r` is the restriction map for `p` followed by a base change of the
-restriction map for `r` at `p f`. -/
+/-- If {lean}`f` is {lean}`p`-Cartesian and its image $`p(f)` is {lean}`r`-Cartesian, then {lean}`f`
+is $`p \gg r`-Cartesian: the restriction map for $`p \gg r` is the restriction map for {lean}`p`
+followed by a base change of the restriction map for {lean}`r` at $`p(f)`. -/
 lemma IsCartesian.comp {Z : SSet.{u}} {f : Edge x y} {p : X ⟶ S} {r : S ⟶ Z}
     (hf : f.IsCartesian p) (hpf : (f.map p).IsCartesian r) : f.IsCartesian (p ≫ r) := by
   rw [isCartesian_iff, map_edge, ← yonedaEquiv_symm_comp] at hpf
@@ -132,9 +138,9 @@ lemma IsCartesian.comp {Z : SSet.{u}} {f : Edge x y} {p : X ⟶ S} {r : S ⟶ Z}
 
 end Edge
 
-/-- A map `p : X ⟶ S` is a Cartesian fibration if it is an inner fibration and every edge
-`e : s ⟶ p y` of `S` ending at the image of a vertex `y` of `X` lifts to a `p`-Cartesian edge
-`f : x ⟶ y` with `p f = e`. -/
+/-- A map $`p : X \longrightarrow S` is a Cartesian fibration if it is an inner fibration and every
+edge $`e : s \longrightarrow p y` of {name}`S` ending at the image of a vertex $`y` of {lean}`X`
+lifts to a {lean}`p`-Cartesian edge $`f : x \longrightarrow y` with $`p(f) = e`. -/
 class CartesianFibration {X S : SSet.{u}} (p : X ⟶ S) : Prop extends InnerFibration p where
   exists_isCartesian_lift {y : X _⦋0⦌} {s : S _⦋0⦌} (e : Edge s (p.app _ y)) :
     ∃ (x : X _⦋0⦌) (f : Edge x y), f.IsCartesian p ∧ (f.map p).edge = e.edge
@@ -152,9 +158,10 @@ instance of_isIso (p : X ⟶ S) [IsIso p] : CartesianFibration p where
       Edge.isCartesian_of_isIso _ _, by simp⟩
 
 /-- Cartesian fibrations are stable under base change: in a pullback square with sides
-`t : X' ⟶ X`, `p' : X' ⟶ S'`, `p : X ⟶ S` and `b : S' ⟶ S`, the map `p'` is a Cartesian fibration
-when `p` is. A Cartesian lift of an edge `e` of `S'` is assembled from `e` and a Cartesian lift of
-its image in `S`. -/
+$`t : X' \longrightarrow X`, $`p' : X' \longrightarrow S'`, $`p : X \longrightarrow S` and
+$`b : S' \longrightarrow S`, the map {lean}`p'` is a Cartesian fibration when {lean}`p` is. A
+Cartesian lift of an edge $`e` of {lean}`S'` is assembled from $`e` and a Cartesian lift of its
+image in {name}`S`. -/
 lemma of_isPullback {X' S' : SSet.{u}} {t : X' ⟶ X} {p' : X' ⟶ S'} {p : X ⟶ S} {b : S' ⟶ S}
     (sq : IsPullback t p' p b) [CartesianFibration p] : CartesianFibration p' where
   toInnerFibration := InnerFibration.of_isPullback sq
@@ -183,8 +190,8 @@ lemma of_isPullback {X' S' : SSet.{u}} {t : X' ⟶ X} {p' : X' ⟶ S'} {p : X �
     · simp only [Edge.map_edge, Edge.mk_edge]
       rw [← yonedaEquiv_comp, sq.lift_snd, Equiv.apply_symm_apply]
 
-/-- A composite of Cartesian fibrations is a Cartesian fibration: lift an edge first along `r`
-and then along `p`. -/
+/-- A composite of Cartesian fibrations is a Cartesian fibration: lift an edge first along {lean}`r`
+and then along {lean}`p`. -/
 instance comp {Z : SSet.{u}} (p : X ⟶ S) (r : S ⟶ Z) [CartesianFibration p]
     [CartesianFibration r] : CartesianFibration (p ≫ r) where
   mem := innerFibrations.comp_mem _ _ (mem_innerFibrations p) (mem_innerFibrations r)

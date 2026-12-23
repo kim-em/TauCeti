@@ -10,51 +10,57 @@ public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Compression
 public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Basic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair of a CW complex and its skeleton is highly connected
 
-Let `C` be a relative CW complex with base `D` in a Hausdorff space, and write
-`Xⁿ = skeletonLT C (n + 1)` for its `n`-skeleton. This file proves Hatcher's Corollary 4.12: the
-pair `(C, Xⁿ)` is `n`-connected. That is, the relative homotopy set `π_{k+1}(C, Xⁿ, a)` is trivial
-for `k + 1 ≤ n` and every `a ∈ Xⁿ` (`TauCeti.subsingleton_relHomotopyGroup_skeletonLT`), and so the
-inclusion `Xⁿ ↪ C` induces a surjection `π_k(Xⁿ, a) → π_k(C, a)` for `k ≤ n`
-(`TauCeti.surjective_homotopyGroupMap_skeletonLT`) and an injection for `k < n`
-(`TauCeti.injective_homotopyGroupMap_skeletonLT`). In degree zero these say that every point of `C`
-is joined by a path to a point of `Xⁿ`, and that for `n ≥ 1` two points of `Xⁿ` joined by a path
-in `C` are joined by a path in `Xⁿ`.
+Let $`C` be a relative CW complex with base $`D` in a Hausdorff space, and write
+$`X^n = \operatorname{skeletonLT}(C, n + 1)` for its $`n`-skeleton. This file proves Hatcher's
+Corollary 4.12: the pair $`(C, X^n)` is $`n`-connected. That is, the relative homotopy set
+$`\pi_{k+1}(C, X^n, a)` is trivial for $`k + 1 \le n` and every $`a \in X^n`
+({forward}`TauCeti.subsingleton_relHomotopyGroup_skeletonLT`), and so the inclusion
+$`X^n \hookrightarrow C` induces a surjection $`\pi_k(X^n, a) \to \pi_k(C, a)` for $`k \le n`
+({forward}`TauCeti.surjective_homotopyGroupMap_skeletonLT`) and an injection for $`k < n`
+({forward}`TauCeti.injective_homotopyGroupMap_skeletonLT`). In degree zero these say that every
+point of $`C` is joined by a path to a point of $`X^n`, and that for $`n \ge 1` two points of $`X^n`
+joined by a path in $`C` are joined by a path in $`X^n`.
 
-The subspace `A` of the statements is any set equal to `Xⁿ`, together with the inclusion `A ⊆ C`
-from which the pair `(C, A)` is built. Taking `A = Xⁿ` gives the statement about the skeleton.
-When `C` has no cells of dimension at most `n`, the skeleton `Xⁿ` is the base `D`
-(`TauCeti.skeletonLT_eq_base_of_isEmpty_cell`), and taking `A = D` gives Hatcher's statement for
-a CW pair `(C, D)` all of whose cells outside `D` have dimension greater than `n`: attaching such
-cells does not change `π_k` for `k < n`, and induces a surjection on `π_n`.
+The subspace $`A` of the statements is any set equal to $`X^n`, together with the inclusion
+$`A \subseteq C` from which the pair $`(C, A)` is built. Taking $`A = X^n` gives the statement about
+the skeleton. When $`C` has no cells of dimension at most $`n`, the skeleton $`X^n` is the base $`D`
+({name}`TauCeti.skeletonLT_eq_base_of_isEmpty_cell`), and taking $`A = D` gives Hatcher's statement
+for a CW pair $`(C, D)` all of whose cells outside $`D` have dimension greater than $`n`: attaching
+such cells does not change $`\pi_k` for $`k < n`, and induces a surjection on $`\pi_n`.
 
 The input is the compression of maps of low-dimensional compacta into skeleta
-(`TauCeti.exists_homotopicRel_skeletonLT_finrank`), the step of cellular approximation that
-concerns a single map. A relative cube `I × Iᵏ → C` is a map of pairs
-`(I × Iᵏ, ∂(I × Iᵏ)) → (C, Xⁿ)` out of a compactum of dimension `k + 1 ≤ n`, so it is homotopic,
-relative to the boundary of the cube, to a map into `Xⁿ`; by the compression criterion
-(`TauCeti.RelHomotopyGroup.subsingleton_iff`) its class is trivial. The absolute statements
-follow from the exact homotopy sequence of the pair `(C, Xⁿ)`.
+({name}`TauCeti.exists_homotopicRel_skeletonLT_finrank`), the step of cellular approximation that
+concerns a single map. A relative cube $`I \times I^k \to C` is a map of pairs
+$`(I \times I^k, \partial(I \times I^k)) \to (C, X^n)` out of a compactum of dimension
+$`k + 1 \le n`, so it is homotopic, relative to the boundary of the cube, to a map into $`X^n`; by
+the compression criterion ({name}`TauCeti.RelHomotopyGroup.subsingleton_iff`) its class is trivial.
+The absolute statements follow from the exact homotopy sequence of the pair $`(C, X^n)`.
 
 ## Main results
 
-* `TauCeti.subsingleton_relHomotopyGroup_skeletonLT`: `π_{k+1}(C, Xⁿ, a)` is trivial for `k < n`.
-* `TauCeti.exists_joined_skeletonLT`, `TauCeti.joined_skeletonLT_iff`: every point of `C`
-  is joined to `Xⁿ`, and for `n ≥ 1` points of `Xⁿ` joined in `C` are joined in `Xⁿ`.
-* `TauCeti.surjective_homotopyGroupMap_skeletonLT`: `π_k(Xⁿ, a) → π_k(C, a)` is surjective for
-  `k ≤ n`.
-* `TauCeti.injective_homotopyGroupMap_skeletonLT`: `π_k(Xⁿ, a) → π_k(C, a)` is injective for
-  `k < n`.
-* `TauCeti.isNConnected_inclusion_skeletonLT`: the inclusion `Xⁿ ↪ C` is an `n`-connected map.
-* `TauCeti.isNConnected_of_range_eq_skeletonLT`: an embedding onto the `n`-skeleton of a CW
-  structure on the whole space is `n`-connected.
+* {forward}`TauCeti.subsingleton_relHomotopyGroup_skeletonLT`: $`\pi_{k+1}(C, X^n, a)` is trivial
+  for $`k < n`.
+* {name}`TauCeti.exists_joined_skeletonLT`, {name}`TauCeti.joined_skeletonLT_iff`: every point of
+  $`C` is joined to $`X^n`, and for $`n \ge 1` points of $`X^n` joined in $`C` are joined in $`X^n`.
+* {forward}`TauCeti.surjective_homotopyGroupMap_skeletonLT`: $`\pi_k(X^n, a) \to \pi_k(C, a)` is
+  surjective for $`k \le n`.
+* {forward}`TauCeti.injective_homotopyGroupMap_skeletonLT`: $`\pi_k(X^n, a) \to \pi_k(C, a)` is
+  injective for $`k < n`.
+* {forward}`TauCeti.isNConnected_inclusion_skeletonLT`: the inclusion $`X^n \hookrightarrow C` is an
+  $`n`-connected map.
+* {forward}`TauCeti.isNConnected_of_range_eq_skeletonLT`: an embedding onto the $`n`-skeleton of a
+  CW structure on the whole space is $`n`-connected.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Corollary 4.12.
 -/
 
@@ -72,9 +78,10 @@ namespace TauCeti
 variable {X : Type u} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D]
   {n : ℕ} {A : Set X}
 
-/-- **The pair `(C, Xⁿ)` is `n`-connected** (Hatcher, Corollary 4.12). If `A` is the `n`-skeleton
-`skeletonLT C (n + 1)` of a relative CW complex `C`, then the relative homotopy set
-`π_{k+1}(C, A, a)` is trivial for every `a ∈ A`, where `k = Nat.card N < n`. -/
+/-- *The pair $`(C, X^n)` is {lean}`n`-connected* (Hatcher, Corollary 4.12). If {lean}`A` is the
+{lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative CW complex {lean}`C`, then the
+relative homotopy set $`\pi_{k+1}(C, A, a)` is trivial for every $`a \in A`, where
+$`k` is {lean}`Nat.card N` and {lean}`Nat.card N < n`. -/
 theorem subsingleton_relHomotopyGroup_skeletonLT {N : Type v} [Finite N] (hN : Nat.card N < n)
     (hA : (skeletonLT C (n + 1) : Set X) = A) (hAC : A ⊆ C) (a : A) :
     Subsingleton (RelHomotopyGroup N ⟨TopPair.ofInclusion (X := TopCat.of X) hAC, a⟩) := by
@@ -105,10 +112,10 @@ theorem subsingleton_relHomotopyGroup_skeletonLT {N : Type v} [Finite N] (hN : N
        prop' t y hy := ?_ }⟩, fun y ↦ ⟨⟨_, hA ▸ hg (e y)⟩, rfl⟩⟩
   exact (H.prop t (e y) (hbd hy)).trans (hfe y)
 
-/-- **The inclusion of the `n`-skeleton is surjective on `π_k` for `k ≤ n`** (Hatcher,
-Corollary 4.12). If `A` is the `n`-skeleton `skeletonLT C (n + 1)` of a relative CW complex `C`,
-then the inclusion `A ↪ C` induces a surjection `π_k(A, a) → π_k(C, a)`, where
-`k = Nat.card N ≤ n`. -/
+/-- *The inclusion of the {lean}`n`-skeleton is surjective on $`\pi_k` for $`k \le n`* (Hatcher,
+Corollary 4.12). If {lean}`A` is the {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative
+CW complex {lean}`C`, then the inclusion $`A \hookrightarrow C` induces a surjection
+$`\pi_k(A, a) \to \pi_k(C, a)`, where $`k` is {lean}`Nat.card N` and {lean}`Nat.card N ≤ n`. -/
 theorem surjective_homotopyGroupMap_skeletonLT {N : Type v} [Finite N] (hN : Nat.card N ≤ n)
     (hA : (skeletonLT C (n + 1) : Set X) = A) (hAC : A ⊆ C) (a : A) :
     Function.Surjective
@@ -132,10 +139,10 @@ theorem surjective_homotopyGroupMap_skeletonLT {N : Type v} [Finite N] (hN : Nat
     exact ⟨HomotopyGroup.congrEquiv e b,
       (HomotopyGroup.map_congrEquiv _ _ e b).trans ((Equiv.eq_symm_apply _).1 hb)⟩
 
-/-- **The inclusion of the `n`-skeleton is injective on `π_k` for `k < n`** (Hatcher,
-Corollary 4.12). If `A` is the `n`-skeleton `skeletonLT C (n + 1)` of a relative CW complex `C`,
-then the inclusion `A ↪ C` induces an injection `π_k(A, a) → π_k(C, a)`, where
-`k = Nat.card N < n`. -/
+/-- *The inclusion of the {lean}`n`-skeleton is injective on $`\pi_k` for $`k < n`* (Hatcher,
+Corollary 4.12). If {lean}`A` is the {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative
+CW complex {lean}`C`, then the inclusion $`A \hookrightarrow C` induces an injection
+$`\pi_k(A, a) \to \pi_k(C, a)`, where $`k` is {lean}`Nat.card N` and {lean}`Nat.card N < n`. -/
 theorem injective_homotopyGroupMap_skeletonLT {N : Type v} [Finite N] (hN : Nat.card N < n)
     (hA : (skeletonLT C (n + 1) : Set X) = A) (hAC : A ⊆ C) (a : A) :
     Function.Injective
@@ -156,19 +163,19 @@ theorem injective_homotopyGroupMap_skeletonLT {N : Type v} [Finite N] (hN : Nat.
     rw [← hr, Subsingleton.elim r default, RelHomotopyGroup.boundary_default,
       HomotopyGroup.mk_const_eq_one]
 
-/-- **The inclusion of the `n`-skeleton is an `n`-connected map** (Hatcher, Corollary 4.12). If `A`
-is the `n`-skeleton `skeletonLT C (n + 1)` of a relative CW complex `C`, then the inclusion
-`A ↪ C` is `n`-connected. -/
+/-- *The inclusion of the {lean}`n`-skeleton is an {lean}`n`-connected map* (Hatcher, Corollary
+4.12). If {lean}`A` is the {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative CW complex
+{lean}`C`, then the inclusion $`A \hookrightarrow C` is {lean}`n`-connected. -/
 theorem isNConnected_inclusion_skeletonLT (hA : (skeletonLT C (n + 1) : Set X) = A)
     (hAC : A ⊆ C) : (ContinuousMap.inclusion hAC).IsNConnected n where
   exists_joined := exists_joined_skeletonLT hA hAC
   injective k hk := injective_homotopyGroupMap_skeletonLT (by simpa using hk) hA hAC
   surjective k hk := surjective_homotopyGroupMap_skeletonLT (by simpa using hk) hA hAC
 
-/-- **An embedding onto the `n`-skeleton is `n`-connected.** If a CW structure `C`, relative to
-`D`, fills the whole space `X`, and an embedding `f : Z → X` maps onto its `n`-skeleton
-`skeletonLT C (n + 1)`, then `f` is an `n`-connected map: up to homeomorphisms of the source and of
-the target it is the inclusion of the skeleton. -/
+/-- *An embedding onto the {lean}`n`-skeleton is {lean}`n`-connected.* If a CW structure {lean}`C`,
+relative to {lean}`D`, fills the whole space {lean}`X`, and an embedding $`f : Z \to X` maps onto
+its {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)`, then {lean}`f` is an {lean}`n`-connected map:
+up to homeomorphisms of the source and of the target it is the inclusion of the skeleton. -/
 theorem isNConnected_of_range_eq_skeletonLT {Z : Type u} [TopologicalSpace Z] {f : C(Z, X)}
     (hf : IsEmbedding f) (hC : C = univ) (hA : range f = skeletonLT C (n + 1)) :
     f.IsNConnected n := by

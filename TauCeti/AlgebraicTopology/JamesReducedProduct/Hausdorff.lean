@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import TauCeti.AlgebraicTopology.JamesReducedProduct.JamesMap
 public import TauCeti.Topology.Separation.CompletelyRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The James reduced product is Hausdorff
 
-The James reduced product `J X` of a completely regular `T₁` space `(X, x₀)` is Hausdorff
-(`TauCeti.JamesReducedProduct.instT2Space`). This covers every metric space and every Hausdorff
-CW complex, which is normal (`TauCeti.instNormalSpaceOfCWComplexUniv`). Hausdorffness is part of
-what a CW structure on `J X` requires.
+The James reduced product $`J X` of a completely regular $`T_1` space $`(X, x_0)` is Hausdorff
+({forward}`TauCeti.JamesReducedProduct.instT2Space`). This covers every metric space and every
+Hausdorff CW complex, which is normal
+({name (scope := "TauCeti.Topology.CWComplex.Classical.Normal")}`TauCeti.instNormalSpaceOfCWComplexUniv`).
+Hausdorffness is part of what a CW structure on $`J X` requires.
 
-The topology of `J X` is a final topology, so its points are separated by mapping them into a
+The topology of $`J X` is a final topology, so its points are separated by mapping them into a
 Hausdorff space.
 
-* For a space `Y` whose basepoint is the zero set of a continuous function `u : Y → ℝ≥0` and whose
-  reduced suspension is Hausdorff, such as a finite-dimensional real vector space with the norm, the
-  James map `J Y → Ωᴹ(ΣY)` is injective (`TauCeti.JamesReducedProduct.jamesMap_injective`) and its
-  target is Hausdorff.
-* Two reduced words of `J X` use finitely many letters. Since `X` is completely regular, there is a
-  continuous map `g : X → ℝⁿ` sending the basepoint to `0` that is injective on these letters and
-  the basepoint (`Set.Finite.exists_continuousMap_injOn`), and `J g : J X → J(ℝⁿ)` keeps the two
-  words apart (`TauCeti.JamesReducedProduct.injOn_map`).
+* For a space $`Y` whose basepoint is the zero set of a continuous function
+  $`u : Y \to \mathbb{R}\ge0` and whose reduced suspension is Hausdorff, such as a
+  finite-dimensional real vector space with the norm, the James map $`J Y \to \Omega^M(\Sigma Y)` is
+  injective ({name}`TauCeti.JamesReducedProduct.jamesMap_injective`) and its target is Hausdorff.
+* Two reduced words of $`J X` use finitely many letters. Since $`X` is completely regular, there is
+  a continuous map $`g : X \to \mathbb{R}^n` sending the basepoint to $`0` that is injective on
+  these letters and the basepoint ({name}`Set.Finite.exists_continuousMap_injOn`), and
+  $`J g : J X \to J(\mathbb{R}^n)` keeps the two words apart
+  ({name}`TauCeti.JamesReducedProduct.injOn_map`).
 
-The basepoint need not be the zero set of a continuous function on `X` itself.
+The basepoint need not be the zero set of a continuous function on $`X` itself.
 
 ## References
 
-* I. M. James, *Reduced product spaces*, Ann. of Math. (2) 62 (1955), 170–197.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.C.
+* I. M. James, _Reduced product spaces_, Ann. of Math. (2) 62 (1955), 170–197.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.C.
 -/
 
 public section
@@ -51,7 +56,7 @@ namespace JamesReducedProduct
 
 variable {X : Type u} [TopologicalSpace X] {x₀ : X}
 
-/-- **The James reduced product of a completely regular `T₁` space is Hausdorff**; in particular
+/-- *The James reduced product of a completely regular $`T_1` space is Hausdorff*; in particular
 the James reduced product of a metric space or of a Hausdorff CW complex is Hausdorff. -/
 instance instT2Space [T35Space X] : T2Space (JamesReducedProduct X x₀) where
   t2 w w' hne := by

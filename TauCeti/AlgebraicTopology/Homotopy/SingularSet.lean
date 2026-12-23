@@ -10,59 +10,67 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Simplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial and cubical homotopy groups of a space
 
-For a topological space `X` with a point `x`, the singular simplicial set `TopCat.toSSet.obj X`
-is a Kan complex (`TopCat.kanComplex_toSSet_obj`), so it has combinatorial homotopy groups
-`SSet.KanComplex.π (n + 1) (TopCat.toSSet.obj X) x`, built from pointed simplices
-`Δ[n + 1] ⟶ TopCat.toSSet.obj X` up to homotopy relative to the boundary. Mathlib's homotopy
-groups `HomotopyGroup (Fin (n + 1)) X x` are built instead from generalized loops `Iⁿ⁺¹ → X` up
-to homotopy relative to the boundary of the cube. This file identifies the two, naturally in
-based maps (`TopCat.toSSetPiEquivHomotopyGroup`, `TopCat.toSSetPiEquivHomotopyGroup_map`).
+For a topological space $`X` with a point $`x`, the singular simplicial set
+{forward_lean}`TopCat.toSSet.obj X` is a Kan complex ({name}`TopCat.kanComplex_toSSet_obj`), so it
+has combinatorial homotopy groups {forward_lean}`SSet.KanComplex.π (n + 1) (TopCat.toSSet.obj X) x`,
+built from pointed simplices maps from $`\Delta[n + 1]` to {forward_lean}`TopCat.toSSet.obj X` up to
+homotopy relative to the boundary. Mathlib's homotopy groups {name}`HomotopyGroup` of $`X` at $`x`
+indexed by $`\operatorname{Fin}(n + 1)` are built instead from generalized loops $`I^{n+1} \to X` up
+to homotopy relative to the boundary of the cube. This file identifies the two, naturally in based
+maps ({forward}`TopCat.toSSetPiEquivHomotopyGroup`,
+{forward}`TopCat.toSSetPiEquivHomotopyGroup_map`).
 
-* A pointed `(n + 1)`-simplex of `TopCat.toSSet.obj X` at `x` is a continuous map `Δⁿ⁺¹ → X`
-  sending every facet to `x` (`TopCat.ptSimplexEquiv`), and precomposition with the quotient
-  map `Convexity.StdSimplex.ofCube (n + 1) : Iⁿ⁺¹ → Δⁿ⁺¹` turns these maps bijectively into
-  generalized loops (`GenLoop.simplexEquiv`).
-* In a Kan complex, two pointed simplices `p` and `q` are homotopic exactly when they are related
-  by `SSet.PtSimplex.RelStruct₀`: they are the faces `0` and `1` of an `(n + 2)`-simplex whose
-  other faces are constant. For the singular simplicial set this is a continuous map
-  `Δⁿ⁺² → X` with these faces (`TopCat.nonempty_relStruct₀_iff`), which is exactly the condition
-  for the corresponding generalized loops to be homotopic relative to the boundary
-  (`GenLoop.homotopic_simplexEquiv_iff`).
+* A pointed $`(n + 1)`-simplex of {forward_lean}`TopCat.toSSet.obj X` at $`x` is a continuous map
+  $`\Delta^{n+1} \to X` sending every facet to $`x` ({forward}`TopCat.ptSimplexEquiv`), and
+  precomposition with the quotient map $`I^{n+1} \to \Delta^{n+1}` given by
+  {name}`Convexity.StdSimplex.ofCube` at $`n + 1` turns these maps bijectively into generalized
+  loops ({name}`GenLoop.simplexEquiv`).
+* In a Kan complex, two pointed simplices $`p` and $`q` are homotopic exactly when they are related
+  by {name}`SSet.PtSimplex.RelStruct₀`: they are the faces $`0` and $`1` of an $`(n + 2)`-simplex
+  whose other faces are constant. For the singular simplicial set this is a continuous map
+  $`\Delta^{n+2} \to X` with these faces ({forward}`TopCat.nonempty_relStruct₀_iff`), which is
+  exactly the condition for the corresponding generalized loops to be homotopic relative to the
+  boundary ({name}`GenLoop.homotopic_simplexEquiv_iff`).
 
 The bijection sends the identity element to the identity element
-(`TopCat.toSSetPiEquivHomotopyGroup_one`), and it reverses products
-(`TopCat.toSSetPiEquivHomotopyGroup_mul_reverse`). A product `π.mk p * π.mk q` is witnessed by a
-map `Δⁿ⁺² → X` whose facets `n + 2`, `n + 1` and `n` are `p`, the product and `q`, so the product
-runs `p` before `q` in the last direction of the cube
-(`GenLoop.homotopic_simplexEquiv_transAt_last`), whereas Mathlib's product `⟦f⟧ * ⟦g⟧` runs `g`
-before `f`. So in every positive degree the bijection is a group isomorphism onto the opposite of
-Mathlib's homotopy group (`TopCat.toSSetPiMulEquivHomotopyGroupMulOpposite`). In degrees at least
-two Mathlib's homotopy groups are commutative, so the bijection is a group isomorphism
-(`TopCat.toSSetPiMulEquivHomotopyGroup`).
+({forward}`TopCat.toSSetPiEquivHomotopyGroup_one`), and it reverses products
+({forward}`TopCat.toSSetPiEquivHomotopyGroup_mul_reverse`). A product $`[p] \cdot [q]` is witnessed
+by a map $`\Delta^{n+2} \to X` whose facets $`n + 2`, $`n + 1` and $`n` are $`p`, the product and
+$`q`, so the product runs $`p` before $`q` in the last direction of the cube
+({name}`GenLoop.homotopic_simplexEquiv_transAt_last`), whereas Mathlib's product $`[f] \cdot [g]`
+runs $`g` before $`f`. So in every positive degree the bijection is a group isomorphism onto the
+opposite of Mathlib's homotopy group ({forward}`TopCat.toSSetPiMulEquivHomotopyGroupMulOpposite`).
+In degrees at least two Mathlib's homotopy groups are commutative, so the bijection is a group
+isomorphism ({forward}`TopCat.toSSetPiMulEquivHomotopyGroup`).
 
 ## Main declarations
 
-* `TopCat.ptSimplexEquiv`: pointed simplices of the singular simplicial set as maps out of a
-  simplex sending every facet to the base point.
-* `TopCat.nonempty_relStruct₀_iff`: the relation `SSet.PtSimplex.RelStruct₀` in the singular
-  simplicial set, in terms of maps out of a simplex.
-* `TopCat.toSSetPiEquivHomotopyGroup`: the bijection
-  `SSet.KanComplex.π (n + 1) (TopCat.toSSet.obj X) x ≃ HomotopyGroup (Fin (n + 1)) X x`, with
-  `TopCat.toSSetPiEquivHomotopyGroup_mk` its value on a pointed simplex and
-  `TopCat.toSSetPiEquivHomotopyGroup_map` its naturality.
-* `TopCat.toSSetPiEquivHomotopyGroup_mul_reverse`, `TopCat.toSSetPiEquivHomotopyGroup_inv`: the
-  bijection reverses products and preserves inverses.
-* `TopCat.toSSetPiMulEquivHomotopyGroupMulOpposite`: the group isomorphism onto the opposite of
-  Mathlib's homotopy group, in every positive degree.
-* `TopCat.toSSetPiMulEquivHomotopyGroup`: the group isomorphism in degrees at least two.
+* {forward}`TopCat.ptSimplexEquiv`: pointed simplices of the singular simplicial set as maps out of
+  a simplex sending every facet to the base point.
+* {forward}`TopCat.nonempty_relStruct₀_iff`: the relation {name}`SSet.PtSimplex.RelStruct₀` in the
+  singular simplicial set, in terms of maps out of a simplex.
+* {forward}`TopCat.toSSetPiEquivHomotopyGroup`: the bijection between the homotopy group
+  {name}`SSet.KanComplex.π` in degree $`n + 1` of {forward_lean}`TopCat.toSSet.obj X` at $`x` and
+  {forward_lean}`HomotopyGroup (Fin (n + 1)) X x`, with
+  {forward}`TopCat.toSSetPiEquivHomotopyGroup_mk` its value on a pointed simplex and
+  {forward}`TopCat.toSSetPiEquivHomotopyGroup_map` its naturality.
+* {forward}`TopCat.toSSetPiEquivHomotopyGroup_mul_reverse`,
+  {forward}`TopCat.toSSetPiEquivHomotopyGroup_inv`: the bijection reverses products and preserves
+  inverses.
+* {forward}`TopCat.toSSetPiMulEquivHomotopyGroupMulOpposite`: the group isomorphism onto the
+  opposite of Mathlib's homotopy group, in every positive degree.
+* {forward}`TopCat.toSSetPiMulEquivHomotopyGroup`: the group isomorphism in degrees at least two.
 
 ## References
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, University of Chicago Press, 1967,
+* J. P. May, _Simplicial Objects in Algebraic Topology_, University of Chicago Press, 1967,
   §16, for the comparison of the homotopy groups of the singular complex of a space with those of
   the space.
 -/
@@ -78,8 +86,8 @@ namespace TopCat
 
 variable (X : TopCat.{u}) (x : X) (n : ℕ)
 
-/-- The pointed `(n + 1)`-simplices of the singular simplicial set of `X` at `x` are the maps
-`Δⁿ⁺¹ → X` sending every facet to `x`. -/
+/-- The pointed $`(n + 1)`-simplices of the singular simplicial set of {lean}`X` at {lean}`x` are
+the maps $`\Delta^{n+1} \to X` sending every facet to {lean}`x`. -/
 def ptSimplexEquiv : (toSSet.obj X).PtSimplex (n + 1) (toSSetObj₀Equiv.symm x) ≃
     {φ : C(StdSimplex ℝ (Fin (n + 2)), X) //
       ∀ (i : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 1))), φ (z.map i.succAbove) = x} where
@@ -114,9 +122,9 @@ lemma coe_ptSimplexEquiv_apply (p : (toSSet.obj X).PtSimplex (n + 1) (toSSetObj�
       X.toSSetObjEquiv _ (yonedaEquiv p.map) :=
   (rfl)
 
-/-- Two pointed simplices `p` and `q` of the singular simplicial set are related by
-`SSet.PtSimplex.RelStruct₀` exactly when they are the facets `0` and `1` of a map `Δⁿ⁺² → X`
-sending its other facets to `x`. -/
+/-- Two pointed simplices {lean}`p` and {lean}`q` of the singular simplicial set are related by
+{name}`SSet.PtSimplex.RelStruct₀` exactly when they are the facets $`0` and $`1` of a map
+$`\Delta^{n+2} \to X` sending its other facets to {lean}`x`. -/
 theorem nonempty_relStruct₀_iff
     {p q : (toSSet.obj X).PtSimplex (n + 1) (toSSetObj₀Equiv.symm x)} :
     Nonempty (p.RelStruct₀ q) ↔
@@ -149,7 +157,7 @@ theorem nonempty_relStruct₀_iff
                simpa using hj j (by simpa using hj') z }⟩
 
 /-- Two pointed simplices of the singular simplicial set are related by
-`SSet.PtSimplex.RelStruct₀` exactly when the corresponding generalized loops are homotopic. -/
+{name}`SSet.PtSimplex.RelStruct₀` exactly when the corresponding generalized loops are homotopic. -/
 private lemma nonempty_relStruct₀_iff_homotopic
     {p q : (toSSet.obj X).PtSimplex (n + 1) (toSSetObj₀Equiv.symm x)} :
     Nonempty (p.RelStruct₀ q) ↔ GenLoop.Homotopic
@@ -158,9 +166,10 @@ private lemma nonempty_relStruct₀_iff_homotopic
   nonempty_relStruct₀_iff.trans GenLoop.homotopic_simplexEquiv_iff.symm
 
 variable (X x n) in
-/-- The homotopy groups of the singular simplicial set of `X`, a Kan complex, are the homotopy
-groups of `X`: a pointed simplex `Δⁿ⁺¹ → X` is sent to the generalized loop obtained by
-precomposition with `Convexity.StdSimplex.ofCube (n + 1) : Iⁿ⁺¹ → Δⁿ⁺¹`. -/
+/-- The homotopy groups of the singular simplicial set of {lean}`X`, a Kan complex, are the homotopy
+groups of {lean}`X`: a pointed simplex $`\Delta^{n+1} \to X` is sent to the generalized loop
+obtained by precomposition with {lean}`Convexity.StdSimplex.ofCube (n + 1)`, the quotient map
+$`I^{n+1} \to \Delta^{n+1}`. -/
 def toSSetPiEquivHomotopyGroup :
     KanComplex.π (n + 1) (toSSet.obj X) (toSSetObj₀Equiv.symm x) ≃
       HomotopyGroup (Fin (n + 1)) X x := by
@@ -216,10 +225,12 @@ theorem toSSetPiEquivHomotopyGroup_map {Y : TopCat.{u}} (f : X ⟶ Y)
       HomotopyGroup.map_mk]
     exact congrArg _ (GenLoop.ext _ _ fun t => by simp [yonedaEquiv_comp])
 
-/-- The comparison of homotopy groups reverses products. The product `π.mk p * π.mk q` is the
-class of the facet `n + 1` of an `(n + 2)`-simplex whose facets `n + 2` and `n` are `p` and `q`
-(`SSet.KanComplex.π.mul_mk_eq_iff`), which runs `p` before `q` in the last direction of the
-cube, whereas Mathlib's product `⟦f⟧ * ⟦g⟧` runs `g` before `f` (`HomotopyGroup.mul_spec`). -/
+/-- The comparison of homotopy groups reverses products. The product $`[p] \cdot [q]` is the class
+of the facet $`n + 1` of an $`(n + 2)`-simplex whose facets $`n + 2` and {lean}`n` are $`p` and $`q`
+({name}`SSet.KanComplex.π.mul_mk_eq_iff`), which runs $`p` before $`q` in the last direction of the
+cube, whereas Mathlib's product $`[f] \cdot [g]` runs $`g` before $`f`
+({name}`HomotopyGroup.mul_spec`).
+-/
 @[simp]
 theorem toSSetPiEquivHomotopyGroup_mul_reverse
     (a b : KanComplex.π (n + 1) (toSSet.obj X) (toSSetObj₀Equiv.symm x)) :
@@ -260,8 +271,8 @@ lemma toSSetPiEquivHomotopyGroup_inv
 
 variable (X x n) in
 /-- In every positive degree, the comparison of the homotopy groups of the singular simplicial set
-of `X` with those of `X` is a group isomorphism onto the opposite of Mathlib's homotopy group,
-since it reverses products (`TopCat.toSSetPiEquivHomotopyGroup_mul_reverse`). -/
+of {lean}`X` with those of {lean}`X` is a group isomorphism onto the opposite of Mathlib's homotopy
+group, since it reverses products ({name}`TopCat.toSSetPiEquivHomotopyGroup_mul_reverse`). -/
 def toSSetPiMulEquivHomotopyGroupMulOpposite :
     KanComplex.π (n + 1) (toSSet.obj X) (toSSetObj₀Equiv.symm x) ≃*
       (HomotopyGroup (Fin (n + 1)) X x)ᵐᵒᵖ where
@@ -277,7 +288,7 @@ lemma toSSetPiMulEquivHomotopyGroupMulOpposite_apply
 
 variable (X x n) in
 /-- In degrees at least two, where Mathlib's homotopy groups are commutative, the comparison of the
-homotopy groups of the singular simplicial set of `X` with those of `X` is a group
+homotopy groups of the singular simplicial set of {lean}`X` with those of {lean}`X` is a group
 isomorphism. -/
 def toSSetPiMulEquivHomotopyGroup :
     KanComplex.π (n + 2) (toSSet.obj X) (toSSetObj₀Equiv.symm x) ≃*

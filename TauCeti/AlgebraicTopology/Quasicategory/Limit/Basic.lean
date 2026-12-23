@@ -9,56 +9,64 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Core
 public import TauCeti.AlgebraicTopology.Quasicategory.InitialVertex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Coslice
 import TauCeti.AlgebraicTopology.Quasicategory.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and colimits in simplicial sets
 
-Let `p : K ⟶ C` be a diagram in a simplicial set `C`, typically a quasicategory. The cones over
-`p` are the vertices of the slice `C_{/p}` (`SSet.slice`), that is, the maps `Δ[0] ⋆ K ⟶ C`
-extending `p`, and the edges of `C_{/p}` are the morphisms of cones. Following Joyal and Lurie, a
-cone is a *limit cone* (`SSet.slice.IsLimit`) if it is a terminal vertex of `C_{/p}`. Dually, the
-cocones under `p` are the vertices of the coslice `C_{p/}` (`SSet.coslice`), the maps
-`K ⋆ Δ[0] ⟶ C` extending `p`, and a cocone is a *colimit cocone* (`SSet.coslice.IsColimit`) if
-it is an initial vertex of `C_{p/}`.
+Let $`p : K \longrightarrow C` be a diagram in a simplicial set $`C`, typically a quasicategory. The
+cones over $`p` are the vertices of the slice $`C_{/p}` ({name}`SSet.slice`), that is, the maps
+$`\Delta[0] \star K \longrightarrow C` extending $`p`, and the edges of $`C_{/p}` are the morphisms
+of cones. Following Joyal and Lurie, a cone is a _limit cone_ ({forward}`SSet.slice.IsLimit`) if it
+is a terminal vertex of $`C_{/p}`. Dually, the cocones under $`p` are the vertices of the coslice
+$`C_{p/}` ({name}`SSet.coslice`), the maps $`K \star \Delta[0] \longrightarrow C` extending $`p`,
+and a cocone is a _colimit cocone_ ({forward}`SSet.coslice.IsColimit`) if it is an initial vertex of
+$`C_{p/}`.
 
 Limit cones are unique up to equivalence: every cone has a morphism to a limit cone
-(`SSet.slice.IsLimit.nonempty_edge`), and every morphism between limit cones is an equivalence of
-`C_{/p}` (`SSet.slice.IsLimit.isEquivalence`), and dually for colimit cocones. Colimits in `C` are
-limits in the opposite simplicial set `Cᵒᵖ` (`SSet.coslice.isColimit_iff_isLimit_op`), since the
-coslice `C_{p/}` is the opposite of the slice `Cᵒᵖ_{/pᵒᵖ}`; hence a diagram has a colimit cocone
-exactly when its opposite has a limit cone (`SSet.coslice.exists_isColimit_iff_exists_isLimit_op`),
-and a cocone pushed forward along a map is a colimit cocone exactly when the opposite cone pushed
-forward along the opposite map is a limit cone (`SSet.coslice.isColimit_map_iff_isLimit_op`).
-Having a limit cone or a colimit cocone is invariant under isomorphisms of diagrams
-(`SSet.slice.exists_isLimit_iff_of_isIso`, `SSet.coslice.exists_isColimit_iff_of_isIso`), and
-pushing cones forward commutes with restricting them along an isomorphism of indexing simplicial
-sets (`SSet.slice.isLimit_map_map_iff`). For the empty diagram, the slice and
-the coslice are `C` itself, so that its limits are the terminal vertices of `C`
-(`SSet.slice.isLimit_iff_isTerminalVertex_π`) and its colimits the initial vertices
-(`SSet.coslice.isColimit_iff_isInitialVertex_π`). In the nerve of a category these are the
-terminal and the initial objects (`SSet.slice.isLimit_iff_nonempty_isTerminal`,
-`SSet.coslice.isColimit_iff_nonempty_isInitial`). In the nerve of a preorder, a cocone under any
-diagram is a colimit cocone exactly when its cone point is a least upper bound of the vertices of
-the diagram (`SSet.coslice.isColimit_iff_isLUB`), through the identification of the coslice with
-the nerve of the upper bounds (`CategoryTheory.nerve.upperBoundsCosliceIso`). Limit cones and
-colimit cocones are invariant under isomorphisms of diagrams
-(`SSet.slice.isLimit_map_iff_of_isIso`, `SSet.coslice.isColimit_map_iff_of_isIso`). In a
-terminal simplicial set, such as `Δ[0]`, every cone is a limit cone and every cocone a colimit
-cocone (`SSet.slice.isLimit_of_isTerminal`, `SSet.coslice.isColimit_of_isTerminal`).
-Restricting cocones along the base `K ⟶ K ⋆ Δ[0]` of a colimit cocone is a trivial fibration
-(`SSet.coslice.IsColimit.rlp_map_inl`), and in a quasicategory so is restricting cocones along
-the apex `Δ[0] ⟶ K ⋆ Δ[0]` (`SSet.coslice.rlp_map_inr_stdSimplex_zero`).
-Maps into the cocones under `p` are determined by their cone point and their restrictions along a
-family of maps `L i ⟶ K` along which maps out of `K` are determined
-(`SSet.coslice.hom_ext_of_restrict`), and cocones under the restrictions with a common cone point,
-compatible along relations between the `L i`, glue to cocones under `p` whenever the corresponding
-maps out of the `L i` glue (`SSet.coslice.exists_hom_of_restrict`). The summands of a coproduct and
-the stages of an exhaustive filtration are such families.
+({forward}`SSet.slice.IsLimit.nonempty_edge`), and every morphism between limit cones is an
+equivalence of $`C_{/p}` ({forward}`SSet.slice.IsLimit.isEquivalence`), and dually for colimit
+cocones. Colimits in $`C` are limits in the opposite simplicial set $`C^{\mathrm{op}}`
+({forward}`SSet.coslice.isColimit_iff_isLimit_op`), since the coslice $`C_{p/}` is the opposite of
+the slice $`C^{\mathrm{op}}_{/p^{\mathrm{op}}}`; hence a diagram has a colimit cocone exactly when
+its opposite has a limit cone ({forward}`SSet.coslice.exists_isColimit_iff_exists_isLimit_op`), and
+a cocone pushed forward along a map is a colimit cocone exactly when the opposite cone pushed
+forward along the opposite map is a limit cone
+({forward}`SSet.coslice.isColimit_map_iff_isLimit_op`). Having a limit cone or a colimit cocone is
+invariant under isomorphisms of diagrams ({forward}`SSet.slice.exists_isLimit_iff_of_isIso`,
+{forward}`SSet.coslice.exists_isColimit_iff_of_isIso`), and pushing cones forward commutes with
+restricting them along an isomorphism of indexing simplicial sets
+({forward}`SSet.slice.isLimit_map_map_iff`). For the empty diagram, the slice and the coslice are
+$`C` itself, so that its limits are the terminal vertices of $`C`
+({forward}`SSet.slice.isLimit_iff_isTerminalVertex_π`) and its colimits the initial vertices
+({forward}`SSet.coslice.isColimit_iff_isInitialVertex_π`). In the nerve of a category these are the
+terminal and the initial objects ({forward}`SSet.slice.isLimit_iff_nonempty_isTerminal`,
+{forward}`SSet.coslice.isColimit_iff_nonempty_isInitial`). In the nerve of a preorder, a cocone
+under any diagram is a colimit cocone exactly when its cone point is a least upper bound of the
+vertices of the diagram ({forward}`SSet.coslice.isColimit_iff_isLUB`), through the identification of
+the coslice with the nerve of the upper bounds ({name}`CategoryTheory.nerve.upperBoundsCosliceIso`).
+Limit cones and colimit cocones are invariant under isomorphisms of diagrams
+({forward}`SSet.slice.isLimit_map_iff_of_isIso`,
+{forward}`SSet.coslice.isColimit_map_iff_of_isIso`). In a terminal simplicial set, such as
+$`\Delta[0]`, every cone is a limit cone and every cocone a colimit cocone
+({forward}`SSet.slice.isLimit_of_isTerminal`, {forward}`SSet.coslice.isColimit_of_isTerminal`).
+Restricting cocones along the base $`K \longrightarrow K \star \Delta[0]` of a colimit cocone is a
+trivial fibration ({forward}`SSet.coslice.IsColimit.rlp_map_inl`), and in a quasicategory so is
+restricting cocones along the apex $`\Delta[0] \longrightarrow K \star \Delta[0]`
+({forward}`SSet.coslice.rlp_map_inr_stdSimplex_zero`). Maps into the cocones under $`p` are
+determined by their cone point and their restrictions along a family of maps
+$`L i \longrightarrow K` along which maps out of $`K` are determined
+({forward}`SSet.coslice.hom_ext_of_restrict`), and cocones under the restrictions with a common cone
+point, compatible along relations between the $`L(i)`, glue to cocones under $`p` whenever the
+corresponding maps out of the $`L(i)` glue ({forward}`SSet.coslice.exists_hom_of_restrict`). The
+summands of a coproduct and the stages of an exhaustive filtration are such families.
 
 ## References
 
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), §4.
-* J. Lurie, *Higher Topos Theory*, Definition 1.2.13.4.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), §4.
+* J. Lurie, _Higher Topos Theory_, Definition 1.2.13.4.
 -/
 
 public section
@@ -73,8 +81,8 @@ variable {K C : SSet.{u}} (p : K ⟶ C)
 
 namespace slice
 
-/-- A cone `c` over a diagram `p : K ⟶ C`, that is a vertex of the slice `C_{/p}`, is a *limit
-cone* if it is a terminal vertex of `C_{/p}`. -/
+/-- A cone {lean}`c` over a diagram $`p : K \longrightarrow C`, that is a vertex of the slice
+$`C_{/p}`, is a *limit cone* if it is a terminal vertex of $`C_{/p}`. -/
 def IsLimit (c : (slice p) _⦋0⦌) : Prop :=
   (slice p).IsTerminalVertex c
 
@@ -101,8 +109,8 @@ lemma isEquivalence (hc : IsLimit p c) (hc' : IsLimit p c') (e : (slice p).Edge 
 end IsLimit
 
 variable (p) in
-/-- The limit cones of the empty diagram are the terminal vertices: when `K` is empty, a cone over
-`p` is a limit cone exactly when its cone point is a terminal vertex of `C`. -/
+/-- The limit cones of the empty diagram are the terminal vertices: when {lean}`K` is empty, a cone
+over {lean}`p` is a limit cone exactly when its cone point is a terminal vertex of {lean}`C`. -/
 lemma isLimit_iff_isTerminalVertex_π (hK : ¬ K.Nonempty) (c : (slice p) _⦋0⦌) :
     IsLimit p c ↔ C.IsTerminalVertex ((π p).app _ c) :=
   have := isIso_π p hK
@@ -119,8 +127,8 @@ theorem exists_isLimit_iff_exists_isTerminalVertex (p : K ⟶ C) (hK : ¬ K.None
     refine ⟨(inv (π p)).app _ x, (isLimit_iff_isTerminalVertex_π p hK _).2 ?_⟩
     simpa using hx
 
-/-- In the nerve of a category `D`, the limit cones of the empty diagram are the cones whose cone
-point is a terminal object of `D`. -/
+/-- In the nerve of a category {lean}`D`, the limit cones of the empty diagram are the cones whose
+cone point is a terminal object of {lean}`D`. -/
 lemma isLimit_iff_nonempty_isTerminal {D : Type u'} [Category.{v} D] {L : SSet.{max u' v}}
     (q : L ⟶ nerve D) (hL : ¬ L.Nonempty) (c : (slice q) _⦋0⦌) :
     IsLimit q c ↔ Nonempty (IsTerminal (nerveEquiv ((π q).app _ c))) := by
@@ -130,29 +138,29 @@ lemma isLimit_iff_nonempty_isTerminal {D : Type u'} [Category.{v} D] {L : SSet.{
   rw [nerve.isTerminalVertex_iff, Equiv.apply_symm_apply]
 
 /-- Limit cones are invariant under isomorphisms of diagrams: pushing cones forward along
-isomorphisms `i` and `g` preserves and reflects limit cones. -/
+isomorphisms {lean}`i` and {lean}`g` preserves and reflects limit cones. -/
 lemma isLimit_map_iff_of_isIso {L D : SSet.{u}} {q : L ⟶ D} (i : L ⟶ K) [IsIso i] (g : C ⟶ D)
     [IsIso g] (h : i ≫ p ≫ g = q) (c : (slice p) _⦋0⦌) :
     IsLimit q ((map i g h).app _ c) ↔ IsLimit p c :=
   isTerminalVertex_iff_of_iso (asIso (map i g h)) c
 
 variable (p) in
-/-- In a terminal simplicial set, such as `Δ[0]`, every cone is a limit cone. -/
+/-- In a terminal simplicial set, such as $`\Delta[0]`, every cone is a limit cone. -/
 lemma isLimit_of_isTerminal (hC : IsTerminal C) (c : (slice p) _⦋0⦌) : IsLimit p c :=
   isTerminalVertex_of_isTerminal (isTerminal p hC) c
 
-/-- Having a limit cone is invariant under isomorphisms of diagrams: if `q` is obtained from `p` by
-precomposing and postcomposing with isomorphisms `i` and `g`, then `q` has a limit cone exactly
-when `p` has one. -/
+/-- Having a limit cone is invariant under isomorphisms of diagrams: if {lean}`q` is obtained from
+{lean}`p` by precomposing and postcomposing with isomorphisms {lean}`i` and {lean}`g`, then
+{lean}`q` has a limit cone exactly when {lean}`p` has one. -/
 lemma exists_isLimit_iff_of_isIso {L D : SSet.{u}} {q : L ⟶ D} (i : L ⟶ K) [IsIso i] (g : C ⟶ D)
     [IsIso g] (h : i ≫ p ≫ g = q) : (∃ c, IsLimit q c) ↔ ∃ c, IsLimit p c :=
   ⟨fun ⟨c, hc⟩ ↦ ⟨(asIso (map i g h)).inv.app _ c,
       (isTerminalVertex_iff_of_iso (asIso (map i g h)).symm c).2 hc⟩,
     fun ⟨c, hc⟩ ↦ ⟨(map i g h).app _ c, (isTerminalVertex_iff_of_iso (asIso (map i g h)) c).2 hc⟩⟩
 
-/-- Pushing cones forward along `g` commutes with restricting them along an isomorphism `i` of
-indexing simplicial sets. Hence a cone pushed forward along `g` is a limit cone exactly when its
-restriction along `i` is. -/
+/-- Pushing cones forward along {lean}`g` commutes with restricting them along an isomorphism
+{lean}`i` of indexing simplicial sets. Hence a cone pushed forward along {lean}`g` is a limit cone
+exactly when its restriction along {lean}`i` is. -/
 lemma isLimit_map_map_iff {L D : SSet.{u}} {q : K ⟶ D} {p' : L ⟶ C} {q' : L ⟶ D} (i : L ⟶ K)
     [IsIso i] (g : C ⟶ D) (hp : i ≫ p ≫ 𝟙 C = p') (h : 𝟙 K ≫ p ≫ g = q)
     (h' : 𝟙 L ≫ p' ≫ g = q') (c : (slice p) _⦋0⦌) :
@@ -168,8 +176,8 @@ end slice
 
 namespace coslice
 
-/-- A cocone `c` under a diagram `p : K ⟶ C`, that is a vertex of the coslice `C_{p/}`, is a
-*colimit cocone* if it is an initial vertex of `C_{p/}`. -/
+/-- A cocone {lean}`c` under a diagram $`p : K \longrightarrow C`, that is a vertex of the coslice
+$`C_{p/}`, is a _colimit cocone_ if it is an initial vertex of $`C_{p/}`. -/
 def IsColimit (c : (coslice p) _⦋0⦌) : Prop :=
   (coslice p).IsInitialVertex c
 
@@ -178,8 +186,9 @@ variable {p}
 lemma isColimit_iff (c : (coslice p) _⦋0⦌) : IsColimit p c ↔ (coslice p).IsInitialVertex c :=
   Iff.rfl
 
-/-- Colimit cocones under `p` are the limit cones over the opposite diagram `pᵒᵖ` in the
-opposite simplicial set `Cᵒᵖ`, under the identification of `C_{p/}` with `(Cᵒᵖ_{/pᵒᵖ})ᵒᵖ`. -/
+/-- Colimit cocones under {lean}`p` are the limit cones over the opposite diagram $`p^{\mathrm{op}}`
+in the opposite simplicial set $`C^{\mathrm{op}}`, under the identification of $`C_{p/}` with
+$`(C^{\mathrm{op}}_{/p^{\mathrm{op}}})^{\mathrm{op}}`. -/
 lemma isColimit_iff_isLimit_op (c : (coslice p) _⦋0⦌) :
     IsColimit p c ↔ slice.IsLimit (opFunctor.map p)
       ((slice (opFunctor.map p)).opObjEquiv ((opSliceIso p).hom.app _ c)) := by
@@ -216,8 +225,9 @@ lemma isColimit_iff_isEquivalence_map_π [Quasicategory C]
 end IsColimit
 
 variable (p) in
-/-- The colimit cocones of the empty diagram are the initial vertices: when `K` is empty, a cocone
-under `p` is a colimit cocone exactly when its cone point is an initial vertex of `C`. -/
+/-- The colimit cocones of the empty diagram are the initial vertices: when {lean}`K` is empty, a
+cocone under {lean}`p` is a colimit cocone exactly when its cone point is an initial vertex of
+{lean}`C`. -/
 lemma isColimit_iff_isInitialVertex_π (hK : ¬ K.Nonempty) (c : (coslice p) _⦋0⦌) :
     IsColimit p c ↔ C.IsInitialVertex ((π p).app _ c) :=
   have := isIso_π p hK
@@ -234,8 +244,8 @@ theorem exists_isColimit_iff_exists_isInitialVertex (p : K ⟶ C) (hK : ¬ K.Non
     refine ⟨(inv (π p)).app _ x, (isColimit_iff_isInitialVertex_π p hK _).2 ?_⟩
     simpa using hx
 
-/-- In the nerve of a category `D`, the colimit cocones of the empty diagram are the cocones whose
-cone point is an initial object of `D`. -/
+/-- In the nerve of a category {lean}`D`, the colimit cocones of the empty diagram are the cocones
+whose cone point is an initial object of {lean}`D`. -/
 lemma isColimit_iff_nonempty_isInitial {D : Type u'} [Category.{v} D] {L : SSet.{max u' v}}
     (q : L ⟶ nerve D) (hL : ¬ L.Nonempty) (c : (coslice q) _⦋0⦌) :
     IsColimit q c ↔ Nonempty (IsInitial (nerveEquiv ((π q).app _ c))) := by
@@ -245,15 +255,15 @@ lemma isColimit_iff_nonempty_isInitial {D : Type u'} [Category.{v} D] {L : SSet.
   rw [nerve.isInitialVertex_iff, Equiv.apply_symm_apply]
 
 /-- Colimit cocones are invariant under isomorphisms of diagrams: restricting cocones along an
-isomorphism `i` and pushing them forward along an isomorphism `g` preserves and reflects colimit
-cocones. -/
+isomorphism {lean}`i` and pushing them forward along an isomorphism {lean}`g` preserves and reflects
+colimit cocones. -/
 lemma isColimit_map_iff_of_isIso {L D : SSet.{u}} {q : L ⟶ D} (i : L ⟶ K) [IsIso i] (g : C ⟶ D)
     [IsIso g] (h : i ≫ p ≫ g = q) (c : (coslice p) _⦋0⦌) :
     IsColimit q ((map i g h).app _ c) ↔ IsColimit p c :=
   isInitialVertex_iff_of_iso (asIso (map i g h)) c
 
-/-- In the nerve of a preorder `P`, a cocone under a diagram `q` is a colimit cocone exactly when
-its cone point is a least upper bound of the vertices of `q`. -/
+/-- In the nerve of a preorder {lean}`P`, a cocone under a diagram {lean}`q` is a colimit cocone
+exactly when its cone point is a least upper bound of the vertices of {lean}`q`. -/
 lemma isColimit_iff_isLUB {P : Type u} [Preorder P] (q : K ⟶ nerve P) (c : (coslice q) _⦋0⦌) :
     IsColimit q c ↔ IsLUB (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (q.app _ k))
       (nerveEquiv ((π q).app _ c)) := by
@@ -266,8 +276,8 @@ lemma isColimit_iff_isLUB {P : Type u} [Preorder P] (q : K ⟶ nerve P) (c : (co
   exact ⟨fun ⟨hb⟩ ↦ ⟨b.property, fun x hx ↦ (hb.to ⟨x, hx⟩).le⟩, fun hb ↦
     ⟨IsInitial.ofUniqueHom (fun y ↦ homOfLE (hb.2 y.property)) fun _ _ ↦ Subsingleton.elim _ _⟩⟩
 
-/-- A diagram `q` in the nerve of a preorder has a colimit cocone exactly when its vertices have a
-least upper bound. -/
+/-- A diagram {lean}`q` in the nerve of a preorder has a colimit cocone exactly when its vertices
+have a least upper bound. -/
 lemma exists_isColimit_iff_exists_isLUB {P : Type u} [Preorder P] (q : K ⟶ nerve P) :
     (∃ c, IsColimit q c) ↔ ∃ b, IsLUB (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (q.app _ k)) b := by
   refine ⟨fun ⟨c, hc⟩ ↦ ⟨_, (isColimit_iff_isLUB q c).1 hc⟩, fun ⟨b, hb⟩ ↦
@@ -279,30 +289,31 @@ lemma exists_isColimit_iff_exists_isLUB {P : Type u} [Preorder P] (q : K ⟶ ner
   exact (isColimit_iff_isLUB q _).2 (h.symm ▸ hb)
 
 variable (p) in
-/-- In a terminal simplicial set, such as `Δ[0]`, every cocone is a colimit cocone. -/
+/-- In a terminal simplicial set, such as $`\Delta[0]`, every cocone is a colimit cocone. -/
 lemma isColimit_of_isTerminal (hC : IsTerminal C) (c : (coslice p) _⦋0⦌) : IsColimit p c :=
   isInitialVertex_of_isTerminal (isTerminal p hC) c
 
 variable (p) in
-/-- A diagram `p` has a colimit cocone exactly when the opposite diagram `pᵒᵖ` has a limit cone in
-`Cᵒᵖ`. -/
+/-- A diagram {lean}`p` has a colimit cocone exactly when the opposite diagram $`p^{\mathrm{op}}`
+has a limit cone in $`C^{\mathrm{op}}`. -/
 lemma exists_isColimit_iff_exists_isLimit_op :
     (∃ c, IsColimit p c) ↔ ∃ c, slice.IsLimit (opFunctor.map p) c :=
   ⟨fun ⟨c, hc⟩ ↦ ⟨_, (isColimit_iff_isLimit_op c).1 hc⟩, fun ⟨c, hc⟩ ↦
     ⟨(opSliceIso p).inv.app _ ((slice (opFunctor.map p)).opObjEquiv.symm c),
       (isColimit_iff_isLimit_op _).2 (by simpa using hc)⟩⟩
 
-/-- Having a colimit cocone is invariant under isomorphisms of diagrams: if `q` is obtained from
-`p` by precomposing and postcomposing with isomorphisms `i` and `g`, then `q` has a colimit cocone
-exactly when `p` has one. -/
+/-- Having a colimit cocone is invariant under isomorphisms of diagrams: if {lean}`q` is obtained
+from {lean}`p` by precomposing and postcomposing with isomorphisms {lean}`i` and {lean}`g`, then
+{lean}`q` has a colimit cocone exactly when {lean}`p` has one. -/
 lemma exists_isColimit_iff_of_isIso {L D : SSet.{u}} {q : L ⟶ D} (i : L ⟶ K) [IsIso i]
     (g : C ⟶ D) [IsIso g] (h : i ≫ p ≫ g = q) : (∃ c, IsColimit q c) ↔ ∃ c, IsColimit p c := by
   rw [exists_isColimit_iff_exists_isLimit_op q, exists_isColimit_iff_exists_isLimit_op p]
   exact slice.exists_isLimit_iff_of_isIso (opFunctor.map i) (opFunctor.map g) (by simp [← h])
 
-/-- A cocone pushed forward along maps `i` and `g` is a colimit cocone exactly when the
-corresponding cone in `Cᵒᵖ`, pushed forward along `iᵒᵖ` and `gᵒᵖ`, is a limit cone. The maps `i'`
-and `g'` are any maps equal to `iᵒᵖ` and `gᵒᵖ`, such as `𝟙 Lᵒᵖ` for `i = 𝟙 L`. -/
+/-- A cocone pushed forward along maps {lean}`i` and {lean}`g` is a colimit cocone exactly when the
+corresponding cone in $`C^{\mathrm{op}}`, pushed forward along $`i^{\mathrm{op}}` and
+$`g^{\mathrm{op}}`, is a limit cone. The maps {lean}`i'` and {lean}`g'` are any maps equal to
+$`i^{\mathrm{op}}` and $`g^{\mathrm{op}}`, such as $`𝟙 L^{\mathrm{op}}` for $`i = \mathrm{id}_L`. -/
 lemma isColimit_map_iff_isLimit_op {L D : SSet.{u}} {q : L ⟶ D} (i : L ⟶ K) (g : C ⟶ D)
     (h : i ≫ p ≫ g = q) {i' : L.op ⟶ K.op} {g' : C.op ⟶ D.op} (hi : opFunctor.map i = i')
     (hg : opFunctor.map g = g') (c : (coslice p) _⦋0⦌) :
@@ -358,9 +369,9 @@ section glue
 variable {ι R : Type*} {L : ι → SSet.{u}} {M : R → SSet.{u}} {X Y A : SSet.{u}}
   (j : ∀ i, L i ⟶ Y) {p : Y ⟶ X} {q : ∀ i, L i ⟶ X}
 
-/-- Maps into the cocones under `p : Y ⟶ X` are determined by their cone point and their
-restrictions along a family of maps `j i : L i ⟶ Y`, provided maps out of `Y` are determined by
-their restrictions along this family. -/
+/-- Maps into the cocones under $`p : Y \longrightarrow X` are determined by their cone point and
+their restrictions along a family of maps $`j i : L i \longrightarrow Y`, provided maps out of
+{lean}`Y` are determined by their restrictions along this family. -/
 lemma hom_ext_of_restrict
     (hj : ∀ {Z : SSet.{u}} {u v : Y ⟶ Z}, (∀ i, j i ≫ u = j i ≫ v) → u = v)
     (hq : ∀ i, j i ≫ p = q i) {f g : A ⟶ coslice p} (hπ : f ≫ π p = g ≫ π p)
@@ -378,11 +389,12 @@ lemma hom_ext_of_restrict
   simpa only [f', g', Equiv.apply_symm_apply] using
     congrArg (fun φ ↦ (slice.homEquiv φ).val) he
 
-/-- Cocones under the restrictions of `p : Y ⟶ X` along a family of maps `j i : L i ⟶ Y`, with a
-common cone point `c` and compatible along relations `a r ≫ j (s r) = b r ≫ j (t r)`, glue to a
-cocone under `p`, provided maps out of `Y` are determined by their restrictions along `j` and
-compatible families of maps out of the `L i` glue to maps out of `Y`. The compatibility is stated
-through the universal property of the cocones. -/
+/-- Cocones under the restrictions of $`p : Y \longrightarrow X` along a family of maps
+$`j i : L i \longrightarrow Y`, with a common cone point {lean}`c` and compatible along relations
+{lean}`∀ r, a r ≫ j (s r) = b r ≫ j (t r)`, glue to a cocone under {lean}`p`, provided maps out of
+{lean}`Y` are determined by their restrictions along {lean}`j` and compatible families of maps out
+of the $`L(i)` glue to maps out of {lean}`Y`. The compatibility is stated through the universal
+property of the cocones. -/
 lemma exists_hom_of_restrict {s t : R → ι} (a : ∀ r, M r ⟶ L (s r)) (b : ∀ r, M r ⟶ L (t r))
     (hj : ∀ {Z : SSet.{u}} {u v : Y ⟶ Z}, (∀ i, j i ≫ u = j i ≫ v) → u = v)
     (hglue : ∀ {Z : SSet.{u}} (g : ∀ i, L i ⟶ Z), (∀ r, a r ≫ g (s r) = b r ≫ g (t r)) →

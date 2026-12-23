@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of the cubical Hurewicz map
 
-The Hurewicz class of a generalized loop `p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) → (X, x)` is the image under `p` of
-the selected generator of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹)` (`GenLoop.hurewicz`), while its cubical Hurewicz
-class is the class of the singular cube `p` itself (`GenLoop.cubicalHurewicz`). The two agree up
-to a universal sign (`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`). The identity
-cube of `Iⁿ⁺¹` has coordinate `(-1)^(n(n+1)/2)` against the selected generator
-(`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle`), so that sign is
-`(-1)^(n(n+1)/2)`, over every ring:
+The Hurewicz class of a generalized loop $`p : (I^{n+1}, \partial I^{n+1}) \to (X, x)` is the image
+under $`p` of the selected generator of $`H_{n+1}(I^{n+1}, \partial I^{n+1})`
+({name}`GenLoop.hurewicz`), while its cubical Hurewicz class is the class of the singular cube $`p`
+itself ({name}`GenLoop.cubicalHurewicz`). The two agree up to a universal sign
+({name}`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`). The identity cube of
+$`I^{n+1}` has coordinate $`(-1)^{n(n+1)/2}` against the selected generator
+({name}`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle`), so that sign is
+$`(-1)^{n(n+1)/2}`, over every ring:
 
-`hurewicz p = (-1)^(n(n+1)/2) • cubicalHurewicz p`
+$`\operatorname{hurewicz}(p) = (-1)^{n(n+1)/2} \cdot \operatorname{cubicalHurewicz}(p)`
 
-(`GenLoop.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz`, and
-`HomotopyGroup.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz` on homotopy classes). In degree
-`m = n + 1` the two maps agree when `m ≡ 0, 1 mod 4` and differ by a sign when `m ≡ 2, 3 mod 4`; in
-particular they differ by a sign on `π₂`.
+({forward}`GenLoop.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz`, and
+{forward}`HomotopyGroup.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz` on homotopy classes).
+In degree $`m = n + 1` the two maps agree when $`m \equiv 0, 1 \pmod 4` and differ by a sign when
+$`m \equiv 2, 3 \pmod 4`; in particular they differ by a sign on $`\pi_2`.
 
-Transposing the two coordinates of a generalized loop of `X` in dimension two negates its cubical
-Hurewicz class (`GenLoop.cubicalHurewicz_congr_swap`). At the level of chains, the boundary of the
-transposed square is minus the boundary of the square
-(`TauCeti.NormalizedCubicalChain.boundary_ofCube_comp_squareSwap`). On the cube pair
-`(I², ∂I²)` the connecting morphism to `H₁(∂I²)` is injective, so the transposed identity square is
-minus the identity square in relative homology, and every generalized loop is the image of these
-two under its map of pairs.
+Transposing the two coordinates of a generalized loop of $`X` in dimension two negates its cubical
+Hurewicz class ({forward}`GenLoop.cubicalHurewicz_congr_swap`). At the level of chains, the boundary
+of the transposed square is minus the boundary of the square
+({name}`TauCeti.NormalizedCubicalChain.boundary_ofCube_comp_squareSwap`). On the cube pair
+$`(I^2, \partial I^2)` the connecting morphism to $`H_1(\partial I^2)` is injective, so the
+transposed identity square is minus the identity square in relative homology, and every generalized
+loop is the image of these two under its map of pairs.
 
 These signs compare classes built with different coordinate conventions: for instance the torus
 swept out by a loop of based loops, whose first coordinate is the loop parameter, with the class
@@ -39,17 +43,17 @@ of the corresponding double loop, whose first coordinate is the family parameter
 
 ## Main results
 
-* `GenLoop.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz`,
-  `HomotopyGroup.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz`: the Hurewicz class is
-  `(-1)^(n(n+1)/2)` times the cubical Hurewicz class, read in simplicial singular homology.
-* `GenLoop.cubicalHurewicz_congr_swap`: transposing the coordinates of a generalized loop in
-  dimension two negates its cubical Hurewicz class.
+* {forward}`GenLoop.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz`,
+  {forward}`HomotopyGroup.hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz`: the Hurewicz class
+  is $`(-1)^{n(n+1)/2}` times the cubical Hurewicz class, read in simplicial singular homology.
+* {forward}`GenLoop.cubicalHurewicz_congr_swap`: transposing the coordinates of a generalized loop
+  in dimension two negates its cubical Hurewicz class.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.2, the Hurewicz map defined by a generator of `Hₙ(Dⁿ, ∂Dⁿ)`.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, for the
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 4.2, the Hurewicz map defined by a generator of $`H_n(D^n, \partial D^n)`.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, for the
   boundary of a singular cube.
 -/
 
@@ -70,9 +74,9 @@ open TauCeti
 
 variable (k : Type u) [Ring k] {X : Type u} [TopologicalSpace X] {x : X}
 
-/-- **The Hurewicz class is `(-1)^(n(n+1)/2)` times the cubical Hurewicz class.** Over every ring
-`k`, the Hurewicz class of a generalized loop `p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) → (X, x)` is `(-1)^(n(n+1)/2)`
-times its cubical Hurewicz class, read in simplicial singular homology. -/
+/-- *The Hurewicz class is $`(-1)^{n(n+1)/2}` times the cubical Hurewicz class.* Over every ring
+{lean}`k`, the Hurewicz class of a generalized loop $`p : (I^{n+1}, \partial I^{n+1}) \to (X, x)` is
+$`(-1)^{n(n+1)/2}` times its cubical Hurewicz class, read in simplicial singular homology. -/
 theorem hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz {n : ℕ}
     (p : Ω^ (Fin (n + 1)) X x) :
     (GenLoop.hurewicz (ModuleCat.of k k) p).hom 1 =
@@ -107,10 +111,10 @@ open TauCeti
 
 variable (k : Type u) [Ring k] {X : Type u} [TopologicalSpace X] {x : X}
 
-/-- **The Hurewicz map is `(-1)^(n(n+1)/2)` times the cubical Hurewicz map**, over every ring `k`:
-the Hurewicz class of `a ∈ πₙ₊₁(X, x)` is `(-1)^(n(n+1)/2)` times its cubical Hurewicz class, read
-in simplicial singular homology. This determines the universal sign of
-`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`. -/
+/-- *The Hurewicz map is $`(-1)^{n(n+1)/2}` times the cubical Hurewicz map*, over every ring
+{lean}`k`: the Hurewicz class of $`a \in \pi_{n+1}(X, x)` is $`(-1)^{n(n+1)/2}` times its cubical
+Hurewicz class, read in simplicial singular homology. This determines the universal sign of
+{name}`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`. -/
 theorem hurewicz_hom_one_eq_neg_one_pow_smul_cubicalHurewicz (n : ℕ)
     (a : HomotopyGroup (Fin (n + 1)) X x) :
     (hurewicz (ModuleCat.of k k) n a).hom 1 =
@@ -126,7 +130,7 @@ end HomotopyGroup
 
 namespace TauCeti
 
-/-- The transposed identity square of the cube pair `(I², ∂I²)`. -/
+/-- The transposed identity square of the cube pair $`(I^2, \partial I^2)`. -/
 private def cubeSwap : SingularCube (cubeBoundaryPair.{u} 2).fst 2 :=
   (upCube.{u} 2 : SingularCube (cubeBoundaryPair.{u} 2).fst 2).comp SingularCube.squareSwap
 
@@ -138,8 +142,9 @@ private theorem mapsTo_cubeSwap_boundary :
 
 variable (k : Type u) [Ring k]
 
-/-- In the relative homology of `(I², ∂I²)` the transposed identity square is minus the identity
-square: the connecting morphism to `H₁(∂I²)` is injective and sends them to their boundaries. -/
+/-- In the relative homology of $`(I^2, \partial I^2)` the transposed identity square is minus the
+identity square: the connecting morphism to $`H_1(\partial I^2)` is injective and sends them to
+their boundaries. -/
 private theorem homologyπ_cubicalCycleOfCube_cubeSwap :
     ((cubeBoundaryPair.{u} 2).cubicalChainComplex k).homologyπ (1 + 1)
         (TopPair.cubicalCycleOfCube k _ mapsTo_cubeSwap_boundary) =
@@ -183,9 +188,9 @@ private theorem toCubeBoundaryPairHom_congr_swap (p : Ω^ (Fin 2) X x) :
   -- `cubeSwap` is `squareSwap` followed by `upCube = ULift.up`
   exact congrArg p (SingularCube.squareSwap_apply z.down).symm
 
-/-- **Transposing the coordinates of a square negates its cubical Hurewicz class**: for a
-generalized loop `p : (I², ∂I²) → (X, x)`, the cubical Hurewicz class of `(s, t) ↦ p (t, s)` is
-minus that of `p`. -/
+/-- *Transposing the coordinates of a square negates its cubical Hurewicz class*: for a generalized
+loop $`p : (I^2, \partial I^2) \to (X, x)`, the cubical Hurewicz class of $`(s, t) \mapsto p (t, s)`
+is minus that of {lean}`p`. -/
 @[simp]
 theorem cubicalHurewicz_congr_swap (p : Ω^ (Fin 2) X x) :
     GenLoop.cubicalHurewicz k (GenLoop.congr x (Equiv.swap 0 1) p) =

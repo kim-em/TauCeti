@@ -10,44 +10,50 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Covering
 public import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transfer sequence of a double cover in characteristic two
 
-Let `p : E ⟶ B` be a covering map with finite fibres and `R` a ring. The permutation local system
-`R[p]` of `p`, whose fibre over `b` is the free module on the sheets over `b`, receives the transfer
-`R ⟶ R[p]`, sending `r` to the sum of all sheets with coefficient `r`
-(`IsCoveringMap.permutationLocalSystemTransfer`), and maps onto `R` by the augmentation
-`R[p] ⟶ R`, which adds up the coefficients of the sheets
-(`IsCoveringMap.permutationLocalSystemAugmentation`). Their composite multiplies by the number of
-sheets.
+Let $`p : E \longrightarrow B` be a covering map with finite fibres and $`R` a ring. The permutation
+local system $`R[p]` of $`p`, whose fibre over $`b` is the free module on the sheets over $`b`,
+receives the transfer $`R \longrightarrow R[p]`, sending $`r` to the sum of all sheets with
+coefficient $`r` ({name}`IsCoveringMap.permutationLocalSystemTransfer`), and maps onto $`R` by the
+augmentation $`R[p] \longrightarrow R`, which adds up the coefficients of the sheets
+({name}`IsCoveringMap.permutationLocalSystemAugmentation`). Their composite multiplies by the number
+of sheets.
 
-For a double cover, every fibre having exactly two points, and `R` of characteristic two, this
+For a double cover, every fibre having exactly two points, and $`R` of characteristic two, this
 composite vanishes and the sequence
 
-`0 ⟶ R ⟶ R[p] ⟶ R ⟶ 0`
+$`0 \longrightarrow R \longrightarrow R[p] \longrightarrow R \longrightarrow 0`
 
-is short exact (`IsCoveringMap.shortExact_permutationLocalSystemTransfer_augmentation`): a
-formal sum `a e + b e'` of the two sheets over a point has augmentation `a + b`, which vanishes
-exactly when `b = -a = a`, that is when the formal sum is the transfer of `a`. So in characteristic
-two the kernel of the augmentation is the constant local system. In general it is the sign local
-system of the involution exchanging the two sheets
-(`IsCoveringMap.shortExact_signPermutationShortComplex`), on which a loop acts by `-1` when its
-lift exchanges them; in characteristic two `-1 = 1`. The Thom isomorphism of a line bundle holds
-for every short exact sequence `0 ⟶ L ⟶ R[p] ⟶ R ⟶ 0` on the double cover of its unit vectors
-(`TauCeti.thomPairSingularHomologySuccIsoTwistedHomology`); with this sequence it is the mod `2`
-Thom isomorphism with constant coefficients.
+is short exact ({forward}`IsCoveringMap.shortExact_permutationLocalSystemTransfer_augmentation`): a
+formal sum $`a e + b e'` of the two sheets over a point has augmentation $`a + b`, which vanishes
+exactly when $`b = -a = a`, that is when the formal sum is the transfer of $`a`. So in
+characteristic two the kernel of the augmentation is the constant local system. In general it is the
+sign local system of the involution exchanging the two sheets
+({name (scope := "TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Permutation")}`IsCoveringMap.shortExact_signPermutationShortComplex`),
+on which a loop acts by $`-1` when its lift exchanges them; in characteristic two $`-1 = 1`. The
+Thom isomorphism of a line bundle holds for every short exact sequence
+$`0 \longrightarrow L \longrightarrow R[p] \longrightarrow R \longrightarrow 0` on the double cover
+of its unit vectors
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.LineBundle")}`TauCeti.thomPairSingularHomologySuccIsoTwistedHomology`);
+with this sequence it is the mod $`2` Thom isomorphism with constant coefficients.
 
 ## Main results
 
-* `IsCoveringMap.permutationLocalSystemTransfer_comp_augmentation_eq_zero`: for a double cover
-  and `R` of characteristic two, the transfer followed by the augmentation is zero.
-* `IsCoveringMap.shortExact_permutationLocalSystemTransfer_augmentation`: for a double cover and `R`
-  of characteristic two, `0 ⟶ R ⟶ R[p] ⟶ R ⟶ 0` is short exact.
+* {forward}`IsCoveringMap.permutationLocalSystemTransfer_comp_augmentation_eq_zero`: for a double
+  cover and $`R` of characteristic two, the transfer followed by the augmentation is zero.
+* {forward}`IsCoveringMap.shortExact_permutationLocalSystemTransfer_augmentation`: for a double
+  cover and $`R` of characteristic two,
+  $`0 \longrightarrow R \longrightarrow R[p] \longrightarrow R \longrightarrow 0` is short exact.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H, for homology with local coefficients and the local
+* A. Hatcher, _Algebraic Topology_, Section 3.H, for homology with local coefficients and the local
   system of a covering space.
 -/
 
@@ -69,8 +75,8 @@ variable {R} (hcard : ∀ b, Nat.card ↥(p ⁻¹' {b}) = 2)
 variable [CharP R 2]
 
 include hcard in
-/-- **The transfer of a double cover is killed by the augmentation in characteristic two**: it
-multiplies by the number of sheets, `2 = 0`. -/
+/-- *The transfer of a double cover is killed by the augmentation in characteristic two*: it
+multiplies by the number of sheets, $`2 = 0`. -/
 @[reassoc (attr := simp)]
 theorem permutationLocalSystemTransfer_comp_augmentation_eq_zero :
     hp.permutationLocalSystemTransfer R hfin ≫ hp.permutationLocalSystemAugmentation R = 0 := by
@@ -92,9 +98,10 @@ theorem permutationLocalSystemTransfer_comp_augmentation_eq_zero :
   exact CharTwo.add_self_eq_zero (R := R) r
 
 include hcard in
-/-- **The transfer sequence of a double cover in characteristic two is short exact**: when every
-fibre of `p` has exactly two points and `R` has characteristic two, the transfer followed by the
-augmentation is a short exact sequence `0 ⟶ R ⟶ R[p] ⟶ R ⟶ 0` of local systems. -/
+/-- *The transfer sequence of a double cover in characteristic two is short exact*: when every fibre
+of {lean}`p` has exactly two points and {lean}`R` has characteristic two, the transfer followed by
+the augmentation is a short exact sequence
+$`0 \longrightarrow R \longrightarrow R[p] \longrightarrow R \longrightarrow 0` of local systems. -/
 theorem shortExact_permutationLocalSystemTransfer_augmentation :
     (ShortComplex.mk (hp.permutationLocalSystemTransfer R hfin)
       (hp.permutationLocalSystemAugmentation R)

@@ -8,54 +8,59 @@ module
 public import TauCeti.AlgebraicTopology.JamesReducedProduct.Basic
 public import TauCeti.Topology.Category.TopPair.FatWedge
 public import TauCeti.Topology.Category.TopPair.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotients of the word-length filtration of the James reduced product
 
-Let `(X, x₀)` be a pointed space with closed basepoint, and let `J_r X` be the reduced words of
-length at most `r` in the James reduced product `J X`
-(`TauCeti.JamesReducedProduct.filtration`). This file identifies each quotient
-`J_(r+1) X / J_r X` of consecutive stages with the `(r + 1)`-fold smash power of `X`, the quotient
-of `Xʳ⁺¹` by its **fat wedge**, the words some letter of which is the basepoint
-(`TauCeti.fatWedge`). These quotients compute the homology of `J X` stage by
-stage, which is how the James model computes the homology of the loop space `ΩΣX`.
+Let $`(X, x_0)` be a pointed space with closed basepoint, and let $`J_r X` be the reduced words of
+length at most $`r` in the James reduced product $`J X`
+({name}`TauCeti.JamesReducedProduct.filtration`). This file identifies each quotient
+$`J_{r+1} X / J_r X` of consecutive stages with the $`(r + 1)`-fold smash power of $`X`, the
+quotient of $`X^{r+1}` by its *fat wedge*, the words some letter of which is the basepoint
+({name}`TauCeti.fatWedge`). These quotients compute the homology of $`J X` stage by stage, which is
+how the James model computes the homology of the loop space $`\Omega\Sigma X`.
 
 The identification rests on two facts.
 
-* **Combinatorics.** A word of length `r + 1` reduces into `J_r X` exactly when it lies in the fat
-  wedge (`TauCeti.JamesReducedProduct.mk_mem_filtration_iff_mem_fatWedge`), and two words outside
-  the fat wedge with the same reduced word are equal (`TauCeti.JamesReducedProduct.mk_injOn`).
-* **Topology.** The topology of `J X` is the final topology of the reductions of words of every
-  length, but a set of words of length at most `r` is already tested by the words of length `r`
-  (`TauCeti.JamesReducedProduct.isClosed_iff_of_subset_filtration`). So `J_r X` carries the
-  quotient topology of the compactly generated power `k(Xʳ)`, and when `Xʳ` is compactly
-  generated, for instance when `X` is metrizable or compact Hausdorff, the reduction of words
-  `Xʳ → J_r X` is a quotient map
-  (`TauCeti.JamesReducedProduct.isQuotientMap_filtrationMk`).
+* *Combinatorics.* A word of length $`r + 1` reduces into $`J_r X` exactly when it lies in the fat
+  wedge ({forward}`TauCeti.JamesReducedProduct.mk_mem_filtration_iff_mem_fatWedge`), and two words
+  outside the fat wedge with the same reduced word are equal
+  ({name}`TauCeti.JamesReducedProduct.mk_injOn`).
+* *Topology.* The topology of $`J X` is the final topology of the reductions of words of every
+  length, but a set of words of length at most $`r` is already tested by the words of length $`r`
+  ({forward}`TauCeti.JamesReducedProduct.isClosed_iff_of_subset_filtration`). So $`J_r X` carries
+  the quotient topology of the compactly generated power $`k(X^r)`, and when $`X^r` is compactly
+  generated, for instance when $`X` is metrizable or compact Hausdorff, the reduction of words
+  $`X^r \to J_r X` is a quotient map
+  ({forward}`TauCeti.JamesReducedProduct.isQuotientMap_filtrationMk`).
 
-Both quotients are formed with `TopPair.ordinaryPairQuotient`, for the pairs
-`(Xʳ⁺¹, fat wedge)` (`TauCeti.fatWedgePair`) and `(J_(r+1) X, J_r X)`
-(`TauCeti.JamesReducedProduct.filtrationPair`).
+Both quotients are formed with {name}`TopPair.ordinaryPairQuotient`, for the pairs
+$`(X^{r+1}, \text{fat wedge})` ({name}`TauCeti.fatWedgePair`) and $`(J_{r+1} X, J_r X)`
+({forward}`TauCeti.JamesReducedProduct.filtrationPair`).
 
 ## Main definitions
 
-* `TauCeti.JamesReducedProduct.filtrationMk`: the reduction of words `Xʳ → J_r X`.
-* `TauCeti.JamesReducedProduct.filtrationPair`: the pair `(J_(r+1) X, J_r X)`.
-* `TauCeti.JamesReducedProduct.filtrationQuotientHomeomorph`: the homeomorphism
-  `Xʳ⁺¹ / fat wedge ≃ₜ J_(r+1) X / J_r X` induced by the reduction of words.
+* {forward}`TauCeti.JamesReducedProduct.filtrationMk`: the reduction of words $`X^r \to J_r X`.
+* {forward}`TauCeti.JamesReducedProduct.filtrationPair`: the pair $`(J_{r+1} X, J_r X)`.
+* {forward}`TauCeti.JamesReducedProduct.filtrationQuotientHomeomorph`: the homeomorphism
+  $`X^{r+1} / \text{fat wedge} \simeq_{t} J_{r+1} X / J_r X` induced by the reduction of words.
 
 ## Main results
 
-* `TauCeti.JamesReducedProduct.mk_mem_filtration_iff_mem_fatWedge`: the words of length `r + 1`
-  reducing into `J_r X` form the fat wedge.
-* `TauCeti.JamesReducedProduct.isClosed_iff_of_subset_filtration`: closed subsets of `J_r X` are
-  detected by the words of length `r`.
-* `TauCeti.JamesReducedProduct.isQuotientMap_filtrationMk`: `Xʳ → J_r X` is a quotient map.
+* {forward}`TauCeti.JamesReducedProduct.mk_mem_filtration_iff_mem_fatWedge`: the words of length
+  $`r + 1` reducing into $`J_r X` form the fat wedge.
+* {forward}`TauCeti.JamesReducedProduct.isClosed_iff_of_subset_filtration`: closed subsets of
+  $`J_r X` are detected by the words of length $`r`.
+* {forward}`TauCeti.JamesReducedProduct.isQuotientMap_filtrationMk`: $`X^r \to J_r X` is a quotient
+  map.
 
 ## References
 
-* I. M. James, *Reduced product spaces*, Ann. of Math. (2) 62 (1955), 170–197.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.C.
+* I. M. James, _Reduced product spaces_, Ann. of Math. (2) 62 (1955), 170–197.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.C.
 -/
 
 public section
@@ -72,7 +77,7 @@ namespace JamesReducedProduct
 
 variable {X : Type u} {x₀ : X}
 
-/-- A word of length `r + 1` reduces into the stage `J_r X` of the word-length filtration exactly
+/-- A word of length $`r + 1` reduces into the stage $`J_r X` of the word-length filtration exactly
 when one of its letters is the basepoint. -/
 theorem mk_mem_filtration_iff_mem_fatWedge {r : ℕ} {v : Fin (r + 1) → X} :
     mk v ∈ filtration X x₀ r ↔ v ∈ fatWedge X x₀ (r + 1) := by
@@ -88,8 +93,8 @@ theorem mk_mem_filtration_iff_mem_fatWedge {r : ℕ} {v : Fin (r + 1) → X} :
     exact mk_mem_filtration _
 
 variable (x₀) in
-/-- The reduced word of a word of length `r`, as a point of the stage `J_r X` of the word-length
-filtration. -/
+/-- The reduced word of a word of length {lean}`r`, as a point of the stage $`J_r X` of the
+word-length filtration. -/
 def filtrationMk {r : ℕ} (v : Fin r → X) : filtration X x₀ r :=
   ⟨mk v, mk_mem_filtration v⟩
 
@@ -98,7 +103,8 @@ theorem coe_filtrationMk {r : ℕ} (v : Fin r → X) :
     (filtrationMk x₀ v : JamesReducedProduct X x₀) = mk v :=
   (rfl)
 
-/-- Every reduced word of length at most `r` is the reduced word of a word of length `r`. -/
+/-- Every reduced word of length at most {lean}`r` is the reduced word of a word of length
+{lean}`r`. -/
 theorem filtrationMk_surjective {r : ℕ} :
     Function.Surjective (filtrationMk x₀ : (Fin r → X) → filtration X x₀ r) := fun w => by
   obtain ⟨v, hv⟩ : (w : JamesReducedProduct X x₀) ∈ range (mk : (Fin r → X) → _) := by
@@ -120,10 +126,10 @@ theorem filtrationMap_filtrationMk {Y : Type u} [TopologicalSpace Y] {y₀ : Y}
   apply Subtype.ext
   simp
 
-/-- **The stage `J_r X` carries the quotient topology of `k(Xʳ)`.** When the basepoint is closed,
-a set of reduced words of length at most `r` is closed in `J X` as soon as its preimages under the
-reductions of the continuous families of words of length `r` over compact Hausdorff spaces are
-closed: words of other lengths need not be tested. -/
+/-- *The stage $`J_r X` carries the quotient topology of $`k(X^r)`.* When the basepoint is closed, a
+set of reduced words of length at most {lean}`r` is closed in $`J X` as soon as its preimages under
+the reductions of the continuous families of words of length {lean}`r` over compact Hausdorff spaces
+are closed: words of other lengths need not be tested. -/
 theorem isClosed_iff_of_subset_filtration (h : IsClosed ({x₀} : Set X)) {r : ℕ}
     {s : Set (JamesReducedProduct X x₀)} (hs : s ⊆ filtration X x₀ r) :
     IsClosed s ↔ ∀ (S : CompHaus.{u}) (g : C(S, Fin r → X)),
@@ -158,14 +164,15 @@ theorem isClosed_iff_of_subset_filtration (h : IsClosed ({x₀} : Set X)) {r : �
   · exact Nat.decreasingInduction (motive := fun k _ => Test k) (fun k _ hk => down k hk) H hnr
   · exact Nat.le_induction (motive := fun k _ => Test k) H (fun k hk => up k hk) n hrn
 
-/-- When `Xʳ` is compactly generated, the reduction of words of length `r` is continuous. -/
+/-- When $`X^r` is compactly generated, the reduction of words of length {lean}`r` is continuous. -/
 @[fun_prop]
 theorem continuous_filtrationMk {r : ℕ} [UCompactlyGeneratedSpace.{u} (Fin r → X)] :
     Continuous (filtrationMk x₀ : (Fin r → X) → filtration X x₀ r) :=
   (continuous_mk continuous_id).subtype_mk _
 
-/-- When the basepoint is closed and `Xʳ` is compactly generated, the reduction of words of length
-`r` is a quotient map `Xʳ → J_r X` onto the `r`-th stage of the word-length filtration. -/
+/-- When the basepoint is closed and $`X^r` is compactly generated, the reduction of words of length
+{lean}`r` is a quotient map $`X^r \to J_r X` onto the {lean}`r`-th stage of the word-length
+filtration. -/
 theorem isQuotientMap_filtrationMk (h : IsClosed ({x₀} : Set X)) {r : ℕ}
     [UCompactlyGeneratedSpace.{u} (Fin r → X)] :
     IsQuotientMap (filtrationMk x₀ : (Fin r → X) → filtration X x₀ r) := by
@@ -185,7 +192,7 @@ theorem isQuotientMap_filtrationMk (h : IsClosed ({x₀} : Set X)) {r : ℕ}
 /-! ### The filtration quotients -/
 
 variable (X x₀) in
-/-- The pair `(J_(r+1) X, J_r X)` of consecutive stages of the word-length filtration. -/
+/-- The pair $`(J_{r+1} X, J_r X)` of consecutive stages of the word-length filtration. -/
 abbrev filtrationPair (r : ℕ) : TopPair.{u} :=
   TopPair.ofSubset (X := TopCat.of (filtration X x₀ (r + 1)))
     {w | (w : JamesReducedProduct X x₀) ∈ filtration X x₀ r}
@@ -195,7 +202,8 @@ instance (r : ℕ) : Nonempty (filtrationPair X x₀ r).snd :=
 
 variable (h : IsClosed ({x₀} : Set X)) (r : ℕ) [UCompactlyGeneratedSpace.{u} (Fin (r + 1) → X)]
 
-/-- The map `Xʳ⁺¹ / fat wedge → J_(r+1) X / J_r X` induced by the reduction of words. -/
+/-- The map $`X^{r+1} / \text{fat wedge} \to J_{r+1} X / J_r X` induced by the reduction of words.
+-/
 private def filtrationQuotientMap :
     (fatWedgePair X x₀ (r + 1)).ordinaryPairQuotient ⟶
       (filtrationPair X x₀ r).ordinaryPairQuotient :=
@@ -246,10 +254,10 @@ private theorem isHomeomorph_filtrationQuotientMap :
     · exact Or.inr
         ⟨mk_mem_filtration_iff_mem_fatWedge.1 hv, mk_mem_filtration_iff_mem_fatWedge.1 hw⟩
 
-/-- **The filtration quotients of the James reduced product are smash powers.** For a pointed
-space with closed basepoint whose power `Xʳ⁺¹` is compactly generated, the reduction of words
-induces a homeomorphism from the quotient of `Xʳ⁺¹` by its fat wedge, the `(r + 1)`-fold smash
-power of `X`, onto the quotient `J_(r+1) X / J_r X` of consecutive stages of the word-length
+/-- *The filtration quotients of the James reduced product are smash powers.* For a pointed
+space with closed basepoint whose power $`X^{r+1}` is compactly generated, the reduction of words
+induces a homeomorphism from the quotient of $`X^{r+1}` by its fat wedge, the $`(r + 1)`-fold smash
+power of {lean}`X`, onto the quotient $`J_{r+1} X / J_r X` of consecutive stages of the word-length
 filtration. -/
 def filtrationQuotientHomeomorph :
     (fatWedgePair X x₀ (r + 1)).ordinaryPairQuotient ≃ₜ

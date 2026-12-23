@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical equivalences restricted to full subcategories
 
-The main result is that a categorical equivalence `f : X ⟶ Y` of quasicategories restricts to a
-categorical equivalence from the full subcategory of `X` on the vertices sent into `P` to the full
-subcategory of `Y` on `P`, as soon as `P` is replete, that is closed under equivalences of `Y`.
-Its input is that the inclusion of a full subcategory `A ⊆ Y` reflects invertible `2`-morphisms of
-the bicategory of quasicategories: a homotopy between two maps `K ⟶ A`, through equivalences of
-`Y`, consists of edges between vertices of `A`, so it is a homotopy in `A`, through equivalences
-of `A`.
+The main result is that a categorical equivalence $`f : X \longrightarrow Y` of quasicategories
+restricts to a categorical equivalence from the full subcategory of $`X` on the vertices sent into
+$`P` to the full subcategory of $`Y` on $`P`, as soon as $`P` is replete, that is closed under
+equivalences of $`Y`. Its input is that the inclusion of a full subcategory $`A \subseteq Y`
+reflects invertible $`2`-morphisms of the bicategory of quasicategories: a homotopy between two maps
+$`K \longrightarrow A`, through equivalences of $`Y`, consists of edges between vertices of $`A`, so
+it is a homotopy in $`A`, through equivalences of $`A`.
 
 This restriction is what identifies precomposition along a composite of localizations with a
 composite of restricted precompositions, since the maps inverting a larger set of edges span a
@@ -24,14 +27,15 @@ replete full subcategory of the maps inverting a smaller one.
 
 ## Main declarations
 
-* `SSet.QCat.nonempty_iso_of_comp_fullEnhancedSubcategory_ι`: the inclusion of a full
-  subcategory reflects invertible `2`-morphisms.
-* `SSet.QCat.IsCategoricalEquivalence.fullEnhancedSubcategory_map`: a categorical equivalence
-  restricts to a categorical equivalence of replete full subcategories and their preimages.
+* {forward}`SSet.QCat.nonempty_iso_of_comp_fullEnhancedSubcategory_ι`: the inclusion of a full
+  subcategory reflects invertible $`2`-morphisms.
+* {forward}`SSet.QCat.IsCategoricalEquivalence.fullEnhancedSubcategory_map`: a categorical
+  equivalence restricts to a categorical equivalence of replete full subcategories and their
+  preimages.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.11.
+* J. Lurie, _Higher Topos Theory_, §1.2.11.
 -/
 
 public section
@@ -46,9 +50,10 @@ variable {X Y : SSet.{u}}
 
 namespace QCat
 
-/-- **A full subcategory inclusion reflects invertible `2`-morphisms.** Two maps `u v : K ⟶ A`
-into a full enhanced subcategory `A` of a quasicategory `X` are isomorphic in the bicategory of
-quasicategories as soon as their composites with the inclusion `A ⟶ X` are. -/
+/-- *A full subcategory inclusion reflects invertible $`2`-morphisms.* Two maps
+$`u v : K \longrightarrow A` into a full enhanced subcategory $`A` of a quasicategory {lean}`X` are
+isomorphic in the bicategory of quasicategories as soon as their composites with the inclusion
+$`A \longrightarrow X` are. -/
 lemma nonempty_iso_of_comp_fullEnhancedSubcategory_ι {K : QCat.{u}} [Quasicategory X]
     {P : X _⦋0⦌ → Prop} {u v : K ⟶ ⟨X.fullEnhancedSubcategory P, inferInstance⟩}
     (e : u ≫ ObjectProperty.homMk (Y := (⟨X, inferInstance⟩ : QCat.{u}))
@@ -90,11 +95,11 @@ namespace IsCategoricalEquivalence
 
 variable [Quasicategory X] [Quasicategory Y]
 
-/-- **Restriction of a categorical equivalence to full subcategories.** Let `f : X ⟶ Y` be a
-categorical equivalence of quasicategories and `P` a predicate on the vertices of `Y` that is
-replete, that is transported along equivalences of `Y`. Then `f` restricts to a categorical
-equivalence from the full subcategory of `X` on the vertices `x` with `P (f x)` to the full
-subcategory of `Y` on `P`. -/
+/-- *Restriction of a categorical equivalence to full subcategories.* Let $`f : X \longrightarrow Y`
+be a categorical equivalence of quasicategories and {lean}`P` a predicate on the vertices of
+{lean}`Y` that is replete, that is transported along equivalences of {lean}`Y`. Then {lean}`f`
+restricts to a categorical equivalence from the full subcategory of {lean}`X` on the vertices $`x`
+with $`P(f(x))` to the full subcategory of {lean}`Y` on {lean}`P`. -/
 theorem fullEnhancedSubcategory_map {f : X ⟶ Y}
     (hf : IsCategoricalEquivalence (X := ⟨X, inferInstance⟩) (Y := ⟨Y, inferInstance⟩)
       (ObjectProperty.homMk f))

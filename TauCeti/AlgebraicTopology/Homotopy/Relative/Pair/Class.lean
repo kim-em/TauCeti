@@ -6,55 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Pair.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative homotopy class of a map of pairs
 
-Let `B` be a simply connected subspace of a space `Y` and `b ∈ B`. Every map of pairs
-`g : (I × Iⁿ, ∂(I × Iⁿ)) → (Y, B)` is homotopic through maps of pairs to relative cubes at `b`,
-all of which have the same class in `π_{n+1}(Y, B, b)`
-(`TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`). This file names that class,
-`TauCeti.RelHomotopyGroup.pairClass b g`, and shows that it is compatible with the group structure
-of `π_{n+1}(Y, B, b)` for maps of pairs that are not relative cubes:
+Let $`B` be a simply connected subspace of a space $`Y` and $`b \in B`. Every map of pairs
+$`g : (I \times I^n, \partial(I \times I^n)) \to (Y, B)` is homotopic through maps of pairs to
+relative cubes at $`b`, all of which have the same class in $`\pi_{n+1}(Y, B, b)`
+({name}`TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`). This file names that class,
+{forward}`TauCeti.RelHomotopyGroup.pairClass` applied to $`b` and $`g`, and shows that it is
+compatible with the group structure of $`\pi_{n+1}(Y, B, b)` for maps of pairs that are not
+relative cubes:
 
-* concatenating two maps of pairs `f` and `g` along a direction `j` of `Iⁿ`, when the face
-  `t j = 1` of `f` agrees with the face `t j = 0` of `g` (`TauCeti.cubeTransAt`), multiplies their
-  classes, in the order of `TauCeti.RelHomotopyGroup.mul_spec`
-  (`TauCeti.RelHomotopyGroup.pairClass_cubeTransAt`);
-* reversing a map of pairs along a direction of `Iⁿ` (`TauCeti.cubeSymmAt`) inverts its class
-  (`TauCeti.RelHomotopyGroup.pairClass_cubeSymmAt`);
-* a map with values in `B` has the trivial class
-  (`TauCeti.RelHomotopyGroup.pairClass_eq_default_of_range_subset`).
+* concatenating two maps of pairs $`f` and $`g` along a direction $`j` of $`I^n`, when the face
+  $`t(j) = 1` of $`f` agrees with the face $`t(j) = 0` of $`g` ({name}`TauCeti.cubeTransAt`),
+  multiplies their classes, in the order of {name}`TauCeti.RelHomotopyGroup.mul_spec`
+  ({forward}`TauCeti.RelHomotopyGroup.pairClass_cubeTransAt`);
+* reversing a map of pairs along a direction of $`I^n` ({name}`TauCeti.cubeSymmAt`) inverts its
+  class ({forward}`TauCeti.RelHomotopyGroup.pairClass_cubeSymmAt`);
+* a map with values in $`B` has the trivial class
+  ({forward}`TauCeti.RelHomotopyGroup.pairClass_eq_default_of_range_subset`).
 
-These are the rules by which the singular cubes of `Y` with boundary in `B`, which span the
-relative singular chains of `(Y, B)` after compression below the connectivity of the pair, map to
-`π_{n+1}(Y, B, b)`. Unlike relative cubes, such cubes are not constant on any part of their
-boundary, and the faces along which two of them are concatenated lie in `B` without being
+These are the rules by which the singular cubes of $`Y` with boundary in $`B`, which span the
+relative singular chains of $`(Y, B)` after compression below the connectivity of the pair, map to
+$`\pi_{n+1}(Y, B, b)`. Unlike relative cubes, such cubes are not constant on any part of their
+boundary, and the faces along which two of them are concatenated lie in $`B` without being
 constant.
 
 ## Proof of additivity
 
-Let `f` and `g` share the face `W` along which they are concatenated. The deformation of a map of
-pairs into a relative cube (`TauCeti.exists_homotopyWith_relGenLoop_of_openBox`) is driven by a
-contraction of the open box `{1} × Iⁿ ∪ I × ∂Iⁿ`, which contains `W`. Contracting the open box
-onto the point of its top face lying on `W`, along straight lines once the box has been pushed up
-to the top face, keeps `W` inside itself. With the mirror-image contraction for `g`, the two
-deformations agree on `W` at all times, so they glue to a homotopy through maps of pairs from the
-concatenation of `f` and `g` to the concatenation of two relative cubes at a common point. Its
-class is the product of their classes (`TauCeti.RelHomotopyGroup.mul_spec`), and transport to `b`
-is a homomorphism (`TauCeti.RelHomotopyGroup.transport_mul`).
+Let $`f` and $`g` share the face $`W` along which they are concatenated. The deformation of a map of
+pairs into a relative cube ({name}`TauCeti.exists_homotopyWith_relGenLoop_of_openBox`) is driven by
+a contraction of the open box $`\{1\} \times I^n \cup I \times \partial I^n`, which contains $`W`.
+Contracting the open box onto the point of its top face lying on $`W`, along straight lines once the
+box has been pushed up to the top face, keeps $`W` inside itself. With the mirror-image contraction
+for $`g`, the two deformations agree on $`W` at all times, so they glue to a homotopy through maps
+of pairs from the concatenation of $`f` and $`g` to the concatenation of two relative cubes at a
+common point. Its class is the product of their classes ({name}`TauCeti.RelHomotopyGroup.mul_spec`),
+and transport to $`b` is a homomorphism ({name}`TauCeti.RelHomotopyGroup.transport_mul`).
 
 ## Main definitions and results
 
-* `TauCeti.RelHomotopyGroup.pairClass`: the class of a map of pairs into a simply connected
-  subspace, characterised by `TauCeti.RelHomotopyGroup.pairClass_eq_mk_iff`.
-* `TauCeti.RelHomotopyGroup.pairClass_cubeTransAt`, `TauCeti.RelHomotopyGroup.pairClass_cubeSymmAt`:
-  compatibility with the group structure.
+* {forward}`TauCeti.RelHomotopyGroup.pairClass`: the class of a map of pairs into a simply connected
+  subspace, characterised by {forward}`TauCeti.RelHomotopyGroup.pairClass_eq_mk_iff`.
+* {forward}`TauCeti.RelHomotopyGroup.pairClass_cubeTransAt`,
+  {forward}`TauCeti.RelHomotopyGroup.pairClass_cubeSymmAt`: compatibility with the group structure.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.1, the group structure on relative homotopy groups and the action of `π₁(A, x₀)`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 4.1, the group structure on relative homotopy groups and the action of $`\pi_1(A, x_0)`.
 -/
 
 public section
@@ -80,10 +84,11 @@ section Class
 
 variable [Finite N]
 
-/-- **The relative homotopy class of a map of pairs.** If `B ⊆ Y` is simply connected and
-`b ∈ B`, a map of pairs `g : (I × I^N, ∂(I × I^N)) → (Y, B)` is homotopic through maps of pairs to
-relative cubes at `b`, all of which have the same class in `π_{n+1}(Y, B, b)`
-(`TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`). This is that class. -/
+/-- *The relative homotopy class of a map of pairs.* If $`B \subseteq Y` is simply connected and
+$`b \in B`, a map of pairs $`g : (I \times I^N, \partial(I \times I^N)) \to (Y, B)` is homotopic
+through maps of pairs to relative cubes at {lean}`b`, all of which have the same class in
+$`\pi_{n+1}(Y, B, b)` ({name}`TauCeti.RelHomotopyGroup.existsUnique_homotopicWith`). This is that
+class. -/
 def pairClass (b : B) (g : C(I × (I^N), Y)) (hg : MapsTo g (Cube.prodBoundary N) B) :
     RelHomotopyGroup N ⟨TopPair.ofSubset B, b⟩ :=
   (existsUnique_homotopicWith b g hg).exists.choose
@@ -97,8 +102,8 @@ private theorem exists_pairClass_eq_mk : ∃ p : RelGenLoop N ⟨TopPair.ofSubse
   let ⟨p, hp, h⟩ := (existsUnique_homotopicWith b g hg).exists.choose_spec
   ⟨p, hp.symm, h⟩
 
-/-- **The characterisation of the class of a map of pairs**: it is the class of a relative cube
-`p` exactly when the map is homotopic to `p` through maps of pairs. -/
+/-- *The characterisation of the class of a map of pairs*: it is the class of a relative cube
+{lean}`p` exactly when the map is homotopic to {lean}`p` through maps of pairs. -/
 theorem pairClass_eq_mk_iff {p : RelGenLoop N ⟨TopPair.ofSubset B, b⟩} :
     pairClass b g hg = mk p ↔ g.HomotopicWith p.val fun f ↦ MapsTo f (Cube.prodBoundary N) B := by
   obtain ⟨q, hq, hgq⟩ := exists_pairClass_eq_mk (b := b) (g := g) (hg := hg)
@@ -126,8 +131,8 @@ section Transport
 
 variable [Fintype N] {g : C(I × (I^N), Y)} {hg : MapsTo g (Cube.prodBoundary N) B}
 
-/-- Changing the base point of the class of a map of pairs along a path in `B` gives its class at
-the new base point. -/
+/-- Changing the base point of the class of a map of pairs along a path in {lean}`B` gives its class
+at the new base point. -/
 theorem transport_pairClass {b b' : B} (γ : Path b b') :
     transport (X := ⟨TopPair.ofSubset B, b⟩) γ (pairClass b g hg) = pairClass b' g hg := by
   obtain ⟨p, hp, hgp⟩ := exists_pairClass_eq_mk (b := b) (g := g) (hg := hg)
@@ -137,9 +142,9 @@ theorem transport_pairClass {b b' : B} (γ : Path b b') :
   exact (transport_mk (X := ⟨TopPair.ofSubset B, b⟩) γ p).trans
     (pairClass_eq_mk_iff.2 (hgp.trans hpq)).symm
 
-/-- The class at `b` of a map of pairs homotopic, through maps of pairs, to a relative cube `p`
-at another point `y` of `B` is the transport of the class of `p` along any path from `y` to
-`b`. -/
+/-- The class at {lean}`b` of a map of pairs homotopic, through maps of pairs, to a relative cube
+{lean}`p` at another point {lean}`y` of {lean}`B` is the transport of the class of {lean}`p` along
+any path from {lean}`y` to {lean}`b`. -/
 theorem pairClass_eq_transport_mk {b y : B} (p : RelGenLoop N ⟨TopPair.ofSubset B, y⟩)
     (h : g.HomotopicWith p.val fun f ↦ MapsTo f (Cube.prodBoundary N) B) (γ : Path y b) :
     pairClass b g hg = transport (X := ⟨TopPair.ofSubset B, y⟩) γ (mk p) := by
@@ -151,7 +156,7 @@ section Laws
 
 variable [Finite N] {b : B} {g : C(I × (I^N), Y)} {hg : MapsTo g (Cube.prodBoundary N) B}
 
-/-- **A map of pairs with values in `B` has the trivial class.** -/
+/-- *A map of pairs with values in {lean}`B` has the trivial class.* -/
 theorem pairClass_eq_default_of_range_subset {b : B} (h : range g ⊆ B) :
     pairClass b g hg = default := by
   have := Fintype.ofFinite N
@@ -171,10 +176,11 @@ theorem pairClass_eq_default_of_range_subset {b : B} (h : range g ⊆ B) :
 
 variable [DecidableEq N] [Nonempty N]
 
-/-- **The class of a concatenation of maps of pairs.** Let `f` and `g` be maps of pairs
-`(I × I^N, ∂(I × I^N)) → (Y, B)` into a simply connected subspace `B`, such that the face `t j = 1`
-of `f` agrees with the face `t j = 0` of `g`. The class of their concatenation along `j` is the
-product of their classes, in the order of `TauCeti.RelHomotopyGroup.mul_spec`. -/
+/-- *The class of a concatenation of maps of pairs.* Let {lean}`f` and {lean}`g` be maps of pairs
+$`(I \times I^N, \partial(I \times I^N)) \to (Y, B)` into a simply connected subspace {lean}`B`,
+such that the face $`t(j) = 1` of {lean}`f` agrees with the face $`t(j) = 0` of {lean}`g`. The class
+of their concatenation along {lean}`j` is the product of their classes, in the order of
+{name}`TauCeti.RelHomotopyGroup.mul_spec`. -/
 theorem pairClass_cubeTransAt (j : N) {f g : C(I × (I^N), Y)}
     (hf : MapsTo f (Cube.prodBoundary N) B) (hg : MapsTo g (Cube.prodBoundary N) B)
     (h : ∀ s t, f (s, Function.update t j 1) = g (s, Function.update t j 0))
@@ -211,9 +217,9 @@ theorem pairClass_cubeTransAt (j : N) {f g : C(I × (I^N), Y)}
   exact (transport_mul (X := ⟨TopPair.ofSubset B, y⟩) γ _ _).trans (congrArg₂ (· * ·)
     (pairClass_eq_transport_mk _ ⟨G⟩ γ).symm (pairClass_eq_transport_mk _ ⟨F⟩ γ).symm)
 
-/-- **The class of a reversed map of pairs.** Reversing a map of pairs
-`(I × I^N, ∂(I × I^N)) → (Y, B)` into a simply connected subspace `B` along a direction `j` inverts
-its class. -/
+/-- *The class of a reversed map of pairs.* Reversing a map of pairs
+$`(I \times I^N, \partial(I \times I^N)) \to (Y, B)` into a simply connected subspace {lean}`B`
+along a direction {lean}`j` inverts its class. -/
 theorem pairClass_cubeSymmAt (j : N) {g : C(I × (I^N), Y)}
     (hg : MapsTo g (Cube.prodBoundary N) B)
     (hg' : MapsTo (cubeSymmAt j g) (Cube.prodBoundary N) B) :

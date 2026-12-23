@@ -16,40 +16,45 @@ import TauCeti.CategoryTheory.Subfunctor.Image
 import TauCeti.Order.SupClosed
 import TauCeti.CategoryTheory.MorphismProperty.LiftingProperty
 import TauCeti.CategoryTheory.Idempotents.FiniteFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending families of cones
 
-Let `C` be a quasicategory. This file gives two criteria for extending a map `K' ⋆ P ⟶ C` along a
-monomorphism `K' ⟶ K`.
+Let $`C` be a quasicategory. This file gives two criteria for extending a map
+$`K' \star P \longrightarrow C` along a monomorphism $`K' \longrightarrow K`.
 
-For the first one, the extension is prescribed on `K ⋆ D`, where `D` is a subcomplex of `P` such
-that the restriction `C_{/q} ⟶ C_{/q|D}` is a trivial fibration. We show that this holds for the
-following subcomplexes. Let `t : P ⟶ Q` be a trivial fibration, and `r j` a finite nonempty family
-of idempotents of `P` over `Q`, indexed by a linear order, with `r l ≫ r j ≫ r l = r l ≫ r j` for
-`j < l`. Then `D` may be the union of the images of the `r j`. Indeed, every intersection of such
-images is a retract of `P` over `Q`, so that its inclusion is left anodyne, and the union is treated
-by descent.
+For the first one, the extension is prescribed on $`K \star D`, where $`D` is a subcomplex of $`P`
+such that the restriction $`C_{/q} \longrightarrow C_{/q|D}` is a trivial fibration. We show that
+this holds for the following subcomplexes. Let $`t : P \longrightarrow Q` be a trivial fibration,
+and $`r j` a finite nonempty family of idempotents of $`P` over $`Q`, indexed by a linear order,
+with $`r l \gg r j \gg r l = r l \gg r j` for $`j < l`. Then $`D` may be the union of the images of
+the $`r j`. Indeed, every intersection of such images is a retract of $`P` over $`Q`, so that its
+inclusion is left anodyne, and the union is treated by descent.
 
-For the second one, the restriction of `∂Δ[n + 1] ⋆ P ⟶ C` to the last vertex is the pullback of a
-limit cone over `Q` along a trivial fibration `P ⟶ Q`.
+For the second one, the restriction of $`\partial\Delta[n + 1] \star P \longrightarrow C` to the
+last vertex is the pullback of a limit cone over $`Q` along a trivial fibration
+$`P \longrightarrow Q`.
 
 ## Main results
 
-* `SSet.slice.rlp_map_of_retraction_over`: the restriction of cones to a retract of `P` over the
-  base of a trivial fibration is a trivial fibration.
-* `SSet.slice.rlp_map_ι_sup`: if the restrictions of cones to `V`, `W` and `V ⊓ W` are trivial
-  fibrations, then so is the restriction to `V ⊔ W`.
-* `SSet.slice.rlp_map_ι_iSup_range`: restriction of cones to a union of images of idempotents over
-  the base of a trivial fibration is a trivial fibration.
-* `SSet.slice.exists_map_comp_eq_of_rlp`: extension of a map relative to a subcomplex for which the
-  restriction of cones is a trivial fibration.
-* `SSet.slice.IsLimit.exists_map_boundary_ι_comp_eq`: extension of a map from `∂Δ[n + 1] ⋆ P` to
-  `Δ[n + 1] ⋆ P`, from a limit cone at the last vertex.
+* {forward}`SSet.slice.rlp_map_of_retraction_over`: the restriction of cones to a retract of $`P`
+  over the base of a trivial fibration is a trivial fibration.
+* {forward}`SSet.slice.rlp_map_ι_sup`: if the restrictions of cones to $`V`, $`W` and $`V \sqcap W`
+  are trivial fibrations, then so is the restriction to $`V \sqcup W`.
+* {forward}`SSet.slice.rlp_map_ι_iSup_range`: restriction of cones to a union of images of
+  idempotents over the base of a trivial fibration is a trivial fibration.
+* {forward}`SSet.slice.exists_map_comp_eq_of_rlp`: extension of a map relative to a subcomplex for
+  which the restriction of cones is a trivial fibration.
+* {forward}`SSet.slice.IsLimit.exists_map_boundary_ι_comp_eq`: extension of a map from
+  $`\partial\Delta[n + 1] \star P` to $`\Delta[n + 1] \star P`, from a limit cone at the last
+  vertex.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 2.1.2.1 and Lemma 4.3.2.13.
+* J. Lurie, _Higher Topos Theory_, Proposition 2.1.2.1 and Lemma 4.3.2.13.
 -/
 
 public section
@@ -66,17 +71,18 @@ variable {P Q C : SSet.{u}} [Quasicategory C]
 
 namespace slice
 
-/-- Let `t : P ⟶ Q` be a trivial fibration, and `j : U ⟶ P` a map with a retraction `r` such that
-the idempotent `r ≫ j` lies over `Q`. For a diagram `p : P ⟶ C` in a quasicategory, the restriction
-of cones along `j` is a trivial fibration. -/
+/-- Let $`t : P \longrightarrow Q` be a trivial fibration, and $`j : U \longrightarrow P` a map with
+a retraction {lean}`r` such that the idempotent $`r \gg j` lies over {name}`Q`. For a diagram
+$`p : P \longrightarrow C` in a quasicategory, the restriction of cones along {lean}`j` is a trivial
+fibration. -/
 lemma rlp_map_of_retraction_over {U : SSet.{u}} {t : P ⟶ Q} (ht : (monomorphisms SSet.{u}).rlp t)
     {j : U ⟶ P} {r : P ⟶ U} (hr : j ≫ r = 𝟙 U) (hrt : r ≫ j ≫ t = t) {p : P ⟶ C} {q : U ⟶ C}
     (h : j ≫ p ≫ 𝟙 C = q) : (monomorphisms SSet.{u}).rlp (map j (𝟙 C) h) :=
   (map_mem_iff _ _ h).2
     (rlp_map_of_leftAnodyneExtensions p (leftAnodyneExtensions_of_retraction_over ht hr hrt))
 
-/-- If the restrictions of cones to the subcomplexes `V`, `W` and `V ⊓ W` are trivial fibrations,
-then so is the restriction of cones to `V ⊔ W`. -/
+/-- If the restrictions of cones to the subcomplexes {lean}`V`, {lean}`W` and $`V \sqcap W` are
+trivial fibrations, then so is the restriction of cones to $`V \sqcup W`. -/
 lemma rlp_map_ι_sup {q : P ⟶ C} {V W : P.Subcomplex}
     (hV : (monomorphisms SSet.{u}).rlp (map V.ι (𝟙 C) (by simp) : slice q ⟶ slice (V.ι ≫ q)))
     (hW : (monomorphisms SSet.{u}).rlp (map W.ι (𝟙 C) (by simp) : slice q ⟶ slice (W.ι ≫ q)))
@@ -116,8 +122,8 @@ lemma rlp_map_ι_sup {q : P ⟶ C} {V W : P.Subcomplex}
   exact .of_postcomp _ (stdSimplex.isTerminalObj₀.from _)
 
 omit [Quasicategory C] in
-/-- If the restriction of cones along the inclusion of `D` is a trivial fibration, then maps
-out of `K' ⋆ P` and `K ⋆ D` agreeing on `K' ⋆ D` extend to `K ⋆ P`. -/
+/-- If the restriction of cones along the inclusion of {lean}`D` is a trivial fibration, then maps
+out of $`K' \star P` and $`K \star D` agreeing on $`K' \star D` extend to $`K \star P`. -/
 lemma exists_map_comp_eq_of_rlp {D : P.Subcomplex} {K' K : SSet.{u}} (j : K' ⟶ K) [Mono j]
     (g₁ : join K' P ⟶ C) (g₂ : join K D ⟶ C)
     (h : join.map (𝟙 _) D.ι ≫ g₁ = join.map j (𝟙 _) ≫ g₂)
@@ -136,8 +142,9 @@ lemma exists_map_comp_eq_of_rlp {D : P.Subcomplex} {K' K : SSet.{u}} (j : K' ⟶
   · have := congr((homEquiv $sq.fac_right).val)
     rwa [homEquiv_comp_map_coe, Equiv.apply_symm_apply, Category.comp_id] at this
 
-/-- Let `t : P ⟶ Q` be a trivial fibration. A map out of `∂Δ[n + 1] ⋆ P` whose restriction to the
-last vertex is a limit cone over `Q`, pulled back along `t`, extends to `Δ[n + 1] ⋆ P`. -/
+/-- Let $`t : P \longrightarrow Q` be a trivial fibration. A map out of
+$`\partial\Delta[n + 1] \star P` whose restriction to the last vertex is a limit cone over
+{name}`Q`, pulled back along {lean}`t`, extends to $`\Delta[n + 1] \star P`. -/
 lemma IsLimit.exists_map_boundary_ι_comp_eq {t : P ⟶ Q} (ht : (monomorphisms SSet.{u}).rlp t)
     {q : Q ⟶ C} {c : (slice q) _⦋0⦌} (hc : IsLimit q c) {n : ℕ}
     (g : join ∂Δ[n + 1] P ⟶ C) (ℓ : Δ[0] ⟶ (∂Δ[n + 1] : SSet.{u}))
@@ -173,10 +180,10 @@ section retractions
 
 variable {ι : Type*} [LinearOrder ι] {t : P ⟶ Q} {r : ι → (P ⟶ P)}
 
-/-- Let `t : P ⟶ Q` be a trivial fibration, and let `r j` be a finite nonempty family of idempotents
-of `P` over `Q` with `r l ≫ r j ≫ r l = r l ≫ r j` for `j < l`. For a diagram `q : P ⟶ C` in a
-quasicategory, restricting cones over `q` to the union of the images of the `r j` is a trivial
-fibration. -/
+/-- Let $`t : P \longrightarrow Q` be a trivial fibration, and let $`r j` be a finite nonempty
+family of idempotents of {lean}`P` over {name}`Q` with $`r l \gg r j \gg r l = r l \gg r j` for
+$`j < l`. For a diagram $`q : P \longrightarrow C` in a quasicategory, restricting cones over
+{lean}`q` to the union of the images of the $`r j` is a trivial fibration. -/
 theorem slice.rlp_map_ι_iSup_range [Finite ι] [Nonempty ι] (ht : (monomorphisms SSet.{u}).rlp t)
     (hr : ∀ j, r j ≫ r j = r j)
     (hcomm : ∀ j l, j < l → r l ≫ r j ≫ r l = r l ≫ r j) (hrt : ∀ j, r j ≫ t = t) (q : P ⟶ C) :

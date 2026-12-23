@@ -13,58 +13,67 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Extensio
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.UnionProd
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horn filling along coCartesian edges
 
-Let `p : X ⟶ S` be a map of simplicial sets. An edge `f : x ⟶ y` of `X` is `p`-coCartesian when
-the map of coslices `X_{f/} ⟶ X_{x/} ×_{S_{p x/}} S_{p f/}` is a trivial fibration. Through the
-pushout-join description of outer horns, this says that horns `Λ[n + 2, 0] ⟶ X` whose initial
-edge is `f` can be filled over every `(n + 2)`-simplex of `S` (HTT Remark 2.4.1.4).
+Let $`p : X \longrightarrow S` be a map of simplicial sets. An edge $`f : x \longrightarrow y` of
+$`X` is $`p`-coCartesian when the map of coslices
+$`X_{f/} \longrightarrow X_{x/} \times_{S_{p(x)/}} S_{p(f)/}` is a trivial fibration. Through the
+pushout-join description of outer horns, this says that horns $`\Lambda[n + 2, 0] \longrightarrow X`
+whose initial edge is $`f` can be filled over every $`(n + 2)`-simplex of $`S` (HTT Remark 2.4.1.4).
 
-This file proves this horn filling and its form for prisms: for an inner fibration `p`, maps
-`(Λ[m + 1, 0] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n]) ⟶ X` which are defined on the vertical edge
-`(0, 0) ⟶ (1, 0)` and send it to a `p`-coCartesian edge lift to `Δ[m + 1] ⊗ Δ[n]`. Mathlib's
-regular pairing of Moss for this inclusion attaches inner horns, which lift along the inner
-fibration `p`, and horns `Λ[d + 2, 0]` whose initial edge is this vertical edge
-(`SSet.prodStdSimplex.pairingCore.Type₁.map_edge_of_index_eq_zero`), which lift along coCartesian
-edges. Over a point, the coCartesian edges of a quasicategory are its
-equivalences, and this is the prism form of Joyal's theorem on special outer horns
-(`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`).
+This file proves this horn filling and its form for prisms: for an inner fibration $`p`, maps
+$`(\Lambda[m + 1, 0] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n]) \longrightarrow X`
+which are defined on the vertical edge $`(0, 0) \longrightarrow (1, 0)` and send it to a
+$`p`-coCartesian edge lift to $`\Delta[m + 1] \otimes \Delta[n]`. Mathlib's regular pairing of Moss
+for this inclusion attaches inner horns, which lift along the inner fibration $`p`, and horns
+$`\Lambda[d + 2, 0]` whose initial edge is this vertical edge
+({name}`SSet.prodStdSimplex.pairingCore.Type₁.map_edge_of_index_eq_zero`), which lift along
+coCartesian edges. Over a point, the coCartesian edges of a quasicategory are its equivalences, and
+this is the prism form of Joyal's theorem on special outer horns
+({name (scope := "TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Parametrized")}`SSet.prodStdSimplex.exists_ext_unionProd_horn_zero`).
 
-The prism form gives the parametrized form of horn filling: families of horns `Λ[m + 2, 0] ⟶ X`
-over a simplex of `S`, parametrized by a simplicial set, whose initial edges are `p`-coCartesian,
-can be filled over that simplex compatibly with a filling given over a simplicial subset of the
-parameter space. By Mathlib's description of the trivial fibrations as the maps lifting against
-boundary inclusions (`SSet.rlp_monomorphisms`), it suffices to treat the families parametrized by
-`Δ[n]` with given filling over `∂Δ[n]`, which is lifting along the prism
-`(Λ[m + 2, 0] ⊗ Δ[n]) ∪ (Δ[m + 2] ⊗ ∂Δ[n]) ⟶ Δ[m + 2] ⊗ Δ[n]`. Its case over a point is the
-parametrized form of Joyal's theorem, `SSet.Quasicategory.exists_lift_pre_horn_zero`.
+The prism form gives the parametrized form of horn filling: families of horns
+$`\Lambda[m + 2, 0] \longrightarrow X` over a simplex of $`S`, parametrized by a simplicial set,
+whose initial edges are $`p`-coCartesian, can be filled over that simplex compatibly with a filling
+given over a simplicial subset of the parameter space. By Mathlib's description of the trivial
+fibrations as the maps lifting against boundary inclusions ({name}`SSet.rlp_monomorphisms`), it
+suffices to treat the families parametrized by $`\Delta[n]` with given filling over
+$`\partial\Delta[n]`, which is lifting along the prism
+$`(\Lambda[m + 2, 0] \otimes \Delta[n]) \cup (\Delta[m + 2] \otimes \partial\Delta[n]) \longrightarrow \Delta[m + 2] \otimes \Delta[n]`.
+Its case over a point is the parametrized form of Joyal's theorem,
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Parametrized")}`SSet.Quasicategory.exists_lift_pre_horn_zero`.
 
 ## Main results
 
-* `SSet.Edge.IsCoCartesian.exists_lift_horn_zero`: horns `Λ[n + 2, 0]` whose initial edge is
-  `p`-coCartesian lift along `p`.
-* `SSet.Edge.IsCoCartesian.of_map_fullEnhancedSubcategory_ι`: an edge of a full enhanced
-  subcategory whose image is `p`-coCartesian is coCartesian for the restriction of `p`.
-* `SSet.Edge.isEquivalence_iff_isCoCartesian`: the edges of a quasicategory which are coCartesian
-  over a point are its equivalences.
-* `SSet.prodStdSimplex.exists_lift_unionProd_horn_zero`: lifting along the prism
-  `(Λ[m + 1, 0] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n]) ⟶ Δ[m + 1] ⊗ Δ[n]` against an inner fibration,
-  when the vertical edge `(0, 0) ⟶ (1, 0)` lies in the domain and is sent to a coCartesian edge.
-* `SSet.exists_lift_ihomOver_pre_horn_zero`: for an inner fibration `p : X ⟶ S` and
-  `β : Δ[m + 2] ⟶ S`, over the horns whose initial edge is `p`-coCartesian, restriction
-  `Fun_S(Δ[m + 2], X) ⟶ Fun_S(Λ[m + 2, 0], X)` of functors over `β` has the right lifting property
-  with respect to monomorphisms.
-* `SSet.exists_lift_tensor_horn_zero`: families of horns `Λ[m + 2, 0]` with coCartesian initial
-  edges, parametrized by a simplicial set, lift along an inner fibration.
+* {forward}`SSet.Edge.IsCoCartesian.exists_lift_horn_zero`: horns $`\Lambda[n + 2, 0]` whose initial
+  edge is $`p`-coCartesian lift along $`p`.
+* {forward}`SSet.Edge.IsCoCartesian.of_map_fullEnhancedSubcategory_ι`: an edge of a full enhanced
+  subcategory whose image is $`p`-coCartesian is coCartesian for the restriction of $`p`.
+* {forward}`SSet.Edge.isEquivalence_iff_isCoCartesian`: the edges of a quasicategory which are
+  coCartesian over a point are its equivalences.
+* {forward}`SSet.prodStdSimplex.exists_lift_unionProd_horn_zero`: lifting along the prism
+  $`(\Lambda[m + 1, 0] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n]) \longrightarrow \Delta[m + 1] \otimes \Delta[n]`
+  against an inner fibration, when the vertical edge $`(0, 0) \longrightarrow (1, 0)` lies in the
+  domain and is sent to a coCartesian edge.
+* {forward}`SSet.exists_lift_ihomOver_pre_horn_zero`: for an inner fibration
+  $`p : X \longrightarrow S` and $`\beta : \Delta[m + 2] \longrightarrow S`, over the horns whose
+  initial edge is $`p`-coCartesian, restriction
+  $`\operatorname{Fun}_S(\Delta[m + 2], X) \longrightarrow \operatorname{Fun}_S(\Lambda[m + 2, 0], X)`
+  of functors over $`\beta` has the right lifting property with respect to monomorphisms.
+* {forward}`SSet.exists_lift_tensor_horn_zero`: families of horns $`\Lambda[m + 2, 0]` with
+  coCartesian initial edges, parametrized by a simplicial set, lift along an inner fibration.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Remark 2.4.1.4 and Proposition 2.4.1.5 (in the dual form of
+* J. Lurie, _Higher Topos Theory_, Remark 2.4.1.4 and Proposition 2.4.1.5 (in the dual form of
   Remark 2.4.1.9).
-* J. Lurie, *Kerodon*, proof of Theorem 4.4.4.4 (the parametrized horn filling).
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* J. Lurie, _Kerodon_, proof of Theorem 4.4.4.4 (the parametrized horn filling).
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
 -/
 
@@ -80,9 +89,11 @@ namespace Edge
 
 variable {X S : SSet.{u}} {x y : X _⦋0⦌}
 
-/-- **Horn filling along a coCartesian edge** (HTT Remark 2.4.1.4). Let `f` be a `p`-coCartesian
-edge for `p : X ⟶ S`. A horn `Λ[n + 2, 0] ⟶ X` whose initial edge, from `0` to `1`, is `f`, lying
-over an `(n + 2)`-simplex `τ` of `S`, extends to an `(n + 2)`-simplex of `X` over `τ`. -/
+/-- *Horn filling along a coCartesian edge* (HTT Remark 2.4.1.4). Let {lean}`f` be a
+{lean}`p`-coCartesian edge for $`p : X \longrightarrow S`. A horn
+$`\Lambda[n + 2, 0] \longrightarrow X` whose initial edge, from $`0` to $`1`, is {lean}`f`, lying
+over an $`(n + 2)`-simplex {lean}`τ` of {name}`S`, extends to an $`(n + 2)`-simplex of {lean}`X`
+over {lean}`τ`. -/
 theorem IsCoCartesian.exists_lift_horn_zero {f : Edge x y} {p : X ⟶ S} (hf : f.IsCoCartesian p)
     {n : ℕ} (σ₀ : (Λ[n + 2, 0] : SSet) ⟶ X)
     (hσ₀ : σ₀.app _ (horn.edge (n + 2) 0 0 1 (Fin.zero_le _) (by simp)) = f.edge)
@@ -116,9 +127,10 @@ theorem IsCoCartesian.exists_lift_horn_zero {f : Edge x y} {p : X ⟶ S} (hf : f
       Category.assoc, hε', Category.assoc, hσ', Iso.hom_inv_id_assoc, Iso.hom_inv_id_assoc]
   · rw [Functor.map_comp, Functor.map_preimage, Category.assoc, hσ'p, Iso.hom_inv_id_assoc]
 
-/-- An edge of a full enhanced subcategory of `X` is coCartesian for the restriction of
-`q : X ⟶ S` as soon as its image in `X` is `q`-coCartesian: a horn `Λ[n + 2, 0]` of the
-subcategory is filled in `X`, and the filler has all its vertices in the subcategory. -/
+/-- An edge of a full enhanced subcategory of {lean}`X` is coCartesian for the restriction of
+$`q : X \longrightarrow S` as soon as its image in {lean}`X` is {lean}`q`-coCartesian: a horn
+$`\Lambda[n + 2, 0]` of the subcategory is filled in {lean}`X`, and the filler has all its vertices
+in the subcategory. -/
 lemma IsCoCartesian.of_map_fullEnhancedSubcategory_ι {P : X _⦋0⦌ → Prop} {q : X ⟶ S}
     {a b : (X.fullEnhancedSubcategory P : SSet) _⦋0⦌} {f : Edge a b}
     (hf : (f.map (X.fullEnhancedSubcategory P).ι).IsCoCartesian q) :
@@ -133,9 +145,9 @@ lemma IsCoCartesian.of_map_fullEnhancedSubcategory_ι {P : X _⦋0⦌ → Prop} 
   exact ⟨sq.lift, sq.fac_left, by rw [← Category.assoc, sq.fac_right, hστ]⟩
 
 
-/-- **An edge of a quasicategory is an equivalence exactly when it is coCartesian over a point**
-(HTT Proposition 2.4.1.5 over a point, in the dual form of Remark 2.4.1.9): for the map `p` to a
-terminal simplicial set, the `p`-coCartesian edges are the equivalences. -/
+/-- *An edge of a quasicategory is an equivalence exactly when it is coCartesian over a point* (HTT
+Proposition 2.4.1.5 over a point, in the dual form of Remark 2.4.1.9): for the map {lean}`p` to a
+terminal simplicial set, the {lean}`p`-coCartesian edges are the equivalences. -/
 theorem isEquivalence_iff_isCoCartesian [Quasicategory X] (f : Edge x y) (p : X ⟶ S)
     (hS : IsTerminal S) : f.IsEquivalence ↔ f.IsCoCartesian p := by
   rw [isCoCartesian_iff_isCartesian_opEquiv, ← isEquivalence_iff_isCartesian _ _
@@ -149,11 +161,14 @@ open Subcomplex
 
 variable {X S : SSet.{u}}
 
-/-- **Lifting along a prism with a coCartesian initial vertical edge.** Let `p : X ⟶ S` be an
-inner fibration. A map `(Λ[m + 1, 0] ⊗ Δ[n]) ∪ (Δ[m + 1] ⊗ ∂Δ[n]) ⟶ X` over
-`b : Δ[m + 1] ⊗ Δ[n] ⟶ S` lifts to a map `Δ[m + 1] ⊗ Δ[n] ⟶ X` over `b` provided that the vertical
-edge `(0, 0) ⟶ (1, 0)` lies in its domain and is sent to a `p`-coCartesian edge. The edge lies in
-`Λ[m + 1, 0] ⊗ Δ[n]` when `1 ≤ m` and in `Δ[m + 1] ⊗ ∂Δ[n]` when `1 ≤ n`. -/
+/-- *Lifting along a prism with a coCartesian initial vertical edge.* Let $`p : X \longrightarrow S`
+be an inner fibration. A map
+$`(\Lambda[m + 1, 0] \otimes \Delta[n]) \cup (\Delta[m + 1] \otimes \partial\Delta[n]) \longrightarrow X`
+over $`b : \Delta[m + 1] \otimes \Delta[n] \longrightarrow S` lifts to a map
+$`\Delta[m + 1] \otimes \Delta[n] \longrightarrow X` over {lean}`b` provided that the vertical edge
+$`(0, 0) \longrightarrow (1, 0)` lies in its domain and is sent to a {lean}`p`-coCartesian edge. The
+edge lies in $`\Lambda[m + 1, 0] \otimes \Delta[n]` when $`1 \le m` and in
+$`\Delta[m + 1] \otimes \partial\Delta[n]` when $`1 \le n`. -/
 theorem exists_lift_unionProd_horn_zero (p : X ⟶ S) [InnerFibration p] {m n : ℕ}
     (a : (unionProd Λ[m + 1, 0] ∂Δ[n] : SSet.{u}) ⟶ X) (b : Δ[m + 1] ⊗ Δ[n] ⟶ S)
     (hab : a ≫ p = (unionProd Λ[m + 1, 0] ∂Δ[n]).ι ≫ b)
@@ -213,9 +228,11 @@ section relative
 
 variable {X S : SSet.{u}} (p : X ⟶ S) {m : ℕ} (β : Δ[m + 2] ⟶ S)
 
-/-- The boundary case of `SSet.exists_lift_ihomOver_pre_horn_zero`, in curried form: a lifting
-problem of `∂Δ[n] ⟶ Δ[n]` against restriction `Fun_S(Δ[m + 2], X) ⟶ Fun_S(Λ[m + 2, 0], X)` is a
-lifting problem along the prism `(Λ[m + 2, 0] ⊗ Δ[n]) ∪ (Δ[m + 2] ⊗ ∂Δ[n])`. -/
+/-- The boundary case of {forward}`SSet.exists_lift_ihomOver_pre_horn_zero`, in curried form: a
+lifting problem of $`\partial\Delta[n] \longrightarrow \Delta[n]` against restriction
+$`\operatorname{Fun}_S(\Delta[m + 2], X) \longrightarrow \operatorname{Fun}_S(\Lambda[m + 2, 0], X)`
+is a lifting problem along the prism
+$`(\Lambda[m + 2, 0] \otimes \Delta[n]) \cup (\Delta[m + 2] \otimes \partial\Delta[n])`. -/
 private lemma exists_lift_boundary_pre_horn_zero [InnerFibration p] {n : ℕ}
     (t₀ : (∂Δ[n] : SSet.{u}) ⟶ ihomOver p β) (b₀ : Δ[n] ⟶ ihomOver p (Λ[m + 2, 0].ι ≫ β))
     (w₀ : t₀ ≫ ihomOver.pre Λ[m + 2, 0].ι = ∂Δ[n].ι ≫ b₀)
@@ -251,12 +268,14 @@ private lemma exists_lift_boundary_pre_horn_zero [InnerFibration p] {n : ℕ}
   · rw [ihomOver.homEquiv_comp_pre_coe, Equiv.apply_symm_apply, ← Subcomplex.unionProd.ι₂_ι,
       Category.assoc, hL₁, hpush.inr_desc]
 
-/-- **Lifting along horns with coCartesian initial edges, parametrized.** Let `p : X ⟶ S` be an
-inner fibration and `β : Δ[m + 2] ⟶ S`. Over the horns `Λ[m + 2, 0] ⟶ X` over `β` whose initial
-edge is `p`-coCartesian, restriction `Fun_S(Δ[m + 2], X) ⟶ Fun_S(Λ[m + 2, 0], X)` of functors over
-`β` has the right lifting property with respect to every monomorphism `i : Y ⟶ Z`: a family of
-such horns parametrized by `Z`, whose restriction to `Y` is filled over `β`, has a filling over `β`
-extending the given one. -/
+/-- *Lifting along horns with coCartesian initial edges, parametrized.* Let
+$`p : X \longrightarrow S` be an inner fibration and $`\beta : \Delta[m + 2] \longrightarrow S`.
+Over the horns $`\Lambda[m + 2, 0] \longrightarrow X` over {lean}`β` whose initial edge is
+{lean}`p`-coCartesian, restriction
+$`\operatorname{Fun}_S(\Delta[m + 2], X) \longrightarrow \operatorname{Fun}_S(\Lambda[m + 2, 0], X)`
+of functors over {lean}`β` has the right lifting property with respect to every monomorphism
+$`i : Y \longrightarrow Z`: a family of such horns parametrized by {lean}`Z`, whose restriction to
+{lean}`Y` is filled over {lean}`β`, has a filling over {lean}`β` extending the given one. -/
 theorem exists_lift_ihomOver_pre_horn_zero [InnerFibration p] {Y Z : SSet.{u}} (i : Y ⟶ Z)
     [Mono i] (t : Y ⟶ ihomOver p β) (b : Z ⟶ ihomOver p (Λ[m + 2, 0].ι ≫ β))
     (w : t ≫ ihomOver.pre Λ[m + 2, 0].ι = i ≫ b)
@@ -268,11 +287,13 @@ theorem exists_lift_ihomOver_pre_horn_zero [InnerFibration p] {Y Z : SSet.{u}} (
       (horn.edge (m + 2) 0 0 1 (Fin.zero_le _) (by simp)))).IsCoCartesian p)
     (fun _ t₀ b₀ w₀ hb₀ ↦ exists_lift_boundary_pre_horn_zero p β t₀ b₀ w₀ hb₀) i t b w hb
 
-/-- **Lifting families of horns with coCartesian initial edges.** Let `p : X ⟶ S` be an inner
-fibration and `β : Δ[m + 2] ⟶ S`. A family `b : Z ⊗ Λ[m + 2, 0] ⟶ X` of horns over `β`,
-parametrized by a simplicial set `Z`, whose initial edges `(z, 0 ⟶ 1)` are all `p`-coCartesian,
-extends to a family `Z ⊗ Δ[m + 2] ⟶ X` of simplices over `β`. This is the case of the empty
-simplicial subset of `Z` in `SSet.exists_lift_ihomOver_pre_horn_zero`. -/
+/-- *Lifting families of horns with coCartesian initial edges.* Let $`p : X \longrightarrow S` be an
+inner fibration and $`\beta : \Delta[m + 2] \longrightarrow S`. A family
+$`b : Z \otimes \Lambda[m + 2, 0] \longrightarrow X` of horns over {lean}`β`, parametrized by a
+simplicial set {lean}`Z`, whose initial edges $`(z, 0 \longrightarrow 1)` are all
+{lean}`p`-coCartesian, extends to a family $`Z \otimes \Delta[m + 2] \longrightarrow X` of simplices
+over {lean}`β`. This is the case of the empty simplicial subset of {lean}`Z` in
+{name}`SSet.exists_lift_ihomOver_pre_horn_zero`. -/
 theorem exists_lift_tensor_horn_zero [InnerFibration p] {Z : SSet.{u}}
     (b : Z ⊗ (Λ[m + 2, 0] : SSet) ⟶ X) (hb : b ≫ p = snd _ _ ≫ Λ[m + 2, 0].ι ≫ β)
     (hZ : ∀ z : Z _⦋0⦌, (Edge.mk' (b.app _

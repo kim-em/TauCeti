@@ -10,44 +10,52 @@ public import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group and integral-module carriers of relative homotopy groups
 
-Let `X = (X, A, a₀)` be a based pair and let `n` be the cardinality of the index type `N`. The
-relative homotopy set `π_{n+1}(X, A, a₀) = TauCeti.RelHomotopyGroup N X` is a group for `n ≥ 1`
-and a commutative group for `n ≥ 2`. This file packages these groups as functors on based pairs,
+Let $`X = (X, A, a_0)` be a based pair and let $`n` be the cardinality of the index type $`N`. The
+relative homotopy set $`\pi_{n+1}(X, A, a_0)` is a group for $`n \ge 1`
+and a commutative group for $`n \ge 2`. This file packages these groups as functors on based pairs,
 with the algebra that holds in each range of degrees.
 
-* For `n ≥ 1`, `π_{n+1}(X, A, a₀)` is a functor to `GrpCat`, and the boundary map
-  `π_{n+1}(X, A, a₀) → π_n(A, a₀)` is a natural transformation of group-valued functors.
-* For `n ≥ 1`, the abelianization of `π_{n+1}(X, A, a₀)` is a functor to `ModuleCat ℤ`, whose
-  underlying abelian groups are those of Mathlib's `GrpCat.abelianize`. The quotient map onto it
-  turns products into sums and is natural, and a morphism from it to a `ℤ`-module `M` is the same
-  as a homomorphism from `π_{n+1}(X, A, a₀)` to the additive group of `M`. This is the integral
-  module available in every degree at least two: `π_2(X, A, a₀)` need not be commutative, so a
-  homomorphism from it to an abelian group, such as relative homology, is a morphism out of its
-  abelianization.
-* For `n ≥ 2`, the commutative group `π_{n+1}(X, A, a₀)` is itself a functor to `ModuleCat ℤ`,
-  naturally isomorphic to its abelianization.
+* For $`n \ge 1`, $`\pi_{n+1}(X, A, a_0)` is a functor to {name}`GrpCat`, and the boundary map
+  $`\pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0)` is a natural transformation of group-valued functors.
+* For $`n \ge 1`, the abelianization of $`\pi_{n+1}(X, A, a_0)` is a functor to {lean}`ModuleCat ℤ`,
+  whose underlying abelian groups are those of Mathlib's {name}`GrpCat.abelianize`. The quotient map
+  onto it turns products into sums and is natural, and a morphism from it to a $`\mathbb{Z}`-module
+  $`M` is the same as a homomorphism from $`\pi_{n+1}(X, A, a_0)` to the additive group of $`M`.
+  This is the integral module available in every degree at least two: $`\pi_2(X, A, a_0)` need not
+  be commutative, so a homomorphism from it to an abelian group, such as relative homology, is a
+  morphism out of its abelianization.
+* For $`n \ge 2`, the commutative group $`\pi_{n+1}(X, A, a_0)` is itself a functor to
+  {lean}`ModuleCat ℤ`, naturally isomorphic to its abelianization.
 
 ## Main declarations
 
-* `TauCeti.RelHomotopyGroup.grpFunctor`: `π_{n+1}(X, A, a₀)` as a functor to `GrpCat`.
-* `TauCeti.BasedTopPair.subspaceHomotopyGroupFunctor`: `π_n(A, a₀)` as a functor to `GrpCat`.
-* `TauCeti.RelHomotopyGroup.boundaryNatTrans`: the boundary map as a natural transformation.
-* `TauCeti.RelHomotopyGroup.abelianizationFunctor`: the abelianization of `π_{n+1}(X, A, a₀)` as
-  a functor to `ModuleCat ℤ`, with the quotient map `TauCeti.RelHomotopyGroup.toAbelianization`
-  and its universal property `TauCeti.RelHomotopyGroup.abelianizationLift`.
-* `TauCeti.RelHomotopyGroup.toAbelianization_bijective_of_subsingleton`: the quotient map onto the
-  abelianization is bijective when `π_n(A, a₀)` is trivial, in particular for `π_2(X, A, a₀)` when
-  `A` is simply connected.
-* `TauCeti.RelHomotopyGroup.moduleFunctor`: `π_{n+1}(X, A, a₀)` as a functor to `ModuleCat ℤ`
-  for `n ≥ 2`, and `TauCeti.RelHomotopyGroup.moduleFunctorIsoAbelianizationFunctor`.
+* {forward}`TauCeti.RelHomotopyGroup.grpFunctor`: $`\pi_{n+1}(X, A, a_0)` as a functor to
+  {name}`GrpCat`.
+* {forward}`TauCeti.BasedTopPair.subspaceHomotopyGroupFunctor`: $`\pi_n(A, a_0)` as a functor to
+  {name}`GrpCat`.
+* {forward}`TauCeti.RelHomotopyGroup.boundaryNatTrans`: the boundary map as a natural
+  transformation.
+* {forward}`TauCeti.RelHomotopyGroup.abelianizationFunctor`: the abelianization of
+  $`\pi_{n+1}(X, A, a_0)` as a functor to {lean}`ModuleCat ℤ`, with the quotient map
+  {forward}`TauCeti.RelHomotopyGroup.toAbelianization` and its universal property
+  {forward}`TauCeti.RelHomotopyGroup.abelianizationLift`.
+* {forward}`TauCeti.RelHomotopyGroup.toAbelianization_bijective_of_subsingleton`: the quotient map
+  onto the abelianization is bijective when $`\pi_n(A, a_0)` is trivial, in particular for
+  $`\pi_2(X, A, a_0)` when $`A` is simply connected.
+* {forward}`TauCeti.RelHomotopyGroup.moduleFunctor`: $`\pi_{n+1}(X, A, a_0)` as a functor to
+  {lean}`ModuleCat ℤ` for $`n \ge 2`, and
+  {forward}`TauCeti.RelHomotopyGroup.moduleFunctorIsoAbelianizationFunctor`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.1, for relative homotopy groups, their group
+* A. Hatcher, _Algebraic Topology_, Section 4.1, for relative homotopy groups, their group
   structure in degrees at least two, and their commutativity in degrees at least three.
 -/
 
@@ -67,8 +75,8 @@ variable (N : Type v) [DecidableEq N]
 
 /-! ### The group-valued functor and the boundary map -/
 
-/-- The relative homotopy groups `π_{n+1}(X, A, a₀)`, for `n ≥ 1`, as a functor from based pairs
-to groups. -/
+/-- The relative homotopy groups $`\pi_{n+1}(X, A, a_0)`, for $`n \ge 1`, as a functor from based
+pairs to groups. -/
 @[expose, simps obj map]
 def grpFunctor [Nonempty N] : BasedTopPair.{u} ⥤ GrpCat.{max u v} where
   obj X := GrpCat.of (RelHomotopyGroup N X)
@@ -82,8 +90,8 @@ namespace BasedTopPair
 
 variable (N : Type v) [DecidableEq N]
 
-/-- The homotopy groups `π_n(A, a₀)` of the subspace of a based pair `(X, A, a₀)` at its
-basepoint, for `n ≥ 1`, as a functor from based pairs to groups. This is the target of the
+/-- The homotopy groups $`\pi_n(A, a_0)` of the subspace of a based pair $`(X, A, a_0)` at its
+basepoint, for $`n \ge 1`, as a functor from based pairs to groups. This is the target of the
 boundary map of relative homotopy groups. -/
 @[expose, simps obj map]
 def subspaceHomotopyGroupFunctor [Nonempty N] : BasedTopPair.{u} ⥤ GrpCat.{max u v} where
@@ -100,8 +108,8 @@ namespace RelHomotopyGroup
 
 variable (N : Type v) [DecidableEq N]
 
-/-- The boundary map `π_{n+1}(X, A, a₀) → π_n(A, a₀)`, for `n ≥ 1`, as a natural transformation
-of group-valued functors on based pairs. -/
+/-- The boundary map $`\pi_{n+1}(X, A, a_0) \to \pi_n(A, a_0)`, for $`n \ge 1`, as a natural
+transformation of group-valued functors on based pairs. -/
 def boundaryNatTrans [Nonempty N] :
     grpFunctor.{u} N ⟶ BasedTopPair.subspaceHomotopyGroupFunctor N where
   app _ := GrpCat.ofHom boundaryHom
@@ -116,10 +124,10 @@ theorem boundaryNatTrans_app [Nonempty N] (X : BasedTopPair.{u}) :
 
 section Abelianization
 
-/-- The abelianization of `π_{n+1}(X, A, a₀)`, for `n ≥ 1`, as a functor from based pairs to
-`ℤ`-modules. In degree two, where `π_2(X, A, a₀)` need not be commutative, this is the integral
-module through which every homomorphism to an abelian group factors
-(`TauCeti.RelHomotopyGroup.abelianizationLift`). -/
+/-- The abelianization of $`\pi_{n+1}(X, A, a_0)`, for $`n \ge 1`, as a functor from based pairs to
+$`\mathbb{Z}`-modules. In degree two, where $`\pi_2(X, A, a_0)` need not be commutative, this is the
+integral module through which every homomorphism to an abelian group factors
+({forward}`TauCeti.RelHomotopyGroup.abelianizationLift`). -/
 @[expose]
 def abelianizationFunctor [Nonempty N] : BasedTopPair.{u} ⥤ ModuleCat.{max u v} ℤ where
   obj X := ModuleCat.of ℤ (Additive (Group.Abelianization (RelHomotopyGroup N X)))
@@ -132,8 +140,9 @@ def abelianizationFunctor [Nonempty N] : BasedTopPair.{u} ⥤ ModuleCat.{max u v
     ext a
     simp
 
-/-- The underlying abelian groups of `TauCeti.RelHomotopyGroup.abelianizationFunctor` are those of
-Mathlib's abelianization functor `GrpCat.abelianize`, applied to `π_{n+1}(X, A, a₀)`. -/
+/-- The underlying abelian groups of {name}`TauCeti.RelHomotopyGroup.abelianizationFunctor` are
+those of Mathlib's abelianization functor {name}`GrpCat.abelianize`, applied to
+$`\pi_{n+1}(X, A, a_0)`. -/
 def abelianizationFunctorCompForget₂Iso [Nonempty N] :
     abelianizationFunctor.{u} N ⋙ forget₂ (ModuleCat ℤ) AddCommGrpCat ≅
       grpFunctor N ⋙ GrpCat.abelianize ⋙ CommGrpCat.toAddCommGrp :=
@@ -146,8 +155,8 @@ def abelianizationFunctorCompForget₂Iso [Nonempty N] :
 
 variable {N} [Nonempty N] {X Y : BasedTopPair.{u}}
 
-/-- The quotient map from `π_{n+1}(X, A, a₀)` onto its abelianization, for `n ≥ 1`. It carries
-products to sums (`TauCeti.RelHomotopyGroup.toAbelianization_mul`). -/
+/-- The quotient map from $`\pi_{n+1}(X, A, a_0)` onto its abelianization, for $`n \ge 1`. It
+carries products to sums ({forward}`TauCeti.RelHomotopyGroup.toAbelianization_mul`). -/
 def toAbelianization (a : RelHomotopyGroup N X) :
     Additive (Group.Abelianization (RelHomotopyGroup N X)) :=
   Additive.ofMul (Group.Abelianization.of a)
@@ -166,7 +175,7 @@ theorem toAbelianization_inv (a : RelHomotopyGroup N X) :
     toAbelianization a⁻¹ = -toAbelianization a :=
   (rfl)
 
-/-- Two elements of `π_{n+1}(X, A, a₀)` have the same image in the abelianization exactly when
+/-- Two elements of $`\pi_{n+1}(X, A, a_0)` have the same image in the abelianization exactly when
 their quotient lies in the commutator subgroup. -/
 theorem toAbelianization_eq_toAbelianization_iff {a b : RelHomotopyGroup N X} :
     toAbelianization a = toAbelianization b ↔ a * b⁻¹ ∈ commutator (RelHomotopyGroup N X) :=
@@ -174,14 +183,14 @@ theorem toAbelianization_eq_toAbelianization_iff {a b : RelHomotopyGroup N X} :
     rw [← div_eq_one, ← map_div, ← MonoidHom.mem_ker, Group.Abelianization.ker_of, div_eq_mul_inv]
 
 /-- The quotient map onto the abelianization is surjective: every element of the abelianization
-of `π_{n+1}(X, A, a₀)` is represented by an element of `π_{n+1}(X, A, a₀)`. -/
+of $`\pi_{n+1}(X, A, a_0)` is represented by an element of $`\pi_{n+1}(X, A, a_0)`. -/
 theorem toAbelianization_surjective :
     Function.Surjective (toAbelianization : RelHomotopyGroup N X → _) :=
   Additive.ofMul.surjective.comp QuotientGroup.mk_surjective
 
-/-- If `π_n(A, a₀)` is trivial, then the quotient map from `π_{n+1}(X, A, a₀)` onto its
-abelianization is bijective. In degree two this applies when `A` is simply connected, where
-`π_2(X, A, a₀)` is commutative (`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`). -/
+/-- If $`\pi_n(A, a_0)` is trivial, then the quotient map from $`\pi_{n+1}(X, A, a_0)` onto its
+abelianization is bijective. In degree two this applies when $`A` is simply connected, where
+$`\pi_2(X, A, a_0)` is commutative ({name}`TauCeti.RelHomotopyGroup.mul_comm_of_subsingleton`). -/
 theorem toAbelianization_bijective_of_subsingleton
     (hA : Subsingleton (HomotopyGroup N X.pair.snd X.basepoint)) :
     Function.Bijective (toAbelianization : RelHomotopyGroup N X → _) :=
@@ -194,8 +203,8 @@ theorem abelianizationFunctor_map_toAbelianization (f : X ⟶ Y) (a : RelHomotop
     (abelianizationFunctor N).map f (toAbelianization a) = toAbelianization (map f a) :=
   congrArg (fun b => Additive.ofMul (Group.Abelianization.of b)) (mapHom_apply f a)
 
-/-- Two morphisms out of the abelianization of `π_{n+1}(X, A, a₀)` agree when they agree on the
-image of `π_{n+1}(X, A, a₀)`. -/
+/-- Two morphisms out of the abelianization of $`\pi_{n+1}(X, A, a_0)` agree when they agree on the
+image of $`\pi_{n+1}(X, A, a_0)`. -/
 theorem abelianization_hom_ext {M : ModuleCat.{max u v} ℤ}
     {φ ψ : (abelianizationFunctor N).obj X ⟶ M}
     (h : ∀ a : RelHomotopyGroup N X, φ (toAbelianization a) = ψ (toAbelianization a)) :
@@ -204,8 +213,9 @@ theorem abelianization_hom_ext {M : ModuleCat.{max u v} ℤ}
   obtain ⟨b, rfl⟩ := toAbelianization_surjective a
   exact h b
 
-/-- A homomorphism from `π_{n+1}(X, A, a₀)` to the underlying group of a `ℤ`-module `M`, written
-multiplicatively, induces a morphism from the abelianization of `π_{n+1}(X, A, a₀)` to `M`. -/
+/-- A homomorphism from $`\pi_{n+1}(X, A, a_0)` to the underlying group of a $`\mathbb{Z}`-module
+{lean}`M`, written multiplicatively, induces a morphism from the abelianization of
+$`\pi_{n+1}(X, A, a_0)` to {lean}`M`. -/
 def abelianizationLift {M : ModuleCat.{max u v} ℤ}
     (φ : RelHomotopyGroup N X →* Multiplicative M) : (abelianizationFunctor N).obj X ⟶ M :=
   ModuleCat.ofHom
@@ -221,7 +231,7 @@ theorem abelianizationLift_toAbelianization {M : ModuleCat.{max u v} ℤ}
     abelianizationLift φ (toAbelianization a) = (φ a).toAdd :=
   (rfl)
 
-/-- Every morphism out of the abelianization of `π_{n+1}(X, A, a₀)` is the lift of its composite
+/-- Every morphism out of the abelianization of $`\pi_{n+1}(X, A, a_0)` is the lift of its composite
 with the quotient map. -/
 theorem abelianizationLift_unique {M : ModuleCat.{max u v} ℤ}
     (φ : RelHomotopyGroup N X →* Multiplicative M) (ψ : (abelianizationFunctor N).obj X ⟶ M)
@@ -236,8 +246,8 @@ section Module
 
 variable {X Y : BasedTopPair.{u}}
 
-/-- The relative homotopy groups `π_{n+1}(X, A, a₀)`, for `n ≥ 2`, as a functor from based pairs
-to `ℤ`-modules: in these degrees they are commutative groups. -/
+/-- The relative homotopy groups $`\pi_{n+1}(X, A, a_0)`, for $`n \ge 2`, as a functor from based
+pairs to $`\mathbb{Z}`-modules: in these degrees they are commutative groups. -/
 @[expose]
 def moduleFunctor [Nontrivial N] : BasedTopPair.{u} ⥤ ModuleCat.{max u v} ℤ where
   obj X := ModuleCat.of ℤ (Additive (RelHomotopyGroup N X))
@@ -258,7 +268,7 @@ theorem moduleFunctor_map_ofMul [Nontrivial N] (f : X ⟶ Y) (a : RelHomotopyGro
 
 variable (N)
 
-/-- For `n ≥ 2`, the integral module `π_{n+1}(X, A, a₀)` is naturally isomorphic to its
+/-- For $`n \ge 2`, the integral module $`\pi_{n+1}(X, A, a_0)` is naturally isomorphic to its
 abelianization: the quotient map is an isomorphism because the group is already commutative. -/
 def moduleFunctorIsoAbelianizationFunctor [Nontrivial N] :
     moduleFunctor.{u} N ≅ abelianizationFunctor N :=
@@ -283,7 +293,7 @@ theorem moduleFunctorIsoAbelianizationFunctor_inv_app_toAbelianization [Nontrivi
     (moduleFunctorIsoAbelianizationFunctor N).inv.app X (toAbelianization a) = Additive.ofMul a :=
   (rfl)
 
-/-- For `n ≥ 2`, the quotient map from `π_{n+1}(X, A, a₀)` onto its abelianization is
+/-- For $`n \ge 2`, the quotient map from $`\pi_{n+1}(X, A, a_0)` onto its abelianization is
 bijective. -/
 theorem toAbelianization_bijective [Nontrivial N] :
     Function.Bijective (toAbelianization : RelHomotopyGroup N X → _) :=

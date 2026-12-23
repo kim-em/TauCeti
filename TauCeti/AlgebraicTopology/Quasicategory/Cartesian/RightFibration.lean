@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.EquivalenceCartesian
 public import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Basic
 
+set_option doc.verso true
+
 /-!
 # Right and left fibrations via Cartesian edges
 

@@ -11,58 +11,66 @@ public import Mathlib.Data.EReal.Basic
 import TauCeti.Data.Set.Card
 import TauCeti.Order.Directed
 import TauCeti.Order.Interval.Set.OrdConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Persistence diagrams
 
-A persistence diagram is a multiplicity function on the points `(p, q)` of the extended plane
-`EReal × EReal` with `p < q`: the point `(p, q)` stands for a bar born at `p` and dying at `q`,
-with `p = ⊥` for a class born at `-∞` and `q = ⊤` for an essential class. The diagonal is not
-part of a diagram.
+A persistence diagram is a multiplicity function on the points $`(p, q)` of the extended plane
+{lean}`EReal × EReal` with $`p < q`: the point $`(p, q)` stands for a bar born at $`p` and dying at
+$`q`, with $`p = \bot` for a class born at $`-\infty` and $`q = \top` for an essential class. The
+diagonal is not part of a diagram.
 
-The diagram `rankDiagram V` of a persistence module `V` is read off its rank invariant alone
-(Chazal–de Silva–Glisse–Oudot, *The Structure and Stability of Persistence Modules*, Def 3.3 and
-Def 3.26; Oudot, *Persistence Theory*, Thm 1.13). The rank invariant is first extended to
-`EReal` arguments by taking the module to be zero at `⊥` and `⊤` (`rankE`). The multiplicity of
-`(p, q)` is then the infimum, over the rectangles `[a, b] × [c, d]` with `a < p < b < c < q < d`
-(where `a = p = ⊥` and `d = q = ⊤` are allowed), of the rectangle measure
-`r(b, c) + r(a, d) - (r(a, c) + r(b, d))` with `r = rankE V`.
+The diagram {forward_lean}`TauCeti.rankDiagram V` of a persistence module $`V` is read off its rank
+invariant alone (Chazal–de Silva–Glisse–Oudot, _The Structure and Stability of Persistence Modules_,
+Def 3.3 and Def 3.26; Oudot, _Persistence Theory_, Thm 1.13). The rank invariant is first extended
+to {name}`EReal` arguments by taking the module to be zero at $`\bot` and $`\top`
+({forward (full := TauCeti.rankE)}`rankE`). The multiplicity of $`(p, q)` is then the infimum, over
+the rectangles $`[a, b] \times [c, d]` with $`a < p < b < c < q < d` (where $`a = p = \bot` and
+$`d = q = \top` are allowed), of the rectangle measure $`r(b, c) + r(a, d) - (r(a, c) + r(b, d))`
+with $`r = \operatorname{rankE}(V)`.
 
-For a `q`-tame module with an interval decomposition, the rectangle measure counts the intervals
-containing `b` and `c` but neither `a` nor `d`, and shrinking the rectangle isolates the intervals
-with lower endpoint `p` and upper endpoint `q`: the diagram of the module records the endpoints of
-its bars, and forgets whether each endpoint belongs to its bar. This is how the bottleneck
-distance between the diagrams of two modules, defined through their rank invariants, compares
-their barcodes.
+For a $`q`-tame module with an interval decomposition, the rectangle measure counts the intervals
+containing $`b` and $`c` but neither $`a` nor $`d`, and shrinking the rectangle isolates the
+intervals with lower endpoint $`p` and upper endpoint $`q`: the diagram of the module records the
+endpoints of its bars, and forgets whether each endpoint belongs to its bar. This is how the
+bottleneck distance between the diagrams of two modules, defined through their rank invariants,
+compares their barcodes.
 
 ## Main definitions
 
-* `TauCeti.lowerEnd I`, `TauCeti.upperEnd I`: the infimum and supremum of `I ⊆ ℝ` in `EReal`.
-* `TauCeti.OffDiag`: the points `(p, q)` of `EReal × EReal` with `p < q`.
-* `TauCeti.Diagram`: a persistence diagram, a function `OffDiag → ℕ∞`.
-* `TauCeti.Diagram.Pt D`: the points of `D` counted with multiplicity, the pairs of a point `x` and
-  an index below `D x`.
-* `TauCeti.Diagram.ofMultiset D`: the persistence diagram of the multiset of bars `D`.
-* `TauCeti.rankE V s t`: the rank invariant at extended arguments, zero at `⊥` and `⊤`.
-* `TauCeti.rankDiagram V`: the persistence diagram of a persistence module.
+* {forward_lean}`TauCeti.lowerEnd I`, {forward_lean}`TauCeti.upperEnd I`: the infimum and supremum
+  of $`I \subseteq \mathbb{R}` in {name}`EReal`.
+* {forward}`TauCeti.OffDiag`: the points $`(p, q)` of {lean}`EReal × EReal` with $`p < q`.
+* {forward}`TauCeti.Diagram`: a persistence diagram, a function
+  {forward_lean (ns := TauCeti.Diagram.Pt)}`OffDiag → ℕ∞`.
+* {forward_lean}`TauCeti.Diagram.Pt D`: the points of $`D` counted with multiplicity, the pairs of a
+  point $`x` and an index below $`D(x)`.
+* {forward_lean}`TauCeti.Diagram.ofMultiset D`: the persistence diagram of the multiset of bars
+  $`D`.
+* {forward}`TauCeti.rankE` at $`V`, $`s`, $`t`: the rank invariant at extended arguments, zero at
+  $`\bot` and $`\top`.
+* {forward}`TauCeti.rankDiagram` of $`V`: the persistence diagram of a persistence module.
 
 ## Main results
 
-* `CategoryTheory.Iso.rankE_congr`, `CategoryTheory.Iso.rankDiagram_congr`: the extended rank
-  invariant and the diagram are invariant under isomorphism of persistence modules.
-* `TauCeti.Diagram.encard_setOf_point_eq`: a diagram has `D x` points over `x`.
-* `TauCeti.Diagram.encard_setOf_exists_mem_filter_point_eq`: the points of
-  `Diagram.ofMultiset D` lying over a filtered multiset of proper bars count its elements with
-  multiplicity.
-* `TauCeti.IsQTame.rankE_lt_top`: the extended rank invariant of a `q`-tame module is finite
-  across a positive gap.
-* `TauCeti.rankDiagram_eq_encard_of_decomposition`: **the diagram of a decomposition**: for a
-  `q`-tame module, the multiplicity of `(p, q)` is the number of intervals of any interval
-  decomposition with lower endpoint `p` and upper endpoint `q` (Chazal–de Silva–Glisse–Oudot,
-  *The Structure and Stability of Persistence Modules*, Cor 3.27).
+* {forward}`CategoryTheory.Iso.rankE_congr`, {forward}`CategoryTheory.Iso.rankDiagram_congr`: the
+  extended rank invariant and the diagram are invariant under isomorphism of persistence modules.
+* {forward}`TauCeti.Diagram.encard_setOf_point_eq`: a diagram has $`D(x)` points over $`x`.
+* {forward}`TauCeti.Diagram.encard_setOf_exists_mem_filter_point_eq`: the points of
+  {forward_lean (ns := TauCeti.Diagram.Pt)}`Diagram.ofMultiset D` lying over a filtered multiset of
+  proper bars count its elements with multiplicity.
+* {forward}`TauCeti.IsQTame.rankE_lt_top`: the extended rank invariant of a $`q`-tame module is
+  finite across a positive gap.
+* {forward}`TauCeti.rankDiagram_eq_encard_of_decomposition`: *the diagram of a decomposition*: for a
+  $`q`-tame module, the multiplicity of $`(p, q)` is the number of intervals of any interval
+  decomposition with lower endpoint $`p` and upper endpoint $`q` (Chazal–de Silva–Glisse–Oudot,
+  _The Structure and Stability of Persistence Modules_, Cor 3.27).
 
 The coefficient ring is any ring; the results on decompositions assume the strong rank condition,
-as the rank count of intervals `TauCeti.rankInv_eq_encard_of_decomposition` does. The usual
+as the rank count of intervals {name}`TauCeti.rankInv_eq_encard_of_decomposition` does. The usual
 setting is a field.
 -/
 
@@ -74,63 +82,66 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- The lower endpoint of a set of reals: its infimum in `EReal`. It is `⊥` for a set unbounded
-below, and the junk value `⊤` for the empty set. -/
+/-- The lower endpoint of a set of reals: its infimum in {name}`EReal`. It is $`\bot` for a set
+unbounded below, and the junk value $`\top` for the empty set. -/
 def lowerEnd (I : Set ℝ) : EReal := sInf (Real.toEReal '' I)
 
-/-- The upper endpoint of a set of reals: its supremum in `EReal`. It is `⊤` for a set unbounded
-above, and the junk value `⊥` for the empty set. -/
+/-- The upper endpoint of a set of reals: its supremum in {name}`EReal`. It is $`\top` for a set
+unbounded above, and the junk value $`\bot` for the empty set. -/
 def upperEnd (I : Set ℝ) : EReal := sSup (Real.toEReal '' I)
 
-/-- Unfolding `lowerEnd`. -/
+/-- Unfolding {name}`lowerEnd`. -/
 theorem lowerEnd_def (I : Set ℝ) : lowerEnd I = sInf (Real.toEReal '' I) := (rfl)
 
-/-- Unfolding `upperEnd`. -/
+/-- Unfolding {name}`upperEnd`. -/
 theorem upperEnd_def (I : Set ℝ) : upperEnd I = sSup (Real.toEReal '' I) := (rfl)
 
-/-- A lower bound of `lowerEnd I` is a lower bound of every point of `I`, and conversely. -/
+/-- A lower bound of {lean}`lowerEnd I` is a lower bound of every point of {lean}`I`, and
+conversely. -/
 theorem le_lowerEnd_iff {I : Set ℝ} {e : EReal} : e ≤ lowerEnd I ↔ ∀ x ∈ I, e ≤ x := by
   simp [lowerEnd_def, le_sInf_iff]
 
-/-- An upper bound of `upperEnd I` is an upper bound of every point of `I`, and conversely. -/
+/-- An upper bound of {lean}`upperEnd I` is an upper bound of every point of {lean}`I`, and
+conversely. -/
 theorem upperEnd_le_iff {I : Set ℝ} {e : EReal} : upperEnd I ≤ e ↔ ∀ x ∈ I, (x : EReal) ≤ e := by
   simp [upperEnd_def, sSup_le_iff]
 
-/-- The lower endpoint of `I` lies at or below every point of `I`. -/
+/-- The lower endpoint of {lean}`I` lies at or below every point of {lean}`I`. -/
 theorem lowerEnd_le {I : Set ℝ} {x : ℝ} (hx : x ∈ I) : lowerEnd I ≤ x :=
   sInf_le (Set.mem_image_of_mem _ hx)
 
-/-- The upper endpoint of `I` lies at or above every point of `I`. -/
+/-- The upper endpoint of {lean}`I` lies at or above every point of {lean}`I`. -/
 theorem le_upperEnd {I : Set ℝ} {x : ℝ} (hx : x ∈ I) : (x : EReal) ≤ upperEnd I :=
   le_sSup (Set.mem_image_of_mem _ hx)
 
-/-- The lower endpoint of the empty set is the junk value `⊤`. -/
+/-- The lower endpoint of the empty set is the junk value $`\top`. -/
 @[simp]
 theorem lowerEnd_empty : lowerEnd ∅ = ⊤ := by
   simp [lowerEnd_def]
 
-/-- The upper endpoint of the empty set is the junk value `⊥`. -/
+/-- The upper endpoint of the empty set is the junk value $`\bot`. -/
 @[simp]
 theorem upperEnd_empty : upperEnd ∅ = ⊥ := by
   simp [upperEnd_def]
 
-/-- The points `(p, q)` of the extended plane strictly above the diagonal, `p < q`. The point
-`(p, q)` stands for a bar born at `p` and dying at `q`. -/
+/-- The points $`(p, q)` of the extended plane strictly above the diagonal, $`p < q`. The point
+$`(p, q)` stands for a bar born at $`p` and dying at $`q`. -/
 abbrev OffDiag : Type := {x : EReal × EReal // x.1 < x.2}
 
-/-- A persistence diagram: a multiplicity in `ℕ∞` for each point strictly above the diagonal of
-the extended plane. -/
+/-- A persistence diagram: a multiplicity in {lean}`ℕ∞` for each point strictly above the diagonal
+of the extended plane. -/
 abbrev Diagram : Type := OffDiag → ℕ∞
 
-/-- The points of a diagram `D` counted with multiplicity: the pairs `(x, k)` of a point `x` of the
-extended plane and an index `k < D x`. A point of multiplicity `n` contributes `n` points, and a
-point of multiplicity `⊤` contributes countably many, so matchings of diagrams are partial
-bijections of their points. -/
+/-- The points of a diagram {lean}`D` counted with multiplicity: the pairs $`(x, k)` of a point $`x`
+of the extended plane and an index $`k < D(x)`. A point of multiplicity $`n` contributes $`n`
+points, and a point of multiplicity $`\top` contributes countably many, so matchings of diagrams are
+partial bijections of their points. -/
 @[ext]
 structure Diagram.Pt (D : Diagram) : Type where
   /-- The underlying point of the extended plane. -/
   point : OffDiag
-  /-- The index of the copy of `point`, below its multiplicity. -/
+  /-- The index of the copy of {name (full := TauCeti.Diagram.Pt.point)}`point`, below its
+  multiplicity. -/
   index : ℕ
   index_lt : (index : ℕ∞) < D point
 
@@ -138,7 +149,7 @@ structure Diagram.Pt (D : Diagram) : Type where
 instance Diagram.Pt.instIsEmptyZero : IsEmpty (Diagram.Pt 0) :=
   ⟨fun x ↦ by simpa using x.index_lt⟩
 
-/-- The number of points of `D` lying over `p` is the multiplicity of `p`. -/
+/-- The number of points of {lean}`D` lying over {lean}`p` is the multiplicity of {lean}`p`. -/
 theorem Diagram.encard_setOf_point_eq (D : Diagram) (p : OffDiag) :
     {x : D.Pt | x.point = p}.encard = D p := by
   have hinj : Set.InjOn Diagram.Pt.index {x : D.Pt | x.point = p} := fun x hx y hy hxy ↦
@@ -160,19 +171,19 @@ theorem Diagram.encard_setOf_point_eq (D : Diagram) (p : OffDiag) :
 /-! ### The diagram of a multiset of bars -/
 
 /-- The persistence diagram of a finite multiset of real bars: the multiplicity of a point
-`(b, d)` of the extended plane with `b < d` is the number of bars equal to `(b, d)`. Bars with
-`d ≤ b` are dropped, since no point of the diagram lies over them. -/
+$`(b, d)` of the extended plane with $`b < d` is the number of bars equal to $`(b, d)`. Bars with
+$`d \le b` are dropped, since no point of the diagram lies over them. -/
 def Diagram.ofMultiset (D : Multiset (ℝ × ℝ)) : Diagram := fun x =>
   ((D.filter fun q => ((q.1 : EReal), (q.2 : EReal)) = x.val).card : ℕ∞)
 
-/-- Unfolding `TauCeti.Diagram.ofMultiset`. -/
+/-- Unfolding {name}`TauCeti.Diagram.ofMultiset`. -/
 theorem Diagram.ofMultiset_apply (D : Multiset (ℝ × ℝ)) (x : OffDiag) :
     Diagram.ofMultiset D x =
       ((D.filter fun q => ((q.1 : EReal), (q.2 : EReal)) = x.val).card : ℕ∞) :=
   (rfl)
 
-/-- The multiplicity of a point `(b, d)` with real coordinates in `Diagram.ofMultiset D` is the
-number of bars of `D` equal to `(b, d)`. -/
+/-- The multiplicity of a point $`(b, d)` with real coordinates in {lean}`Diagram.ofMultiset D` is
+the number of bars of {lean}`D` equal to $`(b, d)`. -/
 @[simp]
 theorem Diagram.ofMultiset_apply_coe (D : Multiset (ℝ × ℝ)) {b d : ℝ} (h : (b : EReal) < d) :
     Diagram.ofMultiset D ⟨((b : EReal), (d : EReal)), h⟩ = D.count (b, d) := by
@@ -193,7 +204,7 @@ theorem Diagram.ofMultiset_add (D D' : Multiset (ℝ × ℝ)) :
   funext x
   simp [ofMultiset_apply, Multiset.filter_add]
 
-/-- Reversed or empty bars, with `q.2 ≤ q.1`, do not change the diagram: no point of the diagram
+/-- Reversed or empty bars, with $`q_2 \le q_1`, do not change the diagram: no point of the diagram
 lies over them. -/
 @[simp]
 theorem Diagram.ofMultiset_filter_lt (D : Multiset (ℝ × ℝ)) :
@@ -206,7 +217,7 @@ theorem Diagram.ofMultiset_filter_lt (D : Multiset (ℝ × ℝ)) :
   rw [← hq] at hx
   exact EReal.coe_lt_coe_iff.1 hx
 
-/-- Every point of `Diagram.ofMultiset D` lies over a bar of `D`. -/
+/-- Every point of {lean}`Diagram.ofMultiset D` lies over a bar of {lean}`D`. -/
 theorem Diagram.exists_mem_of_ofMultiset_pt {D : Multiset (ℝ × ℝ)} (x : (ofMultiset D).Pt) :
     ∃ q ∈ D, x.point.val = ((q.1 : EReal), (q.2 : EReal)) := by
   have h := x.index_lt
@@ -215,8 +226,8 @@ theorem Diagram.exists_mem_of_ofMultiset_pt {D : Multiset (ℝ × ℝ)} (x : (of
   obtain ⟨hqD, hqx⟩ := Multiset.mem_filter.1 hq
   exact ⟨q, hqD, hqx.symm⟩
 
-/-- If every bar in `D.filter P` is proper, the number of points of `Diagram.ofMultiset D`
-lying over those bars equals their count with multiplicity. -/
+/-- If every bar in {lean}`D.filter P` is proper, the number of points of
+{lean}`Diagram.ofMultiset D` lying over those bars equals their count with multiplicity. -/
 theorem Diagram.encard_setOf_exists_mem_filter_point_eq (D : Multiset (ℝ × ℝ))
     (P : ℝ × ℝ → Prop) [DecidablePred P] (hP : ∀ q ∈ D.filter P, q.1 < q.2) :
     {x : (ofMultiset D).Pt |
@@ -254,14 +265,14 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-/-- The rank invariant at extended arguments: `rankInv V s t` at real arguments, and `0` as soon
-as an argument is `⊥` or `⊤`, where the module is taken to be zero. -/
+/-- The rank invariant at extended arguments: $`\operatorname{rankInv}(V, s, t)` at real arguments,
+and $`0` as soon as an argument is $`\bot` or $`\top`, where the module is taken to be zero. -/
 def rankE (V : PersistenceModule R) (s t : EReal) : ℕ∞ :=
   if s = ⊥ ∨ s = ⊤ ∨ t = ⊥ ∨ t = ⊤ then 0 else rankInv V s.toReal t.toReal
 
 variable {V W : PersistenceModule R}
 
-/-- Unfolding `rankE`. -/
+/-- Unfolding {name}`rankE`. -/
 theorem rankE_def (V : PersistenceModule R) (s t : EReal) :
     rankE V s t = if s = ⊥ ∨ s = ⊤ ∨ t = ⊥ ∨ t = ⊤ then 0 else rankInv V s.toReal t.toReal :=
   (rfl)
@@ -271,27 +282,27 @@ theorem rankE_def (V : PersistenceModule R) (s t : EReal) :
 theorem rankE_coe_coe (V : PersistenceModule R) (s t : ℝ) : rankE V s t = rankInv V s t := by
   simp [rankE_def]
 
-/-- The extended rank invariant vanishes at a first argument `⊥`. -/
+/-- The extended rank invariant vanishes at a first argument $`\bot`. -/
 @[simp]
 theorem rankE_bot_left (V : PersistenceModule R) (t : EReal) : rankE V ⊥ t = 0 := by
   simp [rankE_def]
 
-/-- The extended rank invariant vanishes at a first argument `⊤`. -/
+/-- The extended rank invariant vanishes at a first argument $`\top`. -/
 @[simp]
 theorem rankE_top_left (V : PersistenceModule R) (t : EReal) : rankE V ⊤ t = 0 := by
   simp [rankE_def]
 
-/-- The extended rank invariant vanishes at a second argument `⊥`. -/
+/-- The extended rank invariant vanishes at a second argument $`\bot`. -/
 @[simp]
 theorem rankE_bot_right (V : PersistenceModule R) (s : EReal) : rankE V s ⊥ = 0 := by
   simp [rankE_def]
 
-/-- The extended rank invariant vanishes at a second argument `⊤`. -/
+/-- The extended rank invariant vanishes at a second argument $`\top`. -/
 @[simp]
 theorem rankE_top_right (V : PersistenceModule R) (s : EReal) : rankE V s ⊤ = 0 := by
   simp [rankE_def]
 
-/-- The extended rank invariant of a `q`-tame module is finite across a positive gap. -/
+/-- The extended rank invariant of a $`q`-tame module is finite across a positive gap. -/
 theorem IsQTame.rankE_lt_top (hV : IsQTame V) {s t : EReal} (hst : s < t) : rankE V s t < ⊤ := by
   induction s using EReal.rec with
   | bot => simp
@@ -302,17 +313,17 @@ theorem IsQTame.rankE_lt_top (hV : IsQTame V) {s t : EReal} (hst : s < t) : rank
     | top => simp
     | coe t => simpa using isQTame_iff.1 hV s t (EReal.coe_lt_coe_iff.1 hst)
 
-/-- The persistence diagram of a persistence module. The multiplicity of `(p, q)` is the infimum,
-over the rectangles `[a, b] × [c, d]` around it, of the rectangle measure
-`r(b, c) + r(a, d) - (r(a, c) + r(b, d))` with `r = rankE V`. The rectangles have
-`a < p < b < c < q < d`, except that `a = ⊥` is allowed (this is the only choice when `p = ⊥`)
-and `d = ⊤` is allowed (the only choice when `q = ⊤`). -/
+/-- The persistence diagram of a persistence module. The multiplicity of $`(p, q)` is the infimum,
+over the rectangles $`[a, b] \times [c, d]` around it, of the rectangle measure
+$`r(b, c) + r(a, d) - (r(a, c) + r(b, d))` with $`r = \operatorname{rankE}(V)`. The rectangles have
+$`a < p < b < c < q < d`, except that $`a = \bot` is allowed (this is the only choice when
+$`p = \bot`) and $`d = \top` is allowed (the only choice when $`q = \top`). -/
 def rankDiagram (V : PersistenceModule R) : Diagram := fun x ↦
   ⨅ (a : EReal) (b : EReal) (c : EReal) (d : EReal)
     (_ : (a < x.val.1 ∨ a = ⊥) ∧ x.val.1 < b ∧ b < c ∧ c < x.val.2 ∧ (x.val.2 < d ∨ d = ⊤)),
     (rankE V b c + rankE V a d) - (rankE V a c + rankE V b d)
 
-/-- Unfolding `rankDiagram`. -/
+/-- Unfolding {name}`rankDiagram`. -/
 theorem rankDiagram_apply (V : PersistenceModule R) (x : OffDiag) :
     rankDiagram V x =
       ⨅ (a : EReal) (b : EReal) (c : EReal) (d : EReal)
@@ -324,7 +335,7 @@ end RankE
 
 /-! ### Rectangles around a point above the diagonal -/
 
-/-- A rectangle `[a, b] × [c, d]` around the point `(p, q)`, as in `rankDiagram`. -/
+/-- A rectangle $`[a, b] \times [c, d]` around the point $`(p, q)`, as in {name}`rankDiagram`. -/
 private structure Rect (p q : EReal) where
   a : EReal
   b : EReal
@@ -354,9 +365,9 @@ private theorem a_le_b (R : Rect p q) : R.a ≤ R.b := R.a_le.trans R.hb.le
 
 private theorem c_le_d (R : Rect p q) : R.c ≤ R.d := R.hc.le.trans R.le_d
 
-/-- A set `S` lies across the rectangle `R` when it contains `b` and `c` but neither `a` nor
-`d`. An order-connected set across `R` then has its infimum in `[a, b]` and its supremum in
-`[c, d]`. -/
+/-- A set {lean}`S` lies across the rectangle {lean}`R` when it contains {name}`b` and {name}`c` but
+neither {name}`a` nor {name}`d`. An order-connected set across {lean}`R` then has its infimum in
+$`[a, b]` and its supremum in $`[c, d]`. -/
 private def Across (S : Set EReal) (R : Rect p q) : Prop :=
   R.b ∈ S ∧ R.c ∈ S ∧ R.a ∉ S ∧ R.d ∉ S
 
@@ -399,8 +410,8 @@ private theorem nonempty (hpq : p < q) : Nonempty (Rect p q) :=
   let ⟨c, hbc, hcq⟩ := exists_between hbq
   ⟨⟨⊥, b, c, ⊤, .inr rfl, hpb, hbc, hcq, .inr rfl⟩⟩
 
-/-- An order-connected set of extended reals avoiding `⊥` and `⊤` lies across every rectangle
-around `(p, q)` exactly when its infimum is `p` and its supremum is `q`. -/
+/-- An order-connected set of extended reals avoiding $`\bot` and $`\top` lies across every
+rectangle around $`(p, q)` exactly when its infimum is {lean}`p` and its supremum is {lean}`q`. -/
 private theorem forall_across_iff {S : Set EReal} (hS : S.OrdConnected) (hbot : ⊥ ∉ S)
     (htop : ⊤ ∉ S) (hpq : p < q) : (∀ R : Rect p q, Across S R) ↔ sInf S = p ∧ sSup S = q := by
   constructor
@@ -445,8 +456,8 @@ section Decomposition
 
 variable {R : Type} [Ring R] [StrongRankCondition R] {V : PersistenceModule R}
 
-/-- For an interval decomposition and `s ≤ t`, the extended rank invariant counts the intervals
-containing `s` and `t`, seen in `EReal`. -/
+/-- For an interval decomposition and $`s \le t`, the extended rank invariant counts the intervals
+containing {lean}`s` and {lean}`t`, seen in {name}`EReal`. -/
 private theorem rankE_eq_encard (D : IntervalDecomposition R V) {s t : EReal} (hst : s ≤ t) :
     rankE V s t = {j | s ∈ Real.toEReal '' D.I j ∧ t ∈ Real.toEReal '' D.I j}.encard := by
   induction s using EReal.rec with
@@ -460,8 +471,9 @@ private theorem rankE_eq_encard (D : IntervalDecomposition R V) {s t : EReal} (h
       rw [rankE_coe_coe, rankInv_eq_encard_of_decomposition D (EReal.coe_le_coe_iff.1 hst)]
       simp
 
-/-- For a `q`-tame module with an interval decomposition, the rectangle measure of
-`[a, b] × [c, d]` counts the intervals containing `b` and `c` but neither `a` nor `d`. -/
+/-- For a $`q`-tame module with an interval decomposition, the rectangle measure of
+$`[a, b] \times [c, d]` counts the intervals containing {lean}`b` and {lean}`c` but neither
+{lean}`a` nor {lean}`d`. -/
 private theorem rectangle_measure_eq_encard (hV : IsQTame V) (D : IntervalDecomposition R V)
     (hJ : ∀ j, (Real.toEReal '' D.I j).OrdConnected) {a b c d : EReal} (hab : a ≤ b) (hbc : b < c)
     (hcd : c ≤ d) :
@@ -475,9 +487,9 @@ private theorem rectangle_measure_eq_encard (hV : IsQTame V) (D : IntervalDecomp
     ⟨hV.rankE_lt_top (hab.trans_lt hbc), hV.rankE_lt_top (hbc.trans_le hcd)⟩).ne
   rw [← h, (ENat.addLECancellable_iff_ne_top.2 hfin).add_tsub_cancel_right]
 
-/-- **The diagram of a decomposition.** For a `q`-tame module and any interval decomposition of it,
-the multiplicity of a point `(p, q)` of the diagram is the number of intervals with lower endpoint
-`p` and upper endpoint `q` (Chazal–de Silva–Glisse–Oudot, *The Structure and Stability of
+/-- *The diagram of a decomposition.* For a $`q`-tame module and any interval decomposition of it,
+the multiplicity of a point $`(p, q)` of the diagram is the number of intervals with lower endpoint
+$`p` and upper endpoint $`q` (Chazal–de Silva–Glisse–Oudot, *The Structure and Stability of
 Persistence Modules*, Cor 3.27). -/
 theorem rankDiagram_eq_encard_of_decomposition (hV : IsQTame V) (D : IntervalDecomposition R V)
     (x : OffDiag) :

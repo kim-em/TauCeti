@@ -10,57 +10,65 @@ public import TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Basic
 public import TauCeti.Data.Finsupp.Fiber
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign and permutation local systems of a covering with an involution
 
-Let `p : E ⟶ B` be a covering map and `σ : E → E` a continuous involution over `B`. A formal sum
-`f` of sheets over `b` gives the function `e ↦ f e - f (σ e)` on the fibre, which changes sign
-under `σ`. This antisymmetrization is a morphism from the permutation local system of `p` to the
-sign local system of `σ` (`IsCoveringMap.permutationLocalSystemToSign`), and it changes sign when
-precomposed with the endomorphism moving the sheets by `σ`
-(`IsCoveringMap.permutationLocalSystemFiberMap_comp_toSign`). When the fibres are finite, a
+Let $`p : E \longrightarrow B` be a covering map and $`\sigma : E \to E` a continuous involution
+over $`B`. A formal sum $`f` of sheets over $`b` gives the function $`e \mapsto f(e) - f(\sigma(e))`
+on the fibre, which changes sign under $`\sigma`. This antisymmetrization is a morphism from the
+permutation local system of $`p` to the sign local system of $`\sigma`
+({forward}`IsCoveringMap.permutationLocalSystemToSign`), and it changes sign when precomposed with
+the endomorphism moving the sheets by $`\sigma`
+({forward}`IsCoveringMap.permutationLocalSystemFiberMap_comp_toSign`). When the fibres are finite, a
 function on a fibre is a formal sum of its sheets, which gives a morphism back
-(`IsCoveringMap.signLocalSystemToPermutation`), and the round trip on the permutation local system
-is `1 - σ` (`IsCoveringMap.permutationLocalSystemToSign_comp_toPermutation`). In the other order,
-reading a function changing sign under `σ` as a formal sum of sheets and antisymmetrizing again
-doubles it (`IsCoveringMap.signLocalSystemToPermutation_comp_toSign`), and moving the sheets of
-that formal sum by `σ` negates it
-(`IsCoveringMap.signLocalSystemToPermutation_comp_permutationLocalSystemFiberMap`).
+({forward}`IsCoveringMap.signLocalSystemToPermutation`), and the round trip on the permutation local
+system is $`1 - \sigma` ({forward}`IsCoveringMap.permutationLocalSystemToSign_comp_toPermutation`).
+In the other order, reading a function changing sign under $`\sigma` as a formal sum of sheets and
+antisymmetrizing again doubles it
+({forward}`IsCoveringMap.signLocalSystemToPermutation_comp_toSign`), and moving the sheets of that
+formal sum by $`\sigma` negates it
+({forward}`IsCoveringMap.signLocalSystemToPermutation_comp_permutationLocalSystemFiberMap`).
 
-When every fibre is a pair `{e, σ e}` with `σ e ≠ e`, reading functions as formal sums of sheets
-followed by the augmentation is a short exact sequence `0 ⟶ sign ⟶ R[p⁻¹ b] ⟶ R ⟶ 0` of local
-systems (`IsCoveringMap.shortExact_signPermutationShortComplex`). Its consequences for singular
-homology are in `TauCeti.AlgebraicTopology.Singular.Transfer.Sign`. A continuous section `s`
-trivializes the sign local system, and through this trivialization reading functions as formal
-sums of sheets sends `r` to `r • s x - r • σ (s x)`
-(`IsCoveringMap.signLocalSystemIsoOfSection_inv_comp_signLocalSystemToPermutation`).
+When every fibre is a pair $`\{e, \sigma(e)\}` with $`\sigma e \ne e`, reading functions as formal
+sums of sheets followed by the augmentation is a short exact sequence
+$`0 \longrightarrow \operatorname{sign} \longrightarrow R[p^{-1}(b)] \longrightarrow R \longrightarrow 0`
+of local systems ({forward}`IsCoveringMap.shortExact_signPermutationShortComplex`). Its consequences
+for singular homology are in {module -checked}`TauCeti.AlgebraicTopology.Singular.Transfer.Sign`. A
+continuous section $`s` trivializes the sign local system, and through this trivialization reading
+functions as formal sums of sheets sends $`r` to $`r \cdot s(x) - r \cdot \sigma(s(x))`
+({forward}`IsCoveringMap.signLocalSystemIsoOfSection_inv_comp_signLocalSystemToPermutation`).
 
 ## Main definitions
 
-* `IsCoveringMap.permutationLocalSystemToSign`: antisymmetrization, from the permutation local
-  system to the sign local system of an involution.
-* `IsCoveringMap.signLocalSystemToPermutation`: for finite fibres, a function on a fibre as the
-  formal sum of its sheets.
-* `IsCoveringMap.signPermutationShortComplex`: the short complex `sign ⟶ R[p⁻¹ b] ⟶ R`.
+* {forward}`IsCoveringMap.permutationLocalSystemToSign`: antisymmetrization, from the permutation
+  local system to the sign local system of an involution.
+* {forward}`IsCoveringMap.signLocalSystemToPermutation`: for finite fibres, a function on a fibre as
+  the formal sum of its sheets.
+* {forward}`IsCoveringMap.signPermutationShortComplex`: the short complex
+  $`\operatorname{sign} \longrightarrow R[p^{-1}(b)] \longrightarrow R`.
 
 ## Main results
 
-* `IsCoveringMap.permutationLocalSystemFiberMap_comp_toSign`: moving the sheets by `σ` and then
-  antisymmetrizing is the negative of antisymmetrizing.
-* `IsCoveringMap.permutationLocalSystemToSign_comp_toPermutation`: the round trip through the
-  sign local system is `1 - σ`.
-* `IsCoveringMap.signLocalSystemToPermutation_comp_toSign`: the round trip through the permutation
-  local system is multiplication by `2`.
-* `IsCoveringMap.shortExact_signPermutationShortComplex`: for a double cover,
-  `0 ⟶ sign ⟶ R[p⁻¹ b] ⟶ R ⟶ 0` is short exact.
-* `IsCoveringMap.signLocalSystemIsoOfSection_inv_comp_signLocalSystemToPermutation`: through the
-  trivialization by a section `s`, formal sums of sheets are the difference of the sections `s`
-  and `σ ∘ s`.
+* {forward}`IsCoveringMap.permutationLocalSystemFiberMap_comp_toSign`: moving the sheets by
+  $`\sigma` and then antisymmetrizing is the negative of antisymmetrizing.
+* {forward}`IsCoveringMap.permutationLocalSystemToSign_comp_toPermutation`: the round trip through
+  the sign local system is $`1 - \sigma`.
+* {forward}`IsCoveringMap.signLocalSystemToPermutation_comp_toSign`: the round trip through the
+  permutation local system is multiplication by $`2`.
+* {forward}`IsCoveringMap.shortExact_signPermutationShortComplex`: for a double cover,
+  $`0 \longrightarrow \operatorname{sign} \longrightarrow R[p^{-1}(b)] \longrightarrow R \longrightarrow 0`
+  is short exact.
+* {forward}`IsCoveringMap.signLocalSystemIsoOfSection_inv_comp_signLocalSystemToPermutation`:
+  through the trivialization by a section $`s`, formal sums of sheets are the difference of the
+  sections $`s` and $`\sigma \circ s`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H, for homology with local coefficients, the local
+* A. Hatcher, _Algebraic Topology_, Section 3.H, for homology with local coefficients, the local
   system of a covering space and the orientation local system of a manifold.
 -/
 
@@ -79,13 +87,15 @@ variable {E B : TopCat.{u}} {p : E ⟶ B} (hp : IsCoveringMap p) (R : Type u) [R
 
 /-! ### Antisymmetrization for an involution -/
 
-/-- The component over `x` of antisymmetrization, from the fibre of the permutation local system
-to the fibre of the sign local system. -/
+/-- The component over {lean}`x` of antisymmetrization, from the fibre of the permutation local
+system to the fibre of the sign local system. -/
 def permutationLocalSystemToSignApp (x : FundamentalGroupoid B) :
     ((p ⁻¹' {x.as}) →₀ R) →ₗ[R] (hp.signLocalSystem R σ hσ).obj x :=
   (hp.signLocalSystemObjEquiv σ hσ x).symm.toLinearMap ∘ₗ TauCeti.antisymmetrize R hσ hσσ x.as
 
-/-- Antisymmetrization sends a formal sum `f` of sheets to the function `e ↦ f e - f (σ e)`. -/
+/-- Antisymmetrization sends a formal sum {lean}`f` of sheets to the function
+$`e \mapsto f(e) - f(\sigma(e))`.
+-/
 @[simp]
 theorem signLocalSystemObjEquiv_permutationLocalSystemToSignApp_apply
     (x : FundamentalGroupoid B) (f : (p ⁻¹' {x.as}) →₀ R) (e : p ⁻¹' {x.as}) :
@@ -97,9 +107,9 @@ theorem signLocalSystemObjEquiv_permutationLocalSystemToSignApp_apply
       (TauCeti.antisymmetrize R hσ hσσ x.as f))).trans
     (TauCeti.coe_antisymmetrize_apply hσ hσσ x.as f e)
 
-/-- **Antisymmetrization**: the morphism from the permutation local system of `p` to the sign
-local system of an involution `σ` over the base sending a formal sum `f` of sheets over `x` to the
-function `e ↦ f e - f (σ e)` on the fibre. -/
+/-- *Antisymmetrization*: the morphism from the permutation local system of {lean}`p` to the sign
+local system of an involution {lean}`σ` over the base sending a formal sum $`f` of sheets over $`x`
+to the function $`e \mapsto f(e) - f(\sigma(e))` on the fibre. -/
 def permutationLocalSystemToSign :
     hp.permutationLocalSystem R ⟶ hp.signLocalSystem R σ hσ where
   app x := ConcreteCategory.ofHom (C := ModuleCat R) (hp.permutationLocalSystemToSignApp R hσ hσσ x)
@@ -113,14 +123,14 @@ def permutationLocalSystemToSign :
       signLocalSystemObjEquiv_permutationLocalSystemToSignApp_apply, hp.fiberMap_monodromy hp σ hσ,
       Finsupp.mapDomain_apply_of_injective (hp.monodromy_bijective γ).1]
 
-/-- The component over `x` of antisymmetrization. -/
+/-- The component over {lean}`x` of antisymmetrization. -/
 @[simp]
 theorem permutationLocalSystemToSign_app_hom (x : FundamentalGroupoid B) :
     ((hp.permutationLocalSystemToSign R hσ hσσ).app x).hom =
       hp.permutationLocalSystemToSignApp R hσ hσσ x :=
   (rfl)
 
-/-- Moving the sheets by the involution `σ` and then antisymmetrizing is the negative of
+/-- Moving the sheets by the involution {lean}`σ` and then antisymmetrizing is the negative of
 antisymmetrizing. -/
 @[reassoc (attr := simp)]
 theorem permutationLocalSystemFiberMap_comp_toSign :
@@ -147,17 +157,17 @@ theorem permutationLocalSystemFiberMap_comp_toSign :
 
 variable (hfin : ∀ b, Finite (p ⁻¹' {b}))
 
-/-- For a covering with finite fibres, the component over `x` of the morphism from the sign local
-system to the permutation local system: a function on the fibre over `x` is read as the formal sum
-of the sheets over `x` with these coefficients. -/
+/-- For a covering with finite fibres, the component over {lean}`x` of the morphism from the sign
+local system to the permutation local system: a function on the fibre over {lean}`x` is read as the
+formal sum of the sheets over {lean}`x` with these coefficients. -/
 def signLocalSystemToPermutationApp (x : FundamentalGroupoid B) :
     (hp.signLocalSystem R σ hσ).obj x →ₗ[R] (p ⁻¹' {x.as}) →₀ R :=
   haveI := hfin x.as
   (Finsupp.linearEquivFunOnFinite R R _).symm.toLinearMap ∘ₗ
     (TauCeti.signFiber R σ hσ x.as).subtype ∘ₗ (hp.signLocalSystemObjEquiv σ hσ x).toLinearMap
 
-/-- Reading a function on a fibre as a formal sum of sheets: the coefficient at `e` is the value
-at `e`. -/
+/-- Reading a function on a fibre as a formal sum of sheets: the coefficient at {lean}`e` is the
+value at {lean}`e`. -/
 @[simp]
 theorem signLocalSystemToPermutationApp_apply (x : FundamentalGroupoid B)
     (f : (hp.signLocalSystem R σ hσ).obj x) (e : p ⁻¹' {x.as}) :
@@ -166,9 +176,9 @@ theorem signLocalSystemToPermutationApp_apply (x : FundamentalGroupoid B)
   have := hfin x.as
   exact congrFun (Finsupp.linearEquivFunOnFinite_symm_apply R R (p ⁻¹' {x.as}) _) e
 
-/-- For a covering with finite fibres, the morphism from the sign local system of `σ` to the
-permutation local system of `p` reading a function on the fibre over `x` as the formal sum of the
-sheets over `x` with these coefficients. -/
+/-- For a covering with finite fibres, the morphism from the sign local system of {lean}`σ` to the
+permutation local system of {lean}`p` reading a function on the fibre over $`x` as the formal sum of
+the sheets over $`x` with these coefficients. -/
 def signLocalSystemToPermutation :
     hp.signLocalSystem R σ hσ ⟶ hp.permutationLocalSystem R where
   app x :=
@@ -188,7 +198,7 @@ def signLocalSystemToPermutation :
     -- Both components are the explicit linear maps of the definitions.
     exact (key f e).symm
 
-/-- The component over `x` of reading functions on fibres as formal sums of sheets. -/
+/-- The component over {lean}`x` of reading functions on fibres as formal sums of sheets. -/
 @[simp]
 theorem signLocalSystemToPermutation_app_hom (x : FundamentalGroupoid B) :
     ((hp.signLocalSystemToPermutation R hσ hfin).app x).hom =
@@ -196,7 +206,7 @@ theorem signLocalSystemToPermutation_app_hom (x : FundamentalGroupoid B) :
   (rfl)
 
 /-- Antisymmetrizing a formal sum of sheets and reading the result back as a formal sum of sheets
-is `1 - σ`. -/
+is $`1 - \sigma`. -/
 theorem permutationLocalSystemToSign_comp_toPermutation :
     hp.permutationLocalSystemToSign R hσ hσσ ≫ hp.signLocalSystemToPermutation R hσ hfin =
       𝟙 _ - hp.permutationLocalSystemFiberMap R σ hσ := by
@@ -215,8 +225,8 @@ theorem permutationLocalSystemToSign_comp_toPermutation :
   exact key x f e
 
 include hσσ in
-/-- Reading a function changing sign under `σ` as a formal sum of sheets and then moving the
-sheets by `σ` gives the negative formal sum. -/
+/-- Reading a function changing sign under {lean}`σ` as a formal sum of sheets and then moving the
+sheets by {lean}`σ` gives the negative formal sum. -/
 @[reassoc (attr := simp)]
 theorem signLocalSystemToPermutation_comp_permutationLocalSystemFiberMap :
     hp.signLocalSystemToPermutation R hσ hfin ≫ hp.permutationLocalSystemFiberMap R σ hσ =
@@ -239,8 +249,8 @@ theorem signLocalSystemToPermutation_comp_permutationLocalSystemFiberMap :
     (hp.permutationLocalSystemFiberMap_app_apply R σ hσ x _)).trans
       (key x f e)
 
-/-- Reading a function changing sign under `σ` as a formal sum of sheets and antisymmetrizing
-again doubles it: `e ↦ f e - f (σ e) = 2 f e`. -/
+/-- Reading a function changing sign under {lean}`σ` as a formal sum of sheets and antisymmetrizing
+again doubles it: $`e \mapsto f(e) - f(\sigma(e)) = 2 f(e)`. -/
 theorem signLocalSystemToPermutation_comp_toSign :
     hp.signLocalSystemToPermutation R hσ hfin ≫ hp.permutationLocalSystemToSign R hσ hσσ =
       𝟙 _ + 𝟙 _ := by
@@ -268,7 +278,7 @@ variable (hfix : ∀ e, σ e ≠ e)
 
 include hσσ hfix in
 /-- A function changing sign under a fixed-point-free involution has coefficients summing to zero:
-reading it as a formal sum of sheets and taking the augmentation gives `0`. -/
+reading it as a formal sum of sheets and taking the augmentation gives $`0`. -/
 @[reassoc (attr := simp)]
 theorem signLocalSystemToPermutation_comp_augmentation :
     hp.signLocalSystemToPermutation R hσ hfin ≫ hp.permutationLocalSystemAugmentation R = 0 := by
@@ -285,9 +295,10 @@ theorem signLocalSystemToPermutation_comp_augmentation :
   simp only [signLocalSystemToPermutationApp_apply]
   exact TauCeti.sum_eq_zero_of_mem_signFiber hfix hσσ (hp.signLocalSystemObjEquiv σ hσ x f).property
 
-/-- The short complex `sign ⟶ R[p⁻¹ b] ⟶ R` of local systems of a covering with finite fibres and
-a fixed-point-free involution `σ` over the base: functions changing sign under `σ`, read as formal
-sums of sheets, followed by the augmentation. -/
+/-- The short complex $`\operatorname{sign} \longrightarrow R[p^{-1}(b)] \longrightarrow R` of local
+systems of a covering with finite fibres and a fixed-point-free involution {lean}`σ` over the base:
+functions changing sign under {lean}`σ`, read as formal sums of sheets, followed by the
+augmentation. -/
 @[expose, simps]
 def signPermutationShortComplex : ShortComplex (TauCeti.LocalCoefficientSystem R B) :=
   ShortComplex.mk (hp.signLocalSystemToPermutation R hσ hfin)
@@ -299,8 +310,10 @@ variable (hfib : ∀ e e', p e' = p e → e' = e ∨ e' = σ e)
 variable (hsurj : Function.Surjective p)
 
 include hfib hsurj in
-/-- **The sign sequence of a double cover is short exact**: when every fibre of `p` is a pair
-`{e, σ e}` with `σ e ≠ e`, the sequence `0 ⟶ sign ⟶ R[p⁻¹ b] ⟶ R ⟶ 0` is exact. -/
+/-- *The sign sequence of a double cover is short exact*: when every fibre of {lean}`p` is a pair
+$`\{e, \sigma(e)\}` with $`\sigma e \ne e`, the sequence
+$`0 \longrightarrow \operatorname{sign} \longrightarrow R[p^{-1}(b)] \longrightarrow R \longrightarrow 0`
+is exact. -/
 theorem shortExact_signPermutationShortComplex :
     (hp.signPermutationShortComplex R hσ hσσ hfin hfix).ShortExact := by
   have hS (x : FundamentalGroupoid B) :
@@ -339,12 +352,12 @@ theorem shortExact_signPermutationShortComplex :
   exact ((ShortComplex.exact_iff_isZero_homology _).1 (hS x).exact).of_iso
     (ShortComplex.mapHomologyIso _ ((evaluation _ (ModuleCat R)).obj x)).symm
 
-/-- **Formal sums of sheets through the trivialization by a section.** Let `s` be a continuous
-section of a double cover whose sheets are exchanged by `σ`, and `t = σ ∘ s` the section through
-the other sheets. Under the trivialization of the sign local system given by `s`, reading a
-function on a fibre as a formal sum of sheets sends `r` to `r • s x - r • t x`: it is the
-difference of the morphisms from the constant system given by the sections `s` and `t`, after
-identifying `ULift R` with `R`. -/
+/-- *Formal sums of sheets through the trivialization by a section.* Let {lean}`s` be a continuous
+section of a double cover whose sheets are exchanged by {lean}`σ`, and $`t = \sigma \circ s` the
+section through the other sheets. Under the trivialization of the sign local system given by
+{lean}`s`, reading a function on a fibre as a formal sum of sheets sends $`r` to
+$`r \cdot s x - r \cdot t x`: it is the difference of the morphisms from the constant system given
+by the sections {lean}`s` and {lean}`t`, after identifying {lean}`ULift R` with {lean}`R`. -/
 theorem signLocalSystemIsoOfSection_inv_comp_signLocalSystemToPermutation
     (s t : C(B, E)) (hs : ∀ b, s b ∈ p ⁻¹' {b}) (ht : ∀ b, t b ∈ p ⁻¹' {b})
     (hst : ∀ b, t b = σ (s b)) :

@@ -11,69 +11,80 @@ public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Geometry.Convex.ConvexSpace.Defs
 public import TauCeti.GroupTheory.Abelianization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hurewicz theorem in degree one
 
-For a path-connected space `X` with a base point `x`, the Hurewicz map sends a loop at `x` to the
-homology class of the singular `1`-simplex it defines, and it identifies the abelianization of
-the fundamental group `π₁(X, x)` with the first singular homology group `H₁(X; ℤ)`
-(`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`).
+For a path-connected space $`X` with a base point $`x`, the Hurewicz map sends a loop at $`x` to the
+homology class of the singular $`1`-simplex it defines, and it identifies the abelianization of
+the fundamental group $`\pi_1(X, x)` with the first singular homology group $`H_1(X; \mathbb{Z})`
+({forward}`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`).
 
-The space `X` lives in an arbitrary universe `u`. Singular chains of `X : TopCat.{u}` take their
-coefficients in a ring `R : Type u`, so integer coefficients are read through a ring `R` with a
-ring isomorphism `e : R ≃+* ℤ`: the ring `ℤ` itself, with `RingEquiv.refl ℤ`, for spaces in
-`Type`, and `ULift.{u} ℤ`, with `ULift.ringEquiv`, in general. The constructions of the Hurewicz
-map and of the homomorphisms out of `H₁` work over every ring `R`; only the inverse uses `e`.
+The space $`X` lives in an arbitrary universe $`u`. Singular chains of $`X` in {name}`TopCat` in
+universe $`u` take their coefficients in a ring $`R` in universe $`u`, so integer coefficients are
+read through a ring $`R` with a ring isomorphism $`e : R \simeq_{+*} \mathbb{Z}`: the ring
+$`\mathbb{Z}` itself, with {lean}`RingEquiv.refl ℤ`, for spaces in {lean}`Type`, and
+{forward_lean}`ULift.{u} ℤ`, with {name}`ULift.ringEquiv`, in general. The constructions of the
+Hurewicz map and of the homomorphisms out of {forward (full := TauCeti.HurewiczOne.H₁)}`H₁` work
+over every ring $`R`; only the inverse uses $`e`.
 
 The proof is the one of Hatcher, Theorem 2A.1, carried out on the singular chains through the
-element-level interface of `TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic`.
-Paths `γ : I → X` are read as singular `1`-simplices along the parameter of the standard
-`1`-simplex, and three kinds of explicit singular `2`-simplices give the relations:
+element-level interface of {module}`TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic`.
+Paths $`\gamma : I \to X` are read as singular $`1`-simplices along the parameter of the standard
+$`1`-simplex, and three kinds of explicit singular $`2`-simplices give the relations:
 
-* a constant `2`-simplex shows that the chain of a constant path is a boundary;
-* the composite of a concatenation `γ.trans δ` with the affine projection of `Δ²` onto `[0, 1]`
-  sending the vertices to `0`, `1/2` and `1` shows that `γ + δ - γ.trans δ` is a boundary;
-* a homotopy of paths, cut along the diagonal of its square into two `2`-simplices, shows that
+* a constant $`2`-simplex shows that the chain of a constant path is a boundary;
+* the composite of a concatenation $`\operatorname{trans}(\gamma, \delta)` with the affine
+  projection of $`\Delta^2` onto $`[0, 1]` sending the vertices to $`0`, $`1/2` and $`1` shows that
+  $`\gamma + \delta - \operatorname{trans}(\gamma, \delta)` is a boundary;
+* a homotopy of paths, cut along the diagonal of its square into two $`2`-simplices, shows that
   homotopic paths have homologous chains.
 
-So the Hurewicz map is a well-defined homomorphism `π₁(X, x) → H₁(X; R)`
-(`TauCeti.HurewiczOne.hurewicz₁`).
+So the Hurewicz map is a well-defined homomorphism $`\pi_1(X, x) \to H_1(X; R)`
+({forward}`TauCeti.HurewiczOne.hurewicz₁`).
 
-Conversely, a function `f` on path classes with values in an `R`-module that is additive under
-concatenation induces a homomorphism out of `H₁(X; R)` sending the class of a cycle `Σ nᵢ σᵢ` to
-`Σ nᵢ f [σᵢ]` (`TauCeti.HurewiczOne.H₁.liftPathClass`): it vanishes on boundaries because the
-three edges of a singular `2`-simplex are images of paths in the simply connected standard
-simplex. The inverse of the Hurewicz map is induced in this way by sending a path class from `y`
-to `z` to the class of the loop that runs along a chosen path from `x` to `y`, along the class,
-and back from `z`; the abelianized fundamental group is an `R`-module through `e`. It inverts the
-Hurewicz map because conjugation is trivial in the abelianization. Conversely, the loop through a
-singular `1`-simplex `σ` differs from `σ` by the chains of the chosen paths at its endpoints,
-which cancel on cycles.
+Conversely, a function $`f` on path classes with values in an $`R`-module that is additive under
+concatenation induces a homomorphism out of $`H_1(X; R)` sending the class of a cycle
+$`\Sigma n_i \sigma_i` to $`\Sigma n_i f [\sigma_i]`
+({forward}`TauCeti.HurewiczOne.H₁.liftPathClass`): it vanishes on boundaries because the three edges
+of a singular $`2`-simplex are images of paths in the simply connected standard simplex. The inverse
+of the Hurewicz map is induced in this way by sending a path class from $`y` to $`z` to the class of
+the loop that runs along a chosen path from $`x` to $`y`, along the class, and back from $`z`; the
+abelianized fundamental group is an $`R`-module through $`e`. It inverts the Hurewicz map because
+conjugation is trivial in the abelianization. Conversely, the loop through a singular $`1`-simplex
+$`\sigma` differs from $`\sigma` by the chains of the chosen paths at its endpoints, which cancel on
+cycles.
 
 The homology group is first described as the explicit homology
-`ShortComplex.moduleCatLeftHomologyData` of the short complex `C₂ → C₁ → C₀`, that is `1`-cycles
-modulo boundaries (`TauCeti.HurewiczOne.H₁`), and then identified with the homology of the
-singular chain complex (`TauCeti.HurewiczOne.H₁AddEquivHomology`).
+{name (full := CategoryTheory.ShortComplex.moduleCatLeftHomologyData)}`ShortComplex.moduleCatLeftHomologyData`
+of the short complex $`C_2 \to C_1 \to C_0`, that is $`1`-cycles modulo boundaries
+({forward}`TauCeti.HurewiczOne.H₁`), and then identified with the homology of the singular chain
+complex ({forward}`TauCeti.HurewiczOne.H₁AddEquivHomology`).
 
 ## Main definitions and results
 
-* `TauCeti.HurewiczOne.hurewicz₁`: the Hurewicz homomorphism `π₁(X, x) → H₁(X; R)`.
-* `TauCeti.HurewiczOne.H₁.lift`, `TauCeti.HurewiczOne.H₁.liftPathClass`: the homomorphisms out of
-  `H₁` induced by linear maps on `1`-chains vanishing on boundaries, and by functions on path
-  classes additive under concatenation.
-* `TauCeti.HurewiczOne.hurewiczAddEquiv`: for path-connected `X` and `e : R ≃+* ℤ`, it induces an
-  isomorphism from the abelianization of `π₁(X, x)` onto `H₁`, the `1`-cycles modulo boundaries.
-* `TauCeti.HurewiczOne.loopClass_trans_trans_symm`: conjugating a loop by a path does not change
-  its homology class.
-* `TauCeti.HurewiczOne.injective_hurewicz₁_of_isMulCommutative`: when `π₁(X, x)` is commutative,
-  the Hurewicz map is injective on it.
-* `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`: the same isomorphism onto the first homology
-  group of the singular chain complex of `X` with coefficients in `R`.
+* {forward}`TauCeti.HurewiczOne.hurewicz₁`: the Hurewicz homomorphism $`\pi_1(X, x) \to H_1(X; R)`.
+* {forward}`TauCeti.HurewiczOne.H₁.lift`, {forward}`TauCeti.HurewiczOne.H₁.liftPathClass`: the
+  homomorphisms out of {forward (full := TauCeti.HurewiczOne.H₁)}`H₁` induced by linear maps on
+  $`1`-chains vanishing on boundaries, and by functions on path classes additive under
+  concatenation.
+* {forward}`TauCeti.HurewiczOne.hurewiczAddEquiv`: for path-connected $`X` and
+  $`e : R \simeq_{+*} \mathbb{Z}`, it induces an isomorphism from the abelianization of
+  $`\pi_1(X, x)` onto {forward (full := TauCeti.HurewiczOne.H₁)}`H₁`, the $`1`-cycles modulo
+  boundaries.
+* {forward}`TauCeti.HurewiczOne.loopClass_trans_trans_symm`: conjugating a loop by a path does not
+  change its homology class.
+* {forward}`TauCeti.HurewiczOne.injective_hurewicz₁_of_isMulCommutative`: when $`\pi_1(X, x)` is
+  commutative, the Hurewicz map is injective on it.
+* {forward}`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`: the same isomorphism onto the first
+  homology group of the singular chain complex of $`X` with coefficients in $`R`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 2A.1.
+* A. Hatcher, _Algebraic Topology_, Theorem 2A.1.
 -/
 
 public section
@@ -157,11 +168,11 @@ private lemma d_simplexMapChain (f : C(StdSimplex ℝ (Fin 3), X)) (g₀ g₁ g�
   simp [sub_eq_add_neg]
 
 variable (R X) in
-/-- The short complex `C₂ → C₁ → C₀` of the singular chains of `X`. -/
+/-- The short complex $`C_2 \to C_1 \to C_0` of the singular chains of {lean}`X`. -/
 abbrev sc₁ := ((singularChains R).obj X).sc' 2 1 0
 
 variable (R X) in
-/-- The boundaries among the singular `1`-chains of `X`. -/
+/-- The boundaries among the singular $`1`-chains of {lean}`X`. -/
 abbrev boundaries₁ : Submodule R (((singularChains R).obj X).X 1) :=
   LinearMap.range (((singularChains R).obj X).d 2 1).hom
 
@@ -177,8 +188,8 @@ lemma pathChain_const_mem_boundaries₁ (p : X) :
     rw [d_simplexMapChain _ (.const I p) (.const I p) (.const I p) rfl rfl rfl]
     abel)
 
-/-- The affine projection of the standard `2`-simplex onto the unit interval sending the vertices
-to `0`, `1/2` and `1`. -/
+/-- The affine projection of the standard $`2`-simplex onto the unit interval sending the vertices
+to $`0`, $`1/2` and $`1`. -/
 private def concatProj : C(StdSimplex ℝ (Fin 3), I) :=
   ⟨fun w ↦ ⟨w.weights 1 / 2 + w.weights 2,
     add_nonneg (div_nonneg (w.weights_nonneg 1) zero_le_two) (w.weights_nonneg 2),
@@ -245,16 +256,16 @@ lemma pathChain_sub_mem_boundaries₁_of_homotopy {a b : X} {γ γ' : Path a b}
 /-! ### The Hurewicz map -/
 
 variable (R X) in
-/-- The singular `1`-cycles of `X`, the kernel of the differential of `sc₁ R X`. -/
+/-- The singular $`1`-cycles of {lean}`X`, the kernel of the differential of {lean}`sc₁ R X`. -/
 abbrev cycles₁ : Submodule R (((singularChains R).obj X).X 1) :=
   LinearMap.ker (sc₁ R X).g.hom
 
 variable (R X) in
-/-- The first singular homology group of `X` with coefficients in `R`, as the explicit homology
-`cycles₁ R X ⧸ boundaries` of `sc₁ R X` in `ModuleCat R`. -/
+/-- The first singular homology group of {lean}`X` with coefficients in {lean}`R`, as the explicit
+homology {lean}`cycles₁ R X` modulo boundaries of {lean}`sc₁ R X` in {lean}`ModuleCat R`. -/
 abbrev H₁ : ModuleCat R := (sc₁ R X).moduleCatLeftHomologyData.H
 
-/-- A `1`-chain is a cycle when its boundary vanishes. -/
+/-- A $`1`-chain is a cycle when its boundary vanishes. -/
 lemma mem_cycles₁_iff {c : ((singularChains R).obj X).X 1} :
     c ∈ cycles₁ R X ↔ ((singularChains R).obj X).d 1 0 c = 0 :=
   -- The differential `(sc₁ R X).g` of the short complex is `d 1 0` by definition of `sc'`.
@@ -265,9 +276,10 @@ lemma mem_cycles₁ {c : ((singularChains R).obj X).X 1}
     c ∈ cycles₁ R X :=
   mem_cycles₁_iff.2 h
 
-/-- The class in `H₁ R X` of a `1`-cycle, as an additive map. (It is not stated as an `R`-linear
-map: for `R = ℤ`, instance search on the cycles would find `AddCommGroup.toIntModule`, which is
-only propositionally equal to their submodule structure.) -/
+/-- The class in {lean}`H₁ R X` of a $`1`-cycle, as an additive map. (It is not stated as an
+{lean}`R`-linear map: for $`R = \mathbb{Z}`, instance search on the cycles would find
+{name}`AddCommGroup.toIntModule`, which is only propositionally equal to their submodule structure.)
+-/
 def H₁.mk : cycles₁ R X →+ H₁ R X :=
   (sc₁ R X).moduleCatLeftHomologyData.π.hom.toAddMonoidHom
 
@@ -286,7 +298,7 @@ lemma H₁.mk_surjective : Function.Surjective (H₁.mk (R := R) (X := X)) := by
   obtain ⟨c, hc⟩ := ShortComplex.moduleCatLeftHomologyData_π_hom_surjective (sc₁ R X) h
   exact ⟨c, by rw [H₁.mk]; exact hc⟩
 
-/-- Two additive maps out of `H₁ R X` agree once they agree on the classes of `1`-cycles. -/
+/-- Two additive maps out of {lean}`H₁ R X` agree once they agree on the classes of $`1`-cycles. -/
 @[ext]
 lemma H₁.addMonoidHom_ext {A : Type*} [AddZeroClass A] {f g : H₁ R X →+ A}
     (h : ∀ c : cycles₁ R X, f (H₁.mk c) = g (H₁.mk c)) : f = g := by
@@ -336,7 +348,7 @@ lemma loopClass_trans {x : X} (γ δ : Path x x) :
   abel
 
 variable (R X) in
-/-- **The Hurewicz map in degree one**: a loop is sent to the homology class of its chain. -/
+/-- *The Hurewicz map in degree one*: a loop is sent to the homology class of its chain. -/
 def hurewicz₁ (x : X) : FundamentalGroup X x →* Multiplicative (H₁ R X) where
   toFun g := Quotient.lift (s := Path.Homotopic.setoid x x)
     (fun γ ↦ Multiplicative.ofAdd (loopClass R γ)) (fun γ γ' h ↦
@@ -366,7 +378,7 @@ section Lift
 
 variable {A : Type u} [AddCommGroup A] [Module R A]
 
-/-- The homomorphism out of `H₁ R X` induced by a linear map on the singular `1`-chains which
+/-- The homomorphism out of {lean}`H₁ R X` induced by a linear map on the singular $`1`-chains which
 vanishes on boundaries. -/
 def H₁.lift (f : ((singularChains R).obj X).X 1 →ₗ[R] A)
     (hf : ∀ y, f (((singularChains R).obj X).d 2 1 y) = 0) : H₁ R X →+ A :=
@@ -385,8 +397,8 @@ lemma H₁.lift_mk (f : ((singularChains R).obj X).X 1 →ₗ[R] A)
     (@ModuleCat.ofHom R _ _ _ _ (cycles₁ R X).module _ _ (f.comp (cycles₁ R X).subtype))
     (ModuleCat.hom_ext (LinearMap.ext hf))).hom c)
 
-/-- The path of the `i`-th face of a singular `2`-simplex is the image of the path along the
-`i`-th edge of the standard `2`-simplex. -/
+/-- The path of the {lean}`i`-th face of a singular $`2`-simplex is the image of the path along the
+{lean}`i`-th edge of the standard $`2`-simplex. -/
 private lemma path₁_δ_apply (τ : (TopCat.toSSet.obj X) _⦋2⦌) (i : Fin 3) (t : I) :
     path₁ ((TopCat.toSSet.obj X).δ i τ) t =
       (StdSimplex.edgePath i.succAbove).map (X.toSSetObjEquiv _ τ).continuous t := by
@@ -395,8 +407,8 @@ private lemma path₁_δ_apply (τ : (TopCat.toSSet.obj X) _⦋2⦌) (i : Fin 3)
 
 variable (f : ∀ {y z : X}, Path.Homotopic.Quotient y z → A)
 
-/-- The value of `f` on the image under `g` of the (unique) path class from `u` to `v` in a
-simply connected space. -/
+/-- The value of {lean}`f` on the image under {lean}`g` of the (unique) path class from {lean}`u` to
+{lean}`v` in a simply connected space. -/
 private def imageValue {Y : Type} [TopologicalSpace Y] [SimplyConnectedSpace Y] (g : C(Y, X))
     (u v : Y) : A :=
   f ((Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath u v)).map g)
@@ -408,8 +420,8 @@ private lemma map_eq_imageValue {Y : Type} [TopologicalSpace Y] [SimplyConnected
   rw [imageValue, Subsingleton.elim (Path.Homotopic.Quotient.mk γ)]
 
 omit [AddCommGroup A] in
-/-- The value of `f` on the class of a path depends only on the path as a function, its endpoints
-being its values at `0` and `1`. -/
+/-- The value of {lean}`f` on the class of a path depends only on the path as a function, its
+endpoints being its values at $`0` and $`1`. -/
 private lemma apply_mk_eq_of_coe_eq {y z y' z' : X} (γ : Path y z) (γ' : Path y' z')
     (h : ⇑γ = ⇑γ') : f (.mk γ) = f (.mk γ') := by
   obtain rfl : y = y' := γ.source.symm.trans ((congrFun h 0).trans γ'.source)
@@ -417,7 +429,8 @@ private lemma apply_mk_eq_of_coe_eq {y z y' z' : X} (γ : Path y z) (γ' : Path 
   rw [Path.ext h]
 
 omit [AddCommGroup A] in
-/-- The value of `f` on the path of the `i`-th face of a singular `2`-simplex `τ`. -/
+/-- The value of {lean}`f` on the path of the {lean}`i`-th face of a singular $`2`-simplex
+{lean}`τ`. -/
 private lemma apply_path₁_δ (τ : (TopCat.toSSet.obj X) _⦋2⦌) (i : Fin 3) :
     f (.mk (path₁ ((TopCat.toSSet.obj X).δ i τ))) = imageValue f (X.toSSetObjEquiv _ τ)
       (StdSimplex.single (i.succAbove 0)) (StdSimplex.single (i.succAbove 1)) := by
@@ -437,8 +450,8 @@ private lemma imageValue_add {Y : Type} [TopologicalSpace Y] [SimplyConnectedSpa
     ((PathConnectedSpace.somePath u v).trans (PathConnectedSpace.somePath v w))]
   simp only [← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_trans, Path.map_trans]
 
-/-- An additive function on path classes kills the boundaries of singular `2`-simplices: the
-three edges of a singular `2`-simplex are images of paths in the simply connected standard
+/-- An additive function on path classes kills the boundaries of singular $`2`-simplices: the
+three edges of a singular $`2`-simplex are images of paths in the simply connected standard
 simplex. -/
 lemma chainsDesc_path₁_d (y : ((singularChains R).obj X).X 2) :
     chainsDesc (fun s ↦ f (.mk (path₁ s))) (((singularChains R).obj X).d 2 1 y) = 0 := by
@@ -458,8 +471,9 @@ lemma chainsDesc_path₁_d (y : ((singularChains R).obj X).X 2) :
   exact LinearMap.congr_fun this y
 
 variable (R) in
-/-- The homomorphism out of `H₁ R X` induced by a function `f` on path classes that is additive
-under concatenation: the class of a cycle `Σ nᵢ σᵢ` is sent to `Σ nᵢ f [σᵢ]`. -/
+/-- The homomorphism out of {lean}`H₁ R X` induced by a function {lean}`f` on path classes that is
+additive under concatenation: the class of a cycle $`\Sigma n_i \sigma_i` is sent to
+$`\Sigma n_i f [\sigma_i]`. -/
 def H₁.liftPathClass : H₁ R X →+ A :=
   H₁.lift (chainsDesc fun s ↦ f (.mk (path₁ s))) (chainsDesc_path₁_d hf)
 
@@ -474,8 +488,8 @@ private lemma apply_cast {y z y' z' : X} (hy : y' = y) (hz : z' = z)
   subst hy hz
   rw [Path.Homotopic.Quotient.cast_rfl_rfl]
 
-/-- The homomorphism out of `H₁ R X` induced by an additive function `f` on path classes sends
-the class of a loop to the value of `f` on its class. -/
+/-- The homomorphism out of {lean}`H₁ R X` induced by an additive function {lean}`f` on path classes
+sends the class of a loop to the value of {lean}`f` on its class. -/
 lemma H₁.liftPathClass_loopClass {x : X} (γ : Path x x) :
     H₁.liftPathClass R hf (loopClass R γ) = f (.mk γ) := by
   have hs : source₁ (simplex₁ γ.toContinuousMap) = x := (source₁_simplex₁ _).trans γ.source
@@ -498,8 +512,9 @@ variable [PathConnectedSpace X] (x : X)
 /-- A chosen path from the base point to a point. -/
 private def pathTo (y : X) : Path x y := PathConnectedSpace.somePath x y
 
-/-- The loop at the base point obtained from a path class `q` from `y` to `z` by going out to `y`
-along the chosen path, along `q`, and back from `z` along the chosen path. -/
+/-- The loop at the base point obtained from a path class {lean}`q` from {lean}`y` to {lean}`z` by
+going out to {lean}`y` along the chosen path, along {lean}`q`, and back from {lean}`z` along the
+chosen path. -/
 private def loopThrough {y z : X} (q : Path.Homotopic.Quotient y z) : FundamentalGroup X x :=
   FundamentalGroup.fromPath ((Path.Homotopic.Quotient.mk (pathTo x y)).trans
     (q.trans (Path.Homotopic.Quotient.mk (pathTo x z)).symm))
@@ -523,12 +538,13 @@ private lemma loopThroughAb_trans {y z w : X} (q : Path.Homotopic.Quotient y z)
   rw [loopThroughAb, loopThroughAb, loopThroughAb, Group.Abelianization.ofMul_of_add_ofMul_of,
     loopThrough_trans]
 
-/-- The abelianized fundamental group, an `R`-module through a ring isomorphism `R ≃+* ℤ`. -/
+/-- The abelianized fundamental group, an {lean}`R`-module through a ring isomorphism
+{lean}`R ≃+* ℤ`. -/
 private abbrev abModule (e : R ≃+* ℤ) :
     Module R (Additive (Group.Abelianization (FundamentalGroup X x))) :=
   Module.compHom _ e.toRingHom
 
-/-- **The inverse of the Hurewicz map in degree one**, on the first homology group. -/
+/-- *The inverse of the Hurewicz map in degree one*, on the first homology group. -/
 private def inverse₁ (e : R ≃+* ℤ) :
     H₁ R X →+ Additive (Group.Abelianization (FundamentalGroup X x)) :=
   letI := abModule x e
@@ -557,7 +573,7 @@ private lemma inverse₁_loopClass (e : R ≃+* ℤ) (γ : Path x x) :
       (by rw [Group.Abelianization.of_inv_mul_mul])
 
 variable (R) in
-/-- The `1`-chains of the chosen paths from the base point to the points of a `0`-chain. -/
+/-- The $`1`-chains of the chosen paths from the base point to the points of a $`0`-chain. -/
 private def pathChains : ((singularChains R).obj X).X 0 →ₗ[R] ((singularChains R).obj X).X 1 :=
   chainsDesc fun v ↦ pathChain R (pathTo x (TopCat.toSSetObj₀Equiv v)).toContinuousMap
 
@@ -566,12 +582,12 @@ private lemma pathChains_simplexChain (v : (TopCat.toSSet.obj X) _⦋0⦌) :
       pathChain R (pathTo x (TopCat.toSSetObj₀Equiv v)).toContinuousMap := by
   rw [pathChains, chainsDesc_simplexChain_one]
 
-/-- The loop at the base point through a singular `1`-simplex. -/
+/-- The loop at the base point through a singular $`1`-simplex. -/
 private def loopPath (s : (TopCat.toSSet.obj X) _⦋1⦌) : Path x x :=
   (pathTo x (source₁ s)).trans ((path₁ s).trans (pathTo x (target₁ s)).symm)
 
 variable (R) in
-/-- The `1`-chains of the loops through the simplices of a `1`-chain. -/
+/-- The $`1`-chains of the loops through the simplices of a $`1`-chain. -/
 private def loopChains : ((singularChains R).obj X).X 1 →ₗ[R] ((singularChains R).obj X).X 1 :=
   chainsDesc fun s ↦ pathChain R (loopPath x s).toContinuousMap
 
@@ -599,8 +615,8 @@ lemma loopClass_symm {a : X} (γ : Path a a) : loopClass R γ.symm = -loopClass 
   simpa [add_comm] using pathChain_add_symm_mem_boundaries₁ R γ
 
 omit [PathConnectedSpace X] in
-/-- Conjugating a loop by a path does not change its homology class: the loop `q γ q⁻¹` is
-homologous to `γ`. -/
+/-- Conjugating a loop by a path does not change its homology class: the loop $`q \gamma q^{-1}` is
+homologous to {lean}`γ`. -/
 theorem loopClass_trans_trans_symm {x y : X} (q : Path y x) (γ : Path x x) :
     loopClass R (q.trans (γ.trans q.symm)) = loopClass R γ := by
   refine (loopClass_eq_iff _ _).2 ?_
@@ -662,7 +678,7 @@ def hurewiczAb : Additive (Group.Abelianization (FundamentalGroup X x)) →+ H�
   MonoidHom.toAdditiveLeft (Group.Abelianization.lift (hurewicz₁ R X x))
 
 omit [PathConnectedSpace X] in
-/-- On the abelianization, the Hurewicz map is induced by `TauCeti.HurewiczOne.hurewicz₁`. -/
+/-- On the abelianization, the Hurewicz map is induced by {name}`TauCeti.HurewiczOne.hurewicz₁`. -/
 lemma hurewiczAb_ofMul_of (g : FundamentalGroup X x) :
     hurewiczAb R x (Additive.ofMul (Group.Abelianization.of g)) =
       Multiplicative.toAdd (hurewicz₁ R X x g) := by
@@ -711,9 +727,10 @@ private lemma inverse₁_hurewiczAb (e : R ≃+* ℤ)
   rw [Group.Abelianization.mk_eq_of]
   exact (congrArg (inverse₁ x e) (hurewiczAb_ofMul_of_mk x γ)).trans (inverse₁_loopClass x e γ)
 
-/-- **The Hurewicz theorem in degree one**: for a path-connected space and a coefficient ring
-`R` isomorphic to `ℤ`, the Hurewicz map identifies the abelianized fundamental group with the
-first homology group, written as the explicit homology of the short complex `C₂ → C₁ → C₀`. -/
+/-- *The Hurewicz theorem in degree one*: for a path-connected space and a coefficient ring
+{lean}`R` isomorphic to $`\mathbb{Z}`, the Hurewicz map identifies the abelianized fundamental group
+with the first homology group, written as the explicit homology of the short complex
+$`C_2 \to C_1 \to C_0`. -/
 def hurewiczAddEquiv (e : R ≃+* ℤ) :
     Additive (Group.Abelianization (FundamentalGroup X x)) ≃+ H₁ R X where
   __ := hurewiczAb R x
@@ -741,8 +758,8 @@ lemma hurewiczAddEquiv_symm_loopClass (e : R ≃+* ℤ) (γ : Path x x) :
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ))) := by
   rw [AddEquiv.symm_apply_eq, hurewiczAddEquiv_ofMul_of_mk]
 
-/-- For a path-connected space with commutative fundamental group and a coefficient ring `R`
-isomorphic to `ℤ`, the Hurewicz map is injective on the fundamental group itself. -/
+/-- For a path-connected space with commutative fundamental group and a coefficient ring {lean}`R`
+isomorphic to $`\mathbb{Z}`, the Hurewicz map is injective on the fundamental group itself. -/
 theorem injective_hurewicz₁_of_isMulCommutative (e : R ≃+* ℤ)
     [IsMulCommutative (FundamentalGroup X x)] : Function.Injective (hurewicz₁ R X x) := by
   intro a b hab
@@ -756,15 +773,16 @@ end Inverse
 /-! ### Comparison with the homology of the singular chain complex -/
 
 variable (R X) in
-/-- The explicit homology `H₁ R X` of `sc₁ R X` is the first homology group of the singular chain
-complex. -/
+/-- The explicit homology {lean}`H₁ R X` of {lean}`sc₁ R X` is the first homology group of the
+singular chain complex. -/
 def H₁AddEquivHomology : H₁ R X ≃+ ((singularChains R).obj X).homology 1 :=
   ((sc₁ R X).moduleCatHomologyIso.symm ≪≫
     (((singularChains R).obj X).homologyIsoSc' 2 1 0 (by simp) (by simp)).symm).toLinearEquiv
       |>.toAddEquiv
 
-/-- The identification of `H₁ R X` with the homology of the singular chain complex sends the
-class of a cycle `c` to the homology class of the cycle of the complex lying over `c`. -/
+/-- The identification of {lean}`H₁ R X` with the homology of the singular chain complex sends the
+class of a cycle {lean}`c` to the homology class of the cycle of the complex lying over {lean}`c`.
+-/
 lemma H₁AddEquivHomology_mk (c : cycles₁ R X) (z : ((singularChains R).obj X).cycles 1)
     (hz : (((singularChains R).obj X).iCycles 1).hom z = c) :
     H₁AddEquivHomology R X (H₁.mk c) = (((singularChains R).obj X).homologyπ 1).hom z := by
@@ -783,7 +801,7 @@ lemma H₁AddEquivHomology_mk (c : cycles₁ R X) (z : ((singularChains R).obj X
   rw [hz₀, ← h₄]
   exact (congrArg (((singularChains R).obj X).homologyIsoSc' 2 1 0 hi hk).inv.hom h₃).symm
 
-/-- The identification of `H₁ R X` with the homology of the singular chain complex sends the
+/-- The identification of {lean}`H₁ R X` with the homology of the singular chain complex sends the
 class of a loop to the homology class of a cycle of the complex lying over the chain of the
 loop. -/
 lemma H₁AddEquivHomology_loopClass {x : X} (γ : Path x x)
@@ -794,7 +812,7 @@ lemma H₁AddEquivHomology_loopClass {x : X} (γ : Path x x)
   exact H₁AddEquivHomology_mk _ z hz
 
 /-- Two additive maps out of the first homology group of the singular chain complex agree once
-they agree on the classes of `1`-cycles. -/
+they agree on the classes of $`1`-cycles. -/
 lemma homology_one_addMonoidHom_ext {A : Type*} [AddZeroClass A]
     {f g : ((singularChains R).obj X).homology 1 →+ A}
     (h : ∀ c : cycles₁ R X,
@@ -805,10 +823,10 @@ lemma homology_one_addMonoidHom_ext {A : Type*} [AddZeroClass A]
 
 /-! ### The Hurewicz isomorphism -/
 
-/-- **The Hurewicz theorem in degree one**: for a path-connected space `X` with a base point `x`
-and a coefficient ring `R` isomorphic to `ℤ`, the Hurewicz map identifies the abelianization of
-`π₁(X, x)` with `H₁(X; R)`, the first homology group of the singular chain complex of `X` with
-coefficients in `R`. -/
+/-- *The Hurewicz theorem in degree one*: for a path-connected space {lean}`X` with a base point
+{lean}`x` and a coefficient ring {lean}`R` isomorphic to $`\mathbb{Z}`, the Hurewicz map identifies
+the abelianization of $`\pi_1(X, x)` with $`H_1(X; R)`, the first homology group of the singular
+chain complex of {lean}`X` with coefficients in {lean}`R`. -/
 def hurewiczHomologyAddEquiv [PathConnectedSpace X] (x : X) (e : R ≃+* ℤ) :
     Additive (Group.Abelianization (FundamentalGroup X x)) ≃+ ((singularChains R).obj
         X).homology 1 :=
@@ -829,7 +847,7 @@ lemma hurewiczHomologyAddEquiv_ofMul_of_mk [PathConnectedSpace X] {x : X} (e : R
   rw [hurewiczHomologyAddEquiv, AddEquiv.trans_apply, hurewiczAddEquiv_ofMul_of_mk]
 
 /-- Two additive maps out of the first homology group of the singular chain complex of a
-path-connected space agree once they agree on the Hurewicz classes of the loops at `x`. -/
+path-connected space agree once they agree on the Hurewicz classes of the loops at {lean}`x`. -/
 lemma homology_one_addMonoidHom_ext_of_fundamentalGroup [PathConnectedSpace X] {A : Type*}
     [AddZeroClass A] (x : X) (e : R ≃+* ℤ) {f g : ((singularChains R).obj X).homology 1 →+ A}
     (h : ∀ γ : FundamentalGroup X x,

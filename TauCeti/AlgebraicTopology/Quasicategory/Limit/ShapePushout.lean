@@ -11,56 +11,63 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRigh
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.IteratedSlice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Pushout
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits across a pushout of shapes
 
-Let `K = B ⨿_A D` be a pushout of simplicial sets along a monomorphism `A ⟶ D`, and let
-`p : K ⟶ X` be a diagram in a quasicategory. Given colimit cocones `c_B`, `c_D` and `c_A` under the
-restrictions of `p` to `B`, `D` and `A`, the restrictions of `c_B` and `c_D` to `A` receive edges
-from `c_A`, which form a span of cocones; its cone points form a span in `X`. We show that the
-colimits of `p` are the pushouts of this span (HTT, Proposition 4.4.2.2), and dually for limits
-(HTT, Remark 4.4.2.3).
+Let $`K = B \sqcup_A D` be a pushout of simplicial sets along a monomorphism $`A \longrightarrow D`,
+and let $`p : K \longrightarrow X` be a diagram in a quasicategory. Given colimit cocones $`c_B`,
+$`c_D` and $`c_A` under the restrictions of $`p` to $`B`, $`D` and $`A`, the restrictions of $`c_B`
+and $`c_D` to $`A` receive edges from $`c_A`, which form a span of cocones; its cone points form a
+span in $`X`. We show that the colimits of $`p` are the pushouts of this span (HTT, Proposition
+4.4.2.2), and dually for limits (HTT, Remark 4.4.2.3).
 
-The comparison runs through the simplicial set of *compatible cocones*: edges out of `c_B` and
-`c_D` together with a cocone under the span of cocones that restricts to them. Both the map gluing a
-compatible cocone into a cocone under `p` (through `SSet.coslice.isPullback_map_of_isPushout`) and
-the map sending it to a cocone under the span of cone points are trivial fibrations, and trivial
-fibrations preserve and reflect initial vertices
-(`SSet.isInitialVertex_app_iff_of_rlp_monomorphisms`). The lifting properties follow the join
-lifting argument of HTT §4.2.3: cocones under a span with initial source are pairs of cocones
-under its targets (`SSet.coslice.rlp_lift_map_horn₂₀`), and restriction along the vertex of a span
+The comparison runs through the simplicial set of _compatible cocones_: edges out of $`c_B` and
+$`c_D` together with a cocone under the span of cocones that restricts to them. Both the map gluing
+a compatible cocone into a cocone under $`p` (through
+{name}`SSet.coslice.isPullback_map_of_isPushout`) and the map sending it to a cocone under the span
+of cone points are trivial fibrations, and trivial fibrations preserve and reflect initial vertices
+({name}`SSet.isInitialVertex_app_iff_of_rlp_monomorphisms`). The lifting properties follow the join
+lifting argument of HTT §4.2.3: cocones under a span with initial source are pairs of cocones under
+its targets ({name}`SSet.coslice.rlp_lift_map_horn₂₀`), and restriction along the vertex of a span
 is anodyne, so that relative coslice maps along it are trivial fibrations
-(`SSet.coslice.rlp_restrictionMap_of_anodyneExtensions`).
+({name}`SSet.coslice.rlp_restrictionMap_of_anodyneExtensions`).
 
 ## Main definitions
 
-* `SSet.coslice.ComparisonSpan sq p`: cocones `c_B`, `c_D` under the restrictions of `p` together
-  with a span of cocones under the restriction to `A` from a vertex to their restrictions.
-* `SSet.coslice.ComparisonSpan.pointSpan`: the span of cone points, `Λ[2, 0] ⟶ X`.
-* `SSet.coslice.ComparisonSpan.cocones`: the compatible cocones, with the maps
-  `SSet.coslice.ComparisonSpan.toCoslice` and `SSet.coslice.ComparisonSpan.toCoslicePointSpan`.
-  Its components are `SSet.coslice.ComparisonSpan.toLeft`, `SSet.coslice.ComparisonSpan.toSpan`
-  and `SSet.coslice.ComparisonSpan.toRight`; maps into it are built by
-  `SSet.coslice.ComparisonSpan.mkHom` and compared by
-  `SSet.coslice.ComparisonSpan.cocones_hom_ext`.
+* {forward}`SSet.coslice.ComparisonSpan` for a pushout square $`\mathit{sq}` and a diagram $`p`:
+  cocones $`c_B`, $`c_D` under the restrictions of $`p` together with a span of cocones under the
+  restriction to $`A` from a vertex to their restrictions.
+* {forward}`SSet.coslice.ComparisonSpan.pointSpan`: the span of cone points,
+  $`\Lambda[2, 0] \longrightarrow X`.
+* {forward}`SSet.coslice.ComparisonSpan.cocones`: the compatible cocones, with the maps
+  {forward}`SSet.coslice.ComparisonSpan.toCoslice` and
+  {forward}`SSet.coslice.ComparisonSpan.toCoslicePointSpan`. Its components are
+  {forward}`SSet.coslice.ComparisonSpan.toLeft`, {forward}`SSet.coslice.ComparisonSpan.toSpan` and
+  {forward}`SSet.coslice.ComparisonSpan.toRight`; maps into it are built by
+  {forward}`SSet.coslice.ComparisonSpan.mkHom` and compared by
+  {forward}`SSet.coslice.ComparisonSpan.cocones_hom_ext`.
 
 ## Main results
 
-* `SSet.coslice.ComparisonSpan.rlp_toCoslicePointSpan`,
-  `SSet.coslice.ComparisonSpan.rlp_toCoslice`: the two comparison maps are trivial fibrations.
-* `SSet.coslice.ComparisonSpan.isColimit_toCoslice_iff`,
-  `SSet.coslice.ComparisonSpan.exists_isColimit_iff`: transfer of the universal property in both
-  directions: colimits of `p` are pushouts of the span of cone points.
-* `SSet.coslice.ComparisonSpan.exists_of_isColimit`: colimit cocones on the pieces extend to a
-  comparison span.
-* `SSet.coslice.exists_isLimit_iff`: the dual statement for limits.
-* `SSet.coslice.exists_isColimit_iff_of_isPushout_boundary`: the case of attaching a simplex along
-  its boundary.
+* {forward}`SSet.coslice.ComparisonSpan.rlp_toCoslicePointSpan`,
+  {forward}`SSet.coslice.ComparisonSpan.rlp_toCoslice`: the two comparison maps are trivial
+  fibrations.
+* {forward}`SSet.coslice.ComparisonSpan.isColimit_toCoslice_iff`,
+  {forward}`SSet.coslice.ComparisonSpan.exists_isColimit_iff`: transfer of the universal property in
+  both directions: colimits of $`p` are pushouts of the span of cone points.
+* {forward}`SSet.coslice.ComparisonSpan.exists_of_isColimit`: colimit cocones on the pieces extend
+  to a comparison span.
+* {forward}`SSet.coslice.exists_isLimit_iff`: the dual statement for limits.
+* {forward}`SSet.coslice.exists_isColimit_iff_of_isPushout_boundary`: the case of attaching a
+  simplex along its boundary.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 4.4.2.2, Remark 4.4.2.3 and §4.2.3.
+* J. Lurie, _Higher Topos Theory_, Proposition 4.4.2.2, Remark 4.4.2.3 and §4.2.3.
 -/
 
 public section
@@ -79,23 +86,24 @@ section ShapePushout
 
 variable {A B D K X : SSet.{u}} {t : A ⟶ B} {l : A ⟶ D} {r : B ⟶ K} {b : D ⟶ K}
 
-/-- A *comparison span* for a diagram `p : K ⟶ X` indexed by a pushout `K = B ⨿_A D`: cocones
-`c_B` and `c_D` under the restrictions of `p` to `B` and to `D`, and a span `c_A ⟶ c_B|_A`,
-`c_A ⟶ c_D|_A` of cocones under the restriction of `p` to `A`. When the three cocones are colimit
-cocones, the colimits of `p` are the pushouts of the span of cone points
-(`SSet.coslice.ComparisonSpan.exists_isColimit_iff`). -/
+/-- A _comparison span_ for a diagram $`p : K \longrightarrow X` indexed by a pushout
+$`K = B \sqcup_A D`: cocones $`c_B` and $`c_D` under the restrictions of {lean}`p` to {lean}`B` and
+to {lean}`D`, and a span $`c_A \longrightarrow c_B|_A`, $`c_A \longrightarrow c_D|_A` of cocones
+under the restriction of {lean}`p` to {lean}`A`. When the three cocones are colimit cocones, the
+colimits of {lean}`p` are the pushouts of the span of cone points
+({forward}`SSet.coslice.ComparisonSpan.exists_isColimit_iff`). -/
 structure ComparisonSpan (sq : IsPushout t l r b) (p : K ⟶ X) where
-  /-- A cocone under the restriction of `p` to `B`. -/
+  /-- A cocone under the restriction of {lean}`p` to {lean}`B`. -/
   coconeLeft : (coslice (r ≫ p)) _⦋0⦌
-  /-- A cocone under the restriction of `p` to `D`. -/
+  /-- A cocone under the restriction of {lean}`p` to {lean}`D`. -/
   coconeRight : (coslice (b ≫ p)) _⦋0⦌
-  /-- A span of cocones under the restriction of `p` to `A`, from its vertex `0` to the
+  /-- A span of cocones under the restriction of {lean}`p` to {lean}`A`, from its vertex $`0` to the
   restrictions of the two cocones. -/
   span : (Λ[2, 0] : SSet.{u}) ⟶ coslice (l ≫ b ≫ p)
-  /-- The vertex `1` of the span is the restriction of the cocone on `B`. -/
+  /-- The vertex $`1` of the span is the restriction of the cocone on {lean}`B`. -/
   span_one : stdSimplex.δ 0 ≫ horn₂₀.ι₀₁ ≫ span =
     yonedaEquiv.symm coconeLeft ≫ map t (𝟙 X) (by rw [Category.comp_id, sq.w_assoc])
-  /-- The vertex `2` of the span is the restriction of the cocone on `D`. -/
+  /-- The vertex $`2` of the span is the restriction of the cocone on {lean}`D`. -/
   span_two : stdSimplex.δ 0 ≫ horn₂₀.ι₀₂ ≫ span =
     yonedaEquiv.symm coconeRight ≫ map l (𝟙 X) (by rw [Category.comp_id])
 
@@ -107,35 +115,37 @@ variable {sq : IsPushout t l r b} {p : K ⟶ X} (F : ComparisonSpan sq p)
 noncomputable abbrev pointSpan : (Λ[2, 0] : SSet.{u}) ⟶ X :=
   F.span ≫ π (l ≫ b ≫ p)
 
-/-- Restriction of edges out of the cocone on `B` to edges out of the vertex `1` of the span. -/
+/-- Restriction of edges out of the cocone on {lean}`B` to edges out of the vertex $`1` of the span.
+-/
 noncomputable def restrictLeft :
     coslice (yonedaEquiv.symm F.coconeLeft) ⟶ coslice (stdSimplex.δ 0 ≫ horn₂₀.ι₀₁ ≫ F.span) :=
   map (𝟙 Δ[0]) (map t (𝟙 X) (by rw [Category.comp_id, sq.w_assoc]))
     ((Category.id_comp _).trans F.span_one.symm)
 
-/-- Restriction of edges out of the cocone on `D` to edges out of the vertex `2` of the span. -/
+/-- Restriction of edges out of the cocone on {lean}`D` to edges out of the vertex $`2` of the span.
+-/
 noncomputable def restrictRight :
     coslice (yonedaEquiv.symm F.coconeRight) ⟶ coslice (stdSimplex.δ 0 ≫ horn₂₀.ι₀₂ ≫ F.span) :=
   map (𝟙 Δ[0]) (map l (𝟙 X) (by rw [Category.comp_id]))
     ((Category.id_comp _).trans F.span_two.symm)
 
-/-- Restriction of cocones under the span to its vertex `1`. -/
+/-- Restriction of cocones under the span to its vertex $`1`. -/
 noncomputable def restrictOne :
     coslice F.span ⟶ coslice (stdSimplex.δ 0 ≫ horn₂₀.ι₀₁ ≫ F.span) :=
   map (stdSimplex.δ 0 ≫ horn₂₀.ι₀₁) (𝟙 _) (by simp)
 
-/-- Restriction of cocones under the span to its vertex `2`. -/
+/-- Restriction of cocones under the span to its vertex $`2`. -/
 noncomputable def restrictTwo :
     coslice F.span ⟶ coslice (stdSimplex.δ 0 ≫ horn₂₀.ι₀₂ ≫ F.span) :=
   map (stdSimplex.δ 0 ≫ horn₂₀.ι₀₂) (𝟙 _) (by simp)
 
-/-- The *compatible cocones* of a comparison span: an edge from `c_B` to a cocone under `p|_B`,
-an edge from `c_D` to a cocone under `p|_D`, and a cocone under the span of cocones whose
-restrictions to the vertices `1` and `2` are these edges, restricted to `A`. -/
+/-- The _compatible cocones_ of a comparison span: an edge from $`c_B` to a cocone under $`p|_B`,
+an edge from $`c_D` to a cocone under $`p|_D`, and a cocone under the span of cocones whose
+restrictions to the vertices $`1` and $`2` are these edges, restricted to {lean}`A`. -/
 noncomputable abbrev cocones : SSet.{u} :=
   pullback (pullback.snd F.restrictLeft F.restrictOne ≫ F.restrictTwo) F.restrictRight
 
-/-- The edge out of `c_B` of a compatible cocone. -/
+/-- The edge out of $`c_B` of a compatible cocone. -/
 noncomputable def toLeft : F.cocones ⟶ coslice (yonedaEquiv.symm F.coconeLeft) :=
   pullback.fst _ _ ≫ pullback.fst _ _
 
@@ -143,7 +153,7 @@ noncomputable def toLeft : F.cocones ⟶ coslice (yonedaEquiv.symm F.coconeLeft)
 noncomputable def toSpan : F.cocones ⟶ coslice F.span :=
   pullback.fst _ _ ≫ pullback.snd _ _
 
-/-- The edge out of `c_D` of a compatible cocone. -/
+/-- The edge out of $`c_D` of a compatible cocone. -/
 noncomputable def toRight : F.cocones ⟶ coslice (yonedaEquiv.symm F.coconeRight) :=
   pullback.snd _ _
 
@@ -158,14 +168,14 @@ private lemma restrictRight_π :
 private lemma restrictOne_π : F.restrictOne ≫ π _ = F.restrictTwo ≫ π _ := by
   rw [restrictOne, restrictTwo, map_π, map_π]
 
-/-- The edge out of `c_B` and the cocone under the span of a compatible cocone agree on the
-vertex `1`. -/
+/-- The edge out of $`c_B` and the cocone under the span of a compatible cocone agree on the
+vertex $`1`. -/
 @[reassoc]
 lemma toLeft_restrictLeft : F.toLeft ≫ F.restrictLeft = F.toSpan ≫ F.restrictOne := by
   rw [toLeft, toSpan, Category.assoc, Category.assoc, pullback.condition]
 
-/-- The edge out of `c_D` and the cocone under the span of a compatible cocone agree on the
-vertex `2`. -/
+/-- The edge out of $`c_D` and the cocone under the span of a compatible cocone agree on the
+vertex $`2`. -/
 @[reassoc]
 lemma toRight_restrictRight : F.toRight ≫ F.restrictRight = F.toSpan ≫ F.restrictTwo := by
   rw [toRight, toSpan, Category.assoc, ← pullback.condition]
@@ -190,19 +200,19 @@ private lemma isPullback (p : K ⟶ X) :
       (map l (𝟙 X) (by rw [Category.comp_id])) :=
   isPullback_map_of_isPushout sq _ _ _ _
 
-/-- The cocone under `p` of a compatible cocone, glued from its cocones under `p|_B` and
-`p|_D`. -/
+/-- The cocone under {lean}`p` of a compatible cocone, glued from its cocones under $`p|_B` and
+$`p|_D`. -/
 noncomputable def toCoslice : F.cocones ⟶ coslice p :=
   (isPullback sq p).lift (F.toLeft ≫ π _) (F.toRight ≫ π _) (by
     simp only [Category.assoc, toLeft_π, toRight_π])
 
-/-- The glued cocone of a compatible cocone restricts on `B` to its cocone under `p|_B`. -/
+/-- The glued cocone of a compatible cocone restricts on {lean}`B` to its cocone under $`p|_B`. -/
 @[reassoc (attr := simp)]
 lemma toCoslice_map_left :
     F.toCoslice ≫ map r (𝟙 X) rfl = F.toLeft ≫ π _ :=
   (isPullback sq p).lift_fst _ _ _
 
-/-- The glued cocone of a compatible cocone restricts on `D` to its cocone under `p|_D`. -/
+/-- The glued cocone of a compatible cocone restricts on {lean}`D` to its cocone under $`p|_D`. -/
 @[reassoc (attr := simp)]
 lemma toCoslice_map_right :
     F.toCoslice ≫ map b (𝟙 X) rfl = F.toRight ≫ π _ :=
@@ -222,8 +232,8 @@ private lemma vertex_one_pointSpan :
       stdSimplex.δ 0 ≫ horn₂₀.ι₀₁ ≫ F.span ≫ π (l ≫ b ≫ p) := by
   rw [Category.comp_id, Category.assoc]
 
-/-- Restricting edges out of `c_B` to `A` and then pushing them forward to `X` is pushing them
-forward to `X`. -/
+/-- Restricting edges out of $`c_B` to {lean}`A` and then pushing them forward to {lean}`X` is
+pushing them forward to {lean}`X`. -/
 private lemma restrictLeft_map_π (h) :
     F.restrictLeft ≫ map (𝟙 Δ[0]) (π (l ≫ b ≫ p)) h = map (𝟙 Δ[0]) (π (r ≫ p)) F.coconeLeft_π :=
   map_comp_map_eq _ _ (Category.id_comp _) (by rw [map_π, Category.comp_id]) _
@@ -249,20 +259,20 @@ noncomputable def mkHom {Q : SSet.{u}} (x : Q ⟶ coslice (yonedaEquiv.symm F.co
     Q ⟶ F.cocones :=
   pullback.lift (pullback.lift x σ h₁.symm) y (by rw [pullback.lift_snd_assoc, h₂])
 
-/-- The edge out of `c_B` of `SSet.coslice.ComparisonSpan.mkHom` is its first component. -/
+/-- The edge out of $`c_B` of {name}`SSet.coslice.ComparisonSpan.mkHom` is its first component. -/
 @[reassoc (attr := simp)]
 lemma mkHom_toLeft {Q : SSet.{u}} (x σ y h₁ h₂) :
     F.mkHom (Q := Q) x σ y h₁ h₂ ≫ F.toLeft = x := by
   simp [mkHom, toLeft]
 
-/-- The cocone under the span of `SSet.coslice.ComparisonSpan.mkHom` is its second
+/-- The cocone under the span of {name}`SSet.coslice.ComparisonSpan.mkHom` is its second
 component. -/
 @[reassoc (attr := simp)]
 lemma mkHom_toSpan {Q : SSet.{u}} (x σ y h₁ h₂) :
     F.mkHom (Q := Q) x σ y h₁ h₂ ≫ F.toSpan = σ := by
   simp [mkHom, toSpan]
 
-/-- The edge out of `c_D` of `SSet.coslice.ComparisonSpan.mkHom` is its third component. -/
+/-- The edge out of $`c_D` of {name}`SSet.coslice.ComparisonSpan.mkHom` is its third component. -/
 @[reassoc (attr := simp)]
 lemma mkHom_toRight {Q : SSet.{u}} (x σ y h₁ h₂) :
     F.mkHom (Q := Q) x σ y h₁ h₂ ≫ F.toRight = y := by
@@ -275,8 +285,8 @@ lemma cocones_hom_ext {Q : SSet.{u}} {f g : Q ⟶ F.cocones}
   pullback.hom_ext (pullback.hom_ext (by simpa [toLeft] using h₁) (by simpa [toSpan] using h₂))
     (by simpa [toRight] using h₃)
 
-/-- Restriction of cocones under the span of cocones along its vertex `1`, relative to the
-projection to `X`, is a trivial fibration: the vertex is anodyne. -/
+/-- Restriction of cocones under the span of cocones along its vertex $`1`, relative to the
+projection to {lean}`X`, is a trivial fibration: the vertex is anodyne. -/
 private lemma rlp_lift_restrictOne [Quasicategory X] :
     (monomorphisms SSet.{u}).rlp
       (pullback.lift F.restrictOne (map (𝟙 _) (π (l ≫ b ≫ p)) (Category.id_comp _))
@@ -293,9 +303,10 @@ private lemma rlp_lift_restrictOne [Quasicategory X] :
   rw [e]
   exact rlp_restrictionMap_of_anodyneExtensions anodyneExtensions_horn₂₀_vertex_one _ _
 
-/-- **Transfer of cocones to the span of cone points.** For `p` with values in a quasicategory and
-`A ⟶ D` a monomorphism, sending a compatible cocone to the cocone under the span of cone points is
-a trivial fibration: it has the right lifting property with respect to all monomorphisms. -/
+/-- *Transfer of cocones to the span of cone points.* For {lean}`p` with values in a quasicategory
+and $`A \longrightarrow D` a monomorphism, sending a compatible cocone to the cocone under the span
+of cone points is a trivial fibration: it has the right lifting property with respect to all
+monomorphisms. -/
 theorem rlp_toCoslicePointSpan [Quasicategory X] [Mono l] :
     (monomorphisms SSet.{u}).rlp F.toCoslicePointSpan := by
   intro P Q i hi
@@ -336,9 +347,9 @@ theorem rlp_toCoslicePointSpan [Quasicategory X] [Mono l] :
             fac_left := F.cocones_hom_ext (by simp) (by simp) (by simp)
             fac_right := by simpa [toCoslicePointSpan] using hσ₂ }⟩⟩
 
-/-- **Transfer of colimit cocones to the pushout.** If the cocones `c_B` and `c_D` are colimit
-cocones and the vertex `0` of the span of cocones is a colimit cocone, then sending a compatible
-cocone to the glued cocone under `p` is a trivial fibration. -/
+/-- *Transfer of colimit cocones to the pushout.* If the cocones $`c_B` and $`c_D` are colimit
+cocones and the vertex $`0` of the span of cocones is a colimit cocone, then sending a compatible
+cocone to the glued cocone under {lean}`p` is a trivial fibration. -/
 theorem rlp_toCoslice (hL : coslice.IsColimit (r ≫ p) F.coconeLeft)
     (hR : coslice.IsColimit (b ≫ p) F.coconeRight)
     (hA : coslice.IsColimit (l ≫ b ≫ p) (yonedaEquiv (stdSimplex.δ 1 ≫ horn₂₀.ι₀₁ ≫ F.span))) :
@@ -380,9 +391,9 @@ variable [Quasicategory X] [Mono l] (hL : coslice.IsColimit (r ≫ p) F.coconeLe
   (hA : coslice.IsColimit (l ≫ b ≫ p) (yonedaEquiv (stdSimplex.δ 1 ≫ horn₂₀.ι₀₁ ≫ F.span)))
 include hL hR hA
 
-/-- **Colimits across a pushout of shapes** (HTT, Proposition 4.4.2.2). When the cocones of a
-comparison span are colimit cocones, a compatible cocone is a colimit cocone under `p` exactly when
-its cocone under the span of cone points is a pushout. -/
+/-- *Colimits across a pushout of shapes* (HTT, Proposition 4.4.2.2). When the cocones of a
+comparison span are colimit cocones, a compatible cocone is a colimit cocone under {lean}`p` exactly
+when its cocone under the span of cone points is a pushout. -/
 theorem isColimit_toCoslice_iff (w : F.cocones _⦋0⦌) :
     coslice.IsColimit p (F.toCoslice.app _ w) ↔
       coslice.IsColimit F.pointSpan (F.toCoslicePointSpan.app _ w) := by
@@ -390,9 +401,9 @@ theorem isColimit_toCoslice_iff (w : F.cocones _⦋0⦌) :
     isInitialVertex_app_iff_of_rlp_monomorphisms (F.rlp_toCoslice hL hR hA),
     isInitialVertex_app_iff_of_rlp_monomorphisms F.rlp_toCoslicePointSpan]
 
-/-- **Colimits across a pushout of shapes** (HTT, Proposition 4.4.2.2). When the cocones of a
-comparison span are colimit cocones, `p` has a colimit exactly when the span of cone points has a
-pushout. -/
+/-- *Colimits across a pushout of shapes* (HTT, Proposition 4.4.2.2). When the cocones of a
+comparison span are colimit cocones, {lean}`p` has a colimit exactly when the span of cone points
+has a pushout. -/
 theorem exists_isColimit_iff :
     (∃ c, coslice.IsColimit p c) ↔ ∃ c, coslice.IsColimit F.pointSpan c := by
   simpa only [isColimit_iff] using
@@ -402,9 +413,9 @@ theorem exists_isColimit_iff :
 end Colimit
 
 variable (sq p) in
-/-- Every pair of cocones under the restrictions of `p` to `B` and to `D`, together with a colimit
-cocone `c_A` under the restriction to `A`, extends to a comparison span whose vertex `0` is
-`c_A`. -/
+/-- Every pair of cocones under the restrictions of {lean}`p` to {lean}`B` and to {lean}`D`,
+together with a colimit cocone $`c_A` under the restriction to {lean}`A`, extends to a comparison
+span whose vertex $`0` is $`c_A`. -/
 theorem exists_of_isColimit (cL : (coslice (r ≫ p)) _⦋0⦌) (cR : (coslice (b ≫ p)) _⦋0⦌)
     {cA : (coslice (l ≫ b ≫ p)) _⦋0⦌} (hA : coslice.IsColimit (l ≫ b ≫ p) cA) :
     ∃ F : ComparisonSpan sq p, F.coconeLeft = cL ∧ F.coconeRight = cR ∧
@@ -433,11 +444,11 @@ theorem exists_of_isColimit (cL : (coslice (r ≫ p)) _⦋0⦌) (cR : (coslice (
 
 end ComparisonSpan
 
-/-- **Limits across a pushout of shapes**, dual to
-`SSet.coslice.ComparisonSpan.exists_isColimit_iff` (HTT, Remark 4.4.2.3). A comparison span of
-the opposite diagram `pᵒᵖ` in `Xᵒᵖ`, whose cocones are colimit cocones, consists of limit cones
-over the restrictions of `p`; then `p` has a limit exactly when the opposite of its span of cone
-points, a cospan in `X`, has a pullback. -/
+/-- *Limits across a pushout of shapes*, dual to
+{name}`SSet.coslice.ComparisonSpan.exists_isColimit_iff` (HTT, Remark 4.4.2.3). A comparison span of
+the opposite diagram $`p^{\mathrm{op}}` in $`X^{\mathrm{op}}`, whose cocones are colimit cocones,
+consists of limit cones over the restrictions of {lean}`p`; then {lean}`p` has a limit exactly when
+the opposite of its span of cone points, a cospan in {lean}`X`, has a pullback. -/
 theorem exists_isLimit_iff (sq : IsPushout t l r b) [Quasicategory X] [Mono l] {p : K ⟶ X}
     (F : ComparisonSpan (opFunctor.{u}.map_isPushout sq) (opFunctor.{u}.map p))
     (hL : coslice.IsColimit _ F.coconeLeft) (hR : coslice.IsColimit _ F.coconeRight)
@@ -454,10 +465,11 @@ theorem exists_isLimit_iff (sq : IsPushout t l r b) [Quasicategory X] [Mono l] {
     slice.exists_isLimit_iff_of_isIso (p := opFunctor.{u}.map F.pointSpan) (𝟙 _)
       (opFunctorCompOpFunctorIso.{u}.hom.app X) (Category.id_comp _)]
 
-/-- **Attaching a simplex.** Let `K` be obtained from `B` by attaching an `n`-simplex along its
-boundary, and let `p : K ⟶ X` have colimit cocones `c_B`, `c_Δ` and `c_∂` under its restrictions
-to `B`, to `Δ[n]` and to `∂Δ[n]`. Then `c_B` and `c_Δ` belong to a comparison span with source
-`c_∂`, and `p` has a colimit exactly when its span of cone points has a pushout. -/
+/-- *Attaching a simplex.* Let {lean}`K` be obtained from {lean}`B` by attaching an
+{lean}`n`-simplex along its boundary, and let $`p : K \longrightarrow X` have colimit cocones
+$`c_B`, $`c_{\Delta}` and $`c_{\partial}` under its restrictions to {lean}`B`, to $`\Delta[n]` and
+to $`\partial\Delta[n]`. Then $`c_B` and $`c_{\Delta}` belong to a comparison span with source
+$`c_{\partial}`, and {lean}`p` has a colimit exactly when its span of cone points has a pushout. -/
 theorem exists_isColimit_iff_of_isPushout_boundary [Quasicategory X] {n : ℕ}
     {f : (∂Δ[n] : SSet.{u}) ⟶ B} {r : B ⟶ K} {b : Δ[n] ⟶ K} (sq : IsPushout f ∂Δ[n].ι r b)
     (p : K ⟶ X) {cB : (coslice (r ≫ p)) _⦋0⦌} {cD : (coslice (b ≫ p)) _⦋0⦌}

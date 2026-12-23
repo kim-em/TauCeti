@@ -9,39 +9,45 @@ public import TauCeti.AlgebraicTopology.Sphere.PointedMap
 public import TauCeti.Geometry.Sphere.LinearIsometry
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.Topology.PathSpace.Moore.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double loops of a homotopy retract
 
-If a pointed map `s : (X, x) → (Q, q)` has a pointed left homotopy inverse `r`, that is,
-`r ∘ s ≃ id` relative to `x`, then the map `Ω²s` of Moore double loop spaces is injective on
-singular homology in every degree and with any coefficients: by homotopy invariance of the Moore
-loop functor (`TauCeti.MooreLoopSpace.homotopicRel_comp_map_id`), `Ω²r ∘ Ω²s` is homotopic to
-the identity (`TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_homotopicRel`).
+If a pointed map $`s : (X, x) \to (Q, q)` has a pointed left homotopy inverse $`r`, that is,
+$`r \circ s \simeq id` relative to $`x`, then the map $`\Omega^2s` of Moore double loop spaces is
+injective on singular homology in every degree and with any coefficients: by homotopy invariance of
+the Moore loop functor ({name}`TauCeti.MooreLoopSpace.homotopicRel_comp_map_id`),
+$`\Omega^2r \circ \Omega^2s` is homotopic to the identity
+({forward}`TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_homotopicRel`).
 
-The case of interest is a sphere. Let `s : Sⁿ⁺² → Q` and `c : Q → Sⁿ⁺²` be maps such that
-`c ∘ s` has degree `±1`, that is, induces a surjection on `Hₙ₊₂(Sⁿ⁺²; ℤ) ≅ ℤ`; no base point
-condition is imposed on either map. A homeomorphism `a` of the sphere moving `c (s x)` to a base
-point `x` (`TauCeti.Sphere.exists_homeomorph_apply_eq`) makes `δ = a ∘ c ∘ s` a self-map of
-degree `±1` fixing `x`. By Hopf's theorem for pointed self-maps of the sphere, `δ ∘ δ ≃ id`
-relative to `x` (`ContinuousMap.homotopicRel_comp_self_id_of_surjective_singularHomologyMap`), so
-`δ ∘ a ∘ c` is a pointed left homotopy inverse of `s` at `x`, and
-`(Ω²s)_* : H_*(Ω²Sⁿ⁺²) → H_*(Ω²Q)` is injective at every base point
-(`TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_surjective_singularHomologyMap`).
+The case of interest is a sphere. Let $`s : S^{n+2} \to Q` and $`c : Q \to S^{n+2}` be maps such
+that $`c \circ s` has degree $`\pm1`, that is, induces a surjection on
+$`H_{n+2}(S^{n+2}; \mathbb{Z}) \cong \mathbb{Z}`; no base point condition is imposed on either map.
+A homeomorphism $`a` of the sphere moving $`c(s(x))` to a base point $`x`
+({name}`TauCeti.Sphere.exists_homeomorph_apply_eq`) makes $`\delta = a \circ c \circ s` a self-map
+of degree $`\pm1` fixing $`x`. By Hopf's theorem for pointed self-maps of the sphere,
+$`\delta \circ \delta \simeq id` relative to $`x`
+({name}`ContinuousMap.homotopicRel_comp_self_id_of_surjective_singularHomologyMap`), so
+$`\delta \circ a \circ c` is a pointed left homotopy inverse of $`s` at $`x`, and
+$`(\Omega^2 s)_* : H_*(\Omega^2 S^{n+2}) \to H_*(\Omega^2 Q)` is injective at every base point
+({forward}`TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_surjective_singularHomologyMap`).
 
 This is the homotopy-theoretic part of Lemma 7.6 of Barraud, Damian, Humilière and Oancea. There
-`s` embeds `Sᵏ` in a closed manifold `Q`, meeting transversely and in a single point a closed
-submanifold `Y` with trivial normal bundle, and `c` is the Pontryagin–Thom collapse of `Q` onto the
-fibre sphere of a tubular neighbourhood `Y × Dᵏ`, so that `c ∘ s` has degree one
-(`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map`).
+$`s` embeds $`S^k` in a closed manifold $`Q`, meeting transversely and in a single point a closed
+submanifold $`Y` with trivial normal bundle, and $`c` is the Pontryagin–Thom collapse of $`Q` onto
+the fibre sphere of a tubular neighbourhood $`Y \times D^k`, so that $`c \circ s` has degree one
+({name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.DoubleLoop")}`TauCeti.IsFramedTube.injective_singularHomologyMap_map_map`).
 
 ## Main results
 
-* `TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_homotopicRel`: the double loops
-  of a map with a pointed left homotopy inverse are injective on singular homology.
-* `TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_surjective_singularHomologyMap`:
-  the double loops of a map `s : Sⁿ⁺² → Q` are injective on singular homology at every base point
-  when some `c : Q → Sⁿ⁺²` makes `c ∘ s` of degree `±1`.
+* {forward}`TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_homotopicRel`: the
+  double loops of a map with a pointed left homotopy inverse are injective on singular homology.
+* {forward}`TauCeti.MooreLoopSpace.injective_singularHomologyMap_map_map_of_surjective_singularHomologyMap`:
+  the double loops of a map $`s : S^{n+2} \to Q` are injective on singular homology at every base
+  point when some $`c : Q \to S^{n+2}` makes $`c \circ s` of degree $`\pm1`.
 
 ## References
 
@@ -57,9 +63,10 @@ namespace TauCeti.MooreLoopSpace
 
 universe u
 
-/-- **Double loops of a homotopy retract.** If a pointed map `s : (X, x) → (Q, q)` has a pointed
-left inverse `r` up to homotopy relative to `x`, then `Ω²s : Ω²X → Ω²Q`, on Moore double loop
-spaces, is injective on singular homology in every degree and with any coefficients. -/
+/-- *Double loops of a homotopy retract.* If a pointed map $`s : (X, x) \to (Q, q)` has a pointed
+left inverse {lean}`r` up to homotopy relative to {lean}`x`, then
+$`\Omega^2s : \Omega^2X \to \Omega^2Q`, on Moore double loop spaces, is injective on singular
+homology in every degree and with any coefficients. -/
 theorem injective_singularHomologyMap_map_map_of_homotopicRel {X Q : Type u} [TopologicalSpace X]
     [TopologicalSpace Q] {x : X} {q : Q} {s : C(X, Q)} {r : C(Q, X)} (hs : s x = q) (hr : r q = x)
     (h : (r.comp s).HomotopicRel (ContinuousMap.id X) {x}) (k : Type u) [Ring k] (m : ℕ) :
@@ -70,10 +77,11 @@ theorem injective_singularHomologyMap_map_map_of_homotopicRel {X Q : Type u} [To
     (homotopicRel_comp_map_id (homotopicRel_comp_map_id h hs hr) (map_one (map s hs))
       (map_one (map r hr))).homotopic
 
-/-- **Double loops of a sphere mapping with degree `±1` onto a sphere.** Let `s : Sⁿ⁺² → Q` and
-`c : Q → Sⁿ⁺²` be maps such that `c ∘ s` induces a surjection on `Hₙ₊₂(Sⁿ⁺²; ℤ)`. Then, at every
-base point `x` of the sphere, `Ω²s : Ω²Sⁿ⁺² → Ω²Q`, on Moore double loop spaces, is injective on
-singular homology in every degree and with any coefficients. Neither `s` nor `c` need preserve a
+/-- *Double loops of a sphere mapping with degree $`\pm1` onto a sphere.* Let $`s : S^{n+2} \to Q`
+and $`c : Q \to S^{n+2}` be maps such that $`c \circ s` induces a surjection on
+$`H_{n+2}(S^{n+2}; \mathbb{Z})`. Then, at every base point {lean}`x` of the sphere,
+$`\Omega^2s : \Omega^2S^{n+2} \to \Omega^2Q`, on Moore double loop spaces, is injective on singular
+homology in every degree and with any coefficients. Neither {lean}`s` nor {lean}`c` need preserve a
 chosen base point. -/
 theorem injective_singularHomologyMap_map_map_of_surjective_singularHomologyMap {Q : Type}
     [TopologicalSpace Q] {n : ℕ} {x : sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1} {q : Q}

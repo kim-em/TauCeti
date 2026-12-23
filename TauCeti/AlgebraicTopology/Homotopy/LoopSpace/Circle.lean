@@ -14,46 +14,58 @@ public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import TauCeti.Topology.Circle.FreeLoop
 public import TauCeti.Topology.PathSpace.Moore.Comparison.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular homology of the free loop space of the circle
 
-The free loop space `𝓛S¹ = C(S¹, S¹)` is homotopy equivalent to `ℤ × S¹`, a loop going to its
-degree and its value at `1` (`Circle.freeLoopHomotopyEquiv`). So its singular homology is a
-coproduct, indexed by the degree, of copies of the homology of the circle. The summand of
-degree `m` is included by the map `z ↦ (w ↦ z * w ^ m)` from the circle into the component of
-degree `m` (`Circle.isColimitCofanSingularHomologyFreeLoop`). This holds for
-coefficients in any abelian category in which coproducts indexed by `ℤ` are exact.
+The free loop space $`\mathcal{L}S^1 = C(S^1, S^1)` is homotopy equivalent to
+$`\mathbb{Z} \times S^1`, a loop going to its degree and its value at $`1`
+({name}`Circle.freeLoopHomotopyEquiv`). So its singular homology is a coproduct, indexed by the
+degree, of copies of the homology of the circle. The summand of degree $`m` is included by the map
+$`z \mapsto (w \mapsto z \cdot w^m)` from the circle into the component of degree $`m`
+({forward}`Circle.isColimitCofanSingularHomologyFreeLoop`). This holds for coefficients in any
+abelian category in which coproducts indexed by $`\mathbb{Z}` are exact.
 
-Consequently `Hₙ(𝓛S¹; R)` is a coproduct of copies of `R`, one for each integer, in degrees `0`
-and `1`, and vanishes in degrees `n ≥ 2`. For coefficients in a module `M` over a ring `k` this
-is `Hₙ(𝓛S¹; M) ≃ (ℤ →₀ M)` for `n ≤ 1`; for `M = k` this is the free `k`-module on `ℤ`, the
-underlying module of the group algebra `k[ℤ]` (no multiplication on homology is constructed).
-The coproduct description also holds for the free Moore loop space `MooreFreeLoopSpace S¹`, which
-is homotopy equivalent to `C(S¹, S¹)` (`TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`), as
-`Circle.singularHomologyMooreFreeLoopIso`.
+Consequently $`H_n(\mathcal{L}S^1; R)` is a coproduct of copies of $`R`, one for each integer, in
+degrees $`0` and $`1`, and vanishes in degrees $`n \ge 2`. For coefficients in a module $`M` over a
+ring $`k` this is $`H_n(\mathcal{L}S^1; M) \simeq (\mathbb{Z} \to_0 M)` for $`n \le 1`; for $`M = k`
+this is the free $`k`-module on $`\mathbb{Z}`, the underlying module of the group algebra
+$`k[\mathbb{Z}]` (no multiplication on homology is constructed). The coproduct description also
+holds for the free Moore loop space $`\operatorname{MooreFreeLoopSpace}(S^1)`, which is homotopy
+equivalent to $`C(S^1, S^1)` ({name}`TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`), as
+{forward}`Circle.singularHomologyMooreFreeLoopIso`.
 
 ## Main results
 
-* `Circle.isColimitCofanSingularHomologyFreeLoop`: `Hₙ(𝓛S¹; R)` is the coproduct over `m : ℤ`
-  of `Hₙ(S¹; R)`, along the inclusions of the components of degree `m`.
-* `Circle.singularHomologyFreeLoopIso`: the resulting isomorphism `Hₙ(𝓛S¹; R) ≅ ∐_ℤ Hₙ(S¹; R)`,
-  and `Circle.singularHomologyMooreFreeLoopIso` for the Moore model.
-* `Circle.singularHomologyZeroFreeLoopIso`, `Circle.singularHomologyOneFreeLoopIso`:
-  `H₀(𝓛S¹; R) ≅ ∐_ℤ R` and `H₁(𝓛S¹; R) ≅ ∐_ℤ R`, through the augmentation and
-  `Circle.singularHomologyOneIso : H₁(S¹; R) ≅ R` on each component.
-* `Circle.isZero_singularHomology_freeLoop`: `Hₙ(𝓛S¹; R) = 0` for `n ≥ 2`.
-* `Circle.singularHomologyZeroFreeLoopLinearEquiv`, `Circle.singularHomologyOneFreeLoopLinearEquiv`:
-  `H₀(𝓛S¹; M) ≃ₗ[k] (ℤ →₀ M)` and `H₁(𝓛S¹; M) ≃ₗ[k] (ℤ →₀ M)`.
-* `Circle.map_ofCircleMap_singularHomologyMooreFreeLoopIso_hom`: the Moore isomorphism restricts
-  to `Circle.singularHomologyFreeLoopIso` along `TauCeti.MooreFreeLoopSpace.ofCircleMap`.
+* {forward}`Circle.isColimitCofanSingularHomologyFreeLoop`: $`H_n(\mathcal{L}S^1; R)` is the
+  coproduct over $`m : \mathbb{Z}` of $`H_n(S^1; R)`, along the inclusions of the components of
+  degree $`m`.
+* {forward}`Circle.singularHomologyFreeLoopIso`: the resulting isomorphism
+  $`H_n(\mathcal{L}S^1; R) \cong \coprod_{\mathbb{Z}} H_n(S^1; R)`, and
+  {forward}`Circle.singularHomologyMooreFreeLoopIso` for the Moore model.
+* {forward}`Circle.singularHomologyZeroFreeLoopIso`,
+  {forward}`Circle.singularHomologyOneFreeLoopIso`:
+  $`H_0(\mathcal{L}S^1; R) \cong \coprod_{\mathbb{Z}} R` and
+  $`H_1(\mathcal{L}S^1; R) \cong \coprod_{\mathbb{Z}} R`, through the augmentation and the
+  isomorphism $`H_1(S^1; R) \cong R` on each component.
+* {forward}`Circle.isZero_singularHomology_freeLoop`: $`H_n(\mathcal{L}S^1; R) = 0` for $`n \ge 2`.
+* {forward}`Circle.singularHomologyZeroFreeLoopLinearEquiv`,
+  {forward}`Circle.singularHomologyOneFreeLoopLinearEquiv`:
+  $`H_0(\mathcal{L}S^1; M) \simeq_{k} (\mathbb{Z} \to_0 M)` and
+  $`H_1(\mathcal{L}S^1; M) \simeq_{k} (\mathbb{Z} \to_0 M)`.
+* {forward}`Circle.map_ofCircleMap_singularHomologyMooreFreeLoopIso_hom`: the Moore isomorphism
+  restricts to {forward}`Circle.singularHomologyFreeLoopIso` along
+  {name}`TauCeti.MooreFreeLoopSpace.ofCircleMap`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
-  Applications to cotangent bundles*, arXiv:2404.07953, §4, where `SH_*(T*S¹)` is compared with
-  `H_*(𝓛S¹)`.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §2.1 and Proposition 1.30.
+  Applications to cotangent bundles*, arXiv:2404.07953, §4, where $`SH_*(T^*S^1)` is compared with
+  $`H_*(\mathcal{L}S^1)`.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §2.1 and Proposition 1.30.
 -/
 
 public section
@@ -69,10 +81,10 @@ namespace Circle
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{0} C] [Abelian C]
   [HasExactColimitsOfShape (Discrete ℤ) C] (R : C)
 
-/-- **The homology of the free loop space of the circle.** With coefficients in an abelian
-category in which coproducts indexed by `ℤ` are exact, `Hₙ(C(S¹, S¹); R)` is the coproduct over
-`m : ℤ` of copies of `Hₙ(S¹; R)`, the copy of index `m` being included along the map
-`z ↦ (w ↦ z * w ^ m)` into the component of degree `m`. -/
+/-- *The homology of the free loop space of the circle.* With coefficients in an abelian category in
+which coproducts indexed by $`\mathbb{Z}` are exact, $`H_n(C(S^1, S^1); R)` is the coproduct over
+$`m : \mathbb{Z}` of copies of $`H_n(S^1; R)`, the copy of index $`m` being included along the map
+$`z \mapsto (w \mapsto z \cdot w^m)` into the component of degree $`m`. -/
 def isColimitCofanSingularHomologyFreeLoop (n : ℕ) :
     IsColimit (Cofan.mk (((singularHomologyFunctor C n).obj R).obj (TopCat.of C(Circle, Circle)))
       (fun m : ℤ ↦ ((singularHomologyFunctor C n).obj R).map
@@ -92,8 +104,8 @@ def singularHomologyFreeLoopIso (n : ℕ) :
       ∐ fun _ : ℤ ↦ ((singularHomologyFunctor C n).obj R).obj (TopCat.of Circle) :=
   (isColimitCofanSingularHomologyFreeLoop R n).coconePointUniqueUpToIso (colimit.isColimit _)
 
-/-- The inclusion of the component of degree `m` followed by `Circle.singularHomologyFreeLoopIso`
-is the inclusion of the summand of index `m`. -/
+/-- The inclusion of the component of degree {lean}`m` followed by
+{name}`Circle.singularHomologyFreeLoopIso` is the inclusion of the summand of index {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem map_freeLoopComponentInclusion_singularHomologyFreeLoopIso_hom (n : ℕ) (m : ℤ) :
     ((singularHomologyFunctor C n).obj R).map (TopCat.ofHom (freeLoopComponentInclusion m)) ≫
@@ -102,8 +114,8 @@ theorem map_freeLoopComponentInclusion_singularHomologyFreeLoopIso_hom (n : ℕ)
   (isColimitCofanSingularHomologyFreeLoop R n).comp_coconePointUniqueUpToIso_hom
     (colimit.isColimit _) ⟨m⟩
 
-/-- The inverse of `Circle.singularHomologyFreeLoopIso` sends the summand of index `m` to the
-component of degree `m`. -/
+/-- The inverse of {name}`Circle.singularHomologyFreeLoopIso` sends the summand of index {lean}`m`
+to the component of degree {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem ι_singularHomologyFreeLoopIso_inv (n : ℕ) (m : ℤ) :
     Sigma.ι (fun _ : ℤ ↦ ((singularHomologyFunctor C n).obj R).obj (TopCat.of Circle)) m ≫
@@ -119,8 +131,8 @@ def singularHomologyMooreFreeLoopIso (n : ℕ) :
   (MooreFreeLoopSpace.homotopyEquivCircleMap Circle).singularHomologyIso R n ≪≫
     singularHomologyFreeLoopIso R n
 
-/-- Reading circle maps as Moore loops, followed by `Circle.singularHomologyMooreFreeLoopIso`, is
-`Circle.singularHomologyFreeLoopIso`. -/
+/-- Reading circle maps as Moore loops, followed by {name}`Circle.singularHomologyMooreFreeLoopIso`,
+is {name}`Circle.singularHomologyFreeLoopIso`. -/
 @[reassoc (attr := simp)]
 theorem map_ofCircleMap_singularHomologyMooreFreeLoopIso_hom (n : ℕ) :
     ((singularHomologyFunctor C n).obj R).map (TopCat.ofHom MooreFreeLoopSpace.ofCircleMap) ≫
@@ -133,8 +145,8 @@ theorem map_ofCircleMap_singularHomologyMooreFreeLoopIso_hom (n : ℕ) :
     ContinuousMap.HomotopyEquiv.singularHomologyIso_hom, ← Functor.map_comp_assoc,
     ← TopCat.ofHom_comp, h, TopCat.ofHom_id, CategoryTheory.Functor.map_id, Category.id_comp]
 
-/-- The inverse of `Circle.singularHomologyMooreFreeLoopIso` sends the summand of index `m` to the
-Moore loops `z ↦ (w ↦ z * w ^ m)` of degree `m`. -/
+/-- The inverse of {name}`Circle.singularHomologyMooreFreeLoopIso` sends the summand of index
+{lean}`m` to the Moore loops $`z \mapsto (w \mapsto z \cdot w^m)` of degree {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem ι_singularHomologyMooreFreeLoopIso_inv (n : ℕ) (m : ℤ) :
     Sigma.ι (fun _ : ℤ ↦ ((singularHomologyFunctor C n).obj R).obj (TopCat.of Circle)) m ≫
@@ -145,14 +157,15 @@ theorem ι_singularHomologyMooreFreeLoopIso_inv (n : ℕ) (m : ℤ) :
   rw [Iso.comp_inv_eq, Category.assoc, map_ofCircleMap_singularHomologyMooreFreeLoopIso_hom,
     map_freeLoopComponentInclusion_singularHomologyFreeLoopIso_hom]
 
-/-- `H₀(𝓛S¹; R)` is a coproduct of copies of `R`, one for each degree. -/
+/-- $`H_0(\mathcal{L}S^1; R)` is a coproduct of copies of {lean}`R`, one for each degree. -/
 def singularHomologyZeroFreeLoopIso :
     ((singularHomologyFunctor C 0).obj R).obj (TopCat.of C(Circle, Circle)) ≅ ∐ fun _ : ℤ ↦ R :=
   singularHomologyFreeLoopIso R 0 ≪≫
     Sigma.mapIso fun _ ↦ asIso ((TopCat.of Circle).singularHomology₀ε R)
 
-/-- On the component of degree `m`, the isomorphism `Circle.singularHomologyZeroFreeLoopIso` is the
-augmentation of the circle into the summand of index `m`. -/
+/-- On the component of degree {lean}`m`, the isomorphism
+{name}`Circle.singularHomologyZeroFreeLoopIso` is the augmentation of the circle into the summand of
+index {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem map_freeLoopComponentInclusion_singularHomologyZeroFreeLoopIso_hom (m : ℤ) :
     ((singularHomologyFunctor C 0).obj R).map (TopCat.ofHom (freeLoopComponentInclusion m)) ≫
@@ -160,8 +173,9 @@ theorem map_freeLoopComponentInclusion_singularHomologyZeroFreeLoopIso_hom (m : 
         (TopCat.of Circle).singularHomology₀ε R ≫ Sigma.ι (fun _ : ℤ ↦ R) m := by
   simp [singularHomologyZeroFreeLoopIso]
 
-/-- The inverse of `Circle.singularHomologyZeroFreeLoopIso` sends the summand of index `m` to the
-component of degree `m`, through the inverse of the augmentation of the circle. -/
+/-- The inverse of {name}`Circle.singularHomologyZeroFreeLoopIso` sends the summand of index
+{lean}`m` to the component of degree {lean}`m`, through the inverse of the augmentation of the
+circle. -/
 @[reassoc (attr := simp)]
 theorem ι_singularHomologyZeroFreeLoopIso_inv (m : ℤ) :
     Sigma.ι (fun _ : ℤ ↦ R) m ≫ (singularHomologyZeroFreeLoopIso R).inv =
@@ -171,13 +185,14 @@ theorem ι_singularHomologyZeroFreeLoopIso_inv (m : ℤ) :
   rw [Iso.comp_inv_eq, Category.assoc,
     map_freeLoopComponentInclusion_singularHomologyZeroFreeLoopIso_hom, IsIso.inv_hom_id_assoc]
 
-/-- `H₁(𝓛S¹; R)` is a coproduct of copies of `R`, one for each degree. -/
+/-- $`H_1(\mathcal{L}S^1; R)` is a coproduct of copies of {lean}`R`, one for each degree. -/
 def singularHomologyOneFreeLoopIso :
     ((singularHomologyFunctor C 1).obj R).obj (TopCat.of C(Circle, Circle)) ≅ ∐ fun _ : ℤ ↦ R :=
   singularHomologyFreeLoopIso R 1 ≪≫ Sigma.mapIso fun _ ↦ singularHomologyOneIso R
 
-/-- On the component of degree `m`, the isomorphism `Circle.singularHomologyOneFreeLoopIso` is
-`Circle.singularHomologyOneIso` into the summand of index `m`. -/
+/-- On the component of degree {lean}`m`, the isomorphism
+{name}`Circle.singularHomologyOneFreeLoopIso` is {name}`Circle.singularHomologyOneIso` into the
+summand of index {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem map_freeLoopComponentInclusion_singularHomologyOneFreeLoopIso_hom (m : ℤ) :
     ((singularHomologyFunctor C 1).obj R).map (TopCat.ofHom (freeLoopComponentInclusion m)) ≫
@@ -185,8 +200,9 @@ theorem map_freeLoopComponentInclusion_singularHomologyOneFreeLoopIso_hom (m : �
         (singularHomologyOneIso R).hom ≫ Sigma.ι (fun _ : ℤ ↦ R) m := by
   simp [singularHomologyOneFreeLoopIso]
 
-/-- The inverse of `Circle.singularHomologyOneFreeLoopIso` sends the summand of index `m` to the
-component of degree `m`, through the inverse of `Circle.singularHomologyOneIso`. -/
+/-- The inverse of {name}`Circle.singularHomologyOneFreeLoopIso` sends the summand of index
+{lean}`m` to the component of degree {lean}`m`, through the inverse of
+{name}`Circle.singularHomologyOneIso`. -/
 @[reassoc (attr := simp)]
 theorem ι_singularHomologyOneFreeLoopIso_inv (m : ℤ) :
     Sigma.ι (fun _ : ℤ ↦ R) m ≫ (singularHomologyOneFreeLoopIso R).inv =
@@ -209,22 +225,24 @@ section ModuleCat
 
 variable {k : Type u} [Ring k] (M : ModuleCat.{w} k)
 
-/-- `H₀(𝓛S¹; M)` is the module `ℤ →₀ M` of finitely supported families indexed by the degree; for
-`M = k` this is the free `k`-module `ℤ →₀ k`, the underlying module of the group algebra `k[ℤ]`. -/
+/-- $`H_0(\mathcal{L}S^1; M)` is the module {lean}`ℤ →₀ M` of finitely supported families indexed by
+the degree; for $`M = k` this is the free {lean}`k`-module {lean}`ℤ →₀ k`, the underlying module of
+the group algebra $`k[\mathbb{Z}]`. -/
 def singularHomologyZeroFreeLoopLinearEquiv :
     ((singularHomologyFunctor (ModuleCat.{w} k) 0).obj M).obj (TopCat.of C(Circle, Circle)) ≃ₗ[k]
       (ℤ →₀ M) :=
   (singularHomologyZeroFreeLoopIso M).toLinearEquiv.trans (M.coprodLinearEquivFinsupp ℤ)
 
-/-- `H₁(𝓛S¹; M)` is the module `ℤ →₀ M` of finitely supported families indexed by the degree; for
-`M = k` this is the free `k`-module `ℤ →₀ k`, the underlying module of the group algebra `k[ℤ]`. -/
+/-- $`H_1(\mathcal{L}S^1; M)` is the module {lean}`ℤ →₀ M` of finitely supported families indexed by
+the degree; for $`M = k` this is the free {lean}`k`-module {lean}`ℤ →₀ k`, the underlying module of
+the group algebra $`k[\mathbb{Z}]`. -/
 def singularHomologyOneFreeLoopLinearEquiv :
     ((singularHomologyFunctor (ModuleCat.{w} k) 1).obj M).obj (TopCat.of C(Circle, Circle)) ≃ₗ[k]
       (ℤ →₀ M) :=
   (singularHomologyOneFreeLoopIso M).toLinearEquiv.trans (M.coprodLinearEquivFinsupp ℤ)
 
-/-- On the component of degree `m`, `Circle.singularHomologyZeroFreeLoopLinearEquiv` sends a class
-to its augmentation placed at `m`. -/
+/-- On the component of degree {lean}`m`, {name}`Circle.singularHomologyZeroFreeLoopLinearEquiv`
+sends a class to its augmentation placed at {lean}`m`. -/
 @[simp]
 theorem singularHomologyZeroFreeLoopLinearEquiv_map (m : ℤ)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) 0).obj M).obj (TopCat.of Circle)) :
@@ -236,8 +254,8 @@ theorem singularHomologyZeroFreeLoopLinearEquiv_map (m : ℤ)
     ← ModuleCat.comp_apply, map_freeLoopComponentInclusion_singularHomologyZeroFreeLoopIso_hom,
     ModuleCat.comp_apply, ModuleCat.coprodLinearEquivFinsupp_ι_apply]
 
-/-- On the component of degree `m`, `Circle.singularHomologyOneFreeLoopLinearEquiv` sends a class
-to its image under `Circle.singularHomologyOneIso` placed at `m`. -/
+/-- On the component of degree {lean}`m`, {name}`Circle.singularHomologyOneFreeLoopLinearEquiv`
+sends a class to its image under {name}`Circle.singularHomologyOneIso` placed at {lean}`m`. -/
 @[simp]
 theorem singularHomologyOneFreeLoopLinearEquiv_map (m : ℤ)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) 1).obj M).obj (TopCat.of Circle)) :
@@ -249,8 +267,8 @@ theorem singularHomologyOneFreeLoopLinearEquiv_map (m : ℤ)
     ← ModuleCat.comp_apply, map_freeLoopComponentInclusion_singularHomologyOneFreeLoopIso_hom,
     ModuleCat.comp_apply, ModuleCat.coprodLinearEquivFinsupp_ι_apply]
 
-/-- The inverse of `Circle.singularHomologyZeroFreeLoopLinearEquiv` sends `x` placed at `m` to the
-class in the component of degree `m` with augmentation `x`. -/
+/-- The inverse of {name}`Circle.singularHomologyZeroFreeLoopLinearEquiv` sends {lean}`x` placed at
+{lean}`m` to the class in the component of degree {lean}`m` with augmentation {lean}`x`. -/
 @[simp]
 theorem singularHomologyZeroFreeLoopLinearEquiv_symm_single (m : ℤ) (x : M) :
     (singularHomologyZeroFreeLoopLinearEquiv M).symm (Finsupp.single m x) =
@@ -260,8 +278,9 @@ theorem singularHomologyZeroFreeLoopLinearEquiv_symm_single (m : ℤ) (x : M) :
   rw [LinearEquiv.symm_apply_eq, singularHomologyZeroFreeLoopLinearEquiv_map,
     ← ModuleCat.comp_apply, IsIso.inv_hom_id, ModuleCat.id_apply]
 
-/-- The inverse of `Circle.singularHomologyOneFreeLoopLinearEquiv` sends `x` placed at `m` to the
-image of `(Circle.singularHomologyOneIso M).inv x` in the component of degree `m`. -/
+/-- The inverse of {name}`Circle.singularHomologyOneFreeLoopLinearEquiv` sends {lean}`x` placed at
+{lean}`m` to the image of {lean}`(Circle.singularHomologyOneIso M).inv x` in the component of degree
+{lean}`m`. -/
 @[simp]
 theorem singularHomologyOneFreeLoopLinearEquiv_symm_single (m : ℤ) (x : M) :
     (singularHomologyOneFreeLoopLinearEquiv M).symm (Finsupp.single m x) =

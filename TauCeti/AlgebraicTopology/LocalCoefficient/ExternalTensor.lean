@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of local coefficient systems
 
-For local coefficient systems `L` on `X` and `K` on `Y`, of modules over a commutative ring `S`,
-the external tensor product `L.externalTensor K` is the local system on `X × Y` whose fibre at
-`(x, y)` is `L(x) ⊗[S] K(y)` (`TauCeti.LocalCoefficientSystem.externalTensor_obj`). It is the
-pointwise tensor product of the pullbacks of `L` and `K` along the two projections, so parallel
-transport along a path in `X × Y` is the tensor product of the transports along its two
-components (`TauCeti.LocalCoefficientSystem.transport_externalTensor_tmul`). These are the
-coefficients of the Künneth formula with local coefficients, for instance for the Morse complex of
-a product manifold.
+For local coefficient systems $`L` on $`X` and $`K` on $`Y`, of modules over a commutative ring
+$`S`, the external tensor product {forward}`TauCeti.LocalCoefficientSystem.externalTensor` of $`L`
+and $`K` is the local system on $`X \times Y` whose fibre at $`(x, y)` is $`L(x) \otimes_{S} K(y)`
+({forward}`TauCeti.LocalCoefficientSystem.externalTensor_obj`). It is the pointwise tensor product
+of the pullbacks of $`L` and $`K` along the two projections, so parallel transport along a path in
+$`X \times Y` is the tensor product of the transports along its two components
+({forward}`TauCeti.LocalCoefficientSystem.transport_externalTensor_tmul`). These are the
+coefficients of the Künneth formula with local coefficients, for instance for the Morse complex of a
+product manifold.
 
-Mathlib's external product of diagrams (`CategoryTheory.MonoidalCategory.externalProduct`) has
-the same values, but is a functor on the product `πX × πY` of the fundamental groupoids rather
-than on the fundamental groupoid of `X × Y`. The construction here is on `π(X × Y)`, through the
-pullback of local systems, so that it is again a local coefficient system and the transport API
-applies to it.
+Mathlib's external product of diagrams
+({name (scope := "Mathlib.CategoryTheory.Monoidal.ExternalProduct.Basic")}`CategoryTheory.MonoidalCategory.externalProduct`)
+has the same values, but is a functor on the product $`\pi X \times \pi Y` of the fundamental
+groupoids rather than on the fundamental groupoid of $`X \times Y`. The construction here is on
+$`\pi(X \times Y)`, through the pullback of local systems, so that it is again a local coefficient
+system and the transport API applies to it.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
+* G. W. Whitehead, _Elements of Homotopy Theory_, Graduate Texts in Mathematics 61, Springer,
   1978, Chapter VI (homology with local coefficients).
 -/
 
@@ -45,9 +50,10 @@ namespace LocalCoefficientSystem
 
 variable {S : Type w} [CommRing S] {X : TopCat.{v₁}} {Y : TopCat.{v₂}}
 
-/-- **The external tensor product of local coefficient systems.** For `L` on `X` and `K` on `Y`,
-the local system on `X × Y` whose fibre at `(x, y)` is `L(x) ⊗ K(y)`: the tensor product of the
-pullbacks of `L` and `K` along the two projections. -/
+/-- *The external tensor product of local coefficient systems.* For {lean}`L` on {lean}`X` and
+{lean}`K` on {lean}`Y`, the local system on $`X \times Y` whose fibre at $`(x, y)` is
+$`L(x) \otimes K(y)`: the tensor product of the pullbacks of {lean}`L` and {lean}`K` along the two
+projections. -/
 @[expose] def externalTensor (L : LocalCoefficientSystem.{w, v₁, w} S X)
     (K : LocalCoefficientSystem.{w, v₂, w} S Y) :
     LocalCoefficientSystem.{w, max v₁ v₂, w} S (TopCat.of (X × Y)) :=
@@ -56,16 +62,17 @@ pullbacks of `L` and `K` along the two projections. -/
 
 variable (L : LocalCoefficientSystem.{w, v₁, w} S X) (K : LocalCoefficientSystem.{w, v₂, w} S Y)
 
-/-- The fibre of the external tensor product at `(x, y)` is the tensor product of the fibres of
-the factors at `x` and at `y`. -/
+/-- The fibre of the external tensor product at $`(x, y)` is the tensor product of the fibres of
+the factors at {lean}`x` and at {lean}`y`. -/
 @[simp]
 theorem externalTensor_obj (x : X) (y : Y) :
     (L.externalTensor K).obj (FundamentalGroupoid.mk ((x, y) : X × Y)) =
       L.obj (FundamentalGroupoid.mk x) ⊗ K.obj (FundamentalGroupoid.mk y) :=
   (rfl)
 
-/-- **Transport in an external tensor product.** Parallel transport along a path class `γ` in
-`X × Y` is the tensor product of the transports along its images in `X` and in `Y`. -/
+/-- *Transport in an external tensor product.* Parallel transport along a path class {lean}`γ` in
+$`X \times Y` is the tensor product of the transports along its images in {lean}`X` and in
+{lean}`Y`. -/
 @[simp]
 theorem transport_externalTensor_tmul {a b : X × Y} (γ : Path.Homotopic.Quotient a b)
     (u : L.obj (FundamentalGroupoid.mk a.1)) (v : K.obj (FundamentalGroupoid.mk a.2)) :

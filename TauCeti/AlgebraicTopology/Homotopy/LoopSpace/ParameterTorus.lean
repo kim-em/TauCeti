@@ -11,54 +11,58 @@ public import TauCeti.AlgebraicTopology.Singular.AddCircle
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.AddCircle
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth
 public import TauCeti.Topology.MappingSpace.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus classes of loops of free loops are push-forwards of the parameter torus
 
-A loop of free loops of a space `Q`, parametrized by the circle `ℝ / ℤ`, is a map
-`ℓ : S¹ → 𝓛Q = C(S¹, Q)`. It sweeps out the torus
+A loop of free loops of a space $`Q`, parametrized by the circle $`\mathbb{R} / \mathbb{Z}`, is a
+map $`\ell : S^1 \to \mathcal{L}Q = C(S^1, Q)`. It sweeps out the torus
 
-`(t, s) ↦ ℓ s (exp (2πit))`,  `S¹ × S¹ → Q`
+$`(t, s) \mapsto \ell(s)(\exp(2\pi i t))`,  $`S^1 \times S^1 \to Q`
 
-(`TauCeti.freeLoopTorusMap ℓ`), with the circle coordinate `t` of the free loops first and the loop
-parameter `s` second. This file proves that the torus class of the loop
-(`TauCeti.freeLoopTorusClassHom`, defined through normalized cubical chains and the
-cubical–simplicial comparison) is the push-forward of the class `[S¹] × [S¹]` of the parameter
-torus (`TauCeti.addCircleProdFundamentalClass 1 1`) along the swept torus, with no sign
-(`TauCeti.freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap`). Every element of
-`π₁(𝓛Q, γ)` is represented by such a loop, so every torus class at `γ` is the class of a swept
-parameter torus (`TauCeti.exists_freeLoopTorusClassHom_eq_singularHomologyMap`).
+({forward}`TauCeti.freeLoopTorusMap` applied to ℓ), with the circle coordinate $`t` of the free
+loops first and the loop parameter $`s` second. This file proves that the torus class of the loop
+({name}`TauCeti.freeLoopTorusClassHom`, defined through normalized cubical chains and the
+cubical–simplicial comparison) is the push-forward of the class $`[S^1] \times [S^1]` of the
+parameter torus ({lean}`TauCeti.addCircleProdFundamentalClass 1 1`) along the swept torus, with no
+sign ({forward}`TauCeti.freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap`). Every element of
+$`\pi_1(\mathcal{L}Q, \gamma)` is represented by such a loop, so every torus class at $`\gamma` is
+the class of a swept parameter torus
+({forward}`TauCeti.exists_freeLoopTorusClassHom_eq_singularHomologyMap`).
 
-The proof reduces to the universal loop of free loops of the torus `S¹ × S¹`,
-`s ↦ (t ↦ (t, s))`, whose swept torus is the identity, through the naturality of the torus class
-(`TauCeti.cubicalFreeLoopTorusClassHom_map`). For the universal loop the swept cube
-`I² → S¹ × S¹` is the cubical cross product of the circuit `1`-cube of `S¹` with itself, so its
-cubical class is the cubical cross product of the cubical classes of the circuit
-(`TauCeti.homologyMap_cubicalCrossProduct_homologyCross_homologyπ`). The comparison carries the
-cubical cross product to the singular one
-(`TauCeti.singularCubicalHomologyIso_inv_homologyMap_cubicalCrossProduct_homologyCross`) and the
-cubical class of the circuit to minus the circuit class `AddCircle.fundamentalClass 1`
-(`GenLoop.singularCubicalHomologyIso_inv_cubicalHurewicz`,
-`GenLoop.hurewicz_hom_one_eq_neg_loopClass`). The two signs cancel.
+The proof reduces to the universal loop of free loops of the torus $`S^1 \times S^1`,
+$`s \mapsto (t \mapsto (t, s))`, whose swept torus is the identity, through the naturality of the
+torus class ({name}`TauCeti.cubicalFreeLoopTorusClassHom_map`). For the universal loop the swept
+cube $`I^2 \to S^1 \times S^1` is the cubical cross product of the circuit $`1`-cube of $`S^1` with
+itself, so its cubical class is the cubical cross product of the cubical classes of the circuit
+({name}`TauCeti.homologyMap_cubicalCrossProduct_homologyCross_homologyπ`). The comparison carries
+the cubical cross product to the singular one
+({name}`TauCeti.singularCubicalHomologyIso_inv_homologyMap_cubicalCrossProduct_homologyCross`) and
+the cubical class of the circuit to minus the circuit class {lean}`AddCircle.fundamentalClass 1`
+({name}`GenLoop.singularCubicalHomologyIso_inv_cubicalHurewicz`,
+{name}`GenLoop.hurewicz_hom_one_eq_neg_loopClass`). The two signs cancel.
 
 ## Main definitions
 
-* `TauCeti.freeLoopTorusMap ℓ`: the torus `(t, s) ↦ ℓ s (exp (2πit))` swept out by a circle `ℓ` of
-  free loops.
+* {forward}`TauCeti.freeLoopTorusMap` applied to ℓ: the torus
+  $`(t, s) \mapsto \ell(s)(\exp(2\pi i t))` swept out by a circle $`\mathcal{l}` of free loops.
 
 ## Main results
 
-* `TauCeti.freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap`: the torus class of a loop of
-  free loops, parametrized by a circle `ℓ` of free loops, is the push-forward of the class of the
-  parameter torus along the swept torus.
-* `TauCeti.exists_freeLoopTorusClassHom_eq_singularHomologyMap`: every torus class is the class of
-  the torus swept out by a circle of free loops.
+* {forward}`TauCeti.freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap`: the torus class of a
+  loop of free loops, parametrized by a circle $`\mathcal{l}` of free loops, is the push-forward of
+  the class of the parameter torus along the swept torus.
+* {forward}`TauCeti.exists_freeLoopTorusClassHom_eq_singularHomologyMap`: every torus class is the
+  class of the torus swept out by a circle of free loops.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, arXiv:math/0111313, Section 3.1, for the classes of the tori swept by loops of sections.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII, for the
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII, for the
   cubical cross product and the comparison of cubical and simplicial chains.
 -/
 
@@ -73,9 +77,10 @@ namespace TauCeti
 
 variable {Q : Type} [TopologicalSpace Q]
 
-/-- The **torus swept out by a circle of free loops** `ℓ : S¹ → 𝓛Q`: the map
-`(t, s) ↦ ℓ s (exp (2πit))` from `ℝ / ℤ × ℝ / ℤ`, with the circle coordinate `t` of the free loops
-first and the parameter `s` of the circle of free loops second. -/
+/-- The *torus swept out by a circle of free loops* $`\ell : S^1 \to \mathcal{L}Q`: the map
+$`(t, s) \mapsto \ell(s)(\exp(2\pi i t))` from
+$`\mathbb{R} / \mathbb{Z} \times \mathbb{R} / \mathbb{Z}`, with the circle coordinate $`t` of the
+free loops first and the parameter $`s` of the circle of free loops second. -/
 def freeLoopTorusMap (ℓ : C(UnitAddCircle, C(Circle, Q))) : C(UnitAddCircle × UnitAddCircle, Q) :=
   (freeLoopEval Q).comp
     ((AddCircle.homeomorphCircle one_ne_zero).toContinuousMap.prodMap ℓ)
@@ -85,20 +90,21 @@ theorem freeLoopTorusMap_apply (ℓ : C(UnitAddCircle, C(Circle, Q))) (t s : Uni
     freeLoopTorusMap ℓ (t, s) = ℓ s (AddCircle.homeomorphCircle one_ne_zero t) := by
   simp [freeLoopTorusMap]
 
-/-- The universal circle of free loops of the torus `ℝ / ℤ × ℝ / ℤ`: at the parameter `s`, the
-free loop `exp (2πit) ↦ (t, s)`. The torus it sweeps out is the identity. -/
+/-- The universal circle of free loops of the torus
+$`\mathbb{R} / \mathbb{Z} \times \mathbb{R} / \mathbb{Z}`: at the parameter $`s`, the free loop
+$`\exp(2\pi i t) \mapsto (t, s)`. The torus it sweeps out is the identity. -/
 private def universalFreeLoop : C(UnitAddCircle, C(Circle, UnitAddCircle × UnitAddCircle)) :=
   ContinuousMap.curry ⟨fun x : UnitAddCircle × Circle ↦
     ((AddCircle.homeomorphCircle one_ne_zero).symm x.2, x.1), by fun_prop⟩
 
-/-- The universal circle of free loops at `s` sends `exp (2πit)` to `(t, s)`. -/
+/-- The universal circle of free loops at {lean}`s` sends $`\exp(2\pi i t)` to $`(t, s)`. -/
 private theorem universalFreeLoop_apply (s : UnitAddCircle) (w : Circle) :
     universalFreeLoop s w = ((AddCircle.homeomorphCircle one_ne_zero).symm w, s) :=
   ContinuousMap.curry_apply _ s w
 
-/-- **The torus class of the universal loop of free loops is the class of the parameter torus.**
-The torus swept out by the universal loop is the cubical cross product of the circuit `1`-cube with
-itself, and the comparison carries the class of the circuit `1`-cube to minus the circuit class:
+/-- *The torus class of the universal loop of free loops is the class of the parameter torus.*
+The torus swept out by the universal loop is the cubical cross product of the circuit $`1`-cube with
+itself, and the comparison carries the class of the circuit $`1`-cube to minus the circuit class:
 the two signs cancel. -/
 private theorem freeLoopTorusClassHom_universalFreeLoop :
     freeLoopTorusClassHom (UnitAddCircle × UnitAddCircle)
@@ -142,10 +148,11 @@ private theorem freeLoopTorusClassHom_universalFreeLoop :
   simp only [map_neg, LinearMap.neg_apply, neg_neg]
   exact (addCircleProdFundamentalClass_def 1 1).symm
 
-/-- **The torus class of a loop of free loops is the push-forward of the parameter torus.** Let `p`
-be a loop of free loops of `Q` at `γ`, and let `ℓ : S¹ → 𝓛Q` be the same loop parametrized by the
-circle, `ℓ [t] = p t`. Then the torus class of `p` is the push-forward of the class
-`[S¹] × [S¹]` of the parameter torus along the swept torus `(t, s) ↦ ℓ s (exp (2πit))`. -/
+/-- *The torus class of a loop of free loops is the push-forward of the parameter torus.* Let
+{lean}`p` be a loop of free loops of {lean}`Q` at {lean}`γ`, and let $`\ell : S^1 \to \mathcal{L}Q`
+be the same loop parametrized by the circle, $`\mathcal{l} [t] = p t`. Then the torus class of
+{lean}`p` is the push-forward of the class $`[S^1] \times [S^1]` of the parameter torus along the
+swept torus $`(t, s) \mapsto \ell(s)(\exp(2\pi i t))`. -/
 theorem freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap {γ : C(Circle, Q)}
     (p : Ω^ (Fin 1) C(Circle, Q) γ) (ℓ : C(UnitAddCircle, C(Circle, Q)))
     (hℓ : ∀ t : I, ℓ (t : ℝ) = p (fun _ ↦ t)) :
@@ -184,9 +191,10 @@ theorem freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap {γ : C(Circle, Q)
     singularCubicalHomologyNatIso_app, ConcreteCategory.comp_apply] at h
   exact h
 
-/-- **Every torus class is the class of a swept parameter torus.** Every element of `π₁(𝓛Q, γ)`
-has the torus class of the torus `(t, s) ↦ ℓ s (exp (2πit))` swept out by some circle `ℓ` of free
-loops based at `ℓ [0] = γ`. -/
+/-- *Every torus class is the class of a swept parameter torus.* Every element of
+$`\pi_1(\mathcal{L}Q, \gamma)` has the torus class of the torus
+$`(t, s) \mapsto \ell(s)(\exp(2\pi i t))` swept out by some circle $`\mathcal{l}` of free loops
+based at $`\mathcal{l} [0] = \gamma`. -/
 theorem exists_freeLoopTorusClassHom_eq_singularHomologyMap {γ : C(Circle, Q)}
     (a : Additive (HomotopyGroup (Fin 1) C(Circle, Q) γ)) :
     ∃ ℓ : C(UnitAddCircle, C(Circle, Q)), ℓ ((0 : ℝ) : UnitAddCircle) = γ ∧

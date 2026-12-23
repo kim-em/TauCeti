@@ -16,6 +16,8 @@ import TauCeti.CategoryTheory.Idempotents.Split
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 import TauCeti.LinearAlgebra.LinearMap.Factorization
 
+set_option doc.verso true
+
 /-!
 # Finite-type persistence modules
 
@@ -23,10 +25,10 @@ A finite set of critical parameters cuts the real line into cells, each containi
 left endpoint when it has one. Over a division ring, a persistence module of finite type
 has finite-dimensional fibers and is constant up to isomorphism on each such cell.
 
-We prove the finite interval decomposition theorem (S. Oudot, *Persistence Theory*, 2015,
+We prove the finite interval decomposition theorem (S. Oudot, _Persistence Theory_, 2015,
 Theorem 1.9) directly. Sample each cell once. From the first nonzero sample,
 find the last sample to which the structure map is nonzero. Factoring the identity of a
-line through this map (`LinearMap.exists_comp_eq_id_of_ne_zero`) splits off a bar.
+line through this map ({name}`LinearMap.exists_comp_eq_id_of_ne_zero`) splits off a bar.
 The complement has smaller total dimension on the samples and the same set of allowed
 critical parameters. This keeps track of the endpoints even for unbounded bars.
 -/
@@ -35,13 +37,13 @@ noncomputable section
 
 open CategoryTheory Limits
 
-/-- A nonempty bar of a finite-type persistence module with finite endpoints in `A`.
+/-- A nonempty bar of a finite-type persistence module with finite endpoints in {lean}`A`.
 It includes its left endpoint and excludes its right endpoint whenever they exist. -/
 public def Set.IsFiniteTypeBar (I : Set ℝ) (A : Finset ℝ) : Prop :=
   (∃ a ∈ A, ∃ b ∈ A, a < b ∧ I = Set.Ico a b) ∨ (∃ a ∈ A, I = Set.Ici a) ∨
     (∃ b ∈ A, I = Set.Iio b) ∨ I = Set.univ
 
-/-- The four possible shapes of a finite-type bar with finite endpoints in `A`. -/
+/-- The four possible shapes of a finite-type bar with finite endpoints in {lean}`A`. -/
 public theorem Set.isFiniteTypeBar_iff {I : Set ℝ} {A : Finset ℝ} :
     I.IsFiniteTypeBar A ↔
       (∃ a ∈ A, ∃ b ∈ A, a < b ∧ I = Set.Ico a b) ∨ (∃ a ∈ A, I = Set.Ici a) ∨
@@ -79,7 +81,8 @@ variable {R : Type*} [Ring R]
 
 namespace PersistenceModule
 
-/-- Representatives for the cells cut out by `A`, including one before all cuts. -/
+/-- Representatives for the cells cut out by {forward}`TauCeti.PersistenceModule.Grid.A`,
+including one before all cuts. -/
 private structure Grid where
   A : Finset ℝ
   base : ℝ
@@ -132,7 +135,7 @@ private theorem sample_eq {a : ℝ} (ha : a ∈ G.points) : G.sample a = a := by
   · exact G.base_le_sample _
   · exact (G.le_sample_iff h a).mpr le_rfl
 
-/-- The support of the bar running from sample `s` through sample `t`. -/
+/-- The support of the bar running from sample {lean}`s` through sample {lean}`t`. -/
 private def bar (s t : ℝ) := G.sample ⁻¹' Set.Icc s t
 
 private theorem left_mem_bar {s t : ℝ} (hs : s ∈ G.points) (hst : s ≤ t) :
@@ -315,7 +318,7 @@ private theorem exists_retract (hs : s ∈ G.points) (hn : ¬ IsZero (W.obj s))
 private def weight (W : PersistenceModule 𝕜) : ℕ :=
   ∑ x ∈ G.points, Module.finrank 𝕜 (W.obj x)
 
-/-- The complement stays constant on the cells, and its dimension drops at least at `s`. -/
+/-- The complement stays constant on the cells, and its dimension drops at least at {lean}`s`. -/
 private theorem complement {U : PersistenceModule 𝕜} (hs : s ∈ G.points) (hst : s ≤ t)
     (hW : IsPFD W) (h : W.IsCriticalSet G.A) (e : W ≅ G.summand 𝕜 s t ⊞ U) :
     IsPFD U ∧ U.IsCriticalSet G.A ∧ G.weight U < G.weight W := by
@@ -363,8 +366,8 @@ private theorem prepend {U : PersistenceModule 𝕜} (hs : s ∈ G.points) (hst 
   exact ⟨⟨Option D.ι, J, fun j ↦ (hJ j).nonempty, fun j ↦ (hJ j).ordConnected, a⟩,
     inferInstanceAs (Finite (Option D.ι)), hJ⟩
 
-/-- A pointwise finite-dimensional persistence module with critical set `G.A` admits a
-finite interval decomposition with all finite endpoints in `G.A`. -/
+/-- A pointwise finite-dimensional persistence module with critical set {lean}`Grid.A G` admits a
+finite interval decomposition with all finite endpoints in {lean}`Grid.A G`. -/
 private theorem decompose (W : PersistenceModule 𝕜) (hW : IsPFD W) (h : W.IsCriticalSet G.A) :
     ∃ D : IntervalDecomposition 𝕜 W, Finite D.ι ∧ ∀ j, (D.I j).IsFiniteTypeBar G.A := by
   have : HasFiniteBiproducts (PersistenceModule 𝕜) := .of_hasFiniteCoproducts
@@ -392,10 +395,10 @@ end PersistenceModule
 
 variable {𝕜 : Type} [DivisionRing 𝕜]
 
-/-- **Finite-type decomposition theorem** (Oudot, Theorem 1.9). Given a finite set `A`
-of allowed critical parameters, a pointwise finite-dimensional module constant up to
-isomorphism between them splits as a finite coproduct of interval modules. The bars are
-`[a, b)`, `[a, ∞)`, `(-∞, b)` or the whole line, with all finite endpoints in `A`. -/
+/-- *Finite-type decomposition theorem* (Oudot, Theorem 1.9). Given a finite set {lean}`A` of
+allowed critical parameters, a pointwise finite-dimensional module constant up to isomorphism
+between them splits as a finite coproduct of interval modules. The bars are $`[a, b)`,
+$`[a, \infty)`, $`(-\infty, b)` or the whole line, with all finite endpoints in {lean}`A`. -/
 public theorem exists_intervalDecomposition_of_isFiniteType (V : PersistenceModule 𝕜)
     (hV : IsPFD V) (A : Finset ℝ) (hA : V.IsCriticalSet A) :
     ∃ D : IntervalDecomposition 𝕜 V, Finite D.ι ∧ ∀ j, (D.I j).IsFiniteTypeBar A := by

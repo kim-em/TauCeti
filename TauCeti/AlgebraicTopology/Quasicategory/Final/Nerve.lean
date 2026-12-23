@@ -10,25 +10,28 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Final
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Comma
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.WeaklyContractible
 import Mathlib.CategoryTheory.Adjunction.Comma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finality for maps of nerves
 
-The undercategory comparison `CategoryTheory.nerve.cosliceIso` and Mathlib's
-`CategoryTheory.nerveAdjunction` identify the fibres tested by `SSet.IsFinal` with nerves
-of structured arrow categories. Weak contractibility implies connectedness. The edge
-description `CategoryTheory.nerve.homEquiv` turns simplicial connectedness of those nerves
-into the zigzag condition for `CategoryTheory.Functor.Final`.
-For a right adjoint the unit provides initial objects in these structured arrow categories,
-so their nerves are contractible.
+The undercategory comparison {name}`CategoryTheory.nerve.cosliceIso` and Mathlib's
+{name}`CategoryTheory.nerveAdjunction` identify the fibres tested by {name}`SSet.IsFinal` with
+nerves of structured arrow categories. Weak contractibility implies connectedness. The edge
+description {name}`CategoryTheory.nerve.homEquiv` turns simplicial connectedness of those nerves
+into the zigzag condition for {name}`CategoryTheory.Functor.Final`. For a right adjoint the unit
+provides initial objects in these structured arrow categories, so their nerves are contractible.
 
-In particular the nerve of the diagonal functor `D ⥤ D × D` is final when `D` has an endofunctor
-`J` with natural transformations to the identity functor, componentwise split epimorphisms, and
-to a constant functor (`CategoryTheory.Functor.isFinal_nerveMap_diag_of_natTrans`).
+In particular the nerve of the diagonal functor $`D \to D \times D` is final when $`D` has an
+endofunctor $`J` with natural transformations to the identity functor, componentwise split
+epimorphisms, and to a constant functor
+({forward}`CategoryTheory.Functor.isFinal_nerveMap_diag_of_natTrans`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Theorem 4.1.3.1.
+* J. Lurie, _Higher Topos Theory_, Theorem 4.1.3.1.
 * Kerodon, §1.2.1, Connected Components of Simplicial Sets (Tag 00G5).
 -/
 
@@ -87,9 +90,9 @@ theorem final_of_isFinal_nerveMap (F : C ⥤ D)
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
-/-- The nerve of the diagonal functor of `D` is final when `D` has an endofunctor `J` with natural
-transformations to the identity functor, componentwise split epimorphisms, and to a constant
-functor. -/
+/-- The nerve of the diagonal functor of {lean}`D` is final when {lean}`D` has an endofunctor
+{lean}`J` with natural transformations to the identity functor, componentwise split epimorphisms,
+and to a constant functor. -/
 theorem isFinal_nerveMap_diag_of_natTrans (J : D ⥤ D) (ι : J ⟶ 𝟭 D) [∀ Y, IsSplitEpi (ι.app Y)]
     {d : D} (τ : J ⟶ (Functor.const D).obj d) : SSet.IsFinal (nerveMap (Functor.diag D)) :=
   (Functor.isFinal_nerveMap_iff _).2 fun x ↦ J.isWeaklyContractible_nerve_structuredArrow_diag ι τ x

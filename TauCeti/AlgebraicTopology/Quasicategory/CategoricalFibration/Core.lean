@@ -8,30 +8,35 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalFibration
 public import TauCeti.AlgebraicTopology.Quasicategory.Isom
 public import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.KanComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical fibrations, cores and restriction of functors
 
-Let `p : X ⟶ Y` be a categorical fibration over a quasicategory. The induced map of cores
-`X.core ⟶ Y.core` is a Kan fibration: inner horns lift because `p` is an inner fibration, the
-horns `Λ[n + 2, 0]` by the relative form of Joyal's theorem on special outer horns, and the horn
-`Λ[1, 0]` because equivalences lift along `p`.
+Let $`p : X \longrightarrow Y` be a categorical fibration over a quasicategory. The induced map of
+cores $`\operatorname{core}(X) \longrightarrow \operatorname{core}(Y)` is a Kan fibration: inner
+horns lift because $`p` is an inner fibration, the horns $`\Lambda[n + 2, 0]` by the relative form
+of Joyal's theorem on special outer horns, and the horn $`\Lambda[1, 0]` because equivalences lift
+along $`p`.
 
-The basic example is restriction of functors. For a monomorphism `i : K ⟶ L` and a quasicategory
-`E`, restriction `Fun(L, E) ⟶ Fun(K, E)` is a categorical fibration: a natural equivalence out of
-the restriction of a functor on `L` extends to a natural equivalence of functors on `L`.
+The basic example is restriction of functors. For a monomorphism $`i : K \longrightarrow L` and a
+quasicategory $`E`, restriction $`\operatorname{Fun}(L, E) \longrightarrow \operatorname{Fun}(K, E)`
+is a categorical fibration: a natural equivalence out of the restriction of a functor on $`L`
+extends to a natural equivalence of functors on $`L`.
 
 ## Main results
 
-* `SSet.CategoricalFibration.fibration_core_map`: a categorical fibration over a quasicategory
-  induces a Kan fibration of cores.
-* `SSet.categoricalFibration_pre_app`: restriction of functors to a quasicategory along a
+* {forward}`SSet.CategoricalFibration.fibration_core_map`: a categorical fibration over a
+  quasicategory induces a Kan fibration of cores.
+* {forward}`SSet.categoricalFibration_pre_app`: restriction of functors to a quasicategory along a
   monomorphism is a categorical fibration.
 
 ## References
 
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002).
-* J. Lurie, *Kerodon*, Sections 4.4.3 and 4.4.5.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002).
+* J. Lurie, _Kerodon_, Sections 4.4.3 and 4.4.5.
 -/
 
 public section
@@ -49,9 +54,9 @@ variable {X Y : SSet.{u}}
 
 namespace CategoricalFibration
 
-/-- A lifting problem of a horn inclusion against the map of cores induced by `p` has a solution
-when the underlying lifting problem against `p` does and the horn inclusion lifts against the
-inclusion of the core. -/
+/-- A lifting problem of a horn inclusion against the map of cores induced by {lean}`p` has a
+solution when the underlying lifting problem against {lean}`p` does and the horn inclusion lifts
+against the inclusion of the core. -/
 private lemma hasLift_core_map {n : ℕ} {i : Fin (n + 1)} (p : X ⟶ Y)
     [HasLiftingProperty Λ[n, i].ι X.core.ι] {a : (Λ[n, i] : SSet) ⟶ X.core} {b : Δ[n] ⟶ Y.core}
     (sq : CommSq a Λ[n, i].ι (core.map p) b)
@@ -63,7 +68,7 @@ private lemma hasLift_core_map {n : ℕ} {i : Fin (n + 1)} (p : X ⟶ Y)
   refine ⟨⟨{ l := sq₂.lift, fac_left := sq₂.fac_left, fac_right := ?_ }⟩⟩
   rw [← cancel_mono Y.core.ι, Category.assoc, core.map_ι, sq₂.fac_right_assoc, sq₁.fac_right]
 
-/-- The horn `Λ[1, 0]` lifts along the map of cores induced by a categorical fibration, since
+/-- The horn $`\Lambda[1, 0]` lifts along the map of cores induced by a categorical fibration, since
 equivalences lift with prescribed source. -/
 private lemma hasLiftingProperty_horn_one_zero_core_map (p : X ⟶ Y) [CategoricalFibration p] :
     HasLiftingProperty Λ[1, 0].ι (core.map p) where
@@ -91,7 +96,7 @@ private lemma hasLiftingProperty_horn_one_zero_core_map (p : X ⟶ Y) [Categoric
         yonedaEquiv_symm_comp, hpe']
       exact yonedaEquiv.symm_apply_apply _
 
-/-- **A categorical fibration over a quasicategory induces a Kan fibration of cores.** -/
+/-- *A categorical fibration over a quasicategory induces a Kan fibration of cores.* -/
 instance fibration_core_map [Quasicategory Y] (p : X ⟶ Y) [CategoricalFibration p] :
     Fibration (core.map p) :=
   have := quasicategory_of_innerFibration p
@@ -114,8 +119,8 @@ instance fibration_core_map [Quasicategory Y] (p : X ⟶ Y) [CategoricalFibratio
 
 end CategoricalFibration
 
-/-- **Restriction of functors to a quasicategory along a monomorphism is a categorical
-fibration.** -/
+/-- *Restriction of functors to a quasicategory along a monomorphism is a categorical
+fibration.* -/
 instance categoricalFibration_pre_app {K L : SSet.{u}} (i : K ⟶ L) [Mono i] (E : SSet.{u})
     [Quasicategory E] : CategoricalFibration ((pre i).app E) where
   mem := mem_innerFibrations _

@@ -10,66 +10,77 @@ public import TauCeti.AlgebraicTopology.Homotopy.Relative.BasepointChange
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Exact
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Group
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Hurewicz map
 
-For a based pair `X = (X, A, a₀)` and a coefficient object `R` of an abelian category with
+For a based pair $`X = (X, A, a_0)` and a coefficient object $`R` of an abelian category with
 coproducts, this file constructs the relative Hurewicz map
 
-`TauCeti.RelHomotopyGroup.hurewicz R n : π_{n+1}(X, A, a₀) → (R ⟶ Hₙ₊₁(X, A; R))`
+{forward}`TauCeti.RelHomotopyGroup.hurewicz`
+$`R\ n : \pi_{n+1}(X, A, a_0) \to (R \longrightarrow H_{n+1}(X, A; R))`
 
-on the relative homotopy sets `TauCeti.RelHomotopyGroup (Fin n) X`, in every degree `n + 1 ≥ 1`.
-A relative cube `p : I × Iⁿ → X` sends the face `{0} × Iⁿ` into `A` and the rest of the boundary
-to `a₀ ∈ A`. Read on `Iⁿ⁺¹` through `z ↦ (z 0, Fin.tail z)`, so that the first coordinate is the
-distinguished direction, it is therefore a map of pairs `(Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, A)`
-(`TauCeti.RelGenLoop.toCubeBoundaryPairHom`). The relative Hurewicz class of `p` is the image under
-this map of the generator of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R) ≅ R`
-(`TauCeti.singularHomologyCubeBoundaryPairIso`), the generator that also defines the absolute
-Hurewicz map `HomotopyGroup.hurewicz`. With `C = ModuleCat ℤ` and `R = ℤ`, evaluating at `1` gives
-the classical map `π_{n+1}(X, A, a₀) → Hₙ₊₁(X, A; ℤ)`, `[p] ↦ p_*[Iⁿ⁺¹]`.
+on the relative homotopy sets {forward_lean}`TauCeti.RelHomotopyGroup (Fin n) X`, in every degree
+$`n + 1 \ge 1`. A relative cube $`p : I \times I^n \to X` sends the face $`\{0\} \times I^n` into
+$`A` and the rest of the boundary to $`a_0 \in A`. Read on $`I^{n+1}` through
+{forward_lean (ns := TauCeti)}`fun z : Fin (n + 1) → unitInterval => (z 0, Fin.tail z)`, so that the
+first coordinate is the distinguished direction, it is therefore a map of pairs
+$`(I^{n+1}, \partial I^{n+1}) \longrightarrow (X, A)`
+({forward}`TauCeti.RelGenLoop.toCubeBoundaryPairHom`). The relative Hurewicz class of $`p` is the
+image under this map of the generator of $`H_{n+1}(I^{n+1}, \partial I^{n+1}; R) \cong R`
+({name}`TauCeti.singularHomologyCubeBoundaryPairIso`), the generator that also defines the absolute
+Hurewicz map {name}`HomotopyGroup.hurewicz`. With {forward_lean}`C = ModuleCat ℤ` and
+$`R = \mathbb{Z}`, evaluating at $`1` gives the classical map
+$`\pi_{n+1}(X, A, a_0) \to H_{n+1}(X, A; \mathbb{Z})`, $`[p] \mapsto p_*[I^{n+1}]`.
 
 A homotopy through relative cubes is a homotopy of maps of pairs, so the class only depends on the
 relative homotopy class. The map is natural in morphisms of based pairs and sends the distinguished
 class to zero. It extends the absolute Hurewicz map: regarding an absolute class of
-`π_{n+1}(X, a₀)` as a relative class and then applying the relative Hurewicz map agrees with
-applying the absolute Hurewicz map and then the quotient map `Hₙ₊₁(X; R) ⟶ Hₙ₊₁(X, A; R)`
-(`TauCeti.RelHomotopyGroup.hurewicz_ofHomotopyGroup`). The absolute Hurewicz map is defined on
-classes modelled on `I^(Fin (n + 1))`, while `TauCeti.RelHomotopyGroup.ofHomotopyGroup` takes
-classes modelled on `I^(Option (Fin n))`; the two are matched by `finSuccEquiv n`, which sends the
-first coordinate to the distinguished coordinate `none`.
+$`\pi_{n+1}(X, a_0)` as a relative class and then applying the relative Hurewicz map agrees with
+applying the absolute Hurewicz map and then the quotient map
+$`H_{n+1}(X; R) \longrightarrow H_{n+1}(X, A; R)`
+({forward}`TauCeti.RelHomotopyGroup.hurewicz_ofHomotopyGroup`). The absolute Hurewicz map is defined
+on classes modelled on $`I^{\operatorname{Fin}(n + 1)}`, while
+{name}`TauCeti.RelHomotopyGroup.ofHomotopyGroup` takes classes modelled on
+$`I^{\operatorname{Option}(\operatorname{Fin}(n))}`; the two are matched by
+{forward_lean}`finSuccEquiv n`, which sends the first coordinate to the distinguished coordinate
+{name}`none`.
 
-In degrees `n + 2 ≥ 2`, where `π_{n+2}(X, A, a₀)` is a group, the relative Hurewicz map is a
-homomorphism (`TauCeti.RelHomotopyGroup.hurewicz_mul`). The product `[q] * [p]` is represented by
-a concatenation of `p` and `q` along a direction of `Iⁿ⁺¹` other than the distinguished one, with
-a slab between them sent to `a₀`, and the pinch identity
-`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add`, which also gives additivity of the absolute
-Hurewicz map, splits its relative Hurewicz class into those of `p` and `q`.
+In degrees $`n + 2 \ge 2`, where $`\pi_{n+2}(X, A, a_0)` is a group, the relative Hurewicz map is a
+homomorphism ({forward}`TauCeti.RelHomotopyGroup.hurewicz_mul`). The product $`[q] \cdot [p]` is
+represented by a concatenation of $`p` and $`q` along a direction of $`I^{n+1}` other than the
+distinguished one, with a slab between them sent to $`a_0`, and the pinch identity
+{name}`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add`, which also gives additivity of the
+absolute Hurewicz map, splits its relative Hurewicz class into those of $`p` and $`q`.
 
 ## Main declarations
 
-* `TauCeti.singularHomologyMap_cubeBoundaryPairHom_eq`: maps `(I × Iⁿ, ∂(I × Iⁿ)) → (X, A)`
-  homotopic through maps of pairs induce the same map `Hₖ(Iⁿ⁺¹, ∂Iⁿ⁺¹; R) ⟶ Hₖ(X, A; R)`.
-* `TauCeti.RelGenLoop.toCubeBoundaryPairHom`: a relative cube as a map of pairs
-  `(Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, A)`.
-* `TauCeti.RelGenLoop.hurewicz`: the relative Hurewicz class of a relative cube.
-* `TauCeti.RelHomotopyGroup.hurewicz`: the relative Hurewicz map on relative homotopy classes,
-  natural by `TauCeti.RelHomotopyGroup.hurewicz_map`.
-* `TauCeti.RelHomotopyGroup.hurewicz_ofHomotopyGroup`: compatibility with the absolute Hurewicz
-  map.
-* `TauCeti.RelHomotopyGroup.hurewicz_mul`, `TauCeti.RelHomotopyGroup.hurewiczHom`: the relative
-  Hurewicz map is a homomorphism from `π_{n+2}(X, A, a₀)`, written additively, to the group of
-  morphisms `R ⟶ Hₙ₊₂(X, A; R)`.
-* `TauCeti.RelHomotopyGroup.hurewicz_transport`: basepoint transport in the subspace preserves
-  the relative Hurewicz class.
-* `TauCeti.RelHomotopyGroup.hurewiczIntHom`: with integer coefficients, the relative Hurewicz
-  homomorphism evaluated at `1`, `π_{n+2}(X, A, a₀) → Hₙ₊₂(X, A; ℤ)`.
+* {forward}`TauCeti.singularHomologyMap_cubeBoundaryPairHom_eq`: maps
+  $`(I \times I^n, \partial(I \times I^n)) \to (X, A)` homotopic through maps of pairs induce the
+  same map $`H_k(I^{n+1}, \partial I^{n+1}; R) \longrightarrow H_k(X, A; R)`.
+* {forward}`TauCeti.RelGenLoop.toCubeBoundaryPairHom`: a relative cube as a map of pairs
+  $`(I^{n+1}, \partial I^{n+1}) \longrightarrow (X, A)`.
+* {forward}`TauCeti.RelGenLoop.hurewicz`: the relative Hurewicz class of a relative cube.
+* {forward}`TauCeti.RelHomotopyGroup.hurewicz`: the relative Hurewicz map on relative homotopy
+  classes, natural by {forward}`TauCeti.RelHomotopyGroup.hurewicz_map`.
+* {forward}`TauCeti.RelHomotopyGroup.hurewicz_ofHomotopyGroup`: compatibility with the absolute
+  Hurewicz map.
+* {forward}`TauCeti.RelHomotopyGroup.hurewicz_mul`, {forward}`TauCeti.RelHomotopyGroup.hurewiczHom`:
+  the relative Hurewicz map is a homomorphism from $`\pi_{n+2}(X, A, a_0)`, written additively, to
+  the group of morphisms $`R \longrightarrow H_{n+2}(X, A; R)`.
+* {forward}`TauCeti.RelHomotopyGroup.hurewicz_transport`: basepoint transport in the subspace
+  preserves the relative Hurewicz class.
+* {forward}`TauCeti.RelHomotopyGroup.hurewiczIntHom`: with integer coefficients, the relative
+  Hurewicz homomorphism evaluated at $`1`, $`\pi_{n+2}(X, A, a_0) \to H_{n+2}(X, A; \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.2, the Hurewicz maps `πₙ(X, x₀) → Hₙ(X)` and `πₙ(X, A, x₀) → Hₙ(X, A)`, defined by
-  pushing forward a generator of `Hₙ(Dⁿ, ∂Dⁿ)`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.2,
+  the Hurewicz maps $`\pi_n(X, x_0) \to H_n(X)` and $`\pi_n(X, A, x_0) \to H_n(X, A)`, defined by
+  pushing forward a generator of $`H_n(D^n, \partial D^n)`.
 -/
 
 public section
@@ -83,7 +94,7 @@ universe w v u
 
 namespace TauCeti
 
-/-- Split a point of `Iⁿ⁺¹` into its first coordinate and the remaining ones. -/
+/-- Split a point of $`I^{n+1}` into its first coordinate and the remaining ones. -/
 private def cubeSplit (n : ℕ) : C(ULift.{w} (I^(Fin (n + 1))), I × (I^(Fin n))) :=
   (cubeSplitHomeomorph n).toContinuousMap.comp ⟨ULift.down, continuous_uliftDown⟩
 
@@ -92,7 +103,7 @@ private lemma cubeSplit_apply {n : ℕ} (z : ULift.{w} (I^(Fin (n + 1)))) :
     cubeSplit n z = (z.down 0, Fin.tail z.down) :=
   cubeSplitHomeomorph_apply z.down
 
-/-- `cubeSplit` sends the boundary of `Iⁿ⁺¹` to the boundary of `I × Iⁿ`. -/
+/-- {name}`cubeSplit` sends the boundary of $`I^{n+1}` to the boundary of $`I \times I^n`. -/
 private lemma cubeSplit_mem_prodBoundary {n : ℕ} {z : ULift.{w} (I^(Fin (n + 1)))}
     (hz : z.down ∈ Cube.boundary (Fin (n + 1))) : cubeSplit n z ∈ Cube.prodBoundary (Fin n) :=
   cubeSplitHomeomorph_mem_prodBoundary_iff.2 hz
@@ -112,8 +123,8 @@ theorem apply_mem_range_of_mem_boundary (p : RelGenLoop (Fin n) X) {z : I^(Fin (
   · rw [apply_of_mem_boundary p _ h]
     exact Set.mem_range_self _
 
-/-- A relative cube, read on `Iⁿ⁺¹` through `cubeSplitHomeomorph`, sends the boundary of the cube
-into the subspace. -/
+/-- A relative cube, read on $`I^{n+1}` through {name}`cubeSplitHomeomorph`, sends the boundary of
+the cube into the subspace. -/
 theorem mapsTo_comp_cubeSplitHomeomorph (p : RelGenLoop (Fin n) X) :
     Set.MapsTo ((p : C(I × (I^(Fin n)), X.pair.fst)).comp
         (cubeSplitHomeomorph n).toContinuousMap)
@@ -121,8 +132,8 @@ theorem mapsTo_comp_cubeSplitHomeomorph (p : RelGenLoop (Fin n) X) :
   rw [ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap, cubeSplitHomeomorph_apply]
   exact apply_mem_range_of_mem_boundary p hz
 
-/-- A relative cube `p : I × Iⁿ → X`, read on `Iⁿ⁺¹` with the first coordinate as the distinguished
-direction, as a map of pairs `(Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, A)`. -/
+/-- A relative cube $`p : I \times I^n \to X`, read on $`I^{n+1}` with the first coordinate as the
+distinguished direction, as a map of pairs $`(I^{n+1}, \partial I^{n+1}) \longrightarrow (X, A)`. -/
 def toCubeBoundaryPairHom (p : RelGenLoop (Fin n) X) : cubeBoundaryPair.{w} (n + 1) ⟶ X.pair :=
   cubeBoundaryPairHom _ (mapsTo_comp_cubeSplitHomeomorph p)
 
@@ -138,9 +149,10 @@ lemma toCubeBoundaryPairHom_fst_apply (p : RelGenLoop (Fin n) X)
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- **Maps of pairs out of the cube that are homotopic through maps of pairs induce the same map
-on relative homology**: if `g₀, g₁ : (I × Iⁿ, ∂(I × Iⁿ)) → (X, A)` are homotopic through maps of
-pairs, then so are the maps of pairs `(Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, A)` they induce. -/
+/-- *Maps of pairs out of the cube that are homotopic through maps of pairs induce the same map on
+relative homology*: if $`g_0, g_1 : (I \times I^n, \partial(I \times I^n)) \to (X, A)` are homotopic
+through maps of pairs, then so are the maps of pairs
+$`(I^{n+1}, \partial I^{n+1}) \longrightarrow (X, A)` they induce. -/
 theorem _root_.TauCeti.singularHomologyMap_cubeBoundaryPairHom_eq {P : TopPair.{w}}
     {g₀ g₁ : C(I × (I^(Fin n)), P.fst)}
     (h : g₀.HomotopicWith g₁ fun f ↦ Set.MapsTo f (Cube.prodBoundary (Fin n)) (Set.range P.map))
@@ -172,8 +184,8 @@ theorem _root_.TauCeti.singularHomologyMap_cubeBoundaryPairHom_eq {P : TopPair.{
         ext x
         exact (TopPair.map_liftSnd G hG (TopCat.I.homeomorph x.2, x.1)).symm } R k
 
-/-- **Homotopic relative cubes induce the same map on relative homology**: a homotopy through
-relative cubes is a homotopy of the maps of pairs `(Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, A)`. -/
+/-- *Homotopic relative cubes induce the same map on relative homology*: a homotopy through relative
+cubes is a homotopy of the maps of pairs $`(I^{n+1}, \partial I^{n+1}) \longrightarrow (X, A)`. -/
 theorem singularHomologyMap_toCubeBoundaryPairHom_eq {p q : RelGenLoop (Fin n) X}
     (h : Homotopic p q) (k : ℕ) :
     TopPair.singularHomologyMap (toCubeBoundaryPairHom p) R k =
@@ -185,9 +197,10 @@ lemma toCubeBoundaryPairHom_map (f : X ⟶ Y) (p : RelGenLoop (Fin n) X) :
     toCubeBoundaryPairHom (map f p) = toCubeBoundaryPairHom p ≫ f.toTopPairHom :=
   TopPair.hom_ext_of_fst _ (by ext z; simp [TopPair.Hom.fst_comp, map_apply])
 
-/-- **The relative Hurewicz class of a relative cube** `p : I × Iⁿ → X`: the image of the generator
-`TauCeti.singularHomologyCubeBoundaryPairIso` of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R)` under the map of pairs
-`p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, A)`. -/
+/-- *The relative Hurewicz class of a relative cube* $`p : I \times I^n \to X`: the image of the
+generator {name}`TauCeti.singularHomologyCubeBoundaryPairIso` of
+$`H_{n+1}(I^{n+1}, \partial I^{n+1}; R)` under the map of pairs
+$`p : (I^{n+1}, \partial I^{n+1}) \longrightarrow (X, A)`. -/
 def hurewicz (p : RelGenLoop (Fin n) X) : R ⟶ X.pair.singularHomology R (n + 1) :=
   (singularHomologyCubeBoundaryPairIso R (n + 1)).inv ≫
     TopPair.singularHomologyMap (toCubeBoundaryPairHom p) R (n + 1)
@@ -213,9 +226,9 @@ theorem hurewicz_eq_of_homotopic {p q : RelGenLoop (Fin n) X} (h : Homotopic p q
     hurewicz R p = hurewicz R q := by
   exact hurewicz_eq_of_homotopicWith R h.homotopicWith
 
-/-- **Naturality of the relative Hurewicz class**: for a morphism of based pairs `f`, the relative
-Hurewicz class of `f ∘ p` is the image of that of `p` under
-`f_* : Hₙ₊₁(X, A; R) ⟶ Hₙ₊₁(Y, B; R)`. -/
+/-- *Naturality of the relative Hurewicz class*: for a morphism of based pairs {lean}`f`, the
+relative Hurewicz class of $`f \circ p` is the image of that of {lean}`p` under
+$`f_* : H_{n+1}(X, A; R) \longrightarrow H_{n+1}(Y, B; R)`. -/
 theorem hurewicz_map (f : X ⟶ Y) (p : RelGenLoop (Fin n) X) :
     hurewicz R (map f p) =
       hurewicz R p ≫ TopPair.singularHomologyMap f.toTopPairHom R (n + 1) := by
@@ -232,13 +245,13 @@ theorem hurewicz_eq_zero_of_mem_range (p : RelGenLoop (Fin n) X)
 
 /-! ### Additivity -/
 
-/-- The concatenation of `p`, the constant cube and `q` along the direction `i` of `Iⁿ`: `p` is run
-on `tᵢ ≤ 1/4`, the slab `1/4 ≤ tᵢ ≤ 1/2` goes to the base point, and `q` is run on `tᵢ ≥ 1/2`. It
-represents the product `[q] * [p]`. -/
+/-- The concatenation of {lean}`p`, the constant cube and {lean}`q` along the direction {lean}`i` of
+$`I^n`: {lean}`p` is run on $`t_i \le 1/4`, the slab $`1/4 \le t_i \le 1/2` goes to the base point,
+and {lean}`q` is run on $`t_i \ge 1/2`. It represents the product $`[q] \cdot [p]`. -/
 private def fatTrans (i : Fin n) (p q : RelGenLoop (Fin n) X) : RelGenLoop (Fin n) X :=
   transAt i (transAt i p const) q
 
-/-- The fat concatenation sends the slab `1/4 ≤ tᵢ ≤ 1/2` to the base point. -/
+/-- The fat concatenation sends the slab $`1/4 \le t_i \le 1/2` to the base point. -/
 private lemma fatTrans_apply_of_le_of_le (i : Fin n) (p q : RelGenLoop (Fin n) X) (s : I)
     {t : I^(Fin n)} (h₁ : (1 / 4 : ℝ) ≤ t i) (h₂ : (t i : ℝ) ≤ 1 / 2) :
     fatTrans i p q (s, t) = X.pair.map X.basepoint := by
@@ -252,7 +265,8 @@ private lemma fatTrans_apply_of_le_of_le (i : Fin n) (p q : RelGenLoop (Fin n) X
     exact Set.projIcc_right (h := zero_le_one' ℝ)
   · exact const_apply _
 
-/-- On the first quarter, reparametrised by `tᵢ ↦ tᵢ / 4`, the fat concatenation is `p`. -/
+/-- On the first quarter, reparametrised by $`t_i \mapsto t_i / 4`, the fat concatenation is
+{lean}`p`. -/
 private lemma fatTrans_apply_quarter (i : Fin n) (p q : RelGenLoop (Fin n) X) (s : I)
     (t : I^(Fin n)) :
     fatTrans i p q (s, Function.update t i (Set.projIcc 0 1 zero_le_one (t i / 4))) =
@@ -269,7 +283,8 @@ private lemma fatTrans_apply_quarter (i : Fin n) (p q : RelGenLoop (Fin n) X) (s
     Set.projIcc_of_mem _ h₁, Set.projIcc_of_mem _ h₂, h₃, Set.projIcc_val,
     Function.update_eq_self, hc₁, hc₂, ↓reduceIte]
 
-/-- On the upper half, reparametrised by `tᵢ ↦ (tᵢ + 1) / 2`, the fat concatenation is `q`. -/
+/-- On the upper half, reparametrised by $`t_i \mapsto (t_i + 1) / 2`, the fat concatenation is
+{lean}`q`. -/
 private lemma fatTrans_apply_upperHalf (i : Fin n) (p q : RelGenLoop (Fin n) X) (s : I)
     (t : I^(Fin n)) :
     fatTrans i p q (s, Function.update t i (Set.projIcc 0 1 zero_le_one ((t i + 1) / 2))) =
@@ -291,10 +306,10 @@ private lemma fatTrans_apply_upperHalf (i : Fin n) (p q : RelGenLoop (Fin n) X) 
     have hc : ¬((t i + 1) / 2 : ℝ) ≤ 1 / 2 := by linarith
     simp only [hc, ↓reduceIte]
 
-/-- The relative Hurewicz class of the fat concatenation of `p` and `q` is the sum of their
-relative Hurewicz classes, by the pinch identity
-`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add` along the direction of `Iⁿ⁺¹` that
-corresponds to `i`. -/
+/-- The relative Hurewicz class of the fat concatenation of {lean}`p` and {lean}`q` is the sum of
+their relative Hurewicz classes, by the pinch identity
+{name}`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add` along the direction of $`I^{n+1}` that
+corresponds to {lean}`i`. -/
 private lemma hurewicz_fatTrans (i : Fin n) (p q : RelGenLoop (Fin n) X) :
     hurewicz R (fatTrans i p q) = hurewicz R p + hurewicz R q := by
   have hupd (z : I^(Fin (n + 1))) (v : I) :
@@ -330,9 +345,11 @@ namespace RelHomotopyGroup
 variable {X Y : BasedTopPair.{w}}
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
 
-/-- **The relative Hurewicz map** `π_{n+1}(X, A, a₀) → (R ⟶ Hₙ₊₁(X, A; R))`, sending the class of a
-relative cube `p` to its relative Hurewicz class `TauCeti.RelGenLoop.hurewicz R p`: the image of
-the generator of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R) ≅ R` under `p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, A)`. -/
+/-- *The relative Hurewicz map* $`\pi_{n+1}(X, A, a_0) \to (R \longrightarrow H_{n+1}(X, A; R))`,
+sending the class of a relative cube $`p` to its relative Hurewicz class
+{name}`TauCeti.RelGenLoop.hurewicz` applied to {lean}`R` and $`p`: the image of the generator of
+$`H_{n+1}(I^{n+1}, \partial I^{n+1}; R) \cong R` under
+$`p : (I^{n+1}, \partial I^{n+1}) \longrightarrow (X, A)`. -/
 def hurewicz : RelHomotopyGroup (Fin n) X → (R ⟶ X.pair.singularHomology R (n + 1)) :=
   lift (RelGenLoop.hurewicz R) fun _ _ h ↦ RelGenLoop.hurewicz_eq_of_homotopic R h
 
@@ -340,7 +357,7 @@ def hurewicz : RelHomotopyGroup (Fin n) X → (R ⟶ X.pair.singularHomology R (
 lemma hurewicz_mk (p : RelGenLoop (Fin n) X) : hurewicz R n (mk p) = RelGenLoop.hurewicz R p :=
   lift_mk _ _ p
 
-/-- **Naturality of the relative Hurewicz map** in morphisms of based pairs. -/
+/-- *Naturality of the relative Hurewicz map* in morphisms of based pairs. -/
 theorem hurewicz_map (f : X ⟶ Y) (a : RelHomotopyGroup (Fin n) X) :
     hurewicz R n (map f a) =
       hurewicz R n a ≫ TopPair.singularHomologyMap f.toTopPairHom R (n + 1) := by
@@ -360,7 +377,7 @@ theorem hurewicz_default : hurewicz R n (default : RelHomotopyGroup (Fin n) X) =
 theorem hurewicz_one : hurewicz R (n + 1) (1 : RelHomotopyGroup (Fin (n + 1)) X) = 0 := by
   rw [one_eq_default, hurewicz_default]
 
-/-- **The relative Hurewicz map is additive** in degrees at least two: it sends a product of
+/-- *The relative Hurewicz map is additive* in degrees at least two: it sends a product of
 relative homotopy classes to the sum of their relative Hurewicz classes. -/
 @[simp]
 theorem hurewicz_mul (a b : RelHomotopyGroup (Fin (n + 1)) X) :
@@ -380,9 +397,9 @@ theorem hurewicz_inv (a : RelHomotopyGroup (Fin (n + 1)) X) :
     hurewicz R (n + 1) a⁻¹ = -hurewicz R (n + 1) a :=
   eq_neg_of_add_eq_zero_left (by rw [← hurewicz_mul, inv_mul_cancel, hurewicz_one])
 
-/-- **The relative Hurewicz homomorphism** `π_{n+2}(X, A, a₀) → (R ⟶ Hₙ₊₂(X, A; R))`, from the
-relative homotopy group, written additively, to the group of morphisms from `R` to relative
-singular homology. -/
+/-- *The relative Hurewicz homomorphism*
+$`\pi_{n+2}(X, A, a_0) \to (R \longrightarrow H_{n+2}(X, A; R))`, from the relative homotopy group,
+written additively, to the group of morphisms from {lean}`R` to relative singular homology. -/
 def hurewiczHom :
     Additive (RelHomotopyGroup (Fin (n + 1)) X) →+ (R ⟶ X.pair.singularHomology R (n + 2)) where
   toFun a := hurewicz R (n + 1) a.toMul
@@ -394,9 +411,9 @@ lemma hurewiczHom_apply (a : Additive (RelHomotopyGroup (Fin (n + 1)) X)) :
     hurewiczHom R n a = hurewicz R (n + 1) a.toMul :=
   (rfl)
 
-/-- **The relative Hurewicz homomorphism with integer coefficients**
-`π_{n+2}(X, A, a₀) → Hₙ₊₂(X, A; ℤ)`, `[p] ↦ p_*[Iⁿ⁺²]`: the relative Hurewicz homomorphism with
-coefficients `ℤ`, evaluated at `1`. -/
+/-- *The relative Hurewicz homomorphism with integer coefficients*
+$`\pi_{n+2}(X, A, a_0) \to H_{n+2}(X, A; \mathbb{Z})`, $`[p] \mapsto p_*[I^{n+2}]`: the relative
+Hurewicz homomorphism with coefficients $`\mathbb{Z}`, evaluated at $`1`. -/
 def hurewiczIntHom (X : BasedTopPair.{0}) (n : ℕ) :
     Additive (RelHomotopyGroup (Fin (n + 1)) X) →+
       ↑(X.pair.singularHomology (ModuleCat.of ℤ ℤ) (n + 2) : ModuleCat ℤ) where
@@ -410,13 +427,13 @@ lemma hurewiczIntHom_apply (X : BasedTopPair.{0}) (n : ℕ)
     hurewiczIntHom X n a = (hurewicz (ModuleCat.of ℤ ℤ) (n + 1) a.toMul).hom 1 :=
   (rfl)
 
-/-- The inclusion of pairs `(X, {a₀}) ⟶ (X, A)` of a based pair. -/
+/-- The inclusion of pairs $`(X, \{a_0\}) \longrightarrow (X, A)` of a based pair. -/
 private def basepointPairHom (X : BasedTopPair.{w}) :
     TopPair.ofSubset ({X.pair.map X.basepoint} : Set (TopCat.of X.pair.fst)) ⟶ X.pair :=
   TopPair.ofHom (𝟙 _) (TopCat.ofHom (ContinuousMap.const _ X.basepoint))
     (by ext z; exact z.property.symm)
 
-/-- The quotient map `Hₖ(X) ⟶ Hₖ(X, A)` factors through `Hₖ(X, {a₀})`. -/
+/-- The quotient map $`H_k(X) \longrightarrow H_k(X, A)` factors through $`H_k(X, \{a_0\})`. -/
 private lemma singularHomologyπ_comp_basepointPairHom (X : BasedTopPair.{w}) (k : ℕ) :
     (TopPair.ofSubset ({X.pair.map X.basepoint} : Set (TopCat.of X.pair.fst))).singularHomologyπ
         R k ≫ TopPair.singularHomologyMap (basepointPairHom X) R k =
@@ -429,8 +446,8 @@ private lemma singularHomologyπ_comp_basepointPairHom (X : BasedTopPair.{w}) (k
   rw [h₁] at h
   exact h.symm.trans (Category.id_comp _)
 
-/-- Read on `Iⁿ⁺¹`, an absolute cube regarded as a relative cube is the absolute cube followed by
-the inclusion `(X, {a₀}) ⟶ (X, A)`. -/
+/-- Read on $`I^{n+1}`, an absolute cube regarded as a relative cube is the absolute cube followed
+by the inclusion $`(X, \{a_0\}) \longrightarrow (X, A)`. -/
 private lemma toCubeBoundaryPairHom_ofGenLoop
     (γ : Ω^ (Option (Fin n)) X.pair.fst (X.pair.map X.basepoint)) :
     RelGenLoop.toCubeBoundaryPairHom (RelGenLoop.ofGenLoop γ) =
@@ -445,10 +462,11 @@ private lemma toCubeBoundaryPairHom_ofGenLoop
   refine congrArg γ (funext fun o ↦ ?_)
   cases o <;> simp [Fin.tail]
 
-/-- **The relative Hurewicz map extends the absolute one**: the relative Hurewicz class of an
-absolute class `a ∈ π_{n+1}(X, a₀)`, regarded as a relative class, is the image of the Hurewicz
-class of `a` under `Hₙ₊₁(X; R) ⟶ Hₙ₊₁(X, A; R)`.  The absolute class is modelled on `Iⁿ⁺¹` and
-the relative class on `I × Iⁿ`, matched by `finSuccEquiv n : Fin (n + 1) ≃ Option (Fin n)`. -/
+/-- *The relative Hurewicz map extends the absolute one*: the relative Hurewicz class of an absolute
+class $`a \in \pi_{n+1}(X, a_0)`, regarded as a relative class, is the image of the Hurewicz class
+of {lean}`a` under $`H_{n+1}(X; R) \longrightarrow H_{n+1}(X, A; R)`. The absolute class is modelled
+on $`I^{n+1}` and the relative class on $`I \times I^n`, matched by
+{lean}`finSuccEquiv n : Fin (n + 1) ≃ Option (Fin n)`. -/
 theorem hurewicz_ofHomotopyGroup
     (a : HomotopyGroup (Option (Fin n)) X.pair.fst (X.pair.map X.basepoint)) :
     hurewicz R n (ofHomotopyGroup a) =

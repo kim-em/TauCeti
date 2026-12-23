@@ -10,22 +10,25 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Leg
 public import TauCeti.AlgebraicTopology.Quasicategory.ZeroVertex
 public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cones over two points and cocones under two points
 
-A pair of vertices `x` and `y` of a simplicial set `C` is a diagram
-`SSet.boundary.descOne x y : ∂Δ[1] ⟶ C`. If `y` is terminal, then a cone over this pair is as good
-as its leg to `x`: the projection from cones over the pair to cones over `x` is a trivial
-fibration (`SSet.slice.rlp_map_ι_one_descOne`), so that cones over the pair with the same leg to
-`x` are isomorphic in the homotopy category of cones (`SSet.slice.nonempty_iso_of_leg_edge_eq`).
-If `x` is terminal as well, then also the projection from cones over the pair to their cone points
-is a trivial fibration (`SSet.slice.rlp_π_descOne`). The dual statements hold for cocones and
-initial vertices.
+A pair of vertices $`x` and $`y` of a simplicial set $`C` is a diagram
+`SSet.boundary.descOne x y : ∂Δ[1] ⟶ C`. If $`y` is terminal, then a cone over this pair is as good
+as its leg to $`x`: the projection from cones over the pair to cones over $`x` is a trivial
+fibration ({forward}`SSet.slice.rlp_map_ι_one_descOne`), so that cones over the pair with the same
+leg to $`x` are isomorphic in the homotopy category of cones
+({forward}`SSet.slice.nonempty_iso_of_leg_edge_eq`). If $`x` is terminal as well, then also the
+projection from cones over the pair to their cone points is a trivial fibration
+({forward}`SSet.slice.rlp_π_descOne`). The dual statements hold for cocones and initial vertices.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.9 and §1.2.12.
+* J. Lurie, _Higher Topos Theory_, §1.2.9 and §1.2.12.
 -/
 
 public section
@@ -42,8 +45,8 @@ variable {C : SSet.{u}} {x y : C _⦋0⦌}
 
 namespace slice
 
-/-- If `y` is terminal, then the projection from cones over the pair `x`, `y` to cones over `x` is
-a trivial fibration. -/
+/-- If {lean}`y` is terminal, then the projection from cones over the pair {lean}`x`, {lean}`y` to
+cones over {lean}`x` is a trivial fibration. -/
 lemma rlp_map_ι_one_descOne (x : C _⦋0⦌) (hy : C.IsTerminalVertex y) :
     (monomorphisms SSet.{u}).rlp (slice.map (p := boundary.descOne x y) (q := yonedaEquiv.symm x)
       (boundary.ι 1) (𝟙 C)
@@ -61,8 +64,8 @@ lemma rlp_map_ι_one_descOne (x : C _⦋0⦌) (hy : C.IsTerminalVertex y) :
     Category.comp_id]
   exact (isTerminalVertex_iff_rlp_monomorphisms_π y).1 hy
 
-/-- If `x` and `y` are terminal, then the projection from cones over the pair `x`, `y` to their
-cone points is a trivial fibration. -/
+/-- If {lean}`x` and {lean}`y` are terminal, then the projection from cones over the pair {lean}`x`,
+{lean}`y` to their cone points is a trivial fibration. -/
 lemma rlp_π_descOne (hx : C.IsTerminalVertex x) (hy : C.IsTerminalVertex y) :
     (monomorphisms SSet.{u}).rlp (slice.π (boundary.descOne x y)) := by
   rw [← Category.comp_id (slice.π _), ← slice.map_π (q := yonedaEquiv.symm x) (boundary.ι 1) (𝟙 C)
@@ -70,8 +73,8 @@ lemma rlp_π_descOne (hx : C.IsTerminalVertex x) (hy : C.IsTerminalVertex y) :
   exact (monomorphisms SSet.{u}).rlp.comp_mem _ _ (rlp_map_ι_one_descOne x hy)
     ((isTerminalVertex_iff_rlp_monomorphisms_π x).1 hx)
 
-/-- If `y` is terminal, then two cones over the pair `x`, `y` with the same leg at `x` are
-isomorphic in the homotopy category of cones. -/
+/-- If {lean}`y` is terminal, then two cones over the pair {lean}`x`, {lean}`y` with the same leg at
+{lean}`x` are isomorphic in the homotopy category of cones. -/
 lemma nonempty_iso_of_leg_edge_eq (hy : C.IsTerminalVertex y)
     {a b : (slice (boundary.descOne x y)) _⦋0⦌}
     (h : (leg a (yonedaEquiv (boundary.ι 1))).edge = (leg b (yonedaEquiv (boundary.ι 1))).edge) :
@@ -91,8 +94,8 @@ end slice
 
 namespace coslice
 
-/-- If `y` is initial, then the projection from cocones under the pair `x`, `y` to cocones under
-`x` is a trivial fibration. -/
+/-- If {lean}`y` is initial, then the projection from cocones under the pair {lean}`x`, {lean}`y` to
+cocones under {lean}`x` is a trivial fibration. -/
 lemma rlp_map_ι_one_descOne (x : C _⦋0⦌) (hy : C.IsInitialVertex y) :
     (monomorphisms SSet.{u}).rlp (coslice.map (p := boundary.descOne x y) (q := yonedaEquiv.symm x)
       (boundary.ι 1) (𝟙 C)
@@ -110,8 +113,8 @@ lemma rlp_map_ι_one_descOne (x : C _⦋0⦌) (hy : C.IsInitialVertex y) :
     Category.comp_id]
   exact (isInitialVertex_iff_rlp_monomorphisms_π y).1 hy
 
-/-- If `x` and `y` are initial, then the projection from cocones under the pair `x`, `y` to their
-cone points is a trivial fibration. -/
+/-- If {lean}`x` and {lean}`y` are initial, then the projection from cocones under the pair
+{lean}`x`, {lean}`y` to their cone points is a trivial fibration. -/
 lemma rlp_π_descOne (hx : C.IsInitialVertex x) (hy : C.IsInitialVertex y) :
     (monomorphisms SSet.{u}).rlp (coslice.π (boundary.descOne x y)) := by
   rw [← Category.comp_id (coslice.π _),
@@ -120,8 +123,8 @@ lemma rlp_π_descOne (hx : C.IsInitialVertex x) (hy : C.IsInitialVertex y) :
   exact (monomorphisms SSet.{u}).rlp.comp_mem _ _ (rlp_map_ι_one_descOne x hy)
     ((isInitialVertex_iff_rlp_monomorphisms_π x).1 hx)
 
-/-- If `y` is initial, then two cocones under the pair `x`, `y` with the same leg at `x` are
-isomorphic in the homotopy category of cocones. -/
+/-- If {lean}`y` is initial, then two cocones under the pair {lean}`x`, {lean}`y` with the same leg
+at {lean}`x` are isomorphic in the homotopy category of cocones. -/
 lemma nonempty_iso_of_leg_edge_eq (hy : C.IsInitialVertex y)
     {a b : (coslice (boundary.descOne x y)) _⦋0⦌}
     (h : (leg a (yonedaEquiv (boundary.ι 1))).edge = (leg b (yonedaEquiv (boundary.ι 1))).edge) :

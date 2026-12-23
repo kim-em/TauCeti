@@ -7,25 +7,29 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.SphereMappingCone.Comp
 public import TauCeti.AlgebraicTopology.HopfInvariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposition and the Hopf invariant
 
-For `f : S²ⁿ⁺³ → Sⁿ⁺²` and a self-map `g` of `S²ⁿ⁺³` of degree `a`, the map
-`TauCeti.sphereMappingConeCompMap f g` from the two-cell complex of `f ∘ g` to that of `f` pulls the
-generator `u` of `Hⁿ⁺²` back to the generator `u'`, and the generator `v` of `H²ⁿ⁺⁴` back to
-`a • v'`. Naturality of the cup product then gives `u' ⌣ u' = H(f) • a • v'`, that is,
-**`H(f ∘ g) = deg g * H(f)`** (`TauCeti.hopfInvariant_comp`). Precomposing with a map of degree
-`-1`, such as a reflection, therefore changes the sign of the Hopf invariant: this corrects the
-orientation of the source sphere.
+For $`f : S^{2n+3} \to S^{n+2}` and a self-map $`g` of $`S^{2n+3}` of degree $`a`, the map
+{name}`TauCeti.sphereMappingConeCompMap` applied to $`f` and $`g` from the two-cell complex of
+$`f \circ g` to that of $`f` pulls the generator $`u` of $`H^{n+2}` back to the generator $`u'`, and
+the generator $`v` of $`H^{2n+4}` back to $`a \cdot v'`. Naturality of the cup product then gives
+$`u' \smile u' = H(f) \cdot a \cdot v'`, that is, *$`H(f \circ g) = \deg g \cdot H(f)`*
+({forward}`TauCeti.hopfInvariant_comp`). Precomposing with a map of degree $`-1`, such as a
+reflection, therefore changes the sign of the Hopf invariant: this corrects the orientation of the
+source sphere.
 
 ## Main declarations
 
-* `TauCeti.hopfInvariant_comp`: `H(f ∘ g) = deg g * H(f)`.
+* {forward}`TauCeti.hopfInvariant_comp`: $`H(f \circ g) = \deg g \cdot H(f)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.B (properties of the Hopf invariant).
 -/
 
@@ -46,9 +50,9 @@ variable {ι : Type} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1 + 1
 
 attribute [local instance 1100] ModuleCat.instLinear
 
-/-- **Precomposition multiplies the Hopf invariant by the degree.** If `g : S²ⁿ⁺³ → S²ⁿ⁺³` has
-degree `a`, that is, acts on `H₂ₙ₊₃(S²ⁿ⁺³; ℤ)` as multiplication by `a`, then
-`H(f ∘ g) = a * H(f)` for every `f : S²ⁿ⁺³ → Sⁿ⁺²`. -/
+/-- *Precomposition multiplies the Hopf invariant by the degree.* If $`g : S^{2n+3} \to S^{2n+3}`
+has degree {lean}`a`, that is, acts on $`H_{2n+3}(S^{2n+3}; \mathbb{Z})` as multiplication by
+{lean}`a`, then $`H(f \circ g) = a \cdot H(f)` for every $`f : S^{2n+3} \to S^{n+2}`. -/
 theorem hopfInvariant_comp {a : ℤ}
     (hg : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) (2 * n + 3)).obj
       (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom g) = a • 𝟙 _) :

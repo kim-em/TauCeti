@@ -8,54 +8,64 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.TerminalVertex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Comma
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Final maps of simplicial sets
 
-A map `f : K ⟶ L` of simplicial sets is *final* (`SSet.IsFinal`) if, for every vertex `y` of `L`,
-the fibre product `K ×_L L_{y/}` of `f` with the projection from the coslice under `y` is weakly
-contractible (`SSet.IsWeaklyContractible`). For `L` a quasicategory, Joyal's Theorem A (HTT
-Theorem 4.1.3.1) identifies these maps with Lurie's cofinal maps (HTT Definition 4.1.1.1), along
-which restriction of cocones is a categorical equivalence (HTT Proposition 4.1.1.8). Neither
-comparison is proved here. What is proved is that final maps into a quasicategory are the right
-anodyne maps followed by trivial fibrations (`SSet.isFinal_iff_exists_rightAnodyneExtensions_comp`,
-in `TauCeti.AlgebraicTopology.Quasicategory.Final.RightAnodyne`), and that restricting a diagram
-along such a map does not change its colimits (`SSet.coslice.isColimit_map_iff_of_isFinal`, in
-`TauCeti.AlgebraicTopology.Quasicategory.Final.Colimit`).
+A map $`f : K \longrightarrow L` of simplicial sets is _final_ ({forward}`SSet.IsFinal`) if, for
+every vertex $`y` of $`L`, the fibre product $`K \times_L L_{y/}` of $`f` with the projection from
+the coslice under $`y` is weakly contractible ({name}`SSet.IsWeaklyContractible`). For $`L` a
+quasicategory, Joyal's Theorem A (HTT Theorem 4.1.3.1) identifies these maps with Lurie's cofinal
+maps (HTT Definition 4.1.1.1), along which restriction of cocones is a categorical equivalence (HTT
+Proposition 4.1.1.8). Neither comparison is proved here. What is proved is that final maps into a
+quasicategory are the right anodyne maps followed by trivial fibrations
+({name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Final.RightAnodyne")}`SSet.isFinal_iff_exists_rightAnodyneExtensions_comp`,
+in {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.Final.RightAnodyne`), and that
+restricting a diagram along such a map does not change its colimits
+({name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Final.Colimit")}`SSet.coslice.isColimit_map_iff_of_isFinal`,
+in {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.Final.Colimit`).
 
 Since weakly contractible simplicial sets are nonempty, a final map is in particular reachable from
-every vertex: for every vertex `y` of `L` there is an edge from `y` to a vertex in the image of `f`
-(`SSet.IsFinal.exists_edge`).
+every vertex: for every vertex $`y` of $`L` there is an edge from $`y` to a vertex in the image of
+$`f` ({forward}`SSet.IsFinal.exists_edge`).
 
-The basic example is the inclusion of a terminal vertex. If `x` is a terminal vertex of `L`, then
-for every vertex `y` the map to the point from the fibre `{x} ×_L L_{y/}`, the left mapping space
-from `y` to `x`, is a trivial fibration (`SSet.IsTerminalVertex.rlp_monomorphisms_comma_const`),
-so that this fibre is a contractible Kan complex. Indeed, a map from `∂Δ[n]` to the fibre is a map
-`Δ[0] ⋆ ∂Δ[n] ⟶ L` sending the cone point to `y` and `∂Δ[n]` to `x`. It glues with the constant
-map at `x` on `Δ[n]` to a map from `(∂Δ[0] ⋆ Δ[n]) ∪ (Δ[0] ⋆ ∂Δ[n]) ≅ ∂Δ[n + 1]`
-(`SSet.join.preimage_unionJoin_boundary_boundary`) whose last vertex is `x`, and terminality
-extends it to `Δ[n + 1] ≅ Δ[0] ⋆ Δ[n]`. Hence the inclusion of a terminal vertex is final
-(`SSet.IsTerminalVertex.isFinal_const`); for instance the inclusion of the vertex `n` into `Δ[n]`
-is final (`SSet.stdSimplex.isFinal_const_last`). The inclusion of the vertex `0` into `Δ[1]` is not
-(`SSet.stdSimplex.not_isFinal_const_zero`): there is no edge from `1` to `0`, so the fibre over
-the vertex `1` is empty.
+The basic example is the inclusion of a terminal vertex. If $`x` is a terminal vertex of $`L`, then
+for every vertex $`y` the map to the point from the fibre $`\{x\} \times_L L_{y/}`, the left mapping
+space from $`y` to $`x`, is a trivial fibration
+({forward}`SSet.IsTerminalVertex.rlp_monomorphisms_comma_const`), so that this fibre is a
+contractible Kan complex. Indeed, a map from $`\partial\Delta[n]` to the fibre is a map
+$`\Delta[0] \star \partial\Delta[n] \longrightarrow L` sending the cone point to $`y` and
+$`\partial\Delta[n]` to $`x`. It glues with the constant map at $`x` on $`\Delta[n]` to a map from
+$`(\partial\Delta[0] \star \Delta[n]) \cup (\Delta[0] \star \partial\Delta[n]) \cong \partial\Delta[n + 1]`
+({name}`SSet.join.preimage_unionJoin_boundary_boundary`) whose last vertex is $`x`, and terminality
+extends it to $`\Delta[n + 1] \cong \Delta[0] \star \Delta[n]`. Hence the inclusion of a terminal
+vertex is final ({forward}`SSet.IsTerminalVertex.isFinal_const`); for instance the inclusion of the
+vertex $`n` into $`\Delta[n]` is final ({forward}`SSet.stdSimplex.isFinal_const_last`). The
+inclusion of the vertex $`0` into $`\Delta[1]` is not
+({forward}`SSet.stdSimplex.not_isFinal_const_zero`): there is no edge from $`1` to $`0`, so the
+fibre over the vertex $`1` is empty.
 
 ## Main declarations
 
-* `SSet.IsFinal f`: the map `f` is final.
-* `SSet.IsFinal.exists_edge`: every vertex has an edge to a vertex in the image of a final map.
-* `SSet.IsTerminalVertex.rlp_monomorphisms_comma_const`,
-  `SSet.IsTerminalVertex.isWeaklyContractible_comma_const`: the map to the point from a left
-  mapping space into a terminal vertex is a trivial fibration, so this space is weakly
+* {forward_lean}`SSet.IsFinal f`: the map $`f` is final.
+* {forward}`SSet.IsFinal.exists_edge`: every vertex has an edge to a vertex in the image of a final
+  map.
+* {forward}`SSet.IsTerminalVertex.rlp_monomorphisms_comma_const`,
+  {forward}`SSet.IsTerminalVertex.isWeaklyContractible_comma_const`: the map to the point from a
+  left mapping space into a terminal vertex is a trivial fibration, so this space is weakly
   contractible.
-* `SSet.IsTerminalVertex.isFinal_const`: the inclusion of a terminal vertex is final.
-* `SSet.stdSimplex.isFinal_const_last`, `SSet.stdSimplex.not_isFinal_const_zero`: the inclusion of
-  the last vertex of `Δ[n]` is final, and that of the vertex `0` of `Δ[1]` is not.
+* {forward}`SSet.IsTerminalVertex.isFinal_const`: the inclusion of a terminal vertex is final.
+* {forward}`SSet.stdSimplex.isFinal_const_last`, {forward}`SSet.stdSimplex.not_isFinal_const_zero`:
+  the inclusion of the last vertex of $`\Delta[n]` is final, and that of the vertex $`0` of
+  $`\Delta[1]` is not.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 4.1.1.1, Proposition 4.1.1.8 and Theorem 4.1.3.1.
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002), §4.
+* J. Lurie, _Higher Topos Theory_, Definition 4.1.1.1, Proposition 4.1.1.8 and Theorem 4.1.3.1.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002), §4.
 -/
 
 public section
@@ -68,21 +78,21 @@ namespace SSet
 
 variable {K L : SSet.{u}}
 
-/-- A map `f : K ⟶ L` of simplicial sets is *final* if, for every vertex `y` of `L`, the fibre
-product `K ×_L L_{y/}` of `f` with the projection from the coslice under `y` is weakly
-contractible. -/
+/-- A map $`f : K \longrightarrow L` of simplicial sets is _final_ if, for every vertex $`y` of
+{lean}`L`, the fibre product $`K \times_L L_{y/}` of {lean}`f` with the projection from the coslice
+under $`y` is weakly contractible. -/
 def IsFinal (f : K ⟶ L) : Prop :=
   ∀ y : L _⦋0⦌, IsWeaklyContractible (comma f y)
 
-/-- Unfolding `SSet.IsFinal`: `f` is final when all fibres `K ×_L L_{y/}` are weakly
-contractible. -/
+/-- Unfolding {name}`SSet.IsFinal`: {lean}`f` is final when all fibres $`K \times_L L_{y/}` are
+weakly contractible. -/
 lemma isFinal_iff (f : K ⟶ L) :
     IsFinal f ↔ ∀ y : L _⦋0⦌, IsWeaklyContractible (comma f y) :=
   Iff.rfl
 
-/-- For a final map `f : K ⟶ L`, every vertex `y` of `L` has an edge to a vertex in the image of
-`f`: the fibre `K ×_L L_{y/}` is nonempty, and its vertices are the edges from `y` to vertices
-`f k`. -/
+/-- For a final map $`f : K \longrightarrow L`, every vertex {lean}`y` of {lean}`L` has an edge to a
+vertex in the image of {lean}`f`: the fibre $`K \times_L L_{y/}` is nonempty, and its vertices are
+the edges from {lean}`y` to vertices $`f(k)`. -/
 lemma IsFinal.exists_edge {f : K ⟶ L} (hf : IsFinal f) (y : L _⦋0⦌) :
     ∃ k : K _⦋0⦌, Nonempty (L.Edge y (f.app _ k)) := by
   have := hf y
@@ -102,8 +112,9 @@ namespace IsTerminalVertex
 
 variable {x : L _⦋0⦌}
 
-/-- A map `Δ[0] ⋆ ∂Δ[n] ⟶ L` sending `∂Δ[n]` to a terminal vertex `x` extends to a map
-`Δ[0] ⋆ Δ[n] ⟶ L` sending `Δ[n]` to `x`. -/
+/-- A map $`\Delta[0] \star \partial\Delta[n] \longrightarrow L` sending $`\partial\Delta[n]` to a
+terminal vertex {lean}`x` extends to a map $`\Delta[0] \star \Delta[n] \longrightarrow L` sending
+$`\Delta[n]` to {lean}`x`. -/
 private lemma exists_extension (hx : L.IsTerminalVertex x) {n : ℕ} (τ : join Δ[0] ∂Δ[n] ⟶ L)
     (hτ : join.inr _ _ ≫ τ = const x) :
     ∃ σ : join Δ[0] Δ[n] ⟶ L, join.map (𝟙 _) ∂Δ[n].ι ≫ σ = τ ∧ join.inr _ _ ≫ σ = const x := by
@@ -139,9 +150,11 @@ private lemma exists_extension (hx : L.IsTerminalVertex x) {n : ℕ} (τ : join 
 variable (hx : L.IsTerminalVertex x) (y : L _⦋0⦌)
 include hx
 
-/-- The map to the point from the left mapping space `{x} ×_L L_{y/}` into a terminal vertex `x`
-has the right lifting property with respect to all monomorphisms: a map `Δ[0] ⋆ ∂Δ[n] ⟶ L` sending
-the cone point to `y` and `∂Δ[n]` to `x` extends to `Δ[0] ⋆ Δ[n]`, still sending `Δ[n]` to `x`. -/
+/-- The map to the point from the left mapping space $`\{x\} \times_L L_{y/}` into a terminal vertex
+{lean}`x` has the right lifting property with respect to all monomorphisms: a map
+$`\Delta[0] \star \partial\Delta[n] \longrightarrow L` sending the cone point to {lean}`y` and
+$`\partial\Delta[n]` to {lean}`x` extends to $`\Delta[0] \star \Delta[n]`, still sending
+$`\Delta[n]` to {lean}`x`. -/
 lemma rlp_monomorphisms_comma_const :
     (monomorphisms SSet.{u}).rlp (stdSimplex.isTerminalObj₀.from
       (comma (const x : Δ[0] ⟶ L) y)) := by
@@ -163,15 +176,15 @@ lemma rlp_monomorphisms_comma_const :
   rw [Subtype.ext_iff, coslice.pullbackConstHomEquiv_comp_coe, Equiv.apply_symm_apply]
   exact hσ
 
-/-- The left mapping space `{x} ×_L L_{y/}` from any vertex `y` to a terminal vertex `x` is weakly
-contractible. -/
+/-- The left mapping space $`\{x\} \times_L L_{y/}` from any vertex {lean}`y` to a terminal vertex
+{lean}`x` is weakly contractible. -/
 lemma isWeaklyContractible_comma_const :
     IsWeaklyContractible (comma (const x : Δ[0] ⟶ L) y) :=
   ((rlp_monomorphisms_iff_kanComplex_and_isWeaklyContractible_of_isTerminal
     stdSimplex.isTerminalObj₀ _).1 (hx.rlp_monomorphisms_comma_const y)).2
 
 omit y in
-/-- The inclusion `Δ[0] ⟶ L` of a terminal vertex is final. -/
+/-- The inclusion $`\Delta[0] \longrightarrow L` of a terminal vertex is final. -/
 lemma isFinal_const : IsFinal (const x : Δ[0] ⟶ L) :=
   hx.isWeaklyContractible_comma_const
 
@@ -179,13 +192,14 @@ end IsTerminalVertex
 
 namespace stdSimplex
 
-/-- The inclusion of the last vertex `n` into `Δ[n]` is final, since that vertex is terminal. -/
+/-- The inclusion of the last vertex {lean}`n` into $`\Delta[n]` is final, since that vertex is
+terminal. -/
 lemma isFinal_const_last (n : ℕ) :
     IsFinal (SSet.const (obj₀Equiv.symm (Fin.last n)) : Δ[0] ⟶ (Δ[n] : SSet.{u})) :=
   (isTerminalVertex_last n).isFinal_const
 
-/-- The inclusion of the vertex `0` into `Δ[1]` is not final: there is no edge from the vertex `1`
-to the vertex `0`. -/
+/-- The inclusion of the vertex $`0` into $`\Delta[1]` is not final: there is no edge from the
+vertex $`1` to the vertex $`0`. -/
 lemma not_isFinal_const_zero :
     ¬ IsFinal (SSet.const (obj₀Equiv.symm 0) : Δ[0] ⟶ (Δ[1] : SSet.{u})) := by
   intro h

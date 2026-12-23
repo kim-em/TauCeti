@@ -9,34 +9,39 @@ public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence
 public import TauCeti.AlgebraicTopology.Quasicategory.Product
 import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.CategoricalEquivalence
 import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Segal condition along a family of edges
 
-Let `p : X ⟶ S` be an inner fibration and `e i : s ⟶ r i` a family of edges of `S` with a common
-source. The Segal condition along the family asks for coCartesian transports along the `e i`
-whose product `X_s ⟶ ∏ᵢ X_{r i}` is a categorical equivalence. It does not depend on the choice of
-the transports and is stable under base change.
+Let $`p : X \longrightarrow S` be an inner fibration and $`e i : s \longrightarrow r i` a family of
+edges of $`S` with a common source. The Segal condition along the family asks for coCartesian
+transports along the $`e i` whose product $`X_s \longrightarrow \prod_i X_{r i}` is a categorical
+equivalence. It does not depend on the choice of the transports and is stable under base change.
 
-For the family of inert projections `⟨n⟩ ⟶ ⟨1⟩` of finite pointed sets it is the Segal condition of
-symmetric monoidal quasicategories. For the inert morphisms from an object of an `∞`-operad to its
-colors it is the condition on a coCartesian fibration of `∞`-operads.
+For the family of inert projections $`\langle n\rangle \longrightarrow \langle1\rangle` of finite
+pointed sets it is the Segal condition of symmetric monoidal quasicategories. For the inert
+morphisms from an object of an $`\infty`-operad to its colors it is the condition on a coCartesian
+fibration of $`\infty`-operads.
 
 ## Main definitions
 
-* `SSet.IsSegalAlong p e`: the Segal condition on `p` along the family of edges `e`.
+* {forward}`SSet.IsSegalAlong` applied to $`p` and $`e`: the Segal condition on $`p` along the
+  family of edges $`e`.
 
 ## Main results
 
-* `SSet.IsSegalAlong.isCategoricalEquivalence_piFunctor`: every choice of transports gives a
-  categorical equivalence.
-* `SSet.isSegalAlong_iff_isCategoricalEquivalence_piFunctor`: for a fixed choice of transports,
-  the Segal condition holds exactly when their product is a categorical equivalence.
-* `SSet.IsSegalAlong.of_isPullback`: stability under base change.
+* {forward}`SSet.IsSegalAlong.isCategoricalEquivalence_piFunctor`: every choice of transports gives
+  a categorical equivalence.
+* {forward}`SSet.isSegalAlong_iff_isCategoricalEquivalence_piFunctor`: for a fixed choice of
+  transports, the Segal condition holds exactly when their product is a categorical equivalence.
+* {forward}`SSet.IsSegalAlong.of_isPullback`: stability under base change.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 2.0.0.7 and Proposition 2.1.2.12.
+* J. Lurie, _Higher Algebra_, Definition 2.0.0.7 and Proposition 2.1.2.12.
 -/
 
 public section
@@ -51,9 +56,9 @@ open CoCartesianTransport (piFunctor)
 
 variable {X S : SSet.{u}} {ι : Type v} {s : S _⦋0⦌}
 
-/-- The Segal condition on an inner fibration `p : X ⟶ S` along a family of edges `e i : s ⟶ r i`
-with a common source: there are coCartesian transports along the `e i` whose product
-`X_s ⟶ ∏ᵢ X_{r i}` is a categorical equivalence. -/
+/-- The Segal condition on an inner fibration $`p : X \longrightarrow S` along a family of edges
+$`e i : s \longrightarrow r i` with a common source: there are coCartesian transports along the
+$`e i` whose product $`X_s \longrightarrow \prod_i X_{r i}` is a categorical equivalence. -/
 def IsSegalAlong (p : X ⟶ S) [InnerFibration p] {r : ι → S _⦋0⦌} (e : ∀ i, Edge s (r i))
     [HasProduct fun i ↦ (fiber p (r i) : SSet)] : Prop :=
   ∃ T : ∀ i, CoCartesianTransport p (e i),
@@ -81,8 +86,8 @@ theorem IsSegalAlong.isCategoricalEquivalence_piFunctor {p : X ⟶ S} [InnerFibr
   obtain ⟨α, hα⟩ := CoCartesianTransport.exists_isEquivalence_piFunctor T' T
   exact hT'.of_isEquivalence α hα
 
-/-- For any choice `T` of coCartesian transports along the family, the Segal condition holds
-exactly when the product of `T` is a categorical equivalence. -/
+/-- For any choice {lean}`T` of coCartesian transports along the family, the Segal condition holds
+exactly when the product of {lean}`T` is a categorical equivalence. -/
 theorem isSegalAlong_iff_isCategoricalEquivalence_piFunctor {p : X ⟶ S} [InnerFibration p]
     {r : ι → S _⦋0⦌} {e : ∀ i, Edge s (r i)} [HasProduct fun i ↦ (fiber p (r i) : SSet)]
     (T : ∀ i, CoCartesianTransport p (e i)) :
@@ -91,7 +96,7 @@ theorem isSegalAlong_iff_isCategoricalEquivalence_piFunctor {p : X ⟶ S} [Inner
       (ObjectProperty.homMk (piFunctor T)) :=
   ⟨fun h ↦ h.isCategoricalEquivalence_piFunctor T, fun h ↦ ⟨T, h⟩⟩
 
-/-- The Segal condition along a family of edges only depends on their underlying `1`-simplices. -/
+/-- The Segal condition along a family of edges only depends on their underlying $`1`-simplices. -/
 lemma IsSegalAlong.of_edge_eq {p : X ⟶ S} [InnerFibration p] {r r' : ι → S _⦋0⦌}
     {e : ∀ i, Edge s (r i)} {e' : ∀ i, Edge s (r' i)}
     [HasProduct fun i ↦ (fiber p (r i) : SSet)] [HasProduct fun i ↦ (fiber p (r' i) : SSet)]

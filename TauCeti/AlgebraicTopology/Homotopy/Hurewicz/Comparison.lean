@@ -9,45 +9,52 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Isomorphism
 public import TauCeti.AlgebraicTopology.Singular.Coefficients.ULift
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
 public import TauCeti.AlgebraicTopology.Singular.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical Hurewicz equivalence in singular homology
 
-For an `(n + 1)`-connected pointed space, the cubical Hurewicz homomorphism in degree `n + 2`
-is an additive equivalence.  The natural chain-homotopy equivalence between simplicial and
-normalized cubical singular chains transports this to an equivalence with ordinary singular
-homology (`HomotopyGroup.cubicalHurewiczSingularHomologyAddEquiv` in `Type 0`, and
-`HomotopyGroup.cubicalHurewiczSingularHomologyUliftAddEquiv` in an arbitrary universe `u` through
-`TopCat.singularHomologyUliftAddEquiv`).
+For an $`(n + 1)`-connected pointed space, the cubical Hurewicz homomorphism in degree $`n + 2` is
+an additive equivalence. The natural chain-homotopy equivalence between simplicial and normalized
+cubical singular chains transports this to an equivalence with ordinary singular homology
+({forward}`HomotopyGroup.cubicalHurewiczSingularHomologyAddEquiv` in {lean}`Type 0`, and
+{forward}`HomotopyGroup.cubicalHurewiczSingularHomologyUliftAddEquiv` in an arbitrary universe $`u`
+through {name}`TopCat.singularHomologyUliftAddEquiv`).
 
 The resulting equivalences are natural in based maps; so is the transported cubical Hurewicz map
 itself, with no connectivity hypothesis
-(`HomotopyGroup.singularCubicalHomologyIso_inv_cubicalHurewiczHom_naturality`).  They supply the
-degree-`n + 2` singular homology isomorphism, while
-`TauCeti.isZero_singularHomologyFunctor_of_subsingleton_homotopyGroup`,
-`TauCeti.isZero_singularHomologyFunctor_ulift_of_subsingleton_homotopyGroup`,
-`TauCeti.isZero_reducedSingularHomologyFunctor_of_subsingleton_homotopyGroup`, and
-`TauCeti.isZero_reducedSingularHomologyFunctor_ulift_of_subsingleton_homotopyGroup` supply the
-lower-degree singular and reduced homology vanishing in every universe.  The comparison here
-retains the cubical Hurewicz map as its forward description.  The independently defined
-relative-fundamental-class map `HomotopyGroup.hurewiczHom` agrees with it up to a universal sign
-(`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`,
-`HomotopyGroup.exists_hurewicz_ulift_eq_units_smul_cubicalHurewicz`), which gives the Hurewicz
-theorem for `hurewiczHom` (`HomotopyGroup.hurewiczAddEquiv`,
-`HomotopyGroup.hurewiczUliftAddEquiv`).
+({forward}`HomotopyGroup.singularCubicalHomologyIso_inv_cubicalHurewiczHom_naturality`). They supply
+the degree-$`n + 2` singular homology isomorphism, while
+{name}`TauCeti.isZero_singularHomologyFunctor_of_subsingleton_homotopyGroup`,
+{forward}`TauCeti.isZero_singularHomologyFunctor_ulift_of_subsingleton_homotopyGroup`,
+{forward}`TauCeti.isZero_reducedSingularHomologyFunctor_of_subsingleton_homotopyGroup`, and
+{forward}`TauCeti.isZero_reducedSingularHomologyFunctor_ulift_of_subsingleton_homotopyGroup` supply
+the lower-degree singular and reduced homology vanishing in every universe. The comparison here
+retains the cubical Hurewicz map as its forward description. The independently defined
+relative-fundamental-class map
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Hurewicz")}`HomotopyGroup.hurewiczHom`
+agrees with it up to a universal sign
+({name (scope := "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute")}`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`,
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute")}`HomotopyGroup.exists_hurewicz_ulift_eq_units_smul_cubicalHurewicz`),
+which gives the Hurewicz theorem for
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Hurewicz")}`HomotopyGroup.hurewiczHom`
+({name (scope := "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute")}`HomotopyGroup.hurewiczAddEquiv`,
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute")}`HomotopyGroup.hurewiczUliftAddEquiv`).
 
 The inductive Hurewicz criteria
-`TauCeti.subsingleton_homotopyGroup_of_isZero_homology_singularChains`,
-`TauCeti.subsingleton_homotopyGroup_of_isZero_singularHomologyFunctor_ulift_of_le`, and
-`TauCeti.subsingleton_homotopyGroup_of_isZero_singularHomologyFunctor_ulift` show that a simply
-connected space in any universe whose integral singular homology vanishes in degrees at least two
-(up to `k`, or in every degree) has trivial homotopy groups in that range.
+{forward}`TauCeti.subsingleton_homotopyGroup_of_isZero_homology_singularChains`,
+{forward}`TauCeti.subsingleton_homotopyGroup_of_isZero_singularHomologyFunctor_ulift_of_le`, and
+{forward}`TauCeti.subsingleton_homotopyGroup_of_isZero_singularHomologyFunctor_ulift` show that a
+simply connected space in any universe whose integral singular homology vanishes in degrees at least
+two (up to $`k`, or in every degree) has trivial homotopy groups in that range.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407--447.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 4.32.
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407--447.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 4.32.
 -/
 
 public section
@@ -68,10 +75,10 @@ section Small
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   {x : X} {y : Y} {n : ℕ}
 
-/-- **The cubical Hurewicz equivalence with ordinary singular homology.** If
-`πₖ(X, x)` is trivial for every `k < n + 2`, then `πₙ₊₂(X, x)` is additively equivalent to
-degree-`n + 2` singular homology with integer coefficients.  Its forward map is the cubical
-Hurewicz homomorphism followed by the inverse cubical--simplicial homology comparison. -/
+/-- *The cubical Hurewicz equivalence with ordinary singular homology.* If $`\pi_k(X, x)` is trivial
+for every $`k < n + 2`, then $`\pi_{n+2}(X, x)` is additively equivalent to degree-$`n + 2` singular
+homology with integer coefficients. Its forward map is the cubical Hurewicz homomorphism followed by
+the inverse cubical--simplicial homology comparison. -/
 def cubicalHurewiczSingularHomologyAddEquiv
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x)) :
     Additive (HomotopyGroup (Fin (n + 2)) X x) ≃+
@@ -95,8 +102,8 @@ theorem cubicalHurewiczSingularHomologyAddEquiv_apply
 end Small
 
 /-- The cubical Hurewicz class, transported to singular homology through the inverse
-cubical--simplicial comparison, is natural in based maps, for coefficients in any ring `k` in the
-same universe as the spaces. No connectivity hypothesis is needed. -/
+cubical--simplicial comparison, is natural in based maps, for coefficients in any ring {lean}`k` in
+the same universe as the spaces. No connectivity hypothesis is needed. -/
 theorem singularCubicalHomologyIso_inv_cubicalHurewiczHom_naturality {X Y : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y} {n : ℕ} (k : Type u) [Ring k]
     (f : C(X, Y)) (hf : f x = y) (a : Additive (HomotopyGroup (Fin (n + 1)) X x)) :
@@ -137,12 +144,12 @@ section Universe
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y} {n : ℕ}
 
-/-- **The cubical Hurewicz equivalence with ordinary singular homology in an arbitrary universe.**
-If `πₖ(X, x)` is trivial for every `k < n + 2`, then `πₙ₊₂(X, x)` is additively equivalent to
-degree-`n + 2` singular homology with universe-lifted integer coefficients
-`ModuleCat.of ℤ (ULift.{u} ℤ)`. Its forward map is the cubical Hurewicz homomorphism over
-`ULift.{u} ℤ`, transported through the inverse cubical--simplicial comparison and
-`(TopCat.singularHomologyUliftAddEquiv ℤ (n + 2)).symm`. -/
+/-- *The cubical Hurewicz equivalence with ordinary singular homology in an arbitrary universe.* If
+$`\pi_k(X, x)` is trivial for every $`k < n + 2`, then $`\pi_{n+2}(X, x)` is additively equivalent
+to degree-$`n + 2` singular homology with universe-lifted integer coefficients
+{lean}`ModuleCat.of ℤ (ULift.{u} ℤ)`. Its forward map is the cubical Hurewicz homomorphism over
+{lean}`ULift.{u} ℤ`, transported through the inverse cubical--simplicial comparison and
+{lean}`((TopCat.of X).singularHomologyUliftAddEquiv.{u, 0} ℤ (n + 2)).symm`. -/
 def cubicalHurewiczSingularHomologyUliftAddEquiv
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x)) :
     Additive (HomotopyGroup (Fin (n + 2)) X x) ≃+
@@ -153,7 +160,8 @@ def cubicalHurewiczSingularHomologyUliftAddEquiv
         (n + 2)).symm.toLinearEquiv.toAddEquiv).trans
     ((TopCat.of X).singularHomologyUliftAddEquiv.{u, 0} ℤ (n + 2)).symm
 
-/-- Explicit forward evaluation of `HomotopyGroup.cubicalHurewiczSingularHomologyUliftAddEquiv`. -/
+/-- Explicit forward evaluation of
+{name}`HomotopyGroup.cubicalHurewiczSingularHomologyUliftAddEquiv`. -/
 @[simp]
 theorem cubicalHurewiczSingularHomologyUliftAddEquiv_apply
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x))
@@ -166,8 +174,8 @@ theorem cubicalHurewiczSingularHomologyUliftAddEquiv_apply
     cubicalHurewiczUliftAddEquiv_apply]
   rfl
 
-/-- `HomotopyGroup.cubicalHurewiczSingularHomologyUliftAddEquiv` is natural in based maps between
-spaces in universe `u` satisfying the connectivity hypothesis. -/
+/-- {name}`HomotopyGroup.cubicalHurewiczSingularHomologyUliftAddEquiv` is natural in based maps
+between spaces in universe $`u` satisfying the connectivity hypothesis. -/
 theorem cubicalHurewiczSingularHomologyUliftAddEquiv_naturality
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x))
     (hY : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) Y y))
@@ -191,9 +199,10 @@ namespace TauCeti
 
 open HomotopyGroup
 
-/-- **The singular homology with lifted ring coefficients of an `(n - 1)`-connected space vanishes
-in the positive degrees below `n`.** For any ring `R : Type v` and space `X : TopCat.{max v u}`
-with `πₖ(X, x)` trivial for every `k < n`, `Hₘ(X; ULift.{u} R) = 0` for `0 < m < n`. -/
+/-- *The singular homology with lifted ring coefficients of an $`(n - 1)`-connected space vanishes
+in the positive degrees below {lean}`n`.* For any ring {lean}`R : Type v` and space
+{lean}`X : TopCat.{max v u}` with $`\pi_k(X, x)` trivial for every $`k < n`,
+$`H_m(X; \operatorname{ULift}_u(R)) = 0` for $`0 < m < n`. -/
 theorem isZero_singularHomologyFunctor_ulift_of_subsingleton_homotopyGroup
     {X : TopCat.{max v u}} {n : ℕ} {x : X}
     (hX : ∀ k < n, Subsingleton (HomotopyGroup (Fin k) X x))
@@ -217,9 +226,9 @@ private lemma isZero_reducedSingularHomologyFunctor_of_isZero_pos {C : Type*}
   | succ m =>
     exact (hpos (m + 1) m.succ_ne_zero hm).of_iso ((reducedSingularHomologySuccIso A m).app X)
 
-/-- **The reduced singular homology of an `(n - 1)`-connected space vanishes below `n`.** If
-`πₖ(X, x)` is trivial for every `k < n`, then `H~ₘ(X; R) = 0` for every `m < n` and ring
-`R : Type u`. -/
+/-- *The reduced singular homology of an $`(n - 1)`-connected space vanishes below {lean}`n`.* If
+$`\pi_k(X, x)` is trivial for every $`k < n`, then $`\tilde{H}_m(X; R) = 0` for every $`m < n` and
+ring {lean}`R : Type u`. -/
 theorem isZero_reducedSingularHomologyFunctor_of_subsingleton_homotopyGroup
     {X : TopCat.{u}} {n : ℕ} {x : X}
     (hX : ∀ k < n, Subsingleton (HomotopyGroup (Fin k) X x))
@@ -228,12 +237,12 @@ theorem isZero_reducedSingularHomologyFunctor_of_subsingleton_homotopyGroup
   isZero_reducedSingularHomologyFunctor_of_isZero_pos hX (ModuleCat.of R R)
     (fun _ ↦ isZero_singularHomologyFunctor_of_subsingleton_homotopyGroup hX R) hm
 
-/-- **The reduced singular homology with lifted ring coefficients of an `(n - 1)`-connected space
-vanishes below `n` in every universe.** For any ring `R : Type v` and space
-`X : TopCat.{max v u}` with `πₖ(X, x)` trivial for every `k < n`,
-`H~ₘ(X; ModuleCat.of R (ULift.{u} R)) = 0` for every `m < n`. When `R = ℤ`, this states that an
-`(n - 1)`-connected pointed space in any universe `u` has vanishing reduced integral homology below
-`n`. -/
+/-- *The reduced singular homology with lifted ring coefficients of an $`(n - 1)`-connected space
+vanishes below {lean}`n` in every universe.* For any ring {lean}`R : Type v` and space
+{lean}`X : TopCat.{max v u}` with $`\pi_k(X, x)` trivial for every $`k < n`,
+$`\tilde{H}_m(X; M) = 0` with coefficients $`M =` {lean}`ModuleCat.of R (ULift.{u} R)` for every
+$`m < n`. When $`R = \mathbb{Z}`, this states that an $`(n - 1)`-connected pointed space in any
+universe $`u` has vanishing reduced integral homology below {lean}`n`. -/
 theorem isZero_reducedSingularHomologyFunctor_ulift_of_subsingleton_homotopyGroup
     {X : TopCat.{max v u}} {n : ℕ} {x : X}
     (hX : ∀ k < n, Subsingleton (HomotopyGroup (Fin k) X x))
@@ -242,9 +251,9 @@ theorem isZero_reducedSingularHomologyFunctor_ulift_of_subsingleton_homotopyGrou
   isZero_reducedSingularHomologyFunctor_of_isZero_pos hX (ModuleCat.of R (ULift.{u} R))
     (fun _ ↦ isZero_singularHomologyFunctor_ulift_of_subsingleton_homotopyGroup hX R) hm
 
-/-- **Inductive Hurewicz vanishing criterion (singular homology).** If `X` is path connected with
-trivial `π_ 1 X x` and its integral singular homology vanishes in every degree `n + 2`, then all
-homotopy groups `π_ k X x` are trivial. -/
+/-- *Inductive Hurewicz vanishing criterion (singular homology).* If {lean}`X` is path connected
+with trivial {lean}`π_ 1 X x` and its integral singular homology vanishes in every degree $`n + 2`,
+then all homotopy groups {lean}`π_ k X x` are trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_homology_singularChains
     {X : Type} [TopologicalSpace X] (x : X)
     [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]
@@ -253,9 +262,10 @@ theorem subsingleton_homotopyGroup_of_isZero_homology_singularChains
   subsingleton_homotopyGroup_of_isZero_homology_normalizedCubicalChainComplex x
     (fun n ↦ (hH n).of_iso (singularCubicalHomologyIso ℤ (TopCat.of X) (n + 2)).symm) k
 
-/-- **Inductive Hurewicz vanishing criterion up to `k` (singular chains over `ULift.{u} ℤ`).** If
-`X : Type u` is path connected with trivial `π_ 1 X x` and the homology of
-`singularChains (ULift.{u} ℤ)` vanishes in every degree `n + 2 ≤ k`, then `π_ k X x` is trivial. -/
+/-- *Inductive Hurewicz vanishing criterion up to {lean}`k` (singular chains over
+{lean}`ULift.{u} ℤ`).* If {lean}`X : Type u` is path connected with trivial {lean}`π_ 1 X x` and the
+homology of {lean}`singularChains (ULift.{u} ℤ)` vanishes in every degree $`n + 2 \le k`, then
+{lean}`π_ k X x` is trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_homology_singularChains_ulift_of_le
     {X : Type u} [TopologicalSpace X] (x : X) [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]
     {k : ℕ}
@@ -266,19 +276,20 @@ theorem subsingleton_homotopyGroup_of_isZero_homology_singularChains_ulift_of_le
     fun n hn ↦ (hH n hn).of_iso
       (singularCubicalHomologyIso (ULift.{u} ℤ) (TopCat.of X) (n + 2)).symm
 
-/-- **Inductive Hurewicz vanishing criterion (singular chains over `ULift.{u} ℤ`).** If
-`X : Type u` is path connected with trivial `π_ 1 X x` and the homology of
-`singularChains (ULift.{u} ℤ)` vanishes in every degree `n + 2`, then all homotopy groups
-`π_ k X x` are trivial. -/
+/-- *Inductive Hurewicz vanishing criterion (singular chains over {lean}`ULift.{u} ℤ`).* If
+{lean}`X : Type u` is path connected with trivial {lean}`π_ 1 X x` and the homology of
+{lean}`singularChains (ULift.{u} ℤ)` vanishes in every degree $`n + 2`, then all homotopy groups
+{lean}`π_ k X x` are trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_homology_singularChains_ulift
     {X : Type u} [TopologicalSpace X] (x : X) [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]
     (hH : ∀ n : ℕ, IsZero (((singularChains (ULift.{u} ℤ)).obj (TopCat.of X)).homology (n + 2)))
     (k : ℕ) : Subsingleton (π_ k X x) :=
   subsingleton_homotopyGroup_of_isZero_homology_singularChains_ulift_of_le x fun n _ ↦ hH n
 
-/-- **Inductive Hurewicz vanishing criterion up to `k` (integral singular homology, arbitrary
-universe).** If `X : Type u` is path connected with trivial `π_ 1 X x` and its integral singular
-homology `H_{n+2}(X; ULift.{u} ℤ)` vanishes whenever `n + 2 ≤ k`, then `π_ k X x` is trivial. -/
+/-- *Inductive Hurewicz vanishing criterion up to {lean}`k` (integral singular homology, arbitrary
+universe).* If {lean}`X : Type u` is path connected with trivial {lean}`π_ 1 X x` and its integral
+singular homology $`H_{n+2}(X; \operatorname{ULift}_u(\mathbb{Z}))` vanishes whenever
+$`n + 2 \le k`, then {lean}`π_ k X x` is trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_singularHomologyFunctor_ulift_of_le
     {X : Type u} [TopologicalSpace X] (x : X) [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]
     {k : ℕ}
@@ -289,10 +300,10 @@ theorem subsingleton_homotopyGroup_of_isZero_singularHomologyFunctor_ulift_of_le
   subsingleton_homotopyGroup_of_isZero_homology_singularChains_ulift_of_le x
     fun n hn ↦ ((TopCat.of X).isZero_singularHomology_ulift_iff.{u, 0} ℤ (n + 2)).mp (hH n hn)
 
-/-- **Inductive Hurewicz vanishing criterion (integral singular homology, arbitrary universe).** If
-`X : Type u` is path connected with trivial `π_ 1 X x` and its integral singular homology
-`H_{n+2}(X; ULift.{u} ℤ)` vanishes in every degree `n + 2`, then all homotopy groups `π_ k X x` are
-trivial. -/
+/-- *Inductive Hurewicz vanishing criterion (integral singular homology, arbitrary universe).* If
+{lean}`X : Type u` is path connected with trivial {lean}`π_ 1 X x` and its integral singular
+homology $`H_{n+2}(X; \operatorname{ULift}_u(\mathbb{Z}))` vanishes in every degree $`n + 2`, then
+all homotopy groups {lean}`π_ k X x` are trivial. -/
 theorem subsingleton_homotopyGroup_of_isZero_singularHomologyFunctor_ulift
     {X : Type u} [TopologicalSpace X] (x : X) [PathConnectedSpace X] [Subsingleton (π_ 1 X x)]
     (hH : ∀ n : ℕ,

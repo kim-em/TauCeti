@@ -8,51 +8,60 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.HornFilling
 public import TauCeti.AlgebraicTopology.Quasicategory.PointwiseEquivalence
 public import TauCeti.AlgebraicTopology.Quasicategory.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of coCartesian lifts and of coCartesian transports
 
-Let `p : X ⟶ S` be a map of simplicial sets. An edge `f : x ⟶ y` of `X` is `p`-coCartesian when
-the map of coslices `X_{f/} ⟶ X_{x/} ×_{S_{p x/}} S_{p f/}` is a trivial fibration. Through the
-pushout-join description of outer horns, this says that horns `Λ[n + 2, 0] ⟶ X` whose initial
-edge is `f` can be filled over every `(n + 2)`-simplex of `S` (HTT Remark 2.4.1.4,
-`SSet.Edge.IsCoCartesian.exists_lift_horn_zero`). This file deduces that coCartesian lifts of an
-edge, and the functors of fibers associated to an edge, are unique up to equivalence.
+Let $`p : X \longrightarrow S` be a map of simplicial sets. An edge $`f : x \longrightarrow y` of
+$`X` is $`p`-coCartesian when the map of coslices
+$`X_{f/} \longrightarrow X_{x/} \times_{S_{p(x)/}} S_{p(f)/}` is a trivial fibration. Through the
+pushout-join description of outer horns, this says that horns $`\Lambda[n + 2, 0] \longrightarrow X`
+whose initial edge is $`f` can be filled over every $`(n + 2)`-simplex of $`S` (HTT Remark 2.4.1.4,
+{name}`SSet.Edge.IsCoCartesian.exists_lift_horn_zero`). This file deduces that coCartesian lifts of
+an edge, and the functors of fibers associated to an edge, are unique up to equivalence.
 
-* Two coCartesian edges `f : x ⟶ y` and `f' : x ⟶ y'` over the same edge `e : s ⟶ t` of `S` are
-  joined by an equivalence `y ⟶ y'` of the fiber `X_t`. Filling a horn `Λ[2, 0]` factors `f'`
-  through `f`, and filling horns `Λ[3, 0]` shows that the factor is invertible.
-* For an inner fibration `p`, two coCartesian transports along `e`
-  (`SSet.CoCartesianTransport`) are joined by an equivalence of the functor quasicategory
-  `Fun(X_s, X_t)`. Their homotopies form a family of horns `Λ[2, 0]` parametrized by `X_s`. Such a
-  family is filled by the relative, parametrized form of horn filling along coCartesian edges
-  (`SSet.exists_lift_ihomOver_pre_horn_zero`), whose case over a point is the parametrized form
-  of Joyal's theorem (`SSet.Quasicategory.exists_lift_pre_horn_zero`). The components of the
-  resulting natural transformation are equivalences by the first point.
+* Two coCartesian edges $`f : x \longrightarrow y` and $`f' : x \longrightarrow y'` over the same
+  edge $`e : s \longrightarrow t` of $`S` are joined by an equivalence $`y \longrightarrow y'` of
+  the fiber $`X_t`. Filling a horn $`\Lambda[2, 0]` factors $`f'` through $`f`, and filling horns
+  $`\Lambda[3, 0]` shows that the factor is invertible.
+* For an inner fibration $`p`, two coCartesian transports along $`e`
+  ({name}`SSet.CoCartesianTransport`) are joined by an equivalence of the functor quasicategory
+  $`\operatorname{Fun}(X_s, X_t)`. Their homotopies form a family of horns $`\Lambda[2, 0]`
+  parametrized by $`X_s`. Such a family is filled by the relative, parametrized form of horn filling
+  along coCartesian edges ({name}`SSet.exists_lift_ihomOver_pre_horn_zero`), whose case over a point
+  is the parametrized form of Joyal's theorem
+  ({name}`SSet.Quasicategory.exists_lift_pre_horn_zero`). The components of the resulting natural
+  transformation are equivalences by the first point.
 
 In particular the functors of fibers associated to the inert projections, through which the Segal
-condition `SSet.IsSegal` is stated, are unique up to equivalence.
+condition
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.SymmetricMonoidal")}`SSet.IsSegal` is
+stated, are unique up to equivalence.
 
 ## Main results
 
-* `SSet.Edge.IsCoCartesian.isEquivalence_of_compStruct`: if two coCartesian edges `f` and `f'`
-  with the same source are related by a `2`-simplex `f' = f ≫ g` lying over a degenerate
-  `2`-simplex, then `g` is an equivalence of the fiber.
-* `SSet.Edge.IsCoCartesian.exists_isEquivalence`: **uniqueness of coCartesian lifts**, two
+* {forward}`SSet.Edge.IsCoCartesian.isEquivalence_of_compStruct`: if two coCartesian edges $`f` and
+  $`f'` with the same source are related by a $`2`-simplex $`f' = f \gg g` lying over a degenerate
+  $`2`-simplex, then $`g` is an equivalence of the fiber.
+* {forward}`SSet.Edge.IsCoCartesian.exists_isEquivalence`: *uniqueness of coCartesian lifts*, two
   coCartesian edges with the same source over the same edge are joined by an equivalence of the
   fiber.
-* `SSet.CoCartesianTransport.exists_isEquivalence`: **uniqueness of coCartesian transports**, two
-  coCartesian transports along an edge are equivalent in the functor quasicategory of the fibers.
-* `SSet.CoCartesianTransport.exists_isEquivalence_piFunctor`: the maps to the product of target
-  fibers given by two choices of a family of transports are equivalent in the functor
+* {forward}`SSet.CoCartesianTransport.exists_isEquivalence`: *uniqueness of coCartesian transports*,
+  two coCartesian transports along an edge are equivalent in the functor quasicategory of the
+  fibers.
+* {forward}`SSet.CoCartesianTransport.exists_isEquivalence_piFunctor`: the maps to the product of
+  target fibers given by two choices of a family of transports are equivalent in the functor
   quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §2.4.1, Remark 2.4.1.4 and Propositions 2.4.1.5 and 2.4.1.7
+* J. Lurie, _Higher Topos Theory_, §2.4.1, Remark 2.4.1.4 and Propositions 2.4.1.5 and 2.4.1.7
   (in the dual form of Remark 2.4.1.9), and §2.4.2 for the functors associated to an edge.
-* J. Lurie, *Kerodon*, proof of Theorem 4.4.4.4 (the parametrized horn filling).
-* S. Moss, *Another approach to the Kan-Quillen model structure*, J. Homotopy Relat. Struct. 15
+* J. Lurie, _Kerodon_, proof of Theorem 4.4.4.4 (the parametrized horn filling).
+* S. Moss, _Another approach to the Kan-Quillen model structure_, J. Homotopy Relat. Struct. 15
   (2020).
 -/
 
@@ -70,10 +79,11 @@ variable {X S : SSet.{u}} {x y : X _⦋0⦌}
 
 variable {p : X ⟶ S}
 
-/-- A `p`-coCartesian edge `f : x ⟶ y` factors every edge `f' : x ⟶ y'` lying over the same edge
-`e` of `S`: there are an edge `g : y ⟶ y'` and a `2`-simplex of `X` exhibiting `f'` as a composite
-of `f` and `g`, lying over the degenerate `2`-simplex `s₁ e` of `S`. In particular `g` lies over
-the identity of the target of `e`. -/
+/-- A {lean}`p`-coCartesian edge $`f : x \longrightarrow y` factors every edge
+$`f' : x \longrightarrow y'` lying over the same edge $`e` of {name}`S`: there are an edge
+$`g : y \longrightarrow y'` and a $`2`-simplex of {lean}`X` exhibiting {lean}`f'` as a composite of
+{lean}`f` and $`g`, lying over the degenerate $`2`-simplex $`s_1 e` of {name}`S`. In particular $`g`
+lies over the identity of the target of $`e`. -/
 lemma IsCoCartesian.exists_compStruct {f : Edge x y} (hf : f.IsCoCartesian p) {y' : X _⦋0⦌}
     (f' : Edge x y') (h : p.app _ f'.edge = p.app _ f.edge) :
     ∃ (g : Edge y y') (c : CompStruct f g f'), p.app _ c.simplex = S.σ 1 (p.app _ f.edge) :=
@@ -82,10 +92,10 @@ lemma IsCoCartesian.exists_compStruct {f : Edge x y} (hf : f.IsCoCartesian p) {y
     ((δ_comp_σ_self_apply (1 : Fin 2) _).trans h.symm)
     fun σ₀ hσ₀ hτ ↦ hf.exists_lift_horn_zero σ₀ hσ₀ _ hτ
 
-/-- Let `f : x ⟶ y` be `p`-coCartesian, and let `c` and `c'` be `2`-simplices exhibiting
-`f' = f ≫ g` and `f = f' ≫ g'`, both lying over the degenerate `2`-simplex `s₁ e` on the image
-`e` of `f`. Then `g ≫ g' = id y`, through a `2`-simplex lying over the degenerate `2`-simplex on
-the image of `y`. -/
+/-- Let $`f : x \longrightarrow y` be {lean}`p`-coCartesian, and let {lean}`c` and {lean}`c'` be
+$`2`-simplices exhibiting $`f' = f \gg g` and $`f = f' \gg g'`, both lying over the degenerate
+$`2`-simplex $`s_1 e` on the image $`e` of {lean}`f`. Then $`g \gg g' = id y`, through a
+$`2`-simplex lying over the degenerate $`2`-simplex on the image of {lean}`y`. -/
 lemma IsCoCartesian.exists_compStruct_id {f : Edge x y} (hf : f.IsCoCartesian p) {y' : X _⦋0⦌}
     {f' : Edge x y'} {g : Edge y y'} {g' : Edge y' y} (c : CompStruct f g f')
     (c' : CompStruct f' g' f) (hc : p.app _ c.simplex = S.σ 1 (p.app _ f.edge))
@@ -101,11 +111,12 @@ lemma IsCoCartesian.exists_compStruct_id {f : Edge x y} (hf : f.IsCoCartesian p)
   refine ⟨d, hd.trans ?_⟩
   rw [δ_zero_σ_one_σ_one, ← δ_naturality_apply, f.tgt_eq]
 
-/-- **CoCartesian lifts are unique up to equivalence: comparison.** Let `f : x ⟶ y` and
-`f' : x ⟶ y'` be `p`-coCartesian edges with targets `y` and `y'` in the fiber of `p` over a vertex
-`t` of `S`, and let `c` be a `2`-simplex of `X` exhibiting `f'` as a composite of `f` and an edge
-`g : y ⟶ y'` of the fiber, lying over the degenerate `2`-simplex `s₁ e` on the image `e` of `f`.
-Then `g` is an equivalence of the fiber (dual of HTT Propositions 2.4.1.5 and 2.4.1.7: `g` is
+/-- *CoCartesian lifts are unique up to equivalence: comparison.* Let $`f : x \longrightarrow y` and
+$`f' : x \longrightarrow y'` be {lean}`p`-coCartesian edges with targets {lean}`y` and {lean}`y'` in
+the fiber of {lean}`p` over a vertex {lean}`t` of {name}`S`, and let {lean}`c` be a $`2`-simplex of
+{lean}`X` exhibiting {lean}`f'` as a composite of {lean}`f` and an edge $`g : y \longrightarrow y'`
+of the fiber, lying over the degenerate $`2`-simplex $`s_1 e` on the image $`e` of {lean}`f`. Then
+{lean}`g` is an equivalence of the fiber (dual of HTT Propositions 2.4.1.5 and 2.4.1.7: {lean}`g` is
 coCartesian, and a coCartesian edge over an identity is an equivalence). -/
 theorem IsCoCartesian.isEquivalence_of_compStruct {t : S _⦋0⦌} {y y' : (fiber p t : SSet) _⦋0⦌}
     {f : Edge x y.val} {f' : Edge x y'.val} (hf : f.IsCoCartesian p) (hf' : f'.IsCoCartesian p)
@@ -134,11 +145,11 @@ theorem IsCoCartesian.isEquivalence_of_compStruct {t : S _⦋0⦌} {y y' : (fibe
     { inv := g', homInvId := d, invHomId := d' }
   exact g.isEquivalence_of_invStruct_map_ι I hd₀ hd₀'
 
-/-- **CoCartesian lifts are unique up to equivalence** (HTT §2.4.1). Two `p`-coCartesian edges
-`f : x ⟶ y` and `f' : x ⟶ y'` with the same source, lying over the same edge `e` of `S`, are
-joined by an equivalence `g : y ⟶ y'` of the fiber of `p` over the target `t` of `e`, together
-with a `2`-simplex of `X` over the degenerate `2`-simplex `s₁ e` exhibiting `f'` as a composite of
-`f` and `g`. -/
+/-- *CoCartesian lifts are unique up to equivalence* (HTT §2.4.1). Two {lean}`p`-coCartesian edges
+$`f : x \longrightarrow y` and $`f' : x \longrightarrow y'` with the same source, lying over the
+same edge $`e` of {name}`S`, are joined by an equivalence $`g : y \longrightarrow y'` of the fiber
+of {lean}`p` over the target {lean}`t` of $`e`, together with a $`2`-simplex of {lean}`X` over the
+degenerate $`2`-simplex $`s_1 e` exhibiting {lean}`f'` as a composite of {lean}`f` and $`g`. -/
 theorem IsCoCartesian.exists_isEquivalence {t : S _⦋0⦌} {y y' : (fiber p t : SSet) _⦋0⦌}
     {f : Edge x y.val} {f' : Edge x y'.val} (hf : f.IsCoCartesian p) (hf' : f'.IsCoCartesian p)
     (h : p.app _ f'.edge = p.app _ f.edge) :
@@ -158,8 +169,9 @@ namespace CoCartesianTransport
 
 variable {X S : SSet.{u}} {p : X ⟶ S} {s t : S _⦋0⦌} {e : Edge s t}
 
-/-- The homotopies of two transports along `e` are the faces `2` and `1` of a family
-`X_s ⊗ Δ[2] ⟶ X` of `2`-simplices over the degenerate `2`-simplex `s₁ e`. -/
+/-- The homotopies of two transports along {lean}`e` are the faces $`2` and $`1` of a family
+$`X_s \otimes \Delta[2] \longrightarrow X` of $`2`-simplices over the degenerate $`2`-simplex
+$`s_1 e`. -/
 private lemma exists_lift_homotopies [InnerFibration p] (T T' : CoCartesianTransport p e) :
     ∃ l : (fiber p s : SSet) ⊗ Δ[2] ⟶ X, (fiber p s : SSet) ◁ stdSimplex.δ 2 ≫ l = T.homotopy ∧
       (fiber p s : SSet) ◁ stdSimplex.δ 1 ≫ l = T'.homotopy ∧
@@ -204,8 +216,8 @@ private lemma exists_lift_homotopies [InnerFibration p] (T T' : CoCartesianTrans
   · rw [← horn.ι_ι (0 : Fin 3) 1 (by decide), MonoidalCategory.whiskerLeft_comp_assoc, hl,
       hface₀₂]
 
-/-- The components of the face opposite to `0` of a family `l` as in `exists_lift_homotopies`
-are equivalences of `X_t`, by uniqueness of coCartesian lifts. -/
+/-- The components of the face opposite to $`0` of a family {lean}`l` as in
+{name}`exists_lift_homotopies` are equivalences of $`X_t`, by uniqueness of coCartesian lifts. -/
 private lemma isEquivalence_of_lift (T T' : CoCartesianTransport p e)
     {l : (fiber p s : SSet) ⊗ Δ[2] ⟶ X} (hl₂ : (fiber p s : SSet) ◁ stdSimplex.δ 2 ≫ l = T.homotopy)
     (hl₁ : (fiber p s : SSet) ◁ stdSimplex.δ 1 ≫ l = T'.homotopy)
@@ -256,11 +268,12 @@ private lemma isEquivalence_of_lift (T T' : CoCartesianTransport p e)
   have hF' : F'.IsCoCartesian p := (T'.isCoCartesian x).of_edge_eq rfl
   exact hF.isEquivalence_of_compStruct hF' (Edge.CompStruct.mk _ hc₂ hc₀ hc₁) hc
 
-/-- **Two coCartesian transports along an edge are equivalent**: the functor of fibers associated
-to an edge is unique up to equivalence (HTT §2.4.2). Let `p : X ⟶ S` be an inner
-fibration and `e : s ⟶ t` an edge of `S`. For two coCartesian transports `T` and `T'` along `e`,
-there is an equivalence `T.functor ⟶ T'.functor` of the functor quasicategory
-`Fun(X_s, X_t)` of the fibers. -/
+/-- *Two coCartesian transports along an edge are equivalent*: the functor of fibers associated to
+an edge is unique up to equivalence (HTT §2.4.2). Let $`p : X \longrightarrow S` be an inner
+fibration and $`e : s \longrightarrow t` an edge of {name}`S`. For two coCartesian transports
+{lean}`T` and {lean}`T'` along {lean}`e`, there is an equivalence {lean}`T.functor`
+$`\longrightarrow` {lean}`T'.functor` of the functor quasicategory $`\operatorname{Fun}(X_s, X_t)`
+of the fibers. -/
 theorem exists_isEquivalence [InnerFibration p] (T T' : CoCartesianTransport p e) :
     ∃ α : Edge ((ihomObj₀Equiv _ _).symm T.functor) ((ihomObj₀Equiv _ _).symm T'.functor),
       α.IsEquivalence := by
@@ -303,11 +316,12 @@ theorem exists_isEquivalence [InnerFibration p] (T T' : CoCartesianTransport p e
   change (fiber p t).ι.app _ ((evalAt x _).app _ (yonedaEquiv (curry g'))) = _
   rw [← yonedaEquiv_comp, curry_evalAt, ← yonedaEquiv_comp, Category.assoc, hg']
 
-/-- **Product maps of two choices of transports are equivalent.** For an inner fibration `p` and
-two choices `T` and `T'` of coCartesian transports along a family of edges `e i : s ⟶ r i`, the
-maps `X_s ⟶ ∏ᵢ X_{r i}` are joined by an equivalence of the functor quasicategory: its components
-are the equivalences `(T i).functor ≃ (T' i).functor` of
-`SSet.CoCartesianTransport.exists_isEquivalence`. -/
+/-- *Product maps of two choices of transports are equivalent.* For an inner fibration {lean}`p` and
+two choices {lean}`T` and {lean}`T'` of coCartesian transports along a family of edges
+$`e i : s \longrightarrow r i`, the maps $`X_s \longrightarrow \prod_i X_{r(i)}` are joined by an
+equivalence of the functor quasicategory: its components are the equivalences $`\simeq` between the
+functors {lean}`fun i ↦ (T i).functor` and {lean}`fun i ↦ (T' i).functor` of
+{name}`SSet.CoCartesianTransport.exists_isEquivalence`. -/
 theorem exists_isEquivalence_piFunctor [InnerFibration p] {ι : Type v} {r : ι → S _⦋0⦌}
     {e : ∀ i, Edge s (r i)} [HasProduct fun i ↦ (fiber p (r i) : SSet)]
     (T T' : ∀ i, CoCartesianTransport p (e i)) :

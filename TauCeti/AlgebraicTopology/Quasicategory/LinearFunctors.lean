@@ -8,49 +8,57 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.FixedRestriction
 public import TauCeti.AlgebraicTopology.Quasicategory.HasLimits
 public import TauCeti.AlgebraicTopology.Quasicategory.LeftTensored
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear functors between left-tensored quasicategories
 
-Let `p : X ⟶ N(LM^⊗)` and `q : Y ⟶ N(LM^⊗)` be left-tensored quasicategories over a common
-monoidal quasicategory `A ⟶ N(Assoc^⊗)`, included in both by maps `i : A ⟶ X` and `j : A ⟶ Y` over
-`N(LM^⊗)` (typically exhibiting `A` as the restriction of `p` and of `q` to the algebra color, as in
-`SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`). A *linear functor* is a map
-`F : X ⟶ Y` over `N(LM^⊗)` which preserves coCartesian edges and is the identity on the common
-monoidal part, `i ≫ F = j`. The quasicategory of linear functors `SSet.linearFunctors i j h` is the
-full subquasicategory of the relative functors with prescribed restriction `j` along `i`
-(`SSet.ihomOver.fixedRestriction.coCartesianFunctors`) spanned by these maps, with all relative
-natural transformations between them that restrict to the identity of `j`.
+Let $`p : X \longrightarrow N(\mathrm{LM}^{\otimes})` and
+$`q : Y \longrightarrow N(\mathrm{LM}^{\otimes})` be left-tensored quasicategories over a common
+monoidal quasicategory $`A \longrightarrow N(\mathrm{Assoc}^{\otimes})`, included in both by maps
+$`i : A \longrightarrow X` and $`j : A \longrightarrow Y` over $`N(\mathrm{LM}^{\otimes})`
+(typically exhibiting $`A` as the restriction of $`p` and of $`q` to the algebra color, as in
+{name}`SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`). A _linear functor_ is a
+map $`F : X \longrightarrow Y` over $`N(\mathrm{LM}^{\otimes})` which preserves coCartesian edges
+and is the identity on the common monoidal part, $`i \gg F = j`. The quasicategory of linear
+functors {forward_lean}`SSet.linearFunctors i j h` is the full subquasicategory of the relative
+functors with prescribed restriction $`j` along $`i`
+({name}`SSet.ihomOver.fixedRestriction.coCartesianFunctors`) spanned by these maps, with all
+relative natural transformations between them that restrict to the identity of $`j`.
 
-The *underlying functor* of a linear functor is its map of module quasicategories, the fibres over
-the module color `m` (`SSet.LeftTensoredQuasicategory.moduleFiber`). It is the simplicial map
-`SSet.linearFunctors.underlying` from linear functors to the functor quasicategory
-`Fun(M_X, M_Y)`, which sends identities to the identity and composites to composites
-(`SSet.linearFunctors.id_underlying`, `SSet.linearFunctors.comp_underlying`). On the algebra
-color, on the other hand, a linear functor is the identity of the common monoidal part
-(`SSet.linearFunctors.fiberMap_color_a`).
+The _underlying functor_ of a linear functor is its map of module quasicategories, the fibres over
+the module color $`m` ({name}`SSet.LeftTensoredQuasicategory.moduleFiber`). It is the simplicial map
+{forward}`SSet.linearFunctors.underlying` from linear functors to the functor quasicategory
+$`\operatorname{Fun}(M_X, M_Y)`, which sends identities to the identity and composites to composites
+({forward}`SSet.linearFunctors.id_underlying`, {forward}`SSet.linearFunctors.comp_underlying`). On
+the algebra color, on the other hand, a linear functor is the identity of the common monoidal part
+({forward}`SSet.linearFunctors.fiberMap_color_a`).
 
 The identities and composites of linear functors are those of
-`SSet.ihomOver.fixedRestriction.coCartesianFunctors`. The linear functors whose underlying functor
-preserves colimits, sending every colimit cocone `SSet.coslice.IsColimit` of the module
-quasicategory of `p` to a colimit cocone (`SSet.PreservesColimitsOfSize` for diagrams indexed by
-simplicial sets of the universe of `X`), span a full subquasicategory
-`SSet.colimitPreservingLinearFunctors i j h`, which contains the identities and is closed under
-composition. Preservation of colimits indexed by a smaller universe follows by
-`SSet.preservesColimitsOfSize_shrink`.
+{name}`SSet.ihomOver.fixedRestriction.coCartesianFunctors`. The linear functors whose underlying
+functor preserves colimits, sending every colimit cocone {name}`SSet.coslice.IsColimit` of the
+module quasicategory of $`p` to a colimit cocone ({name}`SSet.PreservesColimitsOfSize` for diagrams
+indexed by simplicial sets of the universe of $`X`), span a full subquasicategory
+{forward_lean}`SSet.colimitPreservingLinearFunctors i j h`, which contains the identities and is
+closed under composition. Preservation of colimits indexed by a smaller universe follows by
+{name}`SSet.preservesColimitsOfSize_shrink`.
 
 ## Main definitions
 
-* `SSet.linearFunctors i j h`: the quasicategory of linear functors.
-* `SSet.linearFunctors.underlying i j h`: the underlying functor of module quasicategories.
-* `SSet.colimitPreservingLinearFunctors i j h`: the linear functors whose underlying functor
-  preserves colimits, with their identities `SSet.colimitPreservingLinearFunctors.id`
-  and composites `SSet.colimitPreservingLinearFunctors.comp`.
+* {forward_lean}`SSet.linearFunctors i j h`: the quasicategory of linear functors.
+* {forward_lean}`SSet.linearFunctors.underlying i j h`: the underlying functor of module
+  quasicategories.
+* {forward_lean}`SSet.colimitPreservingLinearFunctors i j h`: the linear functors whose underlying
+  functor preserves colimits, with their identities
+  {forward}`SSet.colimitPreservingLinearFunctors.id` and composites
+  {forward}`SSet.colimitPreservingLinearFunctors.comp`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §4.2.1 (left-tensored ∞-categories) and §4.6.2 (the ∞-category
-  `LinFun_C(M, N)` of linear functors).
+* J. Lurie, _Higher Algebra_, §4.2.1 (left-tensored ∞-categories) and §4.6.2 (the ∞-category
+  $`\operatorname{LinFun}_C(M, N)` of linear functors).
 -/
 
 public section
@@ -69,11 +77,13 @@ open ihomOver.fixedRestriction.coCartesianFunctors (obj₀EquivCoCartesianFuncto
 variable {A X Y Z W : SSet.{u}} {p : X ⟶ nerve LM.{u}} {q : Y ⟶ nerve LM.{u}}
   {r : Z ⟶ nerve LM.{u}} {s : W ⟶ nerve LM.{u}}
 
-/-- The quasicategory of linear functors from `p : X ⟶ N(LM^⊗)` to `q : Y ⟶ N(LM^⊗)` relative to
-the inclusions `i : A ⟶ X` and `j : A ⟶ Y` of a common monoidal part: the maps `X ⟶ Y` over
-`N(LM^⊗)` preserving coCartesian edges whose restriction along `i` is `j`, with the relative
-natural transformations between them that restrict to the identity of `j`. It is a quasicategory
-when `i` is a monomorphism and `q` is an inner fibration. -/
+/-- The quasicategory of linear functors from $`p : X \longrightarrow N(\mathrm{LM}^{\otimes})` to
+$`q : Y \longrightarrow N(\mathrm{LM}^{\otimes})` relative to the inclusions
+$`i : A \longrightarrow X` and $`j : A \longrightarrow Y` of a common monoidal part: the maps
+$`X \longrightarrow Y` over $`N(\mathrm{LM}^{\otimes})` preserving coCartesian edges whose
+restriction along {lean}`i` is {lean}`j`, with the relative natural transformations between them
+that restrict to the identity of {lean}`j`. It is a quasicategory when {lean}`i` is a monomorphism
+and {lean}`q` is an inner fibration. -/
 noncomputable abbrev linearFunctors (i : A ⟶ X) (j : A ⟶ Y) (h : j ≫ q = i ≫ p) :
     (ihomOver.fixedRestriction (q := q) i ⟨j, h⟩ : SSet).Subcomplex :=
   ihomOver.fixedRestriction.coCartesianFunctors i ⟨j, h⟩
@@ -81,7 +91,7 @@ noncomputable abbrev linearFunctors (i : A ⟶ X) (j : A ⟶ Y) (h : j ≫ q = i
 namespace linearFunctors
 
 /-- The underlying functor of module quasicategories: evaluation of linear functors, and of the
-natural transformations between them, on the fibres over the module color `m`. -/
+natural transformations between them, on the fibres over the module color $`m`. -/
 noncomputable def underlying (i : A ⟶ X) (j : A ⟶ Y) (h : j ≫ q = i ≫ p) :
     (linearFunctors i j h : SSet) ⟶ (ihom (moduleFiber p : SSet)).obj (moduleFiber q : SSet) :=
   toCoCartesianFunctors i ⟨j, h⟩ ≫ (SSet.coCartesianFunctors p q).ι ≫
@@ -131,10 +141,10 @@ lemma comp_underlying (i : A ⟶ X) (j : A ⟶ Y) (k : A ⟶ Z) (hj : j ≫ q = 
   rw [underlying, ihomOver.fixedRestriction.coCartesianFunctors.comp_toCoCartesianFunctors_assoc]
   simp [underlying, ihomOver.comp_evalFiber]
 
-/-- **A linear functor is the identity on the common monoidal part.** When `i` and `j` exhibit `A`
-as the restrictions of `p` and of `q` to the algebra color, the map of fibres over the algebra
-color `a` of every linear functor is the identification of the two fibres with the underlying
-quasicategory of `A`. -/
+/-- *A linear functor is the identity on the common monoidal part.* When {lean}`i` and {lean}`j`
+exhibit {lean}`A` as the restrictions of {lean}`p` and of {lean}`q` to the algebra color, the map of
+fibres over the algebra color $`a` of every linear functor is the identification of the two fibres
+with the underlying quasicategory of {lean}`A`. -/
 lemma fiberMap_color_a {pA : A ⟶ nerve Assoc.{u}} {i : A ⟶ X} {j : A ⟶ Y}
     (sqX : IsPullback i pA p (nerveMap Assoc.toLM.{u}))
     (sqY : IsPullback j pA q (nerveMap Assoc.toLM.{u}))
@@ -153,9 +163,9 @@ end linearFunctors
 /-! ### Linear functors preserving colimits -/
 
 /-- The full subquasicategory of the linear functors whose underlying functor of module
-quasicategories preserves colimits: it sends every colimit cocone `SSet.coslice.IsColimit`, over a
-diagram indexed by a simplicial set of the universe of `X`, to a colimit cocone. Natural
-transformations between such linear functors carry no further condition. -/
+quasicategories preserves colimits: it sends every colimit cocone {name}`SSet.coslice.IsColimit`,
+over a diagram indexed by a simplicial set of the universe of {lean}`X`, to a colimit cocone.
+Natural transformations between such linear functors carry no further condition. -/
 noncomputable def colimitPreservingLinearFunctors (i : A ⟶ X) (j : A ⟶ Y) (h : j ≫ q = i ≫ p) :
     (linearFunctors i j h : SSet).Subcomplex :=
   (linearFunctors i j h : SSet).fullEnhancedSubcategory fun v ↦

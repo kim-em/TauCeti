@@ -6,50 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Quasicategory.PointwiseEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quasicategory of equivalences
 
-For a simplicial set `C`, the vertices of `Fun(Δ[1], C) = (ihom Δ[1]).obj C` are the edges of
-`C`. The full enhanced subcategory `SSet.isom C` of `Fun(Δ[1], C)` spanned by the equivalences of
-`C` is the quasicategory of equivalences of `C` when `C` is a quasicategory. Its simplices are the
-maps `Δ[1] ⊗ Δ[n] ⟶ C` all of whose vertical edges `(0, t) ⟶ (1, t)` are equivalences.
+For a simplicial set $`C`, the vertices of $`\operatorname{Fun}(\Delta[1], C) = {}`
+{forward_lean}`(CategoryTheory.ihom (SSet.stdSimplex.obj (SimplexCategory.mk 1))).obj C`
+are the edges of $`C`. The full enhanced subcategory {forward_lean}`SSet.isom C` of
+$`\operatorname{Fun}(\Delta[1], C)` spanned by the equivalences of $`C` is the quasicategory of
+equivalences of $`C` when $`C` is a quasicategory. Its simplices are the maps
+$`\Delta[1] \otimes \Delta[n] \longrightarrow C` all of whose vertical edges
+$`(0, t) \longrightarrow (1, t)` are equivalences.
 
-The main result is that, for a quasicategory `C`, evaluation at either vertex of `Δ[1]` is a
-trivial fibration `SSet.isom C ⟶ C` (`SSet.isom.rlp_evalAt`). By adjunction, a lifting problem of
-a boundary inclusion `∂Δ[n + 1] ⟶ Δ[n + 1]` against evaluation at the vertex `i` is an extension
-problem along the prism inclusion `(Λ[1, i] ⊗ Δ[n + 1]) ∪ (Δ[1] ⊗ ∂Δ[n + 1]) ⟶ Δ[1] ⊗ Δ[n + 1]`
+The main result is that, for a quasicategory $`C`, evaluation at either vertex of $`\Delta[1]` is a
+trivial fibration $`\operatorname{isom}(C) \longrightarrow C` ({forward}`SSet.isom.rlp_evalAt`). By
+adjunction, a lifting problem of a boundary inclusion
+$`\partial\Delta[n + 1] \longrightarrow \Delta[n + 1]` against evaluation at the vertex $`i` is an
+extension problem along the prism inclusion
+$`(\Lambda[1, i] \otimes \Delta[n + 1]) \cup (\Delta[1] \otimes \partial\Delta[n + 1]) \longrightarrow \Delta[1] \otimes \Delta[n + 1]`
 with invertible vertical edges, solved by
-`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_zero` and
-`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_one`. Over `∂Δ[0]`, which is empty, the
-identity edges provide the lifts.
+{name}`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_zero` and
+{name}`SSet.prodStdSimplex.exists_ext_unionProd_horn_one_one`. Over $`\partial\Delta[0]`, which is
+empty, the identity edges provide the lifts.
 
-This is how natural transformations with invertible components are compared with their source
-and target: a natural transformation `F ⟶ G` of maps `X ⟶ C` whose components are equivalences
-is a map `X ⟶ SSet.isom C` whose evaluations at the two vertices of `Δ[1]` are `F` and `G`, and
-the evaluations, being trivial fibrations, induce weak equivalences of right mapping spaces
-(see `TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful`).
+This is how natural transformations with invertible components are compared with their source and
+target: a natural transformation $`F \longrightarrow G` of maps $`X \longrightarrow C` whose
+components are equivalences is a map from $`X` to {forward_lean}`SSet.isom C` whose evaluations at
+the two vertices of $`\Delta[1]` are $`F` and $`G`, and the evaluations, being trivial fibrations,
+induce weak equivalences of right mapping spaces (see
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful`).
 
 ## Main definitions
 
-* `SSet.isom C`: the full enhanced subcategory of `Fun(Δ[1], C)` on the equivalences of `C`;
-  its vertices are the equivalences (`SSet.mem_isom_obj_zero_iff`), and a map factors through it
-  exactly when it sends every vertex to an equivalence (`SSet.range_le_isom_iff`).
+* {forward_lean}`SSet.isom C`: the full enhanced subcategory of $`\operatorname{Fun}(\Delta[1], C)`
+  on the equivalences of $`C`; its vertices are the equivalences
+  ({forward}`SSet.mem_isom_obj_zero_iff`), and a map factors through it exactly when it sends every
+  vertex to an equivalence ({forward}`SSet.range_le_isom_iff`).
 
 ## Main results
 
-* `SSet.range_ihomSwapEquiv_le_isom_iff`: a natural transformation of functors to a quasicategory
-  `C` is an equivalence exactly when its family of components factors through `SSet.isom C`.
-* `SSet.exists_isom_factorization_of_isEquivalence`: a natural equivalence gives a common
-  factorization of its endpoints through the two evaluations from `SSet.isom C`.
-* `SSet.isom.range_constMaps_le`: the identity edges are equivalences.
-* `SSet.isom.rlp_evalAt`: for a quasicategory `C`, evaluation `SSet.isom C ⟶ C` at either vertex
-  of `Δ[1]` is a trivial fibration.
+* {forward}`SSet.range_ihomSwapEquiv_le_isom_iff`: a natural transformation of functors to a
+  quasicategory $`C` is an equivalence exactly when its family of components factors through
+  {forward_lean}`SSet.isom C`.
+* {forward}`SSet.exists_isom_factorization_of_isEquivalence`: a natural equivalence gives a common
+  factorization of its endpoints through the two evaluations from {forward_lean}`SSet.isom C`.
+* {forward}`SSet.isom.range_constMaps_le`: the identity edges are equivalences.
+* {forward}`SSet.isom.rlp_evalAt`: for a quasicategory $`C`, evaluation
+  $`\operatorname{isom}(C) \longrightarrow C` at either vertex of $`\Delta[1]` is a trivial
+  fibration.
 
 ## References
 
-* A. Joyal, *Quasi-categories and Kan complexes*, J. Pure Appl. Algebra 175 (2002).
-* J. Lurie, *Higher Topos Theory*, Proposition 1.2.4.3.
+* A. Joyal, _Quasi-categories and Kan complexes_, J. Pure Appl. Algebra 175 (2002).
+* J. Lurie, _Higher Topos Theory_, Proposition 1.2.4.3.
 -/
 
 public section
@@ -64,8 +76,9 @@ namespace SSet
 variable {C : SSet.{u}}
 
 variable (C) in
-/-- The quasicategory of equivalences of `C`: the full enhanced subcategory of
-`Fun(Δ[1], C) = (ihom Δ[1]).obj C` on the vertices whose edge of `C` is an equivalence. -/
+/-- The quasicategory of equivalences of {lean}`C`: the full enhanced subcategory of
+$`\operatorname{Fun}(\Delta[1], C) = {}`{lean}`(ihom Δ[1]).obj C` on the
+vertices whose edge of {lean}`C` is an equivalence. -/
 def isom : ((ihom Δ[1]).obj C).Subcomplex :=
   ((ihom Δ[1]).obj C).fullEnhancedSubcategory fun v ↦
     (Edge.mk' ((ihomObj₀Equiv _ C v).app _ (stdSimplex.edge 1 0 1 (Fin.zero_le _)))).IsEquivalence
@@ -76,7 +89,7 @@ lemma isom_def : isom C = ((ihom Δ[1]).obj C).fullEnhancedSubcategory (fun v �
       (stdSimplex.edge 1 0 1 (Fin.zero_le _)))).IsEquivalence) := (rfl)
 
 /-- A simplex lies in the quasicategory of equivalences exactly when each of its vertices
-corresponds to an equivalence edge of `C`. -/
+corresponds to an equivalence edge of {lean}`C`. -/
 lemma mem_isom_obj_iff {n : SimplexCategoryᵒᵖ} (s : ((ihom Δ[1]).obj C).obj n) :
     s ∈ (isom C).obj n ↔ ∀ v : ⦋0⦌ ⟶ n.unop,
       (Edge.mk' ((ihomObj₀Equiv _ C (((ihom Δ[1]).obj C).map v.op s)).app _
@@ -88,25 +101,26 @@ instance [Quasicategory C] : Quasicategory (isom C : SSet) := by
   rw [isom_def]
   infer_instance
 
-/-- A vertex of `Fun(Δ[1], C)` lies in the quasicategory of equivalences exactly when its edge of
-`C` is an equivalence. -/
+/-- A vertex of $`\operatorname{Fun}(\Delta[1], C)` lies in the quasicategory of equivalences
+exactly when its edge of {lean}`C` is an equivalence. -/
 @[simp]
 lemma mem_isom_obj_zero_iff (v : ((ihom Δ[1]).obj C) _⦋0⦌) :
     v ∈ (isom C).obj (Opposite.op ⦋0⦌) ↔ (Edge.mk' ((ihomObj₀Equiv _ C v).app _
       (stdSimplex.edge 1 0 1 (Fin.zero_le _)))).IsEquivalence :=
   mem_fullEnhancedSubcategory_obj_zero_iff _ v
 
-/-- A map to `Fun(Δ[1], C)` factors through the quasicategory of equivalences exactly when it sends
-every vertex to an equivalence of `C`. -/
+/-- A map to $`\operatorname{Fun}(\Delta[1], C)` factors through the quasicategory of equivalences
+exactly when it sends every vertex to an equivalence of {lean}`C`. -/
 lemma range_le_isom_iff {Z : SSet.{u}} (f : Z ⟶ (ihom Δ[1]).obj C) :
     Subcomplex.range f ≤ isom C ↔ ∀ z : Z _⦋0⦌, (Edge.mk' ((ihomObj₀Equiv _ C (f.app _ z)).app _
       (stdSimplex.edge 1 0 1 (Fin.zero_le _)))).IsEquivalence :=
   range_le_fullEnhancedSubcategory_iff _ f
 
-/-- **Natural equivalences are families of equivalences.** Let `C` be a quasicategory. A natural
-transformation `α : Δ[1] ⟶ Fun(K, C)` is an equivalence of `Fun(K, C)` exactly when the
-corresponding family `K ⟶ Fun(Δ[1], C)` of its components factors through the quasicategory of
-equivalences of `C`. -/
+/-- *Natural equivalences are families of equivalences.* Let {lean}`C` be a quasicategory. A natural
+transformation $`\alpha : \Delta[1] \longrightarrow \operatorname{Fun}(K, C)` is an equivalence of
+$`\operatorname{Fun}(K, C)` exactly when the corresponding family
+$`K \longrightarrow \operatorname{Fun}(\Delta[1], C)` of its components factors through the
+quasicategory of equivalences of {lean}`C`. -/
 lemma range_ihomSwapEquiv_le_isom_iff [Quasicategory C] {K : SSet.{u}}
     (α : Δ[1] ⟶ (ihom K).obj C) :
     Subcomplex.range (ihomSwapEquiv K Δ[1] C α) ≤ isom C ↔
@@ -120,8 +134,8 @@ lemma range_ihomSwapEquiv_le_isom_iff [Quasicategory C] {K : SSet.{u}}
     yonedaEquiv_comp, Edge.map_edge, Edge.mk'_edge]
 
 /-- The endpoints of a natural equivalence factor through a common map to
-the quasicategory of equivalences in `Y`, followed by the two evaluations.
-Both evaluations are trivial fibrations by `SSet.isom.rlp_evalAt`. -/
+the quasicategory of equivalences in {lean}`Y`, followed by the two evaluations.
+Both evaluations are trivial fibrations by {forward}`SSet.isom.rlp_evalAt`. -/
 lemma exists_isom_factorization_of_isEquivalence {X Y : SSet.{u}} [Y.Quasicategory]
     {F G : ((ihom X).obj Y) _⦋0⦌}
     (α : Edge F G) (hα : α.IsEquivalence) :
@@ -142,18 +156,19 @@ lemma exists_isom_factorization_of_isEquivalence {X Y : SSet.{u}} [Y.Quasicatego
 
 namespace isom
 
-/-- The constant maps `C ⟶ Fun(Δ[1], C)` factor through the quasicategory of equivalences: an
-identity edge is an equivalence. -/
+/-- The constant maps $`C \longrightarrow \operatorname{Fun}(\Delta[1], C)` factor through the
+quasicategory of equivalences: an identity edge is an equivalence. -/
 lemma range_constMaps_le : Subcomplex.range (constMaps Δ[1] C) ≤ isom C := by
   refine (range_le_isom_iff _).2 fun z ↦ ?_
   rw [ihomObj₀Equiv_constMaps_app]
   exact Edge.isEquivalence_mk'_map_of_eq _ _ rfl
 
-/-- A lifting problem of `∂Δ[n + 1] ⟶ Δ[n + 1]` against evaluation `SSet.isom C ⟶ C` at the
-vertex `i` of `Δ[1]` has a solution as soon as the prism inclusion
-`(Λ[1, i] ⊗ Δ[n + 1]) ∪ (Δ[1] ⊗ ∂Δ[n + 1]) ⟶ Δ[1] ⊗ Δ[n + 1]` has extensions for maps with
-invertible vertical edges. Here `j` is the other vertex, so that `Λ[1, i]` is the face
-`stdSimplex.δ j`. -/
+/-- A lifting problem of $`\partial\Delta[n + 1] \longrightarrow \Delta[n + 1]` against evaluation
+$`\operatorname{isom}(C) \longrightarrow C` at the vertex {lean}`i` of $`\Delta[1]` has a solution
+as soon as the prism inclusion
+$`(\Lambda[1, i] \otimes \Delta[n + 1]) \cup (\Delta[1] \otimes \partial\Delta[n + 1]) \longrightarrow \Delta[1] \otimes \Delta[n + 1]`
+has extensions for maps with invertible vertical edges. Here {lean}`j` is the other vertex, so that
+$`\Lambda[1, i]` is the face {lean}`stdSimplex.δ j`. -/
 private lemma hasLift_boundary_succ (i j : Fin 2) (hij : j ≠ i)
     (hδ : stdSimplex.{u}.δ j = yonedaEquiv.symm (stdSimplex.obj₀Equiv.symm i)) {n : ℕ}
     (hext : ∀ a : (Subcomplex.unionProd Λ[1, i] ∂Δ[n + 1] : SSet.{u}) ⟶ C,
@@ -215,11 +230,12 @@ private lemma hasLift_boundary_succ (i j : Fin 2) (hij : j ≠ i)
       ← Subcomplex.unionProd.ι₂_ι, Category.assoc, hL, IsPushout.inr_desc, lift_snd_assoc,
       Category.id_comp]
 
-/-- **Evaluation on the quasicategory of equivalences is a trivial fibration.** For a
-quasicategory `C` and a vertex `i` of `Δ[1]`, evaluation `SSet.isom C ⟶ C` at `i` has the right
-lifting property with respect to every monomorphism: a family of equivalences of `C` given over a
-simplicial subset of the parameter space extends to the whole parameter space along any extension
-of its sources, or of its targets. -/
+/-- *Evaluation on the quasicategory of equivalences is a trivial fibration.* For a quasicategory
+{lean}`C` and a vertex {lean}`i` of $`\Delta[1]`, evaluation
+$`\operatorname{isom}(C) \longrightarrow C` at {lean}`i` has the right lifting property with respect
+to every monomorphism: a family of equivalences of {lean}`C` given over a simplicial subset of the
+parameter space extends to the whole parameter space along any extension of its sources, or of its
+targets. -/
 theorem rlp_evalAt [Quasicategory C] (i : Fin 2) :
     (monomorphisms SSet.{u}).rlp ((isom C).ι ≫ evalAt (stdSimplex.obj₀Equiv.symm i) C) := by
   rw [rlp_monomorphisms]

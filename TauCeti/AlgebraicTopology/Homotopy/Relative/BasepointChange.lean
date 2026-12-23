@@ -9,71 +9,86 @@ public import Mathlib.Topology.Subpath
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Group
 public import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
 import TauCeti.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-point change for relative homotopy groups
 
-Let `X = (X, A, a)` be a based pair and let `γ` be a path in `A` from `a` to a point `b`, so that
-`⟨X.pair, b⟩` is the based pair `(X, A, b)`. This file constructs the base-point-change map
-`TauCeti.RelHomotopyGroup.transport γ : π_{n+1}(X, A, a) → π_{n+1}(X, A, b)`,
-proves that it is a bijection with inverse the transport along the reversed path, and, in
-degrees at least two, a group isomorphism `TauCeti.RelHomotopyGroup.mulEquivOfPath γ`. It is
-compatible with the maps of the long exact sequence of the pair: with the boundary map to
-`π_n(A)` and the absolute base-point change in `A`, and with the map from `π_{n+1}(X)` and the
-absolute base-point change in `X`. It is natural in morphisms of based pairs.
+Let $`X = (X, A, a)` be a based pair and let $`\gamma` be a path in $`A` from $`a` to a point $`b`,
+so that the based pair with underlying pair of $`X` and base point $`b` is the based pair
+$`(X, A, b)`. This file constructs the base-point-change map
+{forward_lean}`TauCeti.RelHomotopyGroup.transport (N := Fin n) γ`
+$`\colon \pi_{n+1}(X, A, a) \to \pi_{n+1}(X, A, b)`, proves that it is a bijection with inverse
+the transport along the reversed path, and, in degrees at least two, a group isomorphism
+{forward_lean}`TauCeti.RelHomotopyGroup.mulEquivOfPath (N := Fin (n + 1)) γ`. It is compatible
+with the maps of the long exact sequence of the pair: with the boundary map to $`\pi_n(A)` and the
+absolute base-point change in $`A`, and with the map from $`\pi_{n+1}(X)` and the absolute
+base-point change in $`X`. It is natural in morphisms of based pairs.
 
-A *homotopy along `γ`* (`TauCeti.RelGenLoop.HomotopyAlong`) from a relative cube `p` at `a` to a
-relative cube `q` at `b` is a homotopy whose stage at time `t` sends the face `{0} × I^N` into `A`,
-and the face `{1} × I^N` and the sides `I × ∂I^N` to `γ t`. The transport is characterised by
-these homotopies: whenever there is one from `p` to `q`, the transport of the class of `p` is the
-class of `q` (`TauCeti.RelGenLoop.HomotopyAlong.transport_mk`). All the laws are read off from
-this characterisation, by composing, reversing or restricting homotopies along paths.
+A _homotopy along $`\gamma`_ ({forward}`TauCeti.RelGenLoop.HomotopyAlong`) from a relative cube $`p`
+at $`a` to a relative cube $`q` at $`b` is a homotopy whose stage at time $`t` sends the face
+$`\{0\} \times I^N` into $`A`, and the face $`\{1\} \times I^N` and the sides
+$`I \times \partial I^N` to $`\gamma t`. The transport is characterised by these homotopies:
+whenever there is one from $`p` to $`q`, the transport of the class of $`p` is the class of $`q`
+({forward}`TauCeti.RelGenLoop.HomotopyAlong.transport_mk`). All the laws are read off from this
+characterisation, by composing, reversing or restricting homotopies along paths.
 
 ## Construction
 
-* **Existence.** Every relative cube `p` admits a homotopy along `γ`
-  (`TauCeti.RelGenLoop.collarHomotopyAlong`), ending at the cube
-  `TauCeti.RelGenLoop.transport γ p`. Double `p` along its distinguished coordinate to the
-  absolute cube `(u, z) ↦ p (|2u - 1|, z)` of `I^(Option N)`, which is constant on the boundary,
-  and apply the collar homotopy `TauCeti.GenLoop.collarHomotopy` of absolute base-point change.
-  On the half `u ≥ 1 / 2` this is a homotopy along `γ`: the collar shrinks towards the centre of
-  the cube, which lies on the hyperplane `u = 1 / 2` corresponding to the face `{0} × I^N`, so
-  that face only sees values of `p` on it and values of `γ`, all in `A`.
-* **Canonicity.** Relative cubes at `b` are generalized loops in the space `P_b` of paths from
-  `A` to `b` (`TauCeti.RelGenLoop.pathSpaceHomeo`). Following each path of `P_a` by `γ` is a map
-  `P_a → P_b`, and following the paths of a homotopy along `γ` at time `t` by the tail
-  `γ.subpath t 1` turns it into an absolute homotopy along a fixed path in `P_b`. By canonicity
-  of absolute transport (`TauCeti.GenLoop.HomotopyAlong.homotopic_transport`) its end is
-  determined up to homotopy by its start. Hence the transport, defined as the composite of these
-  maps on homotopy groups, sends the class of `p` to the class of `q`.
+* *Existence.* Every relative cube $`p` admits a homotopy along $`\gamma`
+  ({forward}`TauCeti.RelGenLoop.collarHomotopyAlong`), ending at the cube
+  {forward_lean}`TauCeti.RelGenLoop.transport (N := Fin n) γ p`. Double $`p` along its
+  distinguished coordinate to the absolute cube $`(u, z) \mapsto p (|2u - 1|, z)` of
+  $`I^{\operatorname{Option}(N)}`, which is constant on the boundary, and apply the collar homotopy
+  {name}`TauCeti.GenLoop.collarHomotopy` of absolute base-point change. On the half
+  $`u \ge 1 / 2` this is a homotopy along $`\gamma`: the collar shrinks towards the centre of the
+  cube, which lies on the hyperplane $`u = 1 / 2` corresponding to the face $`\{0\} \times I^N`, so
+  that face only sees values of $`p` on it and values of $`\gamma`, all in $`A`.
+* *Canonicity.* Relative cubes at $`b` are generalized loops in the space $`P_b` of paths from $`A`
+  to $`b` ({name}`TauCeti.RelGenLoop.pathSpaceHomeo`). Following each path of $`P_a` by $`\gamma` is
+  a map $`P_a \to P_b`, and following the paths of a homotopy along $`\gamma` at time $`t` by the
+  tail $`\operatorname{subpath}(\gamma, t, 1)` turns it into an absolute homotopy along a fixed path
+  in $`P_b`. By canonicity of absolute transport
+  ({name}`TauCeti.GenLoop.HomotopyAlong.homotopic_transport`) its end is determined up to homotopy
+  by its start. Hence the transport, defined as the composite of these maps on homotopy groups,
+  sends the class of $`p` to the class of $`q`.
 
 ## Main declarations
 
-* `TauCeti.RelGenLoop.HomotopyAlong`: homotopies of relative cubes along a path in the subspace,
-  which are homotopies through maps of pairs (`TauCeti.RelGenLoop.HomotopyAlong.homotopicWith`).
-* `TauCeti.RelGenLoop.transport`, `TauCeti.RelGenLoop.collarHomotopyAlong`: a relative cube
-  transported along a path, with a homotopy along the path.
-* `TauCeti.RelGenLoop.HomotopyAlong.homotopic_transport`: **canonicity**, any homotopy along `γ`
-  starting at `p` ends at a cube homotopic to `TauCeti.RelGenLoop.transport γ p`.
-* `TauCeti.RelGenLoop.homotopic_transport_of_path_homotopic`: transport along homotopic paths
-  gives homotopic cubes.
-* `TauCeti.RelHomotopyGroup.transport`: base-point change on relative homotopy sets, with
-  `transport_refl`, `transport_trans`, `transport_congr`, `transport_symm_transport` and
-  `transport_default`.
-* `TauCeti.RelHomotopyGroup.equivOfPath`, `TauCeti.RelHomotopyGroup.mulEquivOfPath`:
-  **a path from `a` to `b` in `A` induces a bijection `π_{n+1}(X, A, a) ≃ π_{n+1}(X, A, b)`, which
-  is a group isomorphism when `n ≥ 1`.** So `TauCeti.RelHomotopyGroup.subsingleton_iff_of_joined`:
-  triviality of the relative homotopy set does not depend on the base point in a path component.
-* `Path.Homotopic.Quotient.mulEquivOfPathClass`: group transport by a path homotopy class,
+* {forward}`TauCeti.RelGenLoop.HomotopyAlong`: homotopies of relative cubes along a path in the
+  subspace, which are homotopies through maps of pairs
+  ({forward}`TauCeti.RelGenLoop.HomotopyAlong.homotopicWith`).
+* {forward}`TauCeti.RelGenLoop.transport`, {forward}`TauCeti.RelGenLoop.collarHomotopyAlong`: a
+  relative cube transported along a path, with a homotopy along the path.
+* {forward}`TauCeti.RelGenLoop.HomotopyAlong.homotopic_transport`: *canonicity*, any homotopy along
+  $`\gamma` starting at $`p` ends at a cube homotopic to
+  {forward_lean}`TauCeti.RelGenLoop.transport (N := Fin n) γ p`.
+* {forward}`TauCeti.RelGenLoop.homotopic_transport_of_path_homotopic`: transport along homotopic
+  paths gives homotopic cubes.
+* {forward}`TauCeti.RelHomotopyGroup.transport`: base-point change on relative homotopy sets, with
+  {forward (full := TauCeti.RelHomotopyGroup.transport_refl)}`transport_refl`,
+  {forward (full := TauCeti.RelHomotopyGroup.transport_trans)}`transport_trans`,
+  {forward (full := TauCeti.RelHomotopyGroup.transport_congr)}`transport_congr`,
+  {forward (full := TauCeti.RelHomotopyGroup.transport_symm_transport)}`transport_symm_transport`
+  and {forward (full := TauCeti.RelHomotopyGroup.transport_default)}`transport_default`.
+* {forward}`TauCeti.RelHomotopyGroup.equivOfPath`,
+  {forward}`TauCeti.RelHomotopyGroup.mulEquivOfPath`: *a path from $`a` to $`b` in $`A` induces a
+  bijection $`\pi_{n+1}(X, A, a) \simeq \pi_{n+1}(X, A, b)`, which is a group isomorphism when
+  $`n \ge 1`.* So {forward}`TauCeti.RelHomotopyGroup.subsingleton_iff_of_joined`: triviality of the
+  relative homotopy set does not depend on the base point in a path component.
+* {forward}`Path.Homotopic.Quotient.mulEquivOfPathClass`: group transport by a path homotopy class,
   with identity, concatenation and reversal laws.
-* `TauCeti.RelHomotopyGroup.boundary_transport`,
-  `TauCeti.RelHomotopyGroup.transport_ofHomotopyGroup`, `TauCeti.RelHomotopyGroup.map_transport`:
-  compatibility with the long exact sequence and naturality.
+* {forward}`TauCeti.RelHomotopyGroup.boundary_transport`,
+  {forward}`TauCeti.RelHomotopyGroup.transport_ofHomotopyGroup`,
+  {forward}`TauCeti.RelHomotopyGroup.map_transport`: compatibility with the long exact sequence and
+  naturality.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.1, the change of base point for relative homotopy groups along a path in `A`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 4.1, the change of base point for relative homotopy groups along a path in $`A`.
 -/
 
 public section
@@ -93,13 +108,14 @@ namespace RelGenLoop
 
 /-! ### Homotopies along a path in the subspace -/
 
-/-- A homotopy from a relative cube `p` of the based pair `X = (X, A, a)` to a relative cube `q` of
-`(X, A, b)`, along a path `γ` in `A` from `a` to `b`: at time `t` it sends the face `{0} × I^N` into
-`A`, and the face `{1} × I^N` and the sides `I × ∂I^N` to `γ t`. -/
+/-- A homotopy from a relative cube {lean}`p` of the based pair $`X = (X, A, a)` to a relative cube
+{lean}`q` of $`(X, A, b)`, along a path {lean}`γ` in $`A` from $`a` to {lean}`b`: at time $`t` it
+sends the face $`\{0\} \times I^N` into $`A`, and the face $`\{1\} \times I^N` and the sides
+$`I \times \partial I^N` to $`\gamma t`. -/
 structure HomotopyAlong (γ : Path X.basepoint b) (p : RelGenLoop N X)
     (q : RelGenLoop N ⟨X.pair, b⟩) extends
     ContinuousMap.Homotopy (p : C(I × (I^N), X.pair.fst)) (q : C(I × (I^N), X.pair.fst)) where
-  /-- at every time the face `{0} × I^N` goes into the subspace -/
+  /-- at every time the face $`\{0\} \times I^N` goes into the subspace -/
   apply_zero_mem_range : ∀ (t : I) (z : I^N), toHomotopy (t, (0, z)) ∈ Set.range X.pair.map
   /-- at every time the rest of the boundary goes to the moving basepoint -/
   apply_eq_path : ∀ (t s : I) (z : I^N), (s = 1 ∨ z ∈ Cube.boundary N) →
@@ -130,7 +146,7 @@ def refl (p : RelGenLoop N X) : HomotopyAlong (Path.refl X.basepoint) p p where
   apply_zero_mem_range _ z := RelGenLoop.apply_zero_mem_range p z
   apply_eq_path _ s z h := (mem_iff.1 p.property).2 s z h
 
-/-- Reversing a homotopy along `γ` in time gives a homotopy along the reversed path. -/
+/-- Reversing a homotopy along {lean}`γ` in time gives a homotopy along the reversed path. -/
 def symm {γ : Path X.basepoint b} {p : RelGenLoop N X} {q : RelGenLoop N ⟨X.pair, b⟩}
     (h : HomotopyAlong γ p q) : HomotopyAlong (X := ⟨X.pair, b⟩) γ.symm q p where
   toHomotopy := h.toHomotopy.symm
@@ -152,8 +168,8 @@ def trans {γ : Path X.basepoint b} {δ : Path b c} {p : RelGenLoop N X}
     split_ifs
     exacts [h₁.apply_eq_path _ s z hsz, h₂.apply_eq_path _ s z hsz]
 
-/-- A morphism of based pairs `f : X ⟶ Y` carries a homotopy along `γ` to a homotopy along the
-image of `γ`, which starts at the basepoint of `Y`. -/
+/-- A morphism of based pairs $`f : X \longrightarrow Y` carries a homotopy along {lean}`γ` to a
+homotopy along the image of {lean}`γ`, which starts at the basepoint of {lean}`Y`. -/
 def map {Y : BasedTopPair.{u}} (f : X ⟶ Y) {γ : Path X.basepoint b} {p : RelGenLoop N X}
     {q : RelGenLoop N ⟨X.pair, b⟩} (h : HomotopyAlong γ p q) :
     HomotopyAlong
@@ -175,8 +191,8 @@ def map {Y : BasedTopPair.{u}} (f : X ⟶ Y) {γ : Path X.basepoint b} {p : RelG
     (congrArg (TopPair.Hom.fst f.toTopPairHom) (h.apply_eq_path t s z hsz)).trans
       (TopPair.Hom.w_apply f.toTopPairHom (γ t)).symm
 
-/-- Restricting a homotopy along `γ` to the face `{0} × I^N` gives a homotopy along `γ` of
-generalized loops in the subspace. -/
+/-- Restricting a homotopy along {lean}`γ` to the face $`\{0\} \times I^N` gives a homotopy along
+{lean}`γ` of generalized loops in the subspace. -/
 def boundary {γ : Path X.basepoint b} {p : RelGenLoop N X}
     {q : RelGenLoop N ⟨X.pair, b⟩} (h : HomotopyAlong γ p q) :
     GenLoop.HomotopyAlong γ (RelGenLoop.boundary p) (RelGenLoop.boundary q) where
@@ -193,8 +209,8 @@ def boundary {γ : Path X.basepoint b} {p : RelGenLoop N X}
   map_boundary t z hz :=
     (TopPair.liftSnd_apply_eq_iff _ _ _ _).2 (h.apply_eq_path t 0 z (Or.inr hz))
 
-/-- An absolute homotopy along the image of `γ` in `X`, of cubes `I^(Option N)`, is a homotopy
-along `γ` of the corresponding relative cubes. -/
+/-- An absolute homotopy along the image of {lean}`γ` in {lean}`X`, of cubes {lean}`I^(Option N)`,
+is a homotopy along {lean}`γ` of the corresponding relative cubes. -/
 def ofGenLoop {γ : Path X.basepoint b}
     {f : Ω^ (Option N) X.pair.fst (X.pair.map X.basepoint)}
     {g : Ω^ (Option N) X.pair.fst (X.pair.map b)}
@@ -209,7 +225,8 @@ def ofGenLoop {γ : Path X.basepoint b}
   apply_eq_path t s z hsz := h.map_boundary t _
     (piOptionEquivProdHomeomorph_symm_mem_boundary (Cube.mk_mem_prodBoundary hsz))
 
-/-- The constant cube at `γ t` is a homotopy along `γ` between the constant relative cubes. -/
+/-- The constant cube at $`\gamma t` is a homotopy along {lean}`γ` between the constant relative
+cubes. -/
 protected def const (γ : Path X.basepoint b) :
     HomotopyAlong γ (RelGenLoop.const : RelGenLoop N X) RelGenLoop.const where
   toFun ty := X.pair.map (γ ty.1)
@@ -220,7 +237,7 @@ protected def const (γ : Path X.basepoint b) :
   apply_eq_path _ _ _ _ := rfl
 
 /-- A homotopy along a path in the subspace is a homotopy through maps of pairs
-`(I × I^N, ∂(I × I^N)) → (X, A)`. -/
+$`(I \times I^N, \partial(I \times I^N)) \to (X, A)`. -/
 theorem homotopicWith {γ : Path X.basepoint b} {p : RelGenLoop N X}
     {q : RelGenLoop N ⟨X.pair, b⟩} (h : HomotopyAlong γ p q) :
     (p : C(I × (I^N), X.pair.fst)).HomotopicWith q
@@ -238,14 +255,14 @@ end HomotopyAlong
 
 /-! ### Existence: the doubled collar -/
 
-/-- The fold `u ↦ |2u - 1|` of the unit interval onto itself. -/
+/-- The fold $`u \mapsto |2u - 1|` of the unit interval onto itself. -/
 private def foldI (u : I) : I :=
   ⟨|2 * (u : ℝ) - 1|, abs_nonneg _, unitInterval.abs_two_mul_sub_one_le_one u⟩
 
 private theorem continuous_foldI : Continuous foldI :=
   Continuous.subtype_mk (by fun_prop) _
 
-/-- The affine map `s ↦ (1 + s) / 2` of the unit interval onto its upper half. -/
+/-- The affine map $`s \mapsto (1 + s) / 2` of the unit interval onto its upper half. -/
 private def unfoldI (s : I) : I :=
   ⟨(1 + s) / 2, by linarith [s.property.1], by linarith [s.property.2]⟩
 
@@ -267,8 +284,10 @@ private theorem foldI_eq_zero {u : I} (hu : (u : ℝ) = 1 / 2) : foldI u = 0 := 
   simp only [foldI, hu]
   norm_num
 
-/-- The relative cube `p` doubled along its distinguished coordinate: the absolute cube
-`v ↦ p (|2 v_none - 1|, (v_(some i))_i)` of `I^(Option N)`, which is constant on its boundary. -/
+/-- The relative cube {lean}`p` doubled along its distinguished coordinate: the absolute cube
+$`v \mapsto p(|2 v_{\mathrm{none}} - 1|, (v_{\operatorname{some}(i)})_i)` of {lean}`I^(Option N)`,
+which is constant on its boundary.
+-/
 private def double (p : RelGenLoop N X) : Ω^ (Option N) X.pair.fst (X.pair.map X.basepoint) :=
   ⟨(p : C(I × (I^N), X.pair.fst)).comp
       ⟨fun v => (foldI (v none), fun i => v (some i)),
@@ -285,8 +304,8 @@ private theorem double_apply (p : RelGenLoop N X) (v : I^(Option N)) :
     double p v = p (foldI (v none), fun i => v (some i)) :=
   (rfl)
 
-/-- The embedding `(s, z) ↦ ((1 + s) / 2, z)` of `I × I^N` onto the upper half of `I^(Option N)`,
-on which the doubling of a relative cube restricts back to the cube. -/
+/-- The embedding $`(s, z) \mapsto ((1 + s) / 2, z)` of $`I \times I^N` onto the upper half of
+{lean}`I^(Option N)`, on which the doubling of a relative cube restricts back to the cube. -/
 private def unfoldCube : C(I × (I^N), I^(Option N)) :=
   ((piOptionEquivProdHomeomorph fun _ : Option N => I).symm).toContinuousMap.comp
     ⟨fun y => (unfoldI y.1, y.2), (continuous_unfoldI.comp continuous_fst).prodMk continuous_snd⟩
@@ -312,7 +331,7 @@ section Collar
 
 variable [Fintype N]
 
-/-- The collar homotopy of the doubled cube, restricted to the upper half `I × I^N`. -/
+/-- The collar homotopy of the doubled cube, restricted to the upper half $`I \times I^N`. -/
 private def relCollarHomotopy (γ : Path X.basepoint b) (p : RelGenLoop N X) :
     C(I × (I × (I^N)), X.pair.fst) :=
   (GenLoop.collarHomotopy (γ.map X.pair.map.hom.continuous) (double p)).comp
@@ -334,9 +353,9 @@ private theorem relCollarHomotopy_eq (γ : Path X.basepoint b) (p : RelGenLoop N
   rw [relCollarHomotopy_apply, GenLoop.collarHomotopy_boundary _ _ _ (unfoldCube_mem_boundary h)]
   rfl
 
-/-- The face `{0} × I^N` lies on the hyperplane through the centre of the doubled cube, which a
-collar of radius `r` rescales into itself. So on that face a collar of the doubled cube only takes
-values of `p` on the face and values `w` of the outer family. -/
+/-- The face $`\{0\} \times I^N` lies on the hyperplane through the centre of the doubled cube,
+which a collar of radius {lean}`r` rescales into itself. So on that face a collar of the doubled
+cube only takes values of {lean}`p` on the face and values {lean}`w` of the outer family. -/
 private theorem ite_double_unfoldCube_zero_mem_range (p : RelGenLoop N X) {r : ℝ}
     (hr : 1 / 2 ≤ r) (z : I^N) {w : X.pair.fst} (hw : w ∈ Set.range X.pair.map) :
     (if cubeRadius (unfoldCube ((0 : I), z)) ≤ r then
@@ -357,7 +376,7 @@ private theorem relCollarHomotopy_zero_mem_range (γ : Path X.basepoint b) (p : 
   rw [relCollarHomotopy_apply, GenLoop.collarHomotopy_apply]
   exact ite_double_unfoldCube_zero_mem_range p (by linarith [t.property.2]) z ⟨γ _, rfl⟩
 
-/-- **A relative cube transported along a path in the subspace**: the end of the collar homotopy
+/-- *A relative cube transported along a path in the subspace*: the end of the collar homotopy
 of its doubling, restricted to the upper half of the cube. -/
 def transport (γ : Path X.basepoint b) (p : RelGenLoop N X) : RelGenLoop N ⟨X.pair, b⟩ :=
   mk ⟨fun y => relCollarHomotopy γ p (1, y),
@@ -365,7 +384,8 @@ def transport (γ : Path X.basepoint b) (p : RelGenLoop N X) : RelGenLoop N ⟨X
     (fun z => relCollarHomotopy_zero_mem_range γ p 1 z)
     fun s z h => (relCollarHomotopy_eq γ p 1 s z h).trans (congrArg X.pair.map γ.target)
 
-/-- The collar homotopy of the doubling is a homotopy along `γ` from `p` to its transport. -/
+/-- The collar homotopy of the doubling is a homotopy along {lean}`γ` from {lean}`p` to its
+transport. -/
 def collarHomotopyAlong (γ : Path X.basepoint b) (p : RelGenLoop N X) :
     HomotopyAlong γ p (transport γ p) where
   toContinuousMap := relCollarHomotopy γ p
@@ -381,8 +401,8 @@ private theorem transport_apply (γ : Path X.basepoint b) (p : RelGenLoop N X) (
   rw [transport, mk_apply]
   rfl
 
-/-- The transported cube, written out on the doubled cube: `p` shrunk to half size, with the
-values of `γ` on the collar. -/
+/-- The transported cube, written out on the doubled cube: {lean}`p` shrunk to half size, with the
+values of {lean}`γ` on the collar. -/
 private theorem transport_apply_eq (γ : Path X.basepoint b) (p : RelGenLoop N X)
     (y : I × (I^N)) :
     transport γ p y =
@@ -430,8 +450,9 @@ end Collar
 
 /-! ### Canonicity, through the path space -/
 
-/-- The path `q` followed by the tail `γ.subpath t 1` of `γ`, which runs from `γ t` to `b`, as a
-continuous function of the pair `(t, q)` with `q 1 = γ t`. -/
+/-- The path $`q` followed by the tail $`\operatorname{subpath}(\gamma, t, 1)` of {lean}`γ`, which
+runs from $`\gamma t` to {lean}`b`, as a continuous function of the pair $`(t, q)` with
+$`q 1 = \gamma t`. -/
 private def concatTail (γ : Path X.basepoint b) :
     C({x : I × C(I, X.pair.fst) // x.2 1 = X.pair.map (γ x.1)}, C(I, X.pair.fst)) :=
   ContinuousMap.curry ⟨↿fun x : {x : I × C(I, X.pair.fst) // x.2 1 = X.pair.map (γ x.1)} =>
@@ -463,8 +484,8 @@ private theorem pathSpace_apply_one_eq (γ : Path X.basepoint b) (q : BasedTopPa
   rw [γ.source]
   exact ((BasedTopPair.mem_pathSpace_iff _).1 q.property).2
 
-/-- Following each path from `A` to `a` by `γ`, a map from the paths from `A` to `a` to the paths
-from `A` to `b`. -/
+/-- Following each path from $`A` to $`a` by {lean}`γ`, a map from the paths from $`A` to $`a` to
+the paths from $`A` to {lean}`b`. -/
 private def pathSpaceConcat (γ : Path X.basepoint b) :
     C(BasedTopPair.pathSpace X, BasedTopPair.pathSpace ⟨X.pair, b⟩) where
   toFun q := ⟨concatTail γ ⟨(0, q.val), pathSpace_apply_one_eq γ q⟩,
@@ -472,8 +493,9 @@ private def pathSpaceConcat (γ : Path X.basepoint b) :
   continuous_toFun := Continuous.subtype_mk ((concatTail γ).continuous.comp
     (Continuous.subtype_mk (continuous_const.prodMk continuous_subtypeVal) _)) _
 
-/-- The path `t ↦ c_{γ t} ⋆ γ.subpath t 1` in the space of paths from `A` to `b`, from the image of
-the constant path at `a` under `pathSpaceConcat γ` to the constant path at `b`. -/
+/-- The path $`t \mapsto c_{\gamma(t)} \star \operatorname{subpath}(\gamma, t, 1)` in the space of
+paths from $`A` to {lean}`b`, from the image of the constant path at $`a` under
+{lean}`pathSpaceConcat γ` to the constant path at {lean}`b`. -/
 private def pathSpaceTail (γ : Path X.basepoint b) :
     Path (pathSpaceConcat γ (BasedTopPair.pathSpaceBase X))
       (BasedTopPair.pathSpaceBase ⟨X.pair, b⟩) where
@@ -498,8 +520,8 @@ private theorem coe_pathSpaceTail_apply (γ : Path X.basepoint b) (t s : I) :
       else X.pair.map (γ (Icc.convexComb t 1 (projIcc 0 1 zero_le_one (2 * s - 1)))) :=
   (rfl)
 
-/-- The relative cube `q` with its distinguished coordinate run at double speed, the second half
-of it constant at the basepoint. -/
+/-- The relative cube {lean}`q` with its distinguished coordinate run at double speed, the second
+half of it constant at the basepoint. -/
 private def squash (q : RelGenLoop N ⟨X.pair, b⟩) : RelGenLoop N ⟨X.pair, b⟩ :=
   mk ((q : C(I × (I^N), X.pair.fst)).comp
       ⟨fun y => (projIcc 0 1 zero_le_one (2 * y.1), y.2),
@@ -545,8 +567,9 @@ private theorem coe_pathSpaceConcat_apply (γ : Path X.basepoint b)
       else X.pair.map (γ (Icc.convexComb 0 1 (projIcc 0 1 zero_le_one (2 * s - 1)))) :=
   (rfl)
 
-/-- The stages of a homotopy along `γ` of relative cubes, read as generalized loops in the space
-of paths from `A`, each path followed by the tail `γ.subpath t 1` of `γ`. -/
+/-- The stages of a homotopy along {lean}`γ` of relative cubes, read as generalized loops in the
+space of paths from $`A`, each path followed by the tail $`\operatorname{subpath}(\gamma, t, 1)` of
+{lean}`γ`. -/
 private def HomotopyAlong.pathSpaceFamily {γ : Path X.basepoint b} {p : RelGenLoop N X}
     {q : RelGenLoop N ⟨X.pair, b⟩} (h : HomotopyAlong γ p q) :
     C(I × (I^N), BasedTopPair.pathSpace ⟨X.pair, b⟩) where
@@ -568,9 +591,9 @@ section Canonicity
 
 variable [Fintype N]
 
-/-- A homotopy along `γ` of relative cubes, with the paths of each stage followed by the tail of
-`γ`, is an absolute homotopy along `pathSpaceTail γ` of generalized loops in the space of paths
-from `A` to `b`. -/
+/-- A homotopy along {lean}`γ` of relative cubes, with the paths of each stage followed by the tail
+of {lean}`γ`, is an absolute homotopy along {lean}`pathSpaceTail γ` of generalized loops in the
+space of paths from $`A` to {lean}`b`. -/
 private def HomotopyAlong.pathSpace {γ : Path X.basepoint b} {p : RelGenLoop N X}
     {q : RelGenLoop N ⟨X.pair, b⟩} (h : HomotopyAlong γ p q) :
     GenLoop.HomotopyAlong (pathSpaceTail γ)
@@ -609,10 +632,10 @@ namespace RelHomotopyGroup
 
 variable [Fintype N]
 
-/-- **Base-point change for relative homotopy sets.** The map
-`π_{n+1}(X, A, a) → π_{n+1}(X, A, b)` induced by a path `γ` in `A` from `a` to `b`. A homotopy
-along `γ` from a relative cube `p` to `q` carries the class of `p` to the class of `q`
-(`TauCeti.RelGenLoop.HomotopyAlong.transport_mk`). -/
+/-- *Base-point change for relative homotopy sets.* The map
+$`\pi_{n+1}(X, A, a) \to \pi_{n+1}(X, A, b)` induced by a path {lean}`γ` in $`A` from $`a` to
+{lean}`b`. A homotopy along {lean}`γ` from a relative cube $`p` to $`q` carries the class of $`p` to
+the class of $`q` ({forward}`TauCeti.RelGenLoop.HomotopyAlong.transport_mk`). -/
 def transport (γ : Path X.basepoint b) (x : RelHomotopyGroup N X) :
     RelHomotopyGroup N ⟨X.pair, b⟩ :=
   pathSpaceEquiv.symm (homotopyGroupTransport (RelGenLoop.pathSpaceTail γ)
@@ -624,8 +647,9 @@ namespace RelGenLoop
 
 variable [Fintype N]
 
-/-- **The characterisation of relative base-point change.** If there is a homotopy along `γ` from
-`p` to `q`, then transport along `γ` sends the class of `p` to the class of `q`. -/
+/-- *The characterisation of relative base-point change.* If there is a homotopy along {lean}`γ`
+from {lean}`p` to {lean}`q`, then transport along {lean}`γ` sends the class of {lean}`p` to the
+class of {lean}`q`. -/
 theorem HomotopyAlong.transport_mk {γ : Path X.basepoint b} {p : RelGenLoop N X}
     {q : RelGenLoop N ⟨X.pair, b⟩} (h : HomotopyAlong γ p q) :
     RelHomotopyGroup.transport γ (RelHomotopyGroup.mk p) = RelHomotopyGroup.mk q := by
@@ -634,8 +658,8 @@ theorem HomotopyAlong.transport_mk {γ : Path X.basepoint b} {p : RelGenLoop N X
   exact Quotient.sound ((homotopic_pathSpaceHomeo_iff.2 (homotopic_squash q)).trans
     h.pathSpace.homotopic_transport).symm
 
-/-- **Canonicity of the transported relative cube.** A homotopy along `γ` starting at `p` ends at
-a relative cube homotopic to `transport γ p`. -/
+/-- *Canonicity of the transported relative cube.* A homotopy along {lean}`γ` starting at {lean}`p`
+ends at a relative cube homotopic to {lean}`transport γ p`. -/
 theorem HomotopyAlong.homotopic_transport {γ : Path X.basepoint b} {p : RelGenLoop N X}
     {q : RelGenLoop N ⟨X.pair, b⟩} (h : HomotopyAlong γ p q) : Homotopic q (transport γ p) :=
   RelHomotopyGroup.mk_eq_mk.1 (h.transport_mk.symm.trans (collarHomotopyAlong γ p).transport_mk)
@@ -700,8 +724,8 @@ theorem transport_default (γ : Path X.basepoint b) :
   rw [default_eq, default_eq]
   exact (RelGenLoop.HomotopyAlong.const γ).transport_mk
 
-/-- **Base-point change for relative homotopy sets.** A path from `a` to `b` in the subspace
-induces a bijection `π_{n+1}(X, A, a) ≃ π_{n+1}(X, A, b)`. -/
+/-- *Base-point change for relative homotopy sets.* A path from $`a` to {lean}`b` in the subspace
+induces a bijection $`\pi_{n+1}(X, A, a) \simeq \pi_{n+1}(X, A, b)`. -/
 def equivOfPath (γ : Path X.basepoint b) :
     RelHomotopyGroup N X ≃ RelHomotopyGroup N ⟨X.pair, b⟩ where
   toFun := transport γ
@@ -709,13 +733,15 @@ def equivOfPath (γ : Path X.basepoint b) :
   left_inv := transport_symm_transport γ
   right_inv := transport_transport_symm γ
 
-/-- `equivOfPath γ` is the base-point change map `transport γ`. -/
+/-- {lean}`equivOfPath (N := N) γ` is the base-point change map
+{lean}`(transport γ : RelHomotopyGroup N X → RelHomotopyGroup N ⟨X.pair, b⟩)`. -/
 @[simp]
 theorem equivOfPath_apply (γ : Path X.basepoint b) (x : RelHomotopyGroup N X) :
     equivOfPath γ x = transport γ x :=
   (rfl)
 
-/-- The inverse of `equivOfPath γ` is the base-point change map `transport` along `γ.symm`. -/
+/-- The inverse of {lean}`equivOfPath (N := N) γ` is the base-point change map {name}`transport`
+along {lean}`γ.symm`. -/
 @[simp]
 theorem equivOfPath_symm_apply (γ : Path X.basepoint b) (x : RelHomotopyGroup N ⟨X.pair, b⟩) :
     (equivOfPath γ).symm x = transport (X := ⟨X.pair, b⟩) γ.symm x :=
@@ -751,15 +777,15 @@ theorem equivOfPath_congr {γ γ' : Path X.basepoint b} (h : γ.Homotopic γ') :
   rw [equivOfPath_apply, equivOfPath_apply, transport_congr h]
 
 omit [Fintype N] in
-/-- The relative homotopy set at `a` is trivial if and only if it is trivial at any point `b` of
-the subspace joined to `a` by a path in the subspace. -/
+/-- The relative homotopy set at $`a` is trivial if and only if it is trivial at any point {lean}`b`
+of the subspace joined to $`a` by a path in the subspace. -/
 theorem subsingleton_iff_of_joined [Finite N] (h : Joined X.basepoint b) :
     Subsingleton (RelHomotopyGroup N X) ↔ Subsingleton (RelHomotopyGroup N ⟨X.pair, b⟩) :=
   have := Fintype.ofFinite N
   (equivOfPath h.somePath).subsingleton_congr
 
-/-- Transport commutes with the boundary map: restricted to the face in `A`, it is base-point
-change of homotopy groups of `A`. -/
+/-- Transport commutes with the boundary map: restricted to the face in $`A`, it is base-point
+change of homotopy groups of $`A`. -/
 @[simp]
 theorem boundary_transport (γ : Path X.basepoint b) (x : RelHomotopyGroup N X) :
     boundary (transport γ x) = homotopyGroupTransport γ (boundary x) := by
@@ -767,8 +793,8 @@ theorem boundary_transport (γ : Path X.basepoint b) (x : RelHomotopyGroup N X) 
   rw [transport_mk, boundary_mk, boundary_mk, homotopyGroupTransport_mk]
   exact Quotient.sound (RelGenLoop.collarHomotopyAlong γ p).boundary.homotopic_transport
 
-/-- Transport commutes with the map `π_{n+1}(X, a) → π_{n+1}(X, A, a)`: on absolute classes it is
-base-point change of homotopy groups of `X` along the image of `γ`. -/
+/-- Transport commutes with the map $`\pi_{n+1}(X, a) \to \pi_{n+1}(X, A, a)`: on absolute classes
+it is base-point change of homotopy groups of {lean}`X` along the image of {lean}`γ`. -/
 @[simp]
 theorem transport_ofHomotopyGroup (γ : Path X.basepoint b)
     (x : HomotopyGroup (Option N) X.pair.fst (X.pair.map X.basepoint)) :
@@ -779,8 +805,8 @@ theorem transport_ofHomotopyGroup (γ : Path X.basepoint b)
   rw [ofHomotopyGroup_mk, homotopyGroupTransport_mk, ofHomotopyGroup_mk]
   exact (RelGenLoop.HomotopyAlong.ofGenLoop (GenLoop.collarHomotopyAlong _ f)).transport_mk
 
-/-- Transport is natural in morphisms of based pairs `f : X ⟶ Y`, along the image of the path,
-which starts at the basepoint of `Y`. -/
+/-- Transport is natural in morphisms of based pairs $`f : X \longrightarrow Y`, along the image of
+the path, which starts at the basepoint of {lean}`Y`. -/
 @[simp]
 theorem map_transport {Y : BasedTopPair.{u}} (f : X ⟶ Y) (γ : Path X.basepoint b)
     (x : RelHomotopyGroup N X) :
@@ -809,20 +835,22 @@ theorem transport_mul (γ : Path X.basepoint b) (x y : RelHomotopyGroup N X) :
     simp [transport]
   rw [h, _root_.map_mul]
 
-/-- **Base-point change for relative homotopy groups.** A path from `a` to `b` in the subspace
-induces a group isomorphism `π_{n+1}(X, A, a) ≃* π_{n+1}(X, A, b)` for `n ≥ 1`. -/
+/-- *Base-point change for relative homotopy groups.* A path from $`a` to {lean}`b` in the subspace
+induces a group isomorphism $`\pi_{n+1}(X, A, a) \simeq_{*} \pi_{n+1}(X, A, b)` for $`n \ge 1`. -/
 def mulEquivOfPath (γ : Path X.basepoint b) :
     RelHomotopyGroup N X ≃* RelHomotopyGroup N ⟨X.pair, b⟩ where
   toEquiv := equivOfPath γ
   map_mul' := transport_mul γ
 
-/-- `mulEquivOfPath γ` is the base-point change map `transport γ`. -/
+/-- {lean}`mulEquivOfPath (N := N) γ` is the base-point change map
+{lean}`(transport γ : RelHomotopyGroup N X → RelHomotopyGroup N ⟨X.pair, b⟩)`. -/
 @[simp]
 theorem mulEquivOfPath_apply (γ : Path X.basepoint b) (x : RelHomotopyGroup N X) :
     mulEquivOfPath γ x = transport γ x :=
   (rfl)
 
-/-- The inverse of `mulEquivOfPath γ` is the base-point change map `transport` along `γ.symm`. -/
+/-- The inverse of {lean}`mulEquivOfPath (N := N) γ` is the base-point change map
+{name}`transport` along {lean}`γ.symm`. -/
 @[simp]
 theorem mulEquivOfPath_symm_apply (γ : Path X.basepoint b)
     (x : RelHomotopyGroup N ⟨X.pair, b⟩) :

@@ -9,62 +9,68 @@ public import TauCeti.AlgebraicTopology.JamesReducedProduct.Basic
 public import TauCeti.Topology.CWComplex.Classical.Countable
 import TauCeti.Topology.Coherent
 import TauCeti.Topology.Separation.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The James reduced product of a CW complex with countably many cells is a topological monoid
 
-The multiplication of the James reduced product `J X` is continuous on the compactly generated
-product `k(J X × J X)` (`TauCeti.JamesReducedProduct.continuous_mul_compactlyGenerated`), so `J X`
-is a topological monoid as soon as the product topology of `J X × J X` is compactly generated.
-This file shows that it is when `X` is a Hausdorff `k_ω`-space: the union of an increasing sequence
-of compact subsets `A n` carrying the topology coherent with them. A Hausdorff CW complex with
-countably many cells is such a space (`TauCeti.exists_isCoherentWith_monotone_isCompact`), so its
-James reduced product is a topological monoid (`TauCeti.JamesReducedProduct.continuousMul`).
+The multiplication of the James reduced product $`J X` is continuous on the compactly generated
+product $`k(J X \times J X)`
+({name}`TauCeti.JamesReducedProduct.continuous_mul_compactlyGenerated`), so $`J X` is a topological
+monoid as soon as the product topology of $`J X \times J X` is compactly generated. This file shows
+that it is when $`X` is a Hausdorff $`k_{\omega}`-space: the union of an increasing sequence of
+compact subsets $`A(n)` carrying the topology coherent with them. A Hausdorff CW complex with
+countably many cells is such a space ({name}`TauCeti.exists_isCoherentWith_monotone_isCompact`), so
+its James reduced product is a topological monoid
+({forward}`TauCeti.JamesReducedProduct.continuousMul`).
 
-The proof shows that `J X` is in turn the union of an increasing sequence of compact Hausdorff
+The proof shows that $`J X` is in turn the union of an increasing sequence of compact Hausdorff
 subspaces carrying its topology. The product of two such spaces carries the topology coherent with
-the products of the pieces (`Topology.IsCoherentWith.prod`), which are compact Hausdorff, so it is
-compactly generated (`Topology.IsCoherentWith.uCompactlyGeneratedSpace`). Hausdorffness of `J X`
-itself is not needed.
+the products of the pieces ({name}`Topology.IsCoherentWith.prod`), which are compact Hausdorff, so
+it is compactly generated ({name}`Topology.IsCoherentWith.uCompactlyGeneratedSpace`). Hausdorffness
+of $`J X` itself is not needed.
 
-* Two words have the same reduced word when their first letters agree and so do the reduced words
-  of the rest, or when one of them begins with the basepoint and deleting it leaves the same
-  reduced word (`TauCeti.JamesReducedProduct.mk_cons_eq_mk_cons_iff`). By induction on the lengths,
-  for Hausdorff `X` the pairs of words with the same reduced word form a closed subset of
-  `Xᵐ × Xⁿ` (`TauCeti.JamesReducedProduct.isClosed_setOf_mk_eq_mk`).
-* So the reduced words of a compact set `C` of words form a closed subset of `J X`
-  (`TauCeti.JamesReducedProduct.isClosed_image_mk`): the families of words from compact Hausdorff
-  spaces that land in it are cut out by projecting a closed set along `C`. The same holds for the
-  closed subsets of `C`, so `C` maps onto its image by a closed map, which identifies the image
-  with the quotient of `C` by a closed relation; hence the image is compact Hausdorff
-  (`TauCeti.JamesReducedProduct.isCompact_image_mk`,
-  `TauCeti.JamesReducedProduct.t2Space_image_mk`).
-* A continuous family of words over a compact Hausdorff space has its letters in a compact subset
-  of `X`, hence in some `A N`. So `J X` carries the topology coherent with the reduced words of
-  length at most `n` with letters in `A n`
-  (`TauCeti.JamesReducedProduct.isCoherentWith_image_mk`), compact Hausdorff subspaces which
-  increase and cover `J X`.
+* Two words have the same reduced word when their first letters agree and so do the reduced words of
+  the rest, or when one of them begins with the basepoint and deleting it leaves the same reduced
+  word ({name}`TauCeti.JamesReducedProduct.mk_cons_eq_mk_cons_iff`). By induction on the lengths,
+  for Hausdorff $`X` the pairs of words with the same reduced word form a closed subset of
+  $`X^m \times X^n` ({forward}`TauCeti.JamesReducedProduct.isClosed_setOf_mk_eq_mk`).
+* So the reduced words of a compact set $`C` of words form a closed subset of $`J X`
+  ({forward}`TauCeti.JamesReducedProduct.isClosed_image_mk`): the families of words from compact
+  Hausdorff spaces that land in it are cut out by projecting a closed set along $`C`. The same holds
+  for the closed subsets of $`C`, so $`C` maps onto its image by a closed map, which identifies the
+  image with the quotient of $`C` by a closed relation; hence the image is compact Hausdorff
+  ({forward}`TauCeti.JamesReducedProduct.isCompact_image_mk`,
+  {forward}`TauCeti.JamesReducedProduct.t2Space_image_mk`).
+* A continuous family of words over a compact Hausdorff space has its letters in a compact subset of
+  $`X`, hence in some $`A(N)`. So $`J X` carries the topology coherent with the reduced words of
+  length at most $`n` with letters in $`A(n)`
+  ({forward}`TauCeti.JamesReducedProduct.isCoherentWith_image_mk`), compact Hausdorff subspaces
+  which increase and cover $`J X`.
 
 ## Main results
 
-* `TauCeti.JamesReducedProduct.isClosed_setOf_mk_eq_mk`: for Hausdorff `X`, having the same
-  reduced word is a closed relation on words.
-* `TauCeti.JamesReducedProduct.isClosed_image_mk`, `TauCeti.JamesReducedProduct.t2Space_image_mk`:
-  for Hausdorff `X`, the reduced words of a compact set of words form a closed Hausdorff subspace of
-  `J X`.
-* `TauCeti.JamesReducedProduct.isCoherentWith_image_mk`: if a `T₁` space `X` carries the topology
-  coherent with an increasing sequence of subsets `A n` covering it, then `J X` carries the topology
-  coherent with the sets of reduced words of length at most `n` with letters in `A n`.
-* `TauCeti.JamesReducedProduct.continuousMul_of_isCoherentWith`: the James reduced product of a
-  Hausdorff `k_ω`-space is a topological monoid.
-* `TauCeti.JamesReducedProduct.continuousMul`: the James reduced product of a Hausdorff CW complex
-  with countably many cells is a topological monoid. No cell structure on `J X` is needed, and the
-  basepoint need not be a `0`-cell.
+* {forward}`TauCeti.JamesReducedProduct.isClosed_setOf_mk_eq_mk`: for Hausdorff $`X`, having the
+  same reduced word is a closed relation on words.
+* {forward}`TauCeti.JamesReducedProduct.isClosed_image_mk`,
+  {forward}`TauCeti.JamesReducedProduct.t2Space_image_mk`: for Hausdorff $`X`, the reduced words of
+  a compact set of words form a closed Hausdorff subspace of $`J X`.
+* {forward}`TauCeti.JamesReducedProduct.isCoherentWith_image_mk`: if a $`T_1` space $`X` carries the
+  topology coherent with an increasing sequence of subsets $`A(n)` covering it, then $`J X` carries
+  the topology coherent with the sets of reduced words of length at most $`n` with letters in
+  $`A(n)`.
+* {forward}`TauCeti.JamesReducedProduct.continuousMul_of_isCoherentWith`: the James reduced product
+  of a Hausdorff $`k_{\omega}`-space is a topological monoid.
+* {forward}`TauCeti.JamesReducedProduct.continuousMul`: the James reduced product of a Hausdorff CW
+  complex with countably many cells is a topological monoid. No cell structure on $`J X` is needed,
+  and the basepoint need not be a $`0`-cell.
 
 ## References
 
-* I. M. James, *Reduced product spaces*, Ann. of Math. (2) 62 (1955), 170–197.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.C, and Appendix,
+* I. M. James, _Reduced product spaces_, Ann. of Math. (2) 62 (1955), 170–197.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.C, and Appendix,
   Theorem A.6.
 -/
 
@@ -88,8 +94,8 @@ section T2Space
 
 variable [T2Space X]
 
-/-- For a Hausdorff space `X`, the pairs of words with the same reduced word form a closed subset of
-`Xᵐ × Xⁿ`. -/
+/-- For a Hausdorff space {lean}`X`, the pairs of words with the same reduced word form a closed
+subset of $`X^m \times X^n`. -/
 theorem isClosed_setOf_mk_eq_mk (m n : ℕ) :
     IsClosed {p : (Fin m → X) × (Fin n → X) | (mk p.1 : JamesReducedProduct X x₀) = mk p.2} := by
   induction m generalizing n with
@@ -124,8 +130,8 @@ theorem isClosed_setOf_mk_eq_mk (m n : ℕ) :
           (((isClosed_eq (by fun_prop) continuous_const).inter (ihn.preimage (by fun_prop))).union
             ((isClosed_eq (by fun_prop) (by fun_prop)).inter ((ihm _).preimage (by fun_prop))))
 
-/-- For a Hausdorff space `X`, the reduced words of a compact set of words form a closed subset of
-`J X`. -/
+/-- For a Hausdorff space {lean}`X`, the reduced words of a compact set of words form a closed
+subset of $`J X`. -/
 theorem isClosed_image_mk {n : ℕ} {C : Set (Fin n → X)} (hC : IsCompact C) :
     IsClosed (mk '' C : Set (JamesReducedProduct X x₀)) := by
   have := isCompact_iff_compactSpace.1 hC
@@ -140,18 +146,20 @@ theorem isClosed_image_mk {n : ℕ} {C : Set (Fin n → X)} (hC : IsCompact C) :
   exact isClosedMap_fst_of_compactSpace _ ((isClosed_setOf_mk_eq_mk m n).preimage
     (g.continuous.prodMap continuous_subtypeVal))
 
-/-- For a Hausdorff space `X`, the reduced words of a compact set of words form a compact subset of
-`J X`. Hausdorffness makes the compact set `C` compactly generated, so that its reduced words depend
-continuously on its points (`TauCeti.JamesReducedProduct.continuous_mk`): the topology of `J X` is
-final for the compactly generated powers `k(Xⁿ)`, not for the powers `Xⁿ`. -/
+/-- For a Hausdorff space {lean}`X`, the reduced words of a compact set of words form a compact
+subset of $`J X`. Hausdorffness makes the compact set {lean}`C` compactly generated, so that its
+reduced words depend continuously on its points ({name}`TauCeti.JamesReducedProduct.continuous_mk`):
+the topology of $`J X` is final for the compactly generated powers $`k(X^n)`, not for the powers
+$`X^n`. -/
 theorem isCompact_image_mk {n : ℕ} {C : Set (Fin n → X)} (hC : IsCompact C) :
     IsCompact (mk '' C : Set (JamesReducedProduct X x₀)) := by
   have := isCompact_iff_compactSpace.1 hC
   rw [image_eq_range]
   exact isCompact_range (continuous_mk continuous_subtypeVal)
 
-/-- For a Hausdorff space `X`, the reduced words of a compact set `C` of words form a Hausdorff
-subspace of `J X`: the quotient of `C` by the closed relation of having the same reduced word. -/
+/-- For a Hausdorff space {lean}`X`, the reduced words of a compact set {lean}`C` of words form a
+Hausdorff subspace of $`J X`: the quotient of {lean}`C` by the closed relation of having the same
+reduced word. -/
 theorem t2Space_image_mk {n : ℕ} {C : Set (Fin n → X)} (hC : IsCompact C) :
     T2Space (mk '' C : Set (JamesReducedProduct X x₀)) := by
   have := isCompact_iff_compactSpace.1 hC
@@ -182,18 +190,19 @@ theorem t2Space_image_mk {n : ℕ} {C : Set (Fin n → X)} (hC : IsCompact C) :
 
 end T2Space
 
-/-! ### `k_ω`-spaces -/
+/-! ### $`k_{\omega}`-spaces -/
 
 variable {A : ℕ → Set X}
 
-/-- **The topology of the James reduced product of a `k_ω`-space.** If a `T₁` space `X` is the
-union of an increasing sequence of subsets `A n` and carries the topology coherent with them, then
-`J X` carries the topology coherent with the sets of reduced words of length at most `n` with
-letters in `A n`. These sets increase and cover `J X`
-(`TauCeti.JamesReducedProduct.monotone_image_mk_univ_pi_insert`,
-`TauCeti.JamesReducedProduct.iUnion_image_mk_univ_pi_insert`), and they are compact Hausdorff when
-`X` is Hausdorff and the `A n` are compact (`TauCeti.JamesReducedProduct.isCompact_image_mk`,
-`TauCeti.JamesReducedProduct.t2Space_image_mk`). -/
+/-- *The topology of the James reduced product of a $`k_{\omega}`-space.* If a $`T_1` space
+{lean}`X` is the union of an increasing sequence of subsets $`A(n)` and carries the topology
+coherent with them, then $`J X` carries the topology coherent with the sets of reduced words of
+length at most $`n` with letters in $`A(n)`. These sets increase and cover $`J X`
+({name}`TauCeti.JamesReducedProduct.monotone_image_mk_univ_pi_insert`,
+{name}`TauCeti.JamesReducedProduct.iUnion_image_mk_univ_pi_insert`), and they are compact Hausdorff
+when {lean}`X` is Hausdorff and the $`A(n)` are compact
+({name}`TauCeti.JamesReducedProduct.isCompact_image_mk`,
+{name}`TauCeti.JamesReducedProduct.t2Space_image_mk`). -/
 theorem isCoherentWith_image_mk [T1Space X] (hA : Monotone A) (hAc : IsCoherentWith (range A))
     (hAX : ⋃ n, A n = univ) :
     IsCoherentWith (range fun n =>
@@ -207,10 +216,10 @@ theorem isCoherentWith_image_mk [T1Space X] (hA : Monotone A) (hAc : IsCoherentW
     mk_mem_image_univ_pi_insert_of_forall_mem hA fun i => hN (mem_iUnion.2 ⟨i, mem_range_self t⟩)
   exact (hs _ (mem_range_self (max N m))).preimage ((continuous_mk g.continuous).subtype_mk hmem)
 
-/-- **The James reduced product of a Hausdorff `k_ω`-space is a topological monoid.** If a
-Hausdorff space `X` is the union of a sequence of compact subsets `A n` and carries the topology
-coherent with them, then the multiplication of `J X` is continuous for the product topology of
-`J X × J X`. -/
+/-- *The James reduced product of a Hausdorff $`k_{\omega}`-space is a topological monoid.* If a
+Hausdorff space {lean}`X` is the union of a sequence of compact subsets $`A(n)` and carries the
+topology coherent with them, then the multiplication of $`J X` is continuous for the product
+topology of $`J X \times J X`. -/
 theorem continuousMul_of_isCoherentWith [T2Space X] (hAc : IsCoherentWith (range A))
     (hAX : ⋃ n, A n = univ) (hAK : ∀ n, IsCompact (A n)) :
     ContinuousMul (JamesReducedProduct X x₀) := by
@@ -240,8 +249,8 @@ theorem continuousMul_of_isCoherentWith [T2Space X] (hAc : IsCoherentWith (range
       inferInstance
   exact continuousMul_of_uCompactlyGeneratedSpace_prod
 
-/-- **The James reduced product of a Hausdorff CW complex with countably many cells is a
-topological monoid**: its multiplication is continuous for the product topology of `J X × J X`. -/
+/-- *The James reduced product of a Hausdorff CW complex with countably many cells is a topological
+monoid*: its multiplication is continuous for the product topology of $`J X \times J X`. -/
 instance continuousMul [T2Space X] [CWComplex (univ : Set X)]
     [Countable (Σ n, RelCWComplex.cell (univ : Set X) n)] :
     ContinuousMul (JamesReducedProduct X x₀) :=

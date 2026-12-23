@@ -10,28 +10,31 @@ public import TauCeti.RepresentationTheory.Rep.CoinvariantsTensor
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of associated local coefficient systems
 
-For a quotient covering `p : E ⟶ B` by a group `G`, choosing a sheet over `x` identifies
-the fibre of the local system associated to a representation `A` with the underlying
-module of `A`. The identification sends `⟦a ⊗ [g • e]⟧` to `A.ρ g⁻¹ a`, and is natural
-in `A`. It uses Mathlib's `Representation.coinvariantsTprodLeftRegularLEquiv` after
-identifying the fibre torsor with `G`. The tensor-coinvariant equivalence is Mathlib's
+For a quotient covering $`p : E \longrightarrow B` by a group $`G`, choosing a sheet over $`x`
+identifies the fibre of the local system associated to a representation $`A` with the underlying
+module of $`A`. The identification sends $`[\![ a \otimes [g \cdot e] ]\!]` to $`\rho_A(g^{-1})(a)`,
+and is natural in $`A`. It uses Mathlib's {name}`Representation.coinvariantsTprodLeftRegularLEquiv`
+after identifying the fibre torsor with $`G`. The tensor-coinvariant equivalence is Mathlib's
 construction by Amelia Livingston. In particular the fibres are projective when the underlying
-module of `A` is projective over `k`
-(`IsQuotientCoveringMap.projective_associatedLocalSystem_obj`).
+module of $`A` is projective over $`k`
+({forward}`IsQuotientCoveringMap.projective_associatedLocalSystem_obj`).
 
-Consequently `IsQuotientCoveringMap.associatedLocalSystemFunctor` preserves small limits
+Consequently {name}`IsQuotientCoveringMap.associatedLocalSystemFunctor` preserves small limits
 and small colimits. In particular, a short exact sequence of representations gives a
 short exact sequence of local systems, without any flatness assumption. This supplies
 the coefficient sequences for comparing twisted singular homology with group homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
 -/
 
 public section
@@ -56,8 +59,8 @@ def associatedLocalSystemFiberIso (A : Rep.{u} k G) {x : FundamentalGroupoid B}
       (fiberRepresentationIsoLeftRegular hG k e) ≪≫
     (Representation.coinvariantsTprodLeftRegularLEquiv A.ρ).toModuleIso
 
-/-- In sheet coordinates the class of `a ⊗ r[e']` is `r • A.ρ g⁻¹ a`,
-where `e' = g • e`. -/
+/-- In sheet coordinates the class of $`a \otimes r[e']` is $`r \cdot \rho_A(g^{-1})(a)`,
+where $`e' = g \cdot e`. -/
 @[simp↓]
 lemma associatedLocalSystemFiberIso_hom_coinvariantsTensorMk (A : Rep.{u} k G)
     {x : FundamentalGroupoid B}
@@ -75,7 +78,7 @@ lemma associatedLocalSystemFiberIso_hom_coinvariantsTensorMk (A : Rep.{u} k G)
     fiberRepresentationIsoLeftRegular_hom_single]
   simp [Rep.coinvariantsTensorMk]
 
-/-- The inverse fibre identification sends `a` to the tensor class using the chosen sheet. -/
+/-- The inverse fibre identification sends {lean}`a` to the tensor class using the chosen sheet. -/
 -- Match before simplification changes the implicit fibre carrier.
 @[simp↓]
 lemma associatedLocalSystemFiberIso_inv_apply (A : Rep.{u} k G)
@@ -103,7 +106,7 @@ lemma associatedLocalSystemFiberIso_hom_naturality {A A' : Rep.{u} k G} (f : A �
   simp
 
 /-- The fibres of the local system associated to a representation are projective as soon as its
-underlying module is projective over `k`, being isomorphic to it. -/
+underlying module is projective over {lean}`k`, being isomorphic to it. -/
 instance projective_associatedLocalSystem_obj (A : Rep.{u} k G) [Module.Projective k A]
     (x : FundamentalGroupoid B) : Projective ((hG.associatedLocalSystem k A).obj x) :=
   have ⟨e, he⟩ := hG.surjective x.as

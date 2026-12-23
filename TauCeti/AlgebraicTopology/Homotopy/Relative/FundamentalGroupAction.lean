@@ -6,23 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.BasepointChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group action on relative homotopy groups
 
-The representation uses `RelHomotopyGroup.mulEquivOfPath`, its homotopy-invariance and
-composition laws from `Relative.BasepointChange`, and the path-class transport API there.
-Mathlib's `FundamentalGroup.mul_def` multiplies loops in reverse concatenation order.
-Transport along `δ.trans γ` first transports along `δ`, then along `γ`, agreeing with the
-composition product of `MulAut`. No reversal of individual loops is needed.
+The representation uses
+{name (full := TauCeti.RelHomotopyGroup.mulEquivOfPath)}`RelHomotopyGroup.mulEquivOfPath`, its
+homotopy-invariance and composition laws from
+{module}`TauCeti.AlgebraicTopology.Homotopy.Relative.BasepointChange`, and the path-class transport
+API there. Mathlib's {name}`FundamentalGroup.mul_def` multiplies loops in reverse concatenation
+order. Transport along the concatenation {name}`Path.trans` of $`\delta` and $`\gamma` first
+transports along $`\delta`, then along $`\gamma`, agreeing with the composition product of
+{name}`MulAut`. No reversal of individual loops is needed.
 
 This supplies the fundamental-group action used to form the relative Hurewicz coinvariants.
 The action requires no connectivity assumptions; the quotient comparison is further work.
 
 ## Main declarations
 
-* `TauCeti.RelHomotopyGroup.fundamentalGroupMulAut`: the fundamental-group representation.
-* `TauCeti.RelHomotopyGroup.fundamentalGroupMulAut_apply`: evaluation at any loop class.
+* {forward}`TauCeti.RelHomotopyGroup.fundamentalGroupMulAut`: the fundamental-group representation.
+* {forward}`TauCeti.RelHomotopyGroup.fundamentalGroupMulAut_apply`: evaluation at any loop class.
 -/
 
 public section

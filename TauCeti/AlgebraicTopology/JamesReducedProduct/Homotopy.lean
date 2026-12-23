@@ -8,23 +8,26 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import TauCeti.AlgebraicTopology.JamesReducedProduct.Basic
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed homotopies and the James reduced product
 
-A pointed homotopy induces a homotopy through continuous monoid homomorphisms of James
-reduced products (`TauCeti.JamesReducedProduct.map_homotopicWith`). At time `t` we apply the
-same time slice to every letter. Although letters can disappear as they hit the basepoint,
-the resulting word varies continuously, and its length never exceeds the original length.
+A pointed homotopy induces a homotopy through continuous monoid homomorphisms of James reduced
+products ({forward}`TauCeti.JamesReducedProduct.map_homotopicWith`). At time $`t` we apply the same
+time slice to every letter. Although letters can disappear as they hit the basepoint, the resulting
+word varies continuously, and its length never exceeds the original length.
 
 Consequently a change of pointed model by a pointed homotopy equivalence induces a homotopy
 equivalence both on the entire reduced product and on each stage of the word filtration.
-We use the compactly generated word topology of `TauCeti.JamesReducedProduct`; neither space
+We use the compactly generated word topology of {name}`TauCeti.JamesReducedProduct`; neither space
 needs to be a CW complex.
 
 ## References
 
-* I. M. James, *Reduced product spaces*, Annals of Mathematics 62 (1955), 170–197.
+* I. M. James, _Reduced product spaces_, Annals of Mathematics 62 (1955), 170–197.
 * The time-slice construction and names follow the proposal in TauCeti PR #56186.
 -/
 
@@ -85,7 +88,7 @@ theorem map_homotopicWith (h : f.HomotopicRel g {x₀}) :
       (· ∈ Set.range ContinuousMonoidHom.toContinuousMap) :=
   h.map (mapHomotopy hf)
 
-/-- The restriction of the induced homotopy to `J_r`, relative to the empty word. -/
+/-- The restriction of the induced homotopy to $`J_r`, relative to the empty word. -/
 def filtrationMapHomotopy (r : ℕ) :
     (filtrationMap f hf r).HomotopyRel
       (filtrationMap g (HomotopicRel.snd_apply_eq ⟨H⟩ hf) r)
@@ -150,7 +153,7 @@ theorem filtrationMap_comp_filtrationMap_homotopicRel_id (r : ℕ) :
   obtain ⟨H⟩ := hgf
   exact ⟨filtrationMapHomotopy _ H r⟩
 
-/-- Each stage `J_r` depends only on the pointed homotopy type. Its comparison maps
+/-- Each stage $`J_r` depends only on the pointed homotopy type. Its comparison maps
 are the restrictions of the maps on the full James reduced products. -/
 def filtrationMapHomotopyEquiv (r : ℕ) : filtration X x₀ r ≃ₕ filtration Y y₀ r :=
   have hg := hgf.apply_eq_of_comp hf

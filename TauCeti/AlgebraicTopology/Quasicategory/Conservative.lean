@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory
 public import TauCeti.AlgebraicTopology.Quasicategory.PointwiseEquivalence
 
+set_option doc.verso true
+
 /-!
 # Conservative functors of quasicategories
 
@@ -21,7 +23,7 @@ diagram shape also detects conservativity by means of constant diagrams.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Theorem 4.7.3.5 (the conservativity hypothesis).
+* J. Lurie, _Higher Algebra_, Theorem 4.7.3.5 (the conservativity hypothesis).
 -/
 
 public section

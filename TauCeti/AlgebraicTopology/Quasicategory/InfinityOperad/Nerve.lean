@@ -12,46 +12,53 @@ import TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Nerve
 import TauCeti.AlgebraicTopology.SimplicialSet.Discrete
 import TauCeti.CategoryTheory.ComposableArrows.Basic
 import TauCeti.CategoryTheory.FiberedCategory.HomLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nerves of categories of operators are `∞`-operads
+# Nerves of categories of operators are $`\infty`-operads
 
-A functor `F : E ⥤ Fin_*` to the category `TauCeti.FinPointed` of finite pointed sets gives a map
-of nerves `nerveMap F : N(E) ⟶ N(Fin_*)`. This file gives conditions on `F` under which this map is
-an `∞`-operad (`SSet.InfinityOperad.of_nerveMap`). They apply to the categories of operators of the
-associative operad and of the operad `LM` of left modules
-(`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Assoc` and
-`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.LM`).
+A functor $`F : E \to \mathrm{Fin}_*` to the category {name}`TauCeti.FinPointed` of finite pointed
+sets gives a map of nerves $`\operatorname{nerveMap}(F) : N(E) \longrightarrow N(\mathrm{Fin}_*)`.
+This file gives conditions on $`F` under which this map is an $`\infty`-operad
+({forward}`SSet.InfinityOperad.of_nerveMap`). They apply to the categories of operators of the
+associative operad and of the operad $`\mathrm{LM}` of left modules
+({module -checked}`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Assoc` and
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.LM`).
 
-The conditions on `F` are the ordinary counterparts of the axioms of an `∞`-operad:
+The conditions on $`F` are the ordinary counterparts of the axioms of an $`\infty`-operad:
 
-1. every inert map `F.obj x ⟶ n` lifts to a strongly coCartesian morphism with source `x`;
-2. every family of objects `cᵢ` over `⟨1⟩` is the family of targets of strongly coCartesian lifts
-   `y ⟶ cᵢ` of the inert projections `ρ i : ⟨n⟩ ⟶ ⟨1⟩`;
-3. for every family `φᵢ : y ⟶ cᵢ` of strongly coCartesian lifts of the projections `ρ i`, every
-   object `x` and every map `e : F.obj x ⟶ F.obj y`, postcomposition with the `φᵢ` is a bijection
-   from the morphisms `x ⟶ y` over `e` to the families of morphisms `x ⟶ cᵢ` over `e ≫ ρ i`.
+1. every inert map $`F(x) \longrightarrow n` lifts to a strongly coCartesian morphism with source
+   $`x`;
+2. every family of objects $`c_i` over $`\langle1\rangle` is the family of targets of strongly
+   coCartesian lifts $`y \longrightarrow c_i` of the inert projections
+   $`\rho i : \langle n\rangle \longrightarrow \langle1\rangle`;
+3. for every family $`\varphi_i : y \longrightarrow c_i` of strongly coCartesian lifts of the
+   projections $`\rho i`, every object $`x` and every map $`e : F(x) \longrightarrow F(y)`,
+   postcomposition with the $`\varphi_i` is a bijection from the morphisms $`x \longrightarrow y`
+   over $`e` to the families of morphisms $`x \longrightarrow c_i` over $`e \gg \rho i`.
 
-The nerve of a category is an `∞`-category whose right mapping spaces are discrete
-(`SSet.rightMappingSpace.constEdgeIso`), so the Segal maps of `nerveMap F` are maps between
-discrete simplicial sets, and they are isomorphisms as soon as they are bijective on vertices,
-which is condition 3. Strongly coCartesian morphisms give coCartesian edges of the nerve
-(`CategoryTheory.nerve.isCoCartesian_edgeMk_of_isStronglyCocartesian`), which gives the lifts.
-Conversely, coCartesian edges of a nerve give strongly coCartesian morphisms
-(`CategoryTheory.nerve.isStronglyCocartesian_of_isCoCartesian_edgeMk`), so condition 3 applies
+The nerve of a category is an $`\infty`-category whose right mapping spaces are discrete
+({name}`SSet.rightMappingSpace.constEdgeIso`), so the Segal maps of $`\operatorname{nerveMap}(F)`
+are maps between discrete simplicial sets, and they are isomorphisms as soon as they are bijective
+on vertices, which is condition 3. Strongly coCartesian morphisms give coCartesian edges of the
+nerve ({name}`CategoryTheory.nerve.isCoCartesian_edgeMk_of_isStronglyCocartesian`), which gives the
+lifts. Conversely, coCartesian edges of a nerve give strongly coCartesian morphisms
+({name}`CategoryTheory.nerve.isStronglyCocartesian_of_isCoCartesian_edgeMk`), so condition 3 applies
 to every family of coCartesian projection lifts in the operad axiom.
 
 ## Main results
 
-* `SSet.InfinityOperad.of_nerveMap`: a functor to `Fin_*` satisfying the three conditions above
-  has an `∞`-operad as its nerve.
-* `CategoryTheory.nerve.isCoCartesian_of_inert`: if the morphisms over inert maps are strongly
-  coCartesian, then the edges of the nerve over inert maps are coCartesian.
+* {forward}`SSet.InfinityOperad.of_nerveMap`: a functor to $`\mathrm{Fin}_*` satisfying the three
+  conditions above has an $`\infty`-operad as its nerve.
+* {forward}`CategoryTheory.nerve.isCoCartesian_of_inert`: if the morphisms over inert maps are
+  strongly coCartesian, then the edges of the nerve over inert maps are coCartesian.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §2.1.1 (the nerve of the category of operators of a colored operad
-  is an `∞`-operad).
+* J. Lurie, _Higher Algebra_, §2.1.1 (the nerve of the category of operators of a colored operad
+  is an $`\infty`-operad).
 -/
 
 public section
@@ -70,8 +77,9 @@ namespace InfinityOperad
 
 variable (F : E ⥤ FinPointed.{u})
 
-/-- On vertices, the Segal map of the nerve of `F` is postcomposition of morphisms of `E` with the
-lifts of the inert projections, so it is bijective when that postcomposition is. -/
+/-- On vertices, the Segal map of the nerve of {lean}`F` is postcomposition of morphisms of
+{lean}`E` with the lifts of the inert projections, so it is bijective when that postcomposition is.
+-/
 private lemma bijective_segalMap_app_zero {x y : (nerve E) _⦋0⦌}
     (L : InertProjectionLifts.{u} (nerveMap F) (F.obj (nerveEquiv y)) y)
     (e : Edge ((nerveMap F).app _ x) ((nerveMap F).app _ y))
@@ -119,14 +127,15 @@ private lemma bijective_segalMap_app_zero {x y : (nerve E) _⦋0⦌}
   exact (congrArg Function.Bijective hvert).mpr
     (hΨ ▸ Ψ.bijective.comp (rightMappingSpaceOver.obj₀EquivNerve F e).bijective)
 
-/-- **The nerve of a category of operators is an `∞`-operad.** Let `F : E ⥤ Fin_*` be a functor
-such that inert maps lift to strongly coCartesian morphisms with any given source (`lift`), every
-family of objects over `⟨1⟩` is the family of targets of strongly coCartesian lifts of the inert
-projections from one object (`tuple`), and, for every family of strongly coCartesian lifts
-`φ i : y ⟶ c i` of the inert projections `ρ i`, postcomposition with the `φ i` is a bijection
-from the morphisms `x ⟶ y` over a map `e` to the families of morphisms `x ⟶ c i` over
-`e ≫ ρ i` (`segal`).
-Then the map of nerves `nerveMap F : N(E) ⟶ N(Fin_*)` is an `∞`-operad. -/
+/-- *The nerve of a category of operators is an $`\infty`-operad.* Let $`F : E \to \mathrm{Fin}_*`
+be a functor such that inert maps lift to strongly coCartesian morphisms with any given source
+({lean}`lift`), every family of objects over $`\langle1\rangle` is the family of targets of strongly
+coCartesian lifts of the inert projections from one object ({lean}`tuple`), and, for every family of
+strongly coCartesian lifts $`\varphi i : y \longrightarrow c i` of the inert projections $`\rho i`,
+postcomposition with the $`\varphi i` is a bijection from the morphisms $`x \longrightarrow y` over
+a map $`e` to the families of morphisms $`x \longrightarrow c i` over $`e \gg \rho i`
+({lean}`segal`). Then the map of nerves
+$`\operatorname{nerveMap}(F) : N(E) \longrightarrow N(\mathrm{Fin}_*)` is an $`\infty`-operad. -/
 theorem of_nerveMap
     (lift : ∀ {x : E} {n : FinPointed.{u}} (g : F.obj x ⟶ n), g.IsInert →
       ∃ (y : E) (φ : x ⟶ y), F.IsStronglyCocartesian g φ)
@@ -185,9 +194,9 @@ namespace CategoryTheory.nerve
 
 variable {E : Type u} [SmallCategory E]
 
-/-- **Edges over inert maps are coCartesian.** If every morphism of `E` over an inert map is
-strongly coCartesian for `F : E ⥤ Fin_*`, then every edge of `N(E)` over an inert map is coCartesian
-for `nerveMap F`. -/
+/-- *Edges over inert maps are coCartesian.* If every morphism of {lean}`E` over an inert map is
+strongly coCartesian for $`F : E \to \mathrm{Fin}_*`, then every edge of $`N(E)` over an inert map
+is coCartesian for {lean}`nerveMap F`. -/
 theorem isCoCartesian_of_inert (F : E ⥤ FinPointed.{u})
     (hF : ∀ {a b : E} (φ : a ⟶ b), (F.map φ).IsInert → F.IsStronglyCocartesian (F.map φ) φ)
     {x y : (nerve E) _⦋0⦌} (e : SSet.Edge x y)

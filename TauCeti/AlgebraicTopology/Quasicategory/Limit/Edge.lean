@@ -8,26 +8,30 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.EquivalenceCartesian
 public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.IteratedSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and colimits of diagrams on a vertex
 
-Let `p : K ⟶ C` be a diagram in a simplicial set. A cocone `c` under `p` has, for every vertex `k`
-of `K`, an edge `SSet.coslice.edge c k` from `p k` to the cone point of `c`, and a cone over `p` has
-an edge `SSet.slice.edge c k` from its cone point to `p k`. If `C` is a quasicategory and `K` is the
-point, a cocone is a colimit cocone exactly when its edge is an equivalence
-(`SSet.coslice.isColimit_iff_isEquivalence_edge`), and dually for cones
-(`SSet.slice.isLimit_iff_isEquivalence_edge`): an object `f : x ⟶ y` of the coslice `C_{x/}` is
-initial exactly when `f` is an equivalence. Under the identification of iterated coslices
-(`SSet.coslice.iteratedIso`), this says that an edge `f : x ⟶ y` is an equivalence exactly when the
-restriction of cocones `C_{f/} ⟶ C_{x/}` is a trivial fibration
-(`SSet.Edge.isEquivalence_iff_rlp_coslice_map`, in
-`TauCeti.AlgebraicTopology.Quasicategory.EquivalenceCartesian`).
+Let $`p : K \longrightarrow C` be a diagram in a simplicial set. A cocone $`c` under $`p` has, for
+every vertex $`k` of $`K`, an edge {forward_lean}`SSet.coslice.edge c k` from $`p(k)` to the cone
+point of $`c`, and a cone over $`p` has an edge {forward_lean}`SSet.slice.edge c k` from its cone
+point to $`p(k)`. If $`C` is a quasicategory and $`K` is the point, a cocone is a colimit cocone
+exactly when its edge is an equivalence ({forward}`SSet.coslice.isColimit_iff_isEquivalence_edge`),
+and dually for cones ({forward}`SSet.slice.isLimit_iff_isEquivalence_edge`): an object
+$`f : x \longrightarrow y` of the coslice $`C_{x/}` is initial exactly when $`f` is an equivalence.
+Under the identification of iterated coslices ({name}`SSet.coslice.iteratedIso`), this says that an
+edge $`f : x \longrightarrow y` is an equivalence exactly when the restriction of cocones
+$`C_{f/} \longrightarrow C_{x/}` is a trivial fibration
+({name}`SSet.Edge.isEquivalence_iff_rlp_coslice_map`, in
+{module}`TauCeti.AlgebraicTopology.Quasicategory.EquivalenceCartesian`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.2.4.3 and Section 1.2.12.
-* J. Lurie, *Kerodon*, Section 4.6.7.
+* J. Lurie, _Higher Topos Theory_, Proposition 1.2.4.3 and Section 1.2.12.
+* J. Lurie, _Kerodon_, Section 4.6.7.
 -/
 
 public section
@@ -44,8 +48,9 @@ namespace coslice
 
 variable {p : K ⟶ C}
 
-/-- A cocone `c` under a diagram `p : Δ[0] ⟶ C` on a vertex of a quasicategory is a colimit cocone
-exactly when the edge from the vertex to the cone point of `c` is an equivalence. -/
+/-- A cocone {lean}`c` under a diagram $`p : \Delta[0] \longrightarrow C` on a vertex of a
+quasicategory is a colimit cocone exactly when the edge from the vertex to the cone point of
+{lean}`c` is an equivalence. -/
 theorem isColimit_iff_isEquivalence_edge [Quasicategory C] {p : Δ[0] ⟶ C} (c : (coslice p) _⦋0⦌)
     (k : Δ[0] _⦋0⦌) : IsColimit p c ↔ (edge c k).IsEquivalence := by
   have hk : (const k : Δ[0] ⟶ Δ[0]) = 𝟙 _ := stdSimplex.isTerminalObj₀.hom_ext _ _
@@ -83,8 +88,8 @@ theorem isColimit_iff_isEquivalence_edge [Quasicategory C] {p : Δ[0] ⟶ C} (c 
   exact ((monomorphisms SSet.{u}).rlp.arrow_mk_iso_iff e).trans
     (Edge.isEquivalence_iff_rlp_coslice_map (edge c k)).symm
 
-/-- The cocone obtained by restricting a cocone `c` along a vertex `x` of `K` is a colimit cocone
-exactly when the edge of `c` at `x` is an equivalence. -/
+/-- The cocone obtained by restricting a cocone {lean}`c` along a vertex {lean}`x` of {lean}`K` is a
+colimit cocone exactly when the edge of {lean}`c` at {lean}`x` is an equivalence. -/
 theorem isColimit_map_const_iff_isEquivalence_edge [Quasicategory C] (x : K _⦋0⦌) {r : Δ[0] ⟶ C}
     (h : const x ≫ p ≫ 𝟙 C = r) (c : (coslice p) _⦋0⦌) :
     IsColimit r ((map (const x) (𝟙 C) h).app _ c) ↔ (edge c x).IsEquivalence := by
@@ -92,8 +97,8 @@ theorem isColimit_map_const_iff_isEquivalence_edge [Quasicategory C] (x : K _⦋
   refine Edge.isEquivalence_iff_of_edge_eq ((edge_map_app (const x) (𝟙 C) h c _).trans ?_)
   simp
 
-/-- Every diagram `Δ[0] ⟶ C` on a vertex `x` of a quasicategory has a colimit cocone, given by the
-identity of `x`. -/
+/-- Every diagram $`\Delta[0] \longrightarrow C` on a vertex {lean}`x` of a quasicategory has a
+colimit cocone, given by the identity of {lean}`x`. -/
 lemma exists_isColimit_const [Quasicategory C] (x : C _⦋0⦌) :
     ∃ c, IsColimit (const x : Δ[0] ⟶ C) c := by
   let e := (join.coneEdgeEquiv x x).symm (.id x)
@@ -111,8 +116,9 @@ namespace slice
 
 variable {p : K ⟶ C}
 
-/-- A cone `c` over a diagram `p : Δ[0] ⟶ C` on a vertex of a quasicategory is a limit cone exactly
-when the edge from the cone point of `c` to the vertex is an equivalence. -/
+/-- A cone {lean}`c` over a diagram $`p : \Delta[0] \longrightarrow C` on a vertex of a
+quasicategory is a limit cone exactly when the edge from the cone point of {lean}`c` to the vertex
+is an equivalence. -/
 theorem isLimit_iff_isEquivalence_edge [Quasicategory C] {p : Δ[0] ⟶ C} (c : (slice p) _⦋0⦌)
     (k : Δ[0] _⦋0⦌) : IsLimit p c ↔ (edge c k).IsEquivalence := by
   have hk : (const k : Δ[0] ⟶ Δ[0]) = 𝟙 _ := stdSimplex.isTerminalObj₀.hom_ext _ _
@@ -155,8 +161,8 @@ theorem isLimit_iff_isEquivalence_edge [Quasicategory C] {p : Δ[0] ⟶ C} (c : 
   exact ((monomorphisms SSet.{u}).rlp.arrow_mk_iso_iff e).trans
     (Edge.isEquivalence_iff_rlp_slice_map (edge c k)).symm
 
-/-- The cone obtained by restricting a cone `c` along a vertex `x` of `K` is a limit cone
-exactly when the edge of `c` at `x` is an equivalence. -/
+/-- The cone obtained by restricting a cone {lean}`c` along a vertex {lean}`x` of {lean}`K` is a
+limit cone exactly when the edge of {lean}`c` at {lean}`x` is an equivalence. -/
 theorem isLimit_map_const_iff_isEquivalence_edge [Quasicategory C] (x : K _⦋0⦌) {r : Δ[0] ⟶ C}
     (h : const x ≫ p ≫ 𝟙 C = r) (c : (slice p) _⦋0⦌) :
     IsLimit r ((map (const x) (𝟙 C) h).app _ c) ↔ (edge c x).IsEquivalence := by
@@ -164,8 +170,8 @@ theorem isLimit_map_const_iff_isEquivalence_edge [Quasicategory C] (x : K _⦋0�
   refine Edge.isEquivalence_iff_of_edge_eq ((edge_map_app (const x) (𝟙 C) h c _).trans ?_)
   simp
 
-/-- Every diagram `Δ[0] ⟶ C` on a vertex `x` of a quasicategory has a limit cone, given by the
-identity of `x`. -/
+/-- Every diagram $`\Delta[0] \longrightarrow C` on a vertex {lean}`x` of a quasicategory has a
+limit cone, given by the identity of {lean}`x`. -/
 lemma exists_isLimit_const [Quasicategory C] (x : C _⦋0⦌) :
     ∃ c, IsLimit (const x : Δ[0] ⟶ C) c := by
   let e := (join.coneEdgeEquiv x x).symm (.id x)

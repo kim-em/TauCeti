@@ -8,25 +8,31 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Subspace
 public import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic topology of a path component
 
-Loops and path homotopies based in `pathComponent x₀` remain there. Consequently, when the
-ambient space is semilocally simply connected, the path component inherits semilocal simple
-connectivity, and its inclusion into the ambient space induces an isomorphism on fundamental
-groups at every point of the component. In particular the path component is simply connected
-exactly when the ambient fundamental group is trivial.
+Loops and path homotopies based in $`\operatorname{pathComponent}(x_0)` remain there. Consequently,
+when the ambient space is semilocally simply connected, the path component inherits semilocal simple
+connectivity, and its inclusion into the ambient space induces an isomorphism on fundamental groups
+at every point of the component. In particular the path component is simply connected exactly when
+the ambient fundamental group is trivial.
 
 ## Main declarations
 
-* An instance making `↥(pathComponent x₀)` semilocally simply connected.
-* `FundamentalGroup.pathComponentMulEquiv`: the inclusion of `pathComponent x₀`
-  induces an isomorphism of fundamental groups at any point of the component.
-* `FundamentalGroup.pathComponentMulEquiv_symm_fromPath`: the inverse corestricts a loop
+* An instance making
+  {lean}`∀ {X : Type} [TopologicalSpace X] (x₀ : X), ↥(pathComponent x₀) = ↥(pathComponent x₀)`
+  semilocally simply connected.
+* {forward}`FundamentalGroup.pathComponentMulEquiv`: the inclusion of
+  $`\operatorname{pathComponent}(x_0)` induces an isomorphism of fundamental groups at any point of
+  the component.
+* {forward}`FundamentalGroup.pathComponentMulEquiv_symm_fromPath`: the inverse corestricts a loop
   to its path component.
-* `TauCeti.simplyConnectedSpace_pathComponent_iff`: a path component is simply connected exactly
-  when the ambient fundamental group at its points is trivial.
+* {forward}`TauCeti.simplyConnectedSpace_pathComponent_iff`: a path component is simply connected
+  exactly when the ambient fundamental group at its points is trivial.
 -/
 
 public section
@@ -55,8 +61,8 @@ instance instSemilocallySimplyConnectedSpaceConnectedComponentsFiber
   rw [connectedComponents_preimage_singleton, ← pathComponent_eq_connectedComponent]
   infer_instance
 
-/-- **The path component of `x₀` carries the ambient fundamental group at each of its
-points.** Loops at such a point and their homotopies never leave the path component. -/
+/-- *The path component of {lean}`x₀` carries the ambient fundamental group at each of its
+points.* Loops at such a point and their homotopies never leave the path component. -/
 noncomputable def _root_.FundamentalGroup.pathComponentMulEquiv (a : pathComponent x₀) :
     FundamentalGroup (pathComponent x₀) a ≃* FundamentalGroup X (a : X) :=
   MulEquiv.ofBijective
@@ -109,8 +115,8 @@ theorem _root_.FundamentalGroup.pathComponentMulEquiv_symm_fromPath (a : pathCom
     (Path.map_codRestrict (s := pathComponent x₀) (x := a) (y := a) γ
       (γ.mem_pathComponent_of_mem a.property)).symm
 
-/-- **Simple connectivity of a path component.** The path component of `x₀` is simply connected
-exactly when the fundamental group of the ambient space at `x₀` is trivial. -/
+/-- *Simple connectivity of a path component.* The path component of {lean}`x₀` is simply connected
+exactly when the fundamental group of the ambient space at {lean}`x₀` is trivial. -/
 theorem simplyConnectedSpace_pathComponent_iff :
     SimplyConnectedSpace (pathComponent x₀) ↔ Subsingleton (FundamentalGroup X x₀) := by
   rw [← (FundamentalGroup.pathComponentMulEquiv x₀

@@ -7,25 +7,29 @@ module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of local systems is exact
 
-Pulling back local coefficient systems along a continuous map `f : X → Y` precomposes with the
+Pulling back local coefficient systems along a continuous map $`f : X \to Y` precomposes with the
 induced functor of fundamental groupoids. Precomposition is computed objectwise, so it is additive
-(`TauCeti.LocalCoefficientSystem.pullback_additive`) and preserves finite limits and colimits
-(`TauCeti.LocalCoefficientSystem.pullback_preservesFiniteLimits`,
-`TauCeti.LocalCoefficientSystem.pullback_preservesFiniteColimits`). Hence Mathlib's
-`CategoryTheory.ShortComplex.ShortExact.map_of_exact` applies to it, so it preserves short exact
-sequences. This lets one compare the coefficient long exact sequence of a short exact sequence of
-local systems on `Y` with that of its pullback to `X`.
+({forward}`TauCeti.LocalCoefficientSystem.pullback_additive`) and preserves finite limits and
+colimits ({forward}`TauCeti.LocalCoefficientSystem.pullback_preservesFiniteLimits`,
+{forward}`TauCeti.LocalCoefficientSystem.pullback_preservesFiniteColimits`). Hence Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.ShortComplex.ShortExact")}`CategoryTheory.ShortComplex.ShortExact.map_of_exact`
+applies to it, so it preserves short exact sequences. This lets one compare the coefficient long
+exact sequence of a short exact sequence of local systems on $`Y` with that of its pullback to $`X`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.pullback_additive`: pullback of local systems is additive.
-* `TauCeti.LocalCoefficientSystem.pullback_preservesFiniteLimits`,
-  `TauCeti.LocalCoefficientSystem.pullback_preservesFiniteColimits`: pullback of local systems is
-  exact.
+* {forward}`TauCeti.LocalCoefficientSystem.pullback_additive`: pullback of local systems is
+  additive.
+* {forward}`TauCeti.LocalCoefficientSystem.pullback_preservesFiniteLimits`,
+  {forward}`TauCeti.LocalCoefficientSystem.pullback_preservesFiniteColimits`: pullback of local
+  systems is exact.
 -/
 
 public section

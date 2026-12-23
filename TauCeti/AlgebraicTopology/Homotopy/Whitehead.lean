@@ -11,82 +11,88 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Basic
 public import TauCeti.Topology.Homotopy.MappingCylinder
 public import TauCeti.Topology.CWComplex.Classical.CWType
 public import TauCeti.Topology.CWComplex.Classical.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whitehead's theorem
 
-**Whitehead's theorem** says that a weak homotopy equivalence between CW complexes is a homotopy
-equivalence (Hatcher, *Algebraic Topology*, Theorem 4.5). This file proves it for spaces of
+*Whitehead's theorem* says that a weak homotopy equivalence between CW complexes is a homotopy
+equivalence (Hatcher, _Algebraic Topology_, Theorem 4.5). This file proves it for spaces of
 CW type, using Mathlib's classical CW complexes as models, as
-`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`, whose
+{forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`, whose
 forward map is the given weak homotopy equivalence.
 
 The proof goes through the surjectivity half of Hatcher's Proposition 4.22, i.e. surjectivity of
-`[K, X] → [K, Y]`: if `f : X → Y` is a weak homotopy equivalence, then every map `g : K → Y` out of
-a space `K` of CW type lifts through `f` up to homotopy
-(`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`).
+$`[K, X] \to [K, Y]`: if $`f : X \to Y` is a weak homotopy equivalence, then every map
+$`g : K \to Y` out of a space $`K` of CW type lifts through $`f` up to homotopy
+({forward}`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`).
 
-* In the mapping cylinder `M_f`, which contains `X` as the bottom face `incl f` and deformation
-  retracts onto `Y`, the relative homotopy groups `π_{n+1}(M_f, X, x)` all vanish
-  (`ContinuousMap.IsWeakHomotopyEquivalence.subsingleton_relHomotopyGroup_mappingCylinder`). The
-  inclusion `X ↪ M_f` composed with the retraction `M_f → Y` is `f`, so it induces bijections on
-  all homotopy groups, and the exact sequence of the pair `(M_f, X)` does the rest
-  (`TauCeti.RelHomotopyGroup.subsingleton_of_injective_of_surjective`).
-* The compression lemma (`TauCeti.exists_homotopicRel_range_subset_of_relHomotopyGroup`) then
-  deforms `K → Y ↪ M_f` into `X`, and retracting back to `Y` gives the lift.
+* In the mapping cylinder $`M_f`, which contains $`X` as the bottom face $`\operatorname{incl}(f)`
+  and deformation retracts onto $`Y`, the relative homotopy groups $`\pi_{n+1}(M_f, X, x)` all
+  vanish
+  ({forward}`ContinuousMap.IsWeakHomotopyEquivalence.subsingleton_relHomotopyGroup_mappingCylinder`).
+  The inclusion $`X \hookrightarrow M_f` composed with the retraction $`M_f \to Y` is $`f`, so it
+  induces bijections on all homotopy groups, and the exact sequence of the pair $`(M_f, X)` does the
+  rest ({name}`TauCeti.RelHomotopyGroup.subsingleton_of_injective_of_surjective`).
+* The compression lemma ({name}`TauCeti.exists_homotopicRel_range_subset_of_relHomotopyGroup`) then
+  deforms $`K \to Y \hookrightarrow M_f` into $`X`, and retracting back to $`Y` gives the lift.
 * For a space homotopy equivalent to a CW complex, compose with the inverse of the
   equivalence, lift on the CW complex, and compose back. The inverse law gives the
   required homotopy on the original space.
 
-The same compression gives the injectivity half of Proposition 4.22: if `g₀, g₁ : K → X` become
-homotopic after composing with `f`, then they are homotopic
-(`ContinuousMap.IsWeakHomotopyEquivalence.homotopic_of_comp_homotopic`). In `M_f` the inclusion
-of the bottom face `X` is homotopic to `f` followed by the inclusion of `Y`, so a homotopy
-`f ∘ g₀ ≃ f ∘ g₁` gives a homotopy `K × I → M_f` which already maps the two ends `K × {0, 1}` into
-`X`. For a CW complex `K` the cylinder `K × I` is a CW complex relative to its two ends
-(`TauCeti.relCWComplexCylinder`), so the compression lemma deforms this homotopy into `X` relative
-to the ends. Together, the two halves say that composition with `f` is a bijection
-`[K, X] → [K, Y]` of homotopy classes
-(`ContinuousMap.IsWeakHomotopyEquivalence.comp_homotopic_comp_iff` and
-`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`).
+The same compression gives the injectivity half of Proposition 4.22: if $`g_0, g_1 : K \to X` become
+homotopic after composing with $`f`, then they are homotopic
+({forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopic_of_comp_homotopic`). In $`M_f` the
+inclusion of the bottom face $`X` is homotopic to $`f` followed by the inclusion of $`Y`, so a
+homotopy $`f \circ g_0 \simeq f \circ g_1` gives a homotopy $`K \times I \to M_f` which already maps
+the two ends $`K \times \{0, 1\}` into $`X`. For a CW complex $`K` the cylinder $`K \times I` is a
+CW complex relative to its two ends ({name}`TauCeti.relCWComplexCylinder`), so the compression lemma
+deforms this homotopy into $`X` relative to the ends. Together, the two halves say that composition
+with $`f` is a bijection $`[K, X] \to [K, Y]` of homotopy classes
+({forward}`ContinuousMap.IsWeakHomotopyEquivalence.comp_homotopic_comp_iff` and
+{forward}`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`).
 
-Consequently a map `φ : X → Y`, together with `a : A → X` out of a space of CW type and a weak
-homotopy equivalence `b : B → Y`, induces a map `A → B` making the square commute up to homotopy
-(`ContinuousMap.IsWeakHomotopyEquivalence.lift`), unique up to homotopy and functorial up to
-homotopy in `φ` (Hatcher, Proposition 4.18, for arbitrary CW approximations `a` and `b`).
+Consequently a map $`\varphi : X \to Y`, together with $`a : A \to X` out of a space of CW type and
+a weak homotopy equivalence $`b : B \to Y`, induces a map $`A \to B` making the square commute up to
+homotopy ({forward}`ContinuousMap.IsWeakHomotopyEquivalence.lift`), unique up to homotopy and
+functorial up to homotopy in $`\varphi` (Hatcher, Proposition 4.18, for arbitrary CW approximations
+$`a` and $`b`).
 
-Applied to the identity of `Y`, when `Y` has CW type, the lift is a map `g : Y → X` with
-`f ∘ g ≃ id`. By two out of three, `g` is again a weak homotopy equivalence, so when `X` has CW
-type `g` has a right homotopy inverse `h` in turn. Then `f ≃ f ∘ g ∘ h ≃ h`, and so
-`g ∘ f ≃ g ∘ h ≃ id`. Unlike Hatcher's proof of Theorem 4.5, this argument needs neither a CW
-structure on the mapping cylinder nor cellular approximation: the only cell-by-cell argument is
-the skeletal induction inside the compression lemma.
+Applied to the identity of $`Y`, when $`Y` has CW type, the lift is a map $`g : Y \to X` with
+$`f \circ g \simeq id`. By two out of three, $`g` is again a weak homotopy equivalence, so when $`X`
+has CW type $`g` has a right homotopy inverse $`h` in turn. Then
+$`f \simeq f \circ g \circ h \simeq h`, and so $`g \circ f \simeq g \circ h \simeq id`. Unlike
+Hatcher's proof of Theorem 4.5, this argument needs neither a CW structure on the mapping cylinder
+nor cellular approximation: the only cell-by-cell argument is the skeletal induction inside the
+compression lemma.
 
 ## Main declarations
 
-* `ContinuousMap.IsNConnected.subsingleton_relHomotopyGroup_mappingCylinder`: the relative
-  homotopy groups of the mapping cylinder of an `n`-connected map vanish up to dimension `n`.
-* `ContinuousMap.IsWeakHomotopyEquivalence.subsingleton_relHomotopyGroup_mappingCylinder`: the
-  relative homotopy groups of the mapping cylinder of a weak homotopy equivalence vanish.
-* `ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`: maps out of spaces of CW
+* {forward}`ContinuousMap.IsNConnected.subsingleton_relHomotopyGroup_mappingCylinder`: the relative
+  homotopy groups of the mapping cylinder of an $`n`-connected map vanish up to dimension $`n`.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.subsingleton_relHomotopyGroup_mappingCylinder`:
+  the relative homotopy groups of the mapping cylinder of a weak homotopy equivalence vanish.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`: maps out of spaces of CW
   type lift through a weak homotopy equivalence up to homotopy.
-* `ContinuousMap.IsWeakHomotopyEquivalence.homotopic_of_comp_homotopic` and
-  `ContinuousMap.IsWeakHomotopyEquivalence.comp_homotopic_comp_iff`: such lifts are unique up to
-  homotopy.
-* `ContinuousMap.IsWeakHomotopyEquivalence.lift`: the map induced on CW approximations, with
-  `ContinuousMap.IsWeakHomotopyEquivalence.comp_lift_homotopic`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.homotopic_lift`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.lift_id_homotopic` and
-  `ContinuousMap.IsWeakHomotopyEquivalence.lift_comp_homotopic`.
-* `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`: **Whitehead's theorem**.
-* `ContinuousMap.IsWeakHomotopyEquivalence.exists_homotopyEquiv_comp_homotopic`: CW approximations
-  are unique up to homotopy equivalence.
-* `TauCeti.contractibleSpace_of_subsingleton_homotopyGroup`: a weakly contractible space of CW
-  type is contractible.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopic_of_comp_homotopic` and
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.comp_homotopic_comp_iff`: such lifts are unique
+  up to homotopy.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.lift`: the map induced on CW approximations,
+  with {forward}`ContinuousMap.IsWeakHomotopyEquivalence.comp_lift_homotopic`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopic_lift`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.lift_id_homotopic` and
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.lift_comp_homotopic`.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`: *Whitehead's theorem*.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.exists_homotopyEquiv_comp_homotopic`: CW
+  approximations are unique up to homotopy equivalence.
+* {forward}`TauCeti.contractibleSpace_of_subsingleton_homotopyGroup`: a weakly contractible space of
+  CW type is contractible.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Theorem 4.5 (Whitehead's theorem), Lemma 4.6 (the compression lemma),
   Proposition 4.18 and the uniqueness of CW approximations stated after it, Proposition 4.22, and
   the corollary after Theorem 4.5 on weakly contractible CW complexes.
@@ -103,9 +109,10 @@ namespace ContinuousMap
 
 variable {X : Type*} [TopologicalSpace X] {Y : Type*} [TopologicalSpace Y] {f : C(X, Y)}
 
-/-- The relative homotopy groups `π_{k+1}(M_f, X, x)` of the mapping cylinder of an `n`-connected
-map `f : X → Y`, relative to its bottom face `X`, are trivial for `k < n` at every basepoint of the
-bottom face. Here `k` is the number of cube directions `N`. -/
+/-- The relative homotopy groups $`\pi_{k+1}(M_f, X, x)` of the mapping cylinder of an
+{lean}`n`-connected map $`f : X \to Y`, relative to its bottom face {lean}`X`, are trivial for
+$`k < n` at every basepoint of the bottom face. Here $`k` is the number of cube directions
+{lean}`N`. -/
 theorem IsNConnected.subsingleton_relHomotopyGroup_mappingCylinder {n : ℕ}
     (hf : f.IsNConnected n) (N : Type w) [Finite N] (hN : Nat.card N < n)
     (b : range (TauCeti.MappingCylinder.incl f)) :
@@ -131,9 +138,9 @@ theorem IsNConnected.subsingleton_relHomotopyGroup_mappingCylinder {n : ℕ}
   exact TauCeti.RelHomotopyGroup.subsingleton_of_injective_of_surjective
     (hι.map_injective N hN b) (hι.map_surjective (Option N) (by rw [Finite.card_option]; lia) b)
 
-/-- The relative homotopy groups `π_{n+1}(M_f, X, x)` of the mapping cylinder of a weak homotopy
-equivalence `f : X → Y`, relative to its bottom face `X`, are trivial at every basepoint of the
-bottom face. -/
+/-- The relative homotopy groups $`\pi_{n+1}(M_f, X, x)` of the mapping cylinder of a weak homotopy
+equivalence $`f : X \to Y`, relative to its bottom face {lean}`X`, are trivial at every basepoint of
+the bottom face. -/
 theorem IsWeakHomotopyEquivalence.subsingleton_relHomotopyGroup_mappingCylinder
     (hf : f.IsWeakHomotopyEquivalence) (N : Type w) [Finite N]
     (b : range (TauCeti.MappingCylinder.incl f)) :
@@ -151,10 +158,10 @@ variable {X : Type*} [TopologicalSpace X] {Y : Type*} [TopologicalSpace Y] {f : 
 
 variable {X' : Type*} [TopologicalSpace X'] [T2Space X'] {C : Set X'} [CWComplex C]
 
-/-- **Maps out of a CW complex lift through a weak homotopy equivalence up to homotopy**
-(the surjectivity half of Hatcher, Proposition 4.22). If `f : X → Y` is a weak homotopy
-equivalence and `C` is a CW complex, then every map `g : C → Y` is homotopic to `f ∘ g'` for some
-`g' : C → X`. -/
+/-- *Maps out of a CW complex lift through a weak homotopy equivalence up to homotopy* (the
+surjectivity half of Hatcher, Proposition 4.22). If $`f : X \to Y` is a weak homotopy equivalence
+and {lean}`C` is a CW complex, then every map $`g : C \to Y` is homotopic to $`f \circ g'` for some
+$`g' : C \to X`. -/
 private theorem exists_comp_homotopic_cwComplex (hf : f.IsWeakHomotopyEquivalence) (g : C(C, Y)) :
     ∃ g' : C(C, X), (f.comp g').Homotopic g := by
   open TauCeti TauCeti.MappingCylinder in
@@ -232,9 +239,10 @@ theorem exists_comp_homotopic (hf : f.IsWeakHomotopyEquivalence) (g : C(K, Y)) :
   exact h.trans (by simpa only [ContinuousMap.comp_id] using
     (ContinuousMap.Homotopic.refl g).comp e.left_inv)
 
-/-- **Lifts through a weak homotopy equivalence are unique up to homotopy** (the injectivity half
-of Hatcher, Proposition 4.22). If `f : X → Y` is a weak homotopy equivalence and `K` has CW type,
-then two maps `g₀, g₁ : K → X` are homotopic as soon as `f ∘ g₀` and `f ∘ g₁` are. -/
+/-- *Lifts through a weak homotopy equivalence are unique up to homotopy* (the injectivity half of
+Hatcher, Proposition 4.22). If $`f : X \to Y` is a weak homotopy equivalence and {lean}`K` has CW
+type, then two maps $`g_0, g_1 : K \to X` are homotopic as soon as $`f \circ g_0` and $`f \circ g_1`
+are. -/
 theorem homotopic_of_comp_homotopic (hf : f.IsWeakHomotopyEquivalence) {g₀ g₁ : C(K, X)}
     (h : (f.comp g₀).Homotopic (f.comp g₁)) : g₀.Homotopic g₁ := by
   obtain ⟨Z, _, _, C, _, ⟨e⟩⟩ := hK.exists_homotopyEquiv
@@ -247,9 +255,10 @@ theorem homotopic_of_comp_homotopic (hf : f.IsWeakHomotopyEquivalence) {g₀ g�
   rw [comp_id, ← comp_assoc] at h₀ h₁
   exact h₀.symm.trans ((hC.comp (ContinuousMap.Homotopic.refl e.toFun)).trans h₁)
 
-/-- **Composition with a weak homotopy equivalence is injective on homotopy classes** of maps
-out of a space of CW type (Hatcher, Proposition 4.22): `f ∘ g₀ ≃ f ∘ g₁` exactly when
-`g₀ ≃ g₁`. Surjectivity is `ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`. -/
+/-- *Composition with a weak homotopy equivalence is injective on homotopy classes* of maps out of a
+space of CW type (Hatcher, Proposition 4.22): $`f \circ g_0 \simeq f \circ g_1` exactly when
+$`g_0 \simeq g_1`. Surjectivity is
+{name}`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`. -/
 @[simp]
 theorem comp_homotopic_comp_iff (hf : f.IsWeakHomotopyEquivalence) {g₀ g₁ : C(K, X)} :
     (f.comp g₀).Homotopic (f.comp g₁) ↔ g₀.Homotopic g₁ :=
@@ -257,11 +266,11 @@ theorem comp_homotopic_comp_iff (hf : f.IsWeakHomotopyEquivalence) {g₀ g₁ : 
 
 variable [TauCeti.CWType X] [TauCeti.CWType Y]
 
-/-- **Whitehead's theorem** (Hatcher, Theorem 4.5). A weak homotopy equivalence `f` between spaces
-of CW type is a homotopy equivalence. This is the homotopy equivalence whose forward map is `f`
-itself (`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv_toFun`); its homotopy inverse is a
-lift of the identity through `f` given by
-`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`. -/
+/-- *Whitehead's theorem* (Hatcher, Theorem 4.5). A weak homotopy equivalence {lean}`f` between
+spaces of CW type is a homotopy equivalence. This is the homotopy equivalence whose forward map is
+{lean}`f` itself ({forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv_toFun`); its
+homotopy inverse is a lift of the identity through {lean}`f` given by
+{name}`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`. -/
 noncomputable def homotopyEquiv (hf : f.IsWeakHomotopyEquivalence) : X ≃ₕ Y :=
   have hfg := (hf.exists_comp_homotopic (ContinuousMap.id Y)).choose_spec
   { toFun := f
@@ -293,9 +302,9 @@ variable {A A' B D X Y Z : Type*} [TopologicalSpace A] [TopologicalSpace A'] [To
   [TopologicalSpace D] [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   [TauCeti.CWType A]
 
-/-- **CW approximations are unique up to homotopy equivalence** (Hatcher, after Proposition 4.18).
-If `a : A → X` and `a' : A' → X` are weak homotopy equivalences out of spaces of CW type, there is
-a homotopy equivalence `e : A ≃ₕ A'` with `a' ∘ e ≃ a`. -/
+/-- *CW approximations are unique up to homotopy equivalence* (Hatcher, after Proposition 4.18). If
+$`a : A \to X` and $`a' : A' \to X` are weak homotopy equivalences out of spaces of CW type, there
+is a homotopy equivalence $`e` of type {lean}`A ≃ₕ A'` with $`a' \circ e \simeq a`. -/
 theorem exists_homotopyEquiv_comp_homotopic [TauCeti.CWType A'] {a : C(A, X)} {a' : C(A', X)}
     (ha : a.IsWeakHomotopyEquivalence) (ha' : a'.IsWeakHomotopyEquivalence) :
     ∃ e : A ≃ₕ A', (a'.comp e.toFun).Homotopic a := by
@@ -304,22 +313,24 @@ theorem exists_homotopyEquiv_comp_homotopic [TauCeti.CWType A'] {a : C(A, X)} {a
   have hg' : g.IsWeakHomotopyEquivalence := ha'.of_postcomp (ha.of_homotopic hg.symm)
   exact ⟨hg'.homotopyEquiv, by rwa [homotopyEquiv_toFun]⟩
 
-/-- The map `A → B` induced by `φ : X → Y` between spaces over `X` and `Y`: given `a : A → X` with
-`A` of CW type and a weak homotopy equivalence `b : B → Y`, a lift of `φ ∘ a` through `b`, so that
-the square of `φ` and the lift with `a` and `b` commutes up to homotopy
-(`ContinuousMap.IsWeakHomotopyEquivalence.comp_lift_homotopic`). It is determined up to homotopy
-by this property (`ContinuousMap.IsWeakHomotopyEquivalence.homotopic_lift`). -/
+/-- The map $`A \to B` induced by $`\varphi : X \to Y` between spaces over {lean}`X` and {lean}`Y`:
+given $`a : A \to X` with {lean}`A` of CW type and a weak homotopy equivalence $`b : B \to Y`, a
+lift of $`\varphi \circ a` through {lean}`b`, so that the square of {lean}`φ` and the lift with
+{lean}`a` and {lean}`b` commutes up to homotopy
+({forward}`ContinuousMap.IsWeakHomotopyEquivalence.comp_lift_homotopic`). It is determined up to
+homotopy by this property ({forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopic_lift`). -/
 noncomputable def lift {b : C(B, Y)} (hb : b.IsWeakHomotopyEquivalence) (a : C(A, X))
     (φ : C(X, Y)) : C(A, B) :=
   (hb.exists_comp_homotopic (φ.comp a)).choose
 
-/-- The square of `φ` and its lift commutes up to homotopy: `b ∘ lift ≃ φ ∘ a`. -/
+/-- The square of {lean}`φ` and its lift commutes up to homotopy:
+$`b \circ \operatorname{lift} \simeq \varphi \circ a`. -/
 theorem comp_lift_homotopic {b : C(B, Y)} (hb : b.IsWeakHomotopyEquivalence) (a : C(A, X))
     (φ : C(X, Y)) : (b.comp (hb.lift a φ)).Homotopic (φ.comp a) :=
   (hb.exists_comp_homotopic (φ.comp a)).choose_spec
 
-/-- **Uniqueness of the lift.** Every map `ψ : A → B` with `b ∘ ψ ≃ φ ∘ a` is homotopic to the
-lift of `φ`. -/
+/-- *Uniqueness of the lift.* Every map $`\psi : A \to B` with
+$`b \circ \psi \simeq \varphi \circ a` is homotopic to the lift of {lean}`φ`. -/
 theorem homotopic_lift {b : C(B, Y)} (hb : b.IsWeakHomotopyEquivalence) {a : C(A, X)}
     {φ : C(X, Y)} {ψ : C(A, B)} (hψ : (b.comp ψ).Homotopic (φ.comp a)) :
     ψ.Homotopic (hb.lift a φ) :=
@@ -331,14 +342,14 @@ theorem lift_homotopic_of_homotopic {b : C(B, Y)} (hb : b.IsWeakHomotopyEquivale
     (hb.lift a φ).Homotopic (hb.lift a φ') :=
   hb.homotopic_lift ((hb.comp_lift_homotopic a φ).trans (h.comp (Homotopic.refl _)))
 
-/-- **The identity lifts to the identity up to homotopy.** -/
+/-- *The identity lifts to the identity up to homotopy.* -/
 theorem lift_id_homotopic {a : C(A, X)} (ha : a.IsWeakHomotopyEquivalence) :
     (ha.lift a (ContinuousMap.id X)).Homotopic (ContinuousMap.id A) :=
   (ha.homotopic_lift (φ := ContinuousMap.id X) (ψ := ContinuousMap.id A)
     (by rw [comp_id, id_comp])).symm
 
-/-- **Composites lift to composites up to homotopy**: the lift of `χ ∘ φ` is homotopic to the
-composite of the lifts of `φ` and `χ`. -/
+/-- *Composites lift to composites up to homotopy*: the lift of $`\chi \circ \varphi` is homotopic
+to the composite of the lifts of {lean}`φ` and {lean}`χ`. -/
 theorem lift_comp_homotopic [TauCeti.CWType B] {b : C(B, Y)} {d : C(D, Z)}
     (hb : b.IsWeakHomotopyEquivalence) (hd : d.IsWeakHomotopyEquivalence) (a : C(A, X))
     (χ : C(Y, Z)) (φ : C(X, Y)) :
@@ -350,8 +361,8 @@ theorem lift_comp_homotopic [TauCeti.CWType B] {b : C(B, Y)} {d : C(D, Z)}
   rw [comp_assoc] at h₁ ⊢
   exact h₁.trans h₂
 
-/-- **The lift of `φ` is a weak homotopy equivalence exactly when `φ` is**, when `a` is also a
-weak homotopy equivalence. -/
+/-- *The lift of {lean}`φ` is a weak homotopy equivalence exactly when {lean}`φ` is*, when {lean}`a`
+is also a weak homotopy equivalence. -/
 @[simp]
 theorem isWeakHomotopyEquivalence_lift_iff {a : C(A, X)} {b : C(B, Y)}
     (ha : a.IsWeakHomotopyEquivalence) (hb : b.IsWeakHomotopyEquivalence) {φ : C(X, Y)} :
@@ -371,7 +382,7 @@ theorem ContinuousMap.isWeakHomotopyEquivalence_iff_exists_homotopyEquiv
   ⟨fun hf ↦ ⟨hf.homotopyEquiv, hf.homotopyEquiv_toFun⟩,
     fun ⟨e, he⟩ ↦ he ▸ e.isWeakHomotopyEquivalence⟩
 
-/-- **A weakly contractible space of CW type is contractible** (Hatcher, the corollary after
+/-- *A weakly contractible space of CW type is contractible* (Hatcher, the corollary after
 Theorem 4.5). A path-connected space of CW type whose homotopy groups in every positive dimension
 vanish at one base point is contractible: its map to a point is a weak homotopy equivalence, hence
 a homotopy equivalence by Whitehead's theorem. -/

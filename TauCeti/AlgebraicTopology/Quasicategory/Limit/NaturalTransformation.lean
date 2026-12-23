@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.Slice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Cylinder
 
+set_option doc.verso true
+
 /-!
 # Lifting a natural transformation to cones
 
@@ -23,9 +25,9 @@ second. They meet along the graph of the canonical map from the join to the inte
 
 ## References
 
-* J. Lurie, *Kerodon*, Definition 7.1.3.4 and Variant 7.1.3.5 (limit and colimit diagrams).
+* J. Lurie, _Kerodon_, Definition 7.1.3.4 and Variant 7.1.3.5 (limit and colimit diagrams).
   The lifting argument here applies these universal properties using the direct cylinder
-  decomposition in `SSet.join.isPushout_cylinder`.
+  decomposition in {name}`SSet.join.isPushout_cylinder`.
 -/
 
 public section

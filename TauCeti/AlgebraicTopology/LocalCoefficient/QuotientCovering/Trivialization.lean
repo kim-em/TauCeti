@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivializing an associated local system on its covering space
 
-Let `p : E ⟶ B` be a quotient covering by `G`, and let `A` be a representation of `G`.
-The pullback to `E` of the associated local system is canonically constant:
-`IsQuotientCoveringMap.associatedLocalSystemPullbackIso` identifies its fibre at `e` with
-`A` using the sheet `e` itself. No connectedness or simple connectivity is needed.
+Let $`p : E \longrightarrow B` be a quotient covering by $`G`, and let $`A` be a representation of
+$`G`. The pullback to $`E` of the associated local system is canonically constant:
+{forward}`IsQuotientCoveringMap.associatedLocalSystemPullbackIso` identifies its fibre at $`e` with
+$`A` using the sheet $`e` itself. No connectedness or simple connectivity is needed.
 
-The sheet coordinates are compatible with transport and with coefficient maps. Changing
-from a sheet `e` to `g • e` multiplies the coordinates by `A.ρ g`, not by `A.ρ g⁻¹`.
-Equivalently, the tensor class using the new sheet has old coordinates `A.ρ g⁻¹ a`.
-These formulas fix the equivariance convention when identifying local-system-valued
-cochains downstairs with equivariant cochains upstairs, without taking any duals of `A`.
+The sheet coordinates are compatible with transport and with coefficient maps. Changing from a sheet
+$`e` to $`g \cdot e` multiplies the coordinates by $`\rho_A(g)`, not by $`\rho_A(g^{-1})`.
+Equivalently, the tensor class using the new sheet has old coordinates $`\rho_A(g^{-1})(a)`. These
+formulas fix the equivariance convention when identifying local-system-valued cochains downstairs
+with equivariant cochains upstairs, without taking any duals of $`A`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
 -/
 
 public section
@@ -75,8 +78,8 @@ lemma associatedLocalSystemFiberIso_inv_comp_hom {x : FundamentalGroupoid B}
     associatedLocalSystemFiberIso_hom_coinvariantsTensorMk]
   simp
 
-/-- Changing the coordinate sheet from `e` to `g • e` acts on coordinates by `A.ρ g`.
-The local-system fibre itself is unchanged. -/
+/-- Changing the coordinate sheet from {lean}`e` to $`g \cdot e` acts on coordinates by
+{lean}`A.ρ g`. The local-system fibre itself is unchanged. -/
 @[simp]
 lemma associatedLocalSystemFiberIso_hom_smul {x : FundamentalGroupoid B}
     (e : p ⁻¹' {x.as}) (g : G) :
@@ -91,7 +94,7 @@ lemma associatedLocalSystemFiberIso_hom_smul {x : FundamentalGroupoid B}
   rw [associatedLocalSystemFiberIso_inv_comp_hom, hg]
   simp
 
-/-- The inverse coordinate map at `g • e` inserts the inverse translate of the coefficient
+/-- The inverse coordinate map at $`g \cdot e` inserts the inverse translate of the coefficient
 in the old sheet. -/
 @[simp]
 lemma associatedLocalSystemFiberIso_inv_smul {x : FundamentalGroupoid B}
@@ -108,7 +111,7 @@ lemma associatedLocalSystemFiberIso_inv_smul {x : FundamentalGroupoid B}
   simp
 
 /-- The associated local system becomes canonically constant on the covering space. At
-`e : E`, its fibre is identified with `A` using `e` as the chosen sheet. -/
+$`e : E`, its fibre is identified with {lean}`A` using $`e` as the chosen sheet. -/
 def associatedLocalSystemPullbackIso :
     (LocalCoefficientSystem.pullback p.hom).obj (hG.associatedLocalSystem k A) ≅
       (LocalCoefficientSystem.constantFunctor E).obj (ModuleCat.of k A) :=

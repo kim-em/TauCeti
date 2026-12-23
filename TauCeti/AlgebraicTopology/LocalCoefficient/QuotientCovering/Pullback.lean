@@ -6,65 +6,82 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback and functoriality of associated local coefficient systems
 
-Let `p : E ⟶ B` and `q : F ⟶ C` be quotient covering maps of actions of groups `G` and `H`, in the
-sense of Mathlib's `IsQuotientCoveringMap`, and let `f : E ⟶ F` be a continuous map equivariant
-along a group homomorphism `φ : G →* H` and lying over `b : B ⟶ C` (`p ≫ b = f ≫ q`).
+Let $`p : E \longrightarrow B` and $`q : F \longrightarrow C` be quotient covering maps of actions
+of groups $`G` and $`H`, in the sense of Mathlib's {name}`IsQuotientCoveringMap`, and let
+$`f : E \longrightarrow F` be a continuous map equivariant along a group homomorphism $`\varphi`
+from $`G` to $`H` and lying over $`b : B \longrightarrow C` ($`p \gg b = f \gg q`).
 
-For a commutative ring `k`, representations `A` of `G` and `D` of `H`, and a compatible morphism
-`ξ : A ⟶ Rep.res φ D`, `IsQuotientCoveringMap.associatedLocalSystemMapOver` is the induced morphism
-of local coefficient systems on `B`:
+For a commutative ring $`k`, representations $`A` of $`G` and $`D` of $`H`, and a compatible
+morphism $`\xi : A \longrightarrow \operatorname{Res}(\varphi)(D)`,
+{name}`IsQuotientCoveringMap.associatedLocalSystemMapOver` is the induced morphism of local
+coefficient systems on $`B`:
 
-`L_A ⟶ b^* L_D`,
+$`L_A \longrightarrow b^* L_D`,
 
-sending the class of `a ⊗ [e]` over `x` to the class of `ξ a ⊗ [f e]` over `b x`. Choosing any
-sheet `e ∈ p ⁻¹' {x}` identifies `(A ⊗ k[p⁻¹ x])_G` with `A` and its image `f e ∈ q ⁻¹' {b x}`
-identifies `(D ⊗ k[q⁻¹ (b x)])_H` with `D` (`IsQuotientCoveringMap.associatedLocalSystemFiberIso`),
-and in these sheet coordinates the morphism is the underlying linear map of `ξ`
-(`IsQuotientCoveringMap.associatedLocalSystemMapOver_app_comp_fiberIso_hom`).
+sending the class of $`a \otimes [e]` over $`x` to the class of $`\xi a \otimes [f e]` over $`b(x)`.
+Choosing any sheet {forward_lean}`e ∈ p ⁻¹' {x}` identifies $`(A \otimes k[p^{-1} x])_G` with $`A`
+and its image $`f(e) \in q^{-1}(\{b(x)\})` identifies $`(D \otimes k[q^{-1} (b x)])_H` with $`D`
+({name}`IsQuotientCoveringMap.associatedLocalSystemFiberIso`), and in these sheet coordinates the
+morphism is the underlying linear map of $`\xi`
+({forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver_app_comp_fiberIso_hom`).
 
-When `A = Rep.res φ D` and `ξ` is the identity, this morphism is an isomorphism of local systems
-(`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`), for *every* group homomorphism
-`φ : G →* H` with no injectivity or surjectivity hypothesis: even when `f` is neither injective nor
-surjective on sheets, in sheet coordinates at `e` and `f e` the fibre map is the identity on `D`.
-For general `ξ : A ⟶ Rep.res φ D`, the morphism `associatedLocalSystemMapOver` factors as
-`associatedLocalSystemMap` followed by the pullback isomorphism
-(`IsQuotientCoveringMap.associatedLocalSystemMapOver_eq`).
+When $`A = \operatorname{Res}(\varphi)(D)` and $`\xi` is the identity, this morphism is an
+isomorphism of local systems ({forward}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`),
+for _every_ group homomorphism $`\varphi` from $`G` to $`H` with no injectivity or surjectivity
+hypothesis: even when $`f` is neither injective nor surjective on sheets, in sheet coordinates at
+$`e` and $`f(e)` the fibre map is the identity on $`D`. For general
+$`\xi : A \longrightarrow \operatorname{Res}(\varphi)(D)`, the morphism
+{name (full := IsQuotientCoveringMap.associatedLocalSystemMapOver)}`associatedLocalSystemMapOver`
+factors as {name (full := IsQuotientCoveringMap.associatedLocalSystemMap)}`associatedLocalSystemMap`
+followed by the pullback isomorphism
+({forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver_eq`).
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`: the canonical isomorphism
-  `L_{Res(φ)(D)} ≅ b^* L_D` of local coefficient systems on `B`.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`: the canonical isomorphism
+  $`L_{\operatorname{Res}(\varphi)(D)} \cong b^* L_D` of local coefficient systems on $`B`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.associatedLocalSystemMapOver_app_comp_fiberIso_hom`,
-  `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_inv_app_comp_fiberIso_hom`,
-  `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_inv_app_comp_map_app_comp_fiberIso_hom`:
-  compatibility of `associatedLocalSystemMapOver` and `associatedLocalSystemBaseChangeIso.inv` with
-  sheet coordinates.
-* `IsQuotientCoveringMap.isIso_associatedLocalSystemMapOver_id`: for `𝟙 (Rep.res φ D)`,
-  `associatedLocalSystemMapOver` is an isomorphism of local systems.
-* `IsQuotientCoveringMap.associatedLocalSystemMapOver_eq`: factorization of
-  `associatedLocalSystemMapOver` through `associatedLocalSystemBaseChangeIso`.
-* `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_hom_naturality`,
-  `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_inv_naturality`: naturality of
-  `associatedLocalSystemBaseChangeIso` in the representation.
-* `IsQuotientCoveringMap.associatedLocalSystemMapOver_id`,
-  `IsQuotientCoveringMap.associatedLocalSystemMapOver_comp`: identity and composition laws for
-  maps of quotient covers.
-* `IsQuotientCoveringMap.associatedLocalSystemMapOver_comp_map_comp_pullbackIdIso`: along a map of
-  quotient covers of the same base over its identity, the change of coefficients commutes with
-  identifications of associated local systems with local systems on the base.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver_app_comp_fiberIso_hom`,
+  {forward}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_inv_app_comp_fiberIso_hom`,
+  {forward}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_inv_app_comp_map_app_comp_fiberIso_hom`:
+  compatibility of
+  {name (full := IsQuotientCoveringMap.associatedLocalSystemMapOver)}`associatedLocalSystemMapOver`
+  and the inverse of
+  {forward (full := IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso)}`associatedLocalSystemBaseChangeIso`
+  with sheet coordinates.
+* {forward}`IsQuotientCoveringMap.isIso_associatedLocalSystemMapOver_id`: for the identity morphism
+  of $`\operatorname{Res}(\varphi)(D)`,
+  {name (full := IsQuotientCoveringMap.associatedLocalSystemMapOver)}`associatedLocalSystemMapOver`
+  is an isomorphism of local systems.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver_eq`: factorization of
+  {name (full := IsQuotientCoveringMap.associatedLocalSystemMapOver)}`associatedLocalSystemMapOver`
+  through
+  {forward (full := IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso)}`associatedLocalSystemBaseChangeIso`.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_hom_naturality`,
+  {forward}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso_inv_naturality`: naturality of
+  {forward (full := IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso)}`associatedLocalSystemBaseChangeIso`
+  in the representation.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver_id`,
+  {forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver_comp`: identity and composition laws
+  for maps of quotient covers.
+* {forward}`IsQuotientCoveringMap.associatedLocalSystemMapOver_comp_map_comp_pullbackIdIso`: along a
+  map of quotient covers of the same base over its identity, the change of coefficients commutes
+  with identifications of associated local systems with local systems on the base.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections III.1 and III.8.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections III.1 and III.8.
 -/
 
 public section
@@ -84,8 +101,8 @@ section Permutation
 
 variable (k : Type u) [Ring k]
 
-/-- Along the identity map of a quotient cover, `permutationRepMap` acts as the identity on formal
-sums of sheets over each point. -/
+/-- Along the identity map of a quotient cover, {name}`permutationRepMap` acts as the identity on
+formal sums of sheets over each point. -/
 theorem permutationRepMap_id_app_hom_apply (x : FundamentalGroupoid B) (v : p ⁻¹' {x.as} →₀ k) :
     ((hG.permutationRepMap k hG (𝟙 E) (φ := MonoidHom.id G) (fun _ _ ↦ rfl) (𝟙 B) rfl).app x).hom
       v = v := by
@@ -97,8 +114,8 @@ theorem permutationRepMap_id_app_hom_apply (x : FundamentalGroupoid B) (v : p �
     (LinearMap.congr_fun
       ((congrArg (Finsupp.lmapDomain k k) hid).trans (Finsupp.lmapDomain_id k k)) v)
 
-/-- Along a composite of maps of quotient covers, `permutationRepMap` acts on formal sums of sheets
-as the composite of the two fibre maps. -/
+/-- Along a composite of maps of quotient covers, {name}`permutationRepMap` acts on formal sums of
+sheets as the composite of the two fibre maps. -/
 theorem permutationRepMap_comp_app_hom_apply
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
     (hH : IsQuotientCoveringMap q H)
@@ -137,8 +154,8 @@ section AssociatedLocalSystem
 
 variable (k : Type u) [CommRing k]
 
-/-- On a pure tensor class `⟦a ⊗ v⟧`, `associatedLocalSystemMapOver` sends `a` via `ξ` and pushes
-formal sums of sheets forward via `permutationRepMap`. -/
+/-- On a pure tensor class $`[a \otimes v]`, {name}`associatedLocalSystemMapOver` sends {lean}`a`
+via {lean}`ξ` and pushes formal sums of sheets forward via {name}`permutationRepMap`. -/
 -- Not a simp lemma: `simp` unfolds `Rep.coinvariantsTensorMk` on the left-hand side first.
 theorem associatedLocalSystemMapOver_app_coinvariantsTensorMk
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -155,8 +172,8 @@ theorem associatedLocalSystemMapOver_app_coinvariantsTensorMk
   rw [associatedLocalSystemMapOver_app]
   exact φ.coinvariantsTensorMap_mk ξ ((hG.permutationRepMap k hH f hf b hb).app x) a v
 
-/-- Under the sheet identifications at `e` and its image `e'` over `b.hom x.as`,
-`associatedLocalSystemMapOver` is the underlying linear map of `ξ`. -/
+/-- Under the sheet identifications at {lean}`e` and its image {lean}`e'` over {lean}`b.hom x.as`,
+{name}`associatedLocalSystemMapOver` is the underlying linear map of {lean}`ξ`. -/
 @[reassoc]
 theorem associatedLocalSystemMapOver_app_comp_fiberIso_hom
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -185,9 +202,9 @@ theorem associatedLocalSystemMapOver_app_comp_fiberIso_hom
     (hH.associatedLocalSystemFiberIso_hom_coinvariantsTensorMk k D e₁ e₁ (ξ.hom a) 1).trans
       (by simp)
 
-/-- For the restricted representation `Rep.res φ D`, `associatedLocalSystemMapOver` is an
-isomorphism on every fibre: in sheet coordinates at any sheet `e` over `x` and its image `f e` over
-`b.hom x.as`, it is the identity on `D`. -/
+/-- For the restricted representation {lean}`Rep.res φ D`, {name}`associatedLocalSystemMapOver` is
+an isomorphism on every fibre: in sheet coordinates at any sheet $`e` over $`x` and its image
+$`f(e)` over $`b(x)`, it is the identity on {lean}`D`. -/
 instance isIso_associatedLocalSystemMapOver_id
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
     (hH : IsQuotientCoveringMap q H) {φ : G →* H}
@@ -218,11 +235,11 @@ instance isIso_associatedLocalSystemMapOver_id
     exact hf_app
   exact NatIso.isIso_of_isIso_app _
 
-/-- **Pullback of associated local coefficient systems along a map of quotient covers.** For an
-equivariant map `f : E ⟶ F` along any group homomorphism `φ : G →* H` lying over `b : B ⟶ C` and a
-representation `D` of `H`, the local system on `B` associated to the restricted representation
-`Rep.res φ D` is canonically isomorphic to the pullback along `b` of the local system on `C`
-associated to `D`. -/
+/-- *Pullback of associated local coefficient systems along a map of quotient covers.* For an
+equivariant map $`f : E \longrightarrow F` along any group homomorphism {lean}`φ : G →* H` lying
+over $`b : B \longrightarrow C` and a representation {lean}`D` of {lean}`H`, the local system on
+{lean}`B` associated to the restricted representation {lean}`Rep.res φ D` is canonically isomorphic
+to the pullback along {lean}`b` of the local system on {lean}`C` associated to {lean}`D`. -/
 def associatedLocalSystemBaseChangeIso
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
     (hH : IsQuotientCoveringMap q H) {φ : G →* H}
@@ -232,8 +249,8 @@ def associatedLocalSystemBaseChangeIso
       (LocalCoefficientSystem.pullback b.hom).obj (hH.associatedLocalSystem k D) :=
   asIso (hG.associatedLocalSystemMapOver k hH f hf b hb (𝟙 (Rep.res φ D)))
 
-/-- The forward morphism of `associatedLocalSystemBaseChangeIso` is `associatedLocalSystemMapOver`
-for the identity of `Rep.res φ D`. -/
+/-- The forward morphism of {name}`associatedLocalSystemBaseChangeIso` is
+{name}`associatedLocalSystemMapOver` for the identity of {lean}`Rep.res φ D`. -/
 @[simp]
 theorem associatedLocalSystemBaseChangeIso_hom
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -244,8 +261,8 @@ theorem associatedLocalSystemBaseChangeIso_hom
       hG.associatedLocalSystemMapOver k hH f hf b hb (𝟙 (Rep.res φ D)) :=
   (rfl)
 
-/-- On a tensor class at a single sheet `e`, the pullback isomorphism sends `⟦d ⊗ r[e]⟧` to
-`⟦d ⊗ r[f e]⟧`. -/
+/-- On a tensor class at a single sheet {lean}`e`, the pullback isomorphism sends
+$`[d \otimes r[e]]` to $`[d \otimes r[f(e)]]`. -/
 @[simp↓]
 theorem associatedLocalSystemBaseChangeIso_hom_app_mk_single
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -261,8 +278,8 @@ theorem associatedLocalSystemBaseChangeIso_hom_app_mk_single
         (Finsupp.single ((CommSq.mk hb.symm).fiberMap x.as e) r) :=
   hG.associatedLocalSystemMapOver_app_mk_single k hH f hf b hb (𝟙 (Rep.res φ D)) x d e r
 
-/-- On a tensor class at the image sheet `f e`, the inverse pullback isomorphism sends
-`⟦d ⊗ r[f e]⟧` back to `⟦d ⊗ r[e]⟧`. -/
+/-- On a tensor class at the image sheet {lean}`f e`, the inverse pullback isomorphism sends
+$`[d \otimes r[f(e)]]` back to $`[d \otimes r[e]]`. -/
 @[simp↓]
 theorem associatedLocalSystemBaseChangeIso_inv_app_mk_single
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -282,8 +299,9 @@ theorem associatedLocalSystemBaseChangeIso_inv_app_mk_single
   exact (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom hcancel) _).trans
     (hG.associatedLocalSystemBaseChangeIso_hom_app_mk_single k hH f hf b hb D x d e r).symm
 
-/-- Under the sheet identifications at `e` over `x` and its image `e'` over `b.hom x.as`,
-the inverse of `associatedLocalSystemBaseChangeIso` is the identity on `D`. -/
+/-- Under the sheet identifications at {lean}`e` over {lean}`x` and its image {lean}`e'` over
+{lean}`b.hom x.as`, the inverse of {name}`associatedLocalSystemBaseChangeIso` is the identity on
+{lean}`D`. -/
 @[reassoc]
 theorem associatedLocalSystemBaseChangeIso_inv_app_comp_fiberIso_hom
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -307,9 +325,11 @@ theorem associatedLocalSystemBaseChangeIso_inv_app_comp_fiberIso_hom
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _) h1).trans ((Category.id_comp _).trans h2.symm))
 
-/-- Under the sheet identifications at `e` over `x` and its image `e'` over `b.hom x.as`,
-the composite of `(associatedLocalSystemBaseChangeIso D).inv.app x` and
-`(associatedLocalSystemMap ξ).app x` is the underlying linear map of `ξ : Rep.res φ D ⟶ A`. -/
+/-- Under the sheet identifications at {lean}`e` over {lean}`x` and its image {lean}`e'` over
+{lean}`b.hom x.as`, the composite of
+{lean}`(hG.associatedLocalSystemBaseChangeIso k hH f hf b hb D).inv.app x` and
+{lean}`(hG.associatedLocalSystemMap k ξ).app x` is the underlying linear map of
+{lean}`ξ : Rep.res φ D ⟶ A`. -/
 @[reassoc]
 theorem associatedLocalSystemBaseChangeIso_inv_app_comp_map_app_comp_fiberIso_hom
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -333,9 +353,9 @@ theorem associatedLocalSystemBaseChangeIso_inv_app_comp_map_app_comp_fiberIso_ho
   ext v
   simp
 
-/-- **Factorization of change-of-groups morphisms of local systems.** For `ξ : A ⟶ Rep.res φ D`,
-`associatedLocalSystemMapOver` is the coefficient map induced by `ξ` followed by the pullback
-isomorphism `L_{Res(φ)(D)} ≅ b^* L_D`. -/
+/-- *Factorization of change-of-groups morphisms of local systems.* For {lean}`ξ : A ⟶ Rep.res φ D`,
+{name}`associatedLocalSystemMapOver` is the coefficient map induced by {lean}`ξ` followed by the
+pullback isomorphism $`L_{\operatorname{Res}(\varphi)(D)} \cong b^* L_D`. -/
 theorem associatedLocalSystemMapOver_eq
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
     (hH : IsQuotientCoveringMap q H) {φ : G →* H}
@@ -353,8 +373,8 @@ theorem associatedLocalSystemMapOver_eq
       (congrArg ((hG.associatedLocalSystemBaseChangeIso k hH f hf b hb D).hom.app x).hom
         (hG.associatedLocalSystemMap_app_coinvariantsTensorMk k ξ x a v).symm)
 
-/-- Precomposing `associatedLocalSystemMapOver` with a morphism of `G`-representations composes the
-compatible coefficient map on the left. -/
+/-- Precomposing {name}`associatedLocalSystemMapOver` with a morphism of {lean}`G`-representations
+composes the compatible coefficient map on the left. -/
 @[simp, reassoc]
 theorem associatedLocalSystemMap_comp_mapOver
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -369,8 +389,9 @@ theorem associatedLocalSystemMap_comp_mapOver
     hG.associatedLocalSystemMapOver_eq k hH f hf b hb (α ≫ ξ),
     associatedLocalSystemMap_comp_assoc]
 
-/-- Postcomposing `associatedLocalSystemMapOver` with a pulled-back morphism of `H`-representations
-composes the compatible coefficient map with the restricted morphism on the right. -/
+/-- Postcomposing {name}`associatedLocalSystemMapOver` with a pulled-back morphism of
+{lean}`H`-representations composes the compatible coefficient map with the restricted morphism on
+the right. -/
 @[simp, reassoc]
 theorem associatedLocalSystemMapOver_comp_pullback_map
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -391,7 +412,8 @@ theorem associatedLocalSystemMapOver_comp_pullback_map
       (hG.associatedLocalSystemMapOver_app_coinvariantsTensorMk k hH f hf b hb
         (ξ ≫ (Rep.resFunctor φ).map β) x a v).symm)
 
-/-- `associatedLocalSystemBaseChangeIso` is natural in the representation `D` of `H`. -/
+/-- {name}`associatedLocalSystemBaseChangeIso` is natural in the representation {lean}`D` of
+{lean}`H`. -/
 @[reassoc]
 theorem associatedLocalSystemBaseChangeIso_hom_naturality
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -407,8 +429,8 @@ theorem associatedLocalSystemBaseChangeIso_hom_naturality
     associatedLocalSystemMap_comp_mapOver,
     associatedLocalSystemMapOver_comp_pullback_map, Category.id_comp, Category.comp_id]
 
-/-- The inverse of `associatedLocalSystemBaseChangeIso` is natural in the representation `D` of
-`H`. -/
+/-- The inverse of {name}`associatedLocalSystemBaseChangeIso` is natural in the representation
+{lean}`D` of {lean}`H`. -/
 @[reassoc]
 theorem associatedLocalSystemBaseChangeIso_inv_naturality
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
@@ -429,8 +451,10 @@ section Functoriality
 
 variable (k : Type u) [CommRing k]
 
-/-- Along the identity map of a quotient cover, `associatedLocalSystemMapOver` for `ξ : A ⟶ A'`
-followed by `pullbackIdIso` is `associatedLocalSystemMap k ξ`. -/
+/-- Along the identity map of a quotient cover, {name}`associatedLocalSystemMapOver` for
+$`\xi : A \longrightarrow A'` followed by
+{name (full := TauCeti.LocalCoefficientSystem.pullbackIdIso)}`pullbackIdIso` is
+$`\operatorname{associatedLocalSystemMap}(k, \xi)`. -/
 @[simp]
 theorem associatedLocalSystemMapOver_id {A A' : Rep.{u} k G} (ξ : A ⟶ A') :
     hG.associatedLocalSystemMapOver k hG (𝟙 E) (φ := MonoidHom.id G) (fun _ _ ↦ rfl)
@@ -453,8 +477,9 @@ theorem associatedLocalSystemMapOver_id {A A' : Rep.{u} k G} (ξ : A ⟶ A') :
       (hG.permutationRepMap_id_app_hom_apply k x v)).trans
       (hG.associatedLocalSystemMap_app_coinvariantsTensorMk k ξ x a v).symm
 
-/-- Along a composite of maps of quotient covers, `associatedLocalSystemMapOver` factors as the
-composite of the two morphisms, up to `pullbackCompIso`. -/
+/-- Along a composite of maps of quotient covers, {name}`associatedLocalSystemMapOver` factors as
+the composite of the two morphisms, up to
+{name (full := TauCeti.LocalCoefficientSystem.pullbackCompIso)}`pullbackCompIso`. -/
 theorem associatedLocalSystemMapOver_comp
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
     (hH : IsQuotientCoveringMap q H)
@@ -500,8 +525,9 @@ theorem associatedLocalSystemMapOver_comp
       (hG.associatedLocalSystemMapOver_app_coinvariantsTensorMk k hH f hf b hb ξ x a v).symm).trans
       hrhs.symm
 
-/-- Along a composite of maps of quotient covers, `associatedLocalSystemBaseChangeIso` factors as
-the composite of the two pullback isomorphisms, up to `pullbackCompIso`. -/
+/-- Along a composite of maps of quotient covers, {name}`associatedLocalSystemBaseChangeIso` factors
+as the composite of the two pullback isomorphisms, up to
+{name (full := TauCeti.LocalCoefficientSystem.pullbackCompIso)}`pullbackCompIso`. -/
 theorem associatedLocalSystemBaseChangeIso_hom_comp
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
     (hH : IsQuotientCoveringMap q H)
@@ -524,11 +550,12 @@ theorem associatedLocalSystemBaseChangeIso_hom_comp
   rw [(Rep.resFunctor φ).map_id, Category.id_comp] at h
   exact h
 
-/-- Along an equivariant map `f` of quotient covers of the same base `B` lying over its identity,
-the change of coefficients `f^*` on associated local systems commutes with identifications `σ`,
-`σ'` of the local systems of a representation `D` with local systems `L`, `L'` on `B`, once these
-are compared by an isomorphism `s : L ≅ L'` compatible with `f^*`, and with any isomorphism
-`β : A ≅ D` of representations. -/
+/-- Along an equivariant map {lean}`f` of quotient covers of the same base {lean}`B` lying over its
+identity, the change of coefficients $`f^*` on associated local systems commutes with
+identifications {lean}`σ`, {lean}`σ'` of the local systems of a representation {lean}`D` with local
+systems {lean}`L`, {lean}`L'` on {lean}`B`, once these are compared by an isomorphism
+$`s : L \cong L'` compatible with $`f^*`, and with any isomorphism $`\beta : A \cong D` of
+representations. -/
 @[reassoc]
 theorem associatedLocalSystemMapOver_comp_map_comp_pullbackIdIso
     {F : TopCat.{u}} {q : F ⟶ B} [MulAction G F] (hG' : IsQuotientCoveringMap q G)

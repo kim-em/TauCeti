@@ -7,18 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Naturality
 public import Mathlib.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms out of first integral homology
 
-A homomorphism from the fundamental group of a path-connected space to an abelian group
-factors uniquely through first integral singular homology. `homologyLift` gives this factor,
-with its computation on loop classes. For a continuous map whose fundamental-group image is
-the kernel of the original homomorphism, `exact_homologyMap_homologyLift` proves exactness
-on first homology. This applies in particular to connected abelian covering spaces.
+A homomorphism from the fundamental group of a path-connected space to an abelian group factors
+uniquely through first integral singular homology.
+{forward (full := TauCeti.HurewiczOne.homologyLift)}`homologyLift` gives this factor, with its
+computation on loop classes. For a continuous map whose fundamental-group image is the kernel of the
+original homomorphism,
+{forward (full := TauCeti.HurewiczOne.exact_homologyMap_homologyLift)}`exact_homologyMap_homologyLift`
+proves exactness on first homology. This applies in particular to connected abelian covering spaces.
 
 The construction uses the degree-one Hurewicz isomorphism, following Hatcher,
-*Algebraic Topology*, Theorem 2A.1.
+_Algebraic Topology_, Theorem 2A.1.
 -/
 
 public section
@@ -59,7 +64,7 @@ theorem homologyLift_H₁AddEquivHomology_loopClass {x : X}
   rw [← hurewiczHomologyAddEquiv_ofMul_of_mk, homologyLift_hurewiczHomologyAddEquiv]
   simp
 
-/-- A homomorphism on first homology agreeing with `φ` on Hurewicz classes is its unique
+/-- A homomorphism on first homology agreeing with {lean}`φ` on Hurewicz classes is its unique
 homology lift. -/
 theorem homologyLift_unique (x : X) (φ : FundamentalGroup X x →* Multiplicative H)
     (ψ : ((singularChains ℤ).obj (TopCat.of X)).homology 1 →+ H)
@@ -85,9 +90,9 @@ end Lift
 
 variable {X Y : TopCat.{0}} [PathConnectedSpace X]
 
-/-- If the image of a pointed continuous map on fundamental groups is `ker φ`, its homology
-map followed by the abelian-valued homology lift of `φ` is exact. Surjectivity of `φ` is not
-needed for exactness at first homology. -/
+/-- If the image of a pointed continuous map on fundamental groups is $`\ker \varphi`, its homology
+map followed by the abelian-valued homology lift of {lean}`φ` is exact. Surjectivity of {lean}`φ` is
+not needed for exactness at first homology. -/
 theorem exact_homologyMap_homologyLift [PathConnectedSpace Y]
     (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y)
     (φ : FundamentalGroup Y y →* Multiplicative H)

@@ -7,30 +7,33 @@ module
 
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Basic
 public import TauCeti.Topology.Homotopy.Monodromy.SignCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of the sign local system of a double cover
 
-Let `p : E → X` be a double cover whose fibres are the pairs `{e, σ e}` with `σ e ≠ e`. Transport
-in its sign local system along a loop `g` at `x` is multiplication by the sign character of `g`
-(`IsCoveringMap.signLocalSystemObjEquiv_map_asHom_apply`), because monodromy along the inverse of
-`g` multiplies a function changing sign under `σ` by that character
-(`IsCoveringMap.apply_monodromy_inv_asHom_of_mem_signFiber`): the lift of `g` either closes up, and
-transport is the identity, or exchanges the two points of the fibre, and transport negates the
-functions changing sign under `σ`. So the sign character is the monodromy of the sign local
-system. For the orientation double cover of a real vector bundle this says that the orientation
-character is the monodromy of the orientation local system.
+Let $`p : E \to X` be a double cover whose fibres are the pairs $`\{e, \sigma e\}` with
+$`\sigma e \ne e`. Transport in its sign local system along a loop $`g` at $`x` is multiplication by
+the sign character of $`g` ({forward}`IsCoveringMap.signLocalSystemObjEquiv_map_asHom_apply`),
+because monodromy along the inverse of $`g` multiplies a function changing sign under $`\sigma` by
+that character ({forward}`IsCoveringMap.apply_monodromy_inv_asHom_of_mem_signFiber`): the lift of
+$`g` either closes up, and transport is the identity, or exchanges the two points of the fibre, and
+transport negates the functions changing sign under $`\sigma`. So the sign character is the
+monodromy of the sign local system. For the orientation double cover of a real vector bundle this
+says that the orientation character is the monodromy of the orientation local system.
 
 ## Main results
 
-* `IsCoveringMap.apply_monodromy_inv_asHom_of_mem_signFiber`: monodromy along the inverse of a
-  loop multiplies a function changing sign by the sign character of the loop.
-* `IsCoveringMap.signLocalSystemObjEquiv_map_asHom_apply`: transport in the sign local system
-  along a loop is multiplication by its sign character.
+* {forward}`IsCoveringMap.apply_monodromy_inv_asHom_of_mem_signFiber`: monodromy along the inverse
+  of a loop multiplies a function changing sign by the sign character of the loop.
+* {forward}`IsCoveringMap.signLocalSystemObjEquiv_map_asHom_apply`: transport in the sign local
+  system along a loop is multiplication by its sign character.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficient systems and the orientation
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficient systems and the orientation
   system).
 -/
 
@@ -51,9 +54,9 @@ variable {E : Type w} [TopologicalSpace E] {X : Type*} [TopologicalSpace X] {p :
   (hfix : ∀ e, σ e ≠ e) (hfib : ∀ e e', p e' = p e → e' = e ∨ e' = σ e)
 
 include hfix hfib in
-/-- **Monodromy multiplies functions changing sign by the sign character.** A function `φ` on
-the fibre over `x` changing sign under `σ`, evaluated at the endpoint of the lift of the inverse
-of a loop `g`, is `φ` multiplied by the sign character of `g`. -/
+/-- *Monodromy multiplies functions changing sign by the sign character.* A function {lean}`φ` on
+the fibre over {lean}`x` changing sign under {lean}`σ`, evaluated at the endpoint of the lift of the
+inverse of a loop {lean}`g`, is {lean}`φ` multiplied by the sign character of {lean}`g`. -/
 theorem apply_monodromy_inv_asHom_of_mem_signFiber {x : X} (hx : (p ⁻¹' {x}).Finite)
     (g : FundamentalGroup X x) {φ : p ⁻¹' {x} → R} (hφ : φ ∈ TauCeti.signFiber R σ hσ x)
     (e : p ⁻¹' {x}) :
@@ -82,9 +85,9 @@ variable {E : Type w} [TopologicalSpace E] {X : TopCat.{v}} {p : E → X} {R : T
   (hfib : ∀ e e', p e' = p e → e' = e ∨ e' = σ e)
 
 include hfix hfib in
-/-- **Transport in the sign local system along a loop is multiplication by its sign
-character.** Evaluated at a point `e` of the fibre, transport along a loop `g` at `x` multiplies
-by the sign of the monodromy permutation of `g`. -/
+/-- *Transport in the sign local system along a loop is multiplication by its sign character.*
+Evaluated at a point {lean}`e` of the fibre, transport along a loop {lean}`g` at {lean}`x`
+multiplies by the sign of the monodromy permutation of {lean}`g`. -/
 theorem signLocalSystemObjEquiv_map_asHom_apply {x : X} (hx : (p ⁻¹' {x}).Finite)
     (g : FundamentalGroup X x) (f : (hp.signLocalSystem R σ hσ).obj (FundamentalGroupoid.mk x))
     (e : p ⁻¹' {x}) :

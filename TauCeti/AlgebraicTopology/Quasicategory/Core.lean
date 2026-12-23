@@ -14,64 +14,81 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.CompStruct
 public import TauCeti.AlgebraicTopology.SimplicialSet.Op
 public import TauCeti.CategoryTheory.Core
 import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.FundamentalGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences and the core of a quasicategory
 
-An edge `e : x₀ ⟶ x₁` of a simplicial set `X` is an *equivalence* when it admits an inverse up to
-`2`-simplices, i.e. a structure `SSet.Edge.InvStruct e`. When `X` is a quasicategory this says
-exactly that `e` becomes an isomorphism in the homotopy category of `X`.
+An edge $`e : x_0 \longrightarrow x_1` of a simplicial set $`X` is an _equivalence_ when it admits
+an inverse up to $`2`-simplices, i.e. a structure {forward_lean}`SSet.Edge.InvStruct e`. When $`X`
+is a quasicategory this says exactly that $`e` becomes an isomorphism in the homotopy category of
+$`X`.
 
-The *core* `X.core` of `X` is the subcomplex of the simplices all of whose edges are equivalences.
-Every edge of `X.core` is already an equivalence in `X.core` itself, so taking the core is
-idempotent (`SSet.core_core`). When `X` is a quasicategory, its core is again a quasicategory: an
-inner horn determines all edges of its filler except, for `Λ[2, 1]`, the long edge, which is a
-composite of two equivalences. Every Kan complex contained in `X` lies in the core. That the core
-of a quasicategory is itself a Kan complex, hence the largest Kan complex in `X`, follows from
-Joyal's theorem on special outer horns and is proved in
-`TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic` (`SSet.core.kanComplex`,
-`SSet.isGreatest_core`). For the nerve of a category `C`, the core is the nerve of the groupoid
-`Core C`.
+The _core_ {forward_lean}`SSet.core X` of $`X` is the subcomplex of the simplices all of whose
+edges are equivalences. Every edge of {forward_lean}`SSet.core X` is already an equivalence in
+{forward}`SSet.core` of $`X` itself, so taking the core is idempotent ({forward}`SSet.core_core`).
+When $`X` is a quasicategory, its core is again
+a quasicategory: an inner horn determines all edges of its filler except, for $`\Lambda[2, 1]`, the
+long edge, which is a composite of two equivalences. Every Kan complex contained in $`X` lies in the
+core. That the core of a quasicategory is itself a Kan complex, hence the largest Kan complex in
+$`X`, follows from Joyal's theorem on special outer horns and is proved in
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic`
+({name (scope := "TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic")}`SSet.core.kanComplex`,
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic")}`SSet.isGreatest_core`).
+For the nerve of a category $`C`, the core is the nerve of the groupoid
+{forward_lean (ns := CategoryTheory.Core)}`Core C`.
 
 ## Main definitions
 
-* `SSet.Edge.IsEquivalence`: an edge admitting an inverse up to `2`-simplices.
-* `SSet.core`, `SSet.core.map`, `SSet.coreFunctor`: the subcomplex of simplices all of whose edges
-  are equivalences, functorial in `X`.
-* `SSet.coreHomEquiv`: maps from a Kan complex into `X.core` are maps into `X`.
-* `SSet.stdSimplex.π₀CoreEquiv`: the connected components of `(Δ[n]).core` are `Fin (n + 1)`.
-* `CategoryTheory.Core.nerveIso`: the nerve of `Core C` is the core of the nerve of `C`.
+* {forward}`SSet.Edge.IsEquivalence`: an edge admitting an inverse up to $`2`-simplices.
+* {forward}`SSet.core`, {forward}`SSet.core.map`, {forward}`SSet.coreFunctor`: the subcomplex of
+  simplices all of whose edges are equivalences, functorial in $`X`.
+* {forward}`SSet.coreHomEquiv`: maps from a Kan complex into {forward}`SSet.core` of $`X` are maps
+  into $`X`.
+* {forward}`SSet.stdSimplex.π₀CoreEquiv`: the connected components of {forward}`SSet.core` of
+  $`\Delta[n]` are {forward_lean}`Fin (n + 1)`.
+* {forward}`CategoryTheory.Core.nerveIso`: the nerve of
+  {forward_lean (ns := CategoryTheory.Core)}`Core C` is the core of the nerve of $`C`.
 
 ## Main results
 
-* `SSet.Edge.isEquivalence_iff_isIso`: in a quasicategory, an edge is an equivalence exactly
-  when its class in the homotopy category is an isomorphism.
-* `SSet.Edge.CompStruct.isEquivalence₀₂`, `isEquivalence₀₁`, `isEquivalence₁₂`: equivalences in
-  a quasicategory satisfy two-out-of-three.
-* `SSet.Edge.isEquivalence_of_kanComplex`: every edge of a Kan complex is an equivalence. Hence
-  every Kan complex contained in `X` lies in its core (`SSet.le_core_of_kanComplex`), maps from
-  a Kan complex factor through the core (`SSet.range_le_core_of_kanComplex`), and two vertices of
-  a Kan complex lie in the same connected component exactly when an edge joins them
-  (`SSet.π₀.mk_eq_mk_iff_nonempty_edge`).
-* `SSet.le_core_iff`: the core is the largest subcomplex all of whose edges are equivalences.
-* `SSet.core.isEquivalence`, `SSet.core_core`: every edge of `X.core` is an equivalence in
-  `X.core`, so the core of the core is everything.
-* `SSet.Edge.isEquivalence_opEquiv_iff`, `SSet.op_core`, `SSet.core.opIso`: equivalences are
-  invariant under reversing edges, and the opposite of the core is the core of the opposite.
-* `SSet.Edge.isEquivalence_tensor_iff`, `SSet.core_tensor`: an edge of a product is an
-  equivalence exactly when both of its projections are, so the core of a product is the product
-  of the cores. This makes the cores of function complexes closed under composition. The same
-  criterion holds for arbitrary products
-  (`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_π`).
-* `SSet.hasLiftingProperty_horn_ι_core_ι`: the inclusion of the core of a quasicategory is an
-  inner fibration, so `SSet.core.quasicategory`: the core of a quasicategory is a quasicategory.
-* `CategoryTheory.nerve.mem_core_iff`: a simplex of the nerve of a category lies in the core
-  exactly when all its morphisms are isomorphisms.
+* {forward}`SSet.Edge.isEquivalence_iff_isIso`: in a quasicategory, an edge is an equivalence
+  exactly when its class in the homotopy category is an isomorphism.
+* {forward}`SSet.Edge.CompStruct.isEquivalence₀₂`,
+  {forward (full := SSet.Edge.CompStruct.isEquivalence₀₁)}`isEquivalence₀₁`,
+  {forward (full := SSet.Edge.CompStruct.isEquivalence₁₂)}`isEquivalence₁₂`: equivalences in a
+  quasicategory satisfy two-out-of-three.
+* {forward}`SSet.Edge.isEquivalence_of_kanComplex`: every edge of a Kan complex is an equivalence.
+  Hence every Kan complex contained in $`X` lies in its core
+  ({forward}`SSet.le_core_of_kanComplex`), maps from a Kan complex factor through the core
+  ({forward}`SSet.range_le_core_of_kanComplex`), and two vertices of a Kan complex lie in the same
+  connected component exactly when an edge joins them
+  ({forward}`SSet.π₀.mk_eq_mk_iff_nonempty_edge`).
+* {forward}`SSet.le_core_iff`: the core is the largest subcomplex all of whose edges are
+  equivalences.
+* {forward}`SSet.core.isEquivalence`, {forward}`SSet.core_core`: every edge of
+  {forward_lean}`SSet.core X` is an equivalence in {forward}`SSet.core` of $`X`, so the core of the
+  core is everything.
+* {forward}`SSet.Edge.isEquivalence_opEquiv_iff`, {forward}`SSet.op_core`,
+  {forward}`SSet.core.opIso`: equivalences are invariant under reversing edges, and the opposite of
+  the core is the core of the opposite.
+* {forward}`SSet.Edge.isEquivalence_tensor_iff`, {forward}`SSet.core_tensor`: an edge of a product
+  is an equivalence exactly when both of its projections are, so the core of a product is the
+  product of the cores. This makes the cores of function complexes closed under composition. The
+  same criterion holds for arbitrary products
+  ({forward}`SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_π`).
+* {forward}`SSet.hasLiftingProperty_horn_ι_core_ι`: the inclusion of the core of a quasicategory is
+  an inner fibration, so {forward}`SSet.core.quasicategory`: the core of a quasicategory is a
+  quasicategory.
+* {forward}`CategoryTheory.nerve.mem_core_iff`: a simplex of the nerve of a category lies in the
+  core exactly when all its morphisms are isomorphisms.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.4 and §1.2.5 (Proposition 1.2.5.3).
-* J. Lurie, *Kerodon*, Tag 01D7 (the core of an `∞`-category).
+* J. Lurie, _Higher Topos Theory_, §1.2.4 and §1.2.5 (Proposition 1.2.5.3).
+* J. Lurie, _Kerodon_, Tag 01D7 (the core of an $`\infty`-category).
 -/
 
 public section
@@ -88,9 +105,9 @@ namespace Edge
 
 variable {x₀ x₁ x₂ : X _⦋0⦌}
 
-/-- An edge `e` of a simplicial set is an *equivalence* when it admits an inverse up to
-`2`-simplices, that is, a structure `e.InvStruct`. In a quasicategory these are the edges that
-become isomorphisms in the homotopy category (`SSet.Edge.isEquivalence_iff_isIso`). -/
+/-- An edge {lean}`e` of a simplicial set is an _equivalence_ when it admits an inverse up to
+$`2`-simplices, that is, a structure {lean}`e.InvStruct`. In a quasicategory these are the edges
+that become isomorphisms in the homotopy category ({forward}`SSet.Edge.isEquivalence_iff_isIso`). -/
 def IsEquivalence (e : Edge x₀ x₁) : Prop := Nonempty e.InvStruct
 
 lemma InvStruct.isEquivalence {e : Edge x₀ x₁} (I : e.InvStruct) : e.IsEquivalence := ⟨I⟩
@@ -120,13 +137,13 @@ lemma IsEquivalence.map {e : Edge x₀ x₁} (h : e.IsEquivalence) (f : X ⟶ Y)
     (e.map f).IsEquivalence :=
   (h.invStruct.map f).isEquivalence
 
-/-- Being an equivalence only depends on the underlying `1`-simplex. -/
+/-- Being an equivalence only depends on the underlying $`1`-simplex. -/
 lemma isEquivalence_iff_of_edge_eq {y₀ y₁ : X _⦋0⦌} {e : Edge x₀ x₁} {e' : Edge y₀ y₁}
     (h : e.edge = e'.edge) : e.IsEquivalence ↔ e'.IsEquivalence :=
   ⟨fun he ↦ (he.invStruct.ofEq h).isEquivalence,
     fun he ↦ (he.invStruct.ofEq h.symm).isEquivalence⟩
 
-/-- Reconstructing an edge from its underlying `1`-simplex does not change whether it is an
+/-- Reconstructing an edge from its underlying $`1`-simplex does not change whether it is an
 equivalence. -/
 @[simp]
 lemma isEquivalence_mk'_edge_iff (e : Edge x₀ x₁) :
@@ -175,16 +192,16 @@ lemma isEquivalence₀₂ (h₀₁ : e₀₁.IsEquivalence) (h₁₂ : e₁₂.I
   rw [← h.toTruncated.homotopyCategory₂_fac]
   infer_instance
 
-/-- In a quasicategory, if `e₀₁` and a composite `e₀₂` of `e₀₁` and `e₁₂` are equivalences, then
-so is `e₁₂`. -/
+/-- In a quasicategory, if {lean}`e₀₁` and a composite {lean}`e₀₂` of {lean}`e₀₁` and {lean}`e₁₂`
+are equivalences, then so is {lean}`e₁₂`. -/
 lemma isEquivalence₁₂ (h₀₁ : e₀₁.IsEquivalence) (h₀₂ : e₀₂.IsEquivalence) :
     e₁₂.IsEquivalence := by
   rw [isEquivalence_iff_isIso] at h₀₁ h₀₂ ⊢
   rw [← h.toTruncated.homotopyCategory₂_fac] at h₀₂
   exact IsIso.of_isIso_comp_left (homMk e₀₁.toTruncated) _
 
-/-- In a quasicategory, if `e₁₂` and a composite `e₀₂` of `e₀₁` and `e₁₂` are equivalences, then
-so is `e₀₁`. -/
+/-- In a quasicategory, if {lean}`e₁₂` and a composite {lean}`e₀₂` of {lean}`e₀₁` and {lean}`e₁₂`
+are equivalences, then so is {lean}`e₀₁`. -/
 lemma isEquivalence₀₁ (h₁₂ : e₁₂.IsEquivalence) (h₀₂ : e₀₂.IsEquivalence) :
     e₀₁.IsEquivalence := by
   rw [isEquivalence_iff_isIso] at h₁₂ h₀₂ ⊢
@@ -196,12 +213,12 @@ end CompStruct
 end Quasicategory
 
 /-- Every edge of a Kan complex is an equivalence: this is Mathlib's instance
-`Nonempty e.InvStruct` for Kan complexes, obtained by filling outer horns. -/
+{lean}`Nonempty e.InvStruct` for Kan complexes, obtained by filling outer horns. -/
 lemma isEquivalence_of_kanComplex [KanComplex X] (e : Edge x₀ x₁) : e.IsEquivalence :=
   inferInstanceAs (Nonempty e.InvStruct)
 
-/-- In a quasicategory, if two faces `δ 2 s` and `δ 0 s` of a `2`-simplex `s` are equivalences,
-then so is the third face `δ 1 s`. -/
+/-- In a quasicategory, if two faces $`\delta 2 s` and $`\delta 0 s` of a $`2`-simplex {lean}`s` are
+equivalences, then so is the third face $`\delta 1 s`. -/
 lemma isEquivalence_mk'_δ_one [Quasicategory X] (s : X _⦋2⦌)
     (h₂ : (mk' (X.δ 2 s)).IsEquivalence) (h₀ : (mk' (X.δ 0 s)).IsEquivalence) :
     (mk' (X.δ 1 s)).IsEquivalence := by
@@ -211,8 +228,8 @@ lemma isEquivalence_mk'_δ_one [Quasicategory X] (s : X _⦋2⦌)
   rw [isEquivalence_iff_of_edge_eq (e' := e₀₂) (by rw [mk'_edge, h.d₁])]
   exact h.isEquivalence₀₂ h₂ h₀
 
-/-- In a quasicategory, if the faces `δ 2 s` and `δ 1 s` of a `2`-simplex `s` are equivalences,
-then so is the face `δ 0 s`. -/
+/-- In a quasicategory, if the faces $`\delta 2 s` and $`\delta 1 s` of a $`2`-simplex {lean}`s` are
+equivalences, then so is the face $`\delta 0 s`. -/
 lemma isEquivalence_mk'_δ_zero [Quasicategory X] (s : X _⦋2⦌)
     (h₂ : (mk' (X.δ 2 s)).IsEquivalence) (h₁ : (mk' (X.δ 1 s)).IsEquivalence) :
     (mk' (X.δ 0 s)).IsEquivalence := by
@@ -222,8 +239,8 @@ lemma isEquivalence_mk'_δ_zero [Quasicategory X] (s : X _⦋2⦌)
   rw [isEquivalence_iff_of_edge_eq (e' := e₁₂) (by rw [mk'_edge, h.d₀])]
   exact h.isEquivalence₁₂ h₂ h₁
 
-/-- In a quasicategory, if the faces `δ 0 s` and `δ 1 s` of a `2`-simplex `s` are equivalences,
-then so is the face `δ 2 s`. -/
+/-- In a quasicategory, if the faces $`\delta 0 s` and $`\delta 1 s` of a $`2`-simplex {lean}`s` are
+equivalences, then so is the face $`\delta 2 s`. -/
 lemma isEquivalence_mk'_δ_two [Quasicategory X] (s : X _⦋2⦌)
     (h₀ : (mk' (X.δ 0 s)).IsEquivalence) (h₁ : (mk' (X.δ 1 s)).IsEquivalence) :
     (mk' (X.δ 2 s)).IsEquivalence := by
@@ -233,8 +250,8 @@ lemma isEquivalence_mk'_δ_two [Quasicategory X] (s : X _⦋2⦌)
   rw [isEquivalence_iff_of_edge_eq (e' := e₀₁) (by rw [mk'_edge, h.d₂])]
   exact h.isEquivalence₀₁ h₀ h₁
 
-/-- The edge of a simplex `s` along a map `f : ⦋1⦌ ⟶ n` selecting the same vertex index twice is
-degenerate, hence an equivalence. -/
+/-- The edge of a simplex {lean}`s` along a map {lean}`(f : ⦋1⦌ ⟶ n.unop)` selecting the same vertex
+index twice is degenerate, hence an equivalence. -/
 lemma isEquivalence_mk'_map_of_eq {n : SimplexCategoryᵒᵖ} (s : X.obj n) (f : ⦋1⦌ ⟶ n.unop)
     (hf : f.toOrderHom 0 = f.toOrderHom 1) : (mk' (X.map f.op s)).IsEquivalence := by
   obtain ⟨i, hi⟩ : ∃ i, f.toOrderHom 0 = i := ⟨_, rfl⟩
@@ -247,23 +264,23 @@ lemma isEquivalence_mk'_map_of_eq {n : SimplexCategoryᵒᵖ} (s : X.obj n) (f :
     (by rw [mk'_edge, id_edge, this, op_comp, Functor.map_comp_apply, SimplicialObject.σ_def])]
   exact isEquivalence_id _
 
-/-- An edge of `X` is an equivalence if and only if its opposite edge in `Xᵒᵖ` is an
-equivalence. -/
+/-- An edge of {lean}`X` is an equivalence if and only if its opposite edge in $`X^{\mathrm{op}}` is
+an equivalence. -/
 @[simp]
 lemma isEquivalence_opEquiv_iff (e : Edge x₀ x₁) :
     (Edge.opEquiv e).IsEquivalence ↔ e.IsEquivalence :=
   InvStruct.opEquiv.symm.nonempty_congr
 
-/-- A `1`-simplex of `X`, read in `Xᵒᵖ`, is an equivalence if and only if it is an equivalence in
-`X`. -/
+/-- A $`1`-simplex of {lean}`X`, read in $`X^{\mathrm{op}}`, is an equivalence if and only if it is
+an equivalence in {lean}`X`. -/
 @[simp]
 lemma isEquivalence_mk'_opObjEquiv_symm_iff (s : X _⦋1⦌) :
     (mk' (X.opObjEquiv.symm s)).IsEquivalence ↔ (mk' s).IsEquivalence :=
   (isEquivalence_iff_of_edge_eq (e' := opEquiv (mk' s)) (by simp)).trans
     (isEquivalence_opEquiv_iff _)
 
-/-- A `1`-simplex of `Xᵒᵖ`, read in `X`, is an equivalence if and only if it is an equivalence in
-`Xᵒᵖ`. -/
+/-- A $`1`-simplex of $`X^{\mathrm{op}}`, read in {lean}`X`, is an equivalence if and only if it is
+an equivalence in $`X^{\mathrm{op}}`. -/
 @[simp]
 lemma isEquivalence_mk'_opObjEquiv_iff (s : X.op _⦋1⦌) :
     (mk' (X.opObjEquiv s)).IsEquivalence ↔ (mk' s).IsEquivalence := by
@@ -286,9 +303,9 @@ lemma π₀.mk_eq_mk_iff_nonempty_edge [KanComplex X] (x₀ x₁ : X _⦋0⦌) :
 open Edge
 
 variable (X) in
-/-- The core of a simplicial set `X`: the subcomplex of the simplices all of whose edges are
-equivalences. When `X` is a quasicategory, it is the `∞`-groupoid of objects of `X` and
-equivalences between them. -/
+/-- The core of a simplicial set {lean}`X`: the subcomplex of the simplices all of whose edges are
+equivalences. When {lean}`X` is a quasicategory, it is the $`\infty`-groupoid of objects of
+{lean}`X` and equivalences between them. -/
 def core : X.Subcomplex where
   obj n := {s | ∀ f : ⦋1⦌ ⟶ n.unop, (mk' (X.map f.op s)).IsEquivalence}
   map g s hs f := (isEquivalence_iff_of_edge_eq (by simp)).1 (hs (f ≫ g.unop))
@@ -297,7 +314,7 @@ lemma mem_core_iff {n : SimplexCategoryᵒᵖ} (s : X.obj n) :
     s ∈ X.core.obj n ↔ ∀ f : ⦋1⦌ ⟶ n.unop, (mk' (X.map f.op s)).IsEquivalence :=
   Iff.rfl
 
-/-- Every vertex of `X` lies in its core. -/
+/-- Every vertex of {lean}`X` lies in its core. -/
 @[simp]
 lemma mem_core_obj_zero (x : X _⦋0⦌) : x ∈ X.core.obj (op ⦋0⦌) :=
   fun _ ↦ isEquivalence_mk'_map_of_eq _ _ (Subsingleton.elim (α := Fin 1) _ _)
@@ -311,7 +328,7 @@ lemma Edge.edge_mem_core_iff {x₀ x₁ : X _⦋0⦌} (e : Edge x₀ x₁) :
   · exact isEquivalence_mk'_map_of_eq _ _ rfl
   · exact (isEquivalence_iff_of_edge_eq (by simp)).2 h
 
-/-- A subcomplex of `X` lies in the core exactly when all its edges are equivalences. -/
+/-- A subcomplex of {lean}`X` lies in the core exactly when all its edges are equivalences. -/
 lemma le_core_iff (A : X.Subcomplex) :
     A ≤ X.core ↔ ∀ s ∈ A.obj (op ⦋1⦌), (mk' s).IsEquivalence := by
   refine ⟨fun h s hs ↦ (edge_mem_core_iff (mk' s)).1 (h _ hs), fun h n s hs f ↦ ?_⟩
@@ -324,7 +341,7 @@ lemma range_le_core_iff (f : Y ⟶ X) :
   rw [le_core_iff]
   exact ⟨fun h y ↦ h _ ⟨y, rfl⟩, by rintro h _ ⟨y, rfl⟩; exact h y⟩
 
-/-- A map out of `Δ[1]` factors through the core exactly when its edge is an equivalence. -/
+/-- A map out of $`\Delta[1]` factors through the core exactly when its edge is an equivalence. -/
 lemma range_le_core_iff_isEquivalence_yonedaEquiv (f : Δ[1] ⟶ X) :
     Subcomplex.range f ≤ X.core ↔ (mk' (yonedaEquiv f)).IsEquivalence := by
   rw [Subcomplex.range_eq_ofSimplex, Subcomplex.ofSimplex_le_iff, ← edge_mem_core_iff, mk'_edge]
@@ -335,7 +352,8 @@ lemma image_core_le (f : X ⟶ Y) : X.core.image f ≤ Y.core := by
   rintro _ ⟨s, hs, rfl⟩
   exact (isEquivalence_iff_of_edge_eq (by simp)).1 (((edge_mem_core_iff (mk' s)).1 hs).map f)
 
-/-- The map `X.core ⟶ Y.core` induced by a map of simplicial sets `f : X ⟶ Y`. -/
+/-- The map {lean}`(X.core : SSet.{u}) ⟶ (Y.core : SSet.{u})` induced by a map of simplicial sets
+$`f : X \longrightarrow Y`. -/
 def core.map (f : X ⟶ Y) : (X.core : SSet.{u}) ⟶ (Y.core : SSet.{u}) :=
   Subcomplex.lift (X.core.ι ≫ f) (by simpa [Subcomplex.range_comp] using image_core_le f)
 
@@ -369,14 +387,15 @@ lemma core.mapIso_hom (e : X ≅ Y) : (core.mapIso e).hom = core.map e.hom :=
 lemma core.mapIso_inv (e : X ≅ Y) : (core.mapIso e).inv = core.map e.inv :=
   (rfl)
 
-/-- Sending a simplicial set to its core is an endofunctor of `SSet`. -/
+/-- Sending a simplicial set to its core is an endofunctor of {name}`SSet`. -/
 -- Exposed so `coreFunctor.obj X` reduces to `X.core` in the generated `@[simps]` lemmas.
 @[expose, simps]
 def coreFunctor : SSet.{u} ⥤ SSet.{u} where
   obj X := X.core
   map := core.map
 
-/-- The core of `X` is all of `X` exactly when every edge of `X` is an equivalence. -/
+/-- The core of {lean}`X` is all of {lean}`X` exactly when every edge of {lean}`X` is an
+equivalence. -/
 lemma core_eq_top_iff : X.core = ⊤ ↔ ∀ s : X _⦋1⦌, (mk' s).IsEquivalence := by
   rw [← top_le_iff, le_core_iff]
   simp
@@ -391,7 +410,8 @@ instance isIso_core_ι [KanComplex X] : IsIso X.core.ι := by
   rw [core_eq_top, ← Subcomplex.topIso_hom]
   infer_instance
 
-/-- Transporting the core inclusion along an equality of simplicial sets commutes with `eqToHom`. -/
+/-- Transporting the core inclusion along an equality of simplicial sets commutes with
+{name}`eqToHom`. -/
 @[reassoc]
 lemma eqToHom_core_ι (h : X = Y) :
     eqToHom (congrArg (fun Z : SSet.{u} ↦ (Z.core : SSet.{u})) h) ≫ Y.core.ι =
@@ -399,17 +419,18 @@ lemma eqToHom_core_ι (h : X = Y) :
   subst h
   simp
 
-/-- Every map from a Kan complex into `X` factors through `X.core`. -/
+/-- Every map from a Kan complex into {lean}`X` factors through {lean}`X.core`. -/
 lemma range_le_core_of_kanComplex [KanComplex Y] (f : Y ⟶ X) :
     Subcomplex.range f ≤ X.core :=
   (range_le_core_iff f).2 fun y ↦
     (isEquivalence_iff_of_edge_eq (by simp)).1 ((isEquivalence_of_kanComplex (mk' y)).map f)
 
-/-- Every Kan complex contained in `X` lies in the core of `X`. -/
+/-- Every Kan complex contained in {lean}`X` lies in the core of {lean}`X`. -/
 lemma le_core_of_kanComplex (A : X.Subcomplex) [KanComplex (A : SSet)] : A ≤ X.core := by
   simpa using range_le_core_of_kanComplex A.ι
 
-/-- Maps from a Kan complex `Y` into the core of `X` are the same as maps from `Y` into `X`. -/
+/-- Maps from a Kan complex {lean}`Y` into the core of {lean}`X` are the same as maps from {lean}`Y`
+into {lean}`X`. -/
 def coreHomEquiv (Y X : SSet.{u}) [KanComplex Y] : (Y ⟶ X.core) ≃ (Y ⟶ X) where
   toFun f := f ≫ X.core.ι
   invFun f := Subcomplex.lift f (range_le_core_of_kanComplex f)
@@ -427,8 +448,8 @@ lemma coreHomEquiv_symm_apply_ι [KanComplex Y] (f : Y ⟶ X) :
   (rfl)
 
 variable (X) in
-/-- The opposite of the core of `X` is the core of `Xᵒᵖ`: reversing a simplex reverses each of its
-edges, and an edge is an equivalence if and only if its opposite is. -/
+/-- The opposite of the core of {lean}`X` is the core of $`X^{\mathrm{op}}`: reversing a simplex
+reverses each of its edges, and an edge is an equivalence if and only if its opposite is. -/
 @[simp]
 lemma op_core : X.core.op = X.op.core := by
   ext n s
@@ -437,7 +458,7 @@ lemma op_core : X.core.op = X.op.core := by
     fun h f ↦ SimplexCategory.rev_map_rev_map f ▸
       (isEquivalence_mk'_opObjEquiv_symm_iff _).1 (h (SimplexCategory.rev.map f))⟩
 
-/-- Reversing simplices identifies the opposite of `X.core` with `(Xᵒᵖ).core`. -/
+/-- Reversing simplices identifies the opposite of {lean}`X.core` with {lean}`X.op.core`. -/
 def core.opIso (X : SSet.{u}) : (X.core : SSet.{u}).op ≅ (X.op.core : SSet.{u}) :=
   Subcomplex.opIso X.core ≪≫ Subcomplex.eqToIso (op_core X)
 
@@ -451,7 +472,8 @@ lemma core.opIso_inv_opFunctor_map_ι (X : SSet.{u}) :
     (core.opIso X).inv ≫ opFunctor.map X.core.ι = X.op.core.ι := by
   simp [opIso]
 
-/-- An edge of a product `X ⊗ Y` is an equivalence exactly when both of its projections are. -/
+/-- An edge of a product $`X \otimes Y` is an equivalence exactly when both of its projections are.
+-/
 lemma Edge.isEquivalence_tensor_iff {p₀ p₁ : (X ⊗ Y) _⦋0⦌} (e : Edge p₀ p₁) :
     e.IsEquivalence ↔ (e.map (fst X Y)).IsEquivalence ∧ (e.map (snd X Y)).IsEquivalence := by
   refine ⟨fun h ↦ ⟨h.map _, h.map _⟩, fun ⟨⟨I₁⟩, ⟨I₂⟩⟩ ↦ ⟨?_⟩⟩
@@ -463,7 +485,7 @@ lemma Edge.isEquivalence_tensor_iff {p₀ p₁ : (X ⊗ Y) _⦋0⦌} (e : Edge p
       invHomId := I₁.invHomId.tensor I₂.invHomId }
 
 open Limits in
-/-- An edge of a product `∏ᶜ B` of simplicial sets is an equivalence exactly when all of its
+/-- An edge of a product {lean}`∏ᶜ B` of simplicial sets is an equivalence exactly when all of its
 projections are. -/
 lemma Edge.isEquivalence_iff_forall_isEquivalence_map_π {ι : Type*} {B : ι → SSet.{u}}
     [HasProduct B] {p₀ p₁ : (∏ᶜ B) _⦋0⦌} (e : Edge p₀ p₁) :
@@ -509,7 +531,7 @@ lemma core_tensor : (X ⊗ Y).core = X.core.prod Y.core := by
   exact (forall_congr' fun f ↦ (Edge.isEquivalence_tensor_iff _).trans (and_congr
     (isEquivalence_iff_of_edge_eq rfl) (isEquivalence_iff_of_edge_eq rfl))).trans forall_and
 
-/-- The long edge of a filler of an inner horn `Λ[2, 1]` in the core of a quasicategory is an
+/-- The long edge of a filler of an inner horn $`\Lambda[2, 1]` in the core of a quasicategory is an
 equivalence, as a composite of the two equivalences of the horn. -/
 private lemma isEquivalence_of_horn₂₁ [Quasicategory X] {a : (Λ[2, 1] : SSet) ⟶ X.core}
     {b : Δ[2] ⟶ X} (sq : CommSq a Λ[2, 1].ι X.core.ι b) (y : Δ[2] _⦋1⦌)
@@ -534,8 +556,8 @@ private lemma isEquivalence_of_horn₂₁ [Quasicategory X] {a : (Λ[2, 1] : SSe
   · exact isEquivalence_mk'_map_of_eq _ _ rfl
 
 /-- The inclusion of the core of a quasicategory has the right lifting property against inner horn
-inclusions. A filler in `X` of an inner horn in the core has all its edges in the horn, except for
-the long edge of a filler of `Λ[2, 1]`, which is a composite of two equivalences. -/
+inclusions. A filler in {lean}`X` of an inner horn in the core has all its edges in the horn, except
+for the long edge of a filler of $`\Lambda[2, 1]`, which is a composite of two equivalences. -/
 lemma hasLiftingProperty_horn_ι_core_ι [Quasicategory X] {n : ℕ} (i : Fin (n + 3)) (h0 : 0 < i)
     (hn : i < Fin.last (n + 2)) : HasLiftingProperty Λ[n + 2, i].ι X.core.ι where
   sq_hasLift {a b} sq := by
@@ -567,7 +589,7 @@ instance [Quasicategory X] : InnerFibration X.core.ι where
 instance core.quasicategory [Quasicategory X] : Quasicategory (X.core : SSet) :=
   quasicategory_of_innerFibration X.core.ι
 
-/-- A `2`-simplex lies in the core if and only if its three faces are equivalences. -/
+/-- A $`2`-simplex lies in the core if and only if its three faces are equivalences. -/
 lemma mem_core_obj_two_iff (s : X _⦋2⦌) :
     s ∈ X.core.obj (op ⦋2⦌) ↔
       (mk' (X.δ 0 s)).IsEquivalence ∧ (mk' (X.δ 1 s)).IsEquivalence ∧
@@ -581,7 +603,7 @@ lemma mem_core_obj_two_iff (s : X _⦋2⦌) :
   · exact h₂
   · exact isEquivalence_mk'_map_of_eq _ _ rfl
 
-/-- A `2`-simplex witnessing a composition of equivalences as an equivalence lies in the core. -/
+/-- A $`2`-simplex witnessing a composition of equivalences as an equivalence lies in the core. -/
 lemma Edge.CompStruct.simplex_mem_core {x₀ x₁ x₂ : X _⦋0⦌}
     {e₀₁ : Edge x₀ x₁} {e₁₂ : Edge x₁ x₂} {e₀₂ : Edge x₀ x₂} (c : CompStruct e₀₁ e₁₂ e₀₂)
     (h₀₁ : e₀₁.IsEquivalence) (h₁₂ : e₁₂.IsEquivalence) (h₀₂ : e₀₂.IsEquivalence) :
@@ -591,9 +613,9 @@ lemma Edge.CompStruct.simplex_mem_core {x₀ x₁ x₂ : X _⦋0⦌}
       (isEquivalence_iff_of_edge_eq (e := mk' (X.δ 1 c.simplex)) c.d₁).2 h₀₂,
       (isEquivalence_iff_of_edge_eq (e := mk' (X.δ 2 c.simplex)) c.d₂).2 h₀₁⟩
 
-/-- Every edge of `X.core` is an equivalence in `X.core` itself: an inverse structure in `X` has
-all its edges invertible, so both the inverse edge and the `2`-simplices witnessing it already lie
-in `X.core`. -/
+/-- Every edge of {lean}`X.core` is an equivalence in {lean}`X.core` itself: an inverse structure in
+{lean}`X` has all its edges invertible, so both the inverse edge and the $`2`-simplices witnessing
+it already lie in {lean}`X.core`. -/
 lemma core.isEquivalence {x₀ x₁ : (X.core : SSet) _⦋0⦌} (e : Edge x₀ x₁) :
     e.IsEquivalence := by
   have he : (e.map X.core.ι).IsEquivalence :=
@@ -606,13 +628,13 @@ lemma core.isEquivalence {x₀ x₁ : (X.core : SSet) _⦋0⦌} (e : Edge x₀ x
     I.invHomId.simplex_mem_core hinv_eq he (isEquivalence_id _)
   exact e.isEquivalence_of_invStruct_map_ι I h₁ h₂
 
-/-- Taking the core of a simplicial set is idempotent: every edge of `X.core` is already an
-equivalence in `X.core`. -/
+/-- Taking the core of a simplicial set is idempotent: every edge of {lean}`X.core` is already an
+equivalence in {lean}`X.core`. -/
 @[simp]
 lemma core_core (X : SSet.{u}) : (X.core : SSet).core = ⊤ :=
   core_eq_top_iff.2 fun _ ↦ core.isEquivalence _
 
-/-- An edge of `Δ[n]` lies in its core if and only if its two endpoints coincide. -/
+/-- An edge of $`\Delta[n]` lies in its core if and only if its two endpoints coincide. -/
 lemma stdSimplex.mem_core_obj_one_iff {n : ℕ} (s : Δ[n] _⦋1⦌) :
     s ∈ (Δ[n] : SSet.{u}).core.obj (op ⦋1⦌) ↔ s 0 = s 1 := by
   rw [← mk'_edge s, Edge.edge_mem_core_iff, mk'_edge]
@@ -630,8 +652,8 @@ lemma stdSimplex.mem_core_obj_one_iff {n : ℕ} (s : Δ[n] _⦋1⦌) :
     rw [hs]
     exact isEquivalence_mk'_map_of_eq _ _ rfl
 
-/-- The connected components of the core of `Δ[n]` are the `n + 1` vertices of `Δ[n]`: every edge
-in `(Δ[n]).core` has equal endpoints. -/
+/-- The connected components of the core of $`\Delta[n]` are the $`n + 1` vertices of $`\Delta[n]`:
+every edge in {lean}`(Δ[n]).core` has equal endpoints. -/
 def stdSimplex.π₀CoreEquiv (n : ℕ) : π₀ ((Δ[n] : SSet.{u}).core : SSet.{u}) ≃ Fin (n + 1) where
   toFun := π₀.lift (fun x ↦ stdSimplex.obj₀Equiv x.val) fun x y e ↦ by
     have he : e.edge.val 0 = e.edge.val 1 := (stdSimplex.mem_core_obj_one_iff e.edge.val).1
@@ -685,7 +707,7 @@ lemma isEquivalence_edgeMk_iff {x y : C} (f : x ⟶ y) : (edgeMk f).IsEquivalenc
     · rw [← edgeMk_id]
       exact ((nonempty_compStruct_iff _ _ _).2 (by simp)).some
 
-/-- A `1`-simplex of the nerve of a category is an equivalence exactly when the morphism it
+/-- A $`1`-simplex of the nerve of a category is an equivalence exactly when the morphism it
 represents is an isomorphism. -/
 lemma isEquivalence_mk'_iff (s : (nerve C) _⦋1⦌) : (Edge.mk' s).IsEquivalence ↔ IsIso s.hom := by
   rw [Edge.isEquivalence_iff_of_edge_eq (e' := edgeMk s.hom)
@@ -725,7 +747,7 @@ noncomputable def nerveIso : nerve (Core C) ≅ ((nerve C).core : SSet) where
     exact functorToCoreOfIsIso_comp_inclusion_self y
   inv_hom_id := rfl
 
-/-- Under `nerveIso`, the inclusion of the core of the nerve corresponds to the nerve of the
+/-- Under {name}`nerveIso`, the inclusion of the core of the nerve corresponds to the nerve of the
 inclusion of the core. -/
 @[reassoc (attr := simp)]
 lemma nerveIso_hom_ι : (nerveIso C).hom ≫ SSet.Subcomplex.ι _ = nerveMap (inclusion C) :=

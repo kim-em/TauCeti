@@ -7,32 +7,35 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat
 public import TauCeti.Topology.Homotopy.ReducedMappingCone.Puppe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cofiber of the target inclusion in the pointed homotopy category
 
-For a based map `f : X → Y` with target inclusion `i : Y → C_f` into its reduced mapping cone,
-the reduced mapping cone `C_i` is isomorphic to the reduced suspension `ΣX` in the pointed homotopy
-category (`TauCeti.PointedHomotopyCat.inclConeIso`). The isomorphism collapses the cone on `Y`.
-It carries the inclusion `C_f → C_i` to the collapse `C_f → ΣX`, and the collapse `C_i → ΣY` to
-`Σf` after the reversal of the suspension coordinate.
+For a based map $`f : X \to Y` with target inclusion $`i : Y \to C_f` into its reduced mapping cone,
+the reduced mapping cone $`C_i` is isomorphic to the reduced suspension $`\Sigma X` in the pointed
+homotopy category ({forward}`TauCeti.PointedHomotopyCat.inclConeIso`). The isomorphism collapses the
+cone on $`Y`. It carries the inclusion $`C_f \to C_i` to the collapse $`C_f \to \Sigma X`, and the
+collapse $`C_i \to \Sigma Y` to $`\Sigma f` after the reversal of the suspension coordinate.
 
 Reduced cohomology theories are functors on the pointed homotopy category, so this isomorphism
-identifies the next term of the cofiber sequence `X → Y → C_f → C_i` with `ΣX`, and the map after
-it with `Σf` up to the sign of the reversal. This is how the sequence continues to the Puppe
-sequence `X → Y → C_f → ΣX → ΣY → ⋯`.
+identifies the next term of the cofiber sequence $`X \to Y \to C_f \to C_i` with $`\Sigma X`, and
+the map after it with $`\Sigma f` up to the sign of the reversal. This is how the sequence continues
+to the Puppe sequence $`X \to Y \to C_f \to \Sigma X \to \Sigma Y \to \cdots`.
 
 ## Main declarations
 
-* `TauCeti.PointedHomotopyCat.inclConeIso`: the isomorphism `C_i ≅ ΣX`.
-* `TauCeti.PointedHomotopyCat.quotient_map_incl_comp_inclConeIso_hom`: the inclusion `C_f → C_i`
-  followed by the isomorphism is the collapse `C_f → ΣX`.
-* `TauCeti.PointedHomotopyCat.inclConeIso_inv_comp_quotient_map_collapse`: the inverse followed
-  by the collapse `C_i → ΣY` is the reversal followed by `Σf`.
+* {forward}`TauCeti.PointedHomotopyCat.inclConeIso`: the isomorphism $`C_i \cong \Sigma X`.
+* {forward}`TauCeti.PointedHomotopyCat.quotient_map_incl_comp_inclConeIso_hom`: the inclusion
+  $`C_f \to C_i` followed by the isomorphism is the collapse $`C_f \to \Sigma X`.
+* {forward}`TauCeti.PointedHomotopyCat.inclConeIso_inv_comp_quotient_map_collapse`: the inverse
+  followed by the collapse $`C_i \to \Sigma Y` is the reversal followed by $`\Sigma f`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §4.3, the cofiber sequence.
+* A. Hatcher, _Algebraic Topology_, §4.3, the cofiber sequence.
 -/
 
 public section
@@ -49,9 +52,9 @@ open BasedTopologicalSpace BasedTopologicalSpace.reducedMappingCone
 
 variable {X Y : BasedTopologicalSpace.{u}} (f : Hom X Y)
 
-/-- **The cofiber of the target inclusion is the suspension.** For the target inclusion
-`i : Y → C_f`, collapsing the cone on `Y` is an isomorphism `C_i ≅ ΣX` in the pointed homotopy
-category. -/
+/-- *The cofiber of the target inclusion is the suspension.* For the target inclusion
+$`i : Y \to C_f`, collapsing the cone on {lean}`Y` is an isomorphism $`C_i \cong \Sigma X` in the
+pointed homotopy category. -/
 def inclConeIso :
     quotient.obj (reducedMappingCone (incl f)) ≅ quotient.obj (reducedSuspension.obj X) where
   hom := quotient.map (inclConeCollapse f)
@@ -71,15 +74,15 @@ theorem inclConeIso_hom : (inclConeIso f).hom = quotient.map (inclConeCollapse f
 theorem inclConeIso_inv : (inclConeIso f).inv = quotient.map (suspensionToInclCone f) :=
   (rfl)
 
-/-- The inclusion `C_f → C_i` followed by the isomorphism `C_i ≅ ΣX` is the collapse
-`C_f → ΣX`. -/
+/-- The inclusion $`C_f \to C_i` followed by the isomorphism $`C_i \cong \Sigma X` is the collapse
+$`C_f \to \Sigma X`. -/
 @[reassoc]
 theorem quotient_map_incl_comp_inclConeIso_hom :
     quotient.map (incl (incl f)) ≫ (inclConeIso f).hom = quotient.map (collapse f) := by
   rw [inclConeIso_hom, ← quotient.map_comp, comp_eq_hom_comp, inclConeCollapse_comp_incl]
 
-/-- **The sign of the Puppe sequence.** The inverse `ΣX ≅ C_i` followed by the collapse
-`C_i → ΣY` is the reversal of `ΣX` followed by `Σf`. -/
+/-- *The sign of the Puppe sequence.* The inverse $`\Sigma X \cong C_i` followed by the collapse
+$`C_i \to \Sigma Y` is the reversal of $`\Sigma X` followed by $`\Sigma f`. -/
 @[reassoc]
 theorem inclConeIso_inv_comp_quotient_map_collapse :
     (inclConeIso f).inv ≫ quotient.map (collapse (incl f)) =
