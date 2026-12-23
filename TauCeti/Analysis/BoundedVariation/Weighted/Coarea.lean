@@ -10,47 +10,54 @@ public import TauCeti.Analysis.BoundedVariation.Coarea
 public import TauCeti.MeasureTheory.Function.Coarea.Lipschitz
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted coarea formula
 
-For a `C¹` weight `W` and a function `u` locally integrable on an open set `Ω`, the weighted
-variation is the integral of the weighted perimeters of the superlevel sets,
-`V_μ(u; Ω) = ∫_ℝ P_μ({u > t}; Ω) dt` in `[0, ∞]`
-(`TauCeti.weightedVariation_eq_lintegral_weightedPerimeter`).
+For a $`C^1` weight $`W` and a function $`u` locally integrable on an open set $`\Omega`, the
+weighted variation is the integral of the weighted perimeters of the superlevel sets,
+$`V_\mu(u; \Omega) = \int_{\mathbb{R}} P_\mu(\{u > t\}; \Omega) \, dt` in $`[0, \infty]`
+({forward}`TauCeti.weightedVariation_eq_lintegral_weightedPerimeter`).
 
-When `u` has locally finite Euclidean variation in `Ω`, both sides are integrals of `e^{−W}`:
-the left one against `|Du|` (`TauCeti.weightedVariation_eq_lintegral_variationMeasure`), the
-right one against `|D1_{u > t}|` for almost every `t`, and the Euclidean coarea formula
-`TauCeti.lintegral_variationMeasure_eq_lintegral_lintegral` identifies them. Otherwise some
-compact `K ⊆ Ω` has infinite variation on each of its neighbourhoods. The weighted variation is
-then infinite (`TauCeti.exists_totalVariationOn_ne_top_of_weightedVariation_ne_top`), and so is
-the right side: on a neighbourhood `U ≤ Ω` of `K` the weight is bounded below by some `m > 0`, so
-`P_μ({u > t}; Ω) ≥ m P({u > t}; U)` (`TauCeti.exists_mul_totalVariationOn_le_weightedVariation`),
-whose integral over `t` is `m |Du|(U) = ∞` by the Euclidean coarea formula
-`TauCeti.totalVariationOn_eq_lintegral_perimeter`.
+When $`u` has locally finite Euclidean variation in $`\Omega`, both sides are integrals of
+$`e^{-W}`: the left one against $`|Du|`
+({name}`TauCeti.weightedVariation_eq_lintegral_variationMeasure`), the right one against
+$`|D1_{\{u > t\}}|` for almost every $`t`, and the Euclidean coarea formula
+{name}`TauCeti.lintegral_variationMeasure_eq_lintegral_lintegral` identifies them. Otherwise some
+compact $`K \subseteq \Omega` has infinite variation on each of its neighbourhoods. The weighted
+variation is then infinite
+({name}`TauCeti.exists_totalVariationOn_ne_top_of_weightedVariation_ne_top`), and so is the right
+side: on a neighbourhood $`U \le \Omega` of $`K` the weight is bounded below by some $`m > 0`, so
+$`P_\mu(\{u > t\}; \Omega) \ge m P(\{u > t\}; U)`
+({name}`TauCeti.exists_mul_totalVariationOn_le_weightedVariation`), whose integral over $`t` is
+$`m |Du|(U) = \infty` by the Euclidean coarea formula
+{name}`TauCeti.totalVariationOn_eq_lintegral_perimeter`.
 
-For `u` of locally finite Euclidean variation the identity also holds on every Borel subset `B`
-of `Ω`, with the measure `e^{−W} |Du|` of `B` in place of the weighted variation:
-`∫_B e^{−W} d|Du| = ∫_ℝ ∫_B e^{−W} d|D1_{u > t}| dt`
-(`TauCeti.setLIntegral_exp_neg_variationMeasure_eq_lintegral_setLIntegral`). Only measurability
-of the weight enters here.
+For $`u` of locally finite Euclidean variation the identity also holds on every Borel subset $`B` of
+$`\Omega`, with the measure $`e^{-W} |Du|` of $`B` in place of the weighted variation:
+$`\int_B e^{-W} \, d|Du| = \int_{\mathbb{R}} \int_B e^{-W} \, d|D1_{\{u > t\}}| \, dt`
+({forward}`TauCeti.setLIntegral_exp_neg_variationMeasure_eq_lintegral_setLIntegral`). Only
+measurability of the weight enters here.
 
-For a locally Lipschitz `f : E → ℝ` and a measurable `g : E → [0, ∞]`, the weighted Lipschitz
-coarea formula `∫ g ‖∇f‖ dμ = ∫_ℝ ∫_{f⁻¹(t)} g dμ^{n−1} dt` holds, where
-`μ^{n−1} = e^{−W} · μHE[n − 1]`
-(`TauCeti.lintegral_mul_enorm_fderiv_weightedMeasure_eq_lintegral_setLIntegral_preimage`), also
-over every null-measurable set `s` in place of `E`
-(`TauCeti.setLIntegral_mul_enorm_fderiv_weightedMeasure_eq_lintegral_setLIntegral_fiber`). It is
-the coarea formula for
-locally Lipschitz maps
-(`LocallyLipschitz.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber`) with
-the weight `e^{−W} g`, the coarea Jacobian of a map to `ℝ` being the norm of its derivative
-(`ContinuousLinearMap.normDet_adjoint_eq_norm`).
+For a locally Lipschitz $`f : E \to \mathbb{R}` and a measurable $`g : E \to [0, \infty]`, the
+weighted Lipschitz coarea formula
+$`\int g \|\nabla f\| \, d\mu = \int_{\mathbb{R}} \int_{f^{-1}(t)} g \, d\mu^{n-1} \, dt` holds,
+where $`\mu^{n-1} = e^{-W} \cdot \mu_H^{n-1}`, with $`\mu_H^{n-1}` the $`(n-1)`-dimensional
+Hausdorff measure
+({forward}`TauCeti.lintegral_mul_enorm_fderiv_weightedMeasure_eq_lintegral_setLIntegral_preimage`),
+also over every null-measurable set $`s` in place of $`E`
+({forward}`TauCeti.setLIntegral_mul_enorm_fderiv_weightedMeasure_eq_lintegral_setLIntegral_fiber`).
+It is the coarea formula for locally Lipschitz maps
+({name}`LocallyLipschitz.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber`) with
+the weight $`e^{-W} g`, the coarea Jacobian of a map to $`\mathbb{R}` being the norm of its
+derivative ({name}`ContinuousLinearMap.normDet_adjoint_eq_norm`).
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press (2012), Sections 13.1 and 18.1.
 -/
 
@@ -107,9 +114,10 @@ private theorem lintegral_weightedPerimeter_eq_top (hW : ContDiff ℝ 1 W)
   rw [hinf U hKU, ENNReal.mul_top (ENNReal.coe_ne_zero.2 hm0)] at hle
   exact top_le_iff.1 hle
 
-/-- **The weighted coarea formula.** For a `C¹` weight `W` and `u` locally integrable on the open
-set `Ω`, the weighted variation of `u` is the integral of the weighted perimeters of its
-superlevel sets: `V_μ(u; Ω) = ∫_ℝ P_μ({u > t}; Ω) dt` in `[0, ∞]`. -/
+/-- *The weighted coarea formula.* For a $`C^1` weight {lean}`W` and {lean}`u` locally integrable on
+the open set {lean}`Ω`, the weighted variation of {lean}`u` is the integral of the weighted
+perimeters of its superlevel sets:
+$`V_\mu(u; \Omega) = \int_{\mathbb{R}} P_\mu(\{u > t\}; \Omega) \, dt` in $`[0, \infty]`. -/
 theorem weightedVariation_eq_lintegral_weightedPerimeter (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) :
     weightedVariation W Ω u = ∫⁻ t, weightedPerimeter W Ω {x | t < u x} := by
@@ -120,11 +128,13 @@ theorem weightedVariation_eq_lintegral_weightedPerimeter (hW : ContDiff ℝ 1 W)
     by_contra h
     exact hfin (exists_totalVariationOn_ne_top_of_weightedVariation_ne_top hW hu h)
 
-/-- **The weighted coarea formula on Borel subsets.** For a measurable weight `W`, `u` locally
-integrable on the open set `Ω` with locally finite Euclidean variation there, and a measurable
-subset `B` of `Ω`, `∫_B e^{−W} d|Du| = ∫_ℝ ∫_B e^{−W} d|D1_{u > t}| dt`. For `B = Ω` and a `C¹`
-weight both sides are `V_μ(u; Ω)` and `∫_ℝ P_μ({u > t}; Ω) dt`
-(`TauCeti.weightedVariation_eq_lintegral_weightedPerimeter`). -/
+/-- *The weighted coarea formula on Borel subsets.* For a measurable weight {lean}`W`, {lean}`u`
+locally integrable on the open set {lean}`Ω` with locally finite Euclidean variation there, and a
+measurable subset {lean}`B` of {lean}`Ω`,
+$`\int_B e^{-W} \, d|Du| = \int_{\mathbb{R}} \int_B e^{-W} \, d|D1_{\{u > t\}}| \, dt`. For
+$`B = \Omega` and a $`C^1` weight both sides are $`V_\mu(u; \Omega)` and
+$`\int_{\mathbb{R}} P_\mu(\{u > t\}; \Omega) \, dt`
+({name}`TauCeti.weightedVariation_eq_lintegral_weightedPerimeter`). -/
 theorem setLIntegral_exp_neg_variationMeasure_eq_lintegral_setLIntegral (hW : Measurable W)
     (hu : LocallyIntegrableOn u Ω)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -142,10 +152,12 @@ section Lipschitz
 
 variable {f : E → ℝ} {g : E → ℝ≥0∞} {s : Set E}
 
-/-- **The weighted Lipschitz coarea formula on a set.** For a locally Lipschitz `f : E → ℝ`, a
-null-measurable set `s`, a weight `W` and a `g : E → [0, ∞]`, both almost everywhere measurable
-on `s`, `∫_s g ‖∇f‖ dμ = ∫_ℝ ∫_{s ∩ f⁻¹(t)} g dμ^{n−1} dt`, where `μ = e^{−W} · volume` and
-`μ^{n−1} = e^{−W} · μHE[n − 1]`. -/
+/-- *The weighted Lipschitz coarea formula on a set.* For a locally Lipschitz
+$`f : E \to \mathbb{R}`, a null-measurable set {lean}`s`, a weight {lean}`W` and a
+$`g : E \to [0, \infty]`, both almost everywhere measurable on {lean}`s`,
+$`\int_s g \|\nabla f\| \, d\mu = \int_{\mathbb{R}} \int_{s \cap f^{-1}(t)} g \, d\mu^{n-1} \, dt`,
+where $`\mu = e^{-W} \cdot \operatorname{volume}` and $`\mu^{n-1} = e^{-W} \cdot \mu_H^{n-1}`, with
+$`\mu_H^{n-1}` the $`(n-1)`-dimensional Hausdorff measure. -/
 theorem setLIntegral_mul_enorm_fderiv_weightedMeasure_eq_lintegral_setLIntegral_fiber
     (hW : AEMeasurable W (volume.restrict s)) (hf : LocallyLipschitz f)
     (hs : NullMeasurableSet s) (hg : AEMeasurable g (volume.restrict s)) :
@@ -164,10 +176,12 @@ theorem setLIntegral_mul_enorm_fderiv_weightedMeasure_eq_lintegral_setLIntegral_
   simp only [Pi.mul_apply, ContinuousLinearMap.normDet_adjoint_eq_norm, ofReal_norm]
   ring
 
-/-- **The weighted Lipschitz coarea formula.** For an almost everywhere measurable weight `W`, a
-locally Lipschitz `f : E → ℝ` and an almost everywhere measurable `g : E → [0, ∞]`,
-`∫ g ‖∇f‖ dμ = ∫_ℝ ∫_{f⁻¹(t)} g dμ^{n−1} dt`, where `μ = e^{−W} · volume` and
-`μ^{n−1} = e^{−W} · μHE[n − 1]`. -/
+/-- *The weighted Lipschitz coarea formula.* For an almost everywhere measurable weight {lean}`W`, a
+locally Lipschitz $`f : E \to \mathbb{R}` and an almost everywhere measurable
+$`g : E \to [0, \infty]`,
+$`\int g \|\nabla f\| \, d\mu = \int_{\mathbb{R}} \int_{f^{-1}(t)} g \, d\mu^{n-1} \, dt`, where
+$`\mu = e^{-W} \cdot \operatorname{volume}` and $`\mu^{n-1} = e^{-W} \cdot \mu_H^{n-1}`, with
+$`\mu_H^{n-1}` the $`(n-1)`-dimensional Hausdorff measure. -/
 theorem lintegral_mul_enorm_fderiv_weightedMeasure_eq_lintegral_setLIntegral_preimage
     (hW : AEMeasurable W) (hf : LocallyLipschitz f) (hg : AEMeasurable g) :
     ∫⁻ x, g x * ‖fderiv ℝ f x‖ₑ ∂weightedMeasure W =

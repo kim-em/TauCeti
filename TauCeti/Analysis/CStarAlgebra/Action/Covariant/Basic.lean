@@ -9,16 +9,19 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Covariant representations of C⋆-actions
 
 A covariant representation consists of a possibly degenerate coefficient representation and a
-strongly continuous unitary group representation, satisfying `U g (π a v) = π (α g a) (U g v)`.
-Strong continuity is imposed separately from `ContRepresentation`, which only makes each
+strongly continuous unitary group representation, satisfying
+$`U_g(\pi(a)v) = \pi(\alpha_g(a))(U_g v)`.
+Strong continuity is imposed separately from {name}`ContRepresentation`, which only makes each
 individual operator continuous. These data admit vector-valued integrated forms without assuming
 operator-norm continuity of the group representation.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
 -/
 
 public section

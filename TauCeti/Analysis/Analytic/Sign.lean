@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Topology.Instances.Sign
 
+set_option doc.verso true
+
 /-!
 # Local signs of real analytic functions
 
@@ -15,13 +17,13 @@ A real analytic function has constant sign on each side of a point, sufficiently
 that point. The same interval can be chosen for a finite family. Thus the three cells cut out
 by the center give a simultaneous local sign decomposition, including identically zero germs.
 
-The proof uses Mathlib's `AnalyticAt.eventually_eq_zero_or_eventually_ne_zero` and
-`IsPreconnected.sign_eq_of_continuousOn`: isolated zeros and connectedness make the sign
+The proof uses Mathlib's {name}`AnalyticAt.eventually_eq_zero_or_eventually_ne_zero` and
+{name}`IsPreconnected.sign_eq_of_continuousOn`: isolated zeros and connectedness make the sign
 constant on each side.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §1.
 -/
 

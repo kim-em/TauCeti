@@ -11,23 +11,27 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 -- Proof-only: an injective linear map out of `𝕜 × 𝕜` is antilipschitz.
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isolated coincidences of branches with independent leading vectors
 
-If `u₁ z = z ^ k₁ a + o(z ^ k₁)` and `u₂ w = w ^ k₂ b + o(w ^ k₂)` with `a`, `b` linearly
-independent, then `u₁ z = u₂ w` near the origin only for `z = w = 0`
-(`LinearIndependent.eventually_apply_eq_apply_imp_eq_zero`). The proof is the lower bound
-`‖λ a + μ b‖ ≥ c max ‖λ‖ ‖μ‖` for independent `a`, `b`, against which the remainders are of higher
-order.
+If $`u_1 z = z^k_1 a + o(z^k_1)` and $`u_2 w = w^k_2 b + o(w^k_2)` with $`a`, $`b` linearly
+independent, then $`u_1 z = u_2 w` near the origin only for $`z = w = 0`
+({forward}`LinearIndependent.eventually_apply_eq_apply_imp_eq_zero`). The proof is the lower bound
+$`\|\lambda a + \mu b\| \ge c \max(\|\lambda\|, \|\mu\|)` for independent $`a`, $`b`, against which
+the remainders are of higher order.
 
 This is the isolation of two transverse branches of a pseudoholomorphic curve through a point;
-branches with a common tangent line are treated in `TauCeti.Analysis.Analytic.PowBranch`.
+branches with a common tangent line are treated in
+{module -checked}`TauCeti.Analysis.Analytic.PowBranch`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix E (local behaviour of branches and positivity of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix E (local behaviour of branches and positivity of
   intersections).
 -/
 
@@ -41,8 +45,8 @@ namespace LinearIndependent
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E]
 
-/-- Two branches `u₁ z = z ^ k₁ a + o(z ^ k₁)` and `u₂ w = w ^ k₂ b + o(w ^ k₂)` with linearly
-independent leading vectors `a` and `b` meet near the origin only at `(0, 0)`. -/
+/-- Two branches $`u_1 z = z^k_1 a + o(z^k_1)` and $`u_2 w = w^k_2 b + o(w^k_2)` with linearly
+independent leading vectors {lean}`a` and {lean}`b` meet near the origin only at $`(0, 0)`. -/
 theorem eventually_apply_eq_apply_imp_eq_zero {a b : E} (hab : LinearIndependent 𝕜 ![a, b])
     {u₁ u₂ : 𝕜 → E} {k₁ k₂ : ℕ}
     (hu₁ : (fun z => u₁ z - z ^ k₁ • a) =o[𝓝 0] fun z => z ^ k₁)

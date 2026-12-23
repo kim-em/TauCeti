@@ -10,46 +10,52 @@ import TauCeti.Analysis.BoundedVariation.EssentialBoundary
 import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.FaceMeasure
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interface areas of canonical Gaussian model clusters
 
-On the tangent space `simplexTangent (Fin q)` of the probability simplex, of dimension `q - 1`,
-with Gaussian weight `W`, the **model interface area** of the labels `i`, `j` at the apex `x` is
-`A^m_ij(x) = ∫_{x + Σ^m_ij} e^{−W} dH^{q−2}` (`TauCeti.modelInterfaceArea`), the
-`e^{−W} H^{q−2}`-measure of the translated closed face `x + Σ^m_ij`
-(`TauCeti.modelInterface`). It is used for distinct labels only.
+On the tangent space {forward_lean (ns := TauCeti)}`simplexTangent (Fin q)` of the probability
+simplex, of dimension $`q - 1`, with Gaussian weight $`W`, the *model interface area* of the labels
+$`i`, $`j` at the apex $`x` is $`A^m_{ij}(x) = \int_{x + \Sigma^m_{ij}} e^{-W} \, dH^{q-2}`
+({forward}`TauCeti.modelInterfaceArea`), the $`e^{-W} H^{q-2}`-measure of the translated closed face
+$`x + \Sigma^m_{ij}` ({name}`TauCeti.modelInterface`). It is used for distinct labels only.
 
-For `3 ≤ q`, so that the tangent space has dimension at least `2`, the reduced-boundary interface
-`Σ_ij = ∂*Ω_i ∩ ∂*Ω_j` of the model cluster `x + Ω^m` (`TauCeti.modelCluster`) and the closed
-face `x + Σ^m_ij` agree up to an `H^{q−2}`-null set
-(`TauCeti.modelCluster_interface_ae_eq_vadd_modelInterface`): the interface lies in the face,
-and at a simple tie of the face the two cells are locally complementary half-spaces, so the tie
-lies on the essential boundaries of both cells, which agree with their reduced boundaries up to
-`H^{q−2}`-null sets. The closed face also contains the strata where three or more cells meet,
-which are null. Hence the interface areas of the model cluster are the model interface areas
-(`TauCeti.modelCluster_interfaceArea`), and the total Gaussian perimeter of the model cluster
-is `P_γ(x + Ω^m) = Σ_{i<j} A^m_ij(x)` (`TauCeti.modelCluster_perimeter`).
+For $`3 \le q`, so that the tangent space has dimension at least $`2`, the reduced-boundary
+interface $`\Sigma_{ij} = \partial\cdot\Omega_i \cap \partial\cdot\Omega_j` of the model cluster
+$`x + \Omega^m` ({name}`TauCeti.modelCluster`) and the closed face $`x + \Sigma^m_{ij}` agree up to
+an $`H^{q-2}`-null set ({forward}`TauCeti.modelCluster_interface_ae_eq_vadd_modelInterface`): the
+interface lies in the face, and at a simple tie of the face the two cells are locally complementary
+half-spaces, so the tie lies on the essential boundaries of both cells, which agree with their
+reduced boundaries up to $`H^{q-2}`-null sets. The closed face also contains the strata where three
+or more cells meet, which are null. Hence the interface areas of the model cluster are the model
+interface areas ({forward}`TauCeti.modelCluster_interfaceArea`), and the total Gaussian perimeter of
+the model cluster is $`P_{\gamma}(x + \Omega^m) = \Sigma_{i<j} A^m_{ij}(x)`
+({forward}`TauCeti.modelCluster_perimeter`).
 
-For distinct labels the model interface areas are positive (`TauCeti.modelInterfaceArea_pos`): the
-weight `e^{−W}` is positive everywhere and the closed face has positive `H^{q−2}`-measure
-(`TauCeti.euclideanHausdorffMeasure_vadd_modelInterface_pos`).
+For distinct labels the model interface areas are positive
+({forward}`TauCeti.modelInterfaceArea_pos`): the weight $`e^{-W}` is positive everywhere and the
+closed face has positive $`H^{q-2}`-measure
+({name}`TauCeti.euclideanHausdorffMeasure_vadd_modelInterface_pos`).
 
 ## Main statements
 
-* `TauCeti.modelInterfaceArea`: the model interface area `A^m_ij(x)`;
-* `TauCeti.mem_essentialBoundary_translatedModelCell_of_simpleTie`: a simple tie of the face `ij`
-  lies on the essential boundary of the cell `x + Ω^m_i`;
-* `TauCeti.modelCluster_interface_ae_eq_vadd_modelInterface`: interface and closed face agree up
-  to an `H^{q−2}`-null set;
-* `TauCeti.modelCluster_interfaceArea`, `TauCeti.modelCluster_perimeter`: the interface areas
-  and the total perimeter of the model cluster;
-* `TauCeti.modelInterfaceArea_ne_top`: the model interface areas are finite;
-* `TauCeti.modelInterfaceArea_pos`: the model interface areas of distinct labels are positive.
+* {forward}`TauCeti.modelInterfaceArea`: the model interface area $`A^m_{ij}(x)`;
+* {forward}`TauCeti.mem_essentialBoundary_translatedModelCell_of_simpleTie`: a simple tie of the
+  face $`ij` lies on the essential boundary of the cell $`x + \Omega^m_i`;
+* {forward}`TauCeti.modelCluster_interface_ae_eq_vadd_modelInterface`: interface and closed face
+  agree up to an $`H^{q-2}`-null set;
+* {forward}`TauCeti.modelCluster_interfaceArea`, {forward}`TauCeti.modelCluster_perimeter`: the
+  interface areas and the total perimeter of the model cluster;
+* {forward}`TauCeti.modelInterfaceArea_ne_top`: the model interface areas are finite;
+* {forward}`TauCeti.modelInterfaceArea_pos`: the model interface areas of distinct labels are
+  positive.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*,
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_,
   Ann. of Math. (2022), §2.1.
 -/
 
@@ -62,15 +68,16 @@ open scoped ENNReal Pointwise RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The **model interface area** `A^m_ij(x) = ∫_{x + Σ^m_ij} e^{−W} dH^{q−2}` of the labels `i`
-and `j` at the apex `x`: the `e^{−W} H^{q−2}`-measure of the translated closed face
-`x + Σ^m_ij`, where `W` is the Gaussian weight of `simplexTangent (Fin q)`. It is used for
-distinct labels only; for `i = j` the face is the closure of a cell. -/
+/-- The *model interface area* $`A^m_{ij}(x) = \int_{x + \Sigma^m_{ij}} e^{-W} \, dH^{q-2}` of the
+labels {lean}`i` and {lean}`j` at the apex {lean}`x`: the $`e^{-W} H^{q-2}`-measure of the
+translated closed face $`x + \Sigma^m_{ij}`, where $`W` is the Gaussian weight of
+{lean}`simplexTangent (Fin q)`. It is used for distinct labels only; for $`i = j` the face is the
+closure of a cell. -/
 def modelInterfaceArea (q : ℕ) (i j : Fin q) (x : simplexTangent (Fin q)) : ℝ≥0∞ :=
   ∫⁻ z in x +ᵥ modelInterface q i j,
     ENNReal.ofReal (Real.exp (-gaussianWeight (simplexTangent (Fin q)) z)) ∂μHE[q - 2]
 
-/-- Unfolding `TauCeti.modelInterfaceArea`. -/
+/-- Unfolding {name}`TauCeti.modelInterfaceArea`. -/
 theorem modelInterfaceArea_def (q : ℕ) (i j : Fin q) (x : simplexTangent (Fin q)) :
     modelInterfaceArea q i j x = ∫⁻ z in x +ᵥ modelInterface q i j,
       ENNReal.ofReal (Real.exp (-gaussianWeight (simplexTangent (Fin q)) z)) ∂μHE[q - 2] :=
@@ -81,17 +88,18 @@ theorem modelInterfaceArea_comm (q : ℕ) (i j : Fin q) (x : simplexTangent (Fin
     modelInterfaceArea q i j x = modelInterfaceArea q j i x := by
   rw [modelInterfaceArea_def, modelInterfaceArea_def, modelInterface_comm]
 
-/-- The Hausdorff dimension `q − 2` of the faces is one less than the dimension of the tangent
+/-- The Hausdorff dimension $`q - 2` of the faces is one less than the dimension of the tangent
 space. -/
 private theorem finrank_simplexTangent_fin_sub_one (q : ℕ) :
     finrank ℝ (simplexTangent (Fin q)) - 1 = q - 2 := by
   rw [finrank_simplexTangent, Fintype.card_fin]
   omega
 
-/-- **Simple ties lie on the essential boundary.** If `z` lies on the translated closed face
-`x + Σ^m_ij` of distinct labels and no third coordinate of `z - x` attains the maximum, then `z`
-lies on the essential boundary of the cell `x + Ω^m_i`: near `z` the cell is the open half-space
-`{y | ⟪y, e_j - e_i⟫ < ⟪x, e_j - e_i⟫}`, whose boundary hyperplane contains `z`. -/
+/-- *Simple ties lie on the essential boundary.* If {lean}`z` lies on the translated closed face
+$`x + \Sigma^m_{ij}` of distinct labels and no third coordinate of $`z - x` attains the maximum,
+then {lean}`z` lies on the essential boundary of the cell $`x + \Omega^m_i`: near {lean}`z` the cell
+is the open half-space $`\{y \mid \langle y, e_j - e_i \rangle < \langle x, e_j - e_i \rangle\}`,
+whose boundary hyperplane contains {lean}`z`. -/
 theorem mem_essentialBoundary_translatedModelCell_of_simpleTie {q : ℕ} {i j : Fin q}
     {x z : simplexTangent (Fin q)} (hij : i ≠ j) (hz : z ∈ x +ᵥ modelInterface q i j)
     (hsimple : ∀ k, k ≠ i → k ≠ j → (z - x).val k < (z - x).val i) :
@@ -104,10 +112,10 @@ theorem mem_essentialBoundary_translatedModelCell_of_simpleTie {q : ℕ} {i j : 
   simp only [mem_ofPred_eq, inner_modelCellNormal]
   linarith
 
-/-- **The interface of the model cluster is its closed face, up to a null set.** For `3 ≤ q`,
-so that the tangent space has dimension at least `2`, and distinct labels, the reduced-boundary
-interface `Σ_ij` of the model cluster `x + Ω^m` and the translated closed face `x + Σ^m_ij` agree
-up to an `H^{q−2}`-null set. -/
+/-- *The interface of the model cluster is its closed face, up to a null set.* For $`3 \le q`, so
+that the tangent space has dimension at least $`2`, and distinct labels, the reduced-boundary
+interface $`\Sigma_{ij}` of the model cluster $`x + \Omega^m` and the translated closed face
+$`x + \Sigma^m_{ij}` agree up to an $`H^{q-2}`-null set. -/
 theorem modelCluster_interface_ae_eq_vadd_modelInterface {q : ℕ} (hq : 3 ≤ q)
     (x : simplexTangent (Fin q)) {i j : Fin q} (hij : i ≠ j) :
     (modelCluster (Nat.le_of_succ_le hq) x).interface i j =ᵐ[μHE[q - 2]]
@@ -149,8 +157,8 @@ theorem modelCluster_interface_ae_eq_vadd_modelInterface {q : ℕ} (hq : 3 ≤ q
     hae] with z hz hzd
   exact hzd.2 (hz hzd.1)
 
-/-- **The interface areas of the model cluster.** For `3 ≤ q` and distinct labels, the
-interface area `A_ij` of the model cluster `x + Ω^m` is the model interface area `A^m_ij(x)`. -/
+/-- *The interface areas of the model cluster.* For $`3 \le q` and distinct labels, the interface
+area $`A_{ij}` of the model cluster $`x + \Omega^m` is the model interface area $`A^m_{ij}(x)`. -/
 theorem modelCluster_interfaceArea {q : ℕ} (hq : 3 ≤ q) (x : simplexTangent (Fin q))
     {i j : Fin q} (hij : i ≠ j) :
     (modelCluster (Nat.le_of_succ_le hq) x).interfaceArea i j = modelInterfaceArea q i j x := by
@@ -158,8 +166,8 @@ theorem modelCluster_interfaceArea {q : ℕ} (hq : 3 ≤ q) (x : simplexTangent 
   rw [Cluster.interfaceArea_def, modelInterfaceArea_def, hdim]
   exact setLIntegral_congr (modelCluster_interface_ae_eq_vadd_modelInterface hq x hij)
 
-/-- **The total Gaussian perimeter of the model cluster** is the sum of its model interface
-areas: `P_γ(x + Ω^m) = Σ_{i<j} A^m_ij(x)`, for `3 ≤ q`. -/
+/-- *The total Gaussian perimeter of the model cluster* is the sum of its model interface
+areas: $`P_{\gamma}(x + \Omega^m) = \Sigma_{i<j} A^m_{ij}(x)`, for $`3 \le q`. -/
 theorem modelCluster_perimeter {q : ℕ} (hq : 3 ≤ q) (x : simplexTangent (Fin q)) :
     (modelCluster (Nat.le_of_succ_le hq) x).perimeter =
       ∑ i, ∑ j ∈ Finset.Ioi i, modelInterfaceArea q i j x := by
@@ -169,7 +177,7 @@ theorem modelCluster_perimeter {q : ℕ} (hq : 3 ≤ q) (x : simplexTangent (Fin
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj => ?_
   exact modelCluster_interfaceArea hq x (Finset.mem_Ioi.1 hj).ne
 
-/-- For `3 ≤ q` and distinct labels, the model interface area is finite: it is an interface area
+/-- For $`3 \le q` and distinct labels, the model interface area is finite: it is an interface area
 of the model cluster, which has finite perimeter. -/
 theorem modelInterfaceArea_ne_top {q : ℕ} (hq : 3 ≤ q) (x : simplexTangent (Fin q))
     {i j : Fin q} (hij : i ≠ j) : modelInterfaceArea q i j x ≠ ∞ := by
@@ -178,9 +186,9 @@ theorem modelInterfaceArea_ne_top {q : ℕ} (hq : 3 ≤ q) (x : simplexTangent (
   rw [← modelCluster_interfaceArea hq x hij]
   exact (modelCluster (Nat.le_of_succ_le hq) x).interfaceArea_ne_top contDiff_gaussianWeight hn hij
 
-/-- **The model interface areas are positive.** For distinct labels, `A^m_ij(x) > 0` at every
-apex `x`: the weight `e^{−W}` is positive and the closed face `x + Σ^m_ij` has positive
-`H^{q−2}`-measure. -/
+/-- *The model interface areas are positive.* For distinct labels, $`A^m_{ij}(x) > 0` at every apex
+{lean}`x`: the weight $`e^{-W}` is positive and the closed face $`x + \Sigma^m_{ij}` has positive
+$`H^{q-2}`-measure. -/
 theorem modelInterfaceArea_pos {q : ℕ} (x : simplexTangent (Fin q)) {i j : Fin q} (hij : i ≠ j) :
     0 < modelInterfaceArea q i j x := by
   have hsupp : Function.support (fun z : simplexTangent (Fin q) =>

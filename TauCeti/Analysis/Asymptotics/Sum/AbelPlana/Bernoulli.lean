@@ -14,48 +14,50 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Complex.VerticalStrip.Basic
 import TauCeti.Analysis.Complex.VerticalStrip.Growth
 import TauCeti.Analysis.SpecialFunctions.Integrals.BoseEinstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli Expansion and Remainder Bound for the Abel–Plana Formula
 
-For `m ≥ 1`, a function `f` that is `(2m)`-times complex continuously differentiable on the closed
-vertical strip `Complex.HadamardThreeLines.verticalClosedStrip a b` (`a < b`) and real-valued on
-`[a, b]`, and a point `c ∈ [a, b]` such that the half-line integrand
-`y ↦ Im f(c + iy) / (e^{2πy} - 1)` is integrable on `(0, ∞)`, expanding `y ↦ Im f(c + iy)` by
-Taylor's theorem with Lagrange remainder at `y = 0` and integrating termwise against
-`(e^{2πy} - 1)⁻¹` via the Bose–Einstein moments yields the higher-order Abel–Plana expansion
-(DLMF 2.10.2):
+For $`m \ge 1`, a function $`f` that is $`(2m)`-times complex continuously differentiable on the
+closed vertical strip {forward_lean}`Complex.HadamardThreeLines.verticalClosedStrip a b` ($`a < b`)
+and real-valued on $`[a, b]`, and a point $`c \in [a, b]` such that the half-line integrand
+$`y \mapsto \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1)` is integrable on $`(0, \infty)`,
+expanding $`y \mapsto \operatorname{Im} f(c + iy)` by Taylor's theorem with Lagrange remainder at
+$`y = 0` and integrating termwise against $`(e^{2\pi y} - 1)^{-1}` via the Bose–Einstein moments
+yields the higher-order Abel–Plana expansion (DLMF 2.10.2):
 
-$$2 \int_0^\infty \frac{\operatorname{Im} f(c + iy)}{e^{2\pi y} - 1}\,dy
-  = \sum_{s=1}^m \frac{B_{2s}}{(2s)!}\, f^{(2s-1)}(c)
-  + \frac{2(-1)^m}{(2m)!} \int_0^\infty
-      \operatorname{Im} f^{(2m)}(c + i\vartheta(y) y)\, \frac{y^{2m}}{e^{2\pi y} - 1}\,dy,$$
+$$`2 \int_0^\infty \frac{\operatorname{Im} f(c + iy)}{e^{2\pi y} - 1}\,dy = \sum_{s=1}^m \frac{B_{2s}}{(2s)!}\, f^{(2s-1)}(c) + \frac{2(-1)^m}{(2m)!} \int_0^\infty \operatorname{Im} f^{(2m)}(c + i\vartheta(y) y)\, \frac{y^{2m}}{e^{2\pi y} - 1}\,dy,`
 
-where `ϑ(y) ∈ (0, 1)` is the Lagrange intermediate point for each `y > 0`, satisfying the
-pointwise Taylor–Lagrange identity for `Im f(c + i y)`. When `a < n` are integers and
-`y ↦ Im f(c + iy) / (e^{2πy} - 1)` is integrable on `(0, ∞)` at both `c = a` and `c = n` (along
-with `f(z) = o(e^{2π|Im z|})` uniformly in the strip), substituting this expansion at `c = n` into
-`TauCeti.sum_Icc_eq_abelPlana` yields the full formula
-`TauCeti.exists_sum_Icc_eq_abelPlana_bernoulli`.
+where $`\vartheta(y) \in (0, 1)` is the Lagrange intermediate point for each $`y > 0`, satisfying
+the pointwise Taylor–Lagrange identity for $`\operatorname{Im} f(c + i y)`. When $`a < n` are
+integers and $`y \mapsto \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1)` is integrable on
+$`(0, \infty)` at both $`c = a` and $`c = n` (along with $`f(z) = o(e^{2\pi|\operatorname{Im} z|})`
+uniformly in the strip), substituting this expansion at $`c = n` into
+{name}`TauCeti.sum_Icc_eq_abelPlana` yields the full formula
+{forward}`TauCeti.exists_sum_Icc_eq_abelPlana_bernoulli`.
 
 ## Main results
 
-* `TauCeti.exists_two_mul_integral_im_div_exp_two_pi_sub_one_eq`: Taylor–Bernoulli expansion of the
-  Abel–Plana half-line integral `2 ∫₀^∞ Im f(c + iy) / (e^{2πy} - 1) dy` at any `c ∈ [a, b]` with
-  Lagrange remainder of order `2m` (`m ≥ 1`) and pointwise Taylor–Lagrange identity, assuming the
-  half-line integrand is integrable on `(0, ∞)`.
-* `TauCeti.exists_sum_Icc_eq_abelPlana_bernoulli`: the full DLMF 2.10.2 Abel–Plana summation
-  formula combining `TauCeti.sum_Icc_eq_abelPlana` with the Bernoulli expansion and pointwise
-  Taylor–Lagrange identity at the upper endpoint `c = n`, assuming half-line integrability at both
-  `c = a` and `c = n`.
-* `TauCeti.abs_two_mul_pow_div_factorial_integral_im_le`: supremum remainder bound
-  `|R_m| ≤ 2 / (2m)! * ∫₀^∞ (sup_{0 ≤ t ≤ 1} |Im g(c + ity)|) y^{2m} / (e^{2πy} - 1) dy`
+* {forward}`TauCeti.exists_two_mul_integral_im_div_exp_two_pi_sub_one_eq`: Taylor–Bernoulli
+  expansion of the Abel–Plana half-line integral
+  $`2 \int_0^\infty \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1) \, dy` at any $`c \in [a, b]`
+  with Lagrange remainder of order $`2m` ($`m \ge 1`) and pointwise Taylor–Lagrange identity,
+  assuming the half-line integrand is integrable on $`(0, \infty)`.
+* {forward}`TauCeti.exists_sum_Icc_eq_abelPlana_bernoulli`: the full DLMF 2.10.2 Abel–Plana
+  summation formula combining {name}`TauCeti.sum_Icc_eq_abelPlana` with the Bernoulli expansion and
+  pointwise Taylor–Lagrange identity at the upper endpoint $`c = n`, assuming half-line
+  integrability at both $`c = a` and $`c = n`.
+* {forward}`TauCeti.abs_two_mul_pow_div_factorial_integral_im_le`: supremum remainder bound
+  $`|R_m| \le 2 / (2m)! \cdot \int_0^\infty \left(\sup_{0 \le t \le 1} |\operatorname{Im} g(c + ity)|\right) y^{2m} / (e^{2\pi y} - 1) \, dy`
   assuming integrability of both the selected remainder integrand and the supremum envelope.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.10(i), formula 2.10.2.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §3.3.
+* NIST _Digital Library of Mathematical Functions_, §2.10(i), formula 2.10.2.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §3.3.
 -/
 
 public section
@@ -67,21 +69,20 @@ namespace TauCeti
 
 /-! ### Main theorems -/
 
-/-- **Bernoulli–Taylor expansion of the Abel–Plana half-line integral** (DLMF 2.10.2, integral
-expansion). Let `f` be `C^{2m}` (`m ≥ 1`) over `ℂ` on the closed vertical strip
-`S = {z : ℂ | a ≤ z.re ∧ z.re ≤ b}` (`a < b`) and real on `[a, b]`. For any `c ∈ [a, b]` such that
-`y ↦ Im f(c + iy) / (e^{2πy} - 1)` is integrable on `(0, ∞)`, there exists a Lagrange intermediate
-point function `ϑ : ℝ → ℝ` with `ϑ(y) ∈ (0, 1)` for every `y > 0` satisfying the pointwise
-Taylor–Lagrange identity for `Im f(c + iy)`, such that the remainder integrand is integrable on
-`(0, ∞)` and
-`2 ∫₀^∞ Im f(c + iy) / (e^{2πy} - 1) dy
-  = ∑_{s=1}^m (B_{2s} / (2s)!) Re f^{(2s-1)}(c)
-    + (2 (-1)^m / (2m)!) ∫₀^∞ Im f^{(2m)}(c + i ϑ(y) y) y^{2m} / (e^{2πy} - 1) dy`.
+/-- *Bernoulli–Taylor expansion of the Abel–Plana half-line integral* (DLMF 2.10.2, integral
+expansion). Let {lean}`f` be $`C^{2m}` ($`m \ge 1`) over $`\mathbb{C}` on the closed vertical strip
+{forward_lean}`S = {z : ℂ | a ≤ z.re ∧ z.re ≤ b}` ($`a < b`) and real on $`[a, b]`. For any
+$`c \in [a, b]` such that $`y \mapsto \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1)` is integrable
+on $`(0, \infty)`, there exists a Lagrange intermediate point function
+$`\vartheta : \mathbb{R} \to \mathbb{R}` with $`\vartheta(y) \in (0, 1)` for every $`y > 0`
+satisfying the pointwise Taylor–Lagrange identity for $`\operatorname{Im} f(c + iy)`, such that the
+remainder integrand is integrable on $`(0, \infty)` and
+$`2 \int_0^\infty \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1) \, dy = \sum_{s=1}^m (B_{2s} / (2s)!) \operatorname{Re} f^{(2s-1)}(c) + (2 (-1)^m / (2m)!) \int_0^\infty \operatorname{Im} f^{(2m)}(c + i \vartheta(y) y) y^{2m} / (e^{2\pi y} - 1) \, dy`.
 
-Here `a < b` ensures that `S` has nonempty interior so complex iterated derivatives
-`iteratedDerivWithin k f S` are uniquely determined up to the boundary lines, and `1 ≤ m` gives
-positive Taylor order `2m` so the Lagrange intermediate point lies in `(0, 1)` (the `m = 0` case is
-the unexpanded integral). -/
+Here $`a < b` ensures that $`S` has nonempty interior so complex iterated derivatives
+$`\operatorname{iteratedDerivWithin}(k, f, S)` are uniquely determined up to the boundary lines, and
+$`1 \le m` gives positive Taylor order $`2m` so the Lagrange intermediate point lies in $`(0, 1)`
+(the $`m = 0` case is the unexpanded integral). -/
 theorem exists_two_mul_integral_im_div_exp_two_pi_sub_one_eq {f : ℂ → ℂ} {a b c : ℝ} {m : ℕ}
     (hab : a < b) (hc : c ∈ Icc a b) (hm : 1 ≤ m)
     (hf : ContDiffOn ℂ (2 * m : ℕ) f (Complex.HadamardThreeLines.verticalClosedStrip a b))
@@ -179,20 +180,19 @@ theorem exists_two_mul_integral_im_div_exp_two_pi_sub_one_eq {f : ℂ → ℂ} {
         (Finset.mem_Icc.mp hs).1
   · ring
 
-/-- **The Abel–Plana summation formula with Bernoulli expansion** (DLMF 2.10.2). Let `a < n` be
-integers and `1 ≤ m`. If `f` is `C^{2m}` over `ℂ` on
-`Complex.HadamardThreeLines.verticalClosedStrip a n`, `f(z) = o(e^{2π|Im z|})` uniformly in the
-strip, `f` is real on `[a, n]`, and `y ↦ Im f(c + iy) / (e^{2πy} - 1)` is integrable on `(0, ∞)`
-at `c = a` and `c = n`, then there exists `ϑ : ℝ → ℝ` with `ϑ(y) ∈ (0, 1)` for every `y > 0`
-satisfying the pointwise Taylor–Lagrange identity for `Im f(n + iy)` such that
-`∑_{j=a}^n f(j) = ∫_a^n f + f(a)/2 + f(n)/2
-  - 2 ∫_0^∞ Im f(a + iy) / (e^{2πy} - 1) dy
-  + ∑_{s=1}^m (B_{2s} / (2s)!) f^{(2s-1)}(n)
-  + (2 (-1)^m / (2m)!) ∫_0^∞ Im f^{(2m)}(n + i ϑ(y) y) y^{2m} / (e^{2πy} - 1) dy`.
+/-- *The Abel–Plana summation formula with Bernoulli expansion* (DLMF 2.10.2). Let $`a < n` be
+integers and $`1 \le m`. If {lean}`f` is $`C^{2m}` over $`\mathbb{C}` on
+{lean}`Complex.HadamardThreeLines.verticalClosedStrip a n`,
+$`f(z) = o(e^{2\pi|\operatorname{Im} z|})` uniformly in the strip, {lean}`f` is real on $`[a, n]`,
+and $`y \mapsto \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1)` is integrable on $`(0, \infty)` at
+$`c = a` and $`c = n`, then there exists $`\vartheta : \mathbb{R} \to \mathbb{R}` with
+$`\vartheta(y) \in (0, 1)` for every $`y > 0` satisfying the pointwise Taylor–Lagrange identity for
+$`\operatorname{Im} f(n + iy)` such that
+$`\sum_{j=a}^n f(j) = \int_a^n f + f(a)/2 + f(n)/2 - 2 \int_0^\infty \operatorname{Im} f(a + iy) / (e^{2\pi y} - 1) \, dy + \sum_{s=1}^m (B_{2s} / (2s)!) f^{(2s-1)}(n) + (2 (-1)^m / (2m)!) \int_0^\infty \operatorname{Im} f^{(2m)}(n + i \vartheta(y) y) y^{2m} / (e^{2\pi y} - 1) \, dy`.
 
-Here `a < n` gives the closed strip nonempty interior so `iteratedDerivWithin` is uniquely
-determined at the boundary `z = n`, and `1 ≤ m` gives positive Taylor order `2m` (for `a = n` or
-`m = 0`, see `TauCeti.sum_Icc_eq_abelPlana`). -/
+Here $`a < n` gives the closed strip nonempty interior so {name}`iteratedDerivWithin` is uniquely
+determined at the boundary $`z = n`, and $`1 \le m` gives positive Taylor order $`2m` (for $`a = n`
+or $`m = 0`, see {name}`TauCeti.sum_Icc_eq_abelPlana`). -/
 theorem exists_sum_Icc_eq_abelPlana_bernoulli {f : ℂ → ℂ} {a n : ℤ} {m : ℕ}
     (han : a < n) (hm : 1 ≤ m)
     (hf : ContDiffOn ℂ (2 * m : ℕ) f (Complex.HadamardThreeLines.verticalClosedStrip a n))
@@ -268,12 +268,12 @@ theorem exists_sum_Icc_eq_abelPlana_bernoulli {f : ℂ → ℂ} {a n : ℤ} {m :
   simp only [← ofReal_mul] at hcast
   linear_combination hcast
 
-/-- **Supremum bound for the Abel–Plana Lagrange remainder** (DLMF 2.10.2). If `ϑ(y) ∈ [0, 1]`,
-`t ↦ Im g(c + i t y)` is continuous on `[0, 1]` for every `y > 0`, the selected remainder integrand
-is integrable on `(0, ∞)`, and the supremum envelope is integrable against `y^{2m} / (e^{2πy} - 1)`
-on `(0, ∞)`, then
-`|2 (-1)^m / (2m)! * ∫₀^∞ Im g(c + i ϑ(y) y) y^{2m} / (e^{2πy} - 1) dy|
-  ≤ 2 / (2m)! * ∫₀^∞ (sup_{t ∈ [0, 1]} |Im g(c + i t y)|) y^{2m} / (e^{2πy} - 1) dy`. -/
+/-- *Supremum bound for the Abel–Plana Lagrange remainder* (DLMF 2.10.2). If
+$`\vartheta(y) \in [0, 1]`, $`t \mapsto \operatorname{Im} g(c + i t y)` is continuous on $`[0, 1]`
+for every $`y > 0`, the selected remainder integrand is integrable on $`(0, \infty)`, and the
+supremum envelope is integrable against $`y^{2m} / (e^{2\pi y} - 1)` on $`(0, \infty)`, then
+$`\left|2 (-1)^m / (2m)! \cdot \int_0^\infty \operatorname{Im} g(c + i \vartheta(y) y) y^{2m} / (e^{2\pi y} - 1) \, dy\right| \le 2 / (2m)! \cdot \int_0^\infty \left(\sup_{t \in [0, 1]} |\operatorname{Im} g(c + i t y)|\right) y^{2m} / (e^{2\pi y} - 1) \, dy`.
+-/
 theorem abs_two_mul_pow_div_factorial_integral_im_le {g : ℂ → ℂ} {c : ℝ} {m : ℕ} {ϑ : ℝ → ℝ}
     (hϑ : ∀ y > 0, ϑ y ∈ Icc (0 : ℝ) 1)
     (hcont : ∀ y > 0, ContinuousOn (fun t : ℝ => (g (c + ((t * y : ℝ) : ℂ) * I)).im) (Icc 0 1))

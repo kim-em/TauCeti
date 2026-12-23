@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.GNS
 public import TauCeti.Analysis.CStarAlgebra.GNS.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of the GNS Radon–Nikodym operator
 
-For a point-norm continuous action `α` of a topological group `G` on a possibly nonunital
-C⋆-algebra `A` and an `α`-invariant positive functional `f`, the GNS Radon–Nikodym operator
-`f.gnsRadonNikodym g` of any `α`-invariant positive functional `g` dominated by a scalar multiple
-of `f` commutes with the GNS implementing unitary group `α.gnsImplementingGroup hf`
-(`TauCeti.CStarAction.gnsImplementingGroup_commute_gnsRadonNikodym`).
+For a point-norm continuous action $`\alpha` of a topological group $`G` on a possibly nonunital
+C⋆-algebra $`A` and an $`\alpha`-invariant positive functional $`f`, the GNS Radon–Nikodym operator
+$`\operatorname{gnsRadonNikodym}_f(g)` of any $`\alpha`-invariant positive functional $`g` dominated by a scalar
+multiple of $`f` commutes with the GNS implementing unitary group $`\operatorname{gnsImplementingGroup}(\alpha, hf)`
+({forward}`TauCeti.CStarAction.gnsImplementingGroup_commute_gnsRadonNikodym`).
 
 ## Main statements
 
-* `TauCeti.CStarAction.gnsImplementingGroup_commute_gnsRadonNikodym`: equivariance of the GNS
-  Radon–Nikodym operator under the implementing unitary group.
+* {forward}`TauCeti.CStarAction.gnsImplementingGroup_commute_gnsRadonNikodym`: equivariance of the
+  GNS Radon–Nikodym operator under the implementing unitary group.
 -/
 
 public section
@@ -36,7 +39,7 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A] 
   [StarOrderedRing A] (α : CStarAction G A) {f : A →ₚ[ℂ] ℂ}
   (hf : ∀ g a, f (α g a) = f a)
 
-/-- The GNS Radon–Nikodym operator of an `α`-invariant dominated functional commutes with the
+/-- The GNS Radon–Nikodym operator of an {lean}`α`-invariant dominated functional commutes with the
 GNS implementing unitary group. -/
 theorem gnsImplementingGroup_commute_gnsRadonNikodym
     {g : A →ₚ[ℂ] ℂ} {C : ℝ} (hfg : ∀ a, 0 ≤ a → g a ≤ (C : ℂ) * f a)

@@ -8,37 +8,44 @@ module
 public import TauCeti.Analysis.BoundedVariation.Weighted.Basic
 public import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric transport of weighted variation and Gaussian perimeter
 
-A linear isometry equivalence `e : E ≃ₗᵢ[ℝ] E'` carries the weight `W` on `E'` to the weight
-`W ∘ e` on `E`. Pulling a function and the weight back along `e` preserves the weighted variation
-when `e` identifies the source domain `V` with the target domain `Ω`, as for the canonical
-pullback `Opens.comap e Ω`; when `e` only maps `V` into `Ω`, the pulled-back weighted variation is
-at most the original one. The same holds for the weighted perimeter of a preimage or an image.
-Since the Gaussian weight is invariant under `e` (`LinearIsometryEquiv.gaussianWeight_comp`), the
-Gaussian perimeter of a set equals that of its image, `P_{γ_{E'}}(e(U)) = P_{γ_E}(U)`; the
-companion identity `γ_{E'}(e(U)) = γ_E(U)` for the standard Gaussian measure is
-`LinearIsometryEquiv.stdGaussian_image`.
+A linear isometry equivalence $`e : E \simeq_{\ell i}[\mathbb{R}] E'` carries the weight $`W` on
+$`E'` to the weight $`W \circ e` on $`E`. Pulling a function and the weight back along $`e`
+preserves the weighted variation when $`e` identifies the source domain $`V` with the target domain
+$`\Omega`, as for the canonical pullback $`e^{-1}(\Omega)`
+({name}`TopologicalSpace.Opens.comap`); when $`e` only maps $`V` into $`\Omega`, the pulled-back
+weighted variation is at most the original one. The same holds for the weighted perimeter
+of a preimage or an image. Since the Gaussian weight is invariant under $`e`
+({name}`LinearIsometryEquiv.gaussianWeight_comp`), the Gaussian perimeter of a set equals that of
+its image, $`P_{\gamma_{E'}}(e(U)) = P_{\gamma_E}(U)`; the companion identity
+$`\gamma_{E'}(e(U)) = \gamma_E(U)` for the standard Gaussian measure is
+{name (scope := "TauCeti.Probability.Distributions.Gaussian.Symmetry")}`LinearIsometryEquiv.stdGaussian_image`.
 
 ## Main declarations
 
-* `LinearIsometryEquiv.weightedVariation_comp_le`, `LinearIsometryEquiv.weightedVariation_comp`
-  and `LinearIsometryEquiv.weightedVariation_comap`: pulling back into a smaller domain does not
-  increase the weighted variation, and exact transport preserves it.
-* `LinearIsometryEquiv.weightedPerimeter_preimage_le`,
-  `LinearIsometryEquiv.weightedPerimeter_preimage`, `LinearIsometryEquiv.weightedPerimeter_comap`,
-  `LinearIsometryEquiv.weightedPerimeter_image`,
-  `LinearIsometryEquiv.weightedPerimeter_image_of_comp_eq` and its whole-space case
-  `LinearIsometryEquiv.weightedPerimeter_top_image_of_comp_eq`: the same for the weighted
+* {forward}`LinearIsometryEquiv.weightedVariation_comp_le`,
+  {forward}`LinearIsometryEquiv.weightedVariation_comp` and
+  {forward}`LinearIsometryEquiv.weightedVariation_comap`: pulling back into a smaller domain does
+  not increase the weighted variation, and exact transport preserves it.
+* {forward}`LinearIsometryEquiv.weightedPerimeter_preimage_le`,
+  {forward}`LinearIsometryEquiv.weightedPerimeter_preimage`,
+  {forward}`LinearIsometryEquiv.weightedPerimeter_comap`,
+  {forward}`LinearIsometryEquiv.weightedPerimeter_image`,
+  {forward}`LinearIsometryEquiv.weightedPerimeter_image_of_comp_eq` and its whole-space case
+  {forward}`LinearIsometryEquiv.weightedPerimeter_top_image_of_comp_eq`: the same for the weighted
   perimeter.
-* `LinearIsometryEquiv.gaussianPerimeter_image` and
-  `LinearIsometryEquiv.gaussianPerimeter_preimage`: invariance of the Gaussian perimeter.
+* {forward}`LinearIsometryEquiv.gaussianPerimeter_image` and
+  {forward}`LinearIsometryEquiv.gaussianPerimeter_preimage`: invariance of the Gaussian perimeter.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Section 2 for the orthogonal invariance of the Gaussian measure and Section 3 for the
   weighted perimeter.
 -/
@@ -57,10 +64,11 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
 
 namespace LinearIsometryEquiv
 
-/-- Pulling a function and the weight back along a linear isometry equivalence `e` does not
-increase the weighted variation when `e` maps `V` into `Ω`. As for the unweighted
-`LinearIsometryEquiv.totalVariationOn_comp_le`, each admissible test field `X` on `V` is
-transported to the field `y ↦ e (X (e.symm y))` on `Ω`. -/
+/-- Pulling a function and the weight back along a linear isometry equivalence {lean}`e` does not
+increase the weighted variation when {lean}`e` maps {lean}`V` into {lean}`Ω`. As for the unweighted
+{name (scope := "TauCeti.Analysis.BoundedVariation.Isometry")}`LinearIsometryEquiv.totalVariationOn_comp_le`,
+each admissible test field $`X` on {lean}`V` is transported to the field
+$`y \mapsto e(X(e^{-1}(y)))` on {lean}`Ω`. -/
 theorem weightedVariation_comp_le (e : E ≃ₗᵢ[ℝ] E') (hVO : MapsTo e V Ω) :
     weightedVariation (W ∘ e) V (u ∘ e) ≤ weightedVariation W Ω u := by
   refine weightedVariation_le_iff.mpr fun X hX => ?_
@@ -89,9 +97,9 @@ theorem weightedVariation_comp_le (e : E ≃ₗᵢ[ℝ] E') (hVO : MapsTo e V Ω
   rw [← e.apply_symm_apply y, hY, e.norm_map]
   exact hX (e.symm y)
 
-/-- **Isometry invariance of the weighted variation.** If a linear isometry equivalence `e`
-identifies `V` with `Ω`, then pulling a function and the weight back along `e` does not change the
-weighted variation. -/
+/-- *Isometry invariance of the weighted variation.* If a linear isometry equivalence {lean}`e`
+identifies {lean}`V` with {lean}`Ω`, then pulling a function and the weight back along {lean}`e`
+does not change the weighted variation. -/
 theorem weightedVariation_comp (e : E ≃ₗᵢ[ℝ] E') (hVO : MapsTo e V Ω)
     (hOV : MapsTo e.symm Ω V) :
     weightedVariation (W ∘ e) V (u ∘ e) = weightedVariation W Ω u := by
@@ -116,16 +124,16 @@ private theorem weightedPerimeter_preimage_eq_weightedVariation (f : E → E') (
   rw [weightedPerimeter_def]
   exact congrArg _ (funext fun _ => Set.indicator_comp_right (g := fun _ => (1 : ℝ)) f)
 
-/-- Pulling a set and the weight back along a linear isometry equivalence `e` does not increase the
-weighted perimeter when `e` maps `V` into `Ω`. -/
+/-- Pulling a set and the weight back along a linear isometry equivalence {lean}`e` does not
+increase the weighted perimeter when {lean}`e` maps {lean}`V` into {lean}`Ω`. -/
 theorem weightedPerimeter_preimage_le (e : E ≃ₗᵢ[ℝ] E') (hVO : MapsTo e V Ω) (s : Set E') :
     weightedPerimeter (W ∘ e) V (e ⁻¹' s) ≤ weightedPerimeter W Ω s := by
   rw [weightedPerimeter_preimage_eq_weightedVariation, weightedPerimeter_def]
   exact weightedVariation_comp_le e hVO
 
-/-- **Isometry invariance of the weighted perimeter.** If a linear isometry equivalence `e`
-identifies `V` with `Ω`, then the weighted perimeter in `V` of the preimage of `s` for the
-pulled-back weight equals the weighted perimeter of `s` in `Ω`. -/
+/-- *Isometry invariance of the weighted perimeter.* If a linear isometry equivalence {lean}`e`
+identifies {lean}`V` with {lean}`Ω`, then the weighted perimeter in {lean}`V` of the preimage of
+{lean}`s` for the pulled-back weight equals the weighted perimeter of {lean}`s` in {lean}`Ω`. -/
 theorem weightedPerimeter_preimage (e : E ≃ₗᵢ[ℝ] E') (hVO : MapsTo e V Ω)
     (hOV : MapsTo e.symm Ω V) (s : Set E') :
     weightedPerimeter (W ∘ e) V (e ⁻¹' s) = weightedPerimeter W Ω s := by
@@ -141,30 +149,32 @@ theorem weightedPerimeter_comap (e : E ≃ₗᵢ[ℝ] E') (s : Set E') :
   rw [weightedPerimeter_preimage_eq_weightedVariation, weightedPerimeter_def]
   exact weightedVariation_comap e
 
-/-- The image of a set under a linear isometry equivalence `e` identifying `V` with `Ω` has, in
-`Ω` and for the pushed-forward weight, the weighted perimeter of the original set in `V`. -/
+/-- The image of a set under a linear isometry equivalence {lean}`e` identifying {lean}`V` with
+{lean}`Ω` has, in {lean}`Ω` and for the pushed-forward weight, the weighted perimeter of the
+original set in {lean}`V`. -/
 theorem weightedPerimeter_image {W : E → ℝ} (e : E ≃ₗᵢ[ℝ] E') (hVO : MapsTo e V Ω)
     (hOV : MapsTo e.symm Ω V) (s : Set E) :
     weightedPerimeter (W ∘ e.symm) Ω (e '' s) = weightedPerimeter W V s := by
   rw [e.image_eq_preimage_symm]
   exact weightedPerimeter_preimage e.symm hOV (by simpa using hVO) s
 
-/-- The image of a set under a linear isometry equivalence `e` identifying `V` with `Ω` has, in
-`Ω` and for a weight `W'` with `W' ∘ e = W`, the weighted perimeter of the original set in `V`
-for `W`. -/
+/-- The image of a set under a linear isometry equivalence {lean}`e` identifying {lean}`V` with
+{lean}`Ω` has, in {lean}`Ω` and for a weight {lean}`W'` with $`W' \circ e = W`, the weighted
+perimeter of the original set in {lean}`V` for {lean}`W`. -/
 theorem weightedPerimeter_image_of_comp_eq {W : E → ℝ} {W' : E' → ℝ} (e : E ≃ₗᵢ[ℝ] E')
     (hW : W' ∘ e = W) (hVO : MapsTo e V Ω) (hOV : MapsTo e.symm Ω V) (s : Set E) :
     weightedPerimeter W' Ω (e '' s) = weightedPerimeter W V s := by
   rw [← e.weightedPerimeter_image hVO hOV s, ← hW, Function.comp_assoc, e.self_comp_symm,
     Function.comp_id]
 
-/-- The image of a set under a linear isometry equivalence `e` has, on the whole space and for a
-weight `W'` with `W' ∘ e = W`, the weighted perimeter of the original set for `W`. -/
+/-- The image of a set under a linear isometry equivalence {lean}`e` has, on the whole space and for
+a weight {lean}`W'` with $`W' \circ e = W`, the weighted perimeter of the original set for
+{lean}`W`. -/
 theorem weightedPerimeter_top_image_of_comp_eq {W : E → ℝ} {W' : E' → ℝ} (e : E ≃ₗᵢ[ℝ] E')
     (hW : W' ∘ e = W) (s : Set E) : weightedPerimeter W' ⊤ (e '' s) = weightedPerimeter W ⊤ s :=
   e.weightedPerimeter_image_of_comp_eq hW (mapsTo_univ _ _) (mapsTo_univ _ _) s
 
-/-- **Isometry invariance of the Gaussian perimeter.** The Gaussian perimeter of the preimage of a
+/-- *Isometry invariance of the Gaussian perimeter.* The Gaussian perimeter of the preimage of a
 set under a linear isometry equivalence is the Gaussian perimeter of the set. -/
 @[simp]
 theorem gaussianPerimeter_preimage (e : E ≃ₗᵢ[ℝ] E') (s : Set E') :
@@ -172,8 +182,8 @@ theorem gaussianPerimeter_preimage (e : E ≃ₗᵢ[ℝ] E') (s : Set E') :
   rw [gaussianPerimeter_def, gaussianPerimeter_def, ← gaussianWeight_comp e]
   exact weightedPerimeter_preimage e (mapsTo_univ _ _) (mapsTo_univ _ _) s
 
-/-- **Isometry invariance of the Gaussian perimeter.** For a linear isometry equivalence
-`e : E ≃ₗᵢ[ℝ] E'`, `P_{γ_{E'}}(e(U)) = P_{γ_E}(U)`. -/
+/-- *Isometry invariance of the Gaussian perimeter.* For a linear isometry equivalence
+{lean}`e : E ≃ₗᵢ[ℝ] E'`, $`P_{\gamma_{E'}}(e(U)) = P_{\gamma_E}(U)`. -/
 @[simp]
 theorem gaussianPerimeter_image (e : E ≃ₗᵢ[ℝ] E') (s : Set E) :
     gaussianPerimeter (e '' s) = gaussianPerimeter s := by

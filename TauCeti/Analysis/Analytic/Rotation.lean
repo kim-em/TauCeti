@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+
 /-!
 # Vanishing order under a root-of-unity rotation
 
-For an analytic germ `f` and a primitive `N`th root of unity `ζ`, the difference
-`f (ζ * t) - f t` detects every nonconstant term of degree less than `N`.
-Thus its order, capped at `N`, equals the capped order of `f t - f 0`.
+For an analytic germ $`f` and a primitive $`N`th root of unity $`\zeta`, the difference
+$`f(\zeta \cdot t) - f(t)` detects every nonconstant term of degree less than $`N`.
+Thus its order, capped at $`N`, equals the capped order of $`f(t) - f(0)`.
 This converts contacts of ramified root branches with their central values into
 contacts between branches permuted by rotation.
 -/
@@ -22,8 +24,9 @@ public section
 
 open Filter Topology
 
-/-- Rotation by a primitive `N`th root detects the first nonconstant term below degree `N`.
-The equality remains valid for a constant germ and for contact order at least `N`. -/
+/-- Rotation by a primitive {lean}`N`th root detects the first nonconstant term below degree
+{lean}`N`. The equality remains valid for a constant germ and for contact order at least {lean}`N`.
+-/
 theorem AnalyticAt.min_analyticOrderAt_comp_mul_sub {𝕜 E : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
     (hf : AnalyticAt 𝕜 f 0) {N : ℕ} {ζ : 𝕜} (hζ : IsPrimitiveRoot ζ N) :

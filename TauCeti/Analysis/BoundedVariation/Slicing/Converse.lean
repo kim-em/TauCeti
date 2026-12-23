@@ -10,59 +10,65 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
 import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The converse slicing inequality for functions of bounded variation
 
-Let `E` be a finite-dimensional real inner product space with its volume, `Ω ⊆ E` open, and
-`e` a unit vector. For `y` in the orthogonal hyperplane `(ℝ ∙ e)ᗮ`, the line through `y` in
-direction `e` meets `Ω` in the open set of parameters `{t | y + t • e ∈ Ω}`. For a function `u`
-locally integrable on `Ω`, the one-dimensional variations of its restrictions
-`t ↦ u (y + t • e)` to these open sets control the variation of `u` along `e`: for a scalar test
-function `ψ` on `Ω` with `|ψ| ≤ 1`,
+Let $`E` be a finite-dimensional real inner product space with its volume, $`\Omega \subseteq E`
+open, and $`e` a unit vector. For $`y` in the orthogonal hyperplane
+$`(\mathbb{R} \bullet e)^{\perp}`, the line through $`y` in direction $`e` meets $`\Omega` in the
+open set of parameters $`\{t \mid y + t \cdot e \in \Omega\}`. For a function $`u` locally
+integrable on $`\Omega`, the one-dimensional variations of its restrictions
+$`t \mapsto u (y + t \cdot e)` to these open sets control the variation of $`u` along $`e`: for a
+scalar test function $`\psi` on $`\Omega` with $`|\psi| \le 1`,
 
-`∫_Ω ∂_e ψ · u ≤ ∫_{(ℝ ∙ e)ᗮ} |D(u (y + · • e))|({t | y + t • e ∈ Ω}) dy`
+$`\int_\Omega \partial_e \psi \cdot u \le \int_{(\mathbb{R} \bullet e)^{\perp}} |D(u(y + {\cdot}\, e))|(\{t \mid y + t \cdot e \in \Omega\})\, dy`
 
-(`TauCeti.ofReal_integral_lineDerivOp_mul_le_lintegral_totalVariationOn_line`). Expanding the
-divergence of a test vector field in an orthonormal basis `b` and applying this in each direction
-`b i` gives
+({forward}`TauCeti.ofReal_integral_lineDerivOp_mul_le_lintegral_totalVariationOn_line`). Expanding
+the divergence of a test vector field in an orthonormal basis $`b` and applying this in each
+direction $`b(i)` gives
 
-`|Du|(Ω) ≤ ∑ i, ∫_{(ℝ ∙ b i)ᗮ} |D(u (y + · • b i))|({t | y + t • b i ∈ Ω}) dy`
+$`|Du|(\Omega) \le \sum_i \int_{(\mathbb{R} \bullet b(i))^{\perp}} |D(u(y + {\cdot}\, b(i)))|(\{t \mid y + t \cdot b(i) \in \Omega\})\, dy`
 
-(`TauCeti.totalVariationOn_le_sum_lintegral_totalVariationOn_line`), and for a set `s`
+({forward}`TauCeti.totalVariationOn_le_sum_lintegral_totalVariationOn_line`), and for a set $`s`
 
-`P(s; Ω) ≤ ∑ i, ∫_{(ℝ ∙ b i)ᗮ} P({t | y + t • b i ∈ s}; {t | y + t • b i ∈ Ω}) dy`
+$`P(s; \Omega) \le \sum_i \int_{(\mathbb{R} \bullet b(i))^{\perp}} P(\{t \mid y + t \cdot b(i) \in s\}; \{t \mid y + t \cdot b(i) \in \Omega\})\, dy`
 
-(`TauCeti.perimeter_le_sum_lintegral_perimeter_lineSection`). These are extended-valued
-inequalities with no finiteness hypothesis. In particular, if the perimeters of the line sections
-of `s` in the coordinate directions have finite integrals, then `s` has finite perimeter in `Ω`
-(`TauCeti.perimeter_lt_top_of_lintegral_perimeter_lineSection_lt_top`). This is the converse of
-the slicing inequality `TauCeti.lintegral_perimeter_lineSection_le`, and is the step of the
-proof of Federer's criterion for finite perimeter that passes from line sections to the
-ambient set.
+({forward}`TauCeti.perimeter_le_sum_lintegral_perimeter_lineSection`). These are extended-valued
+inequalities with no finiteness hypothesis. In particular, if the perimeters of the line sections of
+$`s` in the coordinate directions have finite integrals, then $`s` has finite perimeter in $`\Omega`
+({forward}`TauCeti.perimeter_lt_top_of_lintegral_perimeter_lineSection_lt_top`). This is the
+converse of the slicing inequality
+{name (scope := "TauCeti.Analysis.BoundedVariation.Slicing.Basic")}`TauCeti.lintegral_perimeter_lineSection_le`,
+and is the step of the proof of Federer's criterion for finite perimeter that passes from line
+sections to the ambient set.
 
-The proof restricts the test function `ψ` to each line, giving a test function
-(`TestFunction.lineTestFunction`) on the open set of parameters whose derivative is `∂_e ψ` along
-the line, and splits the integral over `Ω` along the lines by Fubini's theorem in orthogonal line
-coordinates.
+The proof restricts the test function $`\psi` to each line, giving a test function
+({name}`TestFunction.lineTestFunction`) on the open set of parameters whose derivative is
+$`\partial_e \psi` along the line, and splits the integral over $`\Omega` along the lines by
+Fubini's theorem in orthogonal line coordinates.
 
 ## Main results
 
-* `TauCeti.ofReal_integral_lineDerivOp_mul_le_lintegral_totalVariationOn_line`: the pairing of
-  `u` with the derivative `∂_e ψ` of a test function is controlled by the variations on lines.
-* `TauCeti.totalVariationOn_le_sum_lintegral_totalVariationOn_line`: the total variation on `Ω`
-  is at most the sum over an orthonormal basis of the integrated variations on lines.
-* `TauCeti.perimeter_le_sum_lintegral_perimeter_lineSection` and
-  `TauCeti.perimeter_lt_top_of_lintegral_perimeter_lineSection_lt_top`: the same for the
+* {forward}`TauCeti.ofReal_integral_lineDerivOp_mul_le_lintegral_totalVariationOn_line`: the pairing
+  of $`u` with the derivative $`\partial_e \psi` of a test function is controlled by the variations
+  on lines.
+* {forward}`TauCeti.totalVariationOn_le_sum_lintegral_totalVariationOn_line`: the total variation on
+  $`\Omega` is at most the sum over an orthonormal basis of the integrated variations on lines.
+* {forward}`TauCeti.perimeter_le_sum_lintegral_perimeter_lineSection` and
+  {forward}`TauCeti.perimeter_lt_top_of_lintegral_perimeter_lineSection_lt_top`: the same for the
   perimeter of a set and the perimeters of its line sections.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 4.5.11 (the criterion for finite perimeter by
+* H. Federer, _Geometric Measure Theory_, 4.5.11 (the criterion for finite perimeter by
   slicing).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.11 (slicing of functions of bounded variation).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.11 (the
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.11 (the
   criterion for finite perimeter).
 -/
 
@@ -76,11 +82,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- **Variation along a direction is controlled by the variations on lines.** Let `u` be locally
-integrable on `Ω`, `e` a unit vector and `ψ` a scalar test function on `Ω` with `|ψ| ≤ 1`. Then
-the pairing of `u` with the derivative `∂_e ψ` is at most the integral, over the orthogonal
-hyperplane `(ℝ ∙ e)ᗮ`, of the variations of the restrictions `t ↦ u (y + t • e)` on the open
-sets `{t | y + t • e ∈ Ω}`. -/
+/-- *Variation along a direction is controlled by the variations on lines.* Let {lean}`u` be locally
+integrable on {lean}`Ω`, {lean}`e` a unit vector and {lean}`ψ` a scalar test function on {lean}`Ω`
+with $`|\psi| \le 1`. Then the pairing of {lean}`u` with the derivative $`\partial_e \psi` is at
+most the integral, over the orthogonal hyperplane {lean}`(ℝ ∙ e)ᗮ`, of the variations of the
+restrictions $`t \mapsto u (y + t \cdot e)` on the open sets $`\{t \mid y + t \cdot e \in \Omega\}`.
+-/
 theorem ofReal_integral_lineDerivOp_mul_le_lintegral_totalVariationOn_line {u : E → ℝ}
     (hu : LocallyIntegrableOn u Ω) (e : E) (he : ‖e‖ = 1) (ψ : 𝓓(Ω, ℝ))
     (hψ : ∀ x, ‖ψ x‖ ≤ 1) :
@@ -107,12 +114,14 @@ theorem ofReal_integral_lineDerivOp_mul_le_lintegral_totalVariationOn_line {u : 
   rw [lineTestFunction_apply]
   exact hψ _
 
-/-- **The converse slicing inequality.** For `u` locally integrable on `Ω` and an orthonormal
-basis `b` of `E`, the total variation of `u` on `Ω` is at most the sum over `i` of the integrals,
-over the hyperplanes `(ℝ ∙ b i)ᗮ`, of the variations of the restrictions `t ↦ u (y + t • b i)` on
-the open sets `{t | y + t • b i ∈ Ω}`:
+/-- *The converse slicing inequality.* For {lean}`u` locally integrable on {lean}`Ω` and an
+orthonormal basis {lean}`b` of {lean}`E`, the total variation of {lean}`u` on {lean}`Ω` is at most
+the sum over $`i` of the integrals, over the hyperplanes $`(\mathbb{R} \bullet b(i))^{\perp}`, of
+the variations of the restrictions $`t \mapsto u(y + t \cdot b(i))` on the open sets
+$`\{t \mid y + t \cdot b(i) \in \Omega\}`:
 
-`|Du|(Ω) ≤ ∑ i, ∫_{(ℝ ∙ b i)ᗮ} |D(u (y + · • b i))|({t | y + t • b i ∈ Ω}) dy`. -/
+$`|Du|(\Omega) \le \sum_i \int_{(\mathbb{R} \bullet b(i))^{\perp}} |D(u(y + {\cdot}\, b(i)))|(\{t \mid y + t \cdot b(i) \in \Omega\})\, dy`.
+-/
 theorem totalVariationOn_le_sum_lintegral_totalVariationOn_line {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {u : E → ℝ} (hu : LocallyIntegrableOn u Ω) :
     totalVariationOn volume Ω u ≤ ∑ i, ∫⁻ y : (ℝ ∙ b i)ᗮ, totalVariationOn volume
@@ -143,11 +152,12 @@ theorem totalVariationOn_le_sum_lintegral_totalVariationOn_line {ι : Type*} [Fi
   exact ofReal_integral_lineDerivOp_mul_le_lintegral_totalVariationOn_line hu (b i)
     (b.orthonormal.1 i) (ψ i) (hψle i)
 
-/-- **The converse slicing inequality for perimeter.** For an open set `Ω`, a set `s`
-null-measurable in `Ω` and an orthonormal basis `b` of `E`, the perimeter of `s` in `Ω` is at
-most the sum over `i` of the integrals, over the hyperplanes `(ℝ ∙ b i)ᗮ`, of the perimeters of
-the line sections `{t | y + t • b i ∈ s}` in the open sets `{t | y + t • b i ∈ Ω}`. No finiteness
-of the volume or of any perimeter is assumed. -/
+/-- *The converse slicing inequality for perimeter.* For an open set {lean}`Ω`, a set {lean}`s`
+null-measurable in {lean}`Ω` and an orthonormal basis {lean}`b` of {lean}`E`, the perimeter of
+{lean}`s` in {lean}`Ω` is at most the sum over $`i` of the integrals, over the hyperplanes
+$`(\mathbb{R} \bullet b(i))^{\perp}`, of the perimeters of the line sections
+$`\{t \mid y + t \cdot b(i) \in s\}` in the open sets $`\{t \mid y + t \cdot b(i) \in \Omega\}`. No
+finiteness of the volume or of any perimeter is assumed. -/
 theorem perimeter_le_sum_lintegral_perimeter_lineSection {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {s : Set E}
     (hs : NullMeasurableSet s (volume.restrict Ω)) :
@@ -158,10 +168,10 @@ theorem perimeter_le_sum_lintegral_perimeter_lineSection {ι : Type*} [Fintype �
   exact totalVariationOn_le_sum_lintegral_totalVariationOn_line b
     (locallyIntegrableOn_indicator_const hs 1)
 
-/-- **Finite perimeter from the line sections.** If the perimeters of the line sections of a
-set `s`, null-measurable in `Ω`, along the directions of an orthonormal basis, in the open sets of
-parameters of the lines lying in `Ω`, have finite integrals over the orthogonal hyperplanes, then
-`s` has finite perimeter in `Ω`. -/
+/-- *Finite perimeter from the line sections.* If the perimeters of the line sections of a set
+{lean}`s`, null-measurable in {lean}`Ω`, along the directions of an orthonormal basis, in the open
+sets of parameters of the lines lying in {lean}`Ω`, have finite integrals over the orthogonal
+hyperplanes, then {lean}`s` has finite perimeter in {lean}`Ω`. -/
 theorem perimeter_lt_top_of_lintegral_perimeter_lineSection_lt_top {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {s : Set E} (hs : NullMeasurableSet s (volume.restrict Ω))
     (h : ∀ i, ∫⁻ y : (ℝ ∙ b i)ᗮ, perimeter volume

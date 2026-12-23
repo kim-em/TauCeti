@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Functoriality
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Normed
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.FullSeminorm
 
+set_option doc.verso true
+
 /-!
 # Pullback of covariant representations
 
@@ -23,8 +25,10 @@ The coefficient map also decreases the full seminorm, for coefficient algebras i
 universes. This estimate supplies the continuity needed to extend the convolution map to the full
 crossed-product completion.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2. The integrated
-form is Tau Ceti's `CovariantRepresentation.integratedOperator`, defined by vector integration.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2. The integrated
+form is Tau Ceti's
+{name (full := TauCeti.CStarAction.CovariantRepresentation.integratedOperator)}`CovariantRepresentation.integratedOperator`,
+defined by vector integration.
 -/
 
 public section

@@ -19,59 +19,65 @@ import TauCeti.Analysis.Calculus.PowerGrowth
 import TauCeti.Basic.Real.ConjExponents
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower density estimates at the reduced boundary
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2` with an additive Haar
-measure `μ`, let `Ω` be an open subset of `E` and let `x` be a point of the reduced boundary `∂*s`
-of a set `s` in `Ω` (`TauCeti.reducedBoundary`). This file proves the **lower density estimates**:
-for every `t > 1` and every small `r > 0`,
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2` with an additive
+Haar measure $`\mu`, let $`\Omega` be an open subset of $`E` and let $`x` be a point of the reduced
+boundary $`\partial\cdot s` of a set $`s` in $`\Omega` ({name}`TauCeti.reducedBoundary`). This file
+proves the *lower density estimates*: for every $`t > 1` and every small $`r > 0`,
 
-`r ^ n ≤ K ^ n μ(s ∩ ball x r)`,    `r ^ n ≤ K ^ n μ(ball x r \ s)`,
+$`r^n \le K^n \mu(s \cap \operatorname{ball}(x, r))`,
+$`r^n \le K^n \mu(\operatorname{ball}(x, r) \setminus s)`,
 
-(`TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball`,
-`TauCeti.eventually_ofReal_pow_le_mul_measure_ball_sdiff`) and
+({forward}`TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball`,
+{forward}`TauCeti.eventually_ofReal_pow_le_mul_measure_ball_sdiff`) and
 
-`r ^ (n - 1) ≤ K ^ (n - 1) C' P(s; ball x r)`
+$`r^{n - 1} \le K^{n - 1} C' P(s; \operatorname{ball}(x, r))`
 
-(`TauCeti.eventually_ofReal_pow_le_mul_perimeter_ball`), where `K = (1 + t) n C`, `C` is the
-constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the Gagliardo–Nirenberg–Sobolev
-inequality with `p = n / (n - 1)`, and `C' = 2 ^ (n + 1) μ(ball 0 1) ^ (-1/n)` is the constant of
-the relative isoperimetric inequality `TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`.
-The constants depend only on `n`, `μ` and `t`. Together with the upper density estimate
-`TauCeti.eventually_perimeter_ball_le`, they say that near a point of the reduced boundary both
-`s` and its complement fill a definite proportion of every small ball, and the perimeter measure of
-the ball is comparable to `r ^ (n - 1)`. These are the estimates behind the compactness of the
-blow-ups of `s` at points of `∂*s` in De Giorgi's structure theorem. As a first consequence, the
-reduced boundary lies in the essential boundary
-(`TauCeti.reducedBoundary_subset_essentialBoundary`).
+({forward}`TauCeti.eventually_ofReal_pow_le_mul_perimeter_ball`), where $`K = (1 + t) n C`, $`C` is
+the constant $`\operatorname{eLpNormLESNormFDerivOneConst}(\mu, p)` of the
+Gagliardo–Nirenberg–Sobolev inequality with $`p = n / (n - 1)`, and
+$`C' = 2^{n + 1} \mu(\operatorname{ball}(0, 1))^{-1/n}` is the constant of the relative
+isoperimetric inequality {name}`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`. The
+constants depend only on $`n`, $`\mu` and $`t`. Together with the upper density estimate
+{name}`TauCeti.eventually_perimeter_ball_le`, they say that near a point of the reduced boundary
+both $`s` and its complement fill a definite proportion of every small ball, and the perimeter
+measure of the ball is comparable to $`r^{n - 1}`. These are the estimates behind the compactness of
+the blow-ups of $`s` at points of $`\partial\cdot s` in De Giorgi's structure theorem. As a first
+consequence, the reduced boundary lies in the essential boundary
+({forward}`TauCeti.reducedBoundary_subset_essentialBoundary`).
 
-In dimension one, writing `μ = c • volume`, the perimeter bound takes the sharp form
-`c ≤ |Dχ_s| (closedBall x r)` for every small `r > 0`
-(`TauCeti.eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank_eq_one`); for
-Lebesgue measure, `c = 1`. Every small ball around `x` meets both `s` and its complement in
-positive measure, and an open interval charged by a set and by its complement has Lebesgue
-perimeter at least one (`TauCeti.Real.one_le_perimeter_of_ordConnected`).
+In dimension one, writing $`\mu = c \cdot \operatorname{volume}`, the perimeter bound takes the
+sharp form $`c \le |D\chi_s|(\operatorname{closedBall}(x, r))` for every small $`r > 0`
+({forward}`TauCeti.eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank_eq_one`);
+for Lebesgue measure, $`c = 1`. Every small ball around $`x` meets both $`s` and its complement in
+positive measure, and an open interval charged by a set and by its complement has Lebesgue perimeter
+at least one ({name}`TauCeti.Real.one_le_perimeter_of_ordConnected`).
 
-Write `m(ρ) = μ(s ∩ ball x ρ)`. Cutting `s` by the ball of radius `ρ` adds at most `m'(ρ)` to its
-perimeter (`TauCeti.ae_perimeter_inter_ball_le`), and at the reduced boundary
-`P(s; ball x ρ) ≤ t m'(ρ)` for small `ρ`
-(`TauCeti.eventually_variationMeasure_closedBall_le_mul_enorm_setIntegral`,
-`TauCeti.enorm_setIntegral_polarDensity_closedBall_le_of_hasDerivWithinAt`). The nonsharp
-isoperimetric inequality `TauCeti.measure_rpow_le_perimeter` applied to `s ∩ ball x ρ` then gives
-the differential inequality `m(ρ) ^ (1 - 1/n) ≤ (1 + t) C m'(ρ)` for almost every small `ρ`, which
-integrates to `r ≤ K m(r) ^ (1/n)` (`TauCeti.mul_le_mul_rpow_of_rpow_one_sub_le_mul_deriv`). The
-complement has the same reduced boundary, and the relative isoperimetric inequality turns the two
-volume bounds into the perimeter bound.
+Write $`m(\rho) = \mu(s \cap \operatorname{ball}(x, \rho))`. Cutting $`s` by the ball of radius
+$`\rho` adds at most $`m'(\rho)` to its perimeter ({name}`TauCeti.ae_perimeter_inter_ball_le`), and
+at the reduced boundary $`P(s; \operatorname{ball}(x, \rho)) \le t\, m'(\rho)` for small $`\rho`
+({name}`TauCeti.eventually_variationMeasure_closedBall_le_mul_enorm_setIntegral`,
+{name}`TauCeti.enorm_setIntegral_polarDensity_closedBall_le_of_hasDerivWithinAt`). The nonsharp
+isoperimetric inequality {name}`TauCeti.measure_rpow_le_perimeter` applied to
+$`s \cap \operatorname{ball}(x, \rho)` then gives the differential inequality
+$`m(\rho)^{1 - 1/n} \le (1 + t) C m'(\rho)` for almost every small $`\rho`, which integrates to
+$`r \le K m(r)^{1/n}` ({name}`TauCeti.mul_le_mul_rpow_of_rpow_one_sub_le_mul_deriv`). The complement
+has the same reduced boundary, and the relative isoperimetric inequality turns the two volume bounds
+into the perimeter bound.
 
-Neither finite perimeter, finite measure nor measurability of `s` in the whole space is assumed: a
-point of the reduced boundary already forces `s` to have locally finite perimeter in `Ω`.
+Neither finite perimeter, finite measure nor measurability of $`s` in the whole space is assumed: a
+point of the reduced boundary already forces $`s` to have locally finite perimeter in $`\Omega`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Theorem 16.2.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Theorem 16.2.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.7.2, Lemma 5.8.
 -/
 
@@ -88,9 +94,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {s : Set E} {x : E} {p : ℝ≥0}
 
-/-- **The differential inequality at the reduced boundary.** For a null-measurable `s`, a point
-`x` of its reduced boundary in `Ω` and `t > 1`, the function `m(ρ) = μ(s ∩ ball x ρ)` satisfies
-`m(ρ) ^ (1 - 1/n) ≤ (1 + t) C m'(ρ)` at almost every small radius `ρ`. -/
+/-- *The differential inequality at the reduced boundary.* For a null-measurable {lean}`s`, a point
+{lean}`x` of its reduced boundary in {lean}`Ω` and $`t > 1`, the function
+$`m(\rho) = \mu(s \cap \operatorname{ball}(x, \rho))` satisfies
+$`m(\rho)^{1 - 1/n} \le (1 + t) C m'(\rho)` at almost every small radius $`\rho`. -/
 private theorem exists_ae_measureReal_inter_ball_rpow_le
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hs : NullMeasurableSet s μ)
     (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0} (ht : 1 < t) :
@@ -137,7 +144,7 @@ private theorem exists_ae_measureReal_inter_ball_rpow_le
   rwa [hexp]
 
 /-- The lower volume density estimate at the reduced boundary, for a null-measurable set, in the
-form `r ≤ K m(r) ^ (1/n)`. -/
+form $`r \le K m(r)^{1/n}`. -/
 private theorem eventually_ofReal_le_mul_measure_inter_ball_rpow_of_nullMeasurableSet
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hs : NullMeasurableSet s μ)
     (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0} (ht : 1 < t) :
@@ -165,7 +172,7 @@ private theorem eventually_ofReal_le_mul_measure_inter_ball_rpow_of_nullMeasurab
   push_cast
   ring
 
-/-- The lower volume density estimate at the reduced boundary in the form `r ≤ K m(r) ^ (1/n)`. -/
+/-- The lower volume density estimate at the reduced boundary in the form $`r \le K m(r)^{1/n}`. -/
 private theorem eventually_ofReal_le_mul_measure_inter_ball_rpow
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
     (ht : 1 < t) :
@@ -179,13 +186,13 @@ private theorem eventually_ofReal_le_mul_measure_inter_ball_rpow
     (nullMeasurableSet_inter_of_mem_reducedBoundary hx) hx' ht, Ioo_mem_nhdsGT hε] with r h hr
   rwa [inter_assoc, inter_eq_right.2 ((ball_subset_ball hr.2.le).trans hεΩ)] at h
 
-/-- **The lower volume density estimate at the reduced boundary.** Let `E` have dimension `n ≥ 2`
-and let `p = n / (n - 1)`. At a point `x` of the reduced boundary of `s` in `Ω`, for every `t > 1`
-and every small `r > 0`,
+/-- *The lower volume density estimate at the reduced boundary.* Let {lean}`E` have dimension
+$`n \ge 2` and let $`p = n / (n - 1)`. At a point {lean}`x` of the reduced boundary of {lean}`s` in
+{lean}`Ω`, for every $`t > 1` and every small $`r > 0`,
 
-`r ^ n ≤ ((1 + t) n C) ^ n μ(s ∩ ball x r)`,
+$`r^n \le ((1 + t) n C)^n \mu(s \cap \operatorname{ball}(x, r))`,
 
-where `C` is the constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
+where $`C` is the constant {lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
 Gagliardo–Nirenberg–Sobolev inequality. -/
 theorem eventually_ofReal_pow_le_mul_measure_inter_ball
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
@@ -200,13 +207,13 @@ theorem eventually_ofReal_pow_le_mul_measure_inter_ball
   refine (pow_le_pow_left₀ zero_le h _).trans_eq ?_
   rw [mul_pow, ENNReal.rpow_inv_natCast_pow hn]
 
-/-- **The lower volume density estimate for the complement.** Let `E` have dimension `n ≥ 2` and
-let `p = n / (n - 1)`. At a point `x` of the reduced boundary of `s` in `Ω`, for every `t > 1` and
-every small `r > 0`,
+/-- *The lower volume density estimate for the complement.* Let {lean}`E` have dimension $`n \ge 2`
+and let $`p = n / (n - 1)`. At a point {lean}`x` of the reduced boundary of {lean}`s` in {lean}`Ω`,
+for every $`t > 1` and every small $`r > 0`,
 
-`r ^ n ≤ ((1 + t) n C) ^ n μ(ball x r \ s)`,
+$`r^n \le ((1 + t) n C)^n \mu(\operatorname{ball}(x, r) \setminus s)`,
 
-where `C` is the constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
+where $`C` is the constant {lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
 Gagliardo–Nirenberg–Sobolev inequality. -/
 theorem eventually_ofReal_pow_le_mul_measure_ball_sdiff
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
@@ -218,13 +225,14 @@ theorem eventually_ofReal_pow_le_mul_measure_ball_sdiff
     eventually_ofReal_pow_le_mul_measure_inter_ball hp
       (by rwa [reducedBoundary_compl] : x ∈ reducedBoundary μ Ω sᶜ) ht
 
-/-- **The lower perimeter density estimate at the reduced boundary.** Let `E` have dimension
-`n ≥ 2`, let `p = n / (n - 1)` and let `ω = μ(ball 0 1)`. At a point `x` of the reduced boundary of
-`s` in `Ω`, for every `t > 1` and every small `r > 0`,
+/-- *The lower perimeter density estimate at the reduced boundary.* Let {lean}`E` have dimension
+$`n \ge 2`, let $`p = n / (n - 1)` and let $`\omega = \mu(\operatorname{ball}(0, 1))`. At a point
+{lean}`x` of the reduced boundary of {lean}`s` in {lean}`Ω`, for every $`t > 1` and every small
+$`r > 0`,
 
-`r ^ (n - 1) ≤ ((1 + t) n C) ^ (n - 1) 2 ^ (n + 1) ω ^ (-1/n) P(s; ball x r)`,
+$`r^{n - 1} \le ((1 + t) n C)^{n - 1} 2^{n + 1} \omega^{-1/n} P(s; \operatorname{ball}(x, r))`,
 
-where `C` is the constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
+where $`C` is the constant {lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
 Gagliardo–Nirenberg–Sobolev inequality. -/
 theorem eventually_ofReal_pow_le_mul_perimeter_ball
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
@@ -258,13 +266,13 @@ theorem eventually_ofReal_pow_le_mul_perimeter_ball
   rw [mul_pow, ← ENNReal.rpow_natCast (_ ^ _), ← ENNReal.rpow_mul, hexp]
   gcongr
 
-/-- **The lower density estimate for the perimeter measure.** Let `E` have dimension `n ≥ 2`, let
-`p = n / (n - 1)` and let `ω = μ(ball 0 1)`. At a point `x` of the reduced boundary of `s` in `Ω`,
-for every `t > 1` and every small `r > 0`,
+/-- *The lower density estimate for the perimeter measure.* Let {lean}`E` have dimension $`n \ge 2`,
+let $`p = n / (n - 1)` and let $`\omega = \mu(\operatorname{ball}(0, 1))`. At a point {lean}`x` of
+the reduced boundary of {lean}`s` in {lean}`Ω`, for every $`t > 1` and every small $`r > 0`,
 
-`r ^ (n - 1) ≤ ((1 + t) n C) ^ (n - 1) 2 ^ (n + 1) ω ^ (-1/n) |Dχ_s| (closedBall x r)`,
+$`r^{n - 1} \le ((1 + t) n C)^{n - 1} 2^{n + 1} \omega^{-1/n} |D\chi_s|(\operatorname{closedBall}(x, r))`,
 
-where `C` is the constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
+where $`C` is the constant {lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
 Gagliardo–Nirenberg–Sobolev inequality. -/
 theorem eventually_ofReal_pow_le_mul_variationMeasure_closedBall
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
@@ -278,10 +286,11 @@ theorem eventually_ofReal_pow_le_mul_variationMeasure_closedBall
     with r h hP
   exact h.trans (mul_le_mul_right hP _)
 
-/-- **The lower density estimate for the perimeter measure in dimension one.** Let `E` have
-dimension one, and let `c` be the factor `μ.addHaarScalarFactor volume` with `μ = c • volume`. At
-a point `x` of the reduced boundary of `s` in `Ω`, every small closed ball around `x` has
-perimeter measure `|Dχ_s| (closedBall x r)` at least `c`. For Lebesgue measure, `c = 1`. -/
+/-- *The lower density estimate for the perimeter measure in dimension one.* Let {lean}`E` have
+dimension one, and let $`c` be the factor {lean}`μ.addHaarScalarFactor MeasureTheory.volume` with
+$`\mu = c \cdot \operatorname{volume}`. At a point {lean}`x` of the reduced boundary of {lean}`s` in
+{lean}`Ω`, every small closed ball around {lean}`x` has perimeter measure
+$`|D\chi_s|(\operatorname{closedBall}(x, r))` at least $`c`. For Lebesgue measure, $`c = 1`. -/
 theorem eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank_eq_one
     (hn : finrank ℝ E = 1) (hx : x ∈ reducedBoundary μ Ω s) :
     ∀ᶠ r in 𝓝[>] 0, (μ.addHaarScalarFactor volume : ℝ≥0∞) ≤
@@ -318,9 +327,9 @@ theorem eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank
     exact fun h => (measure_inter_ball_pos (s := sᶜ) (by rwa [reducedBoundary_compl]) hrε.1).ne'
       (hμv h)
 
-/-- **The reduced boundary lies in the essential boundary.** Let `E` have dimension `n ≥ 2` and
-let `μ` be an additive Haar measure. At a point of the reduced boundary of `s` in an open set `Ω`,
-`s` has neither density zero nor density one. -/
+/-- *The reduced boundary lies in the essential boundary.* Let {lean}`E` have dimension $`n \ge 2`
+and let {lean}`μ` be an additive Haar measure. At a point of the reduced boundary of {lean}`s` in an
+open set {lean}`Ω`, {lean}`s` has neither density zero nor density one. -/
 theorem reducedBoundary_subset_essentialBoundary (hn : 2 ≤ finrank ℝ E) :
     reducedBoundary μ Ω s ⊆ essentialBoundary μ s := by
   intro x hx

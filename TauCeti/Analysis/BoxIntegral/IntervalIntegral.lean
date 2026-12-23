@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Integrability
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional box integrals and interval integrals
 
-`TauCeti.BoxIntegral.intervalBox` realizes a nondegenerate real interval as a box on `Fin 1`,
-and every box on `Fin 1` is the interval box of its endpoints
-(`BoxIntegral.Box.eq_intervalBox_lower_upper`). The volume weights in an integral sum
-are interval lengths (`BoxIntegral.TaggedPrepartition.integralSum_volume_fin_one`).
-`BoxIntegral.Box.exists_radius_norm_sum_sub_le_of_continuousWithinAt` bounds the
-error on sufficiently fine Henstock prepartitions with a common tag.
-For a Bochner integrable function, the box integral agrees with its interval integral for
-any non-Riemann integration parameters, in particular Henstock–Kurzweil parameters.
+{forward}`TauCeti.BoxIntegral.intervalBox` realizes a nondegenerate real interval as a box on
+{lean}`Fin 1`, and every box on {lean}`Fin 1` is the interval box of its endpoints
+({forward}`BoxIntegral.Box.eq_intervalBox_lower_upper`). The volume weights in an integral sum are
+interval lengths ({forward}`BoxIntegral.TaggedPrepartition.integralSum_volume_fin_one`).
+{forward}`BoxIntegral.Box.exists_radius_norm_sum_sub_le_of_continuousWithinAt` bounds the error on
+sufficiently fine Henstock prepartitions with a common tag. For a Bochner integrable function, the
+box integral agrees with its interval integral for any non-Riemann integration parameters, in
+particular Henstock–Kurzweil parameters.
 -/
 
 public section
@@ -29,7 +32,7 @@ open BoxIntegral
 
 namespace TauCeti.BoxIntegral
 
-/-- The one-dimensional box corresponding to the half-open interval `(a, b]`. -/
+/-- The one-dimensional box corresponding to the half-open interval $`(a, b]`. -/
 def intervalBox (a b : ℝ) (hab : a < b) : Box (Fin 1) :=
   ⟨fun _ ↦ a, fun _ ↦ b, fun _ ↦ hab⟩
 
@@ -58,7 +61,7 @@ theorem coe_intervalBox (a b : ℝ) (hab : a < b) :
   ext x
   simp [MeasurableEquiv.piUnique]
 
-/-- The interval box `(a, b]` has volume `b - a`. -/
+/-- The interval box $`(a, b]` has volume $`b - a`. -/
 @[simp]
 theorem volume_real_intervalBox (a b : ℝ) (hab : a < b) :
     volume.real (intervalBox a b hab : Set (Fin 1 → ℝ)) = b - a := by
@@ -104,7 +107,7 @@ theorem splitUpper_intervalBox (hac : a < c) (hcb : c < b) :
     mem_intervalBox, mem_Ioc]
   grind
 
-/-- The endpoint differences of `G` telescope over a partition of a one-dimensional box. -/
+/-- The endpoint differences of {lean}`G` telescope over a partition of a one-dimensional box. -/
 theorem _root_.BoxIntegral.Prepartition.IsPartition.sum_sub_lower_upper_fin_one
     {A : Type*} [AddCommGroup A] {I : Box (Fin 1)} {π : Prepartition I}
     (hπ : π.IsPartition) (G : ℝ → A) :
@@ -129,8 +132,8 @@ theorem _root_.BoxIntegral.TaggedPrepartition.integralSum_volume_fin_one
 
 open Metric in
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f G : ℝ → E} in
-/-- Continuity of `G` within a box at `c` gives a positive radius at which the constant gauge
-controls the Riemann-sum error on Henstock prepartitions tagged only at `c`. -/
+/-- Continuity of {lean}`G` within a box at {lean}`c` gives a positive radius at which the constant
+gauge controls the Riemann-sum error on Henstock prepartitions tagged only at {lean}`c`. -/
 theorem _root_.BoxIntegral.Box.exists_radius_norm_sum_sub_le_of_continuousWithinAt
     (I : Box (Fin 1)) {c : ℝ}
     (hG : ContinuousWithinAt G (Icc (I.lower 0) (I.upper 0)) c) {ε : ℝ} (hε : 0 < ε) :
@@ -191,7 +194,7 @@ theorem setIntegral_intervalBox {a b : ℝ} (hab : a < b) (f : ℝ → E) :
 end TauCeti.BoxIntegral
 
 open TauCeti.BoxIntegral in
-/-- Every Bochner integrable function has the same non-Riemann box integral on `Fin 1`. -/
+/-- Every Bochner integrable function has the same non-Riemann box integral on {lean}`Fin 1`. -/
 theorem IntervalIntegrable.hasBoxIntegral {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {f : ℝ → E} {a b : ℝ} (hf : IntervalIntegrable f volume a b)
     (hab : a < b) (l : BoxIntegral.IntegrationParams) (hl : l.bRiemann = false) :

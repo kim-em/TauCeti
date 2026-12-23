@@ -12,44 +12,53 @@ public import TauCeti.Analysis.Asymptotics.Expansion.Basic
 import TauCeti.Analysis.Asymptotics.TruncatedPowerSeries
 import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra of asymptotic power series
 
 This file develops the algebraic operations on asymptotic power series in a small variable
-`w : α → 𝕜` tending to `0` along a filter `l` (NIST DLMF §2.1(iii)): leading-term bounds,
-truncation expansions, sums, differences, scalar multiples, products, powers, reciprocals,
+$`w : \alpha \to \mathbb{k}` tending to $`0` along a filter $`l` (NIST DLMF §2.1(iii)): leading-term
+bounds, truncation expansions, sums, differences, scalar multiples, products, powers, reciprocals,
 quotients, composition, and reversion/inversion. For principal complex powers and logarithms of
-complex asymptotic power series, see `TauCeti.Analysis.Asymptotics.Expansion.ComplexPowerLog`.
+complex asymptotic power series, see
+{module -checked}`TauCeti.Analysis.Asymptotics.Expansion.ComplexPowerLog`.
 
-An asymptotic power series `P : 𝕜⟦X⟧` of a function `f : α → 𝕜` in a small variable `w → 0` is
-expressed via `Asymptotics.HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n P) f`.
-Poincaré expansions at infinity are the specialization `w z = z⁻¹`.
+An asymptotic power series $`P : \mathbb{k}[[X]]` of a function $`f : \alpha \to \mathbb{k}` in a
+small variable $`w \to 0` is expressed via {name}`Asymptotics.HasAsymptoticExpansion` with filter
+$`l`, scale $`n \mapsto (x \mapsto w(x)^n)`, coefficients $`n \mapsto \operatorname{coeff}(n, P)`
+and function $`f`. Poincaré expansions at infinity are the specialization $`w z = z^{-1}`.
 
 ## Main results
 
-* `Asymptotics.HasAsymptoticExpansion.isBigO_sub_constantCoeff` and
-  `Asymptotics.HasAsymptoticExpansion.tendsto_constantCoeff`: first-order leading-term bound and
-  limit to `constantCoeff P`.
-* `Asymptotics.hasAsymptoticExpansion_pow_iff_isBigO_sub_eval_trunc`,
-  `Asymptotics.hasAsymptoticExpansion_pow_eval`, and
-  `Asymptotics.HasAsymptoticExpansion.isBigO_sub_eval_trunc`: equivalence between asymptotic
-  power series and truncation-evaluation remainders, polynomial evaluations, and remainder bounds.
-* `Asymptotics.hasAsymptoticExpansion_pow_add`, `Asymptotics.hasAsymptoticExpansion_pow_mul`,
-  `Asymptotics.hasAsymptoticExpansion_pow_pow`, `Asymptotics.hasAsymptoticExpansion_pow_inv`:
-  closure of asymptotic power series under ring operations and reciprocals (when
-  `constantCoeff P ≠ 0`).
-* `Asymptotics.hasAsymptoticExpansion_pow_subst`: composition `H ∘ y ~ P.subst Q` when `H ~ P`
-  in `σ`, `σ ∘ y ~ Q` in `w`, and `constantCoeff Q = 0`.
-* `Asymptotics.hasAsymptoticExpansion_pow_substInv`: inversion `σ ∘ y ~ P.substInvOfIsUnit _`
-  when `σ → 0`, `H ~ P` in `σ` with `constantCoeff P = 0` and `coeff 1 P ≠ 0`, and eventually
-  `H (y x) = w x`.
+* {forward}`Asymptotics.HasAsymptoticExpansion.isBigO_sub_constantCoeff` and
+  {forward}`Asymptotics.HasAsymptoticExpansion.tendsto_constantCoeff`: first-order leading-term
+  bound and limit to $`\operatorname{constantCoeff}(P)`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_pow_iff_isBigO_sub_eval_trunc`,
+  {forward}`Asymptotics.hasAsymptoticExpansion_pow_eval`, and
+  {forward}`Asymptotics.HasAsymptoticExpansion.isBigO_sub_eval_trunc`: equivalence between
+  asymptotic power series and truncation-evaluation remainders, polynomial evaluations, and
+  remainder bounds.
+* {forward}`Asymptotics.hasAsymptoticExpansion_pow_add`,
+  {forward}`Asymptotics.hasAsymptoticExpansion_pow_mul`,
+  {forward}`Asymptotics.hasAsymptoticExpansion_pow_pow`,
+  {forward}`Asymptotics.hasAsymptoticExpansion_pow_inv`: closure of asymptotic power series under
+  ring operations and reciprocals (when $`\operatorname{constantCoeff}(P) \ne 0`).
+* {forward}`Asymptotics.hasAsymptoticExpansion_pow_subst`: composition $`H \circ y \sim`
+  {name}`PowerSeries.subst` of $`Q` into $`P` when $`H \sim P` in $`\sigma`,
+  $`\sigma \circ y \sim Q` in $`w`, and $`\operatorname{constantCoeff}(Q) = 0`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_pow_substInv`: inversion $`\sigma \circ y \sim`
+  {name}`PowerSeries.substInvOfIsUnit` applied to $`P` when $`\sigma \to 0`, $`H \sim P` in
+  $`\sigma` with $`\operatorname{constantCoeff}(P) = 0` and $`\operatorname{coeff}(1, P) \ne 0`, and
+  eventually $`H(y(x)) = w(x)`.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.1(iii),
-  <https://dlmf.nist.gov/2.1#iii>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 1, §8.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.1(iii),
+  {url}`https://dlmf.nist.gov/2.1#iii`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 1, §8.
 -/
 
 public section
@@ -65,14 +74,15 @@ section LeadingTerm
 
 variable {α 𝕜 : Type*} [NormedField 𝕜] {l : Filter α} {w : α → 𝕜}
 
-/-- The remainder after the constant term of an asymptotic power series is `O(w)`. -/
+/-- The remainder after the constant term of an asymptotic power series is $`O(w)`. -/
 theorem HasAsymptoticExpansion.isBigO_sub_constantCoeff {P : 𝕜⟦X⟧} {f : α → 𝕜}
     (hf : HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n P) f) :
     (fun x => f x - constantCoeff P) =O[l] w := by
   simpa only [range_one, sum_singleton, pow_zero, pow_one, smul_eq_mul, one_mul,
     coeff_zero_eq_constantCoeff_apply] using hf.isBigO 1
 
-/-- An asymptotic power series in `w → 0` converges to its constant coefficient along `l`. -/
+/-- An asymptotic power series in $`w \to 0` converges to its constant coefficient along {lean}`l`.
+-/
 theorem HasAsymptoticExpansion.tendsto_constantCoeff {P : 𝕜⟦X⟧} {f : α → 𝕜}
     (hf : HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n P) f)
     (hw : Tendsto w l (𝓝 0)) :
@@ -92,23 +102,23 @@ section Truncation
 
 variable {α 𝕜 : Type*} [NormedField 𝕜] {l : Filter α} {w : α → 𝕜}
 
-/-- An asymptotic power series `P` of `f` in `w` is equivalent to every truncation
-`(PowerSeries.trunc N P).eval (w x)` approximating `f x` up to `O(w x ^ N)`. -/
+/-- An asymptotic power series {lean}`P` of {lean}`f` in {lean}`w` is equivalent to every truncation
+$`\operatorname{trunc}_N(P)(w(x))` approximating $`f(x)` up to $`O(w x^N)`. -/
 theorem hasAsymptoticExpansion_pow_iff_isBigO_sub_eval_trunc {P : 𝕜⟦X⟧} {f : α → 𝕜} :
     HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n P) f ↔
       ∀ N, (fun x => f x - (PowerSeries.trunc N P).eval (w x)) =O[l] fun x => w x ^ N := by
   simp only [hasAsymptoticExpansion_iff, PowerSeries.eval_trunc, smul_eq_mul, mul_comm]
 
-/-- A polynomial `p : 𝕜[X]` evaluated at `w → 0` has the asymptotic power series `(p : 𝕜⟦X⟧)`
-in `w`. -/
+/-- A polynomial $`p : \mathbb{k}[X]` evaluated at $`w \to 0` has the asymptotic power series
+{lean}`(p : 𝕜⟦X⟧)` in {lean}`w`. -/
 theorem hasAsymptoticExpansion_pow_eval (hw : Tendsto w l (𝓝 0)) (p : 𝕜[X]) :
     HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n (p : 𝕜⟦X⟧))
       (fun x => p.eval (w x)) :=
   hasAsymptoticExpansion_pow_iff_isBigO_sub_eval_trunc.mpr
     (fun N => Polynomial.isBigO_eval_sub_eval_trunc_coe hw N p)
 
-/-- The remainder of an asymptotic power series `P` of `f` after degree `< N` is
-`f x - (PowerSeries.trunc N P).eval (w x) = O(w x ^ N)`. -/
+/-- The remainder of an asymptotic power series {lean}`P` of {lean}`f` after degree $`< N` is
+$`f(x) - \operatorname{trunc}_N(P)(w(x)) = O(w(x)^N)`. -/
 theorem HasAsymptoticExpansion.isBigO_sub_eval_trunc {P : 𝕜⟦X⟧} {f : α → 𝕜}
     (hf : HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n P) f) (N : ℕ) :
     (fun x => f x - (PowerSeries.trunc N P).eval (w x)) =O[l] fun x => w x ^ N :=
@@ -122,7 +132,7 @@ section LinearAlgebra
 
 variable {α 𝕜 : Type*} [NormedField 𝕜] {l : Filter α} {w : α → 𝕜}
 
-/-- A constant function `fun _ => c` has the constant asymptotic power series `C c`. -/
+/-- A constant function {lean}`fun _ => c` has the constant asymptotic power series {lean}`C c`. -/
 theorem hasAsymptoticExpansion_pow_const (c : 𝕜) :
     HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n (C c)) (fun _ => c) :=
   ((HasAsymptoticExpansion.single_zero (φ := fun n x => w x ^ n) c).congr_coeff fun n => by
@@ -161,7 +171,7 @@ section Algebra
 
 variable {α β 𝕜 : Type*} [NormedField 𝕜] {l : Filter α} {m : Filter β} {w : α → 𝕜}
 
-/-- Products of asymptotic power series in a small variable `w` (DLMF §2.1(iii)). -/
+/-- Products of asymptotic power series in a small variable {lean}`w` (DLMF §2.1(iii)). -/
 theorem hasAsymptoticExpansion_pow_mul (hw : Tendsto w l (𝓝 0)) {P Q : 𝕜⟦X⟧} {f g : α → 𝕜}
     (hf : HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n P) f)
     (hg : HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n Q) g) :
@@ -170,7 +180,7 @@ theorem hasAsymptoticExpansion_pow_mul (hw : Tendsto w l (𝓝 0)) {P Q : 𝕜�
     PowerSeries.isBigO_mul_sub_eval_trunc_mul hw
       (hf.isBigO_sub_eval_trunc N) (hg.isBigO_sub_eval_trunc N)
 
-/-- Natural powers of an asymptotic power series in a small variable `w` (DLMF §2.1(iii)). -/
+/-- Natural powers of an asymptotic power series in a small variable {lean}`w` (DLMF §2.1(iii)). -/
 theorem hasAsymptoticExpansion_pow_pow (hw : Tendsto w l (𝓝 0)) {P : 𝕜⟦X⟧} {f : α → 𝕜}
     (hf : HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n P) f) (k : ℕ) :
     HasAsymptoticExpansion l (fun n x => w x ^ n) (fun n => coeff n (P ^ k)) (f ^ k) := by
@@ -223,9 +233,9 @@ theorem hasAsymptoticExpansion_pow_div (hw : Tendsto w l (𝓝 0)) {P Q : 𝕜�
 
 /-! ### Composition and inversion of asymptotic power series -/
 
-/-- Composition of asymptotic power series (DLMF §2.1(iii)). The inner map `y` carries `l` to `m`;
-`H ~ P` in the small variable `σ` along `m`, and `σ ∘ y ~ Q` in `w` along `l` with
-`constantCoeff Q = 0`. -/
+/-- Composition of asymptotic power series (DLMF §2.1(iii)). The inner map {lean}`y` carries
+{lean}`l` to {lean}`m`; $`H \sim P` in the small variable {lean}`σ` along {lean}`m`, and
+$`\sigma \circ y \sim Q` in {lean}`w` along {lean}`l` with {lean}`constantCoeff Q = 0`. -/
 theorem hasAsymptoticExpansion_pow_subst {σ H : β → 𝕜} {y : α → β} {P Q : 𝕜⟦X⟧}
     (hw : Tendsto w l (𝓝 0)) (hy : Tendsto y l m) (hQ : constantCoeff Q = 0)
     (hH : HasAsymptoticExpansion m (fun n x => σ x ^ n) (fun n => coeff n P) H)
@@ -287,8 +297,8 @@ private lemma isBigO_substInv_linear {σ H : β → 𝕜} {y : α → β} {P : �
   exact ⟨hwΘ.2.congr_right fun x => by simp only [Pi.add_apply]; ring,
     hwΘ.1.congr_left fun x => by simp only [Pi.add_apply]; ring⟩
 
-/-- Inversion of asymptotic power series (DLMF §2.1(iii)). The condition `Tendsto y l m` selects
-the branch of the inverse near `σ = 0`. -/
+/-- Inversion of asymptotic power series (DLMF §2.1(iii)). The condition {lean}`Tendsto y l m`
+selects the branch of the inverse near $`\sigma = 0`. -/
 theorem hasAsymptoticExpansion_pow_substInv {σ H : β → 𝕜} {y : α → β} {P : 𝕜⟦X⟧}
     (hσ : Tendsto σ m (𝓝 0))
     (hH : HasAsymptoticExpansion m (fun n x => σ x ^ n) (fun n => coeff n P) H)

@@ -17,49 +17,55 @@ import TauCeti.RingTheory.RootsOfUnity.PowFiber
 -- Proof-only: isolated coincidences of finitely many analytic pairs,
 -- `TauCeti.eventually_nhdsNE_forall_mem_finset_ne`.
 import TauCeti.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local injectivity and isolated coincidences of power branches
 
 After the Micallef–White normal form, a branch of a pseudoholomorphic curve through a point of
-multiplicity `k` is written, in suitable source and target coordinates, as a **power branch**
+multiplicity $`k` is written, in suitable source and target coordinates, as a *power branch*
 
-`u z = (z ^ k, f z)`
+$`u z = (z^k, f z)`
 
-with `f` analytic at `0`, and two branches through the same point either have independent tangent
-lines or are written in common coordinates as two power branches. This file supplies the two
-local facts about such branches on which positivity and isolation of local intersection numbers
-rest: when a branch is injective near `0`, and when two tangent branches meet only at the origin.
-Branches with independent tangent lines are treated in
-`TauCeti.Analysis.Asymptotics.LinearIndependent`
-(`LinearIndependent.eventually_apply_eq_apply_imp_eq_zero`).
+with $`f` analytic at $`0`, and two branches through the same point either have independent tangent
+lines or are written in common coordinates as two power branches. This file supplies the two local
+facts about such branches on which positivity and isolation of local intersection numbers rest: when
+a branch is injective near $`0`, and when two tangent branches meet only at the origin. Branches
+with independent tangent lines are treated in
+{module -checked}`TauCeti.Analysis.Asymptotics.LinearIndependent`
+({name (scope := "TauCeti.Analysis.Asymptotics.LinearIndependent")}`LinearIndependent.eventually_apply_eq_apply_imp_eq_zero`).
 
-* **Local injectivity.** If `u z = u w` with `z ≠ 0`, then `w = ζ z` for a `k`th root of unity
-  `ζ`. For each of the finitely many roots `ζ ≠ 1` the difference `f (ζ z) - f z` is analytic at
-  `0`, so it either vanishes near `0` or has no zero in a punctured neighbourhood of `0`. Hence a
-  power branch is injective on a neighbourhood of `0` unless `f ∘ (ζ * ·)` and `f` agree near `0`
-  for some `k`th root of unity `ζ ≠ 1` (`AnalyticAt.exists_mem_nhds_injOn_pow_prodMk_or`), and that
-  exception is exactly the failure of local injectivity
-  (`AnalyticAt.exists_mem_nhds_injOn_pow_prodMk_iff`). In the exceptional case every point near `0`
-  other than `0` shares its value with another nearby point
-  (`TauCeti.eventually_nhdsNE_exists_ne_pow_prodMk_eq`). So a branch is injective near `0` as
-  soon as, for some neighbourhood `U` of `0`, the points of `U` sharing their value with no other
-  point of `U` accumulate at `0` (`AnalyticAt.exists_mem_nhds_injOn_pow_prodMk_of_frequently`).
-* **Isolation of tangent branches.** Over an algebraically closed field, let
-  `u₁ z = (z ^ k₁, f₁ z)` and `u₂ w = (w ^ k₂, f₂ w)`. A coincidence `u₁ z = u₂ w` with
-  `z = t ^ k₂ ≠ 0` forces `w = β t ^ k₁` for a `k₂`th root of unity `β`, so the coincidences near
-  the origin are the zeros near `0` of the finitely many analytic functions
-  `t ↦ f₁ (t ^ k₂) - f₂ (β t ^ k₁)`. The origin is therefore an isolated coincidence exactly when
-  none of them vanishes identically near `0` (`AnalyticAt.eventually_nhdsNE_pow_prodMk_ne_or`,
-  `AnalyticAt.eventually_nhdsNE_pow_prodMk_ne_iff`); otherwise the two branches share the arc
-  `t ↦ u₁ (t ^ k₂) = u₂ (β t ^ k₁)`.
+* *Local injectivity.* If $`u(z) = u(w)` with $`z \ne 0`, then $`w = \zeta z` for a $`k`th root of
+  unity $`\zeta`. For each of the finitely many roots $`\zeta \ne 1` the difference
+  $`f(\zeta z) - f(z)` is analytic at $`0`, so it either vanishes near $`0` or has no zero in a
+  punctured neighbourhood of $`0`. Hence a power branch is injective on a neighbourhood of $`0`
+  unless $`f \circ (\zeta \cdot \cdot)` and $`f` agree near $`0` for some $`k`th root of unity
+  $`\zeta \ne 1` ({forward}`AnalyticAt.exists_mem_nhds_injOn_pow_prodMk_or`), and that exception is
+  exactly the failure of local injectivity
+  ({forward}`AnalyticAt.exists_mem_nhds_injOn_pow_prodMk_iff`). In the exceptional case every point
+  near $`0` other than $`0` shares its value with another nearby point
+  ({forward}`TauCeti.eventually_nhdsNE_exists_ne_pow_prodMk_eq`). So a branch is injective near $`0`
+  as soon as, for some neighbourhood $`U` of $`0`, the points of $`U` sharing their value with no
+  other point of $`U` accumulate at $`0`
+  ({forward}`AnalyticAt.exists_mem_nhds_injOn_pow_prodMk_of_frequently`).
+* *Isolation of tangent branches.* Over an algebraically closed field, let $`u_1 z = (z^k_1, f_1 z)`
+  and $`u_2 w = (w^k_2, f_2 w)`. A coincidence $`u_1 z = u_2 w` with $`z = t^k_2 \ne 0` forces
+  $`w = \beta t^k_1` for a $`k_2`th root of unity $`\beta`, so the coincidences near the origin are
+  the zeros near $`0` of the finitely many analytic functions
+  $`t \mapsto f_1(t^{k_2}) - f_2(\beta t^{k_1})`. The origin is therefore an isolated coincidence
+  exactly when none of them vanishes identically near $`0`
+  ({forward}`AnalyticAt.eventually_nhdsNE_pow_prodMk_ne_or`,
+  {forward}`AnalyticAt.eventually_nhdsNE_pow_prodMk_ne_iff`); otherwise the two branches share the
+  arc $`t \mapsto u_1(t^{k_2}) = u_2(\beta t^{k_1})`.
 
 ## References
 
 * M. J. Micallef and B. White, *The structure of branch points in minimal surfaces and in
-  pseudoholomorphic curves*, Ann. of Math. **141** (1995), 35–85.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix E (local behaviour of branches and positivity of
+  pseudoholomorphic curves*, Ann. of Math. *141* (1995), 35–85.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix E (local behaviour of branches and positivity of
   intersections).
 -/
 
@@ -70,9 +76,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- If `f (ζ z) = f z` near `0` for a `k`th root of unity `ζ ≠ 1`, then every point `z ≠ 0`
-near `0` shares the value of the **power branch** `z ↦ (z ^ k, f z)` with the point `ζ z ≠ z`,
-which lies in any prescribed neighbourhood `U` of `0`. -/
+/-- If $`f(\zeta z) = f(z)` near $`0` for a {lean}`k`th root of unity $`\zeta \ne 1`, then every
+point $`z \ne 0` near $`0` shares the value of the *power branch* $`z \mapsto (z^k, f z)` with the
+point $`\zeta z \ne z`, which lies in any prescribed neighbourhood {lean}`U` of $`0`. -/
 theorem eventually_nhdsNE_exists_ne_pow_prodMk_eq {𝕜 F : Type*} [NormedField 𝕜] {f : 𝕜 → F}
     {k : ℕ} {ζ : 𝕜} {U : Set 𝕜} (hζk : ζ ^ k = 1) (hζ1 : ζ ≠ 1)
     (hfζ : ∀ᶠ z in 𝓝 0, f (ζ * z) = f z) (hU : U ∈ 𝓝 (0 : 𝕜)) :
@@ -95,8 +101,9 @@ section Injectivity
 
 variable {f : 𝕜 → F} {k : ℕ}
 
-/-- A **power branch** `z ↦ (z ^ k, f z)` with `k ≠ 0` and `f` analytic at `0` is injective on a
-neighbourhood of `0`, unless `f (ζ z) = f z` near `0` for some `k`th root of unity `ζ ≠ 1`. -/
+/-- A *power branch* $`z \mapsto (z^k, f z)` with $`k \ne 0` and {lean}`f` analytic at $`0` is
+injective on a neighbourhood of $`0`, unless $`f(\zeta z) = f(z)` near $`0` for some {lean}`k`th
+root of unity $`\zeta \ne 1`. -/
 theorem exists_mem_nhds_injOn_pow_prodMk_or (hf : AnalyticAt 𝕜 f 0) (hk : k ≠ 0) :
     (∃ U ∈ 𝓝 (0 : 𝕜), InjOn (fun z => (z ^ k, f z)) U) ∨
       ∃ ζ : 𝕜, ζ ^ k = 1 ∧ ζ ≠ 1 ∧ ∀ᶠ z in 𝓝 0, f (ζ * z) = f z := by
@@ -123,9 +130,9 @@ theorem exists_mem_nhds_injOn_pow_prodMk_or (hf : AnalyticAt 𝕜 f 0) (hk : k �
     (mem_nthRootsFinset (Nat.pos_of_ne_zero hk) 1).2 ((mem_rootsOfUnity' k _).1 ζ.property)⟩)
     hfzw.symm
 
-/-- A **power branch** `z ↦ (z ^ k, f z)` with `k ≠ 0` and `f` analytic at `0` is injective on a
-neighbourhood of `0` if and only if there is no `k`th root of unity `ζ ≠ 1` with `f (ζ z) = f z`
-near `0`. -/
+/-- A *power branch* $`z \mapsto (z^k, f z)` with $`k \ne 0` and {lean}`f` analytic at $`0` is
+injective on a neighbourhood of $`0` if and only if there is no {lean}`k`th root of unity
+$`\zeta \ne 1` with $`f(\zeta z) = f(z)` near $`0`. -/
 theorem exists_mem_nhds_injOn_pow_prodMk_iff (hf : AnalyticAt 𝕜 f 0) (hk : k ≠ 0) :
     (∃ U ∈ 𝓝 (0 : 𝕜), InjOn (fun z => (z ^ k, f z)) U) ↔
       ¬∃ ζ : 𝕜, ζ ^ k = 1 ∧ ζ ≠ 1 ∧ ∀ᶠ z in 𝓝 0, f (ζ * z) = f z := by
@@ -136,10 +143,11 @@ theorem exists_mem_nhds_injOn_pow_prodMk_iff (hf : AnalyticAt 𝕜 f 0) (hk : k 
       (nhdsWithin_le_nhds (eventually_mem_set.2 hU))).exists
   exact hwz (hinj hwU hzU heq)
 
-/-- A **power branch** `z ↦ (z ^ k, f z)` with `k ≠ 0` and `f` analytic at `0` is injective on a
-neighbourhood of `0` if, for some neighbourhood `U` of `0`, its injective points in `U`, those `z`
-at which no `w ≠ z` in `U` takes the same value, accumulate at `0`. Only the values of `f` on `U`
-enter, so a branch read in a chart `U` can meet this hypothesis whatever `f` does off `U`. -/
+/-- A *power branch* $`z \mapsto (z^k, f z)` with $`k \ne 0` and {lean}`f` analytic at $`0` is
+injective on a neighbourhood of $`0` if, for some neighbourhood $`U` of $`0`, its injective points
+in $`U`, those $`z` at which no $`w \ne z` in $`U` takes the same value, accumulate at $`0`. Only
+the values of {lean}`f` on $`U` enter, so a branch read in a chart $`U` can meet this hypothesis
+whatever {lean}`f` does off $`U`. -/
 theorem exists_mem_nhds_injOn_pow_prodMk_of_frequently (hf : AnalyticAt 𝕜 f 0) (hk : k ≠ 0)
     (h : ∃ U ∈ 𝓝 (0 : 𝕜), ∃ᶠ z in 𝓝[≠] 0, ∀ w ∈ U, (w ^ k, f w) = (z ^ k, f z) → w = z) :
     ∃ U ∈ 𝓝 (0 : 𝕜), InjOn (fun z => (z ^ k, f z)) U := by
@@ -158,9 +166,10 @@ section Tangent
 
 variable [IsAlgClosed 𝕜] {f₁ f₂ : 𝕜 → F} {k₁ k₂ : ℕ}
 
-/-- Over an algebraically closed field, two **power branches** `z ↦ (z ^ k₁, f₁ z)` and
-`w ↦ (w ^ k₂, f₂ w)`, with `k₁, k₂ ≠ 0` and `f₁`, `f₂` analytic at `0`, meet near the origin only
-at `(0, 0)`, unless `f₁ (t ^ k₂) = f₂ (β t ^ k₁)` near `0` for some `k₂`th root of unity `β`. -/
+/-- Over an algebraically closed field, two *power branches* $`z \mapsto (z^k_1, f_1 z)` and
+$`w \mapsto (w^k_2, f_2 w)`, with $`k_1, k_2 \ne 0` and {lean}`f₁`, {lean}`f₂` analytic at $`0`,
+meet near the origin only at $`(0, 0)`, unless $`f_1(t^{k_2}) = f_2(\beta t^{k_1})` near $`0` for
+some {lean}`k₂`th root of unity $`\beta`. -/
 theorem eventually_nhdsNE_pow_prodMk_ne_or (hf₁ : AnalyticAt 𝕜 f₁ 0) (hf₂ : AnalyticAt 𝕜 f₂ 0)
     (hk₁ : k₁ ≠ 0) (hk₂ : k₂ ≠ 0) :
     (∀ᶠ p in 𝓝[≠] (0 : 𝕜 × 𝕜), (p.1 ^ k₁, f₁ p.1) ≠ (p.2 ^ k₂, f₂ p.2)) ∨
@@ -196,10 +205,11 @@ theorem eventually_nhdsNE_pow_prodMk_ne_or (hf₁ : AnalyticAt 𝕜 f₁ 0) (hf�
   exact hδne (by rwa [dist_zero_right]) (mem_compl_singleton_iff.2 ht0) _
     ((mem_nthRootsFinset (Nat.pos_of_ne_zero hk₂) 1).2 ((mem_rootsOfUnity' k₂ _).1 β.property)) hf
 
-/-- Over an algebraically closed field, two **power branches** `z ↦ (z ^ k₁, f₁ z)` and
-`w ↦ (w ^ k₂, f₂ w)`, with `k₁, k₂ ≠ 0` and `f₁`, `f₂` analytic at `0`, meet near the origin only
-at `(0, 0)` if and only if they share no arc `t ↦ (t ^ k₂, β t ^ k₁)` with `β ^ k₂ = 1`, that is,
-`f₁ (t ^ k₂) = f₂ (β t ^ k₁)` near `0` for no `k₂`th root of unity `β`. -/
+/-- Over an algebraically closed field, two *power branches* $`z \mapsto (z^k_1, f_1 z)` and
+$`w \mapsto (w^k_2, f_2 w)`, with $`k_1, k_2 \ne 0` and {lean}`f₁`, {lean}`f₂` analytic at $`0`,
+meet near the origin only at $`(0, 0)` if and only if they share no arc
+$`t \mapsto (t^k_2, \beta t^k_1)` with $`\beta^k_2 = 1`, that is,
+$`f_1(t^{k_2}) = f_2(\beta t^{k_1})` near $`0` for no {lean}`k₂`th root of unity $`\beta`. -/
 theorem eventually_nhdsNE_pow_prodMk_ne_iff (hf₁ : AnalyticAt 𝕜 f₁ 0) (hf₂ : AnalyticAt 𝕜 f₂ 0)
     (hk₁ : k₁ ≠ 0) (hk₂ : k₂ ≠ 0) :
     (∀ᶠ p in 𝓝[≠] (0 : 𝕜 × 𝕜), (p.1 ^ k₁, f₁ p.1) ≠ (p.2 ^ k₂, f₂ p.2)) ↔

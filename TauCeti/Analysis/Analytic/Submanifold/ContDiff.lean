@@ -8,16 +8,18 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import TauCeti.Analysis.Analytic.Submanifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Analyticity within an analytic submanifold
 
-On an analytic submanifold, analyticity in straightening charts agrees with both
-`AnalyticOn` and `ContDiffOn` of order `ω`. This lets one use the calculus of derivatives
-within sets even on submanifolds of positive codimension, where ambient derivatives within
-the set need not be unique. No completeness of the target is needed.
+On an analytic submanifold, analyticity in straightening charts agrees with both {name}`AnalyticOn`
+and {name}`ContDiffOn` of order $`\omega`. This lets one use the calculus of derivatives within sets
+even on submanifolds of positive codimension, where ambient derivatives within the set need not be
+unique. No completeness of the target is needed.
 
 The forward implication uses the local ambient extensions of
-`TauCeti.AnalyticOnSubmanifold.exists_analyticOnNhd_eqOn`. In the other direction one
+{name}`TauCeti.AnalyticOnSubmanifold.exists_analyticOnNhd_eqOn`. In the other direction one
 restricts a power series within the set along the parametrization of a straightening chart.
 -/
 
@@ -32,7 +34,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n d : ℕ} {S : Set (Fin n → 𝕜)} {f : (Fin n → 𝕜) → F}
 
-/-- A map analytic in submanifold charts is `C^ω` within the set. -/
+/-- A map analytic in submanifold charts is $`C^{\omega}` within the set. -/
 theorem AnalyticOnSubmanifold.contDiffOn (hf : AnalyticOnSubmanifold d f S) :
     ContDiffOn 𝕜 ω f S := by
   apply contDiffOn_of_locally_contDiffOn
@@ -42,7 +44,7 @@ theorem AnalyticOnSubmanifold.contDiffOn (hf : AnalyticOnSubmanifold d f S) :
     (fun _ hy ↦ hfg hy) inter_subset_right⟩
 
 /-- Analyticity in charts is exactly analyticity within the set together with the existence
-of the required charts. This also covers the empty set and redundant parameters `d > n`. -/
+of the required charts. This also covers the empty set and redundant parameters $`d > n`. -/
 theorem analyticOnSubmanifold_iff_analyticOn :
     AnalyticOnSubmanifold d f S ↔
       AnalyticOn 𝕜 f S ∧ (S.Nonempty → IsAnalyticSubmanifold (min d n) S) := by
@@ -60,7 +62,7 @@ theorem analyticOnSubmanifold_iff_analyticOn :
     (mapsTo_preimage φ S) (hc.symm_firstCoords_firstCoords_apply hxe hx)).mono_of_mem_nhdsWithin
       (mem_nhdsWithin_of_mem_nhds hm)
 
-/-- Characterization by `C^ω` regularity within the set and the geometry of the domain. -/
+/-- Characterization by $`C^{\omega}` regularity within the set and the geometry of the domain. -/
 theorem analyticOnSubmanifold_iff_contDiffOn :
     AnalyticOnSubmanifold d f S ↔
       ContDiffOn 𝕜 ω f S ∧ (S.Nonempty → IsAnalyticSubmanifold (min d n) S) :=
@@ -73,7 +75,7 @@ theorem IsAnalyticSubmanifold.analyticOnSubmanifold_iff_analyticOn
   rw [TauCeti.analyticOnSubmanifold_iff_analyticOn, min_eq_left hs.le]
   exact and_iff_left (fun _ ↦ hs)
 
-/-- On an analytic submanifold, analyticity in charts agrees with `C^ω` within the set. -/
+/-- On an analytic submanifold, analyticity in charts agrees with $`C^{\omega}` within the set. -/
 theorem IsAnalyticSubmanifold.analyticOnSubmanifold_iff_contDiffOn
     (hs : IsAnalyticSubmanifold d S) : AnalyticOnSubmanifold d f S ↔ ContDiffOn 𝕜 ω f S := by
   rw [TauCeti.analyticOnSubmanifold_iff_contDiffOn, min_eq_left hs.le]

@@ -12,48 +12,57 @@ import TauCeti.Probability.Distributions.Gaussian.IntervalShift
 import TauCeti.MeasureTheory.Measure.ConnectedComponents
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.Order.OpenInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian isoperimetric inequality on the line
 
-Write `γ = gaussianReal 0 1` for the standard Gaussian measure on `ℝ`, `φ` for its density, `Φ`
-for its distribution function and `I = φ ∘ Φ⁻¹` for the Gaussian isoperimetric function
-(`TauCeti.Probability.gaussianIsoperimetricProfile`). Every Lebesgue-measurable `s ⊆ ℝ` satisfies
+Write $`\gamma = \operatorname{gaussianReal}(0, 1)` for the standard Gaussian measure on
+$`\mathbb{R}`, $`\varphi` for its density, $`\Phi` for its distribution function and
+$`I = \varphi \circ \Phi^{-1}` for the Gaussian isoperimetric function
+({name}`TauCeti.Probability.gaussianIsoperimetricProfile`). Every Lebesgue-measurable
+$`s \subseteq \mathbb{R}` satisfies
 
-`P_γ(s) ≥ I(γ(s))`
+$`P_{\gamma}(s) \ge I(\gamma(s))`
 
-(`TauCeti.Real.ofReal_gaussianIsoperimetricProfile_le_gaussianPerimeter`), with equality exactly
-when `γ(s)` is `0` or `1`, or `s` agrees almost everywhere with a half-line `(-∞, c)` or `(c, ∞)`
-(`TauCeti.Real.gaussianPerimeter_eq_ofReal_gaussianIsoperimetricProfile_iff`). This is the
+({forward}`TauCeti.Real.ofReal_gaussianIsoperimetricProfile_le_gaussianPerimeter`), with equality
+exactly when $`\gamma(s)` is $`0` or $`1`, or $`s` agrees almost everywhere with a half-line
+$`(-\infty, c)` or $`(c, \infty)`
+({forward}`TauCeti.Real.gaussianPerimeter_eq_ofReal_gaussianIsoperimetricProfile_iff`). This is the
 one-dimensional case of the Gaussian isoperimetric theorem, the base case of its proof in higher
 dimensions by Ehrhard symmetrisation, which replaces the sections of a set along lines by
 half-lines.
 
 ## Proof
 
-If `P_γ(s) < ∞`, then `s` has locally finite perimeter, so `s` agrees almost everywhere with an
-open set `W` whose components, open intervals, have pairwise disjoint closures, and
-`P_γ(s) = Σ_{t ∈ ∂W} φ(t)` (`TauCeti.Real.exists_isOpen_ae_eq_of_gaussianPerimeter_ne_top`).
-This is at least the sum, over the components `C` of `W`, of `Σ_{t ∈ ∂C} φ(t)`. A half-line
-`(-∞, b)` or `(b, ∞)` has `Σ_{t ∈ ∂C} φ(t) = φ(b) = I(γ(C))`, and a bounded interval `(a, b)` has
-`φ(a) + φ(b) > I(γ(C))` by the interval-shifting inequality
-(`TauCeti.Probability.gaussianIsoperimetricProfile_cdf_sub_cdf_lt`). Countable subadditivity of `I`
-(`TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_le`) then gives
-`I(γ(W)) ≤ Σ_C I(γ(C)) ≤ P_γ(s)`. In the case of equality no component is bounded, and by strict
-subadditivity (`TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_lt`) there is only
-one component when `0 < γ(s) < 1`, so `W` is a half-line.
+If $`P_{\gamma}(s) < \infty`, then $`s` has locally finite perimeter, so $`s` agrees almost
+everywhere with an open set $`W` whose components, open intervals, have pairwise disjoint closures,
+and $`P_{\gamma}(s) = \Sigma_{t \in \partial W} \varphi(t)`
+({name}`TauCeti.Real.exists_isOpen_ae_eq_of_gaussianPerimeter_ne_top`). This is at least the sum,
+over the components $`C` of $`W`, of $`\Sigma_{t \in \partial C} \varphi(t)`. A half-line
+$`(-\infty, b)` or $`(b, \infty)` has
+$`\Sigma_{t \in \partial C} \varphi(t) = \varphi(b) = I(\gamma(C))`, and a bounded interval
+$`(a, b)` has $`\varphi(a) + \varphi(b) > I(\gamma(C))` by the interval-shifting inequality
+({name}`TauCeti.Probability.gaussianIsoperimetricProfile_cdf_sub_cdf_lt`). Countable subadditivity
+of $`I` ({name}`TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_le`) then gives
+$`I(\gamma(W)) \le \Sigma_C I(\gamma(C)) \le P_{\gamma}(s)`. In the case of equality no component is
+bounded, and by strict subadditivity
+({name}`TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_lt`) there is only one
+component when $`0 < \gamma(s) < 1`, so $`W` is a half-line.
 
 This proof replaces the induction on the number of bounded components of
-Cianchi–Fusco–Maggi–Pratelli by the subadditivity of `I` over the components.
+Cianchi–Fusco–Maggi–Pratelli by the subadditivity of $`I` over the components.
 
 ## References
 
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   American Journal of Mathematics 133 (2011), 131–186; preprint on cvgmt (paper 1587),
   Proposition 3.1.
 * V. N. Sudakov, B. S. Tsirelson, *Extremal properties of half-spaces for spherically invariant
   measures*, Zap. Nauchn. Sem. LOMI 41 (1974), 14–24.
-* C. Borell, *The Brunn–Minkowski inequality in Gauss space*, Invent. Math. 30 (1975), 207–216.
+* C. Borell, _The Brunn–Minkowski inequality in Gauss space_, Invent. Math. 30 (1975), 207–216.
 -/
 
 public section
@@ -67,7 +76,7 @@ open TauCeti.Probability
 
 variable {s W : Set ℝ}
 
-/-- A bounded open interval `(a, b)` has `I(γ(a, b)) < φ(a) + φ(b)`. -/
+/-- A bounded open interval $`(a, b)` has $`I(\gamma(a, b)) < \varphi(a) + \varphi(b)`. -/
 private theorem ofReal_gaussianIsoperimetricProfile_lt_tsum_frontier_Ioo {a b : ℝ} (hab : a < b) :
     ENNReal.ofReal (gaussianIsoperimetricProfile ((gaussianReal 0 1).real (Ioo a b))) <
       ∑' t : frontier (Ioo a b), ENNReal.ofReal (gaussianPDFReal 0 1 t) := by
@@ -80,8 +89,8 @@ private theorem ofReal_gaussianIsoperimetricProfile_lt_tsum_frontier_Ioo {a b : 
     (gaussianPDFReal_pos _ _ _ one_ne_zero))).2 ?_
   simpa using gaussianIsoperimetricProfile_cdf_sub_cdf_lt a b
 
-/-- A nonempty open interval `W ⊆ ℝ` has `I(γ(W)) ≤ Σ_{t ∈ ∂W} φ(t)`, strictly if `W` is
-bounded. -/
+/-- A nonempty open interval $`W \subseteq \mathbb{R}` has
+$`I(\gamma(W)) \le \Sigma_{t \in \partial W} \varphi(t)`, strictly if {lean}`W` is bounded. -/
 private theorem ofReal_gaussianIsoperimetricProfile_le_tsum_frontier_of_isPreconnected
     (ho : IsOpen W) (hc : IsPreconnected W) (hne : W.Nonempty) :
     ENNReal.ofReal (gaussianIsoperimetricProfile ((gaussianReal 0 1).real W)) ≤
@@ -104,8 +113,9 @@ private theorem ofReal_gaussianIsoperimetricProfile_le_tsum_frontier_of_isPrecon
   · refine ⟨?_, fun h _ => absurd h hb⟩
     simp [hc.eq_univ_of_unbounded hb ha]
 
-/-- **The Gaussian isoperimetric inequality for open subsets of the line.** If distinct
-components of an open set `W ⊆ ℝ` have disjoint closures, then `I(γ(W)) ≤ Σ_{t ∈ ∂W} φ(t)`. -/
+/-- *The Gaussian isoperimetric inequality for open subsets of the line.* If distinct components of
+an open set $`W \subseteq \mathbb{R}` have disjoint closures, then
+$`I(\gamma(W)) \le \Sigma_{t \in \partial W} \varphi(t)`. -/
 private theorem ofReal_gaussianIsoperimetricProfile_le_tsum_frontier (ho : IsOpen W)
     (hd : Pairwise fun c d : ConnectedComponents W =>
       Disjoint (closure c.carrierIn) (closure d.carrierIn)) :
@@ -118,8 +128,9 @@ private theorem ofReal_gaussianIsoperimetricProfile_le_tsum_frontier (ho : IsOpe
   exact (ofReal_gaussianIsoperimetricProfile_le_tsum_frontier_of_isPreconnected
     (ho.isOpen_carrierIn c) (isPreconnected_carrierIn c) (carrierIn_nonempty c)).1
 
-/-- **Equality for open subsets of the line.** If distinct components of an open set `W ⊆ ℝ` have
-disjoint closures, `0 < γ(W) < 1` and `I(γ(W)) = Σ_{t ∈ ∂W} φ(t)`, then `W` is a half-line. -/
+/-- *Equality for open subsets of the line.* If distinct components of an open set
+$`W \subseteq \mathbb{R}` have disjoint closures, $`0 < \gamma(W) < 1` and
+$`I(\gamma(W)) = \Sigma_{t \in \partial W} \varphi(t)`, then {lean}`W` is a half-line. -/
 private theorem exists_eq_Iio_or_eq_Ioi_of_tsum_frontier_eq (ho : IsOpen W)
     (hd : Pairwise fun c d : ConnectedComponents W =>
       Disjoint (closure c.carrierIn) (closure d.carrierIn))
@@ -165,9 +176,9 @@ private theorem exists_eq_Iio_or_eq_Ioi_of_tsum_frontier_eq (ho : IsOpen W)
   · exact ⟨_, Or.inl (hc.eq_Iio_csSup_of_isOpen ho hb ha)⟩
   · exact absurd (by rw [hc.eq_univ_of_unbounded hb ha, measure_univ]) h1
 
-/-- **The Gaussian isoperimetric inequality on the line.** Every Lebesgue-measurable `s ⊆ ℝ` has
-Gaussian perimeter at least `I(γ(s))`, where `γ` is the standard Gaussian measure and `I` the
-Gaussian isoperimetric function. -/
+/-- *The Gaussian isoperimetric inequality on the line.* Every Lebesgue-measurable
+$`s \subseteq \mathbb{R}` has Gaussian perimeter at least $`I(\gamma(s))`, where $`\gamma` is the
+standard Gaussian measure and $`I` the Gaussian isoperimetric function. -/
 theorem ofReal_gaussianIsoperimetricProfile_le_gaussianPerimeter (hs : NullMeasurableSet s) :
     ENNReal.ofReal (gaussianIsoperimetricProfile ((gaussianReal 0 1).real s)) ≤
       gaussianPerimeter s := by
@@ -178,9 +189,10 @@ theorem ofReal_gaussianIsoperimetricProfile_le_gaussianPerimeter (hs : NullMeasu
   rw [hP, measureReal_congr ((gaussianReal_absolutelyContinuous 0 one_ne_zero).ae_le hae)]
   exact ofReal_gaussianIsoperimetricProfile_le_tsum_frontier ho hd
 
-/-- **Equality in the Gaussian isoperimetric inequality on the line.** A Lebesgue-measurable
-`s ⊆ ℝ` has Gaussian perimeter `I(γ(s))` exactly when `γ(s)` is `0` or `1`, or `s` agrees almost
-everywhere with a half-line `(-∞, c)` or `(c, ∞)`. -/
+/-- *Equality in the Gaussian isoperimetric inequality on the line.* A Lebesgue-measurable
+$`s \subseteq \mathbb{R}` has Gaussian perimeter $`I(\gamma(s))` exactly when $`\gamma(s)` is $`0`
+or $`1`, or {lean}`s` agrees almost everywhere with a half-line $`(-\infty, c)` or $`(c, \infty)`.
+-/
 theorem gaussianPerimeter_eq_ofReal_gaussianIsoperimetricProfile_iff (hs : NullMeasurableSet s) :
     gaussianPerimeter s = ENNReal.ofReal (gaussianIsoperimetricProfile ((gaussianReal 0 1).real s))
       ↔ gaussianReal 0 1 s = 0 ∨ gaussianReal 0 1 s = 1 ∨

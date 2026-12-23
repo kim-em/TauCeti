@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.Order
 import TauCeti.Analysis.Analytic.Constructions
 
+set_option doc.verso true
+
 /-!
 # The leading line of a vector-valued analytic germ
 

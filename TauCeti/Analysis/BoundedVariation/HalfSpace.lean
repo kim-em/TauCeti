@@ -10,55 +10,61 @@ public import TauCeti.Analysis.BoundedVariation.Translation
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets with a constant normal are half-spaces
 
-Let `u` be locally integrable with locally finite variation on an open set `Ω` of a
-finite-dimensional real inner product space, so that `Du = σ_u |Du|` with the polar density `σ_u`
-(`TauCeti.polarDensity`). If `⟪h, σ_u⟫ ≥ 0` at `|Du|`-almost every point, the derivative of `u` in
-the direction `h` is a nonnegative measure, and `u` is nondecreasing along `h`:
-`u x ≤ u (x + h)` for almost every `x` of an open set `V` whose segments `x + [0, 1] h` lie in `Ω`
-(`TauCeti.ae_le_comp_add_of_ae_inner_polarDensity_nonneg`).
+Let $`u` be locally integrable with locally finite variation on an open set $`\Omega` of a
+finite-dimensional real inner product space, so that $`Du = \sigma_u |Du|` with the polar density
+$`\sigma_u` ({name}`TauCeti.polarDensity`). If $`\langle h, \sigma_u \rangle \ge 0` at
+$`|Du|`-almost every point, the derivative of $`u` in the direction $`h` is a nonnegative measure,
+and $`u` is nondecreasing along $`h`: $`u x \le u (x + h)` for almost every $`x` of an open set $`V`
+whose segments $`x + [0, 1] h` lie in $`\Omega`
+({forward}`TauCeti.ae_le_comp_add_of_ae_inner_polarDensity_nonneg`).
 
 If the outer normal of a set of locally finite perimeter is orthogonal to a direction,
 its indicator is nondecreasing along that direction and its opposite. Translation invariance
 of Haar measure combines these two inequalities to give almost-everywhere invariance
 under translation in the given direction
-(`TauCeti.ae_mem_add_iff_of_inner_outerNormal_eq_zero`).
+({forward}`TauCeti.ae_mem_add_iff_of_inner_outerNormal_eq_zero`).
 
-Let `s` be a null-measurable set with `∫_s div φ ≥ 0` for every test vector field `φ` with
-`⟪φ, ν⟫ ≥ 0` pointwise, the distributional form of `Dχ_s = -ν m` for a positive measure `m`.
-Testing with `φ (-h)` for nonnegative scalar `φ` shows that `χ_s` is nondecreasing along every `h`
-with `⟪h, ν⟫ ≤ 0`, so `s` is almost stable under these translations. Hence `s` agrees almost
-everywhere with `∅`, with the whole space or with a half-space `{y | ⟪y, ν⟫ < c}`
-(`TauCeti.ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonneg`). This
-hypothesis needs no finite perimeter, and it is the form in which a blow-up limit at a point of
+Let $`s` be a null-measurable set with $`\int_s \operatorname{div} \varphi \ge 0` for every test
+vector field $`\varphi` with $`\langle \varphi, \nu \rangle \ge 0` pointwise, the distributional
+form of $`D\chi_s = -\nu m` for a positive measure $`m`. Testing with $`\varphi (-h)` for
+nonnegative scalar $`\varphi` shows that $`\chi_s` is nondecreasing along every $`h` with
+$`\langle h, \nu \rangle \le 0`, so $`s` is almost stable under these translations. Hence $`s`
+agrees almost everywhere with $`\emptyset`, with the whole space or with a half-space
+$`\{y \mid \langle y, \nu \rangle < c\}`
+({forward}`TauCeti.ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonneg`).
+This hypothesis needs no finite perimeter, and it is the form in which a blow-up limit at a point of
 the reduced boundary is shown to have a constant normal
-(`TauCeti.integral_divergenceCLM_mul_indicator_nonneg_of_tendsto_measure_symmDiff_inter`). This is
-the rigidity step in the blow-up of a set of finite perimeter: a blow-up limit has a constant
-normal, and is therefore a half-space.
+({name (scope := "TauCeti.Analysis.BoundedVariation.BlowUp")}`TauCeti.integral_divergenceCLM_mul_indicator_nonneg_of_tendsto_measure_symmDiff_inter`).
+This is the rigidity step in the blow-up of a set of finite perimeter: a blow-up limit has a
+constant normal, and is therefore a half-space.
 
-In particular a set `s` of locally finite perimeter in the whole space whose outer normal is a
-constant vector `ν` at `|Dχ_s|`-almost every point is a half-space up to a null set
-(`TauCeti.ae_eq_setOf_inner_lt_of_ae_outerNormal_eq`).
+In particular a set $`s` of locally finite perimeter in the whole space whose outer normal is a
+constant vector $`\nu` at $`|D\chi_s|`-almost every point is a half-space up to a null set
+({forward}`TauCeti.ae_eq_setOf_inner_lt_of_ae_outerNormal_eq`).
 
 ## Main declarations
 
-* `TauCeti.ae_le_comp_add_of_ae_inner_polarDensity_nonneg`: monotonicity along a direction in
-  which the derivative measure is nonnegative.
-* `TauCeti.ae_mem_add_iff_of_inner_outerNormal_eq_zero`: almost-everywhere invariance under
+* {forward}`TauCeti.ae_le_comp_add_of_ae_inner_polarDensity_nonneg`: monotonicity along a direction
+  in which the derivative measure is nonnegative.
+* {forward}`TauCeti.ae_mem_add_iff_of_inner_outerNormal_eq_zero`: almost-everywhere invariance under
   translation in a direction perpendicular to the perimeter measure's outer normal.
-* `TauCeti.ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonneg`: a set
-  whose distributional normal is the constant `ν` is a half-space up to a null set.
-* `TauCeti.ae_eq_setOf_inner_lt_of_ae_outerNormal_eq`: a set of locally finite perimeter with a
-  constant outer normal is a half-space up to a null set.
+* {forward}`TauCeti.ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonneg`: a
+  set whose distributional normal is the constant $`\nu` is a half-space up to a null set.
+* {forward}`TauCeti.ae_eq_setOf_inner_lt_of_ae_outerNormal_eq`: a set of locally finite perimeter
+  with a constant outer normal is a half-space up to a null set.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.7.2 (the blow-up of the reduced boundary).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Theorem 15.5.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Theorem 15.5.
 -/
 
 public section
@@ -74,11 +80,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω V : Opens E}
   {u : E → ℝ} {s : Set E} {h ν : E}
 
-/-- **Monotonicity along a direction of nonnegative derivative.** Let `u` be locally integrable
-with locally finite variation on `Ω`, and let `⟪h, σ_u⟫ ≥ 0` at `|Du|`-almost every point, so that
-the derivative `⟪h, Du⟫` of `u` in the direction `h` is a nonnegative measure. Then
-`u x ≤ u (x + h)` for almost every `x ∈ V`, as soon as the segments `x + [0, 1] h` starting in
-`V` lie in `Ω`. -/
+/-- *Monotonicity along a direction of nonnegative derivative.* Let {lean}`u` be locally integrable
+with locally finite variation on {lean}`Ω`, and let $`\langle h, \sigma_u \rangle \ge 0` at
+$`|Du|`-almost every point, so that the derivative $`\langle h, Du \rangle` of {lean}`u` in the
+direction {lean}`h` is a nonnegative measure. Then $`u x \le u (x + h)` for almost every $`x \in V`,
+as soon as the segments $`x + [0, 1] h` starting in {lean}`V` lie in {lean}`Ω`. -/
 theorem ae_le_comp_add_of_ae_inner_polarDensity_nonneg (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
@@ -125,9 +131,10 @@ theorem ae_mem_add_iff_of_inner_outerNormal_eq_zero [IsLocallyFiniteMeasure μ]
   have he : u (x + v) = u x := le_antisymm (by simpa only [add_neg_cancel_right] using hy) hx
   by_cases hxA : x ∈ A <;> by_cases hyA : x + v ∈ A <;> simp [u, hxA, hyA] at he ⊢
 
-/-- A null-measurable set `s` with `∫_s div φ ≥ 0` for every test vector field `φ` with
-`⟪φ, ν⟫ ≥ 0` pointwise is almost stable under the translation by every `h` with `⟪h, ν⟫ ≤ 0`:
-almost every `x ∈ s` has `x + h ∈ s`. -/
+/-- A null-measurable set {lean}`s` with $`\int_s \operatorname{div} \varphi \ge 0` for every test
+vector field $`\varphi` with $`\langle \varphi, \nu \rangle \ge 0` pointwise is almost stable under
+the translation by every {lean}`h` with {lean}`⟪h, ν⟫ ≤ 0`: almost every $`x \in s` has
+$`x + h \in s`. -/
 private theorem ae_mem_add_of_forall_integral_divergenceCLM_mul_indicator_nonneg
     (hs : NullMeasurableSet s μ)
     (H : ∀ φ : 𝓓((⊤ : Opens E), E), (∀ y, 0 ≤ ⟪φ y, ν⟫) →
@@ -148,10 +155,12 @@ private theorem ae_mem_add_of_forall_integral_divergenceCLM_mul_indicator_nonneg
     simpa [real_inner_smul_left, inner_neg_left] using mul_nonneg (hφ y) (neg_nonneg.2 hh)
   simpa [lineDerivOp_apply, lineDeriv_neg, integral_neg] using hφh
 
-/-- **A set with a constant distributional normal is a half-space.** Let `s` be null-measurable
-with `∫_s div φ ≥ 0` for every test vector field `φ` with `⟪φ, ν⟫ ≥ 0` pointwise, as holds when
-the distributional derivative of `χ_s` is `-ν` times a positive measure. Then `s` agrees almost
-everywhere with `∅`, with the whole space, or with a half-space `{y | ⟪y, ν⟫ < c}`. -/
+/-- *A set with a constant distributional normal is a half-space.* Let {lean}`s` be null-measurable
+with $`\int_s \operatorname{div} \varphi \ge 0` for every test vector field $`\varphi` with
+$`\langle \varphi, \nu \rangle \ge 0` pointwise, as holds when the distributional derivative of
+$`\chi_s` is $`-\nu` times a positive measure. Then {lean}`s` agrees almost everywhere with
+$`\emptyset`, with the whole space, or with a half-space $`\{y \mid \langle y, \nu \rangle < c\}`.
+-/
 theorem ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonneg
     (hs : NullMeasurableSet s μ)
     (H : ∀ φ : 𝓓((⊤ : Opens E), E), (∀ y, 0 ≤ ⟪φ y, ν⟫) →
@@ -160,10 +169,10 @@ theorem ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonn
   ae_eq_setOf_inner_lt_of_forall_inner_nonpos hs fun _ hh =>
     ae_mem_add_of_forall_integral_divergenceCLM_mul_indicator_nonneg hs H hh
 
-/-- **A set with a constant outer normal is a half-space.** Let `s` have locally finite perimeter
-in the whole space, with outer normal equal to a constant vector `ν` at `|Dχ_s|`-almost every
-point. Then `s` agrees almost everywhere with `∅`, with the whole space, or with a half-space
-`{y | ⟪y, ν⟫ < c}`. -/
+/-- *A set with a constant outer normal is a half-space.* Let {lean}`s` have locally finite
+perimeter in the whole space, with outer normal equal to a constant vector {lean}`ν` at
+$`|D\chi_s|`-almost every point. Then {lean}`s` agrees almost everywhere with $`\emptyset`, with the
+whole space, or with a half-space $`\{y \mid \langle y, \nu \rangle < c\}`. -/
 theorem ae_eq_setOf_inner_lt_of_ae_outerNormal_eq
     (hu : LocallyIntegrable (s.indicator (1 : E → ℝ)) μ)
     (hfin : ∀ K, IsCompact K →

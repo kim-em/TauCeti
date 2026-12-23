@@ -17,57 +17,64 @@ import TauCeti.Analysis.Distribution.TestFunction.Hyperplane
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting by half-spaces and the perimeter of convex sets
 
-Let `μ` be a measure on a finite-dimensional real inner product space `E` (an additive Haar measure
-for the results on convex sets). The half-space and truncation results only need `μ s < ∞` for the
-set `s` being cut, not local finiteness of `μ`. This file proves that cutting a set of
-finite measure by a closed half-space does not increase its perimeter, and deduces that
-intersecting such a set with a convex set does not increase its perimeter either. In particular
-the perimeter is monotone under inclusion of convex sets: a convex set has perimeter at most that
-of any null-measurable set of finite measure containing it, and bounded convex sets have finite
+Let $`\mu` be a measure on a finite-dimensional real inner product space $`E` (an additive Haar
+measure for the results on convex sets). The half-space and truncation results only need
+$`\mu s < \infty` for the set $`s` being cut, not local finiteness of $`\mu`. This file proves that
+cutting a set of finite measure by a closed half-space does not increase its perimeter, and deduces
+that intersecting such a set with a convex set does not increase its perimeter either. In particular
+the perimeter is monotone under inclusion of convex sets: a convex set has perimeter at most that of
+any null-measurable set of finite measure containing it, and bounded convex sets have finite
 perimeter. Consequently every convex set has locally finite perimeter. Cutting by the half-spaces
 bounding large cubes also shows that a set of finite measure is the limit of bounded subsets whose
 perimeters converge to its own.
 
-Monotonicity under convex inclusion is how perimeters of convex bodies are compared. For a
-convex body `K` containing the ball `closedBall c r`, the outer parallel body
-`K + t • closedBall 0 1` lies in the dilate of `K` about `c` by `1 + t / r`, so its perimeter is at
-most `(1 + t / r) ^ (n - 1) P(K)`. This is the upper bound needed to identify the right derivative
-of the volume of outer parallel bodies with the perimeter.
+Monotonicity under convex inclusion is how perimeters of convex bodies are compared. For a convex
+body $`K` containing the ball $`\operatorname{closedBall}(c, r)`, the outer parallel body
+$`K + t \cdot \operatorname{closedBall}(0, 1)` lies in the dilate of $`K` about $`c` by
+$`1 + t / r`, so its perimeter is at most $`(1 + t / r)^{n - 1} P(K)`. This is the upper bound
+needed to identify the right derivative of the volume of outer parallel bodies with the perimeter.
 
 The half-space estimate is proved by duality, without any boundary regularity. Given an admissible
-test vector field `φ`, the field `ψ` that extends the normal component of `φ` on the hyperplane
-`{f = c}` constantly in the normal direction is divergence-free above the hyperplane, so pairing
-`s` with `φ` below the hyperplane and with `ψ` above it gives `∫_{s ∩ {f ≤ c}} div φ` up to a
-term controlled by `μ (s ∩ {f ≥ c + n})`. The glued field is not smooth, but it can be smoothed
-across a slab of width `1 / (n + 1)` because the normal components agree on the hyperplane
-(`TauCeti.ofReal_setIntegral_add_setIntegral_le_perimeter`).
+test vector field $`\varphi`, the field $`\psi` that extends the normal component of $`\varphi` on
+the hyperplane $`\{f = c\}` constantly in the normal direction is divergence-free above the
+hyperplane, so pairing $`s` with $`\varphi` below the hyperplane and with $`\psi` above it gives
+$`\int_{s \cap \{f \le c\}} \operatorname{div} \varphi` up to a term controlled by
+$`\mu(s \cap \{f \ge c + n\})`. The glued field is not smooth, but it can be smoothed across a slab
+of width $`1 / (n + 1)` because the normal components agree on the hyperplane
+({forward}`TauCeti.ofReal_setIntegral_add_setIntegral_le_perimeter`).
 
 ## Main results
 
-* `TauCeti.ofReal_setIntegral_add_setIntegral_le_perimeter`: two admissible test vector fields
-  whose normal components agree on a hyperplane can be glued along it.
-* `TauCeti.perimeter_inter_halfSpace_le`: `P(s ∩ {f ≤ c}) ≤ P(s)` for `s` of finite measure.
-* `TauCeti.perimeter_inter_biInter_halfSpace_le`: the same for finitely many half-spaces.
-* `MeasureTheory.NullMeasurableSet.exists_isBounded_perimeter_approximation`: bounded truncations
-  of a set of finite measure, with perimeters at most and converging to its perimeter.
-* `Convex.perimeter_inter_le`: `P(s ∩ C) ≤ P(s)` for `C` convex and `μ s < ∞`.
-* `Convex.perimeter_le_of_subset`: `P(K) ≤ P(L)` for `K` convex and `K ⊆ L`, `μ L < ∞`.
-* `Convex.perimeter_lt_top`: a bounded convex set has finite perimeter.
-* `Convex.perimeter_lt_top_of_isBounded_opens`: every convex set has finite perimeter in every
-  bounded open set.
-* `Convex.exists_opens_totalVariationOn_indicator_ne_top`: every bounded set lies in an open set in
-  which a given convex set has finite perimeter, the local finiteness hypothesis of the structure
-  theorems for sets of finite perimeter.
-* `Convex.locallyIntegrableOn_indicator`: the indicator of a convex set is locally integrable, the
-  integrability hypothesis of De Giorgi's structure theorem.
+* {forward}`TauCeti.ofReal_setIntegral_add_setIntegral_le_perimeter`: two admissible test vector
+  fields whose normal components agree on a hyperplane can be glued along it.
+* {forward}`TauCeti.perimeter_inter_halfSpace_le`: $`P(s \cap \{f \le c\}) \le P(s)` for $`s` of
+  finite measure.
+* {forward}`TauCeti.perimeter_inter_biInter_halfSpace_le`: the same for finitely many half-spaces.
+* {forward}`MeasureTheory.NullMeasurableSet.exists_isBounded_perimeter_approximation`: bounded
+  truncations of a set of finite measure, with perimeters at most and converging to its perimeter.
+* {forward}`Convex.perimeter_inter_le`: $`P(s \cap C) \le P(s)` for $`C` convex and
+  $`\mu s < \infty`.
+* {forward}`Convex.perimeter_le_of_subset`: $`P(K) \le P(L)` for $`K` convex and $`K \subseteq L`,
+  $`\mu L < \infty`.
+* {forward}`Convex.perimeter_lt_top`: a bounded convex set has finite perimeter.
+* {forward}`Convex.perimeter_lt_top_of_isBounded_opens`: every convex set has finite perimeter in
+  every bounded open set.
+* {forward}`Convex.exists_opens_totalVariationOn_indicator_ne_top`: every bounded set lies in an
+  open set in which a given convex set has finite perimeter, the local finiteness hypothesis of the
+  structure theorems for sets of finite perimeter.
+* {forward}`Convex.locallyIntegrableOn_indicator`: the indicator of a convex set is locally
+  integrable, the integrability hypothesis of De Giorgi's structure theorem.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapters 12 and 13.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapters 12 and 13.
 -/
 
 public section
@@ -81,10 +88,11 @@ open scoped ENNReal Distributions Topology InnerProductSpace symmDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Extending the normal component of a test vector field off a hyperplane.** For an admissible
-`φ ∈ 𝓓(E, E)` and `n : ℕ`, there is an admissible `ψ` with the same normal component `f ∘ ψ` as `φ`
-on the hyperplane `{f = c}`, whose divergence above the hyperplane is bounded by `M ‖f‖` and
-vanishes on the slab `c < f < c + n`. Here `M` bounds the derivative of the smooth transition. -/
+/-- *Extending the normal component of a test vector field off a hyperplane.* For an admissible
+$`\varphi \in \mathcal{D}(E, E)` and $`n : \mathbb{N}`, there is an admissible $`\psi` with the same
+normal component $`f \circ \psi` as {lean}`φ` on the hyperplane $`\{f = c\}`, whose divergence above
+the hyperplane is bounded by $`M \|f\|` and vanishes on the slab $`c < f < c + n`. Here {lean}`M`
+bounds the derivative of the smooth transition. -/
 private theorem exists_normal_extension (f : StrongDual ℝ E) (hf : f ≠ 0) (c : ℝ)
     {φ : 𝓓(⊤, E)} (hφ : ∀ x, ‖φ x‖ ≤ 1) {M : ℝ}
     (hM : ∀ t, ‖deriv Real.smoothTransition t‖ ≤ M) (n : ℕ) :
@@ -127,11 +135,13 @@ private theorem exists_normal_extension (f : StrongDual ℝ E) (hf : f ≠ 0) (c
 
 variable [MeasurableSpace E] {μ : Measure E} {Ω : Opens E} {s : Set E}
 
-/-- **Gluing admissible vector fields along a hyperplane.** Let `φ` and `ψ` be test vector fields
-on `Ω` with `‖φ‖, ‖ψ‖ ≤ 1` whose normal components `f ∘ φ` and `f ∘ ψ` agree on the hyperplane
-`{f = a}`. Then the field equal to `φ` on the half-space `{f ≤ a}` and to `ψ` on `{f > a}` still
-pairs with a null-measurable set `s` to at most its perimeter:
-`∫_{s ∩ {f ≤ a}} div φ + ∫_{s ∩ {f > a}} div ψ ≤ P(s; Ω)`. -/
+/-- *Gluing admissible vector fields along a hyperplane.* Let {lean}`φ` and {lean}`ψ` be test vector
+fields on {lean}`Ω` with $`\|\varphi\|, \|\psi\| \le 1` whose normal components $`f \circ \varphi`
+and $`f \circ \psi` agree on the hyperplane $`\{f = a\}`. Then the field equal to {lean}`φ` on the
+half-space $`\{f \le a\}` and to {lean}`ψ` on $`\{f > a\}` still pairs with a null-measurable set
+{lean}`s` to at most its perimeter:
+$`\int_{s \cap \{f \le a\}} \operatorname{div} \varphi + \int_{s \cap \{f > a\}} \operatorname{div} \psi \le P(s; \Omega)`.
+-/
 theorem ofReal_setIntegral_add_setIntegral_le_perimeter [OpensMeasurableSpace E]
     [IsFiniteMeasureOnCompacts μ] (f : StrongDual ℝ E) (a : ℝ) {φ ψ : 𝓓(Ω, E)}
     (hφ : ∀ x, ‖φ x‖ ≤ 1) (hψ : ∀ x, ‖ψ x‖ ≤ 1) (hφψ : ∀ x, f x = a → f (φ x) = f (ψ x))
@@ -187,7 +197,7 @@ theorem ofReal_setIntegral_add_setIntegral_le_perimeter [OpensMeasurableSpace E]
     ENNReal.ofReal (∫ x in s, divergenceCLM φ x ∂μ)) (Φ n) (hΦ n) le_rfl
 
 /-- The half-space cut for a measure that is finite on compact sets; the general case
-`TauCeti.perimeter_inter_halfSpace_le` follows by restricting to `s`. -/
+{forward}`TauCeti.perimeter_inter_halfSpace_le` follows by restricting to {lean}`s`. -/
 private theorem perimeter_inter_halfSpace_le_of_isFiniteMeasureOnCompacts [OpensMeasurableSpace E]
     [IsFiniteMeasureOnCompacts μ]
     (f : StrongDual ℝ E) (c : ℝ) (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) :
@@ -240,12 +250,12 @@ private theorem perimeter_inter_halfSpace_le_of_isFiniteMeasureOnCompacts [Opens
   refine le_of_tendsto' (ENNReal.tendsto_ofReal hlim) fun n => ?_
   exact ofReal_setIntegral_add_setIntegral_le_perimeter f c hφ (hψn n) (hφψ n) hs
 
-/-- **Cutting by a half-space does not increase the perimeter.** For a null-measurable set `s` of
-finite measure and a closed half-space `{f ≤ c}`, `P(s ∩ {f ≤ c}) ≤ P(s)`.
+/-- *Cutting by a half-space does not increase the perimeter.* For a null-measurable set {lean}`s`
+of finite measure and a closed half-space $`\{f \le c\}`, $`P(s \cap \{f \le c\}) \le P(s)`.
 
-The finiteness of `μ s` cannot be dropped: for an additive Haar measure the whole space has
-perimeter zero, while a half-space `{f ≤ c}` with `f ≠ 0` has positive perimeter (infinite in
-dimension at least two). -/
+The finiteness of {lean}`μ s` cannot be dropped: for an additive Haar measure the whole space has
+perimeter zero, while a half-space $`\{f \le c\}` with $`f \ne 0` has positive perimeter (infinite
+in dimension at least two). -/
 theorem perimeter_inter_halfSpace_le [OpensMeasurableSpace E]
     (f : StrongDual ℝ E) (c : ℝ) (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) :
     perimeter μ ⊤ (s ∩ {x | f x ≤ c}) ≤ perimeter μ ⊤ s := by
@@ -257,9 +267,9 @@ theorem perimeter_inter_halfSpace_le [OpensMeasurableSpace E]
     ← perimeter_restrict_of_subset (subset_refl s)]
   exact perimeter_inter_halfSpace_le_of_isFiniteMeasureOnCompacts f c hsν (measure_ne_top _ _)
 
-/-- **Cutting by finitely many half-spaces does not increase the perimeter.** For a
-null-measurable set `s` of finite measure and finitely many closed half-spaces `{g k ≤ c k}`,
-`k ∈ S`, the perimeter of `s ∩ ⋂ k ∈ S, {g k ≤ c k}` is at most `P(s)`. -/
+/-- *Cutting by finitely many half-spaces does not increase the perimeter.* For a null-measurable
+set {lean}`s` of finite measure and finitely many closed half-spaces $`\{g(k) \le c(k)\}`,
+$`k \in S`, the perimeter of $`s \cap \bigcap_{k \in S} \{g(k) \le c(k)\}` is at most $`P(s)`. -/
 theorem perimeter_inter_biInter_halfSpace_le [OpensMeasurableSpace E]
     {κ : Type*} (g : κ → StrongDual ℝ E)
     (c : κ → ℝ) (S : Finset κ) (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) :
@@ -280,11 +290,11 @@ theorem perimeter_inter_biInter_halfSpace_le [OpensMeasurableSpace E]
         measurableSet_le (g j).continuous.measurable measurable_const).nullMeasurableSet
     · exact measure_ne_top_of_subset inter_subset_left hμs
 
-/-- **Bounded truncation in perimeter.** A null-measurable set `s` of finite measure is the limit
-of an increasing sequence of bounded null-measurable subsets `t n ⊆ s`, converging to `s` in
-measure, whose perimeters are at most `P(s)` and converge to `P(s)`. The perimeters are
-extended-valued, so `s` may have infinite perimeter. The finiteness of `μ s` cannot be dropped,
-since bounded subsets of a set of infinite measure do not converge to it in measure. -/
+/-- *Bounded truncation in perimeter.* A null-measurable set {lean}`s` of finite measure is the
+limit of an increasing sequence of bounded null-measurable subsets $`t n \subseteq s`, converging to
+{lean}`s` in measure, whose perimeters are at most $`P(s)` and converge to $`P(s)`. The perimeters
+are extended-valued, so {lean}`s` may have infinite perimeter. The finiteness of {lean}`μ s` cannot
+be dropped, since bounded subsets of a set of infinite measure do not converge to it in measure. -/
 theorem _root_.MeasureTheory.NullMeasurableSet.exists_isBounded_perimeter_approximation
     [OpensMeasurableSpace E] (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ⊤) :
     ∃ t : ℕ → Set E, Monotone t ∧
@@ -346,11 +356,11 @@ theorem _root_.MeasureTheory.NullMeasurableSet.exists_isBounded_perimeter_approx
   rw [symmDiff_of_le (hts n)]
   exact inter_subset_left
 
-/-- **Intersecting with a convex set does not increase the perimeter.** For a convex set `C` and
-a null-measurable set `s` of finite measure, `P(s ∩ C) ≤ P(s)`.
+/-- *Intersecting with a convex set does not increase the perimeter.* For a convex set {lean}`C` and
+a null-measurable set {lean}`s` of finite measure, $`P(s \cap C) \le P(s)`.
 
-The finiteness of `μ s` cannot be dropped: the complement of a small ball has small perimeter, but
-its intersection with a large concentric ball has larger perimeter. -/
+The finiteness of {lean}`μ s` cannot be dropped: the complement of a small ball has small perimeter,
+but its intersection with a large concentric ball has larger perimeter. -/
 theorem _root_.Convex.perimeter_inter_le [BorelSpace E] [μ.IsAddHaarMeasure] {C : Set E}
     (hC : Convex ℝ C) (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) :
     perimeter μ ⊤ (s ∩ C) ≤ perimeter μ ⊤ s := by
@@ -403,19 +413,19 @@ theorem _root_.Convex.perimeter_inter_le [BorelSpace E] [μ.IsAddHaarMeasure] {C
       · exact absurd (hsDF S hy'.1) hy'.2
     _ ≤ perimeter μ ⊤ s := liminf_le_of_frequently_le' (Frequently.of_forall hFP)
 
-/-- **The perimeter is monotone under inclusion of a convex set.** If a convex set `K` is
-contained in a null-measurable set `L` of finite measure, then `P(K) ≤ P(L)`. In particular the
-perimeter is monotone on bounded convex sets.
+/-- *The perimeter is monotone under inclusion of a convex set.* If a convex set {lean}`K` is
+contained in a null-measurable set {lean}`L` of finite measure, then $`P(K) \le P(L)`. In particular
+the perimeter is monotone on bounded convex sets.
 
-The finiteness of `μ L` cannot be dropped: a half-space `{f ≤ c}` with `f ≠ 0` is convex and has
-positive perimeter (infinite in dimension at least two), while the whole space has perimeter
-zero. -/
+The finiteness of {lean}`μ L` cannot be dropped: a half-space $`\{f \le c\}` with $`f \ne 0` is
+convex and has positive perimeter (infinite in dimension at least two), while the whole space has
+perimeter zero. -/
 theorem _root_.Convex.perimeter_le_of_subset [BorelSpace E] [μ.IsAddHaarMeasure] {K L : Set E}
     (hK : Convex ℝ K) (hKL : K ⊆ L) (hL : NullMeasurableSet L μ) (hμL : μ L ≠ ∞) :
     perimeter μ ⊤ K ≤ perimeter μ ⊤ L := by
   simpa [inter_eq_right.2 hKL] using hK.perimeter_inter_le hL hμL
 
-/-- **A bounded convex set has finite perimeter.** -/
+/-- *A bounded convex set has finite perimeter.* -/
 theorem _root_.Convex.perimeter_lt_top [BorelSpace E] [μ.IsAddHaarMeasure] {K : Set E}
     (hK : Convex ℝ K) (hKb : Bornology.IsBounded K) : perimeter μ ⊤ K < ∞ := by
   obtain ⟨r, hr, hKr⟩ := hKb.subset_ball_lt 0 0
@@ -425,9 +435,9 @@ theorem _root_.Convex.perimeter_lt_top [BorelSpace E] [μ.IsAddHaarMeasure] {K :
   exact ENNReal.mul_lt_top (ENNReal.mul_lt_top (by simp) ENNReal.ofReal_lt_top)
     measure_ball_lt_top
 
-/-- Every convex set, bounded or not, has finite perimeter in every bounded open set `Ω`, since
-there it agrees with its intersection with a ball containing `Ω`, which is a bounded convex
-set. -/
+/-- Every convex set, bounded or not, has finite perimeter in every bounded open set {lean}`Ω`,
+since there it agrees with its intersection with a ball containing {lean}`Ω`, which is a bounded
+convex set. -/
 theorem _root_.Convex.perimeter_lt_top_of_isBounded_opens [BorelSpace E] [μ.IsAddHaarMeasure]
     {K : Set E} (hK : Convex ℝ K) (hΩ : Bornology.IsBounded (Ω : Set E)) : perimeter μ Ω K < ∞ := by
   obtain ⟨r, hΩr⟩ := hΩ.subset_ball 0
@@ -438,8 +448,9 @@ theorem _root_.Convex.perimeter_lt_top_of_isBounded_opens [BorelSpace E] [μ.IsA
     _ < ∞ :=
       (hK.inter (convex_ball 0 r)).perimeter_lt_top (isBounded_ball.subset inter_subset_right)
 
-/-- **Convex sets have locally finite perimeter.** Every bounded set `C` lies in an open set `U` in
-which a convex set `K` has finite perimeter, `totalVariationOn μ U (K.indicator 1) ≠ ∞`. -/
+/-- *Convex sets have locally finite perimeter.* Every bounded set {lean}`C` lies in an open set
+$`U` in which a convex set {lean}`K` has finite perimeter,
+{name}`totalVariationOn` {lean}`μ` $`U` ({lean}`K.indicator (1 : E → ℝ)`) $`\ne \infty`. -/
 theorem _root_.Convex.exists_opens_totalVariationOn_indicator_ne_top [BorelSpace E]
     [μ.IsAddHaarMeasure] {K C : Set E} (hK : Convex ℝ K) (hC : Bornology.IsBounded C) :
     ∃ U : Opens E, C ⊆ (U : Set E) ∧ totalVariationOn μ U (K.indicator 1) ≠ ∞ := by

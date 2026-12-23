@@ -12,10 +12,12 @@ import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Intertwiner
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.PeakFunction
 
+set_option doc.verso true
+
 /-!
 # Multiplier-valued covariant homomorphisms and their integrated forms
 
-A *covariant multiplier homomorphism* of `(A, G, α)` into a C⋆-algebra `B` consists of
+A _covariant multiplier homomorphism_ of `(A, G, α)` into a C⋆-algebra `B` consists of
 `π : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` and `u : G →* unitary 𝓜(ℂ, B)` with norm-continuous `r ↦ u_r b` and
 `u_r π(a) = π(α_r(a)) u_r`; on a topological group `r ↦ b u_r` follows by taking adjoints.
 For a measure `μ` finite on compacts, `f : C_c(G, A)` integrates strictly to `integratedMultiplier`
@@ -27,7 +29,7 @@ and `norm_integratedStarAlgHom_le_fullSeminorm`, while peak functions yield
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Propositions 2.39–2.40 and Theorem 2.61.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Propositions 2.39–2.40 and Theorem 2.61.
 -/
 
 public section
@@ -44,14 +46,14 @@ section Basic
 variable {G A B C : Type*} [Group G] [TopologicalSpace G]
   [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B] [NonUnitalCStarAlgebra C]
 
-/-- A covariant homomorphism from `(A, G, α)` into `𝓜(ℂ, B)` for a possibly nonunital C⋆-algebra
-`B`, without bundling coefficient nondegeneracy. -/
+/-- A covariant homomorphism from $`(A, G, \alpha)` into $`\mathcal{M}(\mathbb{C}, B)` for a
+possibly nonunital C⋆-algebra {lean}`B`, without bundling coefficient nondegeneracy. -/
 structure CovariantMultiplierHom (α : CStarAction G A) (B : Type*) [NonUnitalCStarAlgebra B] where
-  /-- The coefficient ⋆-homomorphism into `𝓜(ℂ, B)`. -/
+  /-- The coefficient ⋆-homomorphism into $`\mathcal{M}(\mathbb{C}, B)`. -/
   coefficient : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)
-  /-- The group homomorphism into the unitary group of `𝓜(ℂ, B)`. -/
+  /-- The group homomorphism into the unitary group of $`\mathcal{M}(\mathbb{C}, B)`. -/
   group : G →* unitary 𝓜(ℂ, B)
-  /-- Strict left continuity of the group homomorphism: `r ↦ u_r b` is norm continuous. -/
+  /-- Strict left continuity of the group homomorphism: $`r \mapsto u_r b` is norm continuous. -/
   continuous_group_fst (b : B) : Continuous fun r => (group r : 𝓜(ℂ, B)).fst b
   /-- Covariance of the coefficient and group multiplier maps. -/
   covariance (r : G) (a : A) :
@@ -68,7 +70,7 @@ theorem ext {M N : CovariantMultiplierHom α B}
   rcases M, N, hπ, hu with ⟨⟨_, _, _, _⟩, ⟨_, _, _, _⟩, rfl, rfl⟩
   rfl
 
-/-- Covariance as an equality in `𝓜(ℂ, B)`. -/
+/-- Covariance as an equality in $`\mathcal{M}(\mathbb{C}, B)`. -/
 @[simp]
 theorem group_mul_coefficient (M : CovariantMultiplierHom α B) (r : G) (a : A) :
     (M.group r : 𝓜(ℂ, B)) * M.coefficient a = M.coefficient (α r a) * M.group r :=
@@ -79,13 +81,13 @@ theorem coefficient_mul_group (M : CovariantMultiplierHom α B) (r : G) (a : A) 
     M.coefficient a * (M.group r : 𝓜(ℂ, B)) = (M.group r : 𝓜(ℂ, B)) * M.coefficient (α r⁻¹ a) := by
   simp
 
-/-- Conjugation by `M.group r` implements the action `α r` on coefficients. -/
+/-- Conjugation by {lean}`M.group r` implements the action {lean}`α r` on coefficients. -/
 theorem coefficient_action (M : CovariantMultiplierHom α B) (r : G) (a : A) :
     M.coefficient (α r a) = (M.group r : 𝓜(ℂ, B)) * M.coefficient a * (M.group r⁻¹ : 𝓜(ℂ, B)) := by
   rw [M.group_mul_coefficient, mul_assoc, ← Submonoid.coe_mul, ← map_mul, mul_inv_cancel, map_one,
     OneMemClass.coe_one, mul_one]
 
-/-- On a topological group, `r ↦ (M.group r : 𝓜(ℂ, B)).snd b` is norm continuous. -/
+/-- On a topological group, {lean}`fun r ↦ (M.group r : 𝓜(ℂ, B)).snd b` is norm continuous. -/
 theorem continuous_group_snd [IsTopologicalGroup G] (M : CovariantMultiplierHom α B) (b : B) :
     Continuous fun r => (M.group r : 𝓜(ℂ, B)).snd b := by
   refine ((M.continuous_group_fst (star b)).comp continuous_inv).star.congr fun r => ?_
@@ -93,7 +95,8 @@ theorem continuous_group_snd [IsTopologicalGroup G] (M : CovariantMultiplierHom 
   rw [map_inv, ← Unitary.star_eq_inv, Unitary.coe_star, DoubleCentralizer.star_fst, star_star,
     star_star]
 
-/-- Compose `M` with `ρ.multiplierExtension hρ` to obtain a `CovariantRepresentation`. -/
+/-- Compose {lean}`M` with {lean}`ρ.multiplierExtension hρ` to obtain a
+{name}`CovariantRepresentation`. -/
 def toCovariantRepresentation (M : CovariantMultiplierHom α B) {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hρ : ρ.IsNondegenerate) : CovariantRepresentation α H where
@@ -122,7 +125,7 @@ theorem toCovariantRepresentation_group_apply (M : CovariantMultiplierHom α B) 
     {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hρ : ρ.IsNondegenerate) (r : G) :
     (M.toCovariantRepresentation hρ).group r = ρ.multiplierExtension hρ (M.group r) := (rfl)
 
-/-- Push `M` forward along a nondegenerate `ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)`. -/
+/-- Push {lean}`M` forward along a nondegenerate {lean}`ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)`. -/
 def map (M : CovariantMultiplierHom α B) {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)}
     (hψ : ψ.IsMultiplierNondegenerate) : CovariantMultiplierHom α C where
   coefficient := (ψ.extendToMultiplier hψ).toNonUnitalStarAlgHom.comp M.coefficient
@@ -145,7 +148,7 @@ theorem coe_map_group (M : CovariantMultiplierHom α B) {ψ : B →⋆ₙₐ[ℂ
     (hψ : ψ.IsMultiplierNondegenerate) (r : G) :
     ((M.map hψ).group r : 𝓜(ℂ, C)) = ψ.extendToMultiplier hψ (M.group r) := (rfl)
 
-/-- Pushing forward along the canonical inclusion `B →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` recovers `M`. -/
+/-- Pushing forward along the canonical inclusion {lean}`B →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` recovers {lean}`M`. -/
 @[simp]
 theorem map_coeHom (M : CovariantMultiplierHom α B)
     (h : (DoubleCentralizer.coeHom (𝕜 := ℂ) : B →⋆ₙₐ[ℂ] 𝓜(ℂ, B)).IsMultiplierNondegenerate) :
@@ -162,7 +165,8 @@ theorem map_map {D : Type*} [NonUnitalCStarAlgebra D] (M : CovariantMultiplierHo
   exact ext (NonUnitalStarAlgHom.ext fun _ => DFunLike.congr_fun h _)
     (MonoidHom.ext fun _ => Subtype.ext <| DFunLike.congr_fun h _)
 
-/-- Pushforward along `ψ` followed by `π` agrees with applying `(π.multiplierExtension hπ) ∘ ψ`. -/
+/-- Pushforward along {lean}`ψ` followed by {lean}`π` agrees with applying
+{lean}`(π.multiplierExtension hπ) ∘ ψ`. -/
 @[simp]
 theorem toCovariantRepresentation_map (M : CovariantMultiplierHom α B) {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)}
     (hψ : ψ.IsMultiplierNondegenerate) {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -190,7 +194,7 @@ theorem comap_coefficient {A' : Type*} [NonUnitalCStarAlgebra A'] {α' : CStarAc
 theorem comap_group {A' : Type*} [NonUnitalCStarAlgebra A'] {α' : CStarAction G A'}
     (M : CovariantMultiplierHom α B) (φ : Hom α' α) : (M.comap φ).group = M.group := (rfl)
 
-/-- Pullback along the identity equivariant homomorphism recovers `M`. -/
+/-- Pullback along the identity equivariant homomorphism recovers {lean}`M`. -/
 @[simp]
 theorem comap_id (M : CovariantMultiplierHom α B) : M.comap (Hom.id α) = M :=
   ext (NonUnitalStarAlgHom.ext fun _ => by simp) rfl
@@ -203,7 +207,7 @@ theorem comap_comp {A' A'' : Type*} [NonUnitalCStarAlgebra A'] [NonUnitalCStarAl
     (M.comap φ).comap θ = M.comap (φ.comp θ) :=
   ext (NonUnitalStarAlgHom.ext fun _ => by simp) rfl
 
-/-- Pushforward along `ψ` commutes with pullback along `φ`. -/
+/-- Pushforward along {lean}`ψ` commutes with pullback along {lean}`φ`. -/
 theorem map_comap {A' : Type*} [NonUnitalCStarAlgebra A'] {α' : CStarAction G A'}
     (M : CovariantMultiplierHom α B) (φ : Hom α' α) {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)}
     (hψ : ψ.IsMultiplierNondegenerate) :
@@ -221,7 +225,7 @@ end CovariantMultiplierHom
 
 end Basic
 
-/-! ### Strict Bochner integration of covariant multiplier homomorphisms -/
+/-! # Strict Bochner integration of covariant multiplier homomorphisms -/
 
 namespace CovariantMultiplierHom
 
@@ -235,7 +239,8 @@ section Integrand
 
 variable (M : CovariantMultiplierHom α B)
 
-/-- The left centralizer integrand `r ↦ (π(f r) u_r).fst b` is norm continuous in `B`. -/
+/-- The left centralizer integrand $`r \mapsto \operatorname{fst}(\pi(f(r))\, u_r)(b)` is norm
+continuous in {lean}`B`. -/
 @[fun_prop]
 theorem continuous_integrand_fst (f : C_c(G, A)) (b : B) :
     Continuous fun r => (M.coefficient (f r) * M.group r).fst b := by
@@ -243,7 +248,8 @@ theorem continuous_integrand_fst (f : C_c(G, A)) (b : B) :
   exact ((DoubleCentralizer.continuous_toProd.fst.comp
     ((map_continuous M.coefficient).comp f.continuous))).clm_apply (M.continuous_group_fst b)
 
-/-- The right centralizer integrand `r ↦ (π(f r) u_r).snd b` is norm continuous in `B`. -/
+/-- The right centralizer integrand $`r \mapsto \operatorname{snd}(\pi(f(r))\, u_r)(b)` is norm
+continuous in {lean}`B`. -/
 @[fun_prop]
 theorem continuous_integrand_snd [IsTopologicalGroup G] (f : C_c(G, A)) (b : B) :
     Continuous fun r => (M.coefficient (f r) * M.group r).snd b := by
@@ -251,12 +257,12 @@ theorem continuous_integrand_snd [IsTopologicalGroup G] (f : C_c(G, A)) (b : B) 
   exact ((DoubleCentralizer.continuous_toProd.snd.comp ((map_continuous M.coefficient).comp
     (α.continuous_apply continuous_inv f.continuous)))).clm_apply (M.continuous_group_snd b)
 
-/-- The left centralizer integrand vanishes outside the support of `f`. -/
+/-- The left centralizer integrand vanishes outside the support of {lean}`f`. -/
 theorem hasCompactSupport_integrand_fst (f : C_c(G, A)) (b : B) :
     HasCompactSupport fun r => (M.coefficient (f r) * M.group r).fst b :=
   f.hasCompactSupport.mono fun _ hg hzero => hg (by simp [hzero])
 
-/-- The right centralizer integrand vanishes outside the support of `f`. -/
+/-- The right centralizer integrand vanishes outside the support of {lean}`f`. -/
 theorem hasCompactSupport_integrand_snd (f : C_c(G, A)) (b : B) :
     HasCompactSupport fun r => (M.coefficient (f r) * M.group r).snd b :=
   f.hasCompactSupport.mono fun _ hg hzero => hg (by simp [hzero])
@@ -315,7 +321,7 @@ private def integratedSnd (f : C_c(G, A)) : B →L[ℂ] B :=
       map_smul' z _ := by simpa using integral_smul z _ }
     (∫ r, ‖f r‖ ∂μ) (M.norm_integral_clm_le μ (·.snd) DoubleCentralizer.norm_snd f)
 
-/-- The strict Bochner integrated form of a covariant multiplier homomorphism on `C_c(G, A)`. -/
+/-- The strict Bochner integrated form of a covariant multiplier homomorphism on $`C_c(G, A)`. -/
 def integratedMultiplier : C_c(G, A) →ₗ[ℂ] 𝓜(ℂ, B) where
   toFun f :=
     { toProd := (M.integratedFst μ f, M.integratedSnd μ f)
@@ -337,24 +343,26 @@ def integratedMultiplier : C_c(G, A) →ₗ[ℂ] 𝓜(ℂ, B) where
     simpa [integratedFst, smul_mul_assoc] using
       integral_smul z fun r => (M.coefficient (f r) * M.group r).fst b
 
-/-- Left action of the integrated multiplier as a Bochner integral in `B`. -/
+/-- Left action of the integrated multiplier as a Bochner integral in {lean}`B`. -/
 @[simp]
 theorem integratedMultiplier_fst_apply (f : C_c(G, A)) (b : B) :
     (M.integratedMultiplier μ f).fst b = ∫ r, (M.coefficient (f r) * M.group r).fst b ∂μ := (rfl)
 
-/-- Right action of the integrated multiplier as a Bochner integral in `B`. -/
+/-- Right action of the integrated multiplier as a Bochner integral in {lean}`B`. -/
 @[simp]
 theorem integratedMultiplier_snd_apply (f : C_c(G, A)) (b : B) :
     (M.integratedMultiplier μ f).snd b = ∫ r, (M.coefficient (f r) * M.group r).snd b ∂μ := (rfl)
 
-/-- The integrated multiplier is bounded in norm by the L¹ norm of `f`. -/
+/-- The integrated multiplier is bounded in norm by the L¹ norm of {lean}`f`. -/
 theorem norm_integratedMultiplier_le (f : C_c(G, A)) :
     ‖M.integratedMultiplier μ f‖ ≤ ∫ r, ‖f r‖ ∂μ :=
   (DoubleCentralizer.norm_fst _).symm.trans_le <|
     LinearMap.mkContinuous_norm_le _ (integral_nonneg fun _ => norm_nonneg _)
       (M.norm_integral_clm_le μ (·.fst) DoubleCentralizer.norm_fst f)
 
-/-- `ρ.multiplierExtension hρ` maps `M.integratedMultiplier μ f` to `integratedOperator`. -/
+/-- {lean}`ρ.multiplierExtension hρ` maps {lean}`M.integratedMultiplier μ f` to
+{name (full := TauCeti.CStarAction.CovariantRepresentation.integratedOperator)}`integratedOperator`.
+-/
 @[simp]
 theorem multiplierExtension_integratedMultiplier {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
@@ -372,7 +380,7 @@ theorem multiplierExtension_integratedMultiplier {H : Type*} [NormedAddCommGroup
   exact integral_congr_ae <| .of_forall fun r => by
     simp [DoubleCentralizer.mul_fst, mul_apply_eq_comp]
 
-/-- Pushforward along `ψ` commutes with strict Bochner integration. -/
+/-- Pushforward along {lean}`ψ` commutes with strict Bochner integration. -/
 @[simp]
 theorem extendToMultiplier_integratedMultiplier {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)}
     (hψ : ψ.IsMultiplierNondegenerate) (f : C_c(G, A)) :
@@ -392,7 +400,8 @@ theorem integratedMultiplier_comap [LocallyCompactSpace G] {A' : Type*}
   DoubleCentralizer.eq_iff_forall_multiplierExtension_eq.2 fun _ _ _ _ ρ hρ => by
     simpa using (M.toCovariantRepresentation hρ).integratedOperator_comap φ μ f
 
-/-- Left multiplication of `f` by `a : A` becomes left multiplication by `M.coefficient a`. -/
+/-- Left multiplication of {lean}`f` by $`a : A` becomes left multiplication by
+{lean}`M.coefficient a`. -/
 @[simp]
 theorem integratedMultiplier_smul (a : A) (f : C_c(G, A)) :
     M.integratedMultiplier μ (a • f) = M.coefficient a * M.integratedMultiplier μ f :=
@@ -409,7 +418,7 @@ theorem integratedMultiplier_convolution (f g : C_c(G, A)) :
       M.integratedMultiplier μ f * M.integratedMultiplier μ g :=
   DoubleCentralizer.eq_iff_forall_multiplierExtension_eq.2 fun _ _ _ _ _ _ => by simp
 
-/-- Twisted left translation on `C_c(G, A)` becomes left multiplication by `M.group r`. -/
+/-- Twisted left translation on $`C_c(G, A)` becomes left multiplication by {lean}`M.group r`. -/
 @[simp]
 theorem integratedMultiplier_translate (r : G) (f : C_c(G, A)) :
     M.integratedMultiplier μ (α.translate r f) =
@@ -422,8 +431,9 @@ section PeakApproximation
 
 variable [LocallyCompactSpace G] [R1Space G] [μ.IsOpenPosMeasure]
 
-/-- Peak-function approximation at `r₀ : G`: `(M.coefficient a * M.group r₀).fst b` can be
-approximated within `ε > 0` by `(M.integratedMultiplier μ f).fst b`. -/
+/-- Peak-function approximation at $`r_0 : G`: {lean}`(M.coefficient a * M.group r₀).fst b` can be
+approximated within $`\varepsilon > 0` by
+$`\operatorname{fst}(\operatorname{integratedMultiplier}(M, \mu, f))(b)`. -/
 theorem exists_norm_integratedMultiplier_fst_sub_le (r₀ : G) (a : A) (b : B) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ f : C_c(G, A),
@@ -444,7 +454,8 @@ theorem exists_norm_integratedMultiplier_fst_sub_le (r₀ : G) (a : A) (b : B) {
     simp [ψ]
   exact ⟨f, hf_int ▸ φ.norm_integral_smul_sub_le hφ0 hφ1 hψ fun r hr => hφU hr⟩
 
-/-- `M.integratedMultiplier μ` spans the same closed essential subspace of `B` as `M.coefficient`.
+/-- {lean}`M.integratedMultiplier μ` spans the same closed essential subspace of {lean}`B` as
+{lean}`M.coefficient`.
 -/
 theorem topologicalClosure_span_integratedMultiplier :
     (Submodule.span ℂ
@@ -476,7 +487,7 @@ theorem topologicalClosure_span_integratedMultiplier :
     rw [dist_comm, dist_eq_norm]
     exact hf.trans_lt (half_lt_self hε)
 
-/-- Multiplier nondegeneracy is preserved and reflected by `M.integratedMultiplier μ`. -/
+/-- Multiplier nondegeneracy is preserved and reflected by {lean}`M.integratedMultiplier μ`. -/
 theorem dense_span_integratedMultiplier_iff :
     Dense (Submodule.span ℂ
       (⋃ f : C_c(G, A), Set.range (M.integratedMultiplier μ f).fst) : Set B) ↔
@@ -494,7 +505,8 @@ variable [IsTopologicalGroup G] [LocallyCompactSpace G] [OpensMeasurableSpace G]
   [MeasurableMul G] {M N : CovariantMultiplierHom α B}
   (μ : Measure G) [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant] [μ.IsOpenPosMeasure]
 
-/-- Nondegenerate covariant multiplier homomorphisms are determined by `integratedMultiplier`. -/
+/-- Nondegenerate covariant multiplier homomorphisms are determined by {name}`integratedMultiplier`.
+-/
 theorem eq_of_integratedMultiplier_eq (hM : M.coefficient.IsMultiplierNondegenerate)
     (h : ∀ f : C_c(G, A), M.integratedMultiplier μ f = N.integratedMultiplier μ f) :
     M = N := by
@@ -518,13 +530,15 @@ variable [IsTopologicalGroup G] [LocallyCompactSpace G] [BorelSpace G]
   (M : CovariantMultiplierHom α B)
   (μ : Measure G) [μ.IsHaarMeasure]
 
-/-- Under a left Haar measure, `integratedMultiplier` maps `twistedInvolution` to `star`. -/
+/-- Under a left Haar measure, {name}`integratedMultiplier` maps {name}`twistedInvolution` to
+{name}`star`. -/
 @[simp]
 theorem integratedMultiplier_twistedInvolution (f : C_c(G, A)) :
     M.integratedMultiplier μ (α.twistedInvolution f) = star (M.integratedMultiplier μ f) :=
   DoubleCentralizer.eq_iff_forall_multiplierExtension_eq.2 fun _ _ _ _ _ _ => by simp [map_star]
 
-/-- The strict integrated form of `M` as a ⋆-homomorphism on `ConvolutionAlgebra α μ`. -/
+/-- The strict integrated form of {lean}`M` as a ⋆-homomorphism on {lean}`ConvolutionAlgebra α μ`.
+-/
 def integratedStarAlgHom : ConvolutionAlgebra α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B) where
   toFun f := M.integratedMultiplier μ f.ofConv
   map_zero' := by simp
@@ -543,12 +557,13 @@ theorem multiplierExtension_integratedStarAlgHom {H : Type*} [NormedAddCommGroup
     ρ.multiplierExtension hρ (M.integratedStarAlgHom μ f) =
       (M.toCovariantRepresentation hρ).integratedStarAlgHom μ f := by simp
 
-/-- The integrated ⋆-homomorphism is contractive for the L¹ norm on `ConvolutionAlgebra α μ`. -/
+/-- The integrated ⋆-homomorphism is contractive for the L¹ norm on {lean}`ConvolutionAlgebra α μ`.
+-/
 theorem norm_integratedStarAlgHom_le_norm (f : ConvolutionAlgebra α μ) :
     ‖M.integratedStarAlgHom μ f‖ ≤ ‖f‖ := by
   simpa [ConvolutionAlgebra.norm_eq_integral_norm] using M.norm_integratedMultiplier_le μ f.ofConv
 
-/-- `M.integratedStarAlgHom μ` is bounded by `ConvolutionAlgebra.fullSeminorm`. -/
+/-- {lean}`M.integratedStarAlgHom μ` is bounded by {name}`ConvolutionAlgebra.fullSeminorm`. -/
 theorem norm_integratedStarAlgHom_le_fullSeminorm (f : ConvolutionAlgebra α μ) :
     ‖M.integratedStarAlgHom μ f‖ ≤ ConvolutionAlgebra.fullSeminorm α μ f :=
   DoubleCentralizer.norm_le_iff_forall_isNondegenerate.2 fun _ _ _ _ _ hρ =>
@@ -561,14 +576,16 @@ theorem extendToMultiplier_integratedStarAlgHom {ψ : B →⋆ₙₐ[ℂ] 𝓜(�
     ψ.extendToMultiplier hψ (M.integratedStarAlgHom μ f) =
       (M.map hψ).integratedStarAlgHom μ f := by simp
 
-/-- Pullback along an equivariant map composes `integratedStarAlgHom` with `φ.convolutionMap μ`. -/
+/-- Pullback along an equivariant map composes {name}`integratedStarAlgHom` with
+{lean}`φ.convolutionMap μ`. -/
 @[simp]
 theorem integratedStarAlgHom_comap {A' : Type*} [NonUnitalCStarAlgebra A'] {α' : CStarAction G A'}
     (φ : Hom α' α) :
     (M.comap φ).integratedStarAlgHom μ = (M.integratedStarAlgHom μ).comp (φ.convolutionMap μ) :=
   NonUnitalStarAlgHom.ext fun _ => by simp
 
-/-- Nondegenerate covariant multiplier homomorphisms are determined by `integratedStarAlgHom`. -/
+/-- Nondegenerate covariant multiplier homomorphisms are determined by {name}`integratedStarAlgHom`.
+-/
 theorem eq_of_integratedStarAlgHom_eq {N : CovariantMultiplierHom α B}
     (hM : M.coefficient.IsMultiplierNondegenerate)
     (h : M.integratedStarAlgHom μ = N.integratedStarAlgHom μ) : M = N :=

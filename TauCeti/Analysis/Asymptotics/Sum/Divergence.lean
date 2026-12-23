@@ -9,38 +9,47 @@ public import Mathlib.Analysis.Normed.Group.Defs
 import Mathlib.Analysis.Normed.Group.Bounded
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm divergence of partial sums of rapidly growing sequences
 
-For any sequence `f : ℕ → R` in a preordered, not necessarily associative ring with monotone
-addition satisfying `c * f k ≤ f (k + 1)` on `Finset.Ico M m` (`M ≤ m`), telescoping gives the
-finite-horizon bound `(c - 1) * ∑ j ∈ Finset.Ico M m, f j + f M ≤ f m`
-(`TauCeti.sub_one_mul_sum_Ico_add_le_of_mul_le`). In a seminormed additive group `E`, combining this
-with the triangle inequality when `1 ≤ c`, `M ≤ m`, and `c * ‖u k‖ ≤ ‖u (k + 1)‖` on
-`Finset.Ico M m` yields
-`(c - 2) * ‖u m‖ + ‖u M‖ ≤ (c - 1) * ‖∑ j ∈ Finset.Ico M (m + 1), u j‖`.
+For any sequence $`f : \mathbb{N} \to R` in a preordered, not necessarily associative ring with
+monotone addition satisfying $`c \cdot f(k) \le f(k + 1)` on $`\operatorname{Ico}(M, m)`
+($`M \le m`), telescoping gives the finite-horizon bound
+$`(c - 1) \sum_{j \in \operatorname{Ico}(M, m)} f(j) + f(M) \le f(m)`
+({name}`TauCeti.sub_one_mul_sum_Ico_add_le_of_mul_le`). In a seminormed additive group $`E`,
+combining this with the triangle inequality when $`1 \le c`, $`M \le m`, and
+$`c \cdot \|u(k)\| \le \|u(k + 1)\|` on $`\operatorname{Ico}(M, m)` yields
+$`(c - 2) \|u(m)\| + \|u(M)\| \le (c - 1) \left\|\sum_{j \in \operatorname{Ico}(M, m + 1)} u(j)\right\|`.
 
-Norm divergence of partial sums over `Finset.Ico N n` does not depend on the starting index `N`
-(`TauCeti.tendsto_norm_sum_Ico_atTop_iff`). At `c = 2` (with `M ≤ m`), the bound specializes to
-`‖u M‖ ≤ ‖∑ j ∈ Finset.Ico M (m + 1), u j‖`. Thus if a sequence `u : ℕ → E` grows by at least a
-factor of `c ≥ 2` from each index to the next (`c * ‖u m‖ ≤ ‖u (m + 1)‖` eventually) and has norms
-that do not vanish eventually (`∃ᶠ m in atTop, 0 < ‖u m‖`), then the norms of the partial sums
-`∑ m ∈ Finset.Ico N n, u m` tend to `+∞` as `n → ∞` for every starting index `N`.
+Norm divergence of partial sums over $`\operatorname{Ico}(N, n)` does not depend on the starting
+index $`N` ({forward}`TauCeti.tendsto_norm_sum_Ico_atTop_iff`). At $`c = 2` (with $`M \le m`), the
+bound specializes to
+$`\|u(M)\| \le \left\|\sum_{j \in \operatorname{Ico}(M, m + 1)} u(j)\right\|`. Thus if a sequence
+$`u : \mathbb{N} \to E` grows by at least a factor of $`c \ge 2` from each index to the next
+($`c \cdot \|u(m)\| \le \|u(m + 1)\|` eventually) and has norms that do not vanish eventually
+($`\exists^{f}\, m \in \operatorname{atTop},\ 0 < \|u(m)\|`), then the norms of the partial sums
+$`\sum_{m \in \operatorname{Ico}(N, n)} u(m)` tend to $`+\infty` as $`n \to \infty` for every
+starting index $`N`.
 
 In continued-fraction theory, this is the criterion by which geometric growth (with ratio at least
-`2`) of the reduction-of-order summands implies divergence of the reduction-of-order series in
+$`2`) of the reduction-of-order summands implies divergence of the reduction-of-order series in
 Pincherle's theorem.
 
 ## Main results
 
-* `TauCeti.sub_two_mul_norm_add_norm_le_sub_one_mul_norm_sum_Ico_succ_of_mul_norm_le`: if `1 ≤ c`
-  and `c * ‖u k‖ ≤ ‖u (k + 1)‖` for `k ∈ Finset.Ico M m` (`M ≤ m`), then
-  `(c - 2) * ‖u m‖ + ‖u M‖ ≤ (c - 1) * ‖∑ j ∈ Finset.Ico M (m + 1), u j‖`.
-* `TauCeti.tendsto_norm_sum_Ico_atTop_iff`: divergence in norm of partial sums
-  `∑ m ∈ Finset.Ico N n, T m` does not depend on the starting index `N`.
-* `TauCeti.tendsto_norm_sum_Ico_atTop_of_mul_norm_le`: if `2 ≤ c`, `c * ‖u m‖ ≤ ‖u (m + 1)‖`
-  eventually, and `0 < ‖u m‖` frequently, then `‖∑ m ∈ Finset.Ico N n, u m‖ → ∞`.
+* {forward}`TauCeti.sub_two_mul_norm_add_norm_le_sub_one_mul_norm_sum_Ico_succ_of_mul_norm_le`: if
+  $`1 \le c` and $`c \cdot \|u(k)\| \le \|u(k + 1)\|` for $`k \in \operatorname{Ico}(M, m)`
+  ($`M \le m`), then
+  $`(c - 2) \|u(m)\| + \|u(M)\| \le (c - 1) \left\|\sum_{j \in \operatorname{Ico}(M, m + 1)} u(j)\right\|`.
+* {forward}`TauCeti.tendsto_norm_sum_Ico_atTop_iff`: divergence in norm of partial sums
+  $`\sum_{m \in \operatorname{Ico}(N, n)} T(m)` does not depend on the starting index $`N`.
+* {forward}`TauCeti.tendsto_norm_sum_Ico_atTop_of_mul_norm_le`: if $`2 \le c`,
+  $`c \cdot \|u(m)\| \le \|u(m + 1)\|` eventually, and $`0 < \|u m\|` frequently, then
+  $`\left\|\sum_{m \in \operatorname{Ico}(N, n)} u(m)\right\| \to \infty`.
 -/
 
 public section
@@ -49,10 +58,10 @@ open Filter Finset
 
 namespace TauCeti
 
-/-- Along a sequence in a seminormed additive group satisfying `c * ‖u k‖ ≤ ‖u (k + 1)‖` for
-`k ∈ Ico M m` (`1 ≤ c`, `M ≤ m`),
-`(c - 2) * ‖u m‖ + ‖u M‖ ≤ (c - 1) * ‖∑ j ∈ Ico M (m + 1), u j‖`.
-At `c = 2` this specializes to `‖u M‖ ≤ ‖∑ j ∈ Ico M (m + 1), u j‖`. -/
+/-- Along a sequence in a seminormed additive group satisfying $`c \cdot \|u(k)\| \le \|u(k + 1)\|`
+for $`k \in \operatorname{Ico}(M, m)` ($`1 \le c`, $`M \le m`),
+{lean}`(c - 2) * ‖u m‖ + ‖u M‖ ≤ (c - 1) * ‖∑ j ∈ Ico M (m + 1), u j‖`. At $`c = 2` this specializes
+to {lean}`‖u M‖ ≤ ‖∑ j ∈ Ico M (m + 1), u j‖`. -/
 theorem sub_two_mul_norm_add_norm_le_sub_one_mul_norm_sum_Ico_succ_of_mul_norm_le
     {E : Type*} [SeminormedAddCommGroup E] {u : ℕ → E} {c : ℝ} (hc : 1 ≤ c)
     {M m : ℕ} (hm : M ≤ m) (hstep : ∀ k ∈ Ico M m, c * ‖u k‖ ≤ ‖u (k + 1)‖) :
@@ -72,8 +81,8 @@ theorem sub_two_mul_norm_add_norm_le_sub_one_mul_norm_sum_Ico_succ_of_mul_norm_l
         exact mul_le_mul_of_nonneg_left htri (sub_nonneg.2 hc)
     _ = (c - 1) * ‖∑ j ∈ Ico M (m + 1), u j‖ := by ring
 
-/-- Divergence in norm of partial sums `∑ m ∈ Ico N n, T m` does not depend on the starting index
-`N`. -/
+/-- Divergence in norm of partial sums $`\sum_{m \in \operatorname{Ico}(N, n)} T(m)` does not depend
+on the starting index {lean}`N`. -/
 theorem tendsto_norm_sum_Ico_atTop_iff {E : Type*} [SeminormedAddCommGroup E] {T : ℕ → E}
     (N M : ℕ) :
     Tendsto (fun n => ‖∑ m ∈ Ico N n, T m‖) atTop atTop ↔
@@ -94,8 +103,9 @@ theorem tendsto_norm_sum_Ico_atTop_iff {E : Type*} [SeminormedAddCommGroup E] {T
     rw [dist_eq_norm, hdiff]
   exact ⟨hmp N M, hmp M N⟩
 
-/-- If `2 ≤ c`, `c * ‖u m‖ ≤ ‖u (m + 1)‖` eventually, and `0 < ‖u m‖` frequently, then the norms
-of the partial sums `∑ m ∈ Ico N n, u m` tend to `+∞` for every starting index `N`. -/
+/-- If $`2 \le c`, $`c \cdot \|u(m)\| \le \|u(m + 1)\|` eventually, and $`0 < \|u m\|` frequently,
+then the norms of the partial sums $`\sum_{m \in \operatorname{Ico}(N, n)} u(m)` tend to $`+\infty`
+for every starting index {lean}`N`. -/
 theorem tendsto_norm_sum_Ico_atTop_of_mul_norm_le {E : Type*} [SeminormedAddCommGroup E]
     {u : ℕ → E} {c : ℝ} (hc : 2 ≤ c)
     (hstep : ∀ᶠ m in atTop, c * ‖u m‖ ≤ ‖u (m + 1)‖)

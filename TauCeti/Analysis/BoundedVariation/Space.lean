@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.TotalVariation
 
+set_option doc.verso true
+
 /-!
 # The Banach space of functions of bounded variation
 
-`TauCeti.MemBV μ Ω u` means that `u` is integrable on `Ω` and its variational total
-variation is finite. `TauCeti.BV μ Ω` is the corresponding space of almost-everywhere
-classes, with norm `‖u‖₁ + |Du|(Ω)`. It is built from Mathlib's `L¹` space, so equality
-is equality almost everywhere on the domain, rather than equality of representatives.
+{forward_lean}`TauCeti.MemBV μ Ω u` means that $`u` is integrable on $`\Omega` and its variational
+total variation is finite. {forward_lean}`TauCeti.BV μ Ω` is the corresponding space of
+almost-everywhere classes, with norm $`\|u\|_1 + |Du|(\Omega)`. It is built from Mathlib's $`L^1`
+space, so equality is equality almost everywhere on the domain, rather than equality of
+representatives.
 
-The BV norm is complete, and the inclusion into `L¹` is a continuous injective linear map.
+The BV norm is complete, and the inclusion into $`L^1` is a continuous injective linear map.
 The domain and measure are parameters; total variation is defined by duality relative to
 this measure. For additive Haar measures this is the classical distributional variation.
 In particular the construction applies to Lebesgue measure on any open subset of a
@@ -40,7 +43,7 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] {μ : Measure E} {Ω : Opens E}
 
-/-- A function is globally of bounded variation on `Ω` when it is integrable there and
+/-- A function is globally of bounded variation on {lean}`Ω` when it is integrable there and
 has finite variational total variation. -/
 def MemBV (μ : Measure E) (Ω : Opens E) (u : E → ℝ) : Prop :=
   IntegrableOn u Ω μ ∧ totalVariationOn μ Ω u < ∞
@@ -104,8 +107,8 @@ theorem MemBV.sub [OpensMeasurableSpace E] {u v : E → ℝ}
 
 variable [OpensMeasurableSpace E]
 
-/-- The submodule of `L¹(Ω)` consisting of classes of finite total variation. Its inherited
-`L¹` norm is distinct from the BV norm on `BV μ Ω`. -/
+/-- The submodule of $`L^1(\Omega)` consisting of classes of finite total variation. Its inherited
+$`L^1` norm is distinct from the BV norm on {lean}`BV μ Ω`. -/
 def bvSubmodule (μ : Measure E) (Ω : Opens E) : Submodule ℝ (E →₁[μ.restrict Ω] ℝ) where
   carrier := {u | totalVariationOn μ Ω u < ∞}
   zero_mem' := by
@@ -120,10 +123,10 @@ def bvSubmodule (μ : Measure E) (Ω : Opens E) : Submodule ℝ (E →₁[μ.res
     rw [Set.mem_ofPred_eq, totalVariationOn_congr_ae (Lp.coeFn_smul c u)]
     exact ((memBV_iff.mpr ⟨L1.integrable_coeFn u, hu⟩).smul c).totalVariationOn_lt_top
 
-/-- Almost-everywhere classes of integrable functions with finite total variation on `Ω`.
-The wrapper gives this space its BV norm, independently of the weaker inherited `L¹` norm. -/
+/-- Almost-everywhere classes of integrable functions with finite total variation on {lean}`Ω`.
+The wrapper gives this space its BV norm, independently of the weaker inherited $`L^1` norm. -/
 structure BV (μ : Measure E) (Ω : Opens E) where
-  /-- The underlying finite-variation `L¹` class. -/
+  /-- The underlying finite-variation $`L^1` class. -/
   toSubmodule : bvSubmodule μ Ω
 
 /-- Membership in the finite-variation submodule is finiteness of total variation. -/
@@ -133,18 +136,18 @@ theorem mem_bvSubmodule_iff (u : E →₁[μ.restrict Ω] ℝ) :
 
 namespace BV
 
-/-- The underlying `L¹` class of a BV function. -/
+/-- The underlying $`L^1` class of a BV function. -/
 def toL1 (u : BV μ Ω) : E →₁[μ.restrict Ω] ℝ := u.toSubmodule.val
 
 instance : CoeFun (BV μ Ω) (fun _ => E → ℝ) := ⟨fun u => u.toL1⟩
 
-/-- BV classes are determined by their `L¹` classes. -/
+/-- BV classes are determined by their $`L^1` classes. -/
 theorem toL1_injective : Function.Injective (toL1 : BV μ Ω → E →₁[μ.restrict Ω] ℝ) := by
   rintro ⟨u⟩ ⟨v⟩ h
   congr 1
   exact Subtype.ext h
 
-/-- Equality of BV classes is equality almost everywhere on `Ω`. -/
+/-- Equality of BV classes is equality almost everywhere on {lean}`Ω`. -/
 @[ext]
 theorem ext {u v : BV μ Ω} (h : (u : E → ℝ) =ᵐ[μ.restrict Ω] v) : u = v :=
   toL1_injective (Lp.ext h)
@@ -167,11 +170,11 @@ def ofFunction (u : E → ℝ) (hu : MemBV μ Ω u) : BV μ Ω :=
     rw [totalVariationOn_congr_ae hu.integrableOn.integrable.coeFn_toL1]
     exact hu.totalVariationOn_lt_top⟩
 
-/-- The `L¹` class of the BV class constructed from a function. -/
+/-- The $`L^1` class of the BV class constructed from a function. -/
 theorem toL1_ofFunction (u : E → ℝ) (hu : MemBV μ Ω u) :
     (ofFunction u hu).toL1 = hu.integrableOn.integrable.toL1 u := (rfl)
 
-/-- Forming a BV class preserves the function almost everywhere on `Ω`. -/
+/-- Forming a BV class preserves the function almost everywhere on {lean}`Ω`. -/
 theorem coeFn_ofFunction (u : E → ℝ) (hu : MemBV μ Ω u) :
     (ofFunction u hu : E → ℝ) =ᵐ[μ.restrict Ω] u :=
   hu.integrableOn.integrable.coeFn_toL1
@@ -188,7 +191,7 @@ theorem ofFunction_coeFn (u : BV μ Ω) : ofFunction u u.memBV = u :=
   ext (coeFn_ofFunction u u.memBV)
 
 /-- Two BV classes constructed from functions are equal exactly when the functions agree almost
-everywhere on `Ω`. -/
+everywhere on {lean}`Ω`. -/
 @[simp]
 theorem ofFunction_eq_ofFunction_iff {u v : E → ℝ} (hu : MemBV μ Ω u) (hv : MemBV μ Ω v) :
     ofFunction u hu = ofFunction v hv ↔ u =ᵐ[μ.restrict Ω] v :=
@@ -205,19 +208,19 @@ instance : SMul ℝ (BV μ Ω) := ⟨fun c u => BV.mk (c • u.toSubmodule)⟩
 instance : SMul ℕ (BV μ Ω) := ⟨fun c u => BV.mk (c • u.toSubmodule)⟩
 instance : SMul ℤ (BV μ Ω) := ⟨fun c u => BV.mk (c • u.toSubmodule)⟩
 
-/-- The `L¹` class of the zero BV class is zero. -/
+/-- The $`L^1` class of the zero BV class is zero. -/
 @[simp] theorem toL1_zero : (0 : BV μ Ω).toL1 = 0 := (rfl)
-/-- The `L¹` class of a sum of BV classes is the sum of the `L¹` classes. -/
+/-- The $`L^1` class of a sum of BV classes is the sum of the $`L^1` classes. -/
 @[simp] theorem toL1_add (u v : BV μ Ω) : (u + v).toL1 = u.toL1 + v.toL1 := (rfl)
-/-- The `L¹` class of the negative of a BV class is the negative of its `L¹` class. -/
+/-- The $`L^1` class of the negative of a BV class is the negative of its $`L^1` class. -/
 @[simp] theorem toL1_neg (u : BV μ Ω) : (-u).toL1 = -u.toL1 := (rfl)
-/-- The `L¹` class of a difference of BV classes is the difference of the `L¹` classes. -/
+/-- The $`L^1` class of a difference of BV classes is the difference of the $`L^1` classes. -/
 @[simp] theorem toL1_sub (u v : BV μ Ω) : (u - v).toL1 = u.toL1 - v.toL1 := (rfl)
-/-- The `L¹` class of a real multiple of a BV class is that multiple of its `L¹` class. -/
+/-- The $`L^1` class of a real multiple of a BV class is that multiple of its $`L^1` class. -/
 @[simp] theorem toL1_smul (c : ℝ) (u : BV μ Ω) : (c • u).toL1 = c • u.toL1 := (rfl)
-/-- The `L¹` class of a natural multiple of a BV class is that multiple of its `L¹` class. -/
+/-- The $`L^1` class of a natural multiple of a BV class is that multiple of its $`L^1` class. -/
 @[simp] theorem toL1_nsmul (c : ℕ) (u : BV μ Ω) : (c • u).toL1 = c • u.toL1 := (rfl)
-/-- The `L¹` class of an integer multiple of a BV class is that multiple of its `L¹` class. -/
+/-- The $`L^1` class of an integer multiple of a BV class is that multiple of its $`L^1` class. -/
 @[simp] theorem toL1_zsmul (c : ℤ) (u : BV μ Ω) : (c • u).toL1 = c • u.toL1 := (rfl)
 
 instance : AddCommGroup (BV μ Ω) :=
@@ -249,7 +252,7 @@ theorem coeFn_add (u v : BV μ Ω) : (u + v : BV μ Ω) =ᵐ[μ.restrict Ω]
 theorem coeFn_smul (c : ℝ) (u : BV μ Ω) : (c • u : BV μ Ω) =ᵐ[μ.restrict Ω]
     c • (u : E → ℝ) := Lp.coeFn_smul c u.toL1
 
-/-- The BV norm is the sum of the `L¹` norm and the real-valued total variation. -/
+/-- The BV norm is the sum of the $`L^1` norm and the real-valued total variation. -/
 instance instNorm : Norm (BV μ Ω) where
   norm u := ‖u.toL1‖ + (totalVariationOn μ Ω u).toReal
 
@@ -262,7 +265,7 @@ private theorem norm_smul_eq (c : ℝ) (u : BV μ Ω) : ‖c • u‖ = ‖c‖ 
     totalVariationOn_congr_ae (Lp.coeFn_smul c u.toL1), totalVariationOn_smul]
   simp [norm_smul, ENNReal.toReal_mul, mul_add]
 
-/-- The `L¹`-plus-variation norm makes BV a normed additive commutative group. -/
+/-- The $`L^1`-plus-variation norm makes BV a normed additive commutative group. -/
 instance instNormedAddCommGroup : NormedAddCommGroup (BV μ Ω) :=
   let core : NormedSpace.Core ℝ (BV μ Ω) := {
     norm_nonneg u := add_nonneg (norm_nonneg _) ENNReal.toReal_nonneg
@@ -290,11 +293,11 @@ instance instNormedAddCommGroup : NormedAddCommGroup (BV μ Ω) :=
         simp }
   NormedAddCommGroup.ofCore core
 
-/-- BV is a normed real vector space for its `L¹`-plus-variation norm. -/
+/-- BV is a normed real vector space for its $`L^1`-plus-variation norm. -/
 instance instNormedSpace : NormedSpace ℝ (BV μ Ω) where
   norm_smul_le c u := by exact (norm_smul_eq c u).le
 
-/-- The inclusion into `L¹` decreases the norm. -/
+/-- The inclusion into $`L^1` decreases the norm. -/
 theorem norm_toL1_le (u : BV μ Ω) : ‖u.toL1‖ ≤ ‖u‖ := by
   rw [norm_def]
   exact le_add_of_nonneg_right ENNReal.toReal_nonneg
@@ -304,18 +307,18 @@ theorem toReal_totalVariationOn_le_norm (u : BV μ Ω) : (totalVariationOn μ Ω
   rw [norm_def]
   exact le_add_of_nonneg_left (norm_nonneg _)
 
-/-- Forgetting finite variation gives a continuous linear inclusion into `L¹(Ω)`. -/
+/-- Forgetting finite variation gives a continuous linear inclusion into $`L^1(\Omega)`. -/
 def toL1CLM : BV μ Ω →L[ℝ] (E →₁[μ.restrict Ω] ℝ) :=
   ({ toFun := toL1, map_add' := toL1_add, map_smul' := toL1_smul } :
     BV μ Ω →ₗ[ℝ] (E →₁[μ.restrict Ω] ℝ)).mkContinuous 1 (by
       intro u
       simpa using norm_toL1_le u)
 
-/-- The continuous linear inclusion `toL1CLM` agrees with `toL1` on every BV class. -/
+/-- The continuous linear inclusion {name}`toL1CLM` agrees with {name}`toL1` on every BV class. -/
 @[simp]
 theorem toL1CLM_apply (u : BV μ Ω) : toL1CLM u = u.toL1 := (rfl)
 
-/-- The continuous linear inclusion into `L¹` is injective. -/
+/-- The continuous linear inclusion into $`L^1` is injective. -/
 theorem toL1CLM_injective : Function.Injective (toL1CLM : BV μ Ω →L[ℝ] _) :=
   toL1_injective
 
@@ -330,7 +333,7 @@ private theorem variation_sub_limit_le {u : ℕ → BV μ Ω} {v : E →₁[μ.r
   apply (ENNReal.le_ofReal_iff_toReal_le (u n - u M).totalVariationOn_lt_top.ne hC).mpr
   exact (u n - u M).toReal_totalVariationOn_le_norm.trans (hbound n hn)
 
-/-- The BV norm is complete: every Cauchy sequence for the sum of the `L¹` norm and total
+/-- The BV norm is complete: every Cauchy sequence for the sum of the $`L^1` norm and total
 variation converges in that norm. -/
 instance instCompleteSpace : CompleteSpace (BV μ Ω) :=
   Metric.complete_of_cauchySeq_tendsto fun u hu => by

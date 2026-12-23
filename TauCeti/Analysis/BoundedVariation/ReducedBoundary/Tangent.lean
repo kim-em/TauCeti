@@ -13,6 +13,8 @@ import TauCeti.Analysis.BoundedVariation.Hyperplane
 import TauCeti.Analysis.Convex.Cone.InfDist
 import TauCeti.Geometry.Euclidean.Volume.Measure
 
+set_option doc.verso true
+
 /-!
 # The approximate tangent of the reduced boundary
 
@@ -22,7 +24,7 @@ The proof compares the perimeter in the cone after rescaling with the perimeter 
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 15.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 15.
 -/
 
 public noncomputable section

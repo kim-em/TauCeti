@@ -18,6 +18,9 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Coarea.Measurability
 import TauCeti.Topology.Compactness.SigmaCompact
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perimeter and surface measure of level sets
@@ -31,34 +34,35 @@ This identifies the geometric level surfaces in the Lipschitz coarea formula wit
 superlevel perimeters in BV coarea. In particular, it permits perimeter inequalities to be
 used in level-by-level convex gradient estimates.
 
-For a function `u` that is `C¹` on an open set `Ω`, the identity holds at every regular level,
-not only almost every level: in dimension `n ≥ 2`, if `u` has nonzero derivative at every point
-of `Ω` where `u = t`, then `P({u > t}; Ω) = Hⁿ⁻¹({u = t} ∩ Ω)`
-(`ContDiffOn.perimeter_setOf_lt_eq_euclideanHausdorffMeasure`). Inside `Ω`, the essential
-boundary of `{u > t}` is the level set
-(`ContinuousOn.essentialBoundary_setOf_lt_inter_eq_of_fderiv_ne_zero`), which has locally finite
-`Hⁿ⁻¹` measure (`ContDiffOn.euclideanHausdorffMeasure_setOf_eq_inter_ne_top`). By Federer's
-criterion the superlevel set therefore has locally finite perimeter in `Ω`, and De Giorgi's and
-Federer's theorems identify its perimeter with `Hⁿ⁻¹` of its essential boundary
-(`TauCeti.perimeter_eq_euclideanHausdorffMeasure_essentialBoundary_inter`).
+For a function $`u` that is $`C^1` on an open set $`\Omega`, the identity holds at every regular
+level, not only almost every level: in dimension $`n \ge 2`, if $`u` has nonzero derivative at every
+point of $`\Omega` where $`u = t`, then $`P(\{u > t\}; \Omega) = H^{n-1}(\{u = t\} \cap \Omega)`
+({forward}`ContDiffOn.perimeter_setOf_lt_eq_euclideanHausdorffMeasure`). Inside $`\Omega`, the
+essential boundary of $`\{u > t\}` is the level set
+({name}`ContinuousOn.essentialBoundary_setOf_lt_inter_eq_of_fderiv_ne_zero`), which has locally
+finite $`H^{n-1}` measure ({name}`ContDiffOn.euclideanHausdorffMeasure_setOf_eq_inter_ne_top`). By
+Federer's criterion the superlevel set therefore has locally finite perimeter in $`\Omega`, and De
+Giorgi's and Federer's theorems identify its perimeter with $`H^{n-1}` of its essential boundary
+({name}`TauCeti.perimeter_eq_euclideanHausdorffMeasure_essentialBoundary_inter`).
 
 ## Main results
 
-* `LocallyLipschitzOn.ae_perimeter_setOf_lt_eq_euclideanHausdorffMeasure`: for `u` locally
-  Lipschitz on `Ω`, `P({u > t}; Ω) = Hⁿ⁻¹({u = t} ∩ Ω)` for almost every `t`.
-* `ContDiffOn.forall_isCompact_exists_totalVariationOn_indicator_setOf_lt_ne_top`: for `u` of
-  class `C¹` on `Ω`, the superlevel set `{u > t}` at a level regular on `Ω` has locally finite
-  perimeter in `Ω`.
-* `ContDiffOn.perimeter_setOf_lt_eq_euclideanHausdorffMeasure`: for `u` of class `C¹` on `Ω`
-  and `n ≥ 2`, the same identity at every level regular on `Ω`.
+* {forward}`LocallyLipschitzOn.ae_perimeter_setOf_lt_eq_euclideanHausdorffMeasure`: for $`u` locally
+  Lipschitz on $`\Omega`, $`P(\{u > t\}; \Omega) = H^{n-1}(\{u = t\} \cap \Omega)` for almost every
+  $`t`.
+* {forward}`ContDiffOn.forall_isCompact_exists_totalVariationOn_indicator_setOf_lt_ne_top`: for $`u`
+  of class $`C^1` on $`\Omega`, the superlevel set $`\{u > t\}` at a level regular on $`\Omega` has
+  locally finite perimeter in $`\Omega`.
+* {forward}`ContDiffOn.perimeter_setOf_lt_eq_euclideanHausdorffMeasure`: for $`u` of class $`C^1` on
+  $`\Omega` and $`n \ge 2`, the same identity at every level regular on $`\Omega`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §3.4 and §5.5 (the two coarea formulas and level sets).
-* L. Simon, *Lectures on Geometric Measure Theory*, Proc. Centre Math. Anal. 3, 1983, §14
-  (sets with `C¹` boundary in an open set).
-* H. Federer, *Geometric Measure Theory*, 1969, 4.5.11 (the criterion for finite perimeter).
+* L. Simon, _Lectures on Geometric Measure Theory_, Proc. Centre Math. Anal. 3, 1983, §14
+  (sets with $`C^1` boundary in an open set).
+* H. Federer, _Geometric Measure Theory_, 1969, 4.5.11 (the criterion for finite perimeter).
 -/
 
 public section
@@ -195,10 +199,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {u : E → ℝ} {Ω : Opens E} {t : ℝ}
 
-/-- **A regular superlevel set has locally finite perimeter.** If `u` is `C¹` on an open set `Ω`
-and `t` is a regular level of `u` on `Ω`, so that `u` has nonzero derivative at every point of `Ω`
-where `u = t`, then every compact subset of `Ω` has an open neighbourhood in which `{u > t}` has
-finite perimeter. -/
+/-- *A regular superlevel set has locally finite perimeter.* If {lean}`u` is $`C^1` on an open set
+{lean}`Ω` and {lean}`t` is a regular level of {lean}`u` on {lean}`Ω`, so that {lean}`u` has nonzero
+derivative at every point of {lean}`Ω` where $`u = t`, then every compact subset of {lean}`Ω` has an
+open neighbourhood in which $`\{u > t\}` has finite perimeter. -/
 theorem forall_isCompact_exists_totalVariationOn_indicator_setOf_lt_ne_top
     (hu : ContDiffOn ℝ 1 u Ω) (hreg : ∀ x ∈ Ω, u x = t → fderiv ℝ u x ≠ 0) (K : Set E)
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -228,11 +232,11 @@ theorem forall_isCompact_exists_totalVariationOn_indicator_setOf_lt_ne_top
     (by simp only [s, Opens.coe_inf, inter_assoc, inter_left_comm (Ω : Set E), inter_self])]
   exact ne_top_of_le_ne_top hU (perimeter_mono inf_le_left)
 
-/-- **The perimeter of a regular superlevel set is the surface measure of the level set.** In
-dimension `n ≥ 2`, if `u` is `C¹` on an open set `Ω` and `t` is a regular level of `u` on `Ω`, so
-that `u` has nonzero derivative at every point of `Ω` where `u = t`, then
-`P({u > t}; Ω) = Hⁿ⁻¹({u = t} ∩ Ω)`, finite or infinite. Neither `Ω` nor the level set needs to
-be bounded. -/
+/-- *The perimeter of a regular superlevel set is the surface measure of the level set.* In
+dimension $`n \ge 2`, if {lean}`u` is $`C^1` on an open set {lean}`Ω` and {lean}`t` is a regular
+level of {lean}`u` on {lean}`Ω`, so that {lean}`u` has nonzero derivative at every point of
+{lean}`Ω` where $`u = t`, then $`P(\{u > t\}; \Omega) = H^{n-1}(\{u = t\} \cap \Omega)`, finite or
+infinite. Neither {lean}`Ω` nor the level set needs to be bounded. -/
 theorem perimeter_setOf_lt_eq_euclideanHausdorffMeasure (hn : 2 ≤ finrank ℝ E)
     (hu : ContDiffOn ℝ 1 u Ω) (hreg : ∀ x ∈ Ω, u x = t → fderiv ℝ u x ≠ 0) :
     perimeter volume Ω {x | t < u x} = μHE[finrank ℝ E - 1] ({x | u x = t} ∩ Ω) := by

@@ -15,76 +15,85 @@ import TauCeti.MeasureTheory.Integral.Average.Tendsto
 import TauCeti.MeasureTheory.Integral.Lebesgue.Exhaustion
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré inequality for functions of bounded variation
 
-Let `Ω` be a convex open set of a finite-dimensional real inner product space `E` of dimension
-`n`, with an additive Haar measure `μ`, and let `u` be locally integrable on `Ω`. This file proves
-the `L¹` **Poincaré inequality** for `u` in terms of its variational total variation
-`|Du|(Ω) = TauCeti.totalVariationOn μ Ω u`: for every `S ⊆ Ω` of finite positive measure,
+Let $`\Omega` be a convex open set of a finite-dimensional real inner product space $`E` of
+dimension $`n`, with an additive Haar measure $`\mu`, and let $`u` be locally integrable on
+$`\Omega`. This file proves the $`L^1` *Poincaré inequality* for $`u` in terms of its variational
+total variation $`|Du|(\Omega)`, that is {name}`TauCeti.totalVariationOn` applied to $`\mu`,
+$`\Omega` and $`u`: for every $`S \subseteq \Omega` of finite positive measure,
 
-`∫_Ω |u - ⨍_S u| ≤ (∫_{Ω - Ω} ‖h‖ dh) / μ(S) · |Du|(Ω)`.
+$`\int_\Omega |u - {-}\!\!\!\!\!\!\int_S u| \le \left(\int_{\Omega - \Omega} \|h\| \, dh\right) / \mu(S) \cdot |Du|(\Omega)`.
 
-For bounded `Ω` the constant is at most `μ(B(0, 1)) (diam Ω) ^ (n + 1) / μ(S)`, and on a ball of
-radius `R`, averaging over the ball itself, it is at most `2 ^ (n + 1) R`. These are the constants
-of the Poincaré–Wirtinger inequality on `W^{1,p}`,
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`, whose case `p = 1` the present statements
-extend to functions of bounded variation: no derivative, no integrability on `Ω` and no
-finiteness of `|Du|(Ω)` is assumed, both sides may be infinite, and `S` need not be measurable.
-For a `W^{1,1}` function the variation is the `L¹` norm of the weak gradient
-(`TauCeti.HasWeakFDerivOn.totalVariationOn_eq_setLIntegral_enorm`).
+For bounded $`\Omega` the constant is at most
+$`\mu(B(0, 1)) (\operatorname{diam} \Omega)^{n + 1} / \mu(S)`, and on a ball of radius $`R`,
+averaging over the ball itself, it is at most $`2^{n + 1} R`. These are the constants of the
+Poincaré–Wirtinger inequality on $`W^{1,p}`,
+{name (scope := "TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p")}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`,
+whose case $`p = 1` the present statements extend to functions of bounded variation: no derivative,
+no integrability on $`\Omega` and no finiteness of $`|Du|(\Omega)` is assumed, both sides may be
+infinite, and $`S` need not be measurable. For a $`W^{1,1}` function the variation is the $`L^1`
+norm of the weak gradient ({name}`TauCeti.HasWeakFDerivOn.totalVariationOn_eq_setLIntegral_enorm`).
 
 The proof averages the translation estimate
-`TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_totalVariationOn`. Writing `y = x + h`,
+{name}`TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_totalVariationOn`. Writing $`y = x + h`,
 
-`∫_Ω ∫_Ω |u x - u y| dy dx = ∫_{Ω - Ω} ∫_{Ω ∩ (Ω - h)} |u (x + h) - u x| dx dh`,
+$`\int_{\Omega} \int_{\Omega} |u x - u y| dy dx = \int_{\Omega - \Omega} \int_{\Omega \cap (\Omega - h)} |u (x + h) - u x| dx dh`,
 
-and by convexity of `Ω` the segment from `x` to `x + h` lies in `Ω` whenever both endpoints do, so
-the inner integral is at most `‖h‖ |Du|(Ω)`. Averaging `|u x - u y|` over `y ∈ S` then bounds the
-deviation of `u x` from the mean of `u` over `S`.
+and by convexity of $`\Omega` the segment from $`x` to $`x + h` lies in $`\Omega` whenever both
+endpoints do, so the inner integral is at most $`\|h\| \, |Du|(\Omega)`. Averaging $`|u(x) - u(y)|`
+over $`y \in S` then bounds the deviation of $`u(x)` from the mean of $`u` over $`S`.
 
-For bounded `Ω`, `S ⊆ Ω` of positive measure and `u` locally integrable on `Ω`, the file also
-proves the inequality localized to an arbitrary subset `A ⊆ Ω`:
+For bounded $`\Omega`, $`S \subseteq \Omega` of positive measure and $`u` locally integrable on
+$`\Omega`, the file also proves the inequality localized to an arbitrary subset
+$`A \subseteq \Omega`:
 
-`∫_A |u - ⨍_S u| ≤ μ(B(0, 1)) ^ (1 - 1/n) (diam Ω) ^ n / μ(S) μ(A) ^ (1/n) |Du|(Ω)`.
+$`\int_A |u - {-}\!\!\!\!\!\!\int_S u| \le \mu(B(0, 1))^{1 - 1/n} (\operatorname{diam} \Omega)^n / \mu(S) \, \mu(A)^{1/n} \, |Du|(\Omega)`.
 
-The factor `μ(A) ^ (1/n)` makes it scale-invariant: it is a weak-type `L^{n/(n-1)}` Poincaré
-inequality, implied by the strong `L^{n/(n-1)}` Sobolev–Poincaré inequality through Hölder's
+The factor $`\mu(A)^{1/n}` makes it scale-invariant: it is a weak-type $`L^{n/(n-1)}` Poincaré
+inequality, implied by the strong $`L^{n/(n-1)}` Sobolev–Poincaré inequality through Hölder's
 inequality. Its indicator case is the relative isoperimetric inequality
-(`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`). The `C¹` case
-(`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_of_convex`) integrates the
-Riesz potential estimate over `A` and bounds the Riesz kernel on `A` by its value on a ball of the
-same measure. It passes to `u` through mollifications on convex open sets with compact closures in
-`Ω`, which converge in `L¹` and eventually do not increase the variation
-(`TauCeti.exists_mollifier_seq_of_isCompact_closure`), and through an
-exhaustion of `Ω` by such sets
-(`TauCeti.exists_seq_isOpen_convex_isCompact_closure_subset_iUnion_eq`).
+({name (scope := "TauCeti.Analysis.BoundedVariation.RelativeIsoperimetric")}`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`).
+The $`C^1` case
+({name}`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_of_convex`) integrates the
+Riesz potential estimate over $`A` and bounds the Riesz kernel on $`A` by its value on a ball of the
+same measure. It passes to $`u` through mollifications on convex open sets with compact closures in
+$`\Omega`, which converge in $`L^1` and eventually do not increase the variation
+({name}`TauCeti.exists_mollifier_seq_of_isCompact_closure`), and through an exhaustion of $`\Omega`
+by such sets ({name}`TauCeti.exists_seq_isOpen_convex_isCompact_closure_subset_iUnion_eq`).
 
 ## Main results
 
-* `TauCeti.setLIntegral_setLIntegral_enorm_sub_le_mul_totalVariationOn`: the double-integral
-  estimate `∫_Ω ∫_Ω |u x - u y| ≤ (∫_{Ω - Ω} ‖h‖) |Du|(Ω)` on a convex open set.
-* `TauCeti.setLIntegral_enorm_sub_setAverage_le_div_mul_totalVariationOn`: the Poincaré
-  inequality on a convex open set, with constant `(∫_{Ω - Ω} ‖h‖) / μ(S)`.
-* `TauCeti.ae_eq_setAverage_of_totalVariationOn_eq_zero`: a locally integrable function of zero
-  total variation on a convex open set is almost everywhere constant there.
-* `TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_convex`: the Poincaré
-  inequality on a bounded convex open set, with constant `μ(B(0, 1)) (diam Ω) ^ (n + 1) / μ(S)`.
-* `TauCeti.integrableOn_of_totalVariationOn_ne_top_of_convex`: a locally integrable function of
-  finite total variation on a bounded convex open set is integrable there.
-* `TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_eq_ball`: the Poincaré
-  inequality on a ball of radius `R`, with constant `2 ^ (n + 1) R`.
-* `TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_totalVariationOn_of_convex`:
-  the inequality localized to a subset `A`, on a bounded convex open set.
+* {forward}`TauCeti.setLIntegral_setLIntegral_enorm_sub_le_mul_totalVariationOn`: the
+  double-integral estimate
+  $`\int_\Omega \int_\Omega |u(x) - u(y)| \le \left(\int_{\Omega - \Omega} \|h\|\right) |Du|(\Omega)`
+  on a convex open set.
+* {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_le_div_mul_totalVariationOn`: the Poincaré
+  inequality on a convex open set, with constant $`(\int_{\Omega - \Omega} \|h\|) / \mu(S)`.
+* {forward}`TauCeti.ae_eq_setAverage_of_totalVariationOn_eq_zero`: a locally integrable function of
+  zero total variation on a convex open set is almost everywhere constant there.
+* {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_convex`: the
+  Poincaré inequality on a bounded convex open set, with constant
+  $`\mu(B(0, 1)) (\operatorname{diam} \Omega)^{n + 1} / \mu(S)`.
+* {forward}`TauCeti.integrableOn_of_totalVariationOn_ne_top_of_convex`: a locally integrable
+  function of finite total variation on a bounded convex open set is integrable there.
+* {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_eq_ball`: the
+  Poincaré inequality on a ball of radius $`R`, with constant $`2^{n + 1} R`.
+* {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_totalVariationOn_of_convex`:
+  the inequality localized to a subset $`A`, on a bounded convex open set.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Remark 3.50.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.6.2 (Poincaré's inequality for functions of bounded variation).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   equation (7.45), for the constant on convex sets, and Lemmas 7.12 and 7.16.
 -/
 
@@ -102,7 +111,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {u : E → ℝ} {S A : Set E}
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The substituted integrand `(x, h) ↦ 1_U (x + h) ‖u (x + h) - u x‖` is measurable. -/
+/-- The substituted integrand $`(x, h) \mapsto 1_U (x + h) \|u (x + h) - u x\|` is measurable. -/
 private theorem measurable_uncurry_indicator_enorm_sub [MeasurableAdd₂ E] {U : Set E}
     (hU : MeasurableSet U) (hum : Measurable u) :
     Measurable (Function.uncurry fun x h : E => U.indicator (fun y => ‖u y - u x‖ₑ) (x + h)) := by
@@ -118,9 +127,10 @@ private theorem measurable_uncurry_indicator_enorm_sub [MeasurableAdd₂ E] {U :
   rw [hF_eq]
   exact hg.indicator hset
 
-/-- On a convex open set `Ω`, for `u` locally integrable on `Ω` and a fixed translation `h`, the
-integral over `x ∈ Ω` of `1_Ω (x + h) ‖u (x + h) - u x‖` is at most `‖h‖ |Du|(Ω)`, and it vanishes
-unless `h ∈ Ω - Ω`. -/
+/-- On a convex open set {lean}`Ω`, for {lean}`u` locally integrable on {lean}`Ω` and a fixed
+translation {lean}`h`, the integral over $`x \in \Omega` of
+$`1_{\Omega} (x + h) \|u (x + h) - u x\|` is at most $`\|h\| \, |Du|(\Omega)`, and it vanishes
+unless $`h \in \Omega - \Omega`. -/
 private theorem setLIntegral_indicator_enorm_sub_le
     (hconv : Convex ℝ (Ω : Set E)) (hu : LocallyIntegrableOn u Ω μ) (h : E) :
     ∫⁻ x in (Ω : Set E), (Ω : Set E).indicator (fun y => ‖u y - u x‖ₑ) (x + h) ∂μ ≤
@@ -151,7 +161,7 @@ private theorem setLIntegral_indicator_enorm_sub_le
     exact zero_le
 
 /-- The double-integral estimate for a measurable function, in the substituted form
-`∫_Ω ∫_Ω |u y - u x| dy dx` with `y = x + h`. -/
+$`\int_{\Omega} \int_{\Omega} |u y - u x| dy dx` with $`y = x + h`. -/
 private theorem setLIntegral_setLIntegral_enorm_sub_le_of_measurable
     (hconv : Convex ℝ (Ω : Set E)) (hu : LocallyIntegrableOn u Ω μ) (hum : Measurable u) :
     ∫⁻ x in Ω, ∫⁻ y in Ω, ‖u y - u x‖ₑ ∂μ ∂μ ≤
@@ -177,9 +187,11 @@ private theorem setLIntegral_setLIntegral_enorm_sub_le_of_measurable
         have hUU : MeasurableSet (U - U) := (Ω.isOpen.sub_left).measurableSet
         rw [lintegral_mul_const _ (measurable_eNorm.indicator hUU), lintegral_indicator hUU]
 
-/-- **The double-integral estimate.** On a convex open set `Ω`, a locally integrable `u`
-satisfies `∫_Ω ∫_Ω |u x - u y| ≤ (∫_{Ω - Ω} ‖h‖) |Du|(Ω)`, where `|Du|(Ω)` is the total
-variation of `u` on `Ω`. Both sides may be infinite. -/
+/-- *The double-integral estimate.* On a convex open set {lean}`Ω`, a locally integrable {lean}`u`
+satisfies
+$`\int_\Omega \int_\Omega |u(x) - u(y)| \le \left(\int_{\Omega - \Omega} \|h\|\right) |Du|(\Omega)`,
+where $`|Du|(\Omega)` is the total variation of {lean}`u` on {lean}`Ω`. Both sides may be infinite.
+-/
 theorem setLIntegral_setLIntegral_enorm_sub_le_mul_totalVariationOn
     (hconv : Convex ℝ (Ω : Set E)) (hu : LocallyIntegrableOn u Ω μ) :
     ∫⁻ x in Ω, ∫⁻ y in Ω, ‖u x - u y‖ₑ ∂μ ∂μ ≤
@@ -198,9 +210,11 @@ theorem setLIntegral_setLIntegral_enorm_sub_le_mul_totalVariationOn
     _ ≤ _ := setLIntegral_setLIntegral_enorm_sub_le_of_measurable hconv (hu.congr hv)
         hm.stronglyMeasurable_mk.measurable
 
-/-- **The Poincaré inequality for functions of bounded variation on a convex set.** Let `u` be
-locally integrable on a convex open set `Ω` and let `S ⊆ Ω` have finite positive measure. Then
-`∫_Ω |u - ⨍_S u| ≤ (∫_{Ω - Ω} ‖h‖) / μ(S) · |Du|(Ω)`. Both sides may be infinite. -/
+/-- *The Poincaré inequality for functions of bounded variation on a convex set.* Let {lean}`u` be
+locally integrable on a convex open set {lean}`Ω` and let $`S \subseteq \Omega` have finite positive
+measure. Then
+$`\int_\Omega |u - {-}\!\!\!\!\!\!\int_S u| \le \left(\int_{\Omega - \Omega} \|h\|\right) / \mu(S) \cdot |Du|(\Omega)`.
+Both sides may be infinite. -/
 theorem setLIntegral_enorm_sub_setAverage_le_div_mul_totalVariationOn
     (hconv : Convex ℝ (Ω : Set E)) (hu : LocallyIntegrableOn u Ω μ) (hS : S ⊆ Ω)
     (hS₀ : μ S ≠ 0) (hS_top : μ S ≠ ⊤) :
@@ -224,9 +238,9 @@ theorem setLIntegral_enorm_sub_setAverage_le_div_mul_totalVariationOn
     _ = (∫⁻ h in (Ω : Set E) - Ω, ‖h‖ₑ ∂μ) / μ S * totalVariationOn μ Ω u := by
         rw [div_eq_mul_inv, mul_right_comm]
 
-/-- A locally integrable function of zero total variation on a convex open set `Ω` is almost
-everywhere on `Ω` equal to its mean over any `S ⊆ Ω` of finite positive measure: the right side
-of the Poincaré inequality vanishes. -/
+/-- A locally integrable function of zero total variation on a convex open set {lean}`Ω` is almost
+everywhere on {lean}`Ω` equal to its mean over any $`S \subseteq \Omega` of finite positive measure:
+the right side of the Poincaré inequality vanishes. -/
 theorem ae_eq_setAverage_of_totalVariationOn_eq_zero
     (hconv : Convex ℝ (Ω : Set E)) (hu : LocallyIntegrableOn u Ω μ) (hS : S ⊆ Ω)
     (hS₀ : μ S ≠ 0) (hS_top : μ S ≠ ⊤) (h0 : totalVariationOn μ Ω u = 0) :
@@ -238,10 +252,11 @@ theorem ae_eq_setAverage_of_totalVariationOn_eq_zero
   filter_upwards [h] with x hx
   exact sub_eq_zero.1 (eNorm_eq_zero.1 hx)
 
-/-- **The Poincaré inequality for functions of bounded variation on a bounded convex set.** Let
-`u` be locally integrable on a bounded convex open set `Ω` of dimension `n`, and let `S ⊆ Ω` have
-positive measure. Then `u` deviates from its mean over `S` in `L¹(Ω)` by at most
-`μ(B(0, 1)) (diam Ω) ^ (n + 1) / μ(S)` times its total variation on `Ω`. -/
+/-- *The Poincaré inequality for functions of bounded variation on a bounded convex set.* Let
+{lean}`u` be locally integrable on a bounded convex open set {lean}`Ω` of dimension $`n`, and let
+$`S \subseteq \Omega` have positive measure. Then {lean}`u` deviates from its mean over {lean}`S` in
+$`L^1(\Omega)` by at most $`\mu(B(0, 1)) (\operatorname{diam} \Omega)^{n + 1} / \mu(S)` times its
+total variation on {lean}`Ω`. -/
 theorem setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_convex
     (hconv : Convex ℝ (Ω : Set E)) (hb : Bornology.IsBounded (Ω : Set E))
     (hu : LocallyIntegrableOn u Ω μ) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) :
@@ -281,10 +296,10 @@ theorem setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_convex
     _ = μ (ball 0 1) * (ENNReal.ofReal d * ENNReal.ofReal (d ^ finrank ℝ E)) / μ S := by
         rw [mul_comm (μ (ball 0 1)), mul_assoc]
 
-/-- **The Poincaré inequality for functions of bounded variation on a ball.** A function locally
-integrable on a ball of radius `R` in a space of dimension `n` deviates from its mean over the
-ball in `L¹` by at most `2 ^ (n + 1) R` times its total variation on the ball. The constant is
-proportional to `R`, as the scaling of both sides forces. -/
+/-- *The Poincaré inequality for functions of bounded variation on a ball.* A function locally
+integrable on a ball of radius {lean}`R` in a space of dimension $`n` deviates from its mean over
+the ball in $`L^1` by at most $`2^{n + 1} R` times its total variation on the ball. The constant is
+proportional to {lean}`R`, as the scaling of both sides forces. -/
 theorem setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_eq_ball {c : E} {R : ℝ}
     (hΩ : (Ω : Set E) = ball c R) (hu : LocallyIntegrableOn u (ball c R) μ) :
     ∫⁻ x in ball c R, ‖u x - ⨍ y in ball c R, u y ∂μ‖ₑ ∂μ ≤
@@ -303,8 +318,9 @@ theorem setLIntegral_enorm_sub_setAverage_le_mul_totalVariationOn_of_eq_ball {c 
 
 /-! ### The localized inequality -/
 
-/-- The inequality on a convex open set `U` whose closure is a compact subset of `Ω`, with the
-mean over a set `T ⊆ U` of nonzero measure, a set `A ⊆ U` and the variation of `u` on `Ω`. -/
+/-- The inequality on a convex open set {lean}`U` whose closure is a compact subset of {lean}`Ω`,
+with the mean over a set $`T \subseteq U` of nonzero measure, a set $`A \subseteq U` and the
+variation of {lean}`u` on {lean}`Ω`. -/
 private theorem setLIntegral_enorm_sub_setAverage_le_of_closure_subset {U T : Set E}
     (hU : IsOpen U) (hUc : Convex ℝ U) (hUK : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω)
     (hu : LocallyIntegrableOn u Ω μ) (hT : T ⊆ U) (hT₀ : μ T ≠ 0) (hA : A ⊆ U) :
@@ -343,8 +359,8 @@ private theorem setLIntegral_enorm_sub_setAverage_le_of_closure_subset {U T : Se
     (he.add (ENNReal.Tendsto.const_mul he (Or.inr hM))).add tendsto_const_nhds
   simpa using ge_of_tendsto hlim (hvar.mono hbound)
 
-/-- The inequality for a measurable `S`, from the inequality on an exhaustion of `Ω` by convex
-open sets with compact closures in `Ω`. -/
+/-- The inequality for a measurable {lean}`S`, from the inequality on an exhaustion of {lean}`Ω` by
+convex open sets with compact closures in {lean}`Ω`. -/
 private theorem setLIntegral_enorm_sub_setAverage_le_of_measurableSet
     (hΩc : Convex ℝ (Ω : Set E)) (hb : Bornology.IsBounded (Ω : Set E))
     (hu : IntegrableOn u Ω μ) (hSm : MeasurableSet S) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0)
@@ -406,7 +422,7 @@ private theorem setLIntegral_enorm_sub_setAverage_le_of_measurableSet
   rw [mul_assoc]
   exact setLIntegral_le_of_forall_inter_le hVmono (hVunion ▸ hA) hlim hpiece
 
-/-- The localized Poincaré–Wirtinger inequality for `u` integrable on `Ω`. -/
+/-- The localized Poincaré–Wirtinger inequality for {lean}`u` integrable on {lean}`Ω`. -/
 private theorem setLIntegral_enorm_sub_setAverage_le_of_integrableOn
     (hΩc : Convex ℝ (Ω : Set E)) (hb : Bornology.IsBounded (Ω : Set E))
     (hu : IntegrableOn u Ω μ) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) (hA : A ⊆ Ω) :
@@ -429,8 +445,10 @@ private theorem setLIntegral_enorm_sub_setAverage_le_of_integrableOn
     (Ω.isOpen.measurableSet.inter (measurableSet_toMeasurable μ S)) inter_subset_left
     (hμ ▸ hS₀) hA
 
-/-- A function locally integrable on a bounded convex open set `Ω` and of finite total variation
-there is integrable on `Ω`. This is the integrability half of membership in `BV(Ω)`. -/
+/-- A function locally integrable on a bounded convex open set {lean}`Ω` and of finite total
+variation there is integrable on {lean}`Ω`. This is the integrability half of membership in
+$`\operatorname{BV}(\Omega)`.
+-/
 theorem integrableOn_of_totalVariationOn_ne_top_of_convex
     (hΩc : Convex ℝ (Ω : Set E)) (hb : Bornology.IsBounded (Ω : Set E))
     (hu : LocallyIntegrableOn u Ω μ) (htv : totalVariationOn μ Ω u ≠ ∞) :
@@ -454,8 +472,8 @@ theorem integrableOn_of_totalVariationOn_ne_top_of_convex
   ext x
   simp
 
-/-- The Poincaré constant of the localized inequality is nonzero when `S ⊆ Ω` has positive
-measure. -/
+/-- The Poincaré constant of the localized inequality is nonzero when $`S \subseteq \Omega` has
+positive measure. -/
 private lemma ofReal_poincareConstant_ne_zero
     (hb : Bornology.IsBounded (Ω : Set E)) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) :
     ENNReal.ofReal (μ.real (ball 0 1) ^ (1 - (finrank ℝ E : ℝ)⁻¹) *
@@ -475,12 +493,13 @@ private lemma ofReal_poincareConstant_ne_zero
   rw [ne_eq, ENNReal.ofReal_eq_zero, not_le]
   exact div_pos (mul_pos (Real.rpow_pos_of_pos hball _) hd) hSpos
 
-/-- **The Poincaré–Wirtinger inequality for functions of bounded variation, localized to a
-subset.** Let `Ω` be a bounded convex open set in a finite-dimensional real inner product space of
-dimension `n`, and let `S ⊆ Ω` have positive measure. For every `u` locally integrable on `Ω`
-and every `A ⊆ Ω`, the integral over `A` of the deviation of `u` from its mean over `S` is at most
-`μ(B(0, 1)) ^ (1 - 1/n) * (diam Ω) ^ n / μ(S) * μ(A) ^ (1/n)` times the total variation
-`|Du|(Ω)`, finite or infinite. -/
+/-- *The Poincaré–Wirtinger inequality for functions of bounded variation, localized to a subset.*
+Let {lean}`Ω` be a bounded convex open set in a finite-dimensional real inner product space of
+dimension $`n`, and let $`S \subseteq \Omega` have positive measure. For every {lean}`u` locally
+integrable on {lean}`Ω` and every $`A \subseteq \Omega`, the integral over {lean}`A` of the
+deviation of {lean}`u` from its mean over {lean}`S` is at most
+$`\mu(B(0, 1))^{1 - 1/n} \cdot (\operatorname{diam} \Omega)^n / \mu(S) \cdot \mu(A)^{1/n}` times the
+total variation $`|Du|(\Omega)`, finite or infinite. -/
 theorem setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_totalVariationOn_of_convex
     (hΩc : Convex ℝ (Ω : Set E)) (hb : Bornology.IsBounded (Ω : Set E))
     (hu : LocallyIntegrableOn u Ω μ) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) (hA : A ⊆ Ω) :

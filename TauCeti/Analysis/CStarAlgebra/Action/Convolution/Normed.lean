@@ -9,30 +9,34 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Algebra
 public import Mathlib.MeasureTheory.Integral.CompactlySupported
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
+set_option doc.verso true
+
 /-!
 # The L¹ norm on the twisted convolution algebra
 
-Equip `CStarAction.ConvolutionAlgebra α μ` with the seminorm `∫ s, ‖f s‖ ∂μ`, by pulling back
-the norm of the Bochner `L¹` space. For a left-invariant measure the convolution estimate makes
-this a nonunital seminormed ring. If every nonempty open set has positive measure, as for Haar
-measure, it is a nonunital normed ring: continuous functions that agree almost everywhere agree
-everywhere. The scalar action makes it a complex normed space. For a left-invariant measure the
-twisted involution is an L¹ isometry, `‖f*‖₁ = ‖f‖₁`, because the modular weight in
-`f*(s) = c(s) • α s (star (f s⁻¹))` is the density of the inverted Haar measure.
+Equip {lean}`TauCeti.CStarAction.ConvolutionAlgebra α μ` with the seminorm {lean}`∫ s, ‖f s‖ ∂μ`, by
+pulling back the norm of the Bochner $`L^1` space. For a left-invariant measure the convolution
+estimate makes this a nonunital seminormed ring. If every nonempty open set has positive measure, as
+for Haar measure, it is a nonunital normed ring: continuous functions that agree almost everywhere
+agree everywhere. The scalar action makes it a complex normed space. For a left-invariant measure
+the twisted involution is an L¹ isometry, $`\|f^*\|_1 = \|f\|_1`, because the modular weight in
+$`f^*(s) = c(s) \cdot \alpha_s(f(s^{-1})^*)` is the density of the inverted Haar measure.
 
 These structures give the compact-support convolution algebra its L¹ topology, used for extending
-bounded integrated representations and completing the algebra. The map `toL1` records its
-realization in the ordinary coefficient-valued Bochner space; `toL1LI` is its linear isometric
-version. Multiplication in that Bochner space is not the pointwise product.
+bounded integrated representations and completing the algebra. The map
+{forward}`TauCeti.CStarAction.ConvolutionAlgebra.toL1` records its realization in the ordinary
+coefficient-valued Bochner space; {forward}`TauCeti.CStarAction.ConvolutionAlgebra.toL1LI` is its
+linear isometric version. Multiplication in that Bochner space is not the pointwise product.
 
-The completion `UniformSpace.Completion (ConvolutionAlgebra α μ)` is the twisted L¹ Banach
-⋆-algebra, Williams's `L¹(G, A)`. The instances of `TauCeti.Analysis.Normed.Ring.Completion`,
-`TauCeti.Topology.Algebra.UniformRing` and `TauCeti.Analysis.CStarAlgebra.Completion` make it a
-complete nonunital normed ring and ⋆-ring with isometric star. The canonical map from the compactly
-supported functions has dense image; it is an embedding when every nonempty open set has positive
-measure, so that the L¹ seminorm is a norm.
+The completion {lean}`UniformSpace.Completion (CStarAction.ConvolutionAlgebra α μ)` is the twisted
+L¹ Banach ⋆-algebra, Williams's $`L^1(G, A)`. The instances of
+{module}`TauCeti.Analysis.Normed.Ring.Completion`, {module}`TauCeti.Topology.Algebra.UniformRing`
+and {module}`TauCeti.Analysis.CStarAlgebra.Completion` make it a complete nonunital normed ring and
+⋆-ring with isometric star. The canonical map from the compactly supported functions has dense
+image; it is an embedding when every nonempty open set has positive measure, so that the L¹
+seminorm is a norm.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section
@@ -85,7 +89,7 @@ theorem norm_toConv (f : C_c(G, A)) :
     ‖(toConv f : ConvolutionAlgebra α μ)‖ = ∫ s, ‖f s‖ ∂μ :=
   norm_eq_integral_norm _
 
-/-- The `L¹` norm of an elementary function is `(∫ |φ|) * ‖e‖`. -/
+/-- The $`L^1` norm of an elementary function is $`\left(\int |\varphi|\right) \cdot \|e\|`. -/
 @[simp]
 theorem norm_smulRight (φ : C_c(G, ℝ)) (e : A) :
     ‖(smulRight φ e : ConvolutionAlgebra α μ)‖ = (∫ s, |φ s| ∂μ) * ‖e‖ := by
@@ -150,8 +154,9 @@ variable {α : CStarAction G A} {μ : Measure G} [IsFiniteMeasureOnCompacts μ]
   [IsTopologicalGroup G] [LocallyCompactSpace G] [BorelSpace G] [μ.IsMulLeftInvariant]
 
 /-- For a left-invariant measure the twisted involution is an isometry for the L¹ seminorm,
-`‖f*‖₁ = ‖f‖₁`: the modular weight in `f*(s) = c(s) • α s (star (f s⁻¹))` is exactly the density
-of the inverted Haar measure. -/
+$`\|f^*\|_1 = \|f\|_1`: the modular weight in
+$`f\cdot(s) = c(s) \cdot \alpha(s, \operatorname{star}(f(s^{-1})))` is exactly the density of the
+inverted Haar measure. -/
 theorem norm_star (f : ConvolutionAlgebra α μ) : ‖star f‖ = ‖f‖ := by
   simp only [norm_eq_integral_norm, ofConv_star, norm_twistedInvolution_apply]
   simpa only [smul_eq_mul] using integral_modularCharacter_smul_inv_eq_self
@@ -159,7 +164,7 @@ theorem norm_star (f : ConvolutionAlgebra α μ) : ‖star f‖ = ‖f‖ := by
     f.ofConv.hasCompactSupport.norm
 
 /-- For a left-invariant measure the twisted convolution algebra is a seminormed ⋆-algebra. Its
-completion `UniformSpace.Completion (ConvolutionAlgebra α μ)` is the twisted L¹ Banach
+completion {lean}`UniformSpace.Completion (ConvolutionAlgebra α μ)` is the twisted L¹ Banach
 ⋆-algebra. -/
 instance : NormedStarGroup (ConvolutionAlgebra α μ) :=
   ⟨fun f => (norm_star f).le⟩

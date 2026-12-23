@@ -9,29 +9,35 @@ public import Mathlib.Analysis.RCLike.Sqrt
 public import TauCeti.Analysis.Asymptotics.Expansion.Basic
 
 import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentially small functions and non-uniqueness of Poincaré expansions
 
 This file establishes that exponentially decaying functions have the zero Poincaré asymptotic
-expansion in `(z ^ n)⁻¹` at infinity, demonstrating DLMF 2.1.17 non-uniqueness: distinct
-functions such as `0`, `Complex.exp (-z)`, and `Complex.exp (-Complex.sqrt z)` share the same
-Poincaré asymptotic expansion in any closed sector `|arg z| ≤ π / 2 - δ` with `δ > 0`.
+expansion in $`(z^n)^{-1}` at infinity, demonstrating DLMF 2.1.17 non-uniqueness: distinct functions
+such as $`0`, {forward_lean}`Complex.exp (-z)`, and {forward_lean}`Complex.exp (-Complex.sqrt z)`
+share the same Poincaré asymptotic expansion in any closed sector $`|\arg z| \le \pi / 2 - \delta`
+with $`\delta > 0`.
 
 ## Main results
 
-* `Asymptotics.hasAsymptoticExpansion_zero_cexp_neg_cpow_sector`: `cexp (-z ^ (r : ℂ))` has the
-  zero Poincaré expansion at infinity in `{z | |r * arg z| ≤ π / 2 - δ}`.
-* `Asymptotics.hasAsymptoticExpansion_zero_cexp_neg_sector` and
-  `Asymptotics.hasAsymptoticExpansion_zero_cexp_neg_sqrt_sector`: DLMF 2.1.17 non-uniqueness of
-  the function with a given Poincaré expansion in a closed right half-plane sector.
-* `Asymptotics.hasAsymptoticExpansion_zero_exp_neg_atTop`: `Real.exp (-x)` has the zero Poincaré
-  expansion along `atTop`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_zero_cexp_neg_cpow_sector`:
+  $`\operatorname{cexp}(-z^{r : \mathbb{C}})` has the zero Poincaré expansion at infinity in
+  $`\{z \mid |r \arg z| \le \pi / 2 - \delta\}`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_zero_cexp_neg_sector` and
+  {forward}`Asymptotics.hasAsymptoticExpansion_zero_cexp_neg_sqrt_sector`: DLMF 2.1.17
+  non-uniqueness of the function with a given Poincaré expansion in a closed right half-plane
+  sector.
+* {forward}`Asymptotics.hasAsymptoticExpansion_zero_exp_neg_atTop`: {forward_lean}`Real.exp (-x)`
+  has the zero Poincaré expansion along {name}`Filter.atTop`.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.1, <https://dlmf.nist.gov/2.1>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 1.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.1, {url}`https://dlmf.nist.gov/2.1`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 1.
 -/
 
 public section
@@ -41,8 +47,9 @@ open scoped Real
 
 namespace Asymptotics
 
-/-- For any `r > 0` and `δ > 0`, `cexp (-z ^ (r : ℂ))` has the zero Poincaré expansion in
-`(z ^ n)⁻¹` at infinity in the closed sector `{z | |r * arg z| ≤ π / 2 - δ}`. -/
+/-- For any $`r > 0` and $`\delta > 0`, $`\operatorname{cexp}(-z^{r : \mathbb{C}})` has the zero
+Poincaré expansion in $`(z^n)^{-1}` at infinity in the closed sector
+$`\{z \mid |r \arg z| \le \pi / 2 - \delta\}`. -/
 theorem hasAsymptoticExpansion_zero_cexp_neg_cpow_sector {r δ : ℝ} (hr : 0 < r) (hδ : 0 < δ) :
     HasAsymptoticExpansion
       (Bornology.cobounded ℂ ⊓ 𝓟 {z : ℂ | |r * Complex.arg z| ≤ π / 2 - δ})
@@ -57,16 +64,17 @@ theorem hasAsymptoticExpansion_zero_cexp_neg_cpow_sector {r δ : ℝ} (hr : 0 < 
           simp only [Real.rpow_neg (norm_nonneg z), Real.rpow_natCast, norm_inv, norm_pow]
     exact h.of_norm_right.isBigO
 
-/-- DLMF 2.1.17: `cexp (-z)` has the zero Poincaré expansion in `(z ^ n)⁻¹` at infinity in any
-closed sector `|arg z| ≤ π / 2 - δ` with `δ > 0`. -/
+/-- DLMF 2.1.17: $`\operatorname{cexp}(-z)` has the zero Poincaré expansion in $`(z^n)^{-1}` at
+infinity in any closed sector $`|\arg z| \le \pi / 2 - \delta` with $`\delta > 0`. -/
 theorem hasAsymptoticExpansion_zero_cexp_neg_sector {δ : ℝ} (hδ : 0 < δ) :
     HasAsymptoticExpansion
       (Bornology.cobounded ℂ ⊓ 𝓟 {z : ℂ | |Complex.arg z| ≤ π / 2 - δ})
       (fun n z => (z ^ n)⁻¹) 0 (fun z => Complex.exp (-z)) := by
   simpa using hasAsymptoticExpansion_zero_cexp_neg_cpow_sector one_pos hδ
 
-/-- DLMF 2.1.17: `cexp (-Complex.sqrt z)` has the zero Poincaré expansion in `(z ^ n)⁻¹` at
-infinity in any closed sector `|arg z| ≤ π / 2 - δ` with `δ > 0`. -/
+/-- DLMF 2.1.17: {forward_lean}`Complex.exp (-Complex.sqrt z)` has the zero Poincaré expansion in
+$`(z^n)^{-1}` at infinity in any closed sector $`|\arg z| \le \pi / 2 - \delta`
+with $`\delta > 0`. -/
 theorem hasAsymptoticExpansion_zero_cexp_neg_sqrt_sector {δ : ℝ} (hδ : 0 < δ) :
     HasAsymptoticExpansion
       (Bornology.cobounded ℂ ⊓ 𝓟 {z : ℂ | |Complex.arg z| ≤ π / 2 - δ})
@@ -79,7 +87,8 @@ theorem hasAsymptoticExpansion_zero_cexp_neg_sqrt_sector {δ : ℝ} (hδ : 0 < �
   rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 1 / 2)]
   linarith [Real.pi_pos]
 
-/-- `Real.exp (-x)` has the zero Poincaré expansion in `(x ^ n)⁻¹` along `atTop`. -/
+/-- {forward_lean}`Real.exp (-x)` has the zero Poincaré expansion in $`(x^n)^{-1}` along
+{name}`atTop`. -/
 theorem hasAsymptoticExpansion_zero_exp_neg_atTop :
     HasAsymptoticExpansion atTop (fun n (x : ℝ) => (x ^ n)⁻¹) 0 (fun x => Real.exp (-x)) := by
   rw [hasAsymptoticExpansion_iff]

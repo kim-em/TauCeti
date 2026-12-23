@@ -15,37 +15,42 @@ public import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
 import Mathlib.MeasureTheory.Integral.Layercake
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted perimeter of a half-space
 
-For a `C¹` weight `W`, a unit vector `ν` and `c ∈ ℝ`, the weighted perimeter of the half-space
-`H = {x | ⟪x, ν⟫ < c}` in an open set `Ω` is the integral of the density `e^{−W}` against the
-`(n − 1)`-dimensional Hausdorff measure on the part of the boundary hyperplane in `Ω`
-(`TauCeti.weightedPerimeter_setOf_inner_lt`). For the Gaussian weight this gives
-`P_γ({x | ⟪x, ν⟫ < c}) = φ(c)`, the standard normal density at `c`
-(`TauCeti.gaussianPerimeter_setOf_inner_lt`), and likewise `P_γ({x | c < ⟪x, ν⟫}) = φ(c)`
-(`TauCeti.gaussianPerimeter_setOf_lt_inner`). Rescaling a nonzero `ν` to unit length, a
-half-space of Gaussian measure `v` has Gaussian perimeter `I(v)`, the Gaussian isoperimetric
-function (`TauCeti.gaussianPerimeter_setOf_inner_lt_eq_gaussianIsoperimetricProfile`).
-In particular the Gaussian density has finite integral over every hyperplane with nonzero normal
-(`TauCeti.setLIntegral_exp_neg_gaussianWeight_setOf_inner_eq_lt_top`).
+For a $`C^1` weight $`W`, a unit vector $`\nu` and $`c \in \mathbb{R}`, the weighted perimeter of
+the half-space $`H = \{x \mid \langle x, \nu \rangle < c\}` in an open set $`\Omega` is the integral
+of the density $`e^{-W}` against the $`(n - 1)`-dimensional Hausdorff measure on the part of the
+boundary hyperplane in $`\Omega` ({forward}`TauCeti.weightedPerimeter_setOf_inner_lt`). For the
+Gaussian weight this gives $`P_\gamma(\{x \mid \langle x, \nu \rangle < c\}) = \varphi(c)`, the
+standard normal density at $`c` ({forward}`TauCeti.gaussianPerimeter_setOf_inner_lt`), and likewise
+$`P_\gamma(\{x \mid c < \langle x, \nu \rangle\}) = \varphi(c)`
+({forward}`TauCeti.gaussianPerimeter_setOf_lt_inner`). Rescaling a nonzero $`\nu` to unit length, a
+half-space of Gaussian measure $`v` has Gaussian perimeter $`I(v)`, the Gaussian isoperimetric
+function ({forward}`TauCeti.gaussianPerimeter_setOf_inner_lt_eq_gaussianIsoperimetricProfile`). In
+particular the Gaussian density has finite integral over every hyperplane with nonzero normal
+({forward}`TauCeti.setLIntegral_exp_neg_gaussianWeight_setOf_inner_eq_lt_top`).
 
-The route: `V_μ(1_H; Ω) = ∫ e^{−W} d|D1_H|`
-(`TauCeti.weightedVariation_eq_lintegral_variationMeasure`) and the layer-cake formula write
-both sides as `∫₀^∞` of the masses of the open superlevel sets `{e^{−W} > t}`.
-On an open set `U` the perimeter measure of `H` is the Euclidean perimeter
-`P(H; U) = Hⁿ⁻¹(U ∩ {⟪x, ν⟫ = c})` (`TauCeti.perimeter_setOf_inner_lt`). For the Gaussian weight,
-the hyperplane is parametrised by `y ↦ c ν + y` on `ν^⊥`
-(`TauCeti.euclideanHausdorffMeasure_restrict_setOf_inner_eq`), and the Gaussian density at
-`c ν + y` is `φ(c)` times the Gaussian density of `ν^⊥` at `y`. Its integral over any
-subset of the hyperplane is given by
-`TauCeti.setLIntegral_exp_neg_gaussianWeight_eq_gaussianPDF_mul_stdGaussian_hyperplane`.
-For the whole hyperplane the transverse Gaussian measure is `1`.
+The route: $`V_\mu(1_H; \Omega) = \int e^{-W} \, d|D1_H|`
+({name}`TauCeti.weightedVariation_eq_lintegral_variationMeasure`) and the layer-cake formula write
+both sides as $`\int_0^\infty` of the masses of the open superlevel sets $`\{e^{-W} > t\}`. On an
+open set $`U` the perimeter measure of $`H` is the Euclidean perimeter
+$`P(H; U) = H^{n-1}(U \cap \{\langle x, \nu \rangle = c\})`
+({name}`TauCeti.perimeter_setOf_inner_lt`). For the Gaussian weight, the hyperplane is parametrised
+by $`y \mapsto c \nu + y` on $`\nu^\perp`
+({name}`TauCeti.euclideanHausdorffMeasure_restrict_setOf_inner_eq`), and the Gaussian density at
+$`c \nu + y` is $`\varphi(c)` times the Gaussian density of $`\nu^\perp` at $`y`. Its integral over
+any subset of the hyperplane is given by
+{forward}`TauCeti.setLIntegral_exp_neg_gaussianWeight_eq_gaussianPDF_mul_stdGaussian_hyperplane`.
+For the whole hyperplane the transverse Gaussian measure is $`1`.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022).
 -/
 
@@ -61,8 +66,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {ν : E}
 
-/-- **The weighted perimeter of a half-space.** For a `C¹` weight `W`, a unit vector `ν` and an
-open set `Ω`, `P_μ({x | ⟪x, ν⟫ < c}; Ω) = ∫_{Ω ∩ {⟪x, ν⟫ = c}} e^{−W} dHⁿ⁻¹`. -/
+/-- *The weighted perimeter of a half-space.* For a $`C^1` weight {lean}`W`, a unit vector {lean}`ν`
+and an open set {lean}`Ω`,
+$`P_\mu(\{x \mid \langle x, \nu \rangle < c\}; \Omega) = \int_{\Omega \cap \{\langle x, \nu \rangle = c\}} e^{-W} \, dH^{n-1}`.
+-/
 theorem weightedPerimeter_setOf_inner_lt (hW : ContDiff ℝ 1 W) (hν : ‖ν‖ = 1) (c : ℝ)
     (Ω : Opens E) :
     weightedPerimeter W Ω {x | ⟪x, ν⟫ < c} =
@@ -141,8 +148,9 @@ theorem setLIntegral_exp_neg_gaussianWeight_eq_gaussianPDF_mul_stdGaussian_hyper
   simp_rw [hsplit]
   rw [lintegral_const_mul _ hρ, Probability.stdGaussian_eq_withDensity_norm, withDensity_apply']
 
-/-- **The Gaussian perimeter of a half-space.** For a unit vector `ν`, the half-space
-`{x | ⟪x, ν⟫ < c}` has Gaussian perimeter `φ(c)`, the standard normal density at `c`. -/
+/-- *The Gaussian perimeter of a half-space.* For a unit vector {lean}`ν`, the half-space
+{lean}`{x | ⟪x, ν⟫ < c}` has Gaussian perimeter $`\varphi(c)`, the standard normal density at
+{lean}`c`. -/
 theorem gaussianPerimeter_setOf_inner_lt (hν : ‖ν‖ = 1) (c : ℝ) :
     gaussianPerimeter {x : E | ⟪x, ν⟫ < c} = ENNReal.ofReal (gaussianPDFReal 0 1 c) := by
   rw [gaussianPerimeter_def, weightedPerimeter_setOf_inner_lt contDiff_gaussianWeight hν c ⊤,
@@ -152,15 +160,15 @@ theorem gaussianPerimeter_setOf_inner_lt (hν : ‖ν‖ = 1) (c : ℝ) :
     preimage_eq_univ_iff.mpr ((range_smul_add_coe_orthogonal hν c).le)
   rw [hpre, measure_univ, mul_one]
 
-/-- For a nonzero vector `ν`, the half-space `{x | ⟪x, ν⟫ < c}` has Gaussian perimeter
-`φ(c / ‖ν‖)`. -/
+/-- For a nonzero vector {lean}`ν`, the half-space {lean}`{x | ⟪x, ν⟫ < c}` has Gaussian perimeter
+$`\varphi(c / \|\nu\|)`. -/
 theorem gaussianPerimeter_setOf_inner_lt_of_ne_zero (hν : ν ≠ 0) (c : ℝ) :
     gaussianPerimeter {x : E | ⟪x, ν⟫ < c} = ENNReal.ofReal (gaussianPDFReal 0 1 (c / ‖ν‖)) := by
   rw [setOf_inner_lt_eq_smul_inv_norm hν,
     gaussianPerimeter_setOf_inner_lt (ν := ‖ν‖⁻¹ • ν) (norm_smul_inv_norm hν)]
 
-/-- For a nonzero `ν`, the Gaussian density `e^{−W}` has finite integral against the
-`(n − 1)`-dimensional Hausdorff measure on the hyperplane `{z | ⟪z, ν⟫ = c}`. -/
+/-- For a nonzero {lean}`ν`, the Gaussian density $`e^{-W}` has finite integral against the
+$`(n - 1)`-dimensional Hausdorff measure on the hyperplane {lean}`{z | ⟪z, ν⟫ = c}`. -/
 theorem setLIntegral_exp_neg_gaussianWeight_setOf_inner_eq_lt_top (hν : ν ≠ 0) (c : ℝ) :
     (∫⁻ z in {z : E | ⟪z, ν⟫ = c}, ENNReal.ofReal (Real.exp (-gaussianWeight E z))
       ∂μHE[finrank ℝ E - 1]) < ∞ := by
@@ -174,8 +182,9 @@ theorem setLIntegral_exp_neg_gaussianWeight_setOf_inner_eq_lt_top (hν : ν ≠ 
     ← gaussianPerimeter_def, gaussianPerimeter_setOf_inner_lt hv]
   exact ENNReal.ofReal_lt_top
 
-/-- **A half-space of Gaussian measure `v` has Gaussian perimeter `I(v)`.** This holds for every
-vector `ν`: for `ν = 0` the set is `∅` or `E`, of perimeter `0 = I(0) = I(1)`. -/
+/-- *A half-space of Gaussian measure $`v` has Gaussian perimeter $`I(v)`.* This holds for every
+vector {lean}`ν`: for $`\nu = 0` the set is {lean}`(∅ : Set E)` or {lean}`E`, of perimeter
+$`0 = I(0) = I(1)`. -/
 theorem gaussianPerimeter_setOf_inner_lt_eq_gaussianIsoperimetricProfile (ν : E) (c : ℝ) :
     gaussianPerimeter {x : E | ⟪x, ν⟫ < c} = ENNReal.ofReal
       (Probability.gaussianIsoperimetricProfile ((stdGaussian E).real {x | ⟪x, ν⟫ < c})) := by
@@ -187,8 +196,9 @@ theorem gaussianPerimeter_setOf_inner_lt_eq_gaussianIsoperimetricProfile (ν : E
     Probability.measureReal_stdGaussian_setOf_inner_lt (ν := ‖ν‖⁻¹ • ν) (norm_smul_inv_norm hν),
     Probability.gaussianIsoperimetricProfile_cdf]
 
-/-- **The Gaussian perimeter of an upper half-space.** For a unit vector `ν`, the half-space
-`{x | c < ⟪x, ν⟫}` has Gaussian perimeter `φ(c)`, the standard normal density at `c`. -/
+/-- *The Gaussian perimeter of an upper half-space.* For a unit vector {lean}`ν`, the half-space
+{lean}`{x | c < ⟪x, ν⟫}` has Gaussian perimeter $`\varphi(c)`, the standard normal density at
+{lean}`c`. -/
 theorem gaussianPerimeter_setOf_lt_inner (hν : ‖ν‖ = 1) (c : ℝ) :
     gaussianPerimeter {x : E | c < ⟪x, ν⟫} = ENNReal.ofReal (gaussianPDFReal 0 1 c) := by
   have h : {x : E | c < ⟪x, ν⟫} = {x | ⟪x, -ν⟫ < -c} := by

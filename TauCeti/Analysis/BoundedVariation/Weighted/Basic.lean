@@ -10,94 +10,108 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted variation and weighted perimeter
 
-Let `E` be a finite-dimensional real inner product space and `W : E → ℝ` a weight, normally of
-class `C¹`, with measure `μ = e^{−W} · volume`. The weighted divergence of a vector field `X` is
-`div_μ X = div X − ⟨∇W, X⟩`, written here with the derivative `DW(x)(X x) = ⟨∇W(x), X x⟩`, so
-that `div (e^{−W} X) = e^{−W} div_μ X` (`TauCeti.trace_fderiv_exp_neg_smul`, in
-`TauCeti.Analysis.Distribution.TestFunction.Divergence`).
+Let $`E` be a finite-dimensional real inner product space and $`W : E \to \mathbb{R}` a weight,
+normally of class $`C^1`, with measure $`\mu = e^{-W} \cdot \operatorname{volume}`. The weighted
+divergence of a vector field $`X` is
+$`\operatorname{div}_\mu X = \operatorname{div} X - \langle \nabla W, X \rangle`, written here with
+the derivative $`DW(x)(X(x)) = \langle \nabla W(x), X(x) \rangle`, so that
+$`\operatorname{div}(e^{-W} X) = e^{-W} \operatorname{div}_\mu X`
+({name}`TauCeti.trace_fderiv_exp_neg_smul`, in
+{module}`TauCeti.Analysis.Distribution.TestFunction.Divergence`).
 
-The **weighted variation** of `u : E → ℝ` on an open set `Ω` is the extended supremum
+The *weighted variation* of $`u : E \to \mathbb{R}` on an open set $`\Omega` is the extended
+supremum
 
-`V_μ(u; Ω) = ⨆ { ∫ (div X − DW X) e^{−W} u dx | X ∈ 𝓓(Ω, E), ‖X x‖ ≤ 1 for all x }`
+$`V_\mu(u; \Omega) = \sup \{ \int (\operatorname{div} X - DW\, X) e^{-W} u \, dx \mid X \in \mathcal{D}(\Omega, E),\ \|X(x)\| \le 1 \text{ for all } x \}`
 
-(`TauCeti.weightedVariation`), and the **weighted perimeter** of a set is the weighted variation
-of its indicator (`TauCeti.weightedPerimeter`). For the Gaussian weight
-`W(x) = ‖x‖²/2 + (n/2) log 2π` (`TauCeti.gaussianWeight`), whose measure is the standard Gaussian
-measure, the weighted perimeter in the whole space is the **Gaussian perimeter**
-(`TauCeti.gaussianPerimeter`); a half-space at distance `s` from the origin has Gaussian perimeter
-`φ(s)` for the standard normal density `φ`.
+({forward}`TauCeti.weightedVariation`), and the *weighted perimeter* of a set is the weighted
+variation of its indicator ({forward}`TauCeti.weightedPerimeter`). For the Gaussian weight
+$`W(x) = \|x\|^2/2 + (n/2) \log 2\pi` ({forward}`TauCeti.gaussianWeight`), whose measure is the
+standard Gaussian measure, the weighted perimeter in the whole space is the *Gaussian perimeter*
+({forward}`TauCeti.gaussianPerimeter`); a half-space at distance $`s` from the origin has Gaussian
+perimeter $`\varphi(s)` for the standard normal density $`\varphi`.
 
-Since `div (e^{−W} X) = e^{−W} div_μ X`, the weighted variation is also the supremum of `∫ u div Y`
-over vector fields `Y` with compact support in `Ω` and `‖Y‖ ≤ e^{−W}`, smooth or only `C¹` (the
-**density-bounded form**). Comparing these fields with the unit-bounded fields of the Euclidean
-variation `|Du|(Ω) = TauCeti.totalVariationOn volume Ω u` gives `m |Du|(Ω) ≤ V_μ(u; Ω) ≤ M |Du|(Ω)`
-whenever `m ≤ e^{−W} ≤ M` on `Ω`. As `e^{−W}` is bounded below by a positive constant on every
-compact set, a function of finite weighted variation has locally finite Euclidean variation.
+Since $`\operatorname{div}(e^{-W} X) = e^{-W} \operatorname{div}_\mu X`, the weighted variation is
+also the supremum of $`\int u \operatorname{div} Y` over vector fields $`Y` with compact support in
+$`\Omega` and $`\|Y\| \le e^{-W}`, smooth or only $`C^1` (the *density-bounded form*). Comparing
+these fields with the unit-bounded fields of the Euclidean variation $`|Du|(\Omega)` =
+{forward_lean (ns := MeasureTheory)}`TauCeti.totalVariationOn volume Ω u` gives
+$`m |Du|(\Omega) \le V_\mu(u; \Omega) \le M |Du|(\Omega)` whenever $`m \le e^{-W} \le M` on
+$`\Omega`. As $`e^{-W}` is bounded below by a positive constant on every compact set, a function of
+finite weighted variation has locally finite Euclidean variation.
 
-The weighted divergence matters: the supremum of `∫_U div X dμ`, which is Tau Ceti's
-`TauCeti.perimeter μ Ω U` with the measure `μ` in place of `volume`, is not complement invariant
-and assigns positive perimeter to the whole space for the Gaussian measure. The weighted
-perimeter has neither defect (`TauCeti.weightedPerimeter_compl`,
-`TauCeti.weightedPerimeter_univ`).
+The weighted divergence matters: the supremum of $`\int_U \operatorname{div} X \, d\mu`, which is
+Tau Ceti's
+{forward_lean (ns := MeasureTheory)}`TauCeti.perimeter μ Ω U` with the measure $`\mu` in place of
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, is not complement invariant and assigns
+positive perimeter to the whole space for the Gaussian measure. The weighted perimeter has neither
+defect ({forward}`TauCeti.weightedPerimeter_compl`, {forward}`TauCeti.weightedPerimeter_univ`).
 
 ## Main declarations
 
-* `TauCeti.weightedVariation W Ω u`, `TauCeti.weightedPerimeter W Ω U`: the weighted variation
-  and perimeter.
-* `TauCeti.gaussianWeight E`, `TauCeti.gaussianPerimeter U`: the Gaussian weight and the
-  Gaussian perimeter.
-* `TauCeti.weightedMeasure W`: the measure `e^{−W} · volume`, absolutely continuous with
-  respect to `volume` (`TauCeti.weightedMeasure_absolutelyContinuous`), and, for an almost
-  everywhere measurable weight, conversely
-  (`TauCeti.volume_absolutelyContinuous_weightedMeasure`); when it is finite and `E` is
-  nontrivial, the measure of a ball is strictly increasing in the radius
-  (`TauCeti.strictMonoOn_weightedMeasure_ball`).
-* `LinearIsometryEquiv.gaussianWeight_apply`, `LinearIsometryEquiv.gaussianWeight_comp`: the
-  Gaussian weight is invariant under linear isometry equivalences.
-* `TauCeti.weightedVariation_eq_iSup_trace_fderiv`: for a differentiable weight, the weighted
-  variation pairs `u` with the divergences of the fields `e^{−W} X`.
-* `TauCeti.integral_trace_fderiv_sub_fderiv_mul_exp_neg_eq_zero`,
-  `TauCeti.integral_divergenceCLM_sub_fderiv_mul_exp_neg_eq_zero`: for a `C¹` weight, the weighted
-  divergence of a compactly supported `C¹` vector field, and so of a test vector field, has
-  `μ`-integral zero.
-* `TauCeti.weightedDivergence_eq_zero_of_notMem_tsupport`, `TauCeti.continuous_weightedDivergence`:
-  the weighted divergence of a test vector field vanishes off its support and, for a weight that
-  is `C¹` on `Ω`, is continuous.
-* `TauCeti.ofReal_integral_le_weightedVariation_of_contDiff`: `C¹` vector fields with compact
-  support in `Ω` and norm at most `1` bound the weighted variation from below.
-* `TauCeti.weightedVariation_eq_iSup_norm_le_exp_neg` and
-  `TauCeti.weightedVariation_eq_iSup_contDiff_norm_le_exp_neg`: the density-bounded form, over
-  test vector fields and over `C¹` vector fields bounded by `e^{−W}`.
-* `TauCeti.weightedVariation_le_mul_totalVariationOn` and
-  `TauCeti.mul_totalVariationOn_le_weightedVariation`: comparison with the Euclidean variation
-  under bounds `m ≤ e^{−W} ≤ M` on `Ω`.
-* `TauCeti.exists_mul_totalVariationOn_le_weightedVariation`: every compact subset of `Ω` has an
-  open neighbourhood `U` and a constant `m > 0` with `m |Du|(U) ≤ V_μ(u; Ω)` for all `u`.
-* `TauCeti.exists_totalVariationOn_ne_top_of_weightedVariation_ne_top`: a function of finite
-  weighted variation on `Ω` has locally finite Euclidean variation on `Ω`.
-* `TauCeti.weightedVariation_congr_ae`, `TauCeti.weightedVariation_mono`,
-  `TauCeti.weightedVariation_smul` and `TauCeti.weightedVariation_add_le`: locality,
-  monotonicity in the open set, absolute homogeneity and subadditivity, also over finite sums
-  (`TauCeti.weightedVariation_sum_le`) and, for the perimeter, over finite disjoint unions
-  (`TauCeti.weightedPerimeter_biUnion_le`).
-* `TauCeti.weightedVariation_add_const`, `TauCeti.weightedPerimeter_compl`,
-  `TauCeti.weightedPerimeter_empty` and `TauCeti.weightedPerimeter_univ`: for a `C¹` weight,
-  constants have no variation and complements have the same perimeter.
-* `TauCeti.weightedVariation_weight_add_const`: adding a constant `c` to the weight multiplies the
-  weighted variation by `e^{−c}`.
-* `TauCeti.weightedVariation_zero_weight` and `TauCeti.weightedPerimeter_zero_weight`: the weight
-  `0` gives the Euclidean variation `TauCeti.totalVariationOn volume Ω u` and perimeter
-  `TauCeti.perimeter volume Ω U`.
+* {forward_lean (ns := MeasureTheory)}`TauCeti.weightedVariation W Ω u`,
+  {forward_lean (ns := MeasureTheory)}`TauCeti.weightedPerimeter W Ω U`: the weighted
+  variation and perimeter.
+* {forward}`TauCeti.gaussianWeight` of $`E`, {forward}`TauCeti.gaussianPerimeter` of $`U`: the
+  Gaussian weight and the Gaussian perimeter.
+* {forward}`TauCeti.weightedMeasure` of $`W`: the measure $`e^{-W} \cdot \operatorname{volume}`,
+  absolutely continuous with respect to {name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+  ({forward}`TauCeti.weightedMeasure_absolutelyContinuous`), and, for an almost everywhere
+  measurable weight, conversely ({forward}`TauCeti.volume_absolutelyContinuous_weightedMeasure`);
+  when it is finite and $`E` is nontrivial, the measure of a ball is strictly increasing in the
+  radius ({forward}`TauCeti.strictMonoOn_weightedMeasure_ball`).
+* {forward}`LinearIsometryEquiv.gaussianWeight_apply`,
+  {forward}`LinearIsometryEquiv.gaussianWeight_comp`: the Gaussian weight is invariant under linear
+  isometry equivalences.
+* {forward}`TauCeti.weightedVariation_eq_iSup_trace_fderiv`: for a differentiable weight, the
+  weighted variation pairs $`u` with the divergences of the fields $`e^{-W} X`.
+* {forward}`TauCeti.integral_trace_fderiv_sub_fderiv_mul_exp_neg_eq_zero`,
+  {forward}`TauCeti.integral_divergenceCLM_sub_fderiv_mul_exp_neg_eq_zero`: for a $`C^1` weight, the
+  weighted divergence of a compactly supported $`C^1` vector field, and so of a test vector field,
+  has $`\mu`-integral zero.
+* {forward}`TauCeti.weightedDivergence_eq_zero_of_notMem_tsupport`,
+  {forward}`TauCeti.continuous_weightedDivergence`: the weighted divergence of a test vector field
+  vanishes off its support and, for a weight that is $`C^1` on $`\Omega`, is continuous.
+* {forward}`TauCeti.ofReal_integral_le_weightedVariation_of_contDiff`: $`C^1` vector fields with
+  compact support in $`\Omega` and norm at most $`1` bound the weighted variation from below.
+* {forward}`TauCeti.weightedVariation_eq_iSup_norm_le_exp_neg` and
+  {forward}`TauCeti.weightedVariation_eq_iSup_contDiff_norm_le_exp_neg`: the density-bounded form,
+  over test vector fields and over $`C^1` vector fields bounded by $`e^{-W}`.
+* {forward}`TauCeti.weightedVariation_le_mul_totalVariationOn` and
+  {forward}`TauCeti.mul_totalVariationOn_le_weightedVariation`: comparison with the Euclidean
+  variation under bounds $`m \le e^{-W} \le M` on $`\Omega`.
+* {forward}`TauCeti.exists_mul_totalVariationOn_le_weightedVariation`: every compact subset of
+  $`\Omega` has an open neighbourhood $`U` and a constant $`m > 0` with
+  $`m |Du|(U) \le V_\mu(u; \Omega)` for all $`u`.
+* {forward}`TauCeti.exists_totalVariationOn_ne_top_of_weightedVariation_ne_top`: a function of
+  finite weighted variation on $`\Omega` has locally finite Euclidean variation on $`\Omega`.
+* {forward}`TauCeti.weightedVariation_congr_ae`, {forward}`TauCeti.weightedVariation_mono`,
+  {forward}`TauCeti.weightedVariation_smul` and {forward}`TauCeti.weightedVariation_add_le`:
+  locality, monotonicity in the open set, absolute homogeneity and subadditivity, also over finite
+  sums ({forward}`TauCeti.weightedVariation_sum_le`) and, for the perimeter, over finite disjoint
+  unions ({forward}`TauCeti.weightedPerimeter_biUnion_le`).
+* {forward}`TauCeti.weightedVariation_add_const`, {forward}`TauCeti.weightedPerimeter_compl`,
+  {forward}`TauCeti.weightedPerimeter_empty` and {forward}`TauCeti.weightedPerimeter_univ`: for a
+  $`C^1` weight, constants have no variation and complements have the same perimeter.
+* {forward}`TauCeti.weightedVariation_weight_add_const`: adding a constant $`c` to the weight
+  multiplies the weighted variation by $`e^{-c}`.
+* {forward}`TauCeti.weightedVariation_zero_weight` and
+  {forward}`TauCeti.weightedPerimeter_zero_weight`: the weight $`0` gives the Euclidean variation
+  {forward_lean (ns := MeasureTheory)}`TauCeti.totalVariationOn volume Ω u` and perimeter
+  {forward_lean (ns := MeasureTheory)}`TauCeti.perimeter volume Ω U`.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Section 3.
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011), equation (2.5).
 -/
 
@@ -114,9 +128,11 @@ section GaussianWeight
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **Gaussian weight** `W(x) = ‖x‖²/2 + (n/2) log 2π` with `n = dim E`, so that `e^{−W}` is
-the density `(2π)^{−n/2} e^{−‖x‖²/2}` of the standard Gaussian measure against `volume`
-(`TauCeti.Probability.stdGaussian_eq_withDensity_norm`). -/
+/-- The *Gaussian weight* $`W(x) = \|x\|^2/2 + (n/2) \log 2\pi` with $`n = \dim E`, so that
+$`e^{-W}` is the density $`(2\pi)^{-n/2} e^{-\|x\|^2/2}` of the standard Gaussian measure against
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+({name (scope := "TauCeti.Probability.Distributions.Gaussian.Density")}`TauCeti.Probability.stdGaussian_eq_withDensity_norm`).
+-/
 def gaussianWeight (x : E) : ℝ :=
   ‖x‖ ^ 2 / 2 + (Module.finrank ℝ E : ℝ) / 2 * Real.log (2 * Real.pi)
 
@@ -135,7 +151,7 @@ theorem contDiff_gaussianWeight {n : WithTop ℕ∞} : ContDiff ℝ n (gaussianW
   rw [h]
   exact ((contDiff_norm_sq ℝ).div_const _).add contDiff_const
 
-/-- The Gaussian weight has derivative `⟨x, ·⟩` at `x`. -/
+/-- The Gaussian weight has derivative $`\langle x, \cdot\rangle` at {lean}`x`. -/
 theorem hasFDerivAt_gaussianWeight (x : E) :
     HasFDerivAt (gaussianWeight E) (innerSL ℝ x) x := by
   have h : gaussianWeight E = fun x =>
@@ -149,17 +165,17 @@ theorem hasFDerivAt_gaussianWeight (x : E) :
   · funext y; ring
   · ext v; simp
 
-/-- The derivative of the Gaussian weight at `x` is `⟨x, ·⟩`. -/
+/-- The derivative of the Gaussian weight at {lean}`x` is $`\langle x, \cdot\rangle`. -/
 @[simp]
 theorem fderiv_gaussianWeight (x : E) : fderiv ℝ (gaussianWeight E) x = innerSL ℝ x :=
   (hasFDerivAt_gaussianWeight x).fderiv
 
-/-- The Gaussian density `e^{−W}` is continuous. -/
+/-- The Gaussian density $`e^{-W}` is continuous. -/
 theorem continuous_exp_neg_gaussianWeight : Continuous fun x => Real.exp (-gaussianWeight E x) :=
   (contDiff_gaussianWeight (n := 0)).continuous.neg.rexp
 
-/-- The Gaussian density on the sphere of radius `r` about the origin is
-`(2π)^{−n/2} e^{−r²/2}`. -/
+/-- The Gaussian density on the sphere of radius {lean}`r` about the origin is
+$`(2\pi)^{-n/2} e^{-r^2/2}`. -/
 theorem exp_neg_gaussianWeight_of_norm_eq {r : ℝ} {x : E} (hx : ‖x‖ = r) :
     Real.exp (-gaussianWeight E x) =
       (2 * Real.pi) ^ (-(Module.finrank ℝ E : ℝ) / 2) * Real.exp (-(r ^ 2 / 2)) := by
@@ -168,8 +184,8 @@ theorem exp_neg_gaussianWeight_of_norm_eq {r : ℝ} {x : E} (hx : ‖x‖ = r) :
   ring
 
 open scoped RealInnerProductSpace in
-/-- Translating the argument of the Gaussian density by `v` multiplies it by
-`e^{−⟨y, v⟩ − ‖v‖² / 2}`. -/
+/-- Translating the argument of the Gaussian density by {lean}`v` multiplies it by
+$`e^{-\langle y, v \rangle - \|v\|^2 / 2}`. -/
 theorem exp_neg_gaussianWeight_add (y v : E) :
     Real.exp (-gaussianWeight E (y + v)) =
       Real.exp (-(⟪y, v⟫ + ‖v‖ ^ 2 / 2)) * Real.exp (-gaussianWeight E y) := by
@@ -178,7 +194,7 @@ theorem exp_neg_gaussianWeight_add (y v : E) :
   ring
 
 /-- The Gaussian weight is invariant under linear isometry equivalences:
-`W_{E'}(e x) = W_E(x)`. -/
+$`W_{E'}(e x) = W_E(x)`. -/
 @[simp]
 theorem _root_.LinearIsometryEquiv.gaussianWeight_apply {E' : Type*} [NormedAddCommGroup E']
     [InnerProductSpace ℝ E'] (e : E ≃ₗᵢ[ℝ] E') (x : E) :
@@ -196,26 +212,30 @@ end GaussianWeight
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {Ω Ω' : Opens E} {u v : E → ℝ} {s : Set E}
 
-/-- The **weighted variation** `V_μ(u; Ω)` of `u` on the open set `Ω` for the density `e^{−W}`:
-the extended supremum of `∫ (div X − DW X) e^{−W} u dx` over test vector fields `X ∈ 𝓓(Ω, E)`
-with `‖X x‖ ≤ 1` everywhere. Here `div X − DW X` is the weighted divergence
-`div X − ⟨∇W, X⟩`, so the integral is `∫ u div_μ X dμ` for `μ = e^{−W} · volume`. For the
-weight `0` it is `TauCeti.totalVariationOn volume Ω u` (`TauCeti.weightedVariation_zero_weight`).
-It is meaningful for a `C¹` weight and `u` locally integrable on `Ω`; otherwise the integrals may
-be Mathlib's junk value `0`. -/
+/-- The *weighted variation* $`V_\mu(u; \Omega)` of {lean}`u` on the open set {lean}`Ω` for the
+density $`e^{-W}`: the extended supremum of $`\int (\operatorname{div} X - DW\, X) e^{-W} u \, dx`
+over test vector fields $`X \in \mathcal{D}(\Omega, E)` with $`\|X x\| \le 1` everywhere. Here
+$`\operatorname{div} X - DW\, X` is the weighted divergence
+$`\operatorname{div}(X) - \langle\nabla W, X\rangle`, so the integral is
+$`\int u \operatorname{div}_\mu X \, d\mu` for $`\mu = e^{-W} \cdot \operatorname{volume}`. For the
+weight $`0` it is the variation {name}`TauCeti.totalVariationOn` of $`u` on $`\Omega` for
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+({forward}`TauCeti.weightedVariation_zero_weight`). It is meaningful for a $`C^1` weight and
+{lean}`u` locally integrable on {lean}`Ω`; otherwise the integrals may be Mathlib's junk value $`0`.
+-/
 def weightedVariation (W : E → ℝ) (Ω : Opens E) (u : E → ℝ) : ℝ≥0∞ :=
   ⨆ (X : 𝓓(Ω, E)) (_ : ∀ x, ‖X x‖ ≤ 1),
     ENNReal.ofReal (∫ x, (divergenceCLM X x - fderiv ℝ W x (X x)) * Real.exp (-W x) * u x)
 
-/-- The defining supremum of `TauCeti.weightedVariation`. -/
+/-- The defining supremum of {name}`TauCeti.weightedVariation`. -/
 theorem weightedVariation_def : weightedVariation W Ω u =
     ⨆ (X : 𝓓(Ω, E)) (_ : ∀ x, ‖X x‖ ≤ 1),
       ENNReal.ofReal (∫ x, (divergenceCLM X x - fderiv ℝ W x (X x)) * Real.exp (-W x) * u x) :=
   (rfl)
 
-/-- The **weighted perimeter** `P_μ(U; Ω)` of `U` in the open set `Ω` for the density `e^{−W}`:
-the weighted variation of its indicator. It is meaningful for a `C¹` weight and `U ∩ Ω`
-null-measurable. -/
+/-- The *weighted perimeter* $`P_\mu(U; \Omega)` of {lean}`U` in the open set {lean}`Ω` for the
+density $`e^{-W}`: the weighted variation of its indicator. It is meaningful for a $`C^1` weight and
+$`U \cap \Omega` null-measurable. -/
 def weightedPerimeter (W : E → ℝ) (Ω : Opens E) (U : Set E) : ℝ≥0∞ :=
   weightedVariation W Ω (U.indicator 1)
 
@@ -223,9 +243,10 @@ def weightedPerimeter (W : E → ℝ) (Ω : Opens E) (U : Set E) : ℝ≥0∞ :=
 theorem weightedPerimeter_def : weightedPerimeter W Ω s = weightedVariation W Ω (s.indicator 1) :=
   (rfl)
 
-/-- The **Gaussian perimeter** `P_γ(U)` of `U`: its weighted perimeter in the whole space for the
-Gaussian weight, whose measure is the standard Gaussian measure. A half-space at distance `s`
-from the origin has Gaussian perimeter `φ(s)` for the standard normal density `φ`. -/
+/-- The *Gaussian perimeter* $`P_{\gamma}(U)` of {lean}`U`: its weighted perimeter in the whole
+space for the Gaussian weight, whose measure is the standard Gaussian measure. A half-space at
+distance $`s` from the origin has Gaussian perimeter $`\varphi(s)` for the standard normal density
+$`\varphi`. -/
 def gaussianPerimeter (U : Set E) : ℝ≥0∞ :=
   weightedPerimeter (gaussianWeight E) ⊤ U
 
@@ -235,23 +256,26 @@ theorem gaussianPerimeter_def : gaussianPerimeter s = weightedPerimeter (gaussia
   (rfl)
 
 variable (W) in
-/-- The measure `μ = e^{−W} · volume` of the weight `W`. -/
+/-- The measure $`\mu = e^{-W} \cdot \operatorname{volume}` of the weight {lean}`W`. -/
 def weightedMeasure : Measure E :=
   volume.withDensity fun x => ENNReal.ofReal (Real.exp (-W x))
 
 variable (W) in
-/-- The measure of a weight is `volume` with the density `e^{−W}`. -/
+/-- The measure of a weight is {name (full := MeasureTheory.MeasureSpace.volume)}`volume` with the
+density $`e^{-W}`. -/
 theorem weightedMeasure_def :
     weightedMeasure W = volume.withDensity fun x => ENNReal.ofReal (Real.exp (-W x)) :=
   (rfl)
 
-/-- The measure of a weight is absolutely continuous with respect to `volume`. -/
+/-- The measure of a weight is absolutely continuous with respect to
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`. -/
 theorem weightedMeasure_absolutelyContinuous : weightedMeasure W ≪ volume := by
   rw [weightedMeasure_def]
   exact withDensity_absolutelyContinuous _ _
 
-/-- For an almost everywhere measurable weight, `volume` is absolutely continuous with respect to
-the measure of the weight, the density `e^{−W}` being positive. -/
+/-- For an almost everywhere measurable weight,
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is absolutely continuous with respect to
+the measure of the weight, the density $`e^{-W}` being positive. -/
 theorem volume_absolutelyContinuous_weightedMeasure (hW : AEMeasurable W volume) :
     volume ≪ weightedMeasure W := by
   rw [weightedMeasure_def]
@@ -259,8 +283,8 @@ theorem volume_absolutelyContinuous_weightedMeasure (hW : AEMeasurable W volume)
     (.of_forall fun x => (ENNReal.ofReal_pos.2 (Real.exp_pos _)).ne')
 
 /-- In dimension at least one, for an almost everywhere measurable weight with finite measure, the
-measure of the ball `B(x, r)` is strictly increasing in `r ≥ 0`: the shell between two radii
-contains a nonempty open set, which has positive measure since `e^{−W} > 0`. -/
+measure of the ball $`B(x, r)` is strictly increasing in $`r \ge 0`: the shell between two radii
+contains a nonempty open set, which has positive measure since $`e^{-W} > 0`. -/
 theorem strictMonoOn_weightedMeasure_ball [Nontrivial E] (hW : AEMeasurable W volume)
     [IsFiniteMeasure (weightedMeasure W)] (x : E) :
     StrictMonoOn (fun r => weightedMeasure W (Metric.ball x r)) (Ici 0) := by
@@ -298,8 +322,9 @@ theorem weightedVariation_le_iff {c : ℝ≥0∞} : weightedVariation W Ω u ≤
         c :=
   iSup₂_le_iff
 
-/-- **The divergence form.** For a differentiable weight, the weighted variation pairs `u` with the
-divergences `div (e^{−W} X)` of the fields `e^{−W} X`, `X ∈ 𝓓(Ω, E)` with `‖X‖ ≤ 1`. -/
+/-- *The divergence form.* For a differentiable weight, the weighted variation pairs {lean}`u` with
+the divergences $`\operatorname{div}(e^{-W} X)` of the fields $`e^{-W} X`,
+$`X \in \mathcal{D}(\Omega, E)` with $`\|X\| \le 1`. -/
 theorem weightedVariation_eq_iSup_trace_fderiv (hW : Differentiable ℝ W) :
     weightedVariation W Ω u = ⨆ (X : 𝓓(Ω, E)) (_ : ∀ x, ‖X x‖ ≤ 1), ENNReal.ofReal
       (∫ x, LinearMap.trace ℝ E
@@ -319,8 +344,8 @@ theorem weightedDivergence_eq_zero_of_notMem_tsupport (X : 𝓓(Ω, E)) {x : E} 
   simp
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For a weight that is `C¹` on `Ω`, the weighted divergence of a test vector field on `Ω` is
-continuous. -/
+/-- For a weight that is $`C^1` on {lean}`Ω`, the weighted divergence of a test vector field on
+{lean}`Ω` is continuous. -/
 theorem continuous_weightedDivergence (hW : ContDiffOn ℝ 1 W Ω) (X : 𝓓(Ω, E)) :
     Continuous fun x => (divergenceCLM X x - fderiv ℝ W x (X x)) * Real.exp (-W x) := by
   refine continuous_iff_continuousAt.2 fun x => ?_
@@ -335,8 +360,8 @@ theorem continuous_weightedDivergence (hW : ContDiffOn ℝ 1 W Ω) (X : 𝓓(Ω,
     filter_upwards [(isClosed_tsupport X).isOpen_compl.mem_nhds hx] with y hy
     exact (weightedDivergence_eq_zero_of_notMem_tsupport X hy).symm
 
-/-- For a weight that is `C¹` on `Ω` and `u` locally integrable on `Ω`, the weighted pairing of
-`u` with a test vector field on `Ω` is integrable. -/
+/-- For a weight that is $`C^1` on {lean}`Ω` and {lean}`u` locally integrable on {lean}`Ω`, the
+weighted pairing of {lean}`u` with a test vector field on {lean}`Ω` is integrable. -/
 theorem integrable_weightedDivergence_mul (hW : ContDiffOn ℝ 1 W Ω)
     (hu : LocallyIntegrableOn u Ω) (X : 𝓓(Ω, E)) :
     Integrable fun x => (divergenceCLM X x - fderiv ℝ W x (X x)) * Real.exp (-W x) * u x := by
@@ -348,8 +373,9 @@ theorem integrable_weightedDivergence_mul (hW : ContDiffOn ℝ 1 W Ω)
   apply hx
   rw [weightedDivergence_eq_zero_of_notMem_tsupport X hxs, zero_mul]
 
-/-- **The weighted divergence theorem.** For a `C¹` weight, `∫ div_μ X dμ = 0` for every `C¹`
-vector field `X` with compact support: the integral of `(div X − DW X) e^{−W}` vanishes. -/
+/-- *The weighted divergence theorem.* For a $`C^1` weight,
+$`\int \operatorname{div}_\mu X \, d\mu = 0` for every $`C^1` vector field {lean}`X` with compact
+support: the integral of $`(\operatorname{div} X - DW\, X) e^{-W}` vanishes. -/
 theorem integral_trace_fderiv_sub_fderiv_mul_exp_neg_eq_zero (hW : ContDiff ℝ 1 W) {X : E → E}
     (hX : ContDiff ℝ 1 X) (hXc : HasCompactSupport X) :
     ∫ x, (LinearMap.trace ℝ E (fderiv ℝ X x : E →ₗ[ℝ] E) - fderiv ℝ W x (X x)) *
@@ -368,8 +394,8 @@ theorem integral_trace_fderiv_sub_fderiv_mul_exp_neg_eq_zero (hW : ContDiff ℝ 
         (traceCLM ℝ E).integral_comp_comm hint
     _ = 0 := by rw [integral_fderiv_eq_zero_of_hasCompactSupport hY hYc, map_zero]
 
-/-- **The weighted divergence theorem for test vector fields.** For a `C¹` weight,
-`∫ div_μ X dμ = 0` for every test vector field `X`. -/
+/-- *The weighted divergence theorem for test vector fields.* For a $`C^1` weight,
+$`\int \operatorname{div}_\mu X \, d\mu = 0` for every test vector field {lean}`X`. -/
 theorem integral_divergenceCLM_sub_fderiv_mul_exp_neg_eq_zero (hW : ContDiff ℝ 1 W)
     (X : 𝓓(Ω, E)) :
     ∫ x, (divergenceCLM X x - fderiv ℝ W x (X x)) * Real.exp (-W x) = 0 := by
@@ -379,13 +405,13 @@ theorem integral_divergenceCLM_sub_fderiv_mul_exp_neg_eq_zero (hW : ContDiff ℝ
 /-! ### Density-bounded fields -/
 
 omit [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] in
-/-- For a `C¹` weight, the density `e^{−W}` is `C¹`. -/
+/-- For a $`C^1` weight, the density $`e^{-W}` is $`C^1`. -/
 private theorem contDiff_exp_neg (hW : ContDiff ℝ 1 W) : ContDiff ℝ 1 fun x => Real.exp (-W x) :=
   by fun_prop
 
-/-- For a `C¹` weight, a `C¹` vector field `X` with compact support in `Ω` and `‖X x‖ ≤ 1`
-everywhere bounds the weighted variation from below, as the test vector fields of its definition
-do (`TauCeti.ofReal_integral_le_weightedVariation`). -/
+/-- For a $`C^1` weight, a $`C^1` vector field {lean}`X` with compact support in {lean}`Ω` and
+$`\|X x\| \le 1` everywhere bounds the weighted variation from below, as the test vector fields of
+its definition do ({name}`TauCeti.ofReal_integral_le_weightedVariation`). -/
 theorem ofReal_integral_le_weightedVariation_of_contDiff (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) {X : E → E} (hX : ContDiff ℝ 1 X) (hXc : HasCompactSupport X)
     (hXΩ : tsupport X ⊆ Ω) (hX1 : ∀ x, ‖X x‖ ≤ 1) :
@@ -404,9 +430,10 @@ theorem ofReal_integral_le_weightedVariation_of_contDiff (hW : ContDiff ℝ 1 W)
   simp_rw [hdiv (φ.contDiff.of_le (by simp)), ← divergenceCLM_apply]
   exact ofReal_integral_le_weightedVariation φ hφ
 
-/-- **Density-bounded fields.** For a `C¹` weight, a `C¹` vector field `Y` with compact support in
-`Ω` and `‖Y x‖ ≤ e^{−W(x)}` everywhere bounds the weighted variation from below:
-`∫ div Y * u ≤ V_μ(u; Ω)`, where `div Y = tr (DY)`. -/
+/-- *Density-bounded fields.* For a $`C^1` weight, a $`C^1` vector field {lean}`Y` with compact
+support in {lean}`Ω` and $`\|Y x\| \le e^{-W(x)}` everywhere bounds the weighted variation from
+below: $`\int \operatorname{div} Y \cdot u \le V_\mu(u; \Omega)`, where
+$`\operatorname{div} Y = \operatorname{tr}(DY)`. -/
 theorem ofReal_integral_trace_fderiv_mul_le_weightedVariation (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) {Y : E → E} (hY : ContDiff ℝ 1 Y) (hYc : HasCompactSupport Y)
     (hYΩ : tsupport Y ⊆ Ω) (hYW : ∀ x, ‖Y x‖ ≤ Real.exp (-W x)) :
@@ -426,9 +453,9 @@ theorem ofReal_integral_trace_fderiv_mul_le_weightedVariation (hW : ContDiff ℝ
   rw [← trace_fderiv_exp_neg_smul ((hW.differentiable one_ne_zero) x)
     (hX.differentiable one_ne_zero x), hYX]
 
-/-- **The density-bounded form.** For a `C¹` weight and `u` locally integrable on `Ω`, the
-weighted variation is the supremum of `∫ div Y * u` over test vector fields `Y ∈ 𝓓(Ω, E)` with
-`‖Y x‖ ≤ e^{−W(x)}` everywhere. -/
+/-- *The density-bounded form.* For a $`C^1` weight and {lean}`u` locally integrable on {lean}`Ω`,
+the weighted variation is the supremum of $`\int \operatorname{div} Y \cdot u` over test vector
+fields $`Y \in \mathcal{D}(\Omega, E)` with $`\|Y x\| \le e^{-W(x)}` everywhere. -/
 theorem weightedVariation_eq_iSup_norm_le_exp_neg (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) :
     weightedVariation W Ω u = ⨆ (Y : 𝓓(Ω, E)) (_ : ∀ x, ‖Y x‖ ≤ Real.exp (-W x)),
@@ -451,9 +478,11 @@ theorem weightedVariation_eq_iSup_norm_le_exp_neg (hW : ContDiff ℝ 1 W)
     exact ofReal_integral_trace_fderiv_mul_le_weightedVariation hW hu
       (Y.contDiff.of_le (by simp)) Y.hasCompactSupport Y.tsupport_subset hY
 
-/-- **The density-bounded form over `C¹` fields.** For a `C¹` weight and `u` locally integrable
-on `Ω`, the weighted variation is the supremum of `∫ div Y * u` over `C¹` vector fields `Y` with
-compact support in `Ω` and `‖Y x‖ ≤ e^{−W(x)}` everywhere, where `div Y = tr (DY)`. -/
+/-- *The density-bounded form over $`C^1` fields.* For a $`C^1` weight and {lean}`u` locally
+integrable on {lean}`Ω`, the weighted variation is the supremum of
+$`\int \operatorname{div} Y \cdot u` over $`C^1` vector fields $`Y` with compact support in
+{lean}`Ω` and $`\|Y x\| \le e^{-W(x)}` everywhere, where
+$`\operatorname{div} Y = \operatorname{tr}(DY)`. -/
 theorem weightedVariation_eq_iSup_contDiff_norm_le_exp_neg (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) :
     weightedVariation W Ω u = ⨆ (Y : E → E) (_ : ContDiff ℝ 1 Y) (_ : HasCompactSupport Y)
@@ -481,7 +510,8 @@ theorem weightedPerimeter_empty : weightedPerimeter W Ω ∅ = 0 := by
   rw [weightedPerimeter_def, indicator_empty]
   exact weightedVariation_zero
 
-/-- **Locality.** The weighted variation on `Ω` only depends on `u` almost everywhere on `Ω`. -/
+/-- *Locality.* The weighted variation on {lean}`Ω` only depends on {lean}`u` almost everywhere on
+{lean}`Ω`. -/
 theorem weightedVariation_congr_ae (h : u =ᵐ[volume.restrict Ω] v) :
     weightedVariation W Ω u = weightedVariation W Ω v := by
   refine iSup_congr fun X => iSup_congr fun _ => congrArg ENNReal.ofReal ?_
@@ -494,13 +524,13 @@ theorem weightedVariation_congr_ae (h : u =ᵐ[volume.restrict Ω] v) :
   rw [← hΩ, ← hΩ]
   exact integral_congr_ae (h.mono fun x hx => by simp only [hx])
 
-/-- **Locality.** Modifying a set by a null set inside `Ω` does not change its weighted perimeter
-in `Ω`. -/
+/-- *Locality.* Modifying a set by a null set inside {lean}`Ω` does not change its weighted
+perimeter in {lean}`Ω`. -/
 theorem weightedPerimeter_congr_ae {t : Set E} (h : s =ᵐ[volume.restrict Ω] t) :
     weightedPerimeter W Ω s = weightedPerimeter W Ω t :=
   weightedVariation_congr_ae (indicator_ae_eq_of_ae_eq_set h)
 
-/-- **Monotonicity in the open set.** A test vector field on a smaller open set is one on the
+/-- *Monotonicity in the open set.* A test vector field on a smaller open set is one on the
 larger set, so the weighted variation grows with the open set. -/
 theorem weightedVariation_mono (h : Ω' ≤ Ω) :
     weightedVariation W Ω' u ≤ weightedVariation W Ω u := by
@@ -515,7 +545,7 @@ theorem weightedPerimeter_mono (h : Ω' ≤ Ω) :
     weightedPerimeter W Ω' s ≤ weightedPerimeter W Ω s :=
   weightedVariation_mono h
 
-/-- The weighted variation of `-u` is that of `u`. -/
+/-- The weighted variation of $`-u` is that of {lean}`u`. -/
 @[simp]
 theorem weightedVariation_neg : weightedVariation W Ω (-u) = weightedVariation W Ω u := by
   have key : ∀ w : E → ℝ, weightedVariation W Ω (-w) ≤ weightedVariation W Ω w := fun w =>
@@ -529,7 +559,8 @@ theorem weightedVariation_neg : weightedVariation W Ω (-u) = weightedVariation 
       exact ofReal_integral_le_weightedVariation (-X) fun x => by simpa using hX x
   exact le_antisymm (key u) (by simpa using key (-u))
 
-/-- The weighted variation is positively homogeneous: `V_μ(c u; Ω) = c V_μ(u; Ω)` for `c ≥ 0`. -/
+/-- The weighted variation is positively homogeneous: $`V_\mu(c u; \Omega) = c V_\mu(u; \Omega)` for
+$`c \ge 0`. -/
 theorem weightedVariation_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) :
     weightedVariation W Ω (c • u) = ENNReal.ofReal c * weightedVariation W Ω u := by
   simp_rw [weightedVariation_def, ENNReal.mul_iSup]
@@ -539,7 +570,8 @@ theorem weightedVariation_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) :
   simp only [Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- The weighted variation is absolutely homogeneous: `V_μ(c u; Ω) = |c| V_μ(u; Ω)`. -/
+/-- The weighted variation is absolutely homogeneous: $`V_\mu(c u; \Omega) = |c| V_\mu(u; \Omega)`.
+-/
 theorem weightedVariation_smul (c : ℝ) :
     weightedVariation W Ω (c • u) = ‖c‖ₑ * weightedVariation W Ω u := by
   rw [Real.eNorm_eq_ofReal_abs]
@@ -548,8 +580,9 @@ theorem weightedVariation_smul (c : ℝ) :
   · rw [abs_of_nonpos hc, ← weightedVariation_smul_of_nonneg (neg_nonneg.2 hc), neg_smul,
       weightedVariation_neg]
 
-/-- **Subadditivity.** For a `C¹` weight and `u` locally integrable on `Ω`,
-`V_μ(u + v; Ω) ≤ V_μ(u; Ω) + V_μ(v; Ω)`. No integrability of `v` is needed. -/
+/-- *Subadditivity.* For a $`C^1` weight and {lean}`u` locally integrable on {lean}`Ω`,
+$`V_\mu(u + v; \Omega) \le V_\mu(u; \Omega) + V_\mu(v; \Omega)`. No integrability of {lean}`v` is
+needed. -/
 theorem weightedVariation_add_le (hW : ContDiff ℝ 1 W) (hu : LocallyIntegrableOn u Ω) :
     weightedVariation W Ω (u + v) ≤ weightedVariation W Ω u + weightedVariation W Ω v := by
   refine weightedVariation_le_iff.2 fun X hX => ?_
@@ -568,15 +601,15 @@ theorem weightedVariation_add_le (hW : ContDiff ℝ 1 W) (hu : LocallyIntegrable
   · rw [integral_undef fun h => hiv ((h.sub hiu).congr (.of_forall fun x => by simp [mul_add]))]
     simp
 
-/-- **Subadditivity over a finite sum.** For a `C¹` weight and functions locally integrable on
-`Ω`, `V_μ(∑ᵢ uᵢ; Ω) ≤ ∑ᵢ V_μ(uᵢ; Ω)`. -/
+/-- *Subadditivity over a finite sum.* For a $`C^1` weight and functions locally integrable on
+{lean}`Ω`, $`V_\mu(\sum_i u_i; \Omega) \le \sum_i V_\mu(u_i; \Omega)`. -/
 theorem weightedVariation_sum_le (hW : ContDiff ℝ 1 W) {ι : Type*} (t : Finset ι)
     {f : ι → E → ℝ} (hf : ∀ i ∈ t, LocallyIntegrableOn (f i) Ω) :
     weightedVariation W Ω (∑ i ∈ t, f i) ≤ ∑ i ∈ t, weightedVariation W Ω (f i) :=
   Finset.le_sum_of_subadditive_on_pred (weightedVariation W Ω) (LocallyIntegrableOn · Ω) (by simp)
     (fun _ _ hu _ => weightedVariation_add_le hW hu) (fun _ _ hu hv => hu.add hv) f hf
 
-/-- **Subadditivity over a finite disjoint union.** For a `C¹` weight, the weighted perimeter of
+/-- *Subadditivity over a finite disjoint union.* For a $`C^1` weight, the weighted perimeter of
 the union of finitely many pairwise disjoint null-measurable sets is at most the sum of their
 weighted perimeters. -/
 theorem weightedPerimeter_biUnion_le (hW : ContDiff ℝ 1 W) {ι : Type*} (t : Finset ι)
@@ -590,8 +623,8 @@ theorem weightedPerimeter_biUnion_le (hW : ContDiff ℝ 1 W) {ι : Type*} (t : F
   simp only [weightedPerimeter_def, hind]
   exact weightedVariation_sum_le hW t fun i hi => locallyIntegrableOn_indicator_const (hs i hi) 1
 
-/-- For a `C¹` weight, adding a constant does not change the weighted variation. No
-integrability of `u` is needed. -/
+/-- For a $`C^1` weight, adding a constant does not change the weighted variation. No
+integrability of {lean}`u` is needed. -/
 @[simp]
 theorem weightedVariation_add_const (hW : ContDiff ℝ 1 W) (c : ℝ) :
     weightedVariation W Ω (fun x => u x + c) = weightedVariation W Ω u := by
@@ -608,33 +641,33 @@ theorem weightedVariation_add_const (hW : ContDiff ℝ 1 W) (c : ℝ) :
   · rw [integral_undef hu, integral_undef fun h => hu <| by
       simpa only [Pi.sub_def, add_sub_cancel_right] using h.sub hc]
 
-/-- For a `C¹` weight, `V_μ(c − u; Ω) = V_μ(u; Ω)`. -/
+/-- For a $`C^1` weight, $`V_\mu(c - u; \Omega) = V_\mu(u; \Omega)`. -/
 theorem weightedVariation_const_sub (hW : ContDiff ℝ 1 W) (c : ℝ) :
     weightedVariation W Ω (fun x => c - u x) = weightedVariation W Ω u := by
   rw [← weightedVariation_neg (u := u), ← weightedVariation_add_const (u := -u) hW c]
   simp only [Pi.neg_apply, neg_add_eq_sub]
 
-/-- For a `C¹` weight, a constant function has weighted variation zero. -/
+/-- For a $`C^1` weight, a constant function has weighted variation zero. -/
 @[simp]
 theorem weightedVariation_const (hW : ContDiff ℝ 1 W) (c : ℝ) :
     weightedVariation W Ω (fun _ => c) = 0 := by
   simpa using weightedVariation_add_const (Ω := Ω) (u := 0) hW c
 
-/-- For a `C¹` weight, a set and its complement have the same weighted perimeter. -/
+/-- For a $`C^1` weight, a set and its complement have the same weighted perimeter. -/
 @[simp]
 theorem weightedPerimeter_compl (hW : ContDiff ℝ 1 W) :
     weightedPerimeter W Ω sᶜ = weightedPerimeter W Ω s := by
   rw [weightedPerimeter_def, weightedPerimeter_def, indicator_compl]
   exact weightedVariation_const_sub hW 1
 
-/-- For a `C¹` weight, the whole space has weighted perimeter zero. -/
+/-- For a $`C^1` weight, the whole space has weighted perimeter zero. -/
 @[simp]
 theorem weightedPerimeter_univ (hW : ContDiff ℝ 1 W) : weightedPerimeter W Ω univ = 0 := by
   rw [← compl_empty, weightedPerimeter_compl hW, weightedPerimeter_empty]
 
 /-! ### Changing the weight -/
 
-/-- Adding a constant `c` to the weight multiplies the weighted variation by `e^{−c}`. -/
+/-- Adding a constant {lean}`c` to the weight multiplies the weighted variation by $`e^{-c}`. -/
 theorem weightedVariation_weight_add_const (c : ℝ) :
     weightedVariation (fun x => W x + c) Ω u =
       ENNReal.ofReal (Real.exp (-c)) * weightedVariation W Ω u := by
@@ -645,20 +678,22 @@ theorem weightedVariation_weight_add_const (c : ℝ) :
   rw [fderiv_add_const, neg_add, Real.exp_add]
   ring
 
-/-- Adding a constant `c` to the weight multiplies the weighted perimeter by `e^{−c}`. -/
+/-- Adding a constant {lean}`c` to the weight multiplies the weighted perimeter by $`e^{-c}`. -/
 theorem weightedPerimeter_weight_add_const (c : ℝ) :
     weightedPerimeter (fun x => W x + c) Ω s =
       ENNReal.ofReal (Real.exp (-c)) * weightedPerimeter W Ω s :=
   weightedVariation_weight_add_const c
 
-/-- The weight `0`, whose measure is `volume`, gives the Euclidean variation. -/
+/-- The weight $`0`, whose measure is {name (full := MeasureTheory.MeasureSpace.volume)}`volume`,
+gives the Euclidean variation. -/
 theorem weightedVariation_zero_weight :
     weightedVariation 0 Ω u = totalVariationOn volume Ω u := by
   rw [weightedVariation_def, totalVariationOn_def]
   refine iSup_congr fun X => iSup_congr fun _ => congrArg ENNReal.ofReal ?_
   simp
 
-/-- The weight `0`, whose measure is `volume`, gives the Euclidean perimeter. -/
+/-- The weight $`0`, whose measure is {name (full := MeasureTheory.MeasureSpace.volume)}`volume`,
+gives the Euclidean perimeter. -/
 theorem weightedPerimeter_zero_weight :
     weightedPerimeter 0 Ω s = perimeter volume Ω s := by
   rw [weightedPerimeter_def, perimeter_def, weightedVariation_zero_weight]
@@ -673,9 +708,10 @@ private theorem ofReal_integral_divergenceCLM_smul_mul (c : ℝ≥0) (Y : 𝓓(�
   congr 2 with x
   rw [map_smul, smul_apply, smul_eq_mul, mul_assoc]
 
-/-- **Comparison with the Euclidean variation, upper bound.** For a `C¹` weight with
-`e^{−W} ≤ M` on `Ω` and `u` locally integrable on `Ω`, `V_μ(u; Ω) ≤ M |Du|(Ω)`, where
-`|Du|(Ω) = TauCeti.totalVariationOn volume Ω u`. -/
+/-- *Comparison with the Euclidean variation, upper bound.* For a $`C^1` weight with $`e^{-W} \le M`
+on {lean}`Ω` and {lean}`u` locally integrable on {lean}`Ω`, $`V_\mu(u; \Omega) \le M |Du|(\Omega)`,
+where $`|Du|(\Omega)` = {forward_lean (ns := MeasureTheory)}`TauCeti.totalVariationOn volume Ω u`.
+-/
 theorem weightedVariation_le_mul_totalVariationOn (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) {M : ℝ≥0} (hM : ∀ x ∈ Ω, Real.exp (-W x) ≤ M) :
     weightedVariation W Ω u ≤ M * totalVariationOn volume Ω u := by
@@ -705,9 +741,10 @@ theorem weightedVariation_le_mul_totalVariationOn (hW : ContDiff ℝ 1 W)
           gcongr
           exact ofReal_integral_le_totalVariationOn _ hY1
 
-/-- **Comparison with the Euclidean variation, lower bound.** For a `C¹` weight with
-`m ≤ e^{−W}` on `Ω` and `u` locally integrable on `Ω`, `m |Du|(Ω) ≤ V_μ(u; Ω)`, where
-`|Du|(Ω) = TauCeti.totalVariationOn volume Ω u`. -/
+/-- *Comparison with the Euclidean variation, lower bound.* For a $`C^1` weight with $`m \le e^{-W}`
+on {lean}`Ω` and {lean}`u` locally integrable on {lean}`Ω`, $`m |Du|(\Omega) \le V_\mu(u; \Omega)`,
+where $`|Du|(\Omega)` = {forward_lean (ns := MeasureTheory)}`TauCeti.totalVariationOn volume Ω u`.
+-/
 theorem mul_totalVariationOn_le_weightedVariation (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) {m : ℝ≥0} (hm : ∀ x ∈ Ω, (m : ℝ) ≤ Real.exp (-W x)) :
     m * totalVariationOn volume Ω u ≤ weightedVariation W Ω u := by
@@ -724,11 +761,11 @@ theorem mul_totalVariationOn_le_weightedVariation (hW : ContDiff ℝ 1 W)
       exact (Real.exp_pos _).le
   exact le_iSup₂_of_le ((m : ℝ) • X) hmX (ofReal_integral_divergenceCLM_smul_mul m X).ge
 
-/-- **Local comparison with the Euclidean variation.** For a `C¹` weight, every compact subset
-`K` of `Ω` has an open neighbourhood `U ≤ Ω` and a constant `m > 0` such that
-`m |Du|(U) ≤ V_μ(u; Ω)` for every `u` locally integrable on `Ω`, where
-`|Du|(U) = TauCeti.totalVariationOn volume U u`: `e^{−W}` is bounded below by a positive constant
-near `K`. -/
+/-- *Local comparison with the Euclidean variation.* For a $`C^1` weight, every compact subset
+{lean}`K` of {lean}`Ω` has an open neighbourhood $`U \le \Omega` and a constant $`m > 0` such that
+$`m |Du|(U) \le V_\mu(u; \Omega)` for every $`u` locally integrable on {lean}`Ω`, where $`|Du|(U)` =
+{forward_lean (ns := MeasureTheory)}`TauCeti.totalVariationOn volume U u`: $`e^{-W}` is bounded
+below by a positive constant near {lean}`K`. -/
 theorem exists_mul_totalVariationOn_le_weightedVariation (hW : ContDiff ℝ 1 W) {K : Set E}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ U : Opens E, K ⊆ (U : Set E) ∧ U ≤ Ω ∧ ∃ m : ℝ≥0, m ≠ 0 ∧
@@ -746,9 +783,10 @@ theorem exists_mul_totalVariationOn_le_weightedVariation (hW : ContDiff ℝ 1 W)
     fun x hx => hmW x (Metric.thickening_subset_cthickening δ K hx)).trans
     (weightedVariation_mono hUΩ)
 
-/-- **Finite weighted variation gives locally bounded variation.** For a `C¹` weight and `u`
-locally integrable on `Ω`, if `V_μ(u; Ω) < ∞`, then every compact subset of `Ω` has an open
-neighbourhood on which `u` has finite Euclidean variation `TauCeti.totalVariationOn volume`. -/
+/-- *Finite weighted variation gives locally bounded variation.* For a $`C^1` weight and {lean}`u`
+locally integrable on {lean}`Ω`, if $`V_\mu(u; \Omega) < \infty`, then every compact subset of
+{lean}`Ω` has an open neighbourhood on which {lean}`u` has finite Euclidean variation
+{name}`TauCeti.totalVariationOn` for {name (full := MeasureTheory.MeasureSpace.volume)}`volume`. -/
 theorem exists_totalVariationOn_ne_top_of_weightedVariation_ne_top (hW : ContDiff ℝ 1 W)
     (hu : LocallyIntegrableOn u Ω) (h : weightedVariation W Ω u ≠ ∞) :
     ∀ K, IsCompact K → K ⊆ Ω →

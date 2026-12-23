@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.BoxIntegral.Oriented.Measurable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Henstock–Kurzweil integral and the Lebesgue integral
@@ -17,36 +20,37 @@ is Lebesgue integrable on an interval exactly when both it and its modulus are
 Henstock–Kurzweil integrable, and exactly when its restriction to every measurable set is
 Henstock–Kurzweil integrable.
 
-The intervals are the unoriented intervals `uIcc a b`, so that the statements hold for both
-orientations of the endpoints.
+The intervals are the unoriented intervals $`\operatorname{uIcc}(a, b)`, so that the statements hold
+for both orientations of the endpoints.
 
 ## Main results
 
-* `TauCeti.BoxIntegral.HenstockIntervalIntegrable.integrableOn_Icc_of_ae_nonneg`: for `a ≤ b`, an
-  almost everywhere nonnegative Henstock–Kurzweil integrable function on `[a, b]` is Lebesgue
-  integrable there;
-* `TauCeti.BoxIntegral.HenstockIntervalIntegrable.integrableOn_of_ae_le`: a Henstock–Kurzweil
-  integrable function bounded below almost everywhere by a Lebesgue integrable function is
-  Lebesgue integrable;
-* `TauCeti.BoxIntegral.integrableOn_iff_henstockIntervalIntegrable_abs`: Lebesgue integrability
-  is Henstock–Kurzweil integrability of the function and of its modulus;
-* `TauCeti.BoxIntegral.integrableOn_iff_forall_henstockIntervalIntegrable_indicator`: Lebesgue
-  integrability is Henstock–Kurzweil integrability of the restriction to every measurable set.
+* {forward}`TauCeti.BoxIntegral.HenstockIntervalIntegrable.integrableOn_Icc_of_ae_nonneg`: for
+  $`a \le b`, an almost everywhere nonnegative Henstock–Kurzweil integrable function on $`[a, b]` is
+  Lebesgue integrable there;
+* {forward}`TauCeti.BoxIntegral.HenstockIntervalIntegrable.integrableOn_of_ae_le`: a
+  Henstock–Kurzweil integrable function bounded below almost everywhere by a Lebesgue integrable
+  function is Lebesgue integrable;
+* {forward}`TauCeti.BoxIntegral.integrableOn_iff_henstockIntervalIntegrable_abs`: Lebesgue
+  integrability is Henstock–Kurzweil integrability of the function and of its modulus;
+* {forward}`TauCeti.BoxIntegral.integrableOn_iff_forall_henstockIntervalIntegrable_indicator`:
+  Lebesgue integrability is Henstock–Kurzweil integrability of the restriction to every measurable
+  set.
 
 ## Implementation notes
 
-For an almost everywhere nonnegative integrable `f` on `[a, b]`, its primitive `F` is monotone by
+For an almost everywhere nonnegative integrable $`f` on $`[a, b]`, its primitive $`F` is monotone by
 the monotonicity of the integral, so its derivative is Lebesgue integrable
-(`MonotoneOn.intervalIntegrable_deriv`), and the derivative is `f` almost everywhere
-(`TauCeti.BoxIntegral.ae_hasDerivAt_henstockPrimitive`). The lower bound `g` is reduced to this
-case through `f - g`, which is Henstock–Kurzweil integrable since `g` is. For the restrictions,
-`f` agrees almost everywhere with a measurable function `f'`, and the restrictions of `f` to the
-measurable sets `{f' ≥ 0}` and `{f' < 0}` are bounded below by `0` and above by `0`
-respectively.
+({name}`MonotoneOn.intervalIntegrable_deriv`), and the derivative is $`f` almost everywhere
+({name}`TauCeti.BoxIntegral.ae_hasDerivAt_henstockPrimitive`). The lower bound $`g` is reduced to
+this case through $`f - g`, which is Henstock–Kurzweil integrable since $`g` is. For the
+restrictions, $`f` agrees almost everywhere with a measurable function $`f'`, and the restrictions
+of $`f` to the measurable sets $`\{f' \ge 0\}` and $`\{f' < 0\}` are bounded below by $`0` and above
+by $`0` respectively.
 
 ## References
 
-* V. I. Bogachev, *Measure Theory*, Vol. 1, Springer, 2007, Corollary 5.7.11, p. 358, and
+* V. I. Bogachev, _Measure Theory_, Vol. 1, Springer, 2007, Corollary 5.7.11, p. 358, and
   Corollary 5.7.12, p. 359.
 -/
 
@@ -58,8 +62,8 @@ namespace TauCeti.BoxIntegral
 
 variable {f g : ℝ → ℝ} {a b : ℝ}
 
-/-- An almost everywhere nonnegative Henstock–Kurzweil integrable function on `[a, b]`,
-`a ≤ b`, is Lebesgue integrable there. -/
+/-- An almost everywhere nonnegative Henstock–Kurzweil integrable function on $`[a, b]`,
+$`a \le b`, is Lebesgue integrable there. -/
 theorem HenstockIntervalIntegrable.integrableOn_Icc_of_ae_nonneg (hab : a ≤ b)
     (hf : HenstockIntervalIntegrable f a b) (h0 : ∀ᵐ x, x ∈ Icc a b → 0 ≤ f x) :
     IntegrableOn f (Icc a b) := by
@@ -78,9 +82,9 @@ theorem HenstockIntervalIntegrable.integrableOn_Icc_of_ae_nonneg (hab : a ≤ b)
     ae_restrict_of_ae (ae_hasDerivAt_henstockPrimitive hF)] with x hx hdx
   exact (hdx hx).deriv
 
-/-- **Lower bounds.** A Henstock–Kurzweil integrable function between `a` and `b` that is almost
-everywhere at least a Lebesgue integrable function on `uIcc a b` is Lebesgue integrable on
-`uIcc a b`. -/
+/-- *Lower bounds.* A Henstock–Kurzweil integrable function between {lean}`a` and {lean}`b` that is
+almost everywhere at least a Lebesgue integrable function on {lean}`uIcc a b` is Lebesgue integrable
+on {lean}`uIcc a b`. -/
 theorem HenstockIntervalIntegrable.integrableOn_of_ae_le (hf : HenstockIntervalIntegrable f a b)
     (hg : IntegrableOn g (uIcc a b)) (hgf : ∀ᵐ x, x ∈ uIcc a b → g x ≤ f x) :
     IntegrableOn f (uIcc a b) := by
@@ -93,8 +97,8 @@ theorem HenstockIntervalIntegrable.integrableOn_of_ae_le (hf : HenstockIntervalI
     (hgf.mono fun x h hx ↦ sub_nonneg.2 (h hx))
   exact (h.add hg).congr_fun (fun x _ ↦ sub_add_cancel (f x) (g x)) measurableSet_Icc
 
-/-- **Absolute integrability.** A function is Lebesgue integrable on `uIcc a b` if and only if it
-and its modulus are Henstock–Kurzweil integrable between `a` and `b`. -/
+/-- *Absolute integrability.* A function is Lebesgue integrable on {lean}`uIcc a b` if and only if
+it and its modulus are Henstock–Kurzweil integrable between {lean}`a` and {lean}`b`. -/
 theorem integrableOn_iff_henstockIntervalIntegrable_abs :
     IntegrableOn f (uIcc a b) ↔
       HenstockIntervalIntegrable f a b ∧ HenstockIntervalIntegrable (fun x ↦ |f x|) a b := by
@@ -106,8 +110,9 @@ theorem integrableOn_iff_henstockIntervalIntegrable_abs :
     (g := 0) integrableOn_zero (ae_of_all _ fun x _ ↦ abs_nonneg (f x))
   exact hf.integrableOn_of_ae_le h.neg (ae_of_all _ fun x _ ↦ neg_abs_le (f x))
 
-/-- **Measurable restrictions.** A function is Lebesgue integrable on `uIcc a b` if and only if
-its restriction to every measurable set is Henstock–Kurzweil integrable between `a` and `b`. -/
+/-- *Measurable restrictions.* A function is Lebesgue integrable on {lean}`uIcc a b` if and only if
+its restriction to every measurable set is Henstock–Kurzweil integrable between {lean}`a` and
+{lean}`b`. -/
 theorem integrableOn_iff_forall_henstockIntervalIntegrable_indicator :
     IntegrableOn f (uIcc a b) ↔
       ∀ s : Set ℝ, MeasurableSet s → HenstockIntervalIntegrable (s.indicator f) a b := by

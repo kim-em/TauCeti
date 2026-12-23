@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient and group multipliers of twisted convolution
 
@@ -26,7 +28,7 @@ itself, so only the group action and its identity are developed here.
 An integrated covariant representation turns these multipliers into its coefficient and group
 operators; this is how a covariant pair is recovered from its integrated form.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, where these
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, where these
 are the maps `i_A` and `i_G`.
 
 ## Main definitions
@@ -64,7 +66,8 @@ private theorem translateAux_apply (r : G) (f : C_c(G, A)) (s : G) :
     translateAux α r f s = α r (f (r⁻¹ * s)) :=
   rfl
 
-/-- The left action of `G` on `C_c(G, A)` twisted by `α`: `(r • f) s = α r (f (r⁻¹ * s))`. -/
+/-- The left action of {lean}`G` on $`C_c(G, A)` twisted by {lean}`α`:
+$`(r \cdot f)(s) = \alpha(r, f(r^{-1} \cdot s))`. -/
 noncomputable def translate (r : G) : C_c(G, A) →ₗ[ℂ] C_c(G, A) where
   toFun := translateAux α r
   map_add' f g := by ext; simp [translateAux_apply]
@@ -80,7 +83,7 @@ theorem translate_apply (r : G) (f : C_c(G, A)) (s : G) :
 theorem translate_one (f : C_c(G, A)) : α.translate 1 f = f := by
   ext; simp
 
-/-- The twisted translations form a left action of `G`. -/
+/-- The twisted translations form a left action of {lean}`G`. -/
 theorem translate_mul (r t : G) (f : C_c(G, A)) :
     α.translate (r * t) f = α.translate r (α.translate t f) := by
   ext; simp [mul_assoc, mul_apply]

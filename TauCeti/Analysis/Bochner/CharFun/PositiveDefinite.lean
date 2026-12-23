@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Analysis.Bochner.CharFun.PosDef
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic functions as positive-definite functions
 
 This file connects the quadratic-form positivity calculation for characteristic functions to
 Tau Ceti's generic positive-definite-function predicate. If the involution on an additive group is
-negation, then Mathlib's characteristic function `MeasureTheory.charFun μ` of a measure is
-`TauCeti.IsPositiveDefinite`.
+negation, then Mathlib's characteristic function $`\operatorname{charFun}(\mu)` of a measure is
+{name}`TauCeti.IsPositiveDefinite`.
 
-Together with `TauCeti.continuous_charFun_of_opensMeasurableSpace`, this shows that the
-characteristic function of every measure on a real inner product space with
-`[OpensMeasurableSpace E]` is continuous and positive definite, the easy direction of Bochner's
-theorem.
+Together with {name}`TauCeti.continuous_charFun_of_opensMeasurableSpace`, this shows that the
+characteristic function of every measure on a real inner product space with an
+{name}`OpensMeasurableSpace` instance on $`E` is continuous and positive definite, the easy
+direction of Bochner's theorem.
 
 ## Main declarations
 
-* `TauCeti.charFun_isPositiveDefinite_of_star_eq_neg`: `charFun μ` is positive definite for any
-  explicit `star = -` involution.
-* `TauCeti.continuous_charFun_and_isPositiveDefinite_of_star_eq_neg`: the paired continuity and
-  positive-definiteness package.
-* `TauCeti.isPositiveDefiniteSub_charFun`: `charFun μ` is positive definite in the
-  subtraction form `TauCeti.IsPositiveDefiniteSub`, with no choice of involution.
+* {forward}`TauCeti.charFun_isPositiveDefinite_of_star_eq_neg`: $`\operatorname{charFun}(\mu)` is
+  positive definite for any explicit $`\operatorname{star} = -` involution.
+* {forward}`TauCeti.continuous_charFun_and_isPositiveDefinite_of_star_eq_neg`: the paired continuity
+  and positive-definiteness package.
+* {forward}`TauCeti.isPositiveDefiniteSub_charFun`: $`\operatorname{charFun}(\mu)` is positive
+  definite in the subtraction form {name}`TauCeti.IsPositiveDefiniteSub`, with no choice of
+  involution.
 -/
 
 public section
@@ -46,8 +50,8 @@ variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The characteristic function of a measure is positive definite for any additive-group
 involution that is explicitly negation. This is the generic-predicate form of
-`charFun_sum_mul_conj_nonneg`, using
-`F (vᵢ + star vⱼ) = charFun μ (vᵢ - vⱼ)`. -/
+{name}`charFun_sum_mul_conj_nonneg`, using
+$`F(v_i + \operatorname{star}(v_j)) = \operatorname{charFun}(\mu, v_i - v_j)`. -/
 theorem charFun_isPositiveDefinite_of_star_eq_neg [StarAddMonoid E] (hstar : ∀ x : E, star x = -x) :
     IsPositiveDefinite (MeasureTheory.charFun μ) := by
   intro n c v
@@ -56,14 +60,14 @@ theorem charFun_isPositiveDefinite_of_star_eq_neg [StarAddMonoid E] (hstar : ∀
   simp [hstar, sub_eq_add_neg]
 
 /-- The characteristic function of a measure is positive definite in the subtraction form:
-`∑ i, ∑ j, c i * conj (c j) * charFun μ (v i - v j)` is nonnegative. -/
+$`\sum_i \sum_j c_i \overline{c_j} \operatorname{charFun}(\mu)(v_i - v_j)` is nonnegative. -/
 theorem isPositiveDefiniteSub_charFun : IsPositiveDefiniteSub (MeasureTheory.charFun μ) :=
   isPositiveDefiniteSub_iff_posSemidef.mpr posSemidef_charFun
 
 /-- The characteristic function of a measure on a real inner product space is continuous and
 positive definite, provided the chosen involution is negation. This is the forward bridge toward
-Bochner's theorem in the language of `TauCeti.IsPositiveDefinite`. For a measure that is not
-finite, `charFun μ` vanishes. -/
+Bochner's theorem in the language of {name}`TauCeti.IsPositiveDefinite`. For a measure that is not
+finite, {lean}`charFun μ` vanishes. -/
 theorem continuous_charFun_and_isPositiveDefinite_of_star_eq_neg [StarAddMonoid E]
     (hstar : ∀ x : E, star x = -x) :
     Continuous (MeasureTheory.charFun μ) ∧ IsPositiveDefinite (MeasureTheory.charFun μ) :=

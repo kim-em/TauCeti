@@ -12,6 +12,8 @@ import TauCeti.Analysis.Normed.Operator.Mul
 import TauCeti.MeasureTheory.VectorMeasure.BoundedVariation
 import TauCeti.MeasureTheory.VectorMeasure.ScalarIntegral
 
+set_option doc.verso true
+
 /-!
 # The singular distributional derivative of the Cantor function
 
@@ -24,7 +26,7 @@ without atoms.
 The integration-by-parts identity identifies the measure as the distributional derivative,
 not merely as an unrelated Stieltjes measure. The function is BV on every open
 domain of finite Lebesgue measure; no integrability on the whole line is asserted, since it
-is one on `[1, ∞)`.
+is one on $`[1, \infty)`.
 
 ## References
 
@@ -50,7 +52,7 @@ theorem vectorMeasure_cantorFunction :
     cantorStieltjesFunction.vectorMeasure_eq_toSignedMeasure hf
 
 /-- Integration by parts for the Cantor function: its distributional derivative is the
-Cantor measure. The test function need only be `C¹` and compactly supported. -/
+Cantor measure. The test function need only be $`C^1` and compactly supported. -/
 theorem integral_deriv_mul_cantorFunction {φ : ℝ → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hcφ : HasCompactSupport φ) :
     ∫ x, deriv φ x * cantorFunction x = -∫ x, φ x ∂cantorStieltjesFunction.measure := by

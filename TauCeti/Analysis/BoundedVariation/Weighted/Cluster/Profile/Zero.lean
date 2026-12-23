@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Existence
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.ZeroPerimeter
 
+set_option doc.verso true
+
 /-!
 # Zero values of the weighted cluster profile
 
-For a finite `C¹` weight, a zero profile value is attained by the compactness theorem.
+For a finite $`C^1` weight, a zero profile value is attained by the compactness theorem.
 On the probability simplex this identifies the zero set of the profile with its vertices.
 -/
 
@@ -25,7 +27,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {q : ℕ}
 
-/-- For a finite `C¹` weight and a nonnegative mass vector, the profile vanishes exactly
+/-- For a finite $`C^1` weight and a nonnegative mass vector, the profile vanishes exactly
 when one coordinate equals the total mass and all other coordinates vanish. -/
 theorem isoperimetricProfile_eq_zero_iff (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (weightedMeasure W)] {v : Fin q → ℝ} (hv : ∀ i, 0 ≤ v i) :

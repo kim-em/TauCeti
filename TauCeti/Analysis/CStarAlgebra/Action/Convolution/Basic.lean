@@ -13,41 +13,47 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import TauCeti.MeasureTheory.Group.Convolution.Norm
 
+set_option doc.verso true
+
 /-!
 # Twisted convolution of compactly supported coefficient functions
 
-For a point-norm continuous action `α` of a topological group `G` on a C⋆-algebra `A` and a
-measure `μ` on `G`, the twisted convolution of compactly supported continuous functions
-`f g : C_c(G, A)` is
+For a point-norm continuous action $`\alpha` of a topological group $`G` on a C⋆-algebra $`A` and
+a measure $`\mu` on $`G`, the twisted convolution of compactly supported continuous functions
+$`f, g \in C_c(G, A)` is
 
-`(f ⋆ g) s = ∫ r, f r * α r (g (r⁻¹ * s)) ∂μ`.
+$`(f \star g)(s) = \int f(r)\,\alpha(r)(g(r^{-1} s))\,d\mu(r)`.
 
 This is the multiplication of the convolution algebra whose completions are the crossed products
-of the C⋆-dynamical system `(A, G, α)`. We show that `f ⋆ g` is again continuous and compactly
-supported, with `support (f ⋆ g) ⊆ support f * support g`, and bundle the product as a
-`ℂ`-bilinear map. For a left-invariant measure we prove associativity and the `L¹` estimate
-`∫ ‖f ⋆ g‖ ≤ (∫ ‖f‖) * ∫ ‖g‖`.
+of the C⋆-dynamical system $`(A, G, \alpha)`. We show that $`f \star g` is again continuous and
+compactly supported, with
+$`\operatorname{support}(f \star g) \subseteq \operatorname{support} f \cdot \operatorname{support} g`,
+and bundle the product as a $`\mathbb{C}`-bilinear map. For a left-invariant measure we prove
+associativity and the $`L^1` estimate
+$`\int \|f \star g\| \le \left(\int \|f\|\right) \int \|g\|`.
 
-Neither local compactness, separability nor σ-finiteness of `μ` is assumed: the measure only has
-to be finite on compact sets. Continuity of the parametric integrals comes from
-`continuousOn_integral_of_compact_support`, and the order of integration is exchanged with
-`integral_integral_swap_of_hasCompactSupport`, a Fubini theorem for compactly supported continuous
-functions which needs no σ-finiteness.
+Neither local compactness, separability nor σ-finiteness of $`\mu` is assumed: the measure only
+has to be finite on compact sets. Continuity of the parametric integrals comes from
+{name}`continuousOn_integral_of_compact_support`, and the order of integration is exchanged with
+{name (full := MeasureTheory.integral_integral_swap_of_hasCompactSupport)}`integral_integral_swap_of_hasCompactSupport`,
+a Fubini theorem for compactly supported continuous functions which needs no σ-finiteness.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.convolution`: the twisted convolution as a `ℂ`-bilinear map on `C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.convolution`: the twisted convolution as a $`\mathbb{C}`-bilinear
+  map on $`C_c(G, A)`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.support_convolution_subset`: the support of a twisted convolution lies in
-  the product of the supports.
-* `TauCeti.CStarAction.smul_convolution`: left multiplication by a coefficient commutes with
-  twisted convolution.
-* `TauCeti.CStarAction.convolution_assoc`: twisted convolution is associative.
-* `TauCeti.CStarAction.integral_norm_convolution_le`: the `L¹` norm is submultiplicative.
+* {forward}`TauCeti.CStarAction.support_convolution_subset`: the support of a twisted convolution
+  lies in the product of the supports.
+* {forward}`TauCeti.CStarAction.smul_convolution`: left multiplication by a coefficient commutes
+  with twisted convolution.
+* {forward}`TauCeti.CStarAction.convolution_assoc`: twisted convolution is associative.
+* {forward}`TauCeti.CStarAction.integral_norm_convolution_le`: the $`L^1` norm is
+  submultiplicative.
 -/
 
 public section
@@ -61,14 +67,14 @@ namespace CStarAction
 
 variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
 
-/-! ### The twisted integrand -/
+/-! # The twisted integrand -/
 
 section Integrand
 
 variable (α : CStarAction G A) (f g : C_c(G, A))
 
-/-- The twisted integrand `(s, r) ↦ f r * α r (g (r⁻¹ * s))` vanishes unless `r ∈ support f`
-and `r⁻¹ * s ∈ support g`. -/
+/-- The twisted integrand {lean}`fun ((s, r) : G × G) => f r * α r (g (r⁻¹ * s))` vanishes unless
+{lean}`r ∈ support f` and {lean}`r⁻¹ * s ∈ support g`. -/
 private theorem mem_support_of_integrand_ne_zero {s r : G}
     (hsr : f r * α r (g (r⁻¹ * s)) ≠ 0) : r ∈ support f ∧ r⁻¹ * s ∈ support g :=
   mem_support_and_inv_mul_mem_support hsr (by intro h; simp [h]) (by intro h; simp [h])
@@ -92,7 +98,7 @@ theorem integrable_integrand [MeasurableSpace G] [OpensMeasurableSpace G] (μ : 
 
 end Integrand
 
-/-! ### The twisted convolution -/
+/-! # The twisted convolution -/
 
 variable [IsTopologicalGroup G] [MeasurableSpace G] [OpensMeasurableSpace G]
   (α : CStarAction G A) (μ : Measure G) [IsFiniteMeasureOnCompacts μ] (f g h : C_c(G, A))
@@ -109,8 +115,8 @@ private theorem convolutionAux_apply (s : G) :
     convolutionAux α μ f g s = ∫ r, f r * α r (g (r⁻¹ * s)) ∂μ :=
   rfl
 
-/-- The twisted convolution `(f ⋆ g) s = ∫ r, f r * α r (g (r⁻¹ * s)) ∂μ` on `C_c(G, A)`, as a
-`ℂ`-bilinear map. -/
+/-- The twisted convolution $`(f \star g)(s) = \int f(r)\,\alpha(r)(g(r^{-1} s))\,d\mu(r)` on
+$`C_c(G, A)`, as a $`\mathbb{C}`-bilinear map. -/
 noncomputable def convolution : C_c(G, A) →ₗ[ℂ] C_c(G, A) →ₗ[ℂ] C_c(G, A) :=
   LinearMap.mk₂ ℂ (convolutionAux α μ)
     (fun f₁ f₂ g => CompactlySupportedContinuousMap.ext fun s => by
@@ -140,14 +146,14 @@ theorem support_convolution_subset : support (α.convolution μ f g) ⊆ support
   support_integral_subset_mul μ fun _ _ => mem_support_of_integrand_ne_zero α f g
 
 /-- Left multiplication by a coefficient commutes with twisted convolution:
-`(a • f) ⋆ g = a • (f ⋆ g)`. -/
+$`(a \cdot f) \star g = a \cdot (f \star g)`. -/
 theorem smul_convolution (a : A) : α.convolution μ (a • f) g = a • α.convolution μ f g := by
   ext s
   simp only [convolution_apply, CompactlySupportedContinuousMap.smul_apply, smul_eq_mul,
     mul_assoc]
   exact integral_const_mul_of_integrable (integrable_integrand α f g μ s)
 
-/-! ### Left-invariant measures -/
+/-! # Left-invariant measures -/
 
 variable [MeasurableMul G] [μ.IsMulLeftInvariant]
 
@@ -176,7 +182,7 @@ theorem convolution_assoc :
         · simpa using
             (α.toContinuousLinearMap r).integrable_comp (integrable_integrand α g h μ (r⁻¹ * s))
 
-/-- The `L¹` norm is submultiplicative for twisted convolution with respect to a left-invariant
+/-- The $`L^1` norm is submultiplicative for twisted convolution with respect to a left-invariant
 measure. -/
 theorem integral_norm_convolution_le :
     ∫ s, ‖α.convolution μ f g s‖ ∂μ ≤ (∫ s, ‖f s‖ ∂μ) * ∫ s, ‖g s‖ ∂μ :=

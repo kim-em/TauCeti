@@ -14,49 +14,58 @@ import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Decay
 import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel–Ritt theorem
 
-Let `E` be a complex Banach space. Every sequence `a : ℕ → E` is the Poincaré expansion
-`∑ aₛ z⁻ˢ` at infinity of a function `ℂ → E` that is holomorphic in `{1 < |z|}` off the negative
-real axis (DLMF §2.1(iii)). The function is
+Let $`E` be a complex Banach space. Every sequence $`a : \mathbb{N} \to E` is the Poincaré expansion
+$`\sum a_s z^{-s}` at infinity of a function $`\mathbb{C} \to E` that is holomorphic in
+$`\{1 < |z|\}` off the negative real axis (DLMF §2.1(iii)). The function is
 
-`f z = a₀ + ∑_{s ≥ 1} z⁻ˢ (1 - exp(-bₛ z^{1/4})) aₛ`, with `bₛ = ((1 + ‖aₛ‖) 2ˢ)⁻¹`,
+$`f z = a_0 + \sum_{s \ge 1} z^{-s} (1 - \exp(-b_s z^{1/4})) a_s`, with
+$`b_s = ((1 + \|a_s\|) 2^s)^{-1}`,
 
-where `z^{1/4}` is the principal fourth root. It satisfies the uniform cone bound
-`Re(z^{1/4}) ≥ cos(π/4) |z|^{1/4}` on the whole plane, so each factor `exp(-bₛ z^{1/4})` decays
-faster than every power of `z⁻¹` along `cobounded ℂ`, while for `|z| ≥ 1` and `s ≥ 1` the
-damped terms have norm at most `2^{-s}`, whatever the size of `aₛ`. Completeness of `E` makes the
-series converge, and its sum is holomorphic as a locally uniform limit. The expansion holds along
-the full filter `cobounded ℂ`. For `θ ≤ π`, the function is holomorphic in the open exterior sector
-`{1 < |z|, |ph z| < θ}` and its expansion holds along the closed sector `|ph z| ≤ θ`; together
-with the positive real axis this gives the existence theorems of DLMF §2.1(iii).
+where $`z^{1/4}` is the principal fourth root. It satisfies the uniform cone bound
+$`\operatorname{Re}(z^{1/4}) \ge \cos(\pi/4) |z|^{1/4}` on the whole plane, so each factor
+$`\exp(-b_s z^{1/4})` decays faster than every power of $`z^{-1}` along
+$`\operatorname{cobounded}(\mathbb{C})`, while for $`|z| \ge 1` and $`s \ge 1` the damped terms have
+norm at most $`2^{-s}`, whatever the size of $`a_s`. Completeness of $`E` makes the series converge,
+and its sum is holomorphic as a locally uniform limit. The expansion holds along the full filter
+$`\operatorname{cobounded}(\mathbb{C})`. For $`\theta \le \pi`, the function is holomorphic in the
+open exterior sector $`\{1 < |z|, |\operatorname{ph} z| < \theta\}` and its expansion holds along
+the closed sector $`|ph z| \le \theta`; together with the positive real axis this gives the
+existence theorems of DLMF §2.1(iii).
 
-Coefficients in a Banach space are what expansions uniform in a parameter need: with `E` a space
+Coefficients in a Banach space are what expansions uniform in a parameter need: with $`E` a space
 of bounded functions of the parameter under the sup norm, evaluation at each parameter value has
-norm at most `1`, so it does not enlarge the remainder constants.
+norm at most $`1`, so it does not enlarge the remainder constants.
 
-The expansion does not determine the function: for `c > 0` and `0 < α < 1/2`, `exp(-c z^α)` is
-nowhere zero and has the zero expansion along `cobounded ℂ`, and adding `exp(-z^{1/4}) v`, for a
-nonzero `v ∈ E`, to a Borel–Ritt function gives a second function with the same expansion.
+The expansion does not determine the function: for $`c > 0` and $`0 < \alpha < 1/2`,
+$`\exp(-c z^{\alpha})` is nowhere zero and has the zero expansion along
+$`\operatorname{cobounded}(\mathbb{C})`, and adding $`\exp(-z^{1/4}) v`, for a nonzero $`v \in E`,
+to a Borel–Ritt function gives a second function with the same expansion.
 
 ## Main results
 
-* `Asymptotics.hasAsymptoticExpansion_cexp_neg_mul_cpow`: `exp(-c z^α)` has the zero expansion,
-  from the decay estimate `TauCeti.isLittleO_cexp_neg_mul_cpow_cobounded`.
-* `Asymptotics.exists_hasAsymptoticExpansion_cobounded`: Borel–Ritt along `cobounded ℂ`, with
-  coefficients in a complex Banach space.
-* `Asymptotics.exists_hasAsymptoticExpansion_sector`: Borel–Ritt with holomorphy in the open
-  exterior sector and the expansion along the closed sector.
-* `Asymptotics.exists_ne_hasAsymptoticExpansion_cobounded`: two functions that differ everywhere
-  have the same expansion along `cobounded ℂ`; `Asymptotics.exists_ne_hasAsymptoticExpansion_sector`
-  is its restriction to a sector.
-* `Asymptotics.exists_hasAsymptoticExpansion_atTop`: Borel–Ritt on the positive real axis.
+* {forward}`Asymptotics.hasAsymptoticExpansion_cexp_neg_mul_cpow`: $`\exp(-c z^{\alpha})` has the
+  zero expansion, from the decay estimate {name}`TauCeti.isLittleO_cexp_neg_mul_cpow_cobounded`.
+* {forward}`Asymptotics.exists_hasAsymptoticExpansion_cobounded`: Borel–Ritt along
+  $`\operatorname{cobounded}(\mathbb{C})`, with coefficients in a complex Banach space.
+* {forward}`Asymptotics.exists_hasAsymptoticExpansion_sector`: Borel–Ritt with holomorphy in the
+  open exterior sector and the expansion along the closed sector.
+* {forward}`Asymptotics.exists_ne_hasAsymptoticExpansion_cobounded`: two functions that differ
+  everywhere have the same expansion along $`\operatorname{cobounded}(\mathbb{C})`;
+  {forward}`Asymptotics.exists_ne_hasAsymptoticExpansion_sector` is its restriction to a sector.
+* {forward}`Asymptotics.exists_hasAsymptoticExpansion_atTop`: Borel–Ritt on the positive real axis.
 
-The construction is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-files `DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean` and
-`DLMF/AsymptoticApproximations/Basics/Existence.lean`.
+The construction is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean)
+and
+[DLMF/AsymptoticApproximations/Basics/Existence.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Basics/Existence.lean).
 -/
 
 public section
@@ -70,8 +79,8 @@ namespace Asymptotics
 
 /-! ### A function with the zero expansion -/
 
-/-- For `c > 0` and `0 < α < 1/2`, the nowhere vanishing function `exp(-c z^α)` has the zero
-expansion in inverse powers of `z` along `cobounded ℂ`. -/
+/-- For $`c > 0` and $`0 < \alpha < 1/2`, the nowhere vanishing function $`\exp(-c z^{\alpha})` has
+the zero expansion in inverse powers of $`z` along {lean}`cobounded ℂ`. -/
 theorem hasAsymptoticExpansion_cexp_neg_mul_cpow {c α : ℝ} (hc : 0 < c) (hα : 0 < α)
     (hα2 : α < 1 / 2) :
     HasAsymptoticExpansion (cobounded ℂ) (fun n z => (z ^ n)⁻¹) (0 : ℕ → ℂ)
@@ -86,14 +95,14 @@ theorem hasAsymptoticExpansion_cexp_neg_mul_cpow {c α : ℝ} (hc : 0 < c) (hα 
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The damping weights `bₛ = ((1 + ‖aₛ‖) 2ˢ)⁻¹`. -/
+/-- The damping weights $`b_s = ((1 + \|a_s\|) 2^s)^{-1}`. -/
 private def borelRittWeight (a : ℕ → E) (s : ℕ) : ℝ := ((1 + ‖a s‖) * 2 ^ s)⁻¹
 
 /-- The damping weights are positive. -/
 private lemma borelRittWeight_pos (a : ℕ → E) (s : ℕ) : 0 < borelRittWeight a s := by
   unfold borelRittWeight; positivity
 
-/-- `bₛ ‖aₛ‖ ≤ 2⁻ˢ`. -/
+/-- $`b_s \|a_s\| \le 2^{-s}`. -/
 private lemma borelRittWeight_mul_le (a : ℕ → E) (s : ℕ) :
     borelRittWeight a s * ‖a s‖ ≤ (1 / 2) ^ s := by
   unfold borelRittWeight
@@ -102,14 +111,15 @@ private lemma borelRittWeight_mul_le (a : ℕ → E) (s : ℕ) :
 
 variable [NormedSpace ℂ E]
 
-/-- The damped terms `z⁻ˢ (1 - exp(-bₛ z^{1/4})) aₛ`. -/
+/-- The damped terms $`z^{-s} (1 - \exp(-b_s z^{1/4})) a_s`. -/
 private def borelRittTerm (a : ℕ → E) (s : ℕ) (z : ℂ) : E :=
   ((z ^ s)⁻¹ * (1 - cexp (-(borelRittWeight a s * z ^ ((1 / 4 : ℝ) : ℂ))))) • a s
 
-/-- The Borel–Ritt function: `a₀` plus the sum of the damped terms of index `s ≥ 1`. -/
+/-- The Borel–Ritt function: $`a_0` plus the sum of the damped terms of index $`s \ge 1`. -/
 private def borelRitt (a : ℕ → E) (z : ℂ) : E := a 0 + ∑' k, borelRittTerm a (k + 1) z
 
-/-- The bound `‖z^{-k-1} (1 - exp(-b_{k+1} z^{1/4})) a_{k+1}‖ ≤ 2⁻ᵏ |z|^{1/4} |z|^{-k-1}`. -/
+/-- The bound $`\|z^{-k-1} (1 - \exp(-b_{k+1} z^{1/4})) a_{k+1}\| \le 2^{-k} |z|^{1/4} |z|^{-k-1}`.
+-/
 private lemma norm_borelRittTerm_le (a : ℕ → E) (k : ℕ) (z : ℂ) :
     ‖borelRittTerm a (k + 1) z‖ ≤ (1 / 2) ^ k * (‖z‖ ^ (1 / 4 : ℝ) * (‖z‖ ^ (k + 1))⁻¹) := by
   set b := borelRittWeight a (k + 1)
@@ -134,7 +144,8 @@ private lemma norm_borelRittTerm_le (a : ℕ → E) (k : ℕ) (z : ℂ) :
     _ ≤ _ := mul_le_mul_of_nonneg_right
         (pow_le_pow_of_le_one (by norm_num) (by norm_num) k.le_succ) (by positivity)
 
-/-- For `|z| ≥ 1` and `m ≤ k`, the damped term of index `k + 1` is at most `2⁻ᵏ |z|⁻ᵐ`. -/
+/-- For $`|z| \ge 1` and $`m \le k`, the damped term of index $`k + 1` is at most
+$`2^{-k} |z|^{-m}`. -/
 private lemma norm_borelRittTerm_le_pow (a : ℕ → E) {k m : ℕ} (hm : m ≤ k) {z : ℂ}
     (hz : 1 ≤ ‖z‖) : ‖borelRittTerm a (k + 1) z‖ ≤ (1 / 2) ^ k * (‖z‖ ^ m)⁻¹ := by
   refine (norm_borelRittTerm_le a k z).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
@@ -144,13 +155,13 @@ private lemma norm_borelRittTerm_le_pow (a : ℕ → E) {k m : ℕ} (hm : m ≤ 
     _ = (‖z‖ ^ k)⁻¹ := by rw [pow_succ]; field_simp
     _ ≤ (‖z‖ ^ m)⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_right₀ hz hm)
 
-/-- The damped terms are summable for `|z| ≥ 1`. -/
+/-- The damped terms are summable for $`|z| \ge 1`. -/
 private lemma summable_borelRittTerm [CompleteSpace E] (a : ℕ → E) {z : ℂ} (hz : 1 ≤ ‖z‖) :
     Summable fun k => borelRittTerm a (k + 1) z :=
   Summable.of_norm_bounded summable_geometric_two fun k => by
     simpa using norm_borelRittTerm_le_pow a (Nat.zero_le k) hz
 
-/-- The Borel–Ritt function is holomorphic in `{1 < |z|}` off the negative real axis. -/
+/-- The Borel–Ritt function is holomorphic in $`\{1 < |z|\}` off the negative real axis. -/
 private lemma differentiableOn_borelRitt [CompleteSpace E] (a : ℕ → E) :
     DifferentiableOn ℂ (borelRitt a) ({z | 1 < ‖z‖} ∩ slitPlane) := by
   have hU : IsOpen ({z : ℂ | 1 < ‖z‖} ∩ slitPlane) :=
@@ -165,7 +176,7 @@ private lemma differentiableOn_borelRitt [CompleteSpace E] (a : ℕ → E) :
   exact ((differentiableAt_id.pow _).inv (pow_ne_zero _ hz0)).mul
     ((differentiableAt_const _).sub (TauCeti.differentiableAt_cexp_neg_mul_cpow _ _ hz.2))
 
-/-- The tail `∑_{k ≥ n}` of the damped terms of index `k + 1` is `O(z⁻ⁿ)`. -/
+/-- The tail $`\sum_{k \ge n}` of the damped terms of index $`k + 1` is $`O(z^{-n})`. -/
 private lemma isBigO_tsum_borelRittTerm (a : ℕ → E) (n : ℕ) :
     (fun z => ∑' k, borelRittTerm a (k + n + 1) z) =O[cobounded ℂ] fun z => (z ^ n)⁻¹ := by
   refine (isBigO_inv_pow_cobounded_of_norm_le (c := 0) (R := 1) (A := 2) n
@@ -177,8 +188,8 @@ private lemma isBigO_tsum_borelRittTerm (a : ℕ → E) (n : ℕ) :
   exact mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega))
     (by positivity)
 
-/-- The difference between a damped term and the undamped term `z⁻ˢ aₛ` is `O(z⁻ᴺ)` for every
-`N`. -/
+/-- The difference between a damped term and the undamped term $`z^{-s} a_s` is $`O(z^{-N})` for
+every {lean}`N`. -/
 private lemma isBigO_borelRittTerm_sub (a : ℕ → E) (s N : ℕ) :
     (fun z => borelRittTerm a (s + 1) z - (z ^ (s + 1))⁻¹ • a (s + 1)) =O[cobounded ℂ]
       fun z => (z ^ N)⁻¹ := by
@@ -192,7 +203,7 @@ private lemma isBigO_borelRittTerm_sub (a : ℕ → E) (s N : ℕ) :
   congr 1
   ring
 
-/-- The Borel–Ritt function has the expansion `∑ aₛ z⁻ˢ` along `cobounded ℂ`. -/
+/-- The Borel–Ritt function has the expansion $`\sum a_s z^{-s}` along {lean}`cobounded ℂ`. -/
 private lemma hasAsymptoticExpansion_borelRitt [CompleteSpace E] (a : ℕ → E) :
     HasAsymptoticExpansion (cobounded ℂ) (fun n z => (z ^ n)⁻¹) a (borelRitt a) := by
   have hev := (tendsto_norm_cobounded_atTop (E := ℂ)).eventually_ge_atTop 1
@@ -224,18 +235,19 @@ private lemma hasAsymptoticExpansion_borelRitt [CompleteSpace E] (a : ℕ → E)
 
 variable [CompleteSpace E]
 
-/-- **Borel–Ritt** along `cobounded ℂ`: every sequence `a` in a complex Banach space is the
-expansion `∑ aₛ z⁻ˢ` at infinity of a function holomorphic in `{1 < |z|}` off the negative real
-axis. -/
+/-- *Borel–Ritt* along {lean}`cobounded ℂ`: every sequence {lean}`a` in a complex Banach space is
+the expansion $`\sum a_s z^{-s}` at infinity of a function holomorphic in $`\{1 < |z|\}` off the
+negative real axis. -/
 theorem exists_hasAsymptoticExpansion_cobounded (a : ℕ → E) :
     ∃ f : ℂ → E, DifferentiableOn ℂ f ({z | 1 < ‖z‖} ∩ slitPlane) ∧
       HasAsymptoticExpansion (cobounded ℂ) (fun n z => (z ^ n)⁻¹) a f :=
   ⟨borelRitt a, differentiableOn_borelRitt a, hasAsymptoticExpansion_borelRitt a⟩
 
-/-- **Borel–Ritt** in a sector (DLMF §2.1(iii)): for `θ ≤ π`, every sequence `a` in a complex
-Banach space is the expansion `∑ aₛ z⁻ˢ` along the closed sector,
-`cobounded ℂ ⊓ 𝓟 {|ph z| ≤ θ}`, of a function holomorphic in the open exterior sector
-`{1 < |z|, |ph z| < θ}`. -/
+/-- *Borel–Ritt* in a sector (DLMF §2.1(iii)): for $`\theta \le \pi`, every sequence {lean}`a` in a
+complex Banach space is the expansion $`\sum a_s z^{-s}` along the closed sector,
+$`\operatorname{cobounded}(\mathbb{C}) \sqcap \mathcal{P}(\{|\operatorname{ph} z| \le \theta\})`, of
+a function holomorphic in the open exterior sector $`\{1 < |z|, |\operatorname{ph} z| < \theta\}`.
+-/
 theorem exists_hasAsymptoticExpansion_sector (a : ℕ → E) {θ : ℝ} (hθπ : θ ≤ π) :
     ∃ f : ℂ → E, DifferentiableOn ℂ f {z | 1 < ‖z‖ ∧ |arg z| < θ} ∧
       HasAsymptoticExpansion (cobounded ℂ ⊓ 𝓟 {z | |arg z| ≤ θ})
@@ -244,9 +256,9 @@ theorem exists_hasAsymptoticExpansion_sector (a : ℕ → E) {θ : ℝ} (hθπ :
   exact ⟨f, hfd.mono (setOf_lt_norm_and_abs_arg_lt_subset_inter_slitPlane zero_le_one hθπ),
     hf.mono inf_le_left⟩
 
-/-- Non-uniqueness in Borel–Ritt along `cobounded ℂ` (DLMF §2.1(iii), 2.1.17): every sequence
-`a` in a nontrivial complex Banach space is the expansion along `cobounded ℂ` of two functions
-holomorphic in `{1 < |z|}` off the negative real axis that differ at every point. -/
+/-- Non-uniqueness in Borel–Ritt along {lean}`cobounded ℂ` (DLMF §2.1(iii), 2.1.17): every sequence
+{lean}`a` in a nontrivial complex Banach space is the expansion along {lean}`cobounded ℂ` of two
+functions holomorphic in $`\{1 < |z|\}` off the negative real axis that differ at every point. -/
 theorem exists_ne_hasAsymptoticExpansion_cobounded [Nontrivial E] (a : ℕ → E) :
     ∃ f g : ℂ → E, DifferentiableOn ℂ f ({z | 1 < ‖z‖} ∩ slitPlane) ∧
       DifferentiableOn ℂ g ({z | 1 < ‖z‖} ∩ slitPlane) ∧ (∀ z, f z ≠ g z) ∧
@@ -266,10 +278,10 @@ theorem exists_ne_hasAsymptoticExpansion_cobounded [Nontrivial E] (a : ℕ → E
     fun z h => ?_, hf, (hf.add hev).congr_coeff fun n => add_zero _⟩
   exact hv (by simpa using h.symm)
 
-/-- Non-uniqueness in Borel–Ritt in a sector (DLMF §2.1(iii), 2.1.17): for `θ ≤ π`, every
-sequence `a` in a nontrivial complex Banach space is the expansion along the closed sector
-`|ph z| ≤ θ` of two functions holomorphic in the open exterior sector `{1 < |z|, |ph z| < θ}`
-that differ at every point. -/
+/-- Non-uniqueness in Borel–Ritt in a sector (DLMF §2.1(iii), 2.1.17): for $`\theta \le \pi`, every
+sequence {lean}`a` in a nontrivial complex Banach space is the expansion along the closed sector
+$`|ph z| \le \theta` of two functions holomorphic in the open exterior sector
+$`\{1 < |z|, |\operatorname{ph} z| < \theta\}` that differ at every point. -/
 theorem exists_ne_hasAsymptoticExpansion_sector [Nontrivial E] (a : ℕ → E) {θ : ℝ}
     (hθπ : θ ≤ π) :
     ∃ f g : ℂ → E, DifferentiableOn ℂ f {z | 1 < ‖z‖ ∧ |arg z| < θ} ∧
@@ -280,8 +292,8 @@ theorem exists_ne_hasAsymptoticExpansion_sector [Nontrivial E] (a : ℕ → E) {
   have hsub := setOf_lt_norm_and_abs_arg_lt_subset_inter_slitPlane zero_le_one hθπ
   exact ⟨f, g, hfd.mono hsub, hgd.mono hsub, hne, hf.mono inf_le_left, hg.mono inf_le_left⟩
 
-/-- **Borel–Ritt** on the positive real axis (DLMF §2.1(iii)): every sequence `a` in a complex
-Banach space is the expansion `∑ aₛ x⁻ˢ` of a function of `x` as `x → +∞`. -/
+/-- *Borel–Ritt* on the positive real axis (DLMF §2.1(iii)): every sequence {lean}`a` in a complex
+Banach space is the expansion $`\sum a_s x^{-s}` of a function of $`x` as $`x \to +\infty`. -/
 theorem exists_hasAsymptoticExpansion_atTop (a : ℕ → E) :
     ∃ f : ℝ → E, HasAsymptoticExpansion atTop (fun n (x : ℝ) => (x ^ n)⁻¹) a f := by
   obtain ⟨f, -, hf⟩ := exists_hasAsymptoticExpansion_cobounded a

@@ -14,41 +14,45 @@ import TauCeti.Analysis.Normed.Module.FiniteDimension.InfDist
 import TauCeti.Order.Interval.Finite
 import TauCeti.Topology.ContinuousMap.Compact
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The alternation theorem in a Haar space
 
-Let `V` be a Haar space of dimension `n + 1` on a nondegenerate interval `[a, b]`
-(`TauCeti.IsHaarSpace V (n + 1)`), and `f ∈ C([a, b], ℝ)`. A function `g ∈ C([a, b], ℝ)`
-*equioscillates between `k` extreme points* (`TauCeti.Equioscillates g k`) if it takes the values
-`σ (-1)ⁱ ‖g‖` at `k` increasing points, for a sign `σ = ±1`.
+Let $`V` be a Haar space of dimension $`n + 1` on a nondegenerate interval $`[a, b]`
+({name}`TauCeti.IsHaarSpace` $`V` $`(n + 1)`), and $`f \in C([a, b], \mathbb{R})`. A function
+$`g \in C([a, b], \mathbb{R})` _equioscillates between $`k` extreme points_
+({forward_lean}`TauCeti.Equioscillates g k`) if it takes the values $`\sigma (-1)^i \|g\|` at $`k`
+increasing points, for a sign $`\sigma = \pm1`.
 
 ## Main results
 
-* `TauCeti.inf'_abs_le_infDist_of_isHaarSpace`, **de la Vallée Poussin's bound**: if `f - v`,
-  `v ∈ V`, alternates strictly in sign at `n + 2` increasing points, the least of the
-  `|(f - v) xᵢ|` is at most the distance from `f` to `V`.
-* `TauCeti.norm_sub_eq_infDist_iff_equioscillates`, **the alternation theorem**: for `a < b`,
-  `v ∈ V` is a best uniform approximation of `f` iff `f - v` equioscillates between `n + 2`
-  extreme points.
-* `TauCeti.existsUnique_norm_sub_eq_infDist_of_isHaarSpace`: for `a < b`, `f` has exactly one
-  best uniform approximation from `V`.
+* {forward}`TauCeti.inf'_abs_le_infDist_of_isHaarSpace`, *de la Vallée Poussin's bound*: if
+  $`f - v`, $`v \in V`, alternates strictly in sign at $`n + 2` increasing points, the least of the
+  $`|(f - v) x_i|` is at most the distance from $`f` to $`V`.
+* {forward}`TauCeti.norm_sub_eq_infDist_iff_equioscillates`, *the alternation theorem*: for
+  $`a < b`, $`v \in V` is a best uniform approximation of $`f` iff $`f - v` equioscillates between
+  $`n + 2` extreme points.
+* {forward}`TauCeti.existsUnique_norm_sub_eq_infDist_of_isHaarSpace`: for $`a < b`, $`f` has exactly
+  one best uniform approximation from $`V`.
 
 The sufficiency of equioscillation is de la Vallée Poussin's bound. Its necessity combines the
-characterization of best approximation by at most `n + 2` extremal points with positive weights
-(`TauCeti.norm_sub_eq_infDist_iff_exists_sum_mul_eq_zero`) with the zero count of a Haar space:
-the weighted relation forces exactly `n + 2` points, and an element of `V` vanishing at all of
-them but two neighbours shows that the error has opposite signs at those neighbours. Uniqueness
+characterization of best approximation by at most $`n + 2` extremal points with positive weights
+({name}`TauCeti.norm_sub_eq_infDist_iff_exists_sum_mul_eq_zero`) with the zero count of a Haar
+space: the weighted relation forces exactly $`n + 2` points, and an element of $`V` vanishing at all
+of them but two neighbours shows that the error has opposite signs at those neighbours. Uniqueness
 follows by averaging two best approximations.
 
-For the polynomials of degree at most `n` these are de la Vallée Poussin's bound and Chebyshev's
+For the polynomials of degree at most $`n` these are de la Vallée Poussin's bound and Chebyshev's
 alternation theorem.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 3,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 3,
   Theorems 5.1 and 5.2, pp. 74–75, with Theorem 4.2, p. 72.
-* E. W. Cheney, *Introduction to Approximation Theory*, McGraw–Hill, 1966, Chapter 3, §4.
+* E. W. Cheney, _Introduction to Approximation Theory_, McGraw–Hill, 1966, Chapter 3, §4.
 -/
 
 public section
@@ -61,13 +65,14 @@ namespace TauCeti
 
 variable {a b : ℝ}
 
-/-- `g ∈ C([a, b], ℝ)` **equioscillates between `k` extreme points** if it takes the values
-`σ (-1)ⁱ ‖g‖` at `k` increasing points `x₀ < ⋯ < x_{k-1}` of `[a, b]`, for a sign `σ = ±1`. -/
+/-- $`g \in C([a, b], \mathbb{R})` *equioscillates between {lean}`k` extreme points* if it takes the
+values $`\sigma (-1)^i \|g\|` at {lean}`k` increasing points $`x_0 < \cdots < x_{k-1}` of $`[a, b]`,
+for a sign $`\sigma = \pm1`. -/
 def Equioscillates (g : C(Icc a b, ℝ)) (k : ℕ) : Prop :=
   ∃ x : Fin k → Icc a b, StrictMono x ∧ ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
     ∀ i, g (x i) = σ * (-1) ^ (i : ℕ) * ‖g‖
 
-/-- The defining property of `TauCeti.Equioscillates`. -/
+/-- The defining property of {name}`TauCeti.Equioscillates`. -/
 theorem equioscillates_iff {g : C(Icc a b, ℝ)} {k : ℕ} :
     Equioscillates g k ↔ ∃ x : Fin k → Icc a b, StrictMono x ∧ ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
       ∀ i, g (x i) = σ * (-1) ^ (i : ℕ) * ‖g‖ :=
@@ -79,14 +84,14 @@ theorem equioscillates_zero (hab : a < b) (k : ℕ) : Equioscillates (0 : C(Icc 
   obtain ⟨x, hx⟩ := Set.exists_strictMono_fin_Icc hab k
   exact ⟨x, hx, 1, Or.inl rfl, fun _ ↦ by simp⟩
 
-/-- At the extreme points of an equioscillating `g`, `|g|` attains `‖g‖`. -/
+/-- At the extreme points of an equioscillating {lean}`g`, $`|g|` attains $`\|g\|`. -/
 theorem Equioscillates.exists_abs_apply_eq_norm {g : C(Icc a b, ℝ)} {k : ℕ}
     (h : Equioscillates g k) : ∃ x : Fin k → Icc a b, StrictMono x ∧ ∀ i, |g (x i)| = ‖g‖ := by
   obtain ⟨x, hx, σ, hσ, hval⟩ := h
   exact ⟨x, hx, fun i ↦ by rcases hσ with rfl | rfl <;> simp [hval, abs_mul]⟩
 
-/-- At the extreme points of a nonzero equioscillating `g`, `|g|` attains `‖g‖` and `g` has
-opposite signs at neighbouring points. -/
+/-- At the extreme points of a nonzero equioscillating {lean}`g`, $`|g|` attains $`\|g\|` and
+{lean}`g` has opposite signs at neighbouring points. -/
 theorem Equioscillates.exists_abs_apply_eq_norm_and_mul_apply_neg {g : C(Icc a b, ℝ)} {k : ℕ}
     (h : Equioscillates g (k + 1)) (hg : g ≠ 0) :
     ∃ x : Fin (k + 1) → Icc a b, StrictMono x ∧ (∀ i, |g (x i)| = ‖g‖) ∧
@@ -105,8 +110,8 @@ theorem Equioscillates.exists_abs_apply_eq_norm_and_mul_apply_neg {g : C(Icc a b
   rw [hsucc]
   nlinarith [sq_pos_of_ne_zero hy]
 
-/-- If `|g|` attains `‖g‖` at `k + 1` increasing points of `[a, b]` and `g` has opposite signs at
-neighbouring points, then `g` equioscillates between `k + 1` extreme points. -/
+/-- If $`|g|` attains $`\|g\|` at $`k + 1` increasing points of $`[a, b]` and {lean}`g` has opposite
+signs at neighbouring points, then {lean}`g` equioscillates between $`k + 1` extreme points. -/
 theorem Equioscillates.of_abs_apply_eq_norm_of_mul_apply_neg {g : C(Icc a b, ℝ)} {k : ℕ}
     {x : Fin (k + 1) → Icc a b} (hx : StrictMono x) (habs : ∀ i, |g (x i)| = ‖g‖)
     (halt : ∀ i : Fin k, g (x i.castSucc) * g (x i.succ) < 0) : Equioscillates g (k + 1) := by
@@ -130,9 +135,10 @@ theorem Equioscillates.of_abs_apply_eq_norm_of_mul_apply_neg {g : C(Icc a b, ℝ
     · rw [h1, ih, Fin.val_succ, Fin.val_castSucc, pow_succ]
       ring
 
-/-- **de la Vallée Poussin's bound in a Haar space.** Let `V` be a Haar space of dimension `n + 1`
-on `[a, b]` and `v ∈ V`. If `f - v` alternates strictly in sign at `n + 2` increasing points
-`xᵢ`, then the least of the `|(f - v) xᵢ|` is at most the distance from `f` to `V`. -/
+/-- *de la Vallée Poussin's bound in a Haar space.* Let {lean}`V` be a Haar space of dimension
+$`n + 1` on $`[a, b]` and $`v \in V`. If $`f - v` alternates strictly in sign at $`n + 2` increasing
+points $`x_i`, then the least of the $`|(f - v) x_i|` is at most the distance from {lean}`f` to
+{lean}`V`. -/
 theorem inf'_abs_le_infDist_of_isHaarSpace {n : ℕ} (V : Submodule ℝ C(Icc a b, ℝ))
     (hV : IsHaarSpace V (n + 1)) (f : C(Icc a b, ℝ)) {v : C(Icc a b, ℝ)} (hv : v ∈ V)
     (x : Fin (n + 2) → Icc a b) (hx : StrictMono x)
@@ -167,9 +173,9 @@ theorem inf'_abs_le_infDist_of_isHaarSpace {n : ℕ} (V : Submodule ℝ C(Icc a 
     (V.sub_mem hw hv) (by simpa using hz)
   simpa [hwv] using hpos 0
 
-/-- **Sufficiency of equioscillation.** If `V` is a Haar space of dimension `n + 1` on `[a, b]`,
-`v ∈ V`, and `f - v` equioscillates between `n + 2` extreme points, then `v` is a best uniform
-approximation of `f` from `V`. -/
+/-- *Sufficiency of equioscillation.* If {lean}`V` is a Haar space of dimension $`n + 1` on
+$`[a, b]`, $`v \in V`, and $`f - v` equioscillates between $`n + 2` extreme points, then {lean}`v`
+is a best uniform approximation of {lean}`f` from {lean}`V`. -/
 theorem norm_sub_eq_infDist_of_equioscillates {n : ℕ} {V : Submodule ℝ C(Icc a b, ℝ)}
     (hV : IsHaarSpace V (n + 1)) {f v : C(Icc a b, ℝ)} (hv : v ∈ V)
     (h : Equioscillates (f - v) (n + 2)) :
@@ -183,9 +189,10 @@ theorem norm_sub_eq_infDist_of_equioscillates {n : ℕ} {V : Submodule ℝ C(Icc
         simp only [habs', inf'_const]
     _ ≤ _ := inf'_abs_le_infDist_of_isHaarSpace V hV f hv x hx hsign
 
-/-- Let `V` be a Haar space of dimension `n + 1` on `[a, b]`, and let positive weights `c` on a
-set `s` of `n + 2` points satisfy `∑ x ∈ s, c x * e x * w x = 0` for every `w ∈ V`. Then `e` has
-opposite signs at any two neighbouring points `p < q` of `s` at which it does not vanish. -/
+/-- Let {lean}`V` be a Haar space of dimension $`n + 1` on $`[a, b]`, and let positive weights
+{lean}`c` on a set {lean}`s` of $`n + 2` points satisfy $`\sum_{x \in s} c(x) e(x) w(x) = 0` for
+every $`w \in V`. Then {lean}`e` has opposite signs at any two neighbouring points $`p < q` of
+{lean}`s` at which it does not vanish. -/
 private theorem mul_neg_of_forall_sum_mul_eq_zero (hab : a < b) {n : ℕ}
     {V : Submodule ℝ C(Icc a b, ℝ)} (hV : IsHaarSpace V (n + 1)) {e : C(Icc a b, ℝ)}
     {s : Finset (Icc a b)} (hs : s.card = n + 2) {c : Icc a b → ℝ} (hc : ∀ x ∈ s, 0 < c x)
@@ -233,9 +240,9 @@ private theorem mul_neg_of_forall_sum_mul_eq_zero (hab : a < b) {n : ℕ}
     ring
   nlinarith [sq_nonneg (c p * e p)]
 
-/-- **Necessity of equioscillation.** If `V` is a Haar space of dimension `n + 1` on `[a, b]`,
-`a < b`, and `v ∈ V` is a best uniform approximation of `f` from `V`, then `f - v` equioscillates
-between `n + 2` extreme points. -/
+/-- *Necessity of equioscillation.* If {lean}`V` is a Haar space of dimension $`n + 1` on $`[a, b]`,
+$`a < b`, and $`v \in V` is a best uniform approximation of {lean}`f` from {lean}`V`, then $`f - v`
+equioscillates between $`n + 2` extreme points. -/
 theorem equioscillates_of_norm_sub_eq_infDist (hab : a < b) {n : ℕ}
     {V : Submodule ℝ C(Icc a b, ℝ)} (hV : IsHaarSpace V (n + 1)) {f v : C(Icc a b, ℝ)}
     (hv : v ∈ V) (h : ‖f - v‖ = infDist f (V : Set C(Icc a b, ℝ))) :
@@ -278,18 +285,18 @@ theorem equioscillates_of_norm_sub_eq_infDist (hab : a < b) {n : ℕ}
   -- Hence `f - v` alternates between `±‖f - v‖` along `y`.
   exact .of_abs_apply_eq_norm_of_mul_apply_neg y.strictMono (fun i ↦ (hsc _ (hy i)).1) halt
 
-/-- **The alternation theorem in a Haar space.** Let `V` be a Haar space of dimension `n + 1` on
-`[a, b]`, `a < b`. Then `v ∈ V` is a best uniform approximation of `f` from `V` iff `f - v`
-equioscillates between `n + 2` extreme points. -/
+/-- *The alternation theorem in a Haar space.* Let {lean}`V` be a Haar space of dimension $`n + 1`
+on $`[a, b]`, $`a < b`. Then $`v \in V` is a best uniform approximation of {lean}`f` from {lean}`V`
+iff $`f - v` equioscillates between $`n + 2` extreme points. -/
 theorem norm_sub_eq_infDist_iff_equioscillates (hab : a < b) {n : ℕ}
     (V : Submodule ℝ C(Icc a b, ℝ)) (hV : IsHaarSpace V (n + 1)) (f : C(Icc a b, ℝ))
     {v : C(Icc a b, ℝ)} (hv : v ∈ V) :
     ‖f - v‖ = infDist f (V : Set C(Icc a b, ℝ)) ↔ Equioscillates (f - v) (n + 2) :=
   ⟨equioscillates_of_norm_sub_eq_infDist hab hV hv, norm_sub_eq_infDist_of_equioscillates hV hv⟩
 
-/-- **Existence and uniqueness of best approximation from a Haar space.** If `V` is a Haar space
-of dimension `n + 1` on `[a, b]`, `a < b`, every `f ∈ C([a, b], ℝ)` has exactly one best uniform
-approximation from `V`. -/
+/-- *Existence and uniqueness of best approximation from a Haar space.* If {lean}`V` is a Haar space
+of dimension $`n + 1` on $`[a, b]`, $`a < b`, every $`f \in C([a, b], \mathbb{R})` has exactly one
+best uniform approximation from {lean}`V`. -/
 theorem existsUnique_norm_sub_eq_infDist_of_isHaarSpace (hab : a < b) {n : ℕ}
     (V : Submodule ℝ C(Icc a b, ℝ)) (hV : IsHaarSpace V (n + 1)) (f : C(Icc a b, ℝ)) :
     ∃! v : V, ‖f - (v : C(Icc a b, ℝ))‖ = infDist f (V : Set C(Icc a b, ℝ)) := by

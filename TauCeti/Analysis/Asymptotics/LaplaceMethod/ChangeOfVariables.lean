@@ -9,44 +9,53 @@ public import TauCeti.Analysis.LaplaceTransform.Watson.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace's method by change of variables
 
-Let `p : ℝ → ℝ` and let `q` take values in a real normed space, and consider the Laplace integral
-`I(x) = ∫_a^∞ e^{-x p(t)} q(t) dt` as `x → +∞`. Suppose that `p` is continuous on `[a, b]` with
-derivative `p′ > 0` on `(a, b)`, so that `v = p(t) - p(a)` is an increasing change of variables
-from `(a, b)` onto `(0, p(b) - p(a))`, and that `p(t) ≥ p(a) + η` for `t ≥ b`, with `η > 0`.
-Write the amplitude in the new variable as `f`, that is `q(t) = p′(t) f(p(t) - p(a))` on
-`(a, b)`; equivalently `f(v) = q(t) dt/dv` (DLMF 2.3.14). Then
+Let $`p : \mathbb{R} \to \mathbb{R}` and let $`q` take values in a real normed space, and consider
+the Laplace integral $`I(x) = \int_a^{\infty} e^{-x p(t)} q(t) dt` as $`x \to +\infty`. Suppose that
+$`p` is continuous on $`[a, b]` with derivative $`p' > 0` on $`(a, b)`, so that $`v = p(t) - p(a)`
+is an increasing change of variables from $`(a, b)` onto $`(0, p(b) - p(a))`, and that
+$`p(t) \ge p(a) + \eta` for $`t \ge b`, with $`\eta > 0`. Write the amplitude in the new variable as
+$`f`, that is $`q(t) = p'(t) f(p(t) - p(a))` on $`(a, b)`; equivalently $`f(v) = q(t) \frac{dt}{dv}`
+(DLMF 2.3.14). Then
 
-`e^{x p(a)} ∫_a^b e^{-x p(t)} q(t) dt = ∫_0^{p(b) - p(a)} e^{-x v} f(v) dv`,
+$`e^{x p(a)} \int_a^b e^{-x p(t)} q(t) dt = \int_0^{p(b) - p(a)} e^{-x v} f(v) dv`,
 
-a Laplace transform to which Watson's lemma applies, while `e^{x p(a)} ∫_b^∞ e^{-x p(t)} q(t) dt`
-is `O(e^{-η x})` once `t ↦ e^{-x₀ p(t)} q(t)` is integrable. Consequently, for complex `q`, if
-`f(v) ∼ ∑ c_s v^{α_s - 1}` as `v → 0+` with `Re α_s > 0`, then
+a Laplace transform to which Watson's lemma applies, while
+$`e^{x p(a)} \int_b^{\infty} e^{-x p(t)} q(t) dt` is $`O(e^{-\eta x})` once
+$`t \mapsto e^{-x_0 p(t)} q(t)` is integrable. Consequently, for complex $`q`, if
+$`f(v) \sim \sum c_s v^{\alpha_s - 1}` as $`v \to 0+` with $`\operatorname{Re} \alpha_s > 0`, then
 
-`e^{x p(a)} I(x) ∼ ∑ Γ(α_s) c_s x^{-α_s}`   as `x → +∞`.
+$`e^{x p(a)} I(x) \sim \sum \Gamma(\alpha_s) c_s x^{-\alpha_s}`   as $`x \to +\infty`.
 
 This is the reduction of Laplace's method to Watson's lemma in DLMF §2.3(iii). In the classical
-setting `p(t) - p(a) ∼ ∑ p_s (t - a)^{s+μ}` and `q(t) ∼ ∑ q_s (t - a)^{s+λ-1}`, DLMF 2.3.16 gives
-the transformed amplitude `f` such an expansion, with `α_s = (s + λ)/μ` and the coefficients
-`Asymptotics.laplaceCoeff`; that expansion of `f` is not proved in this file.
+setting $`p(t) - p(a) \sim \sum p_s (t - a)^{s+\mu}` and
+$`q(t) \sim \sum q_s (t - a)^{s+\lambda-1}`, DLMF 2.3.16 gives the transformed amplitude $`f` such
+an expansion, with $`\alpha_s = (s + \lambda)/\mu` and the coefficients
+{name (scope := "TauCeti.Analysis.Asymptotics.LaplaceMethod.Coefficients")}`Asymptotics.laplaceCoeff`;
+that expansion of $`f` is not proved in this file.
 
 ## Main results
 
-* `Asymptotics.exp_mul_smul_setIntegral_Ioo_eq`: the change of variables `v = p(t) - p(a)` on
-  `(a, b)`, and `Asymptotics.integrableOn_Ioo_iff_of_eq_deriv_smul`, its integrability form.
-* `Asymptotics.isBigO_exp_mul_smul_setIntegral_Ici`: the integral over `[b, ∞)`, where `p` stays
-  above `p(a) + η`, is exponentially small after multiplication by `e^{x p(a)}`.
-* `Asymptotics.hasAsymptoticExpansion_laplace_method_of_eq_deriv_smul`: Laplace's method for a
-  phase whose transformed amplitude `f` has a Watson expansion at `0+`.
+* {forward}`Asymptotics.exp_mul_smul_setIntegral_Ioo_eq`: the change of variables $`v = p(t) - p(a)`
+  on $`(a, b)`, and {forward}`Asymptotics.integrableOn_Ioo_iff_of_eq_deriv_smul`, its integrability
+  form.
+* {forward}`Asymptotics.isBigO_exp_mul_smul_setIntegral_Ici`: the integral over $`[b, \infty)`,
+  where $`p` stays above $`p(a) + \eta`, is exponentially small after multiplication by
+  $`e^{x p(a)}`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_laplace_method_of_eq_deriv_smul`: Laplace's method
+  for a phase whose transformed amplitude $`f` has a Watson expansion at $`0+`.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.3(iii),
-  <https://dlmf.nist.gov/2.3#iii>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 3.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.3(iii),
+  {url}`https://dlmf.nist.gov/2.3#iii`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 3.
 -/
 
 public section
@@ -64,9 +73,9 @@ section ChangeOfVariables
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {q f : ℝ → E}
 
-/-- The substitution `v = p(t) - p(a)` of Laplace's method: if `p` is continuous on `[a, b]`
-with positive derivative on `(a, b)`, then `t ↦ p(t) - p(a)` maps `(a, b)` injectively onto
-`(0, p(b) - p(a))`. -/
+/-- The substitution $`v = p(t) - p(a)` of Laplace's method: if {lean}`p` is continuous on $`[a, b]`
+with positive derivative on $`(a, b)`, then $`t \mapsto p(t) - p(a)` maps $`(a, b)` injectively onto
+$`(0, p(b) - p(a))`. -/
 private lemma image_sub_Ioo_and_injOn (hab : a < b) (hpc : ContinuousOn p (Icc a b))
     (hpd : ∀ t ∈ Ioo a b, HasDerivAt p (p' t) t) (hpos : ∀ t ∈ Ioo a b, 0 < p' t) :
     (fun t => p t - p a) '' Ioo a b = Ioo 0 (p b - p a) ∧
@@ -78,10 +87,10 @@ private lemma image_sub_Ioo_and_injOn (hab : a < b) (hpc : ContinuousOn p (Icc a
     (image_image (fun v => v - p a) p (Ioo a b)).symm
   rw [himage, hpc.image_Ioo_of_strictMonoOn hab.le hmono, image_sub_const_Ioo, sub_self]
 
-/-- Integrability is preserved by the change of variables of Laplace's method. If `p` is
-continuous on `[a, b]` with derivative `p′ > 0` on `(a, b)`, and `q(t) = p′(t) f(p(t) - p(a))`
-on `(a, b)`, then `f` is integrable on `(0, p(b) - p(a))` exactly when `q` is integrable on
-`(a, b)`. -/
+/-- Integrability is preserved by the change of variables of Laplace's method. If {lean}`p` is
+continuous on $`[a, b]` with derivative $`p' > 0` on $`(a, b)`, and $`q(t) = p'(t) f(p(t) - p(a))`
+on $`(a, b)`, then {lean}`f` is integrable on $`(0, p(b) - p(a))` exactly when {lean}`q` is
+integrable on $`(a, b)`. -/
 theorem integrableOn_Ioo_iff_of_eq_deriv_smul (hab : a < b) (hpc : ContinuousOn p (Icc a b))
     (hpd : ∀ t ∈ Ioo a b, HasDerivAt p (p' t) t) (hpos : ∀ t ∈ Ioo a b, 0 < p' t)
     (hqf : ∀ t ∈ Ioo a b, q t = p' t • f (p t - p a)) :
@@ -92,10 +101,10 @@ theorem integrableOn_Ioo_iff_of_eq_deriv_smul (hab : a < b) (hpc : ContinuousOn 
   exact integrableOn_congr_fun (fun t ht => by rw [abs_of_pos (hpos t ht), hqf t ht])
     measurableSet_Ioo
 
-/-- **The change of variables of Laplace's method** (DLMF 2.3.14). If `p` is continuous on
-`[a, b]` with derivative `p′ > 0` on `(a, b)`, and `q(t) = p′(t) f(p(t) - p(a))` on `(a, b)`,
-then for every `x`,
-`e^{x p(a)} ∫_a^b e^{-x p(t)} q(t) dt = ∫_0^{p(b) - p(a)} e^{-x v} f(v) dv`. -/
+/-- *The change of variables of Laplace's method* (DLMF 2.3.14). If {lean}`p` is continuous on
+$`[a, b]` with derivative $`p' > 0` on $`(a, b)`, and $`q(t) = p'(t) f(p(t) - p(a))` on $`(a, b)`,
+then for every {lean}`x`,
+$`e^{x p(a)} \int_a^b e^{-x p(t)} q(t) dt = \int_0^{p(b) - p(a)} e^{-x v} f(v) dv`. -/
 theorem exp_mul_smul_setIntegral_Ioo_eq (hab : a < b) (hpc : ContinuousOn p (Icc a b))
     (hpd : ∀ t ∈ Ioo a b, HasDerivAt p (p' t) t) (hpos : ∀ t ∈ Ioo a b, 0 < p' t)
     (hqf : ∀ t ∈ Ioo a b, q t = p' t • f (p t - p a)) (x : ℝ) :
@@ -109,8 +118,8 @@ theorem exp_mul_smul_setIntegral_Ioo_eq (hab : a < b) (hpc : ContinuousOn p (Icc
   rw [mul_comm (p' t), ← mul_assoc, ← Real.exp_add,
     show x * p a + -x * p t = -x * (p t - p a) by ring]
 
-/-- If `t ↦ e^{-x₀ p(t)} q(t)` is integrable on `(a, ∞)` and `p` is continuous on `[a, b]`, then
-`t ↦ e^{-x p(t)} q(t)` is integrable on `[a, b]` for every `x`. -/
+/-- If $`t \mapsto e^{-x_0 p(t)} q(t)` is integrable on $`(a, \infty)` and {lean}`p` is continuous
+on $`[a, b]`, then $`t \mapsto e^{-x p(t)} q(t)` is integrable on $`[a, b]` for every {lean}`x`. -/
 private lemma integrableOn_Icc_exp_neg_mul_smul (hpc : ContinuousOn p (Icc a b)) {x₀ : ℝ}
     (hint : IntegrableOn (fun t => Real.exp (-x₀ * p t) • q t) (Ioi a)) (x : ℝ) :
     IntegrableOn (fun t => Real.exp (-x * p t) • q t) (Icc a b) := by
@@ -122,9 +131,9 @@ private lemma integrableOn_Icc_exp_neg_mul_smul (hpc : ContinuousOn p (Icc a b))
   simp only [smul_smul, ← Real.exp_add]
   rw [show (x₀ - x) * p t + -x₀ * p t = -x * p t by ring]
 
-/-- **The tail of Laplace's method is exponentially small.** If `p(t) ≥ p(a) + η` for `t ≥ b`
-and `t ↦ e^{-x₀ p(t)} q(t)` is integrable on `[b, ∞)`, then
-`e^{x p(a)} ∫_b^∞ e^{-x p(t)} q(t) dt = O(e^{-η x})` as `x → +∞`. -/
+/-- *The tail of Laplace's method is exponentially small.* If $`p(t) \ge p(a) + \eta` for $`t \ge b`
+and $`t \mapsto e^{-x_0 p(t)} q(t)` is integrable on $`[b, \infty)`, then
+$`e^{x p(a)} \int_b^{\infty} e^{-x p(t)} q(t) dt = O(e^{-\eta x})` as $`x \to +\infty`. -/
 theorem isBigO_exp_mul_smul_setIntegral_Ici {η x₀ : ℝ} (hpη : ∀ t ∈ Ici b, p a + η ≤ p t)
     (hint : IntegrableOn (fun t => Real.exp (-x₀ * p t) • q t) (Ici b)) :
     (fun x => Real.exp (x * p a) • ∫ t in Ici b, Real.exp (-x * p t) • q t) =O[atTop]
@@ -152,8 +161,9 @@ theorem isBigO_exp_mul_smul_setIntegral_Ici {η x₀ : ℝ} (hpη : ∀ t ∈ Ic
         rw [integral_const_mul, Real.norm_of_nonneg (Real.exp_pos _).le]
         ring
 
-/-- If `p(t) ≥ p(a) + η` for `t ≥ b`, `p` is almost everywhere measurable on `[b, ∞)` and
-`t ↦ e^{-x₀ p(t)} q(t)` is integrable there, then so is `t ↦ e^{-x p(t)} q(t)` for `x ≥ x₀`. -/
+/-- If $`p(t) \ge p(a) + \eta` for $`t \ge b`, {lean}`p` is almost everywhere measurable on
+$`[b, \infty)` and $`t \mapsto e^{-x_0 p(t)} q(t)` is integrable there, then so is
+$`t \mapsto e^{-x p(t)} q(t)` for $`x \ge x_0`. -/
 private lemma integrableOn_Ici_exp_neg_mul_smul {η x₀ x : ℝ} (hpη : ∀ t ∈ Ici b, p a + η ≤ p t)
     (hpm : AEMeasurable p (volume.restrict (Ici b)))
     (hint : IntegrableOn (fun t => Real.exp (-x₀ * p t) • q t) (Ici b)) (hx : x₀ ≤ x) :
@@ -172,18 +182,20 @@ private lemma integrableOn_Ici_exp_neg_mul_smul {η x₀ x : ℝ} (hpη : ∀ t 
 
 end ChangeOfVariables
 
-/-- **Laplace's method, reduced to Watson's lemma** (DLMF §2.3(iii)). Let `a < b` and `η > 0`.
-Let `p : ℝ → ℝ` be continuous on `[a, b]` with derivative `p′ > 0` on `(a, b)`, almost
-everywhere measurable on `[b, ∞)` with `p(t) ≥ p(a) + η` there, and let `q : ℝ → ℂ` have
-`t ↦ e^{-x₀ p(t)} q(t)` integrable on `(a, ∞)` for some `x₀`. Let `f` be the amplitude in the
-variable `v = p(t) - p(a)`, that is `q(t) = p′(t) f(p(t) - p(a))` on `(a, b)`, and suppose that
-`f(v) - ∑_{s<N} c_s v^{α_s - 1} = O(v^{Re α_N - 1})` as `v → 0+` for every `N`, where
-`Re α_s > 0`. Then
+/-- *Laplace's method, reduced to Watson's lemma* (DLMF §2.3(iii)). Let $`a < b` and $`\eta > 0`.
+Let $`p : \mathbb{R} \to \mathbb{R}` be continuous on $`[a, b]` with derivative $`p' > 0` on
+$`(a, b)`, almost everywhere measurable on $`[b, \infty)` with $`p(t) \ge p(a) + \eta` there, and
+let $`q : \mathbb{R} \to \mathbb{C}` have $`t \mapsto e^{-x_0 p(t)} q(t)` integrable on
+$`(a, \infty)` for some {lean}`x₀`. Let {lean}`f` be the amplitude in the variable
+$`v = p(t) - p(a)`, that is $`q(t) = p'(t) f(p(t) - p(a))` on $`(a, b)`, and suppose that
+$`f(v) - \sum_{s<N} c_s v^{\alpha_s - 1} = O(v^{\operatorname{Re} \alpha_N - 1})` as $`v \to 0+` for
+every {lean}`N`, where $`\operatorname{Re} \alpha_s > 0`. Then
 
-`e^{x p(a)} ∫_a^∞ e^{-x p(t)} q(t) dt ∼ ∑ Γ(α_s) c_s x^{-α_s}`   as `x → +∞`,
+$`e^{x p(a)} \int_a^{\infty} e^{-x p(t)} q(t) dt \sim \sum \Gamma(\alpha_s) c_s x^{-\alpha_s}` as
+$`x \to +\infty`,
 
-in the sense of `HasAsymptoticExpansion`: for every `N` the remainder after `N` terms is
-`O(x^{-α_N})`. -/
+in the sense of {name}`HasAsymptoticExpansion`: for every {lean}`N` the remainder after {lean}`N`
+terms is $`O(x^{-\alpha_N})`. -/
 theorem hasAsymptoticExpansion_laplace_method_of_eq_deriv_smul {q f : ℝ → ℂ} {α c : ℕ → ℂ}
     {η x₀ : ℝ}
     (hα : ∀ s, 0 < (α s).re) (hab : a < b) (hpc : ContinuousOn p (Icc a b))

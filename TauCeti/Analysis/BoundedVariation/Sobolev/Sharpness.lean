@@ -12,6 +12,8 @@ import TauCeti.Analysis.BoundedVariation.Convolution
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Basic
 
+set_option doc.verso true
+
 /-!
 # Sharpness of the BV Sobolev constant
 
@@ -22,7 +24,7 @@ although the ball indicator itself is discontinuous.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*,
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_,
   Theorem 12.37 (the sharp BV Sobolev inequality).
 -/
 
@@ -95,8 +97,8 @@ private theorem exists_smooth_ball_approximation
     exact tendsto_totalVariationOn_normed_convolution hφ hi.locallyIntegrable
 
 /-- Nonnegative compactly supported smooth functions with critical norm exactly one approach
-any normalized positive-radius ball indicator in `Lᵖ`, and their total variations tend to the
-sharp constant `n ωₙ^(1/n)`. No smooth function is asserted to attain that constant. -/
+any normalized positive-radius ball indicator in $`L^p`, and their total variations tend to the
+sharp constant $`n \omega_n^{1/n}`. No smooth function is asserted to attain that constant. -/
 theorem exists_contDiff_near_extremizers_sharp_sobolev
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (c : E) {r : ℝ} (hr : 0 < r) :
     ∃ a : ℝ, 0 < a ∧ ∃ u : ℕ → E → ℝ,
@@ -156,8 +158,8 @@ theorem exists_contDiff_near_extremizers_sharp_sobolev
     exact h.congr fun n => by
       simp only [u, totalVariationOn_smul, Function.comp_apply, Real.eNorm_of_nonneg (hbpos n).le]
 
-/-- The coefficient `n ωₙ^(1/n)` in `C ‖u‖ₚ ≤ |Du|` cannot be increased even when the test
-functions are restricted to nonnegative compactly supported smooth functions. -/
+/-- The coefficient $`n \omega_n^{1/n}` in $`C \|u\|_p \le |Du|` cannot be increased even when the
+test functions are restricted to nonnegative compactly supported smooth functions. -/
 theorem le_sharp_sobolev_const_of_forall_contDiff
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) {C : ℝ≥0∞}
     (hC : ∀ u : E → ℝ, ContDiff ℝ ∞ u → HasCompactSupport u →

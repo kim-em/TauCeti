@@ -8,41 +8,48 @@ module
 public import TauCeti.Analysis.BoundedVariation.TotalVariation
 public import TauCeti.Analysis.Distribution.OrderZero
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The directional derivatives of a function of locally bounded variation are measures
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` and let `u : E → ℝ`.
-For locally integrable `u`, the pairing of the directional derivative `∂_v u` with a test
-function `φ` is `-∫ ∂_v φ * u`, and `∂_v φ` is the divergence of the test vector field `φ v`.
-Hence the variational total variation `|Du|(Ω)` bounds it:
-`|∫ ∂_v φ * u| ≤ ‖v‖ ‖φ‖_∞ |Du|(Ω)`
-(`TestFunction.ofReal_abs_integral_lineDeriv_mul_le_enorm_mul_enorm_mul_totalVariationOn`).
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` and let
+$`u : E \to \mathbb{R}`. For locally integrable $`u`, the pairing of the directional derivative
+$`\partial_v u` with a test function $`\varphi` is $`-\int \partial_v \varphi \, u`, and
+$`\partial_v \varphi` is the divergence of the test vector field $`\varphi v`. Hence the variational
+total variation $`|Du|(\Omega)` bounds it:
+$`\left|\int \partial_v \varphi \, u\right| \le \|v\| \, \|\varphi\|_\infty \, |Du|(\Omega)`
+({forward}`TestFunction.ofReal_abs_integral_lineDeriv_mul_le_enorm_mul_enorm_mul_totalVariationOn`).
 
-The distributional derivative is taken of `Distribution.ofFun Ω u μ ⊤`. When `u` is locally
-integrable on `Ω` this is integration against `u`, so `∂_v u (φ) = -∫ ∂_v φ * u`; otherwise
-`Distribution.ofFun` is zero by convention, and so is its derivative.
+The distributional derivative is taken of {forward_lean}`Distribution.ofFun Ω u μ ⊤`. When $`u`
+is locally integrable on $`\Omega` this is integration against $`u`, so
+$`\partial_v u(\varphi) = -\int \partial_v \varphi \, u`; otherwise {name}`Distribution.ofFun` is
+zero by convention, and so is its derivative.
 
-If `u` has **locally finite variation** on `Ω`, meaning that every compact `K ⊆ Ω` has an open
-neighbourhood `U` with `|Du|(U) < ∞`, this makes each distributional derivative
-`∂_v u ∈ 𝓓'(Ω, ℝ)` a distribution of order zero. It is therefore a signed Radon measure: there
-are regular measures `ν₁` and `ν₂` on `Ω`, finite on compact sets, with
-`∂_v u (φ) = ∫ φ dν₁ - ∫ φ dν₂` for every test function `φ`
-(`TauCeti.exists_regular_lineDeriv_ofFun_apply_eq`). No global finiteness of the variation is
-needed, so this covers functions of locally bounded variation on unbounded open sets.
+If $`u` has *locally finite variation* on $`\Omega`, meaning that every compact
+$`K \subseteq \Omega` has an open neighbourhood $`U` with $`|Du|(U) < \infty`, this makes each
+distributional derivative $`\partial_v u \in \mathcal{D}'(\Omega, \mathbb{R})` a distribution of
+order zero. It is therefore a signed Radon measure: there are regular measures $`\nu_1` and $`\nu_2`
+on $`\Omega`, finite on compact sets, with
+$`\partial_v u(\varphi) = \int \varphi \, d\nu_1 - \int \varphi \, d\nu_2` for every test function
+$`\varphi` ({forward}`TauCeti.exists_regular_lineDeriv_ofFun_apply_eq`). No global finiteness of the
+variation is needed, so this covers functions of locally bounded variation on unbounded open sets.
 
 ## Main results
 
-* `TestFunction.ofReal_abs_integral_lineDeriv_mul_le_enorm_mul_enorm_mul_totalVariationOn`: the
-  directional derivative pairing is bounded by `‖v‖ ‖φ‖_∞ |Du|(Ω)`.
-* `TauCeti.exists_regular_lineDeriv_ofFun_apply_eq`: the directional derivatives of a function of
-  locally finite variation on `Ω` are differences of regular measures on `Ω`.
+* {forward}`TestFunction.ofReal_abs_integral_lineDeriv_mul_le_enorm_mul_enorm_mul_totalVariationOn`:
+  the directional derivative pairing is bounded by $`\|v\| \, \|\varphi\|_\infty \, |Du|(\Omega)`.
+* {forward}`TauCeti.exists_regular_lineDeriv_ofFun_apply_eq`: the directional derivatives of a
+  function of locally finite variation on $`\Omega` are differences of regular measures on
+  $`\Omega`.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.1.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.1 (the structure theorem for functions of locally bounded variation).
 -/
 
@@ -58,8 +65,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TestFunction
 
-/-- **The directional derivative is bounded by the total variation.** For a test function `φ` on
-`Ω` and a direction `v`, `|∫ ∂_v φ * u| ≤ ‖v‖ ‖φ‖_∞ |Du|(Ω)`. -/
+/-- *The directional derivative is bounded by the total variation.* For a test function {lean}`φ` on
+{lean}`Ω` and a direction {lean}`v`,
+$`\left|\int \partial_v \varphi \, u\right| \le \|v\| \, \|\varphi\|_\infty \, |Du|(\Omega)`. -/
 theorem ofReal_abs_integral_lineDeriv_mul_le_enorm_mul_enorm_mul_totalVariationOn (φ : 𝓓(Ω, ℝ))
     (v : E) :
     ENNReal.ofReal |∫ x, ∂_{v} φ x * u x ∂μ| ≤
@@ -79,14 +87,16 @@ end TestFunction
 
 namespace TauCeti
 
-/-- **The directional derivatives of a function of locally finite variation are signed Radon
-measures.** If every compact `K ⊆ Ω` has an open neighbourhood `U` on which `u` has finite total
-variation, then for every direction `v` there are regular measures `ν₁` and `ν₂` on `Ω` with
-`∂_v u (φ) = ∫ φ dν₁ - ∫ φ dν₂` for every test function `φ`, where `∂_v u` is the derivative of
-the distribution `Distribution.ofFun Ω u μ ⊤`. If `u` is locally integrable on `Ω`, this is the
-distributional derivative of `u`, `∂_v u (φ) = -∫ ∂_v φ * u`; otherwise `Distribution.ofFun` is
-zero by convention and the statement is trivial. The measures are finite on compact subsets of
-`Ω` but need not be finite. -/
+/-- *The directional derivatives of a function of locally finite variation are signed Radon
+measures.* If every compact $`K \subseteq \Omega` has an open neighbourhood $`U` on which {lean}`u`
+has finite total variation, then for every direction {lean}`v` there are regular measures $`\nu_1`
+and $`\nu_2` on {lean}`Ω` with
+$`\partial_v u(\varphi) = \int \varphi \, d\nu_1 - \int \varphi \, d\nu_2` for every test function
+$`\varphi`, where $`\partial_v u` is the derivative of the distribution
+{lean}`Distribution.ofFun Ω u μ ⊤`. If {lean}`u` is locally integrable on {lean}`Ω`, this is the
+distributional derivative of {lean}`u`, $`\partial_v u(\varphi) = -\int \partial_v \varphi \, u`;
+otherwise {name}`Distribution.ofFun` is zero by convention and the statement is trivial. The
+measures are finite on compact subsets of {lean}`Ω` but need not be finite. -/
 theorem exists_regular_lineDeriv_ofFun_apply_eq [BorelSpace E]
     (hu : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
     (v : E) :

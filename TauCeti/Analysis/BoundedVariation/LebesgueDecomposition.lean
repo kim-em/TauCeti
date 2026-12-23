@@ -13,26 +13,35 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue decomposition of the BV derivative
 
-For a locally integrable function of locally finite variation, write `Du = σ |Du|` using
-`polarDensity`. Relative to a σ-finite reference measure `ν` on the open domain, the absolutely
-continuous part of `Du` has density `acDerivativeDensity μ Ω u ν = (d|Du|/dν) σ`. The remaining
-part is `σ (|Du|.singularPart ν)`. We prove the distributional identity for their sum and the
-splitting of the variation measure, including local integrability of the density. Taking
-`ν = μ.comap Subtype.val` gives the usual absolutely continuous/singular decomposition on the
-domain. No global finiteness of `|Du|` or integrability of `u` is required.
+For a locally integrable function of locally finite variation, write $`Du = \sigma |Du|` using
+{name}`TauCeti.polarDensity`. Relative to a σ-finite reference measure $`\nu` on the open domain,
+the absolutely continuous part of $`Du` has density
+$`\operatorname{acDerivativeDensity}(\mu, \Omega, u, \nu) = (d|Du|/d\nu)\,\sigma`. The remaining
+part is $`\sigma` times the singular part of $`|Du|` with respect to $`\nu`
+({name}`MeasureTheory.Measure.singularPart`). We prove the distributional identity for their sum and
+the splitting of the variation measure, including local integrability of the density. Taking $`\nu`
+to be the comap of $`\mu` along {name}`Subtype.val` ({name}`MeasureTheory.Measure.comap`) gives the
+usual absolutely continuous/singular decomposition on the domain. No global finiteness of $`|Du|` or
+integrability of $`u` is required.
 
-The variation measure satisfies
-`|Du| = ν.withDensity (fun x => ‖acDerivativeDensity μ Ω u ν x‖ₑ) + |Du|.singularPart ν`
-(`withDensity_enorm_acDerivativeDensity_add_singularPart`). The second measure is mutually
-singular to `ν` by Mathlib's `Measure.mutuallySingular_singularPart`. The distributional
-identity describes the derivative through its action on test fields; no globally finite
-vector measure is imposed on an unbounded domain. The density is unique `ν`-almost everywhere
-among locally integrable densities in such a decomposition (`ae_eq_acDerivativeDensity`),
-including when the competing singular reference measure is not σ-finite.
+The variation measure satisfies $`|Du|` equals $`\nu` {name}`MeasureTheory.Measure.withDensity`
+$`x \mapsto \|\operatorname{acDerivativeDensity}(\mu, \Omega, u, \nu, x)\|_e` plus the singular part
+of $`|Du|` with respect to $`\nu`
+({forward (full := TauCeti.withDensity_enorm_acDerivativeDensity_add_singularPart)}`withDensity_enorm_acDerivativeDensity_add_singularPart`).
+The second measure is mutually singular to $`\nu` by Mathlib's
+{name (full := MeasureTheory.Measure.mutuallySingular_singularPart)}`Measure.mutuallySingular_singularPart`.
+The distributional identity describes the derivative through its action on test fields; no globally
+finite vector measure is imposed on an unbounded domain. The density is unique $`\nu`-almost
+everywhere among locally integrable densities in such a decomposition
+({forward (full := TauCeti.ae_eq_acDerivativeDensity)}`ae_eq_acDerivativeDensity`), including when
+the competing singular reference measure is not σ-finite.
 
 ## References
 
@@ -52,8 +61,8 @@ open scoped ENNReal Distributions RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω : Opens E} {u : E → ℝ}
 
-/-- The density of the absolutely continuous part of `Du` relative to `ν` on `Ω`.
-It is the Radon–Nikodym density of `|Du|` multiplied by its polar field. -/
+/-- The density of the absolutely continuous part of $`Du` relative to {lean}`ν` on {lean}`Ω`.
+It is the Radon–Nikodym density of $`|Du|` multiplied by its polar field. -/
 def acDerivativeDensity (μ : Measure E) (Ω : Opens E) (u : E → ℝ) (ν : Measure Ω) : Ω → E :=
   fun x => ((variationMeasure μ Ω u).rnDeriv ν x).toReal • polarDensity μ Ω u x
 
@@ -75,7 +84,7 @@ variable (hu : LocallyIntegrableOn u Ω μ)
 
 include hu hfin
 
-/-- The norm of the absolutely continuous derivative density is exactly `d|Du|/dν`,
+/-- The norm of the absolutely continuous derivative density is exactly $`d|Du|/d\nu`,
 including where this Radon–Nikodym derivative vanishes. -/
 theorem ae_enorm_acDerivativeDensity_eq_rnDeriv :
     (fun x => ‖acDerivativeDensity μ Ω u ν x‖ₑ) =ᵐ[ν]
@@ -84,7 +93,7 @@ theorem ae_enorm_acDerivativeDensity_eq_rnDeriv :
   exact Measure.ae_enorm_toReal_rnDeriv_smul_eq_rnDeriv (ae_norm_polarDensity_eq_one hu hfin)
 
 /-- The variation measure splits into the norm of the absolutely continuous derivative
-and the singular variation measure. The latter is mutually singular to `ν`. -/
+and the singular variation measure. The latter is mutually singular to {lean}`ν`. -/
 theorem withDensity_enorm_acDerivativeDensity_add_singularPart [SigmaFinite ν] :
     ν.withDensity (fun x => ‖acDerivativeDensity μ Ω u ν x‖ₑ) +
       (variationMeasure μ Ω u).singularPart ν = variationMeasure μ Ω u := by
@@ -129,9 +138,10 @@ theorem integrable_acDerivativeDensity (hvar : totalVariationOn μ Ω u ≠ ∞)
     exact hvar.lt_top
   exact Measure.lintegral_rnDeriv_le.trans_lt hmass
 
-/-- **Lebesgue decomposition of the BV derivative.** The distributional derivative is the sum
-of the density `acDerivativeDensity μ Ω u ν` against `ν` and the polar field against the singular
-part of `|Du|`. Both pairings are integrable because the test field has compact support. -/
+/-- *Lebesgue decomposition of the BV derivative.* The distributional derivative is the sum of the
+density {lean}`acDerivativeDensity μ Ω u ν` against {lean}`ν` and the polar field against the
+singular part of $`|Du|`. Both pairings are integrable because the test field has compact support.
+-/
 theorem integral_divergenceCLM_mul_eq_neg_integral_inner_acDerivativeDensity_sub_singularPart
     [SigmaFinite ν] (φ : 𝓓(Ω, E)) :
     ∫ x, divergenceCLM φ x * u x ∂μ =
@@ -149,9 +159,9 @@ theorem integral_divergenceCLM_mul_eq_neg_integral_inner_acDerivativeDensity_sub
   rw [integral_divergenceCLM_mul_eq_neg_integral_inner_polarDensity hu hfin, ← hsplit]
   simp only [acDerivativeDensity_def, inner_smul_right, smul_eq_mul, neg_add, sub_eq_add_neg, lam]
 
-/-- **Uniqueness of the absolutely continuous derivative density.** Any locally integrable
-`g` representing `Du` together with a locally integrable density against a measure singular
-to `ν` agrees with `acDerivativeDensity` at `ν`-almost every point. -/
+/-- *Uniqueness of the absolutely continuous derivative density.* Any locally integrable
+{lean}`g` representing $`Du` together with a locally integrable density against a measure singular
+to {lean}`ν` agrees with {name}`acDerivativeDensity` at {lean}`ν`-almost every point. -/
 theorem ae_eq_acDerivativeDensity [SigmaFinite ν] {g τ : Ω → E} {ξ : Measure Ω}
     (hg : LocallyIntegrable g ν) (hτ : LocallyIntegrable τ ξ) (hξ : ξ ⟂ₘ ν)
     (h : ∀ φ : 𝓓(Ω, E), ∫ x, divergenceCLM φ x * u x ∂μ =

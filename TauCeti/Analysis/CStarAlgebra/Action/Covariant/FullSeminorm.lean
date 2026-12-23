@@ -12,12 +12,14 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Star
 import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Subrepresentation
 import TauCeti.Analysis.CStarAlgebra.Seminorm
 
+set_option doc.verso true
+
 /-!
 # The full C⋆-seminorm of a C⋆-dynamical system
 
 Let `α` be a point-norm continuous action of a locally compact group `G : Type u` on a possibly
-nonunital C⋆-algebra `A : Type v`, and let `μ` be a left Haar measure on `G`. The *full* (or
-*universal*) seminorm of `f` in the twisted convolution algebra `C_c(G, A)` is
+nonunital C⋆-algebra `A : Type v`, and let `μ` be a left Haar measure on `G`. The _full_ (or
+_universal_) seminorm of `f` in the twisted convolution algebra `C_c(G, A)` is
 
 `‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖`,
 
@@ -69,7 +71,7 @@ representation.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2 (the universal norm and the full
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2 (the universal norm and the full
   crossed product).
 -/
 
@@ -90,8 +92,8 @@ variable {G : Type u} {A : Type v} [Group G] [TopologicalSpace G] [IsTopological
 namespace ConvolutionAlgebra
 
 variable (α μ) in
-/-- The seminorms `f ↦ ‖(π ⋊ U)(f)‖` of the integrated forms of covariant representations on
-Hilbert spaces in the universe `max u v`. -/
+/-- The seminorms $`f \mapsto \|(\pi \rtimes U)(f)\|` of the integrated forms of covariant
+representations on Hilbert spaces in the universe $`\max(u, v)`. -/
 private def integratedSeminorms : Set (Seminorm ℂ (ConvolutionAlgebra α μ)) :=
   {p | ∃ (H : Type (max u v)) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
     (_ : CompleteSpace H) (P : CovariantRepresentation α H),
@@ -104,14 +106,15 @@ private theorem bddAbove_integratedSeminorms : BddAbove (integratedSeminorms α 
     exact P.norm_integratedStarAlgHom_le_norm μ f⟩
 
 variable (α μ) in
-/-- The full C⋆-seminorm `‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖` on the twisted convolution algebra: the supremum
-of the norms of the integrated forms of all covariant representations of `α` on Hilbert spaces in
-the universe `max u v`. Its completion is the full crossed product `A ⋊_α G`. -/
+/-- The full C⋆-seminorm $`\|f\|_u = \sup \|(\pi \rtimes U)(f)\|` on the twisted convolution
+algebra: the supremum of the norms of the integrated forms of all covariant representations of
+{lean}`α` on Hilbert spaces in the universe $`\max(u, v)`. Its completion is the full crossed
+product $`A \rtimes_\alpha G`. -/
 def fullSeminorm : Seminorm ℂ (ConvolutionAlgebra α μ) :=
   sSup (integratedSeminorms α μ)
 
-/-- The full seminorm at `f` is the supremum of the norms at `f` of the integrated forms of
-covariant representations on Hilbert spaces in the universe `max u v`. -/
+/-- The full seminorm at {lean}`f` is the supremum of the norms at {lean}`f` of the integrated forms
+of covariant representations on Hilbert spaces in the universe $`\max(u, v)`. -/
 theorem fullSeminorm_apply (f : ConvolutionAlgebra α μ) :
     fullSeminorm α μ f =
       sSup {r | ∃ (H : Type (max u v)) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
@@ -124,7 +127,7 @@ theorem fullSeminorm_apply (f : ConvolutionAlgebra α μ) :
 
 /-- The integrated form of every covariant representation, on a Hilbert space in any universe, is
 bounded by the full seminorm. Each vector lies in an invariant subspace isometric to a Hilbert
-space in the universe `max u v`, on which the integrated form is one of those defining the full
+space in the universe $`\max(u, v)`, on which the integrated form is one of those defining the full
 seminorm. -/
 theorem norm_integratedStarAlgHom_le_fullSeminorm {H : Type w} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] (P : CovariantRepresentation α H)
@@ -138,7 +141,7 @@ theorem norm_integratedStarAlgHom_le_fullSeminorm {H : Type w} [NormedAddCommGro
   exact ((P.restrict hπ hU).integratedOperator μ f.ofConv).le_of_opNorm_le hK η
 
 /-- The full seminorm is the least bound for the integrated forms of covariant
-representations on Hilbert spaces in the universe `max u v`. -/
+representations on Hilbert spaces in the universe $`\max(u, v)`. -/
 theorem fullSeminorm_le_iff {f : ConvolutionAlgebra α μ} {c : ℝ} :
     fullSeminorm α μ f ≤ c ↔
       ∀ (H : Type (max u v)) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -170,15 +173,15 @@ theorem fullSeminorm_star (f : ConvolutionAlgebra α μ) :
   Seminorm.sSup_star bddAbove_integratedSeminorms (fun _ ⟨_, _, _, _, P, hp⟩ f => by
     simp [hp, map_star]) f
 
-/-- The full seminorm satisfies the C⋆-identity `‖f⋆ * f‖ᵤ = ‖f‖ᵤ * ‖f‖ᵤ`. -/
+/-- The full seminorm satisfies the C⋆-identity $`\|f^\star * f\|_u = \|f\|_u * \|f\|_u`. -/
 theorem fullSeminorm_star_mul_self (f : ConvolutionAlgebra α μ) :
     fullSeminorm α μ (star f * f) = fullSeminorm α μ f * fullSeminorm α μ f :=
   Seminorm.sSup_star_mul_self bddAbove_integratedSeminorms (fun _ ⟨_, _, _, _, P, hp⟩ f => by
     simp [hp, CStarRing.norm_star_mul_self]) f
 
-/-- If `A` has a faithful representation `ρ` on a Hilbert space `H`, the full seminorm is a norm:
-the integrated regular representation on `L²(G, H)` induced by `ρ` is injective and bounded by the
-full seminorm. -/
+/-- If {lean}`A` has a faithful representation {lean}`ρ` on a Hilbert space {lean}`H`, the full
+seminorm is a norm: the integrated regular representation on $`L^2(G, H)` induced by {lean}`ρ` is
+injective and bounded by the full seminorm. -/
 theorem fullSeminorm_eq_zero_iff [μ.InnerRegularCompactLTTop] {H : Type w} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
     (hρ : Function.Injective ρ) {f : ConvolutionAlgebra α μ} :
@@ -189,7 +192,7 @@ theorem fullSeminorm_eq_zero_iff [μ.InnerRegularCompactLTTop] {H : Type w} [Nor
     ← norm_le_zero_iff, ← hf]
   exact norm_integratedStarAlgHom_le_fullSeminorm (CovariantRepresentation.regular α ρ μ) f
 
-/-- The canonical coefficient multiplier has bound `‖a‖` for the full C⋆-seminorm. -/
+/-- The canonical coefficient multiplier has bound $`\|a\|` for the full C⋆-seminorm. -/
 theorem fullSeminorm_coefficientMul_le (a : A) (f : ConvolutionAlgebra α μ) :
     fullSeminorm α μ (coefficientMul a f) ≤ ‖a‖ * fullSeminorm α μ f := by
   refine fullSeminorm_le_iff.2 fun H _ _ _ P => ?_

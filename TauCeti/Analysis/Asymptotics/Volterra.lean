@@ -18,107 +18,113 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Asymptotics
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volterra integral equations with separable kernel bounds
 
-For each `x > a` assume `K x` is almost everywhere strongly measurable on `(x, ∞)`.
-For almost every `v > x` assume `‖K x v‖ ≤ P x * Q v` and `y ↦ K y v` is continuous
-at `x`. The exceptional set may depend on `x`. Jumps in the integration variable are allowed.
-Assume `P` is bounded on compact intervals in `(a, ∞)` and `J`, `ψ` and `Q` are almost everywhere
-strongly measurable there. Suppose that for every `x > a` the integrals
+For each $`x > a` assume $`K(x)` is almost everywhere strongly measurable on $`(x, \infty)`. For
+almost every $`v > x` assume $`\|K(x, v)\| \le P(x) \cdot Q(v)` and $`y \mapsto K y v` is continuous
+at $`x`. The exceptional set may depend on $`x`. Jumps in the integration variable are allowed.
+Assume $`P` is bounded on compact intervals in $`(a, \infty)` and $`J`, $`\psi` and $`Q` are almost
+everywhere strongly measurable there. Suppose that for every $`x > a` the integrals
 
-* `Φ x = ∫ v in Ioi x, Q v * ‖J v‖` and
-* `Ψ x = ∫ v in Ioi x, P v * Q v * ‖ψ v‖`
+* $`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|J(v)\| \, dv` and
+* $`\Psi(x) = \int_{(x, \infty)} P(v) \cdot Q(v) \cdot \|\psi(v)\| \, dv`
 
 converge. Then the Volterra integral equation
 
-  `h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)`
+  $`h(x) = \int_{(x, \infty)} K(x, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv`
 
-has a solution `h`, continuous on `(a, ∞)`, with `‖h x‖ ≤ P x * Φ x * exp (Ψ x)` for every
-`x > a`.
+has a solution $`h`, continuous on $`(a, \infty)`, with
+$`\|h(x)\| \le P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))` for every $`x > a`.
 
-This is the half-line case of Olver's theorem on Volterra integral equations (Chapter 6,
-Theorem 10.1). If `Q * ‖ψ‖` is locally integrable on `(a, ∞)`, the solution is unique among
-continuous solutions that are `O(P)` at infinity. This includes discontinuous coefficients,
-for instance locally bounded step functions. For almost every `v > a`, suppose `x ↦ K x v`
-tends to zero as `x` approaches `v` from below and has derivative `K₁ x v` on `(a, v)`.
-Assume `x ↦ K₁ x v` is continuous on `(a, v)` for almost every `v > a`.
-Let `‖K₁ x v‖ ≤ P₁ x * Q v` for each `x > a` and
-almost every `v > x`, where `P₁` is bounded on compact intervals in `(a, ∞)`. Then the solution
-is `C¹` with `‖h' x‖ ≤ P₁ x * Φ x * exp (Ψ x)`. Neither kernel is evaluated on the diagonal.
+This is the half-line case of Olver's theorem on Volterra integral equations (Chapter 6, Theorem
+10.1). If $`Q \cdot \|\psi\|` is locally integrable on $`(a, \infty)`, the solution is unique among
+continuous solutions that are $`O(P)` at infinity. This includes discontinuous coefficients, for
+instance locally bounded step functions. For almost every $`v > a`, suppose $`x \mapsto K x v` tends
+to zero as $`x` approaches $`v` from below and has derivative $`K_1 x v` on $`(a, v)`. Assume
+$`x \mapsto K_1 x v` is continuous on $`(a, v)` for almost every $`v > a`. Let
+$`\|K_1(x, v)\| \le P_1(x) \cdot Q(v)` for each $`x > a` and almost every $`v > x`, where $`P_1` is
+bounded on compact intervals in $`(a, \infty)`. Then the solution is $`C^1` with
+$`\|h'(x)\| \le P_1(x) \cdot \Phi(x) \cdot \exp(\Psi(x))`. Neither kernel is evaluated on the
+diagonal.
 
-If `P` is a constant `P₀`, `‖J‖ ≤ ‖ψ‖` almost everywhere and `Q * ‖ψ‖` is integrable on every
-tail, then every continuous solution bounded at infinity satisfies
-`‖h x‖ ≤ exp (P₀ * ∫ v in Ioi x, Q v * ‖ψ v‖) - 1`, which sharpens the bound
-`P x * Φ x * exp (Ψ x)` when `J = ψ`. The error bounds also hold, at a point `x > a`, for every
-solution on `[x, ∞)` that is `O(P)` (respectively bounded) almost everywhere on `(x, ∞)`.
-No continuity or measurability of that solution is needed.
-The existence and error-bound theorems for
-the Liouville–Green approximation and for the solutions of linear differential equations at an
-irregular singularity of rank one (DLMF §§2.7, 2.8) reduce to equations of this form.
+If $`P` is a constant $`P_0`, $`\|J\| \le \|\psi\|` almost everywhere and $`Q \cdot \|\psi\|` is
+integrable on every tail, then every continuous solution bounded at infinity satisfies
+$`\|h(x)\| \le \exp\left(P_0 \cdot \int_{(x, \infty)} Q(v) \cdot \|\psi(v)\| \, dv\right) - 1`,
+which sharpens the bound $`P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))` when $`J = \psi`. The error
+bounds also hold, at a point $`x > a`, for every solution on $`[x, \infty)` that is $`O(P)`
+(respectively bounded) almost everywhere on $`(x, \infty)`. No continuity or measurability of that
+solution is needed. The existence and error-bound theorems for the Liouville–Green approximation and
+for the solutions of linear differential equations at an irregular singularity of rank one (DLMF
+§§2.7, 2.8) reduce to equations of this form.
 
-The kernel `K` and coefficient `ψ` take values in a seminormed additive group `𝕜`.
-The forcing `J` and the unknown `h` take values in a real normed space `E`. The bounds use
+The kernel $`K` and coefficient $`\psi` take values in a seminormed additive group $`\mathbb{k}`.
+The forcing $`J` and the unknown $`h` take values in a real normed space $`E`. The bounds use
 a bounded scalar action that preserves zero. Existence and uniqueness also assume that the
-action distributes over addition in `E`.
-For `𝕜 = E = ℂ` the scalar multiplications are products of complex numbers.
-The differentiability results use a normed real algebra `𝕜` acting compatibly on `E`.
+action distributes over addition in $`E`.
+For $`\mathbb{k} = E = \mathbb{C}` the scalar multiplications are products of complex numbers.
+The differentiability results use a normed real algebra $`\mathbb{k}` acting compatibly on $`E`.
 For a given solution the parameter derivative assumption supplies the required continuity
-of `K`. Neither existence nor differentiation needs joint continuity in `(x, v)`.
+of $`K`. Neither existence nor differentiation needs joint continuity in $`(x, v)`.
 
-The analytic existence and differentiation results concern Banach spaces. Mathlib defines
-every Bochner integral into an incomplete space to be zero
-(`MeasureTheory.integral_of_not_completeSpace`). With this convention the statements extend to
-incomplete `E`, where the equation forces `h` to vanish on `(a, ∞)` and the derivative is zero.
+The analytic existence and differentiation results concern Banach spaces. Mathlib defines every
+Bochner integral into an incomplete space to be zero
+({name}`MeasureTheory.integral_of_not_completeSpace`). With this convention the statements extend to
+incomplete $`E`, where the equation forces $`h` to vanish on $`(a, \infty)` and the derivative is
+zero.
 
 ## Main results
 
-* `TauCeti.exists_volterra_solution`: existence of a continuous solution with the bound
-  `‖h x‖ ≤ P x * Φ x * exp (Ψ x)`.
-* `TauCeti.volterra_solution_unique`: two continuous solutions that are `O(P)` at infinity agree
-  on `(a, ∞)`, and every such solution satisfies the bound (`TauCeti.norm_volterra_solution_le`).
-* `TauCeti.existsUnique_volterra_solution`: on `(a, ∞)` there is exactly one continuous solution
-  that is `O(P)` at infinity.
-* `TauCeti.norm_volterra_solution_le_exp_sub_one`: the bound
-  `‖h x‖ ≤ exp (P₀ * ∫ v in Ioi x, Q v * ‖ψ v‖) - 1` for continuous `h` bounded at infinity,
-  constant `P = P₀`, `‖J‖ ≤ ‖ψ‖` almost everywhere and `Q * ‖ψ‖` integrable on `(x, ∞)`.
-  Bounds on compact intervals in `[x, ∞)` suffice in place of continuity.
-* `TauCeti.exists_volterra_solution_exp_sub_one`: existence of a continuous solution with the
-  sharper bound when `‖K x v‖ ≤ Q v`, `‖J‖ ≤ ‖ψ‖` almost everywhere and `Q * ‖ψ‖` has
-  integrable tails.
-* `TauCeti.norm_volterra_solution_le_of_isBigO_ae` and
-  `TauCeti.norm_volterra_solution_le_exp_sub_one_of_isBigO_ae`: the two bounds at `x`
-  for every solution on `[x, ∞)` that is `O(P)` (respectively bounded) a.e. on `(x, ∞)`.
-* `TauCeti.volterra_solution_unique_of_integrableOn` and
-  `TauCeti.volterra_solution_unique_of_aestronglyMeasurable`: uniqueness among solutions that are
-  `O(P)` a.e. on `(x, ∞)` for every `x > a` and whose integrands are integrable, respectively
-  which are almost everywhere strongly measurable for measurable data
-  (via `TauCeti.integrableOn_volterra_of_isBigO`).
-* `TauCeti.hasDerivAt_volterra_solution`, `TauCeti.contDiffOn_volterra_solution` and
-  `TauCeti.norm_deriv_volterra_solution_le`: the derivative
-  `h' x = ∫ v in Ioi x, K₁ x v • (J v + ψ v • h v)`, the `C¹` regularity of `h`, and the bound
-  `‖h' x‖ ≤ P₁ x * Φ x * exp (Ψ x)`.
+* {forward}`TauCeti.exists_volterra_solution`: existence of a continuous solution with the bound
+  $`\|h(x)\| \le P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))`.
+* {forward}`TauCeti.volterra_solution_unique`: two continuous solutions that are $`O(P)` at infinity
+  agree on $`(a, \infty)`, and every such solution satisfies the bound
+  ({forward}`TauCeti.norm_volterra_solution_le`).
+* {forward}`TauCeti.existsUnique_volterra_solution`: on $`(a, \infty)` there is exactly one
+  continuous solution that is $`O(P)` at infinity.
+* {forward}`TauCeti.norm_volterra_solution_le_exp_sub_one`: the bound
+  $`\|h(x)\| \le \exp\left(P_0 \cdot \int_{(x, \infty)} Q(v) \cdot \|\psi(v)\| \, dv\right) - 1` for
+  continuous $`h` bounded at infinity, constant $`P = P_0`, $`\|J\| \le \|\psi\|` almost everywhere
+  and $`Q \cdot \|\psi\|` integrable on $`(x, \infty)`. Bounds on compact intervals in
+  $`[x, \infty)` suffice in place of continuity.
+* {forward}`TauCeti.exists_volterra_solution_exp_sub_one`: existence of a continuous solution with
+  the sharper bound when $`\|K x v\| \le Q v`, $`\|J\| \le \|\psi\|` almost everywhere and
+  $`Q \cdot \|\psi\|` has integrable tails.
+* {forward}`TauCeti.norm_volterra_solution_le_of_isBigO_ae` and
+  {forward}`TauCeti.norm_volterra_solution_le_exp_sub_one_of_isBigO_ae`: the two bounds at $`x` for
+  every solution on $`[x, \infty)` that is $`O(P)` (respectively bounded) a.e. on $`(x, \infty)`.
+* {forward}`TauCeti.volterra_solution_unique_of_integrableOn` and
+  {forward}`TauCeti.volterra_solution_unique_of_aestronglyMeasurable`: uniqueness among solutions
+  that are $`O(P)` a.e. on $`(x, \infty)` for every $`x > a` and whose integrands are integrable,
+  respectively which are almost everywhere strongly measurable for measurable data (via
+  {forward}`TauCeti.integrableOn_volterra_of_isBigO`).
+* {forward}`TauCeti.hasDerivAt_volterra_solution`, {forward}`TauCeti.contDiffOn_volterra_solution`
+  and {forward}`TauCeti.norm_deriv_volterra_solution_le`: the derivative
+  $`h'(x) = \int_{(x, \infty)} K_1(x, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv`, the $`C^1`
+  regularity of $`h`, and the bound $`\|h'(x)\| \le P_1(x) \cdot \Phi(x) \cdot \exp(\Psi(x))`.
 
-For complete `E`, sum the Picard increments (the Liouville–Neumann series).
-The `k`-th increment is bounded by
-`P x * Φ x * Ψ x ^ k / k!`, by the identity `∫ v in Ioi x, g v * Ψ v ^ k = Ψ x ^ (k + 1) / (k + 1)`
-for `Ψ` the tail integral of `g` (`MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`).
-The bounds for an arbitrary solution on a ray come from Grönwall's inequality on a ray,
-`TauCeti.le_mul_exp_integral_Ioi_of_le_mul_add_integral_Ioi`, which iterates the same identity;
-uniqueness follows by applying the bound with zero forcing to the difference of two solutions.
-The derivative of
-`x ↦ ∫ v in Ioi x, K x v • F v` is computed by writing its increments as iterated integrals and
-exchanging the order of integration. The derivative bound rests on
-`∫ v in Ioi x, g v * exp (Ψ v) = exp (Ψ x) - 1`
-(`MeasureTheory.IntegrableOn.integral_Ioi_mul_exp_integral_Ioi`).
-The discrete analogue is `TauCeti.existsUnique_discrete_volterra_solution`.
+For complete $`E`, sum the Picard increments (the Liouville–Neumann series). The $`k`-th increment
+is bounded by $`P(x) \cdot \Phi(x) \cdot \Psi(x)^k / k!`, by the identity
+$`\int_{(x, \infty)} g(v) \cdot \Psi(v)^k \, dv = \Psi(x)^{k + 1} / (k + 1)` for $`\Psi` the tail
+integral of $`g` ({name}`MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`). The bounds
+for an arbitrary solution on a ray come from Grönwall's inequality on a ray,
+{name}`TauCeti.le_mul_exp_integral_Ioi_of_le_mul_add_integral_Ioi`, which iterates the same
+identity; uniqueness follows by applying the bound with zero forcing to the difference of two
+solutions. The derivative of $`x \mapsto \int_{(x, \infty)} K(x, v) \cdot F(v) \, dv` is computed by
+writing its increments as iterated integrals and exchanging the order of integration. The derivative
+bound rests on $`\int_{(x, \infty)} g(v) \cdot \exp(\Psi(v)) \, dv = \exp(\Psi(x)) - 1`
+({name}`MeasureTheory.IntegrableOn.integral_Ioi_mul_exp_integral_Ioi`). The discrete analogue is
+{name (scope := "TauCeti.Analysis.Asymptotics.DiscreteVolterra")}`TauCeti.existsUnique_discrete_volterra_solution`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 6, §10.
-* NIST Digital Library of Mathematical Functions, §2.7(iii), <https://dlmf.nist.gov/2.7.iii>.
+* NIST Digital Library of Mathematical Functions, §2.7(iii), {url}`https://dlmf.nist.gov/2.7.iii`.
 -/
 
 public section
@@ -136,8 +142,8 @@ section Growth
 
 variable [Norm 𝕜] [Norm E] {G : Type*} [Norm G] {h : ℝ → G}
 
-/-- The Volterra bound on `[x, ∞)` gives `h = O(P)` there if the forcing and coefficient
-integrands are integrable on `(x, ∞)`. No integrability before `x` is needed. -/
+/-- The Volterra bound on $`[x, \infty)` gives $`h = O(P)` there if the forcing and coefficient
+integrands are integrable on $`(x, \infty)`. No integrability before {lean}`x` is needed. -/
 theorem isBigO_principal_Ici_of_norm_le_volterra_bound {x : ℝ}
     (hΦ : IntegrableOn (fun v ↦ Q v * ‖J v‖) (Ioi x))
     (hΨ : IntegrableOn (fun v ↦ P v * Q v * ‖ψ v‖) (Ioi x))
@@ -153,11 +159,12 @@ theorem isBigO_principal_Ici_of_norm_le_volterra_bound {x : ℝ}
       · exact abs_le.2 (hΦ.integral_Ioi_mem_Icc hv)
       · exact (hΨ.integral_Ioi_mem_Icc hv).2⟩
 
-/-- A function satisfying the bound `‖h x‖ ≤ P x * Φ x * exp (Ψ x)` of `exists_volterra_solution`
-for all sufficiently large `x`, where `Φ x = ∫ v in Ioi x, Q v * ‖J v‖` and
-`Ψ x = ∫ v in Ioi x, P v * Q v * ‖ψ v‖`, is `O(P)` at infinity.
-Both tails tend to zero even without integrability hypotheses,
-since a nonintegrable tail has integral zero. -/
+/-- A function satisfying the bound $`\|h(x)\| \le P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))` of
+{forward}`exists_volterra_solution` for all sufficiently large $`x`, where
+$`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|J(v)\| \, dv` and
+$`\Psi(x) = \int_{(x, \infty)} P(v) \cdot Q(v) \cdot \|\psi(v)\| \, dv`, is $`O(P)` at infinity.
+Both tails tend to zero even without integrability hypotheses, since a nonintegrable tail has
+integral zero. -/
 theorem isBigO_of_norm_le_volterra_bound
     (hh : ∀ᶠ x in atTop, ‖h x‖ ≤ P x * (∫ v in Ioi x, Q v * ‖J v‖) *
       Real.exp (∫ v in Ioi x, P v * Q v * ‖ψ v‖)) :
@@ -174,8 +181,9 @@ theorem isBigO_of_norm_le_volterra_bound
   rw [mul_assoc, norm_mul, mul_comm]
   exact mul_le_mul_of_nonneg_right (le_of_lt hlt) (norm_nonneg _)
 
-/-- A function satisfying `‖h y‖ ≤ exp (∫ v in Ioi y, Q v * ‖ψ v‖) - 1` on `[x, ∞)` is
-bounded there if `Q * ‖ψ‖` is integrable on `(x, ∞)`. -/
+/-- A function satisfying
+$`\|h(y)\| \le \exp\left(\int_{(y, \infty)} Q(v) \cdot \|\psi(v)\| \, dv\right) - 1` on
+$`[x, \infty)` is bounded there if $`Q \cdot \|\psi\|` is integrable on $`(x, \infty)`. -/
 theorem isBigO_principal_Ici_one_of_norm_le_exp_sub_one {x : ℝ}
     (hΦ : IntegrableOn (fun v ↦ Q v * ‖ψ v‖) (Ioi x))
     (hh : ∀ y ∈ Ici x, ‖h y‖ ≤ Real.exp (∫ v in Ioi y, Q v * ‖ψ v‖) - 1) :
@@ -190,8 +198,8 @@ end Growth
 
 /-! ### Normalizing the kernel weights
 
-The kernel bound makes `P x * Q v` nonnegative for each `x > a` and almost every `v > x`.
-The diagonal product `P v * Q v` is then nonnegative almost everywhere as well. Taking norms
+The kernel bound makes $`P(x) \cdot Q(v)` nonnegative for each $`x > a` and almost every $`v > x`.
+The diagonal product $`P(v) \cdot Q(v)` is then nonnegative almost everywhere as well. Taking norms
 of both weights preserves the kernel bound and both factors in the final estimate. -/
 
 section Estimates
@@ -215,8 +223,8 @@ private lemma forcing_factor_eq {x : ℝ}
   filter_upwards [hKle] with v hv
   rw [← mul_assoc, kernel_weight_eq hv, mul_assoc]
 
-/-- Each sign mismatch set `s` is null. Above each of its points the kernel bound excludes
-almost every further point of `s`, so Mathlib’s interval cover applies. -/
+/-- Each sign mismatch set {lean}`s` is null. Above each of its points the kernel bound excludes
+almost every further point of {lean}`s`, so Mathlib’s interval cover applies. -/
 private lemma ae_notMem_sign_mismatch {x : ℝ}
     (hKle : ∀ u, x < u → ∀ᵐ v ∂volume.restrict (Ioi u), ‖K u v‖ ≤ P u * Q v)
     {s : Set ℝ} (hs : s ⊆ Ioi x) (hneg : ∀ u ∈ s, ∀ v ∈ s, P u * Q v < 0) :
@@ -250,20 +258,23 @@ private lemma integrableOn_coeff_norm {x : ℝ}
     IntegrableOn (fun v ↦ ‖P v‖ * ‖Q v‖ * ‖ψ v‖) (Ioi x) := by
   simpa only [IntegrableOn, norm_mul, Real.norm_of_nonneg (norm_nonneg _)] using hf.norm
 
-/-- The forcing weights `Q v * ‖J v‖` are nonnegative on `(x, ∞)` for every `x ≥ a`. -/
+/-- The forcing weights {lean}`Q v * ‖J v‖` are nonnegative on $`(x, \infty)` for every $`x \ge a`.
+-/
 private lemma forcing_weight_nonneg (hQ0 : ∀ v ∈ Ioi a, 0 ≤ Q v) {x : ℝ} (hx : a ≤ x) :
     ∀ v ∈ Ioi x, 0 ≤ Q v * ‖J v‖ :=
   fun v hv ↦ mul_nonneg (hQ0 v (hx.trans_lt hv)) (norm_nonneg _)
 
-/-- The coefficient weights `P v * Q v * ‖ψ v‖` are nonnegative on `(x, ∞)` for every `x ≥ a`. -/
+/-- The coefficient weights {lean}`P v * Q v * ‖ψ v‖` are nonnegative on $`(x, \infty)` for every
+$`x \ge a`. -/
 private lemma coeff_weight_nonneg (hP0 : ∀ v ∈ Ioi a, 0 ≤ P v) (hQ0 : ∀ v ∈ Ioi a, 0 ≤ Q v)
     {x : ℝ} (hx : a ≤ x) : ∀ v ∈ Ioi x, 0 ≤ P v * Q v * ‖ψ v‖ :=
   fun v hv ↦ mul_nonneg (mul_nonneg (hP0 v (hx.trans_lt hv)) (hQ0 v (hx.trans_lt hv)))
     (norm_nonneg _)
 
-/-- For `a < x ≤ v` and `f` monotone and nonnegative on `[0, ∞)`, the bound
-`P v * Φ v * f (Ψ v)` at `v` is at most `Φ x * f (Ψ x) * P v`, where `Φ` and `Ψ` are the forcing
-and coefficient tail integrals. -/
+/-- For $`a < x \le v` and {lean}`f` monotone and nonnegative on $`[0, \infty)`, the bound
+$`P(v) \cdot \Phi(v) \cdot f(\Psi(v))` at {lean}`v` is at most
+$`\Phi(x) \cdot f(\Psi(x)) \cdot P(v)`, where $`\Phi` and $`\Psi` are the forcing and coefficient
+tail integrals. -/
 private lemma mul_tail_le_of_le
     (hP0 : ∀ x ∈ Ioi a, 0 ≤ P x) (hQ0 : ∀ x ∈ Ioi a, 0 ≤ Q x)
     (hΦ : ∀ x ∈ Ioi a, IntegrableOn (fun v ↦ Q v * ‖J v‖) (Ioi x))
@@ -313,9 +324,10 @@ private lemma exists_integrableOn_volterra_majorant {x : ℝ} {h : ℝ → E} {B
   rw [norm_mul, Real.norm_of_nonneg (norm_nonneg _)] at hCv
   exact (weight_add_le _ _ _).trans (add_le_add hv hCv)
 
-/-- If `‖K x v‖ ≤ C * Q v` almost everywhere on `(x, ∞)` and the tails `Φ x`, `Ψ x` converge,
-an a.e. growth bound `h = O(P)` there makes the Volterra integrand integrable as soon as it is
-almost everywhere strongly measurable. The slice bound `C` is independent of `P x`. -/
+/-- If $`\|K(x, v)\| \le C \cdot Q(v)` almost everywhere on $`(x, \infty)` and the tails $`\Phi x`,
+$`\Psi x` converge, an a.e. growth bound $`h = O(P)` there makes the Volterra integrand integrable
+as soon as it is almost everywhere strongly measurable. The slice bound {lean}`C` is independent of
+{lean}`P x`. -/
 theorem integrableOn_volterra_of_isBigO {x C : ℝ}
     (hKle : ∀ᵐ v ∂volume.restrict (Ioi x), ‖K x v‖ ≤ C * Q v)
     (hΦ : IntegrableOn (fun v ↦ Q v * ‖J v‖) (Ioi x))
@@ -331,10 +343,11 @@ theorem integrableOn_volterra_of_isBigO {x C : ℝ}
   exact (norm_smul_le_of_norm_le_mul (hv.trans_eq (kernel_weight_eq hv).symm) _).trans
     (mul_le_mul_of_nonneg_left hMv (norm_nonneg _))
 
-/-- If `‖F v‖ ≤ C * P v * f (Ψ v)` for `v > x`, where `f` is continuous and
-`Ψ v = ∫ u in Ioi v, P u * Q u * ‖ψ u‖` is the coefficient tail integral, then the weighted
-integral `∫ v in Ioi x, Q v * ‖ψ v • F v‖` is at most `C * ∫ v in Ioi x, g v * f (Ψ v)` for the
-coefficient weight `g v = P v * Q v * ‖ψ v‖`. -/
+/-- If $`\|F(v)\| \le C \cdot P(v) \cdot f(\Psi(v))` for $`v > x`, where {lean}`f` is continuous and
+$`\Psi(v) = \int_{(v, \infty)} P(u) \cdot Q(u) \cdot \|\psi(u)\| \, du` is the coefficient tail
+integral, then the weighted integral {lean}`∫ v in Ioi x, Q v * ‖ψ v • F v‖` is at most
+$`C \cdot \int_{(x, \infty)} g(v) \cdot f(\Psi(v)) \, dv` for the coefficient weight
+$`g(v) = P(v) \cdot Q(v) \cdot \|\psi(v)\|`. -/
 private lemma integral_weight_smul_le_comp {x : ℝ} (hQ0 : ∀ v ∈ Ioi x, 0 ≤ Q v)
     (hΨ : IntegrableOn (fun v ↦ P v * Q v * ‖ψ v‖) (Ioi x))
     {F : ℝ → E} {f : ℝ → ℝ} (hf : Continuous f)
@@ -352,9 +365,10 @@ private lemma integral_weight_smul_le_comp {x : ℝ} (hQ0 : ∀ v ∈ Ioi x, 0 �
       ≤ Q v * ‖ψ v‖ * (C * P v * f (∫ u in Ioi v, P u * Q u * ‖ψ u‖)) := by grw [hFle v hv]
     _ = _ := by ring
 
-/-- If `‖F v‖ ≤ C * P v * Ψ v ^ k / k!` for `v > x`, where `Ψ v = ∫ u in Ioi v, P u * Q u * ‖ψ u‖`
-is the coefficient tail integral, then the weighted integral
-`∫ v in Ioi x, Q v * ‖ψ v • F v‖` is at most `C * Ψ x ^ (k + 1) / (k + 1)!`. -/
+/-- If $`\|F(v)\| \le C \cdot P(v) \cdot \Psi(v)^k / k!` for $`v > x`, where
+$`\Psi(v) = \int_{(v, \infty)} P(u) \cdot Q(u) \cdot \|\psi(u)\| \, du` is the coefficient tail
+integral, then the weighted integral {lean}`∫ v in Ioi x, Q v * ‖ψ v • F v‖` is at most
+$`C \cdot \Psi(x)^{k + 1} / (k + 1)!`. -/
 private lemma integral_weight_smul_le {x : ℝ} (hQ0 : ∀ v ∈ Ioi x, 0 ≤ Q v)
     (hΨ : IntegrableOn (fun v ↦ P v * Q v * ‖ψ v‖) (Ioi x))
     {F : ℝ → E} {C : ℝ} (k : ℕ)
@@ -377,8 +391,9 @@ end Estimates
 
 variable [SeminormedAddGroup 𝕜] [SeminormedAddCommGroup E]
     [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E] in
-/-- If `F` is continuous on `(a, ∞)` and `O(P)` at infinity, then the weight
-`‖Q‖ * ‖J + ψ • F‖` of the Volterra integrand is integrable on `(x, ∞)` for every `x > a`. -/
+/-- If {lean}`F` is continuous on $`(a, \infty)` and $`O(P)` at infinity, then the weight
+$`\|Q\| \cdot \|J + \psi \cdot F\|` of the Volterra integrand is integrable on $`(x, \infty)` for
+every $`x > a`. -/
 private lemma integrableOn_weight_add_of_isBigO {x : ℝ}
     (hJ : AEStronglyMeasurable J (volume.restrict (Ioi a)))
     (hψ : AEStronglyMeasurable ψ (volume.restrict (Ioi a)))
@@ -412,9 +427,10 @@ section Recurrence
 
 variable [SMul 𝕜 E]
 
-/-- The increments of the Picard iteration for the Volterra equation: the `0`-th is
-`x ↦ ∫ v in Ioi x, K x v • J v`, and each further one applies
-`F ↦ (x ↦ ∫ v in Ioi x, K x v • ψ v • F v)` to the previous one. -/
+/-- The increments of the Picard iteration for the Volterra equation: the $`0`-th is
+$`x \mapsto \int_{(x, \infty)} K(x, v) \cdot J(v) \, dv`, and each further one applies
+$`F \mapsto \left(x \mapsto \int_{(x, \infty)} K(x, v) \cdot \psi(v) \cdot F(v) \, dv\right)` to the
+previous one. -/
 private noncomputable def picardTerm (K : ℝ → ℝ → 𝕜) (J : ℝ → E) (ψ : ℝ → 𝕜) : ℕ → ℝ → E
   | 0, x => ∫ v in Ioi x, K x v • J v
   | k + 1, x => ∫ v in Ioi x, K x v • ψ v • picardTerm K J ψ k v
@@ -452,8 +468,9 @@ private structure PicardData (a : ℝ) (K : ℝ → ℝ → 𝕜) (J : ℝ → E
   hΦ : ∀ x ∈ Ioi a, IntegrableOn (fun v ↦ Q v * ‖J v‖) (Ioi x)
   hΨ : ∀ x ∈ Ioi a, IntegrableOn (fun v ↦ P v * Q v * ‖ψ v‖) (Ioi x)
 
-/-- At points `v ≥ x`, the `k`-th Picard increment is at most
-`Φ x * (Ψ x ^ k / k!) * P v`, with the tail integrals `Φ` and `Ψ` taken at `x`. -/
+/-- At points $`v \ge x`, the {lean}`k`-th Picard increment is at most
+$`\Phi(x) \cdot (\Psi(x)^k / k!) \cdot P(v)`, with the tail integrals $`\Phi` and $`\Psi` taken at
+{lean}`x`. -/
 private lemma norm_picardTerm_le_of_le (H : PicardData a K J ψ P Q) (k : ℕ)
     (hle : ∀ x ∈ Ioi a, ‖picardTerm K J ψ k x‖ ≤ P x * (∫ v in Ioi x, Q v * ‖J v‖) *
       ((∫ v in Ioi x, P v * Q v * ‖ψ v‖) ^ k / k !))
@@ -468,8 +485,8 @@ variable [IsBoundedSMul 𝕜 E]
 
 section Iteration
 
-/-- The weighted integrands `Q * ‖ψ • T k‖` of the Picard increments `T k` are integrable on every
-ray `(x, ∞)` with `x > a`. -/
+/-- The weighted integrands $`Q \cdot \|\psi \cdot T(k)\|` of the Picard increments $`T(k)` are
+integrable on every ray $`(x, \infty)` with $`x > a`. -/
 private lemma integrableOn_weight_smul_picardTerm (H : PicardData a K J ψ P Q) (k : ℕ)
     (hc : ContinuousOn (picardTerm K J ψ k) (Ioi a))
     (hle : ∀ x ∈ Ioi a, ‖picardTerm K J ψ k x‖ ≤ P x * (∫ v in Ioi x, Q v * ‖J v‖) *
@@ -493,8 +510,8 @@ private lemma PicardData.continuousOn_step (H : PicardData a K J ψ P Q) {F : �
     (fun x hx ↦ (H.hKm x hx).smul (hF.mono_set (Ioi_subset_Ioi (le_of_lt hx))))
     (fun x hx ↦ (H.hKc x hx).mono fun _ h ↦ h.fun_smul continuousAt_const) H.hKle H.hP hint
 
-/-- The Picard increments are continuous on `(a, ∞)`, and the `k`-th is bounded by
-`P x * Φ x * (Ψ x ^ k / k!)`. -/
+/-- The Picard increments are continuous on $`(a, \infty)`, and the {lean}`k`-th is bounded by
+$`P(x) \cdot \Phi(x) \cdot (\Psi(x)^k / k!)`. -/
 private lemma picardTerm_spec (H : PicardData a K J ψ P Q) (k : ℕ) :
     ContinuousOn (picardTerm K J ψ k) (Ioi a) ∧ ∀ x ∈ Ioi a, ‖picardTerm K J ψ k x‖ ≤
       P x * (∫ v in Ioi x, Q v * ‖J v‖) *
@@ -534,7 +551,7 @@ private lemma picardTerm_spec (H : PicardData a K J ψ P Q) (k : ℕ) :
           mul_le_mul_of_nonneg_left hint (H.hP0 x hx)
       _ = P x * Φx * ((∫ u in Ioi x, P u * Q u * ‖ψ u‖) ^ (k + 1) / (k + 1)!) := by ring
 
-/-- The sum of the Picard increments is bounded by `P x * Φ x * exp (Ψ x)`. -/
+/-- The sum of the Picard increments is bounded by $`P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))`. -/
 private lemma norm_tsum_picardTerm_le (H : PicardData a K J ψ P Q) {x : ℝ} (hx : a < x) :
     ‖∑' k, picardTerm K J ψ k x‖ ≤ P x * (∫ v in Ioi x, Q v * ‖J v‖) *
       Real.exp (∫ v in Ioi x, P v * Q v * ‖ψ v‖) :=
@@ -590,8 +607,8 @@ private lemma integrableOn_and_hasSum_integral_picardTerm (H : PicardData a K J 
   simpa only [T, picardTerm_succ] using
     hasSum_integral_of_summable_integral_norm hFk hsum
 
-/-- The sum of the Picard increments is continuous on `(a, ∞)`: near each `x₀ > a` the series
-converges uniformly, being dominated by an exponential series. -/
+/-- The sum of the Picard increments is continuous on $`(a, \infty)`: near each $`x_0 > a` the
+series converges uniformly, being dominated by an exponential series. -/
 private lemma continuousOn_tsum_picardTerm (H : PicardData a K J ψ P Q) :
     ContinuousOn (fun x ↦ ∑' k, picardTerm K J ψ k x) (Ioi a) := by
   intro x₀ (hx₀ : a < x₀)
@@ -627,16 +644,17 @@ private lemma tsum_picardTerm_eq (H : PicardData a K J ψ P Q) {x : ℝ} (hx : a
 
 end Iteration
 
-/-- **Volterra integral equations, existence.** For each `x > a` let `K x` be almost everywhere
-strongly measurable on `(x, ∞)`. Assume `‖K x v‖ ≤ P x * Q v` and continuity of `y ↦ K y v`
-at `x` for almost every `v > x`.
-Suppose `P` is bounded on compact intervals in `(a, ∞)`, and `J`, `ψ` and `Q` are almost
-everywhere strongly measurable there. Assume
-`Φ x = ∫ v in Ioi x, Q v * ‖J v‖` and `Ψ x = ∫ v in Ioi x, P v * Q v * ‖ψ v‖` converge for
-every `x > a`. Then the Volterra integral equation
-`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` has a solution, continuous on `(a, ∞)`, such
-that `‖h x‖ ≤ P x * Φ x * exp (Ψ x)` for every `x > a` (the existence part of Olver, Chapter 6,
-Theorem 10.1). For incomplete `E` the integral is zero by definition, and we take `h = 0`. -/
+/-- *Volterra integral equations, existence.* For each $`x > a` let $`K(x)` be almost everywhere
+strongly measurable on $`(x, \infty)`. Assume $`\|K(x, v)\| \le P(x) \cdot Q(v)` and continuity of
+$`y \mapsto K y v` at $`x` for almost every $`v > x`. Suppose {lean}`P` is bounded on compact
+intervals in $`(a, \infty)`, and {lean}`J`, {lean}`ψ` and {lean}`Q` are almost everywhere strongly
+measurable there. Assume $`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|J(v)\| \, dv` and
+$`\Psi(x) = \int_{(x, \infty)} P(v) \cdot Q(v) \cdot \|\psi(v)\| \, dv` converge for every $`x > a`.
+Then the Volterra integral equation
+$`h(x) = \int_{(x, \infty)} K(x, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv` has a solution,
+continuous on $`(a, \infty)`, such that $`\|h(x)\| \le P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))` for
+every $`x > a` (the existence part of Olver, Chapter 6, Theorem 10.1). For incomplete {lean}`E` the
+integral is zero by definition, and we take $`h = 0`. -/
 theorem exists_volterra_solution
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
     (hKc : ∀ x ∈ Ioi a, ∀ᵐ v ∂volume.restrict (Ioi x), ContinuousAt (fun y ↦ K y v) x)
@@ -674,10 +692,10 @@ end Existence
 
 /-! ### Solutions on a ray
 
-On a ray `[x, ∞)`, an a.e. bound `‖h v‖ ≤ C * ‖P v‖` gives an integrable majorant for
-the weighted integrand. The equation upgrades this to a bound on the whole closed ray without
-assuming measurability of `h`. The error estimate then follows from Grönwall's inequality
-`TauCeti.le_mul_exp_integral_Ioi_of_le_mul_add_integral_Ioi`. -/
+On a ray $`[x, \infty)`, an a.e. bound $`\|h(v)\| \le C \cdot \|P(v)\|` gives an integrable majorant
+for the weighted integrand. The equation upgrades this to a bound on the whole closed ray without
+assuming measurability of $`h`. The error estimate then follows from Grönwall's inequality
+{name}`TauCeti.le_mul_exp_integral_Ioi_of_le_mul_add_integral_Ioi`. -/
 
 section Ray
 
@@ -720,8 +738,8 @@ private lemma norm_volterra_solution_le_of_nonneg {x : ℝ} (hQ0 : ∀ v ∈ Ioi
             (ae_of_all _ fun v (hv : x < v) ↦ mul_nonneg (hQ0 v hv) (norm_nonneg _)))
             (Ioi_subset_Ioi hy).eventuallySubset
 
-/-- A solution is `O(P)` on a closed ray whenever its weighted norm
-`‖Q‖ * ‖J + ψ • h‖` admits an integrable majorant on the open ray. -/
+/-- A solution is $`O(P)` on a closed ray whenever its weighted norm
+$`\|Q\| \cdot \|J + \psi \cdot h\|` admits an integrable majorant on the open ray. -/
 private lemma isBigO_principal_Ici_of_volterra_solution {x : ℝ} {h : ℝ → E} {B : ℝ → ℝ}
     (hKle : ∀ y, x ≤ y → ∀ᵐ v ∂volume.restrict (Ioi y), ‖K y v‖ ≤ P y * Q v)
     (h_eq : ∀ y ∈ Ici x, h y = ∫ v in Ioi y, K y v • (J v + ψ v • h v))
@@ -752,11 +770,13 @@ private lemma norm_volterra_solution_le_of_pointwise_bound
     (fun _ _ ↦ norm_nonneg _) (norm_kernel_le_norm_mul_norm hKle) h_eq
     (integrableOn_forcing_norm hΦ) (integrableOn_coeff_norm hΨ) h_isBigO.norm_right
 
-/-- **Volterra integral equations, bound on a ray.** Assume `‖K y v‖ ≤ P y * Q v` for each
-`y ≥ x` and almost every `v > y`. Suppose `Φ x = ∫ v in Ioi x, Q v * ‖J v‖` and
-`Ψ x = ∫ v in Ioi x, P v * Q v * ‖ψ v‖` converge. Every solution of
-`h y = ∫ v in Ioi y, K y v • (J v + ψ v • h v)` on `[x, ∞)` that is `O(P)` almost everywhere
-on `(x, ∞)` satisfies `‖h x‖ ≤ P x * Φ x * exp (Ψ x)` (Olver, Chapter 6, Theorem 10.1). -/
+/-- *Volterra integral equations, bound on a ray.* Assume $`\|K(y, v)\| \le P(y) \cdot Q(v)` for
+each $`y \ge x` and almost every $`v > y`. Suppose
+$`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|J(v)\| \, dv` and
+$`\Psi(x) = \int_{(x, \infty)} P(v) \cdot Q(v) \cdot \|\psi(v)\| \, dv` converge. Every solution of
+$`h(y) = \int_{(y, \infty)} K(y, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv` on $`[x, \infty)` that
+is $`O(P)` almost everywhere on $`(x, \infty)` satisfies
+$`\|h(x)\| \le P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))` (Olver, Chapter 6, Theorem 10.1). -/
 theorem norm_volterra_solution_le_of_isBigO_ae
     {x : ℝ} (hKle : ∀ y, x ≤ y → ∀ᵐ v ∂volume.restrict (Ioi y), ‖K y v‖ ≤ P y * Q v) {h : ℝ → E}
     (h_eq : ∀ y ∈ Ici x, h y = ∫ v in Ioi y, K y v • (J v + ψ v • h v))
@@ -770,12 +790,13 @@ theorem norm_volterra_solution_le_of_isBigO_ae
   exact norm_volterra_solution_le_of_pointwise_bound hKle h_eq hΦ hΨ
     (isBigO_principal_Ici_of_volterra_solution hKle h_eq hM hle)
 
-/-- **Volterra integral equations, bound.** Assume `‖K y v‖ ≤ P y * Q v` for each
-`y ≥ x` and almost every `v > y`, and suppose the forcing and coefficient tails `Φ x` and `Ψ x`
-converge. A solution on `[x, ∞)` that is
-`O(P)` at infinity satisfies `‖h x‖ ≤ P x * Φ x * exp (Ψ x)` if `‖Q‖ * ‖ψ • h‖` is locally
-integrable on `[x, ∞)`, as happens when `Q`, `ψ` and `h` are continuous there. No measurability
-assumption on `J` is needed beyond integrability of `Q * ‖J‖`. -/
+/-- *Volterra integral equations, bound.* Assume $`\|K(y, v)\| \le P(y) \cdot Q(v)` for each
+$`y \ge x` and almost every $`v > y`, and suppose the forcing and coefficient tails $`\Phi x` and
+$`\Psi x` converge. A solution on $`[x, \infty)` that is $`O(P)` at infinity satisfies
+$`\|h(x)\| \le P(x) \cdot \Phi(x) \cdot \exp(\Psi(x))` if $`\|Q\| \cdot \|\psi \cdot h\|` is locally
+integrable on $`[x, \infty)`, as happens when {lean}`Q`, {lean}`ψ` and {lean}`h` are continuous
+there. No measurability assumption on {lean}`J` is needed beyond integrability of $`Q \cdot \|J\|`.
+-/
 theorem norm_volterra_solution_le {x : ℝ}
     (hKle : ∀ y, x ≤ y → ∀ᵐ v ∂volume.restrict (Ioi y), ‖K y v‖ ≤ P y * Q v)
     (hΦ : IntegrableOn (fun v ↦ Q v * ‖J v‖) (Ioi x))
@@ -797,12 +818,13 @@ section Uniqueness
 
 variable [DistribSMul 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- **Volterra integral equations, uniqueness among solutions with integrable integrands.** Let
-`‖K x v‖ ≤ P x * Q v` for each `x > a` and almost every `v > x`, and let
-`Ψ x = ∫ v in Ioi x, P v * Q v * ‖ψ v‖` converge for every `x > a`. Then two solutions `h₁`, `h₂`
-of the Volterra equation `h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` on `(a, ∞)` whose
-integrands are integrable on `(x, ∞)` and which are `O(P)` almost everywhere on `(x, ∞)` for
-every `x > a` agree pointwise on `(a, ∞)`. -/
+/-- *Volterra integral equations, uniqueness among solutions with integrable integrands.* Let
+$`\|K(x, v)\| \le P(x) \cdot Q(v)` for each $`x > a` and almost every $`v > x`, and let
+$`\Psi(x) = \int_{(x, \infty)} P(v) \cdot Q(v) \cdot \|\psi(v)\| \, dv` converge for every $`x > a`.
+Then two solutions {lean}`h₁`, {lean}`h₂` of the Volterra equation
+$`h(x) = \int_{(x, \infty)} K(x, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv` on $`(a, \infty)` whose
+integrands are integrable on $`(x, \infty)` and which are $`O(P)` almost everywhere on
+$`(x, \infty)` for every $`x > a` agree pointwise on $`(a, \infty)`. -/
 theorem volterra_solution_unique_of_integrableOn
     (hKle : ∀ x, a < x → ∀ᵐ v ∂volume.restrict (Ioi x), ‖K x v‖ ≤ P x * Q v)
     (hΨ : ∀ x ∈ Ioi a, IntegrableOn (fun v ↦ P v * Q v * ‖ψ v‖) (Ioi x)) {h₁ h₂ : ℝ → E}
@@ -829,15 +851,17 @@ theorem volterra_solution_unique_of_integrableOn
   simp only [Pi.zero_apply, norm_zero, mul_zero, integral_zero, zero_mul] at hle
   exact sub_eq_zero.1 (norm_le_zero_iff.1 hle)
 
-/-- **Volterra integral equations, uniqueness among measurable solutions.** Let
-`‖K x v‖ ≤ P x * Q v` for each `x > a` and almost every `v > x`. Suppose `K x` is almost
-everywhere strongly measurable on `(x, ∞)` for every `x > a` and `J`, `ψ` almost everywhere
-strongly measurable on `(a, ∞)`. Let `Φ x = ∫ v in Ioi x, Q v * ‖J v‖` and
-`Ψ x = ∫ v in Ioi x, P v * Q v * ‖ψ v‖` converge for every `x > a`. Then two solutions of the
-Volterra equation `h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` that are almost everywhere
-strongly measurable on `(a, ∞)` and `O(P)` almost everywhere on `(x, ∞)` for every `x > a`
-agree pointwise on `(a, ∞)`. This is the uniqueness part of Olver, Chapter 6, Theorem 10.1,
-for measurable data. See also `volterra_solution_unique`. -/
+/-- *Volterra integral equations, uniqueness among measurable solutions.* Let
+$`\|K(x, v)\| \le P(x) \cdot Q(v)` for each $`x > a` and almost every $`v > x`. Suppose {lean}`K x`
+is almost everywhere strongly measurable on $`(x, \infty)` for every $`x > a` and {lean}`J`,
+{lean}`ψ` almost everywhere strongly measurable on $`(a, \infty)`. Let
+$`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|J(v)\| \, dv` and
+$`\Psi(x) = \int_{(x, \infty)} P(v) \cdot Q(v) \cdot \|\psi(v)\| \, dv` converge for every $`x > a`.
+Then two solutions of the Volterra equation
+$`h(x) = \int_{(x, \infty)} K(x, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv` that are almost
+everywhere strongly measurable on $`(a, \infty)` and $`O(P)` almost everywhere on $`(x, \infty)` for
+every $`x > a` agree pointwise on $`(a, \infty)`. This is the uniqueness part of Olver, Chapter 6,
+Theorem 10.1, for measurable data. See also {forward}`volterra_solution_unique`. -/
 theorem volterra_solution_unique_of_aestronglyMeasurable
     (hKle : ∀ x, a < x → ∀ᵐ v ∂volume.restrict (Ioi x), ‖K x v‖ ≤ P x * Q v)
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
@@ -861,11 +885,11 @@ theorem volterra_solution_unique_of_aestronglyMeasurable
   exact volterra_solution_unique_of_integrableOn hKle hΨ (hint h₁_meas h₁_isBigO)
     (hint h₂_meas h₂_isBigO) h₁_eq h₂_eq h₁_isBigO h₂_isBigO
 
-/-- **Volterra integral equations, uniqueness.** Suppose `J`, `ψ` and `Q` are almost everywhere
-strongly measurable on `(a, ∞)` with `Q * ‖ψ‖` locally integrable there, and `K x` is almost
-everywhere strongly measurable on `(x, ∞)` for every `x > a`. Assume the kernel bound and
-tail integrability of `exists_volterra_solution`. Then two continuous solutions that are
-`O(P)` at infinity coincide on `(a, ∞)`. -/
+/-- *Volterra integral equations, uniqueness.* Suppose {lean}`J`, {lean}`ψ` and {lean}`Q` are almost
+everywhere strongly measurable on $`(a, \infty)` with $`Q \cdot \|\psi\|` locally integrable there,
+and {lean}`K x` is almost everywhere strongly measurable on $`(x, \infty)` for every $`x > a`.
+Assume the kernel bound and tail integrability of {name}`exists_volterra_solution`. Then two
+continuous solutions that are $`O(P)` at infinity coincide on $`(a, \infty)`. -/
 theorem volterra_solution_unique
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
     (hJ : AEStronglyMeasurable J (volume.restrict (Ioi a)))
@@ -892,13 +916,14 @@ theorem volterra_solution_unique
     (h₂_cont.aestronglyMeasurable measurableSet_Ioi) h₁_eq h₂_eq
     (hray h₁_cont h₁_isBigO h₁_eq) (hray h₂_cont h₂_isBigO h₂_eq)
 
-/-- **Volterra integral equations, existence and uniqueness.** Under the hypotheses of
-`exists_volterra_solution`, assume `Q * ‖ψ‖` is locally integrable on `(a, ∞)`. Then the
-equation `h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` has, on
-`(a, ∞)`, exactly one solution that is continuous there and `O(P)` at infinity: the restrictions
-to `(a, ∞)` of all such solutions `h : ℝ → E` coincide. Values outside `(a, ∞)` are not
-constrained by the equation. For incomplete `E` the unique restriction is zero by Mathlib’s
-convention for Bochner integrals. -/
+/-- *Volterra integral equations, existence and uniqueness.* Under the hypotheses of
+{name}`exists_volterra_solution`, assume $`Q \cdot \|\psi\|` is locally integrable on
+$`(a, \infty)`. Then the equation
+$`h(x) = \int_{(x, \infty)} K(x, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv` has, on $`(a, \infty)`,
+exactly one solution that is continuous there and $`O(P)` at infinity: the restrictions to
+$`(a, \infty)` of all such solutions $`h : \mathbb{R} \to E` coincide. Values outside $`(a, \infty)`
+are not constrained by the equation. For incomplete {lean}`E` the unique restriction is zero by
+Mathlib’s convention for Bochner integrals. -/
 theorem existsUnique_volterra_solution
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
     (hKc : ∀ x ∈ Ioi a, ∀ᵐ v ∂volume.restrict (Ioi x), ContinuousAt (fun y ↦ K y v) x)
@@ -930,20 +955,22 @@ section SharpBound
 
 variable [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- **Volterra integral equations, sharper bound on a ray.** Let `‖K y v‖ ≤ Q v` for
-each `y ≥ x` and almost every `v > y`. Assume `‖J v‖ ≤ ‖ψ v‖` for almost every `v > x` and
-`Φ x = ∫ v in Ioi x, Q v * ‖ψ v‖` converges. Then every solution of the Volterra equation
-`h y = ∫ v in Ioi y, K y v • (J v + ψ v • h v)` on `[x, ∞)` that is essentially bounded on
-`(x, ∞)` satisfies `‖h x‖ ≤ exp (Φ x) - 1`.
+/-- *Volterra integral equations, sharper bound on a ray.* Let $`\|K y v\| \le Q v` for each
+$`y \ge x` and almost every $`v > y`. Assume $`\|J v\| \le \|\psi v\|` for almost every $`v > x` and
+$`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|\psi(v)\| \, dv` converges. Then every solution of the
+Volterra equation $`h(y) = \int_{(y, \infty)} K(y, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv` on
+$`[x, \infty)` that is essentially bounded on $`(x, \infty)` satisfies
+$`\|h x\| \le \exp (\Phi x) - 1`.
 
-This is Olver's sharper bound `|h(x)| ≤ e^{P₀ Φ(x)} - 1` for a constant `P = P₀` and `J = ψ`
-(Chapter 6, Theorem 10.1), with the constant `P₀` absorbed into `Q`; the form with `P₀` for
-solutions bounded on compact intervals is `norm_volterra_solution_le_exp_sub_one`. When
-`‖J v‖ = ‖ψ v‖`, for example when `J = ψ`, it improves on the bound `Φ x * exp (Φ x)` that
-`norm_volterra_solution_le_of_isBigO_ae` gives with `P = 1`, since `e^t - 1 ≤ t e^t`
-for `t ≥ 0`. For a forcing `J` with `‖J v‖ < ‖ψ v‖` the comparison is with that bound after
-replacing `‖J‖` by `‖ψ‖`, which only enlarges it; the general bound itself can then be smaller,
-for example `0` when `J = 0`. -/
+This is Olver's sharper bound $`|h(x)| \le e^{P_0 \Phi(x)} - 1` for a constant $`P = P_0` and
+$`J = \psi` (Chapter 6, Theorem 10.1), with the constant $`P_0` absorbed into {lean}`Q`; the form
+with $`P_0` for solutions bounded on compact intervals is
+{forward}`norm_volterra_solution_le_exp_sub_one`. When $`\|J v\| = \|\psi v\|`, for example when
+$`J = \psi`, it improves on the bound $`\Phi(x) \cdot \exp(\Phi(x))` that
+{name}`norm_volterra_solution_le_of_isBigO_ae` gives with $`P = 1`, since $`e^t - 1 \le t e^t` for
+$`t \ge 0`. For a forcing {lean}`J` with $`\|J v\| < \|\psi v\|` the comparison is with that bound
+after replacing $`\|J\|` by $`\|\psi\|`, which only enlarges it; the general bound itself can then
+be smaller, for example $`0` when $`J = 0`. -/
 theorem norm_volterra_solution_le_exp_sub_one_of_isBigO_ae
     {x : ℝ} (hKle : ∀ y, x ≤ y → ∀ᵐ v ∂volume.restrict (Ioi y), ‖K y v‖ ≤ Q v)
     (hJψ : ∀ᵐ v ∂volume.restrict (Ioi x), ‖J v‖ ≤ ‖ψ v‖) {h : ℝ → E}
@@ -980,12 +1007,13 @@ theorem norm_volterra_solution_le_exp_sub_one_of_isBigO_ae
   simp only [one_mul] at hle
   linarith
 
-/-- **Volterra integral equations, sharper bound.** Suppose `‖K y v‖ ≤ P₀ * Q v` for each
-`y ≥ x` and almost every `v > y`. Assume `‖J v‖ ≤ ‖ψ v‖` for almost every `v > x` and
-`Q * ‖ψ‖` is integrable on `(x, ∞)`. A solution on `[x, ∞)` bounded at infinity and on
-each compact interval `[x, y]` satisfies `‖h x‖ ≤ exp (P₀ * ∫ v in Ioi x, Q v * ‖ψ v‖) - 1`.
-Continuity on `[x, ∞)` suffices for the compact bounds. When `J = ψ` this sharpens
-`norm_volterra_solution_le`. -/
+/-- *Volterra integral equations, sharper bound.* Suppose $`\|K(y, v)\| \le P_0 \cdot Q(v)` for each
+$`y \ge x` and almost every $`v > y`. Assume $`\|J v\| \le \|\psi v\|` for almost every $`v > x` and
+$`Q \cdot \|\psi\|` is integrable on $`(x, \infty)`. A solution on $`[x, \infty)` bounded at
+infinity and on each compact interval $`[x, y]` satisfies
+$`\|h(x)\| \le \exp\left(P_0 \cdot \int_{(x, \infty)} Q(v) \cdot \|\psi(v)\| \, dv\right) - 1`.
+Continuity on $`[x, \infty)` suffices for the compact bounds. When $`J = \psi` this sharpens
+{name}`norm_volterra_solution_le`. -/
 theorem norm_volterra_solution_le_exp_sub_one {x P₀ : ℝ}
     (hKle : ∀ y, x ≤ y → ∀ᵐ v ∂volume.restrict (Ioi y), ‖K y v‖ ≤ P₀ * Q v)
     (hJψ : ∀ᵐ v ∂volume.restrict (Ioi x), ‖J v‖ ≤ ‖ψ v‖)
@@ -1006,15 +1034,15 @@ end SharpBound
 
 variable [DistribSMul 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- **Volterra integral equations, existence with the sharper bound.** For each `x > a` let
-`K x` be almost everywhere strongly measurable on `(x, ∞)`. Assume `‖K x v‖ ≤ Q v` and
-continuity of `y ↦ K y v` at `x` for almost every `v > x`. Suppose
-`J`, `ψ` and `Q` are almost everywhere strongly measurable on `(a, ∞)`. Assume
-`‖J v‖ ≤ ‖ψ v‖` for almost every `v > a` and
-`Φ x = ∫ v in Ioi x, Q v * ‖ψ v‖` convergent for every `x > a`. Then the Volterra equation
-`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` has a solution, continuous on `(a, ∞)`, such that
-`‖h x‖ ≤ exp (Φ x) - 1` for every `x > a`. For incomplete `E`, the integral and the solution
-on `(a, ∞)` both vanish. -/
+/-- *Volterra integral equations, existence with the sharper bound.* For each $`x > a` let $`K(x)`
+be almost everywhere strongly measurable on $`(x, \infty)`. Assume $`\|K x v\| \le Q v` and
+continuity of $`y \mapsto K y v` at $`x` for almost every $`v > x`. Suppose {lean}`J`, {lean}`ψ` and
+{lean}`Q` are almost everywhere strongly measurable on $`(a, \infty)`. Assume
+$`\|J v\| \le \|\psi v\|` for almost every $`v > a` and
+$`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|\psi(v)\| \, dv` convergent for every $`x > a`. Then the
+Volterra equation $`h(x) = \int_{(x, \infty)} K(x, v) \cdot (J(v) + \psi(v) \cdot h(v)) \, dv` has a
+solution, continuous on $`(a, \infty)`, such that $`\|h x\| \le \exp (\Phi x) - 1` for every
+$`x > a`. For incomplete {lean}`E`, the integral and the solution on $`(a, \infty)` both vanish. -/
 theorem exists_volterra_solution_exp_sub_one
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
     (hKc : ∀ x ∈ Ioi a, ∀ᵐ v ∂volume.restrict (Ioi x), ContinuousAt (fun y ↦ K y v) x)
@@ -1062,17 +1090,18 @@ variable {K₁ : ℝ → ℝ → 𝕜} {P₁ : ℝ → ℝ}
 
 variable [NormedSpace ℝ E] [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 E]
 
-/-- **Volterra integral equations, derivative.** Assume `J`, `ψ` and `Q` are almost everywhere
-strongly measurable on `(a, ∞)`, with `Q * ‖ψ‖` locally integrable and `P₁` bounded on compact
-intervals there. Suppose both tails `Φ x`, `Ψ x` converge for every `x > a`. Assume `K x` is
-almost everywhere strongly measurable on `(x, ∞)` for each `x > a`.
-For almost every `v > a`, suppose `x ↦ K x v` has continuous derivative `K₁ x v` on `(a, v)`
-and tends to zero as `x` approaches `v` from below. For each `x > a` assume
-`‖K x v‖ ≤ C * Q v` and `‖K₁ x v‖ ≤ P₁ x * Q v` for almost every `v > x`, with `C` allowed
-to depend on `x` independently of `P`. Then every solution of
-`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` that is continuous on `(a, ∞)` and `O(P)` at
-infinity has derivative `∫ v in Ioi x, K₁ x v • (J v + ψ v • h v)` at every `x > a`.
-For incomplete `E`, both the original integral and this derivative integral vanish. -/
+/-- *Volterra integral equations, derivative.* Assume {lean}`J`, {lean}`ψ` and {lean}`Q` are almost
+everywhere strongly measurable on $`(a, \infty)`, with $`Q \cdot \|\psi\|` locally integrable and
+{lean}`P₁` bounded on compact intervals there. Suppose both tails $`\Phi x`, $`\Psi x` converge for
+every $`x > a`. Assume {lean}`K x` is almost everywhere strongly measurable on $`(x, \infty)` for
+each $`x > a`. For almost every $`v > a`, suppose $`x \mapsto K x v` has continuous derivative
+$`K_1 x v` on $`(a, v)` and tends to zero as {lean}`x` approaches $`v` from below. For each $`x > a`
+assume $`\|K(x, v)\| \le C \cdot Q(v)` and $`\|K_1(x, v)\| \le P_1(x) \cdot Q(v)` for almost every
+$`v > x`, with $`C` allowed to depend on {lean}`x` independently of {lean}`P`. Then every solution
+of {lean}`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` that is continuous on $`(a, \infty)` and
+$`O(P)` at infinity has derivative {lean}`∫ v in Ioi x, K₁ x v • (J v + ψ v • h v)` at every
+$`x > a`. For incomplete {lean}`E`, both the original integral and this derivative integral vanish.
+-/
 theorem hasDerivAt_volterra_solution
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
     (hJ : AEStronglyMeasurable J (volume.restrict (Ioi a)))
@@ -1106,10 +1135,10 @@ theorem hasDerivAt_volterra_solution
     filter_upwards [hC] with v hv using hv.trans_eq (kernel_weight_eq hv).symm
   filter_upwards [Ioi_mem_nhds hx] with y hy using h_eq y hy
 
-/-- **Volterra integral equations, regularity.** Under the hypotheses of
-`hasDerivAt_volterra_solution`, every solution of
-`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` that is continuous on `(a, ∞)` and `O(P)` at
-infinity is continuously differentiable on `(a, ∞)`. -/
+/-- *Volterra integral equations, regularity.* Under the hypotheses of
+{name}`hasDerivAt_volterra_solution`, every solution of
+{lean}`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` that is continuous on $`(a, \infty)` and
+$`O(P)` at infinity is continuously differentiable on $`(a, \infty)`. -/
 theorem contDiffOn_volterra_solution
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
     (hJ : AEStronglyMeasurable J (volume.restrict (Ioi a)))
@@ -1150,11 +1179,13 @@ theorem contDiffOn_volterra_solution
       ae_restrict_of_ae_restrict_of_subset (Ioi_subset_Ioi (le_of_lt hx)) hK₁] with v hv hc
     exact (hc.continuousAt (Ioo_mem_nhds hx hv)).fun_smul continuousAt_const
 
-/-- **Volterra integral equations, derivative bound.** Under the hypotheses of
-`hasDerivAt_volterra_solution` with `C = P x` in the bound for `K x`, every solution of
-`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` that is continuous on `(a, ∞)` and `O(P)` at
-infinity satisfies `‖deriv h x‖ ≤ P₁ x * Φ x * exp (Ψ x)` for every `x > a`, where
-`Φ x = ∫ v in Ioi x, Q v * ‖J v‖` and `Ψ x = ∫ v in Ioi x, P v * Q v * ‖ψ v‖`. -/
+/-- *Volterra integral equations, derivative bound.* Under the hypotheses of
+{name}`hasDerivAt_volterra_solution` with $`C = P(x)` in the bound for {lean}`K x`, every solution
+of {lean}`h x = ∫ v in Ioi x, K x v • (J v + ψ v • h v)` that is continuous on $`(a, \infty)` and
+$`O(P)` at infinity satisfies
+$`\|\operatorname{deriv}(h)(x)\| \le P_1(x) \cdot \Phi(x) \cdot \exp(\Psi(x))` for every $`x > a`,
+where $`\Phi(x) = \int_{(x, \infty)} Q(v) \cdot \|J(v)\| \, dv` and
+$`\Psi(x) = \int_{(x, \infty)} P(v) \cdot Q(v) \cdot \|\psi(v)\| \, dv`. -/
 theorem norm_deriv_volterra_solution_le
     (hKm : ∀ x ∈ Ioi a, AEStronglyMeasurable (K x) (volume.restrict (Ioi x)))
     (hJ : AEStronglyMeasurable J (volume.restrict (Ioi a)))

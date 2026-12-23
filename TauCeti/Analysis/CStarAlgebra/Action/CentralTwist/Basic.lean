@@ -7,58 +7,72 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Multiplier
 
+set_option doc.verso true
+
 /-!
 # Continuous central multiplier cocycles of C⋆-actions
 
-For a point-norm continuous action `α` of a topological group `G` on a possibly nonunital complex
-C⋆-algebra `A`, a *normalized continuous central `α`-cocycle* (`CentralCocycle α`) is a map
-`ω : G → G → unitary 𝓜(ℂ, A)` taking values in the unitary center of the multiplier algebra
-`𝓜(ℂ, A)`, normalized by `ω(1, s) = ω(s, 1) = 1`, satisfying the `2`-cocycle identity
-`α'_r(ω(s, t)) * ω(r, s * t) = ω(r, s) * ω(r * s, t)` for the induced multiplier action
-`α' = α.multiplier`, and strictly continuous in the sense that both `(s, t) ↦ ω(s, t) a` and
-`(s, t) ↦ a ω(s, t)` are norm-continuous for every `a : A`.
+For a point-norm continuous action $`\alpha` of a topological group $`G` on a possibly nonunital
+complex C⋆-algebra $`A`, a _normalized continuous central $`\alpha`-cocycle_
+({forward}`TauCeti.CStarAction.CentralCocycle` $`\alpha`) is a map
+$`\omega : G \to G \to \operatorname{unitary}(\mathcal{M}(\mathbb{C}, A))` taking values in the
+unitary center of the multiplier algebra $`\mathcal{M}(\mathbb{C}, A)`, normalized by
+$`\omega(1, s) = \omega(s, 1) = 1`, satisfying the $`2`-cocycle identity
+$`\alpha'_r(\omega(s, t)) \cdot \omega(r, s \cdot t) = \omega(r, s) \cdot \omega(r \cdot s, t)` for
+the induced multiplier action $`\alpha'` (the image of $`\alpha` under
+{name}`TauCeti.CStarAction.multiplier`), and strictly continuous in the sense that both
+$`(s, t) \mapsto \omega(s, t)\, a` and $`(s, t) \mapsto a\, \omega(s, t)` are norm-continuous for
+every $`a \in A`.
 
-Because `ω(s, t)` is central in `𝓜(ℂ, A)`, its left and right centralizers agree on `A`
-(`CentralCocycle.fst_eq_snd`), and `α` remains an honest group action rather than a Busby–Smith
-twisted action. Pointwise multiplication in `unitary 𝓜(ℂ, A)` equips `CentralCocycle α` with an
-abelian group structure (`CommGroup`), where `1` is the trivial cocycle and `(ω⁻¹)(s, t)` is
-`star (ω(s, t))`. Because unitary multipliers have norm at most `1` (including on the zero
-algebra), pointwise strict continuity upgrades to joint norm continuity of `(s, t, a) ↦ ω(s, t) a`
-and `(s, t, a) ↦ a ω(s, t)`.
+Because $`\omega(s, t)` is central in $`\mathcal{M}(\mathbb{C}, A)`, its left and right
+centralizers agree on $`A` ({forward}`TauCeti.CStarAction.CentralCocycle.fst_eq_snd`), and
+$`\alpha` remains an honest group action rather than a Busby–Smith twisted action. Pointwise
+multiplication in $`\operatorname{unitary}(\mathcal{M}(\mathbb{C}, A))` equips
+{forward}`TauCeti.CStarAction.CentralCocycle` $`\alpha` with an abelian group structure
+({name}`CommGroup`), where $`1` is the trivial cocycle and $`\omega^{-1}(s, t)` is
+$`\operatorname{star}(\omega(s, t))`. Because unitary multipliers have norm at most $`1`
+(including on the zero algebra), pointwise strict continuity upgrades to joint norm continuity of
+$`(s, t, a) \mapsto \omega(s, t)\, a` and $`(s, t, a) \mapsto a\, \omega(s, t)`.
 
-Central cocycles pull back along continuous group homomorphisms (`CentralCocycle.comp`,
-`CentralCocycle.compHom`), transport along `⋆`-isomorphisms of coefficient algebras
-(`CentralCocycle.conjugate`, `CentralCocycle.conjugateEquiv`), and include continuous normalized
-`unitary ℂ`-valued scalar `2`-cocycles acting through scalar multipliers (`CentralCocycle.scalar`).
+Central cocycles pull back along continuous group homomorphisms
+({forward}`TauCeti.CStarAction.CentralCocycle.comp`,
+{forward}`TauCeti.CStarAction.CentralCocycle.compHom`), transport along $`\star`-isomorphisms of
+coefficient algebras ({forward}`TauCeti.CStarAction.CentralCocycle.conjugate`,
+{forward}`TauCeti.CStarAction.CentralCocycle.conjugateEquiv`), and include continuous normalized
+{lean}`unitary ℂ`-valued scalar $`2`-cocycles acting through scalar multipliers
+({forward}`TauCeti.CStarAction.CentralCocycle.scalar`).
 
 ## Main definitions
 
-* `TauCeti.CStarAction.CentralCocycle`: normalized strictly continuous central multiplier
-  `2`-cocycles of `α`, carrying a `CommGroup` structure.
-* `TauCeti.CStarAction.CentralCocycle.comp`, `TauCeti.CStarAction.CentralCocycle.compHom`:
-  pullback along a `ContinuousMonoidHom`.
-* `TauCeti.CStarAction.CentralCocycle.conjugate`,
-  `TauCeti.CStarAction.CentralCocycle.conjugateEquiv`: transport along a `StarAlgEquiv`.
-* `TauCeti.CStarAction.CentralCocycle.scalar`: central multiplier cocycle attached to a continuous
-  normalized `unitary ℂ`-valued `2`-cocycle.
+* {forward}`TauCeti.CStarAction.CentralCocycle`: normalized strictly continuous central multiplier
+  $`2`-cocycles of $`\alpha`, carrying a {name}`CommGroup` structure.
+* {forward}`TauCeti.CStarAction.CentralCocycle.comp`,
+  {forward}`TauCeti.CStarAction.CentralCocycle.compHom`: pullback along a
+  {name}`ContinuousMonoidHom`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.conjugate`,
+  {forward}`TauCeti.CStarAction.CentralCocycle.conjugateEquiv`: transport along a
+  {name}`StarAlgEquiv`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.scalar`: central multiplier cocycle attached to a
+  continuous normalized {lean}`unitary ℂ`-valued $`2`-cocycle.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCocycle.fst_eq_snd`: left and right actions of `ω(s, t)` on `A`
-  coincide.
-* `TauCeti.CStarAction.CentralCocycle.multiplier_value_mul_value`: the cocycle identity in
-  `𝓜(ℂ, A)`.
-* `TauCeti.CStarAction.CentralCocycle.multiplier_value_inv_left`: `α'_s(ω(s⁻¹, s)) = ω(s, s⁻¹)`.
-* `TauCeti.CStarAction.CentralCocycle.continuous_fst_apply`,
-  `TauCeti.CStarAction.CentralCocycle.continuous_snd_apply`: joint continuity with varying
-  `A`-valued arguments.
+* {forward}`TauCeti.CStarAction.CentralCocycle.fst_eq_snd`: left and right actions of
+  $`\omega(s, t)` on $`A` coincide.
+* {forward}`TauCeti.CStarAction.CentralCocycle.multiplier_value_mul_value`: the cocycle identity
+  in $`\mathcal{M}(\mathbb{C}, A)`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.multiplier_value_inv_left`:
+  $`\alpha'_s(\omega(s^{-1}, s)) = \omega(s, s^{-1})`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.continuous_fst_apply`,
+  {forward}`TauCeti.CStarAction.CentralCocycle.continuous_snd_apply`: joint continuity with
+  varying $`A`-valued arguments.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 1, specialized to honest actions with
   central multiplier twists.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the induced action on
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the induced action on
   multiplier algebras and its strict continuity.
 -/
 
@@ -72,10 +86,11 @@ namespace TauCeti.CStarAction
 
 variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
 
-/-- A normalized continuous central `α`-cocycle with values in the unitary center of the
-multiplier algebra `𝓜(ℂ, A)`. Strict continuity is expressed through the left and right
-centralizer actions on `A`, and the cocycle law
-`α'_r(ω(s, t)) * ω(r, s * t) = ω(r, s) * ω(r * s, t)` is stated on left actions. -/
+/-- A normalized continuous central {lean}`α`-cocycle with values in the unitary center of the
+multiplier algebra $`\mathcal{M}(\mathbb{C}, A)`. Strict continuity is expressed through the left
+and right centralizer actions on {lean}`A`, and the cocycle law
+$`\alpha'_r(\omega(s, t)) \cdot \omega(r, s \cdot t) = \omega(r, s) \cdot \omega(r \cdot s, t)` is
+stated on left actions. -/
 structure CentralCocycle (α : CStarAction G A) where
   /-- The unitary multiplier values of the cocycle. -/
   value : G → G → unitary 𝓜(ℂ, A)
@@ -85,13 +100,13 @@ structure CentralCocycle (α : CStarAction G A) where
   one_left : ∀ s, value 1 s = 1
   /-- Normalization at the identity on the right. -/
   one_right : ∀ s, value s 1 = 1
-  /-- The `2`-cocycle identity on left actions. -/
+  /-- The $`2`-cocycle identity on left actions. -/
   cocycle : ∀ r s t (a : A),
     α r ((value s t : 𝓜(ℂ, A)).fst ((α r).symm ((value r (s * t) : 𝓜(ℂ, A)).fst a))) =
       (value r s : 𝓜(ℂ, A)).fst ((value (r * s) t : 𝓜(ℂ, A)).fst a)
-  /-- Joint norm continuity of `(s, t) ↦ ω(s, t) a` for each fixed `a : A`. -/
+  /-- Joint norm continuity of $`(s, t) \mapsto \omega(s, t) a` for each fixed $`a : A`. -/
   strict_left : ∀ a : A, Continuous fun q : G × G => (value q.1 q.2 : 𝓜(ℂ, A)).fst a
-  /-- Joint norm continuity of `(s, t) ↦ a ω(s, t)` for each fixed `a : A`. -/
+  /-- Joint norm continuity of $`(s, t) \mapsto a \omega(s, t)` for each fixed $`a : A`. -/
   strict_right : ∀ a : A, Continuous fun q : G × G => (value q.1 q.2 : 𝓜(ℂ, A)).snd a
 
 namespace CentralCocycle
@@ -109,12 +124,12 @@ theorem ext {ω₁ ω₂ : CentralCocycle α} (h : ∀ s t, ω₁.value s t = ω
   subst hval
   rfl
 
-/-- Every value of a central cocycle lies in the center of `𝓜(ℂ, A)`. -/
+/-- Every value of a central cocycle lies in the center of $`\mathcal{M}(\mathbb{C}, A)`. -/
 theorem value_mem_center (ω : CentralCocycle α) (s t : G) :
     (ω.value s t : 𝓜(ℂ, A)) ∈ Subring.center 𝓜(ℂ, A) :=
   Subring.mem_center_iff.2 fun m => (ω.central s t m).symm
 
-/-- Because `ω(s, t)` is central, its left and right centralizers agree on `A`. -/
+/-- Because $`\omega(s, t)` is central, its left and right centralizers agree on {lean}`A`. -/
 theorem fst_eq_snd (ω : CentralCocycle α) (s t : G) (a : A) :
     (ω.value s t : 𝓜(ℂ, A)).fst a = (ω.value s t : 𝓜(ℂ, A)).snd a :=
   DoubleCentralizer.forall_commute_iff_fst_eq_snd.1 (ω.central s t) a
@@ -124,67 +139,71 @@ theorem commute_star_value (ω : CentralCocycle α) (s t : G) (m : 𝓜(ℂ, A))
     Commute (star (ω.value s t : 𝓜(ℂ, A))) m := by
   rw [commute_iff_eq, ← star_star m, ← star_mul, ← star_mul, (ω.central s t (star m)).eq]
 
-/-- The image of a cocycle value under `α.multiplier` remains central in `𝓜(ℂ, A)`. -/
+/-- The image of a cocycle value under {lean}`α.multiplier` remains central in
+$`\mathcal{M}(\mathbb{C}, A)`. -/
 theorem commute_multiplier_value (ω : CentralCocycle α) (r s t : G) (m : 𝓜(ℂ, A)) :
     Commute (α.multiplier r (ω.value s t : 𝓜(ℂ, A))) m := by
   have h := (ω.central s t ((α.multiplier r).symm m)).map (α.multiplier r)
   rwa [StarAlgEquiv.apply_symm_apply] at h
 
-/-- The image of a starred cocycle value under `α.multiplier` remains central in `𝓜(ℂ, A)`. -/
+/-- The image of a starred cocycle value under {lean}`α.multiplier` remains central in
+$`\mathcal{M}(\mathbb{C}, A)`. -/
 theorem commute_multiplier_star_value (ω : CentralCocycle α) (r s t : G) (m : 𝓜(ℂ, A)) :
     Commute (α.multiplier r (star (ω.value s t : 𝓜(ℂ, A)))) m := by
   have h := (ω.commute_star_value s t ((α.multiplier r).symm m)).map (α.multiplier r)
   rwa [StarAlgEquiv.apply_symm_apply] at h
 
-/-- The `2`-cocycle identity in the multiplier algebra `𝓜(ℂ, A)`:
-`α'_r(ω(s, t)) * ω(r, s * t) = ω(r, s) * ω(r * s, t)`. -/
+/-- The $`2`-cocycle identity in the multiplier algebra $`\mathcal{M}(\mathbb{C}, A)`:
+$`\alpha'_r(\omega(s, t)) \cdot \omega(r, s \cdot t) = \omega(r, s) \cdot \omega(r \cdot s, t)`. -/
 theorem multiplier_value_mul_value (ω : CentralCocycle α) (r s t : G) :
     α.multiplier r (ω.value s t : 𝓜(ℂ, A)) * (ω.value r (s * t) : 𝓜(ℂ, A)) =
       (ω.value r s : 𝓜(ℂ, A)) * (ω.value (r * s) t : 𝓜(ℂ, A)) := by
   refine DoubleCentralizer.ext_fst fun a => ?_
   simpa [DoubleCentralizer.mul_fst, mul_apply_eq_comp] using ω.cocycle r s t a
 
-/-- Evaluating the cocycle identity at `(s, s⁻¹, s)` gives `α'_s(ω(s⁻¹, s)) = ω(s, s⁻¹)`. -/
+/-- Evaluating the cocycle identity at $`(s, s^{-1}, s)` gives
+$`\alpha'_s(\omega(s^{-1}, s)) = \omega(s, s^{-1})`. -/
 theorem multiplier_value_inv_left (ω : CentralCocycle α) (s : G) :
     α.multiplier s (ω.value s⁻¹ s : 𝓜(ℂ, A)) = (ω.value s s⁻¹ : 𝓜(ℂ, A)) := by
   simpa using ω.multiplier_value_mul_value s s⁻¹ s
 
-/-- Applying `α'_s⁻¹` to `multiplier_value_inv_left` gives `α'_s⁻¹(ω(s, s⁻¹)) = ω(s⁻¹, s)`. -/
+/-- Applying $`\alpha'_{s^{-1}}` to {name}`multiplier_value_inv_left` gives
+$`\alpha'_{s^{-1}}(\omega(s, s^{-1})) = \omega(s^{-1}, s)`. -/
 theorem multiplier_inv_value_inv_right (ω : CentralCocycle α) (s : G) :
     α.multiplier s⁻¹ (ω.value s s⁻¹ : 𝓜(ℂ, A)) = (ω.value s⁻¹ s : 𝓜(ℂ, A)) := by
   rw [← multiplier_symm_apply, StarAlgEquiv.symm_apply_eq, ω.multiplier_value_inv_left]
 
-/-! ### Joint continuity with varying coefficients -/
+/-! # Joint continuity with varying coefficients -/
 
-/-- Joint norm continuity of `(q, a) ↦ ω(q.1, q.2) a` on `(G × G) × A`. -/
+/-- Joint norm continuity of $`(q, a) \mapsto \omega(q_1, q_2)\, a` on $`(G \times G) \times A`. -/
 theorem continuous_prod_fst (ω : CentralCocycle α) :
     Continuous fun p : (G × G) × A => (ω.value p.1.1 p.1.2 : 𝓜(ℂ, A)).fst p.2 :=
   DoubleCentralizer.continuous_fst_of_opNorm_le (𝕜 := ℂ)
     (m := fun q : G × G => (ω.value q.1 q.2 : 𝓜(ℂ, A)))
     (fun q => DoubleCentralizer.norm_unitary_fst_le_one (ω.value q.1 q.2)) ω.strict_left
 
-/-- Joint norm continuity of `(q, a) ↦ a ω(q.1, q.2)` on `(G × G) × A`. -/
+/-- Joint norm continuity of $`(q, a) \mapsto a\, \omega(q_1, q_2)` on $`(G \times G) \times A`. -/
 theorem continuous_prod_snd (ω : CentralCocycle α) :
     Continuous fun p : (G × G) × A => (ω.value p.1.1 p.1.2 : 𝓜(ℂ, A)).snd p.2 :=
   DoubleCentralizer.continuous_snd_of_opNorm_le (𝕜 := ℂ)
     (m := fun q : G × G => (ω.value q.1 q.2 : 𝓜(ℂ, A)))
     (fun q => DoubleCentralizer.norm_unitary_snd_le_one (ω.value q.1 q.2)) ω.strict_right
 
-/-- Continuity of `x ↦ ω(s x, t x) (a x)` for continuously varying arguments. -/
+/-- Continuity of $`x \mapsto \omega(s x, t x) (a x)` for continuously varying arguments. -/
 @[fun_prop]
 theorem continuous_fst_apply (ω : CentralCocycle α) {X : Type*} [TopologicalSpace X]
     {s t : X → G} {a : X → A} (hs : Continuous s) (ht : Continuous t) (ha : Continuous a) :
     Continuous fun x => (ω.value (s x) (t x) : 𝓜(ℂ, A)).fst (a x) :=
   ω.continuous_prod_fst.comp ((hs.prodMk ht).prodMk ha)
 
-/-- Continuity of `x ↦ (a x) ω(s x, t x)` for continuously varying arguments. -/
+/-- Continuity of $`x \mapsto (a x) \omega(s x, t x)` for continuously varying arguments. -/
 @[fun_prop]
 theorem continuous_snd_apply (ω : CentralCocycle α) {X : Type*} [TopologicalSpace X]
     {s t : X → G} {a : X → A} (hs : Continuous s) (ht : Continuous t) (ha : Continuous a) :
     Continuous fun x => (ω.value (s x) (t x) : 𝓜(ℂ, A)).snd (a x) :=
   ω.continuous_prod_snd.comp ((hs.prodMk ht).prodMk ha)
 
-/-! ### Abelian group structure -/
+/-! # Abelian group structure -/
 
 instance : One (CentralCocycle α) where
   one :=
@@ -268,7 +287,8 @@ theorem inv_value (ω : CentralCocycle α) (s t : G) :
     ω⁻¹.value s t = (ω.value s t)⁻¹ :=
   (rfl)
 
-/-- In `𝓜(ℂ, A)`, the value of `ω⁻¹` at `(s, t)` is the adjoint `star (ω.value s t)`. -/
+/-- In $`\mathcal{M}(\mathbb{C}, A)`, the value of $`\omega^{-1}` at $`(s, t)` is the adjoint
+{lean}`star (ω.value s t)`. -/
 theorem coe_inv_value (ω : CentralCocycle α) (s t : G) :
     (ω⁻¹.value s t : 𝓜(ℂ, A)) = star (ω.value s t : 𝓜(ℂ, A)) := by
   rw [inv_value, ← Unitary.star_eq_inv, Unitary.coe_star]
@@ -297,7 +317,7 @@ instance : CommGroup (CentralCocycle α) where
   zpow n ω := ω ^ n
   mul_comm ω₁ ω₂ := ext fun s t => Subtype.ext (ω₁.central s t (ω₂.value s t : 𝓜(ℂ, A))).eq
 
-/-! ### Pullback and conjugacy transport -/
+/-! # Pullback and conjugacy transport -/
 
 section Functoriality
 
@@ -331,8 +351,8 @@ theorem compHom_apply (ω : CentralCocycle α) (φ : ContinuousMonoidHom H G) :
     compHom α φ ω = ω.comp φ :=
   (rfl)
 
-/-- Transport a central cocycle along a `⋆`-algebra isomorphism `e : A ≃⋆ₐ[ℂ] B` of coefficient
-algebras. -/
+/-- Transport a central cocycle along a $`\star`-algebra isomorphism {lean}`e : A ≃⋆ₐ[ℂ] B` of
+coefficient algebras. -/
 def conjugate (ω : CentralCocycle α) (e : A ≃⋆ₐ[ℂ] B) : CentralCocycle (α.conjugate e) where
   value s t := Unitary.map (StarMonoidHom.ofClass (DoubleCentralizer.congr e)) (ω.value s t)
   central s t m := by
@@ -368,7 +388,7 @@ theorem conjugate_snd (ω : CentralCocycle α) (e : A ≃⋆ₐ[ℂ] B) (s t : G
       e ((ω.value s t : 𝓜(ℂ, A)).snd (e.symm b)) := by
   simp
 
-/-- Reindex a central cocycle along an equality of actions, leaving `value` definitionally
+/-- Reindex a central cocycle along an equality of actions, leaving {name}`value` definitionally
 unchanged. -/
 private def copy {α₁ α₂ : CStarAction G A} (ω : CentralCocycle α₁) (h : α₁ = α₂) :
     CentralCocycle α₂ where
@@ -380,7 +400,7 @@ private def copy {α₁ α₂ : CStarAction G A} (ω : CentralCocycle α₁) (h 
   strict_left := ω.strict_left
   strict_right := ω.strict_right
 
-/-- Transport of central cocycles along `e : A ≃⋆ₐ[ℂ] B`, as a multiplicative isomorphism. -/
+/-- Transport of central cocycles along {lean}`e : A ≃⋆ₐ[ℂ] B`, as a multiplicative isomorphism. -/
 def conjugateEquiv (α : CStarAction G A) (e : A ≃⋆ₐ[ℂ] B) :
     CentralCocycle α ≃* CentralCocycle (α.conjugate e) where
   toFun ω := ω.conjugate e
@@ -396,11 +416,11 @@ theorem conjugateEquiv_apply (ω : CentralCocycle α) (e : A ≃⋆ₐ[ℂ] B) :
 
 end Functoriality
 
-/-! ### Scalar `unitary ℂ`-valued cocycles -/
+/-! # Scalar {lean}`unitary ℂ`-valued cocycles -/
 
-/-- Every normalized continuous scalar `2`-cocycle `c : G → G → unitary ℂ` defines a normalized
-continuous central `α`-cocycle `(s, t) ↦ c s t • 1` by scalar multiplication in `unitary 𝓜(ℂ, A)`,
-for any action `α : CStarAction G A`. -/
+/-- Every normalized continuous scalar $`2`-cocycle {lean}`c : G → G → unitary ℂ` defines a
+normalized continuous central {lean}`α`-cocycle $`(s, t) \mapsto c s t \cdot 1` by scalar
+multiplication in {lean}`unitary 𝓜(ℂ, A)`, for any action {lean}`α : CStarAction G A`. -/
 def scalar (α : CStarAction G A) (c : G → G → unitary ℂ)
     (hone_left : ∀ s, c 1 s = 1) (hone_right : ∀ s, c s 1 = 1)
     (hcocycle : ∀ r s t, c s t * c r (s * t) = c r s * c (r * s) t)

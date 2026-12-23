@@ -26,52 +26,62 @@ import TauCeti.Analysis.Bochner.Fourier.Convention
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Bochner.Gaussian.Basic
 import TauCeti.Analysis.PositiveDefinite.Kernel.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegativity of the Fourier transform of a positive-definite function
 
-For a continuous, integrable function `F : V → ℂ` on a finite-dimensional real inner-product
-space whose subtraction kernel `(a, b) ↦ F (a - b)` is positive definite, the Fourier transform
-`𝓕 F` is real and nonnegative: its real part is nonnegative at every frequency and its imaginary
-part vanishes. This is the analytic half of Bochner's theorem.
+For a continuous, integrable function $`F : V \to \mathbb{C}` on a finite-dimensional real
+inner-product space whose subtraction kernel $`(a, b) \mapsto F (a - b)` is positive definite, the
+Fourier transform $`\mathcal{F} F` is real and nonnegative: its real part is nonnegative at every
+frequency and its imaginary part vanishes. This is the analytic half of Bochner's theorem.
 
-The real-part nonnegativity is proved by Fejér ball averaging. For a fixed frequency `ξ`, the
-twisted function `ψ = fourierAtom ξ * F` is still positive definite (Schur product with the
-Fourier atom kernel), continuous, and integrable, and `𝓕 F ξ = ∫ ψ`. For `R > 0` the averaged
-double integral `J_R = vol(B_R)⁻¹ ∬_{B_R × B_R} ψ (x - y)` has nonnegative real part because it
-is a limit of positive-definite double sums (simple-function approximation of the identity),
-while Fubini rewrites `J_R = ∫ ψ · overlapRatio R` whose dominated limit as `R → ∞` is `∫ ψ`.
+The real-part nonnegativity is proved by Fejér ball averaging. For a fixed frequency $`\xi`, the
+twisted function $`\psi = \operatorname{fourierAtom}(\xi) \cdot F` is still positive definite (Schur
+product with the Fourier atom kernel), continuous, and integrable, and
+$`\mathcal{F}(F)(\xi) = \int \psi`. For $`R > 0` the averaged double integral
+$`J_R = \operatorname{vol}(B_R)^{-1} \iint_{B_R \times B_R} \psi(x - y)` has nonnegative real part
+because it is a limit of positive-definite double sums (simple-function approximation of the
+identity), while Fubini rewrites $`J_R = \int \psi \cdot \operatorname{overlapRatio}(R)` whose
+dominated limit as $`R \to \infty` is $`\int \psi`.
 
-Building on this, the Fourier transform of such a function is itself *integrable*: testing
-against a shrinking family of Gaussians and using the Parseval/Fubini identity bounds
-`∫ (𝓕 F) · exp (-t‖·‖²)` by `(F 0).re` uniformly in `t`, and Fatou's lemma passes to the limit.
+Building on this, the Fourier transform of such a function is itself _integrable_: testing against a
+shrinking family of Gaussians and using the Parseval/Fubini identity bounds
+$`\int \mathcal{F}(F) \cdot \exp(-t\|\cdot\|^2)` by $`\operatorname{Re}(F(0))` uniformly in $`t`,
+and Fatou's lemma passes to the limit.
 
 Adapted (Apache 2.0) from the Bochner–Minlos formalization by Michael R. Douglas
-(https://github.com/mrdouglasny/bochner, revision `08eb302`), source files `Bochner/FejerPD.lean`
-and `Bochner/Main.lean`; the arguments are ported with the positive-definiteness hypotheses
-restated through `Matrix.PosSemidef`.
+(https://github.com/mrdouglasny/bochner, revision [08eb302][bochner-08eb302]), source files
+[Bochner/FejerPD.lean][FejerPD] and [Bochner/Main.lean][Main]; the arguments are ported with the
+positive-definiteness hypotheses restated through {name}`Matrix.PosSemidef`.
 
 ## Main declarations
 
-* `TauCeti.fourier_re_nonneg_of_posSemidef`: the Fourier transform of a
+* {forward}`TauCeti.fourier_re_nonneg_of_posSemidef`: the Fourier transform of a
   continuous positive-definite function has nonnegative real part.
-* `TauCeti.fourier_im_eq_zero_of_map_neg_eq_conj` and
-  `TauCeti.fourier_eq_re_of_map_neg_eq_conj`: for a *conjugate-symmetric* `F`
-  (neither continuity nor integrability is needed), the imaginary part of `𝓕 F` vanishes and
-  `𝓕 F` equals its own real part; `TauCeti.fourier_im_eq_zero_of_posSemidef` and
-  `TauCeti.fourier_eq_re_of_posSemidef` are the positive-definite specializations.
-* `TauCeti.integrable_fourier_of_posSemidef`: the Fourier transform of a
+* {forward}`TauCeti.fourier_im_eq_zero_of_map_neg_eq_conj` and
+  {forward}`TauCeti.fourier_eq_re_of_map_neg_eq_conj`: for a _conjugate-symmetric_ $`F` (neither
+  continuity nor integrability is needed), the imaginary part of $`\mathcal{F} F` vanishes and
+  $`\mathcal{F} F` equals its own real part; {forward}`TauCeti.fourier_im_eq_zero_of_posSemidef` and
+  {forward}`TauCeti.fourier_eq_re_of_posSemidef` are the positive-definite specializations.
+* {forward}`TauCeti.integrable_fourier_of_posSemidef`: the Fourier transform of a
   continuous integrable positive-definite function is integrable.
-* `TauCeti.fourierInv_re_nonneg_of_posSemidef`,
-  `TauCeti.fourierInv_eq_re_of_posSemidef`,
-  `TauCeti.integrable_fourierInv_of_posSemidef` and
-  `TauCeti.measurable_ofReal_re_fourierInv`: the same facts for the inverse transform `𝓕⁻ F`,
-  which is the density of the representing measure of Bochner's theorem.
+* {forward}`TauCeti.fourierInv_re_nonneg_of_posSemidef`,
+  {forward}`TauCeti.fourierInv_eq_re_of_posSemidef`,
+  {forward}`TauCeti.integrable_fourierInv_of_posSemidef` and
+  {forward}`TauCeti.measurable_ofReal_re_fourierInv`: the same facts for the inverse transform
+  $`\mathcal{F}^- F`, which is the density of the representing measure of Bochner's theorem.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups* (1962), Theorem 1.4.3.
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, §4.2, Lemma 4.8.
+* W. Rudin, _Fourier Analysis on Groups_ (1962), Theorem 1.4.3.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, §4.2, Lemma 4.8.
+
+[bochner-08eb302]: https://github.com/mrdouglasny/bochner/tree/08eb302f0d034474caa0e4574c22abb55fdf09c4
+[FejerPD]: https://github.com/mrdouglasny/bochner/blob/08eb302f0d034474caa0e4574c22abb55fdf09c4/Bochner/FejerPD.lean
+[Main]: https://github.com/mrdouglasny/bochner/blob/08eb302f0d034474caa0e4574c22abb55fdf09c4/Bochner/Main.lean
 -/
 
 public section
@@ -87,8 +97,8 @@ section SimpleFuncExpansion
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- For a simple function `sn : α → W` and any `g : W → ℂ`,
-`∫ g (sn x) ∂μ = ∑ u ∈ sn.range, μ (sn ⁻¹' {u}).toReal • g u`. -/
+/-- For a simple function $`sn : \alpha \to W` and any $`g : W \to \mathbb{C}`,
+{lean}`∫ x, g (sn x) ∂μ = ∑ u ∈ sn.range, (μ (sn ⁻¹' {u})).toReal • g u`. -/
 private theorem integral_simpleFunc_comp {W : Type*} (sn : SimpleFunc α W) (g : W → ℂ)
     (μ : Measure α) [IsFiniteMeasure μ] :
     ∫ x, g (sn x) ∂μ = ∑ u ∈ sn.range, (μ (⇑sn ⁻¹' {u})).toReal • g u := by
@@ -106,9 +116,9 @@ private theorem integral_simpleFunc_comp {W : Type*} (sn : SimpleFunc α W) (g :
         rw [ENNReal.toReal_sum fun u _ => measure_ne_top μ _, Finset.sum_smul]
         exact Finset.sum_congr rfl fun u hu => by rw [(Finset.mem_filter.mp hu).2]
 
-/-- **Discretising a double integral against a simple function.** For a finite measure `μ` and a
-simple function `sn`, the double integral of `ψ (sn x - sn y)` is the double sum over the range of
-`sn`, each term weighted by the measures of the two preimages. -/
+/-- *Discretising a double integral against a simple function.* For a finite measure {lean}`μ` and a
+simple function {lean}`sn`, the double integral of {lean}`fun x y => ψ (sn x - sn y)` is the double
+sum over the range of {lean}`sn`, each term weighted by the measures of the two preimages. -/
 private theorem double_integral_comp_simpleFunc_eq_sum {W : Type*} [Sub W] (ψ : W → ℂ)
     (μ : Measure α) [IsFiniteMeasure μ] (sn : SimpleFunc α W) :
     (∫ x, ∫ y, ψ (sn x - sn y) ∂μ ∂μ) =
@@ -183,10 +193,11 @@ end KernelConsequences
 /-! ### Step A: the positive-definite double integral has nonnegative real part -/
 
 /-- Simple-function approximation of the Fejér double integral: for a finite measure, the double
-integrals along `StronglyMeasurable.approx id` converge to `∬ ψ (x - y)`.
+integrals along {name}`StronglyMeasurable.approx` applied to {name}`id` converge to
+$`\iint \psi(x - y)`.
 
-Dominated convergence twice, with the uniform bound `‖ψ z‖ ≤ (ψ 0).re` supplied by positive
-definiteness. -/
+Dominated convergence twice, with the uniform bound {lean}`∀ z, ‖ψ z‖ ≤ (ψ 0).re` supplied by
+positive definiteness. -/
 private theorem exists_simpleFunc_tendsto_double_integral (ψ : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => ψ (a - b)) (hcont : Continuous ψ)
     (μ : Measure V) [IsFiniteMeasure μ] :
@@ -230,9 +241,9 @@ private theorem exists_simpleFunc_tendsto_double_integral (ψ : V → ℂ)
     hmeas2 (integrable_const _) hbd2 (ae_of_all _ h_inner_conv)
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V] in
-/-- **The double integral of a positive-definite kernel along a simple function has nonnegative
-real part.** For a positive-definite `fun a b => ψ (a - b)`, a finite measure `μ` and a simple
-function `sn`, the real part of `∬ ψ (sn x - sn y)` is nonnegative. -/
+/-- *The double integral of a positive-definite kernel along a simple function has nonnegative real
+part.* For a positive-definite {lean}`fun a b => ψ (a - b)`, a finite measure {lean}`μ` and a simple
+function {lean}`sn`, the real part of $`\iint \psi(sn(x) - sn(y))` is nonnegative. -/
 private theorem re_double_integral_simpleFunc_nonneg (ψ : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => ψ (a - b))
     (μ : Measure V) [IsFiniteMeasure μ] (sn : SimpleFunc V V) :
@@ -251,13 +262,14 @@ private theorem re_double_integral_simpleFunc_nonneg (ψ : V → ℂ)
       simp only [hc, Complex.conj_ofReal]
   rwa [hpd_match] at hpd_eval
 
-/-- The double integral of a positive-definite function over `S × S` has nonnegative real part.
+/-- The double integral of a positive-definite function over $`S \times S` has nonnegative real
+part.
 
-Approximate `id : V → V` by simple functions `sₙ`. Each `∬ ψ (sₙ x - sₙ y)` is a positive-definite
-double sum with real coefficients, so has nonnegative real part
-(`re_double_integral_simpleFunc_nonneg`); the sums converge to `∬ ψ (x - y)`
-(`exists_simpleFunc_tendsto_double_integral`), so nonnegativity passes to the limit.
-See Rudin, *Fourier Analysis on Groups*, proof of Theorem 1.4.3, step 1. -/
+Approximate $`id : V \to V` by simple functions $`s_n`. Each $`\iint \psi(s_n(x) - s_n(y))` is a
+positive-definite double sum with real coefficients, so has nonnegative real part
+({name}`re_double_integral_simpleFunc_nonneg`); the sums converge to $`\iint \psi(x - y)`
+({name}`exists_simpleFunc_tendsto_double_integral`), so nonnegativity passes to the limit. See
+Rudin, _Fourier Analysis on Groups_, proof of Theorem 1.4.3, step 1. -/
 private theorem pd_double_integral_re_nonneg (ψ : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => ψ (a - b))
     (hcont : Continuous ψ) (S : Set V) (hSbdd : Bornology.IsBounded S) :
@@ -270,7 +282,8 @@ private theorem pd_double_integral_re_nonneg (ψ : V → ℂ)
 
 /-! ### The Fejér overlap ratio -/
 
-/-- The overlap ratio `vol (B_R ∩ B_R(v)) / vol B_R` appearing in the Fejér average. -/
+/-- The overlap ratio $`\operatorname{vol} (B_R \cap B_R(v)) / \operatorname{vol} B_R` appearing in
+the Fejér average. -/
 private noncomputable def overlapRatio (R : ℝ) (v : V) : ℝ :=
   if (volume (Metric.closedBall (0 : V) R)).toReal = 0 then 0
   else (volume (Metric.closedBall (0 : V) R ∩ Metric.closedBall v R)).toReal /
@@ -312,15 +325,17 @@ private theorem measurable_overlapRatio (R : ℝ) : Measurable (overlapRatio R :
     exact (measurable_measure_prodMk_left hE (ν := volume)).ennreal_toReal
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Ball containment: `closedBall 0 (R - ‖v‖) ⊆ closedBall 0 R ∩ closedBall v R`. -/
+/-- Ball containment:
+{lean}`Metric.closedBall (0 : V) (R - ‖v‖) ⊆ Metric.closedBall (0 : V) R ∩ Metric.closedBall v R`.
+-/
 private theorem closedBall_sub_norm_subset (v : V) (R : ℝ) :
     Metric.closedBall (0 : V) (R - ‖v‖) ⊆
     Metric.closedBall (0 : V) R ∩ Metric.closedBall v R := fun x hx =>
   ⟨Metric.closedBall_subset_closedBall (by linarith [norm_nonneg v]) hx,
     Metric.closedBall_subset_closedBall' (by simp [dist_zero_left]) hx⟩
 
-/-- The overlap ratio at radius `R` is at least `((R - ‖v‖) / R) ^ Module.finrank ℝ V`, for any
-translation no longer than the radius. -/
+/-- The overlap ratio at radius {lean}`R` is at least {lean}`((R - ‖v‖) / R) ^ Module.finrank ℝ V`,
+for any translation no longer than the radius. -/
 private theorem sub_norm_div_pow_le_overlapRatio (v : V) {R : ℝ} (hR : ‖v‖ ≤ R) :
     ((R - ‖v‖) / R) ^ Module.finrank ℝ V ≤ overlapRatio R v := by
   have hR_nn : (0 : ℝ) ≤ R := (norm_nonneg v).trans hR
@@ -388,7 +403,7 @@ private theorem overlapRatio_tendsto_one (v : V) :
 /-! ### Step B: the Fubini identity for the Fejér average -/
 
 /-- Inner integral substitution via Haar invariance:
-`∫ y in closedBall 0 R, ψ (x - y) = ∫ v in closedBall x R, ψ v`. -/
+{lean}`∫ y in Metric.closedBall (0 : V) R, ψ (x - y) = ∫ v in Metric.closedBall x R, ψ v`. -/
 private theorem inner_integral_sub (ψ : V → ℂ) (x : V) (R : ℝ) :
     ∫ y in Metric.closedBall (0 : V) R, ψ (x - y) =
     ∫ v in Metric.closedBall x R, ψ v := by
@@ -404,8 +419,9 @@ private theorem inner_integral_sub (ψ : V → ℂ) (x : V) (R : ℝ) :
   exact integral_sub_left_eq_self ((Metric.closedBall x R).indicator ψ) volume x
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Indicator equivalence: for the nested ball indicators, membership `v ∈ closedBall x R` can be
-transposed to `x ∈ closedBall v R` by `dist_comm`. -/
+/-- Indicator equivalence: for the nested ball indicators, membership
+$`v \in \operatorname{closedBall}(x, R)` can be transposed to
+$`x \in \operatorname{closedBall}(v, R)` by {name}`dist_comm`. -/
 private theorem indicator_closedBall_inter (ψ : V → ℂ) (R : ℝ) (x v : V) :
     (Metric.closedBall (0 : V) R).indicator
       (fun x => (Metric.closedBall x R).indicator ψ v) x =
@@ -414,8 +430,8 @@ private theorem indicator_closedBall_inter (ψ : V → ℂ) (R : ℝ) (x v : V) 
   simp only [Set.indicator, Metric.mem_closedBall, Set.mem_inter_iff, dist_comm v x]
   split_ifs <;> first | rfl | (exfalso; tauto)
 
-/-- The Fejér integrand is integrable on `V × V`: it is the indicator of a compact set applied
-to the continuous function `ψ ∘ snd`. -/
+/-- The Fejér integrand is integrable on $`V \times V`: it is the indicator of a compact set applied
+to the continuous function {lean}`ψ ∘ (Prod.snd : V × V → V)`. -/
 private theorem integrable_indicator_prod (ψ : V → ℂ) (hcont : Continuous ψ) (R : ℝ) :
     Integrable (Function.uncurry fun x v =>
       (Metric.closedBall (0 : V) R ∩ Metric.closedBall v R).indicator
@@ -448,7 +464,8 @@ private theorem integrable_indicator_prod (ψ : V → ℂ) (hcont : Continuous �
     (Metric.isCompact_of_isClosed_isBounded hS_closed hS_bdd)).integrable_indicator
     hS_closed.measurableSet
 
-/-- Conversion of the nested set integrals of the Fejér average to indicator form on `V × V`. -/
+/-- Conversion of the nested set integrals of the Fejér average to indicator form on $`V \times V`.
+-/
 private theorem fejer_indicator_form (ψ : V → ℂ) (R : ℝ) :
     ∫ x in Metric.closedBall (0 : V) R, ∫ v in Metric.closedBall x R, ψ v =
       ∫ x, ∫ v, (Metric.closedBall (0 : V) R ∩ Metric.closedBall v R).indicator
@@ -474,7 +491,7 @@ private theorem fejer_indicator_form (ψ : V → ℂ) (R : ℝ) :
       simp
 
 /-- Fubini for the Fejér average: swapping the order of integration evaluates the inner integral
-to the overlap volume. See Folland, *A Course in Abstract Harmonic Analysis*, §4.2. -/
+to the overlap volume. See Folland, _A Course in Abstract Harmonic Analysis_, §4.2. -/
 private theorem fejer_fubini_eval (ψ : V → ℂ) (hcont : Continuous ψ) (R : ℝ) :
     ∫ x, ∫ v, (Metric.closedBall (0 : V) R ∩ Metric.closedBall v R).indicator
         (fun _ => ψ v) x =
@@ -485,7 +502,8 @@ private theorem fejer_fubini_eval (ψ : V → ℂ) (hcont : Continuous ψ) (R : 
   rw [integral_indicator (measurableSet_closedBall.inter measurableSet_closedBall),
       setIntegral_const, measureReal_def]
 
-/-- The Fubini identity: the normalized Fejér double integral equals `∫ ψ · overlapRatio`. -/
+/-- The Fubini identity: the normalized Fejér double integral equals
+$`\int \psi \cdot \operatorname{overlapRatio}`. -/
 private theorem fejer_avg_eq_integral (ψ : V → ℂ) (hcont : Continuous ψ)
     (R : ℝ) (hR : 0 < R) :
     (volume (Metric.closedBall (0 : V) R)).toReal⁻¹ •
@@ -513,8 +531,9 @@ private theorem fejer_avg_eq_integral (ψ : V → ℂ) (hcont : Continuous ψ)
 
 /-! ### Step C: the integral of a positive-definite function has nonnegative real part -/
 
-/-- **The overlap-ratio weights converge to the integral.** For an integrable `ψ`, the integrals
-of `ψ` against the weights `overlapRatio n` converge to `∫ ψ` as `n → ∞`. -/
+/-- *The overlap-ratio weights converge to the integral.* For an integrable {lean}`ψ`, the integrals
+of {lean}`ψ` against the weights {name}`overlapRatio` at radius $`n` converge to $`\int \psi` as
+$`n \to \infty`. -/
 private theorem tendsto_integral_overlapRatio_mul (ψ : V → ℂ) (hint : Integrable ψ) :
     Tendsto (fun n : ℕ => ∫ v, (overlapRatio (n : ℝ) v : ℂ) * ψ v) atTop (nhds (∫ x, ψ x)) := by
   have hone : (∫ x, ψ x) = ∫ x, (1 : ℂ) * ψ x := by simp
@@ -537,9 +556,9 @@ private theorem tendsto_integral_overlapRatio_mul (ψ : V → ℂ) (hint : Integ
       (Complex.continuous_ofReal.tendsto 1).comp (overlapRatio_tendsto_one v)
     exact h2.mul tendsto_const_nhds
 
-/-- For a continuous integrable positive-definite function `ψ`, the integral `∫ ψ` has
-nonnegative real part: the Fejér-averaged double integral `J_R` converges to `∫ ψ` and has
-nonnegative real part for each radius `R`. -/
+/-- For a continuous integrable positive-definite function {lean}`ψ`, the integral $`\int \psi` has
+nonnegative real part: the Fejér-averaged double integral $`J_R` converges to $`\int \psi` and has
+nonnegative real part for each radius $`R`. -/
 private theorem pd_integral_re_nonneg (ψ : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => ψ (a - b))
     (hint : Integrable ψ) (hcont : Continuous ψ) :
@@ -574,10 +593,10 @@ private theorem pd_integral_re_nonneg (ψ : V → ℂ)
 /-! ### The main theorems -/
 
 /-- The Fourier transform of a continuous positive-definite function on a finite-dimensional real
-inner-product space has nonnegative real part. For a non-integrable `F` the Fourier transform is
-Mathlib's default value `0`.
+inner-product space has nonnegative real part. For a non-integrable {lean}`F` the Fourier transform
+is Mathlib's default value $`0`.
 
-Rudin, *Fourier Analysis on Groups*, Theorem 1.4.3; Folland, *A Course in Abstract Harmonic
+Rudin, _Fourier Analysis on Groups_, Theorem 1.4.3; Folland, *A Course in Abstract Harmonic
 Analysis*, §4.2, Lemma 4.8. -/
 theorem fourier_re_nonneg_of_posSemidef (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b))
@@ -599,9 +618,9 @@ theorem fourier_re_nonneg_of_posSemidef (F : V → ℂ)
     simp
 
 /-- The Fourier transform of a conjugate-symmetric function, on a finite-dimensional real
-inner-product space, has vanishing imaginary part. No regularity assumption on `F` is needed: if
-the integral defining `𝓕 F ξ` diverges it is Mathlib's default value `0`, whose imaginary part
-vanishes. -/
+inner-product space, has vanishing imaginary part. No regularity assumption on {lean}`F` is needed:
+if the integral defining {lean}`𝓕 F ξ` diverges it is Mathlib's default value $`0`, whose imaginary
+part vanishes. -/
 theorem fourier_im_eq_zero_of_map_neg_eq_conj (F : V → ℂ)
     (hsymm : ∀ v : V, F (-v) = conj (F v)) (ξ : V) :
     (𝓕 F ξ).im = 0 := by
@@ -631,15 +650,15 @@ theorem fourier_eq_re_of_map_neg_eq_conj (F : V → ℂ)
   refine Complex.ext (by simp) ?_
   simp [fourier_im_eq_zero_of_map_neg_eq_conj F hsymm ξ]
 
-/-- The positive-definite specialization of `fourier_im_eq_zero_of_map_neg_eq_conj`: a function
-with positive-definite subtraction kernel is conjugate-symmetric. -/
+/-- The positive-definite specialization of {name}`fourier_im_eq_zero_of_map_neg_eq_conj`: a
+function with positive-definite subtraction kernel is conjugate-symmetric. -/
 theorem fourier_im_eq_zero_of_posSemidef (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b)) (ξ : V) :
     (𝓕 F ξ).im = 0 :=
   fourier_im_eq_zero_of_map_neg_eq_conj F
     (fun v => by simpa only [starRingEnd_apply] using hpd.isHermitian.map_neg_eq_star v) ξ
 
-/-- The positive-definite specialization of `fourier_eq_re_of_map_neg_eq_conj`. -/
+/-- The positive-definite specialization of {name}`fourier_eq_re_of_map_neg_eq_conj`. -/
 theorem fourier_eq_re_of_posSemidef (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b)) (ξ : V) :
     𝓕 F ξ = ((𝓕 F ξ).re : ℂ) :=
@@ -665,7 +684,7 @@ private theorem integrable_fourierIntegral_gaussian {t : ℝ} (ht : 0 < t) :
   push_cast
   ring_nf
 
-/-- The Fourier transform of a Gaussian integrates to `1`, by Fourier inversion at `0`. -/
+/-- The Fourier transform of a Gaussian integrates to $`1`, by Fourier inversion at $`0`. -/
 private theorem integral_fourierIntegral_gaussian_eq_one {t : ℝ} (ht : 0 < t) :
     ∫ ξ : V, 𝓕 (fun x : V => Complex.exp (-(t * ‖x‖ ^ 2 : ℝ))) ξ = 1 := by
   have hg_int : Integrable fun x : V => Complex.exp (-(t * ‖x‖ ^ 2 : ℝ)) :=
@@ -679,7 +698,7 @@ private theorem integral_fourierIntegral_gaussian_eq_one {t : ℝ} (ht : 0 < t) 
     neg_zero, Complex.ofReal_zero, Complex.exp_zero] at h0
   exact h0
 
-/-- The `L¹` norm of the Fourier transform of a Gaussian is `1`: the transform is real and
+/-- The $`L^1` norm of the Fourier transform of a Gaussian is $`1`: the transform is real and
 nonnegative because the Gaussian has a positive-definite subtraction kernel. -/
 private theorem integral_norm_fourierIntegral_gaussian_eq_one {t : ℝ} (ht : 0 < t) :
     ∫ ξ : V, ‖𝓕 (fun x : V => Complex.exp (-(t * ‖x‖ ^ 2 : ℝ))) ξ‖ = 1 := by
@@ -702,9 +721,9 @@ private theorem integral_norm_fourierIntegral_gaussian_eq_one {t : ℝ} (ht : 0 
         simpa only [RCLike.re_to_complex] using integral_re hft_int
     _ = 1 := by rw [integral_fourierIntegral_gaussian_eq_one ht, Complex.one_re]
 
-/-- For a continuous integrable positive-definite `F` and `t > 0`, the Gaussian-tested integral
-of `𝓕 F` is at most `(F 0).re`, by the Parseval/Fubini identity and the `L¹` bound on the
-Fourier transform of the Gaussian. -/
+/-- For a continuous integrable positive-definite {lean}`F` and $`t > 0`, the Gaussian-tested
+integral of {lean}`𝓕 F` is at most {lean}`(F 0).re`, by the Parseval/Fubini identity and the $`L^1`
+bound on the Fourier transform of the Gaussian. -/
 private theorem re_integral_fourierIntegral_mul_gaussian_le (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b))
     (hint : Integrable F) (hcont : Continuous F) {t : ℝ} (ht : 0 < t) :
@@ -743,9 +762,10 @@ private theorem re_integral_fourierIntegral_mul_gaussian_le (F : V → ℂ)
         integral_const_mul _ _
     _ = (F 0).re := by rw [integral_norm_fourierIntegral_gaussian_eq_one ht, mul_one]
 
-/-- The Gaussian-damped lower integral of `‖𝓕 F‖ₑ` is bounded by `(F 0).re`, uniformly in the
-damping parameter: the damped transform is real and nonnegative, so its `L¹` norm equals the
-Gaussian-tested integral bounded by `re_integral_fourierIntegral_mul_gaussian_le`. -/
+/-- The Gaussian-damped lower integral of {lean}`fun ξ => ‖𝓕 F ξ‖ₑ` is bounded by {lean}`(F 0).re`,
+uniformly in the damping parameter: the damped transform is real and nonnegative, so its $`L^1` norm
+equals the Gaussian-tested integral bounded by {name}`re_integral_fourierIntegral_mul_gaussian_le`.
+-/
 private theorem lintegral_enorm_fourierIntegral_mul_gaussian_le (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b))
     (hint : Integrable F) (hcont : Continuous F) {t : ℝ} (ht : 0 < t) :
@@ -775,9 +795,9 @@ private theorem lintegral_enorm_fourierIntegral_mul_gaussian_le (F : V → ℂ)
 
 /-- The Fourier transform of a continuous integrable positive-definite function is integrable.
 
-Testing `𝓕 F` against the Gaussians `exp (-‖·‖²/(n+1))` gives integrals uniformly bounded by
-`(F 0).re`, and Fatou's lemma passes the bound to `∫⁻ ‖𝓕 F‖ₑ`. Folland, *A Course in Abstract
-Harmonic Analysis*, §4.2. -/
+Testing {lean}`𝓕 F` against the Gaussians $`\exp(-\|\cdot\|^2/(n+1))` gives integrals uniformly
+bounded by {lean}`(F 0).re`, and Fatou's lemma passes the bound to {lean}`∫⁻ ξ, ‖𝓕 F ξ‖ₑ`. Folland,
+*A Course in Abstract Harmonic Analysis*, §4.2. -/
 theorem integrable_fourier_of_posSemidef (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b))
     (hint : Integrable F) (hcont : Continuous F) :
@@ -816,8 +836,9 @@ theorem integrable_fourier_of_posSemidef (F : V → ℂ)
 
 /-! ### The inverse transform
 
-The inverse Fourier transform `𝓕⁻ F = 𝓕 F ∘ (-·)` is the density of the representing measure of
-Bochner's theorem, so nonnegativity, realness and integrability are recorded for it too. -/
+The inverse Fourier transform $`\mathcal{F}^- F = \mathcal{F} F \circ (-\cdot)` is the density of
+the representing measure of Bochner's theorem, so nonnegativity, realness and integrability are
+recorded for it too. -/
 
 /-- The inverse Fourier transform of a continuous positive-definite function has nonnegative real
 part. -/
@@ -836,7 +857,7 @@ theorem fourierInv_eq_re_of_map_neg_eq_conj (F : V → ℂ)
   rw [Real.fourierInv_eq_fourier_neg]
   exact fourier_eq_re_of_map_neg_eq_conj F hsymm (-ξ)
 
-/-- The positive-definite specialization of `fourierInv_eq_re_of_map_neg_eq_conj`. -/
+/-- The positive-definite specialization of {name}`fourierInv_eq_re_of_map_neg_eq_conj`. -/
 theorem fourierInv_eq_re_of_posSemidef (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b)) (ξ : V) :
     𝓕⁻ F ξ = ((𝓕⁻ F ξ).re : ℂ) :=
@@ -852,8 +873,8 @@ theorem integrable_fourierInv_of_posSemidef (F : V → ℂ)
   rw [funext fun ξ => Real.fourierInv_eq_fourier_neg F ξ]
   exact (integrable_fourier_of_posSemidef F hpd hint hcont).comp_neg
 
-/-- The `ℝ≥0∞`-valued density `(𝓕⁻ F).re` of the Bochner representing measure is measurable
-whenever `F` is integrable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density {lean}`fun ξ => (𝓕⁻ F ξ).re` of the Bochner
+representing measure is measurable whenever {lean}`F` is integrable. -/
 theorem measurable_ofReal_re_fourierInv {F : V → ℂ} (hint : Integrable F) :
     Measurable fun ξ : V => ENNReal.ofReal (𝓕⁻ F ξ).re :=
   ENNReal.measurable_ofReal.comp

@@ -11,6 +11,8 @@ import Mathlib.Analysis.BoundedVariation
 import TauCeti.Analysis.BoundedVariation.Real
 import TauCeti.MeasureTheory.Covering.DensityTheorem
 
+set_option doc.verso true
+
 /-!
 # Equality of classical and distributional variation on the line
 
@@ -24,8 +26,9 @@ on the right-limit representative: changing the value at a single point can chan
 variation, but not distributional variation. On open intervals the latter is exactly the
 classical variation of the right-limit representative.
 
-The reverse bound uses partitions through Lebesgue points and approximation from the right;
-it complements the integration-by-parts upper bound in `OneDimensional.Basic`.
+The reverse bound uses partitions through Lebesgue points and approximation from the right; it
+complements the integration-by-parts upper bound in
+{module}`TauCeti.Analysis.BoundedVariation.OneDimensional.Basic`.
 
 ## References
 
@@ -167,7 +170,7 @@ theorem map_variationMeasure (hf : BoundedVariationOn f univ) (Ω : Opens ℝ) :
   exact map_comap_subtypeVal Ω.isOpen.measurableSet _
 
 /-- On the whole line, the push-forward of the distributional variation measure along the
-inclusion of `⊤` is the variation of the classical derivative measure. -/
+inclusion of {lean}`(⊤ : Opens ℝ)` is the variation of the classical derivative measure. -/
 theorem map_variationMeasure_top (hf : BoundedVariationOn f univ) :
     (TauCeti.variationMeasure volume ⊤ f).map ((↑) : (⊤ : Opens ℝ) → ℝ) =
       hf.vectorMeasure.variation := by

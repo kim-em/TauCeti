@@ -10,36 +10,41 @@ import TauCeti.Analysis.BoundedVariation.Weighted.Compactness
 import TauCeti.Analysis.BoundedVariation.Weighted.LowerSemicontinuity
 import TauCeti.MeasureTheory.OuterMeasure.SymmDiff
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of minimizing clusters
 
-Let `W` be a `C¹` weight on a finite-dimensional real inner product space `E` whose measure
-`μ = e^{−W} · volume` is finite. Whenever the isoperimetric profile `I_μ^{(q−1)}(v)`
-(`TauCeti.isoperimetricProfile`) is finite, some `q`-cluster with cell measures `v` attains it
-(`TauCeti.exists_cluster_perimeter_eq_isoperimetricProfile_of_ne_top`). In dimension at least
-one the profile is finite at every nonnegative `v` with `Σ v_i = μ(E)`, so minimizing clusters
-exist for all such `v` (`TauCeti.exists_cluster_perimeter_eq_isoperimetricProfile`); when `μ` is
-a probability measure, these are the points of the probability simplex `Δ^{(q−1)}`.
+Let $`W` be a $`C^1` weight on a finite-dimensional real inner product space $`E` whose measure
+$`\mu = e^{-W} \cdot \operatorname{volume}` is finite. Whenever the isoperimetric profile
+$`I_{\mu}^{(q-1)}(v)` ({name}`TauCeti.isoperimetricProfile`) is finite, some $`q`-cluster with cell
+measures $`v` attains it
+({forward}`TauCeti.exists_cluster_perimeter_eq_isoperimetricProfile_of_ne_top`). In dimension at
+least one the profile is finite at every nonnegative $`v` with $`\Sigma v_i = \mu(E)`, so minimizing
+clusters exist for all such $`v`
+({forward}`TauCeti.exists_cluster_perimeter_eq_isoperimetricProfile`); when $`\mu` is a probability
+measure, these are the points of the probability simplex $`\Delta^{(q-1)}`.
 
 The proof is the direct method. Along a minimizing sequence of clusters every cell has weighted
 perimeter at most twice the total perimeter of the first cluster, so by compactness
-(`TauCeti.exists_subseq_forall_tendsto_withDensity_symmDiff_of_weightedPerimeter_le`) the cells
-converge in `L¹(μ)` along a common subsequence. The limits keep the cell measures and are
+({name}`TauCeti.exists_subseq_forall_tendsto_withDensity_symmDiff_of_weightedPerimeter_le`) the
+cells converge in $`L^1(\mu)` along a common subsequence. The limits keep the cell measures and are
 disjoint up to null sets, so a null modification of them is a cluster
-(`TauCeti.exists_cluster_ae_eq`); lower semicontinuity of the weighted perimeter
-(`TauCeti.weightedPerimeter_le_liminf_of_tendsto_weightedMeasure_symmDiff`) and superadditivity of
-the lower limit bound its total perimeter by the profile.
+({name}`TauCeti.exists_cluster_ae_eq`); lower semicontinuity of the weighted perimeter
+({name}`TauCeti.weightedPerimeter_le_liminf_of_tendsto_weightedMeasure_symmDiff`) and
+superadditivity of the lower limit bound its total perimeter by the profile.
 
-The proof uses finiteness of `μ` for compactness, which fails for infinite measures: for the
-weight `0` on `ℝ`, the intervals `(k, k + 1)` all have measure `1` and perimeter `2`, but no
-subsequence converges in `L¹`.
+The proof uses finiteness of $`\mu` for compactness, which fails for infinite measures: for the
+weight $`0` on $`\mathbb{R}`, the intervals $`(k, k + 1)` all have measure $`1` and perimeter $`2`,
+but no subsequence converges in $`L^1`.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Theorem 4.1 (i).
-* F. Maggi, *Sets of finite perimeter and geometric variational problems*, Cambridge University
+* F. Maggi, _Sets of finite perimeter and geometric variational problems_, Cambridge University
   Press (2012), Part IV.
 -/
 
@@ -55,8 +60,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {q : ℕ} {v : Fin q → ℝ}
 
-/-- **A minimizing sequence.** If the isoperimetric profile at `v` is finite, there are clusters
-with cell measures `v` whose total perimeters decrease to the profile. -/
+/-- *A minimizing sequence.* If the isoperimetric profile at {lean}`v` is finite, there are clusters
+with cell measures {lean}`v` whose total perimeters decrease to the profile. -/
 private theorem exists_seq_cluster_tendsto_isoperimetricProfile
     (h : isoperimetricProfile W q v ≠ ⊤) :
     ∃ Ω : ℕ → Cluster W q, (∀ n i, weightedMeasure W ((Ω n).cell i) = ENNReal.ofReal (v i)) ∧
@@ -74,10 +79,10 @@ private theorem exists_seq_cluster_tendsto_isoperimetricProfile
   have hΩu' : (fun n => (Ω n).perimeter) = u := funext hΩu
   exact ⟨Ω, hΩ, hΩu' ▸ hu, hΩu' ▸ hS ▸ hlim⟩
 
-/-- **Limits of cells.** For a `C¹` weight with finite measure, clusters `Ω n` with cell measures
-`v` whose cells have weighted perimeters at most `M` have, along a common subsequence `φ`, cells
-converging in `L¹(μ)` to measurable sets `t i`. The limits keep the cell measures and pairwise
-meet in null sets. -/
+/-- *Limits of cells.* For a $`C^1` weight with finite measure, clusters $`\Omega n` with cell
+measures {lean}`v` whose cells have weighted perimeters at most {lean}`M` have, along a common
+subsequence $`\varphi`, cells converging in $`L^1(\mu)` to measurable sets $`t(i)`. The limits keep
+the cell measures and pairwise meet in null sets. -/
 private theorem exists_subseq_tendsto_cell (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (weightedMeasure W)] {Ω : ℕ → Cluster W q}
     (hΩ : ∀ n i, weightedMeasure W ((Ω n).cell i) = ENNReal.ofReal (v i)) {M : ℝ≥0}
@@ -109,10 +114,10 @@ private theorem exists_subseq_tendsto_cell (hW : ContDiff ℝ 1 W)
     simpa using ge_of_tendsto' ((hconv i).add (hconv k)) fun j =>
       (measure_mono (hsub j)).trans (measure_union_le _ _)
 
-/-- **Existence of minimizing clusters for a finite profile.** For a `C¹` weight whose measure
-`μ = e^{−W} · volume` is finite, if the isoperimetric profile at `v` is finite, that is some
-`q`-cluster has the cell measures `v`, then some `q`-cluster with these cell measures attains the
-profile. -/
+/-- *Existence of minimizing clusters for a finite profile.* For a $`C^1` weight whose measure
+$`\mu = e^{-W} \cdot \operatorname{volume}` is finite, if the isoperimetric profile at {lean}`v` is
+finite, that is some {lean}`q`-cluster has the cell measures {lean}`v`, then some {lean}`q`-cluster
+with these cell measures attains the profile. -/
 theorem exists_cluster_perimeter_eq_isoperimetricProfile_of_ne_top (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (weightedMeasure W)] (h : isoperimetricProfile W q v ≠ ⊤) :
     ∃ Ω : Cluster W q, (∀ i, weightedMeasure W (Ω.cell i) = ENNReal.ofReal (v i)) ∧
@@ -157,10 +162,11 @@ theorem exists_cluster_perimeter_eq_isoperimetricProfile_of_ne_top (hW : ContDif
   rw [Cluster.perimeter_def, ENNReal.div_le_iff two_ne_zero ENNReal.ofNat_ne_top, mul_comm]
   simpa only [hcell] using htot
 
-/-- **Existence of minimizing clusters.** In dimension at least one, for a `C¹` weight whose
-measure `μ = e^{−W} · volume` is finite and every nonnegative `v` with `Σ v_i = μ(E)`, some
-`q`-cluster with cell measures `v` attains the isoperimetric profile at `v`. When `μ` is a
-probability measure, this holds at every point `v` of the probability simplex `Δ^{(q−1)}`. -/
+/-- *Existence of minimizing clusters.* In dimension at least one, for a $`C^1` weight whose measure
+$`\mu = e^{-W} \cdot \operatorname{volume}` is finite and every nonnegative {lean}`v` with
+$`\Sigma v_i = \mu(E)`, some {lean}`q`-cluster with cell measures {lean}`v` attains the
+isoperimetric profile at {lean}`v`. When $`\mu` is a probability measure, this holds at every point
+{lean}`v` of the probability simplex $`\Delta^{(q-1)}`. -/
 theorem exists_cluster_perimeter_eq_isoperimetricProfile [Nontrivial E] (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (weightedMeasure W)] (hv : ∀ i, 0 ≤ v i)
     (hsum : ∑ i, v i = (weightedMeasure W).real univ) :

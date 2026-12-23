@@ -7,14 +7,20 @@ module
 
 public import TauCeti.Analysis.BoxIntegral.Oriented.Primitive
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hake’s endpoint theorems for the Henstock integral
 
-`hasHenstockIntervalIntegral_iff_tendsto_left` and `hasHenstockIntervalIntegral_iff_tendsto_right`
-characterize the integral on `[a, b]` by the one-sided limit of integrals on intervals truncated
-at the corresponding endpoint. `hasHenstockIntervalIntegral_of_exhaustion` recovers the full
-integral from local primitives and continuity at the exceptional point.
+{forward (full := TauCeti.BoxIntegral.hasHenstockIntervalIntegral_iff_tendsto_left)}`hasHenstockIntervalIntegral_iff_tendsto_left`
+and
+{forward (full := TauCeti.BoxIntegral.hasHenstockIntervalIntegral_iff_tendsto_right)}`hasHenstockIntervalIntegral_iff_tendsto_right`
+characterize the integral on $`[a, b]` by the one-sided limit of integrals on intervals truncated at
+the corresponding endpoint.
+{forward (full := TauCeti.BoxIntegral.hasHenstockIntervalIntegral_of_exhaustion)}`hasHenstockIntervalIntegral_of_exhaustion`
+recovers the full integral from local primitives and continuity at the exceptional point.
 -/
 
 public section
@@ -24,9 +30,9 @@ namespace TauCeti.BoxIntegral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f G : ℝ → E} {a b : ℝ} {y : E}
 
-/-- If every point of `[a, b]` other than `c` has a relative neighborhood in one of the
-intervals `K n` where `G` is a primitive of `f`, continuity of `G` at `c` within `[a, b]`
-gives the integral `G b - G a`. -/
+/-- If every point of $`[a, b]` other than {lean}`c` has a relative neighborhood in one of the
+intervals $`K(n)` where {lean}`G` is a primitive of {lean}`f`, continuity of {lean}`G` at {lean}`c`
+within $`[a, b]` gives the integral {lean}`G b - G a`. -/
 theorem hasHenstockIntervalIntegral_of_exhaustion (hab : a ≤ b) {c : ℝ} {K : ℕ → Box (Fin 1)}
     (hcover : ∀ x ∈ Icc a b, x ≠ c →
       ∃ n, Icc ((K n).lower 0) ((K n).upper 0) ∈ 𝓝[Icc a b] x)
@@ -83,9 +89,9 @@ theorem hasHenstockIntervalIntegral_of_exhaustion (hab : a ≤ b) {c : ℝ} {K :
   simpa only [dist_eq_norm, π.integralSum_volume_fin_one, g, Finset.sum_sub_distrib, htel] using
     hr π (hπ.isHenstock rfl) hπ.isSubordinate
 
-/-- Hake’s left-endpoint theorem: tail integrals `G c` on `[c, b]` converge to `y` from the
-right at `a` exactly when `f` integrates to `y` on `[a, b]`.
-See Dudley–Norvaiša, *Concrete Functional Calculus*, Proposition 2.58. -/
+/-- Hake’s left-endpoint theorem: tail integrals $`G(c)` on $`[c, b]` converge to {lean}`y` from the
+right at {lean}`a` exactly when {lean}`f` integrates to {lean}`y` on $`[a, b]`.
+See Dudley–Norvaiša, _Concrete Functional Calculus_, Proposition 2.58. -/
 theorem hasHenstockIntervalIntegral_iff_tendsto_left (hab : a < b)
     (hG : ∀ c ∈ Ioo a b, HasHenstockIntervalIntegral f c b (G c)) :
     HasHenstockIntervalIntegral f a b y ↔ Tendsto G (𝓝[>] a) (𝓝 y) := by
@@ -130,9 +136,9 @@ theorem hasHenstockIntervalIntegral_iff_tendsto_left (hab : a < b)
       simpa only [sub_neg_eq_add, add_comm] using
         (hF _ ⟨(hu n).1, (hu n).2.le⟩).trans (hF x ⟨(hu n).1.trans_le hx.1, hx.2⟩).symm
 
-/-- Hake’s right-endpoint theorem: initial integrals `G c` on `[a, c]` converge to `y` from the
-left at `b` exactly when `f` integrates to `y` on `[a, b]`.
-See Dudley–Norvaiša, *Concrete Functional Calculus*, Proposition 2.58. -/
+/-- Hake’s right-endpoint theorem: initial integrals $`G(c)` on $`[a, c]` converge to {lean}`y` from
+the left at {lean}`b` exactly when {lean}`f` integrates to {lean}`y` on $`[a, b]`. See
+Dudley–Norvaiša, _Concrete Functional Calculus_, Proposition 2.58. -/
 theorem hasHenstockIntervalIntegral_iff_tendsto_right (hab : a < b)
     (hG : ∀ c ∈ Ioo a b, HasHenstockIntervalIntegral f a c (G c)) :
     HasHenstockIntervalIntegral f a b y ↔ Tendsto G (𝓝[<] b) (𝓝 y) := by

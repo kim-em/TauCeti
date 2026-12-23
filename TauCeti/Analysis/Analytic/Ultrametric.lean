@@ -7,33 +7,36 @@ module
 
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Normed.Group.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz's lemma for power series with ultrametric values
 
-Let `f` have the power series `q` on a ball about `x`, with values in a normed space whose norm is
-ultrametric. If the terms of `q` of degree `< T` vanish and `‖q n‖ r ^ n ≤ M` for every `n`, then
-`‖f (x + y)‖ ≤ M (‖y‖ / r) ^ T` whenever `x + y` lies in the ball and `‖y‖ ≤ r`. By the
-ultrametric inequality the sum is bounded by its largest term, and the term of degree `n ≥ T` is at
-most `‖q n‖ r ^ n (‖y‖ / r) ^ n ≤ M (‖y‖ / r) ^ T`.
+Let $`f` have the power series $`q` on a ball about $`x`, with values in a normed space whose norm
+is ultrametric. If the terms of $`q` of degree $`< T` vanish and $`\|q n\| r^n \le M` for every
+$`n`, then $`\|f (x + y)\| \le M (\|y\| / r)^T` whenever $`x + y` lies in the ball and
+$`\|y\| \le r`. By the ultrametric inequality the sum is bounded by its largest term, and the term
+of degree $`n \ge T` is at most $`\|q n\| r^n (\|y\| / r)^n \le M (\|y\| / r)^T`.
 
-Over `ℂ` the corresponding statement (Mathlib's
-`Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`) assumes a bound for the values of `f`
-on the disc whose radius appears in the denominator. Here the hypothesis is instead a bound for
-the coefficients at the radius `r`. The scalars may form any nontrivially normed field and the
-domain any normed space over it; only the norm of the codomain has to be ultrametric. This is
-the form in which Schwarz's lemma enters transcendence proofs at a `p`-adic place: a function with
-a zero of order `T` at the centre is small on a smaller disc.
+Over $`\mathbb{C}` the corresponding statement (Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.Schwarz")}`Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`)
+assumes a bound for the values of $`f` on the disc whose radius appears in the denominator. Here the
+hypothesis is instead a bound for the coefficients at the radius $`r`. The scalars may form any
+nontrivially normed field and the domain any normed space over it; only the norm of the codomain has
+to be ultrametric. This is the form in which Schwarz's lemma enters transcendence proofs at a
+$`p`-adic place: a function with a zero of order $`T` at the centre is small on a smaller disc.
 
 ## Main results
 
-* `HasFPowerSeriesOnBall.norm_le_mul_div_pow_of_isUltrametricDist`: Schwarz's lemma
-  `‖f (x + y)‖ ≤ M (‖y‖ / r) ^ T`.
+* {forward}`HasFPowerSeriesOnBall.norm_le_mul_div_pow_of_isUltrametricDist`: Schwarz's lemma
+  $`\|f (x + y)\| \le M (\|y\| / r)^T`.
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press, 1975, Chapter 2, for the
-  complex Schwarz lemma in transcendence proofs, which this file replaces at a `p`-adic place.
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press, 1975, Chapter 2, for the
+  complex Schwarz lemma in transcendence proofs, which this file replaces at a $`p`-adic place.
 -/
 
 public section
@@ -43,10 +46,10 @@ open scoped ENNReal
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [IsUltrametricDist F]
 
-/-- **Schwarz's lemma for ultrametric values.** Let `f` have the power series `q` on the ball of
-radius `R` about `x`, with values in a normed space with an ultrametric norm. If the terms of `q`
-of degree `< T` vanish and `‖q n‖ r ^ n ≤ M` for every `n`, then `‖f (x + y)‖ ≤ M (‖y‖ / r) ^ T`
-whenever `x + y` lies in the ball and `‖y‖ ≤ r`. -/
+/-- *Schwarz's lemma for ultrametric values.* Let {lean}`f` have the power series {lean}`q` on the
+ball of radius {lean}`R` about {lean}`x`, with values in a normed space with an ultrametric norm. If
+the terms of {lean}`q` of degree $`< T` vanish and $`\|q n\| r^n \le M` for every $`n`, then
+$`\|f (x + y)\| \le M (\|y\| / r)^T` whenever $`x + y` lies in the ball and $`\|y\| \le r`. -/
 theorem HasFPowerSeriesOnBall.norm_le_mul_div_pow_of_isUltrametricDist {f : E → F}
     {q : FormalMultilinearSeries 𝕜 E F} {x : E} {R : ℝ≥0∞} (hf : HasFPowerSeriesOnBall f q x R)
     {T : ℕ} (hT : ∀ n < T, q n = 0) {r M : ℝ} (hM : ∀ n, ‖q n‖ * r ^ n ≤ M) {y : E}

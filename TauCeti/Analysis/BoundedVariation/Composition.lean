@@ -11,22 +11,25 @@ import TauCeti.Analysis.Calculus.FDeriv.NormComparison
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Lipschitz composition of functions of bounded variation
 
-For a real function locally integrable on an arbitrary Euclidean open set and a `C`-Lipschitz
-scalar map `g`, composition satisfies `|D(g ∘ u)|(Ω) ≤ C |Du|(Ω)`. This is a variation inequality;
-it allows jumps and does not assert the classical chain rule for the derivative measure.
+For a real function locally integrable on an arbitrary Euclidean open set and a $`C`-Lipschitz
+scalar map $`g`, composition satisfies $`|D(g \circ u)|(\Omega) \le C\, |Du|(\Omega)`. This is a
+variation inequality; it allows jumps and does not assert the classical chain rule for the
+derivative measure.
 
-The estimate uses the variational total variation `TauCeti.totalVariationOn`. Local
+The estimate uses the variational total variation {name}`TauCeti.totalVariationOn`. Local
 mollification, its variation bound, and lower semicontinuity extend the derivative estimate
 from smooth inner functions to locally integrable functions. Neither finite variation nor
 finite volume is required for the inequality. BV membership additionally needs integrability
-of the composite; the condition `g 0 = 0` supplies it on domains of arbitrary volume.
+of the composite; the condition $`g(0) = 0` supplies it on domains of arbitrary volume.
 
-The central formal inputs are `TauCeti.exists_mollifier_seq_of_isCompact_closure` and
-`TauCeti.totalVariationOn_le_liminf`. The shared compact localization lemma extracts the
-mollification argument from `TauCeti.Analysis.BoundedVariation.Coarea`.
+The central formal inputs are {name}`TauCeti.exists_mollifier_seq_of_isCompact_closure` and
+{name}`TauCeti.totalVariationOn_le_liminf`. The shared compact localization lemma extracts the
+mollification argument from {module -checked}`TauCeti.Analysis.BoundedVariation.Coarea`.
 
 ## References
 
@@ -78,9 +81,10 @@ private theorem totalVariationOn_comp_le_of_isCompact_closure
   refine (totalVariationOn_comp_le_of_contDiff (hw n) hg).trans ?_
   gcongr
 
-/-- **Lipschitz composition bounds distributional variation.** For locally integrable `u` on an
-open set, `|D(g ∘ u)|(Ω) ≤ C |Du|(Ω)` whenever `g` is `C`-Lipschitz. This includes infinite
-variation, arbitrary open domains, and scalar maps that do not vanish at zero. -/
+/-- *Lipschitz composition bounds distributional variation.* For locally integrable {lean}`u` on an
+open set, $`|D(g \circ u)|(\Omega) \le C\, |Du|(\Omega)` whenever {lean}`g` is {lean}`C`-Lipschitz.
+This includes infinite variation, arbitrary open domains, and scalar maps that do not vanish at
+zero. -/
 theorem totalVariationOn_comp_lipschitz_le (hu : LocallyIntegrableOn u Ω μ)
     (hg : LipschitzWith C g) :
     totalVariationOn μ Ω (g ∘ u) ≤ C * totalVariationOn μ Ω u := by

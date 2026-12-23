@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Analysis.Asymptotics.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial growth of multivariate polynomials along a filter
 
-If every coordinate of `x : α → ι → A` is `O(u)` along a filter `l`, and `‖u‖` is eventually
-bounded away from zero in the sense that `1 = O(u)`, then evaluating a polynomial `P` of total
-degree at most `n` at `x` gives a function that is `O(u ^ n)`. This is the multivariate analogue
-of the elementary bound `|p(x)| ≤ C |x| ^ deg p` for large `|x|`, with the variables allowed to
-grow at a common rate `u` rather than being the argument itself. It is the growth input for
-integrals of a polynomial against an exponentially decaying function.
+If every coordinate of $`x : \alpha \to \iota \to A` is $`O(u)` along a filter $`l`, and $`\|u\|` is
+eventually bounded away from zero in the sense that $`1 = O(u)`, then evaluating a polynomial $`P`
+of total degree at most $`n` at $`x` gives a function that is $`O(u^n)`. This is the multivariate
+analogue of the elementary bound $`|p(x)| \le C |x|^{\deg p}` for large $`|x|`, with the variables
+allowed to grow at a common rate $`u` rather than being the argument itself. It is the growth input
+for integrals of a polynomial against an exponentially decaying function.
 
 ## Main results
 
-* `TauCeti.isBigO_aeval_of_totalDegree_le`: `aeval (x a) P = O(u a ^ n)` when each coordinate of
-  `x` is `O(u)`, `1 = O(u)`, and `P.totalDegree ≤ n`.
+* {forward}`TauCeti.isBigO_aeval_of_totalDegree_le`: {name}`MvPolynomial.aeval` of $`P` at $`x(a)`
+  is $`O(u(a)^n)` when each coordinate of $`x` is $`O(u)`, $`1 = O(u)`, and
+  {name}`MvPolynomial.totalDegree` of $`P` is at most $`n`.
 -/
 
 public section
@@ -30,8 +34,9 @@ open Asymptotics Filter MvPolynomial
 
 namespace TauCeti
 
-/-- **Polynomial growth of a polynomial in `O(u)` variables.** If each coordinate of `x` is `O(u)`
-along `l`, and `1 = O(u)`, then `aeval (x a) P` is `O(u a ^ n)` for every `n ≥ P.totalDegree`. -/
+/-- *Polynomial growth of a polynomial in $`O(u)` variables.* If each coordinate of {lean}`x` is
+$`O(u)` along {lean}`l`, and $`1 = O(u)`, then {name}`aeval` of {lean}`P` at $`x(a)` is $`O(u a^n)`
+for every {lean}`n ≥ P.totalDegree`. -/
 theorem isBigO_aeval_of_totalDegree_le {α ι R A 𝕜 : Type*} [CommSemiring R]
     [SeminormedCommRing A] [Algebra R A] [NormedField 𝕜] {l : Filter α} {P : MvPolynomial ι R}
     {n : ℕ} (hP : P.totalDegree ≤ n) {x : α → ι → A} {u : α → 𝕜}

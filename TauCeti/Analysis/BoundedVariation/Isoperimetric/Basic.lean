@@ -15,70 +15,79 @@ import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Basic
 import TauCeti.Topology.Order.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp isoperimetric inequality for sets of finite volume
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 1` with its volume,
-and write `ω_n = volume (ball 0 1)` and `P(s)` for the perimeter of `s` in the whole space. Every
-null-measurable set `s` of finite positive volume satisfies the sharp isoperimetric inequality
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 1` with its volume,
+and write $`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))` and $`P(s)` for the
+perimeter of $`s` in the whole space. Every null-measurable set $`s` of finite positive volume
+satisfies the sharp isoperimetric inequality
 
-`P(s)^n ≥ n^n ω_n |s|^(n-1)`
+$`P(s)^n \ge n^n \omega_n |s|^{n-1}`
 
-(`MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`),
-with no boundedness, connectedness or regularity hypothesis on `s`, and with `P(s)` finite or
-infinite (when `n = 0` the inequality holds trivially). Equivalently
-`n ω_n^(1/n) |s|^(1 - 1/n) ≤ P(s)`
-(`MeasureTheory.NullMeasurableSet.ofReal_mul_volume_real_rpow_mul_le_perimeter`), which is also
-stated in real numbers when the perimeter is finite
-(`MeasureTheory.NullMeasurableSet.mul_volume_real_rpow_mul_le_perimeter_toReal`).
-In dimension `n ≥ 2` the inequality holds for every set of finite volume, the volume-zero case
-being trivial
-(`NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow_of_two_le`).
-Balls attain equality (`TauCeti.perimeter_ball_pow`), so the constant is sharp. Finite volume
-cannot be dropped: the complement of a ball has finite perimeter.
+({forward}`MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`),
+with no boundedness, connectedness or regularity hypothesis on $`s`, and with $`P(s)` finite or
+infinite (when $`n = 0` the inequality holds trivially). Equivalently
+$`n \omega_n^{1/n} |s|^{1 - 1/n} \le P(s)`
+({forward}`MeasureTheory.NullMeasurableSet.ofReal_mul_volume_real_rpow_mul_le_perimeter`), which is
+also stated in real numbers when the perimeter is finite
+({forward}`MeasureTheory.NullMeasurableSet.mul_volume_real_rpow_mul_le_perimeter_toReal`). In
+dimension $`n \ge 2` the inequality holds for every set of finite volume, the volume-zero case being
+trivial
+({forward (full := MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow_of_two_le)}`NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow_of_two_le`).
+Balls attain equality
+({name (scope := "TauCeti.Analysis.BoundedVariation.Ball")}`TauCeti.perimeter_ball_pow`), so the
+constant is sharp. Finite volume cannot be dropped: the complement of a ball has finite perimeter.
 
 ## Strategy
 
 Every set of finite volume is a limit, in measure and in perimeter, of regular superlevel sets
-`{u > t}` of compactly supported smooth functions
-(`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`), so it suffices to treat
-such sets. For these, `w = (u - t) / √(‖∇u‖² + (u - t)²)` is a smooth defining function of
-`F = {u > t}` whose gradient has norm one on the boundary `{u = t}`
-(`ContDiff.exists_contDiff_setOf_pos_eq_setOf_lt`). Near the boundary
-`‖∇w‖` lies within `ε` of one, and for small `η > 0`:
+$`\{u > t\}` of compactly supported smooth functions
+({name}`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`), so it suffices to
+treat such sets. For these, $`w = (u - t) / \sqrt{\|\nabla u\|^2 + (u - t)^2}` is a smooth defining
+function of $`F = \{u > t\}` whose gradient has norm one on the boundary $`\{u = t\}`
+({name}`ContDiff.exists_contDiff_setOf_pos_eq_setOf_lt`). Near the boundary $`\|\nabla w\|` lies
+within $`\varepsilon` of one, and for small $`\eta > 0`:
 
-* the `η / (1 + ε)`-neighbourhood of `G = {w ≥ η}` lies in `F`, so the Brunn–Minkowski inequality
-  bounds the volume of the shell `S = {0 < w < η} = F \ G` from below by
-  `n |G|^(1 - 1/n) ω_n^(1/n) η / (1 + ε)`;
-* for a test vector field `ψ` equal to `-∇w / ‖∇w‖` near the boundary, integration by parts against
-  the clamped function `max 0 (min w η)` gives the calibration estimate
-  `(1 - ε) |S| ≤ ∫_S ‖∇w‖ ≤ η (∫_F div ψ + ∫_S |div ψ|)`
-  (`ContDiff.setIntegral_norm_fderiv_le`).
+* the $`\eta / (1 + \varepsilon)`-neighbourhood of $`G = \{w \ge \eta\}` lies in $`F`, so the
+  Brunn–Minkowski inequality bounds the volume of the shell $`S = \{0 < w < \eta\} = F \setminus G`
+  from below by $`n |G|^{1 - 1/n} \omega_n^{1/n} \eta / (1 + \varepsilon)`;
+* for a test vector field $`\psi` equal to $`-\nabla w / \|\nabla w\|` near the boundary,
+  integration by parts against the clamped function $`\max 0 (\min w \eta)` gives the calibration
+  estimate
+  $`(1 - \varepsilon) |S| \le \int_S \|\nabla w\| \le \eta \left(\int_F \operatorname{div} \psi + \int_S |\operatorname{div} \psi|\right)`
+  ({name}`ContDiff.setIntegral_norm_fderiv_le`).
 
-Dividing by `η`, letting `η → 0` and then `ε → 0` gives `n ω_n^(1/n) |F|^(1 - 1/n) ≤ ∫_F div ψ`,
-and the right-hand side is at most `P(F)` by the definition of the perimeter. No identification of
-the perimeter with surface measure or Minkowski content is used.
+Dividing by $`\eta`, letting $`\eta \to 0` and then $`\varepsilon \to 0` gives
+$`n \omega_n^{1/n} |F|^{1 - 1/n} \le \int_F \operatorname{div} \psi`, and the right-hand side is at
+most $`P(F)` by the definition of the perimeter. No identification of the perimeter with surface
+measure or Minkowski content is used.
 
 ## Main results
 
-* `MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`:
-  the sharp isoperimetric inequality `n^n ω_n |s|^(n-1) ≤ P(s)^n` in `ℝ≥0∞`.
-* `NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow_of_two_le`:
-  the same inequality in dimension `n ≥ 2` for every set of finite volume.
-* `MeasureTheory.NullMeasurableSet.ofReal_mul_volume_real_rpow_mul_le_perimeter`: the equivalent
-  form `n ω_n^(1/n) |s|^(1 - 1/n) ≤ P(s)` in `ℝ≥0∞`, with no hypothesis on the perimeter.
-* `MeasureTheory.NullMeasurableSet.mul_volume_real_rpow_mul_le_perimeter_toReal`: its real form
-  for sets of finite perimeter.
-* `ContDiff.ofReal_mul_volume_real_rpow_mul_le_perimeter_setOf_lt`: the smooth case, for a
-  regular superlevel set `{u > t}` of a compactly supported smooth function `u` with `t > 0`.
+* {forward}`MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`:
+  the sharp isoperimetric inequality $`n^n \omega_n |s|^{n-1} \le P(s)^n` in
+  $`\mathbb{R}\ge0\infty`.
+* {forward (full := MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow_of_two_le)}`NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow_of_two_le`:
+  the same inequality in dimension $`n \ge 2` for every set of finite volume.
+* {forward}`MeasureTheory.NullMeasurableSet.ofReal_mul_volume_real_rpow_mul_le_perimeter`: the
+  equivalent form $`n \omega_n^{1/n} |s|^{1 - 1/n} \le P(s)` in $`\mathbb{R}\ge0\infty`, with no
+  hypothesis on the perimeter.
+* {forward}`MeasureTheory.NullMeasurableSet.mul_volume_real_rpow_mul_le_perimeter_toReal`: its real
+  form for sets of finite perimeter.
+* {forward}`ContDiff.ofReal_mul_volume_real_rpow_mul_le_perimeter_setOf_lt`: the smooth case, for a
+  regular superlevel set $`\{u > t\}` of a compactly supported smooth function $`u` with $`t > 0`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Chapters 13 and 14, for the approximation by smooth sets and the isoperimetric
   inequality.
-* R. J. Gardner, *The Brunn–Minkowski inequality*, Bull. Amer. Math. Soc. **39** (2002), 355–405,
+* R. J. Gardner, _The Brunn–Minkowski inequality_, Bull. Amer. Math. Soc. *39* (2002), 355–405,
   Section 5.
 -/
 
@@ -94,10 +103,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **One step of the smooth isoperimetric argument.** Suppose that `‖Dw‖` lies within `ε < 1`
-of `1` on `{0 ≤ w ≤ η}` and that a test vector field `ψ` satisfies `Dw (ψ) = -‖Dw‖` on
-`S = {0 < w < η}`. Then, with `F = {w > 0}` of finite volume and `G = {w ≥ η}` nonempty,
-`(1 - ε) / (1 + ε) n ω_n ^ (1 / n) (volume G ^ (1 / n)) ^ (n - 1) ≤ ∫_F div ψ + ∫_S |div ψ|`. -/
+/-- *One step of the smooth isoperimetric argument.* Suppose that $`\|Dw\|` lies within
+$`\varepsilon < 1` of $`1` on $`\{0 \le w \le \eta\}` and that a test vector field {lean}`ψ`
+satisfies $`Dw(\psi) = -\|Dw\|` on $`S = \{0 < w < \eta\}`. Then, with $`F = \{w > 0\}` of finite
+volume and $`G = \{w \ge \eta\}` nonempty,
+$`(1 - \varepsilon) / (1 + \varepsilon) \, n \omega_n^{1 / n} (\operatorname{volume}(G)^{1 / n})^{n - 1} \le \int_F \operatorname{div} \psi + \int_S |\operatorname{div} \psi|`.
+-/
 private theorem div_mul_le_integral_add_setIntegral {w : E → ℝ} (hw : ContDiff ℝ 1 w)
     (hn : finrank ℝ E ≠ 0) {η ε : ℝ} (hη : 0 < η) (hε : 0 < ε) (hε1 : ε < 1)
     (hF : volume {x | 0 < w x} ≠ ⊤) (hG : {x | η ≤ w x}.Nonempty)
@@ -144,10 +155,12 @@ private theorem div_mul_le_integral_add_setIntegral {w : E → ℝ} (hw : ContDi
     _ ≤ (1 - ε) * volume.real S := mul_le_mul_of_nonneg_left hshell (by linarith)
     _ ≤ _ := hlow.trans hcal
 
-/-- **The limit over shrinking shells.** Let `w` be smooth with `{w ≥ -δ}` compact and
-`‖Dw‖ = 1` on its zero level, let `F = {w > 0}` have positive volume, and let the test vector
-field `ψ` satisfy `Dw (ψ) = -‖Dw‖` on `{|w| ≤ η₀}`. Then for every `0 < ε < 1`,
-`(1 - ε) / (1 + ε) n ω_n ^ (1 / n) (|F| ^ (1 / n)) ^ (n - 1) ≤ ∫_F div ψ`. -/
+/-- *The limit over shrinking shells.* Let {lean}`w` be smooth with $`\{w \ge -\delta\}` compact and
+$`\|Dw\| = 1` on its zero level, let $`F = \{w > 0\}` have positive volume, and let the test vector
+field {lean}`ψ` satisfy $`Dw(\psi) = -\|Dw\|` on $`\{|w| \le \eta_0\}`. Then for every
+$`0 < \varepsilon < 1`,
+$`(1 - \varepsilon) / (1 + \varepsilon) \, n \omega_n^{1 / n} (|F|^{1 / n})^{n - 1} \le \int_F \operatorname{div} \psi`.
+-/
 private theorem div_mul_le_integral_mul_indicator {w : E → ℝ} (hw : ContDiff ℝ ∞ w) {δ : ℝ}
     (hδ : 0 < δ) (hK : IsCompact {x | -δ ≤ w x}) (hnorm : ∀ x, w x = 0 → ‖fderiv ℝ w x‖ = 1)
     (hn : finrank ℝ E ≠ 0) (hV : volume {x | 0 < w x} ≠ 0) (ψ : 𝓓(⊤, E)) {η₀ : ℝ}
@@ -209,9 +222,10 @@ private theorem div_mul_le_integral_mul_indicator {w : E → ℝ} (hw : ContDiff
   · exact ((neg_lt_zero.2 hδ).trans (hx : w x ∈ Ioo 0 (η k)).1).le
   · exact hψ x (abs_le.2 ⟨by linarith [hx.1], hx.2.le.trans ((hηm k).trans (min_le_left _ _))⟩)
 
-/-- **The sharp isoperimetric inequality for a normalized smooth defining function.** Let `w` be
-smooth with `{w ≥ -δ}` compact for some `δ > 0` and `‖Dw‖ = 1` on its zero level. In dimension
-`n ≥ 1`, if `F = {w > 0}` has positive volume, then `n ω_n ^ (1 / n) |F| ^ (1 - 1 / n) ≤ P(F)`. -/
+/-- *The sharp isoperimetric inequality for a normalized smooth defining function.* Let {lean}`w` be
+smooth with $`\{w \ge -\delta\}` compact for some $`\delta > 0` and $`\|Dw\| = 1` on its zero level.
+In dimension $`n \ge 1`, if $`F = \{w > 0\}` has positive volume, then
+$`n \omega_n^{1 / n} |F|^{1 - 1 / n} \le P(F)`. -/
 private theorem ofReal_le_perimeter_setOf_pos {w : E → ℝ} (hw : ContDiff ℝ ∞ w) {δ : ℝ}
     (hδ : 0 < δ) (hK : IsCompact {x | -δ ≤ w x}) (hnorm : ∀ x, w x = 0 → ‖fderiv ℝ w x‖ = 1)
     (hn : finrank ℝ E ≠ 0) (hV : volume {x | 0 < w x} ≠ 0) :
@@ -254,9 +268,10 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The sharp isoperimetric inequality for regular superlevel sets.** Let `u` be smooth and
-compactly supported, and let `t > 0` be a regular value of `u`. If `F = {u > t}` has positive
-volume, then `n ω_n ^ (1 / n) |F| ^ (1 - 1 / n) ≤ P(F)`, trivially so in dimension `n = 0`. -/
+/-- *The sharp isoperimetric inequality for regular superlevel sets.* Let {lean}`u` be smooth and
+compactly supported, and let $`t > 0` be a regular value of {lean}`u`. If $`F = \{u > t\}` has
+positive volume, then $`n \omega_n^{1 / n} |F|^{1 - 1 / n} \le P(F)`, trivially so in dimension
+$`n = 0`. -/
 theorem ContDiff.ofReal_mul_volume_real_rpow_mul_le_perimeter_setOf_lt {u : E → ℝ}
     (hu : ContDiff ℝ ∞ u) (huc : HasCompactSupport u) {t : ℝ} (ht : 0 < t)
     (hreg : ∀ x, u x = t → fderiv ℝ u x ≠ 0) (hV : volume {x | t < u x} ≠ 0) :
@@ -278,11 +293,12 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The sharp isoperimetric inequality, extended-real form.** In a Euclidean space of dimension
-`n`, every null-measurable set `s` of finite positive volume satisfies
-`n ω_n ^ (1 / n) |s| ^ (1 - 1 / n) ≤ P(s)`, where `ω_n = volume (ball 0 1)` and `P(s)` is the
-perimeter of `s` in the whole space, finite or infinite. No boundedness or regularity is
-assumed, and the case `n = 0` is trivial. -/
+/-- *The sharp isoperimetric inequality, extended-real form.* In a Euclidean space of dimension
+$`n`, every null-measurable set {lean}`s` of finite positive volume satisfies
+$`n \omega_n^{1 / n} |s|^{1 - 1 / n} \le P(s)`, where
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))` and $`P(s)` is the perimeter of
+{lean}`s` in the whole space, finite or infinite. No boundedness or regularity is assumed, and the
+case $`n = 0` is trivial. -/
 theorem ofReal_mul_volume_real_rpow_mul_le_perimeter
     {s : Set E} (hs : NullMeasurableSet s volume) (hμs : volume s ≠ ⊤) (hs0 : volume s ≠ 0) :
     ENNReal.ofReal (finrank ℝ E * volume.real (ball (0 : E) 1) ^ (finrank ℝ E : ℝ)⁻¹ *
@@ -319,11 +335,12 @@ theorem ofReal_mul_volume_real_rpow_mul_le_perimeter
     rw [measureReal_def, (h : volume (F k) = 0), ENNReal.toReal_zero] at hk
     exact hk.false
 
-/-- **The sharp isoperimetric inequality, real-valued form.** In a Euclidean space of dimension
-`n`, every null-measurable set `s` of finite positive volume and finite perimeter satisfies
-`n ω_n ^ (1 / n) |s| ^ (1 - 1 / n) ≤ P(s)`, where `ω_n = volume (ball 0 1)` and `P(s)` is the
-perimeter of `s` in the whole space. No boundedness or regularity is assumed, and the case
-`n = 0` is trivial. -/
+/-- *The sharp isoperimetric inequality, real-valued form.* In a Euclidean space of dimension $`n`,
+every null-measurable set {lean}`s` of finite positive volume and finite perimeter satisfies
+$`n \omega_n^{1 / n} |s|^{1 - 1 / n} \le P(s)`, where
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))` and $`P(s)` is the perimeter of
+{lean}`s` in the whole space. No boundedness or regularity is assumed, and the case $`n = 0` is
+trivial. -/
 theorem mul_volume_real_rpow_mul_le_perimeter_toReal
     {s : Set E} (hs : NullMeasurableSet s volume) (hμs : volume s ≠ ⊤)
     (hs0 : volume s ≠ 0) (hP : perimeter volume ⊤ s ≠ ⊤) :
@@ -332,11 +349,13 @@ theorem mul_volume_real_rpow_mul_le_perimeter_toReal
   (ENNReal.ofReal_le_iff_le_toReal hP).1
     (hs.ofReal_mul_volume_real_rpow_mul_le_perimeter hμs hs0)
 
-/-- **The sharp isoperimetric inequality.** In a Euclidean space of dimension `n`, every
-null-measurable set `s` of finite positive volume satisfies `P(s)^n ≥ n^n ω_n |s|^(n-1)`, where
-`ω_n = volume (ball 0 1)` and `P(s)` is the perimeter of `s` in the whole space, finite or
-infinite. No boundedness or regularity is assumed, and the case `n = 0` is trivial. Balls attain
-equality (`TauCeti.perimeter_ball_pow`). -/
+/-- *The sharp isoperimetric inequality.* In a Euclidean space of dimension $`n`, every
+null-measurable set {lean}`s` of finite positive volume satisfies
+$`P(s)^n \ge n^n \omega_n |s|^{n-1}`, where
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))` and $`P(s)` is the perimeter of
+{lean}`s` in the whole space, finite or infinite. No boundedness or regularity is assumed, and the
+case $`n = 0` is trivial. Balls attain equality
+({name (scope := "TauCeti.Analysis.BoundedVariation.Ball")}`TauCeti.perimeter_ball_pow`). -/
 theorem finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow
     {s : Set E} (hs : NullMeasurableSet s volume) (hμs : volume s ≠ ⊤) (hs0 : volume s ≠ 0) :
     (finrank ℝ E : ℝ≥0∞) ^ finrank ℝ E * volume (ball (0 : E) 1) * volume s ^ (finrank ℝ E - 1) ≤
@@ -355,11 +374,12 @@ theorem finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow
     ENNReal.ofReal_pow (by positivity)]
   exact pow_le_pow_left₀ zero_le (hs.ofReal_mul_volume_real_rpow_mul_le_perimeter hμs hs0) _
 
-/-- **The sharp isoperimetric inequality in dimension `n ≥ 2`.** In a Euclidean space of
-dimension `n ≥ 2`, every null-measurable set `s` of finite volume satisfies
-`P(s)^n ≥ n^n ω_n |s|^(n-1)`, where `ω_n = volume (ball 0 1)` and `P(s)` is the perimeter of `s`
-in the whole space, finite or infinite. Sets of volume zero satisfy it trivially, since then
-`n^n ω_n |s|^(n-1) = 0`. -/
+/-- *The sharp isoperimetric inequality in dimension $`n \ge 2`.* In a Euclidean space of dimension
+$`n \ge 2`, every null-measurable set {lean}`s` of finite volume satisfies
+$`P(s)^n \ge n^n \omega_n |s|^{n-1}`, where
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))` and $`P(s)` is the perimeter of
+{lean}`s` in the whole space, finite or infinite. Sets of volume zero satisfy it trivially, since
+then $`n^n \omega_n |s|^{n-1} = 0`. -/
 theorem finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow_of_two_le
     {s : Set E} (hs : NullMeasurableSet s volume) (hμs : volume s ≠ ⊤) (hn : 2 ≤ finrank ℝ E) :
     (finrank ℝ E : ℝ≥0∞) ^ finrank ℝ E * volume (ball (0 : E) 1) * volume s ^ (finrank ℝ E - 1) ≤

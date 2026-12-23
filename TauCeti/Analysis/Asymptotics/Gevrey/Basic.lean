@@ -6,38 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Pow.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gevrey series
 
-A formal power series `∑ aₙ xⁿ` with coefficients in a normed space is *Gevrey of order `s`* when
-`‖aₙ‖ ≤ C Aⁿ (n!)^s` for all `n`, for some constants `C` and `A`. Order `0` is a geometric bound
-on the coefficients, that is, convergence with a positive radius; order `1` is the growth of the
-divergent series that arise at an irregular singular point of rank one, and order `1 / k` is the
-growth at level `k`. The order `s` may be any real number: a series of negative order is entire
-of finite order.
+A formal power series $`\sum a_n x^n` with coefficients in a normed space is _Gevrey of order $`s`_
+when $`\|a_n\| \le C A^n (n!)^s` for all $`n`, for some constants $`C` and $`A`. Order $`0` is a
+geometric bound on the coefficients, that is, convergence with a positive radius; order $`1` is the
+growth of the divergent series that arise at an irregular singular point of rank one, and order
+$`1 / k` is the growth at level $`k`. The order $`s` may be any real number: a series of negative
+order is entire of finite order.
 
 Gevrey series of a fixed order are stable under sums, under the Cauchy product and under formal
 differentiation, for every real order.
 
 ## Main definitions
 
-* `TauCeti.IsGevrey s a`: the coefficient sequence `a` is Gevrey of order `s`.
+* {forward}`TauCeti.IsGevrey` $`s` $`a`: the coefficient sequence $`a` is Gevrey of order $`s`.
 
 ## Main results
 
-* `TauCeti.isGevrey_zero_iff`: order `0` is a geometric bound `‖aₙ‖ ≤ C Aⁿ`.
-* `TauCeti.IsGevrey.exists_nonneg_one_le`: the constants can be taken with `0 ≤ C` and `1 ≤ A`.
-* `TauCeti.IsGevrey.mono`: a Gevrey series of order `s` is Gevrey of every larger order.
-* `TauCeti.IsGevrey.add`, `TauCeti.IsGevrey.neg`, `TauCeti.IsGevrey.sub`,
-  `TauCeti.IsGevrey.const_smul`: sums, differences and constant multiples.
-* `TauCeti.IsGevrey.smul`: the termwise product of sequences of orders `s` and `t` has order
-  `s + t`.
-* `TauCeti.IsGevrey.succ`, `TauCeti.IsGevrey.succ_nsmul_succ`: the shifted series `a (n + 1)` and
-  the formal derivative `(n + 1) • a (n + 1)`.
-* `TauCeti.IsGevrey.sum_range_mul`: the Cauchy product in a seminormed ring, with or without
-  a unit.
-* `TauCeti.isGevrey_mul_deriv`: the Cauchy product and the derivative of complex series.
+* {forward}`TauCeti.isGevrey_zero_iff`: order $`0` is a geometric bound $`\|a_n\| \le C A^n`.
+* {forward}`TauCeti.IsGevrey.exists_nonneg_one_le`: the constants can be taken with $`0 \le C` and
+  $`1 \le A`.
+* {forward}`TauCeti.IsGevrey.mono`: a Gevrey series of order $`s` is Gevrey of every larger order.
+* {forward}`TauCeti.IsGevrey.add`, {forward}`TauCeti.IsGevrey.neg`, {forward}`TauCeti.IsGevrey.sub`,
+  {forward}`TauCeti.IsGevrey.const_smul`: sums, differences and constant multiples.
+* {forward}`TauCeti.IsGevrey.smul`: the termwise product of sequences of orders $`s` and $`t` has
+  order $`s + t`.
+* {forward}`TauCeti.IsGevrey.succ`, {forward}`TauCeti.IsGevrey.succ_nsmul_succ`: the shifted series
+  $`a(n + 1)` and the formal derivative $`(n + 1) \cdot a (n + 1)`.
+* {forward}`TauCeti.IsGevrey.sum_range_mul`: the Cauchy product in a seminormed ring, with or
+  without a unit.
+* {forward}`TauCeti.isGevrey_mul_deriv`: the Cauchy product and the derivative of complex series.
 
 ## References
 
@@ -57,26 +61,26 @@ section Norm
 
 variable {E : Type*} [Norm E] {s t : ℝ} {a : ℕ → E}
 
-/-- The series `∑ aₙ xⁿ` is Gevrey of order `s`: `‖aₙ‖ ≤ C Aⁿ (n!)^s` for all `n`, for some real
-constants `C` and `A`. -/
+/-- The series $`\sum a_n x^n` is Gevrey of order {lean}`s`: $`\|a_n\| \le C A^n (n!)^s` for all
+$`n`, for some real constants $`C` and $`A`. -/
 def IsGevrey (s : ℝ) (a : ℕ → E) : Prop :=
   ∃ C A : ℝ, ∀ n : ℕ, ‖a n‖ ≤ C * A ^ n * (n ! : ℝ) ^ s
 
 theorem isGevrey_iff : IsGevrey s a ↔ ∃ C A : ℝ, ∀ n : ℕ, ‖a n‖ ≤ C * A ^ n * (n ! : ℝ) ^ s :=
   Iff.rfl
 
-/-- A series is Gevrey of order `0` exactly when its coefficients have a geometric bound. -/
+/-- A series is Gevrey of order $`0` exactly when its coefficients have a geometric bound. -/
 theorem isGevrey_zero_iff : IsGevrey 0 a ↔ ∃ C A : ℝ, ∀ n : ℕ, ‖a n‖ ≤ C * A ^ n := by
   simp only [isGevrey_iff, Real.rpow_zero, mul_one]
 
-/-- A series whose coefficients are bounded in norm by those of a Gevrey series of order `s` is
-Gevrey of order `s`. -/
+/-- A series whose coefficients are bounded in norm by those of a Gevrey series of order {lean}`s`
+is Gevrey of order {lean}`s`. -/
 theorem IsGevrey.of_norm_le {F : Type*} [Norm F] {c : ℕ → F} (ha : IsGevrey s a)
     (h : ∀ n, ‖c n‖ ≤ ‖a n‖) : IsGevrey s c := by
   obtain ⟨C, A, ha⟩ := ha
   exact ⟨C, A, fun n ↦ (h n).trans (ha n)⟩
 
-/-- The constants in a Gevrey bound can be taken with `0 ≤ C` and `1 ≤ A`. -/
+/-- The constants in a Gevrey bound can be taken with $`0 \le C` and $`1 \le A`. -/
 theorem IsGevrey.exists_nonneg_one_le (h : IsGevrey s a) :
     ∃ C A : ℝ, 0 ≤ C ∧ 1 ≤ A ∧ ∀ n : ℕ, ‖a n‖ ≤ C * A ^ n * (n ! : ℝ) ^ s := by
   obtain ⟨C, A, h⟩ := h
@@ -86,7 +90,7 @@ theorem IsGevrey.exists_nonneg_one_le (h : IsGevrey s a) :
     _ = |C| * |A| ^ n := by rw [abs_mul, abs_pow]
     _ ≤ |C| * max |A| 1 ^ n := by gcongr; exact le_max_left _ _
 
-/-- A Gevrey series of order `s` is Gevrey of every larger order. -/
+/-- A Gevrey series of order {lean}`s` is Gevrey of every larger order. -/
 theorem IsGevrey.mono (h : IsGevrey s a) (hst : s ≤ t) : IsGevrey t a := by
   obtain ⟨C, A, hC, hA, h⟩ := h.exists_nonneg_one_le
   refine ⟨C, A, fun n ↦ (h n).trans ?_⟩
@@ -94,7 +98,7 @@ theorem IsGevrey.mono (h : IsGevrey s a) (hst : s ≤ t) : IsGevrey t a := by
   have := Real.rpow_le_rpow_of_exponent_le hn hst
   gcongr
 
-/-- The shift `a (n + 1)` of a Gevrey series of order `s` is Gevrey of order `s`. -/
+/-- The shift $`a(n + 1)` of a Gevrey series of order {lean}`s` is Gevrey of order {lean}`s`. -/
 theorem IsGevrey.succ (h : IsGevrey s a) : IsGevrey s (fun n ↦ a (n + 1)) := by
   obtain ⟨C, A, hC, hA, h⟩ := h.exists_nonneg_one_le
   refine ⟨C * A, A * 2 ^ |s|, fun n ↦ (h (n + 1)).trans ?_⟩
@@ -122,7 +126,7 @@ theorem IsGevrey.zero : IsGevrey s (fun _ ↦ (0 : E)) := by
 theorem IsGevrey.neg (h : IsGevrey s a) : IsGevrey s (fun n ↦ -a n) :=
   h.of_norm_le fun n ↦ (norm_neg (a n)).le
 
-/-- The sum of two Gevrey series of order `s` is Gevrey of order `s`. -/
+/-- The sum of two Gevrey series of order {lean}`s` is Gevrey of order {lean}`s`. -/
 theorem IsGevrey.add (ha : IsGevrey s a) (hb : IsGevrey s b) :
     IsGevrey s (fun n ↦ a n + b n) := by
   obtain ⟨C, A, hC, hA, ha⟩ := ha.exists_nonneg_one_le
@@ -139,8 +143,8 @@ theorem IsGevrey.sub (ha : IsGevrey s a) (hb : IsGevrey s b) :
     IsGevrey s (fun n ↦ a n - b n) := by
   simpa only [sub_eq_add_neg] using ha.add hb.neg
 
-/-- The formal derivative `(n + 1) • a (n + 1)` of a Gevrey series of order `s` is Gevrey of
-order `s`. -/
+/-- The formal derivative $`(n + 1) \cdot a (n + 1)` of a Gevrey series of order {lean}`s` is Gevrey
+of order {lean}`s`. -/
 theorem IsGevrey.succ_nsmul_succ (h : IsGevrey s a) :
     IsGevrey s (fun n ↦ (n + 1) • a (n + 1)) := by
   obtain ⟨C, A, h⟩ := h.succ
@@ -150,15 +154,16 @@ theorem IsGevrey.succ_nsmul_succ (h : IsGevrey s a) :
   rw [mul_pow]
   ring
 
-/-- A constant multiple `c • a n` of a Gevrey series of order `s` is Gevrey of order `s`. -/
+/-- A constant multiple $`c \cdot a n` of a Gevrey series of order {lean}`s` is Gevrey of order
+{lean}`s`. -/
 theorem IsGevrey.const_smul {𝕜 : Type*} [SeminormedAddGroup 𝕜] [SMulZeroClass 𝕜 E]
     [IsBoundedSMul 𝕜 E] (c : 𝕜) (ha : IsGevrey s a) : IsGevrey s (fun n ↦ c • a n) := by
   obtain ⟨C, A, ha⟩ := ha
   exact ⟨‖c‖ * C, A, fun n ↦ (norm_smul_le c (a n)).trans
     ((mul_le_mul_of_nonneg_left (ha n) (norm_nonneg c)).trans_eq (by ring))⟩
 
-/-- The termwise scalar product of a sequence of scalars that is Gevrey of order `s` and a
-sequence of vectors that is Gevrey of order `t` is Gevrey of order `s + t`. -/
+/-- The termwise scalar product of a sequence of scalars that is Gevrey of order {lean}`s` and a
+sequence of vectors that is Gevrey of order {lean}`t` is Gevrey of order $`s + t`. -/
 theorem IsGevrey.smul {𝕜 : Type*} [SeminormedAddGroup 𝕜] [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E]
     {c : ℕ → 𝕜} (hc : IsGevrey s c) (ha : IsGevrey t a) :
     IsGevrey (s + t) (fun n ↦ c n • a n) := by
@@ -175,8 +180,8 @@ section Ring
 
 variable {R : Type*} [NonUnitalSeminormedRing R] {s : ℝ} {a b : ℕ → R}
 
-/-- The Cauchy product of two Gevrey series of order `s` is Gevrey of order `s`, for every real
-`s`. -/
+/-- The Cauchy product of two Gevrey series of order {lean}`s` is Gevrey of order {lean}`s`, for
+every real {lean}`s`. -/
 theorem IsGevrey.sum_range_mul (ha : IsGevrey s a) (hb : IsGevrey s b) :
     IsGevrey s (fun n ↦ ∑ i ∈ range (n + 1), a i * b (n - i)) := by
   obtain ⟨C, A, hC, hA, ha⟩ := ha.exists_nonneg_one_le
@@ -208,9 +213,9 @@ theorem IsGevrey.sum_range_mul (ha : IsGevrey s a) (hb : IsGevrey s b) :
 
 end Ring
 
-/-- **Products and derivatives of Gevrey series.** For every real `s`, the Cauchy product of two
-complex Gevrey series of order `s` and the formal derivative `(n + 1) a (n + 1)` of a complex
-Gevrey series of order `s` are Gevrey of order `s`. -/
+/-- *Products and derivatives of Gevrey series.* For every real {lean}`s`, the Cauchy product of two
+complex Gevrey series of order {lean}`s` and the formal derivative $`(n + 1)\, a(n + 1)` of a
+complex Gevrey series of order {lean}`s` are Gevrey of order {lean}`s`. -/
 theorem isGevrey_mul_deriv {s : ℝ} {a b : ℕ → ℂ} (ha : IsGevrey s a) (hb : IsGevrey s b) :
     IsGevrey s (fun n ↦ ∑ i ∈ Finset.range (n + 1), a i * b (n - i)) ∧
       IsGevrey s (fun n ↦ ((n : ℂ) + 1) * a (n + 1)) := by

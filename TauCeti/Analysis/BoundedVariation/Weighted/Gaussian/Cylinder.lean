@@ -18,6 +18,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
+set_option doc.verso true
+
 /-!
 # Gaussian perimeter of cylinders
 
@@ -27,7 +29,7 @@ Integrating the transverse divergence on each slice gives the upper bound, and c
 supported cutoffs on the complement give the reverse bound.
 
 This identity is used for cylindrical Gaussian clusters in Emanuel Milman and Joe Neeman,
-*The Gaussian double-bubble and multi-bubble conjectures*, Annals of Mathematics **195** (2022),
+_The Gaussian double-bubble and multi-bubble conjectures_, Annals of Mathematics *195* (2022),
 §2.1 and §3.1. See [arXiv:1805.10961](https://arxiv.org/abs/1805.10961).
 -/
 
@@ -40,7 +42,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-! ### Splitting along `K × Kᗮ` -/
+/-! ## Splitting along $`K \times K^\perp` -/
 
 private theorem indicator_preimage_orthogonalProjectionOnto_coe_add (K : Submodule ℝ E)
     (S : Set K) (x : K) (y : Kᗮ) :
@@ -145,8 +147,8 @@ private theorem integrable_gaussianDivergence_orthogonal_part (K : Submodule ℝ
   exact K.orthogonalProjectionOnto.continuous.inner
     (K.orthogonalProjectionOnto.continuous.comp hX.continuous)
 
-/-- The horizontal and vertical Gaussian divergences of the slices of `X`, restricted to the
-cylinder over `S`, are integrable on `K × Kᗮ`. -/
+/-- The horizontal and vertical Gaussian divergences of the slices of {lean}`X`, restricted to the
+cylinder over {lean}`S`, are integrable on {lean}`K × Kᗮ`. -/
 private theorem integrable_gaussianDivergence_slices (K : Submodule ℝ E) {S : Set K}
     (hS : MeasurableSet S) {X : E → E} (hX : ContDiff ℝ 1 X) (hc : HasCompactSupport X) :
     Integrable (fun p : K × Kᗮ ↦ gaussianDivergence (horizontalField K X p.2) p.1 *
@@ -186,10 +188,10 @@ private theorem measurable_gaussianDivergence_mul_indicator_preimage (K : Submod
   (continuous_gaussianDivergence hX).measurable.mul (measurable_const.indicator
     (hS.preimage K.orthogonalProjectionOnto.continuous.measurable))
 
-/-- Integrating over the splitting `E = K ⊕ Kᗮ`, the Gaussian divergence of `X` on the cylinder
-over `S` integrates to the average over `y ∈ Kᗮ` of the divergence of its horizontal slice
-`horizontalField K X y` on `S`: the vertical slices have compact support, so their Gaussian
-divergences integrate to zero. -/
+/-- Integrating over the splitting $`E = K \oplus K^\perp`, the Gaussian divergence of {lean}`X` on
+the cylinder over {lean}`S` integrates to the average over $`y \in K^\perp` of the divergence of its
+horizontal slice {name}`horizontalField` applied to {lean}`K`, {lean}`X` and $`y` on {lean}`S`: the
+vertical slices have compact support, so their Gaussian divergences integrate to zero. -/
 private theorem integral_gaussianDivergence_mul_indicator_preimage (K : Submodule ℝ E)
     {S : Set K} (hS : MeasurableSet S) {X : E → E} (hX : ContDiff ℝ 1 X)
     (hc : HasCompactSupport X) :

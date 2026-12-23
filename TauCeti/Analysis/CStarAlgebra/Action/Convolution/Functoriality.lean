@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Normed.Ring.Completion
 public import TauCeti.Analysis.CStarAlgebra.Completion
 public import Mathlib.Topology.Algebra.LinearMapCompletion
 
+set_option doc.verso true
+
 /-!
 # Contractive functoriality of twisted convolution
 
@@ -24,7 +26,7 @@ the completions. The star law uses a Borel measurable space.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for extension of the
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for extension of the
 compact-support convolution maps.
 -/
 

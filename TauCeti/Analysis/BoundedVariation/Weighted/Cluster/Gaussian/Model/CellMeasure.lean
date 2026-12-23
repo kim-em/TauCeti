@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.Basic
 import TauCeti.Analysis.BoundedVariation.Weighted.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The model cells at the origin have Gaussian measure `1/q`
+# The model cells at the origin have Gaussian measure $`1/q`
 
-A permutation `σ` of the labels permutes the coordinates of `simplexTangent ι`, a linear isometry
-equivalence (`TauCeti.permSimplexTangent σ`). It carries the model cell `Ω^m_i` onto
-`Ω^m_{σ(i)}` (`TauCeti.preimage_permSimplexTangent_modelCell`) and, being an isometry, preserves
-the standard Gaussian measure, so all model cells at the apex `0` have the same Gaussian measure.
-As they partition the tangent space up to a null set, each has Gaussian measure `1/q`
-(`TauCeti.weightedMeasure_modelCell`): the measure vector of the model cluster with apex `0` is
-the barycentre of the probability simplex, all of whose coordinates are `1/q`.
+A permutation $`\sigma` of the labels permutes the coordinates of
+$`\operatorname{simplexTangent}(\iota)`, a linear isometry equivalence
+({name}`TauCeti.permSimplexTangent` at $`\sigma`). It carries the model cell $`\Omega^m_i` onto
+$`\Omega^m_{\sigma(i)}` ({forward}`TauCeti.preimage_permSimplexTangent_modelCell`) and, being an
+isometry, preserves the standard Gaussian measure, so all model cells at the apex $`0` have the same
+Gaussian measure. As they partition the tangent space up to a null set, each has Gaussian measure
+$`1/q` ({forward}`TauCeti.weightedMeasure_modelCell`): the measure vector of the model cluster with
+apex $`0` is the barycentre of the probability simplex, all of whose coordinates are $`1/q`.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*,
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_,
   Ann. of Math. (2022), §2.1.
 -/
 
@@ -34,7 +38,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A permutation `σ` of the labels carries the model cell `Ω^m_{σ⁻¹(j)}` onto `Ω^m_j`. -/
+/-- A permutation {lean}`σ` of the labels carries the model cell $`\Omega^m_{\sigma^{-1}(j)}` onto
+$`\Omega^m_j`. -/
 @[simp]
 theorem preimage_permSimplexTangent_modelCell {q : ℕ} (σ : Equiv.Perm (Fin q)) (j : Fin q) :
     permSimplexTangent σ ⁻¹' modelCell q j = modelCell q (σ.symm j) := by
@@ -48,9 +53,9 @@ theorem preimage_permSimplexTangent_modelCell {q : ℕ} (σ : Equiv.Perm (Fin q)
   · intro h j hj
     exact h (σ.symm j) fun h' => hj (by rw [← h', Equiv.apply_symm_apply])
 
-/-- **The model cells at the origin have Gaussian measure `1/q`.** For `2 ≤ q`, every model cell
-`Ω^m_i` has measure `1/q` for the standard Gaussian measure `e^{−W} · volume` of
-`simplexTangent (Fin q)`. -/
+/-- *The model cells at the origin have Gaussian measure $`1/q`.* For $`2 \le q`, every model cell
+$`\Omega^m_i` has measure $`1/q` for the standard Gaussian measure
+$`e^{-W} \cdot \operatorname{volume}` of {lean}`simplexTangent (Fin q)`. -/
 theorem weightedMeasure_modelCell {q : ℕ} (hq : 2 ≤ q) (i : Fin q) :
     weightedMeasure (gaussianWeight (simplexTangent (Fin q))) (modelCell q i) = (q : ℝ≥0∞)⁻¹ := by
   have hmeas (j : Fin q) : MeasurableSet (modelCell q j) := by

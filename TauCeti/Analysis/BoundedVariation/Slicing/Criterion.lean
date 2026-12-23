@@ -13,48 +13,54 @@ import TauCeti.Analysis.BoundedVariation.OneDimensional.EssentialBoundary
 import TauCeti.MeasureTheory.Covering.EssentialBoundary.LineSection
 import TauCeti.MeasureTheory.Function.Coarea.LineSection
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Federer's criterion for finite perimeter
 
-Let `E` be a real inner product space of dimension `n` with its volume, `Ω ⊆ E` open and `s ⊆ E`
-null-measurable, with essential boundary `∂ᵉs`. This file proves that the perimeter of `s` in `Ω`
-is controlled by the `(n - 1)`-dimensional Hausdorff measure of `∂ᵉs ∩ Ω`:
+Let $`E` be a real inner product space of dimension $`n` with its volume, $`\Omega \subseteq E` open
+and $`s \subseteq E` null-measurable, with essential boundary $`\partial^e s`. This file proves that
+the perimeter of $`s` in $`\Omega` is controlled by the $`(n - 1)`-dimensional Hausdorff measure of
+$`\partial^e s \cap \Omega`:
 
-* `TauCeti.perimeter_le_mul_euclideanHausdorffMeasure_essentialBoundary_inter`: in every
-  dimension, `P(s; Ω) ≤ n 2ⁿ⁻¹ Hⁿ⁻¹(∂ᵉs ∩ Ω)`;
-* `TauCeti.exists_perimeter_ne_top_of_euclideanHausdorffMeasure_essentialBoundary_inter_ne_top`:
-  **Federer's criterion**: if `Hⁿ⁻¹(∂ᵉs ∩ K) < ∞` for every compact `K ⊆ Ω`, then `s` has locally
-  finite perimeter in `Ω`;
-* `TauCeti.perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter`: in every dimension,
-  the sharp bound `P(s; Ω) ≤ Hⁿ⁻¹(∂ᵉs ∩ Ω)` in `[0, ∞]`.
+* {forward}`TauCeti.perimeter_le_mul_euclideanHausdorffMeasure_essentialBoundary_inter`: in every
+  dimension, $`P(s; \Omega) \le n 2^{n-1} H^{n-1}(\partial^e s \cap \Omega)`;
+* {forward}`TauCeti.exists_perimeter_ne_top_of_euclideanHausdorffMeasure_essentialBoundary_inter_ne_top`:
+  *Federer's criterion*: if $`H^{n-1}(\partial^e s \cap K) < \infty` for every compact
+  $`K \subseteq \Omega`, then $`s` has locally finite perimeter in $`\Omega`;
+* {forward}`TauCeti.perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter`: in every
+  dimension, the sharp bound $`P(s; \Omega) \le H^{n-1}(\partial^e s \cap \Omega)` in
+  $`[0, \infty]`.
 
-Finite measure of the essential boundary is a hypothesis on `s` from which finite perimeter is
-concluded; no regularity of `s` is assumed.
+Finite measure of the essential boundary is a hypothesis on $`s` from which finite perimeter is
+concluded; no regularity of $`s` is assumed.
 
 ## Strategy
 
-Fix a unit vector `e`. For almost every `y` in the hyperplane `(ℝ ∙ e)ᗮ`, the one-dimensional
-essential boundary of the line section `{t | y + t • e ∈ s}`, inside the open set of parameters
-of the line lying in `Ω`, consists of points of `∂ᵉs ∩ Ω` whenever the line meets `∂ᵉs ∩ Ω` in
-finitely many points (`TauCeti.ae_essentialBoundary_lineSection_inter_subset`). On the line, the
-perimeter is at most the number of essential boundary points
-(`TauCeti.Real.perimeter_le_encard_essentialBoundary_inter`), so the perimeter of almost every
-line section is at most the number of points of `∂ᵉs ∩ Ω` on the line (trivially so when there
-are infinitely many). Integrating over the hyperplane, the projection bound
-`TauCeti.lintegral_encard_lineSection_le_euclideanHausdorffMeasure` gives
-`∫ P(s_y; Ω_y) dy ≤ 2ⁿ⁻¹ Hⁿ⁻¹(∂ᵉs ∩ Ω)`
-(`TauCeti.lintegral_perimeter_lineSection_le_euclideanHausdorffMeasure`), and the converse
-slicing inequality `TauCeti.perimeter_le_sum_lintegral_perimeter_lineSection`, applied along an
-orthonormal basis, sums these bounds. In dimension `n ≤ 1` the factor `n 2ⁿ⁻¹` is at most `1`;
-in dimension `n ≥ 2` the sharp bound follows from the criterion, De Giorgi's theorem
-`TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary` and the inclusion
-`TauCeti.reducedBoundary_subset_essentialBoundary`.
+Fix a unit vector $`e`. For almost every $`y` in the hyperplane $`(\mathbb{R} \cdot e)^\perp`, the
+one-dimensional essential boundary of the line section $`\{t \mid y + t \cdot e \in s\}`, inside the
+open set of parameters of the line lying in $`\Omega`, consists of points of
+$`\partial^e s \cap \Omega` whenever the line meets $`\partial^e s \cap \Omega` in finitely many
+points ({name}`TauCeti.ae_essentialBoundary_lineSection_inter_subset`). On the line, the perimeter
+is at most the number of essential boundary points
+({name}`TauCeti.Real.perimeter_le_encard_essentialBoundary_inter`), so the perimeter of almost every
+line section is at most the number of points of $`\partial^e s \cap \Omega` on the line (trivially
+so when there are infinitely many). Integrating over the hyperplane, the projection bound
+{name}`TauCeti.lintegral_encard_lineSection_le_euclideanHausdorffMeasure` gives
+$`\int P(s_y; \Omega_y) \, dy \le 2^{n-1} H^{n-1}(\partial^e s \cap \Omega)`
+({forward}`TauCeti.lintegral_perimeter_lineSection_le_euclideanHausdorffMeasure`), and the converse
+slicing inequality {name}`TauCeti.perimeter_le_sum_lintegral_perimeter_lineSection`, applied along
+an orthonormal basis, sums these bounds. In dimension $`n \le 1` the factor $`n 2^{n-1}` is at most
+$`1`; in dimension $`n \ge 2` the sharp bound follows from the criterion, De Giorgi's theorem
+{name}`TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary` and the inclusion
+{name}`TauCeti.reducedBoundary_subset_essentialBoundary`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 4.5.11.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* H. Federer, _Geometric Measure Theory_, 4.5.11.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.11 (criterion for finite perimeter).
 -/
 
@@ -68,10 +74,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- **The perimeters of the line sections in one direction.** For a measurable set `s`, an open
-set `Ω` and a unit vector `e`, the perimeters of the line sections `{t | y + t • e ∈ s}` in the
-open sets of parameters of the lines lying in `Ω`, integrated over the orthogonal hyperplane, are
-at most `2ⁿ⁻¹ Hⁿ⁻¹(∂ᵉs ∩ Ω)`. -/
+/-- *The perimeters of the line sections in one direction.* For a measurable set {lean}`s`, an open
+set {lean}`Ω` and a unit vector {lean}`e`, the perimeters of the line sections
+$`\{t \mid y + t \cdot e \in s\}` in the open sets of parameters of the lines lying in {lean}`Ω`,
+integrated over the orthogonal hyperplane, are at most $`2^{n-1} H^{n-1}(\partial^e s \cap \Omega)`.
+-/
 theorem lintegral_perimeter_lineSection_le_euclideanHausdorffMeasure (hs : MeasurableSet s)
     (Ω : Opens E) {e : E} (he : ‖e‖ = 1) :
     ∫⁻ y : (ℝ ∙ e)ᗮ, perimeter volume
@@ -101,10 +108,11 @@ theorem lintegral_perimeter_lineSection_le_euclideanHausdorffMeasure (hs : Measu
   · rw [hinf.encard_eq]
     simp
 
-/-- **The perimeter is bounded by the essential boundary.** For a null-measurable set `s` in a
-space of dimension `n` and an open set `Ω`, `P(s; Ω) ≤ n 2ⁿ⁻¹ Hⁿ⁻¹(∂ᵉs ∩ Ω)`. In particular a set
-whose essential boundary has finite `(n - 1)`-dimensional Hausdorff measure in `Ω` has finite
-perimeter in `Ω`. -/
+/-- *The perimeter is bounded by the essential boundary.* For a null-measurable set {lean}`s` in a
+space of dimension $`n` and an open set {lean}`Ω`,
+$`P(s; \Omega) \le n 2^{n-1} H^{n-1}(\partial^e s \cap \Omega)`. In particular a set whose essential
+boundary has finite $`(n - 1)`-dimensional Hausdorff measure in {lean}`Ω` has finite perimeter in
+{lean}`Ω`. -/
 theorem perimeter_le_mul_euclideanHausdorffMeasure_essentialBoundary_inter
     (hs : NullMeasurableSet s volume) (Ω : Opens E) :
     perimeter volume Ω s ≤ finrank ℝ E * 2 ^ (finrank ℝ E - 1) *
@@ -118,10 +126,11 @@ theorem perimeter_le_mul_euclideanHausdorffMeasure_essentialBoundary_inter
       (b.orthonormal.1 i)).trans_eq ?_
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_assoc]
 
-/-- **Federer's criterion for finite perimeter.** If the essential boundary of a null-measurable
-set `s` has locally finite `(n - 1)`-dimensional Hausdorff measure in `Ω`, that is
-`Hⁿ⁻¹(∂ᵉs ∩ K) < ∞` for every compact `K ⊆ Ω`, then `s` has locally finite perimeter in `Ω`:
-every compact subset of `Ω` has an open neighborhood `U` with `P(s; U) < ∞`. -/
+/-- *Federer's criterion for finite perimeter.* If the essential boundary of a null-measurable set
+{lean}`s` has locally finite $`(n - 1)`-dimensional Hausdorff measure in {lean}`Ω`, that is
+$`H^{n-1}(\partial^e s \cap K) < \infty` for every compact $`K \subseteq \Omega`, then {lean}`s` has
+locally finite perimeter in {lean}`Ω`: every compact subset of {lean}`Ω` has an open neighborhood
+$`U` with $`P(s; U) < \infty`. -/
 theorem exists_perimeter_ne_top_of_euclideanHausdorffMeasure_essentialBoundary_inter_ne_top
     (hs : NullMeasurableSet s volume)
     (h : ∀ K, IsCompact K → K ⊆ Ω →
@@ -135,9 +144,10 @@ theorem exists_perimeter_ne_top_of_euclideanHausdorffMeasure_essentialBoundary_i
     (ne_top_of_le_ne_top (h _ hV hVΩ) ?_)
   exact measure_mono (inter_subset_inter_right _ subset_closure)
 
-/-- **The perimeter is at most the Hausdorff measure of the essential boundary.** Every
-null-measurable set `s` in a real inner product space of any dimension `n` has
-`P(s; Ω) ≤ Hⁿ⁻¹(∂ᵉs ∩ Ω)` in every open set `Ω`, as an inequality in `[0, ∞]`. -/
+/-- *The perimeter is at most the Hausdorff measure of the essential boundary.* Every
+null-measurable set {lean}`s` in a real inner product space of any dimension $`n` has
+$`P(s; \Omega) \le H^{n-1}(\partial^e s \cap \Omega)` in every open set {lean}`Ω`, as an inequality
+in $`[0, \infty]`. -/
 theorem perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter (Ω : Opens E)
     (hs : NullMeasurableSet s volume) :
     perimeter volume Ω s ≤ μHE[finrank ℝ E - 1] (essentialBoundary volume s ∩ Ω) := by

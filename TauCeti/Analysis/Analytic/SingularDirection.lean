@@ -16,85 +16,95 @@ import Mathlib.Topology.Algebra.Module.Equiv.Pi
 -- Proof-only: `Set.Finite.dense_sInter` for finite intersections of dense open sets.
 import Mathlib.Topology.Baire.Lemmas
 import TauCeti.Analysis.Analytic.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular directions of analytic functions
 
-A direction `v` is *singular* for a function `f` at a point `x` if `f` vanishes identically on
-the line through `x` in the direction `v`, near `x`: `f (x + ξ • v) = 0` for all small `ξ`.
-For an analytic function this is a countable family of equations in the pair `(x, v)`: if `f` has
-the power series `p` at `x`, then `f (x + ξ • v) = ∑ₙ ξ ^ n • p n (v, …, v)`, so `v` is singular
-exactly when every homogeneous term `p n (v, …, v)` vanishes
-(`HasFPowerSeriesAt.eventually_apply_add_smul_eq_zero_iff`). Over a field of characteristic zero,
-these terms are the directional derivatives `Dⁿ f (x) (v, …, v) / n!`, and `v` is singular exactly
-when all the directional derivatives of `f` at `x` in the direction `v` vanish, starting with the
-value `f x` itself (`AnalyticAt.eventually_apply_add_smul_eq_zero_iff`).
+A direction $`v` is _singular_ for a function $`f` at a point $`x` if $`f` vanishes identically on
+the line through $`x` in the direction $`v`, near $`x`: $`f (x + \xi \cdot v) = 0` for all small
+$`\xi`. For an analytic function this is a countable family of equations in the pair $`(x, v)`: if
+$`f` has the power series $`p` at $`x`, then
+$`f(x + \xi \cdot v) = \sum_n \xi^n \cdot p(n)(v, \ldots, v)`, so $`v` is singular exactly when
+every homogeneous term $`p n (v, \ldots, v)` vanishes
+({forward}`HasFPowerSeriesAt.eventually_apply_add_smul_eq_zero_iff`). Over a field of characteristic
+zero, these terms are the directional derivatives $`D^n f (x) (v, \ldots, v) / n!`, and $`v` is
+singular exactly when all the directional derivatives of $`f` at $`x` in the direction $`v` vanish,
+starting with the value $`f(x)` itself
+({forward}`AnalyticAt.eventually_apply_add_smul_eq_zero_iff`).
 
-At a fixed point `x`, the singular directions of any function analytic at `x` form a closed set
-(`AnalyticAt.isClosed_setOf_eventually_apply_add_smul_eq_zero`) invariant under multiplication by
-nonzero scalars (`TauCeti.eventually_apply_add_smul_smul_eq_zero_iff`). When `f` does not vanish on
-a neighbourhood of `x`, its singular directions have empty interior
-(`AnalyticAt.interior_setOf_eventually_apply_add_smul_eq_zero_eq_empty`), so the nonsingular
-directions form an open (`AnalyticAt.isOpen_setOf_not_eventually_apply_add_smul_eq_zero`) and dense
-(`AnalyticAt.dense_setOf_not_eventually_apply_add_smul_eq_zero`) set. Consequently, a finite family
-of germs not vanishing near `x` shares an open
-(`TauCeti.isOpen_setOf_forall_not_eventually_apply_add_smul_eq_zero`) and dense
-(`TauCeti.dense_setOf_forall_not_eventually_apply_add_smul_eq_zero`) set of nonsingular directions.
-Picking a common nonsingular direction with nonzero vertical component and applying an explicit
-linear shear puts any finite family of non-locally-zero analytic germs simultaneously in
-Weierstrass general position (`TauCeti.exists_continuousLinearEquiv_forall_analyticOrderAt_ne_top`,
-`TauCeti.exists_continuousLinearEquiv_finSucc_forall_analyticOrderAt_ne_top`). This generalizes
-the single-germ `RCLike` general-position theorem formerly proved via `SeparatingDual` in
-`TauCeti.Analysis.Analytic.Uniqueness`, which is retained here as the `Unit`-indexed corollary
-`AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top` over any nontrivially normed
-field.
+At a fixed point $`x`, the singular directions of any function analytic at $`x` form a closed set
+({forward}`AnalyticAt.isClosed_setOf_eventually_apply_add_smul_eq_zero`) invariant under
+multiplication by nonzero scalars ({forward}`TauCeti.eventually_apply_add_smul_smul_eq_zero_iff`).
+When $`f` does not vanish on a neighbourhood of $`x`, its singular directions have empty interior
+({forward}`AnalyticAt.interior_setOf_eventually_apply_add_smul_eq_zero_eq_empty`), so the
+nonsingular directions form an open
+({forward}`AnalyticAt.isOpen_setOf_not_eventually_apply_add_smul_eq_zero`) and dense
+({forward}`AnalyticAt.dense_setOf_not_eventually_apply_add_smul_eq_zero`) set. Consequently, a
+finite family of germs not vanishing near $`x` shares an open
+({forward}`TauCeti.isOpen_setOf_forall_not_eventually_apply_add_smul_eq_zero`) and dense
+({forward}`TauCeti.dense_setOf_forall_not_eventually_apply_add_smul_eq_zero`) set of nonsingular
+directions. Picking a common nonsingular direction with nonzero vertical component and applying an
+explicit linear shear puts any finite family of non-locally-zero analytic germs simultaneously in
+Weierstrass general position
+({forward}`TauCeti.exists_continuousLinearEquiv_forall_analyticOrderAt_ne_top`,
+{forward}`TauCeti.exists_continuousLinearEquiv_finSucc_forall_analyticOrderAt_ne_top`). This
+generalizes the single-germ {name}`RCLike` general-position theorem formerly proved via
+separating duals in {module}`TauCeti.Analysis.Analytic.Uniqueness`, which is retained here as the
+{name}`Unit`-indexed corollary
+{forward}`AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top` over any nontrivially
+normed field.
 
-Where `f` is analytic, the directional derivatives `(x, v) ↦ Dⁿ f (x) (v, …, v)` are analytic
-functions of the pair `(x, v)` (`AnalyticOnNhd.iteratedFDeriv_apply_diag`), so the incidence set
-of points `x` of a set `s` on a neighbourhood of which `f` is analytic and of directions singular
-at `x` is the common zero set in `s × E` of a countable family of analytic functions
-(`AnalyticOnNhd.setOf_eventually_apply_add_smul_eq_zero`).
+Where $`f` is analytic, the directional derivatives $`(x, v) \mapsto D^n f (x) (v, \ldots, v)` are
+analytic functions of the pair $`(x, v)` ({forward}`AnalyticOnNhd.iteratedFDeriv_apply_diag`), so
+the incidence set of points $`x` of a set $`s` on a neighbourhood of which $`f` is analytic and of
+directions singular at $`x` is the common zero set in $`s \times E` of a countable family of
+analytic functions ({forward}`AnalyticOnNhd.setOf_eventually_apply_add_smul_eq_zero`).
 
-Finally, singular directions of a function of real variables can be detected after
-complexification. If `F` is complex analytic at the real point `x` of `ι → ℂ` and agrees with
-`f` on the real points near `x`, then a real direction `v` is singular for `f` at `x` exactly when
-it is singular for `F` along the complex line through `x`
-(`AnalyticAt.eventually_real_apply_add_smul_eq_zero_iff`), so exactly when the complex
-directional derivatives `Dⁿ F (x) (v, …, v)` all vanish
-(`AnalyticAt.eventually_real_apply_add_smul_eq_zero_iff_iteratedFDeriv`).
+Finally, singular directions of a function of real variables can be detected after complexification.
+If $`F` is complex analytic at the real point $`x` of $`\iota \to \mathbb{C}` and agrees with $`f`
+on the real points near $`x`, then a real direction $`v` is singular for $`f` at $`x` exactly when
+it is singular for $`F` along the complex line through $`x`
+({forward}`AnalyticAt.eventually_real_apply_add_smul_eq_zero_iff`), so exactly when the complex
+directional derivatives $`D^n F (x) (v, \ldots, v)` all vanish
+({forward}`AnalyticAt.eventually_real_apply_add_smul_eq_zero_iff_iteratedFDeriv`).
 
 ## Main results
 
-* `HasFPowerSeriesAt.eventually_apply_add_smul_eq_zero_iff`: `v` is singular for `f` at `x` if
-  and only if every term of the power series of `f` at `x` vanishes at `(v, …, v)`.
-* `AnalyticAt.isClosed_setOf_eventually_apply_add_smul_eq_zero`,
-  `AnalyticAt.interior_setOf_eventually_apply_add_smul_eq_zero_eq_empty`: the singular directions
-  at `x` form a closed set, with empty interior when `f` is not locally zero at `x`.
-* `TauCeti.isOpen_setOf_forall_not_eventually_apply_add_smul_eq_zero`,
-  `TauCeti.dense_setOf_forall_not_eventually_apply_add_smul_eq_zero`,
-  `TauCeti.exists_ne_zero_forall_not_eventually_apply_add_smul_eq_zero`: openness, density, and
-  existence of common nonzero nonsingular directions for finite families of non-locally-zero
+* {forward}`HasFPowerSeriesAt.eventually_apply_add_smul_eq_zero_iff`: $`v` is singular for $`f` at
+  $`x` if and only if every term of the power series of $`f` at $`x` vanishes at $`(v, \ldots, v)`.
+* {forward}`AnalyticAt.isClosed_setOf_eventually_apply_add_smul_eq_zero`,
+  {forward}`AnalyticAt.interior_setOf_eventually_apply_add_smul_eq_zero_eq_empty`: the singular
+  directions at $`x` form a closed set, with empty interior when $`f` is not locally zero at $`x`.
+* {forward}`TauCeti.isOpen_setOf_forall_not_eventually_apply_add_smul_eq_zero`,
+  {forward}`TauCeti.dense_setOf_forall_not_eventually_apply_add_smul_eq_zero`,
+  {forward}`TauCeti.exists_ne_zero_forall_not_eventually_apply_add_smul_eq_zero`: openness, density,
+  and existence of common nonzero nonsingular directions for finite families of non-locally-zero
   analytic germs.
-* `TauCeti.exists_continuousLinearEquiv_forall_analyticOrderAt_ne_top`,
-  `AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`,
-  `TauCeti.exists_continuousLinearEquiv_finSucc_forall_analyticOrderAt_ne_top`: simultaneous and
-  single-germ linear general position for finite families of non-locally-zero analytic germs.
-* `AnalyticAt.eventually_apply_add_smul_eq_zero_iff`: `v` is singular for `f` at `x` if and only
-  if every directional derivative `Dⁿ f (x) (v, …, v)` vanishes.
-* `AnalyticOnNhd.iteratedFDeriv_apply_diag`: the directional derivatives are analytic in `(x, v)`.
-* `AnalyticOnNhd.setOf_eventually_apply_add_smul_eq_zero`: the incidence set of points and
+* {forward}`TauCeti.exists_continuousLinearEquiv_forall_analyticOrderAt_ne_top`,
+  {forward}`AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`,
+  {forward}`TauCeti.exists_continuousLinearEquiv_finSucc_forall_analyticOrderAt_ne_top`:
+  simultaneous and single-germ linear general position for finite families of non-locally-zero
+  analytic germs.
+* {forward}`AnalyticAt.eventually_apply_add_smul_eq_zero_iff`: $`v` is singular for $`f` at $`x` if
+  and only if every directional derivative $`D^n f (x) (v, \ldots, v)` vanishes.
+* {forward}`AnalyticOnNhd.iteratedFDeriv_apply_diag`: the directional derivatives are analytic in
+  $`(x, v)`.
+* {forward}`AnalyticOnNhd.setOf_eventually_apply_add_smul_eq_zero`: the incidence set of points and
   singular directions is the common zero set of the directional derivatives.
-* `AnalyticAt.eventually_real_apply_add_smul_eq_zero_iff_iteratedFDeriv`: a real direction is
-  singular for a function of real variables if and only if all the directional derivatives of its
+* {forward}`AnalyticAt.eventually_real_apply_add_smul_eq_zero_iff_iteratedFDeriv`: a real direction
+  is singular for a function of real variables if and only if all the directional derivatives of its
   complexification vanish.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §2, Lemma 3.
-* S. Łojasiewicz, *Ensembles semi-analytiques*, IHÉS, 1965, §15 (Weierstrass general position).
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §6.1.
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Ch. II, §B.
+* S. Łojasiewicz, _Ensembles semi-analytiques_, IHÉS, 1965, §15 (Weierstrass general position).
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §6.1.
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Ch. II, §B.
 -/
 
 public section
@@ -104,8 +114,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Whether `f` vanishes near `x` on the line through `x` in the direction `v` does not change
-when `v` is rescaled by a nonzero scalar. -/
+/-- Whether {lean}`f` vanishes near {lean}`x` on the line through {lean}`x` in the direction
+{lean}`v` does not change when {lean}`v` is rescaled by a nonzero scalar. -/
 theorem eventually_apply_add_smul_smul_eq_zero_iff {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [Zero F] {f : E → F} {x v : E} {c : 𝕜} (hc : c ≠ 0) :
     (∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • c • v) = 0) ↔ ∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0 := by
@@ -123,9 +133,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
 
 namespace HasFPowerSeriesAt
 
-/-- **Singular directions and power series.** If `f` has the power series `p` at `x`, then `f`
-vanishes near `x` on the line through `x` in the direction `v` if and only if every homogeneous
-term `p n` of the series vanishes at `(v, …, v)`. -/
+/-- *Singular directions and power series.* If {lean}`f` has the power series {lean}`p` at
+{lean}`x`, then {lean}`f` vanishes near {lean}`x` on the line through {lean}`x` in the direction
+{lean}`v` if and only if every homogeneous term $`p(n)` of the series vanishes at $`(v, \ldots, v)`.
+-/
 theorem eventually_apply_add_smul_eq_zero_iff {p : FormalMultilinearSeries 𝕜 E F}
     (hf : HasFPowerSeriesAt f p x) :
     (∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0) ↔ ∀ n, p n (fun _ ↦ v) = 0 := by
@@ -158,7 +169,7 @@ end HasFPowerSeriesAt
 
 namespace AnalyticAt
 
-/-- The directions singular for a function analytic at `x` form a closed set. -/
+/-- The directions singular for a function analytic at {lean}`x` form a closed set. -/
 theorem isClosed_setOf_eventually_apply_add_smul_eq_zero (hf : AnalyticAt 𝕜 f x) :
     IsClosed {v | ∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0} := by
   obtain ⟨p, r, hp⟩ := hf
@@ -166,13 +177,13 @@ theorem isClosed_setOf_eventually_apply_add_smul_eq_zero (hf : AnalyticAt 𝕜 f
   exact isClosed_iInter fun n ↦ isClosed_eq
     ((p n).coe_continuous.comp (continuous_pi fun _ ↦ continuous_id)) continuous_const
 
-/-- The directions nonsingular for a function analytic at `x` form an open set. -/
+/-- The directions nonsingular for a function analytic at {lean}`x` form an open set. -/
 theorem isOpen_setOf_not_eventually_apply_add_smul_eq_zero (hf : AnalyticAt 𝕜 f x) :
     IsOpen {v | ¬ ∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0} :=
   hf.isClosed_setOf_eventually_apply_add_smul_eq_zero.isOpen_compl
 
-/-- If `f` is analytic at `x` and does not vanish on a neighbourhood of `x`, then its singular
-directions at `x` have empty interior. -/
+/-- If {lean}`f` is analytic at {lean}`x` and does not vanish on a neighbourhood of {lean}`x`, then
+its singular directions at {lean}`x` have empty interior. -/
 theorem interior_setOf_eventually_apply_add_smul_eq_zero_eq_empty (hf : AnalyticAt 𝕜 f x)
     (h0 : ¬ f =ᶠ[𝓝 x] 0) :
     interior {v | ∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0} = ∅ := by
@@ -190,16 +201,16 @@ theorem interior_setOf_eventually_apply_add_smul_eq_zero_eq_empty (hf : Analytic
     exact hdiag n (z - x)
   exact (hp.hasSum_sub hz).unique hsum
 
-/-- If `f` is analytic at `x` and does not vanish on a neighbourhood of `x`, then its singular
-directions at `x` form a nowhere dense set. -/
+/-- If {lean}`f` is analytic at {lean}`x` and does not vanish on a neighbourhood of {lean}`x`, then
+its singular directions at {lean}`x` form a nowhere dense set. -/
 theorem isNowhereDense_setOf_eventually_apply_add_smul_eq_zero (hf : AnalyticAt 𝕜 f x)
     (h0 : ¬ f =ᶠ[𝓝 x] 0) :
     IsNowhereDense {v | ∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0} := by
   rw [IsNowhereDense, hf.isClosed_setOf_eventually_apply_add_smul_eq_zero.closure_eq,
     hf.interior_setOf_eventually_apply_add_smul_eq_zero_eq_empty h0]
 
-/-- If `f` is analytic at `x` and does not vanish on a neighbourhood of `x`, then its nonsingular
-directions at `x` form a dense set. -/
+/-- If {lean}`f` is analytic at {lean}`x` and does not vanish on a neighbourhood of {lean}`x`, then
+its nonsingular directions at {lean}`x` form a dense set. -/
 theorem dense_setOf_not_eventually_apply_add_smul_eq_zero (hf : AnalyticAt 𝕜 f x)
     (h0 : ¬ f =ᶠ[𝓝 x] 0) :
     Dense {v | ¬ ∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0} := by
@@ -210,9 +221,10 @@ section CharZero
 
 variable [CharZero 𝕜] [CompleteSpace F]
 
-/-- **Singular directions and directional derivatives.** A function `f` analytic at `x` vanishes
-near `x` on the line through `x` in the direction `v` if and only if all its directional
-derivatives `Dⁿ f (x) (v, …, v)` vanish, including the value `f x` for `n = 0`. -/
+/-- *Singular directions and directional derivatives.* A function {lean}`f` analytic at {lean}`x`
+vanishes near {lean}`x` on the line through {lean}`x` in the direction {lean}`v` if and only if all
+its directional derivatives $`D^n f (x) (v, \ldots, v)` vanish, including the value {lean}`f x` for
+$`n = 0`. -/
 theorem eventually_apply_add_smul_eq_zero_iff (hf : AnalyticAt 𝕜 f x) :
     (∀ᶠ ξ in 𝓝 (0 : 𝕜), f (x + ξ • v) = 0) ↔ ∀ n, iteratedFDeriv 𝕜 n f x (fun _ ↦ v) = 0 := by
   obtain ⟨p, r, hp⟩ := hf
@@ -232,16 +244,16 @@ section Families
 variable {ι : Type*} {G : ι → Type*} [∀ i, NormedAddCommGroup (G i)] [∀ i, NormedSpace 𝕜 (G i)]
   {g : ∀ i, E → G i}
 
-/-- The common nonsingular directions at `x` of a finite family of functions analytic at `x` form
-an open set. -/
+/-- The common nonsingular directions at {lean}`x` of a finite family of functions analytic at
+{lean}`x` form an open set. -/
 theorem isOpen_setOf_forall_not_eventually_apply_add_smul_eq_zero [Finite ι]
     (hg : ∀ i, AnalyticAt 𝕜 (g i) x) :
     IsOpen {v | ∀ i, ¬ ∀ᶠ ξ in 𝓝 (0 : 𝕜), g i (x + ξ • v) = 0} := by
   rw [ofPred_forall]
   exact isOpen_iInter_of_finite fun i ↦ (hg i).isOpen_setOf_not_eventually_apply_add_smul_eq_zero
 
-/-- The common nonsingular directions at `x` of a finite family of functions analytic at `x`, none
-of which vanishes on a neighbourhood of `x`, form a dense set. -/
+/-- The common nonsingular directions at {lean}`x` of a finite family of functions analytic at
+{lean}`x`, none of which vanishes on a neighbourhood of {lean}`x`, form a dense set. -/
 theorem dense_setOf_forall_not_eventually_apply_add_smul_eq_zero [Finite ι]
     (hg : ∀ i, AnalyticAt 𝕜 (g i) x) (h0 : ∀ i, ¬ g i =ᶠ[𝓝 x] 0) :
     Dense {v | ∀ i, ¬ ∀ᶠ ξ in 𝓝 (0 : 𝕜), g i (x + ξ • v) = 0} := by
@@ -250,8 +262,9 @@ theorem dense_setOf_forall_not_eventually_apply_add_smul_eq_zero [Finite ι]
     (forall_mem_range.2 fun i ↦ (hg i).isOpen_setOf_not_eventually_apply_add_smul_eq_zero)
     (forall_mem_range.2 fun i ↦ (hg i).dense_setOf_not_eventually_apply_add_smul_eq_zero (h0 i))
 
-/-- Every finite family of functions analytic at `x` on a nontrivial normed space, none of which
-vanishes on a neighbourhood of `x`, admits a common nonzero nonsingular direction at `x`. -/
+/-- Every finite family of functions analytic at {lean}`x` on a nontrivial normed space, none of
+which vanishes on a neighbourhood of {lean}`x`, admits a common nonzero nonsingular direction at
+{lean}`x`. -/
 theorem exists_ne_zero_forall_not_eventually_apply_add_smul_eq_zero [Nontrivial E] [Finite ι]
     (hg : ∀ i, AnalyticAt 𝕜 (g i) x) (h0 : ∀ i, ¬ g i =ᶠ[𝓝 x] 0) :
     ∃ v ≠ 0, ∀ i, ¬ ∀ᶠ ξ in 𝓝 (0 : 𝕜), g i (x + ξ • v) = 0 := by
@@ -264,10 +277,11 @@ end Families
 
 section GeneralPosition
 
-/-- **Simultaneous Weierstrass general position on `E × 𝕜`.** Let `f i` be a finite family of
-functions analytic at `p : E × 𝕜`, none of which vanishes on a neighbourhood of `p`. There is a
-continuous linear equivalence `L : (E × 𝕜) ≃L[𝕜] (E × 𝕜)` such that every `f i ∘ L` has finite
-analytic order along the vertical coordinate at `L.symm p`. -/
+/-- *Simultaneous Weierstrass general position on $`E \times \mathbb{k}`.* Let $`f(i)` be a finite
+family of functions analytic at $`p : E \times \mathbb{k}`, none of which vanishes on a
+neighbourhood of {lean}`p`. There is a continuous linear equivalence $`L` of type
+{lean}`(E × 𝕜) ≃L[𝕜] (E × 𝕜)` such that every $`f i \circ L` has finite analytic order along the
+vertical coordinate at $`L^{-1}(p)`. -/
 theorem exists_continuousLinearEquiv_forall_analyticOrderAt_ne_top {ι : Type*} [Finite ι]
     {G : ι → Type*} [∀ i, NormedAddCommGroup (G i)] [∀ i, NormedSpace 𝕜 (G i)]
     {f : ∀ i, E × 𝕜 → G i} {p : E × 𝕜}
@@ -301,10 +315,10 @@ theorem exists_continuousLinearEquiv_forall_analyticOrderAt_ne_top {ι : Type*} 
     simp [L, c]
   rwa [← hline]
 
-/-- **General position in the last variable.** A function analytic at `p` on `E × 𝕜` that does not
-vanish near `p` becomes regular in the last variable after a linear change of coordinates: there
-are a continuous linear automorphism `L` and a point `q` with `L q = p` such that
-`t ↦ f (L (q.1, t))` has finite analytic order at `q.2`. -/
+/-- *General position in the last variable.* A function analytic at {lean}`p` on
+$`E \times \mathbb{k}` that does not vanish near {lean}`p` becomes regular in the last variable
+after a linear change of coordinates: there are a continuous linear automorphism $`L` and a point
+$`q` with $`L(q) = p` such that $`t \mapsto f(L(q_1, t))` has finite analytic order at $`q_2`. -/
 theorem _root_.AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top {f : E × 𝕜 → F}
     {p : E × 𝕜} (hf : AnalyticAt 𝕜 f p) (hf0 : ¬ f =ᶠ[𝓝 p] 0) :
     ∃ (L : (E × 𝕜) ≃L[𝕜] E × 𝕜) (q : E × 𝕜), L q = p ∧
@@ -313,10 +327,11 @@ theorem _root_.AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top {f
     (f := fun _ : Unit ↦ f) (fun _ ↦ hf) (fun _ ↦ hf0)
   exact ⟨L, L.symm p, L.apply_symm_apply p, hL ()⟩
 
-/-- **Simultaneous Weierstrass general position on `Fin (n + 1) → 𝕜`.** For any finite family of
-functions `f i` analytic at `p : Fin (n + 1) → 𝕜`, none of which vanishes on a neighbourhood of
-`p`, there is a continuous linear equivalence `L : (Fin (n + 1) → 𝕜) ≃L[𝕜] (Fin (n + 1) → 𝕜)` such
-that every `f i ∘ L` has finite analytic order in the `0`-th coordinate at `L.symm p`. -/
+/-- *Simultaneous Weierstrass general position on {lean}`Fin (n + 1) → 𝕜`.* For any finite family of
+functions $`f(i)` analytic at {lean}`p : Fin (n + 1) → 𝕜`, none of which vanishes on a neighbourhood
+of {lean}`p`, there is a continuous linear equivalence $`L` of type
+{lean}`(Fin (n + 1) → 𝕜) ≃L[𝕜] (Fin (n + 1) → 𝕜)` such that every $`f i \circ L` has finite analytic
+order in the $`0`-th coordinate at $`L^{-1}(p)`. -/
 theorem exists_continuousLinearEquiv_finSucc_forall_analyticOrderAt_ne_top {n : ℕ}
     {ι : Type*} [Finite ι] {G : ι → Type*} [∀ i, NormedAddCommGroup (G i)]
     [∀ i, NormedSpace 𝕜 (G i)] {f : ∀ i, (Fin (n + 1) → 𝕜) → G i} {p : Fin (n + 1) → 𝕜}
@@ -360,8 +375,9 @@ namespace AnalyticOnNhd
 
 variable [CompleteSpace F] {s : Set E}
 
-/-- The directional derivatives `(x, v) ↦ Dⁿ f (x) (v, …, v)` of a function analytic on a
-neighbourhood of `s` are analytic in the pair `(x, v)` on a neighbourhood of `s ×ˢ univ`. -/
+/-- The directional derivatives $`(x, v) \mapsto D^n f (x) (v, \ldots, v)` of a function analytic on
+a neighbourhood of {lean}`s` are analytic in the pair $`(x, v)` on a neighbourhood of
+{lean}`s ×ˢ univ`. -/
 theorem iteratedFDeriv_apply_diag (hf : AnalyticOnNhd 𝕜 f s) (n : ℕ) :
     AnalyticOnNhd 𝕜 (fun q : E × E ↦ iteratedFDeriv 𝕜 n f q.1 fun _ ↦ q.2) (s ×ˢ univ) := by
   intro q hq
@@ -377,10 +393,11 @@ theorem iteratedFDeriv_apply_diag (hf : AnalyticOnNhd 𝕜 f s) (n : ℕ) :
 
 variable [CharZero 𝕜]
 
-/-- **The incidence set of singular directions.** For `f` analytic on a neighbourhood of `s`, the
-pairs `(x, v)` with `x ∈ s` such that `f` vanishes near `x` on the line through `x` in the direction
-`v` are the common zeros in `s ×ˢ univ` of the directional derivatives
-`(x, v) ↦ Dⁿ f (x) (v, …, v)`, which are analytic by `AnalyticOnNhd.iteratedFDeriv_apply_diag`. -/
+/-- *The incidence set of singular directions.* For {lean}`f` analytic on a neighbourhood of
+{lean}`s`, the pairs $`(x, v)` with $`x \in s` such that {lean}`f` vanishes near $`x` on the line
+through $`x` in the direction $`v` are the common zeros in {lean}`s ×ˢ univ` of the directional
+derivatives $`(x, v) \mapsto D^n f (x) (v, \ldots, v)`, which are analytic by
+{name}`AnalyticOnNhd.iteratedFDeriv_apply_diag`. -/
 theorem setOf_eventually_apply_add_smul_eq_zero (hf : AnalyticOnNhd 𝕜 f s) :
     {q : E × E | q.1 ∈ s ∧ ∀ᶠ ξ in 𝓝 (0 : 𝕜), f (q.1 + ξ • q.2) = 0} =
       s ×ˢ univ ∩ ⋂ n, {q | iteratedFDeriv 𝕜 n f q.1 (fun _ ↦ q.2) = 0} := by
@@ -399,10 +416,11 @@ variable {ι G : Type*} [Fintype ι] [NormedAddCommGroup G] [NormedSpace ℂ G]
 
 namespace AnalyticAt
 
-/-- **Singular directions after complexification.** Let `F` be complex analytic at the real point
-`x` of `ι → ℂ` and agree with `f` at the real points near `x`. Then `f` vanishes near `x` on the
-real line through `x` in the real direction `v` if and only if `F` vanishes near `x` on the complex
-line through `x` in the direction `v`. -/
+/-- *Singular directions after complexification.* Let {lean}`F` be complex analytic at the real
+point {lean}`x` of $`\iota \to \mathbb{C}` and agree with {lean}`f` at the real points near
+{lean}`x`. Then {lean}`f` vanishes near {lean}`x` on the real line through {lean}`x` in the real
+direction {lean}`v` if and only if {lean}`F` vanishes near {lean}`x` on the complex line through
+{lean}`x` in the direction {lean}`v`. -/
 theorem eventually_real_apply_add_smul_eq_zero_iff (hF : AnalyticAt ℂ F fun i ↦ (x i : ℂ))
     (hFf : ∀ᶠ y in 𝓝 x, F (fun i ↦ (y i : ℂ)) = f y) :
     (∀ᶠ ξ in 𝓝 (0 : ℝ), f (x + ξ • v) = 0) ↔
@@ -434,10 +452,11 @@ theorem eventually_real_apply_add_smul_eq_zero_iff (hF : AnalyticAt ℂ F fun i 
     rw [← hgξ]
     exact hξ
 
-/-- **Singular directions and complex directional derivatives.** Let `F` be complex analytic at
-the real point `x` of `ι → ℂ` and agree with `f` at the real points near `x`. Then `f` vanishes
-near `x` on the real line through `x` in the real direction `v` if and only if all the complex
-directional derivatives `Dⁿ F (x) (v, …, v)` vanish. -/
+/-- *Singular directions and complex directional derivatives.* Let {lean}`F` be complex analytic at
+the real point {lean}`x` of $`\iota \to \mathbb{C}` and agree with {lean}`f` at the real points near
+{lean}`x`. Then {lean}`f` vanishes near {lean}`x` on the real line through {lean}`x` in the real
+direction {lean}`v` if and only if all the complex directional derivatives
+$`D^n F (x) (v, \ldots, v)` vanish. -/
 theorem eventually_real_apply_add_smul_eq_zero_iff_iteratedFDeriv [CompleteSpace G]
     (hF : AnalyticAt ℂ F fun i ↦ (x i : ℂ)) (hFf : ∀ᶠ y in 𝓝 x, F (fun i ↦ (y i : ℂ)) = f y) :
     (∀ᶠ ξ in 𝓝 (0 : ℝ), f (x + ξ • v) = 0) ↔

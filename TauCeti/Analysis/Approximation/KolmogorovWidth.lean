@@ -15,39 +15,45 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Topology.MetricSpace.Bounded
 import TauCeti.Analysis.Normed.Module.InfDist
 import TauCeti.LinearAlgebra.Span.NatIndexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov widths and the weak greedy algorithm
 
-For a set `K` in a real seminormed space `V`, the **Kolmogorov `n`-width**
-`d_n(K) = TauCeti.kolmogorovWidth K n` is the least worst-case distance from `K` to a subspace of
-rank at most `n`: the infimum over the subspaces `W` with `Module.rank ℝ W ≤ n` of
-`⨆ v ∈ K, infDist v W`. The rank is a cardinal, so an infinite-dimensional subspace is never
-admitted.
+For a set $`K` in a real seminormed space $`V`, the *Kolmogorov $`n`-width* $`d_n(K)` =
+{forward_lean}`TauCeti.kolmogorovWidth K n` is the least worst-case distance from $`K` to a subspace
+of rank at most $`n`: the infimum over the subspaces $`W` with
+$`\operatorname{rank}_{\mathbb{R}}(W) \le n` of $`\sup_{v \in K} \operatorname{infDist}(v, W)`. The
+rank is a cardinal, so an infinite-dimensional subspace is never admitted.
 
-The **weak greedy algorithm** with constant `γ` picks `g₀, g₁, … ∈ K` such that each `g_n` is at
-distance at least `γ σ_n` from the greedy space `V_n = span {g₀, …, g_(n-1)}`
-(`TauCeti.greedySpace`), where `σ_n = ⨆ v ∈ K, infDist v V_n` is the greedy error
-(`TauCeti.greedyError`); `TauCeti.IsWeakGreedy K γ g` says this.
+The *weak greedy algorithm* with constant $`\gamma` picks $`g_0, g_1, \ldots \in K` such that each
+$`g_n` is at distance at least $`\gamma \sigma_n` from the greedy space
+$`V_n = \operatorname{span}\{g_0, \ldots, g_{n-1}\}` ({forward}`TauCeti.greedySpace`), where
+$`\sigma_n = \sup_{v \in K} \operatorname{infDist}(v, V_n)` is the greedy error
+({forward}`TauCeti.greedyError`); $`\operatorname{IsWeakGreedy}(K, \gamma, g)`
+({forward}`TauCeti.IsWeakGreedy`) says this.
 
-The widths and greedy errors are real `⨅` and `⨆` over subtypes. They are genuine for compact `K`,
-where every distance function is bounded on `K`; for an unbounded `K` the junk value `0` of an
-unbounded real supremum may enter.
+The widths and greedy errors are real $`\inf` and $`\sup` over subtypes. They are genuine for
+compact $`K`, where every distance function is bounded on $`K`; for an unbounded $`K` the junk value
+$`0` of an unbounded real supremum may enter.
 
 ## Main results
 
-* `TauCeti.kolmogorovWidth_spec`: for compact `K`, the widths are nonnegative and nonincreasing,
-  `d_0(K)` is the largest norm on `K`, and `d_n(K) → 0`.
-* `TauCeti.exists_isWeakGreedy`: weak greedy sequences exist for nonempty compact `K` and every
-  `γ ≤ 1`.
-* `TauCeti.greedyError_spec`: for compact `K` and any sequence `g`, the greedy errors are
-  nonincreasing, `σ_0 = d_0(K)`, and `d_n(K) ≤ σ_n`.
-* `TauCeti.greedyError_le_kolmogorovWidth_zero`: for bounded `K`, `σ_n ≤ d_0(K)`.
-* `TauCeti.IsWeakGreedy.greedyError_eq_zero`: for `γ > 1` every weak greedy error vanishes.
+* {forward}`TauCeti.kolmogorovWidth_spec`: for compact $`K`, the widths are nonnegative and
+  nonincreasing, $`d_0(K)` is the largest norm on $`K`, and $`d_n(K) \to 0`.
+* {forward}`TauCeti.exists_isWeakGreedy`: weak greedy sequences exist for nonempty compact $`K` and
+  every $`\gamma \le 1`.
+* {forward}`TauCeti.greedyError_spec`: for compact $`K` and any sequence $`g`, the greedy errors are
+  nonincreasing, $`\sigma_0 = d_0(K)`, and $`d_n(K) \le \sigma_n`.
+* {forward}`TauCeti.greedyError_le_kolmogorovWidth_zero`: for bounded $`K`, $`\sigma_n \le d_0(K)`.
+* {forward}`TauCeti.IsWeakGreedy.greedyError_eq_zero`: for $`\gamma > 1` every weak greedy error
+  vanishes.
 
 ## References
 
-* A. Cohen and R. DeVore, *Approximation of high-dimensional parametric PDEs*, Acta Numerica 24
+* A. Cohen and R. DeVore, _Approximation of high-dimensional parametric PDEs_, Acta Numerica 24
   (2015), (1.41), p. 11, and (8.7)–(8.11), p. 134.
 -/
 
@@ -62,40 +68,42 @@ namespace TauCeti
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The **Kolmogorov `n`-width** `d_n(K)`: the infimum over the subspaces `W` of rank at most
-`n` of the largest distance from a point of `K` to `W`. It is meant for compact `K`; for an
-unbounded `K` the inner real supremum may take the junk value `0`. -/
+/-- The *Kolmogorov {lean}`n`-width* $`d_n(K)`: the infimum over the subspaces $`W` of rank at most
+{lean}`n` of the largest distance from a point of {lean}`K` to $`W`. It is meant for compact
+{lean}`K`; for an unbounded {lean}`K` the inner real supremum may take the junk value $`0`. -/
 def kolmogorovWidth (K : Set V) (n : ℕ) : ℝ :=
   ⨅ W : {W : Submodule ℝ V // Module.rank ℝ W ≤ n},
     ⨆ v : K, infDist (v : V) (W.val : Set V)
 
-/-- The defining formula of `TauCeti.kolmogorovWidth`. -/
+/-- The defining formula of {name}`TauCeti.kolmogorovWidth`. -/
 theorem kolmogorovWidth_def (K : Set V) (n : ℕ) :
     kolmogorovWidth K n = ⨅ W : {W : Submodule ℝ V // Module.rank ℝ W ≤ n},
       ⨆ v : K, infDist (v : V) (W.val : Set V) :=
   (rfl)
 
-/-- The greedy space `V_n = span {g₀, …, g_(n-1)}` of a sequence `g`. -/
+/-- The greedy space $`V_n = \operatorname{span}\{g_0, \ldots, g_{n-1}\}` of a sequence {lean}`g`.
+-/
 def greedySpace (g : ℕ → V) (n : ℕ) : Submodule ℝ V :=
   Submodule.span ℝ (g '' Iio n)
 
-/-- The defining formula of `TauCeti.greedySpace`. -/
+/-- The defining formula of {name}`TauCeti.greedySpace`. -/
 theorem greedySpace_def (g : ℕ → V) (n : ℕ) :
     greedySpace g n = Submodule.span ℝ (g '' Iio n) :=
   (rfl)
 
-/-- The greedy error `σ_n(K) = sup_{f ∈ K} dist(f, V_n)` of a sequence `g`. It is meant for
-compact `K`; for an unbounded `K` the real supremum may take the junk value `0`. -/
+/-- The greedy error $`\sigma_n(K) = \sup_{f \in K} \operatorname{dist}(f, V_n)` of a sequence
+{lean}`g`. It is meant for compact {lean}`K`; for an unbounded {lean}`K` the real supremum may take
+the junk value $`0`. -/
 def greedyError (K : Set V) (g : ℕ → V) (n : ℕ) : ℝ :=
   ⨆ f : K, infDist (f : V) (greedySpace g n : Set V)
 
-/-- The defining formula of `TauCeti.greedyError`. -/
+/-- The defining formula of {name}`TauCeti.greedyError`. -/
 theorem greedyError_def (K : Set V) (g : ℕ → V) (n : ℕ) :
     greedyError K g n = ⨆ f : K, infDist (f : V) (greedySpace g n : Set V) :=
   (rfl)
 
-/-- `g` is a **weak greedy sequence** for `K` with constant `γ`: each `g n` lies in `K` and is at
-distance at least `γ σ_n(K)` from the greedy space `V_n`. -/
+/-- {lean}`g` is a *weak greedy sequence* for {lean}`K` with constant {lean}`γ`: each $`g(n)` lies
+in {lean}`K` and is at distance at least $`\gamma \sigma_n(K)` from the greedy space $`V_n`. -/
 def IsWeakGreedy (K : Set V) (γ : ℝ) (g : ℕ → V) : Prop :=
   ∀ n, g n ∈ K ∧ γ * greedyError K g n ≤ infDist (g n) (greedySpace g n : Set V)
 
@@ -110,8 +118,8 @@ theorem isWeakGreedy_iff {K : Set V} {γ : ℝ} {g : ℕ → V} :
 private instance (n : ℕ) : Inhabited {W : Submodule ℝ V // Module.rank ℝ W ≤ n} :=
   ⟨⟨⊥, by simp⟩⟩
 
-/-- The worst-case distances from `K` to the subspaces of rank at most `n` are bounded below
-by `0`. -/
+/-- The worst-case distances from {lean}`K` to the subspaces of rank at most {lean}`n` are bounded
+below by $`0`. -/
 private theorem bddBelow_range_iSup_infDist (K : Set V) (n : ℕ) :
     BddBelow (range fun W : {W : Submodule ℝ V // Module.rank ℝ W ≤ n} ↦
       ⨆ v : K, infDist (v : V) (W.val : Set V)) :=
@@ -122,7 +130,7 @@ theorem kolmogorovWidth_nonneg (K : Set V) (n : ℕ) : 0 ≤ kolmogorovWidth K n
   Real.iInf_nonneg fun _ ↦ Real.iSup_nonneg fun _ ↦ infDist_nonneg
 
 /-- The Kolmogorov width is at most the worst-case distance to any subspace of rank at most
-`n`. -/
+{lean}`n`. -/
 theorem kolmogorovWidth_le {K : Set V} {n : ℕ} {W : Submodule ℝ V} (hW : Module.rank ℝ W ≤ n) :
     kolmogorovWidth K n ≤ ⨆ v : K, infDist (v : V) (W : Set V) :=
   ciInf_le (bddBelow_range_iSup_infDist K n) ⟨W, hW⟩
@@ -133,27 +141,27 @@ theorem le_kolmogorovWidth {K : Set V} {n : ℕ} {c : ℝ}
       c ≤ ⨆ v : K, infDist (v : V) (W : Set V)) : c ≤ kolmogorovWidth K n :=
   le_ciInf fun W ↦ h W.val W.prop
 
-/-- If the width is less than `c`, some admissible subspace has worst-case distance less than
-`c`. -/
+/-- If the width is less than {lean}`c`, some admissible subspace has worst-case distance less than
+{lean}`c`. -/
 theorem exists_lt_of_kolmogorovWidth_lt {K : Set V} {n : ℕ} {c : ℝ}
     (h : kolmogorovWidth K n < c) :
     ∃ W : Submodule ℝ V, Module.rank ℝ W ≤ n ∧ ⨆ v : K, infDist (v : V) (W : Set V) < c := by
   obtain ⟨W, hW⟩ := exists_lt_of_ciInf_lt h
   exact ⟨W.val, W.prop, hW⟩
 
-/-- If the width of a bounded set `K` is less than `c`, some subspace of rank at most `n` is
-within distance less than `c` of every point of `K`. -/
+/-- If the width of a bounded set {lean}`K` is less than {lean}`c`, some subspace of rank at most
+{lean}`n` is within distance less than {lean}`c` of every point of {lean}`K`. -/
 theorem exists_forall_infDist_lt_of_kolmogorovWidth_lt {K : Set V} (hK : Bornology.IsBounded K)
     {n : ℕ} {c : ℝ} (h : kolmogorovWidth K n < c) :
     ∃ W : Submodule ℝ V, Module.rank ℝ W ≤ n ∧ ∀ v ∈ K, infDist v (W : Set V) < c := by
   obtain ⟨W, hW, hc⟩ := exists_lt_of_kolmogorovWidth_lt h
   exact ⟨W, hW, fun v hv ↦ (hK.infDist_le_iSup_infDist hv W).trans_lt hc⟩
 
-/-- The Kolmogorov widths are nonincreasing in `n`. -/
+/-- The Kolmogorov widths are nonincreasing in $`n`. -/
 theorem antitone_kolmogorovWidth (K : Set V) : Antitone (kolmogorovWidth K) := fun _ _ hmn ↦
   le_kolmogorovWidth fun _ hW ↦ kolmogorovWidth_le (hW.trans (by exact_mod_cast hmn))
 
-/-- The `0`-width of `K` is the supremum of the norms on `K`. -/
+/-- The $`0`-width of {lean}`K` is the supremum of the norms on {lean}`K`. -/
 theorem kolmogorovWidth_zero (K : Set V) : kolmogorovWidth K 0 = ⨆ v : K, ‖(v : V)‖ := by
   have hW (W : {W : Submodule ℝ V // Module.rank ℝ W ≤ (0 : ℕ)}) : W.val = ⊥ :=
     Submodule.rank_eq_zero.1 (by simpa using W.prop)
@@ -162,7 +170,7 @@ theorem kolmogorovWidth_zero (K : Set V) : kolmogorovWidth K 0 = ⨆ v : K, ‖(
   rw [kolmogorovWidth_def, ciInf_unique]
   simp [hW]
 
-/-- For totally bounded `K`, the Kolmogorov widths tend to `0`. -/
+/-- For totally bounded {lean}`K`, the Kolmogorov widths tend to $`0`. -/
 theorem tendsto_kolmogorovWidth {K : Set V} (hK : TotallyBounded K) :
     Tendsto (kolmogorovWidth K) atTop (𝓝 0) := by
   refine Metric.tendsto_atTop.2 fun ε hε ↦ ?_
@@ -177,8 +185,8 @@ theorem tendsto_kolmogorovWidth {K : Set V} (hK : TotallyBounded K) :
   exact (infDist_le_dist_of_mem (Submodule.subset_span (ht.mem_toFinset.2 hc))).trans
     (mem_ball.1 hvc).le
 
-/-- **Elementary properties of the Kolmogorov widths.** For compact `K` the widths are
-nonnegative and nonincreasing, `d_0(K)` is the largest norm on `K`, and `d_n(K) → 0`. -/
+/-- *Elementary properties of the Kolmogorov widths.* For compact {lean}`K` the widths are
+nonnegative and nonincreasing, $`d_0(K)` is the largest norm on {lean}`K`, and $`d_n(K) \to 0`. -/
 theorem kolmogorovWidth_spec {K : Set V} (hK : IsCompact K) :
     (∀ n, 0 ≤ kolmogorovWidth K n) ∧ Antitone (kolmogorovWidth K) ∧
       kolmogorovWidth K 0 = ⨆ v : K, ‖(v : V)‖ ∧
@@ -188,32 +196,32 @@ theorem kolmogorovWidth_spec {K : Set V} (hK : IsCompact K) :
 
 /-! ### Greedy spaces and greedy errors -/
 
-/-- Each of the first `n` terms of `g` belongs to the greedy space `V_n`. -/
+/-- Each of the first {lean}`n` terms of {lean}`g` belongs to the greedy space $`V_n`. -/
 theorem mem_greedySpace_of_lt {g : ℕ → V} {k n : ℕ} (h : k < n) :
     g k ∈ greedySpace g n :=
   Submodule.subset_span (mem_image_of_mem g h)
 
-/-- A greedy space is contained in `W` exactly when its generators belong to `W`. -/
+/-- A greedy space is contained in {lean}`W` exactly when its generators belong to {lean}`W`. -/
 @[simp]
 theorem greedySpace_le_iff {g : ℕ → V} {n : ℕ} {W : Submodule ℝ V} :
     greedySpace g n ≤ W ↔ ∀ k < n, g k ∈ W := by
   simp [greedySpace_def, Submodule.span_le, Set.subset_def]
 
-/-- The greedy spaces increase with `n`. -/
+/-- The greedy spaces increase with $`n`. -/
 theorem monotone_greedySpace (g : ℕ → V) : Monotone (greedySpace g) := fun _ _ hmn ↦
   Submodule.span_mono (image_mono (Iio_subset_Iio hmn))
 
-/-- The greedy space `V_0` is the zero subspace. -/
+/-- The greedy space $`V_0` is the zero subspace. -/
 @[simp]
 theorem greedySpace_zero (g : ℕ → V) : greedySpace g 0 = ⊥ := by
   simp [greedySpace_def]
 
-/-- The greedy space `V_(n+1)` is `V_n` with `g n` adjoined. -/
+/-- The greedy space $`V_{n+1}` is $`V_n` with {lean}`g n` adjoined. -/
 theorem greedySpace_succ (g : ℕ → V) (n : ℕ) :
     greedySpace g (n + 1) = greedySpace g n ⊔ Submodule.span ℝ {g n} := by
   rw [greedySpace_def, greedySpace_def, Submodule.span_image_Iio_succ]
 
-/-- The greedy space `V_n` has rank at most `n`. -/
+/-- The greedy space $`V_n` has rank at most {lean}`n`. -/
 theorem rank_greedySpace_le (g : ℕ → V) (n : ℕ) : Module.rank ℝ (greedySpace g n) ≤ n := by
   rw [greedySpace_def]
   exact Submodule.rank_span_image_Iio_le g n
@@ -238,7 +246,7 @@ theorem greedyError_le {K : Set V} {g : ℕ → V} {n : ℕ} {c : ℝ} (hc : 0 �
     (h : ∀ v ∈ K, infDist v (greedySpace g n : Set V) ≤ c) : greedyError K g n ≤ c :=
   Real.iSup_le (fun v ↦ h v v.prop) hc
 
-/-- For bounded `K`, the greedy errors are nonincreasing in `n`. -/
+/-- For bounded {lean}`K`, the greedy errors are nonincreasing in $`n`. -/
 theorem antitone_greedyError {K : Set V} (hK : Bornology.IsBounded K) (g : ℕ → V) :
     Antitone (greedyError K g) := by
   intro m n hmn
@@ -246,9 +254,9 @@ theorem antitone_greedyError {K : Set V} (hK : Bornology.IsBounded K) (g : ℕ �
   exact (infDist_le_infDist_of_subset (monotone_greedySpace g hmn)
     ⟨0, Submodule.zero_mem _⟩).trans (infDist_le_greedyError hK hv g m)
 
-/-- For bounded `K`, `(σ_(N+k)²)^k ≤ ∏_{i=1}^k σ_(N+i)²`: the `k`-th power of the last
-squared greedy error is at most the product of the block. Combined with the product inequality,
-this gives an upper bound on `σ_(N+k)`. -/
+/-- For bounded {lean}`K`, $`(\sigma_{N+k}^2)^k \le \prod_{i=1}^k \sigma_{N+i}^2`: the {lean}`k`-th
+power of the last squared greedy error is at most the product of the block. Combined with the
+product inequality, this gives an upper bound on $`\sigma_{N+k}`. -/
 theorem greedyError_sq_pow_le_prod {K : Set V} (hK : Bornology.IsBounded K) (g : ℕ → V)
     (N k : ℕ) :
     (greedyError K g (N + k) ^ 2) ^ k ≤
@@ -259,12 +267,12 @@ theorem greedyError_sq_pow_le_prod {K : Set V} (hK : Bornology.IsBounded K) (g :
       pow_le_pow_left₀ (greedyError_nonneg K g (N + k))
         (antitone_greedyError hK g (Nat.add_le_add_left (Finset.mem_Icc.1 hi).2 N)) 2
 
-/-- The `0`-th greedy error is the `0`-width. -/
+/-- The $`0`-th greedy error is the $`0`-width. -/
 @[simp]
 theorem greedyError_zero (K : Set V) (g : ℕ → V) : greedyError K g 0 = kolmogorovWidth K 0 := by
   simp [greedyError_def, kolmogorovWidth_zero, Submodule.bot_coe]
 
-/-- For bounded `K`, every greedy error is at most `σ_0 = d_0(K)`. -/
+/-- For bounded {lean}`K`, every greedy error is at most $`\sigma_0 = d_0(K)`. -/
 theorem greedyError_le_kolmogorovWidth_zero {K : Set V} (hK : Bornology.IsBounded K) (g : ℕ → V)
     (n : ℕ) : greedyError K g n ≤ kolmogorovWidth K 0 :=
   (antitone_greedyError hK g (Nat.zero_le n)).trans (greedyError_zero K g).le
@@ -274,15 +282,15 @@ theorem kolmogorovWidth_le_greedyError (K : Set V) (g : ℕ → V) (n : ℕ) :
     kolmogorovWidth K n ≤ greedyError K g n :=
   kolmogorovWidth_le (rank_greedySpace_le g n)
 
-/-- For compact `K` and any sequence `g`, the greedy errors are nonincreasing, start at the
-`0`-width `d_0(K)`, and dominate the Kolmogorov widths. -/
+/-- For compact {lean}`K` and any sequence {lean}`g`, the greedy errors are nonincreasing, start at
+the $`0`-width $`d_0(K)`, and dominate the Kolmogorov widths. -/
 theorem greedyError_spec {K : Set V} (hK : IsCompact K) (g : ℕ → V) :
     Antitone (greedyError K g) ∧ greedyError K g 0 = kolmogorovWidth K 0 ∧
       ∀ n, kolmogorovWidth K n ≤ greedyError K g n :=
   ⟨antitone_greedyError hK.isBounded g, greedyError_zero K g, kolmogorovWidth_le_greedyError K g⟩
 
-/-- **Existence of weak greedy sequences.** For a nonempty compact `K` and `γ ≤ 1` there is a weak
-greedy sequence with constant `γ`. -/
+/-- *Existence of weak greedy sequences.* For a nonempty compact {lean}`K` and $`\gamma \le 1` there
+is a weak greedy sequence with constant {lean}`γ`. -/
 theorem exists_isWeakGreedy {K : Set V} (hK : IsCompact K) (hne : K.Nonempty) {γ : ℝ}
     (hγ1 : γ ≤ 1) : ∃ g : ℕ → V, IsWeakGreedy K γ g := by
   have hmax (W : Submodule ℝ V) :=
@@ -301,9 +309,9 @@ theorem exists_isWeakGreedy {K : Set V} (hK : IsCompact K) (hne : K.Nonempty) {�
   rw [hW]
   exact (mul_le_of_le_one_left (greedyError_nonneg _ _ n) hγ1).trans hσ
 
-/-- A weak greedy sequence with constant `γ > 1` has vanishing errors: the greedy element `g n` lies
-in `K`, so its distance to the greedy space is at most `σ_n`. (Where those distances are unbounded,
-`σ_n` is the junk value `0` of an unbounded real supremum.) -/
+/-- A weak greedy sequence with constant $`\gamma > 1` has vanishing errors: the greedy element
+{lean}`g n` lies in {lean}`K`, so its distance to the greedy space is at most $`\sigma_n`. (Where
+those distances are unbounded, $`\sigma_n` is the junk value $`0` of an unbounded real supremum.) -/
 theorem IsWeakGreedy.greedyError_eq_zero {K : Set V} {γ : ℝ} (hγ : 1 < γ) {g : ℕ → V}
     (hg : IsWeakGreedy K γ g) (n : ℕ) : greedyError K g n = 0 := by
   rw [greedyError_def]

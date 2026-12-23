@@ -9,32 +9,37 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import TauCeti.Analysis.BoundedVariation.Weighted.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure map of the canonical Gaussian model clusters
 
-On the tangent space `simplexTangent (Fin q)` of the probability simplex, with its standard
-Gaussian measure `γ`, the **measure map** `Ψ(x) = γ(x + Ω^m)` (`TauCeti.modelMeasureMap`) sends
-an apex `x` to the vector of Gaussian measures of the translated model cells
-`x + Ω^m_i = {z | (z - x)_i > (z - x)_j for all j ≠ i}` (`TauCeti.translatedModelCell`).
+On the tangent space {forward_lean (ns := TauCeti)}`simplexTangent (Fin q)` of the probability
+simplex, with its standard Gaussian measure $`\gamma`, the *measure map*
+$`\Psi(x) = \gamma(x + \Omega^m)` ({forward}`TauCeti.modelMeasureMap`) sends an apex $`x` to the
+vector of Gaussian measures of the translated model cells
+$`x + \Omega^m_i = \{z \mid (z - x)_i > (z - x)_j \text{ for all } j \ne i\}`
+({name}`TauCeti.translatedModelCell`).
 
 This file proves the elementary half of Milman–Neeman's Lemma 2.1:
 
-* every coordinate of `Ψ(x)` is positive, since each cell is a nonempty open set and `γ` has full
-  support (`TauCeti.modelMeasureMap_pos`), and for `0 < q` the coordinates add up to `1`, since
-  the cells cover the space up to a null set (`TauCeti.sum_modelMeasureMap`): `Ψ` takes values
-  in the open simplex;
-* `Ψ` is injective (`TauCeti.modelMeasureMap_injective`). Given `y ≠ x`, take `i` maximizing the
-  coordinate `(y - x)_i`. Then `y + Ω^m_i ⊆ x + Ω^m_i`
-  (`TauCeti.translatedModelCell_subset_of_forall_le`), and the difference contains a nonempty open
-  set, so `Ψ_i(y) < Ψ_i(x)` (`TauCeti.modelMeasureMap_lt_of_forall_le`). The argument covers ties,
-  where the maximal coordinate of `y − x` is attained more than once.
+* every coordinate of $`\Psi(x)` is positive, since each cell is a nonempty open set and $`\gamma`
+  has full support ({forward}`TauCeti.modelMeasureMap_pos`), and for $`0 < q` the coordinates add up
+  to $`1`, since the cells cover the space up to a null set
+  ({forward}`TauCeti.sum_modelMeasureMap`): $`\Psi` takes values in the open simplex;
+* $`\Psi` is injective ({forward}`TauCeti.modelMeasureMap_injective`). Given $`y \ne x`, take $`i`
+  maximizing the coordinate $`(y - x)_i`. Then $`y + \Omega^m_i \subseteq x + \Omega^m_i`
+  ({name}`TauCeti.translatedModelCell_subset_of_forall_le`), and the difference contains a nonempty
+  open set, so $`\Psi_i(y) < \Psi_i(x)` ({forward}`TauCeti.modelMeasureMap_lt_of_forall_le`). The
+  argument covers ties, where the maximal coordinate of $`y - x` is attained more than once.
 
-Smoothness, the derivative `−L_{A^m(x)}/√2` and the image of `Ψ` are not proved here.
+Smoothness, the derivative $`-L_{A^m(x)}/\sqrt{2}` and the image of $`\Psi` are not proved here.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*,
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_,
   Ann. of Math. (2022), Lemma 2.1.
 -/
 
@@ -47,8 +52,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The **measure map** `Ψ(x) = γ(x + Ω^m)` of the canonical model clusters: the vector of
-standard Gaussian measures of the model cells with apex `x`. -/
+/-- The *measure map* $`\Psi(x) = \gamma(x + \Omega^m)` of the canonical model clusters: the vector
+of standard Gaussian measures of the model cells with apex {lean}`x`. -/
 def modelMeasureMap (q : ℕ) (x : simplexTangent (Fin q)) : EuclideanSpace ℝ (Fin q) :=
   WithLp.toLp 2 fun i => (stdGaussian (simplexTangent (Fin q)) (translatedModelCell x i)).toReal
 
@@ -59,16 +64,16 @@ theorem modelMeasureMap_apply (q : ℕ) (x : simplexTangent (Fin q)) (i : Fin q)
       (stdGaussian (simplexTangent (Fin q)) (translatedModelCell x i)).toReal :=
   (rfl)
 
-/-- **The measure map takes positive values.** -/
+/-- *The measure map takes positive values.* -/
 theorem modelMeasureMap_pos {q : ℕ} (x : simplexTangent (Fin q)) (i : Fin q) :
     0 < modelMeasureMap q x i := by
   rw [modelMeasureMap_apply]
   exact ENNReal.toReal_pos ((isOpen_translatedModelCell x i).measure_ne_zero _
     (nonempty_translatedModelCell x i)) (measure_ne_top _ _)
 
-/-- **The coordinates of the measure map add up to `1`.** For `2 ≤ q` the model cells with apex
-`x` form a Gaussian cluster, so their standard Gaussian measures add up to `1`; for `q = 1` the
-only cell is the whole space. -/
+/-- *The coordinates of the measure map add up to $`1`.* For $`2 \le q` the model cells with apex
+{lean}`x` form a Gaussian cluster, so their standard Gaussian measures add up to $`1`; for $`q = 1`
+the only cell is the whole space. -/
 theorem sum_modelMeasureMap {q : ℕ} (hq : 0 < q) (x : simplexTangent (Fin q)) :
     ∑ i, modelMeasureMap q x i = 1 := by
   obtain rfl | hq := (Nat.one_le_iff_ne_zero.2 hq.ne').eq_or_lt
@@ -82,11 +87,11 @@ theorem sum_modelMeasureMap {q : ℕ} (hq : 0 < q) (x : simplexTangent (Fin q)) 
   simp only [modelMeasureMap_apply]
   rw [← ENNReal.toReal_sum fun i _ => measure_ne_top _ _, h, ENNReal.toReal_one]
 
-/-- **The measure map decreases strictly in the maximal direction.** If `y ≠ x` and the `i`-th
-coordinate of `y - x` is maximal, then `Ψ_i(y) < Ψ_i(x)`: the cell `y + Ω^m_i` lies in
-`x + Ω^m_i`, and the difference contains the nonempty open set of points of `x + Ω^m_i` whose
-`j`-th coordinate relative to `y` exceeds the `i`-th, for a label `j` with
-`(y - x)_j < (y - x)_i`. -/
+/-- *The measure map decreases strictly in the maximal direction.* If $`y \ne x` and the
+{lean}`i`-th coordinate of $`y - x` is maximal, then $`\Psi_i(y) < \Psi_i(x)`: the cell
+$`y + \Omega^m_i` lies in $`x + \Omega^m_i`, and the difference contains the nonempty open set of
+points of $`x + \Omega^m_i` whose $`j`-th coordinate relative to {lean}`y` exceeds the {lean}`i`-th,
+for a label $`j` with $`(y - x)_j < (y - x)_i`. -/
 theorem modelMeasureMap_lt_of_forall_le {q : ℕ} {x y : simplexTangent (Fin q)} (hxy : y ≠ x)
     {i : Fin q} (hi : ∀ j, (y - x).val j ≤ (y - x).val i) :
     modelMeasureMap q y i < modelMeasureMap q x i := by
@@ -132,8 +137,8 @@ theorem modelMeasureMap_lt_of_forall_le {q : ℕ} {x y : simplexTangent (Fin q)}
   rw [modelMeasureMap_apply, modelMeasureMap_apply]
   exact (ENNReal.toReal_lt_toReal (measure_ne_top _ _) (measure_ne_top _ _)).2 hlt
 
-/-- **The measure map is injective.** Given `y ≠ x`, a label `i` maximizing `(y - x)_i` gives
-`Ψ_i(y) < Ψ_i(x)` (`TauCeti.modelMeasureMap_lt_of_forall_le`). -/
+/-- *The measure map is injective.* Given $`y \ne x`, a label $`i` maximizing $`(y - x)_i` gives
+$`\Psi_i(y) < \Psi_i(x)` ({name}`TauCeti.modelMeasureMap_lt_of_forall_le`). -/
 theorem modelMeasureMap_injective (q : ℕ) : Function.Injective (modelMeasureMap q) := by
   intro x y hxy
   by_contra hne

@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.BoundedVariation.Weighted.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clusters for a weighted measure
 
-Let `E` be a finite-dimensional real inner product space and `W : E → ℝ` a weight, with measure
-`μ = e^{−W} · volume` (`TauCeti.weightedMeasure`). For `q ≥ 1`, a **`q`-cluster**
-(`TauCeti.Cluster W q`) is a `q`-tuple `(Ω_1, …, Ω_q)` of Lebesgue-measurable cells that are
-pairwise disjoint, cover `E` up to a `volume`-null set, and have finite weighted perimeter. Cells
-may be empty or disconnected. Its **total perimeter** is `P_μ(Ω) = ½ Σᵢ P_μ(Ω_i)`
-(`TauCeti.Cluster.perimeter`), each interface being counted once. The measure of a union of
-cells is the sum of their measures (`TauCeti.Cluster.weightedMeasure_biUnion_cell`), so when
-`μ(E) = 1` the measures of the cells form a point of the probability simplex
-(`TauCeti.Cluster.sum_weightedMeasure_cell`).
+Let $`E` be a finite-dimensional real inner product space and $`W : E \to \mathbb{R}` a weight, with
+measure $`\mu = e^{-W} \cdot \operatorname{volume}` ({name}`TauCeti.weightedMeasure`). For
+$`q \ge 1`, a *$`q`-cluster* ({forward}`TauCeti.Cluster` W q) is a $`q`-tuple
+$`(\Omega_1, \ldots, \Omega_q)` of Lebesgue-measurable cells that are pairwise disjoint, cover $`E`
+up to a {name (full := MeasureTheory.MeasureSpace.volume)}`volume`-null set, and have finite
+weighted perimeter. Cells may be empty or disconnected. Its *total perimeter* is
+$`P_{\mu}(\Omega) = \frac{1}{2} \sum_i P_{\mu}(\Omega_i)` ({forward}`TauCeti.Cluster.perimeter`),
+each interface being counted once. The measure of a union of cells is the sum of their measures
+({forward}`TauCeti.Cluster.weightedMeasure_biUnion_cell`), so when $`\mu(E) = 1` the measures of the
+cells form a point of the probability simplex ({forward}`TauCeti.Cluster.sum_weightedMeasure_cell`).
 Two clusters are equivalent when corresponding cells agree up to null sets
-(`TauCeti.Cluster.IsEquivalent`). Conversely, for an almost everywhere measurable weight whose
-measure `μ` is finite, Lebesgue-measurable sets of finite weighted perimeter that pairwise meet in
-null sets and whose measures add up to `μ(E)` agree up to null sets with the cells of a cluster
-(`TauCeti.exists_cluster_ae_eq`).
+({forward}`TauCeti.Cluster.IsEquivalent`). Conversely, for an almost everywhere measurable weight
+whose measure $`\mu` is finite, Lebesgue-measurable sets of finite weighted perimeter that pairwise
+meet in null sets and whose measures add up to $`\mu(E)` agree up to null sets with the cells of a
+cluster ({forward}`TauCeti.exists_cluster_ae_eq`).
 
 * Equivalent clusters have the same total perimeter and the same cell measures.
-* Permuting the cells gives a cluster with the same total perimeter (`TauCeti.Cluster.permute`).
-* For a `C¹` weight, grouping the cells along a map `f : Fin q → Fin p` gives a `p`-cluster whose
-  total perimeter is at most that of the original one (`TauCeti.Cluster.coarsen`,
-  `TauCeti.Cluster.perimeter_coarsen_le`), by subadditivity of the weighted perimeter over disjoint
-  unions (`TauCeti.weightedPerimeter_biUnion_le`). Merging two
-  cells of a `q`-cluster into a `(q − 1)`-cluster is the case of a map identifying two indices.
-* There are no `0`-clusters; up to equivalence, the only `1`-cluster is `(E)`, of total perimeter
-  `0` for a `C¹` weight; and for a `C¹` weight a `2`-cluster has total perimeter
-  `P_μ(Ω_1) = P_μ(Ω_2)`, by complement invariance.
-* A linear isometry equivalence carries clusters for `W` to clusters for the transported weight
-  with the same total perimeter (`TauCeti.Cluster.map`); the Gaussian weight is invariant, so
-  this carries Gaussian clusters to Gaussian clusters
-  (`Ω.map e (LinearIsometryEquiv.gaussianWeight_comp e)`).
+* Permuting the cells gives a cluster with the same total perimeter
+  ({forward}`TauCeti.Cluster.permute`).
+* For a $`C^1` weight, grouping the cells along a map {forward_lean}`f : Fin q → Fin p` gives a
+  $`p`-cluster whose total perimeter is at most that of the original one
+  ({forward}`TauCeti.Cluster.coarsen`, {forward}`TauCeti.Cluster.perimeter_coarsen_le`), by
+  subadditivity of the weighted perimeter over disjoint unions
+  ({name}`TauCeti.weightedPerimeter_biUnion_le`). Merging two cells of a $`q`-cluster into a
+  $`(q - 1)`-cluster is the case of a map identifying two indices.
+* There are no $`0`-clusters; up to equivalence, the only $`1`-cluster is $`(E)`, of total perimeter
+  $`0` for a $`C^1` weight; and for a $`C^1` weight a $`2`-cluster has total perimeter
+  $`P_{\mu}(\Omega_1) = P_{\mu}(\Omega_2)`, by complement invariance.
+* A linear isometry equivalence carries clusters for $`W` to clusters for the transported weight
+  with the same total perimeter ({forward}`TauCeti.Cluster.map`); the Gaussian weight is invariant,
+  so this carries Gaussian clusters to Gaussian clusters ({forward}`TauCeti.Cluster.map` applied to
+  Ω, e and {name}`LinearIsometryEquiv.gaussianWeight_comp` e).
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Sections 1 and 3.
 -/
 
@@ -58,29 +64,30 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- A **`q`-cluster** for the weight `W`: `q` Lebesgue-measurable cells, pairwise disjoint,
-covering `E` up to a `volume`-null set (for an almost everywhere measurable weight, equivalently up
-to a null set for `e^{−W} · volume`, by `TauCeti.weightedMeasure_absolutelyContinuous` and
-`TauCeti.volume_absolutelyContinuous_weightedMeasure`), and each of finite weighted perimeter.
+/-- A *{lean}`q`-cluster* for the weight {lean}`W`: {lean}`q` Lebesgue-measurable cells, pairwise
+disjoint, covering {lean}`E` up to a {name}`volume`-null set (for an almost everywhere measurable
+weight, equivalently up to a null set for $`e^{-W} \cdot \operatorname{volume}`, by
+{name}`TauCeti.weightedMeasure_absolutelyContinuous` and
+{name}`TauCeti.volume_absolutelyContinuous_weightedMeasure`), and each of finite weighted perimeter.
 Cells may be empty or disconnected. -/
 @[ext]
 structure Cluster (W : E → ℝ) (q : ℕ) where
-  /-- The cells `Ω_1, …, Ω_q`. -/
+  /-- The cells $`\Omega_1, \ldots, \Omega_q`. -/
   cell : Fin q → Set E
   /-- Every cell is Lebesgue measurable. -/
   nullMeasurableSet_cell : ∀ i, NullMeasurableSet (cell i) volume
   /-- The cells are pairwise disjoint. -/
   pairwise_disjoint : Pairwise fun i j => Disjoint (cell i) (cell j)
-  /-- The cells cover `E` up to a null set. -/
+  /-- The cells cover {lean}`E` up to a null set. -/
   volume_compl_iUnion : volume (⋃ i, cell i)ᶜ = 0
   /-- Every cell has finite weighted perimeter. -/
   weightedPerimeter_lt_top : ∀ i, weightedPerimeter W ⊤ (cell i) < ⊤
 
 variable {W : E → ℝ} {p q : ℕ}
 
-/-- **A null modification of almost disjoint cells is a cluster.** For an almost everywhere
-measurable weight with finite measure, Lebesgue-measurable sets `t i` that pairwise meet in null
-sets, whose measures add up to `μ(E)` and which have finite weighted perimeters, agree up to null
+/-- *A null modification of almost disjoint cells is a cluster.* For an almost everywhere
+measurable weight with finite measure, Lebesgue-measurable sets $`t(i)` that pairwise meet in null
+sets, whose measures add up to $`\mu(E)` and which have finite weighted perimeters, agree up to null
 sets with the cells of a cluster. -/
 theorem exists_cluster_ae_eq (hW : AEMeasurable W volume)
     [IsFiniteMeasure (weightedMeasure W)] {t : Fin q → Set E}
@@ -108,8 +115,8 @@ theorem exists_cluster_ae_eq (hW : AEMeasurable W volume)
 
 namespace Cluster
 
-/-- The **total perimeter** `P_μ(Ω) = ½ Σᵢ P_μ(Ω_i)` of a cluster, each interface counted
-once. -/
+/-- The *total perimeter* $`P_{\mu}(\Omega) = \frac{1}{2} \sum_i P_{\mu}(\Omega_i)` of a cluster,
+each interface counted once. -/
 def perimeter (Ω : Cluster W q) : ℝ≥0∞ :=
   (∑ i, weightedPerimeter W ⊤ (Ω.cell i)) / 2
 
@@ -123,15 +130,16 @@ theorem perimeter_lt_top (Ω : Cluster W q) : Ω.perimeter < ⊤ :=
   ENNReal.div_lt_top (ENNReal.sum_ne_top.2 fun i _ => (Ω.weightedPerimeter_lt_top i).ne)
     two_ne_zero
 
-/-- The measure of a union of cells of a cluster for `μ = e^{−W} · volume` is the sum of their
-measures. -/
+/-- The measure of a union of cells of a cluster for $`\mu = e^{-W} \cdot \operatorname{volume}` is
+the sum of their measures. -/
 theorem weightedMeasure_biUnion_cell (Ω : Cluster W q) (t : Finset (Fin q)) :
     weightedMeasure W (⋃ i ∈ t, Ω.cell i) = ∑ i ∈ t, weightedMeasure W (Ω.cell i) :=
   measure_biUnion_finset₀ (fun _ _ _ _ hij => (Ω.pairwise_disjoint hij).aedisjoint)
     fun i _ => (Ω.nullMeasurableSet_cell i).mono_ac weightedMeasure_absolutelyContinuous
 
-/-- **The cell measures add up to `μ(E)`.** The measures of the cells of a cluster for
-`μ = e^{−W} · volume` add up to `μ(E)`, so they lie on the probability simplex when `μ(E) = 1`. -/
+/-- *The cell measures add up to $`\mu(E)`.* The measures of the cells of a cluster for
+$`\mu = e^{-W} \cdot \operatorname{volume}` add up to $`\mu(E)`, so they lie on the probability
+simplex when $`\mu(E) = 1`. -/
 theorem sum_weightedMeasure_cell (Ω : Cluster W q) :
     ∑ i, weightedMeasure W (Ω.cell i) = weightedMeasure W univ := by
   rw [← Ω.weightedMeasure_biUnion_cell Finset.univ]
@@ -149,13 +157,13 @@ theorem exists_weightedMeasure_cell_ne_zero (Ω : Cluster W q) (hW : AEMeasurabl
   exact Measure.measure_univ_ne_zero.2 (NeZero.ne (volume : Measure E))
     (volume_absolutelyContinuous_weightedMeasure hW hzero)
 
-/-- There are no `0`-clusters: the empty family does not cover `E`. -/
+/-- There are no $`0`-clusters: the empty family does not cover {lean}`E`. -/
 instance instIsEmptyZero : IsEmpty (Cluster W 0) :=
   ⟨fun Ω => NeZero.ne (volume : Measure E) (by simpa using Ω.volume_compl_iUnion)⟩
 
 /-! ### Equivalence -/
 
-/-- Two clusters are **equivalent** when corresponding cells agree up to null sets. -/
+/-- Two clusters are *equivalent* when corresponding cells agree up to null sets. -/
 def IsEquivalent (Ω Ω' : Cluster W q) : Prop :=
   ∀ i, Ω.cell i =ᵐ[volume] Ω'.cell i
 
@@ -204,7 +212,7 @@ theorem nullMeasurableSet_biUnion_cell (Ω : Cluster W q) (t : Finset (Fin q)) :
     NullMeasurableSet (⋃ i ∈ t, Ω.cell i) volume :=
   .biUnion (Finset.countable_toSet t) fun i _ => Ω.nullMeasurableSet_cell i
 
-/-- For a `C¹` weight, the weighted perimeter of a union of cells is at most the sum of their
+/-- For a $`C^1` weight, the weighted perimeter of a union of cells is at most the sum of their
 weighted perimeters. -/
 theorem weightedPerimeter_biUnion_cell_le (hW : ContDiff ℝ 1 W) (Ω : Cluster W q)
     (t : Finset (Fin q)) :
@@ -213,13 +221,13 @@ theorem weightedPerimeter_biUnion_cell_le (hW : ContDiff ℝ 1 W) (Ω : Cluster 
     (fun i _ => (Ω.nullMeasurableSet_cell i).mono Measure.restrict_le_self)
     fun _ _ _ _ hij => Ω.pairwise_disjoint hij
 
-/-- For a `C¹` weight, a union of cells of a cluster has finite weighted perimeter. -/
+/-- For a $`C^1` weight, a union of cells of a cluster has finite weighted perimeter. -/
 theorem weightedPerimeter_biUnion_cell_lt_top (hW : ContDiff ℝ 1 W) (Ω : Cluster W q)
     (t : Finset (Fin q)) : weightedPerimeter W ⊤ (⋃ i ∈ t, Ω.cell i) < ⊤ :=
   (Ω.weightedPerimeter_biUnion_cell_le hW t).trans_lt
     (ENNReal.sum_lt_top.2 fun i _ => Ω.weightedPerimeter_lt_top i)
 
-/-- The cluster with its cells permuted by `σ`: the `i`-th cell is `Ω_{σ i}`. -/
+/-- The cluster with its cells permuted by {lean}`σ`: the $`i`-th cell is $`\Omega_{\sigma i}`. -/
 def permute (Ω : Cluster W q) (σ : Equiv.Perm (Fin q)) : Cluster W q where
   cell i := Ω.cell (σ i)
   nullMeasurableSet_cell i := Ω.nullMeasurableSet_cell (σ i)
@@ -242,9 +250,9 @@ theorem perimeter_permute (Ω : Cluster W q) (σ : Equiv.Perm (Fin q)) :
   simp only [perimeter_def, permute_cell]
   rw [Equiv.sum_comp σ (fun i => weightedPerimeter W ⊤ (Ω.cell i))]
 
-/-- **Grouping cells.** For a `C¹` weight and a map `f : Fin q → Fin p`, the `p`-cluster whose
-`k`-th cell is the union of the cells `Ω_i` with `f i = k`. Merging two cells is the case of a map
-identifying two indices. -/
+/-- *Grouping cells.* For a $`C^1` weight and a map {lean}`f : Fin q → Fin p`, the {lean}`p`-cluster
+whose $`k`-th cell is the union of the cells $`\Omega_i` with $`f(i) = k`. Merging two cells is the
+case of a map identifying two indices. -/
 def coarsen (hW : ContDiff ℝ 1 W) (Ω : Cluster W q) (f : Fin q → Fin p) : Cluster W p where
   cell k := ⋃ i ∈ Finset.univ.filter (f · = k), Ω.cell i
   nullMeasurableSet_cell _ := Ω.nullMeasurableSet_biUnion_cell _
@@ -280,7 +288,7 @@ theorem perimeter_coarsen_le (hW : ContDiff ℝ 1 W) (Ω : Cluster W q) (f : Fin
 
 /-! ### One and two cells -/
 
-/-- For a `C¹` weight, the whole space is a `1`-cluster. -/
+/-- For a $`C^1` weight, the whole space is a $`1`-cluster. -/
 def univ (hW : ContDiff ℝ 1 W) : Cluster W 1 where
   cell _ := Set.univ
   nullMeasurableSet_cell _ := .univ
@@ -288,29 +296,29 @@ def univ (hW : ContDiff ℝ 1 W) : Cluster W 1 where
   volume_compl_iUnion := by rw [iUnion_const, compl_univ, measure_empty]
   weightedPerimeter_lt_top _ := by simp [weightedPerimeter_univ hW]
 
-/-- The cell of the whole-space `1`-cluster. -/
+/-- The cell of the whole-space $`1`-cluster. -/
 @[simp]
 theorem univ_cell (hW : ContDiff ℝ 1 W) (i : Fin 1) : (Cluster.univ hW).cell i = Set.univ :=
   (rfl)
 
-/-- The cell of a `1`-cluster is the whole space up to a null set. -/
+/-- The cell of a $`1`-cluster is the whole space up to a null set. -/
 theorem cell_ae_eq_univ (Ω : Cluster W 1) (i : Fin 1) : Ω.cell i =ᵐ[volume] Set.univ := by
   have h : (⋃ j, Ω.cell j) = Ω.cell i := by
     ext x
     simp [Fin.exists_fin_one, Subsingleton.elim i 0]
   exact ae_eq_univ.2 (h ▸ Ω.volume_compl_iUnion)
 
-/-- Up to equivalence, the only `1`-cluster is the whole space. -/
+/-- Up to equivalence, the only $`1`-cluster is the whole space. -/
 theorem isEquivalent_univ (hW : ContDiff ℝ 1 W) (Ω : Cluster W 1) :
     Ω.IsEquivalent (Cluster.univ hW) :=
   isEquivalent_iff.2 Ω.cell_ae_eq_univ
 
-/-- For a `C¹` weight, every `1`-cluster has total perimeter `0`. -/
+/-- For a $`C^1` weight, every $`1`-cluster has total perimeter $`0`. -/
 theorem perimeter_eq_zero_of_one (hW : ContDiff ℝ 1 W) (Ω : Cluster W 1) : Ω.perimeter = 0 := by
   rw [(Ω.isEquivalent_univ hW).perimeter_eq, perimeter_def]
   simp [weightedPerimeter_univ hW]
 
-/-- The second cell of a `2`-cluster is the complement of the first up to a null set. -/
+/-- The second cell of a $`2`-cluster is the complement of the first up to a null set. -/
 theorem cell_one_ae_eq_compl (Ω : Cluster W 2) : Ω.cell 1 =ᵐ[volume] (Ω.cell 0)ᶜ := by
   refine ae_eq_set.2 ⟨?_, ?_⟩
   · rw [sdiff_compl, (Ω.pairwise_disjoint (by decide : (1 : Fin 2) ≠ 0)).inter_eq, measure_empty]
@@ -318,13 +326,14 @@ theorem cell_one_ae_eq_compl (Ω : Cluster W 2) : Ω.cell 1 =ᵐ[volume] (Ω.cel
     simp only [mem_compl_iff, mem_iUnion, not_exists, Fin.forall_fin_two]
     exact ⟨hx.1, hx.2⟩
 
-/-- For a `C¹` weight, the two cells of a `2`-cluster have the same weighted perimeter. -/
+/-- For a $`C^1` weight, the two cells of a $`2`-cluster have the same weighted perimeter. -/
 theorem weightedPerimeter_cell_one (hW : ContDiff ℝ 1 W) (Ω : Cluster W 2) :
     weightedPerimeter W ⊤ (Ω.cell 1) = weightedPerimeter W ⊤ (Ω.cell 0) := by
   rw [weightedPerimeter_congr_ae (by simpa using Ω.cell_one_ae_eq_compl),
     weightedPerimeter_compl hW]
 
-/-- For a `C¹` weight, a `2`-cluster has total perimeter `P_μ(Ω_1) = P_μ(Ω_2)`. -/
+/-- For a $`C^1` weight, a $`2`-cluster has total perimeter
+$`P_{\mu}(\Omega_1) = P_{\mu}(\Omega_2)`. -/
 theorem perimeter_eq_weightedPerimeter_cell_zero (hW : ContDiff ℝ 1 W) (Ω : Cluster W 2) :
     Ω.perimeter = weightedPerimeter W ⊤ (Ω.cell 0) := by
   rw [perimeter_def, Fin.sum_univ_two, Ω.weightedPerimeter_cell_one hW, ← two_mul, mul_comm,
@@ -335,9 +344,11 @@ theorem perimeter_eq_weightedPerimeter_cell_zero (hW : ContDiff ℝ 1 W) (Ω : C
 variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E']
 
-/-- The image of a cluster for `W` under a linear isometry equivalence `e : E ≃ E'` is a cluster
-for the transported weight `W' = W ∘ e⁻¹`, given here through `W' ∘ e = W`. For the Gaussian
-weight, `Ω.map e e.gaussianWeight_comp` carries Gaussian clusters to Gaussian clusters. -/
+/-- The image of a cluster for {lean}`W` under a linear isometry equivalence $`e : E \simeq E'` is a
+cluster for the transported weight $`W' = W \circ e^{-1}`, given here through $`W' \circ e = W`. For
+the Gaussian weight, {forward}`TauCeti.Cluster.map` applied to Ω, e and
+{name}`LinearIsometryEquiv.gaussianWeight_comp` e carries Gaussian clusters to Gaussian clusters.
+-/
 def map (e : E ≃ₗᵢ[ℝ] E') {W' : E' → ℝ} (hW' : W' ∘ e = W) (Ω : Cluster W q) :
     Cluster W' q where
   cell i := e '' Ω.cell i

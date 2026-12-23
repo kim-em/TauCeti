@@ -17,65 +17,76 @@ import TauCeti.Analysis.BoundedVariation.EssentialBoundary
 import TauCeti.Analysis.BoundedVariation.ParallelVolume
 import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The surface area of a convex set
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2`, and write
-`Hⁿ⁻¹ = μHE[n - 1]` for the normalized `(n - 1)`-dimensional Euclidean Hausdorff measure. For a
-convex set `K ⊆ E` with nonempty interior, bounded or not, the perimeter of `K` is the Hausdorff
-measure of its topological frontier:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2`, and write
+$`H^{n-1} = \mu_{HE}[n - 1]` for the normalized $`(n - 1)`-dimensional Euclidean Hausdorff measure.
+For a convex set $`K \subseteq E` with nonempty interior, bounded or not, the perimeter of $`K` is
+the Hausdorff measure of its topological frontier:
 
-`P(K; Ω) = Hⁿ⁻¹(frontier K ∩ Ω)` for every open `Ω`, and `P(K) = Hⁿ⁻¹(frontier K)`
+$`P(K; \Omega) = H^{n-1}(\operatorname{frontier}(K) \cap \Omega)` for every open $`\Omega`, and
+$`P(K) = H^{n-1}(\operatorname{frontier}(K))`
 
-(`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_inter`,
-`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_of_two_le_finrank`). So the surface area of
-a convex set, defined measure-theoretically as its perimeter, agrees with the Hausdorff area of its
-boundary. For bounded `K` in any dimension, the global identity and the right derivative
-`Hⁿ⁻¹(frontier K)` of the outer parallel volume `volume (K + t • closedBall 0 1)` at `t = 0` are
-`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier` and
-`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`.
+({forward}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_inter`,
+{forward}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_of_two_le_finrank`). So the surface
+area of a convex set, defined measure-theoretically as its perimeter, agrees with the Hausdorff area
+of its boundary. For bounded $`K` in any dimension, the global identity and the right derivative
+$`H^{n-1}(\operatorname{frontier}(K))` of the outer parallel volume
+$`\operatorname{volume}(K + t \cdot \operatorname{closedBall}(0, 1))` at $`t = 0` are
+{name}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier` and
+{name (scope := "TauCeti.Geometry.Euclidean.Volume.SurfaceArea")}`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`.
 
-The nonempty interior is needed: a compact convex set `K` with empty interior lies in a
-hyperplane, so it is null and has perimeter zero, while its frontier is `K` itself, which may have
-positive `Hⁿ⁻¹`-measure, as for a segment in the plane. Its parallel volume then has right
-derivative `2 Hⁿ⁻¹(K)` when its affine span has dimension `n - 1`
-(`TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq`).
+The nonempty interior is needed: a compact convex set $`K` with empty interior lies in a hyperplane,
+so it is null and has perimeter zero, while its frontier is $`K` itself, which may have positive
+$`H^{n-1}`-measure, as for a segment in the plane. Its parallel volume then has right derivative
+$`2 H^{n-1}(K)` when its affine span has dimension $`n - 1`
+({name (scope := "TauCeti.Geometry.Euclidean.Volume.Parallel")}`TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq`).
 
 The proof combines three facts. Convex sets have locally finite perimeter
-(`Convex.exists_opens_totalVariationOn_indicator_ne_top`), so De Giorgi's theorem gives
-`P(K; Ω) = Hⁿ⁻¹(∂*K)` for the reduced boundary `∂*K` of `K` in `Ω`
-(`TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary`), and Federer's theorem says that
-`∂*K` and the part in `Ω` of the essential boundary `∂ᵉK` agree up to an `Hⁿ⁻¹`-null set
-(`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`). Finally, `K` has neither density zero
-nor density one at a point of its frontier, so `∂ᵉK = frontier K`
-(`Convex.essentialBoundary_eq_frontier`).
+({name}`Convex.exists_opens_totalVariationOn_indicator_ne_top`), so De Giorgi's theorem gives
+$`P(K; \Omega) = H^{n-1}(\partial^* K)` for the reduced boundary $`\partial\cdot K` of $`K` in
+$`\Omega` ({name}`TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary`), and Federer's
+theorem says that $`\partial\cdot K` and the part in $`\Omega` of the essential boundary
+$`\partial^e K` agree up to an $`H^{n-1}`-null set
+({name}`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`). Finally, $`K` has neither density
+zero nor density one at a point of its frontier, so $`\partial^e K = \operatorname{frontier}(K)`
+({name}`Convex.essentialBoundary_eq_frontier`).
 
 The same identification turns De Giorgi's Gauss–Green formula into the divergence theorem of a
-convex set with nonempty interior, `∫_K div φ = ∫_{frontier K ∩ Ω} ⟪φ, ν_K⟫ dHⁿ⁻¹` for `C¹` fields
-`φ` with compact support in `Ω`, an integral over the topological frontier against Hausdorff
-measure (`Convex.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`). Applied to a simplex,
+convex set with nonempty interior,
+$`\int_K \operatorname{div} \varphi = \int_{\operatorname{frontier}(K) \cap \Omega} \langle \varphi, \nu_K \rangle \, dH^{n-1}`
+for $`C^1` fields $`\varphi` with compact support in $`\Omega`, an integral over the topological
+frontier against Hausdorff measure
+({forward}`Convex.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`). Applied to a simplex,
 whose outer normal is constant on each facet, this is the divergence theorem behind integration by
 parts on the cells of a finite element mesh.
 
 ## Main results
 
-* `Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_inter`:
-  `P(K; Ω) = Hⁿ⁻¹(frontier K ∩ Ω)`.
-* `Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_of_two_le_finrank`:
-  `P(K) = Hⁿ⁻¹(frontier K)`, with `K` bounded or not.
-* `Convex.frontier_inter_ae_eq_reducedBoundary`: `Hⁿ⁻¹`-almost every frontier point is a
-  reduced-boundary point.
-* `Convex.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`: the divergence theorem
-  `∫_K div φ = ∫_{frontier K ∩ Ω} ⟪φ, ν_K⟫ dHⁿ⁻¹` for compactly supported `C¹` fields.
-* `Convex.integrableOn_frontier_inter_inner_outerNormal`: the flux density `⟪φ, ν_K⟫` of a
-  continuous compactly supported field is `Hⁿ⁻¹`-integrable on `frontier K ∩ Ω`.
+* {forward}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_inter`:
+  $`P(K; \Omega) = H^{n-1}(\operatorname{frontier}(K) \cap \Omega)`.
+* {forward}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_of_two_le_finrank`:
+  $`P(K) = H^{n-1}(\operatorname{frontier}(K))`, with $`K` bounded or not.
+* {forward}`Convex.frontier_inter_ae_eq_reducedBoundary`: $`H^{n-1}`-almost every frontier point is
+  a reduced-boundary point.
+* {forward}`Convex.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`: the divergence
+  theorem
+  $`\int_K \operatorname{div} \varphi = \int_{\operatorname{frontier}(K) \cap \Omega} \langle \varphi, \nu_K \rangle \, dH^{n-1}`
+  for compactly supported $`C^1` fields.
+* {forward}`Convex.integrableOn_frontier_inter_inner_outerNormal`: the flux density
+  $`\langle \varphi, \nu_K \rangle` of a continuous compactly supported field is
+  $`H^{n-1}`-integrable on $`\operatorname{frontier}(K) \cap \Omega`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Theorem 15.9 and Theorem 16.2.
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §5.8.
 -/
 
@@ -91,9 +102,10 @@ namespace Convex
 
 open TauCeti
 
-/-- **The perimeter of a convex set is the Hausdorff measure of its frontier.** In dimension
-`n ≥ 2`, a convex set `K` with nonempty interior has `P(K; Ω) = Hⁿ⁻¹(frontier K ∩ Ω)` in every
-open set `Ω`. No boundedness of `K` is needed. -/
+/-- *The perimeter of a convex set is the Hausdorff measure of its frontier.* In dimension
+$`n \ge 2`, a convex set {lean}`K` with nonempty interior has
+$`P(K; \Omega) = H^{n-1}(\operatorname{frontier}(K) \cap \Omega)` in every open set {lean}`Ω`. No
+boundedness of {lean}`K` is needed. -/
 theorem perimeter_eq_euclideanHausdorffMeasure_frontier_inter (hn : 2 ≤ finrank ℝ E)
     (hK : Convex ℝ K) (hKi : (interior K).Nonempty) (Ω : Opens E) :
     perimeter volume Ω K = μHE[finrank ℝ E - 1] (frontier K ∩ Ω) := by
@@ -104,9 +116,10 @@ theorem perimeter_eq_euclideanHausdorffMeasure_frontier_inter (hn : 2 ≤ finran
     ← measure_congr (essentialBoundary_inter_ae_eq_reducedBoundary hn hu hfin),
     hK.essentialBoundary_eq_frontier hKi]
 
-/-- **Almost every frontier point of a convex set is a reduced-boundary point.** In dimension
-`n ≥ 2`, for a convex set `K` with nonempty interior and every open `Ω`, the part in `Ω` of the
-frontier of `K` and the reduced boundary of `K` in `Ω` agree up to an `Hⁿ⁻¹`-null set. -/
+/-- *Almost every frontier point of a convex set is a reduced-boundary point.* In dimension
+$`n \ge 2`, for a convex set {lean}`K` with nonempty interior and every open {lean}`Ω`, the part in
+{lean}`Ω` of the frontier of {lean}`K` and the reduced boundary of {lean}`K` in {lean}`Ω` agree up
+to an $`H^{n-1}`-null set. -/
 theorem frontier_inter_ae_eq_reducedBoundary (hn : 2 ≤ finrank ℝ E) (hK : Convex ℝ K)
     (hKi : (interior K).Nonempty) (Ω : Opens E) :
     (frontier K ∩ Ω : Set E) =ᵐ[μHE[finrank ℝ E - 1]] reducedBoundary volume Ω K := by
@@ -115,13 +128,14 @@ theorem frontier_inter_ae_eq_reducedBoundary (hn : 2 ≤ finrank ℝ E) (hK : Co
       (hK.locallyIntegrableOn_indicator (μ := volume) Ω)
       (fun _ hC _ => hK.exists_opens_totalVariationOn_indicator_ne_top hC.isBounded)
 
-/-- **The divergence theorem on a convex set.** In dimension `n ≥ 2`, let `K` be a convex set with
-nonempty interior. For every `C¹` vector field `φ` with compact support in an open set `Ω`,
+/-- *The divergence theorem on a convex set.* In dimension $`n \ge 2`, let {lean}`K` be a convex set
+with nonempty interior. For every $`C^1` vector field {lean}`φ` with compact support in an open set
+{lean}`Ω`,
 
-`∫_K div φ = ∫_{frontier K ∩ Ω} ⟪φ, ν_K⟫ dHⁿ⁻¹`,
+$`\int_K \operatorname{div} \varphi = \int_{\operatorname{frontier}(K) \cap \Omega} \langle \varphi, \nu_K \rangle \, dH^{n-1}`,
 
-where `div φ = tr (Dφ)` and `ν_K` is the outer normal of `K` in `Ω`. No boundedness of `K` is
-needed. -/
+where $`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)` and $`\nu_K` is the outer normal
+of {lean}`K` in {lean}`Ω`. No boundedness of {lean}`K` is needed. -/
 theorem setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal (hn : 2 ≤ finrank ℝ E)
     (hK : Convex ℝ K) (hKi : (interior K).Nonempty) (Ω : Opens E) {φ : E → E}
     (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :
@@ -138,10 +152,11 @@ theorem setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal (hn : 2 ≤ fi
       hφ hc hs,
     setIntegral_congr_set (hK.frontier_inter_ae_eq_reducedBoundary hn hKi Ω).symm]
 
-/-- **The flux density is integrable on the frontier of a convex set.** In dimension `n ≥ 2`, let
-`K` be a convex set with nonempty interior. For every continuous vector field `φ` with compact
-support, the flux density `⟪φ, ν_K⟫` against the outer normal `ν_K` of `K` in an open set `Ω` is
-`Hⁿ⁻¹`-integrable on `frontier K ∩ Ω`. No boundedness of `K` is needed. -/
+/-- *The flux density is integrable on the frontier of a convex set.* In dimension $`n \ge 2`, let
+{lean}`K` be a convex set with nonempty interior. For every continuous vector field {lean}`φ` with
+compact support, the flux density $`\langle \varphi, \nu_K \rangle` against the outer normal
+$`\nu_K` of {lean}`K` in an open set {lean}`Ω` is $`H^{n-1}`-integrable on {lean}`frontier K ∩ Ω`.
+No boundedness of {lean}`K` is needed. -/
 theorem integrableOn_frontier_inter_inner_outerNormal (hn : 2 ≤ finrank ℝ E) (hK : Convex ℝ K)
     (hKi : (interior K).Nonempty) (Ω : Opens E) {φ : E → E} (hφ : Continuous φ)
     (hc : HasCompactSupport φ) :
@@ -168,10 +183,11 @@ theorem integrableOn_frontier_inter_inner_outerNormal (hn : 2 ≤ finrank ℝ E)
         _ ≤ M := hM x
   · rw [image_eq_zero_of_notMem_tsupport fun h => hx.2 ⟨hx.1, hr h⟩, inner_zero_left]
 
-/-- **The perimeter of a convex set is the Hausdorff measure of its frontier.** In dimension
-`n ≥ 2`, a convex set `K` with nonempty interior has `P(K) = Hⁿ⁻¹(frontier K)`: its surface area,
-defined as its perimeter, is the Hausdorff area of its boundary. No boundedness of `K` is needed;
-for unbounded `K` both sides may be infinite. -/
+/-- *The perimeter of a convex set is the Hausdorff measure of its frontier.* In dimension
+$`n \ge 2`, a convex set {lean}`K` with nonempty interior has
+$`P(K) = H^{n-1}(\operatorname{frontier}(K))`: its surface area, defined as its perimeter, is the
+Hausdorff area of its boundary. No boundedness of {lean}`K` is needed; for unbounded {lean}`K` both
+sides may be infinite. -/
 theorem perimeter_eq_euclideanHausdorffMeasure_frontier_of_two_le_finrank (hn : 2 ≤ finrank ℝ E)
     (hK : Convex ℝ K) (hKi : (interior K).Nonempty) :
     perimeter volume ⊤ K = μHE[finrank ℝ E - 1] (frontier K) := by

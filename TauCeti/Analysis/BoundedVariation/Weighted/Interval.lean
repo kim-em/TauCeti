@@ -10,6 +10,8 @@ import TauCeti.Analysis.BoundedVariation.Convex
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Analysis.BoundedVariation.OneDimensional.Interval
 
+set_option doc.verso true
+
 /-!
 # Weighted perimeter of an interval
 

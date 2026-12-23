@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.BoundedVariation.Coarea
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Scalar truncation and total variation
 
@@ -21,9 +23,9 @@ smoothness or excluding jumps. For finite variation, the discarded upper and low
 have variation tending to zero; symmetric bounded truncations therefore converge in the
 variation seminorm.
 
-All variations and perimeters are the variational quantities `TauCeti.totalVariationOn` and
-`TauCeti.perimeter` on an arbitrary open set, against an additive Haar measure. The proofs
-use the scalar coarea formula `TauCeti.totalVariationOn_eq_lintegral_perimeter`.
+All variations and perimeters are the variational quantities {name}`TauCeti.totalVariationOn` and
+{name}`TauCeti.perimeter` on an arbitrary open set, against an additive Haar measure. The proofs
+use the scalar coarea formula {name}`TauCeti.totalVariationOn_eq_lintegral_perimeter`.
 
 ## References
 
@@ -42,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {Ω : Opens E} {u : E → ℝ}
 
-/-- Truncating below at `a` retains the coarea integral over levels at least `a`. -/
+/-- Truncating below at {lean}`a` retains the coarea integral over levels at least {lean}`a`. -/
 theorem totalVariationOn_max_const_eq_lintegral_perimeter
     (hu : LocallyIntegrableOn u Ω μ) (a : ℝ) :
     totalVariationOn μ Ω (fun x => max (u x) a) =
@@ -62,7 +64,7 @@ theorem totalVariationOn_max_const_eq_lintegral_perimeter
     rw [hset, perimeter_univ]
     simp [ht]
 
-/-- Truncating above at `b` retains the coarea integral over levels below `b`. -/
+/-- Truncating above at {lean}`b` retains the coarea integral over levels below {lean}`b`. -/
 theorem totalVariationOn_min_const_eq_lintegral_perimeter
     (hu : LocallyIntegrableOn u Ω μ) (b : ℝ) :
     totalVariationOn μ Ω (fun x => min (u x) b) =
@@ -91,8 +93,8 @@ theorem totalVariationOn_min_const_add_max_const (hu : LocallyIntegrableOn u Ω 
     totalVariationOn_eq_lintegral_perimeter hu, ← compl_Iio]
   exact lintegral_add_compl _ measurableSet_Iio
 
-/-- Clipping to `[a,b]` retains precisely the coarea integral over `[a,b)`.
-If `b ≤ a`, both the clipped function's variation and this integral vanish. -/
+/-- Clipping to $`[a,b]` retains precisely the coarea integral over $`[a,b)`.
+If $`b \le a`, both the clipped function's variation and this integral vanish. -/
 theorem totalVariationOn_max_min_const_eq_lintegral_perimeter
     (hu : LocallyIntegrableOn u Ω μ) (a b : ℝ) :
     totalVariationOn μ Ω (fun x => max a (min (u x) b)) =

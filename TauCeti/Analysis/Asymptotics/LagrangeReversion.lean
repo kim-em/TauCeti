@@ -15,45 +15,50 @@ import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Analysis.Asymptotics.Expansion.PowerSeries
 import TauCeti.RingTheory.PowerSeries.Lagrange.Burmann
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrange's reversion formula (DLMF 2.2.7–2.2.8)
 
-Let `f(x) - x ∼ f₀ + f₁ x⁻¹ + f₂ x⁻² + ⋯` as `x → ∞`, and let `x(y)` solve `f(x(y)) = y` with
-`x(y) → ∞`. Then `y - x(y) ∼ F₀ + F₁ y⁻¹ + F₂ y⁻² + ⋯` as `y → ∞`, where `F₀ = f₀` and, for
-`s ≥ 1`, `s F_s` is the coefficient of `X^{s+1}` in `(1 + f₀ X + f₁ X² + ⋯)^s`, that is, the
-coefficient of `x⁻¹` in the expansion of `f(x)^s`.
+Let $`f(x) - x \sim f_0 + f_1 x^{-1} + f_2 x^{-2} + \cdots` as $`x \to \infty`, and let $`x(y)`
+solve $`f(x(y)) = y` with $`x(y) \to \infty`. Then
+$`y - x(y) \sim F_0 + F_1 y^{-1} + F_2 y^{-2} + \cdots` as $`y \to \infty`, where $`F_0 = f_0` and,
+for $`s \ge 1`, $`s F_s` is the coefficient of $`X^{s+1}` in $`(1 + f_0 X + f_1 X^2 + \cdots)^s`,
+that is, the coefficient of $`x^{-1}` in the expansion of $`f(x)^s`.
 
-The proof writes `1 / f(x)` as an asymptotic power series `X (1 + X C)⁻¹` in `x⁻¹`, where
-`C = ∑ fₙ Xⁿ`, inverts it with `Asymptotics.hasAsymptoticExpansion_pow_substInv` to expand
-`1 / x(y)` in powers of `y⁻¹`, and substitutes this into `y - x(y) = f(x(y)) - x(y)`. The
-coefficients of the composite are identified by the Lagrange inversion formula
-`PowerSeries.natCast_mul_coeff_subst_eq_coeff_succ_one_add_X_mul_pow`.
+The proof writes $`1 / f(x)` as an asymptotic power series $`X (1 + X C)^{-1}` in $`x^{-1}`, where
+$`C = \sum f_n X^n`, inverts it with {name}`Asymptotics.hasAsymptoticExpansion_pow_substInv` to
+expand $`1 / x(y)` in powers of $`y^{-1}`, and substitutes this into $`y - x(y) = f(x(y)) - x(y)`.
+The coefficients of the composite are identified by the Lagrange inversion formula
+{name}`PowerSeries.natCast_mul_coeff_subst_eq_coeff_succ_one_add_X_mul_pow`.
 
 ## Main results
 
-* `Asymptotics.reversionCoeff`: the coefficients `F_s` of DLMF 2.2.8, with
-  `Asymptotics.reversionCoeff_zero`, `Asymptotics.reversionCoeff_one`,
-  `Asymptotics.reversionCoeff_two`: `F₀ = f₀`, `F₁ = f₁`, `F₂ = f₂ + f₀ f₁`.
-* `Asymptotics.coeff_subst_eq_reversionCoeff`: `F_s` is the coefficient of `X^s` in `C(T)`,
-  where `T` is the compositional inverse of `X (1 + X C)⁻¹`.
-* `Asymptotics.hasAsymptoticExpansion_reversion_of_tendsto`: Lagrange's reversion in a normed
-  field of characteristic zero, along arbitrary filters at infinity.
-* `Asymptotics.hasAsymptoticExpansion_reversion_of_isEquivalent`: the form on sets `S, S′`, with
-  the inverse branch selected by `x(y) ∼ y`; it needs no monotonicity and covers complex inverse
-  branches.
-* `Asymptotics.hasAsymptoticExpansion_reversion`: the real form, for `f` monotone on `[a, ∞)`
-  (DLMF 2.2.7–2.2.8).
+* {forward}`Asymptotics.reversionCoeff`: the coefficients $`F_s` of DLMF 2.2.8, with
+  {forward}`Asymptotics.reversionCoeff_zero`, {forward}`Asymptotics.reversionCoeff_one`,
+  {forward}`Asymptotics.reversionCoeff_two`: $`F_0 = f_0`, $`F_1 = f_1`, $`F_2 = f_2 + f_0 f_1`.
+* {forward}`Asymptotics.coeff_subst_eq_reversionCoeff`: $`F_s` is the coefficient of $`X^s` in
+  $`C(T)`, where $`T` is the compositional inverse of $`X (1 + X C)^{-1}`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_reversion_of_tendsto`: Lagrange's reversion in a
+  normed field of characteristic zero, along arbitrary filters at infinity.
+* {forward}`Asymptotics.hasAsymptoticExpansion_reversion_of_isEquivalent`: the form on sets
+  $`S, S'`, with the inverse branch selected by $`x(y) \sim y`; it needs no monotonicity and covers
+  complex inverse branches.
+* {forward}`Asymptotics.hasAsymptoticExpansion_reversion`: the real form, for $`f` monotone on
+  $`[a, \infty)` (DLMF 2.2.7–2.2.8).
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.2, <https://dlmf.nist.gov/2.2>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 1, §5.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.2, {url}`https://dlmf.nist.gov/2.2`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 1, §5.
 
-The results are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-files `DLMF/AsymptoticApproximations/Basics/Transcendental.lean` (`lagrange_reversion`,
-`lagrange_reversion_of_isEquivalent`, `lagrangeReversionCoeff_le_two`) and
-`DLMFMathlib/Analysis/Asymptotics/AsymptoticInversion.lean` (`mcMahon_inversion`).
+The results are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+files the file DLMF/AsymptoticApproximations/Basics/Transcendental.lean (the source's Lagrange
+reversion theorem, its variant for asymptotically equivalent inverses, the source's lemma on the
+reversion coefficients of index at most two) and the file
+DLMFMathlib/Analysis/Asymptotics/AsymptoticInversion.lean (the source's McMahon inversion theorem).
 -/
 
 public section
@@ -68,32 +73,35 @@ section Coefficients
 
 variable [Field 𝕜]
 
-/-- The reversion coefficients of DLMF 2.2.8: `F₀ = f₀` and, for `s ≥ 1`, `s F_s` is the
-coefficient of `X^{s+1}` in `(1 + f₀ X + f₁ X² + ⋯)^s`. -/
+/-- The reversion coefficients of DLMF 2.2.8: $`F_0 = f_0` and, for $`s \ge 1`, $`s F_s` is the
+coefficient of $`X^{s+1}` in $`(1 + f_0 X + f_1 X^2 + \cdots)^s`. -/
 noncomputable def reversionCoeff (fc : ℕ → 𝕜) (s : ℕ) : 𝕜 :=
   if s = 0 then fc 0 else (s : 𝕜)⁻¹ * coeff (s + 1) ((1 + X * PowerSeries.mk fc) ^ s)
 
-/-- The defining formula of `reversionCoeff`. -/
+/-- The defining formula of {name}`reversionCoeff`. -/
 theorem reversionCoeff_def (fc : ℕ → 𝕜) (s : ℕ) :
     reversionCoeff fc s =
       if s = 0 then fc 0 else (s : 𝕜)⁻¹ * coeff (s + 1) ((1 + X * PowerSeries.mk fc) ^ s) :=
   (rfl)
 
-/-- The constant reversion coefficient is `F₀ = f₀`. -/
+/-- The constant reversion coefficient is $`F_0 = f_0`. -/
 @[simp]
 theorem reversionCoeff_zero (fc : ℕ → 𝕜) : reversionCoeff fc 0 = fc 0 := (rfl)
 
-/-- For `s ≠ 0`, `F_s` is `s⁻¹` times the coefficient of `X^{s+1}` in `(1 + X ∑ fₙ Xⁿ)^s`. -/
+/-- For $`s \ne 0`, $`F_s` is $`s^{-1}` times the coefficient of $`X^{s+1}` in
+$`(1 + X \sum f_n X^n)^s`.
+-/
 theorem reversionCoeff_of_ne_zero (fc : ℕ → 𝕜) {s : ℕ} (hs : s ≠ 0) :
     reversionCoeff fc s = (s : 𝕜)⁻¹ * coeff (s + 1) ((1 + X * PowerSeries.mk fc) ^ s) := by
   simp [reversionCoeff, hs]
 
-/-- The first reversion coefficient is `F₁ = f₁`. -/
+/-- The first reversion coefficient is $`F_1 = f_1`. -/
 @[simp]
 theorem reversionCoeff_one (fc : ℕ → 𝕜) : reversionCoeff fc 1 = fc 1 := by
   simp [reversionCoeff_of_ne_zero, coeff_succ_X_mul]
 
-/-- The second reversion coefficient is `F₂ = f₂ + f₀ f₁`, in characteristic other than `2`. -/
+/-- The second reversion coefficient is $`F_2 = f_2 + f_0 f_1`, in characteristic other than $`2`.
+-/
 @[simp]
 theorem reversionCoeff_two [NeZero (2 : 𝕜)] (fc : ℕ → 𝕜) :
     reversionCoeff fc 2 = fc 2 + fc 0 * fc 1 := by
@@ -106,8 +114,8 @@ theorem reversionCoeff_two [NeZero (2 : 𝕜)] (fc : ℕ → 𝕜) :
   field_simp
   ring
 
-/-- `F_s` is the coefficient of `X^s` in `C(T)`, where `C = ∑ fₙ Xⁿ` and `T` is the
-compositional inverse of `X (1 + X C)⁻¹`, in the sense that `T (X (1 + X C)⁻¹) = X`. -/
+/-- $`F_s` is the coefficient of $`X^s` in $`C(T)`, where $`C = \sum f_n X^n` and {lean}`T` is the
+compositional inverse of $`X (1 + X C)^{-1}`, in the sense that $`T (X (1 + X C)^{-1}) = X`. -/
 theorem coeff_subst_eq_reversionCoeff [CharZero 𝕜] {fc : ℕ → 𝕜} {T : 𝕜⟦X⟧}
     (hT : PowerSeries.subst (X * (1 + X * PowerSeries.mk fc)⁻¹ : 𝕜⟦X⟧) T = X) (s : ℕ) :
     coeff s (PowerSeries.subst T (PowerSeries.mk fc)) = reversionCoeff fc s := by
@@ -126,10 +134,11 @@ section Reversion
 
 variable [NormedField 𝕜] [CharZero 𝕜]
 
-/-- **Lagrange's reversion** (DLMF 2.2.7–2.2.8) in a normed field of characteristic zero. Let
-`m` be a filter at infinity on which `f(x) - x ∼ ∑ fₙ x⁻ⁿ`, and let `x(y)` tend to `m` along a
-filter `l` and solve `f(x(y)) = y` eventually. Then `y - x(y) ∼ ∑ F_s y⁻ˢ` along `l`, with
-`F_s = reversionCoeff fc s`. -/
+/-- *Lagrange's reversion* (DLMF 2.2.7–2.2.8) in a normed field of characteristic zero. Let
+{lean}`m` be a filter at infinity on which $`f(x) - x \sim \sum f_n x^{-n}`, and let $`x(y)` tend to
+{lean}`m` along a filter {lean}`l` and solve $`f(x(y)) = y` eventually. Then
+$`y - x(y) \sim \sum F_s y^{-s}` along {lean}`l`, with
+$`F_s = \operatorname{reversionCoeff}(fc, s)`. -/
 theorem hasAsymptoticExpansion_reversion_of_tendsto {m l : Filter 𝕜} {f x : 𝕜 → 𝕜}
     {fc : ℕ → 𝕜} (hm : m ≤ Bornology.cobounded 𝕜)
     (hf : HasAsymptoticExpansion m (fun n z => (z ^ n)⁻¹) fc fun z => f z - z)
@@ -170,10 +179,11 @@ theorem hasAsymptoticExpansion_reversion_of_tendsto {m l : Filter 𝕜} {f x : �
     (hxy.mono fun y hy => by dsimp only; rw [hy])).congr_coeff fun n =>
     coeff_subst_eq_reversionCoeff (subst_substInvOfIsUnit_left P hP0 hP1.isUnit) n
 
-/-- **Lagrange's reversion on sets** (DLMF 2.2.7–2.2.8), in a normed field of characteristic
-zero such as `ℂ`. If `f(x) - x ∼ ∑ fₙ x⁻ⁿ` as `x → ∞` in `S`, and `x(y) ∼ y` satisfies
-`x(y) ∈ S` and `f(x(y)) = y` for large `y` in `S′`, then `y - x(y) ∼ ∑ F_s y⁻ˢ` as `y → ∞` in
-`S′`. No monotonicity is needed: the inverse branch is selected by `x(y) ∼ y`. -/
+/-- *Lagrange's reversion on sets* (DLMF 2.2.7–2.2.8), in a normed field of characteristic zero such
+as $`\mathbb{C}`. If $`f(x) - x \sim \sum f_n x^{-n}` as $`x \to \infty` in {lean}`S`, and
+$`x(y) \sim y` satisfies $`x(y) \in S` and $`f(x(y)) = y` for large $`y` in $`S'`, then
+$`y - x(y) \sim \sum F_s y^{-s}` as $`y \to \infty` in $`S'`. No monotonicity is needed: the inverse
+branch is selected by $`x(y) \sim y`. -/
 theorem hasAsymptoticExpansion_reversion_of_isEquivalent {S S' : Set 𝕜} {f x : 𝕜 → 𝕜}
     {fc : ℕ → 𝕜}
     (hf : HasAsymptoticExpansion (Bornology.cobounded 𝕜 ⊓ 𝓟 S) (fun n z => (z ^ n)⁻¹) fc
@@ -191,10 +201,11 @@ theorem hasAsymptoticExpansion_reversion_of_isEquivalent {S S' : Set 𝕜} {f x 
 
 end Reversion
 
-/-- **Lagrange's reversion** (DLMF 2.2.7–2.2.8). Let `f` be monotone on `[a, ∞)` with
-`f(x) - x ∼ f₀ + f₁ x⁻¹ + f₂ x⁻² + ⋯` as `x → +∞`, and let `x(y) > a` solve `f(x(y)) = y` for
-every `y > f(a)`. Then `y - x(y) ∼ F₀ + F₁ y⁻¹ + F₂ y⁻² + ⋯` as `y → +∞`, where
-`F_s = reversionCoeff fc s`. -/
+/-- *Lagrange's reversion* (DLMF 2.2.7–2.2.8). Let {lean}`f` be monotone on $`[a, \infty)` with
+$`f(x) - x \sim f_0 + f_1 x^{-1} + f_2 x^{-2} + \cdots` as $`x \to +\infty`, and let $`x(y) > a`
+solve $`f(x(y)) = y` for every $`y > f(a)`. Then
+$`y - x(y) \sim F_0 + F_1 y^{-1} + F_2 y^{-2} + \cdots` as $`y \to +\infty`, where
+$`F_s = \operatorname{reversionCoeff}(fc, s)`. -/
 theorem hasAsymptoticExpansion_reversion {f : ℝ → ℝ} {a : ℝ} {fc : ℕ → ℝ}
     (hmono : MonotoneOn f (Ici a))
     (hf : HasAsymptoticExpansion atTop (fun n x => (x ^ n)⁻¹) fc fun x => f x - x)

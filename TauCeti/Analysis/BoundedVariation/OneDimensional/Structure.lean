@@ -8,45 +8,54 @@ module
 public import TauCeti.Analysis.BoundedVariation.OneDimensional.EssentialBoundary
 import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 import TauCeti.Topology.Instances.Real.RegularOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets of locally finite perimeter on the line are unions of intervals
 
-Let `Ω ⊆ ℝ` be open and let `s ⊆ ℝ` be a null-measurable set of locally finite perimeter in `Ω`.
-Then `s ∩ Ω` agrees almost everywhere with `W ∩ Ω` for an open set `W ⊆ ℝ` whose connected
-components, open intervals, have pairwise disjoint closures, and whose frontier in `Ω`, the set of
-endpoints of these intervals lying in `Ω`, is the essential boundary `∂ᵉs ∩ Ω`, a locally finite
-subset of `Ω` (`TauCeti.Real.exists_isOpen_ae_eq_inter_of_locallyFinite_perimeter`).
+Let $`\Omega \subseteq \mathbb{R}` be open and let $`s \subseteq \mathbb{R}` be a null-measurable
+set of locally finite perimeter in $`\Omega`. Then $`s \cap \Omega` agrees almost everywhere with
+$`W \cap \Omega` for an open set $`W \subseteq \mathbb{R}` whose connected components, open
+intervals, have pairwise disjoint closures, and whose frontier in $`\Omega`, the set of endpoints of
+these intervals lying in $`\Omega`, is the essential boundary $`\partial^e s \cap \Omega`, a locally
+finite subset of $`\Omega`
+({forward}`TauCeti.Real.exists_isOpen_ae_eq_inter_of_locallyFinite_perimeter`).
 
 ## Proof
 
-The essential boundary meets every compact subset of `Ω` in finitely many points
-(`TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`), so every point of `Ω` off
-`∂ᵉs` has a ball in `Ω` without essential boundary points, on which `s` is null or conull
-(`TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`); such a ball lies in the
-essential interior or in the essential exterior of `s`
-(`TauCeti.Real.ball_subset_essentialInterior_or_essentialExterior`). Hence `W₀ = Ω ∩ ∂ⁱs`, the
-points of `Ω` of density one, is open, and it agrees almost everywhere with `s ∩ Ω` by Lebesgue's
-density theorem. Two intervals of `W₀` may share an endpoint outside `Ω`; the regularization
-`W = interior (closure W₀)` merges them, adds to `W₀` only points of `∂ᵉs` inside `Ω`, and is a
-regular open set, whose components have pairwise disjoint closures
-(`TauCeti.Real.disjoint_closure_connectedComponentIn`).
+The essential boundary meets every compact subset of $`\Omega` in finitely many points
+({name}`TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`), so every point of
+$`\Omega` off $`\partial^e s` has a ball in $`\Omega` without essential boundary points, on which
+$`s` is null or conull
+({name}`TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`); such a ball lies in
+the essential interior or in the essential exterior of $`s`
+({name}`TauCeti.Real.ball_subset_essentialInterior_or_essentialExterior`). Hence
+$`W_0 = \Omega \cap \partial^i s`, the points of $`\Omega` of density one, is open, and it agrees
+almost everywhere with $`s \cap \Omega` by Lebesgue's density theorem. Two intervals of $`W_0` may
+share an endpoint outside $`\Omega`; the regularization
+$`W = \operatorname{interior}(\operatorname{closure}(W_0))` merges them, adds to $`W_0` only points
+of $`\partial^e s` inside $`\Omega`, and is a regular open set, whose components have pairwise
+disjoint closures ({name}`TauCeti.Real.disjoint_closure_connectedComponentIn`).
 
 ## Main results
 
-* `TauCeti.Real.finite_essentialBoundary_inter_of_locallyFinite_perimeter`: the essential boundary
-  of a set of locally finite perimeter in `Ω` meets each compact subset of `Ω` in a finite set.
-* `TauCeti.Real.isOpen_essentialInterior_inter_of_locallyFinite_perimeter`: its points of density
-  one in `Ω` form an open set.
-* `TauCeti.Real.frontier_interior_closure_essentialInterior_inter_of_locallyFinite_perimeter`: the
-  frontier in `Ω` of the regularization of this open set is `∂ᵉs ∩ Ω`.
-* `TauCeti.Real.exists_isOpen_ae_eq_inter_of_locallyFinite_perimeter`: the structure statement.
+* {forward}`TauCeti.Real.finite_essentialBoundary_inter_of_locallyFinite_perimeter`: the essential
+  boundary of a set of locally finite perimeter in $`\Omega` meets each compact subset of $`\Omega`
+  in a finite set.
+* {forward}`TauCeti.Real.isOpen_essentialInterior_inter_of_locallyFinite_perimeter`: its points of
+  density one in $`\Omega` form an open set.
+* {forward}`TauCeti.Real.frontier_interior_closure_essentialInterior_inter_of_locallyFinite_perimeter`:
+  the frontier in $`\Omega` of the regularization of this open set is $`\partial^e s \cap \Omega`.
+* {forward}`TauCeti.Real.exists_isOpen_ae_eq_inter_of_locallyFinite_perimeter`: the structure
+  statement.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.2 (sets of finite perimeter in one variable).
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011) (the one-dimensional characterization of sets of finite perimeter).
 -/
 
@@ -59,8 +68,8 @@ namespace TauCeti.Real
 
 variable {s : Set ℝ} {Ω : Opens ℝ}
 
-/-- **Locally finite essential boundary.** If `s` has locally finite perimeter in `Ω`, the
-essential boundary of `s` meets every compact subset of `Ω` in finitely many points. -/
+/-- *Locally finite essential boundary.* If {lean}`s` has locally finite perimeter in {lean}`Ω`, the
+essential boundary of {lean}`s` meets every compact subset of {lean}`Ω` in finitely many points. -/
 theorem finite_essentialBoundary_inter_of_locallyFinite_perimeter (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞)
     {K : Set ℝ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -69,8 +78,9 @@ theorem finite_essentialBoundary_inter_of_locallyFinite_perimeter (hs : NullMeas
   exact (finite_essentialBoundary_inter_of_perimeter_ne_top hs hU).subset
     (inter_subset_inter_right _ hKU)
 
-/-- Every point of `Ω` off the essential boundary of a set of locally finite perimeter in `Ω` has a
-ball in `Ω` that lies in the points of `Ω` of density one or misses their closure. -/
+/-- Every point of {lean}`Ω` off the essential boundary of a set of locally finite perimeter in
+{lean}`Ω` has a ball in {lean}`Ω` that lies in the points of {lean}`Ω` of density one or misses
+their closure. -/
 private theorem exists_ball_subset_or_disjoint (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞)
     {x : ℝ} (hxΩ : x ∈ Ω) (hx : x ∉ essentialBoundary volume s) :
@@ -90,8 +100,8 @@ private theorem exists_ball_subset_or_disjoint (hs : NullMeasurableSet s)
   · refine Or.inr (Disjoint.closure_right (disjoint_left.2 fun y hy hyW => ?_) isOpen_ball)
     exact disjoint_left.1 disjoint_essentialInterior_essentialExterior hyW.1 (h hy)
 
-/-- **The points of density one form an open set.** If `s` has locally finite perimeter in `Ω`,
-the points of `Ω` at which `s` has density one form an open set. -/
+/-- *The points of density one form an open set.* If {lean}`s` has locally finite perimeter in
+{lean}`Ω`, the points of {lean}`Ω` at which {lean}`s` has density one form an open set. -/
 theorem isOpen_essentialInterior_inter_of_locallyFinite_perimeter (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞) :
     IsOpen (essentialInterior volume s ∩ Ω) := by
@@ -101,8 +111,8 @@ theorem isOpen_essentialInterior_inter_of_locallyFinite_perimeter (hs : NullMeas
   · exact ⟨ε, hε, h⟩
   · exact absurd (subset_closure hx) (disjoint_left.1 h (mem_ball_self hε))
 
-/-- The regularization `interior (closure (∂ⁱs ∩ Ω))` adds to the points of `Ω` of density one
-only points of the essential boundary. -/
+/-- The regularization $`\operatorname{interior}(\operatorname{closure}(\partial^i s \cap \Omega))`
+adds to the points of {lean}`Ω` of density one only points of the essential boundary. -/
 private theorem interior_closure_inter_subset (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞) :
     interior (closure (essentialInterior volume s ∩ Ω)) ∩ Ω ⊆
@@ -114,9 +124,10 @@ private theorem interior_closure_inter_subset (hs : NullMeasurableSet s)
   · exact Or.inl (h (mem_ball_self hε))
   · exact absurd (interior_subset hxW) (disjoint_left.1 h (mem_ball_self hε))
 
-/-- **The endpoints of the regularized intervals.** If `s` has locally finite perimeter in `Ω`,
-the frontier in `Ω` of the regularization `interior (closure (∂ⁱs ∩ Ω))` of the points of `Ω` of
-density one is the essential boundary `∂ᵉs ∩ Ω`. -/
+/-- *The endpoints of the regularized intervals.* If {lean}`s` has locally finite perimeter in
+{lean}`Ω`, the frontier in {lean}`Ω` of the regularization
+$`\operatorname{interior}(\operatorname{closure}(\partial^i s \cap \Omega))` of the points of
+{lean}`Ω` of density one is the essential boundary $`\partial^e s \cap \Omega`. -/
 theorem frontier_interior_closure_essentialInterior_inter_of_locallyFinite_perimeter
     (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞) :
@@ -149,15 +160,15 @@ theorem frontier_interior_closure_essentialInterior_inter_of_locallyFinite_perim
     · exact Or.inl ⟨hy.1, hys⟩
     · exact Or.inr hy
 
-/-- **Sets of locally finite perimeter on the line are unions of intervals.** Let `s ⊆ ℝ` be
-null-measurable with locally finite perimeter in the open set `Ω`. Then there is an open set
-`W ⊆ ℝ` such that
+/-- *Sets of locally finite perimeter on the line are unions of intervals.* Let
+$`s \subseteq \mathbb{R}` be null-measurable with locally finite perimeter in the open set
+{lean}`Ω`. Then there is an open set $`W \subseteq \mathbb{R}` such that
 
-* distinct connected components of `W` (open intervals) have disjoint closures;
-* the frontier of `W` in `Ω`, the set of endpoints in `Ω` of these intervals, is the essential
-  boundary `∂ᵉs ∩ Ω`;
-* this set meets every compact subset of `Ω` in finitely many points;
-* `s ∩ Ω` agrees almost everywhere with `W ∩ Ω`. -/
+* distinct connected components of $`W` (open intervals) have disjoint closures;
+* the frontier of $`W` in {lean}`Ω`, the set of endpoints in {lean}`Ω` of these intervals, is the
+  essential boundary $`\partial^e s \cap \Omega`;
+* this set meets every compact subset of {lean}`Ω` in finitely many points;
+* $`s \cap \Omega` agrees almost everywhere with $`W \cap \Omega`. -/
 theorem exists_isOpen_ae_eq_inter_of_locallyFinite_perimeter (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞) :
     ∃ W : Set ℝ, IsOpen W ∧

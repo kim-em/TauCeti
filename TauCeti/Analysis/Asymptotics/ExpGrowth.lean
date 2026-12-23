@@ -6,45 +6,59 @@ Authors: Claude
 module
 
 public import Mathlib.Analysis.Asymptotics.ExpGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential growth: products with an exactly growing factor, and growth along `k * n`
+# Exponential growth: products with an exactly growing factor, and growth along $`k \cdot n`
 
-Mathlib's `ExpGrowth.expGrowthSup_mul_le` and `ExpGrowth.le_expGrowthSup_mul'` bound the upper
-exponential growth of a product `u * v` above by `expGrowthSup u + expGrowthSup v` and below by
-`expGrowthInf u + expGrowthSup v`. When `u` has an exact, finite exponential growth rate `a`, the
-two bounds agree, so multiplying by `u` shifts the upper exponential growth by `a`.
+Mathlib's {name}`ExpGrowth.expGrowthSup_mul_le` and {name}`ExpGrowth.le_expGrowthSup_mul'` bound the
+upper exponential growth of a product $`u \cdot v` above by
+{forward_lean (ns := ExpGrowth)}`expGrowthSup u + expGrowthSup v` and below by
+{forward_lean (ns := ExpGrowth)}`expGrowthInf u + expGrowthSup v`. When $`u` has an exact, finite
+exponential growth rate $`a`, the two bounds agree, so multiplying by $`u` shifts the upper
+exponential growth by $`a`.
 
-Along the times `k * n`, the upper exponential growth is at most `k` times the original one, with
-equality when `exp (c * n) * u n` is monotone for some real `c`. This extends Mathlib's
-`Monotone.expGrowthSup_comp_mul`, the case `c = 0`.
+Along the times $`k \cdot n`, the upper exponential growth is at most $`k` times the original one,
+with equality when $`\exp(c \cdot n) \cdot u(n)` is monotone for some real $`c`. This extends
+Mathlib's {name}`Monotone.expGrowthSup_comp_mul`, the case $`c = 0`.
 
-For a function `f` on real horizons with `f a ≤ exp (K * (b - a)) * f b` whenever `0 ≤ a ≤ b`,
-rounding a horizon to a neighbouring integer changes `f` by at most the factor `exp |K|`. Its
-growth rates over real horizons therefore equal those of its restriction to natural horizons.
+For a function $`f` on real horizons with $`f(a) \le \exp(K \cdot (b - a)) \cdot f(b)` whenever
+$`0 \le a \le b`, rounding a horizon to a neighbouring integer changes $`f` by at most the factor
+$`\exp |K|`. Its growth rates over real horizons therefore equal those of its restriction to natural
+horizons.
 
 ## Main results
 
-* `ExpGrowth.expGrowthSup_mul_of_expGrowthInf_eq` — if `expGrowthInf u = expGrowthSup u = a` with
-  `a` real, then `expGrowthSup (u * v) = a + expGrowthSup v`.
-* `ExpGrowth.expGrowthSup_exp_mul` — `expGrowthSup (fun n ↦ exp (a * n) * v n) = a +
-  expGrowthSup v` for real `a`.
-* `ExpGrowth.expGrowthSup_const_mul` — `expGrowthSup (fun n ↦ b * v n) = expGrowthSup v` for a
-  constant `b ≠ 0, ∞`.
-* `ExpGrowth.expGrowthSup_comp_mul_le` — `expGrowthSup (fun n ↦ u (k * n)) ≤ k * expGrowthSup u`
-  for `k ≠ 0`.
-* `ExpGrowth.expGrowthSup_comp_mul_of_monotone_exp_mul` — if `exp (c * n) * u n` is monotone
-  for some real `c`, then `expGrowthSup (fun n ↦ u (k * n)) = k * expGrowthSup u` for `k ≠ 0`.
-* `Monotone.expGrowthSup_comp_add`: a monotone sequence has the same upper exponential growth
-  along the shifted times `n + k`.
-* `ExpGrowth.expGrowthSup_rpow` — `expGrowthSup (fun n ↦ u n ^ t) = t * expGrowthSup u` for
-  real `t ≥ 0`.
-* `ExpGrowth.expGrowthSup_eq_log_of_tendsto_rpow` — if `u n ^ (1 / n) → a`, then
-  `expGrowthSup u = log a`.
-* `ExpGrowth.limsup_log_div_eq_expGrowthSup_of_le_exp_mul`,
-  `ExpGrowth.liminf_log_div_eq_expGrowthInf_of_le_exp_mul` — if `f : ℝ → ℝ≥0∞` satisfies
-  `f a ≤ exp (K * (b - a)) * f b` for `0 ≤ a ≤ b`, its upper and lower growth rates over real
-  horizons equal those of its restriction to natural horizons.
+* {forward}`ExpGrowth.expGrowthSup_mul_of_expGrowthInf_eq` — if
+  $`\operatorname{expGrowthInf}(u) = \operatorname{expGrowthSup}(u) = a` with $`a` real, then
+  {forward_lean (ns := ExpGrowth)}`expGrowthSup (u * v) = a + expGrowthSup v`.
+* {forward}`ExpGrowth.expGrowthSup_exp_mul` —
+  $`\operatorname{expGrowthSup}(n \mapsto \exp(a \cdot n) \cdot v(n)) = a + \operatorname{expGrowthSup}(v)`
+  for real $`a`.
+* {forward}`ExpGrowth.expGrowthSup_const_mul` —
+  {forward_lean (ns := ExpGrowth)}`expGrowthSup (fun n ↦ b * v n) = expGrowthSup v` for a constant
+  $`b \ne 0, \infty`.
+* {forward}`ExpGrowth.expGrowthSup_comp_mul_le` —
+  {forward_lean (ns := ExpGrowth)}`expGrowthSup (fun n ↦ u (k * n)) ≤ k * expGrowthSup u` for
+  $`k \ne 0`.
+* {forward}`ExpGrowth.expGrowthSup_comp_mul_of_monotone_exp_mul` — if $`\exp(c \cdot n) \cdot u(n)`
+  is monotone for some real $`c`, then
+  {forward_lean (ns := ExpGrowth)}`expGrowthSup (fun n ↦ u (k * n)) = k * expGrowthSup u` for
+  $`k \ne 0`.
+* {forward}`Monotone.expGrowthSup_comp_add`: a monotone sequence has the same upper exponential
+  growth along the shifted times $`n + k`.
+* {forward}`ExpGrowth.expGrowthSup_rpow` —
+  {forward_lean (ns := ExpGrowth)}`expGrowthSup (fun n ↦ u n ^ (t : ℝ)) = t * expGrowthSup u` for
+  real $`t \ge 0`.
+* {forward}`ExpGrowth.expGrowthSup_eq_log_of_tendsto_rpow` — if $`u n^{1 / n} \to a`, then
+  $`\operatorname{expGrowthSup}(u) = \log a`.
+* {forward}`ExpGrowth.limsup_log_div_eq_expGrowthSup_of_le_exp_mul`,
+  {forward}`ExpGrowth.liminf_log_div_eq_expGrowthInf_of_le_exp_mul` — if
+  $`f : \mathbb{R} \to \mathbb{R}\ge0\infty` satisfies $`f(a) \le \exp(K \cdot (b - a)) \cdot f(b)`
+  for $`0 \le a \le b`, its upper and lower growth rates over real horizons equal those of its
+  restriction to natural horizons.
 -/
 
 public section
@@ -55,8 +69,8 @@ open ENNReal EReal Filter
 
 variable {u v : ℕ → ℝ≥0∞}
 
-/-- Multiplying by a sequence of exact, finite exponential growth rate `a` adds `a` to the upper
-exponential growth. -/
+/-- Multiplying by a sequence of exact, finite exponential growth rate {lean}`a` adds {lean}`a` to
+the upper exponential growth. -/
 theorem expGrowthSup_mul_of_expGrowthInf_eq {a : ℝ} (hinf : expGrowthInf u = a)
     (hsup : expGrowthSup u = a) :
     expGrowthSup (u * v) = a + expGrowthSup v := by
@@ -66,12 +80,14 @@ theorem expGrowthSup_mul_of_expGrowthInf_eq {a : ℝ} (hinf : expGrowthInf u = a
   · rw [← hinf]
     exact le_expGrowthSup_mul'
 
-/-- Multiplying by `exp (a * n)` with `a` real adds `a` to the upper exponential growth. -/
+/-- Multiplying by $`\exp (a \cdot n)` with {lean}`a` real adds {lean}`a` to the upper exponential
+growth. -/
 theorem expGrowthSup_exp_mul (a : ℝ) (v : ℕ → ℝ≥0∞) :
     expGrowthSup (fun n ↦ exp (a * n) * v n) = a + expGrowthSup v :=
   expGrowthSup_mul_of_expGrowthInf_eq (u := fun n ↦ exp (a * n)) expGrowthInf_exp expGrowthSup_exp
 
-/-- Multiplying by `exp (a * n)` with `a` real adds `a` to the lower exponential growth. -/
+/-- Multiplying by $`\exp (a \cdot n)` with {lean}`a` real adds {lean}`a` to the lower exponential
+growth. -/
 theorem expGrowthInf_exp_mul (a : ℝ) (v : ℕ → ℝ≥0∞) :
     expGrowthInf (fun n ↦ exp (a * n) * v n) = a + expGrowthInf v := by
   let u : ℕ → ℝ≥0∞ := fun n ↦ exp (a * n)
@@ -83,15 +99,15 @@ theorem expGrowthInf_exp_mul (a : ℝ) (v : ℕ → ℝ≥0∞) :
   · exact (congrArg (· + expGrowthInf v) hinf).symm.le.trans
       (le_expGrowthInf_mul (u := u) (v := v))
 
-/-- Multiplying by a constant `b ≠ 0, ∞` does not change the upper exponential growth. -/
+/-- Multiplying by a constant $`b \ne 0, \infty` does not change the upper exponential growth. -/
 theorem expGrowthSup_const_mul {b : ℝ≥0∞} (h : b ≠ 0) (h' : b ≠ ∞) (v : ℕ → ℝ≥0∞) :
     expGrowthSup (fun n ↦ b * v n) = expGrowthSup v := by
   rw [← Pi.mul_def (fun _ ↦ b) v, expGrowthSup_mul_of_expGrowthInf_eq (a := 0)
     (by rw [expGrowthInf_const h h', EReal.coe_zero])
     (by rw [expGrowthSup_const h h', EReal.coe_zero]), EReal.coe_zero, zero_add]
 
-/-- The upper exponential growth rate of `u` along the times `k * n` is at most `k` times that of
-`u`, for `k ≠ 0`. -/
+/-- The upper exponential growth rate of {lean}`u` along the times $`k \cdot n` is at most {lean}`k`
+times that of {lean}`u`, for $`k \ne 0`. -/
 theorem expGrowthSup_comp_mul_le {k : ℕ} (hk : k ≠ 0) (u : ℕ → ℝ≥0∞) :
     expGrowthSup (fun n ↦ u (k * n)) ≤ k * expGrowthSup u := by
   have hk₀ : (0 : EReal) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
@@ -106,8 +122,9 @@ theorem expGrowthSup_comp_mul_le {k : ℕ} (hk : k ≠ 0) (u : ℕ → ℝ≥0�
   filter_upwards [hkn.eventually (eventually_le_exp hb')] with n hn
   rwa [hbk] at hn
 
-/-- If the sequence `exp (c * n) * u n` is monotone, then the upper exponential growth rate of `u`
-along the times `k * n` is `k` times that of `u`, for `k ≠ 0`. -/
+/-- If the sequence $`\exp(c \cdot n) \cdot u(n)` is monotone, then the upper exponential growth
+rate of {lean}`u` along the times $`k \cdot n` is {lean}`k` times that of {lean}`u`, for $`k \ne 0`.
+-/
 theorem expGrowthSup_comp_mul_of_monotone_exp_mul {u : ℕ → ℝ≥0∞} {c : ℝ} {k : ℕ} (hk : k ≠ 0)
     (h : Monotone fun n : ℕ ↦ EReal.exp (c * n) * u n) :
     expGrowthSup (fun n ↦ u (k * n)) = k * expGrowthSup u := by
@@ -121,15 +138,15 @@ theorem expGrowthSup_comp_mul_of_monotone_exp_mul {u : ℕ → ℝ≥0∞} {c : 
   push_cast
   rw [mul_comm]
 
-/-- Raising a sequence to a nonnegative real power `t` multiplies its upper exponential growth
-by `t`. -/
+/-- Raising a sequence to a nonnegative real power {lean}`t` multiplies its upper exponential growth
+by {lean}`t`. -/
 theorem expGrowthSup_rpow {t : ℝ} (ht : 0 ≤ t) (u : ℕ → ℝ≥0∞) :
     expGrowthSup (fun n ↦ u n ^ t) = t * expGrowthSup u := by
   simp only [expGrowthSup, ENNReal.log_rpow, ← EReal.mul_div]
   exact limsup_const_mul_of_nonneg_of_ne_top (EReal.coe_nonneg.mpr ht) (EReal.coe_ne_top t)
 
 open Topology in
-/-- A sequence `u` with `u n ^ (1 / n) → a` has upper exponential growth `log a`. -/
+/-- A sequence {lean}`u` with $`u n^{1 / n} \to a` has upper exponential growth {lean}`log a`. -/
 theorem expGrowthSup_eq_log_of_tendsto_rpow {a : ℝ≥0∞}
     (h : Tendsto (fun n : ℕ ↦ u n ^ (1 / n : ℝ)) atTop (𝓝 a)) :
     expGrowthSup u = log a := by
@@ -220,9 +237,9 @@ private theorem le_log_div_eventually_of_le_exp_mul
   simpa only [ENNReal.log_ofReal_of_pos (Real.exp_pos _), Real.log_exp, EReal.coe_mul,
     mul_comm (c : EReal)] using ENNReal.log_monotone hexp
 
-/-- If `f a ≤ exp (K * (b - a)) * f b` whenever `0 ≤ a ≤ b`, then the upper growth rate of `f`
-over real horizons, `limsup (log (f t) / t)`, equals its upper exponential growth at natural
-horizons. -/
+/-- If $`f(a) \le \exp(K \cdot (b - a)) \cdot f(b)` whenever $`0 \le a \le b`, then the upper growth
+rate of {lean}`f` over real horizons, $`\limsup(\log(f(t)) / t)`, equals its upper exponential
+growth at natural horizons. -/
 theorem limsup_log_div_eq_expGrowthSup_of_le_exp_mul
     (hf : ∀ a b : ℝ, 0 ≤ a → a ≤ b → f a ≤ ENNReal.ofReal (Real.exp (K * (b - a))) * f b) :
     limsup (fun t : ℝ ↦ ENNReal.log (f t) / (t : EReal)) atTop =
@@ -242,9 +259,9 @@ theorem limsup_log_div_eq_expGrowthSup_of_le_exp_mul
     apply (EReal.div_le_iff_le_mul (by exact_mod_cast hpos) (EReal.natCast_ne_top n)).1
     simpa only [EReal.coe_coe_eq_natCast] using hn.le
 
-/-- If `f a ≤ exp (K * (b - a)) * f b` whenever `0 ≤ a ≤ b`, then the lower growth rate of `f`
-over real horizons, `liminf (log (f t) / t)`, equals its lower exponential growth at natural
-horizons. -/
+/-- If $`f(a) \le \exp(K \cdot (b - a)) \cdot f(b)` whenever $`0 \le a \le b`, then the lower growth
+rate of {lean}`f` over real horizons, $`\liminf(\log(f(t)) / t)`, equals its lower exponential
+growth at natural horizons. -/
 theorem liminf_log_div_eq_expGrowthInf_of_le_exp_mul
     (hf : ∀ a b : ℝ, 0 ≤ a → a ≤ b → f a ≤ ENNReal.ofReal (Real.exp (K * (b - a))) * f b) :
     liminf (fun t : ℝ ↦ ENNReal.log (f t) / (t : EReal)) atTop =
@@ -269,7 +286,7 @@ end RealHorizon
 end ExpGrowth
 
 open ENNReal EReal ExpGrowth Filter Topology in
-/-- A monotone sequence has the same upper exponential growth along the shifted times `n + k`. -/
+/-- A monotone sequence has the same upper exponential growth along the shifted times $`n + k`. -/
 theorem Monotone.expGrowthSup_comp_add {u : ℕ → ℝ≥0∞} (h : Monotone u) (k : ℕ) :
     expGrowthSup (fun n ↦ u (n + k)) = expGrowthSup u := by
   have hr : Tendsto (fun n : ℕ ↦ (1 : ℝ) + k * (1 / (n : ℝ))) atTop (𝓝 1) := by

@@ -8,44 +8,51 @@ module
 public import TauCeti.Analysis.BoundedVariation.EssentialBoundary
 import TauCeti.Analysis.BoundedVariation.BlowUp
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interfaces between the cells of a partition
 
-Let `E` be a Euclidean space of dimension `n ≥ 2` with an additive Haar measure `μ`, and let
-`(s i)_{i ∈ ι}` be finitely many pairwise almost disjoint null-measurable sets covering `E` up to
-a null set, each of locally finite perimeter in an open set `Ω`. For every set `S` of indices,
-`Hⁿ⁻¹`-almost every point of the reduced boundary of `⋃_{i ∈ S} s i` lies in the reduced boundaries
-`∂*s i ∩ ∂*s j` for exactly one pair `i ∈ S`, `j ∉ S`
-(`TauCeti.ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion`). For `S = {i}` this
-says that almost every point of `∂*s i` lies on exactly one interface `∂*s i ∩ ∂*s j`.
+Let $`E` be a Euclidean space of dimension $`n \ge 2` with an additive Haar measure $`\mu`, and let
+$`(s i)_{i \in \iota}` be finitely many pairwise almost disjoint null-measurable sets covering $`E`
+up to a null set, each of locally finite perimeter in an open set $`\Omega`. For every set $`S` of
+indices, $`H^{n-1}`-almost every point of the reduced boundary of $`\bigcup_{i \in S} s(i)` lies in
+the reduced boundaries $`\partial\cdot s(i) \cap \partial\cdot s(j)` for exactly one pair
+$`i \in S`, $`j \notin S`
+({forward}`TauCeti.ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion`). For
+$`S = \{i\}` this says that almost every point of $`\partial\cdot s(i)` lies on exactly one
+interface $`\partial\cdot s(i) \cap \partial\cdot s(j)`.
 
-The argument is by densities. Off an `Hⁿ⁻¹`-null set, every cell has density `0`, `1/2` or `1` at
-each point of `Ω`, with density `1/2` exactly on its reduced boundary: at points of `∂*s i` the
-density is `1/2` (`TauCeti.hasDensityAt_of_mem_reducedBoundary`), and off it, up to a null set,
-the point lies outside the essential boundary
-(`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`), where the density is `0` or `1`.
-Densities of almost disjoint sets add (`TauCeti.HasDensityAt.union`,
-`TauCeti.HasDensityAt.biUnion_finset`), so at a point of the reduced boundary of
-`⋃_{i ∈ S} s i` the densities of the cells in `S` add up to `1/2`, and those of the
-other cells, the cells together having density `1`, add up to `1/2` as well. A sum of values in
-`{0, 1/2, 1}` equal to `1/2` has exactly one term `1/2`.
+The argument is by densities. Off an $`H^{n-1}`-null set, every cell has density $`0`, $`1/2` or
+$`1` at each point of $`\Omega`, with density $`1/2` exactly on its reduced boundary: at points of
+$`\partial\cdot s(i)` the density is $`1/2` ({name}`TauCeti.hasDensityAt_of_mem_reducedBoundary`),
+and off it, up to a null set, the point lies outside the essential boundary
+({name}`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`), where the density is $`0` or $`1`.
+Densities of almost disjoint sets add ({name}`TauCeti.HasDensityAt.union`,
+{name}`TauCeti.HasDensityAt.biUnion_finset`), so at a point of the reduced boundary of
+$`\bigcup_{i \in S} s(i)` the densities of the cells in $`S` add up to $`1/2`, and those of the
+other cells, the cells together having density $`1`, add up to $`1/2` as well. A sum of values in
+$`\{0, 1/2, 1\}` equal to $`1/2` has exactly one term $`1/2`.
 
 Almost no point lies on the reduced boundaries of three distinct cells
-(`TauCeti.ae_notMem_reducedBoundary_of_mem_reducedBoundary_of_mem_reducedBoundary`), and if the
-union `⋃_{i ∈ S} s i` also has locally finite perimeter, its reduced boundary is, up to an
-`Hⁿ⁻¹`-null set, the union of the interfaces `∂*s i ∩ ∂*s j` with `i ∈ S`, `j ∉ S`
-(`TauCeti.reducedBoundary_biUnion_ae_eq`): at a point of such an interface the cells `s i` and
-`s j` have density `1/2`, so all other cells have density `0` and the union has density `1/2`.
+({forward}`TauCeti.ae_notMem_reducedBoundary_of_mem_reducedBoundary_of_mem_reducedBoundary`), and if
+the union $`\bigcup_{i \in S} s(i)` also has locally finite perimeter, its reduced boundary is, up
+to an $`H^{n-1}`-null set, the union of the interfaces $`\partial\cdot s(i) \cap \partial\cdot s(j)`
+with $`i \in S`, $`j \notin S` ({forward}`TauCeti.reducedBoundary_biUnion_ae_eq`): at a point of
+such an interface the cells $`s(i)` and $`s(j)` have density $`1/2`, so all other cells have density
+$`0` and the union has density $`1/2`.
 
-This is the set-level form of the interface decomposition of the boundary of a cluster, before it
-is specialised to clusters (`TauCeti.Cluster.weightedPerimeter_biUnion_cell_eq_sum_interfaceArea`).
+This is the set-level form of the interface decomposition of the boundary of a cluster, before it is
+specialised to clusters
+({name (scope := "TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Interface.Basic")}`TauCeti.Cluster.weightedPerimeter_biUnion_cell_eq_sum_interfaceArea`).
 
 ## References
 
-* E. Milman and J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman and J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   195 (2022), equations (3.4)-(3.6).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press (2012), Exercise 29.7.
 -/
 
@@ -56,8 +63,8 @@ open scoped ENNReal Topology
 
 namespace TauCeti
 
-/-- If values in `{0, 1/2, 1}` indexed by a finite set add up to `1/2`, exactly one of them is
-`1/2`. -/
+/-- If values in $`\{0, 1/2, 1\}` indexed by a finite set add up to $`1/2`, exactly one of them is
+$`1/2`. -/
 private theorem existsUnique_eq_half_of_sum_eq_half {ι : Type*} {S : Finset ι} {d : ι → ℝ≥0∞}
     (hd : ∀ i ∈ S, d i = 0 ∨ d i = 1 / 2 ∨ d i = 1) (hsum : ∑ i ∈ S, d i = 1 / 2) :
     ∃! i, i ∈ S ∧ d i = 1 / 2 := by
@@ -82,7 +89,7 @@ private theorem existsUnique_eq_half_of_sum_eq_half {ι : Type*} {S : Finset ι}
   rw [hdi, hdj, ENNReal.add_halves, hsum] at h2
   exact absurd h2 (not_le.2 hlt)
 
-/-- If values indexed by a finite type add up to `1` and two distinct ones are `1/2`, all the
+/-- If values indexed by a finite type add up to $`1` and two distinct ones are $`1/2`, all the
 others vanish. -/
 private theorem eq_zero_of_sum_eq_one_of_eq_half {ι : Type*} [Fintype ι] {d : ι → ℝ≥0∞}
     (hsum : ∑ l, d l = 1) {i j k : ι} (hi : d i = 1 / 2) (hj : d j = 1 / 2) (hij : i ≠ j)
@@ -99,11 +106,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {ι : Type*} {s : ι → Set E}
 
-/-- **The interfaces of a partition.** Let `E` have dimension `n ≥ 2`, and let `(s i)_{i ∈ ι}` be
-finitely many pairwise almost disjoint null-measurable sets covering `E` up to a null set, each of
-locally finite perimeter in an open set `Ω`. For every finite set `S` of indices,
-`Hⁿ⁻¹`-almost every point of the reduced boundary of `⋃_{i ∈ S} s i` in `Ω` lies in
-`∂*s i ∩ ∂*s j` for exactly one pair `i ∈ S`, `j ∉ S`. -/
+/-- *The interfaces of a partition.* Let {lean}`E` have dimension $`n \ge 2`, and let
+$`(s i)_{i \in \iota}` be finitely many pairwise almost disjoint null-measurable sets covering
+{lean}`E` up to a null set, each of locally finite perimeter in an open set {lean}`Ω`. For every
+finite set {lean}`S` of indices, $`H^{n-1}`-almost every point of the reduced boundary of
+$`\bigcup_{i \in S} s(i)` in {lean}`Ω` lies in $`\partial\cdot s(i) \cap \partial\cdot s(j)` for
+exactly one pair $`i \in S`, $`j \notin S`. -/
 theorem ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion [Finite ι]
     (hn : 2 ≤ finrank ℝ E) (hm : ∀ i, NullMeasurableSet (s i) μ)
     (hd : ∀ i j, i ≠ j → AEDisjoint μ (s i) (s j))
@@ -142,9 +150,9 @@ theorem ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion [Fini
   exact ⟨hi' i' ⟨hi'S, (hdhalf i').2 hi'r⟩,
     hj' j' ⟨Finset.mem_filter.2 ⟨Finset.mem_univ _, hj'S⟩, (hdhalf j').2 hj'r⟩⟩
 
-/-- **No triple points.** Under the hypotheses of
-`TauCeti.ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion`, `Hⁿ⁻¹`-almost no
-point lies in the reduced boundaries of three distinct cells. -/
+/-- *No triple points.* Under the hypotheses of
+{name}`TauCeti.ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion`,
+$`H^{n-1}`-almost no point lies in the reduced boundaries of three distinct cells. -/
 theorem ae_notMem_reducedBoundary_of_mem_reducedBoundary_of_mem_reducedBoundary [Finite ι]
     (hn : 2 ≤ finrank ℝ E) (hm : ∀ i, NullMeasurableSet (s i) μ)
     (hd : ∀ i j, i ≠ j → AEDisjoint μ (s i) (s j))
@@ -165,10 +173,11 @@ theorem ae_notMem_reducedBoundary_of_mem_reducedBoundary_of_mem_reducedBoundary 
   rw [(hdhalf k).2 hk] at h0
   exact absurd h0 (by simp)
 
-/-- **The reduced boundary of a union of cells is the union of its interfaces.** Under the
-hypotheses of `TauCeti.ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion`, if
-the union `⋃_{i ∈ S} s i` also has locally finite perimeter in `Ω`, then up to an `Hⁿ⁻¹`-null set
-its reduced boundary is the union of the interfaces `∂*s i ∩ ∂*s j`, `i ∈ S`, `j ∉ S`. -/
+/-- *The reduced boundary of a union of cells is the union of its interfaces.* Under the hypotheses
+of {name}`TauCeti.ae_existsUnique_mem_reducedBoundary_of_mem_reducedBoundary_biUnion`, if the union
+$`\bigcup_{i \in S} s(i)` also has locally finite perimeter in {lean}`Ω`, then up to an
+$`H^{n-1}`-null set its reduced boundary is the union of the interfaces
+$`\partial\cdot s(i) \cap \partial\cdot s(j)`, $`i \in S`, $`j \notin S`. -/
 theorem reducedBoundary_biUnion_ae_eq [Fintype ι] [DecidableEq ι]
     (hn : 2 ≤ finrank ℝ E) (hm : ∀ i, NullMeasurableSet (s i) μ)
     (hd : ∀ i j, i ≠ j → AEDisjoint μ (s i) (s j))

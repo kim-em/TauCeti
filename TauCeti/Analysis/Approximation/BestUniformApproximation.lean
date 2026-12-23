@@ -13,24 +13,28 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.Order.Ring.Abs
 import TauCeti.Analysis.Convex.Caratheodory
 import TauCeti.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characterizations of best uniform approximation
 
-Let `K` be a compact space, `V` a subspace of `C(K, ℝ)` and `f ∈ C(K, ℝ)`. An element `v ∈ V` is
-a best uniform approximation of `f` from `V` when `‖f - v‖ = Metric.infDist f V`. Write
-`e = f - v` for the error; its *extremal points* are the points `x` with `|e x| = ‖e‖`.
+Let $`K` be a compact space, $`V` a subspace of $`C(K, \mathbb{R})` and $`f \in C(K, \mathbb{R})`.
+An element $`v \in V` is a best uniform approximation of $`f` from $`V` when $`\|f - v\|` equals
+{name}`Metric.infDist` of $`f` and $`V`. Write $`e = f - v` for the error; its _extremal points_ are
+the points $`x` with $`|e x| = \|e\|`.
 
-* **Kolmogorov's criterion** (`TauCeti.norm_sub_eq_infDist_iff_forall_exists_mul_nonpos`): `v` is a
-  best approximation iff no `w ∈ V` has the sign of `e` at every extremal point, that is, iff
-  every `w ∈ V` satisfies `e x * w x ≤ 0` at some extremal point `x`. The underlying perturbation
-  estimate is `TauCeti.exists_pos_norm_sub_smul_lt_norm`.
-* **The characterization by extremal points**
-  (`TauCeti.norm_sub_eq_infDist_iff_exists_sum_mul_eq_zero`): when `V` is finite-dimensional,
-  `v` is a best approximation iff there are at most `dim V + 1` extremal points `x` and positive
-  weights `c x` with `∑ c x * e x * w x = 0` for every `w ∈ V`. The forward direction separates
-  `0` from the compact convex hull of the vectors `e x • (w ↦ w x)`, `x` extremal, and applies
-  Carathéodory's theorem.
+* *Kolmogorov's criterion* ({forward}`TauCeti.norm_sub_eq_infDist_iff_forall_exists_mul_nonpos`):
+  $`v` is a best approximation iff no $`w \in V` has the sign of $`e` at every extremal point, that
+  is, iff every $`w \in V` satisfies $`e(x) \cdot w(x) \le 0` at some extremal point $`x`. The
+  underlying perturbation estimate is {forward}`TauCeti.exists_pos_norm_sub_smul_lt_norm`.
+* *The characterization by extremal points*
+  ({forward}`TauCeti.norm_sub_eq_infDist_iff_exists_sum_mul_eq_zero`): when $`V` is
+  finite-dimensional, $`v` is a best approximation iff there are at most $`\dim V + 1` extremal
+  points $`x` and positive weights $`c(x)` with $`\sum c(x) \cdot e(x) \cdot w(x) = 0` for every
+  $`w \in V`. The forward direction separates $`0` from the compact convex hull of the vectors
+  $`e x \cdot (w \mapsto w x)`, $`x` extremal, and applies Carathéodory's theorem.
 
 On an interval, combined with the zero count of a Haar space, the characterization by extremal
 points yields the alternation theorem; on a general compact space it is the starting point of
@@ -38,9 +42,9 @@ Haar's theorem on uniqueness of best approximation.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 3, §4,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 3, §4,
   Theorems 4.1 and 4.2, pp. 71–72.
-* E. W. Cheney, *Introduction to Approximation Theory*, McGraw–Hill, 1966, Chapter 2, §§1–2
+* E. W. Cheney, _Introduction to Approximation Theory_, McGraw–Hill, 1966, Chapter 2, §§1–2
   (the Kolmogorov criterion and the characterization theorem).
 -/
 
@@ -54,8 +58,9 @@ namespace TauCeti
 
 variable {K : Type*} [TopologicalSpace K]
 
-/-- On a nonempty compact space, if `0 < e x * w x` at every point where `|e x|` attains `‖e‖`,
-then for some `c > 0` and `M < ‖e‖`, `|e x| ≤ M` wherever `e x * w x ≤ c / 2`. -/
+/-- On a nonempty compact space, if $`0 < e(x) \cdot w(x)` at every point where $`|e(x)|` attains
+$`\|e\|`, then for some $`c > 0` and $`M < \|e\|`, $`|e x| \le M` wherever
+$`e(x) \cdot w(x) \le c / 2`. -/
 private theorem exists_pos_sublevel_bound [CompactSpace K] [Nonempty K] {e w : C(K, ℝ)}
     (he : 0 < ‖e‖) (hw : ∀ x, |e x| = ‖e‖ → 0 < e x * w x) :
     ∃ c > 0, ∃ M < ‖e‖, ∀ x, e x * w x ≤ c / 2 → |e x| ≤ M := by
@@ -77,8 +82,9 @@ private theorem exists_pos_sublevel_bound [CompactSpace K] [Nonempty K] {e w : C
       (f := fun x ↦ |e x|) (by fun_prop)
     exact ⟨|e x₁|, hlt x₁ hx₁, fun x hxF ↦ hmax hxF⟩
 
-/-- If `w` has the sign of `e` at every point where `|e|` attains `‖e‖`, then a small step from `e`
-in the direction of `-w` lowers the uniform norm: `‖e - ε • w‖ < ‖e‖` for some `ε > 0`. -/
+/-- If {lean}`w` has the sign of {lean}`e` at every point where $`|e|` attains $`\|e\|`, then a
+small step from {lean}`e` in the direction of $`-w` lowers the uniform norm:
+$`\|e - \varepsilon \cdot w\| < \|e\|` for some $`\varepsilon > 0`. -/
 theorem exists_pos_norm_sub_smul_lt_norm [CompactSpace K] {e w : C(K, ℝ)} (he : e ≠ 0)
     (hw : ∀ x, |e x| = ‖e‖ → 0 < e x * w x) : ∃ ε : ℝ, 0 < ε ∧ ‖e - ε • w‖ < ‖e‖ := by
   have : Nonempty K := by
@@ -115,10 +121,10 @@ theorem exists_pos_norm_sub_smul_lt_norm [CompactSpace K] {e w : C(K, ℝ)} (he 
       nlinarith [sq_abs (e x), sq_le_sq.2 (by rwa [abs_of_pos he'] : |e x| ≤ |‖e‖|)]
     exact abs_lt_of_sq_lt_sq hsq he'.le
 
-/-- **Kolmogorov's criterion.** On a nonempty compact space `K`, an element `v` of a subspace `V`
-of `C(K, ℝ)` is a best uniform approximation of `f` iff every `w ∈ V` satisfies
-`(f - v) x * w x ≤ 0` at some extremal point `x` of `f - v`, a point where
-`|(f - v) x| = ‖f - v‖`. -/
+/-- *Kolmogorov's criterion.* On a nonempty compact space {lean}`K`, an element {lean}`v` of a
+subspace {lean}`V` of $`C(K, \mathbb{R})` is a best uniform approximation of {lean}`f` iff every
+$`w \in V` satisfies $`(f - v)(x) \cdot w(x) \le 0` at some extremal point $`x` of $`f - v`, a point
+where $`|(f - v) x| = \|f - v\|`. -/
 theorem norm_sub_eq_infDist_iff_forall_exists_mul_nonpos [CompactSpace K] [Nonempty K]
     {V : Submodule ℝ C(K, ℝ)} {f v : C(K, ℝ)} (hv : v ∈ V) :
     ‖f - v‖ = infDist f (V : Set C(K, ℝ)) ↔
@@ -145,8 +151,9 @@ theorem norm_sub_eq_infDist_iff_forall_exists_mul_nonpos [CompactSpace K] [Nonem
     rw [hux] at hxw
     exact (mul_sub_pos_of_abs_lt (hfux.trans_eq hx.symm)).not_ge hxw
 
-/-- If every `w ∈ V` satisfies `e x * w x ≤ 0` at some extremal point `x` of `e`, then `0` lies in
-the convex hull of the vectors `(e x * b j x)ⱼ`, `x` extremal, for any finite basis `b` of `V`. -/
+/-- If every $`w \in V` satisfies $`e(x) \cdot w(x) \le 0` at some extremal point $`x` of {lean}`e`,
+then $`0` lies in the convex hull of the vectors $`(e(x) \cdot b_j(x))_j`, $`x` extremal, for any
+finite basis {lean}`b` of {lean}`V`. -/
 private theorem zero_mem_convexHull_of_forall_exists_mul_nonpos [CompactSpace K]
     {V : Submodule ℝ C(K, ℝ)} {ι : Type*} [Finite ι] (b : Basis ι ℝ V) {e : C(K, ℝ)}
     (h : ∀ w ∈ V, ∃ x, |e x| = ‖e‖ ∧ e x * w x ≤ 0) :
@@ -175,11 +182,11 @@ private theorem zero_mem_convexHull_of_forall_exists_mul_nonpos [CompactSpace K]
   have := hgu (φ x) (subset_convexHull ℝ S ⟨x, hx, rfl⟩)
   linarith
 
-/-- **The characterization of best approximation by extremal points.** On a nonempty compact space
-`K`, an element `v` of a finite-dimensional subspace `V` of `C(K, ℝ)` is a best uniform
-approximation of `f` iff there are a nonempty finite set `s` of at most `dim V + 1` extremal points
-of `f - v` and positive weights `c x` such that `∑ x ∈ s, c x * (f - v) x * w x = 0` for every
-`w ∈ V`. -/
+/-- *The characterization of best approximation by extremal points.* On a nonempty compact space
+{lean}`K`, an element {lean}`v` of a finite-dimensional subspace {lean}`V` of $`C(K, \mathbb{R})` is
+a best uniform approximation of {lean}`f` iff there are a nonempty finite set $`s` of at most
+$`\dim V + 1` extremal points of $`f - v` and positive weights $`c(x)` such that
+$`\sum_{x \in s} c(x) \cdot (f - v)(x) \cdot w(x) = 0` for every $`w \in V`. -/
 theorem norm_sub_eq_infDist_iff_exists_sum_mul_eq_zero [CompactSpace K] [Nonempty K]
     {V : Submodule ℝ C(K, ℝ)} [FiniteDimensional ℝ V] {f v : C(K, ℝ)} (hv : v ∈ V) :
     ‖f - v‖ = infDist f (V : Set C(K, ℝ)) ↔

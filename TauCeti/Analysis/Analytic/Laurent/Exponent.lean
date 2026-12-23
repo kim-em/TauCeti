@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import TauCeti.Topology.LocallyConstant.Preconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent exponents in connected families
@@ -19,8 +22,9 @@ two such expressions at nearby points overlap, and uniqueness of the order of an
 germ identifies their exponents. Consequently the exponent is constant on a preconnected
 set of parameters.
 
-The pointwise uniqueness statement `laurentExponent_eq` is also exported, so that exponents
-obtained from independent constructions can be compared.
+The pointwise uniqueness statement
+{forward (full := TauCeti.laurentExponent_eq)}`laurentExponent_eq` is also exported, so that
+exponents obtained from independent constructions can be compared.
 
 The globalization result is stated simultaneously for an arbitrary family of functions. It is
 used for global root labels in parameterized Puiseux factorizations: the labels having finite
@@ -43,10 +47,11 @@ variable {I E 𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 omit [CompleteSpace 𝕜] in
-/-- **Uniqueness of the Laurent exponent at a point of the hyperplane.** If, near `(x, 0)`,
-the function `r` is both `b.2 ^ m * u b` and `b.2 ^ n * v b` off the hyperplane `b.2 = 0`,
-with `u` and `v` analytic and nonvanishing at `(x, 0)`, then `m = n`. No connectedness is
-needed: the two expressions are compared on the transverse line through `(x, 0)`. -/
+/-- *Uniqueness of the Laurent exponent at a point of the hyperplane.* If, near $`(x, 0)`, the
+function {lean}`r` is both $`b_2^m \cdot u(b)` and $`b_2^n \cdot v(b)` off the hyperplane
+$`b_2 = 0`, with {lean}`u` and {lean}`v` analytic and nonvanishing at $`(x, 0)`, then $`m = n`. No
+connectedness is needed: the two expressions are compared on the transverse line through $`(x, 0)`.
+-/
 theorem laurentExponent_eq {r u v : E × 𝕜 → 𝕜} {x : E} {m n : ℤ}
     (hu : AnalyticAt 𝕜 u (x, 0)) (hu0 : u (x, 0) ≠ 0)
     (hv : AnalyticAt 𝕜 v (x, 0)) (hv0 : v (x, 0) ≠ 0)
@@ -72,12 +77,12 @@ theorem laurentExponent_eq {r u v : E × 𝕜 → 𝕜} {x : E} {m n : ℤ}
     intro hz0
     simpa only [f, sub_zero, smul_eq_mul] using hz (by simpa using hz0)
 
-/-- **Laurent exponents are constant in preconnected families.** Suppose that, near every
-`(x, 0)` with `x ∈ S`, every function `r i` is a power of the transverse coordinate times
-an analytic unit. Then one exponent can be chosen for each global label `i`, independently
-of `x`. The analytic unit may still depend on the point.
+/-- *Laurent exponents are constant in preconnected families.* Suppose that, near every
+$`(x, 0)` with $`x \in S`, every function $`r(i)` is a power of the transverse coordinate times
+an analytic unit. Then one exponent can be chosen for each global label $`i`, independently
+of $`x`. The analytic unit may still depend on the point.
 
-No finiteness assumption on the label type is needed. Any pointwise property `P i e` of the
+No finiteness assumption on the label type is needed. Any pointwise property $`P(i, e)` of the
 exponents, such as a common lower bound, is retained. Negative exponents and an empty label type
 are allowed. -/
 theorem exists_laurentExponents_of_isPreconnected {S : Set E} (hSne : S.Nonempty)

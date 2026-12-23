@@ -12,6 +12,8 @@ import TauCeti.MeasureTheory.Group.ModularCharacter
 import TauCeti.MeasureTheory.Integral.PeakFunction
 import Mathlib.Topology.UniformSpace.HeineCantor
 
+set_option doc.verso true
+
 /-!
 # Approximate units of the twisted convolution algebra
 
@@ -43,7 +45,7 @@ estimates, not by dominated convergence along sequences. The approximate unit is
 the closed unit ball. Boundedness is what lets an approximate unit of a dense subalgebra serve
 for its completions, such as the `L¹` completion and the crossed products.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, where these
+The conventions follow Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2, where these
 functions form the approximate identity of `C_c(G, A)` used to construct the crossed product.
 
 ## Main statements
@@ -68,10 +70,10 @@ namespace TauCeti.CStarAction.ConvolutionAlgebra
 variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
   [MeasurableSpace G] {α : CStarAction G A} {μ : Measure G}
 
-/-! ### Elementary functions -/
+/-! # Elementary functions -/
 
-/-- The elementary functions `φ i ⊗ e` of nonnegative functions of unit integral and of an
-increasing approximate unit eventually lie in the closed unit ball of the convolution algebra. -/
+/-- The elementary functions $`\varphi i \otimes e` of nonnegative functions of unit integral and of
+an increasing approximate unit eventually lie in the closed unit ball of the convolution algebra. -/
 theorem eventually_norm_smulRight_le_one [PartialOrder A] [OpensMeasurableSpace G]
     [IsFiniteMeasureOnCompacts μ] {ι : Type*} {l : Filter ι} {φ : ι → C_c(G, ℝ)}
     (hφ : ∀ᶠ i in l, 0 ≤ φ i) (hφ1 : ∀ᶠ i in l, ∫ s, φ i s ∂μ = 1) {lA : Filter A}
@@ -84,11 +86,12 @@ theorem eventually_norm_smulRight_le_one [PartialOrder A] [OpensMeasurableSpace 
         simp_rw [abs_of_nonneg (hi0 _)]
     _ ≤ ∫ s, φ i s ∂μ := mul_le_of_le_one_right (integral_nonneg hi0) he
 
-/-! ### The approximation estimate -/
+/-! # The approximation estimate -/
 
-/-- The common estimate behind both convergences: if `u` is an average `∫ r, φ r • X s r` of
-values within `ε` of `f s`, weighted by a nonnegative `φ` of unit integral, and `u` agrees with
-`f` outside a compact set `C`, then `u` is within `ε * μ C` of `f` in the `L¹` norm. -/
+/-- The common estimate behind both convergences: if {lean}`u` is an average
+$`\int \varphi(r) \cdot X(s, r) \, d\mu(r)` of values within {lean}`ε` of $`f(s)`, weighted by a
+nonnegative {lean}`φ` of unit integral, and {lean}`u` agrees with {lean}`f` outside a compact set
+{lean}`C`, then {lean}`u` is within $`\varepsilon \cdot \mu(C)` of {lean}`f` in the $`L^1` norm. -/
 private theorem norm_sub_le_of_forall_mem_tsupport [OpensMeasurableSpace G]
     [IsFiniteMeasureOnCompacts μ]
     {φ : C_c(G, ℝ)} (hφ : 0 ≤ φ) (hφ1 : ∫ s, φ s ∂μ = 1) {u f : ConvolutionAlgebra α μ}
@@ -106,7 +109,7 @@ private theorem norm_sub_le_of_forall_mem_tsupport [OpensMeasurableSpace G]
   simpa using norm_setIntegral_le_of_norm_le_const (s := C) (f := fun s => ‖(u - f).ofConv s‖)
     hC.measure_lt_top fun s _ => by simpa using hpt s
 
-/-- The constant used to make the estimates of both convergences less than `ε`. -/
+/-- The constant used to make the estimates of both convergences less than {lean}`ε`. -/
 private theorem three_mul_mul_lt {ε m : ℝ} (hε : 0 < ε) (hm : 0 ≤ m) :
     3 * (ε / (3 * (m + 1))) * m < ε := by
   rw [mul_div_assoc', mul_div_mul_left _ _ three_ne_zero, div_mul_eq_mul_div,
@@ -116,11 +119,11 @@ private theorem three_mul_mul_lt {ε m : ℝ} (hε : 0 < ε) (hm : 0 ≤ m) :
 variable [PartialOrder A] [IsTopologicalGroup G] [LocallyCompactSpace G]
   [OpensMeasurableSpace G]
 
-/-! ### Convergence of the products -/
+/-! # Convergence of the products -/
 
-/-- **Left approximation.** Let `φ i` be eventually nonnegative real functions of unit integral
-whose supports shrink to the identity, and let `lA` be an increasing approximate unit of `A`.
-Then `(φ i ⊗ e) ⋆ f → f` in the `L¹` norm. -/
+/-- *Left approximation.* Let $`\varphi i` be eventually nonnegative real functions of unit integral
+whose supports shrink to the identity, and let {lean}`lA` be an increasing approximate unit of
+{lean}`A`. Then $`(\varphi(i) \otimes e) \star f \to f` in the $`L^1` norm. -/
 theorem tendsto_smulRight_mul [IsFiniteMeasureOnCompacts μ] {ι : Type*} {l : Filter ι}
     {φ : ι → C_c(G, ℝ)} (hφ : ∀ᶠ i in l, 0 ≤ φ i) (hφ1 : ∀ᶠ i in l, ∫ s, φ i s ∂μ = 1)
     (hφs : Tendsto (fun i => tsupport (φ i)) l (𝓝 1).smallSets) {lA : Filter A}
@@ -173,9 +176,9 @@ theorem tendsto_smulRight_mul [IsFiniteMeasureOnCompacts μ] {ι : Type*} {l : F
     linarith [norm_mul_sub_le_left e (α r (g (r⁻¹ * s))) (g s) (g s),
       mul_le_mul hien (hunif r (hiV hr) s) (norm_nonneg _) zero_le_one]
 
-/-- **Right approximation.** Let `φ i` be eventually nonnegative real functions of unit integral
-whose supports shrink to the identity, and let `lA` be an increasing approximate unit of `A`.
-Then `f ⋆ (φ i ⊗ e) → f` in the `L¹` norm of a Haar measure. -/
+/-- *Right approximation.* Let $`\varphi i` be eventually nonnegative real functions of unit
+integral whose supports shrink to the identity, and let {lean}`lA` be an increasing approximate unit
+of {lean}`A`. Then $`f \star (\varphi(i) \otimes e) \to f` in the $`L^1` norm of a Haar measure. -/
 theorem tendsto_mul_smulRight [BorelSpace G] [μ.IsHaarMeasure] {ι : Type*} {l : Filter ι}
     {φ : ι → C_c(G, ℝ)} (hφ : ∀ᶠ i in l, 0 ≤ φ i) (hφ1 : ∀ᶠ i in l, ∫ s, φ i s ∂μ = 1)
     (hφs : Tendsto (fun i => tsupport (φ i)) l (𝓝 1).smallSets) {lA : Filter A}
@@ -236,12 +239,13 @@ theorem tendsto_mul_smulRight [BorelSpace G] [μ.IsHaarMeasure] {ι : Type*} {l 
           rw [smul_sub, sub_add_sub_cancel]
       _ ≤ 3 * δ := (norm_add_le _ _).trans (by linarith [hunif t (hiV ht).1 s])
 
-/-! ### Approximate units -/
+/-! # Approximate units -/
 
-/-- **Approximate units of the twisted convolution algebra.** Let `φ i` be eventually nonnegative
-real functions of unit integral whose supports shrink to the identity, and let `lA` be an
-increasing approximate unit of `A`. Then the elementary functions `φ i ⊗ e`, `e` along `lA`, form
-an approximate unit of the convolution algebra of a Haar measure. -/
+/-- *Approximate units of the twisted convolution algebra.* Let $`\varphi i` be eventually
+nonnegative real functions of unit integral whose supports shrink to the identity, and let
+{lean}`lA` be an increasing approximate unit of {lean}`A`. Then the elementary functions
+$`\varphi i \otimes e`, $`e` along {lean}`lA`, form an approximate unit of the convolution algebra
+of a Haar measure. -/
 theorem isApproximateUnit_map_smulRight [BorelSpace G] [μ.IsHaarMeasure] {ι : Type*}
     {l : Filter ι} [l.NeBot]
     {φ : ι → C_c(G, ℝ)} (hφ : ∀ᶠ i in l, 0 ≤ φ i) (hφ1 : ∀ᶠ i in l, ∫ s, φ i s ∂μ = 1)
@@ -256,9 +260,9 @@ theorem isApproximateUnit_map_smulRight [BorelSpace G] [μ.IsHaarMeasure] {ι : 
     infer_instance
 
 variable (α μ) in
-/-- **The twisted convolution algebra has a bounded approximate unit.** For a Haar measure, the
+/-- *The twisted convolution algebra has a bounded approximate unit.* For a Haar measure, the
 convolution algebra has an approximate unit contained in its closed unit ball, made of elementary
-functions `φ ⊗ e` with `e` in the canonical approximate unit of `A`. -/
+functions $`\varphi \otimes e` with $`e` in the canonical approximate unit of {lean}`A`. -/
 theorem exists_isApproximateUnit_norm_le_one [StarOrderedRing A] [BorelSpace G]
     [μ.IsHaarMeasure] :
     ∃ l : Filter (ConvolutionAlgebra α μ), l.IsApproximateUnit ∧ ∀ᶠ u in l, ‖u‖ ≤ 1 := by

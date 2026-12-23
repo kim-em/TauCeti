@@ -19,68 +19,81 @@ import TauCeti.Analysis.Analytic.ExtractZeros
 import TauCeti.Analysis.Analytic.IteratedDeriv
 import TauCeti.Analysis.Analytic.IteratedFDeriv
 public import TauCeti.Analysis.Calculus.DSlope.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor series of functions of one variable
 
-The Taylor series `TauCeti.taylorSeries f a` of a function `f : 𝕜 → A` at `a`, with values in a
-normed algebra `A`, is the formal power series whose `n`-th coefficient is the value at `a` of the
-`n`-th iterated divided difference `(swap dslope a)^[n] f`. It uses no choice of a power series of
-`f`, and it depends only on the germ of `f` at `a` (`TauCeti.taylorSeries_congr`). When `f` has a
-power series `p` at `a`, its coefficients are the coefficients `p.coeff n`
-(`HasFPowerSeriesAt.coeff_taylorSeries`). Mathlib's `ftaylorSeries` records the iterated derivatives
-of a function as a formal multilinear series at each point; `TauCeti.taylorSeries` is the
-one-variable expansion as an element of the ring `PowerSeries A`, where formal expansions can be
-multiplied.
+The Taylor series {forward_lean}`TauCeti.taylorSeries f a` of a function $`f : \mathbb{k} \to A`
+at $`a`, with values in a normed algebra $`A`, is the formal power series whose $`n`-th
+coefficient is the value at $`a` of the $`n`-th iterated divided difference
+$`(\operatorname{swap}(\operatorname{dslope}, a))^{[n]}(f)`. It uses no choice of a power series of
+$`f`, and it depends only on the germ of $`f` at $`a` ({forward}`TauCeti.taylorSeries_congr`). When
+$`f` has a power series $`p` at $`a`, its coefficients are the coefficients
+{name}`FormalMultilinearSeries.coeff` of $`p` at $`n`
+({forward}`HasFPowerSeriesAt.coeff_taylorSeries`). Mathlib's {name}`ftaylorSeries` records the
+iterated derivatives of a function as a formal multilinear series at each point;
+{forward}`TauCeti.taylorSeries` is the one-variable expansion as an element of the ring
+{forward_lean}`PowerSeries A`, where formal expansions can be multiplied.
 
-For functions analytic at `a`, the Taylor series is additive and multiplicative, it determines the
-germ of the function, and it turns composition into formal substitution (`PowerSeries.subst`).
-Multiplicativity rests on the product rule for divided differences, `TauCeti.dslope_mul`, which
-gives the Cauchy product formula for the coefficients of the power series of a product
-(`HasFPowerSeriesAt.coeff_mul`). This is the coefficient calculus with which formal expansions of
-germs of analytic and meromorphic functions are compared with the functions themselves.
+For functions analytic at $`a`, the Taylor series is additive and multiplicative, it determines the
+germ of the function, and it turns composition into formal substitution ({name}`PowerSeries.subst`).
+Multiplicativity rests on the product rule for divided differences, {name}`TauCeti.dslope_mul`,
+which gives the Cauchy product formula for the coefficients of the power series of a product
+({forward}`HasFPowerSeriesAt.coeff_mul`). This is the coefficient calculus with which formal
+expansions of germs of analytic and meromorphic functions are compared with the functions
+themselves.
 
 ## Main declarations
 
-* `HasFPowerSeriesAt.coeff_mul`: the coefficients of the power series of `f * g` are the Cauchy
-  products of those of `f` and `g`.
-* `TauCeti.taylorSeries`: the Taylor series at a point, as a formal power series.
-* `TauCeti.taylorSeries_add`, `TauCeti.taylorSeries_mul`, `TauCeti.taylorSeries_const`,
-  `TauCeti.taylorSeries_const_smul`, `TauCeti.taylorSeries_pow`, `TauCeti.taylorSeries_prod`,
-  `AnalyticAt.taylorSeries_eval`: on analytic functions, `TauCeti.taylorSeries` preserves
-  constants, sums, products, scalar multiples, powers, and polynomial evaluation.
-* `TauCeti.taylorSeries_eq_C_add_X_mul`: the constant term and divided-difference tail.
-* `TauCeti.taylorSeries_inj`, `AnalyticOnNhd.eq_of_taylorSeries_eq`: two functions analytic at `a`
-  have the same Taylor series at `a` exactly when they agree near `a`, and globally analytic
-  functions on a preconnected normed field with the same Taylor series at `a` are equal everywhere.
-* `AnalyticAt.factorial_smul_coeff_taylorSeries`,
-  `AnalyticAt.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv`,
-  `AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div`,
-  `AnalyticAt.curry_left_coeff_taylorSeries_snd`: `n! • aₙ` is the `n`-th iterated
-  derivative, in characteristic zero `aₙ = (n!)⁻¹ • iteratedDeriv n f a` (or
-  `iteratedDeriv n f a / n!` into a normed field), and in characteristic zero slice Taylor
-  coefficients of a jointly analytic family are analytic in the parameter.
-* `TauCeti.derivative_taylorSeries`: formal differentiation of `taylorSeries f a` gives
-  `taylorSeries (deriv f) a`.
-* `TauCeti.taylorSeries_comp`, `TauCeti.taylorSeries_comp_mul_left`,
-  `TauCeti.taylorSeries_comp_mul_left_zero`: the Taylor series of a
-  composition `F ∘ φ` of scalar analytic functions is the formal substitution of the Taylor series
-  of `φ - φ a` into that of `F`, specializing to `PowerSeries.rescale` for left multiplication.
+* {forward}`HasFPowerSeriesAt.coeff_mul`: the coefficients of the power series of $`f \cdot g` are
+  the Cauchy products of those of $`f` and $`g`.
+* {forward}`TauCeti.taylorSeries`: the Taylor series at a point, as a formal power series.
+* {forward}`TauCeti.taylorSeries_add`, {forward}`TauCeti.taylorSeries_mul`,
+  {forward}`TauCeti.taylorSeries_const`, {forward}`TauCeti.taylorSeries_const_smul`,
+  {forward}`TauCeti.taylorSeries_pow`, {forward}`TauCeti.taylorSeries_prod`,
+  {forward}`AnalyticAt.taylorSeries_eval`: on analytic functions, {forward}`TauCeti.taylorSeries`
+  preserves constants, sums, products, scalar multiples, powers, and polynomial evaluation.
+* {forward}`TauCeti.taylorSeries_eq_C_add_X_mul`: the constant term and divided-difference tail.
+* {forward}`TauCeti.taylorSeries_inj`, {forward}`AnalyticOnNhd.eq_of_taylorSeries_eq`: two functions
+  analytic at $`a` have the same Taylor series at $`a` exactly when they agree near $`a`, and
+  globally analytic functions on a preconnected normed field with the same Taylor series at $`a` are
+  equal everywhere.
+* {forward}`AnalyticAt.factorial_smul_coeff_taylorSeries`,
+  {forward}`AnalyticAt.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv`,
+  {forward}`AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div`,
+  {forward}`AnalyticAt.curry_left_coeff_taylorSeries_snd`: $`n! \cdot a_n` is the $`n`-th iterated
+  derivative, in characteristic zero $`a_n = (n!)^{-1} \cdot \operatorname{iteratedDeriv}(n, f, a)`
+  (or $`\operatorname{iteratedDeriv}(n, f, a) / n!` into a normed field), and in characteristic zero
+  slice Taylor coefficients of a jointly analytic family are analytic in the parameter.
+* {forward}`TauCeti.derivative_taylorSeries`: formal differentiation of
+  $`\operatorname{taylorSeries}(f, a)` gives
+  $`\operatorname{taylorSeries}(\operatorname{deriv}(f), a)`.
+* {forward}`TauCeti.taylorSeries_comp`, {forward}`TauCeti.taylorSeries_comp_mul_left`,
+  {forward}`TauCeti.taylorSeries_comp_mul_left_zero`: the Taylor series of a composition
+  $`F \circ \varphi` of scalar analytic functions is the formal substitution of the Taylor series of
+  $`\varphi - \varphi a` into that of $`F`, specializing to {name}`PowerSeries.rescale` for left
+  multiplication.
 
 ## Provenance
 
 The Taylor-algebra, divided-coefficient, formal-derivative, and left-rescaling lemmas
-(`TauCeti.taylorSeries_prod`, `AnalyticAt.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv`,
-`AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div`, `AnalyticAt.taylorSeries_eval`,
-`TauCeti.derivative_taylorSeries`, `TauCeti.taylorSeries_comp_mul_left`) are adapted from
-`grh/src/Lib/CM/Sigma/Basic.lean` (`New.taylorAtZero`) and
-`grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean` of `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), refactored onto
-`TauCeti.taylorSeries` over arbitrary `[NontriviallyNormedField 𝕜]` and centers `a : 𝕜`.
+({forward}`TauCeti.taylorSeries_prod`,
+{forward}`AnalyticAt.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv`,
+{forward}`AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div`,
+{forward}`AnalyticAt.taylorSeries_eval`, {forward}`TauCeti.derivative_taylorSeries`,
+{forward}`TauCeti.taylorSeries_comp_mul_left`) are adapted from the file
+grh/src/Lib/CM/Sigma/Basic.lean (the source's definition New.taylorAtZero) and the file
+grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean of the repository
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC), refactored onto
+{forward}`TauCeti.taylorSeries` over arbitrary {forward_lean}`[NontriviallyNormedField 𝕜]` and
+centers $`a : \mathbb{k}`.
 
 ## References
 
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2.
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.2.
 -/
 
 public noncomputable section
@@ -111,9 +124,10 @@ theorem coeff_smul {R : Type*} [Semiring R] [Module R E] [ContinuousConstSMul R 
 
 end FormalMultilinearSeries
 
-/-- **The Cauchy product formula for power series coefficients.** If `f`, `g` and `f * g` have
-the power series `p`, `q` and `r` at `a`, then the `n`-th coefficient of `r` is
-`∑_{i + j = n} p.coeff i * q.coeff j`. -/
+/-- *The Cauchy product formula for power series coefficients.* If {lean}`f`, {lean}`g` and
+$`f \cdot g` have the power series {lean}`p`, {lean}`q` and {lean}`r` at {lean}`a`, then the
+{lean}`n`-th coefficient of {lean}`r` is
+$`\sum_{i + j = n} \operatorname{coeff}(p, i) \cdot \operatorname{coeff}(q, j)`. -/
 theorem HasFPowerSeriesAt.coeff_mul {p q r : FormalMultilinearSeries 𝕜 𝕜 A}
     (hf : HasFPowerSeriesAt f p a) (hg : HasFPowerSeriesAt g q a)
     (hfg : HasFPowerSeriesAt (f * g) r a) (n : ℕ) :
@@ -143,28 +157,30 @@ theorem HasFPowerSeriesAt.coeff_mul {p q r : FormalMultilinearSeries 𝕜 𝕜 A
 namespace TauCeti
 
 variable (f a) in
-/-- The **Taylor series** of `f` at `a`: the formal power series whose `n`-th coefficient is the
-value at `a` of the `n`-th iterated divided difference `(swap dslope a)^[n] f`. If `f` has a power
-series `p` at `a`, these are the coefficients of `p` (`HasFPowerSeriesAt.coeff_taylorSeries`). -/
+/-- The *Taylor series* of {lean}`f` at {lean}`a`: the formal power series whose $`n`-th coefficient
+is the value at {lean}`a` of the $`n`-th iterated divided difference
+$`(\operatorname{swap}(\operatorname{dslope}, a))^{[n]}(f)`. If {lean}`f` has a power series $`p` at
+{lean}`a`, these are the coefficients of $`p` ({forward}`HasFPowerSeriesAt.coeff_taylorSeries`). -/
 def taylorSeries : PowerSeries A :=
   PowerSeries.mk fun n ↦ (swap dslope a)^[n] f a
 
 variable (f a) in
-/-- The `n`-th coefficient of the Taylor series of `f` at `a` is the value at `a` of the `n`-th
-iterated divided difference. -/
+/-- The {lean}`n`-th coefficient of the Taylor series of {lean}`f` at {lean}`a` is the value at
+{lean}`a` of the {lean}`n`-th iterated divided difference. -/
 @[simp]
 theorem coeff_taylorSeries (n : ℕ) :
     PowerSeries.coeff n (taylorSeries f a) = (swap dslope a)^[n] f a :=
   PowerSeries.coeff_mk _ _
 
-/-- The coefficients of the Taylor series of `f` at `a` are those of any power series of `f`
-at `a`. -/
+/-- The coefficients of the Taylor series of {lean}`f` at {lean}`a` are those of any power series of
+{lean}`f` at {lean}`a`. -/
 theorem _root_.HasFPowerSeriesAt.coeff_taylorSeries {p : FormalMultilinearSeries 𝕜 𝕜 A}
     (hp : HasFPowerSeriesAt f p a) (n : ℕ) :
     PowerSeries.coeff n (taylorSeries f a) = p.coeff n := by
   rw [TauCeti.coeff_taylorSeries, hp.iterate_dslope_apply_eq_coeff]
 
-/-- The Taylor series of `f` at `a` depends only on the germ of `f` at `a`. -/
+/-- The Taylor series of {lean}`f` at {lean}`a` depends only on the germ of {lean}`f` at {lean}`a`.
+-/
 theorem taylorSeries_congr (h : f =ᶠ[𝓝 a] g) : taylorSeries f a = taylorSeries g a := by
   have key : ∀ n, (swap dslope a)^[n] f =ᶠ[𝓝 a] (swap dslope a)^[n] g := fun n ↦ by
     induction n with
@@ -186,7 +202,8 @@ theorem taylorSeries_const (c : A) : taylorSeries (fun _ : 𝕜 ↦ c) a = Power
   · simp only [Nat.succ_ne_zero, ↓reduceIte, FormalMultilinearSeries.coeff,
       constFormalMultilinearSeries_apply_succ, zero_apply]
 
-/-- The Taylor series of a sum of functions analytic at `a` is the sum of their Taylor series. -/
+/-- The Taylor series of a sum of functions analytic at {lean}`a` is the sum of their Taylor series.
+-/
 @[simp]
 theorem taylorSeries_add (hf : AnalyticAt 𝕜 f a) (hg : AnalyticAt 𝕜 g a) :
     taylorSeries (f + g) a = taylorSeries f a + taylorSeries g a := by
@@ -196,7 +213,7 @@ theorem taylorSeries_add (hf : AnalyticAt 𝕜 f a) (hg : AnalyticAt 𝕜 g a) :
   rw [map_add, (hp.add hq).coeff_taylorSeries, hp.coeff_taylorSeries, hq.coeff_taylorSeries,
     FormalMultilinearSeries.coeff_add]
 
-/-- **Taylor series of a product.** The Taylor series of a product of functions analytic at `a`
+/-- *Taylor series of a product.* The Taylor series of a product of functions analytic at {lean}`a`
 is the product of their Taylor series. -/
 @[simp]
 theorem taylorSeries_mul (hf : AnalyticAt 𝕜 f a) (hg : AnalyticAt 𝕜 g a) :
@@ -208,15 +225,15 @@ theorem taylorSeries_mul (hf : AnalyticAt 𝕜 f a) (hg : AnalyticAt 𝕜 g a) :
   rw [hr.coeff_taylorSeries, hp.coeff_mul hq hr, PowerSeries.coeff_mul]
   simp only [hp.coeff_taylorSeries, hq.coeff_taylorSeries]
 
-/-- The Taylor series of `c • f`, for `c : A` and `f` analytic at `a`, is the constant series `c`
-times the Taylor series of `f`. -/
+/-- The Taylor series of $`c \cdot f`, for $`c : A` and {lean}`f` analytic at {lean}`a`, is the
+constant series {lean}`c` times the Taylor series of {lean}`f`. -/
 @[simp]
 theorem taylorSeries_const_smul (c : A) (hf : AnalyticAt 𝕜 f a) :
     taylorSeries (c • f) a = PowerSeries.C c * taylorSeries f a := by
   rw [show c • f = (fun _ ↦ c) * f from funext fun _ ↦ smul_eq_mul .., taylorSeries_mul
     analyticAt_const hf, taylorSeries_const]
 
-/-- The Taylor series of a power of a function analytic at `a` is the power of its Taylor
+/-- The Taylor series of a power of a function analytic at {lean}`a` is the power of its Taylor
 series. -/
 @[simp]
 theorem taylorSeries_pow (hf : AnalyticAt 𝕜 f a) (n : ℕ) :
@@ -225,7 +242,7 @@ theorem taylorSeries_pow (hf : AnalyticAt 𝕜 f a) (n : ℕ) :
   | zero => rw [pow_zero, pow_zero, Pi.one_def, taylorSeries_const, map_one]
   | succ n ih => rw [pow_succ, taylorSeries_mul (hf.pow n) hf, ih, pow_succ]
 
-/-- The Taylor series at `a` of the coordinate `z ↦ z - a` is the variable `X`. -/
+/-- The Taylor series at {lean}`a` of the coordinate $`z \mapsto z - a` is the variable $`X`. -/
 @[simp]
 theorem taylorSeries_sub_const : taylorSeries (fun z : 𝕜 ↦ z - a) a = PowerSeries.X := by
   have hd : dslope (fun z : 𝕜 ↦ z - a) a = fun _ ↦ 1 := funext fun b ↦ by
@@ -240,12 +257,12 @@ theorem taylorSeries_sub_const : taylorSeries (fun z : 𝕜 ↦ z - a) a = Power
       ← coeff_taylorSeries, taylorSeries_const, PowerSeries.coeff_C, PowerSeries.coeff_X]
     rcases n with _ | n <;> simp
 
-/-- The Taylor series of the identity function at zero is the variable `X`. -/
+/-- The Taylor series of the identity function at zero is the variable $`X`. -/
 @[simp]
 theorem taylorSeries_id : taylorSeries (fun z : 𝕜 ↦ z) 0 = PowerSeries.X := by
   simpa using (taylorSeries_sub_const (𝕜 := 𝕜) (a := 0))
 
-/-- The Taylor series of the monomial `z ↦ z ^ n` at zero is `X ^ n`. -/
+/-- The Taylor series of the monomial $`z \mapsto z^n` at zero is $`X^n`. -/
 @[simp]
 theorem taylorSeries_pow_id (n : ℕ) :
     taylorSeries (fun z : 𝕜 ↦ z ^ n) 0 = PowerSeries.X ^ n := by
@@ -253,7 +270,7 @@ theorem taylorSeries_pow_id (n : ℕ) :
   rw [Function.id_def, taylorSeries_id] at h
   simpa [Pi.pow_def] using h
 
-/-- The Taylor series is its constant term plus `X` times the Taylor series of the
+/-- The Taylor series is its constant term plus $`X` times the Taylor series of the
 divided difference at the same centre. -/
 theorem taylorSeries_eq_C_add_X_mul :
     taylorSeries f a = PowerSeries.C (f a) +
@@ -263,7 +280,7 @@ theorem taylorSeries_eq_C_add_X_mul :
   · simp only [map_add, PowerSeries.coeff_C, Nat.succ_ne_zero, ↓reduceIte,
       PowerSeries.coeff_succ_X_mul, zero_add, coeff_taylorSeries, iterate_succ_apply]
 
-/-- The constant coefficient of the Taylor series of `f` at `a` is `f a`. -/
+/-- The constant coefficient of the Taylor series of {lean}`f` at {lean}`a` is {lean}`f a`. -/
 @[simp]
 theorem constantCoeff_taylorSeries : PowerSeries.constantCoeff (taylorSeries f a) = f a := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_taylorSeries, iterate_zero_apply]
@@ -299,14 +316,14 @@ theorem taylorSeries_neg : taylorSeries (-f) a = -taylorSeries f a := by
   ext n
   rw [coeff_taylorSeries, map_neg, coeff_taylorSeries, key, Pi.neg_apply]
 
-/-- The Taylor series of a difference of functions analytic at `a` is the difference of their
+/-- The Taylor series of a difference of functions analytic at {lean}`a` is the difference of their
 Taylor series. -/
 @[simp]
 theorem taylorSeries_sub (hf : AnalyticAt 𝕜 f a) (hg : AnalyticAt 𝕜 g a) :
     taylorSeries (f - g) a = taylorSeries f a - taylorSeries g a := by
   rw [sub_eq_add_neg, taylorSeries_add hf hg.neg, taylorSeries_neg, sub_eq_add_neg]
 
-/-- The Taylor series of a finite sum of functions analytic at `a` is the sum of their Taylor
+/-- The Taylor series of a finite sum of functions analytic at {lean}`a` is the sum of their Taylor
 series. -/
 theorem taylorSeries_sum {ι : Type*} (s : Finset ι) {f : ι → 𝕜 → A}
     (hf : ∀ i ∈ s, AnalyticAt 𝕜 (f i) a) :
@@ -321,7 +338,7 @@ theorem taylorSeries_sum {ι : Type*} (s : Finset ι) {f : ι → 𝕜 → A}
     rw [sum_insert hi, sum_insert hi, taylorSeries_add (hf i (mem_insert_self i s)) hs,
       ih fun j hj ↦ hf j (mem_insert_of_mem hj)]
 
-/-- The Taylor series of a finite product of functions analytic at `a` is the product of their
+/-- The Taylor series of a finite product of functions analytic at {lean}`a` is the product of their
 Taylor series. -/
 theorem taylorSeries_prod {ι : Type*} {B : Type*} [NormedCommRing B] [NormedAlgebra 𝕜 B]
     (s : Finset ι) {f : ι → 𝕜 → B} (hf : ∀ i ∈ s, AnalyticAt 𝕜 (f i) a) :
@@ -335,8 +352,8 @@ theorem taylorSeries_prod {ι : Type*} {B : Type*} [NormedCommRing B] [NormedAlg
     rw [prod_insert hi, prod_insert hi, taylorSeries_mul (hf i (mem_insert_self i s)) hs,
       ih fun j hj ↦ hf j (mem_insert_of_mem hj)]
 
-/-- **Uniqueness of Taylor expansions.** Two functions analytic at `a` have the same Taylor series
-at `a` if and only if they agree on a neighbourhood of `a`. -/
+/-- *Uniqueness of Taylor expansions.* Two functions analytic at {lean}`a` have the same Taylor
+series at {lean}`a` if and only if they agree on a neighbourhood of {lean}`a`. -/
 theorem taylorSeries_inj (hf : AnalyticAt 𝕜 f a) (hg : AnalyticAt 𝕜 g a) :
     taylorSeries f a = taylorSeries g a ↔ f =ᶠ[𝓝 a] g := by
   refine ⟨fun h ↦ ?_, taylorSeries_congr⟩
@@ -349,16 +366,16 @@ theorem taylorSeries_inj (hf : AnalyticAt 𝕜 f a) (hg : AnalyticAt 𝕜 g a) :
 
 end TauCeti
 
-/-- **Identity theorem from formal Taylor series.** Two globally analytic functions `f, g : 𝕜 → A`
-on a preconnected normed field `𝕜` with the same formal Taylor series at `a : 𝕜` are equal
-everywhere. -/
+/-- *Identity theorem from formal Taylor series.* Two globally analytic functions
+$`f, g : \mathbb{k} \to A` on a preconnected normed field {lean}`𝕜` with the same formal Taylor
+series at $`a : \mathbb{k}` are equal everywhere. -/
 theorem AnalyticOnNhd.eq_of_taylorSeries_eq [PreconnectedSpace 𝕜]
     (hf : AnalyticOnNhd 𝕜 f Set.univ) (hg : AnalyticOnNhd 𝕜 g Set.univ)
     (h : TauCeti.taylorSeries f a = TauCeti.taylorSeries g a) : f = g :=
   hf.eq_of_eventuallyEq hg ((TauCeti.taylorSeries_inj (hf a trivial) (hg a trivial)).mp h)
 
-/-- If the Taylor series of `g` at `b` is the image under a ring homomorphism `σ` of the Taylor
-series of `f` at `a`, then `g b = σ (f a)`. -/
+/-- If the Taylor series of {lean}`g` at {lean}`b` is the image under a ring homomorphism {lean}`σ`
+of the Taylor series of {lean}`f` at {lean}`a`, then {lean}`g b = σ (f a)`. -/
 theorem TauCeti.apply_eq_of_taylorSeries_eq_map {𝕜' B : Type*} [NontriviallyNormedField 𝕜']
     [NormedRing B] [NormedAlgebra 𝕜' B] {f : 𝕜 → A} {g : 𝕜' → B} {a : 𝕜} {b : 𝕜'} {σ : A →+* B}
     (h : TauCeti.taylorSeries g b = PowerSeries.map σ (TauCeti.taylorSeries f a)) :
@@ -366,8 +383,8 @@ theorem TauCeti.apply_eq_of_taylorSeries_eq_map {𝕜' B : Type*} [NontriviallyN
   simpa only [PowerSeries.coeff_map, TauCeti.coeff_taylorSeries, Function.iterate_zero, id_eq] using
     congrArg (PowerSeries.coeff 0) h
 
-/-- Linear independence transfers along Taylor-series conjugation for globally analytic `f` and
-locally analytic `g`. -/
+/-- Linear independence transfers along Taylor-series conjugation for globally analytic {lean}`f`
+and locally analytic {lean}`g`. -/
 theorem TauCeti.linearIndependent_of_taylorSeries_eq_map {𝕜' ι : Type*} [PreconnectedSpace 𝕜]
     [NontriviallyNormedField 𝕜'] {f : ι → 𝕜 → 𝕜} {g : ι → 𝕜' → 𝕜'} {a : 𝕜} {b : 𝕜'}
     {σ : 𝕜 →+* 𝕜'} (hf : ∀ i, AnalyticOnNhd 𝕜 (f i) Set.univ) (hg : ∀ i, AnalyticAt 𝕜' (g i) b)
@@ -410,17 +427,17 @@ theorem TauCeti.linearIndependent_of_taylorSeries_eq_map {𝕜' ι : Type*} [Pre
       (fun x ↦ c x * σ ((PowerSeries.coeff (k : ℕ)) (TauCeti.taylorSeries (f x) a)))
   exact fun i hi ↦ Fintype.linearIndependent_iff.1 hK' (fun j : s ↦ c j) hc' ⟨i, hi⟩
 
-/-- The `n`-th Taylor coefficient of a function analytic at `a`, multiplied by `n!`, is its `n`-th
-iterated derivative at `a`. -/
+/-- The {lean}`n`-th Taylor coefficient of a function analytic at {lean}`a`, multiplied by $`n!`, is
+its {lean}`n`-th iterated derivative at {lean}`a`. -/
 theorem AnalyticAt.factorial_smul_coeff_taylorSeries [CompleteSpace A] (hf : AnalyticAt 𝕜 f a)
     (n : ℕ) :
     n.factorial • PowerSeries.coeff n (TauCeti.taylorSeries f a) = iteratedDeriv n f a := by
   obtain ⟨p, hp⟩ := hf
   rw [hp.coeff_taylorSeries, hp.factorial_smul_coeff]
 
-/-- In characteristic zero, the `n`-th coefficient of `TauCeti.taylorSeries f a` for an analytic
-function `f : 𝕜 → A` into a complete normed `𝕜`-algebra `A` is
-`(n! : 𝕜)⁻¹ • iteratedDeriv n f a`. -/
+/-- In characteristic zero, the {lean}`n`-th coefficient of {lean}`TauCeti.taylorSeries f a` for an
+analytic function $`f : \mathbb{k} \to A` into a complete normed {lean}`𝕜`-algebra {lean}`A` is
+{lean}`((n.factorial : 𝕜))⁻¹ • iteratedDeriv n f a`. -/
 theorem AnalyticAt.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv [CompleteSpace A]
     [CharZero 𝕜] (hf : AnalyticAt 𝕜 f a) (n : ℕ) :
     PowerSeries.coeff n (TauCeti.taylorSeries f a) =
@@ -429,9 +446,9 @@ theorem AnalyticAt.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv [Compl
   have hfac : (n.factorial : 𝕜) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
   rw [← h, ← Nat.cast_smul_eq_nsmul 𝕜, inv_smul_smul₀ hfac]
 
-/-- In characteristic zero, if `f : E × 𝕜 → A` is jointly analytic at `p` and `A` is complete,
-then the `n`-th Taylor coefficient of the slice `y ↦ f (x, y)` at `p.2` is analytic in `x` at
-`p.1`. -/
+/-- In characteristic zero, if $`f : E \times \mathbb{k} \to A` is jointly analytic at {lean}`p` and
+{lean}`A` is complete, then the {lean}`n`-th Taylor coefficient of the slice $`y \mapsto f (x, y)`
+at {lean}`p.2` is analytic in $`x` at {lean}`p.1`. -/
 theorem AnalyticAt.curry_left_coeff_taylorSeries_snd
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [CharZero 𝕜] [CompleteSpace A] {f : E × 𝕜 → A} {p : E × 𝕜}
@@ -445,8 +462,9 @@ theorem AnalyticAt.curry_left_coeff_taylorSeries_snd
   filter_upwards [hnear] with x hx
   exact (hx.curry_right.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv n).symm
 
-/-- For an analytic function `f : 𝕜 → L` into a complete characteristic-zero normed field `L` over
-`𝕜`, the `n`-th coefficient of `TauCeti.taylorSeries f a` is `iteratedDeriv n f a / n!`. -/
+/-- For an analytic function $`f : \mathbb{k} \to L` into a complete characteristic-zero normed
+field {lean}`L` over {lean}`𝕜`, the {lean}`n`-th coefficient of {lean}`TauCeti.taylorSeries f a` is
+$`\operatorname{iteratedDeriv}(n, f, a) / n!`. -/
 theorem AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div {L : Type*} [NormedField L]
     [NormedAlgebra 𝕜 L] [CompleteSpace L] [CharZero L] {f : 𝕜 → L} (hf : AnalyticAt 𝕜 f a)
     (n : ℕ) :
@@ -455,8 +473,9 @@ theorem AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div {L : Type*} [NormedFi
   rw [hf.coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv n, Algebra.smul_def, map_inv₀,
     map_natCast, div_eq_inv_mul]
 
-/-- Evaluating a polynomial `P : Polynomial B` on a function `f : 𝕜 → B` analytic at `a`
-corresponds to evaluating `P` on `TauCeti.taylorSeries f a` in `PowerSeries B`. -/
+/-- Evaluating a polynomial {lean}`P : Polynomial B` on a function $`f : \mathbb{k} \to B` analytic
+at {lean}`a` corresponds to evaluating {lean}`P` on {lean}`TauCeti.taylorSeries f a` in
+{lean}`PowerSeries B`. -/
 @[simp]
 theorem AnalyticAt.taylorSeries_eval {B : Type*} [NormedCommRing B] [NormedAlgebra 𝕜 B]
     {f : 𝕜 → B} (hf : AnalyticAt 𝕜 f a) (P : Polynomial B) :
@@ -477,8 +496,8 @@ theorem AnalyticAt.taylorSeries_eval {B : Type*} [NormedCommRing B] [NormedAlgeb
 
 namespace TauCeti
 
-/-- Formal differentiation of the Taylor series of an analytic function `f : 𝕜 → B` at `a` gives
-the Taylor series of `deriv f` at `a`. -/
+/-- Formal differentiation of the Taylor series of an analytic function $`f : \mathbb{k} \to B` at
+{lean}`a` gives the Taylor series of {lean}`deriv f` at {lean}`a`. -/
 @[simp]
 theorem derivative_taylorSeries {B : Type*} [NormedCommRing B] [NormedAlgebra 𝕜 B]
     [CompleteSpace B] {f : 𝕜 → B} (hf : AnalyticAt 𝕜 f a) :
@@ -498,9 +517,10 @@ theorem derivative_taylorSeries {B : Type*} [NormedCommRing B] [NormedAlgebra �
   rw [h1, FormalMultilinearSeries.derivSeries_coeff_one, nsmul_eq_mul,
     mul_comm ((n + 1 : ℕ) : B), Nat.cast_add, Nat.cast_one]
 
-/-- **Taylor series of a composition.** If `φ` is analytic at `a` and `F` is analytic at `φ a`,
-the Taylor series of `F ∘ φ` at `a` is obtained by substituting the Taylor series of `φ - φ a` at
-`a`, which has constant coefficient `0`, into the Taylor series of `F` at `φ a`. -/
+/-- *Taylor series of a composition.* If {lean}`φ` is analytic at {lean}`a` and {lean}`F` is
+analytic at {lean}`φ a`, the Taylor series of $`F \circ \varphi` at {lean}`a` is obtained by
+substituting the Taylor series of $`\varphi - \varphi a` at {lean}`a`, which has constant
+coefficient $`0`, into the Taylor series of {lean}`F` at {lean}`φ a`. -/
 theorem taylorSeries_comp {F φ : 𝕜 → 𝕜} (hF : AnalyticAt 𝕜 F (φ a)) (hφ : AnalyticAt 𝕜 φ a) :
     taylorSeries (F ∘ φ) a =
       (taylorSeries F (φ a)).subst (taylorSeries φ a - PowerSeries.C (φ a)) := by
@@ -547,8 +567,8 @@ theorem taylorSeries_comp {F φ : 𝕜 → 𝕜} (hF : AnalyticAt 𝕜 F (φ a))
     exact add_comm _ _
   rw [hL, hR, map_add, map_add, hcoeff, hcoeff]
 
-/-- Left rescaling of a scalar analytic function corresponds to `PowerSeries.rescale` on its Taylor
-series. -/
+/-- Left rescaling of a scalar analytic function corresponds to {name}`PowerSeries.rescale` on its
+Taylor series. -/
 theorem taylorSeries_comp_mul_left {f : 𝕜 → 𝕜} {c : 𝕜} (hf : AnalyticAt 𝕜 f (c * a)) :
     taylorSeries (fun z ↦ f (c * z)) a = PowerSeries.rescale c (taylorSeries f (c * a)) := by
   have hφ : AnalyticAt 𝕜 (fun z : 𝕜 ↦ c * z) a := analyticAt_const.mul analyticAt_id
@@ -564,8 +584,8 @@ theorem taylorSeries_comp_mul_left {f : 𝕜 → 𝕜} {c : 𝕜} (hf : Analytic
     simp [PowerSeries.smul_eq_C_mul]
   simpa only [Function.comp_def, hsub, PowerSeries.rescale_eq_subst] using h
 
-/-- `TauCeti.taylorSeries_comp_mul_left` at the origin: the Taylor series at `0` of
-`z ↦ f (c * z)` is `PowerSeries.rescale c` of that of `f`. -/
+/-- {name}`TauCeti.taylorSeries_comp_mul_left` at the origin: the Taylor series at $`0` of
+{lean}`fun z ↦ f (c * z)` is {lean}`PowerSeries.rescale c` of that of {lean}`f`. -/
 theorem taylorSeries_comp_mul_left_zero {f : 𝕜 → 𝕜} {c : 𝕜} (hf : AnalyticAt 𝕜 f 0) :
     taylorSeries (fun z ↦ f (c * z)) 0 = PowerSeries.rescale c (taylorSeries f 0) := by
   simpa using taylorSeries_comp_mul_left (a := 0) (c := c) (by simpa using hf)

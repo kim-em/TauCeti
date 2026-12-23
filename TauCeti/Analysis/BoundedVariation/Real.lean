@@ -17,59 +17,65 @@ import TauCeti.Analysis.BoundedVariation.DerivativeMeasure
 import TauCeti.Analysis.BoundedVariation.Hyperplane
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variation and perimeter on the real line
 
-On the real line the variational total variation `|Du|(Ω)` bounds the classical variation of
-the Lebesgue values of `u`. If `x₀ ≤ x₁ ≤ ⋯ ≤ xₘ` are Lebesgue points of `u` with values
-`v₀, …, vₘ`, in the sense that the mean oscillation `⨍_{B(xᵢ, r)} |u - vᵢ|` tends to zero, and
-`[x₀, xₘ] ⊆ Ω`, then
+On the real line the variational total variation $`|Du|(\Omega)` bounds the classical variation of
+the Lebesgue values of $`u`. If $`x_0 \le x_1 \le \cdots \le x_m` are Lebesgue points of $`u` with
+values $`v_0, \ldots, v_m`, in the sense that the mean oscillation $`⨍_{B(x_i, r)} |u - v_i|` tends
+to zero, and $`[x_0, x_m] \subseteq \Omega`, then
 
-`∑ᵢ |vᵢ₊₁ - vᵢ| ≤ |Du|(Ω)`
+$`\sum_i |v_{i+1} - v_i| \le |Du|(\Omega)`
 
-(`TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn`). The test function is a combination
-`∑ᵢ εᵢ (ψ (c (y - xᵢ)) - ψ (c (y - xᵢ₊₁)))` of smooth steps `ψ = Real.smoothTransition`
-with signs `εᵢ = sign (vᵢ - vᵢ₊₁)`. Since the steps decrease along the points, the
-combination is bounded by the telescoping sum `ψ (c (y - x₀)) - ψ (c (y - xₘ)) ≤ 1`. Its
-derivative is a combination of approximate identities concentrating to the right of the
-points, so its pairing with `u` converges to `∑ᵢ |vᵢ₊₁ - vᵢ|` as `c → ∞`.
+({forward}`TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn`). The test function is a combination
+$`\sum_i \varepsilon_i (\psi(c (y - x_i)) - \psi(c (y - x_{i+1})))` of smooth steps
+{forward_lean}`ψ = Real.smoothTransition` with signs
+$`\varepsilon_i = \operatorname{sign}(v_i - v_{i+1})`. Since the steps decrease along the points,
+the combination is bounded by the telescoping sum $`\psi (c (y - x_0)) - \psi (c (y - x_m)) \le 1`.
+Its derivative is a combination of approximate identities concentrating to the right of the points,
+so its pairing with $`u` converges to $`\sum_i |v_{i+1} - v_i|` as $`c \to \infty`.
 
-For the indicator of a set `s`, almost every point is a Lebesgue point with value `0` or `1`.
-Counting alternations between points of `s` and of its complement gives a local perimeter bound,
+For the indicator of a set $`s`, almost every point is a Lebesgue point with value $`0` or $`1`.
+Counting alternations between points of $`s` and of its complement gives a local perimeter bound,
 the sharp one-dimensional isoperimetric inequality and its rigidity:
 
-* a set, null-measurable in an open interval `V`, that charges both itself and its complement in
-  `V` has perimeter at least `1` in `V` (`TauCeti.Real.one_le_perimeter_of_ordConnected`);
-* a null-measurable `s ⊆ ℝ` of positive finite measure has perimeter at least `2`
-  (`TauCeti.Real.two_le_perimeter`);
-* if `s` has finite measure and does not agree almost everywhere with any interval, then it has
-  perimeter at least `4` (`TauCeti.Real.four_le_perimeter`);
-* a bounded open interval has perimeter `2` (`TauCeti.Real.perimeter_Ioo`), and a set of
-  finite measure has perimeter `2` exactly when it agrees almost everywhere with a nonempty such
-  interval (`TauCeti.Real.perimeter_eq_two_iff`).
+* a set, null-measurable in an open interval $`V`, that charges both itself and its complement in
+  $`V` has perimeter at least $`1` in $`V`
+  ({forward}`TauCeti.Real.one_le_perimeter_of_ordConnected`);
+* a null-measurable $`s \subseteq \mathbb{R}` of positive finite measure has perimeter at least $`2`
+  ({forward}`TauCeti.Real.two_le_perimeter`);
+* if $`s` has finite measure and does not agree almost everywhere with any interval, then it has
+  perimeter at least $`4` ({forward}`TauCeti.Real.four_le_perimeter`);
+* a bounded open interval has perimeter $`2` ({forward}`TauCeti.Real.perimeter_Ioo`), and a set of
+  finite measure has perimeter $`2` exactly when it agrees almost everywhere with a nonempty such
+  interval ({forward}`TauCeti.Real.perimeter_eq_two_iff`).
 
 These are the statements about almost every line section that slicing arguments for sets of
-finite perimeter in higher dimensions apply: a section of perimeter less than `4` is an interval
+finite perimeter in higher dimensions apply: a section of perimeter less than $`4` is an interval
 up to a null set.
 
-By `TauCeti.perimeter_setOf_inner_lt`, a half-line with endpoint `x` has perimeter `1` in an open
-set containing `x` and `0` in any other open set (`TauCeti.Real.perimeter_Iio`,
-`TauCeti.Real.perimeter_Ioi`).
+By {name}`TauCeti.perimeter_setOf_inner_lt`, a half-line with endpoint $`x` has perimeter $`1` in an
+open set containing $`x` and $`0` in any other open set ({forward}`TauCeti.Real.perimeter_Iio`,
+{forward}`TauCeti.Real.perimeter_Ioi`).
 
 ## Main results
 
-* `TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn`: the variation of `u` along Lebesgue
-  points in `Ω` is at most `|Du|(Ω)`.
-* `TauCeti.Real.one_le_perimeter_of_ordConnected`: a set charging both itself and its complement
-  in an open interval has perimeter at least one there.
-* `TauCeti.Real.two_le_perimeter`, `TauCeti.Real.four_le_perimeter`,
-  `TauCeti.Real.perimeter_Ioo` and `TauCeti.Real.perimeter_eq_two_iff`.
-* `TauCeti.Real.perimeter_Iio` and `TauCeti.Real.perimeter_Ioi`: the perimeter of a half-line.
+* {forward}`TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn`: the variation of $`u` along
+  Lebesgue points in $`\Omega` is at most $`|Du|(\Omega)`.
+* {forward}`TauCeti.Real.one_le_perimeter_of_ordConnected`: a set charging both itself and its
+  complement in an open interval has perimeter at least one there.
+* {forward}`TauCeti.Real.two_le_perimeter`, {forward}`TauCeti.Real.four_le_perimeter`,
+  {forward}`TauCeti.Real.perimeter_Ioo` and {forward}`TauCeti.Real.perimeter_eq_two_iff`.
+* {forward}`TauCeti.Real.perimeter_Iio` and {forward}`TauCeti.Real.perimeter_Ioi`: the perimeter of
+  a half-line.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.10 (functions of bounded variation of one variable).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.2 (pointwise and essential variation in one variable).
@@ -82,8 +88,8 @@ open scoped Topology ENNReal Distributions BoundedContinuousFunction RealInnerPr
 
 namespace TauCeti.Real
 
-/-- The combination `∑ᵢ εᵢ (ψ (c (y - xᵢ)) - ψ (c (y - xᵢ₊₁)))` of smooth steps at monotone
-points, with coefficients of absolute value at most one, is bounded by one. -/
+/-- The combination $`\sum_i \varepsilon_i (\psi(c (y - x_i)) - \psi(c (y - x_{i+1})))` of smooth
+steps at monotone points, with coefficients of absolute value at most one, is bounded by one. -/
 private theorem abs_sum_mul_smoothTransition_sub_le {m : ℕ} {x : Fin (m + 1) → ℝ}
     (hx : Monotone x) {ε : Fin m → ℝ} (hε : ∀ i, |ε i| ≤ 1) {c : ℝ} (hc : 0 ≤ c) (y : ℝ) :
     |∑ i : Fin m, ε i * (Real.smoothTransition (c * (y - x i.castSucc)) -
@@ -106,8 +112,8 @@ private theorem abs_sum_mul_smoothTransition_sub_le {m : ℕ} {x : Fin (m + 1) �
       linarith [Real.smoothTransition.le_one (c * (y - x 0)),
         Real.smoothTransition.nonneg (c * (y - x (Fin.last m)))]
 
-/-- The combination of smooth steps at monotone points `x₀ ≤ ⋯ ≤ xₘ`, each rising on
-`[xᵢ, xᵢ + c⁻¹]`, vanishes outside `[x₀, xₘ + c⁻¹]`. -/
+/-- The combination of smooth steps at monotone points $`x_0 \le \cdots \le x_m`, each rising on
+$`[x_i, x_i + c^{-1}]`, vanishes outside $`[x_0, x_m + c^{-1}]`. -/
 private theorem sum_mul_smoothTransition_sub_eq_zero {m : ℕ} {x : Fin (m + 1) → ℝ}
     (hx : Monotone x) (ε : Fin m → ℝ) {c : ℝ} (hc : 0 < c) {y : ℝ}
     (hy : y ∉ Icc (x 0) (x (Fin.last m) + c⁻¹)) :
@@ -128,7 +134,7 @@ private theorem sum_mul_smoothTransition_sub_eq_zero {m : ℕ} {x : Fin (m + 1) 
     simp [h]
 
 /-- The derivative of the smooth-step combination
-`∑ᵢ εᵢ (ψ (c (y - xᵢ)) - ψ (c (y - xᵢ₊₁)))`. -/
+$`\sum_i \varepsilon_i (\psi(c (y - x_i)) - \psi(c (y - x_{i+1})))`. -/
 private theorem hasDerivAt_sum_mul_smoothTransition_sub {m : ℕ} (ε : Fin m → ℝ)
     (x : Fin (m + 1) → ℝ) {c : ℝ} (y : ℝ) :
     HasDerivAt (fun y => ∑ i : Fin m, ε i * (Real.smoothTransition (c * (y - x i.castSucc)) -
@@ -141,7 +147,8 @@ private theorem hasDerivAt_sum_mul_smoothTransition_sub {m : ℕ} (ε : Fin m �
       (by rw [id, mul_one, mul_comm])
   exact HasDerivAt.fun_sum fun i _ => ((hstep _ y).sub (hstep _ y)).const_mul (ε i)
 
-/-- The smooth-step combination `∑ᵢ εᵢ (ψ (c (y - xᵢ)) - ψ (c (y - xᵢ₊₁)))` is smooth. -/
+/-- The smooth-step combination $`\sum_i \varepsilon_i (\psi(c (y - x_i)) - \psi(c (y - x_{i+1})))`
+is smooth. -/
 private theorem contDiff_sum_mul_smoothTransition_sub {m : ℕ} {c : ℝ} (ε : Fin m → ℝ)
     (x : Fin (m + 1) → ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) fun y => ∑ i : Fin m, ε i *
@@ -151,11 +158,12 @@ private theorem contDiff_sum_mul_smoothTransition_sub {m : ℕ} {c : ℝ} (ε : 
     Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))
   exact ContDiff.sum fun i _ => contDiff_const.mul ((hstep _).sub (hstep _))
 
-/-- **The smooth-step test function.** For monotone points `x₀ ≤ ⋯ ≤ xₘ` with
-`[x₀, xₘ + c⁻¹] ⊆ Ω` and coefficients `|εᵢ| ≤ 1`, the combination
-`∑ᵢ εᵢ (ψ (c (y - xᵢ)) - ψ (c (y - xᵢ₊₁)))` is a test function on `Ω` of sup norm at most one.
-Its derivative pairs with `u` to the corresponding combination of the kernel pairings
-`∫ c ψ'(c (y - xᵢ)) u y dy`, which is therefore at most `|Du|(Ω)`. -/
+/-- *The smooth-step test function.* For monotone points $`x_0 \le \cdots \le x_m` with
+$`[x_0, x_m + c^{-1}] \subseteq \Omega` and coefficients $`|\varepsilon_i| \le 1`, the combination
+$`\sum_i \varepsilon_i (\psi(c (y - x_i)) - \psi(c (y - x_{i+1})))` is a test function on {lean}`Ω`
+of sup norm at most one. Its derivative pairs with {lean}`u` to the corresponding combination of the
+kernel pairings $`\int c \psi'(c (y - x_i)) u(y) \, dy`, which is therefore at most $`|Du|(\Omega)`.
+-/
 private theorem ofReal_sum_mul_sub_le_totalVariationOn {Ω : Opens ℝ} {u : ℝ → ℝ} {m : ℕ}
     {x : Fin (m + 1) → ℝ} (hx : Monotone x) {ε : Fin m → ℝ} (hε : ∀ i, |ε i| ≤ 1) {c : ℝ}
     (hc : 0 < c) (hΩ : Icc (x 0) (x (Fin.last m) + c⁻¹) ⊆ Ω)
@@ -202,10 +210,10 @@ private theorem ofReal_sum_mul_sub_le_totalVariationOn {Ω : Opens ℝ} {u : ℝ
         rw [eNorm_one, one_mul]
         exact mul_le_of_le_one_left zero_le hTnorm
 
-/-- **The variation along Lebesgue points is bounded by the total variation.** Let
-`x₀ ≤ x₁ ≤ ⋯ ≤ xₘ` be points with `[x₀, xₘ] ⊆ Ω` at which `u` has Lebesgue values `vᵢ`, that
-is, the mean oscillation `⨍_{B(xᵢ, r)} |u - vᵢ|` tends to zero as `r → 0`. Then
-`∑ᵢ |vᵢ₊₁ - vᵢ| ≤ |Du|(Ω)`. -/
+/-- *The variation along Lebesgue points is bounded by the total variation.* Let
+$`x_0 \le x_1 \le \cdots \le x_m` be points with $`[x_0, x_m] \subseteq \Omega` at which {lean}`u`
+has Lebesgue values $`v_i`, that is, the mean oscillation $`⨍_{B(x_i, r)} |u - v_i|` tends to zero
+as $`r \to 0`. Then $`\sum_i |v_{i+1} - v_i| \le |Du|(\Omega)`. -/
 theorem ofReal_sum_abs_sub_le_totalVariationOn {Ω : Opens ℝ} {u : ℝ → ℝ}
     (hu : LocallyIntegrableOn u Ω) {m : ℕ} {x v : Fin (m + 1) → ℝ} (hx : Monotone x)
     (hΩ : Icc (x 0) (x (Fin.last m)) ⊆ Ω)
@@ -248,9 +256,9 @@ theorem ofReal_sum_abs_sub_le_totalVariationOn {Ω : Opens ℝ} {u : ℝ → ℝ
     rw [Real.closedBall_eq_Icc]
     exact ⟨by linarith [inv_pos.2 hc0], hy.2⟩
 
-/-- Monotone Lebesgue points of the indicator of a measurable set `s`, spanning an interval in
-`V`, bound its perimeter in `V` from below by the number of alternations between `s` and its
-complement. -/
+/-- Monotone Lebesgue points of the indicator of a measurable set {lean}`s`, spanning an interval in
+{lean}`V`, bound its perimeter in {lean}`V` from below by the number of alternations between
+{lean}`s` and its complement. -/
 private theorem ofReal_sum_le_perimeter {s : Set ℝ} (hs : MeasurableSet s) {V : Opens ℝ} {m : ℕ}
     {x : Fin (m + 1) → ℝ} (hx : Monotone x) (hV : Icc (x 0) (x (Fin.last m)) ⊆ V)
     (hxs : ∀ i, Tendsto (fun r => ⨍ y in closedBall (x i) r,
@@ -264,8 +272,8 @@ private theorem ofReal_sum_le_perimeter {s : Set ℝ} (hs : MeasurableSet s) {V 
   rw [perimeter_def]
   exact ofReal_sum_abs_sub_le_totalVariationOn (v := fun i => s.indicator 1 (x i)) hu hx hV hxs
 
-/-- A measurable set `s ⊆ ℝ` that charges both itself and its complement in an open interval `V`
-has perimeter at least one in `V`. -/
+/-- A measurable set $`s \subseteq \mathbb{R}` that charges both itself and its complement in an
+open interval {lean}`V` has perimeter at least one in {lean}`V`. -/
 private theorem one_le_perimeter_of_ordConnected_of_measurableSet {s : Set ℝ}
     (hs : MeasurableSet s) {V : Opens ℝ} (hV : (V : Set ℝ).OrdConnected)
     (h1 : volume (s ∩ V) ≠ 0) (h0 : volume (sᶜ ∩ V) ≠ 0) : 1 ≤ perimeter volume V s := by
@@ -288,9 +296,9 @@ private theorem one_le_perimeter_of_ordConnected_of_measurableSet {s : Set ℝ}
   · simpa [has, notMem_of_mem_compl hbs] using key h haV hbV ha hb
   · simpa [has, notMem_of_mem_compl hbs] using key h hbV haV hb ha
 
-/-- **A local lower bound for the perimeter on the line.** A set `s ⊆ ℝ`, null-measurable in an
-open interval `V`, that charges both itself and its complement in `V` has perimeter at least one
-in `V`. -/
+/-- *A local lower bound for the perimeter on the line.* A set $`s \subseteq \mathbb{R}`,
+null-measurable in an open interval {lean}`V`, that charges both itself and its complement in
+{lean}`V` has perimeter at least one in {lean}`V`. -/
 theorem one_le_perimeter_of_ordConnected {s : Set ℝ} {V : Opens ℝ}
     (hs : NullMeasurableSet s (volume.restrict V)) (hV : (V : Set ℝ).OrdConnected)
     (h1 : volume (s ∩ V) ≠ 0) (h0 : volume (sᶜ ∩ V) ≠ 0) : 1 ≤ perimeter volume V s := by
@@ -312,9 +320,9 @@ private theorem exists_measurableSet_ae_eq {s : Set ℝ} (hs : NullMeasurableSet
     perimeter_congr_ae (ae_restrict_of_ae hs.toMeasurable_ae_eq.symm),
     (measure_toMeasurable s).symm⟩
 
-/-- A set `s ⊆ ℝ` of finite measure misses almost every point of each ray, so a property holding
-almost everywhere holds at some point outside `s` to the left of `b` and at some point outside `s`
-to the right of `b'`. -/
+/-- A set $`s \subseteq \mathbb{R}` of finite measure misses almost every point of each ray, so a
+property holding almost everywhere holds at some point outside {lean}`s` to the left of {lean}`b`
+and at some point outside {lean}`s` to the right of {lean}`b'`. -/
 private theorem exists_notMem_lt_and_gt {s : Set ℝ} (hfin : volume s ≠ ∞) {P : ℝ → Prop}
     (hP : ∀ᵐ x, P x) (b b' : ℝ) : (∃ a < b, a ∉ s ∧ P a) ∧ ∃ c > b', c ∉ s ∧ P c := by
   obtain ⟨a, ⟨hab, has⟩, ha⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae (s := Iio b \ s)
@@ -369,23 +377,23 @@ private theorem four_le_perimeter_of_measurableSet {s : Set ℝ} (hs : Measurabl
   have h4 : (1 + (1 + (1 + 1)) : ℝ) = 4 := by norm_num
   simpa [Fin.sum_univ_succ, has, hbs, hzs, hb's, hcs, h4] using h
 
-/-- **The isoperimetric inequality on the line.** A null-measurable set of positive finite measure
-in `ℝ` has perimeter at least two. -/
+/-- *The isoperimetric inequality on the line.* A null-measurable set of positive finite measure
+in $`\mathbb{R}` has perimeter at least two. -/
 theorem two_le_perimeter {s : Set ℝ} (hs : NullMeasurableSet s) (h0 : volume s ≠ 0)
     (hfin : volume s ≠ ∞) : 2 ≤ perimeter volume ⊤ s := by
   obtain ⟨t, ht, -, hst, hvol⟩ := exists_measurableSet_ae_eq hs
   rw [hvol] at h0 hfin
   exact hst ▸ two_le_perimeter_of_measurableSet ht h0 hfin
 
-/-- A null-measurable set of finite measure in `ℝ` that does not agree almost everywhere with any
-interval has perimeter at least four. -/
+/-- A null-measurable set of finite measure in $`\mathbb{R}` that does not agree almost everywhere
+with any interval has perimeter at least four. -/
 theorem four_le_perimeter {s : Set ℝ} (hs : NullMeasurableSet s) (hfin : volume s ≠ ∞)
     (h : ∀ I : Set ℝ, I.OrdConnected → ¬s =ᵐ[volume] I) : 4 ≤ perimeter volume ⊤ s := by
   obtain ⟨t, ht, hst, hP, hvol⟩ := exists_measurableSet_ae_eq hs
   rw [hvol] at hfin
   exact hP ▸ four_le_perimeter_of_measurableSet ht hfin fun I hI hI' => h I hI (hst.trans hI')
 
-/-- A bounded open interval of `ℝ` has perimeter two. -/
+/-- A bounded open interval of $`\mathbb{R}` has perimeter two. -/
 theorem perimeter_Ioo {a b : ℝ} (hab : a < b) : perimeter volume ⊤ (Ioo a b) = 2 := by
   refine le_antisymm ?_ (two_le_perimeter measurableSet_Ioo.nullMeasurableSet (by simp [hab])
     (by simp))
@@ -404,8 +412,9 @@ theorem perimeter_Ioo {a b : ℝ} (hab : a < b) : perimeter volume ⊤ (Ioo a b)
   rw [Real.norm_eq_abs, abs_le] at ha hb
   linarith
 
-/-- **The perimeter of a half-line ending at a point**: by `TauCeti.perimeter_setOf_inner_lt`, the
-perimeter of `(-∞, x)` in an open set `Ω` is `1` if `x ∈ Ω` and `0` otherwise. -/
+/-- *The perimeter of a half-line ending at a point*: by {name}`TauCeti.perimeter_setOf_inner_lt`,
+the perimeter of $`(-\infty, x)` in an open set {lean}`Ω` is $`1` if $`x \in \Omega` and $`0`
+otherwise. -/
 @[simp]
 theorem perimeter_Iio (x : ℝ) (Ω : Opens ℝ) :
     perimeter volume Ω (Iio x) = (Ω : Set ℝ).indicator 1 x := by
@@ -415,16 +424,16 @@ theorem perimeter_Iio (x : ℝ) (Ω : Opens ℝ) :
   rw [hlt, heq] at h
   by_cases hx : x ∈ (Ω : Set ℝ) <;> simpa [hx] using h
 
-/-- **The perimeter of a half-line starting at a point**: the perimeter of `(x, ∞)` in an open
-set `Ω` is `1` if `x ∈ Ω` and `0` otherwise. -/
+/-- *The perimeter of a half-line starting at a point*: the perimeter of $`(x, \infty)` in an open
+set {lean}`Ω` is $`1` if $`x \in \Omega` and $`0` otherwise. -/
 @[simp]
 theorem perimeter_Ioi (x : ℝ) (Ω : Opens ℝ) :
     perimeter volume Ω (Ioi x) = (Ω : Set ℝ).indicator 1 x := by
   rw [← compl_Iic, perimeter_compl, perimeter_congr_ae (ae_restrict_of_ae Iio_ae_eq_Iic.symm)]
   exact perimeter_Iio x Ω
 
-/-- **Equality in the isoperimetric inequality on the line.** A null-measurable set of finite
-measure in `ℝ` has perimeter two exactly when it agrees almost everywhere with a nonempty bounded
+/-- *Equality in the isoperimetric inequality on the line.* A null-measurable set of finite measure
+in $`\mathbb{R}` has perimeter two exactly when it agrees almost everywhere with a nonempty bounded
 open interval. -/
 theorem perimeter_eq_two_iff {s : Set ℝ} (hs : NullMeasurableSet s) (hfin : volume s ≠ ∞) :
     perimeter volume ⊤ s = 2 ↔ ∃ a b, a < b ∧ s =ᵐ[volume] Ioo a b := by

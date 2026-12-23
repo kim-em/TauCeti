@@ -11,18 +11,23 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Analysis.Asymptotics.Arith
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
 
+set_option doc.verso true
+
 /-!
 # Counting integers detected by large weights
 
-Suppose that at scale `T` a finite family of nonnegative weights on `[1, T²]` has sums
-`O(T^a)`. If every integer in a set `S` with `q * n ≤ T²` is detected by a weight of size at
-least `T^b` in some member of the family, then `S` has counting function `O(x^((a - b)/2))`.
-For theta tails in quadratic-twist zero detection, the exponents are `a = 2 + δ` and
-`b = 2 * δ`, giving the power saving `δ/2`.
+Suppose that at scale $`T` a finite family of nonnegative weights on $`[1, T^2]` has sums $`O(T^a)`.
+If every integer in a set $`S` with $`q \cdot n \le T^2` is detected by a weight of size at least
+$`T^b` in some member of the family, then $`S` has counting function $`O(x^{(a - b)/2})`. For theta
+tails in quadratic-twist zero detection, the exponents are $`a = 2 + \delta` and
+$`b = 2 \cdot \delta`, giving the power saving $`\delta/2`.
 
-The theta-tail application uses the counting argument in `New.exists_card_zero_quadTwist_le`
-from [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207),
-`grh/src/Lib/Analytic/QuadraticTwist.lean`.
+The theta-tail application uses the counting argument in the source's counting lemma on quadratic
+twists with zero count from
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207),
+[grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist].
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
 -/
 
 public section
@@ -31,9 +36,10 @@ open Asymptotics Filter Finset Real
 
 namespace Set
 
-/-- Detection at threshold `T ^ b` and total weights of order `T ^ a` give a count of order
-`x ^ ((a - b) / 2)`. The count starts at `1`, as does the sum supplying the bound. The parameter
-`q` allows the detection range to be shortened to `q * n ≤ T²` without changing the exponent. -/
+/-- Detection at threshold $`T^b` and total weights of order $`T^a` give a count of order
+$`x^{(a - b) / 2}`. The count starts at $`1`, as does the sum supplying the bound. The parameter
+{lean}`q` allows the detection range to be shortened to $`q \cdot n \le T^2` without changing the
+exponent. -/
 theorem isBigO_ncard_of_threshold_sums {ι : Type*} [Finite ι] (S : Set ℕ)
     (w : ι → ℝ → ℕ → ℝ) (q a b : ℝ)
     (hw : ∀ᶠ T : ℝ in atTop, ∀ i n, n ∈ Finset.Icc 1 ⌊T ^ 2⌋₊ → 0 ≤ w i T n)

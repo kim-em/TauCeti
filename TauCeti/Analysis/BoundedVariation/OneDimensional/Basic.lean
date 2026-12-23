@@ -10,12 +10,14 @@ public import Mathlib.MeasureTheory.VectorMeasure.BoundedVariation
 public import TauCeti.Analysis.BoundedVariation.TotalVariation
 import Mathlib.Analysis.BoundedVariation
 
+set_option doc.verso true
+
 /-!
 # Classical bounded variation and the distributional derivative
 
 For a Banach-valued function of bounded variation on the real line, Mathlib's
-`BoundedVariationOn.vectorMeasure` is its distributional derivative: integrating the
-function against the derivative of a compactly supported `C¹` test function is the negative
+{name}`BoundedVariationOn.vectorMeasure` is its distributional derivative: integrating the
+function against the derivative of a compactly supported $`C^1` test function is the negative
 of the integral of the test function against that measure. Values at individual jumps do not
 matter; the measure records the difference between the right and left limits.
 
@@ -43,8 +45,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {f : ℝ → E}
 
 /-- The classical derivative measure of a globally bounded-variation function is its
-measure-valued distributional derivative. The test function is only required to be `C¹`.
-Neither continuity of `f` nor integrability of `f` on the whole line is assumed. -/
+measure-valued distributional derivative. The test function is only required to be $`C^1`.
+Neither continuity of {lean}`f` nor integrability of {lean}`f` on the whole line is assumed. -/
 theorem integral_deriv_smul_eq_neg_integral_vectorMeasure
     (hf : BoundedVariationOn f univ) {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hcφ : HasCompactSupport φ) :

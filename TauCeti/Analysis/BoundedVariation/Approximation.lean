@@ -16,46 +16,51 @@ import TauCeti.Analysis.Convolution.Basic
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth strict approximation
 
 Every integrable real function on a finite-dimensional real inner product space admits
-compactly supported smooth approximations converging in `L¹` and in total variation.
+compactly supported smooth approximations converging in $`L^1` and in total variation.
 The variation may be infinite. For a BV function this is strict approximation, which is
 weaker than convergence in the BV norm: jumps and singular derivatives are allowed.
 
 Compact support makes the approximations suitable for choosing bounded regular superlevel
 sets. Spatial cutoffs first control the error at infinity; mollification then provides
 smoothness without losing compact support. The central formal inputs are
-`TauCeti.totalVariationOn_top_mul_le`, the quantitative radial cutoffs in
-`TauCeti.exists_forall_contDiff_cutoff_closedBall`, and
-`ContDiffBump.totalVariationOn_normed_convolution_le`.
+{name}`TauCeti.totalVariationOn_top_mul_le`, the quantitative radial cutoffs in
+{name}`TauCeti.exists_forall_contDiff_cutoff_closedBall`, and
+{name}`ContDiffBump.totalVariationOn_normed_convolution_le`.
 
-On an arbitrary open set `Ω`, a function `u` locally integrable on `Ω` is the limit of functions
-smooth on `Ω` converging to it in `L¹(Ω)` whose variations on `Ω` converge to `|Du|(Ω)`, again
-finite or infinite. Neither boundedness nor boundary regularity of `Ω` is needed. The approximation
-is the locally finite sum `∑ k, ρ_k ⋆ (ζ k u)` over a nonnegative decomposition of unity `(ζ k)` of
-`Ω` (`IsOpen.exists_contDiff_decomposition_cutoff`), with mollifiers `ρ_k` whose radii are chosen
-piece by piece. Pairing it with a test vector field `φ`, the terms `ζ k div φ` combine into the
-divergence of one test vector field of norm at most one, while the remaining terms `u Dζ k`, whose
-sum vanishes, only contribute their small mollification errors. All the `ρ_k` are rescalings of
-one kernel, so the averages over translates defining the different pieces can be taken jointly.
+On an arbitrary open set $`\Omega`, a function $`u` locally integrable on $`\Omega` is the limit of
+functions smooth on $`\Omega` converging to it in $`L^1(\Omega)` whose variations on $`\Omega`
+converge to $`|Du|(\Omega)`, again finite or infinite. Neither boundedness nor boundary regularity
+of $`\Omega` is needed. The approximation is the locally finite sum
+$`\sum_k \rho_k \star (\zeta k u)` over a nonnegative decomposition of unity $`(\zeta k)` of
+$`\Omega` ({name}`IsOpen.exists_contDiff_decomposition_cutoff`), with mollifiers $`\rho_k` whose
+radii are chosen piece by piece. Pairing it with a test vector field $`\varphi`, the terms
+$`\zeta k \operatorname{div} \varphi` combine into the divergence of one test vector field of norm
+at most one, while the remaining terms $`u D\zeta k`, whose sum vanishes, only contribute their
+small mollification errors. All the $`\rho_k` are rescalings of one kernel, so the averages over
+translates defining the different pieces can be taken jointly.
 
 ## Main results
 
-* `MeasureTheory.Integrable.exists_contDiff_hasCompactSupport_strict_approximation`: compactly
-  supported smooth strict approximation on the whole space.
-* `MeasureTheory.LocallyIntegrableOn.exists_contDiffOn_strict_approximation`: strict
+* {forward}`MeasureTheory.Integrable.exists_contDiff_hasCompactSupport_strict_approximation`:
+  compactly supported smooth strict approximation on the whole space.
+* {forward}`MeasureTheory.LocallyIntegrableOn.exists_contDiffOn_strict_approximation`: strict
   approximation on an open set by functions smooth on it.
-* `MeasureTheory.LocallyIntegrableOn.exists_contDiffOn_tendsto_setLIntegral_enorm_fderiv`: the same
-  approximation, with `∫_Ω ‖∇w‖ → |Du|(Ω)`.
+* {forward}`MeasureTheory.LocallyIntegrableOn.exists_contDiffOn_tendsto_setLIntegral_enorm_fderiv`:
+  the same approximation, with $`\int_{\Omega} \|\nabla w\| \to |Du|(\Omega)`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §5.2.2 (smooth approximation of BV functions).
-* G. Anzellotti, M. Giaquinta, *Funzioni BV e tracce*, Rend. Sem. Mat. Univ. Padova 60 (1978),
+* G. Anzellotti, M. Giaquinta, _Funzioni BV e tracce_, Rend. Sem. Mat. Univ. Padova 60 (1978),
   1–21.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Theorem 3.9.
@@ -125,7 +130,7 @@ end TauCeti
 namespace MeasureTheory.Integrable
 
 /-- Every integrable real function admits compactly supported smooth approximations converging
-in `L¹` and in total variation on the whole space. For finite variation this is strict BV
+in $`L^1` and in total variation on the whole space. For finite variation this is strict BV
 approximation; the variation limit also holds when the original variation is infinite. -/
 theorem exists_contDiff_hasCompactSupport_strict_approximation (hu : Integrable u μ) :
     ∃ w : ℕ → E → ℝ, (∀ n, ContDiff ℝ ∞ (w n) ∧ HasCompactSupport (w n)) ∧
@@ -187,8 +192,8 @@ open scoped Distributions
 variable {Ω : Opens E}
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- A piece `ζ u` of a function locally integrable on `Ω`, cut off by a smooth `ζ` compactly
-supported in `Ω`, is integrable. -/
+/-- A piece $`\zeta u` of a function locally integrable on {lean}`Ω`, cut off by a smooth {lean}`ζ`
+compactly supported in {lean}`Ω`, is integrable. -/
 private theorem integrable_cutoff_mul (hu : LocallyIntegrableOn u Ω μ) {ζ : E → ℝ}
     (hζ : ContDiff ℝ ∞ ζ ∧ HasCompactSupport ζ ∧ tsupport ζ ⊆ Ω) :
     Integrable (fun y => ζ y * u y) μ := by
@@ -196,8 +201,8 @@ private theorem integrable_cutoff_mul (hu : LocallyIntegrableOn u Ω μ) {ζ : E
     hu.integrable_smul_right_of_hasCompactSupport hζ.1.continuous.continuousOn hζ.2.1 hζ.2.2
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- The gradient term `u Dζ` of a function locally integrable on `Ω` and a smooth `ζ` compactly
-supported in `Ω` is integrable. -/
+/-- The gradient term $`u D\zeta` of a function locally integrable on {lean}`Ω` and a smooth
+{lean}`ζ` compactly supported in {lean}`Ω` is integrable. -/
 private theorem integrable_smul_fderiv_cutoff (hu : LocallyIntegrableOn u Ω μ) {ζ : E → ℝ}
     (hζ : ContDiff ℝ ∞ ζ ∧ HasCompactSupport ζ ∧ tsupport ζ ⊆ Ω) :
     Integrable (fun y => u y • fderiv ℝ ζ y) μ :=
@@ -205,12 +210,13 @@ private theorem integrable_smul_fderiv_cutoff (hu : LocallyIntegrableOn u Ω μ)
     (hζ.2.1.mono' (support_fderiv_subset ℝ)) ((tsupport_fderiv_subset ℝ).trans hζ.2.2)
 
 variable (μ u) in
-/-- The `k`-th piece `ζ k u` of `u`, mollified by the shrinking bump of radius `1 / (n k + 1)`. -/
+/-- The {lean}`k`-th piece $`\zeta k u` of {lean}`u`, mollified by the shrinking bump of radius
+{lean}`1 / (n k + 1)`. -/
 private def mollifiedPiece (ζ : ℕ → E → ℝ) (n : ℕ → ℕ) (k : ℕ) : E → ℝ :=
   (ContDiffBump.shrinking (c := (0 : E)) one_pos (n k)).normed μ ⋆[lsmul ℝ ℝ, μ]
     fun z => ζ k z * u z
 
-/-- The mollified pieces of a function locally integrable on `Ω` are smooth. -/
+/-- The mollified pieces of a function locally integrable on {lean}`Ω` are smooth. -/
 private theorem contDiff_mollifiedPiece (hu : LocallyIntegrableOn u Ω μ) {ζ : ℕ → E → ℝ}
     (hζ : ∀ k, ContDiff ℝ ∞ (ζ k) ∧ HasCompactSupport (ζ k) ∧ tsupport (ζ k) ⊆ Ω) (n : ℕ → ℕ)
     (k : ℕ) : ContDiff ℝ ∞ (mollifiedPiece μ u ζ n k) := by
@@ -220,13 +226,14 @@ private theorem contDiff_mollifiedPiece (hu : LocallyIntegrableOn u Ω μ) {ζ :
     (integrable_cutoff_mul hu (hζ k)).locallyIntegrable
 
 omit [μ.IsAddHaarMeasure] in
-/-- **The pairing estimate behind approximation on open sets.** Let `ζ k` be nonnegative smooth
-functions compactly supported in `Ω` whose partial sums are at most one, and suppose that the
-derivatives of the first `M` of them sum to zero on the support of a test vector field `φ` with
-`‖φ‖ ≤ 1`. Translating the pieces `ζ k u` by arbitrary vectors `τ k`, their total pairing with
-`div φ` exceeds the variation `|Du|(Ω)` by at most the `L¹` translation increments of the
-functions `u Dζ k`. The pieces combine into the single test vector field `∑ k, ζ k φ(· + τ k)`;
-the increments measure how far the translated gradient terms are from cancelling. -/
+/-- *The pairing estimate behind approximation on open sets.* Let $`\zeta k` be nonnegative smooth
+functions compactly supported in {lean}`Ω` whose partial sums are at most one, and suppose that the
+derivatives of the first {lean}`M` of them sum to zero on the support of a test vector field
+{lean}`φ` with $`\|\varphi\| \le 1`. Translating the pieces $`\zeta k u` by arbitrary vectors
+$`\tau k`, their total pairing with $`\operatorname{div}(\varphi)` exceeds the variation
+$`|Du|(\Omega)` by at most the $`L^1` translation increments of the functions $`u D\zeta k`. The
+pieces combine into the single test vector field $`\sum_k \zeta k \varphi(\cdot + \tau k)`; the
+increments measure how far the translated gradient terms are from cancelling. -/
 private theorem sum_integral_mul_comp_sub_le [μ.IsAddRightInvariant]
     (hu : LocallyIntegrableOn u Ω μ) (hT : totalVariationOn μ Ω u ≠ ⊤) {ζ : ℕ → E → ℝ}
     (hζ : ∀ k, ContDiff ℝ ∞ (ζ k) ∧ HasCompactSupport (ζ k) ∧ tsupport (ζ k) ⊆ Ω)
@@ -317,13 +324,14 @@ private theorem sum_integral_mul_comp_sub_le [μ.IsAddRightInvariant]
   rw [Finset.sum_congr rfl fun k _ => htrans k]
   linarith
 
-/-- **The variation bound for the mollified pieces.** Suppose that the derivatives of the first
-`M` pieces `ζ k` of a nonnegative decomposition of unity of `Ω` sum to zero on the support of a
-test vector field `φ` with `‖φ‖ ≤ 1`, and that translating the gradient term `u Dζ k` by at most
-`1 / (n k + 1)` changes it by at most `ε k` in `L¹`. Then pairing `div φ` with the first `M`
-pieces `ζ k u` mollified at radii `1 / (n k + 1)` gives at most `|Du|(Ω) + ∑ k < M, ε k`. All the
-mollifiers are rescalings of one kernel, so at each point of that kernel's support the translated
-pieces combine into one test vector field. -/
+/-- *The variation bound for the mollified pieces.* Suppose that the derivatives of the first
+{lean}`M` pieces $`\zeta k` of a nonnegative decomposition of unity of {lean}`Ω` sum to zero on the
+support of a test vector field {lean}`φ` with $`\|\varphi\| \le 1`, and that translating the
+gradient term $`u D\zeta k` by at most $`1 / (n k + 1)` changes it by at most $`\varepsilon k` in
+$`L^1`. Then pairing $`\operatorname{div}(\varphi)` with the first {lean}`M` pieces $`\zeta k u`
+mollified at radii $`1 / (n k + 1)` gives at most $`|Du|(\Omega) + \sum_{k < M} \varepsilon k`. All
+the mollifiers are rescalings of one kernel, so at each point of that kernel's support the
+translated pieces combine into one test vector field. -/
 private theorem sum_integral_mul_shrinking_convolution_le (hu : LocallyIntegrableOn u Ω μ)
     (hT : totalVariationOn μ Ω u ≠ ⊤) {ζ : ℕ → E → ℝ}
     (hζ : ∀ k, ContDiff ℝ ∞ (ζ k) ∧ HasCompactSupport (ζ k) ∧ tsupport (ζ k) ⊆ Ω)
@@ -385,9 +393,9 @@ private theorem sum_integral_mul_shrinking_convolution_le (hu : LocallyIntegrabl
             exact hbound s
     _ = T + δ := by rw [integral_mul_const, (ρn 0).integral_normed, one_mul]
 
-/-- A radius `1 / (n + 1)`, with `n` at least a given `k`, for which mollifying an integrable `v`
-costs at most `ε` in `L¹` and translating an integrable `g` by at most the radius changes it by at
-most `ε` in `L¹`. -/
+/-- A radius $`1 / (n + 1)`, with $`n` at least a given {lean}`k`, for which mollifying an
+integrable {lean}`v` costs at most {lean}`ε` in $`L^1` and translating an integrable {lean}`g` by at
+most the radius changes it by at most {lean}`ε` in $`L^1`. -/
 private theorem exists_shrinking_radius {F : Type*} [NormedAddCommGroup F] (k : ℕ) {v : E → ℝ}
     (hv : Integrable v μ) {g : E → F} (hg : Integrable g μ) {ε : ℝ} (hε : 0 < ε) :
     ∃ n, k ≤ n ∧
@@ -405,9 +413,9 @@ private theorem exists_shrinking_radius {F : Type*} [NormedAddCommGroup F] (k : 
     ((hL1.eventually (ge_mem_nhds (ENNReal.ofReal_pos.2 hε))).and hsmall)).exists
   exact ⟨n, hkn, hnv, fun τ hτ => hr' (by rw [dist_zero_right]; exact hτ.trans_lt hnr)⟩
 
-/-- Mollifying the pieces `ζ k u` of a locally finite decomposition of unity of `Ω` at radii
-`1 / (n k + 1) ≤ 1 / (k + 1)` keeps their sum locally finite: near each point of `Ω` only finitely
-many of the mollified pieces are nonzero, while the `ζ k` sum to one. -/
+/-- Mollifying the pieces $`\zeta k u` of a locally finite decomposition of unity of {lean}`Ω` at
+radii $`1 / (n k + 1) \le 1 / (k + 1)` keeps their sum locally finite: near each point of {lean}`Ω`
+only finitely many of the mollified pieces are nonzero, while the $`\zeta k` sum to one. -/
 private theorem exists_eventually_shrinking_convolution_eq_zero {ζ χ : ℕ → E → ℝ}
     (hχζ : ∀ k, EqOn (χ k) 1 (tsupport (ζ k)))
     (hfin : ∀ x ∈ (Ω : Set E), ∃ m, ∀ᶠ y in 𝓝 x, (∀ k, m ≤ k → χ k y = 0) ∧
@@ -440,12 +448,13 @@ private theorem exists_eventually_shrinking_convolution_eq_zero {ζ χ : ℕ →
   rw [(hball b hb').1 k (le_of_max_le_left hk)] at h1
   exact zero_ne_one h1
 
-/-- **The variation of the glued approximation.** Let `ζ k` be nonnegative smooth functions
-compactly supported in `Ω` whose partial sums are at most one, and mollify the pieces `ζ k u` at
-radii `1 / (n k + 1)`. Suppose that near each point of `Ω` only finitely many mollified pieces are
-nonzero while the `ζ k` sum to one, and that translating the gradient term `u Dζ k` by at most
-`1 / (n k + 1)` changes it by at most `ε k` in `L¹`, where the `ε k ≥ 0` sum to `δ`. Then the sum
-of the mollified pieces has variation on `Ω` at most `|Du|(Ω) + δ`. -/
+/-- *The variation of the glued approximation.* Let $`\zeta k` be nonnegative smooth functions
+compactly supported in {lean}`Ω` whose partial sums are at most one, and mollify the pieces
+$`\zeta k u` at radii $`1 / (n k + 1)`. Suppose that near each point of {lean}`Ω` only finitely many
+mollified pieces are nonzero while the $`\zeta k` sum to one, and that translating the gradient term
+$`u D\zeta k` by at most $`1 / (n k + 1)` changes it by at most $`\varepsilon k` in $`L^1`, where
+the $`\varepsilon k \ge 0` sum to {lean}`δ`. Then the sum of the mollified pieces has variation on
+{lean}`Ω` at most $`|Du|(\Omega) + \delta`. -/
 private theorem totalVariationOn_tsum_shrinking_convolution_le
     (hu : LocallyIntegrableOn u Ω μ) {ζ : ℕ → E → ℝ}
     (hζ : ∀ k, ContDiff ℝ ∞ (ζ k) ∧ HasCompactSupport (ζ k) ∧ tsupport (ζ k) ⊆ Ω)
@@ -502,10 +511,11 @@ private theorem totalVariationOn_tsum_shrinking_convolution_le
     _ = totalVariationOn μ Ω u + ENNReal.ofReal δ := by
         rw [ENNReal.ofReal_add ENNReal.toReal_nonneg (hεδ.nonneg hε), ENNReal.ofReal_toReal hT]
 
-/-- A function locally integrable on an open set `Ω` is, for every `δ > 0`, within `δ` in
-`L¹(Ω)` of a function smooth on `Ω` whose variation on `Ω` exceeds that of `u` by at most `δ`.
-The approximation is `∑ k, ρ_k ⋆ (ζ k u)` for a nonnegative decomposition of unity `(ζ k)` of `Ω`
-and mollifiers `ρ_k`, which are rescalings of one kernel with radii chosen piece by piece. -/
+/-- A function locally integrable on an open set {lean}`Ω` is, for every $`\delta > 0`, within
+{lean}`δ` in $`L^1(\Omega)` of a function smooth on {lean}`Ω` whose variation on {lean}`Ω` exceeds
+that of {lean}`u` by at most {lean}`δ`. The approximation is $`\sum_k \rho_k \star (\zeta k u)` for
+a nonnegative decomposition of unity $`(\zeta k)` of {lean}`Ω` and mollifiers $`\rho_k`, which are
+rescalings of one kernel with radii chosen piece by piece. -/
 private theorem exists_contDiffOn_lintegral_le_totalVariationOn_le
     (hu : LocallyIntegrableOn u Ω μ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ w : E → ℝ, ContDiffOn ℝ ∞ w Ω ∧ ∫⁻ x in Ω, ‖w x - u x‖ₑ ∂μ ≤ ENNReal.ofReal δ ∧
@@ -568,11 +578,12 @@ namespace MeasureTheory.LocallyIntegrableOn
 
 variable {Ω : Opens E}
 
-/-- **Strict approximation on an open set.** A function `u` locally integrable on an arbitrary
-open set `Ω` is the limit of functions `w n` smooth on `Ω` with `∫_Ω |w n - u| → 0` and
-`|D(w n)|(Ω) → |Du|(Ω)`. For `u ∈ BV(Ω)` this is strict approximation; the variation limit also
-holds when `|Du|(Ω)` is infinite. No integrability of `u` on `Ω`, boundedness of `Ω` or regularity
-of its boundary is assumed, and the approximations need not be smooth up to the boundary. -/
+/-- *Strict approximation on an open set.* A function {lean}`u` locally integrable on an arbitrary
+open set {lean}`Ω` is the limit of functions $`w n` smooth on {lean}`Ω` with
+$`\int_{\Omega} |w n - u| \to 0` and $`|D(w n)|(\Omega) \to |Du|(\Omega)`. For $`u \in BV(\Omega)`
+this is strict approximation; the variation limit also holds when $`|Du|(\Omega)` is infinite. No
+integrability of {lean}`u` on {lean}`Ω`, boundedness of {lean}`Ω` or regularity of its boundary is
+assumed, and the approximations need not be smooth up to the boundary. -/
 theorem exists_contDiffOn_strict_approximation (hu : LocallyIntegrableOn u Ω μ) :
     ∃ w : ℕ → E → ℝ, (∀ n, ContDiffOn ℝ ∞ (w n) Ω) ∧
       Tendsto (fun n => ∫⁻ x in Ω, ‖w n x - u x‖ₑ ∂μ) atTop (𝓝 0) ∧
@@ -591,9 +602,10 @@ theorem exists_contDiffOn_strict_approximation (hu : LocallyIntegrableOn u Ω μ
     (fun K _ hKΩ => tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hL
       (fun _ => zero_le) fun _ => lintegral_mono_set hKΩ) hzero hwV⟩
 
-/-- **Strict approximation on an open set, with gradients.** A function `u` locally integrable on
-an arbitrary open set `Ω` is the limit of functions `w n` smooth on `Ω` with
-`∫_Ω |w n - u| → 0` and `∫_Ω ‖∇(w n)‖ → |Du|(Ω)`, finite or infinite. -/
+/-- *Strict approximation on an open set, with gradients.* A function {lean}`u` locally integrable
+on an arbitrary open set {lean}`Ω` is the limit of functions $`w n` smooth on {lean}`Ω` with
+$`\int_{\Omega} |w n - u| \to 0` and $`\int_{\Omega} \|\nabla(w n)\| \to |Du|(\Omega)`, finite or
+infinite. -/
 theorem exists_contDiffOn_tendsto_setLIntegral_enorm_fderiv (hu : LocallyIntegrableOn u Ω μ) :
     ∃ w : ℕ → E → ℝ, (∀ n, ContDiffOn ℝ ∞ (w n) Ω) ∧
       Tendsto (fun n => ∫⁻ x in Ω, ‖w n x - u x‖ₑ ∂μ) atTop (𝓝 0) ∧

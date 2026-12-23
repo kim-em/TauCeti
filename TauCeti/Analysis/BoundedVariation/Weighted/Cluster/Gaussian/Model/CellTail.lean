@@ -9,28 +9,33 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.
 public import Mathlib.Probability.CDF
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian tail bound for the canonical model cells
 
-On the tangent space `simplexTangent (Fin q)` of the probability simplex, `2 ≤ q`, every point `z`
-of the model cell `x + Ω^m_i` with apex `x` has `z_i > x_i`: the coordinates of `z - x` sum to zero
-and the `i`-th is the strictly largest (`TauCeti.translatedModelCell_subset_setOf_val_lt`). The
-coordinate `z_i` is a multiple of the inner product of `z` with the unit vector along the cell
-ray `q e_i - (1, …, 1)` (`TauCeti.inner_modelCellUnitRay`, `TauCeti.norm_modelCellUnitRay`), so
-under the standard Gaussian `γ` it is a centred Gaussian of variance `(q - 1)/q`. Hence
+On the tangent space {forward_lean (ns := TauCeti)}`simplexTangent (Fin q)` of the probability
+simplex, $`2 \le q`, every point $`z` of the model cell $`x + \Omega^m_i` with apex $`x` has
+$`z_i > x_i`: the coordinates of $`z - x` sum to zero and the $`i`-th is the strictly largest
+({name}`TauCeti.translatedModelCell_subset_setOf_val_lt`). The coordinate $`z_i` is a multiple of
+the inner product of $`z` with the unit vector along the cell ray $`q e_i - (1, \ldots, 1)`
+({name}`TauCeti.inner_modelCellUnitRay`, {name}`TauCeti.norm_modelCellUnitRay`), so under the
+standard Gaussian $`\gamma` it is a centred Gaussian of variance $`(q - 1)/q`. Hence
 
-`γ(x + Ω^m_i) ≤ 1 − Φ(√(q/(q−1)) x_i)`
+$`\gamma(x + \Omega^m_i) \le 1 - \Phi(\sqrt{q/(q-1)}\, x_i)`
 
-(`TauCeti.measureReal_stdGaussian_translatedModelCell_le`), and the Gaussian measure of the cell
-tends to `0` when its apex coordinate `x_i` tends to `∞`
-(`TauCeti.tendsto_measureReal_stdGaussian_translatedModelCell`). This is the properness estimate
-in Milman–Neeman's Lemma 2.1 for the measure map `Ψ(x) = γ(x + Ω^m)`: a sequence of apexes whose
-maximal coordinate is unbounded has a cell measure tending to `0` along a subsequence.
+({forward}`TauCeti.measureReal_stdGaussian_translatedModelCell_le`), and the Gaussian measure of the
+cell tends to $`0` when its apex coordinate $`x_i` tends to $`\infty`
+({forward}`TauCeti.tendsto_measureReal_stdGaussian_translatedModelCell`). This is the properness
+estimate in Milman–Neeman's Lemma 2.1 for the measure map $`\Psi(x) = \gamma(x + \Omega^m)`: a
+sequence of apexes whose maximal coordinate is unbounded has a cell measure tending to $`0` along a
+subsequence.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*,
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_,
   Ann. of Math. (2022), Lemma 2.1.
 -/
 
@@ -43,13 +48,13 @@ open scoped RealInnerProductSpace Topology
 
 namespace TauCeti
 
-/-- For `2 ≤ q`, the coefficient `√(q/(q−1))` of the cell tail bound is positive. -/
+/-- For $`2 \le q`, the coefficient $`\sqrt{q/(q-1)}` of the cell tail bound is positive. -/
 private theorem sqrt_div_sub_one_pos {q : ℕ} (hq : 2 ≤ q) : 0 < Real.sqrt (q / (q - 1)) := by
   have hq1 : (1 : ℝ) < q := by exact_mod_cast hq
   exact Real.sqrt_pos.2 (div_pos (by linarith) (by linarith))
 
-/-- **Gaussian tail bound for a model cell.** For `2 ≤ q`, the standard Gaussian measure of the
-model cell `x + Ω^m_i` is at most `1 − Φ(√(q/(q−1)) x_i)`. -/
+/-- *Gaussian tail bound for a model cell.* For $`2 \le q`, the standard Gaussian measure of the
+model cell $`x + \Omega^m_i` is at most $`1 - \Phi(\sqrt{q/(q-1)}\, x_i)`. -/
 theorem measureReal_stdGaussian_translatedModelCell_le {q : ℕ} (hq : 2 ≤ q)
     (x : simplexTangent (Fin q)) (i : Fin q) :
     (stdGaussian (simplexTangent (Fin q))).real (translatedModelCell x i) ≤
@@ -68,9 +73,9 @@ theorem measureReal_stdGaussian_translatedModelCell_le {q : ℕ} (hq : 2 ≤ q)
       rw [measureReal_compl (measurableSet_le (by fun_prop) measurable_const), probReal_univ,
         Probability.measureReal_stdGaussian_setOf_inner_le (norm_modelCellUnitRay hq i)]
 
-/-- **Cells with a far apex have small measure.** For `2 ≤ q`, if the `i`-th coordinate of the
-apexes `x_k` tends to `∞`, the standard Gaussian measure of the model cells `x_k + Ω^m_i` tends to
-`0`. -/
+/-- *Cells with a far apex have small measure.* For $`2 \le q`, if the {lean}`i`-th coordinate of
+the apexes $`x_k` tends to $`\infty`, the standard Gaussian measure of the model cells
+$`x_k + \Omega^m_i` tends to $`0`. -/
 theorem tendsto_measureReal_stdGaussian_translatedModelCell {q : ℕ} (hq : 2 ≤ q) {ι : Type*}
     {l : Filter ι} {x : ι → simplexTangent (Fin q)} (i : Fin q)
     (hx : Tendsto (fun k => (x k).val i) l atTop) :

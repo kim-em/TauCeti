@@ -10,38 +10,42 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import TauCeti.Topology.LocallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of analytic submanifolds and analytic dimension of sets
 
-An immersion taking values locally in a `d`-dimensional analytic submanifold has source
-dimension at most `d`. Applying this to chart parametrizations shows that local inclusion of
+An immersion taking values locally in a $`d`-dimensional analytic submanifold has source
+dimension at most $`d`. Applying this to chart parametrizations shows that local inclusion of
 analytic submanifolds implies the corresponding dimension inequality. In particular, the
 dimension of a nonempty analytic submanifold is unique, and depends only on its germ at any
 of its points.
 
 A lower-dimensional analytic submanifold has empty interior relative to a higher-dimensional
 one. Since analytic submanifolds are locally closed, a finite family of them covering a
-`d`-dimensional analytic submanifold must contain one of dimension at least `d`. Consequently,
+$`d`-dimensional analytic submanifold must contain one of dimension at least $`d`. Consequently,
 two finite analytic-submanifold decompositions of the same set have the same maximum dimension,
-with maximum `⊥` for an empty family. Disjointness and frontier conditions are not needed.
+with maximum $`\bot` for an empty family. Disjointness and frontier conditions are not needed.
 This comparison makes dimension independent of the chosen finite local decomposition.
 
-The analytic dimension `TauCeti.analyticDim s` of an arbitrary subset `s` of `𝕜ⁿ` is the supremum
-of the dimensions of the analytic submanifolds contained in `s`, with `⊥` for the empty set, and
-its local analytic dimension `TauCeti.analyticDimAt s x` at `x` is the smallest analytic
-dimension of a trace of `s` on a neighbourhood of `x`. The analytic dimension of a finite union of
-analytic submanifolds is the largest of their dimensions (`TauCeti.analyticDim_sUnion`), the
-analytic dimension is the supremum of the local ones (`TauCeti.iSup_analyticDimAt`), and the local
-analytic dimension at `x` is the largest dimension of the pieces of any finite cover of `s` near
-`x` by analytic submanifolds contained in `s` that have `x` in their closures
-(`TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`). No claim about the dimension of closures or
-frontiers is made here; for semianalytic sets these follow from the frontier condition of the
-local normal decomposition.
+The analytic dimension {forward_lean}`TauCeti.analyticDim s` of an arbitrary subset $`s` of
+$`\mathbb{k}^n` is the supremum of the dimensions of the analytic submanifolds contained in $`s`,
+with $`\bot` for the empty set, and its local analytic dimension
+{forward_lean}`TauCeti.analyticDimAt s x` at $`x` is the smallest analytic dimension of a trace of
+$`s` on a neighbourhood of $`x`. The analytic dimension of a finite
+union of analytic submanifolds is the largest of their dimensions
+({forward}`TauCeti.analyticDim_sUnion`), the analytic dimension is the supremum of the local ones
+({forward}`TauCeti.iSup_analyticDimAt`), and the local analytic dimension at $`x` is the largest
+dimension of the pieces of any finite cover of $`s` near $`x` by analytic submanifolds contained in
+$`s` that have $`x` in their closures ({forward}`TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`).
+No claim about the dimension of closures or frontiers is made here; for semianalytic sets these
+follow from the frontier condition of the local normal decomposition.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2 (real analytic submanifolds).
 -/
 
@@ -55,8 +59,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {n d e : ℕ} {S T : Set (Fin n → 𝕜)} {x : Fin n → 𝕜}
 
-/-- An immersion whose image lies locally in an analytic chart of dimension `d` has source
-dimension at most `d`. Only differentiability of the immersion at the point is required. -/
+/-- An immersion whose image lies locally in an analytic chart of dimension {lean}`d` has source
+dimension at most {lean}`d`. Only differentiability of the immersion at the point is required. -/
 theorem IsAnalyticChart.finrank_le_of_injective_fderiv
     {c : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜)}
     (hc : IsAnalyticChart d T c) {φ : E → Fin n → 𝕜} {u : E}
@@ -169,7 +173,7 @@ theorem IsAnalyticSubmanifold.exists_dim_le_of_subset_iUnion
   exact ⟨i, (hT i).dim_le_of_nonempty_interior_preimage_val hS hi⟩
 
 /-- Inclusion between two finite unions of analytic submanifolds implies the corresponding
-inequality between their maximum dimensions, with `⊥` for an empty family. -/
+inequality between their maximum dimensions, with $`\bot` for an empty family. -/
 theorem sup_dim_le_of_iUnion_subset {ι κ : Type*} [Fintype ι] [Fintype κ]
     {S : ι → Set (Fin n → 𝕜)} {T : κ → Set (Fin n → 𝕜)} {d : ι → ℕ} {e : κ → ℕ}
     (hS : ∀ i, IsAnalyticSubmanifold (d i) (S i))
@@ -182,8 +186,8 @@ theorem sup_dim_le_of_iUnion_subset {ι κ : Type*} [Fintype ι] [Fintype κ]
   exact (WithBot.coe_le_coe.2 hj).trans (Finset.le_sup (f := fun j ↦ (e j : WithBot ℕ))
     (Finset.mem_univ j))
 
-/-- Two finite covers of the same set by analytic submanifolds have the same maximum dimension.
-The maximum is taken in `WithBot ℕ`, so an empty cover has dimension `⊥`, including when the
+/-- Two finite covers of the same set by analytic submanifolds have the same maximum dimension. The
+maximum is taken in {lean}`WithBot ℕ`, so an empty cover has dimension $`\bot`, including when the
 ambient space has dimension zero. The covers need not be partitions. -/
 theorem sup_dim_eq_of_iUnion_eq {ι κ : Type*} [Fintype ι] [Fintype κ]
     {S : ι → Set (Fin n → 𝕜)} {T : κ → Set (Fin n → 𝕜)} {d : ι → ℕ} {e : κ → ℕ}
@@ -200,13 +204,13 @@ section AnalyticDim
 
 variable {s t U : Set (Fin n → 𝕜)}
 
-/-- The **analytic dimension** of a subset `s` of `𝕜ⁿ`: the supremum of the dimensions of the
-analytic submanifolds contained in `s`. The empty set has dimension `⊥`, and every other set has a
-natural number dimension at most `n` (`TauCeti.analyticDim_le`,
-`TauCeti.exists_isAnalyticSubmanifold_analyticDim_eq`). A finite union of analytic submanifolds
-has the largest of their dimensions (`TauCeti.analyticDim_sUnion`), so for a set decomposed into
-finitely many analytic submanifolds this is the largest dimension of a piece, whichever
-decomposition is used. -/
+/-- The *analytic dimension* of a subset {lean}`s` of $`\mathbb{k}^n`: the supremum of the
+dimensions of the analytic submanifolds contained in {lean}`s`. The empty set has dimension $`\bot`,
+and every other set has a natural number dimension at most {lean}`n`
+({forward}`TauCeti.analyticDim_le`, {forward}`TauCeti.exists_isAnalyticSubmanifold_analyticDim_eq`).
+A finite union of analytic submanifolds has the largest of their dimensions
+({forward}`TauCeti.analyticDim_sUnion`), so for a set decomposed into finitely many analytic
+submanifolds this is the largest dimension of a piece, whichever decomposition is used. -/
 noncomputable def analyticDim (s : Set (Fin n → 𝕜)) : WithBot ℕ∞ :=
   ⨆ (S : Set (Fin n → 𝕜)) (_ : S ⊆ s) (d : ℕ) (_ : IsAnalyticSubmanifold d S), (d : WithBot ℕ∞)
 
@@ -216,8 +220,8 @@ theorem analyticDim_le_iff {k : WithBot ℕ∞} :
     analyticDim s ≤ k ↔ ∀ S ⊆ s, ∀ d, IsAnalyticSubmanifold d S → (d : WithBot ℕ∞) ≤ k := by
   simp only [analyticDim, iSup_le_iff]
 
-/-- A set containing a `d`-dimensional analytic submanifold has analytic dimension at least
-`d`. -/
+/-- A set containing a {lean}`d`-dimensional analytic submanifold has analytic dimension at least
+{lean}`d`. -/
 theorem IsAnalyticSubmanifold.le_analyticDim (hS : IsAnalyticSubmanifold d S) (hSs : S ⊆ s) :
     (d : WithBot ℕ∞) ≤ analyticDim s :=
   le_iSup₂_of_le S hSs <| le_iSup₂_of_le d hS le_rfl
@@ -227,11 +231,11 @@ theorem IsAnalyticSubmanifold.le_analyticDim (hS : IsAnalyticSubmanifold d S) (h
 theorem analyticDim_mono (h : s ⊆ t) : analyticDim s ≤ analyticDim t :=
   analyticDim_le_iff.2 fun _ hS _ hd ↦ hd.le_analyticDim (hS.trans h)
 
-/-- A subset of `𝕜ⁿ` has analytic dimension at most `n`. -/
+/-- A subset of $`\mathbb{k}^n` has analytic dimension at most {lean}`n`. -/
 theorem analyticDim_le (s : Set (Fin n → 𝕜)) : analyticDim s ≤ n :=
   analyticDim_le_iff.2 fun _ _ _ hd ↦ by exact_mod_cast hd.le
 
-/-- The analytic dimension of a set is `⊥` exactly when the set is empty: a point is a
+/-- The analytic dimension of a set is $`\bot` exactly when the set is empty: a point is a
 zero-dimensional analytic submanifold. -/
 @[simp]
 theorem analyticDim_eq_bot_iff : analyticDim s = ⊥ ↔ s = ∅ := by
@@ -244,12 +248,12 @@ theorem analyticDim_eq_bot_iff : analyticDim s = ⊥ ↔ s = ∅ := by
     exact le_bot_iff.1 <| analyticDim_le_iff.2 fun _ hS _ hd ↦
       absurd (subset_empty_iff.1 hS) hd.nonempty.ne_empty
 
-/-- The empty set has analytic dimension `⊥`. -/
+/-- The empty set has analytic dimension $`\bot`. -/
 @[simp]
 theorem analyticDim_empty : analyticDim (∅ : Set (Fin n → 𝕜)) = ⊥ :=
   analyticDim_eq_bot_iff.2 rfl
 
-/-- A `d`-dimensional analytic submanifold has analytic dimension `d`. -/
+/-- A {lean}`d`-dimensional analytic submanifold has analytic dimension {lean}`d`. -/
 theorem IsAnalyticSubmanifold.analyticDim_eq (hS : IsAnalyticSubmanifold d S) :
     analyticDim S = d :=
   le_antisymm (analyticDim_le_iff.2 fun _ hT _ hd ↦ by exact_mod_cast hd.dim_le_of_subset hS hT)
@@ -271,9 +275,9 @@ theorem exists_isAnalyticSubmanifold_analyticDim_eq (hs : s.Nonempty) :
     (hS.le_analyticDim hSs), hS⟩
   exact_mod_cast Nat.le_findGreatest he.le (show P e from ⟨T, hTs, he⟩)
 
-/-- If a `d`-dimensional analytic submanifold is covered by finitely many analytic submanifolds,
-one of them has analytic dimension at least `d`. No disjointness or frontier condition on the
-cover is required. -/
+/-- If a {lean}`d`-dimensional analytic submanifold is covered by finitely many analytic
+submanifolds, one of them has analytic dimension at least {lean}`d`. No disjointness or frontier
+condition on the cover is required. -/
 theorem IsAnalyticSubmanifold.exists_le_analyticDim_of_subset_sUnion
     {𝒞 : Set (Set (Fin n → 𝕜))} (hS : IsAnalyticSubmanifold d S) (h𝒞 : 𝒞.Finite)
     (hC : ∀ C ∈ 𝒞, ∃ e, IsAnalyticSubmanifold e C) (hS𝒞 : S ⊆ ⋃₀ 𝒞) :
@@ -283,8 +287,8 @@ theorem IsAnalyticSubmanifold.exists_le_analyticDim_of_subset_sUnion
   obtain ⟨C, hCd⟩ := hS.exists_dim_le_of_subset_iUnion he (by rwa [← sUnion_eq_iUnion])
   exact ⟨C, C.property, (he C).analyticDim_eq ▸ by exact_mod_cast hCd⟩
 
-/-- If a `d`-dimensional analytic submanifold `S ⊆ T ∩ ⋃₀ 𝒞` is covered by finitely many analytic
-submanifolds, one of them meeting `T` has analytic dimension at least `d`. -/
+/-- If a {lean}`d`-dimensional analytic submanifold {lean}`S ⊆ T ∩ ⋃₀ 𝒞` is covered by finitely many
+analytic submanifolds, one of them meeting {lean}`T` has analytic dimension at least {lean}`d`. -/
 theorem IsAnalyticSubmanifold.exists_le_analyticDim_of_subset_inter_sUnion
     {𝒞 : Set (Set (Fin n → 𝕜))} (hS : IsAnalyticSubmanifold d S) (h𝒞 : 𝒞.Finite)
     (hC : ∀ C ∈ 𝒞, ∃ e, IsAnalyticSubmanifold e C) (hST : S ⊆ T ∩ ⋃₀ 𝒞) :
@@ -296,7 +300,7 @@ theorem IsAnalyticSubmanifold.exists_le_analyticDim_of_subset_inter_sUnion
       exact ⟨C, ⟨hC𝒞, y, hyC, (hST hy).1⟩, hyC⟩
   exact ⟨C, hC𝒞, hCT, hdC⟩
 
-/-- **Dimension of a finite union of analytic submanifolds.** The analytic dimension of the union
+/-- *Dimension of a finite union of analytic submanifolds.* The analytic dimension of the union
 of finitely many analytic submanifolds is the largest of their dimensions. Disjointness is not
 required. -/
 theorem analyticDim_sUnion {𝒞 : Set (Set (Fin n → 𝕜))} (h𝒞 : 𝒞.Finite)
@@ -307,23 +311,24 @@ theorem analyticDim_sUnion {𝒞 : Set (Set (Fin n → 𝕜))} (h𝒞 : 𝒞.Fin
   obtain ⟨C, hC𝒞, hdC⟩ := hd.exists_le_analyticDim_of_subset_sUnion h𝒞 hC hS
   exact hdC.trans (le_iSup₂_of_le C hC𝒞 le_rfl)
 
-/-- The **local analytic dimension** of `s` at `x`: the smallest analytic dimension of the traces
-`s ∩ U` of `s` on neighbourhoods `U` of `x`. It is `⊥` exactly away from the closure of `s`
-(`TauCeti.analyticDimAt_eq_bot_iff`), its supremum over all points is `TauCeti.analyticDim s`
-(`TauCeti.iSup_analyticDimAt`), and it is the largest dimension of a piece contained in `s` of
-any finite decomposition of `s` near `x` into analytic submanifolds having `x` in their closures
-(`TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`). -/
+/-- The *local analytic dimension* of {lean}`s` at {lean}`x`: the smallest analytic dimension of the
+traces $`s \cap U` of {lean}`s` on neighbourhoods $`U` of {lean}`x`. It is $`\bot` exactly away from
+the closure of {lean}`s` ({forward}`TauCeti.analyticDimAt_eq_bot_iff`), its supremum over all points
+is {lean}`TauCeti.analyticDim s` ({forward}`TauCeti.iSup_analyticDimAt`), and it is the largest
+dimension of a piece contained in {lean}`s` of any finite decomposition of {lean}`s` near {lean}`x`
+into analytic submanifolds having {lean}`x` in their closures
+({forward}`TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`). -/
 noncomputable def analyticDimAt (s : Set (Fin n → 𝕜)) (x : Fin n → 𝕜) : WithBot ℕ∞ :=
   ⨅ U ∈ 𝓝 x, analyticDim (s ∩ U)
 
-/-- The local analytic dimension at `x` is at most the analytic dimension of the trace of the set
-on any neighbourhood of `x`. -/
+/-- The local analytic dimension at {lean}`x` is at most the analytic dimension of the trace of the
+set on any neighbourhood of {lean}`x`. -/
 theorem analyticDimAt_le_analyticDim_inter (hU : U ∈ 𝓝 x) :
     analyticDimAt s x ≤ analyticDim (s ∩ U) :=
   iInf₂_le U hU
 
-/-- A lower bound for the local analytic dimension at `x` is a lower bound for the analytic
-dimension of the trace of the set on every neighbourhood of `x`. -/
+/-- A lower bound for the local analytic dimension at {lean}`x` is a lower bound for the analytic
+dimension of the trace of the set on every neighbourhood of {lean}`x`. -/
 theorem le_analyticDimAt_iff {k : WithBot ℕ∞} :
     k ≤ analyticDimAt s x ↔ ∀ U ∈ 𝓝 x, k ≤ analyticDim (s ∩ U) := by
   simp only [analyticDimAt, le_iInf_iff]
@@ -337,8 +342,8 @@ theorem analyticDimAt_le_analyticDim : analyticDimAt s x ≤ analyticDim s :=
 theorem analyticDimAt_mono (h : s ⊆ t) : analyticDimAt s x ≤ analyticDimAt t x :=
   iInf₂_mono fun _ _ ↦ analyticDim_mono (inter_subset_inter_left _ h)
 
-/-- The local analytic dimension at `x` is attained on some neighbourhood of `x`, and then on
-every smaller neighbourhood. -/
+/-- The local analytic dimension at {lean}`x` is attained on some neighbourhood of {lean}`x`, and
+then on every smaller neighbourhood. -/
 theorem exists_mem_nhds_analyticDim_inter_eq (s : Set (Fin n → 𝕜)) (x : Fin n → 𝕜) :
     ∃ U ∈ 𝓝 x, ∀ V ∈ 𝓝 x, V ⊆ U → analyticDim (s ∩ V) = analyticDimAt s x := by
   -- `WithBot ℕ∞` is well-founded, so the infimum is a minimum.
@@ -350,8 +355,9 @@ theorem exists_mem_nhds_analyticDim_inter_eq (s : Set (Fin n → 𝕜)) (x : Fin
   rw [hinf, ← hUeq]
   exact analyticDim_mono (inter_subset_inter_right _ hVU)
 
-/-- If `x` lies in the closure of a `d`-dimensional analytic submanifold `S ⊆ s`, then the local
-analytic dimension of `s` at `x` is at least `d`. -/
+/-- If {lean}`x` lies in the closure of a {lean}`d`-dimensional analytic submanifold
+$`S \subseteq s`, then the local analytic dimension of {lean}`s` at {lean}`x` is at least {lean}`d`.
+-/
 theorem IsAnalyticSubmanifold.le_analyticDimAt (hS : IsAnalyticSubmanifold d S) (hSs : S ⊆ s)
     (hx : x ∈ closure S) : (d : WithBot ℕ∞) ≤ analyticDimAt s x := by
   refine le_analyticDimAt_iff.2 fun U hU ↦ ?_
@@ -360,8 +366,8 @@ theorem IsAnalyticSubmanifold.le_analyticDimAt (hS : IsAnalyticSubmanifold d S) 
   exact (hS.inter isOpen_interior hne).le_analyticDim
     (inter_subset_inter hSs interior_subset)
 
-/-- The local analytic dimension of `s` at `x` is `⊥` exactly when `x` is not in the closure
-of `s`. -/
+/-- The local analytic dimension of {lean}`s` at {lean}`x` is $`\bot` exactly when {lean}`x` is not
+in the closure of {lean}`s`. -/
 @[simp]
 theorem analyticDimAt_eq_bot_iff : analyticDimAt s x = ⊥ ↔ x ∉ closure s := by
   refine ⟨fun h hx ↦ ?_, fun hx ↦ le_bot_iff.1 ?_⟩
@@ -383,11 +389,11 @@ theorem iSup_analyticDimAt (s : Set (Fin n → 𝕜)) : ⨆ x, analyticDimAt s x
   obtain ⟨x, hx⟩ := hd.nonempty
   exact (hd.le_analyticDimAt hSs (subset_closure hx)).trans (le_iSup _ x)
 
-/-- **Independence of the local dimension from the decomposition.** Suppose that, on a
-neighbourhood `U` of `x`, the set `s` is covered by finitely many analytic submanifolds `C i`
-contained in `s`, each having `x` in its closure. Then the local analytic dimension of `s` at `x`
-is the largest dimension of the `C i`; in particular it is the same for every such decomposition.
-The pieces need not be disjoint. -/
+/-- *Independence of the local dimension from the decomposition.* Suppose that, on a neighbourhood
+{lean}`U` of {lean}`x`, the set {lean}`s` is covered by finitely many analytic submanifolds $`C(i)`
+contained in {lean}`s`, each having {lean}`x` in its closure. Then the local analytic dimension of
+{lean}`s` at {lean}`x` is the largest dimension of the $`C(i)`; in particular it is the same for
+every such decomposition. The pieces need not be disjoint. -/
 theorem analyticDimAt_eq_iSup_of_subset_iUnion {ι : Type*} [Finite ι]
     {C : ι → Set (Fin n → 𝕜)} {e : ι → ℕ} (hC : ∀ i, IsAnalyticSubmanifold (e i) (C i))
     (hCs : ∀ i, C i ⊆ s) (hx : ∀ i, x ∈ closure (C i)) (hU : U ∈ 𝓝 x)

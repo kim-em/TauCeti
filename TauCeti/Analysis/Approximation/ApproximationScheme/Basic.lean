@@ -8,18 +8,25 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import TauCeti.Analysis.Approximation.QuasiENorm.Basic
 public import TauCeti.Data.ENat.LeastBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation schemes
 
-Given a `QuasiENorm`, an `ApproximationScheme` specifies nested sets of approximants.
-The `ApproximationScheme.IsLinear` predicate singles out schemes whose levels are submodules.
-The `ApproximationScheme.complexity` of an element records the least level containing it,
-or infinity if it belongs to no level, using `leastENatBound`.
+Given a {forward_lean (ns := TauCeti.ApproximationScheme)}`QuasiENorm`, an
+{forward (full := TauCeti.ApproximationScheme)}`ApproximationScheme` specifies nested sets of
+approximants. The
+{forward (full := TauCeti.ApproximationScheme.IsLinear)}`ApproximationScheme.IsLinear` predicate
+singles out schemes whose levels are submodules. The
+{forward (full := TauCeti.ApproximationScheme.complexity)}`ApproximationScheme.complexity` of an
+element records the least level containing it, or infinity if it belongs to no level, using
+{forward_lean (ns := TauCeti.ApproximationScheme)}`leastENatBound`.
 
 ## References
 
-* A. Pietsch, *Approximation spaces*, J. Approx. Theory 32 (1981), 115–134, §1.
+* A. Pietsch, _Approximation spaces_, J. Approx. Theory 32 (1981), 115–134, §1.
 -/
 
 public section
@@ -32,9 +39,9 @@ namespace TauCeti
 
 variable {𝕜 X : Type*} [NormedField 𝕜] [AddCommGroup X] [Module 𝕜 X]
 
-/-- An approximation scheme for `N` consists of nested sets of finite-quasi-norm elements.
-Level zero is `{0}`, scalar multiplication preserves each level, and the sum of elements
-at levels `m` and `n` lies at level `m + n`. -/
+/-- An approximation scheme for {lean}`N` consists of nested sets of finite-quasi-norm elements.
+Level zero is {lean}`({0} : Set X)`, scalar multiplication preserves each level, and the sum of
+elements at levels $`m` and $`n` lies at level $`m + n`. -/
 structure ApproximationScheme (N : QuasiENorm 𝕜 X) where
   /-- The set of approximants at each index. -/
   level : ℕ → Set X
@@ -69,7 +76,7 @@ theorem zero_mem_level (n : ℕ) : (0 : X) ∈ A.level n := by
   rw [A.level_zero]
   exact Set.mem_singleton 0
 
-/-- A scheme is linear if each level is the carrier of a `Submodule`. -/
+/-- A scheme is linear if each level is the carrier of a {name}`Submodule`. -/
 def IsLinear : Prop :=
   ∀ n, ∃ p : Submodule 𝕜 X, (p : Set X) = A.level n
 
@@ -88,7 +95,7 @@ theorem isLinear_iff :
              add_mem' := fun hx hy ↦ h n hx hy
              smul_mem' := fun c {_} hx ↦ A.smul_mem c hx }, rfl⟩
 
-/-- The least level containing `x`, or `⊤` if no level contains it. -/
+/-- The least level containing {lean}`x`, or {lean}`(⊤ : ℕ∞)` if no level contains it. -/
 def complexity (x : X) : ℕ∞ :=
   leastENatBound fun n ↦ x ∈ A.level n
 
@@ -103,7 +110,7 @@ theorem complexity_eq_top_iff {x : X} : A.complexity x = ⊤ ↔ ∀ n, x ∉ A.
 theorem complexity_lt_top_iff {x : X} : A.complexity x < ⊤ ↔ ∃ n, x ∈ A.level n := by
   rw [lt_top_iff_ne_top, ne_eq, A.complexity_eq_top_iff, not_forall_not]
 
-/-- The complexity is at most `n` exactly when `x` belongs to level `n`. -/
+/-- The complexity is at most {lean}`n` exactly when {lean}`x` belongs to level {lean}`n`. -/
 @[simp]
 theorem complexity_le_iff {x : X} {n : ℕ} : A.complexity x ≤ (n : ℕ∞) ↔ x ∈ A.level n :=
   leastENatBound_le_iff_of_monotone (fun _ _ h hx ↦ A.monotone_level h hx) n

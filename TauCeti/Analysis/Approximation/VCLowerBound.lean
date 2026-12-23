@@ -8,31 +8,35 @@ module
 public import TauCeti.Analysis.Approximation.LipBall
 public import TauCeti.Combinatorics.SetFamily.VCDimSet
 import TauCeti.Topology.MetricSpace.Lipschitz.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for approximation from classes of bounded VC dimension
 
-Let `F` be a class of real functions on a pseudometric space `X` for which the family of positivity
-sets `{x | 0 < g x}`, `g ∈ F`, has finite VC dimension. If a finite set `s ⊆ X` has more points than
-this VC dimension, then some pattern of signs on `s` is not realized by `F`. A Lipschitz function
-`f` with the values `±h` on `s` that follow this pattern is then at distance at least `h` from every
-`g ∈ F`, at some point of `s`: there `f` and `g` have opposite signs.
+Let $`F` be a class of real functions on a pseudometric space $`X` for which the family of
+positivity sets $`\{x \mid 0 < g(x)\}`, $`g \in F`, has finite VC dimension. If a finite set
+$`s \subseteq X` has more points than this VC dimension, then some pattern of signs on $`s` is not
+realized by $`F`. A Lipschitz function $`f` with the values $`\pm h` on $`s` that follow this
+pattern is then at distance at least $`h` from every $`g \in F`, at some point of $`s`: there $`f`
+and $`g` have opposite signs.
 
-On `[0, 1]` the `m + 1` equally spaced nodes `j / m` give a function `f` in the unit ball of `Lip 1`
-at uniform distance at least `1 / (2 m + 1)` from every member of a class of VC dimension at most
-`m`. This bounds from below the rate of approximation by any nonlinear class, such as neural
-networks of a given architecture, in terms of its VC dimension alone.
+On $`[0, 1]` the $`m + 1` equally spaced nodes $`j / m` give a function $`f` in the unit ball of
+$`\operatorname{Lip} 1` at uniform distance at least $`1 / (2 m + 1)` from every member of a class
+of VC dimension at most $`m`. This bounds from below the rate of approximation by any nonlinear
+class, such as neural networks of a given architecture, in terms of its VC dimension alone.
 
 ## Main results
 
-* `TauCeti.exists_lipschitzWith_far_of_vcDimSet_lt_card`: the lower bound on a pseudometric space,
-  for a finite set of nodes.
-* `TauCeti.exists_lipBall_far_of_vcDimSet_le`: the lower bound `1 / (2 m + 1)` for the unit ball of
-  `Lip 1` on `[0, 1]`.
+* {forward}`TauCeti.exists_lipschitzWith_far_of_vcDimSet_lt_card`: the lower bound on a pseudometric
+  space, for a finite set of nodes.
+* {forward}`TauCeti.exists_lipBall_far_of_vcDimSet_le`: the lower bound $`1 / (2 m + 1)` for the
+  unit ball of $`\operatorname{Lip} 1` on $`[0, 1]`.
 
 ## References
 
-* R. DeVore, B. Hanin and G. Petrova, *Neural network approximation*, Acta Numerica 30 (2021),
+* R. DeVore, B. Hanin and G. Petrova, _Neural network approximation_, Acta Numerica 30 (2021),
   327–444, (5.14)–(5.15), pp. 386–387. There the far function is a sum of bumps of disjoint
   supports; here it is a Lipschitz extension from the nodes, which gives a better constant.
 -/
@@ -46,11 +50,11 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- **Approximation from a class of bounded VC dimension.** Let `F` be a class of real functions on
-a pseudometric space, and let `s` be a finite set with more points than the VC dimension of the
-family of positivity sets `{x | 0 < g x}`, `g ∈ F`. If `2 h ≤ K d(x, y)` for any two points of `s`,
-then there is a `K`-Lipschitz function `f` with `|f| ≤ h` such that every `g ∈ F` has
-`h ≤ |f x - g x|` at some point `x` of `s`. -/
+/-- *Approximation from a class of bounded VC dimension.* Let {lean}`F` be a class of real functions
+on a pseudometric space, and let {lean}`s` be a finite set with more points than the VC dimension of
+the family of positivity sets $`\{x \mid 0 < g(x)\}`, $`g \in F`. If $`2 h \le K d(x, y)` for any
+two points of {lean}`s`, then there is a {lean}`K`-Lipschitz function $`f` with $`|f| \le h` such
+that every $`g \in F` has $`h \le |f x - g x|` at some point $`x` of {lean}`s`. -/
 theorem exists_lipschitzWith_far_of_vcDimSet_lt_card {F : Set (X → ℝ)} {s : Finset X}
     (hF : vcDimSet ((fun g : X → ℝ ↦ {x | 0 < g x}) '' F) < s.card) {h : ℝ} (hh : 0 ≤ h)
     {K : ℝ≥0} (hs : (s : Set X).Pairwise fun x y ↦ 2 * h ≤ K * dist x y) :
@@ -86,10 +90,10 @@ theorem exists_lipschitzWith_far_of_vcDimSet_lt_card {F : Set (X → ℝ)} {s : 
     rw [hfx, ite_eq_right hxu]
     exact le_abs.2 (Or.inr (by linarith))
 
-/-- **Approximation of the unit ball of `Lip 1` from a class of bounded VC dimension.** If the
-positivity sets `{x | 0 < g x}`, `g ∈ F`, form a family of VC dimension at most `m`, then some `f`
-in the unit ball of `Lip 1` on `[0, 1]` is at uniform distance at least `1 / (2 m + 1)` on `[0, 1]`
-from every `g ∈ F`. -/
+/-- *Approximation of the unit ball of $`\operatorname{Lip} 1` from a class of bounded VC
+dimension.* If the positivity sets $`\{x \mid 0 < g(x)\}`, $`g \in F`, form a family of VC dimension
+at most {lean}`m`, then some $`f` in the unit ball of $`\operatorname{Lip} 1` on $`[0, 1]` is at
+uniform distance at least $`1 / (2 m + 1)` on $`[0, 1]` from every $`g \in F`. -/
 theorem exists_lipBall_far_of_vcDimSet_le (F : Set (ℝ → ℝ)) {m : ℕ}
     (hF : vcDimSet ((fun g : ℝ → ℝ ↦ {x | 0 < g x}) '' F) ≤ m) :
     ∃ f ∈ lipBall, ∀ g ∈ F, ∃ x ∈ Icc (0 : ℝ) 1, 1 / (2 * (m : ℝ) + 1) ≤ |f x - g x| := by

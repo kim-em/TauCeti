@@ -13,43 +13,52 @@ import TauCeti.Analysis.Bochner.BochnerTheorem
 import TauCeti.Analysis.Bochner.Fourier.Convention
 import TauCeti.Analysis.Bochner.Fourier.Nonneg
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier inversion for measures with integrable characteristic function
 
-A finite Borel measure whose characteristic function `φ = charFun μ` is integrable is absolutely
-continuous with respect to Lebesgue measure, with a bounded continuous density obtained by
-Fourier inversion of `φ`. On the real line the density is
+A finite Borel measure whose characteristic function $`\varphi = \operatorname{charFun}(\mu)` is
+integrable is absolutely continuous with respect to Lebesgue measure, with a bounded continuous
+density obtained by Fourier inversion of $`\varphi`. On the real line the density is
 
-`f(x) = (2π)⁻¹ * Re ∫ t, exp (-i t x) * φ(t) dt`,
+$`f(x) = (2\pi)^{-1} \cdot \operatorname{Re} \int \exp(-i t x) \cdot \varphi(t) \, dt`,
 
-recorded here as `MeasureTheory.Measure.charFunDensity μ`. This is the classical inversion
-theorem used to produce densities of laws that are specified through their characteristic
+recorded here as {forward_lean}`MeasureTheory.Measure.charFunDensity μ`. This is the classical
+inversion theorem used to produce densities of laws that are specified through their characteristic
 function, such as the stable laws.
 
-On a finite-dimensional real inner-product space `V` the density is stated in Mathlib's
-`2π` Fourier convention: it is the real part of the inverse Fourier transform of
-`v ↦ φ((-2π) • v)`. The proof combines the `L¹` case of Bochner's theorem
-(`TauCeti.integral_fourierAtom_withDensity_re_fourierInv`), applied to this positive-definite
+On a finite-dimensional real inner-product space $`V` the density is stated in Mathlib's
+$`2\pi` Fourier convention: it is the real part of the inverse Fourier transform of
+$`v \mapsto \varphi((-2\pi) \cdot v)`. The proof combines the $`L^1` case of Bochner's theorem
+({name}`TauCeti.integral_fourierAtom_withDensity_re_fourierInv`), applied to this positive-definite
 integrable function, with uniqueness of measures with a given characteristic function.
 
-On `ℝ` the density is nonnegative, continuous and bounded by `(2π)⁻¹ * ∫ ‖φ‖` for every
-measure. Without integrability of `φ` the defining integral diverges and the density is zero, and
-it is also zero for a measure that is not finite, whose characteristic function vanishes
-(`MeasureTheory.Measure.charFunDensity_of_not_isFiniteMeasure`).
+On $`\mathbb{R}` the density is nonnegative, continuous and bounded by
+$`(2\pi)^{-1} \cdot \int \|\varphi\|` for every measure. Without integrability of $`\varphi` the
+defining integral diverges and the density is zero, and it is also zero for a measure that is not
+finite, whose characteristic function vanishes
+({forward}`MeasureTheory.Measure.charFunDensity_of_not_isFiniteMeasure`).
 
 ## Main declarations
 
-* `MeasureTheory.Measure.eq_withDensity_re_fourierInv_charFun`: a finite measure with integrable
-  characteristic function has density `(𝓕⁻ (φ ∘ ((-2π) • ·))).re`.
-* `MeasureTheory.Measure.charFunDensity`: the inversion density of a measure on `ℝ`.
-* `MeasureTheory.Measure.eq_withDensity_charFunDensity`: **the inversion theorem** on `ℝ`.
-* `MeasureTheory.Measure.charFunDensity_nonneg`, `MeasureTheory.Measure.continuous_charFunDensity`
-  and `MeasureTheory.Measure.charFunDensity_le`: nonnegativity, continuity and the uniform bound.
+* {forward}`MeasureTheory.Measure.eq_withDensity_re_fourierInv_charFun`: a finite measure with
+  integrable characteristic function has density
+  $`\operatorname{Re}(\mathcal{F}^{-1}(\varphi \circ ((-2\pi) \cdot {\cdot})))`.
+* {forward}`MeasureTheory.Measure.charFunDensity`: the inversion density of a measure on
+  $`\mathbb{R}`.
+* {forward}`MeasureTheory.Measure.eq_withDensity_charFunDensity`: *the inversion theorem* on
+  $`\mathbb{R}`.
+* {forward}`MeasureTheory.Measure.charFunDensity_nonneg`,
+  {forward}`MeasureTheory.Measure.continuous_charFunDensity` and
+  {forward}`MeasureTheory.Measure.charFunDensity_le`: nonnegativity, continuity and the uniform
+  bound.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, Vol. II, 2nd ed.,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, Vol. II, 2nd ed.,
   Wiley (1971), Section XV.3, Theorem 3.
 -/
 
@@ -67,9 +76,10 @@ section InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- **Fourier inversion for measures.** A finite measure on a finite-dimensional real
-inner-product space whose characteristic function `φ` is integrable has density
-`(𝓕⁻ (v ↦ φ((-2π) • v))).re` with respect to Lebesgue measure. -/
+/-- *Fourier inversion for measures.* A finite measure on a finite-dimensional real inner-product
+space whose characteristic function $`\varphi` is integrable has density
+$`\operatorname{Re}(\mathcal{F}^{-1}(v \mapsto \varphi((-2\pi) \cdot v)))` with respect to Lebesgue
+measure. -/
 theorem eq_withDensity_re_fourierInv_charFun {μ : Measure V} [IsFiniteMeasure μ]
     (h : Integrable (charFun μ)) :
     μ = volume.withDensity fun x ↦
@@ -91,12 +101,14 @@ end InnerProductSpace
 
 /-! ### The real line -/
 
-/-- The **inversion density** of a measure `μ` on `ℝ` with characteristic function `φ`:
-`x ↦ (2π)⁻¹ * Re ∫ t, exp (-i t x) * φ(t) dt`. When `μ` is finite and `φ` is integrable this is
-a density of `μ` (`eq_withDensity_charFunDensity`). When `φ` is not integrable the integral
-diverges and the function vanishes (`charFunDensity_of_not_integrable`); it also vanishes when `μ`
-is not finite (`charFunDensity_of_not_isFiniteMeasure`). For every `μ` it is nonnegative,
-continuous and bounded by `(2π)⁻¹ * ∫ ‖φ‖`. -/
+/-- The *inversion density* of a measure {lean}`μ` on $`\mathbb{R}` with characteristic function
+$`\varphi`:
+$`x \mapsto (2\pi)^{-1} \cdot \operatorname{Re} \int \exp(-i t x) \cdot \varphi(t) \, dt`. When
+{lean}`μ` is finite and $`\varphi` is integrable this is a density of {lean}`μ`
+({forward}`eq_withDensity_charFunDensity`). When $`\varphi` is not integrable the integral diverges
+and the function vanishes ({forward}`charFunDensity_of_not_integrable`); it also vanishes when
+{lean}`μ` is not finite ({forward}`charFunDensity_of_not_isFiniteMeasure`). For every {lean}`μ` it
+is nonnegative, continuous and bounded by $`(2\pi)^{-1} \cdot \int \|\varphi\|`. -/
 def charFunDensity (μ : Measure ℝ) (x : ℝ) : ℝ :=
   (2 * π)⁻¹ * (∫ t : ℝ, cexp (-(t * x * I)) * charFun μ t).re
 
@@ -121,14 +133,15 @@ theorem measurable_charFunDensity {α : Type*} [MeasurableSpace α] {μ : α →
 
 variable {μ : Measure ℝ}
 
-/-- The Fourier phase `exp (-i t x)` does not change the modulus of the characteristic function. -/
+/-- The Fourier phase $`\exp(-i(t, x))` does not change the modulus of the characteristic function.
+-/
 theorem norm_cexp_mul_charFun (x t : ℝ) :
     ‖cexp (-(t * x * I)) * charFun μ t‖ = ‖charFun μ t‖ := by
   rw [norm_mul, Complex.norm_exp]
   simp
 
-/-- The integrand of `charFunDensity μ x` is integrable exactly when the characteristic function
-is. -/
+/-- The integrand of {lean}`charFunDensity μ x` is integrable exactly when the characteristic
+function is. -/
 theorem integrable_cexp_mul_charFun_iff (x : ℝ) :
     Integrable (fun t : ℝ ↦ cexp (-(t * x * I)) * charFun μ t) ↔ Integrable (charFun μ) :=
   integrable_congr' ((by fun_prop : Continuous fun t : ℝ ↦ cexp (-(t * x * I))).mul
@@ -148,8 +161,8 @@ function does. -/
 theorem charFunDensity_of_not_isFiniteMeasure (hμ : ¬ IsFiniteMeasure μ) : charFunDensity μ = 0 :=
   funext fun x ↦ by simp [charFunDensity_def, TauCeti.charFun_of_not_isFiniteMeasure hμ]
 
-/-- The inversion density is the real part of the inverse Fourier transform, in Mathlib's `2π`
-convention, of `v ↦ φ((-2π) • v)`: substitute `t = -2πv`. -/
+/-- The inversion density is the real part of the inverse Fourier transform, in Mathlib's $`2\pi`
+convention, of $`v \mapsto \varphi((-2\pi) \cdot v)`: substitute $`t = -2\pi v`. -/
 theorem charFunDensity_eq_re_fourierInv (μ : Measure ℝ) (x : ℝ) :
     charFunDensity μ x = (𝓕⁻ (fun v : ℝ ↦ charFun μ ((-2 * π) • v)) x).re := by
   have h := integral_comp_mul_left (fun t : ℝ ↦ cexp (-(t * x * I)) * charFun μ t) (-2 * π)
@@ -176,7 +189,7 @@ theorem continuous_charFunDensity : Continuous (charFunDensity μ) := by
   · rw [funext (charFunDensity_of_not_integrable h)]
     exact continuous_const
 
-/-- The inversion density is bounded by `(2π)⁻¹` times the `L¹` norm of the characteristic
+/-- The inversion density is bounded by $`(2\pi)^{-1}` times the $`L^1` norm of the characteristic
 function. -/
 theorem charFunDensity_le (μ : Measure ℝ) (x : ℝ) :
     charFunDensity μ x ≤ (2 * π)⁻¹ * ∫ t, ‖charFun μ t‖ := by
@@ -188,7 +201,8 @@ theorem charFunDensity_le (μ : Measure ℝ) (x : ℝ) :
     _ = ∫ t, ‖charFun μ t‖ := by simp_rw [norm_cexp_mul_charFun]
 
 /-- The distance between the inversion densities of two measures with integrable characteristic
-functions is at most `(2π)⁻¹` times the `L¹` distance between their characteristic functions. -/
+functions is at most $`(2\pi)^{-1}` times the $`L^1` distance between their characteristic
+functions. -/
 theorem abs_charFunDensity_sub_le {μ' : Measure ℝ} (hμ : Integrable (charFun μ))
     (hμ' : Integrable (charFun μ')) (x : ℝ) :
     |charFunDensity μ x - charFunDensity μ' x| ≤
@@ -204,9 +218,10 @@ theorem abs_charFunDensity_sub_le {μ' : Measure ℝ} (hμ : Integrable (charFun
   rw [← mul_sub, norm_mul]
   simp [Complex.norm_exp]
 
-/-- **The inversion theorem.** A finite measure on `ℝ` with integrable characteristic function
-`φ` has the bounded continuous density `x ↦ (2π)⁻¹ * Re ∫ t, exp (-i t x) * φ(t) dt` with respect
-to Lebesgue measure. -/
+/-- *The inversion theorem.* A finite measure on $`\mathbb{R}` with integrable characteristic
+function $`\varphi` has the bounded continuous density
+$`x \mapsto (2\pi)^{-1} \cdot \operatorname{Re} \int \exp(-i t x) \cdot \varphi(t) \, dt` with
+respect to Lebesgue measure. -/
 theorem eq_withDensity_charFunDensity [IsFiniteMeasure μ] (h : Integrable (charFun μ)) :
     μ = volume.withDensity fun x ↦ ENNReal.ofReal (charFunDensity μ x) := by
   simp_rw [charFunDensity_eq_re_fourierInv]

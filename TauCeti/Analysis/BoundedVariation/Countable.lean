@@ -11,6 +11,8 @@ import TauCeti.Topology.Order.CountableSup
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # A countable family of tests for total variation
 

@@ -10,51 +10,63 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.ReducedBoundary
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Analysis.BoundedVariation.Interface
 import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interface decomposition of a cluster
 
-Let `Ω = (Ω_1, …, Ω_q)` be a cluster for a `C¹` weight `W` on a Euclidean space `E` of dimension
-`n ≥ 2`, with measure `μ = e^{−W} · volume`. For `i ≠ j` the **interface** between the cells
-`Ω_i` and `Ω_j` is `Σ_ij = ∂*Ω_i ∩ ∂*Ω_j` (`TauCeti.Cluster.interface`), and its weighted area is
-`A_ij = ∫_{Σ_ij} e^{−W} dHⁿ⁻¹` (`TauCeti.Cluster.interfaceArea`); permuting the cells permutes
-the interfaces and their areas (`TauCeti.Cluster.interface_permute`,
-`TauCeti.Cluster.interfaceArea_permute`), and each interface lies in the intersection of the two
-cell closures (`TauCeti.Cluster.interface_subset_closure_inter`). The cells have locally finite
-perimeter (`TauCeti.Cluster.exists_totalVariationOn_indicator_cell_ne_top`), and up to an
-`Hⁿ⁻¹`-null set the reduced boundary of a union of cells `⋃_{i ∈ S} Ω_i` is the union of the
-interfaces `Σ_ij` with `i ∈ S` and `j ∉ S` (`TauCeti.Cluster.reducedBoundary_biUnion_cell_ae_eq`),
-almost every point of `∂*Ω_i` lies on exactly one interface `Σ_ij`
-(`TauCeti.Cluster.ae_existsUnique_mem_interface_of_mem_reducedBoundary_cell`), so the closure of
-`∂*Ω_i` is the closure of `⋃_{j ≠ i} Σ_ij` (`TauCeti.Cluster.closure_reducedBoundary_cell`), and
-distinct interfaces meet in an `Hⁿ⁻¹`-null set (`TauCeti.Cluster.aedisjoint_interface`), since
-almost no point lies on the reduced boundaries of three cells
-(`TauCeti.Cluster.ae_notMem_reducedBoundary_cell_of_mem_interface`). Hence:
+Let $`\Omega = (\Omega_1, \ldots, \Omega_q)` be a cluster for a $`C^1` weight $`W` on a Euclidean
+space $`E` of dimension $`n \ge 2`, with measure $`\mu = e^{-W} \cdot \operatorname{volume}`. For
+$`i \ne j` the *interface* between the cells $`\Omega_i` and $`\Omega_j` is
+$`\Sigma_{ij} = \partial\cdot\Omega_i \cap \partial\cdot\Omega_j`
+({forward}`TauCeti.Cluster.interface`), and its weighted area is
+$`A_{ij} = \int_{\Sigma_{ij}} e^{-W} \, dH^{n-1}` ({forward}`TauCeti.Cluster.interfaceArea`);
+permuting the cells permutes the interfaces and their areas
+({forward}`TauCeti.Cluster.interface_permute`, {forward}`TauCeti.Cluster.interfaceArea_permute`),
+and each interface lies in the intersection of the two cell closures
+({forward}`TauCeti.Cluster.interface_subset_closure_inter`). The cells have locally finite perimeter
+({forward}`TauCeti.Cluster.exists_totalVariationOn_indicator_cell_ne_top`), and up to an
+$`H^{n-1}`-null set the reduced boundary of a union of cells $`\bigcup_{i \in S} \Omega_i` is the
+union of the interfaces $`\Sigma_{ij}` with $`i \in S` and $`j \notin S`
+({forward}`TauCeti.Cluster.reducedBoundary_biUnion_cell_ae_eq`), almost every point of
+$`\partial\cdot\Omega_i` lies on exactly one interface $`\Sigma_{ij}`
+({forward}`TauCeti.Cluster.ae_existsUnique_mem_interface_of_mem_reducedBoundary_cell`), so the
+closure of $`\partial\cdot\Omega_i` is the closure of $`\bigcup_{j \ne i} \Sigma_{ij}`
+({forward}`TauCeti.Cluster.closure_reducedBoundary_cell`), and distinct interfaces meet in an
+$`H^{n-1}`-null set ({forward}`TauCeti.Cluster.aedisjoint_interface`), since almost no point lies on
+the reduced boundaries of three cells
+({forward}`TauCeti.Cluster.ae_notMem_reducedBoundary_cell_of_mem_interface`). Hence:
 
-* `P_μ(⋃_{i ∈ S} Ω_i) = Σ_{i ∈ S, j ∉ S} A_ij`
-  (`TauCeti.Cluster.weightedPerimeter_biUnion_cell_eq_sum_interfaceArea`);
-* `P_μ(Ω_i) = Σ_{j ≠ i} A_ij` (`TauCeti.Cluster.weightedPerimeter_cell_eq_sum_interfaceArea`);
-* the total perimeter is `P_μ(Ω) = Σ_{i < j} A_ij`
-  (`TauCeti.Cluster.perimeter_eq_sum_interfaceArea`), so each `A_ij`, `i ≠ j`, is at most `P_μ(Ω)`
-  and finite (`TauCeti.Cluster.interfaceArea_le_perimeter`, `TauCeti.Cluster.interfaceArea_ne_top`);
-* grouping cells by a map `f : Fin q → Fin p` (`TauCeti.Cluster.coarsen`) leaves the interfaces
-  between cells sent to different indices, so the grouped cluster has total perimeter
-  `Σ_{i < j, f i ≠ f j} A_ij` (`TauCeti.Cluster.perimeter_coarsen_eq_sum_interfaceArea`), that is
-  `P_μ(Ω)` minus the interfaces inside the groups
-  (`TauCeti.Cluster.perimeter_coarsen_add_sum_interfaceArea`);
-* merging two cells `Ω_i`, `Ω_j` gives total perimeter exactly `P_μ(Ω) − A_ij`
-  (`TauCeti.Cluster.perimeter_coarsen_eq_sub_interfaceArea`,
-  `TauCeti.Cluster.perimeter_coarsen_add_interfaceArea`).
+* $`P_{\mu}(\bigcup_{i \in S} \Omega_i) = \Sigma_{i \in S, j \notin S} A_{ij}`
+  ({forward}`TauCeti.Cluster.weightedPerimeter_biUnion_cell_eq_sum_interfaceArea`);
+* $`P_{\mu}(\Omega_i) = \Sigma_{j \ne i} A_{ij}`
+  ({forward}`TauCeti.Cluster.weightedPerimeter_cell_eq_sum_interfaceArea`);
+* the total perimeter is $`P_{\mu}(\Omega) = \Sigma_{i < j} A_{ij}`
+  ({forward}`TauCeti.Cluster.perimeter_eq_sum_interfaceArea`), so each $`A_{ij}`, $`i \ne j`, is at
+  most $`P_{\mu}(\Omega)` and finite ({forward}`TauCeti.Cluster.interfaceArea_le_perimeter`,
+  {forward}`TauCeti.Cluster.interfaceArea_ne_top`);
+* grouping cells by a map {forward_lean (ns := TauCeti.Cluster)}`f : Fin q → Fin p`
+  ({name}`TauCeti.Cluster.coarsen`) leaves the interfaces between cells sent to different indices,
+  so the grouped cluster has total perimeter $`\Sigma_{i < j, f i \ne f j} A_{ij}`
+  ({forward}`TauCeti.Cluster.perimeter_coarsen_eq_sum_interfaceArea`), that is $`P_{\mu}(\Omega)`
+  minus the interfaces inside the groups
+  ({forward}`TauCeti.Cluster.perimeter_coarsen_add_sum_interfaceArea`);
+* merging two cells $`\Omega_i`, $`\Omega_j` gives total perimeter exactly
+  $`P_{\mu}(\Omega) - A_{ij}` ({forward}`TauCeti.Cluster.perimeter_coarsen_eq_sub_interfaceArea`,
+  {forward}`TauCeti.Cluster.perimeter_coarsen_add_interfaceArea`).
 
 Equivalent clusters have the same interfaces and interface areas
-(`TauCeti.Cluster.IsEquivalent.interface_eq`, `TauCeti.Cluster.IsEquivalent.interfaceArea_eq`),
-the reduced boundary depending only on the class of a set up to null sets.
+({forward}`TauCeti.Cluster.IsEquivalent.interface_eq`,
+{forward}`TauCeti.Cluster.IsEquivalent.interfaceArea_eq`), the reduced boundary depending only on
+the class of a set up to null sets.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), equations (3.4)-(3.6).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press (2012), Exercise 29.7.
 -/
 
@@ -72,16 +84,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace Cluster
 
-/-- The **interface** `Σ_ij = ∂*Ω_i ∩ ∂*Ω_j` between two cells of a cluster. -/
+/-- The *interface* $`\Sigma_{ij} = \partial\cdot\Omega_i \cap \partial\cdot\Omega_j` between two
+cells of a cluster. -/
 def interface (Ω : Cluster W q) (i j : Fin q) : Set E :=
   reducedBoundary volume ⊤ (Ω.cell i) ∩ reducedBoundary volume ⊤ (Ω.cell j)
 
-/-- Unfolding `TauCeti.Cluster.interface`. -/
+/-- Unfolding {name}`TauCeti.Cluster.interface`. -/
 theorem interface_def (Ω : Cluster W q) (i j : Fin q) :
     Ω.interface i j = reducedBoundary volume ⊤ (Ω.cell i) ∩ reducedBoundary volume ⊤ (Ω.cell j) :=
   (rfl)
 
-/-- A point lies on the interface `Σ_ij` when it lies on the reduced boundaries of both cells. -/
+/-- A point lies on the interface $`\Sigma_{ij}` when it lies on the reduced boundaries of both
+cells. -/
 @[simp]
 theorem mem_interface {Ω : Cluster W q} {i j : Fin q} {x : E} :
     x ∈ Ω.interface i j ↔
@@ -103,17 +117,18 @@ theorem measurableSet_interface (Ω : Cluster W q) (i j : Fin q) :
     MeasurableSet (Ω.interface i j) :=
   measurableSet_reducedBoundary.inter measurableSet_reducedBoundary
 
-/-- The interface `Σ_ij` lies in the intersection of the closures of the two cells. -/
+/-- The interface $`\Sigma_{ij}` lies in the intersection of the closures of the two cells. -/
 theorem interface_subset_closure_inter (Ω : Cluster W q) (i j : Fin q) :
     Ω.interface i j ⊆ closure (Ω.cell i) ∩ closure (Ω.cell j) :=
   inter_subset_inter (reducedBoundary_subset_frontier.trans frontier_subset_closure)
     (reducedBoundary_subset_frontier.trans frontier_subset_closure)
 
-/-- The **weighted area** `A_ij = ∫_{Σ_ij} e^{−W} dHⁿ⁻¹` of the interface between two cells. -/
+/-- The *weighted area* $`A_{ij} = \int_{\Sigma_{ij}} e^{-W} \, dH^{n-1}` of the interface between
+two cells. -/
 def interfaceArea (Ω : Cluster W q) (i j : Fin q) : ℝ≥0∞ :=
   ∫⁻ x in Ω.interface i j, ENNReal.ofReal (Real.exp (-W x)) ∂μHE[finrank ℝ E - 1]
 
-/-- Unfolding `TauCeti.Cluster.interfaceArea`. -/
+/-- Unfolding {name}`TauCeti.Cluster.interfaceArea`. -/
 theorem interfaceArea_def (Ω : Cluster W q) (i j : Fin q) :
     Ω.interfaceArea i j =
       ∫⁻ x in Ω.interface i j, ENNReal.ofReal (Real.exp (-W x)) ∂μHE[finrank ℝ E - 1] :=
@@ -130,7 +145,7 @@ theorem interfaceArea_permute (Ω : Cluster W q) (σ : Equiv.Perm (Fin q)) (i j 
     (Ω.permute σ).interfaceArea i j = Ω.interfaceArea (σ i) (σ j) := by
   rw [interfaceArea_def, interfaceArea_def, interface_permute]
 
-/-- For a `C¹` weight, the cells of a cluster have locally finite perimeter. -/
+/-- For a $`C^1` weight, the cells of a cluster have locally finite perimeter. -/
 theorem exists_totalVariationOn_indicator_cell_ne_top (hW : ContDiff ℝ 1 W)
     (Ω : Cluster W q) (i : Fin q) :
     ∀ K, IsCompact K → K ⊆ ((⊤ : Opens E) : Set E) → ∃ U : Opens E, K ⊆ (U : Set E) ∧
@@ -138,8 +153,8 @@ theorem exists_totalVariationOn_indicator_cell_ne_top (hW : ContDiff ℝ 1 W)
   exists_totalVariationOn_indicator_ne_top_of_weightedPerimeter_ne_top hW
     ((Ω.nullMeasurableSet_cell i).mono Measure.restrict_le_self) (Ω.weightedPerimeter_lt_top i).ne
 
-/-- **No triple points.** For a `C¹` weight, in dimension `n ≥ 2`, `Hⁿ⁻¹`-almost no point lies
-on the reduced boundaries of three distinct cells. -/
+/-- *No triple points.* For a $`C^1` weight, in dimension $`n \ge 2`, $`H^{n-1}`-almost no point
+lies on the reduced boundaries of three distinct cells. -/
 theorem ae_notMem_reducedBoundary_cell_of_mem_interface (hW : ContDiff ℝ 1 W)
     (hn : 2 ≤ finrank ℝ E) (Ω : Cluster W q) :
     ∀ᵐ x ∂μHE[finrank ℝ E - 1], ∀ i j k, i ≠ j → i ≠ k → j ≠ k → x ∈ Ω.interface i j →
@@ -150,8 +165,8 @@ theorem ae_notMem_reducedBoundary_cell_of_mem_interface (hW : ContDiff ℝ 1 W)
     with x hx i j k hij hik hjk hxij
   exact hx i j k hij hik hjk (mem_interface.1 hxij).1 (mem_interface.1 hxij).2
 
-/-- For a `C¹` weight, in dimension `n ≥ 2`, the interfaces `Σ_ij` and `Σ_i'j'` of two distinct
-pairs of distinct cells meet in an `Hⁿ⁻¹`-null set. -/
+/-- For a $`C^1` weight, in dimension $`n \ge 2`, the interfaces $`\Sigma_{ij}` and $`\Sigma_i'j'`
+of two distinct pairs of distinct cells meet in an $`H^{n-1}`-null set. -/
 theorem aedisjoint_interface (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E) (Ω : Cluster W q)
     {i j i' j' : Fin q} (hij : i ≠ j) (hi'j' : i' ≠ j') (hne : s(i, j) ≠ s(i', j')) :
     AEDisjoint μHE[finrank ℝ E - 1] (Ω.interface i j) (Ω.interface i' j') := by
@@ -171,9 +186,9 @@ theorem aedisjoint_interface (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E) 
   · exact ⟨i, i', j, hii, hij, fun h => hji h.symm, mem_interface.2 ⟨(mem_interface.1 hx).1, hi'⟩,
       (mem_interface.1 hx).2⟩
 
-/-- For a `C¹` weight, in dimension `n ≥ 2`, the reduced boundary of a union of cells
-`⋃_{i ∈ S} Ω_i` is `Hⁿ⁻¹`-almost everywhere the union of the interfaces `Σ_ij` with `i ∈ S` and
-`j ∉ S`. -/
+/-- For a $`C^1` weight, in dimension $`n \ge 2`, the reduced boundary of a union of cells
+$`\bigcup_{i \in S} \Omega_i` is $`H^{n-1}`-almost everywhere the union of the interfaces
+$`\Sigma_{ij}` with $`i \in S` and $`j \notin S`. -/
 theorem reducedBoundary_biUnion_cell_ae_eq (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     (Ω : Cluster W q) (S : Finset (Fin q)) :
     reducedBoundary volume ⊤ (⋃ i ∈ S, Ω.cell i) =ᵐ[μHE[finrank ℝ E - 1]]
@@ -186,8 +201,9 @@ theorem reducedBoundary_biUnion_cell_ae_eq (hW : ContDiff ℝ 1 W) (hn : 2 ≤ f
       ((Ω.nullMeasurableSet_biUnion_cell S).mono Measure.restrict_le_self)
       (Ω.weightedPerimeter_biUnion_cell_lt_top hW S).ne)
 
-/-- For a `C¹` weight, in dimension `n ≥ 2`, `Hⁿ⁻¹`-almost every point of the reduced boundary
-`∂*Ω_i` of a cell lies on exactly one interface `Σ_ij` with `j ≠ i`. -/
+/-- For a $`C^1` weight, in dimension $`n \ge 2`, $`H^{n-1}`-almost every point of the reduced
+boundary $`\partial\cdot\Omega_i` of a cell lies on exactly one interface $`\Sigma_{ij}` with
+$`j \ne i`. -/
 theorem ae_existsUnique_mem_interface_of_mem_reducedBoundary_cell (hW : ContDiff ℝ 1 W)
     (hn : 2 ≤ finrank ℝ E) (Ω : Cluster W q) (i : Fin q) :
     ∀ᵐ x ∂μHE[finrank ℝ E - 1], x ∈ reducedBoundary volume ⊤ (Ω.cell i) →
@@ -204,11 +220,12 @@ theorem ae_existsUnique_mem_interface_of_mem_reducedBoundary_cell (hW : ContDiff
     (huniq (k, j') ⟨Finset.mem_singleton_self k, by simpa using hj', (mem_interface.1 hxj').1,
       (mem_interface.1 hxj').2⟩)
 
-/-- **The closure form of the interface decomposition.** For a `C¹` weight, in dimension
-`n ≥ 2`, the closure of the reduced boundary `∂*Ω_i` of a cell is the closure of the union of its
-interfaces `Σ_ij`, `j ≠ i`. The literal equality `∂*Ω_i = ⋃_{j ≠ i} Σ_ij` can fail at an
-`Hⁿ⁻¹`-null set of points; such points are limits of interface points, since every ball around a
-point of `∂*Ω_i` meets `∂*Ω_i` in positive `Hⁿ⁻¹` measure. -/
+/-- *The closure form of the interface decomposition.* For a $`C^1` weight, in dimension $`n \ge 2`,
+the closure of the reduced boundary $`\partial\cdot\Omega_i` of a cell is the closure of the union
+of its interfaces $`\Sigma_{ij}`, $`j \ne i`. The literal equality
+$`\partial\cdot\Omega_i = \bigcup_{j \ne i} \Sigma_{ij}` can fail at an $`H^{n-1}`-null set of
+points; such points are limits of interface points, since every ball around a point of
+$`\partial\cdot\Omega_i` meets $`\partial\cdot\Omega_i` in positive $`H^{n-1}` measure. -/
 theorem closure_reducedBoundary_cell (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     (Ω : Cluster W q) (i : Fin q) :
     closure (reducedBoundary volume ⊤ (Ω.cell i)) =
@@ -222,8 +239,9 @@ theorem closure_reducedBoundary_cell (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank
   obtain ⟨j, ⟨hj, hxj⟩, -⟩ := hx hxi
   exact mem_iUnion₂.2 ⟨j, hj, hxj⟩
 
-/-- **The perimeter of a union of cells is the area of its interfaces with the other cells.**
-For a `C¹` weight, in dimension `n ≥ 2`, `P_μ(⋃_{i ∈ S} Ω_i) = Σ_{i ∈ S} Σ_{j ∉ S} A_ij`. -/
+/-- *The perimeter of a union of cells is the area of its interfaces with the other cells.* For a
+$`C^1` weight, in dimension $`n \ge 2`,
+$`P_{\mu}(\bigcup_{i \in S} \Omega_i) = \Sigma_{i \in S} \Sigma_{j \notin S} A_{ij}`. -/
 theorem weightedPerimeter_biUnion_cell_eq_sum_interfaceArea (hW : ContDiff ℝ 1 W)
     (hn : 2 ≤ finrank ℝ E) (Ω : Cluster W q) (S : Finset (Fin q)) :
     weightedPerimeter W ⊤ (⋃ i ∈ S, Ω.cell i) = ∑ i ∈ S, ∑ j ∈ Sᶜ, Ω.interfaceArea i j := by
@@ -243,15 +261,15 @@ theorem weightedPerimeter_biUnion_cell_eq_sum_interfaceArea (hW : ContDiff ℝ 1
     · exact hne rfl
     · exact hp'.2 hp.1
 
-/-- **The perimeter of a cell is the area of its interfaces.** For a `C¹` weight, in dimension
-`n ≥ 2`, `P_μ(Ω_i) = Σ_{j ≠ i} A_ij`. -/
+/-- *The perimeter of a cell is the area of its interfaces.* For a $`C^1` weight, in dimension
+$`n \ge 2`, $`P_{\mu}(\Omega_i) = \Sigma_{j \ne i} A_{ij}`. -/
 theorem weightedPerimeter_cell_eq_sum_interfaceArea (hW : ContDiff ℝ 1 W)
     (hn : 2 ≤ finrank ℝ E) (Ω : Cluster W q) (i : Fin q) :
     weightedPerimeter W ⊤ (Ω.cell i) = ∑ j ∈ {i}ᶜ, Ω.interfaceArea i j := by
   simpa using Ω.weightedPerimeter_biUnion_cell_eq_sum_interfaceArea hW hn {i}
 
-/-- **The total perimeter of a cluster is the total area of its interfaces.** For a `C¹` weight,
-in dimension `n ≥ 2`, `P_μ(Ω) = Σ_{i < j} A_ij`. -/
+/-- *The total perimeter of a cluster is the total area of its interfaces.* For a $`C^1` weight,
+in dimension $`n \ge 2`, $`P_{\mu}(\Omega) = \Sigma_{i < j} A_{ij}`. -/
 theorem perimeter_eq_sum_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     (Ω : Cluster W q) :
     Ω.perimeter = ∑ i, ∑ j ∈ Finset.Ioi i, Ω.interfaceArea i j := by
@@ -263,7 +281,7 @@ theorem perimeter_eq_sum_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finra
 
 /-! ### Equivalent clusters and grouped cells -/
 
-/-- **Equivalent clusters have the same interfaces**: the reduced boundary of a cell depends only
+/-- *Equivalent clusters have the same interfaces*: the reduced boundary of a cell depends only
 on its class up to null sets. -/
 theorem IsEquivalent.interface_eq {Ω Ω' : Cluster W q} (h : Ω.IsEquivalent Ω') (i j : Fin q) :
     Ω.interface i j = Ω'.interface i j := by
@@ -277,8 +295,8 @@ theorem IsEquivalent.interfaceArea_eq {Ω Ω' : Cluster W q} (h : Ω.IsEquivalen
     (i j : Fin q) : Ω.interfaceArea i j = Ω'.interfaceArea i j := by
   simp only [interfaceArea_def, h.interface_eq]
 
-/-- For a `C¹` weight, in dimension `n ≥ 2`, the area `A_ij` of the interface between two distinct
-cells is at most the total perimeter. -/
+/-- For a $`C^1` weight, in dimension $`n \ge 2`, the area $`A_{ij}` of the interface between two
+distinct cells is at most the total perimeter. -/
 theorem interfaceArea_le_perimeter (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     (Ω : Cluster W q) {i j : Fin q} (hij : i ≠ j) : Ω.interfaceArea i j ≤ Ω.perimeter := by
   wlog hlt : i < j generalizing i j
@@ -292,14 +310,16 @@ theorem interfaceArea_le_perimeter (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank �
         Finset.single_le_sum (f := fun i => ∑ j ∈ Finset.Ioi i, Ω.interfaceArea i j)
           (fun _ _ => zero_le) (Finset.mem_univ i)
 
-/-- For a `C¹` weight, in dimension `n ≥ 2`, an interface area `A_ij` with `i ≠ j` is finite. -/
+/-- For a $`C^1` weight, in dimension $`n \ge 2`, an interface area $`A_{ij}` with $`i \ne j` is
+finite. -/
 theorem interfaceArea_ne_top (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E) (Ω : Cluster W q)
     {i j : Fin q} (hij : i ≠ j) : Ω.interfaceArea i j ≠ ∞ :=
   ((Ω.interfaceArea_le_perimeter hW hn hij).trans_lt Ω.perimeter_lt_top).ne
 
-/-- **The perimeter of a grouped cluster.** For a `C¹` weight, in dimension `n ≥ 2`, and a map
-`f : Fin q → Fin p`, the total perimeter of the cluster whose `k`-th cell is `⋃_{f i = k} Ω_i` is
-the sum of the interface areas `A_ij`, `i < j`, between cells sent to different indices. -/
+/-- *The perimeter of a grouped cluster.* For a $`C^1` weight, in dimension $`n \ge 2`, and a map
+{lean}`f : Fin q → Fin p`, the total perimeter of the cluster whose $`k`-th cell is
+$`\bigcup_{f(i) = k} \Omega_i` is the sum of the interface areas $`A_{ij}`, $`i < j`, between cells
+sent to different indices. -/
 theorem perimeter_coarsen_eq_sum_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     {p : ℕ} (Ω : Cluster W q) (f : Fin q → Fin p) :
     (Ω.coarsen hW f).perimeter =
@@ -334,9 +354,9 @@ theorem perimeter_coarsen_eq_sum_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 �
     rw [interfaceArea_comm Ω i j]
     simp [h, Ne.symm h]
 
-/-- **Grouping cells removes the interfaces inside each group.** For a `C¹` weight, in dimension
-`n ≥ 2`, and a map `f : Fin q → Fin p`, the total perimeter of the grouped cluster plus the
-interface areas `A_ij`, `i < j`, between cells sent to the same index is `P_μ(Ω)`. -/
+/-- *Grouping cells removes the interfaces inside each group.* For a $`C^1` weight, in dimension
+$`n \ge 2`, and a map {lean}`f : Fin q → Fin p`, the total perimeter of the grouped cluster plus the
+interface areas $`A_{ij}`, $`i < j`, between cells sent to the same index is $`P_{\mu}(\Omega)`. -/
 theorem perimeter_coarsen_add_sum_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     {p : ℕ} (Ω : Cluster W q) (f : Fin q → Fin p) :
     (Ω.coarsen hW f).perimeter +
@@ -349,10 +369,10 @@ theorem perimeter_coarsen_add_sum_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 
   refine Finset.sum_congr rfl fun j _ => ?_
   split_ifs <;> simp
 
-/-- **Merging two cells removes their interface.** For a `C¹` weight, in dimension `n ≥ 2`, if
-`f : Fin q → Fin p` identifies the distinct indices `i`, `j` and no other pair, then the grouped
-cluster, in which `Ω_i` and `Ω_j` are merged, has total perimeter `P_μ(Ω) − A_ij`, in additive
-form. -/
+/-- *Merging two cells removes their interface.* For a $`C^1` weight, in dimension $`n \ge 2`, if
+{lean}`f : Fin q → Fin p` identifies the distinct indices {lean}`i`, {lean}`j` and no other pair,
+then the grouped cluster, in which $`\Omega_i` and $`\Omega_j` are merged, has total perimeter
+$`P_{\mu}(\Omega) - A_{ij}`, in additive form. -/
 theorem perimeter_coarsen_add_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     {p : ℕ} (Ω : Cluster W q) {f : Fin q → Fin p} {i j : Fin q} (hij : i ≠ j)
     (hf : ∀ a b, a ≠ b → (f a = f b ↔ s(a, b) = s(i, j))) :
@@ -381,9 +401,10 @@ theorem perimeter_coarsen_add_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 ≤ 
     exact fun h => absurd (hpair a b hb h).1 hai
   · exact fun h => absurd (Finset.mem_univ i) h
 
-/-- **Merging two cells removes their interface.** For a `C¹` weight, in dimension `n ≥ 2`, if
-`f : Fin q → Fin p` identifies the distinct indices `i`, `j` and no other pair, then the grouped
-cluster, in which `Ω_i` and `Ω_j` are merged, has total perimeter exactly `P_μ(Ω) − A_ij`. -/
+/-- *Merging two cells removes their interface.* For a $`C^1` weight, in dimension $`n \ge 2`, if
+{lean}`f : Fin q → Fin p` identifies the distinct indices {lean}`i`, {lean}`j` and no other pair,
+then the grouped cluster, in which $`\Omega_i` and $`\Omega_j` are merged, has total perimeter
+exactly $`P_{\mu}(\Omega) - A_{ij}`. -/
 theorem perimeter_coarsen_eq_sub_interfaceArea (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E)
     {p : ℕ} (Ω : Cluster W q) {f : Fin q → Fin p} {i j : Fin q} (hij : i ≠ j)
     (hf : ∀ a b, a ≠ b → (f a = f b ↔ s(a, b) = s(i, j))) :

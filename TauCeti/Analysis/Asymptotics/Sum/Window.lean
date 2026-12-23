@@ -13,26 +13,29 @@ import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear growth of partial sums from a window bound
 
-If nonnegative terms `f n` have sums over the multiplicative windows `q x < n ≤ x` bounded by a
-multiple of `x`, for a fixed ratio `0 ≤ q < 1` and all large `x`, then their partial sums
-`∑_{1 ≤ n ≤ x} f n` are `O(x)`: the partial sum up to `x` is the window sum plus the partial sum
-up to `q x`, and the window bounds form a geometric series.
+If nonnegative terms $`f(n)` have sums over the multiplicative windows $`q x < n \le x` bounded by a
+multiple of $`x`, for a fixed ratio $`0 \le q < 1` and all large $`x`, then their partial sums
+$`\sum_{1 \le n \le x} f n` are $`O(x)`: the partial sum up to $`x` is the window sum plus the
+partial sum up to $`q x`, and the window bounds form a geometric series.
 
 This is the summation step of Chebyshev-type bounds, where a local estimate on windows
-`(q x, x]` comes from a smoothed average and the global linear bound is what is needed.
+$`(q x, x]` comes from a smoothed average and the global linear bound is what is needed.
 
 ## Main results
 
-* `TauCeti.isBigO_sum_Icc_of_sum_Ioc_floor_mul_le`: a window bound `O(x)` implies partial sums
-  `O(x)`.
-* `TauCeti.exists_sum_Icc_le_mul_of_isBigO`: partial sums that are `O(x)` are bounded by `C N`
-  at every natural cutoff `N`, with one constant `C`.
-* `TauCeti.exists_sum_range_le_mul_of_isBigO`: the same uniform linear bound on
-  `Finset.range N`, absorbing the zeroth term.
+* {forward}`TauCeti.isBigO_sum_Icc_of_sum_Ioc_floor_mul_le`: a window bound $`O(x)` implies partial
+  sums $`O(x)`.
+* {forward}`TauCeti.exists_sum_Icc_le_mul_of_isBigO`: partial sums that are $`O(x)` are bounded by
+  $`C N` at every natural cutoff $`N`, with one constant $`C`.
+* {forward}`TauCeti.exists_sum_range_le_mul_of_isBigO`: the same uniform linear bound on
+  {forward_lean}`Finset.range N`, absorbing the zeroth term.
 -/
 
 public section
@@ -41,9 +44,10 @@ open Asymptotics Filter
 
 namespace TauCeti
 
-/-- **Peeling windows.** If nonnegative terms `f n` have window sums over `q x < n ≤ x` bounded by
-`K x` for `x ≥ x₀`, where `0 ≤ q < 1`, then the partial sums `∑_{0 < n ≤ x} f n` are bounded by
-`max K 0 / (1 - q) * x` plus a constant, namely the partial sum up to `max x₀ (1 / (1 - q))`. -/
+/-- *Peeling windows.* If nonnegative terms $`f(n)` have window sums over $`q x < n \le x` bounded
+by {lean}`K * x` for $`x \ge x_0`, where $`0 \le q < 1`, then the partial sums
+$`\sum_{0 < n \le x} f n` are bounded by {lean}`max K 0 / (1 - q) * x` plus a constant, namely the
+partial sum up to {lean}`max x₀ (1 / (1 - q))`. -/
 private theorem sum_Ioc_floor_le_of_window {f : ℕ → ℝ} (hf : 0 ≤ f) {q K x₀ : ℝ}
     (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hx₀ : ∀ x ≥ x₀, ∑ n ∈ Finset.Ioc ⌊q * x⌋₊ ⌊x⌋₊, f n ≤ K * x) (x : ℝ) (hx : 0 ≤ x) :
@@ -100,9 +104,9 @@ private theorem sum_Ioc_floor_le_of_window {f : ℕ → ℝ} (hf : 0 ≤ f) {q K
   exact key _ x hx le_rfl
 
 
-/-- **Summing windows.** If nonnegative terms `f n` have sums over the windows `q x < n ≤ x`
-bounded by `K x` for all large `x`, where `q < 1` is a fixed ratio, then their partial sums
-`∑_{1 ≤ n ≤ x} f n` are `O(x)`. -/
+/-- *Summing windows.* If nonnegative terms $`f(n)` have sums over the windows $`q x < n \le x`
+bounded by $`K x` for all large $`x`, where $`q < 1` is a fixed ratio, then their partial sums
+$`\sum_{1 \le n \le x} f n` are $`O(x)`. -/
 theorem isBigO_sum_Icc_of_sum_Ioc_floor_mul_le {f : ℕ → ℝ} (hf : 0 ≤ f) {q K : ℝ}
     (hq1 : q < 1)
     (h : ∀ᶠ x : ℝ in atTop, ∑ n ∈ Finset.Ioc ⌊q * x⌋₊ ⌊x⌋₊, f n ≤ K * x) :
@@ -129,9 +133,9 @@ theorem isBigO_sum_Icc_of_sum_Ioc_floor_mul_le {f : ℕ → ℝ} (hf : 0 ≤ f) 
   have := sum_Ioc_floor_le_of_window hf (le_max_right _ _) hq1' hx₀' x hx0
   nlinarith
 
-/-- **A uniform linear bound from linear growth.** If the partial sums `∑_{1 ≤ n ≤ x} f n`
-are `O(x)`, then a single constant `C` bounds them by `C N` at every natural cutoff `N`, including
-the finitely many cutoffs below the range where the `O(x)` estimate starts. -/
+/-- *A uniform linear bound from linear growth.* If the partial sums $`\sum_{1 \le n \le x} f n` are
+$`O(x)`, then a single constant $`C` bounds them by $`C N` at every natural cutoff $`N`, including
+the finitely many cutoffs below the range where the $`O(x)` estimate starts. -/
 theorem exists_sum_Icc_le_mul_of_isBigO {f : ℕ → ℝ}
     (h : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, f n) =O[atTop] fun x ↦ x) :
     ∃ C : ℝ, ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, f n ≤ C * N := by
@@ -159,9 +163,9 @@ theorem exists_sum_Icc_le_mul_of_isBigO {f : ℕ → ℝ}
       _ ≤ B * N := le_mul_of_one_le_right hBnn hN1
       _ ≤ max c B * N := mul_le_mul_of_nonneg_right (le_max_right _ _) hN0
 
-/-- **A uniform linear bound on `Finset.range` from linear growth.** If the partial sums
-`∑_{1 ≤ n ≤ x} f n` are `O(x)`, then a single constant `C` bounds `∑_{n < N} f n` by `C N`
-at every natural cutoff `N`. -/
+/-- *A uniform linear bound on {name}`Finset.range` from linear growth.* If the partial sums
+$`\sum_{1 \le n \le x} f n` are $`O(x)`, then a single constant $`C` bounds $`\sum_{n < N} f n` by
+$`C N` at every natural cutoff $`N`. -/
 theorem exists_sum_range_le_mul_of_isBigO {f : ℕ → ℝ}
     (h : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, f n) =O[atTop] fun x ↦ x) :
     ∃ C : ℝ, ∀ N : ℕ, ∑ n ∈ Finset.range N, f n ≤ C * N := by

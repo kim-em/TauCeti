@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Map
 import TauCeti.Algebra.Star.Basic
 
+set_option doc.verso true
+
 /-!
 # Invariant star subalgebras and ideals in twisted convolution algebras
 
@@ -35,7 +37,7 @@ unitality, separability, or global σ-finiteness is assumed.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 3.19.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 3.19.
 -/
 
 public section
@@ -59,8 +61,9 @@ theorem convolutionMap_subtypeHom_injective :
     Function.Injective (hI.subtypeHom.convolutionMap μ) :=
   hI.subtypeHom.convolutionMap_injective fun _ _ h => Subtype.ext (by simpa using h)
 
-/-- An element of `ConvolutionAlgebra α μ` lies in the range of `hI.subtypeHom.convolutionMap μ`
-precisely when its underlying function takes every value in `I`. -/
+/-- An element of {lean}`CStarAction.ConvolutionAlgebra α μ` lies in the range of
+{lean}`hI.subtypeHom.convolutionMap μ` precisely when its underlying function takes every value in
+{lean}`I`. -/
 theorem mem_range_convolutionMap_subtypeHom_iff {f : CStarAction.ConvolutionAlgebra α μ} :
     f ∈ (hI.subtypeHom.convolutionMap μ).range ↔ ∀ s : G, f.ofConv s ∈ I := by
   rw [(hI.subtypeHom.convolutionMap μ).mem_range]
@@ -79,8 +82,8 @@ theorem mem_range_convolutionMap_subtypeHom_iff {f : CStarAction.ConvolutionAlge
     ext s
     simp [g]
 
-/-- Pointwise membership of the twisted convolution integrand in `I` places `f * g` in the range
-of `hI.subtypeHom.convolutionMap μ`. -/
+/-- Pointwise membership of the twisted convolution integrand in {lean}`I` places $`f \cdot g` in
+the range of {lean}`hI.subtypeHom.convolutionMap μ`. -/
 private theorem mul_mem_range_convolutionMap_subtypeHom_of_forall_mem
     {f g : CStarAction.ConvolutionAlgebra α μ}
     (hfg : ∀ r s : G, f.ofConv r * α r (g.ofConv (r⁻¹ * s)) ∈ I) :
@@ -92,9 +95,9 @@ private theorem mul_mem_range_convolutionMap_subtypeHom_of_forall_mem
   rw [CStarAction.ConvolutionAlgebra.ofConv_mul, CStarAction.convolution_apply, hint]
   exact (∫ r, φ r ∂μ).property
 
-/-- When `I` is a closed invariant two-sided star ideal of `A`, the range of
-`hI.subtypeHom.convolutionMap μ` absorbs left twisted convolution by arbitrary elements of
-`ConvolutionAlgebra α μ`. -/
+/-- When {lean}`I` is a closed invariant two-sided star ideal of {lean}`A`, the range of
+{lean}`hI.subtypeHom.convolutionMap μ` absorbs left twisted convolution by arbitrary elements of
+{lean}`CStarAction.ConvolutionAlgebra α μ`. -/
 theorem mul_mem_range_convolutionMap_subtypeHom_left (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     (f : CStarAction.ConvolutionAlgebra α μ) {g : CStarAction.ConvolutionAlgebra α μ}
     (hg : g ∈ (hI.subtypeHom.convolutionMap μ).range) :
@@ -103,9 +106,9 @@ theorem mul_mem_range_convolutionMap_subtypeHom_left (hmul : ∀ a : A, ∀ x �
   exact hI.mul_mem_range_convolutionMap_subtypeHom_of_forall_mem μ fun r s =>
     hmul (f.ofConv r) _ (hI.apply_mem r (hg' (r⁻¹ * s)))
 
-/-- When `I` is a closed invariant two-sided star ideal of `A`, the range of
-`hI.subtypeHom.convolutionMap μ` absorbs right twisted convolution by arbitrary elements of
-`ConvolutionAlgebra α μ`. -/
+/-- When {lean}`I` is a closed invariant two-sided star ideal of {lean}`A`, the range of
+{lean}`hI.subtypeHom.convolutionMap μ` absorbs right twisted convolution by arbitrary elements of
+{lean}`CStarAction.ConvolutionAlgebra α μ`. -/
 theorem mul_mem_range_convolutionMap_subtypeHom_right (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     {f : CStarAction.ConvolutionAlgebra α μ}
     (hf : f ∈ (hI.subtypeHom.convolutionMap μ).range)

@@ -6,59 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convolution ⋆-algebra of a central multiplier cocycle
 
-Let `α` be a point-norm continuous action of a locally compact group `G` on a possibly nonunital
-C⋆-algebra `A`, let `ω : CentralCocycle α` be a normalized continuous central multiplier cocycle,
-and let `μ` be a left-invariant measure on `G`, finite on compact sets. The compactly supported
-continuous functions `C_c(G, A)` form a complex ⋆-algebra under the cocycle-twisted convolution
-and involution
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` on a possibly
+nonunital C⋆-algebra $`A`, let $`\omega` be a normalized continuous central multiplier cocycle for
+$`\alpha` (a {name}`TauCeti.CStarAction.CentralCocycle`), and let $`\mu` be a left-invariant
+measure on $`G`, finite on compact sets. The compactly supported continuous functions
+$`C_c(G, A)` form a complex ⋆-algebra under the cocycle-twisted convolution and involution
 
-`(f *_ω g)(s) = ∫ r, f(r) α_r(g(r⁻¹s)) ω(r, r⁻¹s) dμ(r)`,
-`f^{*_ω}(s) = c(s) ω(s, s⁻¹)* α_s(f(s⁻¹)*)`,
+$`(f *_\omega g)(s) = \int f(r)\, \alpha_r(g(r^{-1}s))\, \omega(r, r^{-1}s)\, d\mu(r)`,
+$`f^{*_\omega}(s) = c(s)\, \omega(s, s^{-1})^* \alpha_s(f(s^{-1})^*)`,
 
-where `c` is Mathlib's modular character. This is the dense ⋆-algebra whose completion in the
+where $`c` is Mathlib's modular character. This is the dense ⋆-algebra whose completion in the
 supremum of the integrated forms of twisted covariant pairs is the twisted crossed product
-`A ⋊_(α, ω) G`; for `A = ℂ` with the trivial action it is the dense subalgebra of the twisted
-group C⋆-algebra `C*(G, ω)`.
+$`A \rtimes_{\alpha, \omega} G`; for $`A = \mathbb{C}` with the trivial action it is the dense
+subalgebra of the twisted group C⋆-algebra $`C^*(G, \omega)`.
 
-As for the untwisted `TauCeti.CStarAction.ConvolutionAlgebra`, the ⋆-algebra is a one-field
-structure `ω.ConvolutionAlgebra μ` wrapping `C_c(G, A)`, because `C_c(G, A)` already carries the
-pointwise product and star. The maps `ConvolutionAlgebra.toConv` and `ConvolutionAlgebra.ofConv`
-pass between the two types. Distributivity and the scalar compatibilities hold for any measure
-finite on compacts; associativity and the reversal of products by the involution use left
-invariance. No unit, separability, or σ-finiteness is assumed.
+As for the untwisted {name}`TauCeti.CStarAction.ConvolutionAlgebra`, the ⋆-algebra is a one-field
+structure {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra` (of $`\omega` and
+$`\mu`) wrapping $`C_c(G, A)`, because $`C_c(G, A)` already carries the pointwise product and
+star. The maps {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.toConv` and
+{forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.ofConv` pass between the two
+types. Distributivity and the scalar compatibilities hold for any measure finite on compacts;
+associativity and the reversal of products by the involution use left invariance. No unit,
+separability, or σ-finiteness is assumed.
 
-The identity of `C_c(G, A)` is a complex linear equivalence
-`ConvolutionAlgebra.untwistLinearEquiv` from `ω.ConvolutionAlgebra μ` onto the untwisted algebra
-`α.ConvolutionAlgebra μ`. It is multiplicative for the trivial cocycle, where it is the
-⋆-isomorphism `ConvolutionAlgebra.oneStarAlgEquiv`; in general it is only a linear equivalence.
+The identity of $`C_c(G, A)` is a complex linear equivalence
+{forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.untwistLinearEquiv` from the
+twisted convolution algebra of $`\omega` onto the untwisted algebra
+{name}`TauCeti.CStarAction.ConvolutionAlgebra` of $`\alpha`. It is multiplicative for the trivial
+cocycle, where it is the ⋆-isomorphism
+{forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.oneStarAlgEquiv`; in general it is
+only a linear equivalence.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra`: the convolution ⋆-algebra of `ω` on
-  `C_c(G, A)`.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.untwistLinearEquiv`: the identity of
-  `C_c(G, A)` as a linear equivalence with the untwisted convolution algebra.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.oneStarAlgEquiv`: for `ω = 1`, the
-  ⋆-isomorphism with the untwisted convolution algebra.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra`: the convolution ⋆-algebra of
+  $`\omega` on $`C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.untwistLinearEquiv`: the
+  identity of $`C_c(G, A)` as a linear equivalence with the untwisted convolution algebra.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.oneStarAlgEquiv`: for
+  $`\omega = 1`, the ⋆-isomorphism with the untwisted convolution algebra.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.instNonUnitalRing`: cocycle-twisted
-  convolution makes `ω.ConvolutionAlgebra μ` a nonunital ring, and a complex algebra in the sense
-  of `IsScalarTower` and `SMulCommClass`.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.instStarRing`: the cocycle-twisted
-  involution makes it a ⋆-ring, and it is a ⋆-module over `ℂ`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.instNonUnitalRing`:
+  cocycle-twisted convolution makes the convolution algebra of $`\omega` and $`\mu` a nonunital
+  ring, and a complex algebra in the sense of {name}`IsScalarTower` and {name}`SMulCommClass`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.instStarRing`: the
+  cocycle-twisted involution makes it a ⋆-ring, and it is a ⋆-module over $`\mathbb{C}`.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the untwisted convolution
-  algebra and the modular character convention `c = Δ⁻¹`.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the untwisted convolution
+  algebra and the modular character convention $`c = \Delta^{-1}`.
 -/
 
 public section
@@ -73,11 +81,12 @@ namespace TauCeti.CStarAction.CentralCocycle
 variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
   [MeasurableSpace G] {α : CStarAction G A}
 
-/-- The convolution ⋆-algebra of a central multiplier cocycle `ω` with respect to `μ`: the
-compactly supported continuous functions `G → A`, with cocycle-twisted convolution
-`ω.convolution μ` as product and the cocycle-twisted involution `ω.involution` as star. Use
-`ConvolutionAlgebra.toConv` and `ConvolutionAlgebra.ofConv` to pass to and from `C_c(G, A)`,
-whose own product and star are pointwise. -/
+/-- The convolution ⋆-algebra of a central multiplier cocycle {lean}`ω` with respect to {lean}`μ`:
+the compactly supported continuous functions $`G \to A`, with cocycle-twisted convolution
+{name}`CentralCocycle.convolution` (against {lean}`μ`) as product and the cocycle-twisted
+involution {name}`CentralCocycle.involution` as star. Use {forward}`ConvolutionAlgebra.toConv`
+and {forward}`ConvolutionAlgebra.ofConv` to pass to and from $`C_c(G, A)`, whose own product and
+star are pointwise. -/
 structure ConvolutionAlgebra (ω : CentralCocycle α) (μ : Measure G) where
   /-- Regard a compactly supported function as an element of the convolution algebra. -/
   toConv ::
@@ -107,7 +116,7 @@ theorem ext {f g : ω.ConvolutionAlgebra μ} (h : f.ofConv = g.ofConv) : f = g :
   ofConv_injective h
 
 variable (ω μ) in
-/-- `ConvolutionAlgebra.ofConv` and `ConvolutionAlgebra.toConv` as an equivalence. -/
+/-- {name}`ConvolutionAlgebra.ofConv` and {name}`ConvolutionAlgebra.toConv` as an equivalence. -/
 def equiv : ω.ConvolutionAlgebra μ ≃ C_c(G, A) where
   toFun := ofConv
   invFun := toConv
@@ -126,7 +135,7 @@ instance : AddCommGroup (ω.ConvolutionAlgebra μ) :=
   (equiv ω μ).addCommGroup
 
 variable (ω μ) in
-/-- `ConvolutionAlgebra.ofConv` as an additive equivalence with `C_c(G, A)`. -/
+/-- {name}`ConvolutionAlgebra.ofConv` as an additive equivalence with $`C_c(G, A)`. -/
 def addEquiv : ω.ConvolutionAlgebra μ ≃+ C_c(G, A) where
   __ := equiv ω μ
   map_add' _ _ := (rfl)
@@ -186,7 +195,7 @@ theorem toConv_smul (c : ℂ) (f : C_c(G, A)) :
   (rfl)
 
 variable (ω μ) in
-/-- `ConvolutionAlgebra.ofConv` as a complex linear equivalence with `C_c(G, A)`. -/
+/-- {name}`ConvolutionAlgebra.ofConv` as a complex linear equivalence with $`C_c(G, A)`. -/
 def linearEquiv : ω.ConvolutionAlgebra μ ≃ₗ[ℂ] C_c(G, A) where
   __ := equiv ω μ
   map_add' _ _ := (rfl)
@@ -201,10 +210,10 @@ theorem linearEquiv_symm_apply (f : C_c(G, A)) : (linearEquiv ω μ).symm f = to
   (rfl)
 
 variable (ω μ) in
-/-- The identity of `C_c(G, A)`, as a complex linear equivalence from the convolution algebra of
-`ω` to the untwisted convolution algebra `α.ConvolutionAlgebra μ`. It is multiplicative for the
-trivial cocycle, see `ConvolutionAlgebra.oneStarAlgEquiv`; in general it is only a linear
-equivalence. -/
+/-- The identity of $`C_c(G, A)`, as a complex linear equivalence from the convolution algebra of
+{lean}`ω` to the untwisted convolution algebra {lean}`α.ConvolutionAlgebra μ`. It is multiplicative
+for the trivial cocycle, see {forward}`ConvolutionAlgebra.oneStarAlgEquiv`; in general it is only a
+linear equivalence. -/
 def untwistLinearEquiv : ω.ConvolutionAlgebra μ ≃ₗ[ℂ] α.ConvolutionAlgebra μ where
   toFun f := CStarAction.ConvolutionAlgebra.toConv f.ofConv
   invFun f := toConv f.ofConv
@@ -223,7 +232,7 @@ theorem ofConv_untwistLinearEquiv_symm (f : α.ConvolutionAlgebra μ) :
     ((untwistLinearEquiv ω μ).symm f).ofConv = f.ofConv :=
   (rfl)
 
-/-! ### Convolution product -/
+/-! # Convolution product -/
 
 section Mul
 
@@ -261,7 +270,7 @@ instance instNonUnitalRing : NonUnitalRing (ω.ConvolutionAlgebra μ) where
 
 end Mul
 
-/-! ### Cocycle-twisted involution -/
+/-! # Cocycle-twisted involution -/
 
 section Star
 
@@ -294,7 +303,7 @@ instance instStarRing : StarRing (ω.ConvolutionAlgebra μ) where
 
 end Star
 
-/-! ### The trivial cocycle -/
+/-! # The trivial cocycle -/
 
 section One
 
@@ -302,8 +311,9 @@ variable [IsTopologicalGroup G] [LocallyCompactSpace G] [OpensMeasurableSpace G]
   [IsFiniteMeasureOnCompacts μ]
 
 variable (α μ) in
-/-- For the trivial cocycle, the identity of `C_c(G, A)` is a ⋆-isomorphism from the convolution
-algebra of `1 : CentralCocycle α` onto the untwisted convolution algebra `α.ConvolutionAlgebra μ`.
+/-- For the trivial cocycle, the identity of $`C_c(G, A)` is a ⋆-isomorphism from the convolution
+algebra of {lean}`1 : CentralCocycle α` onto the untwisted convolution algebra
+{lean}`α.ConvolutionAlgebra μ`.
 -/
 def oneStarAlgEquiv :
     (1 : CentralCocycle α).ConvolutionAlgebra μ ≃⋆ₐ[ℂ] α.ConvolutionAlgebra μ where

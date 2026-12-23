@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.Uniqueness
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
+set_option doc.verso true
+
 /-!
 # Interior of a locally analytic zero set
 
@@ -17,7 +19,7 @@ chart. For example, a homogeneous equation on a projective variety changes by a 
 when one changes the local frame.
 
 The local identity principle is
-`AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`.
+{name}`AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`.
 -/
 
 public section

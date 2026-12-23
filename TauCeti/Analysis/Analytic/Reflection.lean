@@ -8,12 +8,15 @@ module
 public import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Vanishing order and reflection
 
-For a nonzero analytic germ satisfying `f (2a - z) = ε • f z`, the scalar `ε` is
-`(-1) ^ ord_a(f)`. Thus a reflection functional equation determines the parity of the
-vanishing order. The statement uses an equality of germs, not a global functional equation.
+For a nonzero analytic germ satisfying $`f (2a - z) = \varepsilon \cdot f z`, the scalar
+$`\varepsilon` is $`(-1)^{\operatorname{ord}_a(f)}`. Thus a reflection functional equation
+determines the parity of the vanishing order. The statement uses an equality of germs, not a global
+functional equation.
 -/
 
 public section

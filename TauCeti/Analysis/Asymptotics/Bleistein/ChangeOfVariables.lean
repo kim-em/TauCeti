@@ -19,69 +19,86 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bleistein's change of variables for coalescing critical points
 
 For Laplace-type integrals
-`I(α, x) = ∫ t in (0, k), exp (-x * p(α, t)) • t ^ (λ - 1) • q(α, t) dt`
-with `λ > 0` and an interior or endpoint minimum `t = α` of `p(α, ·)` that may coalesce with the
-algebraic singularity at `t = 0`, separate expansions for `α > 0`, `α = 0`, and `α < 0` fail to be
-uniform in `α` near `0`. Bleistein's method replaces `t` by a coordinate `w = bleisteinW (p α) α t`
-in which the phase becomes the exact quadratic `w ^ 2 / 2 - a(α) * w + p(α, 0)` while `t = 0` stays
-mapped to `w = 0` and `t = α` maps to `w = a(α) = bleisteinA (p α) α`.
+$`I(\alpha, x) = \int_0^k \exp(-x \cdot p(\alpha, t)) \cdot t^{\lambda - 1} \cdot q(\alpha, t) \, dt`
+with $`\lambda > 0` and an interior or endpoint minimum $`t = \alpha` of $`p(\alpha, \cdot)` that
+may coalesce with the algebraic singularity at $`t = 0`, separate expansions for $`\alpha > 0`,
+$`\alpha = 0`, and $`\alpha < 0` fail to be uniform in $`\alpha` near $`0`. Bleistein's method
+replaces $`t` by a coordinate $`w = \operatorname{bleisteinW}(p(\alpha), \alpha, t)` in which the
+phase becomes the exact quadratic $`w^2 / 2 - a(\alpha) \cdot w + p(\alpha, 0)` while $`t = 0` stays
+mapped to $`w = 0` and $`t = \alpha` maps to
+$`w = a(\alpha) = \operatorname{bleisteinA}(p(\alpha), \alpha)`.
 
-This file defines `bleisteinA`, `bleisteinW`, and the transformed amplitude `bleisteinAmplitude`
-taking values in a real normed space `E` (including `ℝ` and `ℂ`). It establishes the exact quadratic
-phase identity, continuity and strict monotonicity of `bleisteinW`, `C¹` regularity across the
-critical point `t = α`, strict differentiability and `C^n` regularity of the inverse map,
-continuity of the transformed amplitude, characterizations of the upper integration limit
-`κ(α) = lim_{t → k} w(α, t)` (together with an explicit bounded-phase example on `(0, ∞)` showing
-that `k = ∞` alone does not force `κ = ∞`), and the one-dimensional change-of-variables formulas
-for both integrability and the Bochner integral, both for a unique nondegenerate critical point and
-under pointwise hypotheses on the coordinate (positivity, injectivity, and positive derivative).
+This file defines {forward (full := TauCeti.bleisteinA)}`bleisteinA`,
+{forward (full := TauCeti.bleisteinW)}`bleisteinW`, and the transformed amplitude
+{forward (full := TauCeti.bleisteinAmplitude)}`bleisteinAmplitude` taking values in a real normed
+space $`E` (including $`\mathbb{R}` and $`\mathbb{C}`). It establishes the exact quadratic phase
+identity, continuity and strict monotonicity of {forward (full := TauCeti.bleisteinW)}`bleisteinW`,
+$`C^1` regularity across the critical point $`t = \alpha`, strict differentiability and $`C^n`
+regularity of the inverse map, continuity of the transformed amplitude, characterizations of the
+upper integration limit $`\kappa(\alpha) = \lim_{t \to k} w(\alpha, t)` (together with an explicit
+bounded-phase example on $`(0, \infty)` showing that $`k = \infty` alone does not force
+$`\kappa = \infty`), and the one-dimensional change-of-variables formulas for both integrability and
+the Bochner integral, both for a unique nondegenerate critical point and under pointwise hypotheses
+on the coordinate (positivity, injectivity, and positive derivative).
 
 ## Main definitions
 
-* `TauCeti.bleisteinA`: the transformed critical point
-  `sgn(α) * √(2 * (p 0 - p α))` (DLMF 2.3.26).
-* `TauCeti.bleisteinW`: Bleistein's coordinate
-  `bleisteinA p α + sgn(t - α) * √(2 * (p t - p α))` (DLMF 2.3.25).
-* `TauCeti.bleisteinAmplitude`: the transformed amplitude
-  `((t / w) ^ (λ - 1) / deriv (bleisteinW p α) t) • q t` at `t = invFunOn (bleisteinW p α) s w`
-  (DLMF 2.3.30).
+* {forward}`TauCeti.bleisteinA`: the transformed critical point
+  $`\operatorname{sgn}(\alpha) \cdot \sqrt{2 \cdot (p(0) - p(\alpha))}` (DLMF 2.3.26).
+* {forward}`TauCeti.bleisteinW`: Bleistein's coordinate
+  $`\operatorname{bleisteinA}(p, \alpha) + \operatorname{sgn}(t - \alpha) \cdot \sqrt{2 \cdot (p(t) - p(\alpha))}`
+  (DLMF 2.3.25).
+* {forward}`TauCeti.bleisteinAmplitude`: the transformed amplitude
+  $`\left(\frac{(t / w)^{\lambda - 1}}{\operatorname{deriv}(\operatorname{bleisteinW}(p, \alpha), t)}\right) \cdot q(t)`
+  at $`t = \operatorname{invFunOn}(\operatorname{bleisteinW}(p, \alpha), s, w)` (DLMF 2.3.30).
 
 ## Main results
 
-* `TauCeti.bleistein_phase_eq`: `bleisteinW p α t ^ 2 / 2 - bleisteinA p α * bleisteinW p α t + p 0
-  = p t` whenever `p α ≤ p 0` and `p α ≤ p t`.
-* `TauCeti.continuousWithinAt_bleisteinW`, `TauCeti.strictMonoOn_bleisteinW`, and
-  `TauCeti.contDiffOn_bleisteinW`: `bleisteinW p α` is continuous wherever `p` is continuous,
-  strictly increasing under strict monotonicity away from `α`, and `C¹` across `t = α` for `C¹`
-  phases with a strict minimum at `α` and `0 < deriv (deriv p) α`, with derivative
-  `√(deriv (deriv p) α)` at `t = α` (`TauCeti.hasDerivAt_bleisteinW_self`) and derivative
-  `(deriv p t) / (w - a)` away from `α` (`TauCeti.deriv_bleisteinW_of_ne`, DLMF 2.3.28).
-* `TauCeti.deriv_bleisteinW_pos`, `TauCeti.deriv_bleisteinW_pos_of_differentiableOn`: positivity
-  of `w'` when `α` is the only critical point of `p`.
-* `TauCeti.hasStrictDerivAt_invFunOn_bleisteinW`, `TauCeti.deriv_invFunOn_bleisteinW`,
-  `TauCeti.contDiffOn_invFunOn_bleisteinW`, `TauCeti.bleisteinAmplitude_eq_mul_deriv_invFunOn_smul`,
-  `TauCeti.continuousOn_bleisteinAmplitude`, and `TauCeti.continuousOn_bleisteinAmplitude_of_injOn`:
-  differentiability and `C^n` regularity of the inverse coordinate, the DLMF 2.3.30 form of the
-  transformed amplitude, and its continuity.
-* `TauCeti.integrableOn_bleistein_iff_of_deriv_pos`, `TauCeti.exp_smul_integral_bleistein_eq`,
-  `TauCeti.integral_bleistein_eq_of_deriv_pos`, `TauCeti.integrableOn_bleistein_iff`, and
-  `TauCeti.integral_bleistein_eq`: equivalence of integrability and equality of the original and
-  transformed integrals (DLMF 2.3.24, 2.3.29), together with interval specializations on `(0, k)`
-  and `(0, ∞)`.
+* {forward}`TauCeti.bleistein_phase_eq`:
+  {forward_lean (ns := TauCeti)}`bleisteinW p α t ^ 2 / 2 - bleisteinA p α * bleisteinW p α t + p 0 = p t`
+  whenever $`p \alpha \le p 0` and $`p \alpha \le p t`.
+* {forward}`TauCeti.continuousWithinAt_bleisteinW`, {forward}`TauCeti.strictMonoOn_bleisteinW`, and
+  {forward}`TauCeti.contDiffOn_bleisteinW`: {forward_lean (ns := TauCeti)}`bleisteinW p α` is
+  continuous wherever $`p` is continuous, strictly increasing under strict monotonicity away from
+  $`\alpha`, and $`C^1` across $`t = \alpha` for $`C^1` phases with a strict minimum at $`\alpha`
+  and $`0 < \operatorname{deriv}(\operatorname{deriv}(p), \alpha)`, with derivative
+  $`\sqrt{\operatorname{deriv}(\operatorname{deriv}(p), \alpha)}` at $`t = \alpha`
+  ({forward}`TauCeti.hasDerivAt_bleisteinW_self`) and derivative
+  $`(\operatorname{deriv}(p, t)) / (w - a)` away from $`\alpha`
+  ({forward}`TauCeti.deriv_bleisteinW_of_ne`, DLMF 2.3.28).
+* {forward}`TauCeti.deriv_bleisteinW_pos`,
+  {forward}`TauCeti.deriv_bleisteinW_pos_of_differentiableOn`: positivity of $`w'` when $`\alpha` is
+  the only critical point of $`p`.
+* {forward}`TauCeti.hasStrictDerivAt_invFunOn_bleisteinW`,
+  {forward}`TauCeti.deriv_invFunOn_bleisteinW`, {forward}`TauCeti.contDiffOn_invFunOn_bleisteinW`,
+  {forward}`TauCeti.bleisteinAmplitude_eq_mul_deriv_invFunOn_smul`,
+  {forward}`TauCeti.continuousOn_bleisteinAmplitude`, and
+  {forward}`TauCeti.continuousOn_bleisteinAmplitude_of_injOn`: differentiability and $`C^n`
+  regularity of the inverse coordinate, the DLMF 2.3.30 form of the transformed amplitude, and its
+  continuity.
+* {forward}`TauCeti.integrableOn_bleistein_iff_of_deriv_pos`,
+  {forward}`TauCeti.exp_smul_integral_bleistein_eq`,
+  {forward}`TauCeti.integral_bleistein_eq_of_deriv_pos`,
+  {forward}`TauCeti.integrableOn_bleistein_iff`, and {forward}`TauCeti.integral_bleistein_eq`:
+  equivalence of integrability and equality of the original and transformed integrals (DLMF 2.3.24,
+  2.3.29), together with interval specializations on $`(0, k)` and $`(0, \infty)`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.3(v), formulas 2.3.24–2.3.30,
-  <https://dlmf.nist.gov/2.3#v>.
+* NIST _Digital Library of Mathematical Functions_, §2.3(v), formulas 2.3.24–2.3.30,
+  {url}`https://dlmf.nist.gov/2.3#v`.
 * N. Bleistein, *Uniform asymptotic expansions of integrals with stationary point near algebraic
   singularity*, Comm. Pure Appl. Math. 19 (1966), 353–370.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 9, §9.
-* R. Wong, *Asymptotic Approximations of Integrals*, Academic Press, 1989; reprinted SIAM, 2001.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 9, §9.
+* R. Wong, _Asymptotic Approximations of Integrals_, Academic Press, 1989; reprinted SIAM, 2001.
   Chapter 7, §2.
 -/
 
@@ -94,32 +111,36 @@ namespace TauCeti
 
 /-! ### Coordinate definitions and algebraic identities -/
 
-/-- The transformed critical point `a(α) = sgn(α) * √(2 * (p 0 - p α))` of Bleistein's change of
-variables (DLMF 2.3.26), with `sgn 0 = 0`. -/
+/-- The transformed critical point
+$`a(\alpha) = \operatorname{sgn}(\alpha) \cdot \sqrt{2 \cdot (p(0) - p(\alpha))}` of Bleistein's
+change of variables (DLMF 2.3.26), with $`\operatorname{sgn} 0 = 0`. -/
 noncomputable def bleisteinA (p : ℝ → ℝ) (α : ℝ) : ℝ :=
   SignType.sign α * Real.sqrt (2 * (p 0 - p α))
 
-/-- Unfolding `TauCeti.bleisteinA`. -/
+/-- Unfolding {name}`TauCeti.bleisteinA`. -/
 theorem bleisteinA_def (p : ℝ → ℝ) (α : ℝ) :
     bleisteinA p α = SignType.sign α * Real.sqrt (2 * (p 0 - p α)) :=
   (rfl)
 
-/-- Bleistein's coordinate `w(α, t) = a(α) + sgn(t - α) * √(2 * (p t - p α))` turning `p t` into
-the quadratic `w ^ 2 / 2 - a(α) * w + p 0` while keeping `w(α, 0) = 0` (DLMF 2.3.25). -/
+/-- Bleistein's coordinate
+$`w(\alpha, t) = a(\alpha) + \operatorname{sgn}(t - \alpha) \cdot \sqrt{2 \cdot (p(t) - p(\alpha))}`
+turning {lean}`p t` into the quadratic $`w^2 / 2 - a(\alpha) \cdot w + p(0)` while keeping
+$`w(\alpha, 0) = 0` (DLMF 2.3.25). -/
 noncomputable def bleisteinW (p : ℝ → ℝ) (α t : ℝ) : ℝ :=
   bleisteinA p α + SignType.sign (t - α) * Real.sqrt (2 * (p t - p α))
 
-/-- Unfolding `TauCeti.bleisteinW`. -/
+/-- Unfolding {name}`TauCeti.bleisteinW`. -/
 theorem bleisteinW_def (p : ℝ → ℝ) (α t : ℝ) :
     bleisteinW p α t = bleisteinA p α + SignType.sign (t - α) * Real.sqrt (2 * (p t - p α)) :=
   (rfl)
 
-/-- At `α = 0`, the transformed critical point `bleisteinA p 0` vanishes. -/
+/-- At $`\alpha = 0`, the transformed critical point {lean}`bleisteinA p 0` vanishes. -/
 @[simp]
 theorem bleisteinA_zero (p : ℝ → ℝ) : bleisteinA p 0 = 0 := by
   simp [bleisteinA]
 
-/-- Bleistein's coordinate fixes the origin: `bleisteinW p α 0 = 0` for every `α` (DLMF 2.3.27). -/
+/-- Bleistein's coordinate fixes the origin: {lean}`bleisteinW p α 0 = 0` for every {lean}`α` (DLMF
+2.3.27). -/
 @[simp]
 theorem bleisteinW_zero (p : ℝ → ℝ) (α : ℝ) : bleisteinW p α 0 = 0 := by
   rcases lt_trichotomy α 0 with hα | rfl | hα
@@ -127,12 +148,12 @@ theorem bleisteinW_zero (p : ℝ → ℝ) (α : ℝ) : bleisteinW p α 0 = 0 := 
   · simp [bleisteinW]
   · simp [bleisteinW, bleisteinA, sign_pos hα, sign_neg (neg_lt_zero.mpr hα)]
 
-/-- Bleistein's coordinate maps `t = α` to `bleisteinA p α` (DLMF 2.3.27). -/
+/-- Bleistein's coordinate maps $`t = \alpha` to {lean}`bleisteinA p α` (DLMF 2.3.27). -/
 @[simp]
 theorem bleisteinW_self (p : ℝ → ℝ) (α : ℝ) : bleisteinW p α α = bleisteinA p α := by
   simp [bleisteinW]
 
-/-- Magnitude `|bleisteinA p α| = √(2 * (p 0 - p α))` for every `α` (DLMF 2.3.26). -/
+/-- Magnitude {lean}`|bleisteinA p α| = √(2 * (p 0 - p α))` for every {lean}`α` (DLMF 2.3.26). -/
 @[simp]
 theorem abs_bleisteinA (p : ℝ → ℝ) (α : ℝ) :
     |bleisteinA p α| = Real.sqrt (2 * (p 0 - p α)) := by
@@ -141,34 +162,34 @@ theorem abs_bleisteinA (p : ℝ → ℝ) (α : ℝ) :
   · simp [bleisteinA]
   · simp [bleisteinA, sign_pos hα, abs_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- Formula for `bleisteinA p α` when `0 < α`. -/
+/-- Formula for {lean}`bleisteinA p α` when $`0 < \alpha`. -/
 theorem bleisteinA_of_pos {p : ℝ → ℝ} {α : ℝ} (hα : 0 < α) :
     bleisteinA p α = Real.sqrt (2 * (p 0 - p α)) := by
   rw [bleisteinA, sign_pos hα, SignType.coe_one, one_mul]
 
-/-- Formula for `bleisteinA p α` when `α < 0`. -/
+/-- Formula for {lean}`bleisteinA p α` when $`\alpha < 0`. -/
 theorem bleisteinA_of_neg {p : ℝ → ℝ} {α : ℝ} (hα : α < 0) :
     bleisteinA p α = -Real.sqrt (2 * (p 0 - p α)) := by
   rw [bleisteinA, sign_neg hα, SignType.coe_neg_one, neg_one_mul]
 
-/-- When `0 < α` and `p α < p 0`, `bleisteinA p α` is strictly positive. -/
+/-- When $`0 < \alpha` and {lean}`p α < p 0`, {lean}`bleisteinA p α` is strictly positive. -/
 theorem bleisteinA_pos {p : ℝ → ℝ} {α : ℝ} (hα : 0 < α) (hp : p α < p 0) :
     0 < bleisteinA p α := by
   rw [bleisteinA, sign_pos hα, SignType.coe_one, one_mul]
   exact Real.sqrt_pos.mpr (by linarith)
 
-/-- When `α < 0` and `p α < p 0`, `bleisteinA p α` is strictly negative. -/
+/-- When $`\alpha < 0` and {lean}`p α < p 0`, {lean}`bleisteinA p α` is strictly negative. -/
 theorem bleisteinA_neg {p : ℝ → ℝ} {α : ℝ} (hα : α < 0) (hp : p α < p 0) :
     bleisteinA p α < 0 := by
   rw [bleisteinA, sign_neg hα, SignType.coe_neg_one, neg_one_mul, neg_lt_zero]
   exact Real.sqrt_pos.mpr (by linarith)
 
-/-- When `p α < p 0`, `bleisteinA p α` is nonzero. -/
+/-- When {lean}`p α < p 0`, {lean}`bleisteinA p α` is nonzero. -/
 theorem bleisteinA_ne_zero {p : ℝ → ℝ} {α : ℝ} (hp : p α < p 0) :
     bleisteinA p α ≠ 0 :=
   abs_pos.mp <| by rw [abs_bleisteinA]; exact Real.sqrt_pos.mpr (by linarith)
 
-/-- When `p α < p 0`, `bleisteinA p α` has the same sign as `α` (DLMF 2.3.26). -/
+/-- When {lean}`p α < p 0`, {lean}`bleisteinA p α` has the same sign as {lean}`α` (DLMF 2.3.26). -/
 theorem sign_bleisteinA {p : ℝ → ℝ} {α : ℝ} (hp : p α < p 0) :
     SignType.sign (bleisteinA p α) = SignType.sign α := by
   rcases lt_trichotomy α 0 with hα | rfl | hα
@@ -176,23 +197,26 @@ theorem sign_bleisteinA {p : ℝ → ℝ} {α : ℝ} (hp : p α < p 0) :
   · simp
   · rw [sign_pos (bleisteinA_pos hα hp), sign_pos hα]
 
-/-- Displacement of `bleisteinW p α t` from the transformed critical point `bleisteinA p α`. -/
+/-- Displacement of {lean}`bleisteinW p α t` from the transformed critical point
+{lean}`bleisteinA p α`. -/
 theorem bleisteinW_sub_bleisteinA (p : ℝ → ℝ) (α t : ℝ) :
     bleisteinW p α t - bleisteinA p α =
       SignType.sign (t - α) * Real.sqrt (2 * (p t - p α)) :=
   add_sub_cancel_left _ _
 
-/-- Displacement `bleisteinW p α t - bleisteinA p α = √(2 * (p t - p α))` when `α < t`. -/
+/-- Displacement {lean}`bleisteinW p α t - bleisteinA p α = √(2 * (p t - p α))` when $`\alpha < t`.
+-/
 theorem bleisteinW_sub_bleisteinA_of_gt {p : ℝ → ℝ} {α t : ℝ} (ht : α < t) :
     bleisteinW p α t - bleisteinA p α = Real.sqrt (2 * (p t - p α)) := by
   rw [bleisteinW_sub_bleisteinA, sign_pos (sub_pos.mpr ht), SignType.coe_one, one_mul]
 
-/-- Displacement `bleisteinW p α t - bleisteinA p α = -√(2 * (p t - p α))` when `t < α`. -/
+/-- Displacement {lean}`bleisteinW p α t - bleisteinA p α = -√(2 * (p t - p α))` when $`t < \alpha`.
+-/
 theorem bleisteinW_sub_bleisteinA_of_lt {p : ℝ → ℝ} {α t : ℝ} (ht : t < α) :
     bleisteinW p α t - bleisteinA p α = -Real.sqrt (2 * (p t - p α)) := by
   rw [bleisteinW_sub_bleisteinA, sign_neg (sub_neg.mpr ht), SignType.coe_neg_one, neg_one_mul]
 
-/-- Square of `bleisteinA p α` when `p α ≤ p 0` (DLMF 2.3.26). -/
+/-- Square of {lean}`bleisteinA p α` when {lean}`p α ≤ p 0` (DLMF 2.3.26). -/
 theorem sq_bleisteinA {p : ℝ → ℝ} {α : ℝ} (h0 : p α ≤ p 0) :
     bleisteinA p α ^ 2 = 2 * (p 0 - p α) := by
   rcases lt_trichotomy α 0 with hα | rfl | hα
@@ -201,8 +225,8 @@ theorem sq_bleisteinA {p : ℝ → ℝ} {α : ℝ} (h0 : p α ≤ p 0) :
   · simp
   · rw [bleisteinA, sign_pos hα, SignType.coe_one, one_mul, Real.sq_sqrt (by linarith)]
 
-/-- Squared displacement `(bleisteinW p α t - bleisteinA p α) ^ 2 = 2 * (p t - p α)` when
-`p α ≤ p t` (DLMF 2.3.25). -/
+/-- Squared displacement {lean}`(bleisteinW p α t - bleisteinA p α) ^ 2 = 2 * (p t - p α)` when
+{lean}`p α ≤ p t` (DLMF 2.3.25). -/
 theorem sq_bleisteinW_sub_bleisteinA {p : ℝ → ℝ} {α t : ℝ} (ht : p α ≤ p t) :
     (bleisteinW p α t - bleisteinA p α) ^ 2 = 2 * (p t - p α) := by
   rw [bleisteinW_sub_bleisteinA]
@@ -222,12 +246,13 @@ theorem bleistein_phase_eq {p : ℝ → ℝ} {α t : ℝ} (h0 : p α ≤ p 0) (h
     ring
   linarith [h1, h2, hsq]
 
-/-- Subtracted form `w ^ 2 / 2 - a * w = p t - p 0` of Bleistein's phase identity (DLMF 2.3.25). -/
+/-- Subtracted form $`w^2 / 2 - a \cdot w = p(t) - p(0)` of Bleistein's phase identity (DLMF
+2.3.25). -/
 theorem bleistein_phase_sub_eq {p : ℝ → ℝ} {α t : ℝ} (h0 : p α ≤ p 0) (ht : p α ≤ p t) :
     bleisteinW p α t ^ 2 / 2 - bleisteinA p α * bleisteinW p α t = p t - p 0 := by
   linarith [bleistein_phase_eq h0 ht]
 
-/-- Whenever `p α < p t`, `bleisteinW p α t` is distinct from `bleisteinA p α`. -/
+/-- Whenever {lean}`p α < p t`, {lean}`bleisteinW p α t` is distinct from {lean}`bleisteinA p α`. -/
 theorem bleisteinW_sub_bleisteinA_ne_zero {p : ℝ → ℝ} {α t : ℝ} (ht : p α < p t) :
     bleisteinW p α t - bleisteinA p α ≠ 0 := by
   intro h
@@ -236,7 +261,8 @@ theorem bleisteinW_sub_bleisteinA_ne_zero {p : ℝ → ℝ} {α t : ℝ} (ht : p
 
 /-! ### Continuity and strict monotonicity -/
 
-/-- Bleistein's coordinate `bleisteinW p α` is continuous within `s` at `t` whenever `p` is. -/
+/-- Bleistein's coordinate {lean}`bleisteinW p α` is continuous within {lean}`s` at {lean}`t`
+whenever {lean}`p` is. -/
 theorem continuousWithinAt_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {t : ℝ}
     (hp : ContinuousWithinAt p s t) (α : ℝ) :
     ContinuousWithinAt (bleisteinW p α) s t := by
@@ -274,14 +300,15 @@ theorem continuousWithinAt_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {t : ℝ}
     exact (continuousWithinAt_const.add (hsqrt.const_mul c)).congr_of_eventuallyEq
       hc_ev.symm (by simp [bleisteinW, c])
 
-/-- Bleistein's coordinate `bleisteinW p α` is continuous on any set `s` where `p` is
-continuous. -/
+/-- Bleistein's coordinate {lean}`bleisteinW p α` is continuous on any set {lean}`s` where {lean}`p`
+is continuous. -/
 theorem continuousOn_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} (hp : ContinuousOn p s) (α : ℝ) :
     ContinuousOn (bleisteinW p α) s :=
   fun t ht => continuousWithinAt_bleisteinW (hp t ht) α
 
-/-- Bleistein's coordinate `bleisteinW p α` is strictly increasing on `I` whenever `p` is strictly
-decreasing on `I ∩ (-∞, α]` and strictly increasing on `I ∩ [α, ∞)`. -/
+/-- Bleistein's coordinate {lean}`bleisteinW p α` is strictly increasing on {lean}`I` whenever
+{lean}`p` is strictly decreasing on $`I \cap (-\infty, \alpha]` and strictly increasing on
+$`I \cap [\alpha, \infty)`. -/
 theorem strictMonoOn_bleisteinW {p : ℝ → ℝ} {I : Set ℝ} {α : ℝ} (hα : α ∈ I)
     (hanti : StrictAntiOn p (I ∩ Iic α)) (hmono : StrictMonoOn p (I ∩ Ici α)) :
     StrictMonoOn (bleisteinW p α) I := by
@@ -314,18 +341,19 @@ theorem strictMonoOn_bleisteinW {p : ℝ → ℝ} {I : Set ℝ} {α : ℝ} (hα 
     have h12 : p t₁ < p t₂ := hmono ⟨ht₁, h₁.le⟩ ⟨ht₂, h₂.le⟩ hlt
     exact Real.sqrt_lt_sqrt hp₁.le (by linarith)
 
-/-- Positivity of `bleisteinW p α t` for `0 < t` under the monotonicity hypotheses of
-`TauCeti.strictMonoOn_bleisteinW` when `0 ∈ I`. -/
+/-- Positivity of {lean}`bleisteinW p α t` for $`0 < t` under the monotonicity hypotheses of
+{name}`TauCeti.strictMonoOn_bleisteinW` when $`0 \in I`. -/
 theorem bleisteinW_pos {p : ℝ → ℝ} {I : Set ℝ} {α t : ℝ} (hα : α ∈ I) (h0 : 0 ∈ I)
     (hanti : StrictAntiOn p (I ∩ Iic α)) (hmono : StrictMonoOn p (I ∩ Ici α)) (ht : t ∈ I)
     (ht0 : 0 < t) :
     0 < bleisteinW p α t := by
   simpa [bleisteinW_zero] using strictMonoOn_bleisteinW hα hanti hmono h0 ht ht0
 
-/-! ### Differentiability, `C¹` smoothness across the critical point, and positivity of `w'` -/
+/-! ### Differentiability, $`C^1` smoothness across the critical point, and positivity of $`w'` -/
 
-/-- Away from the critical point `t = α` (where `p α < p t`), `bleisteinW p α` is differentiable
-whenever `p` is, with derivative `p' / (bleisteinW p α t - bleisteinA p α)` (DLMF 2.3.28). -/
+/-- Away from the critical point $`t = \alpha` (where {lean}`p α < p t`), {lean}`bleisteinW p α` is
+differentiable whenever {lean}`p` is, with derivative
+{lean}`p' / (bleisteinW p α t - bleisteinA p α)` (DLMF 2.3.28). -/
 theorem hasDerivAt_bleisteinW_of_ne {p : ℝ → ℝ} {α t p' : ℝ} (hpt : p α < p t)
     (hp : HasDerivAt p p' t) :
     HasDerivAt (bleisteinW p α) (p' / (bleisteinW p α t - bleisteinA p α)) t := by
@@ -360,8 +388,8 @@ theorem hasDerivAt_bleisteinW_of_ne {p : ℝ → ℝ} {α t p' : ℝ} (hpt : p �
       = (s * s) * p' / (s * Real.sqrt (2 * (p t - p α))) := by field_simp [hs_ne, hr_ne]
     _ = p' / (s * Real.sqrt (2 * (p t - p α))) := by rw [hs_sq, one_mul]
 
-/-- Value of `deriv (bleisteinW p α) t` away from `t = α` where `p α < p t` (DLMF 2.3.28). Both
-sides vanish when `p` is not differentiable at `t`. -/
+/-- Value of {lean}`deriv (bleisteinW p α) t` away from $`t = \alpha` where {lean}`p α < p t` (DLMF
+2.3.28). Both sides vanish when {lean}`p` is not differentiable at {lean}`t`. -/
 theorem deriv_bleisteinW_of_ne {p : ℝ → ℝ} {α t : ℝ} (hpt : p α < p t) :
     deriv (bleisteinW p α) t = deriv p t / (bleisteinW p α t - bleisteinA p α) := by
   by_cases hd : DifferentiableAt ℝ p t
@@ -382,8 +410,8 @@ theorem deriv_bleisteinW_of_ne {p : ℝ → ℝ} {α t : ℝ} (hpt : p α < p t)
     exact (((hw.sub (differentiableAt_const _)).pow 2).div_const 2 |>.add
       (differentiableAt_const _)).congr_of_eventuallyEq hp_eq.symm
 
-/-- Strict positivity of `deriv (bleisteinW p α) t` away from `t = α` when `p α < p t` and
-`deriv p t` has the sign of `t - α`. -/
+/-- Strict positivity of {lean}`deriv (bleisteinW p α) t` away from $`t = \alpha` when
+{lean}`p α < p t` and {lean}`deriv p t` has the sign of $`t - \alpha`. -/
 theorem deriv_bleisteinW_pos_of_lt {p : ℝ → ℝ} {α t : ℝ}
     (hpt : p α < p t) (hsign : 0 < (t - α) * deriv p t) :
     0 < deriv (bleisteinW p α) t := by
@@ -396,8 +424,8 @@ theorem deriv_bleisteinW_pos_of_lt {p : ℝ → ℝ} {α t : ℝ}
   · rw [bleisteinW_sub_bleisteinA_of_gt hgt]
     exact div_pos (pos_of_mul_pos_right hsign (sub_pos.mpr hgt).le) hsqrt
 
-/-- At the critical point `t = α`, `bleisteinW p α` is differentiable with derivative `√(p'')`
-whenever `deriv p α = 0` and `HasDerivAt (deriv p) p'' α`. -/
+/-- At the critical point $`t = \alpha`, {lean}`bleisteinW p α` is differentiable with derivative
+$`\sqrt{p''}` whenever {lean}`deriv p α = 0` and {lean}`HasDerivAt (deriv p) p'' α`. -/
 theorem hasDerivAt_bleisteinW_self {p : ℝ → ℝ} {α p'' : ℝ}
     (hp_diff : ∀ᶠ t in 𝓝 α, DifferentiableAt ℝ p t) (hpα : deriv p α = 0)
     (hp'' : HasDerivAt (deriv p) p'' α) :
@@ -441,14 +469,15 @@ theorem hasDerivAt_bleisteinW_self {p : ℝ → ℝ} {α p'' : ℝ}
   field_simp [habs_ne, hne]
   linear_combination -Real.sqrt (2 * (p t - p α)) * sign_mul_abs (t - α)
 
-/-- Value of `deriv (bleisteinW p α) α` at a critical point `α` of `p`. -/
+/-- Value of {lean}`deriv (bleisteinW p α) α` at a critical point {lean}`α` of {lean}`p`. -/
 theorem deriv_bleisteinW_self {p : ℝ → ℝ} {α p'' : ℝ}
     (hp_diff : ∀ᶠ t in 𝓝 α, DifferentiableAt ℝ p t) (hpα : deriv p α = 0)
     (hp'' : HasDerivAt (deriv p) p'' α) :
     deriv (bleisteinW p α) α = Real.sqrt p'' :=
   (hasDerivAt_bleisteinW_self hp_diff hpα hp'').deriv
 
-/-- Strict positivity of `deriv (bleisteinW p α)` at a nondegenerate critical point `t = α`. -/
+/-- Strict positivity of {lean}`deriv (bleisteinW p α)` at a nondegenerate critical point
+$`t = \alpha`. -/
 theorem deriv_bleisteinW_self_pos {p : ℝ → ℝ} {α p'' : ℝ}
     (hp_diff : ∀ᶠ t in 𝓝 α, DifferentiableAt ℝ p t) (hpα : deriv p α = 0)
     (hp'' : HasDerivAt (deriv p) p'' α) (hp''_pos : 0 < p'') :
@@ -456,7 +485,7 @@ theorem deriv_bleisteinW_self_pos {p : ℝ → ℝ} {α p'' : ℝ}
   rw [deriv_bleisteinW_self hp_diff hpα hp'']
   exact Real.sqrt_pos.mpr hp''_pos
 
-/-- Continuity of `deriv (bleisteinW p α)` at a nondegenerate critical point `t = α`. -/
+/-- Continuity of {lean}`deriv (bleisteinW p α)` at a nondegenerate critical point $`t = \alpha`. -/
 theorem continuousAt_deriv_bleisteinW_self {p : ℝ → ℝ} {α p'' : ℝ}
     (hp_diff : ∀ᶠ t in 𝓝 α, DifferentiableAt ℝ p t) (hpα : deriv p α = 0)
     (hp'' : HasDerivAt (deriv p) p'' α) (hp''_pos : 0 < p'') :
@@ -485,9 +514,9 @@ theorem continuousAt_deriv_bleisteinW_self {p : ℝ → ℝ} {α p'' : ℝ}
     rw [bleisteinW_sub_bleisteinA, Real.sqrt_eq_zero_of_nonpos (by linarith), mul_zero]
   rw [deriv_bleisteinW_of_ne hpt, bleisteinW_self, div_div_div_cancel_right₀ hsub]
 
-/-- Bleistein's coordinate `bleisteinW p α` is `C¹` across the critical point `t = α` on an open
-set `I` when `p` is `C¹` on `I`, attains its strict minimum on `I` at `α`, and satisfies
-`0 < deriv (deriv p) α`. -/
+/-- Bleistein's coordinate {lean}`bleisteinW p α` is $`C^1` across the critical point $`t = \alpha`
+on an open set {lean}`I` when {lean}`p` is $`C^1` on {lean}`I`, attains its strict minimum on
+{lean}`I` at {lean}`α`, and satisfies {lean}`0 < deriv (deriv p) α`. -/
 theorem contDiffOn_bleisteinW {p : ℝ → ℝ} {I : Set ℝ} {α : ℝ} (hI : IsOpen I) (hα : α ∈ I)
     (hp : ContDiffOn ℝ 1 p I) (hmin : ∀ t ∈ I, t ≠ α → p α < p t)
     (hp''_pos : 0 < deriv (deriv p) α) :
@@ -522,8 +551,8 @@ theorem contDiffOn_bleisteinW {p : ℝ → ℝ} {I : Set ℝ} {α : ℝ} (hI : I
       filter_upwards [hI.mem_nhds ht, isOpen_ne.mem_nhds hne] with u hu hune
       exact (deriv_bleisteinW_of_ne (hmin u hu hune)).symm
 
-/-- Strict differentiability of `bleisteinW p α` at every point of an open set `I` under the
-hypotheses of `TauCeti.contDiffOn_bleisteinW`. -/
+/-- Strict differentiability of {lean}`bleisteinW p α` at every point of an open set {lean}`I` under
+the hypotheses of {name}`TauCeti.contDiffOn_bleisteinW`. -/
 theorem hasStrictDerivAt_bleisteinW {p : ℝ → ℝ} {I : Set ℝ} {α t : ℝ}
     (hI : IsOpen I) (hα : α ∈ I) (hp : ContDiffOn ℝ 1 p I)
     (hmin : ∀ u ∈ I, u ≠ α → p α < p u) (hp''_pos : 0 < deriv (deriv p) α) (ht : t ∈ I) :
@@ -531,8 +560,8 @@ theorem hasStrictDerivAt_bleisteinW {p : ℝ → ℝ} {I : Set ℝ} {α t : ℝ}
   ((contDiffOn_bleisteinW hI hα hp hmin hp''_pos).contDiffAt
     (hI.mem_nhds ht)).hasStrictDerivAt_deriv one_ne_zero
 
-/-- When `α` is the unique critical point of `p` on an open order-connected set `I`,
-`deriv (bleisteinW p α)` is strictly positive everywhere on `I`. -/
+/-- When {lean}`α` is the unique critical point of {lean}`p` on an open order-connected set
+{lean}`I`, {lean}`deriv (bleisteinW p α)` is strictly positive everywhere on {lean}`I`. -/
 theorem deriv_bleisteinW_pos {p : ℝ → ℝ} {I : Set ℝ} {α t : ℝ}
     (hI : IsOpen I) (hord : OrdConnected I) (hα : α ∈ I) (hp : ContDiffOn ℝ 2 p I)
     (hpα : deriv p α = 0) (hp''_pos : 0 < deriv (deriv p) α)
@@ -562,9 +591,10 @@ theorem deriv_bleisteinW_pos {p : ℝ → ℝ} {I : Set ℝ} {α t : ℝ}
       sign_pos (sub_pos.mpr hgt), SignType.coe_one, one_mul]
     exact div_pos hsign (Real.sqrt_pos.mpr (by linarith))
 
-/-- Strict positivity of `deriv (bleisteinW p α)` at `t ∈ I` when `p` is differentiable on an open
-set `I ∋ α`, strictly decreasing on `I ∩ (-∞, α]`, strictly increasing on `I ∩ [α, ∞)`, satisfies
-`0 < deriv (deriv p) α`, and has no stationary point at `t` other than `α`. -/
+/-- Strict positivity of {lean}`deriv (bleisteinW p α)` at $`t \in I` when {lean}`p` is
+differentiable on an open set $`I \ni \alpha`, strictly decreasing on $`I \cap (-\infty, \alpha]`,
+strictly increasing on $`I \cap [\alpha, \infty)`, satisfies {lean}`0 < deriv (deriv p) α`, and has
+no stationary point at {lean}`t` other than {lean}`α`. -/
 theorem deriv_bleisteinW_pos_of_differentiableOn {p : ℝ → ℝ} {I : Set ℝ} {α t : ℝ}
     (hI : IsOpen I) (hα : α ∈ I) (hp : DifferentiableOn ℝ p I)
     (hanti : StrictAntiOn p (I ∩ Iic α)) (hmono : StrictMonoOn p (I ∩ Ici α))
@@ -594,15 +624,17 @@ theorem deriv_bleisteinW_pos_of_differentiableOn {p : ℝ → ℝ} {I : Set ℝ}
     exact deriv_bleisteinW_pos_of_lt
       (lt_of_strictAntiOn_strictMonoOn hα hanti hmono ht hne) hsign
 
-/-! ### Upper integration limit `κ` and interval images -/
+/-! ### Upper integration limit $`\kappa` and interval images -/
 
-/-- Right-hand limit `bleisteinW p α t → 0` as `t → 0⁺` when `p` is right-continuous at `0`. -/
+/-- Right-hand limit $`\operatorname{bleisteinW}(p, \alpha, t) \to 0` as $`t \to 0^+` when {lean}`p`
+is right-continuous at $`0`. -/
 theorem tendsto_bleisteinW_nhdsGT_zero {p : ℝ → ℝ} (α : ℝ)
     (hp : ContinuousWithinAt p (Ioi 0) 0) :
     Tendsto (bleisteinW p α) (𝓝[>] 0) (𝓝 0) := by
   simpa only [ContinuousWithinAt, bleisteinW_zero] using continuousWithinAt_bleisteinW hp α
 
-/-- If `p t → +∞` along a filter `l` on which eventually `α < t`, then `bleisteinW p α t → +∞`. -/
+/-- If $`p t \to +\infty` along a filter {lean}`l` on which eventually $`\alpha < t`, then
+$`\operatorname{bleisteinW}(p, \alpha, t) \to +\infty`. -/
 theorem tendsto_bleisteinW_atTop_of_tendsto_atTop {p : ℝ → ℝ} {α : ℝ} {l : Filter ℝ}
     (hα : ∀ᶠ t in l, α < t) (hp : Tendsto p l atTop) :
     Tendsto (bleisteinW p α) l atTop := by
@@ -613,8 +645,9 @@ theorem tendsto_bleisteinW_atTop_of_tendsto_atTop {p : ℝ → ℝ} {α : ℝ} {
   filter_upwards [hα] with t ht
   rw [bleisteinW, sign_pos (sub_pos.mpr ht), SignType.coe_one, one_mul]
 
-/-- If `p` is continuous on an open order-connected set `I ⊇ [0, k)` containing `α` and
-`p t → +∞` as `t → k⁻`, then `bleisteinW p α t → +∞` as `t → k⁻`. -/
+/-- If {lean}`p` is continuous on an open order-connected set $`I \supseteq [0, k)` containing
+{lean}`α` and $`p t \to +\infty` as $`t \to k^-`, then
+$`\operatorname{bleisteinW}(p, \alpha, t) \to +\infty` as $`t \to k^-`. -/
 theorem tendsto_bleisteinW_nhdsLT_atTop {p : ℝ → ℝ} {I : Set ℝ} {α k : ℝ}
     (hk : 0 < k) (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ico 0 k ⊆ I) (hα : α ∈ I)
     (hp : ContinuousOn p I) (hlim : Tendsto p (𝓝[<] k) atTop) :
@@ -628,8 +661,9 @@ theorem tendsto_bleisteinW_nhdsLT_atTop {p : ℝ → ℝ} {I : Set ℝ} {α k : 
   exact tendsto_bleisteinW_atTop_of_tendsto_atTop
     (eventually_nhdsWithin_of_eventually_nhds (Ioi_mem_nhds hαk)) hlim
 
-/-- If `p` is strictly decreasing on `I ∩ (-∞, α]` for a set `I ⊇ [0, k)` and `p t → +∞` as
-`t → k⁻`, then `bleisteinW p α t → +∞` as `t → k⁻`. -/
+/-- If {lean}`p` is strictly decreasing on $`I \cap (-\infty, \alpha]` for a set
+$`I \supseteq [0, k)` and $`p t \to +\infty` as $`t \to k^-`, then
+$`\operatorname{bleisteinW}(p, \alpha, t) \to +\infty` as $`t \to k^-`. -/
 theorem tendsto_bleisteinW_nhdsLT_atTop_of_strictAntiOn {p : ℝ → ℝ} {I : Set ℝ} {α k : ℝ}
     (hk : 0 < k) (hsub : Ico 0 k ⊆ I) (hanti : StrictAntiOn p (I ∩ Iic α))
     (hlim : Tendsto p (𝓝[<] k) atTop) :
@@ -645,8 +679,8 @@ theorem tendsto_bleisteinW_nhdsLT_atTop_of_strictAntiOn {p : ℝ → ℝ} {I : S
   exact tendsto_bleisteinW_atTop_of_tendsto_atTop
     (Filter.mem_of_superset (Ioo_mem_nhdsLT hαk) fun _ h => h.1) hlim
 
-/-- Image of `(0, k)` under `bleisteinW p α` when `bleisteinW p α` approaches a finite limit `κ`
-as `t → k⁻`. -/
+/-- Image of $`(0, k)` under {lean}`bleisteinW p α` when {lean}`bleisteinW p α` approaches a finite
+limit {lean}`κ` as $`t \to k^-`. -/
 theorem image_bleisteinW_Ioo_of_tendsto_nhds {p : ℝ → ℝ} {I : Set ℝ} {α k κ : ℝ}
     (hk : 0 < k) (hsub : Ico 0 k ⊆ I) (hα : α ∈ I) (hp : ContinuousOn p (Ico 0 k))
     (hanti : StrictAntiOn p (I ∩ Iic α)) (hmono : StrictMonoOn p (I ∩ Ici α))
@@ -671,7 +705,8 @@ theorem image_bleisteinW_Ioo_of_tendsto_nhds {p : ℝ → ℝ} {I : Set ℝ} {α
       (le_principal_iff.mpr (Ioo_mem_nhdsGT hk)) (le_principal_iff.mpr (Ioo_mem_nhdsLT hk))
       (hw_cont.mono Ioo_subset_Ico_self) ht₁ hκ
 
-/-- Image of `(0, k)` under `bleisteinW p α` when `bleisteinW p α → +∞` as `t → k⁻` (`κ = ∞`). -/
+/-- Image of $`(0, k)` under {lean}`bleisteinW p α` when {lean}`bleisteinW p α` $`\to +\infty` as
+$`t \to k^-` ($`\kappa = \infty`). -/
 theorem image_bleisteinW_Ioo_of_tendsto_atTop {p : ℝ → ℝ} {I : Set ℝ} {α k : ℝ}
     (hk : 0 < k) (hsub : Ico 0 k ⊆ I) (hα : α ∈ I) (hp : ContinuousOn p (Ico 0 k))
     (hanti : StrictAntiOn p (I ∩ Iic α)) (hmono : StrictMonoOn p (I ∩ Ici α))
@@ -690,8 +725,8 @@ theorem image_bleisteinW_Ioo_of_tendsto_atTop {p : ℝ → ℝ} {I : Set ℝ} {�
       (le_principal_iff.mpr (Ioo_mem_nhdsGT hk)) (le_principal_iff.mpr (Ioo_mem_nhdsLT hk))
       (hw_cont.mono Ioo_subset_Ico_self) ht₁ hκ
 
-/-- Image of `(0, ∞)` under `bleisteinW p α` when `bleisteinW p α` approaches a finite limit `κ`
-at `+∞`. -/
+/-- Image of $`(0, \infty)` under {lean}`bleisteinW p α` when {lean}`bleisteinW p α` approaches a
+finite limit {lean}`κ` at $`+\infty`. -/
 theorem image_bleisteinW_Ioi_of_tendsto_nhds {p : ℝ → ℝ} {I : Set ℝ} {α κ : ℝ}
     (hsub : Ici 0 ⊆ I) (hα : α ∈ I) (hp : ContinuousOn p (Ici 0))
     (hanti : StrictAntiOn p (I ∩ Iic α)) (hmono : StrictMonoOn p (I ∩ Ici α))
@@ -715,7 +750,8 @@ theorem image_bleisteinW_Ioi_of_tendsto_nhds {p : ℝ → ℝ} {I : Set ℝ} {α
       (le_principal_iff.mpr self_mem_nhdsWithin) (le_principal_iff.mpr (Ioi_mem_atTop 0))
       (hw_cont.mono Ioi_subset_Ici_self) ht₁ hκ
 
-/-- Image of `(0, ∞)` under `bleisteinW p α` when `bleisteinW p α → +∞` at `+∞` (`κ = ∞`). -/
+/-- Image of $`(0, \infty)` under {lean}`bleisteinW p α` when {lean}`bleisteinW p α` $`\to +\infty`
+at $`+\infty` ($`\kappa = \infty`). -/
 theorem image_bleisteinW_Ioi_of_tendsto_atTop {p : ℝ → ℝ} {I : Set ℝ} {α : ℝ}
     (hsub : Ici 0 ⊆ I) (hα : α ∈ I) (hp : ContinuousOn p (Ici 0))
     (hanti : StrictAntiOn p (I ∩ Iic α)) (hmono : StrictMonoOn p (I ∩ Ici α))
@@ -726,9 +762,10 @@ theorem image_bleisteinW_Ioi_of_tendsto_atTop {p : ℝ → ℝ} {I : Set ℝ} {�
     (strictMonoOn_bleisteinW hα hanti hmono).mono hsub
   simpa [bleisteinW_zero] using hw_cont.image_Ioi_of_strictMonoOn hw_mono hκ
 
-/-- Having upper integration limit `k = ∞` on the `t`-side does not by itself force `κ = ∞` on the
-`w`-side: for the smooth bounded phase `p t = t ^ 2 / (1 + t ^ 2)` at `α = 0`, `bleisteinW p 0`
-maps `(0, ∞)` onto the bounded interval `(0, √2)`. -/
+/-- Having upper integration limit $`k = \infty` on the $`t`-side does not by itself force
+$`\kappa = \infty` on the $`w`-side: for the smooth bounded phase $`p t = t^2 / (1 + t^2)` at
+$`\alpha = 0`, {forward_lean}`bleisteinW p 0` maps $`(0, \infty)` onto the bounded interval
+$`(0, \sqrt{2})`. -/
 theorem image_bleisteinW_sq_div_one_add_sq_Ioi :
     bleisteinW (fun t : ℝ => t ^ 2 / (1 + t ^ 2)) 0 '' Ioi 0 = Ioo 0 (Real.sqrt 2) := by
   let p : ℝ → ℝ := fun t => t ^ 2 / (1 + t ^ 2)
@@ -775,15 +812,17 @@ section Amplitude
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Transformed amplitude `f(α, w) = ((t / w) ^ (λ - 1) / deriv (bleisteinW p α) t) • q t`
-evaluated at `t = invFunOn (bleisteinW p α) s w` (DLMF 2.3.30). Writing the Jacobian factor via
-`deriv (bleisteinW p α) t` avoids the `0 / 0` indeterminacy of `(w - a) / deriv p t` at `t = α`. -/
+/-- Transformed amplitude
+$`f(\alpha, w) = \left(\frac{(t / w)^{\lambda - 1}}{\operatorname{deriv}(\operatorname{bleisteinW}(p, \alpha), t)}\right) \cdot q(t)`
+evaluated at {forward_lean}`t = invFunOn (bleisteinW p α) s w` (DLMF 2.3.30). Writing the Jacobian
+factor via {forward_lean}`deriv (bleisteinW p α) t` avoids the $`0 / 0` indeterminacy of
+$`(w - a) / \operatorname{deriv}(p, t)` at $`t = \alpha`. -/
 noncomputable def bleisteinAmplitude (p : ℝ → ℝ) (q : ℝ → E) (lam α : ℝ) (s : Set ℝ) (w : ℝ) :
     E :=
   let t := invFunOn (bleisteinW p α) s w
   ((t / w) ^ (lam - 1) / deriv (bleisteinW p α) t) • q t
 
-/-- Unfolding `TauCeti.bleisteinAmplitude`. -/
+/-- Unfolding {name}`TauCeti.bleisteinAmplitude`. -/
 theorem bleisteinAmplitude_def (p : ℝ → ℝ) (q : ℝ → E) (lam α : ℝ) (s : Set ℝ) (w : ℝ) :
     bleisteinAmplitude p q lam α s w =
       ((invFunOn (bleisteinW p α) s w / w) ^ (lam - 1) /
@@ -791,16 +830,16 @@ theorem bleisteinAmplitude_def (p : ℝ → ℝ) (q : ℝ → E) (lam α : ℝ) 
         q (invFunOn (bleisteinW p α) s w) :=
   (rfl)
 
-/-- Evaluating `bleisteinAmplitude` at `bleisteinW p α t` for `t ∈ s` recovers the original point
-`t` whenever `bleisteinW p α` is injective on `s`. -/
+/-- Evaluating {name}`bleisteinAmplitude` at {lean}`bleisteinW p α t` for $`t \in s` recovers the
+original point {lean}`t` whenever {lean}`bleisteinW p α` is injective on {lean}`s`. -/
 theorem bleisteinAmplitude_bleisteinW {p : ℝ → ℝ} {q : ℝ → E} {lam α t : ℝ} {s : Set ℝ}
     (hinj : InjOn (bleisteinW p α) s) (ht : t ∈ s) :
     bleisteinAmplitude p q lam α s (bleisteinW p α t) =
       ((t / bleisteinW p α t) ^ (lam - 1) / deriv (bleisteinW p α) t) • q t := by
   rw [bleisteinAmplitude_def, hinj.leftInvOn_invFunOn ht]
 
-/-- Value of `bleisteinAmplitude` at the transformed critical point `w = bleisteinA p α` when
-`α ∈ s`. -/
+/-- Value of {name}`bleisteinAmplitude` at the transformed critical point
+{forward_lean}`w = bleisteinA p α` when $`\alpha \in s`. -/
 theorem bleisteinAmplitude_self {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ} {lam α : ℝ}
     (hI : IsOpen I) (hord : OrdConnected I) (hαs : α ∈ s) (hs : s ⊆ I)
     (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0) (hp''_pos : 0 < deriv (deriv p) α)
@@ -820,8 +859,8 @@ theorem bleisteinAmplitude_self {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ
   rw [← bleisteinW_self p α, bleisteinAmplitude_bleisteinW hinj hαs, bleisteinW_self,
     deriv_bleisteinW_self (Filter.eventually_of_mem (hI.mem_nhds hα) hp_diff) hpα hp''_at]
 
-/-- When `0 < α`, `α ∈ s`, `0 ∈ I`, and `q α ≠ 0`, the transformed amplitude is nonzero at
-`w = bleisteinA p α`. -/
+/-- When $`0 < \alpha`, $`\alpha \in s`, $`0 \in I`, and {lean}`q α ≠ 0`, the transformed amplitude
+is nonzero at {forward_lean}`w = bleisteinA p α`. -/
 theorem bleisteinAmplitude_self_ne_zero {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ} {lam α : ℝ}
     (hI : IsOpen I) (hord : OrdConnected I) (h0I : 0 ∈ I) (hα_pos : 0 < α) (hαs : α ∈ s)
     (hs : s ⊆ I) (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0)
@@ -837,8 +876,9 @@ theorem bleisteinAmplitude_self_ne_zero {p : ℝ → ℝ} {q : ℝ → E} {I s :
     div_pos (Real.rpow_pos_of_pos (div_pos hα_pos ha_pos) _) (Real.sqrt_pos.mpr hp''_pos)
   exact smul_ne_zero hcoef_pos.ne' hqα
 
-/-- On an open subset `s ⊆ I`, the inverse map `invFunOn (bleisteinW p α) s` has strict derivative
-`(deriv (bleisteinW p α) t)⁻¹` at every `w ∈ bleisteinW p α '' s`. -/
+/-- On an open subset $`s \subseteq I`, the inverse map {lean}`invFunOn (bleisteinW p α) s` has
+strict derivative {forward_lean}`(deriv (bleisteinW p α) t)⁻¹` at every
+{lean}`w ∈ bleisteinW p α '' s`. -/
 theorem hasStrictDerivAt_invFunOn_bleisteinW {p : ℝ → ℝ} {I s : Set ℝ} {α w : ℝ}
     (hI : IsOpen I) (hord : OrdConnected I) (hs_open : IsOpen s) (hs : s ⊆ I) (hα : α ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0) (hp''_pos : 0 < deriv (deriv p) α)
@@ -861,8 +901,8 @@ theorem hasStrictDerivAt_invFunOn_bleisteinW {p : ℝ → ℝ} {I s : Set ℝ} {
     Filter.eventually_of_mem (hs_open.mem_nhds hts) fun u hu => hinj.leftInvOn_invFunOn hu
   simpa [t, htw] using hstrict.to_local_left_inverse hpos.ne' hleft
 
-/-- Continuity of `bleisteinAmplitude` on `bleisteinW p α '' s` for an open domain
-`s ⊆ I ∩ (0, ∞)` when `q` is continuous on `s`. -/
+/-- Continuity of {name}`bleisteinAmplitude` on {lean}`bleisteinW p α '' s` for an open domain
+$`s \subseteq I \cap (0, \infty)` when {lean}`q` is continuous on {lean}`s`. -/
 theorem continuousOn_bleisteinAmplitude {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ} {lam α : ℝ}
     (hI : IsOpen I) (hord : OrdConnected I) (h0I : 0 ∈ I) (hs_open : IsOpen s)
     (hs : s ⊆ I ∩ Ioi 0) (hα : α ∈ I) (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0)
@@ -904,17 +944,17 @@ theorem continuousOn_bleisteinAmplitude {p : ℝ → ℝ} {q : ℝ → E} {I s :
 
 /-! ### Change of variables under pointwise hypotheses on the coordinate -/
 
-/-- Strict differentiability of `invFunOn (bleisteinW p α) s` at `bleisteinW p α t` whenever
-`bleisteinW p α` is injective on a neighborhood `s` of `t` with nonzero strict derivative `w'` at
-`t`. -/
+/-- Strict differentiability of {lean}`invFunOn (bleisteinW p α) s` at {lean}`bleisteinW p α t`
+whenever {lean}`bleisteinW p α` is injective on a neighborhood {lean}`s` of {lean}`t` with nonzero
+strict derivative {lean}`w'` at {lean}`t`. -/
 theorem hasStrictDerivAt_invFunOn_bleisteinW_of_injOn {p : ℝ → ℝ} {s : Set ℝ} {α t w' : ℝ}
     (hs : s ∈ 𝓝 t) (hw : HasStrictDerivAt (bleisteinW p α) w' t)
     (hinj : InjOn (bleisteinW p α) s) (hd : w' ≠ 0) :
     HasStrictDerivAt (invFunOn (bleisteinW p α) s) w'⁻¹ (bleisteinW p α t) :=
   hw.to_local_left_inverse hd (Filter.Eventually.mono hs fun _ hu => hinj.leftInvOn_invFunOn hu)
 
-/-- Derivative `dt / dw = (w'(t(w)))⁻¹` of the inverse coordinate `invFunOn (bleisteinW p α) s` at
-a point `w ∈ bleisteinW p α '' s`. -/
+/-- Derivative $`dt / dw = (w'(t(w)))^{-1}` of the inverse coordinate
+{lean}`invFunOn (bleisteinW p α) s` at a point {lean}`w ∈ bleisteinW p α '' s`. -/
 theorem deriv_invFunOn_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {α w w' : ℝ}
     (hw_mem : w ∈ bleisteinW p α '' s) (hs : s ∈ 𝓝 (invFunOn (bleisteinW p α) s w))
     (hw : HasStrictDerivAt (bleisteinW p α) w' (invFunOn (bleisteinW p α) s w))
@@ -925,8 +965,8 @@ theorem deriv_invFunOn_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {α w w' : ℝ
   rw [invFunOn_eq hw_mem] at h
   rw [h.hasDerivAt.deriv, hw.hasDerivAt.deriv]
 
-/-- DLMF 2.3.30 form of the transformed amplitude in terms of the inverse derivative `dt / dw`:
-`f(α, w) = ((t(w) / w) ^ (λ - 1) * t'(w)) • q(t(w))`. -/
+/-- DLMF 2.3.30 form of the transformed amplitude in terms of the inverse derivative $`dt / dw`:
+$`f(\alpha, w) = \left((t(w) / w)^{\lambda - 1} \cdot t'(w)\right) \cdot q(t(w))`. -/
 theorem bleisteinAmplitude_eq_mul_deriv_invFunOn_smul {p : ℝ → ℝ} {q : ℝ → E} {s : Set ℝ}
     {lam α w w' : ℝ} (hw_mem : w ∈ bleisteinW p α '' s)
     (hs : s ∈ 𝓝 (invFunOn (bleisteinW p α) s w))
@@ -937,8 +977,8 @@ theorem bleisteinAmplitude_eq_mul_deriv_invFunOn_smul {p : ℝ → ℝ} {q : ℝ
         deriv (invFunOn (bleisteinW p α) s) w) • q (invFunOn (bleisteinW p α) s w) := by
   rw [bleisteinAmplitude_def, deriv_invFunOn_bleisteinW hw_mem hs hw hinj hd, div_eq_mul_inv]
 
-/-- Openness of the image `bleisteinW p α '' s` of an open set `s` on which `bleisteinW p α` has a
-nonzero strict derivative at every point. -/
+/-- Openness of the image {lean}`bleisteinW p α '' s` of an open set {lean}`s` on which
+{lean}`bleisteinW p α` has a nonzero strict derivative at every point. -/
 theorem isOpen_image_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {α : ℝ} {w' : ℝ → ℝ}
     (hs : IsOpen s) (hw : ∀ t ∈ s, HasStrictDerivAt (bleisteinW p α) (w' t) t)
     (hd : ∀ t ∈ s, w' t ≠ 0) :
@@ -948,9 +988,9 @@ theorem isOpen_image_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {α : ℝ} {w' :
   rw [← (hw t ht).map_nhds_eq (hd t ht)]
   exact image_mem_map (hs.mem_nhds ht)
 
-/-- `C^n` regularity of the inverse coordinate `invFunOn (bleisteinW p α) s` on
-`bleisteinW p α '' s` for an open set `s` and any smoothness order `n ≠ 0` (including `C^1`,
-`C^∞`, and analytic `C^ω`). -/
+/-- $`C^n` regularity of the inverse coordinate {lean}`invFunOn (bleisteinW p α) s` on
+{lean}`bleisteinW p α '' s` for an open set {lean}`s` and any smoothness order $`n \ne 0` (including
+$`C^1`, $`C^{\infty}`, and analytic $`C^{\omega}`). -/
 theorem contDiffOn_invFunOn_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {α : ℝ} {n : ℕ∞ω}
     (hn : n ≠ 0) (hs : IsOpen s) (hw : ContDiffOn ℝ n (bleisteinW p α) s)
     (hinj : InjOn (bleisteinW p α) s) (hd : ∀ t ∈ s, deriv (bleisteinW p α) t ≠ 0) :
@@ -973,9 +1013,9 @@ theorem contDiffOn_invFunOn_bleisteinW {p : ℝ → ℝ} {s : Set ℝ} {α : ℝ
     simpa only [hwr] using hinj.leftInvOn_invFunOn hws
   exact (hloc.congr_of_eventuallyEq heq).contDiffWithinAt
 
-/-- Continuity of `bleisteinAmplitude p q lam α s` on `bleisteinW p α '' s` for an open set
-`s ⊆ (0, ∞)` on which `bleisteinW p α` is `C¹`, injective, and positive with nonvanishing
-derivative, when `q` is continuous on `s`. -/
+/-- Continuity of {lean}`bleisteinAmplitude p q lam α s` on {lean}`bleisteinW p α '' s` for an open
+set $`s \subseteq (0, \infty)` on which {lean}`bleisteinW p α` is $`C^1`, injective, and positive
+with nonvanishing derivative, when {lean}`q` is continuous on {lean}`s`. -/
 theorem continuousOn_bleisteinAmplitude_of_injOn {p : ℝ → ℝ} {q : ℝ → E} {s : Set ℝ}
     {lam α : ℝ} (hs : IsOpen s) (hs0 : s ⊆ Ioi 0) (hw : ContDiffOn ℝ 1 (bleisteinW p α) s)
     (hinj : InjOn (bleisteinW p α) s) (hw_pos : ∀ t ∈ s, 0 < bleisteinW p α t)
@@ -1005,8 +1045,8 @@ theorem continuousOn_bleisteinAmplitude_of_injOn {p : ℝ → ℝ} {q : ℝ → 
     exact hd t ht
   exact hcoef.smul (hq.comp hinv_cont hmaps)
 
-/-- Pointwise Jacobian cancellation between the transformed integrand at `w = bleisteinW p α t`
-and the original integrand at `t`. -/
+/-- Pointwise Jacobian cancellation between the transformed integrand at
+{forward_lean}`w = bleisteinW p α t` and the original integrand at {lean}`t`. -/
 private theorem abs_deriv_smul_bleistein_integrand {p : ℝ → ℝ} {q : ℝ → E} {s : Set ℝ}
     {lam α x t : ℝ} (ht : t ∈ s) (ht0 : 0 < t) (h0 : p α ≤ p 0) (hmin : p α ≤ p t)
     (hw_pos : 0 < bleisteinW p α t) (hinj : InjOn (bleisteinW p α) s)
@@ -1035,10 +1075,11 @@ private theorem abs_deriv_smul_bleistein_integrand {p : ℝ → ℝ} {q : ℝ �
     _ = Real.exp (x * p 0) * (Real.exp (-x * p t) * t ^ (lam - 1)) := by
           rw [hrpow, div_self hdpos.ne', mul_one, mul_assoc]
 
-/-- Equivalence of integrability of the original Laplace-type integral (DLMF 2.3.24) on a
-measurable set `s ⊆ (0, ∞)` and of Bleistein's transformed integral (DLMF 2.3.29) on
-`bleisteinW p α '' s`, assuming only that `p α` bounds `p` from below on `s ∪ {0}` and that
-`bleisteinW p α` is positive, injective, and has positive derivative on `s`. -/
+/-- Equivalence of integrability of the original Laplace-type integral (DLMF 2.3.24) on a measurable
+set $`s \subseteq (0, \infty)` and of Bleistein's transformed integral (DLMF 2.3.29) on
+{lean}`bleisteinW p α '' s`, assuming only that {lean}`p α` bounds {lean}`p` from below on
+{lean}`s ∪ {0}` and that {lean}`bleisteinW p α` is positive, injective, and has positive derivative
+on {lean}`s`. -/
 theorem integrableOn_bleistein_iff_of_deriv_pos {p : ℝ → ℝ} {q : ℝ → E} {s : Set ℝ}
     {lam α x : ℝ} (hs : MeasurableSet s) (hs0 : s ⊆ Ioi 0) (h0 : p α ≤ p 0)
     (hmin : ∀ t ∈ s, p α ≤ p t) (hw_pos : ∀ t ∈ s, 0 < bleisteinW p α t)
@@ -1054,8 +1095,8 @@ theorem integrableOn_bleistein_iff_of_deriv_pos {p : ℝ → ℝ} {q : ℝ → E
       (hmin t ht) (hw_pos t ht) hinj (hdpos t ht)) hs]
   exact integrable_smul_iff (Real.exp_ne_zero (x * p 0)) _
 
-/-- Bleistein's change of variables (DLMF 2.3.24, 2.3.29–2.3.30) scaled by `exp (x * p 0)`, under
-the pointwise hypotheses of `TauCeti.integrableOn_bleistein_iff_of_deriv_pos`. -/
+/-- Bleistein's change of variables (DLMF 2.3.24, 2.3.29–2.3.30) scaled by $`\exp(x \cdot p(0))`,
+under the pointwise hypotheses of {name}`TauCeti.integrableOn_bleistein_iff_of_deriv_pos`. -/
 theorem exp_smul_integral_bleistein_eq {p : ℝ → ℝ} {q : ℝ → E} {s : Set ℝ} {lam α x : ℝ}
     (hs : MeasurableSet s) (hs0 : s ⊆ Ioi 0) (h0 : p α ≤ p 0)
     (hmin : ∀ t ∈ s, p α ≤ p t) (hw_pos : ∀ t ∈ s, 0 < bleisteinW p α t)
@@ -1071,7 +1112,7 @@ theorem exp_smul_integral_bleistein_eq {p : ℝ → ℝ} {q : ℝ → E} {s : Se
       (hmin t ht) (hw_pos t ht) hinj (hdpos t ht)),
     integral_smul]
 
-/-- Unscaled form of `TauCeti.exp_smul_integral_bleistein_eq` (DLMF 2.3.29). -/
+/-- Unscaled form of {name}`TauCeti.exp_smul_integral_bleistein_eq` (DLMF 2.3.29). -/
 theorem integral_bleistein_eq_of_deriv_pos {p : ℝ → ℝ} {q : ℝ → E} {s : Set ℝ} {lam α x : ℝ}
     (hs : MeasurableSet s) (hs0 : s ⊆ Ioi 0) (h0 : p α ≤ p 0)
     (hmin : ∀ t ∈ s, p α ≤ p t) (hw_pos : ∀ t ∈ s, 0 < bleisteinW p α t)
@@ -1086,8 +1127,8 @@ theorem integral_bleistein_eq_of_deriv_pos {p : ℝ → ℝ} {q : ℝ → E} {s 
 /-! ### Change of variables for a unique nondegenerate critical point -/
 
 /-- Equivalence of integrability between the original Laplace-type integral (DLMF 2.3.24) on a
-measurable set `s ⊆ I ∩ (0, ∞)` and the Bleistein-transformed integral (DLMF 2.3.29) on
-`bleisteinW p α '' s`, when `deriv p` vanishes only at `α`. -/
+measurable set $`s \subseteq I \cap (0, \infty)` and the Bleistein-transformed integral (DLMF
+2.3.29) on {lean}`bleisteinW p α '' s`, when {lean}`deriv p` vanishes only at {lean}`α`. -/
 theorem integrableOn_bleistein_iff {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ} {lam α x : ℝ}
     (hI : IsOpen I) (hord : OrdConnected I) (h0I : 0 ∈ I) (hs_meas : MeasurableSet s)
     (hs : s ⊆ I ∩ Ioi 0) (hα : α ∈ I) (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0)
@@ -1108,7 +1149,8 @@ theorem integrableOn_bleistein_iff {p : ℝ → ℝ} {q : ℝ → E} {I s : Set 
     (fun t ht => deriv_bleisteinW_pos hI hord hα hp hpα hp''_pos hp' (hs ht).1)
 
 /-- Bleistein's change-of-variables formula (DLMF 2.3.24, 2.3.29–2.3.30) on a measurable set
-`s ⊆ I ∩ (0, ∞)` when `α` is the unique critical point of `p` on `I`. -/
+$`s \subseteq I \cap (0, \infty)` when {lean}`α` is the unique critical point of {lean}`p` on
+{lean}`I`. -/
 theorem integral_bleistein_eq {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ} {lam α x : ℝ}
     (hI : IsOpen I) (hord : OrdConnected I) (h0I : 0 ∈ I) (hs_meas : MeasurableSet s)
     (hs : s ⊆ I ∩ Ioi 0) (hα : α ∈ I) (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0)
@@ -1128,8 +1170,8 @@ theorem integral_bleistein_eq {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ} 
     ((strictMonoOn_bleisteinW hα hanti hmono).injOn.mono fun u hu => (hs hu).1)
     (fun t ht => deriv_bleisteinW_pos hI hord hα hp hpα hp''_pos hp' (hs ht).1)
 
-/-- Bleistein's change of variables on a finite interval `(0, k)` with finite upper limit
-`κ = lim_{t → k⁻} bleisteinW p α t` (DLMF 2.3.29). -/
+/-- Bleistein's change of variables on a finite interval $`(0, k)` with finite upper limit
+$`\kappa = \lim_{t \to k^-} \operatorname{bleisteinW}(p, \alpha, t)` (DLMF 2.3.29). -/
 theorem integral_bleistein_Ioo_eq_of_tendsto_nhds {p : ℝ → ℝ} {q : ℝ → E} {I : Set ℝ}
     {lam α k κ x : ℝ} (hk : 0 < k) (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ico 0 k ⊆ I)
     (hα : α ∈ I) (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0)
@@ -1146,8 +1188,9 @@ theorem integral_bleistein_Ioo_eq_of_tendsto_nhds {p : ℝ → ℝ} {q : ℝ →
     (fun u hu => ⟨hsub ⟨hu.1.le, hu.2⟩, hu.1⟩) hα hp hpα hp''_pos hp',
     image_bleisteinW_Ioo_of_tendsto_nhds hk hsub hα (hp.continuousOn.mono hsub) hanti hmono hκ]
 
-/-- Bleistein's change of variables on `(0, k)` when `bleisteinW p α t → +∞` as `t → k⁻`
-(`κ = ∞`, DLMF 2.3.29). -/
+/-- Bleistein's change of variables on $`(0, k)` when
+$`\operatorname{bleisteinW}(p, \alpha, t) \to +\infty` as $`t \to k^-` ($`\kappa = \infty`, DLMF
+2.3.29). -/
 theorem integral_bleistein_Ioo_eq_of_tendsto_atTop {p : ℝ → ℝ} {q : ℝ → E} {I : Set ℝ}
     {lam α k x : ℝ} (hk : 0 < k) (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ico 0 k ⊆ I)
     (hα : α ∈ I) (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0)
@@ -1164,8 +1207,8 @@ theorem integral_bleistein_Ioo_eq_of_tendsto_atTop {p : ℝ → ℝ} {q : ℝ �
     (fun u hu => ⟨hsub ⟨hu.1.le, hu.2⟩, hu.1⟩) hα hp hpα hp''_pos hp',
     image_bleisteinW_Ioo_of_tendsto_atTop hk hsub hα (hp.continuousOn.mono hsub) hanti hmono hκ]
 
-/-- Bleistein's change of variables on `(0, ∞)` with finite upper limit
-`κ = lim_{t → +∞} bleisteinW p α t` (DLMF 2.3.29). -/
+/-- Bleistein's change of variables on $`(0, \infty)` with finite upper limit
+$`\kappa = \lim_{t \to +\infty} \operatorname{bleisteinW}(p, \alpha, t)` (DLMF 2.3.29). -/
 theorem integral_bleistein_Ioi_eq_of_tendsto_nhds {p : ℝ → ℝ} {q : ℝ → E} {I : Set ℝ}
     {lam α κ x : ℝ} (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ici 0 ⊆ I) (hα : α ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0) (hp''_pos : 0 < deriv (deriv p) α)
@@ -1181,8 +1224,9 @@ theorem integral_bleistein_Ioi_eq_of_tendsto_nhds {p : ℝ → ℝ} {q : ℝ →
     (fun u hu => ⟨hsub hu.le, hu⟩) hα hp hpα hp''_pos hp',
     image_bleisteinW_Ioi_of_tendsto_nhds hsub hα (hp.continuousOn.mono hsub) hanti hmono hκ]
 
-/-- Bleistein's change of variables on `(0, ∞)` when `bleisteinW p α t → +∞` at `+∞`
-(`κ = ∞`, DLMF 2.3.29). -/
+/-- Bleistein's change of variables on $`(0, \infty)` when
+$`\operatorname{bleisteinW}(p, \alpha, t) \to +\infty` at $`+\infty` ($`\kappa = \infty`, DLMF
+2.3.29). -/
 theorem integral_bleistein_Ioi_eq_of_tendsto_atTop {p : ℝ → ℝ} {q : ℝ → E} {I : Set ℝ}
     {lam α x : ℝ} (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ici 0 ⊆ I) (hα : α ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hpα : deriv p α = 0) (hp''_pos : 0 < deriv (deriv p) α)

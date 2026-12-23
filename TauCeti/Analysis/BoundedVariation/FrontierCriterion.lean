@@ -11,53 +11,61 @@ import TauCeti.Analysis.BoundedVariation.Submodularity
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Haar.Hausdorff.Frontier
 import TauCeti.MeasureTheory.Measure.Hausdorff.BallCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite perimeter from a frontier of finite Hausdorff measure
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E` of
-dimension `n`. This file proves that a set whose topological frontier has locally finite
-`(n - 1)`-dimensional Hausdorff measure has locally finite perimeter, with no measurability or
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E` of
+dimension $`n`. This file proves that a set whose topological frontier has locally finite
+$`(n - 1)`-dimensional Hausdorff measure has locally finite perimeter, with no measurability or
 regularity assumption on the set:
 
-* `TauCeti.perimeter_le_mul_hausdorffMeasure_frontier_inter`: for every set `s` and open set `Ω`,
-  `P(s; Ω) ≤ n μ(B(0, 1)) μH[n - 1](∂s ∩ Ω)`;
-* `TauCeti.exists_perimeter_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top`: if
-  `Hⁿ⁻¹(∂s ∩ K) < ∞` for every compact `K ⊆ Ω`, then every compact subset of `Ω` has an open
-  neighborhood in which `s` has finite perimeter, and so does the interior of `s`
-  (`TauCeti.exists_perimeter_interior_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top`);
-* `TauCeti.perimeter_le_euclideanHausdorffMeasure_frontier_inter`: in dimension `n ≥ 2`, the sharp
-  bound `P(s; Ω) ≤ Hⁿ⁻¹(∂s ∩ Ω)` for every set `s`, combining the criterion with De Giorgi's
-  representation `P(s; Ω) = Hⁿ⁻¹(∂*s)` of the perimeter of a set of locally finite perimeter.
+* {forward}`TauCeti.perimeter_le_mul_hausdorffMeasure_frontier_inter`: for every set $`s` and open
+  set $`\Omega`, $`P(s; \Omega) \le n\, \mu(B(0, 1))\, \mu H[n - 1](\partial s \cap \Omega)`;
+* {forward}`TauCeti.exists_perimeter_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top`: if
+  $`H^{n-1}(\partial s \cap K) < \infty` for every compact $`K \subseteq \Omega`, then every compact
+  subset of $`\Omega` has an open neighborhood in which $`s` has finite perimeter, and so does the
+  interior of $`s`
+  ({forward}`TauCeti.exists_perimeter_interior_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top`);
+* {forward}`TauCeti.perimeter_le_euclideanHausdorffMeasure_frontier_inter`: in dimension $`n \ge 2`,
+  the sharp bound $`P(s; \Omega) \le H^{n-1}(\partial s \cap \Omega)` for every set $`s`, combining
+  the criterion with De Giorgi's representation $`P(s; \Omega) = H^{n-1}(\partial^* s)` of the
+  perimeter of a set of locally finite perimeter.
 
 The proof uses three further results, in more basic modules.
-`TauCeti.perimeter_diff_le_of_frontier_inter_subset`: if an open set `G` contains `∂s ∩ V`, then
-`P(s \ G; V) ≤ P(G; V)`. `TauCeti.exists_finset_ball_cover_sum_rpow_lt_of_isCompact`, in any
-metric space: a compact set `A` is covered by finitely many arbitrarily small open balls
-`B(xᵢ, ρᵢ)` with `∑ ρᵢ ^ d < c` for any `c > μH[d] A`. And
-`TauCeti.ae_eq_interior_of_hausdorffMeasure_frontier_inter_ne_top`: a set whose frontier has
-finite `μH[n - 1]` measure in `Ω` agrees almost everywhere in `Ω` with its interior.
+{name}`TauCeti.perimeter_diff_le_of_frontier_inter_subset`: if an open set $`G` contains
+$`\partial s \cap V`, then $`P(s \setminus G; V) \le P(G; V)`.
+{name}`TauCeti.exists_finset_ball_cover_sum_rpow_lt_of_isCompact`, in any metric space: a compact
+set $`A` is covered by finitely many arbitrarily small open balls $`B(x_i, \rho_i)` with
+$`\sum \rho_i^{d} < c` for any $`c > \mu H[d](A)`. And
+{name}`TauCeti.ae_eq_interior_of_hausdorffMeasure_frontier_inter_ne_top`: a set whose frontier has
+finite $`\mu H[n - 1]` measure in $`\Omega` agrees almost everywhere in $`\Omega` with its interior.
 
 ## Strategy
 
-When `Hⁿ⁻¹(∂s ∩ Ω)` is finite, the frontier is Lebesgue null in `Ω`, so `s` may be replaced by its
-interior. Fix an open set `V` with compact closure in `Ω`. Cover the compact set `∂s ∩ closure V`
-by finitely many open balls `B(xᵢ, ρᵢ)` of radii at most `δ` with `∑ ρᵢ ^ (n - 1) < c` for a
-chosen `c > μH[n - 1](∂s ∩ closure V)`, and let `G` be their union. The set `s \ G` is empty on
-`G` and on the exterior of `s`, and agrees with `Gᶜ` on the interior of `s`; these three open sets
-cover `V`.
-Hence `P(s \ G; V) ≤ P(G) ≤ ∑ n μ(B(0, 1)) ρᵢ ^ (n - 1)`. As `δ → 0` the volume of `G` tends to
-zero, so `s \ G → s` in measure, and lower semicontinuity of the perimeter bounds `P(s; V)`.
+When $`H^{n-1}(\partial s \cap \Omega)` is finite, the frontier is Lebesgue null in $`\Omega`, so
+$`s` may be replaced by its interior. Fix an open set $`V` with compact closure in $`\Omega`. Cover
+the compact set $`\partial s \cap \operatorname{closure}(V)` by finitely many open balls
+$`B(x_i, \rho_i)` of radii at most $`\delta` with $`\sum \rho_i^{n - 1} < c` for a chosen
+$`c > \mu H[n - 1](\partial s \cap \operatorname{closure}(V))`, and let $`G` be their union. The set
+$`s \setminus G` is empty on $`G` and on the exterior of $`s`, and agrees with $`G^c` on the
+interior of $`s`; these three open sets cover $`V`. Hence
+$`P(s \setminus G; V) \le P(G) \le \sum n\, \mu(B(0, 1))\, \rho_i^{n - 1}`. As $`\delta \to 0` the
+volume of $`G` tends to zero, so {forward_lean}`s \ G → s` in measure, and lower semicontinuity of
+the perimeter bounds $`P(s; V)`.
 
-The criterion stated with the essential boundary in place of the topological frontier, which
-Federer proves by slicing, is
-`TauCeti.exists_perimeter_ne_top_of_euclideanHausdorffMeasure_essentialBoundary_inter_ne_top`
-in `TauCeti.Analysis.BoundedVariation.Slicing.Criterion`.
+The criterion stated with the essential boundary in place of the topological frontier, which Federer
+proves by slicing, is
+{name (scope := "TauCeti.Analysis.BoundedVariation.Slicing.Criterion")}`TauCeti.exists_perimeter_ne_top_of_euclideanHausdorffMeasure_essentialBoundary_inter_ne_top`
+in {module -checked}`TauCeti.Analysis.BoundedVariation.Slicing.Criterion`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 4.5.11.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* H. Federer, _Geometric Measure Theory_, 4.5.11.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.11 (criterion for finite perimeter).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Proposition 3.62.
@@ -74,8 +82,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {s : Set E}
 
-/-- A finite union of open balls `ball p.1 p.2`, `p ∈ T`, has perimeter at most
-`n μ(B(0, 1)) ∑ p.2 ^ (n - 1)`. -/
+/-- A finite union of open balls $`\operatorname{ball}(p_1, p_2)`, $`p \in T`, has perimeter at most
+$`n\, \mu(B(0, 1)) \sum p_2^{n - 1}`. -/
 private lemma perimeter_biUnion_ball_le (T : Finset (E × ℝ)) (hT : ∀ p ∈ T, 0 < p.2) :
     perimeter μ ⊤ (⋃ p ∈ T, ball p.1 p.2) ≤ finrank ℝ E * μ (ball 0 1) *
       ∑ p ∈ T, ENNReal.ofReal p.2 ^ ((finrank ℝ E - 1 : ℕ) : ℝ) := by
@@ -90,8 +98,9 @@ private lemma perimeter_biUnion_ball_le (T : Finset (E × ℝ)) (hT : ∀ p ∈ 
       (add_le_add ?_ (ih fun p hp => hT p (Finset.mem_insert_of_mem hp)))
     rw [perimeter_ball ha0, ENNReal.rpow_natCast, ← ENNReal.ofReal_pow ha0.le, mul_right_comm]
 
-/-- The volume of a finite union of open balls `ball p.1 p.2`, `p ∈ T`, of radii in `(0, δ]` is at
-most `δ μ(B(0, 1)) ∑ p.2 ^ (n - 1)`, in positive dimension. -/
+/-- The volume of a finite union of open balls $`\operatorname{ball}(p_1, p_2)`, $`p \in T`, of
+radii in $`(0, \delta]` is at most $`\delta\, \mu(B(0, 1)) \sum p_2^{n - 1}`, in positive dimension.
+-/
 private lemma measure_biUnion_ball_le (hn : finrank ℝ E ≠ 0) (T : Finset (E × ℝ)) {δ : ℝ}
     (hT : ∀ p ∈ T, 0 < p.2 ∧ p.2 ≤ δ) :
     μ (⋃ p ∈ T, ball p.1 p.2) ≤ ENNReal.ofReal δ * μ (ball 0 1) *
@@ -107,8 +116,9 @@ private lemma measure_biUnion_ball_le (hn : finrank ℝ E ≠ 0) (T : Finset (E 
     _ ≤ ENNReal.ofReal p.2 ^ k * ENNReal.ofReal δ * μ (ball 0 1) := by gcongr
     _ = _ := by rw [hk, Nat.succ_sub_one, ENNReal.rpow_natCast]; ring
 
-/-- The perimeter in `V`, an open set with compact closure, is at most `n μ(B(0, 1)) c` whenever
-`c` exceeds the `(n - 1)`-dimensional Hausdorff measure of the frontier in `closure V`. -/
+/-- The perimeter in {lean}`V`, an open set with compact closure, is at most $`n \mu(B(0, 1)) c`
+whenever {lean}`c` exceeds the $`(n - 1)`-dimensional Hausdorff measure of the frontier in
+$`\operatorname{closure}(V)`. -/
 private lemma perimeter_le_mul_of_hausdorffMeasure_lt (hn : finrank ℝ E ≠ 0)
     (hs : MeasurableSet s) {V : Opens E} (hV : IsCompact (closure (V : Set E))) {c : ℝ≥0∞}
     (hc : c ≠ ∞) (hfc : μH[((finrank ℝ E - 1 : ℕ) : ℝ)] (frontier s ∩ closure V) < c) :
@@ -145,8 +155,8 @@ private lemma perimeter_le_mul_of_hausdorffMeasure_lt (hn : finrank ℝ E ≠ 0)
         obtain ⟨k, hk⟩ := hb.exists
         exact hk.trans (hper k)
 
-/-- The perimeter in an open set `V` with compact closure is at most
-`n μ(B(0, 1)) μH[n - 1](∂s ∩ closure V)`. -/
+/-- The perimeter in an open set {lean}`V` with compact closure is at most
+$`n\, \mu(B(0, 1))\, \mu H[n - 1](\partial s \cap \operatorname{closure}(V))`. -/
 private lemma perimeter_le_mul_hausdorffMeasure_frontier_inter_closure (hn : finrank ℝ E ≠ 0)
     (hs : MeasurableSet s) {V : Opens E} (hV : IsCompact (closure (V : Set E))) :
     perimeter μ V s ≤
@@ -166,10 +176,11 @@ private lemma perimeter_le_mul_hausdorffMeasure_frontier_inter_closure (hn : fin
   refine ge_of_tendsto' hlim fun k => perimeter_le_mul_of_hausdorffMeasure_lt hn hs hV
     (ENNReal.add_ne_top.2 ⟨hM, by simp⟩) (ENNReal.lt_add_right hM (by simp))
 
-/-- **Perimeter bound by the Hausdorff measure of the frontier.** For an additive Haar measure `μ`
-on a space of dimension `n`, every set `s` (measurable or not) and every open set `Ω`,
-`P(s; Ω) ≤ n μ(B(0, 1)) μH[n - 1](∂s ∩ Ω)`. In particular a set whose frontier has finite
-`(n - 1)`-dimensional Hausdorff measure in `Ω` has finite perimeter in `Ω`. -/
+/-- *Perimeter bound by the Hausdorff measure of the frontier.* For an additive Haar measure
+{lean}`μ` on a space of dimension $`n`, every set {lean}`s` (measurable or not) and every open set
+{lean}`Ω`, $`P(s; \Omega) \le n\, \mu(B(0, 1))\, \mu H[n - 1](\partial s \cap \Omega)`. In
+particular a set whose frontier has finite $`(n - 1)`-dimensional Hausdorff measure in {lean}`Ω` has
+finite perimeter in {lean}`Ω`. -/
 theorem perimeter_le_mul_hausdorffMeasure_frontier_inter (μ : Measure E) [μ.IsAddHaarMeasure]
     (Ω : Opens E) (s : Set E) :
     perimeter μ Ω s ≤
@@ -197,10 +208,11 @@ theorem perimeter_le_mul_hausdorffMeasure_frontier_inter (μ : Measure E) [μ.Is
   gcongr
   exact measure_mono (inter_subset_inter frontier_interior_subset hVΩ)
 
-/-- **Federer's finite-perimeter criterion for the topological frontier.** If the frontier of `s`
-has locally finite `(n - 1)`-dimensional Hausdorff measure in `Ω`, that is `Hⁿ⁻¹(∂s ∩ K) < ∞`
-for every compact `K ⊆ Ω`, then `s` has locally finite perimeter in `Ω`: every compact subset of
-`Ω` has an open neighborhood `U` with `P(s; U) < ∞`. No measurability of `s` is assumed. -/
+/-- *Federer's finite-perimeter criterion for the topological frontier.* If the frontier of
+{lean}`s` has locally finite $`(n - 1)`-dimensional Hausdorff measure in {lean}`Ω`, that is
+$`H^{n-1}(\partial s \cap K) < \infty` for every compact $`K \subseteq \Omega`, then {lean}`s` has
+locally finite perimeter in {lean}`Ω`: every compact subset of {lean}`Ω` has an open neighborhood
+$`U` with $`P(s; U) < \infty`. No measurability of {lean}`s` is assumed. -/
 theorem exists_perimeter_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top
     (h : ∀ K, IsCompact K → K ⊆ Ω → μHE[finrank ℝ E - 1] (frontier s ∩ K) ≠ ∞) {K : Set E}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -213,8 +225,8 @@ theorem exists_perimeter_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_t
       (lt_top_iff_ne_top.2 (h _ hV hVΩ))).ne ?_)
   exact measure_mono (inter_subset_inter_right _ subset_closure)
 
-/-- Under the hypothesis of Federer's criterion, the interior of `s` also has locally finite
-perimeter in `Ω`, since its frontier lies in that of `s`. -/
+/-- Under the hypothesis of Federer's criterion, the interior of {lean}`s` also has locally finite
+perimeter in {lean}`Ω`, since its frontier lies in that of {lean}`s`. -/
 theorem exists_perimeter_interior_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top
     (h : ∀ K, IsCompact K → K ⊆ Ω → μHE[finrank ℝ E - 1] (frontier s ∩ K) ≠ ∞) {K : Set E}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
@@ -223,8 +235,9 @@ theorem exists_perimeter_interior_ne_top_of_euclideanHausdorffMeasure_frontier_i
     (fun L hL hLΩ => ne_top_of_le_ne_top (h L hL hLΩ)
       (measure_mono (inter_subset_inter_left _ frontier_interior_subset))) hK hKΩ
 
-/-- **The perimeter is at most the Hausdorff measure of the frontier.** In dimension `n ≥ 2`,
-every set `s`, measurable or not, has `P(s; Ω) ≤ Hⁿ⁻¹(∂s ∩ Ω)` in every open set `Ω`. -/
+/-- *The perimeter is at most the Hausdorff measure of the frontier.* In dimension $`n \ge 2`, every
+set {lean}`s`, measurable or not, has $`P(s; \Omega) \le H^{n-1}(\partial s \cap \Omega)` in every
+open set {lean}`Ω`. -/
 theorem perimeter_le_euclideanHausdorffMeasure_frontier_inter (hn : 2 ≤ finrank ℝ E)
     (Ω : Opens E) (s : Set E) :
     perimeter volume Ω s ≤ μHE[finrank ℝ E - 1] (frontier s ∩ Ω) := by
@@ -246,8 +259,9 @@ theorem perimeter_le_euclideanHausdorffMeasure_frontier_inter (hn : 2 ≤ finran
   exact measure_mono (subset_inter (reducedBoundary_subset_frontier.trans frontier_interior_subset)
     reducedBoundary_subset)
 
-/-- **The perimeter is at most the Hausdorff measure of the frontier, in the whole space.** In
-dimension `n ≥ 2`, every set `s`, measurable or not, has `P(s) ≤ Hⁿ⁻¹(∂s)`. -/
+/-- *The perimeter is at most the Hausdorff measure of the frontier, in the whole space.* In
+dimension $`n \ge 2`, every set {lean}`s`, measurable or not, has $`P(s) \le H^{n-1}(\partial s)`.
+-/
 theorem perimeter_le_euclideanHausdorffMeasure_frontier (hn : 2 ≤ finrank ℝ E) (s : Set E) :
     perimeter volume ⊤ s ≤ μHE[finrank ℝ E - 1] (frontier s) := by
   simpa using perimeter_le_euclideanHausdorffMeasure_frontier_inter hn ⊤ s

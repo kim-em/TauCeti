@@ -21,67 +21,77 @@ import TauCeti.Analysis.Asymptotics.Sum.EulerMaclaurin
 import TauCeti.Analysis.MellinTransform.UpperTail
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic expansion of the power sums
 
-For complex `α ≠ -1`, the power sums `∑_{j=1}^{n-1} j^α` have the expansion (DLMF 2.10.7)
+For complex $`\alpha \ne -1`, the power sums $`\sum_{j=1}^{n-1} j^{\alpha}` have the expansion (DLMF
+2.10.7)
 
-`∑_{j=1}^{n-1} j^α ∼ ζ(-α) + n^(α+1)/(α+1) · ∑_{s ≥ 0} C(α+1, s) Bₛ n^(-s)` as `n → ∞`,
+$`\sum_{j=1}^{n-1} j^{\alpha} \sim \zeta(-\alpha) + n^{\alpha+1}/(\alpha+1) \cdot \sum_{s \ge 0} C(\alpha+1, s) B_s n^{-s}`
+as $`n \to \infty`,
 
-where `ζ` is the Riemann zeta function, `C(α+1, s)` is the generalized binomial coefficient
-`Ring.choose (α + 1) s` and `Bₛ = bernoulli s` (with `B₁ = -1/2`). The expansion is with respect
-to the scale `n^(α+1-s)` together with the constant term `ζ(-α)`: after subtracting `ζ(-α)`, the
-difference is an asymptotic expansion in the scale `n^(α+1-s)` in the sense of
-`Asymptotics.HasAsymptoticExpansion`. For `Re α < -1` the constant `ζ(-α)` is the sum of the
-series, and the expansion describes its tail; for `Re α > -1` the sums diverge and `ζ(-α)` is the
-value of the analytic continuation of `ζ`.
+where $`\zeta` is the Riemann zeta function, $`C(\alpha+1, s)` is the generalized binomial
+coefficient {forward_lean}`Ring.choose ((α : ℂ) + 1) s` and {forward_lean}`Bₛ = bernoulli s`
+(with $`B_1 = -1/2`). The expansion is with respect to the scale $`n^{\alpha+1-s}` together with
+the constant term
+$`\zeta(-\alpha)`: after subtracting $`\zeta(-\alpha)`, the difference is an asymptotic expansion in
+the scale $`n^{\alpha+1-s}` in the sense of {name}`Asymptotics.HasAsymptoticExpansion`. For
+$`\operatorname{Re} \alpha < -1` the constant $`\zeta(-\alpha)` is the sum of the series, and the
+expansion describes its tail; for $`\operatorname{Re} \alpha > -1` the sums diverge and
+$`\zeta(-\alpha)` is the value of the analytic continuation of $`\zeta`.
 
-For real `α` the expansion has an enclosed remainder: truncated after the term `s = 2m - 1`,
-where `α ≤ 2m - 1`, the remainder has the sign of the first neglected term `s = 2m` and is at most
-that term in absolute value.
+For real $`\alpha` the expansion has an enclosed remainder: truncated after the term $`s = 2m - 1`,
+where $`\alpha \le 2m - 1`, the remainder has the sign of the first neglected term $`s = 2m` and is
+at most that term in absolute value.
 
 ## Main results
 
-* `TauCeti.sum_Ico_cpow_eq_riemannZeta_add`: for `n ≥ 1`, `k ≥ 1` and `α ≠ -1` with
-  `Re α < k - 1`, the exact identity
-  `∑_{j=1}^{n-1} j^α = ζ(-α) + ∑_{s=0}^k C(α+1, s) Bₛ/(α+1) · n^(α+1-s)
-    + (-1)^k C(α, k) ∫_n^∞ Bₖ({x}) x^(α-k) dx`,
-  with `Bₖ({x}) = bernoulliFun k (Int.fract x)` the periodic Bernoulli function.
-* `TauCeti.integrableOn_Ioi_bernoulliFun_fract_mul_cpow` and
-  `TauCeti.norm_integral_bernoulliFun_fract_mul_cpow_le`: the remainder integral converges
-  absolutely and is at most `M n^(Re α + 1 - k) / (k - 1 - Re α)` in norm when `|Bₖ| ≤ M` on
-  `[0, 1]`.
-* `TauCeti.hasAsymptoticExpansion_sum_Ico_cpow_sub_riemannZeta`: the expansion, as
-  `Asymptotics.HasAsymptoticExpansion` of `∑_{j=1}^{n-1} j^α - ζ(-α)` in the scale `n^(α+1-s)`
-  with coefficients `C(α+1, s) Bₛ / (α+1)`, together with
-  `TauCeti.isAsymptoticScale_natCast_cpow_sub`, the scale property.
-* `TauCeti.exists_mem_Icc_sum_Ico_cpow_eq`: for real `α ≠ -1` and `α ≤ 2m - 1`, the truncation
-  after the term `s = 2m - 1` leaves `θ` times the term `s = 2m`, with `θ ∈ [0, 1]`.
+* {forward}`TauCeti.sum_Ico_cpow_eq_riemannZeta_add`: for $`n \ge 1`, $`k \ge 1` and
+  $`\alpha \ne -1` with $`\operatorname{Re} \alpha < k - 1`, the exact identity
+  $`\sum_{j=1}^{n-1} j^{\alpha} = \zeta(-\alpha) + \sum_{s=0}^k C(\alpha+1, s) B_s/(\alpha+1) \cdot n^{\alpha+1-s} + (-1)^k C(\alpha, k) \int_n^\infty B_k(\{x\}) x^{\alpha-k} \, dx`,
+  with $`B_k(\{x\})`, that is {forward_lean}`bernoulliFun k (Int.fract (x : ℝ))` the periodic
+  Bernoulli function.
+* {forward}`TauCeti.integrableOn_Ioi_bernoulliFun_fract_mul_cpow` and
+  {forward}`TauCeti.norm_integral_bernoulliFun_fract_mul_cpow_le`: the remainder integral converges
+  absolutely and is at most
+  $`M n^{\operatorname{Re} \alpha + 1 - k} / (k - 1 - \operatorname{Re} \alpha)` in norm when
+  $`|B_k| \le M` on $`[0, 1]`.
+* {forward}`TauCeti.hasAsymptoticExpansion_sum_Ico_cpow_sub_riemannZeta`: the expansion, as
+  {name}`Asymptotics.HasAsymptoticExpansion` of $`\sum_{j=1}^{n-1} j^{\alpha} - \zeta(-\alpha)` in
+  the scale $`n^{\alpha+1-s}` with coefficients $`C(\alpha+1, s) B_s / (\alpha+1)`, together with
+  {forward}`TauCeti.isAsymptoticScale_natCast_cpow_sub`, the scale property.
+* {forward}`TauCeti.exists_mem_Icc_sum_Ico_cpow_eq`: for real $`\alpha \ne -1` and
+  $`\alpha \le 2m - 1`, the truncation after the term $`s = 2m - 1` leaves $`\theta` times the term
+  $`s = 2m`, with $`\theta \in [0, 1]`.
 
 ## Implementation notes
 
-The Euler–Maclaurin formula of order `k` (`TauCeti.sum_Icc_eq_eulerMaclaurin_of_hasDerivAt`)
-applied to `x ↦ x^α` on `[n, N]`, whose derivatives are `i! C(α, i) x^(α-i)`
-(`TauCeti.hasDerivAt_factorial_mul_choose_mul_cpow`), gives the identity
-with `∑_{j=n}^{N-1}` in place of `ζ(-α) - ∑_{j=1}^{n-1}`. For `Re α < -1` letting `N → ∞` gives
-the identity, the sums tending to `ζ(-α)`. Both sides are holomorphic in `α` on `Re α < k - 1`
-once the pole of `ζ(-α)` at `α = -1` is cancelled against that of `n^(α+1)/(α+1)`, so the identity
-theorem extends it; the coefficients `C(α, k)` are entire in `α` by
-`TauCeti.differentiable_ringChoose`. The remainder integral is `O(n^(Re α + 1 - k))`, which gives
-the expansion.
+The Euler–Maclaurin formula of order $`k` ({name}`TauCeti.sum_Icc_eq_eulerMaclaurin_of_hasDerivAt`)
+applied to $`x \mapsto x^{\alpha}` on $`[n, N]`, whose derivatives are
+$`i! C(\alpha, i) x^{\alpha-i}` ({name}`TauCeti.hasDerivAt_factorial_mul_choose_mul_cpow`), gives
+the identity with $`\sum_{j=n}^{N-1}` in place of $`\zeta(-\alpha) - \sum_{j=1}^{n-1}`. For
+$`\operatorname{Re} \alpha < -1` letting $`N \to \infty` gives the identity, the sums tending to
+$`\zeta(-\alpha)`. Both sides are holomorphic in $`\alpha` on $`\operatorname{Re} \alpha < k - 1`
+once the pole of $`\zeta(-\alpha)` at $`\alpha = -1` is cancelled against that of
+$`n^{\alpha+1}/(\alpha+1)`, so the identity theorem extends it; the coefficients $`C(\alpha, k)` are
+entire in $`\alpha` by {name}`TauCeti.differentiable_ringChoose`. The remainder integral is
+$`O(n^{\operatorname{Re} \alpha + 1 - k})`, which gives the expansion.
 
-For the enclosure, the remainders after the terms up to `s = 2m - 1` and up to `s = 2m + 1` are
-`C(α, 2m) ∫_n^∞ (B_{2m}({x}) - B_{2m}) x^(α-2m) dx` and its analogue for `m + 1`. The integrands
-have the constant signs `(-1)^m` and `(-1)^(m+1)` by
-`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`, while `C(α, 2m + 2)` is `C(α, 2m)`
-times a positive factor; so the two remainders lie on opposite sides of `0` and differ by the term
-`s = 2m` (the term `s = 2m + 1` vanishes), which encloses the first of them.
+For the enclosure, the remainders after the terms up to $`s = 2m - 1` and up to $`s = 2m + 1` are
+$`C(\alpha, 2m) \int_n^\infty (B_{2m}(\{x\}) - B_{2m}) x^{\alpha-2m} \, dx` and its analogue for
+$`m + 1`. The integrands have the constant signs $`(-1)^m` and $`(-1)^{m+1}` by
+{name}`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`, while $`C(\alpha, 2m + 2)` is
+$`C(\alpha, 2m)` times a positive factor; so the two remainders lie on opposite sides of $`0` and
+differ by the term $`s = 2m` (the term $`s = 2m + 1` vanishes), which encloses the first of them.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.10(i), formula 2.10.7.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §§1–4.
+* NIST _Digital Library of Mathematical Functions_, §2.10(i), formula 2.10.7.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §§1–4.
 -/
 
 public section
@@ -93,14 +103,16 @@ namespace TauCeti
 
 /-! ### Preliminaries -/
 
-/-- The kernel `x^(α - k)` of the remainder written as `x^(-(s + 1))` with `s = k - 1 - α`. -/
+/-- The kernel $`x^{\alpha - k}` of the remainder written as $`x^{-(s + 1)}` with
+$`s = k - 1 - \alpha`. -/
 private theorem cpow_sub_natCast_eq (α : ℂ) (k : ℕ) (x : ℝ) :
     (x : ℂ) ^ (α - k) = (x : ℂ) ^ (-(((k : ℂ) - 1 - α) + 1)) := by
   congr 1
   ring
 
-/-- For `Re α < k - 1` and `c > 0`, the remainder integrand `Bₖ({x}) x^(α - k)` is integrable on
-`(c, ∞)`, where `Bₖ({x})` is the periodic Bernoulli function. -/
+/-- For $`\operatorname{Re} \alpha < k - 1` and $`c > 0`, the remainder integrand
+$`B_k(\{x\}) x^{\alpha - k}` is integrable on $`(c, \infty)`, where $`B_k(\{x\})` is the periodic
+Bernoulli function. -/
 theorem integrableOn_Ioi_bernoulliFun_fract_mul_cpow {k : ℕ} {α : ℂ} (hα : α.re < k - 1)
     {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun x : ℝ => (bernoulliFun k (Int.fract x) : ℂ) * (x : ℂ) ^ (α - k))
@@ -112,8 +124,10 @@ theorem integrableOn_Ioi_bernoulliFun_fract_mul_cpow {k : ℕ} {α : ℂ} (hα :
       measurable_fract).aestronglyMeasurable (fun x _ => by simpa using hM x)
     (by simp; linarith)
 
-/-- For `c > 0` and `Re α < k - 1`, the remainder integral `∫_c^∞ Bₖ({x}) x^(α - k) dx` is at
-most `M c^(Re α + 1 - k) / (k - 1 - Re α)` in norm, where `|Bₖ({x})| ≤ M`. -/
+/-- For $`c > 0` and $`\operatorname{Re} \alpha < k - 1`, the remainder integral
+$`\int_c^\infty B_k(\{x\}) x^{\alpha - k} \, dx` is at most
+$`M c^{\operatorname{Re} \alpha + 1 - k} / (k - 1 - \operatorname{Re} \alpha)` in norm, where
+$`|B_k(\{x\})| \le M`. -/
 theorem norm_integral_bernoulliFun_fract_mul_cpow_le {k : ℕ} {α : ℂ} (hα : α.re < k - 1)
     {M : ℝ} (hM : ∀ x : ℝ, ‖bernoulliFun k (Int.fract x)‖ ≤ M) {c : ℝ} (hc : 0 < c) :
     ‖∫ x in Set.Ioi c, (bernoulliFun k (Int.fract x) : ℂ) * (x : ℂ) ^ (α - k)‖ ≤
@@ -127,16 +141,18 @@ theorem norm_integral_bernoulliFun_fract_mul_cpow_le {k : ℕ} {α : ℂ} (hα :
   simp only [sub_re, natCast_re, one_re]
   ring
 
-/-! ### The identity for `Re α < -1` -/
+/-! ### The identity for $`\operatorname{Re} \alpha < -1` -/
 
-/-- The terms of the expansion of `∑_{j=1}^{n-1} j^α` up to order `k` at the point `x`, without
-the constant term: `x^(α+1)/(α+1) + ∑_{s=1}^k C(α, s-1) Bₛ/s · x^(α+1-s)`. -/
+/-- The terms of the expansion of $`\sum_{j=1}^{n-1} j^{\alpha}` up to order {lean}`k` at the point
+{lean}`x`, without the constant term:
+$`x^{\alpha+1}/(\alpha+1) + \sum_{s=1}^k C(\alpha, s-1) B_s/s \cdot x^{\alpha+1-s}`. -/
 private noncomputable def powerSumPart (α : ℂ) (k : ℕ) (x : ℂ) : ℂ :=
   x ^ (α + 1) / (α + 1) + ∑ s ∈ Icc 1 k, x ^ (α + 1 - s) * (Ring.choose α (s - 1) * bernoulli s / s)
 
-/-- The Euler–Maclaurin term of order `s ≥ 1` for `x ↦ x^α` between `y` and `x`:
-`Bₛ/s! · ((s-1)! C(α, s-1) x^(α-(s-1)) - (s-1)! C(α, s-1) y^(α-(s-1)))` is the difference of the
-terms `C(α, s-1) Bₛ/s · x^(α+1-s)` of `powerSumPart`. -/
+/-- The Euler–Maclaurin term of order $`s \ge 1` for $`x \mapsto x^{\alpha}` between {lean}`y` and
+{lean}`x`:
+$`B_s/s! \cdot ((s-1)! C(\alpha, s-1) x^{\alpha-(s-1)} - (s-1)! C(\alpha, s-1) y^{\alpha-(s-1)})` is
+the difference of the terms $`C(\alpha, s-1) B_s/s \cdot x^{\alpha+1-s}` of {name}`powerSumPart`. -/
 private theorem bernoulli_div_factorial_mul_sub_eq (α : ℂ) {s : ℕ} (hs : 1 ≤ s) (x y : ℂ) :
     ((bernoulli s / s ! : ℝ) : ℂ) * (((s - 1)! : ℂ) * Ring.choose α (s - 1) *
         x ^ (α - ((s - 1 : ℕ) : ℂ)) - ((s - 1)! : ℂ) * Ring.choose α (s - 1) *
@@ -153,9 +169,9 @@ private theorem bernoulli_div_factorial_mul_sub_eq (α : ℂ) {s : ℕ} (hs : 1 
   rw [hfac]
   field_simp
 
-/-- The Euler–Maclaurin formula for `x ↦ x^α` on `[n, N]`:
-`∑_{j=n}^{N-1} j^α = P(N) - P(n) - (-1)^k C(α, k) ∫_n^N Bₖ({x}) x^(α-k) dx`, where `P` is
-`powerSumPart α k`. -/
+/-- The Euler–Maclaurin formula for $`x \mapsto x^{\alpha}` on $`[n, N]`:
+$`\sum_{j=n}^{N-1} j^{\alpha} = P(N) - P(n) - (-1)^k C(\alpha, k) \int_n^N B_k(\{x\}) x^{\alpha-k} \, dx`,
+where $`P` is {lean}`powerSumPart α k`. -/
 private theorem sum_Ico_cpow_eq_powerSumPart_sub {α : ℂ} (hα : α ≠ -1) {k : ℕ} (hk : 1 ≤ k)
     {n N : ℕ} (hn : 1 ≤ n) (hnN : n ≤ N) :
     ∑ j ∈ Ico n N, (j : ℂ) ^ α = powerSumPart α k N - powerSumPart α k n -
@@ -204,8 +220,10 @@ private theorem sum_Ico_cpow_eq_powerSumPart_sub {α : ℂ} (hα : α ≠ -1) {k
   field_simp at hEM ⊢
   linear_combination hEM
 
-/-- For `Re α < -1`, letting `N → ∞` in `sum_Ico_cpow_eq_powerSumPart_sub` gives
-`∑_{j=1}^{n-1} j^α = ζ(-α) + P(n) + (-1)^k C(α, k) ∫_n^∞ Bₖ({x}) x^(α-k) dx`. -/
+/-- For $`\operatorname{Re} \alpha < -1`, letting $`N \to \infty` in
+{name}`sum_Ico_cpow_eq_powerSumPart_sub` gives
+$`\sum_{j=1}^{n-1} j^{\alpha} = \zeta(-\alpha) + P(n) + (-1)^k C(\alpha, k) \int_n^\infty B_k(\{x\}) x^{\alpha-k} \, dx`.
+-/
 private theorem sum_Ico_cpow_eq_of_re_lt {α : ℂ} (hα : α.re < -1) {k : ℕ} (hk : 1 ≤ k) {n : ℕ}
     (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, (j : ℂ) ^ α = riemannZeta (-α) + powerSumPart α k n +
@@ -246,10 +264,12 @@ private theorem sum_Ico_cpow_eq_of_re_lt {α : ℂ} (hα : α.re < -1) {k : ℕ}
   rw [← sum_Ico_consecutive _ hn hN, sum_Ico_cpow_eq_powerSumPart_sub hα1 hk hn hN]
   ring
 
-/-! ### Continuation to `Re α < k - 1` -/
+/-! ### Continuation to $`\operatorname{Re} \alpha < k - 1` -/
 
-/-- Away from `α = -1`, `ζ₀(-α) + (n^(α+1) - 1)/(α+1) = ζ(-α) + n^(α+1)/(α+1)`, where `ζ₀` is the
-entire function `riemannZeta₀` and the quotient is written as a `dslope`, which is entire. -/
+/-- Away from $`\alpha = -1`,
+$`\zeta_0(-\alpha) + (n^{\alpha+1} - 1)/(\alpha+1) = \zeta(-\alpha) + n^{\alpha+1}/(\alpha+1)`,
+where $`\zeta_0` is the entire function {name}`riemannZeta₀` and the quotient is written as a
+{name}`dslope`, which is entire. -/
 private theorem riemannZeta₀_add_dslope {α : ℂ} (hα : α ≠ -1) (n : ℕ) :
     riemannZeta₀ (-α) + dslope (fun β : ℂ => (n : ℂ) ^ β) 0 (α + 1) =
       riemannZeta (-α) + (n : ℂ) ^ (α + 1) / (α + 1) := by
@@ -260,7 +280,8 @@ private theorem riemannZeta₀_add_dslope {α : ℂ} (hα : α ≠ -1) (n : ℕ)
   field_simp
   ring
 
-/-- The remainder integral `∫_n^∞ Bₖ({x}) x^(α-k) dx` is holomorphic in `α` on `Re α < k - 1`. -/
+/-- The remainder integral $`\int_n^\infty B_k(\{x\}) x^{\alpha-k} \, dx` is holomorphic in
+$`\alpha` on $`\operatorname{Re} \alpha < k - 1`. -/
 private theorem differentiableOn_integral_bernoulliFun_fract_mul_cpow (k : ℕ) {c : ℝ}
     (hc : 0 < c) :
     DifferentiableOn ℂ (fun α : ℂ => ∫ x in Set.Ioi c,
@@ -278,9 +299,9 @@ private theorem differentiableOn_integral_bernoulliFun_fract_mul_cpow (k : ℕ) 
     (by fun_prop : Differentiable ℂ fun α : ℂ => (k : ℂ) - 1 - α).differentiableOn hmaps
   simpa only [Function.comp_def, ← cpow_sub_natCast_eq] using h
 
-/-- For `n ≥ 1`, `k ≥ 1` and `α ≠ -1` with `Re α < k - 1`,
-`∑_{j=1}^{n-1} j^α = ζ(-α) + n^(α+1)/(α+1) + ∑_{s=1}^k C(α, s-1) Bₛ/s · n^(α+1-s)
-  + (-1)^k C(α, k) ∫_n^∞ Bₖ({x}) x^(α-k) dx`, by the identity theorem from `Re α < -1`. -/
+/-- For $`n \ge 1`, $`k \ge 1` and $`\alpha \ne -1` with $`\operatorname{Re} \alpha < k - 1`,
+$`\sum_{j=1}^{n-1} j^{\alpha} = \zeta(-\alpha) + n^{\alpha+1}/(\alpha+1) + \sum_{s=1}^k C(\alpha, s-1) B_s/s \cdot n^{\alpha+1-s} + (-1)^k C(\alpha, k) \int_n^\infty B_k(\{x\}) x^{\alpha-k} \, dx`,
+by the identity theorem from $`\operatorname{Re} \alpha < -1`. -/
 private theorem sum_Ico_cpow_eq_powerSumPart {α : ℂ} (hα : α ≠ -1) {k : ℕ} (hk : 1 ≤ k)
     (hαk : α.re < k - 1) {n : ℕ} (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, (j : ℂ) ^ α = riemannZeta (-α) + powerSumPart α k n +
@@ -332,8 +353,8 @@ private theorem sum_Ico_cpow_eq_powerSumPart {α : ℂ} (hα : α ≠ -1) {k : �
   rw [hFeq hα, Pi.zero_apply, sub_eq_zero] at h
   exact h
 
-/-- For `s ≥ 1` and `α ≠ -1`, `C(α+1, s) b / (α+1) = C(α, s-1) b / s`, by the absorption identity
-`s C(α+1, s) = (α+1) C(α, s-1)`. -/
+/-- For $`s \ge 1` and $`\alpha \ne -1`, $`C(\alpha+1, s) b / (\alpha+1) = C(\alpha, s-1) b / s`, by
+the absorption identity $`s C(\alpha+1, s) = (\alpha+1) C(\alpha, s-1)`. -/
 private theorem choose_add_one_mul_div {α : ℂ} (hα : α ≠ -1) {s : ℕ} (hs : 1 ≤ s) (b : ℂ) :
     Ring.choose (α + 1) s * b / (α + 1) = Ring.choose α (s - 1) * b / s := by
   obtain ⟨t, rfl⟩ : ∃ t, s = t + 1 := ⟨s - 1, by omega⟩
@@ -352,13 +373,13 @@ private theorem choose_add_one_mul_div {α : ℂ} (hα : α ≠ -1) {s : ℕ} (h
 
 /-! ### The expansion -/
 
-/-- **The power sums by the Euler–Maclaurin formula** (DLMF 2.10.7 with an exact remainder). For
-`n ≥ 1`, `k ≥ 1` and `α ≠ -1` with `Re α < k - 1`,
-`∑_{j=1}^{n-1} j^α = ζ(-α) + ∑_{s=0}^k C(α+1, s) Bₛ/(α+1) · n^(α+1-s)
-  + (-1)^k C(α, k) ∫_n^∞ Bₖ({x}) x^(α-k) dx`,
-where `C(α+1, s) = Ring.choose (α + 1) s`, `Bₛ = bernoulli s` and `Bₖ({x})` is the periodic
-Bernoulli function. The integral converges absolutely
-(`TauCeti.integrableOn_Ioi_bernoulliFun_fract_mul_cpow`). -/
+/-- *The power sums by the Euler–Maclaurin formula* (DLMF 2.10.7 with an exact remainder). For
+$`n \ge 1`, $`k \ge 1` and $`\alpha \ne -1` with $`\operatorname{Re} \alpha < k - 1`,
+$`\sum_{j=1}^{n-1} j^{\alpha} = \zeta(-\alpha) + \sum_{s=0}^k C(\alpha+1, s) B_s/(\alpha+1) \cdot n^{\alpha+1-s} + (-1)^k C(\alpha, k) \int_n^\infty B_k(\{x\}) x^{\alpha-k} \, dx`,
+where $`C(\alpha+1, s)` is {forward_lean}`Ring.choose ((α : ℂ) + 1) s`,
+{forward_lean}`Bₛ = bernoulli s` and $`B_k(\{x\})` is the periodic Bernoulli
+function. The integral converges absolutely
+({name}`TauCeti.integrableOn_Ioi_bernoulliFun_fract_mul_cpow`). -/
 theorem sum_Ico_cpow_eq_riemannZeta_add {α : ℂ} (hα : α ≠ -1) {k : ℕ} (hk : 1 ≤ k)
     (hαk : α.re < k - 1) {n : ℕ} (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, (j : ℂ) ^ α = riemannZeta (-α) +
@@ -374,7 +395,8 @@ theorem sum_Ico_cpow_eq_riemannZeta_add {α : ℂ} (hα : α ≠ -1) {k : ℕ} (
     sum_eq_sum_Ico_succ_bot (by omega), Finset.Ico_add_one_right_eq_Icc, hsum]
   simp [div_eq_mul_inv]
 
-/-- The functions `n^(β - s)`, `s ∈ ℕ`, form an asymptotic scale as `n → ∞` along `ℕ`. -/
+/-- The functions $`n^{\beta - s}`, $`s \in \mathbb{N}`, form an asymptotic scale as $`n \to \infty`
+along $`\mathbb{N}`. -/
 theorem isAsymptoticScale_natCast_cpow_sub (β : ℂ) :
     IsAsymptoticScale atTop (fun s (n : ℕ) => (n : ℂ) ^ (β - s)) := by
   refine ((isAsymptoticScale_pow (l := (atTop : Filter ℕ)) (w := fun n : ℕ => (n : ℂ)⁻¹)
@@ -383,9 +405,11 @@ theorem isAsymptoticScale_natCast_cpow_sub (β : ℂ) :
   have hn0 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   rw [cpow_sub _ _ hn0, cpow_natCast, inv_pow, div_eq_mul_inv]
 
-/-- **The asymptotic expansion of the power sums** (DLMF 2.10.7). For `α ≠ -1`, as `n → ∞`,
-`∑_{j=1}^{n-1} j^α - ζ(-α) ∼ n^(α+1)/(α+1) · ∑_{s ≥ 0} C(α+1, s) Bₛ n^(-s)`
-in the scale `n^(α+1-s)`, where `C(α+1, s) = Ring.choose (α + 1) s` and `Bₛ = bernoulli s`. -/
+/-- *The asymptotic expansion of the power sums* (DLMF 2.10.7). For $`\alpha \ne -1`, as
+$`n \to \infty`,
+$`\sum_{j=1}^{n-1} j^{\alpha} - \zeta(-\alpha) \sim n^{\alpha+1}/(\alpha+1) \cdot \sum_{s \ge 0} C(\alpha+1, s) B_s n^{-s}`
+in the scale $`n^{\alpha+1-s}`, where $`C(\alpha+1, s)` is
+{forward_lean}`Ring.choose ((α : ℂ) + 1) s` and {forward_lean}`Bₛ = bernoulli s`. -/
 theorem hasAsymptoticExpansion_sum_Ico_cpow_sub_riemannZeta {α : ℂ} (hα : α ≠ -1) :
     HasAsymptoticExpansion atTop (fun s (n : ℕ) => (n : ℂ) ^ (α + 1 - s))
       (fun s => Ring.choose (α + 1) s * bernoulli s / (α + 1))
@@ -426,10 +450,11 @@ theorem hasAsymptoticExpansion_sum_Ico_cpow_sub_riemannZeta {α : ℂ} (hα : α
   simp only [smul_eq_mul]
   ring
 
-/-! ### The enclosure of the remainder for real `α` -/
+/-! ### The enclosure of the remainder for real $`\alpha` -/
 
-/-- For `p ≥ 1` and `Re α < 2p - 1`, the remainder after the terms `s < 2p` of the expansion is
-`C(α, 2p) ∫_n^∞ (B_{2p}({x}) - B_{2p}) x^(α - 2p) dx`. -/
+/-- For $`p \ge 1` and $`\operatorname{Re} \alpha < 2p - 1`, the remainder after the terms $`s < 2p`
+of the expansion is $`C(\alpha, 2p) \int_n^\infty (B_{2p}(\{x\}) - B_{2p}) x^{\alpha - 2p} \, dx`.
+-/
 private theorem sum_Ico_cpow_sub_eq_integral {α : ℂ} (hα : α ≠ -1) {p : ℕ} (hp : 1 ≤ p)
     (hαp : α.re < 2 * p - 1) {n : ℕ} (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, (j : ℂ) ^ α - riemannZeta (-α) -
@@ -478,7 +503,8 @@ private theorem sum_Ico_cpow_sub_eq_integral {α : ℂ} (hα : α ≠ -1) {p : �
   field_simp
   linear_combination -(bernoulli (2 * p) : ℂ) * (n : ℂ) ^ (α - (2 * p : ℕ) + 1) * hrec
 
-/-- The remainder integral `∫_c^∞ (B_{2p}({x}) - B_{2p}) x^β dx` has the sign `(-1)^p`. -/
+/-- The remainder integral $`\int_c^\infty (B_{2p}(\{x\}) - B_{2p}) x^{\beta} \, dx` has the sign
+$`(-1)^p`. -/
 private theorem neg_one_pow_mul_integral_bernoulliFun_sub_nonneg (p : ℕ) (β : ℝ) {c : ℝ}
     (hc : 0 < c) :
     0 ≤ (-1) ^ p * ∫ x in Set.Ioi c,
@@ -492,8 +518,9 @@ private theorem neg_one_pow_mul_integral_bernoulliFun_sub_nonneg (p : ℕ) (β :
   convert h using 1
   ring
 
-/-- For real `α` and `x > 0`, the complex remainder integral of `sum_Ico_cpow_sub_eq_integral` is
-the real integral `∫_n^∞ (B_{2p}({x}) - B_{2p}) x^(α - 2p) dx`. -/
+/-- For real {lean}`α` and $`x > 0`, the complex remainder integral of
+{name}`sum_Ico_cpow_sub_eq_integral` is the real integral
+$`\int_n^\infty (B_{2p}(\{x\}) - B_{2p}) x^{\alpha - 2p} \, dx`. -/
 private theorem integral_ofReal_bernoulliFun_sub_mul_cpow (α : ℝ) (p : ℕ) {c : ℝ} (hc : 0 < c) :
     ∫ x in Set.Ioi c, ((bernoulliFun (2 * p) (Int.fract x) - bernoulli (2 * p) : ℝ) : ℂ) *
         (x : ℂ) ^ ((α : ℂ) - (2 * p : ℕ)) =
@@ -505,13 +532,13 @@ private theorem integral_ofReal_bernoulliFun_sub_mul_cpow (α : ℝ) (p : ℕ) {
   rw [ofReal_mul, ofReal_cpow (hc.trans hx).le, ofReal_sub, ofReal_sub, ofReal_natCast,
     ofReal_ratCast]
 
-/-- The remainder integral `∫_c^∞ (B_{2p}({x}) - B_{2p}) x^(α - 2p) dx` after the terms `s < 2p`,
-for real `α`. -/
+/-- The remainder integral $`\int_c^\infty (B_{2p}(\{x\}) - B_{2p}) x^{\alpha - 2p} \, dx` after the
+terms $`s < 2p`, for real {lean}`α`. -/
 private noncomputable def evenRemainder (α c : ℝ) (p : ℕ) : ℝ :=
   ∫ x in Set.Ioi c, (bernoulliFun (2 * p) (Int.fract x) - bernoulli (2 * p)) * x ^ (α - (2 * p : ℕ))
 
 /-- Two steps of the recursion of the binomial coefficients:
-`(2m + 1)(2m + 2) C(α, 2m + 2) = C(α, 2m) (α - 2m)(α - 2m - 1)`. -/
+$`(2m + 1)(2m + 2) C(\alpha, 2m + 2) = C(\alpha, 2m) (\alpha - 2m)(\alpha - 2m - 1)`. -/
 private theorem mul_choose_two_mul_add_one (α : ℝ) (m : ℕ) :
     ((2 * m + 1) * (2 * m + 2) : ℝ) * Ring.choose α (2 * (m + 1)) =
       Ring.choose α (2 * m) * ((α - 2 * m) * (α - (2 * m + 1))) := by
@@ -527,9 +554,10 @@ private theorem mul_choose_two_mul_add_one (α : ℝ) (m : ℕ) :
   push_cast at hc1 hc2 ⊢
   linear_combination (2 * (m : ℝ) + 1) * hc2 + (α - (2 * m + 1)) * hc1
 
-/-- For real `α < 2m - 1` and `c > 0`, the remainders `C(α, 2m) R_m` and `C(α, 2m + 2) R_{m+1}`,
-with `R_p` the integral `evenRemainder α c p`, lie on opposite sides of `0`, so the first is `θ`
-times their difference with `θ ∈ [0, 1]`. -/
+/-- For real $`\alpha < 2m - 1` and $`c > 0`, the remainders $`C(\alpha, 2m) R_m` and
+$`C(\alpha, 2m + 2) R_{m+1}`, with $`R_p` the integral {name}`evenRemainder` applied to {lean}`α`,
+{lean}`c` and $`p`, lie on opposite sides of $`0`, so the first is $`\theta` times their difference
+with $`\theta \in [0, 1]`. -/
 private theorem exists_mem_Icc_choose_mul_evenRemainder_eq {α : ℝ} {m : ℕ} (hαm : α < 2 * m - 1)
     {c : ℝ} (hc : 0 < c) :
     ∃ θ ∈ Set.Icc (0 : ℝ) 1, Ring.choose α (2 * m) * evenRemainder α c m =
@@ -574,11 +602,12 @@ private theorem exists_mem_Icc_choose_mul_evenRemainder_eq {α : ℝ} {m : ℕ} 
   · rw [mul_eq_zero, or_iff_right (pow_ne_zero m (by norm_num))] at he
     rw [he, zero_mul]
 
-/-- **The power sums with an enclosed remainder** (DLMF 2.10.7). For real `α ≠ -1`, `m ≥ 1` with
-`α ≤ 2m - 1` and `n ≥ 1`, truncating the expansion
-`∑_{j=1}^{n-1} j^α ∼ ζ(-α) + ∑_{s ≥ 0} C(α+1, s) Bₛ/(α+1) · n^(α+1-s)`
-after the term `s = 2m - 1` leaves `θ` times the term `s = 2m`, with `θ ∈ [0, 1]`: the remainder
-has the sign of the first neglected term and is at most that term in absolute value. -/
+/-- *The power sums with an enclosed remainder* (DLMF 2.10.7). For real $`\alpha \ne -1`, $`m \ge 1`
+with $`\alpha \le 2m - 1` and $`n \ge 1`, truncating the expansion
+$`\sum_{j=1}^{n-1} j^{\alpha} \sim \zeta(-\alpha) + \sum_{s \ge 0} C(\alpha+1, s) B_s/(\alpha+1) \cdot n^{\alpha+1-s}`
+after the term $`s = 2m - 1` leaves $`\theta` times the term $`s = 2m`, with $`\theta \in [0, 1]`:
+the remainder has the sign of the first neglected term and is at most that term in absolute value.
+-/
 theorem exists_mem_Icc_sum_Ico_cpow_eq {α : ℝ} (hα : α ≠ -1) {m : ℕ} (hm : 1 ≤ m)
     (hαm : α ≤ 2 * m - 1) {n : ℕ} (hn : 1 ≤ n) :
     ∃ θ ∈ Set.Icc (0 : ℝ) 1,

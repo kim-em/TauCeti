@@ -9,30 +9,37 @@ public import TauCeti.Analysis.Bochner.CharFun.Basic
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.Complex.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A measure's characteristic function is positive definite
 
 This file proves the "easy" (necessary) direction of Bochner's theorem: the characteristic
-function `charFun μ` of a measure `μ` on a real inner product space `E` is a
-*positive-definite function*. Concretely, for every finite family `(cᵢ, tᵢ)` the Hermitian
+function $`\operatorname{charFun}(\mu)` of a measure $`\mu` on a real inner product space $`E` is a
+_positive-definite function_. Concretely, for every finite family $`(c_i, t_i)` the Hermitian
 form
 
-`∑ᵢ ∑ⱼ cᵢ · conj cⱼ · charFun μ (tᵢ - tⱼ)`
+$`\sum_i \sum_j c_i \cdot \operatorname{conj}(c_j) \cdot \operatorname{charFun}(\mu)(t_i - t_j)`
 
-is a nonnegative real number (`charFun_sum_mul_conj_nonneg`), equivalently the kernel
-`(x, y) ↦ charFun μ (x - y)` on `E` is positive semidefinite (`posSemidef_charFun`). Both hold for
-every measure `μ`, since `charFun μ` vanishes when `μ` is not finite. For a finite measure `μ`, the
-Hermitian form is the integral `∫ y, ‖∑ᵢ cᵢ · exp (⟪y, tᵢ⟫ * I)‖ ^ 2 ∂μ`
-(`charFun_sum_mul_conj_eq_integral`).
+is a nonnegative real number
+({forward (full := TauCeti.charFun_sum_mul_conj_nonneg)}`charFun_sum_mul_conj_nonneg`), equivalently
+the kernel $`(x, y) \mapsto \operatorname{charFun}(\mu)(x - y)` on $`E` is positive semidefinite
+({forward (full := TauCeti.posSemidef_charFun)}`posSemidef_charFun`). Both hold for every measure
+$`\mu`, since $`\operatorname{charFun}(\mu)` vanishes when $`\mu` is not finite. For a finite
+measure $`\mu`, the Hermitian form is the integral
+$`\int \left\| \sum_i c_i \cdot \exp(\langle y, t_i \rangle \cdot I) \right\|^2 \, d\mu(y)`
+({forward (full := TauCeti.charFun_sum_mul_conj_eq_integral)}`charFun_sum_mul_conj_eq_integral`).
 
-The results are stated directly on Mathlib's `MeasureTheory.charFun`, so they need no
-positive-definiteness *predicate*; this is the half of Bochner's theorem that is provable without
+The results are stated directly on Mathlib's {name}`MeasureTheory.charFun`, so they need no
+positive-definiteness _predicate_; this is the half of Bochner's theorem that is provable without
 the harder measure-extraction (Riesz–Markov / Lévy–Prokhorov) machinery.
 
-`charFun` and `innerProbChar` are from
-`Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean`; positive semidefiniteness
-of complex matrices is Mathlib's `Matrix.PosSemidef`.
+{name (full := MeasureTheory.charFun)}`charFun` and
+{name (full := BoundedContinuousFunction.innerProbChar)}`innerProbChar` are from
+{module}`Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic`; positive semidefiniteness of
+complex matrices is Mathlib's {name}`Matrix.PosSemidef`.
 -/
 
 public section
@@ -55,8 +62,9 @@ private theorem sq_norm_sum_mul_exp_inner {ι : Type*} (s : Finset ι) (c : ι �
   rw [map_mul, ← exp_mul_conj_exp_inner]
   ring
 
-/-- For a finite measure `μ`, the Hermitian form of `charFun μ` over a finite family `(cᵢ, tᵢ)`
-equals the integral of the squared modulus `‖∑ᵢ cᵢ · exp (⟪y, tᵢ⟫ * I)‖ ^ 2`, a manifestly
+/-- For a finite measure {lean}`μ`, the Hermitian form of {lean}`charFun μ` over a finite family
+$`(c_i, t_i)` equals the integral of the squared modulus
+$`\left\| \sum_i c_i \cdot \exp(\langle y, t_i \rangle \cdot I) \right\|^2`, a manifestly
 nonnegative function. -/
 theorem charFun_sum_mul_conj_eq_integral {ι : Type*} (s : Finset ι) (c : ι → ℂ) (t : ι → E) :
     ∑ i ∈ s, ∑ j ∈ s, c i * conj (c j) * charFun μ (t i - t j) =
@@ -70,9 +78,9 @@ theorem charFun_sum_mul_conj_eq_integral {ι : Type*} (s : Finset ι) (c : ι �
   simp_rw [integral_const_mul, charFun_apply]
 
 omit [IsFiniteMeasure μ] in
-/-- The Hermitian form of `charFun μ` over a finite family `(cᵢ, tᵢ)` is a nonnegative real:
-`charFun μ` is a positive-definite function. For a measure that is not finite, `charFun μ`
-vanishes. -/
+/-- The Hermitian form of {lean}`charFun μ` over a finite family $`(c_i, t_i)` is a nonnegative
+real: {lean}`charFun μ` is a positive-definite function. For a measure that is not finite,
+{lean}`charFun μ` vanishes. -/
 theorem charFun_sum_mul_conj_nonneg {ι : Type*} (s : Finset ι) (c : ι → ℂ) (t : ι → E) :
     0 ≤ ∑ i ∈ s, ∑ j ∈ s, c i * conj (c j) * charFun μ (t i - t j) := by
   by_cases hμ : IsFiniteMeasure μ
@@ -81,8 +89,8 @@ theorem charFun_sum_mul_conj_nonneg {ι : Type*} (s : Finset ι) (c : ι → ℂ
   · simp [charFun_of_not_isFiniteMeasure hμ]
 
 omit [IsFiniteMeasure μ] in
-/-- The subtraction kernel `(x, y) ↦ charFun μ (x - y)` of a measure is positive
-semidefinite: the matrix reformulation of the positive-definiteness of `charFun μ`. -/
+/-- The subtraction kernel {lean}`fun (x y : E) => charFun μ (x - y)` of a measure is positive
+semidefinite: the matrix reformulation of the positive-definiteness of {lean}`charFun μ`. -/
 theorem posSemidef_charFun : Matrix.PosSemidef fun x y : E => charFun μ (x - y) := by
   refine ⟨.ext fun x y => ?_, fun x => ?_⟩
   · rw [← neg_sub y x, charFun_neg, ← starRingEnd_apply]

@@ -15,50 +15,57 @@ import TauCeti.Analysis.Asymptotics.Sum.EulerMaclaurin
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.NumberTheory.Bernoulli.Values
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic expansion of the harmonic sums
 
-The Euler–Maclaurin formula applied to `x ↦ 1/x` gives the asymptotic expansion of the harmonic
-sums (DLMF 2.10.8)
+The Euler–Maclaurin formula applied to $`x \mapsto 1/x` gives the asymptotic expansion of the
+harmonic sums (DLMF 2.10.8)
 
-`∑_{j=1}^{n-1} 1/j ∼ log n + γ - 1/(2n) - ∑_{s ≥ 1} B_{2s} / (2s) · n^{-2s}` as `n → ∞`,
+$`\sum_{j=1}^{n-1} 1/j \sim \log n + \gamma - 1/(2n) - \sum_{s \ge 1} B_{2s} / (2s) \cdot n^{-2s}`
+as $`n \to \infty`,
 
-where `γ` is the Euler–Mascheroni constant and `B_{2s}` are the Bernoulli numbers. Writing
-`B'_s` for Mathlib's `bernoulli'` (with `B'_1 = 1/2`, and `B'_s = B_s` otherwise), the series is
-`log n + γ - ∑_{s ≥ 1} B'_s / s · n^{-s}`, since the odd `B'_s` with `s ≥ 3` vanish. The
-expansion diverges, but the remainder after the terms up to `n^{-2m+2}` has the sign of the first
-neglected term `-B_{2m} / (2m) · n^{-2m}` and is at most that term in absolute value.
+where $`\gamma` is the Euler–Mascheroni constant and $`B_{2s}` are the Bernoulli numbers. Writing
+$`B'_s` for Mathlib's {name}`bernoulli'` (with $`B'_1 = 1/2`, and $`B'_s = B_s` otherwise), the
+series is $`\log n + \gamma - \sum_{s \ge 1} B'_s / s \cdot n^{-s}`, since the odd $`B'_s` with
+$`s \ge 3` vanish. The expansion diverges, but the remainder after the terms up to $`n^{-2m+2}` has
+the sign of the first neglected term $`-B_{2m} / (2m) \cdot n^{-2m}` and is at most that term in
+absolute value.
 
 ## Main results
 
-* `TauCeti.sum_Ico_inv_eq_log_add_eulerMascheroniConstant`: for `k ≥ 1` and `n ≥ 1`, the exact
-  identity
-  `∑_{j=1}^{n-1} 1/j = log n + γ - ∑_{s=1}^k B'_s / s · n^{-s} + ∫_n^∞ B_k({x}) / x^(k+1) dx`,
-  with `B_k({x}) = bernoulliFun k (Int.fract x)` the periodic Bernoulli function. For `k = 1` it
-  is a form of `TauCeti.eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth` at integer points.
-* `TauCeti.integrableOn_Ioi_bernoulliFun_fract_div_pow` and
-  `TauCeti.isBigO_integral_Ioi_bernoulliFun_fract_div_pow`: the remainder integral converges and is
-  `O(n^{-k})`.
-* `TauCeti.hasAsymptoticExpansion_sum_Ico_inv_sub_log_sub_eulerMascheroniConstant`: the
-  expansion, as `Asymptotics.HasAsymptoticExpansion` of `∑_{j=1}^{n-1} 1/j - log n - γ` in the
-  scale `n^{-k}` along `atTop` with coefficients `-B'_k / k`.
-* `TauCeti.exists_mem_Icc_sum_Ico_inv_eq`: DLMF 2.10.8 with its remainder enclosed: for `m ≥ 1`
-  and `n ≥ 1` there is `θ ∈ [0, 1]` with
-  `∑_{j=1}^{n-1} 1/j = log n + γ - 1/(2n) - ∑_{s=1}^{m-1} B_{2s} / (2s) · n^{-2s}
-    - θ · B_{2m} / (2m) · n^{-2m}`.
+* {forward}`TauCeti.sum_Ico_inv_eq_log_add_eulerMascheroniConstant`: for $`k \ge 1` and $`n \ge 1`,
+  the exact identity
+  $`\sum_{j=1}^{n-1} 1/j = \log n + \gamma - \sum_{s=1}^k B'_s / s \cdot n^{-s} + \int_n^\infty B_k(\{x\}) / x^{k+1} \, dx`,
+  with $`B_k(\{x\}) =` {forward_lean (ns := TauCeti)}`bernoulliFun k (Int.fract (x : ℝ))` the
+  periodic Bernoulli function. For $`k = 1` it is a form of
+  {name (scope := "TauCeti.NumberTheory.LSeries.RiemannZeta.EulerMaclaurin")}`TauCeti.eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth`
+  at integer points.
+* {forward}`TauCeti.integrableOn_Ioi_bernoulliFun_fract_div_pow` and
+  {forward}`TauCeti.isBigO_integral_Ioi_bernoulliFun_fract_div_pow`: the remainder integral
+  converges and is $`O(n^{-k})`.
+* {forward}`TauCeti.hasAsymptoticExpansion_sum_Ico_inv_sub_log_sub_eulerMascheroniConstant`: the
+  expansion, as {name}`Asymptotics.HasAsymptoticExpansion` of
+  $`\sum_{j=1}^{n-1} 1/j - \log n - \gamma` in the scale $`n^{-k}` along
+  {name (full := Filter.atTop)}`atTop` with coefficients $`-B'_k / k`.
+* {forward}`TauCeti.exists_mem_Icc_sum_Ico_inv_eq`: DLMF 2.10.8 with its remainder enclosed: for
+  $`m \ge 1` and $`n \ge 1` there is $`\theta \in [0, 1]` with
+  $`\sum_{j=1}^{n-1} 1/j = \log n + \gamma - 1/(2n) - \sum_{s=1}^{m-1} B_{2s} / (2s) \cdot n^{-2s} - \theta \cdot B_{2m} / (2m) \cdot n^{-2m}`.
 
-The constant term is identified by letting `n → ∞` in the finite Euler–Maclaurin formula and
-comparing with `Real.tendsto_harmonic_sub_log`. After the terms up to `n^{-2m+2}`, the remainder is
-`∫_n^∞ (B_{2m}({x}) - B_{2m}) / x^(2m+1) dx`, whose integrand has the constant sign
-`(-1)^m` by `TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`. The remainders after
-`m - 1` and after `m` even terms then have opposite signs and differ by the first neglected term,
-which encloses the former.
+The constant term is identified by letting $`n \to \infty` in the finite Euler–Maclaurin formula and
+comparing with {name}`Real.tendsto_harmonic_sub_log`. After the terms up to $`n^{-2m+2}`, the
+remainder is $`\int_n^\infty (B_{2m}(\{x\}) - B_{2m}) / x^{2m+1} \, dx`, whose integrand has the
+constant sign $`(-1)^m` by {name}`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`. The
+remainders after $`m - 1` and after $`m` even terms then have opposite signs and differ by the first
+neglected term, which encloses the former.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.10(i), formula 2.10.8.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §§1–4.
+* NIST _Digital Library of Mathematical Functions_, §2.10(i), formula 2.10.8.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §§1–4.
 -/
 
 public section
@@ -68,8 +75,8 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- The derivatives of `x ↦ 1/x`: `(-1)^i i! / x^(i+1)` has derivative
-`(-1)^(i+1) (i+1)! / x^(i+2)` at every `x ≠ 0`. -/
+/-- The derivatives of $`x \mapsto 1/x`: $`(-1)^i i! / x^{i+1}` has derivative
+$`(-1)^{i+1} (i+1)! / x^{i+2}` at every $`x \ne 0`. -/
 private theorem hasDerivAt_neg_one_pow_mul_factorial_div_pow (i : ℕ) {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun y : ℝ => (-1) ^ i * i ! / y ^ (i + 1))
       ((-1) ^ (i + 1) * (i + 1)! / x ^ (i + 1 + 1)) x := by
@@ -82,8 +89,8 @@ private theorem hasDerivAt_neg_one_pow_mul_factorial_div_pow (i : ℕ) {x : ℝ}
     field_simp
     ring
 
-/-- The Euler–Maclaurin term of order `s ≥ 2` for `x ↦ 1/x` on `[1, n]`:
-`Bₛ/s! · (f^{(s-1)}(n) - f^{(s-1)}(1)) = B'ₛ/s · (1 - n^{-s})`. -/
+/-- The Euler–Maclaurin term of order $`s \ge 2` for $`x \mapsto 1/x` on $`[1, n]`:
+$`B_s/s! \cdot (f^{(s-1)}(n) - f^{(s-1)}(1)) = B'_s/s \cdot (1 - n^{-s})`. -/
 private theorem bernoulli_div_factorial_mul_sub_eq {s : ℕ} (hs : 2 ≤ s) (y : ℝ) :
     (bernoulli s / s ! : ℝ) *
       ((-1) ^ (s - 1) * ((s - 1)! : ℕ) / y ^ (s - 1 + 1) - (-1) ^ (s - 1) * ((s - 1)! : ℕ)) =
@@ -102,8 +109,9 @@ private theorem bernoulli_div_factorial_mul_sub_eq {s : ℕ} (hs : 2 ≤ s) (y :
   field_simp
   ring
 
-/-- The Euler–Maclaurin formula of order `k ≥ 1` for `x ↦ 1/x` on `[1, n]`, rearranged:
-`∑_{j=1}^{n-1} 1/j = log n + ∑_{s=1}^k B'ₛ/s · (1 - n^{-s}) - ∫_1^n Bₖ({x}) / x^(k+1) dx`. -/
+/-- The Euler–Maclaurin formula of order $`k \ge 1` for $`x \mapsto 1/x` on $`[1, n]`, rearranged:
+$`\sum_{j=1}^{n-1} 1/j = \log n + \sum_{s=1}^k B'_s/s \cdot (1 - n^{-s}) - \int_1^n B_k(\{x\}) / x^{k+1} \, dx`.
+-/
 private theorem sum_Ico_inv_eq_log_add_sum_sub_intervalIntegral {k : ℕ} (hk : 1 ≤ k) {n : ℕ}
     (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, (j : ℝ)⁻¹ = Real.log n +
@@ -146,8 +154,8 @@ private theorem sum_Ico_inv_eq_log_add_sum_sub_intervalIntegral {k : ℕ} (hk : 
   push_cast
   linarith
 
-/-- For `k ≥ 1` and `c > 0`, the remainder integrand `Bₖ({x}) / x^(k+1)` of the harmonic sums is
-integrable on `(c, ∞)`, where `Bₖ({x})` is the periodic Bernoulli function. -/
+/-- For $`k \ge 1` and $`c > 0`, the remainder integrand $`B_k(\{x\}) / x^{k+1}` of the harmonic
+sums is integrable on $`(c, \infty)`, where $`B_k(\{x\})` is the periodic Bernoulli function. -/
 theorem integrableOn_Ioi_bernoulliFun_fract_div_pow {k : ℕ} (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun x => bernoulliFun k (Int.fract x) / x ^ (k + 1)) (Set.Ioi c) := by
   obtain ⟨M, hM⟩ := exists_norm_bernoulliFun_fract_le k
@@ -156,10 +164,10 @@ theorem integrableOn_Ioi_bernoulliFun_fract_div_pow {k : ℕ} (hk : 1 ≤ k) {c 
     ((continuous_bernoulliFun k).measurable.comp measurable_fract).aestronglyMeasurable
     (Eventually.of_forall hM)
 
-/-- **The harmonic sums by the Euler–Maclaurin formula.** For `k ≥ 1` and `n ≥ 1`,
-`∑_{j=1}^{n-1} 1/j = log n + γ - ∑_{s=1}^k B'_s / s · n^{-s} + ∫_n^∞ Bₖ({x}) / x^(k+1) dx`,
-where `B'_s = bernoulli' s` (so `B'_1 = 1/2`), `γ` is the Euler–Mascheroni constant and `Bₖ({x})`
-is the periodic Bernoulli function. -/
+/-- *The harmonic sums by the Euler–Maclaurin formula.* For $`k \ge 1` and $`n \ge 1`,
+$`\sum_{j=1}^{n-1} 1/j = \log n + \gamma - \sum_{s=1}^k B'_s / s \cdot n^{-s} + \int_n^\infty B_k(\{x\}) / x^{k+1} \, dx`,
+where $`B'_s` = {name}`bernoulli'` $`s` (so $`B'_1 = 1/2`), $`\gamma` is the Euler–Mascheroni
+constant and $`B_k(\{x\})` is the periodic Bernoulli function. -/
 theorem sum_Ico_inv_eq_log_add_eulerMascheroniConstant {k : ℕ} (hk : 1 ≤ k) {n : ℕ}
     (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, (j : ℝ)⁻¹ = Real.log n + Real.eulerMascheroniConstant -
@@ -200,8 +208,9 @@ theorem sum_Ico_inv_eq_log_add_eulerMascheroniConstant {k : ℕ} (hk : 1 ≤ k) 
   simp only [mul_sub, mul_one, sum_sub_distrib]
   ring
 
-/-- For `k ≥ 1`, the remainder `∫_n^∞ Bₖ({x}) / x^(k+1) dx` of the harmonic sums is `O(n^{-k})`
-as `n → ∞`: it is at most `M / (k n^k)` when `|Bₖ| ≤ M` on `[0, 1]`. -/
+/-- For $`k \ge 1`, the remainder $`\int_n^\infty B_k(\{x\}) / x^{k+1} \, dx` of the harmonic sums
+is $`O(n^{-k})` as $`n \to \infty`: it is at most $`M / (k n^k)` when $`|B_k| \le M` on $`[0, 1]`.
+-/
 theorem isBigO_integral_Ioi_bernoulliFun_fract_div_pow {k : ℕ} (hk : 1 ≤ k) :
     (fun n : ℕ => ∫ x in Set.Ioi (n : ℝ), bernoulliFun k (Int.fract x) / x ^ (k + 1)) =O[atTop]
       fun n : ℕ => (n : ℝ)⁻¹ ^ k := by
@@ -220,10 +229,10 @@ theorem isBigO_integral_Ioi_bernoulliFun_fract_div_pow {k : ℕ} (hk : 1 ≤ k) 
     ← div_eq_mul_inv] at h
   rwa [norm_pow, norm_inv, Real.norm_natCast, inv_pow]
 
-/-- **The asymptotic expansion of the harmonic sums** (DLMF 2.10.8). As `n → ∞`,
-`∑_{j=1}^{n-1} 1/j - log n - γ ∼ ∑_{k ≥ 0} -B'_k / k · n^{-k}`
-in the scale `n^{-k}`, where `B'_k = bernoulli' k`; the coefficient at `k = 0` is `0` (Lean's
-`B'_0 / 0 = 0`), the one at `k = 1` is `-1/2`, and those at odd `k ≥ 3` vanish. -/
+/-- *The asymptotic expansion of the harmonic sums* (DLMF 2.10.8). As $`n \to \infty`,
+$`\sum_{j=1}^{n-1} 1/j - \log n - \gamma \sim \sum_{k \ge 0} -B'_k / k \cdot n^{-k}` in the scale
+$`n^{-k}`, where $`B'_k` = {name}`bernoulli'` $`k`; the coefficient at $`k = 0` is $`0` (Lean's
+$`B'_0 / 0 = 0`), the one at $`k = 1` is $`-1/2`, and those at odd $`k \ge 3` vanish. -/
 theorem hasAsymptoticExpansion_sum_Ico_inv_sub_log_sub_eulerMascheroniConstant :
     HasAsymptoticExpansion atTop (fun k (n : ℕ) => (n : ℝ)⁻¹ ^ k)
       (fun k => -(bernoulli' k / k : ℝ))
@@ -246,9 +255,9 @@ theorem hasAsymptoticExpansion_sum_Ico_inv_sub_log_sub_eulerMascheroniConstant :
   simp only [mul_comm ((n : ℝ)⁻¹ ^ _)]
   ring
 
-/-- DLMF 2.10.8 truncated after `m` even terms, with its exact remainder:
-`∑_{j=1}^{n-1} 1/j = log n + γ - 1/(2n) - ∑_{s=1}^{m-1} B_{2s}/(2s) · n^{-2s}
-  + ∫_n^∞ (B_{2m}({x}) - B_{2m}) / x^(2m+1) dx`. -/
+/-- DLMF 2.10.8 truncated after {lean}`m` even terms, with its exact remainder:
+$`\sum_{j=1}^{n-1} 1/j = \log n + \gamma - 1/(2n) - \sum_{s=1}^{m-1} B_{2s}/(2s) \cdot n^{-2s} + \int_n^\infty (B_{2m}(\{x\}) - B_{2m}) / x^{2m+1} \, dx`.
+-/
 private theorem sum_Ico_inv_eq_sub_sum_add_integral {m : ℕ} (hm : 1 ≤ m) {n : ℕ} (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, (j : ℝ)⁻¹ = Real.log n + Real.eulerMascheroniConstant - (2 * n : ℝ)⁻¹ -
       ∑ s ∈ Ico 1 m, (bernoulli (2 * s) / (2 * s) : ℝ) * (n : ℝ)⁻¹ ^ (2 * s) +
@@ -273,7 +282,8 @@ private theorem sum_Ico_inv_eq_sub_sum_add_integral {m : ℕ} (hm : 1 ≤ m) {n 
     sum_Ico_succ_top hm]
   ring
 
-/-- The remainder `∫_c^∞ (B_{2m}({x}) - B_{2m}) / x^(2m+1) dx` has the sign `(-1)^m`. -/
+/-- The remainder $`\int_c^\infty (B_{2m}(\{x\}) - B_{2m}) / x^{2m+1} \, dx` has the sign $`(-1)^m`.
+-/
 private theorem neg_one_pow_mul_integral_nonneg (m : ℕ) {c : ℝ} (hc : 0 < c) :
     0 ≤ (-1) ^ m * ∫ x in Set.Ioi c,
       (bernoulliFun (2 * m) (Int.fract x) - bernoulli (2 * m)) / x ^ (2 * m + 1) := by
@@ -286,12 +296,12 @@ private theorem neg_one_pow_mul_integral_nonneg (m : ℕ) {c : ℝ} (hc : 0 < c)
   convert h using 1
   ring
 
-/-- **The harmonic sums with an enclosed remainder** (DLMF 2.10.8). For `m ≥ 1` and `n ≥ 1`,
+/-- *The harmonic sums with an enclosed remainder* (DLMF 2.10.8). For $`m \ge 1` and $`n \ge 1`,
 truncating the expansion
-`∑_{j=1}^{n-1} 1/j ∼ log n + γ - 1/(2n) - ∑_{s ≥ 1} B_{2s}/(2s) · n^{-2s}`
-before the term of order `n^{-2m}` leaves a remainder `-θ · B_{2m}/(2m) · n^{-2m}` with
-`θ ∈ [0, 1]`: it has the sign of the first neglected term and is at most that term in absolute
-value. -/
+$`\sum_{j=1}^{n-1} 1/j \sim \log n + \gamma - 1/(2n) - \sum_{s \ge 1} B_{2s}/(2s) \cdot n^{-2s}`
+before the term of order $`n^{-2m}` leaves a remainder $`-\theta \cdot B_{2m}/(2m) \cdot n^{-2m}`
+with $`\theta \in [0, 1]`: it has the sign of the first neglected term and is at most that term in
+absolute value. -/
 theorem exists_mem_Icc_sum_Ico_inv_eq {m : ℕ} (hm : 1 ≤ m) {n : ℕ} (hn : 1 ≤ n) :
     ∃ θ ∈ Set.Icc (0 : ℝ) 1,
       ∑ j ∈ Ico 1 n, (j : ℝ)⁻¹ = Real.log n + Real.eulerMascheroniConstant - (2 * n : ℝ)⁻¹ -

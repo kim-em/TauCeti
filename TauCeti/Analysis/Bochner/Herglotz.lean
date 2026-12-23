@@ -11,58 +11,64 @@ public import Mathlib.MeasureTheory.Group.Circle
 import TauCeti.Analysis.Fourier.Pontryagin.Uniqueness
 import TauCeti.MeasureTheory.Group.Circle
 import TauCeti.MeasureTheory.Measure.Prokhorov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herglotz's theorem: Bochner's theorem on the integers
 
-A function `φ : ℤ → ℂ` is positive definite, `∑ᵢ ∑ⱼ cᵢ conj(cⱼ) φ(nᵢ - nⱼ) ≥ 0` for every finite
-family, if and only if it is the sequence of moments `φ n = ∫ zⁿ dμ(z)` of a finite positive
-measure `μ` on the unit circle. This is Herglotz's theorem. The unit circle is the Pontryagin dual
-of `ℤ`, the point `z` corresponding to the character `n ↦ zⁿ`, so the theorem is Bochner's
-theorem for the discrete group `ℤ`: the positive-definite functions on `ℤ` are exactly the
-Fourier–Stieltjes transforms `MeasureTheory.FiniteMeasure.pontryaginMeasureTransform` of finite
-measures on its dual, identified with the circle by `TauCeti.circleEquivPontryaginDualInt`.
-In that Pontryagin form it is the case `G = ℤ` of
-`TauCeti.isPositiveDefiniteSub_iff_exists_pontryaginMeasureTransform_eq` in
-`TauCeti.Analysis.Bochner.DiscreteGroup`.
-Every function on the discrete group `ℤ` is continuous, so no continuity hypothesis appears.
+A function $`\varphi : \mathbb{Z} \to \mathbb{C}` is positive definite,
+$`\sum_i \sum_j c_i \operatorname{conj}(c_j) \varphi(n_i - n_j) \ge 0` for every finite family, if
+and only if it is the sequence of moments $`\varphi(n) = \int z^n \, d\mu(z)` of a finite positive
+measure $`\mu` on the unit circle. This is Herglotz's theorem. The unit circle is the Pontryagin
+dual of $`\mathbb{Z}`, the point $`z` corresponding to the character $`n \mapsto z^n`, so the
+theorem is Bochner's theorem for the discrete group $`\mathbb{Z}`: the positive-definite functions
+on $`\mathbb{Z}` are exactly the Fourier–Stieltjes transforms
+{name}`MeasureTheory.FiniteMeasure.pontryaginMeasureTransform` of finite measures on its dual,
+identified with the circle by {name}`TauCeti.circleEquivPontryaginDualInt`. In that Pontryagin form
+it is the case $`G = \mathbb{Z}` of
+{name (scope := "TauCeti.Analysis.Bochner.DiscreteGroup")}`TauCeti.isPositiveDefiniteSub_iff_exists_pontryaginMeasureTransform_eq`
+in {module -checked}`TauCeti.Analysis.Bochner.DiscreteGroup`. Every function on the discrete group
+$`\mathbb{Z}` is continuous, so no continuity hypothesis appears.
 
-The measure is obtained from Fejér means. For `N ≥ 1` the trigonometric polynomial
+The measure is obtained from Fejér means. For $`N \ge 1` the trigonometric polynomial
 
-`F_N(z) = N⁻¹ ∑_{a, b < N} φ(a - b) conj(z)ᵃ zᵇ`
+$`F_N(z) = N^{-1} \sum_{a, b < N} \varphi(a - b) \operatorname{conj}(z)^a z^b`
 
-is `N⁻¹` times the positive-definiteness form of `φ` at the points `0, …, N - 1` with weights
-`conj(z)ᵃ`, hence nonnegative. The measure `ν_N` with density `F_N` against normalized arc length
-has total mass `φ 0`, and by the orthogonality of the characters `z ↦ zⁿ` its moments are
-`∫ zⁿ dν_N = (1 - |n| / N)₊ φ n`, the number of pairs `(a, b)` with `a - b = n` divided by `N`.
-A weak cluster point of the `ν_N`, which exists by Prokhorov's theorem on the compact circle,
-has moments `φ n`.
+is $`N^{-1}` times the positive-definiteness form of $`\varphi` at the points $`0, \ldots, N - 1`
+with weights $`\operatorname{conj}(z)^a`, hence nonnegative. The measure $`\nu_N` with density
+$`F_N` against normalized arc length has total mass $`\varphi 0`, and by the orthogonality of the
+characters $`z \mapsto z^n` its moments are $`\int z^n \, d\nu_N = (1 - |n| / N)_+ \varphi(n)`, the
+number of pairs $`(a, b)` with $`a - b = n` divided by $`N`. A weak cluster point of the $`\nu_N`,
+which exists by Prokhorov's theorem on the compact circle, has moments $`\varphi n`.
 
 The representing measure is unique: a finite measure on the circle is determined by its moments
-(`MeasureTheory.Measure.ext_of_forall_integral_circle_pow_eq`). Carried to the dual of `ℤ`, the
-moments are the Fourier–Stieltjes transform, which is injective on finite measures on the Polish
-dual.
+({forward}`MeasureTheory.Measure.ext_of_forall_integral_circle_pow_eq`). Carried to the dual of
+$`\mathbb{Z}`, the moments are the Fourier–Stieltjes transform, which is injective on finite
+measures on the Polish dual.
 
 ## Main declarations
 
-* `TauCeti.exists_isFiniteMeasure_integral_zpow_eq`: **Herglotz's theorem**, a positive-definite
-  function on `ℤ` is the moment sequence of a finite measure on the circle.
-* `TauCeti.isPositiveDefiniteSub_iff_exists_isFiniteMeasure_integral_zpow_eq`: the resulting
-  characterization of positive-definite functions on `ℤ`.
-* `MeasureTheory.FiniteMeasure.pontryaginMeasureTransform_map_circleEquivPontryaginDualInt`: the
-  Fourier–Stieltjes transform of a measure carried from the circle to the dual of `ℤ` is its moment
-  sequence.
-* `MeasureTheory.Measure.ext_of_forall_integral_circle_zpow_eq`,
-  `MeasureTheory.Measure.ext_of_forall_integral_circle_pow_eq`: a finite measure on the circle is
-  determined by its moments, so the measure in Herglotz's theorem is unique.
+* {forward}`TauCeti.exists_isFiniteMeasure_integral_zpow_eq`: *Herglotz's theorem*, a
+  positive-definite function on $`\mathbb{Z}` is the moment sequence of a finite measure on the
+  circle.
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_exists_isFiniteMeasure_integral_zpow_eq`: the
+  resulting characterization of positive-definite functions on $`\mathbb{Z}`.
+* {forward}`MeasureTheory.FiniteMeasure.pontryaginMeasureTransform_map_circleEquivPontryaginDualInt`:
+  the Fourier–Stieltjes transform of a measure carried from the circle to the dual of $`\mathbb{Z}`
+  is its moment sequence.
+* {forward}`MeasureTheory.Measure.ext_of_forall_integral_circle_zpow_eq`,
+  {forward}`MeasureTheory.Measure.ext_of_forall_integral_circle_pow_eq`: a finite measure on the
+  circle is determined by its moments, so the measure in Herglotz's theorem is unique.
 
 ## References
 
-* G. Herglotz, *Über Potenzreihen mit positivem, reellem Teil im Einheitskreis*, Ber. Verh.
-  Sächs. Akad. Wiss. Leipzig **63** (1911), 501–511.
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Cambridge University Press
+* G. Herglotz, _Über Potenzreihen mit positivem, reellem Teil im Einheitskreis_, Ber. Verh.
+  Sächs. Akad. Wiss. Leipzig *63* (1911), 501–511.
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Cambridge University Press
   (2004), Chapter I, §7 (positive-definite sequences and Herglotz's theorem via Fejér means).
-* W. Rudin, *Fourier Analysis on Groups*, Interscience (1962), §1.4 (Bochner's theorem on a
+* W. Rudin, _Fourier Analysis on Groups_, Interscience (1962), §1.4 (Bochner's theorem on a
   locally compact abelian group).
 -/
 
@@ -79,8 +85,11 @@ namespace TauCeti
 
 variable {φ : ℤ → ℂ}
 
-/-- The Fejér quadratic form `∑_{a, b < N} conj(z)ᵃ conj(conj(z)ᵇ) φ(a - b)`: the
-positive-definiteness form of `φ` at the points `0, …, N - 1` with weights `conj(z)ᵃ`. -/
+/-- The Fejér quadratic form
+$`\sum_{a, b < N} \operatorname{conj}(z)^a \operatorname{conj}(\operatorname{conj}(z)^b) \varphi(a - b)`:
+the positive-definiteness form of {lean}`φ` at the points $`0, \ldots, N - 1` with weights
+$`\operatorname{conj}(z)^a`.
+-/
 private def fejerSum (φ : ℤ → ℂ) (N : ℕ) (ζ : ℂ) : ℂ :=
   ∑ a ∈ range N, ∑ b ∈ range N, conj ζ ^ a * conj (conj ζ ^ b) * φ (a - b)
 
@@ -94,8 +103,8 @@ private lemma continuous_fejerSum (N : ℕ) : Continuous (fejerSum φ N) := by
   unfold fejerSum
   fun_prop
 
-/-- On the unit circle, `conj z = z⁻¹`, so each term of the Fejér form times `zᵐ` is a power of
-`z`. -/
+/-- On the unit circle, $`\operatorname{conj}(z) = z^{-1}`, so each term of the Fejér form times
+$`z^m` is a power of $`z`. -/
 private lemma fejerSum_mul_zpow {ζ : ℂ} (hζ : ζ ∈ sphere (0 : ℂ) 1) (N : ℕ) (m : ℤ) :
     fejerSum φ N ζ * ζ ^ m =
       ∑ p ∈ range N ×ˢ range N, φ (p.1 - p.2) * ζ ^ (m + p.2 - p.1) := by
@@ -111,7 +120,7 @@ private lemma fejerSum_mul_zpow {ζ : ℂ} (hζ : ζ ∈ sphere (0 : ℂ) 1) (N 
   rw [map_pow, conj_conj, ← inv_eq_conj hnorm, ← key]
   ring
 
-/-- The number of pairs `(a, b)` with `a, b < N` and `a - b = m`. -/
+/-- The number of pairs $`(a, b)` with $`a, b < N` and $`a - b = m`. -/
 private def fejerCount (N : ℕ) (m : ℤ) : ℕ :=
   #{p ∈ range N ×ˢ range N | (p.1 : ℤ) - p.2 = m}
 
@@ -133,7 +142,7 @@ private lemma le_fejerCount_add (N : ℕ) (m : ℤ) : N ≤ fejerCount N m + m.n
     omega
   omega
 
-/-- The Fejér count, normalized by `N`, tends to `1`. -/
+/-- The Fejér count, normalized by $`N`, tends to $`1`. -/
 private lemma tendsto_fejerCount (m : ℤ) :
     Tendsto (fun N : ℕ ↦ (fejerCount (N + 1) m : ℝ) / (N + 1)) atTop (𝓝 1) := by
   have hlow : Tendsto (fun N : ℕ ↦ 1 - (m.natAbs : ℝ) / (N + 1)) atTop (𝓝 1) := by
@@ -153,7 +162,8 @@ private lemma tendsto_fejerCount (m : ℤ) :
     rw [div_le_one (hpos N)]
     exact h
 
-/-- The Fejér density `N⁻¹ F_N` of `φ`, a nonnegative trigonometric polynomial on the circle. -/
+/-- The Fejér density $`N^{-1} F_N` of {lean}`φ`, a nonnegative trigonometric polynomial on the
+circle. -/
 private def fejerDensity (φ : ℤ → ℂ) (N : ℕ) (ζ : ℂ) : ℝ :=
   (N : ℝ)⁻¹ * (fejerSum φ N ζ).re
 
@@ -164,7 +174,8 @@ private lemma fejerDensity_nonneg (hφ : IsPositiveDefiniteSub φ) (N : ℕ) (ζ
 private lemma continuous_fejerDensity (N : ℕ) : Continuous (fejerDensity φ N) :=
   continuous_const.mul (continuous_re.comp (continuous_fejerSum N))
 
-/-- The moments of the Fejér measure: `∫ zᵐ dν_N = (#{(a, b) | a - b = m} / N) φ m`. -/
+/-- The moments of the Fejér measure:
+$`\int z^m \, d\nu_N = (\#\{(a, b) \mid a - b = m\} / N) \varphi(m)`. -/
 private lemma integral_zpow_fejerMeasure (hφ : IsPositiveDefiniteSub φ) (N : ℕ) (m : ℤ) :
     ∫ z : Circle, (z : ℂ) ^ m ∂circleDensityMeasure (fejerDensity φ N) =
       ((fejerCount N m / N : ℝ) : ℂ) * φ m := by
@@ -204,8 +215,9 @@ private lemma integral_zpow_fejerMeasure (hφ : IsPositiveDefiniteSub φ) (N : �
 
 /-! ### Herglotz's theorem -/
 
-/-- **Herglotz's theorem.** A positive-definite function `φ` on `ℤ` is the moment sequence
-`φ n = ∫ zⁿ dμ(z)` of a finite positive measure `μ` on the unit circle. -/
+/-- *Herglotz's theorem.* A positive-definite function {lean}`φ` on $`\mathbb{Z}` is the moment
+sequence $`\varphi(n) = \int z^n \, d\mu(z)` of a finite positive measure $`\mu` on the unit circle.
+-/
 theorem exists_isFiniteMeasure_integral_zpow_eq (φ : ℤ → ℂ) (hφ : IsPositiveDefiniteSub φ) :
     ∃ μ : Measure Circle, IsFiniteMeasure μ ∧ ∀ n : ℤ, φ n = ∫ z : Circle, (z : ℂ) ^ n ∂μ := by
   -- The Fejér measures `ν N` at levels `N + 1`.
@@ -255,7 +267,7 @@ theorem exists_isFiniteMeasure_integral_zpow_eq (φ : ℤ → ℂ) (hφ : IsPosi
 section Pontryagin
 
 /-- The Fourier–Stieltjes transform of the image of a finite measure on the circle under
-`TauCeti.circleEquivPontryaginDualInt` is its moment sequence. -/
+{name}`TauCeti.circleEquivPontryaginDualInt` is its moment sequence. -/
 @[simp]
 theorem
     _root_.MeasureTheory.FiniteMeasure.pontryaginMeasureTransform_map_circleEquivPontryaginDualInt
@@ -271,8 +283,8 @@ theorem
       (PontryaginDual.continuous_coe_eval_const _).aestronglyMeasurable]
   simp
 
-/-- **Uniqueness in Herglotz's theorem.** Two finite measures on the circle with the same moments
-`∫ zⁿ dμ(z)`, `n : ℤ`, are equal. -/
+/-- *Uniqueness in Herglotz's theorem.* Two finite measures on the circle with the same moments
+$`\int z^n \, d\mu(z)`, $`n : \mathbb{Z}`, are equal. -/
 theorem _root_.MeasureTheory.Measure.ext_of_forall_integral_circle_zpow_eq {μ ν : Measure Circle}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : ∀ n : ℤ, ∫ z : Circle, (z : ℂ) ^ n ∂μ = ∫ z : Circle, (z : ℂ) ^ n ∂ν) : μ = ν := by
@@ -296,8 +308,9 @@ theorem _root_.MeasureTheory.Measure.ext_of_forall_integral_circle_zpow_eq {μ �
     circleEquivPontryaginDualInt.toHomeomorph.toMeasurableEquiv
   rwa [Homeomorph.toMeasurableEquiv_coe]
 
-/-- **Uniqueness in Herglotz's theorem.** Two finite measures on the circle with the same moments
-`∫ zⁿ dμ(z)`, `n : ℕ`, are equal: the moments of negative order are their complex conjugates. -/
+/-- *Uniqueness in Herglotz's theorem.* Two finite measures on the circle with the same moments
+$`\int z^n \, d\mu(z)`, $`n : \mathbb{N}`, are equal: the moments of negative order are their
+complex conjugates. -/
 theorem _root_.MeasureTheory.Measure.ext_of_forall_integral_circle_pow_eq {μ ν : Measure Circle}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : ∀ n : ℕ, ∫ z : Circle, (z : ℂ) ^ n ∂μ = ∫ z : Circle, (z : ℂ) ^ n ∂ν) : μ = ν := by
@@ -311,9 +324,9 @@ theorem _root_.MeasureTheory.Measure.ext_of_forall_integral_circle_pow_eq {μ ν
 
 end Pontryagin
 
-/-- **Herglotz's theorem**, as a characterization: a function `φ` on `ℤ` is positive definite if
-and only if it is the moment sequence `φ n = ∫ zⁿ dμ(z)` of a finite positive measure on the unit
-circle. -/
+/-- *Herglotz's theorem*, as a characterization: a function {lean}`φ` on $`\mathbb{Z}` is positive
+definite if and only if it is the moment sequence $`\varphi(n) = \int z^n \, d\mu(z)` of a finite
+positive measure on the unit circle. -/
 theorem isPositiveDefiniteSub_iff_exists_isFiniteMeasure_integral_zpow_eq (φ : ℤ → ℂ) :
     IsPositiveDefiniteSub φ ↔
       ∃ μ : Measure Circle, IsFiniteMeasure μ ∧ ∀ n : ℤ, φ n = ∫ z : Circle, (z : ℂ) ^ n ∂μ := by

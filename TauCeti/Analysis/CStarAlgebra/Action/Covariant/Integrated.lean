@@ -10,32 +10,37 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Basic
 public import TauCeti.Analysis.CStarAlgebra.Representation.Integrated
 public import TauCeti.RepresentationTheory.Continuous.Integrated.Basic
 
+set_option doc.verso true
+
 /-!
 # Vector-valued integrated forms of covariant pairs
 
-For a compactly supported continuous coefficient function `f`, the integrated form is the bounded
-operator `v ↦ ∫ g, π (f g) (U g v)`, obtained by specializing
-`NonUnitalStarAlgHom.integratedOperator` to `(P.coefficient, P.group)`. Integration is in the
-Hilbert space, not in the operator-norm space: strong continuity of `U` does not imply norm
-continuity. The operator depends linearly on `f` and has norm at most `∫ g, ‖f g‖`. No
-separability, second countability, or σ-finiteness is needed. For the definition, the norm bound
-and the covariance identity the measure need only be finite on compact sets; left invariance enters
-only for multiplicativity under twisted convolution.
+For a compactly supported continuous coefficient function $`f`, the integrated form is the bounded
+operator $`v \mapsto \int \pi(f(g))\, U_g v \, d\mu(g)`, obtained by specializing
+{name}`NonUnitalStarAlgHom.integratedOperator` to the pair's
+{name (full := TauCeti.CStarAction.CovariantRepresentation.coefficient)}`coefficient` and
+{name (full := TauCeti.CStarAction.CovariantRepresentation.group)}`group`. Integration is in the
+Hilbert space, not in the operator-norm space: strong continuity of $`U` does not imply norm
+continuity. The operator depends linearly on $`f` and has norm at most
+$`\int \|f(g)\| \, d\mu(g)`. No separability, second countability, or σ-finiteness is needed. For
+the definition, the norm bound and the covariance identity the measure need only be finite on
+compact sets; left invariance enters only for multiplicativity under twisted convolution.
 
 Covariance moves a coefficient on the right of an integrated operator inside its integral with
 the action twist, while a coefficient on the left comes from the pointwise left multiplier,
-`(π ⋊ U)(a • f) = π(a) (π ⋊ U)(f)`. For scalar multiples of a fixed coefficient, the
-construction agrees with `ContRepresentation.integratedOperatorL1`, after pulling the group
-representation back along `MulEquiv.multiplicativeAdditive`.
+$`(\pi \rtimes U)(a \cdot f) = \pi(a)\,(\pi \rtimes U)(f)`. For scalar multiples of a fixed
+coefficient, the construction agrees with {name}`ContRepresentation.integratedOperatorL1`, after
+pulling the group representation back along {name}`MulEquiv.multiplicativeAdditive`.
 
 For a left-invariant measure the integrated form is multiplicative for twisted convolution,
-`(π ⋊ U) (f ⋆ g) = (π ⋊ U) f * (π ⋊ U) g`, and turns the twisted left translation
-`CStarAction.translate` into the group representation, `(π ⋊ U)(r • f) = U_r (π ⋊ U)(f)`. The
+$`(\pi \rtimes U)(f \star g) = (\pi \rtimes U)(f)\,(\pi \rtimes U)(g)`, and turns the twisted left
+translation {name (full := TauCeti.CStarAction.translate)}`CStarAction.translate` into the group
+representation, $`(\pi \rtimes U)(r \cdot f) = U_r\,(\pi \rtimes U)(f)`. The
 order of integration is exchanged by Fubini's theorem for compactly supported continuous
 functions, so σ-finiteness is still not needed.
 Extension to coefficient-valued L¹ and the involution identity require additional arguments.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section
@@ -103,7 +108,7 @@ theorem integratedOperator_coefficient_apply (f : C_c(G, A)) (a : A) (v : H) :
     P.isUnitary.exists_norm_le μ (fun g => P.covariance g a v) f
 
 /-- The integrated form turns left multiplication by a coefficient into the coefficient
-representation: `(π ⋊ U)(a • f) = π(a) (π ⋊ U)(f)`. -/
+representation: $`(\pi \rtimes U)(a \cdot f) = \pi(a) (\pi \rtimes U)(f)`. -/
 @[simp]
 theorem integratedOperator_smul (a : A) (f : C_c(G, A)) :
     P.integratedOperator μ (a • f) = P.coefficient a * P.integratedOperator μ f :=
@@ -114,7 +119,8 @@ section Convolution
 variable [IsTopologicalGroup G] [MeasurableMul G] [μ.IsMulLeftInvariant]
 
 /-- The integrated form of a covariant pair is multiplicative for twisted convolution with respect
-to a left-invariant measure: `(π ⋊ U) (f ⋆ g) = (π ⋊ U) f * (π ⋊ U) g`. -/
+to a left-invariant measure:
+$`(\pi \rtimes U)(f \star g) = (\pi \rtimes U)(f) * (\pi \rtimes U)(g)`. -/
 @[simp]
 theorem integratedOperator_convolution (f g : C_c(G, A)) :
     P.integratedOperator μ (α.convolution μ f g) =
@@ -128,7 +134,7 @@ theorem integratedOperator_convolution (f g : C_c(G, A)) :
     fun r t => ContinuousLinearMap.ext fun v => by simp [map_mul, P.covariance]
 
 /-- The integrated form turns the twisted left translation into the group representation:
-`(π ⋊ U)(r • f) = U_r (π ⋊ U)(f)`. -/
+$`(\pi \rtimes U)(r \cdot f) = U_r (\pi \rtimes U)(f)`. -/
 @[simp]
 theorem integratedOperator_translate (r : G) (f : C_c(G, A)) :
     P.integratedOperator μ (α.translate r f) = P.group r * P.integratedOperator μ f := by

@@ -14,54 +14,59 @@ import TauCeti.MeasureTheory.Covering.EssentialBoundary.LevelSet
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced boundary of a regular superlevel set
 
-Let `u` be a real function of class `C¹` on an open set `Ω` of a finite-dimensional real inner
-product space `E` of dimension `n ≥ 2`, and let `t` be a regular level of `u` on `Ω`: `u` has
-nonzero derivative at every point of `Ω` where `u = t`. Then the reduced boundary of the
-superlevel set `{u > t}` in `Ω` is the whole level set `{u = t} ∩ Ω`
-(`ContDiffOn.reducedBoundary_setOf_lt`), and its outer normal there is `-∇u / ‖∇u‖`
-(`ContDiffOn.outerNormal_setOf_lt`). Together with
-`ContDiffOn.perimeter_setOf_lt_eq_euclideanHausdorffMeasure` this is the description of a
-regular superlevel set as a set with `C¹` boundary in `Ω`.
+Let $`u` be a real function of class $`C^1` on an open set $`\Omega` of a finite-dimensional real
+inner product space $`E` of dimension $`n \ge 2`, and let $`t` be a regular level of $`u` on
+$`\Omega`: $`u` has nonzero derivative at every point of $`\Omega` where $`u = t`. Then the reduced
+boundary of the superlevel set $`\{u > t\}` in $`\Omega` is the whole level set
+$`\{u = t\} \cap \Omega` ({forward}`ContDiffOn.reducedBoundary_setOf_lt`), and its outer normal
+there is $`-\nabla u / \|\nabla u\|` ({forward}`ContDiffOn.outerNormal_setOf_lt`). Together with
+{name}`ContDiffOn.perimeter_setOf_lt_eq_euclideanHausdorffMeasure` this is the description of a
+regular superlevel set as a set with $`C^1` boundary in $`\Omega`.
 
 The proof has three steps.
 
-* *Blow-ups.* If `u` has a nonzero derivative `L` at `x`, the blow-ups
-  `(fun y => x + r • y) ⁻¹' {y | u x < u y}` converge locally in measure, as `r → 0⁺`, to the
-  half-space `{y | 0 < L y}`
-  (`HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`).
-* *The normal.* By the blow-up theorem, at a point `x` of the reduced boundary the same blow-ups
-  converge to `{y | ⟪y, ν⟫ < 0}`, where `ν` is the outer normal. A half-space through the origin
-  determines its unit normal, so `ν = -∇u(x) / ‖∇u(x)‖` (`HasGradientAt.outerNormal_setOf_lt`).
-* *Every level point.* The reduced boundary lies in the level set, and the perimeter measure is
-  concentrated on it, so the polar density of `Dχ` is the continuous field `∇u / ‖∇u‖` almost
-  everywhere for the perimeter measure. The superlevel set has locally finite perimeter
-  (`ContDiffOn.forall_isCompact_exists_totalVariationOn_indicator_setOf_lt_ne_top`). At a level
-  point `x`, both `{u > t}` and its complement charge every ball around `x`, so by the Poincaré
-  inequality the perimeter measure charges every small closed ball around `x`
-  (`TauCeti.variationMeasure_closedBall_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`).
-  The averages of the polar density over these balls are averages of a field continuous at `x`,
-  so they converge to the unit vector `∇u(x) / ‖∇u(x)‖`
-  (`TauCeti.tendsto_setAverage_polarDensity_of_ae_eq`), and `x` is in the reduced boundary.
+* _Blow-ups._ If $`u` has a nonzero derivative $`L` at $`x`, the blow-ups
+  $`(y \mapsto x + r y)^{-1}(\{y \mid u(x) < u(y)\})` converge locally in measure, as $`r \to 0^+`,
+  to the half-space $`\{y \mid 0 < L(y)\}`
+  ({name}`HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`).
+* _The normal._ By the blow-up theorem, at a point $`x` of the reduced boundary the same blow-ups
+  converge to $`\{y \mid \langle y, \nu \rangle < 0\}`, where $`\nu` is the outer normal. A
+  half-space through the origin determines its unit normal, so
+  $`\nu = -\nabla u(x) / \|\nabla u(x)\|` ({forward}`HasGradientAt.outerNormal_setOf_lt`).
+* _Every level point._ The reduced boundary lies in the level set, and the perimeter measure is
+  concentrated on it, so the polar density of $`D\chi` is the continuous field
+  $`\nabla u / \|\nabla u\|` almost everywhere for the perimeter measure. The superlevel set has
+  locally finite perimeter
+  ({name}`ContDiffOn.forall_isCompact_exists_totalVariationOn_indicator_setOf_lt_ne_top`). At a
+  level point $`x`, both $`\{u > t\}` and its complement charge every ball around $`x`, so by the
+  Poincaré inequality the perimeter measure charges every small closed ball around $`x`
+  ({name}`TauCeti.variationMeasure_closedBall_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`).
+  The averages of the polar density over these balls are averages of a field continuous at $`x`, so
+  they converge to the unit vector $`\nabla u(x) / \|\nabla u(x)\|`
+  ({name}`TauCeti.tendsto_setAverage_polarDensity_of_ae_eq`), and $`x` is in the reduced boundary.
 
 ## Main results
 
-* `HasGradientAt.outerNormal_setOf_lt`: at a point of the reduced boundary of `{y | u x < u y}`
-  where `u` has nonzero gradient `g`, the outer normal is `-g / ‖g‖`.
-* `ContinuousOn.reducedBoundary_setOf_lt_subset`: for `u` continuous on `Ω`, the reduced boundary
-  of `{u > t}` in `Ω` lies in the level set.
-* `ContDiffOn.reducedBoundary_setOf_lt`: at a regular level of a `C¹` function, the reduced
-  boundary of `{u > t}` in `Ω` is `{u = t} ∩ Ω`.
-* `ContDiffOn.outerNormal_setOf_lt`: its outer normal there is `-∇u / ‖∇u‖`.
+* {forward}`HasGradientAt.outerNormal_setOf_lt`: at a point of the reduced boundary of
+  $`\{y \mid u(x) < u(y)\}` where $`u` has nonzero gradient $`g`, the outer normal is $`-g / \|g\|`.
+* {forward}`ContinuousOn.reducedBoundary_setOf_lt_subset`: for $`u` continuous on $`\Omega`, the
+  reduced boundary of $`\{u > t\}` in $`\Omega` lies in the level set.
+* {forward}`ContDiffOn.reducedBoundary_setOf_lt`: at a regular level of a $`C^1` function, the
+  reduced boundary of $`\{u > t\}` in $`\Omega` is $`\{u = t\} \cap \Omega`.
+* {forward}`ContDiffOn.outerNormal_setOf_lt`: its outer normal there is $`-\nabla u / \|\nabla u\|`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Proc. Centre Math. Anal. 3, 1983, §14 (sets
-  whose boundary is a `C¹` hypersurface, with the inner normal).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 15.
+* L. Simon, _Lectures on Geometric Measure Theory_, Proc. Centre Math. Anal. 3, 1983, §14 (sets
+  whose boundary is a $`C^1` hypersurface, with the inner normal).
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 15.
 -/
 
 public section
@@ -75,9 +80,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → ℝ}
   {Ω : Opens E} {t : ℝ} {g x : E}
 
-/-- **The outer normal at a regular point.** Let `E` have dimension `n ≥ 2` and let `μ` be an
-additive Haar measure. If `u` has a nonzero gradient `g` at a point `x` of the reduced boundary of
-`{y | u x < u y}` in `Ω`, then the outer normal there is `-g / ‖g‖`. -/
+/-- *The outer normal at a regular point.* Let {lean}`E` have dimension $`n \ge 2` and let {lean}`μ`
+be an additive Haar measure. If {lean}`u` has a nonzero gradient {lean}`g` at a point {lean}`x` of
+the reduced boundary of {lean}`{y | u x < u y}` in {lean}`Ω`, then the outer normal there is
+$`-g / \|g\|`. -/
 theorem HasGradientAt.outerNormal_setOf_lt (hn : 2 ≤ finrank ℝ E) (hu : HasGradientAt u g x)
     (hg : g ≠ 0) (hx : x ∈ reducedBoundary μ Ω {y | u x < u y}) :
     outerNormal μ Ω {y | u x < u y} x = -(‖g‖⁻¹ • g) := by
@@ -100,8 +106,8 @@ theorem HasGradientAt.outerNormal_setOf_lt (hn : 2 ≤ finrank ℝ E) (hu : HasG
     exact norm_smul_inv_norm (𝕜 := ℝ) hg
   exact ((setOf_inner_lt_zero_ae_eq_iff hunit (norm_outerNormal hx)).1 hae).symm
 
-/-- **The reduced boundary of a superlevel set lies in the level set.** If `u` is continuous on
-`Ω`, the reduced boundary of `{u > t}` in `Ω` lies in `{u = t} ∩ Ω`. -/
+/-- *The reduced boundary of a superlevel set lies in the level set.* If {lean}`u` is continuous on
+{lean}`Ω`, the reduced boundary of $`\{u > t\}` in {lean}`Ω` lies in $`\{u = t\} \cap \Omega`. -/
 theorem ContinuousOn.reducedBoundary_setOf_lt_subset (hu : ContinuousOn u Ω) :
     reducedBoundary μ Ω {x | t < u x} ⊆ {x | u x = t} ∩ Ω := by
   intro x hx
@@ -115,7 +121,7 @@ theorem ContinuousOn.reducedBoundary_setOf_lt_subset (hu : ContinuousOn u Ω) :
 namespace ContDiffOn
 
 /-- At a point of the reduced boundary of a regular superlevel set, the outer normal is
-`-∇u / ‖∇u‖`. -/
+$`-\nabla u / \|\nabla u\|`. -/
 private theorem outerNormal_eq_of_mem_reducedBoundary (hn : 2 ≤ finrank ℝ E)
     (hu : ContDiffOn ℝ 1 u Ω) (hreg : ∀ x ∈ Ω, u x = t → fderiv ℝ u x ≠ 0)
     (hx : x ∈ reducedBoundary μ Ω {y | t < u y}) :
@@ -126,10 +132,10 @@ private theorem outerNormal_eq_of_mem_reducedBoundary (hn : 2 ≤ finrank ℝ E)
   subst hxt
   exact hd.hasGradientAt.outerNormal_setOf_lt hn hg hx
 
-/-- **The reduced boundary of a regular superlevel set is the level set.** In dimension `n ≥ 2`,
-if `u` is `C¹` on an open set `Ω` and `t` is a regular level of `u` on `Ω`, so that `u` has
-nonzero derivative at every point of `Ω` where `u = t`, then the reduced boundary of `{u > t}` in
-`Ω` is `{u = t} ∩ Ω`. -/
+/-- *The reduced boundary of a regular superlevel set is the level set.* In dimension $`n \ge 2`, if
+{lean}`u` is $`C^1` on an open set {lean}`Ω` and {lean}`t` is a regular level of {lean}`u` on
+{lean}`Ω`, so that {lean}`u` has nonzero derivative at every point of {lean}`Ω` where $`u = t`, then
+the reduced boundary of $`\{u > t\}` in {lean}`Ω` is $`\{u = t\} \cap \Omega`. -/
 theorem reducedBoundary_setOf_lt (hn : 2 ≤ finrank ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
     (hreg : ∀ x ∈ Ω, u x = t → fderiv ℝ u x ≠ 0) :
     reducedBoundary volume Ω {x | t < u x} = {x | u x = t} ∩ Ω := by
@@ -168,9 +174,10 @@ theorem reducedBoundary_setOf_lt (hn : 2 ≤ finrank ℝ E) (hu : ContDiffOn ℝ
   exact mem_reducedBoundary.2 ⟨hxΩ, N x, hN, tendsto_setAverage_polarDensity_of_ae_eq hxΩ hpol
     ((hgc.norm.inv₀ (norm_ne_zero_iff.2 hg)).smul hgc) hpos⟩
 
-/-- **The outer normal of a regular superlevel set.** In dimension `n ≥ 2`, if `u` is `C¹` on an
-open set `Ω` and `t` is a regular level of `u` on `Ω`, then at every point `x ∈ Ω` with `u x = t`
-the outer normal of `{u > t}` in `Ω` is `-∇u(x) / ‖∇u(x)‖`. -/
+/-- *The outer normal of a regular superlevel set.* In dimension $`n \ge 2`, if {lean}`u` is $`C^1`
+on an open set {lean}`Ω` and {lean}`t` is a regular level of {lean}`u` on {lean}`Ω`, then at every
+point $`x \in \Omega` with {lean}`u x = t` the outer normal of $`\{u > t\}` in {lean}`Ω` is
+$`-\nabla u(x) / \|\nabla u(x)\|`. -/
 theorem outerNormal_setOf_lt (hn : 2 ≤ finrank ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
     (hreg : ∀ x ∈ Ω, u x = t → fderiv ℝ u x ≠ 0) (hxΩ : x ∈ Ω) (hxt : u x = t) :
     outerNormal volume Ω {y | t < u y} x = -(‖∇ u x‖⁻¹ • ∇ u x) :=

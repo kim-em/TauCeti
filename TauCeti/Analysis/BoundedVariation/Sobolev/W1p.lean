@@ -9,32 +9,37 @@ public import TauCeti.Analysis.BoundedVariation.Sobolev.Sharp
 public import TauCeti.Analysis.Sobolev.W1p.Basic
 import TauCeti.Analysis.BoundedVariation.W1p
 import TauCeti.Analysis.Sobolev.W1p.LevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sharp Sobolev inequality in `W^{1,1}`
+# The sharp Sobolev inequality in $`W^{1,1}`
 
-In a real Euclidean space of dimension `n ≥ 2`, put `ωₙ = volume (ball 0 1)` and
-`p = n / (n - 1)`. Every `u ∈ W^{1,1}(E)` satisfies
+In a real Euclidean space of dimension $`n \ge 2`, put
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))` and $`p = n / (n - 1)`. Every
+$`u \in W^{1,1}(E)` satisfies
 
-`‖u‖ₚ ≤ (n ωₙ^(1/n))⁻¹ ∫ ‖∇u‖`
+$`\|u\|_p \le (n \omega_n^{1/n})^{-1} \int \|\nabla u\|`
 
-(`TauCeti.W1p.eLpNorm_value_le_inv_mul_lintegral_enorm_gradient`), since the total variation of
-`u` is at most `∫ ‖∇u‖`. The constant is optimal, as smooth compactly supported functions
-approximating the indicator of a ball show
-(`TauCeti.exists_contDiff_near_extremizers_sharp_sobolev`), but no nonzero function of `W^{1,1}`
-attains it (`TauCeti.W1p.eLpNorm_value_eq_inv_mul_lintegral_enorm_gradient_iff`).
+({forward}`TauCeti.W1p.eLpNorm_value_le_inv_mul_lintegral_enorm_gradient`), since the total
+variation of $`u` is at most $`\int \|\nabla u\|`. The constant is optimal, as smooth compactly
+supported functions approximating the indicator of a ball show
+({name (scope := "TauCeti.Analysis.BoundedVariation.Sobolev.Sharpness")}`TauCeti.exists_contDiff_near_extremizers_sharp_sobolev`),
+but no nonzero function of $`W^{1,1}` attains it
+({forward}`TauCeti.W1p.eLpNorm_value_eq_inv_mul_lintegral_enorm_gradient_iff`).
 
-A function attaining equality in `W^{1,1}` attains it in the BV inequality as well, so it is a.e.
-a constant multiple of an indicator
-(`TauCeti.eLpNorm_eq_inv_mul_totalVariationOn_iff_exists_ae_eq_smul_indicator`) and takes only two
-values a.e. The weak gradient of a Sobolev function vanishes a.e. on each of its level sets
-(`TauCeti.W1p.gradient_ae_eq_zero_on_level_set`), so the gradient vanishes a.e.
-(`TauCeti.W1p.ae_gradient_eq_zero_of_ae_eq_smul_indicator`), and then so does the function.
+A function attaining equality in $`W^{1,1}` attains it in the BV inequality as well, so it is a.e. a
+constant multiple of an indicator
+({name}`TauCeti.eLpNorm_eq_inv_mul_totalVariationOn_iff_exists_ae_eq_smul_indicator`) and takes only
+two values a.e. The weak gradient of a Sobolev function vanishes a.e. on each of its level sets
+({name}`TauCeti.W1p.gradient_ae_eq_zero_on_level_set`), so the gradient vanishes a.e.
+({name}`TauCeti.W1p.ae_gradient_eq_zero_of_ae_eq_smul_indicator`), and then so does the function.
 
 ## References
 
 * N. Fusco, F. Maggi, A. Pratelli, *The sharp quantitative Sobolev inequality for functions of
-  bounded variation*, J. Funct. Anal. **244** (2007), §1, inequality (1.4) and its equality case.
+  bounded variation*, J. Funct. Anal. *244* (2007), §1, inequality (1.4) and its equality case.
 -/
 
 public noncomputable section
@@ -47,13 +52,14 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0}
 
-/-- On the whole space, the total variation of `u ∈ W^{1,1}(E)` is at most `∫ ‖∇u‖`. -/
+/-- On the whole space, the total variation of $`u \in W^{1,1}(E)` is at most $`\int \|\nabla u\|`.
+-/
 private theorem W1p.totalVariationOn_top_value_le (u : W1p (volume : Measure E) ⊤ 1) :
     totalVariationOn volume ⊤ (W1p.value u) ≤ ∫⁻ x, ‖W1p.gradient u x‖ₑ := by
   simpa only [Opens.coe_top, Measure.restrict_univ] using W1p.totalVariationOn_value_le u
 
-/-- **The sharp Sobolev inequality in `W^{1,1}`.** In dimension `n ≥ 2`, every `u ∈ W^{1,1}(E)`
-satisfies `‖u‖ₚ ≤ (n ωₙ^(1/n))⁻¹ ∫ ‖∇u‖` for `p = n / (n - 1)`. -/
+/-- *The sharp Sobolev inequality in $`W^{1,1}`.* In dimension $`n \ge 2`, every $`u \in W^{1,1}(E)`
+satisfies $`\|u\|_p \le (n \omega_n^{1/n})^{-1} \int \|\nabla u\|` for $`p = n / (n - 1)`. -/
 theorem W1p.eLpNorm_value_le_inv_mul_lintegral_enorm_gradient
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (u : W1p (volume : Measure E) ⊤ 1) :
     eLpNorm (W1p.value u) p volume ≤
@@ -62,9 +68,9 @@ theorem W1p.eLpNorm_value_le_inv_mul_lintegral_enorm_gradient
   (eLpNorm_le_inv_mul_totalVariationOn (W1p.integrable_value u) hp).trans
     (by gcongr; exact W1p.totalVariationOn_top_value_le u)
 
-/-- **No nonzero function of `W^{1,1}` attains the sharp Sobolev inequality.** In dimension
-`n ≥ 2`, `u ∈ W^{1,1}(E)` satisfies `‖u‖ₚ = (n ωₙ^(1/n))⁻¹ ∫ ‖∇u‖` for `p = n / (n - 1)` only when
-`u = 0` a.e. -/
+/-- *No nonzero function of $`W^{1,1}` attains the sharp Sobolev inequality.* In dimension
+$`n \ge 2`, $`u \in W^{1,1}(E)` satisfies $`\|u\|_p = (n \omega_n^{1/n})^{-1} \int \|\nabla u\|` for
+$`p = n / (n - 1)` only when $`u = 0` a.e. -/
 theorem W1p.eLpNorm_value_eq_inv_mul_lintegral_enorm_gradient_iff
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (u : W1p (volume : Measure E) ⊤ 1) :
     eLpNorm (W1p.value u) p volume =

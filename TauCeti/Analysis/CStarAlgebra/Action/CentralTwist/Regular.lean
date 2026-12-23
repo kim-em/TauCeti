@@ -9,43 +9,50 @@ public import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Covariant
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Regular
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.MeasureTheory.Function.L2Space.TranslationKernel
+
+set_option doc.verso true
 /-!
 # Twisted regular covariant pairs
 
-The regular covariant pair induced by a nondegenerate representation `ρ` has the ordinary
+The regular covariant pair induced by a nondegenerate representation $`\rho` has the ordinary
 regular coefficient representation and the projective translations
-`U_s ξ(r) = ρ'(α.multiplier r⁻¹ (ω(s, s⁻¹r))) ξ(s⁻¹r)`.
-Here `ρ'` is the multiplier extension. The multiplier field is continuous after evaluation
+$`U_s \xi(r) = \rho'(\alpha.\operatorname{multiplier}(r^{-1})(\omega(s, s^{-1}r)))\,\xi(s^{-1}r)`.
+Here $`\rho'` is the multiplier extension. The multiplier field is continuous after evaluation
 at each fixed vector. The construction applies to arbitrary locally compact groups with
 inner-regular Haar measure.
 
-The construction uses `CovariantRepresentation.regular` and the left regular representation.
-Its multiplier extension acts pointwise by `ρ'(α.multiplier r⁻¹ m)`.
+The construction uses
+{name (full := TauCeti.CStarAction.CovariantRepresentation.regular)}`CovariantRepresentation.regular`
+and the left regular representation. Its multiplier extension acts pointwise by
+$`\rho'(\alpha.\operatorname{multiplier}(r^{-1})(m))`.
 
 The integrated form of the twisted regular pair has the matrix coefficients
-`⟪η, (π ⋊ U)(f) ξ⟫ = ∫ s, ∫ r, ⟪η r, ρ (α_{r⁻¹}(f s)) (ρ'(m s r) (ξ (s⁻¹ r)))⟫`, where
-`m s r = α.multiplier r⁻¹ (ω(s, s⁻¹r))`.
-At `r = 1` the twisting factor is the unitary `ρ'(ω(s, s⁻¹))`, so when `ρ` is faithful and the
-measure is positive on nonempty open sets, the integrated form is injective on `C_c(G, A)`. This
-is the input needed to show that the supremum of the integrated norms of twisted covariant pairs
-is a norm, rather than merely a seminorm, on the twisted convolution algebra.
+$`\langle \eta, (\pi \rtimes U)(f)\,\xi \rangle = \int\!\int \langle \eta(r), \rho(\alpha_{r^{-1}}(f(s)))\,\rho'(m(s, r))\,\xi(s^{-1} r) \rangle \, dr \, ds`,
+where $`m(s, r) = \alpha.\operatorname{multiplier}(r^{-1})(\omega(s, s^{-1}r))`.
+At $`r = 1` the twisting factor is the unitary $`\rho'(\omega(s, s^{-1}))`, so when $`\rho` is
+faithful and the measure is positive on nonempty open sets, the integrated form is injective on
+$`C_c(G, A)`. This is the input needed to show that the supremum of the integrated norms of
+twisted covariant pairs is a norm, rather than merely a seminorm, on the twisted convolution
+algebra.
 
 ## Main definitions and statements
 
-* `TauCeti.CStarAction.CentralCovariantPair.regular`: the twisted regular covariant pair on
-  `L²(G, H)` induced by a nondegenerate representation `ρ`.
-* `TauCeti.CStarAction.CentralCovariantPair.coeFn_regular_unitaryMap`: the projective translation
-  formula.
-* `TauCeti.CStarAction.CentralCovariantPair.inner_integratedOperator_regular_apply`: the matrix
-  coefficients of the integrated twisted regular pair.
-* `TauCeti.CStarAction.CentralCovariantPair.injective_integratedOperator_regular`: the integrated
-  twisted regular pair induced by a faithful nondegenerate `ρ` is injective on `C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.regular`: the twisted regular covariant pair
+  on $`L^2(G, H)` induced by a nondegenerate representation $`\rho`.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.coeFn_regular_unitaryMap`: the projective
+  translation formula.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.inner_integratedOperator_regular_apply`: the
+  matrix coefficients of the integrated twisted regular pair.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.injective_integratedOperator_regular`: the
+  integrated twisted regular pair induced by a faithful nondegenerate $`\rho` is injective on
+  $`C_c(G, A)`.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*,
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_,
   Math. Proc. Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
-* The untwisted regular construction in `TauCeti.Analysis.CStarAlgebra.Action.Covariant.Regular`.
+* The untwisted regular construction in
+  {module}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.Regular`.
 -/
 
 public section
@@ -209,7 +216,7 @@ private theorem continuous_regularUnitary_apply (ξ : Lp H 2 μ) :
         unitary (Lp H 2 μ →L[ℂ] Lp H 2 μ)) η).le
   · exact μ.continuous_leftRegular_apply 2 ENNReal.ofNat_ne_top ξ
 
-/-- The twisted regular covariant pair on `L²(G,H)` induced by a nondegenerate coefficient
+/-- The twisted regular covariant pair on $`L^2(G,H)` induced by a nondegenerate coefficient
 representation. The coefficient is the ordinary regular coefficient representation. -/
 def regular : CentralCovariantPair (Lp H 2 μ) α ω where
   pi := (CovariantRepresentation.regular α ρ μ).coefficient
@@ -250,7 +257,7 @@ theorem toCovariantRepresentation_regular_one :
     μ.coeFn_leftRegular (𝕜 := ℂ) 2 s ξ] with r h₁ h₂
   simpa using h₁.trans (by simpa using h₂.symm)
 
-/-! ### Matrix coefficients and faithfulness -/
+/-! # Matrix coefficients and faithfulness -/
 
 section Integrated
 
@@ -258,10 +265,11 @@ open scoped CStarAlgebra CompactlySupported InnerProductSpace
 
 variable {α ω ρ hρ μ}
 
-/-- Matrix coefficients of the integrated twisted regular pair: for `f ∈ C_c(G, A)` and
-`ξ, η ∈ L²(G, H)`, `⟪η, (π ⋊ U)(f) ξ⟫` is
-`∫ s, ∫ r, ⟪η r, ρ (α_{r⁻¹}(f s)) (ρ'(α.multiplier r⁻¹ (ω(s, s⁻¹r))) (ξ (s⁻¹ r)))⟫ dr ds`,
-where `ρ'` is the multiplier extension of `ρ`. -/
+/-- Matrix coefficients of the integrated twisted regular pair: for $`f \in C_c(G, A)` and
+$`\xi, \eta \in L^2(G, H)`, $`\langle \eta, (\pi \rtimes U)(f)\,\xi \rangle` is
+$`\int \int \langle \eta(r), \rho(\alpha_{r^{-1}}(f(s)))(\rho'(\alpha_{r^{-1}}(\omega(s, s^{-1}r)))(\xi(s^{-1} r))) \rangle \, dr \, ds`
+(with $`\alpha_{r^{-1}}` acting on $`\omega(s, s^{-1}r)` through its multiplier extension), where
+$`\rho'` is the multiplier extension of {lean}`ρ`. -/
 theorem inner_integratedOperator_regular_apply (f : C_c(G, A)) (η ξ : Lp H 2 μ) :
     ⟪η, (regular α ω ρ hρ μ).integratedOperator μ f ξ⟫_ℂ =
       ∫ s, ∫ r, ⟪η r, ρ (α r⁻¹ (f s)) (ρ.multiplierExtension hρ
@@ -277,9 +285,9 @@ theorem inner_integratedOperator_regular_apply (f : C_c(G, A)) (η ξ : Lp H 2 �
 
 variable [μ.IsOpenPosMeasure]
 
-/-- The integrated twisted regular pair induced by a faithful nondegenerate representation `ρ` of
-`A` is injective on `C_c(G, A)`, for a measure positive on nonempty open sets such as a Haar
-measure. -/
+/-- The integrated twisted regular pair induced by a faithful nondegenerate representation {lean}`ρ`
+of {lean}`A` is injective on $`C_c(G, A)`, for a measure positive on nonempty open sets such as a
+Haar measure. -/
 theorem injective_integratedOperator_regular (hρi : Function.Injective ρ) :
     Function.Injective ((regular α ω ρ hρ μ).integratedOperator μ) := by
   refine (injective_iff_map_eq_zero _).2 fun f hf => ?_

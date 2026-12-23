@@ -18,80 +18,92 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Subsequence
 import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.MeasureTheory.Integral.Lebesgue.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of families of bounded variation
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` with an additive Haar
-measure. This file proves that a family of functions bounded in `L¹(Ω)` and in total variation on
-`Ω` is relatively compact in `L¹_loc(Ω)`: its restrictions to any compact `K ⊆ Ω` form a totally
-bounded subset of `L¹(K)`. This is the compactness theorem for functions of bounded variation
-used to extract convergent subsequences in the direct method and in blow-up arguments for sets of
-finite perimeter; lower semicontinuity of the variation
-(`TauCeti.totalVariationOn_le_liminf`) then controls the variation of the limit.
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` with an additive
+Haar measure. This file proves that a family of functions bounded in $`L^1(\Omega)` and in total
+variation on $`\Omega` is relatively compact in $`L^1_{\mathrm{loc}}(\Omega)`: its restrictions to
+any compact $`K \subseteq \Omega` form a totally bounded subset of $`L^1(K)`. This is the
+compactness theorem for functions of bounded variation used to extract convergent subsequences in
+the direct method and in blow-up arguments for sets of finite perimeter; lower semicontinuity of the
+variation ({name}`TauCeti.totalVariationOn_le_liminf`) then controls the variation of the limit.
 
 The proof follows the Fréchet–Kolmogorov criterion
-(`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`), whose hypotheses
+({name}`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`), whose hypotheses
 come from two estimates of independent interest.
 
-* **The translation estimate.** If the segments `x + [0, 1] h` starting in `V` lie in `Ω`, then
-  `∫_V |u (x + h) - u x| dx ≤ ‖h‖ |Du|(Ω)`. By the duality `∫_V |w| = sup ∫ w g` over scalar test
-  functions `|g| ≤ 1` on `V`, it suffices to bound `∫ (u (x + h) - u x) g x dx`. Translation
-  invariance turns this into `∫ u (g (· - h) - g)`, and `g (y - h) - g y = div ψ y` for the test
-  vector field `ψ y = -(∫₀¹ g (y - t h) dt) h`, of norm at most `‖h‖`
-  (`TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_totalVariationOn`, in
-  `TauCeti.Analysis.BoundedVariation.Translation`).
-* **Multiplication by a smooth cutoff.** For smooth `χ` with `|χ| ≤ c`,
-  `|D(χ u)|(Ω') ≤ c |Du|(Ω) + ∫_{Ω'} ‖Dχ‖ |u|` whenever `tsupport χ ∩ Ω' ⊆ Ω`
-  (`TauCeti.totalVariationOn_mul_le`, in `TauCeti.Analysis.BoundedVariation.Multiplication`).
+* *The translation estimate.* If the segments $`x + [0, 1] h` starting in $`V` lie in $`\Omega`,
+  then $`\int_V |u(x + h) - u(x)| \, dx \le \|h\| \, |Du|(\Omega)`. By the duality
+  $`\int_V |w| = \sup \int w g` over scalar test functions $`|g| \le 1` on $`V`, it suffices to
+  bound $`\int (u(x + h) - u(x)) g(x) \, dx`. Translation invariance turns this into
+  $`\int u (g(\cdot - h) - g)`, and $`g(y - h) - g(y) = \operatorname{div}(\psi, y)` for the test
+  vector field $`\psi(y) = -\left(\int_0^1 g(y - t h) \, dt\right) h`, of norm at most $`\|h\|`
+  ({name}`TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_totalVariationOn`, in
+  {module}`TauCeti.Analysis.BoundedVariation.Translation`).
+* *Multiplication by a smooth cutoff.* For smooth $`\chi` with $`|\chi| \le c`,
+  $`|D(\chi u)|(\Omega') \le c |Du|(\Omega) + \int_{\Omega'} \|D\chi\| |u|` whenever
+  $`\operatorname{tsupport}(\chi) \cap \Omega' \subseteq \Omega`
+  ({name}`TauCeti.totalVariationOn_mul_le`, in
+  {module}`TauCeti.Analysis.BoundedVariation.Multiplication`).
 
-A cutoff equal to one near `K` and supported in `Ω` turns the family into one supported in a fixed
-compact set, bounded in `L¹` and in variation on the whole space, to which the translation
+A cutoff equal to one near $`K` and supported in $`\Omega` turns the family into one supported in a
+fixed compact set, bounded in $`L^1` and in variation on the whole space, to which the translation
 estimate and the Fréchet–Kolmogorov criterion apply.
 
-A diagonal argument over a compact exhaustion of `Ω`
-(`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`) turns this into
-sequential compactness: a sequence locally bounded in `L¹` and in variation on `Ω` has a subsequence
-converging in `L¹_loc(Ω)`. For indicators, the limit is again an indicator up to a null set, so
-a sequence of sets with locally bounded perimeter in `Ω` has a subsequence converging locally in
-measure to a measurable set, whose perimeter is controlled by `TauCeti.perimeter_le_liminf`. No
-bound on the volumes is needed, as in the blow-up arguments for sets of finite perimeter.
+A diagonal argument over a compact exhaustion of $`\Omega`
+({name}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`) turns this into
+sequential compactness: a sequence locally bounded in $`L^1` and in variation on $`\Omega` has a
+subsequence converging in $`L^1_{\mathrm{loc}}(\Omega)`. For indicators, the limit is again an
+indicator up to a null set, so a sequence of sets with locally bounded perimeter in $`\Omega` has a
+subsequence converging locally in measure to a measurable set, whose perimeter is controlled by
+{name}`TauCeti.perimeter_le_liminf`. No bound on the volumes is needed, as in the blow-up arguments
+for sets of finite perimeter.
 
-When the global inclusion `BV.toL1CLM : BV μ Ω →L[ℝ] (E →₁[μ.restrict Ω] ℝ)` is a compact operator
-(for an arbitrary measure `μ` and open set `Ω`), the same compactness conclusions hold globally on
-`Ω`: norm-bounded sequences in `BV μ Ω` have `L¹(Ω)`-convergent subsequences respecting the norm
+When the global inclusion {name (full := TauCeti.BV.toL1CLM)}`BV.toL1CLM` of
+$`\operatorname{BV}(\mu, \Omega)` into $`L^1(\Omega)` (with respect to $`\mu` restricted to
+$`\Omega`) is a compact operator (for an arbitrary measure $`\mu` and open set $`\Omega`), the same
+compactness conclusions hold globally on $`\Omega`: norm-bounded sequences in
+$`\operatorname{BV}(\mu, \Omega)` have $`L^1(\Omega)`-convergent subsequences respecting the norm
 bound and lower semicontinuity of variation, bounded families are totally bounded and relatively
-compact in `L¹(Ω)`, and on finite-measure domains sequences of sets with uniformly bounded
-perimeter converge globally in measure on `Ω` along a subsequence. Compactness of `BV.toL1CLM` is
-also invariant under positive scalar rescaling of the measure `μ`.
+compact in $`L^1(\Omega)`, and on finite-measure domains sequences of sets with uniformly bounded
+perimeter converge globally in measure on $`\Omega` along a subsequence. Compactness of
+{name (full := TauCeti.BV.toL1CLM)}`BV.toL1CLM` is also invariant under positive scalar rescaling of
+the measure $`\mu`.
 
 ## Main results
 
-* `TauCeti.totallyBounded_of_setLIntegral_le_of_totalVariationOn_le` and
-  `TauCeti.isCompact_closure_of_setLIntegral_le_of_totalVariationOn_le`: a family bounded in
-  `L¹(Ω)` and in variation on `Ω` is totally bounded, and relatively compact, in `L¹(K)` for every
-  compact `K ⊆ Ω`.
-* `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le`: a sequence locally
-  bounded in `L¹` and in variation on `Ω` has a subsequence converging in `L¹_loc(Ω)`.
-* `TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`: compactness for sets of
-  locally finite perimeter.
-* `TauCeti.BV.isCompactOperator_toL1CLM_smul_measure` and
-  `TauCeti.BV.isCompactOperator_toL1CLM_smul_measure_iff`: invariance of compactness of
-  `BV.toL1CLM` under positive rescaling of the measure.
-* `TauCeti.BV.exists_subseq_tendsto_toL1_of_isCompactOperator`,
-  `TauCeti.totallyBounded_of_isCompactOperator_toL1CLM`,
-  `TauCeti.isCompact_closure_of_isCompactOperator_toL1CLM`,
-  `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompactOperator_toL1CLM`, and
-  `TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_isCompactOperator_toL1CLM`: global
-  compactness consequences of `IsCompactOperator BV.toL1CLM`.
+* {forward}`TauCeti.totallyBounded_of_setLIntegral_le_of_totalVariationOn_le` and
+  {forward}`TauCeti.isCompact_closure_of_setLIntegral_le_of_totalVariationOn_le`: a family bounded
+  in $`L^1(\Omega)` and in variation on $`\Omega` is totally bounded, and relatively compact, in
+  $`L^1(K)` for every compact $`K \subseteq \Omega`.
+* {forward}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le`: a sequence
+  locally bounded in $`L^1` and in variation on $`\Omega` has a subsequence converging in
+  $`L^1_{\mathrm{loc}}(\Omega)`.
+* {forward}`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`: compactness for
+  sets of locally finite perimeter.
+* {forward}`TauCeti.BV.isCompactOperator_toL1CLM_smul_measure` and
+  {forward}`TauCeti.BV.isCompactOperator_toL1CLM_smul_measure_iff`: invariance of compactness of
+  {name (full := TauCeti.BV.toL1CLM)}`BV.toL1CLM` under positive rescaling of the measure.
+* {forward}`TauCeti.BV.exists_subseq_tendsto_toL1_of_isCompactOperator`,
+  {forward}`TauCeti.totallyBounded_of_isCompactOperator_toL1CLM`,
+  {forward}`TauCeti.isCompact_closure_of_isCompactOperator_toL1CLM`,
+  {forward}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompactOperator_toL1CLM`, and
+  {forward}`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_isCompactOperator_toL1CLM`:
+  global compactness consequences of {name}`IsCompactOperator` for
+  {name (full := TauCeti.BV.toL1CLM)}`BV.toL1CLM`.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Theorem 3.23 and Remark 3.24.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.2,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.2,
   Theorem 5.5, and §5.2.3, Theorem 4.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Theorem 12.26 and
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Theorem 12.26 and
   Corollary 12.27.
 -/
 
@@ -114,9 +126,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {K : Set E} {S : Set (E → ℝ)} {M : ℝ≥0∞}
 
-/-- **The Fréchet--Kolmogorov step.** A family in `L¹(μ)` vanishing almost everywhere off a bounded
-set `L`, bounded in `L¹` and in total variation on the whole space, is totally bounded in `L¹(μ)`:
-the translation estimate gives the equicontinuity under translations. -/
+/-- *The Fréchet--Kolmogorov step.* A family in $`L^1(\mu)` vanishing almost everywhere off a
+bounded set {lean}`L`, bounded in $`L^1` and in total variation on the whole space, is totally
+bounded in $`L^1(\mu)`: the translation estimate gives the equicontinuity under translations. -/
 theorem totallyBounded_of_lintegral_le_of_totalVariationOn_le {S : Set (Lp ℝ 1 μ)} {L : Set E}
     {B : ℝ≥0∞} (hL : Bornology.IsBounded L) (hM : M ≠ ⊤) (hB : B ≠ ⊤)
     (hsupp : ∀ f ∈ S, ∀ᵐ x ∂μ, x ∉ L → f x = 0)
@@ -136,14 +148,15 @@ theorem totallyBounded_of_lintegral_le_of_totalVariationOn_le {S : Set (Lp ℝ 1
     refine (mul_le_mul' ?_ (hvar f hf)).trans hδε.le
     exact eNorm_le_coe.mpr (by exact_mod_cast hh.le)
 
-/-- **Compactness of families of bounded variation.** Let `S` be a family of functions on `Ω`
-that is bounded in `L¹(Ω)` and in variation on `Ω`: `∫_Ω |u| ≤ M` and `|Du|(Ω) ≤ M` for every
-`u ∈ S`, with `M < ∞`. Then for every compact `K ⊆ Ω` the restrictions to `K` of the members of
-`S` form a totally bounded subset of `L¹(K)`.
+/-- *Compactness of families of bounded variation.* Let {lean}`S` be a family of functions on
+{lean}`Ω` that is bounded in $`L^1(\Omega)` and in variation on {lean}`Ω`:
+$`\int_{\Omega} |u| \le M` and $`|Du|(\Omega) \le M` for every $`u \in S`, with $`M < \infty`. Then
+for every compact $`K \subseteq \Omega` the restrictions to {lean}`K` of the members of {lean}`S`
+form a totally bounded subset of $`L^1(K)`.
 
-Since only a neighbourhood of `K` enters, a family that is merely locally bounded in `L¹` and in
-variation is totally bounded in `L¹(K)` for every compact `K ⊆ Ω`: apply this to an open
-neighbourhood of `K` with compact closure in `Ω`. -/
+Since only a neighbourhood of {lean}`K` enters, a family that is merely locally bounded in $`L^1`
+and in variation is totally bounded in $`L^1(K)` for every compact $`K \subseteq \Omega`: apply this
+to an open neighbourhood of {lean}`K` with compact closure in {lean}`Ω`. -/
 theorem totallyBounded_of_setLIntegral_le_of_totalVariationOn_le (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) (hM : M ≠ ⊤) (hmeas : ∀ u ∈ S, AEStronglyMeasurable u (μ.restrict Ω))
     (hbdd : ∀ u ∈ S, ∫⁻ x in Ω, ‖u x‖ₑ ∂μ ≤ M) (hvar : ∀ u ∈ S, totalVariationOn μ Ω u ≤ M) :
@@ -194,9 +207,9 @@ theorem totallyBounded_of_setLIntegral_le_of_totalVariationOn_le (hK : IsCompact
     (fun u _ x hx => by
       rw [Pi.mul_apply, (hχK x hx).self_of_nhds, one_mul]) hT
 
-/-- **Compactness of families of bounded variation**, in the form of a compact embedding: under
-the hypotheses of `TauCeti.totallyBounded_of_setLIntegral_le_of_totalVariationOn_le`, the closure in
-`L¹(K)` of the restrictions to `K` of the members of `S` is compact. -/
+/-- *Compactness of families of bounded variation*, in the form of a compact embedding: under the
+hypotheses of {name}`TauCeti.totallyBounded_of_setLIntegral_le_of_totalVariationOn_le`, the closure
+in $`L^1(K)` of the restrictions to {lean}`K` of the members of {lean}`S` is compact. -/
 theorem isCompact_closure_of_setLIntegral_le_of_totalVariationOn_le (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) (hM : M ≠ ⊤) (hmeas : ∀ u ∈ S, AEStronglyMeasurable u (μ.restrict Ω))
     (hbdd : ∀ u ∈ S, ∫⁻ x in Ω, ‖u x‖ₑ ∂μ ≤ M) (hvar : ∀ u ∈ S, totalVariationOn μ Ω u ≤ M) :
@@ -204,16 +217,17 @@ theorem isCompact_closure_of_setLIntegral_le_of_totalVariationOn_le (hK : IsComp
   (totallyBounded_of_setLIntegral_le_of_totalVariationOn_le hK hKΩ hM hmeas hbdd
     hvar).closure.isCompact_of_isClosed isClosed_closure
 
-/-! ### Sequential compactness in `L¹_loc` -/
+/-! ### Sequential compactness in $`L^1_{\mathrm{loc}}` -/
 
-/-- **Sequential compactness of sequences of locally bounded variation.** Let `u n` be a sequence
-of functions that is locally bounded in `L¹` and in variation on `Ω`: every compact `K ⊆ Ω` has an
-open neighbourhood `U ⊆ Ω` on which `∫_U |u n|` and `|D(u n)|(U)` are bounded uniformly in `n`.
-Then a subsequence converges in `L¹_loc(Ω)` to a locally integrable function `v`: for every
-compact `K ⊆ Ω`, `∫_K |u (φ j) - v| → 0`.
+/-- *Sequential compactness of sequences of locally bounded variation.* Let $`u(n)` be a sequence of
+functions that is locally bounded in $`L^1` and in variation on {lean}`Ω`: every compact
+$`K \subseteq \Omega` has an open neighbourhood $`U \subseteq \Omega` on which $`\int_U |u n|` and
+$`|D(u(n))|(U)` are bounded uniformly in $`n`. Then a subsequence converges in
+$`L^1_{\mathrm{loc}}(\Omega)` to a locally integrable function $`v`: for every compact
+$`K \subseteq \Omega`, $`\int_K |u(\varphi(j)) - v| \to 0`.
 
 The variation of the limit is controlled by lower semicontinuity
-(`TauCeti.totalVariationOn_le_liminf`). -/
+({name}`TauCeti.totalVariationOn_le_liminf`). -/
 theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le {u : ℕ → E → ℝ}
     (hmeas : ∀ n, AEStronglyMeasurable (u n) (μ.restrict Ω))
     (hbdd : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ U ≤ Ω ∧ ∃ M : ℝ≥0,
@@ -235,14 +249,16 @@ theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le {u :
     (by rintro _ ⟨n, rfl⟩; exact (hmeas n).mono_measure (Measure.restrict_mono hUΩ le_rfl))
     (by rintro _ ⟨n, rfl⟩; exact (hb n).1) (by rintro _ ⟨n, rfl⟩; exact (hb n).2)
 
-/-- **Compactness for sets of locally finite perimeter.** Let `s n` be a sequence of
-null-measurable sets with locally bounded perimeter in `Ω`: every compact `K ⊆ Ω` has an open
-neighbourhood `U ⊆ Ω` with `P(s n; U)` bounded uniformly in `n`. Then a subsequence converges
-locally in measure in `Ω` to a measurable set `t`: `μ ((s (φ j) ∆ t) ∩ K) → 0` for every compact
-`K ⊆ Ω`. No bound on the volumes of the sets is needed.
+/-- *Compactness for sets of locally finite perimeter.* Let $`s(n)` be a sequence of null-measurable
+sets with locally bounded perimeter in {lean}`Ω`: every compact $`K \subseteq \Omega` has an open
+neighbourhood $`U \subseteq \Omega` with $`P(s(n); U)` bounded uniformly in $`n`. Then a subsequence
+converges locally in measure in {lean}`Ω` to a measurable set $`t`:
+$`\mu((s(\varphi(j)) \mathbin{\triangle} t) \cap K) \to 0` for every compact $`K \subseteq \Omega`.
+No bound on the volumes of the sets is needed.
 
-By lower semicontinuity (`TauCeti.perimeter_le_liminf`), `P(t; U) ≤ liminf P(s (φ j); U)` for
-every open `U ⊆ Ω`, so `t` has locally finite perimeter in `Ω`. -/
+By lower semicontinuity ({name}`TauCeti.perimeter_le_liminf`),
+$`P(t; U) \le \liminf P(s(\varphi(j)); U)` for every open $`U \subseteq \Omega`, so $`t` has locally
+finite perimeter in {lean}`Ω`. -/
 theorem exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le {s : ℕ → Set E}
     (hs : ∀ n, NullMeasurableSet (s n) μ)
     (hP : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ U ≤ Ω ∧ ∃ M : ℝ≥0,
@@ -316,15 +332,16 @@ section CompactOperator
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E} {Ω : Opens E}
 
-/-- View a `BV (c • μ) Ω` class as a `BV μ Ω` class for a nonzero scalar `c : ℝ≥0`. -/
+/-- View a {lean}`BV (c • μ) Ω` class as a {lean}`BV μ Ω` class for a nonzero scalar
+$`c : \mathbb{R}\ge0`. -/
 private def BV.ofSmulMeasureAux {c : ℝ≥0} (hc : c ≠ 0) (u : BV (c • μ) Ω) : BV μ Ω :=
   BV.ofFunction u <| memBV_iff.mpr
     ⟨by simpa only [IntegrableOn, Measure.restrict_smul, inv_smul_smul₀ hc] using
         u.integrableOn.smul_measure_nnreal (c := c⁻¹),
       lt_top_iff_ne_top.mpr fun h => u.totalVariationOn_lt_top.ne (by simp [h, hc])⟩
 
-/-- Transporting `BV.ofSmulMeasureAux hc u` back to `L¹((c • μ).restrict Ω)` via
-`Lp.LpToLpOfMeasureLeSMul` recovers `u.toL1`. -/
+/-- Transporting {lean}`BV.ofSmulMeasureAux hc u` back to $`L^1((c \cdot \mu)|_{\Omega})` via
+{name}`Lp.LpToLpOfMeasureLeSMul` recovers {lean}`u.toL1`. -/
 private theorem LpToLpOfMeasureLeSMul_toL1_ofSmulMeasureAux {c : ℝ≥0} (hc : c ≠ 0)
     (hle : (c • μ).restrict Ω ≤ (c : ℝ≥0∞) • μ.restrict Ω) (u : BV (c • μ) Ω) :
     Lp.LpToLpOfMeasureLeSMul ENNReal.coe_ne_top hle (BV.ofSmulMeasureAux hc u).toL1 = u.toL1 :=
@@ -332,7 +349,8 @@ private theorem LpToLpOfMeasureLeSMul_toL1_ofSmulMeasureAux {c : ℝ≥0} (hc : 
     (Measure.absolutelyContinuous_of_le_smul hle).ae_eq <|
       BV.coeFn_ofFunction (μ := μ) (Ω := Ω) (u : E → ℝ) _
 
-/-- The `BV (c • μ) Ω` norm is `c` times the `BV μ Ω` norm of `BV.ofSmulMeasureAux hc u`. -/
+/-- The {lean}`BV (c • μ) Ω` norm is {lean}`c` times the {lean}`BV μ Ω` norm of
+{lean}`BV.ofSmulMeasureAux hc u`. -/
 private theorem norm_eq_mul_norm_ofSmulMeasureAux {c : ℝ≥0} (hc : c ≠ 0) (u : BV (c • μ) Ω) :
     ‖u‖ = (c : ℝ) * ‖BV.ofSmulMeasureAux hc u‖ := by
   have hL1 (f : E → ℝ) : eLpNorm f 1 ((c • μ).restrict Ω) =
@@ -343,7 +361,8 @@ private theorem norm_eq_mul_norm_ofSmulMeasureAux {c : ℝ≥0} (hc : c ≠ 0) (
     totalVariationOn_smul_measure, BV.totalVariationOn_ofFunction, ENNReal.toReal_mul,
     ENNReal.toReal_mul, ENNReal.coe_toReal, mul_add]
 
-/-- Scalar rescaling of the ambient measure by `c : ℝ≥0` preserves compactness of `BV.toL1CLM`. -/
+/-- Scalar rescaling of the ambient measure by $`c : \mathbb{R}\ge0` preserves compactness of
+{name}`BV.toL1CLM`. -/
 theorem BV.isCompactOperator_toL1CLM_smul_measure (c : ℝ≥0)
     (hcpt : IsCompactOperator (BV.toL1CLM (μ := μ) (Ω := Ω))) :
     IsCompactOperator (BV.toL1CLM (μ := c • μ) (Ω := Ω)) := by
@@ -367,7 +386,7 @@ theorem BV.isCompactOperator_toL1CLM_smul_measure (c : ℝ≥0)
   rw [inv_eq_one_div, le_div_iff₀' hcpos, ← norm_eq_mul_norm_ofSmulMeasureAux hc u]
   exact mem_closedBall_zero_iff.mp hu
 
-/-- **Invariance of compactness of `BV.toL1CLM` under positive rescaling of the measure.** -/
+/-- *Invariance of compactness of {name}`BV.toL1CLM` under positive rescaling of the measure.* -/
 theorem BV.isCompactOperator_toL1CLM_smul_measure_iff {c : ℝ≥0} (hc : c ≠ 0) :
     IsCompactOperator (BV.toL1CLM (μ := c • μ) (Ω := Ω)) ↔
       IsCompactOperator (BV.toL1CLM (μ := μ) (Ω := Ω)) :=
@@ -376,10 +395,10 @@ theorem BV.isCompactOperator_toL1CLM_smul_measure_iff {c : ℝ≥0} (hc : c ≠ 
       exact BV.isCompactOperator_toL1CLM_smul_measure c⁻¹ h,
     BV.isCompactOperator_toL1CLM_smul_measure c⟩
 
-/-- **Sequential `L¹` compactness for bounded sequences in `BV`.** If `BV.toL1CLM` is a compact
-operator on `Ω`, every sequence `u` in `BV μ Ω` with `‖u n‖ ≤ R` has a subsequence whose `L¹(Ω)`
-classes converge to `v.toL1` for some `v : BV μ Ω` satisfying lower semicontinuity of total
-variation and `‖v‖ ≤ R`. -/
+/-- *Sequential $`L^1` compactness for bounded sequences in {name}`BV`.* If {name}`BV.toL1CLM` is a
+compact operator on {lean}`Ω`, every sequence {lean}`u` in {lean}`BV μ Ω` with $`\|u n\| \le R` has
+a subsequence whose $`L^1(\Omega)` classes converge to {name}`TauCeti.BV.toL1` of $`v` for some $`v`
+in {lean}`BV μ Ω` satisfying lower semicontinuity of total variation and $`\|v\| \le R`. -/
 theorem BV.exists_subseq_tendsto_toL1_of_isCompactOperator
     (hcpt : IsCompactOperator (BV.toL1CLM : BV μ Ω →L[ℝ] _))
     {u : ℕ → BV μ Ω} {R : ℝ} (hu : ∀ n, ‖u n‖ ≤ R) :
@@ -416,11 +435,12 @@ theorem BV.exists_subseq_tendsto_toL1_of_isCompactOperator
   · rw [BV.norm_def, hv_toL1]
     linarith [ENNReal.toReal_le_of_le_ofReal (sub_nonneg.mpr hw_norm) htvR]
 
-/-- **Total boundedness in `L¹(Ω)` from compactness of `BV.toL1CLM`.** If `BV.toL1CLM` is a compact
-operator on `Ω`, any family `S` of functions on `Ω` with `∫_Ω |u| ≤ M` and `|Du|(Ω) ≤ M` (`M < ∞`)
-gives a totally bounded set of classes in `L¹(Ω)`. Unlike the local criterion on compact subsets,
-no separate measurability assumption on `S` is required: any `f : Lp ℝ 1 (μ.restrict Ω)` agreeing
-almost everywhere with `u ∈ S` is already measurable. -/
+/-- *Total boundedness in $`L^1(\Omega)` from compactness of {name}`BV.toL1CLM`.* If
+{name}`BV.toL1CLM` is a compact operator on {lean}`Ω`, any family {lean}`S` of functions on
+{lean}`Ω` with $`\int_{\Omega} |u| \le M` and $`|Du|(\Omega) \le M` ($`M < \infty`) gives a totally
+bounded set of classes in $`L^1(\Omega)`. Unlike the local criterion on compact subsets, no separate
+measurability assumption on {lean}`S` is required: any $`f` in {lean}`Lp ℝ 1 (μ.restrict Ω)`
+agreeing almost everywhere with $`u \in S` is already measurable. -/
 theorem totallyBounded_of_isCompactOperator_toL1CLM
     (hcpt : IsCompactOperator (BV.toL1CLM : BV μ Ω →L[ℝ] _))
     {S : Set (E → ℝ)} {M : ℝ≥0∞} (hM : M ≠ ⊤)
@@ -448,9 +468,9 @@ theorem totallyBounded_of_isCompactOperator_toL1CLM
   · rw [ContinuousLinearMap.coe_coe, BV.toL1CLM_apply, BV.toL1_ofFunction]
     exact Integrable.toL1_coeFn f (L1.integrable_coeFn f)
 
-/-- **Relative compactness in `L¹(Ω)` from compactness of `BV.toL1CLM`.** Under the hypotheses of
-`TauCeti.totallyBounded_of_isCompactOperator_toL1CLM`, the closure in `L¹(Ω)` of the classes of
-members of `S` is compact. -/
+/-- *Relative compactness in $`L^1(\Omega)` from compactness of {name}`BV.toL1CLM`.* Under the
+hypotheses of {name}`TauCeti.totallyBounded_of_isCompactOperator_toL1CLM`, the closure in
+$`L^1(\Omega)` of the classes of members of {lean}`S` is compact. -/
 theorem isCompact_closure_of_isCompactOperator_toL1CLM
     (hcpt : IsCompactOperator (BV.toL1CLM : BV μ Ω →L[ℝ] _))
     {S : Set (E → ℝ)} {M : ℝ≥0∞} (hM : M ≠ ⊤)
@@ -460,11 +480,13 @@ theorem isCompact_closure_of_isCompactOperator_toL1CLM
   (totallyBounded_of_isCompactOperator_toL1CLM hcpt hM hbdd hvar).closure.isCompact_of_isClosed
     isClosed_closure
 
-/-- **Global `L¹(Ω)` sequential compactness of unbundled BV sequences.** If `BV.toL1CLM` is a
-compact operator on `Ω` and `u : ℕ → E → ℝ` is a sequence of `μ.restrict Ω`-almost-everywhere
-measurable functions bounded in `L¹(Ω)` and in total variation on `Ω` by `M < ∞`, then a
-subsequence converges globally in `L¹(Ω)` to a function `v` belonging to `MemBV μ Ω`, with
-`totalVariationOn μ Ω v ≤ liminf_j totalVariationOn μ Ω (u (φ j))`. -/
+/-- *Global $`L^1(\Omega)` sequential compactness of unbundled BV sequences.* If {name}`BV.toL1CLM`
+is a compact operator on {lean}`Ω` and $`u : \mathbb{N} \to E \to \mathbb{R}` is a sequence of
+{lean}`μ.restrict Ω`-almost-everywhere measurable functions bounded in $`L^1(\Omega)` and in total
+variation on {lean}`Ω` by $`M < \infty`, then a subsequence converges globally in $`L^1(\Omega)` to
+a function $`v` belonging to {lean}`MemBV μ Ω`, with
+$`\operatorname{totalVariationOn}(\mu, \Omega, v) \le \liminf_j \operatorname{totalVariationOn}(\mu, \Omega, u(\varphi(j)))`.
+-/
 theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompactOperator_toL1CLM
     (hcpt : IsCompactOperator (BV.toL1CLM : BV μ Ω →L[ℝ] _))
     {u : ℕ → E → ℝ} {M : ℝ≥0∞} (hM : M ≠ ⊤)
@@ -497,11 +519,13 @@ theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompactOperator_toL1CL
     simp [b, hx, eDist_eq_eNorm_sub]
   · simpa only [b, BV.totalVariationOn_ofFunction] using hlsc
 
-/-- **Global compactness for sets of bounded perimeter.** If `BV.toL1CLM` is a compact operator on
-`Ω`, `μ Ω ≠ ∞`, and `s : ℕ → Set E` is a sequence of `μ.restrict Ω`-null-measurable sets with
-`perimeter μ Ω (s n) ≤ M` (`M < ∞`), then a subsequence converges globally in measure on `Ω` to a
-measurable set `t`, that is `μ ((s (φ j) ∆ t) ∩ Ω) → 0`, with
-`perimeter μ Ω t ≤ liminf_j perimeter μ Ω (s (φ j))`. -/
+/-- *Global compactness for sets of bounded perimeter.* If {name}`BV.toL1CLM` is a compact operator
+on {lean}`Ω`, $`\mu \Omega \ne \infty`, and {lean}`s : ℕ → Set E` is a sequence of
+{lean}`μ.restrict Ω`-null-measurable sets with $`\operatorname{perimeter}(\mu, \Omega, s(n)) \le M`
+($`M < \infty`), then a subsequence converges globally in measure on {lean}`Ω` to a measurable set
+$`t`, that is $`\mu((s(\varphi(j)) \mathbin{\triangle} t) \cap \Omega) \to 0`, with
+$`\operatorname{perimeter}(\mu, \Omega, t) \le \liminf_j \operatorname{perimeter}(\mu, \Omega, s(\varphi(j)))`.
+-/
 theorem exists_subseq_tendsto_measure_symmDiff_inter_of_isCompactOperator_toL1CLM
     (hcpt : IsCompactOperator (BV.toL1CLM : BV μ Ω →L[ℝ] _)) (hμΩ : μ Ω ≠ ⊤)
     {s : ℕ → Set E} {M : ℝ≥0∞} (hM : M ≠ ⊤)

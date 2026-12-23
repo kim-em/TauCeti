@@ -12,41 +12,46 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Order.Interval.Set.UnorderedInterval
 import TauCeti.Topology.EMetricSpace.Bounded
 
+set_option doc.verso true
+
 /-!
-# Restricted variation: the classes VB*, VBG*, AC* and ACG*
+# Restricted variation: the classes VB\*, VBG\*, AC\* and ACG\*
 
-For a function `F : ℝ → ℝ` and an arbitrary set `E ⊆ ℝ`, a *family of intervals with endpoints
-in `E`* is a finite family of nonoverlapping closed intervals `[cᵢ, dᵢ]` with `cᵢ, dᵢ ∈ E`,
-encoded as in Mathlib's `AbsolutelyContinuousOnInterval` by a length `n` and endpoint pairs
-(`TauCeti.IsIntervalFamilyIn`). The oscillation of `F` on `[c, d]` is
-`Metric.ediam (F '' Icc c d)`; it sees `F` on all of `[c, d]`, not only on `E`.
+For a function $`F : \mathbb{R} \to \mathbb{R}` and an arbitrary set $`E \subseteq \mathbb{R}`, a
+_family of intervals with endpoints in $`E`_ is a finite family of nonoverlapping closed intervals
+$`[c_i, d_i]` with $`c_i, d_i \in E`, encoded as in Mathlib's {name}`AbsolutelyContinuousOnInterval`
+by a length $`n` and endpoint pairs ({forward}`TauCeti.IsIntervalFamilyIn`). The oscillation of
+$`F` on $`[c, d]` is {forward_lean (ns := TauCeti)}`Metric.ediam ((F : ℝ → ℝ) '' Set.Icc c d)`; it
+sees $`F` on all of $`[c, d]`, not only on $`E`.
 
-* The *restricted variation* `TauCeti.eVariationStarOn F E` is the supremum of the oscillation
-  sums over families with endpoints in `E`; `F` is VB* on `E` when it is finite.
-* `F` is *VBG** on `E` (`TauCeti.IsVBGStarOn`) when `E` is a countable union of sets on which `F`
-  is VB*.
-* `F` is *AC** on `E` (`TauCeti.AbsContStarOn`) when the oscillation sums of families with
-  endpoints in `E` tend to `0` with their total length.
-* `F` is *ACG** on `E` (`TauCeti.IsACGStarOn`) when it is continuous on `E` and `E` is a
-  countable union of sets on which `F` is AC*.
+* The _restricted variation_
+  {forward_lean (ns := TauCeti)}`eVariationStarOn (F : ℝ → ℝ) (E : Set ℝ)` is the supremum of the
+  oscillation sums over families with endpoints in $`E`; $`F` is $`\mathrm{VB}^*` on $`E` when it
+  is finite.
+* $`F` is $`\mathrm{VBG}^*` on $`E` ({forward}`TauCeti.IsVBGStarOn`) when $`E` is a countable union
+  of sets on which $`F` is $`\mathrm{VB}^*`.
+* $`F` is $`\mathrm{AC}^*` on $`E` ({forward}`TauCeti.AbsContStarOn`) when the oscillation sums of
+  families with endpoints in $`E` tend to $`0` with their total length.
+* $`F` is $`\mathrm{ACG}^*` on $`E` ({forward}`TauCeti.IsACGStarOn`) when it is continuous on $`E`
+  and $`E` is a countable union of sets on which $`F` is $`\mathrm{AC}^*`.
 
-These are the classes of A. M. Bruckner, *Differentiation of Real Functions*, CRM Monograph
+These are the classes of A. M. Bruckner, _Differentiation of Real Functions_, CRM Monograph
 Series 5, AMS 1994, Chapter V, Definitions 4.2 and 4.4, pp. 82–83, and of B. S. Thomson,
-*Real Functions*, LNM 1170, Springer 1985, §40, p. 93.
+_Real Functions_, LNM 1170, Springer 1985, §40, p. 93.
 
 ## Main results
 
-* `TauCeti.not_absContStarOn_spikes`: the spikes `|sin (π / x)|`, which vanish on
-  `{0} ∪ {1/(n+1)}`, are not AC* there;
-* `TauCeti.absContStarOn_Icc_iff`: on an interval `[a, b]`, AC* is Mathlib's absolute continuity
-  `AbsolutelyContinuousOnInterval`;
-* `TauCeti.AbsContStarOn.eVariationStarOn_ne_top`: a function continuous on `[a, b]` and AC* on
-  `E ⊆ [a, b]` is VB* on `E`;
-* `TauCeti.eVariationStarOn_mono`, `TauCeti.AbsContStarOn.mono`, `TauCeti.IsVBGStarOn.mono`,
-  `TauCeti.IsACGStarOn.mono`: the restricted variation is monotone in `E`, and the four classes
-  pass to subsets;
-* `TauCeti.AbsContStarOn.exists_sum_ediam_lt`: the AC* condition for families indexed by an
-  arbitrary finite set of indices.
+* {forward}`TauCeti.not_absContStarOn_spikes`: the spikes $`|\sin(\pi / x)|`, which vanish on
+  $`\{0\} \cup \{1/(n+1)\}`, are not $`\mathrm{AC}^*` there;
+* {forward}`TauCeti.absContStarOn_Icc_iff`: on an interval $`[a, b]`, $`\mathrm{AC}^*` is
+  Mathlib's absolute continuity {name}`AbsolutelyContinuousOnInterval`;
+* {forward}`TauCeti.AbsContStarOn.eVariationStarOn_ne_top`: a function continuous on $`[a, b]` and
+  $`\mathrm{AC}^*` on $`E \subseteq [a, b]` is $`\mathrm{VB}^*` on $`E`;
+* {forward}`TauCeti.eVariationStarOn_mono`, {forward}`TauCeti.AbsContStarOn.mono`,
+  {forward}`TauCeti.IsVBGStarOn.mono`, {forward}`TauCeti.IsACGStarOn.mono`: the restricted
+  variation is monotone in $`E`, and the four classes pass to subsets;
+* {forward}`TauCeti.AbsContStarOn.exists_sum_ediam_lt`: the $`\mathrm{AC}^*` condition for
+  families indexed by an arbitrary finite set of indices.
 -/
 
 public section
@@ -60,35 +65,39 @@ open scoped ENNReal
 
 /-! ### Families of intervals and the four classes -/
 
-/-- The finite families of nonoverlapping closed intervals with endpoints in `E`, encoded as in
-Mathlib's `AbsolutelyContinuousOnInterval`: a length `n` and endpoint pairs `I i`, `i < n`. -/
+/-- The finite families of nonoverlapping closed intervals with endpoints in {lean}`E`, encoded as
+in Mathlib's {name}`AbsolutelyContinuousOnInterval`: a length $`n` and endpoint pairs $`I(i)`,
+$`i < n`. -/
 @[expose] def IsIntervalFamilyIn (E : Set ℝ) (p : ℕ × (ℕ → ℝ × ℝ)) : Prop :=
   (∀ i < p.1, (p.2 i).1 ∈ E ∧ (p.2 i).2 ∈ E ∧ (p.2 i).1 ≤ (p.2 i).2) ∧
     (Finset.range p.1 : Set ℕ).PairwiseDisjoint fun i ↦ Ioo (p.2 i).1 (p.2 i).2
 
-/-- The restricted variation of `F` on `E`: the supremum, over finite families of
-nonoverlapping intervals with endpoints in `E`, of the sum of the oscillations of `F` on those
-intervals, valued in `ℝ≥0∞`. The oscillation on `[c, d]` sees `F` on all of `[c, d]`, not only on
-`E`. -/
+/-- The restricted variation of {lean}`F` on {lean}`E`: the supremum, over finite families of
+nonoverlapping intervals with endpoints in {lean}`E`, of the sum of the oscillations of {lean}`F` on
+those intervals, valued in $`\mathbb{R}\ge0\infty`. The oscillation on $`[c, d]` sees {lean}`F` on
+all of $`[c, d]`, not only on {lean}`E`. -/
 @[expose] def eVariationStarOn (F : ℝ → ℝ) (E : Set ℝ) : ℝ≥0∞ :=
   ⨆ p : {p : ℕ × (ℕ → ℝ × ℝ) // IsIntervalFamilyIn E p},
     ∑ i ∈ Finset.range p.val.1, Metric.ediam (F '' Icc (p.val.2 i).1 (p.val.2 i).2)
 
-/-- `F` is of generalized bounded variation in the restricted sense (`VBG*`) on `E`: `E` is a
-countable union of sets on each of which the restricted variation of `F` is finite. -/
+/-- {lean}`F` is of generalized bounded variation in the restricted sense ($`\mathrm{VBG}^*`) on
+{lean}`E`: {lean}`E` is a countable union of sets on each of which the restricted variation of
+{lean}`F` is finite. -/
 @[expose] def IsVBGStarOn (F : ℝ → ℝ) (E : Set ℝ) : Prop :=
   ∃ S : ℕ → Set ℝ, ⋃ n, S n = E ∧ ∀ n, eVariationStarOn F (S n) ≠ ⊤
 
-/-- `F` is absolutely continuous in the restricted sense (`AC*`) on `E`: for every `ε > 0` there
-is `δ > 0` such that every finite family of nonoverlapping intervals with endpoints in `E` and
-total length `< δ` has sum of oscillations of `F` `< ε`. -/
+/-- {lean}`F` is absolutely continuous in the restricted sense ($`\mathrm{AC}^*`) on {lean}`E`: for
+every $`\varepsilon > 0` there is $`\delta > 0` such that every finite family of nonoverlapping
+intervals with endpoints in {lean}`E` and total length $`< \delta` has sum of oscillations of
+{lean}`F` $`< \varepsilon`. -/
 @[expose] def AbsContStarOn (F : ℝ → ℝ) (E : Set ℝ) : Prop :=
   ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ p : ℕ × (ℕ → ℝ × ℝ), IsIntervalFamilyIn E p →
     ∑ i ∈ Finset.range p.1, ((p.2 i).2 - (p.2 i).1) < δ →
       ∑ i ∈ Finset.range p.1, Metric.ediam (F '' Icc (p.2 i).1 (p.2 i).2) < ENNReal.ofReal ε
 
-/-- `F` is generalized absolutely continuous in the restricted sense (`ACG*`) on `E`: `F` is
-continuous on `E` and `E` is a countable union of sets on each of which `F` is `AC*`. -/
+/-- {lean}`F` is generalized absolutely continuous in the restricted sense ($`\mathrm{ACG}^*`) on
+{lean}`E`: {lean}`F` is continuous on {lean}`E` and {lean}`E` is a countable union of sets on each
+of which {lean}`F` is $`\mathrm{AC}^*`. -/
 @[expose] def IsACGStarOn (F : ℝ → ℝ) (E : Set ℝ) : Prop :=
   ContinuousOn F E ∧ ∃ S : ℕ → Set ℝ, ⋃ n, S n = E ∧ ∀ n, AbsContStarOn F (S n)
 
@@ -99,25 +108,26 @@ theorem IsVBGStarOn.of_eVariationStarOn_ne_top (h : eVariationStarOn F E ≠ ⊤
     IsVBGStarOn F E :=
   ⟨fun _ ↦ E, iUnion_const E, fun _ ↦ h⟩
 
-/-- A continuous function that is `AC*` is `ACG*`, using a constant cover. -/
+/-- A continuous function that is $`\mathrm{AC}^*` is $`\mathrm{ACG}^*`, using a constant cover. -/
 theorem AbsContStarOn.isACGStarOn (h : AbsContStarOn F E) (hc : ContinuousOn F E) :
     IsACGStarOn F E :=
   ⟨hc, fun _ ↦ E, iUnion_const E, fun _ ↦ h⟩
 
-/-- A family with endpoints in `E` has endpoints in every superset of `E`. -/
+/-- A family with endpoints in {lean}`E` has endpoints in every superset of {lean}`E`. -/
 theorem IsIntervalFamilyIn.mono (hp : IsIntervalFamilyIn E p) (hE : E ⊆ E') :
     IsIntervalFamilyIn E' p :=
   ⟨fun i hi ↦ ⟨hE (hp.1 i hi).1, hE (hp.1 i hi).2.1, (hp.1 i hi).2.2⟩, hp.2⟩
 
-/-- The oscillation sum of a family with endpoints in `E` is at most the restricted variation. -/
+/-- The oscillation sum of a family with endpoints in {lean}`E` is at most the restricted variation.
+-/
 theorem sum_ediam_le_eVariationStarOn (hp : IsIntervalFamilyIn E p) :
     ∑ i ∈ Finset.range p.1, Metric.ediam (F '' Icc (p.2 i).1 (p.2 i).2) ≤
       eVariationStarOn F E :=
   le_iSup (fun q : {q : ℕ × (ℕ → ℝ × ℝ) // IsIntervalFamilyIn E q} ↦
     ∑ i ∈ Finset.range q.val.1, Metric.ediam (F '' Icc (q.val.2 i).1 (q.val.2 i).2)) ⟨p, hp⟩
 
-/-- The restricted variation is at most `c` iff every family with endpoints in `E` has oscillation
-sum at most `c`. -/
+/-- The restricted variation is at most {lean}`c` iff every family with endpoints in {lean}`E` has
+oscillation sum at most {lean}`c`. -/
 theorem eVariationStarOn_le_iff {c : ℝ≥0∞} :
     eVariationStarOn F E ≤ c ↔ ∀ p, IsIntervalFamilyIn E p →
       ∑ i ∈ Finset.range p.1, Metric.ediam (F '' Icc (p.2 i).1 (p.2 i).2) ≤ c :=
@@ -127,23 +137,24 @@ theorem eVariationStarOn_le_iff {c : ℝ≥0∞} :
 theorem eVariationStarOn_mono (hE : E ⊆ E') : eVariationStarOn F E ≤ eVariationStarOn F E' :=
   eVariationStarOn_le_iff.2 fun _ hp ↦ sum_ediam_le_eVariationStarOn (hp.mono hE)
 
-/-- `AC*` passes to subsets. -/
+/-- $`\mathrm{AC}^*` passes to subsets. -/
 theorem AbsContStarOn.mono (h : AbsContStarOn F E') (hE : E ⊆ E') : AbsContStarOn F E :=
   fun ε hε ↦ (h ε hε).imp fun _ ⟨hδ, h'⟩ ↦ ⟨hδ, fun p hp ↦ h' p (hp.mono hE)⟩
 
-/-- `VBG*` passes to subsets. -/
+/-- $`\mathrm{VBG}^*` passes to subsets. -/
 theorem IsVBGStarOn.mono (h : IsVBGStarOn F E') (hE : E ⊆ E') : IsVBGStarOn F E := by
   obtain ⟨S, hS, hS'⟩ := h
   refine ⟨fun n ↦ S n ∩ E, by rw [← iUnion_inter, hS, inter_eq_right.2 hE], fun n ↦ ?_⟩
   exact ne_top_of_le_ne_top (hS' n) (eVariationStarOn_mono inter_subset_left)
 
-/-- `ACG*` passes to subsets. -/
+/-- $`\mathrm{ACG}^*` passes to subsets. -/
 theorem IsACGStarOn.mono (h : IsACGStarOn F E') (hE : E ⊆ E') : IsACGStarOn F E := by
   obtain ⟨hc, S, hS, hS'⟩ := h
   exact ⟨hc.mono hE, fun n ↦ S n ∩ E, by rw [← iUnion_inter, hS, inter_eq_right.2 hE],
     fun n ↦ (hS' n).mono inter_subset_left⟩
 
-/-- The `AC*` condition for finite families indexed by an arbitrary finite set `s` of indices. -/
+/-- The $`\mathrm{AC}^*` condition for finite families indexed by an arbitrary finite set $`s` of
+indices. -/
 theorem AbsContStarOn.exists_sum_ediam_lt {ι : Type*} (h : AbsContStarOn F E) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > (0 : ℝ), ∀ (s : Finset ι) (I : ι → ℝ × ℝ),
       (∀ i ∈ s, (I i).1 ∈ E ∧ (I i).2 ∈ E ∧ (I i).1 ≤ (I i).2) →
@@ -182,10 +193,11 @@ theorem AbsContStarOn.exists_sum_ediam_lt {ι : Type*} (h : AbsContStarOn F E) {
   dsimp only at this
   rwa [e₂] at this
 
-/-- **Sanity check of the definition.** The spikes `|sin (π / x)|` vanish on
-`E = {0} ∪ {1/(n+1)}`, but they are not `AC*` on `E`: the intervals `[1/(n+2), 1/(n+1)]` have
-endpoints in `E`, small length for large `n`, and oscillation `1` each. A definition by increments
-`|F d - F c|` instead of oscillations would accept this function. -/
+/-- *Sanity check of the definition.* The spikes $`|\sin (\pi / x)|` vanish on
+$`E = \{0\} \cup \{1/(n+1)\}`, but they are not $`\mathrm{AC}^*` on $`E`: the intervals
+$`[1/(n+2), 1/(n+1)]` have endpoints in $`E`, small length for large $`n`, and oscillation $`1`
+each. A definition by increments $`|F(d) - F(c)|` instead of oscillations would accept this
+function. -/
 theorem not_absContStarOn_spikes :
     ¬ AbsContStarOn (fun x ↦ |Real.sin (Real.pi / x)|)
       (insert 0 (Set.range fun n : ℕ ↦ 1 / ((n : ℝ) + 1))) := by
@@ -227,7 +239,8 @@ theorem not_absContStarOn_spikes :
   norm_num at hle hlt
   exact (hle.trans_lt hlt).false
 
-/-- A function `AC*` on `uIcc a b` is absolutely continuous there in Mathlib's sense. -/
+/-- A function $`\mathrm{AC}^*` on {lean}`uIcc a b` is absolutely continuous there in Mathlib's
+sense. -/
 theorem AbsContStarOn.absolutelyContinuousOnInterval
     (h : AbsContStarOn F (uIcc a b)) : AbsolutelyContinuousOnInterval F a b := by
   rw [absolutelyContinuousOnInterval_iff]
@@ -252,7 +265,8 @@ theorem AbsContStarOn.absolutelyContinuousOnInterval
       (mem_image_of_mem F ⟨min_le_right _ _, le_max_right _ _⟩)
   exact (ENNReal.ofReal_lt_ofReal_iff hε).1 (hle.trans_lt (h' _ hfam hlen'))
 
-/-- A function absolutely continuous on `uIcc a b` in Mathlib's sense is `AC*` there. -/
+/-- A function absolutely continuous on {lean}`uIcc a b` in Mathlib's sense is $`\mathrm{AC}^*`
+there. -/
 theorem _root_.AbsolutelyContinuousOnInterval.absContStarOn_uIcc
     (h : AbsolutelyContinuousOnInterval F a b) : AbsContStarOn F (uIcc a b) := by
   wlog hab : a ≤ b generalizing a b
@@ -295,21 +309,22 @@ theorem _root_.AbsolutelyContinuousOnInterval.absContStarOn_uIcc
         (ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ dist_nonneg).symm
     _ < ENNReal.ofReal ε := (ENNReal.ofReal_lt_ofReal_iff hε).2 (by linarith)
 
-/-- On an unordered interval, `AC*` is absolute continuity in Mathlib's sense. -/
+/-- On an unordered interval, $`\mathrm{AC}^*` is absolute continuity in Mathlib's sense. -/
 theorem absContStarOn_uIcc_iff :
     AbsContStarOn F (uIcc a b) ↔ AbsolutelyContinuousOnInterval F a b :=
   ⟨AbsContStarOn.absolutelyContinuousOnInterval,
     AbsolutelyContinuousOnInterval.absContStarOn_uIcc⟩
 
-/-- **On intervals, `AC*` is absolute continuity.** For `a ≤ b`, `F` is `AC*` on `[a, b]` iff it
-is absolutely continuous on `[a, b]` in Mathlib's sense. -/
+/-- *On intervals, $`\mathrm{AC}^*` is absolute continuity.* For $`a \le b`, {lean}`F` is
+$`\mathrm{AC}^*` on $`[a, b]` iff it is absolutely continuous on $`[a, b]` in Mathlib's sense. -/
 theorem absContStarOn_Icc_iff (hab : a ≤ b) :
     AbsContStarOn F (Icc a b) ↔ AbsolutelyContinuousOnInterval F a b := by
   simpa only [uIcc_of_le hab] using (absContStarOn_uIcc_iff (F := F) (a := a) (b := b))
 
-/-- In a family with endpoints in `E ⊆ [a, b]`, the intervals whose left endpoints lie in a
-window `[u, w)` of length `< δ` have oscillation sum at most `1 + ediam (F '' Icc a b)`, when the
-families with endpoints in `E` of total length `< δ` have oscillation sum `< 1`. -/
+/-- In a family with endpoints in $`E \subseteq [a, b]`, the intervals whose left endpoints lie in a
+window $`[u, w)` of length $`< \delta` have oscillation sum at most
+{lean}`1 + Metric.ediam (F '' Icc a b)`, when the families with endpoints in {lean}`E` of total
+length $`< \delta` have oscillation sum $`< 1`. -/
 private lemma sum_ediam_le_one_add {n : ℕ} {I : ℕ → ℝ × ℝ} (hp : IsIntervalFamilyIn E (n, I))
     (hE : E ⊆ Icc a b) {δ : ℝ} (h' : ∀ (s : Finset ℕ) (I : ℕ → ℝ × ℝ),
       (∀ i ∈ s, (I i).1 ∈ E ∧ (I i).2 ∈ E ∧ (I i).1 ≤ (I i).2) →
@@ -341,8 +356,8 @@ private lemma sum_ediam_le_one_add {n : ℕ} {I : ℕ → ℝ × ℝ} (hp : IsIn
     (hE (hp.1 j hjn).2.1).2))) ?_
   simpa using hlt.le
 
-/-- **`AC*` gives `VB*`.** A function continuous on `[a, b]` and `AC*` on a subset `E` of
-`[a, b]` has finite restricted variation on `E`. -/
+/-- *$`\mathrm{AC}^*` gives $`\mathrm{VB}^*`.* A function continuous on $`[a, b]` and
+$`\mathrm{AC}^*` on a subset {lean}`E` of $`[a, b]` has finite restricted variation on {lean}`E`. -/
 theorem AbsContStarOn.eVariationStarOn_ne_top (hF : ContinuousOn F (Icc a b))
     (hE : E ⊆ Icc a b) (h : AbsContStarOn F E) : eVariationStarOn F E ≠ ⊤ := by
   obtain ⟨δ, hδ, h'⟩ := h.exists_sum_ediam_lt one_pos

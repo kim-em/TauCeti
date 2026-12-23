@@ -14,59 +14,63 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.Order.Floor
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volterra summation equations with separable kernel bounds
 
-Let `K n m` be a kernel defined for `n < m` with a separable bound `‖K n m‖ ≤ P n * Q m`, where
-`P, Q ≥ 0`, and let `J`, `ψ` be sequences such that `∑ m, Q m * ‖J m‖` and
-`∑ m, P m * Q m * ‖ψ m‖` converge. Writing
+Let $`K(n, m)` be a kernel defined for $`n < m` with a separable bound
+$`\|K(n, m)\| \le P(n) \cdot Q(m)`, where $`P, Q \ge 0`, and let $`J`, $`\psi` be sequences such
+that $`\sum_m Q(m) \cdot \|J(m)\|` and $`\sum_m P(m) \cdot Q(m) \cdot \|\psi(m)\|` converge. Writing
 
-* `Φ n = ∑_{m > n} Q m * ‖J m‖` and
-* `Ψ n = ∑_{m > n} P m * Q m * ‖ψ m‖`,
+* $`\Phi(n) = \sum_{m > n} Q(m) \cdot \|J(m)\|` and
+* $`\Psi(n) = \sum_{m > n} P(m) \cdot Q(m) \cdot \|\psi(m)\|`,
 
 the summation equation
 
-  `h n = ∑_{m > n} K n m • (J m + ψ m • h m)`
+  $`h n = \sum_{m > n} K n m \cdot (J m + \psi m \cdot h m)`
 
-has a solution with `‖h n‖ ≤ P n * Φ n * exp (Ψ n)` for every `n`, and this is the only solution
-which is `O(P)` at infinity.
+has a solution with $`\|h(n)\| \le P(n) \cdot \Phi(n) \cdot \exp(\Psi(n))` for every $`n`, and this
+is the only solution which is $`O(P)` at infinity.
 
 This is the discrete analogue of the theorem on Volterra integral equations with separable
 kernel bounds (Olver, Chapter 6, §10). The asymptotic theory of second-order linear difference
-equations `w (n + 2) + f n * w (n + 1) + g n * w n = 0` whose coefficients have asymptotic
-expansions in powers of `n⁻¹` reduces the construction of solutions with prescribed asymptotic
+equations $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` whose coefficients have asymptotic
+expansions in powers of $`n^{-1}` reduces the construction of solutions with prescribed asymptotic
 behaviour to equations of this form (Wong and Li).
 
-The kernel `K` and the coefficient `ψ` take values in any normed field `𝕜`, and the forcing `J`
-and the unknown `h` in any Banach space over `𝕜`.
+The kernel $`K` and the coefficient $`\psi` take values in any normed field $`\mathbb{k}`, and the
+forcing $`J` and the unknown $`h` in any Banach space over $`\mathbb{k}`.
 
 ## Main results
 
-* `TauCeti.exists_discrete_volterra_solution`: existence of a solution with the bound
-  `‖h n‖ ≤ P n * Φ n * exp (Ψ n)`.
-* `TauCeti.discrete_volterra_solution_unique`: two solutions that are `O(P)` at infinity
+* {forward}`TauCeti.exists_discrete_volterra_solution`: existence of a solution with the bound
+  $`\|h(n)\| \le P(n) \cdot \Phi(n) \cdot \exp(\Psi(n))`.
+* {forward}`TauCeti.discrete_volterra_solution_unique`: two solutions that are $`O(P)` at infinity
   coincide.
-* `TauCeti.existsUnique_discrete_volterra_solution`: exactly one solution is `O(P)` at infinity.
-* `TauCeti.norm_discrete_volterra_solution_le`: every solution that is `O(P)` at infinity
-  satisfies the bound `‖h n‖ ≤ P n * Φ n * exp (Ψ n)`.
-* `TauCeti.isBigO_of_norm_le_discrete_volterra_bound`: conversely, every sequence satisfying
-  this bound is `O(P)` at infinity.
-* `TauCeti.summable_norm_discrete_volterra_of_isBigO`: for a sequence that is `O(P)` at
+* {forward}`TauCeti.existsUnique_discrete_volterra_solution`: exactly one solution is $`O(P)` at
+  infinity.
+* {forward}`TauCeti.norm_discrete_volterra_solution_le`: every solution that is $`O(P)` at infinity
+  satisfies the bound $`\|h(n)\| \le P(n) \cdot \Phi(n) \cdot \exp(\Psi(n))`.
+* {forward}`TauCeti.isBigO_of_norm_le_discrete_volterra_bound`: conversely, every sequence
+  satisfying this bound is $`O(P)` at infinity.
+* {forward}`TauCeti.summable_norm_discrete_volterra_of_isBigO`: for a sequence that is $`O(P)` at
   infinity, every series in the equation converges absolutely.
-* `TauCeti.summable_discrete_volterra_of_isBigO`: hence, in a Banach space, every series in the
-  equation is summable.
+* {forward}`TauCeti.summable_discrete_volterra_of_isBigO`: hence, in a Banach space, every series in
+  the equation is summable.
 
 The iterates of the equation are controlled by the estimate
-`Summable.tsum_Ioi_mul_pow_tsum_Ioi_le`.
+{name}`Summable.tsum_Ioi_mul_pow_tsum_Ioi_le`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 6, §10.
 * R. Wong and H. Li, Asymptotic expansions for second-order linear difference equations,
-  *J. Comput. Appl. Math.* 41 (1992), 65–94.
-* NIST Digital Library of Mathematical Functions, §2.9, <https://dlmf.nist.gov/2.9>.
+  _J. Comput. Appl. Math._ 41 (1992), 65–94.
+* NIST Digital Library of Mathematical Functions, §2.9, {url}`https://dlmf.nist.gov/2.9`.
 -/
 
 public section
@@ -80,23 +84,25 @@ variable {𝕜 E : Type*} [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace
   {K : ℕ → ℕ → 𝕜} {J : ℕ → E} {ψ : ℕ → 𝕜} {P Q : ℕ → ℝ}
 
 omit [NormedSpace 𝕜 E] in
-/-- The weights `Q m * ‖J m‖` of the forcing series are nonnegative. -/
+/-- The weights {lean}`Q m * ‖J m‖` of the forcing series are nonnegative. -/
 private lemma forcing_weight_nonneg (hQ : ∀ m, 0 ≤ Q m) (m : ℕ) : 0 ≤ Q m * ‖J m‖ :=
   mul_nonneg (hQ m) (norm_nonneg _)
 
-/-- The weights `P m * Q m * ‖ψ m‖` of the coefficient series are nonnegative. -/
+/-- The weights {lean}`P m * Q m * ‖ψ m‖` of the coefficient series are nonnegative. -/
 private lemma coeff_weight_nonneg (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m) (m : ℕ) :
     0 ≤ P m * Q m * ‖ψ m‖ :=
   mul_nonneg (mul_nonneg (hP m) (hQ m)) (norm_nonneg _)
 
-/-- The separable kernel bound applied to `ψ m • y`:
-`‖K n m • ψ m • y‖ ≤ P n * (Q m * ‖ψ m‖ * ‖y‖)`. -/
+/-- The separable kernel bound applied to {lean}`ψ m • y`:
+{lean}`‖K n m • ψ m • y‖ ≤ P n * (Q m * ‖ψ m‖ * ‖y‖)`. -/
 private lemma norm_kernel_smul_smul_le (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) {n m : ℕ}
     (hnm : n < m) (y : E) : ‖K n m • ψ m • y‖ ≤ P n * (Q m * ‖ψ m‖ * ‖y‖) :=
   (norm_smul_le_of_norm_le_mul (hK n m hnm) _).trans_eq (by rw [norm_smul, mul_assoc])
 
-/-- One step of the iteration: if `‖x m‖ ≤ c * P m * Ψ m ^ k / k!` for every `m > n`, then
-`‖∑_{m > n} K n m • ψ m • x m‖ ≤ c * P n * Ψ n ^ (k + 1) / (k + 1)!`. -/
+/-- One step of the iteration: if $`\|x(m)\| \le c \cdot P(m) \cdot \Psi(m)^k / k!` for every
+$`m > n`, then
+$`\left\|\sum_{m > n} K(n, m) \cdot \psi(m) \cdot x(m)\right\| \le c \cdot P(n) \cdot \Psi(n)^{k + 1} / (k + 1)!`.
+-/
 private lemma norm_tsum_smul_smul_le (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) {x : ℕ → E} {c : ℝ} (hc : 0 ≤ c) (n k : ℕ)
@@ -126,9 +132,9 @@ private lemma norm_tsum_smul_smul_le (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ 
     _ = c * P n * Ψ n ^ (k + 1) / (k + 1)! := by
         rw [Nat.factorial_succ]; push_cast; field_simp
 
-/-- The increments of the Picard iteration for the summation equation: the `0`-th is
-`∑_{m > n} K n m • J m`, and each further one applies `x ↦ ∑_{m > n} K n m • ψ m • x m` to
-the previous one. -/
+/-- The increments of the Picard iteration for the summation equation: the $`0`-th is
+$`\sum_{m > n} K n m \cdot J m`, and each further one applies
+$`x \mapsto \sum_{m > n} K n m \cdot \psi m \cdot x m` to the previous one. -/
 private noncomputable def picardTerm (K : ℕ → ℕ → 𝕜) (J : ℕ → E) (ψ : ℕ → 𝕜) : ℕ → ℕ → E
   | 0, n => ∑' m : Ioi n, K n m • J m
   | k + 1, n => ∑' m : Ioi n, K n m • ψ m • picardTerm K J ψ k m
@@ -158,7 +164,8 @@ private lemma norm_picardTerm_le (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
             (by positivity)
       _ = _ := by ring
 
-/-- The family `(m, k) ↦ K n m • ψ m • picardTerm K J ψ k m` on `Ioi n × ℕ` is summable. -/
+/-- The family {lean}`fun (m : Ioi n) (k : ℕ) ↦ K n m • ψ m • picardTerm K J ψ k m` on
+{lean}`Ioi n × ℕ` is summable. -/
 private lemma summable_uncurry_smul_smul_picardTerm (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) (hJ : Summable fun m ↦ Q m * ‖J m‖)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) [CompleteSpace E] (n : ℕ) :
@@ -191,9 +198,9 @@ private lemma summable_uncurry_smul_smul_picardTerm (hP : ∀ n, 0 ≤ P n) (hQ 
     (fun m ↦ ha0 m) fun k ↦ by have := hΨ0 n; positivity).mul_left _
 
 omit [NormedSpace 𝕜 E] in
-/-- A sequence satisfying the bound `‖h n‖ ≤ P n * Φ n * exp (Ψ n)` of
-`exists_discrete_volterra_solution`, where `Φ n = ∑_{m > n} Q m * ‖J m‖` and
-`Ψ n = ∑_{m > n} P m * Q m * ‖ψ m‖`, is `O(P)` at infinity. -/
+/-- A sequence satisfying the bound $`\|h(n)\| \le P(n) \cdot \Phi(n) \cdot \exp(\Psi(n))` of
+{forward}`exists_discrete_volterra_solution`, where $`\Phi(n) = \sum_{m > n} Q(m) \cdot \|J(m)\|`
+and $`\Psi(n) = \sum_{m > n} P(m) \cdot Q(m) \cdot \|\psi(m)\|`, is $`O(P)` at infinity. -/
 theorem isBigO_of_norm_le_discrete_volterra_bound (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hJ : Summable fun m ↦ Q m * ‖J m‖) (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖)
     {h : ℕ → E} (hh : ∀ n, ‖h n‖ ≤ P n * (∑' m : Ioi n, Q m * ‖J m‖) *
@@ -209,8 +216,8 @@ theorem isBigO_of_norm_le_discrete_volterra_bound (hP : ∀ n, 0 ≤ P n) (hQ : 
     (Real.exp_le_exp.2 (hψ.antitone_tsum_Ioi (coeff_weight_nonneg hP hQ) (Nat.zero_le n)))
     (Real.exp_pos _).le (tsum_nonneg fun m ↦ hb0 m)) (hP n)
 
-/-- For a sequence `h` that is `O(P)` at infinity, every series of the summation equation
-`h n = ∑_{m > n} K n m • (J m + ψ m • h m)` converges absolutely. -/
+/-- For a sequence {lean}`h` that is $`O(P)` at infinity, every series of the summation equation
+$`h n = \sum_{m > n} K n m \cdot (J m + \psi m \cdot h m)` converges absolutely. -/
 theorem summable_norm_discrete_volterra_of_isBigO (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) (hJ : Summable fun m ↦ Q m * ‖J m‖)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) {h : ℕ → E} (hh : h =O[atTop] P) (n : ℕ) :
@@ -238,20 +245,23 @@ theorem summable_norm_discrete_volterra_of_isBigO (hP : ∀ n, 0 ≤ P n) (hQ : 
 
 variable [CompleteSpace E]
 
-/-- For a sequence `h` that is `O(P)` at infinity, every series of the summation equation
-`h n = ∑_{m > n} K n m • (J m + ψ m • h m)` is summable in the Banach space `E`. -/
+/-- For a sequence {lean}`h` that is $`O(P)` at infinity, every series of the summation equation
+$`h n = \sum_{m > n} K n m \cdot (J m + \psi m \cdot h m)` is summable in the Banach space
+{lean}`E`. -/
 theorem summable_discrete_volterra_of_isBigO (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) (hJ : Summable fun m ↦ Q m * ‖J m‖)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) {h : ℕ → E} (hh : h =O[atTop] P) (n : ℕ) :
     Summable fun m : Ioi n ↦ K n m • (J m + ψ m • h m) :=
   (summable_norm_discrete_volterra_of_isBigO hP hQ hK hJ hψ hh n).of_norm
 
-/-- **Volterra summation equations, existence.** If `‖K n m‖ ≤ P n * Q m` for `n < m`, with
-`P, Q ≥ 0`, and the series `∑ Q ‖J‖` and `∑ P Q ‖ψ‖` converge, then the summation equation
-`h n = ∑_{m > n} K n m • (J m + ψ m • h m)` has a solution such that
-`‖h n‖ ≤ P n * Φ n * exp (Ψ n)`, where `Φ n = ∑_{m > n} Q m * ‖J m‖` and
-`Ψ n = ∑_{m > n} P m * Q m * ‖ψ m‖`. By `existsUnique_discrete_volterra_solution`, it is the
-only solution that is `O(P)` at infinity. -/
+/-- *Volterra summation equations, existence.* If $`\|K(n, m)\| \le P(n) \cdot Q(m)` for $`n < m`,
+with $`P, Q \ge 0`, and the series $`\sum Q \|J\|` and $`\sum P Q \|\psi\|` converge, then the
+summation equation $`h n = \sum_{m > n} K n m \cdot (J m + \psi m \cdot h m)` has a solution such
+that $`\|h(n)\| \le P(n) \cdot \Phi(n) \cdot \exp(\Psi(n))`, where
+$`\Phi(n) = \sum_{m > n} Q(m) \cdot \|J(m)\|` and
+$`\Psi(n) = \sum_{m > n} P(m) \cdot Q(m) \cdot \|\psi(m)\|`. By
+{forward}`existsUnique_discrete_volterra_solution`, it is the only solution that is $`O(P)` at
+infinity. -/
 theorem exists_discrete_volterra_solution (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) (hJ : Summable fun m ↦ Q m * ‖J m‖)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) :
@@ -289,9 +299,9 @@ theorem exists_discrete_volterra_solution (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0
   calc h n = T 0 n + ∑' k, T (k + 1) n := (hT n).tsum_eq_zero_add
     _ = _ := by simp only [T, picardTerm]
 
-/-- **Volterra summation equations, uniqueness.** Under the hypotheses of
-`exists_discrete_volterra_solution`, two solutions of the summation equation
-`h n = ∑_{m > n} K n m • (J m + ψ m • h m)` that are `O(P)` at infinity coincide. -/
+/-- *Volterra summation equations, uniqueness.* Under the hypotheses of
+{name}`exists_discrete_volterra_solution`, two solutions of the summation equation
+$`h n = \sum_{m > n} K n m \cdot (J m + \psi m \cdot h m)` that are $`O(P)` at infinity coincide. -/
 theorem discrete_volterra_solution_unique (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) (hJ : Summable fun m ↦ Q m * ‖J m‖)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) {h₁ h₂ : ℕ → E}
@@ -345,11 +355,12 @@ theorem discrete_volterra_solution_unique (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0
   funext n
   exact sub_eq_zero.1 (hdown N n (by omega))
 
-/-- **Volterra summation equations, bound.** Under the hypotheses of
-`exists_discrete_volterra_solution`, every solution of the summation equation
-`h n = ∑_{m > n} K n m • (J m + ψ m • h m)` that is `O(P)` at infinity satisfies
-`‖h n‖ ≤ P n * Φ n * exp (Ψ n)`, where `Φ n = ∑_{m > n} Q m * ‖J m‖` and
-`Ψ n = ∑_{m > n} P m * Q m * ‖ψ m‖`. -/
+/-- *Volterra summation equations, bound.* Under the hypotheses of
+{name}`exists_discrete_volterra_solution`, every solution of the summation equation
+$`h n = \sum_{m > n} K n m \cdot (J m + \psi m \cdot h m)` that is $`O(P)` at infinity satisfies
+$`\|h(n)\| \le P(n) \cdot \Phi(n) \cdot \exp(\Psi(n))`, where
+$`\Phi(n) = \sum_{m > n} Q(m) \cdot \|J(m)\|` and
+$`\Psi(n) = \sum_{m > n} P(m) \cdot Q(m) \cdot \|\psi(m)\|`. -/
 theorem norm_discrete_volterra_solution_le (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) (hJ : Summable fun m ↦ Q m * ‖J m‖)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) {h : ℕ → E}
@@ -361,10 +372,10 @@ theorem norm_discrete_volterra_solution_le (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 
     (isBigO_of_norm_le_discrete_volterra_bound hP hQ hJ hψ h₀_le)]
   exact h₀_le n
 
-/-- **Volterra summation equations.** Under the hypotheses of
-`exists_discrete_volterra_solution`, the summation equation
-`h n = ∑_{m > n} K n m • (J m + ψ m • h m)` has exactly one solution that is `O(P)` at
-infinity. -/
+/-- *Volterra summation equations.* Under the hypotheses of
+{name}`exists_discrete_volterra_solution`, the summation equation
+$`h n = \sum_{m > n} K n m \cdot (J m + \psi m \cdot h m)` has exactly one solution that is $`O(P)`
+at infinity. -/
 theorem existsUnique_discrete_volterra_solution (hP : ∀ n, 0 ≤ P n) (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖K n m‖ ≤ P n * Q m) (hJ : Summable fun m ↦ Q m * ‖J m‖)
     (hψ : Summable fun m ↦ P m * Q m * ‖ψ m‖) :

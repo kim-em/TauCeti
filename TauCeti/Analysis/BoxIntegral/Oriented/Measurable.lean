@@ -10,14 +10,17 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.MeasureTheory.Covering.OneDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the indefinite Henstock integral, and measurability
 
-If `F x` is the Henstock–Kurzweil integral of `f : ℝ → ℝ` on `[a, x]` for every `x ∈ [a, b]`, then
-`F` has derivative `f x` at almost every point of `(a, b)`. Consequently every Henstock–Kurzweil
-integrable function on `[a, b]` is Lebesgue measurable there: it agrees almost everywhere with the
-derivative of its primitive, and derivatives are measurable.
+If $`F(x)` is the Henstock–Kurzweil integral of $`f : \mathbb{R} \to \mathbb{R}` on $`[a, x]` for
+every $`x \in [a, b]`, then $`F` has derivative $`f(x)` at almost every point of $`(a, b)`.
+Consequently every Henstock–Kurzweil integrable function on $`[a, b]` is Lebesgue measurable there:
+it agrees almost everywhere with the derivative of its primitive, and derivatives are measurable.
 
 This is the first comparison of the gauge integral with Lebesgue integration. Together with the
 monotonicity of the integral it is what makes a nonnegative Henstock–Kurzweil integrable function
@@ -25,23 +28,24 @@ Lebesgue integrable.
 
 ## Main results
 
-* `TauCeti.BoxIntegral.ae_hasDerivAt_henstockPrimitive`: the indefinite Henstock integral has
-  derivative equal to the integrand almost everywhere;
-* `TauCeti.BoxIntegral.HenstockIntervalIntegrable.aemeasurable`: a Henstock–Kurzweil integrable
-  function is almost everywhere measurable on its interval.
+* {forward}`TauCeti.BoxIntegral.ae_hasDerivAt_henstockPrimitive`: the indefinite Henstock integral
+  has derivative equal to the integrand almost everywhere;
+* {forward}`TauCeti.BoxIntegral.HenstockIntervalIntegrable.aemeasurable`: a Henstock–Kurzweil
+  integrable function is almost everywhere measurable on its interval.
 
 ## Implementation notes
 
-Following Bogachev, fix `c > 0` and consider the points `x ∈ (a, b)` at which arbitrarily close
-`y` satisfy `c |y - x| < |F y - F x - f x (y - x)|`. The intervals between such `x` and `y` that
-are short for the gauge of the Saks–Henstock lemma
-(`TauCeti.BoxIntegral.exists_pos_sum_abs_sub_le_of_hasHenstockIntervalIntegral`) with error `c η`
-form a Vitali cover of this set, and every disjoint finite subfamily has total length at most `η`;
-`TauCeti.Real.volume_le_of_vitali_uIcc_cover` then bounds its measure by `η`.
+Following Bogachev, fix $`c > 0` and consider the points $`x \in (a, b)` at which arbitrarily close
+$`y` satisfy $`c |y - x| < |F(y) - F(x) - f(x)(y - x)|`. The intervals between such $`x` and $`y`
+that are short for the gauge of the Saks–Henstock lemma
+({name}`TauCeti.BoxIntegral.exists_pos_sum_abs_sub_le_of_hasHenstockIntervalIntegral`) with error
+$`c \eta` form a Vitali cover of this set, and every disjoint finite subfamily has total length at
+most $`\eta`; {name}`TauCeti.Real.volume_le_of_vitali_uIcc_cover` then bounds its measure by
+$`\eta`.
 
 ## References
 
-* V. I. Bogachev, *Measure Theory*, Vol. 1, Springer, 2007, Theorem 5.7.10, p. 358.
+* V. I. Bogachev, _Measure Theory_, Vol. 1, Springer, 2007, Theorem 5.7.10, p. 358.
 -/
 
 public section
@@ -53,8 +57,9 @@ namespace TauCeti.BoxIntegral
 
 variable {f F : ℝ → ℝ} {a b : ℝ}
 
-/-- For `c > 0`, the points of `(a, b)` at which the increments of a primitive `F` of `f` exceed
-`f x (y - x)` by more than `c |y - x|` for `y` arbitrarily close to `x` form a null set. -/
+/-- For $`c > 0`, the points of $`(a, b)` at which the increments of a primitive {lean}`F` of
+{lean}`f` exceed $`f(x)(y - x)` by more than $`c |y - x|` for $`y` arbitrarily close to $`x` form a
+null set. -/
 private theorem volume_setOf_frequently_lt_abs_sub_eq_zero
     (hF : ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x)) {c : ℝ} (hc : 0 < c) :
     volume {x | x ∈ Ioo a b ∧
@@ -90,9 +95,9 @@ private theorem volume_setOf_frequently_lt_abs_sub_eq_zero
   · rw [← ENNReal.ofReal_sum_of_nonneg fun p _ ↦ abs_nonneg _]
     exact ENNReal.ofReal_le_ofReal (hlen u hut hu) |>.trans_eq (ENNReal.ofReal_coe_nnreal)
 
-/-- **The derivative of the indefinite Henstock integral.** If `F x` is the Henstock–Kurzweil
-integral of `f` on `[a, x]` for every `x ∈ [a, b]`, then `F` has derivative `f x` at almost every
-point `x` of `(a, b)`. -/
+/-- *The derivative of the indefinite Henstock integral.* If $`F(x)` is the Henstock–Kurzweil
+integral of {lean}`f` on $`[a, x]` for every $`x \in [a, b]`, then {lean}`F` has derivative $`f(x)`
+at almost every point $`x` of $`(a, b)`. -/
 theorem ae_hasDerivAt_henstockPrimitive
     (hF : ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x)) :
     ∀ᵐ x, x ∈ Ioo a b → HasDerivAt F (f x) x := by
@@ -109,9 +114,9 @@ theorem ae_hasDerivAt_henstockPrimitive
   rw [Real.norm_eq_abs, Real.norm_eq_abs, smul_eq_mul, mul_comm (y - x)] at hy
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hn.le (abs_nonneg _)) hy
 
-/-- **Henstock–Kurzweil integrable functions are measurable.** A function with a
-Henstock–Kurzweil integral from `a` to `b` is almost everywhere measurable for Lebesgue measure on
-the interval `uIcc a b` between them, in either orientation. -/
+/-- *Henstock–Kurzweil integrable functions are measurable.* A function with a Henstock–Kurzweil
+integral from {lean}`a` to {lean}`b` is almost everywhere measurable for Lebesgue measure on the
+interval {lean}`uIcc a b` between them, in either orientation. -/
 theorem HenstockIntervalIntegrable.aemeasurable (hf : HenstockIntervalIntegrable f a b) :
     AEMeasurable f (volume.restrict (uIcc a b)) := by
   wlog hab : a ≤ b generalizing a b

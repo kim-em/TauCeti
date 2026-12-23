@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.Analytic.TaylorSeries
 public import Mathlib.RingTheory.PowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor expansion under a power substitution
 
-For a function analytic at zero, substitution of `z ^ d` in the function expands the
-exponents of its Taylor series by `d`. This identifies analytic and formal power
+For a function analytic at zero, substitution of $`z^d` in the function expands the
+exponents of its Taylor series by $`d`. This identifies analytic and formal power
 substitutions, including at ramification points where the derivative of the substitution
 vanishes. The proof uses the divided-difference decomposition of an analytic function.
 
 ## Main results
 
-* `TauCeti.taylorSeries_comp_pow`: Taylor expansion commutes with a positive power substitution.
+* {forward}`TauCeti.taylorSeries_comp_pow`: Taylor expansion commutes with a positive power
+  substitution.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §1 (local power series).
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §1 (local power series).
 -/
 
 public noncomputable section
@@ -31,7 +35,7 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {f : 𝕜 → 𝕜}
 
-/-- Substitution of `z ^ d` in an analytic function expands every Taylor exponent by `d`.
+/-- Substitution of $`z^d` in an analytic function expands every Taylor exponent by {lean}`d`.
 The positivity hypothesis excludes constant substitution. -/
 theorem taylorSeries_comp_pow (hf : AnalyticAt 𝕜 f 0) (d : ℕ) (hd : d ≠ 0) :
     taylorSeries (fun z ↦ f (z ^ d)) 0 = PowerSeries.expand d hd (taylorSeries f 0) := by

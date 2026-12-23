@@ -15,37 +15,43 @@ import Mathlib.MeasureTheory.Measure.Regular
 import TauCeti.Analysis.BoundedVariation.OneDimensional.Structure
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted perimeter on the line
 
-Let `s ⊆ ℝ` be null-measurable with locally finite perimeter in an open set `Ω`. Its essential
-boundary points in `Ω` are then locally finite in `Ω`
-(`TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`), and the variation measure
-`|Dχ_s|` on `Ω` is the sum of the unit masses at these points
-(`TauCeti.Real.variationMeasure_indicator_eq_sum_dirac`): both measures are outer regular and give
-every open `U ⊆ Ω` the value `#(∂ᵉs ∩ U) = P(s; U)`
-(`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter`). Integrating the weight against it,
-for every weight `W` (`C¹` for the weighted perimeter, measurable or not for the measure identity):
+Let $`s \subseteq \mathbb{R}` be null-measurable with locally finite perimeter in an open set
+$`\Omega`. Its essential boundary points in $`\Omega` are then locally finite in $`\Omega`
+({name}`TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`), and the variation measure
+$`|D\chi_s|` on $`\Omega` is the sum of the unit masses at these points
+({forward}`TauCeti.Real.variationMeasure_indicator_eq_sum_dirac`): both measures are outer regular
+and give every open $`U \subseteq \Omega` the value $`\#(\partial^e s \cap U) = P(s; U)`
+({name}`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter`). Integrating the weight against
+it, for every weight $`W` ($`C^1` for the weighted perimeter, measurable or not for the measure
+identity):
 
-`P_μ(s; Ω) = Σ_{t ∈ ∂ᵉs ∩ Ω} e^{−W(t)}`
+$`P_\mu(s; \Omega) = \sum_{t \in \partial^e s \cap \Omega} e^{-W(t)}`
 
-(`TauCeti.Real.weightedPerimeter_eq_tsum_essentialBoundary_inter`; without locally finite
-perimeter both sides are `∞`, so this holds for every null-measurable `s`), and more generally
-`∫_B e^{−W} d|Dχ_s| = Σ_{t ∈ ∂ᵉs ∩ Ω, t ∈ B} e^{−W(t)}` for every `B ⊆ Ω`
-(`TauCeti.Real.lintegral_variationMeasure_indicator`). For the standard Gaussian weight,
-`e^{−W} = φ` is the standard normal density (`TauCeti.Real.exp_neg_gaussianWeight`), so the
-Gaussian perimeter of `s` is `Σ_{t ∈ ∂ᵉs} φ(t)`
-(`TauCeti.Real.gaussianPerimeter_eq_tsum_essentialBoundary`).
+({forward}`TauCeti.Real.weightedPerimeter_eq_tsum_essentialBoundary_inter`; without locally finite
+perimeter both sides are $`\infty`, so this holds for every null-measurable $`s`), and more
+generally $`\int_B e^{-W} \, d|D\chi_s| = \sum_{t \in \partial^e s \cap \Omega, t \in B} e^{-W(t)}`
+for every $`B \subseteq \Omega` ({forward}`TauCeti.Real.lintegral_variationMeasure_indicator`). For
+the standard Gaussian weight, $`e^{-W} = \varphi` is the standard normal density
+({name}`TauCeti.Real.exp_neg_gaussianWeight`), so the Gaussian perimeter of $`s` is
+$`\sum_{t \in \partial^e s} \varphi(t)`
+({forward}`TauCeti.Real.gaussianPerimeter_eq_tsum_essentialBoundary`).
 
 A set of finite Gaussian perimeter therefore has locally finite perimeter
-(`TauCeti.Real.exists_perimeter_ne_top_of_gaussianPerimeter_ne_top`), so it agrees almost
-everywhere with an open set `W` whose components have pairwise disjoint closures, and its Gaussian
-perimeter is `Σ_{t ∈ ∂W} φ(t)` (`TauCeti.Real.exists_isOpen_ae_eq_of_gaussianPerimeter_ne_top`).
+({forward}`TauCeti.Real.exists_perimeter_ne_top_of_gaussianPerimeter_ne_top`), so it agrees almost
+everywhere with an open set $`W` whose components have pairwise disjoint closures, and its Gaussian
+perimeter is $`\Sigma_{t \in \partial W} \varphi(t)`
+({forward}`TauCeti.Real.exists_isOpen_ae_eq_of_gaussianPerimeter_ne_top`).
 
 ## References
 
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011), Section 3 (sets of locally finite perimeter on the line).
 -/
 
@@ -58,8 +64,8 @@ namespace TauCeti.Real
 
 variable {s : Set ℝ} {Ω : Opens ℝ}
 
-/-- The sum of the unit masses at the points of `∂ᵉs` in `Ω` gives every open `U ⊆ Ω` the number
-of these points in `U`. -/
+/-- The sum of the unit masses at the points of $`\partial^e s` in {lean}`Ω` gives every open
+$`U \subseteq \Omega` the number of these points in {lean}`U`. -/
 private theorem sum_dirac_preimage_coe (U : Opens ℝ) (hU : U ≤ Ω) :
     (Measure.sum fun x : ↥(essentialBoundary volume s ∩ Ω) => Measure.dirac (⟨x, x.property.2⟩ : Ω))
         ((↑) ⁻¹' (U : Set ℝ)) = (essentialBoundary volume s ∩ U).encard := by
@@ -80,9 +86,10 @@ private theorem indicator_one_locallyIntegrableOn (hs : NullMeasurableSet s) :
     LocallyIntegrableOn (s.indicator (1 : ℝ → ℝ)) Ω volume :=
   locallyIntegrableOn_indicator_const (hs.mono Measure.restrict_le_self) 1
 
-/-- **The perimeter measure on the line.** For a null-measurable set `s ⊆ ℝ` of locally finite
-perimeter in the open set `Ω`, the variation measure `|Dχ_s|` on `Ω` is the sum of the unit
-masses at the points of the essential boundary `∂ᵉs` lying in `Ω`. -/
+/-- *The perimeter measure on the line.* For a null-measurable set $`s \subseteq \mathbb{R}` of
+locally finite perimeter in the open set {lean}`Ω`, the variation measure $`|D\chi_s|` on {lean}`Ω`
+is the sum of the unit masses at the points of the essential boundary $`\partial^e s` lying in
+{lean}`Ω`. -/
 theorem variationMeasure_indicator_eq_sum_dirac (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞) :
     variationMeasure volume Ω (s.indicator 1) =
@@ -107,9 +114,9 @@ theorem variationMeasure_indicator_eq_sum_dirac (hs : NullMeasurableSet s)
     (by simpa only [perimeter_def] using hfin) fun U hU => ?_).symm
   rw [sum_dirac_preimage_coe U hU, ← perimeter_def, perimeter_eq_encard_essentialBoundary_inter hs]
 
-/-- **Integrals against the perimeter measure on the line.** For a null-measurable set `s ⊆ ℝ` of
-locally finite perimeter in `Ω`, integrating against `|Dχ_s|` sums over the essential boundary
-points of `s` in `Ω`. -/
+/-- *Integrals against the perimeter measure on the line.* For a null-measurable set
+$`s \subseteq \mathbb{R}` of locally finite perimeter in {lean}`Ω`, integrating against $`|D\chi_s|`
+sums over the essential boundary points of {lean}`s` in {lean}`Ω`. -/
 theorem lintegral_variationMeasure_indicator (hs : NullMeasurableSet s)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞)
     (f : Ω → ℝ≥0∞) :
@@ -118,8 +125,9 @@ theorem lintegral_variationMeasure_indicator (hs : NullMeasurableSet s)
   rw [variationMeasure_indicator_eq_sum_dirac hs hfin, lintegral_sum_measure]
   simp only [lintegral_dirac]
 
-/-- **The weighted perimeter on the line.** For a `C¹` weight `W` on `ℝ` and a null-measurable set
-`s ⊆ ℝ`, `P_μ(s; Ω) = Σ_{t ∈ ∂ᵉs ∩ Ω} e^{−W(t)}`. -/
+/-- *The weighted perimeter on the line.* For a $`C^1` weight {lean}`W` on $`\mathbb{R}` and a
+null-measurable set $`s \subseteq \mathbb{R}`,
+$`P_\mu(s; \Omega) = \sum_{t \in \partial^e s \cap \Omega} e^{-W(t)}`. -/
 theorem weightedPerimeter_eq_tsum_essentialBoundary_inter {W : ℝ → ℝ} (hW : ContDiff ℝ 1 W)
     (hs : NullMeasurableSet s) :
     weightedPerimeter W Ω s =
@@ -156,8 +164,8 @@ theorem weightedPerimeter_eq_tsum_essentialBoundary_inter {W : ℝ → ℝ} (hW 
           tsum_mono_subtype (fun x => ENNReal.ofReal (Real.exp (-W x)))
             (inter_subset_inter_right _ inf_le_left)
 
-/-- **The Gaussian perimeter on the line.** A null-measurable set `s ⊆ ℝ` has Gaussian perimeter
-`Σ_{t ∈ ∂ᵉs} φ(t)`. -/
+/-- *The Gaussian perimeter on the line.* A null-measurable set $`s \subseteq \mathbb{R}` has
+Gaussian perimeter $`\sum_{t \in \partial^e s} \varphi(t)`. -/
 theorem gaussianPerimeter_eq_tsum_essentialBoundary (hs : NullMeasurableSet s) :
     gaussianPerimeter s =
       ∑' x : ↥(essentialBoundary volume s), ENNReal.ofReal (gaussianPDFReal 0 1 x) := by
@@ -167,9 +175,9 @@ theorem gaussianPerimeter_eq_tsum_essentialBoundary (hs : NullMeasurableSet s) :
   exact (Equiv.subtypeEquivRight fun x => by simp).tsum_eq
     fun x : ↥(essentialBoundary volume s) => ENNReal.ofReal (gaussianPDFReal 0 1 x)
 
-/-- **Finite Gaussian perimeter gives locally finite perimeter on the line.** A null-measurable
-set `s ⊆ ℝ` of finite Gaussian perimeter has locally finite perimeter: every compact `K ⊆ ℝ` has
-an open neighbourhood `U` with `P(s; U) < ∞`. -/
+/-- *Finite Gaussian perimeter gives locally finite perimeter on the line.* A null-measurable set
+$`s \subseteq \mathbb{R}` of finite Gaussian perimeter has locally finite perimeter: every compact
+$`K \subseteq \mathbb{R}` has an open neighbourhood $`U` with $`P(s; U) < \infty`. -/
 theorem exists_perimeter_ne_top_of_gaussianPerimeter_ne_top (hs : NullMeasurableSet s)
     (h : gaussianPerimeter s ≠ ∞) (K : Set ℝ) (hK : IsCompact K) :
     ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧ perimeter volume U s ≠ ∞ := by
@@ -177,9 +185,10 @@ theorem exists_perimeter_ne_top_of_gaussianPerimeter_ne_top (hs : NullMeasurable
   simpa only [perimeter_def] using exists_totalVariationOn_ne_top_of_weightedVariation_ne_top
     contDiff_gaussianWeight (indicator_one_locallyIntegrableOn hs) h K hK (subset_univ K)
 
-/-- **Sets of finite Gaussian perimeter on the line.** A null-measurable set `s ⊆ ℝ` of finite
-Gaussian perimeter agrees almost everywhere with an open set `W` whose components have pairwise
-disjoint closures and whose Gaussian perimeter is `Σ_{t ∈ ∂W} φ(t)`. -/
+/-- *Sets of finite Gaussian perimeter on the line.* A null-measurable set $`s \subseteq \mathbb{R}`
+of finite Gaussian perimeter agrees almost everywhere with an open set $`W` whose components have
+pairwise disjoint closures and whose Gaussian perimeter is $`\Sigma_{t \in \partial W} \varphi(t)`.
+-/
 theorem exists_isOpen_ae_eq_of_gaussianPerimeter_ne_top (hs : NullMeasurableSet s)
     (h : gaussianPerimeter s ≠ ∞) :
     ∃ W : Set ℝ, IsOpen W ∧

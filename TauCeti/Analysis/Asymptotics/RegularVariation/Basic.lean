@@ -12,54 +12,58 @@ import Mathlib.MeasureTheory.Integral.Indicator
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularly varying functions
 
-A function `U : ℝ → ℝ` is *regularly varying at `∞` with index `ρ`* if it is eventually positive
-and `U (t x) / U t → x ^ ρ` as `t → ∞` for every `x > 0`. Regular variation is the language of
-domains of attraction to stable laws and of their norming sequences, and of Karamata's Abelian
-and Tauberian theorems.
+A function $`U : \mathbb{R} \to \mathbb{R}` is _regularly varying at $`\infty` with index $`\rho`_
+if it is eventually positive and $`U(tx) / U(t) \to x^{\rho}` as $`t \to \infty` for every $`x > 0`.
+Regular variation is the language of domains of attraction to stable laws and of their norming
+sequences, and of Karamata's Abelian and Tauberian theorems.
 
 ## Main definitions
 
-* `TauCeti.IsRegularlyVarying ρ U`: `U` is regularly varying at `∞` with index `ρ`;
-  `TauCeti.isRegularlyVarying_iff` restates it as a conjunction.
+* {forward_lean}`TauCeti.IsRegularlyVarying ρ U`: $`U` is regularly varying at $`\infty` with index
+  $`\rho`; {forward}`TauCeti.isRegularlyVarying_iff` restates it as a conjunction.
 
 ## Main results
 
-* `TauCeti.isRegularlyVarying_rpow`, `TauCeti.IsRegularlyVarying.congr`,
-  `TauCeti.IsRegularlyVarying.const_mul`, `TauCeti.IsRegularlyVarying.mul`,
-  `TauCeti.IsRegularlyVarying.inv`: powers are regularly varying, and regular variation is
+* {forward}`TauCeti.isRegularlyVarying_rpow`, {forward}`TauCeti.IsRegularlyVarying.congr`,
+  {forward}`TauCeti.IsRegularlyVarying.const_mul`, {forward}`TauCeti.IsRegularlyVarying.mul`,
+  {forward}`TauCeti.IsRegularlyVarying.inv`: powers are regularly varying, and regular variation is
   stable under eventual equality, positive scalars, products and inverses;
-  `TauCeti.IsRegularlyVarying.unique`: the index is unique.
-* `TauCeti.exists_rpow_of_tendsto_div`: if `U` is measurable and eventually positive and the
-  ratios `U (t x) / U t` converge for every `x > 0`, the limit is a power `x ^ ρ`
+  {forward}`TauCeti.IsRegularlyVarying.unique`: the index is unique.
+* {forward}`TauCeti.exists_rpow_of_tendsto_div`: if $`U` is measurable and eventually positive and
+  the ratios $`U(tx) / U(t)` converge for every $`x > 0`, the limit is a power $`x^{\rho}`
   (Bingham–Goldie–Teugels, Theorem 1.4.1; Resnick, Proposition 2.3(i)).
-* `TauCeti.tendstoUniformlyOn_add_sub_of_tendsto`: the *uniform convergence theorem* in additive
-  form. If `f` is measurable and `f (y + u) - f y → 0` as `y → ∞` for every `u`, the convergence
-  is uniform for `u` in every compact interval (Bingham–Goldie–Teugels, Theorem 1.2.1).
-* `TauCeti.IsRegularlyVarying.tendstoUniformlyOn`: for measurable regularly varying `U`, the
-  convergence `U (t x) / U t → x ^ ρ` is uniform for `x` in every interval `[a, b]` with `0 < a`
-  (Bingham–Goldie–Teugels, Theorem 1.5.2; Resnick, Proposition 2.4).
+* {forward}`TauCeti.tendstoUniformlyOn_add_sub_of_tendsto`: the _uniform convergence theorem_ in
+  additive form. If $`f` is measurable and $`f (y + u) - f y \to 0` as $`y \to \infty` for every
+  $`u`, the convergence is uniform for $`u` in every compact interval (Bingham–Goldie–Teugels,
+  Theorem 1.2.1).
+* {forward}`TauCeti.IsRegularlyVarying.tendstoUniformlyOn`: for measurable regularly varying $`U`,
+  the convergence $`U(tx) / U(t) \to x^{\rho}` is uniform for $`x` in every interval $`[a, b]` with
+  $`0 < a` (Bingham–Goldie–Teugels, Theorem 1.5.2; Resnick, Proposition 2.4).
 
 ## Implementation notes
 
-The uniform convergence theorem is proved by a measure argument. By dominated convergence, the
-set of shifts `s` in a fixed bounded interval at which `|f (y + s) - f y|` is not small has
-Lebesgue measure tending to `0` as `y → ∞`. For `u ∈ [a, b]` and `y` large, the bad shifts
-`w ∈ [0, 1]` from the base point `y + u` and the bad shifts `u + w` from the base point `y` then
-have total measure less than `1`, so some `w ∈ [0, 1]` is good for both, and
-`f (y + u) - f y` is the difference of two small increments. The multiplicative statements follow
-by applying the additive ones to `y ↦ log (U (exp y))`. Measurability enters the power theorem
-through the continuity of measurable additive maps `ℝ → ℝ`
-(`MeasureTheory.Measure.AddMonoidHom.continuous_of_measurable`).
+The uniform convergence theorem is proved by a measure argument. By dominated convergence, the set
+of shifts $`s` in a fixed bounded interval at which $`|f(y + s) - f(y)|` is not small has Lebesgue
+measure tending to $`0` as $`y \to \infty`. For $`u \in [a, b]` and $`y` large, the bad shifts
+$`w \in [0, 1]` from the base point $`y + u` and the bad shifts $`u + w` from the base point $`y`
+then have total measure less than $`1`, so some $`w \in [0, 1]` is good for both, and
+$`f(y + u) - f(y)` is the difference of two small increments. The multiplicative statements follow
+by applying the additive ones to $`y \mapsto \log(U(\exp(y)))`. Measurability enters the power
+theorem through the continuity of measurable additive maps $`\mathbb{R} \to \mathbb{R}`
+({name}`MeasureTheory.Measure.AddMonoidHom.continuous_of_measurable`).
 
 ## References
 
-* N. H. Bingham, C. M. Goldie and J. L. Teugels, *Regular Variation*, Encyclopedia of
+* N. H. Bingham, C. M. Goldie and J. L. Teugels, _Regular Variation_, Encyclopedia of
   Mathematics and its Applications 27, Cambridge University Press, 1987, §§1.2–1.5.
-* S. I. Resnick, *Heavy-Tail Phenomena: Probabilistic and Statistical Modeling*, Springer, 2007,
+* S. I. Resnick, _Heavy-Tail Phenomena: Probabilistic and Statistical Modeling_, Springer, 2007,
   §2.2 (pp. 20–25).
 -/
 
@@ -71,23 +75,23 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- `U` is **regularly varying at `∞` with index `ρ`**: `U` is eventually positive, and
-`U (t x) / U t → x ^ ρ` as `t → ∞` for every `x > 0`. -/
+/-- {lean}`U` is *regularly varying at $`\infty` with index {lean}`ρ`*: {lean}`U` is eventually
+positive, and $`U(tx) / U(t) \to x^{\rho}` as $`t \to \infty` for every $`x > 0`. -/
 structure IsRegularlyVarying (ρ : ℝ) (U : ℝ → ℝ) : Prop where
   /-- A regularly varying function is eventually positive. -/
   eventually_pos : ∀ᶠ t in atTop, 0 < U t
-  /-- The ratios `U (t x) / U t` converge to `x ^ ρ`. -/
+  /-- The ratios $`U(tx) / U(t)` converge to $`x^{\rho}`. -/
   tendsto_div : ∀ x > 0, Tendsto (fun t ↦ U (t * x) / U t) atTop (𝓝 (x ^ ρ))
 
-/-- `IsRegularlyVarying ρ U` is the conjunction of eventual positivity and the convergence of the
-ratios `U (t x) / U t` to `x ^ ρ`. -/
+/-- {lean}`IsRegularlyVarying ρ U` is the conjunction of eventual positivity and the convergence of
+the ratios $`U(tx) / U(t)` to $`x^{\rho}`. -/
 theorem isRegularlyVarying_iff {ρ : ℝ} {U : ℝ → ℝ} : IsRegularlyVarying ρ U ↔
     (∀ᶠ t in atTop, 0 < U t) ∧ ∀ x > 0, Tendsto (fun t ↦ U (t * x) / U t) atTop (𝓝 (x ^ ρ)) :=
   ⟨fun h ↦ ⟨h.eventually_pos, h.tendsto_div⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
 /-! ### Elementary closure properties -/
 
-/-- The power `t ↦ t ^ ρ` is regularly varying with index `ρ`. -/
+/-- The power $`t \mapsto t^{\rho}` is regularly varying with index {lean}`ρ`. -/
 theorem isRegularlyVarying_rpow (ρ : ℝ) : IsRegularlyVarying ρ (fun t ↦ t ^ ρ) where
   eventually_pos := by
     filter_upwards [eventually_gt_atTop 0] with t ht using Real.rpow_pos_of_pos ht ρ
@@ -96,12 +100,13 @@ theorem isRegularlyVarying_rpow (ρ : ℝ) : IsRegularlyVarying ρ (fun t ↦ t 
     filter_upwards [eventually_gt_atTop 0] with t ht
     rw [Real.mul_rpow ht.le hx.le, mul_div_cancel_left₀ _ (Real.rpow_pos_of_pos ht ρ).ne']
 
-/-- If `t ↦ t * x` tends to `∞`, an eventual property of `U` holds at `t * x` eventually. -/
+/-- If $`t \mapsto t \cdot x` tends to $`\infty`, an eventual property of $`U` holds at $`t \cdot x`
+eventually. -/
 private theorem eventually_comp_mul {p : ℝ → Prop} (hp : ∀ᶠ t in atTop, p t) {x : ℝ}
     (hx : 0 < x) : ∀ᶠ t in atTop, p (t * x) :=
   (tendsto_id.atTop_mul_const hx).eventually hp
 
-/-- Regular variation depends only on the germ of `U` at `∞`. -/
+/-- Regular variation depends only on the germ of {lean}`U` at $`\infty`. -/
 theorem IsRegularlyVarying.congr {ρ : ℝ} {U V : ℝ → ℝ} (h : IsRegularlyVarying ρ U)
     (hUV : U =ᶠ[atTop] V) : IsRegularlyVarying ρ V where
   eventually_pos := by
@@ -121,8 +126,8 @@ theorem IsRegularlyVarying.const_mul {ρ c : ℝ} {U : ℝ → ℝ} (h : IsRegul
     refine (h.tendsto_div x hx).congr' (Eventually.of_forall fun t ↦ ?_)
     exact (mul_div_mul_left _ _ hc.ne').symm
 
-/-- The product of regularly varying functions of indices `ρ` and `σ` is regularly varying with
-index `ρ + σ`. -/
+/-- The product of regularly varying functions of indices {lean}`ρ` and {lean}`σ` is regularly
+varying with index $`\rho + \sigma`. -/
 theorem IsRegularlyVarying.mul {ρ σ : ℝ} {U V : ℝ → ℝ} (hU : IsRegularlyVarying ρ U)
     (hV : IsRegularlyVarying σ V) : IsRegularlyVarying (ρ + σ) (fun t ↦ U t * V t) where
   eventually_pos := by
@@ -133,8 +138,8 @@ theorem IsRegularlyVarying.mul {ρ σ : ℝ} {U V : ℝ → ℝ} (hU : IsRegular
       (fun t ↦ ?_)
     rw [mul_div_mul_comm]
 
-/-- The reciprocal of a function regularly varying with index `ρ` is regularly varying with
-index `-ρ`. -/
+/-- The reciprocal of a function regularly varying with index {lean}`ρ` is regularly varying with
+index $`-\rho`. -/
 theorem IsRegularlyVarying.inv {ρ : ℝ} {U : ℝ → ℝ} (h : IsRegularlyVarying ρ U) :
     IsRegularlyVarying (-ρ) (fun t ↦ (U t)⁻¹) where
   eventually_pos := by
@@ -155,8 +160,8 @@ theorem IsRegularlyVarying.unique {ρ σ : ℝ} {U : ℝ → ℝ} (hρ : IsRegul
 
 /-! ### The limit of the ratios is a power -/
 
-/-- If `U` is eventually positive, the limit `h` of the ratios `U (t x) / U t` is multiplicative
-on `(0, ∞)`. -/
+/-- If {lean}`U` is eventually positive, the limit {lean}`h` of the ratios $`U(tx) / U(t)` is
+multiplicative on $`(0, \infty)`. -/
 private theorem limit_mul_of_tendsto_div {U h : ℝ → ℝ} (hpos : ∀ᶠ t in atTop, 0 < U t)
     (hlim : ∀ x > 0, Tendsto (fun t ↦ U (t * x) / U t) atTop (𝓝 (h x))) {x y : ℝ}
     (hx : 0 < x) (hy : 0 < y) : h (x * y) = h x * h y := by
@@ -168,8 +173,8 @@ private theorem limit_mul_of_tendsto_div {U h : ℝ → ℝ} (hpos : ∀ᶠ t in
   filter_upwards [eventually_comp_mul hpos hx] with t ht
   rw [div_mul_div_cancel₀ ht.ne', mul_assoc]
 
-/-- If `U` is eventually positive, the limit `h` of the ratios `U (t x) / U t` is positive on
-`(0, ∞)`. -/
+/-- If {lean}`U` is eventually positive, the limit {lean}`h` of the ratios $`U(tx) / U(t)` is
+positive on $`(0, \infty)`. -/
 private theorem limit_pos_of_tendsto_div {U h : ℝ → ℝ} (hpos : ∀ᶠ t in atTop, 0 < U t)
     (hlim : ∀ x > 0, Tendsto (fun t ↦ U (t * x) / U t) atTop (𝓝 (h x))) {x : ℝ}
     (hx : 0 < x) : 0 < h x := by
@@ -184,9 +189,9 @@ private theorem limit_pos_of_tendsto_div {U h : ℝ → ℝ} (hpos : ∀ᶠ t in
   rw [mul_inv_cancel₀ hx.ne', h1, ← h0, zero_mul] at this
   exact one_ne_zero this
 
-/-- **The limit of the ratios is a power.** If `U` is measurable and eventually positive and
-`U (t x) / U t → h x` as `t → ∞` for every `x > 0`, then `h x = x ^ ρ` on `(0, ∞)` for some
-`ρ`. -/
+/-- *The limit of the ratios is a power.* If {lean}`U` is measurable and eventually positive and
+$`U(tx) / U(t) \to h(x)` as $`t \to \infty` for every $`x > 0`, then $`h x = x^{\rho}` on
+$`(0, \infty)` for some $`\rho`. -/
 theorem exists_rpow_of_tendsto_div {U h : ℝ → ℝ} (hU : Measurable U)
     (hpos : ∀ᶠ t in atTop, 0 < U t)
     (hlim : ∀ x > 0, Tendsto (fun t ↦ U (t * x) / U t) atTop (𝓝 (h x))) :
@@ -214,8 +219,9 @@ theorem exists_rpow_of_tendsto_div {U h : ℝ → ℝ} (hU : Measurable U)
 
 /-! ### The uniform convergence theorem -/
 
-/-- The set of shifts `s ∈ [c, d]` at which `|f (y + s) - f y| ≥ δ` has Lebesgue measure tending
-to `0` as `y → ∞`, when `f` is measurable and `f (y + u) - f y → 0` for every `u`. -/
+/-- The set of shifts $`s \in [c, d]` at which $`|f (y + s) - f y| \ge \delta` has Lebesgue measure
+tending to $`0` as $`y \to \infty`, when {lean}`f` is measurable and $`f (y + u) - f y \to 0` for
+every $`u`. -/
 private theorem tendsto_volume_setOf_le_abs_add_sub {f : ℝ → ℝ} (hf : Measurable f)
     (hlim : ∀ u, Tendsto (fun y ↦ f (y + u) - f y) atTop (𝓝 0)) (c d : ℝ) {δ : ℝ}
     (hδ : 0 < δ) :
@@ -234,9 +240,9 @@ private theorem tendsto_volume_setOf_le_abs_add_sub {f : ℝ → ℝ} (hf : Meas
     rw [Real.dist_eq, sub_zero] at hy
     simp [not_le.2 hy]
 
-/-- **Uniform convergence theorem**, additive form. If `f : ℝ → ℝ` is measurable and
-`f (y + u) - f y → 0` as `y → ∞` for every `u`, then the convergence is uniform for `u` in every
-compact interval `[a, b]`. -/
+/-- *Uniform convergence theorem*, additive form. If $`f : \mathbb{R} \to \mathbb{R}` is measurable
+and $`f (y + u) - f y \to 0` as $`y \to \infty` for every {lean}`u`, then the convergence is uniform
+for {lean}`u` in every compact interval $`[a, b]`. -/
 theorem tendstoUniformlyOn_add_sub_of_tendsto {f : ℝ → ℝ} (hf : Measurable f)
     (hlim : ∀ u, Tendsto (fun y ↦ f (y + u) - f y) atTop (𝓝 0)) (a b : ℝ) :
     TendstoUniformlyOn (fun y u ↦ f (y + u) - f y) 0 atTop (Icc a b) := by
@@ -274,8 +280,9 @@ theorem tendstoUniformlyOn_add_sub_of_tendsto {f : ℝ → ℝ} (hf : Measurable
     _ < ε / 2 + ε / 2 := add_lt_add hw₁ hw₂
     _ = ε := add_halves ε
 
-/-- For `U` regularly varying with index `ρ`, the function `f y = log (U (exp y)) - ρ y`
-satisfies `f (y + u) - f y → 0` as `y → ∞`, for every `u`. -/
+/-- For {lean}`U` regularly varying with index {lean}`ρ`, the function
+$`f(y) = \log(U(\exp(y))) - \rho y` satisfies $`f (y + u) - f y \to 0` as $`y \to \infty`, for every
+{lean}`u`. -/
 theorem IsRegularlyVarying.tendsto_log_exp_add_sub {ρ : ℝ} {U : ℝ → ℝ}
     (h : IsRegularlyVarying ρ U) (u : ℝ) :
     Tendsto (fun y ↦ (Real.log (U (Real.exp (y + u))) - ρ * (y + u)) -
@@ -293,9 +300,9 @@ theorem IsRegularlyVarying.tendsto_log_exp_add_sub {ρ : ℝ} {U : ℝ → ℝ}
   rw [Real.log_div hyu.ne' hy.ne']
   ring
 
-/-- **Uniform convergence theorem.** If `U` is measurable and regularly varying with index `ρ`,
-the convergence `U (t x) / U t → x ^ ρ` is uniform for `x` in every interval `[a, b]` with
-`0 < a`. -/
+/-- *Uniform convergence theorem.* If {lean}`U` is measurable and regularly varying with index
+{lean}`ρ`, the convergence $`U(tx) / U(t) \to x^{\rho}` is uniform for $`x` in every interval
+$`[a, b]` with $`0 < a`. -/
 theorem IsRegularlyVarying.tendstoUniformlyOn {ρ : ℝ} {U : ℝ → ℝ} (hU : Measurable U)
     (h : IsRegularlyVarying ρ U) {a b : ℝ} (ha : 0 < a) :
     TendstoUniformlyOn (fun t x ↦ U (t * x) / U t) (fun x ↦ x ^ ρ) atTop (Icc a b) := by

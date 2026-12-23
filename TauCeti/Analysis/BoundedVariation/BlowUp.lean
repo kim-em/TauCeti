@@ -26,104 +26,121 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blow-ups at points of the reduced boundary
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E`, let `s` be a set
-whose reduced boundary `∂*s` in `Ω` contains `x`, and let `ν = ν_s x` be the outer normal there.
-The **blow-ups** of `s` at `x` are the sets `s_{x,r} = (s - x) / r`, written here as the
-preimages `(fun y => x + r • y) ⁻¹' s`. This file shows that, as `r → 0⁺`, the blow-ups are
-relatively compact for local convergence in measure, that every limit has locally finite perimeter
-and fills a definite proportion of every ball around the origin together with its complement, and
-that the distributional derivative of `χ_{s_{x,r}}` points in the direction `-ν` up to an error that
-vanishes in the limit. In dimension at least two these combine into the **blow-up theorem** of De
-Giorgi's structure theorem: the blow-ups converge locally in measure to the half-space
-`{y | ⟪y, ν⟫ < 0}`, and consequently `s` has density one half at `x`. The perimeters of the
-blow-ups in the unit ball converge to that of the half-space, which gives the density of the
-perimeter measure `|Dχ_s|` at `x`.
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E`, let $`s` be a
+set whose reduced boundary $`\partial\cdot s` in $`\Omega` contains $`x`, and let $`\nu = \nu_s x`
+be the outer normal there. The *blow-ups* of $`s` at $`x` are the sets $`s_{x,r} = (s - x) / r`,
+written here as the preimages $`(y \mapsto x + r \cdot y)^{-1}(s)`. This file shows that, as
+$`r \to 0^+`, the blow-ups are relatively compact for local convergence in measure, that every limit
+has locally finite perimeter and fills a definite proportion of every ball around the origin
+together with its complement, and that the distributional derivative of $`\chi_{s_{x,r}}` points in
+the direction $`-\nu` up to an error that vanishes in the limit. In dimension at least two these
+combine into the *blow-up theorem* of De Giorgi's structure theorem: the blow-ups converge locally
+in measure to the half-space $`\{y \mid \langle y, \nu \rangle < 0\}`, and consequently $`s` has
+density one half at $`x`. The perimeters of the blow-ups in the unit ball converge to that of the
+half-space, which gives the density of the perimeter measure $`|D\chi_s|` at $`x`.
 
-* The scaling identities `TauCeti.perimeter_ball_zero_preimage_add_smul` and
-  `MeasureTheory.Measure.addHaar_preimage_add_smul_inter_ball`, proved with the other dilation
-  results, give `P(s_{x,r}; ball 0 R) = r^(1-n) P(s; ball x (r R))` and
-  `μ(s_{x,r} ∩ ball 0 ρ) = r^(-n) μ(s ∩ ball x (r ρ))` against an additive Haar measure, where
-  `n = dim E`. They transport the estimates below between `s` and its blow-ups.
-* `TauCeti.eventually_perimeter_ball_zero_preimage_add_smul_le`: by the upper density estimate
-  `TauCeti.eventually_perimeter_ball_le`, for every `t > 1` and `R > 0`,
-  `P(s_{x,r}; ball 0 R) ≤ t n μ(ball 0 1) R^(n-1)` for every small `r > 0`.
-* `TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_preimage_add_smul`: **compactness of the
-  blow-ups.** Along every sequence `r i → 0⁺`, a subsequence of the blow-ups converges locally in
-  measure to a measurable set. This is the compactness theorem for sets of locally finite
-  perimeter (`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`), applied
-  after cutting `s` by a small ball of finite perimeter (`TauCeti.ae_perimeter_inter_ball_le`), so
-  that the perimeter bounds hold for every term of the sequence and not only for small radii.
-* `TauCeti.perimeter_le_liminf_of_tendsto_measure_symmDiff_inter`: by lower semicontinuity
-  (`TauCeti.perimeter_le_liminf`), a blow-up limit `F` satisfies
-  `P(F; V) ≤ liminf_i P(s_{x, r i}; V)` in every bounded open set `V`.
-* `TauCeti.perimeter_ball_zero_le_of_tendsto_measure_symmDiff_inter`: consequently, a blow-up limit
-  `F` satisfies
-  `P(F; ball 0 R) ≤ t n μ(ball 0 1) R^(n-1)`, so it has locally finite perimeter in `E`.
-* `TauCeti.ofReal_pow_le_mul_measure_inter_ball_of_tendsto_measure_symmDiff_inter` and
-  `TauCeti.ofReal_pow_le_mul_measure_ball_sdiff_of_tendsto_measure_symmDiff_inter`: in dimension
-  `n ≥ 2`, the lower density estimates at the reduced boundary pass to the limit, so that
-  `ρ ^ n ≤ K ^ n μ(F ∩ ball 0 ρ)` and `ρ ^ n ≤ K ^ n μ(ball 0 ρ \ F)` for every `ρ > 0`, with the
-  constant `K` of `TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball`. Neither `F` nor its
-  complement is null near the origin.
+* The scaling identities {name}`TauCeti.perimeter_ball_zero_preimage_add_smul` and
+  {name}`MeasureTheory.Measure.addHaar_preimage_add_smul_inter_ball`, proved with the other dilation
+  results, give $`P(s_{x,r}; \operatorname{ball}(0, R)) = r^{1-n} P(s; \operatorname{ball}(x, r R))`
+  and
+  $`\mu(s_{x,r} \cap \operatorname{ball}(0, \rho)) = r^{-n} \mu(s \cap \operatorname{ball}(x, r \rho))`
+  against an additive Haar measure, where $`n = \dim E`. They transport the estimates below between
+  $`s` and its blow-ups.
+* {forward}`TauCeti.eventually_perimeter_ball_zero_preimage_add_smul_le`: by the upper density
+  estimate {name}`TauCeti.eventually_perimeter_ball_le`, for every $`t > 1` and $`R > 0`,
+  $`P(s_{x,r}; \operatorname{ball}(0, R)) \le t\, n\, \mu(\operatorname{ball}(0, 1)) R^{n-1}` for
+  every small $`r > 0`.
+* {forward}`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_preimage_add_smul`: *compactness of
+  the blow-ups.* Along every sequence $`r i \to 0^+`, a subsequence of the blow-ups converges
+  locally in measure to a measurable set. This is the compactness theorem for sets of locally finite
+  perimeter ({name}`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`), applied
+  after cutting $`s` by a small ball of finite perimeter
+  ({name}`TauCeti.ae_perimeter_inter_ball_le`), so that the perimeter bounds hold for every term of
+  the sequence and not only for small radii.
+* {forward}`TauCeti.perimeter_le_liminf_of_tendsto_measure_symmDiff_inter`: by lower semicontinuity
+  ({name}`TauCeti.perimeter_le_liminf`), a blow-up limit $`F` satisfies
+  $`P(F; V) \le \liminf_i P(s_{x, r(i)}; V)` in every bounded open set $`V`.
+* {forward}`TauCeti.perimeter_ball_zero_le_of_tendsto_measure_symmDiff_inter`: consequently, a
+  blow-up limit $`F` satisfies
+  $`P(F; \operatorname{ball}(0, R)) \le t\, n\, \mu(\operatorname{ball}(0, 1)) R^{n-1}`, so it has
+  locally finite perimeter in $`E`.
+* {forward}`TauCeti.ofReal_pow_le_mul_measure_inter_ball_of_tendsto_measure_symmDiff_inter` and
+  {forward}`TauCeti.ofReal_pow_le_mul_measure_ball_sdiff_of_tendsto_measure_symmDiff_inter`: in
+  dimension $`n \ge 2`, the lower density estimates at the reduced boundary pass to the limit, so
+  that $`\rho^n \le K^n \mu(F \cap \operatorname{ball}(0, \rho))` and
+  $`\rho^n \le K^n \mu(\operatorname{ball}(0, \rho) \setminus F)` for every $`\rho > 0`, with the
+  constant $`K` of {name}`TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball`. Neither $`F` nor
+  its complement is null near the origin.
 
-* `TauCeti.eventually_neg_le_integral_divergenceCLM_mul_indicator_preimage`: against an additive
-  Haar measure, for every test vector field `φ` on `E` with `⟪φ, ν⟫ ≥ 0` pointwise,
-  `liminf_{r → 0⁺} ∫_{s_{x,r}} div φ ≥ 0`. Changing variables, the pairing is
-  `r^(1-n) ∫ ⟪φ((y - x) / r), ν_s y⟫ d|Dχ_s|(y)`, `n = dim E`. Replacing `ν_s` by `ν` gives a
-  nonnegative quantity, and the error is controlled by the concentration of the normal
-  (`TauCeti.eventually_setIntegral_norm_outerNormal_sub_le`) together with the upper density
-  estimate `|Dχ_s| (closedBall x ρ) ≤ C ρ^(n-1)`
-  (`TauCeti.eventually_variationMeasure_closedBall_le`).
-* `TauCeti.integral_divergenceCLM_mul_indicator_nonneg_of_tendsto_measure_symmDiff_inter`:
-  consequently, if the blow-ups along a sequence of radii `r i → 0⁺` converge locally in measure
-  to a set `F`, then `∫_F div φ ≥ 0` for every such `φ`. This is the distributional form of
-  `Dχ_F = -ν m` for a positive measure `m`, that is, of the blow-up limit having constant outer
-  normal `ν`.
+* {forward}`TauCeti.eventually_neg_le_integral_divergenceCLM_mul_indicator_preimage`: against an
+  additive Haar measure, for every test vector field $`\varphi` on $`E` with
+  $`\langle \varphi, \nu \rangle \ge 0` pointwise,
+  $`\liminf_{r \to 0^+} \int_{s_{x,r}} \operatorname{div} \varphi \ge 0`. Changing variables, the
+  pairing is $`r^{1-n} \int \langle \varphi((y - x) / r), \nu_s(y) \rangle \, d|D\chi_s|(y)`,
+  $`n = \dim E`. Replacing $`\nu_s` by $`\nu` gives a nonnegative quantity, and the error is
+  controlled by the concentration of the normal
+  ({name}`TauCeti.eventually_setIntegral_norm_outerNormal_sub_le`) together with the upper density
+  estimate $`|D\chi_s|(\operatorname{closedBall}(x, \rho)) \le C \rho^{n-1}`
+  ({name}`TauCeti.eventually_variationMeasure_closedBall_le`).
+* {forward}`TauCeti.integral_divergenceCLM_mul_indicator_nonneg_of_tendsto_measure_symmDiff_inter`:
+  consequently, if the blow-ups along a sequence of radii $`r i \to 0^+` converge locally in measure
+  to a set $`F`, then $`\int_F \operatorname{div} \varphi \ge 0` for every such $`\varphi`. This is
+  the distributional form of $`D\chi_F = -\nu m` for a positive measure $`m`, that is, of the
+  blow-up limit having constant outer normal $`\nu`.
 
-* `TauCeti.ae_eq_setOf_inner_lt_of_tendsto_measure_symmDiff_inter`: in dimension `n ≥ 2`, every
-  such blow-up limit agrees almost everywhere with `{y | ⟪y, ν⟫ < 0}`. A set with constant
-  distributional normal `ν` is `∅`, the whole space or a half-space `{y | ⟪y, ν⟫ < c}`
-  (`TauCeti.ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonneg`), and the
-  lower density estimates for the limit and its complement exclude every case but `c = 0`.
-* `TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter`: **the blow-up
-  theorem.** In dimension `n ≥ 2`, `μ((s_{x,r} ∆ {y | ⟪y, ν⟫ < 0}) ∩ K) → 0` as `r → 0⁺` for
-  every compact `K`. Every sequence of radii has a subsequence along which the blow-ups converge,
-  and the limit is always the same half-space.
-* `TauCeti.hasDensityAt_of_mem_reducedBoundary`: in dimension `n ≥ 2`, `s` has density one half at
-  every point of its reduced boundary, the density of the half-space at the origin.
-* `TauCeti.perimeter_setOf_inner_lt_le_liminf`: in dimension `n ≥ 2`, by lower semicontinuity,
-  `P({y | ⟪y, ν⟫ < 0}; V) ≤ liminf_{r → 0⁺} P(s_{x,r}; V)` in every bounded open set `V`.
+* {forward}`TauCeti.ae_eq_setOf_inner_lt_of_tendsto_measure_symmDiff_inter`: in dimension
+  $`n \ge 2`, every such blow-up limit agrees almost everywhere with
+  $`\{y \mid \langle y, \nu \rangle < 0\}`. A set with constant distributional normal $`\nu` is
+  $`\emptyset`, the whole space or a half-space $`\{y \mid \langle y, \nu \rangle < c\}`
+  ({name}`TauCeti.ae_eq_setOf_inner_lt_of_forall_integral_divergenceCLM_mul_indicator_nonneg`), and
+  the lower density estimates for the limit and its complement exclude every case but $`c = 0`.
+* {forward}`TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter`: *the blow-up
+  theorem.* In dimension $`n \ge 2`,
+  $`\mu((s_{x,r} \mathbin{\Delta} \{y \mid \langle y, \nu \rangle < 0\}) \cap K) \to 0` as
+  $`r \to 0^+` for every compact $`K`. Every sequence of radii has a subsequence along which the
+  blow-ups converge, and the limit is always the same half-space.
+* {forward}`TauCeti.hasDensityAt_of_mem_reducedBoundary`: in dimension $`n \ge 2`, $`s` has density
+  one half at every point of its reduced boundary, the density of the half-space at the origin.
+* {forward}`TauCeti.perimeter_setOf_inner_lt_le_liminf`: in dimension $`n \ge 2`, by lower
+  semicontinuity,
+  $`P(\{y \mid \langle y, \nu \rangle < 0\}; V) \le \liminf_{r \to 0^+} P(s_{x,r}; V)` in every
+  bounded open set $`V`.
 
-* `TauCeti.tendsto_variationMeasure_closedBall_div` and `TauCeti.tendsto_perimeter_ball_div`:
-  **the density of the perimeter measure.** In dimension `n ≥ 2`,
-  `|Dχ_s|(closedBall x r) / r ^ (n - 1)` and `P(s; ball x r) / r ^ (n - 1)` tend to the perimeter
-  `P({y | ⟪y, ν⟫ < 0}; ball 0 1)` of the limiting half-space in the unit ball. The lower bound is
-  lower semicontinuity of the perimeter along the blow-ups. For the upper bound, `|Dχ_s|` of a
-  ball is tested against `θ((· - x) / r) ν` for a bump `θ`; replacing `ν_s` by `ν` costs little by
-  the concentration of the normal, and the rescaled pairings converge to those of the half-space.
-* `TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`: for Lebesgue measure the
-  limit is the volume `ω_{n-1}` of the unit ball of `ℝ^(n-1)`
-  (`TauCeti.perimeter_ball_setOf_inner_lt`), so
-  `|Dχ_s|(closedBall x r) / (ω_{n-1} r ^ (n - 1)) → 1`: the perimeter measure has density one
-  with respect to the normalized Hausdorff measure `μHE[n - 1]` at every point of the reduced
-  boundary. This is the density statement from which De Giorgi's structure theorem identifies
-  `|Dχ_s|` with `μHE[n - 1]` on `∂*s`.
+* {forward}`TauCeti.tendsto_variationMeasure_closedBall_div` and
+  {forward}`TauCeti.tendsto_perimeter_ball_div`: *the density of the perimeter measure.* In
+  dimension $`n \ge 2`, $`|D\chi_s|(\operatorname{closedBall}(x, r)) / r^{n - 1}` and
+  $`P(s; \operatorname{ball}(x, r)) / r^{n - 1}` tend to the perimeter
+  $`P(\{y \mid \langle y, \nu \rangle < 0\}; \operatorname{ball}(0, 1))` of the limiting half-space
+  in the unit ball. The lower bound is lower semicontinuity of the perimeter along the blow-ups. For
+  the upper bound, $`|D\chi_s|` of a ball is tested against $`\theta((\cdot - x) / r) \nu` for a
+  bump $`\theta`; replacing $`\nu_s` by $`\nu` costs little by the concentration of the normal, and
+  the rescaled pairings converge to those of the half-space.
+* {forward}`TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`: for Lebesgue measure
+  the limit is the volume $`\omega_{n-1}` of the unit ball of $`\mathbb{R}^{n-1}`
+  ({name}`TauCeti.perimeter_ball_setOf_inner_lt`), so
+  $`|D\chi_s|(\operatorname{closedBall}(x, r)) / (\omega_{n-1} r^{n - 1}) \to 1`: the perimeter
+  measure has density one with respect to the normalized Hausdorff measure $`\mu_{HE}[n - 1]` at
+  every point of the reduced boundary. This is the density statement from which De Giorgi's
+  structure theorem identifies $`|D\chi_s|` with $`\mu_{HE}[n - 1]` on $`\partial\cdot s`.
 
-No finite perimeter or measurability of `s` is assumed: a point of the reduced boundary forces
-`s` to have locally finite perimeter in `Ω`.
+No finite perimeter or measurability of $`s` is assumed: a point of the reduced boundary forces
+$`s` to have locally finite perimeter in $`\Omega`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 15
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 15
   (blow-ups at points of the reduced boundary).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.7.2 (blow-up of the reduced boundary, and Corollary 1 there for the density of the perimeter
   measure).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Theorem 15.5 (the
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Theorem 15.5 (the
   convergence of the perimeter measures of the blow-ups).
 -/
 
@@ -141,8 +158,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The blow-up pairing -/
 
-/-- Replacing a vector `v` by the outer normal `ν_s` in the pairing of `Dχ_s` with a field `ψ`
-bounded by `M` that vanishes off `S` costs at most `M ∫_S ‖ν_s - v‖ d|Dχ_s|`. -/
+/-- Replacing a vector {lean}`v` by the outer normal $`\nu_s` in the pairing of $`D\chi_s` with a
+field {lean}`ψ` bounded by {lean}`M` that vanishes off {lean}`S` costs at most
+$`M \int_S \|\nu_s - v\| \, d|D\chi_s|`.
+-/
 private theorem integral_inner_sub_mul_setIntegral_le_integral_inner_outerNormal
     {ψ : 𝓓(Ω, E)} {S : Set Ω} (hSm : MeasurableSet S)
     (hSfin : variationMeasure μ Ω (s.indicator 1) S ≠ ∞) {M : ℝ} (hM : ∀ y, ‖ψ y‖ ≤ M)
@@ -173,9 +192,10 @@ private theorem integral_inner_sub_mul_setIntegral_le_integral_inner_outerNormal
 
 variable [μ.IsAddHaarMeasure]
 
-/-- **Change of variables for the blow-up pairing.** If `ψ = φ((· - x) / r)` is a test vector
-field on `Ω`, then `∫_{s_{x,r}} div φ dμ = r^(1-n) ∫ ⟪ψ, ν_s⟫ d|Dχ_s|`, and the integrand on the
-left is integrable. -/
+/-- *Change of variables for the blow-up pairing.* If $`\psi = \varphi((\cdot - x) / r)` is a test
+vector field on {lean}`Ω`, then
+$`\int_{s_{x,r}} \operatorname{div} \varphi \, d\mu = r^{1-n} \int \langle \psi, \nu_s \rangle \, d|D\chi_s|`,
+and the integrand on the left is integrable. -/
 private theorem integrable_and_integral_divergenceCLM_mul_indicator_preimage
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -205,15 +225,18 @@ private theorem integrable_and_integral_divergenceCLM_mul_indicator_preimage
   rw [integral_const_mul, μ.integral_comp_smul (fun z => k (x + z)), integral_add_left_eq_self, hGG,
     abs_of_pos (by positivity), smul_eq_mul, ← mul_assoc, div_eq_mul_inv]
 
-/-- **The blow-up pairing against the limiting normal.** Against an additive Haar measure, let `x`
-be a point of the reduced boundary of `s` in `Ω`, with outer normal `ν = ν_s x`. For every test
-vector field `φ` on `E` and every `ε > 0`, for every small `r > 0` the field
-`⟪φ((· - x) / r), ν⟫` is `|Dχ_s|`-integrable and
+/-- *The blow-up pairing against the limiting normal.* Against an additive Haar measure, let
+{lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`Ω`, with outer normal
+$`\nu = \nu_s x`. For every test vector field {lean}`φ` on {lean}`E` and every $`\varepsilon > 0`,
+for every small $`r > 0` the field $`\langle \varphi((\cdot - x) / r), \nu \rangle` is
+$`|D\chi_s|`-integrable and
 
-`r^(1-n) ∫ ⟪φ((y - x) / r), ν⟫ d|Dχ_s|(y) - ε ≤ ∫_{s_{x,r}} div φ dμ`,    `n = dim E`.
+$`r^{1-n} \int \langle \varphi((y - x) / r), \nu \rangle \, d|D\chi_s|(y) - \varepsilon \le \int_{s_{x,r}} \operatorname{div} \varphi \, d\mu`,
+$`n = \dim E`.
 
-Changing variables, the right side is `r^(1-n) ∫ ⟪φ((y - x) / r), ν_s y⟫ d|Dχ_s|(y)`. Replacing
-`ν_s` by `ν` costs an error controlled by the concentration of the normal together with the upper
+Changing variables, the right side is
+$`r^{1-n} \int \langle \varphi((y - x) / r), \nu_s(y) \rangle \, d|D\chi_s|(y)`. Replacing $`\nu_s`
+by $`\nu` costs an error controlled by the concentration of the normal together with the upper
 density estimate. -/
 private theorem eventually_integrable_and_integral_inner_sub_le_integral_divergenceCLM
     (hx : x ∈ reducedBoundary μ Ω s) (φ : 𝓓((⊤ : Opens E), E)) {ε : ℝ} (hε : 0 < ε) :
@@ -289,12 +312,13 @@ private theorem eventually_integrable_and_integral_inner_sub_le_integral_diverge
   rw [mul_sub] at h
   linarith
 
-/-- **The blow-ups at a point of the reduced boundary have normal `ν`, asymptotically.** Against an
-additive Haar measure, let `x` be a point of the reduced boundary of `s` in `Ω`, with outer normal
-`ν = ν_s x`. For every test vector field `φ` on `E` with `⟪φ, ν⟫ ≥ 0` pointwise and every
-`ε > 0`, the blow-ups `s_{x,r} = (fun y => x + r • y) ⁻¹' s` satisfy, for every small `r > 0`,
+/-- *The blow-ups at a point of the reduced boundary have normal $`\nu`, asymptotically.* Against an
+additive Haar measure, let {lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`Ω`,
+with outer normal $`\nu = \nu_s x`. For every test vector field {lean}`φ` on {lean}`E` with
+$`\langle \varphi, \nu \rangle \ge 0` pointwise and every $`\varepsilon > 0`, the blow-ups
+$`s_{x,r} = (y \mapsto x + r \cdot y)^{-1}(s)` satisfy, for every small $`r > 0`,
 
-`-ε ≤ ∫_{s_{x,r}} div φ dμ`. -/
+$`-\varepsilon \le \int_{s_{x,r}} \operatorname{div} \varphi \, d\mu`. -/
 theorem eventually_neg_le_integral_divergenceCLM_mul_indicator_preimage
     (hx : x ∈ reducedBoundary μ Ω s) (φ : 𝓓((⊤ : Opens E), E))
     (hφ : ∀ y, 0 ≤ ⟪φ y, outerNormal μ Ω s x⟫) {ε : ℝ} (hε : 0 < ε) :
@@ -307,9 +331,10 @@ theorem eventually_neg_le_integral_divergenceCLM_mul_indicator_preimage
       hφ (r⁻¹ • ((y : E) - x)))
   linarith
 
-/-- If the blow-ups `(fun y => x + r i • y) ⁻¹' s` at a point of the reduced boundary, along radii
-`r i → 0⁺`, converge locally in measure to a null-measurable set `F`, then their pairings with the
-divergence of every test vector field converge to that of `F`. -/
+/-- If the blow-ups {lean}`fun i => (fun y => x + r i • y) ⁻¹' s` at a point of the reduced
+boundary, along radii $`r i \to 0^+`, converge locally in measure to a null-measurable set
+{lean}`F`, then their pairings with the divergence of every test vector field converge to that of
+{lean}`F`. -/
 private theorem tendsto_integral_divergenceCLM_mul_indicator_preimage
     (hx : x ∈ reducedBoundary μ Ω s) {ι : Type*} {l : Filter ι} {r : ι → ℝ}
     (hr : Tendsto r l (𝓝[>] 0)) {F : Set E} (hF : NullMeasurableSet F μ)
@@ -350,14 +375,15 @@ private theorem tendsto_integral_divergenceCLM_mul_indicator_preimage
       simp [S, mem_symmDiff, h₁, h₂, hy, hgy]
   · simp [image_eq_zero_of_notMem_tsupport hy]
 
-/-- **Blow-up limits at the reduced boundary have outer normal `ν`.** Against an additive Haar
-measure, let `x` be a point of the reduced boundary of `s` in `Ω`, with outer normal `ν = ν_s x`.
-If the blow-ups `(fun y => x + r i • y) ⁻¹' s`, along radii `r i → 0⁺`, converge locally in
-measure to a null-measurable set `F`, then
+/-- *Blow-up limits at the reduced boundary have outer normal $`\nu`.* Against an additive Haar
+measure, let {lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`Ω`, with outer
+normal $`\nu = \nu_s x`. If the blow-ups {lean}`fun i => (fun y => x + r i • y) ⁻¹' s`, along radii
+$`r i \to 0^+`, converge locally in measure to a null-measurable set {lean}`F`, then
 
-`0 ≤ ∫_F div φ dμ`
+$`0 \le \int_F \operatorname{div} \varphi \, d\mu`
 
-for every test vector field `φ` on `E` with `⟪φ, ν⟫ ≥ 0` pointwise. -/
+for every test vector field {lean}`φ` on {lean}`E` with $`\langle \varphi, \nu \rangle \ge 0`
+pointwise. -/
 theorem integral_divergenceCLM_mul_indicator_nonneg_of_tendsto_measure_symmDiff_inter
     (hx : x ∈ reducedBoundary μ Ω s) {ι : Type*} {l : Filter ι} [l.NeBot] {r : ι → ℝ}
     (hr : Tendsto r l (𝓝[>] 0)) {F : Set E} (hF : NullMeasurableSet F μ)
@@ -372,8 +398,10 @@ theorem integral_divergenceCLM_mul_indicator_nonneg_of_tendsto_measure_symmDiff_
 
 /-! ### Perimeter and volume of the blow-ups -/
 
-/-- The upper density bound `P(s; ball x (r R)) ≤ t n ω (r R) ^ (n - 1)` passes to the blow-up
-`s_{x,r}` as `P(s_{x,r}; ball 0 R) ≤ t n ω R ^ (n - 1)`, in positive dimension `n`. -/
+/-- The upper density bound $`P(s; \operatorname{ball}(x, r R)) \le t\, n\, \omega\, (r R)^{n - 1}`
+passes to the blow-up $`s_{x,r}` as
+$`P(s_{x,r}; \operatorname{ball}(0, R)) \le t\, n\, \omega\, R^{n - 1}`, in positive dimension $`n`.
+-/
 private theorem perimeter_ball_zero_preimage_add_smul_le_of_le [Nontrivial E] {s' : Set E}
     {t : ℝ≥0} {r : ℝ} (hr : 0 < r) {R : ℝ}
     (h : perimeter μ ⟨ball x (r * R), isOpen_ball⟩ s' ≤
@@ -389,7 +417,7 @@ private theorem perimeter_ball_zero_preimage_add_smul_le_of_le [Nontrivial E] {s
   field_simp
 
 /-- The upper density estimate at a point of the reduced boundary, on every ball of small radius
-contained in `Ω`. -/
+contained in {lean}`Ω`. -/
 private theorem exists_forall_perimeter_ball_le (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
     (ht : 1 < t) : ∃ ρ₀ > 0, ball x ρ₀ ⊆ Ω ∧ ∀ ρ ∈ Ioo 0 ρ₀,
       perimeter μ ⟨ball x ρ, isOpen_ball⟩ s ≤
@@ -399,11 +427,13 @@ private theorem exists_forall_perimeter_ball_le (hx : x ∈ reducedBoundary μ �
   exact ⟨min ρ₀ ε, lt_min hρ₀ hε, (ball_subset_ball (min_le_right _ _)).trans hεΩ,
     fun ρ hρ => hsub ⟨hρ.1, hρ.2.trans_le (min_le_left _ _)⟩⟩
 
-/-- **The blow-ups at a point of the reduced boundary have locally bounded perimeter.** Against an
-additive Haar measure, let `x` be a point of the reduced boundary of `s` in `Ω`. For every `t > 1`
-and `R > 0`, the blow-ups `s_{x,r} = (fun y => x + r • y) ⁻¹' s` satisfy, for every small `r > 0`,
+/-- *The blow-ups at a point of the reduced boundary have locally bounded perimeter.* Against an
+additive Haar measure, let {lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`Ω`.
+For every $`t > 1` and $`R > 0`, the blow-ups $`s_{x,r} = (y \mapsto x + r \cdot y)^{-1}(s)`
+satisfy, for every small $`r > 0`,
 
-`P(s_{x,r}; ball 0 R) ≤ t n μ(ball 0 1) R ^ (n - 1)`,     `n = dim E`. -/
+$`P(s_{x,r}; \operatorname{ball}(0, R)) \le t\, n\, \mu(\operatorname{ball}(0, 1)) R^{n - 1}`,
+$`n = \dim E`. -/
 theorem eventually_perimeter_ball_zero_preimage_add_smul_le (hx : x ∈ reducedBoundary μ Ω s)
     {t : ℝ≥0} (ht : 1 < t) {R : ℝ} (hR : 0 < R) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), perimeter μ ⟨ball 0 R, isOpen_ball⟩ ((fun y => x + r • y) ⁻¹' s) ≤
@@ -488,15 +518,16 @@ private theorem exists_subseq_tendsto_measure_symmDiff_inter_preimage_add_smul_o
   exact congrArg μ <| preimage_add_smul_symmDiff_inter_eq (hpos _)
     (hagree' (ball_subset_ball hrR.le)) (hKR.trans (ball_subset_ball (le_max_left _ _)))
 
-/-- **Compactness of the blow-ups at a point of the reduced boundary.** Against an additive Haar
-measure, let `x` be a point of the reduced boundary of `s` in `Ω`. Along every sequence of radii
-`r i → 0⁺`, a subsequence of the blow-ups `(fun y => x + r i • y) ⁻¹' s` converges locally in
-measure to a measurable set `F`: `μ ((s_{x, r (φ j)} ∆ F) ∩ K) → 0` for every compact `K`.
+/-- *Compactness of the blow-ups at a point of the reduced boundary.* Against an additive Haar
+measure, let {lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`Ω`. Along every
+sequence of radii $`r i \to 0^+`, a subsequence of the blow-ups
+{lean}`fun i => (fun y => x + r i • y) ⁻¹' s` converges locally in measure to a measurable set $`F`:
+$`\mu((s_{x, r(\varphi(j))} \mathbin{\Delta} F) \cap K) \to 0` for every compact $`K`.
 
 The blow-ups have locally bounded perimeter
-(`TauCeti.eventually_perimeter_ball_zero_preimage_add_smul_le`), so this is an instance of the
+({name}`TauCeti.eventually_perimeter_ball_zero_preimage_add_smul_le`), so this is an instance of the
 compactness theorem for sets of locally finite perimeter
-(`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`). -/
+({name}`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`). -/
 theorem exists_subseq_tendsto_measure_symmDiff_inter_preimage_add_smul
     (hx : x ∈ reducedBoundary μ Ω s) {r : ℕ → ℝ} (hr : Tendsto r atTop (𝓝[>] 0)) :
     ∃ F, MeasurableSet F ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ K, IsCompact K →
@@ -511,11 +542,12 @@ theorem exists_subseq_tendsto_measure_symmDiff_inter_preimage_add_smul
 
 /-! ### Blow-up limits -/
 
-/-- **Lower semicontinuity of the perimeter along the blow-ups.** If the blow-ups
-`(fun y => x + r i • y) ⁻¹' s` at a point of the reduced boundary, along radii `r i → 0⁺`, converge
-locally in measure to a null-measurable set `F`, then for every bounded open set `V`,
+/-- *Lower semicontinuity of the perimeter along the blow-ups.* If the blow-ups
+{lean}`fun i => (fun y => x + r i • y) ⁻¹' s` at a point of the reduced boundary, along radii
+$`r i \to 0^+`, converge locally in measure to a null-measurable set {lean}`F`, then for every
+bounded open set {lean}`V`,
 
-`P(F; V) ≤ liminf_i P(s_{x, r i}; V)`. -/
+$`P(F; V) \le \liminf_i P(s_{x, r(i)}; V)`. -/
 theorem perimeter_le_liminf_of_tendsto_measure_symmDiff_inter
     (hx : x ∈ reducedBoundary μ Ω s) {ι : Type*} {l : Filter ι} {r : ι → ℝ}
     (hr : Tendsto r l (𝓝[>] 0)) {F : Set E} (hF : NullMeasurableSet F μ)
@@ -543,14 +575,15 @@ theorem perimeter_le_liminf_of_tendsto_measure_symmDiff_inter
         rw [← inter_eq_right.2 hVR, ← inter_assoc, ← inter_assoc,
           preimage_add_smul_inter_ball_eq hi.1 hi.2])
 
-/-- **Blow-up limits have locally bounded perimeter.** Against an additive Haar measure, let `x` be
-a point of the reduced boundary of `s` in `Ω`. If the blow-ups `(fun y => x + r i • y) ⁻¹' s`, along
-radii `r i → 0⁺`, converge locally in measure to a null-measurable set `F`, then for every `t > 1`
-and `R > 0`,
+/-- *Blow-up limits have locally bounded perimeter.* Against an additive Haar measure, let {lean}`x`
+be a point of the reduced boundary of {lean}`s` in {lean}`Ω`. If the blow-ups
+{lean}`fun i => (fun y => x + r i • y) ⁻¹' s`, along radii $`r i \to 0^+`, converge locally in
+measure to a null-measurable set {lean}`F`, then for every $`t > 1` and $`R > 0`,
 
-`P(F; ball 0 R) ≤ t n μ(ball 0 1) R ^ (n - 1)`,     `n = dim E`.
+$`P(F; \operatorname{ball}(0, R)) \le t\, n\, \mu(\operatorname{ball}(0, 1)) R^{n - 1}`,
+$`n = \dim E`.
 
-In particular `F` has locally finite perimeter in `E`. -/
+In particular {lean}`F` has locally finite perimeter in {lean}`E`. -/
 theorem perimeter_ball_zero_le_of_tendsto_measure_symmDiff_inter
     (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0} (ht : 1 < t) {ι : Type*} {l : Filter ι}
     [l.NeBot] {r : ι → ℝ} (hr : Tendsto r l (𝓝[>] 0)) {F : Set E} (hF : NullMeasurableSet F μ)
@@ -563,16 +596,17 @@ theorem perimeter_ball_zero_le_of_tendsto_measure_symmDiff_inter
     liminf_le_of_frequently_le' (hr.eventually
       (eventually_perimeter_ball_zero_preimage_add_smul_le hx ht hR)).frequently
 
-/-- **Blow-up limits fill a definite proportion of every ball centred at the origin.** Let `E` have
-dimension `n ≥ 2`, let `p = n / (n - 1)` and let `μ` be an additive Haar measure. Let `x` be a point
-of the reduced boundary of `s` in `Ω`. If the blow-ups `(fun y => x + r i • y) ⁻¹' s`, along radii
-`r i → 0⁺`, converge locally in measure to `F`, then for every `t > 1` and `ρ > 0`,
+/-- *Blow-up limits fill a definite proportion of every ball centred at the origin.* Let {lean}`E`
+have dimension $`n \ge 2`, let $`p = n / (n - 1)` and let {lean}`μ` be an additive Haar measure. Let
+{lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`Ω`. If the blow-ups
+{lean}`fun i => (fun y => x + r i • y) ⁻¹' s`, along radii $`r i \to 0^+`, converge locally in
+measure to {lean}`F`, then for every $`t > 1` and $`\rho > 0`,
 
-`ρ ^ n ≤ ((1 + t) n C) ^ n μ(F ∩ ball 0 ρ)`,
+$`\rho^n \le ((1 + t) n C)^n \mu(F \cap \operatorname{ball}(0, \rho))`,
 
-where `C` is the constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
+where $`C` is the constant {lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the
 Gagliardo–Nirenberg–Sobolev inequality. This is the lower density estimate
-`TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball` passed to the limit. -/
+{name}`TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball` passed to the limit. -/
 theorem ofReal_pow_le_mul_measure_inter_ball_of_tendsto_measure_symmDiff_inter {p : ℝ≥0}
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
     (ht : 1 < t) {ι : Type*} {l : Filter ι} [l.NeBot] {r : ι → ℝ} (hr : Tendsto r l (𝓝[>] 0))
@@ -611,12 +645,12 @@ theorem ofReal_pow_le_mul_measure_inter_ball_of_tendsto_measure_symmDiff_inter {
     _ ≤ c * (μ (F ∩ ball 0 ρ) + μ ((((fun y => x + r i • y) ⁻¹' s) ∆ F) ∩ closedBall 0 ρ)) :=
         mul_le_mul_right ((measure_mono hsub').trans (measure_union_le _ _)) _
 
-/-- **The complement of a blow-up limit fills a definite proportion of every ball centred at the
-origin.** Under the hypotheses of
-`TauCeti.ofReal_pow_le_mul_measure_inter_ball_of_tendsto_measure_symmDiff_inter`, for every `t > 1`
-and `ρ > 0`,
+/-- *The complement of a blow-up limit fills a definite proportion of every ball centred at the
+origin.* Under the hypotheses of
+{name}`TauCeti.ofReal_pow_le_mul_measure_inter_ball_of_tendsto_measure_symmDiff_inter`, for every
+$`t > 1` and $`\rho > 0`,
 
-`ρ ^ n ≤ ((1 + t) n C) ^ n μ(ball 0 ρ \ F)`. -/
+$`\rho^n \le ((1 + t) n C)^n \mu(\operatorname{ball}(0, \rho) \setminus F)`. -/
 theorem ofReal_pow_le_mul_measure_ball_sdiff_of_tendsto_measure_symmDiff_inter {p : ℝ≥0}
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0}
     (ht : 1 < t) {ι : Type*} {l : Filter ι} [l.NeBot] {r : ι → ℝ} (hr : Tendsto r l (𝓝[>] 0))
@@ -655,11 +689,12 @@ private theorem measure_inter_ball_ne_zero_and_measure_ball_sdiff_ne_zero_of_ten
       one_lt_two hr hconv hρ
     rwa [h0, mul_zero, nonpos_iff_eq_zero] at h
 
-/-- **Blow-up limits are half-spaces.** Let `E` have dimension `n ≥ 2`, let `μ` be an additive Haar
-measure, and let `x` be a point of the reduced boundary of `s` in `Ω`, with outer normal
-`ν = ν_s x`. If the blow-ups `(fun y => x + r i • y) ⁻¹' s`, along radii `r i → 0⁺`, converge
-locally in measure to a null-measurable set `F`, then `F` agrees almost everywhere with the
-half-space `{y | ⟪y, ν⟫ < 0}`. -/
+/-- *Blow-up limits are half-spaces.* Let {lean}`E` have dimension $`n \ge 2`, let {lean}`μ` be an
+additive Haar measure, and let {lean}`x` be a point of the reduced boundary of {lean}`s` in
+{lean}`Ω`, with outer normal $`\nu = \nu_s x`. If the blow-ups
+{lean}`fun i => (fun y => x + r i • y) ⁻¹' s`, along radii $`r i \to 0^+`, converge locally in
+measure to a null-measurable set {lean}`F`, then {lean}`F` agrees almost everywhere with the
+half-space $`\{y \mid \langle y, \nu \rangle < 0\}`. -/
 theorem ae_eq_setOf_inner_lt_of_tendsto_measure_symmDiff_inter
     (hn : 2 ≤ finrank ℝ E) (hx : x ∈ reducedBoundary μ Ω s) {ι : Type*} {l : Filter ι}
     [l.NeBot] {r : ι → ℝ} (hr : Tendsto r l (𝓝[>] 0)) {F : Set E} (hF : NullMeasurableSet F μ)
@@ -696,12 +731,13 @@ theorem ae_eq_setOf_inner_lt_of_tendsto_measure_symmDiff_inter
     rw [mem_ball_zero_iff] at hyρ
     exact (le_abs_self _).trans_lt ((hle y).trans_lt hyρ)
 
-/-- **The blow-up theorem.** Let `E` have dimension `n ≥ 2`, let `μ` be an additive Haar measure,
-and let `x` be a point of the reduced boundary of `s` in `Ω`, with outer normal `ν = ν_s x`. As
-`r → 0⁺`, the blow-ups `(fun y => x + r • y) ⁻¹' s` converge locally in measure to the half-space
-`{y | ⟪y, ν⟫ < 0}`: for every compact set `K`,
+/-- *The blow-up theorem.* Let {lean}`E` have dimension $`n \ge 2`, let {lean}`μ` be an additive
+Haar measure, and let {lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`Ω`, with
+outer normal $`\nu = \nu_s x`. As $`r \to 0^+`, the blow-ups $`(y \mapsto x + r \cdot y)^{-1}(s)`
+converge locally in measure to the half-space $`\{y \mid \langle y, \nu \rangle < 0\}`: for every
+compact set {lean}`K`,
 
-`μ((s_{x,r} ∆ {y | ⟪y, ν⟫ < 0}) ∩ K) → 0`. -/
+$`\mu((s_{x,r} \mathbin{\Delta} \{y \mid \langle y, \nu \rangle < 0\}) \cap K) \to 0`. -/
 theorem tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter
     (hn : 2 ≤ finrank ℝ E) (hx : x ∈ reducedBoundary μ Ω s) {K : Set E} (hK : IsCompact K) :
     Tendsto
@@ -717,10 +753,12 @@ theorem tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter
   exact ⟨φ, (hconv K hK).congr fun j =>
     measure_congr (EventuallyEqSet.inter (EventuallyEqSet.symmDiff .rfl hH) .rfl)⟩
 
-/-- **Points of the reduced boundary have density one half.** Let `E` have dimension `n ≥ 2` and
-let `μ` be an additive Haar measure. At every point `x` of the reduced boundary of `s` in `Ω`,
+/-- *Points of the reduced boundary have density one half.* Let {lean}`E` have dimension $`n \ge 2`
+and let {lean}`μ` be an additive Haar measure. At every point {lean}`x` of the reduced boundary of
+{lean}`s` in {lean}`Ω`,
 
-`μ(s ∩ closedBall x r) / μ(closedBall x r) → 1 / 2`     as `r → 0⁺`. -/
+$`\mu(s \cap \operatorname{closedBall}(x, r)) / \mu(\operatorname{closedBall}(x, r)) \to 1 / 2` as
+$`r \to 0^+`. -/
 theorem hasDensityAt_of_mem_reducedBoundary (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary μ Ω s) : HasDensityAt μ s x (1 / 2) := by
   set ν := outerNormal μ Ω s x
@@ -764,11 +802,12 @@ theorem hasDensityAt_of_mem_reducedBoundary (hn : 2 ≤ finrank ℝ E)
 
 /-! ### The density of the perimeter measure at the reduced boundary -/
 
-/-- **Lower semicontinuity of the perimeter at the tangent half-space.** At a point `x` of the
-reduced boundary, in dimension `n ≥ 2`, the blow-ups `s_{x,r}` converge to the half-space
-`{y | ⟪y, ν⟫ < 0}`, where `ν = ν_s x`, so in every bounded open set `V`,
+/-- *Lower semicontinuity of the perimeter at the tangent half-space.* At a point {lean}`x` of the
+reduced boundary, in dimension $`n \ge 2`, the blow-ups $`s_{x,r}` converge to the half-space
+$`\{y \mid \langle y, \nu \rangle < 0\}`, where $`\nu = \nu_s x`, so in every bounded open set
+{lean}`V`,
 
-`P({y | ⟪y, ν⟫ < 0}; V) ≤ liminf_{r → 0⁺} P(s_{x,r}; V)`. -/
+$`P(\{y \mid \langle y, \nu \rangle < 0\}; V) \le \liminf_{r \to 0^+} P(s_{x,r}; V)`. -/
 theorem perimeter_setOf_inner_lt_le_liminf (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary μ Ω s) {V : Opens E} (hV : Bornology.IsBounded (V : Set E)) :
     perimeter μ V {y | ⟪y, outerNormal μ Ω s x⟫ < 0} ≤
@@ -778,9 +817,10 @@ theorem perimeter_setOf_inner_lt_le_liminf (hn : 2 ≤ finrank ℝ E)
     (fun _ hK => tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter hn hx hK) hV
 
 /-- The lower bound in the density of the perimeter: by lower semicontinuity of the perimeter
-along the blow-ups, which converge to the half-space `{y | ⟪y, ν⟫ < 0}`,
+along the blow-ups, which converge to the half-space $`\{y \mid \langle y, \nu \rangle < 0\}`,
 
-`P({y | ⟪y, ν⟫ < 0}; ball 0 1) ≤ liminf_{r → 0⁺} P(s; ball x r) / r ^ (n - 1)`. -/
+$`P(\{y \mid \langle y, \nu \rangle < 0\}; \operatorname{ball}(0, 1)) \le \liminf_{r \to 0^+} P(s; \operatorname{ball}(x, r)) / r^{n - 1}`.
+-/
 private theorem perimeter_ball_setOf_inner_lt_le_liminf (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary μ Ω s) :
     perimeter μ ⟨ball 0 1, isOpen_ball⟩ {y | ⟪y, outerNormal μ Ω s x⟫ < 0} ≤
@@ -790,13 +830,15 @@ private theorem perimeter_ball_setOf_inner_lt_le_liminf (hn : 2 ≤ finrank ℝ 
     (liminf_congr (eventually_nhdsWithin_of_forall fun _ hr => by
       rw [perimeter_ball_zero_preimage_add_smul_eq_div, abs_of_pos hr, mul_one]))
 
-/-- **The perimeter measure of small balls is bounded by the blow-up pairings.** Let `φ` be a test
-vector field on `E` with `⟪φ, ν⟫ ≥ 1` on `closedBall 0 1` and `⟪φ, ν⟫ ≥ 0` elsewhere, where
-`ν = ν_s x`. For every `ε > 0` and every small `r > 0`,
+/-- *The perimeter measure of small balls is bounded by the blow-up pairings.* Let {lean}`φ` be a
+test vector field on {lean}`E` with $`\langle \varphi, \nu \rangle \ge 1` on {lean}`closedBall 0 1`
+and $`\langle \varphi, \nu \rangle \ge 0` elsewhere, where $`\nu = \nu_s x`. For every
+$`\varepsilon > 0` and every small $`r > 0`,
 
-`|Dχ_s|(closedBall x r) / r ^ (n - 1) ≤ ∫_{s_{x,r}} div φ dμ + ε`.
+$`|D\chi_s|(\operatorname{closedBall}(x, r)) / r^{n - 1} \le \int_{s_{x,r}} \operatorname{div} \varphi \, d\mu + \varepsilon`.
 
-The left side is at most `r ^ (1 - n) ∫ ⟪φ((· - x) / r), ν⟫ d|Dχ_s|`, which is close to the
+The left side is at most
+$`r^{1 - n} \int \langle \varphi((\cdot - x) / r), \nu \rangle \, d|D\chi_s|`, which is close to the
 rescaled pairing on the right. -/
 private theorem eventually_variationMeasure_closedBall_div_le_integral_divergenceCLM_mul_indicator
     (hx : x ∈ reducedBoundary μ Ω s) (φ : 𝓓((⊤ : Opens E), E))
@@ -843,12 +885,13 @@ private theorem eventually_variationMeasure_closedBall_div_le_integral_divergenc
         rw [mul_right_comm, hr', one_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
 
-/-- The upper bound in the density of the perimeter measure, for every `ρ > 1`:
+/-- The upper bound in the density of the perimeter measure, for every $`\rho > 1`:
 
-`limsup_{r → 0⁺} |Dχ_s|(closedBall x r) / r ^ (n - 1) ≤ P({y | ⟪y, ν⟫ < 0}; ball 0 ρ)`.
+$`\limsup_{r \to 0^+} |D\chi_s|(\operatorname{closedBall}(x, r)) / r^{n - 1} \le P(\{y \mid \langle y, \nu \rangle < 0\}; \operatorname{ball}(0, \rho))`.
 
-Test with `θ ν`, for a bump `θ` equal to one on `closedBall 0 1` and supported in `ball 0 ρ`: the
-blow-up pairings `∫_{s_{x,r}} div (θ ν)` converge to `∫_H div (θ ν) ≤ P(H; ball 0 ρ)`. -/
+Test with $`\theta \nu`, for a bump $`\theta` equal to one on {lean}`closedBall 0 1` and supported
+in {lean}`ball 0 ρ`: the blow-up pairings $`\int_{s_{x,r}} \operatorname{div}(\theta \nu)` converge
+to $`\int_H \operatorname{div}(\theta \nu) \le P(H; \operatorname{ball}(0, \rho))`. -/
 private theorem limsup_variationMeasure_closedBall_div_le (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary μ Ω s) {ρ : ℝ} (hρ : 1 < ρ) :
     limsup (fun r => variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' closedBall x r) /
@@ -901,11 +944,11 @@ private theorem limsup_variationMeasure_closedBall_div_le (hn : 2 ≤ finrank �
 
 /-- The upper bound in the density of the perimeter measure:
 
-`limsup_{r → 0⁺} |Dχ_s|(closedBall x r) / r ^ (n - 1) ≤ P({y | ⟪y, ν⟫ < 0}; ball 0 1)`.
+$`\limsup_{r \to 0^+} |D\chi_s|(\operatorname{closedBall}(x, r)) / r^{n - 1} \le P(\{y \mid \langle y, \nu \rangle < 0\}; \operatorname{ball}(0, 1))`.
 
-The half-space is invariant under positive dilations, so its perimeter in `ball 0 ρ` is
-`ρ ^ (n - 1)` times its perimeter in the unit ball, and the bound follows from
-`limsup_variationMeasure_closedBall_div_le` by letting `ρ → 1⁺`. -/
+The half-space is invariant under positive dilations, so its perimeter in {forward_lean}`ball 0 ρ`
+is $`\rho^{n - 1}` times its perimeter in the unit ball, and the bound follows from
+{name}`limsup_variationMeasure_closedBall_div_le` by letting $`\rho \to 1^+`. -/
 private theorem limsup_variationMeasure_closedBall_div_le_perimeter_ball_one
     (hn : 2 ≤ finrank ℝ E) (hx : x ∈ reducedBoundary μ Ω s) :
     limsup (fun r => variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' closedBall x r) /
@@ -933,15 +976,16 @@ private theorem limsup_variationMeasure_closedBall_div_le_perimeter_ball_one
     simpa using ENNReal.Tendsto.mul_const (ENNReal.tendsto_ofReal h) (.inl (by simp))
   exact le_of_tendsto hlim (eventually_nhdsWithin_of_forall hscale)
 
-/-- **The density of the perimeter measure at the reduced boundary.** Let `E` have dimension
-`n ≥ 2` and let `μ` be an additive Haar measure. At every point `x` of the reduced boundary of `s`
-in `Ω`, with outer normal `ν = ν_s x`,
+/-- *The density of the perimeter measure at the reduced boundary.* Let {lean}`E` have dimension
+$`n \ge 2` and let {lean}`μ` be an additive Haar measure. At every point {lean}`x` of the reduced
+boundary of {lean}`s` in {lean}`Ω`, with outer normal $`\nu = \nu_s x`,
 
-`|Dχ_s|(closedBall x r) / r ^ (n - 1) → P({y | ⟪y, ν⟫ < 0}; ball 0 1)`     as `r → 0⁺`,
+$`|D\chi_s|(\operatorname{closedBall}(x, r)) / r^{n - 1} \to P(\{y \mid \langle y, \nu \rangle < 0\}; \operatorname{ball}(0, 1))`
+as $`r \to 0^+`,
 
 the perimeter of the limiting half-space of the blow-ups in the unit ball. For Lebesgue measure
-this is the volume `ω_{n-1}` of the unit ball of `ℝ^(n-1)`
-(`TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`). -/
+this is the volume $`\omega_{n-1}` of the unit ball of $`\mathbb{R}^{n-1}`
+({forward}`TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`). -/
 theorem tendsto_variationMeasure_closedBall_div (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary μ Ω s) :
     Tendsto (fun r => variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' closedBall x r) /
@@ -954,14 +998,15 @@ theorem tendsto_variationMeasure_closedBall_div (hn : 2 ≤ finrank ℝ E)
           fun _ h => ENNReal.div_le_div_right h _)))
     (limsup_variationMeasure_closedBall_div_le_perimeter_ball_one hn hx)
 
-/-- **The density of the perimeter at the reduced boundary.** Let `E` have dimension `n ≥ 2` and
-let `μ` be an additive Haar measure. At every point `x` of the reduced boundary of `s` in `Ω`, with
-outer normal `ν = ν_s x`,
+/-- *The density of the perimeter at the reduced boundary.* Let {lean}`E` have dimension $`n \ge 2`
+and let {lean}`μ` be an additive Haar measure. At every point {lean}`x` of the reduced boundary of
+{lean}`s` in {lean}`Ω`, with outer normal $`\nu = \nu_s x`,
 
-`P(s; ball x r) / r ^ (n - 1) → P({y | ⟪y, ν⟫ < 0}; ball 0 1)`     as `r → 0⁺`.
+$`P(s; \operatorname{ball}(x, r)) / r^{n - 1} \to P(\{y \mid \langle y, \nu \rangle < 0\}; \operatorname{ball}(0, 1))`
+as $`r \to 0^+`.
 
-Equivalently, the perimeters `P(s_{x,r}; ball 0 1)` of the blow-ups in the unit ball converge to
-that of their limiting half-space. -/
+Equivalently, the perimeters $`P(s_{x,r}; \operatorname{ball}(0, 1))` of the blow-ups in the unit
+ball converge to that of their limiting half-space. -/
 theorem tendsto_perimeter_ball_div (hn : 2 ≤ finrank ℝ E) (hx : x ∈ reducedBoundary μ Ω s) :
     Tendsto (fun r => perimeter μ ⟨ball x r, isOpen_ball⟩ s /
         ENNReal.ofReal (r ^ (finrank ℝ E - 1))) (𝓝[>] 0)
@@ -972,14 +1017,14 @@ theorem tendsto_perimeter_ball_div (hn : 2 ≤ finrank ℝ E) (hx : x ∈ reduce
           fun _ h => ENNReal.div_le_div_right h _)).trans
       (limsup_variationMeasure_closedBall_div_le_perimeter_ball_one hn hx))
 
-/-- **The perimeter measure has density one with respect to `Hⁿ⁻¹` at the reduced boundary.** Let
-`F` have dimension `n ≥ 2`, with Lebesgue measure. At every point `x` of the reduced boundary of
-`s` in `Ω`,
+/-- *The perimeter measure has density one with respect to $`H^{n-1}` at the reduced boundary.* Let
+{lean}`F` have dimension $`n \ge 2`, with Lebesgue measure. At every point {lean}`x` of the reduced
+boundary of {lean}`s` in {lean}`Ω`,
 
-`|Dχ_s|(closedBall x r) / (ω_{n-1} r ^ (n - 1)) → 1`     as `r → 0⁺`,
+$`|D\chi_s|(\operatorname{closedBall}(x, r)) / (\omega_{n-1} r^{n - 1}) \to 1`     as $`r \to 0^+`,
 
-where `ω_{n-1} r ^ (n - 1)` is the volume of a closed ball of radius `r` in `ℝ^(n-1)`, the
-normalization of `μHE[n - 1]`. -/
+where $`\omega_{n-1} r^{n - 1}` is the volume of a closed ball of radius $`r` in
+$`\mathbb{R}^{n-1}`, the normalization of $`\mu_{HE}[n - 1]`. -/
 theorem tendsto_variationMeasure_closedBall_div_volume_closedBall {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
     [BorelSpace F] {Ω : Opens F} {s : Set F} {x : F} (hn : 2 ≤ finrank ℝ F)

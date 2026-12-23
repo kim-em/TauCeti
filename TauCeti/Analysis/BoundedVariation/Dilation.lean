@@ -11,41 +11,46 @@ public import TauCeti.Analysis.BoundedVariation.Space
 public import TauCeti.Analysis.Distribution.TestFunction.Dilation
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Analysis.BoundedVariation.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation of distributional variation, perimeter, and BV functions
 
-Pulling a function and its open domain back by a dilation of ratio `r` multiplies its variation
-by `|r| / |r| ^ n`, where `n` is the dimension. Equivalently, for a nonzero ratio `r`, dilating a
-set and its ambient open domain multiplies its perimeter by `|r| ^ (n - 1)`, with truncated
-subtraction, hence by `1` in dimension zero.
+Pulling a function and its open domain back by a dilation of ratio $`r` multiplies its variation
+by $`|r| / |r|^n`, where $`n` is the dimension. Equivalently, for a nonzero ratio $`r`, dilating a
+set and its ambient open domain multiplies its perimeter by $`|r|^{n - 1}`, with truncated
+subtraction, hence by $`1` in dimension zero.
 
 The quantities are extended nonnegative reals, so the statements apply to infinite perimeter
 and do not require finite volume. The pullback coefficient written as a quotient also covers
-dimension zero and the degenerate dilation `r = 0`, where both sides vanish. A one-sided domain
+dimension zero and the degenerate dilation $`r = 0`, where both sides vanish. A one-sided domain
 inclusion gives the corresponding localization inequality.
 
-Combined with translation invariance, pulling `s` and an open domain back together by
-`y ↦ x + r • y` multiplies the perimeter by `|r| / |r| ^ n`
-(`TauCeti.perimeter_comap_add_smul`). In particular the perimeter in `ball 0 R` of the blow-up
-`(fun y => x + r • y) ⁻¹' s` is `|r| / |r| ^ n` times the perimeter of `s` in `ball x (|r| * R)`
-(`TauCeti.perimeter_ball_zero_preimage_add_smul`), that is, the perimeter of `s` in
-`ball x (|r| * R)` divided by `|r| ^ (n - 1)`
-(`TauCeti.perimeter_ball_zero_preimage_add_smul_eq_div`).
+Combined with translation invariance, pulling $`s` and an open domain back together by
+$`y \mapsto x + r \cdot y` multiplies the perimeter by $`|r| / |r|^n`
+({forward}`TauCeti.perimeter_comap_add_smul`). In particular the perimeter in
+$`\operatorname{ball}(0, R)` of the blow-up $`(y \mapsto x + r \cdot y)^{-1}(s)` is $`|r| / |r|^n`
+times the perimeter of $`s` in $`\operatorname{ball}(x, |r| \cdot R)`
+({forward}`TauCeti.perimeter_ball_zero_preimage_add_smul`), that is, the perimeter of $`s` in
+$`\operatorname{ball}(x, |r| \cdot R)` divided by $`|r|^{n - 1}`
+({forward}`TauCeti.perimeter_ball_zero_preimage_add_smul_eq_div`).
 
-For a nonzero ratio `r` and `V = (r • ·) ⁻¹' Ω`, a function belongs to BV on `Ω` exactly when
-its pullback `x ↦ u (r • x)` belongs to BV on `V` (`TauCeti.memBV_comp_smul_iff`). On classes this
-gives the continuous linear equivalence `TauCeti.BV.compSmul : BV μ Ω ≃L[ℝ] BV μ V`, which
-multiplies the `L¹` norm by `(|r| ^ n)⁻¹` and the variation by `|r| / |r| ^ n`
-(`TauCeti.BV.norm_compSmul`). In general it is not an isometry, since the two parts of the BV
-norm scale by different powers of `|r|`.
+For a nonzero ratio $`r` and $`V = (x \mapsto r \cdot x)^{-1}(\Omega)`, a function belongs to BV on
+$`\Omega` exactly when its pullback $`x \mapsto u (r \cdot x)` belongs to BV on $`V`
+({forward}`TauCeti.memBV_comp_smul_iff`). On classes this gives the continuous linear equivalence
+{forward}`TauCeti.BV.compSmul` : {forward_lean (ns := TauCeti)}`BV μ Ω ≃L[ℝ] BV μ V`, which
+multiplies the $`L^1` norm by $`(|r|^n)^{-1}` and the variation by $`|r| / |r|^n`
+({forward}`TauCeti.BV.norm_compSmul`). In general it is not an isometry, since the two parts of the
+BV norm scale by different powers of $`|r|`.
 
 The proof uses the divergence of a dilated test vector field and change of variables for an
 additive Haar measure; it does not require a derivative measure or boundary regularity.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §12.1.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §12.1.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.1.
 -/
@@ -100,7 +105,7 @@ theorem totalVariationOn_comp_smul_le (hVO : MapsTo (fun x : E => r • x) V Ω)
 
 /-- Pulling a function and its open domain back by a dilation gives the exact inverse surface
 scaling of its distributional variation. The quotient coefficient includes dimension zero and the
-degenerate dilation `r = 0`, where both sides vanish. -/
+degenerate dilation $`r = 0`, where both sides vanish. -/
 theorem totalVariationOn_comp_smul (hVO : MapsTo (fun x : E => r • x) V Ω)
     (hOV : MapsTo (fun y : E => r⁻¹ • y) Ω V) :
     totalVariationOn μ V (fun x => u (r • x)) =
@@ -168,8 +173,8 @@ theorem perimeter_comap_smul :
   rw [perimeter_preimage_smul_eq_totalVariationOn, perimeter_def]
   exact totalVariationOn_comap_smul
 
-/-- Dilating a set and its ambient open domain by a nonzero ratio `r` scales perimeter by
-`|r| ^ (n - 1)`, with truncated subtraction, so the factor is `1` in dimension zero. This includes
+/-- Dilating a set and its ambient open domain by a nonzero ratio {lean}`r` scales perimeter by
+$`|r|^{n - 1}`, with truncated subtraction, so the factor is $`1` in dimension zero. This includes
 sets of infinite volume or perimeter. -/
 theorem perimeter_smul (hr : r ≠ 0)
     (hVO : MapsTo (fun x : E => r • x) V Ω) (hOV : MapsTo (fun y : E => r⁻¹ • y) Ω V) :
@@ -185,9 +190,9 @@ theorem perimeter_smul (hr : r ≠ 0)
     simp [mul_comm]
   rwa [hfactor] at h
 
-/-- **The perimeter of a blow-up.** Against an additive Haar measure, pulling a set and an open
-domain back together by `y ↦ x + r • y` multiplies the perimeter by `|r| / |r| ^ n`, where
-`n = dim E`. -/
+/-- *The perimeter of a blow-up.* Against an additive Haar measure, pulling a set and an open
+domain back together by $`y \mapsto x + r \cdot y` multiplies the perimeter by $`|r| / |r|^n`, where
+$`n = \dim E`. -/
 theorem perimeter_comap_add_smul (x : E) :
     perimeter μ (Opens.comap ⟨fun y => x + r • y, by fun_prop⟩ Ω) ((fun y => x + r • y) ⁻¹' s) =
       ENNReal.ofReal (|r| / |r| ^ Module.finrank ℝ E) * perimeter μ Ω s := by
@@ -200,9 +205,10 @@ theorem perimeter_comap_add_smul (x : E) :
     simp [add_comm]
   rw [hΩ, hs, perimeter_comap_smul, perimeter_comap_add_right]
 
-/-- **The perimeter of a blow-up in a ball.** Against an additive Haar measure, the perimeter in
-`ball 0 R` of the blow-up `(fun y => x + r • y) ⁻¹' s` is `|r| / |r| ^ n` times the perimeter of
-`s` in `ball x (|r| * R)`, where `n = dim E`. For `r = 0` both sides vanish. -/
+/-- *The perimeter of a blow-up in a ball.* Against an additive Haar measure, the perimeter in
+$`\operatorname{ball}(0, R)` of the blow-up {lean}`(fun y => x + r • y) ⁻¹' s` is $`|r| / |r|^n`
+times the perimeter of {lean}`s` in $`\operatorname{ball}(x, |r| \cdot R)`, where $`n = \dim E`. For
+$`r = 0` both sides vanish. -/
 theorem perimeter_ball_zero_preimage_add_smul {x : E} (R : ℝ) :
     perimeter μ ⟨Metric.ball 0 R, Metric.isOpen_ball⟩ ((fun y => x + r • y) ⁻¹' s) =
       ENNReal.ofReal (|r| / |r| ^ Module.finrank ℝ E) *
@@ -216,10 +222,11 @@ theorem perimeter_ball_zero_preimage_add_smul {x : E} (R : ℝ) :
     simp [dist_eq_norm, norm_smul, mul_lt_mul_iff_right₀ (abs_pos.mpr hr)]
   rw [hΩ, perimeter_comap_add_smul]
 
-/-- **The perimeter of a blow-up in a ball, normalized.** Against an additive Haar measure on a
-space of dimension `n`, the perimeter in `ball 0 R` of the blow-up `(fun y => x + r • y) ⁻¹' s` is
-the perimeter of `s` in `ball x (|r| * R)` divided by `|r| ^ (n - 1)`. For `r = 0` both sides
-vanish: the blow-up is `∅` or the whole space, and `ball x 0` is empty. -/
+/-- *The perimeter of a blow-up in a ball, normalized.* Against an additive Haar measure on a space
+of dimension $`n`, the perimeter in $`\operatorname{ball}(0, R)` of the blow-up
+{lean}`(fun y => x + r • y) ⁻¹' s` is the perimeter of {lean}`s` in
+$`\operatorname{ball}(x, |r| \cdot R)` divided by $`|r|^{n - 1}`. For $`r = 0` both sides vanish:
+the blow-up is {lean}`(∅ : Set E)` or the whole space, and $`\operatorname{ball}(x, 0)` is empty. -/
 theorem perimeter_ball_zero_preimage_add_smul_eq_div {x : E} (R : ℝ) :
     perimeter μ ⟨Metric.ball 0 R, Metric.isOpen_ball⟩ ((fun y => x + r • y) ⁻¹' s) =
       perimeter μ ⟨Metric.ball x (|r| * R), Metric.isOpen_ball⟩ s /
@@ -239,8 +246,9 @@ theorem perimeter_ball_zero_preimage_add_smul_eq_div {x : E} (R : ℝ) :
 
 section BV
 
-/-- **Dilation of BV functions.** For a nonzero ratio `r` and `V = (r • ·) ⁻¹' Ω`, the pullback
-`x ↦ u (r • x)` belongs to BV on `V` exactly when `u` belongs to BV on `Ω`. -/
+/-- *Dilation of BV functions.* For a nonzero ratio {lean}`r` and
+$`V = (x \mapsto r \cdot x)^{-1}(\Omega)`, the pullback $`x \mapsto u (r \cdot x)` belongs to BV on
+{lean}`V` exactly when {lean}`u` belongs to BV on {lean}`Ω`. -/
 theorem memBV_comp_smul_iff (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) :
     MemBV μ V (fun x => u (r • x)) ↔ MemBV μ Ω u := by
   have hind : (V : Set E).indicator (fun x => u (r • x)) =
@@ -276,7 +284,7 @@ private theorem quasiMeasurePreserving_smul_restrict (hr : r ≠ 0)
   (Measure.quasiMeasurePreserving_smul μ hr).restrict
     (mapsTo_iff_subset_preimage.mpr hVO.subset)
 
-/-- Pull a BV class back by the dilation of ratio `r`. -/
+/-- Pull a BV class back by the dilation of ratio {lean}`r`. -/
 private def compSmulAux (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) (u : BV μ Ω) :
     BV μ V :=
   ofFunction (fun x => u (r • x))
@@ -308,7 +316,8 @@ private theorem compSmulAux_smul (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) 
   simp only [Pi.smul_apply, Function.comp_apply, smul_eq_mul] at h₂ h₄ ⊢
   rw [h₁, h₂, h₃, h₄]
 
-/-- Dilating by `s` and then by `t` with `s * t = 1` gives back the original class. -/
+/-- Dilating by {lean}`s` and then by {lean}`t` with $`s \cdot t = 1` gives back the original class.
+-/
 private theorem compSmulAux_compSmulAux {s t : ℝ} (hs : s ≠ 0) (ht : t ≠ 0) (hts : s * t = 1)
     (hVO : (V : Set E) = (s • ·) ⁻¹' Ω) (hOV : (Ω : Set E) = (t • ·) ⁻¹' V) (u : BV μ Ω) :
     compSmulAux ht hOV (compSmulAux hs hVO u) = u := ext <| by
@@ -350,9 +359,10 @@ private theorem norm_compSmulAux_le (hr : r ≠ 0) (hVO : (V : Set E) = (r • �
   exact add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
     (mul_le_mul_of_nonneg_right (le_max_right _ _) ENNReal.toReal_nonneg)
 
-/-- **Dilation of BV classes.** For a nonzero ratio `r` and `V = (r • ·) ⁻¹' Ω`, precomposition
-with `x ↦ r • x` is a continuous linear equivalence `BV μ Ω ≃L[ℝ] BV μ V`. Its inverse is
-precomposition with `y ↦ r⁻¹ • y` (`TauCeti.BV.compSmul_symm`). -/
+/-- *Dilation of BV classes.* For a nonzero ratio {lean}`r` and
+$`V = (x \mapsto r \cdot x)^{-1}(\Omega)`, precomposition with $`x \mapsto r \cdot x` is a
+continuous linear equivalence {lean}`BV μ Ω ≃L[ℝ] BV μ V`. Its inverse is precomposition with
+$`y \mapsto r^{-1} \cdot y` ({forward}`TauCeti.BV.compSmul_symm`). -/
 def compSmul (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) : BV μ Ω ≃L[ℝ] BV μ V :=
   LinearEquiv.toContinuousLinearEquivOfBounds
     { toFun := compSmulAux hr hVO
@@ -370,7 +380,7 @@ private theorem compSmul_apply (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) �
   rfl
 
 /-- The dilation of a BV class is represented by the dilated representative almost everywhere
-on `V`. -/
+on {lean}`V`. -/
 theorem coeFn_compSmul (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) (u : BV μ Ω) :
     (compSmul hr hVO u : E → ℝ) =ᵐ[μ.restrict V] fun x => u (r • x) := by
   rw [compSmul_apply]
@@ -390,7 +400,7 @@ theorem compSmul_ofFunction (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹
     simp only [Function.comp_apply] at h₃
     rw [h₁, h₂, h₃]
 
-/-- The inverse of the dilation by `r` is the dilation by `r⁻¹`. -/
+/-- The inverse of the dilation by {lean}`r` is the dilation by $`r^{-1}`. -/
 @[simp]
 theorem compSmul_symm (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) :
     (compSmul hr hVO).symm = compSmul (μ := μ) (inv_ne_zero hr)
@@ -399,8 +409,8 @@ theorem compSmul_symm (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) 
   rw [ContinuousLinearEquiv.apply_symm_apply, compSmul_apply, compSmul_apply]
   exact (compSmulAux_compSmulAux (inv_ne_zero hr) hr (inv_mul_cancel₀ hr) _ hVO v).symm
 
-/-- Dilating a BV class by a nonzero ratio `r` multiplies its total variation by
-`|r| / |r| ^ n`, where `n` is the dimension. -/
+/-- Dilating a BV class by a nonzero ratio {lean}`r` multiplies its total variation by
+$`|r| / |r|^n`, where $`n` is the dimension. -/
 @[simp]
 theorem totalVariationOn_compSmul (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω)
     (u : BV μ Ω) :
@@ -409,16 +419,17 @@ theorem totalVariationOn_compSmul (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·)
   rw [compSmul_apply]
   exact totalVariationOn_compSmulAux hr hVO u
 
-/-- Dilating a BV class by a nonzero ratio `r` multiplies its `L¹` norm by `(|r| ^ n)⁻¹`, where
-`n` is the dimension. -/
+/-- Dilating a BV class by a nonzero ratio {lean}`r` multiplies its $`L^1` norm by $`(|r|^n)^{-1}`,
+where $`n` is the dimension. -/
 @[simp]
 theorem norm_toL1_compSmul (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) (u : BV μ Ω) :
     ‖(compSmul hr hVO u).toL1‖ = (|r| ^ Module.finrank ℝ E)⁻¹ * ‖u.toL1‖ := by
   rw [compSmul_apply]
   exact norm_toL1_compSmulAux hr hVO u
 
-/-- **The BV norm of a dilation.** Dilating by a nonzero ratio `r` multiplies the `L¹` part of the
-BV norm by `(|r| ^ n)⁻¹` and the variation part by `|r| / |r| ^ n`, where `n` is the dimension. -/
+/-- *The BV norm of a dilation.* Dilating by a nonzero ratio {lean}`r` multiplies the $`L^1` part of
+the BV norm by $`(|r|^n)^{-1}` and the variation part by $`|r| / |r|^n`, where $`n` is the
+dimension. -/
 theorem norm_compSmul (hr : r ≠ 0) (hVO : (V : Set E) = (r • ·) ⁻¹' Ω) (u : BV μ Ω) :
     ‖compSmul hr hVO u‖ = (|r| ^ Module.finrank ℝ E)⁻¹ * ‖u.toL1‖ +
       |r| / |r| ^ Module.finrank ℝ E * (totalVariationOn μ Ω u).toReal := by

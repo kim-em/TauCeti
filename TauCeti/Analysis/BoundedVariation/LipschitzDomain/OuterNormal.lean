@@ -23,67 +23,74 @@ import TauCeti.MeasureTheory.Covering.EssentialBoundary.LevelSet
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outer normal of a Lipschitz domain
 
-Let `Ω` be a Lipschitz domain in a finite-dimensional real inner product space `F` of dimension
-`n ≥ 2`. In a boundary chart, given by an affine isometry `e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)` and a
-Lipschitz function `γ : E → ℝ`, the domain is the region `t > γ y` above the graph. This file
-identifies the measure-theoretic outer normal `ν_Ω` (`TauCeti.outerNormal`) with the classical
-normal of the graph: for almost every tangential parameter `y`, the boundary point
-`x = e⁻¹ (γ y, y)` lies in the reduced boundary of `Ω` and
+Let $`\Omega` be a Lipschitz domain in a finite-dimensional real inner product space $`F` of
+dimension $`n \ge 2`. In a boundary chart, given by an affine isometry
+$`e : F \simeq^{ai}_{\mathbb{R}} \operatorname{WithLp}(2, \mathbb{R} \times E)` and a Lipschitz
+function $`\gamma : E \to \mathbb{R}`, the domain is the region $`t > \gamma y` above the graph.
+This file identifies the measure-theoretic outer normal $`\nu_{\Omega}`
+({name}`TauCeti.outerNormal`) with the classical normal of the graph: for almost every tangential
+parameter $`y`, the boundary point $`x = e^{-1}(\gamma(y), y)` lies in the reduced boundary of
+$`\Omega` and
 
-`ν_Ω(x) = e⁻¹ ((-1, ∇γ(y)) / √(1 + ‖∇γ(y)‖²))`
+$`\nu_{\Omega}(x) = e^{-1}\left((-1, \nabla\gamma(y)) / \sqrt{1 + \|\nabla\gamma(y)\|^2}\right)`
 
-(`Set.IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq`), the unit vector pointing out
-of the epigraph. With `Hⁿ⁻¹`-almost every frontier point in the reduced boundary
-(`Set.IsLipschitzDomain.frontier_inter_ae_eq_reducedBoundary`), De Giorgi's Gauss–Green formula
-becomes the divergence theorem of a Lipschitz domain,
+({forward}`Set.IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq`), the unit vector
+pointing out of the epigraph. With $`H^{n-1}`-almost every frontier point in the reduced boundary
+({name}`Set.IsLipschitzDomain.frontier_inter_ae_eq_reducedBoundary`), De Giorgi's Gauss–Green
+formula becomes the divergence theorem of a Lipschitz domain,
 
-`∫_Ω div φ = ∫_{∂Ω ∩ U} ⟪φ, ν_Ω⟫ dHⁿ⁻¹`
+$`\int_{\Omega} \operatorname{div} \varphi = \int_{\partial\Omega \cap U} \langle \varphi, \nu_{\Omega} \rangle \, dH^{n-1}`
 
-for `C¹` fields `φ` with compact support in an open set `U`
-(`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`). On a
-bounded Lipschitz domain the same formula, with `U` the whole space, holds for every field that is
-`C¹` near the closure of `Ω`, since such a field agrees near `closure Ω` with a compactly supported
-`C¹` field
-(`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded`).
+for $`C^1` fields $`\varphi` with compact support in an open set $`U`
+({forward}`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`). On a
+bounded Lipschitz domain the same formula, with $`U` the whole space, holds for every field that is
+$`C^1` near the closure of $`\Omega`, since such a field agrees near
+$`\operatorname{closure}(\Omega)` with a compactly supported $`C^1` field
+({forward}`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded`).
 
-The identification is pointwise. At a point `x` where a set `s` agrees near `x` with the strict
-epigraph of a function `γ` differentiable at the base point, the blow-ups `(s - x) / r` converge
-locally in measure, as `r → 0⁺`, to the half-space above the tangent hyperplane
-(`TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_fst_inter`): near `x` the set is
-the superlevel set of the height above the graph, so this is the blow-up of a superlevel set at a
-regular point (`HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`). If `x` is
-also in the reduced boundary of `s`, the blow-up theorem gives the limit `{z | ⟪z, ν_s(x)⟫ < 0}`;
-a half-space through the origin determines its unit normal, so `ν_s(x)` is the classical normal
-(`TauCeti.outerNormal_eq_of_hasGradientAt`). Rademacher's theorem and the comparison of tangential
-Lebesgue measure with surface measure in a chart then give the almost-everywhere statement.
-At a point near which `s` is an open half-space `{z | ⟪z - x, ν⟫ < 0}`, as on a facet of a convex
-polytope, the outer normal is `ν` (`TauCeti.outerNormal_eq_of_eventually_mem_iff_inner_sub_lt`).
+The identification is pointwise. At a point $`x` where a set $`s` agrees near $`x` with the strict
+epigraph of a function $`\gamma` differentiable at the base point, the blow-ups $`(s - x) / r`
+converge locally in measure, as $`r \to 0^+`, to the half-space above the tangent hyperplane
+({forward}`TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_fst_inter`): near $`x` the
+set is the superlevel set of the height above the graph, so this is the blow-up of a superlevel set
+at a regular point ({name}`HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`).
+If $`x` is also in the reduced boundary of $`s`, the blow-up theorem gives the limit
+$`\{z \mid \langle z, \nu_s(x) \rangle < 0\}`; a half-space through the origin determines its unit
+normal, so $`\nu_s(x)` is the classical normal ({forward}`TauCeti.outerNormal_eq_of_hasGradientAt`).
+Rademacher's theorem and the comparison of tangential Lebesgue measure with surface measure in a
+chart then give the almost-everywhere statement. At a point near which $`s` is an open half-space
+$`\{z \mid \langle z - x, \nu \rangle < 0\}`, as on a facet of a convex polytope, the outer normal
+is $`\nu` ({forward}`TauCeti.outerNormal_eq_of_eventually_mem_iff_inner_sub_lt`).
 
 ## Main results
 
-* `TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_fst_inter`: blow-ups of an epigraph
-  at a point of differentiability converge to the tangent half-space.
-* `TauCeti.outerNormal_eq_of_hasGradientAt`: at a reduced-boundary point where the set is locally
-  the epigraph of a function with gradient `g`, the outer normal is
-  `e⁻¹ ((-1, g) / √(1 + ‖g‖²))`.
-* `TauCeti.outerNormal_eq_of_eventually_mem_iff_inner_sub_lt`: at a reduced-boundary point where
-  the set is locally the open half-space `{z | ⟪z - x, ν⟫ < 0}`, the outer normal is `ν`.
-* `Set.IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq`: the outer normal of a
+* {forward}`TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_fst_inter`: blow-ups of an
+  epigraph at a point of differentiability converge to the tangent half-space.
+* {forward}`TauCeti.outerNormal_eq_of_hasGradientAt`: at a reduced-boundary point where the set is
+  locally the epigraph of a function with gradient $`g`, the outer normal is
+  $`e^{-1}\left((-1, g) / \sqrt{1 + \|g\|^2}\right)`.
+* {forward}`TauCeti.outerNormal_eq_of_eventually_mem_iff_inner_sub_lt`: at a reduced-boundary point
+  where the set is locally the open half-space $`\{z \mid \langle z - x, \nu \rangle < 0\}`, the
+  outer normal is $`\nu`.
+* {forward}`Set.IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq`: the outer normal of a
   Lipschitz domain in a boundary chart, for almost every tangential parameter.
-* `Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`:
+* {forward}`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`:
   the divergence theorem on a Lipschitz domain.
-* `Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded`:
-  the divergence theorem on a bounded Lipschitz domain, for fields that are `C¹` near its closure.
+* {forward}`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded`:
+  the divergence theorem on a bounded Lipschitz domain, for fields that are $`C^1` near its closure.
 
 ## References
 
-* G. Anzellotti, M. Giaquinta, *BV functions and traces*, Rend. Sem. Mat. Univ. Padova **60**
+* G. Anzellotti, M. Giaquinta, _BV functions and traces_, Rend. Sem. Mat. Univ. Padova *60*
   (1978), Proposition 3.
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §5.7 (blow-ups at points of the reduced boundary) and §5.8.
 -/
 
@@ -100,16 +107,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {μ : Measure F} [μ.IsAddHaarMeasure]
 
-/-- **Blow-ups of an epigraph at a point of differentiability.** Let `e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)`
-be an affine isometry and let `x` be a point with `e x = (γ y, y)`, near which a set `s` is the
-strict epigraph `{z | γ (e z).snd < (e z).fst}`. If `γ` has derivative `D` at `y`, then as
-`r → 0⁺` the blow-ups `(fun z => x + r • z) ⁻¹' s` converge locally in measure to the half-space
-above the tangent hyperplane, `{z | D (A z).snd < (A z).fst}` with `A` the linear part of `e`:
-for every compact set `K`,
+/-- *Blow-ups of an epigraph at a point of differentiability.* Let
+{lean}`e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)` be an affine isometry and let {lean}`x` be a point with
+$`e x = (\gamma y, y)`, near which a set {lean}`s` is the strict epigraph
+{lean}`{z | γ (e z).snd < (e z).fst}`. If {lean}`γ` has derivative {lean}`D` at $`y`, then as
+$`r \to 0^+` the blow-ups $`(z \mapsto x + r \cdot z)^{-1}(s)` converge locally in measure to the
+half-space above the tangent hyperplane,
+$`\{z \mid D(\operatorname{snd}(A(z))) < \operatorname{fst}(A(z))\}` with $`A` the linear part of
+{lean}`e`: for every compact set {lean}`K`,
 
-`μ((s_{x,r} ∆ {z | D (A z).snd < (A z).fst}) ∩ K) → 0`.
+$`\mu((s_{x,r} \mathbin{\triangle} \{z \mid D(\operatorname{snd}(A(z))) < \operatorname{fst}(A(z))\}) \cap K) \to 0`.
 
-No measurability of `s` or of `γ` is needed. -/
+No measurability of {lean}`s` or of {lean}`γ` is needed. -/
 theorem tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_fst_inter {s : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {D : E →L[ℝ] ℝ} {x : F}
     (hγ : HasFDerivAt γ D (e x).snd) (hx : (e x).fst = γ (e x).snd)
@@ -159,15 +168,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {μ : Measure F} [μ.IsAddHaarMeasure]
 
-/-- **The outer normal at a point of a differentiable graph.** Let `F` have dimension `n ≥ 2`, let
-`e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)` be an affine isometry and let `x` be a point of the reduced boundary
-of `s` in `U`, near which `s` is the strict epigraph `{z | γ (e z).snd < (e z).fst}`; then `x` lies
-on the graph, `e x = (γ y, y)`. If `γ` has gradient `g` at `y`, the outer normal of `s` at `x` is
-the unit normal of the graph pointing out of the epigraph,
+/-- *The outer normal at a point of a differentiable graph.* Let {lean}`F` have dimension
+$`n \ge 2`, let {lean}`e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)` be an affine isometry and let {lean}`x` be a
+point of the reduced boundary of {lean}`s` in {lean}`U`, near which {lean}`s` is the strict epigraph
+{lean}`{z | γ (e z).snd < (e z).fst}`; then {lean}`x` lies on the graph, $`e x = (\gamma y, y)`. If
+{lean}`γ` has gradient {lean}`g` at $`y`, the outer normal of {lean}`s` at {lean}`x` is the unit
+normal of the graph pointing out of the epigraph,
 
-`ν_s(x) = e⁻¹ ((-1, g) / √(1 + ‖g‖²))`,
+$`\nu_s(x) = e^{-1}\left((-1, g) / \sqrt{1 + \|g\|^2}\right)`,
 
-where `e⁻¹` acts through the linear part of `e`. -/
+where $`e^{-1}` acts through the linear part of {lean}`e`. -/
 theorem outerNormal_eq_of_hasGradientAt (hn : 2 ≤ finrank ℝ F) {U : Opens F} {s : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {g : E} {x : F}
     (hxs : x ∈ reducedBoundary μ U s) (hγ : HasGradientAt γ g (e x).snd)
@@ -216,9 +226,10 @@ theorem outerNormal_eq_of_hasGradientAt (hn : 2 ≤ finrank ℝ F) {U : Opens F}
   rw [hH] at hae
   exact ((setOf_inner_lt_zero_ae_eq_iff hnorm (norm_outerNormal hxs)).1 hae).symm
 
-/-- **The outer normal at a flat boundary point.** Let `F` have dimension `n ≥ 2` and let `x` be a
-point of the reduced boundary of `s` in `U` near which `s` is the open half-space
-`{z | ⟪z - x, ν⟫ < 0}` for a unit vector `ν`. Then the outer normal of `s` at `x` is `ν`. -/
+/-- *The outer normal at a flat boundary point.* Let {lean}`F` have dimension $`n \ge 2` and let
+{lean}`x` be a point of the reduced boundary of {lean}`s` in {lean}`U` near which {lean}`s` is the
+open half-space {lean}`{z | ⟪z - x, ν⟫ < 0}` for a unit vector {lean}`ν`. Then the outer normal of
+{lean}`s` at {lean}`x` is {lean}`ν`. -/
 theorem outerNormal_eq_of_eventually_mem_iff_inner_sub_lt (hn : 2 ≤ finrank ℝ F) {U : Opens F}
     {s : Set F} {x ν : F} (hν : ‖ν‖ = 1) (hxs : x ∈ reducedBoundary μ U s)
     (hs : ∀ᶠ z in 𝓝 x, z ∈ s ↔ ⟪z - x, ν⟫ < 0) : outerNormal μ U s x = ν := by
@@ -246,14 +257,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {Ω : Set F}
 
-/-- **The outer normal of a Lipschitz domain in a boundary chart.** Let `Ω` be a Lipschitz domain
-in a space `F` of dimension `n ≥ 2`, and let `e`, `γ` be a boundary chart of `Ω`, in which `Ω` is
-the region above the graph of the Lipschitz function `γ` inside the cylinder
-`normalCylinder a b`. For almost every tangential parameter `y` whose graph point
-`x = e⁻¹ (γ y, y)` lies in the cylinder and in the open set `U`, the point `x` lies in the reduced
-boundary of `Ω` in `U` and the outer normal there is
+/-- *The outer normal of a Lipschitz domain in a boundary chart.* Let {lean}`Ω` be a Lipschitz
+domain in a space {lean}`F` of dimension $`n \ge 2`, and let {lean}`e`, {lean}`γ` be a boundary
+chart of {lean}`Ω`, in which {lean}`Ω` is the region above the graph of the Lipschitz function
+{lean}`γ` inside the cylinder $`\operatorname{normalCylinder}(a, b)`. For almost every tangential
+parameter $`y` whose graph point $`x = e^{-1}(\gamma(y), y)` lies in the cylinder and in the open
+set {lean}`U`, the point $`x` lies in the reduced boundary of {lean}`Ω` in {lean}`U` and the outer
+normal there is
 
-`ν_Ω(x) = e⁻¹ ((-1, ∇γ(y)) / √(1 + ‖∇γ(y)‖²))`. -/
+$`\nu_{\Omega}(x) = e^{-1}\left((-1, \nabla\gamma(y)) / \sqrt{1 + \|\nabla\gamma(y)\|^2}\right)`. -/
 theorem IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq {μ : Measure F}
     [μ.IsAddHaarMeasure] {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {a b : ℝ}
     (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschitzDomain E) (hc : Ω.IsLipschitzChart e γ K a b)
@@ -298,14 +310,16 @@ theorem IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq {μ : Measure
   · filter_upwards [((isOpen_normalCylinder a b).preimage e.continuous).mem_nhds hxC] with z hz
     exact hc.mem_iff hz
 
-/-- **The divergence theorem on a Lipschitz domain.** Let `Ω` be a Lipschitz domain in a space `F`
-of dimension `n ≥ 2`. For every `C¹` vector field `φ` with compact support in an open set `U`,
+/-- *The divergence theorem on a Lipschitz domain.* Let {lean}`Ω` be a Lipschitz domain in a space
+{lean}`F` of dimension $`n \ge 2`. For every $`C^1` vector field {lean}`φ` with compact support in
+an open set {lean}`U`,
 
-`∫_Ω div φ = ∫_{∂Ω ∩ U} ⟪φ, ν_Ω⟫ dHⁿ⁻¹`,
+$`\int_{\Omega} \operatorname{div} \varphi = \int_{\partial\Omega \cap U} \langle \varphi, \nu_{\Omega} \rangle \, dH^{n-1}`,
 
-where `div φ = tr (Dφ)` and `ν_Ω` is the outer normal of `Ω` in `U`, given in a boundary chart by
-`Set.IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq`. No boundedness of `Ω` is
-needed. -/
+where $`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)` and $`\nu_{\Omega}` is the outer
+normal of {lean}`Ω` in {lean}`U`, given in a boundary chart by
+{name}`Set.IsLipschitzChart.ae_mem_reducedBoundary_and_outerNormal_eq`. No boundedness of {lean}`Ω`
+is needed. -/
 theorem IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal
     (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschitzDomain E) (U : Opens F) {φ : F → F}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (hφU : tsupport φ ⊆ U) :
@@ -319,14 +333,15 @@ theorem IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNor
   congr 1 with x
   by_cases hx : x ∈ Ω <;> simp [hx]
 
-/-- **The divergence theorem on a bounded Lipschitz domain.** Let `Ω` be a bounded Lipschitz domain
-in a space `F` of dimension `n ≥ 2`. For every vector field `φ` that is `C¹` at each point of
-`closure Ω`,
+/-- *The divergence theorem on a bounded Lipschitz domain.* Let {lean}`Ω` be a bounded Lipschitz
+domain in a space {lean}`F` of dimension $`n \ge 2`. For every vector field {lean}`φ` that is $`C^1`
+at each point of {lean}`closure Ω`,
 
-`∫_Ω div φ = ∫_{∂Ω} ⟪φ, ν_Ω⟫ dHⁿ⁻¹`,
+$`\int_{\Omega} \operatorname{div} \varphi = \int_{\partial\Omega} \langle \varphi, \nu_{\Omega} \rangle \, dH^{n-1}`,
 
-where `div φ = tr (Dφ)` and `ν_Ω` is the outer normal of `Ω`. The field need not be defined or
-regular away from a neighbourhood of `closure Ω`. -/
+where $`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)` and $`\nu_{\Omega}` is the outer
+normal of {lean}`Ω`. The field need not be defined or regular away from a neighbourhood of
+{lean}`closure Ω`. -/
 theorem IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded
     (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschitzDomain E) (hb : Bornology.IsBounded Ω) {φ : F → F}
     (hφ : ∀ x ∈ closure Ω, ContDiffAt ℝ 1 φ x) :

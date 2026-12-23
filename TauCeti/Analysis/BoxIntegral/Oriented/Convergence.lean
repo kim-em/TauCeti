@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Analysis.BoxIntegral.Oriented.Lebesgue
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence theorems for the Henstock–Kurzweil integral
 
 The monotone and the dominated convergence theorems hold for the Henstock–Kurzweil integral on
-a compact interval `[a, b]`, with gauge integrable functions in place of Lebesgue integrable ones
+a compact interval $`[a, b]`, with gauge integrable functions in place of Lebesgue integrable ones
 and with no absolute integrability anywhere.
 
-* **Monotone convergence** (`TauCeti.BoxIntegral.hasHenstockIntervalIntegral_of_monotone`): if
-  `fₙ` has integral `yₙ`, the sequence `fₙ x` is monotone and tends to `g x` for almost every
-  `x ∈ [a, b]`, and `yₙ → L`, then `g` has integral `L`.
-* **Dominated convergence** (`TauCeti.BoxIntegral.hasHenstockIntervalIntegral_of_dominated`): if
-  `fₙ` has integral `yₙ`, `g ≤ fₙ ≤ h` almost everywhere on `[a, b]` for gauge integrable `g`
-  and `h`, and `fₙ → φ` almost everywhere on `[a, b]`, then `φ` has an integral `L` and
-  `yₙ → L`.
+* *Monotone convergence* ({forward}`TauCeti.BoxIntegral.hasHenstockIntervalIntegral_of_monotone`):
+  if $`f_n` has integral $`y_n`, the sequence $`f_n x` is monotone and tends to $`g(x)` for almost
+  every $`x \in [a, b]`, and $`y_n \to L`, then $`g` has integral $`L`.
+* *Dominated convergence* ({forward}`TauCeti.BoxIntegral.hasHenstockIntervalIntegral_of_dominated`):
+  if $`f_n` has integral $`y_n`, $`g \le f_n \le h` almost everywhere on $`[a, b]` for gauge
+  integrable $`g` and $`h`, and $`f_n \to \varphi` almost everywhere on $`[a, b]`, then $`\varphi`
+  has an integral $`L` and $`y_n \to L`.
 
-The proofs reduce to Lebesgue's theorems: `fₙ - f₀` (respectively `fₙ - g`) is gauge integrable
+The proofs reduce to Lebesgue's theorems: $`f_n - f_0` (respectively $`f_n - g`) is gauge integrable
 and almost everywhere nonnegative, hence Lebesgue integrable
-(`TauCeti.BoxIntegral.HenstockIntervalIntegrable.integrableOn_Icc_of_ae_nonneg`), with the same
-integral.
+({name}`TauCeti.BoxIntegral.HenstockIntervalIntegrable.integrableOn_Icc_of_ae_nonneg`), with the
+same integral.
 
 ## References
 
-* R. A. Gordon, *The Integrals of Lebesgue, Denjoy, Perron, and Henstock*, Graduate Studies in
+* R. A. Gordon, _The Integrals of Lebesgue, Denjoy, Perron, and Henstock_, Graduate Studies in
   Mathematics 4, AMS, 1994, Theorems 9.22 and 9.24, pp. 152-153.
 -/
 
@@ -42,9 +45,10 @@ namespace TauCeti.BoxIntegral
 
 variable {g h φ : ℝ → ℝ} {a b : ℝ}
 
-/-- **The monotone convergence theorem for the Henstock–Kurzweil integral** (Gordon,
-Theorem 9.22, p. 152): if `fₙ` has integral `yₙ` on `[a, b]`, the sequence `fₙ x` is monotone
-and tends to `g x` for almost every `x ∈ [a, b]`, and `yₙ → L`, then `g` has integral `L`. -/
+/-- *The monotone convergence theorem for the Henstock–Kurzweil integral* (Gordon, Theorem 9.22, p.
+152): if $`f_n` has integral $`y_n` on $`[a, b]`, the sequence $`f_n x` is monotone and tends to
+$`g(x)` for almost every $`x \in [a, b]`, and $`y_n \to L`, then {lean}`g` has integral {lean}`L`.
+-/
 theorem hasHenstockIntervalIntegral_of_monotone (hab : a ≤ b) {f : ℕ → ℝ → ℝ} {y : ℕ → ℝ}
     {L : ℝ} (hf : ∀ n, HasHenstockIntervalIntegral (f n) a b (y n))
     (hmono : ∀ᵐ x, x ∈ Icc a b → Monotone fun n ↦ f n x)
@@ -84,10 +88,10 @@ theorem hasHenstockIntervalIntegral_of_monotone (hab : a ≤ b) {f : ℕ → ℝ
   rw [hgv, sub_add_cancel] at this
   exact this.congr fun x _ ↦ sub_add_cancel (g x) (f 0 x)
 
-/-- **The dominated convergence theorem for the Henstock–Kurzweil integral** (Gordon,
-Theorem 9.24, p. 153): if `fₙ` has integral `yₙ` on `[a, b]`, `g ≤ fₙ ≤ h` almost everywhere on
-`[a, b]` for gauge integrable `g` and `h`, and `fₙ → φ` almost everywhere on `[a, b]`, then `φ`
-has an integral `L` on `[a, b]` and `yₙ → L`. -/
+/-- *The dominated convergence theorem for the Henstock–Kurzweil integral* (Gordon, Theorem 9.24, p.
+153): if $`f_n` has integral $`y_n` on $`[a, b]`, $`g \le f_n \le h` almost everywhere on $`[a, b]`
+for gauge integrable {lean}`g` and {lean}`h`, and $`f_n \to \varphi` almost everywhere on $`[a, b]`,
+then {lean}`φ` has an integral $`L` on $`[a, b]` and $`y_n \to L`. -/
 theorem hasHenstockIntervalIntegral_of_dominated (hab : a ≤ b) {f : ℕ → ℝ → ℝ} {y : ℕ → ℝ}
     (hf : ∀ n, HasHenstockIntervalIntegral (f n) a b (y n))
     (hg : HenstockIntervalIntegrable g a b) (hh : HenstockIntervalIntegrable h a b)

@@ -13,38 +13,43 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import TauCeti.Analysis.Analytic.IteratedDeriv
 import TauCeti.Analysis.Analytic.Order
 import TauCeti.Analysis.Calculus.Deriv.ZeroSetProjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic hypersurfaces with property (P)
 
-Write points of a cylinder `E × ℝ` as `(u, t)`, with base point `u` and height `t`. Following
-Łojasiewicz, a set `Z ⊆ E × ℝ` has *property (P)* when the projection of each of its relatively
-open subsets to the base is open, that is, when `Z.domRestrict Prod.fst` is an open map.
+Write points of a cylinder $`E \times \mathbb{R}` as $`(u, t)`, with base point $`u` and height
+$`t`. Following Łojasiewicz, a set $`Z \subseteq E \times \mathbb{R}` has _property (P)_ when the
+projection of each of its relatively open subsets to the base is open, that is, when
+the restriction $`Z \to E`, $`(u, t) \mapsto u`, of {name}`Prod.fst` to $`Z` is an open map.
 
 The zero set of a real analytic function need not have this property: the zero set of
-`(u, t) ↦ t ^ 2 + u ^ 2` is a single point. Łojasiewicz's lemma says that it acquires it after
-multiplication by a suitable second analytic function. Let `f` be analytic at `x₀` and not
-identically zero near `x₀` on the vertical line through `x₀`, so that it vanishes to some finite
-order `q` at `x₀` along that line. Then for `g` the product of the vertical derivatives
-`∂ₜᵏ f`, `1 ≤ k ≤ q`, the zero set of `f * g` has property (P) on every open set near `x₀`
-(`AnalyticAt.exists_isOpenMap_domRestrict_fst_setOf_mul_eq_zero`). Indeed, near `x₀` the
-derivative `∂ₜ^q f` does not vanish, and at each zero of `f * g` the last of the functions
-`f, ∂ₜ f, …, ∂ₜ^(q-1) f` vanishing there has a nonvanishing vertical derivative, so these zeros
-persist over nearby base points (`TauCeti.isOpenMap_domRestrict_fst_setOf_exists_eq_zero`). The
-function `g` is again not identically zero on the vertical line through `x₀`.
+$`(u, t) \mapsto t^2 + u^2` is a single point. Łojasiewicz's lemma says that it acquires it after
+multiplication by a suitable second analytic function. Let $`f` be analytic at $`x_0` and not
+identically zero near $`x_0` on the vertical line through $`x_0`, so that it vanishes to some finite
+order $`q` at $`x_0` along that line. Then for $`g` the product of the vertical derivatives
+$`\partial_t^k f`, $`1 \le k \le q`, the zero set of $`f \cdot g` has property (P) on every open set
+near $`x_0` ({forward}`AnalyticAt.exists_isOpenMap_domRestrict_fst_setOf_mul_eq_zero`). Indeed, near
+$`x_0` the derivative $`\partial_t^q f` does not vanish, and at each zero of $`f \cdot g` the last
+of the functions $`f, \partial_t f, \ldots, \partial_t^{q-1} f` vanishing there has a nonvanishing
+vertical derivative, so these zeros persist over nearby base points
+({name}`TauCeti.isOpenMap_domRestrict_fst_setOf_exists_eq_zero`). The function $`g` is again not
+identically zero on the vertical line through $`x_0`.
 
 In Łojasiewicz's triangulation of semianalytic sets, this lemma provides an analytic function
-whose zero set contains that of `f` and projects openly. Its zero set is then used as the
+whose zero set contains that of $`f` and projects openly. Its zero set is then used as the
 lower-dimensional part of a normal decomposition adapted to a nonsingular vertical direction.
 
 ## Main results
 
-* `AnalyticAt.exists_isOpenMap_domRestrict_fst_setOf_mul_eq_zero`: Łojasiewicz's lemma on
+* {forward}`AnalyticAt.exists_isOpenMap_domRestrict_fst_setOf_mul_eq_zero`: Łojasiewicz's lemma on
   hypersurfaces with property (P).
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §2, Lemma 7.
 -/
 
@@ -56,11 +61,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace AnalyticAt
 
-/-- **Hypersurfaces with property (P)** (Łojasiewicz). Let `f : E × ℝ → ℝ` be analytic at `x₀`
-and not identically zero near `x₀` on the vertical line through `x₀`. Then there are an open
-neighbourhood `N` of `x₀` and a function `g` analytic on `N`, again not identically zero near `x₀`
-on the vertical line through `x₀`, such that the zero set of `f * g` in each open subset `U` of `N`
-has property (P): the projection to the base of each of its relatively open subsets is open. -/
+/-- *Hypersurfaces with property (P)* (Łojasiewicz). Let $`f : E \times \mathbb{R} \to \mathbb{R}`
+be analytic at {lean}`x₀` and not identically zero near {lean}`x₀` on the vertical line through
+{lean}`x₀`. Then there are an open neighbourhood $`N` of {lean}`x₀` and a function $`g` analytic on
+$`N`, again not identically zero near {lean}`x₀` on the vertical line through {lean}`x₀`, such that
+the zero set of $`f \cdot g` in each open subset $`U` of $`N` has property (P): the projection to
+the base of each of its relatively open subsets is open. -/
 theorem exists_isOpenMap_domRestrict_fst_setOf_mul_eq_zero {f : E × ℝ → ℝ} {x₀ : E × ℝ}
     (hf : AnalyticAt ℝ f x₀) (hf₀ : ¬∀ᶠ t in 𝓝 x₀.2, f (x₀.1, t) = 0) :
     ∃ (g : E × ℝ → ℝ) (N : Set (E × ℝ)), IsOpen N ∧ x₀ ∈ N ∧ AnalyticOnNhd ℝ g N ∧

@@ -11,55 +11,67 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 import TauCeti.Analysis.BoundedVariation.Coarea
 import TauCeti.Analysis.BoundedVariation.Rectifiable
 import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced boundary on the line
 
-In dimension one the reduced boundary and the essential boundary agree. Let `s ⊆ ℝ` be
-null-measurable with locally finite perimeter in an open set `Ω`. Then
-`∂*s = ∂ᵉs ∩ Ω` (`TauCeti.Real.reducedBoundary_eq_essentialBoundary_inter`): the points of the
-reduced boundary are the essential boundary points of `s` in `Ω`, and each carries a unit atom of
-the perimeter measure `|Dχ_s|`. Null-measurability is only needed on `Ω`. Hence `|Dχ_s|` is
-counting measure on `∂ᵉs ∩ Ω` (`TauCeti.Real.variationMeasure_eq_count_restrict`), that is, the
-zero-dimensional Hausdorff measure on the reduced boundary
-(`TauCeti.Real.variationMeasure_eq_comap_restrict_reducedBoundary`), the one-dimensional case of
-`TauCeti.variationMeasure_eq_comap_restrict_reducedBoundary`, which assumes dimension at least two.
+In dimension one the reduced boundary and the essential boundary agree. Let
+$`s \subseteq \mathbb{R}` be null-measurable with locally finite perimeter in an open set $`\Omega`.
+Then $`\partial^* s = \partial^e s \cap \Omega`
+({forward}`TauCeti.Real.reducedBoundary_eq_essentialBoundary_inter`): the points of the reduced
+boundary are the essential boundary points of $`s` in $`\Omega`, and each carries a unit atom of the
+perimeter measure $`|D\chi_s|`. Null-measurability is only needed on $`\Omega`. Hence $`|D\chi_s|`
+is counting measure on $`\partial^e s \cap \Omega`
+({forward}`TauCeti.Real.variationMeasure_eq_count_restrict`), that is, the zero-dimensional
+Hausdorff measure on the reduced boundary
+({forward}`TauCeti.Real.variationMeasure_eq_comap_restrict_reducedBoundary`), the one-dimensional
+case of
+{name (scope := "TauCeti.Analysis.BoundedVariation.DeGiorgi")}`TauCeti.variationMeasure_eq_comap_restrict_reducedBoundary`,
+which assumes dimension at least two.
 
-The inclusion `∂*s ⊆ ∂ᵉs` needs neither measurability nor finiteness
-(`TauCeti.Real.reducedBoundary_subset_essentialBoundary`). In higher dimensions the comparison is
-`TauCeti.reducedBoundary_subset_essentialBoundary` together with
-`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`, an equality only up to an `Hⁿ⁻¹`-null
-set.
+The inclusion $`\partial^* s \subseteq \partial^e s` needs neither measurability nor finiteness
+({forward}`TauCeti.Real.reducedBoundary_subset_essentialBoundary`). In higher dimensions the
+comparison is
+{name (scope := "TauCeti.Analysis.BoundedVariation.LowerDensityEstimates")}`TauCeti.reducedBoundary_subset_essentialBoundary`
+together with
+{name (scope := "TauCeti.Analysis.BoundedVariation.EssentialBoundary")}`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`,
+an equality only up to an $`H^{n-1}`-null set.
 
 ## Proof
 
-The perimeter of `s` in an open set `U` is the number of essential boundary points in `U`
-(`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter_of_le`, which needs `s` null-measurable
-only on an open set containing `U`), and on open subsets of `Ω` the perimeter measure is the
-perimeter (`TauCeti.Real.variationMeasure_preimage_eq_encard`). So the essential boundary is
-locally finite in `Ω`, and a small ball around a point of `Ω` meets it at most in its centre. If
-the centre is not an essential boundary point, the perimeter measure of the ball vanishes, while
-every point of the reduced boundary charges each closed ball around it
-(`TauCeti.variationMeasure_preimage_closedBall_ne_zero`). If it is one, the ball has perimeter
-measure `1` and the punctured ball `0`, so the centre is an atom of the perimeter measure; the
-perimeter measure is concentrated on the reduced boundary (`TauCeti.ae_mem_reducedBoundary`), so
-the atom lies in it. The essential boundary points in `Ω` thus form the reduced boundary, which is
-countable in dimension one (`TauCeti.countable_reducedBoundary_of_finrank_le_one`), so the
-perimeter measure, concentrated on it, is the sum of its unit atoms. If `s` does not have locally
-finite perimeter in `Ω`, the perimeter measure and the reduced boundary are both trivial.
+The perimeter of $`s` in an open set $`U` is the number of essential boundary points in $`U`
+({name}`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter_of_le`, which needs $`s`
+null-measurable only on an open set containing $`U`), and on open subsets of $`\Omega` the perimeter
+measure is the perimeter ({forward}`TauCeti.Real.variationMeasure_preimage_eq_encard`). So the
+essential boundary is locally finite in $`\Omega`, and a small ball around a point of $`\Omega`
+meets it at most in its centre. If the centre is not an essential boundary point, the perimeter
+measure of the ball vanishes, while every point of the reduced boundary charges each closed ball
+around it ({name}`TauCeti.variationMeasure_preimage_closedBall_ne_zero`). If it is one, the ball has
+perimeter measure $`1` and the punctured ball $`0`, so the centre is an atom of the perimeter
+measure; the perimeter measure is concentrated on the reduced boundary
+({name}`TauCeti.ae_mem_reducedBoundary`), so the atom lies in it. The essential boundary points in
+$`\Omega` thus form the reduced boundary, which is countable in dimension one
+({name}`TauCeti.countable_reducedBoundary_of_finrank_le_one`), so the perimeter measure,
+concentrated on it, is the sum of its unit atoms. If $`s` does not have locally finite perimeter in
+$`\Omega`, the perimeter measure and the reduced boundary are both trivial.
 
 ## Main results
 
-* `TauCeti.Real.variationMeasure_preimage_eq_encard`: the perimeter measure of an open `U ⊆ Ω` is
-  the number of essential boundary points in `U`.
-* `TauCeti.Real.reducedBoundary_subset_essentialBoundary`: `∂*s ⊆ ∂ᵉs` on the line.
-* `TauCeti.Real.variationMeasure_singleton_eq_one`: a point of `∂ᵉs ∩ Ω` is a unit atom of the
-  perimeter measure.
-* `TauCeti.Real.reducedBoundary_eq_essentialBoundary_inter`: `∂*s = ∂ᵉs ∩ Ω` for `s` of locally
-  finite perimeter in `Ω`.
-* `TauCeti.Real.variationMeasure_eq_count_restrict`: `|Dχ_s|` is counting measure on `∂ᵉs ∩ Ω`.
-* `TauCeti.Real.variationMeasure_eq_comap_restrict_reducedBoundary`: `|Dχ_s| = H⁰ ⌊ ∂*s`, for every
-  `s`.
+* {forward}`TauCeti.Real.variationMeasure_preimage_eq_encard`: the perimeter measure of an open
+  $`U \subseteq \Omega` is the number of essential boundary points in $`U`.
+* {forward}`TauCeti.Real.reducedBoundary_subset_essentialBoundary`:
+  $`\partial^* s \subseteq \partial^e s` on the line.
+* {forward}`TauCeti.Real.variationMeasure_singleton_eq_one`: a point of $`\partial^e s \cap \Omega`
+  is a unit atom of the perimeter measure.
+* {forward}`TauCeti.Real.reducedBoundary_eq_essentialBoundary_inter`:
+  $`\partial^* s = \partial^e s \cap \Omega` for $`s` of locally finite perimeter in $`\Omega`.
+* {forward}`TauCeti.Real.variationMeasure_eq_count_restrict`: $`|D\chi_s|` is counting measure on
+  $`\partial^e s \cap \Omega`.
+* {forward}`TauCeti.Real.variationMeasure_eq_comap_restrict_reducedBoundary`:
+  $`|D\chi_s| = H^0 \llcorner \partial^* s`, for every $`s`.
 
 ## References
 
@@ -76,9 +88,9 @@ namespace TauCeti.Real
 
 variable {s : Set ℝ} {Ω : Opens ℝ} {x : ℝ}
 
-/-- **The perimeter measure counts essential boundary points.** For `s` null-measurable and of
-locally finite perimeter in `Ω`, the perimeter measure of `s` in `Ω` gives an open set `U ⊆ Ω`
-the number of essential boundary points of `s` in `U`. -/
+/-- *The perimeter measure counts essential boundary points.* For {lean}`s` null-measurable and of
+locally finite perimeter in {lean}`Ω`, the perimeter measure of {lean}`s` in {lean}`Ω` gives an open
+set $`U \subseteq \Omega` the number of essential boundary points of {lean}`s` in {lean}`U`. -/
 theorem variationMeasure_preimage_eq_encard (hs : NullMeasurableSet s (volume.restrict Ω))
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧
       perimeter volume U s ≠ ∞)
@@ -88,8 +100,8 @@ theorem variationMeasure_preimage_eq_encard (hs : NullMeasurableSet s (volume.re
   rw [variationMeasure_indicator_preimage_coe hs hfin hU,
     perimeter_eq_encard_essentialBoundary_inter_of_le hs hU]
 
-/-- Near a point of `Ω`, a set of locally finite perimeter in `Ω` has a ball inside `Ω` meeting its
-essential boundary at most in the centre. -/
+/-- Near a point of {lean}`Ω`, a set of locally finite perimeter in {lean}`Ω` has a ball inside
+{lean}`Ω` meeting its essential boundary at most in the centre. -/
 private theorem exists_ball_essentialBoundary_inter_subset
     (hs : NullMeasurableSet s (volume.restrict Ω))
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧
@@ -109,8 +121,8 @@ private theorem exists_ball_essentialBoundary_inter_subset
   by_contra hyx
   exact (hball hyb).2 ⟨⟨hy, (hball hyb).1⟩, hyx⟩
 
-/-- **On the line the reduced boundary lies in the essential boundary**, for every set `s` and
-open set `Ω`. -/
+/-- *On the line the reduced boundary lies in the essential boundary*, for every set {lean}`s` and
+open set {lean}`Ω`. -/
 theorem reducedBoundary_subset_essentialBoundary :
     reducedBoundary volume Ω s ⊆ essentialBoundary volume s := by
   intro x hx
@@ -130,9 +142,9 @@ theorem reducedBoundary_subset_essentialBoundary :
   refine variationMeasure_preimage_closedBall_ne_zero hx (half_pos hρ) (measure_mono_null ?_ hV)
   exact preimage_mono (closedBall_subset_ball (half_lt_self hρ))
 
-/-- **Essential boundary points are unit atoms of the perimeter measure.** For `s` null-measurable
-and of locally finite perimeter in `Ω` and `x ∈ ∂ᵉs ∩ Ω`, the perimeter measure `|Dχ_s|` of `{x}`
-is `1`. -/
+/-- *Essential boundary points are unit atoms of the perimeter measure.* For {lean}`s`
+null-measurable and of locally finite perimeter in {lean}`Ω` and $`x \in \partial^e s \cap \Omega`,
+the perimeter measure $`|D\chi_s|` of $`\{x\}` is $`1`. -/
 theorem variationMeasure_singleton_eq_one (hs : NullMeasurableSet s (volume.restrict Ω))
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧
       perimeter volume U s ≠ ∞)
@@ -161,9 +173,9 @@ theorem variationMeasure_singleton_eq_one (hs : NullMeasurableSet s (volume.rest
     disjoint_singleton_right.mpr fun h ↦ (mem_preimage.mp h).2 (mem_singleton x)
   rwa [hsplit, measure_union hdisj (measurableSet_singleton _), hW, zero_add] at hV
 
-/-- **Reduced and essential boundaries agree on the line.** For `s ⊆ ℝ` null-measurable and of
-locally finite perimeter in the open set `Ω`, the reduced boundary of `s` in `Ω` is the set of its
-essential boundary points in `Ω`. -/
+/-- *Reduced and essential boundaries agree on the line.* For $`s \subseteq \mathbb{R}`
+null-measurable and of locally finite perimeter in the open set {lean}`Ω`, the reduced boundary of
+{lean}`s` in {lean}`Ω` is the set of its essential boundary points in {lean}`Ω`. -/
 theorem reducedBoundary_eq_essentialBoundary_inter (hs : NullMeasurableSet s (volume.restrict Ω))
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧
       perimeter volume U s ≠ ∞) :
@@ -177,9 +189,9 @@ theorem reducedBoundary_eq_essentialBoundary_inter (hs : NullMeasurableSet s (vo
   rw [variationMeasure_singleton_eq_one hs hfin hx hxΩ] at h0
   exact one_ne_zero h0
 
-/-- The essential boundary points of `s` in `Ω`, as a subset of `Ω`, are countable when `s` is
-null-measurable on `Ω` and has locally finite perimeter in `Ω`: they form the reduced boundary,
-which is countable in dimension one. -/
+/-- The essential boundary points of {lean}`s` in {lean}`Ω`, as a subset of {lean}`Ω`, are countable
+when {lean}`s` is null-measurable on {lean}`Ω` and has locally finite perimeter in {lean}`Ω`: they
+form the reduced boundary, which is countable in dimension one. -/
 private theorem countable_preimage_essentialBoundary
     (hs : NullMeasurableSet s (volume.restrict Ω))
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧
@@ -191,9 +203,10 @@ private theorem countable_preimage_essentialBoundary
   rwa [reducedBoundary_eq_essentialBoundary_inter hs hfin, preimage_inter,
     Subtype.coe_preimage_self, inter_univ] at h
 
-/-- **The perimeter measure on the line is counting measure.** For `s ⊆ ℝ` null-measurable on
-`Ω` and of locally finite perimeter in the open set `Ω`, the perimeter measure `|Dχ_s|` of `s` in
-`Ω` is counting measure on the essential boundary points of `s` in `Ω`. -/
+/-- *The perimeter measure on the line is counting measure.* For $`s \subseteq \mathbb{R}`
+null-measurable on {lean}`Ω` and of locally finite perimeter in the open set {lean}`Ω`, the
+perimeter measure $`|D\chi_s|` of {lean}`s` in {lean}`Ω` is counting measure on the essential
+boundary points of {lean}`s` in {lean}`Ω`. -/
 theorem variationMeasure_eq_count_restrict (hs : NullMeasurableSet s (volume.restrict Ω))
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens ℝ, K ⊆ (U : Set ℝ) ∧
       perimeter volume U s ≠ ∞) :
@@ -218,10 +231,11 @@ theorem variationMeasure_eq_count_restrict (hs : NullMeasurableSet s (volume.res
   rw [Measure.count_singleton]
   exact variationMeasure_singleton_eq_one hs hfin b.property.2 _
 
-/-- **De Giorgi's structure theorem on the line.** For `s ⊆ ℝ` and an open set `Ω`, the perimeter
-measure `|Dχ_s|` of `s` in `Ω` is the zero-dimensional Euclidean Hausdorff measure `μHE[0]`,
-counting measure, restricted to the reduced boundary of `s` and transported to the subtype `Ω`.
-When `s` does not have locally finite perimeter in `Ω`, both sides vanish. -/
+/-- *De Giorgi's structure theorem on the line.* For $`s \subseteq \mathbb{R}` and an open set
+{lean}`Ω`, the perimeter measure $`|D\chi_s|` of {lean}`s` in {lean}`Ω` is the zero-dimensional
+Euclidean Hausdorff measure {lean}`(μHE[0] : Measure ℝ)`, counting measure, restricted to the
+reduced boundary of {lean}`s` and transported to the subtype {lean}`Ω`. When {lean}`s` does not have
+locally finite perimeter in {lean}`Ω`, both sides vanish. -/
 theorem variationMeasure_eq_comap_restrict_reducedBoundary :
     variationMeasure volume Ω (s.indicator 1) =
       ((μHE[0] : Measure ℝ).restrict (reducedBoundary volume Ω s)).comap ((↑) : Ω → ℝ) := by

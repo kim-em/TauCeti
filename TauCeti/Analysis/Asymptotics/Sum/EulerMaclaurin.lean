@@ -14,70 +14,74 @@ import Mathlib.NumberTheory.AbelSummation
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler–Maclaurin summation formula
 
-For integers `a ≤ n`, the Euler–Maclaurin formula expresses `∑_{j=a}^n f(j)` through the
-integral `∫_a^n f`, the endpoint values of `f` and of its odd-order derivatives weighted by
+For integers $`a \le n`, the Euler–Maclaurin formula expresses $`\sum_{j=a}^n f(j)` through the
+integral $`\int_a^n f`, the endpoint values of $`f` and of its odd-order derivatives weighted by
 Bernoulli numbers, and an exact remainder integral against the periodic Bernoulli function
-`Bₖ({x})`, where `{x} = x - ⌊x⌋` is the fractional part, written
-`bernoulliFun k (Int.fract x)`. The function `f` takes values in a real Banach space `E`, so
-complex-valued `f` is included.
+$`B_k(\{x\})`, where $`\{x\} = x - \lfloor x \rfloor` is the fractional part, written
+{forward_lean}`bernoulliFun k (Int.fract x)`. The function $`f` takes values in a real Banach space
+$`E`, so complex-valued $`f` is included.
 
-For the first-order formula, the endpoints may instead be real `0 ≤ a ≤ b`. The sum runs over
-natural indices in `(⌊a⌋₊, ⌊b⌋₊]`, with endpoint terms
-`B₁({a}) • f a - B₁({b}) • f b`, where `B₁({x}) = bernoulliFun 1 (Int.fract x)`.
+For the first-order formula, the endpoints may instead be real $`0 \le a \le b`. The sum runs over
+natural indices in $`(\lfloor a\rfloor_+, \lfloor b\rfloor_+]`, with endpoint terms
+$`B_1(\{a\}) \cdot f(a) - B_1(\{b\}) \cdot f(b)`, where $`B_1(\{x\})` =
+{forward_lean}`bernoulliFun 1 (Int.fract x)`.
 
-It is the basic tool for the asymptotics of sums `∑_{j<n} f(j)` as `n → ∞`, such as those of
-`∑ j^α`, `∑ 1/j` and `∑ j log j`: the remainder integral is controlled by `f^{(k)}` alone.
+It is the basic tool for the asymptotics of sums $`\sum_{j<n} f(j)` as $`n \to \infty`, such as
+those of $`\sum j^\alpha`, $`\sum 1/j` and $`\sum j \log j`: the remainder integral is controlled by
+$`f^{(k)}` alone.
 
 ## Main results
 
-* `TauCeti.sum_Ioc_floor_eq_eulerMaclaurin_one`: the first-order formula for nonnegative real
-  endpoints and a real Banach-valued function with pointwise derivative and integrable derivative.
-  The finite sum is over the natural indices between the endpoint floors.
-* `TauCeti.abs_bernoulliFun_one_fract_le`, `TauCeti.norm_bernoulliFun_one_fract_le` and
-  `TauCeti.isBigO_bernoulliFun_one_fract`: the sawtooth `B₁({x}) = {x} - 1/2` is bounded by `1/2`,
-  also viewed in `ℂ`, hence `O(1)` along every filter.
-* `TauCeti.exists_norm_bernoulliFun_fract_le`: every periodic Bernoulli function `Bₖ({x})` is
-  bounded.
-* `IntervalIntegrable.bernoulliFun_fract_smul`: the remainder integrands
-  `Bₖ({x}) g(x)` are interval integrable whenever `g` is.
-* `TauCeti.intervalIntegrable_bernoulliFun_fract`: `Bₖ({x})` is interval integrable.
-* `TauCeti.integral_bernoulliFun_fract_add_intCast_eq_zero`: for `k ≠ 0`, the periodic Bernoulli
-  function `Bₖ({x})` has integral zero over every interval of integer length.
-* `TauCeti.sum_Icc_eq_eulerMaclaurin_of_hasDerivAt`: the formula of any order `k ≥ 1`, for a
-  family `g` with `g 0 = f` continuous on `[a, n]` up to order `k - 1`, each `g i` having
-  derivative `g (i + 1)` on `(a, n)`, and `g k` interval integrable:
-  `∑_{j=a}^n g₀(j) = ∫_a^n g₀ + (g₀(a) + g₀(n))/2 + ∑_{s=2}^k Bₛ/s! (g_{s-1}(n) - g_{s-1}(a))
-    - (-1)^k/k! ∫_a^n Bₖ({x}) g_k(x) dx`.
-* `TauCeti.sum_Icc_eq_eulerMaclaurin`: the even-order form of DLMF 2.10.1 for `f` of class
-  `C^{2m}` on `[a, n]`, with derivatives taken within `[a, n]`, and remainder
-  `∫_a^n (B_{2m} - B_{2m}({x}))/(2m)! f^{(2m)}(x) dx`.
-* `TauCeti.exists_integral_bernoulli_sub_bernoulliFun_fract_mul_eq`: the mean value form of that
-  remainder on `[0, N]`: the kernel `(B_{2k} - B_{2k}({x}))/(2k)!` has constant sign
-  (`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_fract_nonneg`) and integral
-  `B_{2k} N/(2k)!`, so the integral against a continuous `g` is `B_{2k}/(2k)! N g(z)` for some
-  `z ∈ (0, N)`.
+* {forward}`TauCeti.sum_Ioc_floor_eq_eulerMaclaurin_one`: the first-order formula for nonnegative
+  real endpoints and a real Banach-valued function with pointwise derivative and integrable
+  derivative. The finite sum is over the natural indices between the endpoint floors.
+* {forward}`TauCeti.abs_bernoulliFun_one_fract_le`,
+  {forward}`TauCeti.norm_bernoulliFun_one_fract_le` and
+  {forward}`TauCeti.isBigO_bernoulliFun_one_fract`: the sawtooth $`B_1(\{x\}) = \{x\} - 1/2` is
+  bounded by $`1/2`, also viewed in $`\mathbb{C}`, hence $`O(1)` along every filter.
+* {forward}`TauCeti.exists_norm_bernoulliFun_fract_le`: every periodic Bernoulli function
+  $`B_k(\{x\})` is bounded.
+* {forward}`IntervalIntegrable.bernoulliFun_fract_smul`: the remainder integrands
+  $`B_k(\{x\}) g(x)` are interval integrable whenever $`g` is.
+* {forward}`TauCeti.intervalIntegrable_bernoulliFun_fract`: $`B_k(\{x\})` is interval integrable.
+* {forward}`TauCeti.integral_bernoulliFun_fract_add_intCast_eq_zero`: for $`k \ne 0`, the periodic
+  Bernoulli function $`B_k(\{x\})` has integral zero over every interval of integer length.
+* {forward}`TauCeti.sum_Icc_eq_eulerMaclaurin_of_hasDerivAt`: the formula of any order $`k \ge 1`,
+  for a family $`g` with $`g(0) = f` continuous on $`[a, n]` up to order $`k - 1`, each $`g(i)`
+  having derivative $`g(i + 1)` on $`(a, n)`, and $`g(k)` interval integrable:
+  $`\sum_{j=a}^n g_0(j) = \int_a^n g_0 + (g_0(a) + g_0(n))/2 + \sum_{s=2}^k B_s/s! \, (g_{s-1}(n) - g_{s-1}(a)) - (-1)^k/k! \int_a^n B_k(\{x\}) g_k(x) \, dx`.
+* {forward}`TauCeti.sum_Icc_eq_eulerMaclaurin`: the even-order form of DLMF 2.10.1 for $`f` of class
+  $`C^{2m}` on $`[a, n]`, with derivatives taken within $`[a, n]`, and remainder
+  $`\int_a^n (B_{2m} - B_{2m}(\{x\}))/(2m)! \, f^{(2m)}(x) \, dx`.
+* {forward}`TauCeti.exists_integral_bernoulli_sub_bernoulliFun_fract_mul_eq`: the mean value form of
+  that remainder on $`[0, N]`: the kernel $`(B_{2k} - B_{2k}(\{x\}))/(2k)!` has constant sign
+  ({name}`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_fract_nonneg`) and integral
+  $`B_{2k} N/(2k)!`, so the integral against a continuous $`g` is $`B_{2k}/(2k)! N g(z)` for some
+  $`z \in (0, N)`.
 
-The integer-endpoint proof integrates by parts on each unit interval `[j, j + 1]`, on whose
-interior `(j, j + 1)` we have `Bₖ({x}) = Bₖ(x - j)` (the endpoints do not affect the integral),
-using `Bₖ' = k Bₖ₋₁`
-(`hasDerivAt_bernoulliFun`), `Bₖ(1) = Bₖ(0) = Bₖ` for `k ≠ 1`
-(`bernoulliFun_endpoints_eq_of_ne_one`) and the vanishing of the odd Bernoulli numbers beyond
-`B₁` (`bernoulli_eq_zero_of_odd`).
+The integer-endpoint proof integrates by parts on each unit interval $`[j, j + 1]`, on whose
+interior $`(j, j + 1)` we have $`B_k(\{x\}) = B_k(x - j)` (the endpoints do not affect the
+integral), using $`B_k' = k B_{k-1}` ({name}`hasDerivAt_bernoulliFun`), $`B_k(1) = B_k(0) = B_k` for
+$`k \ne 1` ({name}`bernoulliFun_endpoints_eq_of_ne_one`) and the vanishing of the odd Bernoulli
+numbers beyond $`B_1` ({name}`bernoulli_eq_zero_of_odd`).
 
 The first-order real-endpoint proof rearranges Abel summation; continuous real duals lift the
 scalar identity to Banach-valued functions.
 
 ## References
 
-* [PNT+ real-endpoint Euler–Maclaurin proof]
+* \[PNT+ real-endpoint Euler–Maclaurin proof\]
   (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/5754873e8dae73f3b50f8f2b7a4f0b15d4df58aa/PrimeNumberTheoremAnd/EulerMaclaurin.lean),
   for the Abel-summation rearrangement.
-* NIST *Digital Library of Mathematical Functions*, §2.10(i), formula 2.10.1.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §1.
+* NIST _Digital Library of Mathematical Functions_, §2.10(i), formula 2.10.1.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §1.
 -/
 
 public section
@@ -87,8 +91,9 @@ open scoped Nat
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- The periodic Bernoulli function `Bₖ({x})`, where `{x} = x - ⌊x⌋`, is bounded: `Bₖ` is
-continuous on the compact interval `[0, 1]`, which contains every fractional part. -/
+/-- The periodic Bernoulli function $`B_k(\{x\})`, where $`\{x\} = x - \lfloor x \rfloor`, is
+bounded: $`B_k` is continuous on the compact interval $`[0, 1]`, which contains every fractional
+part. -/
 theorem TauCeti.exists_norm_bernoulliFun_fract_le (k : ℕ) :
     ∃ M, ∀ x : ℝ, ‖bernoulliFun k (Int.fract x)‖ ≤ M := by
   obtain ⟨M, hM⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn
@@ -97,8 +102,8 @@ theorem TauCeti.exists_norm_bernoulliFun_fract_le (k : ℕ) :
 
 omit [CompleteSpace E] in
 /-- The product of an interval integrable function with the periodic Bernoulli function
-`Bₖ({x})`, where `{x} = x - ⌊x⌋`, is interval integrable, so the remainder integrals of the
-Euler–Maclaurin formula exist. -/
+$`B_k(\{x\})`, where $`\{x\} = x - \lfloor x \rfloor`, is interval integrable, so the remainder
+integrals of the Euler–Maclaurin formula exist. -/
 theorem IntervalIntegrable.bernoulliFun_fract_smul {u : ℝ → E} {a b : ℝ}
     (hu : IntervalIntegrable u volume a b) (k : ℕ) :
     IntervalIntegrable (fun x => bernoulliFun k (Int.fract x) • u x) volume a b := by
@@ -110,15 +115,15 @@ theorem IntervalIntegrable.bernoulliFun_fract_smul {u : ℝ → E} {a b : ℝ}
 
 namespace TauCeti
 
-/-- The periodic Bernoulli function `Bₖ({x})`, where `{x} = x - ⌊x⌋`, is interval integrable on
-every interval. -/
+/-- The periodic Bernoulli function $`B_k(\{x\})`, where $`\{x\} = x - \lfloor x \rfloor`, is
+interval integrable on every interval. -/
 theorem intervalIntegrable_bernoulliFun_fract (k : ℕ) (a b : ℝ) :
     IntervalIntegrable (fun x ↦ bernoulliFun k (Int.fract x)) volume a b := by
   simpa only [smul_eq_mul, mul_one] using
     (intervalIntegrable_const (c := (1 : ℝ))).bernoulliFun_fract_smul k
 
-/-- For `k ≠ 0`, the periodic Bernoulli function `Bₖ({x})` has integral zero over every interval
-`[t, t + n]` of integer length: it is `1`-periodic with integral zero over `[0, 1]`. -/
+/-- For $`k \ne 0`, the periodic Bernoulli function $`B_k(\{x\})` has integral zero over every
+interval $`[t, t + n]` of integer length: it is $`1`-periodic with integral zero over $`[0, 1]`. -/
 theorem integral_bernoulliFun_fract_add_intCast_eq_zero {k : ℕ} (hk : k ≠ 0) (t : ℝ) (n : ℤ) :
     ∫ x in t..t + n, bernoulliFun k (Int.fract x) = 0 := by
   have hper : Function.Periodic (fun x : ℝ ↦ bernoulliFun k (Int.fract x)) 1 :=
@@ -133,24 +138,24 @@ theorem integral_bernoulliFun_fract_add_intCast_eq_zero {k : ℕ} (hk : k ≠ 0)
   simpa only [zsmul_eq_mul, mul_one, hone, mul_zero] using
     hper.intervalIntegral_add_zsmul_eq n t (intervalIntegrable_bernoulliFun_fract k)
 
-/-- The sawtooth `B₁({x}) = {x} - 1/2`, the periodic Bernoulli function of order one, has absolute
-value at most `1/2`. -/
+/-- The sawtooth $`B_1(\{x\}) = \{x\} - 1/2`, the periodic Bernoulli function of order one, has
+absolute value at most $`1/2`. -/
 theorem abs_bernoulliFun_one_fract_le (x : ℝ) : |bernoulliFun 1 (Int.fract x)| ≤ 1 / 2 := by
   rw [bernoulliFun_one, abs_le]
   constructor <;> linarith [Int.fract_nonneg x, Int.fract_lt_one x]
 
-/-- The sawtooth `B₁({x})`, viewed in `ℂ`, has norm at most `1/2`. -/
+/-- The sawtooth $`B_1(\{x\})`, viewed in $`\mathbb{C}`, has norm at most $`1/2`. -/
 theorem norm_bernoulliFun_one_fract_le (x : ℝ) : ‖(bernoulliFun 1 (Int.fract x) : ℂ)‖ ≤ 1 / 2 := by
   rw [Complex.norm_real, Real.norm_eq_abs]
   exact abs_bernoulliFun_one_fract_le x
 
-/-- The sawtooth `B₁({x}) = {x} - 1/2` is bounded, so it is `O(1)` along every filter. -/
+/-- The sawtooth $`B_1(\{x\}) = \{x\} - 1/2` is bounded, so it is $`O(1)` along every filter. -/
 theorem isBigO_bernoulliFun_one_fract (l : Filter ℝ) :
     (fun x ↦ bernoulliFun 1 (Int.fract x)) =O[l] fun _ ↦ (1 : ℝ) :=
   Asymptotics.IsBigO.of_bound (1 / 2) (Filter.Eventually.of_forall fun x ↦ by
     simpa only [Real.norm_eq_abs, norm_one, mul_one] using abs_bernoulliFun_one_fract_le x)
 
-/-- One integration by parts against a shifted Bernoulli polynomial on `[t, t + 1]`. -/
+/-- One integration by parts against a shifted Bernoulli polynomial on $`[t, t + 1]`. -/
 private theorem integral_bernoulliFun_sub_smul {u u' : ℝ → E} {t : ℝ} (k : ℕ)
     (hu : ContinuousOn u (Set.Icc t (t + 1)))
     (hderiv : ∀ x ∈ Set.Ioo t (t + 1), HasDerivAt u (u' x) x)
@@ -171,8 +176,8 @@ private theorem integral_bernoulliFun_sub_smul {u u' : ℝ → E} {t : ℝ} (k :
   rw [mul_smul, mul_smul, h]
   abel
 
-/-- The Euler–Maclaurin formula of order `k ≥ 1` on one unit interval `[t, t + 1]`, with the
-remainder written against the shifted Bernoulli polynomial `Bₖ(x - t)`. -/
+/-- The Euler–Maclaurin formula of order $`k \ge 1` on one unit interval $`[t, t + 1]`, with the
+remainder written against the shifted Bernoulli polynomial $`B_k(x - t)`. -/
 private theorem inv_two_smul_add_eq_eulerMaclaurin {g : ℕ → ℝ → E} {t : ℝ} {k : ℕ}
     (hk : 1 ≤ k) (hcont : ∀ i < k, ContinuousOn (g i) (Set.Icc t (t + 1)))
     (hderiv : ∀ i < k, ∀ x ∈ Set.Ioo t (t + 1), HasDerivAt (g i) (g (i + 1) x) x)
@@ -205,7 +210,7 @@ private theorem inv_two_smul_add_eq_eulerMaclaurin {g : ℕ → ℝ → E} {t : 
     linear_combination (norm := module)
       (-(k ! : ℝ)⁻¹ * (k + 1 : ℝ)⁻¹ * hB) • (g k (t + 1) - g k t)
 
-/-- On `(n, n + 1)` the periodic Bernoulli function is the shifted Bernoulli polynomial. -/
+/-- On $`(n, n + 1)` the periodic Bernoulli function is the shifted Bernoulli polynomial. -/
 private theorem eqOn_bernoulliFun_fract (k : ℕ) (n : ℤ) :
     Set.EqOn (fun x => bernoulliFun k (Int.fract x)) (fun x => bernoulliFun k (x - n))
       (Set.uIoo (n : ℝ) (n + 1)) := by
@@ -213,13 +218,12 @@ private theorem eqOn_bernoulliFun_fract (k : ℕ) (n : ℤ) :
   rw [Set.uIoo_of_le (by linarith)] at hx
   simp only [Int.fract, Int.floor_eq_iff.2 ⟨hx.1.le, hx.2⟩]
 
-/-- **Euler–Maclaurin formula** of order `k ≥ 1`. Let `g 0 = f` and suppose that, on `[a, n]`
-for integers `a ≤ n`, each `g i` with `i < k` is continuous and has derivative `g (i + 1)` at
-every interior point, and that `g k` is interval integrable. Then
-`∑_{j=a}^n f(j) = ∫_a^n f + (f(a) + f(n))/2 + ∑_{s=2}^k Bₛ/s! (g_{s-1}(n) - g_{s-1}(a))
-  - (-1)^k/k! ∫_a^n Bₖ({x}) g_k(x) dx`,
-where `Bₖ({x})`, with `{x} = x - ⌊x⌋` the fractional part, is the periodic Bernoulli
-function. -/
+/-- *Euler–Maclaurin formula* of order $`k \ge 1`. Let $`g(0) = f` and suppose that, on $`[a, n]`
+for integers $`a \le n`, each $`g(i)` with $`i < k` is continuous and has derivative $`g(i + 1)` at
+every interior point, and that {lean}`g k` is interval integrable. Then
+$`\sum_{j=a}^n f(j) = \int_a^n f + (f(a) + f(n))/2 + \sum_{s=2}^k B_s/s! \, (g_{s-1}(n) - g_{s-1}(a)) - (-1)^k/k! \int_a^n B_k(\{x\}) g_k(x) \, dx`,
+where $`B_k(\{x\})`, with $`\{x\} = x - \lfloor x \rfloor` the fractional part, is the periodic
+Bernoulli function. -/
 theorem sum_Icc_eq_eulerMaclaurin_of_hasDerivAt {g : ℕ → ℝ → E} {a n : ℤ} (han : a ≤ n)
     {k : ℕ} (hk : 1 ≤ k) (hcont : ∀ i < k, ContinuousOn (g i) (Set.Icc (a : ℝ) n))
     (hderiv : ∀ i < k, ∀ x ∈ Set.Ioo (a : ℝ) n, HasDerivAt (g i) (g (i + 1) x) x)
@@ -271,8 +275,8 @@ theorem sum_Icc_eq_eulerMaclaurin_of_hasDerivAt {g : ℕ → ℝ → E} {a n : �
     rw [hlast, hΔ]
     linear_combination (norm := module) hunit
 
-/-- Reindex an Euler–Maclaurin Bernoulli sum over `s ∈ Icc 2 (2 * m)` to even indices
-`j ∈ Icc 1 m`, discarding the odd-index terms via `bernoulli_eq_zero_of_odd`. -/
+/-- Reindex an Euler–Maclaurin Bernoulli sum over {forward_lean}`s ∈ Icc 2 (2 * m)` to even indices
+{forward_lean}`j ∈ Icc 1 m`, discarding the odd-index terms via {name}`bernoulli_eq_zero_of_odd`. -/
 theorem sum_Icc_two_mul_bernoulli_smul {M : Type*} [AddCommMonoid M] [Module ℝ M]
     (m : ℕ) (v : ℕ → M) :
     ∑ s ∈ Icc 2 (2 * m), (bernoulli s / (s ! : ℝ) : ℝ) • v s =
@@ -301,13 +305,12 @@ theorem sum_Icc_two_mul_bernoulli_smul {M : Type*} [AddCommMonoid M] [Module ℝ
   · intro j _
     rfl
 
-/-- **Euler–Maclaurin formula** (DLMF 2.10.1). For integers `a ≤ n`, `m ≥ 1` and `f` of class
-`C^{2m}` on `[a, n]`, with derivatives `f^{(i)}` taken within `[a, n]`,
-`∑_{j=a}^n f(j) = ∫_a^n f + f(a)/2 + f(n)/2
-  + ∑_{s=1}^{m-1} B_{2s}/(2s)! (f^{(2s-1)}(n) - f^{(2s-1)}(a))
-  + ∫_a^n (B_{2m} - B_{2m}({x}))/(2m)! f^{(2m)}(x) dx`,
-where `B_{2m}({x})`, with `{x} = x - ⌊x⌋` the fractional part, is the periodic Bernoulli
-function. -/
+/-- *Euler–Maclaurin formula* (DLMF 2.10.1). For integers $`a \le n`, $`m \ge 1` and {lean}`f` of
+class $`C^{2m}` on $`[a, n]`, with derivatives $`f^{(i)}` taken within $`[a, n]`,
+$`\sum_{j=a}^n f(j) = \int_a^n f + f(a)/2 + f(n)/2 + \sum_{s=1}^{m-1} B_{2s}/(2s)! \, (f^{(2s-1)}(n) - f^{(2s-1)}(a)) + \int_a^n (B_{2m} - B_{2m}(\{x\}))/(2m)! \, f^{(2m)}(x) \, dx`,
+where $`B_{2m}(\{x\})`, with $`\{x\} = x - \lfloor x \rfloor` the fractional part, is the periodic
+Bernoulli function.
+-/
 theorem sum_Icc_eq_eulerMaclaurin {f : ℝ → E} {a n : ℤ} (han : a ≤ n) {m : ℕ} (hm : 1 ≤ m)
     (hf : ContDiffOn ℝ (2 * m : ℕ) f (Set.Icc (a : ℝ) n)) :
     ∑ j ∈ Icc a n, f j = (∫ x in a..n, f x) + (2 : ℝ)⁻¹ • f a + (2 : ℝ)⁻¹ • f n +
@@ -360,10 +363,10 @@ theorem sum_Icc_eq_eulerMaclaurin {f : ℝ → E} {a n : ℤ} (han : a ≤ n) {m
   rw [hEM, hR, hFTC, pow_mul, neg_one_sq, one_pow]
   module
 
-/-- **Mean value form of the Euler–Maclaurin remainder.** For `k ≠ 0`, `0 < N` and `g` continuous
-on `[0, N]`, the integral of `g` against the kernel `(B_{2k} - B_{2k}({x})) / (2k)!` over `[0, N]`
-is `B_{2k} / (2k)! * N * g z` for some `z ∈ (0, N)`: the kernel has constant sign and integral
-`B_{2k} N / (2k)!`. -/
+/-- *Mean value form of the Euler–Maclaurin remainder.* For $`k \ne 0`, $`0 < N` and {lean}`g`
+continuous on $`[0, N]`, the integral of {lean}`g` against the kernel
+$`(B_{2k} - B_{2k}(\{x\})) / (2k)!` over $`[0, N]` is $`B_{2k} / (2k)! \cdot N \cdot g(z)` for some
+$`z \in (0, N)`: the kernel has constant sign and integral $`B_{2k} N / (2k)!`. -/
 theorem exists_integral_bernoulli_sub_bernoulliFun_fract_mul_eq {g : ℝ → ℝ} {k N : ℕ}
     (hk : k ≠ 0) (hN : 0 < N) (hg : ContinuousOn g (Set.Icc 0 (N : ℝ))) :
     ∃ z ∈ Set.Ioo (0 : ℝ) N,
@@ -446,7 +449,8 @@ private theorem sum_Ioc_floor_eq_eulerMaclaurin_one_real {f : ℝ → ℝ} {a b 
 
 The sum uses the half-open natural-index interval between the floors of the endpoints. Only
 pointwise differentiability and integrability of the derivative are required; continuity of the
-derivative is not assumed. The periodic Bernoulli function is `bernoulliFun 1 (Int.fract t)`.
+derivative is not assumed. The periodic Bernoulli function is
+{forward_lean}`bernoulliFun 1 (Int.fract t)`.
 -/
 theorem sum_Ioc_floor_eq_eulerMaclaurin_one {f : ℝ → E} {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)

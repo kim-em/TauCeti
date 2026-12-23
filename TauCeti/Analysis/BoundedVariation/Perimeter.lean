@@ -8,53 +8,60 @@ module
 public import TauCeti.Analysis.BoundedVariation.TotalVariation
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perimeter of a set in an open set
 
-The **perimeter** of a set `s` in an open set `Ω` of a finite-dimensional real inner product space
-is the total variation of its indicator on `Ω` (`TauCeti.perimeter`). For a measurable `s` this is
-De Giorgi's extended perimeter
+The *perimeter* of a set $`s` in an open set $`\Omega` of a finite-dimensional real inner product
+space is the total variation of its indicator on $`\Omega` ({forward}`TauCeti.perimeter`). For a
+measurable $`s` this is De Giorgi's extended perimeter
 
-`P(s; Ω) = ⨆ { ∫_s div φ | φ ∈ 𝓓(Ω, E), ‖φ x‖ ≤ 1 for all x }`
+$`P(s; \Omega) = \sup \{ \int_s \operatorname{div} \varphi \mid \varphi \in \mathcal{D}(\Omega, E), \|\varphi(x)\| \le 1 \text{ for all } x \}`
 
-(`TauCeti.perimeter_eq_iSup`), defined without any regularity of its topological boundary. It is
-the measure-theoretic notion of boundary area: a measurable set has finite perimeter in `Ω`
-exactly when `P(s; Ω) < ∞`, which does not require `s` to have finite volume. The perimeter is
-meaningful when `s ∩ Ω` is null-measurable; otherwise the integrals in the supremum may be
-Mathlib's junk value `0` for non-integrable functions, and the perimeter may then be a junk value
-carrying no geometric meaning.
+({forward}`TauCeti.perimeter_eq_iSup`), defined without any regularity of its topological boundary.
+It is the measure-theoretic notion of boundary area: a measurable set has finite perimeter in
+$`\Omega` exactly when $`P(s; \Omega) < \infty`, which does not require $`s` to have finite volume.
+The perimeter is meaningful when $`s \cap \Omega` is null-measurable; otherwise the integrals in the
+supremum may be Mathlib's junk value $`0` for non-integrable functions, and the perimeter may then
+be a junk value carrying no geometric meaning.
 
-The perimeter only sees `s` up to null sets (`TauCeti.perimeter_congr_ae`), so topological
-frontier and perimeter can differ, and it only sees `s ∩ Ω`
-(`TauCeti.perimeter_congr_of_inter_eq`). Against an additive Haar measure, complements have the same
-perimeter (`TauCeti.perimeter_compl`), since their indicators differ by a constant. The perimeter
-is carried by the topological frontier: a set has no perimeter in an open set disjoint from its
-frontier (`TauCeti.perimeter_eq_zero_of_disjoint_frontier`), so perimeters add up over sets with
-disjoint closures (`TauCeti.perimeter_union_of_disjoint_closure`). Lower
-semicontinuity under local convergence in measure (`TauCeti.perimeter_le_liminf`) supplies
-the semicontinuity half of the direct method for perimeter problems.
+The perimeter only sees $`s` up to null sets ({forward}`TauCeti.perimeter_congr_ae`), so topological
+frontier and perimeter can differ, and it only sees $`s \cap \Omega`
+({forward}`TauCeti.perimeter_congr_of_inter_eq`). Against an additive Haar measure, complements have
+the same perimeter ({forward}`TauCeti.perimeter_compl`), since their indicators differ by a
+constant. The perimeter is carried by the topological frontier: a set has no perimeter in an open
+set disjoint from its frontier ({forward}`TauCeti.perimeter_eq_zero_of_disjoint_frontier`), so
+perimeters add up over sets with disjoint closures
+({forward}`TauCeti.perimeter_union_of_disjoint_closure`). Lower semicontinuity under local
+convergence in measure ({forward}`TauCeti.perimeter_le_liminf`) supplies the semicontinuity half of
+the direct method for perimeter problems.
 
 ## Main declarations
 
-* `TauCeti.perimeter μ Ω s`: the perimeter of `s` in `Ω`.
-* `TauCeti.perimeter_eq_iSup`: the perimeter of a null-measurable set as a supremum of `∫_s div φ`.
-* `TauCeti.perimeter_congr_ae`, `TauCeti.perimeter_congr_of_inter_eq`, `TauCeti.perimeter_mono`
-  and `TauCeti.perimeter_iSup`: invariance under null modification inside `Ω` and locality, and
-  monotonicity and inner continuity in `Ω`.
-* `TauCeti.perimeter_compl`, `TauCeti.perimeter_empty`, `TauCeti.perimeter_univ` and
-  `TauCeti.perimeter_of_subsingleton`.
-* `TauCeti.perimeter_eq_zero_of_disjoint_frontier` and
-  `TauCeti.perimeter_eq_of_frontier_inter_subset`: the perimeter is carried by the frontier.
-* `TauCeti.perimeter_diff_le_of_frontier_inter_subset`: cutting out an open neighborhood `G` of
-  the frontier in `V` gives `P(s \ G; V) ≤ P(G; V)`.
-* `TauCeti.perimeter_sup_of_disjoint`: additivity over disjoint open sets.
-* `TauCeti.perimeter_union_of_disjoint_closure`: additivity for sets with disjoint closures.
-* `TauCeti.perimeter_le_liminf`: lower semicontinuity of the perimeter.
+* {forward}`TauCeti.perimeter` μ Ω s: the perimeter of $`s` in $`\Omega`.
+* {forward}`TauCeti.perimeter_eq_iSup`: the perimeter of a null-measurable set as a supremum of
+  $`\int_s \operatorname{div} \varphi`.
+* {forward}`TauCeti.perimeter_congr_ae`, {forward}`TauCeti.perimeter_congr_of_inter_eq`,
+  {forward}`TauCeti.perimeter_mono` and {forward}`TauCeti.perimeter_iSup`: invariance under null
+  modification inside $`\Omega` and locality, and monotonicity and inner continuity in $`\Omega`.
+* {forward}`TauCeti.perimeter_compl`, {forward}`TauCeti.perimeter_empty`,
+  {forward}`TauCeti.perimeter_univ` and {forward}`TauCeti.perimeter_of_subsingleton`.
+* {forward}`TauCeti.perimeter_eq_zero_of_disjoint_frontier` and
+  {forward}`TauCeti.perimeter_eq_of_frontier_inter_subset`: the perimeter is carried by the
+  frontier.
+* {forward}`TauCeti.perimeter_diff_le_of_frontier_inter_subset`: cutting out an open neighborhood
+  $`G` of the frontier in $`V` gives $`P(s \setminus G; V) \le P(G; V)`.
+* {forward}`TauCeti.perimeter_sup_of_disjoint`: additivity over disjoint open sets.
+* {forward}`TauCeti.perimeter_union_of_disjoint_closure`: additivity for sets with disjoint
+  closures.
+* {forward}`TauCeti.perimeter_le_liminf`: lower semicontinuity of the perimeter.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §12.1 and
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §12.1 and
   Proposition 12.15.
 -/
 
@@ -70,10 +77,11 @@ open scoped ENNReal Distributions Topology symmDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] {μ : Measure E} {Ω Ω' : Opens E} {s t : Set E}
 
-/-- The **perimeter** of a set `s` in the open set `Ω`, relative to the measure `μ`: the total
-variation of the indicator of `s` on `Ω`. For a null-measurable `s` it is the extended supremum
-of `∫_s div φ ∂μ` over test vector fields `φ ∈ 𝓓(Ω, E)` with `‖φ x‖ ≤ 1` everywhere
-(`TauCeti.perimeter_eq_iSup`). -/
+/-- The *perimeter* of a set {lean}`s` in the open set {lean}`Ω`, relative to the measure {lean}`μ`:
+the total variation of the indicator of {lean}`s` on {lean}`Ω`. For a null-measurable {lean}`s` it
+is the extended supremum of $`\int_s \operatorname{div} \varphi \, d\mu` over test vector fields
+$`\varphi \in \mathcal{D}(\Omega, E)` with $`\|\varphi x\| \le 1` everywhere
+({forward}`TauCeti.perimeter_eq_iSup`). -/
 def perimeter (μ : Measure E) (Ω : Opens E) (s : Set E) : ℝ≥0∞ :=
   totalVariationOn μ Ω (s.indicator 1)
 
@@ -81,8 +89,9 @@ def perimeter (μ : Measure E) (Ω : Opens E) (s : Set E) : ℝ≥0∞ :=
 theorem perimeter_def : perimeter μ Ω s = totalVariationOn μ Ω (s.indicator 1) :=
   (rfl)
 
-/-- **The perimeter by duality.** For a null-measurable set `s`,
-`P(s; Ω) = ⨆ { ∫_s div φ ∂μ | φ ∈ 𝓓(Ω, E), ‖φ‖ ≤ 1 }`. -/
+/-- *The perimeter by duality.* For a null-measurable set {lean}`s`,
+$`P(s; \Omega) = \sup \{ \int_s \operatorname{div} \varphi \, d\mu \mid \varphi \in \mathcal{D}(\Omega, E), \|\varphi\| \le 1 \}`.
+-/
 theorem perimeter_eq_iSup (hs : NullMeasurableSet s μ) : perimeter μ Ω s =
     ⨆ (φ : 𝓓(Ω, E)) (_ : ∀ x, ‖φ x‖ ≤ 1), ENNReal.ofReal (∫ x in s, divergenceCLM φ x ∂μ) := by
   rw [perimeter_def, totalVariationOn_def]
@@ -91,12 +100,13 @@ theorem perimeter_eq_iSup (hs : NullMeasurableSet s μ) : perimeter μ Ω s =
   congr 1 with x
   by_cases hx : x ∈ s <;> simp [hx]
 
-/-- **Locality.** Modifying a set by a null set inside `Ω` does not change its perimeter in
-`Ω`. -/
+/-- *Locality.* Modifying a set by a null set inside {lean}`Ω` does not change its perimeter in
+{lean}`Ω`. -/
 theorem perimeter_congr_ae (h : s =ᵐ[μ.restrict Ω] t) : perimeter μ Ω s = perimeter μ Ω t :=
   totalVariationOn_congr_ae (indicator_ae_eq_of_ae_eq_set h)
 
-/-- **Locality of the perimeter.** Sets that agree on `Ω` have the same perimeter in `Ω`. -/
+/-- *Locality of the perimeter.* Sets that agree on {lean}`Ω` have the same perimeter in {lean}`Ω`.
+-/
 theorem perimeter_congr_of_inter_eq [OpensMeasurableSpace E] (h : s ∩ Ω = t ∩ Ω) :
     perimeter μ Ω s = perimeter μ Ω t :=
   perimeter_congr_ae <| eventuallyEqSet_iff.2 <| (ae_restrict_mem Ω.isOpen.measurableSet).mono
@@ -106,14 +116,15 @@ theorem perimeter_congr_of_inter_eq [OpensMeasurableSpace E] (h : s ∩ Ω = t �
 theorem perimeter_mono (h : Ω' ≤ Ω) : perimeter μ Ω' s ≤ perimeter μ Ω s :=
   totalVariationOn_mono h
 
-/-- **Additivity on disjoint open sets.** For a locally finite measure and a set `s` that is
-null-measurable on `Ω ∪ Ω'`, with `Ω` and `Ω'` disjoint, `P(s; Ω ∪ Ω') = P(s; Ω) + P(s; Ω')`. -/
+/-- *Additivity on disjoint open sets.* For a locally finite measure and a set {lean}`s` that is
+null-measurable on $`\Omega \cup \Omega'`, with {lean}`Ω` and {lean}`Ω'` disjoint,
+$`P(s; \Omega \cup \Omega') = P(s; \Omega) + P(s; \Omega')`. -/
 theorem perimeter_sup_of_disjoint [OpensMeasurableSpace E] [IsLocallyFiniteMeasure μ]
     (hs : NullMeasurableSet s (μ.restrict (Ω ⊔ Ω' : Opens E))) (h : Disjoint Ω Ω') :
     perimeter μ (Ω ⊔ Ω') s = perimeter μ Ω s + perimeter μ Ω' s :=
   totalVariationOn_sup_of_disjoint (locallyIntegrableOn_indicator_const hs 1) h
 
-/-- **Inner continuity in the open set.** The perimeter in the union of a directed family of open
+/-- *Inner continuity in the open set.* The perimeter in the union of a directed family of open
 sets is the supremum of the perimeters in its members. -/
 theorem perimeter_iSup {ι : Type*} {Ω : ι → Opens E} (hΩ : Directed (· ≤ ·) Ω) :
     perimeter μ (⨆ i, Ω i) s = ⨆ i, perimeter μ (Ω i) s :=
@@ -130,8 +141,8 @@ theorem perimeter_empty : perimeter μ Ω ∅ = 0 := by
 theorem perimeter_of_subsingleton [Subsingleton E] : perimeter μ Ω s = 0 :=
   totalVariationOn_of_subsingleton
 
-/-- The perimeter of a subset `t ⊆ s` with respect to `μ.restrict s` agrees with its perimeter with
-respect to `μ`, because the indicator of `t` vanishes off `s`. -/
+/-- The perimeter of a subset $`t \subseteq s` with respect to {lean}`μ.restrict s` agrees with its
+perimeter with respect to {lean}`μ`, because the indicator of {lean}`t` vanishes off {lean}`s`. -/
 theorem perimeter_restrict_of_subset {t : Set E} (h : t ⊆ s) :
     perimeter (μ.restrict s) Ω t = perimeter μ Ω t := by
   rw [perimeter_def, perimeter_def, totalVariationOn_def, totalVariationOn_def]
@@ -143,8 +154,8 @@ section Haar
 
 variable [BorelSpace E] [μ.IsAddHaarMeasure]
 
-/-- **Complements have the same perimeter**, against an additive Haar measure. No measurability
-of `s` is needed: the indicators of `s` and `sᶜ` differ by a constant up to sign. -/
+/-- *Complements have the same perimeter*, against an additive Haar measure. No measurability
+of {lean}`s` is needed: the indicators of {lean}`s` and $`s^c` differ by a constant up to sign. -/
 @[simp]
 theorem perimeter_compl : perimeter μ Ω sᶜ = perimeter μ Ω s := by
   have h : sᶜ.indicator (1 : E → ℝ) = fun x => (-s.indicator 1) x + 1 := by
@@ -157,9 +168,9 @@ theorem perimeter_compl : perimeter μ Ω sᶜ = perimeter μ Ω s := by
 theorem perimeter_univ : perimeter μ Ω univ = 0 := by
   rw [← compl_empty, perimeter_compl, perimeter_empty]
 
-/-- **No perimeter off the frontier.** Against an additive Haar measure, a set has perimeter zero
-in every open set disjoint from its topological frontier. No measurability of `s` is needed: on
-such an open set `s` agrees with its interior, and the indicator is locally constant. -/
+/-- *No perimeter off the frontier.* Against an additive Haar measure, a set has perimeter zero in
+every open set disjoint from its topological frontier. No measurability of {lean}`s` is needed: on
+such an open set {lean}`s` agrees with its interior, and the indicator is locally constant. -/
 theorem perimeter_eq_zero_of_disjoint_frontier (h : Disjoint (frontier s) Ω) :
     perimeter μ Ω s = 0 := by
   -- On `Ω` the set `s` agrees with its interior, and `Ω` is covered by the interior of `s` and the
@@ -191,9 +202,9 @@ theorem perimeter_eq_zero_of_disjoint_frontier (h : Disjoint (frontier s) Ω) :
   simp only [← perimeter_def] at this
   simpa [hU, hV] using this
 
-/-- **The perimeter is carried by the frontier.** Against an additive Haar measure, if an open set
-`Ω' ⊆ Ω` contains the part of the topological frontier of `s` inside `Ω`, then `s` has the same
-perimeter in `Ω'` as in `Ω`. -/
+/-- *The perimeter is carried by the frontier.* Against an additive Haar measure, if an open set
+$`\Omega' \subseteq \Omega` contains the part of the topological frontier of {lean}`s` inside
+{lean}`Ω`, then {lean}`s` has the same perimeter in {lean}`Ω'` as in {lean}`Ω`. -/
 theorem perimeter_eq_of_frontier_inter_subset (hs : NullMeasurableSet s (μ.restrict Ω))
     (hΩ' : Ω' ≤ Ω) (h : frontier s ∩ Ω ⊆ Ω') : perimeter μ Ω' s = perimeter μ Ω s := by
   -- Off its frontier the set has no perimeter, and `Ω` is covered by `Ω'` and the rest of `Ω`.
@@ -211,10 +222,10 @@ theorem perimeter_eq_of_frontier_inter_subset (hs : NullMeasurableSet s (μ.rest
   simp only [← perimeter_def, ← hΩ, hW, add_zero] at this
   exact this
 
-/-- **Cutting out a neighborhood of the frontier.** If an open set `G` contains the frontier of
-`s` inside an open set `V`, then `P(s \ G; V) ≤ P(G; V)`: inside `V` the set `s \ G` is empty on
-`G` and on the exterior of `s`, and agrees with `Gᶜ` on the interior of `s`. No measurability of
-`s` is needed. -/
+/-- *Cutting out a neighborhood of the frontier.* If an open set {lean}`G` contains the frontier of
+{lean}`s` inside an open set {lean}`V`, then $`P(s \setminus G; V) \le P(G; V)`: inside {lean}`V`
+the set {lean}`s \ G` is empty on {lean}`G` and on the exterior of {lean}`s`, and agrees with $`G^c`
+on the interior of {lean}`s`. No measurability of {lean}`s` is needed. -/
 theorem perimeter_diff_le_of_frontier_inter_subset {V : Opens E} {G : Set E} (hG : IsOpen G)
     (h : frontier s ∩ V ⊆ G) :
     perimeter μ V (s \ G) ≤ perimeter μ V G := by
@@ -259,11 +270,11 @@ theorem perimeter_diff_le_of_frontier_inter_subset {V : Opens E} {G : Set E} (hG
         (add_le_add (totalVariationOn_sup_le (hli _)) le_rfl)
     _ ≤ perimeter μ V G := by rw [h₁, h₃, zero_add, add_zero]; exact h₂
 
-/-- **Additivity for sets with disjoint closures.** Against an additive Haar measure, sets `s` and
-`t` that are null-measurable on `Ω` and have disjoint closures satisfy
-`P(s ∪ t; Ω) = P(s; Ω) + P(t; Ω)`. Disjointness of `s` and `t` alone does not suffice: in `ℝ`, the
-intervals `(0, 1)` and `(1, 2)` have perimeter `2` each, while their union agrees a.e. with
-`(0, 2)`, of perimeter `2`. -/
+/-- *Additivity for sets with disjoint closures.* Against an additive Haar measure, sets {lean}`s`
+and {lean}`t` that are null-measurable on {lean}`Ω` and have disjoint closures satisfy
+$`P(s \cup t; \Omega) = P(s; \Omega) + P(t; \Omega)`. Disjointness of {lean}`s` and {lean}`t` alone
+does not suffice: in $`\mathbb{R}`, the intervals $`(0, 1)` and $`(1, 2)` have perimeter $`2` each,
+while their union agrees a.e. with $`(0, 2)`, of perimeter $`2`. -/
 theorem perimeter_union_of_disjoint_closure (hs : NullMeasurableSet s (μ.restrict Ω))
     (ht : NullMeasurableSet t (μ.restrict Ω)) (h : Disjoint (closure s) (closure t)) :
     perimeter μ Ω (s ∪ t) = perimeter μ Ω s + perimeter μ Ω t := by
@@ -309,9 +320,9 @@ end Haar
 
 /-! ### Lower semicontinuity -/
 
-/-- **Lower semicontinuity of the perimeter.** If the sets `s i` converge to `s₀` locally in
-measure in `Ω`, that is `μ ((s i ∆ s₀) ∩ K) → 0` for every compact `K ⊆ Ω`, then
-`P(s₀; Ω) ≤ liminf P(s i; Ω)`. -/
+/-- *Lower semicontinuity of the perimeter.* If the sets $`s(i)` converge to {lean}`s₀` locally in
+measure in {lean}`Ω`, that is $`\mu((s(i) \mathbin{\Delta} s_0) \cap K) \to 0` for every compact
+$`K \subseteq \Omega`, then $`P(s_0; \Omega) \le \liminf P(s(i); \Omega)`. -/
 theorem perimeter_le_liminf [OpensMeasurableSpace E] [IsLocallyFiniteMeasure μ] {ι : Type*}
     {l : Filter ι} {s : ι → Set E} {s₀ : Set E}
     (hs : ∀ᶠ i in l, NullMeasurableSet (s i) μ) (hs₀ : NullMeasurableSet s₀ μ)

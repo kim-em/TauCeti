@@ -8,21 +8,23 @@ module
 public import TauCeti.Analysis.Bochner.CharFun.Inversion
 public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 
+set_option doc.verso true
+
 /-!
 # Smoothness of characteristic-function inversion densities
 
 Polynomially weighted integrability of a characteristic function gives differentiability of
 its inversion density. This transfers Mathlib's Fourier differentiation theorem to the
-characteristic-function convention with kernel `exp (-i t x)`, rather than `exp (-2πi t x)`.
+characteristic-function convention with kernel $`\exp(-i(t, x))`, rather than $`\exp(-2\pi i t x)`.
 In particular, integrability at every natural weight gives a smooth density for a finite
 measure with integrable characteristic function.
 
-The proof uses `VectorFourier.contDiff_fourierIntegral` with the rescaled bilinear pairing,
+The proof uses {name}`VectorFourier.contDiff_fourierIntegral` with the rescaled bilinear pairing,
 so no regularity of the characteristic function itself is required.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, Vol. II, 2nd ed.,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, Vol. II, 2nd ed.,
   Wiley (1971), Section XV.3.
 -/
 
@@ -35,8 +37,8 @@ open scoped Real
 
 namespace MeasureTheory.Measure
 
-/-- If the characteristic function is integrable with polynomial weights through order `N`,
-its inversion density is `C^N`. Taking `N = ∞` gives smoothness. -/
+/-- If the characteristic function is integrable with polynomial weights through order {lean}`N`,
+its inversion density is $`C^N`. Taking $`N = \infty` gives smoothness. -/
 theorem contDiff_charFunDensity {μ : Measure ℝ} {N : ℕ∞}
     (h : ∀ n : ℕ, n ≤ N → Integrable (fun t : ℝ ↦ ‖t‖ ^ n * ‖charFun μ t‖)) :
     ContDiff ℝ N (charFunDensity μ) := by

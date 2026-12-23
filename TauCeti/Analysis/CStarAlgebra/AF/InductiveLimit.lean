@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.CStarAlgebra.AF.Basic
 public import TauCeti.Analysis.CStarAlgebra.InductiveLimit.Sequential
 import TauCeti.Topology.Algebra.NonUnitalStarAlgebra.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # AF algebras as inductive limits
@@ -21,12 +24,12 @@ stages.
 
 ## Main statements
 
-* `TauCeti.CStarInductiveLimit.isAF`: the C⋆-inductive limit of a sequential directed system of
+* {forward}`TauCeti.CStarInductiveLimit.isAF`: the C⋆-inductive limit of a sequential directed
+  system of finite-dimensional C⋆-algebras is AF.
+* {forward}`TauCeti.IsSeqColimitCocone.isAF`: a C⋆-algebra carrying a sequential colimit cocone of
   finite-dimensional C⋆-algebras is AF.
-* `TauCeti.IsSeqColimitCocone.isAF`: a C⋆-algebra carrying a sequential colimit cocone of
-  finite-dimensional C⋆-algebras is AF.
-* `TauCeti.isAF_iff_nonempty_starAlgEquiv_cStarInductiveLimit`: a C⋆-algebra is AF exactly when
-  it is ⋆-isomorphic to the C⋆-inductive limit of a sequence of finite-dimensional C⋆-algebras.
+* {forward}`TauCeti.isAF_iff_nonempty_starAlgEquiv_cStarInductiveLimit`: a C⋆-algebra is AF exactly
+  when it is ⋆-isomorphic to the C⋆-inductive limit of a sequence of finite-dimensional C⋆-algebras.
 -/
 
 public section

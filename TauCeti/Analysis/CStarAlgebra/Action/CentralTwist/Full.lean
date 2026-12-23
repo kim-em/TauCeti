@@ -10,64 +10,73 @@ public import Mathlib.Topology.Algebra.LinearMapCompletion
 public import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.FullSeminorm
 public import TauCeti.Analysis.CStarAlgebra.Completion
 import TauCeti.Analysis.Normed.Group.NearbyNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full twisted crossed product of a central multiplier cocycle
 
-Let `α` be a point-norm continuous action of a locally compact group `G : Type u` on a possibly
-nonunital C⋆-algebra `A : Type v`, let `ω` be a normalized continuous central multiplier cocycle of
-`α`, and let `μ` be a left Haar measure on `G`. The *full twisted crossed product*
-`A ⋊_(α, ω) G` is the completion of the cocycle-twisted convolution algebra on `C_c(G, A)`, with
-product `(f *_ω g)(s) = ∫ r, f(r) α_r(g(r⁻¹s)) ω(r, r⁻¹s) dμ(r)`, in the full C⋆-seminorm
-`‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖`, the supremum over twisted covariant pairs `(π, U)` on Hilbert spaces in
-the universe `max u v`. For `A = ℂ` with the trivial action and a scalar cocycle this is the
-twisted group C⋆-algebra `C*(G, ω)`.
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` in universe $`u` on
+a possibly nonunital C⋆-algebra $`A` in universe $`v`, let $`\omega` be a normalized continuous
+central multiplier cocycle of $`\alpha`, and let $`\mu` be a left Haar measure on $`G`. The _full
+twisted crossed product_ $`A \rtimes_{\alpha, \omega} G` is the completion of the cocycle-twisted
+convolution algebra on $`C_c(G, A)`, with product
+$`(f *_\omega g)(s) = \int f(r)\, \alpha_r(g(r^{-1}s))\, \omega(r, r^{-1}s)\, d\mu(r)`, in the full
+C⋆-seminorm $`\|f\|_u = \sup \|(\pi \rtimes U)(f)\|`, the supremum over twisted covariant pairs
+$`(\pi, U)` on Hilbert spaces in the universe $`\max(u, v)`. For $`A = \mathbb{C}` with the trivial
+action and a scalar cocycle this is the twisted group C⋆-algebra $`C^*(G, \omega)`.
 
 The convolution algebra already carries its L¹ norm, so the full seminorm lives on the type synonym
-`CentralCocycle.FullConvolutionAlgebra ω μ`. Since the full seminorm is a submultiplicative,
-star-invariant seminorm satisfying the C⋆-identity, the completion
-`CentralCocycle.FullCrossedProduct ω μ` is a nonunital C⋆-algebra. The canonical ⋆-homomorphism
-`FullCrossedProduct.of` from the convolution algebra has dense range and `‖of f‖ = ‖f‖ᵤ`. It is
-injective whenever `μ` is inner regular for compact sets on sets of finite measure
-(`μ.InnerRegularCompactLTTop`), because the full seminorm is then a norm.
+{forward}`TauCeti.CStarAction.CentralCocycle.FullConvolutionAlgebra` (applied to $`\omega` and
+$`\mu`). Since the full seminorm is a submultiplicative, star-invariant seminorm satisfying the
+C⋆-identity, the completion {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct` is a
+nonunital C⋆-algebra. The canonical ⋆-homomorphism
+{forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.of` from the convolution algebra has
+dense range and $`\|\operatorname{of}(f)\| = \|f\|_u`. It is injective whenever $`\mu` is inner
+regular for compact sets on sets of finite measure
+({name}`MeasureTheory.Measure.InnerRegularCompactLTTop`), because the full seminorm is then a norm.
 
-Every integrated form `π ⋊ U` of a twisted covariant pair, on a Hilbert space in any universe,
-extends uniquely to a ⋆-homomorphism `CentralCovariantPair.integratedFull` on the full twisted
-crossed product. The norm of `A ⋊_(α, ω) G` is the supremum of the norms of these extensions,
-`FullCrossedProduct.norm_le_iff`. No unit, separability or σ-finiteness is assumed.
+Every integrated form $`\pi \rtimes U` of a twisted covariant pair, on a Hilbert space in any
+universe, extends uniquely to a ⋆-homomorphism
+{forward}`TauCeti.CStarAction.CentralCovariantPair.integratedFull` on the full twisted crossed
+product. The norm of $`A \rtimes_{\alpha, \omega} G` is the supremum of the norms of these
+extensions, {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.norm_le_iff`. No unit,
+separability or σ-finiteness is assumed.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.CentralCocycle.FullConvolutionAlgebra`: the cocycle-twisted convolution
-  algebra with the full C⋆-seminorm.
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct`: the full twisted crossed product
-  `A ⋊_(α, ω) G`, a nonunital C⋆-algebra.
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.of`: the canonical ⋆-homomorphism from the
-  convolution algebra, with dense range.
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.lift`: extension of a ⋆-homomorphism
-  bounded by the full seminorm to the full twisted crossed product.
-* `TauCeti.CStarAction.CentralCovariantPair.integratedFull`: the extension of the integrated form of
-  a twisted covariant pair to the full twisted crossed product.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullConvolutionAlgebra`: the cocycle-twisted
+  convolution algebra with the full C⋆-seminorm.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct`: the full twisted crossed product
+  $`A \rtimes_{\alpha, \omega} G`, a nonunital C⋆-algebra.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.of`: the canonical ⋆-homomorphism
+  from the convolution algebra, with dense range.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.lift`: extension of a
+  ⋆-homomorphism bounded by the full seminorm to the full twisted crossed product.
+* {forward}`TauCeti.CStarAction.CentralCovariantPair.integratedFull`: the extension of the
+  integrated form of a twisted covariant pair to the full twisted crossed product.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.norm_of`: `‖of f‖ = ‖f‖ᵤ`.
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.of_injective`: given
-  `μ.InnerRegularCompactLTTop`, the canonical map is injective.
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.starAlgHom_ext`: ⋆-homomorphisms out of
-  the full twisted crossed product are determined on the convolution algebra.
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.norm_le_iff`: the norm of the full twisted
-  crossed product is the least bound for the integrated forms of twisted covariant pairs.
-* `TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.of_eq_of_iff`: two elements of the
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.norm_of`:
+  $`\|\operatorname{of}(f)\| = \|f\|_u`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.of_injective`: given
+  {name}`MeasureTheory.Measure.InnerRegularCompactLTTop`, the canonical map is injective.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.starAlgHom_ext`: ⋆-homomorphisms
+  out of the full twisted crossed product are determined on the convolution algebra.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.norm_le_iff`: the norm of the full
+  twisted crossed product is the least bound for the integrated forms of twisted covariant pairs.
+* {forward}`TauCeti.CStarAction.CentralCocycle.FullCrossedProduct.of_eq_of_iff`: two elements of the
   convolution algebra have the same image exactly when all their integrated forms agree.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C⋆-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2 (the universal norm and the full
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2 (the universal norm and the full
   crossed product in the untwisted case, whose construction in
-  `TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full` this file follows).
+  {module -checked}`TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full` this file follows).
 -/
 
 public section
@@ -86,10 +95,11 @@ variable {G : Type u} {A : Type v} [Group G] [TopologicalSpace G] [MeasurableSpa
 namespace CentralCocycle
 
 variable (ω μ) in
-/-- The cocycle-twisted convolution algebra `ω.ConvolutionAlgebra μ` on `C_c(G, A)`, with the full
-C⋆-seminorm `ConvolutionAlgebra.fullSeminorm ω μ` in place of the L¹ norm. Its completion is the
-full twisted crossed product `FullCrossedProduct ω μ`. Use `FullConvolutionAlgebra.toFull` and
-`FullConvolutionAlgebra.ofFull` to pass to and from `ω.ConvolutionAlgebra μ`. -/
+/-- The cocycle-twisted convolution algebra {lean}`ω.ConvolutionAlgebra μ` on $`C_c(G, A)`, with the
+full C⋆-seminorm {name}`ConvolutionAlgebra.fullSeminorm` of {lean}`ω` and {lean}`μ` in place of
+the L¹ norm. Its completion is the full twisted crossed product {forward}`FullCrossedProduct` of
+{lean}`ω` and {lean}`μ`. Use {forward}`FullConvolutionAlgebra.toFull` and
+{forward}`FullConvolutionAlgebra.ofFull` to pass to and from {lean}`ω.ConvolutionAlgebra μ`. -/
 @[expose] def FullConvolutionAlgebra : Type (max u v) :=
   ω.ConvolutionAlgebra μ
 
@@ -199,7 +209,7 @@ theorem ofFull_star (f : FullConvolutionAlgebra ω μ) : ofFull (star f) = star 
   (rfl)
 
 variable (ω μ) in
-/-- `FullConvolutionAlgebra.toFull` as an isomorphism of ⋆-algebras. -/
+/-- {name}`FullConvolutionAlgebra.toFull` as an isomorphism of ⋆-algebras. -/
 def toFullStarAlgEquiv : ω.ConvolutionAlgebra μ ≃⋆ₐ[ℂ] FullConvolutionAlgebra ω μ where
   __ := toFull
   map_mul' _ _ := (rfl)
@@ -270,11 +280,12 @@ variable [IsTopologicalGroup G] [LocallyCompactSpace G] [BorelSpace G] [μ.IsHaa
 namespace CentralCocycle
 
 variable (ω μ) in
-/-- The full twisted crossed product `A ⋊_(α, ω) G` of the C⋆-dynamical system `(A, G, α)` and the
-central multiplier cocycle `ω`: the completion of the cocycle-twisted convolution algebra in the
-full C⋆-seminorm. It is a nonunital C⋆-algebra, and the canonical map `FullCrossedProduct.of` from
-the twisted convolution algebra has dense range. For `A = ℂ` with the trivial action and a scalar
-cocycle it is the twisted group C⋆-algebra `C*(G, ω)`. -/
+/-- The full twisted crossed product $`A \rtimes_{(\alpha, \omega)} G` of the C⋆-dynamical system
+$`(A, G, \alpha)` and the central multiplier cocycle {lean}`ω`: the completion of the
+cocycle-twisted convolution algebra in the full C⋆-seminorm. It is a nonunital C⋆-algebra, and the
+canonical map {forward}`FullCrossedProduct.of` from the twisted convolution algebra has dense range.
+For $`A = \mathbb{C}` with the trivial action and a scalar cocycle it is the twisted group
+C⋆-algebra $`C\cdot(G, \omega)`. -/
 @[expose] def FullCrossedProduct : Type (max u v) :=
   Completion (FullConvolutionAlgebra ω μ)
 
@@ -294,20 +305,22 @@ product. -/
 def of : ω.ConvolutionAlgebra μ →⋆ₙₐ[ℂ] FullCrossedProduct ω μ :=
   (Completion.coeNonUnitalStarAlgHom ℂ).comp (toFullStarAlgEquiv ω μ).toNonUnitalStarAlgHom
 
-/-- The image of `f` under the completion map of `FullConvolutionAlgebra ω μ` is `of ω μ f`. -/
+/-- The image of {lean}`f` under the completion map of {lean}`FullConvolutionAlgebra ω μ` is
+{lean}`of ω μ f`. -/
 @[simp]
 theorem coe_toFull_eq_of (f : ω.ConvolutionAlgebra μ) :
     ((toFull f : Completion (FullConvolutionAlgebra ω μ)) : FullCrossedProduct ω μ) = of ω μ f :=
   (congrFun (Completion.coe_coeNonUnitalStarAlgHom ℂ) (toFull f)).symm
 
-/-- The norm of the image of `f` in the full twisted crossed product is its full seminorm `‖f‖ᵤ`. -/
+/-- The norm of the image of {lean}`f` in the full twisted crossed product is its full seminorm
+$`\|f\|_u`. -/
 @[simp]
 theorem norm_of (f : ω.ConvolutionAlgebra μ) :
     ‖of ω μ f‖ = ConvolutionAlgebra.fullSeminorm ω μ f := by
   rw [← coe_toFull_eq_of]
   exact Completion.norm_coe (toFull f)
 
-/-- The image of `f` in the full twisted crossed product has norm at most its L¹ norm. -/
+/-- The image of {lean}`f` in the full twisted crossed product has norm at most its L¹ norm. -/
 theorem norm_of_le (f : ω.ConvolutionAlgebra μ) : ‖of ω μ f‖ ≤ ‖f‖ :=
   (norm_of f).trans_le (ConvolutionAlgebra.fullSeminorm_le_norm f)
 
@@ -323,8 +336,8 @@ theorem denseRange_of : DenseRange (of ω μ) := by
     funext fun f ↦ (coe_toFull_eq_of f).symm]
   exact Completion.denseRange_coe.comp toFull.surjective.denseRange (Completion.continuous_coe _)
 
-/-- Compactly supported continuous functions `C_c(G, A)` map densely into
-`FullCrossedProduct ω μ`. -/
+/-- Compactly supported continuous functions $`C_c(G, A)` map densely into
+{lean}`FullCrossedProduct ω μ`. -/
 theorem denseRange_of_comp_toConv :
     DenseRange ((of ω μ) ∘ ConvolutionAlgebra.toConv) := by
   rw [DenseRange, (Function.RightInverse.surjective ConvolutionAlgebra.toConv_ofConv).range_comp]
@@ -337,8 +350,8 @@ theorem induction_on {p : FullCrossedProduct ω μ → Prop} (x : FullCrossedPro
     (hp : IsClosed {x | p x}) (ih : ∀ f, p (of ω μ f)) : p x :=
   Completion.induction_on (p := p) x hp fun f => coe_toFull_eq_of (ofFull f) ▸ ih (ofFull f)
 
-/-- If `μ` is inner regular for compact sets on sets of finite measure, the canonical map from the
-twisted convolution algebra into the full twisted crossed product is injective. -/
+/-- If {lean}`μ` is inner regular for compact sets on sets of finite measure, the canonical map from
+the twisted convolution algebra into the full twisted crossed product is injective. -/
 theorem of_injective [μ.InnerRegularCompactLTTop] : Function.Injective (of ω μ) :=
   (injective_iff_map_eq_zero (of ω μ)).2 fun f hf =>
     ConvolutionAlgebra.fullSeminorm_eq_zero_iff.1 (by rw [← norm_of, hf, norm_zero])
@@ -366,8 +379,8 @@ variable {D : Type*} [NonUnitalCStarAlgebra D]
   (hρ : ∀ f, ‖ρ f‖ ≤ ConvolutionAlgebra.fullSeminorm ω μ f)
 
 /-- Extend a ⋆-homomorphism bounded by the full seminorm to the full twisted crossed product.
-Its values on compactly supported coefficients are given by `lift_of`, and these determine
-it uniquely by `starAlgHom_ext`. -/
+Its values on compactly supported coefficients are given by {forward}`lift_of`, and these determine
+it uniquely by {name}`starAlgHom_ext`. -/
 def lift : FullCrossedProduct ω μ →⋆ₙₐ[ℂ] D :=
   (ρ.comp (toFullStarAlgEquiv ω μ).symm.toNonUnitalStarAlgHom).fromCompletion <|
     AddMonoidHomClass.continuous_of_bound _ 1 fun f => by simpa [norm_def] using hρ (ofFull f)
@@ -396,8 +409,8 @@ variable {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [CompleteSpace H] (P : CentralCovariantPair H α ω)
 
 variable (μ) in
-/-- The integrated form `π ⋊ U` of a twisted covariant pair on a Hilbert space in any universe,
-extended by continuity to a ⋆-homomorphism on the full twisted crossed product. -/
+/-- The integrated form $`\pi \rtimes U` of a twisted covariant pair on a Hilbert space in any
+universe, extended by continuity to a ⋆-homomorphism on the full twisted crossed product. -/
 def integratedFull : FullCrossedProduct ω μ →⋆ₙₐ[ℂ] (H →L[ℂ] H) :=
   lift (P.integratedStarAlgHom μ)
     (ConvolutionAlgebra.norm_integratedStarAlgHom_le_fullSeminorm P)
@@ -409,7 +422,7 @@ theorem integratedFull_of (f : ω.ConvolutionAlgebra μ) :
   lift_of _ _ f
 
 /-- The vector formula for the extended integrated form on the twisted convolution algebra:
-`(π ⋊ U)(f) ξ = ∫ π(f(s)) U_s ξ dμ(s)`. -/
+$`(\pi \rtimes U)(f)\,\xi = \int \pi(f(s))\, U_s\, \xi \, d\mu(s)`. -/
 theorem integratedFull_of_apply (f : ω.ConvolutionAlgebra μ) (ξ : H) :
     P.integratedFull μ (of ω μ f) ξ =
       ∫ s, P.pi (f.ofConv s) ((P.unitaryMap s : H →L[ℂ] H) ξ) ∂μ := by
@@ -425,7 +438,7 @@ end CentralCovariantPair
 namespace CentralCocycle.FullCrossedProduct
 
 /-- The norm of the full twisted crossed product is the least bound for the extended integrated
-forms of twisted covariant pairs on Hilbert spaces in the universe `max u v`. -/
+forms of twisted covariant pairs on Hilbert spaces in the universe $`\max(u, v)`. -/
 theorem norm_le_iff {x : FullCrossedProduct ω μ} {c : ℝ} :
     ‖x‖ ≤ c ↔
       ∀ (H : Type (max u v)) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -446,7 +459,7 @@ theorem norm_le_iff {x : FullCrossedProduct ω μ} {c : ℝ} :
 
 /-- Two elements of the twisted convolution algebra have the same image in the full twisted crossed
 product exactly when their integrated forms agree for every twisted covariant pair on a Hilbert
-space in the universe `max u v`. -/
+space in the universe $`\max(u, v)`. -/
 theorem of_eq_of_iff {f g : ω.ConvolutionAlgebra μ} :
     of ω μ f = of ω μ g ↔
       ∀ (H : Type (max u v)) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

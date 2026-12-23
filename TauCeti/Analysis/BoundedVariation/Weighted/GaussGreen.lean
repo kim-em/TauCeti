@@ -14,33 +14,37 @@ import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted Gauss–Green formula
 
-Let `W` be a `C¹` weight on a finite-dimensional real inner product space `E` of dimension
-`n ≥ 2`, with measure `μ = e^{−W} · volume`, and let `U` be a set of locally finite perimeter in
-an open set `Ω`, with reduced boundary `∂*U` and outer normal `ν_U`. For every `C¹` vector field
-`X` with compact support in `Ω`,
+Let $`W` be a $`C^1` weight on a finite-dimensional real inner product space $`E` of dimension
+$`n \ge 2`, with measure $`\mu = e^{-W} \cdot \operatorname{volume}`, and let $`U` be a set of
+locally finite perimeter in an open set $`\Omega`, with reduced boundary $`\partial\cdot U` and
+outer normal $`\nu_U`. For every $`C^1` vector field $`X` with compact support in $`\Omega`,
 
-`∫_U div_μ X dμ = ∫_{∂*U} ⟨X, ν_U⟩ e^{−W} dHⁿ⁻¹`,
+$`\int_U \operatorname{div}_\mu X \, d\mu = \int_{\partial^* U} \langle X, \nu_U \rangle e^{-W} \, d\mathcal{H}^{n-1}`,
 
-where `div_μ X = div X − ⟨∇W, X⟩` is the weighted divergence
-(`TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary`). This is the Euclidean
-Gauss–Green formula with surface measure
-(`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal`) applied to the
-field `e^{−W} X`, whose divergence is `e^{−W} div_μ X` (`TauCeti.trace_fderiv_exp_neg_smul`).
+where $`\operatorname{div}_\mu X = \operatorname{div} X - \langle \nabla W, X \rangle` is the
+weighted divergence ({forward}`TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary`).
+This is the Euclidean Gauss–Green formula with surface measure
+({name}`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal`) applied to
+the field $`e^{-W} X`, whose divergence is $`e^{-W} \operatorname{div}_\mu X`
+({name}`TauCeti.trace_fderiv_exp_neg_smul`).
 
-The same identity holds without compact support when `μ` is finite, `U` is Lebesgue measurable of
-finite weighted perimeter, `X` is bounded with bounded derivative and `DW X ∈ L¹(μ)`
-(`TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary_of_bounded`): the formula for
-the cut-off fields `χ(x / (k + 1)) X(x)` passes to the limit by dominated convergence, the
-boundary side being dominated by `‖X‖_∞ e^{−W}`, which is integrable on `∂*U` because its
-integral is the weighted perimeter.
+The same identity holds without compact support when $`\mu` is finite, $`U` is Lebesgue measurable
+of finite weighted perimeter, $`X` is bounded with bounded derivative and $`DW\, X \in L^1(\mu)`
+({forward}`TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary_of_bounded`): the formula
+for the cut-off fields $`\chi(x / (k + 1)) X(x)` passes to the limit by dominated convergence, the
+boundary side being dominated by $`\|X\|_{\infty} e^{-W}`, which is integrable on $`\partial\cdot U`
+because its integral is the weighted perimeter.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), equation (3.1).
 -/
 
@@ -57,9 +61,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {Ω : Opens E} {s : Set E}
 
-/-- **The weighted Gauss–Green formula.** For a `C¹` weight `W`, in dimension `n ≥ 2`, a set `s`
-of locally finite perimeter in `Ω` and a `C¹` vector field `X` with compact support in `Ω`,
-`∫_s div_μ X dμ = ∫_{∂*s} ⟨X, ν_s⟩ e^{−W} dHⁿ⁻¹`, where `div_μ X = div X − DW X`. -/
+/-- *The weighted Gauss–Green formula.* For a $`C^1` weight {lean}`W`, in dimension $`n \ge 2`, a
+set {lean}`s` of locally finite perimeter in {lean}`Ω` and a $`C^1` vector field {lean}`X` with
+compact support in {lean}`Ω`,
+$`\int_s \operatorname{div}_\mu X \, d\mu = \int_{\partial^* s} \langle X, \nu_s \rangle e^{-W} \, d\mathcal{H}^{n-1}`,
+where $`\operatorname{div}_\mu X = \operatorname{div} X - DW\, X`. -/
 theorem integral_weightedDivergence_eq_integral_reducedBoundary (hW : ContDiff ℝ 1 W)
     (hn : 2 ≤ finrank ℝ E) (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω volume)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -79,8 +85,8 @@ theorem integral_weightedDivergence_eq_integral_reducedBoundary (hW : ContDiff �
   congr 1 with x
   ring
 
-/-- The left side of the weighted Gauss–Green formula for the cut-off fields `g k • X` tends to
-the one for `X`, by dominated convergence. -/
+/-- The left side of the weighted Gauss–Green formula for the cut-off fields $`g k \cdot X` tends to
+the one for {lean}`X`, by dominated convergence. -/
 private theorem tendsto_integral_weightedDivergence_cutoff (hW : ContDiff ℝ 1 W)
     (hμ : Integrable fun x => Real.exp (-W x)) (hs : NullMeasurableSet s) {X : E → E}
     (hX : ContDiff ℝ 1 X) {C C' : ℝ} (hXC : ∀ x, ‖X x‖ ≤ C) (hXC' : ∀ x, ‖fderiv ℝ X x‖ ≤ C')
@@ -134,9 +140,10 @@ private theorem tendsto_integral_weightedDivergence_cutoff (hW : ContDiff ℝ 1 
       (fderiv ℝ W x (X x)))).mul_const (Real.exp (-W x) * s.indicator 1 x)
     simpa only [one_mul, add_zero, mul_assoc] using h
 
-/-- For a bounded continuous field `X`, the boundary integrand `⟨X, ν_s⟩ e^{−W}` of the weighted
-Gauss–Green formula is integrable on the reduced boundary of a set of finite weighted perimeter:
-it is dominated by `‖X‖_∞ e^{−W}`, whose integral there is a multiple of the weighted perimeter. -/
+/-- For a bounded continuous field {lean}`X`, the boundary integrand
+$`\langle X, \nu_s\rangle e^{-W}` of the weighted Gauss–Green formula is integrable on the reduced
+boundary of a set of finite weighted perimeter: it is dominated by $`\|X\|_{\infty} e^{-W}`, whose
+integral there is a multiple of the weighted perimeter. -/
 private theorem integrable_inner_outerNormal_mul_exp_neg (hW : ContDiff ℝ 1 W)
     (hn : 2 ≤ finrank ℝ E) (hs : NullMeasurableSet s (volume.restrict ((⊤ : Opens E) : Set E)))
     (hP : weightedPerimeter W ⊤ s ≠ ∞) {X : E → E} (hX : Continuous X) {C : ℝ}
@@ -156,11 +163,13 @@ private theorem integrable_inner_outerNormal_mul_exp_neg (hW : ContDiff ℝ 1 W)
   gcongr
   exact (norm_inner_le_norm _ _).trans (by rw [norm_outerNormal hx, mul_one]; exact hXC x)
 
-/-- **The weighted Gauss–Green formula for bounded fields.** For a `C¹` weight `W` whose measure
-`μ = e^{−W} · volume` is finite, in dimension `n ≥ 2`, a Lebesgue-measurable set `s` of finite
-weighted perimeter and a `C¹` vector field `X`, bounded with bounded derivative, with
-`DW X ∈ L¹(μ)`: `∫_s div_μ X dμ = ∫_{∂*s} ⟨X, ν_s⟩ e^{−W} dHⁿ⁻¹`, where `div_μ X = div X − DW X`.
-The field `X` need not have compact support. -/
+/-- *The weighted Gauss–Green formula for bounded fields.* For a $`C^1` weight {lean}`W` whose
+measure $`\mu = e^{-W} \cdot \operatorname{volume}` is finite, in dimension $`n \ge 2`, a
+Lebesgue-measurable set {lean}`s` of finite weighted perimeter and a $`C^1` vector field {lean}`X`,
+bounded with bounded derivative, with $`DW\, X \in L^1(\mu)`:
+$`\int_s \operatorname{div}_\mu X \, d\mu = \int_{\partial^* s} \langle X, \nu_s \rangle e^{-W} \, d\mathcal{H}^{n-1}`,
+where $`\operatorname{div}_\mu X = \operatorname{div} X - DW\, X`. The field {lean}`X` need not have
+compact support. -/
 theorem integral_weightedDivergence_eq_integral_reducedBoundary_of_bounded
     (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E) (hμ : Integrable fun x => Real.exp (-W x))
     (hs : NullMeasurableSet s) (hP : weightedPerimeter W ⊤ s ≠ ∞) {X : E → E}

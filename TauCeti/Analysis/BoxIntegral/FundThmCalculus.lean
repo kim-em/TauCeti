@@ -11,18 +11,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Analysis.BoxIntegral.Basic
 import Mathlib.Analysis.Normed.Module.Completion
 
+set_option doc.verso true
+
 /-!
 # The Henstock–Kurzweil fundamental theorem of calculus
 
-The `GP` integral agrees with the Henstock–Kurzweil integral on one-dimensional boxes.
-For a continuous function `f` with values in a real normed space (not necessarily complete) and
-derivative `f'` outside a countable exceptional set, the Henstock–Kurzweil integral of `f'` equals
-`f b - f a`. The derivative need not be Bochner integrable, and its values at the exceptions are
-arbitrary.
+The {name (full := BoxIntegral.IntegrationParams.GP)}`GP` integral agrees with the Henstock–Kurzweil
+integral on one-dimensional boxes. For a continuous function $`f` with values in a real normed space
+(not necessarily complete) and derivative $`f'` outside a countable exceptional set, the
+Henstock–Kurzweil integral of $`f'` equals $`f(b) - f(a)`. The derivative need not be Bochner
+integrable, and its values at the exceptions are arbitrary.
 
-The FTC is derived from Mathlib's `BoxIntegral.hasIntegral_GP_pderiv`, applied in the completion
-of the codomain, using the GP–Henstock equivalence in dimension one. Finite exceptional sets,
-such as break points of piecewise differentiable parametrizations, are a special case of the
+The FTC is derived from Mathlib's {name}`BoxIntegral.hasIntegral_GP_pderiv`, applied in the
+completion of the codomain, using the GP–Henstock equivalence in dimension one. Finite exceptional
+sets, such as break points of piecewise differentiable parametrizations, are a special case of the
 countable hypothesis.
 -/
 
@@ -45,7 +47,8 @@ theorem _root_.BoxIntegral.Box.distortion_of_unique {ι : Type*} [Fintype ι] [U
   simp only [nnDist_pi_def, Finset.univ_unique, Finset.sup_singleton]
   exact div_self hx
 
-/-- On a finite unique-coordinate box the `GP` distortion restriction imposes no extra condition. -/
+/-- On a finite unique-coordinate box the {name (full := BoxIntegral.IntegrationParams.GP)}`GP`
+distortion restriction imposes no extra condition. -/
 theorem hasIntegral_GP_iff_Henstock_of_unique {ι E F : Type*} [Fintype ι] [Unique ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {I : Box ι} {f : (ι → ℝ) → E} {vol : ι →ᵇᵃ E →L[ℝ] F} {y : F} :

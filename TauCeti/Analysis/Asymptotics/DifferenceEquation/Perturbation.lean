@@ -11,32 +11,37 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Analysis.SpecificLimits.ForcedIncrements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact solutions near approximate solutions of second-order difference equations
 
 Consider the difference equation
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = 0`
+  $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0`
 
-over a complete normed field, and an approximate solution `u` that vanishes nowhere, with
-residual `r k = u (k + 2) + f k * u (k + 1) + g k * u k`. Writing a solution as `v = x * u`, the
-increments of `x` satisfy
+over a complete normed field, and an approximate solution $`u` that vanishes nowhere, with residual
+$`r(k) = u(k + 2) + f(k) \cdot u(k + 1) + g(k) \cdot u(k)`. Writing a solution as $`v = x \cdot u`,
+the increments of $`x` satisfy
 
-  `(x (k + 2) - x (k + 1)) * u (k + 2) = g k * u k * (x (k + 1) - x k) - r k * x (k + 1)`.
+  $`(x(k + 2) - x(k + 1)) \cdot u(k + 2) = g(k) \cdot u(k) \cdot (x(k + 1) - x(k)) - r(k) \cdot x(k + 1)`.
 
-If `‖g k‖ ‖u k‖ ≤ q ‖u (k + 2)‖` and `‖r k‖ ≤ B φ k ‖u (k + 2)‖` with a summable weight `φ ≥ 0`,
-the increments are damped by `q` and forced by `B φ k ‖x (k + 1)‖`, so
-`TauCeti.norm_sub_le_mul_of_norm_sub_add_two_le` bounds them by `D φ k`. Then `x` converges, and
-dividing `v` by the limit gives an exact solution within `O(‖u k‖ ∑_{j ≥ k} φ j)` of `u`.
+If $`\|g k\| \|u k\| \le q \|u (k + 2)\|` and $`\|r k\| \le B \varphi k \|u (k + 2)\|` with a
+summable weight $`\varphi \ge 0`, the increments are damped by $`q` and forced by
+$`B \varphi k \|x (k + 1)\|`, so {name}`TauCeti.norm_sub_le_mul_of_norm_sub_add_two_le` bounds them
+by $`D \varphi k`. Then $`x` converges, and dividing $`v` by the limit gives an exact solution
+within $`O(\|u k\| \sum_{j \ge k} \varphi j)` of $`u`.
 
 ## Main results
 
-* `TauCeti.norm_div_sub_div_le_of_difference_eq_zero`: for a solution `v`, the increments of
-  `x = v / u` satisfy `‖x (k + 2) - x (k + 1)‖ ≤ q ‖x (k + 1) - x k‖ + B φ k ‖x (k + 1)‖`.
-* `TauCeti.exists_difference_solution_near_of_norm_residual_le`: given bounds `D` on the
-  increments and `M` on the quotient with `D ∑ φ < 1`, a solution `w` with
-  `‖w k - u k‖ ≤ D / (1 - D ∑ φ) ‖u k‖ ∑_{j ≥ k} φ j`.
+* {forward}`TauCeti.norm_div_sub_div_le_of_difference_eq_zero`: for a solution $`v`, the increments
+  of $`x = v / u` satisfy
+  $`\|x (k + 2) - x (k + 1)\| \le q \|x (k + 1) - x k\| + B \varphi k \|x (k + 1)\|`.
+* {forward}`TauCeti.exists_difference_solution_near_of_norm_residual_le`: given bounds $`D` on the
+  increments and $`M` on the quotient with $`D \sum \varphi < 1`, a solution $`w` with
+  $`\|w k - u k\| \le D / (1 - D \sum \varphi) \|u k\| \sum_{j \ge k} \varphi j`.
 -/
 
 public section
@@ -45,12 +50,12 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- **Increments of the quotient by an approximate solution.** For a solution `v` of the
-difference equation, the increments of `x = v / u` satisfy
-`‖x (k + 2) - x (k + 1)‖ ≤ q ‖x (k + 1) - x k‖ + B φ k ‖x (k + 1)‖` when
-`‖g k‖ ‖u k‖ ≤ q ‖u (k + 2)‖` and the residual `r k` of `u` is at most `B φ k ‖u (k + 2)‖`: the
-increments satisfy
-`(x (k + 2) - x (k + 1)) u (k + 2) = g k u k (x (k + 1) - x k) - r k x (k + 1)`. -/
+/-- *Increments of the quotient by an approximate solution.* For a solution {lean}`v` of the
+difference equation, the increments of $`x = v / u` satisfy
+$`\|x (k + 2) - x (k + 1)\| \le q \|x (k + 1) - x k\| + B \varphi k \|x (k + 1)\|` when
+$`\|g k\| \|u k\| \le q \|u (k + 2)\|` and the residual $`r k` of {lean}`u` is at most
+$`B \varphi k \|u (k + 2)\|`: the increments satisfy
+$`(x (k + 2) - x (k + 1)) u (k + 2) = g k u k (x (k + 1) - x k) - r k x (k + 1)`. -/
 theorem norm_div_sub_div_le_of_difference_eq_zero {f g u v : ℕ → 𝕜} {φ : ℕ → ℝ} {q B : ℝ}
     (hu : ∀ k, u k ≠ 0) (hv : ∀ k, v (k + 2) + f k * v (k + 1) + g k * v k = 0)
     (hgu : ∀ k, ‖g k‖ * ‖u k‖ ≤ q * ‖u (k + 2)‖)
@@ -76,15 +81,16 @@ theorem norm_div_sub_div_le_of_difference_eq_zero {f g u v : ℕ → 𝕜} {φ :
           (mul_le_mul_of_nonneg_right (hr k) (norm_nonneg _))
     _ = (q * ‖x (k + 1) - x k‖ + B * φ k * ‖x (k + 1)‖) * ‖u (k + 2)‖ := by ring
 
-/-- **An exact solution near an approximate solution.** Let `u` vanish nowhere, with
-`‖g k‖ ‖u k‖ ≤ q ‖u (k + 2)‖`, and let the residual of `u` be at most `B φ k ‖u (k + 2)‖`, where
-`φ ≥ 0` is summable. Let `D ≥ 0` and `M` satisfy `D ∑ φ < 1`, `1 + D ∑ φ ≤ M` and
-`(q D + B M) φ k ≤ D φ (k + 1)` for every `k`. Then the difference equation has a solution `w`
-with `‖w k - u k‖ ≤ D / (1 - D ∑ φ) ‖u k‖ ∑_{j ≥ k} φ j`.
+/-- *An exact solution near an approximate solution.* Let {lean}`u` vanish nowhere, with
+$`\|g k\| \|u k\| \le q \|u (k + 2)\|`, and let the residual of {lean}`u` be at most
+$`B \varphi k \|u (k + 2)\|`, where $`\varphi \ge 0` is summable. Let $`D \ge 0` and {lean}`M`
+satisfy $`D \sum \varphi < 1`, $`1 + D \sum \varphi \le M` and
+$`(q D + B M) \varphi k \le D \varphi (k + 1)` for every $`k`. Then the difference equation has a
+solution $`w` with $`\|w k - u k\| \le D / (1 - D \sum \varphi) \|u k\| \sum_{j \ge k} \varphi j`.
 
-The solution is a multiple of the one that agrees with `u` at `0` and `1`: the increments of its
-quotient by `u` are at most `D φ k`, and the quotient tends to a limit of norm at least
-`1 - D ∑ φ`. -/
+The solution is a multiple of the one that agrees with {lean}`u` at $`0` and $`1`: the increments of
+its quotient by {lean}`u` are at most $`D \varphi k`, and the quotient tends to a limit of norm at
+least $`1 - D \sum \varphi`. -/
 theorem exists_difference_solution_near_of_norm_residual_le [CompleteSpace 𝕜] {f g u : ℕ → 𝕜}
     {φ : ℕ → ℝ} {q B D M : ℝ} (hu : ∀ k, u k ≠ 0) (hgu : ∀ k, ‖g k‖ * ‖u k‖ ≤ q * ‖u (k + 2)‖)
     (hr : ∀ k, ‖u (k + 2) + f k * u (k + 1) + g k * u k‖ ≤ B * φ k * ‖u (k + 2)‖)

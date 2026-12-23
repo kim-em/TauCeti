@@ -14,44 +14,49 @@ import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Lagrange.Burmann
 import TauCeti.Topology.Algebra.Order.Group
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace's method on the real line
 
-Consider `I(x) = ∫_a^∞ e^{-x p(t)} q(t) dt` as `x → +∞`, where the phase `p` attains its infimum
-only at the endpoint `a`, and as `t → a+`
+Consider $`I(x) = \int_a^{\infty} e^{-x p(t)} q(t) dt` as $`x \to +\infty`, where the phase $`p`
+attains its infimum only at the endpoint $`a`, and as $`t \to a+`
 
-`p(t) - p(a) ∼ ∑ pₛ (t - a) ^ (s + μ)`,   `q(t) ∼ ∑ qₛ (t - a) ^ (s + λ - 1)`,
+$`p(t) - p(a) \sim \sum p_s (t - a)^{s + \mu}`,   $`q(t) \sim \sum q_s (t - a)^{s + \lambda - 1}`,
 
-with `μ > 0`, `p₀ > 0` and `Re λ > 0`, and with the expansion of `p` differentiable termwise. The
-substitution `v = p(t) - p(a)` turns `I` into a Laplace transform with amplitude
-`f(v) = q(t) / p′(t)`; this file shows that `f(v) ∼ ∑ bₛ v ^ ((s + λ - μ)/μ)` as `v → 0+`
-(DLMF 2.3.16), with the coefficients `bₛ` of `Asymptotics.laplaceCoeff`, and then Watson's lemma
-gives Laplace's method (DLMF 2.3.15):
+with $`\mu > 0`, $`p_0 > 0` and $`\operatorname{Re} \lambda > 0`, and with the expansion of $`p`
+differentiable termwise. The substitution $`v = p(t) - p(a)` turns $`I` into a Laplace transform
+with amplitude $`f(v) = q(t) / p'(t)`; this file shows that
+$`f(v) \sim \sum b_s v^{(s + \lambda - \mu)/\mu}` as $`v \to 0+` (DLMF 2.3.16), with the
+coefficients $`b_s` of {name}`Asymptotics.laplaceCoeff`, and then Watson's lemma gives Laplace's
+method (DLMF 2.3.15):
 
-`e^{x p(a)} I(x) ∼ ∑ Γ((s + λ)/μ) bₛ x ^ (-(s + λ)/μ)`   as `x → +∞`.
+$`e^{x p(a)} I(x) \sim \sum \Gamma((s + \lambda)/\mu) b_s x^{-(s + \lambda)/\mu}` as
+$`x \to +\infty`.
 
-The proof of 2.3.16 works with asymptotic power series in `u = t - a`. The functions
-`P̂(u) = (p(a + u) - p(a)) / u ^ μ`, `D̂(u) = p′(a + u) / u ^ (μ - 1)` and
-`Q̂(u) = q(a + u) / u ^ (λ - 1)` have the asymptotic power series `P = ∑ pₛ Xˢ`, `μ P + X P′` and
-`Q = ∑ qₛ Xˢ`. In the variable `w = v ^ (1/μ)` the equation `v = u ^ μ P̂(u)` reads
-`w = u P̂(u) ^ (1/μ)`, which inverts to an asymptotic power series `u ∼ U(w)` with
-`U = X P(U) ^ (-1/μ)`. Then `f(v) = v ^ ((λ - μ)/μ) K̂(u)` with
-`K̂ = P̂ ^ (-(λ - μ)/μ) Q̂ / D̂`, and the coefficients of the composite series are identified by
-`Asymptotics.coeff_subst_eq_laplaceCoeff`.
+The proof of 2.3.16 works with asymptotic power series in $`u = t - a`. The functions
+$`\hat{P}(u) = (p(a + u) - p(a)) / u^{\mu}`, $`\hat{D}(u) = p'(a + u) / u^{\mu - 1}` and
+$`\hat{Q}(u) = q(a + u) / u^{\lambda - 1}` have the asymptotic power series $`P = \sum p_s X^s`,
+$`\mu P + X P'` and $`Q = \sum q_s X^s`. In the variable $`w = v^{1/\mu}` the equation
+$`v = u^{\mu} \hat{P}(u)` reads $`w = u \hat{P}(u)^{1/\mu}`, which inverts to an asymptotic power
+series $`u \sim U(w)` with $`U = X P(U)^{-1/\mu}`. Then $`f(v) = v^{(\lambda - \mu)/\mu} \hat{K}(u)`
+with $`\hat{K} = \hat{P}^{-(\lambda - \mu)/\mu} \hat{Q} / \hat{D}`, and the coefficients of the
+composite series are identified by {name}`Asymptotics.coeff_subst_eq_laplaceCoeff`.
 
 ## Main results
 
-* `Asymptotics.hasAsymptoticExpansion_laplace_amplitude`: DLMF 2.3.16, the expansion of
-  `q(T(p(a) + v)) / p′(T(p(a) + v))` as `v → 0+`, where `T` is the inverse of `p` near `a`.
-* `Asymptotics.hasAsymptoticExpansion_laplace_method`: Laplace's method on the real line,
+* {forward}`Asymptotics.hasAsymptoticExpansion_laplace_amplitude`: DLMF 2.3.16, the expansion of
+  $`q(T(p(a) + v)) / p'(T(p(a) + v))` as $`v \to 0+`, where $`T` is the inverse of $`p` near $`a`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_laplace_method`: Laplace's method on the real line,
   DLMF 2.3.13–2.3.15.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.3(iii),
-  <https://dlmf.nist.gov/2.3#iii>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 3, §§7–8.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.3(iii),
+  {url}`https://dlmf.nist.gov/2.3#iii`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 3, §§7–8.
 -/
 
 public section
@@ -61,18 +66,19 @@ open scoped Topology
 
 namespace Asymptotics
 
-/-- The coercion `ℝ → ℂ` tends to `0` as `u → 0+`. -/
+/-- The coercion $`\mathbb{R} \to \mathbb{C}` tends to $`0` as $`u \to 0+`. -/
 private lemma tendsto_ofReal_nhdsGT_zero : Tendsto (fun u : ℝ => (u : ℂ)) (𝓝[>] 0) (𝓝 0) :=
   (Complex.continuous_ofReal.tendsto' 0 0 Complex.ofReal_zero).mono_left nhdsWithin_le_nhds
 
-/-- `exp (log x) = x` for real `x > 0`, in `ℂ`. -/
+/-- $`\exp(\log x) = x` for real $`x > 0`, in $`\mathbb{C}`. -/
 private lemma cexp_ofReal_log {x : ℝ} (hx : 0 < x) : Complex.exp (Real.log x : ℂ) = x := by
   rw [← Complex.ofReal_exp, Real.exp_log hx]
 
 /-- Near the endpoint, the phase of Laplace's method is continuous and increasing: if
-`p(t) - p(a) ∼ ∑ pₛ (t - a) ^ (s + μ)` and `p′(t) ∼ ∑ (s + μ) pₛ (t - a) ^ (s + μ - 1)` as
-`t → a+` with `p₀ > 0`, and `p′` is the derivative of `p` on `(a, a + ε)`, then there is
-`b ∈ (a, a + ε)` with `p` continuous on `[a, b]` and `p′ > 0` on `(a, b)`. -/
+$`p(t) - p(a) \sim \sum p_s (t - a)^{s + \mu}` and
+$`p'(t) \sim \sum (s + \mu) p_s (t - a)^{s + \mu - 1}` as $`t \to a+` with $`p_0 > 0`, and $`p'` is
+the derivative of {lean}`p` on $`(a, a + \varepsilon)`, then there is $`b \in (a, a + \varepsilon)`
+with {lean}`p` continuous on $`[a, b]` and $`p' > 0` on $`(a, b)`. -/
 private lemma exists_continuousOn_Icc_and_deriv_pos {p p' : ℝ → ℝ} {a ε μ : ℝ} {pc : ℕ → ℝ}
     (hε : 0 < ε) (hμ : 0 < μ) (hp0 : 0 < pc 0)
     (hp : ∀ N, (fun t => p t - p a - ∑ s ∈ range N, pc s * (t - a) ^ ((s : ℝ) + μ))
@@ -114,8 +120,9 @@ private lemma exists_continuousOn_Icc_and_deriv_pos {p p' : ℝ → ℝ} {a ε �
     exact (div_pos_iff_of_pos_right (Real.rpow_pos_of_pos (sub_pos.2 ht.1) _)).1 hu
 
 /-- The inverse change of variables of Laplace's method as an asymptotic power series. If
-`P̂(u) ∼ P` as `u → 0+` with `P(0) = p₀ > 0`, and `y(v) → 0+` solves `y(v) ^ μ P̂(y(v)) = v`, then
-`y(v)` is an asymptotic power series `U` in `w = v ^ (1/μ)`, where `U = X P(U) ^ (-1/μ)`. -/
+$`\hat{P}(u) \sim P` as $`u \to 0+` with $`P(0) = p_0 > 0`, and $`y(v) \to 0+` solves
+$`y(v)^{\mu} \hat{P}(y(v)) = v`, then $`y(v)` is an asymptotic power series $`U` in
+$`w = v^{1/\mu}`, where $`U = X P(U)^{-1/\mu}`. -/
 private lemma exists_hasAsymptoticExpansion_inverse {Pr y : ℝ → ℝ} {μ p₀ : ℝ} {P : ℂ⟦X⟧}
     (hμ : 0 < μ) (hp₀ : 0 < p₀) (hP : constantCoeff P = p₀)
     (hPr : HasAsymptoticExpansion (𝓝[>] 0) (fun n (u : ℝ) => (u : ℂ) ^ n) (fun n => coeff n P)
@@ -167,7 +174,8 @@ private lemma exists_hasAsymptoticExpansion_inverse {Pr y : ℝ → ℝ} {μ p�
       formalCpow_zero]
   rw [← hU, mul_assoc, ← subst_mul hS, hone, subst_one, mul_one]
 
-/-- For positive reals with `y ^ μ P = v`, `y ^ z = v ^ (z/μ) P ^ (-z/μ)` with principal powers. -/
+/-- For positive reals with $`y^{\mu} P = v`, $`y^z = v^{z/\mu} P^{-z/\mu}` with principal powers.
+-/
 private lemma cpow_eq_cpow_div_mul_cpow {y P v μ : ℝ} (hy : 0 < y) (hP : 0 < P) (hμ : μ ≠ 0)
     (hv : y ^ μ * P = v) (z : ℂ) :
     (y : ℂ) ^ z = (v : ℂ) ^ (z / μ) * (P : ℂ) ^ (-z / μ) := by
@@ -180,8 +188,8 @@ private lemma cpow_eq_cpow_div_mul_cpow {y P v μ : ℝ} (hy : 0 < y) (hP : 0 < 
   rw [hy', hv', mul_assoc, ← Complex.cpow_add _ _ hP0]
   simp [neg_div]
 
-/-- The scale of DLMF 2.3.16 in terms of `w = v ^ (1/μ)`:
-`v ^ ((s + λ - μ)/μ) = v ^ ((λ - μ)/μ) w ^ s` for `v > 0`. -/
+/-- The scale of DLMF 2.3.16 in terms of $`w = v^{1/\mu}`:
+$`v^{(s + \lambda - \mu)/\mu} = v^{(\lambda - \mu)/\mu} w^s` for $`v > 0`. -/
 private lemma cpow_add_div_eq_mul_pow {v μ : ℝ} (hv : 0 < v) (lam : ℂ) (s : ℕ) :
     (v : ℂ) ^ (((s : ℂ) + lam - μ) / μ) = (v : ℂ) ^ ((lam - μ) / μ) * ((v ^ μ⁻¹ : ℝ) : ℂ) ^ s := by
   have hv0 : (v : ℂ) ≠ 0 := by exact_mod_cast hv.ne'
@@ -190,9 +198,11 @@ private lemma cpow_add_div_eq_mul_pow {v μ : ℝ} (hv : 0 < v) (lam : ℂ) (s :
   push_cast
   ring
 
-/-- **DLMF 2.3.16 in the variable `u = t - a`.** Let `P̂(u) ∼ P`, `D̂(u) ∼ μ P + X P′` and
-`Q̂(u) ∼ Q` as `u → 0+`, with `P(0) = p₀ > 0`, and let `y(v) → 0+` solve `y(v) ^ μ P̂(y(v)) = v`.
-Then `y(v) ^ (λ - μ) Q̂(y(v)) / D̂(y(v)) ∼ ∑ bₛ v ^ ((s + λ - μ)/μ)` as `v → 0+`. -/
+/-- *DLMF 2.3.16 in the variable $`u = t - a`.* Let $`\hat{P}(u) \sim P`,
+$`\hat{D}(u) \sim \mu P + X P'` and $`\hat{Q}(u) \sim Q` as $`u \to 0+`, with $`P(0) = p_0 > 0`, and
+let $`y(v) \to 0+` solve $`y(v)^{\mu} \hat{P}(y(v)) = v`. Then
+$`y(v)^{\lambda - \mu} \hat{Q}(y(v)) / \hat{D}(y(v)) \sim \sum b_s v^{(s + \lambda - \mu)/\mu}` as
+$`v \to 0+`. -/
 private lemma hasAsymptoticExpansion_amplitude_of_inverse {Pr Dr y : ℝ → ℝ} {Qc : ℝ → ℂ}
     {μ p₀ : ℝ} {lam : ℂ} {P Q : ℂ⟦X⟧} (hμ : 0 < μ) (hp₀ : 0 < p₀) (hP : constantCoeff P = p₀)
     (hPr : HasAsymptoticExpansion (𝓝[>] 0) (fun n (u : ℝ) => (u : ℂ) ^ n) (fun n => coeff n P)
@@ -237,16 +247,17 @@ private lemma hasAsymptoticExpansion_amplitude_of_inverse {Pr Dr y : ℝ → ℝ
 
 variable {p p' : ℝ → ℝ} {q : ℝ → ℂ} {a ε μ : ℝ} {lam : ℂ} {pc : ℕ → ℝ} {qc : ℕ → ℂ}
 
-/-- **DLMF 2.3.16: the amplitude of Laplace's method in the variable `v = p(t) - p(a)`.** Let
-`μ > 0` and, as `t → a+` and for every `N`,
-* `p(t) - p(a) - ∑_{s<N} pₛ (t - a) ^ (s + μ) = O((t - a) ^ (N + μ))`, with `p₀ > 0`;
-* `p′(t) - ∑_{s<N} (s + μ) pₛ (t - a) ^ (s + μ - 1) = O((t - a) ^ (N + μ - 1))`, where `p′` is the
-  derivative of `p` on `(a, a + ε)`;
-* `q(t) - ∑_{s<N} qₛ (t - a) ^ (s + λ - 1) = O((t - a) ^ (N + Re λ - 1))`.
+/-- *DLMF 2.3.16: the amplitude of Laplace's method in the variable $`v = p(t) - p(a)`.* Let
+$`\mu > 0` and, as $`t \to a+` and for every {lean}`N`,
+* $`p(t) - p(a) - \sum_{s<N} p_s (t - a)^{s + \mu} = O((t - a)^{N + \mu})`, with $`p_0 > 0`;
+* $`p'(t) - \sum_{s<N} (s + \mu) p_s (t - a)^{s + \mu - 1} = O((t - a)^{N + \mu - 1})`, where $`p'`
+  is the derivative of {lean}`p` on $`(a, a + \varepsilon)`;
+* $`q(t) - \sum_{s<N} q_s (t - a)^{s + \lambda - 1} = O((t - a)^{N + \operatorname{Re} \lambda - 1})`.
 
-If `T` is the inverse of `p` on `[a, a + ε)`, then
-`q(T(p(a) + v)) / p′(T(p(a) + v)) ∼ ∑ bₛ v ^ ((s + λ - μ)/μ)` as `v → 0+`, where `bₛ` are the
-Laplace coefficients `Asymptotics.laplaceCoeff` for the branch `ℓ = log p₀`. -/
+If {lean}`T` is the inverse of {lean}`p` on $`[a, a + \varepsilon)`, then
+$`q(T(p(a) + v)) / p'(T(p(a) + v)) \sim \sum b_s v^{(s + \lambda - \mu)/\mu}` as $`v \to 0+`, where
+$`b_s` are the Laplace coefficients {name}`Asymptotics.laplaceCoeff` for the branch
+$`\mathcal{l} = \log p_0`. -/
 theorem hasAsymptoticExpansion_laplace_amplitude {T : ℝ → ℝ} (hε : 0 < ε) (hμ : 0 < μ)
     (hp0 : 0 < pc 0)
     (hp : ∀ N, (fun t => p t - p a - ∑ s ∈ range N, pc s * (t - a) ^ ((s : ℝ) + μ))
@@ -303,20 +314,22 @@ theorem hasAsymptoticExpansion_laplace_amplitude {T : ℝ → ℝ} (hε : 0 < ε
     Complex.cpow_ne_zero_iff.2 (.inl hy0)
   field_simp
 
-/-- **Laplace's method on the real line** (DLMF 2.3.13–2.3.15). Let `μ > 0` and `Re λ > 0`, and
-let `p : ℝ → ℝ`, `q : ℝ → ℂ` satisfy, as `t → a+` and for every `N`,
-* `p(t) - p(a) - ∑_{s<N} pₛ (t - a) ^ (s + μ) = O((t - a) ^ (N + μ))`, with `p₀ > 0`;
-* `p′(t) - ∑_{s<N} (s + μ) pₛ (t - a) ^ (s + μ - 1) = O((t - a) ^ (N + μ - 1))`, where `p′` is the
-  derivative of `p` on `(a, a + ε)`;
-* `q(t) - ∑_{s<N} qₛ (t - a) ^ (s + λ - 1) = O((t - a) ^ (N + Re λ - 1))`.
+/-- *Laplace's method on the real line* (DLMF 2.3.13–2.3.15). Let $`\mu > 0` and
+$`\operatorname{Re} \lambda > 0`, and let $`p : \mathbb{R} \to \mathbb{R}`,
+$`q : \mathbb{R} \to \mathbb{C}` satisfy, as $`t \to a+` and for every {lean}`N`,
+* $`p(t) - p(a) - \sum_{s<N} p_s (t - a)^{s + \mu} = O((t - a)^{N + \mu})`, with $`p_0 > 0`;
+* $`p'(t) - \sum_{s<N} (s + \mu) p_s (t - a)^{s + \mu - 1} = O((t - a)^{N + \mu - 1})`, where $`p'`
+  is the derivative of {lean}`p` on $`(a, a + \varepsilon)`;
+* $`q(t) - \sum_{s<N} q_s (t - a)^{s + \lambda - 1} = O((t - a)^{N + \operatorname{Re} \lambda - 1})`.
 
-Suppose also that for every `c > a` there is `η > 0` with `p(t) ≥ p(a) + η` for `t ≥ c`, that `p`
-is almost everywhere measurable on `(a, ∞)`, and that `t ↦ e^{-x₀ p(t)} q(t)` is integrable on
-`(a, ∞)`. Then, as `x → +∞`,
+Suppose also that for every $`c > a` there is $`\eta > 0` with $`p(t) \ge p(a) + \eta` for
+$`t \ge c`, that {lean}`p` is almost everywhere measurable on $`(a, \infty)`, and that
+$`t \mapsto e^{-x_0 p(t)} q(t)` is integrable on $`(a, \infty)`. Then, as $`x \to +\infty`,
 
-`e^{x p(a)} ∫_a^∞ e^{-x p(t)} q(t) dt ∼ ∑ Γ((s + λ)/μ) bₛ x ^ (-(s + λ)/μ)`,
+$`e^{x p(a)} \int_a^\infty e^{-x p(t)} q(t) \, dt \sim \sum \Gamma((s + \lambda)/\mu) b_s x^{-(s + \lambda)/\mu}`,
 
-where `bₛ` are the Laplace coefficients `Asymptotics.laplaceCoeff` for the branch `ℓ = log p₀`. -/
+where $`b_s` are the Laplace coefficients {name}`Asymptotics.laplaceCoeff` for the branch
+$`\mathcal{l} = \log p_0`. -/
 theorem hasAsymptoticExpansion_laplace_method {x₀ : ℝ} (hε : 0 < ε) (hμ : 0 < μ)
     (hlam : 0 < lam.re) (hp0 : 0 < pc 0)
     (hp : ∀ N, (fun t => p t - p a - ∑ s ∈ range N, pc s * (t - a) ^ ((s : ℝ) + μ))

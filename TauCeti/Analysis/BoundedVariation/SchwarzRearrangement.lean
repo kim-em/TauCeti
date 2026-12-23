@@ -14,6 +14,9 @@ import TauCeti.Analysis.BoundedVariation.Coarea
 import TauCeti.Analysis.BoundedVariation.Composition
 import TauCeti.Analysis.BoundedVariation.Isoperimetric.Basic
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz rearrangement decreases total variation
@@ -24,10 +27,11 @@ variation. The comparison includes infinite variation and does not require bound
 or regularity. In particular, Schwarz rearrangement of the positive part or absolute value
 preserves whole-space BV membership.
 
-The rearrangement is the canonical extended-nonnegative `TauCeti.schwarzRearrangement`,
-applied to `ENNReal.ofReal ∘ u`, and then made real-valued with `ENNReal.toReal`. Integrability
-ensures that the extended rearrangement is finite almost everywhere; its possibly infinite
-value at the origin therefore causes no ambiguity in the BV statement.
+The rearrangement is the canonical extended-nonnegative {name}`TauCeti.schwarzRearrangement`,
+applied to {forward_lean}`ENNReal.ofReal ∘ u`, and then made real-valued with
+{name}`ENNReal.toReal`. Integrability ensures that the extended rearrangement is finite almost
+everywhere; its possibly infinite value at the origin therefore causes no ambiguity in the BV
+statement.
 
 The level-set comparison uses the sharp Euclidean perimeter inequality and the exact
 perimeter of the ball with the same volume. Scalar coarea then integrates that comparison.
@@ -36,9 +40,9 @@ argument excluding singular concentration of its derivative.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*,
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_,
   Chapter 14 (symmetrization and the isoperimetric inequality).
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Chapter 3 (rearrangement inequalities).
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Chapter 3 (rearrangement inequalities).
 -/
 
 public noncomputable section
@@ -73,7 +77,7 @@ theorem _root_.MeasureTheory.NullMeasurableSet.perimeter_setOf_lt_schwarzRearran
 
 variable {u : E → ℝ}
 
-/-- **The BV Pólya–Szegő inequality.** The real-valued Schwarz rearrangement of the positive
+/-- *The BV Pólya–Szegő inequality.* The real-valued Schwarz rearrangement of the positive
 part of an integrable function has total variation at most that of the original function.
 Both sides are extended nonnegative numbers, so the assertion also permits infinite
 variation. For nonnegative functions this is their usual Schwarz rearrangement. -/
@@ -107,7 +111,7 @@ theorem totalVariationOn_toReal_schwarzRearrangement_le (hu : Integrable u volum
     have hs := nullMeasurableSet_lt (aemeasurable_const (b := ENNReal.ofReal t)) hf
     simpa only [hsource] using hs.perimeter_setOf_lt_schwarzRearrangement_le
 
-/-- **Pólya–Szegő for signed functions.** Rearranging the absolute value of an integrable
+/-- *Pólya–Szegő for signed functions.* Rearranging the absolute value of an integrable
 real-valued function does not increase its total variation. -/
 theorem totalVariationOn_toReal_schwarzRearrangement_norm_le (hu : Integrable u volume) :
     totalVariationOn volume ⊤

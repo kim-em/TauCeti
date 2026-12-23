@@ -10,42 +10,46 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import TauCeti.Analysis.Bochner.CharFun.PositiveDefinite
 public import TauCeti.Analysis.PositiveDefinite.FourierAtom
 public import TauCeti.Analysis.PositiveDefinite.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier-convention characteristic functions
 
 Mathlib's characteristic function of a measure is
-`t ↦ ∫ x, exp (⟪x, t⟫ * I) ∂μ`, while Bochner's theorem in `BochnerTheorem.lean` is stated in
-the `2π` convention `a ↦ ∫ q, exp (-2πi⟪a, q⟫) ∂μ`. This file records the conversion between these
-normalizations and transports continuity (`TauCeti.continuous_charFun_of_opensMeasurableSpace`)
-and positive definiteness from the characteristic-function API to the Fourier-convention
-transform of any measure.
+$`t \mapsto \int \exp(\langle x, t \rangle \cdot I) \, d\mu(x)`, while Bochner's theorem in
+{module -checked}`TauCeti.Analysis.Bochner.BochnerTheorem` is stated in the $`2\pi` convention
+$`a \mapsto \int \exp(-2\pi i \langle a, q \rangle) \, d\mu(q)`. This file records the conversion
+between these normalizations and transports continuity
+({name}`TauCeti.continuous_charFun_of_opensMeasurableSpace`) and positive definiteness from the
+characteristic-function API to the Fourier-convention transform of any measure.
 
-The file also bridges Mathlib's Fourier transform `𝓕` to the Fourier atom, and it carries the
-measure-uniqueness theorem — the uniqueness half of Bochner's theorem — consumed by
-`BochnerTheorem.lean`. The convention-free continuity of `𝓕` and `𝓕⁻` lives in
-`TauCeti.Analysis.Fourier.Continuous`.
+The file also bridges Mathlib's Fourier transform $`\mathcal{F}` to the Fourier atom, and it carries
+the measure-uniqueness theorem — the uniqueness half of Bochner's theorem — consumed by
+{module -checked}`TauCeti.Analysis.Bochner.BochnerTheorem`. The convention-free continuity of
+$`\mathcal{F}` and $`\mathcal{F}^-` lives in {module -checked}`TauCeti.Analysis.Fourier.Continuous`.
 
 ## Main declarations
 
-* `TauCeti.integral_fourierAtom_eq_charFun_neg_two_pi_smul`: the Fourier-convention integral is
-  `charFun μ ((-2π) • a)`.
-* `TauCeti.fourier_eq_integral_fourierAtom_mul`: the Fourier transform `𝓕 F` is the
-  integral of `F` against the Fourier atom.
-* `MeasureTheory.Measure.integral_fourierAtom_conv`: the Fourier-convention transform turns
+* {forward}`TauCeti.integral_fourierAtom_eq_charFun_neg_two_pi_smul`: the Fourier-convention
+  integral is $`\operatorname{charFun}(\mu, (-2\pi) \cdot a)`.
+* {forward}`TauCeti.fourier_eq_integral_fourierAtom_mul`: the Fourier transform $`\mathcal{F} F` is
+  the integral of $`F` against the Fourier atom.
+* {forward}`MeasureTheory.Measure.integral_fourierAtom_conv`: the Fourier-convention transform turns
   convolution of finite measures into multiplication.
-* `TauCeti.posSemidef_fourierConventionCharFun_sub`: the Fourier-convention
+* {forward}`TauCeti.posSemidef_fourierConventionCharFun_sub`: the Fourier-convention
   translation-invariant kernel of a measure is positive definite.
-* `TauCeti.posSemidef_charFun_neg_two_pi_smul_sub`: the same kernel written as
-  `charFun ν ((-2π) • (a - b))`.
-* `TauCeti.Measure.ext_of_forall_integral_fourierAtom_eq`: a finite measure is determined by its
-  Fourier-convention transform — the uniqueness half of Bochner's theorem.
+* {forward}`TauCeti.posSemidef_charFun_neg_two_pi_smul_sub`: the same kernel written as
+  $`\operatorname{charFun}(\nu, (-2\pi) \cdot (a - b))`.
+* {forward}`TauCeti.Measure.ext_of_forall_integral_fourierAtom_eq`: a finite measure is determined
+  by its Fourier-convention transform — the uniqueness half of Bochner's theorem.
 
 ## References
 
-* Mathlib's `MeasureTheory.charFun` and Fourier transform convention in
-  `Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic` and
-  `Mathlib.Analysis.Fourier.FourierTransform`.
+* Mathlib's {name}`MeasureTheory.charFun` and Fourier transform convention in
+  {module}`Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic` and
+  {module}`Mathlib.Analysis.Fourier.FourierTransform`.
 -/
 
 public section
@@ -59,7 +63,7 @@ variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
   [MeasurableSpace V] {μ : Measure V}
 
 /-- The Fourier-convention integral of a measure, written in exponential normal form,
-is Mathlib's characteristic function evaluated at `(-2π) • a`. -/
+is Mathlib's characteristic function evaluated at $`(-2\pi) \cdot a`. -/
 @[simp]
 theorem integral_exp_neg_two_pi_inner_eq_charFun_neg_two_pi_smul (a : V) :
     ∫ q, Complex.exp (-(2 * Real.pi * Complex.I * (inner ℝ q a : ℝ))) ∂μ =
@@ -70,18 +74,19 @@ theorem integral_exp_neg_two_pi_inner_eq_charFun_neg_two_pi_smul (a : V) :
   ring_nf
 
 /-- The Fourier-convention integral of a measure, written with the atom
-`exp (-2πi⟪a, q⟫)`, is Mathlib's characteristic function evaluated at `(-2π) • a`.
+$`\exp(-2\pi i \langle a, q \rangle)`, is Mathlib's characteristic function evaluated at
+$`(-2\pi) \cdot a`.
 
-Not a `@[simp]` lemma: `simp` already proves it — `fourierAtom_apply` and `neg_mul` rewrite
-the left-hand side into that of the simp lemma
-`integral_exp_neg_two_pi_inner_eq_charFun_neg_two_pi_smul`, which the simpNF linter reports
-as a duplicate if this statement is also tagged `@[simp]`. -/
+Not a {attr}`@[simp]` lemma: {tactic}`simp` already proves it — {name}`fourierAtom_apply` and
+{name}`neg_mul` rewrite the left-hand side into that of the simp lemma
+{name}`integral_exp_neg_two_pi_inner_eq_charFun_neg_two_pi_smul`, which the simpNF linter reports as
+a duplicate if this statement is also tagged {attr}`@[simp]`. -/
 theorem integral_fourierAtom_eq_charFun_neg_two_pi_smul (a : V) :
     ∫ q, fourierAtom a q ∂μ = MeasureTheory.charFun μ ((-2 * Real.pi) • a) := by
   simpa only [fourierAtom_apply, neg_mul] using
     integral_exp_neg_two_pi_inner_eq_charFun_neg_two_pi_smul (μ := μ) a
 
-/-- The scaling constant `-2π` of the Fourier convention is nonzero. -/
+/-- The scaling constant $`-2\pi` of the Fourier convention is nonzero. -/
 theorem neg_two_pi_ne_zero : (-2 * Real.pi) ≠ 0 :=
   mul_ne_zero (by norm_num) Real.pi_ne_zero
 
@@ -104,7 +109,7 @@ variable {W : Type*} [SeminormedAddCommGroup W] [InnerProductSpace ℝ W]
 
 /-- The Fourier-convention transform of a measure is positive definite for any additive
 group involution that is explicitly negation. This transports the positive-definiteness of
-`charFun μ` through the `-2π` additive rescaling. -/
+$`\operatorname{charFun}(\mu)` through the $`-2\pi` additive rescaling. -/
 theorem fourierConventionCharFun_isPositiveDefinite_of_star_eq_neg [StarAddMonoid W]
     (hstar : ∀ x : W, star x = -x) :
     IsPositiveDefinite (fun a : W => ∫ q, fourierAtom a q ∂ν) := by
@@ -116,7 +121,7 @@ theorem fourierConventionCharFun_isPositiveDefinite_of_star_eq_neg [StarAddMonoi
 
 /-- The translation-invariant kernel attached to the Fourier-convention transform of a
 measure is positive definite. This is the kernel form of
-`fourierConventionCharFun_isPositiveDefinite_of_star_eq_neg`, avoiding any explicit choice of
+{name}`fourierConventionCharFun_isPositiveDefinite_of_star_eq_neg`, avoiding any explicit choice of
 involution on the domain. -/
 theorem posSemidef_fourierConventionCharFun_sub :
     Matrix.PosSemidef fun a b : W => ∫ q, fourierAtom (a - b) q ∂ν := by
@@ -133,16 +138,17 @@ theorem posSemidef_fourierConventionCharFun_sub :
     simp [smul_sub]
   exact heq ▸ h
 
-/-- The rescaled characteristic function `v ↦ charFun ν ((-2π) • v)` of a measure has a
-positive-semidefinite subtraction kernel. This is `posSemidef_fourierConventionCharFun_sub`
-written through Mathlib's characteristic function. -/
+/-- The rescaled characteristic function $`v \mapsto \operatorname{charFun}(\nu, (-2\pi) \cdot v)`
+of a measure has a positive-semidefinite subtraction kernel. This is
+{name}`posSemidef_fourierConventionCharFun_sub` written through Mathlib's characteristic function.
+-/
 theorem posSemidef_charFun_neg_two_pi_smul_sub :
     Matrix.PosSemidef fun a b : W => MeasureTheory.charFun ν ((-2 * Real.pi) • (a - b)) := by
   simpa only [integral_fourierAtom_eq_charFun_neg_two_pi_smul] using
     posSemidef_fourierConventionCharFun_sub (ν := ν)
 
-/-- The Fourier-convention transform `a ↦ ∫ q, exp (-2πi⟪a, q⟫) ∂ν` of every measure is
-continuous. -/
+/-- The Fourier-convention transform $`a \mapsto \int \exp(-2\pi i \langle a, q \rangle) \, d\nu(q)`
+of every measure is continuous. -/
 theorem continuous_fourierConventionCharFun :
     Continuous fun a : W => ∫ q, fourierAtom a q ∂ν := by
   simp only [integral_fourierAtom_eq_charFun_neg_two_pi_smul]
@@ -154,7 +160,7 @@ variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   [MeasurableSpace W] [BorelSpace W] [SecondCountableTopology W]
 
 /-- The Fourier-convention transform of a convolution of finite measures is the product of their
-transforms. This is Mathlib's `charFun_conv`, transported through the `-2π` rescaling. -/
+transforms. This is Mathlib's {name}`charFun_conv`, transported through the $`-2\pi` rescaling. -/
 theorem _root_.MeasureTheory.Measure.integral_fourierAtom_conv (μ ν : Measure W)
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] (a : W) :
     ∫ q, fourierAtom a q ∂(μ ∗ ν) = (∫ q, fourierAtom a q ∂μ) * ∫ q, fourierAtom a q ∂ν := by
@@ -167,9 +173,9 @@ section Uniqueness
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [MeasurableSpace W]
   [BorelSpace W] [SecondCountableTopology W] [CompleteSpace W]
 
-/-- **Uniqueness half of Bochner's theorem.** Two finite Borel measures with the same
+/-- *Uniqueness half of Bochner's theorem.* Two finite Borel measures with the same
 Fourier-convention transform coincide; this is Mathlib's characteristic-function uniqueness
-theorem, transported through the `-2π` rescaling. Stated on any complete second-countable real
+theorem, transported through the $`-2\pi` rescaling. Stated on any complete second-countable real
 inner-product space; no finite-dimensionality is needed. -/
 theorem Measure.ext_of_forall_integral_fourierAtom_eq {μ ν : Measure W}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν]

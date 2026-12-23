@@ -7,37 +7,48 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Algebra
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The L¹ norm on the convolution algebra of a central cocycle
 
-Equip the convolution ⋆-algebra `ω.ConvolutionAlgebra μ` of a central multiplier cocycle with the
-seminorm `∫ s, ‖f s‖ ∂μ`. The cocycle does not enter the norm, so it is pulled back from the
-untwisted convolution algebra along the identity of `C_c(G, A)`,
-`ConvolutionAlgebra.untwistLinearEquiv`, which becomes a linear isometric equivalence.
+Equip the convolution ⋆-algebra
+{name (full := TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra)}`ConvolutionAlgebra`
+of a central multiplier cocycle $`\omega` with the seminorm $`\int \|f(s)\| \, d\mu(s)`. The
+cocycle does not enter the norm, so it is pulled back from the untwisted convolution algebra along
+the identity of $`C_c(G, A)`,
+{name (full := TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.untwistLinearEquiv)}`ConvolutionAlgebra.untwistLinearEquiv`,
+which becomes a linear isometric equivalence.
 
-Because the cocycle takes unitary values, the `L¹` estimate of `ω.convolution μ` makes the
+Because the cocycle takes unitary values, the $`L^1` estimate of the twisted convolution
+{name (full := TauCeti.CStarAction.CentralCocycle.convolution)}`convolution` makes the
 algebra a nonunital seminormed ring for a left-invariant measure, and the cocycle-twisted
-involution is an `L¹` isometry. If every nonempty open set has positive measure, as for Haar
+involution is an $`L^1` isometry. If every nonempty open set has positive measure, as for Haar
 measure, the seminorm is a norm. For the trivial cocycle the ⋆-isomorphism
-`ConvolutionAlgebra.oneStarAlgEquiv` with the untwisted algebra is isometric.
+{name (full := TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.oneStarAlgEquiv)}`ConvolutionAlgebra.oneStarAlgEquiv`
+with the untwisted algebra is isometric.
 
-The completion `UniformSpace.Completion (ω.ConvolutionAlgebra μ)` is the twisted `L¹` Banach
-⋆-algebra `L¹(G, A, α, ω)`; the instances of `TauCeti.Analysis.Normed.Ring.Completion`,
-`TauCeti.Topology.Algebra.UniformRing` and `TauCeti.Analysis.CStarAlgebra.Completion` make it a
-complete nonunital normed ring and ⋆-ring with isometric star.
+The completion of this algebra under {name}`UniformSpace.Completion` is the twisted $`L^1` Banach
+⋆-algebra $`L^1(G, A, \alpha, \omega)`; the instances of
+{module -checked}`TauCeti.Analysis.Normed.Ring.Completion`,
+{module -checked}`TauCeti.Topology.Algebra.UniformRing` and
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Completion` make it a complete nonunital normed
+ring and ⋆-ring with isometric star.
 
 ## Main statements
 
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.norm_eq_integral_norm`:
-  `‖f‖ = ∫ s, ‖f s‖ ∂μ`.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.untwistLinearIsometryEquiv`: the identity
-  of `C_c(G, A)` is an isometry onto the untwisted convolution algebra.
-* `TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.norm_star`: `‖f^{*_ω}‖₁ = ‖f‖₁`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.norm_eq_integral_norm`:
+  $`\|f\| = \int \|f(s)\| \, d\mu(s)`.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.untwistLinearIsometryEquiv`: the
+  identity of $`C_c(G, A)` is an isometry onto the untwisted convolution algebra.
+* {forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.norm_star`:
+  $`\|f^{*_\omega}\|_1 = \|f\|_1`.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
 -/
 
@@ -54,12 +65,12 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
   [MeasurableSpace G] [OpensMeasurableSpace G] {α : CStarAction G A} {ω : CentralCocycle α}
   {μ : Measure G} [IsFiniteMeasureOnCompacts μ]
 
-/-- The convolution algebra of a central cocycle carries the `L¹` seminorm of the untwisted
+/-- The convolution algebra of a central cocycle carries the $`L^1` seminorm of the untwisted
 convolution algebra, even for measures without full support. -/
 instance : SeminormedAddCommGroup (ω.ConvolutionAlgebra μ) :=
   .induced _ _ (untwistLinearEquiv ω μ)
 
-/-- The `L¹` seminorm is compatible with the complex scalar action. -/
+/-- The $`L^1` seminorm is compatible with the complex scalar action. -/
 instance : NormedSpace ℂ (ω.ConvolutionAlgebra μ) :=
   .induced ℂ _ _ (untwistLinearEquiv ω μ)
 
@@ -69,8 +80,8 @@ theorem norm_untwistLinearEquiv (f : ω.ConvolutionAlgebra μ) :
   (rfl)
 
 variable (ω μ) in
-/-- The identity of `C_c(G, A)`, as a linear isometric equivalence from the convolution algebra
-of `ω` onto the untwisted convolution algebra. -/
+/-- The identity of $`C_c(G, A)`, as a linear isometric equivalence from the convolution algebra
+of {lean}`ω` onto the untwisted convolution algebra. -/
 def untwistLinearIsometryEquiv : ω.ConvolutionAlgebra μ ≃ₗᵢ[ℂ] α.ConvolutionAlgebra μ where
   __ := untwistLinearEquiv ω μ
   norm_map' := norm_untwistLinearEquiv
@@ -95,7 +106,7 @@ section Multiplication
 
 variable [IsTopologicalGroup G] [MeasurableMul G] [μ.IsMulLeftInvariant]
 
-/-- Cocycle-twisted convolution is submultiplicative for the `L¹` seminorm. -/
+/-- Cocycle-twisted convolution is submultiplicative for the $`L^1` seminorm. -/
 instance : NonUnitalSeminormedRing (ω.ConvolutionAlgebra μ) where
   __ : SeminormedAddCommGroup (ω.ConvolutionAlgebra μ) := inferInstance
   __ : NonUnitalRing (ω.ConvolutionAlgebra μ) := inferInstance
@@ -109,7 +120,7 @@ section FullSupport
 
 variable [μ.IsOpenPosMeasure]
 
-/-- For a full-support measure the `L¹` seminorm separates elements of the convolution algebra.
+/-- For a full-support measure the $`L^1` seminorm separates elements of the convolution algebra.
 -/
 instance : NormedAddCommGroup (ω.ConvolutionAlgebra μ) :=
   .induced _ _ (untwistLinearEquiv ω μ) (untwistLinearEquiv ω μ).injective
@@ -127,7 +138,7 @@ section Star
 
 variable [IsTopologicalGroup G] [LocallyCompactSpace G] [BorelSpace G] [μ.IsMulLeftInvariant]
 
-/-- For a left-invariant measure the cocycle-twisted involution is an isometry for the `L¹`
+/-- For a left-invariant measure the cocycle-twisted involution is an isometry for the $`L^1`
 seminorm: the cocycle is unitary, and the modular weight is the density of the inverted measure.
 -/
 theorem norm_star (f : ω.ConvolutionAlgebra μ) : ‖star f‖ = ‖f‖ := by

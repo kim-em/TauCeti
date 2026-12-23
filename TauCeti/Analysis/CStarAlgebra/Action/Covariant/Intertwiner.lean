@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Nondegenerate
 
+set_option doc.verso true
+
 /-!
 # Recovering covariant pairs and their intertwiners from integrated forms
 
@@ -38,7 +40,7 @@ open sets, as in `dense_span_integratedOperator_iff`.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the formulas expressing a
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the formulas expressing a
 covariant pair through its integrated form and the resulting correspondence of intertwiners.
 -/
 

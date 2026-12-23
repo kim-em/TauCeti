@@ -8,38 +8,42 @@ module
 public import TauCeti.Analysis.Asymptotics.Gevrey.Sector
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.Complex.PhragmenLindelof.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Watson's lemma and the uniqueness of Gevrey asymptotic functions on wide sectors
 
-Let `k > 0`. A function holomorphic on a sector of opening exactly `π / k` at `x = 0` that satisfies
-a bound `‖f x‖ ≤ K exp (-A / |x| ^ k)` with `A > 0` on the whole sector vanishes
-(`TauCeti.watson_lemma`). Consequently, on a sector of opening larger than `π / k` at most one
-function is Gevrey asymptotic of order `1 / k` to a given series
-(`TauCeti.isGevreyAsymp_unique`): a Gevrey series of order `1 / k` determines its sum on such a
-sector. Sectors are the half-strips `TauCeti.logSector` in the coordinate `ζ`, `x = exp ζ`.
+Let $`k > 0`. A function holomorphic on a sector of opening exactly $`\pi / k` at $`x = 0` that
+satisfies a bound $`\|f x\| \le K \exp (-A / |x|^k)` with $`A > 0` on the whole sector vanishes
+({forward}`TauCeti.watson_lemma`). Consequently, on a sector of opening larger than $`\pi / k` at
+most one function is Gevrey asymptotic of order $`1 / k` to a given series
+({forward}`TauCeti.isGevreyAsymp_unique`): a Gevrey series of order $`1 / k` determines its sum on
+such a sector. Sectors are the half-strips {name}`TauCeti.logSector` in the coordinate $`\zeta`,
+$`x = \exp \zeta`.
 
-The variable `W = x ^ (-k)`, rotated so that the sector is symmetric about the positive real axis,
-maps the sector of opening `π / k` to the part `‖W‖ > ρ ^ (-k)` of the right half-plane and the
-bound to `K exp (-A ‖W‖)`. A holomorphic function with this bound on a half-plane vanishes there
-(`TauCeti.PhragmenLindelof.eqOn_zero_of_norm_le_mul_exp_neg_mul_norm`), and the identity theorem
-gives the whole sector. For uniqueness, the difference of two functions with the same expansion is
-exponentially flat of order `k` (`TauCeti.isGevreyAsymp_zero_iff`), so Watson's lemma applies on a
-proper subsector of opening `π / k`.
+The variable $`W = x^{-k}`, rotated so that the sector is symmetric about the positive real axis,
+maps the sector of opening $`\pi / k` to the part $`\|W\| > \rho^{-k}` of the right half-plane and
+the bound to $`K \exp (-A \|W\|)`. A holomorphic function with this bound on a half-plane vanishes
+there ({name}`TauCeti.PhragmenLindelof.eqOn_zero_of_norm_le_mul_exp_neg_mul_norm`), and the identity
+theorem gives the whole sector. For uniqueness, the difference of two functions with the same
+expansion is exponentially flat of order $`k` ({name}`TauCeti.isGevreyAsymp_zero_iff`), so Watson's
+lemma applies on a proper subsector of opening $`\pi / k`.
 
-Neither statement needs `k > 0` as a hypothesis. For `k ≤ 0` the sector of Watson's lemma is empty
-(in Lean `π / 0 = 0`), and a function Gevrey asymptotic of order `1 / k ≤ 0` to the zero series
-vanishes near `x = 0` in any sector.
+Neither statement needs $`k > 0` as a hypothesis. For $`k \le 0` the sector of Watson's lemma is
+empty (in Lean $`\pi / 0 = 0`), and a function Gevrey asymptotic of order $`1 / k \le 0` to the zero
+series vanishes near $`x = 0` in any sector.
 
 ## Main results
 
-* `TauCeti.watson_lemma`: Watson's lemma on a sector of opening `π / k`.
-* `TauCeti.isGevreyAsymp_unique`: uniqueness of the Gevrey asymptotic function on a sector of
-  opening larger than `π / k`.
+* {forward}`TauCeti.watson_lemma`: Watson's lemma on a sector of opening $`\pi / k`.
+* {forward}`TauCeti.isGevreyAsymp_unique`: uniqueness of the Gevrey asymptotic function on a sector
+  of opening larger than $`\pi / k`.
 
 ## References
 
-* M. Loday-Richaud, *Divergent Series, Summability and Resurgence II*, Lecture Notes in
+* M. Loday-Richaud, _Divergent Series, Summability and Resurgence II_, Lecture Notes in
   Mathematics 2154, Springer, 2016, Theorem 5.1.3 and Corollary 5.1.4, p. 136.
 -/
 
@@ -52,9 +56,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Watson's lemma.** A function holomorphic on a sector of opening exactly `π / k` with
-`‖f x‖ ≤ K exp (-A / |x| ^ k)`, `A > 0`, on the whole sector vanishes there (Loday-Richaud,
-Theorem 5.1.3). For `k ≤ 0` the sector is empty. -/
+/-- *Watson's lemma.* A function holomorphic on a sector of opening exactly $`\pi / k` with
+$`\|f x\| \le K \exp (-A / |x|^k)`, $`A > 0`, on the whole sector vanishes there (Loday-Richaud,
+Theorem 5.1.3). For $`k \le 0` the sector is empty. -/
 theorem watson_lemma {k θ ρ K A : ℝ} (hA : 0 < A) {f : ℂ → E}
     (hf : DifferentiableOn ℂ f (logSector θ (θ + π / k) ρ))
     (hb : ∀ ζ ∈ logSector θ (θ + π / k) ρ,
@@ -109,8 +113,9 @@ theorem watson_lemma {k θ ρ K A : ℝ} (hA : 0 < A) {f : ℂ → E}
       field_simp
     simpa only [Function.comp_apply, hΦ, Pi.zero_apply] using hzero hW
 
-/-- A function Gevrey asymptotic of order `s ≤ 0` to the zero series vanishes near `x = 0` on every
-ray of the sector: the bounds `C A^N (N!)^s |x|^N` tend to `0` as `N → ∞` for `|x| < 1 / A`. -/
+/-- A function Gevrey asymptotic of order $`s \le 0` to the zero series vanishes near $`x = 0` on
+every ray of the sector: the bounds $`C A^N (N!)^s |x|^N` tend to $`0` as $`N \to \infty` for
+$`|x| < 1 / A`. -/
 private theorem IsGevreyAsymp.exists_forall_lt_eq_zero {s α β ρ c : ℝ} (hs : s ≤ 0) {f : ℂ → E}
     (hρ : 0 < ρ) (hc : c ∈ Ioo α β) (h : IsGevreyAsymp s 0 f α β ρ) :
     ∃ T : ℝ, ∀ t : ℝ, t < T → f (t + c * I) = 0 := by
@@ -134,9 +139,9 @@ private theorem IsGevreyAsymp.exists_forall_lt_eq_zero {s α β ρ c : ℝ} (hs 
     _ ≤ C * A ^ N * 1 * Real.exp t ^ N := by gcongr
     _ = C * q ^ N := by rw [mul_one, mul_assoc, ← mul_pow]
 
-/-- **Watson uniqueness.** On a sector of opening larger than `π / k` a series has at most one
-Gevrey asymptotic function of order `1 / k` (Loday-Richaud, Corollary 5.1.4). The statement also
-holds for `k ≤ 0`, where `1 / k ≤ 0`. -/
+/-- *Watson uniqueness.* On a sector of opening larger than $`\pi / k` a series has at most one
+Gevrey asymptotic function of order $`1 / k` (Loday-Richaud, Corollary 5.1.4). The statement also
+holds for $`k \le 0`, where $`1 / k \le 0`. -/
 theorem isGevreyAsymp_unique {k α β ρ : ℝ} (hopen : π / k < β - α) (hρ : 0 < ρ) {a : ℕ → E}
     {f g : ℂ → E} (hf : IsGevreyAsymp (1 / k) a f α β ρ) (hg : IsGevreyAsymp (1 / k) a g α β ρ) :
     EqOn f g (logSector α β ρ) := by

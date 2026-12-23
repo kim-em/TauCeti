@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.Slicing.Basic
 import TauCeti.Analysis.BoundedVariation.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null-measurability of noninterval sections
 
-This file uses `TauCeti.aemeasurable_perimeter_lineSection` from
-`TauCeti.Analysis.BoundedVariation.Slicing.Basic` to prove that the family of noninterval
+This file uses {name}`TauCeti.aemeasurable_perimeter_lineSection` from
+{module}`TauCeti.Analysis.BoundedVariation.Slicing.Basic` to prove that the family of noninterval
 sections of a finite-volume null-measurable set is null-measurable. No finiteness assumption
 on the ambient perimeter is needed.
 
-In one dimension, finite-length sets with perimeter at most two are precisely intervals up to
-null sets, including the empty interval. Thus the family of sections which are not intervals
-up to null sets is null-measurable (`TauCeti.nullMeasurableSet_noninterval_lineSection`). This
-allows slicing-excess estimates to be applied to the entire family of noninterval sections,
-rather than just a supplied measurable subfamily.
+In one dimension, finite-length sets with perimeter at most two are precisely intervals up to null
+sets, including the empty interval. Thus the family of sections which are not intervals up to null
+sets is null-measurable ({forward}`TauCeti.nullMeasurableSet_noninterval_lineSection`). This allows
+slicing-excess estimates to be applied to the entire family of noninterval sections, rather than
+just a supplied measurable subfamily.
 -/
 
 public section

@@ -10,29 +10,32 @@ public import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Algebra.LinearRecurrence.VariableCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing solutions of second-order linear difference equations by their size
 
 Consider the difference equation
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = 0`
+  $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0`
 
 over a normed field, with arbitrary coefficients. The Casoratian
-`w n * v (n + 1) - w (n + 1) * v n` of two solutions is multiplied by `g n` at each step
-(`TauCeti.casoratian_add_one_of_difference_eq_zero`). Bounds on `‖g n‖` therefore control how two
-solutions of given sizes can compare: below a large solution, a relatively small solution is
-exponentially small; and two solutions that are both small compared with `‖g n‖` are
+$`w(n) \cdot v(n + 1) - w(n + 1) \cdot v(n)` of two solutions is multiplied by $`g(n)` at each step
+({name}`TauCeti.casoratian_add_one_of_difference_eq_zero`). Bounds on $`\|g n\|` therefore control
+how two solutions of given sizes can compare: below a large solution, a relatively small solution is
+exponentially small; and two solutions that are both small compared with $`\|g n\|` are
 proportional.
 
 ## Main results
 
-* `TauCeti.isBigO_div_pow_of_tendsto_div`: if `‖g n‖ ≤ γ` for large `n` and `w` is a solution
-  with `rⁿ = O(w n)` where `γ < r²`, then every solution `v` with `v / w → 0` satisfies
-  `v / w = O((γ / r²)ⁿ)`.
-* `TauCeti.exists_eventuallyEq_const_mul_of_isBigO_pow`: if `‖g n‖ ≥ γ` for large `n`, a solution
-  that is `O(rⁿ)` with `r ^ 2 < γ` is, for large `n`, a constant multiple of any eventually nonzero
-  solution of the same size.
+* {forward}`TauCeti.isBigO_div_pow_of_tendsto_div`: if $`\|g n\| \le \gamma` for large $`n` and $`w`
+  is a solution with $`r^n = O(w n)` where $`\gamma < r^2`, then every solution $`v` with
+  $`v / w \to 0` satisfies $`v / w = O((\gamma / r^2)^n)`.
+* {forward}`TauCeti.exists_eventuallyEq_const_mul_of_isBigO_pow`: if $`\|g n\| \ge \gamma` for large
+  $`n`, a solution that is $`O(r^n)` with $`r^2 < \gamma` is, for large $`n`, a constant multiple of
+  any eventually nonzero solution of the same size.
 -/
 
 public section
@@ -44,12 +47,13 @@ namespace TauCeti
 
 /-! ### Solutions that are small relative to a large solution -/
 
-/-- **Small solutions are exponentially small.** Let `‖g n‖ ≤ γ` for large `n`, and let `w` and
-`v` be solutions of `w (n + 2) + f n * w (n + 1) + g n * w n = 0` for large `n` with
-`rⁿ = O(w n)` and `γ < r ^ 2`. If `v n / w n → 0`, then `v n / w n = O((γ / r²)ⁿ)`.
+/-- *Small solutions are exponentially small.* Let $`\|g n\| \le \gamma` for large $`n`, and let
+{lean}`w` and {lean}`v` be solutions of $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for
+large $`n` with $`r^n = O(w n)` and $`\gamma < r^2`. If $`v n / w n \to 0`, then
+$`v n / w n = O((\gamma / r^2)^n)`.
 
-The Casoratian `w n * v (n + 1) - w (n + 1) * v n` is multiplied by `g n` at each step, so it is
-`O(γⁿ)`, and it is `w n * w (n + 1)` times the increment of `v / w`. -/
+The Casoratian $`w(n) \cdot v(n + 1) - w(n + 1) \cdot v(n)` is multiplied by $`g(n)` at each step,
+so it is $`O(\gamma^n)`, and it is $`w(n) \cdot w(n + 1)` times the increment of $`v / w`. -/
 theorem isBigO_div_pow_of_tendsto_div {𝕜 : Type*} [NormedField 𝕜] {f g w v : ℕ → 𝕜} {γ r : ℝ}
     (hγr : γ < r ^ 2) (hgγ : ∀ᶠ n in atTop, ‖g n‖ ≤ γ)
     (hw : ∀ᶠ n in atTop, w (n + 2) + f n * w (n + 1) + g n * w n = 0)
@@ -110,13 +114,14 @@ theorem isBigO_div_pow_of_tendsto_div {𝕜 : Type*} [NormedField 𝕜] {f g w v
 
 /-! ### Small solutions are proportional -/
 
-/-- **Small solutions are proportional.** Let `‖g n‖ ≥ γ` for large `n` and let `w₁` and `w` be
-solutions of `w (n + 2) + f n * w (n + 1) + g n * w n = 0` for large `n`, both `O(r ^ n)` with
-`r ^ 2 < γ`. If `w₁` is eventually nonzero, then `w` is eventually a constant multiple of `w₁`.
+/-- *Small solutions are proportional.* Let $`\|g n\| \ge \gamma` for large $`n` and let {lean}`w₁`
+and {lean}`w` be solutions of $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for large
+$`n`, both $`O(r^n)` with $`r^2 < \gamma`. If {lean}`w₁` is eventually nonzero, then {lean}`w` is
+eventually a constant multiple of {lean}`w₁`.
 
-The Casoratian `w₁ n * w (n + 1) - w₁ (n + 1) * w n` is multiplied by `g n` at each step, so it
-is either eventually zero or at least of the order `γ ^ n`; the bound `O((r ^ 2) ^ n)` excludes
-the second case. -/
+The Casoratian $`w_1(n) \cdot w(n + 1) - w_1(n + 1) \cdot w(n)` is multiplied by $`g(n)` at each
+step, so it is either eventually zero or at least of the order $`\gamma^n`; the bound $`O((r^2)^n)`
+excludes the second case. -/
 theorem exists_eventuallyEq_const_mul_of_isBigO_pow {𝕜 : Type*} [NormedField 𝕜]
     {f g w₁ w : ℕ → 𝕜} {r γ : ℝ}
     (hrγ : r ^ 2 < γ) (hgγ : ∀ᶠ n in atTop, γ ≤ ‖g n‖)

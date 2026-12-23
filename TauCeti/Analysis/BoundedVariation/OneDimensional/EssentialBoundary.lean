@@ -10,61 +10,75 @@ public import TauCeti.MeasureTheory.Covering.EssentialBoundary.Real
 import TauCeti.Analysis.BoundedVariation.Real
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perimeter on the line counts essential boundary points
 
-For a null-measurable set `s ⊆ ℝ` and an open set `Ω ⊆ ℝ`, the perimeter of `s` in `Ω` is the
-number of points of the essential boundary `∂ᵉs` lying in `Ω`:
+For a null-measurable set $`s \subseteq \mathbb{R}` and an open set $`\Omega \subseteq \mathbb{R}`,
+the perimeter of $`s` in $`\Omega` is the number of points of the essential boundary $`\partial^e s`
+lying in $`\Omega`:
 
-`P(s; Ω) = #(∂ᵉs ∩ Ω)`
+$`P(s; \Omega) = \#(\partial^e s \cap \Omega)`
 
-(`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter`), as an identity in `ℝ≥0∞`. In
-particular `P(s; Ω) ≤ #(frontier s ∩ Ω)` (`TauCeti.Real.perimeter_le_encard_frontier_inter`), and a
-set of finite perimeter in `Ω` has only finitely many essential boundary points there
-(`TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`), so a set of locally finite
-perimeter in `Ω` has a locally finite essential boundary in `Ω`. No finiteness of the perimeter is
-assumed.
+({forward}`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter`), as an identity in
+$`\mathbb{R}\ge0\infty`. In particular
+$`P(s; \Omega) \le \#(\operatorname{frontier}(s) \cap \Omega)`
+({forward}`TauCeti.Real.perimeter_le_encard_frontier_inter`), and a set of finite perimeter in
+$`\Omega` has only finitely many essential boundary points there
+({forward}`TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`), so a set of locally
+finite perimeter in $`\Omega` has a locally finite essential boundary in $`\Omega`. No finiteness of
+the perimeter is assumed.
 
 ## Proof
 
-Upper bound: an infinite `∂ᵉs ∩ Ω` is trivial. Otherwise every `x ∈ Ω` has a ball `B(x, ε) ⊆ Ω`
-meeting `∂ᵉs` at most in `x`. On each half of the ball, `s` is null or conull
-(`TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`), so in the ball `s` is
-almost everywhere `∅`, everything, or a half-line ending at `x`, and its perimeter there is `0`,
-or at most `1` (`TauCeti.Real.perimeter_Iio`, `TauCeti.Real.perimeter_Ioi`), and is `0` when
-`x ∉ ∂ᵉs`. Countable subadditivity of the perimeter over the cover of `Ω` by these balls
-(`TauCeti.totalVariationOn_iSup_le_tsum`) sums these bounds to `#(∂ᵉs ∩ Ω)`.
+Upper bound: an infinite $`\partial^e s \cap \Omega` is trivial. Otherwise every $`x \in \Omega` has
+a ball $`B(x, \varepsilon) \subseteq \Omega` meeting $`\partial^e s` at most in $`x`. On each half
+of the ball, $`s` is null or conull
+({name}`TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`), so in the ball $`s`
+is almost everywhere $`\emptyset`, everything, or a half-line ending at $`x`, and its perimeter
+there is $`0`, or at most $`1` ({name}`TauCeti.Real.perimeter_Iio`,
+{name}`TauCeti.Real.perimeter_Ioi`), and is $`0` when $`x \notin \partial^e s`. Countable
+subadditivity of the perimeter over the cover of $`\Omega` by these balls
+({name}`TauCeti.totalVariationOn_iSup_le_tsum`) sums these bounds to
+$`\#(\partial^e s \cap \Omega)`.
 
-Lower bound: at a point `x ∈ ∂ᵉs ∩ Ω`, both `s` and its complement fill a positive proportion of
-arbitrarily small balls around `x`
-(`TauCeti.exists_pos_frequently_ofReal_mul_measure_closedBall_le`), so such a ball inside `Ω`
-charges both `s` and its complement, which gives `1 ≤ P(s; Ω)`
-(`TauCeti.Real.one_le_perimeter_of_ordConnected`). For finitely many
-points of `∂ᵉs ∩ Ω`, split `Ω` into a small ball around one of them and the complement of its
-closure, and add the perimeters over these disjoint open sets
-(`TauCeti.totalVariationOn_sup_of_disjoint`).
+Lower bound: at a point $`x \in \partial^e s \cap \Omega`, both $`s` and its complement fill a
+positive proportion of arbitrarily small balls around $`x`
+({name}`TauCeti.exists_pos_frequently_ofReal_mul_measure_closedBall_le`), so such a ball inside
+$`\Omega` charges both $`s` and its complement, which gives $`1 \le P(s; \Omega)`
+({name}`TauCeti.Real.one_le_perimeter_of_ordConnected`). For finitely many points of
+$`\partial^e s \cap \Omega`, split $`\Omega` into a small ball around one of them and the complement
+of its closure, and add the perimeters over these disjoint open sets
+({name}`TauCeti.totalVariationOn_sup_of_disjoint`).
 
 ## Main results
 
-* `TauCeti.Real.perimeter_ball_le_one` and `TauCeti.Real.perimeter_ball_eq_zero`: the perimeter in a
-  ball meeting `∂ᵉs` at most in its centre, or not at all.
-* `TauCeti.Real.perimeter_le_encard_essentialBoundary_inter`: `P(s; Ω) ≤ #(∂ᵉs ∩ Ω)`.
-* `TauCeti.Real.perimeter_le_encard_frontier_inter`: `P(s; Ω) ≤ #(frontier s ∩ Ω)`.
-* `TauCeti.Real.one_le_perimeter_of_mem_essentialBoundary`: `1 ≤ P(s; Ω)` if `∂ᵉs` meets `Ω`.
-* `TauCeti.Real.card_le_perimeter_of_subset_essentialBoundary`: `#F ≤ P(s; Ω)` for a finite set
-  `F ⊆ ∂ᵉs ∩ Ω`.
-* `TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter`: `P(s; Ω) = #(∂ᵉs ∩ Ω)`.
-* `TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter_of_le`: `P(s; U) = #(∂ᵉs ∩ U)` for
-  an open `U ⊆ Ω` and `s` null-measurable only on `Ω`.
-* `TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`: finite perimeter in `Ω` gives
-  finitely many essential boundary points in `Ω`.
+* {forward}`TauCeti.Real.perimeter_ball_le_one` and {forward}`TauCeti.Real.perimeter_ball_eq_zero`:
+  the perimeter in a ball meeting $`\partial^e s` at most in its centre, or not at all.
+* {forward}`TauCeti.Real.perimeter_le_encard_essentialBoundary_inter`:
+  $`P(s; \Omega) \le \#(\partial^e s \cap \Omega)`.
+* {forward}`TauCeti.Real.perimeter_le_encard_frontier_inter`:
+  $`P(s; \Omega) \le \#(\operatorname{frontier}(s) \cap \Omega)`.
+* {forward}`TauCeti.Real.one_le_perimeter_of_mem_essentialBoundary`: $`1 \le P(s; \Omega)` if
+  $`\partial^e s` meets $`\Omega`.
+* {forward}`TauCeti.Real.card_le_perimeter_of_subset_essentialBoundary`: $`\#F \le P(s; \Omega)` for
+  a finite set $`F \subseteq \partial^e s \cap \Omega`.
+* {forward}`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter`:
+  $`P(s; \Omega) = \#(\partial^e s \cap \Omega)`.
+* {forward}`TauCeti.Real.perimeter_eq_encard_essentialBoundary_inter_of_le`:
+  $`P(s; U) = \#(\partial^e s \cap U)` for an open $`U \subseteq \Omega` and $`s` null-measurable
+  only on $`\Omega`.
+* {forward}`TauCeti.Real.finite_essentialBoundary_inter_of_perimeter_ne_top`: finite perimeter in
+  $`\Omega` gives finitely many essential boundary points in $`\Omega`.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.2 (sets of finite perimeter in one variable).
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011) (the one-dimensional characterization of sets of finite perimeter).
 -/
 
@@ -77,8 +91,9 @@ namespace TauCeti.Real
 
 variable {s : Set ℝ} {x : ℝ}
 
-/-- **No essential boundary in a ball, no perimeter.** If no point of `B(x, ε)` lies in the
-essential boundary of a null-measurable set `s ⊆ ℝ`, then `P(s; B(x, ε)) = 0`. -/
+/-- *No essential boundary in a ball, no perimeter.* If no point of $`B(x, \varepsilon)` lies in the
+essential boundary of a null-measurable set $`s \subseteq \mathbb{R}`, then
+$`P(s; B(x, \varepsilon)) = 0`. -/
 theorem perimeter_ball_eq_zero (hs : NullMeasurableSet s) {ε : ℝ}
     (h : ∀ y ∈ ball x ε, y ∉ essentialBoundary volume s) :
     perimeter volume ⟨ball x ε, isOpen_ball⟩ s = 0 := by
@@ -94,8 +109,8 @@ theorem perimeter_ball_eq_zero (hs : NullMeasurableSet s) {ε : ℝ}
     rw [Opens.coe_mk, ae_eq_univ, Measure.restrict_apply' measurableSet_Ioo, ← sdiff_eq_compl_inter]
     exact h0
 
-/-- On a ball, `s` has the perimeter of any set `t` that agrees with it almost everywhere off the
-centre. -/
+/-- On a ball, {lean}`s` has the perimeter of any set {lean}`t` that agrees with it almost
+everywhere off the centre. -/
 private theorem perimeter_ball_congr {ε : ℝ} {t : Set ℝ}
     (ht : ∀ᵐ y ∂(volume : Measure ℝ), y ∈ ball x ε → y ≠ x → (y ∈ s ↔ y ∈ t)) :
     perimeter volume ⟨ball x ε, isOpen_ball⟩ s = perimeter volume ⟨ball x ε, isOpen_ball⟩ t := by
@@ -106,10 +121,10 @@ private theorem perimeter_ball_congr {ε : ℝ} {t : Set ℝ}
   filter_upwards [ht, hne] with y hy hyx hyB
   exact hy hyB hyx
 
-/-- **At most the centre on the essential boundary, perimeter at most one.** If no point of
-`B(x, ε)` other than `x` lies in the essential boundary of a null-measurable set `s ⊆ ℝ`, then
-`P(s; B(x, ε)) ≤ 1`: on the ball, `s` is almost everywhere `∅`, everything, or a half-line ending
-at `x`. -/
+/-- *At most the centre on the essential boundary, perimeter at most one.* If no point of
+$`B(x, \varepsilon)` other than {lean}`x` lies in the essential boundary of a null-measurable set
+$`s \subseteq \mathbb{R}`, then $`P(s; B(x, \varepsilon)) \le 1`: on the ball, {lean}`s` is almost
+everywhere $`\emptyset`, everything, or a half-line ending at {lean}`x`. -/
 theorem perimeter_ball_le_one (hs : NullMeasurableSet s) {ε : ℝ}
     (h : ∀ y ∈ ball x ε, y ∈ essentialBoundary volume s → y = x) :
     perimeter volume ⟨ball x ε, isOpen_ball⟩ s ≤ 1 := by
@@ -152,9 +167,9 @@ theorem perimeter_ball_le_one (hs : NullMeasurableSet s) {ε : ℝ}
     · exact hL ⟨(hball.1 hyB).1, hlt⟩
     · exact hR ⟨hgt, (hball.1 hyB).2⟩
 
-/-- **The perimeter in a ball with at most its centre on the essential boundary.** If no point of
-`B(x, ε)` other than `x` lies in `∂ᵉs`, then `P(s; B(x, ε))` is at most `1` if `x ∈ ∂ᵉs` and is
-`0` otherwise. -/
+/-- *The perimeter in a ball with at most its centre on the essential boundary.* If no point of
+$`B(x, \varepsilon)` other than {lean}`x` lies in $`\partial^e s`, then $`P(s; B(x, \varepsilon))`
+is at most $`1` if $`x \in \partial^e s` and is $`0` otherwise. -/
 theorem perimeter_ball_le_indicator (hs : NullMeasurableSet s) {ε : ℝ}
     (h : ∀ y ∈ ball x ε, y ∈ essentialBoundary volume s → y = x) :
     perimeter volume ⟨ball x ε, isOpen_ball⟩ s ≤ (essentialBoundary volume s).indicator 1 x := by
@@ -163,9 +178,11 @@ theorem perimeter_ball_le_indicator (hs : NullMeasurableSet s) {ε : ℝ}
     exact perimeter_ball_le_one hs h
   · rw [indicator_of_notMem hx, perimeter_ball_eq_zero hs fun y hy hyb => hx (h y hy hyb ▸ hyb)]
 
-/-- **The perimeter on the line is at most the number of essential boundary points.** For a
-null-measurable set `s ⊆ ℝ` and an open set `Ω`, `P(s; Ω) ≤ #(∂ᵉs ∩ Ω)` in `ℝ≥0∞`. In particular a
-set whose essential boundary meets `Ω` in finitely many points has finite perimeter in `Ω`. -/
+/-- *The perimeter on the line is at most the number of essential boundary points.* For a
+null-measurable set $`s \subseteq \mathbb{R}` and an open set {lean}`Ω`,
+$`P(s; \Omega) \le \#(\partial^e s \cap \Omega)` in $`\mathbb{R}\ge0\infty`. In particular a set
+whose essential boundary meets {lean}`Ω` in finitely many points has finite perimeter in {lean}`Ω`.
+-/
 theorem perimeter_le_encard_essentialBoundary_inter (hs : NullMeasurableSet s) (Ω : Opens ℝ) :
     perimeter volume Ω s ≤ (essentialBoundary volume s ∩ Ω).encard := by
   set B := essentialBoundary volume s
@@ -202,15 +219,17 @@ theorem perimeter_le_encard_essentialBoundary_inter (hs : NullMeasurableSet s) (
     _ ≤ (B ∩ Ω).encard := by
         exact_mod_cast encard_preimage_val_le_encard_right _ _
 
-/-- **The perimeter on the line is at most the number of frontier points.** For a null-measurable
-set `s ⊆ ℝ` and an open set `Ω`, `P(s; Ω) ≤ #(frontier s ∩ Ω)` in `ℝ≥0∞`. -/
+/-- *The perimeter on the line is at most the number of frontier points.* For a null-measurable set
+$`s \subseteq \mathbb{R}` and an open set {lean}`Ω`,
+$`P(s; \Omega) \le \#(\operatorname{frontier}(s) \cap \Omega)` in $`\mathbb{R}\ge0\infty`. -/
 theorem perimeter_le_encard_frontier_inter (hs : NullMeasurableSet s) (Ω : Opens ℝ) :
     perimeter volume Ω s ≤ (frontier s ∩ Ω).encard :=
   (perimeter_le_encard_essentialBoundary_inter hs Ω).trans <| by
     exact_mod_cast encard_le_encard (inter_subset_inter_left _ essentialBoundary_subset_frontier)
 
-/-- **An essential boundary point carries perimeter at least one.** If a point `x` of the essential
-boundary of a null-measurable set `s ⊆ ℝ` lies in the open set `Ω`, then `1 ≤ P(s; Ω)`. -/
+/-- *An essential boundary point carries perimeter at least one.* If a point {lean}`x` of the
+essential boundary of a null-measurable set $`s \subseteq \mathbb{R}` lies in the open set
+{lean}`Ω`, then $`1 \le P(s; \Omega)`. -/
 theorem one_le_perimeter_of_mem_essentialBoundary (hs : NullMeasurableSet s) {Ω : Opens ℝ}
     (hx : x ∈ essentialBoundary volume s) (hxΩ : x ∈ Ω) : 1 ≤ perimeter volume Ω s := by
   obtain ⟨ε, hε, hεΩ⟩ := Metric.isOpen_iff.1 Ω.isOpen x hxΩ
@@ -228,9 +247,9 @@ theorem one_le_perimeter_of_mem_essentialBoundary (hs : NullMeasurableSet s) {Ω
   · have hsub : closedBall x r \ s ⊆ sᶜ ∩ V := fun y hy => ⟨hy.2, hrB hy.1⟩
     exact (hpos.trans_le (h₂.trans (measure_mono hsub))).ne'
 
-/-- **Every finite set of essential boundary points is counted by the perimeter.** If a finite set
-`F` of points of the essential boundary of a null-measurable `s ⊆ ℝ` lies in the open set `Ω`, then
-`#F ≤ P(s; Ω)`. -/
+/-- *Every finite set of essential boundary points is counted by the perimeter.* If a finite set
+{lean}`F` of points of the essential boundary of a null-measurable $`s \subseteq \mathbb{R}` lies in
+the open set {lean}`Ω`, then $`\#F \le P(s; \Omega)`. -/
 theorem card_le_perimeter_of_subset_essentialBoundary (hs : NullMeasurableSet s) (F : Finset ℝ)
     {Ω : Opens ℝ} (hF : (F : Set ℝ) ⊆ essentialBoundary volume s ∩ Ω) :
     (F.card : ℝ≥0∞) ≤ perimeter volume Ω s := by
@@ -268,8 +287,9 @@ theorem card_le_perimeter_of_subset_essentialBoundary (hs : NullMeasurableSet s)
           exact (totalVariationOn_sup_of_disjoint hu hdisj).symm
       _ ≤ perimeter volume Ω s := perimeter_mono (sup_le inf_le_left inf_le_left)
 
-/-- **The perimeter on the line counts essential boundary points.** For a null-measurable set
-`s ⊆ ℝ` and an open set `Ω`, `P(s; Ω) = #(∂ᵉs ∩ Ω)` in `ℝ≥0∞`. -/
+/-- *The perimeter on the line counts essential boundary points.* For a null-measurable set
+$`s \subseteq \mathbb{R}` and an open set {lean}`Ω`, $`P(s; \Omega) = \#(\partial^e s \cap \Omega)`
+in $`\mathbb{R}\ge0\infty`. -/
 theorem perimeter_eq_encard_essentialBoundary_inter (hs : NullMeasurableSet s) (Ω : Opens ℝ) :
     perimeter volume Ω s = (essentialBoundary volume s ∩ Ω).encard := by
   refine le_antisymm (perimeter_le_encard_essentialBoundary_inter hs Ω) ?_
@@ -284,9 +304,9 @@ theorem perimeter_eq_encard_essentialBoundary_inter (hs : NullMeasurableSet s) (
           exact ENNReal.ofReal_le_ofReal (Nat.le_ceil _)
       _ ≤ perimeter volume Ω s := hcard ▸ card_le_perimeter_of_subset_essentialBoundary hs F hF
 
-/-- **The perimeter on the line counts essential boundary points, measurability on `Ω` only.**
-For `s ⊆ ℝ` null-measurable on the open set `Ω` and an open set `U ⊆ Ω`,
-`P(s; U) = #(∂ᵉs ∩ U)` in `ℝ≥0∞`. -/
+/-- *The perimeter on the line counts essential boundary points, measurability on {lean}`Ω` only.*
+For $`s \subseteq \mathbb{R}` null-measurable on the open set {lean}`Ω` and an open set
+$`U \subseteq \Omega`, $`P(s; U) = \#(\partial^e s \cap U)` in $`\mathbb{R}\ge0\infty`. -/
 theorem perimeter_eq_encard_essentialBoundary_inter_of_le {Ω : Opens ℝ}
     (hs : NullMeasurableSet s (volume.restrict Ω)) {U : Opens ℝ} (hU : U ≤ Ω) :
     perimeter volume U s = (essentialBoundary volume s ∩ U).encard := by
@@ -300,9 +320,9 @@ theorem perimeter_eq_encard_essentialBoundary_inter_of_le {Ω : Opens ℝ}
   exact and_congr_left fun hy ↦
     mem_essentialBoundary_inter_iff_of_mem_nhds (Ω.isOpen.mem_nhds (hUΩ hy))
 
-/-- **Finite perimeter on the line, finitely many essential boundary points.** If a
-null-measurable `s ⊆ ℝ` has finite perimeter in the open set `Ω`, then only finitely many points
-of `∂ᵉs` lie in `Ω`. -/
+/-- *Finite perimeter on the line, finitely many essential boundary points.* If a null-measurable
+$`s \subseteq \mathbb{R}` has finite perimeter in the open set {lean}`Ω`, then only finitely many
+points of $`\partial^e s` lie in {lean}`Ω`. -/
 theorem finite_essentialBoundary_inter_of_perimeter_ne_top (hs : NullMeasurableSet s)
     {Ω : Opens ℝ} (h : perimeter volume Ω s ≠ ∞) :
     (essentialBoundary volume s ∩ Ω).Finite := by

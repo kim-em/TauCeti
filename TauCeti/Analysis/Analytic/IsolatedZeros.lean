@@ -10,35 +10,39 @@ public import Mathlib.Analysis.Analytic.Basic
 -- Proof-only: the codiscreteness of the zero set comes from Mathlib's identity principle
 -- `AnalyticOnNhd.eqOn_zero_or_eventually_ne_zero_of_preconnected`.
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero set of an analytic function
 
-An analytic function that does not vanish identically has isolated zeros, and this file records
-what that gives near a point and on a compact set: it has no zeros in a punctured neighbourhood of
-any point, and only finitely many zeros lie in a compact set. It is the fact any zero
-count rests on, and it mentions neither the analytic order nor any particular field, so it lives
-apart from both the order calculus of `TauCeti.Analysis.Analytic.Order` and the complex-specific
-estimates of `TauCeti.Analysis.Complex.IsolatedZero`. The name follows Mathlib's own
-`Mathlib.Analysis.Analytic.IsolatedZeros`, where the identity principle and the codiscreteness of
-the zero set live.
+An analytic function that does not vanish identically has isolated zeros, and this file records what
+that gives near a point and on a compact set: it has no zeros in a punctured neighbourhood of any
+point, and only finitely many zeros lie in a compact set. It is the fact any zero count rests on,
+and it mentions neither the analytic order nor any particular field, so it lives apart from both the
+order calculus of {module -checked}`TauCeti.Analysis.Analytic.Order` and the complex-specific
+estimates of {module -checked}`TauCeti.Analysis.Complex.IsolatedZero`. The name follows Mathlib's
+own {module}`Mathlib.Analysis.Analytic.IsolatedZeros`, where the identity principle and the
+codiscreteness of the zero set live.
 
 ## Main declarations
 
-* `AnalyticOnNhd.eventually_ne_zero_nhdsNE_of_preconnected`: an analytic function somewhere
+* {forward}`AnalyticOnNhd.eventually_ne_zero_nhdsNE_of_preconnected`: an analytic function somewhere
   nonzero on a preconnected set has no zeros in a punctured neighbourhood of any point of it.
-* `TauCeti.eventually_nhdsNE_forall_mem_finset_ne`: finitely many pairs of functions analytic
-  at a point, no pair agreeing near it, all take different values in a punctured neighbourhood.
-* `AnalyticOnNhd.finite_setOf_mem_and_eq_zero_of_isCompact`: an analytic function somewhere
+* {forward}`TauCeti.eventually_nhdsNE_forall_mem_finset_ne`: finitely many pairs of functions
+  analytic at a point, no pair agreeing near it, all take different values in a punctured
+  neighbourhood.
+* {forward}`AnalyticOnNhd.finite_setOf_mem_and_eq_zero_of_isCompact`: an analytic function somewhere
   nonzero on a preconnected set has finitely many zeros in any compact subset of it.
-* `AnalyticOnNhd.tendsto_norm_cofinite_atTop_of_injective_of_eq_zero`: over a proper preconnected
-  field, the zeros of an analytic function on the whole field that is not identically zero,
-  listed by an injective family, escape to infinity along the cofinite filter.
+* {forward}`AnalyticOnNhd.tendsto_norm_cofinite_atTop_of_injective_of_eq_zero`: over a proper
+  preconnected field, the zeros of an analytic function on the whole field that is not identically
+  zero, listed by an injective family, escape to infinity along the cofinite filter.
 
 ## References
 
-* The AINTLIB `LeanModularForms` valence-formula development
-  (`ForMathlib/ValenceFormula/PVChain/ResidueSideInfra.lean`), whose modular-form-specific
+* The AINTLIB LeanModularForms valence-formula development
+  (the file ForMathlib/ValenceFormula/PVChain/ResidueSideInfra.lean), whose modular-form-specific
   finiteness this generalises.
 -/
 
@@ -47,9 +51,10 @@ public section
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 open scoped Topology in
-/-- **An analytic function somewhere nonzero has isolated zeros.** If `g` is analytic on a
-neighbourhood of a preconnected set `U` and nonzero at some point of `U`, then near every point `z`
-of `U`, `g` vanishes nowhere except possibly at `z` itself. -/
+/-- *An analytic function somewhere nonzero has isolated zeros.* If {lean}`g` is analytic on a
+neighbourhood of a preconnected set {lean}`U` and nonzero at some point of {lean}`U`, then near
+every point {lean}`z` of {lean}`U`, {lean}`g` vanishes nowhere except possibly at {lean}`z` itself.
+-/
 theorem AnalyticOnNhd.eventually_ne_zero_nhdsNE_of_preconnected {E : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {g : 𝕜 → E} {U : Set 𝕜} {x z : 𝕜}
     (hg : AnalyticOnNhd 𝕜 g U) (hU : IsPreconnected U) (hx : x ∈ U) (hgx : g x ≠ 0)
@@ -60,9 +65,9 @@ theorem AnalyticOnNhd.eventually_ne_zero_nhdsNE_of_preconnected {E : Type*}
 namespace TauCeti
 
 open scoped Topology in
-/-- **Isolated coincidences of finitely many analytic pairs.** For finitely many pairs `g₁ i`,
-`g₂ i` of functions analytic at `x`, none of which agree near `x`, near `x` and off `x` every pair
-takes different values. -/
+/-- *Isolated coincidences of finitely many analytic pairs.* For finitely many pairs $`g_1 i`,
+$`g_2 i` of functions analytic at {lean}`x`, none of which agree near {lean}`x`, near {lean}`x` and
+off {lean}`x` every pair takes different values. -/
 theorem eventually_nhdsNE_forall_mem_finset_ne {E ι : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {s : Finset ι} {g₁ g₂ : ι → 𝕜 → E} {x : 𝕜}
     (hg₁ : ∀ i ∈ s, AnalyticAt 𝕜 (g₁ i) x) (hg₂ : ∀ i ∈ s, AnalyticAt 𝕜 (g₂ i) x)
@@ -73,9 +78,9 @@ theorem eventually_nhdsNE_forall_mem_finset_ne {E ι : Type*} [NormedAddCommGrou
 
 end TauCeti
 
-/-- **An analytic function somewhere nonzero has finitely many zeros in a compact.** If `g` is
-analytic on a neighbourhood of a preconnected set `U` and nonzero at some point of `U`, then
-every compact subset of `U` contains only finitely many zeros of `g`. -/
+/-- *An analytic function somewhere nonzero has finitely many zeros in a compact.* If {lean}`g` is
+analytic on a neighbourhood of a preconnected set {lean}`U` and nonzero at some point of {lean}`U`,
+then every compact subset of {lean}`U` contains only finitely many zeros of {lean}`g`. -/
 theorem AnalyticOnNhd.finite_setOf_mem_and_eq_zero_of_isCompact {E : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {g : 𝕜 → E} {U K : Set 𝕜} {x : 𝕜}
     (hg : AnalyticOnNhd 𝕜 g U) (hU : IsPreconnected U) (hx : x ∈ U) (hgx : g x ≠ 0)
@@ -86,9 +91,10 @@ theorem AnalyticOnNhd.finite_setOf_mem_and_eq_zero_of_isCompact {E : Type*}
   exact (hK.finite_sdiff_of_mem_codiscreteWithin hcod).subset fun z hz =>
     ⟨hz.1, by simpa using hz.2⟩
 
-/-- **The zeros of a nonzero entire function escape to infinity.** If `g` is analytic on the whole
-of a proper preconnected field `𝕜` (such as `ℝ` or `ℂ`) and nonzero somewhere, then any injective
-family `α` of zeros of `g` has `‖α i‖ → ∞` along the cofinite filter. -/
+/-- *The zeros of a nonzero entire function escape to infinity.* If {lean}`g` is analytic on the
+whole of a proper preconnected field {lean}`𝕜` (such as $`\mathbb{R}` or $`\mathbb{C}`) and nonzero
+somewhere, then any injective family {lean}`α` of zeros of {lean}`g` has $`\|\alpha i\| \to \infty`
+along the cofinite filter. -/
 theorem AnalyticOnNhd.tendsto_norm_cofinite_atTop_of_injective_of_eq_zero [ProperSpace 𝕜]
     [PreconnectedSpace 𝕜] {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {g : 𝕜 → E}
     {x : 𝕜} (hg : AnalyticOnNhd 𝕜 g Set.univ) (hgx : g x ≠ 0) {ι : Type*} {α : ι → 𝕜}

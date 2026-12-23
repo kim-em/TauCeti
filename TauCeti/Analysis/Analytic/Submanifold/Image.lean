@@ -10,6 +10,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Images of analytic submanifolds under analytic embeddings
 
@@ -18,17 +20,17 @@ submanifold of the same dimension. Both maps may be analytic only in submanifold
 ambient analyticity is not required. In particular, an analytic isomorphism transports smaller
 analytic submanifolds, and its restrictions in both directions remain analytic.
 
-The left inverse is essential: it supplies both injectivity of the differential and the
-relative openness of the local parametrizations. An immersion alone does not ensure that its
-image is an embedded submanifold. The ambient flattening charts are constructed by
-`exists_isAnalyticChart_of_injective_fderiv`, using local ambient analytic extensions of the
-inverse.
+The left inverse is essential: it supplies both injectivity of the differential and the relative
+openness of the local parametrizations. An immersion alone does not ensure that its image is an
+embedded submanifold. The ambient flattening charts are constructed by
+{name (full := TauCeti.exists_isAnalyticChart_of_injective_fderiv)}`exists_isAnalyticChart_of_injective_fderiv`,
+using local ambient analytic extensions of the inverse.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2 (real analytic submanifolds).
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
   di Pisa (3) 18 (1964), 449–474, §4 (analytic simplex maps and their restrictions).
 -/
 

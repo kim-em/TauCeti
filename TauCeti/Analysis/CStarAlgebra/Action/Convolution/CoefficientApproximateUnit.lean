@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Multiplier
 public import TauCeti.Analysis.CStarAlgebra.ApproximateUnit.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient approximate units on the convolution algebra
 
@@ -19,8 +21,9 @@ coefficient map into crossed-product multipliers.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2. We use
-`Filter.IsIncreasingApproximateUnit.tendstoUniformlyOn_mul_right` for the compact-range estimate.
+Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2. We use
+{name}`Filter.IsIncreasingApproximateUnit.tendstoUniformlyOn_mul_right`
+for the compact-range estimate.
 -/
 
 public section

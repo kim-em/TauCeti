@@ -14,53 +14,65 @@ import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier analogue of Watson's lemma
 
-Let `α : ℕ → ℂ` have `Re α_s > 0`, let `c : ℕ → ℂ`, and let `q : ℝ → ℂ` be smooth on `(0, ∞)`
-with an expansion at `0+` that may be differentiated termwise: for all `k` and `N`,
+Let $`\alpha : \mathbb{N} \to \mathbb{C}` have $`\operatorname{Re} \alpha_s > 0`, let
+$`c : \mathbb{N} \to \mathbb{C}`, and let $`q : \mathbb{R} \to \mathbb{C}` be smooth on
+$`(0, \infty)` with an expansion at $`0+` that may be differentiated termwise: for all $`k` and
+$`N`,
 
-`q^{(k)}(t) - ∑_{s<N} c_s (α_s - 1)(α_s - 2)⋯(α_s - k) t^{α_s - 1 - k} = O(t^{Re α_N - 1 - k})`
+$`q^{(k)}(t) - \sum_{s<N} c_s (\alpha_s - 1)(\alpha_s - 2)\cdots(\alpha_s - k) t^{\alpha_s - 1 - k} = O(t^{\operatorname{Re} \alpha_N - 1 - k})`
 
-as `t → 0+`. If every `∫ e^{ixt} q^{(k)}(t) dt` converges at `∞` uniformly for all large `x`,
-then the improper integral `∫₀^∞ e^{ixt} q(t) dt` exists for all large `x`, and
+as $`t \to 0+`. If every $`\int e^{ixt} q^{(k)}(t)\,dt` converges at $`\infty` uniformly for all
+large $`x`, then the improper integral $`\int_0^\infty e^{ixt} q(t)\,dt` exists for all large $`x`,
+and
 
-`∫₀^∞ e^{ixt} q(t) dt ∼ ∑ e^{iπα_s/2} Γ(α_s) c_s x^{-α_s}`   as `x → +∞`
+$`\int_0^\infty e^{ixt} q(t)\,dt \sim \sum e^{i\pi\alpha_s/2} \Gamma(\alpha_s) c_s x^{-\alpha_s}` as
+$`x \to +\infty`
 
-(DLMF 2.3.19–2.3.20, where `α_s = (s + λ)/μ`). The conclusion is an
-`Asymptotics.HasAsymptoticExpansion` in the scale `x^{-α_s}`: for every `N` the remainder after
-`N` terms is `O(x^{-Re α_N})`. It is an asymptotic expansion in DLMF's sense when `Re α_s` is
-strictly increasing. This is the Fourier counterpart of Watson's lemma
-`Asymptotics.hasAsymptoticExpansion_laplace`. Unlike a Laplace integral, the Fourier integral of
-a single term `t^{α-1}` diverges at `∞` once `Re α ≥ 1`, so the terms cannot be integrated
-separately over `(0, ∞)`.
+(DLMF 2.3.19–2.3.20, where $`\alpha_s = (s + \lambda)/\mu`). The conclusion is an
+{name}`Asymptotics.HasAsymptoticExpansion` in the scale $`x^{-\alpha_s}`: for every $`N` the
+remainder after $`N` terms is $`O(x^{-\operatorname{Re} \alpha_N})`. It is an asymptotic expansion
+in DLMF's sense when $`\operatorname{Re} \alpha_s` is strictly increasing. This is the Fourier
+counterpart of Watson's lemma
+{name (scope := "TauCeti.Analysis.LaplaceTransform.Watson.Basic")}`Asymptotics.hasAsymptoticExpansion_laplace`.
+Unlike a Laplace integral, the Fourier integral of a single term $`t^{\alpha-1}` diverges at
+$`\infty` once $`\operatorname{Re} \alpha \ge 1`, so the terms cannot be integrated separately over
+$`(0, \infty)`.
 
 ## Main results
 
-* `Asymptotics.hasAsymptoticExpansion_fourier`: the expansion.
+* {forward}`Asymptotics.hasAsymptoticExpansion_fourier`: the expansion.
 
-The improper integral exists under the same hypotheses, at every large `x`
-(`Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`, in
-`TauCeti.Analysis.Asymptotics.Fourier.Endpoint`).
+The improper integral exists under the same hypotheses, at every large $`x`
+({name}`Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`, in
+{module}`TauCeti.Analysis.Asymptotics.Fourier.Endpoint`).
 
 ## Implementation notes
 
-Fix `N`, an integer `n` exceeding `Re α_s` for `s ≤ N`, and `b > 0` such that the remainders
-`R_k` of the expansions of the derivatives satisfy `‖R_k(t)‖ ≤ C t^{Re α_N - 1 - k}` on `(0, b]`
-for `k ≤ n`. The integral over `(b, ∞)` has the endpoint expansion at `b` of DLMF 2.3.5
-(`Asymptotics.hasAsymptoticExpansion_of_tendsto_integral_cexp_smul`). The integral over `(0, b)` is
-split at `1/x` and integrated by parts `n` times over `(1/x, b)`, and its endpoint terms at `b`
-cancel those of the integral over `(b, ∞)`. For the remainders every resulting piece is
-`O(x^{-Re α_N})`. For a model term `t^{α-1}` the pieces, with the last integral taken over
-`(1/x, ∞)`, are exactly `e^{iπα/2} Γ(α) x^{-α}`: they are the value at `z = -ix` of the Gamma
-integral `∫₀^∞ t^{α-1} e^{-zt} dt = Γ(α) z^{-α}` for `Re z > 0`
-(`Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos`), split and integrated by parts in the
-same way, which is continuous up to `Re z = 0` (`Complex.integral_cpow_mul_exp_mul_I_add_sum_eq`).
+Fix $`N`, an integer $`n` exceeding $`\operatorname{Re} \alpha_s` for $`s \le N`, and $`b > 0` such
+that the remainders $`R_k` of the expansions of the derivatives satisfy
+$`\|R_k(t)\| \le C t^{\operatorname{Re} \alpha_N - 1 - k}` on $`(0, b]` for $`k \le n`. The integral
+over $`(b, \infty)` has the endpoint expansion at $`b` of DLMF 2.3.5
+({name}`Asymptotics.hasAsymptoticExpansion_of_tendsto_integral_cexp_smul`). The integral over
+$`(0, b)` is split at $`1/x` and integrated by parts $`n` times over $`(1/x, b)`, and its endpoint
+terms at $`b` cancel those of the integral over $`(b, \infty)`. For the remainders every resulting
+piece is $`O(x^{-\operatorname{Re} \alpha_N})`. For a model term $`t^{\alpha-1}` the pieces, with
+the last integral taken over $`(1/x, \infty)`, are exactly
+$`e^{i\pi\alpha/2} \Gamma(\alpha) x^{-\alpha}`: they are the value at $`z = -ix` of the Gamma
+integral $`\int_0^\infty t^{\alpha-1} e^{-zt}\,dt = \Gamma(\alpha) z^{-\alpha}` for
+$`\operatorname{Re} z > 0` ({name}`Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos`), split and
+integrated by parts in the same way, which is continuous up to $`\operatorname{Re} z = 0`
+({name}`Complex.integral_cpow_mul_exp_mul_I_add_sum_eq`).
 
 ## References
 
-* DLMF §2.3(iii), <https://dlmf.nist.gov/2.3.iii>.
+* DLMF §2.3(iii), {url}`https://dlmf.nist.gov/2.3.iii`.
 -/
 
 public section
@@ -74,15 +86,17 @@ namespace Asymptotics
 
 section Remainder
 
-/-- The part near `0` of the Fourier integral of a family `g` of successive derivatives: the
-integral of `e^{ixt} g₀(t)` over `(0, δ)`, the first `n` endpoint terms at `δ`, and the integral
-of `e^{ixt} gₙ(t)` over `(δ, b)` left after `n` integrations by parts. -/
+/-- The part near $`0` of the Fourier integral of a family {lean}`g` of successive derivatives: the
+integral of $`e^{ixt} g_0(t)` over $`(0, \delta)`, the first {lean}`n` endpoint terms at {lean}`δ`,
+and the integral of $`e^{ixt} g_n(t)` over $`(\delta, b)` left after {lean}`n` integrations by
+parts.
+-/
 private def nearZero (x δ b : ℝ) (n : ℕ) (g : ℕ → ℝ → ℂ) : ℂ :=
   (∫ t in (0 : ℝ)..δ, cexp (((x * t : ℝ) : ℂ) * I) * g 0 t) +
     ∑ k ∈ range n, (I / x) ^ (k + 1) * (cexp (((x * δ : ℝ) : ℂ) * I) * g k δ) +
     (I / x) ^ n * ∫ t in δ..b, cexp (((x * t : ℝ) : ℂ) * I) * g n t
 
-/-- Splitting `(0, b)` at `δ` and integrating by parts `n` times on `(δ, b)`. -/
+/-- Splitting $`(0, b)` at {lean}`δ` and integrating by parts {lean}`n` times on $`(\delta, b)`. -/
 private theorem integral_eq_nearZero_sub {g : ℕ → ℝ → ℂ} {x δ b : ℝ} (hx : x ≠ 0) (hδb : δ ≤ b)
     {n : ℕ} (hcont : ∀ i ≤ n, ContinuousOn (g i) (Icc δ b))
     (hderiv : ∀ i < n, ∀ t ∈ Ioo δ b, HasDerivAt (g i) (g (i + 1) t) t)
@@ -100,7 +114,7 @@ private theorem integral_eq_nearZero_sub {g : ℕ → ℝ → ℂ} {x δ b : ℝ
   simp only [mul_sub, sum_sub_distrib]
   ring
 
-/-- `nearZero` is linear in the family. -/
+/-- {name}`nearZero` is linear in the family. -/
 private theorem nearZero_add_sum {g : ℕ → ℝ → ℂ} {m : ℕ → ℕ → ℝ → ℂ} (c : ℕ → ℂ)
     {x δ b : ℝ} {n : ℕ} (N : ℕ)
     (hg0 : IntervalIntegrable (fun t => cexp (((x * t : ℝ) : ℂ) * I) * g 0 t) volume 0 δ)
@@ -148,8 +162,8 @@ private theorem nearZero_add_sum {g : ℕ → ℝ → ℂ} {m : ℕ → ℕ → 
   rw [hmid, hlast]
   ring
 
-/-- If `‖gₖ(t)‖ ≤ C t^{β-1-k}` on `(0, b]` for `k ≤ n`, with `0 < β < n`, then at `x = δ⁻¹` the
-part of the Fourier integral near `0` is `O(δ^β)`. -/
+/-- If $`\|g_k(t)\| \le C t^{\beta-1-k}` on $`(0, b]` for $`k \le n`, with $`0 < \beta < n`, then at
+$`x = \delta^{-1}` the part of the Fourier integral near $`0` is $`O(\delta^{\beta})`. -/
 private theorem norm_nearZero_inv_le {g : ℕ → ℝ → ℂ} {δ b β C : ℝ} {n : ℕ} (hβ : 0 < β)
     (hβn : β < n) (hδ : 0 < δ) (hδb : δ ≤ b)
     (hg : ∀ k ≤ n, ∀ t ∈ Ioc 0 b, ‖g k t‖ ≤ C * t ^ (β - 1 - k)) :
@@ -205,9 +219,9 @@ private theorem norm_nearZero_inv_le {g : ℕ → ℝ → ℂ} {δ b β C : ℝ}
     _ ≤ C * β⁻¹ * δ ^ β + n * (C * δ ^ β) + C * (n - β)⁻¹ * δ ^ β := add_le_add_three h1 h2 h3
     _ = _ := by ring
 
-/-- The part near `0` of the Fourier integral of the model family `t^{α-1}` and its
-derivatives: the model value `e^{iπα/2} Γ(α) x^{-α}` minus the tail over `(b, ∞)` after `n`
-integrations by parts. -/
+/-- The part near $`0` of the Fourier integral of the model family $`t^{\alpha-1}` and its
+derivatives: the model value $`e^{i\pi\alpha/2} \Gamma(\alpha) x^{-\alpha}` minus the tail over
+$`(b, \infty)` after {lean}`n` integrations by parts. -/
 private theorem nearZero_cpow_eq {α : ℂ} (hα : 0 < α.re) {n : ℕ} (hn : α.re < n) {x δ b : ℝ}
     (hx : 0 < x) (hδ : 0 < δ) (hδb : δ ≤ b) :
     nearZero x δ b n (fun k t => (descPochhammer ℂ k).eval (α - 1) * (t : ℂ) ^ (α - 1 - k)) =
@@ -243,10 +257,10 @@ end Remainder
 
 section Expansion
 
-/-- The part beyond `b > 0` of the Fourier integral: if `F(x) = ∫₀^∞ e^{ixt} q(t) dt` for all
-large `x` and `e^{ixt} q(t)` is integrable on `(0, b)`, then
-`F(x) - ∫₀^b e^{ixt} q(t) dt = ∫_b^∞ e^{ixt} q(t) dt` minus its first `n` endpoint terms at `b`
-is `O(x^{-β})` for `β ≤ n + 1`, by DLMF 2.3.5. -/
+/-- The part beyond $`b > 0` of the Fourier integral: if $`F(x) = \int_0^\infty e^{ixt} q(t)\,dt`
+for all large $`x` and $`e^{ixt} q(t)` is integrable on $`(0, b)`, then
+$`F(x) - \int_0^b e^{ixt} q(t)\,dt = \int_b^\infty e^{ixt} q(t)\,dt` minus its first {lean}`n`
+endpoint terms at {lean}`b` is $`O(x^{-\beta})` for $`\beta \le n + 1`, by DLMF 2.3.5. -/
 private theorem isBigO_sub_sum_of_tendsto_integral_Ioi {q : ℝ → ℂ} {F : ℝ → ℂ}
     (hq : ContDiffOn ℝ ∞ q (Ioi 0)) {b : ℝ} (hb : 0 < b)
     (hunif : ∀ k : ℕ, ∃ x₀ : ℝ, ∀ ε > 0, ∃ T₀ : ℝ, ∀ x ≥ x₀, ∀ T ≥ T₀, ∀ T' ≥ T,
@@ -292,7 +306,8 @@ private theorem isBigO_sub_sum_of_tendsto_integral_Ioi {q : ℝ → ℂ} {F : �
   · refine IsBigO.of_bound 1 (Eventually.of_forall fun x => ?_)
     rw [norm_mul, norm_exp_ofReal_mul_I, one_mul]
 
-/-- The tail `(i/x)^n P ∫_b^∞ e^{ixt} t^{α-1-n} dt` of a model term is `O(x^{-β})` for `β ≤ n`. -/
+/-- The tail $`(i/x)^n P \int_b^\infty e^{ixt} t^{\alpha-1-n}\,dt` of a model term is
+$`O(x^{-\beta})` for $`\beta \le n`. -/
 private theorem isBigO_tail {α : ℂ} {n : ℕ} (hn : α.re < n) {b β : ℝ} (hb : 0 < b)
     (hβ : β ≤ n) (P : ℂ) :
     (fun x : ℝ => (I / x) ^ n * (P * ∫ t in Ioi b, (t : ℂ) ^ (α - 1 - n) *
@@ -310,8 +325,8 @@ private theorem isBigO_tail {α : ℂ} {n : ℕ} (hn : α.re < n) {b β : ℝ} (
   rw [norm_mul, norm_mul, mul_comm]
   gcongr
 
-/-- If `‖gₖ(t)‖ ≤ C t^{β-1-k}` on `(0, b]` for `k ≤ n`, with `0 < β < n`, the part near `0` of
-the Fourier integral, split at `1/x`, is `O(x^{-β})`. -/
+/-- If $`\|g_k(t)\| \le C t^{\beta-1-k}` on $`(0, b]` for $`k \le n`, with $`0 < \beta < n`, the
+part near $`0` of the Fourier integral, split at $`1/x`, is $`O(x^{-\beta})`. -/
 private theorem isBigO_nearZero_inv {g : ℕ → ℝ → ℂ} {b β C : ℝ} {n : ℕ} (hβ : 0 < β)
     (hβn : β < n) (hb : 0 < b) (hg : ∀ k ≤ n, ∀ t ∈ Ioc 0 b, ‖g k t‖ ≤ C * t ^ (β - 1 - k)) :
     (fun x : ℝ => nearZero x x⁻¹ b n g) =O[atTop] fun x => x ^ (-β) := by
@@ -322,8 +337,9 @@ private theorem isBigO_nearZero_inv {g : ℕ → ℝ → ℂ} {b β C : ℝ} {n 
   rwa [inv_inv, Real.inv_rpow hx0.le, ← Real.rpow_neg hx0.le,
     ← Real.norm_of_nonneg (Real.rpow_nonneg hx0.le (-β))] at h
 
-/-- The undifferentiated model term `t^{α - 1}`, `Re α > 0`, has integrable Fourier integrand on
-`(0, b)`. Its derivatives are integrated only over intervals bounded away from `0`. -/
+/-- The undifferentiated model term $`t^{\alpha - 1}`, $`\operatorname{Re} \alpha > 0`, has
+integrable Fourier integrand on $`(0, b)`. Its derivatives are integrated only over intervals
+bounded away from $`0`. -/
 private theorem intervalIntegrable_cexp_mul_cpow {α : ℂ} (hα : 0 < α.re) (x : ℝ) {b : ℝ}
     (hb : 0 ≤ b) : IntervalIntegrable (fun t => cexp (((x * t : ℝ) : ℂ) * I) *
       ((descPochhammer ℂ 0).eval (α - 1) * (t : ℂ) ^ (α - 1 - ((0 : ℕ) : ℂ)))) volume 0 b :=
@@ -333,8 +349,8 @@ private theorem intervalIntegrable_cexp_mul_cpow {α : ℂ} (hα : 0 < α.re) (x
       rw [norm_mul, norm_exp_ofReal_mul_I, one_mul]
       simp [norm_cpow_eq_rpow_re_of_pos ht.1])
 
-/-- The remainder after `N` terms of the expansion of the `k`-th derivative is continuous on
-`(0, ∞)`. -/
+/-- The remainder after {lean}`N` terms of the expansion of the {lean}`k`-th derivative is
+continuous on $`(0, \infty)`. -/
 private theorem continuousOn_iteratedDerivWithin_sub_sum {q : ℝ → ℂ}
     (hq : ContDiffOn ℝ ∞ q (Ioi 0)) (c α : ℕ → ℂ) (N k : ℕ) :
     ContinuousOn (fun t : ℝ => iteratedDerivWithin k q (Ioi 0) t - ∑ s ∈ range N,
@@ -344,8 +360,9 @@ private theorem continuousOn_iteratedDerivWithin_sub_sum {q : ℝ → ℂ}
       ((continuousAt_ofReal_cpow_const t _ (Or.inr (ne_of_gt ht))).const_mul
         _).continuousWithinAt)
 
-/-- If the derivatives of `q` are `gₖ + ∑_{s<N} c_s (d/dt)^k t^{α_s - 1}` with `Re α_s > 0` and
-`e^{ixt} g₀(t)` is integrable on `(0, b)`, then so is `e^{ixt} q(t)`. -/
+/-- If the derivatives of {lean}`q` are $`g_k + \sum_{s<N} c_s (d/dt)^k t^{\alpha_s - 1}` with
+$`\operatorname{Re} \alpha_s > 0` and $`e^{ixt} g_0(t)` is integrable on $`(0, b)`, then so is
+$`e^{ixt} q(t)`. -/
 private theorem intervalIntegrable_cexp_mul_of_eq_add_sum {q : ℝ → ℂ} {α c : ℕ → ℂ} {N n : ℕ}
     (hα : ∀ s < N, 0 < (α s).re ∧ (α s).re < n) {g : ℕ → ℝ → ℂ}
     (hg : ∀ k t, iteratedDerivWithin k q (Ioi 0) t = g k t + ∑ s ∈ range N,
@@ -361,11 +378,11 @@ private theorem intervalIntegrable_cexp_mul_of_eq_add_sum {q : ℝ → ℂ} {α 
   simp only [Finset.sum_apply, hq0, mul_add, mul_sum]
   exact congrArg _ (sum_congr rfl fun s _ => by ring)
 
-/-- The decomposition of the Fourier integral over `(0, b)`, for `x > 1/b`. Write the
-derivatives of `q` as `gₖ + ∑_{s<N} c_s (d/dt)^k t^{α_s - 1}`. Split at `1/x` and integrate by
-parts `n` times on `(1/x, b)`: the integral is the part of `g` near `0`, plus the model terms
-`e^{iπα_s/2} Γ(α_s) c_s x^{-α_s}` less their tails over `(b, ∞)`, minus the endpoint terms at
-`b`. -/
+/-- The decomposition of the Fourier integral over $`(0, b)`, for $`x > 1/b`. Write the derivatives
+of {lean}`q` as $`g_k + \sum_{s<N} c_s (d/dt)^k t^{\alpha_s - 1}`. Split at $`1/x` and integrate by
+parts {lean}`n` times on $`(1/x, b)`: the integral is the part of {lean}`g` near $`0`, plus the
+model terms $`e^{i\pi\alpha_s/2} \Gamma(\alpha_s) c_s x^{-\alpha_s}` less their tails over
+$`(b, \infty)`, minus the endpoint terms at {lean}`b`. -/
 private theorem integral_eq_nearZero_add_sum {q : ℝ → ℂ} (hq : ContDiffOn ℝ ∞ q (Ioi 0))
     {α c : ℕ → ℂ} {N n : ℕ} (hα : ∀ s < N, 0 < (α s).re ∧ (α s).re < n) {g : ℕ → ℝ → ℂ}
     (hg : ∀ k t, iteratedDerivWithin k q (Ioi 0) t = g k t + ∑ s ∈ range N,
@@ -415,15 +432,16 @@ private theorem integral_eq_nearZero_add_sum {q : ℝ → ℂ} (hq : ContDiffOn 
       smul_eq_mul]
     ring
 
-/-- **The Fourier analogue of Watson's lemma** (DLMF 2.3.20). Let `Re α_s > 0` for all `s`, and
-let `q` be smooth on `(0, ∞)` with, for all `k` and `N`,
-`q^{(k)}(t) - ∑_{s<N} c_s (α_s - 1)⋯(α_s - k) t^{α_s - 1 - k} = O(t^{Re α_N - 1 - k})` as
-`t → 0+`, the derivatives taken within `(0, ∞)`. Suppose each `∫ e^{ixt} q^{(k)}(t) dt` converges
-at `∞` uniformly for all large `x`. If `F x` is the improper integral `∫₀^∞ e^{ixt} q(t) dt` for
-all large `x` (under these hypotheses it exists at every large `x` by
-`Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`), then
-`F x ∼ ∑ e^{iπα_s/2} Γ(α_s) c_s x^{-α_s}` as `x → +∞`, in the sense of `HasAsymptoticExpansion`:
-for every `N` the remainder after `N` terms is `O(x^{-Re α_N})`. -/
+/-- *The Fourier analogue of Watson's lemma* (DLMF 2.3.20). Let $`\operatorname{Re} \alpha_s > 0`
+for all $`s`, and let {lean}`q` be smooth on $`(0, \infty)` with, for all $`k` and {lean}`N`,
+$`q^{(k)}(t) - \sum_{s<N} c_s (\alpha_s - 1)\cdots(\alpha_s - k) t^{\alpha_s - 1 - k} = O(t^{\operatorname{Re} \alpha_N - 1 - k})`
+as $`t \to 0+`, the derivatives taken within $`(0, \infty)`. Suppose each
+$`\int e^{ixt} q^{(k)}(t)\,dt` converges at $`\infty` uniformly for all large $`x`. If $`F(x)` is
+the improper integral $`\int_0^\infty e^{ixt} q(t)\,dt` for all large $`x` (under these hypotheses
+it exists at every large $`x` by {name}`Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`),
+then $`F(x) \sim \sum e^{i\pi\alpha_s/2} \Gamma(\alpha_s) c_s x^{-\alpha_s}` as $`x \to +\infty`, in
+the sense of {name}`HasAsymptoticExpansion`: for every {lean}`N` the remainder after {lean}`N` terms
+is $`O(x^{-\operatorname{Re} \alpha_N})`. -/
 theorem hasAsymptoticExpansion_fourier {q : ℝ → ℂ} {α c : ℕ → ℂ} {F : ℝ → ℂ}
     (hα : ∀ s, 0 < (α s).re) (hq : ContDiffOn ℝ ∞ q (Ioi 0))
     (hexp : ∀ k N, (fun t : ℝ => iteratedDerivWithin k q (Ioi 0) t -

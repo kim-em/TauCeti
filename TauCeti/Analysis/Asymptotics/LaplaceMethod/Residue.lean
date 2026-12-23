@@ -10,17 +10,21 @@ public import TauCeti.Analysis.Asymptotics.LaplaceMethod.Coefficients
 public import TauCeti.Analysis.Contour.Residue.Basic
 
 import TauCeti.Analysis.Complex.BranchLogRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue formula for the coefficients of Laplace's method
 
-At an endpoint `a`, write the phase increment as `(z - a) ^ μ * P z` and the amplitude as
-`(z - a) ^ (lam - 1) * Q z`. For analytic `P` and `Q` with `P a ≠ 0`, the coefficient `bₛ`
-of Laplace's method can be read from a meromorphic germ. The powers of `z - a` combine to
-give an integer exponent `-s - 1`, so only the power of `P` needs a branch choice.
+At an endpoint $`a`, write the phase increment as $`(z - a)^{\mu} P(z)` and the amplitude as
+$`(z - a)^{\lambda - 1} Q(z)`. For analytic $`P` and $`Q` with $`P a \ne 0`, the coefficient $`b_s`
+of Laplace's method can be read from a meromorphic germ. The powers of $`z - a` combine to
+give an integer exponent $`-s - 1`, so only the power of $`P` needs a branch choice.
 
-* `Asymptotics.laplaceCoeff_eq_residue` gives the formula for any analytic logarithm of `P`.
-* `Asymptotics.exists_laplaceCoeff_eq_residue` realizes any prescribed logarithm of `P a`
+* {forward}`Asymptotics.laplaceCoeff_eq_residue` gives the formula for any analytic logarithm of
+  $`P`.
+* {forward}`Asymptotics.exists_laplaceCoeff_eq_residue` realizes any prescribed logarithm of $`P(a)`
   by a single local branch valid for every coefficient.
 
 ## References
@@ -37,9 +41,10 @@ namespace Asymptotics
 
 variable {P Q L : ℂ → ℂ} {a : ℂ}
 
-/-- **Residue formula for Laplace's method** (DLMF 2.3.18). For an analytic amplitude factor
-`Q` and a local analytic logarithm `L` of the phase factor `P`, the coefficient on the branch
-`L a` is `1 / μ` times the residue at `a` of `Q(z) exp(-(lam + s) L(z) / μ) / (z - a)^(s+1)`. -/
+/-- *Residue formula for Laplace's method* (DLMF 2.3.18). For an analytic amplitude factor {lean}`Q`
+and a local analytic logarithm {lean}`L` of the phase factor {lean}`P`, the coefficient on the
+branch {lean}`L a` is $`1 / \mu` times the residue at {lean}`a` of
+{lean}`fun z ↦ Q z * exp (-(lam + s) / μ * L z) / (z - a) ^ (s + 1)`. -/
 theorem laplaceCoeff_eq_residue (hQ : AnalyticAt ℂ Q a) (hL : AnalyticAt ℂ L a)
     (hP : exp ∘ L =ᶠ[𝓝 a] P) (μ : ℝ) (lam : ℂ) (s : ℕ) :
     laplaceCoeff μ lam (L a) (taylorSeries P a) (taylorSeries Q a) s =
@@ -54,8 +59,8 @@ theorem laplaceCoeff_eq_residue (hQ : AnalyticAt ℂ Q a) (hL : AnalyticAt ℂ L
   congr 1
   simpa only [Pi.mul_apply, r] using (residue_div_sub_pow_of_analyticAt (hQ.mul hr) s).symm
 
-/-- Every choice `ℓ` of logarithm of `P a` gives an analytic branch on a disc about `a`
-that realizes the residue formula simultaneously for all exponents and indices. -/
+/-- Every choice {lean}`ℓ` of logarithm of {lean}`P a` gives an analytic branch on a disc about
+{lean}`a` that realizes the residue formula simultaneously for all exponents and indices. -/
 theorem exists_laplaceCoeff_eq_residue (hP : AnalyticAt ℂ P a) (hQ : AnalyticAt ℂ Q a)
     {ℓ : ℂ} (hℓ : exp ℓ = P a) :
     ∃ R > 0, ∃ L : ℂ → ℂ, AnalyticOnNhd ℂ L (ball a R) ∧ L a = ℓ ∧

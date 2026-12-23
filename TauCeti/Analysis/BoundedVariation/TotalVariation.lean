@@ -11,82 +11,88 @@ import TauCeti.Analysis.Distribution.TestFunction.NormDuality
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total variation of a function on an open set
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E`. The
-**total variation** of a function `u : E → ℝ` on `Ω` is the extended supremum
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E`. The
+*total variation* of a function $`u : E \to \mathbb{R}` on $`\Omega` is the extended supremum
 
-`|Du|(Ω) = ⨆ { ∫ u div φ | φ ∈ 𝓓(Ω, E), ‖φ x‖ ≤ 1 for all x }`
+$`|Du|(\Omega) = \sup \{ \int u \operatorname{div} \varphi \mid \varphi \in \mathcal{D}(\Omega, E), \|\varphi(x)\| \le 1 \text{ for all } x \}`
 
-over smooth vector fields compactly supported in `Ω` with pointwise norm at most one
-(`TauCeti.totalVariationOn`). The functions of bounded variation on `Ω` are the
-`u ∈ L¹(Ω)` for which it is finite, and the perimeter of a set is the total variation of its
-indicator. When the distributional derivative `Du` is a vector-valued Radon measure, this
-supremum is the total variation measure `|Du|` evaluated on `Ω`; that comparison is not proved
-here. The definition by duality is meaningful for every locally integrable function, with no
+over smooth vector fields compactly supported in $`\Omega` with pointwise norm at most one
+({forward}`TauCeti.totalVariationOn`). The functions of bounded variation on $`\Omega` are the
+$`u \in L^1(\Omega)` for which it is finite, and the perimeter of a set is the total variation of
+its indicator. When the distributional derivative $`Du` is a vector-valued Radon measure, this
+supremum is the total variation measure $`|Du|` evaluated on $`\Omega`; that comparison is not
+proved here. The definition by duality is meaningful for every locally integrable function, with no
 differentiability assumption, which is what lower semicontinuity and compactness arguments need.
 
-The measure `μ` is a parameter, as in `TauCeti.HasWeakFDerivOn`. The pairing `∫ u div φ ∂μ` is
-the distributional pairing for an additive Haar measure `μ`, and that hypothesis is carried by
-the results that need it: against an additive Haar measure a constant function has total
-variation zero.
+The measure $`\mu` is a parameter, as in {name}`TauCeti.HasWeakFDerivOn`. The pairing
+$`\int u \operatorname{div} \varphi \, d\mu` is the distributional pairing for an additive Haar
+measure $`\mu`, and that hypothesis is carried by the results that need it: against an additive Haar
+measure a constant function has total variation zero.
 
-For `u` not locally integrable on `Ω` the integrals in the supremum may be Mathlib's junk value
-`0` for non-integrable functions, so the results that split integrals assume local integrability.
+For $`u` not locally integrable on $`\Omega` the integrals in the supremum may be Mathlib's junk
+value $`0` for non-integrable functions, so the results that split integrals assume local
+integrability.
 
 ## Main declarations
 
-* `TauCeti.totalVariationOn μ Ω u`: the total variation of `u` on `Ω`.
-* `TauCeti.ofReal_abs_integral_le_totalVariationOn`: every admissible pairing is bounded by the
-  total variation, and `TauCeti.totalVariationOn_le_iff` characterises upper bounds; a finite
-  total variation is approached by admissible pairings
-  (`TauCeti.exists_toReal_totalVariationOn_sub_lt_integral`).
-* `TauCeti.ofReal_abs_integral_le_ofReal_mul_totalVariationOn`: a test vector field bounded by `c`
-  pairs to at most `c |Du|(Ω)`.
-* `TauCeti.totalVariationOn_congr_ae`: the total variation only sees `u` almost everywhere on
-  `Ω`.
-* `TauCeti.totalVariationOn_mono` and `TauCeti.totalVariationOn_iSup`: monotonicity and inner
-  continuity in the open set.
-* `TauCeti.totalVariationOn_iSup_le_tsum`, `TauCeti.totalVariationOn_sup_le` and
-  `TauCeti.totalVariationOn_sup_of_disjoint`: countable subadditivity in the open set, by a smooth
-  partition of unity, and additivity on disjoint open sets. For `u` locally integrable on `Ω` of
-  locally finite variation, these make the total variation the restriction to open sets of a
-  measure (`TauCeti.variationMeasure`).
-* `TauCeti.totalVariationOn_neg`, `TauCeti.totalVariationOn_smul` and
-  `TauCeti.totalVariationOn_add_le`: the total variation is an extended (`[0, ∞]`-valued)
-  seminorm, subadditive on locally integrable functions.
-* `TauCeti.totalVariationOn_add_const` and `TauCeti.totalVariationOn_const`: against an additive
-  Haar measure, constants have no variation.
-* `TauCeti.totalVariationOn_le_liminf_of_tendsto_integral` and
-  `TauCeti.totalVariationOn_le_liminf`: lower semicontinuity under distributional convergence and
-  under convergence in `L¹_loc(Ω)`.
-* `TauCeti.tendsto_totalVariationOn_of_le_add`: variations converge along an `L¹_loc(Ω)`
-  approximation whose variations exceed the limit's by amounts tending to zero.
-* `TauCeti.totalVariationOn_smul_measure`: scaling the measure by `c : ℝ≥0` scales the total
-  variation by `c`.
-* `TauCeti.totalVariationOn_le_liminf_of_tendsto_L1` and
-  `TauCeti.totalVariationOn_le_of_tendsto_L1`: lower semicontinuity and preservation of frequent
-  upper bounds under convergence in `L¹(Ω)`.
-* `TauCeti.HasWeakFDerivOn.totalVariationOn_le_setLIntegral_enorm`: a weakly differentiable
+* {forward_lean (ns := TauCeti)}`totalVariationOn μ Ω u`: the total variation of $`u` on $`\Omega`.
+* {forward}`TauCeti.ofReal_abs_integral_le_totalVariationOn`: every admissible pairing is bounded by
+  the total variation, and {forward}`TauCeti.totalVariationOn_le_iff` characterises upper bounds; a
+  finite total variation is approached by admissible pairings
+  ({forward}`TauCeti.exists_toReal_totalVariationOn_sub_lt_integral`).
+* {forward}`TauCeti.ofReal_abs_integral_le_ofReal_mul_totalVariationOn`: a test vector field bounded
+  by $`c` pairs to at most $`c \, |Du|(\Omega)`.
+* {forward}`TauCeti.totalVariationOn_congr_ae`: the total variation only sees $`u` almost everywhere
+  on $`\Omega`.
+* {forward}`TauCeti.totalVariationOn_mono` and {forward}`TauCeti.totalVariationOn_iSup`:
+  monotonicity and inner continuity in the open set.
+* {forward}`TauCeti.totalVariationOn_iSup_le_tsum`, {forward}`TauCeti.totalVariationOn_sup_le` and
+  {forward}`TauCeti.totalVariationOn_sup_of_disjoint`: countable subadditivity in the open set, by a
+  smooth partition of unity, and additivity on disjoint open sets. For $`u` locally integrable on
+  $`\Omega` of locally finite variation, these make the total variation the restriction to open sets
+  of a measure
+  ({name (scope := "TauCeti.Analysis.BoundedVariation.VariationMeasure")}`TauCeti.variationMeasure`).
+* {forward}`TauCeti.totalVariationOn_neg`, {forward}`TauCeti.totalVariationOn_smul` and
+  {forward}`TauCeti.totalVariationOn_add_le`: the total variation is an extended
+  ($`[0, \infty]`-valued) seminorm, subadditive on locally integrable functions.
+* {forward}`TauCeti.totalVariationOn_add_const` and {forward}`TauCeti.totalVariationOn_const`:
+  against an additive Haar measure, constants have no variation.
+* {forward}`TauCeti.totalVariationOn_le_liminf_of_tendsto_integral` and
+  {forward}`TauCeti.totalVariationOn_le_liminf`: lower semicontinuity under distributional
+  convergence and under convergence in $`L^1_{\mathrm{loc}}(\Omega)`.
+* {forward}`TauCeti.tendsto_totalVariationOn_of_le_add`: variations converge along an
+  $`L^1_{\mathrm{loc}}(\Omega)` approximation whose variations exceed the limit's by amounts tending
+  to zero.
+* {forward}`TauCeti.totalVariationOn_smul_measure`: scaling the measure by $`c : \mathbb{R}\ge0`
+  scales the total variation by $`c`.
+* {forward}`TauCeti.totalVariationOn_le_liminf_of_tendsto_L1` and
+  {forward}`TauCeti.totalVariationOn_le_of_tendsto_L1`: lower semicontinuity and preservation of
+  frequent upper bounds under convergence in $`L^1(\Omega)`.
+* {forward}`TauCeti.HasWeakFDerivOn.totalVariationOn_le_setLIntegral_enorm`: a weakly differentiable
   function has total variation at most the integral of the norm of its weak derivative, hence
-  locally finite variation (`TauCeti.HasWeakFDerivOn.exists_totalVariationOn_ne_top`).
-* `TauCeti.HasWeakFDerivOn.totalVariationOn_eq_setLIntegral_enorm`: for any measure `μ` this is
-  an equality, so a `W^{1,1}(Ω)` function has bounded variation on `Ω`, with
-  variation the `L¹` norm of its weak derivative
-  (`TauCeti.HasWeakFDerivOn.totalVariationOn_lt_top_iff_integrableOn`).
-* `LocallyLipschitzOn.totalVariationOn_eq_setLIntegral_enorm_fderiv`: for a locally Lipschitz
-  function, in particular a `C¹` one, the total variation is `∫_Ω ‖Du‖` for its classical
-  derivative.
-* `HasCompactSupport.totalVariationOn_lt_top`: a compactly supported Lipschitz function, in
-  particular a compactly supported `C¹` one, has finite total variation on every open set.
+  locally finite variation ({forward}`TauCeti.HasWeakFDerivOn.exists_totalVariationOn_ne_top`).
+* {forward}`TauCeti.HasWeakFDerivOn.totalVariationOn_eq_setLIntegral_enorm`: for any measure $`\mu`
+  this is an equality, so a $`W^{1,1}(\Omega)` function has bounded variation on $`\Omega`, with
+  variation the $`L^1` norm of its weak derivative
+  ({forward}`TauCeti.HasWeakFDerivOn.totalVariationOn_lt_top_iff_integrableOn`).
+* {forward}`LocallyLipschitzOn.totalVariationOn_eq_setLIntegral_enorm_fderiv`: for a locally
+  Lipschitz function, in particular a $`C^1` one, the total variation is $`\int_\Omega \|Du\|` for
+  its classical derivative.
+* {forward}`HasCompactSupport.totalVariationOn_lt_top`: a compactly supported Lipschitz function, in
+  particular a compactly supported $`C^1` one, has finite total variation on every open set.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Definition 3.4 and Remark 3.5.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §12.1.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §12.1.
 -/
 
 public section
@@ -101,15 +107,16 @@ open scoped ENNReal NNReal Distributions Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] {μ : Measure E} {Ω Ω' : Opens E} {u v : E → ℝ}
 
-/-- The **total variation** of `u : E → ℝ` on the open set `Ω`, relative to the measure `μ`:
-the extended supremum of `∫ div φ * u ∂μ` over test vector fields `φ ∈ 𝓓(Ω, E)` with
-`‖φ x‖ ≤ 1` everywhere. For `μ` an additive Haar measure this is the variation `|Du|(Ω)` of the
-distributional derivative of `u` on `Ω`, defined by duality, provided `u` is locally integrable on
-`Ω` (otherwise the integrals may be junk values). -/
+/-- The *total variation* of $`u : E \to \mathbb{R}` on the open set {lean}`Ω`, relative to the
+measure {lean}`μ`: the extended supremum of $`\int \operatorname{div} \varphi \cdot u \, d\mu` over
+test vector fields $`\varphi \in \mathcal{D}(\Omega, E)` with $`\|\varphi x\| \le 1` everywhere. For
+{lean}`μ` an additive Haar measure this is the variation $`|Du|(\Omega)` of the distributional
+derivative of {lean}`u` on {lean}`Ω`, defined by duality, provided {lean}`u` is locally integrable
+on {lean}`Ω` (otherwise the integrals may be junk values). -/
 def totalVariationOn (μ : Measure E) (Ω : Opens E) (u : E → ℝ) : ℝ≥0∞ :=
   ⨆ (φ : 𝓓(Ω, E)) (_ : ∀ x, ‖φ x‖ ≤ 1), ENNReal.ofReal (∫ x, divergenceCLM φ x * u x ∂μ)
 
-/-- The defining supremum of `TauCeti.totalVariationOn`. -/
+/-- The defining supremum of {name}`TauCeti.totalVariationOn`. -/
 theorem totalVariationOn_def : totalVariationOn μ Ω u =
     ⨆ (φ : 𝓓(Ω, E)) (_ : ∀ x, ‖φ x‖ ≤ 1), ENNReal.ofReal (∫ x, divergenceCLM φ x * u x ∂μ) :=
   (rfl)
@@ -125,8 +132,8 @@ theorem totalVariationOn_le_iff {c : ℝ≥0∞} : totalVariationOn μ Ω u ≤ 
     ∀ φ : 𝓓(Ω, E), (∀ x, ‖φ x‖ ≤ 1) → ENNReal.ofReal (∫ x, divergenceCLM φ x * u x ∂μ) ≤ c :=
   iSup₂_le_iff
 
-/-- A finite total variation is approached by admissible pairings: for every `δ > 0`, some test
-vector field of norm at most one pairs with `u` to more than `|Du|(Ω) - δ`. -/
+/-- A finite total variation is approached by admissible pairings: for every $`\delta > 0`, some
+test vector field of norm at most one pairs with {lean}`u` to more than $`|Du|(\Omega) - \delta`. -/
 theorem exists_toReal_totalVariationOn_sub_lt_integral (h : totalVariationOn μ Ω u ≠ ∞) {δ : ℝ}
     (hδ : 0 < δ) : ∃ φ : 𝓓(Ω, E), (∀ x, ‖φ x‖ ≤ 1) ∧
       (totalVariationOn μ Ω u).toReal - δ < ∫ x, divergenceCLM φ x * u x ∂μ := by
@@ -159,13 +166,14 @@ theorem totalVariationOn_of_subsingleton [Subsingleton E] : totalVariationOn μ 
   nonpos_iff_eq_zero.1 <| totalVariationOn_le_iff.2 fun φ _ => by
     simp [show φ = 0 from TestFunction.ext fun _ => Subsingleton.elim _ _]
 
-/-- **Locality.** The total variation on `Ω` only depends on `u` almost everywhere on `Ω`. -/
+/-- *Locality.* The total variation on {lean}`Ω` only depends on {lean}`u` almost everywhere on
+{lean}`Ω`. -/
 theorem totalVariationOn_congr_ae (h : u =ᵐ[μ.restrict Ω] v) :
     totalVariationOn μ Ω u = totalVariationOn μ Ω v := by
   simp_rw [totalVariationOn_def, integral_divergenceCLM_mul_congr_ae h]
 
-/-- An admissible test vector field on `Ω` whose support lies in another open set `Ω'` is
-admissible on `Ω'`, so its pairing is bounded by the total variation on `Ω'`. -/
+/-- An admissible test vector field on {lean}`Ω` whose support lies in another open set {lean}`Ω'`
+is admissible on {lean}`Ω'`, so its pairing is bounded by the total variation on {lean}`Ω'`. -/
 theorem ofReal_integral_le_totalVariationOn_of_tsupport_subset (φ : 𝓓(Ω, E))
     (hφ : ∀ x, ‖φ x‖ ≤ 1) (hΩ' : tsupport φ ⊆ Ω') :
     ENNReal.ofReal (∫ x, divergenceCLM φ x * u x ∂μ) ≤ totalVariationOn μ Ω' u := by
@@ -173,14 +181,14 @@ theorem ofReal_integral_le_totalVariationOn_of_tsupport_subset (φ : 𝓓(Ω, E)
   have hφ' (x : E) : divergenceCLM φ' x = divergenceCLM φ x := by simp [φ']
   simpa only [hφ'] using ofReal_integral_le_totalVariationOn (μ := μ) (u := u) φ' hφ
 
-/-- **Monotonicity in the open set.** A test vector field on a smaller open set is one on the
+/-- *Monotonicity in the open set.* A test vector field on a smaller open set is one on the
 larger set, so the total variation grows with the open set. -/
 theorem totalVariationOn_mono (h : Ω' ≤ Ω) :
     totalVariationOn μ Ω' u ≤ totalVariationOn μ Ω u :=
   totalVariationOn_le_iff.mpr fun φ hφ =>
     ofReal_integral_le_totalVariationOn_of_tsupport_subset φ hφ (φ.tsupport_subset.trans h)
 
-/-- **Inner continuity in the open set.** The total variation on the union of a directed family
+/-- *Inner continuity in the open set.* The total variation on the union of a directed family
 of open sets is the supremum of the total variations on its members. -/
 theorem totalVariationOn_iSup {ι : Type*} {Ω : ι → Opens E}
     (hΩ : Directed (· ≤ ·) Ω) :
@@ -198,8 +206,8 @@ theorem totalVariationOn_iSup {ι : Type*} {Ω : ι → Opens E}
     (fun i => (Ω i).isOpen) (by simpa using φ.tsupport_subset) (hΩ.mono_comp _ fun _ _ h => h)
   exact le_iSup_of_le i (ofReal_integral_le_totalVariationOn_of_tsupport_subset φ hφ hi)
 
-/-- **Countable subadditivity in the open set.** For `u` locally integrable on `⋃ Ωᵢ`,
-`|Du|(⋃ Ωᵢ) ≤ ∑ |Du|(Ωᵢ)`. -/
+/-- *Countable subadditivity in the open set.* For {lean}`u` locally integrable on
+$`\bigcup \Omega_i`, $`|Du|(\bigcup \Omega_i) \le \sum |Du|(\Omega_i)`. -/
 theorem totalVariationOn_iSup_le_tsum [OpensMeasurableSpace E] {ι : Type*} {Ω : ι → Opens E}
     (hu : LocallyIntegrableOn u (⨆ i, Ω i : Opens E) μ) :
     totalVariationOn μ (⨆ i, Ω i) u ≤ ∑' i, totalVariationOn μ (Ω i) u := by
@@ -225,8 +233,8 @@ theorem totalVariationOn_iSup_le_tsum [OpensMeasurableSpace E] {ι : Type*} {Ω 
         rw [Finset.sum_coe_sort s fun i => totalVariationOn μ (Ω i) u]
         exact _root_.sum_le_tsum s
 
-/-- **Subadditivity in the open set.** For `u` locally integrable on `Ω ∪ Ω'`,
-`|Du|(Ω ∪ Ω') ≤ |Du|(Ω) + |Du|(Ω')`. -/
+/-- *Subadditivity in the open set.* For {lean}`u` locally integrable on $`\Omega \cup \Omega'`,
+$`|Du|(\Omega \cup \Omega') \le |Du|(\Omega) + |Du|(\Omega')`. -/
 theorem totalVariationOn_sup_le [OpensMeasurableSpace E]
     (hu : LocallyIntegrableOn u (Ω ⊔ Ω') μ) :
     totalVariationOn μ (Ω ⊔ Ω') u ≤ totalVariationOn μ Ω u + totalVariationOn μ Ω' u := by
@@ -234,8 +242,9 @@ theorem totalVariationOn_sup_le [OpensMeasurableSpace E]
     (by rwa [iSup_bool_eq])
   rwa [iSup_bool_eq, tsum_fintype, Fintype.sum_bool, Bool.cond_true, Bool.cond_false] at h
 
-/-- For admissible test vector fields `φ₁` on `Ω` and `φ₂` on `Ω'` (`‖φᵢ x‖ ≤ 1`) with disjoint
-supports, the positive parts of their pairings with `u` add up to at most `|Du|(Ω ∪ Ω')`. -/
+/-- For admissible test vector fields {lean}`φ₁` on {lean}`Ω` and {lean}`φ₂` on {lean}`Ω'`
+($`\|\varphi_i x\| \le 1`) with disjoint supports, the positive parts of their pairings with
+{lean}`u` add up to at most $`|Du|(\Omega \cup \Omega')`. -/
 private theorem ofReal_integral_add_ofReal_integral_le_totalVariationOn_sup_of_disjoint_tsupport
     {φ₁ : 𝓓(Ω, E)} {φ₂ : 𝓓(Ω', E)} (h : Disjoint (tsupport φ₁) (tsupport φ₂))
     (h₁ : ∀ x, ‖φ₁ x‖ ≤ 1) (h₂ : ∀ x, ‖φ₂ x‖ ≤ 1) :
@@ -267,8 +276,9 @@ private theorem ofReal_integral_add_ofReal_integral_le_totalVariationOn_sup_of_d
   simp_rw [hdiv, add_mul]
   exact (integral_add (.of_integral_ne_zero ha₁.ne') (.of_integral_ne_zero ha₂.ne')).symm
 
-/-- **Additivity on disjoint open sets.** For `u` locally integrable on `Ω ∪ Ω'` with `Ω` and `Ω'`
-disjoint, `|Du|(Ω ∪ Ω') = |Du|(Ω) + |Du|(Ω')`. -/
+/-- *Additivity on disjoint open sets.* For {lean}`u` locally integrable on $`\Omega \cup \Omega'`
+with {lean}`Ω` and {lean}`Ω'` disjoint, $`|Du|(\Omega \cup \Omega') = |Du|(\Omega) + |Du|(\Omega')`.
+-/
 theorem totalVariationOn_sup_of_disjoint [OpensMeasurableSpace E]
     (hu : LocallyIntegrableOn u (Ω ⊔ Ω') μ) (h : Disjoint Ω Ω') :
     totalVariationOn μ (Ω ⊔ Ω') u = totalVariationOn μ Ω u + totalVariationOn μ Ω' u := by
@@ -281,7 +291,7 @@ theorem totalVariationOn_sup_of_disjoint [OpensMeasurableSpace E]
     ofReal_integral_add_ofReal_integral_le_totalVariationOn_sup_of_disjoint_tsupport
       ((Opens.coe_disjoint.2 h).mono φ₁.tsupport_subset φ₂.tsupport_subset) h₁ h₂
 
-/-- The total variation of `-u` is that of `u`. -/
+/-- The total variation of $`-u` is that of {lean}`u`. -/
 @[simp]
 theorem totalVariationOn_neg : totalVariationOn μ Ω (-u) = totalVariationOn μ Ω u := by
   have key : ∀ w : E → ℝ, totalVariationOn μ Ω (-w) ≤ totalVariationOn μ Ω w := fun w =>
@@ -292,7 +302,8 @@ theorem totalVariationOn_neg : totalVariationOn μ Ω (-u) = totalVariationOn μ
       exact ofReal_integral_le_totalVariationOn (-φ) fun x => by simpa using hφ x
   exact le_antisymm (key u) (by simpa using key (-u))
 
-/-- The total variation is positively homogeneous: `|D(c u)|(Ω) = c |Du|(Ω)` for `c ≥ 0`. -/
+/-- The total variation is positively homogeneous: $`|D(c u)|(\Omega) = c \, |Du|(\Omega)` for
+$`c \ge 0`. -/
 theorem totalVariationOn_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) :
     totalVariationOn μ Ω (c • u) = ENNReal.ofReal c * totalVariationOn μ Ω u := by
   simp_rw [totalVariationOn_def, ENNReal.mul_iSup]
@@ -302,7 +313,7 @@ theorem totalVariationOn_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) :
   simp only [Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- The total variation is absolutely homogeneous: `|D(c u)|(Ω) = |c| |Du|(Ω)`. -/
+/-- The total variation is absolutely homogeneous: $`|D(c u)|(\Omega) = |c| \, |Du|(\Omega)`. -/
 theorem totalVariationOn_smul (c : ℝ) :
     totalVariationOn μ Ω (c • u) = ‖c‖ₑ * totalVariationOn μ Ω u := by
   rw [Real.eNorm_eq_ofReal_abs]
@@ -320,7 +331,7 @@ theorem totalVariationOn_smul_measure (c : ℝ≥0) :
   rw [integral_smul_nnreal_measure, NNReal.smul_def, smul_eq_mul, ENNReal.ofReal_mul c.coe_nonneg,
     ENNReal.ofReal_coe_nnreal]
 
-/-- A test vector field bounded by `c` pairs to at most `c |Du|(Ω)`. -/
+/-- A test vector field bounded by {lean}`c` pairs to at most $`c \, |Du|(\Omega)`. -/
 theorem ofReal_abs_integral_le_ofReal_mul_totalVariationOn (φ : 𝓓(Ω, E)) {c : ℝ}
     (hφ : ∀ x, ‖φ x‖ ≤ c) :
     ENNReal.ofReal |∫ x, divergenceCLM φ x * u x ∂μ| ≤
@@ -338,9 +349,10 @@ theorem ofReal_abs_integral_le_ofReal_mul_totalVariationOn (φ : 𝓓(Ω, E)) {c
     field_simp
   · simpa [norm_smul, abs_of_pos hc, inv_mul_le_iff₀ hc] using hφ x
 
-/-- **Subadditivity.** For `u` locally integrable on `Ω`,
-`|D(u + v)|(Ω) ≤ |Du|(Ω) + |Dv|(Ω)`. No integrability of `v` is needed: when `div φ * v` is not
-integrable, neither is `div φ * (u + v)`, and its pairing is `0`. -/
+/-- *Subadditivity.* For {lean}`u` locally integrable on {lean}`Ω`,
+$`|D(u + v)|(\Omega) \le |Du|(\Omega) + |Dv|(\Omega)`. No integrability of {lean}`v` is needed: when
+$`\operatorname{div}(\varphi) \cdot v` is not integrable, neither is
+$`\operatorname{div}(\varphi) \cdot (u + v)`, and its pairing is $`0`. -/
 theorem totalVariationOn_add_le [OpensMeasurableSpace E] (hu : LocallyIntegrableOn u Ω μ) :
     totalVariationOn μ Ω (u + v) ≤ totalVariationOn μ Ω u + totalVariationOn μ Ω v := by
   refine totalVariationOn_le_iff.mpr fun φ hφ => ?_
@@ -362,7 +374,7 @@ section Haar
 variable [BorelSpace E] [μ.IsAddHaarMeasure]
 
 /-- Against an additive Haar measure, adding a constant does not change the total variation.
-No integrability of `u` is needed. -/
+No integrability of {lean}`u` is needed. -/
 @[simp]
 theorem totalVariationOn_add_const (c : ℝ) :
     totalVariationOn μ Ω (fun x => u x + c) = totalVariationOn μ Ω u := by
@@ -378,8 +390,8 @@ theorem totalVariationOn_add_const (c : ℝ) :
   · rw [integral_undef hu, integral_undef fun h => hu <| by
       simpa only [Pi.sub_def, add_sub_cancel_right] using h.sub hc]
 
-/-- Against an additive Haar measure, `c - u` has the same total variation as `u`. No
-integrability of `u` is needed. -/
+/-- Against an additive Haar measure, $`c - u` has the same total variation as {lean}`u`. No
+integrability of {lean}`u` is needed. -/
 @[simp]
 theorem totalVariationOn_const_sub (c : ℝ) :
     totalVariationOn μ Ω (fun x => c - u x) = totalVariationOn μ Ω u := by
@@ -395,9 +407,9 @@ end Haar
 
 /-! ### Lower semicontinuity -/
 
-/-- **Lower semicontinuity under distributional convergence.** If `u i → u₀` as distributions
-on `Ω`, that is `∫ ψ * u i → ∫ ψ * u₀` for every scalar test function `ψ` on `Ω`, then
-`|Du₀|(Ω) ≤ liminf |Du i|(Ω)`. -/
+/-- *Lower semicontinuity under distributional convergence.* If $`u i \to u_0` as distributions on
+{lean}`Ω`, that is $`\int \psi \cdot u(i) \to \int \psi \cdot u_0` for every scalar test function
+$`\psi` on {lean}`Ω`, then $`|Du_0|(\Omega) \le \liminf |D u(i)|(\Omega)`. -/
 theorem totalVariationOn_le_liminf_of_tendsto_integral {ι : Type*} {l : Filter ι}
     {u : ι → E → ℝ} {u₀ : E → ℝ}
     (h : ∀ ψ : 𝓓(Ω, ℝ), Tendsto (fun i => ∫ x, ψ x * u i x ∂μ) l (𝓝 (∫ x, ψ x * u₀ x ∂μ))) :
@@ -409,8 +421,9 @@ theorem totalVariationOn_le_liminf_of_tendsto_integral {ι : Type*} {l : Filter 
   rw [← ((ENNReal.continuous_ofReal.tendsto _).comp (h (divergenceCLM φ))).liminf_eq]
   exact liminf_le_liminf (.of_forall fun i => ofReal_integral_le_totalVariationOn φ hφ)
 
-/-- **Lower semicontinuity under `L¹_loc` convergence.** If `u i → u₀` in `L¹_loc(Ω)`, that is
-`∫_K |u i - u₀| → 0` for every compact `K ⊆ Ω`, then `|Du₀|(Ω) ≤ liminf |Du i|(Ω)`. -/
+/-- *Lower semicontinuity under $`L^1_{\mathrm{loc}}` convergence.* If $`u i \to u_0` in
+$`L^1_{\mathrm{loc}}(\Omega)`, that is $`\int_K |u i - u_0| \to 0` for every compact
+$`K \subseteq \Omega`, then $`|Du_0|(\Omega) \le \liminf |D u(i)|(\Omega)`. -/
 theorem totalVariationOn_le_liminf [OpensMeasurableSpace E] {ι : Type*} {l : Filter ι}
     {u : ι → E → ℝ} {u₀ : E → ℝ} (hu : ∀ᶠ i in l, LocallyIntegrableOn (u i) Ω μ)
     (hu₀ : LocallyIntegrableOn u₀ Ω μ)
@@ -441,9 +454,10 @@ theorem totalVariationOn_le_liminf [OpensMeasurableSpace E] {ι : Type*} {l : Fi
       (by simpa using ψ.integrable_smul hu₀)]
   simpa only [mul_sub] using hbound fun x => u i x - u₀ x
 
-/-- **Convergence of variations from an upper bound.** If `w i → u` in `L¹_loc(Ω)` and the
-variations of the `w i` exceed that of `u` by amounts tending to zero, then the variations converge.
-Lower semicontinuity (`totalVariationOn_le_liminf`) gives the lower bound. -/
+/-- *Convergence of variations from an upper bound.* If $`w i \to u` in
+$`L^1_{\mathrm{loc}}(\Omega)` and the variations of the $`w(i)` exceed that of {lean}`u` by amounts
+tending to zero, then the variations converge. Lower semicontinuity
+({name}`totalVariationOn_le_liminf`) gives the lower bound. -/
 theorem tendsto_totalVariationOn_of_le_add [OpensMeasurableSpace E] {ι : Type*} {l : Filter ι}
     {w : ι → E → ℝ} (hw : ∀ i, LocallyIntegrableOn (w i) Ω μ)
     (hu : LocallyIntegrableOn u Ω μ)
@@ -459,8 +473,8 @@ theorem tendsto_totalVariationOn_of_le_add [OpensMeasurableSpace E] {ι : Type*}
   rw [add_zero] at hbound
   exact (limsup_le_limsup (.of_forall hwb)).trans_eq hbound.limsup_eq
 
-/-- **Lower semicontinuity under `L¹(Ω)` convergence.** If `u i → v` in `L¹(Ω)`, then
-`|Dv|(Ω) ≤ liminf |Du i|(Ω)`. -/
+/-- *Lower semicontinuity under $`L^1(\Omega)` convergence.* If $`u i \to v` in $`L^1(\Omega)`, then
+$`|Dv|(\Omega) \le \liminf |D u(i)|(\Omega)`. -/
 theorem totalVariationOn_le_liminf_of_tendsto_L1 [OpensMeasurableSpace E] {ι : Type*}
     {l : Filter ι} {u : ι → E →₁[μ.restrict Ω] ℝ}
     {v : E →₁[μ.restrict Ω] ℝ} (h : Tendsto u l (𝓝 v)) :
@@ -476,8 +490,8 @@ theorem totalVariationOn_le_liminf_of_tendsto_L1 [OpensMeasurableSpace E] {ι : 
     (lintegral_mono_set hK :
       (∫⁻ x in K, ‖u i x - v x‖ₑ ∂μ) ≤ ∫⁻ x in Ω, ‖u i x - v x‖ₑ ∂μ)
 
-/-- A bound on the total variation holding frequently along `l` is preserved under convergence
-in `L¹(Ω)` along `l`. -/
+/-- A bound on the total variation holding frequently along {lean}`l` is preserved under convergence
+in $`L^1(\Omega)` along {lean}`l`. -/
 theorem totalVariationOn_le_of_tendsto_L1 [OpensMeasurableSpace E] {ι : Type*}
     {l : Filter ι} {u : ι → E →₁[μ.restrict Ω] ℝ}
     {v : E →₁[μ.restrict Ω] ℝ} {C : ℝ≥0∞} (h : Tendsto u l (𝓝 v))
@@ -487,9 +501,9 @@ theorem totalVariationOn_le_of_tendsto_L1 [OpensMeasurableSpace E] {ι : Type*}
 
 /-! ### Weakly differentiable functions -/
 
-/-- **A weakly differentiable function has variation at most `∫_Ω ‖Du‖`.** If `u` has weak
-derivative `U` on `Ω`, then `|Du|(Ω) ≤ ∫_Ω ‖U‖`. In particular a function in `W^{1,1}(Ω)` has
-bounded variation on `Ω`. -/
+/-- *A weakly differentiable function has variation at most $`\int_\Omega \|Du\|`.* If {lean}`u` has
+weak derivative {lean}`U` on {lean}`Ω`, then $`|Du|(\Omega) \le \int_\Omega \|U\|`. In particular a
+function in $`W^{1,1}(\Omega)` has bounded variation on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.totalVariationOn_le_setLIntegral_enorm [OpensMeasurableSpace E]
     {U : E → E →L[ℝ] ℝ} (h : HasWeakFDerivOn μ Ω u U) :
     totalVariationOn μ Ω u ≤ ∫⁻ x in Ω, ‖U x‖ₑ ∂μ := by
@@ -500,9 +514,9 @@ theorem HasWeakFDerivOn.totalVariationOn_le_setLIntegral_enorm [OpensMeasurableS
   rw [← Real.eNorm_eq_ofReal_abs]
   exact φ.enorm_integral_apply_le_setLIntegral_enorm hφ U
 
-/-- **A weakly differentiable function has locally finite variation.** If `u` has a weak
-derivative on `Ω`, every compact `K ⊆ Ω` has an open neighbourhood on which the variation of `u`
-is finite. -/
+/-- *A weakly differentiable function has locally finite variation.* If {lean}`u` has a weak
+derivative on {lean}`Ω`, every compact $`K \subseteq \Omega` has an open neighbourhood on which the
+variation of {lean}`u` is finite. -/
 theorem HasWeakFDerivOn.exists_totalVariationOn_ne_top [OpensMeasurableSpace E]
     {U : E → E →L[ℝ] ℝ} (h : HasWeakFDerivOn μ Ω u U) {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ V : Opens E, K ⊆ (V : Set E) ∧ totalVariationOn μ V u ≠ ∞ := by
@@ -517,10 +531,10 @@ section Haar
 variable [BorelSpace E] [μ.IsAddHaarMeasure]
 
 omit [μ.IsAddHaarMeasure] in
-/-- **The total variation of a weakly differentiable function.** If `u` has weak derivative `U`
-on `Ω`, then `|Du|(Ω) = ∫_Ω ‖U‖`, for any measure `μ`. In particular a function in
-`W^{1,1}(Ω)` has bounded variation on `Ω`, and its variation is the `L¹(Ω)` norm of its weak
-derivative. -/
+/-- *The total variation of a weakly differentiable function.* If {lean}`u` has weak derivative
+{lean}`U` on {lean}`Ω`, then $`|Du|(\Omega) = \int_\Omega \|U\|`, for any measure {lean}`μ`. In
+particular a function in $`W^{1,1}(\Omega)` has bounded variation on {lean}`Ω`, and its variation is
+the $`L^1(\Omega)` norm of its weak derivative. -/
 theorem HasWeakFDerivOn.totalVariationOn_eq_setLIntegral_enorm {U : E → E →L[ℝ] ℝ}
     (h : HasWeakFDerivOn μ Ω u U) :
     totalVariationOn μ Ω u = ∫⁻ x in Ω, ‖U x‖ₑ ∂μ := by
@@ -538,23 +552,23 @@ theorem HasWeakFDerivOn.totalVariationOn_eq_setLIntegral_enorm {U : E → E →L
     ENNReal.ofReal (∫ x, U x (φ x) ∂μ))
 
 omit [μ.IsAddHaarMeasure] in
-/-- A weakly differentiable function has finite total variation on `Ω`, for any measure `μ`,
-exactly when its weak derivative is integrable on `Ω`. -/
+/-- A weakly differentiable function has finite total variation on {lean}`Ω`, for any measure
+{lean}`μ`, exactly when its weak derivative is integrable on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.totalVariationOn_lt_top_iff_integrableOn {U : E → E →L[ℝ] ℝ}
     (h : HasWeakFDerivOn μ Ω u U) : totalVariationOn μ Ω u < ∞ ↔ IntegrableOn U Ω μ := by
   rw [h.totalVariationOn_eq_setLIntegral_enorm, ← hasFiniteIntegral_iff_eNorm]
   exact ⟨fun hfi => ⟨h.locallyIntegrableOn_deriv.aestronglyMeasurable, hfi⟩,
     Integrable.hasFiniteIntegral⟩
 
-/-- **The total variation of a locally Lipschitz function**, in particular of a `C¹` function,
-is the integral of the norm of its classical derivative: `|Du|(Ω) = ∫_Ω ‖Du‖`, against an
-additive Haar measure. -/
+/-- *The total variation of a locally Lipschitz function*, in particular of a $`C^1` function, is
+the integral of the norm of its classical derivative: $`|Du|(\Omega) = \int_\Omega \|Du\|`, against
+an additive Haar measure. -/
 theorem _root_.LocallyLipschitzOn.totalVariationOn_eq_setLIntegral_enorm_fderiv
     (hu : LocallyLipschitzOn Ω u) :
     totalVariationOn μ Ω u = ∫⁻ x in Ω, ‖fderiv ℝ u x‖ₑ ∂μ :=
   hu.hasWeakFDerivOn_fderiv.totalVariationOn_eq_setLIntegral_enorm
 
-/-- A compactly supported Lipschitz function, in particular a compactly supported `C¹` function,
+/-- A compactly supported Lipschitz function, in particular a compactly supported $`C^1` function,
 has finite total variation on every open set, against an additive Haar measure. -/
 theorem _root_.HasCompactSupport.totalVariationOn_lt_top {K : ℝ≥0} (huc : HasCompactSupport u)
     (hu : LipschitzWith K u) : totalVariationOn μ Ω u < ⊤ := by

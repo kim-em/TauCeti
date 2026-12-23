@@ -12,6 +12,9 @@ import TauCeti.Analysis.BoundedVariation.Convolution
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth approximation of sets of finite volume in perimeter
@@ -25,27 +28,26 @@ bounded set approximates it in measure.
 The approximations are positive regular superlevels of compactly supported smooth functions.
 Thus their smoothness is witnessed by defining functions, rather than assumed as a predicate.
 
-The first step is a truncation: cutting a set of finite measure by the closed half-spaces
-bounding a large cube does not increase its perimeter
-(`TauCeti.perimeter_inter_biInter_halfSpace_le`), so the set is the limit of bounded subsets whose
-perimeters converge to its own
-(`MeasureTheory.NullMeasurableSet.exists_isBounded_perimeter_approximation`).
-A bounded set is then approximated as follows. Mollify the indicator, choose regular levels in
-intervals expanding to `(0, 1)`, and use
-`ContDiff.exists_mem_Ioo_isCompact_closure_perimeter_le` for perimeter control. The quantitative
-threshold estimate `Measure.measure_symmDiff_setOf_lt_indicator_le` controls the volume error
-uniformly in each interval. Lower semicontinuity then supplies the reverse perimeter bound.
-Null modifications of the original set require no choice of a Borel representative.
+The first step is a truncation: cutting a set of finite measure by the closed half-spaces bounding a
+large cube does not increase its perimeter ({name}`TauCeti.perimeter_inter_biInter_halfSpace_le`),
+so the set is the limit of bounded subsets whose perimeters converge to its own
+({name}`MeasureTheory.NullMeasurableSet.exists_isBounded_perimeter_approximation`). A bounded set is
+then approximated as follows. Mollify the indicator, choose regular levels in intervals expanding to
+$`(0, 1)`, and use {name}`ContDiff.exists_mem_Ioo_isCompact_closure_perimeter_le` for perimeter
+control. The quantitative threshold estimate
+{name (full := MeasureTheory.Measure.measure_symmDiff_setOf_lt_indicator_le)}`Measure.measure_symmDiff_setOf_lt_indicator_le`
+controls the volume error uniformly in each interval. Lower semicontinuity then supplies the reverse
+perimeter bound. Null modifications of the original set require no choice of a Borel representative.
 
 ## Main results
 
-* `MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`: approximation of a set
-  of finite measure by bounded open sets with smooth boundary, in measure and in perimeter.
+* {forward}`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`: approximation of
+  a set of finite measure by bounded open sets with smooth boundary, in measure and in perimeter.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.2.2.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 13.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.2.2.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 13.
 -/
 
 public section
@@ -136,7 +138,7 @@ private theorem exists_regular_superlevel_approximation (hs : NullMeasurableSet 
     _ = ENNReal.ofReal ε := by
         rw [← ENNReal.ofReal_add (half_pos hε).le (half_pos hε).le, add_halves]
 
-/-- **Smooth approximation of sets of finite volume.** Every null-measurable set of finite
+/-- *Smooth approximation of sets of finite volume.* Every null-measurable set of finite
 measure is approximated in volume and perimeter by bounded open sets with smooth boundary. The
 sets are positive regular superlevels of compactly supported smooth functions and have finite
 perimeter; their frontiers are the corresponding regular levels. Perimeters are extended-valued,

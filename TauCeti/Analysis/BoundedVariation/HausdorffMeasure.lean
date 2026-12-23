@@ -9,52 +9,61 @@ public import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic
 public import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.Analysis.BoundedVariation.BlowUp
 import TauCeti.Analysis.BoundedVariation.LowerDensityEstimates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff measure on the reduced boundary is at most the perimeter measure
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` of dimension `n`,
-with Lebesgue measure, and let `s ⊆ E`. This file proves that the normalized
-`(n - 1)`-dimensional Hausdorff measure `μHE[n - 1]` of a set of points of the reduced boundary
-`∂*s` of `s` in `Ω` is at most its perimeter measure `|Dχ_s|`:
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` of dimension
+$`n`, with Lebesgue measure, and let $`s \subseteq E`. This file proves that the normalized
+$`(n - 1)`-dimensional Hausdorff measure $`\mu\mathrm{HE}[n - 1]` of a set of points of the reduced
+boundary $`\partial\cdot s` of $`s` in $`\Omega` is at most its perimeter measure $`|D\chi_s|`:
 
-`μHE[n - 1] (A) ≤ |Dχ_s| (A)`     for every `A ⊆ ∂*s`
+$`\mu\mathrm{HE}[n - 1](A) \le |D\chi_s|(A)`     for every $`A \subseteq \partial\cdot s`
 
-(`TauCeti.euclideanHausdorffMeasure_le_variationMeasure_preimage`), with the sharp constant one
-and with no measurability of `A`. In measure form, `μHE[n - 1]⌊∂*s ≤ |Dχ_s|`
-(`TauCeti.euclideanHausdorffMeasure_restrict_reducedBoundary_le_map_variationMeasure`). This is one
-of the two inequalities of the identity `|Dχ_s| = μHE[n - 1]⌊∂*s` in De Giorgi's structure theorem.
-The reverse inequality uses the rectifiability of the reduced boundary and is not proved here.
+({forward}`TauCeti.euclideanHausdorffMeasure_le_variationMeasure_preimage`), with the sharp constant
+one and with no measurability of $`A`. In measure form,
+$`\mu\mathrm{HE}[n - 1]\llcorner\partial^* s \le |D\chi_s|`
+({forward}`TauCeti.euclideanHausdorffMeasure_restrict_reducedBoundary_le_map_variationMeasure`).
+This is one of the two inequalities of the identity
+$`|D\chi_s| = \mu\mathrm{HE}[n - 1]\llcorner\partial^* s` in De Giorgi's structure theorem. The
+reverse inequality uses the rectifiability of the reduced boundary and is not proved here.
 
-The comparison rests on the lower density of `|Dχ_s|` at points of `∂*s`: for `n ≥ 2`,
-`|Dχ_s| (closedBall x r) / (ωₙ₋₁ rⁿ⁻¹) → 1` as `r → 0⁺`, where `ωₙ₋₁ rⁿ⁻¹` is the Lebesgue measure
-of a closed ball of radius `r` in `ℝⁿ⁻¹`
-(`TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`), and for `n = 1`, where
-`μHE[0]` is counting measure, `1 ≤ |Dχ_s| (closedBall x r)` for small `r`
-(`TauCeti.eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank_eq_one`, whose
-factor `Measure.addHaarScalarFactor volume volume` is `1`).
+The comparison rests on the lower density of $`|D\chi_s|` at points of $`\partial\cdot s`: for
+$`n \ge 2`, $`|D\chi_s|(\operatorname{closedBall}(x, r)) / (\omega_{n-1} r^{n-1}) \to 1` as
+$`r \to 0^+`, where $`\omega_{n-1} r^{n-1}` is the Lebesgue measure of a closed ball of radius $`r`
+in $`\mathbb{R}^{n-1}` ({name}`TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`),
+and for $`n = 1`, where $`\mu\mathrm{HE}[0]` is counting measure,
+$`1 \le |D\chi_s|(\operatorname{closedBall}(x, r))` for small $`r`
+({name}`TauCeti.eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank_eq_one`,
+whose factor {name}`MeasureTheory.Measure.addHaarScalarFactor` of
+{name}`MeasureTheory.MeasureSpace.volume` (volume) with itself is $`1`).
 
 Consequences:
 
-* `TauCeti.euclideanHausdorffMeasure_reducedBoundary_inter_le_perimeter` and
-  `TauCeti.euclideanHausdorffMeasure_reducedBoundary_le_perimeter`: the `(n - 1)`-dimensional
-  measure of the reduced boundary is at most the perimeter, `μHE[n - 1] (∂*s ∩ U) ≤ P(s; U)` for
-  every open `U`; in particular `μHE[n - 1] (∂*s) ≤ P(s; Ω)`.
-* `TauCeti.euclideanHausdorffMeasure_reducedBoundary_inter_lt_top`: the reduced boundary has
-  locally finite `μHE[n - 1]` measure in `Ω`, `μHE[n - 1] (∂*s ∩ K) < ∞` for every compact
-  `K ⊆ Ω`, which is the finiteness hypothesis of the density theorem for countably rectifiable
-  sets, for the pieces `∂*s ∩ K`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_reducedBoundary_inter_le_perimeter` and
+  {forward}`TauCeti.euclideanHausdorffMeasure_reducedBoundary_le_perimeter`: the
+  $`(n - 1)`-dimensional measure of the reduced boundary is at most the perimeter,
+  $`\mu\mathrm{HE}[n - 1](\partial^* s \cap U) \le P(s; U)` for every open $`U`; in particular
+  $`\mu\mathrm{HE}[n - 1](\partial^* s) \le P(s; \Omega)`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_reducedBoundary_inter_lt_top`: the reduced boundary
+  has locally finite $`\mu\mathrm{HE}[n - 1]` measure in $`\Omega`,
+  $`\mu\mathrm{HE}[n - 1](\partial^* s \cap K) < \infty` for every compact $`K \subseteq \Omega`,
+  which is the finiteness hypothesis of the density theorem for countably rectifiable sets, for the
+  pieces $`\partial\cdot s \cap K`.
 
-The comparison in the other direction, `|Dχ_s| (A) ≤ n ω_n μH[n - 1] (A)` for `A ⊆ ∂*s` with the
-raw Hausdorff measure and a nonsharp constant, is
-`TauCeti.variationMeasure_preimage_le_mul_hausdorffMeasure`.
+The comparison in the other direction, $`|D\chi_s|(A) \le n \, \omega_n \, \mu\mathrm{H}[n - 1](A)`
+for $`A \subseteq \partial\cdot s` with the raw Hausdorff measure and a nonsharp constant, is
+{name}`TauCeti.variationMeasure_preimage_le_mul_hausdorffMeasure`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Theorem 15.9
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Theorem 15.9
   (De Giorgi's structure theorem) and its proof.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
-  §5.8 (the structure theorem for `∂*E`), using the density comparison of §2.4.2.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
+  §5.8 (the structure theorem for $`\partial\cdot E`), using the density comparison of §2.4.2.
 -/
 
 public section
@@ -67,9 +76,10 @@ open scoped ENNReal Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω U : Opens E} {s : Set E}
 
-/-- **Hausdorff measure on the reduced boundary is at most the perimeter measure.** Let `E` have
-dimension `n`, with Lebesgue measure. Every set `A` of points of the reduced boundary `∂*s` of
-`s` in `Ω` satisfies `μHE[n - 1] (A) ≤ |Dχ_s| (A)`. No measurability of `A` is assumed. -/
+/-- *Hausdorff measure on the reduced boundary is at most the perimeter measure.* Let {lean}`E` have
+dimension $`n`, with Lebesgue measure. Every set {lean}`A` of points of the reduced boundary
+$`\partial\cdot s` of {lean}`s` in {lean}`Ω` satisfies $`\mu\mathrm{HE}[n - 1](A) \le |D\chi_s|(A)`.
+No measurability of {lean}`A` is assumed. -/
 theorem euclideanHausdorffMeasure_le_variationMeasure_preimage {A : Set E}
     (hA : A ⊆ reducedBoundary volume Ω s) :
     μHE[finrank ℝ E - 1] A ≤
@@ -101,10 +111,10 @@ theorem euclideanHausdorffMeasure_le_variationMeasure_preimage {A : Set E}
   rw [← Subtype.preimage_closedBall]
   exact ENNReal.mul_le_of_le_div hr.le
 
-/-- **Hausdorff measure on the reduced boundary is at most the perimeter measure**, measure form.
-Let `E` have dimension `n`, with Lebesgue measure. The restriction of `μHE[n - 1]` to the
-reduced boundary of `s` in `Ω` is at most the perimeter measure `|Dχ_s|`, viewed as a measure on
-the ambient space. -/
+/-- *Hausdorff measure on the reduced boundary is at most the perimeter measure*, measure form. Let
+{lean}`E` have dimension $`n`, with Lebesgue measure. The restriction of $`\mu\mathrm{HE}[n - 1]` to
+the reduced boundary of {lean}`s` in {lean}`Ω` is at most the perimeter measure $`|D\chi_s|`, viewed
+as a measure on the ambient space. -/
 theorem euclideanHausdorffMeasure_restrict_reducedBoundary_le_map_variationMeasure :
     μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s) ≤
       (variationMeasure volume Ω (s.indicator 1)).map ((↑) : Ω → E) := by
@@ -113,9 +123,10 @@ theorem euclideanHausdorffMeasure_restrict_reducedBoundary_le_map_variationMeasu
   exact (euclideanHausdorffMeasure_le_variationMeasure_preimage inter_subset_right).trans
     (measure_mono (preimage_mono inter_subset_left))
 
-/-- **The measure of the reduced boundary is at most the perimeter**, localized. Let `E` have
-dimension `n`, with Lebesgue measure. For every open `U`, the part of the reduced boundary
-of `s` in `Ω` lying in `U` satisfies `μHE[n - 1] (∂*s ∩ U) ≤ P(s; U)`. -/
+/-- *The measure of the reduced boundary is at most the perimeter*, localized. Let {lean}`E` have
+dimension $`n`, with Lebesgue measure. For every open {lean}`U`, the part of the reduced boundary of
+{lean}`s` in {lean}`Ω` lying in {lean}`U` satisfies
+$`\mu\mathrm{HE}[n - 1](\partial^* s \cap U) \le P(s; U)`. -/
 theorem euclideanHausdorffMeasure_reducedBoundary_inter_le_perimeter :
     μHE[finrank ℝ E - 1] (reducedBoundary volume Ω s ∩ U) ≤ perimeter volume U s := by
   by_cases h : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω volume ∧ ∀ K, IsCompact K →
@@ -126,17 +137,17 @@ theorem euclideanHausdorffMeasure_reducedBoundary_inter_le_perimeter :
       (measure_mono (preimage_mono fun x hx => ⟨hx.2, reducedBoundary_subset hx.1⟩))
   · simp [reducedBoundary_eq_empty_of_not h]
 
-/-- **The measure of the reduced boundary is at most the perimeter.** Let `E` have dimension
-`n`, with Lebesgue measure. The reduced boundary of `s` in `Ω` satisfies
-`μHE[n - 1] (∂*s) ≤ P(s; Ω)`. -/
+/-- *The measure of the reduced boundary is at most the perimeter.* Let {lean}`E` have dimension
+$`n`, with Lebesgue measure. The reduced boundary of {lean}`s` in {lean}`Ω` satisfies
+$`\mu\mathrm{HE}[n - 1](\partial^* s) \le P(s; \Omega)`. -/
 theorem euclideanHausdorffMeasure_reducedBoundary_le_perimeter :
     μHE[finrank ℝ E - 1] (reducedBoundary volume Ω s) ≤ perimeter volume Ω s := by
   simpa only [inter_eq_left.2 reducedBoundary_subset] using
     euclideanHausdorffMeasure_reducedBoundary_inter_le_perimeter (Ω := Ω) (U := Ω) (s := s)
 
-/-- **The reduced boundary has locally finite Hausdorff measure.** Let `E` have dimension `n`, with
-Lebesgue measure. For every compact `K ⊆ Ω`, the part of the reduced boundary of `s` in `Ω`
-lying in `K` has finite `(n - 1)`-dimensional measure. -/
+/-- *The reduced boundary has locally finite Hausdorff measure.* Let {lean}`E` have dimension $`n`,
+with Lebesgue measure. For every compact $`K \subseteq \Omega`, the part of the reduced boundary of
+{lean}`s` in {lean}`Ω` lying in {lean}`K` has finite $`(n - 1)`-dimensional measure. -/
 theorem euclideanHausdorffMeasure_reducedBoundary_inter_lt_top {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) :
     μHE[finrank ℝ E - 1] (reducedBoundary volume Ω s ∩ K) < ∞ := by

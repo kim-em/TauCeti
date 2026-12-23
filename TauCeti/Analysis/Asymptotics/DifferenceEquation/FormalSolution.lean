@@ -13,91 +13,99 @@ public import TauCeti.Analysis.Asymptotics.Expansion.Basic
 import TauCeti.Analysis.Asymptotics.TruncatedPowerSeries
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal solutions of second-order linear difference equations
 
 Consider the difference equation
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = 0`
+  $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0`
 
-whose coefficients have expansions `f n ∼ ∑ fₛ n⁻ˢ` and `g n ∼ ∑ gₛ n⁻ˢ` as `n → ∞`. Let `ρ` be
-a root of the characteristic equation `ρ² + f₀ ρ + g₀ = 0`, and let `α` satisfy
-`α (f₀ ρ + 2 g₀) = f₁ ρ + g₁`. Substituting the formal series `ρⁿ n^α ∑ aₛ n⁻ˢ` into the equation
-leads to the recursion
+whose coefficients have expansions $`f(n) \sim \sum f_s n^{-s}` and $`g(n) \sim \sum g_s n^{-s}` as
+$`n \to \infty`. Let $`\rho` be a root of the characteristic equation
+$`\rho^2 + f_0 \rho + g_0 = 0`, and let $`\alpha` satisfy
+$`\alpha (f_0 \rho + 2 g_0) = f_1 \rho + g_1`. Substituting the formal series
+$`\rho^n n^{\alpha} \sum a_s n^{-s}` into the equation leads to the recursion
 
-  `ρ (f₀ + 2ρ) s aₛ = ∑_{r=1}^{s} (ρ² 2^{r+1} C(α+r-s, r+1)
-    + ρ ∑_{q=0}^{r+1} C(α+r-s, r+1-q) f_q + g_{r+1}) a_{s-r}`
+  $`\rho (f_0 + 2\rho) s a_s = \sum_{r=1}^{s} \left(\rho^2 2^{r+1} C(\alpha+r-s, r+1) + \rho \sum_{q=0}^{r+1} C(\alpha+r-s, r+1-q) f_q + g_{r+1}\right) a_{s-r}`
 
-of DLMF 2.9.7, where `C(c, m)` is the binomial coefficient `Ring.choose c m`. This file proves
-that the formal series then satisfies the equation to every order: if `f` and `g` are known up
-to `O(n^{-N-1})`, the truncation after `N` terms leaves a residual
-`O(|ρ|ⁿ n^{Re α - N - 1})` (`TauCeti.isBigO_formalDifferenceSolution_residual`).
+of DLMF 2.9.7, where $`C(c, m)` is the binomial coefficient {name}`Ring.choose` $`c` $`m`. This file
+proves that the formal series then satisfies the equation to every order: if $`f` and $`g` are known
+up to $`O(n^{-N-1})`, the truncation after $`N` terms leaves a residual
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - N - 1})`
+({forward}`TauCeti.isBigO_formalDifferenceSolution_residual`).
 
-When `ρ (f₀ + 2ρ) ≠ 0`, the recursion determines the coefficients once `a₀` is fixed
-(`TauCeti.differenceCoeff`, normalized by `a₀ = 1`). For a root `ρ` of the characteristic equation
-this is DLMF's case of distinct characteristic roots under its assumption `g₀ ≠ 0`: then `ρ ≠ 0`,
-and `f₀ + 2ρ ≠ 0` says that `ρ` differs from the other root `-f₀ - ρ`. The actual
-solutions with the expansions `w(n) ∼ ρⁿ n^α ∑ aₛ n⁻ˢ` (DLMF 2.9.8) are obtained from these
-truncated formal solutions by solving a Volterra summation equation for the error, whose forcing
-term is the residual estimated here (Wong and Li); for the root of smaller modulus this is done in
-`TauCeti.Analysis.Asymptotics.DifferenceEquation.Recessive`.
+When $`\rho (f_0 + 2\rho) \ne 0`, the recursion determines the coefficients once $`a_0` is fixed
+({forward}`TauCeti.differenceCoeff`, normalized by $`a_0 = 1`). For a root $`\rho` of the
+characteristic equation this is DLMF's case of distinct characteristic roots under its assumption
+$`g_0 \ne 0`: then $`\rho \ne 0`, and $`f_0 + 2\rho \ne 0` says that $`\rho` differs from the other
+root $`-f_0 - \rho`. The actual solutions with the expansions
+$`w(n) \sim \rho^n n^{\alpha} \sum a_s n^{-s}` (DLMF 2.9.8) are obtained from these truncated formal
+solutions by solving a Volterra summation equation for the error, whose forcing term is the residual
+estimated here (Wong and Li); for the root of smaller modulus this is done in
+{module -checked}`TauCeti.Analysis.Asymptotics.DifferenceEquation.Recessive`.
 
 ## Main definitions
 
-* `TauCeti.differenceKernel fs gs ρ c r`: the coefficient
-  `ρ² 2^r C(c, r) + ρ ∑_{q ≤ r} f_q C(c, r - q) + g_r`, which multiplies `aₖ` in the coefficient
-  of `ρⁿ n^{α-k-r}` after substitution, with `c = α - k`.
-* `TauCeti.differenceResidualCoeff fs gs ρ α a t`: the coefficient of `ρⁿ n^{α-t}` in the
-  residual of the formal series `ρⁿ n^α ∑ aₛ n⁻ˢ`.
-* `TauCeti.formalDifferenceSolution a ρ α N n`: the truncation `ρⁿ n^α ∑_{s<N} aₛ n⁻ˢ`.
-* `TauCeti.differenceCoeff fs gs ρ α`: the coefficients defined by DLMF 2.9.7 with `a₀ = 1`,
-  which satisfy that recursion when `ρ (f₀ + 2ρ) ≠ 0`.
+* {forward}`TauCeti.differenceKernel` fs gs ρ c r: the coefficient
+  $`\rho^2 2^r C(c, r) + \rho \sum_{q \le r} f_q C(c, r - q) + g_r`, which multiplies $`a_k` in the
+  coefficient of $`\rho^n n^{\alpha-k-r}` after substitution, with $`c = \alpha - k`.
+* {forward}`TauCeti.differenceResidualCoeff` fs gs ρ α a t: the coefficient of
+  $`\rho^n n^{\alpha-t}` in the residual of the formal series $`\rho^n n^{\alpha} \sum a_s n^{-s}`.
+* {forward_lean}`TauCeti.formalDifferenceSolution a ρ α N n`: the truncation
+  $`\rho^n n^{\alpha} \sum_{s<N} a_s n^{-s}`.
+* {forward}`TauCeti.differenceCoeff` fs gs ρ α: the coefficients defined by DLMF 2.9.7 with
+  $`a_0 = 1`, which satisfy that recursion when $`\rho (f_0 + 2\rho) \ne 0`.
 
 ## Main results
 
-* `TauCeti.isBigO_formalDifferenceSolution_sub`: for `N ≤ M`, the truncations after `M` and after
-  `N` terms differ by `O(|ρ|ⁿ n^{Re α - N})`.
-* `TauCeti.isEquivalent_formalDifferenceSolution`: for `M ≥ 1` and `a₀ = 1`, the truncation
-  after `M` terms is asymptotic to `ρⁿ n^α`.
-* `TauCeti.isEquivalent_of_isBigO_sub_formalDifferenceSolution_one`: for `a₀ = 1`, a sequence
-  within `O(|ρ|ⁿ n^{Re α - 1})` of the leading term is asymptotic to `ρⁿ n^α`.
-* `TauCeti.hasAsymptoticExpansion_of_isBigO_sub_formalDifferenceSolution`: a sequence within
-  `O(|ρ|ⁿ n^{Re α - N})` of the truncation after `N` terms, for every `N`, has the asymptotic
-  expansion `ρⁿ n^α ∑ aₛ n⁻ˢ`.
-* `TauCeti.exists_hasAsymptoticExpansion_of_forall_isBigO_sub`: sequences close to the truncations
-  to each finite order, any two of which agree to all orders, give a sequence with the asymptotic
-  expansion `ρⁿ n^α ∑ aₛ n⁻ˢ`.
-* `TauCeti.isBigO_formalDifferenceSolution_residual_sub`: for arbitrary coefficients `a`, the
-  residual of the truncation after `N + 1` terms is
-  `ρⁿ n^α ∑_{t ≤ N} (differenceResidualCoeff fs gs ρ α a t) n⁻ᵗ + O(|ρ|ⁿ n^{Re α - N - 1})`.
-* `TauCeti.differenceResidualCoeff_congr`: for a root `ρ` of the characteristic equation, the
-  coefficient of `ρⁿ n^{α-t}` in the residual depends only on `aₛ` for `s < t`.
-* `TauCeti.differenceResidualCoeff_eq_zero`: under DLMF 2.9.5–2.9.7 the residual coefficients
-  vanish.
-* `TauCeti.isBigO_formalDifferenceSolution_residual`: under DLMF 2.9.5–2.9.7 the truncation after
-  `N` terms has residual `O(|ρ|ⁿ n^{Re α - N - 1})`.
-* `TauCeti.mul_differenceCoeff`: `TauCeti.differenceCoeff` satisfies DLMF 2.9.7 when
-  `ρ (f₀ + 2ρ) ≠ 0`.
-* `TauCeti.differenceCoeff_succ_eq_zero_of_const`: for constant coefficients and `α = 0` the
-  coefficients `aₛ` with `s ≥ 1` vanish, so for a root `ρ` of the characteristic equation the formal
-  solution is `ρⁿ`.
+* {forward}`TauCeti.isBigO_formalDifferenceSolution_sub`: for $`N \le M`, the truncations after $`M`
+  and after $`N` terms differ by $`O(|\rho|^n n^{\operatorname{Re} \alpha - N})`.
+* {forward}`TauCeti.isEquivalent_formalDifferenceSolution`: for $`M \ge 1` and $`a_0 = 1`, the
+  truncation after $`M` terms is asymptotic to $`\rho^n n^{\alpha}`.
+* {forward}`TauCeti.isEquivalent_of_isBigO_sub_formalDifferenceSolution_one`: for $`a_0 = 1`, a
+  sequence within $`O(|\rho|^n n^{\operatorname{Re} \alpha - 1})` of the leading term is asymptotic
+  to $`\rho^n n^{\alpha}`.
+* {forward}`TauCeti.hasAsymptoticExpansion_of_isBigO_sub_formalDifferenceSolution`: a sequence
+  within $`O(|\rho|^n n^{\operatorname{Re} \alpha - N})` of the truncation after $`N` terms, for
+  every $`N`, has the asymptotic expansion $`\rho^n n^{\alpha} \sum a_s n^{-s}`.
+* {forward}`TauCeti.exists_hasAsymptoticExpansion_of_forall_isBigO_sub`: sequences close to the
+  truncations to each finite order, any two of which agree to all orders, give a sequence with the
+  asymptotic expansion $`\rho^n n^{\alpha} \sum a_s n^{-s}`.
+* {forward}`TauCeti.isBigO_formalDifferenceSolution_residual_sub`: for arbitrary coefficients $`a`,
+  the residual of the truncation after $`N + 1` terms is
+  $`\rho^n n^{\alpha} \sum_{t \le N} \operatorname{differenceResidualCoeff}(fs, gs, \rho, \alpha, a, t) n^{-t} + O(|\rho|^n n^{\operatorname{Re} \alpha - N - 1})`.
+* {forward}`TauCeti.differenceResidualCoeff_congr`: for a root $`\rho` of the characteristic
+  equation, the coefficient of $`\rho^n n^{\alpha-t}` in the residual depends only on $`a_s` for
+  $`s < t`.
+* {forward}`TauCeti.differenceResidualCoeff_eq_zero`: under DLMF 2.9.5–2.9.7 the residual
+  coefficients vanish.
+* {forward}`TauCeti.isBigO_formalDifferenceSolution_residual`: under DLMF 2.9.5–2.9.7 the truncation
+  after $`N` terms has residual $`O(|\rho|^n n^{\operatorname{Re} \alpha - N - 1})`.
+* {forward}`TauCeti.mul_differenceCoeff`: {forward}`TauCeti.differenceCoeff` satisfies DLMF 2.9.7
+  when $`\rho (f_0 + 2\rho) \ne 0`.
+* {forward}`TauCeti.differenceCoeff_succ_eq_zero_of_const`: for constant coefficients and
+  $`\alpha = 0` the coefficients $`a_s` with $`s \ge 1` vanish, so for a root $`\rho` of the
+  characteristic equation the formal solution is $`\rho^n`.
 
 ## Implementation notes
 
-The residual is `ρⁿ n^α` times a function of `u = n⁻¹`, built from the binomial
-expansions of `(1 + j u)^{α - s}` for `j = 0, 1, 2`
-(`TauCeti.isBigO_one_add_mul_cpow_sub_eval_trunc`)
-and the expansions of `f` and `g`. These are combined as finite-order power-series expansions
-`F - (trunc (N + 1) P).eval u = O(u^{N+1})`, which are compatible with sums and products
-(`PowerSeries.isBigO_mul_sub_eval_trunc_mul` and its companions).
+The residual is $`\rho^n n^{\alpha}` times a function of $`u = n^{-1}`, built from the binomial
+expansions of $`(1 + j u)^{\alpha - s}` for $`j = 0, 1, 2`
+({name}`TauCeti.isBigO_one_add_mul_cpow_sub_eval_trunc`) and the expansions of $`f` and $`g`. These
+are combined as finite-order power-series expansions
+$`F - \operatorname{eval}(u, \operatorname{trunc}(N + 1, P)) = O(u^{N+1})`, which are compatible
+with sums and products ({name}`PowerSeries.isBigO_mul_sub_eval_trunc_mul` and its companions).
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §2.9(i), equations (2.9.1)–(2.9.8),
-  <https://dlmf.nist.gov/2.9.i>.
+  {url}`https://dlmf.nist.gov/2.9.i`.
 * R. Wong and H. Li, Asymptotic expansions for second-order linear difference equations,
-  *J. Comput. Appl. Math.* 41 (1992), 65–94.
+  _J. Comput. Appl. Math._ 41 (1992), 65–94.
 -/
 
 public section
@@ -109,9 +117,9 @@ namespace TauCeti
 
 /-! ### The coefficients of the residual -/
 
-/-- The coefficient `ρ² 2^r C(c, r) + ρ ∑_{q ≤ r} f_q C(c, r - q) + g_r`. In the residual of the
-formal series `ρⁿ n^α ∑ aₖ n⁻ᵏ`, it multiplies `aₖ` in the coefficient of `ρⁿ n^{α-k-r}`, with
-`c = α - k`. -/
+/-- The coefficient $`\rho^2 2^r C(c, r) + \rho \sum_{q \le r} f_q C(c, r - q) + g_r`. In the
+residual of the formal series $`\rho^n n^{\alpha} \sum a_k n^{-k}`, it multiplies $`a_k` in the
+coefficient of $`\rho^n n^{\alpha-k-r}`, with $`c = \alpha - k`. -/
 noncomputable def differenceKernel (fs gs : ℕ → ℂ) (ρ c : ℂ) (r : ℕ) : ℂ :=
   ρ ^ 2 * 2 ^ r * Ring.choose c r + ρ * ∑ q ∈ range (r + 1), fs q * Ring.choose c (r - q) + gs r
 
@@ -120,16 +128,17 @@ theorem differenceKernel_def (fs gs : ℕ → ℂ) (ρ c : ℂ) (r : ℕ) :
       ρ ^ 2 * 2 ^ r * Ring.choose c r + ρ * ∑ q ∈ range (r + 1), fs q * Ring.choose c (r - q) +
         gs r := (rfl)
 
-/-- The kernel of order zero is the characteristic polynomial `ρ² + f₀ ρ + g₀`. -/
+/-- The kernel of order zero is the characteristic polynomial $`\rho^2 + f_0 \rho + g_0`. -/
 @[simp]
 theorem differenceKernel_zero (fs gs : ℕ → ℂ) (ρ c : ℂ) :
     differenceKernel fs gs ρ c 0 = ρ ^ 2 + fs 0 * ρ + gs 0 := by
   simp [differenceKernel]
   ring
 
-/-- The coefficient of `ρⁿ n^{α-t}` in the residual
-`w (n + 2) + f n * w (n + 1) + g n * w n` of the formal series `w n = ρⁿ n^α ∑ aₛ n⁻ˢ`, when
-`f n = ∑ f_q n^{-q}` and `g n = ∑ g_q n^{-q}`. -/
+/-- The coefficient of $`\rho^n n^{\alpha-t}` in the residual
+$`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n)` of the formal series
+$`w(n) = \rho^n n^{\alpha} \sum a_s n^{-s}`, when $`f(n) = \sum f_q n^{-q}` and
+$`g(n) = \sum g_q n^{-q}`. -/
 noncomputable def differenceResidualCoeff (fs gs : ℕ → ℂ) (ρ α : ℂ) (a : ℕ → ℂ) (t : ℕ) : ℂ :=
   ∑ s ∈ range (t + 1), a s * differenceKernel fs gs ρ (α - s) (t - s)
 
@@ -137,7 +146,7 @@ theorem differenceResidualCoeff_def (fs gs : ℕ → ℂ) (ρ α : ℂ) (a : ℕ
     differenceResidualCoeff fs gs ρ α a t =
       ∑ s ∈ range (t + 1), a s * differenceKernel fs gs ρ (α - s) (t - s) := (rfl)
 
-/-- The right-hand side of DLMF 2.9.7, summed over `r ∈ [1, s]`, as a sum over `k = s - r`. -/
+/-- The right-hand side of DLMF 2.9.7, summed over $`r \in [1, s]`, as a sum over $`k = s - r`. -/
 private lemma sum_Icc_differenceKernel (fs gs : ℕ → ℂ) (ρ α : ℂ) (a : ℕ → ℂ) (s : ℕ) :
     ∑ r ∈ Icc 1 s, differenceKernel fs gs ρ (α + r - s) (r + 1) * a (s - r) =
       ∑ k ∈ range s, differenceKernel fs gs ρ (α - k) (s + 1 - k) * a k := by
@@ -153,11 +162,11 @@ private lemma sum_Icc_differenceKernel (fs gs : ℕ → ℂ) (ρ α : ℂ) (a : 
   have e2 : r + 1 = s + 1 - (s - r) := by omega
   rw [e1, e2]
 
-/-- If `ρ` is a root of the characteristic equation `ρ² + f₀ ρ + g₀ = 0` (DLMF 2.9.5), `α`
-satisfies `α (f₀ ρ + 2 g₀) = f₁ ρ + g₁` (DLMF 2.9.6) and `a` satisfies the recursion DLMF 2.9.7,
-for `s < t`, then the coefficient of `ρⁿ n^{α-t}` in the residual of the formal series
-`ρⁿ n^α ∑ aₛ n⁻ˢ` vanishes. In particular, if DLMF 2.9.7 holds for every `s`, the formal series
-solves the difference equation formally. -/
+/-- If {lean}`ρ` is a root of the characteristic equation $`\rho^2 + f_0 \rho + g_0 = 0` (DLMF
+2.9.5), {lean}`α` satisfies $`\alpha (f_0 \rho + 2 g_0) = f_1 \rho + g_1` (DLMF 2.9.6) and {lean}`a`
+satisfies the recursion DLMF 2.9.7, for $`s < t`, then the coefficient of $`\rho^n n^{\alpha-t}` in
+the residual of the formal series $`\rho^n n^{\alpha} \sum a_s n^{-s}` vanishes. In particular, if
+DLMF 2.9.7 holds for every $`s`, the formal series solves the difference equation formally. -/
 theorem differenceResidualCoeff_eq_zero {fs gs : ℕ → ℂ} {ρ α : ℂ} {a : ℕ → ℂ} {t : ℕ}
     (hρ : ρ ^ 2 + fs 0 * ρ + gs 0 = 0) (hα : α * (fs 0 * ρ + 2 * gs 0) = fs 1 * ρ + gs 1)
     (ha : ∀ s < t, ρ * (fs 0 + 2 * ρ) * s * a s =
@@ -180,8 +189,9 @@ theorem differenceResidualCoeff_eq_zero {fs gs : ℕ → ℂ} {ρ α : ℂ} {a :
       Nat.sub_self, differenceKernel_zero, hρ]
     ring
 
-/-- If `ρ` is a root of the characteristic equation `ρ² + f₀ ρ + g₀ = 0`, the coefficient of
-`ρⁿ n^{α-t}` in the residual depends only on the coefficients `aₛ` with `s < t`. -/
+/-- If {lean}`ρ` is a root of the characteristic equation $`\rho^2 + f_0 \rho + g_0 = 0`, the
+coefficient of $`\rho^n n^{\alpha-t}` in the residual depends only on the coefficients $`a_s` with
+$`s < t`. -/
 theorem differenceResidualCoeff_congr {fs gs : ℕ → ℂ} {ρ : ℂ} (α : ℂ) {a b : ℕ → ℂ} {t : ℕ}
     (hρ : ρ ^ 2 + fs 0 * ρ + gs 0 = 0) (h : ∀ s < t, a s = b s) :
     differenceResidualCoeff fs gs ρ α a t = differenceResidualCoeff fs gs ρ α b t := by
@@ -191,7 +201,8 @@ theorem differenceResidualCoeff_congr {fs gs : ℕ → ℂ} {ρ : ℂ} (α : ℂ
 
 /-! ### The truncated formal solutions -/
 
-/-- The truncation `ρⁿ n^α ∑_{s<N} aₛ n⁻ˢ` of the formal solution of a difference equation. -/
+/-- The truncation $`\rho^n n^{\alpha} \sum_{s<N} a_s n^{-s}` of the formal solution of a difference
+equation. -/
 noncomputable def formalDifferenceSolution (a : ℕ → ℂ) (ρ α : ℂ) (N n : ℕ) : ℂ :=
   ρ ^ n * (n : ℂ) ^ α * ∑ s ∈ range N, a s * (n : ℂ)⁻¹ ^ s
 
@@ -199,8 +210,8 @@ theorem formalDifferenceSolution_def (a : ℕ → ℂ) (ρ α : ℂ) (N n : ℕ)
     formalDifferenceSolution a ρ α N n = ρ ^ n * (n : ℂ) ^ α * ∑ s ∈ range N, a s * (n : ℂ)⁻¹ ^ s :=
   (rfl)
 
-/-- For `n ≠ 0`, the shifted truncation at `n + j` is `ρⁿ n^α` times
-`ρʲ ∑_{s<N} aₛ n⁻ˢ (1 + j n⁻¹)^{α-s}`. -/
+/-- For $`n \ne 0`, the shifted truncation at $`n + j` is $`\rho^n n^{\alpha}` times
+$`\rho^j \sum_{s<N} a_s n^{-s} (1 + j n^{-1})^{\alpha-s}`. -/
 private lemma formalDifferenceSolution_add (a : ℕ → ℂ) (ρ α : ℂ) (N : ℕ) {n : ℕ} (hn : n ≠ 0)
     (j : ℕ) : formalDifferenceSolution a ρ α N (n + j) = ρ ^ n * (n : ℂ) ^ α *
       (ρ ^ j * ∑ s ∈ range N, a s * (n : ℂ)⁻¹ ^ s * (1 + j * (n : ℂ)⁻¹) ^ (α - s)) := by
@@ -217,8 +228,9 @@ private lemma formalDifferenceSolution_add (a : ℕ → ℂ) (ρ α : ℂ) (N : 
   simp only [Complex.cpow_sub _ _ hpos, Complex.cpow_natCast, mul_inv, mul_pow, div_eq_mul_inv]
   ring
 
-/-- The left-hand side of the difference equation at the truncated formal solution is `ρⁿ n^α`
-times a sum over `s < N` of `aₛ n⁻ˢ` times an expression in `(1 + j n⁻¹)^{α-s}`. -/
+/-- The left-hand side of the difference equation at the truncated formal solution is
+$`\rho^n n^{\alpha}` times a sum over $`s < N` of $`a_s n^{-s}` times an expression in
+$`(1 + j n^{-1})^{\alpha-s}`. -/
 private lemma formalDifferenceSolution_residual_eq (f g a : ℕ → ℂ) (ρ α : ℂ) (N : ℕ) {n : ℕ}
     (hn : n ≠ 0) :
     formalDifferenceSolution a ρ α N (n + 2) + f n * formalDifferenceSolution a ρ α N (n + 1) +
@@ -238,9 +250,10 @@ private lemma mk_choose_mul_zero_pow (c : ℂ) :
   ext m
   rcases m with _ | m <;> simp [PowerSeries.coeff_one]
 
-/-- The power series `ρ² B₂ + ρ F B₁ + G B₀`, where `Bⱼ = ∑ C(c, m) jᵐ Xᵐ` is the binomial
-series of `(1 + j X)^c`, `F = ∑ f_q X^q` and `G = ∑ g_q X^q`. Its coefficients are the kernels
-`differenceKernel fs gs ρ c r` (`coeff_kernelSeries`). -/
+/-- The power series $`\rho^2 B_2 + \rho F B_1 + G B_0`, where $`B_j = \sum C(c, m) j^m X^m` is the
+binomial series of $`(1 + j X)^c`, $`F = \sum f_q X^q` and $`G = \sum g_q X^q`. Its coefficients are
+the kernels {lean}`differenceKernel fs gs ρ c` evaluated at $`r`
+({forward}`TauCeti.coeff_kernelSeries`). -/
 private noncomputable def kernelSeries (fs gs : ℕ → ℂ) (ρ c : ℂ) : PowerSeries ℂ :=
   PowerSeries.C (ρ ^ 2) * PowerSeries.mk (fun m ↦ Ring.choose c m * ((2 : ℕ) : ℂ) ^ m) +
     PowerSeries.C ρ * PowerSeries.mk fs *
@@ -254,7 +267,8 @@ private lemma coeff_kernelSeries (fs gs : ℕ → ℂ) (ρ c : ℂ) (r : ℕ) :
   simp [PowerSeries.coeff_mul, Nat.sum_antidiagonal_eq_sum_range_succ_mk, differenceKernel]
   ring
 
-/-- The coefficients of `∑_{s<N} aₛ Xˢ Lₛ`, where `Lₛ` is the kernel series at `c = α - s`. -/
+/-- The coefficients of $`\sum_{s<N} a_s X^s L_s`, where $`L_s` is the kernel series at
+$`c = \alpha - s`. -/
 private lemma coeff_sum_kernelSeries (fs gs : ℕ → ℂ) (ρ α : ℂ) (a : ℕ → ℂ) {N t : ℕ}
     (ht : t < N) :
     PowerSeries.coeff t (∑ s ∈ range N, PowerSeries.C (a s) * PowerSeries.X ^ s *
@@ -267,8 +281,9 @@ private lemma coeff_sum_kernelSeries (fs gs : ℕ → ℂ) (ρ α : ℂ) (a : �
   · have hk' : ¬k ≤ t := by have := (mem_Ico.1 hk).1; omega
     simp [hk']
 
-/-- If `f` and `g` have the expansions `∑ f_q n^{-q}` and `∑ g_q n^{-q}` to order `M + 1`, then
-`ρ² (1 + 2n⁻¹)^c + ρ f n (1 + n⁻¹)^c + g n` has the expansion `kernelSeries fs gs ρ c`. -/
+/-- If {lean}`f` and {lean}`g` have the expansions $`\sum f_q n^{-q}` and $`\sum g_q n^{-q}` to
+order $`M + 1`, then $`\rho^2 (1 + 2n^{-1})^c + \rho f n (1 + n^{-1})^c + g n` has the expansion
+{lean}`kernelSeries fs gs ρ c`. -/
 private lemma isBigO_sub_eval_trunc_kernelSeries {f g fs gs : ℕ → ℂ} (ρ c : ℂ) {M : ℕ}
     (hF : (fun n : ℕ ↦ f n - (PowerSeries.trunc (M + 1) (PowerSeries.mk fs)).eval (n : ℂ)⁻¹)
       =O[atTop] fun n ↦ (n : ℂ)⁻¹ ^ (M + 1))
@@ -292,8 +307,8 @@ private lemma isBigO_sub_eval_trunc_kernelSeries {f g fs gs : ℕ → ℂ} (ρ c
       (hB 0))).congr_left fun n ↦ ?_
   simp only [Polynomial.coe_C, Polynomial.eval_C, kernelSeries]
 
-/-- For `N ≤ M`, the truncations of `ρⁿ n^α ∑ aₛ n⁻ˢ` after `M` and after `N` terms differ by
-`O(|ρ|ⁿ n^{Re α - N})`. -/
+/-- For $`N \le M`, the truncations of $`\rho^n n^{\alpha} \sum a_s n^{-s}` after {lean}`M` and
+after {lean}`N` terms differ by $`O(|\rho|^n n^{\operatorname{Re} \alpha - N})`. -/
 theorem isBigO_formalDifferenceSolution_sub (a : ℕ → ℂ) (ρ α : ℂ) {N M : ℕ} (h : N ≤ M) :
     (fun n ↦ formalDifferenceSolution a ρ α M n - formalDifferenceSolution a ρ α N n) =O[atTop]
       fun n ↦ ‖ρ‖ ^ n * (n : ℝ) ^ (α.re - N) := by
@@ -312,8 +327,9 @@ theorem isBigO_formalDifferenceSolution_sub (a : ℕ → ℂ) (ρ α : ℂ) {N M
   have : (N : ℝ) ≤ s := by exact_mod_cast this
   linarith
 
-/-- For `a₀ = 1`, a sequence that differs from the truncation after one term, `ρⁿ n^α`, by
-`O(|ρ|ⁿ n^{Re α - 1})` is asymptotic to `ρⁿ n^α`. -/
+/-- For $`a_0 = 1`, a sequence that differs from the truncation after one term,
+$`\rho^n n^{\alpha}`, by $`O(|\rho|^n n^{\operatorname{Re} \alpha - 1})` is asymptotic to
+$`\rho^n n^{\alpha}`. -/
 theorem isEquivalent_of_isBigO_sub_formalDifferenceSolution_one {a v : ℕ → ℂ} (ha : a 0 = 1)
     {ρ α : ℂ} (hv : (fun n ↦ v n - formalDifferenceSolution a ρ α 1 n) =O[atTop]
       fun n ↦ ‖ρ‖ ^ n * (n : ℝ) ^ (α.re - 1)) :
@@ -322,16 +338,17 @@ theorem isEquivalent_of_isBigO_sub_formalDifferenceSolution_one {a v : ℕ → �
     (isLittleO_norm_pow_mul_rpow_pow_mul_cpow ρ (sub_one_lt α.re))).congr_left fun n ↦ ?_)
   simp [formalDifferenceSolution_def, ha]
 
-/-- For `M ≥ 1` and `a₀ = 1`, the truncation `ρⁿ n^α ∑_{s < M} aₛ n⁻ˢ` is asymptotic to its
-leading term `ρⁿ n^α`. -/
+/-- For $`M \ge 1` and $`a_0 = 1`, the truncation $`\rho^n n^{\alpha} \sum_{s < M} a_s n^{-s}` is
+asymptotic to its leading term $`\rho^n n^{\alpha}`. -/
 theorem isEquivalent_formalDifferenceSolution {a : ℕ → ℂ} (ha : a 0 = 1) (ρ α : ℂ) {M : ℕ}
     (hM : 1 ≤ M) :
     formalDifferenceSolution a ρ α M ~[atTop] fun n : ℕ ↦ ρ ^ n * (n : ℂ) ^ α :=
   isEquivalent_of_isBigO_sub_formalDifferenceSolution_one ha
     (by simpa only [Nat.cast_one] using isBigO_formalDifferenceSolution_sub a ρ α hM)
 
-/-- If, for every `N`, `w` differs from the truncation `ρⁿ n^α ∑_{s < N} aₛ n⁻ˢ` by
-`O(|ρ|ⁿ n^{Re α - N})`, then `w` has the asymptotic expansion `ρⁿ n^α ∑ aₛ n⁻ˢ`. -/
+/-- If, for every {lean}`N`, {lean}`w` differs from the truncation
+$`\rho^n n^{\alpha} \sum_{s < N} a_s n^{-s}` by $`O(|\rho|^n n^{\operatorname{Re} \alpha - N})`,
+then {lean}`w` has the asymptotic expansion $`\rho^n n^{\alpha} \sum a_s n^{-s}`. -/
 theorem hasAsymptoticExpansion_of_isBigO_sub_formalDifferenceSolution {a w : ℕ → ℂ} {ρ α : ℂ}
     (h : ∀ N, (fun n ↦ w n - formalDifferenceSolution a ρ α N n) =O[atTop]
       fun n ↦ ‖ρ‖ ^ n * (n : ℝ) ^ (α.re - N)) :
@@ -343,12 +360,14 @@ theorem hasAsymptoticExpansion_of_isBigO_sub_formalDifferenceSolution {a w : ℕ
   · simp only [formalDifferenceSolution_def, mul_sum, smul_eq_mul]
     exact congrArg _ (sum_congr rfl fun s _ ↦ by ring)
 
-/-- **Assembling an expansion from solutions to each order.** Let `P` be a property of sequences
-(such as solving a difference equation for large `n`), and let `a₀ = 1`. Suppose that for every
-`N` some `w` with `P w` differs from each truncation `ρⁿ n^α ∑_{s < N'} aₛ n⁻ˢ` with `N' ≤ N` by
-`O(|ρ|ⁿ n^{Re α - N'})`, and that any two `w, w'` with `P` that are asymptotic to `ρⁿ n^α` differ
-by `O(|ρ|ⁿ n^{Re α - N})` for every `N`. Then some `w` with `P w` has the asymptotic expansion
-`ρⁿ n^α ∑ aₛ n⁻ˢ`. -/
+/-- *Assembling an expansion from solutions to each order.* Let {lean}`P` be a property of sequences
+(such as solving a difference equation for large $`n`), and let $`a_0 = 1`. Suppose that for every
+$`N` some $`w` with $`P(w)` differs from each truncation
+$`\rho^n n^{\alpha} \sum_{s < N'} a_s n^{-s}` with $`N' \le N` by
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - N'})`, and that any two $`w, w'` with {lean}`P` that are
+asymptotic to $`\rho^n n^{\alpha}` differ by $`O(|\rho|^n n^{\operatorname{Re} \alpha - N})` for
+every $`N`. Then some $`w` with $`P(w)` has the asymptotic expansion
+$`\rho^n n^{\alpha} \sum a_s n^{-s}`. -/
 theorem exists_hasAsymptoticExpansion_of_forall_isBigO_sub {a : ℕ → ℂ} (ha : a 0 = 1) {ρ α : ℂ}
     {P : (ℕ → ℂ) → Prop}
     (hex : ∀ N, ∃ w, P w ∧ ∀ N' ≤ N, (fun n ↦ w n - formalDifferenceSolution a ρ α N' n)
@@ -371,14 +390,15 @@ theorem exists_hasAsymptoticExpansion_of_forall_isBigO_sub {a : ℕ → ℂ} (ha
   have hsub' := hsub w w' hw hw' (hlead (hwO 1 le_rfl)) (hlead (hw'O 1 (by omega))) N
   exact ((hw'O N (by omega)).sub hsub').congr_left fun n ↦ by ring
 
-/-- **Residual of a truncated formal solution.** Let `f` and `g` have the expansions
-`f n = ∑_{q ≤ N} f_q n^{-q} + O(n^{-N-1})` and `g n = ∑_{q ≤ N} g_q n^{-q} + O(n^{-N-1})`. For
-any coefficients `a`, the truncation `w n = ρⁿ n^α ∑_{s ≤ N} aₛ n⁻ˢ` satisfies
+/-- *Residual of a truncated formal solution.* Let {lean}`f` and {lean}`g` have the expansions
+$`f n = \sum_{q \le N} f_q n^{-q} + O(n^{-N-1})` and
+$`g n = \sum_{q \le N} g_q n^{-q} + O(n^{-N-1})`. For any coefficients {lean}`a`, the truncation
+$`w n = \rho^n n^{\alpha} \sum_{s \le N} a_s n^{-s}` satisfies
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = ρⁿ n^α ∑_{t ≤ N} cₜ n⁻ᵗ + O(|ρ|ⁿ n^{Re α - N - 1})`,
+  $`w(n + 2) + f(n) w(n + 1) + g(n) w(n) = \rho^n n^{\alpha} \sum_{t \le N} c_t n^{-t} + O(|\rho|^n n^{\operatorname{Re} \alpha - N - 1})`,
 
-where `cₜ = differenceResidualCoeff fs gs ρ α a t` are the coefficients obtained by formal
-substitution. -/
+where $`c_t = \operatorname{differenceResidualCoeff}(fs, gs, \rho, \alpha, a, t)` are the
+coefficients obtained by formal substitution. -/
 theorem isBigO_formalDifferenceSolution_residual_sub {f g fs gs : ℕ → ℂ} (ρ α : ℂ)
     (a : ℕ → ℂ) {N : ℕ}
     (hf : (fun n : ℕ ↦ f n - ∑ q ∈ range (N + 1), ((n : ℂ) ^ q)⁻¹ • fs q) =O[atTop]
@@ -413,13 +433,15 @@ theorem isBigO_formalDifferenceSolution_residual_sub {f g fs gs : ℕ → ℂ} (
     rw [norm_pow_mul_cpow_mul_inv_pow ρ α (N + 1) hn, Real.norm_of_nonneg (by positivity),
       Nat.cast_add_one]
 
-/-- **The formal solutions satisfy the difference equation to every order** (DLMF 2.9.4–2.9.7).
-Let `f n = ∑_{q ≤ N} f_q n^{-q} + O(n^{-N-1})` and `g n = ∑_{q ≤ N} g_q n^{-q} + O(n^{-N-1})`,
-let `ρ` be a root of the characteristic equation `ρ² + f₀ ρ + g₀ = 0` (DLMF 2.9.5), let
-`α (f₀ ρ + 2 g₀) = f₁ ρ + g₁` (DLMF 2.9.6), and let the coefficients `a` satisfy the recursion
-DLMF 2.9.7. Then the truncation `w n = ρⁿ n^α ∑_{s<N} aₛ n⁻ˢ` satisfies
+/-- *The formal solutions satisfy the difference equation to every order* (DLMF 2.9.4–2.9.7). Let
+$`f n = \sum_{q \le N} f_q n^{-q} + O(n^{-N-1})` and
+$`g n = \sum_{q \le N} g_q n^{-q} + O(n^{-N-1})`, let {lean}`ρ` be a root of the characteristic
+equation $`\rho^2 + f_0 \rho + g_0 = 0` (DLMF 2.9.5), let
+$`\alpha (f_0 \rho + 2 g_0) = f_1 \rho + g_1` (DLMF 2.9.6), and let the coefficients {lean}`a`
+satisfy the recursion DLMF 2.9.7. Then the truncation
+$`w n = \rho^n n^{\alpha} \sum_{s<N} a_s n^{-s}` satisfies
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = O(|ρ|ⁿ n^{Re α - N - 1})`. -/
+  $`w(n + 2) + f(n) w(n + 1) + g(n) w(n) = O(|\rho|^n n^{\operatorname{Re} \alpha - N - 1})`. -/
 theorem isBigO_formalDifferenceSolution_residual {f g fs gs : ℕ → ℂ} {ρ α : ℂ} {a : ℕ → ℂ}
     (hρ : ρ ^ 2 + fs 0 * ρ + gs 0 = 0) (hα : α * (fs 0 * ρ + 2 * gs 0) = fs 1 * ρ + gs 1)
     {N : ℕ} (ha : ∀ s < N, ρ * (fs 0 + 2 * ρ) * s * a s =
@@ -454,10 +476,11 @@ theorem isBigO_formalDifferenceSolution_residual {f g fs gs : ℕ → ℂ} {ρ �
 
 /-! ### The coefficients of DLMF 2.9.7 -/
 
-/-- The coefficients `aₛ` of the formal solution `ρⁿ n^α ∑ aₛ n⁻ˢ` of a difference equation,
-defined by the recursion of DLMF 2.9.7 with `a₀ = 1`. When `ρ (f₀ + 2ρ) ≠ 0`, which for a root `ρ`
-of `ρ² + f₀ ρ + g₀ = 0` with `g₀ ≠ 0` means that the characteristic roots are distinct, they
-satisfy that recursion (`TauCeti.mul_differenceCoeff`). -/
+/-- The coefficients $`a_s` of the formal solution $`\rho^n n^{\alpha} \sum a_s n^{-s}` of a
+difference equation, defined by the recursion of DLMF 2.9.7 with $`a_0 = 1`. When
+$`\rho (f_0 + 2\rho) \ne 0`, which for a root {lean}`ρ` of $`\rho^2 + f_0 \rho + g_0 = 0` with
+$`g_0 \ne 0` means that the characteristic roots are distinct, they satisfy that recursion
+({forward}`TauCeti.mul_differenceCoeff`). -/
 noncomputable def differenceCoeff (fs gs : ℕ → ℂ) (ρ α : ℂ) : ℕ → ℂ
   | 0 => 1
   | s + 1 => (ρ * (fs 0 + 2 * ρ) * (s + 1))⁻¹ *
@@ -474,9 +497,9 @@ theorem differenceCoeff_succ (fs gs : ℕ → ℂ) (ρ α : ℂ) (s : ℕ) :
   rw [differenceCoeff, Fin.sum_univ_eq_sum_range
     (fun k ↦ differenceKernel fs gs ρ (α - k) (s + 2 - k) * differenceCoeff fs gs ρ α k)]
 
-/-- `TauCeti.differenceCoeff` satisfies the recursion DLMF 2.9.7
-`ρ (f₀ + 2ρ) s aₛ = ∑_{r=1}^{s} (ρ² 2^{r+1} C(α+r-s, r+1) + ρ ∑_{q=0}^{r+1} C(α+r-s, r+1-q) f_q
-+ g_{r+1}) a_{s-r}`. -/
+/-- {name}`TauCeti.differenceCoeff` satisfies the recursion DLMF 2.9.7
+$`\rho (f_0 + 2\rho) s a_s = \sum_{r=1}^{s} \left(\rho^2 2^{r+1} C(\alpha+r-s, r+1) + \rho \sum_{q=0}^{r+1} C(\alpha+r-s, r+1-q) f_q + g_{r+1}\right) a_{s-r}`.
+-/
 theorem mul_differenceCoeff {fs gs : ℕ → ℂ} {ρ : ℂ} (hρ₀ : ρ * (fs 0 + 2 * ρ) ≠ 0) (α : ℂ)
     (s : ℕ) : ρ * (fs 0 + 2 * ρ) * s * differenceCoeff fs gs ρ α s =
       ∑ r ∈ Icc 1 s, differenceKernel fs gs ρ (α + r - s) (r + 1) *
@@ -488,9 +511,9 @@ theorem mul_differenceCoeff {fs gs : ℕ → ℂ} {ρ : ℂ} (hρ₀ : ρ * (fs 
     rw [differenceCoeff_succ, ← mul_assoc, Nat.cast_succ,
       mul_inv_cancel₀ (mul_ne_zero hρ₀ (Nat.cast_add_one_ne_zero s)), one_mul]
 
-/-- A root `ρ` of `ρ² + f₀ ρ + g₀ = 0` whose modulus differs from that of the other root `g₀ / ρ`,
-that is `‖ρ‖ ^ 2 ≠ ‖g₀‖`, is nonzero and simple: `ρ (f₀ + 2ρ) ≠ 0`, as
-`TauCeti.mul_differenceCoeff` requires. -/
+/-- A root {lean}`ρ` of $`\rho^2 + f_0 \rho + g_0 = 0` whose modulus differs from that of the other
+root $`g_0 / \rho`, that is $`\|\rho\|^2 \ne \|g_0\|`, is nonzero and simple:
+$`\rho (f_0 + 2\rho) \ne 0`, as {name}`TauCeti.mul_differenceCoeff` requires. -/
 theorem mul_ne_zero_of_norm_sq_ne {fs gs : ℕ → ℂ} {ρ : ℂ} (hρ : ρ ^ 2 + fs 0 * ρ + gs 0 = 0)
     (hne : ‖ρ‖ ^ 2 ≠ ‖gs 0‖) : ρ * (fs 0 + 2 * ρ) ≠ 0 := by
   refine mul_ne_zero (fun h ↦ hne ?_) fun h ↦ hne ?_
@@ -500,12 +523,12 @@ theorem mul_ne_zero_of_norm_sq_ne {fs gs : ℕ → ℂ} {ρ : ℂ} (hρ : ρ ^ 2
   · have : gs 0 = ρ ^ 2 := by linear_combination hρ - ρ * h
     rw [this, norm_pow]
 
-/-- For an equation with constant coefficients, `f n = f₀` and `g n = g₀`, and `α = 0`, all the
-coefficients `aₛ` with `s ≥ 1` vanish, for every `ρ`. So when `ρ` is a root of the characteristic
-equation `ρ² + f₀ ρ + g₀ = 0` (and `α = 0` satisfies DLMF 2.9.6), the formal solution is `ρⁿ`,
-which is an exact solution. For instance, for
-`w (n + 2) - 3 w (n + 1) + 2 w n = 0` the roots are `ρ = 1, 2`, DLMF 2.9.6 gives `α = 0`, and the
-formal solutions are `1` and `2ⁿ`. -/
+/-- For an equation with constant coefficients, $`f n = f_0` and $`g n = g_0`, and $`\alpha = 0`,
+all the coefficients $`a_s` with $`s \ge 1` vanish, for every {lean}`ρ`. So when {lean}`ρ` is a root
+of the characteristic equation $`\rho^2 + f_0 \rho + g_0 = 0` (and $`\alpha = 0` satisfies DLMF
+2.9.6), the formal solution is $`\rho^n`, which is an exact solution. For instance, for
+$`w(n + 2) - 3 w(n + 1) + 2 w(n) = 0` the roots are $`\rho = 1, 2`, DLMF 2.9.6 gives $`\alpha = 0`,
+and the formal solutions are $`1` and $`2^n`. -/
 theorem differenceCoeff_succ_eq_zero_of_const {fs gs : ℕ → ℂ} (hf : ∀ q ≠ 0, fs q = 0)
     (hg : ∀ q ≠ 0, gs q = 0) (ρ : ℂ) (s : ℕ) : differenceCoeff fs gs ρ 0 (s + 1) = 0 := by
   induction s using Nat.strong_induction_on with

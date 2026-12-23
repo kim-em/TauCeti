@@ -19,30 +19,33 @@ set_option doc.verso true
 On a cylinder $`E \times \mathbb{R}`, with base point $`u` and height $`t`, Łojasiewicz straightens
 an ordered family of graphs by an analytic automorphism $`g = g_2 \circ g_1` which first rescales
 the base coordinate by a positive analytic function of the height, and then compresses the height of
-the point $`(u, t)` according to the size of $`t` relative to `√(1 + ‖u‖²)`. This file constructs
-both automorphisms and shows that they and their inverses are analytic. The height compression uses
-the inverse $`\beta` of the normalized hyperbolic sine `t ↦ sinh t / sinh 1`, which is
-{name}`TauCeti.normalizedArsinh` from {module}`TauCeti.Analysis.SpecialFunctions.Arsinh`.
+the point $`(u, t)` according to the size of $`t` relative to $`\sqrt{1 + \|u\|^2}`. This file
+constructs both automorphisms and shows that they and their inverses are analytic. The height
+compression uses the inverse $`\beta` of the normalized hyperbolic sine
+$`t \mapsto \sinh t / \sinh 1`, which is {name}`TauCeti.normalizedArsinh` from
+{module}`TauCeti.Analysis.SpecialFunctions.Arsinh`.
 
-* `TauCeti.baseScaling h hh`: the automorphism $`g_1 (u, t) = (h t \cdot u, t)` of
-  $`E \times \mathbb{k}`, for a nowhere-vanishing $`h : \mathbb{k} \to \mathbb{k}`. It is analytic,
-  with analytic inverse, wherever $`h` is.
-* `TauCeti.heightCompression E`: the automorphism `g₂ (u, t) = (u, β (t / √(1 + ‖u‖²)))` of
-  $`E \times \mathbb{R}`. It is increasing on every vertical line and sends $`(u, t)` into the strip
-  $`|s| < 1` exactly when `t² < 1 + ‖u‖²` ({forward}`TauCeti.abs_heightCompression_snd_lt_one_iff`),
-  and to a height at least (at most) $`s` exactly when $`t` is at least (at most)
-  `√(1 + ‖u‖²) * (sinh s / sinh 1)` ({forward}`TauCeti.le_heightCompression_snd_iff`,
+* {forward}`TauCeti.baseScaling` of $`h` and hh: the automorphism $`g_1 (u, t) = (h t \cdot u, t)`
+  of $`E \times \mathbb{k}`, for a nowhere-vanishing $`h : \mathbb{k} \to \mathbb{k}`. It is
+  analytic, with analytic inverse, wherever $`h` is.
+* {forward}`TauCeti.heightCompression` of $`E`: the automorphism
+  $`g_2(u, t) = (u, \beta(t / \sqrt{1 + \|u\|^2}))` of $`E \times \mathbb{R}`. It is increasing on
+  every vertical line and sends $`(u, t)` into the strip $`|s| < 1` exactly when
+  $`t^2 < 1 + \|u\|^2` ({forward}`TauCeti.abs_heightCompression_snd_lt_one_iff`), and to a height at
+  least (at most) $`s` exactly when $`t` is at least (at most)
+  $`\sqrt{1 + \|u\|^2} \cdot (\sinh s / \sinh 1)` ({forward}`TauCeti.le_heightCompression_snd_iff`,
   {forward}`TauCeti.heightCompression_snd_le_iff`). When $`E` is a real inner product space, it is
   analytic with analytic inverse.
-* {forward}`TauCeti.mapsTo_heightCompression_comp_baseScaling`: if `√(t² - 1) < |h t| * γ t`
-  whenever $`|t| \ge 1`, then $`g_2 \circ g_1` maps every point $`(u, t)` with $`\gamma t \le \|u\|`
-  into the strip $`|s| < 1`. This is how the composite pushes the complement of a neighbourhood of
-  the vertical axis, which contains the tube $`\|u\| \le \gamma t`, into a bounded strip.
+* {forward}`TauCeti.mapsTo_heightCompression_comp_baseScaling`: if
+  $`\sqrt{t^2 - 1} < |h(t)| \cdot \gamma(t)` whenever $`|t| \ge 1`, then $`g_2 \circ g_1` maps every
+  point $`(u, t)` with $`\gamma t \le \|u\|` into the strip $`|s| < 1`. This is how the composite
+  pushes the complement of a neighbourhood of the vertical axis, which contains the tube
+  $`\|u\| \le \gamma t`, into a bounded strip.
 
-The second group of results controls the slopes of graphs under these automorphisms. Say that a
-set has _Lipschitz constant_ $`A` if any two of its points satisfy
-`dist p.2 q.2 ≤ A * dist p.1 q.1`, so that the set is the graph of an $`A`-Lipschitz function over
-its projection to the base.
+The second group of results controls the slopes of graphs under these automorphisms. Say that a set
+has _Lipschitz constant_ $`A` if any two of its points satisfy
+$`\operatorname{dist}(p_2, q_2) \le A \cdot \operatorname{dist}(p_1, q_1)`, so that the set is the
+graph of an $`A`-Lipschitz function over its projection to the base.
 
 * {forward}`TauCeti.dist_snd_le_mul_dist_fst_of_mem_image_baseScaling`: let a set have base points
   of norm at most $`a`, heights in $`D` and Lipschitz constant $`k`, and let $`h` be $`L`-Lipschitz
@@ -54,7 +57,8 @@ its projection to the base.
   $`\operatorname{closedBall}(0, a)` lies over the whole ball
   $`\operatorname{closedBall}(0, a \cdot c)`.
 * {forward}`TauCeti.dist_heightCompression_snd_le`: compressed heights differ by at most
-  `2 * dist p.2 q.2 + dist p.1 q.1`, so $`g_2` turns Lipschitz constant $`A` into $`2 \cdot A + 1`
+  $`2 \cdot \operatorname{dist}(p_2, q_2) + \operatorname{dist}(p_1, q_1)`, so $`g_2` turns
+  Lipschitz constant $`A` into $`2 \cdot A + 1`
   ({forward}`TauCeti.dist_snd_le_mul_dist_fst_of_mem_image_heightCompression`).
 * {forward}`TauCeti.dist_snd_le_three_mul_dist_fst_of_mem_image_heightCompression_comp_baseScaling`:
   if $`2 \cdot k \le |h|` on $`D` and $`L \cdot a \le 1`, then $`g_1` produces Lipschitz constant at
@@ -101,7 +105,7 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] 
 
 /-- For a nowhere-vanishing function {lean}`h` of the height, the automorphism
 $`(u, t) \mapsto (h t \cdot u, t)` of the cylinder $`E \times \mathbb{k}`, rescaling each horizontal
-slice by the factor `h t`. -/
+slice by the factor $`h(t)`. -/
 def baseScaling : E × 𝕜 ≃ E × 𝕜 :=
   Equiv.prodCongrLeft fun t ↦ (LinearEquiv.smulOfNeZero 𝕜 E (h t) (hh t)).toEquiv
 
@@ -189,9 +193,9 @@ $`L \cdot a \cdot k < c`, then the image of the graph of {lean}`φ` over
 {forward_lean}`closedBall 0 a` under the base scaling lies over every point of
 {forward_lean}`closedBall 0 (a * c)`.
 
-A point $`u` lies over $`w` exactly when it is a fixed point of `u ↦ (h (φ u))⁻¹ • w`, which maps
-{forward_lean}`closedBall 0 a` into itself and is a contraction there with constant
-$`L \cdot a \cdot k / c`. -/
+A point $`u` lies over $`w` exactly when it is a fixed point of
+$`u \mapsto (h(\varphi(u)))^{-1} \cdot w`, which maps {forward_lean}`closedBall 0 a` into itself and
+is a contraction there with constant $`L \cdot a \cdot k / c`. -/
 theorem closedBall_subset_fst_image_baseScaling_image_graphOn [CompleteSpace E] {φ : E → 𝕜}
     {D : Set 𝕜} {a c : ℝ} {k L : ℝ≥0} (hφ : LipschitzOnWith k φ (closedBall 0 a))
     (hφD : MapsTo φ (closedBall 0 a) D) (hL : LipschitzOnWith L h D) (hc : ∀ t ∈ D, c ≤ ‖h t‖)
@@ -239,9 +243,9 @@ section heightCompression
 
 variable (E : Type*) [NormedAddCommGroup E]
 
-/-- The automorphism `(u, t) ↦ (u, β (t / √(1 + ‖u‖²)))` of the cylinder $`E \times \mathbb{R}`,
-where $`\beta` is {name}`TauCeti.normalizedArsinh`. On the vertical line over $`u` it is an
-increasing bijection taking the heights `± √(1 + ‖u‖²)` to $`\pm 1`. -/
+/-- The automorphism $`(u, t) \mapsto (u, \beta(t / \sqrt{1 + \|u\|^2}))` of the cylinder
+$`E \times \mathbb{R}`, where $`\beta` is {name}`TauCeti.normalizedArsinh`. On the vertical line
+over $`u` it is an increasing bijection taking the heights $`\pm \sqrt{1 + \|u\|^2}` to $`\pm 1`. -/
 noncomputable def heightCompression : E × ℝ ≃ E × ℝ where
   toFun p := (p.1, normalizedArsinh (p.2 / √(1 + ‖p.1‖ ^ 2)))
   invFun p := (p.1, √(1 + ‖p.1‖ ^ 2) * (sinh p.2 / sinh 1))
@@ -270,7 +274,7 @@ theorem strictMono_heightCompression_snd (u : E) :
   simpa using div_lt_div_of_pos_right htt' (sqrt_pos.2 (by positivity))
 
 /-- The height compression sends $`(u, t)` into the strip $`|s| < 1` exactly when
-`t² < 1 + ‖u‖²`. -/
+$`t^2 < 1 + \|u\|^2`. -/
 theorem abs_heightCompression_snd_lt_one_iff {p : E × ℝ} :
     |(heightCompression E p).2| < 1 ↔ p.2 ^ 2 < 1 + ‖p.1‖ ^ 2 := by
   have hpos : 0 < √(1 + ‖p.1‖ ^ 2) := sqrt_pos.2 (by positivity)
@@ -278,7 +282,8 @@ theorem abs_heightCompression_snd_lt_one_iff {p : E × ℝ} :
     div_lt_one hpos, lt_sqrt (abs_nonneg _), sq_abs]
 
 /-- The height compression takes $`(u, t)` to a height at least {lean}`s` exactly when {lean}`t` is
-at least `√(1 + ‖u‖²) * (sinh s / sinh 1)`, the height over {lean}`u` that it takes to {lean}`s`. -/
+at least $`\sqrt{1 + \|u\|^2} \cdot (\sinh s / \sinh 1)`, the height over {lean}`u` that it takes to
+{lean}`s`. -/
 theorem le_heightCompression_snd_iff {u : E} {s t : ℝ} :
     s ≤ (heightCompression E (u, t)).2 ↔ √(1 + ‖u‖ ^ 2) * (sinh s / sinh 1) ≤ t := by
   have hpos : 0 < √(1 + ‖u‖ ^ 2) := sqrt_pos.2 (by positivity)
@@ -286,15 +291,16 @@ theorem le_heightCompression_snd_iff {u : E} {s t : ℝ} :
   rw [heightCompression_apply, normalizedArsinh_le_normalizedArsinh, le_div_iff₀ hpos, mul_comm]
 
 /-- The height compression takes $`(u, t)` to a height at most {lean}`s` exactly when {lean}`t` is
-at most `√(1 + ‖u‖²) * (sinh s / sinh 1)`, the height over {lean}`u` that it takes to {lean}`s`. -/
+at most $`\sqrt{1 + \|u\|^2} \cdot (\sinh s / \sinh 1)`, the height over {lean}`u` that it takes to
+{lean}`s`. -/
 theorem heightCompression_snd_le_iff {u : E} {s t : ℝ} :
     (heightCompression E (u, t)).2 ≤ s ↔ t ≤ √(1 + ‖u‖ ^ 2) * (sinh s / sinh 1) := by
   have hpos : 0 < √(1 + ‖u‖ ^ 2) := sqrt_pos.2 (by positivity)
   conv_lhs => rw [← normalizedArsinh_sinh_div s]
   rw [heightCompression_apply, normalizedArsinh_le_normalizedArsinh, div_le_iff₀ hpos, mul_comm]
 
-/-- If `√(t² - 1) < |h t| * γ t` whenever $`|t| \ge 1`, then rescaling the base by the
-nowhere-vanishing function {lean}`h` and compressing the height maps every point $`(u, t)` with
+/-- If $`\sqrt{t^2 - 1} < |h(t)| \cdot \gamma(t)` whenever $`|t| \ge 1`, then rescaling the base by
+the nowhere-vanishing function {lean}`h` and compressing the height maps every point $`(u, t)` with
 $`\gamma t \le \|u\|` into the strip $`|s| < 1`. -/
 theorem mapsTo_heightCompression_comp_baseScaling [NormedSpace ℝ E] {h γ : ℝ → ℝ}
     (hh : ∀ t, h t ≠ 0) (hhγ : ∀ t, 1 ≤ |t| → √(t ^ 2 - 1) < |h t| * γ t) :
@@ -375,9 +381,9 @@ theorem dist_snd_le_mul_dist_fst_of_mem_image_heightCompression {s : Set (E × �
 
 /-- *Lipschitz control of the composite automorphism.* Let $`s \subseteq E \times \mathbb{R}`
 consist of points with base points of norm at most {lean}`a` and heights in {lean}`D`, whose heights
-satisfy {lean}`dist p.2 q.2 ≤ k * dist p.1 q.1`. If `2 * k ≤ |h t|` for $`t \in D` and {lean}`h` is
-{lean}`L`-Lipschitz on {lean}`D` with $`L \cdot a \le 1`, then the base scaling yields a set
-satisfying the inequality with the constant $`1`, and so the points of
+satisfy {lean}`dist p.2 q.2 ≤ k * dist p.1 q.1`. If $`2 \cdot k \le |h(t)|` for $`t \in D` and
+{lean}`h` is {lean}`L`-Lipschitz on {lean}`D` with $`L \cdot a \le 1`, then the base scaling yields
+a set satisfying the inequality with the constant $`1`, and so the points of
 {lean}`(heightCompression E ∘ baseScaling hh) '' s` satisfy it with the constant $`3`, independently
 of {lean}`k`, {lean}`a` and {lean}`h`. -/
 theorem dist_snd_le_three_mul_dist_fst_of_mem_image_heightCompression_comp_baseScaling
@@ -483,13 +489,14 @@ open Filter Topology Function
 
 /-- *The scaling function of the straightening.* Let $`\Delta i` be pairwise disjoint compact
 intervals forming a locally finite family, and let $`\gamma : \mathbb{R} \to \mathbb{R}` be locally
-bounded below by positive constants. For any constants `M i` and positive Lipschitz constants `L i`
-there is a positive real analytic $`h` with $`\sqrt{t^2 - 1} < h(t) \cdot \gamma(t)` for every $`t`
-and, on each $`\Delta i`, `M i < h` and $`h` `L i`-Lipschitz.
+bounded below by positive constants. For any constants $`M(i)` and positive Lipschitz constants
+$`L(i)` there is a positive real analytic $`h` with $`\sqrt{t^2 - 1} < h(t) \cdot \gamma(t)` for
+every $`t` and, on each $`\Delta i`, $`M(i) < h` and $`h` $`L(i)`-Lipschitz.
 
 These are the requirements on $`h` of {name}`TauCeti.mapsTo_heightCompression_comp_baseScaling` and
 of the Lipschitz estimates for {name}`TauCeti.baseScaling`, in Łojasiewicz's choice of $`h` with
-$`h(t) > \gamma(t)^{-1} \sqrt{t^2 - 1}`, `h > 2 kν` and `|h'| < aν⁻¹` on `Δν`. -/
+$`h(t) > \gamma(t)^{-1} \sqrt{t^2 - 1}`, $`h > 2 k_\nu` and $`|h'| < a_\nu^{-1}` on $`\Delta_\nu`.
+-/
 theorem exists_analyticOnNhd_sqrt_sq_sub_one_lt_mul {ι : Type*} {Δ : ι → Set ℝ}
     (hΔ : ∀ i, IsCompact (Δ i)) (hΔc : ∀ i, Convex ℝ (Δ i)) (hdisj : Pairwise (Disjoint on Δ))
     (hlf : LocallyFinite Δ) {γ : ℝ → ℝ} (hγ : ∀ x, ∃ c > 0, ∀ᶠ y in 𝓝 x, c ≤ γ y) (M : ι → ℝ)

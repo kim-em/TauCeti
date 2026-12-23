@@ -12,56 +12,64 @@ import TauCeti.Analysis.BoundedVariation.LowerDensityEstimates
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Geometry.MeasureTheory.Rectifiable.ConeCriterion
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable rectifiability of the reduced boundary
 
-For a set `s` in an open subset `Ω` of a finite-dimensional real inner product space `E` equipped
-with an additive Haar measure `μ`, the reduced boundary `∂*s` (`TauCeti.reducedBoundary`) is
-countably `(dim E - 1)`-rectifiable (`TauCeti.countablyRectifiable_reducedBoundary`). This is the
-geometric half of De Giorgi's structure theorem for sets of locally finite perimeter.
+For a set $`s` in an open subset $`\Omega` of a finite-dimensional real inner product space $`E`
+equipped with an additive Haar measure $`\mu`, the reduced boundary $`\partial\cdot s`
+({name}`TauCeti.reducedBoundary`) is countably $`(\dim E - 1)`-rectifiable
+({forward}`TauCeti.countablyRectifiable_reducedBoundary`). This is the geometric half of De Giorgi's
+structure theorem for sets of locally finite perimeter.
 
-The proof treats `dim E ≤ 1` and `dim E ≥ 2` by distinct mechanisms:
+The proof treats $`\dim E \le 1` and $`\dim E \ge 2` by distinct mechanisms:
 
-* **Low dimensions (`dim E ≤ 1`, `TauCeti.countable_reducedBoundary_of_finrank_le_one`).** When
-  `dim E = 0`, `E` is a subsingleton. When `dim E = 1`, writing `μ = c • volume`, every small
-  closed ball around `x ∈ ∂*s` has perimeter measure at least `c > 0`
-  (`TauCeti.eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank_eq_one`).
-  Letting `r → 0⁺` shows that every point of `∂*s` is an atom of the σ-finite perimeter
-  measure `|Dχ_s|`, hence `∂*s` is countable.
-* **Dimensions `dim E ≥ 2` (`TauCeti.exists_pos_forall_abs_inner_sub_outerNormal_le`).** By the
-  lower volume density estimates (`TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball` and
-  `TauCeti.eventually_ofReal_pow_le_mul_measure_ball_sdiff`), `∂*s` is a countable union of strata
-  `T_m` on which both `s` and `sᶜ` satisfy uniform lower volume density bounds up to radius
-  `1 / (m + 1)`. At any `x ∈ ∂*s`, the blow-ups `s_{x, r}` converge in `L¹_loc` to the half-space
-  `{y | ⟪y, ν_s x⟫ < 0}`
-  (`TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter`).
-  A point `z ∈ T_m` near `x` violating the cone bound `|⟪z - x, ν_s x⟫| ≤ η ‖z - x‖` puts a
-  rescaled ball of radius `η / 2` completely on the wrong side of `{y | ⟪y, ν_s x⟫ < 0}` while
-  carrying uniformly positive blow-up mass on both `s` and `sᶜ`, a contradiction for small
-  `r = ‖z - x‖`. Applying the codimension-one cone criterion
-  (`TauCeti.CountablyRectifiable.of_forall_exists_abs_inner_sub_le`) to each `T_m` concludes.
+* *Low dimensions ($`\dim E \le 1`,
+  {forward}`TauCeti.countable_reducedBoundary_of_finrank_le_one`).* When $`\dim E = 0`, $`E` is a
+  subsingleton. When $`\dim E = 1`, writing $`\mu = c \cdot \operatorname{volume}`, every small
+  closed ball around $`x \in \partial\cdot s` has perimeter measure at least $`c > 0`
+  ({name}`TauCeti.eventually_addHaarScalarFactor_le_variationMeasure_closedBall_of_finrank_eq_one`).
+  Letting $`r \to 0^+` shows that every point of $`\partial\cdot s` is an atom of the σ-finite
+  perimeter measure $`|D\chi_s|`, hence $`\partial\cdot s` is countable.
+* *Dimensions $`\dim E \ge 2` ({forward}`TauCeti.exists_pos_forall_abs_inner_sub_outerNormal_le`).*
+  By the lower volume density estimates
+  ({name}`TauCeti.eventually_ofReal_pow_le_mul_measure_inter_ball` and
+  {name}`TauCeti.eventually_ofReal_pow_le_mul_measure_ball_sdiff`), $`\partial\cdot s` is a
+  countable union of strata $`T_m` on which both $`s` and $`s^c` satisfy uniform lower volume
+  density bounds up to radius $`1 / (m + 1)`. At any $`x \in \partial\cdot s`, the blow-ups
+  $`s_{x, r}` converge in $`L^1_{\mathrm{loc}}` to the half-space
+  $`\{y \mid \langle y, \nu_s(x)\rangle < 0\}`
+  ({name}`TauCeti.tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter`). A point
+  $`z \in T_m` near $`x` violating the cone bound
+  $`|\langle z - x, \nu_s(x)\rangle| \le \eta \|z - x\|` puts a rescaled ball of radius $`\eta / 2`
+  completely on the wrong side of $`\{y \mid \langle y, \nu_s(x)\rangle < 0\}` while carrying
+  uniformly positive blow-up mass on both $`s` and $`s^c`, a contradiction for small
+  $`r = \|z - x\|`. Applying the codimension-one cone criterion
+  ({name}`TauCeti.CountablyRectifiable.of_forall_exists_abs_inner_sub_le`) to each $`T_m` concludes.
 
 ## Main statements
 
-* `TauCeti.countable_reducedBoundary_of_finrank_le_one`: when `dim E ≤ 1` and `μ` is an additive
-  Haar measure, `reducedBoundary μ Ω s` is countable.
-* `TauCeti.exists_pos_forall_abs_inner_sub_outerNormal_le`: when `dim E ≥ 2` and `μ` is an additive
-  Haar measure, displacements `z - x` to points `z` of a uniform lower-density stratum near
-  `x ∈ reducedBoundary μ Ω s` lie in an arbitrarily narrow cone around
-  `(ℝ ∙ outerNormal μ Ω s x)ᗮ`.
-* `TauCeti.countablyRectifiable_reducedBoundary`: for any additive Haar measure `μ` in any
-  finite-dimensional real inner product space `E`, `reducedBoundary μ Ω s` is countably
-  `(dim E - 1)`-rectifiable.
+* {forward}`TauCeti.countable_reducedBoundary_of_finrank_le_one`: when $`\dim E \le 1` and $`\mu` is
+  an additive Haar measure, $`\operatorname{reducedBoundary}(\mu, \Omega, s)` is countable.
+* {forward}`TauCeti.exists_pos_forall_abs_inner_sub_outerNormal_le`: when $`\dim E \ge 2` and $`\mu`
+  is an additive Haar measure, displacements $`z - x` to points $`z` of a uniform lower-density
+  stratum near $`x \in \operatorname{reducedBoundary}(\mu, \Omega, s)` lie in an arbitrarily narrow
+  cone around $`(\mathbb{R} \cdot \operatorname{outerNormal}(\mu, \Omega, s, x))^\perp`.
+* {forward}`TauCeti.countablyRectifiable_reducedBoundary`: for any additive Haar measure $`\mu` in
+  any finite-dimensional real inner product space $`E`,
+  $`\operatorname{reducedBoundary}(\mu, \Omega, s)` is countably $`(\dim E - 1)`-rectifiable.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Theorem 15.9.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Theorem 15.9.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.7.3, Theorem 5.15.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.5, Theorem 3.59.
-* H. Federer, *Geometric Measure Theory*, 4.5.6.
+* H. Federer, _Geometric Measure Theory_, 4.5.6.
 -/
 
 public section
@@ -76,8 +84,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Dimension at most one -/
 
-/-- **In dimension at most `1`, the reduced boundary is countable** for any additive Haar measure
-`μ`. -/
+/-- *In dimension at most $`1`, the reduced boundary is countable* for any additive Haar measure
+{lean}`μ`. -/
 theorem countable_reducedBoundary_of_finrank_le_one [μ.IsAddHaarMeasure]
     (hn : finrank ℝ E ≤ 1) : (reducedBoundary μ Ω s).Countable := by
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hn with h0 | h1
@@ -109,11 +117,13 @@ theorem countable_reducedBoundary_of_finrank_le_one [μ.IsAddHaarMeasure]
 
 /-! ### Normal cone estimate in dimension at least two -/
 
-/-- **Normal cone estimate on uniform lower-density strata.** For an additive Haar measure `μ` in
-dimension `dim E ≥ 2`, let `T` be a set of points at which both `s` and `sᶜ` satisfy uniform lower
-`μ`-volume density bounds with finite constant `c` up to radius `ρ₀ > 0`. At any
-`x ∈ reducedBoundary μ Ω s` and for any `η > 0`, every point `z ∈ T` sufficiently close to `x`
-satisfies `|⟪z - x, outerNormal μ Ω s x⟫| ≤ η * ‖z - x‖`. -/
+/-- *Normal cone estimate on uniform lower-density strata.* For an additive Haar measure {lean}`μ`
+in dimension $`\dim E \ge 2`, let {lean}`T` be a set of points at which both {lean}`s` and $`s^c`
+satisfy uniform lower {lean}`μ`-volume density bounds with finite constant {lean}`c` up to radius
+$`\rho_0 > 0`. At any {lean}`x ∈ reducedBoundary μ Ω s` and for any $`\eta > 0`, every point
+$`z \in T` sufficiently close to {lean}`x` satisfies
+$`|\langle z - x, \operatorname{outerNormal}(\mu, \Omega, s, x)\rangle| \le \eta \cdot \|z - x\|`.
+-/
 theorem exists_pos_forall_abs_inner_sub_outerNormal_le [μ.IsAddHaarMeasure]
     (hn : 2 ≤ finrank ℝ E) (hx : x ∈ reducedBoundary μ Ω s)
     {T : Set E} {c : ℝ≥0∞} (hc : c ≠ ∞) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
@@ -193,9 +203,10 @@ theorem exists_pos_forall_abs_inner_sub_outerNormal_le [μ.IsAddHaarMeasure]
       fun y ⟨hyB, hyS⟩ => ⟨Or.inr ⟨hmem hyB, hyS⟩, hsubK hyB⟩
     exact (hlow2.trans (mul_le_mul_right (measure_mono hsub) _)).not_gt hsmall
 
-/-- **De Giorgi's rectifiability theorem.** In any finite-dimensional real inner product space `E`
-equipped with an additive Haar measure `μ`, the reduced boundary `reducedBoundary μ Ω s` of any set
-`s` in any open set `Ω` is countably `(dim E - 1)`-rectifiable. -/
+/-- *De Giorgi's rectifiability theorem.* In any finite-dimensional real inner product space
+{lean}`E` equipped with an additive Haar measure {lean}`μ`, the reduced boundary
+{lean}`reducedBoundary μ Ω s` of any set {lean}`s` in any open set {lean}`Ω` is countably
+$`(\dim E - 1)`-rectifiable. -/
 theorem countablyRectifiable_reducedBoundary [μ.IsAddHaarMeasure] :
     CountablyRectifiable (finrank ℝ E - 1) (reducedBoundary μ Ω s) := by
   rcases le_or_gt (finrank ℝ E) 1 with hn | hn'

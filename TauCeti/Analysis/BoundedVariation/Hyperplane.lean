@@ -11,37 +11,43 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem.InnerHalfSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perimeter of a half-space
 
-Let `F` be a finite-dimensional real inner product space of dimension `n`, let `ν` be a unit
-vector and `c` a real number. The half-space `H = {x | ⟪x, ν⟫ < c}` has perimeter
+Let $`F` be a finite-dimensional real inner product space of dimension $`n`, let $`\nu` be a unit
+vector and $`c` a real number. The half-space $`H = \{x \mid \langle x, \nu \rangle < c\}` has
+perimeter
 
-`P(H; Ω) = Hⁿ⁻¹(Ω ∩ {x | ⟪x, ν⟫ = c})`
+$`P(H; \Omega) = H^{n-1}(\Omega \cap \{x \mid \langle x, \nu \rangle = c\})`
 
-in every open set `Ω`, where `Hⁿ⁻¹ = μHE[n - 1]` is the normalized Hausdorff measure
-(`TauCeti.perimeter_setOf_inner_lt`). In a ball centred on the boundary
-hyperplane the perimeter is the volume `ω_{n-1} r^(n-1)` of an `(n - 1)`-dimensional ball of the
-same radius (`TauCeti.perimeter_ball_setOf_inner_lt`). This is the model computation behind
-De Giorgi's structure theorem: at a point of the reduced boundary, the blow-ups of a set of finite
-perimeter converge to a half-space, and the perimeter of that half-space in the unit ball fixes the
-density `|Dχ_E|(B_r(x)) / (ω_{n-1} r^(n-1)) → 1` of the perimeter measure. Since every compact
-set lies in such a ball, a half-space has locally finite perimeter
-(`TauCeti.exists_totalVariationOn_indicator_setOf_inner_lt_ne_top`).
+in every open set $`\Omega`, where $`H^{n-1}` $`=`
+{forward_lean (ns := TauCeti)}`MeasureTheory.Measure.hausdorffMeasure (n - 1 : ℝ)` is the normalized
+Hausdorff measure ({forward}`TauCeti.perimeter_setOf_inner_lt`). In a ball centred on the boundary
+hyperplane the perimeter is the volume $`\omega_{n-1} r^{n-1}` of an $`(n - 1)`-dimensional ball of
+the same radius ({forward}`TauCeti.perimeter_ball_setOf_inner_lt`). This is the model computation
+behind De Giorgi's structure theorem: at a point of the reduced boundary, the blow-ups of a set of
+finite perimeter converge to a half-space, and the perimeter of that half-space in the unit ball
+fixes the density $`|D\chi_E|(B_r(x)) / (\omega_{n-1} r^{n-1}) \to 1` of the perimeter measure.
+Since every compact set lies in such a ball, a half-space has locally finite perimeter
+({forward}`TauCeti.exists_totalVariationOn_indicator_setOf_inner_lt_ne_top`).
 
 Both bounds come from the divergence theorem on the half-space,
-`∫_H div φ = ∫_{⟪x, ν⟫ = c} ⟪φ, ν⟫ dHⁿ⁻¹`
-(`TauCeti.setIntegral_setOf_inner_lt_trace_fderiv`). An admissible field has `⟪φ, ν⟫ ≤ 1` and
-vanishes off `Ω`, which gives the upper bound. For the lower bound, test with `χ ν`, where the
-cutoff `χ` takes values in `[0, 1]` and equals one on a compact subset of
-`Ω ∩ {⟪x, ν⟫ = c}`, and use the inner regularity of Lebesgue measure on the hyperplane.
+$`\int_H \operatorname{div} \varphi = \int_{\langle x, \nu \rangle = c} \langle \varphi, \nu \rangle \, dH^{n-1}`
+({name}`TauCeti.setIntegral_setOf_inner_lt_trace_fderiv`). An admissible field has
+$`\langle \varphi, \nu \rangle \le 1` and vanishes off $`\Omega`, which gives the upper bound. For
+the lower bound, test with $`\chi \nu`, where the cutoff $`\chi` takes values in $`[0, 1]` and
+equals one on a compact subset of $`\Omega \cap \{\langle x, \nu \rangle = c\}`, and use the inner
+regularity of Lebesgue measure on the hyperplane.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 12 (sets of
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 12 (sets of
   finite perimeter) and Chapter 15 (the reduced boundary and De Giorgi's structure theorem).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.7.2 (the blow-up of the reduced boundary).
 -/
 
@@ -57,8 +63,8 @@ open scoped ENNReal Distributions RealInnerProductSpace
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {ν : F}
 
-/-- The divergence theorem for a test field `φ` on the half-space `{x | ⟪x, ν⟫ < c}`: its integral
-is the flux `⟪φ, ν⟫` through the boundary hyperplane. -/
+/-- The divergence theorem for a test field {lean}`φ` on the half-space {lean}`{x | ⟪x, ν⟫ < c}`:
+its integral is the flux $`\langle \varphi, \nu \rangle` through the boundary hyperplane. -/
 private lemma integral_setOf_inner_lt_divergenceCLM (hν : ‖ν‖ = 1) (c : ℝ) (Ω : Opens F)
     (φ : 𝓓(Ω, F)) : ∫ x in {x | ⟪x, ν⟫ < c}, divergenceCLM φ x =
       ∫ x in {x | ⟪x, ν⟫ = c}, ⟪φ x, ν⟫ ∂μHE[finrank ℝ F - 1] := by
@@ -66,8 +72,10 @@ private lemma integral_setOf_inner_lt_divergenceCLM (hν : ‖ν‖ = 1) (c : �
   exact setIntegral_setOf_inner_lt_trace_fderiv hν c (φ.contDiff.of_le (by simp))
     φ.hasCompactSupport
 
-/-- The perimeter of the half-space `{x | ⟪x, ν⟫ < c}` in `Ω` is at most the normalized Hausdorff
-measure of the part `Ω ∩ {x | ⟪x, ν⟫ = c}` of the boundary hyperplane lying in `Ω`. -/
+/-- The perimeter of the half-space {lean}`{x | ⟪x, ν⟫ < c}` in {lean}`Ω` is at most the normalized
+Hausdorff measure of the part {lean}`(Ω : Set F) ∩ {x | ⟪x, ν⟫ = c}` of the boundary hyperplane
+lying in {lean}`Ω`.
+-/
 private lemma perimeter_setOf_inner_lt_le (hν : ‖ν‖ = 1) (c : ℝ) (Ω : Opens F) :
     perimeter volume Ω {x | ⟪x, ν⟫ < c} ≤ μHE[finrank ℝ F - 1] (Ω ∩ {x | ⟪x, ν⟫ = c}) := by
   set S : Set F := {x | ⟪x, ν⟫ = c}
@@ -92,8 +100,10 @@ private lemma perimeter_setOf_inner_lt_le (hν : ‖ν‖ = 1) (c : ℝ) (Ω : O
           Ω.isOpen.measurableSet]
 
 
-/-- The perimeter of the half-space `{x | ⟪x, ν⟫ < c}` in `Ω` is at least the normalized Hausdorff
-measure of the part `Ω ∩ {x | ⟪x, ν⟫ = c}` of the boundary hyperplane lying in `Ω`. -/
+/-- The perimeter of the half-space {lean}`{x | ⟪x, ν⟫ < c}` in {lean}`Ω` is at least the normalized
+Hausdorff measure of the part {lean}`(Ω : Set F) ∩ {x | ⟪x, ν⟫ = c}` of the boundary hyperplane
+lying in {lean}`Ω`.
+-/
 private lemma le_perimeter_setOf_inner_lt (hν : ‖ν‖ = 1) (c : ℝ) (Ω : Opens F) :
     μHE[finrank ℝ F - 1] (Ω ∩ {x | ⟪x, ν⟫ = c}) ≤ perimeter volume Ω {x | ⟪x, ν⟫ < c} := by
   set S : Set F := {x | ⟪x, ν⟫ = c}
@@ -141,17 +151,17 @@ private lemma le_perimeter_setOf_inner_lt (hν : ‖ν‖ = 1) (c : ℝ) (Ω : O
           ENNReal.ofReal (∫ x in {x | ⟪x, ν⟫ < c}, divergenceCLM φ x)) φ hφ le_rfl
 
 
-/-- **The perimeter of a half-space.** For a unit vector `ν`, the perimeter of the half-space
-`{x | ⟪x, ν⟫ < c}` in an open set `Ω` is the `(n - 1)`-dimensional Hausdorff measure of the part
-of its boundary hyperplane `{x | ⟪x, ν⟫ = c}` lying in `Ω`. -/
+/-- *The perimeter of a half-space.* For a unit vector {lean}`ν`, the perimeter of the half-space
+{lean}`{x | ⟪x, ν⟫ < c}` in an open set {lean}`Ω` is the $`(n - 1)`-dimensional Hausdorff measure of
+the part of its boundary hyperplane {lean}`{x | ⟪x, ν⟫ = c}` lying in {lean}`Ω`. -/
 theorem perimeter_setOf_inner_lt (hν : ‖ν‖ = 1) (c : ℝ) (Ω : Opens F) :
     perimeter volume Ω {x | ⟪x, ν⟫ < c} = μHE[finrank ℝ F - 1] (Ω ∩ {x | ⟪x, ν⟫ = c}) :=
   le_antisymm (perimeter_setOf_inner_lt_le hν c Ω) (le_perimeter_setOf_inner_lt hν c Ω)
 
-/-- **The perimeter of a half-space in a ball centred on its boundary.** For a unit vector `ν` and
-`r > 0`, the half-space `{y | ⟪y, ν⟫ < ⟪x, ν⟫}`, whose boundary hyperplane passes through `x`, has
-perimeter `ω_{n-1} r^(n-1)` in the ball `B(x, r)`, where `ω_{n-1}` is the volume of the unit ball
-of `ℝ^(n-1)`. -/
+/-- *The perimeter of a half-space in a ball centred on its boundary.* For a unit vector {lean}`ν`
+and $`r > 0`, the half-space {lean}`{y | ⟪y, ν⟫ < ⟪x, ν⟫}`, whose boundary hyperplane passes through
+{lean}`x`, has perimeter $`\omega_{n-1} r^{n-1}` in the ball $`B(x, r)`, where $`\omega_{n-1}` is
+the volume of the unit ball of $`\mathbb{R}^{n-1}`. -/
 theorem perimeter_ball_setOf_inner_lt (hν : ‖ν‖ = 1) (x : F) {r : ℝ} (hr : 0 < r) :
     perimeter volume ⟨ball x r, isOpen_ball⟩ {y | ⟪y, ν⟫ < ⟪x, ν⟫} =
       ENNReal.ofReal r ^ (finrank ℝ F - 1) *
@@ -159,9 +169,9 @@ theorem perimeter_ball_setOf_inner_lt (hν : ‖ν‖ = 1) (x : F) {r : ℝ} (hr
   rw [perimeter_setOf_inner_lt hν, Opens.coe_mk,
     euclideanHausdorffMeasure_ball_inter_setOf_inner_eq hν x hr]
 
-/-- **A half-space has locally finite perimeter.** For a unit vector `ν`, every compact set `K`
-lies in an open set, a ball centred on the boundary hyperplane, in which the half-space
-`{x | ⟪x, ν⟫ < c}` has finite perimeter. -/
+/-- *A half-space has locally finite perimeter.* For a unit vector {lean}`ν`, every compact set
+{lean}`K` lies in an open set, a ball centred on the boundary hyperplane, in which the half-space
+{lean}`{x | ⟪x, ν⟫ < c}` has finite perimeter. -/
 theorem exists_totalVariationOn_indicator_setOf_inner_lt_ne_top (hν : ‖ν‖ = 1) (c : ℝ)
     {K : Set F} (hK : IsCompact K) :
     ∃ U : Opens F, K ⊆ (U : Set F) ∧

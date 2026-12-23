@@ -40,7 +40,7 @@ $`\mathbb{R}` and $`\mathbb{C}`; the implicit root theorem asks $`\mathbb{k}` to
 
 * {forward}`HasStrictFDerivAt.analyticOnNhd_toOpenPartialHomeomorph_symm`: the local inverse built
   by the inverse function theorem is analytic on its target wherever $`f` is analytic on its source.
-* {forward}`HasStrictFDerivAt.analyticAt_localInverse`: the local inverse is analytic at `f a`.
+* {forward}`HasStrictFDerivAt.analyticAt_localInverse`: the local inverse is analytic at $`f(a)`.
 * {forward}`AnalyticAt.exists_openPartialHomeomorph`: the *analytic inverse function theorem*.
 * {forward}`ImplicitFunctionData.analyticAt_implicitFunction` and
   {forward}`HasStrictFDerivAt.analyticAt_implicitFunctionOfProdDomain`: the *analytic implicit
@@ -92,7 +92,8 @@ theorem analyticOnNhd_toOpenPartialHomeomorph_symm (hf : HasStrictFDerivAt f (L 
     (hfs _ ((hf.toOpenPartialHomeomorph f).map_target hy))
 
 /-- The local inverse of a map analytic at {lean}`a`, with invertible derivative there, is analytic
-at {lean}`f a`. This is the several-variable form of Mathlib's `AnalyticAt.analyticAt_localInverse`.
+at {lean}`f a`. This is the several-variable form of Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic")}`AnalyticAt.analyticAt_localInverse`.
 -/
 theorem analyticAt_localInverse (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a)
     (ha : AnalyticAt 𝕜 f a) : AnalyticAt 𝕜 (hf.localInverse f L a) (f a) := by
@@ -150,7 +151,7 @@ variable [CompleteSpace F] {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace
 
 /-- *The analytic implicit function theorem.* If $`f : E_1 \times E \to F` is analytic at {lean}`u`
 and its partial derivative in the second variable is invertible there, the implicit function $`\psi`
-with `f (x, ψ x) = f u` near {lean}`u.1` is analytic at {lean}`u.1`. -/
+with $`f(x, \psi(x)) = f(u)` near {lean}`u.1` is analytic at {lean}`u.1`. -/
 theorem analyticAt_implicitFunctionOfProdDomain (dfu : HasStrictFDerivAt f f'u u)
     (if₂u : (f'u ∘L .inr 𝕜 E₁ E).IsInvertible) (hf : AnalyticAt 𝕜 f u) :
     AnalyticAt 𝕜 (dfu.implicitFunctionOfProdDomain if₂u) u.1 := by
@@ -166,7 +167,7 @@ end HasStrictFDerivAt
 /-- *The analytic implicit root theorem.* Let $`f(w, z)` be analytic at $`u = (w_0, z_0)`, with
 {lean}`f u = 0` and $`\partial f/\partial z \ne 0` at {lean}`u`. Then there is a function $`g`,
 analytic at $`w_0` with $`g w_0 = z_0`, such that near {lean}`u` the zeros of {lean}`f` are exactly
-the points `(w, g w)`; in particular `f (w, g w) = 0` for all $`w` near $`w_0`. -/
+the points $`(w, g(w))`; in particular $`f(w, g(w)) = 0` for all $`w` near $`w_0`. -/
 theorem AnalyticAt.exists_analyticAt_eventually_eq_zero_iff [CompleteSpace 𝕜] {f : E × 𝕜 → 𝕜}
     {u : E × 𝕜} (hf : AnalyticAt 𝕜 f u) (hu : f u = 0)
     (h : deriv (fun z ↦ f (u.1, z)) u.2 ≠ 0) :

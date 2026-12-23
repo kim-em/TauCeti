@@ -10,35 +10,42 @@ import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.Algebra.Order.Pi
 import TauCeti.Analysis.Analytic.Constructions
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Division of a multi-index power series by a monomial
 
-For a complete target space, suppose a multi-index expansion of `f` at `x` has weighted norm
-summability at every positive radius smaller than `r`, and its coefficients vanish outside
-the upper cone of an exponent vector `shift`. Shifting the exponents gives a quotient `g`
-analytic on the zero-centred open polydisc of radius `r`, with
-`f (x + y) = (∏ j, y j ^ shift j) • g y` there. The radius may be infinite.
-Coordinate division is the specialization to `shift = Pi.single i m`.
+For a complete target space, suppose a multi-index expansion of $`f` at $`x` has weighted norm
+summability at every positive radius smaller than $`r`, and its coefficients vanish outside the
+upper cone of an exponent vector $`\mathrm{shift}`. Shifting the exponents gives a quotient $`g`
+analytic on the zero-centred open polydisc of radius $`r`, with
+$`f(x + y) = \left(\prod_j y_j^{\mathrm{shift}_j}\right) \cdot g(y)` there. The radius may be
+infinite. Coordinate division is the specialization to
+$`\mathrm{shift} = \operatorname{Pi.single}(i, m)`.
 
 ## Main results
 
-* `TauCeti.exists_analyticOnNhd_eq_prod_pow_smul`: monomial division on the whole polydisc.
-* `TauCeti.exists_analyticOnNhd_eq_coord_pow_smul`: coordinate division on the whole polydisc.
-* `AnalyticAt.exists_eventuallyEq_prod_sub_pow_smul`: local monomial division when Taylor
+* {forward}`TauCeti.exists_analyticOnNhd_eq_prod_pow_smul`: monomial division on the whole polydisc.
+* {forward}`TauCeti.exists_analyticOnNhd_eq_coord_pow_smul`: coordinate division on the whole
+  polydisc.
+* {forward}`AnalyticAt.exists_eventuallyEq_prod_sub_pow_smul`: local monomial division when Taylor
   coefficients vanish outside the upper cone of the exponent vector.
-* `AnalyticAt.exists_eventuallyEq_coord_sub_pow_smul`: its coordinate-power specialization.
-* `AnalyticAt.exists_eventuallyEq_coord_sub_smul`: local division for a function whose
-  restriction to the coordinate hyperplane through `x` vanishes near `x`.
-* `AnalyticAt.exists_sub_update_eventuallyEq_coord_sub_smul`: for a function analytic at `x` with
-  complete target, local division after subtracting the restriction to the coordinate hyperplane
-  through the centre.
+* {forward}`AnalyticAt.exists_eventuallyEq_coord_sub_pow_smul`: its coordinate-power specialization.
+* {forward}`AnalyticAt.exists_eventuallyEq_coord_sub_smul`: local division for a function whose
+  restriction to the coordinate hyperplane through $`x` vanishes near $`x`.
+* {forward}`AnalyticAt.exists_sub_update_eventuallyEq_coord_sub_smul`: for a function analytic at
+  $`x` with complete target, local division after subtracting the restriction to the coordinate
+  hyperplane through the centre.
 
 ## References
 
 The exponent shift follows Michail Karatarakis's formalization of Baker's theorem in
-`mkaratarakis/mathlib4`, commit `1d51891b5be7ceeca95b4583cad39e0681c5e453`,
-`Mathlib/NumberTheory/Transcendental/Baker/CoordinateDivision.lean` (Apache 2.0).
+[mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), commit
+[1d51891b5be7ceeca95b4583cad39e0681c5e453](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5be7ceeca95b4583cad39e0681c5e453),
+[Mathlib/NumberTheory/Transcendental/Baker/CoordinateDivision.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5be7ceeca95b4583cad39e0681c5e453/Mathlib/NumberTheory/Transcendental/Baker/CoordinateDivision.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -51,10 +58,11 @@ variable {𝕜 ι F : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 
 namespace TauCeti
 
-/-- For a complete target, suppose the expansion of `f` at `x` has weighted norm summability
-at every positive finite radius smaller than `r` and vanishes outside the upper cone of `shift`.
-Then there is a quotient `g` analytic on the zero-centred open polydisc of radius `r`,
-with `f (x + y) = (∏ j, y j ^ shift j) • g y` there. The radius `r` may be infinite. -/
+/-- For a complete target, suppose the expansion of {lean}`f` at {lean}`x` has weighted norm
+summability at every positive finite radius smaller than {lean}`r` and vanishes outside the upper
+cone of {lean}`shift`. Then there is a quotient $`g` analytic on the zero-centred open polydisc of
+radius {lean}`r`, with $`f(x + y) = \left(\prod_j y_j^{\mathrm{shift}_j}\right) \cdot g(y)` there.
+The radius {lean}`r` may be infinite. -/
 theorem exists_analyticOnNhd_eq_prod_pow_smul [CompleteSpace F] {f : (ι → 𝕜) → F}
     {x : ι → 𝕜} {c : (ι → ℕ) → F} {r : ℝ≥0∞}
     (hc : ∀ s : ℝ≥0, 0 < s → s < r →
@@ -83,10 +91,11 @@ theorem exists_analyticOnNhd_eq_prod_pow_smul [CompleteSpace F] {f : (ι → �
   refine ⟨g, fun y hy ↦ (hpoint y hy).1, fun y hy ↦ (hf y hy).unique ?_⟩
   exact hasSum_monomial_shift shift hzero (hpoint y hy).2
 
-/-- For a complete target, suppose the expansion of `f` at `x` has weighted norm summability
-at every positive finite radius smaller than `r` and no terms of degree less than `m` in coordinate
-`i`. Then there is a quotient `g` analytic on the zero-centred open polydisc of radius `r`,
-with `f (x + y) = y i ^ m • g y` there. The radius `r` may be infinite. -/
+/-- For a complete target, suppose the expansion of {lean}`f` at {lean}`x` has weighted norm
+summability at every positive finite radius smaller than {lean}`r` and no terms of degree less than
+{lean}`m` in coordinate {lean}`i`. Then there is a quotient $`g` analytic on the zero-centred open
+polydisc of radius {lean}`r`, with $`f (x + y) = y i^m \cdot g y` there. The radius {lean}`r` may be
+infinite. -/
 theorem exists_analyticOnNhd_eq_coord_pow_smul [CompleteSpace F] {f : (ι → 𝕜) → F}
     {x : ι → 𝕜} {c : (ι → ℕ) → F} {r : ℝ≥0∞}
     (hc : ∀ s : ℝ≥0, 0 < s → s < r →
@@ -105,9 +114,9 @@ theorem exists_analyticOnNhd_eq_coord_pow_smul [CompleteSpace F] {f : (ι → �
 
 end TauCeti
 
-/-- For a complete target and a function analytic at `x`, vanishing of Taylor coefficients
-outside the upper cone of `shift` gives an analytic factor after removing the monomial
-`∏ j, (z j - x j) ^ shift j` near the centre `x`. -/
+/-- For a complete target and a function analytic at {lean}`x`, vanishing of Taylor coefficients
+outside the upper cone of {lean}`shift` gives an analytic factor after removing the monomial
+{lean}`fun z : ι → 𝕜 ↦ ∏ j, (z j - x j) ^ shift j` near the centre {lean}`x`. -/
 theorem AnalyticAt.exists_eventuallyEq_prod_sub_pow_smul [CompleteSpace F]
     {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) (shift : ι → ℕ)
     (hzero : ∀ α : ι → ℕ, ¬ shift ≤ α → TauCeti.mvTaylorCoeff f x α = 0) :
@@ -129,9 +138,9 @@ theorem AnalyticAt.exists_eventuallyEq_prod_sub_pow_smul [CompleteSpace F]
     simpa only [add_sub_cancel, Pi.sub_apply] using hfg (z - x)
       (by simpa only [Metric.eball_coe, Metric.mem_ball, dist_eq_norm, sub_zero] using hz)
 
-/-- For a complete target and a function analytic at `x`, vanishing of Taylor coefficients
-below order `m` in coordinate `i` gives an analytic factor after removing `(z i - x i)^m`
-near the centre `x`. -/
+/-- For a complete target and a function analytic at {lean}`x`, vanishing of Taylor coefficients
+below order {lean}`m` in coordinate {lean}`i` gives an analytic factor after removing
+$`(z i - x i)^m` near the centre {lean}`x`. -/
 theorem AnalyticAt.exists_eventuallyEq_coord_sub_pow_smul [CompleteSpace F]
     {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) (i : ι) (m : ℕ)
     (hzero : ∀ α : ι → ℕ, α i < m → TauCeti.mvTaylorCoeff f x α = 0) :
@@ -146,7 +155,7 @@ theorem AnalyticAt.exists_eventuallyEq_coord_sub_pow_smul [CompleteSpace F]
     hf.exists_eventuallyEq_prod_sub_pow_smul (Pi.single i m) hcone
 
 /-- For a complete target, an analytic function whose restriction to the coordinate hyperplane
-through `x` vanishes near `x` has an analytic quotient by the coordinate difference. -/
+through {lean}`x` vanishes near {lean}`x` has an analytic quotient by the coordinate difference. -/
 theorem AnalyticAt.exists_eventuallyEq_coord_sub_smul [CompleteSpace F] [DecidableEq ι]
     {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) (i : ι)
     (hzero : (fun z ↦ f (Function.update z i (x i))) =ᶠ[𝓝 x] 0) :
@@ -161,9 +170,9 @@ theorem AnalyticAt.exists_eventuallyEq_coord_sub_smul [CompleteSpace F] [Decidab
       Function.update_eq_self] using hcoeff)
   exact ⟨g, hg, by simpa only [pow_one] using hfg⟩
 
-/-- For a complete target and a function analytic at `x`, subtracting the restriction to the
-coordinate hyperplane through `x` gives a function divisible near `x` by the corresponding
-coordinate difference, with analytic quotient. -/
+/-- For a complete target and a function analytic at {lean}`x`, subtracting the restriction to the
+coordinate hyperplane through {lean}`x` gives a function divisible near {lean}`x` by the
+corresponding coordinate difference, with analytic quotient. -/
 theorem AnalyticAt.exists_sub_update_eventuallyEq_coord_sub_smul [CompleteSpace F] [DecidableEq ι]
     {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) (i : ι) :
     ∃ g : (ι → 𝕜) → F, AnalyticAt 𝕜 g x ∧

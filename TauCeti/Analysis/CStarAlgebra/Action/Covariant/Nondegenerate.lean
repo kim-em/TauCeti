@@ -10,6 +10,8 @@ public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.UrysohnsLemma
 
+set_option doc.verso true
+
 /-!
 # Nondegeneracy of integrated covariant representations
 
@@ -25,8 +27,10 @@ positivity on nonempty open sets are needed; Haar invariance is not required.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
-The vector integral is `CovariantRepresentation.integratedOperator`; localization uses Mathlib's
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
+The vector integral is
+{name (full := TauCeti.CStarAction.CovariantRepresentation.integratedOperator)}`CovariantRepresentation.integratedOperator`;
+localization uses Mathlib's
 compact-support Urysohn lemma and Tau Ceti's continuous square-integral vanishing criterion.
 -/
 

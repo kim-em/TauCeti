@@ -22,45 +22,56 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace's method in several variables
 
-Let `E` be a finite-dimensional real normed space of dimension `n` equipped with an additive Haar
-measure `μ`, `B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ` a real-bilinear form, `c, γ > 0`, and `f : ℕ → E → ℂ`
-a sequence of functions that are eventually `μ`-almost everywhere strongly measurable. Suppose
-that `f t ((Real.sqrt t)⁻¹ • v) → Complex.exp (-B v v)` for `μ`-almost every `v : E`, and that
-`‖f t v‖ ≤ (1 + c * ‖v‖ ^ 2) ^ (-(γ * t))` holds for `μ`-almost every `v : E` when `t` is large.
+Let $`E` be a finite-dimensional real normed space of dimension $`n` equipped with an additive Haar
+measure $`\mu`, $`B : E \times E \to \mathbb{C}` a real-bilinear form, $`c, \gamma > 0`, and
+$`f : \mathbb{N} \to E \to \mathbb{C}` a sequence of functions that are eventually $`\mu`-almost
+everywhere strongly measurable. Suppose that $`f(t, (\sqrt{t})^{-1} \cdot v) \to \exp(-B(v, v))` for
+$`\mu`-almost every $`v : E`, and that $`\|f(t, v)\| \le (1 + c \cdot \|v\|^2)^{-(\gamma \cdot t)}`
+holds for $`\mu`-almost every $`v : E` when $`t` is large.
 
 This file proves the four conclusions of multivariate Laplace's method:
 
-* `TauCeti.re_pos_of_laplaceMethod_of_ae`: `0 < (B v v).re` for every `v ≠ 0`;
-* `TauCeti.eventually_integrable_of_laplaceMethod`: `f t` is `μ`-integrable for large `t`;
-* `TauCeti.tendsto_rpow_mul_integral_of_laplaceMethod`: for any almost-everywhere pointwise
-  rescaled limit `g : E → ℂ`, `t ^ (n / 2) * ∫ v, f t v ∂μ → ∫ v, g v ∂μ`;
-* `TauCeti.eventually_integral_ne_zero_of_laplaceMethod`: `∫ v, f t v ∂μ ≠ 0` for large `t`.
+* {forward}`TauCeti.re_pos_of_laplaceMethod_of_ae`: $`0 < \operatorname{Re}(B(v, v))` for every
+  $`v \ne 0`;
+* {forward}`TauCeti.eventually_integrable_of_laplaceMethod`: $`f(t)` is $`\mu`-integrable for large
+  $`t`;
+* {forward}`TauCeti.tendsto_rpow_mul_integral_of_laplaceMethod`: for any almost-everywhere pointwise
+  rescaled limit $`g : E \to \mathbb{C}`,
+  $`t^{n/2} \cdot \int f(t, v) \, d\mu(v) \to \int g(v) \, d\mu(v)`;
+* {forward}`TauCeti.eventually_integral_ne_zero_of_laplaceMethod`: $`\int f(t, v) \, d\mu(v) \ne 0`
+  for large $`t`.
 
-`TauCeti.laplaceMethod_multivariate` bundles these four statements for `g v = Complex.exp (-B v v)`.
+{forward}`TauCeti.laplaceMethod_multivariate` bundles these four statements for
+$`g(v) = \exp(-B(v, v))`.
 
-The pointwise ingredients are `TauCeti.mul_norm_sq_le_re_of_laplaceMethod` and
-`TauCeti.re_pos_of_laplaceMethod`: for a single vector `v`, convergence
-`f t ((Real.sqrt t)⁻¹ • v) → Complex.exp (-z)` under the rescaled majorant gives
-`γ * c * ‖v‖ ^ 2 ≤ z.re`; applied to `z = B v v` with `c, γ > 0` and `v ≠ 0`, this yields
-`0 < (B v v).re` (without finite-dimensionality or a measure).
+The pointwise ingredients are {forward}`TauCeti.mul_norm_sq_le_re_of_laplaceMethod` and
+{forward}`TauCeti.re_pos_of_laplaceMethod`: for a single vector $`v`, convergence
+$`f(t, (\sqrt{t})^{-1} \cdot v) \to \exp(-z)` under the rescaled majorant gives
+$`\gamma \cdot c \cdot \|v\|^2 \le \operatorname{Re}(z)`; applied to $`z = B(v, v)` with
+$`c, \gamma > 0` and $`v \ne 0`, this yields $`0 < \operatorname{Re}(B(v, v))` (without
+finite-dimensionality or a measure).
 
-By the real-exponent Bernoulli inequality (`TauCeti.rpow_neg_one_add_div_le`), for
-`γ * t ≥ p := n / 2 + 1` the rescaled majorant `(1 + c * ‖(Real.sqrt t)⁻¹ • w‖ ^ 2) ^ (-(γ * t))`
-is dominated `μ`-almost everywhere by the `μ`-integrable envelope
-`(1 + (γ * c / p) * ‖w‖ ^ 2) ^ (-p)` (`TauCeti.integrable_rpow_neg_one_add_mul_norm_sq`). Changing
-variables `v = (Real.sqrt t)⁻¹ • w` and applying dominated convergence gives the Gaussian limit,
-whose strict diagonal positivity on nonzero vectors follows from the almost-everywhere inequality
-by continuity and is nonzero by `TauCeti.integral_cexp_neg_bilinear_ne_zero`.
+By the real-exponent Bernoulli inequality ({name}`TauCeti.rpow_neg_one_add_div_le`), for
+$`\gamma \cdot t \ge p := n/2 + 1` the rescaled majorant
+$`(1 + c \cdot \|(\sqrt{t})^{-1} \cdot w\|^2)^{-(\gamma \cdot t)}` is dominated $`\mu`-almost
+everywhere by the $`\mu`-integrable envelope $`(1 + (\gamma \cdot c / p) \cdot \|w\|^2)^{-p}`
+({name}`TauCeti.integrable_rpow_neg_one_add_mul_norm_sq`). Changing variables
+$`v = (\sqrt{t})^{-1} \cdot w` and applying dominated convergence gives the Gaussian limit, whose
+strict diagonal positivity on nonzero vectors follows from the almost-everywhere inequality by
+continuity and is nonzero by {name}`TauCeti.integral_cexp_neg_bilinear_ne_zero`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §7.7.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §7.7.
 * Levent Alpöge's prior formalization
-  (`ReciprocityTheory.ChartRestriction.DS.Lap.Base.GaussianLimitHaar`).
+  (the module ReciprocityTheory.ChartRestriction.DS.Lap.Base.GaussianLimitHaar of that project).
 -/
 
 public section
@@ -84,9 +95,10 @@ private theorem tendsto_rescaled_norm_sq_majorant {E : Type*} [SeminormedAddComm
   simp only [Function.comp_apply]
   rw [TauCeti.norm_inv_sqrt_smul_sq (Nat.cast_nonneg t) v, mul_div_assoc, neg_mul]
 
-/-- **Pointwise lower bound via Laplace's method**: if `f t ((Real.sqrt t)⁻¹ • v)` converges to
-`Complex.exp (-z)` and is eventually bounded by
-`(1 + c * ‖(Real.sqrt t)⁻¹ • v‖ ^ 2) ^ (-(γ * t))`, then `γ * c * ‖v‖ ^ 2 ≤ z.re`. -/
+/-- *Pointwise lower bound via Laplace's method*: if $`f(t, (\sqrt{t})^{-1} \cdot v)` converges to
+{lean}`Complex.exp (-z)` and is eventually bounded by
+$`(1 + c \cdot \|(\sqrt{t})^{-1} \cdot v\|^2)^{-(\gamma \cdot t)}`, then
+{lean}`γ * c * ‖v‖ ^ 2 ≤ z.re`. -/
 theorem mul_norm_sq_le_re_of_laplaceMethod {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {c γ : ℝ} {f : ℕ → E → ℂ} {v : E} {z : ℂ}
     (hlim : Tendsto (fun t : ℕ ↦ f t ((Real.sqrt t)⁻¹ • v)) atTop (𝓝 (Complex.exp (-z))))
@@ -100,10 +112,10 @@ theorem mul_norm_sq_le_re_of_laplaceMethod {E : Type*} [SeminormedAddCommGroup E
     le_of_tendsto_of_tendsto hnorm (tendsto_rescaled_norm_sq_majorant c γ v) hmaj
   linarith [Real.exp_le_exp.mp hle_exp]
 
-/-- **Positivity via Laplace's method**: if `c, γ > 0` and
-`f t ((Real.sqrt t)⁻¹ • v) → Complex.exp (-z)` with
-`‖f t ((Real.sqrt t)⁻¹ • v)‖ ≤ (1 + c * ‖(Real.sqrt t)⁻¹ • v‖ ^ 2) ^ (-(γ * t))` eventually
-for `v ≠ 0`, then `0 < z.re`. -/
+/-- *Positivity via Laplace's method*: if $`c, \gamma > 0` and
+$`f(t, (\sqrt{t})^{-1} \cdot v) \to \exp(-z)` with
+$`\|f(t, (\sqrt{t})^{-1} \cdot v)\| \le (1 + c \cdot \|(\sqrt{t})^{-1} \cdot v\|^2)^{-(\gamma \cdot t)}`
+eventually for $`v \ne 0`, then {lean}`0 < z.re`. -/
 theorem re_pos_of_laplaceMethod {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {c γ : ℝ} (hc : 0 < c) (hγ : 0 < γ) {f : ℕ → E → ℂ} {v : E} {z : ℂ} (hv : v ≠ 0)
     (hlim : Tendsto (fun t : ℕ ↦ f t ((Real.sqrt t)⁻¹ • v)) atTop (𝓝 (Complex.exp (-z))))
@@ -114,10 +126,10 @@ theorem re_pos_of_laplaceMethod {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     mul_pos (mul_pos hγ hc) (sq_pos_of_pos (norm_pos_iff.mpr hv))
   exact hpos.trans_le (mul_norm_sq_le_re_of_laplaceMethod hlim hmaj)
 
-/-- **Eventual integrability** in multivariate Laplace's method: if `c, γ > 0`, `f t` is
-eventually `μ`-almost everywhere strongly measurable, and
-`‖f t v‖ ≤ (1 + c * ‖v‖ ^ 2) ^ (-(γ * t))` holds for `μ`-almost every `v` for all large `t`,
-then `f t` is `μ`-integrable for all sufficiently large `t`. -/
+/-- *Eventual integrability* in multivariate Laplace's method: if $`c, \gamma > 0`, $`f(t)` is
+eventually {lean}`μ`-almost everywhere strongly measurable, and
+$`\|f(t, v)\| \le (1 + c \cdot \|v\|^2)^{-(\gamma \cdot t)}` holds for {lean}`μ`-almost every $`v`
+for all large $`t`, then $`f(t)` is {lean}`μ`-integrable for all sufficiently large $`t`. -/
 theorem eventually_integrable_of_laplaceMethod {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {c γ : ℝ} (hc : 0 < c) (hγ : 0 < γ) {f : ℕ → E → ℂ}
@@ -146,10 +158,11 @@ private theorem rescaled_integral_eq {E : Type*} [NormedAddCommGroup E] [NormedS
   rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg t)]
   ring_nf
 
-/-- **Rescaled limit** in multivariate Laplace's method: if `c, γ > 0`, `f t` is eventually
-`μ`-almost everywhere strongly measurable, `‖f t v‖ ≤ (1 + c * ‖v‖ ^ 2) ^ (-(γ * t))` holds
-eventually for `μ`-almost every `v`, and `f t ((Real.sqrt t)⁻¹ • v) → g v` for `μ`-almost
-every `v`, then `t ^ (n / 2) * ∫ v, f t v ∂μ → ∫ v, g v ∂μ` as `t → ∞`. -/
+/-- *Rescaled limit* in multivariate Laplace's method: if $`c, \gamma > 0`, $`f(t)` is eventually
+{lean}`μ`-almost everywhere strongly measurable,
+$`\|f(t, v)\| \le (1 + c \cdot \|v\|^2)^{-(\gamma \cdot t)}` holds eventually for {lean}`μ`-almost
+every $`v`, and $`f(t, (\sqrt{t})^{-1} \cdot v) \to g(v)` for {lean}`μ`-almost every $`v`, then
+$`t^{n/2} \cdot \int f(t, v) \, d\mu(v) \to \int g(v) \, d\mu(v)` as $`t \to \infty`. -/
 theorem tendsto_rpow_mul_integral_of_laplaceMethod {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {c γ : ℝ} (hc : 0 < c) (hγ : 0 < γ)
@@ -189,10 +202,10 @@ theorem tendsto_rpow_mul_integral_of_laplaceMethod {E : Type*} [NormedAddCommGro
     (fun w : E ↦ (1 + (γ * c / p) * ‖w‖ ^ 2) ^ (-p)) hmeas hdom hbound_int hlim
   simpa only [rescaled_integral_eq] using hconv
 
-/-- **Positivity** in multivariate Laplace's method: if `c, γ > 0`,
-`f t ((Real.sqrt t)⁻¹ • v) → Complex.exp (-B v v)` for `μ`-almost every `v`, and
-`‖f t v‖ ≤ (1 + c * ‖v‖ ^ 2) ^ (-(γ * t))` holds eventually for `μ`-almost every `v`, then
-`0 < (B v v).re` for every `v ≠ 0`. -/
+/-- *Positivity* in multivariate Laplace's method: if $`c, \gamma > 0`,
+$`f(t, (\sqrt{t})^{-1} \cdot v) \to \exp(-B(v, v))` for {lean}`μ`-almost every {lean}`v`, and
+$`\|f(t, v)\| \le (1 + c \cdot \|v\|^2)^{-(\gamma \cdot t)}` holds eventually for {lean}`μ`-almost
+every {lean}`v`, then {lean}`0 < (B v v).re` for every $`v \ne 0`. -/
 theorem re_pos_of_laplaceMethod_of_ae {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ) {c γ : ℝ} (hc : 0 < c) (hγ : 0 < γ)
@@ -221,10 +234,11 @@ theorem re_pos_of_laplaceMethod_of_ae {E : Type*} [NormedAddCommGroup E] [Normed
   intro v hv
   exact (mul_pos (mul_pos hγ hc) (sq_pos_of_pos (norm_pos_iff.mpr hv))).trans_le (hle v)
 
-/-- **Non-vanishing** in multivariate Laplace's method: if `c, γ > 0`, `f t` is eventually
-`μ`-almost everywhere strongly measurable, `‖f t v‖ ≤ (1 + c * ‖v‖ ^ 2) ^ (-(γ * t))` holds
-eventually for `μ`-almost every `v`, and `f t ((Real.sqrt t)⁻¹ • v) → Complex.exp (-B v v)` for
-`μ`-almost every `v`, then `∫ v, f t v ∂μ ≠ 0` for all sufficiently large `t`. -/
+/-- *Non-vanishing* in multivariate Laplace's method: if $`c, \gamma > 0`, $`f(t)` is eventually
+{lean}`μ`-almost everywhere strongly measurable,
+$`\|f(t, v)\| \le (1 + c \cdot \|v\|^2)^{-(\gamma \cdot t)}` holds eventually for {lean}`μ`-almost
+every $`v`, and $`f(t, (\sqrt{t})^{-1} \cdot v) \to \exp(-B(v, v))` for {lean}`μ`-almost every $`v`,
+then $`\int f(t, v) \, d\mu(v) \ne 0` for all sufficiently large $`t`. -/
 theorem eventually_integral_ne_zero_of_laplaceMethod {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ) {c γ : ℝ} (hc : 0 < c) (hγ : 0 < γ)
@@ -238,12 +252,14 @@ theorem eventually_integral_ne_zero_of_laplaceMethod {E : Type*} [NormedAddCommG
   have hlim_int := tendsto_rpow_mul_integral_of_laplaceMethod μ hc hγ hf hlim hmaj
   exact (hlim_int.eventually_ne hne).mono fun t ht hzero ↦ ht (by simp [hzero])
 
-/-- **Laplace's method in several variables**: if `c, γ > 0`, `f t` is eventually `μ`-almost
-everywhere strongly measurable, `f t ((Real.sqrt t)⁻¹ • v) → Complex.exp (-B v v)` for
-`μ`-almost every `v : E`, and `‖f t v‖ ≤ (1 + c * ‖v‖ ^ 2) ^ (-(γ * t))` holds eventually in `t`
-for `μ`-almost every `v : E`, then `(B v v).re > 0` for all `v ≠ 0`, `f t` is eventually
-`μ`-integrable, `t ^ (n / 2) * ∫ v, f t v ∂μ → ∫ v, Complex.exp (-B v v) ∂μ`, and eventually
-`∫ v, f t v ∂μ ≠ 0`. -/
+/-- *Laplace's method in several variables*: if $`c, \gamma > 0`, $`f(t)` is eventually
+{lean}`μ`-almost everywhere strongly measurable, $`f(t, (\sqrt{t})^{-1} \cdot v) \to \exp(-B(v, v))`
+for {lean}`μ`-almost every $`v : E`, and
+$`\|f(t, v)\| \le (1 + c \cdot \|v\|^2)^{-(\gamma \cdot t)}` holds eventually in $`t` for
+{lean}`μ`-almost every $`v : E`, then $`\operatorname{Re}(B(v, v)) > 0` for all $`v \ne 0`, $`f(t)`
+is eventually {lean}`μ`-integrable,
+$`t^{n/2} \cdot \int f(t, v) \, d\mu(v) \to \int \exp(-B(v, v)) \, d\mu(v)`, and eventually
+$`\int f(t, v) \, d\mu(v) \ne 0`. -/
 theorem laplaceMethod_multivariate {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ) {c γ : ℝ} (hc : 0 < c) (hγ : 0 < γ)

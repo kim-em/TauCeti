@@ -6,61 +6,91 @@ Authors: Bastiaan J Braams
 module
 
 public import TauCeti.Analysis.Asymptotics.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic scales and asymptotic expansions
 
-An *asymptotic scale* along a filter `l` is a sequence of functions `φ n` with
-`φ (n + 1) = o(φ n)` along `l`. A function `f` has the *asymptotic expansion* `∑ a n φ n` along
-`l` when, for every `N`, the remainder after the first `N` terms is `O(φ N)`. This is
-Poincaré's notion of an asymptotic expansion in the generality of an arbitrary scale
-(N. M. Temme, *Asymptotic Methods for Integrals*, §2.2; DLMF §2.1(iii) and §2.1(v)).
+An _asymptotic scale_ along a filter $`l` is a sequence of functions $`\varphi n` with
+$`\varphi (n + 1) = o(\varphi n)` along $`l`. A function $`f` has the _asymptotic expansion_
+$`\sum a(n) \varphi(n)` along $`l` when, for every $`N`, the remainder after the first $`N` terms is
+$`O(\varphi N)`. This is Poincaré's notion of an asymptotic expansion in the generality of an
+arbitrary scale (N. M. Temme, _Asymptotic Methods for Integrals_, §2.2; DLMF §2.1(iii) and §2.1(v)).
 
-The definition of an expansion does not require the scale property; it is needed for the
-remainder estimate `HasAsymptoticExpansion.isLittleO` and for uniqueness of the coefficients.
+The definition of an expansion does not require the scale property; it is needed for the remainder
+estimate
+{forward (full := Asymptotics.HasAsymptoticExpansion.isLittleO)}`HasAsymptoticExpansion.isLittleO`
+and for uniqueness of the coefficients.
 
 ## Main definitions
 
-* `Asymptotics.IsAsymptoticScale l φ`: `φ (n + 1) =o[l] φ n` for every `n`.
-* `Asymptotics.HasAsymptoticExpansion l φ a f`: for every `N`,
-  `f - ∑ n < N, φ n • a n =O[l] φ N`.
+* {forward_lean}`Asymptotics.IsAsymptoticScale l φ`: for every $`n`,
+  $`\varphi (n + 1) =o[l] \varphi n`.
+* {forward_lean}`Asymptotics.HasAsymptoticExpansion l φ a f`: for every $`N`,
+  $`f - \sum_{n < N} \varphi(n) \cdot a(n) =O[l]\, \varphi(N)`.
 
-Both definitions are characterized by `isAsymptoticScale_iff` and `hasAsymptoticExpansion_iff`,
-with introduction lemmas `IsAsymptoticScale.of_isLittleO`, `HasAsymptoticExpansion.of_isBigO` and
-elimination lemmas `IsAsymptoticScale.isLittleO`, `HasAsymptoticExpansion.isBigO`.
+Both definitions are characterized by
+{forward (full := Asymptotics.isAsymptoticScale_iff)}`isAsymptoticScale_iff` and
+{forward (full := Asymptotics.hasAsymptoticExpansion_iff)}`hasAsymptoticExpansion_iff`, with
+introduction lemmas
+{forward (full := Asymptotics.IsAsymptoticScale.of_isLittleO)}`IsAsymptoticScale.of_isLittleO`,
+{forward (full := Asymptotics.HasAsymptoticExpansion.of_isBigO)}`HasAsymptoticExpansion.of_isBigO`
+and elimination lemmas
+{forward (full := Asymptotics.IsAsymptoticScale.isLittleO)}`IsAsymptoticScale.isLittleO`,
+{forward (full := Asymptotics.HasAsymptoticExpansion.isBigO)}`HasAsymptoticExpansion.isBigO`.
 
 ## Main results
 
-* `Asymptotics.IsAsymptoticScale.isLittleO_of_lt`, `isBigO_of_le`: comparison of any two
-  functions of a scale.
-* `Asymptotics.IsAsymptoticScale.mono`, `congr'`, `const_mul`, `mul_left`, `comp_tendsto`: the
-  scale property under a finer filter, eventual equality, nonzero constant factors, a common
-  factor and composition.
-* `Asymptotics.hasAsymptoticExpansion_zero`, `HasAsymptoticExpansion.single_zero`,
-  `IsAsymptoticScale.hasAsymptoticExpansion_single`, `HasAsymptoticExpansion.sum`: the zero
+* {forward}`Asymptotics.IsAsymptoticScale.isLittleO_of_lt`,
+  {forward (full := Asymptotics.IsAsymptoticScale.isBigO_of_le)}`isBigO_of_le`: comparison of any
+  two functions of a scale.
+* {forward}`Asymptotics.IsAsymptoticScale.mono`,
+  {forward (full := Asymptotics.IsAsymptoticScale.congr')}`congr'`,
+  {forward (full := Asymptotics.IsAsymptoticScale.const_mul)}`const_mul`,
+  {forward (full := Asymptotics.IsAsymptoticScale.mul_left)}`mul_left`,
+  {forward (full := Asymptotics.IsAsymptoticScale.comp_tendsto)}`comp_tendsto`: the scale property
+  under a finer filter, eventual equality, nonzero constant factors, a common factor and
+  composition.
+* {forward}`Asymptotics.hasAsymptoticExpansion_zero`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.single_zero)}`HasAsymptoticExpansion.single_zero`,
+  {forward (full := Asymptotics.IsAsymptoticScale.hasAsymptoticExpansion_single)}`IsAsymptoticScale.hasAsymptoticExpansion_single`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.sum)}`HasAsymptoticExpansion.sum`: the zero
   expansion, single-term expansions and finite sums.
-* `Asymptotics.HasAsymptoticExpansion.of_isLittleO`,
-  `IsAsymptoticScale.hasAsymptoticExpansion_iff_isLittleO`: expansions from `o(φ N)` remainders.
-* `Asymptotics.hasAsymptoticExpansion_congr`, `HasAsymptoticExpansion.congr'`, `congr_coeff`,
-  `congr_scale`, `mono`: congruence and restriction of the filter.
-* `Asymptotics.HasAsymptoticExpansion.smul_scale`: rescaling the scale by constants.
-* `Asymptotics.HasAsymptoticExpansion.add`, `const_smul`, `neg`, `sub`: linearity.
-* `Asymptotics.HasAsymptoticExpansion.smul_left`: multiplication of the function and of the scale
-  by a common scalar function.
-* `Asymptotics.HasAsymptoticExpansion.comp_tendsto`: composition with `Tendsto g l' l`, and
-  `comp_inv_atTop`: the substitution `t ↦ t⁻¹` turns an expansion at `+∞` in the powers
-  `t ^ (-w k)` into one at `0+` in the powers `t ^ w k`.
-* `Asymptotics.HasAsymptoticExpansion.isLittleO`: the remainder after `N + 1` terms is `o(φ N)`.
-* `Asymptotics.HasAsymptoticExpansion.tendsto_coeff_zero_of_pow`: an expansion in the powers of a
-  function tending to `0` gives the limit `f → a 0`.
-* `Asymptotics.HasAsymptoticExpansion.unique`: uniqueness of the coefficients.
-* `Asymptotics.IsAsymptoticScale.hasAsymptoticExpansion_iff_tendsto`: ratio-limit
-  characterization when `φ n` is eventually nonzero.
-* `Asymptotics.isAsymptoticScale_pow`: the powers of a function tending to `0` form a scale.
+* {forward}`Asymptotics.HasAsymptoticExpansion.of_isLittleO`,
+  {forward (full := Asymptotics.IsAsymptoticScale.hasAsymptoticExpansion_iff_isLittleO)}`IsAsymptoticScale.hasAsymptoticExpansion_iff_isLittleO`:
+  expansions from $`o(\varphi N)` remainders.
+* {forward}`Asymptotics.hasAsymptoticExpansion_congr`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.congr')}`HasAsymptoticExpansion.congr'`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.congr_coeff)}`congr_coeff`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.congr_scale)}`congr_scale`, {attr}`mono`:
+  congruence and restriction of the filter.
+* {forward}`Asymptotics.HasAsymptoticExpansion.smul_scale`: rescaling the scale by constants.
+* {forward}`Asymptotics.HasAsymptoticExpansion.add`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.const_smul)}`const_smul`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.neg)}`neg`,
+  {forward (full := Asymptotics.HasAsymptoticExpansion.sub)}`sub`: linearity.
+* {forward}`Asymptotics.HasAsymptoticExpansion.smul_left`: multiplication of the function and of the
+  scale by a common scalar function.
+* {forward}`Asymptotics.HasAsymptoticExpansion.comp_tendsto`: composition with
+  {forward_lean (ns := Asymptotics)}`Filter.Tendsto g l' l`, and
+  {forward (full := Asymptotics.HasAsymptoticExpansion.comp_inv_atTop)}`comp_inv_atTop`: the
+  substitution $`t \mapsto t^{-1}` turns an expansion at $`+\infty` in the powers $`t^{-w k}` into
+  one at $`0+` in the powers $`t^w k`.
+* {forward}`Asymptotics.HasAsymptoticExpansion.isLittleO`: the remainder after $`N + 1` terms is
+  $`o(\varphi N)`.
+* {forward}`Asymptotics.HasAsymptoticExpansion.tendsto_coeff_zero_of_pow`: an expansion in the
+  powers of a function tending to $`0` gives the limit $`f \to a 0`.
+* {forward}`Asymptotics.HasAsymptoticExpansion.unique`: uniqueness of the coefficients.
+* {forward}`Asymptotics.IsAsymptoticScale.hasAsymptoticExpansion_iff_tendsto`: ratio-limit
+  characterization when $`\varphi n` is eventually nonzero.
+* {forward}`Asymptotics.isAsymptoticScale_pow`: the powers of a function tending to $`0` form a
+  scale.
 
 The definitions and proofs are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMFMathlib/Analysis/Asymptotics/AsymptoticExpansion.lean`.
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMFMathlib/Analysis/Asymptotics/AsymptoticExpansion.lean.
 -/
 
 public section
@@ -75,12 +105,12 @@ namespace Asymptotics
 variable {α 𝕜 E : Type*} [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {l : Filter α} {φ : ℕ → α → 𝕜}
 
-/-- An asymptotic scale along `l`: each function is little-o of its predecessor. -/
+/-- An asymptotic scale along {lean}`l`: each function is little-o of its predecessor. -/
 def IsAsymptoticScale (l : Filter α) (φ : ℕ → α → 𝕜) : Prop :=
   ∀ n, φ (n + 1) =o[l] φ n
 
-/-- `f` has the asymptotic expansion `∑ n, φ n • a n` along `l`: for every `N`, the remainder
-after the first `N` terms is `O(φ N)` along `l`. -/
+/-- {lean}`f` has the asymptotic expansion $`\sum_n \varphi(n) \cdot a(n)` along {lean}`l`: for
+every $`N`, the remainder after the first $`N` terms is $`O(\varphi N)` along {lean}`l`. -/
 def HasAsymptoticExpansion (l : Filter α) (φ : ℕ → α → 𝕜) (a : ℕ → E) (f : α → E) : Prop :=
   ∀ N, (fun x => f x - ∑ n ∈ range N, φ n x • a n) =O[l] φ N
 
@@ -94,7 +124,7 @@ theorem IsAsymptoticScale.of_isLittleO (h : ∀ n, φ (n + 1) =o[l] φ n) : IsAs
 theorem IsAsymptoticScale.isLittleO (hφ : IsAsymptoticScale l φ) (n : ℕ) :
     φ (n + 1) =o[l] φ n := hφ n
 
-/-- Every family is an asymptotic scale along `⊥`. -/
+/-- Every family is an asymptotic scale along {lean}`(⊥ : Filter α)`. -/
 @[simp]
 theorem isAsymptoticScale_bot : IsAsymptoticScale ⊥ φ := fun _ => isLittleO_bot _ _
 
@@ -114,11 +144,11 @@ theorem isBigO_of_le (hφ : IsAsymptoticScale l φ) {m n : ℕ} (h : m ≤ n) :
   · exact isBigO_refl _ _
   · exact (hφ.isLittleO_of_lt h).isBigO
 
-/-- An asymptotic scale along `l` is one along every finer filter. -/
+/-- An asymptotic scale along {lean}`l` is one along every finer filter. -/
 theorem mono (hφ : IsAsymptoticScale l φ) {l' : Filter α} (hl : l' ≤ l) :
     IsAsymptoticScale l' φ := fun n => (hφ n).mono hl
 
-/-- A family that agrees termwise eventually along `l` with an asymptotic scale is one. -/
+/-- A family that agrees termwise eventually along {lean}`l` with an asymptotic scale is one. -/
 theorem congr' (hφ : IsAsymptoticScale l φ) {ψ : ℕ → α → 𝕜} (h : ∀ n, φ n =ᶠ[l] ψ n) :
     IsAsymptoticScale l ψ := fun n => (hφ n).congr' (h (n + 1)) (h n)
 
@@ -132,7 +162,7 @@ theorem mul_left (hφ : IsAsymptoticScale l φ) (g : α → 𝕜) :
     IsAsymptoticScale l (fun n x => g x * φ n x) := fun n =>
   (isBigO_refl g l).mul_isLittleO (hφ n)
 
-/-- An asymptotic scale along `l` pulls back along a map tending to `l`. -/
+/-- An asymptotic scale along {lean}`l` pulls back along a map tending to {lean}`l`. -/
 theorem comp_tendsto (hφ : IsAsymptoticScale l φ) {β : Type*} {l' : Filter β} {g : β → α}
     (hg : Tendsto g l' l) : IsAsymptoticScale l' (fun n x => φ n (g x)) := fun n =>
   (hφ n).comp_tendsto hg
@@ -149,7 +179,7 @@ theorem hasAsymptoticExpansion_iff {a : ℕ → E} {f : α → E} :
     HasAsymptoticExpansion l φ a f ↔
       ∀ N, (fun x => f x - ∑ n ∈ range N, φ n x • a n) =O[l] φ N := Iff.rfl
 
-/-- Every function has every expansion along `⊥`. -/
+/-- Every function has every expansion along {lean}`(⊥ : Filter α)`. -/
 @[simp]
 theorem hasAsymptoticExpansion_bot {a : ℕ → E} {f : α → E} :
     HasAsymptoticExpansion ⊥ φ a f := fun _ => isBigO_bot _ _
@@ -159,7 +189,7 @@ theorem hasAsymptoticExpansion_bot {a : ℕ → E} {f : α → E} :
 theorem hasAsymptoticExpansion_zero : HasAsymptoticExpansion l φ (0 : ℕ → E) 0 := fun N => by
   simpa using isBigO_zero (φ N) l
 
-/-- A function has the zero expansion iff it is `O(φ N)` for every `N`. -/
+/-- A function has the zero expansion iff it is $`O(\varphi N)` for every $`N`. -/
 theorem hasAsymptoticExpansion_zero_iff {f : α → E} :
     HasAsymptoticExpansion l φ 0 f ↔ ∀ N, f =O[l] φ N := by
   simp [hasAsymptoticExpansion_iff]
@@ -172,11 +202,11 @@ variable {a b : ℕ → E} {f g : α → E}
 theorem of_isBigO (h : ∀ N, (fun x => f x - ∑ n ∈ range N, φ n x • a n) =O[l] φ N) :
     HasAsymptoticExpansion l φ a f := h
 
-/-- The remainder after the first `N` terms of an asymptotic expansion is `O(φ N)`. -/
+/-- The remainder after the first {lean}`N` terms of an asymptotic expansion is $`O(\varphi N)`. -/
 theorem isBigO (hf : HasAsymptoticExpansion l φ a f) (N : ℕ) :
     (fun x => f x - ∑ n ∈ range N, φ n x • a n) =O[l] φ N := hf N
 
-/-- An expansion passes to a function that agrees eventually along `l`. -/
+/-- An expansion passes to a function that agrees eventually along {lean}`l`. -/
 theorem congr' (hf : HasAsymptoticExpansion l φ a f) (hfg : f =ᶠ[l] g) :
     HasAsymptoticExpansion l φ a g := fun N =>
   (hf N).congr' (hfg.mono fun x hx => by simp only [hx]) EventuallyEq.rfl
@@ -185,12 +215,12 @@ theorem congr' (hf : HasAsymptoticExpansion l φ a f) (hfg : f =ᶠ[l] g) :
 theorem congr_coeff (hf : HasAsymptoticExpansion l φ a f) (hab : ∀ n, a n = b n) :
     HasAsymptoticExpansion l φ b f := funext hab ▸ hf
 
-/-- An expansion along `l` is one along every finer filter. -/
+/-- An expansion along {lean}`l` is one along every finer filter. -/
 theorem mono (hf : HasAsymptoticExpansion l φ a f) {l' : Filter α} (hl : l' ≤ l) :
     HasAsymptoticExpansion l' φ a f := fun N => (hf N).mono hl
 
 /-- An expansion passes, with the same coefficients, to a scale that agrees termwise eventually
-along `l`. -/
+along {lean}`l`. -/
 theorem congr_scale {ψ : ℕ → α → 𝕜} (hf : HasAsymptoticExpansion l φ a f)
     (h : ∀ n, φ n =ᶠ[l] ψ n) : HasAsymptoticExpansion l ψ a f := fun N => by
   have hall : ∀ᶠ x in l, ∀ n ∈ range N, φ n x = ψ n x :=
@@ -199,8 +229,9 @@ theorem congr_scale {ψ : ℕ → α → 𝕜} (hf : HasAsymptoticExpansion l φ
   simp only
   rw [sum_congr rfl fun n hn => by rw [hx n hn]]
 
-/-- Rescaling the scale by constants: if `φ n = κ n * ψ n` eventually along `l`, an expansion
-with coefficients `a n` in `φ` is one with coefficients `κ n • a n` in `ψ`. -/
+/-- Rescaling the scale by constants: if $`\varphi(n) = \kappa(n) \cdot \psi(n)` eventually along
+{lean}`l`, an expansion with coefficients $`a(n)` in {lean}`φ` is one with coefficients
+$`\kappa n \cdot a n` in {lean}`ψ`. -/
 theorem smul_scale {ψ : ℕ → α → 𝕜} {κ : ℕ → 𝕜} (hf : HasAsymptoticExpansion l φ a f)
     (h : ∀ n, φ n =ᶠ[l] fun x => κ n * ψ n x) :
     HasAsymptoticExpansion l ψ (fun n => κ n • a n) f := fun N => by
@@ -220,14 +251,14 @@ theorem smul_left (hf : HasAsymptoticExpansion l φ a f) (g : α → 𝕜) :
   ((isBigO_refl g l).smul (hf N)).congr_left fun x => by
     simp only [smul_sub, smul_sum, smul_smul]
 
-/-- An expansion along `l` pulls back along a map tending to `l`. -/
+/-- An expansion along {lean}`l` pulls back along a map tending to {lean}`l`. -/
 theorem comp_tendsto {β : Type*} {l' : Filter β} {g : β → α}
     (hf : HasAsymptoticExpansion l φ a f) (hg : Tendsto g l' l) :
     HasAsymptoticExpansion l' (fun n x => φ n (g x)) a (f ∘ g) :=
   fun N => (hf N).comp_tendsto hg
 
-/-- An expansion at `+∞` in the powers `t ^ (-w k)` becomes, under `t ↦ t⁻¹`, an expansion at
-`0+` in the powers `t ^ w k`, with the same coefficients. -/
+/-- An expansion at $`+\infty` in the powers $`t^{-w k}` becomes, under $`t \mapsto t^{-1}`, an
+expansion at $`0+` in the powers $`t^w k`, with the same coefficients. -/
 theorem comp_inv_atTop {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {w : ℕ → ℂ}
     {c : ℕ → F} {h : ℝ → F}
     (hh : HasAsymptoticExpansion atTop (fun k (t : ℝ) => (t : ℂ) ^ (-w k)) c h) :
@@ -237,14 +268,14 @@ theorem comp_inv_atTop {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {w
     simp only [Complex.ofReal_inv, Complex.inv_cpow_ofReal_nonneg ht.le, Complex.cpow_neg,
       inv_inv]
 
-/-- Expansions in a common scale add coefficientwise: `f + g` has coefficients `a + b`. -/
+/-- Expansions in a common scale add coefficientwise: $`f + g` has coefficients $`a + b`. -/
 theorem add (hf : HasAsymptoticExpansion l φ a f) (hg : HasAsymptoticExpansion l φ b g) :
     HasAsymptoticExpansion l φ (a + b) (f + g) := fun N =>
   ((hf N).add (hg N)).congr_left fun x => by
     simp only [Pi.add_apply, smul_add, sum_add_distrib]; abel
 
-/-- A constant multiple `c • f` has the coefficients `c • a`, for scalars `c` in any normed ring
-acting on `E` compatibly with `𝕜`. -/
+/-- A constant multiple $`c \cdot f` has the coefficients $`c \cdot a`, for scalars {lean}`c` in any
+normed ring acting on {lean}`E` compatibly with {lean}`𝕜`. -/
 theorem const_smul {R : Type*} [SeminormedRing R] [Module R E] [IsBoundedSMul R E]
     [SMulCommClass 𝕜 R E] (hf : HasAsymptoticExpansion l φ a f) (c : R) :
     HasAsymptoticExpansion l φ (c • a) (c • f) := fun N =>
@@ -252,12 +283,12 @@ theorem const_smul {R : Type*} [SeminormedRing R] [Module R E] [IsBoundedSMul R 
     simp only [Pi.smul_apply, smul_sub, smul_sum]
     exact congrArg _ (sum_congr rfl fun n _ => (smul_comm (φ n x) c (a n)).symm)
 
-/-- `-f` has the coefficients `-a`. -/
+/-- $`-f` has the coefficients $`-a`. -/
 theorem neg (hf : HasAsymptoticExpansion l φ a f) :
     HasAsymptoticExpansion l φ (-a) (-f) := by
   simpa using hf.const_smul (-1 : 𝕜)
 
-/-- Expansions in a common scale subtract coefficientwise: `f - g` has coefficients `a - b`. -/
+/-- Expansions in a common scale subtract coefficientwise: $`f - g` has coefficients $`a - b`. -/
 theorem sub (hf : HasAsymptoticExpansion l φ a f) (hg : HasAsymptoticExpansion l φ b g) :
     HasAsymptoticExpansion l φ (a - b) (f - g) := by
   simpa [sub_eq_add_neg] using hf.add hg.neg
@@ -273,7 +304,8 @@ theorem sum {ι : Type*} (s : Finset ι) {a : ι → ℕ → E} {f : ι → α �
     rw [sum_insert hi, sum_insert hi]
     exact (h i (mem_insert_self i s)).add (ih fun j hj => h j (mem_insert_of_mem hj))
 
-/-- The single term `φ 0 • c` has the expansion with the coefficient `c` at index `0`. -/
+/-- The single term $`\varphi 0 \cdot c` has the expansion with the coefficient {lean}`c` at index
+$`0`. -/
 theorem single_zero (c : E) :
     HasAsymptoticExpansion l φ (Pi.single 0 c) (fun x => φ 0 x • c) := by
   intro N
@@ -281,34 +313,35 @@ theorem single_zero (c : E) :
   · simpa using isBigO_smul_const_self (φ 0) c (norm_smul_le · c)
   · simpa [Pi.single_apply, smul_ite, sum_ite_eq'] using isBigO_zero (φ (N + 1)) l
 
-/-- If, for every `N`, the remainder after `N + 1` terms is `o(φ N)`, then `f` has the
-expansion. This is the converse of `HasAsymptoticExpansion.isLittleO`; it needs no scale
-property. -/
+/-- If, for every {lean}`N`, the remainder after $`N + 1` terms is $`o(\varphi N)`, then {lean}`f`
+has the expansion. This is the converse of {forward}`HasAsymptoticExpansion.isLittleO`; it needs no
+scale property. -/
 theorem of_isLittleO
     (h : ∀ N, (fun x => f x - ∑ n ∈ range (N + 1), φ n x • a n) =o[l] φ N) :
     HasAsymptoticExpansion l φ a f := fun N =>
   ((h N).isBigO.add (isBigO_smul_const_self (φ N) (a N) (norm_smul_le · _))).congr_left fun x => by
     rw [sum_range_succ]; abel
 
-/-- For an asymptotic scale, the remainder after `N + 1` terms is `o(φ N)`. -/
+/-- For an asymptotic scale, the remainder after $`N + 1` terms is $`o(\varphi N)`. -/
 theorem isLittleO (hφ : IsAsymptoticScale l φ) (hf : HasAsymptoticExpansion l φ a f) (N : ℕ) :
     (fun x => f x - ∑ n ∈ range (N + 1), φ n x • a n) =o[l] φ N :=
   (hf (N + 1)).trans_isLittleO (hφ N)
 
-/-- The form of `HasAsymptoticExpansion.isLittleO` with the term of index `N` split off. -/
+/-- The form of {name}`HasAsymptoticExpansion.isLittleO` with the term of index {lean}`N` split off.
+-/
 theorem sub_smul_isLittleO (hφ : IsAsymptoticScale l φ) (hf : HasAsymptoticExpansion l φ a f)
     (N : ℕ) : (fun x => f x - ∑ n ∈ range N, φ n x • a n - φ N x • a N) =o[l] φ N :=
   (hf.isLittleO hφ N).congr_left fun x => by rw [sum_range_succ]; abel
 
-/-- An expansion in the powers `w x ^ n` of a function `w` tending to `0` along `l` gives the
-limit of `f`: `f → a 0`. -/
+/-- An expansion in the powers $`w x^n` of a function {lean}`w` tending to $`0` along {lean}`l`
+gives the limit of {lean}`f`: $`f \to a 0`. -/
 theorem tendsto_coeff_zero_of_pow {w : α → 𝕜}
     (hf : HasAsymptoticExpansion l (fun n x => w x ^ n) a f) (hw : Tendsto w l (𝓝 0)) :
     Tendsto f l (𝓝 (a 0)) := by
   have h := (hf.isBigO 1).trans_tendsto (by simpa using hw)
   simpa using h.add_const (a 0)
 
-/-- `-f` has the coefficients `-a` iff `f` has the coefficients `a`. -/
+/-- $`-f` has the coefficients $`-a` iff {lean}`f` has the coefficients {lean}`a`. -/
 @[simp]
 theorem _root_.Asymptotics.hasAsymptoticExpansion_neg_iff :
     HasAsymptoticExpansion l φ (-a) (-f) ↔ HasAsymptoticExpansion l φ a f :=
@@ -325,8 +358,8 @@ theorem hasAsymptoticExpansion_congr {ψ : ℕ → α → 𝕜} {a b : ℕ → E
   exact ⟨fun h => (h.congr_scale hφψ).congr' hfg,
     fun h => (h.congr_scale fun n => (hφψ n).symm).congr' hfg.symm⟩
 
-/-- In an asymptotic scale, the single term `φ k • c` has the expansion with the coefficient `c`
-at index `k`. -/
+/-- In an asymptotic scale, the single term $`\varphi k \cdot c` has the expansion with the
+coefficient {lean}`c` at index {lean}`k`. -/
 theorem IsAsymptoticScale.hasAsymptoticExpansion_single (hφ : IsAsymptoticScale l φ) (k : ℕ)
     (c : E) : HasAsymptoticExpansion l φ (Pi.single k c) (fun x => φ k x • c) := by
   intro N
@@ -335,7 +368,7 @@ theorem IsAsymptoticScale.hasAsymptoticExpansion_single (hφ : IsAsymptoticScale
   · simpa [Pi.single_apply, smul_ite, sum_ite_eq', hk] using
       (isBigO_smul_const_self (φ k) c (norm_smul_le · c)).trans (hφ.isBigO_of_le (not_lt.mp hk))
 
-/-- For an asymptotic scale, an expansion is the same as `o(φ N)` remainders after `N + 1`
+/-- For an asymptotic scale, an expansion is the same as $`o(\varphi N)` remainders after $`N + 1`
 terms. -/
 theorem IsAsymptoticScale.hasAsymptoticExpansion_iff_isLittleO (hφ : IsAsymptoticScale l φ)
     {a : ℕ → E} {f : α → E} :
@@ -344,7 +377,7 @@ theorem IsAsymptoticScale.hasAsymptoticExpansion_iff_isLittleO (hφ : IsAsymptot
   ⟨fun hf => hf.isLittleO hφ, HasAsymptoticExpansion.of_isLittleO⟩
 
 /-- The coefficients of an expansion in an asymptotic scale whose functions are each frequently
-nonzero along `l` are unique. -/
+nonzero along {lean}`l` are unique. -/
 theorem HasAsymptoticExpansion.unique {a b : ℕ → E} {f : α → E} (hφ : IsAsymptoticScale l φ)
     (hne : ∀ n, ∃ᶠ x in l, φ n x ≠ 0) (ha : HasAsymptoticExpansion l φ a f)
     (hb : HasAsymptoticExpansion l φ b f) : a = b := by
@@ -359,7 +392,7 @@ theorem HasAsymptoticExpansion.unique {a b : ℕ → E} {f : α → E} (hφ : Is
   exact (sub_eq_zero.mp ((isLittleO_smul_const_self_iff (.of_forall fun _ ↦ norm_nonneg _)
     ((hne N).mono fun _ ↦ norm_ne_zero_iff.mpr) (norm_smul · _)).mp h')).symm
 
-/-- The powers of a function tending to `0` along `l` form an asymptotic scale. -/
+/-- The powers of a function tending to $`0` along {lean}`l` form an asymptotic scale. -/
 theorem isAsymptoticScale_pow {w : α → 𝕜} (hw : Tendsto w l (𝓝 0)) :
     IsAsymptoticScale l (fun n x => w x ^ n) := by
   intro n
@@ -367,7 +400,7 @@ theorem isAsymptoticScale_pow {w : α → 𝕜} (hw : Tendsto w l (𝓝 0)) :
   simpa only [pow_succ, one_mul, mul_one, mul_comm] using h
 
 /-- Ratio-limit characterization of an asymptotic expansion when the scale functions are eventually
-nonzero along `l`. -/
+nonzero along {lean}`l`. -/
 theorem IsAsymptoticScale.hasAsymptoticExpansion_iff_tendsto {a : ℕ → E} {f : α → E}
     (hφ : IsAsymptoticScale l φ) (hne : ∀ n, ∀ᶠ x in l, φ n x ≠ 0) :
     HasAsymptoticExpansion l φ a f ↔

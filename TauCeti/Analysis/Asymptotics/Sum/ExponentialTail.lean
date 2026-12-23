@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+
 /-!
 # Exponential sums from cumulative bounds
 
-A bound on the total weight of the indices with `d i ≤ u` gives a bound on the
-sum of the weights against `exp (-L * d i)`. The exponential kernel integrates
-this cumulative weight starting at any common lower bound for the `d i`.
+A bound on the total weight of the indices with $`d i \le u` gives a bound on the
+sum of the weights against $`\exp(-L \cdot d(i))`. The exponential kernel integrates
+this cumulative weight starting at any common lower bound for the $`d(i)`.
 -/
 
 public section
@@ -22,9 +24,9 @@ open MeasureTheory Real Set
 
 namespace Finset
 
-/-- If the cumulative weight up to `u` is at most `C * exp (A * u)` above the common lower
-edge `g`, then the Laplace sum at `L > max 0 A` decays as `exp (-(L - A) * g)`.
-The individual weights need not be nonnegative. -/
+/-- If the cumulative weight up to $`u` is at most $`C \cdot \exp (A \cdot u)` above the common
+lower edge {lean}`g`, then the Laplace sum at {lean}`L > max 0 A` decays as
+{lean}`exp (-(L - A) * g)`. The individual weights need not be nonnegative. -/
 theorem sum_mul_exp_neg_mul_le_of_cumulative_le (s : Finset ι) (d w : ι → ℝ)
     {L A C g : ℝ} (hL : 0 < L) (hLA : A < L) (hg : ∀ i ∈ s, g ≤ d i)
     (hcount : ∀ u > g, (∑ i ∈ s.filter (fun i ↦ d i ≤ u), w i) ≤ C * exp (A * u)) :

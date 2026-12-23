@@ -11,40 +11,44 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wronskian criterion for analytic functions
 
-A finite family of analytic functions on a connected open set `U ⊆ 𝕜`, over `𝕜 = ℝ` or `ℂ`, is
-linearly independent on `U` if and only if its Wronskian `det (f_i^{(j)})` does not vanish
-identically on `U`. The Wronskian may still have zeros in `U`; the criterion only asserts that it
-is not the zero function. Over `ℂ` it applies to holomorphic functions on an open set, which are
-analytic there (`DifferentiableOn.analyticOnNhd`).
+A finite family of analytic functions on a connected open set $`U \subseteq \mathbb{k}`, over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, is linearly independent on $`U` if and only if its
+Wronskian $`\det (f_i^{(j)})` does not vanish identically on $`U`. The Wronskian may still have
+zeros in $`U`; the criterion only asserts that it is not the zero function. Over $`\mathbb{C}` it
+applies to holomorphic functions on an open set, which are analytic there
+({name (scope := "Mathlib.Analysis.Complex.CauchyIntegral")}`DifferentiableOn.analyticOnNhd`).
 
-One direction holds for `C^(n-1)` functions over any nontrivially normed field
-(`TauCeti.linearIndependent_domRestrict_of_derivWronskian_ne_zero`). The converse needs
-analyticity: it fails for real `C²` functions, since `x ^ 3` and `|x| ^ 3` are independent on `ℝ`
-with vanishing Wronskian.
+One direction holds for $`C^{n-1}` functions over any nontrivially normed field
+({name}`TauCeti.linearIndependent_domRestrict_of_derivWronskian_ne_zero`). The converse needs
+analyticity: it fails for real $`C^2` functions, since $`x^3` and $`|x|^3` are independent on
+$`\mathbb{R}` with vanishing Wronskian.
 
 ## Main results
 
-* `TauCeti.exists_derivWronskian_ne_zero`: a linearly independent family of analytic functions
-  on a connected open set has a point of that set where its Wronskian is nonzero.
-* `TauCeti.linearIndependent_domRestrict_iff_exists_derivWronskian_ne_zero`: the Wronskian
+* {forward}`TauCeti.exists_derivWronskian_ne_zero`: a linearly independent family of analytic
+  functions on a connected open set has a point of that set where its Wronskian is nonzero.
+* {forward}`TauCeti.linearIndependent_domRestrict_iff_exists_derivWronskian_ne_zero`: the Wronskian
   criterion for linear independence of analytic functions on a connected open set.
 
 ## Implementation notes
 
 The analytic direction is proved by induction on the size of the family. Near a point where the
-first member `f₀` does not vanish, the Wronskian of `f` is `f₀ ^ (n + 1)` times the Wronskian of
-the derivatives of the quotients `f_{i+1} / f₀`
-(`TauCeti.derivWronskian_eq_pow_mul_derivWronskian_deriv_div`). A linear relation among these
-derivatives on a ball integrates to a relation among the `f_i` there, which the identity theorem
-propagates to all of `U`.
+first member $`f_0` does not vanish, the Wronskian of $`f` is $`f_0^{n + 1}` times the Wronskian of
+the derivatives of the quotients $`f_{i+1} / f_0`
+({name}`TauCeti.derivWronskian_eq_pow_mul_derivWronskian_deriv_div`). A linear relation among these
+derivatives on a ball integrates to a relation among the $`f_i` there, which the identity theorem
+propagates to all of $`U`.
 
 ## References
 
-* T. Gannon, *The theory of vector-valued modular forms for the modular group*,
+* T. Gannon, _The theory of vector-valued modular forms for the modular group_,
   arXiv:1310.4458, Lemma 2.2(a), p. 7.
 -/
 
@@ -56,9 +60,10 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- If `f` is linearly independent and analytic on the preconnected neighborhood `U` of `z₀`, and
-`f 0 z₀ ≠ 0`, then on some ball around `z₀` inside `U` on which `f 0` does not vanish, the
-derivatives of the quotients `f (i + 1) / f 0` are linearly independent. -/
+/-- If {lean}`f` is linearly independent and analytic on the preconnected neighborhood {lean}`U` of
+{lean}`z₀`, and {lean}`f 0 z₀ ≠ 0`, then on some ball around {lean}`z₀` inside {lean}`U` on which
+{lean}`f 0` does not vanish, the derivatives of the quotients
+{lean}`fun i : Fin (n + 1) => f (i + 1) / f 0` are linearly independent. -/
 private theorem exists_ball_linearIndependent_domRestrict_deriv_div {U : Set 𝕜} {z₀ : 𝕜}
     (hU : U ∈ 𝓝 z₀) (hUc : IsPreconnected U) {f : Fin (n + 1) → 𝕜 → 𝕜}
     (hf : ∀ i, AnalyticOnNhd 𝕜 (f i) U) (hli : LinearIndependent 𝕜 fun i ↦ U.domRestrict (f i))
@@ -108,8 +113,9 @@ private theorem exists_ball_linearIndependent_domRestrict_deriv_div {U : Set �
   intro i
   simpa [d] using hd i.succ
 
-/-- **Wronskian criterion**, analytic direction. A linearly independent family of analytic
-functions on a connected open set `U ⊆ 𝕜` has nonzero Wronskian at some point of `U`. -/
+/-- *Wronskian criterion*, analytic direction. A linearly independent family of analytic functions
+on a connected open set $`U \subseteq \mathbb{k}` has nonzero Wronskian at some point of {lean}`U`.
+-/
 theorem exists_derivWronskian_ne_zero {U : Set 𝕜} (hU : IsOpen U) (hUc : IsConnected U)
     {f : Fin n → 𝕜 → 𝕜} (hf : ∀ i, AnalyticOnNhd 𝕜 (f i) U)
     (hli : LinearIndependent 𝕜 fun i ↦ U.domRestrict (f i)) :
@@ -133,9 +139,9 @@ theorem exists_derivWronskian_ne_zero {U : Set 𝕜} (hU : IsOpen U) (hUc : IsCo
       (fun i ↦ (hf i z (hBU hzB)).contDiffAt) (hB0 z hzB)]
     exact mul_ne_zero (pow_ne_zero _ (hB0 z hzB)) hz
 
-/-- **Wronskian criterion.** A finite family of analytic functions on a connected open set
-`U ⊆ 𝕜` is linearly independent on `U` if and only if its Wronskian is nonzero at some point
-of `U`. -/
+/-- *Wronskian criterion.* A finite family of analytic functions on a connected open set
+$`U \subseteq \mathbb{k}` is linearly independent on {lean}`U` if and only if its Wronskian is
+nonzero at some point of {lean}`U`. -/
 theorem linearIndependent_domRestrict_iff_exists_derivWronskian_ne_zero {U : Set 𝕜}
     (hU : IsOpen U) (hUc : IsConnected U) {f : Fin n → 𝕜 → 𝕜}
     (hf : ∀ i, AnalyticOnNhd 𝕜 (f i) U) :

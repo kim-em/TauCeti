@@ -14,59 +14,74 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Unitriangular
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Volume
 import TauCeti.Analysis.SpecialFunctions.BinaryEntropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product inequality and convergence rates for the weak greedy algorithm
 
-In a real inner product space, the errors `σ_n = TauCeti.greedyError K g n` of a weak greedy
-sequence `g` for a bounded set `K` with constant `γ > 0` are controlled by the Kolmogorov widths
-`d_m = TauCeti.kolmogorovWidth K m` through the product inequality of DeVore, Petrova and
-Wojtaszczyk: for `N ≥ 0` and `m ≤ k`,
+In a real inner product space, the errors $`\sigma_n` =
+{forward_lean (ns := TauCeti)}`TauCeti.greedyError K g n` of a weak greedy sequence $`g` for a
+bounded set $`K` with constant $`\gamma > 0` are controlled by the Kolmogorov widths $`d_m` =
+{forward_lean (ns := TauCeti)}`TauCeti.kolmogorovWidth K m` through the product inequality of
+DeVore, Petrova and Wojtaszczyk: for $`N \ge 0` and $`m \le k`,
 
-`∏_{i=1}^k σ_(N+i)² ≤ γ^(-2k) (k/m)^m (k/(k-m))^(k-m) σ_(N+1)^(2m) d_m^(2(k-m))`.
+$`\prod_{i=1}^k \sigma_{N+i}^2 \le \gamma^{-2k} (k/m)^m (k/(k-m))^{k-m} \sigma_{N+1}^{2m} d_m^{2(k-m)}`.
 
-It is the comparison between greedy errors and widths behind the greedy rates of Cohen and
-DeVore: taking `N = 0` and using that the greedy errors are nonincreasing turns it into bounds of
-`σ_n` by powers of `d_0` and `d_m`, through which polynomial and exponential decay of the widths
-transfers to the greedy errors.
+It is the comparison between greedy errors and widths behind the greedy rates of Cohen and DeVore:
+taking $`N = 0` and using that the greedy errors are nonincreasing turns it into bounds of
+$`\sigma_n` by powers of $`d_0` and $`d_m`, through which polynomial and exponential decay of the
+widths transfers to the greedy errors.
 
-The proof projects the `k` greedy elements `g_(N+1), …, g_(N+k)` onto the orthogonal complement
-of the greedy space `V_(N+1)`. The Gram–Schmidt vectors of the projected family are at least as
-long as the distances `dist(g_(N+i), V_(N+i)) ≥ γ σ_(N+i)`, the projected vectors have norm at most
-`σ_(N+1)`, and they lie within distance `d_m + ε` of the projection of a subspace of rank at most
-`m`. The volume bound `InnerProductSpace.prod_norm_gramSchmidt_sq_le` then gives the inequality
-with `d_m + ε`, and `ε → 0` gives it with `d_m`.
+The proof projects the $`k` greedy elements $`g_{N+1}, \ldots, g_{N+k}` onto the orthogonal
+complement of the greedy space $`V_{N+1}`. The Gram–Schmidt vectors of the projected family are at
+least as long as the distances $`\operatorname{dist}(g_{N+i}, V_{N+i}) \ge \gamma \sigma_{N+i}`, the
+projected vectors have norm at most $`\sigma_{N+1}`, and they lie within distance
+$`d_m + \varepsilon` of the projection of a subspace of rank at most $`m`. The volume bound
+{name}`InnerProductSpace.prod_norm_gramSchmidt_sq_le` then gives the inequality with
+$`d_m + \varepsilon`, and $`\varepsilon \to 0` gives it with $`d_m`.
 
 ## Main results
 
-* `TauCeti.prod_greedyError_sq_le`: the product inequality.
-* `TauCeti.greedyError_add_le_widths`: the shifted bound in terms of `σ_(N+1)` and `d_m`.
-* `TauCeti.greedyError_le_widths`: `σ_k ≤ √2 γ⁻¹ d_0^(m/k) d_m^((k-m)/k)` for `0 < k` and `m ≤ k`.
-* `TauCeti.greedyError_two_mul_le`: `σ_(2n) ≤ γ⁻¹ √(2 d_0 d_n)` for bounded `K` and `γ > 0`.
-* `TauCeti.greedyError_le_sqrt_two_mul_inv_mul`: `σ_n ≤ √2 γ⁻¹ d_0` for every `n`.
-* `TauCeti.greedyError_add_two_mul_sq_le`: `σ_(N+2m)² ≤ 2 γ⁻² σ_(N+1) d_m` for `0 < m`.
-* `TauCeti.greedyError_le_mul_exp_of_widths_le`: if `m ≤ k`, `d_0 ≤ C₀` and `d_m ≤ C₀ e^(-a)`, then
-  `σ_k ≤ √2 γ⁻¹ C₀ e^(-a (k - m) / k)`.
-* `TauCeti.greedyError_le_of_widths_le_rpow`: if `s ≥ 0` and `d_n ≤ C₀ max(1, n)^(-s)` for all `n`,
-  then `σ_n ≤ γ^(-2) 2^(4s+1) C₀ max(1, n)^(-s)` for all `n`.
-* `TauCeti.greedyError_le_of_widths_le_exp`: if `s > 0` and `d_n ≤ C₀ exp(-c₀ n^s)` for all `n`,
-  then `σ_n ≤ C₀ max(√2 γ⁻¹, e^(c₁)) exp(-c₁ n^s)` for all `n`, with `c₁ = (c₀ / 2) 3^(-s)`.
+* {forward}`TauCeti.prod_greedyError_sq_le`: the product inequality.
+* {forward}`TauCeti.greedyError_add_le_widths`: the shifted bound in terms of $`\sigma_{N+1}` and
+  $`d_m`.
+* {forward}`TauCeti.greedyError_le_widths`:
+  $`\sigma_k \le \sqrt{2} \gamma^{-1} d_0^{m/k} d_m^{(k-m)/k}` for $`0 < k` and $`m \le k`.
+* {forward}`TauCeti.greedyError_two_mul_le`: $`\sigma_{2n} \le \gamma^{-1} \sqrt{2 d_0 d_n}` for
+  bounded $`K` and $`\gamma > 0`.
+* {forward}`TauCeti.greedyError_le_sqrt_two_mul_inv_mul`: $`\sigma_n \le \sqrt{2} \gamma^{-1} d_0`
+  for every $`n`.
+* {forward}`TauCeti.greedyError_add_two_mul_sq_le`:
+  $`\sigma_{N+2m}^2 \le 2 \gamma^{-2} \sigma_{N+1} d_m` for $`0 < m`.
+* {forward}`TauCeti.greedyError_le_mul_exp_of_widths_le`: if $`m \le k`, $`d_0 \le C_0` and
+  $`d_m \le C_0 e^{-a}`, then $`\sigma_k \le \sqrt{2} \gamma^{-1} C_0 e^{-a (k - m) / k}`.
+* {forward}`TauCeti.greedyError_le_of_widths_le_rpow`: if $`s \ge 0` and
+  $`d_n \le C_0 \max(1, n)^{-s}` for all $`n`, then
+  $`\sigma_n \le \gamma^{-2} 2^{4s+1} C_0 \max(1, n)^{-s}` for all $`n`.
+* {forward}`TauCeti.greedyError_le_of_widths_le_exp`: if $`s > 0` and $`d_n \le C_0 \exp(-c_0 n^s)`
+  for all $`n`, then $`\sigma_n \le C_0 \max(\sqrt{2} \gamma^{-1}, e^{c_1}) \exp(-c_1 n^s)` for all
+  $`n`, with $`c_1 = (c_0 / 2) 3^{-s}`.
 
-The polynomial rate is proved by strong induction from the squared width bound with
-`n = N + 2m`, `m = ⌊(n + 2) / 4⌋`, which satisfies `n² ≤ 16 (N + 1) m`; the exponential rate from
-the width bound with `m = ⌊(n + 2) / 3⌋`, which satisfies `n / 3 ≤ m ≤ n / 2`. Neither rate
-assumes `C₀ ≥ 0` or `c₀ ≥ 0`: the hypothesis at `n = 0` gives `C₀ ≥ d_0 ≥ 0`, and for `c₀ ≤ 0`
-the bound `σ_n ≤ d_0 ≤ C₀` suffices.
+The polynomial rate is proved by strong induction from the squared width bound with $`n = N + 2m`,
+$`m = \lfloor(n + 2) / 4\rfloor`, which satisfies $`n^2 \le 16 (N + 1) m`; the exponential rate from
+the width bound with $`m = \lfloor(n + 2) / 3\rfloor`, which satisfies $`n / 3 \le m \le n / 2`.
+Neither rate assumes $`C_0 \ge 0` or $`c_0 \ge 0`: the hypothesis at $`n = 0` gives
+$`C_0 \ge d_0 \ge 0`, and for $`c_0 \le 0` the bound $`\sigma_n \le d_0 \le C_0` suffices.
 
 ## References
 
 * R. DeVore, G. Petrova and P. Wojtaszczyk, *Greedy algorithms for reduced bases in Banach
   spaces*, Constructive Approximation 37 (2013), 455–466.
-* A. Cohen and R. DeVore, *Approximation of high-dimensional parametric PDEs*, Acta Numerica 24
+* A. Cohen and R. DeVore, _Approximation of high-dimensional parametric PDEs_, Acta Numerica 24
   (2015), Theorem 8.3, (8.21), p. 138, and Corollary 8.4, (8.26)–(8.28), p. 139.
-* The statement of `greedyError_two_mul_le` follows `NASC.weak_greedy_error_two_mul_le` in
-  B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC),
-  `NASC/ModelReduction/GreedyApproximation.lean`; the proof here is independent.
+* The statement of {forward (full := TauCeti.greedyError_two_mul_le)}`greedyError_two_mul_le`
+  follows the source's lemma on the weak greedy error at step $`2n` in B. Braams,
+  [lean-NASC](https://github.com/bjbraams/lean-NASC),
+  [NASC/ModelReduction/GreedyApproximation.lean][lean-NASC-greedy]; the proof here is independent.
+
+[lean-NASC-greedy]: https://github.com/bjbraams/lean-NASC/blob/e3d2bb762f29fb8e5e385a4442b55f0983e73661/NASC/ModelReduction/GreedyApproximation.lean
 -/
 
 public section
@@ -78,11 +93,11 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Project the terms `g (n₀ + i)` of a sequence onto the orthogonal complement of the greedy space
-`V_(n₀)`. The distance from `g (n₀ + i)` to the greedy space `V_(n₀ + i)` is at most the norm of
-the `i`-th Gram–Schmidt vector of the projected family: that vector differs from `g (n₀ + i)` by
-the projection of `g (n₀ + i)` to `V_(n₀)` plus a combination of the earlier projected terms, all of
-which lie in `V_(n₀ + i)`. -/
+/-- Project the terms {lean}`g (n₀ + i)` of a sequence onto the orthogonal complement of the greedy
+space $`V_{n_0}`. The distance from {lean}`g (n₀ + i)` to the greedy space $`V_{n_0 + i}` is at most
+the norm of the {lean}`i`-th Gram–Schmidt vector of the projected family: that vector differs from
+{lean}`g (n₀ + i)` by the projection of {lean}`g (n₀ + i)` to $`V_{n_0}` plus a combination of the
+earlier projected terms, all of which lie in $`V_{n_0 + i}`. -/
 private theorem infDist_greedySpace_le_norm_gramSchmidt (g : ℕ → V) (n₀ : ℕ) {k : ℕ}
     (i : Fin k) :
     infDist (g (n₀ + i)) (greedySpace g (n₀ + i) : Set V) ≤
@@ -107,8 +122,8 @@ private theorem infDist_greedySpace_le_norm_gramSchmidt (g : ℕ → V) (n₀ : 
   simp only [y, h, starProjection_orthogonal_val]
   abel
 
-/-- The product inequality with `d_m` replaced by any `c` such that some subspace `H` of rank at
-most `m` is within distance less than `c` of every point of `K`. -/
+/-- The product inequality with $`d_m` replaced by any {lean}`c` such that some subspace {lean}`H`
+of rank at most {lean}`m` is within distance less than {lean}`c` of every point of {lean}`K`. -/
 private theorem prod_greedyError_sq_le_of_forall_infDist_lt {K : Set V}
     (hK : Bornology.IsBounded K) {γ : ℝ} (hγ : 0 < γ) {g : ℕ → V} (hg : IsWeakGreedy K γ g)
     (N : ℕ) {k m : ℕ} (hmk : m ≤ k) {H : Submodule ℝ V} (hH : Module.rank ℝ H ≤ m) {c : ℝ}
@@ -150,10 +165,11 @@ private theorem prod_greedyError_sq_le_of_forall_infDist_lt {K : Set V}
   simp only [inv_pow]
   ring
 
-/-- **The product inequality** of DeVore, Petrova and Wojtaszczyk. In a real inner product space,
-for a weak greedy sequence with constant `γ > 0` for a bounded set `K`, every `N` and every
-`m ≤ k`,
-`∏_{i=1}^k σ_(N+i)² ≤ γ^(-2k) (k/m)^m (k/(k-m))^(k-m) σ_(N+1)^(2m) d_m^(2(k-m))`. -/
+/-- *The product inequality* of DeVore, Petrova and Wojtaszczyk. In a real inner product space, for
+a weak greedy sequence with constant $`\gamma > 0` for a bounded set {lean}`K`, every {lean}`N` and
+every $`m \le k`,
+$`\prod_{i=1}^k \sigma_{N+i}^2 \le \gamma^{-2k} (k/m)^m (k/(k-m))^{k-m} \sigma_{N+1}^{2m} d_m^{2(k-m)}`.
+-/
 theorem prod_greedyError_sq_le {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ} (hγ : 0 < γ)
     {g : ℕ → V} (hg : IsWeakGreedy K γ g) (N : ℕ) {k m : ℕ} (hmk : m ≤ k) :
     ∏ i ∈ Finset.Icc 1 k, greedyError K g (N + i) ^ 2 ≤
@@ -176,9 +192,9 @@ theorem prod_greedyError_sq_le {K : Set V} (hK : Bornology.IsBounded K) {γ : �
   obtain ⟨H, hH, hHK⟩ := exists_forall_infDist_lt_of_kolmogorovWidth_lt hK hc
   exact prod_greedyError_sq_le_of_forall_infDist_lt hK hγ hg N hmk hH hHK
 
-/-- The shifted width bound: for `0 < k` and `m ≤ k`,
-`σ_(N+k) ≤ √2 γ⁻¹ σ_(N+1)^(m/k) d_m^((k-m)/k)`. This form permits iteration of the
-width estimate to transfer polynomial decay of widths to greedy errors. -/
+/-- The shifted width bound: for $`0 < k` and $`m \le k`,
+$`\sigma_{N+k} \le \sqrt{2} \gamma^{-1} \sigma_{N+1}^{m/k} d_m^{(k-m)/k}`. This form permits
+iteration of the width estimate to transfer polynomial decay of widths to greedy errors. -/
 theorem greedyError_add_le_widths {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ} (hγ : 0 < γ)
     {g : ℕ → V} (hg : IsWeakGreedy K γ g) (N : ℕ) {k m : ℕ} (hk : 0 < k) (hmk : m ≤ k) :
     greedyError K g (N + k) ≤ √2 * γ⁻¹ * (greedyError K g (N + 1) ^ ((m : ℝ) / k) *
@@ -208,8 +224,8 @@ theorem greedyError_add_le_widths {K : Set V} (hK : Bornology.IsBounded K) {γ :
   rw [he1, he2, Real.rpow_natCast, Real.rpow_natCast]
   ring
 
-/-- **Widths control the weak greedy errors** (Cohen–DeVore, Corollary 8.4 (i), first form):
-for `0 < k` and `m ≤ k`, `σ_k ≤ √2 γ⁻¹ d_0^(m/k) d_m^((k-m)/k)`. -/
+/-- *Widths control the weak greedy errors* (Cohen–DeVore, Corollary 8.4 (i), first form):
+for $`0 < k` and $`m \le k`, $`\sigma_k \le \sqrt{2} \gamma^{-1} d_0^{m/k} d_m^{(k-m)/k}`. -/
 theorem greedyError_le_widths {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ} (hγ : 0 < γ)
     {g : ℕ → V} (hg : IsWeakGreedy K γ g) {k m : ℕ} (hk : 0 < k) (hmk : m ≤ k) :
     greedyError K g k ≤ √2 * γ⁻¹ * (kolmogorovWidth K 0 ^ ((m : ℝ) / k) *
@@ -223,9 +239,9 @@ theorem greedyError_le_widths {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ
   refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg (kolmogorovWidth_nonneg K m) _)
   exact Real.rpow_le_rpow (greedyError_nonneg K g 1) hσ1 (by positivity)
 
-/-- **Widths control the weak greedy errors** (Cohen–DeVore, Corollary 8.4 (i), second form): for
-a bounded set `K` in a real inner product space and a weak greedy sequence `g` with constant
-`γ > 0`, `σ_(2n) ≤ γ⁻¹ √(2 d_0 d_n)` for every `n`. -/
+/-- *Widths control the weak greedy errors* (Cohen–DeVore, Corollary 8.4 (i), second form): for a
+bounded set {lean}`K` in a real inner product space and a weak greedy sequence {lean}`g` with
+constant $`\gamma > 0`, $`\sigma_{2n} \le \gamma^{-1} \sqrt{2 d_0 d_n}` for every {lean}`n`. -/
 theorem greedyError_two_mul_le {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ} (hγ : 0 < γ)
     {g : ℕ → V} (hg : IsWeakGreedy K γ g) (n : ℕ) :
     greedyError K g (2 * n) ≤ γ⁻¹ * √(2 * kolmogorovWidth K 0 * kolmogorovWidth K n) := by
@@ -251,8 +267,8 @@ theorem greedyError_two_mul_le {K : Set V} (hK : Bornology.IsBounded K) {γ : �
 
 /-! ### Rates of decay -/
 
-/-- For a bounded set `K` and a weak greedy sequence with constant `γ > 0`, `σ_n ≤ √2 γ⁻¹ d_0` for
-every `n`. -/
+/-- For a bounded set {lean}`K` and a weak greedy sequence with constant $`\gamma > 0`,
+$`\sigma_n \le \sqrt{2} \gamma^{-1} d_0` for every {lean}`n`. -/
 theorem greedyError_le_sqrt_two_mul_inv_mul {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ}
     (hγ : 0 < γ) {g : ℕ → V} (hg : IsWeakGreedy K γ g) (n : ℕ) :
     greedyError K g n ≤ √2 * γ⁻¹ * kolmogorovWidth K 0 := by
@@ -264,7 +280,8 @@ theorem greedyError_le_sqrt_two_mul_inv_mul {K : Set V} (hK : Bornology.IsBounde
       (kolmogorovWidth_nonneg K 0) (one_le_mul_of_one_le_of_one_le
         (Real.one_le_sqrt.2 one_le_two) ((one_le_inv₀ hγ).2 h1)))
 
-/-- The width bound with `k = 2m`, squared: for `0 < m`, `σ_(N+2m)² ≤ 2 γ⁻² σ_(N+1) d_m`. -/
+/-- The width bound with $`k = 2m`, squared: for $`0 < m`,
+$`\sigma_{N+2m}^2 \le 2 \gamma^{-2} \sigma_{N+1} d_m`. -/
 theorem greedyError_add_two_mul_sq_le {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ}
     (hγ : 0 < γ) {g : ℕ → V} (hg : IsWeakGreedy K γ g) (N : ℕ) {m : ℕ} (hm : 0 < m) :
     greedyError K g (N + 2 * m) ^ 2 ≤
@@ -283,8 +300,9 @@ theorem greedyError_add_two_mul_sq_le {K : Set V} (hK : Bornology.IsBounded K) {
         Real.sq_sqrt (mul_nonneg (greedyError_nonneg K g _) (kolmogorovWidth_nonneg K m))]
       ring
 
-/-- The polynomial rate multiplied through by `max(1, n)^s`: if `d_n max(1, n)^s ≤ C₀` for every
-`n`, then `σ_n max(1, n)^s ≤ γ⁻² 2 · 16^s C₀` for every `n`. -/
+/-- The polynomial rate multiplied through by $`\max(1, n)^s`: if $`d_n \max(1, n)^s \le C_0` for
+every {lean}`n`, then $`\sigma_n \max(1, n)^s \le \gamma^{-2} 2 \cdot 16^s C_0` for every {lean}`n`.
+-/
 private theorem greedyError_mul_rpow_le {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ}
     (hγ : 0 < γ) {g : ℕ → V} (hg : IsWeakGreedy K γ g) {s C₀ : ℝ} (hs : 0 ≤ s)
     (hd : ∀ n : ℕ, kolmogorovWidth K n * max 1 (n : ℝ) ^ s ≤ C₀) (n : ℕ) :
@@ -338,10 +356,10 @@ private theorem greedyError_mul_rpow_le {K : Set V} (hK : Bornology.IsBounded K)
           (mul_nonneg (kolmogorovWidth_nonneg K m) (by positivity)) (by positivity)
     _ = _ := by ring
 
-/-- **Polynomial decay of the widths transfers to the weak greedy errors** (Cohen–DeVore,
-Corollary 8.4 (ii)): for a bounded set `K`, a weak greedy sequence with constant `γ > 0`, `s ≥ 0`
-and `d_n ≤ C₀ max(1, n)^(-s)` for every `n ≥ 0`, `σ_n ≤ γ^(-2) 2^(4s+1) C₀ max(1, n)^(-s)` for every
-`n ≥ 0`. -/
+/-- *Polynomial decay of the widths transfers to the weak greedy errors* (Cohen–DeVore, Corollary
+8.4 (ii)): for a bounded set {lean}`K`, a weak greedy sequence with constant $`\gamma > 0`,
+$`s \ge 0` and $`d_n \le C_0 \max(1, n)^{-s}` for every $`n \ge 0`,
+$`\sigma_n \le \gamma^{-2} 2^{4s+1} C_0 \max(1, n)^{-s}` for every $`n \ge 0`. -/
 theorem greedyError_le_of_widths_le_rpow {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ}
     (hγ : 0 < γ) {g : ℕ → V} (hg : IsWeakGreedy K γ g) {s C₀ : ℝ} (hs : 0 ≤ s)
     (hd : ∀ n : ℕ, kolmogorovWidth K n ≤ C₀ * (max 1 (n : ℝ)) ^ (-s)) :
@@ -358,9 +376,10 @@ theorem greedyError_le_of_widths_le_rpow {K : Set V} (hK : Bornology.IsBounded K
   rw [zpow_neg, zpow_ofNat, ← inv_pow, h16]
   exact greedyError_mul_rpow_le hK hγ hg hs hd n
 
-/-- **The width bound in exponential form**: for a bounded set `K` and a weak greedy sequence with
-constant `γ > 0`, if `m ≤ k`, `d_0 ≤ C₀` and `d_m ≤ C₀ e^(-a)`, then
-`σ_k ≤ √2 γ⁻¹ C₀ e^(-a (k - m) / k)`. For `k = 0` the exponent is `0`, since `x / 0 = 0`. -/
+/-- *The width bound in exponential form*: for a bounded set {lean}`K` and a weak greedy sequence
+with constant $`\gamma > 0`, if $`m \le k`, $`d_0 \le C_0` and $`d_m \le C_0 e^{-a}`, then
+$`\sigma_k \le \sqrt{2} \gamma^{-1} C_0 e^{-a (k - m) / k}`. For $`k = 0` the exponent is $`0`,
+since $`x / 0 = 0`. -/
 theorem greedyError_le_mul_exp_of_widths_le {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ}
     (hγ : 0 < γ) {g : ℕ → V} (hg : IsWeakGreedy K γ g) {k m : ℕ} (hmk : m ≤ k) {a C₀ : ℝ}
     (hd0 : kolmogorovWidth K 0 ≤ C₀) (hdm : kolmogorovWidth K m ≤ C₀ * Real.exp (-a)) :
@@ -389,8 +408,9 @@ theorem greedyError_le_mul_exp_of_widths_le {K : Set V} (hK : Bornology.IsBounde
           ← Real.exp_mul, neg_mul]
         ring
 
-/-- The exponent bound behind the exponential rate: for `n ≥ 2`, `m = ⌊(n + 2) / 3⌋`, `c₀ ≥ 0` and
-`s ≥ 0`, `(c₀ / 2) 3^(-s) n^s ≤ c₀ m^s (n - m) / n`. -/
+/-- The exponent bound behind the exponential rate: for $`n \ge 2`,
+$`m = \lfloor(n + 2) / 3\rfloor`, $`c_0 \ge 0` and $`s \ge 0`,
+$`(c_0 / 2) 3^{-s} n^s \le c_0 m^s (n - m) / n`. -/
 private theorem exp_rate_exponent_le {n : ℕ} (hn : 2 ≤ n) {s c₀ : ℝ} (hs : 0 ≤ s)
     (hc₀ : 0 ≤ c₀) :
     c₀ / 2 * 3 ^ (-s) * (n : ℝ) ^ s ≤
@@ -412,10 +432,11 @@ private theorem exp_rate_exponent_le {n : ℕ} (hn : 2 ≤ n) {s c₀ : ℝ} (hs
     _ = c₀ * (m : ℝ) ^ s * (1 / 2) := by ring
     _ ≤ c₀ * (m : ℝ) ^ s * (((n : ℝ) - m) / n) := by gcongr
 
-/-- **Exponential decay of the widths transfers to the weak greedy errors** (Cohen–DeVore,
-Corollary 8.4 (iii)): for a bounded set `K`, a weak greedy sequence with constant `γ > 0`, `s > 0`
-and `d_n ≤ C₀ exp(-c₀ n^s)` for every `n ≥ 0`, `σ_n ≤ C₀ max(√2 γ⁻¹, e^(c₁)) exp(-c₁ n^s)` for
-every `n ≥ 0`, with `c₁ = (c₀ / 2) 3^(-s)`. -/
+/-- *Exponential decay of the widths transfers to the weak greedy errors* (Cohen–DeVore, Corollary
+8.4 (iii)): for a bounded set {lean}`K`, a weak greedy sequence with constant $`\gamma > 0`,
+$`s > 0` and $`d_n \le C_0 \exp(-c_0 n^s)` for every $`n \ge 0`,
+$`\sigma_n \le C_0 \max(\sqrt{2} \gamma^{-1}, e^{c_1}) \exp(-c_1 n^s)` for every $`n \ge 0`, with
+$`c_1 = (c_0 / 2) 3^{-s}`. -/
 theorem greedyError_le_of_widths_le_exp {K : Set V} (hK : Bornology.IsBounded K) {γ : ℝ}
     (hγ : 0 < γ) {g : ℕ → V} (hg : IsWeakGreedy K γ g) {s c₀ C₀ : ℝ} (hs : 0 < s)
     (hd : ∀ n : ℕ, kolmogorovWidth K n ≤ C₀ * Real.exp (-(c₀ * (n : ℝ) ^ s))) :

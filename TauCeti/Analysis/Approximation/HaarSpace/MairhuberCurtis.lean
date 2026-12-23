@@ -11,32 +11,37 @@ public import TauCeti.Analysis.Approximation.HaarSpace.Basic
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mairhuber–Curtis theorem
 
-A Haar space of dimension `N ≥ 2` exists only on spaces that are essentially one-dimensional:
-if `N` distinct points of `K` can be moved continuously, staying distinct, into an odd permutation
-of themselves, then `C(K, ℝ)` has no Haar space of dimension `N`. The collocation determinant
-of a basis is a continuous function of the points, it changes sign under the permutation, and so
-it vanishes at some configuration of distinct points.
+A Haar space of dimension $`N \ge 2` exists only on spaces that are essentially one-dimensional: if
+$`N` distinct points of $`K` can be moved continuously, staying distinct, into an odd permutation of
+themselves, then $`C(K, \mathbb{R})` has no Haar space of dimension $`N`. The collocation
+determinant of a basis is a continuous function of the points, it changes sign under the
+permutation, and so it vanishes at some configuration of distinct points.
 
 ## Main results
 
-* `TauCeti.not_isHaarSpace_of_continuous_perm`: the exchange argument. If a continuous family
-  `γ t` of injective configurations of `N` points of `K`, over a preconnected parameter space,
-  contains a configuration and its composition with an odd permutation, then no subspace of
-  `C(K, ℝ)` is a Haar space of dimension `N`.
-* `TauCeti.not_isHaarSpace_of_continuous_injective_prod`: a space into which the plane `ℝ × ℝ`
-  injects continuously carries no Haar space of dimension `N ≥ 2`.
-* `TauCeti.not_isHaarSpace_of_one_lt_rank`: a subset with an interior point of a real topological
-  vector space of dimension at least `2` carries no Haar space of dimension `N ≥ 2`.
-* `TauCeti.not_isHaarSpace_of_interior_nonempty`, the **Mairhuber–Curtis theorem**: a subset of
-  `ℝᵈ`, `d ≥ 2`, with an interior point carries no Haar space of dimension `N ≥ 2`.
+* {forward}`TauCeti.not_isHaarSpace_of_continuous_perm`: the exchange argument. If a continuous
+  family $`\gamma t` of injective configurations of $`N` points of $`K`, over a preconnected
+  parameter space, contains a configuration and its composition with an odd permutation, then no
+  subspace of $`C(K, \mathbb{R})` is a Haar space of dimension $`N`.
+* {forward}`TauCeti.not_isHaarSpace_of_continuous_injective_prod`: a space into which the plane
+  $`\mathbb{R} \times \mathbb{R}` injects continuously carries no Haar space of dimension
+  $`N \ge 2`.
+* {forward}`TauCeti.not_isHaarSpace_of_one_lt_rank`: a subset with an interior point of a real
+  topological vector space of dimension at least $`2` carries no Haar space of dimension $`N \ge 2`.
+* {forward}`TauCeti.not_isHaarSpace_of_interior_nonempty`, the *Mairhuber–Curtis theorem*: a subset
+  of $`\mathbb{R}^d`, $`d \ge 2`, with an interior point carries no Haar space of dimension
+  $`N \ge 2`.
 
 ## References
 
-* H. Wendland, *Scattered Data Approximation*, Cambridge University Press, 2005, Theorem 2.3,
+* H. Wendland, _Scattered Data Approximation_, Cambridge University Press, 2005, Theorem 2.3,
   p. 19.
 * J. C. Mairhuber, *On Haar's theorem concerning Chebychev approximation problems having unique
   solutions*, Proc. Amer. Math. Soc. 7 (1956), 609–615.
@@ -52,10 +57,10 @@ namespace TauCeti
 
 variable {K : Type*} [TopologicalSpace K]
 
-/-- **The exchange argument.** Let `γ t`, for `t` in a preconnected space, be a continuous family
-of configurations of `N` distinct points of `K`. If one configuration of the family is another one
-composed with an odd permutation, then no subspace of `C(K, ℝ)` is a Haar space of dimension
-`N`. -/
+/-- *The exchange argument.* Let $`\gamma t`, for $`t` in a preconnected space, be a continuous
+family of configurations of {lean}`N` distinct points of {lean}`K`. If one configuration of the
+family is another one composed with an odd permutation, then no subspace of $`C(K, \mathbb{R})` is a
+Haar space of dimension {lean}`N`. -/
 theorem not_isHaarSpace_of_continuous_perm {T : Type*} [TopologicalSpace T] [PreconnectedSpace T]
     {N : ℕ} {γ : T → Fin N → K} (hγ : ∀ k, Continuous fun t ↦ γ t k)
     (hinj : ∀ t, Function.Injective (γ t)) {σ : Equiv.Perm (Fin N)}
@@ -82,14 +87,14 @@ theorem not_isHaarSpace_of_continuous_perm {T : Type*} [TopologicalSpace T] [Pre
     · exact intermediate_value_univ t₁ t₀ hcont ⟨by rw [hneg]; exact neg_nonpos.2 h0, h0⟩
   exact hdet t ht
 
-/-- A configuration of `n + 2` points of the plane depending on a real parameter `t`: the first
-two points move along the two arcs of the parabolas `y = ± (1 - x ^ 2) / 4` between `(1, 0)` and
-`(-1, 0)`, in opposite directions, and the others rest at `(0, 1), (0, 2), …`. -/
+/-- A configuration of $`n + 2` points of the plane depending on a real parameter {lean}`t`: the
+first two points move along the two arcs of the parabolas $`y = \pm (1 - x^2) / 4` between $`(1, 0)`
+and $`(-1, 0)`, in opposite directions, and the others rest at $`(0, 1), (0, 2), \ldots`. -/
 private def exchangeConfig (n : ℕ) (t : ℝ) : Fin (n + 2) → ℝ × ℝ :=
   Fin.cons (1 - 2 * t, t * (1 - t))
     (Fin.cons (2 * t - 1, -(t * (1 - t))) fun k ↦ (0, (k : ℝ) + 1))
 
-/-- The points of `exchangeConfig n t` are distinct, for every `t`. -/
+/-- The points of {lean}`exchangeConfig n t` are distinct, for every {lean}`t`. -/
 private theorem exchangeConfig_injective (n : ℕ) (t : ℝ) :
     Function.Injective (exchangeConfig n t) := by
   rw [exchangeConfig, Fin.cons_injective_iff, Fin.cons_injective_iff, Fin.range_cons]
@@ -104,21 +109,22 @@ private theorem exchangeConfig_injective (n : ℕ) (t : ℝ) :
   · norm_num at h2
   all_goals linarith [(k : ℕ).cast_nonneg (α := ℝ)]
 
-/-- The points of `exchangeConfig n t` depend continuously on `t`. -/
+/-- The points of {name}`exchangeConfig` applied to $`n` and $`t` depend continuously on $`t`. -/
 private theorem continuous_exchangeConfig (n : ℕ) (k : Fin (n + 2)) :
     Continuous fun t ↦ exchangeConfig n t k := by
   refine Fin.cases ?_ (fun k ↦ Fin.cases ?_ (fun k ↦ ?_) k) k <;>
     simp only [exchangeConfig, Fin.cons_zero, Fin.cons_succ] <;> fun_prop
 
-/-- From `t = 0` to `t = 1` the first two points of `exchangeConfig n t` are exchanged. -/
+/-- From $`t = 0` to $`t = 1` the first two points of {name}`exchangeConfig` applied to $`n` and
+$`t` are exchanged. -/
 private theorem exchangeConfig_one (n : ℕ) :
     exchangeConfig n 1 = exchangeConfig n 0 ∘ Equiv.swap 0 1 := by
   convert (Matrix.cons_cons_comp_swap_zero_one ((1, 0) : ℝ × ℝ) (-1, 0)
     (fun k : Fin n ↦ (0, (k : ℝ) + 1))).symm using 1 <;>
     norm_num [exchangeConfig, Matrix.vecCons]
 
-/-- A space into which the plane `ℝ × ℝ` injects continuously carries no Haar space of dimension
-`N ≥ 2`. -/
+/-- A space into which the plane $`\mathbb{R} \times \mathbb{R}` injects continuously carries no
+Haar space of dimension $`N \ge 2`. -/
 theorem not_isHaarSpace_of_continuous_injective_prod {g : ℝ × ℝ → K} (hg : Continuous g)
     (hinj : Function.Injective g) (V : Submodule ℝ C(K, ℝ)) {N : ℕ} (hN : 2 ≤ N) :
     ¬ IsHaarSpace V N := by
@@ -134,8 +140,8 @@ section TopologicalVectorSpace
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
   [ContinuousSMul ℝ E]
 
-/-- A subset with an interior point of a real topological vector space of dimension at least `2`
-carries no Haar space of dimension `N ≥ 2`. -/
+/-- A subset with an interior point of a real topological vector space of dimension at least $`2`
+carries no Haar space of dimension $`N \ge 2`. -/
 theorem not_isHaarSpace_of_one_lt_rank (hE : 1 < Module.rank ℝ E) {S : Set E}
     (hS : (interior S).Nonempty) (V : Submodule ℝ C(S, ℝ)) {N : ℕ} (hN : 2 ≤ N) :
     ¬ IsHaarSpace V N := by
@@ -165,8 +171,8 @@ theorem not_isHaarSpace_of_one_lt_rank (hE : 1 < Module.rank ℝ E) {S : Set E}
 
 end TopologicalVectorSpace
 
-/-- The **Mairhuber–Curtis theorem**: a subset of `ℝᵈ`, `d ≥ 2`, with an interior point carries
-no Haar space of dimension `N ≥ 2`. -/
+/-- The *Mairhuber–Curtis theorem*: a subset of $`\mathbb{R}^d`, $`d \ge 2`, with an interior point
+carries no Haar space of dimension $`N \ge 2`. -/
 theorem not_isHaarSpace_of_interior_nonempty {d : ℕ} (hd : 2 ≤ d)
     {S : Set (EuclideanSpace ℝ (Fin d))} (hS : (interior S).Nonempty)
     (V : Submodule ℝ C(S, ℝ)) {N : ℕ} (hN : 2 ≤ N) :

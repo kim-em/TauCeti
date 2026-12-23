@@ -8,57 +8,66 @@ module
 public import TauCeti.Analysis.BoundedVariation.TotalVariation
 public import TauCeti.MeasureTheory.Measure.ContentOfOpens
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variation measure of a function of locally finite variation
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` and let `u : E → ℝ`
-be locally integrable on `Ω`. The variational total variation `|Du|(U)` of `u` on open sets
-`U ⊆ Ω` (`TauCeti.totalVariationOn`) is the restriction to open sets of a regular Borel measure
-on `Ω`, the **variation measure** `|Du|` (`TauCeti.variationMeasure`), provided `u` has locally
-finite variation on `Ω`: every compact `K ⊆ Ω` has an open neighbourhood `U` with
-`|Du|(U) < ∞`. No global finiteness of the variation is needed, so this covers functions of
-locally bounded variation on unbounded open sets, and perimeter measures of sets of locally
-finite perimeter.
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` and let
+$`u : E \to \mathbb{R}` be locally integrable on $`\Omega`. The variational total variation
+$`|Du|(U)` of $`u` on open sets $`U \subseteq \Omega` ({name}`TauCeti.totalVariationOn`) is the
+restriction to open sets of a regular Borel measure on $`\Omega`, the *variation measure* $`|Du|`
+({forward}`TauCeti.variationMeasure`), provided $`u` has locally finite variation on $`\Omega`:
+every compact $`K \subseteq \Omega` has an open neighbourhood $`U` with $`|Du|(U) < \infty`. No
+global finiteness of the variation is needed, so this covers functions of locally bounded variation
+on unbounded open sets, and perimeter measures of sets of locally finite perimeter.
 
-The construction is the De Giorgi–Letta criterion in the form of Mathlib's contents. As a
-function of the open set, the total variation is countably subadditive
-(`TauCeti.totalVariationOn_iSup_le_tsum`) and additive on disjoint open sets
-(`TauCeti.totalVariationOn_sup_of_disjoint`). The set function
-`K ↦ inf { |Du|(U) | K ⊆ U ⊆ Ω open }` on the compact subsets of `Ω` is therefore a content
-(`TauCeti.contentOfOpens`), whose measure agrees with `|Du|` on open sets because a test vector
-field is admissible on every open neighbourhood of its compact support. Uniqueness among outer
-regular measures follows from `MeasureTheory.Measure.OuterRegular.ext_isOpen`.
+The construction is the De Giorgi–Letta criterion in the form of Mathlib's contents. As a function
+of the open set, the total variation is countably subadditive
+({name}`TauCeti.totalVariationOn_iSup_le_tsum`) and additive on disjoint open sets
+({name}`TauCeti.totalVariationOn_sup_of_disjoint`). The set function
+$`K \mapsto \inf \{ |Du|(U) \mid K \subseteq U \subseteq \Omega \text{ open} \}` on the compact
+subsets of $`\Omega` is therefore a content ({name}`TauCeti.contentOfOpens`), whose measure agrees
+with $`|Du|` on open sets because a test vector field is admissible on every open neighbourhood of
+its compact support. Uniqueness among outer regular measures follows from
+{name}`MeasureTheory.Measure.OuterRegular.ext_isOpen`.
 
 ## Main declarations
 
-* `TauCeti.forall_isCompact_exists_totalVariationOn_ne_top_iff`: along an exhaustion of `Ω` by
-  relatively compact open sets, the variation is locally finite on `Ω` exactly when it is finite
-  on each of them.
-* `TauCeti.forall_isCompact_exists_totalVariationOn_ne_top`: finite variation on `Ω` is locally
-  finite.
-* `TauCeti.variationMeasure μ Ω u`: the variation measure `|Du|` on `Ω`, a regular measure.
-* `TauCeti.variationMeasure_preimage_coe`: `|Du|(U) = totalVariationOn μ U u` for every open
-  `U ⊆ Ω`, and `TauCeti.variationMeasure_univ`: `|Du|(Ω) = totalVariationOn μ Ω u`.
-* `TauCeti.isFiniteMeasure_variationMeasure`: `|Du|` is a finite measure when `|Du|(Ω) < ∞`.
-* `TauCeti.forall_isCompact_exists_totalVariationOn_ne_top_of_tendsto_integral`: distributional
-  limits of locally BV functions with eventually bounded variation measures on compact subsets
-  have locally finite variation.
-* `TauCeti.enorm_integral_divergenceCLM_mul_le_variationMeasure`: a test vector field of norm at
-  most one supported in an open `U ⊆ Ω` pairs with `u` to at most `|Du|(U)`.
-* `TauCeti.eq_variationMeasure`: an outer regular measure with these values on open sets is
+* {forward}`TauCeti.forall_isCompact_exists_totalVariationOn_ne_top_iff`: along an exhaustion of
+  $`\Omega` by relatively compact open sets, the variation is locally finite on $`\Omega` exactly
+  when it is finite on each of them.
+* {forward}`TauCeti.forall_isCompact_exists_totalVariationOn_ne_top`: finite variation on $`\Omega`
+  is locally finite.
+* {forward}`TauCeti.variationMeasure` (applied to $`\mu`, $`\Omega` and $`u`): the variation
+  measure $`|Du|` on $`\Omega`, a regular measure.
+* {forward}`TauCeti.variationMeasure_preimage_coe`:
+  $`|Du|(U) = \operatorname{totalVariationOn}(\mu, U, u)` for every open $`U \subseteq \Omega`, and
+  {forward}`TauCeti.variationMeasure_univ`:
+  $`|Du|(\Omega) = \operatorname{totalVariationOn}(\mu, \Omega, u)`.
+* {forward}`TauCeti.isFiniteMeasure_variationMeasure`: $`|Du|` is a finite measure when
+  $`|Du|(\Omega) < \infty`.
+* {forward}`TauCeti.forall_isCompact_exists_totalVariationOn_ne_top_of_tendsto_integral`:
+  distributional limits of locally BV functions with eventually bounded variation measures on
+  compact subsets have locally finite variation.
+* {forward}`TauCeti.enorm_integral_divergenceCLM_mul_le_variationMeasure`: a test vector field of
+  norm at most one supported in an open $`U \subseteq \Omega` pairs with $`u` to at most $`|Du|(U)`.
+* {forward}`TauCeti.eq_variationMeasure`: an outer regular measure with these values on open sets is
   the variation measure.
-* `TauCeti.variationMeasure_eq_comap_inclusion` and `TauCeti.map_inclusion_variationMeasure`:
-  for open `U ⊆ Ω`, the variation measure on `U` is that on `Ω` pulled back to `U`, and pushes
-  forward to its restriction to `U`.
-* `TauCeti.variationMeasure_congr_ae`: the variation measure only depends on `u` almost
-  everywhere on `Ω`.
-* `TauCeti.variationMeasure_const_sub`: against an additive Haar measure, `c - u` has the same
-  variation measure as `u`.
+* {forward}`TauCeti.variationMeasure_eq_comap_inclusion` and
+  {forward}`TauCeti.map_inclusion_variationMeasure`: for open $`U \subseteq \Omega`, the variation
+  measure on $`U` is that on $`\Omega` pulled back to $`U`, and pushes forward to its restriction to
+  $`U`.
+* {forward}`TauCeti.variationMeasure_congr_ae`: the variation measure only depends on $`u` almost
+  everywhere on $`\Omega`.
+* {forward}`TauCeti.variationMeasure_const_sub`: against an additive Haar measure, $`c - u` has the
+  same variation measure as $`u`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.1 (the structure theorem for functions of locally bounded variation).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §1.5 (the De Giorgi–Letta criterion) and §3.1.
@@ -85,15 +94,16 @@ variable [OpensMeasurableSpace E]
 variable (hu : LocallyIntegrableOn u Ω μ)
   (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
 
-/-- The variation content on `Ω`: the outer approximation of the total variation on compact
-subsets of `Ω`, which is finite by local finiteness of the variation. -/
+/-- The variation content on {lean}`Ω`: the outer approximation of the total variation on compact
+subsets of {lean}`Ω`, which is finite by local finiteness of the variation. -/
 private def variationContent : Content Ω :=
   contentOfOpens (m := fun V => totalVariationOn μ V u) (fun _ _ h => totalVariationOn_mono h)
     (fun _ _ hV₁ hV₂ => totalVariationOn_sup_le (hu.mono_set (sup_le hV₁ hV₂)))
     (fun _ _ hV₁ hV₂ h => (totalVariationOn_sup_of_disjoint (hu.mono_set (sup_le hV₁ hV₂)) h).ge)
     hfin
 
-/-- The measure of the variation content on an open set `U ⊆ Ω` is the total variation on `U`. -/
+/-- The measure of the variation content on an open set $`U \subseteq \Omega` is the total variation
+on {lean}`U`. -/
 private theorem variationContent_measure_preimage_coe [BorelSpace E] (hU : U ≤ Ω) :
     (variationContent hu hfin).measure ((↑) ⁻¹' (U : Set E)) = totalVariationOn μ U u := by
   refine contentOfOpens_measure_preimage_coe _ _ _ _ (totalVariationOn_le_iff.mpr fun φ hφ => ?_)
@@ -110,8 +120,9 @@ end Content
 
 /-! ### Local finiteness of the variation -/
 
-/-- Along an exhaustion `V` of `Ω` by open sets with compact closures in `Ω`, a function has locally
-finite variation on `Ω` exactly when it has finite variation on every `V j`. -/
+/-- Along an exhaustion {lean}`V` of {lean}`Ω` by open sets with compact closures in {lean}`Ω`, a
+function has locally finite variation on {lean}`Ω` exactly when it has finite variation on every
+$`V(j)`. -/
 theorem forall_isCompact_exists_totalVariationOn_ne_top_iff {V : ℕ → Opens E}
     (hVc : ∀ j, IsCompact (closure (V j : Set E))) (hVΩ : ∀ j, closure (V j : Set E) ⊆ Ω)
     (hVmono : Monotone V) (hVU : ⋃ j, (V j : Set E) = Ω) {w : E → ℝ} :
@@ -124,7 +135,7 @@ theorem forall_isCompact_exists_totalVariationOn_ne_top_iff {V : ℕ → Opens E
       (hVU ▸ hKΩ) fun i j => ⟨max i j, hVmono (le_max_left i j), hVmono (le_max_right i j)⟩
     exact ⟨V j, hj, h j⟩
 
-/-- A function of finite total variation on `Ω` has locally finite variation on `Ω`. -/
+/-- A function of finite total variation on {lean}`Ω` has locally finite variation on {lean}`Ω`. -/
 theorem forall_isCompact_exists_totalVariationOn_ne_top (hfin : totalVariationOn μ Ω u ≠ ∞) :
     ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞ :=
   fun _ _ hK => ⟨Ω, hK, hfin⟩
@@ -136,11 +147,12 @@ section Measure
 variable [BorelSpace E]
 
 open scoped Classical in
-/-- The **variation measure** `|Du|` of `u` on the open set `Ω`: if `u` is locally integrable on
-`Ω` and has locally finite variation there, meaning that every compact `K ⊆ Ω` has an open
-neighbourhood `U` with `totalVariationOn μ U u < ∞`, it is the regular measure on `Ω` whose value
-on every open `U ⊆ Ω` is the total variation of `u` on `U`
-(`TauCeti.variationMeasure_preimage_coe`). Otherwise it is `0` by convention. -/
+/-- The *variation measure* $`|Du|` of {lean}`u` on the open set {lean}`Ω`: if {lean}`u` is locally
+integrable on {lean}`Ω` and has locally finite variation there, meaning that every compact
+$`K \subseteq \Omega` has an open neighbourhood $`U` with
+$`\operatorname{totalVariationOn}(\mu, U, u) < \infty`, it is the regular measure on {lean}`Ω` whose
+value on every open $`U \subseteq \Omega` is the total variation of {lean}`u` on $`U`
+({forward}`TauCeti.variationMeasure_preimage_coe`). Otherwise it is $`0` by convention. -/
 def variationMeasure (μ : Measure E) (Ω : Opens E) (u : E → ℝ) : Measure Ω :=
   if h : LocallyIntegrableOn u Ω μ ∧
       ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞ then
@@ -153,8 +165,8 @@ instance : (variationMeasure μ Ω u).Regular := by
   unfold variationMeasure
   split_ifs <;> infer_instance
 
-/-- **The total variation is a measure.** The variation measure of a function of locally finite
-variation on `Ω` gives every open set `U ⊆ Ω` its total variation `|Du|(U)`. -/
+/-- *The total variation is a measure.* The variation measure of a function of locally finite
+variation on {lean}`Ω` gives every open set $`U \subseteq \Omega` its total variation $`|Du|(U)`. -/
 theorem variationMeasure_preimage_coe (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
     (hU : U ≤ Ω) :
@@ -195,8 +207,8 @@ theorem forall_isCompact_exists_totalVariationOn_ne_top_of_tendsto_integral
   simpa only [monoCLM_apply, le_refl, hUΩ, and_self, ite_true] using
     hconv (monoCLM ℝ ψ : 𝓓(Ω, ℝ))
 
-/-- A test vector field on `Ω` supported in an open set `U` with norm at most one pairs with
-`u` to at most `|Du|(U)`. -/
+/-- A test vector field on {lean}`Ω` supported in an open set {lean}`U` with norm at most one pairs
+with {lean}`u` to at most $`|Du|(U)`. -/
 theorem enorm_integral_divergenceCLM_mul_le_variationMeasure (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
     (φ : 𝓓(Ω, E)) (hφU : tsupport φ ⊆ U) (hφ : ∀ x, ‖φ x‖ ≤ 1) :
@@ -211,8 +223,8 @@ theorem enorm_integral_divergenceCLM_mul_le_variationMeasure (hu : LocallyIntegr
   rw [hpre, variationMeasure_preimage_coe hu hfin inf_le_right, Real.eNorm_eq_ofReal_abs]
   simpa only [hdiv] using ofReal_abs_integral_le_totalVariationOn (μ := μ) (u := u) φU hφ
 
-/-- The total mass of the variation measure of a function of locally finite variation on `Ω` is
-its total variation `|Du|(Ω)`. -/
+/-- The total mass of the variation measure of a function of locally finite variation on {lean}`Ω`
+is its total variation $`|Du|(\Omega)`. -/
 theorem variationMeasure_univ (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞) :
@@ -220,14 +232,14 @@ theorem variationMeasure_univ (hu : LocallyIntegrableOn u Ω μ)
   rw [← variationMeasure_preimage_coe hu hfin le_rfl]
   exact congrArg _ (eq_univ_of_forall fun x => x.property).symm
 
-/-- The variation measure is `0` for a function which is not locally integrable on `Ω` or does
-not have locally finite variation there. -/
+/-- The variation measure is $`0` for a function which is not locally integrable on {lean}`Ω` or
+does not have locally finite variation there. -/
 theorem variationMeasure_eq_zero_of_not (h : ¬(LocallyIntegrableOn u Ω μ ∧
     ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)) :
     variationMeasure μ Ω u = 0 :=
   dite_eq_right h
 
-/-- A function of finite total variation on `Ω` has a finite variation measure. -/
+/-- A function of finite total variation on {lean}`Ω` has a finite variation measure. -/
 theorem isFiniteMeasure_variationMeasure (hfin : totalVariationOn μ Ω u ≠ ∞) :
     IsFiniteMeasure (variationMeasure μ Ω u) := by
   by_cases hu : LocallyIntegrableOn u Ω μ
@@ -237,8 +249,8 @@ theorem isFiniteMeasure_variationMeasure (hfin : totalVariationOn μ Ω u ≠ �
   · rw [variationMeasure_eq_zero_of_not fun h => hu h.1]
     infer_instance
 
-/-- **Uniqueness of the variation measure.** An outer regular measure on `Ω` which gives every
-open set `U ⊆ Ω` the total variation `|Du|(U)` is the variation measure. -/
+/-- *Uniqueness of the variation measure.* An outer regular measure on {lean}`Ω` which gives every
+open set $`U \subseteq \Omega` the total variation $`|Du|(U)` is the variation measure. -/
 theorem eq_variationMeasure (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
     {ν : Measure Ω} [ν.OuterRegular]
@@ -248,8 +260,9 @@ theorem eq_variationMeasure (hu : LocallyIntegrableOn u Ω μ)
   obtain ⟨U, hU, rfl⟩ := Ω.exists_le_preimage_coe_eq hW
   rw [h U hU, variationMeasure_preimage_coe hu hfin hU]
 
-/-- **Restriction to an open subset.** For `U ⊆ Ω` open, the variation measure on `U` is the
-pullback of the variation measure on `Ω` along the inclusion `U → Ω`. -/
+/-- *Restriction to an open subset.* For $`U \subseteq \Omega` open, the variation measure on
+{lean}`U` is the pullback of the variation measure on {lean}`Ω` along the inclusion $`U \to \Omega`.
+-/
 theorem variationMeasure_eq_comap_inclusion (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
     (hU : U ≤ Ω) :
@@ -267,8 +280,9 @@ theorem variationMeasure_eq_comap_inclusion (hu : LocallyIntegrableOn u Ω μ)
   ext x
   exact ⟨by rintro ⟨y, hy, rfl⟩; exact hy, fun hx => ⟨⟨x, hV hx⟩, hx, rfl⟩⟩
 
-/-- For `U ⊆ Ω` open, the pushforward of the variation measure on `U` along the inclusion
-`U → Ω` is the restriction of the variation measure on `Ω` to the trace of `U`. -/
+/-- For $`U \subseteq \Omega` open, the pushforward of the variation measure on {lean}`U` along the
+inclusion $`U \to \Omega` is the restriction of the variation measure on {lean}`Ω` to the trace of
+{lean}`U`. -/
 theorem map_inclusion_variationMeasure (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
     (hU : U ≤ Ω) :
@@ -278,8 +292,8 @@ theorem map_inclusion_variationMeasure (hu : LocallyIntegrableOn u Ω μ)
     (Opens.isOpenEmbedding_of_le hU).measurableEmbedding.map_comap, range_inclusion]
   rfl
 
-/-- The variation measure on `Ω` only depends on local integrability on `Ω` and on the total
-variations on open subsets of `Ω`. -/
+/-- The variation measure on {lean}`Ω` only depends on local integrability on {lean}`Ω` and on the
+total variations on open subsets of {lean}`Ω`. -/
 theorem variationMeasure_congr (hloc : LocallyIntegrableOn u Ω μ ↔ LocallyIntegrableOn v Ω μ)
     (htv : ∀ U : Opens E, U ≤ Ω → totalVariationOn μ U u = totalVariationOn μ U v) :
     variationMeasure μ Ω u = variationMeasure μ Ω v := by
@@ -306,13 +320,14 @@ theorem variationMeasure_congr (hloc : LocallyIntegrableOn u Ω μ ↔ LocallyIn
       rw [variationMeasure_preimage_coe hu.1 hu.2 hU, htv U hU]
   · rw [variationMeasure_eq_zero_of_not hu, variationMeasure_eq_zero_of_not (hiff.not.1 hu)]
 
-/-- **Locality.** The variation measure on `Ω` only depends on `u` almost everywhere on `Ω`. -/
+/-- *Locality.* The variation measure on {lean}`Ω` only depends on {lean}`u` almost everywhere on
+{lean}`Ω`. -/
 theorem variationMeasure_congr_ae (h : u =ᵐ[μ.restrict Ω] v) :
     variationMeasure μ Ω u = variationMeasure μ Ω v :=
   variationMeasure_congr (locallyIntegrableOn_congr h) fun _ hU =>
     totalVariationOn_congr_ae (ae_restrict_of_ae_restrict_of_subset hU h)
 
-/-- Against an additive Haar measure, `c - u` has the same variation measure as `u`. In
+/-- Against an additive Haar measure, $`c - u` has the same variation measure as {lean}`u`. In
 particular the indicators of a set and of its complement have the same variation measure. -/
 @[simp]
 theorem variationMeasure_const_sub [μ.IsAddHaarMeasure] (c : ℝ) :

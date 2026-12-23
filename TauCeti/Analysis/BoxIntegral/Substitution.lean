@@ -9,6 +9,8 @@ public import TauCeti.Analysis.BoxIntegral.FundThmCalculus
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Henstock–Kurzweil substitution with countably many singularities
 

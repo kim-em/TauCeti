@@ -9,36 +9,41 @@ public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Topology.Order.IntermediateValue
 
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inversion of `f(x) ∼ x` (DLMF 2.2.1–2.2.2)
+# Inversion of $`f(x) \sim x` (DLMF 2.2.1–2.2.2)
 
-Let `f` be continuous and strictly increasing on `[a, ∞)` with `f(x) ∼ x` as `x → +∞`. For every
-`y > f(a)` the equation `f(x) = y` then has a unique root `x(y)` in `(a, ∞)`, and `x(y) ∼ y` as
-`y → +∞`. This is the starting point of DLMF §2.2 on the asymptotic solution of transcendental
-equations. The asymptotic statement needs only that `f` is monotone on `[a, ∞)`.
+Let $`f` be continuous and strictly increasing on $`[a, \infty)` with $`f(x) \sim x` as
+$`x \to +\infty`. For every $`y > f(a)` the equation $`f(x) = y` then has a unique root $`x(y)` in
+$`(a, \infty)`, and $`x(y) \sim y` as $`y \to +\infty`. This is the starting point of DLMF §2.2 on
+the asymptotic solution of transcendental equations. The asymptotic statement needs only that $`f`
+is monotone on $`[a, \infty)`.
 
 ## Main results
 
-* `ContinuousOn.existsUnique_root_of_isEquivalent`: existence and uniqueness of the root
+* {forward}`ContinuousOn.existsUnique_root_of_isEquivalent`: existence and uniqueness of the root
   (DLMF 2.2.1).
-* `MonotoneOn.root_isEquivalent`: any function that is eventually such a root is asymptotically
-  equivalent to the identity (DLMF 2.2.2).
+* {forward}`MonotoneOn.root_isEquivalent`: any function that is eventually such a root is
+  asymptotically equivalent to the identity (DLMF 2.2.2).
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.2, <https://dlmf.nist.gov/2.2>.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.2, {url}`https://dlmf.nist.gov/2.2`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/AsymptoticApproximations/Basics/Transcendental.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file DLMF/AsymptoticApproximations/Basics/Transcendental.lean.
 -/
 
 @[expose] public section
 
 open Asymptotics Filter Set
 
-/-- DLMF 2.2.1: if `f` is continuous and strictly increasing on `[a, ∞)` and `f(x) ∼ x` as
-`x → +∞`, then for every `y > f(a)` the equation `f(x) = y` has a unique root in `(a, ∞)`. -/
+/-- DLMF 2.2.1: if {lean}`f` is continuous and strictly increasing on $`[a, \infty)` and
+$`f(x) \sim x` as $`x \to +\infty`, then for every $`y > f(a)` the equation $`f(x) = y` has a unique
+root in $`(a, \infty)`. -/
 theorem ContinuousOn.existsUnique_root_of_isEquivalent {f : ℝ → ℝ} {a : ℝ}
     (hf : ContinuousOn f (Ici a)) (hmono : StrictMonoOn f (Ici a)) (hfx : f ~[atTop] id)
     {y : ℝ} (hy : f a < y) :
@@ -48,9 +53,9 @@ theorem ContinuousOn.existsUnique_root_of_isEquivalent {f : ℝ → ℝ} {a : �
   refine ⟨x, ⟨hax, hfx'⟩, fun x' hx' => ?_⟩
   exact hmono.injOn (mem_Ici.mpr hx'.1.le) (mem_Ici.mpr hax.le) (hx'.2.trans hfx'.symm)
 
-/-- DLMF 2.2.2: if `f` is monotone on `[a, ∞)` with `f(x) ∼ x` as `x → +∞`, then any function `g`
-such that `g y` is eventually a root of `f(x) = y` in `[a, ∞)` satisfies `g(y) ∼ y` as
-`y → +∞`. -/
+/-- DLMF 2.2.2: if {lean}`f` is monotone on $`[a, \infty)` with $`f(x) \sim x` as $`x \to +\infty`,
+then any function {lean}`g` such that $`g(y)` is eventually a root of $`f(x) = y` in $`[a, \infty)`
+satisfies $`g(y) \sim y` as $`y \to +\infty`. -/
 theorem MonotoneOn.root_isEquivalent {f : ℝ → ℝ} {a : ℝ} (hmono : MonotoneOn f (Ici a))
     (hfx : f ~[atTop] id) {g : ℝ → ℝ} (hg : ∀ᶠ y in atTop, a ≤ g y ∧ f (g y) = y) :
     g ~[atTop] id := by

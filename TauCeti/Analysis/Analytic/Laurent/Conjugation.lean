@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.RemovableSingularity
 
+set_option doc.verso true
+
 /-!
 # Conjugation of Laurent unit germs
 
@@ -21,7 +23,7 @@ parameter map need only be continuous at the central parameter.
 
 This comparison makes the Laurent forms of nonmonic polynomial roots compatible
 with the conjugation action on root labels. It uses Mathlib's uniqueness theorem
-`AnalyticAt.unique_eventuallyEq_zpow_smul_ne_zero` on a real slice, where
+{name}`AnalyticAt.unique_eventuallyEq_zpow_smul_ne_zero` on a real slice, where
 conjugation is a real linear map.
 
 ## References
@@ -119,12 +121,14 @@ theorem laurent_eq_of_conj {u v : E × ℂ → ℂ} {x₀ : E} {m n : ℤ} {τ :
   filter_upwards [prod_mem_nhds (hU.mem_nhds hx₀) (hs.mem_nhds h0s)] with p hp
   exact hext p.1 hp.1 hp.2
 
-/-- **Conjugation matches Laurent forms of functions.** Let `D₁` and `D₂` be functions of
-`E × ℂ` with Laurent forms `p.2 ^ m * w₁ p` near `(x₀, 0)` and `p.2 ^ n * w₂ p` near `(τ x₀, 0)`
-off the hyperplane `p.2 = 0`, where `w₁`, `w₂` are analytic and nonvanishing at those points. If
-`D₁` is the conjugate of `D₂` along `(x, y) ↦ (τ x, conj y)` off the hyperplane, where `τ` is
-continuous at `x₀`, then `m = n` and, near `(x₀, 0)`, `w₁` is the conjugate of `w₂` pulled back
-along that map. -/
+/-- *Conjugation matches Laurent forms of functions.* Let {lean}`D₁` and {lean}`D₂` be functions of
+$`E \times \mathbb{C}` with Laurent forms {lean}`fun p : E × ℂ => p.2 ^ m * w₁ p` near $`(x_0, 0)`
+and {lean}`fun p : E × ℂ => p.2 ^ n * w₂ p` near {lean}`(τ x₀, 0)` off the hyperplane
+{lean}`{p : E × ℂ | p.2 = 0}`, where {lean}`w₁`, {lean}`w₂` are analytic and nonvanishing at those
+points. If {lean}`D₁` is the conjugate of {lean}`D₂` along
+{lean}`fun ((x, y) : E × ℂ) ↦ (τ x, conj y)` off the hyperplane, where {lean}`τ` is continuous at
+{lean}`x₀`, then $`m = n` and, near $`(x_0, 0)`, {lean}`w₁` is the conjugate of {lean}`w₂` pulled
+back along that map. -/
 theorem laurent_eq_of_conj_of_forms {D₁ D₂ w₁ w₂ : E × ℂ → ℂ} {x₀ : E} {m n : ℤ} {τ : E → E}
     (hw₁ : AnalyticAt ℝ w₁ (x₀, 0)) (hw₁0 : w₁ (x₀, 0) ≠ 0)
     (hw₂ : AnalyticAt ℝ w₂ (τ x₀, 0)) (hw₂0 : w₂ (τ x₀, 0) ≠ 0)
@@ -153,10 +157,10 @@ namespace AnalyticOnNhd
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Global form of `AnalyticAt.laurent_eq_of_conj`: if two Laurent forms with real analytic
-nowhere vanishing units on `U × ball 0 ρ` are interchanged by conjugation on the punctured
-product, for a continuous self-map `τ` of the nonempty open set `U`, then their exponents agree
-and their units are interchanged on the whole product, including the hyperplane. -/
+/-- Global form of {name}`AnalyticAt.laurent_eq_of_conj`: if two Laurent forms with real analytic
+nowhere vanishing units on {lean}`U × ball 0 ρ` are interchanged by conjugation on the punctured
+product, for a continuous self-map {lean}`τ` of the nonempty open set {lean}`U`, then their
+exponents agree and their units are interchanged on the whole product, including the hyperplane. -/
 theorem laurent_eq_of_conj {u v : E × ℂ → ℂ} {m n : ℤ} {τ : E → E} {U : Set E} {ρ : ℝ}
     (hU : IsOpen U) (hρ : 0 < ρ) (hne : U.Nonempty) (hτ : ContinuousOn τ U)
     (hτU : MapsTo τ U U) (hu : AnalyticOnNhd ℝ u (U ×ˢ ball 0 ρ))

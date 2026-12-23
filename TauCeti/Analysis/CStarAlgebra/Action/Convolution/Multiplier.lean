@@ -8,19 +8,21 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Normed
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Translate
 
+set_option doc.verso true
+
 /-!
 # Bounds for the canonical convolution multipliers
 
 The coefficient algebra and the group act on compactly supported convolution coefficients by
-`(i_A(a) f)(s) = a * f(s)` and `(i_G(r) f)(s) = α r (f (r⁻¹ * s))`.
-Here these operators are bundled for the L¹ norm. The coefficient operator has bound `‖a‖`,
+$`(i_A(a) f)(s) = a f(s)` and $`(i_G(r) f)(s) = \alpha_r(f(r^{-1} s))`.
+Here these operators are bundled for the L¹ norm. The coefficient operator has bound $`\|a\|`,
 and the group operator is an isometry with L¹-continuous orbits. The multiplication and covariance
 formulas are included on the dense convolution algebra. These are the bounded left actions used
 in constructing the canonical multipliers on crossed-product completions.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the canonical coefficient
+Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2, for the canonical coefficient
 and group multipliers.
 -/
 
@@ -41,7 +43,7 @@ section FiniteMeasure
 
 variable [IsFiniteMeasureOnCompacts μ]
 
-/-- Left multiplication by a coefficient `a` multiplies the L¹ norm by at most `‖a‖`. -/
+/-- Left multiplication by a coefficient {lean}`a` multiplies the L¹ norm by at most $`\|a\|`. -/
 private theorem norm_toConv_smul_le (a : A) (f : ConvolutionAlgebra α μ) :
     ‖(toConv (a • f.ofConv) : ConvolutionAlgebra α μ)‖ ≤ ‖a‖ * ‖f‖ := by
   simp only [norm_eq_integral_norm, ← integral_const_mul]

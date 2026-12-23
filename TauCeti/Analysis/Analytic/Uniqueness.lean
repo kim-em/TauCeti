@@ -23,29 +23,33 @@ import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions to lines and iterated derivatives of analytic functions
 
-A continuous homogeneous polynomial `v ↦ m (v, …, v)` over a nontrivially normed field that
-vanishes on a neighbourhood of a single point vanishes everywhere
-(`ContinuousMultilinearMap.apply_diag_eq_zero_of_eventuallyEq`). Over the same fields, a function
-analytic at `x` that vanishes on a neighbourhood of points arbitrarily close to `x` vanishes on a
-neighbourhood of `x` (`AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`), without any
-connectedness: this is the local step of the identity principle.
+A continuous homogeneous polynomial $`v \mapsto m (v, \ldots, v)` over a nontrivially normed field
+that vanishes on a neighbourhood of a single point vanishes everywhere
+({forward}`ContinuousMultilinearMap.apply_diag_eq_zero_of_eventuallyEq`). Over the same fields, a
+function analytic at $`x` that vanishes on a neighbourhood of points arbitrarily close to $`x`
+vanishes on a neighbourhood of $`x`
+({forward}`AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`), without any connectedness:
+this is the local step of the identity principle.
 
-Over an `RCLike` field, a function analytic at `p` vanishes on a neighbourhood of `p` exactly when
-its restriction `t ↦ f (p + t • v)` to every line through `p` vanishes on a neighbourhood of `0`.
-The nontrivial direction is the identity principle along each line: on a ball around `p` where `f`
-is analytic, the restriction to the line through `p` and a point `y` of the ball is analytic on a
-disc containing `0` and `1`, so it vanishes at `1`, that is at `y`.
+Over an {name}`RCLike` field, a function analytic at $`p` vanishes on a neighbourhood of $`p`
+exactly when its restriction $`t \mapsto f (p + t \cdot v)` to every line through $`p` vanishes on a
+neighbourhood of $`0`. The nontrivial direction is the identity principle along each line: on a ball
+around $`p` where $`f` is analytic, the restriction to the line through $`p` and a point $`y` of the
+ball is analytic on a disc containing $`0` and $`1`, so it vanishes at $`1`, that is at $`y`.
 
 Over a characteristic-zero normed field and into a complete codomain,
-`HasFPowerSeriesOnBall.hasSum_iteratedFDeriv` expresses a germ analytic at `p` on a ball around `p`
-through the diagonal values of its iterated Fréchet derivatives at `p`. Consequently `f` vanishes
-near `p` if and only if `iteratedFDeriv 𝕜 n f p = 0` for every `n : ℕ`, and Mathlib's identity
-principle extends this pointwise jet condition along any preconnected set on which `f` is analytic
-on neighbourhoods.
+{name}`HasFPowerSeriesOnBall.hasSum_iteratedFDeriv` expresses a germ analytic at $`p` on a ball
+around $`p` through the diagonal values of its iterated Fréchet derivatives at $`p`. Consequently
+$`f` vanishes near $`p` if and only if $`\operatorname{iteratedFDeriv}(\mathbb{k}, n, f, p) = 0` for
+every $`n : \mathbb{N}`, and Mathlib's identity principle extends this pointwise jet condition along
+any preconnected set on which $`f` is analytic on neighbourhoods.
 
 The identity principle also shows that an analytic function on a preconnected set which does not
 vanish identically does not vanish on a dense subset: otherwise it would vanish on an open set.
@@ -54,43 +58,45 @@ entries of a matrix is open and dense, which is how genericity statements for fi
 polynomial conditions are proved. In the same way, if a product of two functions analytic on a
 preconnected open set vanishes there, one of the factors vanishes there.
 
-The name follows Mathlib's `Mathlib.Analysis.Analytic.Uniqueness`, where the identity principle
-lives. The linear general-position corollary (generalized to finite families over any nontrivially
-normed field) lives in `TauCeti.Analysis.Analytic.SingularDirection`.
+The name follows Mathlib's {module}`Mathlib.Analysis.Analytic.Uniqueness`, where the identity
+principle lives. The linear general-position corollary (generalized to finite families over any
+nontrivially normed field) lives in {module -checked}`TauCeti.Analysis.Analytic.SingularDirection`.
 
 ## Main declarations
 
-* `ContinuousMultilinearMap.apply_diag_eq_zero_of_eventuallyEq`: a continuous homogeneous
+* {forward}`ContinuousMultilinearMap.apply_diag_eq_zero_of_eventuallyEq`: a continuous homogeneous
   polynomial vanishing near a point vanishes identically.
-* `AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`,
-  `AnalyticAt.eventuallyEq_of_frequently_eventuallyEq`: over any nontrivially normed field, a
-  function analytic at `x` that vanishes near points arbitrarily close to `x` vanishes near `x`,
-  and likewise for two functions that agree near such points.
-* `AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul`: an analytic function
-  vanishes near `p` exactly when all its restrictions to lines through `p` vanish near `0`.
-* `AnalyticAt.eventuallyEq_zero_iff_forall_iteratedFDeriv_eq_zero`,
-  `AnalyticAt.eventuallyEq_iff_forall_iteratedFDeriv_eq`: over a characteristic-zero field and into
-  a complete space, an analytic germ is determined by its iterated Fréchet derivatives at a single
-  point.
-* `AnalyticOnNhd.eqOn_zero_of_preconnected_of_forall_iteratedFDeriv_eq_zero`,
-  `AnalyticOnNhd.eqOn_of_preconnected_of_forall_iteratedFDeriv_eq`: the corresponding identity
-  principles on preconnected sets.
-* `AnalyticOnNhd.iteratedFDeriv_eq_zero_of_eventuallyEq_zero`: for a function analytic on a
+* {forward}`AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`,
+  {forward}`AnalyticAt.eventuallyEq_of_frequently_eventuallyEq`: over any nontrivially normed field,
+  a function analytic at $`x` that vanishes near points arbitrarily close to $`x` vanishes near
+  $`x`, and likewise for two functions that agree near such points.
+* {forward}`AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul`: an analytic
+  function vanishes near $`p` exactly when all its restrictions to lines through $`p` vanish near
+  $`0`.
+* {forward}`AnalyticAt.eventuallyEq_zero_iff_forall_iteratedFDeriv_eq_zero`,
+  {forward}`AnalyticAt.eventuallyEq_iff_forall_iteratedFDeriv_eq`: over a characteristic-zero field
+  and into a complete space, an analytic germ is determined by its iterated Fréchet derivatives at a
+  single point.
+* {forward}`AnalyticOnNhd.eqOn_zero_of_preconnected_of_forall_iteratedFDeriv_eq_zero`,
+  {forward}`AnalyticOnNhd.eqOn_of_preconnected_of_forall_iteratedFDeriv_eq`: the corresponding
+  identity principles on preconnected sets.
+* {forward}`AnalyticOnNhd.iteratedFDeriv_eq_zero_of_eventuallyEq_zero`: for a function analytic on a
   preconnected space, an iterated derivative vanishing near one point vanishes everywhere, together
   with all iterated derivatives of higher order.
-* `AnalyticOnNhd.subset_closure_setOf_ne_zero`: on a preconnected set, an analytic function not
-  vanishing at some point does not vanish on a dense subset.
-* `AnalyticOnNhd.dense_setOf_ne_zero`: the same for a function analytic on the whole space.
-* `AnalyticOnNhd.eqOn_zero_or_eqOn_zero_of_mul_eq_zero`: on a preconnected open set, if a product
-  of analytic functions vanishes, one factor does.
-* `TauCeti.mem_interior_or_exists_eventually_frequently_ne_zero`: over an `RCLike` field, a point
-  of an open set `U` either lies in the interior of the common zero set of a family of functions
-  analytic on `U`, or one member of the family vanishes identically near none of the nearby points.
+* {forward}`AnalyticOnNhd.subset_closure_setOf_ne_zero`: on a preconnected set, an analytic function
+  not vanishing at some point does not vanish on a dense subset.
+* {forward}`AnalyticOnNhd.dense_setOf_ne_zero`: the same for a function analytic on the whole space.
+* {forward}`AnalyticOnNhd.eqOn_zero_or_eqOn_zero_of_mul_eq_zero`: on a preconnected open set, if a
+  product of analytic functions vanishes, one factor does.
+* {forward}`TauCeti.mem_interior_or_exists_eventually_frequently_ne_zero`: over an {name}`RCLike`
+  field, a point of an open set $`U` either lies in the interior of the common zero set of a family
+  of functions analytic on $`U`, or one member of the family vanishes identically near none of the
+  nearby points.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §6.1.
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Ch. II, §B.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §6.1.
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Ch. II, §B.
 -/
 
 public section
@@ -103,8 +109,8 @@ section NontriviallyNormedField
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If the homogeneous polynomial `v ↦ m (v, …, v)` associated to a continuous multilinear map
-vanishes near a point `v₀`, then it vanishes on the whole space. -/
+/-- If the homogeneous polynomial $`v \mapsto m (v, \ldots, v)` associated to a continuous
+multilinear map vanishes near a point {lean}`v₀`, then it vanishes on the whole space. -/
 theorem ContinuousMultilinearMap.apply_diag_eq_zero_of_eventuallyEq {n : ℕ}
     (m : E [×n]→L[𝕜] F) {v₀ : E} (h : (fun v ↦ m fun _ ↦ v) =ᶠ[𝓝 v₀] 0) (v : E) :
     (m fun _ ↦ v) = 0 := by
@@ -123,10 +129,10 @@ theorem ContinuousMultilinearMap.apply_diag_eq_zero_of_eventuallyEq {n : ℕ}
     exact hzero.apply_eq_zero k (v - v₀)
   exact (hq.hasSum_sub (Metric.mem_eball.2 (edist_lt_top v v₀))).unique hsum
 
-/-- The case of a complete codomain of `AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`.
-The proof is adapted from the closure step of Mathlib's
-`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero_aux`
-(`Mathlib/Analysis/Analytic/Uniqueness.lean`). -/
+/-- The case of a complete codomain of
+{forward}`AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq`. The proof is adapted from the
+closure step of Mathlib's {name}`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero_aux`
+({module}`Mathlib.Analysis.Analytic.Uniqueness`). -/
 private theorem AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq_zero_of_completeSpace
     [CompleteSpace F] {f : E → F} {x : E} (hf : AnalyticAt 𝕜 f x)
     (h : ∃ᶠ y in 𝓝 x, f =ᶠ[𝓝 y] 0) : f =ᶠ[𝓝 x] 0 := by
@@ -152,9 +158,9 @@ private theorem AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq_zero_of_
   ext n
   exact hzero.apply_eq_zero n _
 
-/-- **Vanishing near accumulating points.** If `f` is analytic at `x` and vanishes on a
-neighbourhood of points arbitrarily close to `x`, then `f` vanishes on a neighbourhood of `x`. No
-connectedness is needed. -/
+/-- *Vanishing near accumulating points.* If {lean}`f` is analytic at {lean}`x` and vanishes on a
+neighbourhood of points arbitrarily close to {lean}`x`, then {lean}`f` vanishes on a neighbourhood
+of {lean}`x`. No connectedness is needed. -/
 theorem AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq {f : E → F} {x : E}
     (hf : AnalyticAt 𝕜 f x) (h : ∃ᶠ y in 𝓝 x, f =ᶠ[𝓝 y] 0) : f =ᶠ[𝓝 x] 0 := by
   -- Pass to the completion of `F`, as in Mathlib's identity principle.
@@ -164,8 +170,9 @@ theorem AnalyticAt.eventuallyEq_zero_of_frequently_eventuallyEq {f : E → F} {x
       (h.mono fun y hy ↦ hy.mono fun z hz ↦ by simp [hz])
   exact he.mono fun z hz ↦ UniformSpace.Completion.coe_injective F (by simpa [e] using hz)
 
-/-- **Agreement near accumulating points.** If `f` and `g` are analytic at `x` and agree on a
-neighbourhood of points arbitrarily close to `x`, then they agree on a neighbourhood of `x`. -/
+/-- *Agreement near accumulating points.* If {lean}`f` and {lean}`g` are analytic at {lean}`x` and
+agree on a neighbourhood of points arbitrarily close to {lean}`x`, then they agree on a
+neighbourhood of {lean}`x`. -/
 theorem AnalyticAt.eventuallyEq_of_frequently_eventuallyEq {f g : E → F} {x : E}
     (hf : AnalyticAt 𝕜 f x) (hg : AnalyticAt 𝕜 g x) (h : ∃ᶠ y in 𝓝 x, f =ᶠ[𝓝 y] g) :
     f =ᶠ[𝓝 x] g :=
@@ -180,8 +187,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- The nontrivial direction of
-`AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul` for a complete
-codomain, where `f` is analytic on a ball around `p`. -/
+{forward}`AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul` for a complete
+codomain, where {lean}`f` is analytic on a ball around {lean}`p`. -/
 private theorem AnalyticAt.eventuallyEq_zero_of_forall_eventuallyEq_zero_comp_add_smul
     [CompleteSpace F] {f : E → F} {p : E} (hf : AnalyticAt 𝕜 f p)
     (h : ∀ v : E, (fun t : 𝕜 ↦ f (p + t • v)) =ᶠ[𝓝 0] 0) : f =ᶠ[𝓝 p] 0 := by
@@ -205,9 +212,9 @@ private theorem AnalyticAt.eventuallyEq_zero_of_forall_eventuallyEq_zero_comp_ad
   simpa [v] using han.eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_ball (0 : 𝕜) _).isPreconnected (mem_ball_self (div_pos hr hv')) (h v) h1
 
-/-- **An analytic function is determined near a point by its restrictions to lines.** A function
-analytic at `p` vanishes on a neighbourhood of `p` exactly when, for every direction `v`, the
-restriction `t ↦ f (p + t • v)` vanishes on a neighbourhood of `0`. -/
+/-- *An analytic function is determined near a point by its restrictions to lines.* A function
+analytic at {lean}`p` vanishes on a neighbourhood of {lean}`p` exactly when, for every direction
+$`v`, the restriction $`t \mapsto f (p + t \cdot v)` vanishes on a neighbourhood of $`0`. -/
 theorem AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul {f : E → F}
     {p : E} (hf : AnalyticAt 𝕜 f p) :
     f =ᶠ[𝓝 p] 0 ↔ ∀ v : E, (fun t : 𝕜 ↦ f (p + t • v)) =ᶠ[𝓝 0] 0 := by
@@ -223,9 +230,10 @@ theorem AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul 
       fun v ↦ (h v).mono fun t ht ↦ by simp [ht]
   exact he.mono fun y hy ↦ UniformSpace.Completion.coe_injective F (by simpa [e] using hy)
 
-/-- **The identity theorem for a family of analytic functions.** A point `x` of an open set `U`
-either lies in the interior of the common zero set of a family of functions analytic on `U`, or
-some member of the family vanishes identically near none of the points close to `x`. -/
+/-- *The identity theorem for a family of analytic functions.* A point {lean}`x` of an open set
+{lean}`U` either lies in the interior of the common zero set of a family of functions analytic on
+{lean}`U`, or some member of the family vanishes identically near none of the points close to
+{lean}`x`. -/
 theorem TauCeti.mem_interior_or_exists_eventually_frequently_ne_zero {ι : Type*}
     {g : ι → E → F} {U : Set E} (hU : IsOpen U) (hg : ∀ i, AnalyticOnNhd 𝕜 (g i) U) {x : E}
     (hx : x ∈ U) :
@@ -256,7 +264,7 @@ variable {𝕜' E' F' : Type*} [NontriviallyNormedField 𝕜'] [CharZero 𝕜']
   [NormedAddCommGroup F'] [NormedSpace 𝕜' F'] [CompleteSpace F']
 
 /-- Over a characteristic-zero field and into a complete normed space, an analytic germ vanishes
-near `p` if and only if all of its iterated Fréchet derivatives at `p` vanish. -/
+near {lean}`p` if and only if all of its iterated Fréchet derivatives at {lean}`p` vanish. -/
 theorem AnalyticAt.eventuallyEq_zero_iff_forall_iteratedFDeriv_eq_zero
     {f : E' → F'} {p : E'} (hf : AnalyticAt 𝕜' f p) :
     f =ᶠ[𝓝 p] 0 ↔ ∀ n : ℕ, iteratedFDeriv 𝕜' n f p = 0 := by
@@ -270,8 +278,9 @@ theorem AnalyticAt.eventuallyEq_zero_iff_forall_iteratedFDeriv_eq_zero
     simp only [h, zero_apply, smul_zero, add_sub_cancel] at hsum
     exact hsum.unique hasSum_zero
 
-/-- Over a characteristic-zero field and into a complete normed space, two germs analytic at `p`
-agree near `p` if and only if all of their iterated Fréchet derivatives at `p` agree. -/
+/-- Over a characteristic-zero field and into a complete normed space, two germs analytic at
+{lean}`p` agree near {lean}`p` if and only if all of their iterated Fréchet derivatives at {lean}`p`
+agree. -/
 theorem AnalyticAt.eventuallyEq_iff_forall_iteratedFDeriv_eq
     {f g : E' → F'} {p : E'} (hf : AnalyticAt 𝕜' f p) (hg : AnalyticAt 𝕜' g p) :
     f =ᶠ[𝓝 p] g ↔ ∀ n : ℕ, iteratedFDeriv 𝕜' n f p = iteratedFDeriv 𝕜' n g p := by
@@ -280,9 +289,10 @@ theorem AnalyticAt.eventuallyEq_iff_forall_iteratedFDeriv_eq
   refine forall_congr' fun n ↦ ?_
   rw [iteratedFDeriv_sub_apply hf.contDiffAt hg.contDiffAt, sub_eq_zero]
 
-/-- **Identity principle via iterated derivatives.** If a function into a complete normed space is
-analytic on neighbourhoods along a preconnected set `U` over a characteristic-zero field and all of
-its iterated Fréchet derivatives vanish at one point `z₀ ∈ U`, then it vanishes on `U`. -/
+/-- *Identity principle via iterated derivatives.* If a function into a complete normed space is
+analytic on neighbourhoods along a preconnected set {lean}`U` over a characteristic-zero field and
+all of its iterated Fréchet derivatives vanish at one point $`z_0 \in U`, then it vanishes on
+{lean}`U`. -/
 theorem AnalyticOnNhd.eqOn_zero_of_preconnected_of_forall_iteratedFDeriv_eq_zero
     {f : E' → F'} {U : Set E'} (hf : AnalyticOnNhd 𝕜' f U) (hU : IsPreconnected U)
     {z₀ : E'} (h₀ : z₀ ∈ U) (hfz₀ : ∀ n : ℕ, iteratedFDeriv 𝕜' n f z₀ = 0) :
@@ -290,9 +300,9 @@ theorem AnalyticOnNhd.eqOn_zero_of_preconnected_of_forall_iteratedFDeriv_eq_zero
   hf.eqOn_zero_of_preconnected_of_eventuallyEq_zero hU h₀
     ((hf z₀ h₀).eventuallyEq_zero_iff_forall_iteratedFDeriv_eq_zero.2 hfz₀)
 
-/-- **Identity principle via iterated derivatives.** Two functions into a complete normed space
-that are analytic on neighbourhoods along a preconnected set `U` over a characteristic-zero field
-and have equal iterated Fréchet derivatives at one point `z₀ ∈ U` agree on `U`. -/
+/-- *Identity principle via iterated derivatives.* Two functions into a complete normed space that
+are analytic on neighbourhoods along a preconnected set {lean}`U` over a characteristic-zero field
+and have equal iterated Fréchet derivatives at one point $`z_0 \in U` agree on {lean}`U`. -/
 theorem AnalyticOnNhd.eqOn_of_preconnected_of_forall_iteratedFDeriv_eq
     {f g : E' → F'} {U : Set E'} (hf : AnalyticOnNhd 𝕜' f U) (hg : AnalyticOnNhd 𝕜' g U)
     (hU : IsPreconnected U) {z₀ : E'} (h₀ : z₀ ∈ U)
@@ -308,8 +318,9 @@ section HigherIteratedFDeriv
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If the `m`-th iterated derivative of a function analytic on a preconnected space vanishes near
-one point, then the `l`-th iterated derivative vanishes everywhere for every `l ≥ m`. -/
+/-- If the {lean}`m`-th iterated derivative of a function analytic on a preconnected space vanishes
+near one point, then the {lean}`l`-th iterated derivative vanishes everywhere for every $`l \ge m`.
+-/
 theorem AnalyticOnNhd.iteratedFDeriv_eq_zero_of_eventuallyEq_zero [PreconnectedSpace E]
     {f : E → F} (hf : AnalyticOnNhd 𝕜 f Set.univ) {m l : ℕ} (hml : m ≤ l) {x : E}
     (hx : iteratedFDeriv 𝕜 m f =ᶠ[𝓝 x] 0) : iteratedFDeriv 𝕜 l f = 0 := by
@@ -329,10 +340,10 @@ section NonvanishingSet
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **The nonvanishing set of an analytic function is dense.** If `f` is analytic on a
-preconnected set `U` and does not vanish at some point of `U`, then every point of `U` is a limit
-of points where `f` does not vanish. Otherwise `f` would vanish on a neighbourhood of a point of
-`U`, hence on all of `U` by the identity principle. -/
+/-- *The nonvanishing set of an analytic function is dense.* If {lean}`f` is analytic on a
+preconnected set {lean}`U` and does not vanish at some point of {lean}`U`, then every point of
+{lean}`U` is a limit of points where {lean}`f` does not vanish. Otherwise {lean}`f` would vanish on
+a neighbourhood of a point of {lean}`U`, hence on all of {lean}`U` by the identity principle. -/
 theorem AnalyticOnNhd.subset_closure_setOf_ne_zero {f : E → F} {U : Set E}
     (hf : AnalyticOnNhd 𝕜 f U) (hU : IsPreconnected U) {z₀ : E} (hz₀U : z₀ ∈ U)
     (hz₀ : f z₀ ≠ 0) : U ⊆ closure {x | f x ≠ 0} := by
@@ -344,10 +355,10 @@ theorem AnalyticOnNhd.subset_closure_setOf_ne_zero {f : E → F} {U : Set E}
     exact hy (subset_closure hfy)
   exact hz₀ (hf.eqOn_zero_of_preconnected_of_eventuallyEq_zero hU hx hzero hz₀U)
 
-/-- **The nonvanishing set of an entire function is dense.** A function analytic on a preconnected
+/-- *The nonvanishing set of an entire function is dense.* A function analytic on a preconnected
 space that does not vanish at some point does not vanish on a dense set. Preconnectedness holds for
-real and complex normed spaces; over a totally disconnected field such as `ℚ_[p]` the indicator
-function of a ball is analytic, and the statement fails. -/
+real and complex normed spaces; over a totally disconnected field such as $`\mathbb{Q}_p` the
+indicator function of a ball is analytic, and the statement fails. -/
 theorem AnalyticOnNhd.dense_setOf_ne_zero [PreconnectedSpace E] {f : E → F}
     (hf : AnalyticOnNhd 𝕜 f Set.univ) {z₀ : E} (hz₀ : f z₀ ≠ 0) : Dense {x | f x ≠ 0} := fun x ↦
   hf.subset_closure_setOf_ne_zero isPreconnected_univ (Set.mem_univ z₀) hz₀ (Set.mem_univ x)
@@ -359,11 +370,13 @@ section Mul
 variable {𝕜 E A : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedRing A] [NormedAlgebra 𝕜 A] [NoZeroDivisors A]
 
-/-- **Analytic functions on a connected open set have no zero divisors.** If `f` and `g` are
-analytic on a preconnected open set `U` of a normed space, with values in a normed algebra without
-zero divisors, and `f g = 0` on `U`, then `f = 0` or `g = 0` on `U`. In one variable Mathlib's
-`AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero` needs no openness; in several variables zeros
-need not be isolated, and openness lets the identity principle apply near a point where `f ≠ 0`. -/
+/-- *Analytic functions on a connected open set have no zero divisors.* If {lean}`f` and {lean}`g`
+are analytic on a preconnected open set {lean}`U` of a normed space, with values in a normed algebra
+without zero divisors, and {lean}`f * g = 0` on {lean}`U`, then $`f = 0` or $`g = 0` on {lean}`U`.
+In one variable Mathlib's
+{name (scope := "Mathlib.Analysis.Analytic.IsolatedZeros")}`AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero`
+needs no openness; in several variables zeros need not be isolated, and openness lets the identity
+principle apply near a point where $`f \ne 0`. -/
 theorem AnalyticOnNhd.eqOn_zero_or_eqOn_zero_of_mul_eq_zero {f g : E → A} {U : Set E}
     (hf : AnalyticOnNhd 𝕜 f U) (hg : AnalyticOnNhd 𝕜 g U) (hU : IsPreconnected U)
     (hUo : IsOpen U) (hfg : ∀ z ∈ U, f z * g z = 0) : Set.EqOn f 0 U ∨ Set.EqOn g 0 U := by

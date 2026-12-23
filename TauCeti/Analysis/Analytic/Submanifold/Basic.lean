@@ -10,17 +10,20 @@ public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 public import Mathlib.Topology.LocallyClosed
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic submanifolds of `𝕜ⁿ` and analytic functions on them
 
-A subset `S` of `𝕜ⁿ` is a `d`-dimensional *analytic submanifold* if it can be straightened near
+A subset `S` of `𝕜ⁿ` is a `d`-dimensional _analytic submanifold_ if it can be straightened near
 each of its points by an analytic change of coordinates of the ambient space: around every
 `x ∈ S` there is an open partial homeomorphism `e` of `𝕜ⁿ`, analytic with analytic inverse, which
 maps `e.source ∩ S` onto the points of `e.target` whose coordinates of index at least `d` vanish.
-Such an `e` is an *analytic chart* of `S` (`TauCeti.IsAnalyticChart`).
+Such an `e` is an _analytic chart_ of `S` (`TauCeti.IsAnalyticChart`).
 
-A function `f` on `𝕜ⁿ` is *analytic on* the `d`-dimensional submanifold `S` if near each point of
+A function `f` on `𝕜ⁿ` is _analytic on_ the `d`-dimensional submanifold `S` if near each point of
 `S` its coordinate expression `u ↦ f (e.symm (u, 0))` in an analytic chart, a function of the first
 `d` coordinates `u ∈ 𝕜ᵈ`, is analytic (`TauCeti.AnalyticOnSubmanifold`). Only the values of `f`
 on `S` matter. Analyticity does not depend on the chart: once the coordinate expression is
@@ -76,10 +79,10 @@ when `d > n` it is instead the truncation of `u` to its first `n` coordinates.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2 (real analytic submanifolds).
-* S. McCallum, [*An improved projection operation for cylindrical algebraic
-  decomposition*](https://doi.org/10.1007/978-3-7091-9459-1_12), 1998 (analytic delineability
+* S. McCallum, [_An improved projection operation for cylindrical algebraic
+  decomposition_](https://doi.org/10.1007/978-3-7091-9459-1_12), 1998 (analytic delineability
   over analytic submanifolds).
 -/
 
@@ -92,13 +95,14 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {m n d d' : ℕ}
 
-/-! ### Leading coordinates -/
+/-! # Leading coordinates -/
 
 variable (𝕜) in
-/-- `TauCeti.firstCoords 𝕜 m k v` is the vector of `𝕜ᵏ` whose coordinate of index `i` is that of
-`v ∈ 𝕜ᵐ` when `i < m`, and zero otherwise. For `d ≤ n`, `firstCoords 𝕜 d n` includes `𝕜ᵈ` in `𝕜ⁿ`
-as the subspace of the first `d` coordinates, and `firstCoords 𝕜 n d` is the projection onto
-these coordinates. -/
+/-- {lean}`TauCeti.firstCoords 𝕜 m k` applied to $`v` is the vector of $`\mathbb{k}^k` whose
+coordinate of index $`i` is that of $`v \in \mathbb{k}^m` when $`i < m`, and zero otherwise. For
+$`d \le n`, $`\operatorname{firstCoords}(\mathbb{k}, d, n)` includes $`\mathbb{k}^d` in
+$`\mathbb{k}^n` as the subspace of the first $`d` coordinates, and
+$`\operatorname{firstCoords}(\mathbb{k}, n, d)` is the projection onto these coordinates. -/
 def firstCoords (m k : ℕ) : (Fin m → 𝕜) →L[𝕜] Fin k → 𝕜 :=
   ContinuousLinearMap.pi fun i ↦ if h : i.val < m then ContinuousLinearMap.proj ⟨i, h⟩ else 0
 
@@ -108,20 +112,21 @@ theorem firstCoords_apply (v : Fin m → 𝕜) (i : Fin n) :
   unfold firstCoords
   split_ifs <;> simp [*]
 
-/-- The coordinates of index at least `m` of `firstCoords 𝕜 m n v` vanish. -/
+/-- The coordinates of index at least {lean}`m` of {lean}`firstCoords 𝕜 m n v` vanish. -/
 theorem firstCoords_apply_of_le (v : Fin m → 𝕜) {i : Fin n} (hi : m ≤ i.val) :
     firstCoords 𝕜 m n v i = 0 := by
   simp [hi.not_gt]
 
-/-- Projecting `𝕜ᵈ ⊆ 𝕜ⁿ` back to its first `d` coordinates is the identity. -/
+/-- Projecting $`\mathbb{k}^d \subseteq \mathbb{k}^n` back to its first {lean}`d` coordinates is the
+identity. -/
 @[simp]
 theorem firstCoords_firstCoords_of_le (h : d ≤ n) (u : Fin d → 𝕜) :
     firstCoords 𝕜 n d (firstCoords 𝕜 d n u) = u := by
   ext j
   simp [j.isLt, j.isLt.trans_le h]
 
-/-- A vector of `𝕜ⁿ` is recovered from its first `d` coordinates exactly when its coordinates of
-index at least `d` vanish. -/
+/-- A vector of $`\mathbb{k}^n` is recovered from its first {lean}`d` coordinates exactly when its
+coordinates of index at least {lean}`d` vanish. -/
 theorem firstCoords_firstCoords_eq_self_iff {y : Fin n → 𝕜} :
     firstCoords 𝕜 d n (firstCoords 𝕜 n d y) = y ↔ ∀ i : Fin n, d ≤ i.val → y i = 0 := by
   refine ⟨fun h i hi ↦ ?_, fun hy ↦ ?_⟩
@@ -132,8 +137,8 @@ theorem firstCoords_firstCoords_eq_self_iff {y : Fin n → 𝕜} :
   · simp [hi]
   · simp [hi, hy i (not_lt.1 hi)]
 
-/-- The difference between a vector of `𝕜ⁿ` and its projection to the first `d` coordinates is
-the combination of the standard basis vectors of index at least `d`. -/
+/-- The difference between a vector of $`\mathbb{k}^n` and its projection to the first {lean}`d`
+coordinates is the combination of the standard basis vectors of index at least {lean}`d`. -/
 theorem sub_firstCoords_firstCoords_eq_sum (w : Fin n → 𝕜) :
     w - firstCoords 𝕜 d n (firstCoords 𝕜 n d w) =
       ∑ j : Fin (n - d), w ⟨d + j, by omega⟩ • Pi.single (⟨d + j, by omega⟩ : Fin n) (1 : 𝕜) := by
@@ -144,26 +149,27 @@ theorem sub_firstCoords_firstCoords_eq_sum (w : Fin n → 𝕜) :
   have hid : i.val < d := not_le.1 fun h ↦ hi ⟨⟨i - d, by omega⟩, Fin.ext (by simp; omega)⟩
   simp [hid, i.isLt]
 
-/-! ### Analytic charts -/
+/-! # Analytic charts -/
 
 variable {S T U : Set (Fin n → 𝕜)} {e : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜)}
   {x : Fin n → 𝕜}
 
-/-- An *analytic chart* of `S ⊆ 𝕜ⁿ` in dimension `d` is an open partial homeomorphism `e` of `𝕜ⁿ`,
-analytic on its source with inverse analytic on its target, which straightens `S`: it maps
-`e.source ∩ S` onto the points of `e.target` whose coordinates of index at least `d` vanish. -/
+/-- An _analytic chart_ of $`S \subseteq \mathbb{k}^n` in dimension {lean}`d` is an open partial
+homeomorphism {lean}`e` of $`\mathbb{k}^n`, analytic on its source with inverse analytic on its
+target, which straightens {lean}`S`: it maps {lean}`e.source ∩ S` onto the points of
+{lean}`e.target` whose coordinates of index at least {lean}`d` vanish. -/
 structure IsAnalyticChart (d : ℕ) (S : Set (Fin n → 𝕜))
     (e : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜)) : Prop where
   /-- The chart is analytic on its source. -/
   analyticOnNhd : AnalyticOnNhd 𝕜 e e.source
   /-- The inverse of the chart is analytic on its target. -/
   analyticOnNhd_symm : AnalyticOnNhd 𝕜 e.symm e.target
-  /-- The chart maps the part of `S` in its source onto the points of its target whose
-  coordinates of index at least `d` vanish. -/
+  /-- The chart maps the part of {lean}`S` in its source onto the points of its target whose
+  coordinates of index at least {lean}`d` vanish. -/
   isImage : e.IsImage S {y | ∀ i : Fin n, d ≤ i.val → y i = 0}
 
-/-- `e` is an analytic chart of `S` exactly when it is an analytic chart of any set `T` with the
-same points in its source. -/
+/-- {lean}`e` is an analytic chart of {lean}`S` exactly when it is an analytic chart of any set
+{lean}`T` with the same points in its source. -/
 theorem isAnalyticChart_congr_set (h : e.source ∩ S = e.source ∩ T) :
     IsAnalyticChart d S e ↔ IsAnalyticChart d T e := by
   have key {S T : Set (Fin n → 𝕜)} (h : e.source ∩ S = e.source ∩ T)
@@ -171,8 +177,8 @@ theorem isAnalyticChart_congr_set (h : e.source ∩ S = e.source ∩ T) :
     ⟨he.analyticOnNhd, he.analyticOnNhd_symm, .of_preimage_eq (h ▸ he.isImage.preimage_eq)⟩
   exact ⟨key h, key h.symm⟩
 
-/-- When the points of `S` in the source of `e` lie in `U`, `e` is an analytic chart of `S ∩ U`
-exactly when it is an analytic chart of `S`. -/
+/-- When the points of {lean}`S` in the source of {lean}`e` lie in {lean}`U`, {lean}`e` is an
+analytic chart of $`S \cap U` exactly when it is an analytic chart of {lean}`S`. -/
 theorem isAnalyticChart_inter_iff (hU : e.source ∩ S ⊆ U) :
     IsAnalyticChart d (S ∩ U) e ↔ IsAnalyticChart d S e :=
   isAnalyticChart_congr_set <| by rw [← inter_assoc, inter_eq_left.2 hU]
@@ -191,21 +197,22 @@ theorem isAnalyticChart_min_iff :
 
 namespace IsAnalyticChart
 
-/-- A point of the source of an analytic chart lies in `S` exactly when the coordinates of index
-at least `d` of its image vanish. -/
+/-- A point of the source of an analytic chart lies in {lean}`S` exactly when the coordinates of
+index at least {lean}`d` of its image vanish. -/
 theorem mem_iff (he : IsAnalyticChart d S e) (hx : x ∈ e.source) :
     x ∈ S ↔ ∀ i : Fin n, d ≤ i.val → e x i = 0 :=
   (he.isImage.apply_mem_iff hx).symm
 
-/-- The restriction of an analytic chart of `S` to an open set is an analytic chart of `S`. -/
+/-- The restriction of an analytic chart of {lean}`S` to an open set is an analytic chart of
+{lean}`S`. -/
 theorem restrOpen (he : IsAnalyticChart d S e) (hU : IsOpen U) :
     IsAnalyticChart d S (e.restrOpen U hU) := by
   refine ⟨he.analyticOnNhd.mono inter_subset_left,
     he.analyticOnNhd_symm.mono inter_subset_left, fun x hx ↦ ?_⟩
   simpa using he.isImage hx.1
 
-/-- The restriction of an analytic chart of `S` to an open set `U` is an analytic chart of
-`S ∩ U`. -/
+/-- The restriction of an analytic chart of {lean}`S` to an open set {lean}`U` is an analytic chart
+of $`S \cap U`. -/
 theorem restrOpen_inter (he : IsAnalyticChart d S e) (hU : IsOpen U) :
     IsAnalyticChart d (S ∩ U) (e.restrOpen U hU) :=
   (isAnalyticChart_inter_iff (inter_subset_left.trans inter_subset_right)).2 (he.restrOpen hU)
@@ -213,27 +220,28 @@ theorem restrOpen_inter (he : IsAnalyticChart d S e) (hU : IsOpen U) :
 variable (he : IsAnalyticChart d S e) (hx : x ∈ e.source) (hxS : x ∈ S)
 include he hx hxS
 
-/-- The image of a point of `S` by an analytic chart is determined by its first `d`
+/-- The image of a point of {lean}`S` by an analytic chart is determined by its first {lean}`d`
 coordinates. -/
 theorem firstCoords_firstCoords_apply :
     firstCoords 𝕜 d n (firstCoords 𝕜 n d (e x)) = e x :=
   firstCoords_firstCoords_eq_self_iff.2 ((he.mem_iff hx).1 hxS)
 
-/-- A point of `S` is recovered from the first `d` coordinates of its image by an analytic
-chart. -/
+/-- A point of {lean}`S` is recovered from the first {lean}`d` coordinates of its image by an
+analytic chart. -/
 theorem symm_firstCoords_firstCoords_apply :
     e.symm (firstCoords 𝕜 d n (firstCoords 𝕜 n d (e x))) = x := by
   rw [he.firstCoords_firstCoords_apply hx hxS, e.left_inv hx]
 
-/-- The local parametrization `u ↦ e.symm (u, 0)` of `S` by an analytic chart is analytic at the
-coordinates of each point of `S` in the source. -/
+/-- The local parametrization $`u \mapsto e^{-1}(u, 0)` of {lean}`S` by an analytic chart is
+analytic at the coordinates of each point of {lean}`S` in the source. -/
 theorem analyticAt_symm_firstCoords :
     AnalyticAt 𝕜 (fun u ↦ e.symm (firstCoords 𝕜 d n u)) (firstCoords 𝕜 n d (e x)) :=
   (he.analyticOnNhd_symm _ (e.map_source hx)).comp_of_eq ((firstCoords 𝕜 d n).analyticAt _)
     (he.firstCoords_firstCoords_apply hx hxS)
 
-/-- Near the coordinates of a point of `S`, the local parametrization `u ↦ e.symm (u, 0)` by an
-analytic chart takes values in the part of `S` in the source of the chart. -/
+/-- Near the coordinates of a point of {lean}`S`, the local parametrization
+$`u \mapsto e^{-1}(u, 0)` by an analytic chart takes values in the part of {lean}`S` in the source
+of the chart. -/
 theorem eventually_symm_firstCoords_mem :
     ∀ᶠ u in 𝓝 (firstCoords 𝕜 n d (e x)), e.symm (firstCoords 𝕜 d n u) ∈ e.source ∩ S := by
   have hcont := (firstCoords 𝕜 d n).continuous.continuousAt (x := firstCoords 𝕜 n d (e x))
@@ -247,8 +255,9 @@ theorem eventually_symm_firstCoords_mem :
   exact firstCoords_apply_of_le u hi
 
 omit hx hxS in
-/-- Through the first `d` coordinates of an analytic chart of `S` in dimension `d ≤ n`, the part of
-`S` in the source of the chart is homeomorphic to an open subset of `𝕜ᵈ`. -/
+/-- Through the first {lean}`d` coordinates of an analytic chart of {lean}`S` in dimension
+$`d \le n`, the part of {lean}`S` in the source of the chart is homeomorphic to an open subset of
+$`\mathbb{k}^d`. -/
 theorem isOpenEmbedding_firstCoords (hd : d ≤ n) :
     IsOpenEmbedding fun y : ↥(e.source ∩ S) ↦ firstCoords 𝕜 n d (e y) := by
   -- `firstCoords 𝕜 d n` recovers the chart image of a point of `S` from its first coordinates.
@@ -276,9 +285,10 @@ theorem isOpenEmbedding_firstCoords (hd : d ≤ n) :
 
 end IsAnalyticChart
 
-/-- Let `e'` be an analytic chart of `T` in dimension `d'`. If `φ` is analytic at `u₀`, takes
-values in `T` near `u₀`, and `φ u₀` lies in the source of `e'`, and if the coordinate expression of
-`g` in `e'` is analytic at the coordinates of `φ u₀`, then `g ∘ φ` is analytic at `u₀`. -/
+/-- Let {lean}`e'` be an analytic chart of {lean}`T` in dimension {lean}`d'`. If {lean}`φ` is
+analytic at {lean}`u₀`, takes values in {lean}`T` near {lean}`u₀`, and {lean}`φ u₀` lies in the
+source of {lean}`e'`, and if the coordinate expression of {lean}`g` in {lean}`e'` is analytic at the
+coordinates of {lean}`φ u₀`, then $`g \circ \varphi` is analytic at {lean}`u₀`. -/
 theorem IsAnalyticChart.analyticAt_comp {T : Set (Fin m → 𝕜)}
     {e' : OpenPartialHomeomorph (Fin m → 𝕜) (Fin m → 𝕜)} {g : (Fin m → 𝕜) → E} {φ : F → Fin m → 𝕜}
     {u₀ : F} (he' : IsAnalyticChart d' T e') (hφ : AnalyticAt 𝕜 φ u₀) (h₀ : φ u₀ ∈ e'.source)
@@ -293,10 +303,11 @@ theorem IsAnalyticChart.analyticAt_comp {T : Set (Fin m → 𝕜)}
   simp only [Function.comp_apply]
   rw [he'.symm_firstCoords_firstCoords_apply hu' hu]
 
-/-! ### Analytic submanifolds -/
+/-! # Analytic submanifolds -/
 
-/-- A set `S ⊆ 𝕜ⁿ` is a `d`-dimensional *analytic submanifold* if it is nonempty, `d ≤ n`, and
-every point of `S` lies in the source of an analytic chart of `S` in dimension `d`. -/
+/-- A set $`S \subseteq \mathbb{k}^n` is a {lean}`d`-dimensional _analytic submanifold_ if it is
+nonempty, $`d \le n`, and every point of {lean}`S` lies in the source of an analytic chart of
+{lean}`S` in dimension {lean}`d`. -/
 structure IsAnalyticSubmanifold (d : ℕ) (S : Set (Fin n → 𝕜)) : Prop where
   /-- An analytic submanifold is nonempty. -/
   nonempty : S.Nonempty
@@ -305,15 +316,15 @@ structure IsAnalyticSubmanifold (d : ℕ) (S : Set (Fin n → 𝕜)) : Prop wher
   /-- Every point of an analytic submanifold lies in the source of an analytic chart. -/
   exists_isAnalyticChart : ∀ x ∈ S, ∃ e, x ∈ e.source ∧ IsAnalyticChart d S e
 
-/-- The subspace of the first `d` coordinates of `𝕜ⁿ` is a `d`-dimensional analytic
-submanifold. -/
+/-- The subspace of the first {lean}`d` coordinates of $`\mathbb{k}^n` is a {lean}`d`-dimensional
+analytic submanifold. -/
 theorem isAnalyticSubmanifold_coordSubspace (h : d ≤ n) :
     IsAnalyticSubmanifold d {y : Fin n → 𝕜 | ∀ i : Fin n, d ≤ i.val → y i = 0} := by
   refine ⟨⟨0, fun _ _ ↦ rfl⟩, h, fun x _ ↦ ⟨OpenPartialHomeomorph.refl _, mem_univ x, ?_⟩⟩
   exact ⟨analyticOnNhd_id, analyticOnNhd_id, fun x _ ↦ Iff.rfl⟩
 
-/-- Over a connected field, the subspace of the first `d` coordinates of `𝕜ⁿ` is connected: it is
-the range of `firstCoords 𝕜 d n`. -/
+/-- Over a connected field, the subspace of the first {lean}`d` coordinates of $`\mathbb{k}^n` is
+connected: it is the range of {lean}`firstCoords 𝕜 d n`. -/
 theorem isConnected_coordSubspace [ConnectedSpace 𝕜] :
     IsConnected {y : Fin n → 𝕜 | ∀ i : Fin n, d ≤ i.val → y i = 0} := by
   convert isConnected_range (firstCoords 𝕜 d n).continuous using 1
@@ -322,14 +333,14 @@ theorem isConnected_coordSubspace [ConnectedSpace 𝕜] :
   rintro ⟨u, rfl⟩ i hi
   exact firstCoords_apply_of_le u hi
 
-/-- A nonempty open subset of `𝕜ⁿ` is an `n`-dimensional analytic submanifold. -/
+/-- A nonempty open subset of $`\mathbb{k}^n` is an {lean}`n`-dimensional analytic submanifold. -/
 theorem _root_.IsOpen.isAnalyticSubmanifold (hU : IsOpen U) (hne : U.Nonempty) :
     IsAnalyticSubmanifold n U := by
   refine ⟨hne, le_rfl, fun x hx ↦ ⟨(OpenPartialHomeomorph.refl _).restrOpen U hU, ⟨trivial, hx⟩,
     ⟨analyticOnNhd_id, analyticOnNhd_id, fun y hy ↦ ?_⟩⟩⟩
   simpa [fun i : Fin n ↦ i.isLt.not_ge] using hy.2
 
-/-- An analytic submanifold of `𝕜ⁿ` of full dimension `n` is open. -/
+/-- An analytic submanifold of $`\mathbb{k}^n` of full dimension {lean}`n` is open. -/
 theorem IsAnalyticSubmanifold.isOpen {S : Set (Fin n → 𝕜)} (hS : IsAnalyticSubmanifold n S) :
     IsOpen S := by
   -- An analytic chart of a full-dimensional submanifold imposes no condition on its source.
@@ -338,7 +349,7 @@ theorem IsAnalyticSubmanifold.isOpen {S : Set (Fin n → 𝕜)} (hS : IsAnalytic
   exact mem_of_superset (e.open_source.mem_nhds hxe) fun y hy ↦
     (he.mem_iff hy).2 fun i hi ↦ absurd i.isLt hi.not_gt
 
-/-- A point of `𝕜ⁿ` is a `0`-dimensional analytic submanifold. -/
+/-- A point of $`\mathbb{k}^n` is a $`0`-dimensional analytic submanifold. -/
 theorem isAnalyticSubmanifold_singleton (a : Fin n → 𝕜) : IsAnalyticSubmanifold 0 {a} := by
   refine ⟨singleton_nonempty a, n.zero_le, fun x _ ↦
     ⟨(Homeomorph.addRight (-a)).toOpenPartialHomeomorph, mem_univ x, ?_⟩⟩
@@ -380,8 +391,8 @@ theorem IsAnalyticSubmanifold.isLocallyClosed (hS : IsAnalyticSubmanifold d S) :
   ext y
   exact hc.mem_iff y.property
 
-/-- **Locality.** A nonempty set that is locally a `d`-dimensional analytic submanifold around each
-of its points is a `d`-dimensional analytic submanifold. -/
+/-- *Locality.* A nonempty set that is locally a {lean}`d`-dimensional analytic submanifold around
+each of its points is a {lean}`d`-dimensional analytic submanifold. -/
 theorem isAnalyticSubmanifold_of_locally_isAnalyticSubmanifold (hne : S.Nonempty)
     (h : ∀ x ∈ S, ∃ U, IsOpen U ∧ x ∈ U ∧ IsAnalyticSubmanifold d (S ∩ U)) :
     IsAnalyticSubmanifold d S := by
@@ -394,28 +405,29 @@ theorem isAnalyticSubmanifold_of_locally_isAnalyticSubmanifold (hne : S.Nonempty
     (isAnalyticChart_inter_iff (inter_subset_left.trans inter_subset_right)).1
       (he.restrOpen hU)⟩
 
-/-- A set is a `d`-dimensional analytic submanifold if and only if it is nonempty and locally a
-`d`-dimensional analytic submanifold around each of its points. -/
+/-- A set is a {lean}`d`-dimensional analytic submanifold if and only if it is nonempty and locally
+a {lean}`d`-dimensional analytic submanifold around each of its points. -/
 theorem isAnalyticSubmanifold_iff_exists_isOpen :
     IsAnalyticSubmanifold d S ↔
       S.Nonempty ∧ ∀ x ∈ S, ∃ U, IsOpen U ∧ x ∈ U ∧ IsAnalyticSubmanifold d (S ∩ U) :=
   ⟨fun hS ↦ ⟨hS.nonempty, fun x _ ↦ ⟨univ, isOpen_univ, mem_univ x, by simpa using hS⟩⟩,
     fun ⟨hne, h⟩ ↦ isAnalyticSubmanifold_of_locally_isAnalyticSubmanifold hne h⟩
 
-/-! ### Analytic functions on analytic submanifolds -/
+/-! # Analytic functions on analytic submanifolds -/
 
-/-- A function `f` on `𝕜ⁿ` is *analytic on* `S` in dimension `d` if every point `x ∈ S` lies in the
-source of an analytic chart `e` of `S` in which the coordinate expression `u ↦ f (e.symm (u, 0))`,
-a function of `u ∈ 𝕜ᵈ`, is analytic at the first `d` coordinates of `e x`. By
-`TauCeti.AnalyticOnSubmanifold.analyticAt_chart`, the coordinate expression is then analytic in
-every analytic chart around `x`. -/
+/-- A function {lean}`f` on $`\mathbb{k}^n` is _analytic on_ {lean}`S` in dimension {lean}`d` if
+every point $`x \in S` lies in the source of an analytic chart $`e` of {lean}`S` in which the
+coordinate expression $`u \mapsto f(e^{-1}(u, 0))`, a function of $`u \in \mathbb{k}^d`, is analytic
+at the first {lean}`d` coordinates of $`e(x)`. By
+{forward}`TauCeti.AnalyticOnSubmanifold.analyticAt_chart`, the coordinate expression is then
+analytic in every analytic chart around $`x`. -/
 def AnalyticOnSubmanifold (d : ℕ) (f : (Fin n → 𝕜) → E) (S : Set (Fin n → 𝕜)) : Prop :=
   ∀ x ∈ S, ∃ e : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜), x ∈ e.source ∧
     IsAnalyticChart d S e ∧
       AnalyticAt 𝕜 (fun u ↦ f (e.symm (firstCoords 𝕜 d n u))) (firstCoords 𝕜 n d (e x))
 
-/-- A function is analytic on `S` exactly when it has an analytic coordinate expression in
-some analytic chart around every point of `S`. -/
+/-- A function is analytic on {lean}`S` exactly when it has an analytic coordinate expression in
+some analytic chart around every point of {lean}`S`. -/
 theorem analyticOnSubmanifold_iff {f : (Fin n → 𝕜) → E} :
     AnalyticOnSubmanifold d f S ↔
       ∀ x ∈ S, ∃ e : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜), x ∈ e.source ∧
@@ -429,15 +441,16 @@ variable {f g : (Fin n → 𝕜) → E}
 namespace AnalyticOnSubmanifold
 
 /-- On a nonempty domain, analyticity in charts supplies the submanifold structure.
-The chart convention for `d > n` is that there are no transverse coordinates. -/
+The chart convention for $`d > n` is that there are no transverse coordinates. -/
 theorem isAnalyticSubmanifold (hf : AnalyticOnSubmanifold d f S)
     (hne : S.Nonempty) : IsAnalyticSubmanifold (min d n) S := by
   refine ⟨hne, min_le_right _ _, fun x hx ↦ ?_⟩
   obtain ⟨e, he, hc, -⟩ := analyticOnSubmanifold_iff.mp hf x hx
   exact ⟨e, he, isAnalyticChart_min_iff.mpr hc⟩
 
-/-- **Independence of the chart.** If `f` is analytic on `S`, its coordinate expression in every
-analytic chart of `S` is analytic at the coordinates of every point of `S` in the source. -/
+/-- *Independence of the chart.* If {lean}`f` is analytic on {lean}`S`, its coordinate expression in
+every analytic chart of {lean}`S` is analytic at the coordinates of every point of {lean}`S` in the
+source. -/
 theorem analyticAt_chart (hf : AnalyticOnSubmanifold d f S) (hx : x ∈ S)
     (he : IsAnalyticChart d S e) (hxe : x ∈ e.source) :
     AnalyticAt 𝕜 (fun u ↦ f (e.symm (firstCoords 𝕜 d n u))) (firstCoords 𝕜 n d (e x)) := by
@@ -447,10 +460,11 @@ theorem analyticAt_chart (hf : AnalyticOnSubmanifold d f S) (hx : x ∈ S)
   exact he'.analyticAt_comp (he.analyticAt_symm_firstCoords hxe hx) (by rwa [hx'])
     ((he.eventually_symm_firstCoords_mem hxe hx).mono fun _ hu ↦ hu.2) (by rwa [hx'])
 
-/-- **Analyticity in coordinates.** If `f` is analytic on a set `S` in dimension `d`, its
-coordinate expression `u ↦ f (e.symm (firstCoords 𝕜 d n u))` in any analytic chart `e` of `S` is
-analytic on the open subset of `𝕜ᵈ` where it is defined. For `d ≤ n` this expression is
-`u ↦ f (e.symm (u, 0))`; for `d > n` it reads only the first `n` coordinates of `u`. -/
+/-- *Analyticity in coordinates.* If {lean}`f` is analytic on a set {lean}`S` in dimension
+{lean}`d`, its coordinate expression {lean}`fun u ↦ f (e.symm (firstCoords 𝕜 d n u))` in any
+analytic chart {lean}`e` of {lean}`S` is analytic on the open subset of $`\mathbb{k}^d` where it is
+defined. For $`d \le n` this expression is $`u \mapsto f(e^{-1}(u, 0))`; for $`d > n` it reads only
+the first {lean}`n` coordinates of $`u`. -/
 theorem analyticOnNhd (hf : AnalyticOnSubmanifold d f S) (he : IsAnalyticChart d S e) :
     AnalyticOnNhd 𝕜 (fun u ↦ f (e.symm (firstCoords 𝕜 d n u)))
       (firstCoords 𝕜 d n ⁻¹' e.target) := by
@@ -469,7 +483,7 @@ theorem analyticOnNhd (hf : AnalyticOnSubmanifold d f S) (he : IsAnalyticChart d
   simpa only [Function.comp_def, ContinuousLinearMap.coe_comp, hP] using
     h.comp_of_eq ((firstCoords 𝕜 n d ∘L firstCoords 𝕜 d n).analyticAt u) rfl
 
-/-- Analyticity on `S` only depends on the values on `S`. -/
+/-- Analyticity on {lean}`S` only depends on the values on {lean}`S`. -/
 theorem congr (hf : AnalyticOnSubmanifold d f S) (hfg : EqOn f g S) :
     AnalyticOnSubmanifold d g S := by
   intro x hx
@@ -518,8 +532,8 @@ theorem continuousOn (hf : AnalyticOnSubmanifold d f S) : ContinuousOn f S := by
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (hU.mem_nhds hxU)] with y hy hyU
   exact hfg ⟨hy, hyU⟩
 
-/-- The restriction of an analytic function on `S` to the intersection of `S` with an open set is
-analytic. -/
+/-- The restriction of an analytic function on {lean}`S` to the intersection of {lean}`S` with an
+open set is analytic. -/
 theorem inter (hf : AnalyticOnSubmanifold d f S) (hU : IsOpen U) :
     AnalyticOnSubmanifold d f (S ∩ U) := by
   intro x hx
@@ -541,16 +555,17 @@ theorem mono (hf : AnalyticOnSubmanifold d f S) (hTS : T ⊆ S)
     hparam.continuousAt.preimage_mem_nhds (hbase ▸ hU.mem_nhds hxU)] with u hu huU
   exact (hfg ⟨hTS hu.2, huU⟩).symm
 
-/-- A pair of analytic functions on `S` is analytic on `S`. -/
+/-- A pair of analytic functions on {lean}`S` is analytic on {lean}`S`. -/
 theorem prod {g : (Fin n → 𝕜) → F} (hf : AnalyticOnSubmanifold d f S)
     (hg : AnalyticOnSubmanifold d g S) : AnalyticOnSubmanifold d (fun x ↦ (f x, g x)) S := by
   intro x hx
   obtain ⟨e, hxe, he, hf'⟩ := hf x hx
   exact ⟨e, hxe, he, hf'.prod (hg.analyticAt_chart hx he hxe)⟩
 
-/-- **Composition.** If `f` is analytic on `S` and maps `S` into a set `T`, and `g` is analytic on
-`T` in dimension `d'`, then `g ∘ f` is analytic on `S`. No hypothesis on `T` is needed: `g` being
-analytic on `T` already provides analytic charts of `T` around the values of `f`. -/
+/-- *Composition.* If {lean}`f` is analytic on {lean}`S` and maps {lean}`S` into a set {lean}`T`,
+and {lean}`g` is analytic on {lean}`T` in dimension {lean}`d'`, then $`g \circ f` is analytic on
+{lean}`S`. No hypothesis on {lean}`T` is needed: {lean}`g` being analytic on {lean}`T` already
+provides analytic charts of {lean}`T` around the values of {lean}`f`. -/
 theorem comp {T : Set (Fin m → 𝕜)} {g : (Fin m → 𝕜) → E} {f : (Fin n → 𝕜) → Fin m → 𝕜}
     (hg : AnalyticOnSubmanifold d' g T) (hf : AnalyticOnSubmanifold d f S) (h : MapsTo f S T) :
     AnalyticOnSubmanifold d (g ∘ f) S := by
@@ -564,7 +579,7 @@ theorem comp {T : Set (Fin m → 𝕜)} {g : (Fin m → 𝕜) → E} {f : (Fin n
 
 end AnalyticOnSubmanifold
 
-/-- On a set with analytic charts around each point, a function is analytic in dimension `d`
+/-- On a set with analytic charts around each point, a function is analytic in dimension {lean}`d`
 exactly when its coordinate expression in every analytic chart is analytic at the coordinates of
 every point of the set in the source. -/
 theorem IsAnalyticSubmanifold.analyticOnSubmanifold_iff (hS : IsAnalyticSubmanifold d S) :
@@ -574,13 +589,13 @@ theorem IsAnalyticSubmanifold.analyticOnSubmanifold_iff (hS : IsAnalyticSubmanif
   obtain ⟨e, hxe, he⟩ := hS.exists_isAnalyticChart x hx
   exact ⟨e, hxe, he, h x hx e he hxe⟩
 
-/-- Analyticity on `S` only depends on the values on `S`. -/
+/-- Analyticity on {lean}`S` only depends on the values on {lean}`S`. -/
 theorem analyticOnSubmanifold_congr (hfg : EqOn f g S) :
     AnalyticOnSubmanifold d f S ↔ AnalyticOnSubmanifold d g S :=
   ⟨fun hf ↦ hf.congr hfg, fun hg ↦ hg.congr hfg.symm⟩
 
-/-- **Locality.** A function analytic on a neighbourhood in `S` of each point of `S` is analytic
-on `S`. -/
+/-- *Locality.* A function analytic on a neighbourhood in {lean}`S` of each point of {lean}`S` is
+analytic on {lean}`S`. -/
 theorem analyticOnSubmanifold_of_locally_analyticOnSubmanifold
     (h : ∀ x ∈ S, ∃ U, IsOpen U ∧ x ∈ U ∧ AnalyticOnSubmanifold d f (S ∩ U)) :
     AnalyticOnSubmanifold d f S := by
@@ -591,8 +606,8 @@ theorem analyticOnSubmanifold_of_locally_analyticOnSubmanifold
     (isAnalyticChart_inter_iff (inter_subset_left.trans inter_subset_right)).1
       (he.restrOpen hU), by simpa using hf'⟩
 
-/-- A function analytic at each point of an analytic submanifold `S` of `𝕜ⁿ`, as a function on
-`𝕜ⁿ`, is analytic on `S`. -/
+/-- A function analytic at each point of an analytic submanifold {lean}`S` of $`\mathbb{k}^n`, as a
+function on $`\mathbb{k}^n`, is analytic on {lean}`S`. -/
 theorem _root_.AnalyticOnNhd.analyticOnSubmanifold (hf : AnalyticOnNhd 𝕜 f S)
     (hS : IsAnalyticSubmanifold d S) : AnalyticOnSubmanifold d f S := by
   intro x hx
@@ -600,15 +615,16 @@ theorem _root_.AnalyticOnNhd.analyticOnSubmanifold (hf : AnalyticOnNhd 𝕜 f S)
   exact ⟨e, hxe, he, (hf x hx).comp_of_eq (he.analyticAt_symm_firstCoords hxe hx)
     (he.symm_firstCoords_firstCoords_apply hxe hx)⟩
 
-/-- A function analytic in the charts of an open set is analytic there as a function on `𝕜ⁿ`. -/
+/-- A function analytic in the charts of an open set is analytic there as a function on
+$`\mathbb{k}^n`. -/
 theorem AnalyticOnSubmanifold.analyticOnNhd_of_isOpen (hf : AnalyticOnSubmanifold d f U)
     (hU : IsOpen U) : AnalyticOnNhd 𝕜 f U := by
   intro x hx
   obtain ⟨V, hV, hxV, g, hg, hfg⟩ := hf.exists_analyticAt_eqOn hx
   exact hg.congr (eventuallyEq_of_mem ((hU.inter hV).mem_nhds ⟨hx, hxV⟩) hfg.symm)
 
-/-- On an open subset of `𝕜ⁿ`, analyticity in `n`-dimensional submanifold charts is ambient
-analyticity. -/
+/-- On an open subset of $`\mathbb{k}^n`, analyticity in {lean}`n`-dimensional submanifold charts is
+ambient analyticity. -/
 theorem _root_.IsOpen.analyticOnSubmanifold_iff (hU : IsOpen U) :
     AnalyticOnSubmanifold n f U ↔ AnalyticOnNhd 𝕜 f U := by
   refine ⟨fun hf ↦ hf.analyticOnNhd_of_isOpen hU, fun hf ↦ ?_⟩
@@ -616,8 +632,8 @@ theorem _root_.IsOpen.analyticOnSubmanifold_iff (hU : IsOpen U) :
   · rintro _ ⟨⟩
   · exact hf.analyticOnSubmanifold (hU.isAnalyticSubmanifold hne)
 
-/-- The composition of an analytic function on `S` with a function analytic on a set containing
-its values on `S` is analytic on `S`. -/
+/-- The composition of an analytic function on {lean}`S` with a function analytic on a set
+containing its values on {lean}`S` is analytic on {lean}`S`. -/
 theorem _root_.AnalyticOnNhd.comp_analyticOnSubmanifold {g : E → F} {t : Set E}
     (hg : AnalyticOnNhd 𝕜 g t) (hf : AnalyticOnSubmanifold d f S) (h : MapsTo f S t) :
     AnalyticOnSubmanifold d (g ∘ f) S := by

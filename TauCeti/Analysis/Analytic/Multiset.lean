@@ -8,18 +8,21 @@ module
 public import Mathlib.Analysis.Analytic.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 import Mathlib.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic elementary symmetric functions of multisets
 
 Newton's identities express each elementary symmetric function of a multiset in terms of lower
 elementary symmetric functions and power sums. Consequently, a family of multisets whose power sums
-through degree `k` are analytic has analytic `k`-th elementary symmetric function.
+through degree $`k` are analytic has analytic $`k`-th elementary symmetric function.
 
 ## Main declarations
 
-* `TauCeti.analyticAt_esymm_of_forall_analyticAt_sum_map_pow`: analyticity of the power sums through
-  degree `k` implies analyticity of the `k`-th elementary symmetric function.
+* {forward}`TauCeti.analyticAt_esymm_of_forall_analyticAt_sum_map_pow`: analyticity of the power
+  sums through degree $`k` implies analyticity of the $`k`-th elementary symmetric function.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace TauCeti
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E]
 
-/-- If the power sums through degree `k` of a family of multisets depend analytically on the
-parameter, then so does its `k`-th elementary symmetric function, by Newton's identities. -/
+/-- If the power sums through degree {lean}`k` of a family of multisets depend analytically on the
+parameter, then so does its {lean}`k`-th elementary symmetric function, by Newton's identities. -/
 theorem analyticAt_esymm_of_forall_analyticAt_sum_map_pow {m : E → Multiset 𝕜} {x₀ : E} (k : ℕ)
     (h : ∀ j, 0 < j → j ≤ k → AnalyticAt 𝕜 (fun x => ((m x).map (· ^ j)).sum) x₀) :
     AnalyticAt 𝕜 (fun x => (m x).esymm k) x₀ := by

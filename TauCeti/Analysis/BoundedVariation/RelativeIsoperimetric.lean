@@ -9,46 +9,49 @@ public import TauCeti.Analysis.BoundedVariation.Perimeter
 import TauCeti.Analysis.BoundedVariation.Poincare
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative isoperimetric inequality in a ball
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2` with an additive Haar
-measure `μ`, and write `ω = μ(B(0, 1))`. This file proves the **relative isoperimetric
-inequality**: for every ball `B = B(c, r)` and every set `s` null-measurable in `B`,
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2` with an additive
+Haar measure $`\mu`, and write $`\omega = \mu(B(0, 1))`. This file proves the *relative
+isoperimetric inequality*: for every ball $`B = B(c, r)` and every set $`s` null-measurable in $`B`,
 
-`min (μ(s ∩ B), μ(B \ s)) ^ (1 - 1/n) ≤ 2 ^ (n + 1) ω ^ (-1/n) P(s; B)`.
+$`\min(\mu(s \cap B), \mu(B \setminus s))^{1 - 1/n} \le 2^{n + 1} \omega^{-1/n} P(s; B)`.
 
 The constant does not depend on the radius, so the inequality is invariant under scaling, and the
 perimeter may be taken in any open set containing the ball. Neither finite perimeter nor any
-regularity of `s` is assumed. This is the estimate that turns perimeter bounds into the density
+regularity of $`s` is assumed. This is the estimate that turns perimeter bounds into the density
 estimates of the boundary structure theory of sets of finite perimeter.
 
 It is the indicator case of the localized Poincaré–Wirtinger inequality for functions of bounded
 variation,
 
-`∫_A |u - ⨍_S u| ≤ ω ^ (1 - 1/n) (diam Ω) ^ n / μ(S) μ(A) ^ (1/n) |Du|(Ω)`
+$`\int_A |u - ⨍_S u| \le \omega^{1 - 1/n} (\operatorname{diam} \Omega)^n / \mu(S) \, \mu(A)^{1/n} |Du|(\Omega)`
 
-(`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_totalVariationOn_of_convex`).
-For an indicator, testing it on `A = s ∩ B` or `A = B \ s`, whichever the indicator deviates from
-its mean on by at least `1/2`, and dividing by `μ(A) ^ (1/n)` gives the relative isoperimetric
-inequality.
+({name}`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_totalVariationOn_of_convex`).
+For an indicator, testing it on $`A = s \cap B` or $`A = B \setminus s`, whichever the indicator
+deviates from its mean on by at least $`1/2`, and dividing by $`\mu(A)^{1/n}` gives the relative
+isoperimetric inequality.
 
 ## Main results
 
-* `TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`: the relative isoperimetric
+* {forward}`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`: the relative isoperimetric
   inequality in a ball.
-* `TauCeti.perimeter_ball_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`: in every
-  dimension, a set that charges a ball, and whose complement charges it too, has nonzero
+* {forward}`TauCeti.perimeter_ball_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`: in
+  every dimension, a set that charges a ball, and whose complement charges it too, has nonzero
   perimeter in the ball.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Remark 3.50.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.6.2.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Proposition 12.37.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Proposition 12.37.
 -/
 
 public section
@@ -61,9 +64,10 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
 
-/-- On the part `t ∩ B` of a ball `B ⊆ Ω` where the indicator of `s` takes a value `b` at distance
-at least `1/2` from its mean over `B`, the localized Poincaré–Wirtinger inequality gives
-`μ(t ∩ B) ^ (1 - 1/n) ≤ 2 ^ (n + 1) ω ^ (-1/n) P(s; Ω)`. -/
+/-- On the part $`t \cap B` of a ball $`B \subseteq \Omega` where the indicator of {lean}`s` takes a
+value {lean}`b` at distance at least $`1/2` from its mean over $`B`, the localized
+Poincaré–Wirtinger inequality gives
+$`\mu(t \cap B)^{1 - 1/n} \le 2^{n + 1} \omega^{-1/n} P(s; \Omega)`. -/
 private theorem measure_inter_ball_rpow_le_perimeter (hn : 2 ≤ finrank ℝ E) {s t : Set E} {c : E}
     {r : ℝ} (hr : 0 < r) (hs : NullMeasurableSet s (μ.restrict (ball c r))) (hΩ : ball c r ⊆ Ω)
     {b : ℝ}
@@ -103,10 +107,11 @@ private theorem measure_inter_ball_rpow_le_perimeter (hn : 2 ≤ finrank ℝ E) 
   · rw [← perimeter_def]
     exact perimeter_mono hΩ
 
-/-- **The relative isoperimetric inequality in a ball.** Let `E` have dimension `n ≥ 2` and let
-`ω = μ(B(0, 1))`. If the ball `B = B(c, r)` lies in the open set `Ω` and `s` is null-measurable in
-`B`, then `min (μ(s ∩ B), μ(B \ s)) ^ (1 - 1/n) ≤ 2 ^ (n + 1) ω ^ (-1/n) P(s; Ω)`. The constant does
-not depend on the radius, and the perimeter may be infinite. -/
+/-- *The relative isoperimetric inequality in a ball.* Let {lean}`E` have dimension $`n \ge 2` and
+let $`\omega = \mu(B(0, 1))`. If the ball $`B = B(c, r)` lies in the open set {lean}`Ω` and
+{lean}`s` is null-measurable in $`B`, then
+$`\min(\mu(s \cap B), \mu(B \setminus s))^{1 - 1/n} \le 2^{n + 1} \omega^{-1/n} P(s; \Omega)`. The
+constant does not depend on the radius, and the perimeter may be infinite. -/
 theorem min_measure_inter_measure_sdiff_rpow_le_perimeter (hn : 2 ≤ finrank ℝ E) {s : Set E}
     {c : E} {r : ℝ} (hs : NullMeasurableSet s (μ.restrict (ball c r))) (hΩ : ball c r ⊆ Ω) :
     min (μ (s ∩ ball c r)) (μ (ball c r \ s)) ^ (1 - (finrank ℝ E : ℝ)⁻¹) ≤
@@ -130,11 +135,11 @@ theorem min_measure_inter_measure_sdiff_rpow_le_perimeter (hn : 2 ≤ finrank �
     exact measure_inter_ball_rpow_le_perimeter hn hr hs hΩ h0 fun x hx =>
       indicator_of_notMem hx.1 _
 
-/-- **A set splitting a ball has nonzero perimeter in it.** If `s` is null-measurable in the ball
-`B = B(c, r)` and both `s ∩ B` and `B \ s` have nonzero measure, then `P(s; B) ≠ 0`: by the
-Poincaré inequality, a set of zero perimeter in the convex set `B` has almost everywhere constant
-indicator on `B`. Unlike `TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`, this holds
-in every dimension. -/
+/-- *A set splitting a ball has nonzero perimeter in it.* If {lean}`s` is null-measurable in the
+ball $`B = B(c, r)` and both $`s \cap B` and $`B \setminus s` have nonzero measure, then
+$`P(s; B) \ne 0`: by the Poincaré inequality, a set of zero perimeter in the convex set $`B` has
+almost everywhere constant indicator on $`B`. Unlike
+{name}`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`, this holds in every dimension. -/
 theorem perimeter_ball_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero {s : Set E}
     {c : E} {r : ℝ} (hs : NullMeasurableSet s (μ.restrict (ball c r)))
     (hin : μ (s ∩ ball c r) ≠ 0) (hout : μ (ball c r \ s) ≠ 0) :

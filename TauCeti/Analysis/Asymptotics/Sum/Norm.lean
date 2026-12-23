@@ -10,11 +10,13 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+
 /-!
 # Partial sums of norms from mean-square bounds
 
-Cauchy–Schwarz turns a bound `∑_{j=1}^n ‖f j‖² = O(n^r)` into
-`∑_{j=1}^n ‖f j‖ = O(n^((r+1)/2))`. This is the partial-sum estimate used to obtain
+Cauchy–Schwarz turns a bound $`\sum_{j=1}^n \|f(j)\|^2 = O(n^r)` into
+$`\sum_{j=1}^n \|f j\| = O(n^{(r+1)/2})`. This is the partial-sum estimate used to obtain
 absolute convergence of Dirichlet series from mean-square bounds on their coefficients.
 The coefficient space can be any seminormed additive group, and the exponent can be any real
 number.
@@ -27,7 +29,7 @@ open Asymptotics Filter Finset
 namespace TauCeti
 
 /-- A power-growth bound on range sums of nonnegative terms also bounds their partial sums
-from one through `n`, with the same real exponent. -/
+from one through $`n`, with the same real exponent. -/
 theorem isBigO_sum_Icc_of_sum_range {f : ℕ → ℝ} (hf : 0 ≤ f) {r : ℝ}
     (h : (fun n ↦ ∑ j ∈ range n, f j) =O[atTop] fun n ↦ (n : ℝ) ^ r) :
     (fun n ↦ ∑ j ∈ Icc 1 n, f j) =O[atTop] fun n ↦ (n : ℝ) ^ r := by
@@ -45,7 +47,7 @@ theorem isBigO_sum_Icc_of_sum_range {f : ℕ → ℝ} (hf : 0 ≤ f) {r : ℝ}
     (fun j hj ↦ mem_range.mpr (by have := (mem_Icc.mp hj).2; omega))
     (fun j _ _ ↦ hf j)
 
-/-- A mean-square bound with exponent `r` gives a bound with exponent `(r+1)/2` for the
+/-- A mean-square bound with exponent {lean}`r` gives a bound with exponent $`(r+1)/2` for the
 partial sums of norms. -/
 theorem isBigO_sum_norm_Icc_of_sum_norm_sq {E : Type*} [SeminormedAddCommGroup E]
     {f : ℕ → E} {r : ℝ}

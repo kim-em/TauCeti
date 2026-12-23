@@ -21,81 +21,95 @@ import TauCeti.Algebra.Order.Antidiag.Prod
 import TauCeti.Algebra.Order.Antidiag.Tendsto
 import TauCeti.Analysis.Normed.Module.InfiniteSum
 import TauCeti.GroupTheory.Perm.FiberSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-index coefficients of formal multilinear series
 
-A formal multilinear series `p` on `ι → 𝕜`, for a finite type `ι`, has degree-`k` terms
-`p k (fun _ ↦ z)` which are homogeneous polynomials of degree `k` in the coordinates `z i`. This
-file defines their coefficients, indexed by multi-indices `α : ι → ℕ`:
-`p.mvCoeff α` is the sum of `p (∑ i, α i)` over the tuples of standard basis vectors in which each
-basis vector `Pi.single i 1` occurs exactly `α i` times. Every ordering of the basis vectors is
-counted, so no symmetry of the multilinear maps `p k` is needed. The name avoids Mathlib's
-one-variable `FormalMultilinearSeries.coeff`.
+A formal multilinear series $`p` on $`\iota \to \mathbb{k}`, for a finite type $`\iota`, has
+degree-$`k` terms $`p(k)(z, \ldots, z)` which are homogeneous polynomials of degree $`k` in the
+coordinates $`z(i)`. This file defines their coefficients, indexed by multi-indices
+$`\alpha : \iota \to \mathbb{N}`: $`\operatorname{mvCoeff}(p, \alpha)` is the sum of
+$`p\left(\sum_i \alpha(i)\right)` over the tuples of standard basis vectors in which each basis
+vector {name}`Pi.single` applied to $`i` and $`1` occurs exactly $`\alpha i` times. Every ordering
+of the basis vectors is counted, so no symmetry of the multilinear maps $`p(k)` is needed. The name
+avoids Mathlib's one-variable {name}`FormalMultilinearSeries.coeff`.
 
 These are the coefficients through which a power series in several variables is handled
 coordinate by coordinate, as in transcendence proofs by auxiliary functions in several variables.
 
 ## Main definitions and results
 
-* `FormalMultilinearSeries.mvCoeff`: the multi-index coefficient of a formal multilinear series,
-  together with `FormalMultilinearSeries.mvCoeff_sum`,
-  `ContinuousLinearMap.mvCoeff_compFormalMultilinearSeries`, and
-  `FormalMultilinearSeries.mvCoeff_constFormalMultilinearSeries`.
-* `FormalMultilinearSeries.apply_eq_sum_mvCoeff`: the degree-`k` term is
-  `∑ α ∈ univ.piAntidiag k, (∏ i, z i ^ α i) • p.mvCoeff α`.
-* `FormalMultilinearSeries.prod_factorial_smul_mvCoeff`: factorial permutation-counting formula
-  relating `(∏ i, (α i)!) • p.mvCoeff α` to the sum over `Equiv.Perm (Fin k)`.
-* `FormalMultilinearSeries.partialSum_eq_sum_mvCoeff`,
-  `FormalMultilinearSeries.norm_apply_le_sum_mvCoeff_mul_prod_pow`,
-  `FormalMultilinearSeries.norm_partialSum_le_sum_mvCoeff_mul_prod_pow`,
-  `FormalMultilinearSeries.norm_apply_le_sum_mvCoeff`, and
-  `FormalMultilinearSeries.norm_partialSum_le_sum_mvCoeff`: multi-index expansion of partial
-  sums and pointwise / closed-polydisc norm bounds on homogeneous terms and partial sums.
-* `FormalMultilinearSeries.sum_norm_mvCoeff_le` and
-  `FormalMultilinearSeries.exists_mvCoeff_eq_and_norm_le`: the coefficients of total degree `k`
-  have norms summing to at most `(card ι) ^ k * ‖p k‖`, and conversely any coefficient family `c`
-  is realized by a formal multilinear series with `‖p k‖ ≤ ∑ α ∈ univ.piAntidiag k, ‖c α‖`.
-* `FormalMultilinearSeries.mvCoeff_compContinuousLinearMap_eq_zero`: vanishing of all
+* {forward}`FormalMultilinearSeries.mvCoeff`: the multi-index coefficient of a formal multilinear
+  series, together with {forward}`FormalMultilinearSeries.mvCoeff_sum`,
+  {forward}`ContinuousLinearMap.mvCoeff_compFormalMultilinearSeries`, and
+  {forward}`FormalMultilinearSeries.mvCoeff_constFormalMultilinearSeries`.
+* {forward}`FormalMultilinearSeries.apply_eq_sum_mvCoeff`: the degree-$`k` term is
+  $`\sum_{\alpha \in \operatorname{piAntidiag}(\operatorname{univ}, k)} \left(\prod_i z(i)^{\alpha(i)}\right) \cdot \operatorname{mvCoeff}(p, \alpha)`.
+* {forward}`FormalMultilinearSeries.prod_factorial_smul_mvCoeff`: factorial permutation-counting
+  formula relating $`\left(\prod_i \alpha(i)!\right) \cdot \operatorname{mvCoeff}(p, \alpha)` to the
+  sum over {forward_lean}`Equiv.Perm (Fin k)`.
+* {forward}`FormalMultilinearSeries.partialSum_eq_sum_mvCoeff`,
+  {forward}`FormalMultilinearSeries.norm_apply_le_sum_mvCoeff_mul_prod_pow`,
+  {forward}`FormalMultilinearSeries.norm_partialSum_le_sum_mvCoeff_mul_prod_pow`,
+  {forward}`FormalMultilinearSeries.norm_apply_le_sum_mvCoeff`, and
+  {forward}`FormalMultilinearSeries.norm_partialSum_le_sum_mvCoeff`: multi-index expansion of
+  partial sums and pointwise / closed-polydisc norm bounds on homogeneous terms and partial sums.
+* {forward}`FormalMultilinearSeries.sum_norm_mvCoeff_le` and
+  {forward}`FormalMultilinearSeries.exists_mvCoeff_eq_and_norm_le`: the coefficients of total degree
+  $`k` have norms summing to at most $`\operatorname{card}(\iota)^k \cdot \|p(k)\|`, and conversely
+  any coefficient family $`c` is realized by a formal multilinear series with
+  $`\|p(k)\| \le \sum_{\alpha \in \operatorname{piAntidiag}(\operatorname{univ}, k)} \|c(\alpha)\|`.
+* {forward}`FormalMultilinearSeries.mvCoeff_compContinuousLinearMap_eq_zero`: vanishing of all
   coefficients of a fixed total degree is preserved under precomposition by a continuous linear
   map.
-* `TauCeti.norm_prod_pow_smul_le`, `TauCeti.summable_norm_prod_pow_smul_of_le`,
-  `FormalMultilinearSeries.summable_norm_mvCoeff_mul_pow`, and
-  `FormalMultilinearSeries.summable_norm_prod_pow_smul_mvCoeff`: normal summability at radius `ρ`
-  implies absolute summability on `‖y‖ ≤ ρ`, and the multi-index series converges
-  normally and absolutely wherever the operator-norm bounds `(card ι) ^ k * ‖p k‖ * ρ ^ k` are
-  summable.
-* `TauCeti.summable_norm_shift` and `TauCeti.hasSum_monomial_shift`: shifting
+* {forward}`TauCeti.norm_prod_pow_smul_le`, {forward}`TauCeti.summable_norm_prod_pow_smul_of_le`,
+  {forward}`FormalMultilinearSeries.summable_norm_mvCoeff_mul_pow`, and
+  {forward}`FormalMultilinearSeries.summable_norm_prod_pow_smul_mvCoeff`: normal summability at
+  radius $`\rho` implies absolute summability on $`\|y\| \le \rho`, and the multi-index series
+  converges normally and absolutely wherever the operator-norm bounds
+  $`\operatorname{card}(\iota)^k \cdot \|p(k)\| \cdot \rho^k` are summable.
+* {forward}`TauCeti.summable_norm_shift` and {forward}`TauCeti.hasSum_monomial_shift`: shifting
   coefficients by any multi-index preserves normal summability and extracts a monomial from a
   series.
-* `TauCeti.summable_norm_sum_Iic_smul_mul_pow` and
-  `TauCeti.hasSum_prod_pow_smul_sum_Iic_smul`: Cauchy convolution over `Finset.Iic` preserves
-  normal summability and evaluates the product of two absolutely summable multi-index power series.
-* `TauCeti.hasSum_prod_pow_mul_choose_mul_prod_pow`: the binomial expansion of
-  `∏ p, (z (c p) + w)` as a finite multi-index power series in `z`, and
-  `TauCeti.norm_prod_neg_one_pow_mul_choose_le`: the coefficients of `∏ p, (z (c p) - 1)`, for
-  `c : Fin k → Fin m`, have norm at most `2 ^ k`.
-* `HasFPowerSeriesOnBall.hasSum_mvCoeff`: a function with a power series is the sum of its
-  multi-index series wherever the operator-norm bounds `(card ι) ^ k * ‖p k‖ * ‖z‖ ^ k` are
-  summable.
-* `TauCeti.exists_hasFPowerSeriesOnBall_of_hasSum` and
-  `TauCeti.exists_hasFPowerSeriesOnBall_tsum`: conversely, a normally convergent multi-index
-  series has a formal multilinear power series on the polydisc whose multi-index coefficients are
-  the given ones.
-* `HasFPowerSeriesAt.mvCoeff_eq_zero_of_eventuallyEq_zero`,
-  `TauCeti.eq_zero_of_tsum_prod_pow_smul_eventuallyEq_zero`, and
-  `TauCeti.eq_zero_of_forall_mem_ball_tsum_prod_pow_smul_eq_zero`: the identity theorem in
+* {forward}`TauCeti.summable_norm_sum_Iic_smul_mul_pow` and
+  {forward}`TauCeti.hasSum_prod_pow_smul_sum_Iic_smul`: Cauchy convolution over {name}`Finset.Iic`
+  preserves normal summability and evaluates the product of two absolutely summable multi-index
+  power series.
+* {forward}`TauCeti.hasSum_prod_pow_mul_choose_mul_prod_pow`: the binomial expansion of
+  $`\prod_p (z(c(p)) + w)` as a finite multi-index power series in $`z`, and
+  {forward}`TauCeti.norm_prod_neg_one_pow_mul_choose_le`: the coefficients of
+  $`\prod_p (z(c(p)) - 1)`, for $`c : \operatorname{Fin}(k) \to \operatorname{Fin}(m)`, have norm at
+  most $`2^k`.
+* {forward}`HasFPowerSeriesOnBall.hasSum_mvCoeff`: a function with a power series is the sum of its
+  multi-index series wherever the operator-norm bounds
+  $`\operatorname{card}(\iota)^k \cdot \|p(k)\| \cdot \|z\|^k` are summable.
+* {forward}`TauCeti.exists_hasFPowerSeriesOnBall_of_hasSum` and
+  {forward}`TauCeti.exists_hasFPowerSeriesOnBall_tsum`: conversely, a normally convergent
+  multi-index series has a formal multilinear power series on the polydisc whose multi-index
+  coefficients are the given ones.
+* {forward}`HasFPowerSeriesAt.mvCoeff_eq_zero_of_eventuallyEq_zero`,
+  {forward}`TauCeti.eq_zero_of_tsum_prod_pow_smul_eventuallyEq_zero`, and
+  {forward}`TauCeti.eq_zero_of_forall_mem_ball_tsum_prod_pow_smul_eq_zero`: the identity theorem in
   coefficient form, so that the coefficients only depend on the function
-  (`HasFPowerSeriesAt.mvCoeff_eq_of_eventuallyEq`); two normally convergent series that agree on
-  a polydisc have the same coefficients (`TauCeti.eq_of_forall_mem_ball_tsum_prod_pow_smul_eq`).
+  ({forward}`HasFPowerSeriesAt.mvCoeff_eq_of_eventuallyEq`); two normally convergent series that
+  agree on a polydisc have the same coefficients
+  ({forward}`TauCeti.eq_of_forall_mem_ball_tsum_prod_pow_smul_eq`).
 
 ## References
 
-Multi-index coefficients of formal multilinear series, under the name `coeff`, are also part of
-Michail Karatarakis's formalization of Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`,
-commit `1d51891b5b`, `Mathlib/NumberTheory/Transcendental/Baker/MultiIndex.lean`, Apache 2.0).
-The exponent shift follows `Mathlib/NumberTheory/Transcendental/Baker/CoordinateDivision.lean`
-from the same formalization at commit `1d51891b5be7ceeca95b4583cad39e0681c5e453`.
+Multi-index coefficients of formal multilinear series, under the name coeff, are also part of
+Michail Karatarakis's formalization of Baker's theorem
+([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+[baker](https://github.com/mkaratarakis/mathlib4/tree/baker), commit
+[1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5be7ceeca95b4583cad39e0681c5e453),
+[Mathlib/NumberTheory/Transcendental/Baker/MultiIndex.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5be7ceeca95b4583cad39e0681c5e453/Mathlib/NumberTheory/Transcendental/Baker/MultiIndex.lean),
+Apache 2.0). The exponent shift follows
+[Mathlib/NumberTheory/Transcendental/Baker/CoordinateDivision.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5be7ceeca95b4583cad39e0681c5e453/Mathlib/NumberTheory/Transcendental/Baker/CoordinateDivision.lean)
+from the same formalization at commit
+[1d51891b5be7ceeca95b4583cad39e0681c5e453](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5be7ceeca95b4583cad39e0681c5e453).
 -/
 
 public section
@@ -111,16 +125,18 @@ variable {𝕜 : Type*} [NormedField 𝕜] {ι : Type*} [Fintype ι]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 open Classical in
-/-- The **multi-index coefficient** of a formal multilinear series `p` on `ι → 𝕜` at `α : ι → ℕ`:
-the sum of `p (∑ i, α i)` over all tuples of standard basis vectors in which `Pi.single i 1`
-occurs exactly `α i` times. It is the coefficient of `∏ i, z i ^ α i` in the homogeneous term
-`p (∑ i, α i) (fun _ ↦ z)` (`FormalMultilinearSeries.apply_eq_sum_mvCoeff`). -/
+/-- The *multi-index coefficient* of a formal multilinear series {lean}`p` on
+$`\iota \to \mathbb{k}` at $`\alpha : \iota \to \mathbb{N}`: the sum of {lean}`p (∑ i, α i)` over
+all tuples of standard basis vectors in which {name}`Pi.single` applied to $`i` and $`1` occurs
+exactly $`\alpha i` times. It is the coefficient of $`\prod_i z(i)^{\alpha(i)}` in the homogeneous
+term $`p\left(\sum_i \alpha(i)\right)(z, \ldots, z)`
+({forward}`FormalMultilinearSeries.apply_eq_sum_mvCoeff`). -/
 noncomputable def mvCoeff (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) (α : ι → ℕ) : F :=
   ∑ a ∈ univ.filter (fun a : Fin (∑ i, α i) → ι ↦ ∀ i, Fintype.card {j // a j = i} = α i),
     p (∑ i, α i) (fun j ↦ Pi.single (a j) 1)
 
-/-- The multi-index coefficient as a sum over tuples of basis vectors, at any degree `k` equal
-to the total degree `∑ i, α i`. -/
+/-- The multi-index coefficient as a sum over tuples of basis vectors, at any degree {lean}`k` equal
+to the total degree {lean}`∑ i, α i`. -/
 theorem mvCoeff_eq_sum [DecidableEq ι] (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F)
     {α : ι → ℕ} {k : ℕ} (hk : ∑ i, α i = k) :
     p.mvCoeff α = ∑ a ∈ univ.filter (fun a : Fin k → ι ↦ ∀ i, Fintype.card {j // a j = i} = α i),
@@ -169,7 +185,7 @@ theorem mvCoeff_sum {κ : Type*} (s : Finset κ)
   | empty => simp
   | insert _ _ h ih => simp [sum_insert h, ih]
 
-/-- The coefficient of the zero multi-index is the constant term `p 0`, evaluated at the empty
+/-- The coefficient of the zero multi-index is the constant term {lean}`p 0`, evaluated at the empty
 tuple. -/
 theorem mvCoeff_zero_eq_apply (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F)
     (v : Fin 0 → ι → 𝕜) : p.mvCoeff 0 = p 0 v := by
@@ -187,16 +203,17 @@ theorem _root_.ContinuousLinearMap.mvCoeff_compFormalMultilinearSeries
   classical
   simp [mvCoeff_eq_sum _ rfl, map_sum]
 
-/-- The multi-index coefficient at `α` is the sum over the tuples `a : Fin k → ι` whose
-coordinate counts are `α`, for `α` of total degree `k`. -/
+/-- The multi-index coefficient at {lean}`α` is the sum over the tuples $`a` of type
+{lean}`Fin k → ι` whose coordinate counts are {lean}`α`, for {lean}`α` of total degree {lean}`k`. -/
 private theorem mvCoeff_eq_sum_fiber [DecidableEq ι] (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F)
     {k : ℕ} {α : ι → ℕ} (hα : α ∈ univ.piAntidiag k) :
     p.mvCoeff α = ∑ a : Fin k → ι with (fun i ↦ Fintype.card {j // a j = i}) = α,
       p k (fun j ↦ Pi.single (a j) 1) := by
   simp_rw [mvCoeff_eq_sum p (mem_piAntidiag.1 hα).1, funext_iff]
 
-/-- **The degree-`k` term in multi-index form**: `p k (fun _ ↦ z)` is the polynomial
-`∑ α, (∏ i, z i ^ α i) • p.mvCoeff α` over the multi-indices of total degree `k`. -/
+/-- *The degree-{lean}`k` term in multi-index form*: {lean}`p k (fun _ ↦ z)` is the polynomial
+$`\sum_\alpha \left(\prod_i z(i)^{\alpha(i)}\right) \cdot \operatorname{mvCoeff}(p, \alpha)` over
+the multi-indices of total degree {lean}`k`. -/
 theorem apply_eq_sum_mvCoeff [DecidableEq ι] (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) (k : ℕ)
     (z : ι → 𝕜) :
     p k (fun _ ↦ z) = ∑ α ∈ univ.piAntidiag k, (∏ i, z i ^ α i) • p.mvCoeff α := by
@@ -213,9 +230,11 @@ theorem apply_eq_sum_mvCoeff [DecidableEq ι] (p : FormalMultilinearSeries 𝕜 
   congr 1
   simpa using (Fintype.prod_fiberwise' a z).symm
 
-/-- **Factorial counting formula for multi-index coefficients**: for any tuple of coordinate
-indices `v : Fin k → ι` whose coordinate counts are `α`, `(∏ i, (α i)!) • p.mvCoeff α` equals
-the sum of `p k` over all permutations of the basis tuple `fun j ↦ Pi.single (v j) 1`. -/
+/-- *Factorial counting formula for multi-index coefficients*: for any tuple of coordinate indices
+{lean}`v : Fin k → ι` whose coordinate counts are {lean}`α`, {lean}`(∏ i, (α i)!) • p.mvCoeff α`
+equals the sum of {lean}`p k` over all permutations of the basis tuple
+{lean}`(fun j ↦ Pi.single (v j) 1 : Fin k → ι → 𝕜)`.
+-/
 theorem prod_factorial_smul_mvCoeff [DecidableEq ι]
     (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) {k : ℕ} {α : ι → ℕ}
     (v : Fin k → ι) (hv : ∀ i, Fintype.card {j // v j = i} = α i) :
@@ -263,8 +282,8 @@ end FormalMultilinearSeries
 
 namespace TauCeti
 
-/-- If `‖y‖ ≤ ρ`, then the multi-index monomial `(∏ i, y i ^ α i) • v` has norm at most
-`‖v‖ * ρ ^ (∑ i, α i)`. -/
+/-- If $`\|y\| \le \rho`, then the multi-index monomial {lean}`(∏ i, y i ^ α i) • v` has norm at
+most {lean}`‖v‖ * ρ ^ (∑ i, α i)`. -/
 theorem norm_prod_pow_smul_le {𝕜 : Type*} [NormedField 𝕜] {ι : Type*} [Fintype ι]
     {F : Type*} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] {y : ι → 𝕜} {ρ : ℝ}
     (hy : ‖y‖ ≤ ρ) (α : ι → ℕ) (v : F) :
@@ -274,8 +293,8 @@ theorem norm_prod_pow_smul_le {𝕜 : Type*} [NormedField 𝕜] {ι : Type*} [Fi
   rw [norm_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) ((norm_le_pi_norm y i).trans hy) _
 
-/-- On the closed polydisc `‖y‖ ≤ ρ`, normal summability of a multi-index family `d` at radius `ρ`
-implies absolute summability of `(∏ i, y i ^ β i) • d β`. -/
+/-- On the closed polydisc $`\|y\| \le \rho`, normal summability of a multi-index family {lean}`d`
+at radius {lean}`ρ` implies absolute summability of {lean}`fun β ↦ (∏ i, y i ^ β i) • d β`. -/
 theorem summable_norm_prod_pow_smul_of_le {𝕜 : Type*} [NormedField 𝕜] {ι : Type*}
     [Fintype ι] {F : Type*} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     {d : (ι → ℕ) → F} {ρ : ℝ} {y : ι → 𝕜}
@@ -283,7 +302,7 @@ theorem summable_norm_prod_pow_smul_of_le {𝕜 : Type*} [NormedField 𝕜] {ι 
     Summable fun β : ι → ℕ ↦ ‖(∏ i, y i ^ β i) • d β‖ :=
   hd.of_nonneg_of_le (fun _ ↦ norm_nonneg _) fun β ↦ norm_prod_pow_smul_le hy β (d β)
 
-/-- Shifting a normally summable multi-index coefficient family by a multi-index `s`
+/-- Shifting a normally summable multi-index coefficient family by a multi-index {lean}`s`
 preserves normal summability at every positive radius. Only the real-valued norm of the
 coefficients is used. -/
 theorem summable_norm_shift {ι F : Type*} [Fintype ι] [Norm F]
@@ -295,9 +314,9 @@ theorem summable_norm_shift {ι F : Type*} [Fintype ι] [Norm F]
   simp only [Function.comp_apply, Pi.add_apply, sum_add_distrib, pow_add]
   field_simp
 
-/-- A multi-index series whose coefficients vanish outside the upper cone of `s` is
-obtained by multiplying the series with coefficients shifted by `s` by the monomial
-`∏ j, y j ^ s j`. The commutative monoid of scalars acts distributively on the target,
+/-- A multi-index series whose coefficients vanish outside the upper cone of {lean}`s` is
+obtained by multiplying the series with coefficients shifted by {lean}`s` by the monomial
+{lean}`∏ j, y j ^ s j`. The commutative monoid of scalars acts distributively on the target,
 and each fixed-scalar map is continuous. -/
 theorem hasSum_monomial_shift {𝕜 ι F : Type*} [CommMonoid 𝕜] [Fintype ι]
     [AddCommMonoid F] [TopologicalSpace F] [DistribMulAction 𝕜 F]
@@ -314,7 +333,8 @@ theorem hasSum_monomial_shift {𝕜 ι F : Type*} [CommMonoid 𝕜] [Fintype ι]
     simp only [Function.comp_apply, Pi.add_apply, pow_add, prod_mul_distrib, smul_smul]
     rw [mul_comm]
 
-/-- Normal summability at radius `ρ` is preserved under Cauchy convolution over `Finset.Iic`. -/
+/-- Normal summability at radius {lean}`ρ` is preserved under Cauchy convolution over
+{name}`Finset.Iic`. -/
 theorem summable_norm_sum_Iic_smul_mul_pow {ι A G : Type*} [Fintype ι] [DecidableEq ι]
     [SeminormedAddGroup A] [SeminormedAddCommGroup G] [SMulZeroClass A G] [IsBoundedSMul A G]
     {a : (ι → ℕ) → A} {b : (ι → ℕ) → G} {ρ : ℝ} (hρ : 0 ≤ ρ)
@@ -325,10 +345,11 @@ theorem summable_norm_sum_Iic_smul_mul_pow {ι A G : Type*} [Fintype ι] [Decida
     simp_rw [Pi.add_apply, sum_add_distrib, pow_add]
     exact le_rfl
 
-/-- **Cauchy product of absolutely summable multi-index power series**: if `(∏ i, y i ^ β i) • a β`
-and `(∏ i, y i ^ γ i) • b γ` are summable in norm and have sums `u` and `v`, then the convolved
-series `(∏ i, y i ^ ν i) • ∑ β ∈ Iic ν, a β • b (ν - β)` has sum `u • v`. No completeness
-assumption on `F` is needed. -/
+/-- *Cauchy product of absolutely summable multi-index power series*: if
+{lean}`fun β ↦ (∏ i, y i ^ β i) • a β` and {lean}`fun γ ↦ (∏ i, y i ^ γ i) • b γ` are summable in
+norm and have sums {lean}`u` and {lean}`v`, then the convolved series
+{lean}`fun ν ↦ (∏ i, y i ^ ν i) • ∑ β ∈ Iic ν, a β • b (ν - β)` has sum $`u \cdot v`. No
+completeness assumption on {lean}`F` is needed. -/
 theorem hasSum_prod_pow_smul_sum_Iic_smul {𝕜 ι A F : Type*} [CommMonoid 𝕜] [Fintype ι]
     [DecidableEq ι] [SeminormedRing A] [SeminormedAddCommGroup F] [SMul 𝕜 A]
     [DistribMulAction 𝕜 F] [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 A F]
@@ -350,9 +371,10 @@ theorem hasSum_prod_pow_smul_sum_Iic_smul {𝕜 ι A F : Type*} [CommMonoid 𝕜
   rw [smul_assoc (∏ i, y i ^ β i) (a β), ← smul_comm (∏ i, y i ^ (ν - β) i) (a β),
     smul_smul, hpow]
 
-/-- **The binomial expansion of `∏ p, (z (c p) + w)`.** For a map `c : Fin k → Fin m`, with
-`n j = #{p | c p = j}` points over `j`, the product `∏ p, (z (c p) + w)` is the finite multi-index
-power series `∑ a, (∏ j, w ^ (n j - a j) * C(n j, a j)) * ∏ j, z j ^ a j`. -/
+/-- *The binomial expansion of {lean}`∏ p, (z (c p) + w)`.* For a map {lean}`c : Fin k → Fin m`,
+with $`n(j) = \#\{p \mid c(p) = j\}` points over $`j`, the product {lean}`∏ p, (z (c p) + w)` is the
+finite multi-index power series
+$`\sum_a \left(\prod_j w^{n(j) - a(j)} \cdot C(n(j), a(j))\right) \cdot \prod_j z(j)^{a(j)}`. -/
 theorem hasSum_prod_pow_mul_choose_mul_prod_pow {R : Type*} [CommSemiring R] [TopologicalSpace R]
     {m k : ℕ} (c : Fin k → Fin m) (z : Fin m → R) (w : R) :
     HasSum (fun a : Fin m → ℕ ↦
@@ -376,9 +398,9 @@ theorem hasSum_prod_pow_mul_choose_mul_prod_pow {R : Type*} [CommSemiring R] [To
   rw [Nat.choose_eq_zero_of_lt (by simpa [Nat.lt_succ_iff] using hj)]
   simp
 
-/-- The coefficients `∏ j, (-1) ^ (n j - a j) * C(n j, a j)` of `∏ p, (z (c p) - 1)`, with
-`n j = #{p | c p = j}`, have norm at most `2 ^ k`: their absolute values are coefficients of
-`∏ p, (z (c p) + 1)`, which sum to `2 ^ k`. -/
+/-- The coefficients $`\prod_j (-1)^{n(j) - a(j)} \cdot C(n(j), a(j))` of $`\prod_p (z(c(p)) - 1)`,
+with $`n(j) = \#\{p \mid c(p) = j\}`, have norm at most $`2^k`: their absolute values are
+coefficients of $`\prod_p (z(c(p)) + 1)`, which sum to $`2^k`. -/
 theorem norm_prod_neg_one_pow_mul_choose_le {R : Type*} [NormedCommRing R] [NormOneClass R]
     {m k : ℕ} (c : Fin k → Fin m) (a : Fin m → ℕ) :
     ‖∏ j, (-1 : R) ^ (#{p | c p = j} - a j) * ((#{p | c p = j}).choose (a j) : R)‖ ≤ 2 ^ k := by
@@ -406,8 +428,8 @@ variable {𝕜 : Type*} [NormedField 𝕜] {ι : Type*} [Fintype ι]
 
 namespace FormalMultilinearSeries
 
-/-- The Taylor partial sum `p.partialSum T z` expanded in multi-index monomials of total degree
-less than `T`. -/
+/-- The Taylor partial sum {lean}`p.partialSum T z` expanded in multi-index monomials of total
+degree less than {lean}`T`. -/
 theorem partialSum_eq_sum_mvCoeff [DecidableEq ι]
     (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) (T : ℕ) (z : ι → 𝕜) :
     p.partialSum T z =
@@ -415,7 +437,7 @@ theorem partialSum_eq_sum_mvCoeff [DecidableEq ι]
   simp_rw [FormalMultilinearSeries.partialSum, p.apply_eq_sum_mvCoeff]
 
 /-- Pointwise multi-index norm bound on a homogeneous term:
-`‖p k (fun _ ↦ z)‖ ≤ ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * ∏ i, ‖z i‖ ^ α i`. -/
+{lean}`‖p k (fun _ ↦ z)‖ ≤ ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * ∏ i, ‖z i‖ ^ α i`. -/
 theorem norm_apply_le_sum_mvCoeff_mul_prod_pow [DecidableEq ι]
     (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) (k : ℕ) (z : ι → 𝕜) :
     ‖p k (fun _ ↦ z)‖ ≤ ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * ∏ i, ‖z i‖ ^ α i := by
@@ -424,8 +446,9 @@ theorem norm_apply_le_sum_mvCoeff_mul_prod_pow [DecidableEq ι]
   rw [norm_smul, norm_prod, mul_comm]
   simp_rw [norm_pow]
 
-/-- Pointwise multi-index norm bound on the partial sum of degree `< T`:
-`‖p.partialSum T z‖ ≤ ∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * ∏ i, ‖z i‖ ^ α i`. -/
+/-- Pointwise multi-index norm bound on the partial sum of degree $`< T`:
+{lean}`‖p.partialSum T z‖ ≤ ∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * ∏ i, ‖z i‖ ^ α i`.
+-/
 theorem norm_partialSum_le_sum_mvCoeff_mul_prod_pow [DecidableEq ι]
     (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) (T : ℕ) (z : ι → 𝕜) :
     ‖p.partialSum T z‖ ≤
@@ -433,8 +456,8 @@ theorem norm_partialSum_le_sum_mvCoeff_mul_prod_pow [DecidableEq ι]
   rw [FormalMultilinearSeries.partialSum]
   exact (norm_sum_le _ _).trans (sum_le_sum fun k _ ↦ p.norm_apply_le_sum_mvCoeff_mul_prod_pow k z)
 
-/-- On the closed polydisc `‖z‖ ≤ r`, the homogeneous term `p k (fun _ ↦ z)` has norm at most
-`∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
+/-- On the closed polydisc $`\|z\| \le r`, the homogeneous term {lean}`p k (fun _ ↦ z)` has norm at
+most {lean}`∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
 theorem norm_apply_le_sum_mvCoeff [DecidableEq ι]
     (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) (k : ℕ) {z : ι → 𝕜} {r : ℝ} (hz : ‖z‖ ≤ r) :
     ‖p k (fun _ ↦ z)‖ ≤ ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k := by
@@ -443,8 +466,8 @@ theorem norm_apply_le_sum_mvCoeff [DecidableEq ι]
   rw [← (mem_piAntidiag.1 hα).1]
   exact TauCeti.norm_prod_pow_smul_le hz α (p.mvCoeff α)
 
-/-- On a closed polydisc `‖z‖ ≤ r`, the partial sum of degree `< T` is bounded in norm by
-`∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
+/-- On a closed polydisc $`\|z\| \le r`, the partial sum of degree $`< T` is bounded in norm by
+{lean}`∑ k ∈ range T, ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ * r ^ k`. -/
 theorem norm_partialSum_le_sum_mvCoeff [DecidableEq ι] (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F)
     (T : ℕ) {r : ℝ} {z : ι → 𝕜} (hz : ‖z‖ ≤ r) :
     ‖p.partialSum T z‖ ≤
@@ -460,8 +483,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {ι : Type*} [Fintype ι]
 
 namespace FormalMultilinearSeries
 
-/-- The multi-index coefficient of `constFormalMultilinearSeries 𝕜 (ι → 𝕜) c` is `c` at `0` and `0`
-at every nonzero multi-index. -/
+/-- The multi-index coefficient of {lean}`constFormalMultilinearSeries 𝕜 (ι → 𝕜) c` is {lean}`c` at
+$`0` and $`0` at every nonzero multi-index. -/
 @[simp]
 theorem mvCoeff_constFormalMultilinearSeries (c : F) (α : ι → ℕ) :
     (constFormalMultilinearSeries 𝕜 (ι → 𝕜) c).mvCoeff α = if α = 0 then c else 0 := by
@@ -474,8 +497,8 @@ theorem mvCoeff_constFormalMultilinearSeries (c : F) (α : ι → ℕ) :
     rw [mvCoeff_eq_sum _ rfl]
     simp [constFormalMultilinearSeries_apply_of_ne_zero hsum]
 
-/-- The multi-index coefficients of total degree `k` have norms summing to at most
-`(card ι) ^ k * ‖p k‖`. -/
+/-- The multi-index coefficients of total degree {lean}`k` have norms summing to at most
+$`\operatorname{card}(\iota)^k \cdot \|p(k)\|`. -/
 theorem sum_norm_mvCoeff_le [DecidableEq ι] (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F)
     (k : ℕ) : ∑ α ∈ univ.piAntidiag k, ‖p.mvCoeff α‖ ≤ Fintype.card ι ^ k * ‖p k‖ := by
   have hcount (a : Fin k → ι) : (fun i ↦ Fintype.card {j // a j = i}) ∈ univ.piAntidiag k := by
@@ -492,9 +515,9 @@ theorem sum_norm_mvCoeff_le [DecidableEq ι] (p : FormalMultilinearSeries 𝕜 (
         rw [sum_fiberwise_of_maps_to (fun a _ ↦ hcount a)]
         simp
 
-/-- **Normal convergence of the multi-index coefficients**: if `0 ≤ ρ` and the operator-norm bounds
-`(card ι) ^ k * ‖p k‖ * ρ ^ k` are summable, then `‖p.mvCoeff α‖ * ρ ^ (∑ i, α i)` is summable
-over all multi-indices `α`. -/
+/-- *Normal convergence of the multi-index coefficients*: if $`0 \le \rho` and the operator-norm
+bounds $`\operatorname{card}(\iota)^k \cdot \|p(k)\| \cdot \rho^k` are summable, then
+{lean}`fun α ↦ ‖p.mvCoeff α‖ * ρ ^ (∑ i, α i)` is summable over all multi-indices $`\alpha`. -/
 theorem summable_norm_mvCoeff_mul_pow (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) {ρ : ℝ}
     (hρ : 0 ≤ ρ) (h : Summable fun k ↦ (Fintype.card ι : ℝ) ^ k * ‖p k‖ * ρ ^ k) :
     Summable fun α : ι → ℕ ↦ ‖p.mvCoeff α‖ * ρ ^ (∑ i, α i) := by
@@ -517,9 +540,10 @@ theorem summable_norm_mvCoeff_mul_pow (p : FormalMultilinearSeries 𝕜 (ι → 
   refine (sum_le_sum_of_subset_of_nonneg (fun α hα ↦ ?_) fun _ _ _ ↦ by positivity).trans (hdeg k)
   exact mem_piAntidiag.2 ⟨(mem_filter.1 hα).2, by simp⟩
 
-/-- **Absolute convergence of the multi-index series**: if the operator-norm bounds
-`(card ι) ^ k * ‖p k‖ * ‖z‖ ^ k` are summable, then the multi-index series
-`∑ α, (∏ i, z i ^ α i) • p.mvCoeff α` converges absolutely. -/
+/-- *Absolute convergence of the multi-index series*: if the operator-norm bounds
+$`\operatorname{card}(\iota)^k \cdot \|p(k)\| \cdot \|z\|^k` are summable, then the multi-index
+series $`\sum_\alpha \left(\prod_i z(i)^{\alpha(i)}\right) \cdot \operatorname{mvCoeff}(p, \alpha)`
+converges absolutely. -/
 theorem summable_norm_prod_pow_smul_mvCoeff (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F)
     {z : ι → 𝕜} (h : Summable fun k ↦ (Fintype.card ι : ℝ) ^ k * ‖p k‖ * ‖z‖ ^ k) :
     Summable fun α : ι → ℕ ↦ ‖(∏ i, z i ^ α i) • p.mvCoeff α‖ :=
@@ -527,8 +551,9 @@ theorem summable_norm_prod_pow_smul_mvCoeff (p : FormalMultilinearSeries 𝕜 (�
     (p.summable_norm_mvCoeff_mul_pow (norm_nonneg z) h) le_rfl
 
 omit [Fintype ι] in
-/-- The continuous `k`-multilinear map `(m₁, …, mₖ) ↦ (∏ j, mⱼ (g j)) • v` realizing one ordered
-monomial of degree `k`. -/
+/-- The continuous {lean}`k`-multilinear map
+$`(m_1, \ldots, m_k) \mapsto \left(\prod_j m_j(g(j))\right) \cdot v` realizing one ordered monomial
+of degree {lean}`k`. -/
 private noncomputable def monomialMultilinearMap {k : ℕ} (g : Fin k → ι) (v : F) :
     (ι → 𝕜) [×k]→L[𝕜] F :=
   (ContinuousMultilinearMap.mkPiRing 𝕜 (Fin k) v).compContinuousLinearMap
@@ -556,9 +581,9 @@ private theorem monomialMultilinearMap_basis [DecidableEq ι] {k : ℕ} (g a : F
     simp [hj.symm]
 
 open Classical in
-/-- Formal multilinear series realizing a prescribed family of multi-index coefficients `c` by
-picking one coordinate ordering per multi-index in each total degree `k`. Kept private because
-off-diagonal multilinear values depend on the chosen ordering; only `mvCoeff` and the diagonal
+/-- Formal multilinear series realizing a prescribed family of multi-index coefficients {lean}`c` by
+picking one coordinate ordering per multi-index in each total degree $`k`. Kept private because
+off-diagonal multilinear values depend on the chosen ordering; only {name}`mvCoeff` and the diagonal
 evaluation are canonical. -/
 private noncomputable def ofMvCoeff (c : (ι → ℕ) → F) :
     FormalMultilinearSeries 𝕜 (ι → 𝕜) F := fun k ↦
@@ -602,16 +627,16 @@ private theorem mvCoeff_ofMvCoeff (c : (ι → ℕ) → F) (β : ι → ℕ) :
   have hβ : β ∈ univ.piAntidiag k := mem_piAntidiag.2 ⟨hk_def.symm, by simp⟩
   simp [hβ]
 
-/-- Any family of multi-index coefficients `c : (ι → ℕ) → F` is realized by a formal multilinear
-series `p` with `p.mvCoeff = c` and degree-`k` operator norm bounded by
-`∑ α ∈ univ.piAntidiag k, ‖c α‖`. -/
+/-- Any family of multi-index coefficients $`c : (\iota \to \mathbb{N}) \to F` is realized by a
+formal multilinear series $`p` with $`\operatorname{mvCoeff}(p) = c` and degree-$`k` operator norm
+bounded by $`\sum_{\alpha \in \operatorname{piAntidiag}(\operatorname{univ}, k)} \|c(\alpha)\|`. -/
 theorem exists_mvCoeff_eq_and_norm_le [DecidableEq ι] (c : (ι → ℕ) → F) :
     ∃ p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F,
       (∀ α, p.mvCoeff α = c α) ∧ ∀ k, ‖p k‖ ≤ ∑ α ∈ univ.piAntidiag k, ‖c α‖ :=
   ⟨ofMvCoeff c, mvCoeff_ofMvCoeff c, fun k ↦ by convert norm_ofMvCoeff_le (𝕜 := 𝕜) c k⟩
 
 /-- Composing a formal multilinear series on the right with a continuous linear map preserves
-vanishing of all multi-index coefficients in any fixed total degree `k`. -/
+vanishing of all multi-index coefficients in any fixed total degree {lean}`k`. -/
 theorem mvCoeff_compContinuousLinearMap_eq_zero {κ : Type*} [Fintype κ]
     (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F) (A : (κ → 𝕜) →L[𝕜] (ι → 𝕜)) {k : ℕ}
     (h : ∀ α : ι → ℕ, ∑ i, α i = k → p.mvCoeff α = 0) :
@@ -630,11 +655,12 @@ namespace HasFPowerSeriesOnBall
 
 open FormalMultilinearSeries
 
-/-- **An analytic function is the sum of its multi-index series**: if `f` has the power series
-`p` on a ball about `x`, then `f (x + z)` is the sum of `(∏ i, z i ^ α i) • p.mvCoeff α` over all
-multi-indices `α`, for `z` in the ball at which the operator-norm bounds
-`(card ι) ^ k * ‖p k‖ * ‖z‖ ^ k` are summable. The sum is then absolutely convergent
-(`FormalMultilinearSeries.summable_norm_prod_pow_smul_mvCoeff`). -/
+/-- *An analytic function is the sum of its multi-index series*: if {lean}`f` has the power series
+{lean}`p` on a ball about {lean}`x`, then {lean}`f (x + z)` is the sum of
+{lean}`fun α ↦ (∏ i, z i ^ α i) • p.mvCoeff α` over all multi-indices $`\alpha`, for {lean}`z` in
+the ball at which the operator-norm bounds
+$`\operatorname{card}(\iota)^k \cdot \|p(k)\| \cdot \|z\|^k` are summable. The sum is then
+absolutely convergent ({name}`FormalMultilinearSeries.summable_norm_prod_pow_smul_mvCoeff`). -/
 theorem hasSum_mvCoeff {f : (ι → 𝕜) → F} {p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F}
     {x : ι → 𝕜} {r : ℝ≥0∞} (hf : HasFPowerSeriesOnBall f p x r) {z : ι → 𝕜}
     (hz : z ∈ Metric.eball (0 : ι → 𝕜) r)
@@ -654,8 +680,8 @@ namespace HasFPowerSeriesAt
 
 open FormalMultilinearSeries
 
-/-- **The identity theorem in coefficient form**: if `f` has the power series `p` at `x` and
-vanishes near `x`, then every multi-index coefficient of `p` is zero. -/
+/-- *The identity theorem in coefficient form*: if {lean}`f` has the power series {lean}`p` at
+{lean}`x` and vanishes near {lean}`x`, then every multi-index coefficient of {lean}`p` is zero. -/
 theorem mvCoeff_eq_zero_of_eventuallyEq_zero {f : (ι → 𝕜) → F}
     {p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F} {x : ι → 𝕜} (hf : HasFPowerSeriesAt f p x)
     (h0 : f =ᶠ[𝓝 x] 0) (α : ι → ℕ) : p.mvCoeff α = 0 := by
@@ -664,8 +690,9 @@ theorem mvCoeff_eq_zero_of_eventuallyEq_zero {f : (ι → 𝕜) → F}
   exact TauCeti.eq_zero_of_forall_sum_prod_pow_smul_eq_zero
     (fun z ↦ by rw [← apply_eq_sum_mvCoeff, h]) (mem_piAntidiag.2 ⟨rfl, by simp⟩)
 
-/-- Power series of two functions that agree near `x` have the same multi-index coefficients. In
-particular the multi-index coefficients of a power series of `f` at `x` depend only on `f`. -/
+/-- Power series of two functions that agree near {lean}`x` have the same multi-index coefficients.
+In particular the multi-index coefficients of a power series of {lean}`f` at {lean}`x` depend only
+on {lean}`f`. -/
 theorem mvCoeff_eq_of_eventuallyEq {f g : (ι → 𝕜) → F}
     {p q : FormalMultilinearSeries 𝕜 (ι → 𝕜) F} {x : ι → 𝕜} (hf : HasFPowerSeriesAt f p x)
     (hg : HasFPowerSeriesAt g q x) (hfg : f =ᶠ[𝓝 x] g) (α : ι → ℕ) :
@@ -680,10 +707,11 @@ namespace TauCeti
 
 open FormalMultilinearSeries
 
-/-- **Power series from a normally convergent multi-index expansion**: if `c` is normally summable
-at radius `r > 0` and `(∏ i, y i ^ α i) • c α` has sum `f (x + y)` on the open polydisc `‖y‖ < r`,
-then `f` has a formal multilinear power series on the ball of radius `r` about `x` whose
-multi-index coefficients are `c`. No completeness assumption on `F` is needed. -/
+/-- *Power series from a normally convergent multi-index expansion*: if {lean}`c` is normally
+summable at radius $`r > 0` and $`\left(\prod_i y(i)^{\alpha(i)}\right) \cdot c(\alpha)` has sum
+$`f(x + y)` on the open polydisc $`\|y\| < r`, then {lean}`f` has a formal multilinear power series
+on the ball of radius {lean}`r` about {lean}`x` whose multi-index coefficients are {lean}`c`. No
+completeness assumption on {lean}`F` is needed. -/
 theorem exists_hasFPowerSeriesOnBall_of_hasSum {f : (ι → 𝕜) → F} {x : ι → 𝕜}
     {c : (ι → ℕ) → F} {r : ℝ≥0} (hr : 0 < r)
     (hsum : Summable fun α : ι → ℕ ↦ ‖c α‖ * (r : ℝ) ^ (∑ i, α i))
@@ -720,7 +748,7 @@ theorem exists_hasFPowerSeriesOnBall_of_hasSum {f : (ι → 𝕜) → F} {x : ι
   simp_rw [hpc, ← sum_coe_sort (univ.piAntidiag k)]
   exact hasSum_fintype _
 
-/-- **A normally convergent multi-index series has a power series on the polydisc**, whose
+/-- *A normally convergent multi-index series has a power series on the polydisc*, whose
 multi-index coefficients are the given ones. -/
 theorem exists_hasFPowerSeriesOnBall_tsum [CompleteSpace F] (c : (ι → ℕ) → F) {r : ℝ≥0}
     (hr : 0 < r) (hsum : Summable fun α : ι → ℕ ↦ ‖c α‖ * (r : ℝ) ^ (∑ i, α i)) :
@@ -730,7 +758,7 @@ theorem exists_hasFPowerSeriesOnBall_tsum [CompleteSpace F] (c : (ι → ℕ) �
   refine exists_hasFPowerSeriesOnBall_of_hasSum hr hsum fun y hy ↦ ?_
   simpa only [zero_add] using (summable_norm_prod_pow_smul_of_le hsum hy.le).of_norm.hasSum
 
-/-- **Uniqueness of normally convergent multi-index series**: if a multi-index series converges
+/-- *Uniqueness of normally convergent multi-index series*: if a multi-index series converges
 normally on a polydisc of positive radius and vanishes near the origin (in particular if it
 vanishes on the polydisc), then all its coefficients are zero. -/
 theorem eq_zero_of_tsum_prod_pow_smul_eventuallyEq_zero [CompleteSpace F]
@@ -742,9 +770,9 @@ theorem eq_zero_of_tsum_prod_pow_smul_eventuallyEq_zero [CompleteSpace F]
   rw [← hpc α]
   exact hp.hasFPowerSeriesAt.mvCoeff_eq_zero_of_eventuallyEq_zero h0 α
 
-/-- **Identity theorem on a polydisc**: if `‖c α‖ * r ^ (∑ i, α i)` is summable for some `r > 0`
-and `∑' α, (∏ i, z i ^ α i) • c α = 0` for all `z` in the open polydisc `Metric.ball 0 r`, then
-every coefficient `c α` is zero. -/
+/-- *Identity theorem on a polydisc*: if {lean}`‖c α‖ * r ^ (∑ i, α i)` is summable for some
+$`r > 0` and $`\sum_\alpha \left(\prod_i z(i)^{\alpha(i)}\right) \cdot c(\alpha) = 0` for all $`z`
+in the open polydisc {lean}`Metric.ball 0 r`, then every coefficient {lean}`c α` is zero. -/
 theorem eq_zero_of_forall_mem_ball_tsum_prod_pow_smul_eq_zero [CompleteSpace F]
     {c : (ι → ℕ) → F} {r : ℝ≥0} (hr : 0 < r)
     (hsum : Summable fun α : ι → ℕ ↦ ‖c α‖ * (r : ℝ) ^ (∑ i, α i))
@@ -753,10 +781,11 @@ theorem eq_zero_of_forall_mem_ball_tsum_prod_pow_smul_eq_zero [CompleteSpace F]
   eq_zero_of_tsum_prod_pow_smul_eventuallyEq_zero hr hsum
     (eventually_of_mem (Metric.ball_mem_nhds 0 hr) h0) α
 
-/-- **Identity theorem on a polydisc, for two series**: if `‖c α‖ * r ^ (∑ i, α i)` and
-`‖d α‖ * r ^ (∑ i, α i)` are summable for some `r > 0` and the series
-`∑' α, (∏ i, z i ^ α i) • c α` and `∑' α, (∏ i, z i ^ α i) • d α` agree at every `z` in the open
-polydisc `Metric.ball 0 r`, then `c = d`. -/
+/-- *Identity theorem on a polydisc, for two series*: if {lean}`fun α ↦ ‖c α‖ * r ^ (∑ i, α i)` and
+{lean}`fun α ↦ ‖d α‖ * r ^ (∑ i, α i)` are summable for some $`r > 0` and the series
+$`\sum_\alpha \left(\prod_i z(i)^{\alpha(i)}\right) \cdot c(\alpha)` and
+$`\sum_\alpha \left(\prod_i z(i)^{\alpha(i)}\right) \cdot d(\alpha)` agree at every $`z` in the open
+polydisc {lean}`Metric.ball 0 r`, then $`c = d`. -/
 theorem eq_of_forall_mem_ball_tsum_prod_pow_smul_eq [CompleteSpace F]
     {c d : (ι → ℕ) → F} {r : ℝ≥0} (hr : 0 < r)
     (hc : Summable fun α : ι → ℕ ↦ ‖c α‖ * (r : ℝ) ^ (∑ i, α i))

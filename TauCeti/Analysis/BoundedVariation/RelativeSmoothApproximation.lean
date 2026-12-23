@@ -10,38 +10,44 @@ public import TauCeti.Analysis.BoundedVariation.RegularLevel
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative smooth approximation of sets in perimeter
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space with an additive Haar
-measure `μ`, and let `s` be null-measurable. This file proves that there are functions `u_j`
-smooth on `Ω` and levels `t_j ∈ (0, 1)`, regular for `u_j` on `Ω`, such that `{u_j > t_j}`
-converges to `s` in measure on `Ω` and `P({u_j > t_j}; Ω) → P(s; Ω)`, finite or infinite
-(`MeasureTheory.NullMeasurableSet.exists_contDiffOn_perimeter_approximation`). Neither `s` nor
-`Ω` is assumed to have finite volume, and `s` need not have finite perimeter in `Ω`.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space with an additive
+Haar measure $`\mu`, and let $`s` be null-measurable. This file proves that there are functions
+$`u_j` smooth on $`\Omega` and levels $`t_j \in (0, 1)`, regular for $`u_j` on $`\Omega`, such that
+$`\{u_j > t_j\}` converges to $`s` in measure on $`\Omega` and
+$`P(\{u_j > t_j\}; \Omega) \to P(s; \Omega)`, finite or infinite
+({forward}`MeasureTheory.NullMeasurableSet.exists_contDiffOn_perimeter_approximation`). Neither $`s`
+nor $`\Omega` is assumed to have finite volume, and $`s` need not have finite perimeter in
+$`\Omega`.
 
 The route applies the strict approximation on open sets
-(`MeasureTheory.LocallyIntegrableOn.exists_contDiffOn_strict_approximation`) to the indicator of
-`s`. For a function smooth on `Ω`, the coarea formula
-`TauCeti.totalVariationOn_eq_lintegral_perimeter` and the Morse–Sard theorem on `Ω`
-(`TauCeti.addHaar_image_criticalPoints_eq_zero`) give, in every interval `(a, b)`, a level regular
-on `Ω` whose superlevel set has perimeter in `Ω` at most the variation on `Ω` divided by `b - a`
-(`ContDiffOn.exists_mem_Ioo_surjective_fderiv_perimeter_le`). Thresholding at a level in
-`(δ, 1 - δ)` controls the volume error by the `L¹(Ω)` error divided by `δ`
-(`MeasureTheory.Measure.measure_symmDiff_setOf_lt_indicator_le`), and lower semicontinuity of the
-perimeter gives the reverse inequality. The whole-space form for sets of finite volume is
-`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`.
+({name}`MeasureTheory.LocallyIntegrableOn.exists_contDiffOn_strict_approximation`) to the indicator
+of $`s`. For a function smooth on $`\Omega`, the coarea formula
+{name}`TauCeti.totalVariationOn_eq_lintegral_perimeter` and the Morse–Sard theorem on $`\Omega`
+({name (scope := "TauCeti.Analysis.Calculus.Sard.OutermostStratum")}`TauCeti.addHaar_image_criticalPoints_eq_zero`)
+give, in every interval $`(a, b)`, a level regular on $`\Omega` whose superlevel set has perimeter
+in $`\Omega` at most the variation on $`\Omega` divided by $`b - a`
+({name}`ContDiffOn.exists_mem_Ioo_surjective_fderiv_perimeter_le`). Thresholding at a level in
+$`(\delta, 1 - \delta)` controls the volume error by the $`L^1(\Omega)` error divided by $`\delta`
+({name}`MeasureTheory.Measure.measure_symmDiff_setOf_lt_indicator_le`), and lower semicontinuity of
+the perimeter gives the reverse inequality. The whole-space form for sets of finite volume is
+{name (scope := "TauCeti.Analysis.BoundedVariation.SmoothApproximation")}`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`.
 
 ## Main results
 
-* `MeasureTheory.NullMeasurableSet.exists_contDiffOn_perimeter_approximation`: relative smooth
-  approximation of a set in measure and in perimeter on `Ω`.
+* {forward}`MeasureTheory.NullMeasurableSet.exists_contDiffOn_perimeter_approximation`: relative
+  smooth approximation of a set in measure and in perimeter on $`\Omega`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 13 (§13.2).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.2.2.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 13 (§13.2).
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.2.2.
 -/
 
 public section
@@ -55,8 +61,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- Lower semicontinuity for superlevel sets of functions continuous on `Ω`: if they converge to
-`s` in measure on `Ω`, then `P(s; Ω)` is at most the lower limit of their perimeters in `Ω`. -/
+/-- Lower semicontinuity for superlevel sets of functions continuous on {lean}`Ω`: if they converge
+to {lean}`s` in measure on {lean}`Ω`, then $`P(s; \Omega)` is at most the lower limit of their
+perimeters in {lean}`Ω`. -/
 private theorem perimeter_le_liminf_setOf_lt {w : ℕ → E → ℝ} {t : ℕ → ℝ}
     (hw : ∀ k, ContinuousOn (w k) Ω) (hs : NullMeasurableSet s μ)
     (hvol : Tendsto (fun k ↦ μ (({x | t k < w k x} ∆ s) ∩ Ω)) atTop (𝓝 0)) :
@@ -76,8 +83,9 @@ private theorem perimeter_le_liminf_setOf_lt {w : ℕ → E → ℝ} {t : ℕ �
     simpa [mem_symmDiff, hxΩ] using hx
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- Thresholding a function continuous on `Ω` at a level in `[δ, 1 - δ]` approximates `s` in
-measure on `Ω` within its `L¹(Ω)` distance from the indicator divided by `δ`. -/
+/-- Thresholding a function continuous on {lean}`Ω` at a level in $`[\delta, 1 - \delta]`
+approximates {lean}`s` in measure on {lean}`Ω` within its $`L^1(\Omega)` distance from the indicator
+divided by {lean}`δ`. -/
 private theorem measure_symmDiff_inter_le {w : E → ℝ} (hw : ContinuousOn w Ω)
     (hs : NullMeasurableSet s μ) {δ ε t : ℝ} (hδ : 0 < δ) (hε : 0 < ε) (ht : t ∈ Ioo δ (1 - δ))
     (hL : ∫⁻ x in Ω, ‖w x - s.indicator 1 x‖ₑ ∂μ < ENNReal.ofReal (ε * δ)) :
@@ -90,10 +98,11 @@ private theorem measure_symmDiff_inter_le {w : E → ℝ} (hw : ContinuousOn w �
     ← ENNReal.ofReal_mul hε.le]
   exact hL.le
 
-/-- **Relative smooth approximation in perimeter.** For a null-measurable set `s` and an open set
-`Ω`, there are functions `u n` smooth on `Ω` and levels `t n ∈ (0, 1)`, regular for `u n` on `Ω`,
-such that the superlevel sets `{u n > t n}` converge to `s` in measure on `Ω` and their perimeters
-in `Ω` converge to `P(s; Ω)`, finite or infinite. Neither `s` nor `Ω` needs finite volume. -/
+/-- *Relative smooth approximation in perimeter.* For a null-measurable set {lean}`s` and an open
+set {lean}`Ω`, there are functions $`u(n)` smooth on {lean}`Ω` and levels $`t n \in (0, 1)`, regular
+for $`u(n)` on {lean}`Ω`, such that the superlevel sets $`\{u(n) > t(n)\}` converge to {lean}`s` in
+measure on {lean}`Ω` and their perimeters in {lean}`Ω` converge to $`P(s; \Omega)`, finite or
+infinite. Neither {lean}`s` nor {lean}`Ω` needs finite volume. -/
 theorem _root_.MeasureTheory.NullMeasurableSet.exists_contDiffOn_perimeter_approximation
     (hs : NullMeasurableSet s μ) (Ω : Opens E) :
     ∃ (u : ℕ → E → ℝ) (t : ℕ → ℝ),

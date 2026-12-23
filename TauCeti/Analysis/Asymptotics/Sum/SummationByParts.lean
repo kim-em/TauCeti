@@ -12,57 +12,64 @@ import TauCeti.Algebra.Field.GeomSum
 import TauCeti.Analysis.Asymptotics.Sum.Rpow
 import TauCeti.Topology.Instances.RealVectorSpace
 import TauCeti.Analysis.SpecialFunctions.Pow.ForwardDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotics of oscillatory and geometric power sums via summation by parts
 
 Summation by parts converts oscillatory or alternating partial sums
-`∑_{j=1}^{n-1} j^α • z^j` with `z ≠ 1` and `‖z‖ ≤ 1` into boundary terms of order `n^α` and `1`
-plus a remainder weighted by the forward differences `j^α - (j + 1)^α`. Whereas the triangle
-inequality (`TauCeti.norm_sum_Ico_rpow_smul_le`, paired with the uncancelled partial-sum regimes in
-`TauCeti.Analysis.Asymptotics.Sum.Rpow`) only yields `O(1)` (`α < -1`), `O(log n)` (`α = -1`), or
-`O(n^{α+1})` (`α > -1`), expanding `j^α - (j + 1)^α = -α j^{α-1} + O(α (α - 1) j^{α-2})` gains a
-full power of `n` for `α ≥ 0` (improving `O(n^{α+1})` to `O(n^α)`) and makes the partial sums
-`O(1)` across `-1 ≤ α ≤ 0` (eliminating growth on `-1 < α ≤ 0` and the `log n` divergence at
-`α = -1`):
+$`\sum_{j=1}^{n-1} j^{\alpha} \cdot z^j` with $`z \ne 1` and $`\|z\| \le 1` into boundary terms of
+order $`n^{\alpha}` and $`1` plus a remainder weighted by the forward differences
+$`j^{\alpha} - (j + 1)^{\alpha}`. Whereas the triangle inequality
+({forward}`TauCeti.norm_sum_Ico_rpow_smul_le`, paired with the uncancelled partial-sum regimes in
+{module}`TauCeti.Analysis.Asymptotics.Sum.Rpow`) only yields $`O(1)` ($`\alpha < -1`), $`O(\log n)`
+($`\alpha = -1`), or $`O(n^{\alpha+1})` ($`\alpha > -1`), expanding
+$`j^{\alpha} - (j + 1)^{\alpha} = -\alpha j^{\alpha-1} + O(\alpha (\alpha - 1) j^{\alpha-2})` gains
+a full power of $`n` for $`\alpha \ge 0` (improving $`O(n^{\alpha+1})` to $`O(n^{\alpha})`) and
+makes the partial sums $`O(1)` across $`-1 \le \alpha \le 0` (eliminating growth on
+$`-1 < \alpha \le 0` and the $`\log n` divergence at $`\alpha = -1`):
 
-1. **Exact summation by parts for oscillatory real-power sums.** Specializing
-   `TauCeti.sum_Ico_smul_pow_eq` to `z = e^{iβ} ≠ 1` and `1 ≤ n` gives
-   `∑_{j=1}^{n-1} e^{ijβ} j^α = (e^{iβ} / (e^{iβ} - 1)) *
-     (e^{i(n-1)β} n^α - 1 + ∑_{j=1}^{n-1} e^{ijβ} (j^α - (j + 1)^α))`.
-2. **Asymptotic reduction, uniform order bound, and leading-term approximation.** In any real
-   normed division ring `𝕜` (covering real alternating sums `z = -1`, complex oscillatory sums
-   `z = e^{iβ}`, and unit quaternions), for every `z ≠ 1` with `‖z‖ ≤ 1` and every real `α`,
-   writing `S_z(α, n) := ∑_{j=1}^{n-1} j^α • z^j`:
+1. *Exact summation by parts for oscillatory real-power sums.* Specializing
+   {name}`TauCeti.sum_Ico_smul_pow_eq` to $`z = e^{i\beta} \ne 1` and $`1 \le n` gives
+   $`\sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha} = (e^{i\beta} / (e^{i\beta} - 1)) \cdot (e^{i(n-1)\beta} n^{\alpha} - 1 + \sum_{j=1}^{n-1} e^{ij\beta} (j^{\alpha} - (j + 1)^{\alpha}))`.
+2. *Asymptotic reduction, uniform order bound, and leading-term approximation.* In any real normed
+   division ring $`\mathbb{k}` (covering real alternating sums $`z = -1`, complex oscillatory sums
+   $`z = e^{i\beta}`, and unit quaternions), for every $`z \ne 1` with $`\|z\| \le 1` and every real
+   $`\alpha`, writing $`S_z(\alpha, n) := \sum_{j=1}^{n-1} j^{\alpha} \cdot z^j`:
    * one-step reduction:
-     `S_z(α, n) = n^α • (z^n / (z - 1)) - (z / (z - 1)) * (α • S_z(α - 1, n)) + O(n^{α-1} + 1)`;
-   * uniform order improvement: `S_z(α, n) = O(n^α + 1)`;
+     $`S_z(\alpha, n) = n^{\alpha} \cdot (z^n / (z - 1)) - (z / (z - 1)) \cdot (\alpha \cdot S_z(\alpha - 1, n)) + O(n^{\alpha-1} + 1)`;
+   * uniform order improvement: $`S_z(\alpha, n) = O(n^{\alpha} + 1)`;
    * resubstituted leading-term approximation:
-     `S_z(α, n) = n^α • (z^n / (z - 1)) + O(n^{α-1} + 1)`, specializing to `O(n^{α-1})` when
-     `1 ≤ α` and `O(1)` when `α ≤ 1`.
+     $`S_z(\alpha, n) = n^{\alpha} \cdot (z^n / (z - 1)) + O(n^{\alpha-1} + 1)`, specializing to
+     $`O(n^{\alpha-1})` when $`1 \le \alpha` and $`O(1)` when $`\alpha \le 1`.
 
-Specializing `𝕜 = ℂ` and `z = e^{iβ}` with `e^{iβ} ≠ 1` (so `‖z‖ = 1` holds automatically) yields
-the oscillatory approximation
-`∑_{j=1}^{n-1} e^{ijβ} j^α = e^{inβ} / (e^{iβ} - 1) * n^α + O(n^{α-1} + 1)`.
+Specializing $`\mathbb{k} = \mathbb{C}` and $`z = e^{i\beta}` with $`e^{i\beta} \ne 1` (so
+$`\|z\| = 1` holds automatically) yields the oscillatory approximation
+$`\sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha} = e^{in\beta} / (e^{i\beta} - 1) \cdot n^{\alpha} + O(n^{\alpha-1} + 1)`.
 
 ## Main results
 
-* `TauCeti.norm_sum_Ico_rpow_smul_le` and `TauCeti.norm_sum_Ico_cexp_mul_rpow_le`: triangle
-  inequality bounds for bounded-norm and oscillatory weights.
-* `TauCeti.sum_Ico_cexp_mul_rpow_eq`: exact summation by parts for oscillatory real-power sums.
-* `TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub_sub`, `TauCeti.isBigO_sum_Ico_rpow_smul_pow`,
-  `TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub`,
-  `TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub_of_one_le`, and
-  `TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub_one_of_le_one`: general normed-division-ring
+* {forward}`TauCeti.norm_sum_Ico_rpow_smul_le` and {forward}`TauCeti.norm_sum_Ico_cexp_mul_rpow_le`:
+  triangle inequality bounds for bounded-norm and oscillatory weights.
+* {forward}`TauCeti.sum_Ico_cexp_mul_rpow_eq`: exact summation by parts for oscillatory real-power
+  sums.
+* {forward}`TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub_sub`,
+  {forward}`TauCeti.isBigO_sum_Ico_rpow_smul_pow`,
+  {forward}`TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub`,
+  {forward}`TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub_of_one_le`, and
+  {forward}`TauCeti.isBigO_sum_Ico_rpow_smul_pow_sub_one_of_le_one`: general normed-division-ring
   asymptotics.
-* `TauCeti.isBigO_sum_Ico_cexp_mul_rpow_sub_sub`, `TauCeti.isBigO_sum_Ico_cexp_mul_rpow`, and
-  `TauCeti.isBigO_sum_Ico_cexp_mul_rpow_sub`: complex oscillatory specializations.
+* {forward}`TauCeti.isBigO_sum_Ico_cexp_mul_rpow_sub_sub`,
+  {forward}`TauCeti.isBigO_sum_Ico_cexp_mul_rpow`, and
+  {forward}`TauCeti.isBigO_sum_Ico_cexp_mul_rpow_sub`: complex oscillatory specializations.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.10(ii), formulas 2.10.9, 2.10.12,
+* NIST _Digital Library of Mathematical Functions_, §2.10(ii), formulas 2.10.9, 2.10.12,
   2.10.14, and 2.10.16–2.10.18.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §4.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §4.
 -/
 
 public section
@@ -73,8 +80,9 @@ namespace TauCeti
 
 /-! ### Triangle-inequality bounds and exact summation by parts -/
 
-/-- **Triangle-inequality bound for bounded-norm vector weights (DLMF 2.10.12, general form).**
-Whenever `‖u j‖ ≤ 1` for `1 ≤ j < n`, `‖∑_{j=1}^{n-1} j^α • u j‖ ≤ ∑_{j=1}^{n-1} j^α`. -/
+/-- *Triangle-inequality bound for bounded-norm vector weights (DLMF 2.10.12, general form).*
+Whenever $`\|u j\| \le 1` for $`1 \le j < n`,
+$`\|\sum_{j=1}^{n-1} j^{\alpha} \cdot u j\| \le \sum_{j=1}^{n-1} j^{\alpha}`. -/
 theorem norm_sum_Ico_rpow_smul_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     (α : ℝ) {u : ℕ → E} {n : ℕ} (hu : ∀ j ∈ Ico 1 n, ‖u j‖ ≤ 1) :
     ‖∑ j ∈ Ico 1 n, (j : ℝ) ^ α • u j‖ ≤ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α :=
@@ -82,8 +90,9 @@ theorem norm_sum_Ico_rpow_smul_le {E : Type*} [SeminormedAddCommGroup E] [Normed
     rw [norm_smul, Real.norm_of_nonneg (by positivity)]
     exact mul_le_of_le_one_right (by positivity) (hu j hj)
 
-/-- **Triangle-inequality bound for oscillatory power sums (DLMF 2.10.12).** For all real `α`, `β`
-and natural `n`, `‖∑_{j=1}^{n-1} e^{ijβ} j^α‖ ≤ ∑_{j=1}^{n-1} j^α`. -/
+/-- *Triangle-inequality bound for oscillatory power sums (DLMF 2.10.12).* For all real {lean}`α`,
+{lean}`β` and natural {lean}`n`,
+$`\left\|\sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha}\right\| \le \sum_{j=1}^{n-1} j^{\alpha}`. -/
 theorem norm_sum_Ico_cexp_mul_rpow_le (α β : ℝ) (n : ℕ) :
     ‖∑ j ∈ Ico 1 n, Complex.exp (j * β * Complex.I) * ↑((j : ℝ) ^ α)‖ ≤
       ∑ j ∈ Ico 1 n, (j : ℝ) ^ α := by
@@ -95,10 +104,10 @@ theorem norm_sum_Ico_cexp_mul_rpow_le (α β : ℝ) (n : ℕ) :
     have : (j : ℂ) * (β : ℂ) * Complex.I = ((j * β : ℝ) : ℂ) * Complex.I := by push_cast; rfl
     rw [this, Complex.norm_exp_ofReal_mul_I]
 
-/-- **Exact summation by parts for oscillatory real-power sums (DLMF 2.10.14).** For `e^{iβ} ≠ 1`
-and `1 ≤ n`,
-`∑_{j=1}^{n-1} e^{ijβ} j^α = (e^{iβ} / (e^{iβ} - 1)) *
-  (e^{i(n-1)β} n^α - 1 + ∑_{j=1}^{n-1} e^{ijβ} (j^α - (j + 1)^α))`. -/
+/-- *Exact summation by parts for oscillatory real-power sums (DLMF 2.10.14).* For
+$`e^{i\beta} \ne 1` and $`1 \le n`,
+$`\sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha} = (e^{i\beta} / (e^{i\beta} - 1)) \cdot (e^{i(n-1)\beta} n^{\alpha} - 1 + \sum_{j=1}^{n-1} e^{ij\beta} (j^{\alpha} - (j + 1)^{\alpha}))`.
+-/
 theorem sum_Ico_cexp_mul_rpow_eq (α : ℝ) {β : ℝ} (hβ : Complex.exp (β * Complex.I) ≠ 1)
     {n : ℕ} (hn : 1 ≤ n) :
     ∑ j ∈ Ico 1 n, Complex.exp (j * β * Complex.I) * ↑((j : ℝ) ^ α) =
@@ -132,7 +141,7 @@ theorem sum_Ico_cexp_mul_rpow_eq (α : ℝ) {β : ℝ} (hβ : Complex.exp (β * 
 /-! ### Asymptotics of power-weighted geometric and oscillatory sums -/
 
 /-- Remainder sum bound for one summation-by-parts step: the sum of second-order forward-difference
-errors against `z ^ (j + 1) / (z - 1)` is `O(n ^ (α - 1) + 1)` for all real `α`. -/
+errors against $`z^{j + 1} / (z - 1)` is $`O(n^{\alpha - 1} + 1)` for all real {lean}`α`. -/
 private theorem isBigO_sum_Ico_forwardDiff_err_smul {𝕜 : Type*} [NormedDivisionRing 𝕜]
     [NormedSpace ℝ 𝕜] (α : ℝ) {z : 𝕜} (hzn : ‖z‖ ≤ 1) :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n,
@@ -169,10 +178,10 @@ private theorem isBigO_sum_Ico_forwardDiff_err_smul {𝕜 : Type*} [NormedDivisi
     have hexp : α - 2 + 1 = α - 1 := by ring
     simpa only [hexp] using hle.trans hsum
 
-/-- **One-step summation-by-parts asymptotic reduction (DLMF 2.10.16, general form).** In any real
-normed division ring `𝕜`, for `z ≠ 1` with `‖z‖ ≤ 1` and every real `α`,
-`(∑_{j=1}^{n-1} j^α • z^j) - (n^α • (z^n / (z - 1))
-  - (z / (z - 1)) * (α • ∑_{j=1}^{n-1} j^{α-1} • z^j)) = O(n^{α-1} + 1)`. -/
+/-- *One-step summation-by-parts asymptotic reduction (DLMF 2.10.16, general form).* In any real
+normed division ring {lean}`𝕜`, for $`z \ne 1` with $`\|z\| \le 1` and every real {lean}`α`,
+$`\left(\sum_{j=1}^{n-1} j^{\alpha} \cdot z^j\right) - \left(n^{\alpha} \cdot (z^n / (z - 1)) - (z / (z - 1)) \cdot \left(\alpha \cdot \sum_{j=1}^{n-1} j^{\alpha-1} \cdot z^j\right)\right) = O(n^{\alpha-1} + 1)`.
+-/
 theorem isBigO_sum_Ico_rpow_smul_pow_sub_sub {𝕜 : Type*} [NormedDivisionRing 𝕜]
     [NormedSpace ℝ 𝕜] (α : ℝ) {z : 𝕜} (hz : z ≠ 1) (hzn : ‖z‖ ≤ 1) :
     (fun n : ℕ ↦ (∑ j ∈ Ico 1 n, (j : ℝ) ^ α • z ^ j) -
@@ -208,9 +217,9 @@ theorem isBigO_sum_Ico_rpow_smul_pow_sub_sub {𝕜 : Type*} [NormedDivisionRing 
   rw [hsplit]
   abel
 
-/-- **Uniform order bound for power-weighted geometric sums (DLMF 2.10.17, general form).**
-In any real normed division ring `𝕜`, for `z ≠ 1` with `‖z‖ ≤ 1` and every real `α`,
-`∑_{j=1}^{n-1} j^α • z^j = O(n^α + 1)` as `n → ∞`. -/
+/-- *Uniform order bound for power-weighted geometric sums (DLMF 2.10.17, general form).* In any
+real normed division ring {lean}`𝕜`, for $`z \ne 1` with $`\|z\| \le 1` and every real {lean}`α`,
+$`\sum_{j=1}^{n-1} j^{\alpha} \cdot z^j = O(n^{\alpha} + 1)` as $`n \to \infty`. -/
 theorem isBigO_sum_Ico_rpow_smul_pow {𝕜 : Type*} [NormedDivisionRing 𝕜] [NormedSpace ℝ 𝕜]
     (α : ℝ) {z : 𝕜} (hz : z ≠ 1) (hzn : ‖z‖ ≤ 1) :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α • z ^ j) =O[atTop]
@@ -262,9 +271,11 @@ theorem isBigO_sum_Ico_rpow_smul_pow {𝕜 : Type*} [NormedDivisionRing 𝕜] [N
       simp only [Pi.smul_apply]
       abel
 
-/-- **Leading-term asymptotic approximation via summation by parts (DLMF 2.10.18, general form).**
-In any real normed division ring `𝕜`, for `z ≠ 1` with `‖z‖ ≤ 1` and every real `α`,
-`∑_{j=1}^{n-1} j^α • z^j - n^α • (z^n / (z - 1)) = O(n^{α-1} + 1)` as `n → ∞`. -/
+/-- *Leading-term asymptotic approximation via summation by parts (DLMF 2.10.18, general form).* In
+any real normed division ring {lean}`𝕜`, for $`z \ne 1` with $`\|z\| \le 1` and every real
+{lean}`α`,
+$`\sum_{j=1}^{n-1} j^{\alpha} \cdot z^j - n^{\alpha} \cdot (z^n / (z - 1)) = O(n^{\alpha-1} + 1)` as
+$`n \to \infty`. -/
 theorem isBigO_sum_Ico_rpow_smul_pow_sub {𝕜 : Type*} [NormedDivisionRing 𝕜] [NormedSpace ℝ 𝕜]
     (α : ℝ) {z : 𝕜} (hz : z ≠ 1) (hzn : ‖z‖ ≤ 1) :
     (fun n : ℕ ↦ (∑ j ∈ Ico 1 n, (j : ℝ) ^ α • z ^ j) -
@@ -277,8 +288,8 @@ theorem isBigO_sum_Ico_rpow_smul_pow_sub {𝕜 : Type*} [NormedDivisionRing 𝕜
     simp only [Pi.smul_apply]
     abel
 
-/-- For `1 ≤ α`, `z ≠ 1`, and `‖z‖ ≤ 1`, the remainder in summation by parts is purely
-`O(n^{α-1})`. -/
+/-- For $`1 \le \alpha`, $`z \ne 1`, and $`\|z\| \le 1`, the remainder in summation by parts is
+purely $`O(n^{\alpha-1})`. -/
 theorem isBigO_sum_Ico_rpow_smul_pow_sub_of_one_le {𝕜 : Type*} [NormedDivisionRing 𝕜]
     [NormedSpace ℝ 𝕜] {α : ℝ} (hα : 1 ≤ α) {z : 𝕜} (hz : z ≠ 1) (hzn : ‖z‖ ≤ 1) :
     (fun n : ℕ ↦ (∑ j ∈ Ico 1 n, (j : ℝ) ^ α • z ^ j) -
@@ -291,7 +302,8 @@ theorem isBigO_sum_Ico_rpow_smul_pow_sub_of_one_le {𝕜 : Type*} [NormedDivisio
   rw [Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity)]
   linarith
 
-/-- For `α ≤ 1`, `z ≠ 1`, and `‖z‖ ≤ 1`, the remainder in summation by parts is `O(1)`. -/
+/-- For $`\alpha \le 1`, $`z \ne 1`, and $`\|z\| \le 1`, the remainder in summation by parts is
+$`O(1)`. -/
 theorem isBigO_sum_Ico_rpow_smul_pow_sub_one_of_le_one {𝕜 : Type*} [NormedDivisionRing 𝕜]
     [NormedSpace ℝ 𝕜] {α : ℝ} (hα : α ≤ 1) {z : 𝕜} (hz : z ≠ 1) (hzn : ‖z‖ ≤ 1) :
     (fun n : ℕ ↦ (∑ j ∈ Ico 1 n, (j : ℝ) ^ α • z ^ j) -
@@ -304,16 +316,17 @@ theorem isBigO_sum_Ico_rpow_smul_pow_sub_one_of_le_one {𝕜 : Type*} [NormedDiv
   rw [Real.norm_of_nonneg (by positivity), norm_one]
   linarith
 
-/-- Rewriting helper identifying `e^{ijβ} j^α` with `(j : ℝ) ^ α • (e^{iβ}) ^ j`. -/
+/-- Rewriting helper identifying $`e^{ij\beta} j^{\alpha}` with the real scalar
+multiple $`(j : \mathbb{R})^{\alpha} \bullet (e^{i\beta})^{j}`. -/
 private theorem cexp_mul_rpow_eq_smul_pow (α β : ℝ) (j : ℕ) :
     Complex.exp (j * β * Complex.I) * ↑((j : ℝ) ^ α) =
       (j : ℝ) ^ α • Complex.exp (β * Complex.I) ^ j := by
   rw [Complex.real_smul, mul_comm, ← Complex.exp_natCast_mul, mul_assoc]
 
-/-- **One-step summation-by-parts reduction for oscillatory power sums (DLMF 2.10.16).** For all
-real `α`, `β` with `e^{iβ} ≠ 1`,
-`∑_{j=1}^{n-1} e^{ijβ} j^α - (e^{inβ} / (e^{iβ} - 1) * n^α
-  - α * (e^{iβ} / (e^{iβ} - 1)) * ∑_{j=1}^{n-1} e^{ijβ} j^{α-1}) = O(n^{α-1} + 1)`. -/
+/-- *One-step summation-by-parts reduction for oscillatory power sums (DLMF 2.10.16).* For all real
+{lean}`α`, {lean}`β` with $`e^{i\beta} \ne 1`,
+$`\sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha} - \left(e^{in\beta} / (e^{i\beta} - 1) \cdot n^{\alpha} - \alpha \cdot (e^{i\beta} / (e^{i\beta} - 1)) \cdot \sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha-1}\right) = O(n^{\alpha-1} + 1)`.
+-/
 theorem isBigO_sum_Ico_cexp_mul_rpow_sub_sub (α : ℝ) {β : ℝ}
     (hβ : Complex.exp (β * Complex.I) ≠ 1) :
     (fun n : ℕ ↦ (∑ j ∈ Ico 1 n, Complex.exp (j * β * Complex.I) * ↑((j : ℝ) ^ α)) -
@@ -330,8 +343,9 @@ theorem isBigO_sum_Ico_cexp_mul_rpow_sub_sub (α : ℝ) {β : ℝ}
   rw [hpow]
   ring
 
-/-- **Uniform order bound for oscillatory power sums (DLMF 2.10.17).** For all real `α`, `β` with
-`e^{iβ} ≠ 1`, `∑_{j=1}^{n-1} e^{ijβ} j^α = O(n^α + 1)` as `n → ∞`. -/
+/-- *Uniform order bound for oscillatory power sums (DLMF 2.10.17).* For all real {lean}`α`,
+{lean}`β` with $`e^{i\beta} \ne 1`, $`\sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha} = O(n^{\alpha} + 1)`
+as $`n \to \infty`. -/
 theorem isBigO_sum_Ico_cexp_mul_rpow (α : ℝ) {β : ℝ}
     (hβ : Complex.exp (β * Complex.I) ≠ 1) :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, Complex.exp (j * β * Complex.I) * ↑((j : ℝ) ^ α)) =O[atTop]
@@ -341,9 +355,10 @@ theorem isBigO_sum_Ico_cexp_mul_rpow (α : ℝ) {β : ℝ}
   refine (isBigO_sum_Ico_rpow_smul_pow α hβ hzn).congr_left fun n ↦ ?_
   simp_rw [cexp_mul_rpow_eq_smul_pow]
 
-/-- **Asymptotic approximation of oscillatory power sums (DLMF 2.10.18).** For all real `α`, `β`
-with `e^{iβ} ≠ 1`,
-`∑_{j=1}^{n-1} e^{ijβ} j^α - e^{inβ} / (e^{iβ} - 1) * n^α = O(n^{α-1} + 1)` as `n → ∞`. -/
+/-- *Asymptotic approximation of oscillatory power sums (DLMF 2.10.18).* For all real {lean}`α`,
+{lean}`β` with $`e^{i\beta} \ne 1`,
+$`\sum_{j=1}^{n-1} e^{ij\beta} j^{\alpha} - e^{in\beta} / (e^{i\beta} - 1) \cdot n^{\alpha} = O(n^{\alpha-1} + 1)`
+as $`n \to \infty`. -/
 theorem isBigO_sum_Ico_cexp_mul_rpow_sub (α : ℝ) {β : ℝ}
     (hβ : Complex.exp (β * Complex.I) ≠ 1) :
     (fun n : ℕ ↦ (∑ j ∈ Ico 1 n, Complex.exp (j * β * Complex.I) * ↑((j : ℝ) ^ α)) -

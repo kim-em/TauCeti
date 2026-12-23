@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Covariant
 public import TauCeti.Analysis.CStarAlgebra.Representation.Compression
 import Mathlib.Algebra.FreeAlgebra
 
+set_option doc.verso true
+
 /-!
 # Twisted covariant subpairs and the size of their Hilbert spaces
 
@@ -47,9 +49,9 @@ twisted covariant pairs.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the reduction of the universal
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the reduction of the universal
   norm to a set of cyclic representations of bounded size, in the untwisted case, whose
   construction in `TauCeti.Analysis.CStarAlgebra.Action.Covariant.Subrepresentation` this file
   adapts.
@@ -76,7 +78,7 @@ variable (hπ : ∀ a, Set.MapsTo (P.pi a) (Set.range V) (Set.range V))
 include hπ hU in
 /-- A range invariant under the coefficient representation and the unitaries of a twisted covariant
 pair is invariant under the adjoints of the unitaries, since
-`U_s* = π'(ω(s⁻¹, s)*) U_{s⁻¹}`. -/
+$`U_s^* = \pi'(\omega(s^{-1}, s)^*) U_{s^{-1}}`. -/
 private theorem mapsTo_star_unitaryMap (s : G) :
     Set.MapsTo ⇑(star (P.unitaryMap s : H →L[ℂ] H)) (Set.range V) (Set.range V) := by
   have h := P.star_unitaryMap_inv s⁻¹
@@ -84,7 +86,7 @@ private theorem mapsTo_star_unitaryMap (s : G) :
   rw [h, ContinuousLinearMap.mul_def, ContinuousLinearMap.coe_comp]
   exact (NonUnitalStarAlgHom.mapsTo_multiplierExtension_range hπ P.nondegenerate _).comp (hU s⁻¹)
 
-/-- The compression `V† U_s V` of the unitaries of a twisted covariant pair to an invariant
+/-- The compression $`V^\dagger U_s V` of the unitaries of a twisted covariant pair to an invariant
 range. -/
 private def restrictUnitary (s : G) : unitary (K →L[ℂ] K) :=
   ⟨(P.unitaryMap s : H →L[ℂ] H).compression V.toContinuousLinearMap,
@@ -96,8 +98,8 @@ private theorem coe_restrictUnitary (s : G) :
       (P.unitaryMap s : H →L[ℂ] H).compression V.toContinuousLinearMap :=
   (rfl)
 
-/-- The twisted covariant pair on `K` obtained by compressing `(π, U)` along a linear isometry
-`V : K → H` whose range is invariant under every `π(a)` and every `U_s`. -/
+/-- The twisted covariant pair on {lean}`K` obtained by compressing $`(\pi, U)` along a linear
+isometry $`V : K \to H` whose range is invariant under every $`\pi(a)` and every $`U_s`. -/
 def restrict : CentralCovariantPair K α ω where
   pi := P.pi.compression V hπ
   nondegenerate := NonUnitalStarAlgHom.isNondegenerate_compression hπ P.nondegenerate
@@ -154,8 +156,8 @@ theorem restrict_integratedOperator_apply [MeasurableSpace G] [OpensMeasurableSp
 universe u v w
 
 /-- Every vector of a twisted covariant pair lies in the range of a linear isometry from a Hilbert
-space in the universe `max u v` whose range is invariant under the pair, where `G : Type u` and
-`A : Type v`. -/
+space in the universe $`\max(u, v)` whose range is invariant under the pair, where
+{lean}`G : Type u` and {lean}`A : Type v`. -/
 theorem exists_isometry_mapsTo_mem_range {G : Type u} {A : Type v} {H : Type w} [Group G]
     [TopologicalSpace G] [NonUnitalCStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {α : CStarAction G A} {ω : CentralCocycle α}

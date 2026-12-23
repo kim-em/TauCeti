@@ -7,49 +7,58 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Basic
 public import TauCeti.Analysis.CStarAlgebra.Action.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convolution ⋆-algebra of a C⋆-dynamical system
 
-For a point-norm continuous action `α` of a locally compact group `G` on a C⋆-algebra `A` and a
-left-invariant measure `μ` on `G`, the compactly supported continuous functions `C_c(G, A)` form
-a complex ⋆-algebra under the twisted convolution
+For a point-norm continuous action $`\alpha` of a locally compact group $`G` on a C⋆-algebra $`A`
+and a left-invariant measure $`\mu` on $`G`, the compactly supported continuous functions
+$`C_c(G, A)` form a complex ⋆-algebra under the twisted convolution
 
-`(f ⋆ g) s = ∫ r, f r * α r (g (r⁻¹ * s)) ∂μ`
+$$`(f \star g)(s) = \int f(r)\, \alpha_r\bigl(g(r^{-1} s)\bigr) \, d\mu(r)`
 
-and the twisted involution `f* s = c(s) • α s (star (f s⁻¹))`, where `c` is Mathlib's modular
-character. This is the dense ⋆-algebra whose completions in the universal and regular norms are
-the full and reduced crossed products of `(A, G, α)`.
+and the twisted involution $`f^*(s) = c(s)\, \alpha_s\bigl(f(s^{-1})^*\bigr)`, where $`c` is
+Mathlib's modular character. This is the dense ⋆-algebra whose completions in the universal and
+regular norms are the full and reduced crossed products of $`(A, G, \alpha)`.
 
 The essential identity is that the twisted involution reverses twisted convolution,
-`(f ⋆ g)* = g* ⋆ f*`, `twistedInvolution_convolution`. Its proof uses only left invariance of `μ`
-and multiplicativity of `c`, so no relation between `μ` and `c` is needed here. The modular
-character is matched with `μ` only when the involution is compared with the `L¹` norm.
+$`(f \star g)^* = g^* \star f^*`, {forward}`TauCeti.CStarAction.twistedInvolution_convolution`.
+Its proof uses only left invariance of $`\mu` and multiplicativity of $`c`, so no relation between
+$`\mu` and $`c` is needed here. The modular character is matched with $`\mu` only when the
+involution is compared with the $`L^1` norm.
 
-The ⋆-algebra is the type `ConvolutionAlgebra α μ`, a one-field structure wrapping `C_c(G, A)`.
-A separate type is needed because `C_c(G, A)` already carries the pointwise product and star,
-and because the product and star depend on `α` and `μ`. The maps `ConvolutionAlgebra.toConv` and
-`ConvolutionAlgebra.ofConv` pass between the two types, following Mathlib's `WithConv`.
+The ⋆-algebra is the type {forward}`TauCeti.CStarAction.ConvolutionAlgebra` of $`\alpha` and
+$`\mu`, a one-field structure wrapping $`C_c(G, A)`. A separate type is needed because
+$`C_c(G, A)` already carries the pointwise product and star, and because the product and star
+depend on $`\alpha` and $`\mu`. The maps
+{forward}`TauCeti.CStarAction.ConvolutionAlgebra.toConv` and
+{forward}`TauCeti.CStarAction.ConvolutionAlgebra.ofConv` pass between the two types, following
+Mathlib's {name (scope := "Mathlib.Algebra.WithConv")}`WithConv`.
 Distributivity and the scalar compatibilities hold for any measure finite on compacts.
-Associativity, and hence the `NonUnitalRing` and `StarRing` structures, uses left invariance.
-No unit, separability, or σ-finiteness is assumed.
+Associativity, and hence the {name}`NonUnitalRing` and {name}`StarRing` structures, uses left
+invariance. No unit, separability, or σ-finiteness is assumed.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.ConvolutionAlgebra`: the convolution ⋆-algebra on `C_c(G, A)`.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra`: the convolution ⋆-algebra on $`C_c(G, A)`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.twistedInvolution_convolution`: `(f ⋆ g)* = g* ⋆ f*`.
-* `TauCeti.CStarAction.ConvolutionAlgebra.instNonUnitalRing`: twisted convolution makes
-  `ConvolutionAlgebra α μ` a nonunital ring, and a complex algebra in the sense of
-  `IsScalarTower` and `SMulCommClass`.
-* `TauCeti.CStarAction.ConvolutionAlgebra.instStarRing`: the twisted involution makes it a ⋆-ring,
-  and it is a ⋆-module over `ℂ`.
-* `TauCeti.CStarAction.ConvolutionAlgebra.ofConv_mul_smulRight_apply`: the formula for the right
-  product `f ⋆ (φ ⊗ e)` with an elementary function, after the substitution `r = s * t⁻¹`.
+* {forward}`TauCeti.CStarAction.twistedInvolution_convolution`: $`(f \star g)^* = g^* \star f^*`.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.instNonUnitalRing`: twisted convolution makes
+  {forward (full := TauCeti.CStarAction.ConvolutionAlgebra)}`ConvolutionAlgebra` of $`\alpha` and
+  $`\mu` a nonunital ring, and a complex algebra in the sense of {name}`IsScalarTower` and
+  {name}`SMulCommClass`.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.instStarRing`: the twisted involution makes it
+  a ⋆-ring, and it is a ⋆-module over {lean}`ℂ`.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.ofConv_mul_smulRight_apply`: the formula for
+  the right product $`f \star (\varphi \otimes e)` with an elementary function, after the
+  substitution $`r = s t^{-1}`.
 -/
 
 public section
@@ -72,7 +81,7 @@ variable [IsTopologicalGroup G] [LocallyCompactSpace G] [MeasurableSpace G]
   [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
 
 /-- The twisted involution reverses twisted convolution with respect to a left-invariant measure:
-`(f ⋆ g)* = g* ⋆ f*`. -/
+$`(f \star g)^* = g^* \star f^*`. -/
 theorem twistedInvolution_convolution (f g : C_c(G, A)) :
     α.twistedInvolution (α.convolution μ f g) =
       α.convolution μ (α.twistedInvolution g) (α.twistedInvolution f) := by
@@ -104,10 +113,11 @@ end Involution
 
 variable [MeasurableSpace G]
 
-/-- The convolution ⋆-algebra of the C⋆-dynamical system `(A, G, α)` with respect to `μ`: the
-compactly supported continuous functions `G → A`, with twisted convolution as product and the
-twisted involution as star. Use `ConvolutionAlgebra.toConv` and `ConvolutionAlgebra.ofConv` to
-pass to and from `C_c(G, A)`, whose own product and star are pointwise. -/
+/-- The convolution ⋆-algebra of the C⋆-dynamical system $`(A, G, \alpha)` with respect to
+{lean}`μ`: the compactly supported continuous functions $`G \to A`, with twisted convolution as
+product and the twisted involution as star. Use {forward}`ConvolutionAlgebra.toConv` and
+{forward}`ConvolutionAlgebra.ofConv` to pass to and from $`C_c(G, A)`, whose own product and star
+are pointwise. -/
 structure ConvolutionAlgebra (α : CStarAction G A) (μ : Measure G) where
   /-- Regard a compactly supported function as an element of the convolution algebra. -/
   toConv ::
@@ -137,7 +147,7 @@ theorem ext {f g : ConvolutionAlgebra α μ} (h : f.ofConv = g.ofConv) : f = g :
   ofConv_injective h
 
 variable (α μ) in
-/-- `ConvolutionAlgebra.ofConv` and `ConvolutionAlgebra.toConv` as an equivalence. -/
+/-- {name}`ConvolutionAlgebra.ofConv` and {name}`ConvolutionAlgebra.toConv` as an equivalence. -/
 def equiv : ConvolutionAlgebra α μ ≃ C_c(G, A) where
   toFun := ofConv
   invFun := toConv
@@ -156,7 +166,7 @@ instance : AddCommGroup (ConvolutionAlgebra α μ) :=
   (equiv α μ).addCommGroup
 
 variable (α μ) in
-/-- `ConvolutionAlgebra.ofConv` as an additive equivalence with `C_c(G, A)`. -/
+/-- {name}`ConvolutionAlgebra.ofConv` as an additive equivalence with $`C_c(G, A)`. -/
 def addEquiv : ConvolutionAlgebra α μ ≃+ C_c(G, A) where
   __ := equiv α μ
   map_add' _ _ := (rfl)
@@ -216,7 +226,7 @@ theorem toConv_smul (c : ℂ) (f : C_c(G, A)) :
   (rfl)
 
 variable (α μ) in
-/-- `ConvolutionAlgebra.ofConv` as a complex linear equivalence with `C_c(G, A)`. -/
+/-- {name}`ConvolutionAlgebra.ofConv` as a complex linear equivalence with $`C_c(G, A)`. -/
 def linearEquiv : ConvolutionAlgebra α μ ≃ₗ[ℂ] C_c(G, A) where
   __ := equiv α μ
   map_add' _ _ := (rfl)
@@ -230,8 +240,8 @@ theorem linearEquiv_apply (f : ConvolutionAlgebra α μ) : linearEquiv α μ f =
 theorem linearEquiv_symm_apply (f : C_c(G, A)) : (linearEquiv α μ).symm f = toConv f :=
   (rfl)
 
-/-- The elementary function `s ↦ φ s • e` of a real compactly supported function `φ` and a
-coefficient `e`, as an element of the convolution algebra. -/
+/-- The elementary function $`s \mapsto \varphi s \cdot e` of a real compactly supported function
+{lean}`φ` and a coefficient {lean}`e`, as an element of the convolution algebra. -/
 def smulRight (φ : C_c(G, ℝ)) (e : A) : ConvolutionAlgebra α μ :=
   toConv (φ.compLeft (.ofClass (ContinuousLinearMap.toSpanSingleton ℝ e)))
 
@@ -282,8 +292,9 @@ end Mul
 
 section SMulRight
 
-/-- The right product with an elementary function, after substituting `r = s * t⁻¹`:
-`(f ⋆ (φ ⊗ e)) s = ∫ t, φ t • c(t) • (f (s * t⁻¹) * α (s * t⁻¹) e) ∂μ`. -/
+/-- The right product with an elementary function, after substituting $`r = s \cdot t^{-1}`:
+$`(f \star (\varphi \otimes e))(s) = \int \varphi(t) \cdot c(t) \cdot (f(s t^{-1}) \, \alpha(s t^{-1})(e)) \, d\mu(t)`.
+-/
 theorem ofConv_mul_smulRight_apply [IsTopologicalGroup G] [LocallyCompactSpace G]
     [BorelSpace G] [μ.IsHaarMeasure] (f : ConvolutionAlgebra α μ)
     (φ : C_c(G, ℝ)) (e : A) (s : G) :

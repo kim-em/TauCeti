@@ -10,25 +10,31 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Star
 public import TauCeti.Analysis.CStarAlgebra.AF.Basic
 public import TauCeti.Topology.ContinuousMap.Bounded.Nonseparable
 public import TauCeti.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded functions on a discrete space: locally finite-dimensional, not AF
 
-For a discrete space `X`, the C⋆-algebra `X →ᵇ ℂ` (for `X = ℕ`, the algebra `ℓ∞`) satisfies the
-local approximation condition for AF algebras: finitely many elements are approximated, to any
-tolerance, by finite-valued functions, and the functions constant on the fibres of the joint
-finite-valued map form a finite-dimensional C⋆-subalgebra
-(`BoundedContinuousFunction.exists_finiteDimensional_approx_of_discrete`). But for infinite `X`,
-`X →ᵇ ℂ` is not separable (`BoundedContinuousFunction.not_separableSpace_of_infinite`). So it is
-not AF (`TauCeti.not_isAF_boundedContinuousFunction_of_infinite`; for `X = ℕ`, `ℓ∞` is not AF),
-and separability is a genuine hypothesis of the local characterization of AF algebras.
+For a discrete space $`X`, the C⋆-algebra $`X \to^{b} \mathbb{C}` (for $`X = \mathbb{N}`, the
+algebra $`\ell^\infty`) satisfies the local approximation condition for AF algebras: finitely many
+elements are approximated, to any tolerance, by finite-valued functions, and the functions constant
+on the fibres of the joint finite-valued map form a finite-dimensional C⋆-subalgebra
+({forward}`BoundedContinuousFunction.exists_finiteDimensional_approx_of_discrete`). But for infinite
+$`X`, $`X \to^{b} \mathbb{C}` is not separable
+({name}`BoundedContinuousFunction.not_separableSpace_of_infinite`). So it is not AF
+({forward}`TauCeti.not_isAF_boundedContinuousFunction_of_infinite`; for $`X = \mathbb{N}`,
+$`\ell^\infty` is not AF), and separability is a genuine hypothesis of the local characterization of
+AF algebras.
 
 ## Main statements
 
-* `BoundedContinuousFunction.exists_finiteDimensional_approx_of_discrete`: the local
-  approximation condition for `X →ᵇ ℂ`, `X` discrete.
-* `TauCeti.not_isAF_boundedContinuousFunction_of_infinite`: `X →ᵇ ℂ` is not AF for `X`
-  infinite and discrete; in particular `ℓ∞ = ℕ →ᵇ ℂ` is not AF.
+* {forward}`BoundedContinuousFunction.exists_finiteDimensional_approx_of_discrete`: the local
+  approximation condition for $`X \to^{b} \mathbb{C}`, $`X` discrete.
+* {forward}`TauCeti.not_isAF_boundedContinuousFunction_of_infinite`: $`X \to^{b} \mathbb{C}` is not
+  AF for $`X` infinite and discrete; in particular $`\ell^\infty = \mathbb{N} \to^{b} \mathbb{C}` is
+  not AF.
 -/
 
 public section
@@ -37,8 +43,8 @@ open scoped BoundedContinuousFunction
 
 namespace BoundedContinuousFunction
 
-/-- The bounded functions on `X` that are constant on the fibres of `π`, a star subalgebra of
-`X →ᵇ ℂ`. -/
+/-- The bounded functions on {lean}`X` that are constant on the fibres of {lean}`π`, a star
+subalgebra of {lean}`X →ᵇ ℂ`. -/
 private def fibreConstant {X ι : Type*} [TopologicalSpace X] (π : X → ι) :
     NonUnitalStarSubalgebra ℂ (X →ᵇ ℂ) where
   carrier := {b | ∀ x y, π x = π y → b x = b y}
@@ -52,7 +58,7 @@ private theorem mem_fibreConstant {X ι : Type*} [TopologicalSpace X] {π : X �
     {b : X →ᵇ ℂ} : b ∈ fibreConstant π ↔ ∀ x y, π x = π y → b x = b y :=
   Iff.rfl
 
-/-- If `π` takes finitely many values, the functions constant on its fibres form a
+/-- If {lean}`π` takes finitely many values, the functions constant on its fibres form a
 finite-dimensional space: such a function is determined by its values on chosen points of the
 fibres. -/
 private theorem finiteDimensional_fibreConstant {X ι : Type*} [TopologicalSpace X] (π : X → ι)
@@ -68,8 +74,8 @@ private theorem finiteDimensional_fibreConstant {X ι : Type*} [TopologicalSpace
   have := congrFun h ⟨π x, Set.mem_range_self x⟩
   rwa [← mem_fibreConstant.1 b.prop _ _ hx, ← mem_fibreConstant.1 c.prop _ _ hx]
 
-/-- **The local approximation condition for bounded functions on a discrete space**: finitely
-many elements of `X →ᵇ ℂ` are approximated, to any tolerance, inside a finite-dimensional
+/-- *The local approximation condition for bounded functions on a discrete space*: finitely
+many elements of {lean}`X →ᵇ ℂ` are approximated, to any tolerance, inside a finite-dimensional
 C⋆-subalgebra. -/
 theorem exists_finiteDimensional_approx_of_discrete {X : Type*} [TopologicalSpace X]
     [DiscreteTopology X] (F : Finset (X →ᵇ ℂ)) {ε : ℝ} (hε : 0 < ε) :
@@ -92,8 +98,8 @@ end BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- **Bounded functions on an infinite discrete space are not AF**: an AF algebra is separable,
-and `X →ᵇ ℂ` is not. For `X = ℕ` this says that `ℓ∞` is not AF. -/
+/-- *Bounded functions on an infinite discrete space are not AF*: an AF algebra is separable,
+and {lean}`X →ᵇ ℂ` is not. For $`X = \mathbb{N}` this says that $`\ell^\infty` is not AF. -/
 theorem not_isAF_boundedContinuousFunction_of_infinite {X : Type*} [TopologicalSpace X]
     [DiscreteTopology X] [Infinite X] : ¬ IsAF (X →ᵇ ℂ) :=
   fun h ↦ BoundedContinuousFunction.not_separableSpace_of_infinite h.separableSpace

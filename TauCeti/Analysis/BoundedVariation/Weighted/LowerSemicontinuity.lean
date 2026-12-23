@@ -9,39 +9,48 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuity of the weighted variation
 
-For a weight `W` that is `C¹` on `Ω`, the weighted variation `V_μ(u; Ω)`
-(`TauCeti.weightedVariation`) is lower semicontinuous for `L¹_loc(Ω)` convergence: if `u₀` and
-eventually the `u i` are locally integrable on `Ω` and `u i → u₀` in `L¹_loc(Ω)`, then
-`V_μ(u₀; Ω) ≤ liminf V_μ(u i; Ω)` (`TauCeti.weightedVariation_le_liminf`). Each pairing
-`u ↦ ∫ u div_μ X dμ` with an admissible test vector field `X` is continuous for this convergence:
-against volume it pairs `u` with `e^{−W} div_μ X = (div X − DW X) e^{−W}`, where
-`div_μ X = div X − DW X` is the weighted divergence, and this factor is continuous with compact
-support in `Ω`. The weighted variation is the supremum of these pairings.
+For a weight $`W` that is $`C^1` on $`\Omega`, the weighted variation $`V_\mu(u; \Omega)`
+({name}`TauCeti.weightedVariation`) is lower semicontinuous for $`L^1_{\mathrm{loc}}(\Omega)`
+convergence: if $`u_0` and eventually the $`u(i)` are locally integrable on $`\Omega` and
+$`u i \to u_0` in $`L^1_{\mathrm{loc}}(\Omega)`, then
+$`V_\mu(u_0; \Omega) \le \liminf V_\mu(u(i); \Omega)`
+({forward}`TauCeti.weightedVariation_le_liminf`). Each pairing
+$`u \mapsto \int u \operatorname{div}_\mu X \, d\mu` with an admissible test vector field $`X` is
+continuous for this convergence: against volume it pairs $`u` with
+$`e^{-W} \operatorname{div}_\mu X = (\operatorname{div} X - DW\, X) e^{-W}`, where
+$`\operatorname{div}_\mu X = \operatorname{div} X - DW\, X` is the weighted divergence, and this
+factor is continuous with compact support in $`\Omega`. The weighted variation is the supremum of
+these pairings.
 
-For sets that are null-measurable in `Ω`, convergence in `L¹_loc(Ω)` of the indicators is local
-convergence in measure, and the weighted perimeter is lower semicontinuous for it
-(`TauCeti.weightedPerimeter_le_liminf`); in particular so is the Gaussian perimeter
-(`TauCeti.gaussianPerimeter_le_liminf`). The inequality can be strict: in `ℝ`, the sets
-`(−1, 1) ∪ (1 + 1/k, 2)` converge to `(−1, 2)`. For `k > 1` their Gaussian perimeters are
-`2 φ(1) + φ(1 + 1/k) + φ(2)`, which tend to `3 φ(1) + φ(2)`, more than `φ(1) + φ(2)`.
+For sets that are null-measurable in $`\Omega`, convergence in $`L^1_{\mathrm{loc}}(\Omega)` of the
+indicators is local convergence in measure, and the weighted perimeter is lower semicontinuous for
+it ({forward}`TauCeti.weightedPerimeter_le_liminf`); in particular so is the Gaussian perimeter
+({forward}`TauCeti.gaussianPerimeter_le_liminf`). The inequality can be strict: in $`\mathbb{R}`,
+the sets $`(-1, 1) \cup (1 + 1/k, 2)` converge to $`(-1, 2)`. For $`k > 1` their Gaussian perimeters
+are $`2 \varphi(1) + \varphi(1 + 1/k) + \varphi(2)`, which tend to $`3 \varphi(1) + \varphi(2)`,
+more than $`\varphi(1) + \varphi(2)`.
 
-Since `e^{−W}` is bounded below by a positive constant on every compact set, convergence in
-`L¹(μ)` for `μ = e^{−W} · volume`, that is `μ(s i ∆ s₀) → 0`, implies local convergence in
-measure, so the weighted perimeter is lower semicontinuous for it too
-(`TauCeti.weightedPerimeter_le_liminf_of_tendsto_weightedMeasure_symmDiff`).
+Since $`e^{-W}` is bounded below by a positive constant on every compact set, convergence in
+$`L^1(\mu)` for $`\mu = e^{-W} \cdot \operatorname{volume}`, that is
+$`\mu(s(i) \mathbin{\triangle} s_0) \to 0`, implies local convergence in measure, so the weighted
+perimeter is lower semicontinuous for it too
+({forward}`TauCeti.weightedPerimeter_le_liminf_of_tendsto_weightedMeasure_symmDiff`).
 
-The proofs adapt those of the unweighted statements `TauCeti.totalVariationOn_le_liminf` and
-`TauCeti.perimeter_le_liminf`.
+The proofs adapt those of the unweighted statements {name}`TauCeti.totalVariationOn_le_liminf` and
+{name}`TauCeti.perimeter_le_liminf`.
 
 ## References
 
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011), Section 2.
-* F. Maggi, *Sets of finite perimeter and geometric variational problems*, Cambridge University
+* F. Maggi, _Sets of finite perimeter and geometric variational problems_, Cambridge University
   Press (2012), Proposition 12.15.
 -/
 
@@ -57,10 +66,11 @@ open scoped ENNReal Distributions Topology symmDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {Ω : Opens E}
 
-/-- **Lower semicontinuity of the weighted variation under `L¹_loc` convergence.** For a weight
-`C¹` on `Ω`, if `u₀` and eventually the `u i` are locally integrable on `Ω`, and `u i → u₀` in
-`L¹_loc(Ω)`, that is `∫_K |u i - u₀| → 0` for every compact `K ⊆ Ω`, then
-`V_μ(u₀; Ω) ≤ liminf V_μ(u i; Ω)`. -/
+/-- *Lower semicontinuity of the weighted variation under $`L^1_{\mathrm{loc}}` convergence.* For a
+weight $`C^1` on {lean}`Ω`, if {lean}`u₀` and eventually the $`u(i)` are locally integrable on
+{lean}`Ω`, and $`u i \to u_0` in $`L^1_{\mathrm{loc}}(\Omega)`, that is $`\int_K |u i - u_0| \to 0`
+for every compact $`K \subseteq \Omega`, then $`V_\mu(u_0; \Omega) \le \liminf V_\mu(u(i); \Omega)`.
+-/
 theorem weightedVariation_le_liminf (hW : ContDiffOn ℝ 1 W Ω) {ι : Type*} {l : Filter ι}
     {u : ι → E → ℝ} {u₀ : E → ℝ} (hu : ∀ᶠ i in l, LocallyIntegrableOn (u i) Ω)
     (hu₀ : LocallyIntegrableOn u₀ Ω)
@@ -87,10 +97,11 @@ theorem weightedVariation_le_liminf (hW : ContDiffOn ℝ 1 W Ω) {ι : Type*} {l
   rw [← ((ENNReal.continuous_ofReal.tendsto _).comp hlim).liminf_eq]
   exact liminf_le_liminf (.of_forall fun i => ofReal_integral_le_weightedVariation X hX)
 
-/-- **Lower semicontinuity of the weighted perimeter.** For a weight `C¹` on `Ω`, if `s₀` and
-eventually the `s i` are null-measurable in `Ω`, and the sets `s i` converge to `s₀` locally in
-measure in `Ω`, that is `|(s i ∆ s₀) ∩ K| → 0` for every compact `K ⊆ Ω`, then
-`P_μ(s₀; Ω) ≤ liminf P_μ(s i; Ω)`. -/
+/-- *Lower semicontinuity of the weighted perimeter.* For a weight $`C^1` on {lean}`Ω`, if
+{lean}`s₀` and eventually the $`s(i)` are null-measurable in {lean}`Ω`, and the sets $`s(i)`
+converge to {lean}`s₀` locally in measure in {lean}`Ω`, that is
+$`|(s(i) \mathbin{\triangle} s_0) \cap K| \to 0` for every compact $`K \subseteq \Omega`, then
+$`P_\mu(s_0; \Omega) \le \liminf P_\mu(s(i); \Omega)`. -/
 theorem weightedPerimeter_le_liminf (hW : ContDiffOn ℝ 1 W Ω) {ι : Type*} {l : Filter ι}
     {s : ι → Set E} {s₀ : Set E} (hs : ∀ᶠ i in l, NullMeasurableSet (s i) (volume.restrict Ω))
     (hs₀ : NullMeasurableSet s₀ (volume.restrict Ω))
@@ -107,11 +118,12 @@ theorem weightedPerimeter_le_liminf (hW : ContDiffOn ℝ 1 W Ω) {ι : Type*} {l
     (fun _ => zero_le) fun _ =>
       volume.setLIntegral_enorm_indicator_one_sub_le _ _ hK.isClosed.nullMeasurableSet
 
-/-- **Lower semicontinuity of the weighted perimeter in `L¹(μ)`.** For a weight `C¹` on `Ω` with
-measure `μ = e^{−W} · volume`, if `s₀` and eventually the `s i` are null-measurable in `Ω` and
-`μ(s i ∆ s₀) → 0`, then `P_μ(s₀; Ω) ≤ liminf P_μ(s i; Ω)`: on every compact subset of `Ω` the
-density `e^{−W}` is bounded below by a positive constant, so convergence in `L¹(μ)` implies local
-convergence in measure in `Ω`. -/
+/-- *Lower semicontinuity of the weighted perimeter in $`L^1(\mu)`.* For a weight $`C^1` on
+{lean}`Ω` with measure $`\mu = e^{-W} \cdot \operatorname{volume}`, if {lean}`s₀` and eventually the
+$`s(i)` are null-measurable in {lean}`Ω` and $`\mu(s(i) \mathbin{\triangle} s_0) \to 0`, then
+$`P_\mu(s_0; \Omega) \le \liminf P_\mu(s(i); \Omega)`: on every compact subset of {lean}`Ω` the
+density $`e^{-W}` is bounded below by a positive constant, so convergence in $`L^1(\mu)` implies
+local convergence in measure in {lean}`Ω`. -/
 theorem weightedPerimeter_le_liminf_of_tendsto_weightedMeasure_symmDiff
     (hW : ContDiffOn ℝ 1 W Ω) {ι : Type*} {l : Filter ι} {s : ι → Set E} {s₀ : Set E}
     (hs : ∀ᶠ i in l, NullMeasurableSet (s i) (volume.restrict Ω))
@@ -142,9 +154,11 @@ theorem weightedPerimeter_le_liminf_of_tendsto_weightedMeasure_symmDiff
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
     (by simpa using ENNReal.Tendsto.div_const h (Or.inr hm)) (fun _ => zero_le) fun _ => hle _
 
-/-- **Lower semicontinuity of the Gaussian perimeter.** If `s₀` and eventually the `s i` are
-null-measurable, and the sets `s i` converge to `s₀` locally in measure, that is
-`|(s i ∆ s₀) ∩ K| → 0` for every compact `K`, then `P_γ(s₀) ≤ liminf P_γ(s i)`. -/
+/-- *Lower semicontinuity of the Gaussian perimeter.* If {lean}`s₀` and eventually the $`s(i)` are
+null-measurable, and the sets $`s(i)` converge to {lean}`s₀` locally in measure, that is
+$`|(s(i) \mathbin{\triangle} s_0) \cap K| \to 0` for every compact $`K`, then
+$`P_{\gamma}(s_0) \le \liminf P_{\gamma}(s i)`.
+-/
 theorem gaussianPerimeter_le_liminf {ι : Type*} {l : Filter ι} {s : ι → Set E} {s₀ : Set E}
     (hs : ∀ᶠ i in l, NullMeasurableSet (s i)) (hs₀ : NullMeasurableSet s₀)
     (h : ∀ K, IsCompact K → Tendsto (fun i => volume ((s i ∆ s₀) ∩ K)) l (𝓝 0)) :

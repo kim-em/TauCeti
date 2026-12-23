@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Asymptotics.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differences of powers of asymptotically close functions
 
-If two functions `f` and `g` into a seminormed ring are both `O(ρ)` along a filter and differ by
-`o(ρ)`, then their `m`-th powers differ by `o(ρ ^ m)` (`Asymptotics.IsLittleO.pow_sub_pow`). This
-is how a leading-order expansion `f = g + o(ρ)` passes through a homogeneous polynomial: a change
-of variables `e z = T z + o(‖z‖)` with `T` linear turns the monomial `(e z) ^ m` into
-`(T z) ^ m + o(‖z‖ ^ m)`.
+If two functions $`f` and $`g` into a seminormed ring are both $`O(\rho)` along a filter and differ
+by $`o(\rho)`, then their $`m`-th powers differ by $`o(\rho^m)`
+({forward}`Asymptotics.IsLittleO.pow_sub_pow`). This is how a leading-order expansion
+$`f = g + o(\rho)` passes through a homogeneous polynomial: a change of variables
+$`e z = T z + o(\|z\|)` with $`T` linear turns the monomial $`(e z)^m` into $`(T z)^m + o(\|z\|^m)`.
 -/
 
 public section
@@ -23,8 +26,8 @@ open Filter
 
 namespace Asymptotics
 
-/-- **Powers of asymptotically close functions.** If `f - g = o(ρ)` and both `f` and `g` are
-`O(ρ)`, then `f ^ m - g ^ m = o(ρ ^ m)` for every `m`. -/
+/-- *Powers of asymptotically close functions.* If $`f - g = o(\rho)` and both {lean}`f` and
+{lean}`g` are $`O(\rho)`, then $`f^m - g^m = o(\rho^m)` for every {lean}`m`. -/
 theorem IsLittleO.pow_sub_pow {α R S : Type*} [SeminormedRing R] [NormedRing S] [NormMulClass S]
     [NormOneClass S] {l : Filter α} {f g : α → R} {ρ : α → S}
     (h : (fun x ↦ f x - g x) =o[l] ρ) (hf : f =O[l] ρ) (hg : g =O[l] ρ) (m : ℕ) :

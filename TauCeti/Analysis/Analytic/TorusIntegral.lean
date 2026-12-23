@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Integral.Torus.ContinuousMap
 public import TauCeti.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Analysis.Analytic.Basic
 
+set_option doc.verso true
+
 /-! # Integrating parameter power series over polytori
 
 A power series with values in continuous functions on a product of circles is a parameter
@@ -22,12 +24,12 @@ normed space, and no analyticity in the boundary variables is needed. Radii may 
 or zero, and dimension zero is included.
 
 These statements are the polytorus counterparts of the circle-integration laws in
-`TauCeti.Analysis.Analytic.CircleIntegral`. Both use continuous linear mapping of native
-formal multilinear series.
+{module -checked}`TauCeti.Analysis.Analytic.CircleIntegral`. Both use continuous linear mapping of
+native formal multilinear series.
 
 ## References
 
-L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section

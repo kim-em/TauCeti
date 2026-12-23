@@ -13,12 +13,17 @@ import TauCeti.MeasureTheory.Function.Lp.LocallyCompact
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 
+set_option doc.verso true
+
 /-!
 # Bochner L¹ for a central multiplier cocycle
 
-For a point-norm continuous action `α` and a strictly continuous central unitary cocycle `ω`,
-`CentralCocycle.ConvolutionAlgebra.completionEquivL1` identifies the twisted Banach ⋆-algebra
-with the Bochner space of coefficient functions. Use `ω.convolutionL1 μ` and `ω.involutionL1 μ`
+For a point-norm continuous action $`\alpha` and a strictly continuous central unitary
+cocycle $`\omega`,
+{forward}`TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.completionEquivL1` identifies
+the twisted Banach ⋆-algebra with the Bochner space of coefficient functions. Use
+{forward}`TauCeti.CStarAction.CentralCocycle.convolutionL1` and
+{forward}`TauCeti.CStarAction.CentralCocycle.involutionL1`, applied to $`\omega` and $`\mu`,
 for its operations on that space. Both depend on the cocycle, so they are explicit maps.
 At the trivial cocycle they agree with the ordinary crossed-product operations.
 
@@ -26,16 +31,18 @@ For a regular left-invariant measure, the formulas on integrable representatives
 everywhere, even when the group is not σ-compact. They allow calculations in the completion
 using the right multiplier action in the convolution and the adjoint left action in the
 involution. The integrated form of a twisted covariant pair acts by Hilbert-space vector
-integrals via `TauCeti.orbitIntegralCLM`. It only requires an R₁ space and a Borel measure
+integrals via {name}`TauCeti.orbitIntegralCLM`. It only requires an R₁ space and a Borel measure
 inner regular on sets of finite measure, with no separability assumption on the space or
 the coefficients.
 
-The conventions follow Packer and Raeburn, *Twisted crossed products of C*-algebras*,
-§2, with the modular character in the convention of `CStarAction.twistedInvolution`.
+The conventions follow Packer and Raeburn, _Twisted crossed products of $`C^*`-algebras_,
+§2, with the modular character in the convention of
+{name (full := TauCeti.CStarAction.twistedInvolution)}`CStarAction.twistedInvolution`.
 The identification and the integrated representation follow the untwisted APIs in
-`TauCeti.Analysis.CStarAlgebra.Action.Convolution.L1` and
-`TauCeti.Analysis.CStarAlgebra.Action.Covariant.L1`. The twisted representation corresponds
-under the identification to `CentralCovariantPair.integratedStarAlgHomL1`.
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Convolution.L1` and
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Covariant.L1`. The twisted representation corresponds
+under the identification to
+{name (full := TauCeti.CStarAction.CentralCovariantPair.integratedStarAlgHomL1)}`CentralCovariantPair.integratedStarAlgHomL1`.
 -/
 
 public section
@@ -209,7 +216,7 @@ section Pointwise
 variable [μ.IsMulLeftInvariant] [μ.Regular] (ω)
 
 /-- For integrable coefficients, the right multiplier in the convolution acts on an integrable
-function of `r` for almost every output point `s`. -/
+function of $`r` for almost every output point $`s`. -/
 theorem ae_integrable_convolution_integrand {f g : G → A} (hf : Integrable f μ)
     (hg : Integrable g μ) :
     ∀ᵐ s ∂μ, Integrable (fun r => (ω.value r (r⁻¹ * s) : 𝓜(ℂ, A)).snd

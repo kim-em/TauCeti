@@ -9,24 +9,26 @@ public import TauCeti.Analysis.Analytic.Submanifold.Basic
 import TauCeti.Topology.Algebra.Module.Equiv.Fin
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Products of analytic submanifolds
 
-The product of analytic submanifolds of dimensions `d` and `e` in `𝕜ⁿ` and `𝕜ᵐ`,
-represented in `𝕜ⁿ⁺ᵐ` by concatenating coordinates, is an analytic submanifold of
-dimension `d + e`. Analytic functions on the factors pull back along the two
+The product of analytic submanifolds of dimensions $`d` and $`e` in $`\mathbb{k}^n` and
+$`\mathbb{k}^m`, represented in $`\mathbb{k}^{n+m}` by concatenating coordinates, is an analytic
+submanifold of dimension $`d + e`. Analytic functions on the factors pull back along the two
 coordinate projections, and their pairs are analytic on the product.
 
 The product of two straightening charts initially has two separate blocks of
 constrained coordinates. A continuous linear change of coordinates groups the
 free coordinates of both factors first. Thus its image is the coordinate
-subspace used by `IsAnalyticChart`, including when either factor has dimension
+subspace used by {name}`TauCeti.IsAnalyticChart`, including when either factor has dimension
 zero or full ambient dimension. Products supply parameter domains for analytic
 families on submanifolds.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second
   edition, Birkhäuser, 2002, Chapter 2.
 -/
 
@@ -89,9 +91,9 @@ private theorem exists_product_chart (hd : d ≤ n) (he : e ≤ m)
     rw [productCoords_vanishing_iff]
     exact (hc.mem_iff hx.1).symm.and (hc'.mem_iff hx.2).symm
 
-/-- The product of `d`- and `e`-dimensional analytic submanifolds is an analytic submanifold
-of dimension `d + e`. Its ambient coordinates are concatenated: the first `n` coordinates
-belong to `S` and the final `m` to `T`. -/
+/-- The product of {lean}`d`- and {lean}`e`-dimensional analytic submanifolds is an analytic
+submanifold of dimension $`d + e`. Its ambient coordinates are concatenated: the first {lean}`n`
+coordinates belong to {lean}`S` and the final {lean}`m` to {lean}`T`. -/
 theorem IsAnalyticSubmanifold.prod (hS : IsAnalyticSubmanifold d S)
     (hT : IsAnalyticSubmanifold e T) :
     IsAnalyticSubmanifold (d + e)

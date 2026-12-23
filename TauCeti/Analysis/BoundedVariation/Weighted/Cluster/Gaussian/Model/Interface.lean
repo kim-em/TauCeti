@@ -9,47 +9,52 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Interface.Basic
 import TauCeti.Analysis.InnerProductSpace.HausdorffDimension
 import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of canonical Gaussian model cells
 
-For distinct labels `i ≠ j`, the closed face `TauCeti.modelInterface q i j` shared by model cells
-`i` and `j` consists of points where coordinates `i` and `j` both achieve the maximum; it is the
-intersection of the two cell closures, also after translation. For `i = j` the same formula gives
-the closure of cell `i` rather than a face. The reduced-boundary interface of the model cluster
-lies in the translated closed face.
+For distinct labels $`i \ne j`, the closed face {forward_lean}`TauCeti.modelInterface q i j` shared
+by model cells $`i` and $`j` consists of points where coordinates $`i` and $`j` both achieve the
+maximum; it is the intersection of the two cell closures, also after translation. For $`i = j` the
+same formula gives the closure of cell $`i` rather than a face. The reduced-boundary interface of
+the model cluster lies in the translated closed face.
 
-For distinct labels, the outward unit normal from cell `i` to cell `j` is
-`TauCeti.modelInterfaceNormal i j`, the vector `(e_j - e_i) / √2`; it vanishes when the labels
-agree. For all labels, every point `z` of the translated closed face satisfies
-`⟪z, modelInterfaceNormal i j⟫ = ⟪x, modelInterfaceNormal i j⟫`; for distinct labels this says the
-face lies in the affine hyperplane through its apex orthogonal to the normal.
-For three pairwise distinct labels `i`, `j`, `k`, the unit conormal of the face `ij` at its tie
-with cell `k` is `TauCeti.modelInterfaceConormal i j k`, the vector `(2 e_k - e_i - e_j) / √6`.
-It lies in the equality hyperplane of the face, and the three conormals around a triple tie sum
-to zero. A triple tie of three distinct labels lies in a codimension-two affine subspace, so it
-has zero codimension-one Euclidean Hausdorff measure `μHE[q - 2]`. Consequently, for distinct
-labels, `μHE[q - 2]`-almost every point of a translated closed face is a simple tie.
+For distinct labels, the outward unit normal from cell $`i` to cell $`j` is
+{forward_lean}`TauCeti.modelInterfaceNormal i j`, the vector $`(e_j - e_i) / \sqrt{2}`; it vanishes
+when the labels agree. For all labels, every point $`z` of the translated closed face satisfies
+$`\langle z, \operatorname{modelInterfaceNormal}(i, j)\rangle = \langle x, \operatorname{modelInterfaceNormal}(i, j)\rangle`;
+for distinct labels this says the face lies in the affine hyperplane through its apex orthogonal to
+the normal. For three pairwise distinct labels $`i`, $`j`, $`k`, the unit conormal of the face $`ij`
+at its tie with cell $`k` is {forward_lean}`TauCeti.modelInterfaceConormal i j k`, the vector
+$`(2 e_k - e_i - e_j) / \sqrt{6}`. It lies in the equality hyperplane of the face, and the three
+conormals around a triple tie sum to zero. A triple tie of three distinct labels lies in a
+codimension-two affine subspace, so it has zero codimension-one Euclidean Hausdorff measure
+$`\mu\mathrm{HE}[q - 2]`. Consequently, for distinct labels, $`\mu\mathrm{HE}[q - 2]`-almost every
+point of a translated closed face is a simple tie.
 
 ## Main statements
 
-* `TauCeti.modelInterface_eq_closure_inter` and `TauCeti.vadd_modelInterface_eq_closure_inter` —
-  the closed face is the intersection of the two cell closures;
-* `TauCeti.modelCluster_interface_subset_vadd_modelInterface` — the reduced-boundary interface
-  lies in the translated closed face;
-* `TauCeti.norm_modelInterfaceNormal`, `TauCeti.inner_modelInterfaceNormal`,
-  `TauCeti.inner_modelInterfaceNormal_eq_of_mem_vadd_modelInterface`,
-  `TauCeti.norm_modelInterfaceConormal`,
-  `TauCeti.inner_modelInterfaceConormal_modelInterfaceNormal_eq_zero_iff` and
-  `TauCeti.modelInterfaceConormal_add_cyclic` — the normal and conormal conventions;
-* `TauCeti.euclideanHausdorffMeasure_model_tripleTie_eq_zero` — triple ties of distinct labels
-  are `μHE[q - 2]`-null;
-* `TauCeti.ae_vadd_modelInterface_simpleTie` — for distinct labels, `μHE[q - 2]`-almost every
-  point of a translated closed face is a simple tie.
+* {forward}`TauCeti.modelInterface_eq_closure_inter` and
+  {forward}`TauCeti.vadd_modelInterface_eq_closure_inter` — the closed face is the intersection of
+  the two cell closures;
+* {forward}`TauCeti.modelCluster_interface_subset_vadd_modelInterface` — the reduced-boundary
+  interface lies in the translated closed face;
+* {forward}`TauCeti.norm_modelInterfaceNormal`, {forward}`TauCeti.inner_modelInterfaceNormal`,
+  {forward}`TauCeti.inner_modelInterfaceNormal_eq_of_mem_vadd_modelInterface`,
+  {forward}`TauCeti.norm_modelInterfaceConormal`,
+  {forward}`TauCeti.inner_modelInterfaceConormal_modelInterfaceNormal_eq_zero_iff` and
+  {forward}`TauCeti.modelInterfaceConormal_add_cyclic` — the normal and conormal conventions;
+* {forward}`TauCeti.euclideanHausdorffMeasure_model_tripleTie_eq_zero` — triple ties of distinct
+  labels are $`\mu\mathrm{HE}[q - 2]`-null;
+* {forward}`TauCeti.ae_vadd_modelInterface_simpleTie` — for distinct labels,
+  $`\mu\mathrm{HE}[q - 2]`-almost every point of a translated closed face is a simple tie.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*,
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_,
   Ann. of Math. (2022), §2.1.
 -/
 
@@ -61,12 +66,12 @@ open scoped ENNReal NNReal Pointwise RealInnerProductSpace
 namespace TauCeti
 
 /-- The closed set where both indicated coordinates achieve the maximum. For distinct labels it is
-the face shared by cells `i` and `j`; for `i = j` it is the closure of cell `i`
-(`TauCeti.closure_modelCell`). -/
+the face shared by cells {lean}`i` and {lean}`j`; for $`i = j` it is the closure of cell {lean}`i`
+({name}`TauCeti.closure_modelCell`). -/
 def modelInterface (q : ℕ) (i j : Fin q) : Set (simplexTangent (Fin q)) :=
   {z | z.val i = z.val j ∧ ∀ k, z.val k ≤ z.val i}
 
-/-- Unfolding `TauCeti.modelInterface`. -/
+/-- Unfolding {name}`TauCeti.modelInterface`. -/
 theorem modelInterface_def (q : ℕ) (i j : Fin q) :
     modelInterface q i j = {z | z.val i = z.val j ∧ ∀ k, z.val k ≤ z.val i} :=
   (rfl)
@@ -107,7 +112,7 @@ theorem modelInterface_eq_closure_inter {q : ℕ} (i j : Fin q) :
   · rintro ⟨hi, hj⟩
     exact ⟨(hj i).antisymm (hi j), hi⟩
 
-/-- The closed face is closed. Its translates are closed by `IsClosed.vadd`. -/
+/-- The closed face is closed. Its translates are closed by {name}`IsClosed.vadd`. -/
 theorem isClosed_modelInterface (q : ℕ) (i j : Fin q) : IsClosed (modelInterface q i j) := by
   rw [modelInterface_eq_closure_inter]
   exact isClosed_closure.inter isClosed_closure
@@ -151,13 +156,13 @@ theorem modelCluster_interface_subset_vadd_modelInterface {q : ℕ} (hq : 2 ≤ 
   rw [vadd_modelInterface_eq_closure_inter]
   simpa only [modelCluster_cell] using (modelCluster hq x).interface_subset_closure_inter i j
 
-/-- The unit normal pointing from cell `i` to cell `j`, the vector `(e_j - e_i) / √2`. For
-distinct labels it is the outward unit normal of cell `i` along the face `ij`; it vanishes when the
-labels agree. -/
+/-- The unit normal pointing from cell {lean}`i` to cell {lean}`j`, the vector
+$`(e_j - e_i) / \sqrt{2}`. For distinct labels it is the outward unit normal of cell {lean}`i` along
+the face $`ij`; it vanishes when the labels agree. -/
 def modelInterfaceNormal {q : ℕ} (i j : Fin q) : simplexTangent (Fin q) :=
   (Real.sqrt 2)⁻¹ • modelCellNormal i j
 
-/-- Unfolding `TauCeti.modelInterfaceNormal`. -/
+/-- Unfolding {name}`TauCeti.modelInterfaceNormal`. -/
 theorem modelInterfaceNormal_def {q : ℕ} (i j : Fin q) :
     modelInterfaceNormal i j = (Real.sqrt 2)⁻¹ • modelCellNormal i j :=
   (rfl)
@@ -186,17 +191,18 @@ theorem inner_modelInterfaceNormal {q : ℕ} (z : simplexTangent (Fin q)) (i j :
   rw [modelInterfaceNormal_def, real_inner_smul_right z (modelCellNormal i j),
     inner_modelCellNormal]
 
-/-- Every point `z` of the translated closed face `x +ᵥ modelInterface q i j` has the same pairing
-with the interface normal as the apex `x`. For distinct labels, the normal is nonzero and this says
-the face lies in the affine hyperplane through `x` orthogonal to it. -/
+/-- Every point {lean}`z` of the translated closed face {lean}`x +ᵥ modelInterface q i j` has the
+same pairing with the interface normal as the apex {lean}`x`. For distinct labels, the normal is
+nonzero and this says the face lies in the affine hyperplane through {lean}`x` orthogonal to it. -/
 theorem inner_modelInterfaceNormal_eq_of_mem_vadd_modelInterface {q : ℕ}
     {x z : simplexTangent (Fin q)} {i j : Fin q} (hz : z ∈ x +ᵥ modelInterface q i j) :
     ⟪z, modelInterfaceNormal i j⟫ = ⟪x, modelInterfaceNormal i j⟫ := by
   have h := val_sub_eq_of_mem_vadd_modelInterface hz
   rw [← sub_eq_zero, ← inner_sub_left, inner_modelInterfaceNormal, h, sub_self, mul_zero]
 
-/-- The normalized model interface normal has length one for distinct labels. The norm is
-stated on the ambient Euclidean space, the `simp` normal form of the norm on `simplexTangent`. -/
+/-- The normalized model interface normal has length one for distinct labels. The norm is stated on
+the ambient Euclidean space, the {tactic}`simp` normal form of the norm on {name}`simplexTangent`.
+-/
 @[simp]
 theorem norm_modelInterfaceNormal {q : ℕ} {i j : Fin q} (hij : i ≠ j) :
     ‖(modelInterfaceNormal i j : EuclideanSpace ℝ (Fin q))‖ = 1 := by
@@ -208,13 +214,14 @@ theorem modelInterfaceNormal_ne_zero {q : ℕ} {i j : Fin q} (hij : i ≠ j) :
     modelInterfaceNormal i j ≠ 0 :=
   norm_ne_zero_iff.mp ((norm_modelInterfaceNormal hij).trans_ne one_ne_zero)
 
-/-- The conormal of the face `ij` toward the label `k`, the vector `(2 e_k - e_i - e_j) / √6`.
-For three pairwise distinct labels it is the outward unit conormal of face `ij` at its tie with
-cell `k`, and it lies in the equality hyperplane of face `ij`. -/
+/-- The conormal of the face $`ij` toward the label {lean}`k`, the vector
+$`(2 e_k - e_i - e_j) / \sqrt{6}`. For three pairwise distinct labels it is the outward unit
+conormal of face $`ij` at its tie with cell {lean}`k`, and it lies in the equality hyperplane of
+face $`ij`. -/
 def modelInterfaceConormal {q : ℕ} (i j k : Fin q) : simplexTangent (Fin q) :=
   (Real.sqrt 6)⁻¹ • (modelCellNormal i k + modelCellNormal j k)
 
-/-- Unfolding `TauCeti.modelInterfaceConormal`. -/
+/-- Unfolding {name}`TauCeti.modelInterfaceConormal`. -/
 theorem modelInterfaceConormal_def {q : ℕ} (i j k : Fin q) :
     modelInterfaceConormal i j k = (Real.sqrt 6)⁻¹ • (modelCellNormal i k + modelCellNormal j k) :=
   (rfl)
@@ -241,9 +248,9 @@ theorem inner_modelInterfaceConormal {q : ℕ} (z : simplexTangent (Fin q)) (i j
     real_inner_smul_right z (modelCellNormal i k + modelCellNormal j k), inner_add_right]
   simp only [inner_modelCellNormal]
 
-/-- Every point of the closed set `modelInterface q i j` has nonpositive pairing with
-`modelInterfaceConormal i j k`. For pairwise distinct labels, the face `ij` therefore lies on the
-inner side of its conormal at the tie with cell `k`. -/
+/-- Every point of the closed set {lean}`modelInterface q i j` has nonpositive pairing with
+{lean}`modelInterfaceConormal i j k`. For pairwise distinct labels, the face $`ij` therefore lies on
+the inner side of its conormal at the tie with cell {lean}`k`. -/
 theorem inner_modelInterfaceConormal_nonpos {q : ℕ} {z : simplexTangent (Fin q)}
     {i j : Fin q} (hz : z ∈ modelInterface q i j) (k : Fin q) :
     ⟪z, modelInterfaceConormal i j k⟫ ≤ 0 := by
@@ -252,8 +259,9 @@ theorem inner_modelInterfaceConormal_nonpos {q : ℕ} {z : simplexTangent (Fin q
   exact mul_nonpos_of_nonneg_of_nonpos (by positivity)
     (add_nonpos (sub_nonpos.mpr (h k)) (sub_nonpos.mpr (h k)))
 
-/-- The conormal `modelInterfaceConormal i j k` is orthogonal to `modelInterfaceNormal i j`
-exactly when `i = j` or `k` differs from both `i` and `j`. -/
+/-- The conormal {lean}`modelInterfaceConormal i j k` is orthogonal to
+{lean}`modelInterfaceNormal i j` exactly when $`i = j` or {lean}`k` differs from both {lean}`i` and
+{lean}`j`. -/
 theorem inner_modelInterfaceConormal_modelInterfaceNormal_eq_zero_iff {q : ℕ} {i j k : Fin q} :
     ⟪modelInterfaceConormal i j k, modelInterfaceNormal i j⟫ = 0 ↔ i = j ∨ (i ≠ k ∧ j ≠ k) := by
   by_cases hij : i = j
@@ -277,7 +285,7 @@ theorem inner_modelInterfaceConormal_modelInterfaceNormal_eq_zero {q : ℕ} {i j
   inner_modelInterfaceConormal_modelInterfaceNormal_eq_zero_iff.2 (Or.inr ⟨hik, hjk⟩)
 
 /-- The conormal has length one for three distinct labels. The norm is stated on the ambient
-Euclidean space, the `simp` normal form of the norm on `simplexTangent`. -/
+Euclidean space, the {tactic}`simp` normal form of the norm on {name}`simplexTangent`. -/
 @[simp]
 theorem norm_modelInterfaceConormal {q : ℕ} {i j k : Fin q} (hij : i ≠ j)
     (hik : i ≠ k) (hjk : j ≠ k) :
@@ -349,8 +357,8 @@ private theorem dimH_model_tripleTie_le {q : ℕ}
     Fintype.card_fin, Nat.card_fin, Nat.sub_sub]
 
 /-- For three distinct labels, the locus where the three translated coordinates tie has zero
-codimension-one Euclidean Hausdorff measure `μHE[q - 2]`. The inequalities defining the triple
-face are immaterial for nullity. -/
+codimension-one Euclidean Hausdorff measure $`\mu\mathrm{HE}[q - 2]`. The inequalities defining the
+triple face are immaterial for nullity. -/
 theorem euclideanHausdorffMeasure_model_tripleTie_eq_zero {q : ℕ}
     (x : simplexTangent (Fin q)) {i j k : Fin q} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
     μHE[q - 2] {z : simplexTangent (Fin q) |
@@ -368,8 +376,8 @@ theorem euclideanHausdorffMeasure_model_tripleTie_eq_zero {q : ℕ}
   apply Measure.euclideanHausdorffMeasure_eq_zero_iff.mpr
   simpa only [NNReal.coe_natCast] using hausdorffMeasure_of_dimH_lt (hdim.trans_lt hc)
 
-/-- For distinct labels, `μHE[q - 2]`-almost every point of the translated closed face
-`x +ᵥ modelInterface q i j` is a simple tie: no third translated coordinate attains the
+/-- For distinct labels, $`\mu\mathrm{HE}[q - 2]`-almost every point of the translated closed face
+{lean}`x +ᵥ modelInterface q i j` is a simple tie: no third translated coordinate attains the
 maximum. -/
 theorem ae_vadd_modelInterface_simpleTie {q : ℕ} (x : simplexTangent (Fin q))
     {i j : Fin q} (hij : i ≠ j) :

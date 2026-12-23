@@ -14,38 +14,44 @@ import TauCeti.Analysis.Convex.Combination
 import TauCeti.Analysis.Convex.Topology
 import TauCeti.Analysis.Normed.Affine.Simplex
 import TauCeti.Geometry.Euclidean.Volume.Simplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on a simplex
 
-Let `K` be an `n`-simplex spanning a real inner product space `E` of dimension `n ≥ 2`, with
-closed facets `Fᵢ` (the closed faces opposite the vertices `vᵢ`) and outward unit facet normals
-`nᵢ` (`Affine.Simplex.facetNormal`). For every vector field `u` that is `C¹` near the closed
-simplex,
+Let $`K` be an $`n`-simplex spanning a real inner product space $`E` of dimension $`n \ge 2`, with
+closed facets $`F_i` (the closed faces opposite the vertices $`v_i`) and outward unit facet normals
+$`n_i` ({name}`Affine.Simplex.facetNormal`). For every vector field $`u` that is $`C^1` near the
+closed simplex,
 
-`∫_K div u = ∑ᵢ ∫_{Fᵢ} ⟪u, nᵢ⟫ dHⁿ⁻¹`,
+$`\int_K \operatorname{div} u = \sum_i \int_{F_i} \langle u, n_i \rangle \, dH^{n-1}`,
 
-with the integral on the left over the closed simplex, where `div u = tr (Du)` and
-`Hⁿ⁻¹ = μHE[n - 1]` is the normalized `(n - 1)`-dimensional Euclidean Hausdorff measure
-(`Affine.Simplex.setIntegral_trace_fderiv_eq_sum_setIntegral_inner`). This is the integration by
-parts on a cell behind the degrees of freedom of Raviart–Thomas elements and the conformity of
-finite element spaces in `H(div)`.
+with the integral on the left over the closed simplex, where
+$`\operatorname{div} u = \operatorname{tr}(Du)` and $`H^{n-1} = \mu HE[n - 1]` is the normalized
+$`(n - 1)`-dimensional Euclidean Hausdorff measure
+({forward}`Affine.Simplex.setIntegral_trace_fderiv_eq_sum_setIntegral_inner`). This is the
+integration by parts on a cell behind the degrees of freedom of Raviart–Thomas elements and the
+conformity of finite element spaces in $`H(\operatorname{div})`.
 
 The proof applies the divergence theorem of a convex set
-(`Convex.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`) to the open cell, after
-replacing `u` by a compactly supported field equal to it near the closed simplex. The frontier of
-the open cell is the union of the closed facets (`Affine.Simplex.frontier_interior_closedInterior`),
-and two distinct facets meet in a set of dimension `n - 2`, which is `Hⁿ⁻¹`-null
-(`Affine.Simplex.euclideanHausdorffMeasure_setOf_coord_eq_zero_and_coord_eq_zero`). Near a point
-of `Fᵢ` whose other barycentric coordinates are positive, the open cell is the half-space
-`{z | ⟪z - x, nᵢ⟫ < 0}` (`Affine.Simplex.eventually_mem_interior_closedInterior_iff`), so the
-outer normal there is `nᵢ`.
+({name}`Convex.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal`) to the open cell, after
+replacing $`u` by a compactly supported field equal to it near the closed simplex. The frontier of
+the open cell is the union of the closed facets
+({name}`Affine.Simplex.frontier_interior_closedInterior`), and two distinct facets meet in a set of
+dimension $`n - 2`, which is $`H^{n-1}`-null
+({name}`Affine.Simplex.euclideanHausdorffMeasure_setOf_coord_eq_zero_and_coord_eq_zero`). Near a
+point of $`F_i` whose other barycentric coordinates are positive, the open cell is the half-space
+$`\{z \mid \langle z - x, n_i \rangle < 0\}`
+({name}`Affine.Simplex.eventually_mem_interior_closedInterior_iff`), so the outer normal there is
+$`n_i`.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, §14.2 (the degrees of freedom of Raviart–Thomas elements, which rest on this formula).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Theorem 15.9 (De Giorgi's structure theorem, through which the formula is proved).
 -/
 
@@ -68,8 +74,8 @@ private theorem interior_interior_closedInterior_nonempty (hrank : finrank ℝ E
   rw [interior_interior]
   exact K.interior_closedInterior_nonempty hrank
 
-/-- On the closed facet opposite `vᵢ`, `Hⁿ⁻¹`-almost every point lies in the reduced boundary of
-the open cell, with outer normal the facet normal `nᵢ`. -/
+/-- On the closed facet opposite $`v_i`, $`H^{n-1}`-almost every point lies in the reduced boundary
+of the open cell, with outer normal the facet normal $`n_i`. -/
 private theorem ae_outerNormal_interior_closedInterior_eq (hrank : finrank ℝ E = n) (hn : 2 ≤ n)
     (i : Fin (n + 1)) :
     ∀ᵐ x ∂μHE[n - 1], x ∈ (K.faceOpposite i).closedInterior →
@@ -100,13 +106,14 @@ private theorem ae_outerNormal_interior_closedInterior_eq (hrank : finrank ℝ E
     at hxC
   exact (hxC j).lt_of_ne fun h => hxc j hj ⟨hxi, h.symm⟩
 
-/-- **The divergence theorem on a simplex.** Let `K` be an `n`-simplex in a real inner product
-space of dimension `n ≥ 2`. For every vector field `u` that is `C¹` at every point of the closed
-simplex, the integral of `div u = tr (Du)` over the closed simplex is the sum over the vertices
-`vᵢ` of the flux of `u` through the closed facet opposite `vᵢ`, against its outward unit normal
-`nᵢ` and the `(n - 1)`-dimensional Hausdorff measure:
+/-- *The divergence theorem on a simplex.* Let {lean}`K` be an {lean}`n`-simplex in a real inner
+product space of dimension $`n \ge 2`. For every vector field {lean}`u` that is $`C^1` at every
+point of the closed simplex, the integral of $`\operatorname{div} u = \operatorname{tr}(Du)` over
+the closed simplex is the sum over the vertices $`v_i` of the flux of {lean}`u` through the closed
+facet opposite $`v_i`, against its outward unit normal $`n_i` and the $`(n - 1)`-dimensional
+Hausdorff measure:
 
-`∫_K div u = ∑ᵢ ∫_{Fᵢ} ⟪u, nᵢ⟫ dHⁿ⁻¹`. -/
+$`\int_K \operatorname{div} u = \sum_i \int_{F_i} \langle u, n_i \rangle \, dH^{n-1}`. -/
 theorem setIntegral_trace_fderiv_eq_sum_setIntegral_inner (hrank : finrank ℝ E = n) (hn : 2 ≤ n)
     {u : E → E} (hu : ∀ x ∈ K.closedInterior, ContDiffAt ℝ 1 u x) :
     ∫ x in K.closedInterior, LinearMap.trace ℝ E (fderiv ℝ u x : E →ₗ[ℝ] E) =

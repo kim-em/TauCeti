@@ -16,50 +16,59 @@ import Mathlib.MeasureTheory.Integral.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of asymptotic relations
 
-Order relations and asymptotic equivalences at `+∞` with a power `x ^ ν` may be integrated (NIST
-DLMF §2.1(ii)). When the power is integrable on tails (`Re ν < -1`), a big-O or little-o relation
-passes to the tail integrals `∫ t in Ioi x`, and an equivalence `f ∼ x ^ ν` gives the equivalence
-of the tail integrals. When the primitive `∫ t in a..x` of the comparison function tends to `+∞`,
-a little-o relation passes to the primitives, and for `ν = -1` or `-1 < Re ν` an equivalence
-`f ∼ x ^ ν` gives the equivalence of the primitives, the fixed initial segment being negligible.
-These are the hypotheses of the results below; for a general comparison function, tail
-integrability alone does not preserve equivalence.
+Order relations and asymptotic equivalences at $`+\infty` with a power $`x^{\nu}` may be integrated
+(NIST DLMF §2.1(ii)). When the power is integrable on tails ($`\operatorname{Re} \nu < -1`), a big-O
+or little-o relation passes to the tail integrals $`\int_x^{\infty}`, and an equivalence
+$`f \sim x^{\nu}` gives the equivalence of the tail integrals. When the primitive $`\int_a^x` of
+the comparison function tends to $`+\infty`, a little-o relation passes to the primitives, and for
+$`\nu = -1` or $`-1 < \operatorname{Re} \nu` an equivalence $`f \sim x^{\nu}` gives the equivalence
+of the primitives, the fixed initial segment being negligible. These are the hypotheses of the
+results below; for a general comparison function, tail integrability alone does not preserve
+equivalence.
 
 ## Main results
 
-* `Asymptotics.IsBigO.integral_Ioi_rpow`, `Asymptotics.IsLittleO.integral_Ioi_rpow`: if
-  `f = O(t ^ r)` (respectively `o(t ^ r)`), then `∫ t in Ioi x, f t` is `O(x ^ (r + 1))`
-  (respectively `o(x ^ (r + 1))`). No regularity of `f` is needed; the content is in the case
-  `r < -1`.
-* `Asymptotics.IsEquivalent.integral_Ioi_cpow` (DLMF 2.1.11): if `f(x) ∼ x ^ ν` with
-  `Re ν < -1` and `f` is a.e. strongly measurable on some tail `(a, ∞)`, then
-  `∫ t in Ioi x, f t ∼ -x ^ (ν + 1) / (ν + 1)`.
-* `Asymptotics.IsLittleO.intervalIntegral_of_tendsto_atTop`: a little-o relation passes to
+* {forward}`Asymptotics.IsBigO.integral_Ioi_rpow`,
+  {forward}`Asymptotics.IsLittleO.integral_Ioi_rpow`: if $`f = O(t^r)` (respectively $`o(t^r)`),
+  then $`\int_x^{\infty} f(t)\,dt` is $`O(x^{r + 1})` (respectively $`o(x^{r + 1})`). No regularity
+  of $`f` is needed; the content is in the case $`r < -1`.
+* {forward}`Asymptotics.IsEquivalent.integral_Ioi_cpow` (DLMF 2.1.11): if $`f(x) \sim x^{\nu}` with
+  $`\operatorname{Re} \nu < -1` and $`f` is a.e. strongly measurable on some tail $`(a, \infty)`,
+  then $`\int_x^{\infty} f(t)\,dt \sim -x^{\nu + 1} / (\nu + 1)`.
+* {forward}`Asymptotics.IsLittleO.intervalIntegral_of_tendsto_atTop`: a little-o relation passes to
   primitives when the primitive of the eventually nonnegative comparison function tends to
-  `+∞`; `Asymptotics.IsLittleO.intervalIntegral_rpow` and
-  `Asymptotics.IsLittleO.intervalIntegral_inv` are the cases `t ^ r` with `-1 < r`, and `t⁻¹`.
-* DLMF 2.1.12, for `f(x) ∼ x ^ ν` and the primitive `∫ t in a..x, f t`:
-  `Asymptotics.IsBigO.tendsto_intervalIntegral_cpow` (it converges if `Re ν < -1`; only
-  `f = O(x ^ ν)` is used),
-  `Asymptotics.IsEquivalent.intervalIntegral_inv` (it is `∼ log x` if `ν = -1`) and
-  `Asymptotics.IsEquivalent.intervalIntegral_cpow` (it is `∼ x ^ (ν + 1) / (ν + 1)` if
-  `-1 < Re ν`); these two assume that `f` is locally integrable on `[a, ∞)`.
+  $`+\infty`; {forward}`Asymptotics.IsLittleO.intervalIntegral_rpow` and
+  {forward}`Asymptotics.IsLittleO.intervalIntegral_inv` are the cases $`t^r` with $`-1 < r`, and
+  $`t^{-1}`.
+* DLMF 2.1.12, for $`f(x) \sim x^{\nu}` and the primitive $`\int_a^x f(t)\,dt`:
+  {forward}`Asymptotics.IsBigO.tendsto_intervalIntegral_cpow` (it converges if
+  $`\operatorname{Re} \nu < -1`; only $`f = O(x^{\nu})` is used),
+  {forward}`Asymptotics.IsEquivalent.intervalIntegral_inv` (it is $`\sim \log x` if $`\nu = -1`) and
+  {forward}`Asymptotics.IsEquivalent.intervalIntegral_cpow` (it is $`\sim x^{\nu + 1} / (\nu + 1)`
+  if $`-1 < \operatorname{Re} \nu`); these two assume that $`f` is locally integrable on
+  $`[a, \infty)`.
 
-The statements of DLMF 2.1.11 and 2.1.12 and the proofs of the comparison of primitives are
-adapted from `DLMFMathlib/Analysis/Asymptotics/IntegralComparison.lean`,
-`DLMFMathlib/Analysis/Asymptotics/IntegralMajorants.lean` and
-`DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>).
+The statements of DLMF 2.1.11 and 2.1.12 and the proofs of the comparison of primitives are adapted
+from
+[DLMFMathlib/Analysis/Asymptotics/IntegralComparison.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/IntegralComparison.lean),
+[DLMFMathlib/Analysis/Asymptotics/IntegralMajorants.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/IntegralMajorants.lean)
+and
+[DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean)
+of B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`).
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.1(ii), (2.1.11) and (2.1.12),
-  <https://dlmf.nist.gov/2.1.ii>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 1, §4.1.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.1(ii), (2.1.11) and (2.1.12),
+  {url}`https://dlmf.nist.gov/2.1.ii`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 1, §4.1.
 -/
 
 public section
@@ -73,8 +82,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace Asymptotics
 
-/-- A big-O bound with constant `C` integrates over a tail with constant `C / -(r + 1)`
-when `r < -1`. No regularity of the integrand is needed. -/
+/-- A big-O bound with constant {lean}`C` integrates over a tail with constant $`C / -(r + 1)`
+when $`r < -1`. No regularity of the integrand is needed. -/
 theorem IsBigOWith.integral_Ioi_rpow {f : ℝ → E} {C r : ℝ}
     (h : IsBigOWith C atTop f (fun t : ℝ ↦ t ^ r)) (hr : r < -1) :
     IsBigOWith (C / -(r + 1)) atTop (fun x ↦ ∫ t in Ioi x, f t)
@@ -91,10 +100,11 @@ theorem IsBigOWith.integral_Ioi_rpow {f : ℝ → E} {C r : ℝ}
   have hr1 : r + 1 ≠ 0 := by linarith
   field_simp
 
-/-- **Integration of a big-O relation over a tail**: if `f = O(t ^ r)` at `+∞`, then
-`∫ t in Ioi x, f t = O(x ^ (r + 1))`. No regularity of `f` is needed. The content is in the case
-`r < -1`. At `r = -1` the statement says that the tail integral is bounded, and for `-1 < r` it
-says less than that; in both cases the tail integral in fact tends to `0`. -/
+/-- *Integration of a big-O relation over a tail*: if $`f = O(t^r)` at $`+\infty`, then
+{lean}`(fun x ↦ ∫ t in Ioi x, f t) =O[atTop] fun x : ℝ ↦ x ^ (r + 1)`. No regularity of {lean}`f` is
+needed. The content is in the case $`r < -1`. At $`r = -1` the statement says that the tail integral
+is bounded, and for $`-1 < r` it says less than that; in both cases the tail integral in fact tends
+to $`0`. -/
 theorem IsBigO.integral_Ioi_rpow {f : ℝ → E} {r : ℝ} (h : f =O[atTop] fun t : ℝ ↦ t ^ r) :
     (fun x ↦ ∫ t in Ioi x, f t) =O[atTop] fun x : ℝ ↦ x ^ (r + 1) := by
   rcases lt_or_ge r (-1) with hr | hr
@@ -104,10 +114,10 @@ theorem IsBigO.integral_Ioi_rpow {f : ℝ → E} {r : ℝ} (h : f =O[atTop] fun 
       ((TauCeti.isBigO_rpow_rpow_atTop_of_le (by linarith : 0 ≤ r + 1)).congr_left
         fun x ↦ Real.rpow_zero x)
 
-/-- **Integration of a little-o relation over a tail**: if `f = o(t ^ r)` at `+∞`, then
-`∫ t in Ioi x, f t = o(x ^ (r + 1))`. No regularity of `f` is needed. The content is in the case
-`r < -1`; for `-1 ≤ r` the statement follows from the fact that the tail integral tends to
-`0`. -/
+/-- *Integration of a little-o relation over a tail*: if $`f = o(t^r)` at $`+\infty`, then
+{lean}`(fun x ↦ ∫ t in Ioi x, f t) =o[atTop] fun x : ℝ ↦ x ^ (r + 1)`. No regularity of {lean}`f` is
+needed. The content is in the case $`r < -1`; for $`-1 \le r` the statement follows from the fact
+that the tail integral tends to $`0`. -/
 theorem IsLittleO.integral_Ioi_rpow {f : ℝ → E} {r : ℝ} (h : f =o[atTop] fun t : ℝ ↦ t ^ r) :
     (fun x ↦ ∫ t in Ioi x, f t) =o[atTop] fun x : ℝ ↦ x ^ (r + 1) := by
   rcases lt_or_ge r (-1) with hr | hr
@@ -119,9 +129,9 @@ theorem IsLittleO.integral_Ioi_rpow {f : ℝ → E} {r : ℝ} (h : f =o[atTop] f
       ((TauCeti.isBigO_rpow_rpow_atTop_of_le (by linarith : 0 ≤ r + 1)).congr_left
         fun x ↦ Real.rpow_zero x)
 
-/-- **DLMF 2.1.11**: if `f(x) ∼ x ^ ν` at `+∞` with `Re ν < -1`, then
-`∫ t in Ioi x, f t ∼ -x ^ (ν + 1) / (ν + 1)`, provided that `f` is a.e. strongly measurable on
-the tail `(a, ∞)` (for instance, continuous on `[a, ∞)`). -/
+/-- *DLMF 2.1.11*: if $`f(x) \sim x^{\nu}` at $`+\infty` with $`\operatorname{Re} \nu < -1`, then
+$`\int_x^{\infty} f(t)\,dt \sim -x^{\nu + 1} / (\nu + 1)`, provided that {lean}`f` is a.e. strongly
+measurable on the tail $`(a, \infty)` (for instance, continuous on $`[a, \infty)`). -/
 theorem IsEquivalent.integral_Ioi_cpow {f : ℝ → ℂ} {ν : ℂ} {a : ℝ}
     (h : f ~[atTop] fun x : ℝ ↦ (x : ℂ) ^ ν)
     (hf : AEStronglyMeasurable f (volume.restrict (Ioi a))) (hν : ν.re < -1) :
@@ -144,10 +154,11 @@ theorem IsEquivalent.integral_Ioi_cpow {f : ℝ → ℂ} {ν : ℂ} {a : ℝ}
 
 /-! ### Primitives -/
 
-/-- **DLMF 2.1.12, convergent case**: if `f = O(x ^ ν)` at `+∞` with `Re ν < -1` (in particular
-if `f(x) ∼ x ^ ν`), then the primitive `∫ t in a..x, f t` tends to the constant
-`∫ t in Ioi a, f t`. No regularity of `f` is needed: if `f` is not interval integrable on some
-`[a, b]`, then the primitive is `0` for all `x ≥ b` and the limit `∫ t in Ioi a, f t` is `0`. -/
+/-- *DLMF 2.1.12, convergent case*: if $`f = O(x^{\nu})` at $`+\infty` with
+$`\operatorname{Re} \nu < -1` (in particular if $`f(x) \sim x^{\nu}`), then the primitive
+$`\int_a^x f(t)\,dt` tends to the constant {lean}`∫ t in Ioi a, f t`. No regularity of {lean}`f` is
+needed: if {lean}`f` is not interval integrable on some $`[a, b]`, then the primitive is $`0` for
+all $`x \ge b` and the limit {lean}`∫ t in Ioi a, f t` is $`0`. -/
 theorem IsBigO.tendsto_intervalIntegral_cpow {f : ℝ → E} {ν : ℂ} {a : ℝ}
     (h : f =O[atTop] fun x : ℝ ↦ (x : ℂ) ^ ν) (hν : ν.re < -1) :
     Tendsto (fun x ↦ ∫ t in a..x, f t) atTop (𝓝 (∫ t in Ioi a, f t)) := by
@@ -181,12 +192,12 @@ private theorem isLittleO_intervalIntegral_of_not_intervalIntegrable {F : Type*}
       fun _ hx ↦ hx.symm)
     EventuallyEq.rfl
 
-/-- **Integration of a little-o relation**: if `f = o(g)` at `+∞`, where `g` is real and
-eventually nonnegative and its primitive `∫ t in a..x, g t` tends to `+∞`, then
-`∫ t in a..x, f t = o(∫ t in a..x, g t)`. The fixed initial segment is negligible. No regularity
-is needed: if `g` failed to be interval integrable on some `[a, b]`, its primitive would be `0`
-for all `x ≥ b`, contradicting the limit `+∞`; and if `f` is not interval integrable on some
-`[a, b]`, its primitive is eventually `0`. -/
+/-- *Integration of a little-o relation*: if $`f = o(g)` at $`+\infty`, where {lean}`g` is real and
+eventually nonnegative and its primitive $`\int_a^x g(t)\,dt` tends to $`+\infty`, then
+{lean}`(fun x ↦ ∫ t in a..x, f t) =o[atTop] fun x ↦ ∫ t in a..x, g t`. The fixed initial segment is
+negligible. No regularity is needed: if {lean}`g` failed to be interval integrable on some
+$`[a, b]`, its primitive would be $`0` for all $`x \ge b`, contradicting the limit $`+\infty`; and
+if {lean}`f` is not interval integrable on some $`[a, b]`, its primitive is eventually $`0`. -/
 theorem IsLittleO.intervalIntegral_of_tendsto_atTop {f : ℝ → E} {g : ℝ → ℝ} {a : ℝ}
     (h : f =o[atTop] g) (hg0 : ∀ᶠ t in atTop, 0 ≤ g t)
     (hG : Tendsto (fun x ↦ ∫ t in a..x, g t) atTop atTop) :
@@ -227,8 +238,8 @@ theorem IsLittleO.intervalIntegral_of_tendsto_atTop {f : ℝ → E} {g : ℝ →
     Real.norm_of_nonneg hG0]
   linarith [norm_add_le (∫ t in a..max a A, f t) (∫ t in max a A..x, f t)]
 
-/-- **Integration of a little-o relation with a power**: if `f = o(t ^ r)` at `+∞` with
-`-1 < r`, then `∫ t in a..x, f t = o(x ^ (r + 1))`. -/
+/-- *Integration of a little-o relation with a power*: if $`f = o(t^r)` at $`+\infty` with
+$`-1 < r`, then {lean}`(fun x ↦ ∫ t in a..x, f t) =o[atTop] fun x : ℝ ↦ x ^ (r + 1)`. -/
 theorem IsLittleO.intervalIntegral_rpow {f : ℝ → E} {a r : ℝ}
     (h : f =o[atTop] fun t : ℝ ↦ t ^ r) (hr : -1 < r) :
     (fun x ↦ ∫ t in a..x, f t) =o[atTop] fun x : ℝ ↦ x ^ (r + 1) := by
@@ -245,8 +256,8 @@ theorem IsLittleO.intervalIntegral_rpow {f : ℝ → E} {a r : ℝ}
   simp only [hG, div_eq_inv_mul]
   exact ((isBigO_refl _ _).sub hc).const_mul_left _
 
-/-- **Integration of a little-o relation with `t⁻¹`**: if `f = o(t⁻¹)` at `+∞`, then
-`∫ t in a..x, f t = o(log x)`. -/
+/-- *Integration of a little-o relation with $`t^{-1}`*: if $`f = o(t^{-1})` at $`+\infty`, then
+$`\int_a^x f(t)\,dt = o(\log x)`. -/
 theorem IsLittleO.intervalIntegral_inv {f : ℝ → E} {a : ℝ}
     (h : f =o[atTop] fun t : ℝ ↦ t⁻¹) : (fun x ↦ ∫ t in a..x, f t) =o[atTop] Real.log := by
   by_cases! hf : ∀ x, a ≤ x → IntervalIntegrable f volume a x
@@ -277,8 +288,9 @@ theorem IsLittleO.intervalIntegral_inv {f : ℝ → E} {a : ℝ}
   filter_upwards [eventually_ge_atTop (max a 1)] with x hx
   rw [add_comm, intervalIntegral.integral_add_adjacent_intervals (hf _ hab) (hfb x hx)]
 
-/-- **DLMF 2.1.12, growing case**: if `f(x) ∼ x ^ ν` at `+∞` with `-1 < Re ν` and `f` is locally
-integrable on `[a, ∞)`, then `∫ t in a..x, f t ∼ x ^ (ν + 1) / (ν + 1)`. -/
+/-- *DLMF 2.1.12, growing case*: if $`f(x) \sim x^{\nu}` at $`+\infty` with
+$`-1 < \operatorname{Re} \nu` and {lean}`f` is locally integrable on $`[a, \infty)`, then
+{lean}`(fun x ↦ ∫ t in a..x, f t) ~[atTop] fun x : ℝ ↦ (x : ℂ) ^ (ν + 1) / (ν + 1)`. -/
 theorem IsEquivalent.intervalIntegral_cpow {f : ℝ → ℂ} {ν : ℂ} {a : ℝ}
     (h : f ~[atTop] fun x : ℝ ↦ (x : ℂ) ^ ν) (hf : LocallyIntegrableOn f (Ici a))
     (hν : -1 < ν.re) :
@@ -307,8 +319,8 @@ theorem IsEquivalent.intervalIntegral_cpow {f : ℝ → ℂ} {ν : ℂ} {a : ℝ
   rw [intervalIntegral.integral_sub (hfi x hx) (hgi x), integral_cpow (Or.inl hν)]
   ring
 
-/-- **DLMF 2.1.12, logarithmic case**: if `f(x) ∼ x⁻¹` at `+∞` and `f` is locally integrable on
-`[a, ∞)`, then `∫ t in a..x, f t ∼ log x`. -/
+/-- *DLMF 2.1.12, logarithmic case*: if $`f(x) \sim x^{-1}` at $`+\infty` and {lean}`f` is locally
+integrable on $`[a, \infty)`, then $`\int_a^x f(t)\,dt \sim \log x`. -/
 theorem IsEquivalent.intervalIntegral_inv {f : ℝ → ℂ} {a : ℝ}
     (h : f ~[atTop] fun x : ℝ ↦ (x : ℂ)⁻¹) (hf : LocallyIntegrableOn f (Ici a)) :
     (fun x ↦ ∫ t in a..x, f t) ~[atTop] fun x : ℝ ↦ (Real.log x : ℂ) := by

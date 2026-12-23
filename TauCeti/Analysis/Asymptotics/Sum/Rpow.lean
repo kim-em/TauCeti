@@ -10,51 +10,60 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.PSeries
 import Mathlib.NumberTheory.Harmonic.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic growth of real-power partial sums
 
-For every real exponent `α`, the partial sums `∑_{j=1}^{n-1} j^α` fall into three exact asymptotic
-regimes as `n → ∞`:
+For every real exponent $`\alpha`, the partial sums $`\sum_{j=1}^{n-1} j^{\alpha}` fall into three
+exact asymptotic regimes as $`n \to \infty`:
 
-* `α < -1`: `∑_{j=1}^{n-1} j^α = Θ(1)` (and `= O(1)` iff `α < -1`), by `p`-series summability above
-  and the first summand `1^α = 1` below;
-* `α = -1`: `∑_{j=1}^{n-1} j^{-1} = Θ(log n)` (with `∑_{j=1}^{n-1} j^α = O(log n)` iff `α ≤ -1`),
-  by the harmonic-number bounds;
-* `-1 < α`: `∑_{j=1}^{n-1} j^α = Θ(n^{α+1})` (and `= O(n^{α+1})` iff `-1 < α`), with the explicit
-  non-asymptotic upper bound `∑_{j=1}^{n-1} j^α ≤ n^{α+1} / (α + 1)` for all `n : ℕ` proved by
-  telescoping tangent-line inequalities on `t ↦ t^{α+1} / (α + 1)`.
+* $`\alpha < -1`: $`\sum_{j=1}^{n-1} j^{\alpha} = \Theta(1)` (and $`= O(1)` iff $`\alpha < -1`), by
+  $`p`-series summability above and the first summand $`1^{\alpha} = 1` below;
+* $`\alpha = -1`: $`\sum_{j=1}^{n-1} j^{-1} = \Theta(\log n)` (with
+  $`\sum_{j=1}^{n-1} j^{\alpha} = O(\log n)` iff $`\alpha \le -1`), by the harmonic-number bounds;
+* $`-1 < \alpha`: $`\sum_{j=1}^{n-1} j^{\alpha} = \Theta(n^{\alpha+1})` (and $`= O(n^{\alpha+1})`
+  iff $`-1 < \alpha`), with the explicit non-asymptotic upper bound
+  $`\sum_{j=1}^{n-1} j^{\alpha} \le n^{\alpha+1} / (\alpha + 1)` for all $`n : \mathbb{N}` proved by
+  telescoping tangent-line inequalities on $`t \mapsto t^{\alpha+1} / (\alpha + 1)`.
 
 Combining the convergent and growing regimes yields the single-scale characterization
-`∑_{j=1}^{n-1} j^α = O(n^{α+1} + 1) ↔ α ≠ -1`, which bounds discrete remainder sums without
-splitting into `α < -1` and `-1 < α` cases.
+$`\sum_{j=1}^{n-1} j^{\alpha} = O(n^{\alpha+1} + 1) \leftrightarrow \alpha \ne -1`, which bounds
+discrete remainder sums without splitting into $`\alpha < -1` and $`-1 < \alpha` cases.
 
-For complex exponents, a power sum `∑_{n=1}^{N} n ^ (-s)` whose weights `n ^ (1 - Re s)` are at
-most `M ≥ 0` has norm at most `M (1 + log N)`, the bound used for Dirichlet polynomials near the
-line `Re s = 1`.
+For complex exponents, a power sum $`\sum_{n=1}^N n^{-s}` whose weights
+$`n^{1 - \operatorname{Re} s}` are at most $`M \ge 0` has norm at most $`M(1 + \log N)`, the bound
+used for Dirichlet polynomials near the line $`\operatorname{Re} s = 1`.
 
 ## Main results
 
-* `TauCeti.sum_Ico_rpow_le`: `∑ j ∈ Ico 1 n, (j : ℝ) ^ α ≤ (n : ℝ) ^ (α + 1) / (α + 1)` for
-  `-1 < α` and every `n : ℕ`.
-* `TauCeti.sum_range_add_one_rpow_le`: the sharper `∑_{j=1}^{n} j^α ≤ n^{α+1} / (α + 1)` in the
-  sublinear regime `-1 < α ≤ 0`, where `t ↦ t^α` is antitone.
-* `TauCeti.isBigO_sum_Ico_rpow_one_iff` and `TauCeti.isTheta_sum_Ico_rpow_one_iff`:
-  `O(1)` and `Θ(1)` characterizations (`α < -1`).
-* `TauCeti.isBigO_sum_Ico_rpow_log_iff` and `TauCeti.isTheta_sum_Ico_rpow_log_iff`:
-  `O(log n)` (`α ≤ -1`) and `Θ(log n)` (`α = -1`) characterizations.
-* `TauCeti.isBigO_sum_Ico_rpow_rpow_add_one_iff` and
-  `TauCeti.isTheta_sum_Ico_rpow_rpow_add_one_iff`: `O(n^{α+1})` and `Θ(n^{α+1})` characterizations
-  (`-1 < α`).
-* `TauCeti.isBigO_sum_Ico_rpow_rpow_add_one_add_one_iff`:
-  `∑ j ∈ Ico 1 n, (j : ℝ) ^ α = O(n^{α+1} + 1)` iff `α ≠ -1`.
-* `TauCeti.norm_sum_Icc_cpow_neg_le_mul_one_add_log`: `‖∑_{n=1}^{N} n ^ (-s)‖ ≤ M (1 + log N)`
-  when every weight `n ^ (1 - Re s)`, `1 ≤ n ≤ N`, is at most `M ≥ 0`.
+* {forward}`TauCeti.sum_Ico_rpow_le`:
+  {forward_lean (ns := TauCeti)}`∀ (α : ℝ) (n : ℕ), ∑ j ∈ Finset.Ico 1 n, (j : ℝ) ^ α ≤ (n : ℝ) ^ (α + 1) / (α + 1)`
+  for $`-1 < \alpha` and every $`n : \mathbb{N}`.
+* {forward}`TauCeti.sum_range_add_one_rpow_le`: the sharper
+  $`\sum_{j=1}^n j^{\alpha} \le n^{\alpha+1} / (\alpha + 1)` in the sublinear regime
+  $`-1 < \alpha \le 0`, where $`t \mapsto t^{\alpha}` is antitone.
+* {forward}`TauCeti.isBigO_sum_Ico_rpow_one_iff` and
+  {forward}`TauCeti.isTheta_sum_Ico_rpow_one_iff`: $`O(1)` and $`\Theta(1)` characterizations
+  ($`\alpha < -1`).
+* {forward}`TauCeti.isBigO_sum_Ico_rpow_log_iff` and
+  {forward}`TauCeti.isTheta_sum_Ico_rpow_log_iff`: $`O(\log n)` ($`\alpha \le -1`) and
+  $`\Theta(\log n)` ($`\alpha = -1`) characterizations.
+* {forward}`TauCeti.isBigO_sum_Ico_rpow_rpow_add_one_iff` and
+  {forward}`TauCeti.isTheta_sum_Ico_rpow_rpow_add_one_iff`: $`O(n^{\alpha+1})` and
+  $`\Theta(n^{\alpha+1})` characterizations ($`-1 < \alpha`).
+* {forward}`TauCeti.isBigO_sum_Ico_rpow_rpow_add_one_add_one_iff`:
+  $`\sum_{j=1}^{n-1} j^{\alpha} = O(n^{\alpha+1} + 1)` iff $`\alpha \ne -1`.
+* {forward}`TauCeti.norm_sum_Icc_cpow_neg_le_mul_one_add_log`:
+  $`\left\| \sum_{n=1}^{N} n^{-s} \right\| \le M (1 + \log N)` when every weight
+  $`n^{1 - \operatorname{Re} s}`, $`1 \le n \le N`, is at most $`M \ge 0`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.10(ii), formulas 2.10.10–2.10.11.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §4.
+* NIST _Digital Library of Mathematical Functions_, §2.10(ii), formulas 2.10.10–2.10.11.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §4.
 -/
 
 public section
@@ -63,9 +72,10 @@ open Asymptotics Filter Finset Topology
 
 namespace TauCeti
 
-/-- **Sharp upper bound on partial sums of sublinear real powers.** For `-1 < α ≤ 0` and every
-natural number `n`, `∑_{j=1}^{n} j^α ≤ n^{α+1} / (α + 1)`. For such `α` this sharpens
-`TauCeti.sum_Ico_rpow_le`, whose sum stops at `j = n - 1`, to include the term `j = n`. -/
+/-- *Sharp upper bound on partial sums of sublinear real powers.* For $`-1 < \alpha \le 0` and every
+natural number {lean}`n`, $`\sum_{j=1}^n j^{\alpha} \le n^{\alpha+1} / (\alpha + 1)`. For such
+{lean}`α` this sharpens {forward}`TauCeti.sum_Ico_rpow_le`, whose sum stops at $`j = n - 1`, to
+include the term $`j = n`. -/
 theorem sum_range_add_one_rpow_le {α : ℝ} (hα : -1 < α) (hα₀ : α ≤ 0) (n : ℕ) :
     ∑ j ∈ range n, ((j : ℝ) + 1) ^ α ≤ (n : ℝ) ^ (α + 1) / (α + 1) := by
   have hα₁ : 0 < α + 1 := by linarith
@@ -78,8 +88,8 @@ theorem sum_range_add_one_rpow_le {α : ℝ} (hα : -1 < α) (hα₀ : α ≤ 0)
         rw [← sum_div, sum_range_sub (fun k : ℕ ↦ (k : ℝ) ^ (α + 1)) n, Nat.cast_zero,
           Real.zero_rpow hα₁.ne', sub_zero]
 
-/-- **Explicit upper bound on partial sums of real powers.** For `-1 < α` and every natural number
-`n`, `∑ j ∈ Ico 1 n, (j : ℝ) ^ α ≤ (n : ℝ) ^ (α + 1) / (α + 1)`. -/
+/-- *Explicit upper bound on partial sums of real powers.* For $`-1 < \alpha` and every natural
+number {lean}`n`, {lean}`∑ j ∈ Ico 1 n, (j : ℝ) ^ α ≤ (n : ℝ) ^ (α + 1) / (α + 1)`. -/
 theorem sum_Ico_rpow_le {α : ℝ} (hα : -1 < α) (n : ℕ) :
     ∑ j ∈ Ico 1 n, (j : ℝ) ^ α ≤ (n : ℝ) ^ (α + 1) / (α + 1) := by
   have hα₁ : 0 < α + 1 := by linarith
@@ -112,8 +122,8 @@ theorem sum_Ico_rpow_le {α : ℝ} (hα : -1 < α) (n : ℕ) :
             (Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast Nat.sub_le n 1) hα₁.le)
             hα₁.le
 
-/-- Lower bound matching `sum_Ico_rpow_le` for `-1 < α`: `(n : ℝ) ^ (α + 1) = O(∑_{j=1}^{n-1} j^α)`
-as `n → ∞`. -/
+/-- Lower bound matching {name}`sum_Ico_rpow_le` for $`-1 < \alpha`:
+$`(n : \mathbb{R})^{\alpha + 1} = O(\sum_{j=1}^{n-1} j^{\alpha})` as $`n \to \infty`. -/
 private theorem isBigO_rpow_add_one_sum_Ico_rpow {α : ℝ} (hα : -1 < α) :
     (fun n : ℕ ↦ (n : ℝ) ^ (α + 1)) =O[atTop] fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α := by
   have hα₁ : 0 < α + 1 := by linarith
@@ -164,7 +174,7 @@ private theorem isBigO_rpow_add_one_sum_Ico_rpow {α : ℝ} (hα : -1 < α) :
     field_simp at hmul
     linarith
 
-/-- For `α = -1`, `∑ j ∈ Ico 1 n, (j : ℝ) ^ (-1 : ℝ) = Θ(log n)` as `n → ∞`. -/
+/-- For $`\alpha = -1`, $`\sum_{j=1}^{n-1} j^{-1} = \Theta(\log n)` as $`n \to \infty`. -/
 private theorem isTheta_sum_Ico_rpow_neg_one_log :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ (-1 : ℝ)) =Θ[atTop] fun n : ℕ ↦ Real.log n := by
   have heq : ∀ n : ℕ, 1 ≤ n →
@@ -189,8 +199,8 @@ private theorem isTheta_sum_Ico_rpow_neg_one_log :
       heq n hn, one_mul]
     simpa only [Nat.sub_add_cancel hn] using log_add_one_le_harmonic (n - 1)
 
-/-- **Boundedness characterization of real-power partial sums.** `∑_{j=1}^{n-1} j^α = O(1)` as
-`n → ∞` if and only if `α < -1`. -/
+/-- *Boundedness characterization of real-power partial sums.* $`\sum_{j=1}^{n-1} j^{\alpha} = O(1)`
+as $`n \to \infty` if and only if $`\alpha < -1`. -/
 theorem isBigO_sum_Ico_rpow_one_iff {α : ℝ} :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α) =O[atTop] (fun _ : ℕ ↦ (1 : ℝ)) ↔ α < -1 := by
   constructor
@@ -215,8 +225,8 @@ theorem isBigO_sum_Ico_rpow_one_iff {α : ℝ} :
     rw [Real.norm_of_nonneg (sum_nonneg fun _ _ ↦ by positivity), norm_one, mul_one]
     exact hsum.sum_le_tsum (Ico 1 n) fun j _ ↦ by positivity
 
-/-- **Exact `Θ(1)` characterization of real-power partial sums.** `∑_{j=1}^{n-1} j^α = Θ(1)` as
-`n → ∞` if and only if `α < -1`. -/
+/-- *Exact $`\Theta(1)` characterization of real-power partial sums.*
+$`\sum_{j=1}^{n-1} j^{\alpha} = \Theta(1)` as $`n \to \infty` if and only if $`\alpha < -1`. -/
 theorem isTheta_sum_Ico_rpow_one_iff {α : ℝ} :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α) =Θ[atTop] (fun _ : ℕ ↦ (1 : ℝ)) ↔ α < -1 := by
   refine ⟨fun h ↦ isBigO_sum_Ico_rpow_one_iff.mp h.1,
@@ -229,8 +239,8 @@ theorem isTheta_sum_Ico_rpow_one_iff {α : ℝ} :
       (mem_Ico.mpr ⟨le_rfl, hn⟩)
   simpa using h1
 
-/-- **Logarithmic big-O characterization of real-power partial sums.**
-`∑_{j=1}^{n-1} j^α = O(log n)` as `n → ∞` if and only if `α ≤ -1`. -/
+/-- *Logarithmic big-O characterization of real-power partial sums.*
+$`\sum_{j=1}^{n-1} j^{\alpha} = O(\log n)` as $`n \to \infty` if and only if $`\alpha \le -1`. -/
 theorem isBigO_sum_Ico_rpow_log_iff {α : ℝ} :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α) =O[atTop] (fun n : ℕ ↦ Real.log n) ↔ α ≤ -1 := by
   constructor
@@ -250,8 +260,8 @@ theorem isBigO_sum_Ico_rpow_log_iff {α : ℝ} :
         (Real.isLittleO_const_log_atTop.comp_tendsto tendsto_natCast_atTop_atTop).isBigO
     · exact isTheta_sum_Ico_rpow_neg_one_log.1
 
-/-- **Exact `Θ(log n)` characterization of real-power partial sums.**
-`∑_{j=1}^{n-1} j^α = Θ(log n)` as `n → ∞` if and only if `α = -1`. -/
+/-- *Exact $`\Theta(\log n)` characterization of real-power partial sums.*
+$`\sum_{j=1}^{n-1} j^{\alpha} = \Theta(\log n)` as $`n \to \infty` if and only if $`\alpha = -1`. -/
 theorem isTheta_sum_Ico_rpow_log_iff {α : ℝ} :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α) =Θ[atTop] (fun n : ℕ ↦ Real.log n) ↔ α = -1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ isTheta_sum_Ico_rpow_neg_one_log⟩
@@ -266,8 +276,9 @@ theorem isTheta_sum_Ico_rpow_log_iff {α : ℝ} :
     norm_num at hhalf
   · exact heq
 
-/-- **Power-growth big-O characterization of real-power partial sums.**
-`∑_{j=1}^{n-1} j^α = O(n^{α+1})` as `n → ∞` if and only if `-1 < α`. -/
+/-- *Power-growth big-O characterization of real-power partial sums.*
+$`\sum_{j=1}^{n-1} j^{\alpha} = O(n^{\alpha+1})` as $`n \to \infty` if and only if $`-1 < \alpha`.
+-/
 theorem isBigO_sum_Ico_rpow_rpow_add_one_iff {α : ℝ} :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α) =O[atTop] (fun n : ℕ ↦ (n : ℝ) ^ (α + 1)) ↔
       -1 < α := by
@@ -294,16 +305,18 @@ theorem isBigO_sum_Ico_rpow_rpow_add_one_iff {α : ℝ} :
       Real.norm_of_nonneg (by positivity), inv_mul_eq_div]
     exact sum_Ico_rpow_le hα n
 
-/-- **Exact `Θ(n^{α+1})` characterization of real-power partial sums.**
-`∑_{j=1}^{n-1} j^α = Θ(n^{α+1})` as `n → ∞` if and only if `-1 < α`. -/
+/-- *Exact $`\Theta(n^{\alpha+1})` characterization of real-power partial sums.*
+$`\sum_{j=1}^{n-1} j^{\alpha} = \Theta(n^{\alpha+1})` as $`n \to \infty` if and only if
+$`-1 < \alpha`. -/
 theorem isTheta_sum_Ico_rpow_rpow_add_one_iff {α : ℝ} :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α) =Θ[atTop] (fun n : ℕ ↦ (n : ℝ) ^ (α + 1)) ↔
       -1 < α :=
   ⟨fun h ↦ isBigO_sum_Ico_rpow_rpow_add_one_iff.mp h.1,
     fun hα ↦ ⟨isBigO_sum_Ico_rpow_rpow_add_one_iff.mpr hα, isBigO_rpow_add_one_sum_Ico_rpow hα⟩⟩
 
-/-- **Combined scale characterization of real-power partial sums.**
-`∑_{j=1}^{n-1} j^α = O(n^{α+1} + 1)` as `n → ∞` if and only if `α ≠ -1`. -/
+/-- *Combined scale characterization of real-power partial sums.*
+$`\sum_{j=1}^{n-1} j^{\alpha} = O(n^{\alpha+1} + 1)` as $`n \to \infty` if and only if
+$`\alpha \ne -1`. -/
 theorem isBigO_sum_Ico_rpow_rpow_add_one_add_one_iff {α : ℝ} :
     (fun n : ℕ ↦ ∑ j ∈ Ico 1 n, (j : ℝ) ^ α) =O[atTop] (fun n : ℕ ↦ (n : ℝ) ^ (α + 1) + 1) ↔
       α ≠ -1 := by
@@ -328,8 +341,9 @@ theorem isBigO_sum_Ico_rpow_rpow_add_one_add_one_iff {α : ℝ} :
       rw [Real.norm_of_nonneg hnn, Real.norm_of_nonneg (by positivity), one_mul]
       linarith
 
-/-- **Harmonic bound for a complex power sum.** If `0 ≤ M` and every weight `n ^ (1 - Re s)` with
-`1 ≤ n ≤ N` is at most `M`, then `‖∑_{n=1}^{N} n ^ (-s)‖ ≤ M (1 + log N)`. -/
+/-- *Harmonic bound for a complex power sum.* If $`0 \le M` and every weight
+$`n^{1 - \operatorname{Re} s}` with $`1 \le n \le N` is at most {lean}`M`, then
+$`\left\| \sum_{n=1}^{N} n^{-s} \right\| \le M (1 + \log N)`. -/
 theorem norm_sum_Icc_cpow_neg_le_mul_one_add_log {s : ℂ} {N : ℕ} {M : ℝ} (hM₀ : 0 ≤ M)
     (hM : ∀ n : ℕ, 0 < n → n ≤ N → (n : ℝ) ^ (1 - s.re) ≤ M) :
     ‖∑ n ∈ Icc 1 N, (n : ℂ) ^ (-s)‖ ≤ M * (1 + Real.log N) := by

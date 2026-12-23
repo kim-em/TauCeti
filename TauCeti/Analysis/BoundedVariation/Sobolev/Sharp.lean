@@ -15,56 +15,60 @@ import TauCeti.Analysis.BoundedVariation.Truncation
 import TauCeti.MeasureTheory.Function.LpSeminorm.LayerCake
 import TauCeti.MeasureTheory.Function.Lp.StrictConvex
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp BV Sobolev bound and its equality cases
 
-In a real Euclidean space of dimension `n ≥ 2`, put `ωₙ = volume (ball 0 1)` and
-`p = n / (n - 1)`. Every integrable real-valued function satisfies
+In a real Euclidean space of dimension $`n \ge 2`, put
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))` and $`p = n / (n - 1)`. Every
+integrable real-valued function satisfies
 
-`‖u‖ₚ ≤ (n ωₙ^(1/n))⁻¹ |Du|(E)`.
+$`\|u\|_p \le (n \omega_n^{1/n})^{-1} |Du|(E)`.
 
-The bound allows infinite variation. Finite variation gives membership in `Lᵖ`, not just
-a bound on a seminorm. The exponent is expressed by `NNReal.HolderConjugate n p`, as in
-the nonsharp BV Sobolev inequality.
+The bound allows infinite variation. Finite variation gives membership in $`L^p`, not just a bound
+on a seminorm. The exponent is expressed by {forward_lean}`NNReal.HolderConjugate n p`, as in the
+nonsharp BV Sobolev inequality.
 
 For a nonnegative function, integral Minkowski bounds its norm by the integral of the
 superlevel-set norms. The sharp perimeter inequality bounds these norms, and scalar
 coarea integrates the perimeters. Lipschitz composition with absolute value extends
 the result to signed functions. The geometric inputs are
-`MeasureTheory.NullMeasurableSet.ofReal_mul_volume_real_rpow_mul_le_perimeter` and
-`TauCeti.totalVariationOn_eq_lintegral_perimeter`; the absolute-value step uses
-`TauCeti.totalVariationOn_comp_lipschitz_le`. No regularity or bounded support is required
-of `u`.
+{name}`MeasureTheory.NullMeasurableSet.ofReal_mul_volume_real_rpow_mul_le_perimeter` and
+{name}`TauCeti.totalVariationOn_eq_lintegral_perimeter`; the absolute-value step uses
+{name}`TauCeti.totalVariationOn_comp_lipschitz_le`. No regularity or bounded support is required
+of $`u`.
 
 ## Equality
 
-If `|Du|(E) < ∞`, equality holds exactly when `u` agrees a.e. with a constant multiple `c • 1_s`
-of the indicator of a set `s` of finite volume that attains equality
-`n ωₙ^(1/n) |s|^(1 - 1/n) = P(s)` in the sharp isoperimetric inequality
-(`TauCeti.eLpNorm_eq_inv_mul_totalVariationOn_iff_exists_ae_eq_smul_indicator`). For such a
-multiple of an indicator, equality in the Sobolev bound and in the isoperimetric inequality are
-the same statement (`TauCeti.mul_eLpNorm_smul_indicator_eq_totalVariationOn_iff`). By ball
-rigidity in the isoperimetric inequality (Maggi, §14.2), such sets are the balls up to null
-sets; this file neither proves nor uses that rigidity.
+If $`|Du|(E) < \infty`, equality holds exactly when $`u` agrees a.e. with a constant multiple
+$`c \cdot 1_s` of the indicator of a set $`s` of finite volume that attains equality
+$`n \omega_n^{1/n} |s|^{1 - 1/n} = P(s)` in the sharp isoperimetric inequality
+({forward}`TauCeti.eLpNorm_eq_inv_mul_totalVariationOn_iff_exists_ae_eq_smul_indicator`). For such a
+multiple of an indicator, equality in the Sobolev bound and in the isoperimetric inequality are the
+same statement ({forward}`TauCeti.mul_eLpNorm_smul_indicator_eq_totalVariationOn_iff`). By ball
+rigidity in the isoperimetric inequality (Maggi, §14.2), such sets are the balls up to null sets;
+this file neither proves nor uses that rigidity.
 
-The proof clips an extremal `u` to `f = max 0 (min u τ)` for a level `τ > 0` and compares `f` with
-the remainder `g = u - f`. Variation is additive over this split
-(`TauCeti.totalVariationOn_sub_max_min_const_add_max_min_const`), while the `Lᵖ` norm is
-subadditive, so Minkowski's inequality `‖f + g‖ₚ ≤ ‖f‖ₚ + ‖g‖ₚ` is an equality. Since `Lᵖ` is
-strictly convex for `1 < p < ∞`, `f` and `g` are then (`MeasureTheory.eLpNorm_add_eq_add_iff`)
-proportional when neither vanishes. As `g = 0` where `u ≤ τ` while `f > 0` where `u > 0`, this
-forces `u` to take a single positive value where it is positive; applying the argument to `-u`
-treats negative values.
+The proof clips an extremal $`u` to $`f = \max 0 (\min u \tau)` for a level $`\tau > 0` and compares
+$`f` with the remainder $`g = u - f`. Variation is additive over this split
+({name}`TauCeti.totalVariationOn_sub_max_min_const_add_max_min_const`), while the $`L^p` norm is
+subadditive, so Minkowski's inequality $`\|f + g\|_p \le \|f\|_p + \|g\|_p` is an equality. Since
+$`L^p` is strictly convex for $`1 < p < \infty`, $`f` and $`g` are then
+({name}`MeasureTheory.eLpNorm_add_eq_add_iff`) proportional when neither vanishes. As $`g = 0` where
+$`u \le \tau` while $`f > 0` where $`u > 0`, this forces $`u` to take a single positive value where
+it is positive; applying the argument to $`-u` treats negative values.
 
 ## References
 
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*,
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_,
   revised edition, §5.6.1 (Sobolev inequalities for BV functions).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*,
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_,
   Theorem 12.37 (the sharp BV Sobolev inequality).
 * N. Fusco, F. Maggi, A. Pratelli, *The sharp quantitative Sobolev inequality for functions of
-  bounded variation*, J. Funct. Anal. **244** (2007), §1, inequality (1.4) and its equality case.
+  bounded variation*, J. Funct. Anal. *244* (2007), §1, inequality (1.4) and its equality case.
 -/
 
 public noncomputable section
@@ -89,14 +93,15 @@ private theorem ofReal_sharpSobolevConst_ne_zero (hp : NNReal.HolderConjugate (f
     ENNReal.ofReal ((finrank ℝ E : ℝ) * volume.real (ball (0 : E) 1) ^ (finrank ℝ E : ℝ)⁻¹) ≠ 0 :=
   (ENNReal.ofReal_pos.mpr (sharpSobolevConst_pos hp)).ne'
 
-/-- The `Lᵖ` norm of a constant multiple `c • 1_s` of an indicator is `‖c‖ₑ |s|^(1/p)`. -/
+/-- The $`L^p` norm of a constant multiple $`c \cdot 1_s` of an indicator is $`\|c\|_e |s|^{1/p}`.
+-/
 private theorem eLpNorm_smul_indicator_one (hp : p ≠ 0) (c : ℝ) {s : Set E}
     (hs : NullMeasurableSet s volume) :
     eLpNorm (c • s.indicator (1 : E → ℝ)) p volume = ‖c‖ₑ * volume s ^ (1 / (p : ℝ)) := by
   rw [eLpNorm_const_smul, Pi.one_def, eLpNorm_indicator_const hs (ENNReal.coe_ne_zero.2 hp)
     ENNReal.coe_ne_top, eNorm_one, one_mul, ENNReal.coe_toReal]
 
-/-- A function attaining the sharp BV Sobolev bound with finite variation has finite `Lᵖ` norm. -/
+/-- A function attaining the sharp BV Sobolev bound with finite variation has finite $`L^p` norm. -/
 private theorem eLpNorm_ne_top_of_mul_eLpNorm_eq_totalVariationOn
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) {f : E → ℝ}
     (heq : ENNReal.ofReal (finrank ℝ E * volume.real (ball (0 : E) 1) ^
@@ -143,8 +148,8 @@ private theorem mul_eLpNorm_le_totalVariationOn_of_nonneg (hu : Integrable u)
       (totalVariationOn_eq_lintegral_perimeter
         (hu.locallyIntegrable.locallyIntegrableOn ⊤)).symm
 
-/-- The sharp BV Sobolev bound in multiplicative form: in dimension `n ≥ 2`, every integrable
-real-valued function satisfies `n ωₙ^(1/n) ‖u‖ₚ ≤ |Du|(E)` for `p = n / (n - 1)`.
+/-- The sharp BV Sobolev bound in multiplicative form: in dimension $`n \ge 2`, every integrable
+real-valued function satisfies $`n \omega_n^{1/n} \|u\|_p \le |Du|(E)` for $`p = n / (n - 1)`.
 The total variation may be infinite. -/
 theorem mul_eLpNorm_le_totalVariationOn (hu : Integrable u)
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) :
@@ -158,8 +163,8 @@ theorem mul_eLpNorm_le_totalVariationOn (hu : Integrable u)
     totalVariationOn_comp_lipschitz_le (hu.locallyIntegrable.locallyIntegrableOn ⊤)
       (lipschitzWith_one_norm : LipschitzWith 1 (norm : ℝ → ℝ))
 
-/-- **The sharp BV Sobolev bound.** In dimension `n ≥ 2`, every integrable real-valued
-function satisfies `‖u‖ₚ ≤ (n ωₙ^(1/n))⁻¹ |Du|(E)` for `p = n / (n - 1)`.
+/-- *The sharp BV Sobolev bound.* In dimension $`n \ge 2`, every integrable real-valued
+function satisfies $`\|u\|_p \le (n \omega_n^{1/n})^{-1} |Du|(E)` for $`p = n / (n - 1)`.
 The total variation may be infinite. -/
 theorem eLpNorm_le_inv_mul_totalVariationOn (hu : Integrable u)
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) :
@@ -175,7 +180,7 @@ theorem eLpNorm_le_inv_mul_totalVariationOn (hu : Integrable u)
     _ ≤ C⁻¹ * totalVariationOn volume ⊤ u := by
       gcongr; exact mul_eLpNorm_le_totalVariationOn hu hp
 
-/-- A whole-space BV function belongs to the critical Lebesgue space `L^(n/(n-1))`. -/
+/-- A whole-space BV function belongs to the critical Lebesgue space $`L^{n/(n-1)}`. -/
 theorem MemBV.memLp_of_holderConjugate (hu : MemBV volume ⊤ u)
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) : MemLp u p volume := by
   obtain ⟨hint, hvar⟩ := memBV_iff.mp hu
@@ -185,9 +190,9 @@ theorem MemBV.memLp_of_holderConjugate (hu : MemBV volume ⊤ u)
   apply ENNReal.mul_lt_top _ hvar
   exact ENNReal.inv_lt_top.mpr (pos_iff_ne_zero.mpr (ofReal_sharpSobolevConst_ne_zero hp))
 
-/-- A constant multiple `c • 1_s` of the indicator of a set of finite volume attains the sharp BV
-Sobolev bound exactly when `c = 0` or `s` attains equality in the sharp isoperimetric inequality,
-written in the root form `n ωₙ^(1/n) |s|^(1 - 1/n) = P(s)`. -/
+/-- A constant multiple $`c \cdot 1_s` of the indicator of a set of finite volume attains the sharp
+BV Sobolev bound exactly when $`c = 0` or {lean}`s` attains equality in the sharp isoperimetric
+inequality, written in the root form $`n \omega_n^{1/n} |s|^{1 - 1/n} = P(s)`. -/
 theorem mul_eLpNorm_smul_indicator_eq_totalVariationOn_iff
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (c : ℝ) {s : Set E}
     (hs : NullMeasurableSet s volume) (hμs : volume s ≠ ∞) :
@@ -207,8 +212,8 @@ theorem mul_eLpNorm_smul_indicator_eq_totalVariationOn_iff
   · simp
   rw [ENNReal.mul_right_inj (eNorm_ne_zero.2 hc) eNorm_ne_top, or_iff_right hc]
 
-/-- If an extremal function of the sharp BV Sobolev bound splits as `f + g` with additive
-variations, then one of the pieces vanishes or `f` is a positive multiple of `g`. -/
+/-- If an extremal function of the sharp BV Sobolev bound splits as $`f + g` with additive
+variations, then one of the pieces vanishes or {lean}`f` is a positive multiple of {lean}`g`. -/
 private theorem ae_eq_zero_or_ae_eq_zero_or_exists_of_mul_eLpNorm_eq_totalVariationOn
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) {f g : E → ℝ} (hf : Integrable f)
     (hg : Integrable g)
@@ -329,11 +334,12 @@ private theorem exists_ae_eq_smul_indicator_of_mul_eLpNorm_eq_totalVariationOn
     exact (hx n).not_gt hn
   simp [hx0]
 
-/-- **Equality in the sharp BV Sobolev bound.** Let `u` be integrable with finite total variation,
-in dimension `n ≥ 2` with `p = n / (n - 1)`. Then `‖u‖ₚ = (n ωₙ^(1/n))⁻¹ |Du|(E)` exactly when `u`
-agrees a.e. with a constant multiple `c • 1_s` of the indicator of a set `s` of finite volume that
-attains equality `n ωₙ^(1/n) |s|^(1 - 1/n) = P(s)` in the sharp isoperimetric inequality.
-The zero function is included, with `c = 0` or `s = ∅`. -/
+/-- *Equality in the sharp BV Sobolev bound.* Let {lean}`u` be integrable with finite total
+variation, in dimension $`n \ge 2` with $`p = n / (n - 1)`. Then
+$`\|u\|_p = (n \omega_n^{1/n})^{-1} |Du|(E)` exactly when {lean}`u` agrees a.e. with a constant
+multiple $`c \cdot 1_s` of the indicator of a set $`s` of finite volume that attains equality
+$`n \omega_n^{1/n} |s|^{1 - 1/n} = P(s)` in the sharp isoperimetric inequality. The zero function is
+included, with $`c = 0` or $`s = \emptyset`. -/
 theorem eLpNorm_eq_inv_mul_totalVariationOn_iff_exists_ae_eq_smul_indicator (hu : Integrable u)
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) (hfin : totalVariationOn volume ⊤ u ≠ ∞) :
     eLpNorm u p volume = (ENNReal.ofReal (finrank ℝ E * volume.real (ball (0 : E) 1) ^

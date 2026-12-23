@@ -13,47 +13,54 @@ import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Convolution.Basic
 import TauCeti.Analysis.BoundedVariation.Translation
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation of a convolution
 
-Convolving with an integrable kernel `ρ` averages the translates `u (· - t)` of a function with
-weights `ρ t`. Each translate has total variation at most `|Du|(Ω)` on an open set `Ω'` with
-`Ω' - tsupport ρ ⊆ Ω`, so the convolution satisfies the convolution estimate
+Convolving with an integrable kernel $`\rho` averages the translates $`u (\cdot - t)` of a function
+with weights $`\rho t`. Each translate has total variation at most $`|Du|(\Omega)` on an open set
+$`\Omega'` with $`\Omega' - \operatorname{tsupport}(\rho) \subseteq \Omega`, so the convolution
+satisfies the convolution estimate
 
-`|D(ρ ⋆ u)|(Ω') ≤ ‖ρ‖₁ |Du|(Ω)`.
+$`|D(\rho \star u)|(\Omega') \le \|\rho\|_1 \, |Du|(\Omega)`.
 
-For a normalized smooth bump the factor `‖ρ‖₁` is one. On the whole space the estimate combines
-with lower semicontinuity under `L¹_loc` convergence: the variations of the mollifications of a
-locally integrable function converge to its variation. Since a mollification is smooth, its
-variation is the integral of the norm of its gradient. Thus every locally integrable function `u`
-on the whole space satisfies `|Du|(E) = lim ∫ ‖∇(ρ_ε ⋆ u)‖`, where `|Du|(E)` is the variational
-supremum `TauCeti.totalVariationOn`, finite or infinite. For integrable `u` the mollifications
-also converge to `u` in `L¹` (`TauCeti.tendsto_eLpNorm_normed_convolution_sub`), so they are a
-strict approximation of `u` by smooth functions on the whole space.
+For a normalized smooth bump the factor $`\|\rho\|_1` is one. On the whole space the estimate
+combines with lower semicontinuity under $`L^1_{\mathrm{loc}}` convergence: the variations of the
+mollifications of a locally integrable function converge to its variation. Since a mollification is
+smooth, its variation is the integral of the norm of its gradient. Thus every locally integrable
+function $`u` on the whole space satisfies
+$`|Du|(E) = \lim \int \|\nabla(\rho_\varepsilon \star u)\|`, where $`|Du|(E)` is the variational
+supremum {name}`TauCeti.totalVariationOn`, finite or infinite. For integrable $`u` the
+mollifications also converge to $`u` in $`L^1`
+({name}`TauCeti.tendsto_eLpNorm_normed_convolution_sub`), so they are a strict approximation of $`u`
+by smooth functions on the whole space.
 
 The convolution estimate holds for every s-finite right-invariant measure. The limit statements
 use an additive Haar measure, against which the normalized bumps have integral one.
 
 ## Main results
 
-* `TauCeti.totalVariationOn_convolution_le`: the convolution estimate
-  `|D(ρ ⋆ u)|(Ω') ≤ ‖ρ‖₁ |Du|(Ω)` when `Ω' - tsupport ρ ⊆ Ω`.
-* `ContDiffBump.totalVariationOn_normed_convolution_le`: mollification by a normalized bump of outer
-  radius `r` does not increase variation from `Ω` to any open set whose closed `r`-neighbourhood
-  lies in `Ω`.
-* `TauCeti.exists_mollifier_seq_of_isCompact_closure`: local smooth approximation with an
+* {forward}`TauCeti.totalVariationOn_convolution_le`: the convolution estimate
+  $`|D(\rho \star u)|(\Omega') \le \|\rho\|_1 \, |Du|(\Omega)` when
+  $`\Omega' - \operatorname{tsupport}(\rho) \subseteq \Omega`.
+* {forward}`ContDiffBump.totalVariationOn_normed_convolution_le`: mollification by a normalized bump
+  of outer radius $`r` does not increase variation from $`\Omega` to any open set whose closed
+  $`r`-neighbourhood lies in $`\Omega`.
+* {forward}`TauCeti.exists_mollifier_seq_of_isCompact_closure`: local smooth approximation with an
   eventual variation bound on an open set whose closure is a compact subset of the domain.
-* `TauCeti.tendsto_totalVariationOn_normed_convolution`: on the whole space, the variations of
-  mollifications with shrinking radii converge to the variation of the function.
-* `TauCeti.tendsto_lintegral_enorm_fderiv_normed_convolution`: the same limit written as the
-  integrals `∫ ‖∇(ρ_ε ⋆ u)‖` of the smooth mollifications.
+* {forward}`TauCeti.tendsto_totalVariationOn_normed_convolution`: on the whole space, the variations
+  of mollifications with shrinking radii converge to the variation of the function.
+* {forward}`TauCeti.tendsto_lintegral_enorm_fderiv_normed_convolution`: the same limit written as
+  the integrals $`\int \|\nabla(\rho_\varepsilon \star u)\|` of the smooth mollifications.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.1.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.2.2.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.2.2.
 -/
 
 public section
@@ -68,9 +75,10 @@ open scoped ENNReal Convolution Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω Ω' : Opens E} {u ρ : E → ℝ}
 
-/-- **The convolution estimate for total variation.** If `ρ` is integrable with compact support
-and every translate `Ω' - t` with `t ∈ tsupport ρ` lies in `Ω`, then convolving a function locally
-integrable on `Ω` with `ρ` gives `|D(ρ ⋆ u)|(Ω') ≤ ‖ρ‖₁ |Du|(Ω)`. -/
+/-- *The convolution estimate for total variation.* If {lean}`ρ` is integrable with compact support
+and every translate $`\Omega' - t` with $`t \in \operatorname{tsupport}(\rho)` lies in {lean}`Ω`,
+then convolving a function locally integrable on {lean}`Ω` with {lean}`ρ` gives
+$`|D(\rho \star u)|(\Omega') \le \|\rho\|_1 \, |Du|(\Omega)`. -/
 theorem totalVariationOn_convolution_le [SFinite μ] [μ.IsAddRightInvariant]
     (hρ : Integrable ρ μ) (hρc : HasCompactSupport ρ)
     (hu : LocallyIntegrableOn u Ω μ) (hΩ : ∀ t ∈ tsupport ρ, ∀ x ∈ Ω', x - t ∈ Ω) :
@@ -104,9 +112,10 @@ theorem totalVariationOn_convolution_le [SFinite μ] [μ.IsAddRightInvariant]
 
 variable [μ.IsAddHaarMeasure]
 
-/-- **Mollification does not increase variation.** For a normalized smooth bump `φ` of outer
-radius `r`, if the closed ball of radius `r` about every point of `Ω'` lies in `Ω`, then
-`|D(φ ⋆ u)|(Ω') ≤ |Du|(Ω)` for every `u` locally integrable on `Ω`. -/
+/-- *Mollification does not increase variation.* For a normalized smooth bump {lean}`φ` of outer
+radius $`r`, if the closed ball of radius $`r` about every point of {lean}`Ω'` lies in {lean}`Ω`,
+then $`|D(\varphi \star u)|(\Omega') \le |Du|(\Omega)` for every {lean}`u` locally integrable on
+{lean}`Ω`. -/
 theorem _root_.ContDiffBump.totalVariationOn_normed_convolution_le (φ : ContDiffBump (0 : E))
     (hu : LocallyIntegrableOn u Ω μ) (hΩ : ∀ x ∈ Ω', closedBall x φ.rOut ⊆ Ω) :
     totalVariationOn μ Ω' (φ.normed μ ⋆[lsmul ℝ ℝ, μ] u) ≤ totalVariationOn μ Ω u := by
@@ -119,10 +128,10 @@ theorem _root_.ContDiffBump.totalVariationOn_normed_convolution_le (φ : ContDif
       rw [φ.tsupport_normed_eq, mem_closedBall_zero_iff] at ht
       simpa [dist_eq_norm] using ht
 
-/-- On an open set with compact closure inside `Ω`, a locally integrable function admits
-`C¹` approximations converging in `L¹` on each compact subset of that closure, with variation
-eventually bounded by its variation on `Ω`. The construction localizes the function to a compact
-neighbourhood before mollifying it, as in the scalar coarea proof. -/
+/-- On an open set with compact closure inside {lean}`Ω`, a locally integrable function admits
+$`C^1` approximations converging in $`L^1` on each compact subset of that closure, with variation
+eventually bounded by its variation on {lean}`Ω`. The construction localizes the function to a
+compact neighbourhood before mollifying it, as in the scalar coarea proof. -/
 theorem exists_mollifier_seq_of_isCompact_closure (hu : LocallyIntegrableOn u Ω μ)
     (hc : IsCompact (closure (Ω' : Set E))) (hsub : closure (Ω' : Set E) ⊆ Ω) :
     ∃ w : ℕ → E → ℝ, (∀ n, ContDiff ℝ 1 (w n)) ∧
@@ -161,10 +170,10 @@ theorem exists_mollifier_seq_of_isCompact_closure (hu : LocallyIntegrableOn u Ω
         (ae_restrict_mem V.isOpen.measurableSet).mono fun x hx => hu'u x (hVK hx)
     _ ≤ totalVariationOn μ Ω u := totalVariationOn_mono fun x hx => hKΩ (hVK hx)
 
-/-- **Mollification approximates the variation on the whole space.** For a locally integrable
-function `u` and normalized smooth bumps `φ i` whose outer radii tend to zero, the variations of
-the mollifications `φ i ⋆ u` on the whole space converge to the variation of `u`, finite or
-infinite. -/
+/-- *Mollification approximates the variation on the whole space.* For a locally integrable function
+{lean}`u` and normalized smooth bumps $`\varphi i` whose outer radii tend to zero, the variations of
+the mollifications $`\varphi(i) \star u` on the whole space converge to the variation of {lean}`u`,
+finite or infinite. -/
 theorem tendsto_totalVariationOn_normed_convolution {ι : Type*} {l : Filter ι}
     {φ : ι → ContDiffBump (0 : E)} (hφ : Tendsto (fun i => (φ i).rOut) l (𝓝 0))
     (hu : LocallyIntegrable u μ) :
@@ -181,10 +190,10 @@ theorem tendsto_totalVariationOn_normed_convolution {ι : Type*} {l : Filter ι}
     (hu.locallyIntegrableOn _)
     fun K hK _ => tendsto_setLIntegral_enorm_normed_convolution_sub hφ hu hK
 
-/-- **The variation as a limit of gradient integrals.** For a locally integrable function `u` on
-the whole space and normalized smooth bumps `φ i` whose outer radii tend to zero, the integrals
-`∫ ‖∇(φ i ⋆ u)‖` of the smooth mollifications converge to the variation `|Du|(E)`, finite or
-infinite. -/
+/-- *The variation as a limit of gradient integrals.* For a locally integrable function {lean}`u` on
+the whole space and normalized smooth bumps $`\varphi i` whose outer radii tend to zero, the
+integrals $`\int \|\nabla(\varphi(i) \star u)\|` of the smooth mollifications converge to the
+variation $`|Du|(E)`, finite or infinite. -/
 theorem tendsto_lintegral_enorm_fderiv_normed_convolution {ι : Type*} {l : Filter ι}
     {φ : ι → ContDiffBump (0 : E)} (hφ : Tendsto (fun i => (φ i).rOut) l (𝓝 0))
     (hu : LocallyIntegrable u μ) :

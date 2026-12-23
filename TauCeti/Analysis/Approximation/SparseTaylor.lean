@@ -16,28 +16,34 @@ import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Analysis.Normed.Lp.Summable
 import TauCeti.Analysis.Normed.Module.InfiniteSum
 import TauCeti.Analysis.Normed.Ring.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sparse Taylor approximation of affine parametric solutions
 
-The Taylor coefficients of the solution to `(A + ∑' j, z j • Ψ j) u = f` satisfy a triangular
-recurrence. Differentiating with respect to a shift of the base operator in direction `Ψ j`
-increments the corresponding exponent. This permits one-variable Cauchy estimates even when
-there are infinitely many parameters.
+The Taylor coefficients of the solution to $`\left(A + \sum_j z_j \Psi_j\right) u = f` satisfy a
+triangular recurrence. Differentiating with respect to a shift of the base operator in direction
+$`\Psi j` increments the corresponding exponent. This permits one-variable Cauchy estimates even
+when there are infinitely many parameters.
 
-The main estimate `summable_norm_paramTaylorCoeff_rpow` separates finitely many coordinates
-from a tail on which the scaled operator norms have small ℓᵖ sum. On the tail, subadditivity
-of the p-th power gives a summable majorant via `Finsupp.exists_summable_eq_sum_sub_single`.
-It works uniformly as the finitely many remaining parameters vary on a slightly enlarged
-polydisc. Each Cauchy estimate then restores one parameter at the cost of a geometric factor.
+The main estimate
+{forward (full := TauCeti.summable_norm_paramTaylorCoeff_rpow)}`summable_norm_paramTaylorCoeff_rpow`
+separates finitely many coordinates from a tail on which the scaled operator norms have small ℓᵖ
+sum. On the tail, subadditivity of the p-th power gives a summable majorant via
+{name}`Finsupp.exists_summable_eq_sum_sub_single`. It works uniformly as the finitely many remaining
+parameters vary on a slightly enlarged polydisc. Each Cauchy estimate then restores one parameter at
+the cost of a geometric factor.
 
-The absolutely convergent series solves the original equation (`hasSum_paramTaylorCoeff`).
-Stechkin's inequality turns the coefficient bound into the uniform truncation estimate in
-`exists_taylorCoeff`.
+The absolutely convergent series solves the original equation
+({forward (full := TauCeti.hasSum_paramTaylorCoeff)}`hasSum_paramTaylorCoeff`). Stechkin's
+inequality turns the coefficient bound into the uniform truncation estimate in
+{forward (full := TauCeti.exists_taylorCoeff)}`exists_taylorCoeff`.
 
 ## References
 
-* A. Cohen and R. DeVore, *Approximation of high-dimensional parametric PDEs*, Acta Numerica 24
+* A. Cohen and R. DeVore, _Approximation of high-dimensional parametric PDEs_, Acta Numerica 24
   (2015), (3.20)–(3.21), Theorem 3.9 (i) and Corollary 3.10.
 -/
 
@@ -57,7 +63,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     (A : V →L[ℂ] V) (Ψ : ℕ → V →L[ℂ] V) (f : V)
 
 /-- Taylor coefficient of the affine parametric solution at the origin, defined recursively
-by coefficient comparison. When `A` is a unit, these coefficients uniquely solve the
+by coefficient comparison. When {lean}`A` is a unit, these coefficients uniquely solve the
 coefficient equations. -/
 def paramTaylorCoeff (ν : ℕ →₀ ℕ) : V :=
   Ring.inverse A ((if ν = 0 then f else 0) -
@@ -125,8 +131,8 @@ private theorem paramTaylorCoeff_shift_sum (ν : ℕ →₀ ℕ) (j : ℕ) :
 
 variable [CompleteSpace V]
 
-/-- Shifting the base operator in direction `Ψ j` differentiates the coefficients as a
-power series in the `j`-th variable. -/
+/-- Shifting the base operator in direction {lean}`Ψ j` differentiates the coefficients as a
+power series in the {lean}`j`-th variable. -/
 theorem hasDerivAt_paramTaylorCoeff (ν : ℕ →₀ ℕ) (j : ℕ) {z : ℂ} (hz : IsUnit (A + z • Ψ j)) :
     HasDerivAt (fun w : ℂ ↦ paramTaylorCoeff (A + w • Ψ j) Ψ f ν)
       ((ν j + 1) • paramTaylorCoeff (A + z • Ψ j) Ψ f (ν + single j 1)) z := by
@@ -302,9 +308,9 @@ private theorem summable_paramTaylorCoeff_of_tail_bound (hp : 0 < p) (hR : 1 < R
     simp only [q, Real.rpow_inv_rpow (hb _) hp.ne', Real.rpow_pow_comm hR0.le,
       div_eq_mul_inv, inv_pow]
 
-/-- **Summability of Taylor coefficients** (Cohen–DeVore, Theorem 3.9 (i)).
+/-- *Summability of Taylor coefficients* (Cohen–DeVore, Theorem 3.9 (i)).
 Uniform coercivity on the complex unit polydisc transfers ℓᵖ summability of the operator
-norms to the solution coefficients for every `0 < p ≤ 1`. -/
+norms to the solution coefficients for every $`0 < p \le 1`. -/
 theorem summable_norm_paramTaylorCoeff_rpow (f : V) {r : ℝ} (hr : 0 < r)
     (hp : 0 < p) (hp1 : p ≤ 1) (hs : Summable fun i ↦ ‖Ψ i‖ ^ p)
     (h : ∀ z : ℕ → ℂ, (∀ i, ‖z i‖ ≤ 1) →
@@ -356,10 +362,10 @@ theorem hasSum_paramTaylorCoeff (hA : IsUnit A) {z : ℕ → ℂ} (hu : IsUnit (
     apply_paramTaylorCoeff_add_sum A Ψ f hA]
   by_cases hν : ν = 0 <;> simp [hν]
 
-/-- **Sparse Taylor approximation** (Cohen–DeVore, Theorem 3.9 (i) and Corollary 3.10).
+/-- *Sparse Taylor approximation* (Cohen–DeVore, Theorem 3.9 (i) and Corollary 3.10).
 For a uniformly coercive affine family with ℓᵖ operator norms, the recursively determined
 coefficients are in ℓᵖ and their series sums unconditionally on the closed complex unit
-polydisc. Keeping any `n` largest coefficients gives the uniform rate `(n + 1) ^ (1 - 1/p)`. -/
+polydisc. Keeping any $`n` largest coefficients gives the uniform rate $`(n + 1)^{1 - 1/p}`. -/
 theorem exists_taylorCoeff (A : V →L[ℂ] V) (Ψ : ℕ → V →L[ℂ] V) (f : V) {r p : ℝ}
     (hr : 0 < r) (hp : 0 < p) (hp1 : p ≤ 1) (hs : Summable fun i ↦ ‖Ψ i‖ ^ p)
     (h : ∀ z : ℕ → ℂ, (∀ i, ‖z i‖ ≤ 1) →

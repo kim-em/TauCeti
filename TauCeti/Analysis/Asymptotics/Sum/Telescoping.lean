@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial sums asymptotic to a telescoping model
 
-Let `G` be a sequence in a normed group whose norm tends to infinity, and suppose that `G` moves
-outward at a bounded angle: `‖G (k + 1) - G k‖ ≤ M (‖G (k + 1)‖ - ‖G k‖)` for every `k`. If the
-terms `S k` of a second sequence are asymptotic to the forward differences `G (k + 1) - G k`, then
-the partial sums `∑_{k < n} S k` are `G n + o(G n)`.
+Let $`G` be a sequence in a normed group whose norm tends to infinity, and suppose that $`G` moves
+outward at a bounded angle: $`\|G (k + 1) - G k\| \le M (\|G (k + 1)\| - \|G k\|)` for every $`k`.
+If the terms $`S(k)` of a second sequence are asymptotic to the forward differences
+$`G(k + 1) - G(k)`, then the partial sums $`\sum_{k < n} S k` are $`G(n) + o(G(n))`.
 
-This is a discrete Stolz–Cesàro theorem for vector-valued sequences. In the real case, a
-sequence `G` of constant sign whose absolute value `|G|` is monotone satisfies the angle condition
-with `M = 1`. In the complex case it allows models such as `G k = e^{c √k}` with `Re c > 0`, whose
-differences rotate, so that the partial sums do not grow like the sums of the norms of their
-terms.
+This is a discrete Stolz–Cesàro theorem for vector-valued sequences. In the real case, a sequence
+$`G` of constant sign whose absolute value $`|G|` is monotone satisfies the angle condition with
+$`M = 1`. In the complex case it allows models such as $`G k = e^{c \sqrt{k}}` with
+$`\operatorname{Re} c > 0`, whose differences rotate, so that the partial sums do not grow like the
+sums of the norms of their terms.
 
 Telescoping also turns a bound on the increments of a convergent sequence into a rate of
-convergence: if `v n → L` and `v (m + 1) - v m = O(m^{-(k + 1)})`, then `v n - L = O(n^{-k})`
-(`TauCeti.isBigO_sub_of_tendsto_of_isBigO_succ_sub`), since the terms `m^{-(k + 1)}` are dominated
-by those of the telescoping series `∑ (m^{-k} - (m + 1)^{-k})`
-(`TauCeti.inv_pow_succ_le_mul_inv_pow_sub_inv_pow`).
+convergence: if $`v n \to L` and $`v (m + 1) - v m = O(m^{-(k + 1)})`, then $`v n - L = O(n^{-k})`
+({forward}`TauCeti.isBigO_sub_of_tendsto_of_isBigO_succ_sub`), since the terms $`m^{-(k + 1)}` are
+dominated by those of the telescoping series $`\sum (m^{-k} - (m + 1)^{-k})`
+({forward}`TauCeti.inv_pow_succ_le_mul_inv_pow_sub_inv_pow`).
 -/
 
 public section
@@ -35,9 +38,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **Discrete Stolz–Cesàro for a model moving outward at a bounded angle.** Suppose
-`‖G n‖ → ∞` and `‖G (k + 1) - G k‖ ≤ M (‖G (k + 1)‖ - ‖G k‖)` for every `k`. If
-`S k - (G (k + 1) - G k) = o(G (k + 1) - G k)`, then `∑_{k < n} S k - G n = o(G n)`. -/
+/-- *Discrete Stolz–Cesàro for a model moving outward at a bounded angle.* Suppose
+$`\|G n\| \to \infty` and $`\|G (k + 1) - G k\| \le M (\|G (k + 1)\| - \|G k\|)` for every $`k`. If
+$`S(k) - (G(k + 1) - G(k)) = o(G(k + 1) - G(k))`, then $`\sum_{k < n} S k - G n = o(G n)`. -/
 theorem isLittleO_sum_range_sub {E : Type*} [NormedAddCommGroup E] {S G : ℕ → E} {M : ℝ}
     (hS : (fun k => S k - (G (k + 1) - G k)) =o[atTop] fun k => G (k + 1) - G k)
     (hG : ∀ k, ‖G (k + 1) - G k‖ ≤ M * (‖G (k + 1)‖ - ‖G k‖))
@@ -68,8 +71,8 @@ theorem isLittleO_sum_range_sub {E : Type*} [NormedAddCommGroup E] {S G : ℕ �
   simp only [sum_sub_distrib (f := S), sum_range_sub]
   abel
 
-/-- For `x ≥ 1` and `k ≥ 1`, `x^{-(k + 1)} ≤ 2^k / k (x^{-k} - (x + 1)^{-k})`: the terms of the
-series `∑ m^{-(k + 1)}` are dominated by those of a telescoping series. -/
+/-- For $`x \ge 1` and $`k \ge 1`, $`x^{-(k + 1)} \le 2^k / k (x^{-k} - (x + 1)^{-k})`: the terms of
+the series $`\sum m^{-(k + 1)}` are dominated by those of a telescoping series. -/
 theorem inv_pow_succ_le_mul_inv_pow_sub_inv_pow {k : ℕ} (hk : 0 < k) {x : ℝ} (hx : 1 ≤ x) :
     (x ^ (k + 1))⁻¹ ≤ 2 ^ k / k * ((x ^ k)⁻¹ - ((x + 1) ^ k)⁻¹) := by
   have hx0 : 0 < x := one_pos.trans_le hx
@@ -91,8 +94,8 @@ theorem inv_pow_succ_le_mul_inv_pow_sub_inv_pow {k : ℕ} (hk : 0 < k) {x : ℝ}
         gcongr
         exact (by positivity : (0 : ℝ) ≤ k * (x ^ k * x⁻¹)).trans hsub
 
-/-- **A rate of convergence from the increments.** If `v n → L` and the increments
-`v (m + 1) - v m` are `O(m^{-(k + 1)})`, then `v n - L = O(n^{-k})`. -/
+/-- *A rate of convergence from the increments.* If $`v n \to L` and the increments
+$`v(m + 1) - v(m)` are $`O(m^{-(k + 1)})`, then $`v n - L = O(n^{-k})`. -/
 theorem isBigO_sub_of_tendsto_of_isBigO_succ_sub {E : Type*} [NormedAddCommGroup E]
     {v : ℕ → E} {L : E} (hv : Tendsto v atTop (𝓝 L)) {k : ℕ}
     (h : (fun m => v (m + 1) - v m) =O[atTop] fun m => ((m : ℝ) ^ (k + 1))⁻¹) :

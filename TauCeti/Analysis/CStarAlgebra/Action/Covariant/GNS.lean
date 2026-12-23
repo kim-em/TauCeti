@@ -15,43 +15,54 @@ import TauCeti.Analysis.CStarAlgebra.Action.Generator.Resolvent
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The GNS covariant representation of an invariant positive functional
 
-Let `α` be a point-norm continuous action of a topological group `G` on a possibly nonunital
-C⋆-algebra `A`, and let `f` be a positive linear functional with `f (α g a) = f a`. On Mathlib's
-GNS Hilbert space `f.GNS`, the completion of `A` for the semi-inner product `⟪a, b⟫ = f (a⋆ b)`,
-the assignment `[b] ↦ [α_g b]` preserves inner products by invariance. Its extension to the
-completion is a unitary representation of `G`, `CStarAction.gnsImplementingGroup`, the GNS
-implementing group of `f`; its matrix coefficients between classes are
-`⟪[a], U_g [b]⟫ = f (a⋆ α_g(b))`, `CStarAction.inner_gnsImplementingGroup_apply_coe`.
+Let $`\alpha` be a point-norm continuous action of a topological group $`G` on a possibly nonunital
+C⋆-algebra $`A`, and let $`f` be a positive linear functional with $`f(\alpha(g, a)) = f(a)`. On
+Mathlib's GNS Hilbert space {name}`PositiveLinearMap.GNS` of $`f`, the completion of $`A` for the
+semi-inner product $`\langle a, b\rangle = f(a^\star b)`, the assignment $`[b] \mapsto [\alpha_g b]`
+preserves inner products by invariance. Its extension to the completion is a unitary representation
+of $`G`,
+{forward (full := TauCeti.CStarAction.gnsImplementingGroup)}`CStarAction.gnsImplementingGroup`, the
+GNS implementing group of $`f`; its matrix coefficients between classes are
+$`\langle [a], U_g [b]\rangle = f(a^\star \alpha_g(b))`,
+{forward (full := TauCeti.CStarAction.inner_gnsImplementingGroup_apply_coe)}`CStarAction.inner_gnsImplementingGroup_apply_coe`.
 
 The representation is strongly continuous. Orbits of classes are continuous because positive
-functionals on C⋆-algebras are bounded, so the class map `A → f.PreGNS` is continuous. Every
-vector of the completion is a uniform limit of classes, and the operators are isometric, so
-continuity passes to all orbits.
+functionals on C⋆-algebras are bounded, so the class map from $`A` to
+{name}`PositiveLinearMap.PreGNS` of $`f` is continuous. Every vector of the completion is a uniform
+limit of classes, and the operators are isometric, so continuity passes to all orbits.
 
-Together with Mathlib's GNS representation `f.gnsNonUnitalStarAlgHom`, the implementing group
-satisfies `U_g π(a) = π(α_g(a)) U_g`. This is the covariant pair
-`CStarAction.gnsCovariantRepresentation`, and conjugation by `U_g` preserves the commutant of the
-GNS von Neumann algebra, `CStarAction.gnsImplementingGroup_mul_mul_inv_mem_commutant`. For `β ≠ 0`
-every β-KMS state is invariant, `CStarAction.IsKMSState.apply_action`, so each such state has a
-GNS implementing group.
+Together with Mathlib's GNS representation {name}`PositiveLinearMap.gnsNonUnitalStarAlgHom` of $`f`,
+the implementing group satisfies $`U_g \pi(a) = \pi(\alpha_g(a)) U_g`. This is the covariant pair
+{forward (full := TauCeti.CStarAction.gnsCovariantRepresentation)}`CStarAction.gnsCovariantRepresentation`,
+and conjugation by $`U_g` preserves the commutant of the GNS von Neumann algebra,
+{forward (full := TauCeti.CStarAction.gnsImplementingGroup_mul_mul_inv_mem_commutant)}`CStarAction.gnsImplementingGroup_mul_mul_inv_mem_commutant`.
+For $`\beta \ne 0` every β-KMS state is invariant,
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Action.KMS.Basic")}`TauCeti.CStarAction.IsKMSState.apply_action`,
+so each such state has a GNS implementing group.
 
-For a real action `α`, the implementing group `U_t` is a strongly continuous unitary group, so by
-Stone's theorem it has a self-adjoint generator `H` with `U_t = exp (i t H)`, the *GNS
-Hamiltonian* `CStarAction.gnsHamiltonian`. The class of every element `a` of the domain of the
-generator `δ` of `α` lies in the domain of `H`, and `H [a] = -i [δ(a)]`,
-`CStarAction.gnsHamiltonian_apply_toPreGNS`. Consequently `⟪[b], H [a]⟫ = -i f (b⋆ δ(a))`. These
-classes form a core for `H`: the closure of the restriction of `H` to them is `H`,
-`CStarAction.gnsHamiltonian_hasCore`. Indeed, `1` lies in the resolvent set of `δ`, so every
-vector `-i ξ - H ξ` is approximated by vectors `-i [b - δ(b)]` with `b` in the domain of `δ`, and
-the shift `-i - H` of the symmetric operator `H` controls both `‖ξ‖` and `‖H ξ‖`.
+For a real action $`\alpha`, the implementing group $`U_t` is a strongly continuous unitary group,
+so by Stone's theorem it has a self-adjoint generator $`H` with $`U_t = \exp(i(t, H))`, the *GNS
+Hamiltonian* {forward (full := TauCeti.CStarAction.gnsHamiltonian)}`CStarAction.gnsHamiltonian`. The
+class of every element $`a` of the domain of the generator $`\delta` of $`\alpha` lies in the domain
+of $`H`, and $`H [a] = -i [\delta(a)]`,
+{forward (full := TauCeti.CStarAction.gnsHamiltonian_apply_toPreGNS)}`CStarAction.gnsHamiltonian_apply_toPreGNS`.
+Consequently $`\langle [b], H [a]\rangle = -i f(b^\star \delta(a))`. These classes form a core for
+$`H`: the closure of the restriction of $`H` to them is $`H`,
+{forward (full := TauCeti.CStarAction.gnsHamiltonian_hasCore)}`CStarAction.gnsHamiltonian_hasCore`.
+Indeed, $`1` lies in the resolvent set of $`\delta`, so every vector $`-i \xi - H \xi` is
+approximated by vectors $`-i [b - \delta(b)]` with $`b` in the domain of $`\delta`, and the shift
+$`-i - H` of the symmetric operator $`H` controls both $`\|\xi\|` and $`\|H \xi\|`.
 
 ## References
 
-Bratteli–Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*, second edition,
+Bratteli–Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_, second edition,
 Section 2.3.3, Corollary 2.3.17, for the unitary implementation of an automorphism leaving a
 state invariant; Corollary 3.1.7, for invariant cores.
 -/
@@ -82,8 +93,9 @@ private theorem preGNSIsometry_apply (hf : ∀ g a, f (α g a) = f a) (g : G) (b
     preGNSIsometry α hf g b = f.toPreGNS (α g (f.ofPreGNS b)) := by
   simp [preGNSIsometry]
 
-/-- The **GNS implementing group** of a positive functional `f` invariant under `α`: the unitary
-representation of `G` on the GNS Hilbert space extending `[b] ↦ [α_g b]`. -/
+/-- The *GNS implementing group* of a positive functional {lean}`f` invariant under {lean}`α`: the
+unitary representation of {lean}`G` on the GNS Hilbert space extending $`[b] \mapsto [\alpha_g b]`.
+-/
 def gnsImplementingGroup (hf : ∀ g a, f (α g a) = f a) : ContRepresentation ℂ G f.GNS :=
   .ofMonoidHom
     { toFun g := (preGNSIsometry α hf g).toContinuousLinearMap.completion
@@ -100,7 +112,7 @@ def gnsImplementingGroup (hf : ∀ g a, f (α g a) = f a) : ContRepresentation �
 
 variable (hf : ∀ g a, f (α g a) = f a)
 
-/-- The implementing group sends the class of `b` to the class of `α_g b`. -/
+/-- The implementing group sends the class of {lean}`b` to the class of $`\alpha_g b`. -/
 @[simp]
 theorem gnsImplementingGroup_apply_coe (g : G) (b : f.PreGNS) :
     α.gnsImplementingGroup hf g b = (f.toPreGNS (α g (f.ofPreGNS b)) : f.GNS) :=
@@ -108,7 +120,7 @@ theorem gnsImplementingGroup_apply_coe (g : G) (b : f.PreGNS) :
   (ContinuousLinearMap.completion_apply_coe _ b).trans <|
     congrArg _ (preGNSIsometry_apply α hf g b)
 
-/-- The implementing group sends the class of `a` to the class of `α_g a`. -/
+/-- The implementing group sends the class of {lean}`a` to the class of $`\alpha_g a`. -/
 -- Not a simp lemma: `toGNS_apply` already rewrites the class map to the completion embedding.
 theorem gnsImplementingGroup_apply_toGNS (g : G) (a : A) :
     α.gnsImplementingGroup hf g (f.toGNS a) = f.toGNS (α g a) := by
@@ -123,7 +135,7 @@ theorem isUnitary_gnsImplementingGroup : (α.gnsImplementingGroup hf).IsUnitary 
       (preGNSIsometry α hf g).norm_map b
 
 /-- Matrix coefficients of the implementing group between classes:
-`⟪[a], U_g [b]⟫ = f (a⋆ α_g(b))`. -/
+$`\langle [a], U_g [b]\rangle = f(a^\star \alpha_g(b))`. -/
 theorem inner_gnsImplementingGroup_apply_coe (g : G) (a b : A) :
     ⟪(f.toPreGNS a : f.GNS), α.gnsImplementingGroup hf g (f.toPreGNS b)⟫_ℂ =
       f (star a * α g b) := by
@@ -141,8 +153,9 @@ theorem continuous_gnsImplementingGroup_apply (v : f.GNS) :
       f.continuous_toPreGNS.comp (α.continuous_orbit _)
   · rwa [((α.isUnitary_gnsImplementingGroup hf).isometry g).dist_eq]
 
-/-- The **GNS covariant representation** of a positive functional `f` invariant under `α`: Mathlib's
-GNS representation of `A` on `f.GNS`, together with the GNS implementing group. -/
+/-- The *GNS covariant representation* of a positive functional {lean}`f` invariant under {lean}`α`:
+Mathlib's GNS representation of {lean}`A` on {lean}`f.GNS`, together with the GNS implementing
+group. -/
 def gnsCovariantRepresentation : CovariantRepresentation α f.GNS where
   coefficient := f.gnsNonUnitalStarAlgHom
   group := α.gnsImplementingGroup hf
@@ -210,8 +223,9 @@ private abbrev gnsGroup (hf : ∀ t a, f (α t a) = f a) : StronglyContinuousGro
 private theorem isUnitary_gnsGroup (hf : ∀ t a, f (α t a) = f a) : (α.gnsGroup hf).IsUnitary :=
   (α.isUnitary_gnsImplementingGroup hf).isUnitary_toStronglyContinuousGroup _
 
-/-- The **GNS Hamiltonian** of a positive functional `f` invariant under a real action `α`: the
-self-adjoint Stone generator `H` of the GNS implementing group, `U_t = exp (i t H)`. -/
+/-- The *GNS Hamiltonian* of a positive functional {lean}`f` invariant under a real action
+{lean}`α`: the self-adjoint Stone generator $`H` of the GNS implementing group,
+$`U_t = \exp(i(t, H))`. -/
 def gnsHamiltonian (hf : ∀ t a, f (α t a) = f a) : f.GNS →ₗ.[ℂ] f.GNS :=
   (α.gnsGroup hf).stoneGenerator (α.isUnitary_gnsGroup hf)
 
@@ -227,7 +241,8 @@ theorem gnsHamiltonian_def :
 theorem isSelfAdjoint_gnsHamiltonian : IsSelfAdjoint (α.gnsHamiltonian hf) :=
   (α.gnsGroup hf).isSelfAdjoint_stoneGenerator _
 
-/-- The orbit of the class of a domain element of `δ` has derivative `[δ(a)]` at `0`. -/
+/-- The orbit of the class of a domain element of $`\delta` has derivative $`[\delta(a)]` at $`0`.
+-/
 private theorem hasDerivAt_gnsGroup_toPreGNS (a : α.generator.domain) :
     HasDerivAt (fun t : ℝ => α.gnsGroup hf t (f.toPreGNS a))
       (f.toPreGNS (α.generator a) : f.GNS) 0 := by
@@ -235,7 +250,7 @@ private theorem hasDerivAt_gnsGroup_toPreGNS (a : α.generator.domain) :
     (α.hasDerivAt_zero a)
   simpa [Function.comp_def] using h
 
-/-- The class of an element of the domain of the generator `δ` lies in the domain of the GNS
+/-- The class of an element of the domain of the generator $`\delta` lies in the domain of the GNS
 Hamiltonian. -/
 theorem toPreGNS_mem_gnsHamiltonian_domain (a : α.generator.domain) :
     (f.toPreGNS a : f.GNS) ∈ (α.gnsHamiltonian hf).domain := by
@@ -243,8 +258,8 @@ theorem toPreGNS_mem_gnsHamiltonian_domain (a : α.generator.domain) :
     StronglyContinuousGroup.mem_complexDomain_iff]
   exact (α.gnsGroup hf).mem_domain_of_hasDerivAt_zero (α.hasDerivAt_gnsGroup_toPreGNS hf a)
 
-/-- The GNS Hamiltonian acts on classes of domain elements of the generator `δ` by
-`H [a] = -i [δ(a)]`. -/
+/-- The GNS Hamiltonian acts on classes of domain elements of the generator $`\delta` by
+$`H [a] = -i [\delta(a)]`. -/
 @[simp]
 theorem gnsHamiltonian_apply_toPreGNS (a : α.generator.domain) :
     α.gnsHamiltonian hf ⟨f.toPreGNS a, α.toPreGNS_mem_gnsHamiltonian_domain hf a⟩ =
@@ -255,7 +270,7 @@ theorem gnsHamiltonian_apply_toPreGNS (a : α.generator.domain) :
     (α.gnsGroup hf).generator_eq_of_hasDerivAt_zero (α.hasDerivAt_gnsGroup_toPreGNS hf a)]
 
 /-- Matrix coefficients of the GNS Hamiltonian between classes:
-`⟪[b], H [a]⟫ = -i f (b⋆ δ(a))`. -/
+$`\langle [b], H [a]\rangle = -i f(b^\star \delta(a))`. -/
 theorem inner_toPreGNS_gnsHamiltonian_apply_toPreGNS (b : A) (a : α.generator.domain) :
     ⟪(f.toPreGNS b : f.GNS),
         α.gnsHamiltonian hf ⟨f.toPreGNS a, α.toPreGNS_mem_gnsHamiltonian_domain hf a⟩⟫_ℂ =
@@ -263,8 +278,8 @@ theorem inner_toPreGNS_gnsHamiltonian_apply_toPreGNS (b : A) (a : α.generator.d
   rw [gnsHamiltonian_apply_toPreGNS, inner_smul_right, Completion.inner_coe, preGNS_inner_def]
   simp
 
-/-- Every vector `ξ` of the domain of the GNS Hamiltonian is the limit of classes `[b n]` of
-domain elements of `δ` whose images `H [b n]` converge to `H ξ`. -/
+/-- Every vector {lean}`ξ` of the domain of the GNS Hamiltonian is the limit of classes $`[b(n)]` of
+domain elements of $`\delta` whose images $`H [b(n)]` converge to $`H \xi`. -/
 private theorem exists_tendsto_gnsHamiltonian (ξ : (α.gnsHamiltonian hf).domain) :
     ∃ b : ℕ → α.generator.domain,
       Tendsto (fun n => (f.toPreGNS (b n) : f.GNS)) atTop (𝓝 ξ) ∧
@@ -311,8 +326,8 @@ private theorem exists_tendsto_gnsHamiltonian (ξ : (α.gnsHamiltonian hf).domai
   · simpa [x, LinearPMap.map_sub] using
       (tendsto_const_nhds (x := α.gnsHamiltonian hf ξ)).sub hHxn
 
-/-- The classes of the domain elements of the generator `δ` form a core for the GNS Hamiltonian:
-`H` is the closure of its restriction to them. -/
+/-- The classes of the domain elements of the generator $`\delta` form a core for the GNS
+Hamiltonian: $`H` is the closure of its restriction to them. -/
 theorem gnsHamiltonian_hasCore :
     (α.gnsHamiltonian hf).HasCore (α.generator.domain.map f.toGNS.toLinearMap) := by
   set H := α.gnsHamiltonian hf

@@ -21,76 +21,89 @@ import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Topology.Compactness.SigmaCompact
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarea formula for total variation
 
-For a function `u` on an open set `Ω` of a finite-dimensional real inner product space, the
-**coarea formula** `|Du|(Ω) = ∫_ℝ P({u > t}; Ω) dt` expresses the total variation of `u` as the
-integral over all levels of the perimeters of its superlevel sets. Here `|Du|(Ω)` is the
-variational supremum `TauCeti.totalVariationOn` and `P(·; Ω)` is `TauCeti.perimeter`, both
-against an additive Haar measure; the level integral is an extended Lebesgue integral.
+For a function $`u` on an open set $`\Omega` of a finite-dimensional real inner product space, the
+*coarea formula* $`|Du|(\Omega) = \int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt` expresses the total
+variation of $`u` as the integral over all levels of the perimeters of its superlevel sets. Here
+$`|Du|(\Omega)` is the variational supremum {name}`TauCeti.totalVariationOn` and $`P(\cdot; \Omega)`
+is {name}`TauCeti.perimeter`, both against an additive Haar measure; the level integral is an
+extended Lebesgue integral.
 
-The formula holds for every function locally integrable on `Ω`
-(`TauCeti.totalVariationOn_eq_lintegral_perimeter`). The proof has three steps.
+The formula holds for every function locally integrable on $`\Omega`
+({forward}`TauCeti.totalVariationOn_eq_lintegral_perimeter`). The proof has three steps.
 
-* The layer-cake formula for the distributional pairing, `∫ u div φ = ∫_ℝ (∫_{u > t} div φ) dt`,
-  follows from writing `u x = ∫_ℝ (1_{t < u x} - 1_{t < 0}) dt`, Fubini's theorem and
-  `∫ div φ = 0`. Testing each superlevel set against the same vector field gives the coarea
-  inequality `|Du|(Ω) ≤ ∫_ℝ P({u > t}; Ω) dt`.
-* For `u` locally Lipschitz on `Ω`, in particular `C¹`, the reverse inequality holds and
-  `∫_ℝ P({u > t}; Ω) dt = ∫_Ω ‖Du‖`. The indicator of `{u > t}` is the pointwise limit of
-  `ψ ((n + 1) (u - t))` for the smooth transition function `ψ`. Lower semicontinuity bounds
-  `P({u > t}; Ω)` by the variations of these locally Lipschitz functions, and Fatou's lemma and
-  Tonelli's theorem integrate the bound over `t`.
-* For a general locally integrable `u`, the reverse inequality is first proved on open sets `Ω'`
-  with compact closure in `Ω`. There the mollifications of `u` satisfy it by the previous step and
-  the convolution estimate `ContDiffBump.totalVariationOn_normed_convolution_le`. Since
-  `∫_ℝ μ (({w > t} ∆ {u > t}) ∩ K) dt = ∫_K |w - u|`, along a subsequence their superlevel sets
-  converge locally in measure to those of `u` at almost every level. Lower semicontinuity of the
-  perimeter and Fatou's lemma then pass the inequality to `u`. An exhaustion of `Ω`, inner
-  continuity of the perimeter in the open set and monotone convergence finish the proof.
+* The layer-cake formula for the distributional pairing,
+  $`\int u \operatorname{div}(\varphi) = \int_{\mathbb{R}} \left(\int_{\{u > t\}} \operatorname{div}(\varphi)\right) dt`,
+  follows from writing $`u(x) = \int_{\mathbb{R}} (1_{t < u(x)} - 1_{t < 0})\,dt`, Fubini's theorem
+  and $`\int \operatorname{div}(\varphi) = 0`. Testing each superlevel set against the same vector
+  field gives the coarea inequality $`|Du|(\Omega) \le \int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt`.
+* For $`u` locally Lipschitz on $`\Omega`, in particular $`C^1`, the reverse inequality holds and
+  $`\int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt = \int_\Omega \|Du\|`. The indicator of $`\{u > t\}`
+  is the pointwise limit of $`\psi ((n + 1) (u - t))` for the smooth transition function $`\psi`.
+  Lower semicontinuity bounds $`P(\{u > t\}; \Omega)` by the variations of these locally Lipschitz
+  functions, and Fatou's lemma and Tonelli's theorem integrate the bound over $`t`.
+* For a general locally integrable $`u`, the reverse inequality is first proved on open sets
+  $`\Omega'` with compact closure in $`\Omega`. There the mollifications of $`u` satisfy it by the
+  previous step and the convolution estimate
+  {name}`ContDiffBump.totalVariationOn_normed_convolution_le`. Since
+  $`\int_{\mathbb{R}} \mu((\{w > t\} \mathbin{\Delta} \{u > t\}) \cap K)\,dt = \int_K |w - u|`,
+  along a subsequence their superlevel sets converge locally in measure to those of $`u` at almost
+  every level. Lower semicontinuity of the perimeter and Fatou's lemma then pass the inequality to
+  $`u`. An exhaustion of $`\Omega`, inner continuity of the perimeter in the open set and monotone
+  convergence finish the proof.
 
-Fatou's lemma and monotone convergence need the level perimeter `t ↦ P({u > t}; Ω)` to be
-measurable (`TauCeti.measurable_perimeter_setOf_lt`). It is lower semicontinuous at every level
-`t` with `μ ({u = t} ∩ Ω) = 0`, so at all but countably many levels.
+Fatou's lemma and monotone convergence need the level perimeter $`t \mapsto P(\{u > t\}; \Omega)` to
+be measurable ({forward}`TauCeti.measurable_perimeter_setOf_lt`). It is lower semicontinuous at
+every level $`t` with $`\mu(\{u = t\} \cap \Omega) = 0`, so at all but countably many levels.
 
-If `u` moreover has locally finite variation on `Ω`, the formula holds at the level of measures:
-the variation measure `|Du|` (`TauCeti.variationMeasure`) is the superposition
-`|Du| = ∫_ℝ |D1_{u > t}| dt` of the perimeter measures of the superlevel sets, so that
-`|Du|(B) = ∫_ℝ |D1_{u > t}|(B) dt` for every Borel set `B ⊆ Ω`
-(`TauCeti.variationMeasure_eq_bind`). Applying the coarea formula on each set `V j` of an
-exhaustion of `Ω` by relatively compact open sets shows that almost every superlevel set has
-locally finite perimeter in `Ω`. The two measures then agree on open subsets of `Ω` by the coarea
-formula there, and are finite on each `V j`, so they agree on all Borel sets. Since the definition
-of the variation measure involves a choice depending on local finiteness, the measurability of
-`t ↦ |D1_{u > t}|` is proved separately, by a π-λ argument on each `V j`.
+If $`u` moreover has locally finite variation on $`\Omega`, the formula holds at the level of
+measures: the variation measure $`|Du|` ({name}`TauCeti.variationMeasure`) is the superposition
+$`|Du| = \int_{\mathbb{R}} |D1_{\{u > t\}}|\,dt` of the perimeter measures of the superlevel sets,
+so that $`|Du|(B) = \int_{\mathbb{R}} |D1_{\{u > t\}}|(B)\,dt` for every Borel set
+$`B \subseteq \Omega` ({forward}`TauCeti.variationMeasure_eq_bind`). Applying the coarea formula on
+each set $`V(j)` of an exhaustion of $`\Omega` by relatively compact open sets shows that almost
+every superlevel set has locally finite perimeter in $`\Omega`. The two measures then agree on open
+subsets of $`\Omega` by the coarea formula there, and are finite on each $`V(j)`, so they agree on
+all Borel sets. Since the definition of the variation measure involves a choice depending on local
+finiteness, the measurability of $`t \mapsto |D1_{\{u > t\}}|` is proved separately, by a π-λ
+argument on each $`V(j)`.
 
 ## Main declarations
 
-* `TauCeti.integral_divergenceCLM_mul_eq_integral_integral_indicator`: the layer-cake formula for
-  the pairing of `u` with `div φ`, in any finite-dimensional real normed space.
-* `TauCeti.totalVariationOn_le_lintegral_perimeter`: the coarea inequality.
-* `LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv`: for locally Lipschitz
-  `u`, `∫_ℝ P({u > t}; Ω) dt = ∫_Ω ‖Du‖`.
-* `TauCeti.measurable_perimeter_setOf_lt`: the perimeter of `{u > t}` is measurable in `t`.
-* `TauCeti.totalVariationOn_eq_lintegral_perimeter`: the coarea formula
-  `|Du|(Ω) = ∫_ℝ P({u > t}; Ω) dt` for locally integrable `u`.
-* `TauCeti.ae_perimeter_setOf_lt_lt_top`: if `u` is locally integrable on `Ω` and `|Du|(Ω) < ∞`,
-  then `{u > t}` has finite perimeter in `Ω` for almost every `t`.
-* `TauCeti.exists_perimeter_setOf_lt_le_totalVariationOn`: some level in `(0,1)` has perimeter
-  bounded by the total variation.
-* `TauCeti.ae_exists_perimeter_setOf_lt_ne_top`: if `u` has locally finite variation on `Ω`, then
-  `{u > t}` has locally finite perimeter in `Ω` for almost every `t`.
-* `TauCeti.measurable_variationMeasure_indicator_setOf_lt`: the perimeter measure
-  `|D1_{u > t}|` on `Ω` is measurable in `t`.
-* `TauCeti.variationMeasure_eq_bind`, `TauCeti.variationMeasure_apply_eq_lintegral` and
-  `TauCeti.lintegral_variationMeasure_eq_lintegral_lintegral`: the coarea formula
-  `|Du| = ∫_ℝ |D1_{u > t}| dt` for the variation measure, on Borel sets and for integrals.
+* {forward}`TauCeti.integral_divergenceCLM_mul_eq_integral_integral_indicator`: the layer-cake
+  formula for the pairing of $`u` with $`\operatorname{div}(\varphi)`, in any finite-dimensional
+  real normed space.
+* {forward}`TauCeti.totalVariationOn_le_lintegral_perimeter`: the coarea inequality.
+* {forward}`LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv`: for locally
+  Lipschitz $`u`, $`\int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt = \int_\Omega \|Du\|`.
+* {forward}`TauCeti.measurable_perimeter_setOf_lt`: the perimeter of $`\{u > t\}` is measurable in
+  $`t`.
+* {forward}`TauCeti.totalVariationOn_eq_lintegral_perimeter`: the coarea formula
+  $`|Du|(\Omega) = \int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt` for locally integrable $`u`.
+* {forward}`TauCeti.ae_perimeter_setOf_lt_lt_top`: if $`u` is locally integrable on $`\Omega` and
+  $`|Du|(\Omega) < \infty`, then $`\{u > t\}` has finite perimeter in $`\Omega` for almost every
+  $`t`.
+* {forward}`TauCeti.exists_perimeter_setOf_lt_le_totalVariationOn`: some level in $`(0,1)` has
+  perimeter bounded by the total variation.
+* {forward}`TauCeti.ae_exists_perimeter_setOf_lt_ne_top`: if $`u` has locally finite variation on
+  $`\Omega`, then $`\{u > t\}` has locally finite perimeter in $`\Omega` for almost every $`t`.
+* {forward}`TauCeti.measurable_variationMeasure_indicator_setOf_lt`: the perimeter measure
+  $`|D1_{\{u > t\}}|` on $`\Omega` is measurable in $`t`.
+* {forward}`TauCeti.variationMeasure_eq_bind`,
+  {forward}`TauCeti.variationMeasure_apply_eq_lintegral` and
+  {forward}`TauCeti.lintegral_variationMeasure_eq_lintegral_lintegral`: the coarea formula
+  $`|Du| = \int_{\mathbb{R}} |D1_{\{u > t\}}|\,dt` for the variation measure, on Borel sets and for
+  integrals.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.5,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.5,
   Theorem 5.9.
 -/
 
@@ -113,8 +126,9 @@ variable [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [Bore
   {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E} {u : E → ℝ}
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- For `u` locally integrable on `Ω` and a test function `ψ` on `Ω`, the signed layer-cake
-integrand `(x, t) ↦ ψ x * (1_{t < u x} - 1_{t < 0})` is integrable on `Ω × ℝ`. -/
+/-- For {lean}`u` locally integrable on {lean}`Ω` and a test function {lean}`ψ` on {lean}`Ω`, the
+signed layer-cake integrand $`(x, t) \mapsto \psi(x) \cdot (1_{t < u(x)} - 1_{t < 0})` is integrable
+on $`\Omega \times \mathbb{R}`. -/
 private theorem integrable_mul_indicator_Iio_sub_indicator_Iio_zero [OpensMeasurableSpace E]
     (hu : LocallyIntegrableOn u Ω μ) (ψ : 𝓓(Ω, ℝ)) :
     Integrable (fun p : E × ℝ => ψ p.1 * ((Iio (u p.1)).indicator 1 p.2 - (Iio 0).indicator 1 p.2))
@@ -146,10 +160,12 @@ private theorem integrable_mul_indicator_Iio_sub_indicator_Iio_zero [OpensMeasur
   simp_rw [norm_mul, integral_const_mul]
   simpa using (TestFunction.integrable_smul ψ hu).integrableOn.norm
 
-/-- **The layer-cake formula for the distributional pairing.** For `u` locally integrable on `Ω`
-and a test vector field `φ` on `Ω`, the pairing of `u` with `div φ` is the integral over all
-levels `t` of the pairings of the superlevel sets `{u > t}`:
-`∫ u div φ = ∫_ℝ (∫_{u > t} div φ) dt`. -/
+/-- *The layer-cake formula for the distributional pairing.* For {lean}`u` locally integrable on
+{lean}`Ω` and a test vector field {lean}`φ` on {lean}`Ω`, the pairing of {lean}`u` with
+$`\operatorname{div}(\varphi)` is the integral over all levels $`t` of the pairings of the
+superlevel sets $`\{u > t\}`:
+$`\int u \operatorname{div}(\varphi) = \int_{\mathbb{R}} \left(\int_{\{u > t\}} \operatorname{div}(\varphi)\right) dt`.
+-/
 theorem integral_divergenceCLM_mul_eq_integral_integral_indicator
     (hu : LocallyIntegrableOn u Ω μ) (φ : 𝓓(Ω, E)) :
     ∫ x, divergenceCLM φ x * u x ∂μ =
@@ -193,9 +209,9 @@ end NormedSpace
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E} {u : E → ℝ}
 
-/-- **The coarea inequality.** For `u` locally integrable on `Ω`, against an additive Haar
-measure, the total variation of `u` is at most the integral of the perimeters of its superlevel
-sets: `|Du|(Ω) ≤ ∫_ℝ P({u > t}; Ω) dt`. -/
+/-- *The coarea inequality.* For {lean}`u` locally integrable on {lean}`Ω`, against an additive Haar
+measure, the total variation of {lean}`u` is at most the integral of the perimeters of its
+superlevel sets: $`|Du|(\Omega) \le \int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt`. -/
 theorem totalVariationOn_le_lintegral_perimeter (hu : LocallyIntegrableOn u Ω μ) :
     totalVariationOn μ Ω u ≤ ∫⁻ t, perimeter μ Ω {x | t < u x} := by
   refine totalVariationOn_le_iff.mpr fun φ hφ => ?_
@@ -205,8 +221,8 @@ theorem totalVariationOn_le_lintegral_perimeter (hu : LocallyIntegrableOn u Ω �
 
 /-! ### The coarea formula for locally Lipschitz functions -/
 
-/-- The variation of the smoothed superlevel function `ψ (c (u - t))` of a locally Lipschitz `u`
-is `∫_Ω c ψ'(c (u - t)) ‖Du‖`. -/
+/-- The variation of the smoothed superlevel function $`\psi (c (u - t))` of a locally Lipschitz
+{lean}`u` is $`\int_\Omega c\, \psi'(c (u - t))\, \|Du\|`. -/
 private theorem totalVariationOn_smoothTransition_comp (hu : LocallyLipschitzOn Ω u) {c : ℝ}
     (hc : 0 ≤ c) (t : ℝ) :
     totalVariationOn μ Ω (fun x => Real.smoothTransition (c * (u x - t))) =
@@ -219,9 +235,9 @@ private theorem totalVariationOn_smoothTransition_comp (hu : LocallyLipschitzOn 
     mul_comm, eNorm_smul,
     Real.eNorm_of_nonneg (mul_nonneg hc Real.smoothTransition.monotone.deriv_nonneg)]
 
-/-- The indicator of `{u > t}` is the pointwise limit of the smoothed superlevel functions
-`ψ ((n + 1) (u - t))`, so by lower semicontinuity their variations bound the perimeter of
-`{u > t}`. -/
+/-- The indicator of $`\{u > t\}` is the pointwise limit of the smoothed superlevel functions
+$`\psi ((n + 1) (u - t))`, so by lower semicontinuity their variations bound the perimeter of
+$`\{u > t\}`. -/
 private theorem perimeter_le_liminf_totalVariationOn_smoothTransition_comp
     (hu : LocallyLipschitzOn Ω u) (t : ℝ) :
     perimeter μ Ω {x | t < u x} ≤ liminf (fun n : ℕ => totalVariationOn μ Ω
@@ -253,10 +269,10 @@ private theorem perimeter_le_liminf_totalVariationOn_smoothTransition_comp
   · exact Real.smoothTransition.enorm_sub_indicator_le_one _ _ x
   · exact tendsto_iff_eNorm_sub_tendsto_zero.mp (Real.smoothTransition.tendsto_indicator u t x)
 
-/-- **The coarea formula for locally Lipschitz functions.** If `u` is locally Lipschitz on `Ω`,
-in particular if it is `C¹` there, then against an additive Haar measure the perimeters of its
-superlevel sets integrate to the integral of the norm of its derivative:
-`∫_ℝ P({u > t}; Ω) dt = ∫_Ω ‖Du‖`. -/
+/-- *The coarea formula for locally Lipschitz functions.* If {lean}`u` is locally Lipschitz on
+{lean}`Ω`, in particular if it is $`C^1` there, then against an additive Haar measure the perimeters
+of its superlevel sets integrate to the integral of the norm of its derivative:
+$`\int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt = \int_\Omega \|Du\|`. -/
 theorem _root_.LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv
     (hu : LocallyLipschitzOn Ω u) :
     ∫⁻ t, perimeter μ Ω {x | t < u x} = ∫⁻ x in Ω, ‖fderiv ℝ u x‖ₑ ∂μ := by
@@ -297,7 +313,7 @@ theorem _root_.LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fder
 /-! ### Measurability in the level -/
 
 omit [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- The perimeters of the superlevel sets only see `u` almost everywhere on `Ω`. -/
+/-- The perimeters of the superlevel sets only see {lean}`u` almost everywhere on {lean}`Ω`. -/
 private theorem perimeter_setOf_lt_congr_ae {v : E → ℝ} (h : u =ᵐ[μ.restrict Ω] v) (t : ℝ) :
     perimeter μ Ω {x | t < u x} = perimeter μ Ω {x | t < v x} := by
   refine perimeter_congr_ae ?_
@@ -305,8 +321,8 @@ private theorem perimeter_setOf_lt_congr_ae {v : E → ℝ} (h : u =ᵐ[μ.restr
   simp only [hx]
 
 omit [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- For a measurable `u`, the perimeter of `{u > t}` in `Ω` is lower semicontinuous in `t` at every
-level `t` whose level set `{u = t}` is null in `Ω`. -/
+/-- For a measurable {lean}`u`, the perimeter of $`\{u > t\}` in {lean}`Ω` is lower semicontinuous
+in {lean}`t` at every level {lean}`t` whose level set $`\{u = t\}` is null in {lean}`Ω`. -/
 private theorem lowerSemicontinuousAt_perimeter_setOf_lt [OpensMeasurableSpace E]
     [IsLocallyFiniteMeasure μ] (hu : Measurable u) {t : ℝ}
     (ht : μ.restrict Ω {x | u x = t} = 0) :
@@ -337,8 +353,9 @@ private theorem lowerSemicontinuousAt_perimeter_setOf_lt [OpensMeasurableSpace E
     exact abs_sub_le_iff.2 ⟨by linarith, by linarith⟩
 
 omit [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- **Measurability in the level.** For `u` almost everywhere measurable on `Ω`, the perimeter of
-the superlevel set `{u > t}` in `Ω` is a measurable function of the level `t`. -/
+/-- *Measurability in the level.* For {lean}`u` almost everywhere measurable on {lean}`Ω`, the
+perimeter of the superlevel set $`\{u > t\}` in {lean}`Ω` is a measurable function of the level
+{lean}`t`. -/
 theorem measurable_perimeter_setOf_lt [OpensMeasurableSpace E] [IsLocallyFiniteMeasure μ]
     (hu : AEMeasurable u (μ.restrict Ω)) : Measurable fun t => perimeter μ Ω {x | t < u x} := by
   simp_rw [perimeter_setOf_lt_congr_ae hu.ae_eq_mk]
@@ -352,8 +369,9 @@ theorem measurable_perimeter_setOf_lt [OpensMeasurableSpace E] [IsLocallyFiniteM
 
 /-! ### The coarea formula for locally integrable functions -/
 
-/-- The reverse coarea inequality `∫_ℝ P({u > t}; Ω') dt ≤ |Du|(Ω)` for a measurable `u` locally
-integrable on `Ω` and an open `Ω'` whose closure is a compact subset of `Ω`. -/
+/-- The reverse coarea inequality $`\int_{\mathbb{R}} P(\{u > t\}; \Omega')\,dt \le |Du|(\Omega)`
+for a measurable {lean}`u` locally integrable on {lean}`Ω` and an open {lean}`Ω'` whose closure is a
+compact subset of {lean}`Ω`. -/
 private theorem lintegral_perimeter_le_of_isCompact_closure (hum : Measurable u)
     (hu : LocallyIntegrableOn u Ω μ) {Ω' : Opens E} (hc : IsCompact (closure (Ω' : Set E)))
     (hsub : closure (Ω' : Set E) ⊆ Ω) :
@@ -393,9 +411,10 @@ private theorem lintegral_perimeter_le_of_isCompact_closure (hum : Measurable u)
           rwa [hL.lintegral_perimeter_eq_setLIntegral_enorm_fderiv,
             ← hL.totalVariationOn_eq_setLIntegral_enorm_fderiv])).trans_eq (liminf_const _)
 
-/-- **The coarea formula for total variation.** For `u` locally integrable on `Ω`, against an
-additive Haar measure, the total variation of `u` is the integral of the perimeters of its
-superlevel sets: `|Du|(Ω) = ∫_ℝ P({u > t}; Ω) dt`, finite or infinite. -/
+/-- *The coarea formula for total variation.* For {lean}`u` locally integrable on {lean}`Ω`, against
+an additive Haar measure, the total variation of {lean}`u` is the integral of the perimeters of its
+superlevel sets: $`|Du|(\Omega) = \int_{\mathbb{R}} P(\{u > t\}; \Omega)\,dt`, finite or infinite.
+-/
 theorem totalVariationOn_eq_lintegral_perimeter (hu : LocallyIntegrableOn u Ω μ) :
     totalVariationOn μ Ω u = ∫⁻ t, perimeter μ Ω {x | t < u x} := by
   refine le_antisymm (totalVariationOn_le_lintegral_perimeter hu) ?_
@@ -418,14 +437,16 @@ theorem totalVariationOn_eq_lintegral_perimeter (hu : LocallyIntegrableOn u Ω �
         iSup_le fun j => lintegral_perimeter_le_of_isCompact_closure hum.measurable_mk hv (hVc j)
           (hVΩ j)
 
-/-- If `u` is locally integrable on `Ω` and has finite total variation on `Ω`, then its superlevel
-sets `{u > t}` have finite perimeter in `Ω` for almost every level `t`. -/
+/-- If {lean}`u` is locally integrable on {lean}`Ω` and has finite total variation on {lean}`Ω`,
+then its superlevel sets $`\{u > t\}` have finite perimeter in {lean}`Ω` for almost every level
+$`t`.
+-/
 theorem ae_perimeter_setOf_lt_lt_top (hu : LocallyIntegrableOn u Ω μ)
     (h : totalVariationOn μ Ω u ≠ ∞) : ∀ᵐ t, perimeter μ Ω {x | t < u x} < ∞ :=
   ae_lt_top (measurable_perimeter_setOf_lt hu.aestronglyMeasurable.aemeasurable)
     (by rwa [← totalVariationOn_eq_lintegral_perimeter hu])
 
-/-- A locally integrable function has a superlevel set at a level in `(0,1)` whose
+/-- A locally integrable function has a superlevel set at a level in $`(0,1)` whose
 perimeter is bounded by the total variation of the function. -/
 theorem exists_perimeter_setOf_lt_le_totalVariationOn {f : E → ℝ} {W : Opens E}
     (hf : LocallyIntegrableOn f W μ) :
@@ -443,8 +464,8 @@ theorem exists_perimeter_setOf_lt_le_totalVariationOn {f : E → ℝ} {W : Opens
 section VariationMeasure
 
 omit [μ.IsAddHaarMeasure] in
-/-- The perimeter measure `|D1_s|` of a null-measurable set `s` with locally finite perimeter in
-`Ω` gives every open `U ⊆ Ω` the perimeter `P(s; U)`. -/
+/-- The perimeter measure $`|D1_s|` of a null-measurable set {lean}`s` with locally finite perimeter
+in {lean}`Ω` gives every open $`U \subseteq \Omega` the perimeter $`P(s; U)`. -/
 theorem variationMeasure_indicator_preimage_coe [IsLocallyFiniteMeasure μ] {s : Set E}
     (hs : NullMeasurableSet s (μ.restrict Ω))
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ perimeter μ U s ≠ ∞)
@@ -454,9 +475,9 @@ theorem variationMeasure_indicator_preimage_coe [IsLocallyFiniteMeasure μ] {s :
   exact variationMeasure_preimage_coe (locallyIntegrableOn_indicator_const hs 1) hfin hU
 
 omit [μ.IsAddHaarMeasure] in
-/-- **Measurability in the level of the perimeter measures.** For `u` almost everywhere measurable
-on `Ω`, the variation measure `|D1_{u > t}|` of the indicator of the superlevel set `{u > t}` is a
-measurable function of the level `t`. -/
+/-- *Measurability in the level of the perimeter measures.* For {lean}`u` almost everywhere
+measurable on {lean}`Ω`, the variation measure $`|D1_{\{u > t\}}|` of the indicator of the
+superlevel set $`\{u > t\}` is a measurable function of the level {lean}`t`. -/
 theorem measurable_variationMeasure_indicator_setOf_lt [IsLocallyFiniteMeasure μ]
     (hu : AEMeasurable u (μ.restrict Ω)) :
     Measurable fun t => variationMeasure μ Ω ({x | t < u x}.indicator 1) := by
@@ -499,9 +520,9 @@ theorem measurable_variationMeasure_indicator_setOf_lt [IsLocallyFiniteMeasure �
   exact ne_top_of_le_ne_top hK.measure_lt_top.ne
     (measure_mono (preimage_mono subset_closure))
 
-/-- If `u` has locally finite variation on `Ω`, then for almost every level `t` the superlevel set
-`{u > t}` has locally finite perimeter in `Ω`: every compact `K ⊆ Ω` has an open neighbourhood `U`
-with `P({u > t}; U) < ∞`. -/
+/-- If {lean}`u` has locally finite variation on {lean}`Ω`, then for almost every level $`t` the
+superlevel set $`\{u > t\}` has locally finite perimeter in {lean}`Ω`: every compact
+$`K \subseteq \Omega` has an open neighbourhood $`U` with $`P(\{u > t\}; U) < \infty`. -/
 theorem ae_exists_perimeter_setOf_lt_ne_top (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞) :
@@ -516,9 +537,10 @@ theorem ae_exists_perimeter_setOf_lt_ne_top (hu : LocallyIntegrableOn u Ω μ)
   simp_rw [perimeter_def] at ht ⊢
   exact (hlf _).2 fun j => (ht j).ne
 
-/-- **The coarea formula for the variation measure.** If `u` is locally integrable on `Ω` with
-locally finite variation there, its variation measure is the superposition of the perimeter
-measures of its superlevel sets: `|Du| = ∫_ℝ |D1_{u > t}| dt` as measures on `Ω`. -/
+/-- *The coarea formula for the variation measure.* If {lean}`u` is locally integrable on {lean}`Ω`
+with locally finite variation there, its variation measure is the superposition of the perimeter
+measures of its superlevel sets: $`|Du| = \int_{\mathbb{R}} |D1_{\{u > t\}}|\,dt` as measures on
+{lean}`Ω`. -/
 theorem variationMeasure_eq_bind (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞) :
@@ -547,8 +569,9 @@ theorem variationMeasure_eq_bind (hu : LocallyIntegrableOn u Ω μ)
     exact (variationMeasure_indicator_preimage_coe
       (nullMeasurableSet_lt aemeasurable_const hum) ht hU).symm
 
-/-- **The coarea formula on Borel sets.** If `u` is locally integrable on `Ω` with locally finite
-variation there, then `|Du|(B) = ∫_ℝ |D1_{u > t}|(B) dt` for every measurable `B ⊆ Ω`. -/
+/-- *The coarea formula on Borel sets.* If {lean}`u` is locally integrable on {lean}`Ω` with locally
+finite variation there, then $`|Du|(B) = \int_{\mathbb{R}} |D1_{\{u > t\}}|(B)\,dt` for every
+measurable $`B \subseteq \Omega`. -/
 theorem variationMeasure_apply_eq_lintegral (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
@@ -558,9 +581,10 @@ theorem variationMeasure_apply_eq_lintegral (hu : LocallyIntegrableOn u Ω μ)
     (measurable_variationMeasure_indicator_setOf_lt
       hu.aestronglyMeasurable.aemeasurable).aemeasurable]
 
-/-- **The coarea formula for integrals against the variation measure.** If `u` is locally integrable
-on `Ω` with locally finite variation there, then `∫ f d|Du| = ∫_ℝ ∫ f d|D1_{u > t}| dt` for every
-nonnegative `f` almost everywhere measurable for `|Du|`. -/
+/-- *The coarea formula for integrals against the variation measure.* If {lean}`u` is locally
+integrable on {lean}`Ω` with locally finite variation there, then
+$`\int f\, d|Du| = \int_{\mathbb{R}} \int f\, d|D1_{\{u > t\}}|\, dt` for every nonnegative
+{lean}`f` almost everywhere measurable for $`|Du|`. -/
 theorem lintegral_variationMeasure_eq_lintegral_lintegral (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)

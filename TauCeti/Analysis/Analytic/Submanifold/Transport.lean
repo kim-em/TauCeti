@@ -11,33 +11,38 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.Analysis.Calculus.TangentCone.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic changes of ambient coordinates
 
 Analytic charts, analytic submanifolds, and analytic functions on submanifolds transport along an
-open partial homeomorphism `(Fin n → 𝕜) → (Fin n' → 𝕜)` that is analytic on its source with inverse
-analytic on its target, and in particular along a global analytic homeomorphism or a continuous
-linear equivalence `(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜`. Whenever the domain of such an open partial
-homeomorphism is nonempty, invertibility of its derivative forces `n = n'`.
+open partial homeomorphism {forward_lean}`(Fin n → 𝕜) → (Fin n' → 𝕜)` that is analytic on its source
+with inverse analytic on its target, and in particular along a global analytic homeomorphism or a
+continuous linear equivalence
+{forward_lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜`. Whenever the domain of such an open
+partial homeomorphism is nonempty, invertibility of its derivative forces $`n = n'`.
 
 ## Main declarations
 
-* `TauCeti.IsAnalyticChart.of_isImage`, `TauCeti.IsAnalyticSubmanifold.of_isImage`,
-  `TauCeti.IsAnalyticSubmanifold.image_openPartialHomeomorph`: transport of analytic charts and
-  analytic submanifolds along analytic open partial homeomorphisms with analytic inverse.
-* `TauCeti.AnalyticOnSubmanifold.comp_openPartialHomeomorph`,
-  `TauCeti.AnalyticOnSubmanifold.comp_symm_openPartialHomeomorph`: transport of analytic functions
-  on submanifolds along analytic open partial homeomorphisms.
-* `TauCeti.IsAnalyticChart.preimage`, `TauCeti.IsAnalyticSubmanifold.preimage`,
-  `TauCeti.IsAnalyticSubmanifold.translate`: pullback along global analytic homeomorphisms and
-  translation invariance.
-* `TauCeti.IsAnalyticSubmanifold.preimage_continuousLinearEquiv`,
-  `TauCeti.IsAnalyticSubmanifold.image_continuousLinearEquiv`,
-  `TauCeti.AnalyticOnSubmanifold.comp_continuousLinearEquiv`,
-  `TauCeti.AnalyticOnSubmanifold.comp_symm_continuousLinearEquiv`,
-  `TauCeti.IsAnalyticSubmanifold.preimage_comp_equiv`: transport along continuous linear
-  equivalences and coordinate bijections, together with `@[simp]` equivalences.
+* {forward}`TauCeti.IsAnalyticChart.of_isImage`,
+  {forward}`TauCeti.IsAnalyticSubmanifold.of_isImage`,
+  {forward}`TauCeti.IsAnalyticSubmanifold.image_openPartialHomeomorph`: transport of analytic charts
+  and analytic submanifolds along analytic open partial homeomorphisms with analytic inverse.
+* {forward}`TauCeti.AnalyticOnSubmanifold.comp_openPartialHomeomorph`,
+  {forward}`TauCeti.AnalyticOnSubmanifold.comp_symm_openPartialHomeomorph`: transport of analytic
+  functions on submanifolds along analytic open partial homeomorphisms.
+* {forward}`TauCeti.IsAnalyticChart.preimage`, {forward}`TauCeti.IsAnalyticSubmanifold.preimage`,
+  {forward}`TauCeti.IsAnalyticSubmanifold.translate`: pullback along global analytic homeomorphisms
+  and translation invariance.
+* {forward}`TauCeti.IsAnalyticSubmanifold.preimage_continuousLinearEquiv`,
+  {forward}`TauCeti.IsAnalyticSubmanifold.image_continuousLinearEquiv`,
+  {forward}`TauCeti.AnalyticOnSubmanifold.comp_continuousLinearEquiv`,
+  {forward}`TauCeti.AnalyticOnSubmanifold.comp_symm_continuousLinearEquiv`,
+  {forward}`TauCeti.IsAnalyticSubmanifold.preimage_comp_equiv`: transport along continuous linear
+  equivalences and coordinate bijections, together with {attr}`@[simp]` equivalences.
 -/
 
 public section
@@ -52,8 +57,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 /-! ### Open partial homeomorphisms -/
 
-/-- Pulling back an analytic chart of `T` along an analytic open partial homeomorphism `φ` with
-analytic inverse, satisfying `φ.IsImage S T`, gives an analytic chart of `S`. -/
+/-- Pulling back an analytic chart of {lean}`T` along an analytic open partial homeomorphism
+{lean}`φ` with analytic inverse, satisfying {lean}`φ.IsImage S T`, gives an analytic chart of
+{lean}`S`. -/
 theorem IsAnalyticChart.of_isImage {φ : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜)}
     (hc : IsAnalyticChart d T c) (hφ : AnalyticOnNhd 𝕜 φ φ.source)
     (hφs : AnalyticOnNhd 𝕜 φ.symm φ.target) (hST : φ.IsImage S T) :
@@ -69,9 +75,9 @@ theorem IsAnalyticChart.of_isImage {φ : OpenPartialHomeomorph (Fin n → 𝕜) 
   · rw [OpenPartialHomeomorph.trans_source] at hx
     rw [OpenPartialHomeomorph.trans_apply, hc.isImage hx.2, hST hx.1]
 
-/-- Pulling back an analytic submanifold `T` along an analytic open partial homeomorphism `φ` with
-analytic inverse preserves analytic submanifolds when `S ⊆ φ.source` is nonempty and
-`φ.IsImage S T`. -/
+/-- Pulling back an analytic submanifold {lean}`T` along an analytic open partial homeomorphism
+{lean}`φ` with analytic inverse preserves analytic submanifolds when {lean}`S ⊆ φ.source` is
+nonempty and {lean}`φ.IsImage S T`. -/
 theorem IsAnalyticSubmanifold.of_isImage {T : Set (Fin n' → 𝕜)}
     {φ : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n' → 𝕜)} (hT : IsAnalyticSubmanifold d T)
     (hφ : AnalyticOnNhd 𝕜 φ φ.source) (hφs : AnalyticOnNhd 𝕜 φ.symm φ.target)
@@ -104,8 +110,9 @@ theorem IsAnalyticSubmanifold.image_openPartialHomeomorph
     rintro ⟨x, ⟨hxS, hx⟩, rfl⟩
     rwa [φ.left_inv hx]
 
-/-- Precomposing an analytic function on `T` with an analytic open partial homeomorphism `φ` with
-analytic inverse gives an analytic function on `S` when `S ⊆ φ.source` and `φ.IsImage S T`. -/
+/-- Precomposing an analytic function on {lean}`T` with an analytic open partial homeomorphism
+{lean}`φ` with analytic inverse gives an analytic function on {lean}`S` when {lean}`S ⊆ φ.source`
+and {lean}`φ.IsImage S T`. -/
 theorem AnalyticOnSubmanifold.comp_openPartialHomeomorph {T : Set (Fin n' → 𝕜)}
     {φ : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n' → 𝕜)} {f : (Fin n' → 𝕜) → E}
     (hf : AnalyticOnSubmanifold d f T)
@@ -143,8 +150,8 @@ theorem AnalyticOnSubmanifold.comp_openPartialHomeomorph {T : Set (Fin n' → �
   filter_upwards [hmem] with u hu
   simp only [Function.comp_apply, OpenPartialHomeomorph.coe_trans_symm, φ.right_inv hu]
 
-/-- Pushing an analytic function on `S` forward along an analytic open partial homeomorphism `φ`
-with analytic inverse gives an analytic function on `φ '' (S ∩ φ.source)`. -/
+/-- Pushing an analytic function on {lean}`S` forward along an analytic open partial homeomorphism
+{lean}`φ` with analytic inverse gives an analytic function on {lean}`φ '' (S ∩ φ.source)`. -/
 theorem AnalyticOnSubmanifold.comp_symm_openPartialHomeomorph
     {φ : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n' → 𝕜)} {f : (Fin n → 𝕜) → E}
     (hf : AnalyticOnSubmanifold d f S)
@@ -177,7 +184,7 @@ theorem IsAnalyticSubmanifold.preimage {T : Set (Fin n' → 𝕜)} (hT : IsAnaly
   exact hT.of_isImage (φ := e.toOpenPartialHomeomorph) he he' (subset_univ _)
     ⟨e.symm y, by simpa using hy⟩ fun _ _ ↦ Iff.rfl
 
-/-- Translating an analytic submanifold of `Fin n → 𝕜` preserves its analytic submanifold
+/-- Translating an analytic submanifold of {lean}`Fin n → 𝕜` preserves its analytic submanifold
 structure and dimension. -/
 theorem IsAnalyticSubmanifold.translate (hS : IsAnalyticSubmanifold d S) (a : Fin n → 𝕜) :
     IsAnalyticSubmanifold d ((a + ·) '' S) := by
@@ -190,22 +197,22 @@ theorem IsAnalyticSubmanifold.translate (hS : IsAnalyticSubmanifold d S) (a : Fi
     (fun _ _ ↦ analyticAt_const.add analyticAt_id)
 
 /-- Pulling back an analytic submanifold along a continuous linear equivalence
-`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves analytic submanifolds and their dimension. -/
+{lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves analytic submanifolds and their dimension. -/
 theorem IsAnalyticSubmanifold.preimage_continuousLinearEquiv {T : Set (Fin n' → 𝕜)}
     (hT : IsAnalyticSubmanifold d T) (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
     IsAnalyticSubmanifold d (e ⁻¹' T) :=
   hT.preimage e.toHomeomorph (fun y _ ↦ e.analyticAt y) (fun y _ ↦ e.symm.analyticAt y)
 
 /-- Mapping an analytic submanifold by a continuous linear equivalence
-`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves analytic submanifolds and their dimension. -/
+{lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves analytic submanifolds and their dimension. -/
 theorem IsAnalyticSubmanifold.image_continuousLinearEquiv (hS : IsAnalyticSubmanifold d S)
     (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
     IsAnalyticSubmanifold d (e '' S) := by
   rw [ContinuousLinearEquiv.image_eq_preimage_symm]
   exact hS.preimage_continuousLinearEquiv e.symm
 
-/-- Preimage under a continuous linear equivalence `(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves
-`IsAnalyticSubmanifold`. -/
+/-- Preimage under a continuous linear equivalence {lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves
+{name}`IsAnalyticSubmanifold`. -/
 @[simp]
 theorem isAnalyticSubmanifold_preimage_continuousLinearEquiv_iff {T : Set (Fin n' → 𝕜)}
     (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
@@ -213,8 +220,8 @@ theorem isAnalyticSubmanifold_preimage_continuousLinearEquiv_iff {T : Set (Fin n
   ⟨fun h ↦ by simpa [preimage_preimage] using h.preimage_continuousLinearEquiv e.symm,
     fun h ↦ h.preimage_continuousLinearEquiv e⟩
 
-/-- Image under a continuous linear equivalence `(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves
-`IsAnalyticSubmanifold`. -/
+/-- Image under a continuous linear equivalence {lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves
+{name}`IsAnalyticSubmanifold`. -/
 @[simp]
 theorem isAnalyticSubmanifold_image_continuousLinearEquiv_iff
     (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
@@ -223,7 +230,7 @@ theorem isAnalyticSubmanifold_image_continuousLinearEquiv_iff
     isAnalyticSubmanifold_preimage_continuousLinearEquiv_iff]
 
 /-- Precomposing an analytic function on a submanifold with a continuous linear equivalence
-`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` gives an analytic function on the preimage. -/
+{lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` gives an analytic function on the preimage. -/
 theorem AnalyticOnSubmanifold.comp_continuousLinearEquiv {T : Set (Fin n' → 𝕜)}
     {f : (Fin n' → 𝕜) → E} (hf : AnalyticOnSubmanifold d f T)
     (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
@@ -232,15 +239,15 @@ theorem AnalyticOnSubmanifold.comp_continuousLinearEquiv {T : Set (Fin n' → �
     (fun y _ ↦ e.analyticAt y) (fun y _ ↦ e.symm.analyticAt y) (subset_univ _) fun _ _ ↦ Iff.rfl
 
 /-- Transporting an analytic function on a submanifold along a continuous linear equivalence
-`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` gives an analytic function on the image. -/
+{lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` gives an analytic function on the image. -/
 theorem AnalyticOnSubmanifold.comp_symm_continuousLinearEquiv {f : (Fin n → 𝕜) → E}
     (hf : AnalyticOnSubmanifold d f S) (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
     AnalyticOnSubmanifold d (f ∘ e.symm) (e '' S) := by
   rw [ContinuousLinearEquiv.image_eq_preimage_symm]
   exact hf.comp_continuousLinearEquiv e.symm
 
-/-- Precomposing with a continuous linear equivalence `(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves
-`AnalyticOnSubmanifold` on the preimage. -/
+/-- Precomposing with a continuous linear equivalence {lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves
+{name}`AnalyticOnSubmanifold` on the preimage. -/
 @[simp]
 theorem analyticOnSubmanifold_comp_continuousLinearEquiv_iff {T : Set (Fin n' → 𝕜)}
     {f : (Fin n' → 𝕜) → E} (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
@@ -249,8 +256,8 @@ theorem analyticOnSubmanifold_comp_continuousLinearEquiv_iff {T : Set (Fin n' �
     simpa [Function.comp_def, preimage_preimage] using h.comp_continuousLinearEquiv e.symm,
     fun h ↦ h.comp_continuousLinearEquiv e⟩
 
-/-- Transporting along a continuous linear equivalence `(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜` preserves
-`AnalyticOnSubmanifold` on the image. -/
+/-- Transporting along a continuous linear equivalence {lean}`(Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜`
+preserves {name}`AnalyticOnSubmanifold` on the image. -/
 @[simp]
 theorem analyticOnSubmanifold_comp_symm_continuousLinearEquiv_iff {f : (Fin n → 𝕜) → E}
     (e : (Fin n → 𝕜) ≃L[𝕜] Fin n' → 𝕜) :
@@ -258,8 +265,8 @@ theorem analyticOnSubmanifold_comp_symm_continuousLinearEquiv_iff {f : (Fin n �
   rw [ContinuousLinearEquiv.image_eq_preimage_symm,
     analyticOnSubmanifold_comp_continuousLinearEquiv_iff]
 
-/-- Reindexing the ambient coordinates along a bijection `Fin n ≃ Fin n'` preserves analytic
-submanifolds and their dimension. For `n' = n` this is a permutation of the coordinates. -/
+/-- Reindexing the ambient coordinates along a bijection {lean}`Fin n ≃ Fin n'` preserves analytic
+submanifolds and their dimension. For $`n' = n` this is a permutation of the coordinates. -/
 theorem IsAnalyticSubmanifold.preimage_comp_equiv (hS : IsAnalyticSubmanifold d S)
     (e : Fin n ≃ Fin n') : IsAnalyticSubmanifold d ((fun x : Fin n' → 𝕜 ↦ x ∘ e) ⁻¹' S) :=
   hS.preimage_continuousLinearEquiv

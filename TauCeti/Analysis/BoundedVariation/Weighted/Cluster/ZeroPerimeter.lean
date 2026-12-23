@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Basic
 import TauCeti.Analysis.BoundedVariation.Weighted.ZeroPerimeter
 
+set_option doc.verso true
+
 /-!
 # Weighted clusters of zero perimeter
 

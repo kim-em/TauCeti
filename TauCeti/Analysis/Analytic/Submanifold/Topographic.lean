@@ -15,25 +15,31 @@ import TauCeti.Analysis.Analytic.Submanifold.Immersion
 import TauCeti.Analysis.Analytic.Submanifold.Transport
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
 import TauCeti.Topology.Maps.DomRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topographic analytic submanifolds with Lipschitz height
 
-Write points of `𝕜ⁿ⁺¹` in cylinder coordinates `Fin.cons t u`, with height `t = v 0` and base
-point `u = Fin.tail v`, as in `TauCeti.IsAnalyticSubmanifold.cylinder`. Following Łojasiewicz, a
-subset of `𝕜ⁿ⁺¹` is *topographic* when it is the graph of an analytic function on an analytic
-submanifold of the base `𝕜ⁿ`.
+Write points of $`\mathbb{k}^{n+1}` in cylinder coordinates {forward_lean}`Fin.cons t u`, with
+height $`t = v(0)` and base point {forward_lean}`u = Fin.tail v`, as in
+{name (scope := "TauCeti.Analysis.Analytic.Submanifold.Graph")}`TauCeti.IsAnalyticSubmanifold.cylinder`.
+Following Łojasiewicz, a subset of $`\mathbb{k}^{n+1}` is _topographic_ when it is the graph of an
+analytic function on an analytic submanifold of the base $`\mathbb{k}^n`.
 
-Suppose that the heights of the points of a set `ψ ⊆ 𝕜ⁿ⁺¹` satisfy
-`dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`. Then `ψ` is the graph of an `A`-Lipschitz
-function over its projection `Fin.tail '' ψ`. If `ψ` is moreover a `d`-dimensional analytic
-submanifold, then its projection is a `d`-dimensional analytic submanifold of `𝕜ⁿ` and every height
-function of `ψ` is analytic on it, so `ψ` is topographic. The horizontal shear
-`(t, u) ↦ (t, u + t • z)` preserves the inequality, with the worse constant `A / (1 - A * ‖z‖)`,
-as long as `A * ‖z‖ < 1`; so it keeps such submanifolds topographic.
+Suppose that the heights of the points of a set $`\psi \subseteq \mathbb{k}^{n+1}` satisfy
+$`\operatorname{dist}(v(0), w(0)) \le A \cdot \operatorname{dist}(\operatorname{Fin.tail} v,
+\operatorname{Fin.tail} w)`. Then $`\psi` is the graph of an
+$`A`-Lipschitz function over its projection {forward_lean}`Fin.tail '' ψ`. If $`\psi` is moreover a
+$`d`-dimensional analytic submanifold, then its projection is a $`d`-dimensional analytic
+submanifold of $`\mathbb{k}^n` and every height function of $`\psi` is analytic on it, so $`\psi` is
+topographic. The horizontal shear $`(t, u) \mapsto (t, u + t \cdot z)` preserves the inequality,
+with the worse constant $`A / (1 - A \cdot \|z\|)`, as long as $`A \cdot \|z\| < 1`; so it keeps
+such submanifolds topographic.
 
-When `ψ` has full dimension `n`, its projection is open, so the projection to the base of each
-relatively open subset of `ψ` is open: `ψ` has property (P).
+When $`\psi` has full dimension $`n`, its projection is open, so the projection to the base of each
+relatively open subset of $`\psi` is open: $`\psi` has property (P).
 
 These are the topographic graph and shear statements of Lemma 6 in Łojasiewicz's triangulation of
 semianalytic sets, used there to straighten families of graphs by small linear changes of
@@ -41,26 +47,27 @@ coordinates, together with the topographic clause of Lemma 7 on property (P).
 
 ## Main declarations
 
-* `TauCeti.exists_lipschitzOnWith_eq_graph`: a set satisfying the height inequality is the graph
-  of an `A`-Lipschitz function over its projection.
-* `TauCeti.IsAnalyticSubmanifold.image_tail`: the projection of an analytic submanifold satisfying
-  the height inequality is an analytic submanifold of the same dimension.
-* `TauCeti.IsAnalyticSubmanifold.analyticOnSubmanifold_image_tail`: its height functions are
-  analytic on the projection.
-* `TauCeti.IsAnalyticSubmanifold.exists_topographic`: such a submanifold is the graph of an
-  `A`-Lipschitz function which is analytic on its projection, an analytic submanifold.
-* `TauCeti.IsAnalyticSubmanifold.isOpenMap_domRestrict_tail`: a full-dimensional such submanifold
-  has property (P): the projection of each of its relatively open subsets is open.
-* `TauCeti.horizontalShear z`: the linear automorphism `(t, u) ↦ (t, u + t • z)` of `𝕜ⁿ⁺¹`.
-* `TauCeti.mul_dist_tail_le_dist_tail_horizontalShear`: the shear estimate
-  `‖Δu + Δt • z‖ ≥ (1 - A * ‖z‖) * ‖Δu‖`.
-* `TauCeti.dist_le_mul_dist_tail_of_mem_image_horizontalShear` and
-  `TauCeti.IsAnalyticSubmanifold.image_horizontalShear`: the sheared set satisfies the height
-  inequality with constant `A / (1 - A * ‖z‖)` and is again an analytic submanifold.
+* {forward}`TauCeti.exists_lipschitzOnWith_eq_graph`: a set satisfying the height inequality is the
+  graph of an $`A`-Lipschitz function over its projection.
+* {forward}`TauCeti.IsAnalyticSubmanifold.image_tail`: the projection of an analytic submanifold
+  satisfying the height inequality is an analytic submanifold of the same dimension.
+* {forward}`TauCeti.IsAnalyticSubmanifold.analyticOnSubmanifold_image_tail`: its height functions
+  are analytic on the projection.
+* {forward}`TauCeti.IsAnalyticSubmanifold.exists_topographic`: such a submanifold is the graph of an
+  $`A`-Lipschitz function which is analytic on its projection, an analytic submanifold.
+* {forward}`TauCeti.IsAnalyticSubmanifold.isOpenMap_domRestrict_tail`: a full-dimensional such
+  submanifold has property (P): the projection of each of its relatively open subsets is open.
+* {forward}`TauCeti.horizontalShear` $`z`: the linear automorphism
+  $`(t, u) \mapsto (t, u + t \cdot z)` of $`\mathbb{k}^{n+1}`.
+* {forward}`TauCeti.mul_dist_tail_le_dist_tail_horizontalShear`: the shear estimate
+  $`\|\Delta u + \Delta t \cdot z\| \ge (1 - A \cdot \|z\|) \cdot \|\Delta u\|`.
+* {forward}`TauCeti.dist_le_mul_dist_tail_of_mem_image_horizontalShear` and
+  {forward}`TauCeti.IsAnalyticSubmanifold.image_horizontalShear`: the sheared set satisfies the
+  height inequality with constant $`A / (1 - A \cdot \|z\|)` and is again an analytic submanifold.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474 (topographic sets, Lemma 6 and Lemma 7).
 -/
 
@@ -75,10 +82,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n d : ℕ} {ψ : Set (Fi
 
 /-! ### Graphs with Lipschitz height -/
 
-/-- A set of `𝕜ⁿ⁺¹` whose differences of heights are bounded by `A` times the distances of the base
-points is the graph of an `A`-Lipschitz function `f` over its projection to the base:
-`f (Fin.tail v) = v 0` for `v ∈ ψ`, and `ψ` consists of the points over the projection whose
-height is given by `f`. -/
+/-- A set of $`\mathbb{k}^{n+1}` whose differences of heights are bounded by {lean}`A` times the
+distances of the base points is the graph of an {lean}`A`-Lipschitz function $`f` over its
+projection to the base: $`f(\operatorname{Fin.tail} v) = v(0)` for $`v \in \psi`, and {lean}`ψ`
+consists of the points over the projection whose height is given by $`f`. -/
 theorem exists_lipschitzOnWith_eq_graph
     (h : ∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)) :
     ∃ f : (Fin n → 𝕜) → 𝕜, LipschitzOnWith A f (Fin.tail '' ψ) ∧
@@ -106,10 +113,10 @@ section Analytic
 
 variable [CompleteSpace 𝕜]
 
-/-- Around each point of an analytic submanifold `ψ ⊆ 𝕜ⁿ⁺¹` satisfying the height inequality, its
-projection `Fin.tail '' ψ` has an analytic chart `e` in dimension `d`, in which the local
-parametrization `u ↦ e.symm (u, 0)` is the projection of an analytic parametrization `φ` of
-`ψ`. -/
+/-- Around each point of an analytic submanifold $`\psi \subseteq \mathbb{k}^{n+1}` satisfying the
+height inequality, its projection {lean}`Fin.tail '' ψ` has an analytic chart $`e` in dimension
+{lean}`d`, in which the local parametrization $`u \mapsto e^{-1}(u, 0)` is the projection of an
+analytic parametrization $`\varphi` of {lean}`ψ`. -/
 private theorem exists_isAnalyticChart_image_tail (hψ : IsAnalyticSubmanifold d ψ)
     (h : ∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w))
     {v : Fin (n + 1) → 𝕜} (hv : v ∈ ψ) :
@@ -171,9 +178,10 @@ private theorem exists_isAnalyticChart_image_tail (hψ : IsAnalyticSubmanifold d
   filter_upwards [hφψ, hesymm] with u hu hu'
   exact ⟨hu.2, hu'⟩
 
-/-- **Lipschitz graphs project to submanifolds.** If a `d`-dimensional analytic submanifold
-`ψ ⊆ 𝕜ⁿ⁺¹` satisfies `dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)` for all its points,
-then its projection `Fin.tail '' ψ` to the base `𝕜ⁿ` is a `d`-dimensional analytic
+/-- *Lipschitz graphs project to submanifolds.* If a {lean}`d`-dimensional analytic submanifold
+$`\psi \subseteq \mathbb{k}^{n+1}` satisfies
+{lean}`∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`, then its
+projection {lean}`Fin.tail '' ψ` to the base $`\mathbb{k}^n` is a {lean}`d`-dimensional analytic
 submanifold. -/
 theorem IsAnalyticSubmanifold.image_tail (hψ : IsAnalyticSubmanifold d ψ)
     (h : ∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)) :
@@ -184,12 +192,13 @@ theorem IsAnalyticSubmanifold.image_tail (hψ : IsAnalyticSubmanifold d ψ)
   obtain ⟨-, e, -, he, hec, -⟩ := exists_isAnalyticChart_image_tail hψ h hw
   exact ⟨e, he, hec⟩
 
-/-- **The height of a Lipschitz graph is analytic.** If a `d`-dimensional analytic submanifold
-`ψ ⊆ 𝕜ⁿ⁺¹` satisfies `dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)` for all its points,
-then every function `f` giving the heights of the points of `ψ`, `f (Fin.tail v) = v 0`, is
-analytic on the projection `Fin.tail '' ψ`. So `ψ` is topographic: the graph of an analytic
-function on an analytic submanifold of the base, which by `TauCeti.exists_lipschitzOnWith_eq_graph`
-may be chosen `A`-Lipschitz. -/
+/-- *The height of a Lipschitz graph is analytic.* If a {lean}`d`-dimensional analytic submanifold
+$`\psi \subseteq \mathbb{k}^{n+1}` satisfies
+{lean}`∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`, then every
+function {lean}`f` giving the heights of the points of {lean}`ψ`,
+{lean}`∀ v ∈ ψ, f (Fin.tail v) = v 0`, is analytic on the projection {lean}`Fin.tail '' ψ`. So
+{lean}`ψ` is topographic: the graph of an analytic function on an analytic submanifold of the
+base, which by {name}`TauCeti.exists_lipschitzOnWith_eq_graph` may be chosen {lean}`A`-Lipschitz. -/
 theorem IsAnalyticSubmanifold.analyticOnSubmanifold_image_tail (hψ : IsAnalyticSubmanifold d ψ)
     (h : ∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w))
     {f : (Fin n → 𝕜) → 𝕜} (hf : ∀ v ∈ ψ, f (Fin.tail v) = v 0) :
@@ -201,10 +210,11 @@ theorem IsAnalyticSubmanifold.analyticOnSubmanifold_image_tail (hψ : IsAnalytic
   filter_upwards [hev] with u hu
   simp [hu.2, hf _ hu.1]
 
-/-- **Lipschitz analytic submanifolds are topographic** (Łojasiewicz). If a `d`-dimensional
-analytic submanifold `ψ ⊆ 𝕜ⁿ⁺¹` satisfies `dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`
-for all its points, then it is the graph of an `A`-Lipschitz function `f` which is analytic on
-the `d`-dimensional analytic submanifold `Fin.tail '' ψ` of the base. -/
+/-- *Lipschitz analytic submanifolds are topographic* (Łojasiewicz). If a {lean}`d`-dimensional
+analytic submanifold $`\psi \subseteq \mathbb{k}^{n+1}` satisfies
+{lean}`∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`, then it is the
+graph of an {lean}`A`-Lipschitz function $`f` which is analytic on the {lean}`d`-dimensional
+analytic submanifold {lean}`Fin.tail '' ψ` of the base. -/
 theorem IsAnalyticSubmanifold.exists_topographic (hψ : IsAnalyticSubmanifold d ψ)
     (h : ∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)) :
     ∃ f : (Fin n → 𝕜) → 𝕜, LipschitzOnWith A f (Fin.tail '' ψ) ∧
@@ -214,10 +224,11 @@ theorem IsAnalyticSubmanifold.exists_topographic (hψ : IsAnalyticSubmanifold d 
   obtain ⟨f, hfL, hf, hψf⟩ := exists_lipschitzOnWith_eq_graph h
   exact ⟨f, hfL, hψ.analyticOnSubmanifold_image_tail h hf, hψ.image_tail h, hf, hψf⟩
 
-/-- **Full-dimensional Lipschitz graphs project openly** (Łojasiewicz). If an `n`-dimensional
-analytic submanifold `ψ ⊆ 𝕜ⁿ⁺¹` satisfies `dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`
-for all its points, then the projection to the base `𝕜ⁿ` of each relatively open subset of `ψ` is
-open: `ψ` has property (P). -/
+/-- *Full-dimensional Lipschitz graphs project openly* (Łojasiewicz). If an {lean}`n`-dimensional
+analytic submanifold $`\psi \subseteq \mathbb{k}^{n+1}` satisfies
+{lean}`∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`, then the
+projection to the base $`\mathbb{k}^n` of each relatively open subset of {lean}`ψ` is open:
+{lean}`ψ` has property (P). -/
 theorem IsAnalyticSubmanifold.isOpenMap_domRestrict_tail (hψ : IsAnalyticSubmanifold n ψ)
     (h : ∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)) :
     IsOpenMap (ψ.domRestrict Fin.tail) := by
@@ -242,16 +253,17 @@ end Analytic
 
 /-! ### Horizontal shears -/
 
-/-- The *horizontal shear* of `𝕜ⁿ⁺¹` with slope `z ∈ 𝕜ⁿ` is the linear automorphism
-`(t, u) ↦ (t, u + t • z)` in cylinder coordinates `Fin.cons t u`: it keeps the height and moves
-the base point along `z` in proportion to the height. -/
+/-- The _horizontal shear_ of $`\mathbb{k}^{n+1}` with slope $`z \in \mathbb{k}^n` is the linear
+automorphism $`(t, u) \mapsto (t, u + t \cdot z)` in cylinder coordinates
+{forward_lean}`Fin.cons t u`: it keeps the height and moves the base point along {lean}`z` in
+proportion to the height. -/
 def horizontalShear (z : Fin n → 𝕜) : (Fin (n + 1) → 𝕜) ≃L[𝕜] Fin (n + 1) → 𝕜 :=
   (Fin.consEquivL 𝕜 fun _ ↦ 𝕜).symm.trans <|
     ((ContinuousLinearEquiv.refl 𝕜 𝕜).skewProd (ContinuousLinearEquiv.refl 𝕜 (Fin n → 𝕜))
       ((ContinuousLinearMap.id 𝕜 𝕜).smulRight z)).trans (Fin.consEquivL 𝕜 fun _ ↦ 𝕜)
 
-/-- In cylinder coordinates, the horizontal shear with slope `z` maps `(t, u)` to
-`(t, u + t • z)`. -/
+/-- In cylinder coordinates, the horizontal shear with slope {lean}`z` maps $`(t, u)` to
+$`(t, u + t \cdot z)`. -/
 theorem horizontalShear_apply (z : Fin n → 𝕜) (v : Fin (n + 1) → 𝕜) :
     horizontalShear z v = Fin.cons (v 0) (Fin.tail v + v 0 • z) := by
   ext i
@@ -267,8 +279,8 @@ theorem tail_horizontalShear (z : Fin n → 𝕜) (v : Fin (n + 1) → 𝕜) :
     Fin.tail (horizontalShear z v) = Fin.tail v + v 0 • z := by
   simp [horizontalShear_apply]
 
-/-- The inverse of the horizontal shear with slope `z` is the horizontal shear with slope
-`-z`. -/
+/-- The inverse of the horizontal shear with slope {lean}`z` is the horizontal shear with slope
+$`-z`. -/
 @[simp]
 theorem horizontalShear_symm (z : Fin n → 𝕜) :
     (horizontalShear z).symm = horizontalShear (-z) := by
@@ -276,8 +288,8 @@ theorem horizontalShear_symm (z : Fin n → 𝕜) :
   rw [horizontalShear_apply, tail_horizontalShear, horizontalShear_apply_zero, smul_neg,
     neg_add_cancel_right, Fin.cons_self_tail]
 
-/-- A horizontal shear maps analytic submanifolds of `𝕜ⁿ⁺¹` to analytic submanifolds of the same
-dimension. -/
+/-- A horizontal shear maps analytic submanifolds of $`\mathbb{k}^{n+1}` to analytic submanifolds of
+the same dimension. -/
 theorem IsAnalyticSubmanifold.image_horizontalShear (hψ : IsAnalyticSubmanifold d ψ)
     (z : Fin n → 𝕜) : IsAnalyticSubmanifold d (horizontalShear z '' ψ) := by
   rw [ContinuousLinearEquiv.image_eq_preimage_symm, horizontalShear_symm]
@@ -285,10 +297,10 @@ theorem IsAnalyticSubmanifold.image_horizontalShear (hψ : IsAnalyticSubmanifold
     (fun v _ ↦ (horizontalShear (-z)).analyticAt v)
     (fun v _ ↦ (horizontalShear (-z)).symm.analyticAt v)
 
-/-- **Shears of Lipschitz graphs.** If the heights of two points `v` and `w` satisfy
-`dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`, then a horizontal shear with slope `z`
-shrinks the distance of their base points by at most the factor `1 - A * ‖z‖`:
-`‖Δu + Δt • z‖ ≥ (1 - A * ‖z‖) * ‖Δu‖`. -/
+/-- *Shears of Lipschitz graphs.* If the heights of two points {lean}`v` and {lean}`w` satisfy
+{lean}`dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)`, then a horizontal shear with slope
+{lean}`z` shrinks the distance of their base points by at most the factor $`1 - A \cdot \|z\|`:
+$`\|\Delta u + \Delta t \cdot z\| \ge (1 - A \cdot \|z\|) \cdot \|\Delta u\|`. -/
 theorem mul_dist_tail_le_dist_tail_horizontalShear (z : Fin n → 𝕜) {v w : Fin (n + 1) → 𝕜}
     (hvw : dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)) :
     (1 - A * ‖z‖) * dist (Fin.tail v) (Fin.tail w) ≤
@@ -303,10 +315,10 @@ theorem mul_dist_tail_le_dist_tail_horizontalShear (z : Fin n → 𝕜) {v w : F
   rw [add_sub_cancel_right, norm_smul] at htri
   nlinarith [norm_nonneg z, norm_nonneg (Fin.tail v - Fin.tail w)]
 
-/-- **Shears of Lipschitz graphs.** If the heights of the points of `ψ` satisfy
-`dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)` and `A * ‖z‖ < 1`, then the heights of the
-points of the sheared set `horizontalShear z '' ψ` satisfy the same inequality with the constant
-`A / (1 - A * ‖z‖)`. -/
+/-- *Shears of Lipschitz graphs.* If the heights of the points of {lean}`ψ` satisfy
+{lean}`dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w)` and $`A \cdot \|z\| < 1`, then the
+heights of the points of the sheared set {lean}`horizontalShear z '' ψ` satisfy the same inequality
+with the constant $`A / (1 - A \cdot \|z\|)`. -/
 theorem dist_le_mul_dist_tail_of_mem_image_horizontalShear
     (h : ∀ v ∈ ψ, ∀ w ∈ ψ, dist (v 0) (w 0) ≤ A * dist (Fin.tail v) (Fin.tail w))
     {z : Fin n → 𝕜} (hz : A * ‖z‖₊ < 1) :

@@ -9,36 +9,41 @@ public import Mathlib.Analysis.Analytic.OfScalars
 public import TauCeti.Analysis.Asymptotics.Gevrey.Basic
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Growth
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The formal Borel transform of level `k`
+# The formal Borel transform of level $`k`
 
-The formal Borel transform of level `k > 0` sends the series `∑ aₙ xⁿ` to the series
-`∑ aₙ ξⁿ / Γ(1 + n / k)`. At level one it divides the `n`-th coefficient by `n!`. It lowers the
-Gevrey order of a series by `1 / k`, so that a series is Gevrey of order `1 / k` exactly when its
-Borel transform of level `k` has a positive radius of convergence.
+The formal Borel transform of level $`k > 0` sends the series $`\sum a_n x^n` to the series
+$`\sum a_n \xi^n / \Gamma(1 + n / k)`. At level one it divides the $`n`-th coefficient by $`n!`. It
+lowers the Gevrey order of a series by $`1 / k`, so that a series is Gevrey of order $`1 / k`
+exactly when its Borel transform of level $`k` has a positive radius of convergence.
 
-The proofs use that `Γ(1 + n / k)` and `(n!)^(1 / k)` agree up to geometric factors
-(`TauCeti.Analysis.SpecialFunctions.Gamma.Growth`).
+The proofs use that $`\Gamma(1 + n / k)` and $`(n!)^{1 / k}` agree up to geometric factors
+({module}`TauCeti.Analysis.SpecialFunctions.Gamma.Growth`).
 
-The statements are for `k ≥ 0`, where the junk value `n / 0 = 0` makes the transform of level `0`
-the identity; the levels of the theory are the `k > 0`.
+The statements are for $`k \ge 0`, where the junk value $`n / 0 = 0` makes the transform of level
+$`0` the identity; the levels of the theory are the $`k > 0`.
 
 ## Main definitions
 
-* `TauCeti.borelTransform k a`: the coefficients `(Γ(1 + n / k))⁻¹ • a n` of the formal Borel
-  transform of level `k`.
+* {forward}`TauCeti.borelTransform` applied to $`k` and $`a`: the coefficients
+  $`(\Gamma(1 + n / k))^{-1} \cdot a n` of the formal Borel transform of level $`k`.
 
 ## Main results
 
-* `TauCeti.isGevrey_Gamma_one_add_div`, `TauCeti.isGevrey_inv_Gamma_one_add_div`: the sequence
-  `Γ(1 + n / k)` is Gevrey of order `1 / k`, and its inverse of order `-(1 / k)`.
-* `TauCeti.IsGevrey.borelTransform`, `TauCeti.isGevrey_borelTransform_iff`: the Borel transform
-  of level `k` of `a` is Gevrey of order `s` exactly when `a` is Gevrey of order `s + 1 / k`.
-* `TauCeti.isGevrey_zero_iff_radius_ofScalars_pos`: a scalar series is Gevrey of order `0`
+* {forward}`TauCeti.isGevrey_Gamma_one_add_div`, {forward}`TauCeti.isGevrey_inv_Gamma_one_add_div`:
+  the sequence $`\Gamma(1 + n / k)` is Gevrey of order $`1 / k`, and its inverse of order
+  $`-(1 / k)`.
+* {forward}`TauCeti.IsGevrey.borelTransform`, {forward}`TauCeti.isGevrey_borelTransform_iff`: the
+  Borel transform of level $`k` of $`a` is Gevrey of order $`s` exactly when $`a` is Gevrey of order
+  $`s + 1 / k`.
+* {forward}`TauCeti.isGevrey_zero_iff_radius_ofScalars_pos`: a scalar series is Gevrey of order $`0`
   exactly when it has a positive radius of convergence.
-* `TauCeti.isGevrey_iff_radius_borelTransform_pos`: a scalar series is Gevrey of order `1 / k`
-  exactly when its Borel transform of level `k` has a positive radius of convergence.
+* {forward}`TauCeti.isGevrey_iff_radius_borelTransform_pos`: a scalar series is Gevrey of order
+  $`1 / k` exactly when its Borel transform of level $`k` has a positive radius of convergence.
 
 ## References
 
@@ -59,8 +64,8 @@ section Def
 
 variable {E : Type*}
 
-/-- The formal Borel transform of level `k`, `xⁿ ↦ ξⁿ / Γ(1 + n / k)`, on coefficient
-sequences. -/
+/-- The formal Borel transform of level {lean}`k`, $`x^n \mapsto \xi^n / \Gamma(1 + n / k)`, on
+coefficient sequences. -/
 noncomputable def borelTransform [SMul ℝ E] (k : ℝ) (a : ℕ → E) (n : ℕ) : E :=
   (Real.Gamma (1 + n / k))⁻¹ • a n
 
@@ -107,7 +112,7 @@ theorem borelTransform_smul {R : Type*} [SMul R E] [SMul ℝ E] [SMulCommClass �
   funext n
   simp [borelTransform_apply, smul_comm]
 
-/-- The Borel transform of level one divides the `n`-th coefficient by `n!`. -/
+/-- The Borel transform of level one divides the {lean}`n`-th coefficient by $`n!`. -/
 @[simp]
 theorem borelTransform_one_apply [SMul ℝ E] (a : ℕ → E) (n : ℕ) :
     borelTransform 1 a n = (n ! : ℝ)⁻¹ • a n := by
@@ -115,14 +120,15 @@ theorem borelTransform_one_apply [SMul ℝ E] (a : ℕ → E) (n : ℕ) :
 
 end Def
 
-/-- For `k ≥ 0`, the sequence `Γ(1 + n / k)` is Gevrey of order `1 / k`. -/
+/-- For $`k \ge 0`, the sequence $`\Gamma(1 + n / k)` is Gevrey of order $`1 / k`. -/
 theorem isGevrey_Gamma_one_add_div {k : ℝ} (hk : 0 ≤ k) :
     IsGevrey (1 / k) fun n : ℕ ↦ Real.Gamma (1 + n / k) :=
   isGevrey_iff.2 ⟨2, (2 / k) ^ (1 / k), fun n ↦ by
     rw [Real.norm_of_nonneg (Gamma_pos_of_pos (by positivity)).le]
     exact Gamma_one_add_natCast_div_le hk n⟩
 
-/-- For every real `k`, the sequence `1 / Γ(1 + n / k)` is Gevrey of order `-(1 / k)`. -/
+/-- For every real {lean}`k`, the sequence $`1 / \Gamma(1 + n / k)` is Gevrey of order $`-(1 / k)`.
+-/
 theorem isGevrey_inv_Gamma_one_add_div (k : ℝ) :
     IsGevrey (-(1 / k)) fun n : ℕ ↦ (Real.Gamma (1 + n / k))⁻¹ := by
   rcases lt_or_ge k 0 with hk | hk
@@ -157,8 +163,8 @@ section BorelTransform
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {k s : ℝ} {a : ℕ → E}
 
-/-- The Borel transform of level `k` of a Gevrey series of order `s + 1 / k` is Gevrey of order
-`s`, for every real `k`. -/
+/-- The Borel transform of level {lean}`k` of a Gevrey series of order $`s + 1 / k` is Gevrey of
+order {lean}`s`, for every real {lean}`k`. -/
 theorem IsGevrey.borelTransform (k : ℝ) (h : IsGevrey (s + 1 / k) a) :
     IsGevrey s (TauCeti.borelTransform k a) := by
   have h' : IsGevrey (-(1 / k) + (s + 1 / k)) (TauCeti.borelTransform k a) :=
@@ -166,8 +172,8 @@ theorem IsGevrey.borelTransform (k : ℝ) (h : IsGevrey (s + 1 / k) a) :
   have horder : -(1 / k) + (s + 1 / k) = s := by ring
   rwa [horder] at h'
 
-/-- The Borel transform of level `k ≥ 0` lowers the Gevrey order by `1 / k`: the transform of `a`
-is Gevrey of order `s` exactly when `a` is Gevrey of order `s + 1 / k`. -/
+/-- The Borel transform of level $`k \ge 0` lowers the Gevrey order by $`1 / k`: the transform of
+{lean}`a` is Gevrey of order {lean}`s` exactly when {lean}`a` is Gevrey of order $`s + 1 / k`. -/
 theorem isGevrey_borelTransform_iff (hk : 0 ≤ k) :
     IsGevrey s (borelTransform k a) ↔ IsGevrey (s + 1 / k) a := by
   have hΓ (n : ℕ) : Real.Gamma (1 + n / k) ≠ 0 := (Gamma_pos_of_pos (by positivity)).ne'
@@ -178,7 +184,7 @@ theorem isGevrey_borelTransform_iff (hk : 0 ≤ k) :
 
 end BorelTransform
 
-/-- A series with scalar coefficients is Gevrey of order `0` exactly when it has a positive
+/-- A series with scalar coefficients is Gevrey of order $`0` exactly when it has a positive
 radius of convergence. -/
 theorem isGevrey_zero_iff_radius_ofScalars_pos {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     (c : ℕ → 𝕜) : IsGevrey 0 c ↔ 0 < (FormalMultilinearSeries.ofScalars 𝕜 c).radius := by
@@ -197,9 +203,9 @@ theorem isGevrey_zero_iff_radius_ofScalars_pos {𝕜 : Type*} [NontriviallyNorme
     rw [inv_pow, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
     simpa using hC n
 
-/-- **Gevrey order and Borel radius.** For `k ≥ 0`, in particular for a level `k > 0`, a series
-over a nontrivially normed field that is a real normed space is Gevrey of order `1 / k` exactly
-when its Borel transform of level `k` has a positive radius of convergence. -/
+/-- *Gevrey order and Borel radius.* For $`k \ge 0`, in particular for a level $`k > 0`, a series
+over a nontrivially normed field that is a real normed space is Gevrey of order $`1 / k` exactly
+when its Borel transform of level {lean}`k` has a positive radius of convergence. -/
 theorem isGevrey_iff_radius_borelTransform_pos {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedSpace ℝ 𝕜] {k : ℝ} (hk : 0 ≤ k) (a : ℕ → 𝕜) :
     IsGevrey (1 / k) a ↔

@@ -15,46 +15,53 @@ import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrability.Rpow
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.NonIntegrable
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint expansions of Fourier integrals
 
-For a smooth amplitude `q`, repeated integration by parts expands the Fourier integral
-`∫ e^{ixt} q(t) dt` as `x → +∞` in the derivatives of `q` at the endpoints (DLMF §2.3(i),
-formulas 2.3.4 to 2.3.6). On a compact interval,
+For a smooth amplitude $`q`, repeated integration by parts expands the Fourier integral
+$`\int e^{ixt} q(t) \, dt` as $`x \to +\infty` in the derivatives of $`q` at the endpoints (DLMF
+§2.3(i), formulas 2.3.4 to 2.3.6). On a compact interval,
 
-`∫_a^b e^{ixt} q(t) dt ∼ e^{iax} ∑ q^{(s)}(a) (i/x)^{s+1} - e^{ibx} ∑ q^{(s)}(b) (i/x)^{s+1}`,
+$`\int_a^b e^{ixt} q(t) \, dt \sim e^{iax} \sum q^{(s)}(a) (i/x)^{s+1} - e^{ibx} \sum q^{(s)}(b) (i/x)^{s+1}`,
 
-and on `[a, ∞)` only the sum at `a` remains, provided each `∫ e^{ixt} q^{(s)}(t) dt` converges at
-infinity uniformly for all large `x`. On a compact interval the remainder after `n` terms is at
-most `x^{-n} ∫ |q^{(n)}|` for every `x > 0`; on `[a, ∞)` the same bound holds for all sufficiently
-large `x` when, in addition, `q^{(n)}` is integrable on `(a, ∞)`.
+and on $`[a, \infty)` only the sum at $`a` remains, provided each $`\int e^{ixt} q^{(s)}(t) \, dt`
+converges at infinity uniformly for all large $`x`. On a compact interval the remainder after $`n`
+terms is at most $`x^{-n} \int |q^{(n)}|` for every $`x > 0`; on $`[a, \infty)` the same bound holds
+for all sufficiently large $`x` when, in addition, $`q^{(n)}` is integrable on $`(a, \infty)`.
 
 On the half-line the boundary terms at infinity need an argument: convergence of two consecutive
-integrals only shows that `e^{ixT} q^{(s)}(T)` has a limit as `T → ∞`. That limit vanishes because
-it exists at two different frequencies (`Asymptotics.eq_zero_of_tendsto_cexp_smul`).
+integrals only shows that $`e^{ixT} q^{(s)}(T)` has a limit as $`T \to \infty`. That limit vanishes
+because it exists at two different frequencies
+({forward}`Asymptotics.eq_zero_of_tendsto_cexp_smul`).
 
 ## Main results
 
-* `Asymptotics.integral_cexp_smul_eq_sum_add`: the exact formula on a compact interval.
-* `Asymptotics.norm_integral_cexp_smul_sub_sum_le`: the remainder bound on a compact interval.
-* `Asymptotics.isBigO_integral_cexp_smul_sub_sum`: the expansion 2.3.4.
-* `Asymptotics.exists_tendsto_integral_cexp_smul`: existence of the improper integral.
-* `Asymptotics.tendsto_cexp_smul_atTop_zero`: vanishing of the boundary terms at infinity.
-* `Asymptotics.eq_sum_add_of_tendsto_integral_cexp_smul`: the exact formula on a half-line.
-* `Asymptotics.hasAsymptoticExpansion_of_tendsto_integral_cexp_smul`: the expansion 2.3.5.
-* `Asymptotics.norm_sub_sum_le_of_tendsto_integral_cexp_smul`: the remainder bound on a half-line.
-* `Asymptotics.norm_integral_cexp_smul_le_of_hasDerivAt`,
-  `Asymptotics.exists_forall_norm_integral_cexp_smul_le`: decay of `r` with integrable `r'` gives
-  convergence at infinity, uniformly for `x ≥ 1`.
-* `Asymptotics.hasAsymptoticExpansion_of_tendsto_integral_cexp_smul_sinc`: that criterion is not
-  necessary: `q(t) = sin t / t` on `[1, ∞)` has the expansion although `q'` is not integrable
-  there (`Asymptotics.not_integrableOn_iteratedDerivWithin_one_sinc`).
-* `Asymptotics.exists_tendsto_integral_cexp_smul_of_intervalIntegrable`,
-  `Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`: existence of the improper integral
-  `∫₀^∞ e^{ixt} q(t) dt` for an amplitude integrable at `0`, or `O(t^a)` there with `a > -1`.
-* `Asymptotics.tendsto_integral_cexp_smul_sub`: the improper integral over `(b, ∞)` is the one
-  over `(0, ∞)` minus the integral over `(0, b)`.
+* {forward}`Asymptotics.integral_cexp_smul_eq_sum_add`: the exact formula on a compact interval.
+* {forward}`Asymptotics.norm_integral_cexp_smul_sub_sum_le`: the remainder bound on a compact
+  interval.
+* {forward}`Asymptotics.isBigO_integral_cexp_smul_sub_sum`: the expansion 2.3.4.
+* {forward}`Asymptotics.exists_tendsto_integral_cexp_smul`: existence of the improper integral.
+* {forward}`Asymptotics.tendsto_cexp_smul_atTop_zero`: vanishing of the boundary terms at infinity.
+* {forward}`Asymptotics.eq_sum_add_of_tendsto_integral_cexp_smul`: the exact formula on a half-line.
+* {forward}`Asymptotics.hasAsymptoticExpansion_of_tendsto_integral_cexp_smul`: the expansion 2.3.5.
+* {forward}`Asymptotics.norm_sub_sum_le_of_tendsto_integral_cexp_smul`: the remainder bound on a
+  half-line.
+* {forward}`Asymptotics.norm_integral_cexp_smul_le_of_hasDerivAt`,
+  {forward}`Asymptotics.exists_forall_norm_integral_cexp_smul_le`: decay of $`r` with integrable
+  $`r'` gives convergence at infinity, uniformly for $`x \ge 1`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_of_tendsto_integral_cexp_smul_sinc`: that criterion
+  is not necessary: $`q(t) = \sin t / t` on $`[1, \infty)` has the expansion although $`q'` is not
+  integrable there ({forward}`Asymptotics.not_integrableOn_iteratedDerivWithin_one_sinc`).
+* {forward}`Asymptotics.exists_tendsto_integral_cexp_smul_of_intervalIntegrable`,
+  {forward}`Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`: existence of the improper
+  integral $`\int_0^\infty e^{ixt} q(t) \, dt` for an amplitude integrable at $`0`, or $`O(t^a)`
+  there with $`a > -1`.
+* {forward}`Asymptotics.tendsto_integral_cexp_smul_sub`: the improper integral over $`(b, \infty)`
+  is the one over $`(0, \infty)` minus the integral over $`(0, b)`.
 -/
 
 public section
@@ -134,7 +141,7 @@ theorem integral_cexp_smul_eq_of_hasDerivAt {u u' : ℝ → E} {a b x : ℝ} (ha
         simp only [smul_sub]
         abel
 
-/-- The exact formula after `n` integrations by parts, for a family `g` of successive
+/-- The exact formula after {lean}`n` integrations by parts, for a family {lean}`g` of successive
 derivatives. -/
 theorem integral_cexp_smul_eq_sum_add_of_hasDerivAt {g : ℕ → ℝ → E} {a b x : ℝ} (hab : a ≤ b)
     (hx : x ≠ 0) {n : ℕ} (hcont : ∀ i < n, ContinuousOn (g i) (Icc a b))
@@ -153,8 +160,8 @@ theorem integral_cexp_smul_eq_sum_add_of_hasDerivAt {g : ℕ → ℝ → E} {a b
       integral_cexp_smul_eq_of_hasDerivAt hab hx (hcont n (by omega)) (hderiv n (by omega)) hint,
       Finset.sum_range_succ, smul_add, smul_smul, smul_smul, add_assoc, ← pow_succ]
 
-/-- **DLMF 2.3.4, exact form.** The Fourier integral of a `C^n` function on a compact interval is
-its first `n` endpoint terms plus `(i/x)^n ∫ e^{ixt} q^{(n)}(t) dt`. -/
+/-- *DLMF 2.3.4, exact form.* The Fourier integral of a $`C^n` function on a compact interval is
+its first {lean}`n` endpoint terms plus $`(i/x)^n \int e^{ixt} q^{(n)}(t) \, dt`. -/
 theorem integral_cexp_smul_eq_sum_add {q : ℝ → E} {a b x : ℝ} (hab : a ≤ b) (hx : x ≠ 0) {n : ℕ}
     (hq : ContDiffOn ℝ n q (Icc a b)) :
     ∫ t in a..b, cexp (((x * t : ℝ) : ℂ) * I) • q t =
@@ -174,8 +181,8 @@ theorem integral_cexp_smul_eq_sum_add {q : ℝ → E} {a b x : ℝ} (hab : a ≤
     ((hq.continuousOn_iteratedDerivWithin le_rfl hU).intervalIntegrable_of_Icc hab.le)
   simpa only [iteratedDerivWithin_zero] using h
 
-/-- **DLMF 2.3.6.** The remainder after `n` endpoint terms on a compact interval is at most
-`x^{-n} ∫_a^b |q^{(n)}|`. -/
+/-- *DLMF 2.3.6.* The remainder after {lean}`n` endpoint terms on a compact interval is at most
+$`x^{-n} \int_a^b |q^{(n)}|`. -/
 theorem norm_integral_cexp_smul_sub_sum_le {q : ℝ → E} {a b x : ℝ} (hab : a ≤ b) (hx : 0 < x)
     {n : ℕ} (hq : ContDiffOn ℝ n q (Icc a b)) :
     ‖(∫ t in a..b, cexp (((x * t : ℝ) : ℂ) * I) • q t) -
@@ -187,8 +194,9 @@ theorem norm_integral_cexp_smul_sub_sum_le {q : ℝ → E} {a b x : ℝ} (hab : 
     norm_I_div_pow hx]
   exact mul_le_mul_of_nonneg_left (norm_integral_cexp_smul_le hab) (by positivity)
 
-/-- **DLMF 2.3.4.** For `q` of class `C^{N+1}` on `[a, b]`, the remainder after the first `N`
-terms of the endpoint expansion of `∫_a^b e^{ixt} q(t) dt` is `O(x^{-N-1})` as `x → +∞`. -/
+/-- *DLMF 2.3.4.* For {lean}`q` of class $`C^{N+1}` on $`[a, b]`, the remainder after the first
+{lean}`N` terms of the endpoint expansion of $`\int_a^b e^{ixt} q(t) \, dt` is $`O(x^{-N-1})` as
+$`x \to +\infty`. -/
 theorem isBigO_integral_cexp_smul_sub_sum {q : ℝ → E} {a b : ℝ} (hab : a ≤ b) {N : ℕ}
     (hq : ContDiffOn ℝ (N + 1 : ℕ) q (Icc a b)) :
     (fun x : ℝ => (∫ t in a..b, cexp (((x * t : ℝ) : ℂ) * I) • q t) -
@@ -219,8 +227,8 @@ theorem isBigO_integral_cexp_smul_sub_sum {q : ℝ → E} {a b : ℝ} (hab : a �
 
 end Compact
 
-/-- If `e^{ixT} u(T)` and `e^{iyT} u(T)` both converge as `T → ∞` at two different frequencies,
-then the limits vanish. -/
+/-- If $`e^{ixT} u(T)` and $`e^{iyT} u(T)` both converge as $`T \to \infty` at two different
+frequencies, then the limits vanish. -/
 theorem eq_zero_of_tendsto_cexp_smul {u : ℝ → E} {x y : ℝ} (hxy : x ≠ y) {L L' : E}
     (hx : Tendsto (fun T : ℝ => cexp (((x * T : ℝ) : ℂ) * I) • u T) atTop (𝓝 L))
     (hy : Tendsto (fun T : ℝ => cexp (((y * T : ℝ) : ℂ) * I) • u T) atTop (𝓝 L')) : L = 0 := by
@@ -312,8 +320,8 @@ private theorem exists_forall_norm_le_of_tendsto {r : ℝ → E} {a x₀ : ℝ}
   exact (norm_add_le _ _).trans
     (add_le_add (norm_integral_cexp_smul_le had) (hc x hx d (le_max_left c a) T hT))
 
-/-- If the Fourier integrals of `g₀` and of its derivative `g₁` converge at infinity at two
-different nonzero frequencies, the boundary term `e^{ixT} g₀(T)` tends to `0`. -/
+/-- If the Fourier integrals of {lean}`g₀` and of its derivative {lean}`g₁` converge at infinity at
+two different nonzero frequencies, the boundary term $`e^{ixT} g_0(T)` tends to $`0`. -/
 theorem tendsto_cexp_smul_atTop_zero {g₀ g₁ : ℝ → E} {a x y : ℝ}
     (h₀ : ContinuousOn g₀ (Ici a)) (h₁ : ContinuousOn g₁ (Ici a))
     (hd : ∀ t ∈ Ioi a, HasDerivAt g₀ (g₁ t) t) (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x ≠ y)
@@ -364,7 +372,7 @@ theorem eq_sum_add_of_tendsto_integral_cexp_smul {g : ℕ → ℝ → E} {a x : 
     (fun i hi t ht => hderiv i hi t ht.1)
     ((hcont n le_rfl).mono (uIcc_of_le hT ▸ Icc_subset_Ici_self)).intervalIntegrable).symm
 
-/-- For all large `x`, the improper integral of `q^{(n)}` exists and the exact formula holds. -/
+/-- For all large $`x`, the improper integral of $`q^{(n)}` exists and the exact formula holds. -/
 private theorem eventually_exists_tendsto_and_eq_sum {q : ℝ → E} {a : ℝ} {n : ℕ}
     (hq : ContDiffOn ℝ n q (Ici a))
     (hunif : ∀ s ≤ n, ∃ x₀ : ℝ, ∀ ε > 0, ∃ c : ℝ, ∀ x ≥ x₀, ∀ T ≥ c, ∀ T' ≥ T,
@@ -409,7 +417,8 @@ private theorem eventually_exists_tendsto_and_eq_sum {q : ℝ → E} {a : ℝ} {
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [smul_smul, mul_comm]
 
-/-- The scale `e^{iax} (i/x)^{s+1}` of the endpoint expansion at `a` is an asymptotic scale. -/
+/-- The scale $`e^{iax} (i/x)^{s+1}` of the endpoint expansion at {lean}`a` is an asymptotic scale.
+-/
 theorem isAsymptoticScale_cexp_mul_I_div_pow (a : ℝ) :
     IsAsymptoticScale atTop
       (fun (s : ℕ) (x : ℝ) => cexp (((x * a : ℝ) : ℂ) * I) * (I / (x : ℂ)) ^ (s + 1)) := by
@@ -421,10 +430,10 @@ theorem isAsymptoticScale_cexp_mul_I_div_pow (a : ℝ) :
   exact (isBigO_refl (fun x : ℝ => cexp (((x * a : ℝ) : ℂ) * I)) atTop).mul_isLittleO
     ((isAsymptoticScale_pow h0).isLittleO (s + 1))
 
-/-- **DLMF 2.3.5.** If `q` is smooth on `[a, ∞)` and each `∫ e^{ixt} q^{(s)}(t) dt` converges at
-infinity uniformly for all large `x`, the improper integral `F x` of `e^{ixt} q(t)` over
-`[a, ∞)`, which exists for large `x` by `exists_tendsto_integral_cexp_smul`, has the expansion
-`e^{iax} ∑ q^{(s)}(a) (i/x)^{s+1}` as `x → +∞`. -/
+/-- *DLMF 2.3.5.* If {lean}`q` is smooth on $`[a, \infty)` and each $`\int e^{ixt} q^{(s)}(t) \, dt`
+converges at infinity uniformly for all large $`x`, the improper integral $`F(x)` of $`e^{ixt} q(t)`
+over $`[a, \infty)`, which exists for large $`x` by {name}`exists_tendsto_integral_cexp_smul`, has
+the expansion $`e^{iax} \sum q^{(s)}(a) (i/x)^{s+1}` as $`x \to +\infty`. -/
 theorem hasAsymptoticExpansion_of_tendsto_integral_cexp_smul {q : ℝ → E} {a : ℝ} {F : ℝ → E}
     (hq : ContDiffOn ℝ ∞ q (Ici a))
     (hunif : ∀ s : ℕ, ∃ x₀ : ℝ, ∀ ε > 0, ∃ c : ℝ, ∀ x ≥ x₀, ∀ T ≥ c, ∀ T' ≥ T,
@@ -456,9 +465,9 @@ theorem hasAsymptoticExpansion_of_tendsto_integral_cexp_smul {q : ℝ → E} {a 
       have : 0 ≤ (x ^ (N + 1))⁻¹ := by positivity
       nlinarith
 
-/-- **DLMF 2.3.6 on a half-line.** When `q^{(n)}` is integrable on `(a, ∞)`, for all large `x` the
-remainder after `n` terms of the expansion of the improper integral is at most
-`x^{-n} ∫_a^∞ |q^{(n)}|`. -/
+/-- *DLMF 2.3.6 on a half-line.* When $`q^{(n)}` is integrable on $`(a, \infty)`, for all large $`x`
+the remainder after {lean}`n` terms of the expansion of the improper integral is at most
+$`x^{-n} \int_a^{\infty} |q^{(n)}|`. -/
 theorem norm_sub_sum_le_of_tendsto_integral_cexp_smul {q : ℝ → E} {a : ℝ} {n : ℕ}
     (hq : ContDiffOn ℝ n q (Ici a))
     (hunif : ∀ s ≤ n, ∃ x₀ : ℝ, ∀ ε > 0, ∃ c : ℝ, ∀ x ≥ x₀, ∀ T ≥ c, ∀ T' ≥ T,
@@ -476,8 +485,8 @@ theorem norm_sub_sum_le_of_tendsto_integral_cexp_smul {q : ℝ → E} {a : ℝ} 
   filter_upwards [eventually_ge_atTop a] with T hT
   exact norm_integral_cexp_smul_le_setIntegral_Ioi hn le_rfl hT
 
-/-- One integration by parts bounds a Fourier integral over `[T, T']` by the values of `r` at the
-ends and the tail of `∫ |r'|`. -/
+/-- One integration by parts bounds a Fourier integral over $`[T, T']` by the values of {lean}`r` at
+the ends and the tail of $`\int |r'|`. -/
 theorem norm_integral_cexp_smul_le_of_hasDerivAt {r r' : ℝ → E} {a x T T' : ℝ}
     (hr : ContinuousOn r (Ici a)) (hr' : ∀ t ∈ Ioi a, HasDerivAt r (r' t) t)
     (hint : IntegrableOn r' (Ioi a)) (hx : 0 < x) (hT : a ≤ T) (hTT' : T ≤ T') :
@@ -496,8 +505,8 @@ theorem norm_integral_cexp_smul_le_of_hasDerivAt {r r' : ℝ → E} {a x T T' : 
   exact (norm_add_le _ _).trans (add_le_add (norm_cexp_smul_sub_cexp_smul_le _ _ _ _)
     (norm_integral_cexp_smul_le_setIntegral_Ioi (hint.mono_set hsub) le_rfl hTT'))
 
-/-- If `r` tends to `0` at infinity and `r'` is integrable on `(a, ∞)`, then
-`∫ e^{ixt} r(t) dt` converges at infinity uniformly for `x ≥ 1`. -/
+/-- If {lean}`r` tends to $`0` at infinity and {lean}`r'` is integrable on $`(a, \infty)`, then
+$`\int e^{ixt} r(t) \, dt` converges at infinity uniformly for $`x \ge 1`. -/
 theorem exists_forall_norm_integral_cexp_smul_le {r r' : ℝ → E} {a : ℝ}
     (hr' : ∀ t ∈ Ioi a, HasDerivAt r (r' t) t) (h0 : Tendsto r atTop (𝓝 0))
     (hint : IntegrableOn r' (Ioi a)) {ε : ℝ} (hε : 0 < ε) :
@@ -528,16 +537,16 @@ theorem exists_forall_norm_integral_cexp_smul_le {r r' : ℝ → E} {a : ℝ}
 
 section SincCheck
 
-/-- The oscillating inverse powers `e^{iνt} t^{-k}`. -/
+/-- The oscillating inverse powers $`e^{i\nu t} t^{-k}`. -/
 private def oscPow (ν : ℝ) (k : ℕ) (t : ℝ) : ℂ :=
   cexp (((ν * t : ℝ) : ℂ) * I) * ((t⁻¹ ^ k : ℝ) : ℂ)
 
-/-- The span of the oscillating inverse powers of frequency `±1` and order at least `1`. It
-contains `sinc` on `[1, ∞)` and is stable under differentiation. -/
+/-- The span of the oscillating inverse powers of frequency $`\pm1` and order at least $`1`. It
+contains {name}`Real.sinc` on $`[1, \infty)` and is stable under differentiation. -/
 private def oscSpan : Submodule ℂ (ℝ → ℂ) :=
   Submodule.span ℂ {f | ∃ ν : ℝ, (ν = 1 ∨ ν = -1) ∧ ∃ k : ℕ, 1 ≤ k ∧ f = oscPow ν k}
 
-/-- Tails of the Fourier integral are small, uniformly for `x ≥ 2`. -/
+/-- Tails of the Fourier integral are small, uniformly for $`x \ge 2`. -/
 private def TailSmall (f : ℝ → ℂ) : Prop :=
   ∀ ε > 0, ∃ c ≥ (1 : ℝ), ∀ x ≥ (2 : ℝ), ∀ T ≥ c, ∀ T' ≥ T,
     ‖∫ t in T..T', cexp (((x * t : ℝ) : ℂ) * I) • f t‖ ≤ ε
@@ -681,8 +690,8 @@ private theorem exists_mem_oscSpan_eqOn_iteratedDerivWithin (s : ℕ) :
     rw [iteratedDerivWithin_succ, derivWithin_congr hEq (hEq ht)]
     exact (hf' t ht0).hasDerivWithinAt.derivWithin (uniqueDiffOn_Ici 1 t ht)
 
-/-- For `q(t) = sin t / t` on `[1, ∞)`, each `∫ e^{ixt} q^{(s)}(t) dt` converges at infinity
-uniformly for `x ≥ 2`. -/
+/-- For $`q(t) = \sin t / t` on $`[1, \infty)`, each $`\int e^{ixt} q^{(s)}(t) \, dt` converges at
+infinity uniformly for $`x \ge 2`. -/
 theorem exists_forall_norm_integral_cexp_smul_iteratedDerivWithin_sinc_le (s : ℕ) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ c : ℝ, ∀ x ≥ (2 : ℝ), ∀ T ≥ c, ∀ T' ≥ T,
@@ -697,8 +706,8 @@ theorem exists_forall_norm_integral_cexp_smul_iteratedDerivWithin_sinc_le (s : �
   rw [uIcc_of_le hT'] at ht
   simp only [hEq (hc.trans (hT.trans ht.1) : (1 : ℝ) ≤ t)]
 
-/-- For `q(t) = sin t / t`, the derivative `q'` within `[1, ∞)` is not integrable on `(1, ∞)`, so
-`exists_forall_norm_integral_cexp_smul_le` does not apply to `q`. -/
+/-- For $`q(t) = \sin t / t`, the derivative $`q'` within $`[1, \infty)` is not integrable on
+$`(1, \infty)`, so {name}`exists_forall_norm_integral_cexp_smul_le` does not apply to $`q`. -/
 theorem not_integrableOn_iteratedDerivWithin_one_sinc :
     ¬ IntegrableOn (iteratedDerivWithin 1 (fun t : ℝ => ((Real.sinc t : ℝ) : ℂ)) (Ici 1))
       (Ioi 1) := by
@@ -710,8 +719,8 @@ theorem not_integrableOn_iteratedDerivWithin_one_sinc :
     exact (Real.analyticAt_sinc t).differentiableAt.hasDerivAt.ofReal_comp.deriv
   simpa only [RCLike.re_to_complex, Complex.ofReal_re] using hc.re
 
-/-- The expansion 2.3.5 applies to `q(t) = sin t / t` on `[1, ∞)`, although `q'` is not integrable
-there (`not_integrableOn_iteratedDerivWithin_one_sinc`). -/
+/-- The expansion 2.3.5 applies to $`q(t) = \sin t / t` on $`[1, \infty)`, although $`q'` is not
+integrable there ({name}`not_integrableOn_iteratedDerivWithin_one_sinc`). -/
 theorem hasAsymptoticExpansion_of_tendsto_integral_cexp_smul_sinc {F : ℝ → ℂ}
     (hF : ∀ᶠ x : ℝ in atTop, Tendsto (fun T : ℝ => ∫ t in (1 : ℝ)..T,
       cexp (((x * t : ℝ) : ℂ) * I) • ((Real.sinc t : ℝ) : ℂ)) atTop (𝓝 (F x))) :
@@ -729,11 +738,11 @@ end HalfLine
 
 section FromZero
 
-/-- **Existence of the Fourier integral.** If `q` is integrable on `(0, 1)` and continuous on
-`(0, ∞)`, and `∫ e^{ixt} q(t) dt` converges at `∞`, then the improper integral
-`∫₀^∞ e^{ixt} q(t) dt` exists. When `q(t) = O(t^a)` as `t → 0+` for some `a > -1`, the
-integrability on `(0, 1)` is automatic; see
-`Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`. -/
+/-- *Existence of the Fourier integral.* If {lean}`q` is integrable on $`(0, 1)` and continuous on
+$`(0, \infty)`, and $`\int e^{ixt} q(t) \, dt` converges at $`\infty`, then the improper integral
+$`\int_0^\infty e^{ixt} q(t) \, dt` exists. When $`q(t) = O(t^a)` as $`t \to 0+` for some $`a > -1`,
+the integrability on $`(0, 1)` is automatic; see
+{forward}`Asymptotics.exists_tendsto_integral_cexp_smul_of_isBigO`. -/
 theorem exists_tendsto_integral_cexp_smul_of_intervalIntegrable [CompleteSpace E] {q : ℝ → E}
     {x : ℝ} (hq : ContinuousOn q (Ioi 0)) (hint : IntervalIntegrable q volume 0 1)
     (hu : ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ T' ≥ T,
@@ -749,13 +758,14 @@ theorem exists_tendsto_integral_cexp_smul_of_intervalIntegrable [CompleteSpace E
   exact intervalIntegral.integral_add_adjacent_intervals (hint.continuousOn_smul hc.continuousOn)
     ((hc.continuousOn.smul (hq1.mono Icc_subset_Ici_self)).intervalIntegrable_of_Icc hT)
 
-/-- **Existence of the Fourier integral** for an amplitude with a power bound at `0`. If `q` is
-continuous on `(0, ∞)` with `q(t) = O(t^a)` as `t → 0+` for some `a > -1`, and
-`∫ e^{ixt} q(t) dt` converges at `∞`, then the improper integral `∫₀^∞ e^{ixt} q(t) dt` exists.
-Under the hypotheses of `Asymptotics.hasAsymptoticExpansion_fourier` this applies at every large
-`x`: the bound at `0+` is the case `k = N = 0` of its expansion hypothesis, with
-`a = Re α₀ - 1`, and the convergence at `∞` is the case `k = 0` of its uniform convergence
-hypothesis. -/
+/-- *Existence of the Fourier integral* for an amplitude with a power bound at $`0`. If {lean}`q` is
+continuous on $`(0, \infty)` with $`q(t) = O(t^a)` as $`t \to 0+` for some $`a > -1`, and
+$`\int e^{ixt} q(t) \, dt` converges at $`\infty`, then the improper integral
+$`\int_0^\infty e^{ixt} q(t) \, dt` exists. Under the hypotheses of
+{name (scope := "TauCeti.Analysis.Asymptotics.Fourier.Watson")}`Asymptotics.hasAsymptoticExpansion_fourier`
+this applies at every large {lean}`x`: the bound at $`0+` is the case $`k = N = 0` of its expansion
+hypothesis, with $`a = \operatorname{Re} \alpha_0 - 1`, and the convergence at $`\infty` is the case
+$`k = 0` of its uniform convergence hypothesis. -/
 theorem exists_tendsto_integral_cexp_smul_of_isBigO [CompleteSpace E] {q : ℝ → E} {x a : ℝ}
     (hq : ContinuousOn q (Ioi 0)) (ha : -1 < a) (hq0 : q =O[𝓝[>] 0] fun t => t ^ a)
     (hu : ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ T' ≥ T,
@@ -769,9 +779,9 @@ theorem exists_tendsto_integral_cexp_smul_of_isBigO [CompleteSpace E] {q : ℝ �
   exact exists_tendsto_integral_cexp_smul_of_intervalIntegrable hq
     ((intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 h) hu
 
-/-- **Splitting off the integral near `0`.** If `∫₀^T e^{ixt} q(t) dt → L` as `T → ∞`, `q` is
-continuous on `[b, ∞)` and `e^{ixt} q(t)` is integrable on `(0, b)`, then
-`∫_b^T e^{ixt} q(t) dt → L - ∫₀^b e^{ixt} q(t) dt`. -/
+/-- *Splitting off the integral near $`0`.* If $`\int_0^T e^{ixt} q(t) \, dt \to L` as
+$`T \to \infty`, {lean}`q` is continuous on $`[b, \infty)` and $`e^{ixt} q(t)` is integrable on
+$`(0, b)`, then $`\int_b^T e^{ixt} q(t) \, dt \to L - \int_0^b e^{ixt} q(t) \, dt`. -/
 theorem tendsto_integral_cexp_smul_sub {q : ℝ → E} {x b : ℝ} {L : E}
     (hq : ContinuousOn q (Ici b))
     (hint : IntervalIntegrable (fun t => cexp (((x * t : ℝ) : ℂ) * I) • q t) volume 0 b)

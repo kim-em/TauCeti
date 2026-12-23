@@ -12,22 +12,25 @@ import TauCeti.Topology.Algebra.Module.ProjectionGraph
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import Mathlib.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylinders and graphs of analytic submanifolds
 
-In cylinder coordinates `Fin.cons t x`, adjoining a free scalar coordinate increases the
-dimension of an analytic submanifold by one. The graph of a scalar function analytic on the
-submanifold has the same dimension as its base, and so does the graph of a vector-valued
-function, whose values are placed in new leading coordinates. These constructions provide analytic
-charts for sections and open sectors between analytic root functions.
+In cylinder coordinates {forward_lean}`Fin.cons t x`, adjoining a free scalar coordinate increases
+the dimension of an analytic submanifold by one. The graph of a scalar function analytic on the
+submanifold has the same dimension as its base, and so does the graph of a vector-valued function,
+whose values are placed in new leading coordinates. These constructions provide analytic charts for
+sections and open sectors between analytic root functions.
 
 The graph construction only requires analyticity on the submanifold: it uses a local extension
 in a base chart, rather than requiring the given ambient function to be analytic.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 -/
 
@@ -41,7 +44,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n d : ℕ}
   {S : Set (Fin n → 𝕜)}
 
 /-- Adjoining a free scalar coordinate to an analytic submanifold increases its dimension by
-one. The new coordinate is coordinate zero, as in `Fin.cons`. -/
+one. The new coordinate is coordinate zero, as in {name}`Fin.cons`. -/
 theorem IsAnalyticSubmanifold.cylinder (hS : IsAnalyticSubmanifold d S) :
     IsAnalyticSubmanifold (d + 1) {v : Fin (n + 1) → 𝕜 | Fin.tail v ∈ S} := by
   let c := (Fin.consEquivL 𝕜 (fun _ : Fin (n + 1) ↦ 𝕜)).toHomeomorph
@@ -191,10 +194,11 @@ theorem IsAnalyticSubmanifold.graph (hS : IsAnalyticSubmanifold d S)
     · rintro ⟨hx, h⟩
       exact ⟨h.trans (hfg' hx), hx⟩
 
-/-- The graph of a vector-valued function analytic on a submanifold `S ⊆ 𝕜ⁿ` is an analytic
-submanifold of `𝕜ᵐ⁺ⁿ` of the same dimension. As for cylinders, the new coordinates come first:
-the graph consists of the points whose last `n` coordinates form a point `x ∈ S` and whose first
-`m` coordinates are those of `f x`. Only the values of `f` on `S` matter. -/
+/-- The graph of a vector-valued function analytic on a submanifold $`S \subseteq \mathbb{k}^n` is
+an analytic submanifold of $`\mathbb{k}^{m+n}` of the same dimension. As for cylinders, the new
+coordinates come first: the graph consists of the points whose last {lean}`n` coordinates form a
+point $`x \in S` and whose first {lean}`m` coordinates are those of $`f(x)`. Only the values of
+{lean}`f` on {lean}`S` matter. -/
 theorem IsAnalyticSubmanifold.graph_pi {m : ℕ} (hS : IsAnalyticSubmanifold d S)
     {f : (Fin n → 𝕜) → Fin m → 𝕜} (hf : AnalyticOnSubmanifold d f S) :
     IsAnalyticSubmanifold d {v : Fin (m + n) → 𝕜 | (fun i ↦ v (Fin.natAdd m i)) ∈ S ∧

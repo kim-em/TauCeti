@@ -10,30 +10,37 @@ public import TauCeti.Analysis.BoundedVariation.VectorMeasure
 import Mathlib.Analysis.BoundedVariation
 import TauCeti.Analysis.Normed.Operator.Mul
 import TauCeti.MeasureTheory.VectorMeasure.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative measure on the line is the classical derivative measure
 
-For `f : ℝ → ℝ` of bounded variation on the whole line, Mathlib's
-`BoundedVariationOn.vectorMeasure` is the signed measure with
-`hf.vectorMeasure (Ioc a b) = f.rightLim b - f.rightLim a`. On the other hand, on every open
-set `Ω ⊆ ℝ` the function `f` has a distributional derivative measure
-`TauCeti.derivativeMeasure volume Ω f`, a vector measure on the subtype `Ω`. This file proves
-that the two agree: the push-forward of the distributional derivative along the inclusion of `Ω`
-is the restriction of the classical derivative measure to `Ω`
-(`BoundedVariationOn.map_derivativeMeasure`), so on the whole line it is the classical
-derivative measure itself (`BoundedVariationOn.map_derivativeMeasure_top`). In particular the
-atom of `Df` at a point is the jump `f(x⁺) - f(x⁻)`
-(`BoundedVariationOn.derivativeMeasure_singleton`), whatever value `f` takes at `x`.
+For $`f : \mathbb{R} \to \mathbb{R}` of bounded variation on the whole line, Mathlib's
+{name}`BoundedVariationOn.vectorMeasure` is the signed measure with
+{lean}`∀ (f : ℝ → ℝ) (hf : BoundedVariationOn f Set.univ) (a b : ℝ), hf.vectorMeasure (Set.Ioc a b) = f.rightLim b - f.rightLim a`.
+On the other hand, on every open set $`\Omega \subseteq \mathbb{R}` the function $`f` has a
+distributional derivative measure
+{lean}`fun (Ω : TopologicalSpace.Opens ℝ) (f : ℝ → ℝ) => TauCeti.derivativeMeasure MeasureTheory.volume Ω f`,
+a vector measure on the subtype $`\Omega`. This file proves that the two agree: the push-forward of
+the distributional derivative along the inclusion of $`\Omega` is the restriction of the classical
+derivative measure to $`\Omega` ({forward}`BoundedVariationOn.map_derivativeMeasure`), so on the
+whole line it is the classical derivative measure itself
+({forward}`BoundedVariationOn.map_derivativeMeasure_top`). In particular the atom of $`Df` at a
+point is the jump $`f(x^+) - f(x^-)` ({forward}`BoundedVariationOn.derivativeMeasure_singleton`),
+whatever value $`f` takes at $`x`.
 
-Together with `BoundedVariationOn.map_variationMeasure`, which identifies the variation
-measures in the same way, this describes the whole derivative `Df = σ_f |Df|` of a
-function of bounded variation on the line by the classical Stieltjes data of `f`.
+Together with
+{name (scope := "TauCeti.Analysis.BoundedVariation.OneDimensional.Comparison")}`BoundedVariationOn.map_variationMeasure`,
+which identifies the variation measures in the same way, this describes the whole derivative
+$`Df = \sigma_f |Df|` of a function of bounded variation on the line by the classical Stieltjes data
+of $`f`.
 
-The proof is uniqueness of the derivative measure (`TauCeti.eq_derivativeMeasure`): the classical
-measure, restricted to `Ω` and read on the subtype, represents the distributional derivative of
-`f` on `Ω` by the integration by parts formula
-`BoundedVariationOn.integral_deriv_smul_eq_neg_integral_vectorMeasure`.
+The proof is uniqueness of the derivative measure ({name}`TauCeti.eq_derivativeMeasure`): the
+classical measure, restricted to $`\Omega` and read on the subtype, represents the distributional
+derivative of $`f` on $`\Omega` by the integration by parts formula
+{name}`BoundedVariationOn.integral_deriv_smul_eq_neg_integral_vectorMeasure`.
 
 ## References
 
@@ -50,10 +57,10 @@ namespace BoundedVariationOn
 
 variable {f : ℝ → ℝ}
 
-/-- **The distributional derivative on the line is the classical derivative measure.** For `f` of
-bounded variation on the whole line and an open set `Ω ⊆ ℝ`, the push-forward of the derivative
-measure `Df` on `Ω` along the inclusion of `Ω` is the restriction to `Ω` of Mathlib's derivative
-measure `hf.vectorMeasure`. -/
+/-- *The distributional derivative on the line is the classical derivative measure.* For {lean}`f`
+of bounded variation on the whole line and an open set $`\Omega \subseteq \mathbb{R}`, the
+push-forward of the derivative measure $`Df` on {lean}`Ω` along the inclusion of {lean}`Ω` is the
+restriction to {lean}`Ω` of Mathlib's derivative measure {lean}`hf.vectorMeasure`. -/
 theorem map_derivativeMeasure (hf : BoundedVariationOn f univ) (Ω : Opens ℝ) :
     (derivativeMeasure volume Ω f).map ((↑) : Ω → ℝ) = hf.vectorMeasure.restrict Ω := by
   have hΩ : MeasurableSet (Ω : Set ℝ) := Ω.isOpen.measurableSet
@@ -84,8 +91,9 @@ theorem map_derivativeMeasure (hf : BoundedVariationOn f univ) (Ω : Opens ℝ) 
   simp_rw [hcomp, VectorMeasure.integral_smul_vectorMeasure, hint, hlineDeriv, mul_assoc,
     integral_const_mul, hparts, smul_eq_mul, mul_neg]
 
-/-- **The derivative measure on the line**: on the whole line, the push-forward of the derivative
-measure `Df` along the inclusion of `⊤` is Mathlib's derivative measure `hf.vectorMeasure`. -/
+/-- *The derivative measure on the line*: on the whole line, the push-forward of the derivative
+measure $`Df` along the inclusion of {lean}`(⊤ : Opens ℝ)` is Mathlib's derivative measure
+{lean}`hf.vectorMeasure`. -/
 theorem map_derivativeMeasure_top (hf : BoundedVariationOn f univ) :
     (derivativeMeasure volume ⊤ f).map ((↑) : (⊤ : Opens ℝ) → ℝ) = hf.vectorMeasure := by
   rw [hf.map_derivativeMeasure, Opens.coe_top, VectorMeasure.restrict_univ]

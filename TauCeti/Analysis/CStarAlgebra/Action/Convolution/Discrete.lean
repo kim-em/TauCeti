@@ -10,38 +10,43 @@ public import TauCeti.MeasureTheory.Measure.Count.Topology
 import TauCeti.MeasureTheory.Group.ModularCharacter
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
 
+set_option doc.verso true
+
 /-!
 # Point masses in the convolution algebra of a discrete group
 
-Let `G` be a discrete group with counting measure and `α` an action of `G` on a C⋆-algebra `A`.
-Every finitely supported function `G → A` is continuous with compact support, so the twisted
-convolution algebra contains the point masses `δ_g ⊗ a`, `ConvolutionAlgebra.single g a`, and
-every element is a finite sum of them. Convolution against counting measure is a sum, so point
-masses multiply by `(δ_g ⊗ a) ⋆ (δ_h ⊗ b) = δ_{gh} ⊗ a α_g(b)` and, since a discrete group is
-unimodular, `(δ_g ⊗ a)⋆ = δ_{g⁻¹} ⊗ α_{g⁻¹}(a⋆)`. For unital `A`, `δ_1 ⊗ 1` is a unit. These
-formulas describe the full and reduced crossed products by discrete groups on their dense
-subalgebras.
+Let $`G` be a discrete group with counting measure and $`\alpha` an action of $`G` on a C⋆-algebra
+$`A`. Every finitely supported function $`G \to A` is continuous with compact support, so the
+twisted convolution algebra contains the point masses $`\delta_g \otimes a`
+({forward}`TauCeti.CStarAction.ConvolutionAlgebra.single`), and every element is a finite sum of
+them. Convolution against counting measure is a sum, so point masses multiply by
+$`(\delta_g \otimes a) \star (\delta_h \otimes b) = \delta_{gh} \otimes a\,\alpha_g(b)` and, since a
+discrete group is unimodular,
+$`(\delta_g \otimes a)^\star = \delta_{g^{-1}} \otimes \alpha_{g^{-1}}(a^\star)`. For unital $`A`,
+$`\delta_1 \otimes 1` is a unit. These formulas describe the full and reduced crossed products by
+discrete groups on their dense subalgebras.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.ConvolutionAlgebra.single`: the point mass `δ_g ⊗ a`.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.single`: the point mass $`\delta_g \otimes a`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.ConvolutionAlgebra.sum_single`: every element is a finite sum of point
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.sum_single`: every element is a finite sum of
+  point masses.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.ofConv_single_mul_apply` and
+  {forward}`TauCeti.CStarAction.ConvolutionAlgebra.ofConv_mul_single_apply`: convolution with a
+  point mass is a twisted translation.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.single_mul_single` and
+  {forward}`TauCeti.CStarAction.ConvolutionAlgebra.star_single`: the product and involution of point
   masses.
-* `TauCeti.CStarAction.ConvolutionAlgebra.ofConv_single_mul_apply` and
-  `TauCeti.CStarAction.ConvolutionAlgebra.ofConv_mul_single_apply`: convolution with a point mass
-  is a twisted translation.
-* `TauCeti.CStarAction.ConvolutionAlgebra.single_mul_single` and
-  `TauCeti.CStarAction.ConvolutionAlgebra.star_single`: the product and involution of point
-  masses.
-* `TauCeti.CStarAction.ConvolutionAlgebra.single_one_one_mul` and
-  `TauCeti.CStarAction.ConvolutionAlgebra.mul_single_one_one`: `δ_1 ⊗ 1` is a unit.
+* {forward}`TauCeti.CStarAction.ConvolutionAlgebra.single_one_one_mul` and
+  {forward}`TauCeti.CStarAction.ConvolutionAlgebra.mul_single_one_one`: $`\delta_1 \otimes 1` is a
+  unit.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
 -/
 
 public section
@@ -62,8 +67,8 @@ section Single
 variable [NonUnitalCStarAlgebra A] {α : CStarAction G A}
 
 open scoped Classical in
-/-- The point mass `δ_g ⊗ a` in the convolution algebra of a discrete group with counting
-measure: the function with value `a` at `g` and `0` elsewhere. -/
+/-- The point mass $`\delta_g \otimes a` in the convolution algebra of a discrete group with
+counting measure: the function with value {lean}`a` at {lean}`g` and $`0` elsewhere. -/
 def single (g : G) (a : A) : ConvolutionAlgebra α Measure.count :=
   toConv
     { toFun := fun s => if s = g then a else 0
@@ -117,8 +122,8 @@ theorem finite_support_ofConv (f : ConvolutionAlgebra α Measure.count) :
     (Function.support f.ofConv).Finite :=
   f.ofConv.hasCompactSupport.isCompact.finite_of_discrete.subset (subset_tsupport _)
 
-/-- **Every element is a finite sum of point masses**: `f = ∑ g ∈ s, δ_g ⊗ f(g)` for every finite
-set `s` containing the support of `f`. -/
+/-- *Every element is a finite sum of point masses*: $`f = \sum_{g \in s} \delta_g \otimes f(g)` for
+every finite set {lean}`s` containing the support of {lean}`f`. -/
 theorem sum_single (f : ConvolutionAlgebra α Measure.count) {s : Finset G}
     (hs : Function.support f.ofConv ⊆ s) : ∑ g ∈ s, single g (f.ofConv g) = f := by
   classical
@@ -134,7 +139,7 @@ theorem sum_single (f : ConvolutionAlgebra α Measure.count) {s : Finset G}
 variable [OpensMeasurableSpace G]
 
 /-- Left multiplication by a point mass translates and twists:
-`((δ_g ⊗ a) ⋆ f)(s) = a α_g(f(g⁻¹ s))`. -/
+$`((\delta_g \otimes a) \star f)(s) = a \, \alpha_g(f(g^{-1} s))`. -/
 theorem ofConv_single_mul_apply (g : G) (a : A) (f : ConvolutionAlgebra α Measure.count)
     (s : G) : (single g a * f).ofConv s = a * α g (f.ofConv (g⁻¹ * s)) := by
   rw [ofConv_mul, convolution_apply,
@@ -142,7 +147,7 @@ theorem ofConv_single_mul_apply (g : G) (a : A) (f : ConvolutionAlgebra α Measu
     ofConv_single_same]
 
 /-- Right multiplication by a point mass translates and twists:
-`(f ⋆ (δ_g ⊗ a))(s) = f(s g⁻¹) α_{s g⁻¹}(a)`. -/
+$`(f \star (\delta_g \otimes a))(s) = f(s g^{-1}) \, \alpha_{s g^{-1}}(a)`. -/
 theorem ofConv_mul_single_apply (f : ConvolutionAlgebra α Measure.count) (g : G) (a : A)
     (s : G) : (f * single g a).ofConv s = f.ofConv (s * g⁻¹) * α (s * g⁻¹) a := by
   rw [ofConv_mul, convolution_apply, integral_count_eq_single (s * g⁻¹) fun r hr => ?_]
@@ -151,7 +156,8 @@ theorem ofConv_mul_single_apply (f : ConvolutionAlgebra α Measure.count) (g : G
     rintro h
     exact hr (by rw [← h]; group)
 
-/-- **The product of point masses**: `(δ_g ⊗ a) ⋆ (δ_h ⊗ b) = δ_{gh} ⊗ a α_g(b)`. -/
+/-- *The product of point masses*:
+$`(\delta_g \otimes a) \star (\delta_h \otimes b) = \delta_{gh} \otimes a \, \alpha_g(b)`. -/
 @[simp]
 theorem single_mul_single (g h : G) (a b : A) :
     (single g a * single h b : ConvolutionAlgebra α Measure.count) =
@@ -164,8 +170,9 @@ theorem single_mul_single (g h : G) (a b : A) :
   split_ifs <;> simp
 
 omit [OpensMeasurableSpace G] in
-/-- **The adjoint of a point mass**: `(δ_g ⊗ a)⋆ = δ_{g⁻¹} ⊗ α_{g⁻¹}(a⋆)`; a discrete group is
-unimodular. -/
+/-- *The adjoint of a point mass*:
+$`(\delta_g \otimes a)^\star = \delta_{g^{-1}} \otimes \alpha_{g^{-1}}(a^\star)`; a discrete group
+is unimodular. -/
 theorem star_single (g : G) (a : A) :
     star (single g a : ConvolutionAlgebra α Measure.count) = single g⁻¹ (α g⁻¹ (star a)) := by
   classical
@@ -184,7 +191,7 @@ section Unital
 
 variable [CStarAlgebra A] {α : CStarAction G A} [OpensMeasurableSpace G]
 
-/-- The point mass `δ_1 ⊗ 1` is a left unit of the convolution algebra. -/
+/-- The point mass $`\delta_1 \otimes 1` is a left unit of the convolution algebra. -/
 @[simp]
 theorem single_one_one_mul (f : ConvolutionAlgebra α Measure.count) : single 1 1 * f = f := by
   ext1
@@ -192,7 +199,7 @@ theorem single_one_one_mul (f : ConvolutionAlgebra α Measure.count) : single 1 
   rw [ofConv_single_mul_apply]
   simp
 
-/-- The point mass `δ_1 ⊗ 1` is a right unit of the convolution algebra. -/
+/-- The point mass $`\delta_1 \otimes 1` is a right unit of the convolution algebra. -/
 @[simp]
 theorem mul_single_one_one (f : ConvolutionAlgebra α Measure.count) : f * single 1 1 = f := by
   ext1

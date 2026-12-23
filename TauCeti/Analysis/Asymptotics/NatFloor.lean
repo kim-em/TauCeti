@@ -8,17 +8,23 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
+set_option doc.verso true
+
 /-!
 # One-sided power bounds from integer samples
 
-An upper bound on the integer samples of a function extends to large real arguments if the
-increase from `⌊x⌋₊` to `x` is bounded by a multiple of `1/x`. A strictly larger exponent absorbs
-both the interpolation error and the constant in the integer bound. This lets estimates for
+An upper bound on the integer samples of a function extends to large real arguments if the increase
+from $`\lfloor x\rfloor_+` to $`x` is bounded by a multiple of $`1/x`. A strictly larger exponent
+absorbs both the interpolation error and the constant in the integer bound. This lets estimates for
 normalized Riesz remainders at integer cutoffs give one-sided bounds at real cutoffs.
 
-The application to prime remainders is `New.eventually_primeRemainder_le_rpow` in
-`grh/src/New/Reduction/OneSidedBound.lean` of the shorter GRH formalization
-(<https://github.com/lsernau/grh-lean>, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
+The application to prime remainders is the external project's lemma giving an eventual real-power
+upper bound on the prime remainder in [grh/src/New/Reduction/OneSidedBound.lean][OneSidedBound] of
+the shorter GRH formalization ({url}`https://github.com/lsernau/grh-lean`, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[OneSidedBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -28,9 +34,9 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- If on each sufficiently large unit interval the increase from the left endpoint `n` to `x`
-is at most `L * (x - n) / n`, then the increase from `⌊x⌋₊` to `x` is eventually at most
-`2 * |L| / x`. Only the upper bound on the increase is needed. -/
+/-- If on each sufficiently large unit interval the increase from the left endpoint $`n` to $`x` is
+at most $`L \cdot (x - n) / n`, then the increase from $`\lfloor x\rfloor_+` to $`x` is eventually
+at most $`2 \cdot |L| / x`. Only the upper bound on the increase is needed. -/
 theorem eventually_sub_nat_floor_le_div {f : ℝ → ℝ} {L : ℝ}
     (h : ∀ᶠ n : ℕ in atTop, ∀ x : ℝ, (n : ℝ) ≤ x → x < (n : ℝ) + 1 →
       f x - f n ≤ L * (x - n) / n) :
@@ -50,9 +56,10 @@ theorem eventually_sub_nat_floor_le_div {f : ℝ → ℝ} {L : ℝ}
     _ ≤ |L| / (x / 2) := div_le_div_of_nonneg_left (abs_nonneg _) (by linarith) hhalf
     _ = 2 * |L| / x := by ring
 
-/-- An eventual upper bound `C * n ^ β` at natural arguments gives the upper bound `x ^ α`
-at large real arguments if the upward floor error is at most `D / x` and `α` exceeds both `β`
-and `-1`. Neither the function nor the bounding constants need be nonnegative. -/
+/-- An eventual upper bound $`C \cdot n^{\beta}` at natural arguments gives the upper bound
+$`x^{\alpha}` at large real arguments if the upward floor error is at most $`D / x` and {lean}`α`
+exceeds both {lean}`β` and $`-1`. Neither the function nor the bounding constants need be
+nonnegative. -/
 theorem eventually_le_rpow_of_nat_floor {f : ℝ → ℝ} {α β C D : ℝ}
     (hβα : β < α) (hα : -1 < α)
     (hn : ∀ᶠ n : ℕ in atTop, f n ≤ C * (n : ℝ) ^ β)
@@ -73,8 +80,8 @@ theorem eventually_le_rpow_of_nat_floor {f : ℝ → ℝ} {α β C D : ℝ}
     _ ≤ x ^ α := (Real.le_norm_self _).trans hox
 
 /-- An eventual power bound with arbitrary positive exponent loss is equivalent on real and
-natural arguments, provided the upward floor error is `O(1/x)` in the one-sided sense and the
-base exponent is at least `-1`. The constants in the bounds on natural arguments may depend on
+natural arguments, provided the upward floor error is $`O(1/x)` in the one-sided sense and the
+base exponent is at least $`-1`. The constants in the bounds on natural arguments may depend on
 the exponent loss. -/
 theorem eventually_le_rpow_add_iff_natCast {f : ℝ → ℝ} {a D : ℝ} (ha : -1 ≤ a)
     (herr : ∀ᶠ x : ℝ in atTop, f x - f ⌊x⌋₊ ≤ D / x) :

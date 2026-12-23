@@ -9,17 +9,20 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Regular
 public import TauCeti.MeasureTheory.Measure.Count.Topology
 import Mathlib.Analysis.CStarAlgebra.Hom
 
+set_option doc.verso true
+
 /-!
 # Matrix entries of discrete regular representations
 
 For counting measure, the matrix entry of the integrated regular representation between
-vectors supported at `s` and `r` is `ρ (α r⁻¹ (f (r * s⁻¹)))`. In particular every coefficient
-of `f` is bounded by the regular operator norm when `ρ` is faithful. This is the estimate
-that permits Fourier-coefficient maps to extend to the concrete regular crossed product.
-No countability of the discrete group or nondegeneracy of `ρ` is needed.
+vectors supported at $`s` and $`r` is $`\rho(\alpha_{r^{-1}}(f(r s^{-1})))`. In particular
+every coefficient of $`f` is bounded by the regular operator norm when $`\rho` is faithful.
+This is the estimate that permits Fourier-coefficient maps to extend to the concrete regular
+crossed product. No countability of the discrete group or nondegeneracy of $`\rho` is needed.
 
-The calculation uses `CovariantRepresentation.regular` and its vector integral, following
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 7.
+The calculation uses
+{name (full := TauCeti.CStarAction.CovariantRepresentation.regular)}`CovariantRepresentation.regular`
+and its vector integral, following Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 7.
 -/
 
 public section
@@ -37,7 +40,7 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G]
   (α : CStarAction G A) (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
 
 /-- The matrix entry between singleton-supported vectors in a discrete regular representation.
-The singleton indicators have exactly the norms of `w` and `v`, respectively. -/
+The singleton indicators have exactly the norms of {lean}`w` and {lean}`v`, respectively. -/
 theorem inner_integratedOperator_regular_single (f : C_c(G, A)) (r s : G) (w v : H) :
     ⟪indicatorConstLp 2 (measurableSet_singleton r) (by simp) w,
       (regular α ρ Measure.count).integratedOperator Measure.count f

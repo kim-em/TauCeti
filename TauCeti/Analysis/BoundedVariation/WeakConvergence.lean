@@ -9,26 +9,29 @@ public import TauCeti.Analysis.BoundedVariation.PolarDecomposition
 import TauCeti.Analysis.Distribution.TestFunction.Approximation
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
 
+set_option doc.verso true
+
 /-!
 # Weak convergence of BV derivative measures
 
 The derivative of a locally BV function is represented by its polar density against its
-variation measure. Local `L¹` convergence, together with locally uniformly bounded variation
+variation measure. Local $`L^1` convergence, together with locally uniformly bounded variation
 measures, implies convergence of these derivatives against every continuous vector field
 compactly supported in the domain. Neither the domain nor the total variations need be bounded.
-This is vague (local weak-*) convergence of the vector derivative measures, not convergence of
+This is vague (local weak-\*) convergence of the vector derivative measures, not convergence of
 their total variations.
 
 The proof first tests the distributional identity against smooth fields, then uses uniform
 approximation with a fixed compact support to pass to continuous fields. The estimates
-`TauCeti.integrable_inner_polarDensity` and `TauCeti.dist_integral_inner_polarDensity_le` in
-`TauCeti.Analysis.BoundedVariation.PolarDecomposition` make the continuous-field pairings
+{name}`TauCeti.integrable_inner_polarDensity` and
+{name}`TauCeti.dist_integral_inner_polarDensity_le` in
+{module}`TauCeti.Analysis.BoundedVariation.PolarDecomposition` make the continuous-field pairings
 available without assuming global finiteness of the derivative measures.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
-  Problems*, §3.1 (weak-* convergence in BV).
+  Problems*, §3.1 (weak-\* convergence in BV).
 -/
 
 public section
@@ -100,8 +103,8 @@ theorem tendsto_integral_inner_polarDensity_of_tendsto_integral
     nlinarith
   linarith
 
-/-- Local `L¹` convergence of locally BV functions, with variation eventually bounded on an
-open neighbourhood of every compact subset of the domain, implies local weak-* convergence of
+/-- Local $`L^1` convergence of locally BV functions, with variation eventually bounded on an
+open neighbourhood of every compact subset of the domain, implies local weak-\* convergence of
 the vector derivative measures. Local finiteness of the limit's variation follows from these
 bounds; it is not an additional hypothesis. The conclusion uses continuous fields compactly
 supported in the domain, not only smooth test fields. -/

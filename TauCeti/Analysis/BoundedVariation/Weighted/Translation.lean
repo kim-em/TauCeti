@@ -10,34 +10,38 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Gaussian.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the Gaussian measure of a translated set
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2`, with standard
-Gaussian measure `γ` and Gaussian weight `W`, so that `γ = e^{−W} · volume`. For a
-Lebesgue-measurable set `U` of finite Gaussian perimeter and a vector `w`, the function
-`t ↦ γ(U + t w)` is differentiable at `0`, with derivative the flux of `w` through the reduced
-boundary:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2`, with standard
+Gaussian measure $`\gamma` and Gaussian weight $`W`, so that
+$`\gamma = e^{-W} \cdot \operatorname{volume}`. For a Lebesgue-measurable set $`U` of finite
+Gaussian perimeter and a vector $`w`, the function $`t \mapsto \gamma(U + t w)` is differentiable at
+$`0`, with derivative the flux of $`w` through the reduced boundary:
 
-`d/dt γ(U + t w) |_{t = 0} = ∫_{∂*U} ⟨w, ν_U⟩ e^{−W} dHⁿ⁻¹`
+$`\frac{d}{dt} \gamma(U + t w) \big|_{t = 0} = \int_{\partial^* U} \langle w, \nu_U\rangle e^{-W} \, d\mathcal{H}^{n-1}`
 
-(`TauCeti.hasDerivAt_measureReal_stdGaussian_smul_vadd`).
+({forward}`TauCeti.hasDerivAt_measureReal_stdGaussian_smul_vadd`).
 
-The route: by translation invariance of `volume`, `γ(U + t w) = ∫_U e^{−W(y + t w)} dy`, and
-`e^{−W(y + t w)} = e^{−t ⟨y, w⟩ − t² ‖w‖² / 2} e^{−W(y)}`. Differentiating under the integral,
-which is justified by Fernique's theorem (`e^{c ‖y‖²}` is `γ`-integrable for some `c > 0`),
-the derivative at `0` is `∫_U (−⟨y, w⟩) e^{−W(y)} dy`. This is the left side of the weighted
-Gauss–Green formula for bounded fields
-(`TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary_of_bounded`) applied to the
-constant field `w`, whose Gaussian divergence is `−⟨x, w⟩`.
+The route: by translation invariance of {name}`MeasureTheory.MeasureSpace.volume`,
+$`\gamma(U + t w) = \int_U e^{-W(y + t w)} dy`, and
+$`e^{-W(y + t w)} = e^{-t \langle y, w\rangle - t^2 \|w\|^2 / 2} e^{-W(y)}`. Differentiating under
+the integral, which is justified by Fernique's theorem ($`e^{c \|y\|^2}` is $`\gamma`-integrable for
+some $`c > 0`), the derivative at $`0` is $`\int_U (-\langle y, w\rangle) e^{-W(y)} dy`. This is the
+left side of the weighted Gauss–Green formula for bounded fields
+({name}`TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary_of_bounded`) applied to the
+constant field $`w`, whose Gaussian divergence is $`-\langle x, w\rangle`.
 
-The first step is `TauCeti.measureReal_stdGaussian_vadd`; the derivative `⟨x, ·⟩` of the
-Gaussian weight is `TauCeti.fderiv_gaussianWeight`.
+The first step is {name}`TauCeti.measureReal_stdGaussian_vadd`; the derivative
+$`\langle x, \cdot\rangle` of the Gaussian weight is {name}`TauCeti.fderiv_gaussianWeight`.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), equation (3.3).
 -/
 
@@ -54,8 +58,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- An elementary bound: for `|t| ≤ 1`,
-`|⟨y + t w, w⟩| e^{−t ⟨y, w⟩ − t² ‖w‖² / 2} ≤ ‖w‖ (1 + ‖w‖) e^{(‖w‖ + 1)² / (4c)} e^{c ‖y‖²}`. -/
+/-- An elementary bound: for $`|t| \le 1`,
+$`|\langle y + t w, w\rangle| e^{-t \langle y, w\rangle - t^2 \|w\|^2 / 2} \le \|w\| (1 + \|w\|) e^{(\|w\| + 1)^2 / (4c)} e^{c \|y\|^2}`.
+-/
 private theorem abs_inner_mul_exp_le {c : ℝ} (hc : 0 < c) (y w : E) {t : ℝ} (ht : |t| ≤ 1) :
     |⟪y + t • w, w⟫| * Real.exp (-(t * ⟪y, w⟫ + t ^ 2 * ‖w‖ ^ 2 / 2)) ≤
       ‖w‖ * (1 + ‖w‖) * Real.exp ((‖w‖ + 1) ^ 2 / (4 * c)) * Real.exp (c * ‖y‖ ^ 2) := by
@@ -89,8 +94,9 @@ private theorem abs_inner_mul_exp_le {c : ℝ} (hc : 0 < c) (y w : E) {t : ℝ} 
     _ = a * (1 + a) * Real.exp ((a + 1) ^ 2 / (4 * c)) * Real.exp (c * r ^ 2) := by
       rw [Real.exp_add]; ring
 
-/-- By Fernique's theorem, the `t`-derivatives of `e^{−t ⟨y, w⟩ − t² ‖w‖² / 2} e^{−W(y)}` for
-`|t| ≤ 1` have a common Lebesgue-integrable bound. -/
+/-- By Fernique's theorem, the $`t`-derivatives of
+$`e^{-t \langle y, w\rangle - t^2 \|w\|^2 / 2} e^{-W(y)}` for $`|t| \le 1` have a common
+Lebesgue-integrable bound. -/
 private theorem exists_integrable_bound (w : E) :
     ∃ bound : E → ℝ, Integrable bound ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ y : E,
       |⟪y + t • w, w⟫| * Real.exp (-(t * ⟪y, w⟫ + t ^ 2 * ‖w‖ ^ 2 / 2)) *
@@ -105,8 +111,8 @@ private theorem exists_integrable_bound (w : E) :
       (ae_of_all _ fun y => by simp only [smul_eq_mul]; ring), fun t ht y => ?_⟩
   exact mul_le_mul_of_nonneg_right (abs_inner_mul_exp_le hc y w ht) (Real.exp_pos _).le
 
-/-- Differentiation under the integral sign of `t ↦ ∫_s e^{−t ⟨y, w⟩ − t² ‖w‖² / 2} e^{−W(y)} dy`
-at `0`. -/
+/-- Differentiation under the integral sign of
+$`t \mapsto \int_s e^{-t \langle y, w\rangle - t^2 \|w\|^2 / 2} e^{-W(y)} dy` at $`0`. -/
 private theorem hasDerivAt_setIntegral_exp (s : Set E) (w : E) :
     HasDerivAt (fun t : ℝ => ∫ y in s,
         Real.exp (-(t * ⟪y, w⟫ + t ^ 2 * ‖w‖ ^ 2 / 2)) * Real.exp (-gaussianWeight E y))
@@ -142,10 +148,11 @@ private theorem hasDerivAt_setIntegral_exp (s : Set E) (w : E) :
         RCLike.conj_to_real])
   simpa using hd.2
 
-/-- **The derivative of the Gaussian measure of a translate.** In dimension `n ≥ 2`, for a
-Lebesgue-measurable set `s` of finite Gaussian perimeter and a vector `w`, the function
-`t ↦ γ(s + t w)` has derivative `∫_{∂*s} ⟨w, ν_s⟩ e^{−W} dHⁿ⁻¹` at `0`, where `W` is the
-Gaussian weight and `ν_s` the outer normal. -/
+/-- *The derivative of the Gaussian measure of a translate.* In dimension $`n \ge 2`, for a
+Lebesgue-measurable set {lean}`s` of finite Gaussian perimeter and a vector {lean}`w`, the function
+$`t \mapsto \gamma(s + t w)` has derivative
+$`\int_{\partial^* s} \langle w, \nu_s\rangle e^{-W} \, d\mathcal{H}^{n-1}` at $`0`, where $`W` is
+the Gaussian weight and $`\nu_s` the outer normal. -/
 theorem hasDerivAt_measureReal_stdGaussian_smul_vadd (hn : 2 ≤ finrank ℝ E) {s : Set E}
     (hs : NullMeasurableSet s) (hP : gaussianPerimeter s ≠ ∞) (w : E) :
     HasDerivAt (fun t : ℝ => (stdGaussian E).real ((t • w) +ᵥ s))

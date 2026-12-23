@@ -10,6 +10,8 @@ import TauCeti.Analysis.BoundedVariation.Multiplication
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Splicing sets of finite perimeter
 
@@ -20,7 +22,7 @@ with each input wherever the corresponding cutoff is one.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §§13.1 and 16.1
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §§13.1 and 16.1
   (coarea and comparison sets). The smooth interpolation below combines the BV product rule
   with selection of a coarea level.
 -/
@@ -74,9 +76,9 @@ private theorem exists_perimeter_splice_le_totalVariationOn {A B : Set E} {χ : 
     simp only [mem_ofPred_eq] at hx
     simp [f, hna, hnb, not_lt.mpr ht.1.le] at hx
 
-/-- Splice `B` into `A` through a smooth cutoff with controlled relative perimeter.
+/-- Splice {lean}`B` into {lean}`A` through a smooth cutoff with controlled relative perimeter.
 The perimeter cost of the transition is the cutoff gradient integrated over the
-symmetric difference of the two inputs. The splice can differ from `A` only within
+symmetric difference of the two inputs. The splice can differ from {lean}`A` only within
 the support of the cutoff, so a compactly supported cutoff gives a compact modification. -/
 theorem exists_perimeter_splice_le {A B : Set E} {χ : E → ℝ} {Wi Wo : Opens E}
     (hA : MeasurableSet A) (hB : MeasurableSet B) (hχ : ContDiff ℝ ∞ χ)

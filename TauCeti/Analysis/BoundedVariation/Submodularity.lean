@@ -15,39 +15,45 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodularity of the perimeter
 
-For null-measurable sets `s` and `t` and an open set `Ω`, the perimeter is submodular:
+For null-measurable sets $`s` and $`t` and an open set $`\Omega`, the perimeter is submodular:
 
-`P(s ∪ t; Ω) + P(s ∩ t; Ω) ≤ P(s; Ω) + P(t; Ω)`.
+$`P(s \cup t; \Omega) + P(s \cap t; \Omega) \le P(s; \Omega) + P(t; \Omega)`.
 
-No finiteness of perimeter or volume is assumed. In particular unions, intersections and
-differences of two null-measurable sets of finite perimeter in `Ω` have finite perimeter in `Ω`.
+No finiteness of perimeter or volume is assumed. In particular unions, intersections and differences
+of two null-measurable sets of finite perimeter in $`\Omega` have finite perimeter in $`\Omega`.
 
-The inequality is the indicator case of a statement about functions with values in `[0, 1]`:
-since `1_{s ∩ t} = 1_s 1_t` and `1_{s ∪ t} = 1_s + 1_t - 1_s 1_t`, it follows from
+The inequality is the indicator case of a statement about functions with values in $`[0, 1]`:
+since $`1_{s \cap t} = 1_s 1_t` and $`1_{s \cup t} = 1_s + 1_t - 1_s 1_t`, it follows from
 
-`|D(u v)|(Ω) + |D(u + v - u v)|(Ω) ≤ |Du|(Ω) + |Dv|(Ω)`
+$`|D(u v)|(\Omega) + |D(u + v - u v)|(\Omega) \le |Du|(\Omega) + |Dv|(\Omega)`
 
-for `u` and `v` with values in `[0, 1]` almost everywhere on `Ω`. For `C¹` functions this is the
-pointwise inequality `‖v ∇u + u ∇v‖ + ‖(1 - v) ∇u + (1 - u) ∇v‖ ≤ ‖∇u‖ + ‖∇v‖`. In general,
-mollifications of `u` and `v` keep their values in `[0, 1]`, converge in `L¹_loc`, and do not
-increase variation on open sets compactly inside `Ω`, so lower semicontinuity of the total
-variation passes the smooth inequality to the limit.
+for $`u` and $`v` with values in $`[0, 1]` almost everywhere on $`\Omega`. For $`C^1` functions this
+is the pointwise inequality
+$`\|v \nabla u + u \nabla v\| + \|(1 - v) \nabla u + (1 - u) \nabla v\| \le \|\nabla u\| + \|\nabla v\|`.
+In general, mollifications of $`u` and $`v` keep their values in $`[0, 1]`, converge in
+$`L^1_{\mathrm{loc}}`, and do not increase variation on open sets compactly inside $`\Omega`, so
+lower semicontinuity of the total variation passes the smooth inequality to the limit.
 
 ## Main results
 
-* `TauCeti.totalVariationOn_mul_add_totalVariationOn_add_sub_mul_le`: the inequality
-  `|D(u v)|(Ω) + |D(u + v - u v)|(Ω) ≤ |Du|(Ω) + |Dv|(Ω)` for functions with values in `[0, 1]`.
-* `TauCeti.perimeter_union_add_perimeter_inter_le`: submodularity of the perimeter.
-* `TauCeti.perimeter_union_le`, `TauCeti.perimeter_inter_le` and `TauCeti.perimeter_diff_le`:
-  the perimeters of `s ∪ t`, `s ∩ t` and `s \ t` are at most `P(s; Ω) + P(t; Ω)`.
+* {forward}`TauCeti.totalVariationOn_mul_add_totalVariationOn_add_sub_mul_le`: the inequality
+  $`|D(u v)|(\Omega) + |D(u + v - u v)|(\Omega) \le |Du|(\Omega) + |Dv|(\Omega)` for functions with
+  values in $`[0, 1]`.
+* {forward}`TauCeti.perimeter_union_add_perimeter_inter_le`: submodularity of the perimeter.
+* {forward}`TauCeti.perimeter_union_le`, {forward}`TauCeti.perimeter_inter_le` and
+  {forward}`TauCeti.perimeter_diff_le`: the perimeters of $`s \cup t`, $`s \cap t` and
+  $`s \setminus t` are at most $`P(s; \Omega) + P(t; \Omega)`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Lemma 12.22.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Lemma 12.22.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Proposition 3.38.
 -/
@@ -65,8 +71,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {u v : E → ℝ} {s t : Set E}
 
-/-- The smooth case: for `C¹` functions `u` and `v` with values in `[0, 1]`,
-`|D(u v)|(Ω) + |D(u + v - u v)|(Ω) ≤ |Du|(Ω) + |Dv|(Ω)`. -/
+/-- The smooth case: for $`C^1` functions {lean}`u` and {lean}`v` with values in $`[0, 1]`,
+$`|D(u v)|(\Omega) + |D(u + v - u v)|(\Omega) \le |Du|(\Omega) + |Dv|(\Omega)`. -/
 private theorem totalVariationOn_mul_add_le_of_contDiff (hu : ContDiff ℝ 1 u)
     (hv : ContDiff ℝ 1 v) (hu01 : ∀ x, u x ∈ Icc (0 : ℝ) 1) (hv01 : ∀ x, v x ∈ Icc (0 : ℝ) 1) :
     totalVariationOn μ Ω (u * v) + totalVariationOn μ Ω (u + v - u * v) ≤
@@ -91,10 +97,10 @@ private theorem totalVariationOn_mul_add_le_of_contDiff (hu : ContDiff ℝ 1 u)
     ← ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (norm_smul_add_add_norm_smul_add_le (hu01 x) (hv01 x) _ _)
 
-/-- Lower semicontinuity step: if normalized bumps `φ n` have outer radii tending to zero, then the
-variations on `Ω'` of `u v` and `u + v - u v` are at most the `liminf` of the corresponding
-variations of the mollifications of `u` and `v`, for locally integrable `u` and `v` with values
-everywhere in `[0, 1]`. -/
+/-- Lower semicontinuity step: if normalized bumps $`\varphi n` have outer radii tending to zero,
+then the variations on {lean}`Ω'` of {lean}`u * v` and {lean}`u + v - u * v` are at most the
+{name}`liminf` of the corresponding variations of the mollifications of {lean}`u` and {lean}`v`, for
+locally integrable {lean}`u` and {lean}`v` with values everywhere in $`[0, 1]`. -/
 private theorem totalVariationOn_mul_add_le_liminf_normed_convolution {Ω' : Opens E}
     {φ : ℕ → ContDiffBump (0 : E)} (hφ : Tendsto (fun n => (φ n).rOut) atTop (𝓝 0))
     (hu : LocallyIntegrable u μ) (hv : LocallyIntegrable v μ) (hu01 : ∀ x, u x ∈ Icc (0 : ℝ) 1)
@@ -142,9 +148,9 @@ private theorem totalVariationOn_mul_add_le_liminf_normed_convolution {Ω' : Ope
         (hmem (φ n) hu (.of_forall hu01) x) (hv01 x)) hK
   exact (add_le_add hlsc₁ hlsc₂).trans (ENNReal.le_liminf_add _ _)
 
-/-- The inequality with the variations of `u v` and `u + v - u v` taken on an open set `Ω'` whose
-points have closed `r`-balls inside `Ω`, for locally integrable `u` and `v` with values everywhere
-in `[0, 1]`. -/
+/-- The inequality with the variations of {lean}`u * v` and {lean}`u + v - u * v` taken on an open
+set {lean}`Ω'` whose points have closed {lean}`r`-balls inside {lean}`Ω`, for locally integrable
+{lean}`u` and {lean}`v` with values everywhere in $`[0, 1]`. -/
 private theorem totalVariationOn_mul_add_le_of_closedBall_subset {Ω' : Opens E} {r : ℝ}
     (hr : 0 < r) (hΩ : ∀ x ∈ Ω', closedBall x r ⊆ Ω) (hu : LocallyIntegrable u μ)
     (hv : LocallyIntegrable v μ) (hu01 : ∀ x, u x ∈ Icc (0 : ℝ) 1)
@@ -170,10 +176,11 @@ private theorem totalVariationOn_mul_add_le_of_closedBall_subset {Ω' : Opens E}
       ((φ n).totalVariationOn_normed_convolution_le (hu.locallyIntegrableOn _) hball)
       ((φ n).totalVariationOn_normed_convolution_le (hv.locallyIntegrableOn _) hball))
 
-/-- **The submodularity inequality for total variation.** If `u` and `v` take values in `[0, 1]`
-almost everywhere on `Ω`, then `|D(u v)|(Ω) + |D(u + v - u v)|(Ω) ≤ |Du|(Ω) + |Dv|(Ω)`, against an
-additive Haar measure. For indicators of sets `s` and `t` the two functions on the left are the
-indicators of `s ∩ t` and `s ∪ t`. -/
+/-- *The submodularity inequality for total variation.* If {lean}`u` and {lean}`v` take values in
+$`[0, 1]` almost everywhere on {lean}`Ω`, then
+$`|D(u v)|(\Omega) + |D(u + v - u v)|(\Omega) \le |Du|(\Omega) + |Dv|(\Omega)`, against an additive
+Haar measure. For indicators of sets $`s` and $`t` the two functions on the left are the indicators
+of $`s \cap t` and $`s \cup t`. -/
 theorem totalVariationOn_mul_add_totalVariationOn_add_sub_mul_le
     (hu : AEStronglyMeasurable u (μ.restrict Ω)) (hv : AEStronglyMeasurable v (μ.restrict Ω))
     (hu01 : ∀ᵐ x ∂μ.restrict Ω, u x ∈ Icc (0 : ℝ) 1)
@@ -211,8 +218,9 @@ theorem totalVariationOn_mul_add_totalVariationOn_add_sub_mul_le
   simp only [hφ', hψ'] at h₁ h₂
   exact add_le_add h₁ h₂
 
-/-- **Submodularity of the perimeter.** For sets `s` and `t` that are null-measurable on `Ω`,
-`P(s ∪ t; Ω) + P(s ∩ t; Ω) ≤ P(s; Ω) + P(t; Ω)`, against an additive Haar measure. -/
+/-- *Submodularity of the perimeter.* For sets {lean}`s` and {lean}`t` that are null-measurable on
+{lean}`Ω`, $`P(s \cup t; \Omega) + P(s \cap t; \Omega) \le P(s; \Omega) + P(t; \Omega)`, against an
+additive Haar measure. -/
 theorem perimeter_union_add_perimeter_inter_le (hs : NullMeasurableSet s (μ.restrict Ω))
     (ht : NullMeasurableSet t (μ.restrict Ω)) :
     perimeter μ Ω (s ∪ t) + perimeter μ Ω (s ∩ t) ≤ perimeter μ Ω s + perimeter μ Ω t := by

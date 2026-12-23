@@ -9,29 +9,35 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import TauCeti.Analysis.Approximation.QuasiENorm.Basic
 import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Aoki–Rolewicz theorem
 
-Let `N` be a quasi-norm whose quasi-triangle constant satisfies `N.K ≤ 2 ^ (ρ⁻¹ - 1)`, for some
-`ρ > 0`. The Aoki–Rolewicz theorem says that `N` is equivalent to a `ρ`-norm: there is a quasi-norm
-`N'` with `N' (x + y) ^ ρ ≤ N' x ^ ρ + N' y ^ ρ` and `N' ≤ N ≤ 4 ^ ρ⁻¹ N'`
-(`TauCeti.QuasiENorm.exists_isRhoNorm_le_le`). The exponent `ρ = (1 + log₂ K)⁻¹`, for which
-`2 ^ (ρ⁻¹ - 1) = K`, is `TauCeti.QuasiENorm.aokiRolewiczExponent`; the constant `4 ^ ρ⁻¹ = 4 K²`
-then depends on `K` only (`TauCeti.QuasiENorm.exists_isRhoNorm_aokiRolewiczExponent_le_le`).
+Let $`N` be a quasi-norm whose quasi-triangle constant satisfies $`K \le 2^{\rho^{-1} - 1}`, for
+some $`\rho > 0`. The Aoki–Rolewicz theorem says that $`N` is equivalent to a $`\rho`-norm: there is
+a quasi-norm $`N'` with $`N' (x + y)^{\rho} \le N' x^{\rho} + N' y^{\rho}` and
+$`N' \le N \le 4^{\rho^{-1}} N'` ({forward}`TauCeti.QuasiENorm.exists_isRhoNorm_le_le`). The
+exponent $`\rho = (1 + \log_2 K)^{-1}`, for which $`2^{\rho^{-1} - 1} = K`, is
+{forward}`TauCeti.QuasiENorm.aokiRolewiczExponent`; the constant $`4^{\rho^{-1}} = 4 K^2` then
+depends on $`K` only ({forward}`TauCeti.QuasiENorm.exists_isRhoNorm_aokiRolewiczExponent_le_le`).
 
-The `ρ`-norm is the infimum of `(∑ N (yᵢ) ^ ρ) ^ ρ⁻¹` over all finite decompositions
-`x = ∑ yᵢ`; it is at most `N x`, and the `ρ`-triangle inequality holds because decompositions can
-be concatenated. The reverse bound rests on a combinatorial lemma of Kalton type
-(`List.le_four_mul_sum_of_le_two_mul_max`): `φ = N ^ ρ` satisfies
-`φ (a + b) ≤ 2 max (φ a) (φ b)`, and every function `φ ≥ 0` with this property and `φ 0 = 0`
-satisfies `φ (∑ yᵢ) ≤ 4 ∑ φ (yᵢ)`. To prove it, the summands are sorted into dyadic levels
-`k` with `2 ^ k φ (y) ≤ 4 ∑ φ (yᵢ)` and total weight `∑ 2 ^ (-k) ≤ 1`, and pairs of summands of the
-finest level are merged into summands of the next level, until a single level `0` summand is left.
+The $`\rho`-norm is the infimum of $`\left(\sum_i N(y_i)^{\rho}\right)^{\rho^{-1}}` over all finite
+decompositions $`x = \sum_i y_i`; it is at most $`N(x)`, and the $`\rho`-triangle inequality holds
+because decompositions can be concatenated. The reverse bound rests on a combinatorial lemma of
+Kalton type ({forward}`List.le_four_mul_sum_of_le_two_mul_max`): $`\varphi = N^{\rho}` satisfies
+$`\varphi(a + b) \le 2 \max(\varphi(a), \varphi(b))`, and every function $`\varphi \ge 0` with this
+property and $`\varphi 0 = 0` satisfies $`\varphi\left(\sum_i y_i\right) \le 4 \sum_i \varphi(y_i)`.
+To prove it, the summands are sorted into dyadic levels $`k` with
+$`2^k \varphi(y) \le 4 \sum_i \varphi(y_i)` and total weight $`\sum 2^{-k} \le 1`, and pairs of
+summands of the finest level are merged into summands of the next level, until a single level $`0`
+summand is left.
 
 ## References
 
-* N. J. Kalton, N. T. Peck and J. W. Roberts, *An F-space sampler*, London Math. Soc. Lecture
+* N. J. Kalton, N. T. Peck and J. W. Roberts, _An F-space sampler_, London Math. Soc. Lecture
   Note Ser. 89, Cambridge University Press, 1984, Theorem 1.3 and its proof.
 -/
 
@@ -45,7 +51,7 @@ namespace List
 
 variable {X : Type*} [AddCommMonoid X]
 
-/-- Sums of consecutive pairs: `[a, b, c, d, e] ↦ [a + b, c + d, e]`. -/
+/-- Sums of consecutive pairs: $`[a, b, c, d, e] \mapsto [a + b, c + d, e]`. -/
 private def pairSums : List X → List X
   | [] => []
   | [a] => [a]
@@ -72,9 +78,9 @@ private theorem forall_mem_pairSums {P Q : X → Prop} (hP : ∀ a, P a → Q a)
     exact ⟨hPP a b (h a (by simp)) (h b (by simp)),
       forall_mem_pairSums hP hPP l fun c hc => h c (by simp [hc])⟩
 
-/-- Merging summands of level `L + 1` in pairs gives summands of level `L`: if
-`φ (a + b) ≤ 2 max (φ a) (φ b)` and `2 ^ (L + 1) φ (a) ≤ m` for every `a ∈ l`, then
-`2 ^ L φ (z) ≤ m` for every `z ∈ pairSums l`. -/
+/-- Merging summands of level $`L + 1` in pairs gives summands of level {lean}`L`: if
+$`\varphi(a + b) \le 2 \max(\varphi(a), \varphi(b))` and $`2^{L + 1} \varphi (a) \le m` for every
+$`a \in l`, then $`2^L \varphi (z) \le m` for every {lean}`z ∈ pairSums l`. -/
 private theorem two_pow_mul_le_of_mem_pairSums {φ : X → ℝ≥0∞}
     (hadd : ∀ a b, φ (a + b) ≤ 2 * max (φ a) (φ b)) {m : ℝ≥0∞} {L : ℕ} {l : List X}
     (hl : ∀ a ∈ l, 2 ^ (L + 1) * φ a ≤ m) : ∀ z ∈ pairSums l, 2 ^ L * φ z ≤ m := by
@@ -86,8 +92,8 @@ private theorem two_pow_mul_le_of_mem_pairSums {φ : X → ℝ≥0∞}
       _ ≤ m := by rcases max_choice (φ a) (φ b) with h | h <;> rw [h] <;> assumption
 
 omit [AddCommMonoid X] in
-/-- The total weight at scale `L + 1` of summands of level at most `L + 1`, split into those of
-level at most `L` and those of level `L + 1`. -/
+/-- The total weight at scale $`L + 1` of summands of level at most $`L + 1`, split into those of
+level at most {lean}`L` and those of level $`L + 1`. -/
 private theorem sum_map_two_pow_succ_sub (L : ℕ) (l : List (X × ℕ)) (hk : ∀ p ∈ l, p.2 ≤ L + 1) :
     (l.map fun p => 2 ^ (L + 1 - p.2)).sum =
       2 * ((l.filter fun p => p.2 ≤ L).map fun p => 2 ^ (L - p.2)).sum +
@@ -103,9 +109,10 @@ private theorem sum_map_two_pow_succ_sub (L : ℕ) (l : List (X × ℕ)) (hk : �
     have h₂ : L < p.2 := by simpa using (mem_filter.1 hp).2
     rw [show L + 1 - p.2 = 0 by omega, pow_zero]
 
-/-- The dyadic step of `List.le_four_mul_sum_of_le_two_mul_max`: summands `y` at levels `k ≤ L`
-with `2 ^ k φ (y) ≤ m` and total weight `∑ 2 ^ (L - k) ≤ 2 ^ L` have a sum `s` with `φ s ≤ m`. The
-induction on `L` merges the summands of level `L` in pairs into summands of level `L - 1`. -/
+/-- The dyadic step of {forward}`List.le_four_mul_sum_of_le_two_mul_max`: summands $`y` at levels
+$`k \le L` with $`2^k \varphi (y) \le m` and total weight $`\sum 2^{L - k} \le 2^L` have a sum $`s`
+with $`\varphi s \le m`. The induction on {lean}`L` merges the summands of level {lean}`L` in pairs
+into summands of level $`L - 1`. -/
 private theorem le_of_forall_two_pow_mul_le (φ : X → ℝ≥0∞) (h0 : φ 0 = 0)
     (hadd : ∀ a b, φ (a + b) ≤ 2 * max (φ a) (φ b)) (m : ℝ≥0∞) (L : ℕ) :
     ∀ l : List (X × ℕ), (∀ p ∈ l, p.2 ≤ L) → (l.map fun p => 2 ^ (L - p.2)).sum ≤ 2 ^ L →
@@ -152,7 +159,7 @@ private theorem le_of_forall_two_pow_mul_le (φ : X → ℝ≥0∞) (h0 : φ 0 =
       obtain ⟨p, hp, rfl⟩ := mem_map.1 ha
       simpa [hhi p hp] using hφ p (mem_of_mem_filter hp)
 
-/-- The level of a summand `y`: the largest `k ≤ L` with `2 ^ k φ (y) ≤ m`. -/
+/-- The level of a summand {lean}`y`: the largest $`k \le L` with $`2^k \varphi (y) \le m`. -/
 private def level (φ : X → ℝ≥0∞) (m : ℝ≥0∞) (L : ℕ) (y : X) : ℕ :=
   Nat.findGreatest (fun k : ℕ => 2 ^ k * φ y ≤ m) L
 
@@ -166,7 +173,8 @@ private theorem two_pow_level_mul_le {φ : X → ℝ≥0∞} {m : ℝ≥0∞} (L
   Nat.findGreatest_spec (P := fun k : ℕ => 2 ^ k * φ y ≤ m) (Nat.zero_le L) (by simpa using h)
 
 omit [AddCommMonoid X] in
-/-- The weight `2 ^ (L - k)` of a summand of level `k < L` is at most `2 ^ (L + 1) φ (y) / m`. -/
+/-- The weight $`2^{L - k}` of a summand of level $`k < L` is at most $`2^{L + 1} \varphi (y) / m`.
+-/
 private theorem two_pow_sub_level_mul_le (φ : X → ℝ≥0∞) (m : ℝ≥0∞) (L : ℕ) (y : X) :
     (2 : ℝ≥0∞) ^ (L - level φ m L y) * m ≤ 2 ^ (L + 1) * φ y + m := by
   rcases (level_le φ m L y).lt_or_eq with hlt | heq
@@ -184,8 +192,8 @@ private theorem two_pow_sub_level_mul_le (φ : X → ℝ≥0∞) (m : ℝ≥0∞
     exact le_add_self
 
 omit [AddCommMonoid X] in
-/-- With `m = 4 ∑ φ (yᵢ)` finite and nonzero and `2 n ≤ 2 ^ L` for the number `n` of summands, the
-total weight `∑ 2 ^ (L - kᵢ)` of the levels is at most `2 ^ L`. -/
+/-- With $`m = 4 \sum_i \varphi(y_i)` finite and nonzero and $`2 n \le 2^L` for the number $`n` of
+summands, the total weight $`\sum_i 2^{L - k_i}` of the levels is at most $`2^L`. -/
 private theorem sum_two_pow_sub_level_le (φ : X → ℝ≥0∞) (l : List X) (hS0 : (l.map φ).sum ≠ 0)
     (hS : (l.map φ).sum ≠ ∞) {L : ℕ} (hL : 2 * l.length ≤ 2 ^ L) :
     (l.map fun y => 2 ^ (L - level φ (4 * (l.map φ).sum) L y)).sum ≤ 2 ^ L := by
@@ -211,10 +219,12 @@ private theorem sum_two_pow_sub_level_le (φ : X → ℝ≥0∞) (l : List X) (h
     _ ≤ 2 ^ (L + 1) * S + 2 ^ (L + 1) * S := add_le_add le_rfl hlen
     _ = 2 ^ L * (4 * S) := by ring
 
-/-- **A summation lemma for quasi-norms.** If `φ ≥ 0` vanishes at `0` and satisfies
-`φ (a + b) ≤ 2 max (φ a) (φ b)`, then `φ (∑ yᵢ) ≤ 4 ∑ φ (yᵢ)` for every finite list of summands.
-For a quasi-norm `N` with constant `K ≤ 2 ^ (ρ⁻¹ - 1)` this applies to `φ = N ^ ρ`, and it is the
-key step of the Aoki–Rolewicz theorem `TauCeti.QuasiENorm.exists_isRhoNorm_le_le`. -/
+/-- *A summation lemma for quasi-norms.* If $`\varphi \ge 0` vanishes at $`0` and satisfies
+$`\varphi(a + b) \le 2 \max(\varphi(a), \varphi(b))`, then
+$`\varphi\left(\sum_i y_i\right) \le 4 \sum_i \varphi(y_i)` for every finite list of summands. For a
+quasi-norm $`N` with constant $`K \le 2^{\rho^{-1} - 1}` this applies to $`\varphi = N^{\rho}`, and
+it is the key step of the Aoki–Rolewicz theorem
+{forward}`TauCeti.QuasiENorm.exists_isRhoNorm_le_le`. -/
 theorem le_four_mul_sum_of_le_two_mul_max (φ : X → ℝ≥0∞) (h0 : φ 0 = 0)
     (hadd : ∀ a b, φ (a + b) ≤ 2 * max (φ a) (φ b)) (l : List X) :
     φ l.sum ≤ 4 * (l.map φ).sum := by
@@ -252,7 +262,8 @@ namespace TauCeti.QuasiENorm
 variable {𝕜 X : Type*} [NormedField 𝕜] [AddCommGroup X] [Module 𝕜 X] (N : QuasiENorm 𝕜 X)
   {ρ : ℝ}
 
-/-- If `N.K ≤ 2 ^ (ρ⁻¹ - 1)`, then `N ^ ρ` satisfies `N (x + y) ^ ρ ≤ 2 max (N x ^ ρ) (N y ^ ρ)`. -/
+/-- If {lean}`N.K ≤ 2 ^ (ρ⁻¹ - 1)`, then $`N^{\rho}` satisfies
+$`N (x + y)^{\rho} \le 2 \max (N x^{\rho}) (N y^{\rho})`. -/
 private theorem rpow_add_le_two_mul_max (hρ : 0 < ρ) (hK : (N.K : ℝ≥0∞) ≤ 2 ^ (ρ⁻¹ - 1))
     (x y : X) : N (x + y) ^ ρ ≤ 2 * max (N x ^ ρ) (N y ^ ρ) := by
   have h2 : (2 * (N.K : ℝ≥0∞)) ^ ρ ≤ 2 := by
@@ -273,7 +284,7 @@ private theorem rpow_add_le_two_mul_max (hρ : 0 < ρ) (hK : (N.K : ℝ≥0∞) 
         rw [ENNReal.max_rpow hρ.le]
         gcongr
 
-/-- The infimum of `∑ N (yᵢ) ^ ρ` over all finite decompositions `x = ∑ yᵢ`. -/
+/-- The infimum of $`\sum_i N(y_i)^{\rho}` over all finite decompositions $`x = \sum_i y_i`. -/
 private def rpowDecompInf (ρ : ℝ) (x : X) : ℝ≥0∞ :=
   ⨅ l : {l : List X // l.sum = x}, (l.val.map fun y => N y ^ ρ).sum
 
@@ -313,7 +324,9 @@ private theorem rpowDecompInf_smul (hρ : 0 < ρ) (c : 𝕜) (x : X) :
         rw [← mul_assoc, ← ENNReal.mul_rpow_of_nonneg _ _ hρ.le, ← eNorm_mul, mul_inv_cancel₀ hc,
           eNorm_one, ENNReal.one_rpow, one_mul]
 
-/-- The `ρ`-norm `x ↦ (inf {∑ N (yᵢ) ^ ρ : x = ∑ yᵢ}) ^ ρ⁻¹` of the Aoki–Rolewicz theorem. -/
+/-- The {lean}`ρ`-norm
+$`x \mapsto \left(\inf \left\{\sum_i N(y_i)^{\rho} : x = \sum_i y_i\right\}\right)^{\rho^{-1}}` of
+the Aoki–Rolewicz theorem. -/
 private def rhoNormOf (hρ₀ : 0 < ρ) (hρ₁ : ρ ≤ 1) : QuasiENorm 𝕜 X :=
   ofRpowAddLe (fun x => N.rpowDecompInf ρ x ^ ρ⁻¹) hρ₀ hρ₁
     (fun c x => by
@@ -323,8 +336,9 @@ private def rhoNormOf (hρ₀ : 0 < ρ) (hρ₁ : ρ ≤ 1) : QuasiENorm 𝕜 X 
       simp only [ENNReal.rpow_inv_rpow hρ₀.ne']
       exact N.rpowDecompInf_add_le ρ x y)
 
-/-- **Aoki–Rolewicz theorem.** A quasi-norm `N` with `N.K ≤ 2 ^ (ρ⁻¹ - 1)` is equivalent to a
-`ρ`-norm `N'`: `N' ≤ N ≤ 4 ^ ρ⁻¹ N'`. Since `N.K ≥ 1`, the hypothesis forces `0 < ρ ≤ 1`. -/
+/-- *Aoki–Rolewicz theorem.* A quasi-norm {lean}`N` with {lean}`N.K ≤ 2 ^ (ρ⁻¹ - 1)` is equivalent
+to a {lean}`ρ`-norm $`N'`: $`N' \le N \le 4^{\rho^{-1}} N'`. Since {lean}`N.K ≥ 1`, the hypothesis
+forces $`0 < \rho \le 1`. -/
 theorem exists_isRhoNorm_le_le (hK : (N.K : ℝ≥0∞) ≤ 2 ^ (ρ⁻¹ - 1)) :
     ∃ N' : QuasiENorm 𝕜 X, N'.IsRhoNorm ρ ∧ (∀ x, N' x ≤ N x) ∧ ∀ x, N x ≤ 4 ^ ρ⁻¹ * N' x := by
   have hinv : 1 ≤ ρ⁻¹ := by
@@ -352,9 +366,9 @@ theorem exists_isRhoNorm_le_le (hK : (N.K : ℝ≥0∞) ≤ 2 ^ (ρ⁻¹ - 1)) :
       _ = 4 ^ ρ⁻¹ * N.rpowDecompInf ρ x ^ ρ⁻¹ :=
         ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hρ.le)
 
-/-- The **Aoki–Rolewicz exponent** `ρ = (1 + log₂ K)⁻¹` of a quasi-norm with quasi-triangle
-constant `K`, the exponent with `2 ^ (ρ⁻¹ - 1) = K`
-(`TauCeti.QuasiENorm.two_rpow_inv_aokiRolewiczExponent_sub_one`). -/
+/-- The *Aoki–Rolewicz exponent* $`\rho = (1 + \log_2 K)^{-1}` of a quasi-norm with quasi-triangle
+constant {name}`K`, the exponent with $`2^{\rho^{-1} - 1} = K`
+({forward}`TauCeti.QuasiENorm.two_rpow_inv_aokiRolewiczExponent_sub_one`). -/
 def aokiRolewiczExponent : ℝ :=
   (1 + Real.logb 2 N.K)⁻¹
 
@@ -379,9 +393,9 @@ theorem two_rpow_inv_aokiRolewiczExponent_sub_one :
     ENNReal.ofReal_rpow_of_pos two_pos, Real.rpow_logb two_pos (by norm_num)
       (by exact_mod_cast N.K_pos), ENNReal.ofReal_coe_nnreal]
 
-/-- **Aoki–Rolewicz theorem** with the exponent `ρ = (1 + log₂ K)⁻¹`: every quasi-norm `N` is
-equivalent to a `ρ`-norm `N'`, with `N' ≤ N ≤ 4 ^ ρ⁻¹ N'`, where `4 ^ ρ⁻¹ = 4 K²` depends on the
-quasi-triangle constant `K` of `N` only. -/
+/-- *Aoki–Rolewicz theorem* with the exponent $`\rho = (1 + \log_2 K)^{-1}`: every quasi-norm
+{lean}`N` is equivalent to a $`\rho`-norm $`N'`, with $`N' \le N \le 4^{\rho^{-1}} N'`, where
+$`4^{\rho^{-1}} = 4 K^2` depends on the quasi-triangle constant {name}`K` of {lean}`N` only. -/
 theorem exists_isRhoNorm_aokiRolewiczExponent_le_le :
     ∃ N' : QuasiENorm 𝕜 X, N'.IsRhoNorm N.aokiRolewiczExponent ∧ (∀ x, N' x ≤ N x) ∧
       ∀ x, N x ≤ 4 ^ N.aokiRolewiczExponent⁻¹ * N' x :=

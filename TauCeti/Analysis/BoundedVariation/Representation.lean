@@ -10,51 +10,58 @@ public import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying variation measures and outer normals from Gauss–Green identities
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E` and `u : E → ℝ` be
-locally integrable on `Ω` with respect to `μ`. Suppose the distributional gradient of `u` is
-represented against a locally finite Borel measure `ν` on `Ω` by a locally `ν`-integrable vector
-field `g : Ω → E`:
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E` and
+$`u : E \to \mathbb{R}` be locally integrable on $`\Omega` with respect to $`\mu`. Suppose the
+distributional gradient of $`u` is represented against a locally finite Borel measure $`\nu` on
+$`\Omega` by a locally $`\nu`-integrable vector field $`g : \Omega \to E`:
 
-`∫ x, div φ x * u x ∂μ = -∫ x, ⟪φ x, g x⟫ ∂ν` for all `φ ∈ 𝓓(Ω, E)`.
+$`\int \operatorname{div} \varphi(x) \, u(x) \, d\mu = -\int \langle \varphi(x), g(x) \rangle \, d\nu`
+for all $`\varphi \in \mathcal{D}(\Omega, E)`.
 
-This file shows that `u` then has locally finite variation on `Ω`, identifies its variation
-measure as `|Du| = ν.withDensity (‖g ·‖ₑ)` and its relative total variation on every open
-`U ⊆ Ω` as `∫⁻_{(↑) ⁻¹' U} ‖g‖ₑ ∂ν`, and identifies its polar density via
-`‖g x‖ • polarDensity μ Ω u x = g x` for `ν`-almost every `x`.
+This file shows that $`u` then has locally finite variation on $`\Omega`, identifies its variation
+measure as $`|Du| = \|g\|_e \, \nu` and its relative total variation on every open
+$`U \subseteq \Omega` as $`\int^{-}_{\uparrow^{-1}(U)} \|g\|_e \, d\nu`, and identifies its polar
+density via $`\|g(x)\| \cdot \operatorname{polarDensity}(\mu, \Omega, u, x) = g(x)` for
+$`\nu`-almost every $`x`.
 
-When `‖σ‖ = 1` `ν`-almost everywhere, this yields `|Du| = ν`,
-`totalVariationOn μ U u = ν ((↑) ⁻¹' U)`, and `polarDensity μ Ω u =ᵐ[ν] σ`, without requiring
-continuity of `σ`. Specializing to the indicator of a locally `μ`-null-measurable set `s` whose
-distributional Gauss–Green formula holds against `ν` with a `ν`-almost everywhere unit vector field
-`n` identifies the perimeter measure with `ν`, the relative perimeter `P(s; U)` with
-`ν ((↑) ⁻¹' U)`, and shows that `ν`-almost every point lies in the reduced boundary `∂*s` with
-measure-theoretic outer normal `TauCeti.outerNormal μ Ω s = n`.
+When $`\|\sigma\| = 1` $`\nu`-almost everywhere, this yields $`|Du| = \nu`,
+$`\operatorname{totalVariationOn}(\mu, U, u) = \nu(\uparrow^{-1}(U))`, and
+$`\operatorname{polarDensity}(\mu, \Omega, u) =_{\nu\text{-a.e.}} \sigma`, without requiring
+continuity of $`\sigma`. Specializing to the indicator of a locally $`\mu`-null-measurable set $`s`
+whose distributional Gauss–Green formula holds against $`\nu` with a $`\nu`-almost everywhere unit
+vector field $`n` identifies the perimeter measure with $`\nu`, the relative perimeter $`P(s; U)`
+with $`\nu(\uparrow^{-1}(U))`, and shows that $`\nu`-almost every point lies in the reduced boundary
+$`\partial\cdot s` with measure-theoretic outer normal
+$`\operatorname{outerNormal}(\mu, \Omega, s) = n`.
 
 ## Main results
 
-* `TauCeti.variationMeasure_eq_withDensity_of_forall_integral_divergenceCLM_mul_eq`,
-  `TauCeti.totalVariationOn_eq_setLIntegral_of_forall_integral_divergenceCLM_mul_eq`, and
-  `TauCeti.ae_norm_smul_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq`: variation
-  measure, relative total variation, and polar density from a locally `ν`-integrable representing
-  vector field `g`.
-* `TauCeti.variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq`,
-  `TauCeti.totalVariationOn_eq_of_forall_integral_divergenceCLM_mul_eq`, and
-  `TauCeti.ae_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq`: the specialization when
-  `‖σ x‖ = 1` `ν`-almost everywhere.
-* `TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`,
-  `TauCeti.perimeter_eq_of_forall_setIntegral_divergenceCLM_eq`,
-  `TauCeti.ae_mem_reducedBoundary_of_forall_setIntegral_divergenceCLM_eq`, and
-  `TauCeti.ae_outerNormal_eq_of_forall_setIntegral_divergenceCLM_eq`:
+* {forward}`TauCeti.variationMeasure_eq_withDensity_of_forall_integral_divergenceCLM_mul_eq`,
+  {forward}`TauCeti.totalVariationOn_eq_setLIntegral_of_forall_integral_divergenceCLM_mul_eq`, and
+  {forward}`TauCeti.ae_norm_smul_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq`: variation
+  measure, relative total variation, and polar density from a locally $`\nu`-integrable representing
+  vector field $`g`.
+* {forward}`TauCeti.variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq`,
+  {forward}`TauCeti.totalVariationOn_eq_of_forall_integral_divergenceCLM_mul_eq`, and
+  {forward}`TauCeti.ae_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq`: the specialization
+  when $`\|\sigma x\| = 1` $`\nu`-almost everywhere.
+* {forward}`TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`,
+  {forward}`TauCeti.perimeter_eq_of_forall_setIntegral_divergenceCLM_eq`,
+  {forward}`TauCeti.ae_mem_reducedBoundary_of_forall_setIntegral_divergenceCLM_eq`, and
+  {forward}`TauCeti.ae_outerNormal_eq_of_forall_setIntegral_divergenceCLM_eq`:
   perimeter measure, relative perimeter, reduced boundary, and outer normal of a set from a
   distributional Gauss–Green identity with a unit normal field.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Proposition 12.1 and Remark 15.2.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Oxford University Press, 2000, §3.1.
@@ -72,8 +79,9 @@ open scoped ENNReal Distributions RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω U : Opens E} {u : E → ℝ}
 
-/-- If `Du` is represented against a measure `ν` on `Ω` by a vector field `g`, then the total
-variation of `u` on any open subset `U ⊆ Ω` is bounded by `∫⁻_{(↑) ⁻¹' U} ‖g‖ₑ ∂ν`. -/
+/-- If $`Du` is represented against a measure {lean}`ν` on {lean}`Ω` by a vector field {lean}`g`,
+then the total variation of {lean}`u` on any open subset $`U \subseteq \Omega` is bounded by
+$`\int^{-}_{\uparrow^{-1}(U)} \|g\|_e \, d\nu`. -/
 theorem totalVariationOn_le_setLIntegral_of_forall_integral_divergenceCLM_mul_eq
     {ν : Measure Ω} {g : Ω → E}
     (hdiv : ∀ φ : 𝓓(Ω, E), ∫ x, divergenceCLM φ x * u x ∂μ = -∫ x, ⟪φ x, g x⟫ ∂ν)
@@ -91,8 +99,8 @@ theorem totalVariationOn_le_setLIntegral_of_forall_integral_divergenceCLM_mul_eq
   exact TestFunction.enorm_integral_inner_le_withDensity (φ := φΩ)
     ((subset_tsupport _).trans φ.tsupport_subset) hφ ν g
 
-/-- A locally `ν`-integrable vector field representing `Du` against `ν` forces `u` to have locally
-finite variation on `Ω`. -/
+/-- A locally {lean}`ν`-integrable vector field representing $`Du` against {lean}`ν` forces
+{lean}`u` to have locally finite variation on {lean}`Ω`. -/
 theorem forall_isCompact_exists_totalVariationOn_ne_top_of_forall_integral_divergenceCLM_mul_eq
     {ν : Measure Ω} {g : Ω → E} (hg : LocallyIntegrable g ν)
     (hdiv : ∀ φ : 𝓓(Ω, E), ∫ x, divergenceCLM φ x * u x ∂μ = -∫ x, ⟪φ x, g x⟫ ∂ν) :
@@ -109,8 +117,9 @@ theorem forall_isCompact_exists_totalVariationOn_ne_top_of_forall_integral_diver
   exact (totalVariationOn_le_setLIntegral_of_forall_integral_divergenceCLM_mul_eq hdiv hVΩ).trans
     (lintegral_mono_set (preimage_mono interior_subset))
 
-/-- A locally `ν`-integrable vector field `g` representing `Du` against a locally finite measure `ν`
-agrees `ν`-almost everywhere with `acDerivativeDensity μ Ω u ν`. -/
+/-- A locally {lean}`ν`-integrable vector field {lean}`g` representing $`Du` against a locally
+finite measure {lean}`ν` agrees {lean}`ν`-almost everywhere with
+{lean}`acDerivativeDensity μ Ω u ν`. -/
 private theorem ae_eq_acDerivativeDensity_of_forall_integral_divergenceCLM_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
     {g : Ω → E} (hg : LocallyIntegrable g ν)
@@ -123,9 +132,11 @@ private theorem ae_eq_acDerivativeDensity_of_forall_integral_divergenceCLM_mul_e
     Measure.MutuallySingular.zero_left fun φ => ?_
   simpa using hdiv φ
 
-/-- **Variation measure of a measure-represented distributional gradient.** If `u` is locally
-integrable on `Ω` and `Du` is represented against a locally finite measure `ν` on `Ω` by a locally
-`ν`-integrable vector field `g`, then `|Du| = ν.withDensity (‖g ·‖ₑ)`. -/
+/-- *Variation measure of a measure-represented distributional gradient.* If {lean}`u` is locally
+integrable on {lean}`Ω` and $`Du` is represented against a locally finite measure {lean}`ν` on
+{lean}`Ω` by a locally {lean}`ν`-integrable vector field {lean}`g`, then $`|Du|`, given by
+{name}`MeasureTheory.Measure.withDensity` applied to $`\nu` and the density $`x \mapsto \|g(x)\|_e`.
+-/
 theorem variationMeasure_eq_withDensity_of_forall_integral_divergenceCLM_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
     {g : Ω → E} (hg : LocallyIntegrable g ν)
@@ -153,9 +164,10 @@ theorem variationMeasure_eq_withDensity_of_forall_integral_divergenceCLM_mul_eq
   rw [← withDensity_enorm_acDerivativeDensity_add_singularPart hu hfin ν, hsing, add_zero]
   exact withDensity_congr_ae (hg_eq.symm.fun_comp (‖·‖ₑ))
 
-/-- **Total variation of a measure-represented distributional gradient.** Under the hypotheses of
-`TauCeti.variationMeasure_eq_withDensity_of_forall_integral_divergenceCLM_mul_eq`, the total
-variation of `u` on every open `U ⊆ Ω` equals `∫⁻ x in (↑) ⁻¹' U, ‖g x‖ₑ ∂ν`. -/
+/-- *Total variation of a measure-represented distributional gradient.* Under the hypotheses of
+{name}`TauCeti.variationMeasure_eq_withDensity_of_forall_integral_divergenceCLM_mul_eq`, the total
+variation of {lean}`u` on every open $`U \subseteq \Omega` equals
+{lean}`∫⁻ x in ((↑) : Ω → E) ⁻¹' (U : Set E), ‖g x‖ₑ ∂ν`. -/
 theorem totalVariationOn_eq_setLIntegral_of_forall_integral_divergenceCLM_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
     {g : Ω → E} (hg : LocallyIntegrable g ν)
@@ -168,9 +180,10 @@ theorem totalVariationOn_eq_setLIntegral_of_forall_integral_divergenceCLM_mul_eq
     variationMeasure_eq_withDensity_of_forall_integral_divergenceCLM_mul_eq hu hg hdiv,
     withDensity_apply _ (U.isOpen.measurableSet.preimage measurable_subtypeVal)]
 
-/-- **Polar density of a measure-represented distributional gradient.** If `u` is locally
-integrable on `Ω` and `Du` is represented against a locally finite measure `ν` on `Ω` by a locally
-`ν`-integrable vector field `g`, then `‖g x‖ • polarDensity μ Ω u x = g x` for `ν`-a.e. `x`. -/
+/-- *Polar density of a measure-represented distributional gradient.* If {lean}`u` is locally
+integrable on {lean}`Ω` and $`Du` is represented against a locally finite measure {lean}`ν` on
+{lean}`Ω` by a locally {lean}`ν`-integrable vector field {lean}`g`, then
+$`\|g(x)\| \cdot \operatorname{polarDensity}(\mu, \Omega, u, x) = g(x)` for {lean}`ν`-a.e. $`x`. -/
 theorem ae_norm_smul_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
     {g : Ω → E} (hg : LocallyIntegrable g ν)
@@ -185,9 +198,9 @@ theorem ae_norm_smul_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq
     rw [← hrn, ← hx, ← ofReal_norm, ENNReal.toReal_ofReal (norm_nonneg _)]
   rw [← hnorm, ← acDerivativeDensity_def, hx]
 
-/-- **Variation measure from a unit-norm representation.** If `Du` is represented against a locally
-finite measure `ν` on `Ω` by a `ν`-a.e. strongly measurable vector field `σ` of unit norm `ν`-a.e.,
-then `variationMeasure μ Ω u = ν`. -/
+/-- *Variation measure from a unit-norm representation.* If $`Du` is represented against a locally
+finite measure {lean}`ν` on {lean}`Ω` by a {lean}`ν`-a.e. strongly measurable vector field {lean}`σ`
+of unit norm {lean}`ν`-a.e., then {lean}`variationMeasure μ Ω u = ν`. -/
 theorem variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
     {σ : Ω → E} (hσm : AEStronglyMeasurable σ ν) (hσ1 : ∀ᵐ x ∂ν, ‖σ x‖ = 1)
@@ -201,9 +214,9 @@ theorem variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq
   filter_upwards [hσ1] with x hx
   simp [← ofReal_norm, hx]
 
-/-- **Total variation from a unit-norm representation.** Under the hypotheses of
-`TauCeti.variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq`, the total variation of `u` on
-every open `U ⊆ Ω` is `ν ((↑) ⁻¹' U)`. -/
+/-- *Total variation from a unit-norm representation.* Under the hypotheses of
+{name}`TauCeti.variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq`, the total variation of
+{lean}`u` on every open $`U \subseteq \Omega` is $`\nu(\uparrow^{-1}(U))`. -/
 theorem totalVariationOn_eq_of_forall_integral_divergenceCLM_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
     {σ : Ω → E} (hσm : AEStronglyMeasurable σ ν) (hσ1 : ∀ᵐ x ∂ν, ‖σ x‖ = 1)
@@ -218,8 +231,9 @@ theorem totalVariationOn_eq_of_forall_integral_divergenceCLM_mul_eq
     ae_restrict_of_ae (hσ1.mono fun _ hx => by simp [← ofReal_norm, hx])
   rw [lintegral_congr_ae hae, lintegral_one, Measure.restrict_apply_univ]
 
-/-- **Polar density from a unit-norm representation.** Under the hypotheses of
-`TauCeti.variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq`, `polarDensity μ Ω u =ᵐ[ν] σ`.
+/-- *Polar density from a unit-norm representation.* Under the hypotheses of
+{name}`TauCeti.variationMeasure_eq_of_forall_integral_divergenceCLM_mul_eq`,
+{lean}`polarDensity μ Ω u =ᵐ[ν] σ`.
 -/
 theorem ae_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν]
@@ -233,8 +247,11 @@ theorem ae_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq
     hσloc hdiv, hσ1] with x hx h1
   simpa [h1] using hx
 
-/-- Rewriting a set Gauss–Green identity `∫_s div φ ∂μ = ∫ ⟪φ, n⟫ ∂ν` into the distributional
-gradient form `∫ div φ * s.indicator 1 ∂μ = -∫ ⟪φ, -n⟫ ∂ν`. -/
+/-- Rewriting a set Gauss–Green identity
+$`\int_s \operatorname{div} \varphi \, d\mu = \int \langle \varphi, n \rangle \, d\nu` into the
+distributional gradient form
+$`\int \operatorname{div} \varphi \cdot \mathbf{1}_s \, d\mu = -\int \langle \varphi, -n \rangle \, d\nu`.
+-/
 private theorem integral_divergenceCLM_mul_indicator_eq_neg_integral
     {s : Set E} (hs : NullMeasurableSet s (μ.restrict Ω)) {ν : Measure Ω} {n : Ω → E}
     (hdiv : ∀ φ : 𝓓(Ω, E), ∫ x in s, divergenceCLM φ x ∂μ = ∫ x, ⟪φ x, n x⟫ ∂ν)
@@ -259,10 +276,11 @@ private theorem integral_divergenceCLM_mul_indicator_eq_neg_integral
   congr 1 with x
   simp
 
-/-- **Perimeter measure from a Gauss–Green identity.** If `s` is null-measurable on `Ω` for a
-locally finite measure `μ` and satisfies `∫_s div φ ∂μ = ∫ ⟪φ, n⟫ ∂ν` against a locally finite
-measure `ν` on `Ω` with a `ν`-a.e. unit vector field `n`, then the perimeter measure
-`|Dχ_s|` on `Ω` is `ν`. -/
+/-- *Perimeter measure from a Gauss–Green identity.* If {lean}`s` is null-measurable on {lean}`Ω`
+for a locally finite measure {lean}`μ` and satisfies
+$`\int_s \operatorname{div} \varphi \, d\mu = \int \langle \varphi, n \rangle \, d\nu` against a
+locally finite measure {lean}`ν` on {lean}`Ω` with a {lean}`ν`-a.e. unit vector field {lean}`n`,
+then the perimeter measure $`|D\chi_s|` on {lean}`Ω` is {lean}`ν`. -/
 theorem variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq
     [IsLocallyFiniteMeasure μ] {s : Set E} (hs : NullMeasurableSet s (μ.restrict Ω))
     {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν] {n : Ω → E}
@@ -273,9 +291,9 @@ theorem variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq
     (locallyIntegrableOn_indicator_const hs 1) hnm.neg (hn1.mono fun _ hx => by simp [hx])
     (integral_divergenceCLM_mul_indicator_eq_neg_integral hs hdiv)
 
-/-- **Relative perimeter from a Gauss–Green identity.** Under the hypotheses of
-`TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`, the perimeter of `s`
-in every open `U ⊆ Ω` equals `ν ((↑) ⁻¹' U)`. -/
+/-- *Relative perimeter from a Gauss–Green identity.* Under the hypotheses of
+{name}`TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`, the perimeter
+of {lean}`s` in every open $`U \subseteq \Omega` equals $`\nu(\uparrow^{-1}(U))`. -/
 theorem perimeter_eq_of_forall_setIntegral_divergenceCLM_eq
     [IsLocallyFiniteMeasure μ] {s : Set E} (hs : NullMeasurableSet s (μ.restrict Ω))
     {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν] {n : Ω → E}
@@ -288,9 +306,9 @@ theorem perimeter_eq_of_forall_setIntegral_divergenceCLM_eq
     (locallyIntegrableOn_indicator_const hs 1) hnm.neg (hn1.mono fun _ hx => by simp [hx])
     (integral_divergenceCLM_mul_indicator_eq_neg_integral hs hdiv) hU
 
-/-- **Reduced boundary concentration from a Gauss–Green identity.** Under the hypotheses of
-`TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`, `ν`-almost every
-point of `Ω` belongs to the reduced boundary `∂*s`. -/
+/-- *Reduced boundary concentration from a Gauss–Green identity.* Under the hypotheses of
+{name}`TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`,
+{lean}`ν`-almost every point of {lean}`Ω` belongs to the reduced boundary $`\partial\cdot s`. -/
 theorem ae_mem_reducedBoundary_of_forall_setIntegral_divergenceCLM_eq
     [IsLocallyFiniteMeasure μ] {s : Set E} (hs : NullMeasurableSet s (μ.restrict Ω))
     {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν] {n : Ω → E}
@@ -300,9 +318,10 @@ theorem ae_mem_reducedBoundary_of_forall_setIntegral_divergenceCLM_eq
   variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq hs hnm hn1 hdiv ▸
     ae_mem_reducedBoundary
 
-/-- **Outer normal from a Gauss–Green identity.** Under the hypotheses of
-`TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`, the
-measure-theoretic outer normal `outerNormal μ Ω s` agrees `ν`-almost everywhere on `Ω` with `n`. -/
+/-- *Outer normal from a Gauss–Green identity.* Under the hypotheses of
+{name}`TauCeti.variationMeasure_indicator_eq_of_forall_setIntegral_divergenceCLM_eq`, the
+measure-theoretic outer normal {lean}`outerNormal μ Ω s` agrees {lean}`ν`-almost everywhere on
+{lean}`Ω` with {lean}`n`. -/
 theorem ae_outerNormal_eq_of_forall_setIntegral_divergenceCLM_eq
     [IsLocallyFiniteMeasure μ] {s : Set E} (hs : NullMeasurableSet s (μ.restrict Ω))
     {ν : Measure Ω} [IsFiniteMeasureOnCompacts ν] {n : Ω → E}

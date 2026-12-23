@@ -15,49 +15,57 @@ import Mathlib.Analysis.PSeries
 import TauCeti.Algebra.BigOperators.Finset.Periodic
 import TauCeti.Algebra.BigOperators.Module
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds and zero-mean criterion for periodic partial sums
 
-For a sequence `a : ℕ → M` that is `N`-periodic on positive indices (`a (k + N) = a k` for all
-`1 ≤ k`), vanishing of the period sum `∑ j ∈ Icc 1 N, a j` makes the partial sums
-`m ↦ ∑ j ∈ Icc 1 m, a j` periodic on all of `ℕ` (`Finset.periodic_sum_Icc_of_sum_eq_zero`), hence
-uniformly bounded in norm by `∑ j ∈ Icc 1 N, ‖a j‖` whenever `N ≠ 0`. Conversely, in any normed
-vector space over `ℝ`, if `a` is `N`-periodic on `k ≥ 1` and its partial sums are `O(1)`, then the
-full-period sums `m • ∑ j ∈ Icc 1 N, a j` remain bounded as `m → ∞`, forcing the period sum to
-vanish.
+For a sequence $`a : \mathbb{N} \to M` that is $`N`-periodic on positive indices ($`a(k + N) = a(k)`
+for all $`1 \le k`), vanishing of the period sum $`\sum_{j=1}^{N} a(j)` makes the partial sums
+$`m \mapsto \sum_{j=1}^{m} a(j)` periodic on all of $`\mathbb{N}`
+({name}`Finset.periodic_sum_Icc_of_sum_eq_zero`), hence uniformly bounded in norm by
+$`\sum_{j=1}^{N} \|a(j)\|` whenever $`N \ne 0`. Conversely, in any normed vector space over
+$`\mathbb{R}`, if $`a` is $`N`-periodic on $`k \ge 1` and its partial sums are $`O(1)`, then the
+full-period sums $`m \cdot \sum_{j=1}^{N} a(j)` remain bounded as $`m \to \infty`, forcing the
+period sum to vanish.
 
-For a complex sequence `a : ℕ → ℂ` that is `N`-periodic on `k ≥ 1` (`N ≠ 0`) with vanishing period
-sum `∑ k ∈ Icc 1 N, a k = 0` — such as a nontrivial Dirichlet character or the norm coefficients of
-a nontrivial ray class character over a degree-one number field — a single summation by parts
-against `k ^ (-z)` with `Re z = 0` would lose a logarithm
-(`∑_{k ≤ n} ‖(k + 1) ^ (-i t) - k ^ (-i t)‖` grows like `|t| log n`). Subtracting the period
-average of the first partial sums makes the second partial sums bounded too, and second-order
-summation by parts (`Finset.sum_Icc_add_two_by_parts'_sub`) against the `O(k⁻²)` second difference
-of `k ↦ k ^ (-z)` recovers a uniform `O(1)` bound on `∑ k ∈ Icc 1 n, a k * k ^ (-z)` for every `z`
-with `0 ≤ z.re`. The half-plane `0 ≤ z.re` is sharp: for `z.re < 0` and `a k = (-1) ^ k` (`N = 2`),
-the `n`-th summand itself has norm `n ^ (-z.re) → ∞`, so the partial sums cannot be bounded.
+For a complex sequence $`a : \mathbb{N} \to \mathbb{C}` that is $`N`-periodic on $`k \ge 1`
+($`N \ne 0`) with vanishing period sum $`\sum_{k=1}^{N} a(k) = 0` — such as a nontrivial Dirichlet
+character or the norm coefficients of a nontrivial ray class character over a degree-one number
+field — a single summation by parts against $`k^{-z}` with $`\operatorname{Re} z = 0` would lose a
+logarithm ($`\sum_{k \le n} \|(k + 1)^{-i t} - k^{-i t}\|` grows like $`|t| \log n`). Subtracting
+the period average of the first partial sums makes the second partial sums bounded too, and
+second-order summation by parts ({name}`Finset.sum_Icc_add_two_by_parts'_sub`) against the
+$`O(k^{-2})` second difference of $`k \mapsto k^{-z}` recovers a uniform $`O(1)` bound on
+$`\sum_{k=1}^{n} a(k) \, k^{-z}` for every $`z` with $`0 \le \operatorname{Re} z`. The half-plane
+$`0 \le \operatorname{Re} z` is sharp: for $`\operatorname{Re} z < 0` and $`a k = (-1)^k`
+($`N = 2`), the $`n`-th summand itself has norm $`n^{-\operatorname{Re} z} \to \infty`, so the
+partial sums cannot be bounded.
 
 ## Main results
 
-* `Finset.norm_sum_Icc_le_of_sum_eq_zero`: if `N ≠ 0`, `a (k + N) = a k` for `k ≥ 1`, and
-  `∑ j ∈ Icc 1 N, a j = 0`, then `‖∑ j ∈ Icc 1 m, a j‖ ≤ ∑ j ∈ Icc 1 N, ‖a j‖` for all `m : ℕ`.
-* `TauCeti.sum_Icc_eq_zero_of_periodic_of_isBigO_one`: conversely, if `a : ℕ → E` in a real normed
-  space is `N`-periodic on `k ≥ 1` and `m ↦ ∑ k ∈ Icc 1 m, a k` is `O(1)`, then
-  `∑ k ∈ Icc 1 N, a k = 0`.
-* `TauCeti.exists_norm_sum_Icc_mul_natCast_cpow_neg_le` and
-  `TauCeti.isBigO_sum_Icc_mul_natCast_cpow_neg`: uniform `O(1)` partial-sum bounds for
-  `∑ k ∈ Icc 1 n, a k * k ^ (-z)` when `a` is `N`-periodic on `k ≥ 1` (`N ≠ 0`) with zero period
-  sum and `0 ≤ z.re`, together with the positive-exponent versions for `z.re ≤ 0`.
+* {forward}`Finset.norm_sum_Icc_le_of_sum_eq_zero`: if $`N \ne 0`, $`a(k + N) = a(k)` for
+  $`k \ge 1`, and $`\sum_{j=1}^{N} a(j) = 0`, then
+  $`\left\|\sum_{j=1}^{m} a(j)\right\| \le \sum_{j=1}^{N} \|a(j)\|` for all $`m : \mathbb{N}`.
+* {forward}`TauCeti.sum_Icc_eq_zero_of_periodic_of_isBigO_one`: conversely, if
+  $`a : \mathbb{N} \to E` in a real normed space is $`N`-periodic on $`k \ge 1` and
+  $`m \mapsto \sum_{k=1}^{m} a(k)` is $`O(1)`, then $`\sum_{k=1}^{N} a(k) = 0`.
+* {forward}`TauCeti.exists_norm_sum_Icc_mul_natCast_cpow_neg_le` and
+  {forward}`TauCeti.isBigO_sum_Icc_mul_natCast_cpow_neg`: uniform $`O(1)` partial-sum bounds for
+  $`\sum_{k=1}^{n} a(k) \, k^{-z}` when $`a` is $`N`-periodic on $`k \ge 1` ($`N \ne 0`) with zero
+  period sum and $`0 \le \operatorname{Re} z`, together with the positive-exponent versions for
+  $`\operatorname{Re} z \le 0`.
 -/
 
 public section
 
 namespace Finset
 
-/-- **Uniform partial-sum bound for a zero-mean periodic sequence.** If `N ≠ 0`, `a (k + N) = a k`
-for all `1 ≤ k`, and `∑ j ∈ Icc 1 N, a j = 0`, every partial sum `∑ j ∈ Icc 1 m, a j` has norm at
-most `∑ j ∈ Icc 1 N, ‖a j‖`. -/
+/-- *Uniform partial-sum bound for a zero-mean periodic sequence.* If $`N \ne 0`, $`a(k + N) = a(k)`
+for all $`1 \le k`, and {lean}`∑ j ∈ Icc 1 N, a j = 0`, every partial sum {lean}`∑ j ∈ Icc 1 m, a j`
+has norm at most {lean}`∑ j ∈ Icc 1 N, ‖a j‖`. -/
 theorem norm_sum_Icc_le_of_sum_eq_zero {M : Type*} [SeminormedAddCommGroup M] {a : ℕ → M} {N : ℕ}
     (hN : N ≠ 0) (hper : ∀ k, 1 ≤ k → a (k + N) = a k)
     (hsum : ∑ j ∈ Icc 1 N, a j = 0) (m : ℕ) :
@@ -73,9 +81,9 @@ namespace TauCeti
 
 open Asymptotics Filter
 
-/-- **Bounded partial sums of a periodic sequence force vanishing period sum.** If `a : ℕ → E` in a
-real normed space satisfies `a (k + N) = a k` for all `k ≥ 1` and its partial sums are `O(1)`, then
-`∑ k ∈ Icc 1 N, a k = 0`. -/
+/-- *Bounded partial sums of a periodic sequence force vanishing period sum.* If
+$`a : \mathbb{N} \to E` in a real normed space satisfies $`a(k + N) = a(k)` for all $`k \ge 1` and
+its partial sums are $`O(1)`, then $`\sum_{k=1}^{N} a(k) = 0`. -/
 theorem sum_Icc_eq_zero_of_periodic_of_isBigO_one {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {a : ℕ → E} {N : ℕ} (hper : ∀ k, 1 ≤ k → a (k + N) = a k)
     (hbdd : (fun n : ℕ ↦ ∑ k ∈ Finset.Icc 1 n, a k) =O[atTop] (1 : ℕ → ℝ)) :
@@ -123,11 +131,11 @@ private theorem norm_sum_Icc_mul_secondDiff_le {B : ℕ → ℂ} {M₂ : ℝ} (h
         mul_le_mul_of_nonneg_left hsq (by positivity)
     _ = 2 * M₂ * ‖z‖ * ‖z + 1‖ := by ring
 
-/-- **Uniform partial-sum bound for index-power twists of a zero-mean periodic sequence.**
-Let `a : ℕ → ℂ` be periodic of period `N ≠ 0` on positive indices (`a (k + N) = a k` for all
-`k ≥ 1`) with vanishing period sum `∑ k ∈ Icc 1 N, a k = 0`. Then for every `z : ℂ` with
-`0 ≤ z.re`, the twisted partial sums `∑ k ∈ Icc 1 n, a k * k ^ (-z)` are uniformly bounded in norm
-for all `n : ℕ`. -/
+/-- *Uniform partial-sum bound for index-power twists of a zero-mean periodic sequence.* Let
+$`a : \mathbb{N} \to \mathbb{C}` be periodic of period $`N \ne 0` on positive indices
+($`a(k + N) = a(k)` for all $`k \ge 1`) with vanishing period sum $`\sum_{k=1}^{N} a(k) = 0`. Then
+for every $`z : \mathbb{C}` with {lean}`0 ≤ z.re`, the twisted partial sums
+$`\sum_{k=1}^{n} a(k) \, k^{-z}` are uniformly bounded in norm for all $`n : \mathbb{N}`. -/
 theorem exists_norm_sum_Icc_mul_natCast_cpow_neg_le {a : ℕ → ℂ} {N : ℕ} (hN : N ≠ 0)
     (hper : ∀ k, 1 ≤ k → a (k + N) = a k) (hsum : ∑ k ∈ Finset.Icc 1 N, a k = 0)
     {z : ℂ} (hz : 0 ≤ z.re) :
@@ -177,7 +185,7 @@ theorem exists_norm_sum_Icc_mul_natCast_cpow_neg_le {a : ℕ → ℂ} {N : ℕ} 
       (add_le_add ((norm_sub_le _ _).trans (add_le_add hb1 hb2)) hb3))
       (norm_sum_Icc_mul_secondDiff_le hM₂ hB_le hz m))
 
-/-- **Asymptotic `O(1)` form** of `exists_norm_sum_Icc_mul_natCast_cpow_neg_le`. -/
+/-- *Asymptotic $`O(1)` form* of {name}`exists_norm_sum_Icc_mul_natCast_cpow_neg_le`. -/
 theorem isBigO_sum_Icc_mul_natCast_cpow_neg {a : ℕ → ℂ} {N : ℕ} (hN : N ≠ 0)
     (hper : ∀ k, 1 ≤ k → a (k + N) = a k) (hsum : ∑ k ∈ Finset.Icc 1 N, a k = 0)
     {z : ℂ} (hz : 0 ≤ z.re) :
@@ -185,7 +193,8 @@ theorem isBigO_sum_Icc_mul_natCast_cpow_neg {a : ℕ → ℂ} {N : ℕ} (hN : N 
   obtain ⟨C, hC⟩ := exists_norm_sum_Icc_mul_natCast_cpow_neg_le hN hper hsum hz
   exact IsBigO.of_bound C (Eventually.of_forall fun n ↦ by simpa using hC n)
 
-/-- Positive-exponent version of `exists_norm_sum_Icc_mul_natCast_cpow_neg_le`, for `z.re ≤ 0`. -/
+/-- Positive-exponent version of {name}`exists_norm_sum_Icc_mul_natCast_cpow_neg_le`, for
+{lean}`z.re ≤ 0`. -/
 theorem exists_norm_sum_Icc_mul_natCast_cpow_le {a : ℕ → ℂ} {N : ℕ} (hN : N ≠ 0)
     (hper : ∀ k, 1 ≤ k → a (k + N) = a k) (hsum : ∑ k ∈ Finset.Icc 1 N, a k = 0)
     {z : ℂ} (hz : z.re ≤ 0) :
@@ -193,7 +202,8 @@ theorem exists_norm_sum_Icc_mul_natCast_cpow_le {a : ℕ → ℂ} {N : ℕ} (hN 
   simpa using exists_norm_sum_Icc_mul_natCast_cpow_neg_le hN hper hsum
     (z := -z) (by simpa using hz)
 
-/-- Positive-exponent version of `isBigO_sum_Icc_mul_natCast_cpow_neg`, for `z.re ≤ 0`. -/
+/-- Positive-exponent version of {name}`isBigO_sum_Icc_mul_natCast_cpow_neg`, for {lean}`z.re ≤ 0`.
+-/
 theorem isBigO_sum_Icc_mul_natCast_cpow {a : ℕ → ℂ} {N : ℕ} (hN : N ≠ 0)
     (hper : ∀ k, 1 ≤ k → a (k + N) = a k) (hsum : ∑ k ∈ Finset.Icc 1 N, a k = 0)
     {z : ℂ} (hz : z.re ≤ 0) :

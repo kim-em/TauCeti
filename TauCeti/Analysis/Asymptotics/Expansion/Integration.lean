@@ -10,13 +10,16 @@ public import TauCeti.Analysis.Asymptotics.Expansion.Basic
 import TauCeti.Analysis.Asymptotics.Expansion.Poincare
 import Mathlib.MeasureTheory.Integral.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termwise integration of Poincaré expansions
 
-`Asymptotics.HasAsymptoticExpansion.integral_Ioi` integrates an inverse-power expansion at
+{forward}`Asymptotics.HasAsymptoticExpansion.integral_Ioi` integrates an inverse-power expansion at
 positive infinity with vanishing constant and inverse-linear coefficients. The coefficient
-of index `n` of the resulting expansion is `n⁻¹ • a (n + 1)` (DLMF §2.1(ii)).
+of index $`n` of the resulting expansion is $`n^{-1} \cdot a (n + 1)` (DLMF §2.1(ii)).
 -/
 
 public section
@@ -28,10 +31,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace Asymptotics
 
-/-! ### Termwise integration of a Poincaré expansion -/
+/-! ## Termwise integration of a Poincaré expansion -/
 
-/-- The tail integral of the remainder of an inverse-power sum with `a 0 = a 1 = 0`, computed
-term by term. -/
+/-- The tail integral of the remainder of an inverse-power sum with {lean}`a 0 = 0` and
+{lean}`a 1 = 0`, computed term by term. -/
 private theorem integral_Ioi_sub_sum_inv_pow_smul [CompleteSpace E] {f : ℝ → E} {a : ℕ → E}
     (h0 : a 0 = 0) (h1 : a 1 = 0) {x : ℝ} (hx : 0 < x) (hf : IntegrableOn f (Ioi x)) (N : ℕ) :
     ∫ t in Ioi x, (f t - ∑ n ∈ range (N + 2), (t ^ n)⁻¹ • a n) =
@@ -48,11 +51,11 @@ private theorem integral_Ioi_sub_sum_inv_pow_smul [CompleteSpace E] {f : ℝ →
     sum_range_succ' _ N]
   simp [smul_smul, mul_comm]
 
-/-- **Termwise integration of a Poincaré expansion** (DLMF §2.1(ii)): let `E` be a complete real
-normed space and let `f : ℝ → E` be a.e. strongly measurable on some tail `(c, ∞)` (for instance
-continuous on `[c, ∞)`). If `f(x) ∼ ∑ aₛ x⁻ˢ` at `+∞` with `a₀ = a₁ = 0`, then
-`∫ t in Ioi x, f t ∼ ∑_{s ≥ 1} (aₛ₊₁ / s) x⁻ˢ`. The coefficient of index `0` of the integrated
-expansion is `0`. -/
+/-- *Termwise integration of a Poincaré expansion* (DLMF §2.1(ii)): let {lean}`E` be a complete real
+normed space and let $`f : \mathbb{R} \to E` be a.e. strongly measurable on some tail $`(c, \infty)`
+(for instance continuous on $`[c, \infty)`). If $`f(x) \sim \sum a_s x^{-s}` at $`+\infty` with
+$`a_0 = a_1 = 0`, then $`\int_{(x, \infty)} f(t)\,dt \sim \sum_{s \ge 1} (a_{s+1} / s) x^{-s}`. The
+coefficient of index $`0` of the integrated expansion is $`0`. -/
 theorem HasAsymptoticExpansion.integral_Ioi [CompleteSpace E] {f : ℝ → E} {a : ℕ → E} {c : ℝ}
     (hf : HasAsymptoticExpansion atTop (fun n (x : ℝ) ↦ (x ^ n)⁻¹) a f)
     (hfm : AEStronglyMeasurable f (volume.restrict (Ioi c))) (h0 : a 0 = 0) (h1 : a 1 = 0) :

@@ -13,30 +13,33 @@ import TauCeti.Analysis.Calculus.FDeriv.Clamp
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.Topology.Order.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calibrating the shells of a smooth defining function
 
-Let `w` be a smooth real function on a finite-dimensional real inner product space whose
-derivative does not vanish on its zero level, so that `F = {w > 0}` is a set with smooth boundary
-`{w = 0}`. The unit normal field `-∇w / ‖∇w‖` calibrates `w` near that boundary: if `{w ≥ -δ}` is
-compact, a cutoff of this field is an admissible test vector field `ψ`, with `‖ψ‖ ≤ 1`
-everywhere and `Dw (ψ) = -‖Dw‖` on a band `{|w| ≤ η}`
-(`ContDiff.exists_testFunction_fderiv_apply_eq_neg_norm`).
+Let $`w` be a smooth real function on a finite-dimensional real inner product space whose derivative
+does not vanish on its zero level, so that $`F = \{w > 0\}` is a set with smooth boundary
+$`\{w = 0\}`. The unit normal field $`-\nabla w / \|\nabla w\|` calibrates $`w` near that boundary:
+if $`\{w \ge -\delta\}` is compact, a cutoff of this field is an admissible test vector field
+$`\psi`, with $`\|\psi\| \le 1` everywhere and $`Dw(\psi) = -\|Dw\|` on a band $`\{|w| \le \eta\}`
+({forward}`ContDiff.exists_testFunction_fderiv_apply_eq_neg_norm`).
 
-Integrating by parts against the clamped function `max 0 (min w η)` then controls the gradient
-of `w` on the shell `S = {0 < w < η}` by the divergence of `ψ`:
+Integrating by parts against the clamped function $`\max 0 (\min w \eta)` then controls the gradient
+of $`w` on the shell $`S = \{0 < w < \eta\}` by the divergence of $`\psi`:
 
-`∫_S ‖Dw‖ ≤ η (∫_F div ψ + ∫_S |div ψ|)`
+$`\int_S \|Dw\| \le \eta \left(\int_F \operatorname{div} \psi + \int_S |\operatorname{div} \psi|\right)`
 
-(`ContDiff.setIntegral_norm_fderiv_le`). Since `∫_F div ψ` is at most the perimeter of `F`, this
-bounds the volume of thin shells next to a smooth boundary by the perimeter. It drives the sharp
-isoperimetric inequality for smooth sets and the comparison of the outer Minkowski content of a
-smooth set with its perimeter.
+({forward}`ContDiff.setIntegral_norm_fderiv_le`). Since $`\int_F \operatorname{div} \psi` is at most
+the perimeter of $`F`, this bounds the volume of thin shells next to a smooth boundary by the
+perimeter. It drives the sharp isoperimetric inequality for smooth sets and the comparison of the
+outer Minkowski content of a smooth set with its perimeter.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Chapter 13.
 -/
 
@@ -49,9 +52,10 @@ open scoped ENNReal Topology ContDiff Distributions Gradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- A smooth function `w` whose derivative does not vanish on its zero level, with `{w ≥ -δ}`
-compact, admits an admissible test vector field equal to `-∇w / ‖∇w‖` near the zero level. Its
-derivative pairing with `w` there is `-‖Dw‖`. -/
+/-- A smooth function {lean}`w` whose derivative does not vanish on its zero level, with
+$`\{w \ge -\delta\}` compact, admits an admissible test vector field equal to
+$`-\nabla w / \|\nabla w\|` near the zero level. Its derivative pairing with {lean}`w` there is
+$`-\|Dw\|`. -/
 theorem ContDiff.exists_testFunction_fderiv_apply_eq_neg_norm {w : E → ℝ} (hw : ContDiff ℝ ∞ w)
     {δ : ℝ} (hδ : 0 < δ) (hK : IsCompact {x | -δ ≤ w x})
     (hreg : ∀ x, w x = 0 → fderiv ℝ w x ≠ 0) :
@@ -119,9 +123,10 @@ theorem ContDiff.exists_testFunction_fderiv_apply_eq_neg_norm {w : E → ℝ} (h
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The calibration estimate.** If a test vector field `ψ` satisfies `Dw (ψ) = -‖Dw‖` on the
-shell `S = {0 < w < η}`, as `-∇w / ‖∇w‖` does, then
-`∫_S ‖Dw‖ ≤ η (∫_{w > 0} div ψ + ∫_S |div ψ|)`. -/
+/-- *The calibration estimate.* If a test vector field {lean}`ψ` satisfies $`Dw(\psi) = -\|Dw\|` on
+the shell $`S = \{0 < w < \eta\}`, as $`-\nabla w / \|\nabla w\|` does, then
+$`\int_S \|Dw\| \le \eta \left(\int_{w > 0} \operatorname{div} \psi + \int_S |\operatorname{div} \psi|\right)`.
+-/
 theorem ContDiff.setIntegral_norm_fderiv_le {w : E → ℝ} (hw : ContDiff ℝ 1 w) {η : ℝ} (hη : 0 < η)
     (ψ : 𝓓(⊤, E)) (hψ : ∀ x, w x ∈ Ioo 0 η → fderiv ℝ w x (ψ x) = -‖fderiv ℝ w x‖) :
     ∫ x in w ⁻¹' Ioo 0 η, ‖fderiv ℝ w x‖ ≤

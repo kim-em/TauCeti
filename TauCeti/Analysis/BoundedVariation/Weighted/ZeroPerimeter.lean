@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.Weighted.Basic
 import TauCeti.Analysis.BoundedVariation.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets of zero weighted perimeter
 
-For a `C¹` weight `W` on a finite-dimensional real inner product space `E`, a locally integrable
+For a $`C^1` weight $`W` on a finite-dimensional real inner product space $`E`, a locally integrable
 function of zero weighted variation is almost everywhere constant
-(`TauCeti.ae_eq_const_of_weightedVariation_eq_zero`), so a null measurable set of zero weighted
-perimeter `P_μ(s) = 0` is null or conull
-(`TauCeti.volume_eq_zero_or_volume_compl_eq_zero_of_weightedPerimeter_eq_zero`). On every ball
-`B(0, r)` the weight `e^{−W}` is bounded below by a positive constant, so the Euclidean variation
-of `u` on `B(0, r)` vanishes; by the Poincaré inequality on the convex set `B(0, r)`, `u` is
-almost everywhere equal on `B(0, r)` to its mean over `B(0, 1)`, a constant independent of `r`.
+({forward}`TauCeti.ae_eq_const_of_weightedVariation_eq_zero`), so a null measurable set of zero
+weighted perimeter $`P_{\mu}(s) = 0` is null or conull
+({forward}`TauCeti.volume_eq_zero_or_volume_compl_eq_zero_of_weightedPerimeter_eq_zero`). On every
+ball $`B(0, r)` the weight $`e^{-W}` is bounded below by a positive constant, so the Euclidean
+variation of $`u` on $`B(0, r)` vanishes; by the Poincaré inequality on the convex set $`B(0, r)`,
+$`u` is almost everywhere equal on $`B(0, r)` to its mean over $`B(0, 1)`, a constant independent of
+$`r`.
 -/
 
 public section
@@ -33,15 +37,15 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {s : Set E}
 
-/-- The open ball `B(0, r)` as an open set. -/
+/-- The open ball $`B(0, r)` as an open set. -/
 private def ballOpens (r : ℝ) : Opens E := ⟨ball 0 r, isOpen_ball⟩
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 private theorem coe_ballOpens (r : ℝ) : (ballOpens (E := E) r : Set E) = ball 0 r := rfl
 
-/-- **Functions of zero weighted variation are constant.** For a `C¹` weight `W`, a locally
-integrable function `u` with zero weighted variation on `E` is almost everywhere equal to a
-constant. -/
+/-- *Functions of zero weighted variation are constant.* For a $`C^1` weight {lean}`W`, a locally
+integrable function {lean}`u` with zero weighted variation on {lean}`E` is almost everywhere equal
+to a constant. -/
 theorem ae_eq_const_of_weightedVariation_eq_zero {u : E → ℝ}
     (hW : ContDiff ℝ 1 W) (hu : LocallyIntegrable u volume) (h0 : weightedVariation W ⊤ u = 0) :
     ∃ c : ℝ, u =ᵐ[volume] fun _ => c := by
@@ -73,8 +77,9 @@ theorem ae_eq_const_of_weightedVariation_eq_zero {u : E → ℝ}
   have := (ae_restrict_iUnion_iff _ _).2 hball
   rwa [iUnion_ball_nat_succ, Measure.restrict_univ] at this
 
-/-- **Sets of zero weighted perimeter are null or conull.** For a `C¹` weight `W`, a null
-measurable set `s` with `P_μ(s) = 0` has `volume s = 0` or `volume sᶜ = 0`. -/
+/-- *Sets of zero weighted perimeter are null or conull.* For a $`C^1` weight {lean}`W`, a null
+measurable set {lean}`s` with $`P_{\mu}(s) = 0` has {lean}`volume s = 0` or {lean}`volume sᶜ = 0`.
+-/
 theorem volume_eq_zero_or_volume_compl_eq_zero_of_weightedPerimeter_eq_zero
     (hW : ContDiff ℝ 1 W) (hs : NullMeasurableSet s volume) (h0 : weightedPerimeter W ⊤ s = 0) :
     volume s = 0 ∨ volume sᶜ = 0 := by

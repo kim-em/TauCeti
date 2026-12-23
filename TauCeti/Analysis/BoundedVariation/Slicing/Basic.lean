@@ -15,87 +15,98 @@ import TauCeti.Analysis.InnerProductSpace.OrthogonalLine
 import TauCeti.Analysis.Sobolev.WeakDeriv.Slicing
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slicing functions of bounded variation along parallel lines
 
-Let `E` be a finite-dimensional real inner product space with its volume, and let `e` be a unit
-vector. Every point of `E` is uniquely `y + t • e` with `y` in the orthogonal hyperplane
-`(ℝ ∙ e)ᗮ` and `t : ℝ` (`TauCeti.orthogonalLineEquiv`). For an integrable function `u`, the
-one-dimensional total variations of its restrictions `t ↦ u (y + t • e)` to the lines parallel to
-`e` integrate to at most its total variation on the whole space:
+Let $`E` be a finite-dimensional real inner product space with its volume, and let $`e` be a unit
+vector. Every point of $`E` is uniquely $`y + t \cdot e` with $`y` in the orthogonal hyperplane
+$`(\mathbb{R} \mathbin{\bullet} e)^{\perp}` and $`t : \mathbb{R}`
+({name}`TauCeti.orthogonalLineEquiv`). For an integrable function $`u`, the one-dimensional total
+variations of its restrictions $`t \mapsto u (y + t \cdot e)` to the lines parallel to $`e`
+integrate to at most its total variation on the whole space:
 
-`∫_{(ℝ ∙ e)ᗮ} |D(u (y + · • e))|(ℝ) dy ≤ |Du|(E)`
+$`\int_{(\mathbb{R} \mathbin{\bullet} e)^{\perp}} |D(u(y + \cdot \, e))|(\mathbb{R}) \, dy \le |Du|(E)`
 
-(`TauCeti.lintegral_totalVariationOn_line_le`). If `u` has bounded variation, almost every such
-restriction has bounded variation on the line (`TauCeti.ae_totalVariationOn_line_lt_top`). For
-a set `s` of finite volume, with the line sections `{t | y + t • e ∈ s}`, this says
+({forward}`TauCeti.lintegral_totalVariationOn_line_le`). If $`u` has bounded variation, almost every
+such restriction has bounded variation on the line
+({forward}`TauCeti.ae_totalVariationOn_line_lt_top`). For a set $`s` of finite volume, with the line
+sections $`\{t \mid y + t \cdot e \in s\}`, this says
 
-`∫_{(ℝ ∙ e)ᗮ} P({t | y + t • e ∈ s}) dy ≤ P(s)`
+$`\int_{(\mathbb{R} \mathbin{\bullet} e)^{\perp}} P(\{t \mid y + t \cdot e \in s\}) \, dy \le P(s)`
 
-(`TauCeti.lintegral_perimeter_lineSection_le`), so almost every line section of a set of finite
-perimeter has finite perimeter in `ℝ` (`TauCeti.ae_perimeter_lineSection_lt_top`). This is the
-inequality half of the slicing theorem for sets of finite perimeter. Combined with the
-one-dimensional isoperimetric inequalities of `TauCeti.Analysis.BoundedVariation.Real`, it
-controls how many essential boundary points the line sections of a set can have. For instance a
-section of perimeter less than `4` agrees almost everywhere with an interval.
+({forward}`TauCeti.lintegral_perimeter_lineSection_le`), so almost every line section of a set of
+finite perimeter has finite perimeter in $`\mathbb{R}`
+({forward}`TauCeti.ae_perimeter_lineSection_lt_top`). This is the inequality half of the slicing
+theorem for sets of finite perimeter. Combined with the one-dimensional isoperimetric inequalities
+of {module -checked}`TauCeti.Analysis.BoundedVariation.Real`, it controls how many essential
+boundary points the line sections of a set can have. For instance a section of perimeter less than
+$`4` agrees almost everywhere with an interval.
 
-The inequality holds jointly with the transverse variation. For a test vector field `φ` on
-`(ℝ ∙ e)ᗮ` with `‖φ‖ ≤ 1`,
+The inequality holds jointly with the transverse variation. For a test vector field $`\varphi` on
+$`(\mathbb{R} \mathbin{\bullet} e)^{\perp}` with $`\|\varphi\| \le 1`,
 
-`∫ √(1 - ‖φ‖²) |D(u (y + · • e))|(ℝ) dy + ∫ div φ (y) ∫ u (y + t • e) dt dy ≤ |Du|(E)`
+$`\int \sqrt{1 - \|\varphi\|^2} \, |D(u(y + \cdot \, e))|(\mathbb{R}) \, dy + \int \operatorname{div} \varphi(y) \int u(y + t \cdot e) \, dt \, dy \le |Du|(E)`
 
-(`TauCeti.lintegral_mul_totalVariationOn_line_add_ofReal_integral_le`). Taking `φ = 0` gives the
-slicing inequality, and dropping the first term shows that integrating along the lines does not
-increase variation (`TauCeti.totalVariationOn_integral_line_le`). For a set `s` the line integrals
-are the lengths `|{t | y + t • e ∈ s}|` of the sections, so these lengths have total variation at
-most `P(s)` (`TauCeti.totalVariationOn_measureReal_lineSection_le`), and
-`TauCeti.lintegral_mul_perimeter_lineSection_add_ofReal_integral_le` bounds `P(s)` below jointly by
-the section perimeters and the variation of the section lengths. The section lengths are exactly
-what Steiner symmetrization along `e` preserves, so this is the lower bound in the comparison of
-perimeters under Steiner symmetrization.
+({forward}`TauCeti.lintegral_mul_totalVariationOn_line_add_ofReal_integral_le`). Taking
+$`\varphi = 0` gives the slicing inequality, and dropping the first term shows that integrating
+along the lines does not increase variation ({forward}`TauCeti.totalVariationOn_integral_line_le`).
+For a set $`s` the line integrals are the lengths $`|\{t \mid y + t \cdot e \in s\}|` of the
+sections, so these lengths have total variation at most $`P(s)`
+({forward}`TauCeti.totalVariationOn_measureReal_lineSection_le`), and
+{forward}`TauCeti.lintegral_mul_perimeter_lineSection_add_ofReal_integral_le` bounds $`P(s)` below
+jointly by the section perimeters and the variation of the section lengths. The section lengths are
+exactly what Steiner symmetrization along $`e` preserves, so this is the lower bound in the
+comparison of perimeters under Steiner symmetrization.
 
-For a `C¹` function `w` the line variations are computed exactly: they integrate to
-`∫_E |∂_e w|` (`ContDiff.lintegral_totalVariationOn_line_eq`), which is at most
-`∫_E ‖Dw‖ = |Dw|(E)`. In the joint inequality the transverse term of a `C¹` function is
-`-∫_E Dw (φ (y))`, by integration by parts on each hyperplane
-(`TauCeti.integral_divergence_mul_integral_line_eq`), and
-`√(1 - ‖φ‖²) |∂_e w| - Dw (φ) ≤ ‖Dw‖` pointwise because `±√(1 - ‖φ‖²) e - φ` is a unit vector
-(`TauCeti.sqrt_mul_abs_apply_sub_apply_le`). The transverse term passes to the limit by `L¹`
-continuity of the pairing (`TauCeti.tendsto_integral_mul_integral_line`).
-The general inequality follows by strict approximation
-(`MeasureTheory.Integrable.exists_contDiff_hasCompactSupport_strict_approximation`). Along a
-subsequence with summable `L¹` errors, Tonelli's theorem in orthogonal line coordinates makes the
-restrictions converge in `L¹` on almost every line
-(`TauCeti.exists_strictMono_ae_tendsto_lintegral_line`). Lower semicontinuity of the variation
-on each such line (`TauCeti.totalVariationOn_le_liminf`) and Fatou's lemma conclude.
+For a $`C^1` function $`w` the line variations are computed exactly: they integrate to
+$`\int_E |\partial_e w|` ({forward}`ContDiff.lintegral_totalVariationOn_line_eq`), which is at most
+$`\int_E \|Dw\| = |Dw|(E)`. In the joint inequality the transverse term of a $`C^1` function is
+$`-\int_E Dw(\varphi(y))`, by integration by parts on each hyperplane
+({name}`TauCeti.integral_divergence_mul_integral_line_eq`), and
+$`\sqrt{1 - \|\varphi\|^2} \, |\partial_e w| - Dw(\varphi) \le \|Dw\|` pointwise because
+$`\pm\sqrt{1 - \|\varphi\|^2} \, e - \varphi` is a unit vector
+({name}`TauCeti.sqrt_mul_abs_apply_sub_apply_le`). The transverse term passes to the limit by $`L^1`
+continuity of the pairing ({name}`TauCeti.tendsto_integral_mul_integral_line`). The general
+inequality follows by strict approximation
+({name}`MeasureTheory.Integrable.exists_contDiff_hasCompactSupport_strict_approximation`). Along a
+subsequence with summable $`L^1` errors, Tonelli's theorem in orthogonal line coordinates makes the
+restrictions converge in $`L^1` on almost every line
+({name}`TauCeti.exists_strictMono_ae_tendsto_lintegral_line`). Lower semicontinuity of the variation
+on each such line ({name}`TauCeti.totalVariationOn_le_liminf`) and Fatou's lemma conclude.
 
 ## Main results
 
-* `TauCeti.aemeasurable_totalVariationOn_line`: the variation of line restrictions of an
+* {forward}`TauCeti.aemeasurable_totalVariationOn_line`: the variation of line restrictions of an
   integrable function is a.e. measurable in the transverse parameter.
-* `TauCeti.aemeasurable_perimeter_lineSection`: the perimeters of line sections of a
+* {forward}`TauCeti.aemeasurable_perimeter_lineSection`: the perimeters of line sections of a
   finite-volume null-measurable set are a.e. measurable in the transverse parameter, without
   assuming finite ambient perimeter.
-* `ContDiff.lintegral_totalVariationOn_line_eq`: for `C¹` functions the line variations integrate
-  to `∫_E |∂_e w|`.
-* `TauCeti.lintegral_totalVariationOn_line_le`: the slicing inequality for integrable functions.
-* `TauCeti.ae_totalVariationOn_line_lt_top`: almost every line restriction of an integrable
+* {forward}`ContDiff.lintegral_totalVariationOn_line_eq`: for $`C^1` functions the line variations
+  integrate to $`\int_E |\partial_e w|`.
+* {forward}`TauCeti.lintegral_totalVariationOn_line_le`: the slicing inequality for integrable
+  functions.
+* {forward}`TauCeti.ae_totalVariationOn_line_lt_top`: almost every line restriction of an integrable
   function of bounded variation has bounded variation.
-* `TauCeti.lintegral_perimeter_lineSection_le` and `TauCeti.ae_perimeter_lineSection_lt_top`: the
-  same statements for the line sections of sets of finite volume.
-* `TauCeti.lintegral_mul_totalVariationOn_line_add_ofReal_integral_le`: the joint slicing
+* {forward}`TauCeti.lintegral_perimeter_lineSection_le` and
+  {forward}`TauCeti.ae_perimeter_lineSection_lt_top`: the same statements for the line sections of
+  sets of finite volume.
+* {forward}`TauCeti.lintegral_mul_totalVariationOn_line_add_ofReal_integral_le`: the joint slicing
   inequality, with the transverse variation of the line integrals.
-* `TauCeti.totalVariationOn_integral_line_le`: integrating along lines does not increase variation.
-* `TauCeti.lintegral_mul_perimeter_lineSection_add_ofReal_integral_le` and
-  `TauCeti.totalVariationOn_measureReal_lineSection_le`: the joint inequality for sets, and bounded
-  variation of the lengths of the line sections.
+* {forward}`TauCeti.totalVariationOn_integral_line_le`: integrating along lines does not increase
+  variation.
+* {forward}`TauCeti.lintegral_mul_perimeter_lineSection_add_ofReal_integral_le` and
+  {forward}`TauCeti.totalVariationOn_measureReal_lineSection_le`: the joint inequality for sets, and
+  bounded variation of the lengths of the line sections.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.11 (slicing of functions of bounded variation).
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 14 (the
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 14 (the
   lengths of the sections of a set of finite perimeter, and Steiner's inequality).
 -/
 
@@ -110,8 +121,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace TauCeti
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The variation of a `C¹` function along the line through `y` in direction `e` is the integral
-of the directional derivative along that line. -/
+/-- The variation of a $`C^1` function along the line through {lean}`y` in direction {lean}`e` is
+the integral of the directional derivative along that line. -/
 private theorem totalVariationOn_line_eq_lintegral {w : E → ℝ} (hw : ContDiff ℝ 1 w) (y e : E) :
     totalVariationOn volume ⊤ (fun t : ℝ => w (y + t • e)) =
       ∫⁻ t : ℝ, ‖fderiv ℝ w (y + t • e) e‖ₑ := by
@@ -126,9 +137,9 @@ private theorem totalVariationOn_line_eq_lintegral {w : E → ℝ} (hw : ContDif
 
 end TauCeti
 
-/-- **Slicing a `C¹` function.** The total variations of the restrictions of a `C¹` function `w`
-to the lines parallel to a unit vector `e` integrate, over the orthogonal hyperplane, to the
-integral `∫_E |∂_e w|` of its directional derivative. -/
+/-- *Slicing a $`C^1` function.* The total variations of the restrictions of a $`C^1` function
+{lean}`w` to the lines parallel to a unit vector {lean}`e` integrate, over the orthogonal
+hyperplane, to the integral $`\int_E |\partial_e w|` of its directional derivative. -/
 theorem ContDiff.lintegral_totalVariationOn_line_eq {w : E → ℝ} (hw : ContDiff ℝ 1 w) (e : E)
     (he : ‖e‖ = 1) :
     ∫⁻ y : (ℝ ∙ e)ᗮ, TauCeti.totalVariationOn volume ⊤ (fun t : ℝ => w ((y : E) + t • e)) =
@@ -139,7 +150,7 @@ theorem ContDiff.lintegral_totalVariationOn_line_eq {w : E → ℝ} (hw : ContDi
 
 namespace TauCeti
 
-/-- **The joint slicing inequality for `C¹` functions.** -/
+/-- *The joint slicing inequality for $`C^1` functions.* -/
 private theorem lintegral_mul_totalVariationOn_line_add_le_of_contDiff {w : E → ℝ}
     (hw : ContDiff ℝ 1 w) (hwc : HasCompactSupport w) (e : E) (he : ‖e‖ = 1)
     (φ : 𝓓(⊤, (ℝ ∙ e)ᗮ)) (hφ : ∀ y, ‖φ y‖ ≤ 1) :
@@ -194,8 +205,8 @@ private theorem lintegral_mul_totalVariationOn_line_add_le_of_contDiff {w : E �
     (.of_forall fun p => by positivity) (.of_forall hFle) (.of_forall hFG)
 
 /-- The line variations of an integrable function are bounded almost everywhere by an a.e.
-measurable function `G` whose weighted integral, together with the pairing of the line integrals
-with a transverse test vector field `φ`, is at most the total variation. -/
+measurable function $`G` whose weighted integral, together with the pairing of the line integrals
+with a transverse test vector field {lean}`φ`, is at most the total variation. -/
 private theorem exists_aemeasurable_totalVariationOn_line_le {u : E → ℝ} (hu : Integrable u)
     (e : E) (he : ‖e‖ = 1) (φ : 𝓓(⊤, (ℝ ∙ e)ᗮ)) (hφ : ∀ y, ‖φ y‖ ≤ 1) :
     ∃ G : (ℝ ∙ e)ᗮ → ℝ≥0∞, AEMeasurable G ∧
@@ -258,18 +269,20 @@ private theorem exists_aemeasurable_totalVariationOn_line_le {u : E → ℝ} (hu
             lintegral_mul_totalVariationOn_line_add_le_of_contDiff (hw1 _) (hw _).2 e he φ hφ)
       _ = totalVariationOn volume ⊤ u := (hTV.comp hσ.tendsto_atTop).liminf_eq
 
-/-- **The joint slicing inequality for functions of bounded variation.** Let `u` be integrable,
-`e` a unit vector and `φ` a test vector field on the orthogonal hyperplane `(ℝ ∙ e)ᗮ` with
-`‖φ‖ ≤ 1`. Then the variations `|D(u (y + · • e))|(ℝ)` of the restrictions of `u` to the lines
-parallel to `e`, weighted by `√(1 - ‖φ y‖²)`, together with the pairing of the line integrals
-`y ↦ ∫ u (y + t • e) dt` with `div φ`, are at most the total variation of `u`:
+/-- *The joint slicing inequality for functions of bounded variation.* Let {lean}`u` be integrable,
+{lean}`e` a unit vector and {lean}`φ` a test vector field on the orthogonal hyperplane
+{lean}`(ℝ ∙ e)ᗮ` with $`\|\varphi\| \le 1`. Then the variations
+$`|D(u (y + \cdot \cdot e))|(\mathbb{R})` of the restrictions of {lean}`u` to the lines parallel to
+{lean}`e`, weighted by $`\sqrt{1 - \|\varphi(y)\|^2}`, together with the pairing of the line
+integrals $`y \mapsto \int u(y + t \cdot e) \, dt` with $`\operatorname{div}(\varphi)`, are at most
+the total variation of {lean}`u`:
 
-`∫ √(1 - ‖φ‖²) |D(u (y + · • e))|(ℝ) dy + ∫ div φ (y) ∫ u (y + t • e) dt dy ≤ |Du|(E)`.
+$`\int \sqrt{1 - \|\varphi\|^2} \, |D(u(y + \cdot \, e))|(\mathbb{R}) \, dy + \int \operatorname{div} \varphi(y) \int u(y + t \cdot e) \, dt \, dy \le |Du|(E)`.
 
-For `φ = 0` this is `TauCeti.lintegral_totalVariationOn_line_le`, and dropping the first term
-gives `TauCeti.totalVariationOn_integral_line_le`. In general the first term controls the
-variation of `u` along `e` and the second the transverse variation of the line integrals, and the
-bound holds for both simultaneously. -/
+For $`\varphi = 0` this is {forward}`TauCeti.lintegral_totalVariationOn_line_le`, and dropping the
+first term gives {forward}`TauCeti.totalVariationOn_integral_line_le`. In general the first term
+controls the variation of {lean}`u` along {lean}`e` and the second the transverse variation of the
+line integrals, and the bound holds for both simultaneously. -/
 theorem lintegral_mul_totalVariationOn_line_add_ofReal_integral_le {u : E → ℝ}
     (hu : Integrable u) (e : E) (he : ‖e‖ = 1) (φ : 𝓓(⊤, (ℝ ∙ e)ᗮ)) (hφ : ∀ y, ‖φ y‖ ≤ 1) :
     (∫⁻ y : (ℝ ∙ e)ᗮ, ENNReal.ofReal √(1 - ‖φ y‖ ^ 2) *
@@ -279,19 +292,21 @@ theorem lintegral_mul_totalVariationOn_line_add_ofReal_integral_le {u : E → �
   obtain ⟨G, -, hG, hGint⟩ := exists_aemeasurable_totalVariationOn_line_le hu e he φ hφ
   exact (add_le_add (lintegral_mono_ae (hG.mono fun y hy => by gcongr)) le_rfl).trans hGint
 
-/-- **The slicing inequality for functions of bounded variation.** For an integrable function `u`
-and a unit vector `e`, the total variations of the restrictions `t ↦ u (y + t • e)` to the lines
-parallel to `e` integrate, over the orthogonal hyperplane, to at most the total variation of `u`:
-`∫_{(ℝ ∙ e)ᗮ} |D(u (y + · • e))|(ℝ) dy ≤ |Du|(E)`. -/
+/-- *The slicing inequality for functions of bounded variation.* For an integrable function
+{lean}`u` and a unit vector {lean}`e`, the total variations of the restrictions
+$`t \mapsto u (y + t \cdot e)` to the lines parallel to {lean}`e` integrate, over the orthogonal
+hyperplane, to at most the total variation of {lean}`u`:
+$`\int_{(\mathbb{R} \mathbin{\bullet} e)^{\perp}} |D(u(y + \cdot \, e))|(\mathbb{R}) \, dy \le |Du|(E)`.
+-/
 theorem lintegral_totalVariationOn_line_le {u : E → ℝ} (hu : Integrable u) (e : E)
     (he : ‖e‖ = 1) :
     ∫⁻ y : (ℝ ∙ e)ᗮ, totalVariationOn volume ⊤ (fun t : ℝ => u ((y : E) + t • e)) ≤
       totalVariationOn volume ⊤ u := by
   simpa using lintegral_mul_totalVariationOn_line_add_ofReal_integral_le hu e he 0 (by simp)
 
-/-- **Integrating along lines does not increase variation.** For an integrable function `u` and a
-unit vector `e`, the function `y ↦ ∫ u (y + t • e) dt` on the orthogonal hyperplane `(ℝ ∙ e)ᗮ` has
-total variation at most that of `u`. -/
+/-- *Integrating along lines does not increase variation.* For an integrable function {lean}`u` and
+a unit vector {lean}`e`, the function $`y \mapsto \int u(y + t \cdot e) \, dt` on the orthogonal
+hyperplane {lean}`(ℝ ∙ e)ᗮ` has total variation at most that of {lean}`u`. -/
 theorem totalVariationOn_integral_line_le {u : E → ℝ} (hu : Integrable u) (e : E)
     (he : ‖e‖ = 1) :
     totalVariationOn volume ⊤ (fun y : (ℝ ∙ e)ᗮ => ∫ t : ℝ, u ((y : E) + t • e)) ≤
@@ -300,7 +315,7 @@ theorem totalVariationOn_integral_line_le {u : E → ℝ} (hu : Integrable u) (e
     le_add_self.trans (lintegral_mul_totalVariationOn_line_add_ofReal_integral_le hu e he φ hφ)
 
 /-- If an integrable function has bounded variation, then its restrictions to almost all lines
-parallel to a unit vector `e` have bounded variation on the line. -/
+parallel to a unit vector {lean}`e` have bounded variation on the line. -/
 theorem ae_totalVariationOn_line_lt_top {u : E → ℝ} (hu : Integrable u)
     (hV : totalVariationOn volume ⊤ u ≠ ∞) (e : E) (he : ‖e‖ = 1) :
     ∀ᵐ y : (ℝ ∙ e)ᗮ, totalVariationOn volume ⊤ (fun t : ℝ => u ((y : E) + t • e)) < ∞ := by
@@ -332,9 +347,10 @@ theorem aemeasurable_perimeter_lineSection {s : Set E} (hs : NullMeasurableSet s
   simp_rw [perimeter_def, ← indicator_one_line]
   exact aemeasurable_totalVariationOn_line (integrable_indicator_one hs hfin) e he
 
-/-- **The slicing inequality for perimeter.** For a null-measurable set `s` of finite volume and
-a unit vector `e`, the perimeters in `ℝ` of the line sections `{t | y + t • e ∈ s}` integrate,
-over the orthogonal hyperplane, to at most the perimeter of `s`. -/
+/-- *The slicing inequality for perimeter.* For a null-measurable set {lean}`s` of finite volume and
+a unit vector {lean}`e`, the perimeters in $`\mathbb{R}` of the line sections
+$`\{t \mid y + t \cdot e \in s\}` integrate, over the orthogonal hyperplane, to at most the
+perimeter of {lean}`s`. -/
 theorem lintegral_perimeter_lineSection_le {s : Set E} (hs : NullMeasurableSet s)
     (hfin : volume s ≠ ∞) (e : E) (he : ‖e‖ = 1) :
     ∫⁻ y : (ℝ ∙ e)ᗮ, perimeter volume ⊤ {t : ℝ | (y : E) + t • e ∈ s} ≤
@@ -343,7 +359,7 @@ theorem lintegral_perimeter_lineSection_le {s : Set E} (hs : NullMeasurableSet s
   exact lintegral_totalVariationOn_line_le (integrable_indicator_one hs hfin) e he
 
 /-- Almost every line section of a set of finite volume and finite perimeter has finite
-perimeter in `ℝ`. -/
+perimeter in $`\mathbb{R}`. -/
 theorem ae_perimeter_lineSection_lt_top {s : Set E} (hs : NullMeasurableSet s)
     (hfin : volume s ≠ ∞) (hP : perimeter volume ⊤ s ≠ ∞) (e : E) (he : ‖e‖ = 1) :
     ∀ᵐ y : (ℝ ∙ e)ᗮ, perimeter volume ⊤ {t : ℝ | (y : E) + t • e ∈ s} < ∞ := by
@@ -351,15 +367,16 @@ theorem ae_perimeter_lineSection_lt_top {s : Set E} (hs : NullMeasurableSet s)
   simp_rw [perimeter_def, ← indicator_one_line]
   exact ae_totalVariationOn_line_lt_top (integrable_indicator_one hs hfin) hP e he
 
-/-- **The joint slicing inequality for perimeter.** Let `s` be a null-measurable set of finite
-volume, `e` a unit vector and `φ` a test vector field on the orthogonal hyperplane `(ℝ ∙ e)ᗮ` with
-`‖φ‖ ≤ 1`. The perimeters of the line sections `{t | y + t • e ∈ s}`, weighted by
-`√(1 - ‖φ y‖²)`, together with the pairing of their lengths with `div φ`, are at most the
-perimeter of `s`:
+/-- *The joint slicing inequality for perimeter.* Let {lean}`s` be a null-measurable set of finite
+volume, {lean}`e` a unit vector and {lean}`φ` a test vector field on the orthogonal hyperplane
+{lean}`(ℝ ∙ e)ᗮ` with $`\|\varphi\| \le 1`. The perimeters of the line sections
+$`\{t \mid y + t \cdot e \in s\}`, weighted by $`\sqrt{1 - \|\varphi(y)\|^2}`, together with the
+pairing of their lengths with $`\operatorname{div}(\varphi)`, are at most the perimeter of
+{lean}`s`:
 
-`∫ √(1 - ‖φ‖²) P({t | y + t • e ∈ s}) dy + ∫ div φ (y) |{t | y + t • e ∈ s}| dy ≤ P(s)`.
+$`\int \sqrt{1 - \|\varphi\|^2} \, P(\{t \mid y + t \cdot e \in s\}) \, dy + \int \operatorname{div} \varphi(y) \, |\{t \mid y + t \cdot e \in s\}| \, dy \le P(s)`.
 
-This bounds `P(s)` below jointly by the perimeters and by the variation of the lengths of the line
+This bounds $`P(s)` below jointly by the perimeters and by the variation of the lengths of the line
 sections, which is the slicing side of the comparison of perimeters under Steiner
 symmetrization. -/
 theorem lintegral_mul_perimeter_lineSection_add_ofReal_integral_le {s : Set E}
@@ -382,10 +399,10 @@ theorem lintegral_mul_perimeter_lineSection_add_ofReal_integral_le {s : Set E}
   rw [integral_congr_ae hv]
   exact h
 
-/-- **The lengths of the line sections of a set of finite perimeter have bounded variation.** For
-a null-measurable set `s` of finite volume and a unit vector `e`, the function
-`y ↦ |{t | y + t • e ∈ s}|` on the orthogonal hyperplane `(ℝ ∙ e)ᗮ` has total variation at most
-the perimeter of `s`. -/
+/-- *The lengths of the line sections of a set of finite perimeter have bounded variation.* For a
+null-measurable set {lean}`s` of finite volume and a unit vector {lean}`e`, the function
+{lean}`fun y : (ℝ ∙ e)ᗮ => volume.real {t : ℝ | (y : E) + t • e ∈ s}` on the orthogonal hyperplane
+{lean}`(ℝ ∙ e)ᗮ` has total variation at most the perimeter of {lean}`s`. -/
 theorem totalVariationOn_measureReal_lineSection_le {s : Set E} (hs : NullMeasurableSet s)
     (hfin : volume s ≠ ∞) (e : E) (he : ‖e‖ = 1) :
     totalVariationOn volume ⊤ (fun y : (ℝ ∙ e)ᗮ => volume.real {t : ℝ | (y : E) + t • e ∈ s}) ≤

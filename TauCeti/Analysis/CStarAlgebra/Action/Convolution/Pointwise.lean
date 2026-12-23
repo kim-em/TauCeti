@@ -13,31 +13,39 @@ import TauCeti.MeasureTheory.Function.Lp.LocallyCompact
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 
-/-!
-# Pointwise formulas for Bochner `L¹` twisted convolution
+set_option doc.verso true
 
-On a locally compact topological group `G` with a regular left-invariant Borel measure `μ`,
-`TauCeti.Analysis.CStarAlgebra.Action.Convolution.L1` identifies
-`Completion (ConvolutionAlgebra α μ)` isometrically with `Lp A 1 μ` via
-`ConvolutionAlgebra.completionEquivL1` and defines `CStarAction.convolutionL1` on `Lp A 1 μ`.
+/-!
+# Pointwise formulas for Bochner $`L^1` twisted convolution
+
+On a locally compact topological group $`G` with a regular left-invariant Borel measure $`\mu`,
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Convolution.L1` identifies the
+completion ({name}`UniformSpace.Completion`) of {name}`TauCeti.CStarAction.ConvolutionAlgebra`
+for $`\alpha` and $`\mu` isometrically with $`L^1(G, \mu; A)` via
+{name}`TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1` and defines
+{name (full := TauCeti.CStarAction.convolutionL1)}`CStarAction.convolutionL1` on
+$`L^1(G, \mu; A)`.
 
 This file derives pointwise almost-everywhere formulas for arbitrary Bochner-integrable functions
-`f, g : G → A` by expanding `L¹` classes into absolutely norm-summable series of compactly
-supported continuous functions (`CompactlySupportedContinuousMap.exists_hasSum_toLp`), without
-assuming second countability of `G` or σ-finiteness of `μ`. It proves that the twisted convolution
-integrand `r ↦ f r * α r (g (r⁻¹ * s))` is Bochner-integrable for almost every `s` and integrates
-to `CStarAction.convolutionL1`.
+$`f, g \colon G \to A` by expanding $`L^1` classes into absolutely norm-summable series of compactly
+supported continuous functions ({name}`CompactlySupportedContinuousMap.exists_hasSum_toLp`),
+without assuming second countability of $`G` or σ-finiteness of $`\mu`. It proves that the twisted
+convolution integrand $`r \mapsto f(r)\,\alpha_r(g(r^{-1} s))` is Bochner-integrable for almost
+every $`s` and integrates to
+{name (full := TauCeti.CStarAction.convolutionL1)}`CStarAction.convolutionL1`.
 
 ## Main results
 
-* `TauCeti.CStarAction.ae_integrable_convolution_integrand`,
-  `TauCeti.CStarAction.convolutionL1_toL1_ae_eq`, `TauCeti.CStarAction.coeFn_convolutionL1`:
-  almost-everywhere integrability and pointwise Bochner integral formula for `convolutionL1`.
+* {forward}`TauCeti.CStarAction.ae_integrable_convolution_integrand`,
+  {forward}`TauCeti.CStarAction.convolutionL1_toL1_ae_eq`,
+  {forward}`TauCeti.CStarAction.coeFn_convolutionL1`: almost-everywhere integrability and
+  pointwise Bochner integral formula for
+  {name (full := TauCeti.CStarAction.convolutionL1)}`convolutionL1`.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §§2.5, 3.2.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §§2.5, 3.2.
 -/
 
 public section
@@ -200,24 +208,26 @@ private theorem ae_integrable_and_convolutionL1_toL1_ae_eq {f g : G → A} (hf :
     simp_rw [hh_eq, integral_congr_ae hae_tsum] at hint_sum
     exact hsuv.unique hint_sum
 
-/-- **Almost-everywhere integrability of the twisted convolution integrand**: for any
-Bochner-integrable `f, g : G → A` on a locally compact group with a regular left-invariant measure,
-`r ↦ f r * α r (g (r⁻¹ * s))` is Bochner-integrable for almost every `s : G`. -/
+/-- *Almost-everywhere integrability of the twisted convolution integrand*: for any
+Bochner-integrable $`f, g : G \to A` on a locally compact group with a regular left-invariant
+measure, $`r \mapsto f(r) \cdot \alpha(r)(g(r^{-1} s))` is Bochner-integrable for almost every
+$`s : G`. -/
 theorem ae_integrable_convolution_integrand {f g : G → A} (hf : Integrable f μ)
     (hg : Integrable g μ) :
     ∀ᵐ s ∂μ, Integrable (fun r => f r * α r (g (r⁻¹ * s))) μ :=
   (α.ae_integrable_and_convolutionL1_toL1_ae_eq hf hg).mono fun _ hs => hs.1
 
-/-- **Pointwise formula for twisted `L¹` convolution**: for any Bochner-integrable `f, g : G → A`
-on a locally compact group with a regular left-invariant measure, `convolutionL1` of their classes
-is represented almost everywhere by `s ↦ ∫ r, f r * α r (g (r⁻¹ * s)) dμ`. -/
+/-- *Pointwise formula for twisted $`L^1` convolution*: for any Bochner-integrable $`f, g : G \to A`
+on a locally compact group with a regular left-invariant measure, {name}`convolutionL1` of their
+classes is represented almost everywhere by
+$`s \mapsto \int f(r) \cdot \alpha(r)(g(r^{-1} s)) \, d\mu(r)`. -/
 theorem convolutionL1_toL1_ae_eq {f g : G → A} (hf : Integrable f μ) (hg : Integrable g μ) :
     α.convolutionL1 μ (hf.toL1 f) (hg.toL1 g) =ᵐ[μ] fun s => ∫ r, f r * α r (g (r⁻¹ * s)) ∂μ :=
   (α.ae_integrable_and_convolutionL1_toL1_ae_eq hf hg).mono fun _ hs => hs.2
 
-/-- For arbitrary `u, v ∈ Lp A 1 μ` on a locally compact group with a regular left-invariant
-measure, `convolutionL1` is represented almost everywhere by
-`s ↦ ∫ r, u r * α r (v (r⁻¹ * s)) dμ`. -/
+/-- For arbitrary {lean}`u` and {lean}`v` in {lean}`Lp A 1 μ` on a locally compact group with a
+regular left-invariant measure, {name}`convolutionL1` is represented almost everywhere by
+$`s \mapsto \int u(r) \cdot \alpha(r)(v(r^{-1} s)) \, d\mu(r)`. -/
 theorem coeFn_convolutionL1 (u v : Lp A 1 μ) :
     α.convolutionL1 μ u v =ᵐ[μ] fun s => ∫ r, u r * α r (v (r⁻¹ * s)) ∂μ := by
   simpa only [Integrable.toL1_coeFn] using

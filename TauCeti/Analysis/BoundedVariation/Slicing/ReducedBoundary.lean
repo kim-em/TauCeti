@@ -16,61 +16,70 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Geometry.MeasureTheory.Rectifiable.AreaFormula
 import TauCeti.MeasureTheory.Function.Coarea.LineSection
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lines parallel to a direction meet the reduced boundary transversally
 
-Let `E` be a real inner product space of dimension `n ≥ 2`, `Ω ⊆ E` open, and `s` a set of finite
-perimeter in `Ω`, with reduced boundary `∂*s` (`TauCeti.reducedBoundary volume Ω s`) and
-measure-theoretic outer normal `ν_s` (`TauCeti.outerNormal volume Ω s`). Fix a unit vector `e`.
-Every point of `E` is `y + t • e` for a unique `y ∈ (ℝ ∙ e)ᗮ` and `t : ℝ`, and the line through
-`y` meets `∂*s` in the points with parameters in the line section
-`{t | y + t • e ∈ ∂*s}`.
+Let $`E` be a real inner product space of dimension $`n \ge 2`, $`\Omega \subseteq E` open, and $`s`
+a set of finite perimeter in $`\Omega`, with reduced boundary $`\partial\cdot s`
+({name}`TauCeti.reducedBoundary` applied to volume, Ω and s) and measure-theoretic outer normal
+$`\nu_s` ({name}`TauCeti.outerNormal` applied to volume, Ω and s). Fix a unit vector $`e`.
+Every point of $`E` is $`y + t \cdot e` for a unique $`y \in (\mathbb{R} \cdot e)^{\perp}` and
+$`t : \mathbb{R}`, and the line through $`y` meets $`\partial\cdot s` in the points with parameters
+in the line section $`\{t \mid y + t \cdot e \in \partial\cdot s\}`.
 
-This file proves the area formula for the projection of `∂*s` onto the hyperplane `(ℝ ∙ e)ᗮ`:
+This file proves the area formula for the projection of $`\partial\cdot s` onto the hyperplane
+$`(\mathbb{R} \cdot e)^{\perp}`:
 
-`∫_{∂*s} |⟪ν_s, e⟫| w dHⁿ⁻¹ = ∫_{(ℝ ∙ e)ᗮ} ∑_{t : y + t • e ∈ ∂*s} w (y + t • e) dy`
+$`\int_{\partial\cdot s} |\langle \nu_s, e\rangle| \, w \, dH^{n-1} = \int_{(\mathbb{R} \cdot e)^{\perp}} \sum_{t : y + t \cdot e \in \partial\cdot s} w(y + t \cdot e) \, dy`
 
-for every a.e. measurable weight `w ≥ 0`
-(`TauCeti.setLIntegral_abs_inner_outerNormal_mul_eq_lintegral_tsum`), and draws its consequences
-for almost every line:
+for every a.e. measurable weight $`w \ge 0`
+({forward}`TauCeti.setLIntegral_abs_inner_outerNormal_mul_eq_lintegral_tsum`), and draws its
+consequences for almost every line:
 
-* the number of points in which the line through `y` meets `∂*s` integrates to
-  `∫_{∂*s} |⟪ν_s, e⟫| dHⁿ⁻¹ ≤ P(s; Ω)`
-  (`TauCeti.setLIntegral_abs_inner_outerNormal_eq_lintegral_encard`,
-  `TauCeti.lintegral_encard_lineSection_reducedBoundary_le_perimeter`); that almost every line
-  meets `∂*s` in finitely many points already follows from `Hⁿ⁻¹(∂*s) ≤ P(s; Ω)`
-  (`TauCeti.euclideanHausdorffMeasure_reducedBoundary_le_perimeter`) and
-  `TauCeti.ae_finite_lineSection_of_euclideanHausdorffMeasure`;
-* for almost every `y` the line meets `∂*s` only transversally, `⟪ν_s (y + t • e), e⟫ ≠ 0` at each
-  point of intersection (`TauCeti.ae_inner_outerNormal_add_smul_ne_zero`), although the part of
-  `∂*s` where `ν_s` is orthogonal to `e` may have positive `Hⁿ⁻¹`-measure;
-* over a Borel set `G` of the hyperplane, the reciprocal cosines `|⟪ν_s, e⟫|⁻¹` summed over the
-  intersection points integrate to the `Hⁿ⁻¹`-measure of the transversal part of `∂*s` above `G`
-  (`TauCeti.setLIntegral_tsum_inv_abs_inner_outerNormal_eq`).
+* the number of points in which the line through $`y` meets $`\partial\cdot s` integrates to
+  $`\int_{\partial\cdot s} |\langle \nu_s, e\rangle| \, dH^{n-1} \le P(s; \Omega)`
+  ({forward}`TauCeti.setLIntegral_abs_inner_outerNormal_eq_lintegral_encard`,
+  {forward}`TauCeti.lintegral_encard_lineSection_reducedBoundary_le_perimeter`); that almost every
+  line meets $`\partial\cdot s` in finitely many points already follows from
+  $`H^{n-1}(\partial\cdot s) \le P(s; \Omega)`
+  ({name}`TauCeti.euclideanHausdorffMeasure_reducedBoundary_le_perimeter`) and
+  {name}`TauCeti.ae_finite_lineSection_of_euclideanHausdorffMeasure`;
+* for almost every $`y` the line meets $`\partial\cdot s` only transversally,
+  $`\langle \nu_s(y + t \cdot e), e\rangle \ne 0` at each point of intersection
+  ({forward}`TauCeti.ae_inner_outerNormal_add_smul_ne_zero`), although the part of
+  $`\partial\cdot s` where $`\nu_s` is orthogonal to $`e` may have positive $`H^{n-1}`-measure;
+* over a Borel set $`G` of the hyperplane, the reciprocal cosines $`|\langle \nu_s, e\rangle|^{-1}`
+  summed over the intersection points integrate to the $`H^{n-1}`-measure of the transversal part of
+  $`\partial\cdot s` above $`G` ({forward}`TauCeti.setLIntegral_tsum_inv_abs_inner_outerNormal_eq`).
 
 These are the transversality and counting statements of the slicing theorem for sets of finite
-perimeter. The reduced boundary depends only on the a.e. class of `s` in `Ω`
-(`TauCeti.reducedBoundary_congr_ae`), so all of them pass unchanged to a.e. equal sets.
+perimeter. The reduced boundary depends only on the a.e. class of $`s` in $`\Omega`
+({name}`TauCeti.reducedBoundary_congr_ae`), so all of them pass unchanged to a.e. equal sets.
 
 The proof applies the tangential area formula on countably rectifiable sets
-(`LocallyLipschitzOn.lintegral_tangentialJacobian_mul_eq_lintegral_tsum`) to the orthogonal
-projection onto `(ℝ ∙ e)ᗮ`. De Giorgi's theorem makes `∂*s` countably `(n - 1)`-rectifiable
-(`TauCeti.countablyRectifiable_reducedBoundary`) with approximate tangent plane `(ℝ ∙ ν_s)ᗮ`
-(`TauCeti.isApproximateTangentPlane_reducedBoundary`), so the tangential Jacobian of the
-projection is the Jacobian of the projection between the hyperplanes `(ℝ ∙ ν_s)ᗮ` and
-`(ℝ ∙ e)ᗮ`, which is `|⟪ν_s, e⟫|` (`LinearMap.normDet_domRestrict_orthogonalProjectionOnto`). The
-fibre of the projection over `y` is the line through `y` parallel to `e`, and on the hyperplane
-`(ℝ ∙ e)ᗮ` the `(n - 1)`-dimensional Hausdorff measure is its volume.
+({name}`LocallyLipschitzOn.lintegral_tangentialJacobian_mul_eq_lintegral_tsum`) to the orthogonal
+projection onto $`(\mathbb{R} \cdot e)^{\perp}`. De Giorgi's theorem makes $`\partial\cdot s`
+countably $`(n - 1)`-rectifiable ({name}`TauCeti.countablyRectifiable_reducedBoundary`) with
+approximate tangent plane $`(\mathbb{R} \cdot \nu_s)^{\perp}`
+({name}`TauCeti.isApproximateTangentPlane_reducedBoundary`), so the tangential Jacobian of the
+projection is the Jacobian of the projection between the hyperplanes
+$`(\mathbb{R} \cdot \nu_s)^{\perp}` and $`(\mathbb{R} \cdot e)^{\perp}`, which is
+$`|\langle \nu_s, e\rangle|` ({name}`LinearMap.normDet_domRestrict_orthogonalProjectionOnto`). The
+fibre of the projection over $`y` is the line through $`y` parallel to $`e`, and on the hyperplane
+$`(\mathbb{R} \cdot e)^{\perp}` the $`(n - 1)`-dimensional Hausdorff measure is its volume.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, §18.3 (slicing sets of finite perimeter by lines).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Oxford University Press, 2000, §3.11 and Theorem 2.93 (area formula on rectifiable
   sets).
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, 3.2.20 and 4.5.9.
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, 3.2.20 and 4.5.9.
 -/
 
 public section
@@ -83,16 +92,16 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {s : Set E}
 
-/-- A set of finite perimeter has reduced boundary of finite `Hⁿ⁻¹`-measure. -/
+/-- A set of finite perimeter has reduced boundary of finite $`H^{n-1}`-measure. -/
 private theorem isFiniteMeasure_restrict_reducedBoundary (hP : perimeter volume Ω s ≠ ∞) :
     IsFiniteMeasure (μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s)) :=
   isFiniteMeasure_restrict.2
     (ne_top_of_le_ne_top hP euclideanHausdorffMeasure_reducedBoundary_le_perimeter)
 
-/-- **The tangential Jacobian of the projection onto a hyperplane along the reduced boundary.** In
-dimension `n ≥ 2`, at `Hⁿ⁻¹`-almost every point `x` of the reduced boundary of a set of finite
-perimeter, the orthogonal projection onto `(ℝ ∙ e)ᗮ` has tangential Jacobian `|⟪ν_s x, e⟫|` along
-`∂*s`. -/
+/-- *The tangential Jacobian of the projection onto a hyperplane along the reduced boundary.* In
+dimension $`n \ge 2`, at $`H^{n-1}`-almost every point $`x` of the reduced boundary of a set of
+finite perimeter, the orthogonal projection onto {lean}`(ℝ ∙ e)ᗮ` has tangential Jacobian
+$`|\langle \nu_s(x), e\rangle|` along $`\partial\cdot s`. -/
 theorem ae_tangentialJacobian_orthogonalProjectionOnto_reducedBoundary
     (hn : 2 ≤ finrank ℝ E) (hP : perimeter volume Ω s ≠ ∞) {e : E} (he : ‖e‖ = 1) :
     ∀ᵐ x ∂μHE[finrank ℝ E - 1], x ∈ reducedBoundary volume Ω s →
@@ -107,9 +116,9 @@ theorem ae_tangentialJacobian_orthogonalProjectionOnto_reducedBoundary
       (hu hx), hT.approximateTangentPlane_eq fun Q hQ => (hu hx).unique hQ hT,
     LinearMap.normDet_domRestrict_orthogonalProjectionOnto (norm_outerNormal hx) he]
 
-/-- The tangential area formula for the projection onto `(ℝ ∙ e)ᗮ` along `∂*s`, with the fibres
-written as line sections and the target measure as volume, together with the measurability of its
-right side. -/
+/-- The tangential area formula for the projection onto {lean}`(ℝ ∙ e)ᗮ` along $`\partial\cdot s`,
+with the fibres written as line sections and the target measure as volume, together with the
+measurability of its right side. -/
 private theorem aemeasurable_tsum_and_setLIntegral_eq_lintegral_tsum
     (hP : perimeter volume Ω s ≠ ∞) {e : E} (he : e ≠ 0) {w : E → ℝ≥0∞}
     (hw : AEMeasurable w (μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s))) :
@@ -136,8 +145,9 @@ private theorem aemeasurable_tsum_and_setLIntegral_eq_lintegral_tsum
   simp_rw [tsum_inter_preimage_orthogonalProjectionOnto_singleton he _ w] at hm heq
   exact ⟨hm, heq⟩
 
-/-- The line sums of an a.e. measurable weight over the points where the lines parallel to `e`
-meet the reduced boundary form an a.e. measurable function on `(ℝ ∙ e)ᗮ`, for any nonzero `e`. -/
+/-- The line sums of an a.e. measurable weight over the points where the lines parallel to {lean}`e`
+meet the reduced boundary form an a.e. measurable function on {lean}`(ℝ ∙ e)ᗮ`, for any nonzero
+{lean}`e`. -/
 theorem aemeasurable_tsum_lineSection_reducedBoundary (hP : perimeter volume Ω s ≠ ∞)
     {e : E} (he : e ≠ 0) {w : E → ℝ≥0∞}
     (hw : AEMeasurable w (μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s))) :
@@ -146,11 +156,12 @@ theorem aemeasurable_tsum_lineSection_reducedBoundary (hP : perimeter volume Ω 
       volume :=
   (aemeasurable_tsum_and_setLIntegral_eq_lintegral_tsum hP he hw).1
 
-/-- **The area formula for the projection of the reduced boundary onto a hyperplane.** In
-dimension `n ≥ 2`, for a set `s` of finite perimeter in `Ω`, a unit vector `e` and an a.e.
-measurable weight `w ≥ 0` on `∂*s`,
+/-- *The area formula for the projection of the reduced boundary onto a hyperplane.* In dimension
+$`n \ge 2`, for a set {lean}`s` of finite perimeter in {lean}`Ω`, a unit vector {lean}`e` and an
+a.e. measurable weight $`w \ge 0` on $`\partial\cdot s`,
 
-`∫_{∂*s} |⟪ν_s, e⟫| w dHⁿ⁻¹ = ∫_{(ℝ ∙ e)ᗮ} ∑_{t : y + t • e ∈ ∂*s} w (y + t • e) dy`. -/
+$`\int_{\partial\cdot s} |\langle \nu_s, e\rangle| \, w \, dH^{n-1} = \int_{(\mathbb{R} \cdot e)^{\perp}} \sum_{t : y + t \cdot e \in \partial\cdot s} w(y + t \cdot e) \, dy`.
+-/
 theorem setLIntegral_abs_inner_outerNormal_mul_eq_lintegral_tsum (hn : 2 ≤ finrank ℝ E)
     (hP : perimeter volume Ω s ≠ ∞) {e : E} (he : ‖e‖ = 1) {w : E → ℝ≥0∞}
     (hw : AEMeasurable w (μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s))) :
@@ -165,10 +176,10 @@ theorem setLIntegral_abs_inner_outerNormal_mul_eq_lintegral_tsum (hn : 2 ≤ fin
     with x hx hxs
   rw [hx hxs]
 
-/-- **Counting the intersections of lines with the reduced boundary.** In dimension `n ≥ 2`, for a
-set `s` of finite perimeter in `Ω` and a unit vector `e`, the number of points in which the line
-through `y` parallel to `e` meets `∂*s` integrates over `(ℝ ∙ e)ᗮ` to
-`∫_{∂*s} |⟪ν_s, e⟫| dHⁿ⁻¹`. -/
+/-- *Counting the intersections of lines with the reduced boundary.* In dimension $`n \ge 2`, for a
+set {lean}`s` of finite perimeter in {lean}`Ω` and a unit vector {lean}`e`, the number of points in
+which the line through $`y` parallel to {lean}`e` meets $`\partial\cdot s` integrates over
+{lean}`(ℝ ∙ e)ᗮ` to $`\int_{\partial\cdot s} |\langle \nu_s, e\rangle| \, dH^{n-1}`. -/
 theorem setLIntegral_abs_inner_outerNormal_eq_lintegral_encard (hn : 2 ≤ finrank ℝ E)
     (hP : perimeter volume Ω s ≠ ∞) {e : E} (he : ‖e‖ = 1) :
     ∫⁻ x in reducedBoundary volume Ω s,
@@ -177,9 +188,9 @@ theorem setLIntegral_abs_inner_outerNormal_eq_lintegral_encard (hn : 2 ≤ finra
   simpa only [Pi.one_apply, mul_one, ENNReal.tsum_set_one] using
     setLIntegral_abs_inner_outerNormal_mul_eq_lintegral_tsum hn hP he (w := 1) aemeasurable_const
 
-/-- In dimension `n ≥ 2`, the number of points in which the lines parallel to a unit vector `e`
-meet the reduced boundary of a set `s` integrates over `(ℝ ∙ e)ᗮ` to at most the perimeter of `s`
-in `Ω`. -/
+/-- In dimension $`n \ge 2`, the number of points in which the lines parallel to a unit vector
+{lean}`e` meet the reduced boundary of a set {lean}`s` integrates over {lean}`(ℝ ∙ e)ᗮ` to at most
+the perimeter of {lean}`s` in {lean}`Ω`. -/
 theorem lintegral_encard_lineSection_reducedBoundary_le_perimeter (hn : 2 ≤ finrank ℝ E)
     (hP : perimeter volume Ω s ≠ ∞) {e : E} (he : ‖e‖ = 1) :
     ∫⁻ y : (ℝ ∙ e)ᗮ, {t : ℝ | (y : E) + t • e ∈ reducedBoundary volume Ω s}.encard ≤
@@ -190,10 +201,10 @@ theorem lintegral_encard_lineSection_reducedBoundary_le_perimeter (hn : 2 ≤ fi
   refine ENNReal.ofReal_le_one.2 ((abs_real_inner_le_norm _ _).trans ?_)
   rw [norm_outerNormal hx, he, one_mul]
 
-/-- **Almost every line meets the reduced boundary transversally.** In dimension `n ≥ 2`, for a
-set `s` of finite perimeter in `Ω` and a unit vector `e`, for almost every `y ∈ (ℝ ∙ e)ᗮ` the outer
-normal is not orthogonal to `e` at any point in which the line through `y` parallel to `e` meets
-`∂*s`. -/
+/-- *Almost every line meets the reduced boundary transversally.* In dimension $`n \ge 2`, for a set
+{lean}`s` of finite perimeter in {lean}`Ω` and a unit vector {lean}`e`, for almost every
+$`y \in (\mathbb{R} \cdot e)^{\perp}` the outer normal is not orthogonal to {lean}`e` at any point
+in which the line through $`y` parallel to {lean}`e` meets $`\partial\cdot s`. -/
 theorem ae_inner_outerNormal_add_smul_ne_zero (hn : 2 ≤ finrank ℝ E)
     (hP : perimeter volume Ω s ≠ ∞) {e : E} (he : ‖e‖ = 1) :
     ∀ᵐ y : (ℝ ∙ e)ᗮ, ∀ t : ℝ, (y : E) + t • e ∈ reducedBoundary volume Ω s →
@@ -214,11 +225,12 @@ theorem ae_inner_outerNormal_add_smul_ne_zero (hn : 2 ≤ finrank ℝ E)
   filter_upwards [h0] with y hy t ht
   simpa [Z] using tsum_eq_zero_iff.1 hy ⟨t, ht⟩
 
-/-- **Reciprocal cosines integrate to the transversal area.** In dimension `n ≥ 2`, for a set `s`
-of finite perimeter in `Ω`, a unit vector `e` and a measurable set `G ⊆ (ℝ ∙ e)ᗮ`, summing
-`|⟪ν_s, e⟫|⁻¹` over the points in which the line through `y` parallel to `e` meets `∂*s` and
-integrating over `y ∈ G` gives the `Hⁿ⁻¹`-measure of the part of `∂*s` above `G` at which `ν_s` is
-not orthogonal to `e`. -/
+/-- *Reciprocal cosines integrate to the transversal area.* In dimension $`n \ge 2`, for a set
+{lean}`s` of finite perimeter in {lean}`Ω`, a unit vector {lean}`e` and a measurable set
+$`G \subseteq (\mathbb{R} \cdot e)^{\perp}`, summing $`|\langle \nu_s, e\rangle|^{-1}` over the
+points in which the line through $`y` parallel to {lean}`e` meets $`\partial\cdot s` and integrating
+over $`y \in G` gives the $`H^{n-1}`-measure of the part of $`\partial\cdot s` above {lean}`G` at
+which $`\nu_s` is not orthogonal to {lean}`e`. -/
 theorem setLIntegral_tsum_inv_abs_inner_outerNormal_eq (hn : 2 ≤ finrank ℝ E)
     (hP : perimeter volume Ω s ≠ ∞) {e : E} (he : ‖e‖ = 1) {G : Set (ℝ ∙ e)ᗮ}
     (hG : MeasurableSet G) :

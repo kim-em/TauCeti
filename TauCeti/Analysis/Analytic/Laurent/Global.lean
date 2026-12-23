@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.Laurent.Exponent
 public import TauCeti.Analysis.Complex.RemovableSingularity
 
+set_option doc.verso true
+
 /-!
 # Global Laurent unit forms
 

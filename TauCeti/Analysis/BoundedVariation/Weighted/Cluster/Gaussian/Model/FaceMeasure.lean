@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.Interface
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed faces of canonical Gaussian model cells have positive area
 
-On the tangent space `simplexTangent (Fin q)` of the probability simplex, of dimension `q - 1`,
-the closed face `x + Σ^m_ij` (`TauCeti.modelInterface`) of two distinct labels `i ≠ j` contains a
-relatively open piece of the hyperplane `{z | (z - x)_i = (z - x)_j}` through its apex: the points
-of the hyperplane at which no third coordinate of `z - x` reaches the common value of the
-coordinates `i` and `j`. That hyperplane is the orthogonal complement of the normal
-`e_j - e_i` (`TauCeti.modelCellNormal`), of dimension `q - 2`, and the codimension-one Euclidean
-Hausdorff measure `H^{q−2}` restricts on it to its Lebesgue measure. Hence every closed face has
-positive `H^{q−2}`-measure (`TauCeti.euclideanHausdorffMeasure_vadd_modelInterface_pos`). This is
-the measure-theoretic input for the positivity of the model interface areas
-`A^m_ij(x) = ∫_{x + Σ^m_ij} e^{−W} dH^{q−2}` of the canonical Gaussian model cluster
-(`TauCeti.modelInterfaceArea_pos`, in the file of the areas).
+On the tangent space {forward_lean (ns := TauCeti)}`simplexTangent (Fin q)` of the probability
+simplex, of dimension $`q - 1`, the closed face $`x + \Sigma^m_{ij}`
+({name}`TauCeti.modelInterface`) of two distinct labels $`i \ne j` contains a relatively open piece
+of the hyperplane $`\{z \mid (z - x)_i = (z - x)_j\}` through its apex: the points of the hyperplane
+at which no third coordinate of $`z - x` reaches the common value of the coordinates $`i` and $`j`.
+That hyperplane is the orthogonal complement of the normal $`e_j - e_i`
+({name}`TauCeti.modelCellNormal`), of dimension $`q - 2`, and the codimension-one Euclidean
+Hausdorff measure $`H^{q-2}` restricts on it to its Lebesgue measure. Hence every closed face has
+positive $`H^{q-2}`-measure ({forward}`TauCeti.euclideanHausdorffMeasure_vadd_modelInterface_pos`).
+This is the measure-theoretic input for the positivity of the model interface areas
+$`A^m_{ij}(x) = \int_{x + \Sigma^m_{ij}} e^{-W} \, dH^{q-2}` of the canonical Gaussian model cluster
+({name (scope := "TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.Area")}`TauCeti.modelInterfaceArea_pos`,
+in the file of the areas).
 
-The piece used is `{z | (z - x)_i = (z - x)_j > (z - x)_k for all k ≠ i, j}`, open in the
-hyperplane and nonempty: it contains the translate by `x` of the simple-tie point of the face
-given by `TauCeti.exists_simpleTie_modelInterface`.
+The piece used is $`\{z \mid (z - x)_i = (z - x)_j > (z - x)_k \text{ for all } k \ne i, j\}`, open
+in the hyperplane and nonempty: it contains the translate by $`x` of the simple-tie point of the
+face given by {name}`TauCeti.exists_simpleTie_modelInterface`.
 
 ## Main statements
 
-* `TauCeti.euclideanHausdorffMeasure_vadd_modelInterface_pos`: for distinct labels the translated
-  closed face has positive `H^{q−2}`-measure.
+* {forward}`TauCeti.euclideanHausdorffMeasure_vadd_modelInterface_pos`: for distinct labels the
+  translated closed face has positive $`H^{q-2}`-measure.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*,
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_,
   Ann. of Math. (2022), §2.1.
 -/
 
@@ -47,10 +52,10 @@ open scoped ENNReal Pointwise RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **Closed faces have positive area.** For distinct labels `i ≠ j`, the translated closed face
-`x + Σ^m_ij` of the canonical model cells has positive codimension-one Euclidean Hausdorff
-measure `H^{q−2}`: it contains a relatively open piece of a hyperplane of the `(q - 1)`-dimensional
-tangent space. -/
+/-- *Closed faces have positive area.* For distinct labels $`i \ne j`, the translated closed face
+$`x + \Sigma^m_{ij}` of the canonical model cells has positive codimension-one Euclidean Hausdorff
+measure $`H^{q-2}`: it contains a relatively open piece of a hyperplane of the
+$`(q - 1)`-dimensional tangent space. -/
 theorem euclideanHausdorffMeasure_vadd_modelInterface_pos {q : ℕ} (x : simplexTangent (Fin q))
     {i j : Fin q} (hij : i ≠ j) : 0 < μHE[q - 2] (x +ᵥ modelInterface q i j) := by
   classical

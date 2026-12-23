@@ -14,24 +14,31 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Analytic.Constructions
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity of iterated slice derivatives
 
-Mathlib proves that the `n`-fold iterate `deriv^[n] f` of an analytic function `f : 𝕜 → F` into a
-complete normed space is analytic (`AnalyticAt.iterated_deriv`). This file proves the parametric
-two-variable versions: if `f : E × 𝕜 → F` is jointly analytic at `p`, then
-`(q : E × 𝕜) ↦ iteratedDeriv n (fun y ↦ f (q.1, y)) q.2` is jointly analytic at `p`
-(`AnalyticAt.iteratedDeriv_snd`), its vertical Taylor coefficient
-`x ↦ iteratedDeriv n (fun y ↦ f (x, y)) p.2` is analytic at `p.1`
-(`AnalyticAt.curry_left_iteratedDeriv_snd`), and the first partial derivatives in the second and
-first scalar variables are jointly analytic at `p` (`AnalyticAt.deriv_snd`, `AnalyticAt.deriv_fst`).
+Mathlib proves that the $`n`-fold iterate $`\operatorname{deriv}^{[n]} f` of an analytic function
+$`f : \mathbb{k} \to F` into a complete normed space is analytic
+({name}`AnalyticAt.iterated_deriv`). This file proves the parametric two-variable versions: if
+$`f : E \times \mathbb{k} \to F` is jointly analytic at $`p`, then
+$`q \mapsto \operatorname{iteratedDeriv}(n, (y \mapsto f(q_1, y)), q_2)` (for
+$`q : E \times \mathbb{k}`) is jointly analytic at $`p` ({forward}`AnalyticAt.iteratedDeriv_snd`),
+its vertical Taylor coefficient
+$`x \mapsto \operatorname{iteratedDeriv}(n, (y \mapsto f(x, y)), p_2)` is analytic at $`p_1`
+({forward}`AnalyticAt.curry_left_iteratedDeriv_snd`), and the first partial derivatives in the
+second and first scalar variables are jointly analytic at $`p` ({forward}`AnalyticAt.deriv_snd`,
+{forward}`AnalyticAt.deriv_fst`).
 
-For `TauCeti.iteratedDerivInr k f` (defined in `TauCeti.Analysis.Calculus.IteratedDeriv.Basic` as
-the `k`-th iterated derivative in the `Sum.inr` coordinate of `σ ⊕ τ → 𝕜` with `τ` unique), this
-file proves that it preserves analyticity (`AnalyticAt.iteratedDerivInr`,
-`AnalyticOnNhd.iteratedDerivInr`) and characterizes the analytic order of vertical slices
-(`AnalyticAt.analyticOrderAt_sumElim_eq_nat_iff`).
+For {name}`TauCeti.iteratedDerivInr` applied to $`k` and $`f` (defined in
+{module}`TauCeti.Analysis.Calculus.IteratedDeriv.Basic` as the $`k`-th iterated derivative in the
+{name}`Sum.inr` coordinate of $`\sigma \oplus \tau \to \mathbb{k}` with $`\tau` unique), this file
+proves that it preserves analyticity ({forward}`AnalyticAt.iteratedDerivInr`,
+{forward}`AnalyticOnNhd.iteratedDerivInr`) and characterizes the analytic order of vertical slices
+({forward}`AnalyticAt.analyticOrderAt_sumElim_eq_nat_iff`).
 -/
 
 public section
@@ -44,9 +51,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- If `f : E × 𝕜 → F` is jointly analytic at `p` and `F` is complete, then the `n`-th iterated
-derivative in the second variable `(q : E × 𝕜) ↦ iteratedDeriv n (fun y ↦ f (q.1, y)) q.2` is
-jointly analytic at `p`. -/
+/-- If $`f : E \times \mathbb{k} \to F` is jointly analytic at {lean}`p` and {lean}`F` is complete,
+then the {lean}`n`-th iterated derivative in the second variable
+$`q \mapsto \operatorname{iteratedDeriv}(n, (y \mapsto f(q_1, y)), q_2)` (for
+$`q : E \times \mathbb{k}`) is jointly analytic at {lean}`p`. -/
 theorem iteratedDeriv_snd {f : E × 𝕜 → F} {p : E × 𝕜} (hf : AnalyticAt 𝕜 f p) :
     ∀ n : ℕ, AnalyticAt 𝕜 (fun q : E × 𝕜 ↦ iteratedDeriv n (fun y ↦ f (q.1, y)) q.2) p
   | 0 => by simpa only [iteratedDeriv_zero] using hf
@@ -68,22 +76,23 @@ theorem iteratedDeriv_snd {f : E × 𝕜 → F} {p : E × 𝕜} (hf : AnalyticAt
     rw [iteratedDeriv_succ']
     exact hderiv_eq.iteratedDeriv_eq n
 
-/-- If `f : E × 𝕜 → F` is jointly analytic at `p` and `F` is complete, then
-`x ↦ iteratedDeriv n (fun y ↦ f (x, y)) p.2` is analytic at `p.1`. -/
+/-- If $`f : E \times \mathbb{k} \to F` is jointly analytic at {lean}`p` and {lean}`F` is complete,
+then $`x \mapsto \operatorname{iteratedDeriv}(n, (y \mapsto f(x, y)), p_2)` is analytic at
+{lean}`p.1`. -/
 theorem curry_left_iteratedDeriv_snd {f : E × 𝕜 → F} {p : E × 𝕜} (hf : AnalyticAt 𝕜 f p) (n : ℕ) :
     AnalyticAt 𝕜 (fun x : E ↦ iteratedDeriv n (fun y ↦ f (x, y)) p.2) p.1 :=
   (hf.iteratedDeriv_snd n).curry_left
 
-/-- If `f : E × 𝕜 → F` is jointly analytic at `p` and `F` is complete, then its partial derivative
-in the second variable `(q : E × 𝕜) ↦ deriv (fun y ↦ f (q.1, y)) q.2` is jointly analytic at
-`p`. -/
+/-- If $`f : E \times \mathbb{k} \to F` is jointly analytic at {lean}`p` and {lean}`F` is complete,
+then its partial derivative in the second variable
+{lean}`fun (q : E × 𝕜) ↦ deriv (fun y ↦ f (q.1, y)) q.2` is jointly analytic at {lean}`p`. -/
 theorem deriv_snd {f : E × 𝕜 → F} {p : E × 𝕜} (hf : AnalyticAt 𝕜 f p) :
     AnalyticAt 𝕜 (fun q : E × 𝕜 ↦ deriv (fun y ↦ f (q.1, y)) q.2) p := by
   simpa only [iteratedDeriv_one] using hf.iteratedDeriv_snd 1
 
-/-- If `f : 𝕜 × E → F` is jointly analytic at `p` and `F` is complete, then its partial derivative
-in the first variable `(q : 𝕜 × E) ↦ deriv (fun x ↦ f (x, q.2)) q.1` is jointly analytic at
-`p`. -/
+/-- If $`f : \mathbb{k} \times E \to F` is jointly analytic at {lean}`p` and {lean}`F` is complete,
+then its partial derivative in the first variable
+{lean}`fun (q : 𝕜 × E) ↦ deriv (fun x ↦ f (x, q.2)) q.1` is jointly analytic at {lean}`p`. -/
 theorem deriv_fst {f : 𝕜 × E → F} {p : 𝕜 × E} (hf : AnalyticAt 𝕜 f p) :
     AnalyticAt 𝕜 (fun q : 𝕜 × E ↦ deriv (fun x ↦ f (x, q.2)) q.1) p := by
   have hswap : AnalyticAt 𝕜 (fun r : E × 𝕜 ↦ f (r.2, r.1)) (p.2, p.1) :=
@@ -97,8 +106,9 @@ section IteratedDerivInr
 variable {𝕜 σ τ F : Type*} [NontriviallyNormedField 𝕜] [Fintype σ] [Unique τ]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If `f : (σ ⊕ τ → 𝕜) → F` is analytic at `z` and `F` is complete, with `σ` finite and `τ`
-unique, then `TauCeti.iteratedDerivInr k f` is analytic at `z`. -/
+/-- If $`f : (\sigma \oplus \tau \to \mathbb{k}) \to F` is analytic at {lean}`z` and {lean}`F` is
+complete, with {lean}`σ` finite and {lean}`τ` unique, then {lean}`TauCeti.iteratedDerivInr k f` is
+analytic at {lean}`z`. -/
 theorem AnalyticAt.iteratedDerivInr [CompleteSpace F] {f : (σ ⊕ τ → 𝕜) → F} {z : σ ⊕ τ → 𝕜}
     (hf : AnalyticAt 𝕜 f z) (k : ℕ) :
     AnalyticAt 𝕜 (TauCeti.iteratedDerivInr k f) z := by
@@ -111,17 +121,19 @@ theorem AnalyticAt.iteratedDerivInr [CompleteSpace F] {f : (σ ⊕ τ → 𝕜) 
   refine hcomp.congr (.of_forall fun y ↦ ?_)
   simp [TauCeti.iteratedDerivInr_apply, e]
 
-/-- If `f : (σ ⊕ τ → 𝕜) → F` is analytic on `s` and `F` is complete, with `σ` finite and `τ`
-unique, then `TauCeti.iteratedDerivInr k f` is analytic on `s`. -/
+/-- If $`f : (\sigma \oplus \tau \to \mathbb{k}) \to F` is analytic on {lean}`s` and {lean}`F` is
+complete, with {lean}`σ` finite and {lean}`τ` unique, then {lean}`TauCeti.iteratedDerivInr k f` is
+analytic on {lean}`s`. -/
 theorem AnalyticOnNhd.iteratedDerivInr [CompleteSpace F] {f : (σ ⊕ τ → 𝕜) → F}
     {s : Set (σ ⊕ τ → 𝕜)} (hf : AnalyticOnNhd 𝕜 f s) (k : ℕ) :
     AnalyticOnNhd 𝕜 (TauCeti.iteratedDerivInr k f) s :=
   fun z hz ↦ (hf z hz).iteratedDerivInr k
 
-/-- For `f : (σ ⊕ τ → 𝕜) → F` analytic at `Sum.elim x (fun _ ↦ w)`, with `σ` finite, `τ` unique,
-`CharZero 𝕜`, and `F` complete, the analytic order of the vertical slice
-`ζ ↦ f (Sum.elim x (fun _ ↦ ζ))` at `w` equals `n` if and only if the first `n` derivatives in the
-`Sum.inr` coordinate vanish at `Sum.elim x (fun _ ↦ w)` and the `n`-th does not. -/
+/-- For $`f : (\sigma \oplus \tau \to \mathbb{k}) \to F` analytic at {lean}`Sum.elim x (fun _ ↦ w)`,
+with {lean}`σ` finite, {lean}`τ` unique, {lean}`CharZero 𝕜`, and {lean}`F` complete, the analytic
+order of the vertical slice {lean}`fun ζ ↦ f (Sum.elim x (fun _ ↦ ζ))` at {lean}`w` equals {lean}`n`
+if and only if the first {lean}`n` derivatives in the {name}`Sum.inr` coordinate vanish at
+{lean}`Sum.elim x (fun _ ↦ w)` and the {lean}`n`-th does not. -/
 theorem AnalyticAt.analyticOrderAt_sumElim_eq_nat_iff [CharZero 𝕜] [CompleteSpace F]
     {f : (σ ⊕ τ → 𝕜) → F} {x : σ → 𝕜} {w : 𝕜}
     (hf : AnalyticAt 𝕜 f (Sum.elim x (fun _ ↦ w))) (n : ℕ) :

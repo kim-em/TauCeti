@@ -12,30 +12,33 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Analytic.Inverse
 import TauCeti.LinearAlgebra.FiniteDimensional.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic immersions parametrize analytic submanifolds
 
-Let `p : 𝕜ᵈ → 𝕜ⁿ` be analytic at `u₀` with injective derivative there. If `p` maps a
-neighbourhood of `u₀` into a set `T`, and every point of `T` close to `p u₀` is the image of a
-point close to `u₀`, then `T` is a `d`-dimensional analytic submanifold near `p u₀`, and `p` is
-its local parametrization in an analytic chart
-(`TauCeti.exists_isAnalyticChart_of_injective_fderiv`).
+Let $`p : \mathbb{k}^d \to \mathbb{k}^n` be analytic at $`u_0` with injective derivative there. If
+$`p` maps a neighbourhood of $`u_0` into a set $`T`, and every point of $`T` close to $`p u_0` is
+the image of a point close to $`u_0`, then $`T` is a $`d`-dimensional analytic submanifold near
+$`p u_0`, and $`p` is its local parametrization in an analytic chart
+({forward}`TauCeti.exists_isAnalyticChart_of_injective_fderiv`).
 
-The second hypothesis says that `p` is relatively open at `u₀` as a map into `T`. It cannot be
+The second hypothesis says that $`p` is relatively open at $`u_0` as a map into $`T`. It cannot be
 dropped: near its crossing point, a figure-eight is not the image of a small interval.
 
-The chart is built by extending the injective derivative to a linear automorphism `L` of `𝕜ⁿ`
-(`TauCeti.exists_linearEquiv_comp_eq_of_injective`) and inverting
-`y ↦ p (y₁, …, y_d) + L y - L (y₁, …, y_d, 0)`, whose derivative at `(u₀, 0)` is `L`, by the
-analytic inverse function theorem.
+The chart is built by extending the injective derivative to a linear automorphism $`L` of
+$`\mathbb{k}^n` ({name}`TauCeti.exists_linearEquiv_comp_eq_of_injective`) and inverting
+$`y \mapsto p (y_1, \ldots, y_d) + L y - L (y_1, \ldots, y_d, 0)`, whose derivative at $`(u_0, 0)`
+is $`L`, by the analytic inverse function theorem.
 
-Conversely, the local parametrization `u ↦ e.symm (u, 0)` of a submanifold by an analytic chart
-`e` is an immersion (`TauCeti.IsAnalyticChart.injective_fderiv_symm_firstCoords`).
+Conversely, the local parametrization $`u \mapsto e^{-1}(u, 0)` of a submanifold by an analytic
+chart $`e` is an immersion ({forward}`TauCeti.IsAnalyticChart.injective_fderiv_symm_firstCoords`).
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2 (real analytic submanifolds).
 -/
 
@@ -47,10 +50,10 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n d : ℕ}
 
-/-- **Chart parametrizations are immersions.** If `d ≤ n`, the local parametrization
-`u ↦ e.symm (u, 0)` of `S` by an analytic chart `e` has injective derivative at the coordinates
-of each point of `S` in the source, since composing it with `e` gives the inclusion
-`u ↦ (u, 0)`. -/
+/-- *Chart parametrizations are immersions.* If $`d \le n`, the local parametrization
+$`u \mapsto e^{-1}(u, 0)` of {lean}`S` by an analytic chart {lean}`e` has injective derivative at
+the coordinates of each point of {lean}`S` in the source, since composing it with {lean}`e` gives
+the inclusion $`u \mapsto (u, 0)`. -/
 theorem IsAnalyticChart.injective_fderiv_symm_firstCoords {S : Set (Fin n → 𝕜)}
     {e : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜)} {x : Fin n → 𝕜}
     (he : IsAnalyticChart d S e) (hx : x ∈ e.source) (hxS : x ∈ S) (hd : d ≤ n) :
@@ -77,12 +80,13 @@ theorem IsAnalyticChart.injective_fderiv_symm_firstCoords {S : Set (Fin n → �
 
 variable [CompleteSpace 𝕜]
 
-/-- **Analytic immersions parametrize analytic submanifolds.** Let `p : 𝕜ᵈ → 𝕜ⁿ` be analytic at
-`u₀` with injective derivative there, and let `T ⊆ 𝕜ⁿ` contain `p u` for all `u` near `u₀`.
-Suppose that, for every neighbourhood `V` of `u₀`, the image `p '' V` contains all points of `T`
-near `p u₀`. Then `T` has an analytic chart `e` in dimension `d` around `p u₀` in which `p` is the
-local parametrization: `p u₀` has first coordinates `u₀` in `e`, and `e.symm (u, 0) = p u` for
-`u` near `u₀`. -/
+/-- *Analytic immersions parametrize analytic submanifolds.* Let
+$`p : \mathbb{k}^d \to \mathbb{k}^n` be analytic at {lean}`u₀` with injective derivative there, and
+let $`T \subseteq \mathbb{k}^n` contain $`p(u)` for all $`u` near {lean}`u₀`. Suppose that, for
+every neighbourhood $`V` of {lean}`u₀`, the image $`p '' V` contains all points of {lean}`T` near
+{lean}`p u₀`. Then {lean}`T` has an analytic chart $`e` in dimension {lean}`d` around {lean}`p u₀`
+in which {lean}`p` is the local parametrization: {lean}`p u₀` has first coordinates {lean}`u₀` in
+$`e`, and $`e^{-1}(u, 0) = p(u)` for $`u` near {lean}`u₀`. -/
 theorem exists_isAnalyticChart_of_injective_fderiv {T : Set (Fin n → 𝕜)}
     {p : (Fin d → 𝕜) → Fin n → 𝕜} {u₀ : Fin d → 𝕜} (hp : AnalyticAt 𝕜 p u₀)
     (hinj : Function.Injective (fderiv 𝕜 p u₀)) (hT : ∀ᶠ u in 𝓝 u₀, p u ∈ T)

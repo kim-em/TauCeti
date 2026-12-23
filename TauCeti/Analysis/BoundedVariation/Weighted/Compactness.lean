@@ -10,35 +10,40 @@ public import TauCeti.Analysis.BoundedVariation.Compactness
 import Mathlib.MeasureTheory.Measure.TightNormed
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness for sets of bounded weighted perimeter
 
-Let `W` be a `C¹` weight on a finite-dimensional real inner product space `E` whose measure
-`μ = e^{−W} · volume` is finite. Every sequence of Lebesgue-measurable sets `U k` with
-`sup_k P_μ(U k) < ∞` has a subsequence whose indicators converge in `L¹(μ)` to the indicator of a
-measurable set `U`: `μ(U (φ j) ∆ U) → 0`
-(`TauCeti.exists_subseq_tendsto_withDensity_symmDiff_of_weightedPerimeter_le`), and finitely
-many such sequences converge along one common subsequence
-(`TauCeti.exists_subseq_forall_tendsto_withDensity_symmDiff_of_weightedPerimeter_le`). For the
-Gaussian weight, `μ` is the standard Gaussian measure
-(`TauCeti.withDensity_exp_neg_gaussianWeight`), so sequences of bounded Gaussian perimeter have
-subsequences converging in `L¹(γ)`
-(`TauCeti.exists_subseq_tendsto_stdGaussian_symmDiff_of_gaussianPerimeter_le`).
+Let $`W` be a $`C^1` weight on a finite-dimensional real inner product space $`E` whose measure
+$`\mu = e^{-W} \cdot \operatorname{volume}` is finite. Every sequence of Lebesgue-measurable sets
+$`U(k)` with $`\sup_k P_{\mu}(U k) < \infty` has a subsequence whose indicators converge in
+$`L^1(\mu)` to the indicator of a measurable set $`U`:
+$`\mu(U(\varphi(j)) \mathbin{\triangle} U) \to 0`
+({forward}`TauCeti.exists_subseq_tendsto_withDensity_symmDiff_of_weightedPerimeter_le`), and
+finitely many such sequences converge along one common subsequence
+({forward}`TauCeti.exists_subseq_forall_tendsto_withDensity_symmDiff_of_weightedPerimeter_le`). For
+the Gaussian weight, $`\mu` is the standard Gaussian measure
+({name}`TauCeti.withDensity_exp_neg_gaussianWeight`), so sequences of bounded Gaussian perimeter
+have subsequences converging in $`L^1(\gamma)`
+({forward}`TauCeti.exists_subseq_tendsto_stdGaussian_symmDiff_of_gaussianPerimeter_le`).
 
-The route: the comparison of `V_μ` with the Euclidean variation bounds the Euclidean perimeters
-of the `U k` near every compact set, since `e^{−W}` is bounded below there, so the Euclidean
-compactness theorem `TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le` gives
-a subsequence converging locally in measure. On a ball `e^{−W}` is bounded above, and the mass of
-`μ` outside large balls is small since `μ` is finite, which upgrades local convergence to
-convergence in `L¹(μ)`. Finiteness of `μ` is needed: for the weight `0` on `ℝ` the intervals
-`(k, k + 1)` all have perimeter `2` and converge to `∅` locally in measure, but not in `L¹`.
+The route: the comparison of $`V_{\mu}` with the Euclidean variation bounds the Euclidean perimeters
+of the $`U(k)` near every compact set, since $`e^{-W}` is bounded below there, so the Euclidean
+compactness theorem {name}`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`
+gives a subsequence converging locally in measure. On a ball $`e^{-W}` is bounded above, and the
+mass of $`\mu` outside large balls is small since $`\mu` is finite, which upgrades local convergence
+to convergence in $`L^1(\mu)`. Finiteness of $`\mu` is needed: for the weight $`0` on $`\mathbb{R}`
+the intervals $`(k, k + 1)` all have perimeter $`2` and converge to {lean}`(∅ : Set ℝ)` locally in
+measure, but not in $`L^1`.
 
 ## References
 
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011).
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022).
 -/
 
@@ -54,10 +59,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ}
 
-/-- **Compactness for bounded weighted perimeter.** Let `W` be a `C¹` weight whose measure
-`μ = e^{−W} · volume` is finite. Every sequence of null-measurable sets `s n` with weighted
-perimeters `P_μ(s n) ≤ M` has a subsequence converging in `L¹(μ)` to a measurable set `t`:
-`μ(s (φ j) ∆ t) → 0`. -/
+/-- *Compactness for bounded weighted perimeter.* Let {lean}`W` be a $`C^1` weight whose measure
+$`\mu = e^{-W} \cdot \operatorname{volume}` is finite. Every sequence of null-measurable sets
+$`s(n)` with weighted perimeters $`P_{\mu}(s n) \le M` has a subsequence converging in $`L^1(\mu)`
+to a measurable set $`t`: $`\mu(s(\varphi(j)) \mathbin{\triangle} t) \to 0`. -/
 theorem exists_subseq_tendsto_withDensity_symmDiff_of_weightedPerimeter_le
     (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (volume.withDensity fun x => ENNReal.ofReal (Real.exp (-W x)))]
@@ -102,10 +107,11 @@ theorem exists_subseq_tendsto_withDensity_symmDiff_of_weightedPerimeter_le
         ((measure_mono fun _ (hx : _ ∈ _ \ K) => hx.2).trans hR)
     _ = ε := ENNReal.add_halves ε
 
-/-- **Compactness for finitely many sequences of bounded weighted perimeter.** Let `W` be a `C¹`
-weight whose measure `μ = e^{−W} · volume` is finite, and `s i n` finitely many sequences of
-null-measurable sets with weighted perimeters `P_μ(s i n) ≤ M`. Along one common subsequence `φ`,
-each of them converges in `L¹(μ)` to a measurable set `t i`: `μ(s i (φ j) ∆ t i) → 0`. -/
+/-- *Compactness for finitely many sequences of bounded weighted perimeter.* Let {lean}`W` be a
+$`C^1` weight whose measure $`\mu = e^{-W} \cdot \operatorname{volume}` is finite, and $`s(i, n)`
+finitely many sequences of null-measurable sets with weighted perimeters $`P_{\mu}(s i n) \le M`.
+Along one common subsequence $`\varphi`, each of them converges in $`L^1(\mu)` to a measurable set
+$`t(i)`: $`\mu(s(i, \varphi(j)) \mathbin{\triangle} t(i)) \to 0`. -/
 theorem exists_subseq_forall_tendsto_withDensity_symmDiff_of_weightedPerimeter_le
     (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (volume.withDensity fun x => ENNReal.ofReal (Real.exp (-W x)))]
@@ -127,9 +133,9 @@ theorem exists_subseq_forall_tendsto_withDensity_symmDiff_of_weightedPerimeter_l
   choose t ht h using fun i ↦ h i (Finset.mem_univ i)
   exact ⟨t, ht, φ, hφ, h⟩
 
-/-- **Compactness for bounded Gaussian perimeter.** Every sequence of null-measurable sets with
-Gaussian perimeters `P_γ(s n) ≤ M` has a subsequence converging in `L¹(γ)` to a measurable set
-`t`: `γ(s (φ j) ∆ t) → 0`. -/
+/-- *Compactness for bounded Gaussian perimeter.* Every sequence of null-measurable sets with
+Gaussian perimeters $`P_{\gamma}(s n) \le M` has a subsequence converging in $`L^1(\gamma)` to a
+measurable set $`t`: $`\gamma(s(\varphi(j)) \mathbin{\triangle} t) \to 0`. -/
 theorem exists_subseq_tendsto_stdGaussian_symmDiff_of_gaussianPerimeter_le {s : ℕ → Set E}
     (hs : ∀ n, NullMeasurableSet (s n)) {M : ℝ≥0} (hP : ∀ n, gaussianPerimeter (s n) ≤ M) :
     ∃ t, MeasurableSet t ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧

@@ -11,26 +11,28 @@ import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.Analysis.Calculus.Sard.OutermostStratum
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Quantitative selection of regular superlevel sets
 
 Every interval of levels of a smooth scalar function contains a regular value whose superlevel
 set has perimeter at most the total variation divided by the interval's length. The same holds
-for a function smooth on an open set `U`, with a level regular on `U` and perimeter and variation
-measured in an open subset of `U`. For a compactly
+for a function smooth on an open set $`U`, with a level regular on $`U` and perimeter and variation
+measured in an open subset of $`U`. For a compactly
 supported function and a positive interval, the selected superlevel set has compact closure,
 and its frontier is precisely the regular level set. These are the regular-value and perimeter
 estimates used when approximating sets of finite perimeter by bounded open sets with smooth
 boundary.
 
 The selection combines the scalar BV coarea formula with the Morse--Sard theorem from
-`TauCeti.Analysis.Calculus.Sard.OutermostStratum` and Mathlib's first-moment method
-`MeasureTheory.exists_notMem_null_le_laverage`. No identification of perimeter with surface
+{module}`TauCeti.Analysis.Calculus.Sard.OutermostStratum` and Mathlib's first-moment method
+{name}`MeasureTheory.exists_notMem_null_le_laverage`. No identification of perimeter with surface
 measure is asserted here.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.2.2.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.2.2.
 -/
 
 public section
@@ -42,9 +44,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {u : E → ℝ} {Ω : Opens E} {a b : ℝ}
 
-/-- A function smooth on an open set `U` has a level in every nonempty interval `(a, b)` that is
-regular on `U` and whose superlevel set has perimeter in any open `Ω ⊆ U` at most the variation of
-the function on `Ω` divided by `b - a`. The estimate also holds when the variation is infinite. -/
+/-- A function smooth on an open set {lean}`U` has a level in every nonempty interval $`(a, b)` that
+is regular on {lean}`U` and whose superlevel set has perimeter in any open $`\Omega \subseteq U` at
+most the variation of the function on {lean}`Ω` divided by $`b - a`. The estimate also holds when
+the variation is infinite. -/
 theorem ContDiffOn.exists_mem_Ioo_surjective_fderiv_perimeter_le {U : Set E}
     (hu : ContDiffOn ℝ ∞ u U) (hU : IsOpen U) (hΩU : (Ω : Set E) ⊆ U) (hab : a < b) :
     ∃ t ∈ Ioo a b, (∀ x ∈ U, u x = t → Surjective (fderiv ℝ u x)) ∧

@@ -9,21 +9,24 @@ public import Mathlib.Analysis.Analytic.Basic
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.LinearAlgebra.Matrix.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity of the substitution of standard vectors
 
-A square matrix `g` acts on polynomials by the substitution of standard vectors
-`TauCeti.polynomialAction g`, sending `X j` to `∑ᵢ gᵢⱼ X i`. Each coefficient of
-`polynomialAction g p` is a polynomial in the entries of `g`: it is obtained by substituting the
-entries of `g` into the corresponding coefficient of the substitution by the generic matrix
-`Matrix.mvPolynomialX`. Hence it depends analytically on `g`. This is what makes the polynomial
-representations of the general linear group holomorphic.
+A square matrix $`g` acts on polynomials by the substitution of standard vectors
+{forward}`TauCeti.polynomialAction` applied to $`g`, sending $`X_j` to $`\sum_i g_{ij} X_i`. Each
+coefficient of $`\operatorname{polynomialAction}(g, p)` is a polynomial in the entries of $`g`: it
+is obtained by substituting the entries of $`g` into the corresponding coefficient of the
+substitution by the generic matrix {name}`Matrix.mvPolynomialX`. Hence it depends analytically on
+$`g`. This is what makes the polynomial representations of the general linear group holomorphic.
 
 ## Main results
 
-* `AnalyticAt.coeff_polynomialAction`: if the entries of a family of matrices `M` are analytic
-  at `x`, then so is every coefficient of `polynomialAction (M y) p`.
+* {forward}`AnalyticAt.coeff_polynomialAction`: if the entries of a family of matrices $`M` are
+  analytic at $`x`, then so is every coefficient of $`\operatorname{polynomialAction}(M(y), p)`.
 -/
 
 public section
@@ -33,8 +36,9 @@ open MvPolynomial
 variable {𝕜 E σ : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [Fintype σ]
 
-/-- If the entries of a family of square matrices `M` are analytic at `x`, then every coefficient
-of the substitution of standard vectors `polynomialAction (M y) p` is analytic at `x`. -/
+/-- If the entries of a family of square matrices {lean}`M` are analytic at {lean}`x`, then every
+coefficient of the substitution of standard vectors $`\operatorname{polynomialAction}(M(y), p)` is
+analytic at {lean}`x`. -/
 theorem AnalyticAt.coeff_polynomialAction {M : E → Matrix σ σ 𝕜} {x : E}
     (hM : ∀ i j, AnalyticAt 𝕜 (fun y ↦ M y i j) x) (p : MvPolynomial σ 𝕜) (s : σ →₀ ℕ) :
     AnalyticAt 𝕜 (fun y ↦ (TauCeti.polynomialAction (M y) p).coeff s) x := by

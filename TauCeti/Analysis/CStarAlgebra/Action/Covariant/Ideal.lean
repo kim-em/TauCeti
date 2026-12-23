@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Comap
 public import TauCeti.Analysis.CStarAlgebra.Representation.Ideal
 public import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
 
+set_option doc.verso true
+
 /-!
 # Extending covariant representations from closed invariant ideals
 
@@ -19,7 +21,7 @@ complement invariant, so `π.essentialSubspace` reduces `U g`.
 Now let `I` be a closed `α`-invariant two-sided star ideal of `A`, equipped with the restricted
 action `hI.restrict : CStarAction G I`. Every covariant representation `P` of `hI.restrict` on a
 Hilbert space `H` extends canonically to a covariant representation `P.idealExtension hmul` of `α`
-on the *same* Hilbert space `H`, keeping the unitary group representation `P.group` unchanged and
+on the _same_ Hilbert space `H`, keeping the unitary group representation `P.group` unchanged and
 extending `P.coefficient` via `NonUnitalStarAlgHom.idealExtension`. Pulling back along the
 equivariant inclusion `hI.subtypeHom` recovers `P`, and when `P.coefficient` is nondegenerate on
 `I` this extension is unique among all covariant representations of `α` pulling back to `P`.
@@ -44,7 +46,7 @@ C⋆-seminorm `ConvolutionAlgebra.fullSeminorm` identically.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 3.19.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 3.19.
 -/
 
 public section
@@ -106,8 +108,9 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A
   {hI : _root_.IsInvariant (fun g a => α g a) (I : Set A)}
   (P : CovariantRepresentation hI.restrict H)
 
-/-- Extend a covariant representation of a closed invariant star ideal `I` to a covariant
-representation of `A` on the same Hilbert space `H`, keeping the group representation unchanged. -/
+/-- Extend a covariant representation of a closed invariant star ideal {lean}`I` to a covariant
+representation of {lean}`A` on the same Hilbert space {lean}`H`, keeping the group representation
+unchanged. -/
 def idealExtension (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) : CovariantRepresentation α H where
   coefficient := P.coefficient.idealExtension hmul
   group := P.group
@@ -155,14 +158,16 @@ theorem idealExtension_group (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     (P.idealExtension hmul).group = P.group :=
   (rfl)
 
-/-- Pulling back `P.idealExtension hmul` along the equivariant ideal inclusion recovers `P`. -/
+/-- Pulling back {lean}`P.idealExtension hmul` along the equivariant ideal inclusion recovers
+{lean}`P`. -/
 @[simp]
 theorem comap_idealExtension_subtypeHom (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     (P.idealExtension hmul).comap hI.subtypeHom = P :=
   CovariantRepresentation.ext (NonUnitalStarAlgHom.ext fun x => by simp) (by simp)
 
-/-- Characterization of `P.idealExtension hmul` as the unique covariant representation of `α`
-pulling back to `P` whose coefficient operators vanish on `P.coefficient.essentialSubspaceᗮ`. -/
+/-- Characterization of {lean}`P.idealExtension hmul` as the unique covariant representation of
+{lean}`α` pulling back to {lean}`P` whose coefficient operators vanish on
+{lean}`P.coefficient.essentialSubspaceᗮ`. -/
 theorem eq_idealExtension_iff (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     {Q : CovariantRepresentation α H} :
     Q = P.idealExtension hmul ↔
@@ -178,8 +183,8 @@ theorem eq_idealExtension_iff (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
   refine (P.coefficient.eq_idealExtension_iff hmul).2 ⟨fun x => ?_, horth a⟩
   rw [← hcoef_coe x, ← map_mul, ← hcoef_coe ⟨a * x, hmul a x x.property⟩]
 
-/-- When `P.coefficient` is nondegenerate on `I`, `P.idealExtension hmul` is the unique covariant
-representation of `α` pulling back to `P`. -/
+/-- When {lean}`P.coefficient` is nondegenerate on {lean}`I`, {lean}`P.idealExtension hmul` is the
+unique covariant representation of {lean}`α` pulling back to {lean}`P`. -/
 theorem eq_idealExtension_of_comap_eq (hP : P.coefficient.IsNondegenerate)
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) {Q : CovariantRepresentation α H}
     (hQ : Q.comap hI.subtypeHom = P) :
@@ -194,8 +199,8 @@ section Integration
 variable [IsTopologicalGroup G] [LocallyCompactSpace G] [MeasurableSpace G]
   (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) (μ : Measure G)
 
-/-- Integrating `P.idealExtension hmul` against an included compactly supported function agrees
-with integrating `P`. -/
+/-- Integrating {lean}`P.idealExtension hmul` against an included compactly supported function
+agrees with integrating {lean}`P`. -/
 @[simp]
 theorem integratedOperator_idealExtension_convolutionMap
     [OpensMeasurableSpace G] [IsFiniteMeasureOnCompacts μ]
@@ -205,8 +210,8 @@ theorem integratedOperator_idealExtension_convolutionMap
   rw [← (P.idealExtension hmul).integratedOperator_comap hI.subtypeHom μ f,
     P.comap_idealExtension_subtypeHom hmul]
 
-/-- Integrating `P.idealExtension hmul` on the twisted L¹ completion agrees with integrating `P`
-along `hI.subtypeHom.convolutionMapL1 μ`. -/
+/-- Integrating {lean}`P.idealExtension hmul` on the twisted L¹ completion agrees with integrating
+{lean}`P` along {lean}`hI.subtypeHom.convolutionMapL1 μ`. -/
 @[simp]
 theorem integratedOperatorL1_idealExtension_convolutionMapL1
     [BorelSpace G] [MeasurableMul G] [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
@@ -216,8 +221,8 @@ theorem integratedOperatorL1_idealExtension_convolutionMapL1
   rw [← (P.idealExtension hmul).integratedOperatorL1_comap hI.subtypeHom μ x,
     P.comap_idealExtension_subtypeHom hmul]
 
-/-- The integrated ⋆-homomorphism of `P.idealExtension hmul` extends that of `P` along
-`hI.subtypeHom.convolutionMap μ`. -/
+/-- The integrated ⋆-homomorphism of {lean}`P.idealExtension hmul` extends that of {lean}`P` along
+{lean}`hI.subtypeHom.convolutionMap μ`. -/
 theorem integratedStarAlgHom_idealExtension_convolutionMap
     [BorelSpace G] [μ.IsHaarMeasure] (f : ConvolutionAlgebra hI.restrict μ) :
     (P.idealExtension hmul).integratedStarAlgHom μ (hI.subtypeHom.convolutionMap μ f) =

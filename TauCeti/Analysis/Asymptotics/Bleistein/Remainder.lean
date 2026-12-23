@@ -7,54 +7,60 @@ module
 
 public import TauCeti.Analysis.Asymptotics.Bleistein.UniformBound
 import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniform remainder bound in Bleistein's method for `C¹` phases
+# Uniform remainder bound in Bleistein's method for $`C^1` phases
 
-After Bleistein's canonical change of variables (`TauCeti.bleisteinW`), a Laplace-type integral
-`I(α, x) = ∫ t in s, (exp (-x * p t) * t ^ (λ - 1)) • q t` with an interior or coalescing
-critical point `α` and an algebraic endpoint singularity `t ^ (λ - 1)` at `t = 0` takes the
-canonical form
+After Bleistein's canonical change of variables ({name}`TauCeti.bleisteinW`), a Laplace-type
+integral $`I(\alpha, x) = \int_{t \in s} e^{-x p(t)} t^{\lambda - 1} q(t) \, dt` with an interior or
+coalescing critical point $`\alpha` and an algebraic endpoint singularity $`t^{\lambda - 1}` at
+$`t = 0` takes the canonical form
 
-  `exp (-x * p 0) • ∫ w in (0, ∞), (exp (-x * (w ^ 2 / 2 - a * w)) * w ^ (λ - 1)) • f w`
+  $`e^{-x p(0)} \int_{(0, \infty)} e^{-x (w^2/2 - a w)} w^{\lambda - 1} f(w) \, dw`
 
-when the upper canonical limit is `κ = ∞` (DLMF 2.3.29), where `a = bleisteinA p α` and
-`f = bleisteinAmplitude p q λ α s`. Expanding `f` around `w = a`,
+when the upper canonical limit is $`\kappa = \infty` (DLMF 2.3.29), where
+{forward_lean (ns := TauCeti)}`a = bleisteinA p α` and $`f` is {forward}`TauCeti.bleisteinAmplitude`
+applied to $`p, q, \lambda, \alpha, s`. Expanding $`f` around $`w = a`,
 
-  `f w = ∑ j < N, (w - a) ^ j • φ j + R_N w`,    `‖R_N w‖ ≤ C * |w - a| ^ N`,
+  $`f(w) = \sum_{j < N} (w - a)^j \varphi(j) + R_N(w)`,    $`\|R_N(w)\| \le C |w - a|^N`,
 
-and applying `TauCeti.norm_bleistein_remainder_le` yields the uniform error bound
-`C * x ^ (-(N + λ) / 2) * bleisteinG λ N (a * √x)` (DLMF 2.3.32), uniformly across any parameter
-family on which `C` is chosen independent of `α`.
+and applying {name}`TauCeti.norm_bleistein_remainder_le` yields the uniform error bound
+$`C x^{-(N + \lambda)/2} \operatorname{bleisteinG}(\lambda, N, a \sqrt{x})` (DLMF 2.3.32), uniformly
+across any parameter family on which $`C` is chosen independent of $`\alpha`.
 
-The results of `TauCeti.Analysis.Asymptotics.Bleistein.UniformBound` assume a `C²` phase whose
-only critical point on an order-connected domain is `α`. Here the phase `p` is only assumed `C¹`
-on an open set `I` with `0 < deriv (deriv p) α`, strictly decreasing up to `α` and strictly
-increasing from `α` onward, and free of critical points on the integration domain `s` other than
-`α`; the amplitude `q` is assumed continuous on `s`, which makes the transformed amplitude
-continuous and hence measurable.
+The results of {module}`TauCeti.Analysis.Asymptotics.Bleistein.UniformBound` assume a $`C^2` phase
+whose only critical point on an order-connected domain is $`\alpha`. Here the phase $`p` is only
+assumed $`C^1` on an open set $`I` with
+$`0 < \operatorname{deriv}(\operatorname{deriv}(p), \alpha)`, strictly decreasing up to $`\alpha`
+and strictly increasing from $`\alpha` onward, and free of critical points on the integration domain
+$`s` other than $`\alpha`; the amplitude $`q` is assumed continuous on $`s`, which makes the
+transformed amplitude continuous and hence measurable.
 
 ## Main results
 
-* `TauCeti.integrableOn_bleistein_of_taylor_bound`,
-  `TauCeti.norm_exp_smul_integral_bleistein_sub_le_of_taylor_bound`: convergence and explicit
-  uniform remainder bound for `I(α, x)` on a domain `s` with `bleisteinW p α '' s = (0, ∞)`.
-* `TauCeti.integrableOn_bleistein_Ioo_of_taylor_bound`,
-  `TauCeti.norm_exp_smul_integral_bleistein_Ioo_sub_le_of_taylor_bound`,
-  `TauCeti.integrableOn_bleistein_Ioi_of_taylor_bound`,
-  `TauCeti.norm_exp_smul_integral_bleistein_Ioi_sub_le_of_taylor_bound`: the same on `(0, k)` and
-  `(0, ∞)` when `p t → ∞` at the upper endpoint.
+* {forward}`TauCeti.integrableOn_bleistein_of_taylor_bound`,
+  {forward}`TauCeti.norm_exp_smul_integral_bleistein_sub_le_of_taylor_bound`: convergence and
+  explicit uniform remainder bound for $`I(\alpha, x)` on a domain $`s` with
+  $`\operatorname{bleisteinW}(p, \alpha) '' s = (0, \infty)`.
+* {forward}`TauCeti.integrableOn_bleistein_Ioo_of_taylor_bound`,
+  {forward}`TauCeti.norm_exp_smul_integral_bleistein_Ioo_sub_le_of_taylor_bound`,
+  {forward}`TauCeti.integrableOn_bleistein_Ioi_of_taylor_bound`,
+  {forward}`TauCeti.norm_exp_smul_integral_bleistein_Ioi_sub_le_of_taylor_bound`: the same on
+  $`(0, k)` and $`(0, \infty)` when $`p t \to \infty` at the upper endpoint.
 
 ## References
 
 * N. Bleistein, Uniform asymptotic expansions of integrals with stationary point near algebraic
-  singularity, *Comm. Pure Appl. Math.* 19 (1966), 353–370.
-* N. Bleistein and R. A. Handelsman, *Asymptotic Expansions of Integrals*, Holt, Rinehart and
+  singularity, _Comm. Pure Appl. Math._ 19 (1966), 353–370.
+* N. Bleistein and R. A. Handelsman, _Asymptotic Expansions of Integrals_, Holt, Rinehart and
   Winston, 1975; reprinted Dover, 1986. Chapter 9, §4.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 9, §6.
-* NIST *Digital Library of Mathematical Functions*, §2.3(v), formulas 2.3.29–2.3.33,
-  <https://dlmf.nist.gov/2.3#v>.
+* NIST _Digital Library of Mathematical Functions_, §2.3(v), formulas 2.3.29–2.3.33,
+  {url}`https://dlmf.nist.gov/2.3#v`.
 -/
 
 public section
@@ -66,9 +72,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Shared change-of-variables setup deriving openness and positivity of `s`, phase lower bounds,
-positivity and injectivity of `bleisteinW p α`, positivity of its derivative, and continuity of
-`bleisteinAmplitude` on `(0, ∞)`. -/
+/-- Shared change-of-variables setup deriving openness and positivity of {lean}`s`, phase lower
+bounds, positivity and injectivity of {lean}`bleisteinW p α`, positivity of its derivative, and
+continuity of {name}`bleisteinAmplitude` on $`(0, \infty)`. -/
 private theorem bleistein_changeOfVariables_setup
     {lam : ℝ} {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ} {α : ℝ}
     (hI : IsOpen I) (hsI : s ⊆ I) (hα : α ∈ I) (h0 : 0 ∈ I) (hp : ContDiffOn ℝ 1 p I)
@@ -113,8 +119,9 @@ private theorem bleistein_changeOfVariables_setup
   exact ⟨hs, hs0, hmin 0 h0, fun t ht => hmin t (hsI ht), hw_pos, hinj, hdpos, hf_cont⟩
 
 /-- Convergence (Bochner integrability, hence absolute convergence) of the original integral
-`I(α, x) = ∫ t in s, (exp (-x * p t) * t ^ (λ - 1)) • q t` for a `C¹` phase `p` when
-`bleisteinW p α '' s = (0, ∞)` and the transformed amplitude satisfies a Taylor remainder bound. -/
+$`I(\alpha, x) = \int_{t \in s} e^{-x p(t)} t^{\lambda - 1} q(t) \, dt` for a $`C^1` phase {lean}`p`
+when $`\operatorname{bleisteinW}(p, \alpha) '' s = (0, \infty)` and the transformed amplitude
+satisfies a Taylor remainder bound. -/
 theorem integrableOn_bleistein_of_taylor_bound
     {lam C x : ℝ} {N : ℕ} {p : ℝ → ℝ} {q : ℝ → E} {phi : ℕ → E} {I s : Set ℝ} {α : ℝ}
     (hlam : 0 < lam) (hx : 0 < x) (hI : IsOpen I) (hsI : s ⊆ I) (hα : α ∈ I) (h0 : 0 ∈ I)
@@ -133,8 +140,9 @@ theorem integrableOn_bleistein_of_taylor_bound
   exact integrableOn_bleistein_transformed hlam hx
     (hf_cont.aestronglyMeasurable measurableSet_Ioi) hf
 
-/-- **Uniform Bleistein expansion with explicit remainder** (DLMF 2.3.32, `κ = ∞`) for a `C¹`
-phase `p`, on a domain `s ⊆ I` mapped onto `(0, ∞)` by `bleisteinW p α`. -/
+/-- *Uniform Bleistein expansion with explicit remainder* (DLMF 2.3.32, $`\kappa = \infty`) for a
+$`C^1` phase {lean}`p`, on a domain $`s \subseteq I` mapped onto $`(0, \infty)` by
+{lean}`bleisteinW p α`. -/
 theorem norm_exp_smul_integral_bleistein_sub_le_of_taylor_bound [CompleteSpace E]
     {lam C x : ℝ} {N : ℕ} {p : ℝ → ℝ} {q : ℝ → E} {phi : ℕ → E} {I s : Set ℝ} {α : ℝ}
     (hlam : 0 < lam) (hx : 0 < x) (hI : IsOpen I) (hsI : s ⊆ I) (hα : α ∈ I) (h0 : 0 ∈ I)
@@ -154,8 +162,8 @@ theorem norm_exp_smul_integral_bleistein_sub_le_of_taylor_bound [CompleteSpace E
   rw [exp_smul_integral_bleistein_eq hs.measurableSet hs0 h0_min hmin hw_pos hinj hdpos, himg]
   exact norm_bleistein_remainder_le hlam hx (hf_cont.aestronglyMeasurable measurableSet_Ioi) hf
 
-/-- Convergence (Bochner integrability) of `I(α, x)` on `(0, k)` for a `C¹` phase `p` with
-`p t → ∞` as `t → k⁻`. -/
+/-- Convergence (Bochner integrability) of $`I(\alpha, x)` on $`(0, k)` for a $`C^1` phase {lean}`p`
+with $`p t \to \infty` as $`t \to k^-`. -/
 theorem integrableOn_bleistein_Ioo_of_taylor_bound
     {lam C x k : ℝ} {N : ℕ} {p : ℝ → ℝ} {q : ℝ → E} {phi : ℕ → E} {I : Set ℝ} {α : ℝ}
     (hk : 0 < k) (hlam : 0 < lam) (hx : 0 < x) (hI : IsOpen I) (hsub : Ico 0 k ⊆ I) (hα : α ∈ I)
@@ -172,8 +180,8 @@ theorem integrableOn_bleistein_Ioo_of_taylor_bound
     (image_bleisteinW_Ioo_of_tendsto_atTop hk hsub hα (hp.continuousOn.mono hsub) hanti hmono
       (tendsto_bleisteinW_nhdsLT_atTop_of_strictAntiOn hk hsub hanti hlim)) hf
 
-/-- **Uniform Bleistein expansion on `(0, k)`** (DLMF 2.3.32) for a `C¹` phase `p` with `p t → ∞`
-as `t → k⁻`. -/
+/-- *Uniform Bleistein expansion on $`(0, k)`* (DLMF 2.3.32) for a $`C^1` phase {lean}`p` with
+$`p t \to \infty` as $`t \to k^-`. -/
 theorem norm_exp_smul_integral_bleistein_Ioo_sub_le_of_taylor_bound [CompleteSpace E]
     {lam C x k : ℝ} {N : ℕ} {p : ℝ → ℝ} {q : ℝ → E} {phi : ℕ → E} {I : Set ℝ} {α : ℝ}
     (hk : 0 < k) (hlam : 0 < lam) (hx : 0 < x) (hI : IsOpen I) (hsub : Ico 0 k ⊆ I) (hα : α ∈ I)
@@ -193,8 +201,8 @@ theorem norm_exp_smul_integral_bleistein_Ioo_sub_le_of_taylor_bound [CompleteSpa
     hq (image_bleisteinW_Ioo_of_tendsto_atTop hk hsub hα (hp.continuousOn.mono hsub) hanti hmono
       (tendsto_bleisteinW_nhdsLT_atTop_of_strictAntiOn hk hsub hanti hlim)) hf
 
-/-- Convergence (Bochner integrability) of `I(α, x)` on `(0, ∞)` for a `C¹` phase `p` with
-`p t → ∞` as `t → ∞`. -/
+/-- Convergence (Bochner integrability) of $`I(\alpha, x)` on $`(0, \infty)` for a $`C^1` phase
+{lean}`p` with $`p t \to \infty` as $`t \to \infty`. -/
 theorem integrableOn_bleistein_Ioi_of_taylor_bound
     {lam C x : ℝ} {N : ℕ} {p : ℝ → ℝ} {q : ℝ → E} {phi : ℕ → E} {I : Set ℝ} {α : ℝ}
     (hlam : 0 < lam) (hx : 0 < x) (hI : IsOpen I) (hsub : Ici 0 ⊆ I) (hα : α ∈ I)
@@ -211,8 +219,8 @@ theorem integrableOn_bleistein_Ioi_of_taylor_bound
     (image_bleisteinW_Ioi_of_tendsto_atTop hsub hα (hp.continuousOn.mono hsub) hanti hmono
       (tendsto_bleisteinW_atTop_of_tendsto_atTop (eventually_gt_atTop α) hlim)) hf
 
-/-- **Uniform Bleistein expansion on `(0, ∞)`** (DLMF 2.3.32) for a `C¹` phase `p` with `p t → ∞`
-as `t → ∞`. -/
+/-- *Uniform Bleistein expansion on $`(0, \infty)`* (DLMF 2.3.32) for a $`C^1` phase {lean}`p` with
+$`p t \to \infty` as $`t \to \infty`. -/
 theorem norm_exp_smul_integral_bleistein_Ioi_sub_le_of_taylor_bound [CompleteSpace E]
     {lam C x : ℝ} {N : ℕ} {p : ℝ → ℝ} {q : ℝ → E} {phi : ℕ → E} {I : Set ℝ} {α : ℝ}
     (hlam : 0 < lam) (hx : 0 < x) (hI : IsOpen I) (hsub : Ici 0 ⊆ I) (hα : α ∈ I)

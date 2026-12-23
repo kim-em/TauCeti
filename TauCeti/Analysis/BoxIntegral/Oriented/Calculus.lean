@@ -9,6 +9,8 @@ public import TauCeti.Analysis.BoxIntegral.Oriented.Basic
 public import TauCeti.Analysis.BoxIntegral.Substitution
 import TauCeti.Analysis.Calculus.Deriv.Projection
 
+set_option doc.verso true
+
 /-!
 # Fundamental theorem and substitution for oriented Henstock intervals
 

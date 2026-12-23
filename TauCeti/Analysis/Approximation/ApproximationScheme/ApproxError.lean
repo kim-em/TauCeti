@@ -9,45 +9,54 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TauCeti.Analysis.Approximation.ApproximationScheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The error of best approximation
 
-For an approximation scheme `A` for a quasi-norm `N` on `X`, the *error of best approximation*
-of `f : X` by the approximants of level `n` is `E_n(f) = ⨅ a ∈ A.level n, N (f - a)`
-(`TauCeti.ApproximationScheme.approxError`). The decay of `n ↦ E_n(f)` measures how well `f` is
-approximated by the scheme; Pietsch's approximation spaces are defined by weighted `ℓ_q`
-conditions on this sequence.
+For an approximation scheme $`A` for a quasi-norm $`N` on $`X`, the _error of best approximation_ of
+$`f : X` by the approximants of level $`n` is
+$`E_n(f) = \inf_{a \in \operatorname{level}(A, n)} N(f - a)`
+({forward}`TauCeti.ApproximationScheme.approxError`). The decay of $`n \mapsto E_n(f)` measures how
+well $`f` is approximated by the scheme; Pietsch's approximation spaces are defined by weighted
+$`\mathcal{l}_q` conditions on this sequence.
 
-Since `A.level 0 = {0}`, `E_0(f) = N f`, and the levels increase, so `n ↦ E_n(f)` is antitone.
-The error is homogeneous, and the inclusion `A.level m + A.level n ⊆ A.level (m + n)` turns the
-quasi-triangle inequality of `N`, and the `ρ`-triangle inequality when `N` is a `ρ`-norm, into
-the same inequality for the errors, with the levels added. Finally `E_n(f) → 0` exactly when
-`f` can be approximated arbitrarily well by elements of `⋃ n, A.level n`, which for the norm of
-a seminormed space says that `f` lies in the closure of `⋃ n, A.level n`.
+Since $`\operatorname{level}(A, 0) = \{0\}`, $`E_0(f) = N f`, and the levels increase, so
+$`n \mapsto E_n(f)` is antitone. The error is homogeneous, and the inclusion
+$`\operatorname{level}(A, m) + \operatorname{level}(A, n) \subseteq \operatorname{level}(A, m + n)`
+turns the quasi-triangle inequality of $`N`, and the $`\rho`-triangle inequality when $`N` is a
+$`\rho`-norm, into the same inequality for the errors, with the levels added. Finally
+$`E_n(f) \to 0` exactly when $`f` can be approximated arbitrarily well by elements of
+$`\bigcup_n \operatorname{level}(A, n)`, which for the norm of a seminormed space says that $`f`
+lies in the closure of $`\bigcup_n \operatorname{level}(A, n)`.
 
 ## Main definitions
 
-* `TauCeti.ApproximationScheme.approxError`: the error `E_n(f)` of best approximation.
+* {forward}`TauCeti.ApproximationScheme.approxError`: the error $`E_n(f)` of best approximation.
 
 ## Main results
 
-* `TauCeti.ApproximationScheme.approxError_zero_left`: `E_0(f) = N f`.
-* `TauCeti.ApproximationScheme.approxError_antitone`: `n ↦ E_n(f)` is antitone.
-* `TauCeti.ApproximationScheme.approxError_smul`: `E_n(c • f) = ‖c‖ₑ * E_n(f)`.
-* `TauCeti.ApproximationScheme.approxError_add_le`: `E_{m+n}(f + g) ≤ K (E_m(f) + E_n(g))`.
-* `TauCeti.ApproximationScheme.approxError_add_rpow_le`: for a `ρ`-norm,
-  `E_{m+n}(f + g) ^ ρ ≤ E_m(f) ^ ρ + E_n(g) ^ ρ`.
-* `TauCeti.ApproximationScheme.approxError_le_mul_add`: `E_n(f) ≤ K (E_n(g) + N (f - g))`.
-* `TauCeti.ApproximationScheme.tendsto_approxError_atTop_zero_iff`: `E_n(f) → 0` if and only if
-  `f` is approximated arbitrarily well by elements of `⋃ n, A.level n`;
-  `TauCeti.ApproximationScheme.tendsto_approxError_atTop_zero_iff_mem_closure` is the closure form
-  in a seminormed space.
+* {forward}`TauCeti.ApproximationScheme.approxError_zero_left`: $`E_0(f) = N f`.
+* {forward}`TauCeti.ApproximationScheme.approxError_antitone`: $`n \mapsto E_n(f)` is antitone.
+* {forward}`TauCeti.ApproximationScheme.approxError_smul`: $`E_n(c \cdot f) = \|c\|_e \, E_n(f)`.
+* {forward}`TauCeti.ApproximationScheme.approxError_add_le`:
+  $`E_{m+n}(f + g) \le K (E_m(f) + E_n(g))`.
+* {forward}`TauCeti.ApproximationScheme.approxError_add_rpow_le`: for a $`\rho`-norm,
+  $`E_{m+n}(f + g)^{\rho} \le E_m(f)^{\rho} + E_n(g)^{\rho}`.
+* {forward}`TauCeti.ApproximationScheme.approxError_le_mul_add`:
+  $`E_n(f) \le K (E_n(g) + N (f - g))`.
+* {forward}`TauCeti.ApproximationScheme.tendsto_approxError_atTop_zero_iff`: $`E_n(f) \to 0` if and
+  only if $`f` is approximated arbitrarily well by elements of
+  $`\bigcup_n \operatorname{level}(A, n)`;
+  {forward}`TauCeti.ApproximationScheme.tendsto_approxError_atTop_zero_iff_mem_closure` is the
+  closure form in a seminormed space.
 
 ## References
 
-* A. Pietsch, *Approximation spaces*, J. Approx. Theory 32 (1981), 115–134, §1.
-* R. A. DeVore, *Nonlinear approximation*, Acta Numer. 7 (1998), 51–150, §4.1.
+* A. Pietsch, _Approximation spaces_, J. Approx. Theory 32 (1981), 115–134, §1.
+* R. A. DeVore, _Nonlinear approximation_, Acta Numer. 7 (1998), 51–150, §4.1.
 -/
 
 public section
@@ -66,8 +75,8 @@ section QuasiENorm
 variable {𝕜 X : Type*} [NormedField 𝕜] [AddCommGroup X] [Module 𝕜 X] {N : QuasiENorm 𝕜 X}
   (A : ApproximationScheme N)
 
-/-- The **error of best approximation** `E_n(f) = ⨅ a ∈ A.level n, N (f - a)` of `f` by the
-approximants of level `n` of the scheme `A`. -/
+/-- The *error of best approximation* $`E_n(f) = \inf_{a \in \operatorname{level}(A, n)} N(f - a)`
+of {lean}`f` by the approximants of level {lean}`n` of the scheme {lean}`A`. -/
 def approxError (n : ℕ) (f : X) : ℝ≥0∞ :=
   ⨅ a ∈ A.level n, N (f - a)
 
@@ -83,13 +92,13 @@ theorem approxError_le_of_mem (ha : a ∈ A.level n) : A.approxError n f ≤ N (
 theorem le_approxError_iff : r ≤ A.approxError n f ↔ ∀ a ∈ A.level n, r ≤ N (f - a) :=
   le_iInf₂_iff
 
-/-- An error of best approximation below `r` is witnessed by an approximant of the level. -/
+/-- An error of best approximation below {lean}`r` is witnessed by an approximant of the level. -/
 theorem approxError_lt_iff : A.approxError n f < r ↔ ∃ a ∈ A.level n, N (f - a) < r := by
   simp only [approxError, iInf_lt_iff, exists_prop]
 
 variable (A)
 
-/-- The error of best approximation by the level `0 = {0}` is the quasi-norm itself. -/
+/-- The error of best approximation by the level $`0 = \{0\}` is the quasi-norm itself. -/
 @[simp]
 theorem approxError_zero_left (f : X) : A.approxError 0 f = N f := by
   simp [approxError, A.level_zero]
@@ -102,7 +111,7 @@ theorem approxError_antitone (f : X) : Antitone fun n ↦ A.approxError n f := f
 theorem approxError_le_self (n : ℕ) (f : X) : A.approxError n f ≤ N f := by
   simpa using approxError_le_of_mem (f := f) (A.zero_mem_level n)
 
-/-- An approximant of level `n` has error `0` at level `n`. -/
+/-- An approximant of level {lean}`n` has error $`0` at level {lean}`n`. -/
 theorem approxError_eq_zero_of_mem (hf : f ∈ A.level n) : A.approxError n f = 0 :=
   nonpos_iff_eq_zero.1 <| by simpa using approxError_le_of_mem (f := f) hf
 
@@ -146,7 +155,7 @@ theorem approxError_neg (n : ℕ) (f : X) : A.approxError n (-f) = A.approxError
   simpa using A.approxError_smul n (-1 : 𝕜) f
 
 /-- The quasi-triangle inequality for errors of best approximation:
-`E_{m+n}(f + g) ≤ K (E_m(f) + E_n(g))`, with `K` the quasi-triangle constant of `N`. -/
+$`E_{m+n}(f + g) \le K (E_m(f) + E_n(g))`, with $`K` the quasi-triangle constant of {lean}`N`. -/
 theorem approxError_add_le (m n : ℕ) (f g : X) :
     A.approxError (m + n) (f + g) ≤ N.K * (A.approxError m f + A.approxError n g) := by
   simp only [approxError, ENNReal.iInf_add, ENNReal.add_iInf,
@@ -158,8 +167,8 @@ theorem approxError_add_le (m n : ℕ) (f g : X) :
         rw [add_sub_add_comm]
         exact N.add_le _ _
 
-/-- The `ρ`-triangle inequality for errors of best approximation: when `N` is a `ρ`-norm,
-`E_{m+n}(f + g) ^ ρ ≤ E_m(f) ^ ρ + E_n(g) ^ ρ`. -/
+/-- The {lean}`ρ`-triangle inequality for errors of best approximation: when {lean}`N` is a
+{lean}`ρ`-norm, $`E_{m+n}(f + g)^{\rho} \le E_m(f)^{\rho} + E_n(g)^{\rho}`. -/
 theorem approxError_add_rpow_le {ρ : ℝ} (hN : N.IsRhoNorm ρ) (hρ : 0 < ρ) (m n : ℕ) (f g : X) :
     A.approxError (m + n) (f + g) ^ ρ ≤ A.approxError m f ^ ρ + A.approxError n g ^ ρ := by
   simp only [approxError, ENNReal.iInf_rpow_of_pos hρ, ENNReal.iInf_add, ENNReal.add_iInf]
@@ -170,19 +179,20 @@ theorem approxError_add_rpow_le {ρ : ℝ} (hN : N.IsRhoNorm ρ) (hρ : 0 < ρ) 
         rw [add_sub_add_comm]
         exact hN.rpow_add_le _ _
 
-/-- The error of best approximation of `f` is controlled by that of `g` and the distance
-`N (f - g)`: `E_n(f) ≤ K (E_n(g) + N (f - g))`, with `K` the quasi-triangle constant of `N`. -/
+/-- The error of best approximation of {lean}`f` is controlled by that of {lean}`g` and the distance
+{lean}`N (f - g)`: $`E_n(f) \le K (E_n(g) + N (f - g))`, with $`K` the quasi-triangle constant of
+{lean}`N`. -/
 theorem approxError_le_mul_add (n : ℕ) (f g : X) :
     A.approxError n f ≤ N.K * (A.approxError n g + N (f - g)) := by
   simpa [add_comm (N (f - g))] using A.approxError_add_le 0 n (f - g) g
 
-/-- For a `ρ`-norm, `E_n(f) ^ ρ ≤ E_n(g) ^ ρ + N (f - g) ^ ρ`. -/
+/-- For a {lean}`ρ`-norm, $`E_n(f)^{\rho} \le E_n(g)^{\rho} + N (f - g)^{\rho}`. -/
 theorem approxError_rpow_le_add {ρ : ℝ} (hN : N.IsRhoNorm ρ) (hρ : 0 < ρ) (n : ℕ) (f g : X) :
     A.approxError n f ^ ρ ≤ A.approxError n g ^ ρ + N (f - g) ^ ρ := by
   simpa [add_comm (N (f - g) ^ ρ)] using A.approxError_add_rpow_le hN hρ 0 n (f - g) g
 
-/-- The error of best approximation tends to `0` exactly when `f` is approximated arbitrarily
-well, in the quasi-norm `N`, by elements of `⋃ n, A.level n`. -/
+/-- The error of best approximation tends to $`0` exactly when {lean}`f` is approximated arbitrarily
+well, in the quasi-norm {lean}`N`, by elements of {lean}`⋃ n, A.level n`. -/
 theorem tendsto_approxError_atTop_zero_iff (f : X) :
     Tendsto (fun n ↦ A.approxError n f) atTop (𝓝 0) ↔
       ∀ ε > 0, ∃ a ∈ ⋃ n, A.level n, N (f - a) < ε := by
@@ -199,13 +209,13 @@ variable {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E] [Module 
   [NormSMulClass 𝕜 E] (A : ApproximationScheme (QuasiENorm.ofENorm 𝕜 E))
 
 /-- For the norm of a seminormed space, the error of best approximation is the extended distance
-`Metric.infEDist` from `f` to the level. -/
+{name}`Metric.infEDist` from {lean}`f` to the level. -/
 theorem approxError_ofENorm (n : ℕ) (f : E) :
     A.approxError n f = Metric.infEDist f (A.level n) := by
   simp [approxError, Metric.infEDist, eDist_eq_eNorm_sub]
 
-/-- In a seminormed space, the error of best approximation tends to `0` exactly when `f` lies in
-the closure of `⋃ n, A.level n`. -/
+/-- In a seminormed space, the error of best approximation tends to $`0` exactly when {lean}`f` lies
+in the closure of {lean}`⋃ n, A.level n`. -/
 theorem tendsto_approxError_atTop_zero_iff_mem_closure (f : E) :
     Tendsto (fun n ↦ A.approxError n f) atTop (𝓝 0) ↔ f ∈ closure (⋃ n, A.level n) := by
   rw [A.tendsto_approxError_atTop_zero_iff, EMetric.mem_closure_iff]

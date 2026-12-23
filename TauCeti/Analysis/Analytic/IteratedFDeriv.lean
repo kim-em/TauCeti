@@ -10,49 +10,60 @@ public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Analytic.IteratedFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Canonical Taylor series of analytic functions via `iteratedFDeriv`
+# Canonical Taylor series of analytic functions via {name}`iteratedFDeriv`
 
-If `f : E → F` into a complete normed space admits a formal multilinear series `p` on `eball x r`
-(within a set `s` of unique differentiability containing `x`), Mathlib's
-`HasFPowerSeriesWithinOnBall.iteratedFDerivWithin_eq_sum_of_completeSpace` expresses its `n`-th
-iterated Fréchet derivative at `x` as the symmetrization
-`v ↦ ∑ σ : Perm (Fin n), p n (v ∘ σ)`.
+If $`f : E \to F` into a complete normed space admits a formal multilinear series $`p` on
+$`\operatorname{eball}(x, r)` (within a set $`s` of unique differentiability containing $`x`),
+Mathlib's {name}`HasFPowerSeriesWithinOnBall.iteratedFDerivWithin_eq_sum_of_completeSpace` expresses
+its $`n`-th iterated Fréchet derivative at $`x` as the symmetrization
+$`v \mapsto \sum_{\sigma \in \operatorname{Perm}(\operatorname{Fin}(n))} p(n)(v \circ \sigma)`.
 
-Over `ℝ` or `ℂ` (`[RCLike 𝕜]`), where `‖(n ! : 𝕜)‖ = n !`, the triangle inequality and invariance
-of `∏ i, ‖v i‖` under permutations imply `‖(n ! : 𝕜)⁻¹ • iteratedFDerivWithin 𝕜 n f s x‖ ≤ ‖p n‖`
-for every `n`, so Mathlib's `FormalMultilinearSeries.radius_le_of_le` shows that the canonical
-symmetric Taylor series `n ↦ (n ! : 𝕜)⁻¹ • iteratedFDerivWithin 𝕜 n f s x` has convergence radius
-at least `p.radius` (and hence at least `r`) and agrees with `p` on every diagonal `(y, …, y)`.
-This fails over non-Archimedean fields, where `‖(n ! : 𝕜)⁻¹‖` grows exponentially in `n`.
+Over $`\mathbb{R}` or $`\mathbb{C}` ({forward_lean}`[RCLike 𝕜]`), where $`\|(n! : \Bbbk)\| = n!`,
+the triangle inequality and invariance of $`\prod_i \|v(i)\|` under permutations imply
+$`\|(n! : \Bbbk)^{-1} \cdot \operatorname{iteratedFDerivWithin}(\Bbbk, n, f, s, x)\| \le \|p(n)\|`
+for every $`n`, so Mathlib's {name}`FormalMultilinearSeries.radius_le_of_le` shows that the
+canonical symmetric Taylor series
+$`n \mapsto (n! : \Bbbk)^{-1} \cdot \operatorname{iteratedFDerivWithin}(\Bbbk, n, f, s, x)` has
+convergence radius at least {name}`FormalMultilinearSeries.radius` of $`p` (and hence at least $`r`)
+and agrees with $`p` on every diagonal $`(y, \ldots, y)`. This fails over non-Archimedean fields,
+where $`\|(n! : \Bbbk)^{-1}\|` grows exponentially in $`n`.
 
-Over any nontrivially normed field, the symmetrization still bounds the `n`-th iterated derivative
-at `x` by `n ! * ‖p n‖`. Since `‖p n‖ * ρ ^ n` is bounded for `ρ` below the radius, this gives the
-Cauchy estimates `‖iteratedFDeriv 𝕜 n f x‖ ≤ n ! * C / ρ ^ n` at every point of analyticity: the
-derivatives of an analytic function grow at most factorially times geometrically.
+Over any nontrivially normed field, the symmetrization still bounds the $`n`-th iterated derivative
+at $`x` by $`n! \cdot \|p(n)\|`. Since $`\|p(n)\| \cdot \rho^n` is bounded for $`\rho` below the
+radius, this gives the Cauchy estimates
+$`\|\operatorname{iteratedFDeriv}(\Bbbk, n, f, x)\| \le n! \cdot C / \rho^n` at every point of
+analyticity: the derivatives of an analytic function grow at most factorially times geometrically.
 
 ## Main declarations
 
-* `HasFPowerSeriesAt.factorial_smul_coeff`: `n! • p.coeff n = iteratedDeriv n f a` for a
-  one-variable power series into a complete space over any nontrivially normed field.
-* `HasFPowerSeriesWithinOnBall.inv_factorial_smul_iteratedFDerivWithin`: passing from any formal
-  multilinear series on `eball x r` within `s` to the canonical symmetric Taylor series
-  `n ↦ (n ! : 𝕜)⁻¹ • iteratedFDerivWithin 𝕜 n f s x` without shrinking the radius.
-* `HasFPowerSeriesOnBall.inv_factorial_smul_iteratedFDeriv`: the unconditional ball version for
-  `n ↦ (n ! : 𝕜)⁻¹ • iteratedFDeriv 𝕜 n f x`.
-* `HasFPowerSeriesOnBall.norm_iteratedFDeriv_le`: over any nontrivially normed field,
-  `‖iteratedFDeriv 𝕜 n f x‖ ≤ n ! * ‖p n‖`.
-* `AnalyticAt.exists_norm_iteratedFDeriv_le`: the Cauchy estimates
-  `‖iteratedFDeriv 𝕜 n f x‖ ≤ n ! * C / ρ ^ n` at a point of analyticity.
+* {forward}`HasFPowerSeriesAt.factorial_smul_coeff`:
+  $`n! \cdot \operatorname{coeff}(p, n) = \operatorname{iteratedDeriv}(n, f, a)` for a one-variable
+  power series into a complete space over any nontrivially normed field.
+* {forward}`HasFPowerSeriesWithinOnBall.inv_factorial_smul_iteratedFDerivWithin`: passing from any
+  formal multilinear series on $`\operatorname{eball}(x, r)` within $`s` to the canonical symmetric
+  Taylor series
+  $`n \mapsto (n! : \Bbbk)^{-1} \cdot \operatorname{iteratedFDerivWithin}(\Bbbk, n, f, s, x)`
+  without shrinking the radius.
+* {forward}`HasFPowerSeriesOnBall.inv_factorial_smul_iteratedFDeriv`: the unconditional ball version
+  for $`n \mapsto (n! : \Bbbk)^{-1} \cdot \operatorname{iteratedFDeriv}(\Bbbk, n, f, x)`.
+* {forward}`HasFPowerSeriesOnBall.norm_iteratedFDeriv_le`: over any nontrivially normed field,
+  $`\|\operatorname{iteratedFDeriv}(\Bbbk, n, f, x)\| \le n! \cdot \|p(n)\|`.
+* {forward}`AnalyticAt.exists_norm_iteratedFDeriv_le`: the Cauchy estimates
+  $`\|\operatorname{iteratedFDeriv}(\Bbbk, n, f, x)\| \le n! \cdot C / \rho^n` at a point of
+  analyticity.
 -/
 
 public section
 
 open scoped ENNReal Nat
 
-/-- The `n`-th coefficient of a power series at `a`, multiplied by `n!`, is the `n`-th
-iterated derivative of the function at `a`. -/
+/-- The {lean}`n`-th coefficient of a power series at {lean}`a`, multiplied by $`n!`, is the
+{lean}`n`-th iterated derivative of the function at {lean}`a`. -/
 theorem HasFPowerSeriesAt.factorial_smul_coeff
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -70,8 +81,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {x : E} {r : ℝ≥0∞}
 
-/-- If `f` has the power series `p` on a ball around `x`, its `n`-th iterated derivative at `x` has
-norm at most `n ! * ‖p n‖`: it is the sum of the `n !` permuted copies of `p n`. -/
+/-- If {lean}`f` has the power series {lean}`p` on a ball around {lean}`x`, its {lean}`n`-th
+iterated derivative at {lean}`x` has norm at most {lean}`n ! * ‖p n‖`: it is the sum of the
+{lean}`n !` permuted copies of {lean}`p n`. -/
 theorem HasFPowerSeriesOnBall.norm_iteratedFDeriv_le (hp : HasFPowerSeriesOnBall f p x r)
     (n : ℕ) : ‖iteratedFDeriv 𝕜 n f x‖ ≤ n ! * ‖p n‖ := by
   refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun v ↦ ?_
@@ -83,9 +95,9 @@ theorem HasFPowerSeriesOnBall.norm_iteratedFDeriv_le (hp : HasFPowerSeriesOnBall
         exact (p n).le_opNorm _
     _ = n ! * ‖p n‖ * ∏ i, ‖v i‖ := by simp [Fintype.card_perm, mul_assoc]
 
-/-- **Cauchy estimates at a point of analyticity.** Into a complete space, the iterated
-derivatives of a function analytic at `x` grow at most like `n ! * C / ρ ^ n` for some `C` and
-some `ρ > 0`. -/
+/-- *Cauchy estimates at a point of analyticity.* Into a complete space, the iterated derivatives of
+a function analytic at {lean}`x` grow at most like {forward_lean}`n ! * C / ρ ^ n` for some $`C` and
+some $`\rho > 0`. -/
 theorem AnalyticAt.exists_norm_iteratedFDeriv_le (hf : AnalyticAt 𝕜 f x) :
     ∃ C ρ : ℝ, 0 < ρ ∧ ∀ n : ℕ, ‖iteratedFDeriv 𝕜 n f x‖ ≤ n ! * C / ρ ^ n := by
   obtain ⟨p, r, hp⟩ := hf
@@ -107,10 +119,11 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {s : Set E} {x : E} {r : ℝ≥0∞}
 
-/-- Over `ℝ` or `ℂ` and into a complete space, any formal multilinear series `p` representing `f`
-on `eball x r` within a set `s` of unique differentiability containing `x` can be replaced, with
-no loss of radius, by the canonical symmetric Taylor series
-`n ↦ (n ! : 𝕜)⁻¹ • iteratedFDerivWithin 𝕜 n f s x`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` and into a complete space, any formal multilinear series
+{lean}`p` representing {lean}`f` on $`\operatorname{eball}(x, r)` within a set {lean}`s` of unique
+differentiability containing {lean}`x` can be replaced, with no loss of radius, by the canonical
+symmetric Taylor series
+$`n \mapsto (n! : \Bbbk)^{-1} \cdot \operatorname{iteratedFDerivWithin}(\Bbbk, n, f, s, x)`. -/
 theorem HasFPowerSeriesWithinOnBall.inv_factorial_smul_iteratedFDerivWithin
     (hp : HasFPowerSeriesWithinOnBall f p s x r) (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) :
     HasFPowerSeriesWithinOnBall f
@@ -141,9 +154,10 @@ theorem HasFPowerSeriesWithinOnBall.inv_factorial_smul_iteratedFDerivWithin
     rw [smul_apply, hp.iteratedFDerivWithin_eq_sum_of_completeSpace hs hx]
     simp [Fintype.card_perm, ← Nat.cast_smul_eq_nsmul 𝕜, smul_smul, Nat.factorial_ne_zero]
 
-/-- Over `ℝ` or `ℂ` and into a complete space, any formal multilinear series `p` representing `f`
-on `eball x r` can be replaced, with no loss of radius, by the canonical symmetric Taylor series
-`n ↦ (n ! : 𝕜)⁻¹ • iteratedFDeriv 𝕜 n f x`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` and into a complete space, any formal multilinear series
+{lean}`p` representing {lean}`f` on $`\operatorname{eball}(x, r)` can be replaced, with no loss of
+radius, by the canonical symmetric Taylor series
+$`n \mapsto (n! : \Bbbk)^{-1} \cdot \operatorname{iteratedFDeriv}(\Bbbk, n, f, x)`. -/
 theorem HasFPowerSeriesOnBall.inv_factorial_smul_iteratedFDeriv
     (hp : HasFPowerSeriesOnBall f p x r) :
     HasFPowerSeriesOnBall f (fun n ↦ (n ! : 𝕜)⁻¹ • iteratedFDeriv 𝕜 n f x) x r :=

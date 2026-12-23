@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.BoundedVariation.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of BV functions
 
 Restriction to an open subset preserves integrability and decreases total variation.
-`TauCeti.BV.restrictL` implements this operation on almost-everywhere classes as a
-contractive continuous linear map for the BV norm, not merely for the weaker `L¹` norm.
+{forward}`TauCeti.BV.restrictL` implements this operation on almost-everywhere classes as a
+contractive continuous linear map for the BV norm, not merely for the weaker $`L^1` norm.
 Its representative agrees with the original function almost everywhere on the smaller
 domain. Restriction commutes with forming a BV class and is functorial.
 
@@ -37,7 +40,7 @@ variable [OpensMeasurableSpace E]
 namespace BV
 
 /-- Restriction of BV classes to an open subset, as a continuous linear contraction
-for the sum of the `L¹` norm and total variation. -/
+for the sum of the $`L^1` norm and total variation. -/
 def restrictL (hU : U ≤ Ω) : BV μ Ω →L[ℝ] BV μ U :=
   let r : BV μ Ω →ₗ[ℝ] BV μ U := {
     toFun u := ofFunction u (u.memBV.mono hU)
@@ -81,7 +84,7 @@ theorem restrictL_eq_iff (hU : U ≤ Ω) (u : BV μ Ω) (v : BV μ U) :
   · intro h
     exact ext ((coeFn_restrictL hU u).trans h)
 
-/-- The underlying `L¹` class of a restriction is the class of the original
+/-- The underlying $`L^1` class of a restriction is the class of the original
 representative on the smaller domain. -/
 theorem toL1_restrictL (hU : U ≤ Ω) (u : BV μ Ω) :
     (restrictL hU u).toL1 = (u.integrableOn.mono_set hU).toL1 u := by

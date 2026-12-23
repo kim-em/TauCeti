@@ -11,6 +11,8 @@ public import TauCeti.Analysis.CStarAlgebra.Completion
 public import TauCeti.Analysis.Normed.Ring.Completion
 public import Mathlib.Topology.Algebra.LinearMapCompletion
 
+set_option doc.verso true
+
 /-!
 # Contractive integrated representations
 
@@ -25,7 +27,7 @@ Only finiteness on compact sets is needed for continuity. Left invariance is nee
 algebra homomorphism. Neither unitality of the coefficient algebra, nondegeneracy of the
 representation, nor separability or σ-finiteness is assumed.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section
@@ -90,7 +92,8 @@ theorem continuous_integratedNonUnitalAlgHom : Continuous (P.integratedNonUnital
   (P.integratedOperatorCLM μ).continuous
 
 /-- The integrated form on the twisted L¹ algebra: the extension by continuity of
-`integratedNonUnitalAlgHom` to the completion of the convolution algebra in its L¹ seminorm. -/
+{name}`integratedNonUnitalAlgHom` to the completion of the convolution algebra in its L¹ seminorm.
+-/
 def integratedOperatorL1 :
     Completion (ConvolutionAlgebra α μ) →ₙₐ[ℂ] (H →L[ℂ] H) where
   toFun := (P.integratedOperatorCLM μ).fromCompletion
@@ -114,7 +117,8 @@ theorem integratedOperatorL1_coe (f : ConvolutionAlgebra α μ) :
 theorem continuous_integratedOperatorL1 : Continuous (P.integratedOperatorL1 μ) :=
   (P.integratedOperatorCLM μ).fromCompletion.continuous
 
-/-- The L¹ integrated form is a contraction: `‖(π ⋊ U)(x)‖ ≤ ‖x‖₁` on the twisted L¹ algebra. -/
+/-- The L¹ integrated form is a contraction: $`\|(\pi \rtimes U)(x)\| \le \|x\|_1` on the twisted L¹
+algebra. -/
 theorem norm_integratedOperatorL1_le (x : Completion (ConvolutionAlgebra α μ)) :
     ‖P.integratedOperatorL1 μ x‖ ≤ ‖x‖ := by
   induction x using Completion.induction_on with

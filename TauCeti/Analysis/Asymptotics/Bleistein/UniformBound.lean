@@ -12,63 +12,78 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Calculus.DerivativeTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bleistein's uniform remainder bound and asymptotic expansion
 
 We formalize the comparison integrals, uniform remainder bound, and uniform asymptotic expansion
 of Bleistein's method for Laplace-type integrals with coalescing critical points when the
-transformed upper limit is infinite (`κ = ∞`, NIST DLMF §2.3(v), 2.3.31–2.3.33).
+transformed upper limit is infinite ($`\kappa = \infty`, NIST DLMF §2.3(v), 2.3.31–2.3.33).
 
-For `λ > 0`, `s, N ∈ ℕ`, and `y ∈ ℝ`, the parabolic-cylinder-type coefficient functions `F_s(y)`
-and positive comparison functions `G_N(y)` are defined by
+For $`\lambda > 0`, $`s, N \in \mathbb{N}`, and $`y \in \mathbb{R}`, the parabolic-cylinder-type
+coefficient functions $`F_s(y)` and positive comparison functions $`G_N(y)` are defined by
 
-* `bleisteinF lam s y = ∫ τ in Ioi 0, Real.exp (-τ ^ 2 / 2 + y * τ) * (τ - y) ^ s * τ ^ (lam - 1)`
-* `bleisteinG lam N y = ∫ τ in Ioi 0, Real.exp (-τ ^ 2 / 2 + y * τ) * |τ - y| ^ N * τ ^ (lam - 1)`.
+* {forward_lean (ns := TauCeti)}`∀ (lam : ℝ) (s : ℕ) (y : ℝ), bleisteinF lam s y = ∫ τ in Set.Ioi 0, Real.exp (-τ ^ 2 / 2 + y * τ) * (τ - y) ^ s * τ ^ (lam - 1)`
+* {forward_lean (ns := TauCeti)}`∀ (lam : ℝ) (N : ℕ) (y : ℝ), bleisteinG lam N y = ∫ τ in Set.Ioi 0, Real.exp (-τ ^ 2 / 2 + y * τ) * |τ - y| ^ N * τ ^ (lam - 1)`.
 
-When a transformed amplitude `f : ℝ → E` with values in a real Banach space `E` satisfies a
-Taylor-like bound `‖f w - ∑ s ∈ range N, (w - a) ^ s • phi s‖ ≤ C * |w - a| ^ N` on `(0, ∞)`,
-rescaling `w = τ / √x` yields the explicit uniform remainder bound (`norm_bleistein_remainder_le`)
-for every `x > 0`. Combining this estimate with `integral_bleistein_eq` and
-`integrableOn_bleistein_iff` from `TauCeti.Analysis.Asymptotics.Bleistein.ChangeOfVariables`
-gives absolute convergence and the uniform expansion (DLMF 2.3.32) of the original integral
-`I(α, x) = ∫ t in s, (Real.exp (-x * p t) * t ^ (lam - 1)) • q t`.
+When a transformed amplitude $`f : \mathbb{R} \to E` with values in a real Banach space $`E`
+satisfies a Taylor-like bound
+$`\left\|f(w) - \sum_{s \in \operatorname{range}(N)} (w - a)^s \phi(s)\right\| \le C |w - a|^N` on
+$`(0, \infty)`, rescaling $`w = \tau / \sqrt{x}` yields the explicit uniform remainder bound
+({forward (full := TauCeti.norm_bleistein_remainder_le)}`norm_bleistein_remainder_le`) for every
+$`x > 0`. Combining this estimate with
+{name (full := TauCeti.integral_bleistein_eq)}`integral_bleistein_eq` and
+{name (full := TauCeti.integrableOn_bleistein_iff)}`integrableOn_bleistein_iff` from
+{module}`TauCeti.Analysis.Asymptotics.Bleistein.ChangeOfVariables` gives absolute convergence and
+the uniform expansion (DLMF 2.3.32) of the original integral
+$`I(\alpha, x) = \int_{s} \exp(-x p(t)) \, t^{\lambda - 1} \, q(t) \, dt`.
 
 ## Main definitions
 
-* `TauCeti.bleisteinF`: the coefficient integrals `F_s(y)` (DLMF 2.3.33).
-* `TauCeti.bleisteinG`: the positive comparison integrals `G_N(y)` governing the remainder.
+* {forward}`TauCeti.bleisteinF`: the coefficient integrals $`F_s(y)` (DLMF 2.3.33).
+* {forward}`TauCeti.bleisteinG`: the positive comparison integrals $`G_N(y)` governing the
+  remainder.
 
 ## Main results
 
-* `TauCeti.integrableOn_bleisteinF_integrand`, `TauCeti.integrableOn_bleisteinG_integrand`:
-  integrability on `(0, ∞)` for `0 < lam` and all `y : ℝ`.
-* `TauCeti.bleisteinG_nonneg`, `TauCeti.bleisteinG_pos`, `TauCeti.abs_bleisteinF_le_bleisteinG`:
-  positivity and comparison inequalities.
-* `TauCeti.continuous_bleisteinF`, `TauCeti.continuous_bleisteinG`: continuity in `y`.
-* `TauCeti.bleisteinG_zero`, `TauCeti.bleisteinG_two_mul`,
-  `TauCeti.bleisteinG_apply_zero_eq_bleisteinF`, `TauCeti.bleisteinF_apply_zero`,
-  `TauCeti.bleisteinF_zero_zero`, `TauCeti.bleisteinG_zero_zero`, `TauCeti.bleisteinF_one_one`:
-  special values in terms of `Real.Gamma` and elementary evaluations.
-* `TauCeti.integrableOn_exp_mul_sub_pow_mul_rpow`,
-  `TauCeti.integrableOn_exp_mul_abs_sub_pow_mul_rpow`,
-  `TauCeti.integral_exp_mul_sub_pow_mul_rpow_eq_bleisteinF`,
-  `TauCeti.integral_exp_mul_abs_sub_pow_mul_rpow_eq_bleisteinG`,
-  `TauCeti.integral_exp_mul_rpow_smul_sum_eq_bleisteinF`: rescaling identities expressing the
-  canonical monomial, absolute-power, and polynomial integrals through `bleisteinF`, `bleisteinG`.
-* `TauCeti.integrableOn_bleistein_transformed`, `TauCeti.norm_bleistein_remainder_le`:
-  integrability and explicit uniform remainder bound in the Bleistein `w`-variable (DLMF 2.3.32).
-* `TauCeti.integrableOn_bleistein_of_amplitude_bound`,
-  `TauCeti.norm_exp_smul_integral_bleistein_sub_le`, and specializations to `(0, k)` and `(0, ∞)`:
-  absolute convergence and uniform asymptotic expansion of `I(α, x)` (DLMF 2.3.32).
+* {forward}`TauCeti.integrableOn_bleisteinF_integrand`,
+  {forward}`TauCeti.integrableOn_bleisteinG_integrand`: integrability on $`(0, \infty)` for
+  $`0 < \lambda` and all $`y : \mathbb{R}`.
+* {forward}`TauCeti.bleisteinG_nonneg`, {forward}`TauCeti.bleisteinG_pos`,
+  {forward}`TauCeti.abs_bleisteinF_le_bleisteinG`: positivity and comparison inequalities.
+* {forward}`TauCeti.continuous_bleisteinF`, {forward}`TauCeti.continuous_bleisteinG`: continuity in
+  $`y`.
+* {forward}`TauCeti.bleisteinG_zero`, {forward}`TauCeti.bleisteinG_two_mul`,
+  {forward}`TauCeti.bleisteinG_apply_zero_eq_bleisteinF`, {forward}`TauCeti.bleisteinF_apply_zero`,
+  {forward}`TauCeti.bleisteinF_zero_zero`, {forward}`TauCeti.bleisteinG_zero_zero`,
+  {forward}`TauCeti.bleisteinF_one_one`: special values in terms of {name}`Real.Gamma` and
+  elementary evaluations.
+* {forward}`TauCeti.integrableOn_exp_mul_sub_pow_mul_rpow`,
+  {forward}`TauCeti.integrableOn_exp_mul_abs_sub_pow_mul_rpow`,
+  {forward}`TauCeti.integral_exp_mul_sub_pow_mul_rpow_eq_bleisteinF`,
+  {forward}`TauCeti.integral_exp_mul_abs_sub_pow_mul_rpow_eq_bleisteinG`,
+  {forward}`TauCeti.integral_exp_mul_rpow_smul_sum_eq_bleisteinF`: rescaling identities expressing
+  the canonical monomial, absolute-power, and polynomial integrals through
+  {forward (full := TauCeti.bleisteinF)}`bleisteinF`,
+  {forward (full := TauCeti.bleisteinG)}`bleisteinG`.
+* {forward}`TauCeti.integrableOn_bleistein_transformed`,
+  {forward}`TauCeti.norm_bleistein_remainder_le`: integrability and explicit uniform remainder bound
+  in the Bleistein $`w`-variable (DLMF 2.3.32).
+* {forward}`TauCeti.integrableOn_bleistein_of_amplitude_bound`,
+  {forward}`TauCeti.norm_exp_smul_integral_bleistein_sub_le`, and specializations to $`(0, k)` and
+  $`(0, \infty)`: absolute convergence and uniform asymptotic expansion of $`I(\alpha, x)` (DLMF
+  2.3.32).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.3(v), formulas 2.3.31–2.3.33,
-  <https://dlmf.nist.gov/2.3#v>.
+* NIST _Digital Library of Mathematical Functions_, §2.3(v), formulas 2.3.31–2.3.33,
+  {url}`https://dlmf.nist.gov/2.3#v`.
 * N. Bleistein, *Uniform asymptotic expansions of integrals with stationary point near algebraic
   singularity*, Comm. Pure Appl. Math. 19 (1966), 353–370.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 9, §9.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 9, §9.
 -/
 
 public section
@@ -77,25 +92,25 @@ open Filter MeasureTheory Set Topology
 
 namespace TauCeti
 
-/-! ### Definitions of `bleisteinF` and `bleisteinG` -/
+/-! ### Definitions of {forward}`bleisteinF` and {forward}`bleisteinG` -/
 
-/-- The coefficient integral `F_s(y)` of Bleistein's uniform expansion (DLMF 2.3.33):
-`∫₀^∞ exp(-τ²/2 + y τ) (τ - y)^s τ^{λ - 1} dτ`. -/
+/-- The coefficient integral $`F_s(y)` of Bleistein's uniform expansion (DLMF 2.3.33):
+$`\int_0^\infty \exp(-\tau^2/2 + y \tau) (\tau - y)^s \tau^{\lambda - 1} \, d\tau`. -/
 noncomputable def bleisteinF (lam : ℝ) (s : ℕ) (y : ℝ) : ℝ :=
   ∫ τ in Ioi (0 : ℝ), Real.exp (-τ ^ 2 / 2 + y * τ) * (τ - y) ^ s * τ ^ (lam - 1)
 
-/-- Unfolding `TauCeti.bleisteinF`. -/
+/-- Unfolding {name}`TauCeti.bleisteinF`. -/
 theorem bleisteinF_def (lam : ℝ) (s : ℕ) (y : ℝ) :
     bleisteinF lam s y =
       ∫ τ in Ioi (0 : ℝ), Real.exp (-τ ^ 2 / 2 + y * τ) * (τ - y) ^ s * τ ^ (lam - 1) :=
   (rfl)
 
-/-- The nonnegative comparison integral `G_N(y)` for the Bleistein remainder:
-`∫₀^∞ exp(-τ²/2 + y τ) |τ - y|^N τ^{λ - 1} dτ`. -/
+/-- The nonnegative comparison integral $`G_N(y)` for the Bleistein remainder:
+$`\int_0^\infty \exp(-\tau^2/2 + y \tau) |\tau - y|^N \tau^{\lambda - 1} \, d\tau`. -/
 noncomputable def bleisteinG (lam : ℝ) (N : ℕ) (y : ℝ) : ℝ :=
   ∫ τ in Ioi (0 : ℝ), Real.exp (-τ ^ 2 / 2 + y * τ) * |τ - y| ^ N * τ ^ (lam - 1)
 
-/-- Unfolding `TauCeti.bleisteinG`. -/
+/-- Unfolding {name}`TauCeti.bleisteinG`. -/
 theorem bleisteinG_def (lam : ℝ) (N : ℕ) (y : ℝ) :
     bleisteinG lam N y =
       ∫ τ in Ioi (0 : ℝ), Real.exp (-τ ^ 2 / 2 + y * τ) * |τ - y| ^ N * τ ^ (lam - 1) :=
@@ -103,7 +118,7 @@ theorem bleisteinG_def (lam : ℝ) (N : ℕ) (y : ℝ) :
 
 /-! ### Dominating Gaussian bounds, integrability, positivity, and continuity -/
 
-/-- Uniform Gaussian dominating function on `(0, ∞)` for `|y| ≤ R`. -/
+/-- Uniform Gaussian dominating function on $`(0, \infty)` for $`|y| \le R`. -/
 private noncomputable def bleisteinDomBound (lam : ℝ) (N : ℕ) (R τ : ℝ) : ℝ :=
   Real.exp (R ^ 2) * (1 + R) ^ N *
     ((τ ^ (lam - 1) + τ ^ ((N : ℝ) + lam - 1)) * Real.exp (-(1 / 4 : ℝ) * τ ^ 2))
@@ -167,7 +182,8 @@ private theorem bleisteinG_integrand_le_domBound {lam y R τ : ℝ} {N : ℕ} (h
         mul_le_mul hexp_le hpow_le (by positivity) (by positivity)
     _ = bleisteinDomBound lam N R τ := by simp only [bleisteinDomBound]; ring
 
-/-- The integrand of `bleisteinG lam N y` is integrable on `(0, ∞)` for `0 < lam` and all `y`. -/
+/-- The integrand of {lean}`bleisteinG lam N y` is integrable on $`(0, \infty)` for {lean}`0 < lam`
+and all {lean}`y`. -/
 theorem integrableOn_bleisteinG_integrand {lam : ℝ} (hlam : 0 < lam) (N : ℕ) (y : ℝ) :
     IntegrableOn (fun τ : ℝ => Real.exp (-τ ^ 2 / 2 + y * τ) * |τ - y| ^ N * τ ^ (lam - 1))
       (Ioi 0) := by
@@ -184,7 +200,8 @@ theorem integrableOn_bleisteinG_integrand {lam : ℝ} (hlam : 0 < lam) (N : ℕ)
   rw [Real.norm_of_nonneg hnonneg]
   exact bleisteinG_integrand_le_domBound le_rfl hτ
 
-/-- The integrand of `bleisteinF lam s y` is integrable on `(0, ∞)` for `0 < lam` and all `y`. -/
+/-- The integrand of {lean}`bleisteinF lam s y` is integrable on $`(0, \infty)` for {lean}`0 < lam`
+and all {lean}`y`. -/
 theorem integrableOn_bleisteinF_integrand {lam : ℝ} (hlam : 0 < lam) (s : ℕ) (y : ℝ) :
     IntegrableOn (fun τ : ℝ => Real.exp (-τ ^ 2 / 2 + y * τ) * (τ - y) ^ s * τ ^ (lam - 1))
       (Ioi 0) := by
@@ -198,13 +215,14 @@ theorem integrableOn_bleisteinF_integrand {lam : ℝ} (hlam : 0 < lam) (s : ℕ)
   rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _), abs_pow,
     abs_of_pos (Real.rpow_pos_of_pos hτ _)]
 
-/-- `bleisteinG lam N y` is nonnegative for all `lam`, `N`, and `y`. -/
+/-- {lean}`bleisteinG lam N y` is nonnegative for all {lean}`lam`, {lean}`N`, and {lean}`y`. -/
 theorem bleisteinG_nonneg (lam : ℝ) (N : ℕ) (y : ℝ) : 0 ≤ bleisteinG lam N y := by
   refine setIntegral_nonneg measurableSet_Ioi fun τ hτ => ?_
   exact mul_nonneg (mul_nonneg (Real.exp_nonneg _) (pow_nonneg (abs_nonneg _) _))
     (Real.rpow_nonneg hτ.le _)
 
-/-- For `0 < lam`, `bleisteinG lam N y` is strictly positive for all `N` and `y`. -/
+/-- For {lean}`0 < lam`, {lean}`bleisteinG lam N y` is strictly positive for all {lean}`N` and
+{lean}`y`. -/
 theorem bleisteinG_pos {lam : ℝ} (hlam : 0 < lam) (N : ℕ) (y : ℝ) : 0 < bleisteinG lam N y := by
   rw [bleisteinG_def, integral_pos_iff_support_of_nonneg_ae]
   · let c : ℝ := max 0 y + 1
@@ -229,7 +247,7 @@ theorem bleisteinG_pos {lam : ℝ} (hlam : 0 < lam) (N : ℕ) (y : ℝ) : 0 < bl
       (Real.rpow_nonneg hτ.le _)
   · exact integrableOn_bleisteinG_integrand hlam N y
 
-/-- Pointwise comparison `|bleisteinF lam s y| ≤ bleisteinG lam s y`. -/
+/-- Pointwise comparison {lean}`|bleisteinF lam s y| ≤ bleisteinG lam s y`. -/
 theorem abs_bleisteinF_le_bleisteinG (lam : ℝ) (s : ℕ) (y : ℝ) :
     |bleisteinF lam s y| ≤ bleisteinG lam s y := by
   rw [bleisteinF_def, bleisteinG_def, ← Real.norm_eq_abs]
@@ -238,7 +256,7 @@ theorem abs_bleisteinF_le_bleisteinG (lam : ℝ) (s : ℕ) (y : ℝ) :
   rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _), abs_pow,
     abs_of_pos (Real.rpow_pos_of_pos hτ _)]
 
-/-- For `0 < lam`, `bleisteinF lam s` is continuous on `ℝ`. -/
+/-- For {lean}`0 < lam`, {lean}`bleisteinF lam s` is continuous on $`\mathbb{R}`. -/
 theorem continuous_bleisteinF {lam : ℝ} (hlam : 0 < lam) (s : ℕ) :
     Continuous (bleisteinF lam s) := by
   rw [continuous_iff_continuousAt]
@@ -258,7 +276,7 @@ theorem continuous_bleisteinF {lam : ℝ} (hlam : 0 < lam) (s : ℕ) :
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with τ _
     exact Continuous.continuousAt (by fun_prop)
 
-/-- For `0 < lam`, `bleisteinG lam N` is continuous on `ℝ`. -/
+/-- For {lean}`0 < lam`, {lean}`bleisteinG lam N` is continuous on $`\mathbb{R}`. -/
 theorem continuous_bleisteinG {lam : ℝ} (hlam : 0 < lam) (N : ℕ) :
     Continuous (bleisteinG lam N) := by
   rw [continuous_iff_continuousAt]
@@ -282,17 +300,17 @@ theorem continuous_bleisteinG {lam : ℝ} (hlam : 0 < lam) (N : ℕ) :
 
 /-! ### Special values and parity checks -/
 
-/-- At `N = 0`, `bleisteinG lam 0 y` coincides with `bleisteinF lam 0 y`. -/
+/-- At $`N = 0`, {lean}`bleisteinG lam 0 y` coincides with {lean}`bleisteinF lam 0 y`. -/
 @[simp]
 theorem bleisteinG_zero (lam y : ℝ) : bleisteinG lam 0 y = bleisteinF lam 0 y := by
   simp [bleisteinG_def, bleisteinF_def]
 
-/-- Even-index comparison integrals coincide with the coefficient integrals: `G_{2m} = F_{2m}`. -/
+/-- Even-index comparison integrals coincide with the coefficient integrals: $`G_{2m} = F_{2m}`. -/
 theorem bleisteinG_two_mul (lam : ℝ) (m : ℕ) (y : ℝ) :
     bleisteinG lam (2 * m) y = bleisteinF lam (2 * m) y := by
   simp only [bleisteinG_def, bleisteinF_def, pow_mul, sq_abs]
 
-/-- At `y = 0`, `bleisteinG` and `bleisteinF` coincide for every order `N`. -/
+/-- At $`y = 0`, {name}`bleisteinG` and {name}`bleisteinF` coincide for every order {lean}`N`. -/
 @[simp]
 theorem bleisteinG_apply_zero_eq_bleisteinF (lam : ℝ) (N : ℕ) :
     bleisteinG lam N 0 = bleisteinF lam N 0 := by
@@ -300,8 +318,9 @@ theorem bleisteinG_apply_zero_eq_bleisteinF (lam : ℝ) (N : ℕ) :
   refine setIntegral_congr_fun measurableSet_Ioi fun τ (hτ : 0 < τ) => ?_
   rw [sub_zero, abs_of_pos hτ]
 
-/-- Evaluation at the coalescence point `y = 0` in terms of the Gamma function:
-`bleisteinF lam s 0 = 2 ^ ((lam + s) / 2 - 1) * Real.Gamma ((lam + s) / 2)` for `0 < lam + s`. -/
+/-- Evaluation at the coalescence point $`y = 0` in terms of the Gamma function:
+{lean}`bleisteinF lam s 0 = 2 ^ ((lam + s) / 2 - 1) * Real.Gamma ((lam + s) / 2)` for
+{lean}`0 < lam + s`. -/
 theorem bleisteinF_apply_zero {lam : ℝ} {s : ℕ} (h : 0 < lam + s) :
     bleisteinF lam s 0 = 2 ^ ((lam + s) / 2 - 1) * Real.Gamma ((lam + s) / 2) := by
   have hcongr : ∫ τ in Ioi (0 : ℝ), Real.exp (-τ ^ 2 / 2 + 0 * τ) * (τ - 0) ^ s * τ ^ (lam - 1) =
@@ -324,19 +343,19 @@ theorem bleisteinF_apply_zero {lam : ℝ} {s : ℕ} (h : 0 < lam + s) :
     ring
   rw [h2, (by ring : (lam + s - 1 + 1) / 2 = (lam + s) / 2)]
 
-/-- Evaluation at the origin `bleisteinF lam 0 0 = 2 ^ (lam / 2 - 1) * Real.Gamma (lam / 2)` for
-`0 < lam`. -/
+/-- Evaluation at the origin {lean}`bleisteinF lam 0 0 = 2 ^ (lam / 2 - 1) * Real.Gamma (lam / 2)`
+for {lean}`0 < lam`. -/
 theorem bleisteinF_zero_zero {lam : ℝ} (hlam : 0 < lam) :
     bleisteinF lam 0 0 = 2 ^ (lam / 2 - 1) * Real.Gamma (lam / 2) := by
   simpa using bleisteinF_apply_zero (s := 0) (by simpa using hlam)
 
-/-- Evaluation at the origin `bleisteinG lam 0 0 = 2 ^ (lam / 2 - 1) * Real.Gamma (lam / 2)` for
-`0 < lam`. -/
+/-- Evaluation at the origin {lean}`bleisteinG lam 0 0 = 2 ^ (lam / 2 - 1) * Real.Gamma (lam / 2)`
+for {lean}`0 < lam`. -/
 theorem bleisteinG_zero_zero {lam : ℝ} (hlam : 0 < lam) :
     bleisteinG lam 0 0 = 2 ^ (lam / 2 - 1) * Real.Gamma (lam / 2) := by
   rw [bleisteinG_zero, bleisteinF_zero_zero hlam]
 
-/-- For `lam = 1` and `s = 1`, `bleisteinF 1 1 y = 1` for every `y : ℝ`. -/
+/-- For $`\lambda = 1` and $`s = 1`, {lean}`bleisteinF 1 1 y = 1` for every $`y : \mathbb{R}`. -/
 @[simp]
 theorem bleisteinF_one_one (y : ℝ) : bleisteinF 1 1 y = 1 := by
   have hderiv : ∀ τ ∈ Ici (0 : ℝ), HasDerivAt (fun u : ℝ => -Real.exp (-u ^ 2 / 2 + y * u))
@@ -371,7 +390,7 @@ theorem bleisteinF_one_one (y : ℝ) : bleisteinF 1 1 y = 1 := by
   rw [hcongr, hftc]
   simp
 
-/-! ### Rescaling `w = τ / √x` and the uniform remainder bound -/
+/-! ### Rescaling $`w = \tau / \sqrt{x}` and the uniform remainder bound -/
 
 private theorem bleistein_scale_phase {x a τ : ℝ} (hx : 0 < x) :
     -x * (((Real.sqrt x)⁻¹ * τ) ^ 2 / 2 - a * ((Real.sqrt x)⁻¹ * τ)) =
@@ -409,8 +428,8 @@ private theorem bleistein_scale_rpow {lam x τ : ℝ} (hx : 0 < x) (hτ : 0 < τ
           congr 1
           ring
 
-/-- Integrability on `(0, ∞)` of the rescaled canonical monomial integrand
-`w ↦ exp (-x * (w ^ 2 / 2 - a * w)) * (w - a) ^ s * w ^ (λ - 1)` for `λ > 0` and `x > 0`. -/
+/-- Integrability on $`(0, \infty)` of the rescaled canonical monomial integrand
+$`w \mapsto \exp(-x (w^2/2 - a w)) (w - a)^s w^{\lambda - 1}` for $`\lambda > 0` and $`x > 0`. -/
 theorem integrableOn_exp_mul_sub_pow_mul_rpow {lam x : ℝ} (hlam : 0 < lam) (hx : 0 < x)
     (a : ℝ) (s : ℕ) :
     IntegrableOn (fun w : ℝ => Real.exp (-x * (w ^ 2 / 2 - a * w)) * (w - a) ^ s * w ^ (lam - 1))
@@ -425,8 +444,8 @@ theorem integrableOn_exp_mul_sub_pow_mul_rpow {lam x : ℝ} (hlam : 0 < lam) (hx
     Real.mul_rpow hb_pos.le hτ.le]
   ring
 
-/-- Change-of-scale identity expressing the canonical monomial integral on `(0, ∞)` in terms of
-`bleisteinF` for `x > 0` (behind DLMF 2.3.32–2.3.33). -/
+/-- Change-of-scale identity expressing the canonical monomial integral on $`(0, \infty)` in terms
+of {name}`bleisteinF` for $`x > 0` (behind DLMF 2.3.32–2.3.33). -/
 theorem integral_exp_mul_sub_pow_mul_rpow_eq_bleisteinF {lam x : ℝ} (hx : 0 < x) (a : ℝ)
     (s : ℕ) :
     ∫ w in Ioi (0 : ℝ), Real.exp (-x * (w ^ 2 / 2 - a * w)) * (w - a) ^ s * w ^ (lam - 1) =
@@ -450,8 +469,8 @@ theorem integral_exp_mul_sub_pow_mul_rpow_eq_bleisteinF {lam x : ℝ} (hx : 0 < 
   congr 2
   ring
 
-/-- Integrability on `(0, ∞)` of the rescaled canonical comparison integrand
-`w ↦ exp (-x * (w ^ 2 / 2 - a * w)) * |w - a| ^ N * w ^ (λ - 1)` for `λ > 0` and `x > 0`. -/
+/-- Integrability on $`(0, \infty)` of the rescaled canonical comparison integrand
+$`w \mapsto \exp(-x (w^2/2 - a w)) |w - a|^N w^{\lambda - 1}` for $`\lambda > 0` and $`x > 0`. -/
 theorem integrableOn_exp_mul_abs_sub_pow_mul_rpow {lam x : ℝ} (hlam : 0 < lam) (hx : 0 < x)
     (a : ℝ) (N : ℕ) :
     IntegrableOn (fun w : ℝ => Real.exp (-x * (w ^ 2 / 2 - a * w)) * |w - a| ^ N * w ^ (lam - 1))
@@ -467,7 +486,7 @@ theorem integrableOn_exp_mul_abs_sub_pow_mul_rpow {lam x : ℝ} (hlam : 0 < lam)
   ring
 
 /-- Change-of-scale identity expressing the canonical absolute-power comparison integral on
-`(0, ∞)` in terms of `bleisteinG` for `x > 0`. -/
+$`(0, \infty)` in terms of {name}`bleisteinG` for $`x > 0`. -/
 theorem integral_exp_mul_abs_sub_pow_mul_rpow_eq_bleisteinG {lam x : ℝ} (hx : 0 < x) (a : ℝ)
     (N : ℕ) :
     ∫ w in Ioi (0 : ℝ), Real.exp (-x * (w ^ 2 / 2 - a * w)) * |w - a| ^ N * w ^ (lam - 1) =
@@ -508,8 +527,8 @@ private theorem integrableOn_bleistein_poly {lam x : ℝ} (hlam : 0 < lam) (hx :
   congr 1
   ring
 
-/-- Integral on `(0, ∞)` of a truncated Taylor polynomial around `w = a` against Bleistein's
-canonical kernel, expressed in terms of `bleisteinF` (the polynomial part of DLMF 2.3.32). -/
+/-- Integral on $`(0, \infty)` of a truncated Taylor polynomial around $`w = a` against Bleistein's
+canonical kernel, expressed in terms of {name}`bleisteinF` (the polynomial part of DLMF 2.3.32). -/
 theorem integral_exp_mul_rpow_smul_sum_eq_bleisteinF [CompleteSpace E] {lam x : ℝ}
     (hlam : 0 < lam) (hx : 0 < x) (a : ℝ) (N : ℕ) (phi : ℕ → E) :
     ∫ w in Ioi (0 : ℝ), (Real.exp (-x * (w ^ 2 / 2 - a * w)) * w ^ (lam - 1)) •
@@ -560,9 +579,10 @@ private theorem integrableOn_bleistein_rem {lam a C x : ℝ} {N : ℕ} {f : ℝ 
         mul_le_mul_of_nonneg_left (hf w hw) hK_pos.le
     _ = C * (Real.exp (-x * (w ^ 2 / 2 - a * w)) * |w - a| ^ N * w ^ (lam - 1)) := by ring
 
-/-- When `f` is a.e. strongly measurable on `(0, ∞)` and satisfies the polynomial remainder bound
-`‖f w - ∑ s ∈ Finset.range N, (w - a) ^ s • phi s‖ ≤ C * |w - a| ^ N` on `(0, ∞)`, the Bleistein
-transformed integrand is integrable on `(0, ∞)` for all `0 < lam` and `0 < x`. -/
+/-- When {lean}`f` is a.e. strongly measurable on $`(0, \infty)` and satisfies the polynomial
+remainder bound {lean}`∀ w : ℝ, ‖f w - ∑ s ∈ Finset.range N, (w - a) ^ s • phi s‖ ≤ C * |w - a| ^ N`
+on $`(0, \infty)`, the Bleistein transformed integrand is integrable on $`(0, \infty)` for all
+{lean}`0 < lam` and $`0 < x`. -/
 theorem integrableOn_bleistein_transformed {lam a C x : ℝ} {N : ℕ} {f : ℝ → E} {phi : ℕ → E}
     (hlam : 0 < lam) (hx : 0 < x) (hfm : AEStronglyMeasurable f (volume.restrict (Ioi 0)))
     (hf : ∀ w > 0, ‖f w - ∑ s ∈ Finset.range N, ((w - a) ^ s) • phi s‖ ≤ C * |w - a| ^ N) :
@@ -572,9 +592,9 @@ theorem integrableOn_bleistein_transformed {lam a C x : ℝ} {N : ℕ} {f : ℝ 
     (integrableOn_bleistein_poly hlam hx a N phi)) (fun w _ => ?_) measurableSet_Ioi
   rw [Pi.add_apply, ← smul_add, sub_add_cancel]
 
-/-- Uniform remainder bound in the Bleistein `w`-variable (`κ = ∞`, DLMF 2.3.32) for functions
-valued in a real Banach space `E`. The data `a`, `phi`, and `C` may depend on an auxiliary
-parameter `α`; the estimate holds uniformly in that dependence. -/
+/-- Uniform remainder bound in the Bleistein $`w`-variable ($`\kappa = \infty`, DLMF 2.3.32) for
+functions valued in a real Banach space {lean}`E`. The data {lean}`a`, {lean}`phi`, and {lean}`C`
+may depend on an auxiliary parameter $`\alpha`; the estimate holds uniformly in that dependence. -/
 theorem norm_bleistein_remainder_le [CompleteSpace E] {lam a C x : ℝ} {N : ℕ} {f : ℝ → E}
     {phi : ℕ → E} (hlam : 0 < lam) (hx : 0 < x)
     (hfm : AEStronglyMeasurable f (volume.restrict (Ioi 0)))
@@ -607,11 +627,12 @@ theorem norm_bleistein_remainder_le [CompleteSpace E] {lam a C x : ℝ} {N : ℕ
       _ = C * (Real.exp (-x * (w ^ 2 / 2 - a * w)) * |w - a| ^ N * w ^ (lam - 1)) := by ring
   · rw [integral_const_mul, integral_exp_mul_abs_sub_pow_mul_rpow_eq_bleisteinG hx a N, mul_assoc]
 
-/-! ### Uniform expansion of the original Laplace-type integral `I(α, x)` (DLMF 2.3.32) -/
+/-! ### Uniform expansion of the original Laplace-type integral $`I(\alpha, x)` (DLMF 2.3.32) -/
 
-/-- Absolute convergence (Bochner integrability) of the original integral `I(α, x)` (DLMF 2.3.24)
-on a measurable set `s ⊆ I ∩ (0, ∞)` mapped onto `(0, ∞)` by `bleisteinW p α`, when the transformed
-amplitude satisfies a polynomial remainder bound on `(0, ∞)`. -/
+/-- Absolute convergence (Bochner integrability) of the original integral $`I(\alpha, x)` (DLMF
+2.3.24) on a measurable set $`s \subseteq I \cap (0, \infty)` mapped onto $`(0, \infty)` by
+{lean}`bleisteinW p α`, when the transformed amplitude satisfies a polynomial remainder bound on
+$`(0, \infty)`. -/
 theorem integrableOn_bleistein_of_amplitude_bound {p : ℝ → ℝ} {q : ℝ → E} {I s : Set ℝ}
     {lam α C x : ℝ} {N : ℕ} {phi : ℕ → E} (hlam : 0 < lam) (hx : 0 < x)
     (hI : IsOpen I) (hord : OrdConnected I) (h0I : 0 ∈ I) (hs_meas : MeasurableSet s)
@@ -625,8 +646,8 @@ theorem integrableOn_bleistein_of_amplitude_bound {p : ℝ → ℝ} {q : ℝ →
   rw [← integrableOn_bleistein_iff hI hord h0I hs_meas hs hα hp hpα hp''_pos hp', himg]
   exact integrableOn_bleistein_transformed hlam hx hfm hf
 
-/-- Explicit uniform asymptotic expansion of `Real.exp (x * p 0) • I(α, x)` (DLMF 2.3.32) on a
-measurable domain `s ⊆ I ∩ (0, ∞)` with `bleisteinW p α '' s = Ioi 0`. -/
+/-- Explicit uniform asymptotic expansion of $`\exp(x p(0)) \cdot I(\alpha, x)` (DLMF 2.3.32) on a
+measurable domain $`s \subseteq I \cap (0, \infty)` with {lean}`bleisteinW p α '' s = Ioi 0`. -/
 theorem norm_exp_smul_integral_bleistein_sub_le [CompleteSpace E] {p : ℝ → ℝ} {q : ℝ → E}
     {I s : Set ℝ} {lam α C x : ℝ} {N : ℕ} {phi : ℕ → E} (hlam : 0 < lam) (hx : 0 < x)
     (hI : IsOpen I) (hord : OrdConnected I) (h0I : 0 ∈ I) (hs_meas : MeasurableSet s)
@@ -645,9 +666,9 @@ theorem norm_exp_smul_integral_bleistein_sub_le [CompleteSpace E] {p : ℝ → �
     ← Real.exp_add, hzero, Real.exp_zero, one_smul]
   exact norm_bleistein_remainder_le hlam hx hfm hf
 
-/-- Absolute convergence of `I(α, x)` on a finite interval `(0, k)` when `p t → +∞` as `t → k⁻`,
-`q` is continuous on `(0, k)`, and the transformed amplitude satisfies a polynomial remainder
-bound. -/
+/-- Absolute convergence of $`I(\alpha, x)` on a finite interval $`(0, k)` when $`p t \to +\infty`
+as $`t \to k^-`, {lean}`q` is continuous on $`(0, k)`, and the transformed amplitude satisfies a
+polynomial remainder bound. -/
 theorem integrableOn_bleistein_Ioo_of_tendsto_atTop {p : ℝ → ℝ} {q : ℝ → E} {I : Set ℝ}
     {lam α k C x : ℝ} {N : ℕ} {phi : ℕ → E} (hlam : 0 < lam) (hx : 0 < x) (hk : 0 < k)
     (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ico 0 k ⊆ I) (hα : α ∈ I)
@@ -672,8 +693,8 @@ theorem integrableOn_bleistein_Ioo_of_tendsto_atTop {p : ℝ → ℝ} {q : ℝ �
     measurableSet_Ioo hs hα hp hpα hp''_pos hp' himg (hcont.aestronglyMeasurable measurableSet_Ioi)
     hf
 
-/-- Uniform asymptotic expansion of `Real.exp (x * p 0) • I(α, x)` on a finite interval `(0, k)`
-when `p t → +∞` as `t → k⁻` (DLMF 2.3.32). -/
+/-- Uniform asymptotic expansion of $`\exp(x p(0)) \cdot I(\alpha, x)` on a finite interval
+$`(0, k)` when $`p t \to +\infty` as $`t \to k^-` (DLMF 2.3.32). -/
 theorem norm_exp_smul_integral_bleistein_Ioo_sub_le [CompleteSpace E] {p : ℝ → ℝ} {q : ℝ → E}
     {I : Set ℝ} {lam α k C x : ℝ} {N : ℕ} {phi : ℕ → E} (hlam : 0 < lam) (hx : 0 < x)
     (hk : 0 < k) (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ico 0 k ⊆ I) (hα : α ∈ I)
@@ -701,8 +722,9 @@ theorem norm_exp_smul_integral_bleistein_Ioo_sub_le [CompleteSpace E] {p : ℝ �
     measurableSet_Ioo hs hα hp hpα hp''_pos hp' himg (hcont.aestronglyMeasurable measurableSet_Ioi)
     hf
 
-/-- Absolute convergence of `I(α, x)` on `(0, ∞)` when `p t → +∞` as `t → +∞`, `q` is continuous on
-`(0, ∞)`, and the transformed amplitude satisfies a polynomial remainder bound. -/
+/-- Absolute convergence of $`I(\alpha, x)` on $`(0, \infty)` when $`p t \to +\infty` as
+$`t \to +\infty`, {lean}`q` is continuous on $`(0, \infty)`, and the transformed amplitude satisfies
+a polynomial remainder bound. -/
 theorem integrableOn_bleistein_Ioi_of_tendsto_atTop {p : ℝ → ℝ} {q : ℝ → E} {I : Set ℝ}
     {lam α C x : ℝ} {N : ℕ} {phi : ℕ → E} (hlam : 0 < lam) (hx : 0 < x) (hI : IsOpen I)
     (hord : OrdConnected I) (hsub : Ici 0 ⊆ I) (hα : α ∈ I) (hp : ContDiffOn ℝ 2 p I)
@@ -726,8 +748,8 @@ theorem integrableOn_bleistein_Ioi_of_tendsto_atTop {p : ℝ → ℝ} {q : ℝ �
   exact integrableOn_bleistein_of_amplitude_bound hlam hx hI hord (hsub le_rfl) measurableSet_Ioi
     hs hα hp hpα hp''_pos hp' himg (hcont.aestronglyMeasurable measurableSet_Ioi) hf
 
-/-- Uniform asymptotic expansion of `Real.exp (x * p 0) • I(α, x)` on `(0, ∞)` when `p t → +∞` as
-`t → +∞` (DLMF 2.3.32). -/
+/-- Uniform asymptotic expansion of $`\exp(x p(0)) \cdot I(\alpha, x)` on $`(0, \infty)` when
+$`p t \to +\infty` as $`t \to +\infty` (DLMF 2.3.32). -/
 theorem norm_exp_smul_integral_bleistein_Ioi_sub_le [CompleteSpace E] {p : ℝ → ℝ} {q : ℝ → E}
     {I : Set ℝ} {lam α C x : ℝ} {N : ℕ} {phi : ℕ → E} (hlam : 0 < lam) (hx : 0 < x)
     (hI : IsOpen I) (hord : OrdConnected I) (hsub : Ici 0 ⊆ I) (hα : α ∈ I)

@@ -12,42 +12,48 @@ import TauCeti.Analysis.BoundedVariation.Representation
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives and absolutely continuous derivative measures
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` and let `u : E → ℝ`.
-This file compares the weak derivatives of `TauCeti.HasWeakFDerivOn` with the derivative measure
-`Du = σ_u |Du|` of `TauCeti.Analysis.BoundedVariation.PolarDecomposition`, where `|Du|` is the
-variation measure `TauCeti.variationMeasure` on `Ω` and `σ_u` is the polar density
-`TauCeti.polarDensity`. Write `μ_Ω = μ.comap (↑)` for the measure `μ` seen on the subtype `Ω`.
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` and let
+$`u : E \to \mathbb{R}`. This file compares the weak derivatives of {name}`TauCeti.HasWeakFDerivOn`
+with the derivative measure $`Du = \sigma_u |Du|` of
+{module}`TauCeti.Analysis.BoundedVariation.PolarDecomposition`, where $`|Du|` is the variation
+measure {name}`TauCeti.variationMeasure` on $`\Omega` and $`\sigma_u` is the polar density
+{name}`TauCeti.polarDensity`. Write $`\mu_{\Omega} = \operatorname{comap}(\uparrow, \mu)`, the comap
+of $`\mu` along the coercion for the measure $`\mu` seen on the subtype $`\Omega`.
 
 * Against any measure finite on compact sets, the variation measure of a weakly differentiable
-  function has the norm of the weak derivative as density, `|Du| = ‖U‖ μ_Ω` for the weak
-  derivative `U` (`TauCeti.HasWeakFDerivOn.variationMeasure_eq_withDensity`), and the polar
-  density is the direction of the weak gradient `∇u`: `‖∇u‖ σ_u = ∇u` at `μ`-almost every point
-  of `Ω` (`TauCeti.HasWeakFDerivOn.ae_norm_smul_polarDensity_eq`). Together these say that the
-  derivative measure is `Du = ∇u μ_Ω`.
-* Conversely, if `u` is locally integrable with locally finite variation and `|Du|` is absolutely
-  continuous with respect to `μ_Ω`, then `u` is weakly differentiable, with weak gradient
-  `(d|Du| / dμ_Ω) σ_u` extended by zero outside `Ω`
-  (`TauCeti.hasWeakFDerivOn_of_absolutelyContinuous`). This density satisfies
-  `∫_A ‖(d|Du| / dμ_Ω) σ_u‖ dμ_Ω ≤ |Du|(A)`
-  (`TauCeti.setLIntegral_enorm_rnDeriv_smul_polarDensity_le`). Thus a function
-  has a weak derivative on `Ω` exactly when it is locally integrable with locally finite variation
-  and an absolutely continuous derivative measure (`TauCeti.exists_hasWeakFDerivOn_iff`). For an
-  integrable function of bounded variation the weak gradient is integrable, so such a function
-  lies in `W^{1,1}(Ω)` (`TauCeti.MemBV.exists_hasWeakFDerivOn_integrableOn`).
+  function has the norm of the weak derivative as density, $`|Du| = \|U\| \mu_{\Omega}` for the weak
+  derivative $`U` ({forward}`TauCeti.HasWeakFDerivOn.variationMeasure_eq_withDensity`), and the
+  polar density is the direction of the weak gradient $`\nabla u`:
+  $`\|\nabla u\| \sigma_u = \nabla u` at $`\mu`-almost every point of $`\Omega`
+  ({forward}`TauCeti.HasWeakFDerivOn.ae_norm_smul_polarDensity_eq`). Together these say that the
+  derivative measure is $`Du = \nabla u \, \mu_{\Omega}`.
+* Conversely, if $`u` is locally integrable with locally finite variation and $`|Du|` is absolutely
+  continuous with respect to $`\mu_{\Omega}`, then $`u` is weakly differentiable, with weak gradient
+  $`(d|Du| / d\mu_{\Omega}) \sigma_u` extended by zero outside $`\Omega`
+  ({forward}`TauCeti.hasWeakFDerivOn_of_absolutelyContinuous`). This density satisfies
+  $`\int_A \|(d|Du| / d\mu_{\Omega}) \sigma_u\| \, d\mu_{\Omega} \le |Du|(A)`
+  ({forward}`TauCeti.setLIntegral_enorm_rnDeriv_smul_polarDensity_le`). Thus a function has a weak
+  derivative on $`\Omega` exactly when it is locally integrable with locally finite variation and an
+  absolutely continuous derivative measure ({forward}`TauCeti.exists_hasWeakFDerivOn_iff`). For an
+  integrable function of bounded variation the weak gradient is integrable, so such a function lies
+  in $`W^{1,1}(\Omega)` ({forward}`TauCeti.MemBV.exists_hasWeakFDerivOn_integrableOn`).
 
 No measure hypothesis beyond finiteness on compact sets is assumed in either direction, since both
-sides are defined relative to the same `μ`.
+sides are defined relative to the same $`\mu`.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
-  Problems*, §3.1 (`W^{1,1}` as the functions whose derivative measure is absolutely
+  Problems*, §3.1 ($`W^{1,1}` as the functions whose derivative measure is absolutely
   continuous).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.1.
 -/
 
@@ -63,9 +69,10 @@ open scoped ENNReal Distributions RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω : Opens E} {u : E → ℝ}
 
-/-- **The variation measure of a weakly differentiable function.** If `u` has weak derivative `U`
-on `Ω`, then for any measure `μ` finite on compact sets `|Du| = ‖U‖ μ_Ω`: the variation measure
-has the norm of the weak derivative as density with respect to `μ` on `Ω`. -/
+/-- *The variation measure of a weakly differentiable function.* If {lean}`u` has weak derivative
+{lean}`U` on {lean}`Ω`, then for any measure {lean}`μ` finite on compact sets
+$`|Du| = \|U\| \mu_{\Omega}`: the variation measure has the norm of the weak derivative as density
+with respect to {lean}`μ` on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.variationMeasure_eq_withDensity [IsFiniteMeasureOnCompacts μ]
     {U : E → E →L[ℝ] ℝ} (h : HasWeakFDerivOn μ Ω u U) :
     variationMeasure μ Ω u = (μ.comap ((↑) : Ω → E)).withDensity fun x => ‖U x‖ₑ := by
@@ -91,11 +98,11 @@ theorem HasWeakFDerivOn.variationMeasure_eq_withDensity [IsFiniteMeasureOnCompac
   congr 1 with x
   exact e.eNorm_map (U x)
 
-/-- **The polar density of a weakly differentiable function** is the direction of its weak
-gradient. If `u` has weak gradient `g` on `Ω`, then for any measure `μ` finite on compact sets
-`‖g‖ σ_u = g` at `μ`-almost every point of `Ω`. With
-`TauCeti.HasWeakFDerivOn.variationMeasure_eq_withDensity` this says that the derivative measure is
-`Du = σ_u |Du| = g μ_Ω`. -/
+/-- *The polar density of a weakly differentiable function* is the direction of its weak gradient.
+If {lean}`u` has weak gradient {lean}`g` on {lean}`Ω`, then for any measure {lean}`μ` finite on
+compact sets $`\|g\| \sigma_u = g` at {lean}`μ`-almost every point of {lean}`Ω`. With
+{name}`TauCeti.HasWeakFDerivOn.variationMeasure_eq_withDensity` this says that the derivative
+measure is $`Du = \sigma_u |Du| = g \mu_{\Omega}`. -/
 theorem HasWeakFDerivOn.ae_norm_smul_polarDensity_eq [IsFiniteMeasureOnCompacts μ] {g : E → E}
     (h : HasWeakFDerivOn μ Ω u fun x => innerSL ℝ (g x)) :
     ∀ᵐ x : Ω ∂μ.comap (↑), ‖g x‖ • polarDensity μ Ω u x = g x := by
@@ -114,10 +121,10 @@ theorem HasWeakFDerivOn.ae_norm_smul_polarDensity_eq [IsFiniteMeasureOnCompacts 
   exact ae_norm_smul_polarDensity_eq_of_forall_integral_divergenceCLM_mul_eq
     h.locallyIntegrableOn hgloc hdiv
 
-/-- **The density of an absolutely continuous variation measure is controlled by it.** If `u` is
-locally integrable on `Ω` with locally finite variation there and `|Du| ≪ μ_Ω`, then for every
-measurable `A ⊆ Ω` the density `(d|Du| / dμ_Ω) σ_u` satisfies
-`∫_A ‖(d|Du| / dμ_Ω) σ_u‖ dμ_Ω ≤ |Du|(A)`. -/
+/-- *The density of an absolutely continuous variation measure is controlled by it.* If {lean}`u` is
+locally integrable on {lean}`Ω` with locally finite variation there and $`|Du| \ll \mu_{\Omega}`,
+then for every measurable $`A \subseteq \Omega` the density $`(d|Du| / d\mu_{\Omega}) \sigma_u`
+satisfies $`\int_A \|(d|Du| / d\mu_{\Omega}) \sigma_u\| \, d\mu_{\Omega} \le |Du|(A)`. -/
 theorem setLIntegral_enorm_rnDeriv_smul_polarDensity_le [IsFiniteMeasureOnCompacts μ]
     (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
@@ -139,10 +146,11 @@ theorem setLIntegral_enorm_rnDeriv_smul_polarDensity_le [IsFiniteMeasureOnCompac
         (ae_norm_polarDensity_eq_one hu hfin).mono fun x hx => by simp [← ofReal_norm, hx]
     _ = variationMeasure μ Ω u A := by simp
 
-/-- **A function with an absolutely continuous derivative measure is weakly differentiable.** If
-`u` is locally integrable on `Ω` with locally finite variation there, and its variation measure
-`|Du|` is absolutely continuous with respect to `μ` on `Ω`, then `u` has the weak gradient
-`(d|Du| / dμ_Ω) σ_u` on `Ω`, extended by zero outside `Ω`. -/
+/-- *A function with an absolutely continuous derivative measure is weakly differentiable.* If
+{lean}`u` is locally integrable on {lean}`Ω` with locally finite variation there, and its variation
+measure $`|Du|` is absolutely continuous with respect to {lean}`μ` on {lean}`Ω`, then {lean}`u` has
+the weak gradient $`(d|Du| / d\mu_{\Omega}) \sigma_u` on {lean}`Ω`, extended by zero outside
+{lean}`Ω`. -/
 theorem hasWeakFDerivOn_of_absolutelyContinuous [IsFiniteMeasureOnCompacts μ]
     (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
@@ -186,10 +194,10 @@ theorem hasWeakFDerivOn_of_absolutelyContinuous [IsFiniteMeasureOnCompacts μ]
   rw [real_inner_comm]
   ring
 
-/-- **Weak differentiability through the derivative measure.** Against any measure finite on
-compact sets, `u` has a weak derivative on `Ω` exactly when it is locally integrable on `Ω` with
-locally finite variation there and its variation measure `|Du|` is absolutely continuous with
-respect to `μ` on `Ω`. -/
+/-- *Weak differentiability through the derivative measure.* Against any measure finite on compact
+sets, {lean}`u` has a weak derivative on {lean}`Ω` exactly when it is locally integrable on
+{lean}`Ω` with locally finite variation there and its variation measure $`|Du|` is absolutely
+continuous with respect to {lean}`μ` on {lean}`Ω`. -/
 theorem exists_hasWeakFDerivOn_iff [IsFiniteMeasureOnCompacts μ] :
     (∃ U : E → E →L[ℝ] ℝ, HasWeakFDerivOn μ Ω u U) ↔
       LocallyIntegrableOn u Ω μ ∧
@@ -202,10 +210,10 @@ theorem exists_hasWeakFDerivOn_iff [IsFiniteMeasureOnCompacts μ] :
   rw [h.variationMeasure_eq_withDensity]
   exact withDensity_absolutelyContinuous _ _
 
-/-- **An integrable function of bounded variation with an absolutely continuous derivative
-measure lies in `W^{1,1}(Ω)`.** If `u` is integrable on `Ω` with finite total variation there,
-and its variation measure is absolutely continuous with respect to `μ` on `Ω`, then `u` has a weak
-gradient on `Ω` which is integrable on `Ω`. -/
+/-- *An integrable function of bounded variation with an absolutely continuous derivative measure
+lies in $`W^{1,1}(\Omega)`.* If {lean}`u` is integrable on {lean}`Ω` with finite total variation
+there, and its variation measure is absolutely continuous with respect to {lean}`μ` on {lean}`Ω`,
+then {lean}`u` has a weak gradient on {lean}`Ω` which is integrable on {lean}`Ω`. -/
 theorem MemBV.exists_hasWeakFDerivOn_integrableOn [IsFiniteMeasureOnCompacts μ]
     (hu : MemBV μ Ω u) (hac : variationMeasure μ Ω u ≪ μ.comap ((↑) : Ω → E)) :
     ∃ g : E → E, HasWeakFDerivOn μ Ω u (fun x => innerSL ℝ (g x)) ∧ IntegrableOn g Ω μ := by

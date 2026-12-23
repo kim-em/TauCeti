@@ -13,46 +13,52 @@ import TauCeti.Analysis.BoundedVariation.Submodularity
 import TauCeti.Analysis.BoundedVariation.Weighted.Frontier
 import TauCeti.MeasureTheory.Measure.BallRadius
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isoperimetric profile of clusters
 
-Let `W` be a weight on a finite-dimensional real inner product space `E`, with measure
-`μ = e^{−W} · volume`. For `q ≥ 1` and a vector `v ∈ ℝ^q`, the **isoperimetric profile**
-`I_μ^{(q−1)}(v)` (`TauCeti.isoperimetricProfile W q v`) is the infimum of the total perimeters of
-the `q`-clusters whose cells have the measures `v_1, …, v_q`, in `[0, ∞]`. The constraint is
-`μ(Ω_i) = ENNReal.ofReal v_i`, so a negative coordinate is read as `0`. When `μ(E) = 1` the
-relevant vectors lie on the probability simplex `Δ^{(q−1)}`, and a cluster attaining the profile
-at its own measure vector is a minimizing cluster.
+Let $`W` be a weight on a finite-dimensional real inner product space $`E`, with measure
+$`\mu = e^{-W} \cdot \operatorname{volume}`. For $`q \ge 1` and a vector $`v \in \mathbb{R}^q`, the
+*isoperimetric profile* $`I_{\mu}^{(q-1)}(v)` ({forward}`TauCeti.isoperimetricProfile` applied to
+$`W`, $`q`, $`v`) is the infimum of the total perimeters of the $`q`-clusters whose cells have the
+measures $`v_1, \ldots, v_q`, in $`[0, \infty]`. The constraint is $`\mu(\Omega_i) =`
+{name}`ENNReal.ofReal` $`v_i`, so a negative coordinate is read as $`0`. When $`\mu(E) = 1` the
+relevant vectors lie on the probability simplex $`\Delta^{(q-1)}`, and a cluster attaining the
+profile at its own measure vector is a minimizing cluster.
 
 * The profile is at most the total perimeter of each competitor
-  (`TauCeti.isoperimetricProfile_le`, `TauCeti.le_isoperimetricProfile_iff`), and it is finite
-  exactly when some cluster has the cell measures `ENNReal.ofReal v_i`
-  (`TauCeti.isoperimetricProfile_lt_top_iff`).
-* It is invariant under permuting the coordinates of `v`
-  (`TauCeti.isoperimetricProfile_comp_perm`).
-* For a `C¹` weight, grouping cells along `f : Fin p → Fin q` does not increase the perimeter, so
-  for nonnegative `w` the profile at the grouped vector `k ↦ Σ_{f j = k} w_j` is at most the
-  profile at `w` (`TauCeti.isoperimetricProfile_sum_fiber_le`). Two special cases: padding a
-  vector with zero coordinates (`TauCeti.isoperimetricProfile_eq_comp`), and, for a finite
-  measure, the vanishing of the profile at the vectors `μ(E) e_i`, the vertices of the simplex
-  when `μ(E) = 1` (`TauCeti.isoperimetricProfile_pi_single`).
-* For two cells, a `C¹` weight and a finite measure, the profile at `(v_1, v_2)` with `0 ≤ v_1`
-  and `v_1 + v_2 = μ(E)` is the infimum of the weighted perimeters of sets of measure `v_1`
-  (`TauCeti.isoperimetricProfile_two`).
-* In dimension at least one, for a `C¹` weight whose measure is finite, every nonnegative `v`
-  with `Σ v_i = μ(E)` is the measure vector of a cluster, so the profile is finite there
-  (`TauCeti.exists_cluster_weightedMeasure_cell_eq`, `TauCeti.isoperimetricProfile_lt_top`). The
-  cells are concentric annuli `{r_{i−1} ≤ ‖x‖ < r_i}`: the measure of the ball `B(0, r)` is
-  continuous and strictly increasing in `r`, spheres being null and `e^{−W}` positive
-  (`MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`,
-  `TauCeti.strictMonoOn_weightedMeasure_ball`), so the radii can be chosen by the intermediate
-  value theorem; each annulus has finite weighted
-  perimeter since its frontier lies on two spheres, on which `e^{−W}` is bounded.
+  ({forward}`TauCeti.isoperimetricProfile_le`, {forward}`TauCeti.le_isoperimetricProfile_iff`), and
+  it is finite exactly when some cluster has the cell measures {name}`ENNReal.ofReal` $`v_i`
+  ({forward}`TauCeti.isoperimetricProfile_lt_top_iff`).
+* It is invariant under permuting the coordinates of $`v`
+  ({forward}`TauCeti.isoperimetricProfile_comp_perm`).
+* For a $`C^1` weight, grouping cells along {forward_lean (ns := TauCeti)}`(f : Fin p → Fin q)` does
+  not increase the perimeter, so for nonnegative $`w` the profile at the grouped vector
+  $`k \mapsto \Sigma_{f j = k} w_j` is at most the profile at $`w`
+  ({forward}`TauCeti.isoperimetricProfile_sum_fiber_le`). Two special cases: padding a vector with
+  zero coordinates ({forward}`TauCeti.isoperimetricProfile_eq_comp`), and, for a finite measure, the
+  vanishing of the profile at the vectors $`\mu(E) e_i`, the vertices of the simplex when
+  $`\mu(E) = 1` ({forward}`TauCeti.isoperimetricProfile_pi_single`).
+* For two cells, a $`C^1` weight and a finite measure, the profile at $`(v_1, v_2)` with
+  $`0 \le v_1` and $`v_1 + v_2 = \mu(E)` is the infimum of the weighted perimeters of sets of
+  measure $`v_1` ({forward}`TauCeti.isoperimetricProfile_two`).
+* In dimension at least one, for a $`C^1` weight whose measure is finite, every nonnegative $`v`
+  with $`\Sigma v_i = \mu(E)` is the measure vector of a cluster, so the profile is finite there
+  ({forward}`TauCeti.exists_cluster_weightedMeasure_cell_eq`,
+  {forward}`TauCeti.isoperimetricProfile_lt_top`). The cells are concentric annuli
+  $`\{r_{i-1} \le \|x\| < r_i\}`: the measure of the ball $`B(0, r)` is continuous and strictly
+  increasing in $`r`, spheres being null and $`e^{-W}` positive
+  ({name}`MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`,
+  {name}`TauCeti.strictMonoOn_weightedMeasure_ball`), so the radii can be chosen by the intermediate
+  value theorem; each annulus has finite weighted perimeter since its frontier lies on two spheres,
+  on which $`e^{-W}` is bounded.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Sections 1 and 4.
 -/
 
@@ -68,15 +74,15 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {p q : ℕ} {v : Fin q → ℝ}
 
-/-- The **isoperimetric profile** `I_μ^{(q−1)}(v)`: the infimum of the total perimeters of the
-`q`-clusters `Ω` with `μ(Ω_i) = ENNReal.ofReal v_i` for every `i`, where `μ = e^{−W} · volume`.
-A negative coordinate of `v` is thus read as `0`. The profile is `∞` when no cluster has these
-cell measures. -/
+/-- The *isoperimetric profile* $`I_{\mu}^{(q-1)}(v)`: the infimum of the total perimeters of the
+{lean}`q`-clusters $`\Omega` with $`\mu(\Omega_i) =` {name}`ENNReal.ofReal` $`v_i` for every $`i`,
+where $`\mu = e^{-W} \cdot \operatorname{volume}`. A negative coordinate of {lean}`v` is thus read
+as $`0`. The profile is $`\infty` when no cluster has these cell measures. -/
 def isoperimetricProfile (W : E → ℝ) (q : ℕ) (v : Fin q → ℝ) : ℝ≥0∞ :=
   ⨅ (Ω : Cluster W q) (_ : ∀ i, weightedMeasure W (Ω.cell i) = ENNReal.ofReal (v i)),
     Ω.perimeter
 
-/-- Unfolding `TauCeti.isoperimetricProfile`. -/
+/-- Unfolding {name}`TauCeti.isoperimetricProfile`. -/
 theorem isoperimetricProfile_def :
     isoperimetricProfile W q v =
       ⨅ (Ω : Cluster W q) (_ : ∀ i, weightedMeasure W (Ω.cell i) = ENNReal.ofReal (v i)),
@@ -98,8 +104,8 @@ theorem le_isoperimetricProfile_iff {c : ℝ≥0∞} :
         c ≤ Ω.perimeter :=
   le_iInf₂_iff
 
-/-- The isoperimetric profile is finite exactly when some cluster `Ω` has
-`μ(Ω_i) = ENNReal.ofReal v_i` for every `i` (a negative `v_i` is read as `0`). -/
+/-- The isoperimetric profile is finite exactly when some cluster $`\Omega` has $`\mu(\Omega_i) =`
+{name}`ENNReal.ofReal` $`v_i` for every $`i` (a negative $`v_i` is read as $`0`). -/
 theorem isoperimetricProfile_lt_top_iff :
     isoperimetricProfile W q v < ⊤ ↔
       ∃ Ω : Cluster W q, ∀ i, weightedMeasure W (Ω.cell i) = ENNReal.ofReal (v i) := by
@@ -123,10 +129,10 @@ theorem isoperimetricProfile_comp_perm (σ : Equiv.Perm (Fin q)) :
 
 /-! ### Grouping and padding -/
 
-/-- **Grouping cells.** For a `C¹` weight, a map `f : Fin p → Fin q` and a nonnegative
-`w : Fin p → ℝ`, the profile at the grouped vector `k ↦ Σ_{f j = k} w_j` is at most the profile at
-`w`: grouping the cells of a `p`-cluster along `f` gives a `q`-cluster with these cell measures and
-no larger total perimeter. -/
+/-- *Grouping cells.* For a $`C^1` weight, a map {lean}`f : Fin p → Fin q` and a nonnegative
+{lean}`w : Fin p → ℝ`, the profile at the grouped vector $`k \mapsto \Sigma_{f j = k} w_j` is at
+most the profile at {lean}`w`: grouping the cells of a {lean}`p`-cluster along {lean}`f` gives a
+{lean}`q`-cluster with these cell measures and no larger total perimeter. -/
 theorem isoperimetricProfile_sum_fiber_le (hW : ContDiff ℝ 1 W) (f : Fin p → Fin q)
     {w : Fin p → ℝ} (hw : ∀ j, 0 ≤ w j) :
     isoperimetricProfile W q (fun k => ∑ j ∈ Finset.univ.filter (f · = k), w j) ≤
@@ -137,10 +143,10 @@ theorem isoperimetricProfile_sum_fiber_le (hW : ContDiff ℝ 1 W) (f : Fin p →
     ENNReal.ofReal_sum_of_nonneg fun j _ => hw j]
   exact Finset.sum_congr rfl fun j _ => hΩ j
 
-/-- **Padding with empty cells.** For a `C¹` weight, if `v` is nonpositive off the range of an
-injective map `f : Fin p → Fin q`, then `I_μ^{(q−1)}(v) ≤ I_μ^{(p−1)}(v ∘ f)`. Placing the
-cells of a `p`-cluster at the indices `f j` and leaving the other cells empty gives a
-`q`-cluster. -/
+/-- *Padding with empty cells.* For a $`C^1` weight, if {lean}`v` is nonpositive off the range of an
+injective map {lean}`f : Fin p → Fin q`, then $`I_{\mu}^{(q-1)}(v) \le I_{\mu}^{(p-1)}(v \circ f)`.
+Placing the cells of a {lean}`p`-cluster at the indices $`f(j)` and leaving the other cells empty
+gives a {lean}`q`-cluster. -/
 theorem isoperimetricProfile_le_comp (hW : ContDiff ℝ 1 W) {f : Fin p → Fin q}
     (hf : Function.Injective f) (hv₀ : ∀ k, k ∉ range f → v k ≤ 0) :
     isoperimetricProfile W q v ≤ isoperimetricProfile W p (v ∘ f) := by
@@ -153,9 +159,9 @@ theorem isoperimetricProfile_le_comp (hW : ContDiff ℝ 1 W) {f : Fin p → Fin 
   · rw [ENNReal.ofReal_eq_zero.2 (hv₀ k hk)]
     exact Finset.sum_eq_zero fun j hj => (hk ⟨j, (Finset.mem_filter.1 hj).2⟩).elim
 
-/-- **Deleting zero coordinates.** If `v` is nonpositive outside the range of an injection `f`,
-its profile is unchanged by restricting to that range. For the reverse of
-`isoperimetricProfile_le_comp`, group the extra zero-mass cells into the surviving cells. -/
+/-- *Deleting zero coordinates.* If {lean}`v` is nonpositive outside the range of an injection
+{lean}`f`, its profile is unchanged by restricting to that range. For the reverse of
+{name}`isoperimetricProfile_le_comp`, group the extra zero-mass cells into the surviving cells. -/
 theorem isoperimetricProfile_eq_comp (hW : ContDiff ℝ 1 W) {f : Fin p → Fin q}
     (hf : Function.Injective f) (hv₀ : ∀ k, k ∉ range f → v k ≤ 0) :
     isoperimetricProfile W q v = isoperimetricProfile W p (v ∘ f) := by
@@ -180,9 +186,10 @@ theorem isoperimetricProfile_eq_comp (hW : ContDiff ℝ 1 W) {f : Fin p → Fin 
     rw [hΩ, ENNReal.ofReal_eq_zero.2 (hv₀ l hs)]
   · simp [hgf k]
 
-/-- **The profile vanishes at the vertices.** For a `C¹` weight whose measure `μ` is finite, the
-profile at the vertex `μ(E) e_i` is `0`, attained by the cluster with `i`-th cell `E` and all other
-cells empty. When `μ` is a probability measure, these are the vertices `e_i` of the simplex. -/
+/-- *The profile vanishes at the vertices.* For a $`C^1` weight whose measure $`\mu` is finite, the
+profile at the vertex $`\mu(E) e_i` is $`0`, attained by the cluster with {lean}`i`-th cell
+{lean}`E` and all other cells empty. When $`\mu` is a probability measure, these are the vertices
+$`e_i` of the simplex. -/
 @[simp]
 theorem isoperimetricProfile_pi_single (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (weightedMeasure W)] (i : Fin q) :
@@ -201,10 +208,10 @@ theorem isoperimetricProfile_pi_single (hW : ContDiff ℝ 1 W)
 
 /-! ### Two cells -/
 
-/-- **The two-cell profile.** For a `C¹` weight whose measure `μ` is finite and a vector
-`(v_1, v_2)` with `0 ≤ v_1` and `v_1 + v_2 = μ(E)`, such as a point of the simplex when `μ` is a
-probability measure, the profile is the infimum of the weighted perimeters of Lebesgue-measurable
-sets of measure `v_1`. -/
+/-- *The two-cell profile.* For a $`C^1` weight whose measure $`\mu` is finite and a vector
+$`(v_1, v_2)` with $`0 \le v_1` and $`v_1 + v_2 = \mu(E)`, such as a point of the simplex when
+$`\mu` is a probability measure, the profile is the infimum of the weighted perimeters of
+Lebesgue-measurable sets of measure $`v_1`. -/
 theorem isoperimetricProfile_two (hW : ContDiff ℝ 1 W) [IsFiniteMeasure (weightedMeasure W)]
     {v : Fin 2 → ℝ} (hv : 0 ≤ v 0) (hsum : v 0 + v 1 = (weightedMeasure W).real univ) :
     isoperimetricProfile W 2 v =
@@ -250,13 +257,13 @@ section Annuli
 variable [Nontrivial E]
 
 variable (W) in
-/-- The measure `x ↦ μ(B(0, ‖x‖))` of the ball through `x` about the origin. Its sublevel sets
-are balls about the origin. -/
+/-- The measure $`x \mapsto \mu(B(0, \|x\|))` of the ball through {lean}`x` about the origin. Its
+sublevel sets are balls about the origin. -/
 private def radialMass (x : E) : ℝ :=
   (weightedMeasure W).real (ball 0 ‖x‖)
 
 /-- For an almost everywhere measurable weight with finite measure, every ball about the origin
-has measure less than `μ(E)`. -/
+has measure less than $`\mu(E)`. -/
 private theorem radialMass_lt (hW : AEMeasurable W volume) [IsFiniteMeasure (weightedMeasure W)]
     (x : E) : radialMass W x < (weightedMeasure W).real univ := by
   rw [radialMass, measureReal_def, measureReal_def]
@@ -265,9 +272,9 @@ private theorem radialMass_lt (hW : AEMeasurable W volume) [IsFiniteMeasure (wei
       (mem_Ici.2 (by positivity)) (lt_add_one ‖x‖))).trans_le
     (ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (subset_univ _)))
 
-/-- For a `C¹` weight with finite measure and `0 ≤ t ≤ μ(E)`, the sublevel set
-`{x | μ(B(0, ‖x‖)) < t}` is a ball about the origin or the whole space: it is measurable, has
-measure `t` and finite Euclidean perimeter, and its frontier is bounded. -/
+/-- For a $`C^1` weight with finite measure and $`0 \le t \le \mu(E)`, the sublevel set
+$`\{x \mid \mu(B(0, \|x\|)) < t\}` is a ball about the origin or the whole space: it is measurable,
+has measure {lean}`t` and finite Euclidean perimeter, and its frontier is bounded. -/
 private theorem setOf_radialMass_lt (hW : ContDiff ℝ 1 W) [IsFiniteMeasure (weightedMeasure W)]
     {t : ℝ} (ht : 0 ≤ t) (htm : t ≤ (weightedMeasure W).real univ) :
     MeasurableSet {x | radialMass W x < t} ∧
@@ -313,12 +320,13 @@ private theorem setOf_radialMass_lt (hW : ContDiff ℝ 1 W) [IsFiniteMeasure (we
       by simp⟩
 
 variable (W) in
-/-- The annulus `{x | a ≤ μ(B(0, ‖x‖)) < b}`. -/
+/-- The annulus $`\{x \mid a \le \mu(B(0, \|x\|)) < b\}`. -/
 private def annulus (a b : ℝ) : Set E :=
   {x | radialMass W x < b} \ {x | radialMass W x < a}
 
-/-- For a `C¹` weight with finite measure and `0 ≤ a ≤ b ≤ μ(E)`, the annulus
-`{a ≤ μ(B(0, ‖x‖)) < b}` is measurable, has measure `b − a` and finite weighted perimeter. -/
+/-- For a $`C^1` weight with finite measure and $`0 \le a \le b \le \mu(E)`, the annulus
+$`\{a \le \mu(B(0, \|x\|)) < b\}` is measurable, has measure $`b - a` and finite weighted perimeter.
+-/
 private theorem annulus_spec (hW : ContDiff ℝ 1 W) [IsFiniteMeasure (weightedMeasure W)]
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ (weightedMeasure W).real univ) :
     MeasurableSet (annulus W a b) ∧ weightedMeasure W (annulus W a b) = ENNReal.ofReal (b - a) ∧
@@ -349,10 +357,10 @@ private theorem annulus_spec (hW : ContDiff ℝ 1 W) [IsFiniteMeasure (weightedM
   exact (weightedPerimeter_le_ofReal_mul_perimeter hW (hBm.diff hAm).nullMeasurableSet
     hCb).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hP.lt_top)
 
-/-- **Clusters with prescribed cell measures.** In dimension at least one, for a `C¹` weight whose
-measure `μ` is finite, every nonnegative `v` with `Σ v_i = μ(E)` is the vector of cell measures of
-a cluster. The cells are the concentric annuli
-`{Σ_{j < i} v_j ≤ μ(B(0, ‖x‖)) < Σ_{j ≤ i} v_j}`. -/
+/-- *Clusters with prescribed cell measures.* In dimension at least one, for a $`C^1` weight whose
+measure $`\mu` is finite, every nonnegative {lean}`v` with $`\Sigma v_i = \mu(E)` is the vector of
+cell measures of a cluster. The cells are the concentric annuli
+$`\{\Sigma_{j < i} v_j \le \mu(B(0, \|x\|)) < \Sigma_{j \le i} v_j\}`. -/
 theorem exists_cluster_weightedMeasure_cell_eq (hW : ContDiff ℝ 1 W)
     [IsFiniteMeasure (weightedMeasure W)] (hv : ∀ i, 0 ≤ v i)
     (hsum : ∑ i, v i = (weightedMeasure W).real univ) :
@@ -406,8 +414,9 @@ theorem exists_cluster_weightedMeasure_cell_eq (hW : ContDiff ℝ 1 W)
     exact mem_iUnion.2 ⟨⟨i, Finset.mem_range.1 hi⟩, (hmem _ x).2 hxi⟩
   · rw [(hspec i).2.1, hSsucc i, add_sub_cancel_left]
 
-/-- **Finiteness of the profile.** In dimension at least one, for a `C¹` weight whose measure `μ`
-is finite, the isoperimetric profile is finite at every nonnegative `v` with `Σ v_i = μ(E)`. -/
+/-- *Finiteness of the profile.* In dimension at least one, for a $`C^1` weight whose measure $`\mu`
+is finite, the isoperimetric profile is finite at every nonnegative {lean}`v` with
+$`\Sigma v_i = \mu(E)`. -/
 theorem isoperimetricProfile_lt_top (hW : ContDiff ℝ 1 W) [IsFiniteMeasure (weightedMeasure W)]
     (hv : ∀ i, 0 ≤ v i) (hsum : ∑ i, v i = (weightedMeasure W).real univ) :
     isoperimetricProfile W q v < ⊤ :=

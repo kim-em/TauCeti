@@ -13,62 +13,70 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Covering.HausdorffDensity
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perimeter measure is Hausdorff measure on the reduced boundary
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` of dimension
-`n ≥ 2`, and let `s` be a set of locally finite perimeter in `Ω`. This file proves De Giorgi's
-representation of the perimeter measure `|Dχ_s|` (`TauCeti.variationMeasure`) as the
-`(n - 1)`-dimensional Euclidean Hausdorff measure `Hⁿ⁻¹ = μHE[n - 1]` of the reduced boundary
-`∂*s` (`TauCeti.reducedBoundary`):
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` of dimension
+$`n \ge 2`, and let $`s` be a set of locally finite perimeter in $`\Omega`. This file proves De
+Giorgi's representation of the perimeter measure $`|D\chi_s|` ({name}`TauCeti.variationMeasure`) as
+the $`(n - 1)`-dimensional Euclidean Hausdorff measure $`H^{n-1}`
+({forward_lean (ns := TauCeti)}`μHE[n - 1]`) of the reduced boundary $`\partial\cdot s`
+({name}`TauCeti.reducedBoundary`):
 
-`|Dχ_s| = Hⁿ⁻¹ ⌊ ∂*s`
+$`|D\chi_s| = H^{n-1} \llcorner \partial^* s`
 
-as measures on `Ω` (`TauCeti.variationMeasure_eq_comap_restrict_reducedBoundary`), and in fact
-`|Dχ_s|(B) = Hⁿ⁻¹(B)` for every subset `B` of the reduced boundary, measurable or not
-(`TauCeti.variationMeasure_eq_euclideanHausdorffMeasure_image`). Consequently:
+as measures on $`\Omega` ({forward}`TauCeti.variationMeasure_eq_comap_restrict_reducedBoundary`),
+and in fact $`|D\chi_s|(B) = H^{n-1}(B)` for every subset $`B` of the reduced boundary, measurable
+or not ({forward}`TauCeti.variationMeasure_eq_euclideanHausdorffMeasure_image`). Consequently:
 
-* `TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary`: `P(s; Ω) = Hⁿ⁻¹(∂*s)`;
-* `TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal`: the
-  Gauss–Green formula with surface measure, `∫_s div φ = ∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹`, that is,
-  `Dχ_s = -ν_s Hⁿ⁻¹ ⌊ ∂*s`.
+* {forward}`TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary`:
+  $`P(s; \Omega) = H^{n-1}(\partial^* s)`;
+* {forward}`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal`: the
+  Gauss–Green formula with surface measure,
+  $`\int_s \operatorname{div} \varphi = \int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1}`,
+  that is, $`D\chi_s = -\nu_s H^{n-1} \llcorner \partial^* s`.
 
-The statements about the perimeter require `s` to have locally finite perimeter in `Ω`. The bound
-`P(s; Ω) ≤ Hⁿ⁻¹(∂s ∩ Ω)` for every set, with the criterion deducing locally finite perimeter from a
-frontier of locally finite measure, is in `TauCeti.Analysis.BoundedVariation.FrontierCriterion`.
-The rectifiability of the reduced boundary, the remaining part of De Giorgi's structure theorem,
-is not used.
+The statements about the perimeter require $`s` to have locally finite perimeter in $`\Omega`. The
+bound $`P(s; \Omega) \le H^{n-1}(\partial s \cap \Omega)` for every set, with the criterion deducing
+locally finite perimeter from a frontier of locally finite measure, is in
+{module -checked}`TauCeti.Analysis.BoundedVariation.FrontierCriterion`. The rectifiability of the
+reduced boundary, the remaining part of De Giorgi's structure theorem, is not used.
 
 ## Strategy
 
-At a point `x` of the reduced boundary the perimeter measure has density one with respect to
-`Hⁿ⁻¹` (`TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`). The density
-comparison `MeasureTheory.Measure.mul_euclideanHausdorffMeasure_le_measure` then gives
-`Hⁿ⁻¹ ≤ |Dχ_s|` on `∂*s`.
+At a point $`x` of the reduced boundary the perimeter measure has density one with respect to
+$`H^{n-1}` ({name}`TauCeti.tendsto_variationMeasure_closedBall_div_volume_closedBall`). The density
+comparison {name}`MeasureTheory.Measure.mul_euclideanHausdorffMeasure_le_measure` then gives
+$`H^{n-1} \le |D\chi_s|` on $`\partial\cdot s`.
 
-The reverse inequality needs more than the measure of balls: a set of diameter `d` containing `x`
-lies in `closedBall x d`, whose perimeter measure is close to `ω_{n-1} d ^ (n - 1)`, twice to the
-power `n - 1` the normalization `ω_{n-1} (d / 2) ^ (n - 1)` of `Hⁿ⁻¹`. Instead we bound the
-perimeter measure of all small sets uniformly. The blow-ups of `s` at `x` converge to the
-half-space `{y | ⟪y, ν⟫ < 0}`, where `ν = ν_s x`. By lower semicontinuity of the perimeter and the
-convergence of `|Dχ_s|(closedBall x r) / r ^ (n - 1)`, the rescaled perimeter measures of a closed
-set `C` near `x` are eventually at most `Hⁿ⁻¹(C ∩ ν⊥) + δ`, and by the isodiametric inequality
-on the hyperplane `ν⊥` this is at most `ω_{n-1} (diam C / 2) ^ (n - 1) + δ`. Covering the unit ball
-by finitely many small balls, every subset `T` of the unit ball lies in one of finitely many
-closed unions of these balls of diameter at most `diam T + 4 η`. Thus, for all small radii at once,
-every set of diameter `d` containing `x` has perimeter measure at most
-`(ω_{n-1} ((1 + 4 η) / 2) ^ (n - 1) + η) d ^ (n - 1)`. The comparison
-`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure_of_le_mul_ediam_rpow`, which loses no
-covering constant, gives `|Dχ_s| ≤ Hⁿ⁻¹` on `∂*s` as `η → 0`.
+The reverse inequality needs more than the measure of balls: a set of diameter $`d` containing $`x`
+lies in $`\operatorname{closedBall}(x, d)`, whose perimeter measure is close to
+$`\omega_{n-1} d^{n - 1}`, twice to the power $`n - 1` the normalization
+$`\omega_{n-1} (d / 2)^{n - 1}` of $`H^{n-1}`. Instead we bound the perimeter measure of all small
+sets uniformly. The blow-ups of $`s` at $`x` converge to the half-space
+$`\{y \mid \langle y, \nu \rangle < 0\}`, where $`\nu = \nu_s x`. By lower semicontinuity of the
+perimeter and the convergence of $`|D\chi_s|(\operatorname{closedBall}(x, r)) / r^{n - 1}`, the
+rescaled perimeter measures of a closed set $`C` near $`x` are eventually at most
+$`H^{n-1}(C \cap \nu\bot) + \delta`, and by the isodiametric inequality on the hyperplane $`\nu\bot`
+this is at most $`\omega_{n-1} (\operatorname{diam} C / 2)^{n - 1} + \delta`. Covering the unit ball
+by finitely many small balls, every subset $`T` of the unit ball lies in one of finitely many closed
+unions of these balls of diameter at most $`\operatorname{diam} T + 4 \eta`. Thus, for all small
+radii at once, every set of diameter $`d` containing $`x` has perimeter measure at most
+$`(\omega_{n-1} ((1 + 4 \eta) / 2)^{n - 1} + \eta) d^{n - 1}`. The comparison
+{name}`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure_of_le_mul_ediam_rpow`, which loses no
+covering constant, gives $`|D\chi_s| \le H^{n-1}` on $`\partial\cdot s` as $`\eta \to 0`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 15 (De Giorgi's
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 15 (De Giorgi's
   structure theorem, Theorem 15.9).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.8 (the structure theorem for sets of finite perimeter).
-* H. Federer, *Geometric Measure Theory*, 2.10.19 (densities and Hausdorff measures).
+* H. Federer, _Geometric Measure Theory_, 2.10.19 (densities and Hausdorff measures).
 -/
 
 public section
@@ -85,8 +93,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Density bounds at the reduced boundary -/
 
-/-- At a point of the reduced boundary, in dimension `n ≥ 2`, for each `c > 1` the perimeter measure
-of every small closed ball `closedBall x ρ` is at most `c ω_{n-1} ρ ^ (n - 1)`. -/
+/-- At a point of the reduced boundary, in dimension $`n \ge 2`, for each $`c > 1` the perimeter
+measure of every small closed ball $`\operatorname{closedBall}(x, \rho)` is at most
+$`c \omega_{n-1} \rho^{n - 1}`. -/
 private theorem eventually_variationMeasure_closedBall_le_mul_volume (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary volume Ω s) {c : ℝ≥0∞} (hc : 1 < c) :
     ∀ᶠ ρ in 𝓝[>] 0, variationMeasure volume Ω (s.indicator 1) ((↑) ⁻¹' closedBall x ρ) ≤
@@ -96,8 +105,9 @@ private theorem eventually_variationMeasure_closedBall_le_mul_volume (hn : 2 ≤
   exact ((ENNReal.div_lt_iff (.inl (measure_closedBall_pos _ _ hρ).ne')
     (.inl measure_closedBall_lt_top.ne)).1 h).le
 
-/-- At a point of the reduced boundary, in dimension `n ≥ 2`, for each `c < 1` the perimeter measure
-of every small closed ball `closedBall x ρ` is at least `c ω_{n-1} ρ ^ (n - 1)`. -/
+/-- At a point of the reduced boundary, in dimension $`n \ge 2`, for each $`c < 1` the perimeter
+measure of every small closed ball $`\operatorname{closedBall}(x, \rho)` is at least
+$`c \omega_{n-1} \rho^{n - 1}`. -/
 private theorem eventually_mul_volume_le_variationMeasure_closedBall (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary volume Ω s) {c : ℝ≥0∞} (hc : c < 1) :
     ∀ᶠ ρ in 𝓝[>] 0, c * volume (closedBall (0 : EuclideanSpace ℝ (Fin (finrank ℝ E - 1))) ρ) ≤
@@ -109,9 +119,11 @@ private theorem eventually_mul_volume_le_variationMeasure_closedBall (hn : 2 ≤
 
 /-! ### Rescaled sets near a point of the reduced boundary -/
 
-/-- At a point `x` of the reduced boundary, let `r > 0` with `ball x (r * R) ⊆ Ω`. For an open set
-`V ⊆ ball 0 R`, the perimeter measure of the rescaled copy `{z | r⁻¹ • (z - x) ∈ V}` of `V` is
-`r ^ (n - 1)` times the perimeter in `V` of the blow-up `(fun y => x + r • y) ⁻¹' s`. -/
+/-- At a point {lean}`x` of the reduced boundary, let $`r > 0` with
+$`\operatorname{ball}(x, r \cdot R) \subseteq \Omega`. For an open set
+$`V \subseteq \operatorname{ball}(0, R)`, the perimeter measure of the rescaled copy
+{lean}`{z | r⁻¹ • (z - x) ∈ V}` of {lean}`V` is $`r^{n - 1}` times the perimeter in {lean}`V` of the
+blow-up {lean}`(fun y => x + r • y) ⁻¹' s`. -/
 private theorem variationMeasure_preimage_eq_mul_perimeter (hx : x ∈ reducedBoundary volume Ω s)
     {r R : ℝ} (hr : 0 < r) (hrR : ball x (r * R) ⊆ Ω) {V : Opens E}
     (hV : (V : Set E) ⊆ ball 0 R) :
@@ -141,9 +153,10 @@ private theorem variationMeasure_preimage_eq_mul_perimeter (hx : x ∈ reducedBo
   rw [hm, Nat.add_sub_cancel, pow_succ, (by field_simp : r ^ m * (r / (r ^ m * r)) = 1),
     ENNReal.ofReal_one, one_mul]
 
-/-- **Lower bound for the perimeter measure of rescaled open sets.** At a point `x` of the reduced
-boundary with outer normal `ν`, in dimension `n ≥ 2`, let `V` be a bounded open set and
-`b < Hⁿ⁻¹(V ∩ ν⊥)`. Then `b r ^ (n - 1) ≤ |Dχ_s|({z | r⁻¹ • (z - x) ∈ V})` for all small `r > 0`. -/
+/-- *Lower bound for the perimeter measure of rescaled open sets.* At a point {lean}`x` of the
+reduced boundary with outer normal $`\nu`, in dimension $`n \ge 2`, let {lean}`V` be a bounded open
+set and $`b < H^{n-1}(V \cap \nu\bot)`. Then
+$`b r^{n - 1} \le |D\chi_s|(\{z \mid r^{-1} \cdot (z - x) \in V\})` for all small $`r > 0`. -/
 private theorem eventually_mul_le_variationMeasure_preimage (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary volume Ω s) {V : Opens E} (hV : Bornology.IsBounded (V : Set E))
     {b : ℝ≥0∞}
@@ -163,13 +176,15 @@ private theorem eventually_mul_le_variationMeasure_preimage (hn : 2 ≤ finrank 
   gcongr
 
 omit [FiniteDimensional ℝ E] in
-/-- The set `{z | r⁻¹ • (z - x) ∈ U}` traced on `Ω` is measurable for measurable `U`. -/
+/-- The set {lean}`{z | r⁻¹ • (z - x) ∈ U}` traced on {lean}`Ω` is measurable for measurable
+{lean}`U`. -/
 private theorem measurableSet_preimage_inv_smul_sub {U : Set E} (hU : MeasurableSet U) (r : ℝ) :
     MeasurableSet (((↑) : Ω → E) ⁻¹' ((fun z => r⁻¹ • (z - x)) ⁻¹' U)) :=
   (hU.preimage (by fun_prop)).preimage measurable_subtypeVal
 
-/-- At a point `x` of the reduced boundary with outer normal `ν`, the disc `ball 0 R ∩ ν⊥` cut from
-the tangent hyperplane has finite `Hⁿ⁻¹` measure. -/
+/-- At a point {lean}`x` of the reduced boundary with outer normal $`\nu`, the disc
+$`\operatorname{ball}(0, R) \cap \nu\bot` cut from the tangent hyperplane has finite $`H^{n-1}`
+measure. -/
 private theorem euclideanHausdorffMeasure_ball_zero_inter_setOf_inner_outerNormal_ne_top
     (hx : x ∈ reducedBoundary volume Ω s) {R : ℝ} (hR : 0 < R) :
     μHE[finrank ℝ E - 1] (ball (0 : E) R ∩ {y | ⟪y, outerNormal volume Ω s x⟫ = 0}) ≠ ∞ := by
@@ -178,10 +193,11 @@ private theorem euclideanHausdorffMeasure_ball_zero_inter_setOf_inner_outerNorma
   rw [h]
   exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top) measure_ball_lt_top.ne
 
-/-- At a point `x` of the reduced boundary with outer normal `ν`, in dimension `n ≥ 2`, for `R > 0`
-and `δ > 0`, the rescaled ball `{z | r⁻¹ • (z - x) ∈ ball 0 R}` has perimeter measure at most
-`(Hⁿ⁻¹(ball 0 R ∩ ν⊥) + δ) r ^ (n - 1)` for all small `r > 0`, by the density of the perimeter
-measure at `x`. -/
+/-- At a point {lean}`x` of the reduced boundary with outer normal $`\nu`, in dimension $`n \ge 2`,
+for $`R > 0` and $`\delta > 0`, the rescaled ball
+$`\{z \mid r^{-1} \cdot (z - x) \in \operatorname{ball}(0, R)\}` has perimeter measure at most
+$`(H^{n-1}(\operatorname{ball}(0, R) \cap \nu\bot) + \delta)(r)^{n - 1}` for all small $`r > 0`, by
+the density of the perimeter measure at {lean}`x`. -/
 private theorem eventually_variationMeasure_preimage_ball_le (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary volume Ω s) {R : ℝ} (hR : 0 < R) {δ : ℝ≥0∞} (hδ : δ ≠ 0) :
     ∀ᶠ r in 𝓝[>] 0, variationMeasure volume Ω (s.indicator 1)
@@ -223,13 +239,17 @@ private theorem eventually_variationMeasure_preimage_ball_le (hn : 2 ≤ finrank
       rw [mul_left_comm]
       gcongr
 
-/-- **Upper bound for the perimeter measure of rescaled closed sets.** At a point `x` of the reduced
-boundary with outer normal `ν`, in dimension `n ≥ 2`, let `C ⊆ ball 0 R` be closed and `δ > 0`.
-Then `|Dχ_s|({z | r⁻¹ • (z - x) ∈ C}) ≤ (Hⁿ⁻¹(C ∩ ν⊥) + δ) r ^ (n - 1)` for all small `r > 0`.
+/-- *Upper bound for the perimeter measure of rescaled closed sets.* At a point {lean}`x` of the
+reduced boundary with outer normal $`\nu`, in dimension $`n \ge 2`, let
+$`C \subseteq \operatorname{ball}(0, R)` be closed and $`\delta > 0`. Then
+$`|D\chi_s|(\{z \mid r^{-1} \cdot (z - x) \in C\}) \le (H^{n-1}(C \cap \nu\bot) + \delta) r^{n - 1}`
+for all small $`r > 0`.
 
-The perimeter measure of the rescaled `ball 0 R` is eventually almost at most
-`Hⁿ⁻¹(ball 0 R ∩ ν⊥) r ^ (n - 1)`, and that of the rescaled open set `ball 0 R \ C` is eventually
-almost at least `Hⁿ⁻¹((ball 0 R \ C) ∩ ν⊥) r ^ (n - 1)`; the difference bounds the rescaled `C`. -/
+The perimeter measure of the rescaled $`\operatorname{ball}(0, R)` is eventually almost at most
+$`H^{n-1}(\operatorname{ball}(0, R) \cap \nu\bot) r^{n - 1}`, and that of the rescaled open set
+$`\operatorname{ball}(0, R) \setminus C` is eventually almost at least
+$`H^{n-1}((\operatorname{ball}(0, R) \setminus C) \cap \nu\bot) r^{n - 1}`; the difference bounds
+the rescaled {lean}`C`. -/
 private theorem eventually_variationMeasure_preimage_le (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary volume Ω s) {C : Set E} (hC : IsClosed C) {R : ℝ} (hR : 0 < R)
     (hCR : C ⊆ ball 0 R) {δ : ℝ≥0∞} (hδ : 0 < δ) :
@@ -283,14 +303,15 @@ private theorem eventually_variationMeasure_preimage_le (hn : 2 ≤ finrank ℝ 
         _ = m + δ + b' := by rw [ENNReal.add_halves]
     _ = _ := by rw [mul_add]
 
-/-- **Uniform upper bound near a point of the reduced boundary.** At a point `x` of the reduced
-boundary, in dimension `n ≥ 2`, for every `η > 0` and every small `r > 0`, every subset `T` of the
-unit ball satisfies
+/-- *Uniform upper bound near a point of the reduced boundary.* At a point {lean}`x` of the reduced
+boundary, in dimension $`n \ge 2`, for every $`\eta > 0` and every small $`r > 0`, every subset $`T`
+of the unit ball satisfies
 
-`|Dχ_s|({z | r⁻¹ • (z - x) ∈ T}) ≤ (ω_{n-1} ((diam T + 4 η) / 2) ^ (n - 1) + η) r ^ (n - 1)`.
+$`|D\chi_s|(\{z \mid r^{-1} \cdot (z - x) \in T\}) \le (\omega_{n-1} ((\operatorname{diam} T + 4 \eta) / 2)^{n - 1} + \eta) r^{n - 1}`.
 
-Finitely many closed unions of balls of radius `η` cover all such `T`, each with diameter at most
-`diam T + 4 η`, and the isodiametric inequality on the hyperplane `ν⊥` bounds their parts on it. -/
+Finitely many closed unions of balls of radius {lean}`η` cover all such $`T`, each with diameter at
+most $`\operatorname{diam} T + 4 \eta`, and the isodiametric inequality on the hyperplane $`\nu\bot`
+bounds their parts on it. -/
 private theorem eventually_forall_variationMeasure_preimage_le (hn : 2 ≤ finrank ℝ E)
     (hx : x ∈ reducedBoundary volume Ω s) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ r in 𝓝[>] 0, ∀ T ⊆ closedBall (0 : E) 1,
@@ -328,13 +349,15 @@ private theorem eventually_forall_variationMeasure_preimage_le (hn : 2 ≤ finra
         exact (euclideanHausdorffMeasure_inter_setOf_inner_eq_le (norm_outerNormal hx) 0 _).trans
           (by gcongr)
 
-/-- **Small sets near a point of the reduced boundary.** Let `y` be a point of the reduced boundary
-of `s` in `Ω`, in dimension `n ≥ 2`. For every `η > 0` there is `ε > 0` such that every set
-`t ⊆ Ω` containing `y` with `diam t < ε` satisfies
+/-- *Small sets near a point of the reduced boundary.* Let {lean}`y` be a point of the reduced
+boundary of {lean}`s` in {lean}`Ω`, in dimension $`n \ge 2`. For every $`\eta > 0` there is
+$`\varepsilon > 0` such that every set $`t \subseteq \Omega` containing {lean}`y` with
+$`\operatorname{diam} t < \varepsilon` satisfies
 
-`|Dχ_s|(t) ≤ (ω_{n-1} ((1 + 4 η) / 2) ^ (n - 1) + η) (diam t) ^ (n - 1)`.
+$`|D\chi_s|(t) \le (\omega_{n-1} ((1 + 4 \eta) / 2)^{n - 1} + \eta) (\operatorname{diam} t)^{n - 1}`.
 
-As `η → 0` the constant tends to the normalization `ω_{n-1} / 2 ^ (n - 1)` of `Hⁿ⁻¹`. -/
+As $`\eta \to 0` the constant tends to the normalization $`\omega_{n-1} / 2^{n - 1}` of $`H^{n-1}`.
+-/
 private theorem exists_forall_variationMeasure_le_mul_ediam_pow (hn : 2 ≤ finrank ℝ E) {y : Ω}
     (hy : (y : E) ∈ reducedBoundary volume Ω s) {η : ℝ} (hη : 0 < η) :
     ∃ ε : ℝ≥0∞, 0 < ε ∧ ∀ t : Set Ω, y ∈ t → ediam t < ε →
@@ -393,7 +416,7 @@ private theorem exists_forall_variationMeasure_le_mul_ediam_pow (hn : 2 ≤ finr
 
 /-! ### The perimeter measure on the reduced boundary -/
 
-/-- The perimeter measure is at most `Hⁿ⁻¹` on subsets of the reduced boundary. -/
+/-- The perimeter measure is at most $`H^{n-1}` on subsets of the reduced boundary. -/
 private theorem variationMeasure_le_euclideanHausdorffMeasure_image (hn : 2 ≤ finrank ℝ E)
     {B : Set Ω} (hB : ∀ y ∈ B, (y : E) ∈ reducedBoundary volume Ω s) :
     variationMeasure volume Ω (s.indicator 1) B ≤ μHE[finrank ℝ E - 1] (((↑) : Ω → E) '' B) := by
@@ -423,7 +446,7 @@ private theorem variationMeasure_le_euclideanHausdorffMeasure_image (hn : 2 ≤ 
     (.inl (ENNReal.div_pos (measure_ball_pos _ _ one_pos).ne' (by simp)).ne'))
     (eventually_nhdsWithin_of_forall hbound)
 
-/-- The perimeter measure is at least `Hⁿ⁻¹` on subsets of the reduced boundary. -/
+/-- The perimeter measure is at least $`H^{n-1}` on subsets of the reduced boundary. -/
 private theorem euclideanHausdorffMeasure_image_le_variationMeasure (hn : 2 ≤ finrank ℝ E)
     {B : Set Ω} (hB : ∀ y ∈ B, (y : E) ∈ reducedBoundary volume Ω s) :
     μHE[finrank ℝ E - 1] (((↑) : Ω → E) '' B) ≤ variationMeasure volume Ω (s.indicator 1) B := by
@@ -432,19 +455,20 @@ private theorem euclideanHausdorffMeasure_image_le_variationMeasure (hn : 2 ≤ 
     mul_euclideanHausdorffMeasure_le_measure _ _ fun y hy => ?_
   exact (eventually_mul_volume_le_variationMeasure_closedBall hn (hB y hy) hc).frequently
 
-/-- **The perimeter measure is Hausdorff measure on the reduced boundary.** In dimension `n ≥ 2`,
-every subset `B` of `Ω` contained in the reduced boundary of `s`, measurable or not, satisfies
-`|Dχ_s|(B) = Hⁿ⁻¹(B)`. -/
+/-- *The perimeter measure is Hausdorff measure on the reduced boundary.* In dimension $`n \ge 2`,
+every subset {lean}`B` of {lean}`Ω` contained in the reduced boundary of {lean}`s`, measurable or
+not, satisfies $`|D\chi_s|(B) = H^{n-1}(B)`. -/
 theorem variationMeasure_eq_euclideanHausdorffMeasure_image (hn : 2 ≤ finrank ℝ E) {B : Set Ω}
     (hB : ∀ y ∈ B, (y : E) ∈ reducedBoundary volume Ω s) :
     variationMeasure volume Ω (s.indicator 1) B = μHE[finrank ℝ E - 1] (((↑) : Ω → E) '' B) :=
   le_antisymm (variationMeasure_le_euclideanHausdorffMeasure_image hn hB)
     (euclideanHausdorffMeasure_image_le_variationMeasure hn hB)
 
-/-- **De Giorgi's representation of the perimeter measure, `|Dχ_s| = Hⁿ⁻¹ ⌊ ∂*s`.** In dimension
-`n ≥ 2`, the perimeter measure of `s` in `Ω` is the restriction of the `(n - 1)`-dimensional
-Euclidean Hausdorff measure to the reduced boundary, viewed as a measure on `Ω`. When `s` does not
-have locally finite perimeter in `Ω`, both sides vanish. -/
+/-- *De Giorgi's representation of the perimeter measure,
+$`|D\chi_s| = H^{n-1} \llcorner \partial^* s`.* In dimension $`n \ge 2`, the perimeter measure of
+{lean}`s` in {lean}`Ω` is the restriction of the $`(n - 1)`-dimensional Euclidean Hausdorff measure
+to the reduced boundary, viewed as a measure on {lean}`Ω`. When {lean}`s` does not have locally
+finite perimeter in {lean}`Ω`, both sides vanish. -/
 theorem variationMeasure_eq_comap_restrict_reducedBoundary (hn : 2 ≤ finrank ℝ E) :
     variationMeasure volume Ω (s.indicator 1) =
       (μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s)).comap (↑) := by
@@ -458,8 +482,8 @@ theorem variationMeasure_eq_comap_restrict_reducedBoundary (hn : 2 ≤ finrank �
     ← measure_inter_conull hR, ← image_inter_preimage]
   exact variationMeasure_eq_euclideanHausdorffMeasure_image hn fun y hy => hy.2
 
-/-- In dimension `n ≥ 2`, the Hausdorff measure restricted to the reduced boundary,
-evaluated on a measurable ambient set, equals the perimeter measure of its preimage in `Ω`. -/
+/-- In dimension $`n \ge 2`, the Hausdorff measure restricted to the reduced boundary,
+evaluated on a measurable ambient set, equals the perimeter measure of its preimage in {lean}`Ω`. -/
 theorem restrict_reducedBoundary_apply (hn : 2 ≤ finrank ℝ E) {A : Set E}
     (hA : MeasurableSet A) :
     (μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s)) A =
@@ -473,8 +497,8 @@ theorem restrict_reducedBoundary_apply (hn : 2 ≤ finrank ℝ E) {A : Set E}
   ext y
   exact ⟨fun h ↦ ⟨⟨h.1, reducedBoundary_subset h.2⟩, h.2⟩, fun h ↦ ⟨h.1.1, h.2⟩⟩
 
-/-- **The perimeter is the Hausdorff measure of the reduced boundary.** In dimension `n ≥ 2`, a set
-`s` of locally finite perimeter in `Ω` has `P(s; Ω) = Hⁿ⁻¹(∂*s)`. -/
+/-- *The perimeter is the Hausdorff measure of the reduced boundary.* In dimension $`n \ge 2`, a set
+{lean}`s` of locally finite perimeter in {lean}`Ω` has $`P(s; \Omega) = H^{n-1}(\partial^* s)`. -/
 theorem perimeter_eq_euclideanHausdorffMeasure_reducedBoundary (hn : 2 ≤ finrank ℝ E)
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω volume)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -487,12 +511,15 @@ theorem perimeter_eq_euclideanHausdorffMeasure_reducedBoundary (hn : 2 ≤ finra
     Subtype.range_coe, Measure.restrict_apply Ω.isOpen.measurableSet,
     inter_eq_right.2 reducedBoundary_subset]
 
-/-- **The Gauss–Green formula with surface measure, `Dχ_s = -ν_s Hⁿ⁻¹ ⌊ ∂*s`.** In dimension
-`n ≥ 2`, for a set `s` of locally finite perimeter in `Ω`,
+/-- *The Gauss–Green formula with surface measure,
+$`D\chi_s = -\nu_s H^{n-1} \llcorner \partial^* s`.* In dimension $`n \ge 2`, for a set {lean}`s` of
+locally finite perimeter in {lean}`Ω`,
 
-`∫_s div φ = ∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹`
+$`\int_s \operatorname{div} \varphi = \int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1}`
 
-for every `C¹` vector field `φ` with compact support in `Ω`, where `div φ = tr (Dφ)`. -/
+for every $`C^1` vector field {lean}`φ` with compact support in {lean}`Ω`, where
+$`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)`.
+-/
 theorem integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal
     (hn : 2 ≤ finrank ℝ E) (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω volume)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →

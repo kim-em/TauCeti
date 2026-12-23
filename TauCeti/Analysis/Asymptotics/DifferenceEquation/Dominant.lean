@@ -13,66 +13,74 @@ import TauCeti.Analysis.Asymptotics.DifferenceEquation.Perturbation
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant solutions of second-order linear difference equations
 
 Consider the difference equation
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = 0`
+  $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0`
 
-whose coefficients have Poincaré expansions `f n ∼ ∑ fₛ n⁻ˢ` and `g n ∼ ∑ gₛ n⁻ˢ` as `n → ∞`.
-Let `ρ` be a root of the characteristic equation `ρ² + f₀ ρ + g₀ = 0` (DLMF 2.9.5) of strictly
-larger modulus than the other root `g₀ / ρ`, that is `‖g₀‖ < ‖ρ‖ ^ 2`, and let `α` and the
-coefficients `aₛ = TauCeti.differenceCoeff fs gs ρ α` be given by DLMF 2.9.6 and 2.9.7. This file
-proves that the equation has a solution with the asymptotic expansion
+whose coefficients have Poincaré expansions $`f(n) \sim \sum f_s n^{-s}` and
+$`g(n) \sim \sum g_s n^{-s}` as $`n \to \infty`. Let $`\rho` be a root of the characteristic
+equation $`\rho^2 + f_0 \rho + g_0 = 0` (DLMF 2.9.5) of strictly larger modulus than the other root
+$`g_0 / \rho`, that is $`\|g_0\| < \|\rho\|^2`, and let $`\alpha` and the coefficients $`a_s`, given
+by {name}`TauCeti.differenceCoeff` applied to $`fs`, $`gs`, $`\rho` and $`\alpha`, be given by DLMF
+2.9.6 and 2.9.7. This file proves that the equation has a solution with the asymptotic expansion
 
-  `w n ∼ ρⁿ n^α ∑ aₛ n⁻ˢ`
+  $`w(n) \sim \rho^n n^{\alpha} \sum a_s n^{-s}`
 
-of DLMF 2.9.8. When moreover `g₀ ≠ 0`, the other root `g₀ / ρ` is nonzero, and together with
-the recessive solution of `TauCeti.exists_eventually_difference_solution_of_norm_sq_lt` for that
-root this gives both solutions of DLMF 2.9.8 when the characteristic roots have distinct moduli.
-In that case, unlike the recessive solution, the solution here is not unique even up to eventual
-equality: adding a multiple of the recessive solution does not change its expansion. (When
-`g₀ = 0` the other root is `0`, the recessive theorem does not apply, and no such claim is made.)
+of DLMF 2.9.8. When moreover $`g_0 \ne 0`, the other root $`g_0 / \rho` is nonzero, and together
+with the recessive solution of
+{name (scope := "TauCeti.Analysis.Asymptotics.DifferenceEquation.Recessive")}`TauCeti.exists_eventually_difference_solution_of_norm_sq_lt`
+for that root this gives both solutions of DLMF 2.9.8 when the characteristic roots have distinct
+moduli. In that case, unlike the recessive solution, the solution here is not unique even up to
+eventual equality: adding a multiple of the recessive solution does not change its expansion. (When
+$`g_0 = 0` the other root is $`0`, the recessive theorem does not apply, and no such claim is made.)
 
 ## Main results
 
-* `TauCeti.isBigO_sub_of_isEquivalent_of_norm_sq_gt`: two solutions for large `n` that are both
-  asymptotic to `ρⁿ n^α` differ by `O(|ρ|ⁿ n^{Re α - N})` for every `N`.
-* `TauCeti.exists_eventually_difference_solution_of_norm_sq_gt`: a solution for large `n` with the
-  expansion `ρⁿ n^α ∑ aₛ n⁻ˢ`.
-* `TauCeti.exists_difference_solution_of_norm_sq_gt`: if moreover `g` vanishes nowhere, a solution
-  for all `n` with that expansion.
+* {forward}`TauCeti.isBigO_sub_of_isEquivalent_of_norm_sq_gt`: two solutions for large $`n` that are
+  both asymptotic to $`\rho^n n^{\alpha}` differ by $`O(|\rho|^n n^{\operatorname{Re} \alpha - N})`
+  for every $`N`.
+* {forward}`TauCeti.exists_eventually_difference_solution_of_norm_sq_gt`: a solution for large $`n`
+  with the expansion $`\rho^n n^{\alpha} \sum a_s n^{-s}`.
+* {forward}`TauCeti.exists_difference_solution_of_norm_sq_gt`: if moreover $`g` vanishes nowhere, a
+  solution for all $`n` with that expansion.
 
 ## Implementation notes
 
-Let `u` be the truncation of the formal solution after `M` terms, whose residual
-`r n = u (n + 2) + f n * u (n + 1) + g n * u n` is `O(|ρ|ⁿ n^{Re α - M - 1})` by
-`TauCeti.isBigO_formalDifferenceSolution_residual`. Let `v` be the solution that agrees with `u`
-at two consecutive indices `n₀` and `n₀ + 1`, and write `x = v / u`. The differences
-`δ n = x (n + 1) - x n` satisfy
+Let $`u` be the truncation of the formal solution after $`M` terms, whose residual
+$`r(n) = u(n + 2) + f(n) \cdot u(n + 1) + g(n) \cdot u(n)` is
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - M - 1})` by
+{name}`TauCeti.isBigO_formalDifferenceSolution_residual`. Let $`v` be the solution that agrees with
+$`u` at two consecutive indices $`n_0` and $`n_0 + 1`, and write $`x = v / u`. The differences
+$`\delta n = x (n + 1) - x n` satisfy
 
-  `δ (n + 1) * u (n + 2) = g n * u n * δ n - r n * x (n + 1)`,
+  $`\delta(n + 1) \cdot u(n + 2) = g(n) \cdot u(n) \cdot \delta(n) - r(n) \cdot x(n + 1)`,
 
-and since `‖g n u n‖ ≤ q ‖u (n + 2)‖` with `q < 1` (because `‖g₀‖ < ‖ρ‖²`;
-`TauCeti.eventually_norm_mul_norm_le_of_isEquivalent_pow_mul_cpow`) and
-`‖r n‖ ≤ B n^{-M-1} ‖u (n + 2)‖`
-(`TauCeti.exists_eventually_norm_le_mul_norm_of_isEquivalent_pow_mul_cpow`), the forcing term
-controls `δ` by induction from `n₀`. So `x` tends to a nonzero limit `L` with
-`x n - L = O(n^{1 - M})`, and `v / L` is a solution close to `u`
-(`TauCeti.exists_difference_solution_near_of_norm_residual_le`). Each order of the expansion needs
-its own `M`. The solutions so obtained differ by solutions that are `o(ρⁿ n^α)`, and such a
-solution is exponentially smaller than `ρⁿ n^α` by `TauCeti.isBigO_div_pow_of_tendsto_div`: the
-Casoratian of two solutions is multiplied by `g n` at each step, so it is `O(γⁿ)`. The orders are
-assembled into the expansion by `TauCeti.exists_hasAsymptoticExpansion_of_forall_isBigO_sub`.
+and since $`\|g n u n\| \le q \|u (n + 2)\|` with $`q < 1` (because $`\|g_0\| < \|\rho\|^2`;
+{forward}`TauCeti.eventually_norm_mul_norm_le_of_isEquivalent_pow_mul_cpow`) and
+$`\|r n\| \le B n^{-M-1} \|u (n + 2)\|`
+({forward}`TauCeti.exists_eventually_norm_le_mul_norm_of_isEquivalent_pow_mul_cpow`), the forcing
+term controls $`\delta` by induction from $`n_0`. So $`x` tends to a nonzero limit $`L` with
+$`x n - L = O(n^{1 - M})`, and $`v / L` is a solution close to $`u`
+({name}`TauCeti.exists_difference_solution_near_of_norm_residual_le`). Each order of the expansion
+needs its own $`M`. The solutions so obtained differ by solutions that are $`o(\rho^n n^{\alpha})`,
+and such a solution is exponentially smaller than $`\rho^n n^{\alpha}` by
+{name}`TauCeti.isBigO_div_pow_of_tendsto_div`: the Casoratian of two solutions is multiplied by
+$`g(n)` at each step, so it is $`O(\gamma^n)`. The orders are assembled into the expansion by
+{name}`TauCeti.exists_hasAsymptoticExpansion_of_forall_isBigO_sub`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §2.9(i), equations (2.9.1)–(2.9.8),
-  <https://dlmf.nist.gov/2.9.i>.
+  {url}`https://dlmf.nist.gov/2.9.i`.
 * R. Wong and H. Li, Asymptotic expansions for second-order linear difference equations,
-  *J. Comput. Appl. Math.* 41 (1992), 65–94.
+  _J. Comput. Appl. Math._ 41 (1992), 65–94.
 -/
 
 public section
@@ -84,13 +92,15 @@ namespace TauCeti
 
 /-! ### A solution near an approximate solution -/
 
-/-- **A solution near an approximate solution.** Let `u` vanish nowhere, with
-`‖g k‖ ‖u k‖ ≤ q ‖u (k + 2)‖`, and let the residual of `u` be at most `B φ k ‖u (k + 2)‖`, where
-`φ ≥ 0` is summable with `θ φ k ≤ φ (k + 1)` and `q < θ`. If `2B / (θ - q) ∑ φ ≤ 1/2`, the
-difference equation has a solution `w` with `‖w k - u k‖ ≤ 4B / (θ - q) ‖u k‖ ∑_{j ≥ k} φ j`.
+/-- *A solution near an approximate solution.* Let {lean}`u` vanish nowhere, with
+$`\|g k\| \|u k\| \le q \|u (k + 2)\|`, and let the residual of {lean}`u` be at most
+$`B \varphi k \|u (k + 2)\|`, where $`\varphi \ge 0` is summable with
+$`\theta \varphi k \le \varphi (k + 1)` and $`q < \theta`. If
+{lean}`2 * B / (θ - q) * ∑' k, φ k ≤ 1 / 2`, the difference equation has a solution $`w` with
+$`\|w k - u k\| \le 4B / (\theta - q) \|u k\| \sum_{j \ge k} \varphi j`.
 
-This is `TauCeti.exists_difference_solution_near_of_norm_residual_le` with the increment bound
-`D = 2B / (θ - q)` and the norm bound `M = 2`. -/
+This is {name}`TauCeti.exists_difference_solution_near_of_norm_residual_le` with the increment bound
+$`D = 2B / (\theta - q)` and the norm bound $`M = 2`. -/
 private theorem exists_solution_of_forward_bounds {f g u : ℕ → ℂ} {φ : ℕ → ℝ} {q θ B : ℝ}
     (hu : ∀ k, u k ≠ 0) (hgu : ∀ k, ‖g k‖ * ‖u k‖ ≤ q * ‖u (k + 2)‖)
     (hr : ∀ k, ‖u (k + 2) + f k * u (k + 1) + g k * u k‖ ≤ B * φ k * ‖u (k + 2)‖)
@@ -117,9 +127,9 @@ private theorem exists_solution_of_forward_bounds {f g u : ℕ → ℂ} {φ : �
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc (norm_nonneg _))
     (tsum_nonneg fun j ↦ hφ0 _)
 
-/-- Undoing a shift: the hypotheses of `exists_solution_of_forward_bounds`, for the weight
-`φ k = k^{-(N + 2)}`, holding for large `k` give a solution for large `n` with
-`w n - u n = O(‖u n‖ n^{-N})`. -/
+/-- Undoing a shift: the hypotheses of {name}`exists_solution_of_forward_bounds`, for the weight
+$`\varphi k = k^{-(N + 2)}`, holding for large $`k` give a solution for large $`n` with
+$`w n - u n = O(\|u n\| n^{-N})`. -/
 private theorem exists_eventually_solution_near {f g u : ℕ → ℂ} {q θ B : ℝ} {N : ℕ}
     (hqθ : q < θ) (hB : 0 ≤ B)
     (h : ∀ᶠ k : ℕ in atTop, u k ≠ 0 ∧ ‖g k‖ * ‖u k‖ ≤ q * ‖u (k + 2)‖ ∧
@@ -164,10 +174,10 @@ private theorem exists_eventually_solution_near {f g u : ℕ → ℂ} {q θ B : 
       _ = 4 * B / (θ - q) * (∑' i : ℕ, (((i : ℝ) + 1) ^ 2)⁻¹) *
           (‖u (j + n₀)‖ * (((j + n₀ : ℕ) : ℝ) ^ N)⁻¹) := by ring
 
-/-! ### Comparisons with a solution equivalent to `ρⁿ n^α` -/
+/-! ### Comparisons with a solution equivalent to $`\rho^n n^{\alpha}` -/
 
-/-- If `u n ∼ ρⁿ n^α` and `g n → g₀` with `‖g₀‖ < q ‖ρ‖²`, then
-`‖g k‖ ‖u k‖ ≤ q ‖u (k + 2)‖` for large `k`. -/
+/-- If $`u n \sim \rho^n n^{\alpha}` and $`g n \to g_0` with $`\|g_0\| < q \|\rho\|^2`, then
+$`\|g k\| \|u k\| \le q \|u (k + 2)\|` for large $`k`. -/
 theorem eventually_norm_mul_norm_le_of_isEquivalent_pow_mul_cpow {E : Type*}
     [SeminormedAddCommGroup E] {g : ℕ → E} {u : ℕ → ℂ} {g₀ : E} {ρ α : ℂ} {q : ℝ} (hρ : ρ ≠ 0)
     (hu : u ~[atTop] fun n : ℕ ↦ ρ ^ n * (n : ℂ) ^ α) (hg : Tendsto g atTop (𝓝 g₀))
@@ -187,8 +197,9 @@ theorem eventually_norm_mul_norm_le_of_isEquivalent_pow_mul_cpow {E : Type*}
     field_simp [hP.ne', norm_ne_zero_iff.2 hu₂]
   exact ((div_lt_iff₀ (norm_pos_iff.2 hu₂)).1 hlt).le
 
-/-- If `u n ∼ ρⁿ n^α` with `ρ ≠ 0` and `r k = O(‖ρ‖ᵏ k^{Re α} φ k)` with `φ ≥ 0`, then
-`‖r k‖ ≤ B φ k ‖u (k + 2)‖` for some `B ≥ 0` and all large `k`. -/
+/-- If $`u n \sim \rho^n n^{\alpha}` with $`\rho \ne 0` and
+$`r(k) = O(\|\rho\|^k k^{\operatorname{Re} \alpha} \varphi(k))` with $`\varphi \ge 0`, then
+$`\|r k\| \le B \varphi k \|u (k + 2)\|` for some $`B \ge 0` and all large $`k`. -/
 theorem exists_eventually_norm_le_mul_norm_of_isEquivalent_pow_mul_cpow {E : Type*}
     [SeminormedAddCommGroup E] {u : ℕ → ℂ} {r : ℕ → E} {φ : ℕ → ℝ} {ρ α : ℂ}
     (hρ : ρ ≠ 0) (hu : u ~[atTop] fun n : ℕ ↦ ρ ^ n * (n : ℂ) ^ α) (hφ : ∀ k, 0 ≤ φ k)
@@ -211,9 +222,10 @@ theorem exists_eventually_norm_le_mul_norm_of_isEquivalent_pow_mul_cpow {E : Typ
 
 /-! ### Solutions to a given order -/
 
-/-- **Bounds for the root of larger modulus.** Let `u n ∼ ρⁿ n^α`, let `g n → g₀` with
-`‖g₀‖ < ‖ρ‖²`, and let the residual of `u` be `O(|ρ|ⁿ n^{Re α - N - 2})`. Then for some `q < θ`
-and `B ≥ 0` the hypotheses of `exists_eventually_solution_near` hold for large `k`. -/
+/-- *Bounds for the root of larger modulus.* Let $`u n \sim \rho^n n^{\alpha}`, let $`g n \to g_0`
+with $`\|g_0\| < \|\rho\|^2`, and let the residual of {lean}`u` be
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - N - 2})`. Then for some $`q < \theta` and $`B \ge 0` the
+hypotheses of {name}`exists_eventually_solution_near` hold for large $`k`. -/
 private lemma exists_eventually_forward_bounds {f g u : ℕ → ℂ} {ρ α g₀ : ℂ} {N : ℕ}
     (hu : u ~[atTop] fun n : ℕ ↦ ρ ^ n * (n : ℂ) ^ α) (hg : Tendsto g atTop (𝓝 g₀))
     (hgt : ‖g₀‖ < ‖ρ‖ ^ 2)
@@ -246,9 +258,9 @@ private lemma exists_eventually_forward_bounds {f g u : ℕ → ℂ} {ρ α g₀
     eventually_mul_inv_pow_le_inv_add_one_pow hθ (N + 2)] with k h₁ h₂ h₃ h₄
   exact ⟨h₁, h₂, h₃, h₄⟩
 
-/-- **A solution to a given order.** For every `N`, there is a solution for large `n` whose
-difference from each truncation `ρⁿ n^α ∑_{s < N'} aₛ n⁻ˢ` with `N' ≤ N` is
-`O(|ρ|ⁿ n^{Re α - N'})`. -/
+/-- *A solution to a given order.* For every {lean}`N`, there is a solution for large $`n` whose
+difference from each truncation $`\rho^n n^{\alpha} \sum_{s < N'} a_s n^{-s}` with $`N' \le N` is
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - N'})`. -/
 private theorem exists_eventually_solution_isBigO_of_norm_sq_gt {f g fs gs : ℕ → ℂ} {ρ α : ℂ}
     (hf : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) fs f)
     (hg : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) gs g)
@@ -294,10 +306,11 @@ private theorem exists_eventually_solution_isBigO_of_norm_sq_gt {f g fs gs : ℕ
 
 /-! ### The dominant solution -/
 
-/-- **Dominant solutions agree to all orders.** Two solutions for large `n` that are both
-asymptotic to `ρⁿ n^α`, where `g n → g₀` with `‖g₀‖ < ‖ρ‖²`, differ by `O(|ρ|ⁿ n^{Re α - N})`
-for every `N`: their difference is `o(ρⁿ n^α)`, hence exponentially small by
-`TauCeti.isBigO_div_pow_of_tendsto_div`. -/
+/-- *Dominant solutions agree to all orders.* Two solutions for large $`n` that are both asymptotic
+to $`\rho^n n^{\alpha}`, where $`g n \to g_0` with $`\|g_0\| < \|\rho\|^2`, differ by
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - N})` for every {lean}`N`: their difference is
+$`o(\rho^n n^{\alpha})`, hence exponentially small by {name}`TauCeti.isBigO_div_pow_of_tendsto_div`.
+-/
 theorem isBigO_sub_of_isEquivalent_of_norm_sq_gt {f g w w' : ℕ → ℂ} {ρ α g₀ : ℂ}
     (hg : Tendsto g atTop (𝓝 g₀)) (hgt : ‖g₀‖ < ‖ρ‖ ^ 2)
     (hw : ∀ᶠ n in atTop, w (n + 2) + f n * w (n + 1) + g n * w n = 0)
@@ -329,12 +342,13 @@ theorem isBigO_sub_of_isEquivalent_of_norm_sq_gt {f g w w' : ℕ → ℂ} {ρ α
     ((div_lt_one (by positivity)).2 hγr) hwe (isBigO_div_pow_of_tendsto_div hγr
       (hg.norm.eventually (eventually_le_nhds hγ₁)) hw hv hrw hvw.tendsto_div_nhds_zero) N
 
-/-- **The dominant solution of a difference equation, for large `n`** (DLMF 2.9.8). Let
-`f n ∼ ∑ fₛ n⁻ˢ` and `g n ∼ ∑ gₛ n⁻ˢ`, let `ρ` be a root of `ρ² + f₀ ρ + g₀ = 0` (DLMF 2.9.5)
-with `‖g₀‖ < ‖ρ‖ ^ 2`, that is, of strictly larger modulus than the other root, and let `α`
-satisfy DLMF 2.9.6. Then there is a solution of `w (n + 2) + f n * w (n + 1) + g n * w n = 0` for
-large `n` with the expansion `w n ∼ ρⁿ n^α ∑ aₛ n⁻ˢ`, the coefficients `aₛ` being those of
-DLMF 2.9.7 (`TauCeti.differenceCoeff`). -/
+/-- *The dominant solution of a difference equation, for large $`n`* (DLMF 2.9.8). Let
+$`f(n) \sim \sum f_s n^{-s}` and $`g(n) \sim \sum g_s n^{-s}`, let {lean}`ρ` be a root of
+$`\rho^2 + f_0 \rho + g_0 = 0` (DLMF 2.9.5) with $`\|g_0\| < \|\rho\|^2`, that is, of strictly
+larger modulus than the other root, and let {lean}`α` satisfy DLMF 2.9.6. Then there is a solution
+of $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for large $`n` with the expansion
+$`w(n) \sim \rho^n n^{\alpha} \sum a_s n^{-s}`, the coefficients $`a_s` being those of DLMF 2.9.7
+({name}`TauCeti.differenceCoeff`). -/
 theorem exists_eventually_difference_solution_of_norm_sq_gt {f g fs gs : ℕ → ℂ} {ρ α : ℂ}
     (hf : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) fs f)
     (hg : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) gs g)
@@ -348,10 +362,10 @@ theorem exists_eventually_difference_solution_of_norm_sq_gt {f g fs gs : ℕ →
     (exists_eventually_solution_isBigO_of_norm_sq_gt hf hg hg₀ hρ hα hgt)
     fun w w' hw hw' hwe hw'e ↦ isBigO_sub_of_isEquivalent_of_norm_sq_gt hg₀ hgt hw hw' hwe hw'e
 
-/-- **The dominant solution of a difference equation** (DLMF 2.9.8). Under the hypotheses of
-`TauCeti.exists_eventually_difference_solution_of_norm_sq_gt`, if moreover `g` vanishes nowhere,
-there is a solution of `w (n + 2) + f n * w (n + 1) + g n * w n = 0` for all `n` with the
-expansion `w n ∼ ρⁿ n^α ∑ aₛ n⁻ˢ`. -/
+/-- *The dominant solution of a difference equation* (DLMF 2.9.8). Under the hypotheses of
+{name}`TauCeti.exists_eventually_difference_solution_of_norm_sq_gt`, if moreover {lean}`g` vanishes
+nowhere, there is a solution of $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for all $`n`
+with the expansion $`w(n) \sim \rho^n n^{\alpha} \sum a_s n^{-s}`. -/
 theorem exists_difference_solution_of_norm_sq_gt {f g fs gs : ℕ → ℂ} {ρ α : ℂ}
     (hf : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) fs f)
     (hg : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) gs g)

@@ -22,61 +22,72 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Abel–Plana summation formula
 
-For integers `a ≤ n` and a function `f : ℂ → ℂ` holomorphic on the open vertical strip
-`verticalStrip a n` and continuous on its closure `verticalClosedStrip a n`, with
-`f(z) = o(e^{2π|Im z|})` as `|Im z| → ∞` uniformly in the strip:
+For integers $`a \le n` and a function $`f : \mathbb{C} \to \mathbb{C}` holomorphic on the open
+vertical strip $`\operatorname{verticalStrip}(a, n)` and continuous on its closure
+$`\operatorname{verticalClosedStrip}(a, n)`, with $`f(z) = o(e^{2\pi|\operatorname{Im} z|})` as
+$`|\operatorname{Im} z| \to \infty` uniformly in the strip:
 
-* If the two boundary integrands `y ↦ (f(c + iy) - f(c - iy)) / (e^{2πy} - 1)` are integrable on
-  `(0, ∞)` at `c = a` and `c = n`, the general complex Abel–Plana formula
-  (`TauCeti.sum_Icc_eq_abelPlana_sub`) expresses `∑_{j=a}^n f(j)` through `∫_a^n f`, the
-  half-endpoint terms `(f(a) + f(n)) / 2`, and the two improper integrals along the vertical
-  boundary lines `Re z = a` and `Re z = n` against `(e^{2πy} - 1)⁻¹`.
-* If in addition `f` is real on `[a, n]` and the two boundary integrands
-  `y ↦ Im f(c + iy) / (e^{2πy} - 1)` are integrable on `(0, ∞)` at `c = a` and `c = n`, Schwarz
-  reflection symmetry (`TauCeti.apply_conj_eq_conj_of_im_eq_zero_on_strip`, imported from
-  `TauCeti.Analysis.Complex.Conformal.Reflection.Principle`) specializes this to the classical real
-  form (`TauCeti.sum_Icc_eq_abelPlana`).
+* If the two boundary integrands $`y \mapsto (f(c + iy) - f(c - iy)) / (e^{2\pi y} - 1)` are
+  integrable on $`(0, \infty)` at $`c = a` and $`c = n`, the general complex Abel–Plana formula
+  ({forward}`TauCeti.sum_Icc_eq_abelPlana_sub`) expresses $`\sum_{j=a}^n f(j)` through
+  $`\int_a^n f`, the half-endpoint terms $`(f(a) + f(n)) / 2`, and the two improper integrals along
+  the vertical boundary lines $`\operatorname{Re} z = a` and $`\operatorname{Re} z = n` against
+  $`(e^{2\pi y} - 1)^{-1}`.
+* If in addition $`f` is real on $`[a, n]` and the two boundary integrands
+  $`y \mapsto \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1)` are integrable on $`(0, \infty)` at
+  $`c = a` and $`c = n`, Schwarz reflection symmetry
+  ({name}`TauCeti.apply_conj_eq_conj_of_im_eq_zero_on_strip`, imported from
+  {module}`TauCeti.Analysis.Complex.Conformal.Reflection.Principle`) specializes this to the
+  classical real form ({forward}`TauCeti.sum_Icc_eq_abelPlana`).
 
-Compared with the Euler–Maclaurin formula (`TauCeti.sum_Icc_eq_eulerMaclaurin`), the correction is
-controlled by the growth of `f` on the vertical lines rather than by real higher derivatives on
-`[a, n]`. The companion module `TauCeti.Analysis.Asymptotics.Sum.AbelPlana.Bernoulli` expands the
-vertical-line integral in powers of `y` to recover the Bernoulli derivative series with an
-exponentially damped vertical-line remainder.
+Compared with the Euler–Maclaurin formula
+({name (scope := "TauCeti.Analysis.Asymptotics.Sum.EulerMaclaurin")}`TauCeti.sum_Icc_eq_eulerMaclaurin`),
+the correction is controlled by the growth of $`f` on the vertical lines rather than by real higher
+derivatives on $`[a, n]`. The companion module
+{module -checked}`TauCeti.Analysis.Asymptotics.Sum.AbelPlana.Bernoulli` expands the vertical-line
+integral in powers of $`y` to recover the Bernoulli derivative series with an exponentially damped
+vertical-line remainder.
 
 ## Main results
 
-* `TauCeti.sum_Icc_eq_abelPlana_sub`: the general complex Abel–Plana formula (without assuming `f`
-  is real on `[a, n]`), assuming `(f(c + i y) - f(c - i y)) / (e^{2πy} - 1)` is integrable on
-  `(0, ∞)` at `c = a` and `c = n`.
-* `TauCeti.sum_Icc_eq_abelPlana`: the exact Abel–Plana formula (DLMF 2.10.2) for `f` real on
-  `[a, n]`, assuming `Im f(c + i y) / (e^{2πy} - 1)` is integrable on `(0, ∞)` at `c = a` and
-  `c = n`.
+* {forward}`TauCeti.sum_Icc_eq_abelPlana_sub`: the general complex Abel–Plana formula (without
+  assuming $`f` is real on $`[a, n]`), assuming $`(f(c + i y) - f(c - i y)) / (e^{2\pi y} - 1)` is
+  integrable on $`(0, \infty)` at $`c = a` and $`c = n`.
+* {forward}`TauCeti.sum_Icc_eq_abelPlana`: the exact Abel–Plana formula (DLMF 2.10.2) for $`f` real
+  on $`[a, n]`, assuming $`\operatorname{Im} f(c + i y) / (e^{2\pi y} - 1)` is integrable on
+  $`(0, \infty)` at $`c = a` and $`c = n`.
 
-The uniform `o(e^{2π|Im z|})` hypothesis can be verified from polynomial-times-exponential strip
-bounds using `TauCeti.tendsto_mul_exp_neg_mul_abs_im_of_norm_le` (with `r = 2 * π`) or
-`TauCeti.HasVerticalStripGrowth.tendsto_mul_exp_neg_mul_abs_im` in
-`TauCeti.Analysis.Complex.VerticalStrip.Growth`.
+The uniform $`o(e^{2\pi|\operatorname{Im} z|})` hypothesis can be verified from
+polynomial-times-exponential strip bounds using
+{name}`TauCeti.tendsto_mul_exp_neg_mul_abs_im_of_norm_le` (with $`r = 2 \cdot \pi`) or
+{name}`TauCeti.HasVerticalStripGrowth.tendsto_mul_exp_neg_mul_abs_im` in
+{module}`TauCeti.Analysis.Complex.VerticalStrip.Growth`.
 
 ## Proof strategy
 
-Fix `0 < ε < 1 / 2` and `T > ε`. Apply Cauchy's rectangle theorem to
-`g₊(z) = f(z) / (e^{-2πiz} - 1)` on `[a, n] × [ε, T]` and on the `n - a` pole-free bottom strips
-`[j + ε, j + 1 - ε] × [0, ε]` (`j ∈ [a, n)`). Applying the same finite-`(ε, T)` identity to the
-Schwarz conjugate `z ↦ conj (f (conj z))` and taking complex conjugates supplies the lower
-half-plane identity for `g₋(z) = f(z) / (e^{2πiz} - 1)` without duplicating any contour estimate.
-Adding the two equations cancels the poles along `(j + ε, j + 1 - ε)` via
-`1 / (w - 1) + 1 / (w⁻¹ - 1) = -1` and pairs the vertical boundary integrals into
-`(f(c + i y) - f(c - i y)) / (e^{2πy} - 1)`. Sending `T → +∞` and then `ε → 0⁺` evaluates each
-quarter-box indent around an integer `k` to `f(k) / 4` via `Complex.log` on `Complex.slitPlane`.
+Fix $`0 < \varepsilon < 1 / 2` and $`T > \varepsilon`. Apply Cauchy's rectangle theorem to
+$`g_+(z) = f(z) / (e^{-2\pi i z} - 1)` on $`[a, n] \times [\varepsilon, T]` and on the $`n - a`
+pole-free bottom strips $`[j + \varepsilon, j + 1 - \varepsilon] \times [0, \varepsilon]`
+($`j \in [a, n)`). Applying the same finite-$`(\varepsilon, T)` identity to the Schwarz conjugate
+$`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` and taking complex conjugates supplies
+the lower half-plane identity for $`g_-(z) = f(z) / (e^{2\pi i z} - 1)` without duplicating any
+contour estimate. Adding the two equations cancels the poles along
+$`(j + \varepsilon, j + 1 - \varepsilon)` via $`1 / (w - 1) + 1 / (w^{-1} - 1) = -1` and pairs the
+vertical boundary integrals into $`(f(c + i y) - f(c - i y)) / (e^{2\pi y} - 1)`. Sending
+$`T \to +\infty` and then $`\varepsilon \to 0^+` evaluates each quarter-box indent around an integer
+$`k` to $`f(k) / 4` via {name}`Complex.log` on {name}`Complex.slitPlane`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §2.10(i), formula 2.10.2.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §3.2–3.3.
+* NIST _Digital Library of Mathematical Functions_, §2.10(i), formula 2.10.2.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §3.2–3.3.
 -/
 
 public section
@@ -88,16 +99,16 @@ namespace TauCeti
 
 /-! ### Kernel identities and pole avoidance -/
 
-/-- Upper-half-plane Abel–Plana integrand `f(z) / (e^{-2πiz} - 1)`. -/
+/-- Upper-half-plane Abel–Plana integrand $`f(z) / (e^{-2\pi i z} - 1)`. -/
 private noncomputable def abelPlanaUpper (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   f z / (cexp (-2 * π * I * z) - 1)
 
-/-- The nonzero constant `-2 * π * I`. -/
+/-- The nonzero constant $`-2 \cdot \pi \cdot I`. -/
 private theorem neg_two_pi_I_ne_zero : (-2 * π * I : ℂ) ≠ 0 := by
   simp [neg_mul]
 
-/-- On `(j, j + 1)`, combining `g₊` with the conjugate of `g₊` for `conj ∘ f ∘ conj` gives
-`-f(x)`. -/
+/-- On $`(j, j + 1)`, combining $`g_+` with the conjugate of $`g_+` for {lean}`conj ∘ f ∘ conj`
+gives $`-f(x)`. -/
 private theorem abelPlanaUpper_add_conj_comp (f : ℂ → ℂ) {x : ℝ} (j : ℤ)
     (hx : x ∈ Ioo (j : ℝ) (j + 1)) :
     abelPlanaUpper f x + conj (abelPlanaUpper (fun z => conj (f (conj z))) x) = -f x := by
@@ -115,22 +126,23 @@ private theorem abelPlanaUpper_add_conj_comp (f : ℂ → ℂ) {x : ℝ} (j : �
   field_simp
   ring
 
-/-! ### Finite-`(ε, T)` upper contour identity -/
+/-! ### Finite-$`(\varepsilon, T)` upper contour identity -/
 
-/-- Upper-right quarter-box indent around an integer `k`: horizontal top `[k, k + ε] + iε` minus
-vertical right `k + ε + i[0, ε]`. -/
+/-- Upper-right quarter-box indent around an integer {lean}`k`: horizontal top
+$`[k, k + \varepsilon] + i\varepsilon` minus vertical right $`k + \varepsilon + i[0, \varepsilon]`.
+-/
 private noncomputable def upperRightCap (f : ℂ → ℂ) (k : ℤ) (ε : ℝ) : ℂ :=
   (∫ t in (0 : ℝ)..ε, abelPlanaUpper f ((k : ℂ) + t + ε * I)) -
     I * (∫ y in (0 : ℝ)..ε, abelPlanaUpper f ((k : ℂ) + ε + y * I))
 
-/-- Upper-left quarter-box indent around an integer `k`: horizontal top `[k - ε, k] + iε` plus
-vertical left `k - ε + i[0, ε]`. -/
+/-- Upper-left quarter-box indent around an integer {lean}`k`: horizontal top
+$`[k - \varepsilon, k] + i\varepsilon` plus vertical left $`k - \varepsilon + i[0, \varepsilon]`. -/
 private noncomputable def upperLeftCap (f : ℂ → ℂ) (k : ℤ) (ε : ℝ) : ℂ :=
   (∫ t in (-ε)..(0 : ℝ), abelPlanaUpper f ((k : ℂ) + t + ε * I)) +
     I * (∫ y in (0 : ℝ)..ε, abelPlanaUpper f ((k : ℂ) - ε + y * I))
 
-/-- Cauchy's rectangle theorem for `abelPlanaUpper f` on any pole-free subrectangle
-`[x₁, x₂] × [y₁, y₂]` of the strip `verticalClosedStrip a n`. -/
+/-- Cauchy's rectangle theorem for {lean}`abelPlanaUpper f` on any pole-free subrectangle
+$`[x_1, x_2] \times [y_1, y_2]` of the strip $`\operatorname{verticalClosedStrip}(a, n)`. -/
 private theorem cauchy_rect_abelPlanaUpper {f : ℂ → ℂ} {a n : ℤ} {x₁ x₂ y₁ y₂ : ℝ}
     (hx1 : (a : ℝ) ≤ x₁) (hx12 : x₁ ≤ x₂) (hx2 : x₂ ≤ n) (hy12 : y₁ ≤ y₂)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a n))
@@ -165,7 +177,8 @@ private theorem cauchy_rect_abelPlanaUpper {f : ℂ → ℂ} {a n : ℤ} {x₁ x
     Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn
       (abelPlanaUpper f) z₀ w₀ hcont_r hdiff_r
 
-/-- Continuity of `x ↦ abelPlanaUpper f (x + ε * I)` across `[a, n]` for `ε ≠ 0`. -/
+/-- Continuity of {lean}`fun x : ℝ => abelPlanaUpper f (x + ε * I)` across $`[a, n]` for
+$`\varepsilon \ne 0`. -/
 private theorem continuousOn_abelPlanaUpper_add_mul_I {f : ℂ → ℂ} {a n : ℤ} {ε : ℝ}
     (hε0 : ε ≠ 0) (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n)) :
     ContinuousOn (fun x : ℝ => abelPlanaUpper f (x + ε * I)) (Icc (a : ℝ) n) :=
@@ -173,8 +186,9 @@ private theorem continuousOn_abelPlanaUpper_add_mul_I {f : ℂ → ℂ} {a n : �
     fun _ _ => sub_ne_zero.mpr
       (Complex.exp_neg_two_pi_mul_I_mul_ne_one_of_im_ne_zero (by simp [hε0]))
 
-/-- Rewriting a horizontal unit segment `∫_{j}^{j+1} g₊(x + iε) dx` via Cauchy's theorem on the
-pole-free bottom rectangle `[j + ε, j + 1 - ε] × [0, ε]`. -/
+/-- Rewriting a horizontal unit segment $`\int_{j}^{j+1} g_+(x + i\varepsilon)\,dx` via Cauchy's
+theorem on the pole-free bottom rectangle
+$`[j + \varepsilon, j + 1 - \varepsilon] \times [0, \varepsilon]`. -/
 private theorem upper_unit_strip_eq {f : ℂ → ℂ} {a n j : ℤ} {ε : ℝ}
     (hj : j ∈ Finset.Ico a n) (hε0 : 0 < ε) (hε2 : ε < 1 / 2)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a n))
@@ -223,8 +237,9 @@ private theorem upper_unit_strip_eq {f : ℂ → ℂ} {a n j : ℤ} {ε : ℝ}
   dsimp only [upperRightCap, upperLeftCap]
   linear_combination -hcauchy
 
-/-- Finite-`(ε, T)` upper contour identity combining `[a, n] × [ε, T]` with the `n - a` bottom
-strips `[j + ε, j + 1 - ε] × [0, ε]`. -/
+/-- Finite-$`(\varepsilon, T)` upper contour identity combining $`[a, n] \times [\varepsilon, T]`
+with the $`n - a` bottom strips $`[j + \varepsilon, j + 1 - \varepsilon] \times [0, \varepsilon]`.
+-/
 private theorem upper_rect_identity {f : ℂ → ℂ} {a n : ℤ} {ε T : ℝ}
     (han : a < n) (hε0 : 0 < ε) (hε2 : ε < 1 / 2) (hεT : ε ≤ T)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a n))
@@ -262,9 +277,10 @@ private theorem upper_rect_identity {f : ℂ → ℂ} {a n : ℤ} {ε T : ℝ}
   rw [hvert a, hvert n, hsplit, hsum_units] at hcauchy
   linear_combination hcauchy
 
-/-! ### Horizontal decay as `T → +∞` and quarter-box limits as `ε → 0⁺` -/
+/-! ### Horizontal decay as $`T \to +\infty` and quarter-box limits as $`\varepsilon \to 0^+` -/
 
-/-- The top horizontal integral `∫_a^n g₊(x + iT) dx` vanishes as `T → +∞` under `hgrowth`. -/
+/-- The top horizontal integral $`\int_a^n g_+(x + iT)\,dx` vanishes as $`T \to +\infty` under
+{lean}`hgrowth`. -/
 private theorem tendsto_integral_abelPlanaUpper_atTop {f : ℂ → ℂ} {a n : ℤ} (han : a ≤ n)
     (hgrowth : Tendsto (fun z => f z * Real.exp (-(2 * π * |z.im|)))
       (comap (fun z : ℂ => |z.im|) atTop ⊓
@@ -315,9 +331,9 @@ private theorem tendsto_integral_abelPlanaUpper_atTop {f : ℂ → ℂ} {a n : �
   rw [div_mul_eq_mul_div]
   exact (div_lt_iff₀ hlen_pos).mpr (by linarith)
 
-/-- Evaluates a segment integral of the singular model `c / (-2πi * (z₀ + t d))` multiplied by
-the segment direction `d`, factoring out `c / (-2πi)` and applying
-`integral_inv_linear_mul_eq_log_sub`. -/
+/-- Evaluates a segment integral of the singular model $`c / (-2\pi i \cdot (z_0 + t d))` multiplied
+by the segment direction {lean}`d`, factoring out $`c / (-2\pi i)` and applying
+{name}`integral_inv_linear_mul_eq_log_sub`. -/
 private theorem mul_integral_div_neg_two_pi_I_mul_linear (c d u z₀ : ℂ) {a₀ b₀ : ℝ}
     (hslit : ∀ t ∈ Set.uIcc a₀ b₀, u * (z₀ + (t : ℂ) * d) ∈ Complex.slitPlane) :
     d * (∫ t in a₀..b₀, c / (-2 * π * I * (z₀ + (t : ℂ) * d))) =
@@ -329,8 +345,8 @@ private theorem mul_integral_div_neg_two_pi_I_mul_linear (c d u z₀ : ℂ) {a�
     exact integral_congr fun _ _ => by rw [div_mul_eq_div_div, div_eq_mul_inv]; ring
   rw [hrew, integral_inv_linear_mul_eq_log_sub hslit]
 
-/-- Evaluates the shared corner-cancelled logarithm difference `(c / (-2πi)) * (log ε - log (ε i))`
-to `c / 4`. -/
+/-- Evaluates the shared corner-cancelled logarithm difference
+$`(c / (-2\pi i)) \cdot (\log \varepsilon - \log(\varepsilon i))` to $`c / 4`. -/
 private theorem mul_log_sub_log_mul_I (c : ℂ) {ε : ℝ} (hε : 0 < ε) :
     (c / (-2 * π * I)) * (Complex.log ε - Complex.log (ε * I)) = c / 4 := by
   rw [Complex.log_ofReal_mul hε I_ne_zero, Complex.ofReal_log hε.le, Complex.log_I,
@@ -353,7 +369,7 @@ private theorem upperRightCap_model (c : ℂ) {ε : ℝ} (hε : 0 < ε) :
   exact mul_log_sub_log_mul_I c hε
 
 /-- Exact evaluation of the singular model for the upper-left quarter-box indent, using the rotated
-branch `w ↦ log (-i * w)` on the second quadrant. -/
+branch $`w \mapsto \log (-i \cdot w)` on the second quadrant. -/
 private theorem upperLeftCap_model (c : ℂ) {ε : ℝ} (hε : 0 < ε) :
     (∫ t in (-ε)..(0 : ℝ), c / (-2 * π * I * ((t : ℂ) + ε * I))) +
       I * (∫ y in (0 : ℝ)..ε, c / (-2 * π * I * (-(ε : ℂ) + y * I))) = c / 4 := by
@@ -376,7 +392,8 @@ private theorem upperLeftCap_model (c : ℂ) {ε : ℝ} (hε : 0 < ε) :
   rw [h1, h2, ← mul_add, sub_add_sub_cancel]
   exact mul_log_sub_log_mul_I c hε
 
-/-- Near an integer `k` in the strip `S`, `‖w‖ * ‖g₊(k + w) - f(k) / (-2πiw)‖ → 0` as `w → 0`. -/
+/-- Near an integer {lean}`k` in the strip {lean}`S`,
+$`\|w\| \cdot \|g_+(k + w) - f(k) / (-2\pi i w)\| \to 0` as $`w \to 0`. -/
 private theorem tendsto_norm_mul_abelPlanaUpper_sub {f : ℂ → ℂ} {S : Set ℂ} {k : ℤ}
     (hk : (k : ℂ) ∈ S) (hcont : ContinuousOn f S) :
     Tendsto (fun w : ℂ => ‖w‖ * ‖abelPlanaUpper f ((k : ℂ) + w) - f k / (-2 * π * I * w)‖)
@@ -418,8 +435,11 @@ private theorem tendsto_norm_mul_abelPlanaUpper_sub {f : ℂ → ℂ} {S : Set �
   · rw [h0]; field_simp [hw0, h2pi]
   · field_simp [hw0, h2pi, h0]
 
-/-- Along a family of segments `γ ε : [a₀ ε, b₀ ε] → ℂ` of length `ε` with `ε ≤ ‖γ ε t‖ ≤ 2 * ε`,
-the integral of `abelPlanaUpper f (k + γ ε t)` minus its singular model tends to `0` as `ε → 0⁺`. -/
+/-- Along a family of segments
+$`\gamma \varepsilon : [a_0 \varepsilon, b_0 \varepsilon] \to \mathbb{C}` of length $`\varepsilon`
+with $`\varepsilon \le \|\gamma(\varepsilon, t)\| \le 2 \varepsilon`, the integral of
+$`\operatorname{abelPlanaUpper}(f, k + \gamma(\varepsilon, t))` minus its singular model tends to
+$`0` as $`\varepsilon \to 0^+`. -/
 private theorem tendsto_integral_abelPlanaUpper_sub_zero {f : ℂ → ℂ} {S : Set ℂ} {k : ℤ}
     {a₀ b₀ : ℝ → ℝ} {γ : ℝ → ℝ → ℂ} (hk : (k : ℂ) ∈ S) (hcont : ContinuousOn f S)
     (hseg : ∀ ε ∈ Ioo (0 : ℝ) 1, b₀ ε - a₀ ε = ε ∧ Continuous (γ ε) ∧
@@ -469,8 +489,8 @@ private theorem tendsto_integral_abelPlanaUpper_sub_zero {f : ℂ → ℂ} {S : 
   rw [hlen, abs_of_pos hε, div_mul_cancel₀ _ hε.ne'] at hle
   exact hle.trans_lt (by linarith)
 
-/-- Combines two side limits from `tendsto_integral_abelPlanaUpper_sub_zero` with weight `σ`
-when their singular models sum to `f k / 4`. -/
+/-- Combines two side limits from {name}`tendsto_integral_abelPlanaUpper_sub_zero` with weight
+{lean}`σ` when their singular models sum to {lean}`f k / 4`. -/
 private theorem tendsto_abelPlanaUpper_cap {f : ℂ → ℂ} {S : Set ℂ} {k : ℤ} {σ : ℂ}
     {a₁ b₁ a₂ b₂ : ℝ → ℝ} {γ₁ γ₂ : ℝ → ℝ → ℂ} (hk : (k : ℂ) ∈ S) (hcont : ContinuousOn f S)
     (hseg₁ : ∀ ε ∈ Ioo (0 : ℝ) 1, b₁ ε - a₁ ε = ε ∧ Continuous (γ₁ ε) ∧
@@ -492,8 +512,9 @@ private theorem tendsto_abelPlanaUpper_cap {f : ℂ → ℂ} {S : Set ℂ} {k : 
   filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
   linear_combination -(hmodel hε)
 
-/-- Side estimate for a horizontal quarter-box segment `t ↦ t + ε i` (`t ∈ [a₀ ε, b₀ ε]`) near
-an integer `k` inside `verticalClosedStrip a n`. -/
+/-- Side estimate for a horizontal quarter-box segment $`t \mapsto t + \varepsilon i`
+($`t \in [a_0 \varepsilon, b_0 \varepsilon]`) near an integer {lean}`k` inside
+$`\operatorname{verticalClosedStrip}(a, n)`. -/
 private theorem abelPlanaUpper_horizSeg {a n k : ℤ} {a₀ b₀ : ℝ → ℝ}
     (hseg : ∀ ε ∈ Ioo (0 : ℝ) 1, b₀ ε - a₀ ε = ε ∧
       ∀ t ∈ Icc (a₀ ε) (b₀ ε), |t| ≤ ε ∧ (a : ℝ) ≤ (k : ℝ) + t ∧ (k : ℝ) + t ≤ n) :
@@ -508,8 +529,9 @@ private theorem abelPlanaUpper_horizSeg {a n k : ℤ} {a₀ b₀ : ℝ → ℝ}
     (by simpa using ht_abs) (by simp [abs_of_pos hε.1]) (Or.inr (by simp [abs_of_pos hε.1]))
   exact ⟨hlo, hhi, ⟨by simpa using hlo_re, by simpa using hhi_re⟩⟩
 
-/-- Side estimate for a vertical quarter-box segment `y ↦ x ε + y i` (`y ∈ [0, ε]`) near an
-integer `k` inside `verticalClosedStrip a n`. -/
+/-- Side estimate for a vertical quarter-box segment $`y \mapsto x \varepsilon + y i`
+($`y \in [0, \varepsilon]`) near an integer {lean}`k` inside
+$`\operatorname{verticalClosedStrip}(a, n)`. -/
 private theorem abelPlanaUpper_vertSeg {a n k : ℤ} {x : ℝ → ℝ}
     (hseg : ∀ ε ∈ Ioo (0 : ℝ) 1, |x ε| = ε ∧ (a : ℝ) ≤ (k : ℝ) + x ε ∧ (k : ℝ) + x ε ≤ n) :
     ∀ ε ∈ Ioo (0 : ℝ) 1, ε - 0 = ε ∧ Continuous (fun y : ℝ => (x ε : ℂ) + y * I) ∧
@@ -522,7 +544,9 @@ private theorem abelPlanaUpper_vertSeg {a n k : ℤ} {x : ℝ → ℝ}
     (by simp [hx_abs]) (by simp [abs_of_nonneg hy.1, hy.2]) (Or.inl (by simp [hx_abs]))
   exact ⟨hlo, hhi, ⟨by simpa using hlo_re, by simpa using hhi_re⟩⟩
 
-/-- Quarter-box limit `upperRightCap f j ε → f j / 4` as `ε → 0⁺` for `j ∈ [a, n)`. -/
+/-- Quarter-box limit {lean}`Tendsto (fun ε : ℝ => upperRightCap f j ε) (𝓝[>] 0) (𝓝 (f j / 4))` as
+$`\varepsilon \to 0^+` for $`j \in [a, n)`.
+-/
 private theorem tendsto_upperRightCap {f : ℂ → ℂ} {a n j : ℤ} (hj : j ∈ Finset.Ico a n)
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n)) :
     Tendsto (fun ε : ℝ => upperRightCap f j ε) (𝓝[>] 0) (𝓝 (f j / 4)) := by
@@ -540,7 +564,9 @@ private theorem tendsto_upperRightCap {f : ℂ → ℂ} {a n j : ℤ} (hj : j �
     fun {ε} hε => by simpa [sub_eq_add_neg, neg_mul] using upperRightCap_model (f j) hε
   simpa only [upperRightCap, sub_eq_add_neg, neg_mul, add_assoc] using hcap
 
-/-- Quarter-box limit `upperLeftCap f (j + 1) ε → f (j + 1) / 4` as `ε → 0⁺` for `j ∈ [a, n)`. -/
+/-- Quarter-box limit
+{lean}`Tendsto (fun ε : ℝ => upperLeftCap f (j + 1) ε) (𝓝[>] 0) (𝓝 (f ((j + 1 : ℤ) : ℂ) / 4))` as
+$`\varepsilon \to 0^+` for $`j \in [a, n)`. -/
 private theorem tendsto_upperLeftCap {f : ℂ → ℂ} {a n j : ℤ} (hj : j ∈ Finset.Ico a n)
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n)) :
     Tendsto (fun ε : ℝ => upperLeftCap f (j + 1) ε) (𝓝[>] 0) (𝓝 (f ((j + 1 : ℤ) : ℂ) / 4)) := by
@@ -559,8 +585,8 @@ private theorem tendsto_upperLeftCap {f : ℂ → ℂ} {a n j : ℤ} (hj : j ∈
     fun {ε} hε => by simpa only [Complex.ofReal_neg] using upperLeftCap_model (f k) hε
   simpa only [upperLeftCap, k, sub_eq_add_neg, Complex.ofReal_neg, add_assoc] using hcap
 
-/-- Shrinking the punctured unit subintervals `[j + ε, j + 1 - ε]` to `[j, j + 1]` recovers
-`- ∫_a^n f` as `ε → 0⁺`. -/
+/-- Shrinking the punctured unit subintervals $`[j + \varepsilon, j + 1 - \varepsilon]` to
+$`[j, j + 1]` recovers $`- \int_a^n f` as $`\varepsilon \to 0^+`. -/
 private theorem tendsto_neg_sum_integral_Ico {f : ℂ → ℂ} {a n : ℤ} (han : a < n)
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n)) :
     Tendsto
@@ -578,13 +604,13 @@ private theorem tendsto_neg_sum_integral_Ico {f : ℂ → ℂ} {a n : ℤ} (han 
 
 /-! ### General complex Abel–Plana formula and Schwarz-symmetric specialization -/
 
-/-- Schwarz conjugate `z ↦ conj (f (conj z))` used to deduce the lower half-plane contour identity
-from the upper half-plane one. -/
+/-- Schwarz conjugate $`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` used to deduce the
+lower half-plane contour identity from the upper half-plane one. -/
 private noncomputable def schwarzConjFun (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   conj (f (conj z))
 
-/-- Combining the upper and conjugated lower quarter-box limits over `j ∈ [a, n)` yields the
-trapezoidal sum `∑_{j=a}^n f(j) - f(a) / 2 - f(n) / 2` as `ε → 0⁺`. -/
+/-- Combining the upper and conjugated lower quarter-box limits over $`j \in [a, n)` yields the
+trapezoidal sum $`\sum_{j=a}^n f(j) - f(a) / 2 - f(n) / 2` as $`\varepsilon \to 0^+`. -/
 private theorem tendsto_sum_abelPlana_caps {f : ℂ → ℂ} {a n : ℤ} (han : a < n)
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n)) :
     Tendsto
@@ -617,7 +643,8 @@ private theorem tendsto_sum_abelPlana_caps {f : ℂ → ℂ} {a n : ℤ} (han : 
   rwa [hval] at hsum4
 
 /-- Pairing the upper and conjugated lower integrands along a pole-free real segment
-`[j + ε, j + 1 - ε]` yields `- ∫_{j + ε}^{j + 1 - ε} f`. -/
+$`[j + \varepsilon, j + 1 - \varepsilon]` yields
+$`- \int_{j + \varepsilon}^{j + 1 - \varepsilon} f`. -/
 private theorem real_seg_add_conj_eq {f : ℂ → ℂ} {a n j : ℤ} {ε : ℝ}
     (hj : j ∈ Finset.Ico a n) (hε0 : 0 < ε) (hε2 : ε < 1 / 2)
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n)) :
@@ -648,8 +675,8 @@ private theorem real_seg_add_conj_eq {f : ℂ → ℂ} {a n j : ℤ} {ε : ℝ}
   rw [Set.uIcc_of_le hle1] at hx
   exact abelPlanaUpper_add_conj_comp f j ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
-/-- Pairing the upper and conjugated lower vertical boundary integrals on `[ε, T]` along
-`Re z = k`. -/
+/-- Pairing the upper and conjugated lower vertical boundary integrals on $`[\varepsilon, T]` along
+$`\operatorname{Re} z = k`. -/
 private theorem vert_seg_add_conj_eq {f : ℂ → ℂ} {a n k : ℤ} {ε T : ℝ}
     (hε0 : 0 < ε) (hεT : ε ≤ T) (hka : (a : ℝ) ≤ k) (hkn : (k : ℝ) ≤ n)
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n)) :
@@ -679,8 +706,8 @@ private theorem vert_seg_add_conj_eq {f : ℂ → ℂ} {a n k : ℤ} {ε T : ℝ
     simp only [map_div₀, map_sub, map_one, Complex.conj_ofReal, starRingEnd_self_apply,
       map_add, map_intCast, map_mul, Complex.conj_I, mul_neg, ← sub_eq_add_neg, sub_div])
 
-/-- Finite-`(ε, T)` combined upper and lower contour identity obtained by pairing `f` with
-`schwarzConjFun f`. -/
+/-- Finite-$`(\varepsilon, T)` combined upper and lower contour identity obtained by pairing
+{lean}`f` with {lean}`schwarzConjFun f`. -/
 private theorem combined_rect_identity {f : ℂ → ℂ} {a n : ℤ} {ε T : ℝ}
     (han : a < n) (hε0 : 0 < ε) (hε2 : ε < 1 / 2) (hεT : ε ≤ T)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a n))
@@ -723,7 +750,8 @@ private theorem combined_rect_identity {f : ℂ → ℂ} {a n : ℤ} {ε T : ℝ
     vert_seg_add_conj_eq hε0 hεT le_rfl han' hcont +
     vert_seg_add_conj_eq hε0 hεT han' le_rfl hcont
 
-/-- Sending `T → +∞` in `combined_rect_identity` at fixed `ε ∈ (0, 1 / 2)`. -/
+/-- Sending $`T \to +\infty` in {name}`combined_rect_identity` at fixed
+$`\varepsilon \in (0, 1 / 2)`. -/
 private theorem combined_strip_identity {f : ℂ → ℂ} {a n : ℤ} {ε : ℝ}
     (han : a < n) (hε0 : 0 < ε) (hε2 : ε < 1 / 2)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a n))
@@ -755,14 +783,14 @@ private theorem combined_strip_identity {f : ℂ → ℂ} {a n : ℤ} {ε : ℝ}
   filter_upwards [eventually_ge_atTop ε] with T hεT
   exact combined_rect_identity han hε0 hε2 hεT hf hcont
 
-/-- **General complex Abel–Plana summation formula** (Olver, Ch. 8, §3.2, eq. 3.07). For integers
-`a ≤ n` and `f : ℂ → ℂ` holomorphic on `verticalStrip a n`, continuous on
-`verticalClosedStrip a n`, satisfying `f(z) = o(e^{2π|Im z|})` as `|Im z| → ∞` uniformly in the
-strip, with `(f(c + i y) - f(c - i y)) / (e^{2πy} - 1)` integrable on `(0, ∞)` at `c = a` and
-`c = n`,
-`∑_{j=a}^n f(j) = ∫_a^n f + (f(a) + f(n)) / 2
-  + i ∫_0^∞ (f(a + iy) - f(a - iy)) / (e^{2πy} - 1) dy
-  - i ∫_0^∞ (f(n + iy) - f(n - iy)) / (e^{2πy} - 1) dy`. -/
+/-- *General complex Abel–Plana summation formula* (Olver, Ch. 8, §3.2, eq. 3.07). For integers
+$`a \le n` and $`f : \mathbb{C} \to \mathbb{C}` holomorphic on
+$`\operatorname{verticalStrip}(a, n)`, continuous on $`\operatorname{verticalClosedStrip}(a, n)`,
+satisfying $`f(z) = o(e^{2\pi|\operatorname{Im} z|})` as $`|\operatorname{Im} z| \to \infty`
+uniformly in the strip, with $`(f(c + i y) - f(c - i y)) / (e^{2\pi y} - 1)` integrable on
+$`(0, \infty)` at $`c = a` and $`c = n`,
+$`\sum_{j=a}^n f(j) = \int_a^n f + (f(a) + f(n)) / 2 + i \int_0^\infty (f(a + iy) - f(a - iy)) / (e^{2\pi y} - 1)\,dy - i \int_0^\infty (f(n + iy) - f(n - iy)) / (e^{2\pi y} - 1)\,dy`.
+-/
 theorem sum_Icc_eq_abelPlana_sub {f : ℂ → ℂ} {a n : ℤ} (han : a ≤ n)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a n))
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n))
@@ -791,13 +819,14 @@ theorem sum_Icc_eq_abelPlana_sub {f : ℂ → ℂ} {a n : ℤ} (han : a ≤ n)
     fun ε hε => combined_strip_identity han hε.1 hε.2 hf hcont hgrowth hinta hintn
   linear_combination tendsto_nhds_unique ((hlim_seg.add hlim_caps).congr' heq_ev) hlim_rhs
 
-/-- **The Abel–Plana formula** (DLMF 2.10.2, exact form). Let `a ≤ n` be integers and let `f` be
-holomorphic on `verticalStrip a n` and continuous on `verticalClosedStrip a n`, with
-`f(z) = o(e^{2π|Im z|})` uniformly in the strip, `f` real on `[a, n]`, and
-`y ↦ Im f(c + iy) / (e^{2πy} - 1)` integrable on `(0, ∞)` at `c = a` and `c = n`. Then
-`∑_{j=a}^n f(j) = ∫_a^n f + f(a) / 2 + f(n) / 2
-  - 2 ∫_0^∞ Im f(a + iy) / (e^{2πy} - 1) dy
-  + 2 ∫_0^∞ Im f(n + iy) / (e^{2πy} - 1) dy`. -/
+/-- *The Abel–Plana formula* (DLMF 2.10.2, exact form). Let $`a \le n` be integers and let {lean}`f`
+be holomorphic on $`\operatorname{verticalStrip}(a, n)` and continuous on
+$`\operatorname{verticalClosedStrip}(a, n)`, with $`f(z) = o(e^{2\pi|\operatorname{Im} z|})`
+uniformly in the strip, {lean}`f` real on $`[a, n]`, and
+$`y \mapsto \operatorname{Im} f(c + iy) / (e^{2\pi y} - 1)` integrable on $`(0, \infty)` at $`c = a`
+and $`c = n`. Then
+$`\sum_{j=a}^n f(j) = \int_a^n f + f(a) / 2 + f(n) / 2 - 2 \int_0^\infty \operatorname{Im} f(a + iy) / (e^{2\pi y} - 1)\,dy + 2 \int_0^\infty \operatorname{Im} f(n + iy) / (e^{2\pi y} - 1)\,dy`.
+-/
 theorem sum_Icc_eq_abelPlana {f : ℂ → ℂ} {a n : ℤ} (han : a ≤ n)
     (hf : DifferentiableOn ℂ f (Complex.HadamardThreeLines.verticalStrip a n))
     (hcont : ContinuousOn f (Complex.HadamardThreeLines.verticalClosedStrip a n))

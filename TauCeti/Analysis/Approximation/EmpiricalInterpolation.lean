@@ -15,49 +15,56 @@ import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.LinearAlgebra.Span.NatIndexed
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empirical interpolation
 
-Empirical interpolation approximates a continuous function `g` on a compact space `X` from its
-values at points `t₀, …, t_(M−1)` by an element of the span `X_M` of functions
-`ρ₀, …, ρ_(M−1)`. The data are normalized as produced by the greedy algorithm: `ρᵢ(tᵢ) = 1`,
-`‖ρᵢ‖ ≤ 1` and `ρⱼ(tᵢ) = 0` for `i < j`, so the interpolation matrix `B_M = (ρⱼ(tᵢ))` is lower
-triangular with unit diagonal. The cardinal functions are `ℓᵢ = ∑ⱼ (B_M⁻¹)ⱼᵢ ρⱼ`, the
-interpolant is `I_M g = ∑ᵢ g(tᵢ) ℓᵢ`, and the Lebesgue constant `Λ_M` is the sup norm of
-`∑ᵢ |ℓᵢ|`.
+Empirical interpolation approximates a continuous function $`g` on a compact space $`X` from its
+values at points $`t_0, \ldots, t_{M-1}` by an element of the span $`X_M` of functions
+$`\rho_0, \ldots, \rho_{M-1}`. The data are normalized as produced by the greedy algorithm:
+$`\rho_i(t_i) = 1`, $`\|\rho_i\| \le 1` and $`\rho_j(t_i) = 0` for $`i < j`, so the interpolation
+matrix $`B_M = (\rho_j(t_i))` is lower triangular with unit diagonal. The cardinal functions are
+$`\ell_i = \sum_j (B_M^{-1})_{ji} \rho_j`, the interpolant is $`I_M g = \sum_i g(t_i) \ell_i`, and
+the Lebesgue constant $`\Lambda_M` is the sup norm of $`\sum_i |\ell_i|`.
 
-The greedy algorithm builds such data from a compact set `G` of snapshots: at step `m` it picks
-the snapshot `ξₘ` worst approximated by the interpolant with `m` terms, a point `tₘ` where its
-residual `ξₘ - I_m ξₘ` has largest modulus, and the residual normalized at `tₘ` as `ρₘ`. The
-data with `M` terms depend only on the first `M` functions and points, which is what lets the
-construction proceed one index at a time.
+The greedy algorithm builds such data from a compact set $`G` of snapshots: at step $`m` it picks
+the snapshot $`\xi_m` worst approximated by the interpolant with $`m` terms, a point $`t_m` where
+its residual $`\xi_m - I_m \xi_m` has largest modulus, and the residual normalized at $`t_m` as
+$`\rho_m`. The data with $`M` terms depend only on the first $`M` functions and points, which is
+what lets the construction proceed one index at a time.
 
 ## Main definitions
 
-* `TauCeti.IsEIMData ρ t M`: the normalization of the interpolation data.
-* `TauCeti.eimMatrix`, `TauCeti.eimCardinal`, `TauCeti.eimInterp`, `TauCeti.eimSpace`,
-  `TauCeti.lebesgueConst`: the interpolation matrix, the cardinal functions, the interpolant,
-  the space `X_M` and the Lebesgue constant.
+* {forward_lean}`TauCeti.IsEIMData ρ t M`: the normalization of the interpolation data.
+* {forward}`TauCeti.eimMatrix`, {forward}`TauCeti.eimCardinal`, {forward}`TauCeti.eimInterp`,
+  {forward}`TauCeti.eimSpace`, {forward}`TauCeti.lebesgueConst`: the interpolation matrix, the
+  cardinal functions, the interpolant, the space $`X_M` and the Lebesgue constant.
 
 ## Main results
 
-* `TauCeti.apply_mem_eimSpace`: `ρⱼ ∈ X_M` for `j < M`.
-* `TauCeti.eimMatrix_spec`: `B_M` is unit lower triangular with entries of modulus at most `1`.
-* `TauCeti.eimCardinal_apply`: `ℓᵢ(t_k) = δᵢₖ`.
-* `TauCeti.IsEIMData.eimInterp_apply`, `TauCeti.IsEIMData.eimInterp_eq_self`: the interpolant
-  matches `g` at the points and reproduces `X_M`.
-* `TauCeti.eimInterp_spec`: the interpolant matches `g` at the points, lies in `X_M` and
-  reproduces `X_M`.
-* `TauCeti.lebesgueConst_le`: `Λ_M ≤ 2^M − 1` and `‖I_M g‖ ≤ Λ_M ‖g‖`.
-* `TauCeti.norm_sub_eimInterp_le`: the Lebesgue inequality
-  `‖g − I_M g‖ ≤ (1 + Λ_M) dist(g, X_M)`.
-* `TauCeti.exists_eim_greedy`: the greedy construction produces interpolation data with `M`
-  terms from a compact set whose span has dimension at least `M`, and the spans of the first
-  snapshots and of the first functions `ρⱼ` agree.
+* {forward}`TauCeti.apply_mem_eimSpace`: $`\rho_j \in X_M` for $`j < M`.
+* {forward}`TauCeti.eimMatrix_spec`: $`B_M` is unit lower triangular with entries of modulus at most
+  $`1`.
+* {forward}`TauCeti.eimCardinal_apply`: $`\mathcal{l}_i(t_k) = \delta_{ik}`.
+* {forward}`TauCeti.IsEIMData.eimInterp_apply`, {forward}`TauCeti.IsEIMData.eimInterp_eq_self`: the
+  interpolant matches $`g` at the points and reproduces $`X_M`.
+* {forward}`TauCeti.eimInterp_spec`: the interpolant matches $`g` at the points, lies in $`X_M` and
+  reproduces $`X_M`.
+* {forward}`TauCeti.lebesgueConst_le`: $`\Lambda_M \le 2^M - 1` and
+  $`\|I_M g\| \le \Lambda_M \|g\|`.
+* {forward}`TauCeti.norm_sub_eimInterp_le`: the Lebesgue inequality
+  $`\|g - I_M g\| \le (1 + \Lambda_M) \operatorname{dist}(g, X_M)`.
+* {forward}`TauCeti.exists_eim_greedy`: the greedy construction produces interpolation data with
+  $`M` terms from a compact set whose span has dimension at least $`M`, and the spans of the first
+  snapshots and of the first functions $`\rho_j` agree.
 
-The cardinal property and the interpolation statements hold whenever `B_M` is invertible
-(`eimCardinal_apply_of_isUnit`, `eimInterp_apply_of_isUnit`, `eimInterp_eq_self_of_isUnit`).
+The cardinal property and the interpolation statements hold whenever $`B_M` is invertible
+({forward (full := TauCeti.eimCardinal_apply_of_isUnit)}`eimCardinal_apply_of_isUnit`,
+{forward (full := TauCeti.eimInterp_apply_of_isUnit)}`eimInterp_apply_of_isUnit`,
+{forward (full := TauCeti.eimInterp_eq_self_of_isUnit)}`eimInterp_eq_self_of_isUnit`).
 
 ## References
 
@@ -65,8 +72,8 @@ The cardinal property and the interpolation statements hold whenever `B_M` is in
   Equations*, Springer, 2016, Section 10.2: (10.5)–(10.9), Theorem 10.1, Proposition 10.1,
   and Exercises 3–4 of Chapter 10.
 
-Interpolation, reproduction and the bound `2^M − 1` are also proved, by a recursive interpolant,
-in `NASC.exists_empiricalInterpolator` (`NASC/ModelReduction.lean`) of
+Interpolation, reproduction and the bound $`2^M - 1` are also proved, by a recursive interpolant,
+in the source's empirical interpolator existence theorem (the source's model reduction file) of
 https://github.com/bjbraams/lean-NASC; the proofs here are independent.
 -/
 
@@ -84,12 +91,12 @@ section Definitions
 
 variable [CompactSpace X]
 
-/-- The data of empirical interpolation with `M` terms: `ρᵢ(tᵢ) = 1`, `‖ρᵢ‖ ≤ 1`, and
-`ρⱼ(tᵢ) = 0` for `i < j < M`. -/
+/-- The data of empirical interpolation with {lean}`M` terms: $`\rho_i(t_i) = 1`,
+$`\|\rho_i\| \le 1`, and $`\rho_j(t_i) = 0` for $`i < j < M`. -/
 def IsEIMData (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) : Prop :=
   ∀ i < M, ρ i (t i) = 1 ∧ ‖ρ i‖ ≤ 1 ∧ ∀ j, i < j → j < M → ρ j (t i) = 0
 
-/-- Unfolding lemma for `IsEIMData`. -/
+/-- Unfolding lemma for {name}`IsEIMData`. -/
 theorem isEIMData_iff {ρ : ℕ → C(X, ℝ)} {t : ℕ → X} {M : ℕ} :
     IsEIMData ρ t M ↔
       ∀ i < M, ρ i (t i) = 1 ∧ ‖ρ i‖ ≤ 1 ∧ ∀ j, i < j → j < M → ρ j (t i) = 0 :=
@@ -97,7 +104,7 @@ theorem isEIMData_iff {ρ : ℕ → C(X, ℝ)} {t : ℕ → X} {M : ℕ} :
 
 end Definitions
 
-/-- The interpolation matrix `B_M = (ρⱼ(tᵢ))`. -/
+/-- The interpolation matrix $`B_M = (\rho_j(t_i))`. -/
 def eimMatrix (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) : Matrix (Fin M) (Fin M) ℝ :=
   Matrix.of fun i j ↦ ρ j (t i)
 
@@ -107,39 +114,39 @@ theorem eimMatrix_apply (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) (i j 
     eimMatrix ρ t M i j = ρ j (t i) :=
   (rfl)
 
-/-- The cardinal functions `ℓᵢ = ∑ⱼ (B_M⁻¹)ⱼᵢ ρⱼ`. -/
+/-- The cardinal functions $`\ell_i = \sum_j (B_M^{-1})_{ji} \rho_j`. -/
 def eimCardinal (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) (i : Fin M) : C(X, ℝ) :=
   ∑ j : Fin M, (eimMatrix ρ t M)⁻¹ j i • ρ j
 
-/-- Unfolding lemma for `eimCardinal`. -/
+/-- Unfolding lemma for {name}`eimCardinal`. -/
 theorem eimCardinal_def (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) (i : Fin M) :
     eimCardinal ρ t M i = ∑ j : Fin M, (eimMatrix ρ t M)⁻¹ j i • ρ j :=
   (rfl)
 
-/-- The empirical interpolant `I_M g = ∑ᵢ g(tᵢ) ℓᵢ`. -/
+/-- The empirical interpolant $`I_M g = \sum_i g(t_i) \ell_i`. -/
 def eimInterp (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) (g : C(X, ℝ)) : C(X, ℝ) :=
   ∑ i : Fin M, g (t i) • eimCardinal ρ t M i
 
-/-- Unfolding lemma for `eimInterp`. -/
+/-- Unfolding lemma for {name}`eimInterp`. -/
 theorem eimInterp_def (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) (g : C(X, ℝ)) :
     eimInterp ρ t M g = ∑ i : Fin M, g (t i) • eimCardinal ρ t M i :=
   (rfl)
 
-/-- The space `X_M = span {ρ₀, …, ρ_(M−1)}`. -/
+/-- The space $`X_M = \operatorname{span}\{\rho_0, \ldots, \rho_{M-1}\}`. -/
 def eimSpace (ρ : ℕ → C(X, ℝ)) (M : ℕ) : Submodule ℝ C(X, ℝ) :=
   Submodule.span ℝ (ρ '' Set.Iio M)
 
-/-- Unfolding lemma for `eimSpace`. -/
+/-- Unfolding lemma for {name}`eimSpace`. -/
 theorem eimSpace_def (ρ : ℕ → C(X, ℝ)) (M : ℕ) :
     eimSpace ρ M = Submodule.span ℝ (ρ '' Set.Iio M) :=
   (rfl)
 
-/-- The Lebesgue constant `Λ_M = sup_x ∑ᵢ |ℓᵢ(x)|`, the sup norm of the Lebesgue
+/-- The Lebesgue constant $`\Lambda_M = \sup_x \sum_i |\ell_i(x)|`, the sup norm of the Lebesgue
 function. -/
 def lebesgueConst [CompactSpace X] (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) : ℝ :=
   ‖∑ i : Fin M, |eimCardinal ρ t M i|‖
 
-/-- Unfolding lemma for `lebesgueConst`. -/
+/-- Unfolding lemma for {name}`lebesgueConst`. -/
 theorem lebesgueConst_def [CompactSpace X] (ρ : ℕ → C(X, ℝ)) (t : ℕ → X) (M : ℕ) :
     lebesgueConst ρ t M = ‖∑ i : Fin M, |eimCardinal ρ t M i|‖ :=
   (rfl)
@@ -158,7 +165,7 @@ theorem eimInterp_smul (c : ℝ) (g : C(X, ℝ)) :
     eimInterp ρ t M (c • g) = c • eimInterp ρ t M g := by
   simp [eimInterp_def, smul_sum, smul_smul]
 
-/-- The interpolant of `0` is `0`. -/
+/-- The interpolant of $`0` is $`0`. -/
 @[simp]
 theorem eimInterp_zero : eimInterp ρ t M 0 = 0 := by
   simp [eimInterp_def]
@@ -175,65 +182,68 @@ theorem continuous_eimInterp : Continuous (eimInterp ρ t M) := by
   rw [funext (eimInterp_def ρ t M)]
   fun_prop
 
-/-- A function lies in `X_M` exactly when it is a linear combination of the first `M`
-functions `ρⱼ`. -/
+/-- A function lies in $`X_M` exactly when it is a linear combination of the first {lean}`M`
+functions $`\rho_j`. -/
 theorem mem_eimSpace_iff {g : C(X, ℝ)} :
     g ∈ eimSpace ρ M ↔ ∃ c : Fin M → ℝ, ∑ j, c j • ρ j = g := by
   rw [eimSpace_def, ← Fin.range_val, ← Set.range_comp',
     Submodule.mem_span_range_iff_exists_fun]
 
-/-- The functions `ρⱼ`, `j < M`, lie in `X_M`. -/
+/-- The functions $`\rho_j`, $`j < M`, lie in $`X_M`. -/
 theorem apply_mem_eimSpace {j : ℕ} (hj : j < M) : ρ j ∈ eimSpace ρ M :=
   Submodule.subset_span ⟨j, Set.mem_Iio.2 hj, rfl⟩
 
-/-- `X_0` is the zero subspace. -/
+/-- $`X_0` is the zero subspace. -/
 @[simp]
 theorem eimSpace_zero (ρ : ℕ → C(X, ℝ)) : eimSpace ρ 0 = ⊥ := by
   simp [eimSpace_def]
 
-/-- `X_(M+1)` is spanned by `X_M` and `ρ_M`. -/
+/-- $`X_{M+1}` is spanned by $`X_M` and $`\rho_M`. -/
 theorem eimSpace_succ (ρ : ℕ → C(X, ℝ)) (M : ℕ) :
     eimSpace ρ (M + 1) = eimSpace ρ M ⊔ ℝ ∙ ρ M := by
   rw [eimSpace_def, eimSpace_def, Submodule.span_image_Iio_succ]
 
-/-- `X_M` has rank at most `M`. -/
+/-- $`X_M` has rank at most {lean}`M`. -/
 theorem rank_eimSpace_le (ρ : ℕ → C(X, ℝ)) (M : ℕ) : Module.rank ℝ (eimSpace ρ M) ≤ M := by
   rw [eimSpace_def]
   exact Submodule.rank_span_image_Iio_le ρ M
 
-/-- The interpolation matrix with `M` terms depends only on the first `M` functions and
+/-- The interpolation matrix with {lean}`M` terms depends only on the first {lean}`M` functions and
 points. -/
 theorem eimMatrix_congr {ρ' : ℕ → C(X, ℝ)} {t' : ℕ → X} (hρ : ∀ j < M, ρ j = ρ' j)
     (ht : ∀ i < M, t i = t' i) : eimMatrix ρ t M = eimMatrix ρ' t' M := by
   ext i j
   simp [hρ j j.isLt, ht i i.isLt]
 
-/-- The cardinal functions with `M` terms depend only on the first `M` functions and points. -/
+/-- The cardinal functions with {lean}`M` terms depend only on the first {lean}`M` functions and
+points. -/
 theorem eimCardinal_congr {ρ' : ℕ → C(X, ℝ)} {t' : ℕ → X} (hρ : ∀ j < M, ρ j = ρ' j)
     (ht : ∀ i < M, t i = t' i) : eimCardinal ρ t M = eimCardinal ρ' t' M := by
   ext1 i
   simp [eimCardinal_def, eimMatrix_congr hρ ht, hρ]
 
-/-- The interpolant with `M` terms depends only on the first `M` functions and points. -/
+/-- The interpolant with {lean}`M` terms depends only on the first {lean}`M` functions and points.
+-/
 theorem eimInterp_congr {ρ' : ℕ → C(X, ℝ)} {t' : ℕ → X} (hρ : ∀ j < M, ρ j = ρ' j)
     (ht : ∀ i < M, t i = t' i) : eimInterp ρ t M = eimInterp ρ' t' M := by
   ext1 g
   simp [eimInterp_def, eimCardinal_congr hρ ht, ht]
 
-/-- `X_M` depends only on the first `M` functions. -/
+/-- $`X_M` depends only on the first {lean}`M` functions. -/
 theorem eimSpace_congr {ρ' : ℕ → C(X, ℝ)} (hρ : ∀ j < M, ρ j = ρ' j) :
     eimSpace ρ M = eimSpace ρ' M := by
   rw [eimSpace_def, eimSpace_def, Set.image_congr fun j hj ↦ hρ j hj]
 
-/-- The cardinal functions lie in `X_M`. -/
+/-- The cardinal functions lie in $`X_M`. -/
 theorem eimCardinal_mem_eimSpace (i : Fin M) : eimCardinal ρ t M i ∈ eimSpace ρ M :=
   Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _ (apply_mem_eimSpace j.isLt)
 
-/-- The interpolant lies in `X_M`. -/
+/-- The interpolant lies in $`X_M`. -/
 theorem eimInterp_mem_eimSpace (g : C(X, ℝ)) : eimInterp ρ t M g ∈ eimSpace ρ M :=
   Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (eimCardinal_mem_eimSpace i)
 
-/-- **Cardinal functions for an invertible interpolation matrix**: `ℓᵢ(t_k) = δᵢₖ`. -/
+/-- *Cardinal functions for an invertible interpolation matrix*:
+$`\mathcal{l}_i(t_k) = \delta_{ik}`. -/
 theorem eimCardinal_apply_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) (i k : Fin M) :
     eimCardinal ρ t M i (t k) = if k = i then 1 else 0 := by
   have h := congrFun (congrFun (Matrix.mul_nonsing_inv _ hB) k) i
@@ -241,7 +251,7 @@ theorem eimCardinal_apply_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) (i k : 
   rw [← h, eimCardinal_def]
   simp [mul_comm]
 
-/-- For an invertible interpolation matrix, the interpolant reproduces each `ρⱼ`, `j < M`. -/
+/-- For an invertible interpolation matrix, the interpolant reproduces each $`\rho_j`, $`j < M`. -/
 private theorem eimInterp_apply_self_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) (j : Fin M) :
     eimInterp ρ t M (ρ j) = ρ j := by
   have h (l : Fin M) : ∑ i : Fin M, ρ j (t i) * (eimMatrix ρ t M)⁻¹ l i =
@@ -254,12 +264,12 @@ private theorem eimInterp_apply_self_of_isUnit (hB : IsUnit (eimMatrix ρ t M).d
   rw [sum_comm]
   simp [← sum_smul, h]
 
-/-- For an invertible interpolation matrix, the interpolant matches `g` at the points. -/
+/-- For an invertible interpolation matrix, the interpolant matches {lean}`g` at the points. -/
 theorem eimInterp_apply_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) (g : C(X, ℝ))
     (k : Fin M) : eimInterp ρ t M g (t k) = g (t k) := by
   simp [eimInterp_def, eimCardinal_apply_of_isUnit hB]
 
-/-- For an invertible interpolation matrix, the interpolant reproduces `X_M`. -/
+/-- For an invertible interpolation matrix, the interpolant reproduces $`X_M`. -/
 theorem eimInterp_eq_self_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) {g : C(X, ℝ)}
     (hg : g ∈ eimSpace ρ M) : eimInterp ρ t M g = g := by
   induction hg using Submodule.span_induction with
@@ -270,8 +280,8 @@ theorem eimInterp_eq_self_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) {g : C(
   | add x y _ _ hx hy => rw [eimInterp_add, hx, hy]
   | smul c x _ hx => rw [eimInterp_smul, hx]
 
-/-- Adjoining a nonzero multiple of the residual `g - I_M g` to `X_M` gives the same space as
-adjoining `g`. -/
+/-- Adjoining a nonzero multiple of the residual $`g - I_M g` to $`X_M` gives the same space as
+adjoining {lean}`g`. -/
 private theorem eimSpace_sup_smul_residual {c : ℝ} (hc : c ≠ 0) (g : C(X, ℝ)) :
     eimSpace ρ M ⊔ ℝ ∙ (c • (g - eimInterp ρ t M g)) = eimSpace ρ M ⊔ ℝ ∙ g := by
   rw [Submodule.span_singleton_smul_eq hc.isUnit]
@@ -280,7 +290,8 @@ private theorem eimSpace_sup_smul_residual {c : ℝ} (hc : c ≠ 0) (g : C(X, �
 
 variable [CompactSpace X]
 
-/-- Interpolation data with `M` terms depend only on the first `M` functions and points. -/
+/-- Interpolation data with {lean}`M` terms depend only on the first {lean}`M` functions and points.
+-/
 theorem isEIMData_congr {ρ' : ℕ → C(X, ℝ)} {t' : ℕ → X} (hρ : ∀ j < M, ρ j = ρ' j)
     (ht : ∀ i < M, t i = t' i) : IsEIMData ρ t M ↔ IsEIMData ρ' t' M := by
   simp only [isEIMData_iff]
@@ -294,8 +305,9 @@ theorem isEIMData_congr {ρ' : ℕ → C(X, ℝ)} {t' : ℕ → X} (hρ : ∀ j 
 theorem isEIMData_zero : IsEIMData ρ t 0 :=
   isEIMData_iff.2 fun i hi ↦ absurd hi i.not_lt_zero
 
-/-- Interpolation data with `M + 1` terms are interpolation data with `M` terms together with a
-function `ρ_M` normalized at `t_M`, of norm at most `1`, and vanishing at `t₀, …, t_(M−1)`. -/
+/-- Interpolation data with $`M + 1` terms are interpolation data with {lean}`M` terms together with
+a function $`\rho_M` normalized at $`t_M`, of norm at most $`1`, and vanishing at
+$`t_0, \ldots, t_{M-1}`. -/
 theorem isEIMData_succ_iff :
     IsEIMData ρ t (M + 1) ↔
       IsEIMData ρ t M ∧ ρ M (t M) = 1 ∧ ‖ρ M‖ ≤ 1 ∧ ∀ i < M, ρ M (t i) = 0 := by
@@ -311,13 +323,13 @@ theorem isEIMData_succ_iff :
       · exact h₃ i hi
     · exact ⟨h₁, h₂, fun j hij hj ↦ absurd hj (by omega)⟩
 
-/-- The functions of empirical interpolation data are bounded by `1` in absolute value. -/
+/-- The functions of empirical interpolation data are bounded by $`1` in absolute value. -/
 theorem IsEIMData.abs_apply_le_one (h : IsEIMData ρ t M) {j : ℕ} (hj : j < M) (x : X) :
     |ρ j x| ≤ 1 :=
   (Real.norm_eq_abs _).symm.le.trans (((ρ j).norm_coe_le_norm x).trans (h j hj).2.1)
 
-/-- The interpolation matrix is unit lower triangular with entries of modulus at most `1`,
-so its determinant is `1`. -/
+/-- The interpolation matrix is unit lower triangular with entries of modulus at most $`1`,
+so its determinant is $`1`. -/
 theorem eimMatrix_spec (h : IsEIMData ρ t M) :
     (∀ i j : Fin M, i < j → eimMatrix ρ t M i j = 0) ∧ (∀ i : Fin M, eimMatrix ρ t M i i = 1) ∧
       (∀ i j : Fin M, |eimMatrix ρ t M i j| ≤ 1) ∧ (eimMatrix ρ t M).det = 1 := by
@@ -334,22 +346,22 @@ theorem IsEIMData.isUnit_det (h : IsEIMData ρ t M) : IsUnit (eimMatrix ρ t M).
   rw [(eimMatrix_spec h).2.2.2]
   exact isUnit_one
 
-/-- The cardinal functions are dual to the points: `ℓᵢ(t_k) = δᵢₖ`. -/
+/-- The cardinal functions are dual to the points: $`\mathcal{l}_i(t_k) = \delta_{ik}`. -/
 theorem eimCardinal_apply (h : IsEIMData ρ t M) (i k : Fin M) :
     eimCardinal ρ t M i (t k) = if k = i then 1 else 0 :=
   eimCardinal_apply_of_isUnit h.isUnit_det i k
 
-/-- For empirical interpolation data, the interpolant matches `g` at the points. -/
+/-- For empirical interpolation data, the interpolant matches {lean}`g` at the points. -/
 theorem IsEIMData.eimInterp_apply (h : IsEIMData ρ t M) (g : C(X, ℝ)) (k : Fin M) :
     eimInterp ρ t M g (t k) = g (t k) :=
   eimInterp_apply_of_isUnit h.isUnit_det g k
 
-/-- For empirical interpolation data, the interpolant reproduces `X_M`. -/
+/-- For empirical interpolation data, the interpolant reproduces $`X_M`. -/
 theorem IsEIMData.eimInterp_eq_self (h : IsEIMData ρ t M) {g : C(X, ℝ)}
     (hg : g ∈ eimSpace ρ M) : eimInterp ρ t M g = g :=
   eimInterp_eq_self_of_isUnit h.isUnit_det hg
 
-/-- The interpolant matches `g` at the points, lies in `X_M`, and reproduces `X_M`. -/
+/-- The interpolant matches {lean}`g` at the points, lies in $`X_M`, and reproduces $`X_M`. -/
 theorem eimInterp_spec (h : IsEIMData ρ t M) (g : C(X, ℝ)) :
     (∀ k : Fin M, eimInterp ρ t M g (t k) = g (t k)) ∧ eimInterp ρ t M g ∈ eimSpace ρ M ∧
       (g ∈ eimSpace ρ M → eimInterp ρ t M g = g) :=
@@ -359,7 +371,8 @@ theorem eimInterp_spec (h : IsEIMData ρ t M) (g : C(X, ℝ)) :
 theorem lebesgueConst_nonneg : 0 ≤ lebesgueConst ρ t M :=
   norm_nonneg _
 
-/-- The interpolation operator is bounded by the Lebesgue constant: `‖I_M g‖ ≤ Λ_M ‖g‖`. -/
+/-- The interpolation operator is bounded by the Lebesgue constant:
+$`\|I_M g\| \le \Lambda_M \|g\|`. -/
 theorem norm_eimInterp_le (g : C(X, ℝ)) :
     ‖eimInterp ρ t M g‖ ≤ lebesgueConst ρ t M * ‖g‖ := by
   refine (ContinuousMap.norm_le _ (mul_nonneg lebesgueConst_nonneg (norm_nonneg g))).2
@@ -396,8 +409,8 @@ theorem IsEIMData.abs_eimCardinal_apply_le (h : IsEIMData ρ t M) (i : Fin M) (x
         exact mul_le_of_le_one_right (abs_nonneg _) (h.abs_apply_le_one j.isLt x)
     _ ≤ _ := hcol i
 
-/-- **The Lebesgue constant.** For empirical interpolation data, `Λ_M ≤ 2^M − 1`, and
-`‖I_M g‖ ≤ Λ_M ‖g‖`. -/
+/-- *The Lebesgue constant.* For empirical interpolation data, $`\Lambda_M \le 2^M - 1`, and
+$`\|I_M g\| \le \Lambda_M \|g\|`. -/
 theorem lebesgueConst_le (h : IsEIMData ρ t M) :
     lebesgueConst ρ t M ≤ 2 ^ M - 1 ∧
       ∀ g : C(X, ℝ), ‖eimInterp ρ t M g‖ ≤ lebesgueConst ρ t M * ‖g‖ := by
@@ -415,8 +428,8 @@ theorem lebesgueConst_le (h : IsEIMData ρ t M) :
         convert geom_sum_mul (2 : ℝ) M using 1
         ring
 
-/-- **The Lebesgue inequality** `‖g − I_M g‖ ≤ (1 + Λ_M) dist(g, X_M)`, for an invertible
-interpolation matrix. -/
+/-- *The Lebesgue inequality* $`\|g - I_M g\| \le (1 + \Lambda_M) \operatorname{dist}(g, X_M)`, for
+an invertible interpolation matrix. -/
 theorem norm_sub_eimInterp_le_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) (g : C(X, ℝ)) :
     ‖g - eimInterp ρ t M g‖ ≤
       (1 + lebesgueConst ρ t M) * infDist g (eimSpace ρ M : Set C(X, ℝ)) := by
@@ -432,7 +445,7 @@ theorem norm_sub_eimInterp_le_of_isUnit (hB : IsUnit (eimMatrix ρ t M).det) (g 
       _ = (1 + lebesgueConst ρ t M) * ‖g - f‖ := by ring
   exact le_mul_infDist ⟨0, (eimSpace ρ M).zero_mem⟩ key
 
-/-- The Lebesgue inequality `‖g − I_M g‖ ≤ (1 + Λ_M) dist(g, X_M)`. -/
+/-- The Lebesgue inequality $`\|g - I_M g\| \le (1 + \Lambda_M) \operatorname{dist}(g, X_M)`. -/
 theorem norm_sub_eimInterp_le (h : IsEIMData ρ t M) (g : C(X, ℝ)) :
     ‖g - eimInterp ρ t M g‖ ≤
       (1 + lebesgueConst ρ t M) * infDist g (eimSpace ρ M : Set C(X, ℝ)) :=
@@ -442,9 +455,9 @@ section Greedy
 
 open Function
 
-/-- Interpolation data with `M` terms extend to `M + 1` terms by a point `x` where the residual
-`r = ξ - I_M ξ` of a function `ξ` attains its sup norm, if `r x ≠ 0`, and by `r` normalized at
-`x`. -/
+/-- Interpolation data with {lean}`M` terms extend to $`M + 1` terms by a point {lean}`x` where the
+residual $`r = \xi - I_M \xi` of a function {lean}`ξ` attains its sup norm, if $`r x \ne 0`, and by
+$`r` normalized at {lean}`x`. -/
 private theorem IsEIMData.update_residual (h : IsEIMData ρ t M) {ξ : C(X, ℝ)} {x : X}
     (hx : ‖ξ - eimInterp ρ t M ξ‖ ≤ |(ξ - eimInterp ρ t M ξ) x|)
     (hne : (ξ - eimInterp ρ t M ξ) x ≠ 0) :
@@ -459,9 +472,9 @@ private theorem IsEIMData.update_residual (h : IsEIMData ρ t M) {ξ : C(X, ℝ)
   · rw [update_of_ne hi.ne]
     simp [h.eimInterp_apply ξ ⟨i, hi⟩]
 
-/-- A step of the greedy construction: if the compact set `G` is not contained in `X_M`, some
-`ξ ∈ G` has a residual `ξ - I_M ξ` of largest norm on `G`, and this residual is nonzero at a
-point `x` where its modulus is largest. -/
+/-- A step of the greedy construction: if the compact set {lean}`G` is not contained in $`X_M`, some
+$`\xi \in G` has a residual $`\xi - I_M \xi` of largest norm on {lean}`G`, and this residual is
+nonzero at a point $`x` where its modulus is largest. -/
 private theorem exists_eim_greedy_step [Nonempty X] {G : Set C(X, ℝ)} (hG : IsCompact G)
     (hGM : ¬G ⊆ eimSpace ρ M) :
     ∃ ξ ∈ G, ∃ x : X, (∀ g ∈ G, ‖g - eimInterp ρ t M g‖ ≤ ‖ξ - eimInterp ρ t M ξ‖) ∧
@@ -480,12 +493,13 @@ private theorem exists_eim_greedy_step [Nonempty X] {G : Set C(X, ℝ)} (hG : Is
   have hI := eimInterp_mem_eimSpace (ρ := ρ) (t := t) (M := M) g₀
   rwa [← sub_eq_zero.1 hg₀'] at hI
 
-/-- **Greedy empirical interpolation.** On a nonempty compact space, for a compact set `G` of
-continuous functions whose span has dimension at least `M`, there are snapshots `ξₘ ∈ G`,
-points `tₘ` and functions `ρₘ`, `m < M`, forming interpolation data, such that `ξₘ` has the
-largest residual `ξₘ - I_m ξₘ` on `G` for the interpolant with `m` terms, `tₘ` is a point where
-this residual has the largest modulus, `ρₘ` is the residual normalized at `tₘ`, and the spans of
-`ξ₀, …, ξₘ` and of `ρ₀, …, ρₘ` agree. -/
+/-- *Greedy empirical interpolation.* On a nonempty compact space, for a compact set {lean}`G` of
+continuous functions whose span has dimension at least {lean}`M`, there are snapshots
+$`\xi_m \in G`, points $`t_m` and functions $`\rho_m`, $`m < M`, forming interpolation data, such
+that $`\xi_m` has the largest residual $`\xi_m - I_m \xi_m` on {lean}`G` for the interpolant with
+$`m` terms, $`t_m` is a point where this residual has the largest modulus, $`\rho_m` is the residual
+normalized at $`t_m`, and the spans of $`\xi_0, \ldots, \xi_m` and of $`\rho_0, \ldots, \rho_m`
+agree. -/
 theorem exists_eim_greedy [Nonempty X] {G : Set C(X, ℝ)} (hG : IsCompact G) {M : ℕ}
     (hM : (M : Cardinal) ≤ Module.rank ℝ (Submodule.span ℝ G)) :
     ∃ (ξ ρ : ℕ → C(X, ℝ)) (t : ℕ → X), IsEIMData ρ t M ∧

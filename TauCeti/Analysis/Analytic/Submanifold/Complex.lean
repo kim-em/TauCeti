@@ -8,43 +8,49 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Analysis.Analytic.Submanifold.Transport
 public import TauCeti.Analysis.Complex.CoordinateRealification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realification of complex analytic submanifolds in coordinate spaces
 
-Under any continuous `ℝ`-linear equivalence `(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ` (forcing `m = 2 * n`), a
-`d`-dimensional complex analytic submanifold of `ℂⁿ` becomes a `(2 * d)`-dimensional real analytic
-submanifold of `ℝᵐ`, and a complex analytic function on it becomes real analytic on the image.
-Only the forward implication holds: an even-dimensional real analytic submanifold of `ℂⁿ` need not
-be complex analytic. In addition, the conjugation-fixed locus `{z : Fin n → ℂ | star z = z}` (the
-standard copy of `ℝⁿ` in `ℂⁿ`) maps to an `n`-dimensional real analytic submanifold.
+Under any continuous $`\mathbb{R}`-linear equivalence {forward_lean}`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ`
+(forcing $`m = 2 \cdot n`), a $`d`-dimensional complex analytic submanifold of $`\mathbb{C}^n`
+becomes a $`(2 \cdot d)`-dimensional real analytic submanifold of $`\mathbb{R}^m`, and a complex
+analytic function on it becomes real analytic on the image. Only the forward implication holds: an
+even-dimensional real analytic submanifold of $`\mathbb{C}^n` need not be complex analytic. In
+addition, the conjugation-fixed locus {forward_lean}`{z : Fin n → ℂ | star z = z}` (the standard
+copy of $`\mathbb{R}^n` in $`\mathbb{C}^n`) maps to an $`n`-dimensional real analytic submanifold.
 
-`TauCeti.complexPiEquivRealPi` (the sup-norm `Fin n → ℂ` counterpart of
-`TauCeti.complexEuclideanRealLinearIsometryEquiv`) interleaves real and imaginary parts so that the
-subspace of the first `d` complex coordinates corresponds directly to the subspace of the first
-`2 * d` real coordinates; arbitrary continuous `ℝ`-linear coordinate equivalences relate to it via
-`TauCeti.IsAnalyticSubmanifold.image_continuousLinearEquiv`.
+{name}`TauCeti.complexPiEquivRealPi` (the sup-norm {forward_lean}`Fin n → ℂ` counterpart of
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Euclidean.Complex")}`TauCeti.complexEuclideanRealLinearIsometryEquiv`)
+interleaves real and imaginary parts so that the subspace of the first $`d` complex coordinates
+corresponds directly to the subspace of the first $`2 \cdot d` real coordinates; arbitrary
+continuous $`\mathbb{R}`-linear coordinate equivalences relate to it via
+{name}`TauCeti.IsAnalyticSubmanifold.image_continuousLinearEquiv`.
 
 ## Main declarations
 
-* `TauCeti.complexPiEquivRealPi_firstCoords`: `TauCeti.complexPiEquivRealPi` commutes with
-  `TauCeti.firstCoords` in both directions.
-* `TauCeti.IsAnalyticChart.realImage_complexPiEquivRealPi`: a complex analytic chart in dimension
-  `d` induces a real analytic chart in dimension `2 * d`.
-* `TauCeti.IsAnalyticSubmanifold.image_realContinuousLinearEquiv`: a `d`-dimensional complex
-  analytic submanifold maps to a `(2 * d)`-dimensional real analytic submanifold under any
-  `(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ`.
-* `TauCeti.AnalyticOnSubmanifold.comp_symm_realContinuousLinearEquiv`: complex analytic functions
-  on a submanifold become real analytic in dimension `2 * d`.
-* `TauCeti.isAnalyticSubmanifold_image_setOf_star_eq`,
-  `IsOpen.isAnalyticSubmanifold_image_inter_setOf_star_eq`: `{z : Fin n → ℂ | star z = z}` (and its
-  nonempty intersections with open subsets) maps to an `n`-dimensional real analytic submanifold
-  under any `(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ`.
+* {forward}`TauCeti.complexPiEquivRealPi_firstCoords`: {name}`TauCeti.complexPiEquivRealPi` commutes
+  with {name}`TauCeti.firstCoords` in both directions.
+* {forward}`TauCeti.IsAnalyticChart.realImage_complexPiEquivRealPi`: a complex analytic chart in
+  dimension $`d` induces a real analytic chart in dimension $`2 \cdot d`.
+* {forward}`TauCeti.IsAnalyticSubmanifold.image_realContinuousLinearEquiv`: a $`d`-dimensional
+  complex analytic submanifold maps to a $`(2 \cdot d)`-dimensional real analytic submanifold under
+  any {forward_lean}`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ`.
+* {forward}`TauCeti.AnalyticOnSubmanifold.comp_symm_realContinuousLinearEquiv`: complex analytic
+  functions on a submanifold become real analytic in dimension $`2 \cdot d`.
+* {forward}`TauCeti.isAnalyticSubmanifold_image_setOf_star_eq`,
+  {forward}`IsOpen.isAnalyticSubmanifold_image_inter_setOf_star_eq`:
+  {forward_lean}`{z : Fin n → ℂ | star z = z}` (and its nonempty intersections with open subsets)
+  maps to an $`n`-dimensional real analytic submanifold under any
+  {forward_lean}`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ`.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, §1.1–1.2.
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, §1.1–1.2.
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 -/
 
@@ -56,10 +62,10 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-! ### Interleaved real coordinates and `firstCoords` -/
+/-! ### Interleaved real coordinates and {name}`firstCoords` -/
 
-/-- Interleaved real coordinates commute with `TauCeti.firstCoords` in both directions (inclusion
-and projection). -/
+/-- Interleaved real coordinates commute with {name}`TauCeti.firstCoords` in both directions
+(inclusion and projection). -/
 theorem complexPiEquivRealPi_firstCoords (m k : ℕ) (u : Fin m → ℂ) :
     complexPiEquivRealPi k (firstCoords ℂ m k u) =
       firstCoords ℝ (2 * m) (2 * k) (complexPiEquivRealPi m u) := by
@@ -86,9 +92,9 @@ theorem complexPiEquivRealPi_firstCoords (m k : ℕ) (u : Fin m → ℂ) :
 
 /-! ### Realification of complex analytic submanifolds -/
 
-/-- Conjugating a `d`-dimensional complex analytic chart of `S ⊆ ℂⁿ` by
-`TauCeti.complexPiEquivRealPi` produces a `(2 * d)`-dimensional real analytic chart of the image of
-`S` in `ℝ²ⁿ`. -/
+/-- Conjugating a {lean}`d`-dimensional complex analytic chart of $`S \subseteq \mathbb{C}^n` by
+{name}`TauCeti.complexPiEquivRealPi` produces a $`(2 \cdot d)`-dimensional real analytic chart of
+the image of {lean}`S` in $`\mathbb{R}^{2n}`. -/
 theorem IsAnalyticChart.realImage_complexPiEquivRealPi {n d : ℕ} {S : Set (Fin n → ℂ)}
     {c : OpenPartialHomeomorph (Fin n → ℂ) (Fin n → ℂ)} (hc : IsAnalyticChart d S c) :
     IsAnalyticChart (2 * d) (complexPiEquivRealPi n '' S)
@@ -122,9 +128,9 @@ theorem IsAnalyticChart.realImage_complexPiEquivRealPi {n d : ℕ} {S : Set (Fin
     exact ⟨fun h ↦ ⟨L.symm x, h, L.apply_symm_apply x⟩,
       by rintro ⟨z, hz, rfl⟩; rwa [L.symm_apply_apply]⟩
 
-/-- A `d`-dimensional complex analytic submanifold of `ℂⁿ` maps under any continuous `ℝ`-linear
-equivalence `(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ` to a `(2 * d)`-dimensional real analytic submanifold of
-`ℝᵐ`. -/
+/-- A {lean}`d`-dimensional complex analytic submanifold of $`\mathbb{C}^n` maps under any
+continuous $`\mathbb{R}`-linear equivalence {lean}`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ` to a
+$`(2 \cdot d)`-dimensional real analytic submanifold of $`\mathbb{R}^m`. -/
 theorem IsAnalyticSubmanifold.image_realContinuousLinearEquiv {n m d : ℕ} {S : Set (Fin n → ℂ)}
     (hS : IsAnalyticSubmanifold d S) (e : (Fin n → ℂ) ≃L[ℝ] Fin m → ℝ) :
     IsAnalyticSubmanifold (2 * d) (e '' S) := by
@@ -141,9 +147,9 @@ theorem IsAnalyticSubmanifold.image_realContinuousLinearEquiv {n m d : ℕ} {S :
   rw [heq]
   exact hbase.image_continuousLinearEquiv ((complexPiEquivRealPi n).symm.trans e)
 
-/-- A complex analytic function on a `d`-dimensional complex analytic submanifold of `ℂⁿ` becomes
-real analytic in dimension `2 * d` after transporting coordinates by any
-`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ`. -/
+/-- A complex analytic function on a {lean}`d`-dimensional complex analytic submanifold of
+$`\mathbb{C}^n` becomes real analytic in dimension $`2 \cdot d` after transporting coordinates by
+any {lean}`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ`. -/
 theorem AnalyticOnSubmanifold.comp_symm_realContinuousLinearEquiv {n m d : ℕ}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F]
     {S : Set (Fin n → ℂ)} {f : (Fin n → ℂ) → F} (hf : AnalyticOnSubmanifold d f S)
@@ -187,10 +193,11 @@ theorem AnalyticOnSubmanifold.comp_symm_realContinuousLinearEquiv {n m d : ℕ}
   simpa [Function.comp_def] using
     hbase.comp_symm_continuousLinearEquiv ((complexPiEquivRealPi n).symm.trans e)
 
-/-! ### The conjugation-fixed real locus in `ℂⁿ` -/
+/-! ### The conjugation-fixed real locus in $`\mathbb{C}^n` -/
 
-/-- The conjugation-fixed locus `{z : Fin n → ℂ | star z = z}` maps under any continuous `ℝ`-linear
-equivalence `(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ` to an `n`-dimensional real analytic submanifold. -/
+/-- The conjugation-fixed locus {lean}`{z : Fin n → ℂ | star z = z}` maps under any continuous
+$`\mathbb{R}`-linear equivalence {lean}`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ` to an {lean}`n`-dimensional
+real analytic submanifold. -/
 theorem isAnalyticSubmanifold_image_setOf_star_eq {n m : ℕ}
     (e : (Fin n → ℂ) ≃L[ℝ] Fin m → ℝ) :
     IsAnalyticSubmanifold n (e '' {z : Fin n → ℂ | star z = z}) := by
@@ -208,8 +215,9 @@ theorem isAnalyticSubmanifold_image_setOf_star_eq {n m : ℕ}
   rw [heq]
   exact hbase.image_continuousLinearEquiv ((complexPiEquivRealPi n).symm.trans e)
 
-/-- On any open subset `W ⊆ ℂⁿ` meeting `{z | star z = z}`, the real locus `{z ∈ W | star z = z}`
-maps under any `(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ` to an `n`-dimensional real analytic submanifold. -/
+/-- On any open subset $`W \subseteq \mathbb{C}^n` meeting {lean}`{z : Fin n → ℂ | star z = z}`, the
+real locus {lean}`{z ∈ W | star z = z}` maps under any {lean}`(Fin n → ℂ) ≃L[ℝ] Fin m → ℝ` to an
+{lean}`n`-dimensional real analytic submanifold. -/
 theorem _root_.IsOpen.isAnalyticSubmanifold_image_inter_setOf_star_eq {n m : ℕ}
     {W : Set (Fin n → ℂ)} (hW : IsOpen W) (hne : (W ∩ {z : Fin n → ℂ | star z = z}).Nonempty)
     (e : (Fin n → ℂ) ≃L[ℝ] Fin m → ℝ) :

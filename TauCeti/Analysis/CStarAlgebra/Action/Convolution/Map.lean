@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Algebra
 public import TauCeti.Analysis.CStarAlgebra.Action.Hom
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Equivariant maps of twisted convolution algebras
 
@@ -21,7 +23,7 @@ The measure need only be finite on compact sets for compatibility with convoluti
 invariance supplies associativity; no unitality, nondegeneracy, separability, or
 global σ-finiteness is needed.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section

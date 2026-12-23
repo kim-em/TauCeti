@@ -8,27 +8,32 @@ module
 public import TauCeti.Analysis.BoundedVariation.WeakDerivative
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 import TauCeti.MeasureTheory.Function.DeLaValleePoussin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform integrability excludes singular variation in limits
 
-Local `L¹` convergence of weakly differentiable functions does not by itself preserve weak
+Local $`L^1` convergence of weakly differentiable functions does not by itself preserve weak
 differentiability: their gradients may concentrate into a singular derivative measure.
 Uniform integrability prevents this concentration.
 
-For a locally BV limit, `variationMeasure_absolutelyContinuous_of_unifIntegrable` proves
-absolute continuity of its variation measure from uniform integrability of the approximating
-weak derivatives. The reference measure need only be outer regular. Lower semicontinuity
-bounds variation on small open sets; outer regularity then covers reference-null sets by such
-open sets.
+For a locally BV limit,
+{forward (full := MeasureTheory.LocallyIntegrableOn.variationMeasure_absolutelyContinuous_of_unifIntegrable)}`variationMeasure_absolutelyContinuous_of_unifIntegrable`
+proves absolute continuity of its variation measure from uniform integrability of the approximating
+weak derivatives. The reference measure need only be outer regular. Lower semicontinuity bounds
+variation on small open sets; outer regularity then covers reference-null sets by such open sets.
 
-For a locally integrable limit and a uniformly integrable, uniformly `L¹`-bounded family of weak
-derivatives, `exists_hasWeakFDerivOn_integrableOn_of_uniformIntegrable` supplies an integrable
-weak gradient and the lower semicontinuity bound on its norm. In particular no singular
-variation survives. A superlinear integral bound is an alternative sufficient hypothesis,
-recorded in `variationMeasure_absolutelyContinuous_of_superlinear_bound`. These results apply
-to limits of rearranged Sobolev functions once their gradient estimates have been established;
-no convergence of the gradients is required.
+For a locally integrable limit and a uniformly integrable, uniformly $`L^1`-bounded family of weak
+derivatives,
+{forward (full := MeasureTheory.LocallyIntegrableOn.exists_hasWeakFDerivOn_integrableOn_of_uniformIntegrable)}`exists_hasWeakFDerivOn_integrableOn_of_uniformIntegrable`
+supplies an integrable weak gradient and the lower semicontinuity bound on its norm. In particular
+no singular variation survives. A superlinear integral bound is an alternative sufficient
+hypothesis, recorded in
+{forward (full := MeasureTheory.LocallyIntegrableOn.variationMeasure_absolutelyContinuous_of_superlinear_bound)}`variationMeasure_absolutelyContinuous_of_superlinear_bound`.
+These results apply to limits of rearranged Sobolev functions once their gradient estimates have
+been established; no convergence of the gradients is required.
 
 ## References
 
@@ -52,7 +57,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {l : Filter ι} [l.NeBot]
 
 /-- Uniform integrability of approximating weak derivatives prevents singular variation in a
-locally BV limit under local `L¹` convergence. Uniform boundedness of their global norms is not
+locally BV limit under local $`L^1` convergence. Uniform boundedness of their global norms is not
 needed here; local finiteness of the variation of the limit is assumed explicitly. -/
 theorem LocallyIntegrableOn.variationMeasure_absolutelyContinuous_of_unifIntegrable
     (hu : LocallyIntegrableOn u Ω μ)
@@ -110,8 +115,8 @@ theorem LocallyIntegrableOn.variationMeasure_absolutelyContinuous_of_superlinear
     (unifIntegrable_of_lintegral_ofReal_le hΦ
       (fun i => (hv i).locallyIntegrableOn_deriv.aestronglyMeasurable) hC hbound) hconv
 
-/-- A locally integrable local `L¹` limit of weakly differentiable functions whose derivatives are
-uniformly integrable and uniformly `L¹`-bounded has an integrable weak gradient. Its gradient
+/-- A locally integrable local $`L^1` limit of weakly differentiable functions whose derivatives are
+uniformly integrable and uniformly $`L^1`-bounded has an integrable weak gradient. Its gradient
 norm integral is bounded by the lower limit of those of the approximants. In contrast to weak
 closedness with a specified gradient, no convergence of the derivatives is assumed. -/
 theorem LocallyIntegrableOn.exists_hasWeakFDerivOn_integrableOn_of_uniformIntegrable

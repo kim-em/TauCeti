@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.Eval.Coeff
 public import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Analysis.Analytic.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Polynomial coefficients on analytic submanifolds
 

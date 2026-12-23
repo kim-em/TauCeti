@@ -7,20 +7,26 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.Analysis.BoundedVariation.DeGiorgi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of the reduced boundary lie in the support of `Hⁿ⁻¹ ⌊ ∂*s`
+# Points of the reduced boundary lie in the support of $`H^{n-1} \llcorner \partial^* s`
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` of dimension `n ≥ 2`
-and `s` a set. Every point `x` of the reduced boundary `∂*s` lies in the support of the measure
-`Hⁿ⁻¹ ⌊ ∂*s` (`TauCeti.reducedBoundary_subset_support_restrict`): `x` lies in the support of
-the perimeter measure `|Dχ_s|` (`TauCeti.variationMeasure_preimage_closedBall_ne_zero`), which is
-`Hⁿ⁻¹ ⌊ ∂*s` by De Giorgi's theorem (`TauCeti.variationMeasure_eq_comap_restrict_reducedBoundary`).
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` of dimension
+$`n \ge 2` and $`s` a set. Every point $`x` of the reduced boundary $`\partial\cdot s` lies in the
+support of the measure $`H^{n-1} \llcorner \partial^* s`
+({forward}`TauCeti.reducedBoundary_subset_support_restrict`): $`x` lies in the support of the
+perimeter measure $`|D\chi_s|` ({name}`TauCeti.variationMeasure_preimage_closedBall_ne_zero`), which
+is $`H^{n-1} \llcorner \partial^* s` by De Giorgi's theorem
+({name}`TauCeti.variationMeasure_eq_comap_restrict_reducedBoundary`).
 
-Consequently `∂*s` lies in the closure of any set `T` containing `Hⁿ⁻¹`-almost every point of
-`∂*s` (`TauCeti.reducedBoundary_subset_closure_inter_of_ae`), so the closure of `∂*s` is the
-closure of `∂*s ∩ T` (`TauCeti.closure_reducedBoundary_eq_closure_inter_of_ae`): the closure of
-the reduced boundary does not see `Hⁿ⁻¹`-null subsets of it.
+Consequently $`\partial\cdot s` lies in the closure of any set $`T` containing $`H^{n-1}`-almost
+every point of $`\partial\cdot s` ({forward}`TauCeti.reducedBoundary_subset_closure_inter_of_ae`),
+so the closure of $`\partial\cdot s` is the closure of $`\partial\cdot s \cap T`
+({forward}`TauCeti.closure_reducedBoundary_eq_closure_inter_of_ae`): the closure of the reduced
+boundary does not see $`H^{n-1}`-null subsets of it.
 -/
 
 public section
@@ -32,8 +38,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {s T : Set E}
 
-/-- **The reduced boundary lies in the support of its Hausdorff measure.** In dimension `n ≥ 2`,
-every point of `∂*s` lies in the support of `Hⁿ⁻¹ ⌊ ∂*s`. -/
+/-- *The reduced boundary lies in the support of its Hausdorff measure.* In dimension $`n \ge 2`,
+every point of $`\partial\cdot s` lies in the support of $`H^{n-1} \llcorner \partial^* s`. -/
 theorem reducedBoundary_subset_support_restrict (hn : 2 ≤ finrank ℝ E) :
     reducedBoundary volume Ω s ⊆
       (μHE[finrank ℝ E - 1].restrict (reducedBoundary volume Ω s)).support := by
@@ -43,8 +49,9 @@ theorem reducedBoundary_subset_support_restrict (hn : 2 ≤ finrank ℝ E) :
   rw [restrict_reducedBoundary_apply hn measurableSet_closedBall, pos_iff_ne_zero]
   exact variationMeasure_preimage_closedBall_ne_zero hx hr
 
-/-- In dimension `n ≥ 2`, the reduced boundary `∂*s` lies in the closure of `∂*s ∩ T` for every
-set `T` containing `Hⁿ⁻¹`-almost every point of `∂*s`. -/
+/-- In dimension $`n \ge 2`, the reduced boundary $`\partial\cdot s` lies in the closure of
+$`\partial\cdot s \cap T` for every set {lean}`T` containing $`H^{n-1}`-almost every point of
+$`\partial\cdot s`. -/
 theorem reducedBoundary_subset_closure_inter_of_ae (hn : 2 ≤ finrank ℝ E)
     (hT : ∀ᵐ y ∂μHE[finrank ℝ E - 1], y ∈ reducedBoundary volume Ω s → y ∈ T) :
     reducedBoundary volume Ω s ⊆ closure (reducedBoundary volume Ω s ∩ T) := by
@@ -57,8 +64,9 @@ theorem reducedBoundary_subset_closure_inter_of_ae (hn : 2 ≤ finrank ℝ E)
   rw [Measure.restrict_congr_set hae] at hx'
   exact (Measure.support_restrict_subset hx').1
 
-/-- In dimension `n ≥ 2`, the closure of the reduced boundary `∂*s` is the closure of `∂*s ∩ T`
-for every set `T` containing `Hⁿ⁻¹`-almost every point of `∂*s`. -/
+/-- In dimension $`n \ge 2`, the closure of the reduced boundary $`\partial\cdot s` is the closure
+of $`\partial\cdot s \cap T` for every set {lean}`T` containing $`H^{n-1}`-almost every point of
+$`\partial\cdot s`. -/
 theorem closure_reducedBoundary_eq_closure_inter_of_ae (hn : 2 ≤ finrank ℝ E)
     (hT : ∀ᵐ y ∂μHE[finrank ℝ E - 1], y ∈ reducedBoundary volume Ω s → y ∈ T) :
     closure (reducedBoundary volume Ω s) = closure (reducedBoundary volume Ω s ∩ T) :=

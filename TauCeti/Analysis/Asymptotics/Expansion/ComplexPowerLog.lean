@@ -13,31 +13,37 @@ import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.Asymptotics.Expansion.Poincare
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Basic
 import TauCeti.Topology.Algebra.Order.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal complex powers and logarithms of asymptotic power series
 
-This file establishes the closure of complex asymptotic power series in a small variable `w → 0`
+This file establishes the closure of complex asymptotic power series in a small variable $`w \to 0`
 under principal complex logarithms and principal complex powers when the constant coefficient lies
-in `Complex.slitPlane` (NIST DLMF §2.1(iii)). It also turns an expansion
-`g(t) ∼ ∑ cₛ (t - a) ^ (s + κ)` in complex powers of `t - a` as `t → a+` into the asymptotic power
-series of `g(a + u) / u ^ κ` as `u → 0+`.
+in {name}`Complex.slitPlane` (NIST DLMF §2.1(iii)). It also turns an expansion
+$`g(t) \sim \sum c_s (t - a)^{s + \kappa}` in complex powers of $`t - a` as $`t \to a+` into the
+asymptotic power series of $`g(a + u) / u^{\kappa}` as $`u \to 0+`.
 
 ## Main results
 
-* `Asymptotics.hasAsymptoticExpansion_pow_log`: principal complex logarithm `Complex.log ∘ f`
-  for `constantCoeff P ∈ Complex.slitPlane`.
-* `Asymptotics.hasAsymptoticExpansion_pow_cpow`: principal complex power `fun x => f x ^ r`
-  using `P.formalCpow (Complex.log (constantCoeff P)) r`.
-* `Asymptotics.hasAsymptoticExpansion_div_cpow`, `Asymptotics.hasAsymptoticExpansion_div_rpow`:
-  an expansion `g(t) ∼ ∑ cₛ (t - a) ^ (s + κ)` as `t → a+` makes `g(a + u) / u ^ κ` an asymptotic
-  power series in `u` as `u → 0+`, for complex and for real data.
+* {forward}`Asymptotics.hasAsymptoticExpansion_pow_log`: principal complex logarithm
+  {forward_lean}`Complex.log ∘ f` for
+  {forward_lean (ns := PowerSeries)}`constantCoeff P ∈ Complex.slitPlane`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_pow_cpow`: principal complex power
+  $`x \mapsto f(x)^r` using
+  $`\operatorname{formalCpow}(P, \log(\operatorname{constantCoeff}(P)), r)`.
+* {forward}`Asymptotics.hasAsymptoticExpansion_div_cpow`,
+  {forward}`Asymptotics.hasAsymptoticExpansion_div_rpow`: an expansion
+  $`g(t) \sim \sum c_s (t - a)^{s + \kappa}` as $`t \to a+` makes $`g(a + u) / u^{\kappa}` an
+  asymptotic power series in $`u` as $`u \to 0+`, for complex and for real data.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.1(iii),
-  <https://dlmf.nist.gov/2.1#iii>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 1, §8.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.1(iii),
+  {url}`https://dlmf.nist.gov/2.1#iii`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 1, §8.
 -/
 
 public section
@@ -70,7 +76,7 @@ private lemma tendsto_C_cexp_neg_log_mul_sub_one {α : Type*} {l : Filter α} {w
     (hasAsymptoticExpansion_pow_unit_sub_one hf).tendsto_constantCoeff hw
 
 /-- Principal logarithm of a complex asymptotic power series whose constant coefficient lies in
-`Complex.slitPlane` (DLMF §2.1(iii)). -/
+{name}`Complex.slitPlane` (DLMF §2.1(iii)). -/
 theorem hasAsymptoticExpansion_pow_log {α : Type*} {l : Filter α} {w : α → ℂ}
     (hw : Tendsto w l (𝓝 0)) {P : ℂ⟦X⟧} {f : α → ℂ}
     (hP : constantCoeff P ∈ Complex.slitPlane)
@@ -104,7 +110,7 @@ theorem hasAsymptoticExpansion_pow_log {α : Type*} {l : Filter α} {w : α → 
     rw [(constantCoeff P).eq_mul_one_add_cexp_neg_log_mul_sub_one hp₀_ne (f x), hx]
 
 /-- Principal complex power of a complex asymptotic power series whose constant coefficient lies in
-`Complex.slitPlane` (DLMF §2.1(iii)). -/
+{name}`Complex.slitPlane` (DLMF §2.1(iii)). -/
 theorem hasAsymptoticExpansion_pow_cpow {α : Type*} {l : Filter α} {w : α → ℂ}
     (hw : Tendsto w l (𝓝 0)) {P : ℂ⟦X⟧} {f : α → ℂ}
     (hP : constantCoeff P ∈ Complex.slitPlane)
@@ -134,10 +140,10 @@ theorem hasAsymptoticExpansion_pow_cpow {α : Type*} {l : Filter α} {w : α →
   conv_rhs => rw [hfx, Complex.cpow_def_of_ne_zero (hfx ▸ hfne), hx]
   rw [Complex.cpow_def_of_ne_zero h1ne, add_mul, Complex.exp_add, mul_comm ℓ r]
 
-/-! ### Expansions in powers of `t - a` at a right endpoint -/
+/-! ### Expansions in powers of $`t - a` at a right endpoint -/
 
-/-- An expansion `g(t) ∼ ∑ cₛ (t - a) ^ (s + κ)` as `t → a+` makes `g(a + u) / u ^ κ` an
-asymptotic power series in `u` as `u → 0+`. -/
+/-- An expansion $`g(t) \sim \sum c_s (t - a)^{s + \kappa}` as $`t \to a+` makes
+$`g(a + u) / u^{\kappa}` an asymptotic power series in $`u` as $`u \to 0+`. -/
 theorem hasAsymptoticExpansion_div_cpow {g : ℝ → ℂ} {a : ℝ} {c : ℕ → ℂ} {κ : ℂ}
     (hg : ∀ N, (fun t => g t - ∑ s ∈ range N, c s * ((t - a : ℝ) : ℂ) ^ ((s : ℂ) + κ))
       =O[𝓝[>] a] fun t => (t - a) ^ ((N : ℝ) + κ.re)) :
@@ -166,9 +172,9 @@ theorem hasAsymptoticExpansion_div_cpow {g : ℝ → ℂ} {a : ℝ} {c : ℕ →
     rw [Complex.cpow_add _ _ hu0, Complex.cpow_natCast]
     field_simp [Complex.cpow_ne_zero_iff, hu0]
 
-/-- The real form of `Asymptotics.hasAsymptoticExpansion_div_cpow`: an expansion
-`g(t) ∼ ∑ cₛ (t - a) ^ (s + κ)` as `t → a+` with real data makes `g(a + u) / u ^ κ` an asymptotic
-power series in `u` as `u → 0+`. -/
+/-- The real form of {name}`Asymptotics.hasAsymptoticExpansion_div_cpow`: an expansion
+$`g(t) \sim \sum c_s (t - a)^{s + \kappa}` as $`t \to a+` with real data makes
+$`g(a + u) / u^{\kappa}` an asymptotic power series in $`u` as $`u \to 0+`. -/
 theorem hasAsymptoticExpansion_div_rpow {g : ℝ → ℝ} {a : ℝ} {c : ℕ → ℝ} {κ : ℝ}
     (hg : ∀ N, (fun t => g t - ∑ s ∈ range N, c s * (t - a) ^ ((s : ℝ) + κ))
       =O[𝓝[>] a] fun t => (t - a) ^ ((N : ℝ) + κ)) :

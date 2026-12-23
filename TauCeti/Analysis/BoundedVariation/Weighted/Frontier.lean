@@ -13,39 +13,46 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Lebesgue.PositiveDensity
 import TauCeti.MeasureTheory.Measure.Haar.Hausdorff.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frontier bound for the weighted perimeter, and the Gaussian perimeter of a ball
 
-For a `C¹` weight `W` with measure `μ = e^{−W} · volume`, the codimension-one measure is
-`μ^{n−1} = e^{−W} · μHE[n − 1]`. In dimension `n ≥ 2`, every set `s`, measurable or not, has
-`P_μ(s; Ω) ≤ μ^{n−1}(∂s ∩ Ω)` in every open set `Ω`
-(`TauCeti.weightedPerimeter_le_setLIntegral_frontier_inter`). If the right side is finite, the
-frontier has locally finite `μHE[n − 1]` measure
-(`TauCeti.measure_inter_ne_top_of_setLIntegral_ne_top`), so `s` agrees with its interior almost
-everywhere in `Ω`
-(`TauCeti.ae_eq_interior_of_forall_isCompact_hausdorffMeasure_frontier_inter_ne_top`), and the
+For a $`C^1` weight $`W` with measure $`\mu = e^{-W} \cdot \operatorname{volume}`, the
+codimension-one measure is $`\mu^{n-1} = e^{-W} \cdot \mu\mathrm{HE}[n - 1]`. In dimension
+$`n \ge 2`, every set $`s`, measurable or not, has
+$`P_{\mu}(s; \Omega) \le \mu^{n-1}(\partial s \cap \Omega)` in every open set $`\Omega`
+({forward}`TauCeti.weightedPerimeter_le_setLIntegral_frontier_inter`). If the right side is finite,
+the frontier has locally finite $`\mu\mathrm{HE}[n - 1]` measure
+({name}`TauCeti.measure_inter_ne_top_of_setLIntegral_ne_top`), so $`s` agrees with its interior
+almost everywhere in $`\Omega`
+({name}`TauCeti.ae_eq_interior_of_forall_isCompact_hausdorffMeasure_frontier_inter_ne_top`), and the
 interior has locally finite perimeter
-(`TauCeti.exists_perimeter_interior_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top`).
-Then `P_μ(s; Ω) = ∫ e^{−W} d|D1_s|` (`TauCeti.weightedVariation_eq_lintegral_variationMeasure`), and
-the layer-cake formula compares both sides on the open superlevel sets of `e^{−W}`, where the
-Euclidean frontier bound `TauCeti.perimeter_le_euclideanHausdorffMeasure_frontier_inter` applies.
+({name}`TauCeti.exists_perimeter_interior_ne_top_of_euclideanHausdorffMeasure_frontier_inter_ne_top`).
+Then $`P_{\mu}(s; \Omega) = \int e^{-W} \, d|D 1_s|`
+({name}`TauCeti.weightedVariation_eq_lintegral_variationMeasure`), and the layer-cake formula
+compares both sides on the open superlevel sets of $`e^{-W}`, where the Euclidean frontier bound
+{name}`TauCeti.perimeter_le_euclideanHausdorffMeasure_frontier_inter` applies.
 
-The perimeter measure `|D1_s|` lives on the frontier of `s`
-(`TauCeti.variationMeasure_indicator_compl_frontier_eq_zero`). So if `e^{−W}` takes a constant
-value `a` on the frontier of a null-measurable set `s` in `Ω`, then `P_μ(s; Ω) = a P(s; Ω)`
-(`TauCeti.weightedPerimeter_eq_ofReal_mul_perimeter`), and if `e^{−W} ≤ a` there, then
-`P_μ(s; Ω) ≤ a P(s; Ω)` (`TauCeti.weightedPerimeter_le_ofReal_mul_perimeter`), in every
-dimension; so a set of finite perimeter with bounded frontier has finite weighted perimeter. The
-Gaussian density is constant on spheres about the origin, which gives the Gaussian perimeter of a
-ball in every dimension `n`: `P_γ(B(0, r)) = (2π)^{−n/2} e^{−r²/2} n ω_n r^{n−1}` with `ω_n` the
-volume of the unit ball (`TauCeti.gaussianPerimeter_ball`).
+The perimeter measure $`|D 1_s|` lives on the frontier of $`s`
+({name}`TauCeti.variationMeasure_indicator_compl_frontier_eq_zero`). So if $`e^{-W}` takes a
+constant value $`a` on the frontier of a null-measurable set $`s` in $`\Omega`, then
+$`P_{\mu}(s; \Omega) = a P(s; \Omega)`
+({forward}`TauCeti.weightedPerimeter_eq_ofReal_mul_perimeter`), and if $`e^{-W} \le a` there, then
+$`P_{\mu}(s; \Omega) \le a P(s; \Omega)`
+({forward}`TauCeti.weightedPerimeter_le_ofReal_mul_perimeter`), in every dimension; so a set of
+finite perimeter with bounded frontier has finite weighted perimeter. The Gaussian density is
+constant on spheres about the origin, which gives the Gaussian perimeter of a ball in every
+dimension $`n`: $`P_{\gamma}(B(0, r)) = (2\pi)^{-n/2} e^{-r^2/2} n \omega_n r^{n-1}` with
+$`\omega_n` the volume of the unit ball ({forward}`TauCeti.gaussianPerimeter_ball`).
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022).
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011).
 -/
 
@@ -61,9 +68,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {Ω : Opens E} {s : Set E}
 
-/-- **The frontier bound for the weighted perimeter.** For a `C¹` weight `W`, in dimension
-`n ≥ 2`, every set `s`, measurable or not, has `P_μ(s; Ω) ≤ ∫_{∂s ∩ Ω} e^{−W} dHⁿ⁻¹` in every open
-set `Ω`. -/
+/-- *The frontier bound for the weighted perimeter.* For a $`C^1` weight {lean}`W`, in dimension
+$`n \ge 2`, every set {lean}`s`, measurable or not, has
+$`P_{\mu}(s; \Omega) \le \int_{\partial s \cap \Omega} e^{-W} \, dH^{n-1}` in every open set
+{lean}`Ω`. -/
 theorem weightedPerimeter_le_setLIntegral_frontier_inter (hW : ContDiff ℝ 1 W)
     (hn : 2 ≤ finrank ℝ E) (Ω : Opens E) (s : Set E) :
     weightedPerimeter W Ω s ≤
@@ -108,10 +116,10 @@ theorem weightedPerimeter_le_setLIntegral_frontier_inter (hW : ContDiff ℝ 1 W)
     (measure_mono fun x hx => ?_)
   exact ⟨hx.2.1, frontier_interior_subset hx.1, hx.2.2⟩
 
-/-- **The perimeter measure lives on the frontier.** For a `C¹` weight `W` and a set `s`
-null-measurable in `Ω`, either `s` has infinite perimeter in `Ω`, infinite weighted perimeter and
-frontier meeting `Ω`, or `P_μ(s; Ω) = ∫ e^{−W} dν` for a measure `ν` on `Ω` of total mass
-`P(s; Ω)` carried by `∂s`. -/
+/-- *The perimeter measure lives on the frontier.* For a $`C^1` weight {lean}`W` and a set {lean}`s`
+null-measurable in {lean}`Ω`, either {lean}`s` has infinite perimeter in {lean}`Ω`, infinite
+weighted perimeter and frontier meeting {lean}`Ω`, or $`P_{\mu}(s; \Omega) = \int e^{-W} \, d\nu`
+for a measure $`\nu` on {lean}`Ω` of total mass $`P(s; \Omega)` carried by $`\partial s`. -/
 private theorem weightedPerimeter_eq_top_or_eq_lintegral (hW : ContDiff ℝ 1 W)
     (hs : NullMeasurableSet s (volume.restrict Ω)) :
     (perimeter volume Ω s = ∞ ∧ weightedPerimeter W Ω s = ∞ ∧ (frontier s ∩ Ω).Nonempty) ∨
@@ -143,9 +151,10 @@ private theorem weightedPerimeter_eq_top_or_eq_lintegral (hW : ContDiff ℝ 1 W)
   rw [perimeter_eq_zero_of_disjoint_frontier h] at hP
   exact ENNReal.zero_ne_top hP
 
-/-- **A density constant on the frontier.** For a `C¹` weight `W` and a set `s` null-measurable
-in `Ω`, if `e^{−W}` takes the constant value `a` on `∂s ∩ Ω`, then `P_μ(s; Ω) = a P(s; Ω)`: the
-perimeter measure of `s` lives on its frontier. -/
+/-- *A density constant on the frontier.* For a $`C^1` weight {lean}`W` and a set {lean}`s`
+null-measurable in {lean}`Ω`, if $`e^{-W}` takes the constant value {lean}`a` on
+$`\partial s \cap \Omega`, then $`P_{\mu}(s; \Omega) = a P(s; \Omega)`: the perimeter measure of
+{lean}`s` lives on its frontier. -/
 theorem weightedPerimeter_eq_ofReal_mul_perimeter (hW : ContDiff ℝ 1 W)
     (hs : NullMeasurableSet s (volume.restrict Ω)) {a : ℝ}
     (ha : ∀ x ∈ frontier s ∩ Ω, Real.exp (-W x) = a) :
@@ -157,10 +166,11 @@ theorem weightedPerimeter_eq_ofReal_mul_perimeter (hW : ContDiff ℝ 1 W)
   filter_upwards [hfr] with x hx
   rw [ha x ⟨hx, x.property⟩]
 
-/-- **A density bounded on the frontier.** For a `C¹` weight `W` and a set `s` null-measurable in
-`Ω`, if `e^{−W} ≤ a` on `∂s ∩ Ω`, then `P_μ(s; Ω) ≤ a P(s; Ω)`: the perimeter measure of `s` lives
-on its frontier. In particular a set of finite perimeter with bounded frontier has finite weighted
-perimeter, in every dimension. -/
+/-- *A density bounded on the frontier.* For a $`C^1` weight {lean}`W` and a set {lean}`s`
+null-measurable in {lean}`Ω`, if $`e^{-W} \le a` on $`\partial s \cap \Omega`, then
+$`P_{\mu}(s; \Omega) \le a P(s; \Omega)`: the perimeter measure of {lean}`s` lives on its frontier.
+In particular a set of finite perimeter with bounded frontier has finite weighted perimeter, in
+every dimension. -/
 theorem weightedPerimeter_le_ofReal_mul_perimeter (hW : ContDiff ℝ 1 W)
     (hs : NullMeasurableSet s (volume.restrict Ω)) {a : ℝ}
     (ha : ∀ x ∈ frontier s ∩ Ω, Real.exp (-W x) ≤ a) :
@@ -173,9 +183,9 @@ theorem weightedPerimeter_le_ofReal_mul_perimeter (hW : ContDiff ℝ 1 W)
   filter_upwards [hfr] with x hx
   exact ENNReal.ofReal_le_ofReal (ha x ⟨hx, x.property⟩)
 
-/-- **The Gaussian perimeter of a ball.** For `r > 0`, the ball of radius `r` about the origin has
-Gaussian perimeter `(2π)^{−n/2} e^{−r²/2} n ω_n r^{n−1}`, where `ω_n` is the volume of the unit
-ball. -/
+/-- *The Gaussian perimeter of a ball.* For $`r > 0`, the ball of radius {lean}`r` about the origin
+has Gaussian perimeter $`(2\pi)^{-n/2} e^{-r^2/2} n \omega_n r^{n-1}`, where $`\omega_n` is the
+volume of the unit ball. -/
 theorem gaussianPerimeter_ball {r : ℝ} (hr : 0 < r) :
     gaussianPerimeter (ball (0 : E) r) =
       ENNReal.ofReal ((2 * Real.pi) ^ (-(finrank ℝ E : ℝ) / 2) * Real.exp (-(r ^ 2 / 2))) *

@@ -21,36 +21,41 @@ import TauCeti.Analysis.PositiveDefinite.FourierAtom
 import TauCeti.Analysis.PositiveDefinite.Integral
 import TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive definiteness of integrable functions through the Fourier transform
 
 A continuous integrable function on a finite-dimensional real inner product space is positive
-definite if and only if its Fourier transform is nonnegative. On a product `V × W`, positive
-definiteness of a continuous integrable `C` is equivalent to: for almost every spatial frequency
-`ξ`, the partial Fourier transform `u ↦ 𝓕 (C(·, u)) ξ` agrees almost everywhere with a continuous
-positive definite function on `W`.
+definite if and only if its Fourier transform is nonnegative. On a product $`V \times W`, positive
+definiteness of a continuous integrable $`C` is equivalent to: for almost every spatial frequency
+$`\xi`, the partial Fourier transform $`u \mapsto \mathcal{F} (C(\cdot, u)) \xi` agrees almost
+everywhere with a continuous positive definite function on $`W`.
 
 ## Main results
 
-* `TauCeti.fourier_nonneg_of_isPositiveDefiniteSub`: a continuous positive definite function has
-  nonnegative Fourier transform (Tau Ceti's `fourier_re_nonneg_of_posSemidef` and
-  `fourier_im_eq_zero_of_map_neg_eq_conj`, combined in the order of `ℂ`).
-* `TauCeti.isPositiveDefiniteSub_fourierInv_of_nonneg`: the inverse Fourier transform of a
+* {forward}`TauCeti.fourier_nonneg_of_isPositiveDefiniteSub`: a continuous positive definite
+  function has nonnegative Fourier transform (Tau Ceti's
+  {name (full := TauCeti.fourier_re_nonneg_of_posSemidef)}`fourier_re_nonneg_of_posSemidef` and
+  {name (full := TauCeti.fourier_im_eq_zero_of_map_neg_eq_conj)}`fourier_im_eq_zero_of_map_neg_eq_conj`,
+  combined in the order of $`\mathbb{C}`).
+* {forward}`TauCeti.isPositiveDefiniteSub_fourierInv_of_nonneg`: the inverse Fourier transform of a
   nonnegative function is positive definite.
-* `TauCeti.isPositiveDefiniteSub_of_fourier_nonneg`: a continuous integrable function with
+* {forward}`TauCeti.isPositiveDefiniteSub_of_fourier_nonneg`: a continuous integrable function with
   nonnegative Fourier transform is positive definite, by Gaussian regularization
-  (`TauCeti.fourierInv_fourier_mul_gaussian`).
-* `TauCeti.isPositiveDefiniteSub_iff_fourier_nonneg`: the full Fourier criterion.
-* `TauCeti.isPositiveDefiniteSub_iff_ae_exists_fourier_fst`: the partial-Fourier criterion on a
-  product.
+  ({name}`TauCeti.fourierInv_fourier_mul_gaussian`).
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_fourier_nonneg`: the full Fourier criterion.
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_ae_exists_fourier_fst`: the partial-Fourier criterion
+  on a product.
 
-The results and their proofs follow `MSSS/RandomFields/SpaceTime.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>).
+The results and their proofs follow the file MSSS/RandomFields/SpaceTime.lean of B. Braams,
+lean-MSSS ({url}`https://github.com/bjbraams/lean-MSSS`).
 
 ## References
 
-* T. Gneiting, *Nonseparable, stationary covariance functions for space–time data*, J. Amer.
+* T. Gneiting, _Nonseparable, stationary covariance functions for space–time data_, J. Amer.
   Statist. Assoc. 97 (2002), 590–600, Theorem 1.
 -/
 
@@ -76,7 +81,7 @@ theorem fourier_nonneg_of_isPositiveDefiniteSub {F : V → ℂ} (hc : Continuous
     (fourier_im_eq_zero_of_map_neg_eq_conj F hp.map_neg x).symm⟩
 
 /-- The inverse Fourier transform of a nonnegative function is positive definite (for a
-non-integrable function it is `0`). -/
+non-integrable function it is $`0`). -/
 theorem isPositiveDefiniteSub_fourierInv_of_nonneg {f : V → ℂ} (hn : ∀ x, 0 ≤ f x) :
     IsPositiveDefiniteSub (𝓕⁻ f) := by
   by_cases hi : ¬Integrable f
@@ -128,9 +133,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   [MeasurableSpace W] [BorelSpace W]
 
-/-- On a product, the partial Fourier transform `u ↦ 𝓕 (C(·, u)) ξ` of a continuous integrable
-positive definite `C` agrees, for almost every `ξ`, almost everywhere with a continuous positive
-definite function. -/
+/-- On a product, the partial Fourier transform $`u \mapsto \mathcal{F} (C(\cdot, u)) \xi` of a
+continuous integrable positive definite {lean}`C` agrees, for almost every $`\xi`, almost everywhere
+with a continuous positive definite function. -/
 theorem ae_exists_fourier_fst_of_isPositiveDefiniteSub {C : V × W → ℂ} (hc : Continuous C)
     (hi : Integrable C) (h : IsPositiveDefiniteSub C) :
     ∀ᵐ ξ : V, ∃ F : W → ℂ, Continuous F ∧ IsPositiveDefiniteSub F ∧
@@ -156,9 +161,9 @@ theorem ae_exists_fourier_fst_of_isPositiveDefiniteSub {C : V × W → ℂ} (hc 
     isPositiveDefiniteSub_fourierInv_of_nonneg hn,
     ((Real.integrable_fourier_fst hi ξ).fourierInv_fourier_ae_eq hfft).symm⟩
 
-/-- On a product, a continuous integrable `C` is positive definite if, for almost every `ξ`, the
-partial Fourier transform `u ↦ 𝓕 (C(·, u)) ξ` agrees almost everywhere with a continuous positive
-definite function. -/
+/-- On a product, a continuous integrable {lean}`C` is positive definite if, for almost every
+$`\xi`, the partial Fourier transform $`u \mapsto \mathcal{F} (C(\cdot, u)) \xi` agrees almost
+everywhere with a continuous positive definite function. -/
 theorem isPositiveDefiniteSub_of_ae_exists_fourier_fst {C : V × W → ℂ} (hc : Continuous C)
     (hi : Integrable C)
     (h : ∀ᵐ ξ : V, ∃ F : W → ℂ, Continuous F ∧ IsPositiveDefiniteSub F ∧
@@ -186,9 +191,10 @@ theorem isPositiveDefiniteSub_of_ae_exists_fourier_fst {C : V × W → ℂ} (hc 
     rwa [Prod.mk.eta, e.symm_apply_apply] at h
   exact (IsPositiveDefiniteSub.comp_addEquiv_iff e).mp hGpd
 
-/-- **Partial-Fourier criterion** on a product: a continuous integrable `C` on `V × W` is
-positive definite if and only if, for almost every `ξ`, the partial Fourier transform
-`u ↦ 𝓕 (C(·, u)) ξ` agrees almost everywhere with a continuous positive definite function. -/
+/-- *Partial-Fourier criterion* on a product: a continuous integrable {lean}`C` on $`V \times W` is
+positive definite if and only if, for almost every $`\xi`, the partial Fourier transform
+$`u \mapsto \mathcal{F} (C(\cdot, u)) \xi` agrees almost everywhere with a continuous positive
+definite function. -/
 theorem isPositiveDefiniteSub_iff_ae_exists_fourier_fst {C : V × W → ℂ} (hc : Continuous C)
     (hi : Integrable C) :
     IsPositiveDefiniteSub C ↔

@@ -16,62 +16,74 @@ import TauCeti.MeasureTheory.VectorMeasure.Integral
 import TauCeti.MeasureTheory.VectorMeasure.Operations
 import TauCeti.MeasureTheory.VectorMeasure.ScalarIntegral
 import TauCeti.MeasureTheory.VectorMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a function of bounded variation as a vector measure
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` and let `u : E → ℝ`
-be locally integrable on `Ω` with finite total variation `|Du|(Ω)`. The distributional
-derivative of `u` is then an `E`-valued measure `Du` on (the subspace) `Ω`, the **derivative
-measure** `TauCeti.derivativeMeasure μ Ω u`. It is the vector measure
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` and let
+$`u : E \to \mathbb{R}` be locally integrable on $`\Omega` with finite total variation
+$`|Du|(\Omega)`. The distributional derivative of $`u` is then an $`E`-valued measure $`Du` on (the
+subspace) $`\Omega`, the *derivative measure*: {forward}`TauCeti.derivativeMeasure` applied to
+$`\mu`, $`\Omega` and $`u`. It is the vector measure
 
-`Du (B) = ∫_B σ_u d|Du|`
+$`Du(B) = \int_B \sigma_u \, d|Du|`
 
-with density the polar density `σ_u` (`TauCeti.polarDensity`) against the variation measure
-`|Du|` (`TauCeti.variationMeasure`), that is, Mathlib's `MeasureTheory.Measure.withDensityᵥ`.
+with density the polar density $`\sigma_u` ({name}`TauCeti.polarDensity`) against the variation
+measure $`|Du|` ({name}`TauCeti.variationMeasure`), that is, Mathlib's
+{name}`MeasureTheory.Measure.withDensityᵥ`.
 
-* Its variation in the sense of vector measures, `MeasureTheory.VectorMeasure.variation`, is the
-  variation measure: `|Du| = TauCeti.variationMeasure μ Ω u`
-  (`TauCeti.variation_derivativeMeasure`), because `‖σ_u‖ = 1` at `|Du|`-almost every point.
-* It represents the distributional derivative: `∫ u div φ dμ = -∫ ⟪φ, dDu⟫` for every test
-  vector field `φ` on `Ω` (`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure`),
-  and componentwise `∫ u ∂_w ψ dμ = -∫ ψ d⟪w, Du⟫` for every test function `ψ` and every vector
-  `w`, where the component `⟪w, Du⟫` is the signed measure `B ↦ ⟪w, Du (B)⟫`
-  (`TauCeti.integral_lineDeriv_mul_eq_neg_integral_mapRangeL_derivativeMeasure`).
-* Conversely, if the distributional derivative of a locally integrable `u` is represented in this
-  way by some `E`-valued measure `ν` on `Ω`, then `|Du|(Ω)` is finite
-  (`TauCeti.totalVariationOn_ne_top_of_forall_integral_lineDeriv_mul_eq`), and `ν = Du`
-  (`TauCeti.eq_derivativeMeasure`): a scalar measure on `Ω` is determined by its integrals of test
-  functions (`MeasureTheory.VectorMeasure.ext_of_integral_testFunction_eq`), and a vector measure
-  by its components.
+* Its variation in the sense of vector measures, {name}`MeasureTheory.VectorMeasure.variation`, is
+  the variation measure: $`|Du|`, that is {name}`TauCeti.variationMeasure` applied to $`\mu`,
+  $`\Omega` and $`u` ({forward}`TauCeti.variation_derivativeMeasure`), because $`\|\sigma_u\| = 1`
+  at $`|Du|`-almost every point.
+* It represents the distributional derivative:
+  $`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, dDu \rangle` for every test
+  vector field $`\varphi` on $`\Omega`
+  ({forward}`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure`), and
+  componentwise $`\int u \, \partial_w \psi \, d\mu = -\int \psi \, d\langle w, Du \rangle` for
+  every test function $`\psi` and every vector $`w`, where the component $`\langle w, Du \rangle` is
+  the signed measure $`B \mapsto \langle w, Du(B) \rangle`
+  ({forward}`TauCeti.integral_lineDeriv_mul_eq_neg_integral_mapRangeL_derivativeMeasure`).
+* Conversely, if the distributional derivative of a locally integrable $`u` is represented in this
+  way by some $`E`-valued measure $`\nu` on $`\Omega`, then $`|Du|(\Omega)` is finite
+  ({forward}`TauCeti.totalVariationOn_ne_top_of_forall_integral_lineDeriv_mul_eq`), and $`\nu = Du`
+  ({forward}`TauCeti.eq_derivativeMeasure`): a scalar measure on $`\Omega` is determined by its
+  integrals of test functions ({name}`MeasureTheory.VectorMeasure.ext_of_integral_testFunction_eq`),
+  and a vector measure by its components.
 
-The sign convention is that of the polar decomposition: for the indicator of `(0, ∞)` on the
-line, `∫ χ ψ' = -ψ(0)` makes `Dχ` the Dirac mass at `0`. When `|Du|(Ω) = ∞` the derivative is
-not a finite vector measure, and `TauCeti.derivativeMeasure μ Ω u` is `0` by convention
-(`TauCeti.derivativeMeasure_eq_zero_of_totalVariationOn_eq_top`).
+The sign convention is that of the polar decomposition: for the indicator of $`(0, \infty)` on the
+line, $`\int \chi \psi' = -\psi(0)` makes $`D\chi` the Dirac mass at $`0`. When
+$`|Du|(\Omega) = \infty` the derivative is not a finite vector measure, and
+{forward}`TauCeti.derivativeMeasure` applied to $`\mu`, $`\Omega` and $`u` is $`0` by convention
+({forward}`TauCeti.derivativeMeasure_eq_zero_of_totalVariationOn_eq_top`).
 
 ## Main declarations
 
-* `TauCeti.derivativeMeasure μ Ω u`: the derivative `Du` as an `E`-valued vector measure on `Ω`,
-  with `TauCeti.derivativeMeasure_apply`.
-* `TauCeti.variation_derivativeMeasure`: the variation of `Du` is `|Du|`.
-* `TauCeti.integral_derivativeMeasure`: integration against `Du` through a bilinear pairing `B`
-  is `∫ B (f x) (σ_u x) d|Du|`.
-* `TauCeti.integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure` and
-  `TauCeti.integral_lineDeriv_mul_eq_neg_integral_mapRangeL_derivativeMeasure`: `Du` represents
-  the distributional derivative of `u`.
-* `TauCeti.totalVariationOn_ne_top_of_forall_integral_lineDeriv_mul_eq` and
-  `TauCeti.eq_derivativeMeasure`: a vector measure representing the derivative forces finite
-  variation, and is `Du`.
-* `TauCeti.derivativeMeasure_congr_ae` and `TauCeti.derivativeMeasure_const_sub`: `Du` only
-  depends on `u` almost everywhere on `Ω`, and, against an additive Haar measure, `D(c - u) = -Du`.
+* {forward}`TauCeti.derivativeMeasure` (applied to $`\mu`, $`\Omega` and $`u`): the derivative
+  $`Du` as an $`E`-valued vector measure on $`\Omega`, with
+  {forward}`TauCeti.derivativeMeasure_apply`.
+* {forward}`TauCeti.variation_derivativeMeasure`: the variation of $`Du` is $`|Du|`.
+* {forward}`TauCeti.integral_derivativeMeasure`: integration against $`Du` through a bilinear
+  pairing $`B` is $`\int B(f(x), \sigma_u(x)) \, d|Du|`.
+* {forward}`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure` and
+  {forward}`TauCeti.integral_lineDeriv_mul_eq_neg_integral_mapRangeL_derivativeMeasure`: $`Du`
+  represents the distributional derivative of $`u`.
+* {forward}`TauCeti.totalVariationOn_ne_top_of_forall_integral_lineDeriv_mul_eq` and
+  {forward}`TauCeti.eq_derivativeMeasure`: a vector measure representing the derivative forces
+  finite variation, and is $`Du`.
+* {forward}`TauCeti.derivativeMeasure_congr_ae` and {forward}`TauCeti.derivativeMeasure_const_sub`:
+  $`Du` only depends on $`u` almost everywhere on $`\Omega`, and, against an additive Haar measure,
+  $`D(c - u) = -Du`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §6.1 (the representation of the derivative
+* L. Simon, _Lectures on Geometric Measure Theory_, §6.1 (the representation of the derivative
   of a BV function by a Radon measure and a density of norm one).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
-  Problems*, §3.1, Definition 3.1 (`Du` as a finite vector measure) and Proposition 3.6 (finite
+  Problems*, §3.1, Definition 3.1 ($`Du` as a finite vector measure) and Proposition 3.6 (finite
   variation is equivalent to it).
 -/
 
@@ -87,28 +99,29 @@ open scoped ENNReal Distributions RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω : Opens E} {u v : E → ℝ}
 
-/-- The **derivative measure** `Du` of `u` on the open set `Ω`: the `E`-valued vector measure
-`B ↦ ∫_B σ_u d|Du|` on `Ω`, with density the polar density `σ_u` against the variation measure
-`|Du|`. For `u` locally integrable on `Ω` with `|Du|(Ω) < ∞` it represents the distributional
-derivative of `u` (`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure`), and its
-variation is `|Du|` (`TauCeti.variation_derivativeMeasure`). If `|Du|(Ω) = ∞` it is `0` by
-convention. -/
+/-- The *derivative measure* $`Du` of {lean}`u` on the open set {lean}`Ω`: the {lean}`E`-valued
+vector measure $`B \mapsto \int_B \sigma_u \, d|Du|` on {lean}`Ω`, with density the polar density
+$`\sigma_u` against the variation measure $`|Du|`. For {lean}`u` locally integrable on {lean}`Ω`
+with $`|Du|(\Omega) < \infty` it represents the distributional derivative of {lean}`u`
+({forward}`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure`), and its variation
+is $`|Du|` ({forward}`TauCeti.variation_derivativeMeasure`). If $`|Du|(\Omega) = \infty` it is $`0`
+by convention. -/
 def derivativeMeasure (μ : Measure E) (Ω : Opens E) (u : E → ℝ) : VectorMeasure Ω E :=
   (variationMeasure μ Ω u).withDensityᵥ (polarDensity μ Ω u)
 
-/-- The derivative measure is the vector measure with density `σ_u` against `|Du|`. -/
+/-- The derivative measure is the vector measure with density $`\sigma_u` against $`|Du|`. -/
 theorem derivativeMeasure_def :
     derivativeMeasure μ Ω u = (variationMeasure μ Ω u).withDensityᵥ (polarDensity μ Ω u) :=
   (rfl)
 
-/-- **Locality of the derivative measure.** If `u = v` almost everywhere on `Ω`, then
-`Du = Dv` on `Ω`. -/
+/-- *Locality of the derivative measure.* If $`u = v` almost everywhere on {lean}`Ω`, then
+$`Du = Dv` on {lean}`Ω`. -/
 theorem derivativeMeasure_congr_ae (h : u =ᵐ[μ.restrict Ω] v) :
     derivativeMeasure μ Ω u = derivativeMeasure μ Ω v := by
   rw [derivativeMeasure_def, derivativeMeasure_def, ← variationMeasure_congr_ae h]
   exact WithDensityᵥEq.congr_ae (polarDensity_congr_ae h)
 
-/-- Against an additive Haar measure, `D(c - u) = -Du`. -/
+/-- Against an additive Haar measure, $`D(c - u) = -Du`. -/
 @[simp]
 theorem derivativeMeasure_const_sub [μ.IsAddHaarMeasure] (c : ℝ) :
     derivativeMeasure μ Ω (fun x => c - u x) = -derivativeMeasure μ Ω u := by
@@ -121,13 +134,14 @@ section Finite
 variable (hu : LocallyIntegrableOn u Ω μ) (hfin : totalVariationOn μ Ω u ≠ ∞)
 include hfin
 
-/-- The value of the derivative measure on a measurable set `B ⊆ Ω` is `∫_B σ_u d|Du|`. -/
+/-- The value of the derivative measure on a measurable set $`B \subseteq \Omega` is
+$`\int_B \sigma_u \, d|Du|`. -/
 theorem derivativeMeasure_apply {s : Set Ω} (hs : MeasurableSet s) :
     derivativeMeasure μ Ω u s = ∫ x in s, polarDensity μ Ω u x ∂variationMeasure μ Ω u :=
   withDensityᵥ_apply (integrable_polarDensity hfin) hs
 
-/-- **The variation of `Du` is `|Du|`.** For `u` of finite total variation on `Ω`, the variation
-of the vector measure `Du` is the variation measure `|Du|`. -/
+/-- *The variation of $`Du` is $`|Du|`.* For {lean}`u` of finite total variation on {lean}`Ω`, the
+variation of the vector measure $`Du` is the variation measure $`|Du|`. -/
 theorem variation_derivativeMeasure :
     (derivativeMeasure μ Ω u).variation = variationMeasure μ Ω u := by
   rw [derivativeMeasure_def, Measure.variation_withDensityᵥ (integrable_polarDensity hfin)]
@@ -135,9 +149,9 @@ theorem variation_derivativeMeasure :
   · exact withDensity_enorm_polarDensity hu (forall_isCompact_exists_totalVariationOn_ne_top hfin)
   · rw [variationMeasure_eq_zero_of_not fun h => hu h.1, withDensity_zero_left]
 
-/-- **Integration against `Du`.** For `u` of finite total variation on `Ω`, a function `f` on `Ω`
-integrable against `|Du|` and a continuous bilinear pairing `B`,
-`∫ f dDu = ∫ B (f x) (σ_u x) d|Du|`. -/
+/-- *Integration against $`Du`.* For {lean}`u` of finite total variation on {lean}`Ω`, a function
+{lean}`f` on {lean}`Ω` integrable against $`|Du|` and a continuous bilinear pairing {lean}`B`,
+$`\int f \, dDu = \int B(f(x), \sigma_u(x)) \, d|Du|`. -/
 theorem integral_derivativeMeasure {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (B : F →L[ℝ] E →L[ℝ] G) {f : Ω → F}
     (hf : Integrable f (variationMeasure μ Ω u)) :
@@ -148,8 +162,10 @@ theorem integral_derivativeMeasure {F G : Type*} [NormedAddCommGroup F] [NormedS
 
 include hu
 
-/-- **`Du` represents the derivative of `u`.** For `u` locally integrable on `Ω` with finite
-total variation, `∫ u div φ dμ = -∫ ⟪φ, dDu⟫` for every test vector field `φ` on `Ω`. -/
+/-- *$`Du` represents the derivative of {lean}`u`.* For {lean}`u` locally integrable on {lean}`Ω`
+with finite total variation,
+$`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, dDu \rangle` for every test
+vector field {lean}`φ` on {lean}`Ω`. -/
 theorem integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure (φ : 𝓓(Ω, E)) :
     ∫ x, divergenceCLM φ x * u x ∂μ = -∫ᵛ x, φ x ∂[innerSL ℝ; derivativeMeasure μ Ω u] := by
   have := isFiniteMeasure_variationMeasure hfin
@@ -159,9 +175,10 @@ theorem integral_divergenceCLM_mul_eq_neg_integral_derivativeMeasure (φ : 𝓓(
   exact congrArg Neg.neg
     (integral_congr_ae (ae_of_all _ fun x => (innerSL_apply_apply ℝ _ _).symm))
 
-/-- **The components of `Du`.** For `u` locally integrable on `Ω` with finite total variation,
-every test function `ψ` on `Ω` and every vector `w`, `∫ u ∂_w ψ dμ = -∫ ψ d⟪w, Du⟫`, where the
-component `⟪w, Du⟫` is the signed measure `B ↦ ⟪w, Du (B)⟫`. -/
+/-- *The components of $`Du`.* For {lean}`u` locally integrable on {lean}`Ω` with finite total
+variation, every test function {lean}`ψ` on {lean}`Ω` and every vector {lean}`w`,
+$`\int u \, \partial_w \psi \, d\mu = -\int \psi \, d\langle w, Du \rangle`, where the component
+$`\langle w, Du \rangle` is the signed measure $`B \mapsto \langle w, Du(B) \rangle`. -/
 theorem integral_lineDeriv_mul_eq_neg_integral_mapRangeL_derivativeMeasure (ψ : 𝓓(Ω, ℝ))
     (w : E) :
     ∫ x, lineDeriv ℝ (ψ : E → ℝ) x w * u x ∂μ =
@@ -187,10 +204,10 @@ theorem integral_lineDeriv_mul_eq_neg_integral_mapRangeL_derivativeMeasure (ψ :
 
 end Finite
 
-/-- **A derivative represented by a vector measure has finite variation.** If `u` is locally
-integrable on `Ω` and the components of an `E`-valued measure `ν` on `Ω` satisfy
-`∫ u ∂_w ψ dμ = -∫ ψ d⟪w, ν⟫` for every test function `ψ` on `Ω` and every vector `w`, then
-`|Du|(Ω) < ∞`. -/
+/-- *A derivative represented by a vector measure has finite variation.* If {lean}`u` is locally
+integrable on {lean}`Ω` and the components of an {lean}`E`-valued measure {lean}`ν` on {lean}`Ω`
+satisfy $`\int u \, \partial_w \psi \, d\mu = -\int \psi \, d\langle w, \nu \rangle` for every test
+function $`\psi` on {lean}`Ω` and every vector $`w`, then $`|Du|(\Omega) < \infty`. -/
 theorem totalVariationOn_ne_top_of_forall_integral_lineDeriv_mul_eq
     (hu : LocallyIntegrableOn u Ω μ) {ν : VectorMeasure Ω E}
     (h : ∀ (ψ : 𝓓(Ω, ℝ)) (w : E), ∫ x, lineDeriv ℝ (ψ : E → ℝ) x w * u x ∂μ =
@@ -221,9 +238,10 @@ theorem totalVariationOn_ne_top_of_forall_integral_lineDeriv_mul_eq
   rw [one_mul]
   exact mul_le_of_le_one_left measureReal_nonneg (opNorm_mul_le ℝ ℝ)
 
-/-- **Uniqueness of the derivative measure.** For `u` locally integrable on `Ω`, `Du` is the only
-`E`-valued measure `ν` on `Ω` whose components satisfy
-`∫ u ∂_w ψ dμ = -∫ ψ d⟪w, ν⟫` for every test function `ψ` on `Ω` and every vector `w`. -/
+/-- *Uniqueness of the derivative measure.* For {lean}`u` locally integrable on {lean}`Ω`, $`Du` is
+the only {lean}`E`-valued measure {lean}`ν` on {lean}`Ω` whose components satisfy
+$`\int u \, \partial_w \psi \, d\mu = -\int \psi \, d\langle w, \nu \rangle` for every test function
+$`\psi` on {lean}`Ω` and every vector $`w`. -/
 theorem eq_derivativeMeasure (hu : LocallyIntegrableOn u Ω μ) {ν : VectorMeasure Ω E}
     (h : ∀ (ψ : 𝓓(Ω, ℝ)) (w : E), ∫ x, lineDeriv ℝ (ψ : E → ℝ) x w * u x ∂μ =
       -∫ᵛ x, ψ x ∂[mul ℝ ℝ; VectorMeasure.mapRangeL (innerSL ℝ w) ν]) :
@@ -239,7 +257,7 @@ theorem eq_derivativeMeasure (hu : LocallyIntegrableOn u Ω μ) {ν : VectorMeas
   refine ext_inner_left ℝ (E := E) fun w => ?_
   simpa [VectorMeasure.mapRangeL_apply] using congr($(hw w) s)
 
-/-- When `|Du|(Ω) = ∞` the derivative measure is `0` by convention. -/
+/-- When $`|Du|(\Omega) = \infty` the derivative measure is $`0` by convention. -/
 theorem derivativeMeasure_eq_zero_of_totalVariationOn_eq_top (h : totalVariationOn μ Ω u = ∞) :
     derivativeMeasure μ Ω u = 0 := by
   rw [derivativeMeasure_def]

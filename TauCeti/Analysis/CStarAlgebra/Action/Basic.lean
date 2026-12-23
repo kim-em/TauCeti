@@ -10,25 +10,27 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import TauCeti.Dynamics.Flow.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuous actions on C⋆-algebras
 
-A `CStarAction G A` is a homomorphism into the complex star-algebra automorphisms of `A`
-whose orbits are norm-continuous. The algebra need not have an identity. Automorphisms are
-isometric, hence each one is a continuous complex linear map, and point-norm continuity implies
-joint continuity of evaluation. This is the continuity needed when an action is applied to a
-coefficient-valued convolution integrand.
+A {forward_lean (ns := TauCeti)}`CStarAction G A` is a homomorphism into the complex
+star-algebra automorphisms of $`A` whose orbits are norm-continuous. The algebra need not have an
+identity. Automorphisms are isometric, hence each one is a continuous complex linear map, and
+point-norm continuity implies joint continuity of evaluation. This is the continuity needed when an
+action is applied to a coefficient-valued convolution integrand.
 
 Each automorphism of an action commutes with Bochner integrals.
 
 Actions can be pulled back along continuous group homomorphisms and transported along
 star-algebra equivalences. The latter construction expresses conjugacy of dynamical systems.
-Membership in a subset invariant in the sense of Mathlib's `IsInvariant` is unchanged by the
+Membership in a subset invariant in the sense of Mathlib's {name}`IsInvariant` is unchanged by the
 action.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
-The joint-continuity argument uses Mathlib's `StarAlgEquiv.isometry` and
-`continuous_prod_of_continuous_lipschitzWith'`.
+The conventions follow Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
+The joint-continuity argument uses Mathlib's {name}`StarAlgEquiv.isometry` and
+{name}`continuous_prod_of_continuous_lipschitzWith'`.
 -/
 
 public section
@@ -129,8 +131,9 @@ theorem continuous_apply (α : CStarAction G A) {X : Type*} [TopologicalSpace X]
 theorem symm_apply (α : CStarAction G A) (g : G) (a : A) : (α g).symm a = α g⁻¹ a :=
   (α g).symm_apply_eq.mpr (α.apply_inv_apply g a).symm
 
-/-- Orbits through inverses are continuous. Continuity of inversion in `G` is not needed, since
-`‖α g⁻¹ a - α h⁻¹ a‖ = ‖α h b - α g b‖` for `b = α h⁻¹ a`. -/
+/-- Orbits through inverses are continuous. Continuity of inversion in {lean}`G` is not needed,
+since $`\|\alpha g^{-1} a - \alpha h^{-1} a\| = \|\alpha h b - \alpha g b\|` for
+$`b = \alpha h^{-1} a`. -/
 theorem continuous_inv_apply (α : CStarAction G A) (a : A) : Continuous fun g => α g⁻¹ a := by
   refine continuous_iff_continuousAt.2 fun h => ?_
   have hdist (g : G) : dist (α g⁻¹ a) (α h⁻¹ a) = dist (α g (α h⁻¹ a)) a := by
@@ -175,7 +178,8 @@ theorem comp_comp (α : CStarAction G A) (φ : ContinuousMonoidHom H G)
 
 variable {B C : Type*} [NonUnitalCStarAlgebra B] [NonUnitalCStarAlgebra C]
 
-/-- Transport an action through a star-algebra equivalence: `g` acts by `e ∘ α g ∘ e⁻¹`. -/
+/-- Transport an action through a star-algebra equivalence: $`g` acts by
+$`e \circ \alpha g \circ e^{-1}`. -/
 def conjugate (α : CStarAction G A) (e : A ≃⋆ₐ[ℂ] B) : CStarAction G B where
   toMonoidHom :=
     { toFun g := e.symm.trans ((α g).trans e)

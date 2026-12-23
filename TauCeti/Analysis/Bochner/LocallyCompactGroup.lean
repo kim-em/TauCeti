@@ -11,45 +11,48 @@ public import TauCeti.Analysis.Fourier.Pontryagin.Uniqueness
 public import TauCeti.Topology.Algebra.PontryaginDual
 import TauCeti.Analysis.Fourier.Pontryagin.StronglyContinuous
 import TauCeti.Analysis.PositiveDefinite.Function.GNS
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner's theorem on locally compact abelian groups
 
-A positive-definite function `φ` on a locally compact abelian group `G` that is continuous at `0`
-is the Fourier–Stieltjes transform `φ(g) = ∫ χ(g) dμ(χ)` of a finite inner regular positive
-measure `μ` on the Pontryagin dual of `G`.
+A positive-definite function $`\varphi` on a locally compact abelian group $`G` that is continuous
+at $`0` is the Fourier–Stieltjes transform $`\varphi(g) = \int \chi(g) \, d\mu(\chi)` of a finite
+inner regular positive measure $`\mu` on the Pontryagin dual of $`G`.
 
 The representing measure is unique among finite inner regular measures, and conversely the
 transform of every such measure is continuous and positive definite. Thus this is a full Bochner
 characterization without any countability assumption. When the dual is Polish, every finite Borel
 measure is regular, giving the corresponding characterization by arbitrary finite measures. The
-dual is Polish when `G` is second countable.
+dual is Polish when $`G` is second countable.
 
-The measure comes from the GNS construction. The function `φ` is a matrix coefficient
-`φ(g) = ⟪v, U(-g) v⟫` of the unitary translation representation `U` on its GNS Hilbert space,
-which is strongly continuous because `φ` is continuous at `0`. The cyclic spectral theorem for
-strongly continuous unitary representations,
-`ContRepresentation.exists_pontryaginMeasureTransform_eq_inner`, writes such a matrix coefficient
-as a Fourier–Stieltjes transform.
+The measure comes from the GNS construction. The function $`\varphi` is a matrix coefficient
+$`\varphi(g) = \langle v, U(-g) v \rangle` of the unitary translation representation $`U` on its GNS
+Hilbert space, which is strongly continuous because $`\varphi` is continuous at $`0`. The cyclic
+spectral theorem for strongly continuous unitary representations,
+{name}`ContRepresentation.exists_pontryaginMeasureTransform_eq_inner`, writes such a matrix
+coefficient as a Fourier–Stieltjes transform.
 
-The existence theorem assumes no second countability of `G`, and the GNS space need not be
+The existence theorem assumes no second countability of $`G`, and the GNS space need not be
 separable: the integrated form behind the spectral theorem is defined through the inner
 regularity of the Haar measure.
 
 ## Main declarations
 
-* `TauCeti.IsPositiveDefiniteSub.exists_pontryaginMeasureTransform_eq_of_continuousAt`: a
-  positive-definite function, continuous at `0`, on a locally compact abelian group is the
+* {forward}`TauCeti.IsPositiveDefiniteSub.exists_pontryaginMeasureTransform_eq_of_continuousAt`: a
+  positive-definite function, continuous at $`0`, on a locally compact abelian group is the
   Fourier–Stieltjes transform of a finite inner regular measure on the dual group.
 * The countability-free Bochner characterization: continuous positive-definite functions are
   precisely the transforms of unique finite inner regular measures.
-* `TauCeti.continuous_and_isPositiveDefiniteSub_iff_existsUnique_pontryaginMeasureTransform_eq`:
-  the full Bochner characterization by unique finite measures on a locally compact abelian
-  group with Polish dual.
+* {forward}`TauCeti.continuous_and_isPositiveDefiniteSub_iff_existsUnique_pontryaginMeasureTransform_eq`:
+  the full Bochner characterization by unique finite measures on a locally compact abelian group
+  with Polish dual.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016),
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016),
   Theorem 4.18.
 -/
 
@@ -64,8 +67,8 @@ variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGrou
   [MeasurableSpace (PontryaginDual (Multiplicative G))]
   [BorelSpace (PontryaginDual (Multiplicative G))]
 
-/-- **Bochner's theorem on a locally compact abelian group**, existence half.
-A positive-definite function that is continuous at `0` is the Fourier–Stieltjes transform of a
+/-- *Bochner's theorem on a locally compact abelian group*, existence half.
+A positive-definite function that is continuous at $`0` is the Fourier–Stieltjes transform of a
 finite inner regular measure on the Pontryagin dual. -/
 theorem IsPositiveDefiniteSub.exists_pontryaginMeasureTransform_eq_of_continuousAt {φ : G → ℂ}
     (hφ : IsPositiveDefiniteSub φ) (hφ₀ : ContinuousAt φ 0) :
@@ -89,8 +92,8 @@ theorem IsPositiveDefiniteSub.exists_pontryaginMeasureTransform_eq_of_continuous
   rw [hμ, hπ_apply, ← hφ.gnsRepresentation_ofAdd, hφ.gnsRepresentation_gnsVector, add_zero,
     hφ.inner_gnsVector, zero_sub, neg_neg]
 
-/-- **Unique inner regular form of Bochner's theorem.** A positive-definite function continuous at
-`0` has a unique finite inner regular representing measure on the Pontryagin dual. No countability
+/-- *Unique inner regular form of Bochner's theorem.* A positive-definite function continuous at
+$`0` has a unique finite inner regular representing measure on the Pontryagin dual. No countability
 or metrizability assumption is needed. -/
 theorem
     IsPositiveDefiniteSub.existsUnique_innerRegular_pontryaginMeasureTransform_eq_of_continuousAt
@@ -102,7 +105,7 @@ theorem
   exact FiniteMeasure.pontryaginMeasureTransform_injOn_innerRegular hν.1 hμreg
     (hν.2.trans hμ.symm)
 
-/-- **Bochner's characterization without countability assumptions.** A function on a locally
+/-- *Bochner's characterization without countability assumptions.* A function on a locally
 compact abelian group is continuous and positive definite if and only if it is the
 Fourier–Stieltjes transform of a unique finite inner regular measure on the Pontryagin dual. -/
 theorem
@@ -121,7 +124,7 @@ theorem
         isTightMeasureSet_singleton_of_innerRegular,
       μ.isPositiveDefiniteSub_pontryaginMeasureTransform⟩
 
-/-- **Bochner's characterization on a locally compact abelian group with Polish dual.** A
+/-- *Bochner's characterization on a locally compact abelian group with Polish dual.* A
 function is continuous and positive definite if and only if it is the Fourier–Stieltjes
 transform of a unique finite positive Borel measure on the dual group. The dual is Polish when
 the group is second countable. -/

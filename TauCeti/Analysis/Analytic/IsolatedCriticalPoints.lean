@@ -9,19 +9,23 @@ public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points of analytic maps
 
-For a map `f : 𝕜 → F` (with `𝕜 = ℝ` or `ℂ`) that is analytic on a preconnected set `U` and not
-constant there, every critical point of `f` in `U` is isolated: the derivative of `f` does not
-vanish on a punctured neighborhood of any point of `U`. For `𝕜 = ℂ` this is the familiar fact
-about nonconstant holomorphic maps on a domain, used in the local theory of holomorphic curves.
+For a map $`f : \mathbb{k} \to F` (with $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`) that is
+analytic on a preconnected set $`U` and not constant there, every critical point of $`f` in $`U` is
+isolated: the derivative of $`f` does not vanish on a punctured neighborhood of any point of $`U`.
+For $`\mathbb{k} = \mathbb{C}` this is the familiar fact about nonconstant holomorphic maps on a
+domain, used in the local theory of holomorphic curves.
 
-Locally: if `f` is analytic at `z₀` and `z₀` is an isolated solution of `f z = f z₀`, then every
-small enough closed ball about `z₀` is a disc on which `f` is analytic, `z₀` is the only solution
-of `f z = f z₀`, and `z₀` is the only possible critical point
-(`AnalyticAt.eventually_analyticOnNhd_closedBall_and_ne_and_deriv_ne_zero`).
+Locally: if $`f` is analytic at $`z_0` and $`z_0` is an isolated solution of $`f z = f z_0`, then
+every small enough closed ball about $`z_0` is a disc on which $`f` is analytic, $`z_0` is the only
+solution of $`f z = f z_0`, and $`z_0` is the only possible critical point
+({forward}`AnalyticAt.eventually_analyticOnNhd_closedBall_and_ne_and_deriv_ne_zero`).
 -/
 
 public section
@@ -34,10 +38,10 @@ namespace AnalyticOnNhd
 variable {𝕜 : Type*} [RCLike 𝕜] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [CompleteSpace F] {f : 𝕜 → F} {U : Set 𝕜}
 
-/-- **Critical points of a nonconstant analytic map are isolated.** Let `f` be analytic on a
-preconnected set `U`, and suppose it is not constant there. At each `z ∈ U`, its derivative is
-nonzero on a punctured neighborhood of `z`. In particular, every critical point of `f` in `U` is
-isolated. -/
+/-- *Critical points of a nonconstant analytic map are isolated.* Let {lean}`f` be analytic on a
+preconnected set {lean}`U`, and suppose it is not constant there. At each $`z \in U`, its derivative
+is nonzero on a punctured neighborhood of {lean}`z`. In particular, every critical point of
+{lean}`f` in {lean}`U` is isolated. -/
 theorem eventually_deriv_ne_zero_of_not_eqOn_const (hf : AnalyticOnNhd 𝕜 f U)
     (hU : IsPreconnected U) (hnc : ¬ ∃ c, Set.EqOn f (fun _ : 𝕜 ↦ c) U) {z : 𝕜} (hz : z ∈ U) :
     ∀ᶠ w in 𝓝[≠] z, deriv f w ≠ 0 := by
@@ -58,11 +62,12 @@ namespace AnalyticAt
 variable {𝕜 : Type*} [RCLike 𝕜] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [CompleteSpace F] {f : 𝕜 → F} {z₀ : 𝕜}
 
-/-- **Small balls about an isolated point of a fibre.** If `f` is analytic at `z₀` and `z₀` is an
-isolated solution of `f z = f z₀`, then for every small enough radius `r > 0`, `f` is analytic on
-`closedBall z₀ r`, `z₀` is the only solution of `f z = f z₀` there, and `f'` vanishes nowhere on
-`ball z₀ r` except possibly at `z₀`. For `𝕜 = ℂ` these are the hypotheses of the local degree
-count `TauCeti.localDegree_card`. -/
+/-- *Small balls about an isolated point of a fibre.* If {lean}`f` is analytic at {lean}`z₀` and
+{lean}`z₀` is an isolated solution of $`f z = f z_0`, then for every small enough radius $`r > 0`,
+{lean}`f` is analytic on $`\operatorname{closedBall}(z_0, r)`, {lean}`z₀` is the only solution of
+$`f z = f z_0` there, and $`f'` vanishes nowhere on $`\operatorname{ball}(z_0, r)` except possibly
+at {lean}`z₀`. For $`\mathbb{k} = \mathbb{C}` these are the hypotheses of the local degree count
+{name (scope := "TauCeti.Analysis.Complex.Conformal.LocalDegree")}`TauCeti.localDegree_card`. -/
 theorem eventually_analyticOnNhd_closedBall_and_ne_and_deriv_ne_zero (hf : AnalyticAt 𝕜 f z₀)
     (hne : ∀ᶠ z in 𝓝[≠] z₀, f z ≠ f z₀) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), AnalyticOnNhd 𝕜 f (closedBall z₀ r) ∧

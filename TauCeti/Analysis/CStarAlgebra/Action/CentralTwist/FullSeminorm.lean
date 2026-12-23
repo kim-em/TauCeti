@@ -13,12 +13,14 @@ import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Subrepresentation
 import TauCeti.Analysis.CStarAlgebra.Representation.GNS
 import TauCeti.Analysis.CStarAlgebra.Seminorm
 
+set_option doc.verso true
+
 /-!
 # The full C⋆-seminorm of a central multiplier cocycle
 
 Let `α` be a point-norm continuous action of a locally compact group `G : Type u` on a possibly
 nonunital C⋆-algebra `A : Type v`, let `ω` be a normalized continuous central multiplier cocycle of
-`α`, and let `μ` be a left Haar measure on `G`. The *full* (or *universal*) seminorm of `f` in the
+`α`, and let `μ` be a left Haar measure on `G`. The _full_ (or _universal_) seminorm of `f` in the
 cocycle-twisted convolution algebra `ω.ConvolutionAlgebra μ` on `C_c(G, A)` is
 
 `‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖`,
@@ -62,9 +64,9 @@ whenever `μ` is inner regular for compact sets on sets of finite measure.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2 (the universal norm and the full
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2 (the universal norm and the full
   crossed product in the untwisted case, whose construction in
   `TauCeti.Analysis.CStarAlgebra.Action.Covariant.FullSeminorm` this file follows).
 -/
@@ -84,8 +86,8 @@ variable {G : Type u} {A : Type v} [Group G] [TopologicalSpace G] [IsTopological
   {α : CStarAction G A} {ω : CentralCocycle α} {μ : Measure G} [μ.IsHaarMeasure]
 
 variable (ω μ) in
-/-- The seminorms `f ↦ ‖(π ⋊ U)(f)‖` of the integrated forms of twisted covariant pairs on Hilbert
-spaces in the universe `max u v`. -/
+/-- The seminorms $`f \mapsto \|(\pi \rtimes U)(f)\|` of the integrated forms of twisted covariant
+pairs on Hilbert spaces in the universe $`\max(u, v)`. -/
 private def integratedSeminorms : Set (Seminorm ℂ (ω.ConvolutionAlgebra μ)) :=
   {p | ∃ (H : Type (max u v)) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
     (_ : CompleteSpace H) (P : CentralCovariantPair H α ω),
@@ -98,15 +100,15 @@ private theorem bddAbove_integratedSeminorms : BddAbove (integratedSeminorms ω 
     exact P.norm_integratedStarAlgHom_le_norm μ f⟩
 
 variable (ω μ) in
-/-- The full C⋆-seminorm `‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖` on the cocycle-twisted convolution algebra: the
-supremum of the norms of the integrated forms of all twisted covariant pairs for `(α, ω)` on
-Hilbert spaces in the universe `max u v`. Its completion is the full twisted crossed product
-`A ⋊_(α, ω) G`. -/
+/-- The full C⋆-seminorm $`\|f\|_u = \sup \|(\pi \rtimes U)(f)\|` on the cocycle-twisted convolution
+algebra: the supremum of the norms of the integrated forms of all twisted covariant pairs for
+$`(\alpha, \omega)` on Hilbert spaces in the universe $`\max(u, v)`. Its completion is the full
+twisted crossed product $`A \rtimes_{(\alpha, \omega)} G`. -/
 def fullSeminorm : Seminorm ℂ (ω.ConvolutionAlgebra μ) :=
   sSup (integratedSeminorms ω μ)
 
-/-- The full seminorm at `f` is the supremum of the norms at `f` of the integrated forms of twisted
-covariant pairs on Hilbert spaces in the universe `max u v`. -/
+/-- The full seminorm at {lean}`f` is the supremum of the norms at {lean}`f` of the integrated forms
+of twisted covariant pairs on Hilbert spaces in the universe $`\max(u, v)`. -/
 theorem fullSeminorm_apply (f : ω.ConvolutionAlgebra μ) :
     fullSeminorm ω μ f =
       sSup {r | ∃ (H : Type (max u v)) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
@@ -144,7 +146,7 @@ private def zeroPair (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H
   projective _ _ := Subsingleton.elim _ _
 
 /-- The full seminorm is the least bound for the integrated forms of twisted covariant pairs on
-Hilbert spaces in the universe `max u v`. -/
+Hilbert spaces in the universe $`\max(u, v)`. -/
 theorem fullSeminorm_le_iff {f : ω.ConvolutionAlgebra μ} {c : ℝ} :
     fullSeminorm ω μ f ≤ c ↔
       ∀ (H : Type (max u v)) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -173,14 +175,14 @@ theorem fullSeminorm_star (f : ω.ConvolutionAlgebra μ) :
   Seminorm.sSup_star bddAbove_integratedSeminorms (fun _ ⟨_, _, _, _, P, hp⟩ f => by
     simp [hp, map_star]) f
 
-/-- The full seminorm satisfies the C⋆-identity `‖f⋆ * f‖ᵤ = ‖f‖ᵤ * ‖f‖ᵤ`. -/
+/-- The full seminorm satisfies the C⋆-identity $`\|f^\star * f\|_u = \|f\|_u * \|f\|_u`. -/
 theorem fullSeminorm_star_mul_self (f : ω.ConvolutionAlgebra μ) :
     fullSeminorm ω μ (star f * f) = fullSeminorm ω μ f * fullSeminorm ω μ f :=
   Seminorm.sSup_star_mul_self bddAbove_integratedSeminorms (fun _ ⟨_, _, _, _, P, hp⟩ f => by
     simp [hp, CStarRing.norm_star_mul_self]) f
 
-/-- If `μ` is inner regular for compact sets on sets of finite measure, the full seminorm is
-definite: `‖f‖ᵤ = 0 ↔ f = 0`. -/
+/-- If {lean}`μ` is inner regular for compact sets on sets of finite measure, the full seminorm is
+definite: $`\|f\|_u = 0 \iff f = 0`. -/
 theorem fullSeminorm_eq_zero_iff [μ.InnerRegularCompactLTTop] {f : ω.ConvolutionAlgebra μ} :
     fullSeminorm ω μ f = 0 ↔ f = 0 := by
   -- The integrated twisted regular pair on `L²(G, H)` induced by a faithful nondegenerate

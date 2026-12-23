@@ -7,37 +7,40 @@ module
 
 public import TauCeti.Analysis.BoxIntegral.Oriented.Basic
 import Mathlib.Analysis.Normed.Module.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Saks–Henstock lemma
 
-Let `f : ℝ → E` have Henstock–Kurzweil integrals `F x = ∫_a^x f` for every `x ∈ [a, b]`, with
-`a < b`. The Saks–Henstock lemma controls the Riemann sums of `f` over tagged prepartitions of
-`(a, b]`, not only over tagged partitions: for every `ε > 0` there is a gauge `r` such that for
-every Henstock tagged prepartition `π` subordinate to `r`, with intervals `Jⱼ = (cⱼ, dⱼ]` and tags
-`tⱼ`,
+Let $`f : \mathbb{R} \to E` have Henstock–Kurzweil integrals $`F x = \int_a^x f` for every
+$`x \in [a, b]`, with $`a < b`. The Saks–Henstock lemma controls the Riemann sums of $`f` over
+tagged prepartitions of $`(a, b]`, not only over tagged partitions: for every $`\varepsilon > 0`
+there is a gauge $`r` such that for every Henstock tagged prepartition $`\pi` subordinate to $`r`,
+with intervals $`J_j = (c_j, d_j]` and tags $`t_j`,
 
-* `‖∑ⱼ ((dⱼ - cⱼ) • f(tⱼ) - (F(dⱼ) - F(cⱼ)))‖ ≤ ε` (the weak form,
-  `TauCeti.BoxIntegral.norm_sum_sub_le_of_hasHenstockIntervalIntegral`);
-* for real `f`, `∑ⱼ |f(tⱼ) (dⱼ - cⱼ) - (F(dⱼ) - F(cⱼ))| ≤ ε` (the strong form,
-  `TauCeti.BoxIntegral.sum_abs_sub_le_of_hasHenstockIntervalIntegral`);
-* for real `f`, with a positive function `δ` in place of the gauge, the strong form for finite
-  families of nonoverlapping intervals between points `xᵢ` and `yᵢ` of `[a, b]` with
-  `|yᵢ - xᵢ| ≤ δ(xᵢ)`, attached at their endpoints `xᵢ`:
-  `∑ᵢ |F(yᵢ) - F(xᵢ) - f(xᵢ) (yᵢ - xᵢ)| ≤ ε`
-  (`TauCeti.BoxIntegral.exists_pos_sum_abs_sub_le_of_hasHenstockIntervalIntegral`).
+* $`\left\| \sum_j \left((d_j - c_j) \cdot f(t_j) - (F(d_j) - F(c_j))\right) \right\| \le \varepsilon`
+  (the weak form, {forward}`TauCeti.BoxIntegral.norm_sum_sub_le_of_hasHenstockIntervalIntegral`);
+* for real $`f`, $`\sum_j \left|f(t_j) (d_j - c_j) - (F(d_j) - F(c_j))\right| \le \varepsilon` (the
+  strong form, {forward}`TauCeti.BoxIntegral.sum_abs_sub_le_of_hasHenstockIntervalIntegral`);
+* for real $`f`, with a positive function $`\delta` in place of the gauge, the strong form for
+  finite families of nonoverlapping intervals between points $`x_i` and $`y_i` of $`[a, b]` with
+  $`|y_i - x_i| \le \delta(x_i)`, attached at their endpoints $`x_i`:
+  $`\sum_i \left|F(y_i) - F(x_i) - f(x_i) (y_i - x_i)\right| \le \varepsilon`
+  ({forward}`TauCeti.BoxIntegral.exists_pos_sum_abs_sub_le_of_hasHenstockIntervalIntegral`).
 
-The normed space `E` need not be complete. The estimates say that the Riemann sums of a
+The normed space $`E` need not be complete. The estimates say that the Riemann sums of a
 Henstock–Kurzweil integrable function are close to the increments of its primitive uniformly over
-all fine tagged families of intervals, not only over partitions of `[a, b]`. They are used to show
-that the primitive is differentiable almost everywhere with derivative `f`, and that a
+all fine tagged families of intervals, not only over partitions of $`[a, b]`. They are used to show
+that the primitive is differentiable almost everywhere with derivative $`f`, and that a
 Henstock–Kurzweil integrable function whose primitive has bounded variation is Lebesgue
 integrable.
 
 ## References
 
-* V. I. Bogachev, *Measure Theory*, vol. I, Springer, 2007, Lemma 5.7.9, p. 357.
-* R. M. Dudley and R. Norvaiša, *Concrete Functional Calculus*, Springer, 2011, Lemma 2.59,
+* V. I. Bogachev, _Measure Theory_, vol. I, Springer, 2007, Lemma 5.7.9, p. 357.
+* R. M. Dudley and R. Norvaiša, _Concrete Functional Calculus_, Springer, 2011, Lemma 2.59,
   p. 60.
 -/
 
@@ -52,8 +55,8 @@ namespace TauCeti.BoxIntegral
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f F : ℝ → E} {a b : ℝ}
 
 /-- The weak form of the Saks–Henstock lemma in a complete space: Mathlib's estimate
-`BoxIntegral.Integrable.dist_integralSum_sum_integral_le_of_memBaseSet`, with the box integral
-over each subbox `(c, d]` identified with `F(d) - F(c)`. -/
+{name}`BoxIntegral.Integrable.dist_integralSum_sum_integral_le_of_memBaseSet`, with the box integral
+over each subbox $`(c, d]` identified with $`F(d) - F(c)`. -/
 private theorem norm_sum_sub_le_of_completeSpace [CompleteSpace E] (hab : a < b)
     (hF : ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x)) {ε : ℝ} (hε : 0 < ε) :
     ∃ r : (Fin 1 → ℝ) → Ioi (0 : ℝ), ∀ π : TaggedPrepartition (intervalBox a b hab),
@@ -69,10 +72,11 @@ private theorem norm_sum_sub_le_of_completeSpace [CompleteSpace E] (hab : a < b)
   refine le_of_eq_of_le (congrArg _ (Finset.sum_congr rfl fun J hJ => ?_)) hle
   rw [(hasIntegral_of_le_intervalBox hab hF (π.le_of_mem hJ)).integral_eq]
 
-/-- **The Saks–Henstock lemma, weak form.** If `F x` is the integral of `f` on `[a, x]` for every
-`x ∈ [a, b]`, `a < b`, then for every `ε > 0` there is a gauge such that every Henstock tagged
-prepartition subordinate to it satisfies `‖∑ⱼ ((dⱼ - cⱼ) • f(tⱼ) - (F(dⱼ) - F(cⱼ)))‖ ≤ ε`, the
-sum over its intervals `Jⱼ = (cⱼ, dⱼ]` with tags `tⱼ`. -/
+/-- *The Saks–Henstock lemma, weak form.* If $`F(x)` is the integral of {lean}`f` on $`[a, x]` for
+every $`x \in [a, b]`, $`a < b`, then for every $`\varepsilon > 0` there is a gauge such that every
+Henstock tagged prepartition subordinate to it satisfies
+$`\left\| \sum_j \left((d_j - c_j) \cdot f(t_j) - (F(d_j) - F(c_j))\right) \right\| \le \varepsilon`,
+the sum over its intervals $`J_j = (c_j, d_j]` with tags $`t_j`. -/
 theorem norm_sum_sub_le_of_hasHenstockIntervalIntegral (hab : a < b)
     (hF : ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x)) {ε : ℝ} (hε : 0 < ε) :
     ∃ r : (Fin 1 → ℝ) → Ioi (0 : ℝ), ∀ π : TaggedPrepartition (intervalBox a b hab),
@@ -87,10 +91,11 @@ theorem norm_sum_sub_le_of_hasHenstockIntervalIntegral (hab : a < b)
   rw [← e.norm_map]
   simpa only [map_sum, map_sub, map_smul] using hr π hH hs
 
-/-- **The Saks–Henstock lemma.** If `F x` is the integral of `f : ℝ → ℝ` on `[a, x]` for every
-`x ∈ [a, b]`, `a < b`, then for every `ε > 0` there is a gauge such that every Henstock tagged
-prepartition subordinate to it satisfies `∑ⱼ |f(tⱼ) (dⱼ - cⱼ) - (F(dⱼ) - F(cⱼ))| ≤ ε`, the sum
-over its intervals `Jⱼ = (cⱼ, dⱼ]` with tags `tⱼ`. -/
+/-- *The Saks–Henstock lemma.* If $`F(x)` is the integral of $`f : \mathbb{R} \to \mathbb{R}` on
+$`[a, x]` for every $`x \in [a, b]`, $`a < b`, then for every $`\varepsilon > 0` there is a gauge
+such that every Henstock tagged prepartition subordinate to it satisfies
+$`\sum_j \left|f(t_j) (d_j - c_j) - (F(d_j) - F(c_j))\right| \le \varepsilon`, the sum over its
+intervals $`J_j = (c_j, d_j]` with tags $`t_j`. -/
 theorem sum_abs_sub_le_of_hasHenstockIntervalIntegral {f F : ℝ → ℝ} (hab : a < b)
     (hF : ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x)) {ε : ℝ} (hε : 0 < ε) :
     ∃ r : (Fin 1 → ℝ) → Ioi (0 : ℝ), ∀ π : TaggedPrepartition (intervalBox a b hab),
@@ -121,9 +126,9 @@ theorem sum_abs_sub_le_of_hasHenstockIntervalIntegral {f F : ℝ → ℝ} (hab :
   linarith [le_abs_self (∑ J ∈ π.boxes with 0 ≤ t J, t J), hsum fun J => 0 ≤ t J,
     neg_le_abs (∑ J ∈ π.boxes with ¬0 ≤ t J, t J), hsum fun J => ¬0 ≤ t J]
 
-/-- The Saks–Henstock term of a nondegenerate interval attached at its endpoint `x`: on the box
-with endpoints `x` and `y` tagged at `x`, it is the defect `|F y - F x - f x * (y - x)|`, in
-either orientation. -/
+/-- The Saks–Henstock term of a nondegenerate interval attached at its endpoint {lean}`x`: on the
+box with endpoints {lean}`x` and {lean}`y` tagged at {lean}`x`, it is the defect
+{lean}`|F y - F x - f x * (y - x)|`, in either orientation. -/
 private theorem abs_sub_eq_of_intervalBox_inf_sup {f F : ℝ → ℝ} {x y : ℝ} (h : x ⊓ y < x ⊔ y) :
     |f x * ((intervalBox _ _ h).upper 0 - (intervalBox _ _ h).lower 0) -
         (F ((intervalBox _ _ h).upper 0) - F ((intervalBox _ _ h).lower 0))| =
@@ -136,9 +141,9 @@ private theorem abs_sub_eq_of_intervalBox_inf_sup {f F : ℝ → ℝ} {x y : ℝ
     ring
 
 open scoped Classical in
-/-- A finite family of nonoverlapping nondegenerate intervals with endpoints `xᵢ`, `yᵢ` in
-`[a, b]` is the family of boxes `Jᵢ` of a tagged prepartition of `(a, b]`, with `Jᵢ` tagged at
-`xᵢ`. -/
+/-- A finite family of nonoverlapping nondegenerate intervals with endpoints $`x_i`, $`y_i` in
+$`[a, b]` is the family of boxes $`J_i` of a tagged prepartition of $`(a, b]`, with $`J_i` tagged at
+$`x_i`. -/
 private theorem exists_taggedPrepartition_intervalBox {ι : Type*} (hab : a < b) (s : Finset ι)
     {x y : ι → ℝ} (hne : ∀ i ∈ s, x i ≠ y i) (hmem : ∀ i ∈ s, x i ∈ Icc a b ∧ y i ∈ Icc a b)
     (hdisj : (s : Set ι).PairwiseDisjoint fun i ↦ uIoo (x i) (y i)) :
@@ -185,11 +190,12 @@ private theorem exists_taggedPrepartition_intervalBox {ι : Type*} (hab : a < b)
   · simp only [tag, dite_eq_right h]
     exact ⟨le_rfl, hab.le⟩
 
-/-- **The Saks–Henstock lemma for intervals attached at an endpoint.** If `F x` is the integral of
-`f : ℝ → ℝ` on `[a, x]` for every `x ∈ [a, b]`, then for every `ε > 0` there is a positive
-function `δ` such that every finite family of nonoverlapping intervals with endpoints `xᵢ`, `yᵢ`
-in `[a, b]` (in either order) and `|yᵢ - xᵢ| ≤ δ(xᵢ)` satisfies
-`∑ᵢ |F(yᵢ) - F(xᵢ) - f(xᵢ) (yᵢ - xᵢ)| ≤ ε`. -/
+/-- *The Saks–Henstock lemma for intervals attached at an endpoint.* If $`F(x)` is the integral of
+$`f : \mathbb{R} \to \mathbb{R}` on $`[a, x]` for every $`x \in [a, b]`, then for every
+$`\varepsilon > 0` there is a positive function $`\delta` such that every finite family of
+nonoverlapping intervals with endpoints $`x_i`, $`y_i` in $`[a, b]` (in either order) and
+$`|y_i - x_i| \le \delta(x_i)` satisfies
+$`\sum_i \left|F(y_i) - F(x_i) - f(x_i) (y_i - x_i)\right| \le \varepsilon`. -/
 theorem exists_pos_sum_abs_sub_le_of_hasHenstockIntervalIntegral {f F : ℝ → ℝ}
     (hF : ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x)) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ → ℝ, (∀ x, 0 < δ x) ∧ ∀ {ι : Type u} (s : Finset ι) (x y : ι → ℝ),

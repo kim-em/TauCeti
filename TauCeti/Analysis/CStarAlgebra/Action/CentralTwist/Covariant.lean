@@ -8,13 +8,16 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Convolution
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Integrated
 public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted covariant pairs and their vector-valued integrated forms
 
 Given a point-norm continuous action `α` of a topological group `G` on a possibly nonunital
 C⋆-algebra `A` and a normalized continuous central multiplier cocycle `ω : CentralCocycle α`, a
-*twisted covariant pair* `(π, U)` on a Hilbert space `H` consists of a nondegenerate
+_twisted covariant pair_ `(π, U)` on a Hilbert space `H` consists of a nondegenerate
 `⋆`-representation `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)` together with a strongly continuous unitary family
 `U : G → unitary (H →L[ℂ] H)` satisfying `U 1 = 1`, the covariance identity
 `U_s π(a) U_s* = π(α_s(a))`, and the projective law `U_s U_t = π'(ω(s, t)) U_{s * t}`, where `π'` is
@@ -22,20 +25,20 @@ the unique multiplier extension `NonUnitalStarAlgHom.multiplierExtension`. Unles
 trivial, `U` is not a group homomorphism.
 
 For a compactly supported continuous coefficient function `f : C_c(G, A)` and a measure `μ` finite
-on compacts, the *integrated form* is the bounded operator defined by Hilbert-space vector
+on compacts, the _integrated form_ is the bounded operator defined by Hilbert-space vector
 integration (`NonUnitalStarAlgHom.integratedOperator`)
 
 `P.integratedOperator μ f v = ∫ s, P.pi (f s) (U_s v) ∂μ`,
 
 bounded in operator norm by `∫ s, ‖f s‖ ∂μ`. No operator-norm continuity of `U`, unitality of `A`,
-separability, second countability, or σ-finiteness of `μ` is assumed. Covariance and the
-projective law combine into the algebraic identity `P.pi (f r) U_r P.pi (g t) U_t =
-P.pi (f r * α_r(g t) * ω(r, t)) U_{r * t}` (`CentralCovariantPair.pi_mul_unitaryMap_mul`). When `μ`
-is left-invariant, compact-support Fubini together with left-translation invariance makes
-`P.integratedOperator μ` multiplicative for `twistedConvolution`
-(`centralIntegrated_twistedConvolution`). For left-invariant `μ`, the modular factor in
-`ω.involution` cancels inversion, so that `P.integratedOperator μ` sends `ω.involution` to the
-operator adjoint.
+separability, second countability, or σ-finiteness of `μ` is assumed. Covariance and the projective
+law combine into the algebraic identity
+`P.pi (f r) U_r P.pi (g t) U_t = P.pi (f r * α_r(g t) * ω(r, t)) U_{r * t}`
+(`CentralCovariantPair.pi_mul_unitaryMap_mul`). When `μ` is left-invariant, compact-support Fubini
+together with left-translation invariance makes `P.integratedOperator μ` multiplicative for
+`twistedConvolution` (`centralIntegrated_twistedConvolution`). For left-invariant `μ`, the modular
+factor in `ω.involution` cancels inversion, so that `P.integratedOperator μ` sends `ω.involution` to
+the operator adjoint.
 
 For the trivial cocycle `ω = 1`, `CentralCovariantPair H α 1` corresponds bijectively to
 nondegenerate `CovariantRepresentation α H` with matching integrated forms, while
@@ -67,9 +70,9 @@ nondegenerate `CovariantRepresentation α H` with matching integrated forms, whi
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of $`C^*`-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Section 2 and Proposition 2.7.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+* Dana Williams, _Crossed Products of $`C^*`-Algebras_, Chapter 2.
 -/
 
 public section
@@ -81,11 +84,11 @@ open scoped CompactlySupported InnerProductSpace MultiplierAlgebra CStarAlgebra
 
 namespace TauCeti.CStarAction
 
-/-- A twisted covariant pair for a central cocycle: a nondegenerate representation `π` of `A` and a
-strongly continuous family of unitaries `U` with `U_e = 1`, the covariance identity, and the
-projective law `U_s U_t = π'(ω(s, t)) U_{s * t}`, where `π'` is
-`NonUnitalStarAlgHom.multiplierExtension`. `U` is not a group representation unless the represented
-cocycle is trivial. -/
+/-- A twisted covariant pair for a central cocycle: a nondegenerate representation $`\pi` of
+{lean}`A` and a strongly continuous family of unitaries $`U` with $`U_e = 1`, the covariance
+identity, and the projective law $`U_s U_t = \pi'(\omega(s, t)) U_{s \cdot t}`, where $`\pi'` is
+{name}`NonUnitalStarAlgHom.multiplierExtension`. $`U` is not a group representation unless the
+represented cocycle is trivial. -/
 structure CentralCovariantPair {G A : Type*} (H : Type*) [Group G] [TopologicalSpace G]
     [NonUnitalCStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (α : CStarAction G A) (ω : CentralCocycle α) where
@@ -99,11 +102,11 @@ structure CentralCovariantPair {G A : Type*} (H : Type*) [Group G] [TopologicalS
   at_one : unitaryMap 1 = 1
   /-- Strong continuity of the unitary family. -/
   strong_continuous : ∀ ξ : H, Continuous fun s => (unitaryMap s : H →L[ℂ] H) ξ
-  /-- Covariance `U_s π(a) U_s* = π(α_s(a))`. -/
+  /-- Covariance $`U_s \pi(a) U_s^* = \pi(\alpha_s(a))`. -/
   covariance : ∀ s a,
     (unitaryMap s : H →L[ℂ] H) * pi a * star (unitaryMap s : H →L[ℂ] H) =
       pi (α s a)
-  /-- The projective law `U_s U_t = π'(ω(s, t)) U_{s * t}`. -/
+  /-- The projective law $`U_s U_t = \pi'(\omega(s, t)) U_{s \cdot t}`. -/
   projective : ∀ s t,
     (unitaryMap s : H →L[ℂ] H) * (unitaryMap t : H →L[ℂ] H) =
       pi.multiplierExtension nondegenerate (ω.value s t : 𝓜(ℂ, A)) *
@@ -129,7 +132,7 @@ theorem ext {P Q : CentralCovariantPair H α ω}
 theorem unitaryMap_one (P : CentralCovariantPair H α ω) : P.unitaryMap 1 = 1 :=
   P.at_one
 
-/-- Covariance written as `U_s * π(a) = π(α_s(a)) * U_s`. -/
+/-- Covariance written as $`U_s \cdot \pi(a) = \pi(\alpha_s(a)) \cdot U_s`. -/
 @[simp]
 theorem unitaryMap_mul_pi (P : CentralCovariantPair H α ω) (s : G) (a : A) :
     (P.unitaryMap s : H →L[ℂ] H) * P.pi a =
@@ -140,14 +143,14 @@ theorem unitaryMap_mul_pi (P : CentralCovariantPair H α ω) (s : G) (a : A) :
         rw [mul_assoc (_ * _), Unitary.coe_star_mul_self, mul_one]
     _ = P.pi (α s a) * (P.unitaryMap s : H →L[ℂ] H) := by rw [P.covariance]
 
-/-- Pointwise vector form of covariance: `U_s (π a ξ) = π (α_s a) (U_s ξ)`. -/
+/-- Pointwise vector form of covariance: $`U_s(\pi(a)(\xi)) = \pi(\alpha_s(a))(U_s(\xi))`. -/
 theorem unitaryMap_apply_pi_apply (P : CentralCovariantPair H α ω) (s : G) (a : A) (ξ : H) :
     (P.unitaryMap s : H →L[ℂ] H) (P.pi a ξ) =
       P.pi (α s a) ((P.unitaryMap s : H →L[ℂ] H) ξ) :=
   congr($(P.unitaryMap_mul_pi s a) ξ)
 
 /-- Combined covariance and projective product identity:
-`π(a) U_r π(b) U_t = π(a α_r(b) ω(r, t)) U_{r * t}`. -/
+$`\pi(a) U_r \pi(b) U_t = \pi(a \alpha_r(b) \omega(r, t)) U_{r \cdot t}`. -/
 theorem pi_mul_unitaryMap_mul (P : CentralCovariantPair H α ω) (r t : G) (a b : A) :
     P.pi a * (P.unitaryMap r : H →L[ℂ] H) * (P.pi b * (P.unitaryMap t : H →L[ℂ] H)) =
       P.pi ((ω.value r t : 𝓜(ℂ, A)).snd (a * α r b)) *
@@ -168,7 +171,8 @@ theorem pi_mul_unitaryMap_mul (P : CentralCovariantPair H α ω) (r t : G) (a b 
           (P.unitaryMap (r * t) : H →L[ℂ] H) := by
         rw [P.pi.mul_multiplierExtension_eq_snd]
 
-/-- The adjoint of `U_{s⁻¹}` differs from `U_s` by the represented cocycle factor `ω(s, s⁻¹)*`. -/
+/-- The adjoint of $`U_{s^{-1}}` differs from $`U_s` by the represented cocycle factor
+$`\omega(s, s^{-1})^*`. -/
 theorem star_unitaryMap_inv (P : CentralCovariantPair H α ω) (s : G) :
     star (P.unitaryMap s⁻¹ : H →L[ℂ] H) =
       P.pi.multiplierExtension P.nondegenerate (star (ω.value s s⁻¹ : 𝓜(ℂ, A))) *
@@ -206,8 +210,8 @@ theorem comp_unitaryMap {G' : Type*} [Group G'] [TopologicalSpace G']
     (P.comp φ).unitaryMap s' = P.unitaryMap (φ s') :=
   (rfl)
 
-/-- A twisted covariant pair for the trivial cocycle `1` gives an untwisted
-`CovariantRepresentation`, since `U_s U_t = U_{s * t}` when `ω = 1`. -/
+/-- A twisted covariant pair for the trivial cocycle $`1` gives an untwisted
+{name}`CovariantRepresentation`, since $`U_s U_t = U_{s \cdot t}` when $`\omega = 1`. -/
 def toCovariantRepresentation (P : CentralCovariantPair H α 1) :
     CovariantRepresentation α H where
   coefficient := P.pi
@@ -229,9 +233,10 @@ theorem toCovariantRepresentation_group_apply (P : CentralCovariantPair H α 1) 
     P.toCovariantRepresentation.group s = (P.unitaryMap s : H →L[ℂ] H) :=
   (rfl)
 
-/-- Construct a twisted covariant pair for a scalar cocycle `CentralCocycle.scalar α c ...` from a
-nondegenerate representation `π` and a strongly continuous `c`-projective unitary family `U`
-satisfying `U s * U t = c s t • U (s * t)`. -/
+/-- Construct a twisted covariant pair for a scalar cocycle {name}`CentralCocycle.scalar` applied to
+{lean}`α`, {lean}`c` and further arguments from a nondegenerate representation {lean}`π` and a
+strongly continuous {lean}`c`-projective unitary family {lean}`U` satisfying
+$`U(s) \cdot U(t) = c(s, t) \cdot U(s \cdot t)`. -/
 def ofScalar (α : CStarAction G A) (c : G → G → unitary ℂ)
     (hone_left : ∀ s, c 1 s = 1) (hone_right : ∀ s, c s 1 = 1)
     (hcocycle : ∀ r s t, c s t * c r (s * t) = c r s * c (r * s) t)
@@ -281,7 +286,7 @@ theorem ofScalar_unitaryMap (α : CStarAction G A) (c : G → G → unitary ℂ)
       U :=
   (rfl)
 
-/-! ### Vector-valued integrated form -/
+/-! # Vector-valued integrated form -/
 
 section Integrated
 
@@ -289,12 +294,12 @@ variable [MeasurableSpace G] [OpensMeasurableSpace G] (P : CentralCovariantPair 
   (μ : Measure G) [IsFiniteMeasureOnCompacts μ]
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- Every unitary operator `P.unitaryMap s` has operator norm at most `1`. -/
+/-- Every unitary operator {lean}`P.unitaryMap s` has operator norm at most $`1`. -/
 theorem norm_unitaryMap_le_one (s : G) : ‖(P.unitaryMap s : H →L[ℂ] H)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp [Unitary.norm_map]
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- The projective unitary family `P.unitaryMap` is uniformly bounded in operator norm. -/
+/-- The projective unitary family {lean}`P.unitaryMap` is uniformly bounded in operator norm. -/
 theorem exists_norm_unitaryMap_le : ∃ C, ∀ s, ‖(P.unitaryMap s : H →L[ℂ] H)‖ ≤ C :=
   ⟨1, P.norm_unitaryMap_le_one⟩
 
@@ -306,7 +311,7 @@ theorem continuous_integrand (f : C_c(G, A)) (v : H) :
   P.pi.continuous_integrand P.strong_continuous f v
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- The Hilbert-space integrand vanishes outside the support of `f`. -/
+/-- The Hilbert-space integrand vanishes outside the support of {lean}`f`. -/
 theorem hasCompactSupport_integrand (f : C_c(G, A)) (v : H) :
     HasCompactSupport fun s => P.pi (f s) ((P.unitaryMap s : H →L[ℂ] H) v) :=
   P.pi.hasCompactSupport_integrand (fun s => (P.unitaryMap s : H →L[ℂ] H)) f v
@@ -316,31 +321,32 @@ theorem integrable_integrand (f : C_c(G, A)) (v : H) :
     Integrable (fun s => P.pi (f s) ((P.unitaryMap s : H →L[ℂ] H) v)) μ :=
   P.pi.integrable_integrand P.strong_continuous μ f v
 
-/-- The vector-valued integrated form `v ↦ ∫ s, P.pi (f s) (U_s v) ∂μ` on `C_c(G, A)`. -/
+/-- The vector-valued integrated form $`v \mapsto \int \pi(f(s))(U_s(v)) \, d\mu(s)` on
+$`C_c(G, A)`. -/
 def integratedOperator : C_c(G, A) →ₗ[ℂ] (H →L[ℂ] H) :=
   P.pi.integratedOperator (fun s => (P.unitaryMap s : H →L[ℂ] H)) P.strong_continuous
     P.exists_norm_unitaryMap_le μ
 
-/-- Defining vector formula for `CentralCovariantPair.integratedOperator`. -/
+/-- Defining vector formula for {name}`CentralCovariantPair.integratedOperator`. -/
 theorem integratedOperator_apply (f : C_c(G, A)) (v : H) :
     P.integratedOperator μ f v = ∫ s, P.pi (f s) ((P.unitaryMap s : H →L[ℂ] H) v) ∂μ :=
   P.pi.integratedOperator_apply P.strong_continuous P.exists_norm_unitaryMap_le μ f v
 
-/-- The operator norm of `P.integratedOperator μ f` is bounded by `∫ s, ‖f s‖ ∂μ`. Neither
-covariance nor the projective law is used in this estimate. -/
+/-- The operator norm of {lean}`P.integratedOperator μ f` is bounded by {lean}`∫ s, ‖f s‖ ∂μ`.
+Neither covariance nor the projective law is used in this estimate. -/
 theorem norm_integratedOperator_le (f : C_c(G, A)) :
     ‖P.integratedOperator μ f‖ ≤ ∫ s, ‖f s‖ ∂μ := by
   simpa [integratedOperator] using P.pi.norm_integratedOperator_le P.strong_continuous
     P.exists_norm_unitaryMap_le μ P.norm_unitaryMap_le_one f
 
-/-- Matrix coefficients of `P.integratedOperator μ f` are integrals of pointwise matrix
+/-- Matrix coefficients of {lean}`P.integratedOperator μ f` are integrals of pointwise matrix
 coefficients. -/
 theorem inner_integratedOperator_apply (f : C_c(G, A)) (w v : H) :
     ⟪w, P.integratedOperator μ f v⟫_ℂ =
       ∫ s, ⟪w, P.pi (f s) ((P.unitaryMap s : H →L[ℂ] H) v)⟫_ℂ ∂μ :=
   P.pi.inner_integratedOperator_apply P.strong_continuous P.exists_norm_unitaryMap_le μ f w v
 
-/-- Left multiplication of `f` by `a : A` becomes left multiplication by `P.pi a`. -/
+/-- Left multiplication of {lean}`f` by $`a : A` becomes left multiplication by {lean}`P.pi a`. -/
 @[simp]
 theorem integratedOperator_smul (a : A) (f : C_c(G, A)) :
     P.integratedOperator μ (a • f) = P.pi a * P.integratedOperator μ f :=
@@ -353,14 +359,15 @@ theorem integratedOperator_pi_apply (f : C_c(G, A)) (a : A) (v : H) :
   P.pi.integratedOperator_apply_apply P.strong_continuous P.exists_norm_unitaryMap_le μ
     (fun s => P.unitaryMap_apply_pi_apply s a v) f
 
-/-- For `ω = 1`, the integrated form agrees with `CovariantRepresentation.integratedOperator`. -/
+/-- For $`\omega = 1`, the integrated form agrees with
+{name}`CovariantRepresentation.integratedOperator`. -/
 @[simp]
 theorem toCovariantRepresentation_integratedOperator (P : CentralCovariantPair H α 1) :
     P.toCovariantRepresentation.integratedOperator μ = P.integratedOperator μ := by
   ext f v
   simp [integratedOperator_apply, CovariantRepresentation.integratedOperator_apply]
 
-/-! ### Multiplicativity and involution preservation -/
+/-! # Multiplicativity and involution preservation -/
 
 section Convolution
 
@@ -368,8 +375,8 @@ variable [IsTopologicalGroup G] [MeasurableMul G] [μ.IsMulLeftInvariant]
 
 /-- Against a left-invariant measure, the integrated form of a twisted covariant pair is
 multiplicative for cocycle-twisted convolution:
-`P.integratedOperator μ (ω.convolution μ f g) =
-  P.integratedOperator μ f * P.integratedOperator μ g`. -/
+{lean}`P.integratedOperator μ (ω.convolution μ f g) = P.integratedOperator μ f * P.integratedOperator μ g`.
+-/
 @[simp]
 theorem integratedOperator_convolution (f g : C_c(G, A)) :
     P.integratedOperator μ (ω.convolution μ f g) =
@@ -391,8 +398,8 @@ section Involution
 
 variable [IsTopologicalGroup G] [LocallyCompactSpace G] (P : CentralCovariantPair H α ω)
 
-/-- Operator-level adjoint identity behind `integratedOperator_involution`:
-`π(f^{*_ω}(s)) U_s = c(s) • (π(f(s⁻¹)) U_{s⁻¹})*`. -/
+/-- Operator-level adjoint identity behind {forward}`integratedOperator_involution`:
+$`\pi(f^{*_\omega}(s)) U_s = c(s) \cdot (\pi(f(s^{-1})) U_{s^{-1}})^*`. -/
 theorem pi_involution_mul_unitaryMap (f : C_c(G, A)) (s : G) :
     P.pi (ω.involution f s) * (P.unitaryMap s : H →L[ℂ] H) =
       ((Measure.modularCharacter s : ℝ) : ℂ) •
@@ -403,7 +410,7 @@ theorem pi_involution_mul_unitaryMap (f : C_c(G, A)) (s : G) :
     ← mul_assoc, ← P.star_unitaryMap_inv, map_star, ← star_mul]
 
 /-- Against any left-invariant measure finite on compact sets, the integrated form of a twisted
-covariant pair sends the cocycle-twisted involution `ω.involution` to the operator adjoint. -/
+covariant pair sends the cocycle-twisted involution {lean}`ω.involution` to the operator adjoint. -/
 @[simp]
 theorem integratedOperator_involution [MeasurableSpace G] [BorelSpace G] (μ : Measure G)
     [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant] (f : C_c(G, A)) :
@@ -431,10 +438,10 @@ end Involution
 
 end CentralCovariantPair
 
-/-- Multiplicativity of the vector-valued integrated form of a twisted covariant pair: for
-compactly supported continuous `f` and `g` and a left-invariant measure finite on compacts (in
-particular any left Haar measure), `T_{f *_ω g} ξ = T_f (T_g ξ)`, where
-`T_f ξ = ∫ s, P.pi (f s) (U_s ξ) ∂μ`. -/
+/-- Multiplicativity of the vector-valued integrated form of a twisted covariant pair: for compactly
+supported continuous {lean}`f` and {lean}`g` and a left-invariant measure finite on compacts (in
+particular any left Haar measure), $`T_{f *_\omega g}(\xi) = T_f(T_g(\xi))`, where
+$`T_f(\xi) = \int \pi(f(s))(U_s(\xi)) \, d\mu(s)`. -/
 theorem centralIntegrated_twistedConvolution {G A H : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [MeasurableSpace G] [OpensMeasurableSpace G] [MeasurableMul G]
     [NonUnitalCStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -453,8 +460,8 @@ namespace CovariantRepresentation
 variable {G A H : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {α : CStarAction G A}
 
-/-- Every nondegenerate `CovariantRepresentation` defines a `CentralCovariantPair` for the trivial
-cocycle `1`. -/
+/-- Every nondegenerate {name}`CovariantRepresentation` defines a {name}`CentralCovariantPair` for
+the trivial cocycle $`1`. -/
 def toCentralCovariantPair (P : CovariantRepresentation α H) (hπ : P.coefficient.IsNondegenerate) :
     CentralCovariantPair H α 1 where
   pi := P.coefficient
@@ -479,8 +486,8 @@ theorem coe_toCentralCovariantPair_unitaryMap (P : CovariantRepresentation α H)
     ((P.toCentralCovariantPair hπ).unitaryMap s : H →L[ℂ] H) = P.group s :=
   (rfl)
 
-/-- Converting a nondegenerate `CovariantRepresentation` to a `CentralCovariantPair` at `ω = 1` and
-back recovers `P`. -/
+/-- Converting a nondegenerate {name}`CovariantRepresentation` to a {name}`CentralCovariantPair` at
+$`\omega = 1` and back recovers {lean}`P`. -/
 @[simp]
 theorem toCovariantRepresentation_toCentralCovariantPair (P : CovariantRepresentation α H)
     (hπ : P.coefficient.IsNondegenerate) :
@@ -490,8 +497,8 @@ theorem toCovariantRepresentation_toCentralCovariantPair (P : CovariantRepresent
   funext s
   simp
 
-/-- Viewing a nondegenerate `CovariantRepresentation` as a `CentralCovariantPair` at `ω = 1`
-preserves its vector-valued integrated form. -/
+/-- Viewing a nondegenerate {name}`CovariantRepresentation` as a {name}`CentralCovariantPair` at
+$`\omega = 1` preserves its vector-valued integrated form. -/
 @[simp]
 theorem toCentralCovariantPair_integratedOperator [MeasurableSpace G] [OpensMeasurableSpace G]
     (P : CovariantRepresentation α H) (hπ : P.coefficient.IsNondegenerate)
@@ -507,8 +514,8 @@ namespace CentralCovariantPair
 variable {G A H : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {α : CStarAction G A}
 
-/-- Converting a `CentralCovariantPair` at `ω = 1` to a `CovariantRepresentation` and back recovers
-`P`. -/
+/-- Converting a {name}`CentralCovariantPair` at $`\omega = 1` to a {name}`CovariantRepresentation`
+and back recovers {lean}`P`. -/
 @[simp]
 theorem toCentralCovariantPair_toCovariantRepresentation (P : CentralCovariantPair H α 1)
     (hπ : P.toCovariantRepresentation.coefficient.IsNondegenerate) :

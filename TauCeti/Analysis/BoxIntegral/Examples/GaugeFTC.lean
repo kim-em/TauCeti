@@ -13,13 +13,15 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.NumberTheory.Harmonic.Bounds
 
+set_option doc.verso true
+
 /-!
 # A conditionally integrable derivative
 
-The primitive `t² sin(t⁻²)`, with value zero at zero, has Henstock–Kurzweil derivative integral
-`sin 1` on the unit interval. Its oscillations accumulate infinite total variation at zero.
-Non-Bochner-integrability follows from Mathlib's
-`IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral`: an integrable derivative
+The primitive $`t^2 \sin(t^{-2})`, with value zero at zero, has Henstock–Kurzweil derivative
+integral $`\sin 1` on the unit interval. Its oscillations accumulate infinite total variation at
+zero. Non-Bochner-integrability follows from Mathlib's
+{name}`IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral`: an integrable derivative
 would force an absolutely continuous primitive, contradicting its infinite variation.
 -/
 
@@ -32,7 +34,7 @@ open scoped Topology
 
 namespace TauCeti.BoxIntegral.Examples
 
-/-- The oscillatory primitive `t² sin(t⁻²)`, including its continuous value at zero. -/
+/-- The oscillatory primitive $`t^2 \sin(t^{-2})`, including its continuous value at zero. -/
 def oscillatoryPrimitive (t : ℝ) : ℝ := t ^ 2 * Real.sin ((t ^ 2)⁻¹)
 
 /-- The formula for the oscillatory primitive on all real parameters. -/
@@ -77,7 +79,7 @@ theorem hasDerivAt_oscillatoryPrimitive (t : ℝ) :
   · field_simp
     ring
 
-/-- The derivative has Henstock–Kurzweil integral `sin 1` on the unit interval. -/
+/-- The derivative has Henstock–Kurzweil integral $`\sin 1` on the unit interval. -/
 theorem hasHenstockIntervalIntegral_deriv_oscillatoryPrimitive :
     TauCeti.BoxIntegral.HasHenstockIntervalIntegral (deriv oscillatoryPrimitive) 0 1
       (Real.sin 1) := by
@@ -187,8 +189,8 @@ theorem not_boundedVariationOn_oscillatoryPrimitive :
   obtain ⟨N, hN⟩ := (hlim.eventually (eventually_gt_atTop ((2 * Real.pi) * V))).exists
   exact (not_lt_of_ge ((log_add_one_le_harmonic N).trans (hH N))) hN
 
-/-- Although its gauge integral exists, the derivative of `t² sin(t⁻²)` is not Bochner integrable
-on the unit interval. -/
+/-- Although its gauge integral exists, the derivative of $`t^2 \sin(t^{-2})` is not Bochner
+integrable on the unit interval. -/
 theorem not_intervalIntegrable_deriv_oscillatoryPrimitive :
     ¬IntervalIntegrable (deriv oscillatoryPrimitive) volume 0 1 := by
   intro hi

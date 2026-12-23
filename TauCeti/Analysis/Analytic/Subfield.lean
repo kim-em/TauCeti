@@ -10,35 +10,39 @@ public import TauCeti.Analysis.Analytic.MultiIndex.Coeff
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Algebra.MvPolynomial.Funext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity theorem across a subfield
 
-Let `C` be a nontrivially normed field which is a normed algebra over a nontrivially normed field
-`E`, so that `E` embeds isometrically in `C`. A `C`-analytic function of finitely many variables
-that vanishes at the `E`-points `(algebraMap E C (x i))ᵢ` near an `E`-point vanishes near that
-point in `C^ι`. Thus an analytic germ over `C` is determined by its values on the `E`-points,
-as for `ℝ ⊆ ℂ` or `ℚ_p ⊆ ℂ_p`. No completeness and no characteristic hypothesis is needed.
+Let $`C` be a nontrivially normed field which is a normed algebra over a nontrivially normed field
+$`E`, so that $`E` embeds isometrically in $`C`. A $`C`-analytic function of finitely many variables
+that vanishes at the $`E`-points $`(\operatorname{algebraMap}(E, C, x(i)))_i` near an $`E`-point
+vanishes near that point in $`C^{\iota}`. Thus an analytic germ over $`C` is determined by its
+values on the $`E`-points, as for $`\mathbb{R} \subseteq \mathbb{C}` or
+$`\mathbb{Q}_p \subseteq \mathbb{C}_p`. No completeness and no characteristic hypothesis is needed.
 
-The algebraic half is `FormalMultilinearSeries.apply_eq_zero_of_forall_algebraMap`: a homogeneous
-term `p n (fun _ ↦ z)` of a power series over `C` that vanishes at every `E`-point vanishes
-everywhere, for any infinite field `E` below `C`. On the `E`-points such a term is a polynomial map
-whose coefficients are the multi-index coefficients `FormalMultilinearSeries.mvCoeff`, and over an
-infinite field a polynomial map with vector coefficients determines them
-(`TauCeti.eq_zero_of_forall_sum_prod_pow_smul_eq_zero`).
+The algebraic half is {forward}`FormalMultilinearSeries.apply_eq_zero_of_forall_algebraMap`: a
+homogeneous term $`p(n)(\_ \mapsto z)` of a power series over $`C` that vanishes at every $`E`-point
+vanishes everywhere, for any infinite field $`E` below $`C`. On the $`E`-points such a term is a
+polynomial map whose coefficients are the multi-index coefficients
+{name}`FormalMultilinearSeries.mvCoeff`, and over an infinite field a polynomial map with vector
+coefficients determines them ({name}`TauCeti.eq_zero_of_forall_sum_prod_pow_smul_eq_zero`).
 
 ## Main declarations
 
-* `FormalMultilinearSeries.apply_eq_zero_of_forall_algebraMap`: a homogeneous term vanishing on
-  the `E`-points vanishes.
-* `AnalyticAt.eventually_eq_zero_of_eventually_algebraMap`: the identity theorem across a
+* {forward}`FormalMultilinearSeries.apply_eq_zero_of_forall_algebraMap`: a homogeneous term
+  vanishing on the $`E`-points vanishes.
+* {forward}`AnalyticAt.eventually_eq_zero_of_eventually_algebraMap`: the identity theorem across a
   subfield.
-* `AnalyticAt.eventuallyEq_of_eventually_algebraMap`: two analytic functions agreeing at the
-  `E`-points near an `E`-point agree near it.
+* {forward}`AnalyticAt.eventuallyEq_of_eventually_algebraMap`: two analytic functions agreeing at
+  the $`E`-points near an $`E`-point agree near it.
 
 ## References
 
-* P. Schneider, *p-Adic Lie Groups*, Springer, 2011, §5, Corollary 5.8.
+* P. Schneider, _p-Adic Lie Groups_, Springer, 2011, §5, Corollary 5.8.
 * S. Howe, C. Klevdal, *Admissible pairs and p-adic Hodge structures II: the bi-analytic
   Ax–Lindemann theorem*, arXiv:2308.11064v2, proof of Theorem 9.1.3.
 -/
@@ -54,10 +58,10 @@ namespace FormalMultilinearSeries
 variable [Finite ι] [Field E] [Infinite E] [NormedField C] [Algebra E C]
   [NormedAddCommGroup G] [NormedSpace C G]
 
-/-- **A homogeneous term vanishing at the points of an infinite subfield vanishes.** If the
-degree-`n` term `p n (fun _ ↦ z)` of a power series over `C` on `ι → C` vanishes at every point
-`z = (algebraMap E C (y i))ᵢ` with `y : ι → E`, for an infinite field `E` below `C`, then it
-vanishes at every `z : ι → C`. -/
+/-- *A homogeneous term vanishing at the points of an infinite subfield vanishes.* If the
+degree-{lean}`n` term {lean}`p n (fun _ ↦ z)` of a power series over {lean}`C` on $`\iota \to C`
+vanishes at every point $`z = (\operatorname{algebraMap}(E, C, y(i)))_i` with $`y : \iota \to E`,
+for an infinite field {lean}`E` below {lean}`C`, then it vanishes at every $`z : \iota \to C`. -/
 theorem apply_eq_zero_of_forall_algebraMap (p : FormalMultilinearSeries C (ι → C) G) {n : ℕ}
     (h : ∀ y : ι → E, p n (fun _ ↦ fun i ↦ algebraMap E C (y i)) = 0) (z : ι → C) :
     p n (fun _ ↦ z) = 0 := by
@@ -81,9 +85,10 @@ namespace AnalyticAt
 variable [Fintype ι] [NontriviallyNormedField E] [NontriviallyNormedField C] [NormedAlgebra E C]
   [NormedAddCommGroup G] [NormedSpace C G]
 
-/-- **The identity theorem across a subfield.** Let `C` be a normed algebra over `E`, both
-nontrivially normed fields. A `C`-analytic function of finitely many variables that vanishes at
-the `E`-points near an `E`-point `a` vanishes near `a` in `C^ι`. -/
+/-- *The identity theorem across a subfield.* Let {lean}`C` be a normed algebra over {lean}`E`, both
+nontrivially normed fields. A {lean}`C`-analytic function of finitely many variables that vanishes
+at the {lean}`E`-points near an {lean}`E`-point {lean}`a` vanishes near {lean}`a` in $`C^{\iota}`.
+-/
 theorem eventually_eq_zero_of_eventually_algebraMap {F : (ι → C) → G} {a : ι → E}
     (hF : AnalyticAt C F (fun i ↦ algebraMap E C (a i)))
     (h : ∀ᶠ x in 𝓝 a, F (fun i ↦ algebraMap E C (x i)) = 0) :
@@ -109,8 +114,8 @@ theorem eventually_eq_zero_of_eventually_algebraMap {F : (ι → C) → G} {a : 
   simp only [hp0] at hsum
   exact hsum.unique hasSum_zero
 
-/-- Two `C`-analytic functions of finitely many variables that agree at the `E`-points near an
-`E`-point `a` agree near `a` in `C^ι`. -/
+/-- Two {lean}`C`-analytic functions of finitely many variables that agree at the {lean}`E`-points
+near an {lean}`E`-point {lean}`a` agree near {lean}`a` in $`C^{\iota}`. -/
 theorem eventuallyEq_of_eventually_algebraMap {F F' : (ι → C) → G} {a : ι → E}
     (hF : AnalyticAt C F (fun i ↦ algebraMap E C (a i)))
     (hF' : AnalyticAt C F' (fun i ↦ algebraMap E C (a i)))

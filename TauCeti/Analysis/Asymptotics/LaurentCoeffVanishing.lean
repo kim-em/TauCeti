@@ -12,42 +12,51 @@ public import TauCeti.Algebra.MonoidAlgebra.CharEval.TorusCharacter
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import TauCeti.Algebra.Group.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of Laurent coefficients of low level from decay along rays
 
-A Laurent polynomial `P = ∑ γ, p_γ x ^ γ` in the variables `x : ι → ℂˣ` is an element of
-`AddMonoidAlgebra ℂ (ι → ℤ)`, evaluated at `t : ι → ℂˣ` by the algebra map
-`(Pi.basisFun ℤ ι).addMonoidAlgebraLift t`. Fix a unit `b` with `1 < ‖b‖`, a twist `u : ι → ℂˣ`
-and `o : ι → ℤ`, and consider the points `rayPoint b u o s e`, with coordinates
-`u a * b ^ (-(s * o a + e a))`, for `s : ℕ` and `e : ι → ℤ`. The monomial `x ^ γ` has size
-`‖u ^ γ‖ * ‖b‖ ^ (-(e ⬝ᵥ γ)) * ‖b‖ ^ (-(s * (o ⬝ᵥ γ)))` there; call `o ⬝ᵥ γ` its *level*. If, for
-every `e`, `P` is `O(‖b‖ ^ (-(s * N)))` at these points as `s → ∞`, then every coefficient of level
-below `N` vanishes. The twist is fixed as `s` grows, so it needs no size condition.
+A Laurent polynomial $`P = \sum_{\gamma} p_{\gamma} x^{\gamma}` in the variables
+$`x : \iota \to \mathbb{C}^x` is an element of $`\mathbb{C}[\mathbb{Z}^{\iota}]`, evaluated at
+$`t : \iota \to \mathbb{C}^x` by the algebra map $`x^{\gamma} \mapsto t^{\gamma}`. Fix a unit $`b`
+with $`1 < \|b\|`, a twist $`u : \iota \to \mathbb{C}^x` and $`o : \iota \to \mathbb{Z}`, and
+consider the points {forward_lean (ns := TauCeti)}`rayPoint b u o s e`, with coordinates
+$`u(a) \cdot b^{-(s \cdot o(a) + e(a))}`, for $`s : \mathbb{N}` and $`e : \iota \to \mathbb{Z}`. The
+monomial $`x^{\gamma}` has size
+$`\|u^{\gamma}\| \cdot \|b\|^{-(e \cdot \gamma)} \cdot \|b\|^{-(s \, (o \cdot \gamma))}` there; call
+$`o \cdot \gamma` its _level_. If, for every $`e`, $`P` is $`O(\|b\|^{-(s \cdot N)})` at these
+points as $`s \to \infty`, then every coefficient of level below $`N` vanishes. The twist is fixed
+as $`s` grows, so it needs no size condition.
 
-The proof compares orders of growth. Let `L` be the least level in the support of `P`, and suppose
-`L < N`. Then `b ^ (s * L)` times the value of `P` tends to
-`F(e) = ∑_{o ⬝ᵥ γ = L} p_γ u ^ γ b ^ (-(e ⬝ᵥ γ))`, and also to `0`, so `F` vanishes on `ℤ ^ ι`. The
-maps `e ↦ b ^ (-(e ⬝ᵥ γ))` are distinct characters of `ℤ ^ ι`, linearly independent by Dedekind's
-theorem (`linearIndependent_monoidHom`), so the coefficients of level `L` vanish (as `u ^ γ ≠ 0`):
-a contradiction.
+The proof compares orders of growth. Let $`L` be the least level in the support of $`P`, and suppose
+$`L < N`. Then $`b^{s \cdot L}` times the value of $`P` tends to
+$`F(e) = \sum_{o \cdot \gamma = L} p_{\gamma} u^{\gamma} b^{-(e \cdot \gamma)}`, and also to $`0`,
+so $`F` vanishes on $`\mathbb{Z}^{\iota}`. The maps $`e \mapsto b^{-(e \cdot \gamma)}` are distinct
+characters of $`\mathbb{Z}^{\iota}`, linearly independent by Dedekind's theorem
+({name}`linearIndependent_monoidHom`), so the coefficients of level $`L` vanish (as
+$`u^{\gamma} \ne 0`): a contradiction.
 
 ## Main results
 
-* `TauCeti.coeff_eq_zero_of_norm_addMonoidAlgebraLift_rayPoint_le`: if `P` is
-  `O(‖b‖ ^ (-(s * N)))` along the ray points for every `e`, then `P.coeff γ = 0` whenever
-  `o ⬝ᵥ γ < N`.
-* `TauCeti.coeff_eq_zero_of_addMonoidAlgebraLift_rayPoint_eq_mul`: if `P = Q * f` at the ray
-  points and `f` is `O(‖b‖ ^ (-(s * K)))` there for every `e`, then `P.coeff γ = 0` whenever
-  `o ⬝ᵥ γ < K + o ⬝ᵥ β` for every `β` in the support of `Q`.
-* `TauCeti.exists_norm_addMonoidAlgebraLift_rayPoint_le`: if every level of `Q` is at least `m`,
-  then `Q` is `O(‖b‖ ^ (-(s * m)))` along every ray.
+* {forward}`TauCeti.coeff_eq_zero_of_norm_addMonoidAlgebraLift_rayPoint_le`: if $`P` is
+  $`O(\|b\|^{-(s \cdot N)})` along the ray points for every $`e`, then $`p_{\gamma} = 0` whenever
+  $`o \cdot \gamma < N`.
+* {forward}`TauCeti.coeff_eq_zero_of_addMonoidAlgebraLift_rayPoint_eq_mul`: if $`P = Q \cdot f` at
+  the ray points and $`f` is $`O(\|b\|^{-(s \cdot K)})` there for every $`e`, then $`p_{\gamma} = 0`
+  whenever $`o \cdot \gamma < K + o \cdot \beta` for every $`\beta` in the support of $`Q`.
+* {forward}`TauCeti.exists_norm_addMonoidAlgebraLift_rayPoint_le`: if every level of $`Q` is at
+  least $`m`, then $`Q` is $`O(\|b\|^{-(s \cdot m)})` along every ray.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`New.Orbital.coeff_eq_zero_of_low_level`, which has no twist.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), the source's lemma on vanishing of coefficients of low level, which has no twist.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -59,13 +68,15 @@ variable {ι : Type*} [Fintype ι]
 
 namespace TauCeti
 
-/-- The point with coordinates `u a * b ^ (-(s * o a + e a))`: the ray point with base `b`,
-twisted by `u`. The twist `u = 1` gives the plain ray points `b ^ (-(s * o a + e a))`. -/
+/-- The point with coordinates $`u(a) \cdot b^{-(s \cdot o(a) + e(a))}`: the ray point with base
+{lean}`b`, twisted by {lean}`u`. The twist $`u = 1` gives the plain ray points
+$`b^{-(s \cdot o(a) + e(a))}`. -/
 def rayPoint (b : ℂˣ) (u : ι → ℂˣ) (o : ι → ℤ) (s : ℕ) (e : ι → ℤ) : ι → ℂˣ :=
   u * fun a ↦ b ^ (-(s * o a + e a))
 
 omit [Fintype ι] in
-/-- The coordinate of `rayPoint b u o s e` at `a` is `u a * b ^ (-(s * o a + e a))`. -/
+/-- The coordinate of {lean}`rayPoint b u o s e` at {lean}`a` is
+{lean}`u a * b ^ (-(s * o a + e a))`. -/
 @[simp] theorem rayPoint_apply (b : ℂˣ) (u : ι → ℂˣ) (o : ι → ℤ) (s : ℕ) (e : ι → ℤ) (a : ι) :
     rayPoint b u o s e a = u a * b ^ (-(s * o a + e a)) :=
   (rfl)
@@ -87,8 +98,9 @@ theorem addMonoidAlgebraLift_rayPoint (b : ℂˣ) (u : ι → ℂˣ) (P : AddMon
 
 variable {b : ℂˣ} {u : ι → ℂˣ}
 
-/-- If the coefficients of `P` all have level at least `L < N` and `P` is `O(‖b‖ ^ (-(s * N)))`
-along the twisted ray, then the part of `P` of level `L`, twisted by `u`, vanishes at `b ^ (-e)`.
+/-- If the coefficients of {lean}`P` all have level at least $`L < N` and {lean}`P` is
+$`O(\|b\|^{-(s \cdot N)})` along the twisted ray, then the part of {lean}`P` of level {lean}`L`,
+twisted by {lean}`u`, vanishes at $`b^{-e}`.
 -/
 private lemma sum_level_eq_zero (hb : 1 < ‖(b : ℂ)‖) {P : AddMonoidAlgebra ℂ (ι → ℤ)}
     {o e : ι → ℤ} {L N : ℤ} (hLN : L < N) (hmin : ∀ β ∈ P.coeff.support, L ≤ o ⬝ᵥ β) {c : ℝ}
@@ -129,7 +141,7 @@ private lemma sum_level_eq_zero (hb : 1 < ‖(b : ℂ)‖) {P : AddMonoidAlgebra
         ring
   exact tendsto_nhds_unique h1 h2
 
-/-- The character `e ↦ b ^ (-(e ⬝ᵥ γ))` of `ℤ ^ ι`. -/
+/-- The character $`e \mapsto b^{-(e \cdot \gamma)}` of $`\mathbb{Z}^{\iota}`. -/
 private noncomputable def baseChar (b : ℂˣ) (γ : ι → ℤ) : Multiplicative (ι → ℤ) →* ℂ where
   toFun e := (b : ℂ) ^ (-(e.toAdd ⬝ᵥ γ))
   map_one' := by simp
@@ -143,9 +155,10 @@ private lemma baseChar_injective (hb : 1 < ‖(b : ℂ)‖) :
   have := congrArg norm (DFunLike.congr_fun h (Multiplicative.ofAdd (Pi.single a 1)))
   simpa [baseChar, zpow_right_inj₀ (norm_pos_iff.2 b.ne_zero) hb.ne'] using this
 
-/-- **Vanishing of coefficients of low level.** Let `‖b‖ > 1` and `u : ι → ℂˣ`. If for every
-`e : ι → ℤ` the Laurent polynomial `P` is `O(‖b‖ ^ (-(s * N)))` at the points `rayPoint b u o s e`
-as `s → ∞`, then every coefficient `P.coeff γ` of level `o ⬝ᵥ γ < N` vanishes. -/
+/-- *Vanishing of coefficients of low level.* Let $`\|b\| > 1` and $`u : \iota \to \mathbb{C}^x`. If
+for every $`e : \iota \to \mathbb{Z}` the Laurent polynomial {lean}`P` is $`O(\|b\|^{-(s \cdot N)})`
+at the points {forward_lean}`rayPoint b u o s e` as $`s \to \infty`, then every coefficient
+{lean}`P.coeff γ` of level {lean}`o ⬝ᵥ γ < N` vanishes. -/
 theorem coeff_eq_zero_of_norm_addMonoidAlgebraLift_rayPoint_le (hb : 1 < ‖(b : ℂ)‖)
     {P : AddMonoidAlgebra ℂ (ι → ℤ)} {o : ι → ℤ} {N : ℤ} (h : ∀ e : ι → ℤ, ∃ c : ℝ,
       ∀ᶠ s : ℕ in atTop, ‖(Pi.basisFun ℤ ι).addMonoidAlgebraLift (rayPoint b u o s e) P‖ ≤
@@ -167,8 +180,8 @@ theorem coeff_eq_zero_of_norm_addMonoidAlgebraLift_rayPoint_le (hb : 1 < ‖(b :
     (mem_filter.2 ⟨hγ₀, rfl⟩)
   exact Finsupp.mem_support_iff.1 hγ₀ ((mul_eq_zero.1 h0).resolve_right (Units.ne_zero _))
 
-/-- If the coefficients of `Q` all have level at least `m`, then `Q` is `O(‖b‖ ^ (-(s * m)))`
-along every twisted ray, uniformly in `s`. -/
+/-- If the coefficients of {lean}`Q` all have level at least {lean}`m`, then {lean}`Q` is
+$`O(\|b\|^{-(s \cdot m)})` along every twisted ray, uniformly in $`s`. -/
 theorem exists_norm_addMonoidAlgebraLift_rayPoint_le (hb : 1 ≤ ‖(b : ℂ)‖)
     {Q : AddMonoidAlgebra ℂ (ι → ℤ)} {o : ι → ℤ} {m : ℤ} (hm : ∀ β ∈ Q.coeff.support, m ≤ o ⬝ᵥ β)
     (e : ι → ℤ) : ∃ C : ℝ, ∀ s : ℕ,
@@ -183,12 +196,14 @@ theorem exists_norm_addMonoidAlgebraLift_rayPoint_le (hb : 1 ≤ ‖(b : ℂ)‖
   rw [← zpow_neg_natCast_mul]
   exact zpow_le_zpow_right₀ hb (by nlinarith [hm β hβ, s.cast_nonneg (α := ℤ)])
 
-/-- **Vanishing of coefficients of low level, quotient form.** Let `‖b‖ > 1`, `u : ι → ℂˣ`, and
-let `P` and `Q` be Laurent polynomials with `P = Q * f` at the points `rayPoint b u o s e` for
-large `s`, where `f` is `O(‖b‖ ^ (-(s * K)))` there for every `e`. If `o ⬝ᵥ γ < K + o ⬝ᵥ β` for
-every `β` in the support of `Q`, then `P.coeff γ = 0`. For a sign vector `u = ε`, the twisted ray
-points `ε a * b ^ (-(s * o a + e a))` are sent by `x ↦ ε * x` to the untwisted ray points
-`b ^ (-(s * o a + e a))`. -/
+/-- *Vanishing of coefficients of low level, quotient form.* Let $`\|b\| > 1`,
+$`u : \iota \to \mathbb{C}^x`, and let {lean}`P` and {lean}`Q` be Laurent polynomials with
+$`P = Q \cdot f` at the points {forward_lean}`rayPoint b u o s e` for large $`s`, where {lean}`f` is
+$`O(\|b\|^{-(s \cdot K)})` there for every $`e`. If $`o \cdot \gamma < K + o \cdot \beta` for every
+$`\beta` in the support of {lean}`Q`, then {lean}`P.coeff γ = 0`. For a sign vector
+$`u = \varepsilon`, the twisted ray points $`\varepsilon(a) \cdot b^{-(s \cdot o(a) + e(a))}` are
+sent by $`x \mapsto \varepsilon \cdot x` to the untwisted ray points $`b^{-(s \cdot o(a) + e(a))}`.
+-/
 theorem coeff_eq_zero_of_addMonoidAlgebraLift_rayPoint_eq_mul (hb : 1 < ‖(b : ℂ)‖)
     {P Q : AddMonoidAlgebra ℂ (ι → ℤ)} {f : (ι → ℂˣ) → ℂ} {o : ι → ℤ} {K : ℤ}
     (hPQ : ∀ e : ι → ℤ, ∀ᶠ s : ℕ in atTop,

@@ -10,30 +10,37 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of the Gaussian weight
 
-The measure `e^{−W} · volume` of the Gaussian weight `W = TauCeti.gaussianWeight E` is the standard
-Gaussian measure `ProbabilityTheory.stdGaussian E`
-(`TauCeti.withDensity_exp_neg_gaussianWeight`), so the Gaussian perimeter
-`TauCeti.gaussianPerimeter` is the weighted perimeter of this measure. The density comes from
-`TauCeti.Probability.stdGaussian_eq_withDensity_norm`.
+The measure $`e^{-W} \cdot \operatorname{volume}` of the Gaussian weight $`W`, given by
+{name}`TauCeti.gaussianWeight` applied to $`E` is the standard Gaussian measure
+{name}`ProbabilityTheory.stdGaussian` of $`E`
+({forward}`TauCeti.withDensity_exp_neg_gaussianWeight`), so the Gaussian perimeter
+{name}`TauCeti.gaussianPerimeter` is the weighted perimeter of this measure. The density comes from
+{name}`TauCeti.Probability.stdGaussian_eq_withDensity_norm`.
 
-Consequences: the Gaussian density `e^{−W}` is Lebesgue integrable
-(`TauCeti.integrable_exp_neg_gaussianWeight`), and so is `⟪x, w⟫ e^{−W(x)}`
-(`TauCeti.integrable_inner_mul_exp_neg_gaussianWeight`); the Gaussian measure of a translate `v + A`
-is `∫_A e^{−⟨y, v⟩ − ‖v‖² / 2} e^{−W(y)} dy` (`TauCeti.measureReal_stdGaussian_vadd`).
+Consequences: the Gaussian density $`e^{-W}` is Lebesgue integrable
+({forward}`TauCeti.integrable_exp_neg_gaussianWeight`), and so is $`\langle x, w\rangle e^{-W(x)}`
+({forward}`TauCeti.integrable_inner_mul_exp_neg_gaussianWeight`); the Gaussian measure of a
+translate $`v + A` is $`\int_A e^{-\langle y, v\rangle - \|v\|^2 / 2} e^{-W(y)} \, dy`
+({forward}`TauCeti.measureReal_stdGaussian_vadd`).
 
-The Gaussian divergence `div_γ X x = tr (DX x) − ⟪x, X x⟫` (`TauCeti.gaussianDivergence`) is the
-weighted divergence of the Gaussian weight written against `stdGaussian E`
-(`TauCeti.integral_gaussianDivergence_mul_eq`); it is additive in differentiable fields
-(`TauCeti.gaussianDivergence_add`) and homogeneous (`TauCeti.gaussianDivergence_const_smul`).
-Gaussian integration by parts: a `C¹` vector field with compact support has `∫ div_γ X dγ = 0`
-(`TauCeti.integral_gaussianDivergence_eq_zero`).
+The Gaussian divergence
+$`\operatorname{div}_\gamma X(x) = \operatorname{tr}(DX(x)) - \langle x, X(x)\rangle`
+({forward}`TauCeti.gaussianDivergence`) is the weighted divergence of the Gaussian weight written
+against $`\operatorname{stdGaussian}(E)` ({forward}`TauCeti.integral_gaussianDivergence_mul_eq`); it
+is additive in differentiable fields ({forward}`TauCeti.gaussianDivergence_add`) and homogeneous
+({forward}`TauCeti.gaussianDivergence_const_smul`). Gaussian integration by parts: a $`C^1` vector
+field with compact support has $`\int \operatorname{div}_\gamma X \, d\gamma = 0`
+({forward}`TauCeti.integral_gaussianDivergence_eq_zero`).
 
-On the line, `e^{−W}` is the standard normal density `φ`
-(`TauCeti.Real.exp_neg_gaussianWeight`).
+On the line, $`e^{-W}` is the standard normal density $`\varphi`
+({forward}`TauCeti.Real.exp_neg_gaussianWeight`).
 -/
 
 public section
@@ -56,20 +63,21 @@ theorem withDensity_exp_neg_gaussianWeight :
   congr 2
   ring
 
-/-- On the line, the Gaussian density `e^{−W}` is the standard normal density `φ`. -/
+/-- On the line, the Gaussian density $`e^{-W}` is the standard normal density $`\varphi`. -/
 theorem Real.exp_neg_gaussianWeight (x : ℝ) :
     Real.exp (-gaussianWeight ℝ x) = ProbabilityTheory.gaussianPDFReal 0 1 x := by
   rw [exp_neg_gaussianWeight_of_norm_eq (Real.norm_eq_abs x), Probability.gaussianPDFReal_zero_one]
   simp [Real.sqrt_eq_rpow, Real.rpow_neg (by positivity : (0 : ℝ) ≤ 2 * Real.pi), neg_div]
 
-/-- The Gaussian density `e^{−W}` is Lebesgue integrable. -/
+/-- The Gaussian density $`e^{-W}` is Lebesgue integrable. -/
 theorem integrable_exp_neg_gaussianWeight :
     Integrable fun x : E => Real.exp (-gaussianWeight E x) :=
   MeasureTheory.integrable_of_eq_withDensity withDensity_exp_neg_gaussianWeight.symm
     continuous_exp_neg_gaussianWeight.aemeasurable (ae_of_all _ fun _ => (Real.exp_pos _).le)
 
-/-- For every `w`, the function `x ↦ ⟪x, w⟫ e^{−W(x)}` is Lebesgue integrable: the linear form
-`⟪·, w⟫` is integrable against the standard Gaussian measure. -/
+/-- For every {lean}`w`, the function $`x \mapsto \langle x, w\rangle e^{-W(x)}` is Lebesgue
+integrable: the linear form {lean}`(⟪·, w⟫ : E → ℝ)` is integrable against the standard Gaussian
+measure. -/
 theorem integrable_inner_mul_exp_neg_gaussianWeight (w : E) :
     Integrable fun x : E => ⟪x, w⟫ * Real.exp (-gaussianWeight E x) := by
   have h := ProbabilityTheory.IsGaussian.integrable_dual (ProbabilityTheory.stdGaussian E)
@@ -80,7 +88,7 @@ theorem integrable_inner_mul_exp_neg_gaussianWeight (w : E) :
   refine h.congr (ae_of_all _ fun x => ?_)
   simp [real_inner_comm, mul_comm]
 
-/-- The Gaussian measure of a translate `v + A`, as an integral over `A`. -/
+/-- The Gaussian measure of a translate $`v + A`, as an integral over {lean}`A`. -/
 theorem measureReal_stdGaussian_vadd (v : E) {A : Set E} (hA : NullMeasurableSet A) :
     (ProbabilityTheory.stdGaussian E).real (v +ᵥ A) =
       ∫ y in A, Real.exp (-(⟪y, v⟫ + ‖v‖ ^ 2 / 2)) * Real.exp (-gaussianWeight E y) := by
@@ -94,11 +102,12 @@ theorem measureReal_stdGaussian_vadd (v : E) {A : Set E} (hA : NullMeasurableSet
     (MeasurableEquiv.addRight v).measurableEmbedding, hpre]
   exact integral_congr_ae (ae_of_all _ fun y => exp_neg_gaussianWeight_add y v)
 
-/-! ### The Gaussian divergence -/
+/-! ## The Gaussian divergence -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The Gaussian divergence `div_γ X x = tr (DX x) − ⟪x, X x⟫` of a vector field `X`: its
-divergence with respect to the standard Gaussian measure. -/
+/-- The Gaussian divergence
+$`\operatorname{div}_\gamma X(x) = \operatorname{tr}(DX(x)) - \langle x, X(x)\rangle` of a vector
+field {lean}`X`: its divergence with respect to the standard Gaussian measure. -/
 noncomputable def gaussianDivergence (X : E → E) (x : E) : ℝ :=
   LinearMap.trace ℝ E (fderiv ℝ X x : E →ₗ[ℝ] E) - ⟪x, X x⟫
 
@@ -115,7 +124,7 @@ theorem gaussianDivergence_zero : gaussianDivergence (0 : E → E) = 0 := by
   simp [gaussianDivergence]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The Gaussian divergence of `X + Y` is the sum of those of `X` and `Y`. -/
+/-- The Gaussian divergence of $`X + Y` is the sum of those of {lean}`X` and {lean}`Y`. -/
 theorem gaussianDivergence_add {X Y : E → E} {x : E} (hX : DifferentiableAt ℝ X x)
     (hY : DifferentiableAt ℝ Y x) :
     gaussianDivergence (X + Y) x = gaussianDivergence X x + gaussianDivergence Y x := by
@@ -124,13 +133,13 @@ theorem gaussianDivergence_add {X Y : E → E} {x : E} (hX : DifferentiableAt �
   ring
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The Gaussian divergence of `c • X` is `c` times that of `X`. -/
+/-- The Gaussian divergence of $`c \cdot X` is {lean}`c` times that of {lean}`X`. -/
 theorem gaussianDivergence_const_smul (X : E → E) (x : E) (c : ℝ) :
     gaussianDivergence (c • X) x = c * gaussianDivergence X x := by
   simp [gaussianDivergence, fderiv_const_smul_field, real_inner_smul_right, mul_sub]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The Gaussian divergence of a `C¹` vector field is continuous. -/
+/-- The Gaussian divergence of a $`C^1` vector field is continuous. -/
 theorem continuous_gaussianDivergence {X : E → E} (hX : ContDiff ℝ 1 X) :
     Continuous (gaussianDivergence X) := by
   have hT : Continuous fun x => traceCLM ℝ E (fderiv ℝ X x) :=
@@ -138,8 +147,9 @@ theorem continuous_gaussianDivergence {X : E → E} (hX : ContDiff ℝ 1 X) :
   simp only [traceCLM_apply] at hT
   exact hT.sub (continuous_id.inner hX.continuous)
 
-/-- The integral of `div_γ X · u` against the standard Gaussian measure is the Lebesgue integral
-of the weighted divergence `(tr DX − DW X) e^{−W}` of the Gaussian weight `W` times `u`. -/
+/-- The integral of $`\operatorname{div}_\gamma X \cdot u` against the standard Gaussian measure is
+the Lebesgue integral of the weighted divergence $`(\operatorname{tr} DX - DW\, X) e^{-W}` of the
+Gaussian weight $`W` times {lean}`u`. -/
 theorem integral_gaussianDivergence_mul_eq (X : E → E) (u : E → ℝ) :
     ∫ x, gaussianDivergence X x * u x ∂ProbabilityTheory.stdGaussian E =
       ∫ x, (LinearMap.trace ℝ E (fderiv ℝ X x : E →ₗ[ℝ] E) -
@@ -150,8 +160,8 @@ theorem integral_gaussianDivergence_mul_eq (X : E → E) (u : E → ℝ) :
   simp only [gaussianDivergence, fderiv_gaussianWeight, innerSL_apply_apply, smul_eq_mul]
   exact integral_congr_ae (ae_of_all _ fun _ => by ring)
 
-/-- **Gaussian integration by parts.** A `C¹` vector field `X` with compact support has
-`∫ div_γ X dγ = 0`. -/
+/-- *Gaussian integration by parts.* A $`C^1` vector field {lean}`X` with compact support has
+$`\int \operatorname{div}_\gamma X \, d\gamma = 0`. -/
 theorem integral_gaussianDivergence_eq_zero {X : E → E} (hX : ContDiff ℝ 1 X)
     (hXc : HasCompactSupport X) :
     ∫ x, gaussianDivergence X x ∂ProbabilityTheory.stdGaussian E = 0 := by

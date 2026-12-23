@@ -12,66 +12,78 @@ import Mathlib.Analysis.Analytic.IteratedFDeriv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.GroupTheory.Perm.FiberSubgroup
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-index Taylor coefficients of analytic functions
 
-For a function `f : (ι → 𝕜) → F` on a finite product over a nontrivially normed field `𝕜`,
-`TauCeti.mvTaylorCoeff f x α` is the multi-index Taylor coefficient of `f` at `x` of index
-`α : ι → ℕ`: the coefficient `p.mvCoeff α` of `(z - x) ^ α` in any formal multilinear power series
-`p` representing `f` around `x`, and `0` when `f` is not analytic at `x`. By the identity theorem
-in multi-index form (`HasFPowerSeriesAt.mvCoeff_eq_of_eventuallyEq`), this value does not depend
-on the choice of formal power series `p`.
+For a function $`f : (\iota \to \mathbb{k}) \to F` on a finite product over a nontrivially normed
+field $`\mathbb{k}`, $`\operatorname{mvTaylorCoeff}(f, x, \alpha)` is the multi-index Taylor
+coefficient of $`f` at $`x` of index $`\alpha : \iota \to \mathbb{N}`: the coefficient
+$`\operatorname{mvCoeff}(p, \alpha)` of $`(z - x)^{\alpha}` in any formal multilinear power series
+$`p` representing $`f` around $`x`, and $`0` when $`f` is not analytic at $`x`. By the identity
+theorem in multi-index form ({name}`HasFPowerSeriesAt.mvCoeff_eq_of_eventuallyEq`), this value does
+not depend on the choice of formal power series $`p`.
 
 Relating Taylor coefficients to iterated derivatives multiplies by the multi-index factorial
-`∏ i, (α i)!` rather than dividing by it (`AnalyticAt.prod_factorial_smul_mvTaylorCoeff`), so the
-formula holds in arbitrary characteristic. Under a continuous linear change of variables `A`,
-vanishing of all Taylor coefficients of a fixed total degree `k` at `A x` transfers to `G ∘ A` at
-`x` (`ContinuousLinearMap.mvTaylorCoeff_comp_eq_zero`), whereas coordinatewise bounds `α i < m` do
-not.
+$`\prod_{i} (\alpha(i))!` rather than dividing by it
+({forward}`AnalyticAt.prod_factorial_smul_mvTaylorCoeff`), so the formula holds in arbitrary
+characteristic. Under a continuous linear change of variables $`A`, vanishing of all Taylor
+coefficients of a fixed total degree $`k` at $`A(x)` transfers to $`G \circ A` at $`x`
+({forward}`ContinuousLinearMap.mvTaylorCoeff_comp_eq_zero`), whereas coordinatewise bounds
+$`\alpha i < m` do not.
 
 ## Main definitions and results
 
-* `TauCeti.mvTaylorCoeff`: the multi-index Taylor coefficient of `f` at `x`, equal to `0` if `f`
-  is not analytic at `x`.
-* `HasFPowerSeriesAt.mvTaylorCoeff_eq` and `HasFPowerSeriesOnBall.mvTaylorCoeff_eq`: agreement
-  with `FormalMultilinearSeries.mvCoeff` for any power series of `f` at `x`.
-* `Filter.EventuallyEq.mvTaylorCoeff_eq`,
-  `AnalyticAt.eventuallyEq_zero_iff_forall_mvTaylorCoeff_eq_zero`, and
-  `AnalyticAt.eventuallyEq_iff_forall_mvTaylorCoeff_eq`: locality and analytic-germ extensionality.
-* `TauCeti.mvTaylorCoeff_const`, `TauCeti.mvTaylorCoeff_zero`, `TauCeti.mvTaylorCoeff_one`,
-  `TauCeti.mvTaylorCoeff_const_smul`, `TauCeti.mvTaylorCoeff_neg`,
-  `AnalyticAt.mvTaylorCoeff_add`, `AnalyticAt.mvTaylorCoeff_sub`, `TauCeti.mvTaylorCoeff_sum`,
-  `TauCeti.mvTaylorCoeff_comp_add_right`, `TauCeti.mvTaylorCoeff_comp_sub`: algebraic and
-  translation properties.
-* `AnalyticAt.exists_hasSum_mvTaylorCoeff` and `TauCeti.mvTaylorCoeff_eq_of_hasSum`: local
-  normally convergent multi-index expansion on a polydisc and characterization of Taylor
-  coefficients by such an expansion.
-* `AnalyticAt.mvTaylorCoeff_comp_update`: fixing a coordinate at any value retains exactly the
-  coefficients with exponent zero in that coordinate, based at the updated center.
-* `TauCeti.mvTaylorCoeff_prod_pow_smul`, `TauCeti.mvTaylorCoeff_prod_pow`,
-  `TauCeti.mvTaylorCoeff_prod_sub_pow_smul`, `TauCeti.mvTaylorCoeff_prod_sub_pow`, and
-  `TauCeti.mvTaylorCoeff_apply`: Taylor coefficients of monomials and coordinate projections.
-* `AnalyticAt.mvTaylorCoeff_smul` and `AnalyticAt.mvTaylorCoeff_mul`: the Cauchy product rule
-  over `Finset.Iic α` for normed-algebra actions and products.
-* `AnalyticAt.prod_factorial_smul_mvTaylorCoeff`,
-  `AnalyticAt.norm_prod_factorial_smul_mvTaylorCoeff_le`, and
-  `AnalyticAt.factorial_smul_mvTaylorCoeff_of_unique`: agreement and norm bound with
-  `iteratedFDeriv` and, in one variable, `iteratedDeriv`.
-* `AnalyticOnNhd.mvTaylorCoeff`: in characteristic zero, each Taylor coefficient is analytic in
-  the centre on the analytic locus of `f`.
-* `ContinuousLinearMap.mvTaylorCoeff_comp_left`,
-  `ContinuousLinearEquiv.mvTaylorCoeff_comp_left`, and
-  `ContinuousLinearMap.mvTaylorCoeff_comp_eq_zero`: postcomposition with continuous linear maps and
-  equivalences, and preservation of vanishing in a given total degree under precomposition.
+* {forward}`TauCeti.mvTaylorCoeff`: the multi-index Taylor coefficient of $`f` at $`x`, equal to
+  $`0` if $`f` is not analytic at $`x`.
+* {forward}`HasFPowerSeriesAt.mvTaylorCoeff_eq` and
+  {forward}`HasFPowerSeriesOnBall.mvTaylorCoeff_eq`: agreement with
+  {name}`FormalMultilinearSeries.mvCoeff` for any power series of $`f` at $`x`.
+* {forward}`Filter.EventuallyEq.mvTaylorCoeff_eq`,
+  {forward}`AnalyticAt.eventuallyEq_zero_iff_forall_mvTaylorCoeff_eq_zero`, and
+  {forward}`AnalyticAt.eventuallyEq_iff_forall_mvTaylorCoeff_eq`: locality and analytic-germ
+  extensionality.
+* {forward}`TauCeti.mvTaylorCoeff_const`, {forward}`TauCeti.mvTaylorCoeff_zero`,
+  {forward}`TauCeti.mvTaylorCoeff_one`, {forward}`TauCeti.mvTaylorCoeff_const_smul`,
+  {forward}`TauCeti.mvTaylorCoeff_neg`, {forward}`AnalyticAt.mvTaylorCoeff_add`,
+  {forward}`AnalyticAt.mvTaylorCoeff_sub`, {forward}`TauCeti.mvTaylorCoeff_sum`,
+  {forward}`TauCeti.mvTaylorCoeff_comp_add_right`, {forward}`TauCeti.mvTaylorCoeff_comp_sub`:
+  algebraic and translation properties.
+* {forward}`AnalyticAt.exists_hasSum_mvTaylorCoeff` and
+  {forward}`TauCeti.mvTaylorCoeff_eq_of_hasSum`: local normally convergent multi-index expansion on
+  a polydisc and characterization of Taylor coefficients by such an expansion.
+* {forward}`AnalyticAt.mvTaylorCoeff_comp_update`: fixing a coordinate at any value retains exactly
+  the coefficients with exponent zero in that coordinate, based at the updated center.
+* {forward}`TauCeti.mvTaylorCoeff_prod_pow_smul`, {forward}`TauCeti.mvTaylorCoeff_prod_pow`,
+  {forward}`TauCeti.mvTaylorCoeff_prod_sub_pow_smul`, {forward}`TauCeti.mvTaylorCoeff_prod_sub_pow`,
+  and {forward}`TauCeti.mvTaylorCoeff_apply`: Taylor coefficients of monomials and coordinate
+  projections.
+* {forward}`AnalyticAt.mvTaylorCoeff_smul` and {forward}`AnalyticAt.mvTaylorCoeff_mul`: the Cauchy
+  product rule over $`\operatorname{Iic}(\alpha)` ({name}`Finset.Iic`) for normed-algebra actions
+  and products.
+* {forward}`AnalyticAt.prod_factorial_smul_mvTaylorCoeff`,
+  {forward}`AnalyticAt.norm_prod_factorial_smul_mvTaylorCoeff_le`, and
+  {forward}`AnalyticAt.factorial_smul_mvTaylorCoeff_of_unique`: agreement and norm bound with
+  {name}`iteratedFDeriv` and, in one variable, {name}`iteratedDeriv`.
+* {forward}`AnalyticOnNhd.mvTaylorCoeff`: in characteristic zero, each Taylor coefficient is
+  analytic in the centre on the analytic locus of $`f`.
+* {forward}`ContinuousLinearMap.mvTaylorCoeff_comp_left`,
+  {forward}`ContinuousLinearEquiv.mvTaylorCoeff_comp_left`, and
+  {forward}`ContinuousLinearMap.mvTaylorCoeff_comp_eq_zero`: postcomposition with continuous linear
+  maps and equivalences, and preservation of vanishing in a given total degree under precomposition.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, Chapter 4.
 * Multi-index Taylor coefficients are also formalized in Michail Karatarakis's development of
-  Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`, commit `1d51891b5b`,
-  `Mathlib/NumberTheory/Transcendental/Baker/TaylorCoeff.lean`, Apache 2.0).
+  Baker's theorem ([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+  [baker](https://github.com/mkaratarakis/mathlib4/tree/baker), commit [1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5b),
+  [Mathlib/NumberTheory/Transcendental/Baker/TaylorCoeff.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/TaylorCoeff.lean),
+  Apache 2.0).
 -/
 
 public section
@@ -85,21 +97,23 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {ι : Type*} [Fintype ι]
 namespace TauCeti
 
 open Classical in
-/-- The **multi-index Taylor coefficient** of `f : (ι → 𝕜) → F` at `x` of index `α : ι → ℕ`: the
-coefficient of `∏ i, (z i - x i) ^ α i` in the power series expansion of `f` about `x`, and `0` if
-`f` is not analytic at `x`. -/
+/-- The *multi-index Taylor coefficient* of $`f : (\iota \to \mathbb{k}) \to F` at {lean}`x` of
+index $`\alpha : \iota \to \mathbb{N}`: the coefficient of $`\prod_{i} (z(i) - x(i))^{\alpha(i)}` in
+the power series expansion of {lean}`f` about {lean}`x`, and $`0` if {lean}`f` is not analytic at
+{lean}`x`.
+-/
 noncomputable def mvTaylorCoeff (f : (ι → 𝕜) → F) (x : ι → 𝕜) (α : ι → ℕ) : F :=
   if h : AnalyticAt 𝕜 f x then h.choose.mvCoeff α else 0
 
-/-- Outside the analytic locus of `f`, every Taylor coefficient is `0` by convention. -/
+/-- Outside the analytic locus of {lean}`f`, every Taylor coefficient is $`0` by convention. -/
 theorem mvTaylorCoeff_of_not_analyticAt {f : (ι → 𝕜) → F} {x : ι → 𝕜}
     (h : ¬ AnalyticAt 𝕜 f x) (α : ι → ℕ) : mvTaylorCoeff f x α = 0 := by
   simp [mvTaylorCoeff, h]
 
 end TauCeti
 
-/-- **Independence of the chosen power series**: if `f` has the formal multilinear series `p` at
-`x`, then `TauCeti.mvTaylorCoeff f x α = p.mvCoeff α`. -/
+/-- *Independence of the chosen power series*: if {lean}`f` has the formal multilinear series
+{lean}`p` at {lean}`x`, then {lean}`TauCeti.mvTaylorCoeff f x α = p.mvCoeff α`. -/
 theorem HasFPowerSeriesAt.mvTaylorCoeff_eq {f : (ι → 𝕜) → F}
     {p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F} {x : ι → 𝕜} (hp : HasFPowerSeriesAt f p x)
     (α : ι → ℕ) : TauCeti.mvTaylorCoeff f x α = p.mvCoeff α := by
@@ -107,16 +121,16 @@ theorem HasFPowerSeriesAt.mvTaylorCoeff_eq {f : (ι → 𝕜) → F}
   simp only [TauCeti.mvTaylorCoeff, hf, ↓reduceDIte]
   exact hf.choose_spec.mvCoeff_eq_of_eventuallyEq hp EventuallyEq.rfl α
 
-/-- If `f` has the formal multilinear series `p` on a ball around `x`, its Taylor coefficients at
-`x` are the multi-index coefficients of `p`. -/
+/-- If {lean}`f` has the formal multilinear series {lean}`p` on a ball around {lean}`x`, its Taylor
+coefficients at {lean}`x` are the multi-index coefficients of {lean}`p`. -/
 theorem HasFPowerSeriesOnBall.mvTaylorCoeff_eq {f : (ι → 𝕜) → F}
     {p : FormalMultilinearSeries 𝕜 (ι → 𝕜) F} {x : ι → 𝕜} {r : ℝ≥0∞}
     (hp : HasFPowerSeriesOnBall f p x r) (α : ι → ℕ) :
     TauCeti.mvTaylorCoeff f x α = p.mvCoeff α :=
   hp.hasFPowerSeriesAt.mvTaylorCoeff_eq α
 
-/-- **Locality**: functions that agree on a neighborhood of `x` have the same Taylor coefficients
-at `x`, whether or not they are analytic there. -/
+/-- *Locality*: functions that agree on a neighborhood of {lean}`x` have the same Taylor
+coefficients at {lean}`x`, whether or not they are analytic there. -/
 theorem Filter.EventuallyEq.mvTaylorCoeff_eq {f g : (ι → 𝕜) → F} {x : ι → 𝕜}
     (h : f =ᶠ[𝓝 x] g) (α : ι → ℕ) : TauCeti.mvTaylorCoeff f x α = TauCeti.mvTaylorCoeff g x α := by
   by_cases hf : AnalyticAt 𝕜 f x
@@ -130,13 +144,13 @@ namespace AnalyticAt
 
 open TauCeti
 
-/-- For `f` analytic at `x`, the Taylor coefficient of order `0` is `f x`. -/
+/-- For {lean}`f` analytic at {lean}`x`, the Taylor coefficient of order $`0` is {lean}`f x`. -/
 theorem mvTaylorCoeff_zero {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) :
     mvTaylorCoeff f x 0 = f x := by
   obtain ⟨p, hp⟩ := hf
   rw [hp.mvTaylorCoeff_eq, p.mvCoeff_zero_eq_apply 0, hp.coeff_zero 0]
 
-/-- **Additivity** of Taylor coefficients for functions analytic at `x`. -/
+/-- *Additivity* of Taylor coefficients for functions analytic at {lean}`x`. -/
 @[to_fun mvTaylorCoeff_fun_add]
 theorem mvTaylorCoeff_add {f g : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x)
     (hg : AnalyticAt 𝕜 g x) (α : ι → ℕ) :
@@ -145,7 +159,7 @@ theorem mvTaylorCoeff_add {f g : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : An
   obtain ⟨q, hq⟩ := hg
   rw [(hp.add hq).mvTaylorCoeff_eq, hp.mvTaylorCoeff_eq, hq.mvTaylorCoeff_eq, p.mvCoeff_add]
 
-/-- Taylor coefficients commute with subtraction for functions analytic at `x`. -/
+/-- Taylor coefficients commute with subtraction for functions analytic at {lean}`x`. -/
 @[to_fun mvTaylorCoeff_fun_sub]
 theorem mvTaylorCoeff_sub {f g : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x)
     (hg : AnalyticAt 𝕜 g x) (α : ι → ℕ) :
@@ -154,9 +168,10 @@ theorem mvTaylorCoeff_sub {f g : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : An
   obtain ⟨q, hq⟩ := hg
   rw [(hp.sub hq).mvTaylorCoeff_eq, hp.mvTaylorCoeff_eq, hq.mvTaylorCoeff_eq, p.mvCoeff_sub]
 
-/-- **Local multi-index expansion of an analytic function**: if `f` is analytic at `x`, then on
-some polydisc of positive radius `ρ` its Taylor coefficients are normally summable and `f (x + y)`
-is the sum of `(∏ i, y i ^ α i) • mvTaylorCoeff f x α`. -/
+/-- *Local multi-index expansion of an analytic function*: if {lean}`f` is analytic at {lean}`x`,
+then on some polydisc of positive radius $`\rho` its Taylor coefficients are normally summable and
+$`f(x + y)` is the sum of
+$`\left(\prod_{i} y(i)^{\alpha(i)}\right) \cdot \operatorname{mvTaylorCoeff}(f, x, \alpha)`. -/
 theorem exists_hasSum_mvTaylorCoeff {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) :
     ∃ ρ : ℝ≥0, 0 < ρ ∧
       Summable (fun α : ι → ℕ ↦ ‖mvTaylorCoeff f x α‖ * (ρ : ℝ) ^ (∑ i, α i)) ∧
@@ -199,9 +214,9 @@ theorem exists_hasSum_mvTaylorCoeff {f : (ι → 𝕜) → F} {x : ι → 𝕜} 
     refine Summable.of_nonneg_of_le (fun _ ↦ by positivity) (fun k ↦ ?_) hop
     gcongr
 
-/-- **Analytic-germ vanishing criterion**: an analytic function at `x` vanishes on a neighborhood of
-`x` if and only if all of its multi-index Taylor coefficients at `x` vanish. No completeness
-assumption on `F` is needed. -/
+/-- *Analytic-germ vanishing criterion*: an analytic function at {lean}`x` vanishes on a
+neighborhood of {lean}`x` if and only if all of its multi-index Taylor coefficients at {lean}`x`
+vanish. No completeness assumption on {lean}`F` is needed. -/
 theorem eventuallyEq_zero_iff_forall_mvTaylorCoeff_eq_zero {f : (ι → 𝕜) → F} {x : ι → 𝕜}
     (hf : AnalyticAt 𝕜 f x) :
     f =ᶠ[𝓝 x] 0 ↔ ∀ α, mvTaylorCoeff f x α = 0 := by
@@ -216,9 +231,9 @@ theorem eventuallyEq_zero_iff_forall_mvTaylorCoeff_eq_zero {f : (ι → 𝕜) �
     simp_rw [h, smul_zero, add_sub_cancel] at hsum
     exact hsum.unique hasSum_zero
 
-/-- **Analytic-germ extensionality**: two functions analytic at `x` agree on a neighborhood of `x`
-if and only if they have the same multi-index Taylor coefficients at `x`. No completeness
-assumption on `F` is needed. -/
+/-- *Analytic-germ extensionality*: two functions analytic at {lean}`x` agree on a neighborhood of
+{lean}`x` if and only if they have the same multi-index Taylor coefficients at {lean}`x`. No
+completeness assumption on {lean}`F` is needed. -/
 theorem eventuallyEq_iff_forall_mvTaylorCoeff_eq {f g : (ι → 𝕜) → F} {x : ι → 𝕜}
     (hf : AnalyticAt 𝕜 f x) (hg : AnalyticAt 𝕜 g x) :
     f =ᶠ[𝓝 x] g ↔ ∀ α, mvTaylorCoeff f x α = mvTaylorCoeff g x α := by
@@ -228,11 +243,12 @@ theorem eventuallyEq_iff_forall_mvTaylorCoeff_eq {f g : (ι → 𝕜) → F} {x 
       rw [hf.mvTaylorCoeff_sub hg α, h α, sub_self]
   exact hsub.mono fun y hy ↦ sub_eq_zero.1 hy
 
-/-- **Agreement with iterated Fréchet derivatives**: for `f` analytic at `x` and any tuple `v` of
-basis coordinates in which each `i` appears `α i` times (such as the one provided by
-`TauCeti.exists_forall_card_filter_eq`), `(∏ i, (α i)!) • mvTaylorCoeff f x α` equals
-`iteratedFDeriv 𝕜 (∑ i, α i) f x` applied to `j ↦ Pi.single (v j) 1`. No factorial is inverted, so
-this holds in arbitrary characteristic. -/
+/-- *Agreement with iterated Fréchet derivatives*: for {lean}`f` analytic at {lean}`x` and any tuple
+{lean}`v` of basis coordinates in which each $`i` appears $`\alpha i` times (such as the one
+provided by {name}`TauCeti.exists_forall_card_filter_eq`),
+{lean}`(∏ i, (α i).factorial) • mvTaylorCoeff f x α` equals {lean}`iteratedFDeriv 𝕜 (∑ i, α i) f x`
+applied to {lean}`fun j ↦ (Pi.single (v j) (1 : 𝕜) : ι → 𝕜)`. No factorial is inverted, so this
+holds in arbitrary characteristic. -/
 theorem prod_factorial_smul_mvTaylorCoeff [DecidableEq ι] [CompleteSpace F]
     {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) (α : ι → ℕ) (v : Fin (∑ i, α i) → ι)
     (hv : ∀ i, (Finset.univ.filter fun j ↦ v j = i).card = α i) :
@@ -242,9 +258,9 @@ theorem prod_factorial_smul_mvTaylorCoeff [DecidableEq ι] [CompleteSpace F]
   rw [hp.mvTaylorCoeff_eq, hp.iteratedFDeriv_eq_sum_of_completeSpace]
   exact p.prod_factorial_smul_mvCoeff v fun i ↦ by rw [Fintype.card_subtype, hv i]
 
-/-- **Norm bound in terms of `iteratedFDeriv`**: for `f` analytic at `x`,
-`‖(∏ i, (α i)!) • mvTaylorCoeff f x α‖` is at most the operator norm of the `(∑ i, α i)`-th
-iterated Fréchet derivative of `f` at `x`. -/
+/-- *Norm bound in terms of {name}`iteratedFDeriv`*: for {lean}`f` analytic at {lean}`x`,
+{lean}`‖(∏ i, (α i).factorial) • mvTaylorCoeff f x α‖` is at most the operator norm of the
+{lean}`(∑ i, α i)`-th iterated Fréchet derivative of {lean}`f` at {lean}`x`. -/
 theorem norm_prod_factorial_smul_mvTaylorCoeff_le [CompleteSpace F]
     {f : (ι → 𝕜) → F} {x : ι → 𝕜} (hf : AnalyticAt 𝕜 f x) (α : ι → ℕ) :
     ‖(∏ i, (α i).factorial) • mvTaylorCoeff f x α‖ ≤ ‖iteratedFDeriv 𝕜 (∑ i, α i) f x‖ := by
@@ -255,9 +271,10 @@ theorem norm_prod_factorial_smul_mvTaylorCoeff_le [CompleteSpace F]
   simpa [Pi.norm_single] using
     (iteratedFDeriv 𝕜 (∑ i, α i) f x).le_opNorm fun j ↦ Pi.single (v j) (1 : 𝕜)
 
-/-- **One-variable iterated derivative formula**: when `ι` has a unique element, `(α default)!`
-times the multi-index Taylor coefficient of `z ↦ f (z default)` is `iteratedDeriv (α default) f x`.
-No factorial is inverted, so this holds in every characteristic. -/
+/-- *One-variable iterated derivative formula*: when {lean}`ι` has a unique element,
+{lean}`(α default).factorial` times the multi-index Taylor coefficient of
+{lean}`fun z : ι → 𝕜 ↦ f (z default)` is {lean}`iteratedDeriv (α default) f x`. No factorial is
+inverted, so this holds in every characteristic. -/
 theorem factorial_smul_mvTaylorCoeff_of_unique [Unique ι] [CompleteSpace F]
     {f : 𝕜 → F} {x : 𝕜} (hf : AnalyticAt 𝕜 f x) (α : ι → ℕ) :
     (α default).factorial • mvTaylorCoeff (fun z : ι → 𝕜 ↦ f (z default)) (fun _ ↦ x) α =
@@ -286,9 +303,10 @@ theorem factorial_smul_mvTaylorCoeff_of_unique [Unique ι] [CompleteSpace F]
 
 end AnalyticAt
 
-/-- **Taylor coefficients are analytic in the centre.** If `f` is analytic on a neighborhood of
-every point of `s`, then so is `x ↦ mvTaylorCoeff f x α`, for every multi-index `α`: near each
-point it is a fixed evaluation of an iterated derivative of `f`, divided by `∏ i, (α i)!`. -/
+/-- *Taylor coefficients are analytic in the centre.* If {lean}`f` is analytic on a neighborhood of
+every point of {lean}`s`, then so is {lean}`fun x ↦ TauCeti.mvTaylorCoeff f x α`, for every
+multi-index {lean}`α`: near each point it is a fixed evaluation of an iterated derivative of
+{lean}`f`, divided by $`\prod_{i} (\alpha(i))!`. -/
 theorem AnalyticOnNhd.mvTaylorCoeff [CharZero 𝕜] [CompleteSpace F] {f : (ι → 𝕜) → F}
     {s : Set (ι → 𝕜)} (hf : AnalyticOnNhd 𝕜 f s) (α : ι → ℕ) :
     AnalyticOnNhd 𝕜 (fun x ↦ TauCeti.mvTaylorCoeff f x α) s := by
@@ -307,27 +325,27 @@ theorem AnalyticOnNhd.mvTaylorCoeff [CharZero 𝕜] [CompleteSpace F] {f : (ι �
 
 namespace TauCeti
 
-/-- **Constant functions**: at any point `x`, the Taylor coefficient of a constant function `c` is
-`c` at `0` and `0` at every nonzero multi-index. -/
+/-- *Constant functions*: at any point {lean}`x`, the Taylor coefficient of a constant function
+{lean}`c` is {lean}`c` at $`0` and $`0` at every nonzero multi-index. -/
 @[simp]
 theorem mvTaylorCoeff_const (c : F) (x : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (fun _ ↦ c) x α = if α = 0 then c else 0 := by
   simp [(hasFPowerSeriesAt_const (c := c) (e := x)).mvTaylorCoeff_eq]
 
-/-- Every Taylor coefficient of the zero function is `0`. -/
+/-- Every Taylor coefficient of the zero function is $`0`. -/
 @[simp]
 theorem mvTaylorCoeff_zero (x : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (0 : (ι → 𝕜) → F) x α = 0 := by
   rw [Pi.zero_def, mvTaylorCoeff_const, ite_self]
 
-/-- The Taylor coefficient of the constant function `1` is `1` at `0` and `0` elsewhere. -/
+/-- The Taylor coefficient of the constant function $`1` is $`1` at $`0` and $`0` elsewhere. -/
 @[simp]
 theorem mvTaylorCoeff_one [One F] (x : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (1 : (ι → 𝕜) → F) x α = if α = 0 then 1 else 0 := by
   rw [Pi.one_def, mvTaylorCoeff_const]
 
-/-- **Constant scalar multiples** commute with `mvTaylorCoeff` unconditionally (whether or not `f`
-is analytic at `x`). -/
+/-- *Constant scalar multiples* commute with {name}`mvTaylorCoeff` unconditionally (whether or not
+{lean}`f` is analytic at {lean}`x`). -/
 @[to_fun (attr := simp) mvTaylorCoeff_fun_const_smul, simp]
 theorem mvTaylorCoeff_const_smul (c : 𝕜) (f : (ι → 𝕜) → F) (x : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (c • f) x α = c • mvTaylorCoeff f x α := by
@@ -341,13 +359,13 @@ theorem mvTaylorCoeff_const_smul (c : 𝕜) (f : (ι → 𝕜) → F) (x : ι �
         exact hf (by simpa [inv_smul_smul₀ hc] using h')
       rw [mvTaylorCoeff_of_not_analyticAt hcf, mvTaylorCoeff_of_not_analyticAt hf, smul_zero]
 
-/-- Negation commutes with `mvTaylorCoeff` unconditionally. -/
+/-- Negation commutes with {name}`mvTaylorCoeff` unconditionally. -/
 @[to_fun (attr := simp) mvTaylorCoeff_fun_neg, simp]
 theorem mvTaylorCoeff_neg (f : (ι → 𝕜) → F) (x : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (-f) x α = -mvTaylorCoeff f x α := by
   simpa using mvTaylorCoeff_const_smul (-1 : 𝕜) f x α
 
-/-- Taylor coefficients commute with finite sums of functions analytic at `x`. -/
+/-- Taylor coefficients commute with finite sums of functions analytic at {lean}`x`. -/
 @[to_fun mvTaylorCoeff_fun_sum]
 theorem mvTaylorCoeff_sum {κ : Type*} (s : Finset κ) {f : κ → (ι → 𝕜) → F} {x : ι → 𝕜}
     (hf : ∀ j ∈ s, AnalyticAt 𝕜 (f j) x) (α : ι → ℕ) :
@@ -361,8 +379,9 @@ theorem mvTaylorCoeff_sum {κ : Type*} (s : Finset κ) {f : κ → (ι → 𝕜)
     have hsum_an : AnalyticAt 𝕜 (∑ j ∈ s, f j) x := Finset.analyticAt_sum s hs_an
     rw [sum_insert ha, sum_insert ha, ha_an.mvTaylorCoeff_add hsum_an, ih hs_an]
 
-/-- **Translation invariance** on the right: expanding `z ↦ f (z + y)` around `x` gives the Taylor
-coefficients of `f` around `x + y`, whether or not `f` is analytic at `x + y`. -/
+/-- *Translation invariance* on the right: expanding $`z \mapsto f (z + y)` around {lean}`x` gives
+the Taylor coefficients of {lean}`f` around $`x + y`, whether or not {lean}`f` is analytic at
+$`x + y`. -/
 @[simp]
 theorem mvTaylorCoeff_comp_add_right (f : (ι → 𝕜) → F) (x y : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (fun z ↦ f (z + y)) x α = mvTaylorCoeff f (x + y) α := by
@@ -375,23 +394,25 @@ theorem mvTaylorCoeff_comp_add_right (f : (ι → 𝕜) → F) (x y : ι → �
       hf (by simpa using hg.comp_sub y)
     rw [mvTaylorCoeff_of_not_analyticAt hg, mvTaylorCoeff_of_not_analyticAt hf]
 
-/-- **Translation invariance** on the left: expanding `z ↦ f (y + z)` around `x` gives the Taylor
-coefficients of `f` around `y + x`. -/
+/-- *Translation invariance* on the left: expanding $`z \mapsto f (y + z)` around {lean}`x` gives
+the Taylor coefficients of {lean}`f` around $`y + x`. -/
 @[simp]
 theorem mvTaylorCoeff_comp_add_left (f : (ι → 𝕜) → F) (x y : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (fun z ↦ f (y + z)) x α = mvTaylorCoeff f (y + x) α := by
   simpa [add_comm] using mvTaylorCoeff_comp_add_right f x y α
 
-/-- **Translation invariance** under subtraction: expanding `z ↦ f (z - y)` around `x` gives the
-Taylor coefficients of `f` around `x - y`, whether or not `f` is analytic at `x - y`. -/
+/-- *Translation invariance* under subtraction: expanding $`z \mapsto f (z - y)` around {lean}`x`
+gives the Taylor coefficients of {lean}`f` around $`x - y`, whether or not {lean}`f` is analytic at
+$`x - y`. -/
 @[simp]
 theorem mvTaylorCoeff_comp_sub (f : (ι → 𝕜) → F) (x y : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (fun z ↦ f (z - y)) x α = mvTaylorCoeff f (x - y) α := by
   simpa only [sub_eq_add_neg] using mvTaylorCoeff_comp_add_right f x (-y) α
 
-/-- **Coefficients from an expansion**: if `c` is normally summable on a polydisc of positive
-radius `ρ` and `(∏ i, y i ^ α i) • c α` has sum `f (x + y)` for `‖y‖ < ρ`, then `c` is the family
-of Taylor coefficients of `f` at `x`. No completeness assumption on `F` is needed. -/
+/-- *Coefficients from an expansion*: if {lean}`c` is normally summable on a polydisc of positive
+radius {lean}`ρ` and $`\left(\prod_{i} y(i)^{\alpha(i)}\right) \cdot c(\alpha)` has sum $`f(x + y)`
+for $`\|y\| < \rho`, then {lean}`c` is the family of Taylor coefficients of {lean}`f` at {lean}`x`.
+No completeness assumption on {lean}`F` is needed. -/
 theorem mvTaylorCoeff_eq_of_hasSum {f : (ι → 𝕜) → F} {x : ι → 𝕜}
     {c : (ι → ℕ) → F} {ρ : ℝ≥0} (hρ : 0 < ρ)
     (hsum : Summable fun α : ι → ℕ ↦ ‖c α‖ * (ρ : ℝ) ^ (∑ i, α i))
@@ -401,7 +422,7 @@ theorem mvTaylorCoeff_eq_of_hasSum {f : (ι → 𝕜) → F} {x : ι → 𝕜}
   obtain ⟨p, hp, hpc⟩ := exists_hasFPowerSeriesOnBall_of_hasSum hρ hsum h
   rw [hp.mvTaylorCoeff_eq, hpc]
 
-/-- Fixing a coordinate at `ζ` keeps precisely the Taylor coefficients at the updated center
+/-- Fixing a coordinate at {lean}`ζ` keeps precisely the Taylor coefficients at the updated center
 whose exponent in that coordinate is zero. Analyticity is needed only at the updated center. -/
 @[simp]
 theorem _root_.AnalyticAt.mvTaylorCoeff_comp_update [DecidableEq ι]
@@ -429,8 +450,9 @@ theorem _root_.AnalyticAt.mvTaylorCoeff_comp_update [DecidableEq ι]
       Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (mem_univ i) (fun j ↦ y j ^ β j)]
     by_cases hβ : β i = 0 <;> simp [hβ]
 
-/-- **Monomial with a vector coefficient**: at the origin, `z ↦ (∏ i, z i ^ τ i) • v` has Taylor
-coefficient `v` at `τ` and `0` at every other multi-index. -/
+/-- *Monomial with a vector coefficient*: at the origin,
+{lean}`fun z : ι → 𝕜 ↦ (∏ i, z i ^ τ i) • v` has Taylor coefficient {lean}`v` at {lean}`τ` and $`0`
+at every other multi-index. -/
 @[simp]
 theorem mvTaylorCoeff_prod_pow_smul (τ : ι → ℕ) (v : F) (α : ι → ℕ) :
     mvTaylorCoeff (fun z : ι → 𝕜 ↦ (∏ i, z i ^ τ i) • v) 0 α = if α = τ then v else 0 := by
@@ -440,16 +462,16 @@ theorem mvTaylorCoeff_prod_pow_smul (τ : ι → ℕ) (v : F) (α : ι → ℕ) 
     simp [c, mem_singleton.not.1 hβ]
   · simpa [c] using hasSum_single τ (f := fun β ↦ (∏ i, y i ^ β i) • c β) fun β hβ ↦ by simp [c, hβ]
 
-/-- **Scalar monomial**: at the origin, `z ↦ ∏ i, z i ^ τ i` has Taylor coefficient `1` at `τ`
-and `0` at every other multi-index. -/
+/-- *Scalar monomial*: at the origin, {lean}`fun z : ι → 𝕜 ↦ ∏ i, z i ^ τ i` has Taylor coefficient
+$`1` at {lean}`τ` and $`0` at every other multi-index. -/
 @[simp]
 theorem mvTaylorCoeff_prod_pow (τ α : ι → ℕ) :
     mvTaylorCoeff (fun z : ι → 𝕜 ↦ ∏ i, z i ^ τ i) 0 α = if α = τ then 1 else 0 := by
   simpa using mvTaylorCoeff_prod_pow_smul (𝕜 := 𝕜) τ (1 : 𝕜) α
 
-/-- **Centered monomial with a vector coefficient**: around `x`,
-`z ↦ (∏ i, (z i - x i) ^ τ i) • v` has Taylor coefficient `v` at `τ` and `0` at every other
-multi-index. -/
+/-- *Centered monomial with a vector coefficient*: around {lean}`x`,
+{lean}`fun z : ι → 𝕜 ↦ (∏ i, (z i - x i) ^ τ i) • v` has Taylor coefficient {lean}`v` at {lean}`τ`
+and $`0` at every other multi-index. -/
 @[simp]
 theorem mvTaylorCoeff_prod_sub_pow_smul (τ : ι → ℕ) (x : ι → 𝕜) (v : F) (α : ι → ℕ) :
     mvTaylorCoeff (fun z : ι → 𝕜 ↦ (∏ i, (z i - x i) ^ τ i) • v) x α =
@@ -461,15 +483,15 @@ theorem mvTaylorCoeff_prod_sub_pow_smul (τ : ι → ℕ) (x : ι → 𝕜) (v :
   rw [h, mvTaylorCoeff_comp_sub, sub_self]
   exact mvTaylorCoeff_prod_pow_smul τ v α
 
-/-- **Centered scalar monomial**: around `x`, `z ↦ ∏ i, (z i - x i) ^ τ i` has Taylor coefficient
-`1` at `τ` and `0` at every other multi-index. -/
+/-- *Centered scalar monomial*: around {lean}`x`, {lean}`fun z : ι → 𝕜 ↦ ∏ i, (z i - x i) ^ τ i` has
+Taylor coefficient $`1` at {lean}`τ` and $`0` at every other multi-index. -/
 @[simp]
 theorem mvTaylorCoeff_prod_sub_pow (τ : ι → ℕ) (x : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (fun z : ι → 𝕜 ↦ ∏ i, (z i - x i) ^ τ i) x α = if α = τ then 1 else 0 := by
   simpa using mvTaylorCoeff_prod_sub_pow_smul (𝕜 := 𝕜) τ x (1 : 𝕜) α
 
-/-- **Coordinate projections**: the Taylor coefficient of `z ↦ z i` at `x` is `1` at
-`Pi.single i 1`, `x i` at `0`, and `0` at every other multi-index. -/
+/-- *Coordinate projections*: the Taylor coefficient of $`z \mapsto z i` at {lean}`x` is $`1` at
+{lean}`(Pi.single i 1 : ι → ℕ)`, {lean}`x i` at $`0`, and $`0` at every other multi-index. -/
 @[simp]
 theorem mvTaylorCoeff_apply [DecidableEq ι] (i : ι) (x : ι → 𝕜) (α : ι → ℕ) :
     mvTaylorCoeff (fun z : ι → 𝕜 ↦ z i) x α =
@@ -498,10 +520,12 @@ section Algebra
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- **Product rule for Taylor coefficients**: for an algebra-valued function `f : (ι → 𝕜) → A` and
-a module-valued function `g : (ι → 𝕜) → F`, both analytic at `x`, the Taylor coefficient of `f • g`
-at `α` is the Cauchy sum `∑ β ∈ Iic α, mvTaylorCoeff f x β • mvTaylorCoeff g x (α - β)`. No
-completeness assumption on `F` is needed. -/
+/-- *Product rule for Taylor coefficients*: for an algebra-valued function
+$`f : (\iota \to \mathbb{k}) \to A` and a module-valued function
+$`g : (\iota \to \mathbb{k}) \to F`, both analytic at {lean}`x`, the Taylor coefficient of
+$`f \cdot g` at {lean}`α` is the Cauchy sum
+{lean}`∑ β ∈ Iic α, mvTaylorCoeff f x β • mvTaylorCoeff g x (α - β)`. No completeness assumption on
+{lean}`F` is needed. -/
 @[to_fun mvTaylorCoeff_fun_smul]
 theorem mvTaylorCoeff_smul [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 A F] [DecidableEq ι]
     {f : (ι → 𝕜) → A} {g : (ι → 𝕜) → F} {x : ι → 𝕜}
@@ -525,8 +549,8 @@ theorem mvTaylorCoeff_smul [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 
   have hv_norm := summable_norm_prod_pow_smul_of_le hgρ hy.le
   exact hasSum_prod_pow_smul_sum_Iic_smul hu hv hu_norm hv_norm
 
-/-- **Product rule for algebra-valued analytic functions**: the Taylor coefficient of `f * g` at
-`α` is `∑ β ∈ Iic α, mvTaylorCoeff f x β * mvTaylorCoeff g x (α - β)`. -/
+/-- *Product rule for algebra-valued analytic functions*: the Taylor coefficient of $`f \cdot g` at
+{lean}`α` is {lean}`∑ β ∈ Iic α, mvTaylorCoeff f x β * mvTaylorCoeff g x (α - β)`. -/
 @[to_fun mvTaylorCoeff_fun_mul]
 theorem mvTaylorCoeff_mul [DecidableEq ι] {f g : (ι → 𝕜) → A} {x : ι → 𝕜}
     (hf : AnalyticAt 𝕜 f x) (hg : AnalyticAt 𝕜 g x) (α : ι → ℕ) :
@@ -538,8 +562,8 @@ end Algebra
 
 end AnalyticAt
 
-/-- Postcomposition with a continuous linear map commutes with `mvTaylorCoeff` for functions
-analytic at `x`. -/
+/-- Postcomposition with a continuous linear map commutes with
+{name (full := TauCeti.mvTaylorCoeff)}`mvTaylorCoeff` for functions analytic at {lean}`x`. -/
 @[to_fun ContinuousLinearMap.mvTaylorCoeff_fun_comp_left]
 theorem ContinuousLinearMap.mvTaylorCoeff_comp_left
     {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
@@ -549,8 +573,9 @@ theorem ContinuousLinearMap.mvTaylorCoeff_comp_left
   rw [(g.comp_hasFPowerSeriesOnBall hp).mvTaylorCoeff_eq, hp.mvTaylorCoeff_eq,
     g.mvCoeff_compFormalMultilinearSeries]
 
-/-- Postcomposition with a continuous linear equivalence commutes with `mvTaylorCoeff`
-unconditionally (whether or not `f` is analytic at `x`). -/
+/-- Postcomposition with a continuous linear equivalence commutes with
+{name (full := TauCeti.mvTaylorCoeff)}`mvTaylorCoeff` unconditionally (whether or not {lean}`f` is
+analytic at {lean}`x`). -/
 @[to_fun (attr := simp) ContinuousLinearEquiv.mvTaylorCoeff_fun_comp_left, simp]
 theorem ContinuousLinearEquiv.mvTaylorCoeff_comp_left
     {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
@@ -563,10 +588,10 @@ theorem ContinuousLinearEquiv.mvTaylorCoeff_comp_left
     rw [TauCeti.mvTaylorCoeff_of_not_analyticAt hgf, TauCeti.mvTaylorCoeff_of_not_analyticAt hf,
       map_zero]
 
-/-- **Linear change of variables preserves vanishing in each total degree**: if `G` is analytic at
-`A x` for a continuous linear map `A : (κ → 𝕜) →L[𝕜] (ι → 𝕜)` and every Taylor coefficient of `G`
-at `A x` of total degree `k` vanishes, then every Taylor coefficient of `G ∘ A` at `x` of total
-degree `k` vanishes. -/
+/-- *Linear change of variables preserves vanishing in each total degree*: if {lean}`G` is analytic
+at {lean}`A x` for a continuous linear map {lean}`A : (κ → 𝕜) →L[𝕜] (ι → 𝕜)` and every Taylor
+coefficient of {lean}`G` at {lean}`A x` of total degree {lean}`k` vanishes, then every Taylor
+coefficient of $`G \circ A` at {lean}`x` of total degree {lean}`k` vanishes. -/
 theorem ContinuousLinearMap.mvTaylorCoeff_comp_eq_zero {κ : Type*} [Fintype κ] {G : (ι → 𝕜) → F}
     (A : (κ → 𝕜) →L[𝕜] (ι → 𝕜)) {x : κ → 𝕜} (hG : AnalyticAt 𝕜 G (A x)) {k : ℕ}
     (h : ∀ α : ι → ℕ, ∑ i, α i = k → TauCeti.mvTaylorCoeff G (A x) α = 0) :

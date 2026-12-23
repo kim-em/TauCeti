@@ -8,17 +8,20 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.CentralTwist.Basic
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Algebra
 import TauCeti.MeasureTheory.Group.Convolution.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocycle-twisted convolution and involution on `C_c(G, A)`
 
 Given a point-norm continuous action `α` of a topological group `G` on a possibly nonunital
 C⋆-algebra `A` and a normalized continuous central multiplier cocycle `ω : CentralCocycle α`, the
-*twisted convolution* against a measure `μ` on `G` is
+_twisted convolution_ against a measure `μ` on `G` is
 
 `twistedConvolution ω μ f g s = ∫ r, (ω.value r (r⁻¹ * s)).snd (f r * α r (g (r⁻¹ * s))) ∂μ`,
 
-and the *twisted involution* on compactly supported continuous coefficient functions is
+and the _twisted involution_ on compactly supported continuous coefficient functions is
 
 `ω.involution f s = c(s) • (star (ω.value s s⁻¹)).fst (α s (star (f s⁻¹)))`,
 
@@ -57,9 +60,9 @@ unitality, separability, second countability, or σ-finiteness is assumed.
 
 ## References
 
-* Judith A. Packer and Iain Raeburn, *Twisted crossed products of C*-algebras*, Math. Proc.
+* Judith A. Packer and Iain Raeburn, _Twisted crossed products of C\*-algebras_, Math. Proc.
   Cambridge Philos. Soc. 106 (1989), 293–311, Proposition 2.4.
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the modular character
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the modular character
   convention `c = Δ⁻¹`.
 -/
 
@@ -76,23 +79,24 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
 
 /-! ### Unbundled twisted convolution -/
 
-/-- The twisted convolution `(f *_ω g)(s) = ∫ r, f(r) α_r(g(r⁻¹s)) ω(r, r⁻¹s) dμ(r)` of a
-continuous central multiplier cocycle `ω`, with `ω(r, r⁻¹s)` acting on the right through
-`𝓜(ℂ, A)`. -/
+/-- The twisted convolution
+$`(f *_\omega g)(s) = \int f(r)\,\alpha_r(g(r^{-1}s))\,\omega(r, r^{-1}s)\,d\mu(r)` of a continuous
+central multiplier cocycle {lean}`ω`, with $`\omega(r, r^{-1}s)` acting on the right through
+$`\mathcal{M}(\mathbb{C}, A)`. -/
 def twistedConvolution [MeasurableSpace G] {α : CStarAction G A} (ω : CentralCocycle α)
     (μ : Measure G) (f g : G → A) (s : G) : A :=
   ∫ r, (ω.value r (r⁻¹ * s) : 𝓜(ℂ, A)).snd (f r * α r (g (r⁻¹ * s))) ∂μ
 
-/-- By centrality of `ω`, the right multiplier action in `twistedConvolution` agrees with the left
-multiplier action. -/
+/-- By centrality of {lean}`ω`, the right multiplier action in {name}`twistedConvolution` agrees
+with the left multiplier action. -/
 theorem twistedConvolution_eq_integral_fst [MeasurableSpace G] {α : CStarAction G A}
     (ω : CentralCocycle α) (μ : Measure G) (f g : G → A) (s : G) :
     twistedConvolution ω μ f g s =
       ∫ r, (ω.value r (r⁻¹ * s) : 𝓜(ℂ, A)).fst (f r * α r (g (r⁻¹ * s))) ∂μ := by
   simp_rw [twistedConvolution, ω.fst_eq_snd]
 
-/-- For the trivial cocycle `1`, `twistedConvolution` reduces to the untwisted action convolution
-integral. -/
+/-- For the trivial cocycle $`1`, {name}`twistedConvolution` reduces to the untwisted action
+convolution integral. -/
 @[simp]
 theorem one_twistedConvolution [MeasurableSpace G] {α : CStarAction G A} (μ : Measure G)
     (f g : G → A) (s : G) :
@@ -104,7 +108,7 @@ namespace CentralCocycle
 
 variable {α : CStarAction G A} (ω : CentralCocycle α)
 
-/-! ### Continuity, compact support, and bilinearity on `C_c(G, A)` -/
+/-! ### Continuity, compact support, and bilinearity on $`C_c(G, A)` -/
 
 section Convolution
 
@@ -146,7 +150,7 @@ private theorem convolutionAux_apply (f g : C_c(G, A)) (s : G) :
     ω.convolutionAux μ f g s = twistedConvolution ω μ f g s :=
   rfl
 
-/-- Cocycle-twisted convolution on `C_c(G, A)`, bundled as a `ℂ`-bilinear map. -/
+/-- Cocycle-twisted convolution on $`C_c(G, A)`, bundled as a $`\mathbb{C}`-bilinear map. -/
 def convolution : C_c(G, A) →ₗ[ℂ] C_c(G, A) →ₗ[ℂ] C_c(G, A) :=
   LinearMap.mk₂ ℂ (ω.convolutionAux μ)
     (fun f₁ f₂ g => CompactlySupportedContinuousMap.ext fun s => by
@@ -177,7 +181,8 @@ theorem convolution_apply (f g : C_c(G, A)) (s : G) :
       ∫ r, (ω.value r (r⁻¹ * s) : 𝓜(ℂ, A)).snd (f r * α r (g (r⁻¹ * s))) ∂μ :=
   (rfl)
 
-/-- For `ω = 1`, `CentralCocycle.convolution` agrees on `C_c(G, A)` with `CStarAction.convolution`.
+/-- For $`\omega = 1`, {name}`CentralCocycle.convolution` agrees on $`C_c(G, A)` with
+{name}`CStarAction.convolution`.
 -/
 @[simp]
 theorem one_convolution : (1 : CentralCocycle α).convolution μ = α.convolution μ := by
@@ -197,15 +202,15 @@ theorem smul_convolution (a : A) (f g : C_c(G, A)) :
   simp_rw [DoubleCentralizer.snd_mul _ a]
   exact integral_const_mul_of_integrable (ω.integrable_integrand μ f g s)
 
-/-! ### Associativity and `L¹` submultiplicativity -/
+/-! ### Associativity and $`L^1` submultiplicativity -/
 
 section LeftInvariant
 
 variable [MeasurableMul G] [μ.IsMulLeftInvariant]
 
 omit [IsTopologicalGroup G] [MeasurableSpace G] [OpensMeasurableSpace G] [MeasurableMul G] in
-/-- Pointwise algebraic identity behind `convolution_assoc`, proved in `𝓜(ℂ, A)` via centrality
-and `ω.multiplier_value_mul_value`. -/
+/-- Pointwise algebraic identity behind {forward}`convolution_assoc`, proved in
+$`\mathcal{M}(\mathbb{C}, A)` via centrality and {lean}`ω.multiplier_value_mul_value`. -/
 private theorem convolution_assoc_integrand_eq (r u s : G) (a b c : A) :
     (ω.value (r * u) ((r * u)⁻¹ * s) : 𝓜(ℂ, A)).snd
         ((ω.value r u : 𝓜(ℂ, A)).snd (a * α r b) * α (r * u) c) =
@@ -268,7 +273,7 @@ theorem convolution_assoc (f g h : C_c(G, A)) :
         simpa [mul_assoc] using
           ω.convolution_assoc_integrand_eq r u s (f r) (g u) (h (u⁻¹ * (r⁻¹ * s)))
 
-/-- The `L¹` norm is submultiplicative for cocycle-twisted convolution with respect to a
+/-- The $`L^1` norm is submultiplicative for cocycle-twisted convolution with respect to a
 left-invariant measure. -/
 theorem integral_norm_convolution_le (f g : C_c(G, A)) :
     ∫ s, ‖ω.convolution μ f g s‖ ∂μ ≤ (∫ s, ‖f s‖ ∂μ) * ∫ s, ‖g s‖ ∂μ :=
@@ -291,7 +296,7 @@ section Involution
 variable [IsTopologicalGroup G] [LocallyCompactSpace G]
 
 /-- The cocycle-twisted conjugate-linear involution
-`f^{*_ω}(s) = c(s) • (star (ω.value s s⁻¹)).fst (α s (star (f s⁻¹)))` on `C_c(G, A)`. -/
+$`f^{*_\omega}(s) = c(s) \cdot \omega(s, s^{-1})^{*}\,\alpha_s(f(s^{-1})^{*})` on $`C_c(G, A)`. -/
 def involution : C_c(G, A) →ₗ⋆[ℂ] C_c(G, A) where
   toFun f :=
     { toFun s := ((Measure.modularCharacter s : ℝ) : ℂ) •
@@ -322,7 +327,8 @@ theorem involution_apply (f : C_c(G, A)) (s : G) :
       (star (ω.value s s⁻¹ : 𝓜(ℂ, A))).fst (α s (star (f s⁻¹))) :=
   (rfl)
 
-/-- For `ω = 1`, `CentralCocycle.involution` agrees with `CStarAction.twistedInvolution`. -/
+/-- For $`\omega = 1`, {name}`CentralCocycle.involution` agrees with
+{name}`CStarAction.twistedInvolution`. -/
 @[simp]
 theorem one_involution : (1 : CentralCocycle α).involution = α.twistedInvolution := by
   ext f s
@@ -335,7 +341,8 @@ private theorem coe_involution_apply (f : C_c(G, A)) (s : G) :
   simp only [involution_apply, DoubleCentralizer.coe_smul,
     ← DoubleCentralizer.mul_coe_eq_coe_fst, ← α.multiplier_coe, DoubleCentralizer.coe_star]
 
-/-- Applying the cocycle-twisted involution twice recovers `f`, using `α'_s(ω(s⁻¹, s)) = ω(s, s⁻¹)`.
+/-- Applying the cocycle-twisted involution twice recovers {lean}`f`, using
+$`\alpha'_s(\omega(s^{-1}, s)) = \omega(s, s^{-1})`.
 -/
 @[simp]
 theorem involution_involution (f : C_c(G, A)) : ω.involution (ω.involution f) = f := by
@@ -352,26 +359,27 @@ theorem involution_involution (f : C_c(G, A)) : ω.involution (ω.involution f) 
   rw [ω.multiplier_value_inv_left, (ω.commute_star_value s s⁻¹ _).left_comm,
     Unitary.coe_star_mul_self, mul_one]
 
-/-- Pointwise, the unitary cocycle twist preserves the norm of `α.twistedInvolution`. -/
+/-- Pointwise, the unitary cocycle twist preserves the norm of {lean}`α.twistedInvolution`. -/
 theorem norm_involution_eq_norm_twistedInvolution (f : C_c(G, A)) (s : G) :
     ‖ω.involution f s‖ = ‖α.twistedInvolution f s‖ := by
   rw [involution_apply, twistedInvolution_apply, norm_smul, norm_smul, ← Unitary.coe_star,
     DoubleCentralizer.norm_unitary_fst]
 
-/-- The norm of `ω.involution f s` equals the modular character times `‖f s⁻¹‖`. -/
+/-- The norm of {lean}`ω.involution f s` equals the modular character times {lean}`‖f s⁻¹‖`. -/
 @[simp↓]
 theorem norm_involution_apply (f : C_c(G, A)) (s : G) :
     ‖ω.involution f s‖ = (Measure.modularCharacter s : ℝ) * ‖f s⁻¹‖ := by
   rw [ω.norm_involution_eq_norm_twistedInvolution, α.norm_twistedInvolution_apply]
 
-/-- The cocycle-twisted involution vanishes at `s` if and only if `f` vanishes at `s⁻¹`. -/
+/-- The cocycle-twisted involution vanishes at {lean}`s` if and only if {lean}`f` vanishes at
+$`s^{-1}`. -/
 @[simp↓]
 theorem involution_apply_eq_zero_iff (f : C_c(G, A)) (s : G) :
     ω.involution f s = 0 ↔ f s⁻¹ = 0 := by
   rw [← norm_eq_zero, ω.norm_involution_eq_norm_twistedInvolution, norm_eq_zero,
     α.twistedInvolution_apply_eq_zero_iff]
 
-/-- The support of `ω.involution f` is the inverse of `support f`. -/
+/-- The support of {lean}`ω.involution f` is the inverse of {lean}`support f`. -/
 @[simp]
 theorem support_involution (f : C_c(G, A)) :
     support (ω.involution f) = (support f)⁻¹ := by
@@ -381,15 +389,15 @@ theorem support_involution (f : C_c(G, A)) :
       α.twistedInvolution_apply_eq_zero_iff]
   exact h.trans (α.support_twistedInvolution f)
 
-/-- The topological support of `ω.involution f` is the inverse of `tsupport f`. -/
+/-- The topological support of {lean}`ω.involution f` is the inverse of {lean}`tsupport f`. -/
 @[simp]
 theorem tsupport_involution (f : C_c(G, A)) :
     tsupport (ω.involution f) = (tsupport f)⁻¹ := by
   rw [tsupport, ω.support_involution, ← α.support_twistedInvolution, ← tsupport,
     α.tsupport_twistedInvolution]
 
-/-- Against any left-invariant measure finite on compact sets, `ω.involution` preserves the `L¹`
-norm. -/
+/-- Against any left-invariant measure finite on compact sets, {lean}`ω.involution` preserves the
+$`L^1` norm. -/
 theorem integral_norm_involution [MeasurableSpace G] [BorelSpace G] (μ : Measure G)
     [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant] (f : C_c(G, A)) :
     ∫ s, ‖ω.involution f s‖ ∂μ = ∫ s, ‖f s‖ ∂μ := by
@@ -399,7 +407,8 @@ theorem integral_norm_involution [MeasurableSpace G] [BorelSpace G] (μ : Measur
 section ConvolutionInvolution
 
 omit [IsTopologicalGroup G] [LocallyCompactSpace G] in
-/-- Cocycle cancellation identity in `𝓜(ℂ, A)` behind `involution_convolution`. -/
+/-- Cocycle cancellation identity in $`\mathcal{M}(\mathbb{C}, A)` behind
+{forward}`involution_convolution`. -/
 private theorem involution_convolution_cocycle_eq (s r : G) :
     star (ω.value s s⁻¹ : 𝓜(ℂ, A)) * α.multiplier s (star (ω.value r (r⁻¹ * s⁻¹) : 𝓜(ℂ, A))) =
       star (ω.value (s * r) (r⁻¹ * s⁻¹) : 𝓜(ℂ, A)) *
@@ -424,7 +433,7 @@ private theorem involution_convolution_cocycle_eq (s r : G) :
       Unitary.coe_star_mul_self, mul_one]
   rw [hstar₁, hsr, mul_assoc, hstar₂]
 
-/-- Pointwise integrand identity behind `involution_convolution`. -/
+/-- Pointwise integrand identity behind {forward}`involution_convolution`. -/
 private theorem involution_convolution_integrand_eq (f g : C_c(G, A)) (s r : G) :
     ((Measure.modularCharacter s : ℝ) : ℂ) •
         (star (ω.value s s⁻¹ : 𝓜(ℂ, A))).fst
@@ -456,7 +465,7 @@ variable [MeasurableSpace G] [OpensMeasurableSpace G] [MeasurableMul G] (μ : Me
   [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
 
 /-- The cocycle-twisted involution reverses cocycle-twisted convolution:
-`(f *_ω g)^{*_ω} = g^{*_ω} *_ω f^{*_ω}`. -/
+$`(f *_\omega g)^{*_\omega} = g^{*_\omega} *_\omega f^{*_\omega}`. -/
 theorem involution_convolution (f g : C_c(G, A)) :
     ω.involution (ω.convolution μ f g) =
       ω.convolution μ (ω.involution g) (ω.involution f) := by

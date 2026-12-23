@@ -14,65 +14,75 @@ import TauCeti.Analysis.BoundedVariation.RelativeIsoperimetric
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Covering.HausdorffDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential boundary and the reduced boundary
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2` with an additive Haar
-measure `μ`, and let `s` be a set of locally finite perimeter in an open set `Ω ⊆ E`. The reduced
-boundary `∂*s` (`TauCeti.reducedBoundary`) lies in the essential boundary `∂ᵉs`
-(`TauCeti.essentialBoundary`, see `TauCeti.reducedBoundary_subset_essentialBoundary`). This file
-proves **Federer's theorem**: in `Ω` the two differ by an `Hⁿ⁻¹`-null set,
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2` with an additive
+Haar measure $`\mu`, and let $`s` be a set of locally finite perimeter in an open set
+$`\Omega \subseteq E`. The reduced boundary $`\partial\cdot s` ({name}`TauCeti.reducedBoundary`)
+lies in the essential boundary $`\partial^e s` ({name}`TauCeti.essentialBoundary`, see
+{name}`TauCeti.reducedBoundary_subset_essentialBoundary`). This file proves *Federer's theorem*: in
+$`\Omega` the two differ by an $`H^{n-1}`-null set,
 
-`Hⁿ⁻¹((∂ᵉs ∩ Ω) \ ∂*s) = 0`
+$`H^{n-1}((\partial^e s \cap \Omega) \setminus \partial\cdot s) = 0`
 
-(`TauCeti.euclideanHausdorffMeasure_essentialBoundary_inter_sdiff_reducedBoundary_eq_zero`),
-where `Hⁿ⁻¹ = μHE[n - 1]` is the normalized Euclidean Hausdorff measure. Equivalently,
-`∂ᵉs ∩ Ω` and `∂*s` agree `Hⁿ⁻¹`-almost everywhere
-(`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`). Combined with De Giorgi's theorem
-`P(s; Ω) = Hⁿ⁻¹(∂*s)` (`TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary`), this
-expresses the perimeter as the measure of the essential boundary, `P(s; Ω) = Hⁿ⁻¹(∂ᵉs ∩ Ω)`
-(`TauCeti.perimeter_eq_euclideanHausdorffMeasure_essentialBoundary_inter`).
+({forward}`TauCeti.euclideanHausdorffMeasure_essentialBoundary_inter_sdiff_reducedBoundary_eq_zero`),
+where $`H^{n-1} = \mu_{HE}[n - 1]` is the normalized Euclidean Hausdorff measure. Equivalently,
+$`\partial^e s \cap \Omega` and $`\partial\cdot s` agree $`H^{n-1}`-almost everywhere
+({forward}`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`). Combined with De Giorgi's
+theorem $`P(s; \Omega) = H^{n-1}(\partial\cdot s)`
+({name}`TauCeti.perimeter_eq_euclideanHausdorffMeasure_reducedBoundary`), this expresses the
+perimeter as the measure of the essential boundary,
+$`P(s; \Omega) = H^{n-1}(\partial^e s \cap \Omega)`
+({forward}`TauCeti.perimeter_eq_euclideanHausdorffMeasure_essentialBoundary_inter`).
 
 ## Proof
 
-At a point `x` of the essential boundary, the proportion of `s` in `closedBall x r` tends neither
-to `0` nor to `1` as `r → 0⁺`. It depends continuously on `r`, so for some `a > 0` both `s` and
-its complement fill a proportion at least `a` of arbitrarily small balls around `x`
-(`TauCeti.exists_pos_frequently_ofReal_mul_measure_closedBall_le`). The relative isoperimetric
-inequality in those balls (`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`) then gives
-`c r ^ (n - 1) ≤ P(s; ball x r)` for arbitrarily small `r`, with `c > 0` depending on `x`
-(`TauCeti.exists_pos_frequently_ofReal_mul_pow_le_perimeter_ball`). This needs no assumption on
-the perimeter of `s` beyond null-measurability near `x`.
+At a point $`x` of the essential boundary, the proportion of $`s` in
+$`\operatorname{closedBall}(x, r)` tends neither to $`0` nor to $`1` as $`r \to 0^+`. It depends
+continuously on $`r`, so for some $`a > 0` both $`s` and its complement fill a proportion at least
+$`a` of arbitrarily small balls around $`x`
+({name}`TauCeti.exists_pos_frequently_ofReal_mul_measure_closedBall_le`). The relative isoperimetric
+inequality in those balls ({name}`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`) then
+gives $`c r^{n - 1} \le P(s; \operatorname{ball}(x, r))` for arbitrarily small $`r`, with $`c > 0`
+depending on $`x` ({forward}`TauCeti.exists_pos_frequently_ofReal_mul_pow_le_perimeter_ball`). This
+needs no assumption on the perimeter of $`s` beyond null-measurability near $`x`.
 
-So the perimeter measure `|Dχ_s|` has positive upper `(n - 1)`-dimensional density at every point
-of `∂ᵉs ∩ Ω` (`TauCeti.exists_pos_frequently_ofReal_mul_pow_le_variationMeasure_closedBall`).
-Sorting these points by the size of that density, the density comparison
-`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure` bounds the Hausdorff measure of each part
-lying off `∂*s` by a multiple of its perimeter measure. That vanishes, since the perimeter measure
-is carried by the reduced boundary (`TauCeti.ae_mem_reducedBoundary`).
+So the perimeter measure $`|D\chi_s|` has positive upper $`(n - 1)`-dimensional density at every
+point of $`\partial^e s \cap \Omega`
+({forward}`TauCeti.exists_pos_frequently_ofReal_mul_pow_le_variationMeasure_closedBall`). Sorting
+these points by the size of that density, the density comparison
+{name}`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure` bounds the Hausdorff measure of each
+part lying off $`\partial\cdot s` by a multiple of its perimeter measure. That vanishes, since the
+perimeter measure is carried by the reduced boundary ({name}`TauCeti.ae_mem_reducedBoundary`).
 
 ## Main results
 
-* `TauCeti.exists_pos_frequently_ofReal_mul_pow_le_perimeter_ball`: at a point of the essential
-  boundary, `c r ^ (n - 1) ≤ P(s; ball x r)` for some `c > 0` and arbitrarily small `r > 0`.
-* `TauCeti.exists_pos_frequently_ofReal_mul_pow_le_variationMeasure_closedBall`: the perimeter
-  measure has positive upper `(n - 1)`-dimensional density at every point of `∂ᵉs ∩ Ω`.
-* `TauCeti.euclideanHausdorffMeasure_essentialBoundary_inter_sdiff_reducedBoundary_eq_zero`:
-  **Federer's theorem**, `Hⁿ⁻¹((∂ᵉs ∩ Ω) \ ∂*s) = 0`.
-* `TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`: `∂ᵉs ∩ Ω = ∂*s` up to an `Hⁿ⁻¹`-null
-  set.
-* `TauCeti.ae_forall_exists_hasDensityAt`: off an `Hⁿ⁻¹`-null set, countably many sets of
-  locally finite perimeter each have density `0`, `1/2` or `1` at every point of `Ω`, with density
-  `1/2` exactly on the reduced boundary.
-* `TauCeti.perimeter_eq_euclideanHausdorffMeasure_essentialBoundary_inter`: the perimeter is the
-  measure of the essential boundary, `P(s; Ω) = Hⁿ⁻¹(∂ᵉs ∩ Ω)`.
+* {forward}`TauCeti.exists_pos_frequently_ofReal_mul_pow_le_perimeter_ball`: at a point of the
+  essential boundary, $`c r^{n - 1} \le P(s; \operatorname{ball}(x, r))` for some $`c > 0` and
+  arbitrarily small $`r > 0`.
+* {forward}`TauCeti.exists_pos_frequently_ofReal_mul_pow_le_variationMeasure_closedBall`: the
+  perimeter measure has positive upper $`(n - 1)`-dimensional density at every point of
+  $`\partial^e s \cap \Omega`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_essentialBoundary_inter_sdiff_reducedBoundary_eq_zero`:
+  *Federer's theorem*, $`H^{n-1}((\partial^e s \cap \Omega) \setminus \partial\cdot s) = 0`.
+* {forward}`TauCeti.essentialBoundary_inter_ae_eq_reducedBoundary`:
+  $`\partial^e s \cap \Omega = \partial\cdot s` up to an $`H^{n-1}`-null set.
+* {forward}`TauCeti.ae_forall_exists_hasDensityAt`: off an $`H^{n-1}`-null set, countably many sets
+  of locally finite perimeter each have density $`0`, $`1/2` or $`1` at every point of $`\Omega`,
+  with density $`1/2` exactly on the reduced boundary.
+* {forward}`TauCeti.perimeter_eq_euclideanHausdorffMeasure_essentialBoundary_inter`: the perimeter
+  is the measure of the essential boundary, $`P(s; \Omega) = H^{n-1}(\partial^e s \cap \Omega)`.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Theorem 16.2.
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §5.8, Lemma 5.5.
 * L. Ambrosio, N. Fusco and D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Theorem 3.61.
@@ -89,11 +99,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {s : Set E} {x : E}
 
-/-- **Perimeter lower bound at the essential boundary.** In dimension `n ≥ 2`, let `s` be
-null-measurable near a point `x` of its essential boundary. Then for some `c > 0` and arbitrarily
-small radii `r > 0`, the perimeter of `s` in `ball x r` is at least `c r ^ (n - 1)`. This follows
-from the relative isoperimetric inequality, since both `s` and its complement fill a fixed
-proportion of arbitrarily small balls around `x`. -/
+/-- *Perimeter lower bound at the essential boundary.* In dimension $`n \ge 2`, let {lean}`s` be
+null-measurable near a point {lean}`x` of its essential boundary. Then for some $`c > 0` and
+arbitrarily small radii $`r > 0`, the perimeter of {lean}`s` in $`\operatorname{ball}(x, r)` is at
+least $`c r^{n - 1}`. This follows from the relative isoperimetric inequality, since both {lean}`s`
+and its complement fill a fixed proportion of arbitrarily small balls around {lean}`x`. -/
 theorem exists_pos_frequently_ofReal_mul_pow_le_perimeter_ball (hn : 2 ≤ finrank ℝ E)
     {U : Set E} (hU : U ∈ 𝓝 x) (hs : NullMeasurableSet s (μ.restrict U))
     (hx : x ∈ essentialBoundary μ s) :
@@ -139,10 +149,11 @@ theorem exists_pos_frequently_ofReal_mul_pow_le_perimeter_ball (hn : 2 ≤ finra
   rw [div_mul_eq_mul_div, ENNReal.ofReal_div_of_pos hK]
   exact ENNReal.div_le_of_le_mul (key.trans_eq (mul_comm _ _))
 
-/-- **The perimeter measure at the essential boundary.** In dimension `n ≥ 2`, for a set `s` of
-locally finite perimeter in an open set `Ω` and a point `x ∈ Ω` of the essential boundary of `s`,
-the perimeter measure `|Dχ_s|` has positive upper `(n - 1)`-dimensional density at `x`: for some
-`c > 0` and arbitrarily small radii `r > 0`, `c r ^ (n - 1) ≤ |Dχ_s|(closedBall x r)`. -/
+/-- *The perimeter measure at the essential boundary.* In dimension $`n \ge 2`, for a set {lean}`s`
+of locally finite perimeter in an open set {lean}`Ω` and a point $`x \in \Omega` of the essential
+boundary of {lean}`s`, the perimeter measure $`|D\chi_s|` has positive upper $`(n - 1)`-dimensional
+density at {lean}`x`: for some $`c > 0` and arbitrarily small radii $`r > 0`,
+$`c r^{n - 1} \le |D\chi_s|(\operatorname{closedBall}(x, r))`. -/
 theorem exists_pos_frequently_ofReal_mul_pow_le_variationMeasure_closedBall
     (hn : 2 ≤ finrank ℝ E) (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -156,9 +167,9 @@ theorem exists_pos_frequently_ofReal_mul_pow_le_variationMeasure_closedBall
   exact ⟨c, hc, (hfreq.and_eventually (eventually_perimeter_ball_le_variationMeasure_closedBall
     hu hfin hxΩ)).mono fun _ h => h.1.trans h.2⟩
 
-/-- **Federer's theorem.** In dimension `n ≥ 2`, for a set `s` of locally finite perimeter in an
-open set `Ω`, the part of the essential boundary `∂ᵉs` in `Ω` lying off the reduced boundary `∂*s`
-is `Hⁿ⁻¹`-null. -/
+/-- *Federer's theorem.* In dimension $`n \ge 2`, for a set {lean}`s` of locally finite perimeter in
+an open set {lean}`Ω`, the part of the essential boundary $`\partial^e s` in {lean}`Ω` lying off the
+reduced boundary $`\partial\cdot s` is $`H^{n-1}`-null. -/
 theorem euclideanHausdorffMeasure_essentialBoundary_inter_sdiff_reducedBoundary_eq_zero
     (hn : 2 ≤ finrank ℝ E) (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -197,9 +208,10 @@ theorem euclideanHausdorffMeasure_essentialBoundary_inter_sdiff_reducedBoundary_
     isometry_subtypeVal.hausdorffMeasure_image (Or.inl (Nat.cast_nonneg _))]
   exact hA
 
-/-- **The essential and reduced boundaries agree up to an `Hⁿ⁻¹`-null set.** In dimension
-`n ≥ 2`, for a set `s` of locally finite perimeter in an open set `Ω`, the part of the essential
-boundary `∂ᵉs` in `Ω` and the reduced boundary `∂*s` agree `Hⁿ⁻¹`-almost everywhere. -/
+/-- *The essential and reduced boundaries agree up to an $`H^{n-1}`-null set.* In dimension
+$`n \ge 2`, for a set {lean}`s` of locally finite perimeter in an open set {lean}`Ω`, the part of
+the essential boundary $`\partial^e s` in {lean}`Ω` and the reduced boundary $`\partial\cdot s`
+agree $`H^{n-1}`-almost everywhere. -/
 theorem essentialBoundary_inter_ae_eq_reducedBoundary (hn : 2 ≤ finrank ℝ E)
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -210,10 +222,10 @@ theorem essentialBoundary_inter_ae_eq_reducedBoundary (hn : 2 ≤ finrank ℝ E)
   rw [sdiff_eq_empty.2 (subset_inter (reducedBoundary_subset_essentialBoundary hn)
     reducedBoundary_subset), measure_empty]
 
-/-- **Densities of sets of locally finite perimeter.** In dimension `n ≥ 2`, for countably many sets
-`s i` of locally finite perimeter in an open set `Ω`, off an `Hⁿ⁻¹`-null set every `s i` has
-density `0`, `1/2` or `1` at each point of `Ω`, and density `1/2` exactly on its reduced
-boundary. -/
+/-- *Densities of sets of locally finite perimeter.* In dimension $`n \ge 2`, for countably many
+sets $`s(i)` of locally finite perimeter in an open set {lean}`Ω`, off an $`H^{n-1}`-null set every
+$`s(i)` has density $`0`, $`1/2` or $`1` at each point of {lean}`Ω`, and density $`1/2` exactly on
+its reduced boundary. -/
 theorem ae_forall_exists_hasDensityAt {ι : Type*} [Countable ι]
     {s : ι → Set E} (hn : 2 ≤ finrank ℝ E)
     (hu : ∀ i, LocallyIntegrableOn ((s i).indicator (1 : E → ℝ)) Ω μ)
@@ -235,8 +247,9 @@ theorem ae_forall_exists_hasDensityAt {ι : Type*} [Countable ι]
     · exact ⟨1, Or.inr (Or.inr rfl), h1, iff_of_false hne1.symm hr⟩
     · exact ⟨0, Or.inl rfl, h0, iff_of_false hne.symm hr⟩
 
-/-- **The perimeter is the measure of the essential boundary.** In dimension `n ≥ 2`, a set `s` of
-locally finite perimeter in an open set `Ω` has `P(s; Ω) = Hⁿ⁻¹(∂ᵉs ∩ Ω)`. -/
+/-- *The perimeter is the measure of the essential boundary.* In dimension $`n \ge 2`, a set
+{lean}`s` of locally finite perimeter in an open set {lean}`Ω` has
+$`P(s; \Omega) = H^{n-1}(\partial^e s \cap \Omega)`. -/
 theorem perimeter_eq_euclideanHausdorffMeasure_essentialBoundary_inter (hn : 2 ≤ finrank ℝ E)
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω volume)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →

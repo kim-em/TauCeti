@@ -10,39 +10,45 @@ public import TauCeti.Analysis.Asymptotics.Expansion.Basic
 
 import Mathlib.Analysis.Analytic.Within
 import TauCeti.Analysis.Normed.Field.AtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré asymptotic expansions and scales
 
-This file supplements `TauCeti.Analysis.Asymptotics.Expansion.Basic` with Poincaré asymptotic
-scales and expansions at infinity and at finite points (NIST DLMF §2.1): uniqueness on unbounded
-sets and accumulation points, DLMF 2.1.15 ratio-limit characterization, convergent series in
-inverse powers, and convergent power series.
+This file supplements {module}`TauCeti.Analysis.Asymptotics.Expansion.Basic` with Poincaré
+asymptotic scales and expansions at infinity and at finite points (NIST DLMF §2.1): uniqueness on
+unbounded sets and accumulation points, DLMF 2.1.15 ratio-limit characterization, convergent series
+in inverse powers, and convergent power series.
 
 ## Main results
 
-* `Asymptotics.isAsymptoticScale_inv_pow_cobounded`,
-  `Asymptotics.isAsymptoticScale_inv_pow_atTop`,
-  `Asymptotics.isAsymptoticScale_sub_pow_nhdsWithin`: inverse-power and shifted-power scales.
-* `Asymptotics.HasAsymptoticExpansion.unique_inv_pow_cobounded`,
-  `Asymptotics.HasAsymptoticExpansion.unique_inv_pow_atTop`,
-  `Asymptotics.HasAsymptoticExpansion.unique_sub_pow_nhdsWithin`: coefficient uniqueness for
-  Poincaré scales.
-* `Asymptotics.hasAsymptoticExpansion_inv_pow_iff_tendsto`: DLMF 2.1.15 characterization of
+* {forward}`Asymptotics.isAsymptoticScale_inv_pow_cobounded`,
+  {forward}`Asymptotics.isAsymptoticScale_inv_pow_atTop`,
+  {forward}`Asymptotics.isAsymptoticScale_sub_pow_nhdsWithin`: inverse-power and shifted-power
+  scales.
+* {forward}`Asymptotics.HasAsymptoticExpansion.unique_inv_pow_cobounded`,
+  {forward}`Asymptotics.HasAsymptoticExpansion.unique_inv_pow_atTop`,
+  {forward}`Asymptotics.HasAsymptoticExpansion.unique_sub_pow_nhdsWithin`: coefficient uniqueness
+  for Poincaré scales.
+* {forward}`Asymptotics.hasAsymptoticExpansion_inv_pow_iff_tendsto`: DLMF 2.1.15 characterization of
   Poincaré expansions at infinity.
-* `Asymptotics.exists_norm_le_mul_pow_of_summable`, `Asymptotics.norm_sub_sum_le_of_hasSum`, and
-  `Asymptotics.hasAsymptoticExpansion_of_hasSum`: coefficient and tail estimates for convergent
-  inverse-power series, showing that a series `∑ (z ^ s)⁻¹ • a s` converging outside a ball is
-  the Poincaré expansion of its sum along `Bornology.cobounded`.
-* `HasFPowerSeriesWithinAt.hasAsymptoticExpansion`, `HasFPowerSeriesAt.hasAsymptoticExpansion`,
-  `HasFPowerSeriesAt.hasAsymptoticExpansion_zero`: a convergent power series at `c` (within `s`,
-  on a neighborhood, or at `0`) is the Poincaré expansion of its sum along `𝓝[s] c` (or `𝓝 c` or
-  `𝓝 0`).
+* {forward}`Asymptotics.exists_norm_le_mul_pow_of_summable`,
+  {forward}`Asymptotics.norm_sub_sum_le_of_hasSum`, and
+  {forward}`Asymptotics.hasAsymptoticExpansion_of_hasSum`: coefficient and tail estimates for
+  convergent inverse-power series, showing that a series $`\sum (z^s)^{-1} \cdot a(s)` converging
+  outside a ball is the Poincaré expansion of its sum along {name}`Bornology.cobounded`.
+* {forward}`HasFPowerSeriesWithinAt.hasAsymptoticExpansion`,
+  {forward}`HasFPowerSeriesAt.hasAsymptoticExpansion`,
+  {forward}`HasFPowerSeriesAt.hasAsymptoticExpansion_zero`: a convergent power series at $`c`
+  (within $`s`, on a neighborhood, or at $`0`) is the Poincaré expansion of its sum along
+  $`\mathcal{N}[s] c` (or $`\mathcal{N} c` or $`\mathcal{N} 0`).
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.1, <https://dlmf.nist.gov/2.1>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 1.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.1, {url}`https://dlmf.nist.gov/2.1`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 1.
 -/
 
 public section
@@ -57,7 +63,7 @@ section Scale
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- The inverse-power scale `z ↦ (z ^ n)⁻¹` at infinity in a subset `X`. -/
+/-- The inverse-power scale $`z \mapsto (z^n)^{-1}` at infinity in a subset {lean}`X`. -/
 theorem isAsymptoticScale_inv_pow_cobounded (X : Set 𝕜) :
     IsAsymptoticScale (Bornology.cobounded 𝕜 ⊓ 𝓟 X) (fun n z => (z ^ n)⁻¹) := by
   have hw : Tendsto (Inv.inv : 𝕜 → 𝕜) (Bornology.cobounded 𝕜 ⊓ 𝓟 X) (𝓝 0) :=
@@ -65,14 +71,14 @@ theorem isAsymptoticScale_inv_pow_cobounded (X : Set 𝕜) :
   exact (isAsymptoticScale_pow hw).congr' fun n =>
     Eventually.of_forall fun z => by simp [inv_pow]
 
-/-- The inverse-power scale `x ↦ (x ^ n)⁻¹` along `atTop` on `ℝ`. -/
+/-- The inverse-power scale $`x \mapsto (x^n)^{-1}` along {name}`atTop` on $`\mathbb{R}`. -/
 theorem isAsymptoticScale_inv_pow_atTop :
     IsAsymptoticScale atTop (fun n (x : ℝ) => (x ^ n)⁻¹) := by
   have hw : Tendsto (fun x : ℝ => x⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero
   exact (isAsymptoticScale_pow hw).congr' fun n =>
     Eventually.of_forall fun x => by simp [inv_pow]
 
-/-- The power scale `z ↦ (z - c) ^ n` near a finite point `c` within a subset `X`
+/-- The power scale $`z \mapsto (z - c)^n` near a finite point {lean}`c` within a subset {lean}`X`
 (DLMF 2.1.16). -/
 theorem isAsymptoticScale_sub_pow_nhdsWithin (X : Set 𝕜) (c : 𝕜) :
     IsAsymptoticScale (𝓝[X] c) (fun n z => (z - c) ^ n) := by
@@ -90,8 +96,8 @@ section Poincare
 
 variable {𝕜 E : Type*}
 
-/-- Uniqueness of Poincaré expansions at infinity on an unbounded subset `X`
-(`(Bornology.cobounded 𝕜 ⊓ 𝓟 X).NeBot`). -/
+/-- Uniqueness of Poincaré expansions at infinity on an unbounded subset {lean}`X`
+({lean}`(Bornology.cobounded 𝕜 ⊓ 𝓟 X).NeBot`). -/
 theorem HasAsymptoticExpansion.unique_inv_pow_cobounded [NormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {X : Set 𝕜}
     [(Bornology.cobounded 𝕜 ⊓ 𝓟 X).NeBot] {a b : ℕ → E} {f : 𝕜 → E}
@@ -103,7 +109,7 @@ theorem HasAsymptoticExpansion.unique_inv_pow_cobounded [NormedField 𝕜]
       ((TauCeti.eventually_inv_pow_ne_zero_cobounded 𝕜 n).filter_mono inf_le_left).frequently)
     hb
 
-/-- Uniqueness of Poincaré expansions along `atTop` on `ℝ`. -/
+/-- Uniqueness of Poincaré expansions along {name}`atTop` on $`\mathbb{R}`. -/
 theorem HasAsymptoticExpansion.unique_inv_pow_atTop [NormedAddCommGroup E] [NormedSpace ℝ E]
     {a b : ℕ → E} {f : ℝ → E}
     (ha : HasAsymptoticExpansion atTop (fun n (x : ℝ) => (x ^ n)⁻¹) a f)
@@ -114,8 +120,8 @@ theorem HasAsymptoticExpansion.unique_inv_pow_atTop [NormedAddCommGroup E] [Norm
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
   exact inv_ne_zero (pow_ne_zero n hx.ne')
 
-/-- Uniqueness of Poincaré expansions at an accumulation point `c` of `X`
-(`(𝓝[X \ {c}] c).NeBot`, DLMF 2.1.16). -/
+/-- Uniqueness of Poincaré expansions at an accumulation point {lean}`c` of {lean}`X`
+({lean}`(𝓝[X \ {c}] c).NeBot`, DLMF 2.1.16). -/
 theorem HasAsymptoticExpansion.unique_sub_pow_nhdsWithin [NormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {X : Set 𝕜} {c : 𝕜}
     [hX : (𝓝[X \ {c}] c).NeBot] {a b : ℕ → E} {f : 𝕜 → E}
@@ -127,8 +133,8 @@ theorem HasAsymptoticExpansion.unique_sub_pow_nhdsWithin [NormedField 𝕜]
   filter_upwards [self_mem_nhdsWithin] with z hz
   exact pow_ne_zero n (sub_ne_zero.mpr hz.2)
 
-/-- DLMF 2.1.15: the Poincaré expansion at infinity in `X` is equivalent to the limits
-`z ^ n • (f z - ∑_{s < n} (z ^ s)⁻¹ • a s) → a n`. -/
+/-- DLMF 2.1.15: the Poincaré expansion at infinity in {lean}`X` is equivalent to the limits
+$`z^n \cdot (f z - \sum_{s < n} (z^s)^{-1} \cdot a s) \to a n`. -/
 theorem hasAsymptoticExpansion_inv_pow_iff_tendsto [NormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (X : Set 𝕜) (a : ℕ → E) (f : 𝕜 → E) :
     HasAsymptoticExpansion (Bornology.cobounded 𝕜 ⊓ 𝓟 X) (fun n z => (z ^ n)⁻¹) a f ↔
@@ -138,7 +144,8 @@ theorem hasAsymptoticExpansion_inv_pow_iff_tendsto [NormedField 𝕜] [NormedAdd
     (fun n => (TauCeti.eventually_inv_pow_ne_zero_cobounded 𝕜 n).filter_mono inf_le_left)).trans
     (forall_congr' fun _ => by simp only [inv_inv])
 
-/-- A summable inverse-power series at `z₀ ≠ 0` has coefficients bounded by `M * ‖z₀‖ ^ s`. -/
+/-- A summable inverse-power series at $`z_0 \ne 0` has coefficients bounded by
+$`M \cdot \|z_0\|^s`. -/
 theorem exists_norm_le_mul_pow_of_summable [NormedField 𝕜] [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] {z₀ : 𝕜} (hz₀ : 0 < ‖z₀‖) {a : ℕ → E}
     (hs : Summable fun s => (z₀ ^ s)⁻¹ • a s) :
@@ -148,9 +155,9 @@ theorem exists_norm_le_mul_pow_of_summable [NormedField 𝕜] [SeminormedAddComm
   have h1 : ‖(z₀ ^ s)⁻¹ • a s‖ ≤ max A 0 := (hA ⟨s, rfl⟩).trans (le_max_left A 0)
   rwa [norm_smul, norm_inv, norm_pow, inv_mul_eq_div, div_le_iff₀ (pow_pos hz₀ s)] at h1
 
-/-- Geometric tail bound for a convergent inverse-power series: when `‖z‖ ≥ 2 * ‖z₀‖` and
-`‖a s‖ ≤ M * ‖z₀‖ ^ s`, the remainder after `N` terms is bounded by
-`2 * M * ‖z₀‖ ^ N * ‖(z ^ N)⁻¹‖`. -/
+/-- Geometric tail bound for a convergent inverse-power series: when $`\|z\| \ge 2 \cdot \|z_0\|`
+and {lean}`∀ s, ‖a s‖ ≤ M * ‖z₀‖ ^ s`, the remainder after {lean}`N` terms is bounded by
+$`2 \cdot M \cdot \|z_0\|^N \cdot \|(z^N)^{-1}\|`. -/
 theorem norm_sub_sum_le_of_hasSum [NormedField 𝕜] [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] {z₀ z : 𝕜} {M : ℝ} (hz₀ : 0 < ‖z₀‖) (hz : 2 * ‖z₀‖ ≤ ‖z‖)
     {a : ℕ → E} {v : E} (hcoeff : ∀ s, ‖a s‖ ≤ M * ‖z₀‖ ^ s)
@@ -179,8 +186,8 @@ theorem norm_sub_sum_le_of_hasSum [NormedField 𝕜] [SeminormedAddCommGroup E]
           rw [div_pow, norm_inv, norm_pow]
           ring
 
-/-- A series `∑ (z ^ s)⁻¹ • a s` convergent for `‖z‖ > R` is the Poincaré asymptotic expansion
-of its sum along `Bornology.cobounded 𝕜`. -/
+/-- A series $`\sum (z^s)^{-1} \cdot a(s)` convergent for $`\|z\| > R` is the Poincaré asymptotic
+expansion of its sum along {lean}`Bornology.cobounded 𝕜`. -/
 theorem hasAsymptoticExpansion_of_hasSum [NormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {R : ℝ} {a : ℕ → E} {f : 𝕜 → E}
     (hf : ∀ z : 𝕜, R < ‖z‖ → HasSum (fun s => (z ^ s)⁻¹ • a s) (f z)) :
@@ -208,8 +215,8 @@ theorem hasAsymptoticExpansion_of_hasSum [NormedField 𝕜] [NormedAddCommGroup 
     rw [hbot]
     exact isBigO_bot _ _
 
-/-- A convergent power series at `c` within `s` is the Poincaré asymptotic expansion of its sum
-along `𝓝[s] c` in shifted powers (DLMF 2.1.8, 2.1.16). -/
+/-- A convergent power series at {lean}`c` within {lean}`s` is the Poincaré asymptotic expansion of
+its sum along $`\mathcal{N}[s] c` in shifted powers (DLMF 2.1.8, 2.1.16). -/
 theorem _root_.HasFPowerSeriesWithinAt.hasAsymptoticExpansion [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
     {p : FormalMultilinearSeries 𝕜 𝕜 E} {s : Set 𝕜} {c : 𝕜}
@@ -241,8 +248,8 @@ theorem _root_.HasFPowerSeriesWithinAt.hasAsymptoticExpansion [NontriviallyNorme
   refine hcomp.congr' (Eventually.of_forall fun z => ?_) EventuallyEq.rfl
   simp only [Function.comp_apply, add_sub_cancel]
 
-/-- A convergent power series at `c` is the Poincaré asymptotic expansion of its sum along `𝓝 c`
-(DLMF 2.1.8, 2.1.16). -/
+/-- A convergent power series at {lean}`c` is the Poincaré asymptotic expansion of its sum along
+{lean}`𝓝 c` (DLMF 2.1.8, 2.1.16). -/
 theorem _root_.HasFPowerSeriesAt.hasAsymptoticExpansion [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
     {p : FormalMultilinearSeries 𝕜 𝕜 E} {c : 𝕜} (hf : HasFPowerSeriesAt f p c) :
@@ -250,8 +257,8 @@ theorem _root_.HasFPowerSeriesAt.hasAsymptoticExpansion [NontriviallyNormedField
   simpa only [nhdsWithin_univ] using
     (hasFPowerSeriesWithinAt_univ.mpr hf).hasAsymptoticExpansion
 
-/-- A convergent power series at `0` is the Poincaré asymptotic expansion of its sum along `𝓝 0`
-in the scale `z ↦ z ^ n` (DLMF 2.1.8, 2.1.16). -/
+/-- A convergent power series at $`0` is the Poincaré asymptotic expansion of its sum along
+{lean}`𝓝 0` in the scale $`z \mapsto z^n` (DLMF 2.1.8, 2.1.16). -/
 theorem _root_.HasFPowerSeriesAt.hasAsymptoticExpansion_zero [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
     {p : FormalMultilinearSeries 𝕜 𝕜 E} (hf : HasFPowerSeriesAt f p 0) :
@@ -261,7 +268,8 @@ theorem _root_.HasFPowerSeriesAt.hasAsymptoticExpansion_zero [NontriviallyNormed
 
 /-! ### Checks and examples -/
 
-/-- The inverse-power sequence `x ↦ (x ^ n)⁻¹` is not an asymptotic scale along `𝓝[>] (0 : ℝ)`. -/
+/-- The inverse-power sequence $`x \mapsto (x^n)^{-1}` is not an asymptotic scale along
+$`\mathcal{N}[>] (0 : \mathbb{R})`. -/
 theorem not_isAsymptoticScale_inv_pow_nhdsGT_zero :
     ¬ IsAsymptoticScale (𝓝[>] (0 : ℝ)) (fun n x => (x ^ n)⁻¹) := by
   intro h

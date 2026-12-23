@@ -8,36 +8,42 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Generator.Basic
 public import TauCeti.Analysis.Complex.RealIdentity
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire analytic elements of C⋆-algebra actions
 
-For a point-norm continuous real action `α` on a possibly nonunital C⋆-algebra `A`, an element
-`a` is *entire analytic* when its orbit `t ↦ α_t a` is the restriction to the real line of an
-entire `A`-valued function. That function is unique, and `α.entireExtension a z` is its value
-`α_z a` at complex time `z`.
+For a point-norm continuous real action $`\alpha` on a possibly nonunital C⋆-algebra $`A`, an
+element $`a` is _entire analytic_ when its orbit $`t \mapsto \alpha_t a` is the restriction to the
+real line of an entire $`A`-valued function. That function is unique, and
+$`\operatorname{entireExtension}(\alpha, a, z)` is its value $`\alpha_z a` at complex time $`z`.
 
-The entire analytic elements form a nonunital star subalgebra, on which the complex-time
-extension is complex linear, multiplicative and satisfies `α_z (a⋆) = (α_{conj z} a)⋆`. It is
-invariant under the action and its complex-time extension: `α_w (α_z a) = α_{z + w} a`. The
-norm of `α_z a` depends only on the imaginary part of `z`, so the extension is bounded on
-every horizontal strip of bounded width. An eigenvector `α_t a = exp (c t) • a` is entire
-analytic, with `α_z a = exp (c z) • a`. Entire analytic elements lie in the domain of the
-generator `δ` of `α`, where `δ a` is the complex derivative of the extension at `0`, and the
-subalgebra is invariant under `δ`.
+The entire analytic elements form a nonunital star subalgebra, on which the complex-time extension
+is complex linear, multiplicative and satisfies
+$`\alpha_z (a^\star) = (\alpha_{\operatorname{conj} z} a)^\star`. It is invariant under the action
+and its complex-time extension: $`\alpha_w (\alpha_z a) = \alpha_{z + w} a`. The norm of
+$`\alpha_z a` depends only on the imaginary part of $`z`, so the extension is bounded on every
+horizontal strip of bounded width. An eigenvector $`\alpha_t a = \exp(c t) \cdot a` is entire
+analytic, with $`\alpha_z a = \exp(c z) \cdot a`. Entire analytic elements lie in the domain of the
+generator $`\delta` of $`\alpha`, where $`\delta a` is the complex derivative of the extension at
+$`0`, and the subalgebra is invariant under $`\delta`.
 
 A continuous linear functional invariant under the action is also invariant in complex time on
-entire analytic elements, `apply_entireExtension_of_apply_action`, so its correlations satisfy
-`φ (α_z(a) α_w(b)) = φ (a α_{w - z}(b))`. For an invariant positive functional `ω`, the
-imaginary-time correlation `ω (a⋆ α_{is}(a))` of an entire analytic `a` is nonnegative,
-`apply_star_mul_entireExtension_mul_I_nonneg_of_apply_action`.
+entire analytic elements,
+{forward (full := TauCeti.CStarAction.apply_entireExtension_of_apply_action)}`apply_entireExtension_of_apply_action`,
+so its correlations satisfy $`\varphi (\alpha_z(a) \alpha_w(b)) = \varphi (a \alpha_{w - z}(b))`.
+For an invariant positive functional $`\omega`, the imaginary-time correlation
+$`\omega(a^\star \alpha_{is}(a))` of an entire analytic $`a` is nonnegative,
+{forward (full := TauCeti.CStarAction.apply_star_mul_entireExtension_mul_I_nonneg_of_apply_action)}`apply_star_mul_entireExtension_mul_I_nonneg_of_apply_action`.
 
-These are the elements on which the analytic form `ω(a α_{iβ}(b)) = ω(b a)` of the KMS
-condition is stated.
+These are the elements on which the analytic form $`\omega(a \alpha_{i\beta}(b)) = \omega(b a)` of
+the KMS condition is stated.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*, second edition,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_, second edition,
 Section 2.5.3, for entire analytic elements of one-parameter groups of automorphisms.
 -/
 
@@ -51,14 +57,15 @@ namespace TauCeti.CStarAction
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- An element is entire analytic for a real action when its orbit `t ↦ α_t a` is the
-restriction to the real line of an entire `A`-valued function. -/
+/-- An element is entire analytic for a real action when its orbit $`t \mapsto \alpha_t a` is the
+restriction to the real line of an entire {lean}`A`-valued function. -/
 def IsEntireAnalytic (α : CStarAction (Multiplicative ℝ) A) (a : A) : Prop :=
   ∃ F : ℂ → A, Differentiable ℂ F ∧ ∀ t : ℝ, F t = α (Multiplicative.ofAdd t) a
 
 open scoped Classical in
-/-- The complex-time action `z ↦ α_z a` on an entire analytic element `a`: the unique entire
-continuation of its orbit. It is identically zero when `a` is not entire analytic. -/
+/-- The complex-time action $`z \mapsto \alpha_z a` on an entire analytic element {lean}`a`: the
+unique entire continuation of its orbit. It is identically zero when {lean}`a` is not entire
+analytic. -/
 def entireExtension (α : CStarAction (Multiplicative ℝ) A) (a : A) : ℂ → A :=
   if h : α.IsEntireAnalytic a then h.choose else 0
 
@@ -96,15 +103,15 @@ theorem entireExtension_apply_zero (h : α.IsEntireAnalytic a) : α.entireExtens
 
 end IsEntireAnalytic
 
-/-- The correlation function `z ↦ φ (a α_z(b))` is entire. -/
+/-- The correlation function $`z \mapsto \varphi (a \alpha_z(b))` is entire. -/
 theorem differentiable_apply_mul_entireExtension (α : CStarAction (Multiplicative ℝ) A)
     (φ : A →L[ℂ] ℂ) (a b : A) :
     Differentiable ℂ fun z => φ (a * α.entireExtension b z) :=
   φ.differentiable.comp
     ((ContinuousLinearMap.mul ℂ A a).differentiable.comp (differentiable_entireExtension α b))
 
-/-- **Uniqueness of continuation.** Any entire extension of the orbit of `a` is the
-complex-time extension of `a`. -/
+/-- *Uniqueness of continuation.* Any entire extension of the orbit of {lean}`a` is the
+complex-time extension of {lean}`a`. -/
 theorem entireExtension_eq_of_differentiable {F : ℂ → A} (hF : Differentiable ℂ F)
     (hFt : ∀ t : ℝ, F t = α (Multiplicative.ofAdd t) a) : α.entireExtension a = F := by
   have h : α.IsEntireAnalytic a := ⟨F, hF, hFt⟩
@@ -117,14 +124,14 @@ theorem isEntireAnalytic_iff (α : CStarAction (Multiplicative ℝ) A) (a : A) :
     α.IsEntireAnalytic a ↔ ∀ t : ℝ, α.entireExtension a t = α (Multiplicative.ofAdd t) a :=
   ⟨fun h => h.entireExtension_ofReal, fun h => ⟨_, differentiable_entireExtension α a, h⟩⟩
 
-/-- An eigenvector of the action, `α_t a = exp (c t) • a`, is entire analytic. -/
+/-- An eigenvector of the action, $`\alpha_t a = \exp(c t) \cdot a`, is entire analytic. -/
 theorem isEntireAnalytic_of_apply_eq_exp_smul {c : ℂ}
     (h : ∀ t : ℝ, α (Multiplicative.ofAdd t) a = Complex.exp (c * t) • a) :
     α.IsEntireAnalytic a :=
   ⟨fun z => Complex.exp (c * z) • a, by fun_prop, fun t => (h t).symm⟩
 
-/-- The complex-time extension of an eigenvector `α_t a = exp (c t) • a` is
-`α_z a = exp (c z) • a`. -/
+/-- The complex-time extension of an eigenvector $`\alpha_t a = \exp(c t) \cdot a` is
+$`\alpha_z a = \exp(c z) \cdot a`. -/
 theorem entireExtension_eq_exp_smul {c : ℂ}
     (h : ∀ t : ℝ, α (Multiplicative.ofAdd t) a = Complex.exp (c * t) • a) (z : ℂ) :
     α.entireExtension a z = Complex.exp (c * z) • a :=
@@ -141,7 +148,7 @@ theorem isEntireAnalytic_zero : α.IsEntireAnalytic 0 :=
 theorem entireExtension_zero : α.entireExtension 0 = 0 :=
   entireExtension_eq_of_differentiable (differentiable_const 0) fun t => by simp
 
-/-- **Time shift.** Translating complex time by a real time `t` is the action of `t`. -/
+/-- *Time shift.* Translating complex time by a real time {lean}`t` is the action of {lean}`t`. -/
 theorem entireExtension_add_ofReal (α : CStarAction (Multiplicative ℝ) A) (a : A) (z : ℂ)
     (t : ℝ) :
     α.entireExtension a (z + t) = α (Multiplicative.ofAdd t) (α.entireExtension a z) := by
@@ -162,7 +169,7 @@ theorem isEntireAnalytic_entireExtension (α : CStarAction (Multiplicative ℝ) 
     (differentiable_entireExtension α a).comp (differentiable_const z |>.add differentiable_id),
     entireExtension_add_ofReal α a z⟩
 
-/-- **Group law in complex time.** `α_w (α_z a) = α_{z + w} a`. -/
+/-- *Group law in complex time.* $`\alpha_w (\alpha_z a) = \alpha_{z + w} a`. -/
 @[simp]
 theorem entireExtension_entireExtension (α : CStarAction (Multiplicative ℝ) A) (a : A)
     (z w : ℂ) :
@@ -198,13 +205,13 @@ theorem entireExtension_action (α : CStarAction (Multiplicative ℝ) A) (a : A)
       rwa [isEntireAnalytic_apply_iff]
     simp [entireExtension_of_not_isEntireAnalytic h, entireExtension_of_not_isEntireAnalytic h']
 
-/-- The norm of `α_z a` depends only on the imaginary part of `z`. -/
+/-- The norm of $`\alpha_z a` depends only on the imaginary part of {lean}`z`. -/
 theorem norm_entireExtension (α : CStarAction (Multiplicative ℝ) A) (a : A) (z : ℂ) :
     ‖α.entireExtension a z‖ = ‖α.entireExtension a (z.im * Complex.I)‖ := by
   conv_lhs => rw [← Complex.re_add_im z, add_comm, entireExtension_add_ofReal α a]
   exact StarAlgEquiv.norm_map _ _
 
-/-- **Strip bound.** The complex-time extension is bounded on every horizontal strip whose
+/-- *Strip bound.* The complex-time extension is bounded on every horizontal strip whose
 imaginary parts form a bounded set. -/
 theorem isBounded_image_entireExtension_im_preimage (α : CStarAction (Multiplicative ℝ) A)
     (a : A) {s : Set ℝ}
@@ -302,7 +309,7 @@ theorem mul (ha : α.IsEntireAnalytic a) (hb : α.IsEntireAnalytic b) :
   ⟨_, differentiable_entireExtension_mul α a b,
     fun t => by simp [ha.entireExtension_ofReal, hb.entireExtension_ofReal]⟩
 
-/-- The complex-time extension is multiplicative: `α_z (a b) = α_z a α_z b`. -/
+/-- The complex-time extension is multiplicative: $`\alpha_z (a b) = \alpha_z a \, \alpha_z b`. -/
 @[simp]
 theorem entireExtension_mul (ha : α.IsEntireAnalytic a) (hb : α.IsEntireAnalytic b) (z : ℂ) :
     α.entireExtension (a * b) z = α.entireExtension a z * α.entireExtension b z :=
@@ -311,7 +318,7 @@ theorem entireExtension_mul (ha : α.IsEntireAnalytic a) (hb : α.IsEntireAnalyt
 
 end IsEntireAnalytic
 
-/-- The function `z ↦ (α_{conj z} a)⋆` is entire. -/
+/-- The function $`z \mapsto (\alpha_{\operatorname{conj} z} a)^\star` is entire. -/
 private theorem differentiable_star_entireExtension_conj (α : CStarAction (Multiplicative ℝ) A)
     (a : A) :
     Differentiable ℂ fun z => star (α.entireExtension a (conj z)) := fun z => by
@@ -327,7 +334,7 @@ theorem star (ha : α.IsEntireAnalytic a) : α.IsEntireAnalytic (star a) :=
 
 end IsEntireAnalytic
 
-/-- **Star relation.** `α_z (a⋆) = (α_{conj z} a)⋆`. -/
+/-- *Star relation.* $`\alpha_z (a^\star) = (\alpha_{\operatorname{conj} z} a)^\star`. -/
 @[simp]
 theorem entireExtension_star (α : CStarAction (Multiplicative ℝ) A) (a : A) (z : ℂ) :
     α.entireExtension (Star.star a) z = Star.star (α.entireExtension a (conj z)) := by
@@ -394,7 +401,7 @@ theorem generator (h : α.IsEntireAnalytic a) :
 end IsEntireAnalytic
 
 /-- The generator at a complex-time translate is the complex derivative of the extension there:
-`δ(α_z(a)) = (d/dz) α_z(a)`. -/
+$`\delta(\alpha_z(a)) = (d/dz) \alpha_z(a)`. -/
 theorem generator_entireExtension (α : CStarAction (Multiplicative ℝ) A) (a : A) (z : ℂ) :
     α.generator ⟨α.entireExtension a z,
       (isEntireAnalytic_entireExtension α a z).mem_generator_domain⟩ =
@@ -409,18 +416,19 @@ theorem entireAnalytic_le_generatorDomain (α : CStarAction (Multiplicative ℝ)
 
 /-! ### Invariant functionals -/
 
-/-- **Invariant functionals are invariant in complex time.** If a continuous linear functional
-`φ` satisfies `φ (α_t a) = φ a` for all real `t`, then `φ (α_z b) = φ b` for every entire
-analytic `b` and every complex time `z`. -/
+/-- *Invariant functionals are invariant in complex time.* If a continuous linear functional
+{lean}`φ` satisfies $`\varphi(\alpha_t a) = \varphi(a)` for all real $`t`, then
+$`\varphi(\alpha_z b) = \varphi(b)` for every entire analytic {lean}`b` and every complex time
+{lean}`z`. -/
 theorem apply_entireExtension_of_apply_action {φ : A →L[ℂ] ℂ}
     (hφ : ∀ t a, φ (α t a) = φ a) (hb : α.IsEntireAnalytic b) (z : ℂ) :
     φ (α.entireExtension b z) = φ b :=
   congrFun ((φ.differentiable.comp (differentiable_entireExtension α b)).eq_of_ofReal_eq
     (differentiable_const (φ b)) fun t => by simp [hb.entireExtension_ofReal, hφ]) z
 
-/-- For an invariant continuous linear functional `φ`, an entire analytic `a` and an arbitrary `b`,
-`φ (α_z(a) α_w(b)) = φ (a α_{w - z}(b))`. For a `b` which is not entire analytic both sides
-vanish. -/
+/-- For an invariant continuous linear functional {lean}`φ`, an entire analytic {lean}`a` and an
+arbitrary {lean}`b`, $`\varphi (\alpha_z(a) \alpha_w(b)) = \varphi (a \alpha_{w - z}(b))`. For a
+{lean}`b` which is not entire analytic both sides vanish. -/
 theorem apply_entireExtension_mul_entireExtension_of_apply_action {φ : A →L[ℂ] ℂ}
     (hφ : ∀ t a, φ (α t a) = φ a) (ha : α.IsEntireAnalytic a) (b : A) (z w : ℂ) :
     φ (α.entireExtension a z * α.entireExtension b w) =
@@ -429,9 +437,9 @@ theorem apply_entireExtension_mul_entireExtension_of_apply_action {φ : A →L[�
   rw [← apply_entireExtension_of_apply_action hφ (ha.mul hb') z, ha.entireExtension_mul hb',
     entireExtension_entireExtension, sub_add_cancel]
 
-/-- For an invariant continuous linear functional `φ`,
-`φ ((α_z(a))⋆ α_w(a)) = φ (a⋆ α_{w - conj z}(a))`. For an `a` which is not entire analytic both
-sides vanish. -/
+/-- For an invariant continuous linear functional {lean}`φ`,
+$`\varphi((\alpha_z(a))^\star \alpha_w(a)) = \varphi(a^\star \alpha_{w - \operatorname{conj} z}(a))`.
+For an {lean}`a` which is not entire analytic both sides vanish. -/
 theorem apply_star_entireExtension_mul_entireExtension_of_apply_action {φ : A →L[ℂ] ℂ}
     (hφ : ∀ t a, φ (α t a) = φ a) (a : A) (z w : ℂ) :
     φ (star (α.entireExtension a z) * α.entireExtension a w) =
@@ -442,8 +450,9 @@ theorem apply_star_entireExtension_mul_entireExtension_of_apply_action {φ : A �
     rwa [entireExtension_star, Complex.conj_conj] at h
   · simp [entireExtension_of_not_isEntireAnalytic ha]
 
-/-- For an invariant continuous linear functional `φ`, imaginary-time correlations add:
-`φ ((α_{is}(a))⋆ α_{it}(a)) = φ (a⋆ α_{i(s + t)}(a))` for real `s, t`. -/
+/-- For an invariant continuous linear functional {lean}`φ`, imaginary-time correlations add:
+$`\varphi((\alpha_{is}(a))^\star \alpha_{it}(a)) = \varphi(a^\star \alpha_{i(s + t)}(a))` for real
+$`s, t`. -/
 theorem apply_star_entireExtension_mul_I_mul_entireExtension_mul_I_of_apply_action
     {φ : A →L[ℂ] ℂ} (hφ : ∀ t a, φ (α t a) = φ a) (a : A) (s t : ℝ) :
     φ (star (α.entireExtension a (s * Complex.I)) * α.entireExtension a (t * Complex.I)) =
@@ -460,9 +469,9 @@ open scoped ComplexOrder
 
 variable [PartialOrder A] [StarOrderedRing A] {ω : A →P[ℂ] ℂ}
 
-/-- For an invariant positive functional `ω` and an arbitrary `a`, the imaginary-time
-correlation `ω (a⋆ α_{is}(a))` is nonnegative for every real `s`. For an `a` which is not entire
-analytic the correlation is `0`. -/
+/-- For an invariant positive functional {lean}`ω` and an arbitrary {lean}`a`, the imaginary-time
+correlation $`\omega(a^\star \alpha_{is}(a))` is nonnegative for every real {lean}`s`. For an
+{lean}`a` which is not entire analytic the correlation is $`0`. -/
 theorem apply_star_mul_entireExtension_mul_I_nonneg_of_apply_action
     (hω : ∀ t a, ω (α t a) = ω a) (a : A) (s : ℝ) :
     0 ≤ ω (star a * α.entireExtension a (s * I)) := by

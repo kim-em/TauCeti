@@ -9,62 +9,75 @@ public import TauCeti.Analysis.BoundedVariation.Perimeter
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.BoundedVariation.MinkowskiContent
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perimeter of balls, annuli and separated balls
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E` of
-dimension `n`, and write `ω = μ (ball 0 1)`. A ball of radius `r > 0` has perimeter
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E` of
+dimension $`n`, and write $`\omega = \mu(\operatorname{ball}(0, 1))`. A ball of radius $`r > 0` has
+perimeter
 
-`P(ball c r) = n ω r^(n-1) = (n / r) μ (ball c r)`
+$`P(\operatorname{ball}(c, r)) = n(\omega, r)^{n-1} = (n / r)(\mu, \operatorname{ball}(c, r))`
 
-in the whole space (`TauCeti.perimeter_ball`, `TauCeti.perimeter_ball_eq_ofReal_div_mul`). For
-`μ` the volume of `EuclideanSpace ℝ (Fin n)` this is the classical surface area `n ω_n r^(n-1)`
-of the sphere of radius `r`, where `ω_n` is the volume of the unit ball. The perimeter only sees a
-set up to null sets, so the closed ball has the same perimeter (`TauCeti.perimeter_closedBall`).
-In dimension `n ≥ 1` balls satisfy `P(ball c r)^n = n^n ω μ (ball c r)^(n-1)`
-(`TauCeti.perimeter_ball_pow`): they attain equality in the isoperimetric inequality
-`P(E)^n ≥ n^n ω μ E^(n-1)`, whose constant is fixed by this identity.
+in the whole space ({forward}`TauCeti.perimeter_ball`,
+{forward}`TauCeti.perimeter_ball_eq_ofReal_div_mul`). For $`\mu` the volume of
+{forward_lean}`EuclideanSpace ℝ (Fin n)` this is the classical surface area $`n \omega_n r^{n-1}` of
+the sphere of radius $`r`, where $`\omega_n` is the volume of the unit ball. The perimeter only sees
+a set up to null sets, so the closed ball has the same perimeter
+({forward}`TauCeti.perimeter_closedBall`). In dimension $`n \ge 1` balls satisfy
+$`P(\operatorname{ball}(c, r))^n = n^n \omega \mu(\operatorname{ball}(c, r))^{n-1}`
+({forward}`TauCeti.perimeter_ball_pow`): they attain equality in the isoperimetric inequality
+$`P(E)^n \ge n^n \omega \mu E^{n-1}`, whose constant is fixed by this identity.
 
 Sets assembled from balls test the inequality and its equality case. Perimeter adds up over sets
-with disjoint closures (`TauCeti.perimeter_union_of_disjoint_closure`), so for `0 < r < R` the open
-annulus `ball c R \ closedBall c r`, whose complement is `closedBall c r ∪ (ball c R)ᶜ`, has
-perimeter `n (R^(n-1) + r^(n-1)) ω` (`TauCeti.perimeter_ball_sdiff_closedBall_of_pos`), and two
-balls of radii `r₁, r₂ > 0` with centres more than `r₁ + r₂` apart have a union of perimeter
-`n (r₁^(n-1) + r₂^(n-1)) ω` (`TauCeti.perimeter_ball_union_ball`). Both satisfy the isoperimetric
-inequality strictly. The punctured ball `ball c r \ {c}` agrees with `ball c r` up to a null set,
-so it attains equality (`TauCeti.perimeter_ball_sdiff_singleton_pow`), although it is not a ball
-(`TauCeti.ball_sdiff_singleton_ne_ball`): equality only determines a set up to null sets.
+with disjoint closures ({name}`TauCeti.perimeter_union_of_disjoint_closure`), so for $`0 < r < R`
+the open annulus $`\operatorname{ball}(c, R) \setminus \operatorname{closedBall}(c, r)`, whose
+complement is $`\operatorname{closedBall}(c, r) \cup \operatorname{ball}(c, R)^c`, has perimeter
+$`n (R^{n-1} + r^{n-1}) \omega` ({forward}`TauCeti.perimeter_ball_sdiff_closedBall_of_pos`), and two
+balls of radii $`r_1, r_2 > 0` with centres more than $`r_1 + r_2` apart have a union of perimeter
+$`n (r_1^{n-1} + r_2^{n-1}) \omega` ({forward}`TauCeti.perimeter_ball_union_ball`). Both satisfy the
+isoperimetric inequality strictly. The punctured ball $`\operatorname{ball}(c, r) \setminus \{c\}`
+agrees with $`\operatorname{ball}(c, r)` up to a null set, so it attains equality
+({forward}`TauCeti.perimeter_ball_sdiff_singleton_pow`), although it is not a ball
+({name (scope := "TauCeti.Analysis.Normed.Module.Convex")}`TauCeti.ball_sdiff_singleton_ne_ball`):
+equality only determines a set up to null sets.
 
 The perimeter is computed from its definition by duality. The test vector field
-`x ↦ θ x • (x - c) / (r + δ)`, for a smooth bump `θ` equal to one on the ball and supported in
-the ball of radius `r + δ`, has norm at most one and constant divergence `n / (r + δ)` on the
-ball, which gives the lower bound as `δ → 0`. For the upper bound, the perimeter of the closed
-ball is at most its lower outer Minkowski content
-(`TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`). The `ε`-neighbourhood of the
-closed ball is the open ball of radius `r + ε`, so this content is the derivative `n r^(n-1) ω`
-of `r ↦ r^n ω`.
+$`x \mapsto \theta x \cdot (x - c) / (r + \delta)`, for a smooth bump $`\theta` equal to one on the
+ball and supported in the ball of radius $`r + \delta`, has norm at most one and constant divergence
+$`n / (r + \delta)` on the ball, which gives the lower bound as $`\delta \to 0`. For the upper
+bound, the perimeter of the closed ball is at most its lower outer Minkowski content
+({name}`TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`). The
+$`\varepsilon`-neighbourhood of the closed ball is the open ball of radius $`r + \varepsilon`, so
+this content is the derivative $`n r^{n-1} \omega` of $`r \mapsto r^n \omega`.
 
 ## Main results
 
-* `TauCeti.perimeter_ball`: `P(ball c r) = n r^(n-1) μ (ball 0 1)` for `r > 0`.
-* `TauCeti.perimeter_ball_eq_ofReal_div_mul`: `P(ball c r) = (n / r) μ (ball c r)`.
-* `TauCeti.perimeter_closedBall`: the same formula for closed balls.
-* `TauCeti.forall_isCompact_exists_totalVariationOn_indicator_ball_ne_top`: the indicator of a
-  ball has locally finite total variation, a hypothesis of the Gauss–Green and De Giorgi theorems.
-* `TauCeti.perimeter_ball_pow`: `P(ball c r)^n = n^n μ (ball 0 1) μ (ball c r)^(n-1)`.
-* `TauCeti.perimeter_ball_sdiff_closedBall`, `TauCeti.perimeter_ball_sdiff_closedBall_of_pos`: the
-  perimeter of an annulus.
-* `TauCeti.finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_sdiff_closedBall_pow`:
+* {forward}`TauCeti.perimeter_ball`:
+  $`P(\operatorname{ball}(c, r)) = n r^{n-1} \mu(\operatorname{ball}(0, 1))` for $`r > 0`.
+* {forward}`TauCeti.perimeter_ball_eq_ofReal_div_mul`:
+  $`P(\operatorname{ball}(c, r)) = (n / r)(\mu, \operatorname{ball}(c, r))`.
+* {forward}`TauCeti.perimeter_closedBall`: the same formula for closed balls.
+* {forward}`TauCeti.forall_isCompact_exists_totalVariationOn_indicator_ball_ne_top`: the indicator
+  of a ball has locally finite total variation, a hypothesis of the Gauss–Green and De Giorgi
+  theorems.
+* {forward}`TauCeti.perimeter_ball_pow`:
+  $`P(\operatorname{ball}(c, r))^n = n^n \mu(\operatorname{ball}(0, 1)) \mu(\operatorname{ball}(c, r))^{n-1}`.
+* {forward}`TauCeti.perimeter_ball_sdiff_closedBall`,
+  {forward}`TauCeti.perimeter_ball_sdiff_closedBall_of_pos`: the perimeter of an annulus.
+* {forward}`TauCeti.finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_sdiff_closedBall_pow`:
   annuli satisfy the isoperimetric inequality strictly.
-* `TauCeti.perimeter_ball_union_ball` and
-  `TauCeti.finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_union_ball_pow`: the
-  perimeter of two separated balls, and the strict isoperimetric inequality for them.
-* `TauCeti.perimeter_ball_sdiff_singleton_pow`: punctured balls attain equality.
+* {forward}`TauCeti.perimeter_ball_union_ball` and
+  {forward}`TauCeti.finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_union_ball_pow`:
+  the perimeter of two separated balls, and the strict isoperimetric inequality for them.
+* {forward}`TauCeti.perimeter_ball_sdiff_singleton_pow`: punctured balls attain equality.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 12.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 12.
 -/
 
 public section
@@ -80,8 +93,9 @@ variable {E : Type*} [NormedAddCommGroup E] {c : E} {r : ℝ}
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure E}
 
-/-- **Lower bound for the perimeter of a ball.** For `r > 0` and `δ > 0`, in dimension `n` the
-ball of radius `r` has perimeter at least `(n / (r + δ)) * μ.real (ball c r)`. -/
+/-- *Lower bound for the perimeter of a ball.* For $`r > 0` and $`\delta > 0`, in dimension $`n` the
+ball of radius {lean}`r` has perimeter at least
+$`(n / (r + \delta)) \cdot \mu(\operatorname{ball}(c, r))`. -/
 private theorem ofReal_le_perimeter_ball (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ) :
     ENNReal.ofReal (finrank ℝ E / (r + δ) * μ.real (ball c r)) ≤ perimeter μ ⊤ (ball c r) := by
   -- The test field is `x ↦ θ x • (x - c) / (r + δ)`, where the bump `θ` is one on the ball of
@@ -128,8 +142,8 @@ private theorem ofReal_le_perimeter_ball (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ) 
 
 variable [μ.IsAddHaarMeasure]
 
-/-- **Upper bound for the perimeter of a ball.** For `r > 0`, in dimension `n` the ball of
-radius `r` has perimeter at most `n * r ^ (n - 1) * μ.real (ball 0 1)`. -/
+/-- *Upper bound for the perimeter of a ball.* For $`r > 0`, in dimension $`n` the ball of
+radius {lean}`r` has perimeter at most $`n \cdot r^{n - 1} \cdot \mu(\operatorname{ball}(0, 1))`. -/
 private theorem perimeter_ball_le (hr : 0 < r) :
     perimeter μ ⊤ (ball c r) ≤ ENNReal.ofReal
       (finrank ℝ E * r ^ (finrank ℝ E - 1) * μ.real (ball 0 1)) := by
@@ -165,8 +179,9 @@ private theorem perimeter_ball_le (hr : 0 < r) :
     _ = ENNReal.ofReal (n * r ^ (n - 1) * ω) := by
         rw [liminf_congr hshell, hslope.liminf_eq]
 
-/-- For `r > 0`, in dimension `n` the ball of radius `r` has perimeter
-`n * r ^ (n - 1) * μ.real (ball 0 1)`, as a real number cast to `ℝ≥0∞`. -/
+/-- For $`r > 0`, in dimension $`n` the ball of radius {lean}`r` has perimeter
+$`n \cdot r^{n - 1} \cdot \mu(\operatorname{ball}(0, 1))`, as a real number cast to
+$`\mathbb{R}\ge0\infty`. -/
 private theorem perimeter_ball_eq_ofReal (hr : 0 < r) :
     perimeter μ ⊤ (ball c r) =
       ENNReal.ofReal (finrank ℝ E * r ^ (finrank ℝ E - 1) * μ.real (ball 0 1)) := by
@@ -179,10 +194,10 @@ private theorem perimeter_ball_eq_ofReal (hr : 0 < r) :
     simpa using this.tendsto
   · filter_upwards [self_mem_nhdsWithin] with δ hδ using ofReal_le_perimeter_ball hr hδ
 
-/-- **The perimeter of a ball.** Against an additive Haar measure `μ` on a space of dimension `n`,
-a ball of radius `r > 0` has perimeter `n r^(n-1) μ (ball 0 1)` in the whole space. For the volume
-of `EuclideanSpace ℝ (Fin n)` this is the surface area `n ω_n r^(n-1)` of the sphere of
-radius `r`. -/
+/-- *The perimeter of a ball.* Against an additive Haar measure {lean}`μ` on a space of dimension
+$`n`, a ball of radius $`r > 0` has perimeter $`n r^{n-1} \mu(\operatorname{ball}(0, 1))` in the
+whole space. For the volume of {forward_lean}`EuclideanSpace ℝ (Fin n)` this is the surface area
+$`n \omega_n r^{n-1}` of the sphere of radius {lean}`r`. -/
 theorem perimeter_ball (hr : 0 < r) :
     perimeter μ ⊤ (ball c r) =
       finrank ℝ E * ENNReal.ofReal (r ^ (finrank ℝ E - 1)) * μ (ball 0 1) := by
@@ -190,9 +205,9 @@ theorem perimeter_ball (hr : 0 < r) :
     ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_natCast,
     ofReal_measureReal measure_ball_lt_top.ne]
 
-/-- **The perimeter of a ball, normalized by its volume.** A ball of radius `r` has perimeter
-`(n / r) μ (ball c r)`, where `n` is the dimension. For `r ≤ 0` the ball is empty and both sides
-are `0`. -/
+/-- *The perimeter of a ball, normalized by its volume.* A ball of radius {lean}`r` has perimeter
+$`(n / r)(\mu, \operatorname{ball}(c, r))`, where $`n` is the dimension. For $`r \le 0` the ball is
+empty and both sides are $`0`. -/
 theorem perimeter_ball_eq_ofReal_div_mul :
     perimeter μ ⊤ (ball c r) = ENNReal.ofReal (finrank ℝ E / r) * μ (ball c r) := by
   by_cases hr : 0 < r
@@ -210,17 +225,19 @@ theorem forall_isCompact_exists_totalVariationOn_indicator_ball_ne_top :
   rw [← perimeter_def, perimeter_ball_eq_ofReal_div_mul]
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_ball_lt_top.ne
 
-/-- **The perimeter of a closed ball.** A closed ball of radius `r > 0` has the same perimeter
-`n r^(n-1) μ (ball 0 1)` as the open ball, since they differ by a null set. -/
+/-- *The perimeter of a closed ball.* A closed ball of radius $`r > 0` has the same perimeter
+$`n r^{n-1} \mu(\operatorname{ball}(0, 1))` as the open ball, since they differ by a null set. -/
 theorem perimeter_closedBall (hr : 0 < r) :
     perimeter μ ⊤ (closedBall c r) =
       finrank ℝ E * ENNReal.ofReal (r ^ (finrank ℝ E - 1)) * μ (ball 0 1) := by
   rw [perimeter_congr_ae (ae_restrict_of_ae (μ.addHaar_closedBall_ae_eq_ball_of_ne_zero c r
     hr.ne')), perimeter_ball hr]
 
-/-- **Balls are isoperimetric equality cases.** In dimension `n ≥ 1`, a ball of radius `r > 0`
-satisfies `P(ball c r)^n = n^n μ (ball 0 1) μ (ball c r)^(n-1)`, equality in the isoperimetric
-inequality `P(E)^n ≥ n^n μ (ball 0 1) μ E^(n-1)`. -/
+/-- *Balls are isoperimetric equality cases.* In dimension $`n \ge 1`, a ball of radius $`r > 0`
+satisfies
+$`P(\operatorname{ball}(c, r))^n = n^n \mu(\operatorname{ball}(0, 1)) \mu(\operatorname{ball}(c, r))^{n-1}`,
+equality in the isoperimetric inequality
+$`P(E)^n \ge n^n \mu(\operatorname{ball}(0, 1)) \mu(E)^{n-1}`. -/
 theorem perimeter_ball_pow (hn : finrank ℝ E ≠ 0) (hr : 0 < r) :
     perimeter μ ⊤ (ball c r) ^ finrank ℝ E =
       finrank ℝ E ^ finrank ℝ E * μ (ball 0 1) * μ (ball c r) ^ (finrank ℝ E - 1) := by
@@ -235,8 +252,9 @@ theorem perimeter_ball_pow (hn : finrank ℝ E ≠ 0) (hr : 0 < r) :
 /-! ### Annuli, separated balls and punctured balls -/
 
 omit [BorelSpace E] in
-/-- A set whose perimeter and measure are `n a μ (ball 0 1)` and `v μ (ball 0 1)`, with
-`v^(n-1) < a^n`, satisfies the isoperimetric inequality strictly. Here `n ≥ 1` is the dimension. -/
+/-- A set whose perimeter and measure are $`n(a, \mu, \operatorname{ball}(0, 1))` and
+$`v(\mu, \operatorname{ball}(0, 1))`, with $`v^{n-1} < a^n`, satisfies the isoperimetric inequality
+strictly. Here $`n \ge 1` is the dimension. -/
 private theorem finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_pow_of_lt
     (hn : finrank ℝ E ≠ 0) {A : Set E} {a v : ℝ} (ha : 0 ≤ a) (hv : 0 ≤ v)
     (hP : perimeter μ ⊤ A = finrank ℝ E * ENNReal.ofReal a * μ (ball 0 1))
@@ -261,9 +279,9 @@ private theorem finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_pow_of
         rw [hP, mul_pow, mul_pow, ENNReal.ofReal_pow ha]
         ring
 
-/-- **The perimeter of an annulus.** For `r < R`, the open annulus `ball c R \ closedBall c r` has
-the perimeter of the outer ball plus that of the inner closed ball: its complement is the union of
-`closedBall c r` and `(ball c R)ᶜ`, which are closed and disjoint. -/
+/-- *The perimeter of an annulus.* For $`r < R`, the open annulus {lean}`ball c R \ closedBall c r`
+has the perimeter of the outer ball plus that of the inner closed ball: its complement is the union
+of {lean}`closedBall c r` and {lean}`(ball c R)ᶜ`, which are closed and disjoint. -/
 theorem perimeter_ball_sdiff_closedBall {R : ℝ} (h : r < R) :
     perimeter μ ⊤ (ball c R \ closedBall c r) =
       perimeter μ ⊤ (ball c R) + perimeter μ ⊤ (closedBall c r) := by
@@ -273,8 +291,9 @@ theorem perimeter_ball_sdiff_closedBall {R : ℝ} (h : r < R) :
   rw [isClosed_closedBall.closure_eq, isOpen_ball.isClosed_compl.closure_eq]
   exact disjoint_compl_right_iff_subset.2 (closedBall_subset_ball h)
 
-/-- **The perimeter of an annulus, explicitly.** For `0 < r < R`, in dimension `n` the open annulus
-`ball c R \ closedBall c r` has perimeter `n (R^(n-1) + r^(n-1)) μ (ball 0 1)`. -/
+/-- *The perimeter of an annulus, explicitly.* For $`0 < r < R`, in dimension $`n` the open annulus
+{lean}`ball c R \ closedBall c r` has perimeter
+$`n(R^{n-1} + r^{n-1}, \mu, \operatorname{ball}(0, 1))`. -/
 theorem perimeter_ball_sdiff_closedBall_of_pos {R : ℝ} (hr : 0 < r) (h : r < R) :
     perimeter μ ⊤ (ball c R \ closedBall c r) = finrank ℝ E *
       ENNReal.ofReal (R ^ (finrank ℝ E - 1) + r ^ (finrank ℝ E - 1)) * μ (ball 0 1) := by
@@ -282,8 +301,9 @@ theorem perimeter_ball_sdiff_closedBall_of_pos {R : ℝ} (hr : 0 < r) (h : r < R
     ENNReal.ofReal_add (pow_pos (hr.trans h) _).le (pow_pos hr _).le]
   ring
 
-/-- **Annuli are strict isoperimetric examples.** In dimension `n ≥ 1`, for `0 < r < R` the open
-annulus `A = ball c R \ closedBall c r` satisfies `n^n μ (ball 0 1) μ A^(n-1) < P(A)^n`. -/
+/-- *Annuli are strict isoperimetric examples.* In dimension $`n \ge 1`, for $`0 < r < R` the open
+annulus $`A = \operatorname{ball}(c, R) \setminus \operatorname{closedBall}(c, r)` satisfies
+$`n^n \mu(\operatorname{ball}(0, 1)) \mu(A)^{n-1} < P(A)^n`. -/
 theorem finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_sdiff_closedBall_pow
     (hn : finrank ℝ E ≠ 0) {R : ℝ} (hr : 0 < r) (h : r < R) :
     (finrank ℝ E : ℝ≥0∞) ^ finrank ℝ E * μ (ball 0 1) *
@@ -306,9 +326,9 @@ theorem finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_sdiff_clo
           pow_lt_pow_left₀ (lt_add_of_pos_right _ (pow_pos hr k)) (pow_pos (hr.trans h) k).le
             k.succ_ne_zero
 
-/-- **The perimeter of two separated balls.** Balls of radii `r₁, r₂ > 0` whose centres are at
-distance more than `r₁ + r₂` have disjoint closures, so in dimension `n` their union
-has perimeter `n (r₁^(n-1) + r₂^(n-1)) μ (ball 0 1)`. -/
+/-- *The perimeter of two separated balls.* Balls of radii $`r_1, r_2 > 0` whose centres are at
+distance more than $`r_1 + r_2` have disjoint closures, so in dimension $`n` their union
+has perimeter $`n(r_1^{n-1} + r_2^{n-1}, \mu, \operatorname{ball}(0, 1))`. -/
 theorem perimeter_ball_union_ball {c₁ c₂ : E} {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     (h : r₁ + r₂ < dist c₁ c₂) :
     perimeter μ ⊤ (ball c₁ r₁ ∪ ball c₂ r₂) = finrank ℝ E *
@@ -319,9 +339,9 @@ theorem perimeter_ball_union_ball {c₁ c₂ : E} {r₁ r₂ : ℝ} (hr₁ : 0 <
     perimeter_ball hr₁, perimeter_ball hr₂, ENNReal.ofReal_add (by positivity) (by positivity)]
   ring
 
-/-- **Two separated balls are a strict isoperimetric example.** In dimension `n ≥ 1`, balls of radii
-`r₁, r₂ > 0` whose centres are at distance more than `r₁ + r₂` have a union `B` with
-`n^n μ (ball 0 1) μ B^(n-1) < P(B)^n`. -/
+/-- *Two separated balls are a strict isoperimetric example.* In dimension $`n \ge 1`, balls of
+radii $`r_1, r_2 > 0` whose centres are at distance more than $`r_1 + r_2` have a union $`B` with
+$`n^n \mu(\operatorname{ball}(0, 1)) \mu(B)^{n-1} < P(B)^n`. -/
 theorem finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_union_ball_pow
     (hn : finrank ℝ E ≠ 0) {c₁ c₂ : E} {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     (h : r₁ + r₂ < dist c₁ c₂) :
@@ -351,12 +371,13 @@ theorem finrank_pow_mul_measure_ball_mul_measure_pow_lt_perimeter_ball_union_bal
           mul_lt_mul_of_pos_right h₂ (by positivity)
       _ = (r₁ ^ k + r₂ ^ k) ^ (k + 1) := (pow_succ' _ _).symm
 
-/-- **The punctured ball is an isoperimetric equality case.** In a nontrivial space of dimension
-`n`, the punctured ball `ball c r \ {c}`, `r > 0`, satisfies
-`P(ball c r \ {c})^n = n^n μ (ball 0 1) μ (ball c r \ {c})^(n-1)`, since it agrees with
-`ball c r` up to a null set. It is nevertheless not a ball
-(`TauCeti.ball_sdiff_singleton_ne_ball`, `TauCeti.ball_sdiff_singleton_ne_closedBall`): equality
-in the isoperimetric inequality only determines a set up to null sets. -/
+/-- *The punctured ball is an isoperimetric equality case.* In a nontrivial space of dimension $`n`,
+the punctured ball {lean}`ball c r \ {c}`, $`r > 0`, satisfies
+$`P(\operatorname{ball}(c, r) \setminus \{c\})^n = n^n \mu(\operatorname{ball}(0, 1)) \mu(\operatorname{ball}(c, r) \setminus \{c\})^{n-1}`,
+since it agrees with {lean}`ball c r` up to a null set. It is nevertheless not a ball
+({name (scope := "TauCeti.Analysis.Normed.Module.Convex")}`TauCeti.ball_sdiff_singleton_ne_ball`,
+{name (scope := "TauCeti.Analysis.Normed.Module.Convex")}`TauCeti.ball_sdiff_singleton_ne_closedBall`):
+equality in the isoperimetric inequality only determines a set up to null sets. -/
 theorem perimeter_ball_sdiff_singleton_pow [Nontrivial E] (hr : 0 < r) :
     perimeter μ ⊤ (ball c r \ {c}) ^ finrank ℝ E =
       finrank ℝ E ^ finrank ℝ E * μ (ball 0 1) * μ (ball c r \ {c}) ^ (finrank ℝ E - 1) := by

@@ -12,47 +12,65 @@ import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Analysis.BoundedVariation.Approximation
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous inclusion of `W^{1,1}` into `BV`, strict approximation, and compactness transfer
+# Continuous inclusion of $`W^{1,1}` into {name (full := TauCeti.BV)}`BV`, strict approximation, and
+compactness transfer
 
-On an open subset `Ω` of a finite-dimensional real inner product space `E` equipped with an
-additive Haar measure `μ`:
+On an open subset $`\Omega` of a finite-dimensional real inner product space $`E` equipped with an
+additive Haar measure $`\mu`:
 
-* Under `[OpensMeasurableSpace E]`, every first-order Sobolev function `u ∈ W^{1,1}(Ω)` has bounded
-  variation, with total variation bounded above by the `L¹(Ω)` norm of its weak gradient
-  `W1p.gradient u`. Bundling this construction produces the continuous linear map
-  `TauCeti.W1p.toBVL : W1p μ Ω 1 →L[ℝ] BV μ Ω` of operator norm at most `2` satisfying
-  `BV.toL1CLM ∘L W1p.toBVL = W1p.value`.
-* Conversely, under `[BorelSpace E]`, smooth strict approximation
-  (`TauCeti.Analysis.BoundedVariation.Approximation`) produces for every `u ∈ BV μ Ω` a sequence
-  `w : ℕ → W1p μ Ω 1` with `W1p.value (w n) → u.toL1` in `L¹(Ω)` and
-  `‖W1p.gradient (w n)‖ → |Du|(Ω)` (`TauCeti.BV.exists_w1p_tendsto_value_and_norm_gradient`).
-  Rescaling the approximants shows that for every radius `r`, the `L¹(Ω)` image of the closed ball
-  of radius `r` in `BV μ Ω` lies in the `L¹(Ω)` closure of the image of the closed ball of radius
-  `r` in `W1p μ Ω 1` (`TauCeti.BV.toL1CLM_image_closedBall_subset_closure_value_image_closedBall`),
-  so `BV.toL1CLM` is a compact operator if and only if `W1p.value` at `p = 1` is a compact
-  operator (`TauCeti.BV.isCompactOperator_toL1CLM_iff_isCompactOperator_value`).
+* Under {name}`OpensMeasurableSpace` $`E`, every first-order Sobolev function
+  $`u \in W^{1,1}(\Omega)` has bounded variation, with total variation bounded above by the
+  $`L^1(\Omega)` norm of its weak gradient {name (full := TauCeti.W1p.gradient)}`W1p.gradient` of
+  $`u`. Bundling this construction produces the continuous linear map {forward}`TauCeti.W1p.toBVL`
+  from $`\operatorname{W1p}(\mu, \Omega, 1)` to $`\operatorname{BV}(\mu, \Omega)` of operator
+  norm at most $`2` satisfying that
+  {name (full := TauCeti.BV.toL1CLM)}`BV.toL1CLM` composed with {forward}`TauCeti.W1p.toBVL` equals
+  {name (full := TauCeti.W1p.value)}`W1p.value`.
+* Conversely, under {name}`BorelSpace` $`E`, smooth strict approximation
+  ({module}`TauCeti.Analysis.BoundedVariation.Approximation`) produces for every
+  $`u \in \operatorname{BV}(\mu, \Omega)` a sequence
+  $`w : \mathbb{N} \to \operatorname{W1p}(\mu, \Omega, 1)` with
+  {name (full := TauCeti.W1p.value)}`W1p.value` of $`w(n)` converging to
+  {name (full := TauCeti.BV.toL1)}`BV.toL1` of $`u` in $`L^1(\Omega)` and
+  $`\|\operatorname{W1p.gradient}(w(n))\| \to |Du|(\Omega)`
+  ({forward}`TauCeti.BV.exists_w1p_tendsto_value_and_norm_gradient`). Rescaling the approximants
+  shows that for every radius $`r`, the $`L^1(\Omega)` image of the closed ball of radius $`r` in
+  $`\operatorname{BV}(\mu, \Omega)` lies in the $`L^1(\Omega)` closure of the image of the closed
+  ball of radius $`r` in $`\operatorname{W1p}(\mu, \Omega, 1)`
+  ({forward}`TauCeti.BV.toL1CLM_image_closedBall_subset_closure_value_image_closedBall`), so
+  {name (full := TauCeti.BV.toL1CLM)}`BV.toL1CLM` is a compact operator if and only if
+  {name (full := TauCeti.W1p.value)}`W1p.value` at $`p = 1` is a compact operator
+  ({forward}`TauCeti.BV.isCompactOperator_toL1CLM_iff_isCompactOperator_value`).
 
-No boundedness or boundary regularity of `Ω` is assumed in this file.
+No boundedness or boundary regularity of $`\Omega` is assumed in this file.
 
 ## Main declarations
 
-* `TauCeti.W1p.totalVariationOn_value_le` and `TauCeti.W1p.totalVariationOn_value_one_le`: upper
-  bound on the total variation of `u ∈ W^{1,p}(Ω)` in terms of `W1p.gradient u`.
-* `TauCeti.W1p.toBVL`: the continuous linear map `W1p μ Ω 1 →L[ℝ] BV μ Ω`.
-* `TauCeti.BV.exists_w1p_tendsto_value_and_norm_gradient`: strict approximation of any
-  `u ∈ BV μ Ω` by elements of `W1p μ Ω 1`.
-* `TauCeti.BV.toL1CLM_image_closedBall_subset_closure_value_image_closedBall`: density of the
-  `W^{1,1}` closed ball of radius `r` in the `BV` closed ball of radius `r` with respect to `L¹(Ω)`.
-* `TauCeti.BV.isCompactOperator_toL1CLM_iff_isCompactOperator_value`: `BV.toL1CLM` on `Ω` is
-  compact if and only if `W1p.value` on `W1p μ Ω 1` is compact.
+* {forward}`TauCeti.W1p.totalVariationOn_value_le` and
+  {forward}`TauCeti.W1p.totalVariationOn_value_one_le`: upper bound on the total variation of
+  $`u \in W^{1,p}(\Omega)` in terms of
+  {name (full := TauCeti.W1p.gradient)}`W1p.gradient` of $`u`.
+* {forward}`TauCeti.W1p.toBVL`: the continuous linear map from $`\operatorname{W1p}(\mu, \Omega, 1)`
+  to $`\operatorname{BV}(\mu, \Omega)`.
+* {forward}`TauCeti.BV.exists_w1p_tendsto_value_and_norm_gradient`: strict approximation of any
+  $`u \in \operatorname{BV}(\mu, \Omega)` by elements of $`\operatorname{W1p}(\mu, \Omega, 1)`.
+* {forward}`TauCeti.BV.toL1CLM_image_closedBall_subset_closure_value_image_closedBall`: density of
+  the $`W^{1,1}` closed ball of radius $`r` in the {name (full := TauCeti.BV)}`BV` closed ball of
+  radius $`r` with respect to $`L^1(\Omega)`.
+* {forward}`TauCeti.BV.isCompactOperator_toL1CLM_iff_isCompactOperator_value`:
+  {name (full := TauCeti.BV.toL1CLM)}`BV.toL1CLM` on $`\Omega` is compact if and only if
+  {name (full := TauCeti.W1p.value)}`W1p.value` on $`\operatorname{W1p}(\mu, \Omega, 1)` is compact.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.1, Theorem 3.9, and Theorem 3.23.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §§5.1–5.2.
 -/
 
@@ -72,27 +90,27 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace W1p
 
-/-- The total variation of the value of `u ∈ W^{1,p}(Ω)` on `Ω` is at most
-`∫⁻ x in Ω, ‖W1p.gradient u x‖ₑ ∂μ`. -/
+/-- The total variation of the value of $`u \in W^{1,p}(\Omega)` on {lean}`Ω` is at most
+{lean}`∫⁻ x in Ω, ‖W1p.gradient u x‖ₑ ∂μ`. -/
 theorem totalVariationOn_value_le {p : ENNReal} [Fact (1 ≤ p)] (u : W1p μ Ω p) :
     totalVariationOn μ Ω (value u) ≤ ∫⁻ x in Ω, ‖gradient u x‖ₑ ∂μ := by
   refine (hasWeakFDerivOn u).totalVariationOn_le_setLIntegral_enorm.trans_eq ?_
   refine lintegral_congr fun x => ?_
   simp [← ofReal_norm, innerSL_apply_norm]
 
-/-- For `u ∈ W^{1,1}(Ω)`, the total variation of `W1p.value u` on `Ω` is at most the extended
-`L¹` norm of `W1p.gradient u`. -/
+/-- For $`u \in W^{1,1}(\Omega)`, the total variation of {lean}`W1p.value u` on {lean}`Ω` is at most
+the extended $`L^1` norm of {lean}`W1p.gradient u`. -/
 theorem totalVariationOn_value_one_le (u : W1p μ Ω 1) :
     totalVariationOn μ Ω (value u) ≤ ‖gradient u‖ₑ := by
   refine (totalVariationOn_value_le u).trans_eq ?_
   rw [← eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable _), ← Lp.eNorm_def]
 
-/-- The value representative of any `u ∈ W^{1,1}(Ω)` belongs to `MemBV μ Ω`. -/
+/-- The value representative of any $`u \in W^{1,1}(\Omega)` belongs to {lean}`MemBV μ Ω`. -/
 theorem memBV_value (u : W1p μ Ω 1) : MemBV μ Ω (value u) :=
   memBV_iff.mpr
     ⟨L1.integrable_coeFn (value u), (totalVariationOn_value_one_le u).trans_lt eNorm_lt_top⟩
 
-/-- Underlying map of `W1p.toBVL`, sending `u ∈ W^{1,1}(Ω)` to its BV class. -/
+/-- Underlying map of {forward}`W1p.toBVL`, sending $`u \in W^{1,1}(\Omega)` to its BV class. -/
 private def toBVAux (u : W1p μ Ω 1) : BV μ Ω :=
   BV.ofFunction (value u) (memBV_value u)
 
@@ -106,8 +124,8 @@ private theorem norm_toBVAux_le (u : W1p μ Ω 1) : ‖toBVAux u‖ ≤ ‖value
   · exact eNorm_ne_top
   · exact totalVariationOn_value_one_le u
 
-/-- **Continuous linear map from `W^{1,1}(Ω)` into `BV(Ω)`.** It preserves the underlying `L¹(Ω)`
-class and has operator norm at most `2`. -/
+/-- *Continuous linear map from $`W^{1,1}(\Omega)` into $`\operatorname{BV}(\Omega)`.* It preserves
+the underlying $`L^1(\Omega)` class and has operator norm at most $`2`. -/
 def toBVL : W1p μ Ω 1 →L[ℝ] BV μ Ω :=
   LinearMap.mkContinuous
     { toFun := toBVAux
@@ -119,39 +137,39 @@ def toBVL : W1p μ Ω 1 →L[ℝ] BV μ Ω :=
       rw [LinearMap.coe_mk, AddHom.coe_mk]
       linarith [norm_toBVAux_le u, norm_value_le u, norm_gradient_le u]
 
-/-- `W1p.toBVL` preserves the underlying `L¹(Ω)` class. -/
+/-- {name}`W1p.toBVL` preserves the underlying $`L^1(\Omega)` class. -/
 @[simp]
 theorem toL1_toBVL (u : W1p μ Ω 1) : (toBVL u).toL1 = value u :=
   toL1_toBVAux u
 
-/-- Composing `BV.toL1CLM` with `W1p.toBVL` recovers `W1p.value`. -/
+/-- Composing {name}`BV.toL1CLM` with {name}`W1p.toBVL` recovers {name}`W1p.value`. -/
 @[simp]
 theorem toL1CLM_comp_toBVL :
     (BV.toL1CLM : BV μ Ω →L[ℝ] _) ∘L (toBVL : W1p μ Ω 1 →L[ℝ] BV μ Ω) = value := by
   ext1 u
   simp [toL1_toBVL]
 
-/-- The function coercion of `W1p.toBVL u` coincides with that of `W1p.value u`. -/
+/-- The function coercion of {lean}`W1p.toBVL u` coincides with that of {lean}`W1p.value u`. -/
 theorem coeFn_toBVL (u : W1p μ Ω 1) : (toBVL u : E → ℝ) = value u :=
   congrArg (fun v : E →₁[μ.restrict Ω] ℝ => (v : E → ℝ)) (toL1_toBVL u)
 
-/-- The total variation of `W1p.toBVL u` on `Ω` is at most the extended `L¹` norm of
-`W1p.gradient u`. -/
+/-- The total variation of {lean}`W1p.toBVL u` on {lean}`Ω` is at most the extended $`L^1` norm of
+{lean}`W1p.gradient u`. -/
 theorem totalVariationOn_toBVL_le (u : W1p μ Ω 1) :
     totalVariationOn μ Ω (toBVL u) ≤ ‖gradient u‖ₑ := by
   rw [coeFn_toBVL]
   exact totalVariationOn_value_one_le u
 
-/-- The BV norm of `W1p.toBVL u` is at most `‖W1p.value u‖ + ‖W1p.gradient u‖`. -/
+/-- The BV norm of {lean}`W1p.toBVL u` is at most {lean}`‖W1p.value u‖ + ‖W1p.gradient u‖`. -/
 theorem norm_toBVL_le_norm_value_add_norm_gradient (u : W1p μ Ω 1) :
     ‖toBVL u‖ ≤ ‖value u‖ + ‖gradient u‖ :=
   norm_toBVAux_le u
 
-/-- The BV norm of `W1p.toBVL u` is at most twice the `W^{1,1}` norm of `u`. -/
+/-- The BV norm of {lean}`W1p.toBVL u` is at most twice the $`W^{1,1}` norm of {lean}`u`. -/
 theorem norm_toBVL_le_two_mul_norm (u : W1p μ Ω 1) : ‖toBVL u‖ ≤ 2 * ‖u‖ := by
   linarith [norm_toBVL_le_norm_value_add_norm_gradient u, norm_value_le u, norm_gradient_le u]
 
-/-- The operator norm of `W1p.toBVL` is at most `2`. -/
+/-- The operator norm of {name}`W1p.toBVL` is at most $`2`. -/
 theorem opNorm_toBVL_le : ‖(toBVL : W1p μ Ω 1 →L[ℝ] BV μ Ω)‖ ≤ 2 :=
   LinearMap.mkContinuous_norm_le _ (by positivity) _
 
@@ -166,8 +184,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace BV
 
-/-- Assemble an element of `W1p μ Ω 1` from a `C¹` approximation `f` of `u ∈ BV μ Ω` whose `L¹`
-distance to `u` and derivative `L¹` seminorm on `Ω` are finite. -/
+/-- Assemble an element of {lean}`W1p μ Ω 1` from a $`C^1` approximation {lean}`f` of
+$`u \in \operatorname{BV}(\mu, \Omega)` whose $`L^1` distance to {lean}`u` and derivative $`L^1`
+seminorm on {lean}`Ω` are finite. -/
 private theorem exists_w1p_of_contDiffOn_of_lintegral_lt_top (u : BV μ Ω) {f : E → ℝ}
     (hf : ContDiffOn ℝ 1 f Ω) (hL : ∫⁻ x in Ω, ‖f x - u x‖ₑ ∂μ < ∞)
     (hD : ∫⁻ x in Ω, ‖fderiv ℝ f x‖ₑ ∂μ < ∞) :
@@ -199,10 +218,12 @@ private theorem exists_w1p_of_contDiffOn_of_lintegral_lt_top (u : BV μ Ω) {f :
       eLpNorm_one_eq_lintegral_eNorm hg_lp.aestronglyMeasurable]
     exact lintegral_congr hgrad_norm
 
-/-- **Strict `W^{1,1}` approximation of BV functions on an open set.** Every `u ∈ BV μ Ω` is the
-limit in `L¹(Ω)` of a sequence `w : ℕ → W1p μ Ω 1` such that `‖W1p.gradient (w n)‖` converges to
-`(totalVariationOn μ Ω u).toReal`. Neither boundedness nor boundary regularity of `Ω` is
-assumed. -/
+/-- *Strict $`W^{1,1}` approximation of BV functions on an open set.* Every
+$`u \in \operatorname{BV}(\mu, \Omega)` is the limit in $`L^1(\Omega)` of a sequence
+$`w : \mathbb{N} \to \operatorname{W1p}(\mu, \Omega, 1)` such that the norm of
+{name (full := TauCeti.W1p.gradient)}`W1p.gradient` of $`w(n)` converges to
+{lean}`(totalVariationOn μ Ω u).toReal`. Neither boundedness nor boundary regularity of {lean}`Ω`
+is assumed. -/
 theorem exists_w1p_tendsto_value_and_norm_gradient (u : BV μ Ω) :
     ∃ w : ℕ → W1p μ Ω 1,
       Tendsto (fun n => W1p.value (w n)) atTop (𝓝 u.toL1) ∧
@@ -228,9 +249,9 @@ theorem exists_w1p_tendsto_value_and_norm_gradient (u : BV μ Ω) :
     simpa only [Function.comp_def, toReal_eNorm] using
       (ENNReal.tendsto_toReal u.totalVariationOn_lt_top.ne).comp hD'
 
-/-- For every radius `r`, the `L¹(Ω)` image of the closed ball of radius `r` in `BV μ Ω` lies in
-the `L¹(Ω)` closure of the image under `W1p.value` of the closed ball of radius `r` in
-`W1p μ Ω 1`. -/
+/-- For every radius {lean}`r`, the $`L^1(\Omega)` image of the closed ball of radius {lean}`r` in
+{lean}`BV μ Ω` lies in the $`L^1(\Omega)` closure of the image under {name}`W1p.value` of the closed
+ball of radius {lean}`r` in {lean}`W1p μ Ω 1`. -/
 theorem toL1CLM_image_closedBall_subset_closure_value_image_closedBall (r : ℝ) :
     (toL1CLM : BV μ Ω →L[ℝ] _) '' closedBall 0 r ⊆
       closure ((W1p.value : W1p μ Ω 1 →L[ℝ] _) '' closedBall 0 r) := by
@@ -265,10 +286,11 @@ theorem toL1CLM_image_closedBall_subset_closure_value_image_closedBall (r : ℝ)
     rw [hu0, map_zero]
     exact subset_closure ⟨0, mem_closedBall_self le_rfl, map_zero _⟩
 
-/-- **Equivalence of global `L¹` compactness for `BV` and `W^{1,1}`.** On any open set `Ω`, the
-inclusion `BV.toL1CLM : BV μ Ω →L[ℝ] (E →₁[μ.restrict Ω] ℝ)` is a compact operator if and only if
-the Sobolev value projection `W1p.value : W1p μ Ω 1 →L[ℝ] Lp ℝ 1 (μ.restrict Ω)` is a compact
-operator. -/
+/-- *Equivalence of global $`L^1` compactness for {name}`BV` and $`W^{1,1}`.* On any open set
+{lean}`Ω`, the inclusion
+{lean}`(BV.toL1CLM : BV μ Ω →L[ℝ] MeasureTheory.Lp ℝ 1 (μ.restrict Ω))` is a compact operator if
+and only if the Sobolev value projection
+{lean}`(W1p.value : W1p μ Ω 1 →L[ℝ] MeasureTheory.Lp ℝ 1 (μ.restrict Ω))` is a compact operator. -/
 theorem isCompactOperator_toL1CLM_iff_isCompactOperator_value :
     IsCompactOperator (toL1CLM : BV μ Ω →L[ℝ] _) ↔
       IsCompactOperator (W1p.value : W1p μ Ω 1 →L[ℝ] _) := by

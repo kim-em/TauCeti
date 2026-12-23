@@ -11,19 +11,22 @@ public import TauCeti.Analysis.BoxIntegral.HenstockPartition
 public import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.Normed.Module.Completion
 
+set_option doc.verso true
+
 /-!
 # Oriented Henstock integrals on real intervals
 
-`HasHenstockIntervalIntegral f a b y` is the existing Henstock box integral on the one-dimensional
-interval box, with the sign reversed when `b < a` and value zero when the endpoints coincide.
-No new choice of integral values is introduced. Restriction and subdivision use Mathlib's
-subbox theorem and box additivity, and apply to conditionally integrable functions. For real
-integrands the integral is monotone: an almost everywhere inequality between integrands on
-`(a, b]`, `a ≤ b`, passes to their integrals, again without absolute integrability.
+{forward}`TauCeti.BoxIntegral.HasHenstockIntervalIntegral` for $`f`, $`a`, $`b` and $`y` is the
+existing Henstock box integral on the one-dimensional interval box, with the sign reversed when
+$`b < a` and value zero when the endpoints coincide. No new choice of integral values is introduced.
+Restriction and subdivision use Mathlib's subbox theorem and box additivity, and apply to
+conditionally integrable functions. For real integrands the integral is monotone: an almost
+everywhere inequality between integrands on $`(a, b]`, $`a \le b`, passes to their integrals, again
+without absolute integrability.
 
 ## References
 
-* V. I. Bogachev, *Measure Theory*, Vol. 1, Springer, 2007, Proposition 5.7.6(iv), p. 356, for
+* V. I. Bogachev, _Measure Theory_, Vol. 1, Springer, 2007, Proposition 5.7.6(iv), p. 356, for
   monotonicity.
 -/
 
@@ -160,9 +163,9 @@ theorem HasHenstockIntervalIntegral.congr_ae (h : HasHenstockIntervalIntegral f 
   · rw [hasHenstockIntervalIntegral_iff_of_gt hba] at h ⊢
     exact h.congr_ae (ae_eq_intervalBox hba (by simpa only [uIoc_of_ge hba.le] using hfg)) rfl
 
-/-- If a property `p` holds almost everywhere on `uIoc a b` for the values of `f`, then `f` and
-its indicator on the set of points of `uIoc a b` where `p` holds have the same oriented Henstock
-integral. -/
+/-- If a property {lean}`p` holds almost everywhere on {lean}`uIoc a b` for the values of {lean}`f`,
+then {lean}`f` and its indicator on the set of points of {lean}`uIoc a b` where {lean}`p` holds have
+the same oriented Henstock integral. -/
 theorem HasHenstockIntervalIntegral.indicator_of_ae {p : E → Prop}
     (h : HasHenstockIntervalIntegral f a b y) (hp : ∀ᵐ x, x ∈ uIoc a b → p (f x)) :
     HasHenstockIntervalIntegral ({x | x ∈ uIoc a b ∧ p (f x)}.indicator f) a b y := by
@@ -240,7 +243,7 @@ theorem HenstockIntervalIntegrable.sub (hf : HenstockIntervalIntegrable f a b)
   obtain ⟨z, hz⟩ := henstockIntervalIntegrable_iff.mp hg
   exact (hy.sub hz).henstockIntervalIntegrable
 
-/-- A constant has oriented Henstock integral `(b - a) • v` for every pair of endpoints,
+/-- A constant has oriented Henstock integral $`(b - a) \cdot v` for every pair of endpoints,
 without any completeness assumption on its values. -/
 theorem hasHenstockIntervalIntegral_const (v : E) (a b : ℝ) :
     HasHenstockIntervalIntegral (fun _ ↦ v) a b ((b - a) • v) := by
@@ -307,8 +310,8 @@ section Order
 
 variable {f g : ℝ → ℝ} {y z : ℝ}
 
-/-- On an interval `[a, b]` with `a ≤ b`, a real integrand that is almost everywhere nonnegative
-on `(a, b]` has nonnegative oriented Henstock integral. The integrand need not be Lebesgue
+/-- On an interval $`[a, b]` with $`a \le b`, a real integrand that is almost everywhere nonnegative
+on $`(a, b]` has nonnegative oriented Henstock integral. The integrand need not be Lebesgue
 integrable. -/
 theorem HasHenstockIntervalIntegral.nonneg_of_ae (hab : a ≤ b)
     (h : HasHenstockIntervalIntegral f a b y) (hf : ∀ᵐ x, x ∈ Ioc a b → 0 ≤ f x) : 0 ≤ y := by
@@ -329,9 +332,9 @@ theorem HasHenstockIntervalIntegral.nonneg_of_ae (hab : a ≤ b)
       (volume : Measure (Fin 1 → ℝ))
   rwa [((hasHenstockIntervalIntegral_iff_of_lt hab).mp hS).integral_eq] at hnonneg
 
-/-- Monotonicity of the oriented Henstock integral: on an interval `[a, b]` with `a ≤ b`, if the
-real integrands satisfy `f ≤ g` almost everywhere on `(a, b]`, then their integrals satisfy
-`y ≤ z`. Neither integrand need be Lebesgue integrable. -/
+/-- Monotonicity of the oriented Henstock integral: on an interval $`[a, b]` with $`a \le b`, if the
+real integrands satisfy $`f \le g` almost everywhere on $`(a, b]`, then their integrals satisfy
+$`y \le z`. Neither integrand need be Lebesgue integrable. -/
 theorem HasHenstockIntervalIntegral.le_of_ae_le (hab : a ≤ b)
     (hf : HasHenstockIntervalIntegral f a b y) (hg : HasHenstockIntervalIntegral g a b z)
     (hfg : ∀ᵐ x, x ∈ Ioc a b → f x ≤ g x) : y ≤ z :=
@@ -339,10 +342,10 @@ theorem HasHenstockIntervalIntegral.le_of_ae_le (hab : a ≤ b)
 
 end Order
 
-/-- A linear isometry `e : E →ₗᵢ[ℝ] F` preserves and reflects the oriented Henstock integral with a
-prescribed value: `e ∘ f` has integral `e y` if and only if `f` has integral `y`. This does not
-assert that every integral of `e ∘ f` is of this form, since an integral in `F` need not lie in the
-range of `e`. -/
+/-- A linear isometry {lean}`e : E →ₗᵢ[ℝ] F` preserves and reflects the oriented Henstock integral
+with a prescribed value: $`e \circ f` has integral {lean}`e y` if and only if {lean}`f` has integral
+{lean}`y`. This does not assert that every integral of $`e \circ f` is of this form, since an
+integral in {lean}`F` need not lie in the range of {lean}`e`. -/
 protected theorem _root_.LinearIsometry.hasHenstockIntervalIntegral_comp_iff {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (e : E →ₗᵢ[ℝ] F) :
     HasHenstockIntervalIntegral (fun t ↦ e (f t)) a b (e y) ↔
@@ -367,7 +370,7 @@ theorem _root_.IntervalIntegrable.hasHenstockIntervalIntegral (hf : IntervalInte
   · rw [hasHenstockIntervalIntegral_iff_of_gt hba, ← intervalIntegral.integral_symm]
     exact hf.symm.hasBoxIntegral hba _ rfl
 
-/-- A function Lebesgue integrable on `[a, b]`, `a ≤ b`, has its Lebesgue integral on `[a, b]`
+/-- A function Lebesgue integrable on $`[a, b]`, $`a \le b`, has its Lebesgue integral on $`[a, b]`
 as Henstock–Kurzweil integral. -/
 theorem _root_.MeasureTheory.IntegrableOn.hasHenstockIntervalIntegral_setIntegral_Icc
     (hab : a ≤ b) (hf : IntegrableOn f (Icc a b)) :
@@ -375,13 +378,14 @@ theorem _root_.MeasureTheory.IntegrableOn.hasHenstockIntervalIntegral_setIntegra
   rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hab]
   exact (hf.mono_set (uIcc_of_le hab).subset).intervalIntegrable.hasHenstockIntervalIntegral
 
-/-- Under genuine Bochner integrability, the oriented gauge value agrees with `intervalIntegral`. -/
+/-- Under genuine Bochner integrability, the oriented gauge value agrees with
+{name}`intervalIntegral`. -/
 theorem HasHenstockIntervalIntegral.eq_intervalIntegral (h : HasHenstockIntervalIntegral f a b y)
     (hf : IntervalIntegrable f volume a b) : y = ∫ t in a..b, f t :=
   h.unique hf.hasHenstockIntervalIntegral
 
-/-- For a function Lebesgue integrable on `[a, b]`, `a ≤ b`, the Henstock–Kurzweil integral is
-the Lebesgue integral on `[a, b]`. -/
+/-- For a function Lebesgue integrable on $`[a, b]`, $`a \le b`, the Henstock–Kurzweil integral is
+the Lebesgue integral on $`[a, b]`. -/
 theorem HasHenstockIntervalIntegral.setIntegral_Icc_eq (hab : a ≤ b)
     (h : HasHenstockIntervalIntegral f a b y) (hf : IntegrableOn f (Icc a b)) :
     ∫ x in Icc a b, f x = y :=
@@ -423,8 +427,9 @@ theorem HenstockIntervalIntegrable.mono_set (h : HenstockIntervalIntegrable f a 
   obtain ⟨y, hy⟩ := h
   exact hy.henstockIntervalIntegrable_of_subset hcd
 
-/-- An integrable function has a primitive on `[a, b]`: some `F` such that `F x` is the integral
-of `f` from `a` to `x` for every `x ∈ [a, b]` (a vacuous condition when `b < a`). -/
+/-- An integrable function has a primitive on $`[a, b]`: some $`F` such that $`F(x)` is the integral
+of {lean}`f` from {lean}`a` to $`x` for every $`x \in [a, b]` (a vacuous condition when $`b < a`).
+-/
 theorem HenstockIntervalIntegrable.exists_primitive (h : HenstockIntervalIntegrable f a b) :
     ∃ F : ℝ → E, ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x) := by
   have hF (x : ℝ) : ∃ y, x ∈ Icc a b → HasHenstockIntervalIntegral f a x y := by
@@ -564,8 +569,8 @@ theorem hasHenstockIntervalIntegral_sub_of_primitive {F : ℝ → E}
   simpa only [neg_add_eq_sub] using (hF u hu).symm.trans (hF v hv)
 
 omit [CompleteSpace E] in
-/-- If `F x` is the integral of `f` on `[a, x]` for every `x ∈ [a, b]`, then on every subbox
-`(c, d]` of `(a, b]` the box integral of `f` is `F d - F c`. -/
+/-- If $`F(x)` is the integral of {lean}`f` on $`[a, x]` for every $`x \in [a, b]`, then on every
+subbox $`(c, d]` of $`(a, b]` the box integral of {lean}`f` is $`F(d) - F(c)`. -/
 theorem hasIntegral_of_le_intervalBox {F : ℝ → E} (hab : a < b)
     (hF : ∀ x ∈ Icc a b, HasHenstockIntervalIntegral f a x (F x)) {J : Box (Fin 1)}
     (hJ : J ≤ intervalBox a b hab) :

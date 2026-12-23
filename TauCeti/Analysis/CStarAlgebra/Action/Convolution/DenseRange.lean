@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Functoriality
 public import TauCeti.MeasureTheory.Integral.CompactlySupported
 
+set_option doc.verso true
+
 /-!
 # Dense range of equivariant convolution maps
 
@@ -16,16 +18,17 @@ on the compact-support convolution algebras in the L¹ norm, and on their L¹ co
 In particular, this applies to surjective coefficient maps. This supplies the density input
 for surjectivity of maps on full crossed products, whose homomorphisms have closed range.
 
-The argument approximates compact-support coefficients by finite sums `s ↦ φ s • a`,
-with `a` in the range of the coefficient map, then lifts those finitely many coefficients.
+The argument approximates compact-support coefficients by finite sums
+$`s \mapsto \varphi(s) \cdot a`, with $`a` in the range of the coefficient map, then lifts those
+finitely many coefficients.
 No continuous section of the coefficient map is needed.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the dense coefficient
+Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2, for the dense coefficient
 algebras used in crossed-product functoriality. The approximation uses Mathlib's compactly
 supported partitions of unity through
-`CompactlySupportedContinuousMap.exists_integral_norm_sub_sum_smul_lt`.
+{name}`CompactlySupportedContinuousMap.exists_integral_norm_sub_sum_smul_lt`.
 -/
 
 public section

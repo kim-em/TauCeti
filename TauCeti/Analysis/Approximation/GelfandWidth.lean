@@ -9,37 +9,44 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gelfand widths and compressive widths
 
-For a set `K` in a real seminormed space `E` and `m : ℕ`:
+For a set $`K` in a real seminormed space $`E` and $`m : \mathbb{N}`:
 
-* the **Gelfand `m`-width** `d^m(K) = TauCeti.gelfandWidth K m` is the infimum, over the
-  subspaces `L` of codimension at most `m` (`Module.rank ℝ (E ⧸ L) ≤ m`), of the largest norm of
-  a point of `K ∩ L`;
-* the **compressive `m`-width** `E^m(K) = TauCeti.compressiveWidth K m` is the least worst-case
-  error `sup_{x ∈ K} ‖x - Δ (A x)‖` of a measurement and reconstruction scheme, over all linear
-  measurement maps `A : E →ₗ[ℝ] Fin m → ℝ` and all reconstruction maps `Δ : (Fin m → ℝ) → E`.
+* the *Gelfand $`m`-width* $`d^m(K)`, written {forward_lean (ns := TauCeti)}`gelfandWidth K m` is
+  the infimum, over the subspaces $`L` of codimension at most $`m`
+  ($`\operatorname{rank}_{\mathbb{R}}(E / L) \le m`), of the largest norm of a point of $`K \cap L`;
+* the *compressive $`m`-width* $`E^m(K)`, written
+  {forward_lean (ns := TauCeti)}`compressiveWidth K m` is the least worst-case error
+  $`\sup_{x \in K} \|x - \Delta (A x)\|` of a measurement and reconstruction scheme, over all linear
+  measurement maps $`A`, $`\mathbb{R}`-linear from $`E` to $`\operatorname{Fin}(m) \to \mathbb{R}`,
+  and all reconstruction maps $`\Delta : (\operatorname{Fin}(m) \to \mathbb{R}) \to E`.
 
-Both take values in `ℝ≥0∞` and are defined with the extended norm, so that a supremum over an
-empty set is `0` and one over an unbounded set is `⊤`. The subspaces `L` need not be closed and
-the measurement maps `A` need not be continuous.
+Both take values in $`\mathbb{R}\ge0\infty` and are defined with the extended norm, so that a
+supremum over an empty set is $`0` and one over an unbounded set is {lean}`(⊤ : ENNReal)`. The
+subspaces $`L` need not be closed and the measurement maps $`A` need not be continuous.
 
 ## Main results
 
-* `TauCeti.gelfandWidth_zero`: `d^0(K)` is the supremum of the norm over `K`, and
-  `TauCeti.compressiveWidth_zero`: `E^0(K)` is the least worst-case error of a constant.
-* `TauCeti.gelfandWidth_le_compressiveWidth`: `d^m(K) ≤ E^m(K)` for a symmetric set `K = -K`.
-* `TauCeti.compressiveWidth_le_mul_iSup_of_sub_mem`: `E^m(K) ≤ a * ⨆ x ∈ K ∩ L, ‖x‖ₑ` when
-  `K - K ⊆ a • K`, for every subspace `L` of codimension at most `m`.
-* `TauCeti.compressiveWidth_le_mul_gelfandWidth_of_sub_mem`: `E^m(K) ≤ a * d^m(K)` when
-  `K - K ⊆ a • K`, and `TauCeti.compressiveWidth_le_mul_gelfandWidth`, its form for a symmetric
-  set with `K + K ⊆ a • K`.
+* {forward}`TauCeti.gelfandWidth_zero`: $`d^0(K)` is the supremum of the norm over $`K`, and
+  {forward}`TauCeti.compressiveWidth_zero`: $`E^0(K)` is the least worst-case error of a constant.
+* {forward}`TauCeti.gelfandWidth_le_compressiveWidth`: $`d^m(K) \le E^m(K)` for a symmetric set
+  $`K = -K`.
+* {forward}`TauCeti.compressiveWidth_le_mul_iSup_of_sub_mem`:
+  $`E^m(K) \le a \cdot \sup_{x \in K \cap L} \|x\|_e` when $`K - K \subseteq a \cdot K`, for every
+  subspace $`L` of codimension at most $`m`.
+* {forward}`TauCeti.compressiveWidth_le_mul_gelfandWidth_of_sub_mem`: $`E^m(K) \le a \cdot d^m(K)`
+  when $`K - K \subseteq a \cdot K`, and {forward}`TauCeti.compressiveWidth_le_mul_gelfandWidth`,
+  its form for a symmetric set with $`K + K \subseteq a \cdot K`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Applied and
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Applied and
   Numerical Harmonic Analysis, Birkhäuser, 2013, Definitions 10.1 and 10.2, pp. 311–312, and
   Theorem 10.4, p. 313.
 * E. Novak and H. Wozniakowski, *Tractability of Multivariate Problems, Volume I: Linear
@@ -59,63 +66,65 @@ section Module
 
 variable {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E] {K K' : Set E} {m n : ℕ}
 
-/-- The **Gelfand `m`-width** `d^m(K)`: the infimum over the subspaces `L` of codimension at most
-`m` of the supremum of `‖x‖ₑ` over `x ∈ K ∩ L`. The supremum over an empty set is `0`. -/
+/-- The *Gelfand {lean}`m`-width* $`d^m(K)`: the infimum over the subspaces $`L` of codimension at
+most {lean}`m` of the supremum of $`\|x\|_e` over $`x \in K \cap L`. The supremum over an empty set
+is $`0`. -/
 def gelfandWidth (K : Set E) (m : ℕ) : ℝ≥0∞ :=
   ⨅ (L : Submodule ℝ E) (_ : Module.rank ℝ (E ⧸ L) ≤ m), ⨆ x ∈ K ∩ (L : Set E), ‖x‖ₑ
 
-/-- The defining formula of `TauCeti.gelfandWidth`. -/
+/-- The defining formula of {name}`TauCeti.gelfandWidth`. -/
 theorem gelfandWidth_def (K : Set E) (m : ℕ) :
     gelfandWidth K m =
       ⨅ (L : Submodule ℝ E) (_ : Module.rank ℝ (E ⧸ L) ≤ m), ⨆ x ∈ K ∩ (L : Set E), ‖x‖ₑ :=
   (rfl)
 
-/-- The **compressive `m`-width** `E^m(K)`: the infimum over the linear maps
-`A : E →ₗ[ℝ] Fin m → ℝ` and all maps `Δ : (Fin m → ℝ) → E` of the supremum of `‖x - Δ (A x)‖ₑ`
-over `x ∈ K`. The supremum over an empty set is `0`. -/
+/-- The *compressive {lean}`m`-width* $`E^m(K)`: the infimum over the linear maps $`A`,
+$`\mathbb{R}`-linear from $`E` to $`\operatorname{Fin}(m) \to \mathbb{R}`, and all maps
+$`\Delta : (\operatorname{Fin}(m) \to \mathbb{R}) \to E` of the supremum of
+$`\|x - \Delta(A(x))\|_e` over $`x \in K`. The supremum over an empty set is $`0`. -/
 def compressiveWidth (K : Set E) (m : ℕ) : ℝ≥0∞ :=
   ⨅ (A : E →ₗ[ℝ] (Fin m → ℝ)) (Δ : (Fin m → ℝ) → E), ⨆ x ∈ K, ‖x - Δ (A x)‖ₑ
 
-/-- The defining formula of `TauCeti.compressiveWidth`. -/
+/-- The defining formula of {name}`TauCeti.compressiveWidth`. -/
 theorem compressiveWidth_def (K : Set E) (m : ℕ) :
     compressiveWidth K m =
       ⨅ (A : E →ₗ[ℝ] (Fin m → ℝ)) (Δ : (Fin m → ℝ) → E), ⨆ x ∈ K, ‖x - Δ (A x)‖ₑ :=
   (rfl)
 
-/-- The Gelfand width is at most the largest norm on `K ∩ L`, for every subspace `L` of
-codimension at most `m`. -/
+/-- The Gelfand width is at most the largest norm on $`K \cap L`, for every subspace {lean}`L` of
+codimension at most {lean}`m`. -/
 theorem gelfandWidth_le {L : Submodule ℝ E} (hL : Module.rank ℝ (E ⧸ L) ≤ m) :
     gelfandWidth K m ≤ ⨆ x ∈ K ∩ (L : Set E), ‖x‖ₑ :=
   iInf₂_le L hL
 
-/-- A lower bound for the Gelfand width is a lower bound for the largest norm on `K ∩ L`, for
-every subspace `L` of codimension at most `m`. -/
+/-- A lower bound for the Gelfand width is a lower bound for the largest norm on $`K \cap L`, for
+every subspace $`L` of codimension at most {lean}`m`. -/
 theorem le_gelfandWidth_iff {c : ℝ≥0∞} :
     c ≤ gelfandWidth K m ↔ ∀ L : Submodule ℝ E, Module.rank ℝ (E ⧸ L) ≤ m →
       c ≤ ⨆ x ∈ K ∩ (L : Set E), ‖x‖ₑ :=
   le_iInf₂_iff
 
-/-- A strict upper bound on the Gelfand width yields a subspace `L` of codimension at most `m`
-whose largest norm on `K ∩ L` is below that bound. -/
+/-- A strict upper bound on the Gelfand width yields a subspace $`L` of codimension at most
+{lean}`m` whose largest norm on $`K \cap L` is below that bound. -/
 theorem gelfandWidth_lt_iff {c : ℝ≥0∞} :
     gelfandWidth K m < c ↔ ∃ L : Submodule ℝ E, Module.rank ℝ (E ⧸ L) ≤ m ∧
       (⨆ x ∈ K ∩ (L : Set E), ‖x‖ₑ) < c := by
   simp only [gelfandWidth_def, iInf_lt_iff, exists_prop]
 
-/-- The compressive width is at most the worst-case error of every scheme `(A, Δ)`. -/
+/-- The compressive width is at most the worst-case error of every scheme $`(A, \Delta)`. -/
 theorem compressiveWidth_le (A : E →ₗ[ℝ] (Fin m → ℝ)) (Δ : (Fin m → ℝ) → E) :
     compressiveWidth K m ≤ ⨆ x ∈ K, ‖x - Δ (A x)‖ₑ :=
   (iInf_le _ A).trans (iInf_le _ Δ)
 
 /-- A lower bound for the compressive width is a lower bound for the worst-case error of every
-scheme `(A, Δ)`. -/
+scheme $`(A, \Delta)`. -/
 theorem le_compressiveWidth_iff {c : ℝ≥0∞} :
     c ≤ compressiveWidth K m ↔ ∀ (A : E →ₗ[ℝ] (Fin m → ℝ)) (Δ : (Fin m → ℝ) → E),
       c ≤ ⨆ x ∈ K, ‖x - Δ (A x)‖ₑ :=
   le_iInf₂_iff
 
 /-- A strict upper bound on the compressive width yields a measurement and reconstruction
-scheme whose worst-case error on `K` is below that bound. -/
+scheme whose worst-case error on {lean}`K` is below that bound. -/
 theorem compressiveWidth_lt_iff {c : ℝ≥0∞} :
     compressiveWidth K m < c ↔
       ∃ (A : E →ₗ[ℝ] (Fin m → ℝ)) (Δ : (Fin m → ℝ) → E),
@@ -145,18 +154,18 @@ theorem compressiveWidth_anti (K : Set E) (h : m ≤ n) :
     simp [B, Function.ExtendByZero.linearMap, (Fin.castLE_injective h).extend_apply]
   simpa only [hB] using compressiveWidth_le (K := K) B (fun y ↦ Δ (y ∘ Fin.castLE h))
 
-/-- The Gelfand widths of the empty set are `0`. -/
+/-- The Gelfand widths of the empty set are $`0`. -/
 @[simp]
 theorem gelfandWidth_empty (m : ℕ) : gelfandWidth (∅ : Set E) m = 0 :=
   nonpos_iff_eq_zero.mp <| (gelfandWidth_le (L := ⊤) (by simp)).trans (by simp)
 
-/-- The compressive widths of the empty set are `0`. -/
+/-- The compressive widths of the empty set are $`0`. -/
 @[simp]
 theorem compressiveWidth_empty (m : ℕ) : compressiveWidth (∅ : Set E) m = 0 :=
   nonpos_iff_eq_zero.mp <| (compressiveWidth_le 0 0).trans (by simp)
 
-/-- The Gelfand `0`-width is the supremum of the norm over the set: the only subspace of
-codimension `0` is the whole space. -/
+/-- The Gelfand $`0`-width is the supremum of the norm over the set: the only subspace of
+codimension $`0` is the whole space. -/
 @[simp]
 theorem gelfandWidth_zero (K : Set E) : gelfandWidth K 0 = ⨆ x ∈ K, ‖x‖ₑ := by
   refine le_antisymm ((gelfandWidth_le (L := ⊤) (by simp)).trans (by simp)) ?_
@@ -181,9 +190,9 @@ section NormedSpace
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
 
-/-- **The Gelfand width is at most the compressive width** of a symmetric set: two points `x` and
-`-x` of `K` in the kernel of the measurement map have the same measurements, so one of them is
-reconstructed with error at least `‖x‖`. -/
+/-- *The Gelfand width is at most the compressive width* of a symmetric set: two points $`x` and
+$`-x` of {lean}`K` in the kernel of the measurement map have the same measurements, so one of them
+is reconstructed with error at least $`\|x\|`. -/
 theorem gelfandWidth_le_compressiveWidth (hK : ∀ x ∈ K, -x ∈ K) (m : ℕ) :
     gelfandWidth K m ≤ compressiveWidth K m := by
   refine le_compressiveWidth_iff.mpr fun A Δ ↦ ?_
@@ -204,9 +213,9 @@ theorem gelfandWidth_le_compressiveWidth (hK : ∀ x ∈ K, -x ∈ K) (m : ℕ) 
       _ ≤ 2 * ⨆ y ∈ K, ‖y - Δ (A y)‖ₑ := (add_le_add h1 h2).trans_eq (two_mul _).symm
   exact (ENNReal.mul_le_mul_iff_right two_ne_zero ENNReal.ofNat_ne_top).mp h
 
-/-- If `K - K ⊆ a • K`, every linear measurement map admits a reconstruction whose
-worst-case error on `K` is at most `a` times the largest norm on `K ∩ ker A`.
-Reconstruct by choosing a point of `K` with the given measurements whenever one exists. -/
+/-- If $`K - K \subseteq a \cdot K`, every linear measurement map admits a reconstruction whose
+worst-case error on {lean}`K` is at most {lean}`a` times the largest norm on $`K \cap \ker A`.
+Reconstruct by choosing a point of {lean}`K` with the given measurements whenever one exists. -/
 theorem _root_.LinearMap.exists_reconstruction_le_mul_iSup_of_sub_mem {F : Type*}
     [AddCommGroup F] [Module ℝ F]
     (A : E →ₗ[ℝ] F) (a : ℝ≥0) (hKa : ∀ x ∈ K, ∀ y ∈ K, x - y ∈ (a : ℝ) • K) :
@@ -227,9 +236,10 @@ theorem _root_.LinearMap.exists_reconstruction_le_mul_iSup_of_sub_mem {F : Type*
       rw [hkx', LinearMap.mem_ker, map_sub, hz, sub_self]
     exact (Submodule.smul_mem_iff _ (NNReal.coe_ne_zero.mpr ha)).mp hmem
 
-/-- If `K - K ⊆ a • K`, the compressive width of `K` is at most `a` times the largest norm on
-`K ∩ L`, for every subspace `L` of codimension at most `m`: take a measurement map with kernel
-`L` and reconstruct any point of `K` with the given measurements. -/
+/-- If $`K - K \subseteq a \cdot K`, the compressive width of {lean}`K` is at most {lean}`a` times
+the largest norm on $`K \cap L`, for every subspace {lean}`L` of codimension at most {lean}`m`: take
+a measurement map with kernel {lean}`L` and reconstruct any point of {lean}`K` with the given
+measurements. -/
 theorem compressiveWidth_le_mul_iSup_of_sub_mem (a : ℝ≥0)
     (hKa : ∀ x ∈ K, ∀ y ∈ K, x - y ∈ (a : ℝ) • K) {m : ℕ} {L : Submodule ℝ E}
     (hL : Module.rank ℝ (E ⧸ L) ≤ m) :
@@ -239,8 +249,8 @@ theorem compressiveWidth_le_mul_iSup_of_sub_mem (a : ℝ≥0)
   obtain ⟨Δ, hΔ⟩ := A.exists_reconstruction_le_mul_iSup_of_sub_mem a hKa
   exact (compressiveWidth_le A Δ).trans hΔ
 
-/-- **The compressive width is at most `a` times the Gelfand width** of a set `K` with
-`K - K ⊆ a • K`. -/
+/-- *The compressive width is at most {lean}`a` times the Gelfand width* of a set {lean}`K` with
+$`K - K \subseteq a \cdot K`. -/
 theorem compressiveWidth_le_mul_gelfandWidth_of_sub_mem (a : ℝ≥0)
     (hKa : ∀ x ∈ K, ∀ y ∈ K, x - y ∈ (a : ℝ) • K) (m : ℕ) :
     compressiveWidth K m ≤ a * gelfandWidth K m := by
@@ -250,8 +260,8 @@ theorem compressiveWidth_le_mul_gelfandWidth_of_sub_mem (a : ℝ≥0)
       ENNReal.coe_ne_top]
     exact le_iInf₂ fun L hL ↦ compressiveWidth_le_mul_iSup_of_sub_mem a hKa hL
 
-/-- **The compressive width is at most `a` times the Gelfand width** of a symmetric set `K` with
-`K + K ⊆ a • K`. -/
+/-- *The compressive width is at most {lean}`a` times the Gelfand width* of a symmetric set
+{lean}`K` with $`K + K \subseteq a \cdot K`. -/
 theorem compressiveWidth_le_mul_gelfandWidth (hK : ∀ x ∈ K, -x ∈ K) (a : ℝ≥0)
     (hKa : ∀ x ∈ K, ∀ y ∈ K, x + y ∈ (a : ℝ) • K) (m : ℕ) :
     compressiveWidth K m ≤ a * gelfandWidth K m :=

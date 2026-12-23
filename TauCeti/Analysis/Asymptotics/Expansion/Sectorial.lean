@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Asymptotics.Expansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sectorial asymptotic expansions and flat exponentials
 
-Sectors at `z = 0` are written in the logarithmic coordinate `ζ` with `z = exp ζ`, so that
-`z → 0` is `re ζ → -∞`, directions are real numbers, and `zⁿ` is `exp (n ζ)`. The germ at `0` of
-the closed sector `a ≤ arg z ≤ b` is the filter `logSubsectorFilter a b` of `re ζ → -∞` with
-`a ≤ im ζ ≤ b`; it is `⊥` exactly when `b < a`.
+Sectors at $`z = 0` are written in the logarithmic coordinate $`\zeta` with $`z = \exp \zeta`, so
+that $`z \to 0` is $`re \zeta \to -\infty`, directions are real numbers, and $`z^n` is
+$`\exp(n(\zeta))`. The germ at $`0` of the closed sector $`a \le \arg z \le b` is the filter
+{forward_lean (ns := TauCeti.HasSectorialExpansion)}`logSubsectorFilter a b` of
+$`re \zeta \to -\infty` with $`a \le im \zeta \le b`; it is {lean}`(⊥ : Filter ℂ)` exactly when
+$`b < a`.
 
-A family `f(·, u)`, `u ∈ U`, has the asymptotic expansion `∑ cₙ(u) zⁿ` on the open sector
-`a < arg z < b`, uniformly in `u ∈ U` (`TauCeti.HasSectorialExpansion`), when on every closed
-proper subsector `a < a' ≤ arg z ≤ b' < b` the remainder after `N` terms is `O(|z|^N)` with one
-constant for all `u ∈ U` (Loday-Richaud, Definition 1.1.1).
+A family $`f(\cdot, u)`, $`u \in U`, has the asymptotic expansion $`\sum c_n(u) z^n` on the open
+sector $`a < \arg z < b`, uniformly in $`u \in U` ({forward}`TauCeti.HasSectorialExpansion`), when
+on every closed proper subsector $`a < a' \le \arg z \le b' < b` the remainder after $`N` terms is
+$`O(|z|^N)` with one constant for all $`u \in U` (Loday-Richaud, Definition 1.1.1).
 
 ## Main results
 
-* `TauCeti.hasBasis_logSubsectorFilter`, `TauCeti.mem_logSubsectorFilter_iff`,
-  `TauCeti.logSubsectorFilter_eq_bot_iff`,
-  `TauCeti.logSubsectorFilter_neBot`, `TauCeti.logSubsectorFilter_mono`,
-  `TauCeti.tendsto_re_logSubsectorFilter` and `TauCeti.tendsto_ofReal_add_mul_I_logSubsectorFilter`:
-  the filter of a closed subsector;
-* `TauCeti.HasSectorialExpansion.mono`: a sectorial expansion restricts to smaller sectors and
-  parameter sets;
-* `TauCeti.hasSectorialExpansion_singleton_iff`: at a single parameter `u`, a sectorial expansion
-  is `Asymptotics.HasAsymptoticExpansion` in the scale `exp (n ζ)` along every closed proper
-  subsector;
-* `TauCeti.isFlat_cexp_iff`: for `r > 0`, `exp (a z^(-r)) z^μ` is `O(|z|^N)` for every `N` on the
-  closed arc `φ₁ ≤ arg z ≤ φ₂` exactly when `re (a exp (-i r φ)) < 0` for every `φ` in the arc
-  (for an empty arc, `φ₂ < φ₁`, both sides hold).
+* {forward}`TauCeti.hasBasis_logSubsectorFilter`, {forward}`TauCeti.mem_logSubsectorFilter_iff`,
+  {forward}`TauCeti.logSubsectorFilter_eq_bot_iff`, {forward}`TauCeti.logSubsectorFilter_neBot`,
+  {forward}`TauCeti.logSubsectorFilter_mono`, {forward}`TauCeti.tendsto_re_logSubsectorFilter` and
+  {forward}`TauCeti.tendsto_ofReal_add_mul_I_logSubsectorFilter`: the filter of a closed subsector;
+* {forward}`TauCeti.HasSectorialExpansion.mono`: a sectorial expansion restricts to smaller sectors
+  and parameter sets;
+* {forward}`TauCeti.hasSectorialExpansion_singleton_iff`: at a single parameter $`u`, a sectorial
+  expansion is {name}`Asymptotics.HasAsymptoticExpansion` in the scale $`\exp(n(\zeta))` along every
+  closed proper subsector;
+* {forward}`TauCeti.isFlat_cexp_iff`: for $`r > 0`, $`\exp (a z^{-r}) z^{\mu}` is $`O(|z|^N)` for
+  every $`N` on the closed arc $`\varphi_1 \le \arg z \le \varphi_2` exactly when
+  $`\operatorname{re}(a \exp(-i r \varphi)) < 0` for every $`\varphi` in the arc (for an empty arc,
+  $`\varphi_2 < \varphi_1`, both sides hold).
 
 ## References
 
@@ -50,16 +55,18 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The germ at `z = 0` of the closed sector `a ≤ arg z ≤ b`, in the logarithmic coordinate
-`z = exp ζ`: the filter of `re ζ → -∞` with `a ≤ im ζ ≤ b`. It is `⊥` when `b < a`. -/
+/-- The germ at $`z = 0` of the closed sector $`a \le \arg z \le b`, in the logarithmic coordinate
+$`z = \exp \zeta`: the filter of $`re \zeta \to -\infty` with $`a \le im \zeta \le b`. It is
+{lean}`(⊥ : Filter ℂ)` when $`b < a`. -/
 def logSubsectorFilter (a b : ℝ) : Filter ℂ :=
   comap re atBot ⊓ 𝓟 {ζ | ζ.im ∈ Icc a b}
 
-/-- The defining formula of `TauCeti.logSubsectorFilter`. -/
+/-- The defining formula of {name}`TauCeti.logSubsectorFilter`. -/
 theorem logSubsectorFilter_def (a b : ℝ) :
     logSubsectorFilter a b = comap re atBot ⊓ 𝓟 {ζ | ζ.im ∈ Icc a b} := (rfl)
 
-/-- The sets `{ζ | re ζ ≤ X, a ≤ im ζ ≤ b}` form a basis of `logSubsectorFilter a b`. -/
+/-- The sets $`\{\zeta \mid \operatorname{re} \zeta \le X,\ a \le \operatorname{im} \zeta \le b\}`
+form a basis of {lean}`logSubsectorFilter a b`. -/
 theorem hasBasis_logSubsectorFilter (a b : ℝ) :
     (logSubsectorFilter a b).HasBasis (fun _ : ℝ ↦ True)
       fun X ↦ {ζ | ζ.re ≤ X ∧ ζ.im ∈ Icc a b} := by
@@ -68,70 +75,72 @@ theorem hasBasis_logSubsectorFilter (a b : ℝ) :
   ext X ζ
   simp
 
-/-- A set belongs to `logSubsectorFilter a b` exactly when it contains every `ζ` with
-`a ≤ im ζ ≤ b` and `re ζ` small enough. -/
+/-- A set belongs to {lean}`logSubsectorFilter a b` exactly when it contains every $`\zeta` with
+$`a \le im \zeta \le b` and $`re \zeta` small enough. -/
 theorem mem_logSubsectorFilter_iff {a b : ℝ} {s : Set ℂ} :
     s ∈ logSubsectorFilter a b ↔ ∃ X : ℝ, ∀ ζ : ℂ, ζ.re ≤ X → ζ.im ∈ Icc a b → ζ ∈ s := by
   simp [(hasBasis_logSubsectorFilter a b).mem_iff, subset_def]
 
-/-- Along `logSubsectorFilter a b`, `re ζ → -∞`. -/
+/-- Along {lean}`logSubsectorFilter a b`, $`re \zeta \to -\infty`. -/
 theorem tendsto_re_logSubsectorFilter (a b : ℝ) :
     Tendsto re (logSubsectorFilter a b) atBot :=
   tendsto_comap.mono_left inf_le_left
 
-/-- For a direction `φ ∈ [a, b]`, the ray `x + i φ`, `x → -∞`, tends to `logSubsectorFilter a b`.
+/-- For a direction $`\varphi \in [a, b]`, the ray $`x + i \varphi`, $`x \to -\infty`, tends to
+{lean}`logSubsectorFilter a b`.
 -/
 theorem tendsto_ofReal_add_mul_I_logSubsectorFilter {a b φ : ℝ} (hφ : φ ∈ Icc a b) :
     Tendsto (fun x : ℝ ↦ (x : ℂ) + φ * I) atBot (logSubsectorFilter a b) :=
   (hasBasis_logSubsectorFilter a b).tendsto_right_iff.2 fun X _ ↦
     (eventually_le_atBot X).mono fun x hx ↦ by simpa using ⟨hx, hφ⟩
 
-/-- The filter of a nonempty closed arc is not `⊥`. -/
+/-- The filter of a nonempty closed arc is not {lean}`(⊥ : Filter ℂ)`. -/
 theorem logSubsectorFilter_neBot {a b : ℝ} (h : a ≤ b) : (logSubsectorFilter a b).NeBot :=
   (tendsto_ofReal_add_mul_I_logSubsectorFilter (left_mem_Icc.2 h)).neBot
 
-/-- `logSubsectorFilter a b` is `⊥` exactly when the arc `[a, b]` is empty. -/
+/-- {lean}`logSubsectorFilter a b` is {lean}`(⊥ : Filter ℂ)` exactly when the arc $`[a, b]` is
+empty. -/
 @[simp]
 theorem logSubsectorFilter_eq_bot_iff {a b : ℝ} : logSubsectorFilter a b = ⊥ ↔ b < a :=
   ⟨fun h ↦ not_le.1 fun hab ↦ (logSubsectorFilter_neBot hab).ne h, fun h ↦ by
     simp [logSubsectorFilter_def, Icc_eq_empty_of_lt h]⟩
 
-/-- The filter of a closed subsector is monotone in the arc: a smaller arc `[a', b'] ⊆ [a, b]` has
-a smaller filter. -/
+/-- The filter of a closed subsector is monotone in the arc: a smaller arc
+$`[a', b'] \subseteq [a, b]` has a smaller filter. -/
 theorem logSubsectorFilter_mono {a a' b b' : ℝ} (ha : a ≤ a') (hb : b' ≤ b) :
     logSubsectorFilter a' b' ≤ logSubsectorFilter a b :=
   inf_le_inf_left _ (principal_mono.2 fun _ h ↦ Icc_subset_Icc ha hb h)
 
 variable {P E : Type*}
 
-/-- The family `f(·, u)`, `u ∈ U`, has the asymptotic expansion `∑ cₙ(u) zⁿ` on the open sector
-`a < arg z < b`, uniformly in `u ∈ U`, in the logarithmic coordinate `z = exp ζ`: on every closed
-proper subsector `a < a' ≤ arg z ≤ b' < b`, the remainder after `N` terms is `O(|z|^N)`, with one
-constant for all `u ∈ U`. -/
+/-- The family $`f(\cdot, u)`, $`u \in U`, has the asymptotic expansion $`\sum c_n(u) z^n` on the
+open sector $`a < \arg z < b`, uniformly in $`u \in U`, in the logarithmic coordinate
+$`z = \exp \zeta`: on every closed proper subsector $`a < a' \le \arg z \le b' < b`, the remainder
+after $`N` terms is $`O(|z|^N)`, with one constant for all $`u \in U`. -/
 def HasSectorialExpansion [SeminormedAddCommGroup E] [Module ℂ E] (a b : ℝ) (U : Set P)
     (c : ℕ → P → E) (f : ℂ → P → E) : Prop :=
   ∀ a' b', a < a' → b' < b → ∀ N : ℕ,
     (fun p : ℂ × P ↦ f p.1 p.2 - ∑ n ∈ Finset.range N, cexp (n * p.1) • c n p.2)
       =O[logSubsectorFilter a' b' ×ˢ 𝓟 U] fun p ↦ cexp (N * p.1)
 
-/-- The defining property of `TauCeti.HasSectorialExpansion`. -/
+/-- The defining property of {name}`TauCeti.HasSectorialExpansion`. -/
 theorem hasSectorialExpansion_iff [SeminormedAddCommGroup E] [Module ℂ E] {a b : ℝ} {U : Set P}
     {c : ℕ → P → E} {f : ℂ → P → E} :
     HasSectorialExpansion a b U c f ↔ ∀ a' b', a < a' → b' < b → ∀ N : ℕ,
       (fun p : ℂ × P ↦ f p.1 p.2 - ∑ n ∈ Finset.range N, cexp (n * p.1) • c n p.2)
         =O[logSubsectorFilter a' b' ×ˢ 𝓟 U] fun p ↦ cexp (N * p.1) := Iff.rfl
 
-/-- A sectorial expansion on the open sector `a < arg z < b`, uniformly in `u ∈ U`, restricts to
-every smaller open sector `a₁ < arg z < b₁` with `a ≤ a₁`, `b₁ ≤ b`, and to every smaller parameter
-set `V ⊆ U`. -/
+/-- A sectorial expansion on the open sector $`a < \arg z < b`, uniformly in $`u \in U`, restricts
+to every smaller open sector $`a_1 < \arg z < b_1` with $`a \le a_1`, $`b_1 \le b`, and to every
+smaller parameter set $`V \subseteq U`. -/
 theorem HasSectorialExpansion.mono [SeminormedAddCommGroup E] [Module ℂ E] {a a₁ b b₁ : ℝ}
     {U V : Set P} {c : ℕ → P → E} {f : ℂ → P → E} (h : HasSectorialExpansion a b U c f)
     (ha : a ≤ a₁) (hb : b₁ ≤ b) (hV : V ⊆ U) : HasSectorialExpansion a₁ b₁ V c f :=
   fun a' b' ha' hb' N ↦ (h a' b' (ha.trans_lt ha') (hb'.trans_le hb) N).mono
     (prod_mono le_rfl (principal_mono.2 hV))
 
-/-- At a single parameter `u`, the sectorial expansion is the asymptotic expansion
-`Asymptotics.HasAsymptoticExpansion` in the scale `exp (n ζ)` along every closed proper
+/-- At a single parameter {lean}`u`, the sectorial expansion is the asymptotic expansion
+{name}`Asymptotics.HasAsymptoticExpansion` in the scale $`\exp(n(\zeta))` along every closed proper
 subsector. -/
 theorem hasSectorialExpansion_singleton_iff [NormedAddCommGroup E] [NormedSpace ℂ E] (a b : ℝ)
     (u : P) (c : ℕ → P → E) (f : ℂ → P → E) :
@@ -141,8 +150,8 @@ theorem hasSectorialExpansion_singleton_iff [NormedAddCommGroup E] [NormedSpace 
   simp only [hasSectorialExpansion_iff, hasAsymptoticExpansion_iff, principal_singleton, prod_pure,
     isBigO_map, Function.comp_def]
 
-/-- The modulus of `exp (a exp (-r ζ) + μ ζ)`, with the real and imaginary parts of `ζ`
-separated. -/
+/-- The modulus of $`\exp(a \exp(-r \zeta) + \mu \zeta)`, with the real and imaginary parts of
+{lean}`ζ` separated. -/
 private lemma norm_cexp_mul_cexp_add (r : ℝ) (a μ ζ : ℂ) :
     ‖cexp (a * cexp (-(r * ζ)) + μ * ζ)‖ =
       Real.exp (Real.exp (-(r * ζ.re)) * (a * cexp (-(r * ζ.im * I))).re +
@@ -156,9 +165,10 @@ private lemma norm_cexp_mul_cexp_add (r : ℝ) (a μ ζ : ℂ) :
     ring
   rw [norm_exp, add_re, h, re_ofReal_mul, mul_re μ ζ]
 
-/-- Necessity in `TauCeti.isFlat_cexp_iff`: if `exp (a exp (-r ζ) + μ ζ)` is `O(exp (N ζ))` for
-every `N` along the closed arc `[φ₁, φ₂]`, then `re (a exp (-i r φ)) < 0` on the arc; along a ray
-where it is `≥ 0`, the modulus is at least `|exp (μ ζ)|`. -/
+/-- Necessity in {forward}`TauCeti.isFlat_cexp_iff`: if $`\exp(a \exp(-r \zeta) + \mu \zeta)` is
+$`O(\exp(N(\zeta)))` for every $`N` along the closed arc $`[\varphi_1, \varphi_2]`, then
+$`\operatorname{re}(a \exp(-i r \varphi)) < 0` on the arc; along a ray where it is $`\ge 0`, the
+modulus is at least $`|\exp (\mu \zeta)|`. -/
 private lemma re_neg_of_isFlat_cexp {r : ℝ} {a μ : ℂ} {φ₁ φ₂ : ℝ}
     (hflat : ∀ N : ℕ, (fun ζ ↦ cexp (a * cexp (-(r * ζ)) + μ * ζ))
       =O[logSubsectorFilter φ₁ φ₂] fun ζ ↦ cexp (N * ζ))
@@ -185,9 +195,10 @@ private lemma re_neg_of_isFlat_cexp {r : ℝ} {a μ : ℂ} {φ₁ φ₂ : ℝ}
     Real.exp_le_exp.2 (le_add_of_nonneg_left (mul_nonneg (Real.exp_pos _).le (not_lt.1 hneg)))
   linarith
 
-/-- Sufficiency in `TauCeti.isFlat_cexp_iff`: if `re (a exp (-i r φ)) ≤ -c < 0` on the arc
-`[φ₁, φ₂]` and `r > 0`, then `exp (a exp (-r ζ) + μ ζ)` is `O(exp (N ζ))` along the arc, since
-`exp (-c exp (-r x))` decays faster than every `exp (N x)` as `x → -∞`. -/
+/-- Sufficiency in {forward}`TauCeti.isFlat_cexp_iff`: if
+$`\operatorname{re}(a \exp(-i r \varphi)) \le -c < 0` on the arc $`[\varphi_1, \varphi_2]` and
+$`r > 0`, then $`\exp(a \exp(-r \zeta) + \mu \zeta)` is $`O(\exp(N(\zeta)))` along the arc, since
+$`\exp(-c \exp(-r x))` decays faster than every $`\exp(N(x))` as $`x \to -\infty`. -/
 private lemma isBigO_cexp_of_re_le {r c : ℝ} (hr : 0 < r) (hc : 0 < c) {a μ : ℂ} {φ₁ φ₂ : ℝ}
     (hh : ∀ φ ∈ Icc φ₁ φ₂, (a * cexp (-(r * φ * I))).re ≤ -c) (N : ℕ) :
     (fun ζ ↦ cexp (a * cexp (-(r * ζ)) + μ * ζ)) =O[logSubsectorFilter φ₁ φ₂]
@@ -220,10 +231,12 @@ private lemma isBigO_cexp_of_re_le {r c : ℝ} (hr : 0 < r) (hc : 0 < c) {a μ :
   nlinarith [mul_le_mul_of_nonneg_left he hc.le, mul_le_mul_of_nonneg_right hk hx,
     mul_le_mul_of_nonneg_left (hh _ him) (Real.exp_pos (-(r * ζ.re))).le]
 
-/-- **Flat exponentials.** For `r > 0`, `exp (a z^(-r)) z^μ`, written `exp (a exp (-r ζ) + μ ζ)`
-in the coordinate `z = exp ζ`, is `O(|z|^N)` for every `N` on the closed arc `φ₁ ≤ arg z ≤ φ₂`
-exactly when `re (a exp (-i r φ)) < 0` for every direction `φ` of the arc. For `φ₂ < φ₁` the arc
-is empty and both sides hold. -/
+/-- *Flat exponentials.* For $`r > 0`, $`\exp (a z^{-r}) z^{\mu}`, written
+$`\exp(a \exp(-r \zeta) + \mu \zeta)` in the coordinate $`z = \exp \zeta`, is $`O(|z|^N)` for every
+$`N` on the closed arc $`\varphi_1 \le \arg z \le \varphi_2` exactly when
+$`\operatorname{re}(a \exp(-i r \varphi)) < 0` for every direction $`\varphi` of the arc. For
+$`\varphi_2 < \varphi_1` the arc is empty and both sides hold.
+-/
 theorem isFlat_cexp_iff {r : ℝ} (hr : 0 < r) (a μ : ℂ) (φ₁ φ₂ : ℝ) :
     (∀ N : ℕ, (fun ζ ↦ cexp (a * cexp (-(r * ζ)) + μ * ζ)) =O[logSubsectorFilter φ₁ φ₂]
       fun ζ ↦ cexp (N * ζ)) ↔

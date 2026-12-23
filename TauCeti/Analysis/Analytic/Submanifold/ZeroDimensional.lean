@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.Submanifold.Basic
 public import Mathlib.Topology.DiscreteSubset
 
+set_option doc.verso true
+
 /-!
 # Zero-dimensional analytic submanifolds
 
@@ -21,7 +23,7 @@ Neither finiteness nor closedness of the submanifold is required.
 
 ## References
 
-S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
 Birkhäuser, 2002, Chapter 2 (analytic submanifolds).
 -/
 

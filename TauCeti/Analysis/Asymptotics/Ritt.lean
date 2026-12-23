@@ -14,39 +14,47 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.ZPow
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.Complex.Sector.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ritt's theorem: differentiating order relations in sectors
 
-Let `f` be holomorphic in the sector `S = {z | R < |z|, |ph z| < θ}` with `f(z) = O(|z|^ν)` as
-`z → ∞` in `S`, where `ν` is real. Ritt's theorem (DLMF §2.1(ii)) states that
-`f'(z) = O(|z|^(ν - 1))` as `z → ∞` in every closed subsector `|ph z| ≤ θ'` with `θ' < θ`, and
-the same with `o` in place of `O`. Consequently a Poincaré expansion `f(z) ∼ ∑ aₙ z⁻ⁿ` in `S`
-may be differentiated termwise in every such closed subsector.
+Let $`f` be holomorphic in the sector $`S = \{z \mid R < |z|,\ |\operatorname{ph} z| < \theta\}`
+with $`f(z) = O(|z|^{\nu})` as $`z \to \infty` in $`S`, where $`\nu` is real. Ritt's theorem (DLMF
+§2.1(ii)) states that $`f'(z) = O(|z|^{\nu - 1})` as $`z \to \infty` in every closed subsector
+$`|ph z| \le \theta'` with $`\theta' < \theta`, and the same with $`o` in place of $`O`.
+Consequently a Poincaré expansion $`f(z) \sim \sum a_n z^{-n}` in $`S` may be differentiated
+termwise in every such closed subsector.
 
-The proof is Cauchy's estimate for the derivative on discs whose radii are a fixed multiple of
-the distance of their centers to the vertex. By compactness of the arc of unit directions of the
+The proof is Cauchy's estimate for the derivative on discs whose radii are a fixed multiple of the
+distance of their centers to the vertex. By compactness of the arc of unit directions of the
 subsector, such discs around the nonzero points of the closed subsector stay in the open sector
-`|ph w| < θ`; once the center also satisfies `‖z‖ > 2 max R 0`, the disc clears the radial cutoff
-and lies in `S`.
+$`|ph w| < \theta`; once the center also satisfies $`\|z\| > 2 \max R 0`, the disc clears the radial
+cutoff and lies in $`S`.
 
 ## Main results
 
-* `Asymptotics.isBigO_deriv_of_isBigO_sector`, `Asymptotics.isLittleO_deriv_of_isLittleO_sector`:
-  Ritt's theorem with `O` and with `o`.
-* `Asymptotics.HasAsymptoticExpansion.deriv_sector`: termwise differentiation of a Poincaré
+* {forward}`Asymptotics.isBigO_deriv_of_isBigO_sector`,
+  {forward}`Asymptotics.isLittleO_deriv_of_isLittleO_sector`: Ritt's theorem with $`O` and with
+  $`o`.
+* {forward}`Asymptotics.HasAsymptoticExpansion.deriv_sector`: termwise differentiation of a Poincaré
   expansion at infinity in a sector.
 
-The sector geometry is in `TauCeti.Analysis.Complex.Sector.Bounds`, the pointwise and eventual
-Cauchy estimates in a sector (`TauCeti.exists_pos_eventually_norm_deriv_le_sector`) are in
-`TauCeti.Analysis.Complex.Sector.Deriv`, and the comparison of real powers of comparable numbers
-is `TauCeti.rpow_le_two_rpow_abs_mul`.
+The sector geometry is in {module}`TauCeti.Analysis.Complex.Sector.Bounds`, the pointwise and
+eventual Cauchy estimates in a sector ({name}`TauCeti.exists_pos_eventually_norm_deriv_le_sector`)
+are in {module}`TauCeti.Analysis.Complex.Sector.Deriv`, and the comparison of real powers of
+comparable numbers is
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Pow.Scaling")}`TauCeti.rpow_le_two_rpow_abs_mul`.
 
 The statements and proofs are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean`,
-`DLMF/AsymptoticApproximations/Basics/Calculus.lean` and
-`DLMFMathlib/Analysis/Complex/Sector.lean`, where the sectors may have any bisector.
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean),
+[DLMF/AsymptoticApproximations/Basics/Calculus.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/AsymptoticApproximations/Basics/Calculus.lean)
+and
+[DLMFMathlib/Analysis/Complex/Sector.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMFMathlib/Analysis/Complex/Sector.lean),
+where the sectors may have any bisector.
 -/
 
 public section
@@ -62,9 +70,10 @@ namespace Asymptotics
 
 open Complex TauCeti
 
-/-- **Ritt's theorem** (DLMF §2.1(ii)): if `f` is holomorphic on `{R < ‖z‖, |arg z| < θ}` and
-`f(z) = O(‖z‖ ^ ν)` as `z → ∞` in `|arg z| < θ`, then `f'(z) = O(‖z‖ ^ (ν - 1))` as `z → ∞` in
-every closed subsector `|arg z| ≤ θ'` with `θ' < θ`. -/
+/-- *Ritt's theorem* (DLMF §2.1(ii)): if {lean}`f` is holomorphic on
+$`\{R < \|z\|,\ |\arg z| < \theta\}` and $`f(z) = O(\|z\|^{\nu})` as $`z \to \infty` in
+$`|\arg z| < \theta`, then $`f'(z) = O(\|z\|^{\nu - 1})` as $`z \to \infty` in every closed
+subsector $`|\arg z| \le \theta'` with $`\theta' < \theta`. -/
 theorem isBigO_deriv_of_isBigO_sector {f : ℂ → E} {R θ θ' ν : ℝ} (hθ' : θ' < θ)
     (hf : DifferentiableOn ℂ f {z | R < ‖z‖ ∧ |arg z| < θ})
     (hO : f =O[cobounded ℂ ⊓ 𝓟 {z | |arg z| < θ}] fun z => ‖z‖ ^ ν) :
@@ -78,10 +87,10 @@ theorem isBigO_deriv_of_isBigO_sector {f : ℂ → E} {R θ θ' ν : ℝ} (hθ' 
   filter_upwards [h] with z hz
   rwa [Real.norm_of_nonneg (by positivity)]
 
-/-- **Ritt's theorem** with `o` (DLMF §2.1(ii)): if `f` is holomorphic on
-`{R < ‖z‖, |arg z| < θ}` and `f(z) = o(‖z‖ ^ ν)` as `z → ∞` in `|arg z| < θ`, then
-`f'(z) = o(‖z‖ ^ (ν - 1))` as `z → ∞` in every closed subsector `|arg z| ≤ θ'` with
-`θ' < θ`. -/
+/-- *Ritt's theorem* with $`o` (DLMF §2.1(ii)): if {lean}`f` is holomorphic on
+$`\{R < \|z\|,\ |\arg z| < \theta\}` and $`f(z) = o(\|z\|^{\nu})` as $`z \to \infty` in
+$`|\arg z| < \theta`, then $`f'(z) = o(\|z\|^{\nu - 1})` as $`z \to \infty` in every closed
+subsector $`|\arg z| \le \theta'` with $`\theta' < \theta`. -/
 theorem isLittleO_deriv_of_isLittleO_sector {f : ℂ → E} {R θ θ' ν : ℝ} (hθ' : θ' < θ)
     (hf : DifferentiableOn ℂ f {z | R < ‖z‖ ∧ |arg z| < θ})
     (ho : f =o[cobounded ℂ ⊓ 𝓟 {z | |arg z| < θ}] fun z => ‖z‖ ^ ν) :
@@ -95,10 +104,10 @@ theorem isLittleO_deriv_of_isLittleO_sector {f : ℂ → E} {R θ θ' ν : ℝ} 
   rw [Real.norm_of_nonneg (by positivity)]
   rwa [mul_div_cancel₀ _ hK.ne'] at hz
 
-/-- **Termwise differentiation** (DLMF §2.1(ii)): if `f` is holomorphic on
-`{R < ‖z‖, |arg z| < θ}` with the Poincaré expansion `f(z) ∼ ∑ aₙ z⁻ⁿ` as `z → ∞` in
-`|arg z| < θ`, then `f'(z) ∼ ∑ (-n aₙ) z⁻ⁿ⁻¹` as `z → ∞` in every closed subsector
-`|arg z| ≤ θ'` with `θ' < θ`. -/
+/-- *Termwise differentiation* (DLMF §2.1(ii)): if {lean}`f` is holomorphic on
+$`\{R < \|z\|,\ |\arg z| < \theta\}` with the Poincaré expansion $`f(z) \sim \sum a_n z^{-n}` as
+$`z \to \infty` in $`|\arg z| < \theta`, then $`f'(z) \sim \sum (-n a_n) z^{-n-1}` as
+$`z \to \infty` in every closed subsector $`|\arg z| \le \theta'` with $`\theta' < \theta`. -/
 theorem HasAsymptoticExpansion.deriv_sector {f : ℂ → E} {a : ℕ → E} {R θ θ' : ℝ}
     (he : HasAsymptoticExpansion (cobounded ℂ ⊓ 𝓟 {z | |arg z| < θ}) (fun n z => (z ^ n)⁻¹)
       a f)

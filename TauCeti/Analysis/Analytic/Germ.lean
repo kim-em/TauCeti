@@ -22,21 +22,26 @@ set_option doc.verso true
 /-!
 # Rings of analytic function germs
 
-`TauCeti.analyticGerms 𝕜 a` is the subring of function germs at $`a` represented by functions
-analytic at $`a`. Equality is ordinary equality of germs, so restriction to smaller neighborhoods
-requires no additional identifications. Analytic maps induce ring homomorphisms by pullback. These
-rings allow operations on local analytic functions to be compared independently of the
-representatives and neighborhoods used to construct them. Locally inverse analytic maps give ring
+The ring $`\operatorname{analyticGerms}(\mathbb{k}, a)` ({forward}`TauCeti.analyticGerms`) is the
+subring of function germs at $`a` represented by functions analytic at $`a`. Equality is ordinary
+equality of germs, so restriction to smaller neighborhoods requires no additional identifications.
+Analytic maps induce ring homomorphisms by pullback. These rings allow operations on local analytic
+functions to be compared independently of the representatives and neighborhoods used to construct
+them. Locally inverse analytic maps give ring
 equivalences ({forward}`TauCeti.analyticGerms.equivOfInverse`), without choosing representatives.
-The subring construction follows {name (scope := "TauCeti.Analysis.Meromorphic.Germ")}`TauCeti.meromorphicGerms`, using ordinary neighborhoods and
-{name}`AnalyticAt` in place of punctured neighborhoods and {name}`MeromorphicAt`. The local-inverse
-construction is analogous to {name (scope := "TauCeti.Analysis.Meromorphic.Pullback")}`OpenPartialHomeomorph.meromorphicGermsEquiv`.
+The subring construction follows
+{name (scope := "TauCeti.Analysis.Meromorphic.Germ")}`TauCeti.meromorphicGerms`, using ordinary
+neighborhoods and {name}`AnalyticAt` in place of punctured neighborhoods and
+{name (scope := "Mathlib.Analysis.Meromorphic.Basic")}`MeromorphicAt`. The local-inverse
+construction is analogous to
+{name (scope := "TauCeti.Analysis.Meromorphic.Pullback")}`OpenPartialHomeomorph.meromorphicGermsEquiv`.
 
-Over any normed space over a nontrivially normed field, `TauCeti.analyticGerms 𝕜 a` is an integral
-domain ($`\operatorname{IsDomain}(\operatorname{analyticGerms}(\mathbb{k}, a))`): restricting power series to lines reduces zero-divisor
-cancellation to the one-dimensional isolated-zeros principle. On finite coordinate spaces
-$`\sigma \to \mathbb{k}`, coordinate polynomials act on analytic germs as polynomial functions
-({forward}`TauCeti.analyticGerms.mvPolynomialAlgebra`), mirroring
+Over any normed space over a nontrivially normed field,
+$`\operatorname{analyticGerms}(\mathbb{k}, a)` is an integral domain
+($`\operatorname{IsDomain}(\operatorname{analyticGerms}(\mathbb{k}, a))`): restricting power
+series to lines reduces zero-divisor cancellation to the one-dimensional isolated-zeros principle.
+On finite coordinate spaces $`\sigma \to \mathbb{k}`, coordinate polynomials act on analytic germs
+as polynomial functions ({forward}`TauCeti.analyticGerms.mvPolynomialAlgebra`), mirroring
 {name}`Filter.Germ.mvPolynomialAlgebra` so that algebraicity of an analytic germ over
 $`\operatorname{MvPolynomial}(\sigma, \mathbb{k})` characterizes local polynomial relations
 ({forward}`TauCeti.analyticGerms.isAlgebraic_ofAnalyticAt_iff`).
@@ -394,8 +399,8 @@ theorem coe_mvPolynomialAlgebra_algebraMap (a : σ → 𝕜) (p : MvPolynomial �
   rw [RingHom.algebraMap_toAlgebra]
   rfl
 
-/-- Evaluating $`P \in \operatorname{MvPolynomial}(\sigma, \mathbb{k})[X]` at an analytic germ and coercing to {lean}`Germ (𝓝 a) 𝕜`
-agrees with evaluating {lean}`P` at the coerced germ. -/
+/-- Evaluating $`P \in \operatorname{MvPolynomial}(\sigma, \mathbb{k})[X]` at an analytic germ and
+coercing to {lean}`Germ (𝓝 a) 𝕜` agrees with evaluating {lean}`P` at the coerced germ. -/
 theorem coe_aeval {a : σ → 𝕜} (φ : analyticGerms 𝕜 a) (P : Polynomial (MvPolynomial σ 𝕜)) :
     ((Polynomial.aeval φ P : analyticGerms 𝕜 a) : Germ (𝓝 a) 𝕜) =
       Polynomial.aeval (φ : Germ (𝓝 a) 𝕜) P := by

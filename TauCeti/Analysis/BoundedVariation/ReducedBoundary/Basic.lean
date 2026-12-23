@@ -16,82 +16,92 @@ import TauCeti.Analysis.BoundedVariation.RelativeIsoperimetric
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import TauCeti.MeasureTheory.Covering.Besicovitch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced boundary and the measure-theoretic outer normal
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` and `s` a set of
-locally finite perimeter in `Ω`. The derivative of its indicator is the vector measure
-`Dχ_s = σ |Dχ_s|`, where `|Dχ_s|` is the perimeter measure (`TauCeti.variationMeasure`) and `σ` is
-the polar density (`TauCeti.polarDensity`). A point `x ∈ Ω` belongs to the **reduced boundary**
-`∂*s` (`TauCeti.reducedBoundary`) when the averages
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` and $`s` a set of
+locally finite perimeter in $`\Omega`. The derivative of its indicator is the vector measure
+$`D\chi_s = \sigma \, |D\chi_s|`, where $`|D\chi_s|` is the perimeter measure
+({name}`TauCeti.variationMeasure`) and $`\sigma` is the polar density
+({name}`TauCeti.polarDensity`). A point $`x \in \Omega` belongs to the *reduced boundary*
+$`\partial\cdot s` ({forward}`TauCeti.reducedBoundary`) when the averages
 
-`⨍_{closedBall x r} σ d|Dχ_s| = Dχ_s (closedBall x r) / |Dχ_s| (closedBall x r)`
+$`\unicode{x2A0D}_{\operatorname{closedBall}(x, r)} \sigma \, d|D\chi_s| = D\chi_s(\operatorname{closedBall}(x, r)) / |D\chi_s|(\operatorname{closedBall}(x, r))`
 
-converge, as `r → 0⁺`, to a unit vector. The **measure-theoretic outer normal**
-`ν_s x` (`TauCeti.outerNormal`) is minus that limit, so that `Dχ_s = -ν_s |Dχ_s|`.
+converge, as $`r \to 0^+`, to a unit vector. The *measure-theoretic outer normal* $`\nu_s x`
+({forward}`TauCeti.outerNormal`) is minus that limit, so that $`D\chi_s = -\nu_s \, |D\chi_s|`.
 
 These are the objects of De Giorgi's structure theorem for sets of finite perimeter. This file
 proves their basic properties.
 
-* The perimeter measure is concentrated on the reduced boundary, and the outer normal is `-σ`
-  at `|Dχ_s|`-almost every point (`TauCeti.ae_mem_reducedBoundary`,
-  `TauCeti.ae_outerNormal_eq`). This is Lebesgue's differentiation theorem for `σ` against the
-  Radon measure `|Dχ_s|` on `Ω`, which is available because `Ω` inherits the Besicovitch
-  covering property (`Besicovitch.ae_tendsto_average_closedBall`). Consequently the
-  **Gauss–Green formula** `∫_s div φ = ∫ ⟪φ, ν_s⟫ d|Dχ_s|` holds for every `C¹` vector field `φ`
-  with compact support in `Ω`, where `div φ = tr (Dφ)`
-  (`TauCeti.integral_trace_fderiv_mul_indicator_eq_integral_inner_outerNormal`). It is the case
-  `u = χ_s` of integration by parts against `C¹` vector fields,
-  `∫ u div φ dμ = -∫ ⟪φ, σ_u⟫ d|Du|`
-  (`TauCeti.integral_trace_fderiv_mul_eq_neg_integral_inner_polarDensity`).
-* A point of the reduced boundary forces `s` to have locally finite perimeter in `Ω`
-  (`TauCeti.locallyIntegrableOn_and_totalVariationOn_ne_top_of_mem_reducedBoundary`), and in
-  particular to be null-measurable on `Ω`
-  (`TauCeti.nullMeasurableSet_restrict_of_mem_reducedBoundary`), so otherwise `∂*s` is empty
-  (`TauCeti.reducedBoundary_eq_empty_of_not`).
-* Every point of the reduced boundary lies in the support of `|Dχ_s|`
-  (`TauCeti.variationMeasure_preimage_closedBall_ne_zero`). Hence `s` has nonzero perimeter and
-  positive measure in every small ball around it (`TauCeti.perimeter_ball_ne_zero`,
-  `TauCeti.measure_inter_ball_pos`). Its perimeter in a small ball `ball x r` is at most the
-  perimeter measure of `closedBall x r`, as for any point of `Ω` when `s` has locally finite
-  perimeter (`TauCeti.eventually_perimeter_ball_le_variationMeasure_closedBall`,
-  `TauCeti.eventually_perimeter_ball_le_variationMeasure_closedBall_of_mem_reducedBoundary`), and
-  it is nonzero when `s` and its complement both charge the ball
-  (`TauCeti.variationMeasure_closedBall_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`).
-  Moreover,
-  when `μ` is an additive Haar measure, the point lies in the topological frontier of `s`
-  (`TauCeti.reducedBoundary_subset_frontier`). Then `|Dχ_s|` vanishes off the frontier
-  (`TauCeti.variationMeasure_indicator_compl_frontier_eq_zero`).
-* The outer normal concentrates at `ν_s x` in mean at every point `x` of the reduced boundary:
-  `⨍_{closedBall x r} ‖ν_s - ν_s x‖ d|Dχ_s| → 0`
-  (`TauCeti.tendsto_setLIntegral_enorm_outerNormal_sub_div`). The averages of the unit vectors
-  `ν_s` tend to the unit vector `ν_s x`, and for unit vectors `‖a - ν‖² = 2 (1 - ⟪a, ν⟫)`.
-* The reduced boundary and the outer normal only depend on `s` almost everywhere on `Ω`
-  (`TauCeti.reducedBoundary_congr_ae`, `TauCeti.outerNormal_congr_ae`); in particular
-  `∂*(s ∩ Ω) = ∂*s` (`TauCeti.reducedBoundary_inter_opens`). When `μ` is an additive
-  Haar measure, the complement has the same reduced boundary with the opposite normal
-  (`TauCeti.reducedBoundary_compl`, `TauCeti.outerNormal_compl`), and the whole space has empty
-  reduced boundary (`TauCeti.reducedBoundary_univ`). The empty set has empty reduced boundary
-  against any measure (`TauCeti.reducedBoundary_empty`).
+* The perimeter measure is concentrated on the reduced boundary, and the outer normal is $`-\sigma`
+  at $`|D\chi_s|`-almost every point ({forward}`TauCeti.ae_mem_reducedBoundary`,
+  {forward}`TauCeti.ae_outerNormal_eq`). This is Lebesgue's differentiation theorem for $`\sigma`
+  against the Radon measure $`|D\chi_s|` on $`\Omega`, which is available because $`\Omega` inherits
+  the Besicovitch covering property ({name}`Besicovitch.ae_tendsto_average_closedBall`).
+  Consequently the *Gauss–Green formula*
+  $`\int_s \operatorname{div} \varphi = \int \langle \varphi, \nu_s \rangle \, d|D\chi_s|` holds for
+  every $`C^1` vector field $`\varphi` with compact support in $`\Omega`, where
+  $`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)`
+  ({forward}`TauCeti.integral_trace_fderiv_mul_indicator_eq_integral_inner_outerNormal`). It is the
+  case $`u = \chi_s` of integration by parts against $`C^1` vector fields,
+  $`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, \sigma_u \rangle \, d|Du|`
+  ({name}`TauCeti.integral_trace_fderiv_mul_eq_neg_integral_inner_polarDensity`).
+* A point of the reduced boundary forces $`s` to have locally finite perimeter in $`\Omega`
+  ({forward}`TauCeti.locallyIntegrableOn_and_totalVariationOn_ne_top_of_mem_reducedBoundary`), and
+  in particular to be null-measurable on $`\Omega`
+  ({forward}`TauCeti.nullMeasurableSet_restrict_of_mem_reducedBoundary`), so otherwise
+  $`\partial\cdot s` is empty ({forward}`TauCeti.reducedBoundary_eq_empty_of_not`).
+* Every point of the reduced boundary lies in the support of $`|D\chi_s|`
+  ({forward}`TauCeti.variationMeasure_preimage_closedBall_ne_zero`). Hence $`s` has nonzero
+  perimeter and positive measure in every small ball around it
+  ({forward}`TauCeti.perimeter_ball_ne_zero`, {forward}`TauCeti.measure_inter_ball_pos`). Its
+  perimeter in a small ball $`\operatorname{ball}(x, r)` is at most the perimeter measure of
+  $`\operatorname{closedBall}(x, r)`, as for any point of $`\Omega` when $`s` has locally finite
+  perimeter ({forward}`TauCeti.eventually_perimeter_ball_le_variationMeasure_closedBall`,
+  {forward}`TauCeti.eventually_perimeter_ball_le_variationMeasure_closedBall_of_mem_reducedBoundary`),
+  and it is nonzero when $`s` and its complement both charge the ball
+  ({forward}`TauCeti.variationMeasure_closedBall_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`).
+  Moreover, when $`\mu` is an additive Haar measure, the point lies in the topological frontier of
+  $`s` ({forward}`TauCeti.reducedBoundary_subset_frontier`). Then $`|D\chi_s|` vanishes off the
+  frontier ({forward}`TauCeti.variationMeasure_indicator_compl_frontier_eq_zero`).
+* The outer normal concentrates at $`\nu_s x` in mean at every point $`x` of the reduced boundary:
+  $`\unicode{x2A0D}_{\operatorname{closedBall}(x, r)} \|\nu_s - \nu_s x\| \, d|D\chi_s| \to 0`
+  ({forward}`TauCeti.tendsto_setLIntegral_enorm_outerNormal_sub_div`). The averages of the unit
+  vectors $`\nu_s` tend to the unit vector $`\nu_s x`, and for unit vectors
+  $`\|a - \nu\|^2 = 2(1 - \langle a, \nu \rangle)`.
+* The reduced boundary and the outer normal only depend on $`s` almost everywhere on $`\Omega`
+  ({forward}`TauCeti.reducedBoundary_congr_ae`, {forward}`TauCeti.outerNormal_congr_ae`); in
+  particular $`\partial\cdot(s \cap \Omega) = \partial\cdot s`
+  ({forward}`TauCeti.reducedBoundary_inter_opens`). When $`\mu` is an additive Haar measure, the
+  complement has the same reduced boundary with the opposite normal
+  ({forward}`TauCeti.reducedBoundary_compl`, {forward}`TauCeti.outerNormal_compl`), and the whole
+  space has empty reduced boundary ({forward}`TauCeti.reducedBoundary_univ`). The empty set has
+  empty reduced boundary against any measure ({forward}`TauCeti.reducedBoundary_empty`).
 * Both the reduced boundary and the outer normal are Borel measurable
-  (`TauCeti.measurableSet_reducedBoundary`, `TauCeti.measurable_outerNormal`,
-  `TauCeti.stronglyMeasurable_outerNormal`): for fixed `r > 0` the closed-ball average is strongly
-  measurable in `x`, and for fixed `x` it is eventually right-continuous in `r`.
+  ({forward}`TauCeti.measurableSet_reducedBoundary`, {forward}`TauCeti.measurable_outerNormal`,
+  {forward}`TauCeti.stronglyMeasurable_outerNormal`): for fixed $`r > 0` the closed-ball average is
+  strongly measurable in $`x`, and for fixed $`x` it is eventually right-continuous in $`r`.
 
-The definition uses closed balls, matching `TauCeti.HasDensityAt`; it does not require `x` to lie
-in the support of `|Dχ_s|`, since a unit limit forces this. When `s` does not have locally finite
-perimeter in `Ω`, the perimeter measure is zero by convention and the reduced boundary is empty.
+The definition uses closed balls, matching
+{name (scope := "TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic")}`TauCeti.HasDensityAt`; it
+does not require $`x` to lie in the support of $`|D\chi_s|`, since a unit limit forces this. When
+$`s` does not have locally finite perimeter in $`\Omega`, the perimeter measure is zero by
+convention and the reduced boundary is empty.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §15.1 (Definition 15.1
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §15.1 (Definition 15.1
   and Proposition 15.5) and Chapter 15 (blow-ups at points of the reduced boundary).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.7.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.1.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §12.1 (the
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §12.1 (the
   Gauss–Green measure of a set of locally finite perimeter).
 -/
 
@@ -107,21 +117,23 @@ open scoped ENNReal Topology RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω : Opens E} {s t : Set E} {x : E}
 
-/-- The **reduced boundary** `∂*s` of `s` in the open set `Ω`: the points `x ∈ Ω` at which the
-averages of the polar density `σ` of `Dχ_s` over `closedBall x r`, against the perimeter measure
-`|Dχ_s|`, converge to a unit vector as `r → 0⁺`. When `|Dχ_s| (closedBall x r)` is positive and
-finite, these averages are the ratios `Dχ_s (closedBall x r) / |Dχ_s| (closedBall x r)`. -/
+/-- The *reduced boundary* $`\partial\cdot s` of {lean}`s` in the open set {lean}`Ω`: the points
+$`x \in \Omega` at which the averages of the polar density $`\sigma` of $`D\chi_s` over
+$`\operatorname{closedBall}(x, r)`, against the perimeter measure $`|D\chi_s|`, converge to a unit
+vector as $`r \to 0^+`. When $`|D\chi_s|(\operatorname{closedBall}(x, r))` is positive and finite,
+these averages are the ratios
+$`D\chi_s(\operatorname{closedBall}(x, r)) / |D\chi_s|(\operatorname{closedBall}(x, r))`. -/
 def reducedBoundary (μ : Measure E) (Ω : Opens E) (s : Set E) : Set E :=
   {x | x ∈ Ω ∧ ∃ ν : E, ‖ν‖ = 1 ∧
     Tendsto (fun r => ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
       polarDensity μ Ω (s.indicator 1) y ∂variationMeasure μ Ω (s.indicator 1)) (𝓝[>] 0) (𝓝 ν)}
 
-/-- The **measure-theoretic outer normal** `ν_s x` of `s` in `Ω`: minus the limit, as `r → 0⁺`,
-of the averages of the polar density of `Dχ_s` over `closedBall x r` against `|Dχ_s|`. At points
-of the reduced boundary it is a unit vector (`TauCeti.norm_outerNormal`), and
-`Dχ_s = -ν_s |Dχ_s|`
-(`TauCeti.integral_trace_fderiv_mul_indicator_eq_integral_inner_outerNormal`). Elsewhere its
-value carries no meaning. -/
+/-- The *measure-theoretic outer normal* $`\nu_s x` of {lean}`s` in {lean}`Ω`: minus the limit, as
+$`r \to 0^+`, of the averages of the polar density of $`D\chi_s` over
+$`\operatorname{closedBall}(x, r)` against $`|D\chi_s|`. At points of the reduced boundary it is a
+unit vector ({forward}`TauCeti.norm_outerNormal`), and $`D\chi_s = -\nu_s \, |D\chi_s|`
+({forward}`TauCeti.integral_trace_fderiv_mul_indicator_eq_integral_inner_outerNormal`). Elsewhere
+its value carries no meaning. -/
 def outerNormal (μ : Measure E) (Ω : Opens E) (s : Set E) (x : E) : E :=
   -limUnder (𝓝[>] (0 : ℝ)) fun r => ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
     polarDensity μ Ω (s.indicator 1) y ∂variationMeasure μ Ω (s.indicator 1)
@@ -132,11 +144,11 @@ theorem mem_reducedBoundary : x ∈ reducedBoundary μ Ω s ↔ x ∈ Ω ∧ ∃
       polarDensity μ Ω (s.indicator 1) y ∂variationMeasure μ Ω (s.indicator 1)) (𝓝[>] 0) (𝓝 ν) :=
   Iff.rfl
 
-/-- The reduced boundary of `s` in `Ω` lies in `Ω`. -/
+/-- The reduced boundary of {lean}`s` in {lean}`Ω` lies in {lean}`Ω`. -/
 theorem reducedBoundary_subset : reducedBoundary μ Ω s ⊆ Ω := fun _ hx => hx.1
 
-/-- At a point of the reduced boundary, the averages of the polar density of `Dχ_s` over shrinking
-closed balls tend to `-ν_s x`. -/
+/-- At a point of the reduced boundary, the averages of the polar density of $`D\chi_s` over
+shrinking closed balls tend to $`-\nu_s x`. -/
 theorem tendsto_setAverage_polarDensity (hx : x ∈ reducedBoundary μ Ω s) :
     Tendsto (fun r => ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
       polarDensity μ Ω (s.indicator 1) y ∂variationMeasure μ Ω (s.indicator 1)) (𝓝[>] 0)
@@ -145,8 +157,8 @@ theorem tendsto_setAverage_polarDensity (hx : x ∈ reducedBoundary μ Ω s) :
   rw [outerNormal, neg_neg]
   exact tendsto_nhds_limUnder ⟨ν, hν⟩
 
-/-- If the averages of the polar density of `Dχ_s` over shrinking closed balls around `x` tend to
-`ν`, then the outer normal at `x` is `-ν`. -/
+/-- If the averages of the polar density of $`D\chi_s` over shrinking closed balls around {lean}`x`
+tend to {lean}`ν`, then the outer normal at {lean}`x` is $`-\nu`. -/
 theorem outerNormal_eq_of_tendsto {ν : E}
     (h : Tendsto (fun r => ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
       polarDensity μ Ω (s.indicator 1) y ∂variationMeasure μ Ω (s.indicator 1)) (𝓝[>] 0) (𝓝 ν)) :
@@ -159,8 +171,8 @@ theorem norm_outerNormal (hx : x ∈ reducedBoundary μ Ω s) : ‖outerNormal �
   obtain ⟨-, ν, hν1, hν⟩ := hx
   rw [outerNormal_eq_of_tendsto hν, norm_neg, hν1]
 
-/-- **The reduced boundary lies in the support of the perimeter measure.** Every closed ball of
-positive radius around a point of `∂*s` has positive `|Dχ_s|` measure. -/
+/-- *The reduced boundary lies in the support of the perimeter measure.* Every closed ball of
+positive radius around a point of $`\partial\cdot s` has positive $`|D\chi_s|` measure. -/
 theorem variationMeasure_preimage_closedBall_ne_zero (hx : x ∈ reducedBoundary μ Ω s) {r : ℝ}
     (hr : 0 < r) :
     variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' closedBall x r) ≠ 0 := by
@@ -175,9 +187,9 @@ theorem variationMeasure_preimage_closedBall_ne_zero (hx : x ∈ reducedBoundary
   have hν0 := tendsto_nhds_unique hν (tendsto_const_nhds.congr' (h.mono fun _ h => h.symm))
   simp [hν0] at hν1
 
-/-- A point of the reduced boundary forces `s` to have locally finite perimeter in `Ω`: its
-indicator is locally integrable on `Ω` and has finite total variation near every compact subset
-of `Ω`. -/
+/-- A point of the reduced boundary forces {lean}`s` to have locally finite perimeter in {lean}`Ω`:
+its indicator is locally integrable on {lean}`Ω` and has finite total variation near every compact
+subset of {lean}`Ω`. -/
 theorem locallyIntegrableOn_and_totalVariationOn_ne_top_of_mem_reducedBoundary
     (hx : x ∈ reducedBoundary μ Ω s) :
     LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ ∧ ∀ K, IsCompact K → K ⊆ Ω →
@@ -186,7 +198,7 @@ theorem locallyIntegrableOn_and_totalVariationOn_ne_top_of_mem_reducedBoundary
   exact variationMeasure_preimage_closedBall_ne_zero hx one_pos
     (by simp [variationMeasure_eq_zero_of_not h])
 
-/-- The reduced boundary is empty unless `s` has locally finite perimeter in `Ω`. -/
+/-- The reduced boundary is empty unless {lean}`s` has locally finite perimeter in {lean}`Ω`. -/
 theorem reducedBoundary_eq_empty_of_not (h : ¬(LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ ∧
     ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U (s.indicator 1) ≠ ∞)) :
@@ -194,20 +206,21 @@ theorem reducedBoundary_eq_empty_of_not (h : ¬(LocallyIntegrableOn (s.indicator
   eq_empty_of_forall_notMem fun _ hx =>
     h (locallyIntegrableOn_and_totalVariationOn_ne_top_of_mem_reducedBoundary hx)
 
-/-- A point of the reduced boundary forces `s` to be null-measurable on `Ω`. -/
+/-- A point of the reduced boundary forces {lean}`s` to be null-measurable on {lean}`Ω`. -/
 theorem nullMeasurableSet_restrict_of_mem_reducedBoundary (hx : x ∈ reducedBoundary μ Ω s) :
     NullMeasurableSet s (μ.restrict Ω) :=
   (aemeasurable_indicator_const_iff (1 : ℝ)).1
     (locallyIntegrableOn_and_totalVariationOn_ne_top_of_mem_reducedBoundary
       hx).1.aestronglyMeasurable.aemeasurable
 
-/-- A point of the reduced boundary of `s` in `Ω` forces `s ∩ Ω` to be null-measurable. -/
+/-- A point of the reduced boundary of {lean}`s` in {lean}`Ω` forces $`s \cap \Omega` to be
+null-measurable. -/
 theorem nullMeasurableSet_inter_of_mem_reducedBoundary (hx : x ∈ reducedBoundary μ Ω s) :
     NullMeasurableSet (s ∩ Ω) μ :=
   (nullMeasurableSet_restrict Ω.isOpen.measurableSet.nullMeasurableSet).1
     (nullMeasurableSet_restrict_of_mem_reducedBoundary hx)
 
-/-- At a point of the reduced boundary, the perimeter of `s` in every ball around the point is
+/-- At a point of the reduced boundary, the perimeter of {lean}`s` in every ball around the point is
 nonzero. -/
 theorem perimeter_ball_ne_zero (hx : x ∈ reducedBoundary μ Ω s) {r : ℝ} (hr : 0 < r) :
     perimeter μ ⟨ball x r, isOpen_ball⟩ s ≠ 0 := by
@@ -226,8 +239,8 @@ theorem perimeter_ball_ne_zero (hx : x ∈ reducedBoundary μ Ω s) {r : ℝ} (h
   exact variationMeasure_preimage_closedBall_ne_zero hx (half_pos hρ)
     (measure_mono_null (preimage_mono (closedBall_subset_ball (half_lt_self hρ))) hU)
 
-/-- For a set of locally finite perimeter in `Ω`, the perimeter of `s` in a ball `ball x r ⊆ Ω`
-is at most the perimeter measure of `closedBall x r`. -/
+/-- For a set of locally finite perimeter in {lean}`Ω`, the perimeter of {lean}`s` in a ball
+{lean}`ball x r ⊆ Ω` is at most the perimeter measure of {lean}`closedBall x r`. -/
 theorem perimeter_ball_le_variationMeasure_closedBall
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -238,11 +251,11 @@ theorem perimeter_ball_le_variationMeasure_closedBall
   rw [perimeter_def, ← variationMeasure_preimage_coe hu hfin (U := ⟨ball x r, isOpen_ball⟩) hr]
   exact measure_mono (preimage_mono ball_subset_closedBall)
 
-/-- **The perimeter measure charges a ball that `s` splits.** For a set of locally finite
-perimeter in `Ω` and a ball `ball x r ⊆ Ω` such that both `s ∩ ball x r` and `ball x r \ s` have
-nonzero measure, the perimeter measure of `closedBall x r` is nonzero: by the Poincaré inequality
-`s` has nonzero perimeter in `ball x r`
-(`TauCeti.perimeter_ball_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`). -/
+/-- *The perimeter measure charges a ball that {lean}`s` splits.* For a set of locally finite
+perimeter in {lean}`Ω` and a ball {lean}`ball x r ⊆ Ω` such that both {lean}`s ∩ ball x r` and
+{lean}`ball x r \ s` have nonzero measure, the perimeter measure of {lean}`closedBall x r` is
+nonzero: by the Poincaré inequality {lean}`s` has nonzero perimeter in {lean}`ball x r`
+({name}`TauCeti.perimeter_ball_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero`). -/
 theorem variationMeasure_closedBall_ne_zero_of_measure_inter_ne_zero_of_measure_sdiff_ne_zero
     [μ.IsAddHaarMeasure] (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -254,8 +267,9 @@ theorem variationMeasure_closedBall_ne_zero_of_measure_inter_ne_zero_of_measure_
       (hu.mono_set hr).aestronglyMeasurable.aemeasurable) hin hout
     (nonpos_iff_eq_zero.1 ((perimeter_ball_le_variationMeasure_closedBall hu hfin hr).trans_eq h0))
 
-/-- For a set of locally finite perimeter in `Ω` and a point `x ∈ Ω`, for every small `r > 0`, the
-perimeter of `s` in `ball x r` is at most the perimeter measure of `closedBall x r`. -/
+/-- For a set of locally finite perimeter in {lean}`Ω` and a point $`x \in \Omega`, for every small
+$`r > 0`, the perimeter of {lean}`s` in $`\operatorname{ball}(x, r)` is at most the perimeter
+measure of $`\operatorname{closedBall}(x, r)`. -/
 theorem eventually_perimeter_ball_le_variationMeasure_closedBall
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -267,8 +281,9 @@ theorem eventually_perimeter_ball_le_variationMeasure_closedBall
   filter_upwards [Ioc_mem_nhdsGT hε] with r hr
   exact perimeter_ball_le_variationMeasure_closedBall hu hfin ((ball_subset_ball hr.2).trans hεΩ)
 
-/-- At a point of the reduced boundary, for every small `r > 0`, the perimeter of `s` in
-`ball x r` is at most the perimeter measure of `closedBall x r`. -/
+/-- At a point of the reduced boundary, for every small $`r > 0`, the perimeter of {lean}`s` in
+$`\operatorname{ball}(x, r)` is at most the perimeter measure of $`\operatorname{closedBall}(x, r)`.
+-/
 theorem eventually_perimeter_ball_le_variationMeasure_closedBall_of_mem_reducedBoundary
     (hx : x ∈ reducedBoundary μ Ω s) :
     ∀ᶠ r in 𝓝[>] 0, perimeter μ ⟨ball x r, isOpen_ball⟩ s ≤
@@ -276,7 +291,7 @@ theorem eventually_perimeter_ball_le_variationMeasure_closedBall_of_mem_reducedB
   have h := locallyIntegrableOn_and_totalVariationOn_ne_top_of_mem_reducedBoundary hx
   eventually_perimeter_ball_le_variationMeasure_closedBall h.1 h.2 (reducedBoundary_subset hx)
 
-/-- At a point of the reduced boundary, `s` charges every ball around the point. -/
+/-- At a point of the reduced boundary, {lean}`s` charges every ball around the point. -/
 theorem measure_inter_ball_pos (hx : x ∈ reducedBoundary μ Ω s) {r : ℝ} (hr : 0 < r) :
     0 < μ (s ∩ ball x r) := by
   refine pos_iff_ne_zero.2 fun h0 => perimeter_ball_ne_zero hx hr ?_
@@ -284,8 +299,8 @@ theorem measure_inter_ball_pos (hx : x ∈ reducedBoundary μ Ω s) {r : ℝ} (h
   rw [perimeter_congr_ae (t := ∅), perimeter_empty]
   rw [Opens.coe_mk, ae_eq_empty, Measure.restrict_apply' measurableSet_ball, h0]
 
-/-- **The reduced boundary lies in the topological frontier.** Near a point outside the frontier
-of `s`, the indicator of `s` is constant, so the perimeter measure vanishes there. -/
+/-- *The reduced boundary lies in the topological frontier.* Near a point outside the frontier
+of {lean}`s`, the indicator of {lean}`s` is constant, so the perimeter measure vanishes there. -/
 theorem reducedBoundary_subset_frontier [μ.IsAddHaarMeasure] :
     reducedBoundary μ Ω s ⊆ frontier s := by
   intro x hx
@@ -307,9 +322,9 @@ theorem reducedBoundary_subset_frontier [μ.IsAddHaarMeasure] :
     filter_upwards [ae_restrict_mem measurableSet_ball] with y hy
     simpa using h (hrV hy).1
 
-/-- **The perimeter measure lives on the topological frontier.** Against an additive Haar measure,
-`|Dχ_s|` gives no mass to the points of `Ω` outside the frontier of `s`. No measurability of `s`
-is needed. -/
+/-- *The perimeter measure lives on the topological frontier.* Against an additive Haar measure,
+$`|D\chi_s|` gives no mass to the points of {lean}`Ω` outside the frontier of {lean}`s`. No
+measurability of {lean}`s` is needed. -/
 theorem variationMeasure_indicator_compl_frontier_eq_zero [μ.IsAddHaarMeasure] :
     variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' (frontier s)ᶜ) = 0 := by
   by_cases h : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ ∧ ∀ K, IsCompact K → K ⊆ Ω →
@@ -323,8 +338,8 @@ theorem variationMeasure_indicator_compl_frontier_eq_zero [μ.IsAddHaarMeasure] 
     exact perimeter_eq_zero_of_disjoint_frontier (disjoint_left.2 fun _ hx hxV => hxV.1 hx)
   · simp [variationMeasure_eq_zero_of_not h]
 
-/-- At `|Dχ_s|`-almost every point the polar density has norm one and is the limit of its averages
-over shrinking closed balls. -/
+/-- At $`|D\chi_s|`-almost every point the polar density has norm one and is the limit of its
+averages over shrinking closed balls. -/
 private theorem ae_tendsto_setAverage_polarDensity :
     ∀ᵐ y : Ω ∂variationMeasure μ Ω (s.indicator 1), ‖polarDensity μ Ω (s.indicator 1) y‖ = 1 ∧
       Tendsto (fun r => ⨍ z in ((↑) : Ω → E) ⁻¹' closedBall (y : E) r,
@@ -339,24 +354,26 @@ private theorem ae_tendsto_setAverage_polarDensity :
     simpa only [Subtype.preimage_closedBall] using ⟨h1, hy⟩
   · simp [variationMeasure_eq_zero_of_not h]
 
-/-- **The perimeter measure is concentrated on the reduced boundary**: `|Dχ_s|`-almost every point
-of `Ω` lies in `∂*s`. -/
+/-- *The perimeter measure is concentrated on the reduced boundary*: $`|D\chi_s|`-almost every point
+of {lean}`Ω` lies in $`\partial\cdot s`. -/
 theorem ae_mem_reducedBoundary :
     ∀ᵐ y : Ω ∂variationMeasure μ Ω (s.indicator 1), ↑y ∈ reducedBoundary μ Ω s := by
   filter_upwards [ae_tendsto_setAverage_polarDensity] with y ⟨h1, hy⟩
   exact ⟨y.property, _, h1, hy⟩
 
-/-- The outer normal is minus the polar density of `Dχ_s` at `|Dχ_s|`-almost every point. -/
+/-- The outer normal is minus the polar density of $`D\chi_s` at $`|D\chi_s|`-almost every point. -/
 theorem ae_outerNormal_eq :
     ∀ᵐ y : Ω ∂variationMeasure μ Ω (s.indicator 1),
       outerNormal μ Ω s y = -polarDensity μ Ω (s.indicator 1) y := by
   filter_upwards [ae_tendsto_setAverage_polarDensity] with y hy
   exact outerNormal_eq_of_tendsto hy.2
 
-/-- **The Gauss–Green formula, `Dχ_s = -ν_s |Dχ_s|`.** For a set `s` of locally finite perimeter
-in `Ω`, the outer normal `ν_s` represents the distributional derivative of the indicator against
-the perimeter measure: `∫_s div φ dμ = ∫ ⟪φ, ν_s⟫ d|Dχ_s|` for every `C¹` vector field `φ` with
-compact support in `Ω`, where `div φ = tr (Dφ)`. -/
+/-- *The Gauss–Green formula, $`D\chi_s = -\nu_s \, |D\chi_s|`.* For a set {lean}`s` of locally
+finite perimeter in {lean}`Ω`, the outer normal $`\nu_s` represents the distributional derivative of
+the indicator against the perimeter measure:
+$`\int_s \operatorname{div} \varphi \, d\mu = \int \langle \varphi, \nu_s \rangle \, d|D\chi_s|` for
+every $`C^1` vector field {lean}`φ` with compact support in {lean}`Ω`, where
+$`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)`. -/
 theorem integral_trace_fderiv_mul_indicator_eq_integral_inner_outerNormal
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -381,9 +398,10 @@ theorem integrableOn_outerNormal {S : Set Ω} (hS : variationMeasure μ Ω (s.in
   · filter_upwards [ae_restrict_of_ae ae_mem_reducedBoundary] with y hy
     exact (norm_outerNormal hy).le
 
-/-- At a point `x` of the reduced boundary, for every `η > 0` and every small `r`, the perimeter
-measure of `closedBall x r` is finite and
-`∫_{closedBall x r} ‖ν_s - ν_s x‖ d|Dχ_s| ≤ 2 η |Dχ_s| (closedBall x r)`. -/
+/-- At a point {lean}`x` of the reduced boundary, for every $`\eta > 0` and every small $`r`, the
+perimeter measure of $`\operatorname{closedBall}(x, r)` is finite and
+$`\int_{\operatorname{closedBall}(x, r)} \|\nu_s - \nu_s x\| \, d|D\chi_s| \le 2 \eta \, |D\chi_s|(\operatorname{closedBall}(x, r))`.
+-/
 theorem eventually_setIntegral_norm_outerNormal_sub_le
     (hx : x ∈ reducedBoundary μ Ω s) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ r in 𝓝[>] 0,
@@ -443,11 +461,12 @@ theorem eventually_setIntegral_norm_outerNormal_sub_le
           nlinarith [mul_lt_mul_of_pos_left hr (one_div_pos.2 hη)]
         nlinarith [measureReal_nonneg (μ := lam) (s := S)]
 
-/-- **Concentration of the outer normal at the reduced boundary.** At a point `x` of the reduced
-boundary of `s` in `Ω`, the mean deviation of the outer normal from `ν_s x` over small closed
-balls tends to zero:
+/-- *Concentration of the outer normal at the reduced boundary.* At a point {lean}`x` of the reduced
+boundary of {lean}`s` in {lean}`Ω`, the mean deviation of the outer normal from $`\nu_s x` over
+small closed balls tends to zero:
 
-`(∫_{closedBall x r} ‖ν_s - ν_s x‖ d|Dχ_s|) / |Dχ_s| (closedBall x r) → 0`  as `r → 0⁺`. -/
+$`\left(\int_{\operatorname{closedBall}(x, r)} \|\nu_s - \nu_s x\| \, d|D\chi_s|\right) / |D\chi_s|(\operatorname{closedBall}(x, r)) \to 0`
+as $`r \to 0^+`. -/
 theorem tendsto_setLIntegral_enorm_outerNormal_sub_div (hx : x ∈ reducedBoundary μ Ω s) :
     Tendsto (fun r => (∫⁻ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
         ‖outerNormal μ Ω s y - outerNormal μ Ω s x‖ₑ ∂variationMeasure μ Ω (s.indicator 1)) /
@@ -472,7 +491,8 @@ theorem tendsto_setLIntegral_enorm_outerNormal_sub_div (hx : x ∈ reducedBounda
 
 /-! ### Invariance under null modification and complements -/
 
-/-- The averages defining the reduced boundary only depend on `s` almost everywhere on `Ω`. -/
+/-- The averages defining the reduced boundary only depend on {lean}`s` almost everywhere on
+{lean}`Ω`. -/
 private theorem setAverage_polarDensity_congr_ae (h : s =ᵐ[μ.restrict Ω] t) (x : E) (r : ℝ) :
     ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
         polarDensity μ Ω (s.indicator 1) y ∂variationMeasure μ Ω (s.indicator 1) =
@@ -483,29 +503,29 @@ private theorem setAverage_polarDensity_congr_ae (h : s =ᵐ[μ.restrict Ω] t) 
   rw [← variationMeasure_congr_ae hst]
   exact average_congr (ae_restrict_of_ae (polarDensity_congr_ae hst))
 
-/-- **Locality of the reduced boundary.** If `s = t` almost everywhere on `Ω`, they have the same
-reduced boundary in `Ω`. -/
+/-- *Locality of the reduced boundary.* If $`s = t` almost everywhere on {lean}`Ω`, they have the
+same reduced boundary in {lean}`Ω`. -/
 theorem reducedBoundary_congr_ae (h : s =ᵐ[μ.restrict Ω] t) :
     reducedBoundary μ Ω s = reducedBoundary μ Ω t := by
   ext x
   simp only [mem_reducedBoundary, setAverage_polarDensity_congr_ae h]
 
-/-- Intersecting `s` with `Ω` does not change its reduced boundary in `Ω`. -/
+/-- Intersecting {lean}`s` with {lean}`Ω` does not change its reduced boundary in {lean}`Ω`. -/
 @[simp]
 theorem reducedBoundary_inter_opens : reducedBoundary μ Ω (s ∩ Ω) = reducedBoundary μ Ω s := by
   refine reducedBoundary_congr_ae ?_
   filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with y hy
   exact ⟨fun h => h.1, fun h => ⟨h, hy⟩⟩
 
-/-- **Locality of the outer normal.** If `s = t` almost everywhere on `Ω`, they have the same
+/-- *Locality of the outer normal.* If $`s = t` almost everywhere on {lean}`Ω`, they have the same
 outer normal. -/
 theorem outerNormal_congr_ae (h : s =ᵐ[μ.restrict Ω] t) :
     outerNormal μ Ω s = outerNormal μ Ω t := by
   ext x
   simp only [outerNormal, setAverage_polarDensity_congr_ae h]
 
-/-- Against an additive Haar measure, the averages defining the reduced boundary of `sᶜ` are
-opposite to those of `s`. -/
+/-- Against an additive Haar measure, the averages defining the reduced boundary of $`s^c` are
+opposite to those of {lean}`s`. -/
 private theorem setAverage_polarDensity_compl [μ.IsAddHaarMeasure] (x : E) (r : ℝ) :
     ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
         polarDensity μ Ω (sᶜ.indicator 1) y ∂variationMeasure μ Ω (sᶜ.indicator 1) =
@@ -517,7 +537,7 @@ private theorem setAverage_polarDensity_compl [μ.IsAddHaarMeasure] (x : E) (r :
   rw [hc, variationMeasure_const_sub, ← average_neg]
   exact average_congr (ae_restrict_of_ae (polarDensity_const_sub 1))
 
-/-- **The complement has the same reduced boundary**, against an additive Haar measure. -/
+/-- *The complement has the same reduced boundary*, against an additive Haar measure. -/
 @[simp]
 theorem reducedBoundary_compl [μ.IsAddHaarMeasure] :
     reducedBoundary μ Ω sᶜ = reducedBoundary μ Ω s := by
@@ -538,7 +558,7 @@ in every ball is zero. -/
 theorem reducedBoundary_univ [μ.IsAddHaarMeasure] : reducedBoundary μ Ω (univ : Set E) = ∅ :=
   eq_empty_of_forall_notMem fun _ hx => perimeter_ball_ne_zero hx one_pos perimeter_univ
 
-/-- **The complement has the opposite outer normal** at every point of the reduced boundary,
+/-- *The complement has the opposite outer normal* at every point of the reduced boundary,
 against an additive Haar measure. -/
 theorem outerNormal_compl [μ.IsAddHaarMeasure] (hx : x ∈ reducedBoundary μ Ω s) :
     outerNormal μ Ω sᶜ x = -outerNormal μ Ω s x := by
@@ -548,8 +568,8 @@ theorem outerNormal_compl [μ.IsAddHaarMeasure] (hx : x ∈ reducedBoundary μ �
 
 /-! ### Borel measurability of the reduced boundary and outer normal -/
 
-/-- For fixed radius `r`, the closed-ball average of the polar density against `|Dχ_s|` is strongly
-measurable as a function of the centre `x`. -/
+/-- For fixed radius {lean}`r`, the closed-ball average of the polar density against $`|D\chi_s|` is
+strongly measurable as a function of the centre $`x`. -/
 private theorem stronglyMeasurable_setAverage_polarDensity (r : ℝ) :
     StronglyMeasurable fun x : E => ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,
       polarDensity μ Ω (s.indicator 1) y ∂variationMeasure μ Ω (s.indicator 1) := by
@@ -576,8 +596,9 @@ private theorem stronglyMeasurable_setAverage_polarDensity (r : ℝ) :
   ext x
   exact setAverage_eq ..
 
-/-- On an open interval `Ioo 0 b` where `|Dχ_s| (closedBall x b) < ∞` and every smaller closed ball
-has nonzero `|Dχ_s|` measure, the closed-ball average of `σ` around `x` is right-continuous. -/
+/-- On an open interval {lean}`Ioo 0 b` where $`|D\chi_s|(\operatorname{closedBall}(x, b)) < \infty`
+and every smaller closed ball has nonzero $`|D\chi_s|` measure, the closed-ball average of $`\sigma`
+around {lean}`x` is right-continuous. -/
 private theorem continuousWithinAt_setAverage_polarDensity_of_ne_top_ne_zero
     {x : E} {b : ℝ} (hfin : variationMeasure μ Ω (s.indicator 1)
       (((↑) : Ω → E) ⁻¹' closedBall x b) ≠ ∞)
@@ -629,8 +650,8 @@ private theorem continuousWithinAt_setAverage_polarDensity_of_ne_top_ne_zero
   simpa only [ContinuousWithinAt, setAverage_eq, S, integral_indicator (hSm _)] using
     hmeas_lim.smul hint_lim
 
-/-- At every centre `x : E`, the closed-ball average of the polar density against `|Dχ_s|` is
-eventually right-continuous in `r` as `r → 0⁺`. -/
+/-- At every centre $`x : E`, the closed-ball average of the polar density against $`|D\chi_s|` is
+eventually right-continuous in $`r` as $`r \to 0^+`. -/
 private theorem eventually_continuousWithinAt_setAverage_polarDensity (x : E) :
     ∀ᶠ r in 𝓝[>] 0, ContinuousWithinAt
       (fun t => ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x t,
@@ -659,18 +680,18 @@ private theorem eventually_continuousWithinAt_setAverage_polarDensity (x : E) :
       filter_upwards [Ioo_mem_nhdsGT hb₁] with r hr
       exact continuousWithinAt_setAverage_polarDensity_of_ne_top_ne_zero hfin hzero hr
 
-/-- **Strong measurability of the outer normal.** -/
+/-- *Strong measurability of the outer normal.* -/
 @[fun_prop]
 theorem stronglyMeasurable_outerNormal : StronglyMeasurable (outerNormal μ Ω s) :=
   (StronglyMeasurable.limUnder_nhdsGT (.of_forall stronglyMeasurable_setAverage_polarDensity)
     eventually_continuousWithinAt_setAverage_polarDensity).neg
 
-/-- **Borel measurability of the outer normal.** -/
+/-- *Borel measurability of the outer normal.* -/
 @[fun_prop]
 theorem measurable_outerNormal : Measurable (outerNormal μ Ω s) :=
   stronglyMeasurable_outerNormal.measurable
 
-/-- **Borel measurability of the reduced boundary.** -/
+/-- *Borel measurability of the reduced boundary.* -/
 @[measurability]
 theorem measurableSet_reducedBoundary : MeasurableSet (reducedBoundary μ Ω s) := by
   let avg (r : ℝ) (x : E) : E := ⨍ y in ((↑) : Ω → E) ⁻¹' closedBall x r,

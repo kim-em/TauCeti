@@ -20,57 +20,65 @@ import TauCeti.Analysis.Calculus.FDeriv.LevelSet
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Topology.Order.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perimeter and outer Minkowski content
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E`. For
-every set `s` and every open set `Ω`, the perimeter of the closure of `s` in `Ω` is at most the
-lower outer Minkowski content of `s` in `Ω`:
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E`. For
+every set $`s` and every open set $`\Omega`, the perimeter of the closure of $`s` in $`\Omega` is at
+most the lower outer Minkowski content of $`s` in $`\Omega`:
 
-`P(closure s; Ω) ≤ liminf_{ε → 0⁺} μ((s_ε \ closure s) ∩ Ω) / ε`,
+$`P(\operatorname{closure}(s); \Omega) \le \liminf_{\varepsilon \to 0^+} \mu((s_{\varepsilon} \setminus \operatorname{closure}(s)) \cap \Omega) / \varepsilon`,
 
-where `s_ε = Metric.thickening ε s` is the open `ε`-neighbourhood of `s`
-(`TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`). No measurability, finite
-measure or regularity hypothesis on `s` is needed.
+where $`s_{\varepsilon}` = {name}`Metric.thickening` $`\varepsilon` $`s` is the open
+$`\varepsilon`-neighbourhood of $`s`
+({forward}`TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`). No measurability,
+finite measure or regularity hypothesis on $`s` is needed.
 
-For a compact set `K`, the closed neighbourhoods `K + t • closedBall 0 1` are the outer parallel
-sets of `K`. If their volume has a right derivative `D` at `t = 0`, then `P(K) ≤ D`
-(`IsCompact.perimeter_le_of_hasDerivWithinAt`). For convex bodies of positive volume this is
-one half of the identification of the perimeter with the first variation of parallel volume.
+For a compact set $`K`, the closed neighbourhoods $`K + t \cdot \operatorname{closedBall}(0, 1)` are
+the outer parallel sets of $`K`. If their volume has a right derivative $`D` at $`t = 0`, then
+$`P(K) \le D` ({forward}`IsCompact.perimeter_le_of_hasDerivWithinAt`). For convex bodies of positive
+volume this is one half of the identification of the perimeter with the first variation of parallel
+volume.
 
-The first bound is proved by approximating the indicator of the closure of `s` by Lipschitz
-functions. Mathlib's `ε`-thickened indicator `thickenedIndicator` of `s` is `ε⁻¹`-Lipschitz,
-equals one on the closure of `s` and vanishes off `s_ε`. It attains its maximum on the closure of
-`s` and its minimum off `s_ε`, so its derivative vanishes there, and its total variation in `Ω` is
-at most `ε⁻¹ μ((s_ε \ closure s) ∩ Ω)`. The thickened indicators converge to the indicator of the
-closure of `s` locally in `L¹`, since the shells `s_ε \ closure s` decrease to the empty set, and
-lower semicontinuity of the total variation concludes.
+The first bound is proved by approximating the indicator of the closure of $`s` by Lipschitz
+functions. Mathlib's $`\varepsilon`-thickened indicator {name}`thickenedIndicator` of $`s` is
+$`\varepsilon^{-1}`-Lipschitz, equals one on the closure of $`s` and vanishes off
+$`s_{\varepsilon}`. It attains its maximum on the closure of $`s` and its minimum off
+$`s_{\varepsilon}`, so its derivative vanishes there, and its total variation in $`\Omega` is at
+most $`\varepsilon^{-1} \mu((s_{\varepsilon} \setminus \operatorname{closure}(s)) \cap \Omega)`. The
+thickened indicators converge to the indicator of the closure of $`s` locally in $`L^1`, since the
+shells $`s_{\varepsilon} \setminus \operatorname{closure}(s)` decrease to the empty set, and lower
+semicontinuity of the total variation concludes.
 
-For sets with smooth boundary the outer Minkowski content is the perimeter. If `u` is smooth and
-compactly supported and `t > 0` is a regular value of `u`, the closed superlevel set
-`s = {u ≥ t}` satisfies `|s_ε \ s| / ε → P(s)` as `ε → 0⁺`
-(`ContDiff.tendsto_volume_thickening_sdiff_div`). The lower bound is the general one above. For
-the upper bound, write `s = {w ≥ 0}` for a smooth defining function `w` with `‖Dw‖ = 1` on the
-boundary (`ContDiff.exists_contDiff_setOf_pos_eq_setOf_lt`). Since `‖Dw‖ ≤ 1 + δ` near the
-boundary, `s_ε \ s` lies in the shell `{-(1 + δ) ε < w < 0}` for small `ε`, and the calibration
-estimate for `-w` bounds the volume of that shell by `(1 + δ) ε P(s) / (1 - 2 δ)`
-(`ContDiff.setIntegral_norm_fderiv_le`).
+For sets with smooth boundary the outer Minkowski content is the perimeter. If $`u` is smooth and
+compactly supported and $`t > 0` is a regular value of $`u`, the closed superlevel set
+$`s = \{u \ge t\}` satisfies $`|s_{\varepsilon} \setminus s| / \varepsilon \to P(s)` as
+$`\varepsilon \to 0^+` ({forward}`ContDiff.tendsto_volume_thickening_sdiff_div`). The lower bound is
+the general one above. For the upper bound, write $`s = \{w \ge 0\}` for a smooth defining function
+$`w` with $`\|Dw\| = 1` on the boundary ({name}`ContDiff.exists_contDiff_setOf_pos_eq_setOf_lt`).
+Since $`\|Dw\| \le 1 + \delta` near the boundary, $`s_{\varepsilon} \setminus s` lies in the shell
+$`\{-(1 + \delta) \varepsilon < w < 0\}` for small $`\varepsilon`, and the calibration estimate for
+$`-w` bounds the volume of that shell by $`(1 + \delta) \varepsilon P(s) / (1 - 2 \delta)`
+({name}`ContDiff.setIntegral_norm_fderiv_le`).
 
 ## Main results
 
-* `TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`: the perimeter of the closure
-  is at most the lower outer Minkowski content.
-* `IsCompact.tendsto_measure_cthickening_sdiff_div`: if the parallel volume of a compact set
-  has right derivative `D` at zero, its outer shells have volume `D t + o(t)`.
-* `IsCompact.perimeter_le_of_hasDerivWithinAt`: the perimeter of a compact set is at most the
-  right derivative at zero of the volume of its outer parallel sets.
-* `ContDiff.tendsto_volume_thickening_sdiff_div`: the outer Minkowski content of a regular closed
-  superlevel set of a compactly supported smooth function is its perimeter.
+* {forward}`TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`: the perimeter of the
+  closure is at most the lower outer Minkowski content.
+* {forward}`IsCompact.tendsto_measure_cthickening_sdiff_div`: if the parallel volume of a compact
+  set has right derivative $`D` at zero, its outer shells have volume $`D t + o(t)`.
+* {forward}`IsCompact.perimeter_le_of_hasDerivWithinAt`: the perimeter of a compact set is at most
+  the right derivative at zero of the volume of its outer parallel sets.
+* {forward}`ContDiff.tendsto_volume_thickening_sdiff_div`: the outer Minkowski content of a regular
+  closed superlevel set of a compactly supported smooth function is its perimeter.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 12.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 12.
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Section 2.13, for Minkowski content.
 -/
@@ -88,13 +96,14 @@ section Cutoff
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The real-valued `ε`-thickened indicator of `s`: one on the closure of `s`, zero off the
-`ε`-thickening of `s`, and affine in the distance to `s` in between. -/
+/-- The real-valued {lean}`ε`-thickened indicator of {lean}`s`: one on the closure of {lean}`s`,
+zero off the {lean}`ε`-thickening of {lean}`s`, and affine in the distance to {lean}`s` in between.
+-/
 private def thickenedCutoff (s : Set E) (ε : ℝ) (x : E) : ℝ :=
   (thickenedIndicatorAux ε s x).toReal
 
-/-- For `ε > 0` the thickened cutoff is the real coercion of Mathlib's `thickenedIndicator`, so
-the real thickened-indicator lemmas apply to it. -/
+/-- For $`\varepsilon > 0` the thickened cutoff is the real coercion of Mathlib's
+{name}`thickenedIndicator`, so the real thickened-indicator lemmas apply to it. -/
 private theorem thickenedCutoff_eq_coe {s : Set E} {ε : ℝ} (hε : 0 < ε) :
     thickenedCutoff s ε = fun x ↦ (thickenedIndicator hε s x : ℝ) := by
   ext x
@@ -108,8 +117,9 @@ private theorem thickenedCutoff_of_notMem_thickening {s : Set E} {ε : ℝ} (hε
     (hx : x ∉ thickening ε s) : thickenedCutoff s ε x = 0 := by
   simp [thickenedCutoff, thickenedIndicatorAux_zero hε s hx]
 
-/-- The derivative of the thickened cutoff vanishes off the shell `s_ε \ closure s`, where the
-cutoff attains its maximum or its minimum, and is at most `ε⁻¹` everywhere. -/
+/-- The derivative of the thickened cutoff vanishes off the shell
+$`s_{\varepsilon} \setminus \operatorname{closure}(s)`, where the cutoff attains its maximum or its
+minimum, and is at most $`\varepsilon^{-1}` everywhere. -/
 private theorem enorm_fderiv_thickenedCutoff_le [NormedSpace ℝ E] (s : Set E) {ε : ℝ}
     (hε : 0 < ε) (x : E) :
     ‖fderiv ℝ (thickenedCutoff s ε) x‖ₑ ≤
@@ -130,8 +140,8 @@ private theorem enorm_fderiv_thickenedCutoff_le [NormedSpace ℝ E] (s : Set E) 
     rw [thickenedCutoff_of_mem_closure ε hx, thickenedCutoff_eq_coe hε]
     exact (Real.le_norm_self _).trans (norm_coe_thickenedIndicator_le hε s y)
 
-/-- The thickened cutoff differs from the indicator of the closure of `s` only on the shell
-`s_ε \ closure s`, and by at most one there. -/
+/-- The thickened cutoff differs from the indicator of the closure of {lean}`s` only on the shell
+$`s_{\varepsilon} \setminus \operatorname{closure}(s)`, and by at most one there. -/
 private theorem enorm_thickenedCutoff_sub_indicator_le (s : Set E) {ε : ℝ} (hε : 0 < ε)
     (x : E) :
     ‖thickenedCutoff s ε x - (closure s).indicator 1 x‖ₑ ≤
@@ -149,8 +159,9 @@ end Cutoff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The total variation in `Ω` of the thickened cutoff is at most its slope `ε⁻¹` times the
-measure of the part of the shell `s_ε \ closure s` in `Ω`. -/
+/-- The total variation in {lean}`Ω` of the thickened cutoff is at most its slope
+$`\varepsilon^{-1}` times the measure of the part of the shell
+$`s_{\varepsilon} \setminus \operatorname{closure}(s)` in {lean}`Ω`. -/
 private theorem totalVariationOn_thickenedCutoff_le (Ω : Opens E) (s : Set E) {ε : ℝ}
     (hε : 0 < ε) :
     totalVariationOn μ Ω (thickenedCutoff s ε) ≤
@@ -167,10 +178,11 @@ private theorem totalVariationOn_thickenedCutoff_le (Ω : Opens E) (s : Set E) {
         rw [lintegral_indicator_const hmeas, Measure.restrict_apply hmeas,
           ENNReal.ofReal_inv_of_pos hε, ENNReal.div_eq_inv_mul]
 
-/-- **The perimeter is at most the lower outer Minkowski content.** For every set `s` and every
-open set `Ω`, the perimeter of the closure of `s` in `Ω` is at most
-`liminf_{ε → 0⁺} μ((s_ε \ closure s) ∩ Ω) / ε`, where `s_ε` is the open `ε`-thickening of `s`.
-No measurability, finite-measure or regularity hypothesis on `s` is needed. -/
+/-- *The perimeter is at most the lower outer Minkowski content.* For every set {lean}`s` and every
+open set {lean}`Ω`, the perimeter of the closure of {lean}`s` in {lean}`Ω` is at most
+$`\liminf_{\varepsilon \to 0^+} \mu((s_{\varepsilon} \setminus \operatorname{closure}(s)) \cap \Omega) / \varepsilon`,
+where $`s_{\varepsilon}` is the open $`\varepsilon`-thickening of {lean}`s`. No measurability,
+finite-measure or regularity hypothesis on {lean}`s` is needed. -/
 theorem perimeter_closure_le_liminf_measure_thickening_sdiff_div (Ω : Opens E) (s : Set E) :
     perimeter μ Ω (closure s) ≤
       liminf (fun ε => μ ((thickening ε s \ closure s) ∩ Ω) / ENNReal.ofReal ε) (𝓝[>] 0) := by
@@ -224,9 +236,9 @@ end TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- If the volume of the outer parallel sets `K + t • closedBall 0 1` of a compact set `K` has
-right derivative `D` at `t = 0`, then the shells `cthickening t K \ K` have volume `D t + o(t)`
-as `t → 0⁺`. -/
+/-- If the volume of the outer parallel sets $`K + t \cdot \operatorname{closedBall}(0, 1)` of a
+compact set {lean}`K` has right derivative {lean}`D` at $`t = 0`, then the shells
+$`\operatorname{cthickening}(t, K) \setminus K` have volume $`D t + o(t)` as $`t \to 0^+`. -/
 theorem IsCompact.tendsto_measure_cthickening_sdiff_div {K : Set E} (hK : IsCompact K) {D : ℝ}
     (hD : HasDerivWithinAt (fun t : ℝ => μ.real (K + t • closedBall (0 : E) 1)) D (Ioi 0) 0) :
     Tendsto (fun t : ℝ => μ (cthickening t K \ K) / ENNReal.ofReal t) (𝓝[>] 0)
@@ -246,9 +258,9 @@ theorem IsCompact.tendsto_measure_cthickening_sdiff_div {K : Set E} (hK : IsComp
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact hshell ht
 
-/-- **The perimeter of a compact set is at most the first variation of its parallel volume.**
-If the volume of the outer parallel sets `K + t • closedBall 0 1` of a compact set `K` has right
-derivative `D` at `t = 0`, then `P(K) ≤ D`. -/
+/-- *The perimeter of a compact set is at most the first variation of its parallel volume.* If the
+volume of the outer parallel sets $`K + t \cdot \operatorname{closedBall}(0, 1)` of a compact set
+{lean}`K` has right derivative {lean}`D` at $`t = 0`, then $`P(K) \le D`. -/
 theorem IsCompact.perimeter_le_of_hasDerivWithinAt {K : Set E} (hK : IsCompact K) {D : ℝ}
     (hD : HasDerivWithinAt (fun t : ℝ => μ.real (K + t • closedBall (0 : E) 1)) D (Ioi 0) 0) :
     TauCeti.perimeter μ ⊤ K ≤ ENNReal.ofReal D :=
@@ -273,10 +285,10 @@ open scoped ContDiff Distributions
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The calibrated outer shell estimate.** Let `w` be `C¹` and let `ψ` be an admissible test
-vector field with `Dw (ψ) = -‖Dw‖` on the outer shell `S = {-η < w < 0}`, on which
-`‖Dw‖ ≥ 1 - ε`. If `|div ψ| ≤ C` and `η C ≤ ε < 1 / 2`, then
-`|S| ≤ η / (1 - 2 ε) P({w ≥ 0})`. -/
+/-- *The calibrated outer shell estimate.* Let {lean}`w` be $`C^1` and let {lean}`ψ` be an
+admissible test vector field with $`Dw(\psi) = -\|Dw\|` on the outer shell $`S = \{-\eta < w < 0\}`,
+on which $`\|Dw\| \ge 1 - \varepsilon`. If $`|\operatorname{div} \psi| \le C` and
+$`\eta C \le \varepsilon < 1 / 2`, then $`|S| \le \eta / (1 - 2 \varepsilon) P(\{w \ge 0\})`. -/
 private theorem volume_preimage_Ioo_neg_le {w : E → ℝ} (hw : ContDiff ℝ 1 w) {η ε C : ℝ}
     (hη : 0 < η) (hε2 : ε < 1 / 2) (ψ : 𝓓(⊤, E)) (hψ1 : ∀ x, ‖ψ x‖ ≤ 1)
     (hC : ∀ x, ‖divergenceCLM ψ x‖ ≤ C) (hηC : η * C ≤ ε)
@@ -326,10 +338,11 @@ private theorem volume_preimage_Ioo_neg_le {w : E → ℝ} (hw : ContDiff ℝ 1 
     _ ≤ ENNReal.ofReal (η / (1 - 2 * ε)) * perimeter volume ⊤ {x | 0 ≤ w x} := by
         gcongr
 
-/-- **The outer shells of a smooth set are controlled by its perimeter.** Let `w` be smooth with
-`{w ≥ -δ}` compact and `‖Dw‖ = 1` on its zero level, and let `s = {w ≥ 0}`. For every
-`0 < ε < 1 / 2`, eventually as `r → 0⁺`,
-`|s_r \ s| ≤ (1 + ε) / (1 - 2 ε) r P(s)`, where `s_r` is the open `r`-neighbourhood of `s`. -/
+/-- *The outer shells of a smooth set are controlled by its perimeter.* Let {lean}`w` be smooth with
+$`\{w \ge -\delta\}` compact and $`\|Dw\| = 1` on its zero level, and let $`s = \{w \ge 0\}`. For
+every $`0 < \varepsilon < 1 / 2`, eventually as $`r \to 0^+`,
+$`|s_r \setminus s| \le (1 + \varepsilon) / (1 - 2 \varepsilon) r P(s)`, where $`s_r` is the open
+$`r`-neighbourhood of $`s`. -/
 private theorem eventually_volume_thickening_sdiff_le {w : E → ℝ} (hw : ContDiff ℝ ∞ w) {δ : ℝ}
     (hδ : 0 < δ) (hK : IsCompact {x | -δ ≤ w x}) (hnorm : ∀ x, w x = 0 → ‖fderiv ℝ w x‖ = 1)
     {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
@@ -380,10 +393,11 @@ private theorem eventually_volume_thickening_sdiff_le {w : E → ℝ} (hw : Cont
     _ = ENNReal.ofReal ((1 + ε) / (1 - 2 * ε) * r) * perimeter volume ⊤ s := by
         rw [hηε]
 
-/-- **Outer Minkowski content of a regular superlevel set.** Let `u` be smooth and compactly
-supported, and let `t > 0` be a regular value of `u`. The closed superlevel set
-`s = {u ≥ t}` has outer Minkowski content equal to its perimeter:
-`|s_r \ s| / r → P(s)` as `r → 0⁺`, where `s_r` is the open `r`-neighbourhood of `s`. -/
+/-- *Outer Minkowski content of a regular superlevel set.* Let {lean}`u` be smooth and compactly
+supported, and let $`t > 0` be a regular value of {lean}`u`. The closed superlevel set
+$`s = \{u \ge t\}` has outer Minkowski content equal to its perimeter:
+$`|s_r \setminus s| / r \to P(s)` as $`r \to 0^+`, where $`s_r` is the open $`r`-neighbourhood of
+$`s`. -/
 theorem ContDiff.tendsto_volume_thickening_sdiff_div {u : E → ℝ} (hu : ContDiff ℝ ∞ u)
     (huc : HasCompactSupport u) {t : ℝ} (ht : 0 < t) (hreg : ∀ x, u x = t → fderiv ℝ u x ≠ 0) :
     Tendsto (fun r => volume (thickening r {x | t ≤ u x} \ {x | t ≤ u x}) / ENNReal.ofReal r)

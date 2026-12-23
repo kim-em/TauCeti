@@ -11,23 +11,26 @@ public import TauCeti.Analysis.Normed.Lp.Basic
 public import TauCeti.Analysis.Normed.Lp.Map
 public import TauCeti.RepresentationTheory.Continuous.Unitary.HilbertSum
 
+set_option doc.verso true
+
 /-!
 # Hilbert direct sums of covariant representations
 
 Covariant representations of a fixed C⋆-action can be summed over an arbitrary index type.
-The Hilbert space is `lp H 2`, and both representations act coordinatewise: the coefficient
-representation is the direct sum `NonUnitalStarAlgHom.hilbertSum` of the coefficient
-representations, and the group representation is the Hilbert direct sum
-`ContRepresentation.hilbertSum` of the unitary group representations.
+The Hilbert space is $`\ell^2(H)`, the space {name}`lp` with exponent 2, and both
+representations act coordinatewise: the coefficient representation is the direct sum
+{name}`NonUnitalStarAlgHom.hilbertSum` of the coefficient representations, and the group
+representation is the Hilbert direct sum {name}`ContRepresentation.hilbertSum` of the unitary
+group representations.
 Strong continuity follows from uniform approximation by finite coordinate sums.
 
 The vector-integrated form acts coordinatewise as well: evaluation in a summand commutes
 with the integral. In particular, integration commutes with infinite Hilbert direct sums,
 not just algebraic sums of finite-support vectors.
 
-The conventions and direct-sum construction follow Dana Williams, *Crossed Products of
-C*-Algebras*, Chapter 2. We use Mathlib's `lp.mapCLM` and the existing vector-integrated form
-`CovariantRepresentation.integratedOperator`.
+The conventions and direct-sum construction follow Dana Williams, _Crossed Products of
+C\*-Algebras_, Chapter 2. We use Mathlib's {name}`lp.mapCLM` and the existing vector-integrated form
+{name (full := TauCeti.CStarAction.CovariantRepresentation.integratedOperator)}`CovariantRepresentation.integratedOperator`.
 -/
 
 public section
@@ -45,7 +48,7 @@ variable {G A ι : Type*} {H : ι → Type*} [Group G] [TopologicalSpace G]
   {α : CStarAction G A} (P : ∀ i, CovariantRepresentation α (H i))
 
 /-- The Hilbert direct sum of a family of covariant representations. The coefficient and group
-representations act coordinatewise on `lp H 2`. -/
+representations act coordinatewise on {lean}`lp H 2`. -/
 def hilbertSum : CovariantRepresentation α (lp H 2) where
   coefficient := NonUnitalStarAlgHom.hilbertSum fun i => (P i).coefficient
   group := .hilbertSum (fun i => (P i).group) fun i => (P i).isUnitary

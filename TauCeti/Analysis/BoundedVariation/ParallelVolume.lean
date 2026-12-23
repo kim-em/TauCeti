@@ -27,70 +27,83 @@ import TauCeti.Analysis.Convex.Topology
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Geometry.Euclidean.Volume.SurfaceArea
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of parallel sets as an integral of perimeters
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E`. For every
-set `s` and every radius `r`, the volume of the open shell around the closure of `s` is the
-integral of the perimeters of the closed parallel sets of `s`:
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E`. For
+every set $`s` and every radius $`r`, the volume of the open shell around the closure of $`s` is the
+integral of the perimeters of the closed parallel sets of $`s`:
 
-`μ(s_r \ closure s) = ∫_0^r P(cthickening t s) dt`,
+$`\mu(s_r \setminus \operatorname{closure}(s)) = \int_0^r P(\operatorname{cthickening}(t, s))\, dt`,
 
-where `s_r = Metric.thickening r s` is the open `r`-neighbourhood of `s`
-(`TauCeti.measure_thickening_sdiff_closure_eq_setLIntegral_perimeter`). For bounded `s` the closed
-neighbourhood has the same shell volume
-(`TauCeti.measure_cthickening_sdiff_closure_eq_setLIntegral_perimeter`). No measurability, finite
-perimeter or regularity hypothesis on `s` is needed.
+where $`s_r` $`=` {forward_lean (ns := TauCeti)}`Metric.thickening r s` is the open
+$`r`-neighbourhood of $`s`
+({forward}`TauCeti.measure_thickening_sdiff_closure_eq_setLIntegral_perimeter`). For bounded $`s`
+the closed neighbourhood has the same shell volume
+({forward}`TauCeti.measure_cthickening_sdiff_closure_eq_setLIntegral_perimeter`). No measurability,
+finite perimeter or regularity hypothesis on $`s` is needed.
 
-For a compact set `K` the closed neighbourhoods are the outer parallel sets
-`K + t • closedBall 0 1`. If the perimeters of these parallel sets are upper semicontinuous at
-`t = 0`, that is `limsup_{t → 0⁺} P(K + t • closedBall 0 1) ≤ P(K) < ∞`, then the volume of the
-parallel sets has right derivative `P(K)` at `t = 0`
-(`IsCompact.hasDerivWithinAt_measureReal_add_smul_closedBall`). This complements
-`IsCompact.perimeter_le_of_hasDerivWithinAt`, which bounds `P(K)` by that derivative for every
-compact set. Some hypothesis of this kind is needed: a segment in the plane has perimeter zero,
-while its parallel perimeters tend to twice its length.
+For a compact set $`K` the closed neighbourhoods are the outer parallel sets
+$`K + t \cdot \operatorname{closedBall}(0, 1)`. If the perimeters of these parallel sets are upper
+semicontinuous at $`t = 0`, that is
+$`\limsup_{t \to 0^+} P(K + t \cdot \operatorname{closedBall}(0, 1)) \le P(K) < \infty`, then the
+volume of the parallel sets has right derivative $`P(K)` at $`t = 0`
+({forward}`IsCompact.hasDerivWithinAt_measureReal_add_smul_closedBall`). This complements
+{name (scope := "TauCeti.Analysis.BoundedVariation.MinkowskiContent")}`IsCompact.perimeter_le_of_hasDerivWithinAt`,
+which bounds $`P(K)` by that derivative for every compact set. Some hypothesis of this kind is
+needed: a segment in the plane has perimeter zero, while its parallel perimeters tend to twice its
+length.
 
 Compact convex sets with nonempty interior satisfy this hypothesis, so their parallel volume has
-right derivative `P(K)` at `t = 0` (`Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`).
-If the closed ball of radius `ρ` about `x₀` lies in `K`, then convexity puts
-`K + t • closedBall 0 1` inside the image of `K` under the homothety with centre `x₀` and ratio
-`1 + t / ρ`. Perimeter is monotone under inclusion of convex sets
-(`Convex.perimeter_le_of_subset`) and scales by `(1 + t / ρ)^(n - 1)` under this homothety.
+right derivative $`P(K)` at $`t = 0`
+({forward}`Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`). If the closed ball of radius
+$`\rho` about $`x_0` lies in $`K`, then convexity puts
+$`K + t \cdot \operatorname{closedBall}(0, 1)` inside the image of $`K` under the homothety with
+centre $`x_0` and ratio $`1 + t / \rho`. Perimeter is monotone under inclusion of convex sets
+({name}`Convex.perimeter_le_of_subset`) and scales by $`(1 + t / \rho)^{n - 1}` under this
+homothety.
 
-When `μ` is the Euclidean `volume`, the same right derivative is the surface area
-`Hⁿ⁻¹(frontier K)` of `K`, measured by the normalized Euclidean Hausdorff measure
-(`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`). Comparing the two derivatives
-identifies the perimeter of a convex body with respect to `volume` with its surface area,
-`P(K) = Hⁿ⁻¹(frontier K)` (`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier`).
+When $`\mu` is the Euclidean {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, the same
+right derivative is the surface area $`H^{n-1}(\operatorname{frontier}(K))` of $`K`, measured by the
+normalized Euclidean Hausdorff measure
+({name}`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`). Comparing the two derivatives
+identifies the perimeter of a convex body with respect to
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` with its surface area,
+$`P(K) = H^{n-1}(\operatorname{frontier}(K))`
+({forward}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier`).
 
 The shell formula is the coarea formula
-`LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv` for the truncated distance
-`x ↦ min (infDist x s) r`. Its superlevel sets at levels `0 ≤ t < r` are the complements of the
-closed parallel sets, and its derivative has norm one almost everywhere on the shell
-(`TauCeti.norm_fderiv_infDist_ae_eq_indicator`) and vanishes almost everywhere off it. The
-derivative statement is then the fundamental theorem of calculus at a point of continuity.
+{name}`LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv` for the truncated
+distance $`x \mapsto \min(\operatorname{infDist}(x, s), r)`. Its superlevel sets at levels
+$`0 \le t < r` are the complements of the closed parallel sets, and its derivative has norm one
+almost everywhere on the shell ({name}`TauCeti.norm_fderiv_infDist_ae_eq_indicator`) and vanishes
+almost everywhere off it. The derivative statement is then the fundamental theorem of calculus at a
+point of continuity.
 
 ## Main results
 
-* `TauCeti.measure_thickening_sdiff_closure_eq_setLIntegral_perimeter`: the open shell volume is
-  the integral of the perimeters of the closed parallel sets.
-* `TauCeti.measure_cthickening_sdiff_closure_eq_setLIntegral_perimeter`: the same for the closed
-  shell around a bounded set.
-* `IsCompact.hasDerivWithinAt_measureReal_add_smul_closedBall`: the right derivative at zero of
-  the parallel volume of a compact set is its perimeter, when the parallel perimeters are upper
-  semicontinuous at zero.
-* `Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`: the right derivative at zero of the
-  parallel volume of a compact convex set with nonempty interior is its perimeter.
-* `Convex.perimeter_eq_euclideanHausdorffMeasure_frontier`: the perimeter with respect to
-  `volume` of a bounded convex set with nonempty interior is the Hausdorff measure of its frontier.
+* {forward}`TauCeti.measure_thickening_sdiff_closure_eq_setLIntegral_perimeter`: the open shell
+  volume is the integral of the perimeters of the closed parallel sets.
+* {forward}`TauCeti.measure_cthickening_sdiff_closure_eq_setLIntegral_perimeter`: the same for the
+  closed shell around a bounded set.
+* {forward}`IsCompact.hasDerivWithinAt_measureReal_add_smul_closedBall`: the right derivative at
+  zero of the parallel volume of a compact set is its perimeter, when the parallel perimeters are
+  upper semicontinuous at zero.
+* {forward}`Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`: the right derivative at zero
+  of the parallel volume of a compact convex set with nonempty interior is its perimeter.
+* {forward}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier`: the perimeter with respect to
+  {name (full := MeasureTheory.MeasureSpace.volume)}`volume` of a bounded convex set with nonempty
+  interior is the Hausdorff measure of its frontier.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Section 2.13, for Minkowski content.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.5.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.5.
 -/
 
 public section
@@ -105,7 +118,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The perimeter of the closed `t`-neighbourhood of a set is measurable in `t`. -/
+/-- The perimeter of the closed {lean}`t`-neighbourhood of a set is measurable in {lean}`t`. -/
 private theorem measurable_perimeter_cthickening (s : Set E) :
     Measurable fun t => perimeter μ ⊤ (cthickening t s) := by
   rcases s.eq_empty_or_nonempty with rfl | hs
@@ -122,8 +135,9 @@ private theorem measurable_perimeter_cthickening (s : Set E) :
   exact measurable_const.piecewise measurableSet_Iio
     (measurable_perimeter_setOf_lt (continuous_infDist_pt s).aemeasurable)
 
-/-- Almost everywhere, the derivative of the truncated distance `x ↦ min (infDist x s) r` has norm
-one on the open shell `thickening r s \ closure s` and vanishes off it. -/
+/-- Almost everywhere, the derivative of the truncated distance
+$`x \mapsto \min(\operatorname{infDist}(x, s), r)` has norm one on the open shell
+{lean}`thickening r s \ closure s` and vanishes off it. -/
 private theorem enorm_fderiv_min_infDist_ae_eq {s : Set E} (hs : s.Nonempty) {r : ℝ} :
     (fun x => ‖fderiv ℝ (fun y => min (infDist y s) r) x‖ₑ) =ᵐ[μ]
       (thickening r s \ closure s).indicator 1 := by
@@ -158,10 +172,10 @@ private theorem enorm_fderiv_min_infDist_ae_eq {s : Set E} (hs : s.Nonempty) {r 
   rw [hloc.fderiv_eq, indicator_of_mem hmem, ← ofReal_norm, hx, indicator_of_mem hcl]
   simp
 
-/-- **The volume of a parallel shell is the integral of the parallel perimeters.** Against an
-additive Haar measure, for every set `s` and every `r`, the volume of the open shell
-`thickening r s \ closure s` is the integral over `0 < t < r` of the perimeters of the closed
-`t`-neighbourhoods of `s`. -/
+/-- *The volume of a parallel shell is the integral of the parallel perimeters.* Against an
+additive Haar measure, for every set {lean}`s` and every {lean}`r`, the volume of the open shell
+{lean}`thickening r s \ closure s` is the integral over $`0 < t < r` of the perimeters of the closed
+$`t`-neighbourhoods of {lean}`s`. -/
 theorem measure_thickening_sdiff_closure_eq_setLIntegral_perimeter (s : Set E) (r : ℝ) :
     μ (thickening r s \ closure s) = ∫⁻ t in Ioo 0 r, perimeter μ ⊤ (cthickening t s) := by
   rcases le_or_gt r 0 with hr | hr
@@ -198,10 +212,10 @@ theorem measure_thickening_sdiff_closure_eq_setLIntegral_perimeter (s : Set E) (
   rw [← hcoarea]
   exact setLIntegral_congr Ioo_ae_eq_Ico.symm
 
-/-- **The volume of a closed parallel shell is the integral of the parallel perimeters.** Against
-an additive Haar measure, for every bounded set `s` and every `r`, the volume of the closed shell
-`cthickening r s \ closure s` is the integral over `0 < t < r` of the perimeters of the closed
-`t`-neighbourhoods of `s`. -/
+/-- *The volume of a closed parallel shell is the integral of the parallel perimeters.* Against an
+additive Haar measure, for every bounded set {lean}`s` and every {lean}`r`, the volume of the closed
+shell {lean}`cthickening r s \ closure s` is the integral over $`0 < t < r` of the perimeters of the
+closed $`t`-neighbourhoods of {lean}`s`. -/
 theorem measure_cthickening_sdiff_closure_eq_setLIntegral_perimeter {s : Set E}
     (hs : Bornology.IsBounded s) (r : ℝ) :
     μ (cthickening r s \ closure s) = ∫⁻ t in Ioo 0 r, perimeter μ ⊤ (cthickening t s) := by
@@ -247,7 +261,7 @@ theorem measure_cthickening_sdiff_closure_eq_setLIntegral_perimeter {s : Set E}
   rw [tendsto_nhds_unique hμ hν, withDensity_apply _ measurableSet_Ioo]
 
 /-- The closed parallel sets of a compact set converge to it in measure, so lower semicontinuity
-of the perimeter turns upper semicontinuity of the parallel perimeters at `0` into convergence. -/
+of the perimeter turns upper semicontinuity of the parallel perimeters at $`0` into convergence. -/
 private theorem tendsto_perimeter_cthickening {K : Set E} (hK : IsCompact K)
     (hlim : limsup (fun t => perimeter μ ⊤ (cthickening t K)) (𝓝[>] 0) ≤ perimeter μ ⊤ K) :
     Tendsto (fun t => perimeter μ ⊤ (cthickening t K)) (𝓝[>] 0) (𝓝 (perimeter μ ⊤ K)) := by
@@ -289,11 +303,11 @@ private theorem measureReal_cthickening_eq_add_integral_perimeter {K : Set E} (h
     ENNReal.toReal_sub_of_le (measure_mono (self_subset_cthickening K)) hfin]
   ring
 
-/-- **The first variation of parallel volume is the perimeter.** Against an additive Haar
-measure, let `K` be a compact set of finite perimeter whose outer parallel sets
-`K + t • closedBall 0 1` have perimeters upper semicontinuous at `t = 0`:
-`limsup_{t → 0⁺} P(K + t • closedBall 0 1) ≤ P(K)`. Then the volume of the outer parallel sets has
-right derivative `P(K)` at `t = 0`. -/
+/-- *The first variation of parallel volume is the perimeter.* Against an additive Haar measure, let
+{lean}`K` be a compact set of finite perimeter whose outer parallel sets
+$`K + t \cdot \operatorname{closedBall}(0, 1)` have perimeters upper semicontinuous at $`t = 0`:
+$`\limsup_{t \to 0^+} P(K + t \cdot \operatorname{closedBall}(0, 1)) \le P(K)`. Then the volume of
+the outer parallel sets has right derivative $`P(K)` at $`t = 0`. -/
 theorem _root_.IsCompact.hasDerivWithinAt_measureReal_add_smul_closedBall {K : Set E}
     (hK : IsCompact K) (hP : perimeter μ ⊤ K ≠ ∞)
     (hlim : limsup (fun t : ℝ => perimeter μ ⊤ (K + t • closedBall (0 : E) 1)) (𝓝[>] 0) ≤
@@ -322,10 +336,11 @@ theorem _root_.IsCompact.hasDerivWithinAt_measureReal_add_smul_closedBall {K : S
   exact (hderiv.congr (fun t ht => hvol ht) (hvol self_mem_Ici)).congr_deriv
     (congrArg ENNReal.toReal hf0)
 
-/-- If a convex set `K` contains the closed ball of radius `ρ > 0` about `x₀`, then for `t ≥ 0`
-the parallel set `K + t • closedBall 0 1` lies in the image of `K` under the homothety with centre
-`x₀` and ratio `(ρ + t) / ρ`, so its perimeter is at most `(ρ + t) / ρ` to the power `n - 1` times
-that of `K`. The factor is written as `a / a ^ n` for the inverse ratio `a = ρ / (ρ + t)`. -/
+/-- If a convex set {lean}`K` contains the closed ball of radius $`\rho > 0` about {lean}`x₀`, then
+for $`t \ge 0` the parallel set {lean}`K + t • closedBall 0 1` lies in the image of {lean}`K` under
+the homothety with centre {lean}`x₀` and ratio $`(\rho + t) / \rho`, so its perimeter is at most
+$`(\rho + t) / \rho` to the power $`n - 1` times that of {lean}`K`. The factor is written as
+$`a / a^n` for the inverse ratio $`a = \rho / (\rho + t)`. -/
 private theorem _root_.Convex.perimeter_add_smul_closedBall_le {K : Set E} (hKc : Convex ℝ K)
     (hK : IsCompact K) {x₀ : E} {ρ t : ℝ} (hρ : 0 < ρ) (hρK : closedBall x₀ ρ ⊆ K) (ht : 0 ≤ t) :
     perimeter μ ⊤ (K + t • closedBall (0 : E) 1) ≤
@@ -356,11 +371,11 @@ private theorem _root_.Convex.perimeter_add_smul_closedBall_le {K : Set E} (hKc 
         rw [perimeter_preimage_add_right htop htop, perimeter_preimage_smul htop htop,
           abs_of_pos ha, perimeter_preimage_add_right htop htop]
 
-/-- **The first variation of the parallel volume of a convex body is its perimeter.** Against an
-additive Haar measure, a compact convex set `K` with nonempty interior has outer parallel volume
-`t ↦ μ (K + t • closedBall 0 1)` with right derivative `P(K)` at `t = 0`. The interior hypothesis
-cannot be dropped: a segment in the plane has perimeter zero, while the right derivative of its
-parallel area is twice its length. -/
+/-- *The first variation of the parallel volume of a convex body is its perimeter.* Against an
+additive Haar measure, a compact convex set {lean}`K` with nonempty interior has outer parallel
+volume {lean}`fun t : ℝ => μ (K + t • closedBall (0 : E) 1)` with right derivative $`P(K)` at
+$`t = 0`. The interior hypothesis cannot be dropped: a segment in the plane has perimeter zero,
+while the right derivative of its parallel area is twice its length. -/
 theorem _root_.Convex.hasDerivWithinAt_measureReal_add_smul_closedBall {K : Set E}
     (hKc : Convex ℝ K) (hK : IsCompact K) (hKi : (interior K).Nonempty) :
     HasDerivWithinAt (fun t : ℝ => μ.real (K + t • closedBall (0 : E) 1))
@@ -384,9 +399,9 @@ theorem _root_.Convex.hasDerivWithinAt_measureReal_add_smul_closedBall {K : Set 
   exact (limsup_le_limsup hle).trans
     (by simpa using (ENNReal.Tendsto.mul_const hc (Or.inr hP)).limsup_eq.le)
 
-/-- **The perimeter of a convex body is its surface area.** A bounded convex set `K` with nonempty
-interior has perimeter `P(K)` with respect to the Euclidean `volume` equal to the
-`(n - 1)`-dimensional Euclidean Hausdorff measure of its frontier. The interior hypothesis cannot
+/-- *The perimeter of a convex body is its surface area.* A bounded convex set {lean}`K` with
+nonempty interior has perimeter $`P(K)` with respect to the Euclidean {name}`volume` equal to the
+$`(n - 1)`-dimensional Euclidean Hausdorff measure of its frontier. The interior hypothesis cannot
 be dropped: a segment in the plane has perimeter zero and surface area equal to its length. -/
 theorem _root_.Convex.perimeter_eq_euclideanHausdorffMeasure_frontier {K : Set E}
     (hKc : Convex ℝ K) (hK : Bornology.IsBounded K) (hKi : (interior K).Nonempty) :

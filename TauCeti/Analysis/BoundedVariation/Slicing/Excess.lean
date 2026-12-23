@@ -8,30 +8,34 @@ module
 public import TauCeti.Analysis.BoundedVariation.Slicing.Basic
 import TauCeti.Analysis.BoundedVariation.Real
 
+set_option doc.verso true
+
 /-!
 # Perimeter excess from noninterval line sections
 
-For a finite-volume Lebesgue-measurable set `s` and a unit direction `e`, let `D` be the
+For a finite-volume Lebesgue-measurable set $`s` and a unit direction $`e`, let $`D` be the
 set of transverse points whose line sections have positive length. Every such section costs
 at least two units of one-dimensional perimeter. A section that does not agree almost
 everywhere with an interval costs at least four instead.
 
-Consequently, for any null-measurable family `A` of noninterval sections,
+Consequently, for any null-measurable family $`A` of noninterval sections,
 
-`2 volume D + 2 volume A ≤ perimeter volume ⊤ s`.
+$`2 \operatorname{volume}(D) + 2 \operatorname{volume}(A) \le \operatorname{perimeter}(\operatorname{volume}, \top, s)`.
 
-The weighted version retains the transverse divergence pairing in the joint slicing inequality.
-It localizes the extra cost to `A`. After importing
-`TauCeti.Analysis.BoundedVariation.Slicing.Measurability`, the full family of noninterval sections
-is null-measurable, so both bounds apply to it by taking
-`hA := nullMeasurableSet_noninterval_lineSection hs hfin e he` and `hbad := .of_forall fun _ ↦ id`.
+The weighted version retains the transverse divergence pairing in the joint slicing inequality. It
+localizes the extra cost to $`A`. After importing
+{module -checked}`TauCeti.Analysis.BoundedVariation.Slicing.Measurability`, the full family of
+noninterval sections is null-measurable, so both bounds apply to it by taking hA to be
+{name (scope := "TauCeti.Analysis.BoundedVariation.Slicing.Measurability")}`TauCeti.nullMeasurableSet_noninterval_lineSection`
+applied to hs, hfin, e and he, and hbad to be {name}`Filter.Eventually.of_forall` applied to
+the identity function.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §3.2 and §3.11, for one-dimensional variation and slicing.
 * F. Cagnetti, M. Colombo, G. De Philippis, F. Maggi, *Rigidity of equality cases in Steiner's
-  perimeter inequality*, Anal. PDE **7** (2014), §1.2, for the interval-section condition.
+  perimeter inequality*, Anal. PDE *7* (2014), §1.2, for the interval-section condition.
 -/
 
 public section
@@ -45,7 +49,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-- The weighted perimeters of line sections pay twice for every positive-length section and
-an additional two for each section in a null-measurable family `A` of noninterval sections.
+an additional two for each section in a null-measurable family {lean}`A` of noninterval sections.
 The weight is arbitrary and nonnegative; no measurability assumption on it is needed. -/
 theorem two_mul_setLIntegral_add_two_mul_setLIntegral_le_lintegral_mul_perimeter_lineSection
     {s : Set E} (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞)
@@ -88,8 +92,8 @@ theorem two_mul_setLIntegral_add_two_mul_setLIntegral_le_lintegral_mul_perimeter
         simp_all [mul_add, mul_comm])
 
 /-- A localized strengthening of the joint slicing inequality. The transverse test field
-retains the pairing with section lengths, while each noninterval section in `A` contributes
-an extra `2 √(1 - ‖φ‖²)` to the lower bound for the ambient perimeter. -/
+retains the pairing with section lengths, while each noninterval section in {lean}`A` contributes
+an extra $`2 \sqrt{1 - \|\varphi\|^2}` to the lower bound for the ambient perimeter. -/
 theorem two_mul_setLIntegral_add_two_mul_setLIntegral_add_ofReal_integral_le_perimeter
     {s : Set E} (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞)
     (e : E) (he : ‖e‖ = 1) {A : Set (ℝ ∙ e)ᗮ} (hA : NullMeasurableSet A volume)

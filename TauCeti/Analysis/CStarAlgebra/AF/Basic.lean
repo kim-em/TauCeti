@@ -13,12 +13,14 @@ import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Algebra.Algebra.Unitization
 
+set_option doc.verso true
+
 /-!
 # AF algebras
 
-A C⋆-algebra `A` is *AF* (approximately finite-dimensional) when it is the closure of an increasing
+A C⋆-algebra $`A` is _AF_ (approximately finite-dimensional) when it is the closure of an increasing
 sequence of finite-dimensional C⋆-subalgebras. Nonunital algebras and the zero algebra are
-included, and the stages need not contain a unit of `A`.
+included, and the stages need not contain a unit of $`A`.
 
 This file defines the predicate and proves the facts that need no perturbation theory: every
 finite-dimensional C⋆-algebra is AF, AF passes to images under surjective ⋆-homomorphisms (so to
@@ -30,23 +32,23 @@ finite-dimensional C⋆-subalgebras.
 
 ## Main definitions
 
-* `TauCeti.IsAF A`: `A` is the closure of an increasing sequence of finite-dimensional
-  C⋆-subalgebras.
+* {forward_lean}`TauCeti.IsAF A`: $`A` is the closure of an increasing sequence of
+  finite-dimensional C⋆-subalgebras.
 
 ## Main statements
 
-* `TauCeti.isAF_of_finiteDimensional`: a finite-dimensional C⋆-algebra is AF.
-* `TauCeti.IsAF.of_surjective`, `StarAlgEquiv.isAF_iff`: AF passes to images under surjective
-  ⋆-homomorphisms and is invariant under ⋆-isomorphisms.
-* `TauCeti.IsAF.prod`, `TauCeti.IsAF.unitization`: products of two AF algebras and minimal
-  unitizations of AF algebras are AF.
-* `TauCeti.IsAF.separableSpace`: an AF algebra is separable.
-* `TauCeti.IsAF.exists_finiteDimensional_approx`: in an AF algebra every finite subset is
+* {forward}`TauCeti.isAF_of_finiteDimensional`: a finite-dimensional C⋆-algebra is AF.
+* {forward}`TauCeti.IsAF.of_surjective`, {forward}`StarAlgEquiv.isAF_iff`: AF passes to images
+  under surjective ⋆-homomorphisms and is invariant under ⋆-isomorphisms.
+* {forward}`TauCeti.IsAF.prod`, {forward}`TauCeti.IsAF.unitization`: products of two AF algebras and
+  minimal unitizations of AF algebras are AF.
+* {forward}`TauCeti.IsAF.separableSpace`: an AF algebra is separable.
+* {forward}`TauCeti.IsAF.exists_finiteDimensional_approx`: in an AF algebra every finite subset is
   approximated to every positive tolerance inside a finite-dimensional C⋆-subalgebra.
 
 ## References
 
-* O. Bratteli, *Inductive limits of finite dimensional C*-algebras*, Trans. Amer. Math. Soc. 171
+* O. Bratteli, _Inductive limits of finite dimensional C⋆-algebras_, Trans. Amer. Math. Soc. 171
   (1972), 195–234: Theorem 2.2 (the local characterization).
 -/
 
@@ -59,16 +61,16 @@ namespace TauCeti
 
 variable (A : Type*) [NonUnitalCStarAlgebra A]
 
-/-- `A` is **AF**: it is the closure of an increasing sequence of finite-dimensional
+/-- {lean}`A` is *AF*: it is the closure of an increasing sequence of finite-dimensional
 C⋆-subalgebras. Nonunital algebras and the zero algebra are included, and the stages need not
-contain a unit of `A`. -/
+contain a unit of {lean}`A`. -/
 def IsAF : Prop :=
   ∃ S : ℕ → NonUnitalStarSubalgebra ℂ A,
     Monotone S ∧ (∀ n, FiniteDimensional ℂ (S n)) ∧ Dense (⋃ n, (S n : Set A))
 
 variable {A}
 
-/-- Unfolding lemma for `TauCeti.IsAF`. -/
+/-- Unfolding lemma for {name}`TauCeti.IsAF`. -/
 theorem isAF_iff : IsAF A ↔ ∃ S : ℕ → NonUnitalStarSubalgebra ℂ A,
     Monotone S ∧ (∀ n, FiniteDimensional ℂ (S n)) ∧ Dense (⋃ n, (S n : Set A)) :=
   Iff.rfl
@@ -148,7 +150,7 @@ theorem separableSpace (hA : IsAF A) : SeparableSpace A := by
   exact IsSeparable.of_subtype (S n : Set A)
 
 /-- The minimal unitization of an AF algebra is AF: its stages are the images of the unitizations
-`ℂ ⊕ Sₙ` of the stages `Sₙ`. -/
+$`\mathbb{C} \oplus S_n` of the stages $`S_n`. -/
 theorem unitization (hA : IsAF A) : IsAF (Unitization ℂ A) := by
   obtain ⟨S, hmono, hfin, hdense⟩ := hA
   let ι (n : ℕ) := Unitization.starMap (NonUnitalStarSubalgebraClass.subtype (S n))

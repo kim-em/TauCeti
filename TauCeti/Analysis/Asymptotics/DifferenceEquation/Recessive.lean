@@ -14,63 +14,70 @@ import TauCeti.Analysis.Asymptotics.DiscreteVolterra
 import TauCeti.Analysis.PSeries
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recessive solutions of second-order linear difference equations
 
 Consider the difference equation
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = 0`
+  $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0`
 
-whose coefficients have Poincaré expansions `f n ∼ ∑ fₛ n⁻ˢ` and `g n ∼ ∑ gₛ n⁻ˢ` as `n → ∞`.
-Let `ρ` be a root of the characteristic equation `ρ² + f₀ ρ + g₀ = 0` (DLMF 2.9.5) of strictly
-smaller modulus than the other root `g₀ / ρ`, that is `‖ρ‖ ^ 2 < ‖g₀‖`, and let `α` and the
-coefficients `aₛ = TauCeti.differenceCoeff fs gs ρ α` be given by DLMF 2.9.6 and 2.9.7. This file
-proves that the equation has a solution with the asymptotic expansion
+whose coefficients have Poincaré expansions $`f(n) \sim \sum f_s n^{-s}` and
+$`g(n) \sim \sum g_s n^{-s}` as $`n \to \infty`. Let $`\rho` be a root of the characteristic
+equation $`\rho^2 + f_0 \rho + g_0 = 0` (DLMF 2.9.5) of strictly smaller modulus than the other root
+$`g_0 / \rho`, that is $`\|\rho\|^2 < \|g_0\|`, and let $`\alpha` and the coefficients
+$`a_s = \operatorname{differenceCoeff}(\mathit{fs}, \mathit{gs}, \rho, \alpha)` (see
+{name}`TauCeti.differenceCoeff`) be given by DLMF 2.9.6 and 2.9.7. This file proves that the
+equation has a solution with the asymptotic expansion
 
-  `w n ∼ ρⁿ n^α ∑ aₛ n⁻ˢ`
+  $`w(n) \sim \rho^n n^{\alpha} \sum a_s n^{-s}`
 
-of DLMF 2.9.8, and that two solutions asymptotic to `ρⁿ n^α` agree for large `n`. More
-generally, by `TauCeti.exists_eventuallyEq_const_mul_of_isBigO_pow`, two solutions that are
-`O(rⁿ)` with `r ^ 2 < ‖g₀‖` are proportional for large `n`, the first being eventually nonzero;
+of DLMF 2.9.8, and that two solutions asymptotic to $`\rho^n n^{\alpha}` agree for large $`n`. More
+generally, by {name}`TauCeti.exists_eventuallyEq_const_mul_of_isBigO_pow`, two solutions that are
+$`O(r^n)` with $`r^2 < \|g_0\|` are proportional for large $`n`, the first being eventually nonzero;
 so the solution above is the recessive solution, unique up to a constant factor among the
 solutions of this size.
 
 ## Main results
 
-* `TauCeti.exists_eventually_difference_solution_of_norm_sq_lt`: a solution for large `n` with the
-  expansion `ρⁿ n^α ∑ aₛ n⁻ˢ`.
-* `TauCeti.exists_difference_solution_of_norm_sq_lt`: if moreover `g` vanishes nowhere, a solution
-  for all `n` with that expansion.
-* `TauCeti.difference_solution_unique_of_norm_sq_lt`: two solutions asymptotic to `ρⁿ n^α` agree
-  for large `n`.
+* {forward}`TauCeti.exists_eventually_difference_solution_of_norm_sq_lt`: a solution for large $`n`
+  with the expansion $`\rho^n n^{\alpha} \sum a_s n^{-s}`.
+* {forward}`TauCeti.exists_difference_solution_of_norm_sq_lt`: if moreover $`g` vanishes nowhere, a
+  solution for all $`n` with that expansion.
+* {forward}`TauCeti.difference_solution_unique_of_norm_sq_lt`: two solutions asymptotic to
+  $`\rho^n n^{\alpha}` agree for large $`n`.
 
 ## Implementation notes
 
-Let `u` be the truncation of the formal solution after `M` terms, whose residual
-`r n = u (n + 2) + f n * u (n + 1) + g n * u n` is `O(|ρ|ⁿ n^{Re α - M - 1})` by
-`TauCeti.isBigO_formalDifferenceSolution_residual`. Writing a solution as `w = u * x`, reduction of
-order turns the equation into the summation equation
+Let $`u` be the truncation of the formal solution after $`M` terms, whose residual
+$`r(n) = u(n + 2) + f(n) \cdot u(n + 1) + g(n) \cdot u(n)` is
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - M - 1})` by
+{name}`TauCeti.isBigO_formalDifferenceSolution_residual`. Writing a solution as $`w = u \cdot x`,
+reduction of order turns the equation into the summation equation
 
-  `x n - 1 = -∑_{m ≥ n} K n m * r m * x (m + 1)`,
-  `K n m = u (m + 1) * ∑_{k = n}^{m} (u k * u (k + 1) * g k ⋯ g m)⁻¹`,
+  $`x(n) - 1 = -\sum_{m \ge n} K(n, m) \cdot r(m) \cdot x(m + 1)`,
+  $`K(n, m) = u(m + 1) \cdot \sum_{k = n}^{m} (u(k) \cdot u(k + 1) \cdot g(k) \cdots g(m))^{-1}`,
 
-which is solved by `TauCeti.exists_discrete_volterra_solution`. When `‖g k‖ ≥ γ > |ρ|²`, the sum
-over `k` is dominated by a geometric series in `|ρ|² / γ`, so that
-`|K n m| ≤ C (2m)^{3 |Re α|} |ρ|⁻ᵐ` and the forcing is summable once `M` is large. Each order of
-the expansion needs its own `M`; the solutions so obtained coincide, because the Casoratian of two
-solutions is multiplied by `g n` at each step and so cannot be `O((r ^ 2)ⁿ)` without vanishing.
+which is solved by {name}`TauCeti.exists_discrete_volterra_solution`. When
+$`\|g(k)\| \ge \gamma > |\rho|^2`, the sum over $`k` is dominated by a geometric series in
+$`|\rho|^2 / \gamma`, so that $`|K(n, m)| \le C (2m)^{3 |\operatorname{Re} \alpha|} |\rho|^{-m}` and
+the forcing is summable once $`M` is large. Each order of the expansion needs its own $`M`; the
+solutions so obtained coincide, because the Casoratian of two solutions is multiplied by $`g(n)` at
+each step and so cannot be $`O((r^2)^n)` without vanishing.
 
 The solution for the root of larger modulus is constructed in
-`TauCeti.Analysis.Asymptotics.DifferenceEquation.Dominant`; the case of roots of equal modulus is
-not treated.
+{module -checked}`TauCeti.Analysis.Asymptotics.DifferenceEquation.Dominant`; the case of roots of
+equal modulus is not treated.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §2.9(i), equations (2.9.1)–(2.9.8),
-  <https://dlmf.nist.gov/2.9.i>.
+  {url}`https://dlmf.nist.gov/2.9.i`.
 * R. Wong and H. Li, Asymptotic expansions for second-order linear difference equations,
-  *J. Comput. Appl. Math.* 41 (1992), 65–94.
+  _J. Comput. Appl. Math._ 41 (1992), 65–94.
 -/
 
 public section
@@ -82,11 +89,11 @@ namespace TauCeti
 
 /-! ### Reduction to a summation equation -/
 
-/-- The product `g k * g (k + 1) * ⋯ * g m`. -/
+/-- The product $`g(k) \cdot g(k + 1) \cdots g(m)`. -/
 private noncomputable def gProd (g : ℕ → ℂ) (k m : ℕ) : ℂ := ∏ j ∈ Ico k (m + 1), g j
 
-/-- The kernel `u (m + 1) * ∑_{k = n}^{m} (u k * u (k + 1) * g k ⋯ g m)⁻¹` of the summation
-equation for `w / u`, where `u` is an approximate solution. -/
+/-- The kernel $`u(m + 1) \cdot \sum_{k = n}^{m} (u(k) \cdot u(k + 1) \cdot g(k) \cdots g(m))^{-1}`
+of the summation equation for $`w / u`, where {lean}`u` is an approximate solution. -/
 private noncomputable def kernel (g u : ℕ → ℂ) (n m : ℕ) : ℂ :=
   u (m + 1) * ∑ k ∈ Ico n (m + 1), (u k * u (k + 1) * gProd g k m)⁻¹
 
@@ -112,7 +119,8 @@ private lemma kernel_shift (g u : ℕ → ℂ) (n₀ p m : ℕ) :
   refine congrArg₂ _ rfl (sum_congr rfl fun k _ ↦ ?_)
   rw [← prod_Ico_add', show k + 1 + n₀ = k + n₀ + 1 by omega]
 
-/-- The terms `u (m + 1) * (g (p + 1) ⋯ g m)⁻¹ * F m` for `m > p`, extended by `0`. -/
+/-- The terms $`u(m + 1) \cdot (g(p + 1) \cdots g(m))^{-1} \cdot F(m)` for $`m > p`, extended by
+$`0`. -/
 private noncomputable def tailTerm (g u F : ℕ → ℂ) (p m : ℕ) : ℂ :=
   if p < m then u (m + 1) * (gProd g (p + 1) m)⁻¹ * F m else 0
 
@@ -137,9 +145,9 @@ private lemma mul_tailTerm {g : ℕ → ℂ} (u F : ℕ → ℂ) {p : ℕ} (hg :
       zero_add, gProd_eq_mul g hm, mul_inv]
     field_simp [hg]
 
-/-- A sequence `h` given by the kernel sums `h p = ∑ m, K (p + 1) m * F m`, with
-`F m = -r m * (1 + h m)` and `r` the residual of `u`, makes `n ↦ u (n + 1) * (1 + h n)` a solution
-of the shifted difference equation. -/
+/-- A sequence {lean}`h` given by the kernel sums $`h(p) = \sum_m K(p + 1, m) \cdot F(m)`, with
+$`F(m) = -r(m) \cdot (1 + h(m))` and $`r` the residual of {lean}`u`, makes
+$`n \mapsto u(n + 1) \cdot (1 + h(n))` a solution of the shifted difference equation. -/
 private lemma difference_eq_of_eq_tsum_kernel {f g u h F : ℕ → ℂ} (hu : ∀ n, u n ≠ 0)
     (hg : ∀ n, g n ≠ 0) (hF : ∀ m, F m = -(u (m + 2) + f m * u (m + 1) + g m * u m) * (1 + h m))
     (hsum : ∀ p, Summable fun m ↦ kernel g u (p + 1) m * F m)
@@ -172,11 +180,11 @@ private lemma difference_eq_of_eq_tsum_kernel {f g u h F : ℕ → ℂ} (hu : �
     linear_combination g (n + 1) * hA - hB + hC
   exact (mul_eq_zero.1 key).resolve_left (hu (n + 2))
 
-/-- **Reduction to a summation equation.** Let `u` be an approximate solution of
-`w (n + 2) + f n * w (n + 1) + g n * w n = 0` with residual `r`, and let `u` and `g` vanish
-nowhere. If the kernel is bounded by `Q m` and `∑ Q m * ‖r m‖` converges, then there is a sequence
-`h`, bounded by the tails of that series, such that `n ↦ u (n + 1) * (1 + h n)` solves the
-shifted equation. -/
+/-- *Reduction to a summation equation.* Let {lean}`u` be an approximate solution of
+$`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` with residual $`r`, and let {lean}`u` and
+{lean}`g` vanish nowhere. If the kernel is bounded by $`Q(m)` and $`\sum_m Q(m) \cdot \|r(m)\|`
+converges, then there is a sequence $`h`, bounded by the tails of that series, such that
+$`n \mapsto u(n + 1) \cdot (1 + h(n))` solves the shifted equation. -/
 private theorem exists_solution_of_norm_kernel_le {f g u : ℕ → ℂ} (hu : ∀ n, u n ≠ 0)
     (hg : ∀ n, g n ≠ 0) {Q : ℕ → ℝ} (hQ : ∀ m, 0 ≤ Q m)
     (hK : ∀ n m, n < m → ‖kernel g u (n + 1) m‖ ≤ Q m)
@@ -226,9 +234,9 @@ private theorem exists_solution_of_norm_kernel_le {f g u : ℕ → ℂ} (hu : �
 
 /-! ### The kernel bound for the recessive root -/
 
-/-- One term of the kernel: if `‖u k‖` is comparable to `R ^ k * k ^ a` and `‖g k‖ ≥ γ` beyond
-`n₀`, then for `n₀ ≤ k ≤ m` the term of index `k` is at most
-`8 (2m)^{3|a|} / (γ R^m) * (R² / γ)^{m - k}`. -/
+/-- One term of the kernel: if {lean}`‖u k‖` is comparable to $`R^k \cdot k^a` and {lean}`‖g k‖ ≥ γ`
+beyond {lean}`n₀`, then for $`n_0 \le k \le m` the term of index {lean}`k` is at most
+$`8 (2m)^{3|a|} / (\gamma R^m) \cdot (R^2 / \gamma)^{m - k}`. -/
 private lemma norm_kernel_term_le {g u : ℕ → ℂ} {R γ a : ℝ} {n₀ : ℕ} (hn₀ : 1 ≤ n₀) (hR : 0 < R)
     (hγ : 0 < γ)
     (hu : ∀ k, n₀ ≤ k → R ^ k * (k : ℝ) ^ a / 2 ≤ ‖u k‖ ∧ ‖u k‖ ≤ 2 * (R ^ k * (k : ℝ) ^ a))
@@ -273,9 +281,9 @@ private lemma norm_kernel_term_le {g u : ℕ → ℂ} {R γ a : ℝ} {n₀ : ℕ
         push_cast
         ring_nf
 
-/-- **The kernel bound for the recessive root.** If `‖u k‖` is comparable to `R ^ k * k ^ a` and
-`‖g k‖ ≥ γ > R²` beyond `n₀`, then for `n₀ ≤ p` the kernel is at most
-`8 / (γ - R²) * (2m)^{3|a|} / R^m`. -/
+/-- *The kernel bound for the recessive root.* If $`\|u k\|` is comparable to $`R^k \cdot k^a` and
+$`\|g k\| \ge \gamma > R^2` beyond {lean}`n₀`, then for $`n_0 \le p` the kernel is at most
+$`8 / (\gamma - R^2) \cdot (2m)^{3|a|} / R^m`. -/
 private lemma norm_kernel_le {g u : ℕ → ℂ} {R γ a : ℝ} {n₀ : ℕ} (hn₀ : 1 ≤ n₀) (hR : 0 < R)
     (hγ : R ^ 2 < γ)
     (hu : ∀ k, n₀ ≤ k → R ^ k * (k : ℝ) ^ a / 2 ≤ ‖u k‖ ∧ ‖u k‖ ≤ 2 * (R ^ k * (k : ℝ) ^ a))
@@ -309,9 +317,9 @@ private lemma norm_kernel_le {g u : ℕ → ℂ} {R γ a : ℝ} {n₀ : ℕ} (hn
 
 /-! ### Solutions near an approximate solution -/
 
-/-- Undoing the shift: if `n ↦ u (n + 1 + n₀) * (1 + h n)` solves the difference equation shifted
-by `n₀`, then `w k = u k * (1 + h (k - (n₀ + 1)))` solves it for `k > n₀`, and a bound on `h`
-gives one on `w - u`. -/
+/-- Undoing the shift: if {lean}`fun n ↦ u (n + 1 + n₀) * (1 + h n)` solves the difference equation
+shifted by {lean}`n₀`, then $`w(k) = u(k) \cdot (1 + h(k - (n_0 + 1)))` solves it for $`k > n_0`,
+and a bound on {lean}`h` gives one on $`w - u`. -/
 private lemma exists_solution_of_shift {f g u h : ℕ → ℂ} {R a e B : ℝ} {n₀ : ℕ} (hR : 0 ≤ R)
     (hrec : ∀ n, u (n + 3 + n₀) * (1 + h (n + 2)) +
       f (n + 1 + n₀) * (u (n + 2 + n₀) * (1 + h (n + 1))) +
@@ -341,8 +349,9 @@ private lemma exists_solution_of_shift {f g u h : ℕ → ℂ} {R a e B : ℝ} {
           mul_le_mul (hu _ hk) hhn (norm_nonneg _) (by positivity)
       _ = _ := by ring
 
-/-- The bound `Q * y ≤ E * x ^ (t + 3|a|)` for the weighted residual, where
-`Q = 8 / (γ - R²) * (2x)^{3|a|} / R^j` is the kernel bound at `x = j` and `y ≤ C R^j x^t`. -/
+/-- The bound $`Q \cdot y \le E \cdot x^{t + 3|a|}` for the weighted residual, where
+$`Q = 8 / (\gamma - R^2) \cdot (2x)^{3|a|} / R^j` is the kernel bound at $`x = j` and
+$`y \le C R^j x^t`. -/
 private lemma weight_mul_le {R γ a t C x y : ℝ} {j : ℕ} (hx : 0 < x) (hR : 0 < R)
     (hγ : R ^ 2 < γ) (hy : y ≤ C * (R ^ j * x ^ t)) :
     8 / (γ - R ^ 2) * ((2 * x) ^ (3 * |a|) / R ^ j) * y ≤
@@ -357,10 +366,10 @@ private lemma weight_mul_le {R γ a t C x y : ℝ} {j : ℕ} (hx : 0 < x) (hR : 
         congr 2
         ring
 
-/-- **A solution near an approximate solution.** Let `u` be comparable to `R ^ k * k ^ a`, let
-`‖g k‖ ≥ γ > R²`, and let the residual of `u` be at most `C * R ^ k * k ^ t` beyond `n₀ ≥ 1`, where
-`t + 3|a| + 2 ≤ 0`. Then the difference equation has a solution on `k > n₀` with
-`‖w k - u k‖ ≤ D * R ^ k * k ^ (a + t + 3|a| + 2)`. -/
+/-- *A solution near an approximate solution.* Let {lean}`u` be comparable to $`R^k \cdot k^a`, let
+$`\|g k\| \ge \gamma > R^2`, and let the residual of {lean}`u` be at most $`C \cdot R^k \cdot k^t`
+beyond $`n_0 \ge 1`, where $`t + 3|a| + 2 \le 0`. Then the difference equation has a solution on
+$`k > n_0` with $`\|w(k) - u(k)\| \le D \cdot R^k \cdot k^{a + t + 3|a| + 2}`. -/
 private theorem exists_solution_of_tail_bounds {f g u : ℕ → ℂ} {R γ a t C : ℝ} {n₀ : ℕ}
     (hn₀ : 1 ≤ n₀) (hR : 0 < R) (hγ : R ^ 2 < γ) (hC : 0 ≤ C)
     (hu : ∀ k, n₀ ≤ k → R ^ k * (k : ℝ) ^ a / 2 ≤ ‖u k‖ ∧ ‖u k‖ ≤ 2 * (R ^ k * (k : ℝ) ^ a))
@@ -419,9 +428,9 @@ private theorem exists_solution_of_tail_bounds {f g u : ℕ → ℂ} {R γ a t C
 
 /-! ### Uniqueness of small solutions -/
 
-/-- **Uniqueness of the recessive solution.** Let `g n → g₀` and `‖ρ‖ ^ 2 < ‖g₀‖`. Two solutions
-of `w (n + 2) + f n * w (n + 1) + g n * w n = 0` for large `n` that are both asymptotic to
-`ρ ^ n * n ^ α` agree for large `n`. -/
+/-- *Uniqueness of the recessive solution.* Let $`g n \to g_0` and $`\|\rho\|^2 < \|g_0\|`. Two
+solutions of $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for large $`n` that are both
+asymptotic to $`\rho^n \cdot n^{\alpha}` agree for large $`n`. -/
 theorem difference_solution_unique_of_norm_sq_lt {f g w w' : ℕ → ℂ} {g₀ ρ α : ℂ}
     (hg : Tendsto g atTop (𝓝 g₀)) (hlt : ‖ρ‖ ^ 2 < ‖g₀‖)
     (hw : ∀ᶠ n in atTop, w (n + 2) + f n * w (n + 1) + g n * w n = 0)
@@ -470,8 +479,8 @@ theorem difference_solution_unique_of_norm_sq_lt {f g w w' : ℕ → ℂ} {g₀ 
 
 /-! ### The recessive solution -/
 
-/-- For `M ≥ 1` and `a₀ = 1`, the truncation `ρⁿ n^α ∑_{s < M} aₛ n⁻ˢ` is eventually between
-half and twice `|ρ|ⁿ n^{Re α}` in norm. -/
+/-- For $`M \ge 1` and $`a_0 = 1`, the truncation $`\rho^n n^{\alpha} \sum_{s < M} a_s n^{-s}` is
+eventually between half and twice $`|\rho|^n n^{\operatorname{Re} \alpha}` in norm. -/
 private lemma eventually_norm_formalDifferenceSolution {a : ℕ → ℂ} (ha : a 0 = 1) (ρ α : ℂ)
     {M : ℕ} (hM : 1 ≤ M) : ∀ᶠ k : ℕ in atTop,
       ‖ρ‖ ^ k * (k : ℝ) ^ α.re / 2 ≤ ‖formalDifferenceSolution a ρ α M k‖ ∧
@@ -485,9 +494,9 @@ private lemma eventually_norm_formalDifferenceSolution {a : ℕ → ℂ} (ha : a
   rw [norm_sub_rev] at h₁
   constructor <;> linarith [norm_nonneg (ρ ^ k * (k : ℂ) ^ α)]
 
-/-- **A solution to a given order.** For every `N`, there is a solution for large `n` whose
-difference from each truncation `ρⁿ n^α ∑_{s < N'} aₛ n⁻ˢ` with `N' ≤ N` is
-`O(|ρ|ⁿ n^{Re α - N'})`. -/
+/-- *A solution to a given order.* For every {lean}`N`, there is a solution for large $`n` whose
+difference from each truncation $`\rho^n n^{\alpha} \sum_{s < N'} a_s n^{-s}` with $`N' \le N` is
+$`O(|\rho|^n n^{\operatorname{Re} \alpha - N'})`. -/
 private theorem exists_eventually_solution_isBigO {f g fs gs : ℕ → ℂ} {ρ α : ℂ}
     (hf : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) fs f)
     (hg : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) gs g)
@@ -547,13 +556,14 @@ private theorem exists_eventually_solution_isBigO {f g fs gs : ℕ → ℂ} {ρ 
   rw [← hu_def] at hut
   exact (hwu.add hut).congr_left fun n ↦ by ring
 
-/-- **The recessive solution of a difference equation, for large `n`** (DLMF 2.9.8). Let
-`f n ∼ ∑ fₛ n⁻ˢ` and `g n ∼ ∑ gₛ n⁻ˢ`, let `ρ` be a root of `ρ² + f₀ ρ + g₀ = 0` (DLMF 2.9.5)
-with `‖ρ‖ ^ 2 < ‖g₀‖`, that is, of strictly smaller modulus than the other root, and let `α`
-satisfy DLMF 2.9.6. Then there is a solution of `w (n + 2) + f n * w (n + 1) + g n * w n = 0` for
-large `n` with the expansion `w n ∼ ρⁿ n^α ∑ aₛ n⁻ˢ`, the coefficients `aₛ` being those of
-DLMF 2.9.7 (`TauCeti.differenceCoeff`). By `TauCeti.difference_solution_unique_of_norm_sq_lt` it
-is unique for large `n`. -/
+/-- *The recessive solution of a difference equation, for large $`n`* (DLMF 2.9.8). Let
+$`f(n) \sim \sum f_s n^{-s}` and $`g(n) \sim \sum g_s n^{-s}`, let {lean}`ρ` be a root of
+$`\rho^2 + f_0 \rho + g_0 = 0` (DLMF 2.9.5) with $`\|\rho\|^2 < \|g_0\|`, that is, of strictly
+smaller modulus than the other root, and let {lean}`α` satisfy DLMF 2.9.6. Then there is a solution
+of $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for large $`n` with the expansion
+$`w(n) \sim \rho^n n^{\alpha} \sum a_s n^{-s}`, the coefficients $`a_s` being those of DLMF 2.9.7
+({name}`TauCeti.differenceCoeff`). By {name}`TauCeti.difference_solution_unique_of_norm_sq_lt` it is
+unique for large $`n`. -/
 theorem exists_eventually_difference_solution_of_norm_sq_lt {f g fs gs : ℕ → ℂ} {ρ α : ℂ}
     (hf : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) fs f)
     (hg : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) gs g)
@@ -569,10 +579,10 @@ theorem exists_eventually_difference_solution_of_norm_sq_lt {f g fs gs : ℕ →
   have heq := difference_solution_unique_of_norm_sq_lt hg₀ hlt hw hw' hwe.isLittleO hw'e.isLittleO
   exact (isBigO_zero _ _).congr' (heq.mono fun n hn ↦ by simp [hn]) EventuallyEq.rfl
 
-/-- **The recessive solution of a difference equation** (DLMF 2.9.8). Under the hypotheses of
-`TauCeti.exists_eventually_difference_solution_of_norm_sq_lt`, if moreover `g` vanishes nowhere,
-there is a solution of `w (n + 2) + f n * w (n + 1) + g n * w n = 0` for all `n` with the
-expansion `w n ∼ ρⁿ n^α ∑ aₛ n⁻ˢ`. -/
+/-- *The recessive solution of a difference equation* (DLMF 2.9.8). Under the hypotheses of
+{name}`TauCeti.exists_eventually_difference_solution_of_norm_sq_lt`, if moreover {lean}`g` vanishes
+nowhere, there is a solution of $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for all $`n`
+with the expansion $`w(n) \sim \rho^n n^{\alpha} \sum a_s n^{-s}`. -/
 theorem exists_difference_solution_of_norm_sq_lt {f g fs gs : ℕ → ℂ} {ρ α : ℂ}
     (hf : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) fs f)
     (hg : HasAsymptoticExpansion atTop (fun q (n : ℕ) ↦ (n : ℂ)⁻¹ ^ q) gs g)

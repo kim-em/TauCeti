@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Bochner.Gaussian.Basic
 import TauCeti.Analysis.Bochner.Fourier.Convention
 import TauCeti.Analysis.PositiveDefinite.Strict
 import TauCeti.Probability.Distributions.Gaussian.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bochner measure of a Gaussian
@@ -17,36 +20,38 @@ import TauCeti.Probability.Distributions.Gaussian.Density
 This file identifies the measure in Bochner's theorem for the Gaussian positive-definite
 function
 
-`a ↦ exp (-c ‖a‖²)`.
+$`a \mapsto \exp(-c \|a\|^2)`.
 
-With the Fourier convention `exp (-2πi⟪a, q⟫)`, its representing measure is the image of the
-standard Gaussian under the dilation
+With the Fourier convention $`\exp(-2\pi i \langle a, q \rangle)`, its representing measure is the
+image of the standard Gaussian under the dilation
 
-`q ↦ (√(2c) / (2π)) q`.
+$`q \mapsto (\sqrt{2c} / (2\pi)) q`.
 
-The endpoint `c = 0` is included: the dilation is then constant, so its image is the Dirac mass at
-the origin, representing the constant function `1`.
+The endpoint $`c = 0` is included: the dilation is then constant, so its image is the Dirac mass at
+the origin, representing the constant function $`1`.
 
-For `c > 0` the dilation is a homeomorphism, so the representing measure charges every nonempty
-open set; by the strict form of Bochner's theorem the Gaussian kernel `exp (-c ‖a - b‖²)` is then
-strictly positive definite, on every real inner product space (finite sets of points span
-finite-dimensional subspaces). For `c = 0` it is the constant kernel `1`, which is not strictly
+For $`c > 0` the dilation is a homeomorphism, so the representing measure charges every nonempty
+open set; by the strict form of Bochner's theorem the Gaussian kernel $`\exp(-c \|a - b\|^2)` is
+then strictly positive definite, on every real inner product space (finite sets of points span
+finite-dimensional subspaces). For $`c = 0` it is the constant kernel $`1`, which is not strictly
 positive definite on a nonzero space.
 
 ## Main declarations
 
-* `TauCeti.integral_fourierAtom_map_smul_stdGaussian`: the Fourier transform of the dilated
+* {forward}`TauCeti.integral_fourierAtom_map_smul_stdGaussian`: the Fourier transform of the dilated
   standard Gaussian.
-* `TauCeti.map_smul_stdGaussian_eq_bochnerMeasure_cexp_neg_mul_sq_norm`: identification with the
-  canonical measure chosen by Bochner's theorem.
-* `TauCeti.map_smul_stdGaussian_eq_bochnerMeasure_cexp_neg_sq_norm`: the specialization `c = 1`.
-* `TauCeti.posDef_cexp_neg_mul_sq_norm`, `TauCeti.posDef_exp_neg_mul_sq_norm`: for `c > 0` the
-  complex and real Gaussian kernels `exp (-c ‖a - b‖²)` are strictly positive definite.
+* {forward}`TauCeti.map_smul_stdGaussian_eq_bochnerMeasure_cexp_neg_mul_sq_norm`: identification
+  with the canonical measure chosen by Bochner's theorem.
+* {forward}`TauCeti.map_smul_stdGaussian_eq_bochnerMeasure_cexp_neg_sq_norm`: the specialization
+  $`c = 1`.
+* {forward}`TauCeti.posDef_cexp_neg_mul_sq_norm`, {forward}`TauCeti.posDef_exp_neg_mul_sq_norm`: for
+  $`c > 0` the complex and real Gaussian kernels $`\exp(-c \|a - b\|^2)` are strictly positive
+  definite.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups* (1962), Chapter 1.
-* H. Wendland, *Scattered Data Approximation*, Cambridge University Press (2005), Theorem 6.10,
+* W. Rudin, _Fourier Analysis on Groups_ (1962), Chapter 1.
+* H. Wendland, _Scattered Data Approximation_, Cambridge University Press (2005), Theorem 6.10,
   p. 74.
 -/
 
@@ -64,8 +69,8 @@ section FiniteDimensional
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- The Fourier-convention transform of the standard Gaussian dilated by `√(2c) / (2π)` is
-`a ↦ exp (-c ‖a‖²)`. -/
+/-- The Fourier-convention transform of the standard Gaussian dilated by $`\sqrt{2c} / (2\pi)` is
+$`a \mapsto \exp(-c \|a\|^2)`. -/
 theorem integral_fourierAtom_map_smul_stdGaussian {c : ℝ} (hc : 0 ≤ c) (a : V) :
     ∫ q, fourierAtom a q
         ∂(stdGaussian V).map ((Real.sqrt (2 * c) / (2 * Real.pi)) • ·) =
@@ -78,15 +83,15 @@ theorem integral_fourierAtom_map_smul_stdGaussian {c : ℝ} (hc : 0 ≤ c) (a : 
     charFun_stdGaussian_sqrt_smul hc]
   simp only [← Complex.exp_conj, map_neg, Complex.conj_ofReal]
 
-/-- The Bochner measure of `a ↦ exp (-c ‖a‖²)` is the standard Gaussian dilated by
-`√(2c) / (2π)`. -/
+/-- The Bochner measure of $`a \mapsto \exp(-c \|a\|^2)` is the standard Gaussian dilated by
+$`\sqrt{2c} / (2\pi)`. -/
 theorem map_smul_stdGaussian_eq_bochnerMeasure_cexp_neg_mul_sq_norm {c : ℝ} (hc : 0 ≤ c) :
     (stdGaussian V).map ((Real.sqrt (2 * c) / (2 * Real.pi)) • ·) =
       bochnerMeasure (fun a : V => Complex.exp (-(c * ‖a‖ ^ 2 : ℝ))) :=
   eq_bochnerMeasure _ fun a => (integral_fourierAtom_map_smul_stdGaussian hc a).symm
 
-/-- The Bochner measure of the Gaussian acceptance example `a ↦ exp (-‖a‖²)` is the standard
-Gaussian dilated by `√2 / (2π)`. -/
+/-- The Bochner measure of the Gaussian acceptance example $`a \mapsto \exp(-\|a\|^2)` is the
+standard Gaussian dilated by $`\sqrt{2} / (2\pi)`. -/
 theorem map_smul_stdGaussian_eq_bochnerMeasure_cexp_neg_sq_norm :
     (stdGaussian V).map ((Real.sqrt 2 / (2 * Real.pi)) • ·) =
       bochnerMeasure (fun a : V => Complex.exp (-(‖a‖ ^ 2 : ℝ))) := by
@@ -101,10 +106,10 @@ section General
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **The Gaussian kernel is strictly positive definite**: for `c > 0` the kernel
-`(a, b) ↦ exp (-c ‖a - b‖²)` is strictly positive definite on every real inner product space.
-Wendland, *Scattered Data Approximation*, Theorem 6.10. For `c = 0` it is the constant kernel `1`,
-which is not strictly positive definite unless the space is zero. -/
+/-- *The Gaussian kernel is strictly positive definite*: for $`c > 0` the kernel
+$`(a, b) \mapsto \exp(-c \|a - b\|^2)` is strictly positive definite on every real inner product
+space. Wendland, _Scattered Data Approximation_, Theorem 6.10. For $`c = 0` it is the constant
+kernel $`1`, which is not strictly positive definite unless the space is zero. -/
 theorem posDef_cexp_neg_mul_sq_norm {c : ℝ} (hc : 0 < c) :
     Matrix.PosDef fun a b : V => Complex.exp (-(c * ‖a - b‖ ^ 2 : ℝ)) := by
   -- Finitely many points lie in a finite-dimensional subspace, where the kernel is the Gaussian
@@ -133,9 +138,9 @@ theorem posDef_cexp_neg_mul_sq_norm {c : ℝ} (hc : 0 < c) :
   change Complex.exp (-(c * ‖(a : V) - b‖ ^ 2 : ℝ)) = _
   rw [← Submodule.coe_sub, Submodule.norm_coe]
 
-/-- For `c > 0` the real Gaussian kernel `(a, b) ↦ exp (-c ‖a - b‖²)` is strictly positive
-definite on every real inner product space. This is the real form of
-`posDef_cexp_neg_mul_sq_norm`. -/
+/-- For $`c > 0` the real Gaussian kernel $`(a, b) \mapsto \exp(-c \|a - b\|^2)` is strictly
+positive definite on every real inner product space. This is the real form of
+{name}`posDef_cexp_neg_mul_sq_norm`. -/
 theorem posDef_exp_neg_mul_sq_norm {c : ℝ} (hc : 0 < c) :
     Matrix.PosDef fun a b : V => Real.exp (-(c * ‖a - b‖ ^ 2)) := by
   refine (posDef_ofReal_iff fun v : V ↦ Real.exp (-(c * ‖v‖ ^ 2))).1 ?_

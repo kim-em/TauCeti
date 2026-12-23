@@ -20,69 +20,87 @@ import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.MeasureTheory.Function.AEEqOfLIntegral.Basic
 import TauCeti.MeasureTheory.Measure.Decomposition.CommonDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar decomposition of the derivative of a function of locally bounded variation
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` and let `u : E → ℝ` be
-locally integrable on `Ω`, with locally finite variation: every compact `K ⊆ Ω` has an open
-neighbourhood `U` with `|Du|(U) < ∞`. The distributional derivative `Du` is then a vector-valued
-Radon measure on `Ω`, absolutely continuous with respect to its variation measure `|Du|`
-(`TauCeti.variationMeasure`) with a density of norm one:
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` and let
+$`u : E \to \mathbb{R}` be locally integrable on $`\Omega`, with locally finite variation: every
+compact $`K \subseteq \Omega` has an open neighbourhood $`U` with $`|Du|(U) < \infty`. The
+distributional derivative $`Du` is then a vector-valued Radon measure on $`\Omega`, absolutely
+continuous with respect to its variation measure $`|Du|` ({name}`TauCeti.variationMeasure`) with a
+density of norm one:
 
-`Du = σ_u |Du|`, that is, `∫ u div φ dμ = -∫ ⟪φ, σ_u⟫ d|Du|` for every `φ ∈ 𝓓(Ω, E)`,
+$`Du = \sigma_u |Du|`, that is,
+$`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, \sigma_u \rangle \, d|Du|` for
+every $`\varphi \in \mathcal{D}(\Omega, E)`,
 
-with `‖σ_u‖ = 1` at `|Du|`-almost every point. This is the structure theorem for functions of
-locally bounded variation. The **polar density** `σ_u` is `TauCeti.polarDensity`. It is unique
-`|Du|`-almost everywhere (`TauCeti.ae_eq_polarDensity`). For the indicator `χ_E` of a set of
-locally finite perimeter, the sign convention `Dχ_E = -ν_E |Dχ_E|` makes `-σ_{χ_E}` the
-measure-theoretic outer unit normal `ν_E`.
+with $`\|\sigma_u\| = 1` at $`|Du|`-almost every point. This is the structure theorem for functions
+of locally bounded variation. The *polar density* $`\sigma_u` is {forward}`TauCeti.polarDensity`. It
+is unique $`|Du|`-almost everywhere ({forward}`TauCeti.ae_eq_polarDensity`). For the indicator
+$`\chi_E` of a set of locally finite perimeter, the sign convention $`D\chi_E = -\nu_E |D\chi_E|`
+makes $`-\sigma_{\chi_E}` the measure-theoretic outer unit normal $`\nu_E`.
 
-The proof assembles the directional derivatives `∂_{bᵢ} u` along an orthonormal basis, each a
-difference of two regular measures (`TauCeti.exists_regular_lineDeriv_ofFun_apply_eq`). With
-respect to a common reference measure `ρ`, which also dominates `|Du|`
-(`MeasureTheory.Measure.exists_common_density_sub`), their densities form a vector field `g` with
-`∫ u div φ dμ = -∫ ⟪φ, g⟫ dρ`. A pairing with a test vector field of norm at most one supported in
-`U` is bounded by `|Du|(U)`, so `‖g‖` is at most the density of `|Du|` with respect to `ρ`
-(`TauCeti.ae_enorm_le_of_forall_enorm_integral_inner_le`), and `σ_u = g / (d|Du|/dρ)` has norm at
-most one. Testing the definition of `|Du|(U)` as a supremum against this representation gives
-`|Du|(U) ≤ ∫_U ‖σ_u‖ d|Du|`, hence `‖σ_u‖ = 1` (`TauCeti.ae_eq_one_of_measure_le_setLIntegral`).
+The proof assembles the directional derivatives $`\partial_{b_i} u` along an orthonormal basis, each
+a difference of two regular measures ({name}`TauCeti.exists_regular_lineDeriv_ofFun_apply_eq`). With
+respect to a common reference measure $`\rho`, which also dominates $`|Du|`
+({name}`MeasureTheory.Measure.exists_common_density_sub`), their densities form a vector field $`g`
+with $`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, g \rangle \, d\rho`. A
+pairing with a test vector field of norm at most one supported in $`U` is bounded by $`|Du|(U)`, so
+$`\|g\|` is at most the density of $`|Du|` with respect to $`\rho`
+({name}`TauCeti.ae_enorm_le_of_forall_enorm_integral_inner_le`), and $`\sigma_u = g / (d|Du|/d\rho)`
+has norm at most one. Testing the definition of $`|Du|(U)` as a supremum against this representation
+gives $`|Du|(U) \le \int_U \|\sigma_u\| \, d|Du|`, hence $`\|\sigma_u\| = 1`
+({name}`TauCeti.ae_eq_one_of_measure_le_setLIntegral`).
 
 ## Main declarations
 
-* `TauCeti.polarDensity μ Ω u`: the polar density `σ_u : Ω → E` of `Du` with respect to `|Du|`.
-* `TauCeti.integral_divergenceCLM_mul_eq_neg_integral_inner_polarDensity`: the representation
-  `∫ u div φ dμ = -∫ ⟪φ, σ_u⟫ d|Du|`.
-* `TauCeti.integral_lineDeriv_mul_eq_neg_integral_mul_inner_polarDensity`: its directional form
-  `∫ ∂_v φ · u dμ = -∫ φ ⟪v, σ_u⟫ d|Du|` for scalar test functions.
-* `TauCeti.ae_norm_polarDensity_eq_one`: `‖σ_u‖ = 1` at `|Du|`-almost every point.
-* `TauCeti.withDensity_enorm_polarDensity`: hence `|Du|` with density `‖σ_u‖ₑ` is `|Du|`.
-* `TauCeti.ae_norm_polarDensity_le_one`: `‖σ_u‖ ≤ 1` at `|Du|`-almost every point, without
-  hypotheses on `u`.
-* `TauCeti.locallyIntegrable_polarDensity`: `σ_u` is locally integrable with respect to `|Du|`,
-  and `TauCeti.integrable_polarDensity`: integrable when `|Du|(Ω) < ∞`.
-* `TauCeti.ae_eq_polarDensity`: a locally integrable vector field representing `Du` against `|Du|`
-  is `σ_u` almost everywhere.
-* `TauCeti.enorm_integral_divergenceCLM_mul_le_lintegral_enorm`: the pairing is bounded by
-  `∫ ‖φ‖ d|Du|`.
-* `TauCeti.integrable_inner_polarDensity` and `TauCeti.dist_integral_inner_polarDensity_le`:
-  continuous compactly supported fields pair integrably with `Du`, with uniform error controlled
-  by the variation measure of a common compact support.
-* `TauCeti.integral_trace_fderiv_mul_eq_neg_integral_inner_polarDensity`: the representation
-  extends to every `C¹` vector field `φ` with compact support in `Ω`, with `div φ = tr (Dφ)`.
-  Mollification gives test fields converging to `φ` uniformly together with their derivatives
-  (`ContDiff.exists_testFunction_dist_le_and_dist_fderiv_le`), and both sides are continuous for
-  this convergence (`TauCeti.dist_integral_trace_fderiv_mul_le` and
-  `TauCeti.dist_integral_inner_polarDensity_le`).
-* `TauCeti.tendsto_setAverage_polarDensity_of_ae_eq`: where `σ_u` agrees `|Du|`-almost everywhere
-  with a field `N` continuous at `x` and `|Du|` charges every small closed ball around `x`, its
-  averages over `closedBall x r` against `|Du|` tend to `N x`.
-* `TauCeti.polarDensity_congr_ae` and `TauCeti.polarDensity_const_sub`: `σ_u` only depends on `u`
-  almost everywhere on `Ω`, and `σ_{c - u} = -σ_u` against an additive Haar measure.
+* {forward_lean}`TauCeti.polarDensity μ Ω u`: the polar density $`\sigma_u : \Omega \to E` of
+  $`Du` with respect to $`|Du|`.
+* {forward}`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_inner_polarDensity`: the
+  representation
+  $`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, \sigma_u \rangle \, d|Du|`.
+* {forward}`TauCeti.integral_lineDeriv_mul_eq_neg_integral_mul_inner_polarDensity`: its directional
+  form
+  $`\int \partial_v \varphi \cdot u \, d\mu = -\int \varphi \langle v, \sigma_u \rangle \, d|Du|`
+  for scalar test functions.
+* {forward}`TauCeti.ae_norm_polarDensity_eq_one`: $`\|\sigma_u\| = 1` at $`|Du|`-almost every point.
+* {forward}`TauCeti.withDensity_enorm_polarDensity`: hence $`|Du|` with density $`\|\sigma_u\|_e` is
+  $`|Du|`.
+* {forward}`TauCeti.ae_norm_polarDensity_le_one`: $`\|\sigma_u\| \le 1` at $`|Du|`-almost every
+  point, without hypotheses on $`u`.
+* {forward}`TauCeti.locallyIntegrable_polarDensity`: $`\sigma_u` is locally integrable with respect
+  to $`|Du|`, and {forward}`TauCeti.integrable_polarDensity`: integrable when
+  $`|Du|(\Omega) < \infty`.
+* {forward}`TauCeti.ae_eq_polarDensity`: a locally integrable vector field representing $`Du`
+  against $`|Du|` is $`\sigma_u` almost everywhere.
+* {forward}`TauCeti.enorm_integral_divergenceCLM_mul_le_lintegral_enorm`: the pairing is bounded by
+  $`\int \|\varphi\| \, d|Du|`.
+* {forward}`TauCeti.integrable_inner_polarDensity` and
+  {forward}`TauCeti.dist_integral_inner_polarDensity_le`: continuous compactly supported fields pair
+  integrably with $`Du`, with uniform error controlled by the variation measure of a common compact
+  support.
+* {forward}`TauCeti.integral_trace_fderiv_mul_eq_neg_integral_inner_polarDensity`: the
+  representation extends to every $`C^1` vector field $`\varphi` with compact support in $`\Omega`,
+  with $`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)`. Mollification gives test fields
+  converging to $`\varphi` uniformly together with their derivatives
+  ({name}`ContDiff.exists_testFunction_dist_le_and_dist_fderiv_le`), and both sides are continuous
+  for this convergence ({name}`TauCeti.dist_integral_trace_fderiv_mul_le` and
+  {forward}`TauCeti.dist_integral_inner_polarDensity_le`).
+* {forward}`TauCeti.tendsto_setAverage_polarDensity_of_ae_eq`: where $`\sigma_u` agrees
+  $`|Du|`-almost everywhere with a field $`N` continuous at $`x` and $`|Du|` charges every small
+  closed ball around $`x`, its averages over $`\operatorname{closedBall}(x, r)` against $`|Du|` tend
+  to $`N(x)`.
+* {forward}`TauCeti.polarDensity_congr_ae` and {forward}`TauCeti.polarDensity_const_sub`:
+  $`\sigma_u` only depends on $`u` almost everywhere on $`\Omega`, and $`\sigma_{c - u} = -\sigma_u`
+  against an additive Haar measure.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.1, Theorem 5.1 (the structure theorem for functions of locally bounded variation).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §1.4 (polar decomposition) and §3.1.
@@ -104,7 +122,7 @@ variable (hu : LocallyIntegrableOn u Ω μ)
   (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn μ U u ≠ ∞)
 include hu hfin
 
-/-- Existence of a density of norm at most one representing `Du` against `|Du|`. -/
+/-- Existence of a density of norm at most one representing $`Du` against $`|Du|`. -/
 private theorem exists_le_one :
     ∃ σ : Ω → E, Measurable σ ∧ (∀ᵐ x ∂variationMeasure μ Ω u, ‖σ x‖ ≤ 1) ∧
       ∀ φ : 𝓓(Ω, E), ∫ x, divergenceCLM φ x * u x ∂μ =
@@ -163,7 +181,7 @@ private theorem exists_le_one :
   filter_upwards [hσg] with x hx
   rw [← hx, inner_smul_right, mul_comm]
 
-/-- A density of norm at most one representing `Du` against `|Du|` has norm one almost
+/-- A density of norm at most one representing $`Du` against $`|Du|` has norm one almost
 everywhere. -/
 private theorem ae_norm_eq_one_of_le_one {σ : Ω → E}
     (hσ1 : ∀ᵐ x ∂variationMeasure μ Ω u, ‖σ x‖ ≤ 1)
@@ -205,14 +223,16 @@ private theorem exists_polarDensity :
 omit hu hfin
 
 open scoped Classical in
-/-- The **polar density** `σ_u` of the derivative of `u` on `Ω` with respect to its variation
-measure `|Du|`: if `u` is locally integrable on `Ω` with locally finite variation there, it is a
-measurable vector field `σ_u : Ω → E` with `‖σ_u‖ = 1` at `|Du|`-almost every point
-(`TauCeti.ae_norm_polarDensity_eq_one`) such that `Du = σ_u |Du|`, that is,
-`∫ u div φ dμ = -∫ ⟪φ, σ_u⟫ d|Du|` for every test vector field `φ` on `Ω`
-(`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_inner_polarDensity`). It is determined
-`|Du|`-almost everywhere (`TauCeti.ae_eq_polarDensity`). If no such field exists it is `0` by
-convention. -/
+/-- The *polar density* $`\sigma_u` of the derivative of {lean}`u` on {lean}`Ω` with respect to its
+variation measure $`|Du|`: if {lean}`u` is locally integrable on {lean}`Ω` with locally finite
+variation there, it is a measurable vector field $`\sigma_u : \Omega \to E` with $`\|\sigma_u\| = 1`
+at $`|Du|`-almost every point ({forward}`TauCeti.ae_norm_polarDensity_eq_one`) such that
+$`Du = \sigma_u |Du|`, that is,
+$`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, \sigma_u \rangle \, d|Du|` for
+every test vector field $`\varphi` on {lean}`Ω`
+({forward}`TauCeti.integral_divergenceCLM_mul_eq_neg_integral_inner_polarDensity`). It is determined
+$`|Du|`-almost everywhere ({forward}`TauCeti.ae_eq_polarDensity`). If no such field exists it is
+$`0` by convention. -/
 def polarDensity (μ : Measure E) (Ω : Opens E) (u : E → ℝ) : Ω → E :=
   if h : ∃ σ : Ω → E, Measurable σ ∧ (∀ᵐ x ∂variationMeasure μ Ω u, ‖σ x‖ = 1) ∧
       ∀ φ : 𝓓(Ω, E), ∫ x, divergenceCLM φ x * u x ∂μ =
@@ -235,16 +255,19 @@ private theorem polarDensity_spec :
   rw [polarDensity, dite_eq_left (exists_polarDensity hu hfin)]
   exact (exists_polarDensity hu hfin).choose_spec.2
 
-/-- **The polar decomposition `Du = σ_u |Du|`.** For `u` locally integrable on `Ω` with locally
-finite variation, `∫ u div φ dμ = -∫ ⟪φ, σ_u⟫ d|Du|` for every test vector field `φ` on `Ω`. -/
+/-- *The polar decomposition $`Du = \sigma_u |Du|`.* For {lean}`u` locally integrable on {lean}`Ω`
+with locally finite variation,
+$`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, \sigma_u \rangle \, d|Du|` for
+every test vector field {lean}`φ` on {lean}`Ω`. -/
 theorem integral_divergenceCLM_mul_eq_neg_integral_inner_polarDensity (φ : 𝓓(Ω, E)) :
     ∫ x, divergenceCLM φ x * u x ∂μ =
       -∫ x, ⟪φ x, polarDensity μ Ω u x⟫ ∂variationMeasure μ Ω u :=
   (polarDensity_spec hu hfin).2 φ
 
-/-- **The directional derivative `⟪v, Du⟫ = ⟪v, σ_u⟫ |Du|`.** For `u` locally integrable on `Ω`
-with locally finite variation, `∫ ∂_v φ · u dμ = -∫ φ ⟪v, σ_u⟫ d|Du|` for every scalar test
-function `φ` on `Ω` and every vector `v`. -/
+/-- *The directional derivative $`\langle v, Du \rangle = \langle v, \sigma_u \rangle |Du|`.* For
+{lean}`u` locally integrable on {lean}`Ω` with locally finite variation,
+$`\int \partial_v \varphi \cdot u \, d\mu = -\int \varphi \langle v, \sigma_u \rangle \, d|Du|` for
+every scalar test function {lean}`φ` on {lean}`Ω` and every vector {lean}`v`. -/
 theorem integral_lineDeriv_mul_eq_neg_integral_mul_inner_polarDensity (φ : 𝓓(Ω, ℝ)) (v : E) :
     ∫ x, lineDeriv ℝ (φ : E → ℝ) x v * u x ∂μ =
       -∫ x, φ x * ⟪v, polarDensity μ Ω u x⟫ ∂variationMeasure μ Ω u := by
@@ -254,14 +277,14 @@ theorem integral_lineDeriv_mul_eq_neg_integral_mul_inner_polarDensity (φ : 𝓓
   rw [divergenceCLM_postcompCLM_toSpanSingleton] at h
   simpa [lineDerivOp_apply, real_inner_smul_left] using h
 
-/-- The polar density of a function of locally finite variation has norm one at `|Du|`-almost
+/-- The polar density of a function of locally finite variation has norm one at $`|Du|`-almost
 every point. -/
 theorem ae_norm_polarDensity_eq_one :
     ∀ᵐ x ∂variationMeasure μ Ω u, ‖polarDensity μ Ω u x‖ = 1 :=
   (polarDensity_spec hu hfin).1
 
-/-- Against `|Du|`, the density `‖σ_u‖ₑ` of a function of locally finite variation gives back
-`|Du|`. -/
+/-- Against $`|Du|`, the density $`\|\sigma_u\|_e` of a function of locally finite variation gives
+back $`|Du|`. -/
 theorem withDensity_enorm_polarDensity :
     (variationMeasure μ Ω u).withDensity (fun x => ‖polarDensity μ Ω u x‖ₑ) =
       variationMeasure μ Ω u := by
@@ -271,8 +294,8 @@ theorem withDensity_enorm_polarDensity :
   rw [← ofReal_norm, hx, ENNReal.ofReal_one, Pi.one_apply]
 
 omit hu hfin in
-/-- The polar density has norm at most one at `|Du|`-almost every point. (If `u` is not locally
-integrable with locally finite variation, `|Du| = 0`.) -/
+/-- The polar density has norm at most one at $`|Du|`-almost every point. (If {lean}`u` is not
+locally integrable with locally finite variation, $`|Du| = 0`.) -/
 theorem ae_norm_polarDensity_le_one :
     ∀ᵐ x ∂variationMeasure μ Ω u, ‖polarDensity μ Ω u x‖ ≤ 1 := by
   by_cases h : LocallyIntegrableOn u Ω μ ∧ ∀ K, IsCompact K → K ⊆ Ω →
@@ -282,8 +305,8 @@ theorem ae_norm_polarDensity_le_one :
     simp
 
 omit hu hfin in
-/-- The polar density is locally integrable with respect to `|Du|`. (If `u` is not locally
-integrable with locally finite variation, `|Du| = 0`.) -/
+/-- The polar density is locally integrable with respect to $`|Du|`. (If {lean}`u` is not locally
+integrable with locally finite variation, $`|Du| = 0`.) -/
 theorem locallyIntegrable_polarDensity :
     LocallyIntegrable (polarDensity μ Ω u) (variationMeasure μ Ω u) := by
   have := Ω.isOpen.locallyCompactSpace
@@ -291,16 +314,16 @@ theorem locallyIntegrable_polarDensity :
     ae_norm_polarDensity_le_one).locallyIntegrable le_top
 
 omit hu hfin in
-/-- The polar density of a function of finite total variation on `Ω` is integrable with respect
-to `|Du|`. -/
+/-- The polar density of a function of finite total variation on {lean}`Ω` is integrable with
+respect to $`|Du|`. -/
 theorem integrable_polarDensity (hfin : totalVariationOn μ Ω u ≠ ∞) :
     Integrable (polarDensity μ Ω u) (variationMeasure μ Ω u) :=
   have := isFiniteMeasure_variationMeasure hfin
   .of_bound measurable_polarDensity.aestronglyMeasurable 1 ae_norm_polarDensity_le_one
 
-/-- **Uniqueness of the polar density.** A locally integrable vector field `σ` on `Ω` with
-`∫ u div φ dμ = -∫ ⟪φ, σ⟫ d|Du|` for every test vector field `φ` agrees with `σ_u` at
-`|Du|`-almost every point. -/
+/-- *Uniqueness of the polar density.* A locally integrable vector field {lean}`σ` on {lean}`Ω` with
+$`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, \sigma \rangle \, d|Du|` for
+every test vector field $`\varphi` agrees with $`\sigma_u` at $`|Du|`-almost every point. -/
 theorem ae_eq_polarDensity {σ : Ω → E} (hσ : LocallyIntegrable σ (variationMeasure μ Ω u))
     (h : ∀ φ : 𝓓(Ω, E), ∫ x, divergenceCLM φ x * u x ∂μ =
       -∫ x, ⟪φ x, σ x⟫ ∂variationMeasure μ Ω u) :
@@ -321,7 +344,8 @@ theorem ae_eq_polarDensity {σ : Ω → E} (hσ : LocallyIntegrable σ (variatio
   filter_upwards [h0] with x hx
   simpa [sub_eq_zero] using hx
 
-/-- The pairing of `u` with a test vector field `φ` on `Ω` is bounded by `∫ ‖φ‖ d|Du|`. -/
+/-- The pairing of {lean}`u` with a test vector field {lean}`φ` on {lean}`Ω` is bounded by
+$`\int \|\varphi\| \, d|Du|`. -/
 theorem enorm_integral_divergenceCLM_mul_le_lintegral_enorm (φ : 𝓓(Ω, E)) :
     ‖∫ x, divergenceCLM φ x * u x ∂μ‖ₑ ≤ ∫⁻ x, ‖φ x‖ₑ ∂variationMeasure μ Ω u := by
   rw [integral_divergenceCLM_mul_eq_neg_integral_inner_polarDensity hu hfin, eNorm_neg]
@@ -332,8 +356,8 @@ theorem enorm_integral_divergenceCLM_mul_le_lintegral_enorm (φ : 𝓓(Ω, E)) :
 
 omit hu hfin
 
-/-- **Locality of the polar density.** If `u = v` almost everywhere on `Ω`, then `σ_u = σ_v` at
-`|Du|`-almost every point. -/
+/-- *Locality of the polar density.* If $`u = v` almost everywhere on {lean}`Ω`, then
+$`\sigma_u = \sigma_v` at $`|Du|`-almost every point. -/
 theorem polarDensity_congr_ae (h : u =ᵐ[μ.restrict Ω] v) :
     polarDensity μ Ω u =ᵐ[variationMeasure μ Ω u] polarDensity μ Ω v := by
   by_cases hu : LocallyIntegrableOn u Ω μ ∧
@@ -351,9 +375,9 @@ theorem polarDensity_congr_ae (h : u =ᵐ[μ.restrict Ω] v) :
   · rw [variationMeasure_eq_zero_of_not hu]
     simp [EventuallyEq]
 
-/-- Against an additive Haar measure, the polar density of `c - u` is `-σ_u` at `|Du|`-almost
-every point. In particular the polar densities of the indicators of a set and of its complement
-are opposite. -/
+/-- Against an additive Haar measure, the polar density of $`c - u` is $`-\sigma_u` at
+$`|Du|`-almost every point. In particular the polar densities of the indicators of a set and of its
+complement are opposite. -/
 theorem polarDensity_const_sub [μ.IsAddHaarMeasure] (c : ℝ) :
     polarDensity μ Ω (fun x => c - u x) =ᵐ[variationMeasure μ Ω u] -polarDensity μ Ω u := by
   by_cases hu : LocallyIntegrableOn u Ω μ ∧
@@ -437,10 +461,10 @@ theorem dist_integral_inner_polarDensity_le
     (by simpa [hx, dist_eq_norm] using hε x)
 
 open Metric in
-/-- **Averages of a polar density with a continuous representative.** If the polar density
-`σ_u` agrees `|Du|`-almost everywhere with a field `N` continuous at `x ∈ Ω`, and `|Du|` charges
-every small closed ball around `x`, then the averages of `σ_u` over `closedBall x r` against `|Du|`
-tend to `N x` as `r → 0⁺`. -/
+/-- *Averages of a polar density with a continuous representative.* If the polar density $`\sigma_u`
+agrees $`|Du|`-almost everywhere with a field {lean}`N` continuous at $`x \in \Omega`, and $`|Du|`
+charges every small closed ball around {lean}`x`, then the averages of $`\sigma_u` over
+$`\operatorname{closedBall}(x, r)` against $`|Du|` tend to {lean}`N x` as $`r \to 0^+`. -/
 theorem tendsto_setAverage_polarDensity_of_ae_eq {x : E} (hx : x ∈ Ω) {N : E → E}
     (hpol : ∀ᵐ y ∂variationMeasure μ Ω u, polarDensity μ Ω u y = N y)
     (hN : ContinuousAt N x)
@@ -478,10 +502,12 @@ theorem tendsto_setAverage_polarDensity_of_ae_eq {x : E} (hx : x ∈ Ω) {N : E 
   exact (mem_closedBall.1 hmem).trans_lt (half_lt_self hε)
 
 open Metric in
-/-- **Integration by parts against `C¹` vector fields.** For `u` locally integrable on `Ω` with
-locally finite variation, the polar decomposition `Du = σ_u |Du|` represents the distributional
-derivative against every `C¹` vector field `φ` with compact support in `Ω`:
-`∫ u div φ dμ = -∫ ⟪φ, σ_u⟫ d|Du|`, where `div φ = tr (Dφ)`. -/
+/-- *Integration by parts against $`C^1` vector fields.* For {lean}`u` locally integrable on
+{lean}`Ω` with locally finite variation, the polar decomposition $`Du = \sigma_u |Du|` represents
+the distributional derivative against every $`C^1` vector field {lean}`φ` with compact support in
+{lean}`Ω`:
+$`\int u \operatorname{div} \varphi \, d\mu = -\int \langle \varphi, \sigma_u \rangle \, d|Du|`,
+where $`\operatorname{div} \varphi = \operatorname{tr}(D\varphi)`. -/
 theorem integral_trace_fderiv_mul_eq_neg_integral_inner_polarDensity
     (hu : LocallyIntegrableOn u Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →

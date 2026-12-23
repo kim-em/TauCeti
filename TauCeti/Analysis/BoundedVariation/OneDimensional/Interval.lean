@@ -11,6 +11,8 @@ import TauCeti.Analysis.BoundedVariation.OneDimensional.EssentialBoundary
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Measure.Regular
 
+set_option doc.verso true
+
 /-!
 # Variation measure of an interval
 

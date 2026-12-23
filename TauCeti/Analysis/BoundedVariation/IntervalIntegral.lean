@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.BoundedVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded variation and interval integrals
 
-A function of bounded variation on `[a, b]` with values in a normed group is interval integrable
-(`BoundedVariationOn.intervalIntegrable`, in `Mathlib.Analysis.BoundedVariation`). Here we bound
-the distance between such a function and its mean on `[a, b]` by its variation there.
+A function of bounded variation on $`[a, b]` with values in a normed group is interval integrable
+({name}`BoundedVariationOn.intervalIntegrable`, in {module}`Mathlib.Analysis.BoundedVariation`).
+Here we bound the distance between such a function and its mean on $`[a, b]` by its variation there.
 
 ## Main results
 
-* `BoundedVariationOn.norm_sub_inv_smul_integral_le`: for `f : ℝ → E` with `E` a real Banach
-  space, `a < b` and `y ∈ [a, b]`, `‖f y - (b - a)⁻¹ • ∫_a^b f‖ ≤ eVariationOn f [a, b]`.
+* {forward}`BoundedVariationOn.norm_sub_inv_smul_integral_le`: for $`f : \mathbb{R} \to E` with $`E`
+  a real Banach space, $`a < b` and $`y \in [a, b]`,
+  $`\|f(y) - (b - a)^{-1} \cdot \int_a^b f\| \le \operatorname{eVariationOn}(f, [a, b])`.
 -/
 
 public section
 
 open Set
 
-/-- On an interval `[a, b]`, a function of bounded variation with values in a real Banach space
+/-- On an interval $`[a, b]`, a function of bounded variation with values in a real Banach space
 differs from its mean by at most its variation. -/
 theorem BoundedVariationOn.norm_sub_inv_smul_integral_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E} {a b y : ℝ}

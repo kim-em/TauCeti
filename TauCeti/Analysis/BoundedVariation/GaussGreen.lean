@@ -10,33 +10,41 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss–Green formula for fields without compact support
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2` and `s ⊆ E` a set of
-finite perimeter `P(s) = P(s; E)`. De Giorgi's theorem gives the Gauss–Green formula with surface
-measure, `∫_s div φ = ∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹`, for `C¹` fields `φ` with compact support
-(`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal`). This file
-removes the compact support: the formula holds for a bounded `C¹` field `φ` whose divergence is
-integrable on `s`, provided that `s` has finite volume or `‖φ‖` is integrable on `s`
-(`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal_of_bounded`).
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2` and
+$`s \subseteq E` a set of finite perimeter $`P(s) = P(s; E)`. De Giorgi's theorem gives the
+Gauss–Green formula with surface measure,
+$`\int_s \operatorname{div}(\varphi) = \int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1}`,
+for $`C^1` fields $`\varphi` with compact support
+({name}`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal`). This file
+removes the compact support: the formula holds for a bounded $`C^1` field $`\varphi` whose
+divergence is integrable on $`s`, provided that $`s` has finite volume or $`\|\varphi\|` is
+integrable on $`s`
+({forward}`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal_of_bounded`).
 
-The proof applies the compactly supported formula to `ρ_k φ`, where `ρ_k` is a cutoff equal to
-`1` on the ball of radius `k + 1` with `‖Dρ_k‖ ≤ C / (k + 1)`
-(`TauCeti.exists_cutoff_fderiv_bound`). Then `div (ρ_k φ) = ρ_k div φ + Dρ_k φ`; the first term
-converges to `div φ` by dominated convergence (`TauCeti.tendsto_integral_smul_of_eq_one_ball`),
-the integral over `s` of the second is at most `C / (k + 1)` times `M |s|` or `∫_s ‖φ‖`, and the
-boundary integrals converge by the same lemma applied to the finite measure `Hⁿ⁻¹⌊∂*s`, of total
-mass `P(s)`.
+The proof applies the compactly supported formula to $`\rho_k \varphi`, where $`\rho_k` is a cutoff
+equal to $`1` on the ball of radius $`k + 1` with $`\|D\rho_k\| \le C / (k + 1)`
+({name}`TauCeti.exists_cutoff_fderiv_bound`). Then
+$`\operatorname{div}(\rho_k \varphi) = \rho_k \operatorname{div}(\varphi) + D\rho_k \varphi`; the
+first term converges to $`\operatorname{div}(\varphi)` by dominated convergence
+({name}`TauCeti.tendsto_integral_smul_of_eq_one_ball`), the integral over $`s` of the second is at
+most $`C / (k + 1)` times $`M |s|` or $`\int_s \|\varphi\|`, and the boundary integrals converge by
+the same lemma applied to the finite measure $`H^{n-1}\lfloor\partial\cdot s`, of total mass
+$`P(s)`.
 
-Without one of the two integrability hypotheses the formula fails: for `s` the exterior of the
-unit ball and a bounded field equal to `x / ‖x‖ⁿ` on `s`, the divergence vanishes on `s` while the
-flux through the sphere is `−n ω_n`.
+Without one of the two integrability hypotheses the formula fails: for $`s` the exterior of the unit
+ball and a bounded field equal to $`x / \|x\|^n` on $`s`, the divergence vanishes on $`s` while the
+flux through the sphere is $`-n \omega_n`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, 14.1 and Theorem 14.3.
+* L. Simon, _Lectures on Geometric Measure Theory_, 14.1 and Theorem 14.3.
 -/
 
 public section
@@ -51,8 +59,8 @@ open scoped ENNReal Topology RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {s : Set E}
 
-/-- The error terms `∫_s Dρ_k φ` of the cutoffs are integrable and tend to `0`: they are
-bounded by `C / (k + 1)` times `M |s|` or `∫_s ‖φ‖`. -/
+/-- The error terms $`\int_s D\rho_k \varphi` of the cutoffs are integrable and tend to $`0`: they
+are bounded by $`C / (k + 1)` times $`M |s|` or $`\int_s \|\varphi\|`. -/
 private theorem integrable_and_tendsto_integral_apply_mul_indicator
     (hu : LocallyIntegrable (s.indicator (1 : E → ℝ))) {φ : E → E} (hφ : Continuous φ) {M : ℝ}
     (hM : ∀ x, ‖φ x‖ ≤ M)
@@ -91,8 +99,9 @@ private theorem integrable_and_tendsto_integral_apply_mul_indicator
         rw [mul_assoc]
         exact mul_le_mul (hρ'b k x) (hGb x) (by positivity) (by positivity)
 
-/-- The boundary integrals `∫_{∂*s} ⟪ρ_k φ, ν_s⟫ dHⁿ⁻¹` of the cutoffs converge to
-`∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹`, by dominated convergence against the finite measure `Hⁿ⁻¹⌊∂*s`. -/
+/-- The boundary integrals $`\int_{\partial^* s} \langle \rho_k \varphi, \nu_s \rangle \, dH^{n-1}`
+of the cutoffs converge to $`\int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1}`, by
+dominated convergence against the finite measure $`H^{n-1}\lfloor\partial\cdot s`. -/
 private theorem tendsto_setIntegral_inner_smul_outerNormal (hn : 2 ≤ finrank ℝ E)
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) (⊤ : Opens E) volume)
     (hfin : ∀ K, IsCompact K → K ⊆ (⊤ : Opens E) →
@@ -124,11 +133,12 @@ private theorem tendsto_setIntegral_inner_smul_outerNormal (hn : 2 ≤ finrank �
       (fun k ↦ (hρc k).aestronglyMeasurable)
       (fun k x hx ↦ hρ1 k x (mem_closedBall_zero_iff.2 hx.le)) hρ01 hi
 
-/-- **The Gauss–Green formula for bounded fields.** In dimension `n ≥ 2`, let `s` have finite
-perimeter `P(s)` and let `φ` be a bounded `C¹` vector field whose divergence is integrable on `s`.
-If `s` has finite volume or `‖φ‖` is integrable on `s`, then
+/-- *The Gauss–Green formula for bounded fields.* In dimension $`n \ge 2`, let {lean}`s` have finite
+perimeter $`P(s)` and let {lean}`φ` be a bounded $`C^1` vector field whose divergence is integrable
+on {lean}`s`. If {lean}`s` has finite volume or $`\|\varphi\|` is integrable on {lean}`s`, then
 
-`∫_s div φ = ∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹`. -/
+$`\int_s \operatorname{div}(\varphi) = \int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1}`.
+-/
 theorem integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal_of_bounded
     (hn : 2 ≤ finrank ℝ E) (hu : LocallyIntegrable (s.indicator (1 : E → ℝ)))
     (hP : perimeter volume ⊤ s ≠ ∞) {φ : E → E} (hφ : ContDiff ℝ 1 φ) {M : ℝ}

@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Topology.Order.RegionBetween
 public import Mathlib.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic interpolation between bands
 
-Affine interpolation between strictly ordered analytic endpoint functions is analytic. If the
-base map has an analytic inverse, the interpolation gives an analytic isomorphism between the
-open bands: its inverse is the interpolation with the base map inverted and the endpoint pairs
-exchanged. We use the same `TauCeti.regionBetweenMap` as for continuous closed-band extensions,
-so the analytic maps on the interiors agree with their continuous boundary extensions.
+Affine interpolation between strictly ordered analytic endpoint functions is analytic. If the base
+map has an analytic inverse, the interpolation gives an analytic isomorphism between the open bands:
+its inverse is the interpolation with the base map inverted and the endpoint pairs exchanged. We use
+the same {name}`TauCeti.regionBetweenMap` as for continuous closed-band extensions, so the analytic
+maps on the interiors agree with their continuous boundary extensions.
 
-`OpenPartialHomeomorph.regionBetween` supplies the underlying open partial homeomorphism;
-`OpenPartialHomeomorph.analyticOnNhd_regionBetween` and
-`OpenPartialHomeomorph.analyticOnNhd_regionBetween_symm` prove analyticity in both directions.
-No finite-dimensionality or completeness hypothesis on the real normed base spaces is needed.
+{name}`OpenPartialHomeomorph.regionBetween` supplies the underlying open partial homeomorphism;
+{forward}`OpenPartialHomeomorph.analyticOnNhd_regionBetween` and
+{forward}`OpenPartialHomeomorph.analyticOnNhd_regionBetween_symm` prove analyticity in both
+directions. No finite-dimensionality or completeness hypothesis on the real normed base spaces is
+needed.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) **18**
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) *18*
   (1964), 449–474, §2, Lemma 13.
 -/
 

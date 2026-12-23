@@ -22,65 +22,75 @@ import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.Instances.ENNReal
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Covering.HausdorffDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a set of finite perimeter on balls, and the upper density estimate
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E` and `s` a set of
-locally finite perimeter in `Ω`, with `Dχ_s = σ |Dχ_s|` the polar decomposition of the derivative
-of its indicator (`TauCeti.polarDensity`, `TauCeti.variationMeasure`). Write
-`m(ρ) = μ(s ∩ ball x ρ)`. Whenever `closedBall x r ⊆ Ω`, the vector `Dχ_s (closedBall x r)` is
-bounded by the growth rate of `m`:
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E` and $`s` a set of
+locally finite perimeter in $`\Omega`, with $`D\chi_s = \sigma |D\chi_s|` the polar decomposition of
+the derivative of its indicator ({name}`TauCeti.polarDensity`, {name}`TauCeti.variationMeasure`).
+Write $`m(\rho) = \mu(s \cap \operatorname{ball}(x, \rho))`. Whenever
+$`\operatorname{closedBall}(x, r) \subseteq \Omega`, the vector
+$`D\chi_s(\operatorname{closedBall}(x, r))` is bounded by the growth rate of $`m`:
 
-`‖∫_{closedBall x r} σ d|Dχ_s|‖ ≤ liminf_{h → 0⁺} μ(s ∩ (ball x (r + h) \ ball x r)) / h`
+$`\left\|\int_{\operatorname{closedBall}(x, r)} \sigma \, d|D\chi_s|\right\| \le \liminf_{h \to 0^+} \mu(s \cap (\operatorname{ball}(x, r + h) \setminus \operatorname{ball}(x, r))) / h`
 
-(`TauCeti.enorm_setIntegral_polarDensity_closedBall_le_liminf`), and hence by `m'(r)` at every
-radius where `m` has a right derivative and at almost every radius
-(`TauCeti.enorm_setIntegral_polarDensity_closedBall_le_of_hasDerivWithinAt`,
-`TauCeti.ae_enorm_setIntegral_polarDensity_closedBall_le`). Classically, for Lebesgue measure,
-`m'(r)` is the `(n - 1)`-dimensional measure of `s ∩ sphere x r` for almost every `r`, and the
-estimate is the bound `|Dχ_s (B_r)| ≤ Hⁿ⁻¹(s ∩ ∂B_r)` coming from the Gauss–Green formula for
-`s ∩ B_r`; that identification is not made here. The proof tests `Dχ_s` against `ψ v` for a unit
-vector `v` and the smooth radial cutoffs `ψ` of
-`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith`, whose gradients live in thin shells, as
-in the proof of `TauCeti.perimeter_inter_ball_le_add_liminf`.
+({forward}`TauCeti.enorm_setIntegral_polarDensity_closedBall_le_liminf`), and hence by $`m'(r)` at
+every radius where $`m` has a right derivative and at almost every radius
+({forward}`TauCeti.enorm_setIntegral_polarDensity_closedBall_le_of_hasDerivWithinAt`,
+{forward}`TauCeti.ae_enorm_setIntegral_polarDensity_closedBall_le`). Classically, for Lebesgue
+measure, $`m'(r)` is the $`(n - 1)`-dimensional measure of $`s \cap \operatorname{sphere}(x, r)` for
+almost every $`r`, and the estimate is the bound $`|D\chi_s(B_r)| \le H^{n-1}(s \cap \partial B_r)`
+coming from the Gauss–Green formula for $`s \cap B_r`; that identification is not made here. The
+proof tests $`D\chi_s` against $`\psi v` for a unit vector $`v` and the smooth radial cutoffs
+$`\psi` of {name}`TauCeti.exists_contDiff_cutoff_closedBall_lipschitzWith`, whose gradients live in
+thin shells, as in the proof of {name}`TauCeti.perimeter_inter_ball_le_add_liminf`.
 
-At a point `x` of the reduced boundary `∂*s` the averages of `σ` over small closed balls are
-nearly unit vectors, so `|Dχ_s| (closedBall x r) ≤ t ‖Dχ_s (closedBall x r)‖` for every `t > 1`
-and every small `r` (`TauCeti.eventually_variationMeasure_closedBall_le_mul_enorm_setIntegral`).
-Against an additive Haar measure the growth rate of `m` is at most that of `ρ ↦ μ (ball x ρ)`,
-which gives the **upper density estimate**: for every `t > 1` and every small `r > 0`,
+At a point $`x` of the reduced boundary $`\partial\cdot s` the averages of $`\sigma` over small
+closed balls are nearly unit vectors, so
+$`|D\chi_s|(\operatorname{closedBall}(x, r)) \le t \|D\chi_s(\operatorname{closedBall}(x, r))\|` for
+every $`t > 1` and every small $`r`
+({forward}`TauCeti.eventually_variationMeasure_closedBall_le_mul_enorm_setIntegral`). Against an
+additive Haar measure the growth rate of $`m` is at most that of
+$`\rho \mapsto \mu(\operatorname{ball}(x, \rho))`, which gives the *upper density estimate*: for
+every $`t > 1` and every small $`r > 0`,
 
-`|Dχ_s| (closedBall x r) ≤ t n μ(ball 0 1) r^(n - 1)`,     `n = dim E`
+$`|D\chi_s|(\operatorname{closedBall}(x, r)) \le t n \mu(\operatorname{ball}(0, 1)) r^{n - 1}`,
+$`n = \dim E`
 
-(`TauCeti.eventually_variationMeasure_closedBall_le`), and the same bound for the relative
-perimeter `P(s; ball x r)` (`TauCeti.eventually_perimeter_ball_le`). This is one of the density
-estimates at points of the reduced boundary behind De Giorgi's structure theorem. Neither finite
-perimeter nor finite measure of `s` is assumed: the estimates at every radius and at the reduced
-boundary only use that `s` has locally finite perimeter in `Ω`, and the forms with `m'(r)` also
-use that `s` is null-measurable and that `μ` is finite on compact sets. Only the upper density
-estimates use that `μ` is an additive Haar measure.
+({forward}`TauCeti.eventually_variationMeasure_closedBall_le`), and the same bound for the relative
+perimeter $`P(s; \operatorname{ball}(x, r))` ({forward}`TauCeti.eventually_perimeter_ball_le`). This
+is one of the density estimates at points of the reduced boundary behind De Giorgi's structure
+theorem. Neither finite perimeter nor finite measure of $`s` is assumed: the estimates at every
+radius and at the reduced boundary only use that $`s` has locally finite perimeter in $`\Omega`, and
+the forms with $`m'(r)` also use that $`s` is null-measurable and that $`\mu` is finite on compact
+sets. Only the upper density estimates use that $`\mu` is an additive Haar measure.
 
 By the upper density comparison for Hausdorff measure
-(`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`), the upper density estimate bounds the
-perimeter measure by Hausdorff measure on the reduced boundary:
-`|Dχ_s| (A) ≤ n μ(ball 0 1) μH[n - 1] (A)` for every `A ⊆ ∂*s`
-(`TauCeti.variationMeasure_preimage_le_mul_hausdorffMeasure`). Since `|Dχ_s|` is concentrated on
-`∂*s`, it vanishes on `Hⁿ⁻¹`-null sets: `|Dχ_s| ≪ Hⁿ⁻¹`
-(`TauCeti.map_variationMeasure_absolutelyContinuous_euclideanHausdorffMeasure`). As `|Dχ_s|` is
-concentrated on `∂*s`, this amounts to `|Dχ_s| ≪ Hⁿ⁻¹⌊∂*s`, one ingredient of the identification
-`|Dχ_s| = Hⁿ⁻¹⌊∂*s` in De Giorgi's structure theorem.
+({name}`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`), the upper density estimate bounds
+the perimeter measure by Hausdorff measure on the reduced boundary:
+$`|D\chi_s|(A) \le n \mu(\operatorname{ball}(0, 1)) \mu\mathrm{H}[n - 1](A)` for every
+$`A \subseteq \partial\cdot s`
+({forward}`TauCeti.variationMeasure_preimage_le_mul_hausdorffMeasure`). Since $`|D\chi_s|` is
+concentrated on $`\partial\cdot s`, it vanishes on $`H^{n-1}`-null sets: $`|D\chi_s| \ll H^{n-1}`
+({forward}`TauCeti.map_variationMeasure_absolutelyContinuous_euclideanHausdorffMeasure`). As
+$`|D\chi_s|` is concentrated on $`\partial\cdot s`, this amounts to
+$`|D\chi_s| \ll H^{n-1} \llcorner \partial^* s`, one ingredient of the identification
+$`|D\chi_s| = H^{n-1} \llcorner \partial^* s` in De Giorgi's structure theorem.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 15 (the
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 15 (the
   density estimates at points of the reduced boundary) and Theorem 15.9 (De Giorgi's structure
-  theorem, whose proof compares `|Dχ_s|` with `Hⁿ⁻¹` on `∂*s`, as in
-  `TauCeti.variationMeasure_preimage_le_mul_hausdorffMeasure`).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
-  §5.7 (the density estimates at points of the reduced boundary) and §5.8 (the structure theorem
-  for `∂*E`, whose proof gives the comparison with `Hⁿ⁻¹` and the absolute continuity
-  `|Dχ_s| ≪ Hⁿ⁻¹`).
+  theorem, whose proof compares $`|D\chi_s|` with $`H^{n-1}` on $`\partial\cdot s`, as in
+  {forward}`TauCeti.variationMeasure_preimage_le_mul_hausdorffMeasure`).
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
+  §5.7 (the density estimates at points of the reduced boundary) and §5.8 (the structure theorem for
+  $`\partial\cdot E`, whose proof gives the comparison with $`H^{n-1}` and the absolute continuity
+  $`|D\chi_s| \ll H^{n-1}`).
 -/
 
 public section
@@ -95,9 +105,10 @@ open scoped ENNReal NNReal Topology RealInnerProductSpace Distributions
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω : Opens E} {s : Set E} {x : E} {r : ℝ}
 
-/-- Testing `Dχ_s` against `ψ v`, for a unit vector `v` and a smooth cutoff `ψ` which is one on
-`closedBall x r`, vanishes off `ball x R` and is `K`-Lipschitz, gives at most `K` times the measure
-of `s` in the shell `ball x R \ ball x r`. -/
+/-- Testing $`D\chi_s` against {lean}`ψ v`, for a unit vector {lean}`v` and a smooth cutoff
+{lean}`ψ` which is one on {lean}`closedBall x r`, vanishes off {lean}`ball x R` and is
+{lean}`K`-Lipschitz, gives at most {lean}`K` times the measure of {lean}`s` in the shell
+{lean}`ball x R \ ball x r`. -/
 private theorem ofReal_abs_integral_mul_inner_polarDensity_le
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -127,8 +138,9 @@ private theorem ofReal_abs_integral_mul_inner_polarDensity_le
   gcongr
   exact (fderiv ℝ ψ y).le_opENorm_of_le (by simpa [← ofReal_norm] using hv) |>.trans_eq (mul_one _)
 
-/-- Testing `Dχ_s (closedBall x r)` against a vector `v` with `‖v‖ ≤ 1` gives at most `t` times
-the lower difference quotient of `m(ρ) = μ(s ∩ ball x ρ)` at `r`, for every `t > 1`. -/
+/-- Testing $`D\chi_s(\operatorname{closedBall}(x, r))` against a vector {lean}`v` with
+$`\|v\| \le 1` gives at most {lean}`t` times the lower difference quotient of
+$`m(\rho) = \mu(s \cap \operatorname{ball}(x, \rho))` at {lean}`r`, for every $`t > 1`. -/
 private theorem ofReal_abs_inner_setIntegral_polarDensity_le_mul_liminf
     (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω μ)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
@@ -175,13 +187,15 @@ private theorem ofReal_abs_inner_setIntegral_polarDensity_le_mul_liminf
     ← ENNReal.liminf_const_mul_of_ne_top ENNReal.coe_ne_top]
   exact liminf_le_liminf hbound
 
-/-- **The derivative of a set on a closed ball, at every radius.** For a set `s` of locally
-finite perimeter in `Ω` and `closedBall x r ⊆ Ω`,
+/-- *The derivative of a set on a closed ball, at every radius.* For a set {lean}`s` of locally
+finite perimeter in {lean}`Ω` and {lean}`closedBall x r ⊆ Ω`,
 
-`‖Dχ_s (closedBall x r)‖ ≤ liminf_{h → 0⁺} μ(s ∩ (ball x (r + h) \ ball x r)) / h`,
+$`\|D\chi_s(\operatorname{closedBall}(x, r))\| \le \liminf_{h \to 0^+} \mu(s \cap (\operatorname{ball}(x, r + h) \setminus \operatorname{ball}(x, r))) / h`,
 
-where `Dχ_s (closedBall x r) = ∫_{closedBall x r} σ d|Dχ_s|`. If `s` is not of locally finite
-perimeter in `Ω`, the variation measure is `0` by convention and the statement is trivial. -/
+where
+$`D\chi_s(\operatorname{closedBall}(x, r)) = \int_{\operatorname{closedBall}(x, r)} \sigma \, d|D\chi_s|`.
+If {lean}`s` is not of locally finite perimeter in {lean}`Ω`, the variation measure is $`0` by
+convention and the statement is trivial. -/
 theorem enorm_setIntegral_polarDensity_closedBall_le_liminf (hΩ : closedBall x r ⊆ Ω) :
     ‖∫ y in ((↑) : Ω → E) ⁻¹' closedBall x r, polarDensity μ Ω (s.indicator 1) y
         ∂variationMeasure μ Ω (s.indicator 1)‖ₑ ≤
@@ -211,10 +225,11 @@ theorem enorm_setIntegral_polarDensity_closedBall_le_liminf (hΩ : closedBall x 
     field_simp
   rwa [hinner, abs_norm, ofReal_norm] at h
 
-/-- **The derivative of a set on a closed ball, at a differentiability radius.** For a measure `μ`
-finite on compact sets, a null-measurable set `s` of locally finite perimeter in `Ω` and
-`closedBall x r ⊆ Ω`, if `m(ρ) = μ(s ∩ ball x ρ)` has right derivative `D` at `r`, then
-`‖Dχ_s (closedBall x r)‖ ≤ D`. -/
+/-- *The derivative of a set on a closed ball, at a differentiability radius.* For a measure
+{lean}`μ` finite on compact sets, a null-measurable set {lean}`s` of locally finite perimeter in
+{lean}`Ω` and {lean}`closedBall x r ⊆ Ω`, if $`m(\rho) = \mu(s \cap \operatorname{ball}(x, \rho))`
+has right derivative {lean}`D` at {lean}`r`, then
+$`\|D\chi_s(\operatorname{closedBall}(x, r))\| \le D`. -/
 theorem enorm_setIntegral_polarDensity_closedBall_le_of_hasDerivWithinAt
     [IsFiniteMeasureOnCompacts μ] (hs : NullMeasurableSet s μ) (hΩ : closedBall x r ⊆ Ω) {D : ℝ}
     (hD : HasDerivWithinAt (fun ρ => μ.real (s ∩ ball x ρ)) D (Ioi r) r) :
@@ -223,10 +238,11 @@ theorem enorm_setIntegral_polarDensity_closedBall_le_of_hasDerivWithinAt
   rw [← (tendsto_measure_inter_ball_sdiff_ball_div_of_hasDerivWithinAt hs hD).liminf_eq]
   exact enorm_setIntegral_polarDensity_closedBall_le_liminf hΩ
 
-/-- **The derivative of a set on a closed ball, at almost every radius.** For a measure `μ` finite
-on compact sets, a null-measurable set `s` of locally finite perimeter in `Ω` and almost every `r`
-with `closedBall x r ⊆ Ω`,
-`‖Dχ_s (closedBall x r)‖ ≤ m'(r)`, where `m(ρ) = μ(s ∩ ball x ρ)`. -/
+/-- *The derivative of a set on a closed ball, at almost every radius.* For a measure {lean}`μ`
+finite on compact sets, a null-measurable set {lean}`s` of locally finite perimeter in {lean}`Ω` and
+almost every $`r` with $`\operatorname{closedBall}(x, r) \subseteq \Omega`,
+$`\|D\chi_s(\operatorname{closedBall}(x, r))\| \le m'(r)`, where
+$`m(\rho) = \mu(s \cap \operatorname{ball}(x, \rho))`. -/
 theorem ae_enorm_setIntegral_polarDensity_closedBall_le [IsFiniteMeasureOnCompacts μ]
     (hs : NullMeasurableSet s μ) (x : E) :
     ∀ᵐ r, closedBall x r ⊆ Ω →
@@ -237,8 +253,9 @@ theorem ae_enorm_setIntegral_polarDensity_closedBall_le [IsFiniteMeasureOnCompac
   exact enorm_setIntegral_polarDensity_closedBall_le_of_hasDerivWithinAt hs hΩ
     hdiff.hasDerivAt.hasDerivWithinAt
 
-/-- At a point `x` of the reduced boundary, for every `t > 1` and every small `r`, the perimeter
-measure of `closedBall x r` is at most `t ‖Dχ_s (closedBall x r)‖`. -/
+/-- At a point {lean}`x` of the reduced boundary, for every $`t > 1` and every small $`r`, the
+perimeter measure of $`\operatorname{closedBall}(x, r)` is at most
+$`t \|D\chi_s(\operatorname{closedBall}(x, r))\|`. -/
 theorem eventually_variationMeasure_closedBall_le_mul_enorm_setIntegral
     (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0} (ht : 1 < t) :
     ∀ᶠ r in 𝓝[>] 0, variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' closedBall x r) ≤
@@ -270,10 +287,12 @@ theorem eventually_variationMeasure_closedBall_le_mul_enorm_setIntegral
   have ht0 : (0 : ℝ) < t := zero_lt_one.trans (by exact_mod_cast ht)
   exact ((mul_inv_lt_iff₀ ht0).1 hr).le.trans_eq (mul_comm _ _)
 
-/-- **The upper density estimate at the reduced boundary.** Against an additive Haar measure, at a
-point `x` of the reduced boundary of `s` in `Ω`, for every `t > 1` and every small `r > 0`,
+/-- *The upper density estimate at the reduced boundary.* Against an additive Haar measure, at a
+point {lean}`x` of the reduced boundary of {lean}`s` in {lean}`Ω`, for every $`t > 1` and every
+small $`r > 0`,
 
-`|Dχ_s| (closedBall x r) ≤ t n μ(ball 0 1) r^(n - 1)`,    `n = dim E`. -/
+$`|D\chi_s|(\operatorname{closedBall}(x, r)) \le t n \mu(\operatorname{ball}(0, 1)) r^{n - 1}`,
+$`n = \dim E`. -/
 theorem eventually_variationMeasure_closedBall_le [μ.IsAddHaarMeasure]
     (hx : x ∈ reducedBoundary μ Ω s) {t : ℝ≥0} (ht : 1 < t) :
     ∀ᶠ r in 𝓝[>] 0, variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' closedBall x r) ≤
@@ -292,10 +311,12 @@ theorem eventually_variationMeasure_closedBall_le [μ.IsAddHaarMeasure]
     hD).liminf_eq]
   exact liminf_le_liminf (.of_forall fun h => by gcongr; exact subset_univ s)
 
-/-- **The upper density estimate for the relative perimeter.** Against an additive Haar measure,
-at a point `x` of the reduced boundary of `s` in `Ω`, for every `t > 1` and every small `r > 0`,
+/-- *The upper density estimate for the relative perimeter.* Against an additive Haar measure, at a
+point {lean}`x` of the reduced boundary of {lean}`s` in {lean}`Ω`, for every $`t > 1` and every
+small $`r > 0`,
 
-`P(s; ball x r) ≤ t n μ(ball 0 1) r^(n - 1)`,    `n = dim E`. -/
+$`P(s; \operatorname{ball}(x, r)) \le t n \mu(\operatorname{ball}(0, 1)) r^{n - 1}`, $`n = \dim E`.
+-/
 theorem eventually_perimeter_ball_le [μ.IsAddHaarMeasure] (hx : x ∈ reducedBoundary μ Ω s)
     {t : ℝ≥0} (ht : 1 < t) :
     ∀ᶠ r in 𝓝[>] 0, perimeter μ ⟨ball x r, isOpen_ball⟩ s ≤
@@ -305,10 +326,11 @@ theorem eventually_perimeter_ball_le [μ.IsAddHaarMeasure] (hx : x ∈ reducedBo
     with r hr hP
   exact hP.trans hr
 
-/-- **The perimeter measure is bounded by Hausdorff measure on the reduced boundary.** Let `μ` be
-an additive Haar measure on a space of dimension `n`. Every set `A` of points of the reduced
-boundary `∂*s` satisfies `|Dχ_s| (A) ≤ n μ(ball 0 1) μH[n - 1] (A)`, where `μH[n - 1]` is the raw,
-unnormalized Hausdorff measure. -/
+/-- *The perimeter measure is bounded by Hausdorff measure on the reduced boundary.* Let {lean}`μ`
+be an additive Haar measure on a space of dimension $`n`. Every set {lean}`A` of points of the
+reduced boundary $`\partial\cdot s` satisfies
+$`|D\chi_s|(A) \le n \mu(\operatorname{ball}(0, 1)) \mu\mathrm{H}[n - 1](A)`, where
+$`\mu\mathrm{H}[n - 1]` is the raw, unnormalized Hausdorff measure. -/
 theorem variationMeasure_preimage_le_mul_hausdorffMeasure [μ.IsAddHaarMeasure] {A : Set E}
     (hA : A ⊆ reducedBoundary μ Ω s) :
     variationMeasure μ Ω (s.indicator 1) (((↑) : Ω → E) ⁻¹' A) ≤
@@ -357,9 +379,10 @@ theorem variationMeasure_preimage_le_mul_hausdorffMeasure [μ.IsAddHaarMeasure] 
   simpa using ENNReal.Tendsto.mul_const (ENNReal.tendsto_coe.2
     (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id)) (Or.inl one_ne_zero)
 
-/-- **The perimeter measure is absolutely continuous with respect to `Hⁿ⁻¹`.** For an additive
-Haar measure on a space of dimension `n`, the perimeter measure `|Dχ_s|` of a set `s` in an open
-set `Ω`, viewed as a measure on the ambient space, vanishes on every `μHE[n - 1]`-null set. -/
+/-- *The perimeter measure is absolutely continuous with respect to $`H^{n-1}`.* For an additive
+Haar measure on a space of dimension $`n`, the perimeter measure $`|D\chi_s|` of a set {lean}`s` in
+an open set {lean}`Ω`, viewed as a measure on the ambient space, vanishes on every
+$`\mu\mathrm{HE}[n - 1]`-null set. -/
 theorem map_variationMeasure_absolutelyContinuous_euclideanHausdorffMeasure
     [μ.IsAddHaarMeasure] :
     (variationMeasure μ Ω (s.indicator 1)).map ((↑) : Ω → E) ≪ μHE[finrank ℝ E - 1] := by

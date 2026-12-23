@@ -10,42 +10,54 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Analytic.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic charts for regular zero sets of analytic submersions
 
-Let `𝕜` be a complete nontrivially normed field and let `f : E → F` be analytic at a zero `p₀`
-between finite-dimensional normed spaces over `𝕜`, with surjective derivative `fderiv 𝕜 f p₀`.
-Splitting `E` along `ker (fderiv 𝕜 f p₀)` and identifying this kernel with a space `K` of
-dimension `finrank 𝕜 E - finrank 𝕜 F` yields a continuous linear projection `L : E →L[𝕜] K`
-completing `f` to a local analytic diffeomorphism `p ↦ (f p, L (p - p₀))`. Restricting its local
-inverse to `{0} × K` gives an analytic parametrization `g : K → E` of the zero set `{p | f p = 0}`
-near `p₀` with `g 0 = p₀`.
+Let $`\mathbb{k}` be a complete nontrivially normed field and let $`f : E \to F` be analytic at a
+zero $`p_0` between finite-dimensional normed spaces over $`\mathbb{k}`, with surjective derivative
+$`\operatorname{fderiv}(\mathbb{k}, f, p_0)`. Splitting $`E` along
+$`\ker(\operatorname{fderiv}(\mathbb{k}, f, p_0))` and identifying this kernel with a space $`K` of
+dimension $`\operatorname{finrank}(\mathbb{k}, E) - \operatorname{finrank}(\mathbb{k}, F)` yields a
+continuous linear projection $`L : E \to K` (continuous and $`\mathbb{k}`-linear) completing $`f` to
+a local analytic diffeomorphism $`p \mapsto (f p, L (p - p_0))`. Restricting its local inverse to
+$`\{0\} \times K` gives an analytic parametrization $`g : K \to E` of the zero set
+$`\{p \mid f(p) = 0\}` near $`p_0` with $`g 0 = p_0`.
 
 ## Main results
 
-* `AnalyticAt.exists_zero_set_chart`: existence of a continuous linear coordinate map
-  `L : E →L[𝕜] K` and an analytic local parametrization `g : K → E` of the zero set of `f` near a
-  regular zero `p₀`.
+* {forward}`AnalyticAt.exists_zero_set_chart`: existence of a continuous $`\mathbb{k}`-linear
+  coordinate map $`L : E \to K` and an analytic local parametrization $`g : K \to E` of the zero
+  set of $`f` near a regular zero $`p_0`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Shimura/Uniformisation/LieExponential.lean` (`exists_zero_set_chart`), generalized from
-globally analytic maps `(ι → ℂ) → (σ → ℂ)` to maps analytic at a single point between arbitrary
-finite-dimensional normed spaces over any complete nontrivially normed field `𝕜`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/Shimura/Uniformisation/LieExponential.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Shimura/Uniformisation/LieExponential.lean)
+({forward (full := AnalyticAt.exists_zero_set_chart)}`exists_zero_set_chart`), generalized from
+globally analytic maps $`(\iota \to \mathbb{C}) \to (\sigma \to \mathbb{C})` to maps analytic at a
+single point between arbitrary finite-dimensional normed spaces over any complete nontrivially
+normed field $`\mathbb{k}`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 open Filter Topology
 
-/-- Near a regular zero `p₀` of an analytic map `f : E → F` between finite-dimensional normed
-spaces over a complete nontrivially normed field `𝕜` (meaning `f p₀ = 0` and `fderiv 𝕜 f p₀` is
-surjective), there exist a continuous linear map `L : E →L[𝕜] K` (for any space `K` of dimension
-`finrank 𝕜 E - finrank 𝕜 F`) and a map `g : K → E`, analytic at `0` with `g 0 = p₀`, that locally
-parametrizes the zero set of `f` with inverse `p ↦ L (p - p₀)`. -/
+/-- Near a regular zero {lean}`p₀` of an analytic map $`f : E \to F` between finite-dimensional
+normed spaces over a complete nontrivially normed field {lean}`𝕜` (meaning {lean}`f p₀ = 0` and
+{lean}`fderiv 𝕜 f p₀` is surjective), there exist a continuous linear map $`L : E \to K` (continuous
+and $`\mathbb{k}`-linear) (for any space {lean}`K` of dimension
+$`\operatorname{finrank}(\mathbb{k}, E) - \operatorname{finrank}(\mathbb{k}, F)`) and a map
+$`g : K \to E`, analytic at $`0` with $`g 0 = p_0`, that locally parametrizes the zero set of
+{lean}`f` with inverse $`p \mapsto L (p - p_0)`. -/
 theorem AnalyticAt.exists_zero_set_chart {𝕜 E F K : Type*}
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]

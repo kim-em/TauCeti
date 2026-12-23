@@ -21,72 +21,83 @@ import TauCeti.Analysis.Bochner.Fourier.Nonneg
 import TauCeti.Analysis.Bochner.Gaussian.Regularization
 import TauCeti.Analysis.PositiveDefinite.Kernel.Bounds
 import TauCeti.MeasureTheory.Measure.LevyConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner's theorem
 
-A function `F : V → ℂ` on a finite-dimensional real inner-product space is continuous and
-positive definite if and only if it is the Fourier-convention transform
-`v ↦ ∫ q, fourierAtom v q ∂μ` of a unique finite Borel measure `μ` on `V`. This file assembles
-the final statement from the two analytic predecessors, names the representing measure
-`TauCeti.bochnerMeasure`, and records its transform, total mass, scaling, and normalization.
+A function $`F : V \to \mathbb{C}` on a finite-dimensional real inner-product space is continuous
+and positive definite if and only if it is the Fourier-convention transform
+$`v \mapsto \int \operatorname{fourierAtom}(v, q)\, d\mu(q)` of a unique finite Borel measure $`\mu`
+on $`V`. This file assembles the final statement from the two analytic predecessors, names the
+representing measure {forward}`TauCeti.bochnerMeasure`, and records its transform, total mass,
+scaling, and normalization.
 
-Positive definiteness is `TauCeti.IsPositiveDefiniteSub`, the classical subtraction-form
+Positive definiteness is {name}`TauCeti.IsPositiveDefiniteSub`, the classical subtraction-form
 predicate on an additive commutative group; the equivalent positive-semidefiniteness of the
-subtraction kernel `(a, b) ↦ F (a - b)` is available through
-`TauCeti.isPositiveDefiniteSub_iff_posSemidef` and is the hypothesis of the kernel-form
-statement `TauCeti.bochner_posSemidef`.
+subtraction kernel $`(a, b) \mapsto F (a - b)` is available through
+{name}`TauCeti.isPositiveDefiniteSub_iff_posSemidef` and is the hypothesis of the kernel-form
+statement {forward}`TauCeti.bochner_posSemidef`.
 
-The `L¹` case comes first: for a continuous *integrable* positive-definite `F`, the finite
-measure with density `(𝓕⁻ F).re` against Lebesgue measure recovers `F` as the
-Fourier-convention transform `∫ q, fourierAtom · q` of the measure, by Fourier inversion; this
-is the representing measure of Bochner's theorem, given explicitly.
+The $`L^1` case comes first: for a continuous _integrable_ positive-definite $`F`, the finite
+measure with density $`\operatorname{Re}(\mathcal{F}^- F)` against Lebesgue measure recovers $`F` as
+the Fourier-convention transform $`\int_q \operatorname{fourierAtom}(\cdot, q)` of the measure, by
+Fourier inversion; this is the representing measure of Bochner's theorem, given explicitly.
 
-Existence is proved by Gaussian regularization and a compactness argument. If `F 0 = 0` the
-kernel Cauchy–Schwarz inequality forces `F = 0` and the zero measure represents. Otherwise,
-after normalizing to `G 0 = 1`, the regularizations `G_n = G · exp (-‖·‖²/(n+1))` are
-integrable positive-definite functions, each represented by an explicit probability measure
-`ν_n` with density `(𝓕⁻ G_n).re` (`integral_fourierAtom_withDensity_re_fourierInv`).
-The characteristic functions of the `ν_n` converge pointwise to a rescaling of `G`, which is
-continuous at `0`, so `exists_probabilityMeasure_of_tendsto_charFun` supplies a limiting
-probability measure whose characteristic function recovers `G`.
-Uniqueness is `Measure.ext_of_forall_integral_fourierAtom_eq` from
-`Fourier/Convention.lean`.
+Existence is proved by Gaussian regularization and a compactness argument. If $`F(0) = 0` the kernel
+Cauchy–Schwarz inequality forces $`F = 0` and the zero measure represents. Otherwise, after
+normalizing to $`G(0) = 1`, the regularizations $`G_n = G \cdot \exp(-\|\cdot\|^2/(n+1))` are
+integrable positive-definite functions, each represented by an explicit probability measure $`\nu_n`
+with density $`\operatorname{Re}(\mathcal{F}^- G_n)`
+({forward (full := TauCeti.integral_fourierAtom_withDensity_re_fourierInv)}`integral_fourierAtom_withDensity_re_fourierInv`).
+The characteristic functions of the $`\nu_n` converge pointwise to a rescaling of $`G`, which is
+continuous at $`0`, so
+{name (full := TauCeti.exists_probabilityMeasure_of_tendsto_charFun)}`exists_probabilityMeasure_of_tendsto_charFun`
+supplies a limiting probability measure whose characteristic function recovers $`G`. Uniqueness is
+{name (full := TauCeti.Measure.ext_of_forall_integral_fourierAtom_eq)}`Measure.ext_of_forall_integral_fourierAtom_eq`
+from {module}`TauCeti.Analysis.Bochner.Fourier.Convention`.
 
 Adapted (Apache 2.0) from the Bochner–Minlos formalization by Michael R. Douglas
-(https://github.com/mrdouglasny/bochner, revision `08eb302`), source file `Bochner/Main.lean`;
-the positive-definiteness hypotheses are restated through `TauCeti.IsPositiveDefiniteSub` and
-`Matrix.PosSemidef`, and the representation is stated in the `fourierAtom` convention rather
-than through `MeasureTheory.charFun`.
+(https://github.com/mrdouglasny/bochner, revision [08eb302][bochner-08eb302]), source file
+[Bochner/Main.lean][Main]; the positive-definiteness hypotheses are restated through
+{name}`TauCeti.IsPositiveDefiniteSub` and {name}`Matrix.PosSemidef`, and the representation is
+stated in the {name (full := TauCeti.fourierAtom)}`fourierAtom` convention rather than through
+{name}`MeasureTheory.charFun`.
 
 ## Main declarations
 
-* `TauCeti.integral_fourierAtom_withDensity_re_fourierInv`: the measure
-  `volume.withDensity (ENNReal.ofReal (𝓕⁻ F ·).re)` recovers `F` through the Fourier atom — the
-  `L¹` case of Bochner's theorem.
-* `TauCeti.exists_isFiniteMeasure_integral_fourierAtom_eq`:
+* {forward}`TauCeti.integral_fourierAtom_withDensity_re_fourierInv`: the measure
+  with density $`x \mapsto \operatorname{ofReal}(\operatorname{Re}(\mathcal{F}^{-1} F)(x))` with
+  respect to {name}`MeasureTheory.volume` recovers $`F` through the Fourier atom — the
+  $`L^1` case of Bochner's theorem.
+* {forward}`TauCeti.exists_isFiniteMeasure_integral_fourierAtom_eq`:
   existence of a finite representing measure for a continuous positive-definite function.
-* `TauCeti.bochner`, with the Euclidean specialization
-  `TauCeti.bochner_euclideanSpace`:
-  **Bochner's theorem**, the equivalence between continuity together with positive definiteness
+* {forward}`TauCeti.bochner`, with the Euclidean specialization
+  {forward}`TauCeti.bochner_euclideanSpace`:
+  *Bochner's theorem*, the equivalence between continuity together with positive definiteness
   and the unique Fourier representation.
-* `TauCeti.bochner_posSemidef`: the same equivalence with positive definiteness written as
+* {forward}`TauCeti.bochner_posSemidef`: the same equivalence with positive definiteness written as
   positive semidefiniteness of the subtraction kernel.
-* `TauCeti.bochner_probabilityMeasure`: the normalized form — a positive-definite function with
-  `F 0 = 1` is the transform of a unique probability measure.
-* `TauCeti.bochnerMeasure`: the representing measure itself, with
-  `TauCeti.integral_fourierAtom_bochnerMeasure` (its transform),
-  `TauCeti.eq_bochnerMeasure` (uniqueness),
-  `TauCeti.bochnerMeasure_eq_zero_of_not` (the fallback branch),
-  `TauCeti.bochnerMeasure_univ` and
-  `TauCeti.bochnerMeasure_real_univ` (total mass),
-  `TauCeti.bochnerMeasure_const_mul` and `TauCeti.bochnerMeasure_add` (nonnegative real scaling
-  and additivity), and `TauCeti.isProbabilityMeasure_bochnerMeasure` (normalization).
+* {forward}`TauCeti.bochner_probabilityMeasure`: the normalized form — a positive-definite function
+  with $`F(0) = 1` is the transform of a unique probability measure.
+* {forward}`TauCeti.bochnerMeasure`: the representing measure itself, with
+  {forward}`TauCeti.integral_fourierAtom_bochnerMeasure` (its transform),
+  {forward}`TauCeti.eq_bochnerMeasure` (uniqueness),
+  {forward}`TauCeti.bochnerMeasure_eq_zero_of_not` (the fallback branch),
+  {forward}`TauCeti.bochnerMeasure_univ` and {forward}`TauCeti.bochnerMeasure_real_univ` (total
+  mass), {forward}`TauCeti.bochnerMeasure_const_mul` and {forward}`TauCeti.bochnerMeasure_add`
+  (nonnegative real scaling and additivity), and
+  {forward}`TauCeti.isProbabilityMeasure_bochnerMeasure` (normalization).
 
 ## References
 
-* S. Bochner, *Vorlesungen über Fouriersche Integrale*, Akademische Verlagsgesellschaft (1932).
-* W. Rudin, *Fourier Analysis on Groups* (1962), Theorem 1.4.3.
+* S. Bochner, _Vorlesungen über Fouriersche Integrale_, Akademische Verlagsgesellschaft (1932).
+* W. Rudin, _Fourier Analysis on Groups_ (1962), Theorem 1.4.3.
+
+[bochner-08eb302]: https://github.com/mrdouglasny/bochner/tree/08eb302f0d034474caa0e4574c22abb55fdf09c4
+[Main]: https://github.com/mrdouglasny/bochner/blob/08eb302f0d034474caa0e4574c22abb55fdf09c4/Bochner/Main.lean
 -/
 
 public section
@@ -101,11 +112,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### The L¹ representing measure -/
 
-/-- **Bochner recovery for `L¹` positive-definite functions.** A continuous integrable function
-`F` with positive-definite subtraction kernel is the Fourier-convention transform
-`v ↦ ∫ q, fourierAtom v q ∂μ` of the finite measure `μ` with density `(𝓕⁻ F).re` against
-Lebesgue measure. The identity is Fourier inversion `𝓕 (𝓕⁻ F) = F`, using that `𝓕⁻ F` is real
-and nonnegative. Rudin, *Fourier Analysis on Groups*, §1.4; Folland, §4.2. -/
+/-- *Bochner recovery for $`L^1` positive-definite functions.* A continuous integrable function
+{lean}`F` with positive-definite subtraction kernel is the Fourier-convention transform
+$`v \mapsto \int \operatorname{fourierAtom}(v, q)\, d\mu(q)` of the finite measure $`\mu` with
+density $`\operatorname{Re}(\mathcal{F}^- F)` against Lebesgue measure. The identity is Fourier
+inversion {lean}`𝓕 (𝓕⁻ F) = F`, using that $`\mathcal{F}^- F` is real and nonnegative. Rudin,
+_Fourier Analysis on Groups_, §1.4; Folland, §4.2. -/
 theorem integral_fourierAtom_withDensity_re_fourierInv (F : V → ℂ)
     (hpd : Matrix.PosSemidef fun a b : V => F (a - b))
     (hint : Integrable F) (hcont : Continuous F) (v : V) :
@@ -129,8 +141,8 @@ theorem integral_fourierAtom_withDensity_re_fourierInv (F : V → ℂ)
 
 /-! ### The normalized existence argument -/
 
-/-- **Existence, normalized case.** A continuous function `G` with positive-definite
-subtraction kernel and `G 0 = 1` is the Fourier-convention transform of a probability
+/-- *Existence, normalized case.* A continuous function {lean}`G` with positive-definite
+subtraction kernel and {lean}`G 0 = 1` is the Fourier-convention transform of a probability
 measure. -/
 private theorem exists_probabilityMeasure_integral_fourierAtom_eq {G : V → ℂ}
     (hpd : Matrix.PosSemidef fun a b : V => G (a - b))
@@ -189,10 +201,10 @@ private theorem exists_probabilityMeasure_integral_fourierAtom_eq {G : V → ℂ
 
 /-! ### Bochner's theorem -/
 
-/-- **Existence half of Bochner's theorem.** A continuous positive-definite function `F` on a
+/-- *Existence half of Bochner's theorem.* A continuous positive-definite function {lean}`F` on a
 finite-dimensional real inner-product space is the Fourier-convention transform
-`v ↦ ∫ q, fourierAtom v q ∂μ` of a finite Borel measure `μ`. Rudin, *Fourier Analysis on Groups*,
-Theorem 1.4.3. -/
+$`v \mapsto \int \operatorname{fourierAtom}(v, q)\, d\mu(q)` of a finite Borel measure $`\mu`.
+Rudin, _Fourier Analysis on Groups_, Theorem 1.4.3. -/
 theorem exists_isFiniteMeasure_integral_fourierAtom_eq
     (F : V → ℂ) (hcont : Continuous F) (hpd : IsPositiveDefiniteSub F) :
     ∃ μ : Measure V, IsFiniteMeasure μ ∧ ∀ v, F v = ∫ q, fourierAtom v q ∂μ := by
@@ -219,7 +231,7 @@ theorem exists_isFiniteMeasure_integral_fourierAtom_eq
     rw [integral_smul_measure, ENNReal.toReal_ofReal hpos.le, hμ_rep v, hG_def,
       Complex.real_smul, ← mul_assoc, mul_inv_cancel₀ hcne, one_mul]
 
-/-- **Converse half of Bochner's theorem.** The Fourier-convention transform of a measure is
+/-- *Converse half of Bochner's theorem.* The Fourier-convention transform of a measure is
 continuous and positive definite. -/
 theorem continuous_and_isPositiveDefiniteSub_of_integral_fourierAtom_eq
     {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V] [MeasurableSpace V]
@@ -236,10 +248,10 @@ theorem continuous_and_isPositiveDefiniteSub_of_integral_fourierAtom_eq
     rw [hfun]
     exact posSemidef_fourierConventionCharFun_sub
 
-/-- **Bochner's theorem.** A function `F` on a finite-dimensional real inner-product space is
+/-- *Bochner's theorem.* A function {lean}`F` on a finite-dimensional real inner-product space is
 continuous and positive definite if and only if it is the Fourier-convention transform
-`v ↦ ∫ q, fourierAtom v q ∂μ` of a unique finite Borel measure `μ`. Bochner (1932); Rudin,
-*Fourier Analysis on Groups*, Theorem 1.4.3. -/
+$`v \mapsto \int \operatorname{fourierAtom}(v, q)\, d\mu(q)` of a unique finite Borel measure
+$`\mu`. Bochner (1932); Rudin, _Fourier Analysis on Groups_, Theorem 1.4.3. -/
 theorem bochner (F : V → ℂ) :
     (Continuous F ∧ IsPositiveDefiniteSub F) ↔
       ∃! μ : Measure V, IsFiniteMeasure μ ∧ ∀ v, F v = ∫ q, fourierAtom v q ∂μ := by
@@ -255,28 +267,28 @@ theorem bochner (F : V → ℂ) :
   · rintro ⟨μ, ⟨-, hrep⟩, -⟩
     exact continuous_and_isPositiveDefiniteSub_of_integral_fourierAtom_eq μ hrep
 
-/-- **Bochner's theorem, kernel form.** The subtraction kernel `(a, b) ↦ F (a - b)` of a
-continuous function is positive semidefinite if and only if `F` is the Fourier-convention
-transform of a unique finite Borel measure. This is `TauCeti.bochner` read through the
-PD-function ↔ PD-kernel correspondence `TauCeti.isPositiveDefiniteSub_iff_posSemidef`. -/
+/-- *Bochner's theorem, kernel form.* The subtraction kernel $`(a, b) \mapsto F (a - b)` of a
+continuous function is positive semidefinite if and only if {lean}`F` is the Fourier-convention
+transform of a unique finite Borel measure. This is {name}`TauCeti.bochner` read through the
+PD-function ↔ PD-kernel correspondence {name}`TauCeti.isPositiveDefiniteSub_iff_posSemidef`. -/
 theorem bochner_posSemidef (F : V → ℂ) :
     (Continuous F ∧ Matrix.PosSemidef fun a b : V => F (a - b)) ↔
       ∃! μ : Measure V, IsFiniteMeasure μ ∧ ∀ v, F v = ∫ q, fourierAtom v q ∂μ :=
   (and_congr_right fun _ => isPositiveDefiniteSub_iff_posSemidef.symm).trans (bochner F)
 
-/-- **Bochner's theorem on `ℝᵈ`**: the specialization of `bochner` to Euclidean space. A
-function on `EuclideanSpace ℝ (Fin d)` is continuous and positive definite if and only if it is
-the Fourier transform of a unique finite positive measure. -/
+/-- *Bochner's theorem on $`\mathbb{R}^d`*: the specialization of {name}`bochner` to Euclidean
+space. A function on {lean}`EuclideanSpace ℝ (Fin d)` is continuous and positive definite if and
+only if it is the Fourier transform of a unique finite positive measure. -/
 theorem bochner_euclideanSpace (d : ℕ) (F : EuclideanSpace ℝ (Fin d) → ℂ) :
     (Continuous F ∧ IsPositiveDefiniteSub F) ↔
       ∃! μ : Measure (EuclideanSpace ℝ (Fin d)), IsFiniteMeasure μ ∧
         ∀ v, F v = ∫ q, fourierAtom v q ∂μ :=
   bochner F
 
-/-- **Bochner's theorem for normalized functions.** A function is continuous, positive definite
-and normalized by `F 0 = 1` if and only if it is the Fourier-convention transform of a unique
-*probability* measure; this is the characteristic-function form of the theorem. Normalization is
-part of the equivalence: a probability representation forces `F 0 = 1`. -/
+/-- *Bochner's theorem for normalized functions.* A function is continuous, positive definite
+and normalized by {lean}`F 0 = 1` if and only if it is the Fourier-convention transform of a unique
+_probability_ measure; this is the characteristic-function form of the theorem. Normalization is
+part of the equivalence: a probability representation forces {lean}`F 0 = 1`. -/
 theorem bochner_probabilityMeasure (F : V → ℂ) :
     (Continuous F ∧ IsPositiveDefiniteSub F ∧ F 0 = 1) ↔
       ∃! μ : Measure V, IsProbabilityMeasure μ ∧ ∀ v, F v = ∫ q, fourierAtom v q ∂μ := by
@@ -300,9 +312,9 @@ theorem bochner_probabilityMeasure (F : V → ℂ) :
 /-! ### The representing measure -/
 
 open Classical in
-/-- **The representing measure of Bochner's theorem**: the unique finite Borel measure whose
-Fourier-convention transform is `F`, when `F` is continuous and positive definite, and the zero
-measure otherwise. -/
+/-- *The representing measure of Bochner's theorem*: the unique finite Borel measure whose
+Fourier-convention transform is {lean}`F`, when {lean}`F` is continuous and positive definite, and
+the zero measure otherwise. -/
 noncomputable def bochnerMeasure (F : V → ℂ) : Measure V :=
   if h : Continuous F ∧ IsPositiveDefiniteSub F then ((bochner F).mp h).exists.choose else 0
 
@@ -314,14 +326,14 @@ private theorem bochnerMeasure_rep (hcont : Continuous F) (hpd : IsPositiveDefin
   rw [bochnerMeasure, dite_eq_left ⟨hcont, hpd⟩]
   exact ((bochner F).mp ⟨hcont, hpd⟩).exists.choose_spec.2 v
 
-/-- Outside the hypotheses of Bochner's theorem the Bochner measure is `0`. -/
+/-- Outside the hypotheses of Bochner's theorem the Bochner measure is $`0`. -/
 theorem bochnerMeasure_eq_zero_of_not (h : ¬(Continuous F ∧ IsPositiveDefiniteSub F)) :
     bochnerMeasure F = 0 := by
   classical
   rw [bochnerMeasure, dite_eq_right h]
 
 /-- The Bochner measure of any function is finite: for a continuous positive-definite function
-this is the finiteness of its representing measure, and otherwise the measure is `0`. -/
+this is the finiteness of its representing measure, and otherwise the measure is $`0`. -/
 instance isFiniteMeasure_bochnerMeasure (F : V → ℂ) : IsFiniteMeasure (bochnerMeasure F) := by
   classical
   rw [bochnerMeasure]
@@ -330,14 +342,14 @@ instance isFiniteMeasure_bochnerMeasure (F : V → ℂ) : IsFiniteMeasure (bochn
     exact ((bochner F).mp h).exists.choose_spec.1
   · infer_instance
 
-/-- **The Bochner measure represents its function.** -/
+/-- *The Bochner measure represents its function.* -/
 theorem integral_fourierAtom_bochnerMeasure (hcont : Continuous F) (hpd : IsPositiveDefiniteSub F)
     (v : V) : ∫ q, fourierAtom v q ∂(bochnerMeasure F) = F v :=
   (bochnerMeasure_rep hcont hpd v).symm
 
-/-- **Uniqueness of the Bochner measure.** Any finite Borel measure whose Fourier-convention
-transform is `F` is the Bochner measure of `F`; no hypothesis on `F` is needed, since a function
-represented by a finite measure is automatically continuous and positive definite. -/
+/-- *Uniqueness of the Bochner measure.* Any finite Borel measure whose Fourier-convention transform
+is {lean}`F` is the Bochner measure of {lean}`F`; no hypothesis on {lean}`F` is needed, since a
+function represented by a finite measure is automatically continuous and positive definite. -/
 theorem eq_bochnerMeasure (μ : Measure V) [IsFiniteMeasure μ]
     (hrep : ∀ v, F v = ∫ q, fourierAtom v q ∂μ) : μ = bochnerMeasure F := by
   obtain ⟨hcont, hpd⟩ := continuous_and_isPositiveDefiniteSub_of_integral_fourierAtom_eq μ hrep
@@ -357,7 +369,7 @@ theorem bochnerMeasure_univ (hcont : Continuous F) (hpd : IsPositiveDefiniteSub 
   rw [← bochnerMeasure_real_univ hcont hpd, measureReal_def,
     ENNReal.ofReal_toReal (measure_ne_top _ _)]
 
-/-- **The normalized case.** The Bochner measure of a positive-definite function with `F 0 = 1`
+/-- *The normalized case.* The Bochner measure of a positive-definite function with {lean}`F 0 = 1`
 is a probability measure. -/
 theorem isProbabilityMeasure_bochnerMeasure (hcont : Continuous F)
     (hpd : IsPositiveDefiniteSub F) (hF0 : F 0 = 1) :
@@ -371,8 +383,8 @@ theorem bochnerMeasure_zero : bochnerMeasure (fun _ : V => (0 : ℂ)) = 0 :=
   (eq_bochnerMeasure 0 fun v => by simp).symm
 
 /-- Scaling a function by a nonnegative real scales its Bochner measure by the same factor. No
-hypothesis on `F` is needed: for a positive factor the two sides are simultaneously outside the
-hypotheses of Bochner's theorem, where both are `0`. -/
+hypothesis on {lean}`F` is needed: for a positive factor the two sides are simultaneously outside
+the hypotheses of Bochner's theorem, where both are $`0`. -/
 theorem bochnerMeasure_const_mul (F : V → ℂ) {r : ℝ} (hr : 0 ≤ r) :
     bochnerMeasure (fun v => (r : ℂ) * F v) = ENNReal.ofReal r • bochnerMeasure F := by
   rcases hr.eq_or_lt with rfl | hpos

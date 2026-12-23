@@ -14,6 +14,8 @@ public import TauCeti.Topology.Separation.TypeTags
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
 
+set_option doc.verso true
+
 /-!
 # Vector-valued integrated forms of covariant pairs on Bochner `L¹`
 
@@ -77,9 +79,9 @@ measures need not have full support.
 
 ## References
 
-* Dana P. Williams, *Crossed Products of C*-Algebras*, Mathematical Surveys and Monographs,
+* Dana P. Williams, _Crossed Products of $`C^*`-Algebras_, Mathematical Surveys and Monographs,
   vol. 134, American Mathematical Society (2007), Chapter 2 (§2.3, Proposition 2.23; Chapter 7).
-* Gerald B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §3.2.
+* Gerald B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §3.2.
 -/
 
 public section
@@ -97,23 +99,25 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [R1Space G] [MeasurableS
   [BorelSpace G] [NonUnitalCStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [CompleteSpace H] {α : CStarAction G A} (P : CovariantRepresentation α H)
 
-/-- For a Bochner-integrable coefficient function `f : G → A` against an inner-regular Borel
-measure, each Hilbert-space orbit integrand `g ↦ P.coefficient (f g) (P.group g v)` is Bochner
-integrable. Neither separability of `H` or `A` nor σ-finiteness of `μ` is assumed. -/
+/-- For a Bochner-integrable coefficient function $`f : G \to A` against an inner-regular Borel
+measure, each Hilbert-space orbit integrand {lean}`fun g => P.coefficient (f g) (P.group g v)` is
+Bochner integrable. Neither separability of {lean}`H` or {lean}`A` nor σ-finiteness of {lean}`μ` is
+assumed.
+-/
 theorem integrable_integrand_of_integrable {μ : Measure G} [μ.InnerRegularCompactLTTop]
     {f : G → A} (hf : Integrable f μ) (v : H) :
     Integrable (fun g => P.coefficient (f g) (P.group g v)) μ :=
   P.coefficient.integrable_integrand_of_integrable
     P.continuous_orbit P.isUnitary.exists_norm_le hf v
 
-/-- **Vector-valued `L¹` integrated form** of a covariant representation on `Lp A 1 μ`, sending
-`f` to the bounded operator `v ↦ ∫ g, P.coefficient (f g) (P.group g v) ∂μ`. -/
+/-- *Vector-valued $`L^1` integrated form* of a covariant representation on {lean}`Lp A 1 μ`,
+sending $`f` to the bounded operator $`v \mapsto \int \pi(f(g))(U(g)(v)) \, d\mu(g)`. -/
 def integratedOperatorBochnerL1 (μ : Measure G) [μ.InnerRegularCompactLTTop] :
     Lp A 1 μ →L[ℂ] (H →L[ℂ] H) :=
   P.coefficient.integratedOperatorBochnerL1 (fun g => P.group g)
     P.continuous_orbit P.isUnitary.exists_norm_le μ
 
-/-- The defining Hilbert-space vector integral for `P.integratedOperatorBochnerL1 μ`. -/
+/-- The defining Hilbert-space vector integral for {lean}`P.integratedOperatorBochnerL1 μ`. -/
 theorem integratedOperatorBochnerL1_apply {μ : Measure G} [μ.InnerRegularCompactLTTop]
     (f : Lp A 1 μ) (v : H) :
     P.integratedOperatorBochnerL1 μ f v = ∫ g, P.coefficient (f g) (P.group g v) ∂μ :=
@@ -126,23 +130,24 @@ theorem integratedOperatorBochnerL1_toL1_apply {μ : Measure G} [μ.InnerRegular
   P.coefficient.integratedOperatorBochnerL1_toL1_apply
     P.continuous_orbit P.isUnitary.exists_norm_le hf v
 
-/-- The `L¹` integrated form is a contraction on each element: `‖(π ⋊ U)(f)‖ ≤ ‖f‖₁`. -/
+/-- The $`L^1` integrated form is a contraction on each element:
+$`\|(\pi \rtimes U)(f)\| \le \|f\|_1`. -/
 theorem norm_integratedOperatorBochnerL1_apply_le {μ : Measure G} [μ.InnerRegularCompactLTTop]
     (f : Lp A 1 μ) : ‖P.integratedOperatorBochnerL1 μ f‖ ≤ ‖f‖ := by
   simpa only [integratedOperatorBochnerL1, one_mul] using
     P.coefficient.norm_integratedOperatorBochnerL1_apply_le
       P.continuous_orbit P.isUnitary.exists_norm_le P.isUnitary.norm_le_one f
 
-/-- The operator norm of `P.integratedOperatorBochnerL1 μ` is at most `1`, including zero algebras
-and zero Hilbert spaces. -/
+/-- The operator norm of {lean}`P.integratedOperatorBochnerL1 μ` is at most $`1`, including zero
+algebras and zero Hilbert spaces. -/
 theorem norm_integratedOperatorBochnerL1_le (μ : Measure G) [μ.InnerRegularCompactLTTop] :
     ‖P.integratedOperatorBochnerL1 μ‖ ≤ 1 :=
   P.coefficient.norm_integratedOperatorBochnerL1_le P.continuous_orbit P.isUnitary.exists_norm_le μ
     zero_le_one P.isUnitary.norm_le_one
 
-/-- **Integrated operator of an integrable coefficient function**: for every Bochner-integrable
-`f : G → A`, the vector integrals `ξ ↦ ∫ g, P.coefficient (f g) (P.group g ξ) ∂μ` assemble to a
-bounded operator on `H` of norm at most `∫ g, ‖f g‖ ∂μ`. -/
+/-- *Integrated operator of an integrable coefficient function*: for every Bochner-integrable
+$`f : G \to A`, the vector integrals {lean}`fun ξ => ∫ g, P.coefficient (f g) (P.group g ξ) ∂μ`
+assemble to a bounded operator on {lean}`H` of norm at most {lean}`∫ g, ‖f g‖ ∂μ`. -/
 theorem exists_integratedOperator (μ : Measure G) [μ.InnerRegularCompactLTTop]
     (f : G → A) (hf : Integrable f μ) :
     ∃ T : H →L[ℂ] H,
@@ -153,7 +158,7 @@ theorem exists_integratedOperator (μ : Measure G) [μ.InnerRegularCompactLTTop]
   rw [L1.norm_eq_integral_norm]
   exact integral_congr_ae (hf.coeFn_toL1.fun_comp norm)
 
-/-- Matrix coefficients of `P.integratedOperatorBochnerL1 μ f` are integrals of orbit matrix
+/-- Matrix coefficients of {lean}`P.integratedOperatorBochnerL1 μ f` are integrals of orbit matrix
 coefficients. -/
 theorem inner_integratedOperatorBochnerL1_apply {μ : Measure G} [μ.InnerRegularCompactLTTop]
     (f : Lp A 1 μ) (w v : H) :
@@ -162,7 +167,7 @@ theorem inner_integratedOperatorBochnerL1_apply {μ : Measure G} [μ.InnerRegula
   rw [integratedOperatorBochnerL1_apply,
     integral_inner (P.integrable_integrand_of_integrable (L1.integrable_coeFn f) v)]
 
-/-- A coefficient operator on the right moves inside the `L¹` vector integral with the action
+/-- A coefficient operator on the right moves inside the $`L^1` vector integral with the action
 twist. -/
 theorem integratedOperatorBochnerL1_coefficient_apply {μ : Measure G} [μ.InnerRegularCompactLTTop]
     (f : Lp A 1 μ) (a : A) (v : H) :
@@ -171,8 +176,8 @@ theorem integratedOperatorBochnerL1_coefficient_apply {μ : Measure G} [μ.Inner
   rw [integratedOperatorBochnerL1_apply]
   simp_rw [P.covariance, map_mul, mul_apply_eq_comp]
 
-/-- `P.integratedOperatorBochnerL1 μ` intertwines pointwise left coefficient multiplication on
-`Lp A 1 μ` with `P.coefficient`. -/
+/-- {lean}`P.integratedOperatorBochnerL1 μ` intertwines pointwise left coefficient multiplication on
+{lean}`Lp A 1 μ` with {lean}`P.coefficient`. -/
 @[simp]
 theorem integratedOperatorBochnerL1_compLp_mul {μ : Measure G} [μ.InnerRegularCompactLTTop]
     (a : A) (f : Lp A 1 μ) :
@@ -186,8 +191,9 @@ theorem integratedOperatorBochnerL1_compLp_mul {μ : Measure G} [μ.InnerRegular
   filter_upwards [(ContinuousLinearMap.mul ℂ A a).coeFn_compLp f] with g hg
   rw [hg, ContinuousLinearMap.mul_apply', map_mul, mul_apply_eq_comp]
 
-/-- `P.integratedOperatorBochnerL1 μ` intertwines twisted left translation `CStarAction.translateLp`
-on `Lp A 1 μ` with the group representation `P.group`. -/
+/-- {lean}`P.integratedOperatorBochnerL1 μ` intertwines twisted left translation
+{name}`CStarAction.translateLp` on {lean}`Lp A 1 μ` with the group representation {lean}`P.group`.
+-/
 @[simp]
 theorem integratedOperatorBochnerL1_translateLp [MeasurableMul G] {μ : Measure G}
     [μ.InnerRegularCompactLTTop] [μ.IsMulLeftInvariant] (r : G) (f : Lp A 1 μ) :
@@ -210,8 +216,8 @@ theorem integratedOperatorBochnerL1_translateLp [MeasurableMul G] {μ : Measure 
         (P.group r).integral_comp_comm
           (P.integrable_integrand_of_integrable (L1.integrable_coeFn f) v)]
 
-/-- On compactly supported continuous coefficient functions, `P.integratedOperatorBochnerL1 μ`
-agrees with `P.integratedOperator μ`. -/
+/-- On compactly supported continuous coefficient functions, {lean}`P.integratedOperatorBochnerL1 μ`
+agrees with {lean}`P.integratedOperator μ`. -/
 @[simp]
 theorem integratedOperatorBochnerL1_toLp {μ : Measure G} [IsFiniteMeasureOnCompacts μ]
     [μ.InnerRegularCompactLTTop] (f : C_c(G, A)) :
@@ -228,8 +234,8 @@ theorem integratedOperatorBochnerL1_convolutionAlgebra_toL1 {μ : Measure G}
       P.integratedOperator μ f.ofConv := by
   rw [ConvolutionAlgebra.toL1_eq_toLp, P.integratedOperatorBochnerL1_toLp]
 
-/-- For the trivial covariant representation attached to `π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`, the `L¹`
-integrated form evaluates `π` at the Bochner integral `∫ g, f g ∂μ`. -/
+/-- For the trivial covariant representation attached to {lean}`π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)`, the
+$`L^1` integrated form evaluates {lean}`π` at the Bochner integral {lean}`∫ g, f g ∂μ`. -/
 @[simp]
 theorem integratedOperatorBochnerL1_trivial {μ : Measure G} [μ.InnerRegularCompactLTTop]
     (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (f : Lp A 1 μ) :
@@ -261,8 +267,8 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {α : CStarAction G A} (P : CovariantRepresentation α H)
   {μ : Measure G} [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop] [μ.IsMulLeftInvariant]
 
-/-- `P.integratedOperatorBochnerL1 μ` is multiplicative with respect to twisted `L¹` convolution
-`CStarAction.convolutionL1`. -/
+/-- {lean}`P.integratedOperatorBochnerL1 μ` is multiplicative with respect to twisted $`L^1`
+convolution {name}`CStarAction.convolutionL1`. -/
 @[simp]
 theorem integratedOperatorBochnerL1_convolutionL1 (f g : Lp A 1 μ) :
     P.integratedOperatorBochnerL1 μ (α.convolutionL1 μ f g) =
@@ -293,9 +299,9 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {α : CStarAction G A} (P : CovariantRepresentation α H)
   {μ : Measure G} [IsFiniteMeasureOnCompacts μ] [μ.InnerRegularCompactLTTop] [μ.IsMulLeftInvariant]
 
-/-- **Agreement of the concrete and abstract `L¹` integrated forms**:
-`P.integratedOperatorBochnerL1 μ` composed with `ConvolutionAlgebra.completionEquivL1` equals
-`P.integratedOperatorL1 μ`. -/
+/-- *Agreement of the concrete and abstract $`L^1` integrated forms*:
+{lean}`P.integratedOperatorBochnerL1 μ` composed with {name}`ConvolutionAlgebra.completionEquivL1`
+equals {lean}`P.integratedOperatorL1 μ`. -/
 @[simp]
 theorem integratedOperatorBochnerL1_completionEquivL1 (x : Completion (ConvolutionAlgebra α μ)) :
     P.integratedOperatorBochnerL1 μ (ConvolutionAlgebra.completionEquivL1 α μ x) =
@@ -316,15 +322,16 @@ theorem integratedOperatorL1_completionEquivL1_symm (f : Lp A 1 μ) :
       P.integratedOperatorBochnerL1 μ f := by
   rw [← P.integratedOperatorBochnerL1_completionEquivL1, LinearIsometryEquiv.apply_symm_apply]
 
-/-- Evaluation of `P.integratedOperatorL1 μ` on the class in the completion corresponding to
-`f : Lp A 1 μ` is given by the Hilbert-space vector integral. -/
+/-- Evaluation of {lean}`P.integratedOperatorL1 μ` on the class in the completion corresponding to
+{lean}`f : Lp A 1 μ` is given by the Hilbert-space vector integral. -/
 theorem integratedOperatorL1_completionEquivL1_symm_apply (f : Lp A 1 μ) (v : H) :
     P.integratedOperatorL1 μ ((ConvolutionAlgebra.completionEquivL1 α μ).symm f) v =
       ∫ g, P.coefficient (f g) (P.group g v) ∂μ := by
   rw [P.integratedOperatorL1_completionEquivL1_symm, P.integratedOperatorBochnerL1_apply]
 
 /-- For a left-invariant measure finite on compact sets and inner regular on sets of finite measure,
-`P.integratedOperatorBochnerL1 μ` sends `CStarAction.twistedInvolutionL1` to the operator adjoint.
+{lean}`P.integratedOperatorBochnerL1 μ` sends {name}`CStarAction.twistedInvolutionL1` to the
+operator adjoint.
 -/
 @[simp]
 theorem integratedOperatorBochnerL1_twistedInvolutionL1 (f : Lp A 1 μ) :
@@ -343,9 +350,9 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [R1Space G] [MeasurableS
   [CompleteSpace H] {α : CStarAction G A} (P : CovariantRepresentation α H)
   {μ : Measure G} [μ.InnerRegularCompactLTTop]
 
-/-- On an elementary `L¹` tensor `φ ⊗ a` (`φ : Lp ℂ 1 μ`, `a : A`),
-`P.integratedOperatorBochnerL1 μ` factors as `P.coefficient a` times the scalar
-`ContRepresentation.integratedOperatorL1` of `P.group`. -/
+/-- On an elementary $`L^1` tensor $`\varphi \otimes a` ({lean}`φ : Lp ℂ 1 μ`, $`a : A`),
+{lean}`P.integratedOperatorBochnerL1 μ` factors as {lean}`P.coefficient a` times the scalar
+{name}`ContRepresentation.integratedOperatorL1` of {lean}`P.group`. -/
 theorem integratedOperatorBochnerL1_compLp_smulRight (φ : Lp ℂ 1 μ) (a : A) :
     P.integratedOperatorBochnerL1 μ
         ((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) a).compLp φ) =
@@ -401,8 +408,8 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {α : CStarAction G A} (P : CovariantRepresentation α H)
 
-/-- For counting measure on a discrete group, `integratedOperatorBochnerL1` acts on `v` by the
-unconditionally convergent series `∑ g, π (u g) (U g v)`. -/
+/-- For counting measure on a discrete group, {name}`integratedOperatorBochnerL1` acts on {lean}`v`
+by the unconditionally convergent series $`\sum_{g} \pi(u(g))(U(g)(v))`. -/
 theorem hasSum_integratedOperatorBochnerL1_count_apply
     (u : Lp A 1 (Measure.count : Measure G)) (v : H) :
     HasSum (fun g => P.coefficient (u g) (P.group g v))
@@ -410,7 +417,7 @@ theorem hasSum_integratedOperatorBochnerL1_count_apply
   rw [integratedOperatorBochnerL1_apply]
   exact hasSum_integral_count (P.integrable_integrand_of_integrable (L1.integrable_coeFn u) v)
 
-/-- Series formula for `integratedOperatorBochnerL1` with respect to counting measure on a
+/-- Series formula for {name}`integratedOperatorBochnerL1` with respect to counting measure on a
 discrete group. -/
 theorem integratedOperatorBochnerL1_count_apply
     (u : Lp A 1 (Measure.count : Measure G)) (v : H) :
@@ -418,8 +425,9 @@ theorem integratedOperatorBochnerL1_count_apply
       ∑' g, P.coefficient (u g) (P.group g v) :=
   (P.hasSum_integratedOperatorBochnerL1_count_apply u v).tsum_eq.symm
 
-/-- For an `ℓ¹` family `f : G → A` on a discrete group, `g ↦ π (f g) (U g v)` sums unconditionally
-to `integratedOperatorBochnerL1` of `(integrable_count_iff.2 hf).toL1 f`. -/
+/-- For an $`\mathcal{l}^1` family $`f : G \to A` on a discrete group,
+$`g \mapsto \pi(f(g))(U(g)(v))` sums unconditionally to {name}`integratedOperatorBochnerL1` of
+{lean}`(integrable_count_iff.2 hf).toL1 f`. -/
 theorem hasSum_integratedOperatorBochnerL1_count_toL1 {f : G → A} (hf : Summable (‖f ·‖))
     (v : H) :
     HasSum (fun g => P.coefficient (f g) (P.group g v))
@@ -429,15 +437,15 @@ theorem hasSum_integratedOperatorBochnerL1_count_toL1 {f : G → A} (hf : Summab
   simpa only [hcoe] using
     P.hasSum_integratedOperatorBochnerL1_count_apply ((integrable_count_iff.2 hf).toL1 f) v
 
-/-- For an `ℓ¹` family `f : G → A` on a discrete group, `integratedOperatorBochnerL1` acts by
-`∑' g, π (f g) (U g v)`. -/
+/-- For an $`\mathcal{l}^1` family $`f : G \to A` on a discrete group,
+{name}`integratedOperatorBochnerL1` acts by $`\sum'_{g} \pi(f(g))(U(g)(v))`. -/
 theorem integratedOperatorBochnerL1_count_toL1 {f : G → A} (hf : Summable (‖f ·‖)) (v : H) :
     P.integratedOperatorBochnerL1 Measure.count ((integrable_count_iff.2 hf).toL1 f) v =
       ∑' g, P.coefficient (f g) (P.group g v) :=
   (P.hasSum_integratedOperatorBochnerL1_count_toL1 hf v).tsum_eq.symm
 
-/-- For an `ℓ¹` family `f : G → A` on a discrete group, the operator norm of
-`integratedOperatorBochnerL1` is bounded by `∑' g, ‖f g‖`. -/
+/-- For an $`\mathcal{l}^1` family $`f : G \to A` on a discrete group, the operator norm of
+{name}`integratedOperatorBochnerL1` is bounded by {lean}`∑' g, ‖f g‖`. -/
 theorem norm_integratedOperatorBochnerL1_count_toL1_le {f : G → A} (hf : Summable (‖f ·‖)) :
     ‖P.integratedOperatorBochnerL1 Measure.count ((integrable_count_iff.2 hf).toL1 f)‖ ≤
       ∑' g, ‖f g‖ := by

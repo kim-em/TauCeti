@@ -6,43 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.BoxIntegral.Oriented.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The McShane integral and the Lebesgue integral
 
 The McShane integral is the box integral with the parameters
-`BoxIntegral.IntegrationParams.McShane`: tagged partitions subordinate to a gauge, with tags
+{name}`BoxIntegral.IntegrationParams.McShane`: tagged partitions subordinate to a gauge, with tags
 anywhere in the ambient closed box. Unlike the Henstock–Kurzweil integral it is absolute: the
-modulus of a McShane integrable real function is McShane integrable, for every box in `ι → ℝ` and
-every box-additive volume. On a compact interval of the real line the McShane integral is
-therefore the Lebesgue integral.
+modulus of a McShane integrable real function is McShane integrable, for every box in
+$`\iota \to \mathbb{R}` and every box-additive volume. On a compact interval of the real line the
+McShane integral is therefore the Lebesgue integral.
 
 ## Main results
 
-* `BoxIntegral.Integrable.mcShane_abs`: the modulus of a McShane integrable real function is
-  McShane integrable;
-* `TauCeti.BoxIntegral.hasIntegral_mcShane_iff`: for `a < b`, a function has McShane integral
-  `y` on the interval box of `[a, b]` if and only if it is Lebesgue integrable on `[a, b]` with
-  integral `y`.
+* {forward}`BoxIntegral.Integrable.mcShane_abs`: the modulus of a McShane integrable real function
+  is McShane integrable;
+* {forward}`TauCeti.BoxIntegral.hasIntegral_mcShane_iff`: for $`a < b`, a function has McShane
+  integral $`y` on the interval box of $`[a, b]` if and only if it is Lebesgue integrable on
+  $`[a, b]` with integral $`y`.
 
 ## Implementation notes
 
-The modulus is handled by the Cauchy criterion `BoxIntegral.integrable_iff_cauchy_basis`. Two
-partitions `π₁` and `π₂` subordinate to a gauge have a common refinement, which carries the tags
-of `π₁` and those of `π₂`. On each box of the refinement choose the tag of `π₁` or that of `π₂`
-so that the term of the integral sum of `f` is the larger one, and the other tag for a second
-partition. Both are again subordinate to the gauge, so the difference of their integral sums of
-`f`, which bounds the difference of the integral sums of `|f|` over `π₁` and `π₂`, is small.
+The modulus is handled by the Cauchy criterion {name}`BoxIntegral.integrable_iff_cauchy_basis`. Two
+partitions $`\pi_1` and $`\pi_2` subordinate to a gauge have a common refinement, which carries the
+tags of $`\pi_1` and those of $`\pi_2`. On each box of the refinement choose the tag of $`\pi_1` or
+that of $`\pi_2` so that the term of the integral sum of $`f` is the larger one, and the other tag
+for a second partition. Both are again subordinate to the gauge, so the difference of their integral
+sums of $`f`, which bounds the difference of the integral sums of $`|f|` over $`\pi_1` and $`\pi_2`,
+is small.
 
 For the comparison with the Lebesgue integral, every McShane integrable function is
 Henstock–Kurzweil integrable, and a function is Lebesgue integrable exactly when it and its
 modulus are Henstock–Kurzweil integrable
-(`TauCeti.BoxIntegral.integrableOn_iff_henstockIntervalIntegrable_abs`). The converse is
-Mathlib's `MeasureTheory.IntegrableOn.hasBoxIntegral`.
+({name}`TauCeti.BoxIntegral.integrableOn_iff_henstockIntervalIntegrable_abs`). The converse is
+Mathlib's {name}`MeasureTheory.IntegrableOn.hasBoxIntegral`.
 
 ## References
 
-* V. I. Bogachev, *Measure Theory*, Vol. 1, Springer, 2007, Lemma 5.7.13, p. 359, and
+* V. I. Bogachev, _Measure Theory_, Vol. 1, Springer, 2007, Lemma 5.7.13, p. 359, and
   Theorem 5.7.14, p. 360.
 -/
 
@@ -58,8 +62,8 @@ variable {ι : Type*} {I : Box ι}
 
 namespace TaggedPrepartition
 
-/-- The common refinement of two tagged prepartitions, with the tag of `π₁` on the boxes
-satisfying `p` and the tag of `π₂` on the others. -/
+/-- The common refinement of two tagged prepartitions, with the tag of {lean}`π₁` on the boxes
+satisfying {lean}`p` and the tag of {lean}`π₂` on the others. -/
 private def mixTags (π₁ π₂ : TaggedPrepartition I) (p : Box ι → Prop) [DecidablePred p] :
     TaggedPrepartition I where
   toPrepartition := (π₁.infPrepartition π₂.toPrepartition).toPrepartition
@@ -67,18 +71,19 @@ private def mixTags (π₁ π₂ : TaggedPrepartition I) (p : Box ι → Prop) [
     else (π₂.infPrepartition π₁.toPrepartition).tag J
   tag_mem_Icc J := by split_ifs <;> exact tag_mem_Icc _ _
 
-/-- The boxes of `mixTags π₁ π₂ p` are those of the common refinement of `π₁` and `π₂`. -/
+/-- The boxes of {lean}`mixTags π₁ π₂ p` are those of the common refinement of {lean}`π₁` and
+{lean}`π₂`. -/
 private theorem mixTags_boxes (π₁ π₂ : TaggedPrepartition I) (p : Box ι → Prop)
     [DecidablePred p] : (mixTags π₁ π₂ p).boxes = (π₁.toPrepartition ⊓ π₂.toPrepartition).boxes :=
   rfl
 
-/-- The tag of `mixTags π₁ π₂ p` on a box. -/
+/-- The tag of {lean}`mixTags π₁ π₂ p` on a box. -/
 private theorem mixTags_tag (π₁ π₂ : TaggedPrepartition I) (p : Box ι → Prop) [DecidablePred p]
     (J : Box ι) : (mixTags π₁ π₂ p).tag J = if p J then (π₁.infPrepartition π₂.toPrepartition).tag J
       else (π₂.infPrepartition π₁.toPrepartition).tag J :=
   rfl
 
-/-- If `π₁` and `π₂` are subordinate to `r`, so is `mixTags π₁ π₂ p`. -/
+/-- If {lean}`π₁` and {lean}`π₂` are subordinate to {lean}`r`, so is {lean}`mixTags π₁ π₂ p`. -/
 private theorem mixTags_isSubordinate [Fintype ι] {π₁ π₂ : TaggedPrepartition I}
     {r : (ι → ℝ) → Ioi (0 : ℝ)} (h₁ : π₁.IsSubordinate r) (h₂ : π₂.IsSubordinate r)
     (p : Box ι → Prop) [DecidablePred p] : (mixTags π₁ π₂ p).IsSubordinate r := by
@@ -92,8 +97,8 @@ end TaggedPrepartition
 
 open TaggedPrepartition
 
-/-- **McShane and the modulus.** The modulus of a McShane integrable real function is McShane
-integrable, for every box-additive volume `vol`. -/
+/-- *McShane and the modulus.* The modulus of a McShane integrable real function is McShane
+integrable, for every box-additive volume {lean}`vol`. -/
 theorem Integrable.mcShane_abs [Fintype ι] {f : (ι → ℝ) → ℝ} {vol : ι →ᵇᵃ (ℝ →L[ℝ] ℝ)}
     (hf : Integrable I IntegrationParams.McShane f vol) :
     Integrable I IntegrationParams.McShane (fun x ↦ |f x|) vol := by
@@ -140,8 +145,8 @@ open _root_.BoxIntegral
 
 variable {f : ℝ → ℝ} {a b y : ℝ}
 
-/-- **McShane is Lebesgue.** For `a < b`, a function has McShane integral `y` on the interval box
-of `[a, b]` if and only if it is Lebesgue integrable on `[a, b]` with integral `y`. -/
+/-- *McShane is Lebesgue.* For $`a < b`, a function has McShane integral {lean}`y` on the interval
+box of $`[a, b]` if and only if it is Lebesgue integrable on $`[a, b]` with integral {lean}`y`. -/
 theorem hasIntegral_mcShane_iff (hab : a < b) :
     HasIntegral (intervalBox a b hab) IntegrationParams.McShane (fun x ↦ f (x 0))
         BoxAdditiveMap.volume y ↔

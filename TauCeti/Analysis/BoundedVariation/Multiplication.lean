@@ -8,25 +8,31 @@ module
 public import TauCeti.Analysis.BoundedVariation.TotalVariation
 import TauCeti.Analysis.Distribution.TestFunction.NormDuality
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of a function of bounded variation by a smooth function
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E`. For a smooth `χ`
-with `|χ| ≤ c`, this file bounds the total variation of `χ u` by
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E`. For a smooth
+$`\chi` with $`|\chi| \le c`, this file bounds the total variation of $`\chi u` by
 
-`|D(χ u)|(Ω') ≤ c |Du|(Ω) + ∫_{Ω'} ‖Dχ‖ |u|`
+$`|D(\chi u)|(\Omega') \le c\, |Du|(\Omega) + \int_{\Omega'} \|D\chi\|\, |u|`
 
-whenever `tsupport χ ∩ Ω' ⊆ Ω`, by the product rule `div (χ φ) = χ div φ + Dχ φ` for test vector
-fields. With a smooth cutoff supported in `Ω` and `Ω'` the whole space, this turns a function of
-bounded variation on `Ω` into one of bounded variation on the whole space.
+whenever $`\operatorname{tsupport}(\chi) \cap \Omega' \subseteq \Omega`, by the product rule
+$`\operatorname{div}(\chi \varphi) = \chi \operatorname{div} \varphi + D\chi\, \varphi` for test
+vector fields. With a smooth cutoff supported in $`\Omega` and $`\Omega'` the whole space, this
+turns a function of bounded variation on $`\Omega` into one of bounded variation on the whole space.
 
 ## Main results
 
-* `TauCeti.totalVariationOn_mul_le`: the variation of `χ u` for a smooth bounded `χ`.
-* `TauCeti.totalVariationOn_splice_le`: the variation of a smooth interpolation of two functions.
-* `TauCeti.totalVariationOn_top_mul_le`: the variation on the whole space of `χ u` for a smooth
-  cutoff `χ` supported in `Ω` with bounded derivative.
+* {forward}`TauCeti.totalVariationOn_mul_le`: the variation of $`\chi u` for a smooth bounded
+  $`\chi`.
+* {forward}`TauCeti.totalVariationOn_splice_le`: the variation of a smooth interpolation of two
+  functions.
+* {forward}`TauCeti.totalVariationOn_top_mul_le`: the variation on the whole space of $`\chi u` for
+  a smooth cutoff $`\chi` supported in $`\Omega` with bounded derivative.
 
 ## References
 
@@ -46,13 +52,15 @@ open scoped ENNReal ContDiff Distributions
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {Ω : Opens E} {u : E → ℝ}
 
-/-- **Multiplication by a smooth function.** Let `χ` be smooth with `|χ| ≤ c`, and let `Ω'` be an
-open set with `tsupport χ ∩ Ω' ⊆ Ω`. Every `u` locally integrable on `Ω` satisfies
+/-- *Multiplication by a smooth function.* Let {lean}`χ` be smooth with $`|\chi| \le c`, and let
+{lean}`Ω'` be an open set with {lean}`tsupport χ ∩ Ω' ⊆ Ω`. Every {lean}`u` locally integrable on
+{lean}`Ω` satisfies
 
-`|D(χ u)|(Ω') ≤ c |Du|(Ω) + ∫_{Ω'} ‖Dχ‖ |u|`.
+$`|D(\chi u)|(\Omega') \le c\, |Du|(\Omega) + \int_{\Omega'} \|D\chi\|\, |u|`.
 
-For `Ω' = Ω` this is the Leibniz bound on `Ω`. For a cutoff with `tsupport χ ⊆ Ω` and `Ω'` the
-whole space, it bounds the variation on the whole space of `χ u`, which vanishes off `Ω`. -/
+For $`\Omega' = \Omega` this is the Leibniz bound on {lean}`Ω`. For a cutoff with
+{lean}`tsupport χ ⊆ Ω` and {lean}`Ω'` the whole space, it bounds the variation on the whole space of
+$`\chi u`, which vanishes off {lean}`Ω`. -/
 theorem totalVariationOn_mul_le {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ) {c : ℝ}
     (hχc : ∀ x, |χ x| ≤ c) {Ω' : Opens E} (hΩ' : tsupport χ ∩ Ω' ⊆ Ω)
     (hu : LocallyIntegrableOn u Ω μ) :
@@ -139,9 +147,9 @@ theorem totalVariationOn_splice_le {a b χ : E → ℝ} {W Wi Wo : Opens E}
         (ofReal_integral_le_totalVariationOn ψi hψi)
         (ofReal_integral_le_totalVariationOn ψo hψo))) hrem)
 
-/-- **Variation of a cut-off function on the whole space.** If `χ` is smooth with `|χ| ≤ c`,
-`‖Dχ‖ ≤ C` and `tsupport χ ⊆ Ω`, then every `u` locally integrable on `Ω` satisfies
-`|D(χ u)|(E) ≤ c |Du|(Ω) + C ∫_Ω |u|`. -/
+/-- *Variation of a cut-off function on the whole space.* If {lean}`χ` is smooth with
+$`|\chi| \le c`, $`\|D\chi\| \le C` and {lean}`tsupport χ ⊆ Ω`, then every {lean}`u` locally
+integrable on {lean}`Ω` satisfies $`|D(\chi u)|(E) \le c\, |Du|(\Omega) + C \int_\Omega |u|`. -/
 theorem totalVariationOn_top_mul_le {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ) {c : ℝ}
     (hχc : ∀ x, |χ x| ≤ c) (hχΩ : tsupport χ ⊆ Ω) {C : ℝ} (hC : ∀ x, ‖fderiv ℝ χ x‖ ≤ C)
     (hu : LocallyIntegrableOn u Ω μ) :

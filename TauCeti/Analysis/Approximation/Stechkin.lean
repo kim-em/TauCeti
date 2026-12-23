@@ -9,35 +9,39 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 import TauCeti.Topology.Algebra.InfiniteSum.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stechkin's inequality
 
-For a nonnegative family `c` whose `p`-th powers are summable and `0 < p ≤ q`, the `ℓ^q` norm of
-`c` off a set `Λ` of `n` largest terms is at most `‖c‖_(ℓ^p) (n + 1)^(-(1/p - 1/q))`:
+For a nonnegative family $`c` whose $`p`-th powers are summable and $`0 < p \le q`, the
+$`\mathcal{l}^q` norm of $`c` off a set $`\Lambda` of $`n` largest terms is at most
+$`\|c\|_{\mathcal{l}^p} (n + 1)^{-(1/p - 1/q)}`:
 
-`(∑_(i ∉ Λ) c_i^q)^(1/q) ≤ (∑_i c_i^p)^(1/p) (n + 1)^(-(1/p - 1/q))`.
+$`(\sum_{i \notin \Lambda} c_i^q)^{1/q} \le (\sum_i c_i^p)^{1/p} (n + 1)^{-(1/p - 1/q)}`.
 
-This is the basic estimate of best `n`-term approximation: a family in `ℓ^p` is approximated in
-`ℓ^q` by keeping its `n` largest terms at the algebraic rate `n^(-(1/p - 1/q))`. It turns the
-`ℓ^p` summability of the Taylor coefficients of a parametric solution into a rate for its sparse
-Taylor approximation, and its finite case `p = 1` bounds the tail of a vector off its `s` largest
-entries in compressed sensing.
+This is the basic estimate of best $`n`-term approximation: a family in $`\mathcal{l}^p` is
+approximated in $`\mathcal{l}^q` by keeping its $`n` largest terms at the algebraic rate
+$`n^{-(1/p - 1/q)}`. It turns the $`\mathcal{l}^p` summability of the Taylor coefficients of a
+parametric solution into a rate for its sparse Taylor approximation, and its finite case $`p = 1`
+bounds the tail of a vector off its $`s` largest entries in compressed sensing.
 
-The proof compares each term off `Λ` with the `n` terms of `Λ`, which are at least as large: the
-`n + 1` terms together give `(n + 1) c_j^p ≤ ∑_i c_i^p`
-(`Summable.card_add_one_nsmul_le_tsum`). Then
-`c_j^q = (c_j^p)^((q - p)/p) c_j^p` is summed over `j ∉ Λ`.
+The proof compares each term off $`\Lambda` with the $`n` terms of $`\Lambda`, which are at least as
+large: the $`n + 1` terms together give $`(n + 1) c_j^p \le \sum_i c_i^p`
+({name}`Summable.card_add_one_nsmul_le_tsum`). Then $`c_j^q = (c_j^p)^{(q - p)/p} c_j^p` is summed
+over $`j \notin \Lambda`.
 
 ## Main results
 
-* `TauCeti.tsum_rpow_compl_le`: Stechkin's inequality.
+* {forward}`TauCeti.tsum_rpow_compl_le`: Stechkin's inequality.
 
 ## References
 
-* A. Cohen and R. DeVore, *Approximation of high-dimensional parametric PDEs*, Acta Numerica 24
+* A. Cohen and R. DeVore, _Approximation of high-dimensional parametric PDEs_, Acta Numerica 24
   (2015), Lemma 3.6, (3.11), p. 43.
-* S. B. Stechkin, *On absolute convergence of orthogonal series*, Doklady Akad. Nauk SSSR 102
+* S. B. Stechkin, _On absolute convergence of orthogonal series_, Doklady Akad. Nauk SSSR 102
   (1955), 37–40.
 -/
 
@@ -47,9 +51,9 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- **Stechkin's inequality.** For `0 < p ≤ q` and a nonnegative family `c` with summable `p`-th
-powers, the `ℓ^q` norm of `c` off a set `Λ` of `n` largest terms is at most
-`‖c‖_(ℓ^p) (n + 1)^(-(1/p - 1/q))`. -/
+/-- *Stechkin's inequality.* For $`0 < p \le q` and a nonnegative family {lean}`c` with summable
+{lean}`p`-th powers, the $`\mathcal{l}^q` norm of {lean}`c` off a set {lean}`Λ` of $`n` largest
+terms is at most $`\|c\|_{\mathcal{l}^p} (n + 1)^{-(1/p - 1/q)}`. -/
 theorem tsum_rpow_compl_le (c : ι → ℝ) (hc : ∀ i, 0 ≤ c i) {p q : ℝ}
     (hp : 0 < p) (hpq : p ≤ q) (hsum : Summable fun i => c i ^ p) (Λ : Finset ι)
     (hΛ : ∀ i ∈ Λ, ∀ j ∉ Λ, c j ≤ c i) :

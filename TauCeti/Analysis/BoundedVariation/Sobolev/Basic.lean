@@ -11,44 +11,51 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Analysis.BoundedVariation.Convolution
 import TauCeti.Analysis.FunctionalSpaces.SobolevInequality
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev inequality for functions of bounded variation
 
-Let `E` be a real inner product space of finite dimension `n ≥ 2` with an additive Haar measure
-`μ`, and let `p = n / (n - 1)`. This file proves the **Gagliardo–Nirenberg–Sobolev inequality for
-functions of bounded variation**: every integrable `u : E → ℝ` satisfies
+Let $`E` be a real inner product space of finite dimension $`n \ge 2` with an additive Haar measure
+$`\mu`, and let $`p = n / (n - 1)`. This file proves the *Gagliardo–Nirenberg–Sobolev inequality for
+functions of bounded variation*: every integrable $`u : E \to \mathbb{R}` satisfies
 
-`‖u‖_p ≤ C |Du|(E)`,
+$`\|u\|_p \le C\, |Du|(E)`,
 
-where `|Du|(E)` is the variational total variation `TauCeti.totalVariationOn μ ⊤ u`, finite or
-infinite, and `C = MeasureTheory.eLpNormLESNormFDerivOneConst μ p` is the constant of Mathlib's
-inequality `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one` for compactly supported `C¹` functions.
-No compact support and no differentiability are assumed. Applied to indicators, it gives the
-nonsharp **isoperimetric inequality** `μ(s) ^ (1 - 1/n) ≤ C P(s; E)` for every null-measurable
-set of finite measure; finiteness of the perimeter is not assumed either.
+where $`|Du|(E)` is the variational total variation
+{forward_lean (ns := TauCeti)}`TauCeti.totalVariationOn μ ⊤ u`, finite or infinite, and
+$`C` = {forward_lean (ns := TauCeti)}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p`
+is the constant of Mathlib's inequality {name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one` for
+compactly supported $`C^1` functions. No compact support and no differentiability are assumed.
+Applied to indicators, it gives the nonsharp *isoperimetric inequality*
+$`\mu(s)^{1 - 1/n} \le C\, P(s; E)` for every null-measurable set of finite measure; finiteness of
+the perimeter is not assumed either.
 
-The proof mollifies `u`. The mollifications `ρ_ε ⋆ u` are smooth and integrable, so they satisfy
-the inequality `‖ρ_ε ⋆ u‖_p ≤ C ‖D(ρ_ε ⋆ u)‖₁` for integrable `C¹` functions
-(`TauCeti.eLpNorm_le_eLpNorm_fderiv_one_of_integrable`). For a smooth function `‖Dv‖₁` is the
-total variation `|Dv|(E)`, and `|D(ρ_ε ⋆ u)|(E) ≤ |Du|(E)` by the convolution estimate
-`ContDiffBump.totalVariationOn_normed_convolution_le`. The mollifications converge to `u` in `L¹`,
-so Fatou's lemma along an almost everywhere convergent subsequence passes the inequality to `u`.
+The proof mollifies $`u`. The mollifications $`\rho_\varepsilon \star u` are smooth and integrable,
+so they satisfy the inequality
+$`\|\rho_\varepsilon \star u\|_p \le C\, \|D(\rho_\varepsilon \star u)\|_1` for integrable $`C^1`
+functions ({name}`TauCeti.eLpNorm_le_eLpNorm_fderiv_one_of_integrable`). For a smooth function
+$`\|Dv\|_1` is the total variation $`|Dv|(E)`, and $`|D(\rho_\varepsilon \star u)|(E) \le |Du|(E)`
+by the convolution estimate {name}`ContDiffBump.totalVariationOn_normed_convolution_le`. The
+mollifications converge to $`u` in $`L^1`, so Fatou's lemma along an almost everywhere convergent
+subsequence passes the inequality to $`u`.
 
 ## Main results
 
-* `TauCeti.eLpNorm_le_totalVariationOn`: the Sobolev inequality `‖u‖_p ≤ C |Du|(E)` for every
-  integrable `u`.
-* `TauCeti.measure_rpow_le_perimeter`: the isoperimetric inequality `μ(s) ^ (1/p) ≤ C P(s; E)`
-  for every null-measurable set `s` of finite measure.
+* {forward}`TauCeti.eLpNorm_le_totalVariationOn`: the Sobolev inequality $`\|u\|_p \le C\, |Du|(E)`
+  for every integrable $`u`.
+* {forward}`TauCeti.measure_rpow_le_perimeter`: the isoperimetric inequality
+  $`\mu(s)^{1/p} \le C\, P(s; E)` for every null-measurable set $`s` of finite measure.
 
 ## References
 
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, Theorem 3.47.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §5.6.1,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §5.6.1,
   Theorem 1.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Theorem 12.37.
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Theorem 12.37.
 -/
 
 public section
@@ -62,11 +69,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0}
   {u : E → ℝ}
 
-/-- **The Sobolev inequality for functions of bounded variation.** Let `E` have dimension
-`n ≥ 2` and let `p = n / (n - 1)`. Every integrable `u : E → ℝ` satisfies `‖u‖_p ≤ C |Du|(E)`,
-where `|Du|(E)` is the total variation of `u` on the whole space, finite or infinite, and `C` is
-the constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the `C¹` Gagliardo–Nirenberg–
-Sobolev inequality `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`. -/
+/-- *The Sobolev inequality for functions of bounded variation.* Let {lean}`E` have dimension
+$`n \ge 2` and let $`p = n / (n - 1)`. Every integrable $`u : E \to \mathbb{R}` satisfies
+$`\|u\|_p \le C\, |Du|(E)`, where $`|Du|(E)` is the total variation of {lean}`u` on the whole space,
+finite or infinite, and $`C` is the constant {lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p`
+of the $`C^1` Gagliardo–Nirenberg– Sobolev inequality
+{name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`.
+-/
 theorem eLpNorm_le_totalVariationOn (hu : Integrable u μ)
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) :
     eLpNorm u p μ ≤ eLpNormLESNormFDerivOneConst μ p * totalVariationOn μ ⊤ u := by
@@ -103,11 +112,12 @@ theorem eLpNorm_le_totalVariationOn (hu : Integrable u μ)
     (fun n => (hsmooth (ns n)).continuous.aestronglyMeasurable) u hu.aestronglyMeasurable
     hae).trans (liminf_le_of_frequently_le' (.of_forall fun n => hbound (ns n)))
 
-/-- **The nonsharp isoperimetric inequality.** Let `E` have dimension `n ≥ 2` and let
-`p = n / (n - 1)`. Every null-measurable set `s` of finite measure satisfies
-`μ(s) ^ (1/p) ≤ C P(s; E)`, where `1/p = 1 - 1/n`, `P(s; E)` is the perimeter of `s` in the whole
-space, finite or infinite, and `C` is the constant `MeasureTheory.eLpNormLESNormFDerivOneConst μ p`
-of the Gagliardo–Nirenberg–Sobolev inequality. -/
+/-- *The nonsharp isoperimetric inequality.* Let {lean}`E` have dimension $`n \ge 2` and let
+$`p = n / (n - 1)`. Every null-measurable set {lean}`s` of finite measure satisfies
+$`\mu(s)^{1/p} \le C\, P(s; E)`, where $`1/p = 1 - 1/n`, $`P(s; E)` is the perimeter of {lean}`s` in
+the whole space, finite or infinite, and $`C` is the constant
+{lean}`MeasureTheory.eLpNormLESNormFDerivOneConst μ p` of the Gagliardo–Nirenberg–Sobolev
+inequality. -/
 theorem measure_rpow_le_perimeter {s : Set E} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞)
     (hp : NNReal.HolderConjugate (finrank ℝ E) p) :
     μ s ^ (p : ℝ)⁻¹ ≤ eLpNormLESNormFDerivOneConst μ p * perimeter μ ⊤ s := by

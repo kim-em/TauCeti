@@ -8,43 +8,51 @@ module
 public import TauCeti.Analysis.BoundedVariation.PolarDecomposition
 public import TauCeti.Analysis.BoundedVariation.Weighted.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted variation is the weighted variation measure
 
-Let `W : E → ℝ` be a weight of class `C¹` and `u` a function of locally bounded variation on an
-open set `Ω`: locally integrable on `Ω`, with every compact subset of `Ω` having an open
-neighbourhood of finite Euclidean variation. Then the weighted variation is the integral of the
-density `e^{−W}` against the variation measure `|Du|`:
+Let $`W : E \to \mathbb{R}` be a weight of class $`C^1` and $`u` a function of locally bounded
+variation on an open set $`\Omega`: locally integrable on $`\Omega`, with every compact subset of
+$`\Omega` having an open neighbourhood of finite Euclidean variation. Then the weighted variation is
+the integral of the density $`e^{-W}` against the variation measure $`|Du|`:
 
-`V_μ(u; Ω) = ∫_Ω e^{−W} d|Du|`.
+$`V_\mu(u; \Omega) = \int_\Omega e^{-W} \, d|Du|`.
 
-Applied to the open subsets of `Ω`, this says that `U ↦ V_μ(u; U)` is the restriction to open sets
-of the Borel measure `e^{−W} |Du|` on `Ω`. This is the form in which the weighted perimeter is
-computed from De Giorgi's structure theorem, and in which the weighted Gauss–Green and coarea
-formulas are derived from their Euclidean counterparts.
+Applied to the open subsets of $`\Omega`, this says that $`U \mapsto V_\mu(u; U)` is the restriction
+to open sets of the Borel measure $`e^{-W} |Du|` on $`\Omega`. This is the form in which the
+weighted perimeter is computed from De Giorgi's structure theorem, and in which the weighted
+Gauss–Green and coarea formulas are derived from their Euclidean counterparts.
 
-The pairing of `u` with the weighted divergence of a test vector field `X` is
-`-∫ e^{−W} ⟪X, σ_u⟫ d|Du|`, by the polar decomposition `Du = σ_u |Du|` applied to the `C¹` field
-`e^{−W} X` (`TauCeti.integral_weightedDivergence_mul_eq_neg_integral_inner_polarDensity`); since
-`‖σ_u‖ = 1`, it is at most `∫ e^{−W} d|Du|`. Conversely, on an open set `U` with compact closure in
-`Ω` the weight is at most some `M`, and a test field `X` supported in `U` with
-`∫ ⟪X, -σ_u⟫ d|Du| ≥ |Du|(U) − δ` has `∫_U e^{−W} (1 − ⟪X, -σ_u⟫) d|Du| ≤ M δ`, because the
-integrand is nonnegative. Exhausting `Ω` by compact sets gives the reverse inequality.
+The pairing of $`u` with the weighted divergence of a test vector field $`X` is
+$`-\int e^{-W} \langle X, \sigma_u \rangle \, d|Du|`, by the polar decomposition
+$`Du = \sigma_u |Du|` applied to the $`C^1` field $`e^{-W} X`
+({forward}`TauCeti.integral_weightedDivergence_mul_eq_neg_integral_inner_polarDensity`); since
+$`\|\sigma_u\| = 1`, it is at most $`\int e^{-W} \, d|Du|`. Conversely, on an open set $`U` with
+compact closure in $`\Omega` the weight is at most some $`M`, and a test field $`X` supported in
+$`U` with $`\int \langle X, -\sigma_u \rangle \, d|Du| \ge |Du|(U) - \delta` has
+$`\int_U e^{-W} (1 - \langle X, -\sigma_u \rangle) \, d|Du| \le M \delta`, because the integrand is
+nonnegative. Exhausting $`\Omega` by compact sets gives the reverse inequality.
 
 ## Main declarations
 
-* `TauCeti.integral_weightedDivergence_mul_eq_neg_integral_inner_polarDensity`: the weighted
-  pairing `∫ u div_μ X dμ` is `-∫ e^{−W} ⟪X, σ_u⟫ d|Du|`.
-* `TauCeti.weightedVariation_eq_lintegral_variationMeasure`: `V_μ(u; Ω) = ∫_Ω e^{−W} d|Du|`.
-* `TauCeti.weightedVariation_eq_setLIntegral_variationMeasure`: for an open `U ⊆ Ω`,
-  `V_μ(u; U) = ∫_U e^{−W} d|Du|`, with `|Du|` the variation measure on `Ω`.
+* {forward}`TauCeti.integral_weightedDivergence_mul_eq_neg_integral_inner_polarDensity`: the
+  weighted pairing $`\int u \operatorname{div}_\mu X \, d\mu` is
+  $`-\int e^{-W} \langle X, \sigma_u \rangle \, d|Du|`.
+* {forward}`TauCeti.weightedVariation_eq_lintegral_variationMeasure`:
+  $`V_\mu(u; \Omega) = \int_\Omega e^{-W} \, d|Du|`.
+* {forward}`TauCeti.weightedVariation_eq_setLIntegral_variationMeasure`: for an open
+  $`U \subseteq \Omega`, $`V_\mu(u; U) = \int_U e^{-W} \, d|Du|`, with $`|Du|` the variation measure
+  on $`\Omega`.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Section 3.
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
   Amer. J. Math. (2011), equations (2.3)–(2.5).
 * L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
   Problems*, §1.4 (polar decomposition) and §3.1.
@@ -67,9 +75,10 @@ variable (hW : ContDiff ℝ 1 W) (hu : LocallyIntegrableOn u Ω)
     ∃ U : Opens E, K ⊆ (U : Set E) ∧ totalVariationOn volume U u ≠ ∞)
 include hW hu hfin
 
-/-- **The weighted pairing against the polar decomposition.** For a `C¹` weight and `u`
-locally integrable on `Ω` with locally finite variation, the pairing `∫ u div_μ X dμ` of `u` with
-the weighted divergence of a test vector field `X` is `-∫ e^{−W} ⟪X, σ_u⟫ d|Du|`. -/
+/-- *The weighted pairing against the polar decomposition.* For a $`C^1` weight and {lean}`u`
+locally integrable on {lean}`Ω` with locally finite variation, the pairing
+$`\int u \operatorname{div}_\mu X \, d\mu` of {lean}`u` with the weighted divergence of a test
+vector field {lean}`X` is $`-\int e^{-W} \langle X, \sigma_u \rangle \, d|Du|`. -/
 theorem integral_weightedDivergence_mul_eq_neg_integral_inner_polarDensity (X : 𝓓(Ω, E)) :
     ∫ x, (divergenceCLM X x - fderiv ℝ W x (X x)) * Real.exp (-W x) * u x =
       -∫ x, Real.exp (-W x) * ⟪X x, polarDensity volume Ω u x⟫ ∂variationMeasure volume Ω u := by
@@ -82,7 +91,7 @@ theorem integral_weightedDivergence_mul_eq_neg_integral_inner_polarDensity (X : 
   simpa only [divergenceCLM_apply] using h
 
 omit [FiniteDimensional ℝ E] hu hfin in
-/-- `e^{−W}` is integrable on a set of finite measure in `Ω` on which it is bounded. -/
+/-- $`e^{-W}` is integrable on a set of finite measure in {lean}`Ω` on which it is bounded. -/
 private theorem integrableOn_exp_neg {ν : Measure Ω} {U' : Set Ω} (hU' : MeasurableSet U')
     (hνU : ν U' ≠ ∞) {M : ℝ} (hgU : ∀ x ∈ U', Real.exp (-W x) ≤ M) :
     IntegrableOn (fun x : Ω => Real.exp (-W x)) U' ν :=
@@ -92,10 +101,10 @@ private theorem integrableOn_exp_neg {ν : Measure Ω} {U' : Set Ω} (hU' : Meas
       rw [Real.norm_of_nonneg (Real.exp_pos _).le]
       exact hgU x hx))
 
-/-- The defect estimate behind the lower bound. Let `X` be a test vector field of norm at most one
-vanishing outside a set `U'` of finite `|Du|`-measure on which `e^{−W} ≤ M`. Then
-`∫_{U'} e^{−W} d|Du|` exceeds the weighted pairing of `u` with `X` by at most `M` times the
-defect `|Du|(U') - ∫ u div X`. -/
+/-- The defect estimate behind the lower bound. Let {lean}`X` be a test vector field of norm at most
+one vanishing outside a set {lean}`U'` of finite $`|Du|`-measure on which $`e^{-W} \le M`. Then
+$`\int_{U'} e^{-W} \, d|Du|` exceeds the weighted pairing of {lean}`u` with {lean}`X` by at most
+{lean}`M` times the defect $`|Du|(U') - \int u \operatorname{div} X`. -/
 private theorem setIntegral_exp_neg_le (X : 𝓓(Ω, E)) (hX : ∀ x, ‖X x‖ ≤ 1) {U' : Set Ω}
     (hU' : MeasurableSet U') (hνU : variationMeasure volume Ω u U' ≠ ∞)
     (hXU : ∀ x ∉ U', X x = 0) {M : ℝ} (hgU : ∀ x ∈ U', Real.exp (-W x) ≤ M) :
@@ -145,8 +154,8 @@ private theorem setIntegral_exp_neg_le (X : 𝓓(Ω, E)) (hX : ∀ x, ‖X x‖ 
   rw [sub_neg_eq_add]
   linarith
 
-/-- On a compact subset of `Ω`, the integral of `e^{−W}` against `|Du|` is at most the weighted
-variation. -/
+/-- On a compact subset of {lean}`Ω`, the integral of $`e^{-W}` against $`|Du|` is at most the
+weighted variation. -/
 private theorem setLIntegral_le_weightedVariation {C : Set Ω} (hC : IsCompact C) :
     ∫⁻ x in C, ENNReal.ofReal (Real.exp (-W x)) ∂variationMeasure volume Ω u ≤
       weightedVariation W Ω u := by
@@ -201,10 +210,10 @@ private theorem setLIntegral_le_weightedVariation {C : Set Ω} (hC : IsCompact C
           (ofReal_integral_le_weightedVariation X hX1)
           (by simpa using ENNReal.ofReal_le_ofReal hεM)
 
-/-- **Weighted variation is the weighted variation measure.** For a `C¹` weight `W` and `u`
-locally integrable on the open set `Ω` with locally finite Euclidean variation there, the
-weighted variation `V_μ(u; Ω)` is the integral `∫_Ω e^{−W} d|Du|` of the density against the
-variation measure. -/
+/-- *Weighted variation is the weighted variation measure.* For a $`C^1` weight {lean}`W` and
+{lean}`u` locally integrable on the open set {lean}`Ω` with locally finite Euclidean variation
+there, the weighted variation $`V_\mu(u; \Omega)` is the integral $`\int_\Omega e^{-W} \, d|Du|` of
+the density against the variation measure. -/
 theorem weightedVariation_eq_lintegral_variationMeasure :
     weightedVariation W Ω u =
       ∫⁻ x, ENNReal.ofReal (Real.exp (-W x)) ∂variationMeasure volume Ω u := by
@@ -226,10 +235,11 @@ theorem weightedVariation_eq_lintegral_variationMeasure :
     exact iSup_le fun n =>
       setLIntegral_le_weightedVariation hW hu hfin (isCompact_compactCovering _ n)
 
-/-- **The weighted variation measure on open subsets.** For a `C¹` weight `W`, `u` locally
-integrable on `Ω` with locally finite variation there and an open set `U ⊆ Ω`, the weighted
-variation `V_μ(u; U)` is `∫_U e^{−W} d|Du|`, with `|Du|` the variation measure on `Ω`. Thus
-`U ↦ V_μ(u; U)` is the restriction to open sets of the measure `e^{−W} |Du|` on `Ω`. -/
+/-- *The weighted variation measure on open subsets.* For a $`C^1` weight {lean}`W`, {lean}`u`
+locally integrable on {lean}`Ω` with locally finite variation there and an open set
+$`U \subseteq \Omega`, the weighted variation $`V_\mu(u; U)` is $`\int_U e^{-W} \, d|Du|`, with
+$`|Du|` the variation measure on {lean}`Ω`. Thus $`U \mapsto V_\mu(u; U)` is the restriction to open
+sets of the measure $`e^{-W} |Du|` on {lean}`Ω`. -/
 theorem weightedVariation_eq_setLIntegral_variationMeasure {U : Opens E} (hU : U ≤ Ω) :
     weightedVariation W U u = ∫⁻ x in (↑) ⁻¹' (U : Set E),
       ENNReal.ofReal (Real.exp (-W x)) ∂variationMeasure volume Ω u := by

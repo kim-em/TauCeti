@@ -11,36 +11,41 @@ import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Analytic.MultiIndex.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous analytic functions are polynomials
 
-A function `f` of finitely many variables over a field of characteristic zero which is analytic
-at the origin and homogeneous of degree `d`, in the sense that `f (t • v) = t ^ d * f v` for all
-scalars `t` and vectors `v`, is a homogeneous polynomial of degree `d`
-(`AnalyticAt.exists_isHomogeneous_eval_eq`). No growth condition and no analyticity away from the
-origin is needed: the homogeneity identity is global.
+A function $`f` of finitely many variables over a field of characteristic zero which is analytic at
+the origin and homogeneous of degree $`d`, in the sense that $`f(t \cdot v) = t^d \cdot f(v)` for
+all scalars $`t` and vectors $`v`, is a homogeneous polynomial of degree $`d`
+({forward}`AnalyticAt.exists_isHomogeneous_eval_eq`). No growth condition and no analyticity away
+from the origin is needed: the homogeneity identity is global.
 
-The proof reads the degree-`d` term of the power series of `f` at `0` as a polynomial through its
-multi-index coefficients (`FormalMultilinearSeries.exists_isHomogeneous_eval_eq`). Along the line
-`t ↦ t • v` the function is `t ↦ t ^ d * f v`, whose `d`-th derivative at `0` is `d! * f v`, while
-the `d`-th derivative of an analytic function at its centre is `d!` times the degree-`d` term of
-its power series. So `f v` is the value at `v` of that degree-`d` term.
+The proof reads the degree-$`d` term of the power series of $`f` at $`0` as a polynomial through its
+multi-index coefficients ({forward}`FormalMultilinearSeries.exists_isHomogeneous_eval_eq`). Along
+the line $`t \mapsto t \cdot v` the function is $`t \mapsto t^d \cdot f(v)`, whose $`d`-th
+derivative at $`0` is $`d! \cdot f(v)`, while the $`d`-th derivative of an analytic function at its
+centre is $`d!` times the degree-$`d` term of its power series. So $`f(v)` is the value at $`v` of
+that degree-$`d` term.
 
-This is the step that turns the homogeneous functions on `ℂⁿ⁺¹ \ {0}` attached to holomorphic
-sections of the line bundles `𝒪(d)` on projective space, once extended across the origin, into
-homogeneous polynomials.
+This is the step that turns the homogeneous functions on $`\mathbb{C}^{n+1} \setminus \{0\}`
+attached to holomorphic sections of the line bundles $`\mathcal{O}(d)` on projective space, once
+extended across the origin, into homogeneous polynomials.
 
 ## Main declarations
 
-* `FormalMultilinearSeries.exists_isHomogeneous_eval_eq`: the degree-`k` term of a scalar formal
-  multilinear series on `ι → 𝕜` is a homogeneous polynomial function of degree `k`.
-* `AnalyticAt.exists_isHomogeneous_eval_eq`: a function analytic at the origin and homogeneous of
-  degree `d` is a homogeneous polynomial of degree `d`.
+* {forward}`FormalMultilinearSeries.exists_isHomogeneous_eval_eq`: the degree-$`k` term of a scalar
+  formal multilinear series on $`\iota \to \mathbb{k}` is a homogeneous polynomial function of
+  degree $`k`.
+* {forward}`AnalyticAt.exists_isHomogeneous_eval_eq`: a function analytic at the origin and
+  homogeneous of degree $`d` is a homogeneous polynomial of degree $`d`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1, for homogeneous
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1, for homogeneous
   holomorphic functions and the sections of the hyperplane bundle.
 -/
 
@@ -53,9 +58,10 @@ namespace FormalMultilinearSeries
 
 variable {𝕜 : Type*} [NormedField 𝕜] {ι : Type*} [Finite ι]
 
-/-- The degree-`k` term `z ↦ p k (fun _ ↦ z)` of a scalar formal multilinear series on `ι → 𝕜` is
-the evaluation of a homogeneous polynomial of degree `k`: the one whose coefficient of
-`∏ i, X i ^ α i` is the multi-index coefficient `p.mvCoeff α`. -/
+/-- The degree-{lean}`k` term {lean}`fun z ↦ p k (fun _ ↦ z)` of a scalar formal multilinear series
+on $`\iota \to \mathbb{k}` is the evaluation of a homogeneous polynomial of degree {lean}`k`: the
+one whose coefficient of $`\prod_i X_i^{\alpha_i}` is the multi-index coefficient
+{name}`mvCoeff` of {lean}`p` at $`\alpha`. -/
 theorem exists_isHomogeneous_eval_eq (p : FormalMultilinearSeries 𝕜 (ι → 𝕜) 𝕜) (k : ℕ) :
     ∃ P : MvPolynomial ι 𝕜, P.IsHomogeneous k ∧ ∀ z, eval z P = p k fun _ ↦ z := by
   classical
@@ -68,10 +74,10 @@ theorem exists_isHomogeneous_eval_eq (p : FormalMultilinearSeries 𝕜 (ι → �
 
 end FormalMultilinearSeries
 
-/-- **Homogeneous analytic functions are homogeneous polynomials.** Over a complete nontrivially
-normed field of characteristic zero, a function of finitely many variables which is analytic at
-the origin and satisfies `f (t • v) = t ^ d * f v` for every scalar `t` and every vector `v` is the
-evaluation of a homogeneous polynomial of degree `d`. -/
+/-- *Homogeneous analytic functions are homogeneous polynomials.* Over a complete nontrivially
+normed field of characteristic zero, a function of finitely many variables which is analytic at the
+origin and satisfies $`f(t \cdot v) = t^d \cdot f(v)` for every scalar $`t` and every vector $`v` is
+the evaluation of a homogeneous polynomial of degree {lean}`d`. -/
 theorem AnalyticAt.exists_isHomogeneous_eval_eq {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [CharZero 𝕜] [CompleteSpace 𝕜] {ι : Type*} [Fintype ι] {f : (ι → 𝕜) → 𝕜} {d : ℕ}
     (hf : AnalyticAt 𝕜 f 0) (hhom : ∀ (t : 𝕜) v, f (t • v) = t ^ d * f v) :

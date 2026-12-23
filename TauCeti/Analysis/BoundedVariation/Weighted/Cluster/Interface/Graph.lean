@@ -8,22 +8,26 @@ module
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Interface.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.Analysis.BoundedVariation.Weighted.ZeroPerimeter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interface graph of a cluster
 
-The **interface graph** of a cluster `Ω` (`TauCeti.Cluster.interfaceGraph`) has the indices of
-the cells as vertices, with an edge `{i, j}` whenever `i ≠ j` and the interface area `A_ij` is
-nonzero. For a `C¹` weight in dimension `n ≥ 2`, if every cell has positive measure the interface
-graph is connected (`TauCeti.Cluster.interfaceGraph_connected`): the cells reachable from one
-cell form a union `U` with `P_μ(U) = Σ_{i ∈ S, j ∉ S} A_ij = 0`, so `U` is null or conull
-(`TauCeti.volume_eq_zero_or_volume_compl_eq_zero_of_weightedPerimeter_eq_zero`), which forces
-every cell to be reachable. This route holds for every `C¹` weight; Milman and Neeman use the
+The *interface graph* of a cluster $`\Omega` ({forward}`TauCeti.Cluster.interfaceGraph`) has the
+indices of the cells as vertices, with an edge $`\{i, j\}` whenever $`i \ne j` and the interface
+area $`A_{ij}` is nonzero. For a $`C^1` weight in dimension $`n \ge 2`, if every cell has positive
+measure the interface graph is connected ({forward}`TauCeti.Cluster.interfaceGraph_connected`): the
+cells reachable from one cell form a union $`U` with
+$`P_{\mu}(U) = \Sigma_{i \in S, j \notin S} A_{ij} = 0`, so $`U` is null or conull
+({name}`TauCeti.volume_eq_zero_or_volume_compl_eq_zero_of_weightedPerimeter_eq_zero`), which forces
+every cell to be reachable. This route holds for every $`C^1` weight; Milman and Neeman use the
 Gaussian isoperimetric inequality instead.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Lemma 3.4.
 -/
 
@@ -40,8 +44,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace Cluster
 
-/-- The **interface graph** of a cluster: the simple graph on the indices of the cells with an
-edge `{i, j}` whenever `i ≠ j` and the interface area `A_ij` is nonzero. -/
+/-- The *interface graph* of a cluster: the simple graph on the indices of the cells with an
+edge $`\{i, j\}` whenever $`i \ne j` and the interface area $`A_{ij}` is nonzero. -/
 def interfaceGraph (Ω : Cluster W q) : SimpleGraph (Fin q) :=
   SimpleGraph.fromRel fun i j => Ω.interfaceArea i j ≠ 0
 
@@ -50,7 +54,7 @@ theorem interfaceGraph_adj {Ω : Cluster W q} {i j : Fin q} :
     Ω.interfaceGraph.Adj i j ↔ i ≠ j ∧ Ω.interfaceArea i j ≠ 0 := by
   rw [interfaceGraph, SimpleGraph.fromRel_adj, Ω.interfaceArea_comm j i, or_self]
 
-/-- **The interface graph is connected.** For a `C¹` weight in dimension `n ≥ 2`, if every cell
+/-- *The interface graph is connected.* For a $`C^1` weight in dimension $`n \ge 2`, if every cell
 of a cluster has positive weighted measure, then its interface graph is connected. -/
 theorem interfaceGraph_connected (hW : ContDiff ℝ 1 W) (hn : 2 ≤ finrank ℝ E) [NeZero q]
     (Ω : Cluster W q) (hpos : ∀ i, weightedMeasure W (Ω.cell i) ≠ 0) :

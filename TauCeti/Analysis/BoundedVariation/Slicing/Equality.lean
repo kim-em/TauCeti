@@ -7,44 +7,50 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.Slicing.Excess
 import TauCeti.Analysis.BoundedVariation.Slicing.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality in the joint slicing inequality forces interval sections
 
-Let `s` be a finite-volume Lebesgue-measurable set and `e` a unit direction. Write
-`L y = |{t | y + t • e ∈ s}|` for the lengths of the line sections over the orthogonal hyperplane
-`(ℝ ∙ e)ᗮ`, and `D = {y | 0 < L y}`. For a test vector field `φ` on `(ℝ ∙ e)ᗮ` with `‖φ‖ ≤ 1`, the
-joint slicing inequality and the one-dimensional bound `P ≥ 2` for sections of positive length give
+Let $`s` be a finite-volume Lebesgue-measurable set and $`e` a unit direction. Write
+$`L(y) = |\{t \mid y + t \cdot e \in s\}|` for the lengths of the line sections over the orthogonal
+hyperplane $`(\mathbb{R} \cdot e)^{\perp}`, and $`D = \{y \mid 0 < L(y)\}`. For a test vector field
+$`\varphi` on $`(\mathbb{R} \cdot e)^{\perp}` with $`\|\varphi\| \le 1`, the joint slicing
+inequality and the one-dimensional bound $`P \ge 2` for sections of positive length give
 
-`2 ∫_D √(1 - ‖φ‖²) + ∫ div φ · L ≤ P(s)`,
+$`2 \int_D \sqrt{1 - \|\varphi\|^2} + \int \operatorname{div} \varphi \cdot L \le P(s)`,
 
-so the supremum of the left side over all such `φ` is at most `P(s)`
-(`TauCeti.iSup_two_mul_setLIntegral_add_ofReal_integral_le_perimeter`). This supremum depends on
-`s` only through the section lengths `L`, which Steiner symmetrization along `e` preserves; it is
-the total variation of the measure `(2 · 1_D, DL)` on the hyperplane.
+so the supremum of the left side over all such $`\varphi` is at most $`P(s)`
+({forward}`TauCeti.iSup_two_mul_setLIntegral_add_ofReal_integral_le_perimeter`). This supremum
+depends on $`s` only through the section lengths $`L`, which Steiner symmetrization along $`e`
+preserves; it is the total variation of the measure $`(2 \cdot 1_D, DL)` on the hyperplane.
 
-This file proves the equality case: if `P(s)` is finite and at most this supremum, then almost
-every line section of `s` agrees almost everywhere with an interval
-(`TauCeti.ae_lineSection_ordConnected_of_perimeter_le_iSup`).
+This file proves the equality case: if $`P(s)` is finite and at most this supremum, then almost
+every line section of $`s` agrees almost everywhere with an interval
+({forward}`TauCeti.ae_lineSection_ordConnected_of_perimeter_le_iSup`).
 
-Each noninterval section in a family `A` costs an extra `2 √(1 - ‖φ‖²)` in the slicing bound
-(`TauCeti.two_mul_setLIntegral_add_two_mul_setLIntegral_add_ofReal_integral_le_perimeter`).
-Replacing `φ` by `(1 - τ) • φ` with `0 < τ ≤ 1` multiplies the pairing by `1 - τ`, does not
-decrease the weight `√(1 - ‖φ‖²)` by more than the factor `1 - τ`, and makes the weight at least
-`√τ` everywhere. So `(1 - τ) P(s) + 2 √τ |A| ≤ P(s)`, that is `2 √τ |A| ≤ τ P(s)`, and letting
-`τ → 0` gives `|A| = 0`.
+Each noninterval section in a family $`A` costs an extra $`2 \sqrt{1 - \|\varphi\|^2}` in the
+slicing bound
+({name}`TauCeti.two_mul_setLIntegral_add_two_mul_setLIntegral_add_ofReal_integral_le_perimeter`).
+Replacing $`\varphi` by $`(1 - \tau) \cdot \varphi` with $`0 < \tau \le 1` multiplies the pairing by
+$`1 - \tau`, does not decrease the weight $`\sqrt{1 - \|\varphi\|^2}` by more than the factor
+$`1 - \tau`, and makes the weight at least $`\sqrt{\tau}` everywhere. So
+$`(1 - \tau) P(s) + 2 \sqrt{\tau} |A| \le P(s)`, that is $`2 \sqrt{\tau} |A| \le \tau P(s)`, and
+letting $`\tau \to 0` gives $`|A| = 0`.
 
 In the rigidity argument for the isoperimetric inequality this is applied to a set with the
 same perimeter as its Steiner symmetral. The Steiner symmetral, whose sections are centered
 intervals, has perimeter at most the supremum above; equality of perimeters then forces the
-sections of `s` itself to be intervals.
+sections of $`s` itself to be intervals.
 
 ## References
 
 * F. Cagnetti, M. Colombo, G. De Philippis, F. Maggi, *Rigidity of equality cases in Steiner's
-  perimeter inequality*, Anal. PDE **7** (2014), §1.2 and Theorem A, for the interval-section
+  perimeter inequality*, Anal. PDE *7* (2014), §1.2 and Theorem A, for the interval-section
   condition in the equality case of Steiner's inequality.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 14, for the
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 14, for the
   slicing bound in Steiner's inequality.
 -/
 
@@ -58,10 +64,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The slicing lower bound for perimeter, as a supremum.** For a null-measurable set `s` of
-finite volume and a unit vector `e`, the supremum over test vector fields `φ` on `(ℝ ∙ e)ᗮ` with
-`‖φ‖ ≤ 1` of `2 ∫_D √(1 - ‖φ‖²) + ∫ div φ · L` is at most `P(s)`, where `L` gives the lengths of
-the line sections of `s` along `e` and `D = {L > 0}`. -/
+/-- *The slicing lower bound for perimeter, as a supremum.* For a null-measurable set {lean}`s` of
+finite volume and a unit vector {lean}`e`, the supremum over test vector fields $`\varphi` on
+{lean}`(ℝ ∙ e)ᗮ` with $`\|\varphi\| \le 1` of
+$`2 \int_D \sqrt{1 - \|\varphi\|^2} + \int \operatorname{div} \varphi \cdot L` is at most $`P(s)`,
+where $`L` gives the lengths of the line sections of {lean}`s` along {lean}`e` and $`D = \{L > 0\}`.
+-/
 theorem iSup_two_mul_setLIntegral_add_ofReal_integral_le_perimeter {s : Set E}
     (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞) (e : E) (he : ‖e‖ = 1) :
     ⨆ (φ : 𝓓(⊤, (ℝ ∙ e)ᗮ)) (_ : ∀ y, ‖φ y‖ ≤ 1),
@@ -73,8 +81,8 @@ theorem iSup_two_mul_setLIntegral_add_ofReal_integral_le_perimeter {s : Set E}
     (two_mul_setLIntegral_add_two_mul_setLIntegral_add_ofReal_integral_le_perimeter hs hfin e he
       (A := ∅) nullMeasurableSet_empty (.of_forall fun _ h ↦ h.elim) φ hφ)
 
-/-- Shrinking a field of norm at most one by the factor `1 - τ` keeps the slicing weight
-`√(1 - ‖φ‖²)` above both `(1 - τ) √(1 - ‖φ‖²)` and `√τ`. -/
+/-- Shrinking a field of norm at most one by the factor $`1 - \tau` keeps the slicing weight
+$`\sqrt{1 - \|\varphi\|^2}` above both $`(1 - \tau) \sqrt{1 - \|\varphi\|^2}` and $`\sqrt{\tau}`. -/
 private theorem le_sqrt_one_sub_mul_sq {τ r : ℝ} (hτ₀ : 0 ≤ τ) (hτ₁ : τ ≤ 1) (hr₀ : 0 ≤ r)
     (hr₁ : r ≤ 1) :
     (1 - τ) * √(1 - r ^ 2) ≤ √(1 - ((1 - τ) * r) ^ 2) ∧ √τ ≤ √(1 - ((1 - τ) * r) ^ 2) := by
@@ -86,8 +94,9 @@ private theorem le_sqrt_one_sub_mul_sq {τ r : ℝ} (hτ₀ : 0 ≤ τ) (hτ₁ 
   · exact Real.sqrt_le_sqrt
       (by nlinarith [mul_le_of_le_one_right hc₀ hr₁, mul_nonneg hc₀ hr₀])
 
-/-- The slicing bound at the shrunken field `(1 - τ) • φ`: for every family `A` of noninterval
-sections, `(1 - τ)` times the slicing functional at `φ`, plus `2 √τ |A|`, is at most `P(s)`. -/
+/-- The slicing bound at the shrunken field $`(1 - \tau) \cdot \varphi`: for every family {lean}`A`
+of noninterval sections, $`(1 - \tau)` times the slicing functional at {lean}`φ`, plus
+$`2 \sqrt{\tau} |A|`, is at most $`P(s)`. -/
 private theorem one_sub_mul_add_two_mul_sqrt_mul_volume_le_perimeter {s : Set E}
     (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞) (e : E) (he : ‖e‖ = 1)
     {A : Set (ℝ ∙ e)ᗮ} (hA : NullMeasurableSet A volume)
@@ -137,8 +146,8 @@ private theorem one_sub_mul_add_two_mul_sqrt_mul_volume_le_perimeter {s : Set E}
     _ ≤ _ := by rw [hdiv]; gcongr
     _ ≤ _ := h
 
-/-- If `P(s)` is at most the slicing supremum, then for `0 ≤ τ ≤ 1` the noninterval sections satisfy
-`(1 - τ) P(s) + 2 √τ |A| ≤ P(s)`. -/
+/-- If $`P(s)` is at most the slicing supremum, then for $`0 \le \tau \le 1` the noninterval
+sections satisfy $`(1 - \tau) P(s) + 2 \sqrt{\tau} |A| \le P(s)`. -/
 private theorem one_sub_mul_perimeter_add_two_mul_sqrt_mul_volume_le_perimeter {s : Set E}
     (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞) (e : E) (he : ‖e‖ = 1)
     (h : perimeter volume ⊤ s ≤ ⨆ (φ : 𝓓(⊤, (ℝ ∙ e)ᗮ)) (_ : ∀ y, ‖φ y‖ ≤ 1),
@@ -159,8 +168,9 @@ private theorem one_sub_mul_perimeter_add_two_mul_sqrt_mul_volume_le_perimeter {
     (nullMeasurableSet_noninterval_lineSection hs hfin e he) (.of_forall fun _ hy ↦ hy)
     hτ₀ hτ₁ φ.val φ.property
 
-/-- Cancelling `ofReal (1 - τ) * a` against `a` in real numbers: for finite `a` and `b`,
-`ofReal (1 - τ) * a + 2 √τ b ≤ a` gives `2 √τ b ≤ τ a`. -/
+/-- Cancelling {lean}`ENNReal.ofReal (1 - τ) * a` against {lean}`a` in real numbers: for finite
+{lean}`a` and {lean}`b`, {lean}`ENNReal.ofReal (1 - τ) * a + 2 * ENNReal.ofReal √τ * b ≤ a` gives
+$`2 \sqrt{\tau} b \le \tau a`. -/
 private theorem two_mul_sqrt_mul_toReal_le_mul_toReal {τ : ℝ} {a b : ℝ≥0∞} (ha : a ≠ ∞)
     (hb : b ≠ ∞) (hτ₁ : τ ≤ 1) (h : ENNReal.ofReal (1 - τ) * a + 2 * ENNReal.ofReal √τ * b ≤ a) :
     2 * √τ * b.toReal ≤ τ * a.toReal := by
@@ -170,13 +180,15 @@ private theorem two_mul_sqrt_mul_toReal_le_mul_toReal {τ : ℝ} {a b : ℝ≥0�
     ENNReal.toReal_ofReal (Real.sqrt_nonneg τ), ENNReal.toReal_ofNat] at h'
   linarith
 
-/-- **Equality in the joint slicing inequality forces interval sections.** Let `s` be a
-null-measurable set of finite volume and finite perimeter and `e` a unit vector. If `P(s)` is at
-most the supremum over test vector fields `φ` on `(ℝ ∙ e)ᗮ` with `‖φ‖ ≤ 1` of
-`2 ∫_D √(1 - ‖φ‖²) + ∫ div φ · L`, where `L` gives the lengths of the line sections of `s` along `e`
-and `D = {L > 0}`, then almost every line section `{t | y + t • e ∈ s}` agrees almost everywhere
-with an interval. By `TauCeti.iSup_two_mul_setLIntegral_add_ofReal_integral_le_perimeter` the
-hypothesis is equivalent to equality. -/
+/-- *Equality in the joint slicing inequality forces interval sections.* Let {lean}`s` be a
+null-measurable set of finite volume and finite perimeter and {lean}`e` a unit vector. If $`P(s)` is
+at most the supremum over test vector fields $`\varphi` on {lean}`(ℝ ∙ e)ᗮ` with
+$`\|\varphi\| \le 1` of
+$`2 \int_D \sqrt{1 - \|\varphi\|^2} + \int \operatorname{div} \varphi \cdot L`, where $`L` gives the
+lengths of the line sections of {lean}`s` along {lean}`e` and $`D = \{L > 0\}`, then almost every
+line section $`\{t \mid y + t \cdot e \in s\}` agrees almost everywhere with an interval. By
+{name}`TauCeti.iSup_two_mul_setLIntegral_add_ofReal_integral_le_perimeter` the hypothesis is
+equivalent to equality. -/
 theorem ae_lineSection_ordConnected_of_perimeter_le_iSup {s : Set E}
     (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞) (hP : perimeter volume ⊤ s ≠ ∞)
     (e : E) (he : ‖e‖ = 1)

@@ -10,20 +10,26 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Analysis.CStarAlgebra.ContinuousMap
 public import Mathlib.Topology.PreorderRestrict
 import TauCeti.Topology.ContinuousMap.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous functions on a product of finite discrete spaces form an AF algebra
 
-Let `X = ∀ n : ℕ, E n` be a countable product of finite discrete spaces, for instance the Cantor
-space `ℕ → Bool`. Then `C(X, ℂ)` is AF. Its `n`-th stage consists of the functions that depend
-only on the coordinates `i ≤ n`, the image of `C((i : Finset.Iic n) → E i, ℂ)` under composition
-with the restriction map `Preorder.frestrictLe n`. Each stage is finite-dimensional because
-`∀ i : Finset.Iic n, E i` is finite, the stages increase, and their union is a ⋆-subalgebra
-separating the points of the compact space `X`, hence dense by the Stone–Weierstrass theorem.
+Let $`X = \prod_{n \in \mathbb{N}} E(n)` be a countable product of finite discrete spaces, for
+instance the Cantor space {lean}`ℕ → Bool`. Then $`C(X, \mathbb{C})` is AF. Its $`n`-th stage
+consists of the functions that depend only on the coordinates $`i \le n`, the image of
+$`C\left(\prod_{i \in \operatorname{Iic}(n)} E(i), \mathbb{C}\right)` under composition with the
+restriction map {name}`Preorder.frestrictLe` at $`n`. Each stage is finite-dimensional because
+$`\prod_{i \in \operatorname{Iic}(n)} E(i)` is finite, the stages increase, and their union is a
+⋆-subalgebra separating the points of the compact space $`X`, hence dense by the Stone–Weierstrass
+theorem.
 
 ## Main statements
 
-* `TauCeti.isAF_continuousMap_pi`: `C((n : ℕ) → E n, ℂ)` is AF for finite discrete spaces `E n`.
+* {forward}`TauCeti.isAF_continuousMap_pi`: $`C((n : \mathbb{N}) \to E n, \mathbb{C})` is AF for
+  finite discrete spaces $`E(n)`.
 -/
 
 public section
@@ -35,9 +41,9 @@ namespace TauCeti
 variable {E : ℕ → Type*} [∀ n, TopologicalSpace (E n)] [∀ n, DiscreteTopology (E n)]
   [∀ n, Finite (E n)]
 
-/-- **`C((n : ℕ) → E n, ℂ)` is AF** for finite discrete spaces `E n`; for instance, the continuous
-functions on the Cantor space `ℕ → Bool` form an AF algebra. The `n`-th stage consists of the
-functions depending only on the coordinates `i ≤ n`. -/
+/-- *{lean}`C((n : ℕ) → E n, ℂ)` is AF* for finite discrete spaces $`E(n)`; for instance, the
+continuous functions on the Cantor space {lean}`ℕ → Bool` form an AF algebra. The $`n`-th stage
+consists of the functions depending only on the coordinates $`i \le n`. -/
 theorem isAF_continuousMap_pi : IsAF C((n : ℕ) → E n, ℂ) := by
   let φ (n : ℕ) := ContinuousMap.compStarAlgHom' ℂ ℂ
     ⟨Preorder.frestrictLe (π := E) n, Preorder.continuous_frestrictLe n⟩

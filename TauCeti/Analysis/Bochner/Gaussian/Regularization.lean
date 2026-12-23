@@ -11,38 +11,49 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 -- The remaining import is proof-only: the analytic and positive-definiteness facts about the
 -- Gaussian factor.
 import TauCeti.Analysis.Bochner.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian regularization of positive-definite functions
 
-The Gaussian regularization `φ_ε = φ · exp (-ε‖·‖²)` of a positive-definite function `φ` on a
-real inner-product space is again positive definite (a Schur product with the Gaussian kernel)
-and converges to `φ` pointwise as `ε → 0`. On a finite-dimensional space and for `ε > 0` it is
-integrable whenever `φ` is bounded and almost-everywhere strongly measurable — in particular
-whenever `φ` has a positive-definite subtraction kernel and is continuous. This is the
-approximation device of the second step of Bochner's theorem: it replaces a bounded
-positive-definite function by an integrable one to which Fourier inversion applies.
+The Gaussian regularization $`\varphi_{\varepsilon} = \varphi \cdot \exp(-\varepsilon\|\cdot\|^2)`
+of a positive-definite function $`\varphi` on a real inner-product space is again positive definite
+(a Schur product with the Gaussian kernel) and converges to $`\varphi` pointwise as
+$`\varepsilon \to 0`. On a finite-dimensional space and for $`\varepsilon > 0` it is integrable
+whenever $`\varphi` is bounded and almost-everywhere strongly measurable — in particular whenever
+$`\varphi` has a positive-definite subtraction kernel and is continuous. This is the approximation
+device of the second step of Bochner's theorem: it replaces a bounded positive-definite function by
+an integrable one to which Fourier inversion applies.
 
 The definition and pointwise convergence need only a norm on the domain. Continuity and
 preservation of the value at zero hold on seminormed groups.
 
 Adapted (Apache 2.0) from the Bochner–Minlos formalization by Michael R. Douglas
-(https://github.com/mrdouglasny/bochner, revision `08eb302`), source file `Bochner/Main.lean`;
-the positive-definiteness hypotheses are restated through `Matrix.PosSemidef`.
+(https://github.com/mrdouglasny/bochner, revision [08eb302][bochner-08eb302]), source file
+[Bochner/Main.lean][Main]; the positive-definiteness hypotheses are restated through
+{name}`Matrix.PosSemidef`.
 
 ## Main declarations
 
-* `TauCeti.gaussianRegularize`: the Gaussian regularization `φ_ε = φ · exp (-ε‖·‖²)`.
-* `TauCeti.posSemidef_gaussianRegularize`: `φ_ε` has a positive-definite
-  subtraction kernel whenever `φ` does.
-* `TauCeti.gaussianRegularize_apply_zero`: regularization preserves the value at the origin.
-* `TauCeti.continuous_gaussianRegularize`, `TauCeti.integrable_gaussianRegularize`,
-  `TauCeti.tendsto_gaussianRegularize`: the basic analytic facts about `φ_ε`.
+* {forward}`TauCeti.gaussianRegularize`: the Gaussian regularization
+  $`\varphi_{\varepsilon} = \varphi \cdot \exp(-\varepsilon\|\cdot\|^2)`.
+* {forward}`TauCeti.posSemidef_gaussianRegularize`: $`\varphi_{\varepsilon}` has a positive-definite
+  subtraction kernel whenever $`\varphi` does.
+* {forward}`TauCeti.gaussianRegularize_apply_zero`: regularization preserves the value at the
+  origin.
+* {forward}`TauCeti.continuous_gaussianRegularize`,
+  {forward}`TauCeti.integrable_gaussianRegularize`, {forward}`TauCeti.tendsto_gaussianRegularize`:
+  the basic analytic facts about $`\varphi_{\varepsilon}`.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups* (1962), §1.4.
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, §4.2.
+* W. Rudin, _Fourier Analysis on Groups_ (1962), §1.4.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, §4.2.
+
+[bochner-08eb302]: https://github.com/mrdouglasny/bochner/tree/08eb302f0d034474caa0e4574c22abb55fdf09c4
+[Main]: https://github.com/mrdouglasny/bochner/blob/08eb302f0d034474caa0e4574c22abb55fdf09c4/Bochner/Main.lean
 -/
 
 public section
@@ -58,8 +69,9 @@ section Regularize
 
 variable {V : Type*}
 
-/-- The Gaussian regularization `φ_ε = φ · exp (-ε‖·‖²)` of a function `φ`.
-As `ε → 0`, it recovers `φ` pointwise. -/
+/-- The Gaussian regularization
+$`\varphi_{\varepsilon} = \varphi \cdot \exp(-\varepsilon\|\cdot\|^2)` of a function {lean}`φ`. As
+$`\varepsilon \to 0`, it recovers {lean}`φ` pointwise. -/
 noncomputable def gaussianRegularize [Norm V] (φ : V → ℂ) (ε : ℝ) : V → ℂ :=
   fun x => φ x * Complex.exp (-(ε * ‖x‖ ^ 2 : ℝ))
 
@@ -70,18 +82,18 @@ theorem gaussianRegularize_apply [Norm V] (φ : V → ℂ) (ε : ℝ) (x : V) :
   simp [gaussianRegularize]
 
 /-- Gaussian regularization preserves the value at zero. In particular, it preserves the
-normalization `φ 0 = 1` used for probability representing measures. -/
+normalization {lean}`φ 0 = 1` used for probability representing measures. -/
 theorem gaussianRegularize_apply_zero [SeminormedAddGroup V] (φ : V → ℂ) (ε : ℝ) :
     gaussianRegularize φ ε 0 = φ 0 := by
   simp [gaussianRegularize]
 
-/-- Gaussian regularization is continuous on a seminormed group when `φ` is. -/
+/-- Gaussian regularization is continuous on a seminormed group when {lean}`φ` is. -/
 theorem continuous_gaussianRegularize [SeminormedAddGroup V] {φ : V → ℂ}
     (hcont : Continuous φ) (ε : ℝ) :
     Continuous (gaussianRegularize φ ε) :=
   hcont.mul (continuous_cexp_neg_mul_sq_norm ε)
 
-/-- The Gaussian regularization converges to `φ` pointwise as `ε → 0`. -/
+/-- The Gaussian regularization converges to {lean}`φ` pointwise as $`\varepsilon \to 0`. -/
 theorem tendsto_gaussianRegularize [Norm V] (φ : V → ℂ) (x : V) :
     Tendsto (fun ε : ℝ => gaussianRegularize φ ε x) (𝓝 0) (𝓝 (φ x)) := by
   simpa using tendsto_const_nhds.mul (tendsto_cexp_neg_mul_sq_norm x)
@@ -96,7 +108,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- The Gaussian regularization of a function with positive-definite subtraction kernel again
 has a positive-definite subtraction kernel: it is the Schur product of the original kernel with
-the Gaussian kernel `(a, b) ↦ exp (-ε‖a - b‖²)`. -/
+the Gaussian kernel $`(a, b) \mapsto \exp(-\varepsilon\|a - b\|^2)`. -/
 theorem posSemidef_gaussianRegularize {φ : V → ℂ}
     (hpd : Matrix.PosSemidef fun a b : V => φ (a - b)) {ε : ℝ} (hε : 0 ≤ ε) :
     Matrix.PosSemidef fun a b : V => gaussianRegularize φ ε (a - b) :=
@@ -109,10 +121,10 @@ end PositiveDefinite
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 
-/-- The Gaussian regularization of a bounded a.e. strongly measurable function is integrable
-for every `ε > 0`: the Gaussian factor is integrable and dominates. In particular this applies
-to a continuous function with positive-definite subtraction kernel, which is bounded by
-`(φ 0).re`. -/
+/-- The Gaussian regularization of a bounded a.e. strongly measurable function is integrable for
+every $`\varepsilon > 0`: the Gaussian factor is integrable and dominates. In particular this
+applies to a continuous function with positive-definite subtraction kernel, which is bounded by
+{lean}`(φ 0).re`. -/
 theorem integrable_gaussianRegularize {φ : V → ℂ} {C : ℝ} (hb : ∀ x, ‖φ x‖ ≤ C)
     (hm : AEStronglyMeasurable φ volume) {ε : ℝ} (hε : 0 < ε) :
     Integrable (gaussianRegularize φ ε) := by

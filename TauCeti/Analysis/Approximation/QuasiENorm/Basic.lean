@@ -9,46 +9,55 @@ public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Algebra.Module.Submodule.Defs
 import TauCeti.Analysis.MeanInequalities.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quasi-norms with values in `ℝ≥0∞`
+# Quasi-norms with values in $`\mathbb{R}\ge0\infty`
 
-A *quasi-norm* on a module `X` over a normed field `𝕜` is a function `N : X → ℝ≥0∞` that is
-homogeneous, `N (c • x) = ‖c‖ₑ N x`, and satisfies the quasi-triangle inequality
-`N (x + y) ≤ K (N x + N y)` for some constant `K`. The value `∞` is allowed, so that several
-quasi-norms, such as the two quasi-norms of an interpolation couple, can live on one ambient
-module; the elements of finite quasi-norm form a submodule (`TauCeti.QuasiENorm.finiteSubmodule`).
+A _quasi-norm_ on a module $`X` over a normed field $`\mathbb{k}` is a function
+$`N : X \to \mathbb{R}\ge0\infty` that is homogeneous, $`N(c \cdot x) = \|c\|_e N(x)`, and satisfies
+the quasi-triangle inequality $`N(x + y) \le K (N(x) + N(y))` for some constant
+{forward (full := TauCeti.QuasiENorm.K)}`K`. The value $`\infty` is allowed, so that several
+quasi-norms, such as the two quasi-norms of an interpolation couple, can live on one ambient module;
+the elements of finite quasi-norm form a submodule ({forward}`TauCeti.QuasiENorm.finiteSubmodule`).
 A quasi-norm is data rather than a class, since one module carries several of them.
 
-The main examples are the `Lᵖ` quasi-norms `eLpNorm` for `0 < p < 1`, which are not norms. They
-satisfy the stronger `ρ`-triangle inequality `N (x + y) ^ ρ ≤ N x ^ ρ + N y ^ ρ` with
-`ρ = min 1 p` (`TauCeti.QuasiENorm.IsRhoNorm`), which, unlike the quasi-triangle inequality, does
-not deteriorate when iterated over many summands. By the Aoki–Rolewicz theorem
-(`TauCeti.QuasiENorm.exists_isRhoNorm_le_le` in
-`TauCeti.Analysis.Approximation.QuasiENorm.AokiRolewicz`) every quasi-norm is equivalent to a
-`ρ`-norm.
+The main examples are the $`L^p` quasi-norms
+{name (scope := "Mathlib.MeasureTheory.Function.LpSeminorm.Basic")}`MeasureTheory.eLpNorm` for
+$`0 < p < 1`, which are not norms. They satisfy the stronger $`\rho`-triangle inequality
+$`N (x + y)^{\rho} \le N x^{\rho} + N y^{\rho}` with $`\rho = \min 1 p`
+({forward}`TauCeti.QuasiENorm.IsRhoNorm`), which, unlike the quasi-triangle inequality, does not
+deteriorate when iterated over many summands. By the Aoki–Rolewicz theorem
+({name (scope := "TauCeti.Analysis.Approximation.QuasiENorm.AokiRolewicz")}`TauCeti.QuasiENorm.exists_isRhoNorm_le_le`
+in {module -checked}`TauCeti.Analysis.Approximation.QuasiENorm.AokiRolewicz`) every quasi-norm is
+equivalent to a $`\rho`-norm.
 
 ## Main definitions
 
-* `TauCeti.QuasiENorm 𝕜 X`: quasi-norms on `X` with values in `ℝ≥0∞`.
-* `TauCeti.QuasiENorm.K`: the least constant `K ≥ 1` of the quasi-triangle inequality.
-* `TauCeti.QuasiENorm.finiteSubmodule`: the submodule of elements of finite quasi-norm.
-* `TauCeti.QuasiENorm.IsDefinite`: the quasi-norm vanishes only at `0`.
-* `TauCeti.QuasiENorm.IsRhoNorm`: the `ρ`-triangle inequality.
-* `TauCeti.QuasiENorm.ofRpowAddLe`: the quasi-norm defined by a homogeneous function satisfying
-  the `ρ`-triangle inequality for some `0 < ρ ≤ 1`.
-* `TauCeti.QuasiENorm.ofENorm`: the extended norm of a seminormed space, a `1`-norm.
+* $`\operatorname{QuasiENorm}(\mathbb{k}, X)`: quasi-norms on $`X` with values in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.QuasiENorm.K`: the least constant $`K \ge 1` of the quasi-triangle inequality.
+* {forward}`TauCeti.QuasiENorm.finiteSubmodule`: the submodule of elements of finite quasi-norm.
+* {forward}`TauCeti.QuasiENorm.IsDefinite`: the quasi-norm vanishes only at $`0`.
+* {forward}`TauCeti.QuasiENorm.IsRhoNorm`: the $`\rho`-triangle inequality.
+* {forward}`TauCeti.QuasiENorm.ofRpowAddLe`: the quasi-norm defined by a homogeneous function
+  satisfying the $`\rho`-triangle inequality for some $`0 < \rho \le 1`.
+* {forward}`TauCeti.QuasiENorm.ofENorm`: the extended norm of a seminormed space, a $`1`-norm.
 
 ## Main results
 
-* `TauCeti.QuasiENorm.add_le`: the quasi-triangle inequality with the constant `N.K`.
-* `TauCeti.QuasiENorm.IsRhoNorm.add_le` and `TauCeti.QuasiENorm.IsRhoNorm.K_le`: a `ρ`-norm,
-  `0 < ρ ≤ 1`, is a quasi-norm with constant `2 ^ (ρ⁻¹ - 1)`.
-* `TauCeti.QuasiENorm.IsRhoNorm.rpow_sum_le`: the `ρ`-triangle inequality for finite sums.
+* {forward}`TauCeti.QuasiENorm.add_le`: the quasi-triangle inequality with the constant
+  {forward}`TauCeti.QuasiENorm.K` of $`N`.
+* {forward}`TauCeti.QuasiENorm.IsRhoNorm.add_le` and {forward}`TauCeti.QuasiENorm.IsRhoNorm.K_le`: a
+  $`\rho`-norm, $`0 < \rho \le 1`, is a quasi-norm with constant $`2^{\rho^{-1} - 1}`.
+* {forward}`TauCeti.QuasiENorm.IsRhoNorm.rpow_sum_le`: the $`\rho`-triangle inequality for finite
+  sums.
 
 ## References
 
-* N. J. Kalton, N. T. Peck and J. W. Roberts, *An F-space sampler*, London Math. Soc. Lecture
+* N. J. Kalton, N. T. Peck and J. W. Roberts, _An F-space sampler_, London Math. Soc. Lecture
   Note Ser. 89, Cambridge University Press, 1984, §1.1.
 -/
 
@@ -60,14 +69,15 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- A **quasi-norm** on a `𝕜`-module `X`, with values in `ℝ≥0∞`: a function `N : X → ℝ≥0∞` with
-`N (c • x) = ‖c‖ₑ N x` that satisfies the quasi-triangle inequality `N (x + y) ≤ C (N x + N y)`
-for some constant `C`. The least such constant `C ≥ 1` is `TauCeti.QuasiENorm.K`. The value `∞`
-is allowed; the elements of finite quasi-norm form `TauCeti.QuasiENorm.finiteSubmodule`. -/
+/-- A *quasi-norm* on a {lean}`𝕜`-module {lean}`X`, with values in $`\mathbb{R}\ge0\infty`: a
+function $`N : X \to \mathbb{R}\ge0\infty` with $`N(c \cdot x) = \|c\|_e N(x)` that satisfies the
+quasi-triangle inequality $`N(x + y) \le C (N(x) + N(y))` for some constant $`C`. The least such
+constant $`C \ge 1` is {forward}`TauCeti.QuasiENorm.K`. The value $`\infty` is allowed; the elements
+of finite quasi-norm form {forward}`TauCeti.QuasiENorm.finiteSubmodule`. -/
 structure QuasiENorm (𝕜 X : Type*) [NormedField 𝕜] [AddCommGroup X] [Module 𝕜 X] where
-  /-- The underlying function. Use the coercion `⇑N` instead. -/
+  /-- The underlying function. Use the coercion $`N` to a function instead. -/
   toFun : X → ℝ≥0∞
-  /-- Homogeneity: `N (c • x) = ‖c‖ₑ N x`. -/
+  /-- Homogeneity: $`N(c \cdot x) = \|c\|_e N(x)`. -/
   map_smul' : ∀ (c : 𝕜) (x : X), toFun (c • x) = ‖c‖ₑ * toFun x
   /-- The quasi-triangle inequality holds with some constant. -/
   exists_add_le' : ∃ C : ℝ≥0, ∀ x y, toFun (x + y) ≤ C * (toFun x + toFun y)
@@ -114,7 +124,7 @@ theorem map_neg_eq_map (x : X) : N (-x) = N x := by
 theorem map_sub_rev (x y : X) : N (x - y) = N (y - x) := by
   rw [← neg_sub, map_neg_eq_map]
 
-/-- The constants `C ≥ 1` for which the quasi-triangle inequality holds. -/
+/-- The constants $`C \ge 1` for which the quasi-triangle inequality holds. -/
 private def constants : Set ℝ≥0 :=
   {C | 1 ≤ C ∧ ∀ x y, N (x + y) ≤ C * (N x + N y)}
 
@@ -125,9 +135,9 @@ private theorem constants_nonempty : N.constants.Nonempty := by
   gcongr
   exact le_max_right _ _
 
-/-- The **quasi-triangle constant** of a quasi-norm `N`: the least `K ≥ 1` with
-`N (x + y) ≤ K (N x + N y)` for all `x, y` (`TauCeti.QuasiENorm.add_le`,
-`TauCeti.QuasiENorm.K_le`). -/
+/-- The *quasi-triangle constant* of a quasi-norm {lean}`N`: the least $`K \ge 1` with
+$`N(x + y) \le K (N(x) + N(y))` for all $`x, y` ({forward}`TauCeti.QuasiENorm.add_le`,
+{forward}`TauCeti.QuasiENorm.K_le`). -/
 def K : ℝ≥0 :=
   sInf N.constants
 
@@ -137,7 +147,7 @@ theorem one_le_K : 1 ≤ N.K :=
 theorem K_pos : 0 < N.K :=
   zero_lt_one.trans_le N.one_le_K
 
-/-- The **quasi-triangle inequality** with the constant `N.K`. -/
+/-- The *quasi-triangle inequality* with the constant {lean}`N.K`. -/
 theorem add_le (x y : X) : N (x + y) ≤ N.K * (N x + N y) := by
   rcases eq_or_ne (N x + N y) ∞ with htop | htop
   · rw [htop, ENNReal.mul_top (by simpa using N.K_pos.ne')]
@@ -149,7 +159,8 @@ theorem add_le (x y : X) : N (x + y) ≤ N.K * (N x + N y) := by
   simp_rw [ENNReal.iInf_mul_of_ne h0 htop]
   exact le_iInf₂ fun C hC => hC.2 x y
 
-/-- `N.K` is at most every constant `C ≥ 1` of a quasi-triangle inequality for `N`. -/
+/-- {lean}`N.K` is at most every constant $`C \ge 1` of a quasi-triangle inequality for {lean}`N`.
+-/
 theorem K_le {C : ℝ≥0∞} (hC₁ : 1 ≤ C) (hC : ∀ x y, N (x + y) ≤ C * (N x + N y)) :
     (N.K : ℝ≥0∞) ≤ C := by
   rcases eq_or_ne C ∞ with rfl | hC_top
@@ -175,7 +186,7 @@ def finiteSubmodule : Submodule 𝕜 X where
 theorem mem_finiteSubmodule {x : X} : x ∈ N.finiteSubmodule ↔ N x < ∞ :=
   Iff.rfl
 
-/-- A quasi-norm is **definite** when it vanishes only at `0`. -/
+/-- A quasi-norm is *definite* when it vanishes only at $`0`. -/
 def IsDefinite : Prop :=
   ∀ x, N x = 0 → x = 0
 
@@ -190,18 +201,19 @@ theorem IsDefinite.map_eq_zero_iff {N : QuasiENorm 𝕜 X} (hN : N.IsDefinite) {
     N x = 0 ↔ x = 0 :=
   ⟨hN x, fun h => h ▸ N.map_zero⟩
 
-/-- A quasi-norm `N` is a **`ρ`-norm** when it satisfies the `ρ`-triangle inequality
-`N (x + y) ^ ρ ≤ N x ^ ρ + N y ^ ρ`. The notion is used for `0 < ρ ≤ 1`, where
-`TauCeti.QuasiENorm.IsRhoNorm.add_le` gives the quasi-triangle inequality with the constant
-`2 ^ (ρ⁻¹ - 1)`, and where the `ρ`-triangle inequality extends to finite sums
-(`TauCeti.QuasiENorm.IsRhoNorm.rpow_sum_le`). For `ρ = 1` it is the triangle inequality. -/
+/-- A quasi-norm {lean}`N` is a *{lean}`ρ`-norm* when it satisfies the {lean}`ρ`-triangle inequality
+$`N (x + y)^{\rho} \le N x^{\rho} + N y^{\rho}`. The notion is used for $`0 < \rho \le 1`, where
+{forward}`TauCeti.QuasiENorm.IsRhoNorm.add_le` gives the quasi-triangle inequality with the constant
+$`2^{\rho^{-1} - 1}`, and where the {lean}`ρ`-triangle inequality extends to finite sums
+({forward}`TauCeti.QuasiENorm.IsRhoNorm.rpow_sum_le`). For $`\rho = 1` it is the triangle
+inequality. -/
 def IsRhoNorm (ρ : ℝ) : Prop :=
   ∀ x y, N (x + y) ^ ρ ≤ N x ^ ρ + N y ^ ρ
 
 theorem isRhoNorm_iff {ρ : ℝ} : N.IsRhoNorm ρ ↔ ∀ x y, N (x + y) ^ ρ ≤ N x ^ ρ + N y ^ ρ :=
   Iff.rfl
 
-/-- The `ρ`-triangle inequality of a `ρ`-norm. -/
+/-- The {lean}`ρ`-triangle inequality of a {lean}`ρ`-norm. -/
 theorem IsRhoNorm.rpow_add_le {N : QuasiENorm 𝕜 X} {ρ : ℝ} (h : N.IsRhoNorm ρ) (x y : X) :
     N (x + y) ^ ρ ≤ N x ^ ρ + N y ^ ρ :=
   h x y
@@ -213,25 +225,27 @@ section RhoNorm
 variable {𝕜 X : Type*} [NormedField 𝕜] [AddCommGroup X] [Module 𝕜 X] {N : QuasiENorm 𝕜 X}
   {ρ : ℝ}
 
-/-- A `ρ`-norm, `0 < ρ ≤ 1`, satisfies the quasi-triangle inequality with the constant
-`2 ^ (ρ⁻¹ - 1)`. -/
+/-- A {lean}`ρ`-norm, $`0 < \rho \le 1`, satisfies the quasi-triangle inequality with the constant
+$`2^{\rho^{-1} - 1}`. -/
 theorem IsRhoNorm.add_le (h : N.IsRhoNorm ρ) (hρ₀ : 0 < ρ) (hρ₁ : ρ ≤ 1) (x y : X) :
     N (x + y) ≤ 2 ^ (ρ⁻¹ - 1) * (N x + N y) :=
   ENNReal.le_two_rpow_mul_add_of_rpow_le hρ₀ hρ₁ (h x y)
 
-/-- The quasi-triangle constant of a `ρ`-norm, `0 < ρ ≤ 1`, is at most `2 ^ (ρ⁻¹ - 1)`. -/
+/-- The quasi-triangle constant of a {lean}`ρ`-norm, $`0 < \rho \le 1`, is at most
+$`2^{\rho^{-1} - 1}`. -/
 theorem IsRhoNorm.K_le (h : N.IsRhoNorm ρ) (hρ₀ : 0 < ρ) (hρ₁ : ρ ≤ 1) :
     (N.K : ℝ≥0∞) ≤ 2 ^ (ρ⁻¹ - 1) :=
   N.K_le (ENNReal.one_le_two_rpow_inv_sub_one hρ₀ hρ₁) (h.add_le hρ₀ hρ₁)
 
-/-- The `ρ`-triangle inequality for finite sums. -/
+/-- The {lean}`ρ`-triangle inequality for finite sums. -/
 theorem IsRhoNorm.rpow_sum_le (h : N.IsRhoNorm ρ) (hρ₀ : 0 < ρ) {ι : Type*} (s : Finset ι)
     (f : ι → X) : N (∑ i ∈ s, f i) ^ ρ ≤ ∑ i ∈ s, N (f i) ^ ρ :=
   Finset.le_sum_of_subadditive (fun x => N x ^ ρ) (by simp [ENNReal.zero_rpow_of_pos hρ₀]) h s f
 
-/-- A function `f` with `f (c • x) = ‖c‖ₑ f x` that satisfies the `ρ`-triangle inequality
-`f (x + y) ^ ρ ≤ f x ^ ρ + f y ^ ρ` for some `0 < ρ ≤ 1` is a quasi-norm, and a `ρ`-norm
-(`TauCeti.QuasiENorm.isRhoNorm_ofRpowAddLe`). -/
+/-- A function {lean}`f` with {lean}`∀ (c : 𝕜) (x : X), f (c • x) = ‖c‖ₑ * f x` that satisfies the
+{lean}`ρ`-triangle inequality $`f (x + y)^{\rho} \le f x^{\rho} + f y^{\rho}` for some
+$`0 < \rho \le 1` is a quasi-norm, and a {lean}`ρ`-norm
+({forward}`TauCeti.QuasiENorm.isRhoNorm_ofRpowAddLe`). -/
 def ofRpowAddLe (f : X → ℝ≥0∞) (hρ₀ : 0 < ρ) (hρ₁ : ρ ≤ 1)
     (map_smul : ∀ (c : 𝕜) (x : X), f (c • x) = ‖c‖ₑ * f x)
     (rpow_add_le : ∀ x y, f (x + y) ^ ρ ≤ f x ^ ρ + f y ^ ρ) : QuasiENorm 𝕜 X where
@@ -257,9 +271,9 @@ section ENorm
 variable (𝕜 X : Type*) [NormedField 𝕜] [SeminormedAddCommGroup X] [Module 𝕜 X]
   [NormSMulClass 𝕜 X]
 
-/-- The extended norm `‖·‖ₑ` of a seminormed space, as a quasi-norm. It is a `1`-norm
-(`TauCeti.QuasiENorm.isRhoNorm_ofENorm`) with constant `1`, and definite when `X` is a normed
-space. -/
+/-- The extended norm $`\|\cdot\|_e` of a seminormed space, as a quasi-norm. It is a $`1`-norm
+({forward}`TauCeti.QuasiENorm.isRhoNorm_ofENorm`) with constant $`1`, and definite when {lean}`X` is
+a normed space. -/
 def ofENorm : QuasiENorm 𝕜 X where
   toFun x := ‖x‖ₑ
   map_smul' := eNorm_smul

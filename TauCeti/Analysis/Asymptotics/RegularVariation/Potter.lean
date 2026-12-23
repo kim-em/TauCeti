@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Asymptotics.RegularVariation.Basic
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 
+set_option doc.verso true
+
 /-!
 # Potter's bounds
 
@@ -15,7 +17,7 @@ For a measurable regularly varying function, ratios at two large arguments are c
 by powers of the argument ratio, even when that ratio leaves every compact subset of the
 positive half-line. This gives polynomial control of norming sequences in local limit theorems.
 
-We prove Potter's bounds (Bingham, Goldie and Teugels, *Regular Variation*, Theorem 1.5.6(iii))
+We prove Potter's bounds (Bingham, Goldie and Teugels, _Regular Variation_, Theorem 1.5.6(iii))
 by chaining the additive uniform convergence theorem over unit intervals in logarithmic
 coordinates.
 -/
@@ -62,7 +64,7 @@ theorem exists_abs_sub_le_of_tendsto_add_sub {f : ℝ → ℝ} (hf : Measurable 
 variable {ρ : ℝ} {U : ℝ → ℝ}
 
 /-- Potter's bound in logarithmic coordinates controls both signs of the error after
-subtracting the linear term of slope `ρ`. -/
+subtracting the linear term of slope {lean}`ρ`. -/
 theorem IsRegularlyVarying.exists_abs_log_exp_sub_le (h : IsRegularlyVarying ρ U)
     (hU : Measurable U) {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
     ∃ T : ℝ, ∀ x y : ℝ, T ≤ x → T ≤ y →
@@ -72,7 +74,7 @@ theorem IsRegularlyVarying.exists_abs_log_exp_sub_le (h : IsRegularlyVarying ρ 
     ((measurable_log.comp (hU.comp measurable_exp)).sub (measurable_const_mul ρ))
     h.tendsto_log_exp_add_sub hε hδ
 
-/-- **Potter's bounds** for measurable regularly varying functions, with any prescribed
+/-- *Potter's bounds* for measurable regularly varying functions, with any prescribed
 constant greater than one. The threshold is common to both arguments and both powers. -/
 theorem IsRegularlyVarying.potter_bound (h : IsRegularlyVarying ρ U) (hU : Measurable U)
     {ε C : ℝ} (hε : 0 < ε) (hC : 1 < C) :
@@ -109,7 +111,8 @@ theorem IsRegularlyVarying.potter_bound (h : IsRegularlyVarying ρ U) (hU : Meas
         log_div hy'.ne' hx'.ne']
 
 /-- A measurable regularly varying function eventually lies between the powers of index
-`ρ - ε` and `ρ + ε`. At index zero this gives subpolynomial growth and decay. -/
+$`\rho - \varepsilon` and $`\rho + \varepsilon`. At index zero this gives subpolynomial growth and
+decay. -/
 theorem IsRegularlyVarying.eventually_rpow_le_and_le_rpow (h : IsRegularlyVarying ρ U)
     (hU : Measurable U) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x in atTop, x ^ (ρ - ε) ≤ U x ∧ U x ≤ x ^ (ρ + ε) := by

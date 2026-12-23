@@ -21,6 +21,8 @@ import TauCeti.MeasureTheory.Function.Lp.LocallyCompact
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Group.Convolution.Support
 
+set_option doc.verso true
+
 /-!
 # Realizing the twisted `L¹` Banach ⋆-algebra in Bochner `L¹`
 
@@ -63,10 +65,10 @@ For the trivial action on `ℂ`, `convolutionL1` and `twistedInvolutionL1` speci
 
 ## References
 
-* Dana P. Williams, *Crossed Products of C*-Algebras*, Mathematical Surveys and Monographs,
+* Dana P. Williams, _Crossed Products of C\*-Algebras_, Mathematical Surveys and Monographs,
   vol. 134, American Mathematical Society (2007), Chapter 2 (§§2.3, 2.5).
-* Gerald B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §2.5.
-* Bachir Bekka, Pierre de la Harpe, and Alain Valette, *Kazhdan's Property (T)*, New Mathematical
+* Gerald B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §2.5.
+* Bachir Bekka, Pierre de la Harpe, and Alain Valette, _Kazhdan's Property (T)_, New Mathematical
   Monographs, vol. 11, Cambridge University Press (2008), proof of Theorem G.3.1.
 -/
 
@@ -88,8 +90,8 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [R1Space G] [MeasurableSpa
   [μ.InnerRegularCompactLTTop]
 
 /-- Evaluating a point-norm continuous C⋆-action along an a.e. finitely strongly measurable
-coefficient function produces an a.e. strongly measurable function, without separability of `A` or
-σ-finiteness of `μ`. -/
+coefficient function produces an a.e. strongly measurable function, without separability of
+{lean}`A` or σ-finiteness of {lean}`μ`. -/
 theorem aestronglyMeasurable_apply {f : G → A} (hf : AEFinStronglyMeasurable f μ) :
     AEStronglyMeasurable (fun s => α s (f s)) μ :=
   hf.aestronglyMeasurable_apply_continuous α.continuous_orbit
@@ -104,8 +106,9 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
   [NonUnitalCStarAlgebra A] (α : CStarAction G A) (μ : Measure G) (p : ℝ≥0∞) [Fact (1 ≤ p)]
   [MeasurableMul G] [μ.IsMulLeftInvariant]
 
-/-- Twisted left translation `(r • f)(s) = α r (f (r⁻¹ * s))` on `Lp A p μ` for a left-invariant
-measure `μ`, bundled as a group homomorphism into linear isometric equivalences. -/
+/-- Twisted left translation $`(r \cdot f)(s) = \alpha(r, f(r^{-1} \cdot s))` on {lean}`Lp A p μ`
+for a left-invariant measure {lean}`μ`, bundled as a group homomorphism into linear isometric
+equivalences. -/
 def translateLp : G →* (Lp A p μ ≃ₗᵢ[ℂ] Lp A p μ) where
   toFun r := (Lp.leftTranslation μ p ℂ r).trans ((α r).toLinearIsometryEquiv.compLpₗᵢ p μ)
   map_one' := by
@@ -137,7 +140,8 @@ def translateLp : G →* (Lp A p μ ≃ₗᵢ[ℂ] Lp A p μ) where
 
 variable {μ p}
 
-/-- Twisted left translation on `Lp A p μ` is almost everywhere `s ↦ α r (f (r⁻¹ * s))`. -/
+/-- Twisted left translation on {lean}`Lp A p μ` is almost everywhere
+{lean}`fun s ↦ α r (f (r⁻¹ * s))`. -/
 theorem coeFn_translateLp (r : G) (f : Lp A p μ) :
     α.translateLp μ p r f =ᵐ[μ] fun s => α r (f (r⁻¹ * s)) := by
   filter_upwards [(α r).toLinearIsometryEquiv.coeFn_compLpₗᵢ (Lp.leftTranslation μ p ℂ r f),
@@ -149,7 +153,8 @@ theorem translateLp_symm (r : G) :
     (α.translateLp μ p r).symm = α.translateLp μ p r⁻¹ := by
   rw [map_inv, LinearIsometryEquiv.inv_def]
 
-/-- For the trivial action, twisted left translation on `Lp A p μ` is ordinary left translation. -/
+/-- For the trivial action, twisted left translation on {lean}`Lp A p μ` is ordinary left
+translation. -/
 @[simp]
 theorem translateLp_trivial (r : G) :
     (trivial (G := G) (A := A)).translateLp μ p r = Lp.leftTranslation μ p ℂ r := by
@@ -173,7 +178,8 @@ theorem translateLp_compLp_mul (r : G) (a : A) (f : Lp A p μ) :
   simp only [ContinuousLinearMap.mul_apply'] at h₂
   rw [h₁, h₂, map_mul, h₃, ContinuousLinearMap.mul_apply', h₄]
 
-/-- On compactly supported continuous functions, `translateLp` agrees with `CStarAction.translate`.
+/-- On compactly supported continuous functions, {name}`translateLp` agrees with
+{name}`CStarAction.translate`.
 -/
 @[simp]
 theorem translateLp_toLp [ContinuousMul G] [OpensMeasurableSpace G]
@@ -197,7 +203,8 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (α : CStarAction G A) {μ : Measure G} [IsLocallyFiniteMeasure μ]
   [μ.InnerRegularCompactLTTop] [μ.IsMulLeftInvariant] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Twisted left translation on `Lp A p μ` is jointly continuous on `G × Lp A p μ` for `p < ∞`. -/
+/-- Twisted left translation on {lean}`Lp A p μ` is jointly continuous on {lean}`G × Lp A p μ` for
+$`p < \infty`. -/
 @[fun_prop]
 theorem continuous_translateLp (hp : p ≠ ∞) :
     Continuous fun q : G × Lp A p μ => α.translateLp μ p q.1 q.2 := by
@@ -213,7 +220,8 @@ theorem continuous_translateLp (hp : p ≠ ∞) :
       exact α.continuous_orbit a).comp
     (continuous_fst.prodMk ((DomMulAct.continuous_mk.comp continuous_fst.inv).smul continuous_snd))
 
-/-- Every orbit of twisted left translation in `Lp A p μ` is norm-continuous for `p < ∞`. -/
+/-- Every orbit of twisted left translation in {lean}`Lp A p μ` is norm-continuous for
+$`p < \infty`. -/
 @[fun_prop]
 theorem continuous_translateLp_apply (hp : p ≠ ∞) (f : Lp A p μ) :
     Continuous fun r : G => α.translateLp μ p r f :=
@@ -228,8 +236,8 @@ section CompletionEquiv
 variable {G A : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
   [NonUnitalCStarAlgebra A] {α : CStarAction G A} {μ : Measure G}
 
-/-- `ConvolutionAlgebra.toL1` realizes a compactly supported coefficient via
-`CompactlySupportedContinuousMap.toLp`. -/
+/-- {name}`ConvolutionAlgebra.toL1` realizes a compactly supported coefficient via
+{name}`CompactlySupportedContinuousMap.toLp`. -/
 theorem toL1_eq_toLp [OpensMeasurableSpace G] [IsFiniteMeasureOnCompacts μ]
     (f : ConvolutionAlgebra α μ) :
     toL1 f = CompactlySupportedContinuousMap.toLp 1 μ ℂ f.ofConv :=
@@ -254,8 +262,8 @@ theorem toL1_translateLIE [OpensMeasurableSpace G] [IsTopologicalGroup G] [Measu
 variable [R1Space G] [WeaklyLocallyCompactSpace G] [BorelSpace G]
   [IsFiniteMeasureOnCompacts μ] [μ.InnerRegularCompactLTTop]
 
-/-- The compact-support convolution algebra has dense image in `Lp A 1 μ` for any measure finite
-on compact sets and inner regular on sets of finite measure. -/
+/-- The compact-support convolution algebra has dense image in {lean}`Lp A 1 μ` for any measure
+finite on compact sets and inner regular on sets of finite measure. -/
 theorem denseRange_toL1 : DenseRange (toL1 (α := α) (μ := μ)) := by
   refine (CompactlySupportedContinuousMap.denseRange_toLp ENNReal.one_ne_top μ ℂ).mono ?_
   rintro _ ⟨f, rfl⟩
@@ -265,9 +273,9 @@ theorem denseRange_toL1LI : DenseRange (toL1LI α μ) :=
   (funext toL1LI_apply : ⇑(toL1LI α μ) = ⇑(toL1 (α := α) (μ := μ))) ▸ denseRange_toL1
 
 variable (α μ) in
-/-- **Identification of the twisted `L¹` completion with Bochner `L¹`**: the canonical inclusion
-`toL1` extends to a complex linear isometric equivalence between
-`UniformSpace.Completion (ConvolutionAlgebra α μ)` and `Lp A 1 μ`. -/
+/-- *Identification of the twisted $`L^1` completion with Bochner $`L^1`*: the canonical inclusion
+{name}`toL1` extends to a complex linear isometric equivalence between
+{lean}`UniformSpace.Completion (ConvolutionAlgebra α μ)` and {lean}`Lp A 1 μ`. -/
 def completionEquivL1 : Completion (ConvolutionAlgebra α μ) ≃ₗᵢ[ℂ] Lp A 1 μ :=
   (LinearEquiv.refl ℂ (ConvolutionAlgebra α μ)).extendOfIsometry
     Completion.toComplₗᵢ.toLinearMap (toL1 (α := α) (μ := μ))
@@ -381,8 +389,9 @@ private theorem norm_compLp_mul_translateLp_le (a : A) (r : G) (g : Lp A 1 μ) :
       exact mul_le_mul_of_nonneg_right (ContinuousLinearMap.opNorm_mul_apply_le ℂ A a)
         (norm_nonneg g)
 
-/-- The `Lp A 1 μ`-valued integrand `r ↦ (f r) • (r • g)` of a twisted convolution is Bochner
-integrable, with neither local compactness of `G`, separability of `A`, nor σ-finiteness of `μ`. -/
+/-- The {lean}`Lp A 1 μ`-valued integrand $`r \mapsto (f r) \cdot (r \cdot g)` of a twisted
+convolution is Bochner integrable, with neither local compactness of {lean}`G`, separability of
+{lean}`A`, nor σ-finiteness of {lean}`μ`. -/
 theorem integrable_mul_translateLp {f : G → A} (hf : Integrable f μ) (g : Lp A 1 μ) :
     Integrable (fun r => (ContinuousLinearMap.mul ℂ A (f r)).compLp (α.translateLp μ 1 r g)) μ := by
   let B : Lp A 1 μ →L[ℂ] A →L[ℂ] Lp A 1 μ := ((ContinuousLinearMap.mul ℂ A).compLpL₂ 1 μ).flip
@@ -401,9 +410,9 @@ private theorem norm_integral_mul_translateLp_le (f g : Lp A 1 μ) :
     (.of_forall fun r => α.norm_compLp_mul_translateLp_le (f r) r g)
 
 variable (μ) in
-/-- **Twisted `L¹` convolution** for a C⋆-dynamical system, defined as the continuous bilinear map
-`Lp A 1 μ →L[ℂ] Lp A 1 μ →L[ℂ] Lp A 1 μ` sending `(f, g)` to the `Lp A 1 μ`-valued Bochner integral
-`∫ r, (f r) • (α.translateLp μ 1 r g) ∂μ`. -/
+/-- *Twisted $`L^1` convolution* for a C⋆-dynamical system, defined as the continuous bilinear map
+{lean}`Lp A 1 μ →L[ℂ] Lp A 1 μ →L[ℂ] Lp A 1 μ` sending $`(f, g)` to the {lean}`Lp A 1 μ`-valued
+Bochner integral $`\int f(r) \cdot \operatorname{translateLp}(\alpha, \mu, 1, r, g) \, d\mu(r)`. -/
 def convolutionL1 : Lp A 1 μ →L[ℂ] Lp A 1 μ →L[ℂ] Lp A 1 μ :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂ ℂ
@@ -435,13 +444,14 @@ def convolutionL1 : Lp A 1 μ →L[ℂ] Lp A 1 μ →L[ℂ] Lp A 1 μ :=
           ContinuousLinearMap.compLpL₂_apply_apply]))
     1 fun f g => by simpa using α.norm_integral_mul_translateLp_le f g
 
-/-- The defining `Lp A 1 μ`-valued Bochner integral for twisted `L¹` convolution. -/
+/-- The defining {lean}`Lp A 1 μ`-valued Bochner integral for twisted $`L^1` convolution. -/
 theorem convolutionL1_apply (f g : Lp A 1 μ) :
     α.convolutionL1 μ f g =
       ∫ r, (ContinuousLinearMap.mul ℂ A (f r)).compLp (α.translateLp μ 1 r g) ∂μ :=
   (rfl)
 
-/-- Twisted `L¹` convolution of the `L¹` class of an integrable function `f` with `g`. -/
+/-- Twisted $`L^1` convolution of the $`L^1` class of an integrable function {lean}`f` with
+{lean}`g`. -/
 theorem convolutionL1_toL1 {f : G → A} (hf : Integrable f μ) (g : Lp A 1 μ) :
     α.convolutionL1 μ (hf.toL1 f) g =
       ∫ r, (ContinuousLinearMap.mul ℂ A (f r)).compLp (α.translateLp μ 1 r g) ∂μ := by
@@ -450,19 +460,21 @@ theorem convolutionL1_toL1 {f : G → A} (hf : Integrable f μ) (g : Lp A 1 μ) 
   filter_upwards [hf.coeFn_toL1] with r hr
   rw [hr]
 
-/-- **Submultiplicativity of twisted `L¹` convolution**: `‖f ⋆_α g‖₁ ≤ ‖f‖₁ * ‖g‖₁`. -/
+/-- *Submultiplicativity of twisted $`L^1` convolution*:
+$`\|f \star_\alpha g\|_1 \le \|f\|_1 \cdot \|g\|_1`. -/
 theorem norm_convolutionL1_apply_le (f g : Lp A 1 μ) :
     ‖α.convolutionL1 μ f g‖ ≤ ‖f‖ * ‖g‖ :=
   α.norm_integral_mul_translateLp_le f g
 
-/-- Twisted `L¹` convolution has operator norm at most `1` as a bilinear map, including zero
+/-- Twisted $`L^1` convolution has operator norm at most $`1` as a bilinear map, including zero
 algebras and the zero measure. -/
 theorem norm_convolutionL1_le : ‖α.convolutionL1 μ‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one fun f g => by
     simpa using α.norm_convolutionL1_apply_le f g
 
-/-- On compactly supported continuous coefficient functions, `convolutionL1` is represented almost
-everywhere by the pointwise twisted convolution integral `s ↦ ∫ r, f r * α r (g (r⁻¹ * s)) ∂μ`. -/
+/-- On compactly supported continuous coefficient functions, {name}`convolutionL1` is represented
+almost everywhere by the pointwise twisted convolution integral
+{lean}`fun s ↦ ∫ r, f r * α r (g (r⁻¹ * s)) ∂μ`. -/
 theorem convolutionL1_toLp_ae_eq (f g : C_c(G, A)) :
     α.convolutionL1 μ (CompactlySupportedContinuousMap.toLp 1 μ ℂ f)
         (CompactlySupportedContinuousMap.toLp 1 μ ℂ g) =ᵐ[μ]
@@ -510,13 +522,14 @@ theorem convolutionL1_toLp (f g : C_c(G, A)) :
     (CompactlySupportedContinuousMap.coeFn_toLp ℂ (α.convolution μ f g)).symm)
 
 variable {α} in
-/-- `ConvolutionAlgebra.toL1` turns the convolution product into `CStarAction.convolutionL1`. -/
+/-- {name}`ConvolutionAlgebra.toL1` turns the convolution product into
+{name}`CStarAction.convolutionL1`. -/
 @[simp]
 theorem ConvolutionAlgebra.toL1_mul (f g : ConvolutionAlgebra α μ) :
     toL1 (f * g) = α.convolutionL1 μ (toL1 f) (toL1 g) := by
   rw [toL1_eq_toLp, toL1_eq_toLp, toL1_eq_toLp, ofConv_mul, α.convolutionL1_toLp]
 
-/-- Pointwise left coefficient multiplication is a left multiplier of twisted `L¹` convolution. -/
+/-- Pointwise left coefficient multiplication is a left multiplier of twisted $`L^1` convolution. -/
 theorem compLp_mul_convolutionL1 (a : A) (f g : Lp A 1 μ) :
     (ContinuousLinearMap.mul ℂ A a).compLp (α.convolutionL1 μ f g) =
       α.convolutionL1 μ ((ContinuousLinearMap.mul ℂ A a).compLp f) g := by
@@ -542,7 +555,7 @@ theorem compLp_mul_convolutionL1 (a : A) (f g : Lp A 1 μ) :
       filter_upwards [(ContinuousLinearMap.mul ℂ A a).coeFn_compLp f] with r hr
       rw [ContinuousLinearMap.compLpL₂_apply_apply, hmul, hr, ContinuousLinearMap.mul_apply']
 
-/-- Twisted left translation is a left multiplier of twisted `L¹` convolution. -/
+/-- Twisted left translation is a left multiplier of twisted $`L^1` convolution. -/
 theorem translateLp_convolutionL1 (r : G) (f g : Lp A 1 μ) :
     α.translateLp μ 1 r (α.convolutionL1 μ f g) =
       α.convolutionL1 μ (α.translateLp μ 1 r f) g := by
@@ -571,7 +584,7 @@ theorem translateLp_convolutionL1 (r : G) (f g : Lp A 1 μ) :
       filter_upwards [α.coeFn_translateLp r f] with t ht
       rw [ht]
 
-/-- Twisted `L¹` convolution is associative on `Lp A 1 μ`. -/
+/-- Twisted $`L^1` convolution is associative on {lean}`Lp A 1 μ`. -/
 theorem convolutionL1_assoc (f g h : Lp A 1 μ) :
     α.convolutionL1 μ (α.convolutionL1 μ f g) h =
       α.convolutionL1 μ f (α.convolutionL1 μ g h) := by
@@ -587,8 +600,8 @@ theorem convolutionL1_assoc (f g h : Lp A 1 μ) :
       simp only [R, ContinuousLinearMap.flip_apply, ← α.compLp_mul_convolutionL1,
         ← α.translateLp_convolutionL1]
 
-/-- For the trivial action on `ℂ`, `convolutionL1` coincides with the scalar group convolution
-`MeasureTheory.Lp.convolutionL`. -/
+/-- For the trivial action on $`\mathbb{C}`, {name}`convolutionL1` coincides with the scalar group
+convolution {name}`MeasureTheory.Lp.convolutionL`. -/
 @[simp]
 theorem convolutionL1_trivial (f g : Lp ℂ 1 μ) :
     (trivial (G := G) (A := ℂ)).convolutionL1 μ f g =
@@ -611,8 +624,9 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {α : CStarAction G A} {μ : Measure G} [IsFiniteMeasureOnCompacts μ]
   [μ.InnerRegularCompactLTTop] [μ.IsMulLeftInvariant]
 
-/-- `completionEquivL1` intertwines multiplication in the abstract `L¹` completion with
-`CStarAction.convolutionL1` on `Lp A 1 μ`. -/
+/-- {name (full := TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1)}`completionEquivL1`
+intertwines multiplication in the abstract $`L^1` completion with {name}`CStarAction.convolutionL1`
+on {lean}`Lp A 1 μ`. -/
 @[simp]
 theorem ConvolutionAlgebra.completionEquivL1_mul
     (x y : Completion (ConvolutionAlgebra α μ)) :
@@ -641,8 +655,9 @@ variable {G A : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (α : CStarAction G A) (μ : Measure G) [IsFiniteMeasureOnCompacts μ]
   [μ.InnerRegularCompactLTTop] [μ.IsMulLeftInvariant]
 
-/-- **Twisted `L¹` involution** on `Lp A 1 μ`, transported from the isometric `⋆`-operation on
-`Completion (ConvolutionAlgebra α μ)` across `completionEquivL1`. -/
+/-- *Twisted $`L^1` involution* on {lean}`Lp A 1 μ`, transported from the isometric
+$`\star`-operation on {lean}`Completion (ConvolutionAlgebra α μ)` across
+{name (full := TauCeti.CStarAction.ConvolutionAlgebra.completionEquivL1)}`completionEquivL1`. -/
 def twistedInvolutionL1 : Lp A 1 μ ≃ₗᵢ⋆[ℂ] Lp A 1 μ :=
   ((ConvolutionAlgebra.completionEquivL1 α μ).symm.trans (starₗᵢ ℂ)).trans
     (ConvolutionAlgebra.completionEquivL1 α μ)
@@ -693,7 +708,7 @@ theorem twistedInvolutionL1_symm :
   LinearIsometryEquiv.ext fun f =>
     (LinearIsometryEquiv.symm_apply_eq _).2 (α.twistedInvolutionL1_twistedInvolutionL1 f).symm
 
-/-- The twisted `L¹` involution reverses twisted `L¹` convolution. -/
+/-- The twisted $`L^1` involution reverses twisted $`L^1` convolution. -/
 theorem twistedInvolutionL1_convolutionL1 (f g : Lp A 1 μ) :
     α.twistedInvolutionL1 μ (α.convolutionL1 μ f g) =
       α.convolutionL1 μ (α.twistedInvolutionL1 μ g) (α.twistedInvolutionL1 μ f) := by
@@ -776,8 +791,8 @@ private theorem twistedInvolutionL1_eq_actionPointwiseL1 (f : Lp A 1 μ) :
   simp only [ENNReal.toReal_one, inv_one, Real.rpow_one, star_smul, star_trivial]
   rw [← map_smul, Complex.coe_smul]
 
-/-- For a regular Haar measure, the twisted `L¹` involution is represented almost everywhere by
-`s ↦ (Measure.modularCharacter s : ℝ) • α s (star (f s⁻¹))`. -/
+/-- For a regular Haar measure, the twisted $`L^1` involution is represented almost everywhere by
+{lean}`fun s ↦ (Measure.modularCharacter s : ℝ) • α s (star (f s⁻¹))`. -/
 theorem coeFn_twistedInvolutionL1 (f : Lp A 1 μ) :
     α.twistedInvolutionL1 μ f =ᵐ[μ]
       fun s => (Measure.modularCharacter s : ℝ) • α s (star (f s⁻¹)) := by
@@ -789,8 +804,8 @@ theorem coeFn_twistedInvolutionL1 (f : Lp A 1 μ) :
   simp only [ENNReal.toReal_one, inv_one, Real.rpow_one, star_smul, star_trivial]
   rw [← Complex.coe_smul, map_smul, Complex.coe_smul]
 
-/-- For the trivial action and a regular Haar measure, `twistedInvolutionL1` is pointwise `star`
-composed with `MeasureTheory.Lp.modularInversion`. -/
+/-- For the trivial action and a regular Haar measure, {name}`twistedInvolutionL1` is pointwise
+{name}`star` composed with {name}`MeasureTheory.Lp.modularInversion`. -/
 @[simp]
 theorem twistedInvolutionL1_trivial (f : Lp A 1 μ) :
     (trivial (G := G) (A := A)).twistedInvolutionL1 μ f =

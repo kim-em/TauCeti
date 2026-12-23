@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Multiplier
 public import TauCeti.Analysis.CStarAlgebra.Action.Ideal
 
+set_option doc.verso true
+
 /-!
 # Quotient descent of covariant representations and multiplier homomorphisms
 
@@ -47,8 +49,8 @@ input for exactness in the middle of the full crossed-product sequence.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 3.19.
-* Iain Raeburn, *On crossed products and Takai duality*, Proc. Edinburgh Math. Soc. 31 (1988),
+* Dana Williams, _Crossed Products of C_-Algebras*, Proposition 3.19.
+* Iain Raeburn, _On crossed products and Takai duality_, Proc. Edinburgh Math. Soc. 31 (1988),
   321–330.
 -/
 
@@ -72,8 +74,9 @@ variable {G A B H : Type*} [Group G] [TopologicalSpace G]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {α : CStarAction G A} {β : CStarAction G B} (P : CovariantRepresentation α H)
 
-/-- Descend a covariant representation `P` along a surjective equivariant homomorphism `q` whose
-kernel is annihilated by `P.coefficient` to a covariant representation of `β` on `H`. -/
+/-- Descend a covariant representation {lean}`P` along a surjective equivariant homomorphism
+{lean}`q` whose kernel is annihilated by {lean}`P.coefficient` to a covariant representation of
+{lean}`β` on {lean}`H`. -/
 def descend (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → P.coefficient a = 0) : CovariantRepresentation β H where
   coefficient := q.toNonUnitalStarAlgHom.liftOfSurjective hq P.coefficient hker
@@ -92,14 +95,15 @@ theorem descend_coefficient (q : Hom α β) (hq : Function.Surjective q)
       q.toNonUnitalStarAlgHom.liftOfSurjective hq P.coefficient hker :=
   (rfl)
 
-/-- The descended coefficient representation sends `q a` to `P.coefficient a`. -/
+/-- The descended coefficient representation sends {lean}`q a` to {lean}`P.coefficient a`. -/
 @[simp]
 theorem descend_coefficient_apply (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → P.coefficient a = 0) (a : A) :
     (P.descend q hq hker).coefficient (q a) = P.coefficient a :=
   q.toNonUnitalStarAlgHom.liftOfSurjective_apply hq P.coefficient hker a
 
-/-- Composing the descended coefficient representation with `q` recovers `P.coefficient`. -/
+/-- Composing the descended coefficient representation with {lean}`q` recovers
+{lean}`P.coefficient`. -/
 @[simp]
 theorem descend_coefficient_comp (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → P.coefficient a = 0) :
@@ -113,7 +117,7 @@ theorem descend_group (q : Hom α β) (hq : Function.Surjective q)
     (P.descend q hq hker).group = P.group :=
   (rfl)
 
-/-- Pulling back `P.descend q hq hker` along `q` recovers `P`. -/
+/-- Pulling back {lean}`P.descend q hq hker` along {lean}`q` recovers {lean}`P`. -/
 @[simp]
 theorem comap_descend (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → P.coefficient a = 0) :
@@ -121,7 +125,7 @@ theorem comap_descend (q : Hom α β) (hq : Function.Surjective q)
   CovariantRepresentation.ext
     ((comap_coefficient _ q).trans (P.descend_coefficient_comp q hq hker)) (comap_group _ q)
 
-/-- Uniqueness of descent: `Q = P.descend q hq hker` if and only if `Q.comap q = P`. -/
+/-- Uniqueness of descent: {lean}`Q = P.descend q hq hker` if and only if {lean}`Q.comap q = P`. -/
 theorem eq_descend_iff (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → P.coefficient a = 0) {Q : CovariantRepresentation β H} :
     Q = P.descend q hq hker ↔ Q.comap q = P := by
@@ -137,8 +141,9 @@ theorem descend_comap {Q : CovariantRepresentation β H} (q : Hom α β) (hq : F
     (Q.comap q).descend q hq hker = Q :=
   (((Q.comap q).eq_descend_iff q hq hker).mpr rfl).symm
 
-/-- A covariant representation `P` of `α` is the pullback along a surjective `q : Hom α β` of some
-covariant representation of `β` precisely when `P.coefficient` vanishes on `ker q`. -/
+/-- A covariant representation {lean}`P` of {lean}`α` is the pullback along a surjective
+{lean}`q : Hom α β` of some covariant representation of {lean}`β` precisely when
+{lean}`P.coefficient` vanishes on $`\ker q`. -/
 theorem exists_comap_eq_iff (q : Hom α β) (hq : Function.Surjective q) :
     (∃ Q : CovariantRepresentation β H, Q.comap q = P) ↔
       ∀ a, q a = 0 → P.coefficient a = 0 :=
@@ -156,8 +161,9 @@ theorem isNondegenerate_descend_coefficient_iff (q : Hom α β) (hq : Function.S
     ← hq.iUnion_comp (fun b => Set.range ((P.descend q hq hker).coefficient b)),
     descend_coefficient_apply]
 
-/-- Descend a covariant representation `P` vanishing on a closed `α`-invariant two-sided ideal `I`
-to a covariant representation of the concrete quotient action `α.quotient I hI`. -/
+/-- Descend a covariant representation {lean}`P` vanishing on a closed {lean}`α`-invariant two-sided
+ideal {lean}`I` to a covariant representation of the concrete quotient action
+{lean}`α.quotient I hI`. -/
 def quotientLift (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
     (hP : ∀ a ∈ I, P.coefficient a = 0) :
@@ -212,8 +218,8 @@ theorem comap_quotientLift_quotientMkHom (I : TwoSidedIdeal A) [IsClosed (I : Se
     (P.quotientLift I hI hP).comap (α.quotientMkHom I hI) = P :=
   P.comap_descend (α.quotientMkHom I hI) (α.quotientMkHom_surjective I hI) _
 
-/-- `Q = P.quotientLift I hI hP` if and only if pulling `Q` back along `α.quotientMkHom I hI`
-recovers `P`. -/
+/-- {lean}`Q = P.quotientLift I hI hP` if and only if pulling {lean}`Q` back along
+{lean}`α.quotientMkHom I hI` recovers {lean}`P`. -/
 theorem eq_quotientLift_iff (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
     (hP : ∀ a ∈ I, P.coefficient a = 0) {Q : CovariantRepresentation (α.quotient I hI) H} :
@@ -228,7 +234,8 @@ theorem quotientLift_comap_quotientMkHom (I : TwoSidedIdeal A) [IsClosed (I : Se
     (Q.comap (α.quotientMkHom I hI)).quotientLift I hI hQ = Q :=
   (((Q.comap (α.quotientMkHom I hI)).eq_quotientLift_iff I hI hQ).mpr rfl).symm
 
-/-- `P` factors through `α.quotient I hI` precisely when `P.coefficient` vanishes on `I`. -/
+/-- {lean}`P` factors through {lean}`α.quotient I hI` precisely when {lean}`P.coefficient` vanishes
+on {lean}`I`. -/
 theorem exists_comap_quotientMkHom_eq_iff (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A)) :
     (∃ Q : CovariantRepresentation (α.quotient I hI) H, Q.comap (α.quotientMkHom I hI) = P) ↔
@@ -256,7 +263,8 @@ variable {G A B H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (P : CovariantRepresentation α H) (q : Hom α β) (hq : Function.Surjective q)
   (hker : ∀ a, q a = 0 → P.coefficient a = 0) (μ : Measure G)
 
-/-- Integrating `P.descend q hq hker` against `q.convolutionMap μ f` agrees with integrating `P`. -/
+/-- Integrating {lean}`P.descend q hq hker` against {lean}`q.convolutionMap μ f` agrees with
+integrating {lean}`P`. -/
 @[simp]
 theorem integratedOperator_descend_convolutionMap
     [OpensMeasurableSpace G] [IsFiniteMeasureOnCompacts μ] (f : ConvolutionAlgebra α μ) :
@@ -264,8 +272,8 @@ theorem integratedOperator_descend_convolutionMap
       P.integratedOperator μ f.ofConv := by
   rw [← (P.descend q hq hker).integratedOperator_comap q μ f, P.comap_descend q hq hker]
 
-/-- Integrating `P.descend q hq hker` on the twisted L¹ completion agrees with integrating `P`
-along `q.convolutionMapL1 μ`. -/
+/-- Integrating {lean}`P.descend q hq hker` on the twisted L¹ completion agrees with integrating
+{lean}`P` along {lean}`q.convolutionMapL1 μ`. -/
 @[simp]
 theorem integratedOperatorL1_descend_convolutionMapL1
     [BorelSpace G] [MeasurableMul G] [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
@@ -274,8 +282,8 @@ theorem integratedOperatorL1_descend_convolutionMapL1
       P.integratedOperatorL1 μ x := by
   rw [← (P.descend q hq hker).integratedOperatorL1_comap q μ x, P.comap_descend q hq hker]
 
-/-- Under a left Haar measure, `(P.descend q hq hker).integratedStarAlgHom μ` factors
-`P.integratedStarAlgHom μ` through `q.convolutionMap μ`. -/
+/-- Under a left Haar measure, {lean}`(P.descend q hq hker).integratedStarAlgHom μ` factors
+{lean}`P.integratedStarAlgHom μ` through {lean}`q.convolutionMap μ`. -/
 @[simp]
 theorem integratedStarAlgHom_descend_comp_convolutionMap [BorelSpace G] [μ.IsHaarMeasure] :
     ((P.descend q hq hker).integratedStarAlgHom μ).comp (q.convolutionMap μ) =
@@ -332,8 +340,8 @@ variable {G A B C D : Type*} [Group G] [TopologicalSpace G]
   [NonUnitalCStarAlgebra C] [NonUnitalCStarAlgebra D]
   {α : CStarAction G A} {β : CStarAction G B} (M : CovariantMultiplierHom α C)
 
-/-- Descend a multiplier-valued covariant homomorphism `M` along a surjective equivariant
-homomorphism `q` whose kernel is annihilated by `M.coefficient`. -/
+/-- Descend a multiplier-valued covariant homomorphism {lean}`M` along a surjective equivariant
+homomorphism {lean}`q` whose kernel is annihilated by {lean}`M.coefficient`. -/
 def descend (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → M.coefficient a = 0) : CovariantMultiplierHom β C where
   coefficient := q.toNonUnitalStarAlgHom.liftOfSurjective hq M.coefficient hker
@@ -351,14 +359,15 @@ theorem descend_coefficient (q : Hom α β) (hq : Function.Surjective q)
       q.toNonUnitalStarAlgHom.liftOfSurjective hq M.coefficient hker :=
   (rfl)
 
-/-- The descended coefficient map sends `q a` to `M.coefficient a`. -/
+/-- The descended coefficient map sends {lean}`q a` to {lean}`M.coefficient a`. -/
 @[simp]
 theorem descend_coefficient_apply (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → M.coefficient a = 0) (a : A) :
     (M.descend q hq hker).coefficient (q a) = M.coefficient a :=
   q.toNonUnitalStarAlgHom.liftOfSurjective_apply hq M.coefficient hker a
 
-/-- Composing `(M.descend q hq hker).coefficient` with `q` recovers `M.coefficient`. -/
+/-- Composing {lean}`(M.descend q hq hker).coefficient` with {lean}`q` recovers
+{lean}`M.coefficient`. -/
 @[simp]
 theorem descend_coefficient_comp (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → M.coefficient a = 0) :
@@ -372,14 +381,14 @@ theorem descend_group (q : Hom α β) (hq : Function.Surjective q)
     (M.descend q hq hker).group = M.group :=
   (rfl)
 
-/-- Pulling back `M.descend q hq hker` along `q` recovers `M`. -/
+/-- Pulling back {lean}`M.descend q hq hker` along {lean}`q` recovers {lean}`M`. -/
 @[simp]
 theorem comap_descend (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → M.coefficient a = 0) :
     (M.descend q hq hker).comap q = M :=
   ext ((comap_coefficient _ q).trans (M.descend_coefficient_comp q hq hker)) (comap_group _ q)
 
-/-- Uniqueness of descent: `N = M.descend q hq hker` if and only if `N.comap q = M`. -/
+/-- Uniqueness of descent: {lean}`N = M.descend q hq hker` if and only if {lean}`N.comap q = M`. -/
 theorem eq_descend_iff (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → M.coefficient a = 0) {N : CovariantMultiplierHom β C} :
     N = M.descend q hq hker ↔ N.comap q = M := by
@@ -394,8 +403,8 @@ theorem descend_comap {N : CovariantMultiplierHom β C} (q : Hom α β) (hq : Fu
     (N.comap q).descend q hq hker = N :=
   (((N.comap q).eq_descend_iff q hq hker).mpr rfl).symm
 
-/-- A covariant multiplier homomorphism `M` of `α` factors through a surjective `q : Hom α β`
-precisely when `M.coefficient` vanishes on `ker q`. -/
+/-- A covariant multiplier homomorphism {lean}`M` of {lean}`α` factors through a surjective
+{lean}`q : Hom α β` precisely when {lean}`M.coefficient` vanishes on $`\ker q`. -/
 theorem exists_comap_eq_iff (q : Hom α β) (hq : Function.Surjective q) :
     (∃ N : CovariantMultiplierHom β C, N.comap q = M) ↔
       ∀ a, q a = 0 → M.coefficient a = 0 :=
@@ -414,7 +423,7 @@ theorem isMultiplierNondegenerate_descend_coefficient_iff (q : Hom α β) (hq : 
   simp_rw [descend_coefficient_apply]
   exact NonUnitalStarAlgHom.isMultiplierNondegenerate_iff_dense.symm
 
-/-- Pushing forward along a nondegenerate multiplier homomorphism commutes with `descend`. -/
+/-- Pushing forward along a nondegenerate multiplier homomorphism commutes with {name}`descend`. -/
 theorem map_descend (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → M.coefficient a = 0)
     {ψ : C →⋆ₙₐ[ℂ] 𝓜(ℂ, D)} (hψ : ψ.IsMultiplierNondegenerate) :
@@ -422,7 +431,8 @@ theorem map_descend (q : Hom α β) (hq : Function.Surjective q)
       (M.map hψ).descend q hq (fun a ha => by simp [hker a ha]) :=
   ((M.map hψ).eq_descend_iff q hq _).mpr <| by rw [← map_comap, M.comap_descend]
 
-/-- Extending to a Hilbert space via a nondegenerate representation commutes with `descend`. -/
+/-- Extending to a Hilbert space via a nondegenerate representation commutes with {name}`descend`.
+-/
 @[simp]
 theorem toCovariantRepresentation_descend (q : Hom α β) (hq : Function.Surjective q)
     (hker : ∀ a, q a = 0 → M.coefficient a = 0) {H : Type*} [NormedAddCommGroup H]
@@ -433,8 +443,8 @@ theorem toCovariantRepresentation_descend (q : Hom α β) (hq : Function.Surject
   ((M.toCovariantRepresentation hρ).eq_descend_iff q hq _).mpr <| by
     rw [← toCovariantRepresentation_comap, M.comap_descend]
 
-/-- Descend a covariant multiplier homomorphism `M` vanishing on a closed `α`-invariant two-sided
-ideal `I` to the concrete quotient action `α.quotient I hI`. -/
+/-- Descend a covariant multiplier homomorphism {lean}`M` vanishing on a closed {lean}`α`-invariant
+two-sided ideal {lean}`I` to the concrete quotient action {lean}`α.quotient I hI`. -/
 def quotientLift (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
     (hM : ∀ a ∈ I, M.coefficient a = 0) :
@@ -489,8 +499,8 @@ theorem comap_quotientLift_quotientMkHom (I : TwoSidedIdeal A) [IsClosed (I : Se
     (M.quotientLift I hI hM).comap (α.quotientMkHom I hI) = M :=
   M.comap_descend (α.quotientMkHom I hI) (α.quotientMkHom_surjective I hI) _
 
-/-- `N = M.quotientLift I hI hM` if and only if pulling `N` back along `α.quotientMkHom I hI`
-recovers `M`. -/
+/-- {lean}`N = M.quotientLift I hI hM` if and only if pulling {lean}`N` back along
+{lean}`α.quotientMkHom I hI` recovers {lean}`M`. -/
 theorem eq_quotientLift_iff (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
     (hM : ∀ a ∈ I, M.coefficient a = 0) {N : CovariantMultiplierHom (α.quotient I hI) C} :
@@ -505,7 +515,8 @@ theorem quotientLift_comap_quotientMkHom (I : TwoSidedIdeal A) [IsClosed (I : Se
     (N.comap (α.quotientMkHom I hI)).quotientLift I hI hN = N :=
   (((N.comap (α.quotientMkHom I hI)).eq_quotientLift_iff I hI hN).mpr rfl).symm
 
-/-- `M` factors through `α.quotient I hI` precisely when `M.coefficient` vanishes on `I`. -/
+/-- {lean}`M` factors through {lean}`α.quotient I hI` precisely when {lean}`M.coefficient` vanishes
+on {lean}`I`. -/
 theorem exists_comap_quotientMkHom_eq_iff (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A)) :
     (∃ N : CovariantMultiplierHom (α.quotient I hI) C, N.comap (α.quotientMkHom I hI) = M) ↔
@@ -522,7 +533,8 @@ theorem isMultiplierNondegenerate_quotientLift_coefficient_iff (I : TwoSidedIdea
   M.isMultiplierNondegenerate_descend_coefficient_iff (α.quotientMkHom I hI)
     (α.quotientMkHom_surjective I hI) _
 
-/-- Pushing forward along a nondegenerate multiplier homomorphism commutes with `quotientLift`. -/
+/-- Pushing forward along a nondegenerate multiplier homomorphism commutes with
+{name}`quotientLift`. -/
 theorem map_quotientLift (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
     (hM : ∀ a ∈ I, M.coefficient a = 0)
@@ -531,7 +543,8 @@ theorem map_quotientLift (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
       (M.map hψ).quotientLift I hI (fun a ha => by simp [hM a ha]) :=
   M.map_descend (α.quotientMkHom I hI) (α.quotientMkHom_surjective I hI) _ hψ
 
-/-- Extending to a Hilbert space via a nondegenerate representation commutes with `quotientLift`. -/
+/-- Extending to a Hilbert space via a nondegenerate representation commutes with
+{name}`quotientLift`. -/
 @[simp]
 theorem toCovariantRepresentation_quotientLift (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
@@ -553,8 +566,8 @@ variable {G A B C : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : CovariantMultiplierHom α C) (q : Hom α β) (hq : Function.Surjective q)
   (hker : ∀ a, q a = 0 → M.coefficient a = 0) (μ : Measure G)
 
-/-- Strict Bochner integration of `M.descend q hq hker` on `q.convolutionMap μ f` agrees with
-integrating `M` on `f`. -/
+/-- Strict Bochner integration of {lean}`M.descend q hq hker` on {lean}`q.convolutionMap μ f` agrees
+with integrating {lean}`M` on {lean}`f`. -/
 @[simp]
 theorem integratedMultiplier_descend_convolutionMap
     [OpensMeasurableSpace G] [IsFiniteMeasureOnCompacts μ] (f : ConvolutionAlgebra α μ) :
@@ -562,8 +575,8 @@ theorem integratedMultiplier_descend_convolutionMap
       M.integratedMultiplier μ f.ofConv := by
   rw [← (M.descend q hq hker).integratedMultiplier_comap μ q f, M.comap_descend q hq hker]
 
-/-- Under a left Haar measure, `(M.descend q hq hker).integratedStarAlgHom μ` factors
-`M.integratedStarAlgHom μ` through `q.convolutionMap μ`. -/
+/-- Under a left Haar measure, {lean}`(M.descend q hq hker).integratedStarAlgHom μ` factors
+{lean}`M.integratedStarAlgHom μ` through {lean}`q.convolutionMap μ`. -/
 @[simp]
 theorem integratedStarAlgHom_descend_comp_convolutionMap [BorelSpace G] [μ.IsHaarMeasure] :
     ((M.descend q hq hker).integratedStarAlgHom μ).comp (q.convolutionMap μ) =

@@ -14,42 +14,51 @@ public import Mathlib.Topology.ContinuousMap.Polynomial
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar spaces
 
-A subspace `V` of `C(K, ℝ)` is a **Haar space of dimension `N`** (`TauCeti.IsHaarSpace V N`) if
-data at any `N` distinct points of `K` are interpolated by exactly one element of `V`: evaluation
-at any `N` distinct points, the collocation map `TauCeti.collocationMap V x`, is a bijection
-from `V` onto `ℝᴺ` (`TauCeti.isHaarSpace_iff_bijective`). When `K` has `N` distinct points, `V`
-then is finite-dimensional of dimension `N` (`TauCeti.IsHaarSpace.finiteDimensional`,
-`TauCeti.IsHaarSpace.finrank_eq`); when `K` has fewer than `N` points, every `V` is a Haar space
-of dimension `N`, vacuously.
+A subspace $`V` of $`C(K, \mathbb{R})` is a *Haar space of dimension $`N`*
+({forward}`TauCeti.IsHaarSpace` with $`V` and $`N`) if data at any $`N` distinct points of $`K` are
+interpolated by exactly one element of $`V`: evaluation at any $`N` distinct points, the collocation
+map {forward}`TauCeti.collocationMap` of $`V` at $`x`, is a bijection from $`V` onto $`\mathbb{R}^N`
+({forward}`TauCeti.isHaarSpace_iff_bijective`). When $`K` has $`N` distinct points, $`V` then is
+finite-dimensional of dimension $`N` ({forward}`TauCeti.IsHaarSpace.finiteDimensional`,
+{forward}`TauCeti.IsHaarSpace.finrank_eq`); when $`K` has fewer than $`N` points, every $`V` is a
+Haar space of dimension $`N`, vacuously.
 
 ## Main results
 
-* `TauCeti.isHaarSpace_iff_forall_eq_zero`, the **zero count**: if `V` has dimension at least `N`
-  (for instance exactly `N`), it is a Haar space of dimension `N` iff no nonzero element of `V`
-  vanishes at `N` distinct points.
-* `TauCeti.isHaarSpace_iff_det_ne_zero`, the **collocation determinant**: for any basis
-  `b₁, …, b_N` of `V`, `V` is a Haar space iff `det (b_j (x_i)) ≠ 0` at all `N` distinct points.
-* `TauCeti.IsHaarSpace.eq_zero_of_card_le`, `TauCeti.IsHaarSpace.exists_mem_forall_eq`: an element
-  of a Haar space of dimension `N` vanishing on at least `N` points is zero, and on a space with
-  `N` distinct points data on at most `N` points are interpolated.
-* `TauCeti.isHaarSpace_polyRestrict`: on a set `s ⊆ ℝ` with at least `N` points (or infinite),
-  the restrictions to `s` of the polynomials of degree less than `N` (`TauCeti.polyRestrict s N`)
-  form a Haar space of dimension `N`. They interpolate uniquely on every `s`
-  (`TauCeti.isHaarSpace_polyRestrict_self`).
+* {forward}`TauCeti.isHaarSpace_iff_forall_eq_zero`, the *zero count*: if $`V` has dimension at
+  least $`N` (for instance exactly $`N`), it is a Haar space of dimension $`N` iff no nonzero
+  element of $`V` vanishes at $`N` distinct points.
+* {forward}`TauCeti.isHaarSpace_iff_det_ne_zero`, the *collocation determinant*: for any basis
+  $`b_1, \ldots, b_N` of $`V`, $`V` is a Haar space iff $`\det (b_j (x_i)) \ne 0` at all $`N`
+  distinct points.
+* {forward}`TauCeti.IsHaarSpace.eq_zero_of_card_le`,
+  {forward}`TauCeti.IsHaarSpace.exists_mem_forall_eq`: an element of a Haar space of dimension $`N`
+  vanishing on at least $`N` points is zero, and on a space with $`N` distinct points data on at
+  most $`N` points are interpolated.
+* {forward}`TauCeti.isHaarSpace_polyRestrict`: on a set $`s \subseteq \mathbb{R}` with at least $`N`
+  points (or infinite), the restrictions to $`s` of the polynomials of degree less than $`N`
+  ({forward_lean}`TauCeti.polyRestrict s N`) form a Haar space of dimension $`N`. They interpolate
+  uniquely on every $`s` ({forward}`TauCeti.isHaarSpace_polyRestrict_self`).
 
 ## References
 
-* H. Wendland, *Scattered Data Approximation*, Cambridge University Press, 2005,
+* H. Wendland, _Scattered Data Approximation_, Cambridge University Press, 2005,
   Definition 2.1 and Theorem 2.2, p. 18.
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 3,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 3,
   §§3–4, pp. 68–72.
 * The definition and the zero count are adapted from the lean-NASC project
-  (`https://github.com/bjbraams/lean-NASC`, file `NASC/Approximation/Polynomial.lean`,
-  `IsHaarSpace`, `isHaarSpace_iff_forall_eq_zero`).
+  ([https://github.com/bjbraams/lean-NASC][leanNASC], file NASC/Approximation/Polynomial.lean,
+  {forward (full := TauCeti.IsHaarSpace)}`IsHaarSpace`,
+  {forward (full := TauCeti.isHaarSpace_iff_forall_eq_zero)}`isHaarSpace_iff_forall_eq_zero`).
+
+[leanNASC]: https://github.com/bjbraams/lean-NASC
 -/
 
 public section
@@ -64,9 +73,9 @@ section HaarSpace
 
 variable {K : Type*} [TopologicalSpace K]
 
-/-- A subspace `V` of `C(K, ℝ)` is a **Haar space of dimension `N`** if data at any `N` distinct
-points of `K` are interpolated by exactly one element of `V`. On a `K` with fewer than `N` points
-this holds vacuously. -/
+/-- A subspace {lean}`V` of $`C(K, \mathbb{R})` is a *Haar space of dimension {lean}`N`* if data at
+any {lean}`N` distinct points of {lean}`K` are interpolated by exactly one element of {lean}`V`. On
+a {lean}`K` with fewer than {lean}`N` points this holds vacuously. -/
 def IsHaarSpace (V : Submodule ℝ C(K, ℝ)) (N : ℕ) : Prop :=
   ∀ (x : Fin N → K) (y : Fin N → ℝ), Function.Injective x →
     ∃! v : V, ∀ i, (v : C(K, ℝ)) (x i) = y i
@@ -77,21 +86,21 @@ theorem isHaarSpace_iff (V : Submodule ℝ C(K, ℝ)) (N : ℕ) :
       ∃! v : V, ∀ i, (v : C(K, ℝ)) (x i) = y i :=
   Iff.rfl
 
-/-- Evaluation of the elements of a subspace `V` of `C(K, ℝ)` at the points `x i`, as a linear
-map `V → (ι → ℝ)`. -/
+/-- Evaluation of the elements of a subspace {lean}`V` of $`C(K, \mathbb{R})` at the points $`x(i)`,
+as a linear map $`V \to (\iota \to \mathbb{R})`. -/
 def collocationMap (V : Submodule ℝ C(K, ℝ)) {ι : Type*} (x : ι → K) : V →ₗ[ℝ] ι → ℝ where
   toFun v i := (v : C(K, ℝ)) (x i)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The collocation map evaluates at the points `x i`. -/
+/-- The collocation map evaluates at the points {lean}`x i`. -/
 @[simp]
 theorem collocationMap_apply (V : Submodule ℝ C(K, ℝ)) {ι : Type*} (x : ι → K) (v : V)
     (i : ι) : collocationMap V x v i = (v : C(K, ℝ)) (x i) :=
   (rfl)
 
-/-- A subspace is a Haar space of dimension `N` iff evaluation at any `N` distinct points is a
-bijection onto `ℝᴺ`. -/
+/-- A subspace is a Haar space of dimension {lean}`N` iff evaluation at any {lean}`N` distinct
+points is a bijection onto $`\mathbb{R}^N`. -/
 theorem isHaarSpace_iff_bijective {V : Submodule ℝ C(K, ℝ)} {N : ℕ} :
     IsHaarSpace V N ↔
       ∀ x : Fin N → K, Function.Injective x → Function.Bijective (collocationMap V x) := by
@@ -99,14 +108,15 @@ theorem isHaarSpace_iff_bijective {V : Submodule ℝ C(K, ℝ)} {N : ℕ} :
   simp only [Function.bijective_iff_existsUnique, funext_iff, collocationMap_apply]
   exact ⟨fun h hx y ↦ h y hx, fun h y hx ↦ h hx y⟩
 
-/-- A Haar space of dimension `N` on a space with `N` distinct points has dimension `N`. -/
+/-- A Haar space of dimension {lean}`N` on a space with {lean}`N` distinct points has dimension
+{lean}`N`. -/
 theorem IsHaarSpace.finrank_eq {V : Submodule ℝ C(K, ℝ)} {N : ℕ} (h : IsHaarSpace V N)
     {x : Fin N → K} (hx : Function.Injective x) : finrank ℝ V = N := by
   simpa using (LinearEquiv.ofBijective _ (isHaarSpace_iff_bijective.1 h x hx)).finrank_eq
 
-/-- **The zero count.** A subspace `V` of `C(K, ℝ)` of dimension at least `N` (for instance
-exactly `N`) is a Haar space of dimension `N` iff no nonzero element of `V` vanishes at `N`
-distinct points. -/
+/-- *The zero count.* A subspace {lean}`V` of $`C(K, \mathbb{R})` of dimension at least {lean}`N`
+(for instance exactly {lean}`N`) is a Haar space of dimension {lean}`N` iff no nonzero element of
+{lean}`V` vanishes at {lean}`N` distinct points. -/
 theorem isHaarSpace_iff_forall_eq_zero (V : Submodule ℝ C(K, ℝ)) {N : ℕ}
     (hdim : N ≤ finrank ℝ V) :
     IsHaarSpace V N ↔
@@ -125,7 +135,9 @@ theorem isHaarSpace_iff_forall_eq_zero (V : Submodule ℝ C(K, ℝ)) {N : ℕ}
     collocationMap_apply, Pi.zero_apply]
   exact ⟨fun h v x hx hv ↦ h x hx v hv, fun h x hx v hv ↦ h v x hx hv⟩
 
-/-- In a basis `b` of `V`, evaluation at the points `x i` is the matrix `(b j (x i))`. -/
+/-- In a basis {lean}`b` of {lean}`V`, evaluation at the points $`x(i)` is the matrix
+$`(b(j)(x(i)))`.
+-/
 private theorem collocationMap_comp_symm_equivFun {V : Submodule ℝ C(K, ℝ)} {N : ℕ}
     (b : Basis (Fin N) ℝ V) (x : Fin N → K) :
     collocationMap V x ∘ₗ b.equivFun.symm.toLinearMap =
@@ -133,8 +145,9 @@ private theorem collocationMap_comp_symm_equivFun {V : Submodule ℝ C(K, ℝ)} 
   ext c i
   simp [Matrix.mulVec, dotProduct, Pi.single_apply]
 
-/-- **The collocation determinant.** For any basis `b₁, …, b_N` of a subspace `V` of `C(K, ℝ)`,
-`V` is a Haar space of dimension `N` iff `det (b_j (x_i)) ≠ 0` at all `N` distinct points. -/
+/-- *The collocation determinant.* For any basis $`b_1, \ldots, b_N` of a subspace {lean}`V` of
+$`C(K, \mathbb{R})`, {lean}`V` is a Haar space of dimension {lean}`N` iff $`\det (b_j (x_i)) \ne 0`
+at all {lean}`N` distinct points. -/
 theorem isHaarSpace_iff_det_ne_zero (V : Submodule ℝ C(K, ℝ)) {N : ℕ}
     (b : Basis (Fin N) ℝ V) :
     IsHaarSpace V N ↔
@@ -153,8 +166,8 @@ theorem isHaarSpace_iff_det_ne_zero (V : Submodule ℝ C(K, ℝ)) {N : ℕ}
         (collocationMap_comp_symm_equivFun b x)).to_iff
   rw [e, hM, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
 
-/-- An element of a Haar space of dimension `N` that vanishes on a finite set of at least `N`
-points is zero. -/
+/-- An element of a Haar space of dimension {lean}`N` that vanishes on a finite set of at least
+{lean}`N` points is zero. -/
 theorem IsHaarSpace.eq_zero_of_card_le {V : Submodule ℝ C(K, ℝ)} {N : ℕ} (h : IsHaarSpace V N)
     {s : Finset K} (hs : N ≤ s.card) {v : C(K, ℝ)} (hv : v ∈ V) (h0 : ∀ x ∈ s, v x = 0) :
     v = 0 := by
@@ -166,8 +179,8 @@ theorem IsHaarSpace.eq_zero_of_card_le {V : Submodule ℝ C(K, ℝ)} {N : ℕ} (
   exact congrArg Subtype.val ((h x 0 hx).unique (y₁ := ⟨v, hv⟩) (y₂ := 0)
     (fun i ↦ h0 _ (hpt i)) fun _ ↦ rfl)
 
-/-- On a space with `N` distinct points, a Haar space of dimension `N` interpolates arbitrary data
-on any finite set of at most `N` points. -/
+/-- On a space with {lean}`N` distinct points, a Haar space of dimension {lean}`N` interpolates
+arbitrary data on any finite set of at most {lean}`N` points. -/
 theorem IsHaarSpace.exists_mem_forall_eq {V : Submodule ℝ C(K, ℝ)} {N : ℕ} (h : IsHaarSpace V N)
     {x : Fin N → K} (hx : Function.Injective x) {s : Finset K} (hs : s.card ≤ N) (y : K → ℝ) :
     ∃ v ∈ V, ∀ z ∈ s, v z = y z := by
@@ -182,7 +195,8 @@ theorem IsHaarSpace.exists_mem_forall_eq {V : Submodule ℝ C(K, ℝ)} {N : ℕ}
   refine ⟨v, hv, fun z hz ↦ ?_⟩
   simpa using hvy (e ⟨z, hst hz⟩)
 
-/-- A Haar space of dimension `N` on a space with `N` distinct points is finite-dimensional. -/
+/-- A Haar space of dimension {lean}`N` on a space with {lean}`N` distinct points is
+finite-dimensional. -/
 theorem IsHaarSpace.finiteDimensional {V : Submodule ℝ C(K, ℝ)} {N : ℕ} (h : IsHaarSpace V N)
     {x : Fin N → K} (hx : Function.Injective x) : FiniteDimensional ℝ V :=
   Module.Finite.equiv (LinearEquiv.ofBijective _ (isHaarSpace_iff_bijective.1 h x hx)).symm
@@ -191,25 +205,25 @@ end HaarSpace
 
 /-! ### Polynomial Haar spaces -/
 
-/-- The polynomials of degree less than `N`, restricted to a set `s ⊆ ℝ`, as a subspace of
-`C(s, ℝ)`. -/
+/-- The polynomials of degree less than {lean}`N`, restricted to a set $`s \subseteq \mathbb{R}`, as
+a subspace of $`C(s, \mathbb{R})`. -/
 def polyRestrict (s : Set ℝ) (N : ℕ) : Submodule ℝ C(s, ℝ) :=
   (degreeLT ℝ N).map (toContinuousMapOnAlgHom s).toLinearMap
 
-/-- The defining formula of `TauCeti.polyRestrict`. -/
+/-- The defining formula of {name}`TauCeti.polyRestrict`. -/
 theorem polyRestrict_def (s : Set ℝ) (N : ℕ) :
     polyRestrict s N = (degreeLT ℝ N).map (toContinuousMapOnAlgHom s).toLinearMap :=
   (rfl)
 
-/-- The elements of `TauCeti.polyRestrict s N` are the restrictions to `s` of the polynomials of
-degree less than `N`. -/
+/-- The elements of {lean}`TauCeti.polyRestrict s N` are the restrictions to {lean}`s` of the
+polynomials of degree less than {lean}`N`. -/
 @[simp]
 theorem mem_polyRestrict {s : Set ℝ} {N : ℕ} {f : C(s, ℝ)} :
     f ∈ polyRestrict s N ↔ ∃ p ∈ degreeLT ℝ N, p.toContinuousMapOn s = f :=
   Submodule.mem_map
 
-/-- On every set `s ⊆ ℝ`, data at any `N` distinct points of `s` are interpolated by exactly one
-restriction of a polynomial of degree less than `N`. -/
+/-- On every set $`s \subseteq \mathbb{R}`, data at any {lean}`N` distinct points of {lean}`s` are
+interpolated by exactly one restriction of a polynomial of degree less than {lean}`N`. -/
 theorem isHaarSpace_polyRestrict_self (s : Set ℝ) (N : ℕ) :
     IsHaarSpace (polyRestrict s N) N := by
   intro x y hx
@@ -226,8 +240,9 @@ theorem isHaarSpace_polyRestrict_self (s : Set ℝ) (N : ℕ) :
       ((Lagrange.eq_interpolate_iff y hinj).1
         ⟨by simpa using mem_degreeLT.1 hq, fun i _ ↦ by simpa using hwy i⟩))
 
-/-- On a set `s ⊆ ℝ` with at least `N` points (or infinite), the restrictions to `s` of the
-polynomials of degree less than `N` form a Haar space of dimension `N`. -/
+/-- On a set $`s \subseteq \mathbb{R}` with at least {lean}`N` points (or infinite), the
+restrictions to {lean}`s` of the polynomials of degree less than {lean}`N` form a Haar space of
+dimension {lean}`N`. -/
 theorem isHaarSpace_polyRestrict {s : Set ℝ} {N : ℕ} (hs : N ≤ s.ncard ∨ s.Infinite) :
     finrank ℝ (polyRestrict s N) = N ∧ IsHaarSpace (polyRestrict s N) N := by
   obtain ⟨x⟩ : Nonempty (Fin N ↪ s) := by

@@ -11,43 +11,48 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Analytic.ChangeOrigin
 import Mathlib.Analysis.Analytic.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pringsheim's theorem
 
-Let `f(z) = ∑ aₙ zⁿ` be a power series with nonnegative real coefficients and radius of
-convergence `R` with `0 < R < ∞`. Then `z = R` is a singular point of `f`: no function analytic
-at `R` agrees with `f` on the disc of convergence, or even on the part of a neighbourhood of `R`
-inside that disc.
+Let $`f(z) = \sum a_n z^n` be a power series with nonnegative real coefficients and radius of
+convergence $`R` with $`0 < R < \infty`. Then $`z = R` is a singular point of $`f`: no function
+analytic at $`R` agrees with $`f` on the disc of convergence, or even on the part of a neighbourhood
+of $`R` inside that disc.
 
-The proof is the classical one. For real `0 ≤ x < R` the expansion of `f` at `x` has the
-coefficients `bₖ = ∑ₙ (n choose k) aₙ x^(n-k)`. An analytic continuation `g` near `R`
-has at a point `x < R` close to `R` a power series of radius exceeding `R - x`; by uniqueness its
-coefficients are the `bₖ`, and since all terms are nonnegative the rearrangement
-`∑ₖ bₖ sᵏ = ∑ₙ aₙ (x + s)ⁿ` for some `s > R - x` contradicts the radius of convergence.
+The proof is the classical one. For real $`0 \le x < R` the expansion of $`f` at $`x` has the
+coefficients $`b_k = \sum_n \binom{n}{k} a_n x^{n-k}`. An analytic continuation $`g` near $`R` has
+at a point $`x < R` close to $`R` a power series of radius exceeding $`R - x`; by uniqueness its
+coefficients are the $`b_k`, and since all terms are nonnegative the rearrangement
+$`\sum_k b_k s^k = \sum_n a_n (x + s)^n` for some $`s > R - x` contradicts the radius of
+convergence.
 
 The explicit Taylor expansion at a real point is provided by
-`TauCeti.hasFPowerSeriesOnBall_ofScalars_tsum_choose` in
-`TauCeti.Analysis.Analytic.OfScalars`.
+{name}`TauCeti.hasFPowerSeriesOnBall_ofScalars_tsum_choose` in
+{module}`TauCeti.Analysis.Analytic.OfScalars`.
 
 ## Main results
 
-* `TauCeti.summable_mul_add_pow_of_hasFPowerSeriesOnBall`: if a function with a power series on
-  a ball of radius `ρ` about a real point `0 ≤ x < R` agrees with `f` near `x`, then `∑ aₙ (x + s)ⁿ`
-  converges for `0 ≤ s < ρ`.
-* `TauCeti.not_analyticAt_radius_of_eventuallyEq`, `TauCeti.not_analyticAt_radius`: Pringsheim's
-  theorem.
+* {forward}`TauCeti.summable_mul_add_pow_of_hasFPowerSeriesOnBall`: if a function with a power
+  series on a ball of radius $`\rho` about a real point $`0 \le x < R` agrees with $`f` near $`x`,
+  then $`\sum a_n (x + s)^n` converges for $`0 \le s < \rho`.
+* {forward}`TauCeti.not_analyticAt_radius_of_eventuallyEq`,
+  {forward}`TauCeti.not_analyticAt_radius`: Pringsheim's theorem.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Theorem IV.6, p. 240, and Note IV.13, pp. 240–242.
-* R. Pemantle, M. C. Wilson and S. Melczer, *Analytic Combinatorics in Several Variables*,
+* R. Pemantle, M. C. Wilson and S. Melczer, _Analytic Combinatorics in Several Variables_,
   2nd ed., Cambridge University Press, 2024, Proposition 6.38, pp. 156–157.
 
-Adapted from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), file
-`COMB/Asymptotics/Pringsheim.lean` (`hasFPowerSeriesOnBall_ofScalars_tsum_choose`,
-`not_exists_analyticAt_eventuallyEq_tsum`).
+Adapted from B. Braams, lean-COMB ({url}`https://github.com/bjbraams/lean-COMB`), file
+COMB/Asymptotics/Pringsheim.lean
+({name (full := TauCeti.hasFPowerSeriesOnBall_ofScalars_tsum_choose)}`hasFPowerSeriesOnBall_ofScalars_tsum_choose`,
+the source's lemma stating Pringsheim's theorem).
 -/
 
 public section
@@ -57,9 +62,11 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Let `aₙ ≥ 0` and let `0 ≤ x` be smaller than the radius of convergence of `f(z) = ∑ aₙ zⁿ`.
-If a function `g` that agrees with `f` near `x` has a power series at `x` on a ball of radius `ρ`,
-then `∑ aₙ (x + s)ⁿ` converges for every `0 ≤ s < ρ`. -/
+/-- Let $`a_n \ge 0` and let $`0 \le x` be smaller than the radius of convergence of
+$`f(z) = \sum a_n z^n`. If a function {lean}`g` that agrees with $`f` near {lean}`x` has a power
+series at {lean}`x` on a ball of radius {lean}`ρ`, then $`\sum a_n (x + s)^n` converges for every
+$`0 \le s < \rho`.
+-/
 theorem summable_mul_add_pow_of_hasFPowerSeriesOnBall {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) {x : ℝ}
     (hx : 0 ≤ x) (hxR : ENNReal.ofReal x < (ofScalars ℂ fun n ↦ (a n : ℂ)).radius) {g : ℂ → ℂ}
     {p : FormalMultilinearSeries ℂ ℂ ℂ} {ρ : ℝ≥0∞} (hg : HasFPowerSeriesOnBall g p x ρ)
@@ -91,7 +98,8 @@ theorem summable_mul_add_pow_of_hasFPowerSeriesOnBall {a : ℕ → ℝ} (ha : �
     exact this.prod_symm
   exact (summable_choose_mul_pow_mul_pow_iff a hx hs).1 hu
 
-/-- A small disc about the real point `R - d` lies in the disc `|z| < R` and close to `R`. -/
+/-- A small disc about the real point $`R - d` lies in the disc $`|z| < R` and close to {lean}`R`.
+-/
 private theorem ball_sub_subset_inter {R d δ : ℝ} (hdδ : d ≤ δ / 2) (hdR : d ≤ R) :
     Metric.ball (((R - d : ℝ) : ℂ)) (d / 2) ⊆ Metric.ball (R : ℂ) δ ∩ Metric.ball 0 R := by
   rcases le_or_gt d 0 with hd | hd
@@ -108,9 +116,10 @@ private theorem ball_sub_subset_inter {R d δ : ℝ} (hdδ : d ≤ δ / 2) (hdR 
       _ ≤ ‖z - ((R - d : ℝ) : ℂ)‖ + ‖((R - d : ℝ) : ℂ)‖ := norm_add_le _ _
       _ < R := by rw [Complex.norm_real, Real.norm_of_nonneg (by linarith)]; linarith
 
-/-- **Pringsheim's theorem**, local form. Let `aₙ ≥ 0` and let the power series
-`f(z) = ∑ aₙ zⁿ` have radius of convergence `R` with `0 < R < ∞`. Then no function analytic at
-`R` agrees with `f` on the intersection of a neighbourhood of `R` with the disc `|z| < R`. -/
+/-- *Pringsheim's theorem*, local form. Let $`a_n \ge 0` and let the power series
+$`f(z) = \sum a_n z^n` have radius of convergence {lean}`R` with $`0 < R < \infty`. Then no function
+analytic at {lean}`R` agrees with $`f` on the intersection of a neighbourhood of {lean}`R` with the
+disc $`|z| < R`. -/
 theorem not_analyticAt_radius_of_eventuallyEq {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) {R : ℝ}
     (hR : 0 < R) (hrad : (ofScalars ℂ fun n ↦ (a n : ℂ)).radius = ENNReal.ofReal R) :
     ¬ ∃ g : ℂ → ℂ, AnalyticAt ℂ g R ∧
@@ -149,10 +158,10 @@ theorem not_analyticAt_radius_of_eventuallyEq {a : ℕ → ℝ} (ha : ∀ n, 0 �
   rw [hrad, ENNReal.ofReal_le_ofReal_iff hR.le] at hle
   linarith
 
-/-- **Pringsheim's theorem** (Flajolet–Sedgewick, Theorem IV.6): a power series `∑ aₙ zⁿ` with
-nonnegative coefficients and radius of convergence `R`, `0 < R < ∞`, has no analytic continuation
-to a neighbourhood of `R`: no function analytic at `R` is the sum of the series on the disc
-`|z| < R`. -/
+/-- *Pringsheim's theorem* (Flajolet–Sedgewick, Theorem IV.6): a power series $`\sum a_n z^n` with
+nonnegative coefficients and radius of convergence {lean}`R`, $`0 < R < \infty`, has no analytic
+continuation to a neighbourhood of {lean}`R`: no function analytic at {lean}`R` is the sum of the
+series on the disc $`|z| < R`. -/
 theorem not_analyticAt_radius {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) {R : ℝ} (hR : 0 < R)
     (hrad : (ofScalars ℂ fun n ↦ (a n : ℂ)).radius = ENNReal.ofReal R) :
     ¬ ∃ g : ℂ → ℂ, AnalyticAt ℂ g R ∧

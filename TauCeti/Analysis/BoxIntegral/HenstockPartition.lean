@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.BoxIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing Henstock and McShane integrals along a finite box partition
 
 A gauge can prevent tags from crossing the faces of a fixed finite partition. Refinement then
 preserves the Henstock condition, allowing genuinely conditional integrals on the pieces to glue.
-`TauCeti.BoxIntegral.exists_gauge_norm_sum_le_of_tsum_le` combines local gauges with summable
-error bounds.
+{forward}`TauCeti.BoxIntegral.exists_gauge_norm_sum_le_of_tsum_le` combines local gauges with
+summable error bounds.
 -/
 
 public section
@@ -27,9 +30,10 @@ open BoxIntegral
 
 namespace TauCeti.BoxIntegral
 
-/-- Local gauge estimates on boxes `K n` with allowed tags `S n` give
-a global estimate if the errors sum to at most `ε` and each `x ∈ Box.Icc I` lies in some `S n`
-and has a neighborhood relative to `Box.Icc I` contained in `Box.Icc (K n)` for that same `n`. -/
+/-- Local gauge estimates on boxes $`K(n)` with allowed tags $`S(n)` give a global estimate if the
+errors sum to at most {lean}`ε` and each {forward_lean}`x ∈ Box.Icc I` lies in some $`S(n)` and has
+a neighborhood relative to {lean}`Box.Icc I` contained in {name}`BoxIntegral.Box.Icc` of $`K(n)` for
+that same $`n`. -/
 theorem exists_gauge_norm_sum_le_of_tsum_le
     {ι κ : Type*} [Fintype ι] {A : Type*} [SeminormedAddCommGroup A]
     {I : Box ι} {K : κ → Box ι} {S : κ → Set (ι → ℝ)}
@@ -105,8 +109,8 @@ private theorem integralSum_eq_sum_pieces {f : (ι → ℝ) → E} {vol : ι →
   rw [integralSum, ← hi J hJ]
   exact Finset.sum_congr rfl fun K hK ↦ by rw [ht J hJ K hK]
 
-/-- In the refinement `π.infPrepartition p`, any box `K ∈ p.restrict A` inherits the tag of the
-box `A ∈ π` containing it. -/
+/-- In the refinement {lean}`π.infPrepartition p`, any box {lean}`K ∈ p.restrict A` inherits the tag
+of the box $`A \in \pi` containing it. -/
 theorem _root_.BoxIntegral.TaggedPrepartition.infPrepartition_tag_of_mem
     {π : TaggedPrepartition I} {p : Prepartition I}
     {A : Box ι} (hA : A ∈ π) (hK : K ∈ p.restrict A) :
@@ -168,9 +172,9 @@ theorem _root_.BoxIntegral.Prepartition.isHenstock_infPrepartition_of_gauge (p :
   exact hH A hA
 
 /-- Integrals on the members of a finite box partition glue to an integral on the entire box, for
-integration parameters whose gauges may vary from point to point (`l.bRiemann = false`) and which
-impose no distortion bound (`l.bDistortion = false`), that is, for the Henstock and the McShane
-integrals. No absolute-integrability or primitive hypothesis is used. -/
+integration parameters whose gauges may vary from point to point ({lean}`l.bRiemann = false`) and
+which impose no distortion bound ({lean}`l.bDistortion = false`), that is, for the Henstock and the
+McShane integrals. No absolute-integrability or primitive hypothesis is used. -/
 theorem _root_.BoxIntegral.Prepartition.IsPartition.hasIntegral_sum {p : Prepartition I}
     (hp : p.IsPartition) {l : IntegrationParams} (hlR : l.bRiemann = false)
     (hlD : l.bDistortion = false) {f : (ι → ℝ) → E} {vol : ι →ᵇᵃ E →L[ℝ] F} {y : Box ι → F}
